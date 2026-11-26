@@ -236,3 +236,23 @@ Ağaca dökmeden (2d) sonra: `yh yarim mimari` salt okuma özet (≤ 3 KB), `--f
 - **Gerekçeli öneri, menü değil:** kartın Seçilen yol bölümüne `cevap: uygun | kısmen | değil · kanıt: <dosya / işaret / depo>
   · öneri: <tek yol, neden>`; `yh fikir dogrula F-…`. Kart kanıtlı olunca `yh yarim mimari` öneriyi gösterir; bulgular
   haritaya MOT-BAS-10d ile girer (küçük düzeltme madde, büyük değişiklik `kisi:: karar`).
+
+## Mimari denetim 2/3: backend (MOT-BAS-10b)
+
+`yh yarim backend` salt okuma (kod çalıştırılmaz, ağ yok); `--uygula --dugum <ID>` bulguları haritaya yazar (`--alan KOD`:
+dalı bulunamayan bulgunun alanı; yoksa düğümün alanı). Backend = çatı bağımlılığı, uç nokta ya da ORM; yoksa katman / veri /
+API `uygulanmaz`, hata / test / gizli bilgi / SQL yine taranır.
+
+- **Katmanlar:** klasör / dosya adından giriş (api, routes, controllers …), iş (services, domain …), veri (models, db,
+  repositories …). Bulgu: veri → giriş içe aktarma (ters yön); iş katmanı varken giriş → veri (atlama); katman yok (≥ 8 uç nokta
+  ya da ≥ 3 uç nokta dosyası, iş / veri katmanı yok).
+- **Veri:** SQL dize birleştirme (f-dizesi, `%` / `+` / `.format`, JS `${}`) **sorun**; giriş katmanında ham SQL; ORM var,
+  göç (migration) klasörü yok; git'te veritabanı dosyası.
+- **API:** OpenAPI belgesi yok (FastAPI / NestJS kendisi üretir); yazan uç nokta var, doğrulama kütüphanesi yok.
+- **Hata ve test:** boş `except` / `catch`; test dosyası yok; test var, komut yok; yolu hiçbir testte geçmeyen uç nokta.
+- **Gizli bilgi:** git'te gizli dosya (`.env`, `*.pem`, `credentials.*` …; `.example` hariç) **sorun**; izlenmeyen ama
+  `.gitignore`'da olmayan gizli dosya madde; kodda bilinen anahtar biçimi ya da parola ataması **sorun** (yer tutucu sayılmaz,
+  testte yalnız bilinen biçim). Değer yazılmaz, yalnız tür ve `dosya:satır`.
+- **Haritaya:** sorun → `yh sorun <dugum> --tur engel --cozum yeni` (önce kırığı onar: düğüm `[!]`, P0 çözüm maddesi);
+  madde → `bulundu:: <dugum>`, `not::` kanıt + öneri, `dosyalar::`. Alan: ilk dosyanın dalına ait alan notu (MOT-BAS-2d
+  `yol:`). Her madde `ice:: denetim:backend:…`; yeniden çalışınca yalnız eksik. Büyük değişikliğin kişiye gitmesi MOT-BAS-10d.

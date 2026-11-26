@@ -177,3 +177,35 @@ Amaç: Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar dur
     - kabul:: yarıda kesilen madde [/] kalır ve yeni hesapla ilk o sürer; geçiş devir kartına yazılır; testli
   - [ ] **22d** Görünür limit: kos durum, devir kartı ve gece raporu her hesabın 5 saat / hafta yüzdesini ve sıfırlanma saatini hesap etiketiyle yazar [id:: mot-kos-22d] [dependsOn:: mot-kos-22a] ^mot-kos-22d
     - kabul:: iki hesap iki satır; okunma zamanı eskiyse (5 saatten eski) 'bayat' yazar; testli
+- [ ] **23** Token tasarrufu: alt ajan / claude -p oturumu daha az okusun (ölçüm 2026-11-27: açılış ~45K token; büyük madde 62-102 çağrı, bağlam 150-178K, madde başına 7-14M girdi token) [id:: mot-kos-23] ^mot-kos-23
+  - kabul:: madde başına toplam girdi token ölçülür; aynı boy maddede önceki ölçüme göre belirgin düşüş kanıtla yazılır
+  - [ ] **23a** Ölçüm: kos kaydet madde başına araç çağrısı sayısını ve toplam girdi token'ını (input + cache okuma + cache yazma) olaya yazar; kos durum ve gece raporu gösterir [id:: mot-kos-23a] ^mot-kos-23a
+    - kabul:: claude -p yolunda stream-json usage'tan, sohbet içi alt ajanda subagents/*.jsonl'den okunur; okunamazsa 'ölçülemedi' yazar, uydurmaz; testli (sahte çıktı)
+    - boyut:: M
+    - oncelik:: P0
+    - dosyalar:: motor/yolharitasi/kos.py,tests/test_kos.py,skills/yh/reference/kos.md
+  - [ ] **23b** Hafif claude -p oturumu: claude_calistir --strict-mcp-config --disable-slash-commands --tools Read,Edit,Write,Bash,Grep,Glob ile başlatır ([kos] hafif = true varsayılan); --bare kullanılmaz (yalnız ANTHROPIC_API_KEY, abonelik girişi çalışmaz) [id:: mot-kos-23b] ^mot-kos-23b
+    - kabul:: komut testte bayrakları içerir; gerçek tek maddede ilk çağrının açılış token'ı önce/sonra kanıtta (ölçüm ağ + maliyet: kişi başlatır, yoksa DOĞRULANMADI yazılır); yh bu oturumda çalışır
+    - boyut:: S
+    - oncelik:: P0
+    - dosyalar:: motor/yolharitasi/kos.py,tests/test_kos.py,skills/yh/reference/kos.md
+  - [ ] **23c** Okuma kuralları sözleşmede: fikir / alan notu cat edilmez (yh goster); önce grep -n, sonra en çok 60 satır sed; 300 satırdan büyük dosya bütün okunmaz; test çıktısı -q | tail -20 [id:: mot-kos-23c] ^mot-kos-23c
+    - kabul:: SOZLESME (kos.py) ve kos.md aynı kuralları taşır; sözleşme testi geçer
+    - boyut:: S
+    - oncelik:: P0
+    - dosyalar:: motor/yolharitasi/kos.py,skills/yh/reference/kos.md,commands/yh-kos.md,tests/test_kos.py
+  - [ ] **23d** Paket bağlamı motordan: kos sonraki paketine ilgili TASARIM § özeti, kod haritasından maddenin dosyalarındaki fonksiyonların dosya:satır yerleri ve kaynak fikrin kısa özeti girer; alt ajan keşif okuması yapmaz [id:: mot-kos-23d] ^mot-kos-23d
+    - kabul:: paket ≤ 4 KB kalır; paket testi bölümleri doğrular; gerçek bir maddede 23a ölçümüyle okuma çağrısı ve girdi token'ı öncekinden az
+    - boyut:: M
+    - oncelik:: P0
+    - dosyalar:: motor/yolharitasi/kos.py,tests/test_kos.py,skills/yh/reference/kos.md
+  - [ ] **23e** Büyük madde önce bölünür: boyut:: L ya da 23a ölçümünde 25 çağrıyı aşmış türdeki yaprak madde için kos sonraki önce 'böl' paketi verir (alt ajan yalnız a/b/c alt maddeleri yazar, kod yazmaz), sonra alt maddeler sürer [id:: mot-kos-23e] [dependsOn:: mot-kos-23a] ^mot-kos-23e
+    - kabul:: böl paketi testli; bölünen maddenin alt maddeleri kabul / dosyalar taşır; gözetimsiz kipte de çalışır
+    - boyut:: M
+    - oncelik:: P0
+    - dosyalar:: motor/yolharitasi/kos.py,tests/test_kos.py,skills/yh/reference/kos.md
+  - [ ] **23f** Sıcak tekrar: sohbet içi zincirde TEKRAR geldi ve model değişmiyorsa yeni alt ajan açılmaz, SendMessage ile aynı ajana devam edilir (dosyaları yeniden okumaz); model değişiyorsa yeni ajan [id:: mot-kos-23f] ^mot-kos-23f
+    - kabul:: kaydet çıktısı TEKRAR satırında 'devam: aynı ajan | yeni ajan' yazar; kos.md ve commands/yh-kos.md bunu izler; testli
+    - boyut:: S
+    - oncelik:: P0
+    - dosyalar:: motor/yolharitasi/kos.py,tests/test_kos.py,skills/yh/reference/kos.md,commands/yh-kos.md

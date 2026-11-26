@@ -1081,6 +1081,10 @@ Kod yazılmadan önce yapılacak her şey sırayla, Claude'un sorularıyla kurul
   **Mimari denetim 1/3** (MOT-BAS-10a, F-0006): `yh yarim mimari [--fikir]` amaç (karar ya da README tahmini) + kod haritası
   özeti (dal yönleri, döngü, merkez / büyük modül, sıcak nokta) + işaretler; `--fikir` `konu: mimari` fikir kartıyla benzer projeler
   (§21.2), gerekçeli öneri kartın Seçilen yol'una (`cevap · kanıt · öneri`).
+  **Mimari denetim 2/3: backend** (MOT-BAS-10b): `yh yarim backend [--uygula --dugum <ID> [--alan KOD]]` salt okuma tarama,
+  altı başlık (katmanlar, veri, API, hata, test, gizli bilgi; backend yoksa ilk üçü `uygulanmaz`). Bulgu `sorun` (git'teki
+  gizli dosya, kodda gizli bilgi, SQL dize birleştirme: düğüme `engel` + P0 çözüm) ya da `madde` (`bulundu:: <ID>`, dalın alanı);
+  `ice:: denetim:backend:…` ile yeniden çalışınca eklemez. Gizli değer hiçbir çıktıya yazılmaz.
 - **Faz = kilometre taşı** (K-0008): faz zaman ekseni, dal konu ekseni. `yh kilometre "<ad>" --hedef … --bitti … --sira N --kapi
   sirali|serbest` not açar; madde (ya da üstü) `kilometre::` taşır, yoksa alanınki geçerlidir. Sıralı kilometrenin maddesi, daha küçük
   sıralı kilometre bitmeden başlamaz (`sira.faz_kapisi`).
