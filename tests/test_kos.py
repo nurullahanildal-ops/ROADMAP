@@ -380,6 +380,24 @@ class KosTesti(KasaTesti):
         self.assertEqual(self.harita().madde(self.bir).kutu, " ")
         self.assertTrue(kos.sonraki(self.ayar, saat=lambda: 6000.0).startswith("PAKET"))
 
+    def test_limit_hesap_basina_ve_eski_bicim(self) -> None:
+        yol = self.ayar.durum_dizini / "limit.json"
+        yol.parent.mkdir(parents=True, exist_ok=True)
+        eski = {"seven_day": {"utilization": 99.0, "resetsAt": 5000.0}}
+        yol.write_text(json.dumps({"okundu": 1.0, "limitler": eski}), encoding="utf-8")
+        ana, ikinci = self.ev / ".claude", self.ev / ".claude-ikinci"
+        with mock.patch.dict(os.environ, {"CLAUDE_CONFIG_DIR": str(ana)}):
+            self.assertEqual(kos.limit_doldu(self.ayar, 1000.0), ("seven_day", 5000.0))  # eski → varsayılan hesap
+        with mock.patch.dict(os.environ, {"CLAUDE_CONFIG_DIR": str(ikinci)}):
+            self.assertIsNone(kos.limit_doldu(self.ayar, 1000.0), "eski kayıt öbür hesaba sızmaz")
+            kos.limit_yaz(self.ayar, {"five_hour": {"utilization": 10.0, "resetsAt": 9000.0}}, 2.0)
+            self.assertIsNone(kos.limit_doldu(self.ayar, 1000.0))
+        with mock.patch.dict(os.environ, {"CLAUDE_CONFIG_DIR": str(ana)}):
+            self.assertEqual(kos.limit_doldu(self.ayar, 1000.0), ("seven_day", 5000.0), "üstüne yazılmadı")
+        veri = json.loads(yol.read_text(encoding="utf-8"))
+        self.assertEqual(set(veri["hesaplar"]), {".claude", ".claude-ikinci"})
+        self.assertNotIn("@", yol.read_text(encoding="utf-8"))
+
     def test_sur_limitte_bekler_ve_ayni_maddeden_surer(self) -> None:
         simdi = [1000.0]
         uykular: list[float] = []

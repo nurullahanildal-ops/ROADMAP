@@ -165,3 +165,14 @@ Amaç: Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar dur
     - kaynak:: [[F-0008 Kos canlı durum durum satırında ne çalışıyor]]
   - [ ] **21d** yh kos durum aynı dosyayı kullanır: sürücü canlı mı, şu anki madde, süre (test) [id:: mot-kos-21d] ^mot-kos-21d
     - kaynak:: [[F-0008 Kos canlı durum durum satırında ne çalışıyor]]
+- [ ] **22** Çok hesap: limit.json her hesabı ayrı tutar, biri dolunca kos öbür hesapla sürer [id:: mot-kos-22] ^mot-kos-22
+  - kabul:: iki hesap (~/.claude, ~/.claude-ikinci) ayrı görünür; biri %99'a gelince kos öbürüyle sürer; ikisi doluysa en erken sıfırlanana kadar bekler; testli
+  - [x] **22a** limit.json hesap başına: kayıt claude'a verilen CLAUDE_CONFIG_DIR'e bağlı (yoksa ~/.claude); etiket dizin adı, e-posta yazılmaz; eski düz biçim okunur, varsayılan hesaba taşınır [id:: mot-kos-22a] ^mot-kos-22a
+    - kabul:: limit_yaz / limit_oku / limit_doldu hesap anahtarıyla çalışır; bir hesabın değeri öbürünün üstüne yazılmaz; eski biçim testi; testli
+    - kanit:: test 216/216; test_kos.test_limit_hesap_basina_ve_eski_bicim (hesap ayrı, üstüne yazmaz, eski biçim .claude'a); ruff + mypy temiz; dosya: motor/yolharitasi/kos.py
+  - [ ] **22b** [kos] hesaplar ayarı: config dizin listesi; claude_calistir seçili hesabın CLAUDE_CONFIG_DIR'iyle başlatır; ayar yoksa bugünkü gibi tek hesap [id:: mot-kos-22b] [dependsOn:: mot-kos-22a] ^mot-kos-22b
+    - kabul:: .yolharitasi.toml [kos] hesaplar = [~/.claude, ~/.claude-ikinci]; dizin ya da .credentials.json yoksa o hesap atlanır ve uyarı yazılır; testli (sahte claude)
+  - [ ] **22c** Otomatik hesap geçişi: seçili hesap limit_esigi'ne gelince dolmamış öbür hesaba geçer (olay kos_hesap_gecis); hepsi doluysa en erken resetsAt'e kadar bekler [id:: mot-kos-22c] [dependsOn:: mot-kos-22b] ^mot-kos-22c
+    - kabul:: yarıda kesilen madde [/] kalır ve yeni hesapla ilk o sürer; geçiş devir kartına yazılır; testli
+  - [ ] **22d** Görünür limit: kos durum, devir kartı ve gece raporu her hesabın 5 saat / hafta yüzdesini ve sıfırlanma saatini hesap etiketiyle yazar [id:: mot-kos-22d] [dependsOn:: mot-kos-22a] ^mot-kos-22d
+    - kabul:: iki hesap iki satır; okunma zamanı eskiyse (5 saatten eski) 'bayat' yazar; testli

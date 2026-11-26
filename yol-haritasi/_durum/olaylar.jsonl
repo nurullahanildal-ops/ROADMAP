@@ -671,3 +671,35 @@
 {"zaman": "2026-11-27T00:37:15+03:00", "olay": "basla", "id": "mot-srg-1c", "zorla": null}
 {"zaman": "2026-11-27T00:39:39+03:00", "olay": "bitti", "id": "mot-srg-1c", "kanit": "sorgu_paket.py: yuk_tasiyan 8, paket<=4096 bayt, 3 mercek, ajan_istemi, kanıtsız bulgu düşer, sıfırda 1 kez yeniden bak; tests/test_sorgu_paket.py 7/7; ruff+mypy temiz; tam takımda tek hata test_devir.test_kendi_haritasi, değişiklikten önce de var", "tur": ["test"], "dogrulama": 0, "komutlar": null}
 {"zaman": "2026-11-27T00:39:45+03:00", "olay": "kos_kaydet", "id": "mot-srg-1c", "sonuc": "tamam", "ozet": "durum: bitti | dosyalar: `motor/yolharitasi/sorgu_paket.py` (yeni), `tests/test_sorgu_paket.py` (yeni) | kanıt: 7/7 yeni test geçti; ruff ve mypy temiz. Tam takımda tek hata `test_devir.test_kendi_haritasi`. Değişikliklerimi stash'leyip tek başına koştuğumda da düşüyor, yani benden önce var. | bulunan: MOT-SRG-1a ve 1b (`sorgu.py` tarama, komut yüzeyi) henüz yok. Paket, 1b'nin vereceği bulgu liste"}
+{"zaman": "2026-11-27T00:39:46+03:00", "olay": "kos_commit", "id": "mot-srg-1c", "sha": "346033d", "dosya": 10}
+{"zaman": "2026-11-27T00:39:46+03:00", "olay": "kos_sur_tur", "id": "mot-srg-1c", "sonuc": "TAMAM"}
+{"zaman": "2026-11-27T00:39:46+03:00", "olay": "basla", "id": "mot-bas-1p", "zorla": null}
+{"zaman": "2026-11-27T00:42:07+03:00", "olay": "ekle", "id": "mot-kos-22", "ust": null, "bulundu": null}
+{"zaman": "2026-11-27T00:42:16+03:00", "olay": "ekle", "id": "mot-kos-22a", "ust": "mot-kos-22", "bulundu": null}
+{"zaman": "2026-11-27T00:42:16+03:00", "olay": "ekle", "id": "mot-kos-22b", "ust": "mot-kos-22", "bulundu": null}
+{"zaman": "2026-11-27T00:42:16+03:00", "olay": "ekle", "id": "mot-kos-22c", "ust": "mot-kos-22", "bulundu": null}
+{"zaman": "2026-11-27T00:42:16+03:00", "olay": "ekle", "id": "mot-kos-22d", "ust": "mot-kos-22", "bulundu": null}
+{"zaman": "2026-11-27T00:52:50+03:00", "olay": "ekle", "id": "mot-bas-11", "ust": null, "bulundu": "MOT-BAS-1p"}
+{"zaman": "2026-11-27T00:52:56+03:00", "olay": "bitti", "id": "mot-bas-1p", "kanit": "test test_hat 27/27 + test_uctan_uca 1/1 (yeni: test_sonradan_dal_kisa_hat_bitmeden_kod_yok, test_dal_hatti_kapaninca_hatsiz_dal_beklemez, uçtan uca 13. adım yalnız CLI: yeni alan bekler, kısa hat 3 aşama, dal dışı öneri reddi, kapanış onayıyla yeni dal kod sürer); tam takım 213/215, 2 kırmızı bu maddeyle ilgisiz (test_bekci: Plan yürütücü.md MOT-KOS-22 özel ad; test_devir: son biten MOT-SRG-1c kanıt biçimi); mutasyon 6/6 yakalandı (kapı, kısa hat, dalsız koşulu, dal sınırı, planlı red, iptal dal); ruff + mypy temiz; yh dogrula 0 hata; dosya: motor/yolharitasi/sira.py, motor/yolharitasi/hat.py, motor/yolharitasi/cli.py, tests/test_hat.py, tests/test_uctan_uca.py, skills/yh/reference/hat.md, docs/TASARIM.md; commit yok", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null}
+{"zaman": "2026-11-27T00:52:56+03:00", "olay": "otomatik_bitti", "id": "mot-bas-1"}
+{"zaman": "2026-11-27T00:53:08+03:00", "olay": "ders", "ders": "Mutasyon kopyası testleri depodaki motorla koşuyor"}
+{"zaman": "2026-11-27T00:53:17+03:00", "olay": "kos_kaydet", "id": "mot-bas-1p", "sonuc": "tamam", "ozet": "- **Testler:** iki yeni birim testi ve uçtan uca testte yalnız komut satırıyla yürüyen 13. adım geçiyor. 6 bilerek bozma denemesinin hepsini testler yakaladı. Ruff ve mypy temiz, `yh dogrula` 0 hata. | - **Tam takım:** 215 testin 213'ü geçiyor. Kalan 2 kırmızı bu maddeyle ilgisiz, başka oturumun harita verisinden: `test_bekci` (Plan yürütücü.md, MOT-KOS-22 satırında özel ad geçiyor) ve `test_devir"}
+{"zaman": "2026-11-27T00:53:17+03:00", "olay": "kos_commit_hata", "id": "mot-bas-1p", "hata": ""}
+{"zaman": "2026-11-27T00:53:17+03:00", "olay": "kos_sur_tur", "id": "mot-bas-1p", "sonuc": "TAMAM"}
+{"zaman": "2026-11-27T00:53:17+03:00", "olay": "sorun", "sorun": "S-0012", "id": "yay-her-1a", "tur": "karar", "cozum_id": null}
+{"zaman": "2026-11-27T00:53:17+03:00", "olay": "sorun", "sorun": "S-0013", "id": "yay-her-1d", "tur": "karar", "cozum_id": null}
+{"zaman": "2026-11-27T00:53:17+03:00", "olay": "sorun", "sorun": "S-0014", "id": "yay-her-1e", "tur": "karar", "cozum_id": null}
+{"zaman": "2026-11-27T00:53:17+03:00", "olay": "sorun", "sorun": "S-0015", "id": "yay-her-1g", "tur": "karar", "cozum_id": null}
+{"zaman": "2026-11-27T00:53:17+03:00", "olay": "sorun", "sorun": "S-0016", "id": "yay-her-1h", "tur": "karar", "cozum_id": null}
+{"zaman": "2026-11-27T00:53:18+03:00", "olay": "sorun", "sorun": "S-0017", "id": "yay-her-1i", "tur": "karar", "cozum_id": null}
+{"zaman": "2026-11-27T00:53:18+03:00", "olay": "sorun", "sorun": "S-0018", "id": "yay-her-1k", "tur": "karar", "cozum_id": null}
+{"zaman": "2026-11-27T00:53:18+03:00", "olay": "sorun", "sorun": "S-0019", "id": "yay-her-1l", "tur": "karar", "cozum_id": null}
+{"zaman": "2026-11-27T00:53:18+03:00", "olay": "kos_askiya", "maddeler": "YAY-HER-1a, YAY-HER-1d, YAY-HER-1e, YAY-HER-1g, YAY-HER-1h, YAY-HER-1i, YAY-HER-1k, YAY-HER-1l"}
+{"zaman": "2026-11-27T00:53:18+03:00", "olay": "basla", "id": "mot-kos-22a", "zorla": null}
+{"zaman": "2026-11-27T00:54:37+03:00", "olay": "bitti_reddi", "id": "mot-kos-22a", "neden": "kanıt tanınmadı: commit SHA, `test N/N`, `ölçüm ... sayı`, `dosya: yol`, `fikir: F-NNNN` ya da `kişi: ...` gerekir"}
+{"zaman": "2026-11-27T00:54:41+03:00", "olay": "bitti_reddi", "id": "mot-kos-22a", "neden": "testler geçmemiş: 214/216"}
+{"zaman": "2026-11-27T00:54:47+03:00", "olay": "kos_deneme", "id": "mot-kos-22a", "ozet": "durum: kapanmadı | - Değişen dosyalar: `motor/yolharitasi/kos.py` (`hesap_etiketi`, `_limit_dosyasi`, `_limit_oku`, `limit_yaz`) ve `tests/test_kos.py` (yeni `test_limit_hesap_basina_ve_eski_bicim`). | - Kayıt artık `hesaplar: {<dizin adı>: {okundu, limitler}}` biçiminde. Eski düz `limitler` biçimi okunuyor ve `.claude` hesabına taşınıyor. Bir hesabın yazısı öbürünün kaydına dokunmuyor. Dosyada e-"}
+{"zaman": "2026-11-27T00:54:47+03:00", "olay": "kos_sur_tur", "id": "mot-kos-22a", "sonuc": "TEKRAR"}
+{"zaman": "2026-11-27T00:57:02+03:00", "olay": "bitti", "id": "mot-kos-22a", "kanit": "test 216/216; test_kos.test_limit_hesap_basina_ve_eski_bicim (hesap ayrı, üstüne yazmaz, eski biçim .claude'a); ruff + mypy temiz; dosya: motor/yolharitasi/kos.py", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null}
+{"zaman": "2026-11-27T00:57:15+03:00", "olay": "ders", "ders": "Plan metnine sızan özel ad bütün maddeleri kapatmaz"}
+{"zaman": "2026-11-27T00:57:24+03:00", "olay": "kos_kaydet", "id": "mot-kos-22a", "sonuc": "tamam", "ozet": "durum: bitti. MOT-KOS-22a kapandı. Önceki deneme `yh bitti` reddiyle kalmıştı (\"testler geçmemiş: 214/216\"). Kod doğruydu. Düşen iki bekçi testi kasada yasak özel adı yakalıyordu: MOT-KOS-22 kabul metnindeki hesap dizini, MOT-BAS-1p kanıtında da alıntılanıp olay günlüğüne geçmişti. | Değişen dosyalar: `motor/yolharitasi/kos.py` ve `tests/test_kos.py` (kod önceki denemeden). Bu turda özel ad genel "}

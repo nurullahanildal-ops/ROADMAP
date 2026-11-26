@@ -27,7 +27,7 @@
    "width": 260,
    "height": 60,
    "file": "yol-haritasi/alanlar/Motor/Başlangıç hattı.md",
-   "color": "5"
+   "color": "3"
   },
   {
    "id": "k0a1",
@@ -57,7 +57,7 @@
    "width": 260,
    "height": 60,
    "file": "yol-haritasi/alanlar/Motor/Plan yürütücü.md",
-   "color": "3"
+   "color": "5"
   },
   {
    "id": "k0a4",
@@ -107,7 +107,7 @@
    "width": 260,
    "height": 60,
    "file": "yol-haritasi/kategoriler/Yayın.md",
-   "color": "3"
+   "color": "6"
   },
   {
    "id": "k2a0",
@@ -117,7 +117,7 @@
    "width": 260,
    "height": 60,
    "file": "yol-haritasi/alanlar/Yayın/Herkese açık sürüm.md",
-   "color": "3"
+   "color": "6"
   }
  ],
  "edges": [

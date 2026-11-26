@@ -8,3 +8,7 @@
 - [[Hat aşaması çocukları tek tek kapanınca aşama erken biter]] — kararlar aşamasında ilk konu kapanınca ikinci konu eklenemedi: açık kararlar aşa
 - [[Alt ajan iç içe Agent çağrısı kanca yüzünden auto modda düşe]] — alt ajanın Agent çağrısı: a hook changed this call's input after auto mode revie
 - [[context-mode Agent istemini değiştirir, auto mod alt ajan ça]] — Agent çağrısı 'a hook changed this call's input after auto mode reviewed it' ile
+- [[Kos bağlam eşiği tek turda hiç görülmüyordu]] — /yh-kos %70'te devretmiyor; taze sohbet başka oturumun baglam.json'u yüzünden he
+- [[Kos tabanı soru beklerken bayatlıyor]] — Soru cevaplanıp madde sürünce kaydet yazma sınırı ihlali verir, TEKRAR sonra DUR
+- [[Mutasyon kopyası testleri depodaki motorla koşuyor]] — scratchpad'e kopyalanan motor/ bozuldu, PYTHONPATH ona verildi; bütün mutasyonla
+- [[Plan metnine sızan özel ad bütün maddeleri kapatmaz]] — yh bitti 'testler geçmemiş: 214/216' ile reddeder; madde kodu doğru, kırmızı tes

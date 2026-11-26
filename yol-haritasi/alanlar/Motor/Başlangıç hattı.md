@@ -8,7 +8,7 @@ efor: opus-high
 
 Amaç: Fikirden soy ağacına: kod yazılmadan önceki her adım sırayla sorularak kurulur; plan bitince kod (F-0001)
 
-- [ ] **1** Y8b Başlangıç hattı: fikirden soy ağacına, plan bitince kod (F-0001) [id:: mot-bas-1] ^mot-bas-1
+- [x] **1** Y8b Başlangıç hattı: fikirden soy ağacına, plan bitince kod (F-0001) [id:: mot-bas-1] ^mot-bas-1
   - kaynak:: [[F-0001 Başlangıç hattı fikirden soy ağacına, plan bitince]]
   - [x] **1a** Aşama durumu + kod kapısı: fikir → skill → benzer → indirme → ana dallar → kararlar → alt dallar / maddeler → dosya düzeni → kod; plan bitmeden kod maddesi başlamaz (test) [id:: mot-bas-1a] ^mot-bas-1a
     - kaynak:: [[F-0001 Başlangıç hattı fikirden soy ağacına, plan bitince]]
@@ -50,8 +50,9 @@ Amaç: Fikirden soy ağacına: kod yazılmadan önceki her adım sırayla sorula
     - kanit:: test 174/174 (yeni test_hat 3: risk deneme kanıtla karar olur + aşama kendiliğinden kapanır, risk yok kişiye red deneme ister, risk yok onayla kapanır; test_uctan_uca risk adımı CLI ekle + sonuc); ruff check temiz; mypy temiz; yh dogrula 0 hata; yeni komut yh hat risk ekle/sonuc/yok/kapat; dosya: motor/yolharitasi/hat.py, dosya: motor/yolharitasi/cli.py, dosya: motor/yolharitasi/bicim.py, dosya: tests/test_hat.py, dosya: tests/test_uctan_uca.py, dosya: skills/yh/reference/hat.md, dosya: docs/TASARIM.md; commit yok
   - [x] **1o** Plan kapanışı: bütün ağaç gözden geçirilir, yh dogrula + kapsam temiz, kişi onayı; kod kapısını açan madde [id:: mot-bas-1o] ^mot-bas-1o
     - kanit:: test 26/26 (test_hat + test_uctan_uca; yeni test_hat 3: kapanis engel varken sorulmaz, onayla kod kapısı açılır + ağaç değişirse onay geçmez + onaydan sonra bekleyen soru engeller, red değişiklik ister; uçtan uca 12. adım CLI hat kapanis sor/cevap/uygula); tam takım 190/191, tek kırmızı test_kasa_temiz.test_ad_yok başka oturumun K-0031 notu yüzünden (YAY-HER-6); mutasyon 5/5 yakalandı (imza, uygula engeli, dogrula, soru, aşama); ruff check temiz; mypy temiz; yh dogrula 0 hata; yh kapsam boş; yeni komut yh hat kapanis [sor | uygula]; dosya: motor/yolharitasi/hat.py, dosya: motor/yolharitasi/cli.py, dosya: tests/test_hat.py, dosya: tests/test_uctan_uca.py, dosya: skills/yh/reference/hat.md, dosya: docs/TASARIM.md; commit yok
-  - [ ] **1p** Sonradan gelen ana dal: kod başladıktan sonra yeni dal eklenirse o dal için kısa hat (dal planı bitmeden o dalda kod yok) [id:: mot-bas-1p] [dependsOn:: mot-bas-2h] ^mot-bas-1p
+  - [x] **1p** Sonradan gelen ana dal: kod başladıktan sonra yeni dal eklenirse o dal için kısa hat (dal planı bitmeden o dalda kod yok) [id:: mot-bas-1p] [dependsOn:: mot-bas-2h] ^mot-bas-1p
     - sorun:: S-0011
+    - kanit:: test test_hat 27/27 + test_uctan_uca 1/1 (yeni: test_sonradan_dal_kisa_hat_bitmeden_kod_yok, test_dal_hatti_kapaninca_hatsiz_dal_beklemez, uçtan uca 13. adım yalnız CLI: yeni alan bekler, kısa hat 3 aşama, dal dışı öneri reddi, kapanış onayıyla yeni dal kod sürer); tam takım 213/215, 2 kırmızı bu maddeyle ilgisiz (test_bekci: Plan yürütücü.md MOT-KOS-22 özel ad; test_devir: son biten MOT-SRG-1c kanıt biçimi); mutasyon 6/6 yakalandı (kapı, kısa hat, dalsız koşulu, dal sınırı, planlı red, iptal dal); ruff + mypy temiz; yh dogrula 0 hata; dosya: motor/yolharitasi/sira.py, motor/yolharitasi/hat.py, motor/yolharitasi/cli.py, tests/test_hat.py, tests/test_uctan_uca.py, skills/yh/reference/hat.md, docs/TASARIM.md; commit yok
 - [ ] **2** Yarım proje hattı: koddan çıkar, yalnız boşluğu sor, dal başına kod kapısı (K-0006) [id:: mot-bas-2] ^mot-bas-2
   - kabul:: quest3_kask üzerinde 1..9 adım; sorulan soru sayısı yeni projeden az; ilk devir kaldığımız yerden
   - kaynak:: [[F-0001 Başlangıç hattı fikirden soy ağacına, plan bitince]]
@@ -99,3 +100,5 @@ Amaç: Fikirden soy ağacına: kod yazılmadan önceki her adım sırayla sorula
     - kaynak:: [[F-0006 Yarım projede mimari denetim 3 soru]]
   - [ ] **10e** Uçtan uca: örnek yarım projede 3 soru maddelere döner; boşluk analizi (2e) denetimden sonra (test_uctan_uca) [id:: mot-bas-10e] ^mot-bas-10e
     - kaynak:: [[F-0006 Yarım projede mimari denetim 3 soru]]
+- [ ] **11** Birden çok açık hat: aşama komutları (dallar / maddeler / kapanis) ilk açık hattı seçer; iki kısa hat aynı anda açıkken hat seçimi (--hat <ID>) [id:: mot-bas-11] ^mot-bas-11
+  - bulundu:: mot-bas-1p

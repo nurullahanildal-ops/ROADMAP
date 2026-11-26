@@ -90,21 +90,48 @@ def limit_ayikla(cikti: str) -> Limitler:
     return bulunan
 
 
-def _limit_oku(ayar: Ayar) -> Limitler:
+VARSAYILAN_HESAP = ".claude"
+
+
+def hesap_etiketi() -> str:
+    """Limit kaydının hesabı: claude'a verilen `CLAUDE_CONFIG_DIR` dizin adı (yoksa `.claude`). E-posta yazılmaz."""
+    d = os.environ.get("CLAUDE_CONFIG_DIR")
+    return (Path(d).name if d else "") or VARSAYILAN_HESAP
+
+
+def _limit_dosyasi(ayar: Ayar) -> dict[str, Limitler]:
+    """Dosyadaki tüm hesaplar. Eski düz biçim (`limitler` en üstte) varsayılan hesaba taşınır."""
     try:
-        tum = json.loads((ayar.durum_dizini / "limit.json").read_text(encoding="utf-8")).get("limitler", {})
-    except (OSError, ValueError, AttributeError):
+        veri = json.loads((ayar.durum_dizini / "limit.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
         return {}
-    return tum if isinstance(tum, dict) else {}
+    if not isinstance(veri, dict):
+        return {}
+    hesaplar = veri.get("hesaplar")
+    if isinstance(hesaplar, dict):
+        return {
+            str(k): v["limitler"] for k, v in hesaplar.items() if isinstance(v, dict) and isinstance(v.get("limitler"), dict)
+        }
+    eski = veri.get("limitler")
+    return {VARSAYILAN_HESAP: eski} if isinstance(eski, dict) else {}
+
+
+def _limit_oku(ayar: Ayar) -> Limitler:
+    return _limit_dosyasi(ayar).get(hesap_etiketi(), {})
 
 
 def limit_yaz(ayar: Ayar, yeni: Limitler, simdi: float) -> None:
-    """`_durum/limit.json`: son bilinen değerler (yeni olay eskinin üstüne yazar)."""
+    """`_durum/limit.json`: hesap başına son bilinen değerler (yeni olay o hesabın eskisinin üstüne yazar)."""
     if not yeni:
         return
     yol = ayar.durum_dizini / "limit.json"
     yol.parent.mkdir(parents=True, exist_ok=True)
-    veri = {"okundu": simdi, "limitler": {**_limit_oku(ayar), **yeni}}
+    tum = _limit_dosyasi(ayar)
+    et = hesap_etiketi()
+    tum[et] = {**tum.get(et, {}), **yeni}
+    hesaplar: dict[str, dict[str, object]] = {k: {"limitler": v} for k, v in tum.items()}
+    hesaplar[et]["okundu"] = simdi
+    veri = {"okundu": simdi, "hesaplar": hesaplar}
     yol.write_text(json.dumps(veri, indent=1) + "\n", encoding="utf-8", newline="\n")
 
 
