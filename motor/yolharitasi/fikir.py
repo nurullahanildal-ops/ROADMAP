@@ -206,6 +206,10 @@ def dogrula(ayar: Ayar, fid: str, getir: Getirici | None = None, ag: str | None 
             eksik.append(f"bölüm: {b}")
     depolar = k.depolar()
     gerekli = EN_AZ_DEPO.get(k.boyut, 2)
+    # Merdiven 0-2. basamakta durduysa (gereksiz / projede var / platform yapıyor) dış tarama gerekmez (reference/fikir.md).
+    basamak = str(k.on.get("merdiven", "")).strip()
+    if basamak in ("0", "1", "2"):
+        gerekli = 0
     if len(depolar) < gerekli:
         eksik.append(f"depo sayısı {len(depolar)} < {gerekli} (boyut {k.boyut or '?'})")
     for d in depolar:

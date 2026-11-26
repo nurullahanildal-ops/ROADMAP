@@ -217,10 +217,8 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("--baslatma", action="store_true", help="sonraki: maddeyi [/] yapma (yalnız bak)")
     k.add_argument("--gozetimsiz", action="store_true", help="sonraki: kişi kapılı maddeyi [?]'ye alıp atla (kişi yok)")
     k = alt.add_parser("hat", help="başlangıç hattı: aşamalar + kod kapısı (F-0001)")
-    k.add_argument(
-        "eylem",
-        choices=("kur", "durum", "skill", "benzer", "indirme", "dallar", "kararlar", "test", "hesap", "maddeler", "duzen"),
-    )
+    eylemler = ("kur", "durum", "skill", "benzer", "indirme", "dallar", "kararlar", "test", "hesap", "risk", "maddeler", "duzen")
+    k.add_argument("eylem", choices=eylemler)
     k.add_argument(
         "alt",
         nargs="*",
@@ -228,6 +226,7 @@ def _ayristirici() -> argparse.ArgumentParser:
         " · kararlar: [ekle <konu> | gec <konu> | kapat | istem] · maddeler: [ac | sor | kapat]"
         ' · test: [ekle <ad> --komut | ekle --sablon | tanim "<madde>; …" | sor | uygula]'
         ' · hesap: [ekle "<ad>" --tur --maliyet [--gizli] | lisans <SPDX|kapali> | sor | uygula]'
+        " · risk: [ekle <konu> --soru --olcut [--sure] | sonuc <ID> --karar --kanit | yok --neden | kapat]"
         ' · duzen: [ekle "<yol>" | ekle --sablon | taslak | sor | uygula]',
     )
     k.add_argument("--soru", default="", help="kararlar ekle: soru")
@@ -248,7 +247,10 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("--gizli", default="", help="hesap ekle: ortam değişkeni adları, virgüllü (değer yazılmaz)")
     k.add_argument("--adres", default="", help="indirme ekle: URL, paket@sürüm, model adı")
     k.add_argument("--yol", default="", help="indirme kaydet: indirilen dosya / klasör (yh yer indirme <ID> altında)")
-    k.add_argument("--kanit", default="", help="indirme kaydet: paket için kanıt")
+    k.add_argument("--kanit", default="", help="indirme kaydet: paket için kanıt · risk sonuc: deneme kanıtı")
+    k.add_argument("--olcut", default="", help='risk ekle: neyi görünce evet (ör. "1000 kayıt < 200 ms")')
+    k.add_argument("--sure", default="1g", help="risk ekle: zaman kutusu 30dk | 2sa | 1g")
+    k.add_argument("--karar", default="", help="risk sonuc: deneme neyi gösterdi, ne seçildi")
     k.add_argument("--acma", action="store_true", help="maddeler kapat: Obsidian'ı açma, yalnız adresi yaz")
 
     k = alt.add_parser("fikir", help="fikir hattı (§21)")
@@ -376,6 +378,8 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
             print(_hat_test(a, ayar, hat))
         elif a.eylem == "hesap":
             print(_hat_hesap(a, ayar, hat))
+        elif a.eylem == "risk":
+            print(_hat_risk(a, ayar, hat))
         else:
             print(hat.durum(ayar))
     else:
@@ -754,3 +758,20 @@ def _hat_hesap(a: argparse.Namespace, ayar: Ayar, hat: Any) -> str:
     if eylem == "uygula":
         return str(hat.hesap_uygula(ayar))
     raise YhHata('hat hesap [ekle "<ad>" --tur <tür> --maliyet … [--gizli AD,…] | lisans <SPDX|kapali> | sor | uygula]')
+
+
+def _hat_risk(a: argparse.Namespace, ayar: Ayar, hat: Any) -> str:
+    """`yh hat risk` (liste) · `ekle <konu> --soru … --olcut … [--sure 1g]` · `sonuc <ID> --karar … --kanit …` ·
+    `yok --neden …` · `kapat` (MOT-BAS-1n)."""
+    eylem, *kalan = a.alt or [""]
+    if not eylem:
+        return str(hat.risk_listesi(ayar))
+    if eylem == "ekle" and kalan:
+        return f"{hat.risk_ekle(ayar, kalan[0], a.soru, a.olcut, a.sure)} eklendi (yh hat risk)"
+    if eylem == "sonuc" and kalan:
+        return str(hat.risk_sonuc(ayar, kalan[0], a.karar, a.kanit))
+    if eylem == "yok":
+        return str(hat.risk_yok(ayar, a.neden))
+    if eylem == "kapat":
+        return str(hat.risk_kapat(ayar))
+    raise YhHata("hat risk [ekle <konu> --soru … --olcut … [--sure 1g] | sonuc <ID> --karar … --kanit … | yok --neden … | kapat]")

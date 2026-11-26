@@ -3,6 +3,7 @@ name = "yolharitasi"
 version = "0.1.0"
 description = "yol-haritasi (yh): Obsidian notlarından sıra, imleç ve devir kartı üreten motor"
 requires-python = ">=3.11"
+license = "MIT"
 dependencies = []
 
 [tool.ruff]

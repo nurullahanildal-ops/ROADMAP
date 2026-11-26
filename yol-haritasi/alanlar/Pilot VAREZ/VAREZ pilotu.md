@@ -31,5 +31,7 @@ Amaç: yh'yi VAREZ'e kurmak, bütün açık işleri sıraya koymak (§13, §17; 
     - kanit:: kişi: CLAUDE.md farkı onaylandı 2026-11-26 (VAREZ K-0002)
   - [x] **2b** Açılışta okunan bayt ölçümü (40 KB → ≤ 25 KB) [id:: pil-vz-2b] ^pil-vz-2b
     - kanit:: ölçüm: açılış 40,4 KB -> 23428 bayt
-- [ ] **3** Y7 İki hafta kullanım + §17 ölçümleri, `anlik "onay"` [id:: pil-vz-3] [dependsOn:: pil-vz-2] ^pil-vz-3
+- [?] **3** Y7 İki hafta kullanım + §17 ölçümleri, `anlik "onay"` [id:: pil-vz-3] [dependsOn:: pil-vz-2] ^pil-vz-3
   - kisi:: el
+  - soru:: PIL-VZ-3 kişi onayı bekliyor (kapı: kişi (el)); verilirse maddeye `onay:: kisi` yazılır
+  - sorun:: S-0005

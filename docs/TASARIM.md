@@ -1033,6 +1033,11 @@ Kod yazılmadan önce yapılacak her şey sırayla, Claude'un sorularıyla kurul
   `.env.example`'a (yalnız ad), `.env`'i `.gitignore`'a (git dışı değilse), lisansı `[proje] lisans`'a yazar; lisans dosyası
   yoksa (kapalı değilse) `iskelet:: lisans` maddesi açılır (kod kapısından sonra). Kalemler `kişi: onay K-NNNN` kanıtıyla
   kapanır, aşama kendiliğinden.
+- **Risk aşaması** (MOT-BAS-1n): cevabı bilinmeyen teknik soru küçük denemeyle (spike) cevaplanır. `yh hat risk ekle <konu>
+  --soru … --olcut … [--sure 1g]` aşamanın altına `deneme::` maddesi açar (kod kapısına takılmaz; deneme kodu atılır).
+  `yh hat risk sonuc <ID> --karar … --kanit …` kanıtı önce denetler (ölçüm / test / dosya / commit; yalnız `kişi:` olmaz),
+  sonucu karar notu yapar (`kaynak: deneme`) ve maddeyi kapatır; son deneme aşamayı kapatır. Deneme gerekmiyorsa
+  `yh hat risk yok --neden …` süzgeçten sorulur, onayla `yh hat risk kapat`.
 - **Maddeler aşaması** (MOT-BAS-1g): alt dal = dal notunun üst düzey maddesi, madde = altındakiler. `yh hat maddeler ac` onaylı
   her ana dal için aşamanın altına sıralı onay maddesi açar (`altdal::`, öncekine bağımlı; dallar aşaması yoksa `--kod`).
   `yh hat maddeler sor` sıradaki dalın ağacını tek soruda kişiye sorar ve `imza::` (madde kimliği + başlık özeti) yazar; onaydan

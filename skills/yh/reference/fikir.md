@@ -10,6 +10,8 @@
 4. L/XL ve kapalı benzer program varsa tersine mühendislik **önerisi** (her zaman kişiye sorulur; yalnız yasal kopya, kod kopyalanmaz).
 5. Ancak sonra en küçük yeni yapı + "Neden hazırı değil" gerekçesi.
 
+Durulan basamak kartın ön bilgisine `merdiven: N` yazılır; 0–2'de dış tarama (depo sayısı) gerekmez.
+
 Kartı doldur (Amaç, Kabul, Boyut gerekçesi, İç tarama, Dış tarama tablosu `| depo | yıldız | son güncelleme | lisans | dil | uyum |
 karar | not |`, Sorgular, Seçilen yol, Lisans, Yapı taslağı `alan: KAT-ALAN` + `- 1 başlık` / `  - 1a …`, Etki). Sorgulara proje kodu
 ya da kişisel bilgi koyma. Sonra `yh fikir dogrula F-NNNN` (depolar GitHub'dan doğrulanır; uydurma depo yakalanır) ve

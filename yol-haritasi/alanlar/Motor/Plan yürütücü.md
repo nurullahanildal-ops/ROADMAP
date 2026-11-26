@@ -47,9 +47,11 @@ Amaç: Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar dur
   - kabul:: SessionStart'ta sıfırla ya da oturum kimliği farklıysa okuma yok sayılır; testli
   - dosyalar:: motor/yolharitasi/devir.py,motor/yolharitasi/kanca.py
   - bulundu:: mot-bas-1l
-- [ ] **4** yh-isci alt ajan tipi: sözleşme sistem isteminde, Agent istemi yalnız paket (~600 bayt) [id:: mot-kos-4] ^mot-kos-4
+- [?] **4** yh-isci alt ajan tipi: sözleşme sistem isteminde, Agent istemi yalnız paket (~600 bayt) [id:: mot-kos-4] ^mot-kos-4
   - kabul:: .claude/agents/yh-isci.md (kişi onayladı 2026-11-26); /yh-kos ve kos.md bunu kullanır; deneme: bir madde bu tiple kapanır
   - dosyalar:: .claude/agents/yh-isci.md,commands/yh-kos.md,skills/yh/reference/kos.md
+  - soru:: MOT-KOS-4 kişi onayı bekliyor (kapı: korunan yol (.claude/agents/yh-isci.md)); verilirse maddeye `onay:: kisi` yazılır
+  - sorun:: S-0002
 - [ ] **5** Orkestratör hafif modelde: /yh-kos komutu sonnet ile koşar, işi alt ajanlar yapar [id:: mot-kos-5] ^mot-kos-5
   - kabul:: commands/yh-kos.md frontmatter model; bir zincir turu sonnet ile TAMAM
   - dosyalar:: commands/yh-kos.md
@@ -84,12 +86,14 @@ Amaç: Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar dur
   - oncelik:: P1
   - dosyalar:: motor/yolharitasi/kos.py,motor/yolharitasi/devir.py,skills/yh/reference/kos.md
   - kanit:: test 167/167 (4 yeni limit testi), ruff + mypy temiz / dosya: motor/yolharitasi/kos.py, skills/yh/reference/kos.md, tests/test_kos.py
-- [ ] **13** Gece dalı: kişi yokken yapılan iş ayrı bir dalda yürür, her madde ayrı commit olur, push yapılmaz; sabah kişi dalı inceleyip birleştirir [id:: mot-kos-13] ^mot-kos-13
+- [?] **13** Gece dalı: kişi yokken yapılan iş ayrı bir dalda yürür, her madde ayrı commit olur, push yapılmaz; sabah kişi dalı inceleyip birleştirir [id:: mot-kos-13] ^mot-kos-13
   - kabul:: kos sur gözetimsizde yh/gece-TARİH dalı açar, her TAMAM maddede tek commit (mesajda madde adı + kanıt); push yok; sabah raporu dal adını ve commit listesini verir; testli
   - boyut:: M
   - oncelik:: P1
   - kisi:: §8
   - dosyalar:: motor/yolharitasi/kos.py,skills/yh/reference/kos.md
+  - soru:: MOT-KOS-13 kişi onayı bekliyor (kapı: kişi (§8)); verilirse maddeye `onay:: kisi` yazılır
+  - sorun:: S-0003
 - [x] **14** Yazma sınırı denetimi: alt ajan yalnız maddenin dosyalarına yazdı mı, motor sonucu kaydederken değişen dosyalara bakar [id:: mot-kos-14] ^mot-kos-14
   - kabul:: kos kaydet değişen dosyaları maddenin dosyalar listesiyle karşılaştırır (yeni test dosyası serbest); dışına yazılmışsa TEKRAR, ikincide sorun; testli
   - boyut:: S

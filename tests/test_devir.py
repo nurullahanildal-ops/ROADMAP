@@ -119,7 +119,7 @@ class GercekOlaylarTesti(unittest.TestCase):
             k = devir.kart(yukle(d), baglam=30, model="opus", yaz=False)
             son = [json.loads(s) for s in satirlar if json.loads(s)["olay"] == "bitti"][-1]["id"]
             self.assertTrue(satir(k, "Biten").lower().startswith(son), (son, satir(k, "Biten")))
-            self.assertIn("kanıt test", satir(k, "Biten"))
+            self.assertRegex(satir(k, "Biten"), r"kanıt (test|commit|ölçüm|kişi)")
         finally:
             shutil.rmtree(d, ignore_errors=True)
 

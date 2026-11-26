@@ -26,8 +26,10 @@ Amaç: Claude Code eklentisi, /yh, kancalar, projeme kur (§12, §22; Y4).
   - [x] **1g** .claude-plugin/plugin.json + kişinin kurulumu (`/plugin marketplace add`, `/plugin install`) [id:: ekl-kur-1g] ^ekl-kur-1g
     - kisi:: el
     - kanit:: kişi: kullanıcı düzeyi kurulum onayı 2026-11-26; dosya: kur_kullanici.py
-  - [ ] **1h** İki gerçek oturum `/yh` ile madde kapattı [id:: ekl-kur-1h] ^ekl-kur-1h
+  - [?] **1h** İki gerçek oturum `/yh` ile madde kapattı [id:: ekl-kur-1h] ^ekl-kur-1h
     - kisi:: el
+    - soru:: EKL-KUR-1h kişi onayı bekliyor (kapı: kişi (el)); verilirse maddeye `onay:: kisi` yazılır
+    - sorun:: S-0004
   - [x] **1i** /yh boş = devam, /yh <not> = önceki çıktıya ek, /yh-fikir <not> = soru turu + yerleştir [id:: ekl-kur-1i] ^ekl-kur-1i
     - kabul:: komut dosyaları + süzgeç --konu fikir (maddesiz SOR) + test
     - dosyalar:: commands/yh.md, commands/yh-fikir.md, motor/yolharitasi/suzgec.py

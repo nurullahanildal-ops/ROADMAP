@@ -162,8 +162,15 @@ class UctanUcaTesti(unittest.TestCase):
         self.assertEqual(yukle(self.kok).ham["proje"]["lisans"], "MIT")
         self.assertEqual(self.etkin(a), "x")
 
-        # 9. risk (özel komutları MOT-BAS-1n): kişi kanıtıyla.
-        self.yh("bitti", self.basla_asama("risk"), "--kanit", "kişi: risk aşaması konuşuldu")
+        # 9. risk: belirsiz teknik karar küçük denemeyle (spike); sonucu kanıtlı karar, son deneme aşamayı kapatır.
+        a = self.basla_asama("risk")
+        d = self.yh("hat", "risk", "ekle", "ses", "--soru", "Türkçe ses tanıma yeter mi?", "--olcut", "WER < %15")
+        d = d.split()[0]
+        with self.assertRaisesRegex(YhHata, "yalnız kişi"):
+            self.yh("hat", "risk", "sonuc", d, "--karar", "evet", "--kanit", "kişi: olur")
+        cikti = self.yh("hat", "risk", "sonuc", d, "--karar", "evet: küçük model", "--kanit", "ölçüm WER 9")
+        self.assertIn("aşama kapandı", cikti)
+        self.assertEqual(self.etkin(a), "x")
 
         # 10. maddeler: dal dal ağaç, her dal tek soruda onay; kod maddeleri burada doğar, kapı kapalı.
         a = self.basla_asama("maddeler")

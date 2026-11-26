@@ -14,9 +14,10 @@ Amaç: herkese açık sürüm ve ikinci proje (§22.6; Y9).
     - kabul:: kur_kullanici.py yerine repodan tek komut kurulum; repo açma ve push kişinin
     - kisi:: karar
     - kaynak:: [[F-0001 Başlangıç hattı fikirden soy ağacına, plan bitince]]
-  - [ ] **1b** Yayın paketi ayrı repo: yalnız otomasyonlar (motor, skills, commands, hooks, sablonlar, tests, README); yol-haritasi/ kasası, Pilot VAREZ ve VAREZ'e ait her şey dışarıda [id:: yay-her-1b] ^yay-her-1b
+  - [-] **1b** Yayın paketi ayrı repo: yalnız otomasyonlar (motor, skills, commands, hooks, sablonlar, tests, README); yol-haritasi/ kasası, Pilot VAREZ ve VAREZ'e ait her şey dışarıda [id:: yay-her-1b] ^yay-her-1b
     - kabul:: paket listesi tek dosyada; paketi kuran kişiye VAREZ bilgisi gitmez (kişi 2026-11-26)
     - boyut:: M
+    - iptal:: F-0004 ile değişti: repo kendisi skill, yeni temiz repo YAY-HER-3 (K-0018)
   - [ ] **1c** VAREZ adaptörünü motordan çıkar: dosya.py VAREZ adaptörü ve saglik.py VAREZ_TASINACAK yerel bağlayıcıya (yayına girmez); motor genel kalır [id:: yay-her-1c] ^yay-her-1c
     - kabul:: motor/ içinde VAREZ sözcüğü 0; VAREZ pilotu bağlayıcıyla eskisi gibi çalışır (test)
     - boyut:: M
@@ -28,9 +29,10 @@ Amaç: herkese açık sürüm ve ikinci proje (§22.6; Y9).
     - kabul:: Ubuntu'da kanca ve yh komutu çalışır (CI)
     - boyut:: M
     - dosyalar:: hooks/hooks.json, kur_kullanici.py, skills/yh/SKILL.md, skills/yh-kur/SKILL.md
-  - [ ] **1f** Lisans: LICENSE dosyası + plugin.json license (öneri MIT) [id:: yay-her-1f] ^yay-her-1f
+  - [x] **1f** Lisans: LICENSE dosyası + plugin.json license (öneri MIT) [id:: yay-her-1f] ^yay-her-1f
     - boyut:: S
     - kisi:: karar
+    - kanit:: kişi: MIT (K-0021); LICENSE + plugin.json license MIT
   - [ ] **1g** README TR / EN: ne işe yarar, kısa yollar, kurulum; plugin.json repository / homepage / author, marketplace owner (taslak docs/YAYIN-METNI.md) [id:: yay-her-1g] ^yay-her-1g
     - boyut:: M
   - [ ] **1h** CI: GitHub Actions unittest + ruff + mypy, Windows ve Ubuntu [id:: yay-her-1h] ^yay-her-1h
@@ -38,15 +40,36 @@ Amaç: herkese açık sürüm ve ikinci proje (§22.6; Y9).
   - [ ] **1i** Kaldırma ve güncelleme: kur_kullanici.py --kaldir; sürüm yükselince biçim göçü yolu [id:: yay-her-1i] ^yay-her-1i
     - kabul:: kur sonra kaldır: kullanıcı klasörü kurulum öncesiyle aynı (test)
     - boyut:: M
-  - [ ] **1j** Dil: İngilizce motor çıktısı v1'de var mı yoksa kapsam dışı mı [id:: yay-her-1j] ^yay-her-1j
+  - [x] **1j** Dil: İngilizce motor çıktısı v1'de var mı yoksa kapsam dışı mı [id:: yay-her-1j] ^yay-her-1j
     - boyut:: S
     - kisi:: karar
+    - kanit:: kişi: İngilizce motor çıktısı kapsam dışı (K-0022)
   - [ ] **1k** CHANGELOG ve sürüm düzeni (0.1.0 → etiketler) [id:: yay-her-1k] ^yay-her-1k
     - boyut:: S
   - [ ] **1l** Kilometre taşları: v0.1 özel yetenek reposu (ikinci projede deneme), v1.0 açık sürüm; maddeler bağlanır, Bitiş tahmini taşlara göre [id:: yay-her-1l] ^yay-her-1l
     - boyut:: S
     - kisi:: karar
-  - [ ] **1m** Tarayıcıyla paylaşım: harita bitince Claude, Claude in Chrome ile GitHub'da yetenek reposunu açar; About, topics, README docs/YAYIN-METNI.md'den; şimdilik bekler (kişi izni 2026-11-26, başlarken son kez söylenir) [id:: yay-her-1m] [dependsOn:: yay-her-1a, yay-her-1b, yay-her-1c, yay-her-1d, yay-her-1e, yay-her-1f, yay-her-1g, yay-her-1h, yay-her-1i, yay-her-1j, yay-her-1k, yay-her-1l] ^yay-her-1m
+  - [ ] **1m** Tarayıcıyla paylaşım: harita bitince Claude, Claude in Chrome ile GitHub'da yetenek reposunu açar; About, topics, README docs/YAYIN-METNI.md'den; şimdilik bekler (kişi izni 2026-11-26, başlarken son kez söylenir) [id:: yay-her-1m] [dependsOn:: yay-her-1a, yay-her-1b, yay-her-1c, yay-her-1d, yay-her-1e, yay-her-1f, yay-her-1g, yay-her-1h, yay-her-1i, yay-her-1j, yay-her-1k, yay-her-1l, yay-her-3] ^yay-her-1m
     - kabul:: repo açık, About + topics yazılı, VAREZ bilgisi yok (gizlilik denetimi 0)
     - boyut:: M
     - kisi:: §8
+- [ ] **2** VAREZ'i repodan tamamen çıkar; yh kendi başına Claude skill'i (F-0004) [id:: yay-her-2] ^yay-her-2
+  - kaynak:: [[F-0004 VAREZ'i repodan tamamen çıkar; yh kendi başına Cla]]
+  - [ ] **2a** Ürün amacı: 00 Proje Tanıtımı, TASARIM §0 ve README taslağı kişinin amaç cümleleriyle (yeni proje, yarım proje, doğru plan / analiz / soru, dosya düzeni, ana harita, gece ilerleme, ayrıntılı plan + benzer mimari, token tasarrufu, araştırmayla fikir) [id:: yay-her-2a] ^yay-her-2a
+    - kaynak:: [[F-0004 VAREZ'i repodan tamamen çıkar; yh kendi başına Cla]]
+  - [ ] **2b** Pilot belgesi VAREZ'e: docs/PILOT-VAREZ.md içeriği VAREZ Şirket R-109 planına taşınır, buradan silinir (K-0019; VAREZ'e yazma bu karara dayanır) [id:: yay-her-2b] ^yay-her-2b
+    - kaynak:: [[F-0004 VAREZ'i repodan tamamen çıkar; yh kendi başına Cla]]
+  - [ ] **2c** TASARIM'dan VAREZ: §1, §13, §17, §24 ve öteki VAREZ geçişleri genel anlatıma çevrilir; VAREZ'e özgü ölçüm ve adımlar 2b ile VAREZ'e gider [id:: yay-her-2c] ^yay-her-2c
+    - kaynak:: [[F-0004 VAREZ'i repodan tamamen çıkar; yh kendi başına Cla]]
+  - [ ] **2d** Pilot VAREZ dalı haritadan çıkar: PIL kategorisi ve PIL-VZ alanı silinir; VAREZ'in kendi haritasında yoksa maddeler oraya taşınır; pil-vz bağımlılıkları temizlenir [id:: yay-her-2d] ^yay-her-2d
+    - kaynak:: [[F-0004 VAREZ'i repodan tamamen çıkar; yh kendi başına Cla]]
+  - [ ] **2e** Kasa temizliği: kararlar, dersler, fikirler, Sözlük, devir ve olay günlüğünde VAREZ geçişleri genel ada; motor günlüğü yine okur (test); kasa örnek olarak kalır (K-0020) [id:: yay-her-2e] ^yay-her-2e
+    - kaynak:: [[F-0004 VAREZ'i repodan tamamen çıkar; yh kendi başına Cla]]
+  - [ ] **2f** Testler ve ayar: test_cizim, test_ice fixture'ları genel ad; .yolharitasi.toml PIL kategorisi çıkar; YAYIN-METNI temiz [id:: yay-her-2f] ^yay-her-2f
+    - kaynak:: [[F-0004 VAREZ'i repodan tamamen çıkar; yh kendi başına Cla]]
+  - [ ] **2g** CLAUDE.md (korunan yol): "İlk pilot VAREZ" satırı çıkar, amaç cümlesi girer; kişi onayıyla [id:: yay-her-2g] ^yay-her-2g
+    - kaynak:: [[F-0004 VAREZ'i repodan tamamen çıkar; yh kendi başına Cla]]
+  - [ ] **2h** Bekçi testi: depoda VAREZ sözcüğü 0 (test); YAY-HER-1c bitince açılır [id:: yay-her-2h] [dependsOn:: yay-her-1c] ^yay-her-2h
+    - kaynak:: [[F-0004 VAREZ'i repodan tamamen çıkar; yh kendi başına Cla]]
+- [ ] **3** Yeni temiz repo (K-0018): yetenek bitince tek temiz commit; aynı sürüm VAREZ'e temiz commitle kurulur, VAREZ /yh ile sürer [id:: yay-her-3] [dependsOn:: yay-her-2] ^yay-her-3
+  - kaynak:: [[F-0004 VAREZ'i repodan tamamen çıkar; yh kendi başına Cla]]

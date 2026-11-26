@@ -687,6 +687,102 @@ class KilometreTesti(KasaTesti):
         self.assertEqual(self.harita().etkin(self.harita().madde(asama)), "x")
         self.assertTrue(hat.ucretsiz("Ücretsiz") and hat.ucretsiz("0,00 TL") and not hat.ucretsiz("10 USD/ay"))
 
+    # --- risk aşaması (MOT-BAS-1n) ---
+
+    def hat_risk_asamasi(self) -> tuple[list[str], str]:
+        islem.alan_ac(self.ayar, "BE-HAT", "Başlangıç", "BE")
+        ids = hat.kur(self.ayar, "BE-HAT")
+        asama = next(i for i in ids[1:] if self.harita().madde(i).deger("asama") == "risk")
+        for i in ids[1 : ids.index(asama)]:
+            islem.basla(self.ayar, i)
+            islem.bitti(self.ayar, i, "kişi: aşama tamam")
+        return ids, asama
+
+    def test_risk_deneme_kanitla_karar_olur_asama_kapanir(self) -> None:
+        from yolharitasi.bilgi import kararlar_bul
+        from yolharitasi.dogrula import dogrula
+        from yolharitasi.sira import kod_kapisi
+
+        ids, asama = self.hat_risk_asamasi()
+        liste = hat.risk_listesi(self.ayar)
+        for parca in ["0 deneme", "Kontrol listesi", "basarim: hız", "risk yok --neden"]:
+            self.assertIn(parca, liste)
+        with self.assertRaisesRegex(YhHata, "tek sözcük"):
+            hat.risk_ekle(self.ayar, "ses tanıma", "Vosk Türkçe yeter mi?", "WER < %15")
+        with self.assertRaisesRegex(YhHata, "--olcut gerekli"):
+            hat.risk_ekle(self.ayar, "ses", "Vosk Türkçe yeter mi?", " ")
+        with self.assertRaisesRegex(YhHata, "zaman kutusu"):
+            hat.risk_ekle(self.ayar, "ses", "Vosk Türkçe yeter mi?", "WER < %15", sure="biraz")
+        ses = hat.risk_ekle(self.ayar, "ses", "Vosk Türkçe yeter mi?", "10 kayıtta WER < %15", sure="2sa")
+        db = hat.risk_ekle(self.ayar, "db", "SQLite 100k not FTS < 50 ms mi?", "arama < 50 ms")
+        with self.assertRaisesRegex(YhHata, "zaten açık: ses"):
+            hat.risk_ekle(self.ayar, "ses", "başka soru", "x")
+        h = self.harita()
+        self.assertIsNone(kod_kapisi(h, h.madde(ses)), "deneme aşamanın altında: kod kapısına takılmaz")
+        self.assertIn("ölçüt: 10 kayıtta WER < %15 · süre 2sa", hat.risk_listesi(self.ayar))
+        with self.assertRaisesRegex(YhHata, "deneme maddesi var"):
+            hat.risk_yok(self.ayar, "gerek yok")
+        with self.assertRaisesRegex(YhHata, "açık deneme"):
+            hat.risk_kapat(self.ayar)
+        with self.assertRaisesRegex(YhHata, "yalnız kişi"):
+            hat.risk_sonuc(self.ayar, ses, "evet: Vosk", "kişi: bence olur")
+        with self.assertRaisesRegex(YhHata, "kanıt dosyası yok"):
+            hat.risk_sonuc(self.ayar, ses, "evet: Vosk", "dosya: deneme/ses.txt")
+        with self.assertRaisesRegex(YhHata, "deneme maddesi değil"):
+            hat.risk_sonuc(self.ayar, asama, "evet", "ölçüm WER 9")
+        self.assertEqual(self.harita().etkin(self.harita().madde(ses)), " ", "geçersiz kanıtta madde açık kalır")
+        self.assertEqual(list((self.kok / "yol-haritasi").rglob("K-*.md")), [], "geçersiz kanıtta karar yazılmaz")
+        cikti = hat.risk_sonuc(self.ayar, ses, "evet: Vosk küçük Türkçe model kullanılır", "ölçüm: 10 kayıtta WER 9")
+        self.assertIn("1 deneme açık", cikti)
+        m = self.harita().madde(ses)
+        k = kararlar_bul(self.ayar, str(m.deger("karar")))
+        self.assertEqual((k.kaynak, k.konu), ("deneme", "ses"))
+        self.assertIn("Vosk küçük", k.cevap)
+        self.assertIn("ölçüm: 10 kayıtta WER 9 · karar K-", str(m.deger("kanit")))
+        with self.assertRaisesRegex(YhHata, "zaten kapandı"):
+            hat.risk_sonuc(self.ayar, ses, "x", "ölçüm 1")
+        self.assertIn("aşama kapandı", hat.risk_sonuc(self.ayar, db, "evet: SQLite FTS5", "ölçüm: 100k notta 12 ms"))
+        h = self.harita()
+        self.assertEqual(h.etkin(h.madde(asama)), "x", "son deneme kapanınca aşama kendiliğinden")
+        self.assertEqual([b for b in dogrula(self.ayar) if "bilinmeyen alan" in str(b)], [])
+        self.assertEqual(h.madde(ids[ids.index(asama) + 1]).deger("asama"), "maddeler", "sonra plan sürer")
+
+    def test_risk_yok_kisiye_sorulur_onayla_kapanir_red_deneme_ister(self) -> None:
+        from yolharitasi import suzgec
+
+        _, asama = self.hat_risk_asamasi()
+        with self.assertRaisesRegex(YhHata, "risk yok kararı da yok"):
+            hat.risk_kapat(self.ayar)
+        with self.assertRaisesRegex(YhHata, "--neden gerekli"):
+            hat.risk_yok(self.ayar, " ")
+        self.assertIn("[?] kişiye", hat.risk_yok(self.ayar, "yalnız stdlib, hepsi önceki projede denendi"))
+        self.assertEqual(self.harita().madde(asama).kutu, "?")
+        with self.assertRaisesRegex(YhHata, "kişide bekliyor"):
+            hat.risk_ekle(self.ayar, "ses", "soru", "ölçüt")
+        with self.assertRaisesRegex(YhHata, "cevabı bekliyor"):
+            hat.risk_kapat(self.ayar)
+        suzgec.cevap(self.ayar, asama, "deneme ekle: ses tanımayı dene")
+        self.assertIn("red", hat.risk_listesi(self.ayar))
+        with self.assertRaisesRegex(YhHata, "kişi deneme istedi"):
+            hat.risk_kapat(self.ayar)
+        ses = hat.risk_ekle(self.ayar, "ses", "Vosk yeter mi?", "WER < %15")
+        with self.assertRaisesRegex(YhHata, "açık deneme"):
+            hat.risk_kapat(self.ayar)
+        hat.risk_sonuc(self.ayar, ses, "evet", "ölçüm WER 9")
+        self.assertEqual(self.harita().etkin(self.harita().madde(asama)), "x")
+
+    def test_risk_yok_onayla_denemesiz_kapanir(self) -> None:
+        from yolharitasi import suzgec
+
+        _, asama = self.hat_risk_asamasi()
+        hat.risk_yok(self.ayar, "belirsiz karar yok")
+        suzgec.cevap(self.ayar, asama, "onayla")
+        self.assertIn("risk yok: belirsiz karar yok · onay", hat.risk_listesi(self.ayar))
+        self.assertIn("deneme gerekmedi", hat.risk_kapat(self.ayar))
+        m = self.harita().madde(asama)
+        self.assertEqual(self.harita().etkin(m), "x")
+        self.assertIn("kişi: karar K-", str(m.deger("kanit")))
+
 
 if __name__ == "__main__":
     unittest.main()

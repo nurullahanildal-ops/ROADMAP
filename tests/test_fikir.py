@@ -92,6 +92,21 @@ class FikirTesti(KasaTesti):
         kart_doldur(k2.yol, IKI_DEPO)
         self.assertTrue(any("depo sayısı 2 < 5" in e for e in fikir.dogrula(self.ayar, "F-0002", getir=sahte_github)["eksik"]))
 
+    def test_merdiven_erken_durursa_depo_gerekmez(self) -> None:
+        """Merdiven 1-2. basamakta durduysa (projede var / platform yapıyor) dış tarama zorunlu değil (fikir.md)."""
+        k = fikir.ac(self.ayar, "Temizlik", boyut="L")
+        kart_doldur(k.yol, [], yol_secimi="mevcut dosyalar temizlenir")
+        t = k.yol.read_text(encoding="utf-8").replace("boyut: L\n", "boyut: L\nmerdiven: 2\n", 1)
+        k.yol.write_text(t, encoding="utf-8", newline="\n")
+        r = fikir.dogrula(self.ayar, "F-0001", ag="kapali")
+        self.assertFalse(any("depo sayısı" in e for e in r["eksik"]), r["eksik"])
+        self.assertEqual(r["durum"], "kanitli")
+        k2 = fikir.ac(self.ayar, "Yeni yapı", boyut="L")
+        kart_doldur(k2.yol, [])
+        t = k2.yol.read_text(encoding="utf-8").replace("boyut: L\n", "boyut: L\nmerdiven: 3\n", 1)
+        k2.yol.write_text(t, encoding="utf-8", newline="\n")
+        self.assertTrue(any("depo sayısı 0 < 5" in e for e in fikir.dogrula(self.ayar, "F-0002", ag="kapali")["eksik"]))
+
     def test_ag_yoksa_dogrulanmadi_kisiye_duser(self) -> None:
         k = fikir.ac(self.ayar, "Ağsız", boyut="S")
         kart_doldur(k.yol, IKI_DEPO)

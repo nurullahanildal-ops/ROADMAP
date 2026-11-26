@@ -2,7 +2,7 @@
 
 **Amaç:** (amaç cümlesi yok: `.yolharitasi.toml` [proje] amac; kişi onaylar)
 
-**Profil:** Python · manifest 1 · lisans —
+**Profil:** Python · manifest 1 · lisans MIT
 
 **Sözlük:** Amaç, Durum, Kimlik, kullan, Ne zaman, uyarla, Y4, Y5, Y6 ([[Sözlük]])
 

@@ -1897,3 +1897,180 @@ def hesap_uygula(ayar: Ayar) -> str:
     for c in [*liste, lis]:
         bitti(ayar, c.id, kanit)
     return f"{asama.kod} hesap: {', '.join(ne)}; aşama kapandı (yh hat durum)"
+
+
+# --- risk aşaması (MOT-BAS-1n): belirsiz teknik karar için küçük deneme (spike); sonucu karar olur, sonra kod -----------
+
+RISK_TURLERI = {
+    "uyum": "kitaplık / sürüm / platform birlikte çalışır mı (Windows, mobil, tarayıcı)",
+    "basarim": "hız, bellek, gecikme hedefe yeter mi",
+    "entegrasyon": "dış API / servis / donanım beklendiği gibi yanıt verir mi",
+    "veri": "biçim, boyut, kodlama, göç; gerçek veriyle çalışır mı",
+    "secim": "iki aday kitaplık / yaklaşım arasında hangisi",
+}
+SURE_RE = re.compile(r"^\d+\s*(dk|sa|saat|g|gün|gun)$")
+DENEME_KANITI = frozenset({"test", "ölçüm", "dosya", "commit"})
+SONRAKI_RISK = 'sıradaki: denemeyi yap (atılır kod, ürüne girmez), yh hat risk sonuc <ID> --karar "…" --kanit "…"'
+
+
+def _risk_asamasi(h: Harita) -> Any:
+    m = _asama(h, "risk")
+    if m is None:
+        raise YhHata("açık `risk` aşaması yok (yh hat durum)")
+    return m
+
+
+def _deneme_cocuklari(h: Harita, asama: Any, acik: bool = True) -> list[Any]:
+    return [c for c in asama.cocuklar if c.deger("deneme") and (not acik or h.etkin(c) not in BITMIS)]
+
+
+def _alan_koy(ayar: Ayar, kimlik: str, ad: str, deger: str) -> None:
+    from . import olay
+    from .bicim import alan_yaz, not_yaz
+
+    with olay.Kilit(ayar.durum_dizini):
+        mm = Harita.yukle(ayar).madde(kimlik)
+        alan_yaz(mm.alan.satirlar, mm, ad, deger)
+        not_yaz(mm.alan.yol, mm.alan.satirlar)
+
+
+def risk_ekle(ayar: Ayar, konu: str, soru: str, olcut: str, sure: str = "1g") -> str:
+    """Deneme maddesi (aşamanın çocuğu): `deneme:: <konu>`, `soru::`, `olcut::` (neyi görünce evet), `sure::` (zaman kutusu).
+    Aşamanın altında olduğu için kod kapısına takılmaz; deneme kodu atılır, ürün koduna girmez."""
+    from .metin import sade
+
+    konu, soru, olcut, sure = konu.strip().lower(), " ".join(soru.split()), " ".join(olcut.split()), sure.strip().lower()
+    if not re.fullmatch(r"[a-zçğıöşü0-9_-]+", konu):
+        raise YhHata(f"konu tek sözcük olmalı: {konu or '(boş)'}")
+    if not soru:
+        raise YhHata("deneme: --soru gerekli (deneme hangi soruyu cevaplar)")
+    if not olcut:
+        raise YhHata('deneme: --olcut gerekli (neyi görünce evet: ör. "1000 kayıt < 200 ms")')
+    if not SURE_RE.match(sure):
+        raise YhHata(f"süre zaman kutusu olmalı: 30dk | 2sa | 1g ({sure or '(boş)'})")
+    h = Harita.yukle(ayar)
+    asama = _risk_asamasi(h)
+    if asama.kutu == "?":
+        raise YhHata(f"{asama.kod} kişide bekliyor (risk yok sorusu); önce yh cevap")
+    if any(c.deger("deneme") == konu or sade(str(c.deger("soru"))) == sade(soru) for c in _deneme_cocuklari(h, asama)):
+        raise YhHata(f"deneme zaten açık: {konu} (yh hat risk)")
+    alanlar = {"deneme": konu, "soru": soru, "olcut": olcut, "sure": sure}
+    kimlik = ekle(ayar, None, f"Deneme ({konu}): {soru}", ust=asama.id, alanlar=alanlar)
+    return str(Harita.yukle(ayar).madde(kimlik).kod)
+
+
+def risk_sonuc(ayar: Ayar, kimlik: str, karar: str, kanit: str) -> str:
+    """Deneme sonucu: kanıt (test / ölçüm / dosya / commit; yalnız `kişi:` olmaz) önce denetlenir, sonuç karar notu olur
+    (`kaynak: deneme`, konu = deneme konusu), madde kanıt + karar ile kapanır. Son deneme kapanınca aşama kendiliğinden."""
+    from . import kanit as kanit_mod
+    from .bilgi import karar_yaz
+    from .islem import bitti
+
+    karar, kanit = " ".join(karar.split()), kanit.strip()
+    h = Harita.yukle(ayar)
+    asama = _risk_asamasi(h)
+    asama_id = asama.id
+    m = h.madde(kimlik)
+    if not m.deger("deneme") or m.ust is not asama:
+        raise YhHata(f"{m.kod} risk aşamasının deneme maddesi değil (yh hat risk)")
+    if h.etkin(m) in BITMIS:
+        raise YhHata(f"{m.kod} zaten kapandı")
+    if not karar:
+        raise YhHata('sonuç: --karar gerekli (deneme neyi gösterdi, ne seçildi: "evet: X kullanılır")')
+    if not set(kanit_mod.denetle(kanit, ayar.kok)) & DENEME_KANITI:
+        raise YhHata("deneme kanıtı ölçüm / test / dosya / commit olur (yalnız kişi: değil; kanıt uydurulmaz)")
+    gerekce = f"ölçüt: {m.deger('olcut')} · kanıt: {kanit}"
+    k = karar_yaz(ayar, str(m.deger("soru")), karar, "proje", m.id, str(m.deger("deneme")), "deneme", gerekce=gerekce)
+    _alan_koy(ayar, m.id, "karar", k.id)
+    bitti(ayar, m.id, f"{kanit} · karar {k.id}")
+    hh = Harita.yukle(ayar)
+    kalan = len(_deneme_cocuklari(hh, hh.madde(asama_id)))
+    ek = f"{kalan} deneme açık" if kalan else "aşama kapandı (yh hat durum)"
+    return f"{m.kod} deneme kapandı · karar {k.id}: {karar[:80]} · {ek}"
+
+
+def risk_yok(ayar: Ayar, neden: str) -> str:
+    """Deneme gerektiren belirsiz karar yoksa: nedenli soru süzgeçten (otonom kapsam cevaplayabilir; yoksa kişiye, [?])."""
+    from .suzgec import suz
+
+    neden = " ".join(neden.split())
+    if not neden:
+        raise YhHata('risk yok: --neden gerekli (ör. "bütün kitaplıklar önceki projede denendi")')
+    h = Harita.yukle(ayar)
+    asama = _risk_asamasi(h)
+    if _deneme_cocuklari(h, asama, acik=False):
+        raise YhHata(f"{asama.kod} deneme maddesi var; risk yok denemez (yh hat risk)")
+    if asama.kutu == "?":
+        raise YhHata(f"{asama.kod} zaten kişide bekliyor (yh sor bekleyen_sorular)")
+    _alan_koy(ayar, asama.id, "gec", neden)
+    soru = f"Deneme gerektiren belirsiz teknik karar yok ({neden}); risk aşaması denemesiz kapansın mı?"
+    s = suz(ayar, soru, str(asama.kod), ["onayla", "deneme ekle"], "onayla", tur="karar", konu="risk")
+    if s.karar == "SOR":
+        return f"{asama.kod} [?] kişiye: {soru}"
+    _alan_koy(ayar, asama.id, "karar", s.kaynak.split()[0])
+    return f"{asama.kod} {s.karar}: {s.metin} ({s.kaynak}); yh hat risk kapat"
+
+
+def _risk_yok_durumu(ayar: Ayar, asama: Any) -> str:
+    """Denemesiz kapanış: yok | bekliyor | red | onay."""
+    from .bilgi import kararlar_bul
+    from .metin import sade
+
+    if asama.kutu == "?":
+        return "bekliyor"
+    kid = asama.deger("karar")
+    if not asama.deger("gec") or not kid:
+        return "yok"
+    sozler = sade(kararlar_bul(ayar, str(kid)).cevap).split()
+    return "onay" if sozler and sozler[0].strip(".,:;!") in ONAY_DAL else "red"
+
+
+def risk_kapat(ayar: Ayar) -> str:
+    """Denemesiz aşamayı onaylı `risk yok` kararıyla kapatır. Deneme varsa aşama son denemeyle kendiliğinden kapanır."""
+    from .islem import bitti
+
+    h = Harita.yukle(ayar)
+    asama = _risk_asamasi(h)
+    acik = _deneme_cocuklari(h, asama)
+    if acik:
+        raise YhHata(f"açık deneme: {', '.join(str(c.kod) for c in acik)} (yh hat risk sonuc <ID> --karar … --kanit …)")
+    durum = _risk_yok_durumu(ayar, asama)
+    if durum == "yok":
+        raise YhHata('deneme de risk yok kararı da yok: yh hat risk ekle <konu> … | yh hat risk yok --neden "…"')
+    if durum == "bekliyor":
+        raise YhHata(f"{asama.kod} kişi cevabı bekliyor (yh sor bekleyen_sorular)")
+    if durum == "red":
+        raise YhHata("kişi deneme istedi: yh hat risk ekle <konu> --soru … --olcut …")
+    bitti(ayar, asama.id, _karar_kaniti(ayar, str(asama.deger("karar"))))
+    return f"{asama.kod} risk: deneme gerekmedi ({asama.deger('gec')}); aşama kapandı (yh hat durum)"
+
+
+def risk_listesi(ayar: Ayar) -> str:
+    from .bilgi import kararlar_bul
+
+    h = Harita.yukle(ayar)
+    asama = _risk_asamasi(h)
+    liste = _deneme_cocuklari(h, asama, acik=False)
+    satirlar = [f"{asama.kod} risk · {len(liste)} deneme"]
+    for c in liste:
+        e = h.etkin(c)
+        if e in BITMIS and c.deger("karar"):
+            ne = f"karar {c.deger('karar')}: {kararlar_bul(ayar, str(c.deger('karar'))).cevap[:60]}"
+        elif e in BITMIS:
+            ne = "kapandı"
+        else:
+            ne = f"ölçüt: {c.deger('olcut')} · süre {c.deger('sure')}"
+        satirlar.append(f"  [{e if e in BITMIS else c.kutu}] {c.kod} {c.deger('deneme')}: {c.deger('soru')} · {ne}")
+    if liste:
+        if any(h.etkin(c) not in BITMIS for c in liste):
+            satirlar.append(SONRAKI_RISK)
+        return "\n".join(satirlar)
+    durum = _risk_yok_durumu(ayar, asama)
+    if durum != "yok":
+        satirlar.append(f"risk yok: {asama.deger('gec')} · {durum}" + (" · yh hat risk kapat" if durum == "onay" else ""))
+        return "\n".join(satirlar)
+    satirlar.append("deneme yok. Kontrol listesi (kararlar, dallar, indirmeler; cevabı bilinmeyen teknik soru deneme olur):")
+    satirlar += [f"  {t}: {a}" for t, a in RISK_TURLERI.items()]
+    satirlar.append('  yh hat risk ekle <konu> --soru "…" --olcut "neyi görünce evet" [--sure 30dk|2sa|1g]')
+    satirlar.append('  hiçbiri yoksa: yh hat risk yok --neden "…"')
+    return "\n".join(satirlar)

@@ -71,6 +71,9 @@ BILINEN_ALANLAR = frozenset(
         "maliyet",
         "gizli",
         "lisans",
+        "deneme",
+        "olcut",
+        "sure",
     }
 )
 

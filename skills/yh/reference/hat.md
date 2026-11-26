@@ -107,6 +107,22 @@ Hepsi tek onayla, her zaman kişiye (§8). Gizli bilginin değeri hiçbir yere y
 5. `yh hat hesap uygula`: eksik adlar `.env.example`'a, `.env` `.gitignore`'a (git dışı değilse), lisans `[proje] lisans`'a;
    lisans dosyası yoksa (kapalı değilse) `iskelet:: lisans` maddesi açılır. Kalemler `kişi: onay K-NNNN` kanıtıyla kapanır.
 
+## risk: risk ve deneme (dokuzuncu aşama)
+
+Cevabı bilinmeyen teknik soru (sürüm uyumu, başarım, dış API, gerçek veri, iki aday arasında seçim) kod planına girmeden önce
+küçük denemeyle (spike) cevaplanır. Deneme maddeleri aşamanın altındadır, kod kapısına takılmaz. Deneme kodu atılır (geçici
+klasör), ürün koduna girmez; ürün kodu sonucun kararıyla `maddeler` aşamasında planlanır.
+
+1. `yh hat risk`: denemeler, ölçütleri, süreleri, kararları. Boşsa kontrol listesi (uyum, basarim, entegrasyon, veri, secim);
+   kararlar, dallar ve indirmeler gözden geçirilir.
+2. `yh hat risk ekle <konu> --soru "…" --olcut "neyi görünce evet" [--sure 30dk|2sa|1g]`: konu tek sözcük, süre zaman kutusu
+   (varsayılan 1g). Süre biterse sonuç olduğu gibi yazılır (ör. "hayır: B adayına geç").
+3. Denemeyi yap, `yh hat risk sonuc <ID> --karar "evet: X kullanılır" --kanit "ölçüm … sayı | test N/N | dosya: yol | SHA"`.
+   Yalnız `kişi:` kanıtı reddedilir. Sonuç karar notu olur (`kaynak: deneme`, konu = deneme konusu), madde kanıt + karar ile
+   kapanır, son deneme aşamayı kapatır. Sonuç önceki bir kararı (dil, altyapı) bozuyorsa `yh sor --kisiye … --dugum <ID>`.
+4. Deneme gerekmiyorsa `yh hat risk yok --neden "…"`: süzgeçten (otonom kapsam yoksa kişiye, aşama `[?]`). Onaydan sonra
+   `yh hat risk kapat`; kişi "deneme ekle" derse `ekle` ile sürer.
+
 ## maddeler: alt dallar ve maddeler (onuncu aşama)
 
 Ana dal sırayla: bir dalın ağacı kurulur, kişi onaylar, sonra sıradaki dal. Alt dal = dal notunun üst düzey maddesi (`1`),
@@ -155,7 +171,7 @@ Faz dal değildir: faz zaman ekseni (kilometre taşı), dal konu ekseni (kategor
 
 ## Sonraki aşamalar
 
-risk · kapanis: her biri MOT-BAS-1n … 1o ile buraya yazılır. Kapanış kişi onayıyla (`onay::`) biter, kod kapısı açılır:
+kapanis: MOT-BAS-1o ile buraya yazılır. Kapanış kişi onayıyla (`onay::`) biter, kod kapısı açılır:
 onay yoksa `bitti` reddedilir (kişi onaylayınca `yh ayarla <ID> onay "kişi <tarih>" --neden …`, sonra `basla` +
 `bitti`).
 

@@ -340,3 +340,43 @@
 {"zaman": "2026-11-26T22:14:55+03:00", "olay": "ekle", "id": "yay-her-1k", "ust": "yay-her-1", "bulundu": null}
 {"zaman": "2026-11-26T22:14:55+03:00", "olay": "ekle", "id": "yay-her-1l", "ust": "yay-her-1", "bulundu": null}
 {"zaman": "2026-11-26T22:15:02+03:00", "olay": "ekle", "id": "yay-her-1m", "ust": "yay-her-1", "bulundu": null}
+{"zaman": "2026-11-26T22:16:28+03:00", "olay": "sorun", "sorun": "S-0001", "id": "mot-gor-2f", "tur": "karar", "cozum_id": null}
+{"zaman": "2026-11-26T22:16:28+03:00", "olay": "sorun", "sorun": "S-0002", "id": "mot-kos-4", "tur": "karar", "cozum_id": null}
+{"zaman": "2026-11-26T22:16:28+03:00", "olay": "sorun", "sorun": "S-0003", "id": "mot-kos-13", "tur": "karar", "cozum_id": null}
+{"zaman": "2026-11-26T22:16:28+03:00", "olay": "sorun", "sorun": "S-0004", "id": "ekl-kur-1h", "tur": "karar", "cozum_id": null}
+{"zaman": "2026-11-26T22:16:28+03:00", "olay": "sorun", "sorun": "S-0005", "id": "pil-vz-3", "tur": "karar", "cozum_id": null}
+{"zaman": "2026-11-26T22:16:28+03:00", "olay": "kos_askiya", "maddeler": "MOT-GOR-2f, MOT-KOS-4, MOT-KOS-13, EKL-KUR-1h, PIL-VZ-3"}
+{"zaman": "2026-11-26T22:16:28+03:00", "olay": "basla", "id": "mot-bas-1n", "zorla": null}
+{"zaman": "2026-11-26T22:23:15+03:00", "olay": "bitti", "id": "mot-bas-1n", "kanit": "test 174/174 (yeni test_hat 3: risk deneme kanıtla karar olur + aşama kendiliğinden kapanır, risk yok kişiye red deneme ister, risk yok onayla kapanır; test_uctan_uca risk adımı CLI ekle + sonuc); ruff check temiz; mypy temiz; yh dogrula 0 hata; yeni komut yh hat risk ekle/sonuc/yok/kapat; dosya: motor/yolharitasi/hat.py, dosya: motor/yolharitasi/cli.py, dosya: motor/yolharitasi/bicim.py, dosya: tests/test_hat.py, dosya: tests/test_uctan_uca.py, dosya: skills/yh/reference/hat.md, dosya: docs/TASARIM.md; commit yok", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null}
+{"zaman": "2026-11-26T22:23:23+03:00", "olay": "kos_kaydet", "id": "mot-bas-1n", "sonuc": "tamam", "ozet": "durum: bitti. MOT-BAS-1n kapandı. 174 testin hepsi geçiyor, `ruff check` ve `mypy` temiz, `yh dogrula` 0 hata. | yapılan: yeni komut `yh hat risk ekle | sonuc | yok | kapat`. Deneme maddeleri risk aşamasının altında durduğu için kod kapısına takılmıyor. `sonuc` kanıtı ölçüm, test, dosya ya da commit ister; yalnız `kişi:` kanıtı reddedilir. Sonuç `kaynak: deneme` karar notuna yazılır, son deneme ka"}
+{"zaman": "2026-11-26T22:23:23+03:00", "olay": "kos_sur_tur", "id": "mot-bas-1n", "sonuc": "TAMAM"}
+{"zaman": "2026-11-26T22:23:23+03:00", "olay": "kos_sur_bitti", "neden": "DUR azami tur doldu"}
+{"zaman": "2026-11-26T22:23:31+03:00", "olay": "soru", "id": null, "neden": "fikir: maddesiz, aynı turda"}
+{"zaman": "2026-11-26T22:23:31+03:00", "olay": "soru", "id": null, "neden": "fikir: maddesiz, aynı turda"}
+{"zaman": "2026-11-26T22:23:31+03:00", "olay": "soru", "id": null, "neden": "fikir: maddesiz, aynı turda"}
+{"zaman": "2026-11-26T22:28:06+03:00", "olay": "karar", "karar": "K-0018", "id": null, "kaynak": "kisi", "kapsam": "proje"}
+{"zaman": "2026-11-26T22:28:06+03:00", "olay": "karar", "karar": "K-0019", "id": null, "kaynak": "kisi", "kapsam": "proje"}
+{"zaman": "2026-11-26T22:28:06+03:00", "olay": "karar", "karar": "K-0020", "id": null, "kaynak": "kisi", "kapsam": "proje"}
+{"zaman": "2026-11-26T22:28:06+03:00", "olay": "karar", "karar": "K-0021", "id": null, "kaynak": "kisi", "kapsam": "proje"}
+{"zaman": "2026-11-26T22:28:07+03:00", "olay": "karar", "karar": "K-0022", "id": null, "kaynak": "kisi", "kapsam": "proje"}
+{"zaman": "2026-11-26T22:28:13+03:00", "olay": "fikir", "fikir": "F-0004", "kaynak": "kisi"}
+{"zaman": "2026-11-26T22:29:26+03:00", "olay": "fikir_dogrula", "fikir": "F-0004", "durum": "arastiriliyor", "eksik": 1, "dogrulanmadi": false}
+{"zaman": "2026-11-26T22:30:12+03:00", "olay": "fikir_dogrula", "fikir": "F-0004", "durum": "kanitli", "eksik": 0, "dogrulanmadi": false}
+{"zaman": "2026-11-26T22:30:12+03:00", "olay": "ekle", "id": "yay-her-2", "ust": null, "bulundu": null}
+{"zaman": "2026-11-26T22:30:12+03:00", "olay": "ekle", "id": "yay-her-2a", "ust": "yay-her-2", "bulundu": null}
+{"zaman": "2026-11-26T22:30:12+03:00", "olay": "ekle", "id": "yay-her-2b", "ust": "yay-her-2", "bulundu": null}
+{"zaman": "2026-11-26T22:30:12+03:00", "olay": "ekle", "id": "yay-her-2c", "ust": "yay-her-2", "bulundu": null}
+{"zaman": "2026-11-26T22:30:12+03:00", "olay": "ekle", "id": "yay-her-2d", "ust": "yay-her-2", "bulundu": null}
+{"zaman": "2026-11-26T22:30:12+03:00", "olay": "ekle", "id": "yay-her-2e", "ust": "yay-her-2", "bulundu": null}
+{"zaman": "2026-11-26T22:30:12+03:00", "olay": "ekle", "id": "yay-her-2f", "ust": "yay-her-2", "bulundu": null}
+{"zaman": "2026-11-26T22:30:12+03:00", "olay": "ekle", "id": "yay-her-2g", "ust": "yay-her-2", "bulundu": null}
+{"zaman": "2026-11-26T22:30:12+03:00", "olay": "ekle", "id": "yay-her-2h", "ust": "yay-her-2", "bulundu": null}
+{"zaman": "2026-11-26T22:30:12+03:00", "olay": "ekle", "id": "yay-her-3", "ust": null, "bulundu": null}
+{"zaman": "2026-11-26T22:30:12+03:00", "olay": "fikir_yerlesti", "fikir": "F-0004", "alan": "YAY-HER", "maddeler": ["YAY-HER-2", "YAY-HER-2a", "YAY-HER-2b", "YAY-HER-2c", "YAY-HER-2d", "YAY-HER-2e", "YAY-HER-2f", "YAY-HER-2g", "YAY-HER-2h", "YAY-HER-3"]}
+{"zaman": "2026-11-26T22:30:33+03:00", "olay": "yeniden_kucuk", "id": "yay-her-2h", "islem": "bagla", "deger": "yay-her-1c", "neden": "bekçi testi VAREZ adaptörü motordan çıkınca açılır"}
+{"zaman": "2026-11-26T22:30:33+03:00", "olay": "yeniden_kucuk", "id": "yay-her-3", "islem": "bagla", "deger": "yay-her-2", "neden": "yeni temiz repo VAREZ temizliğinden sonra (K-0018)"}
+{"zaman": "2026-11-26T22:30:33+03:00", "olay": "yeniden_kucuk", "id": "yay-her-1m", "islem": "bagla", "deger": "yay-her-3", "neden": "tarayıcıyla paylaşım yeni temiz repoyu yayınlar"}
+{"zaman": "2026-11-26T22:30:34+03:00", "olay": "iptal", "id": "yay-her-1b", "neden": "F-0004 ile değişti: repo kendisi skill, yeni temiz repo YAY-HER-3 (K-0018)"}
+{"zaman": "2026-11-26T22:30:34+03:00", "olay": "bitti", "id": "yay-her-1j", "kanit": "kişi: İngilizce motor çıktısı kapsam dışı (K-0022)", "tur": ["kişi"], "dogrulama": 0, "komutlar": null}
+{"zaman": "2026-11-26T22:30:34+03:00", "olay": "bitti", "id": "yay-her-1f", "kanit": "kişi: MIT (K-0021); LICENSE + plugin.json license MIT", "tur": ["kişi"], "dogrulama": 0, "komutlar": null}
+{"zaman": "2026-11-26T22:32:00+03:00", "olay": "devir", "model": "opus", "sohbet": "YENİ", "siradaki": "yay-her-2a"}

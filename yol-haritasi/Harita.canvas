@@ -17,7 +17,7 @@
    "width": 260,
    "height": 60,
    "file": "yol-haritasi/kategoriler/Motor.md",
-   "color": "5"
+   "color": "6"
   },
   {
    "id": "k0a0",
@@ -27,7 +27,7 @@
    "width": 260,
    "height": 60,
    "file": "yol-haritasi/alanlar/Motor/Başlangıç hattı.md",
-   "color": "5"
+   "color": "3"
   },
   {
    "id": "k0a1",
@@ -47,7 +47,7 @@
    "width": 260,
    "height": 60,
    "file": "yol-haritasi/alanlar/Motor/Bilgi katmanı ve görünüm.md",
-   "color": "3"
+   "color": "6"
   },
   {
    "id": "k0a3",
@@ -57,7 +57,7 @@
    "width": 260,
    "height": 60,
    "file": "yol-haritasi/alanlar/Motor/Plan yürütücü.md",
-   "color": "3"
+   "color": "6"
   },
   {
    "id": "k0a4",
@@ -77,7 +77,7 @@
    "width": 260,
    "height": 60,
    "file": "yol-haritasi/kategoriler/Eklenti.md",
-   "color": "3"
+   "color": "6"
   },
   {
    "id": "k1a0",
@@ -87,7 +87,7 @@
    "width": 260,
    "height": 60,
    "file": "yol-haritasi/alanlar/Eklenti/Eklenti ve kurulum.md",
-   "color": "3"
+   "color": "6"
   },
   {
    "id": "k2",
@@ -97,7 +97,7 @@
    "width": 260,
    "height": 60,
    "file": "yol-haritasi/kategoriler/Pilot VAREZ.md",
-   "color": "3"
+   "color": "6"
   },
   {
    "id": "k2a0",
@@ -107,7 +107,7 @@
    "width": 260,
    "height": 60,
    "file": "yol-haritasi/alanlar/Pilot VAREZ/VAREZ pilotu.md",
-   "color": "3"
+   "color": "6"
   },
   {
    "id": "k3",
@@ -116,7 +116,8 @@
    "y": 180,
    "width": 260,
    "height": 60,
-   "file": "yol-haritasi/kategoriler/Yayın.md"
+   "file": "yol-haritasi/kategoriler/Yayın.md",
+   "color": "5"
   },
   {
    "id": "k3a0",
@@ -125,7 +126,8 @@
    "y": 360,
    "width": 260,
    "height": 60,
-   "file": "yol-haritasi/alanlar/Yayın/Herkese açık sürüm.md"
+   "file": "yol-haritasi/alanlar/Yayın/Herkese açık sürüm.md",
+   "color": "5"
   }
  ],
  "edges": [
