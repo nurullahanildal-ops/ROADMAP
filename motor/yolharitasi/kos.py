@@ -25,7 +25,8 @@ from .bicim import BITMIS, Madde
 from .devir import KADEMELER, baglam_oku, efor_sec
 from .harita import Harita
 
-PAKET_SINIRI = 2048
+PAKET_SINIRI = 4096
+BAGLAM_SINIRI = 1400
 DENEME_SINIRI = 2
 
 
@@ -198,6 +199,113 @@ def yurut(ayar: Ayar, kimlik: str, oturum: str) -> str:
     return f"{m.kod} {yurut_satiri(model, efor, oturum)}"
 
 
+def _kaynak_baglari(h: Harita, m: Madde) -> list[str]:
+    """Maddenin `kaynak::` bağları; yoksa atanınki; o da yoksa alan notunun ortak kaynağı."""
+    def baglar(x: Madde) -> list[str]:
+        v = x.alanlar.get("kaynak", []) or ([x.alan.on_str("kaynak")] if x.alan.on_str("kaynak") else [])
+        return [b for s in v for b in re.findall(r"\[\[([^\]]+)\]\]", s)]
+
+    for x in [m, *h.atalar(m)]:
+        if bag := baglar(x):
+            return bag
+    sayim: dict[str, int] = {}  # hiçbiri yoksa aynı alan notunun en çok anılan kaynağı
+    for x in h.maddeler.values():
+        if x.alan is m.alan:
+            for b in baglar(x):
+                sayim[b] = sayim.get(b, 0) + 1
+    return [max(sayim, key=lambda b: sayim[b])] if sayim else []
+
+
+def _bolum_ozeti(ayar: Ayar, dizin: dict[str, Any], ad: str, bolum: str = "") -> tuple[Path, str] | None:
+    """(belge yolu, 'başlık — ilk cümle') ya da None. Önce belge dizini, sonra harita klasörü (fikirler); ad kesik olabilir."""
+    from .katman import bolumler
+
+    yol = next((ayar.kok / g for g in dizin if Path(g).stem == ad), None)
+    if yol is None and ad:
+        yol = next((p for p in sorted(ayar.harita.rglob(f"{ad}*.md")) if p.is_file()), None)
+    if yol is None:
+        return None
+    bol = bolumler(yol.read_text(encoding="utf-8"))
+    if not bol:
+        return None
+    b = next((x for x in bol if bolum and bolum in x["baslik"]), bol[0])
+    return yol, f"{b['baslik'][:60]} — {b['ozet']}".rstrip(" —")
+
+
+def _kod_yerleri(ayar: Ayar, m: Madde, sinir: int = 8) -> str:
+    """Maddenin .py dosyalarında başlık / kabul sözcüğüne uyan fonksiyonların `dosya:satır ad` yerleri."""
+    import ast
+
+    from .sira import dosyalar
+
+    kelimeler = re.findall(r"[a-zçğıöşü]{4,}", " ".join([m.baslik, *m.alanlar.get("kabul", [])]).lower())
+    tam, kok = set(kelimeler), {w[:6] for w in kelimeler if len(w) >= 7}
+    bulunan: list[tuple[int, str]] = []
+    for g in dosyalar(m):
+        yol = ayar.kok / g
+        if yol.suffix != ".py" or not yol.is_file():
+            continue
+        try:
+            agac = ast.parse(yol.read_text(encoding="utf-8"))
+        except (SyntaxError, ValueError):
+            continue
+        test = "tests/" in g.replace("\\", "/") or yol.name.startswith("test_")
+        for d in ast.walk(agac):
+            if isinstance(d, ast.FunctionDef | ast.ClassDef):
+                tl = [t for t in d.name.lower().split("_") if len(t) >= 4 and t != "test"]
+                puan = 2 * sum(t in tam for t in tl) + sum(len(t) >= 6 and t[:6] in kok for t in tl)
+                if puan:
+                    bulunan.append((puan - (100 if test else 0), f"{Path(g).name}:{d.lineno} {d.name}"))
+    bulunan.sort(key=lambda x: -x[0])
+    return " · ".join(y for _, y in bulunan[:sinir])
+
+
+def baglam(ayar: Ayar, h: Harita, m: Madde) -> list[str]:
+    """Paketin bağlam satırları (alt ajan keşif okuması yapmasın): kaynak fikir / TASARIM § özeti, fonksiyon yerleri."""
+    from .katman import belge_dizini, bolumler
+
+    try:
+        dizin = belge_dizini(ayar)["dosyalar"]
+    except OSError:
+        return []
+    satirlar: list[str] = []
+    fikirden: list[str] = []
+    for bag in _kaynak_baglari(h, m):
+        ad, _, bolum = bag.split("|")[0].partition("#")
+        o = _bolum_ozeti(ayar, dizin, ad.strip(), bolum.strip())
+        if o is None:
+            continue
+        belge, ozet = o
+        fikir = belge.stem.startswith("F-")
+        satirlar.append(f"{'fikir' if fikir else belge.stem[:20]}: {ozet}"[:300])
+        if fikir:  # fikrin en çok andığı TASARIM § numaraları
+            sayim: dict[str, int] = {}
+            for n in re.findall(r"§\s?(\d+)", belge.read_text(encoding="utf-8")):
+                sayim[n] = sayim.get(n, 0) + 1
+            fikirden += sorted(sayim, key=lambda n: -sayim[n])[:2]
+    metin = " ".join([m.baslik, *(v for vs in m.alanlar.values() for v in vs)])
+    yol = ayar.kok / "docs" / "TASARIM.md"
+    tas = bolumler(yol.read_text(encoding="utf-8")) if yol.is_file() else []
+    goruldu: list[str] = []
+    for n in re.findall(r"§\s?(\d+)", metin) + fikirden:
+        if not tas or n in goruldu or len(goruldu) >= 2:
+            continue
+        b = next((x for x in tas if x["seviye"] == 2 and re.match(rf"{n}\.\s", x["baslik"])), None)
+        if b:
+            goruldu.append(n)
+            satirlar.append(f"TASARIM §{n}: {b['baslik'][:60]} — {b['ozet']}"[:300])
+    if yerler := _kod_yerleri(ayar, m):
+        satirlar.append(f"yerler: {yerler}")
+    sonuc: list[str] = []
+    boy = 0
+    for s in satirlar:
+        boy += len(s.encode("utf-8")) + 1
+        if boy > BAGLAM_SINIRI:
+            break
+        sonuc.append(s)
+    return sonuc
+
+
 def paket(ayar: Ayar, h: Harita, m: Madde, oturum: str = "") -> str:
     from .katman import dersler
     from .sira import dosyalar
@@ -218,7 +326,8 @@ def paket(ayar: Ayar, h: Harita, m: Madde, oturum: str = "") -> str:
             st.append(f"{ad}: {v}")
     for d in dersler(ayar, dosyalar(m)):
         st.append(f"ders: {d}")
-    tarif = ayar.ham.get("tarif", {})
+    st += [f"bağlam {x}" for x in baglam(ayar, h, m)]
+    tarif =ayar.ham.get("tarif", {})
     if tarif:
         st.append("komutlar: " + " · ".join(f"{k}: {v}" for k, v in tarif.items()))
     n = denemeler(ayar, m.id)

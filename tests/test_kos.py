@@ -768,6 +768,36 @@ class KosTesti(KasaTesti):
         self._git("init", "-q", "-b", "main")
         self.assertIsNone(kos.gece_dali(self.ayar), "commit yok (HEAD yok): sessiz")
 
+    def test_paket_baglami_fikir_tasarim_ve_fonksiyon_yeri(self) -> None:
+        (self.ayar.harita / "fikirler").mkdir(exist_ok=True)
+        (self.ayar.harita / "fikirler" / "F-0900 Örnek fikir.md").write_text(
+            "# Örnek fikir\n\nBu fikir paketleri hızlandırır. Bkz. §3 ve §3.\n", encoding="utf-8"
+        )
+        (self.ayar.kok / "docs").mkdir(exist_ok=True)
+        (self.ayar.kok / "docs" / "TASARIM.md").write_text(
+            "# T\n\n## 3. Örnek bölüm\n\nÜçüncü bölümün özeti budur.\n\n## 4. Öteki\n\nBaşka.\n", encoding="utf-8"
+        )
+        (self.ayar.kok / "modul.py").write_text("import os\n\n\ndef paketle():\n    return 1\n", encoding="utf-8")
+        kimlik = islem.ekle(
+            self.ayar,
+            "BE-KOS",
+            "Paketle işi",
+            alanlar={"kaynak": "[[F-0900 Örnek fikir]]", "dosyalar": "modul.py", "kabul": "paketle çalışır"},
+        )
+        h = self.harita()
+        satirlar = kos.baglam(self.ayar, h, h.madde(kimlik))
+        metin = "\n".join(satirlar)
+        self.assertIn("fikir: Örnek fikir", metin)
+        self.assertIn("TASARIM §3: 3. Örnek bölüm", metin)
+        self.assertNotIn("§4", metin)
+        self.assertIn("modul.py:4 paketle", metin)
+        p = kos.sonraki(self.ayar)  # önce gelen madde başka; bağlam satırı pakete girer
+        self.assertLessEqual(len(p.encode("utf-8")), kos.PAKET_SINIRI)
+        self.assertEqual(kos.PAKET_SINIRI, 4096)
+        self.assertLessEqual(sum(len(s.encode("utf-8")) + 1 for s in satirlar), kos.BAGLAM_SINIRI)
+        self.assertIn("kapanış: yh bitti", kos.paket(self.ayar, h, h.madde(kimlik)), "kapanış satırı kesilmez")
+        self.assertIn("bağlam fikir:", kos.paket(self.ayar, h, h.madde(kimlik)))
+
 
 if __name__ == "__main__":
     unittest.main()

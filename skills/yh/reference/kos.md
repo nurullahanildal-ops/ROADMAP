@@ -29,6 +29,9 @@ ayrıca bağlam ölçümü bozulur). Model paketten kesin uygulanır; efor "en i
 3. Alt ajanın ≤ 5 satırlık sonucu → `yh kos kaydet <ID> --ozet "<sonuç>"`. `TAMAM` → 1. `TEKRAR` → aynı madde bir kez daha
    (efor +1). `DUR` → dur.
 4. Ana sohbete yalnız paket + 5 satır girer; dosya okuma, test çıktısı alt ajanda kalır.
+5. Paket ≤ 4 KB ve bağlamı taşır (`bağlam …` satırları, ≤ 1,4 KB): kaynak fikrin özeti, fikrin andığı TASARIM § başlık +
+   ilk cümle (en çok 2), maddenin `.py` dosyalarında başlık / kabul sözcüğüne uyan fonksiyonların `dosya:satır ad` yerleri.
+   Alt ajan bunlar için keşif okuması yapmaz; yalnız `yerler:` satırındaki satıra gider.
 
 ## Gece sürücüsü (`yh kos sur`, MOT-KOS-10)
 

@@ -197,11 +197,12 @@ Amaç: Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar dur
     - oncelik:: P0
     - dosyalar:: motor/yolharitasi/kos.py,skills/yh/reference/kos.md,commands/yh-kos.md,tests/test_kos.py
     - kanit:: test: tests.test_kos 41/41 OK (yeni test_sozlesme_okuma_kurallari_kos_md_ile_ayni); ruff + mypy temiz; dosya: motor/yolharitasi/kos.py
-  - [ ] **23d** Paket bağlamı motordan: kos sonraki paketine ilgili TASARIM § özeti, kod haritasından maddenin dosyalarındaki fonksiyonların dosya:satır yerleri ve kaynak fikrin kısa özeti girer; alt ajan keşif okuması yapmaz [id:: mot-kos-23d] ^mot-kos-23d
+  - [x] **23d** Paket bağlamı motordan: kos sonraki paketine ilgili TASARIM § özeti, kod haritasından maddenin dosyalarındaki fonksiyonların dosya:satır yerleri ve kaynak fikrin kısa özeti girer; alt ajan keşif okuması yapmaz [id:: mot-kos-23d] ^mot-kos-23d
     - kabul:: paket ≤ 4 KB kalır; paket testi bölümleri doğrular; gerçek bir maddede 23a ölçümüyle okuma çağrısı ve girdi token'ı öncekinden az
     - boyut:: M
     - oncelik:: P0
     - dosyalar:: motor/yolharitasi/kos.py,tests/test_kos.py,skills/yh/reference/kos.md
+    - kanit:: test 236/236 (yeni: test_paket_baglami_fikir_tasarim_ve_fonksiyon_yeri: fikir özeti, TASARIM § özeti, fonksiyon yeri, paket ≤ 4096, kapanış satırı kesilmez); ruff + mypy temiz; gerçek MOT-KOS-23d paketi 1936 B (önce 1107 B), bağlam fikir + TASARIM + yerler satırı taşır; dosya: motor/yolharitasi/kos.py, tests/test_kos.py, skills/yh/reference/kos.md. DOĞRULANMADI: gerçek maddede 23a ölçümüyle okuma çağrısı / girdi token'ı önce-sonra (ağ + maliyet, kişi başlatır). Not: fikirden seçilen § en çok anılana göre; F-0003 için §8/§9 seçti, §26 değil
   - [ ] **23e** Büyük madde önce bölünür: boyut:: L ya da 23a ölçümünde 25 çağrıyı aşmış türdeki yaprak madde için kos sonraki önce 'böl' paketi verir (alt ajan yalnız a/b/c alt maddeleri yazar, kod yazmaz), sonra alt maddeler sürer [id:: mot-kos-23e] [dependsOn:: mot-kos-23a] ^mot-kos-23e
     - kabul:: böl paketi testli; bölünen maddenin alt maddeleri kabul / dosyalar taşır; gözetimsiz kipte de çalışır
     - boyut:: M
