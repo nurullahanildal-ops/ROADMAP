@@ -13,8 +13,9 @@ Amaç: Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala: motor ta
     - kaynak:: [[F-0009 yh-sorgula yanlış kararı kod yazılmadan yakala]]
   - [ ] **1b** Motor taraması: A–I geçişleri, önem, en çok 50 bulgu, _durum/sorgu.json + sorgu olayı (test) [id:: mot-srg-1b] ^mot-srg-1b
     - kaynak:: [[F-0009 yh-sorgula yanlış kararı kod yazılmadan yakala]]
-  - [ ] **1c** Anlam paketi + mercekler: yük taşıyan seçim ≤ 4 KB; amaç uyumu, ön-ölüm, varsayım saldırısı; alt ajan; kanıtsız bulgu düşer [id:: mot-srg-1c] ^mot-srg-1c
+  - [x] **1c** Anlam paketi + mercekler: yük taşıyan seçim ≤ 4 KB; amaç uyumu, ön-ölüm, varsayım saldırısı; alt ajan; kanıtsız bulgu düşer [id:: mot-srg-1c] ^mot-srg-1c
     - kaynak:: [[F-0009 yh-sorgula yanlış kararı kod yazılmadan yakala]]
+    - kanit:: sorgu_paket.py: yuk_tasiyan 8, paket<=4096 bayt, 3 mercek, ajan_istemi, kanıtsız bulgu düşer, sıfırda 1 kez yeniden bak; tests/test_sorgu_paket.py 7/7; ruff+mypy temiz; tam takımda tek hata test_devir.test_kendi_haritasi, değişiklikten önce de var
   - [ ] **1d** Yarım proje modu: 2d sonrası sorgu MOT-BAS-10'un 3 sorusunu çalıştırır; 2e ondan sonra [id:: mot-srg-1d] ^mot-srg-1d
     - kaynak:: [[F-0009 yh-sorgula yanlış kararı kod yazılmadan yakala]]
   - [ ] **1e** Düzeltme: mekanik yama; anlam en çok 5 soru (Etki × Belirsizlik, önerili); yerine:: karar; bulundu:: madde; kisi:: karar (test) [id:: mot-srg-1e] ^mot-srg-1e

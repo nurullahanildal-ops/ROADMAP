@@ -1,0 +1,72 @@
+from __future__ import annotations
+
+import json
+import unittest
+
+from tests.ornek import KasaTesti
+from yolharitasi import bilgi, sorgu_paket
+
+
+class SorguPaketTesti(KasaTesti):
+    def test_yuk_tasiyan_bagli_maddeyi_one_alir(self) -> None:
+        yuk = sorgu_paket.yuk_tasiyan(self.ayar, self.harita())
+        self.assertTrue(any(a["tur"] == "madde" and a["id"] == "BE-SES-2" for a in yuk), yuk)
+        self.assertLessEqual(len(yuk), sorgu_paket.YUK_SAYISI)
+
+    def test_paket_dort_kb_sinirinda(self) -> None:
+        bulgular = [
+            {"id": f"B{i}", "onem": "ORTA", "ozet": "çok uzun özet " * 40, "kanit": "yol-haritasi/x.md:1"} for i in range(60)
+        ]
+        for i in range(20):
+            bilgi.karar_yaz(self.ayar, f"Soru {i} " + "uzun " * 60, "cevap " * 60, kapsam="proje")
+        p = sorgu_paket.paket(self.ayar, self.harita(), bulgular)
+        self.assertLessEqual(len(p.encode("utf-8")), sorgu_paket.SINIR)
+        for ad in sorgu_paket.MERCEKLER:
+            self.assertIn(ad, p)
+
+    def test_paket_onemli_bulgu_once(self) -> None:
+        b = [
+            {"id": "D", "onem": "DÜŞÜK", "ozet": "küçük", "kanit": "a:1"},
+            {"id": "K", "onem": "KRİTİK", "ozet": "büyük", "kanit": "a:1"},
+        ]
+        p = sorgu_paket.paket(self.ayar, self.harita(), b)
+        self.assertLess(p.index("[KRİTİK]"), p.index("[DÜŞÜK]"))
+
+    def test_kanitsiz_bulgu_duser(self) -> None:
+        dosya = "yol-haritasi/alanlar/Backend-Çekirdek/Ses yolu.md"
+        iyi = {"mercek": "amac", "onem": "YÜKSEK", "ozet": "çelişki", "kanit": f"{dosya}:3"}
+        r = sorgu_paket.incele(
+            self.ayar,
+            [
+                iyi,
+                {**iyi, "kanit": ""},
+                {**iyi, "kanit": "yol-haritasi/yok.md:1"},
+                {**iyi, "kanit": f"{dosya}:999"},
+                {**iyi, "kanit": "../disari.md:1"},
+                {**iyi, "mercek": "uydurma"},
+            ],
+        )
+        self.assertEqual(len(r["bulgular"]), 1)
+        self.assertEqual(len(r["dusen"]), 5)
+        self.assertFalse(r["yeniden_bak"])
+
+    def test_sifir_bulguda_bir_kez_yeniden_bak(self) -> None:
+        r = sorgu_paket.incele(self.ayar, [])
+        self.assertTrue(r["yeniden_bak"])
+        r2 = sorgu_paket.incele(self.ayar, [], ikinci_tur=[])
+        self.assertFalse(r2["yeniden_bak"], "ikinci turdan sonra tekrar istenmez")
+
+    def test_ajan_ciktisi_cit_icinden_okunur(self) -> None:
+        cikti = "Bulgular:\n```json\n" + json.dumps([{"mercek": "amac"}]) + "\n```"
+        self.assertEqual(sorgu_paket.bulgulari_oku(cikti), [{"mercek": "amac"}])
+        self.assertEqual(sorgu_paket.bulgulari_oku("hiçbir şey"), [])
+        self.assertEqual(sorgu_paket.bulgulari_oku("[bozuk"), [])
+
+    def test_istem_paketi_ve_kurali_tasir(self) -> None:
+        i = sorgu_paket.ajan_istemi("PAKET")
+        self.assertIn("PAKET", i)
+        self.assertIn("dosya:satır", i)
+
+
+if __name__ == "__main__":
+    unittest.main()
