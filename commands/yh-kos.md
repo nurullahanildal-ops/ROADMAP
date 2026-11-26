@@ -14,7 +14,7 @@ Döngü (kişi bu komutla alt ajan model + eforunu açıkça istedi). Bu sohbeti
    sonucu 5 satır yaz, 3'e geç. `yürüt: alt ajan` → Agent: `subagent_type` general-purpose, `model` ve `effort` paketteki değerler, istem = paket + kos.md "Alt ajan
    sözleşmesi" bölümü; istemin ilk satırı `[ctx:atla]` (context-mode kancası istemi değiştirmez, auto mod tek seferde
    onaylar; kişi yokken zincir takılmaz). Sonucu bekle. Alt ajan başka ajan başlatmaz.
-3. `yh kos kaydet <ID> --ozet "<alt ajanın 5 satırı>"`. `TAMAM` → 1. `TEKRAR …` → 2 (yeni model / eforla). `DUR` → 4.
+3. `yh kos kaydet <ID> --ozet "<alt ajanın 5 satırı>"`. `TAMAM` → 1. `TEKRAR …` → `devam: aynı ajan` ise 2'de yeni ajan açma, aynı alt ajana SendMessage ile devam et; `devam: yeni ajan` ise 2 (yeni model / eforla). `DUR` → 4.
    Her turda kişiye tek satır: `<ID> TAMAM | TEKRAR | DUR`.
 4. Dur: bekleyen sorular tek turda (`yh sor bekleyen_sorular`), sonra `yh devir` çıktısı olduğu gibi.
 

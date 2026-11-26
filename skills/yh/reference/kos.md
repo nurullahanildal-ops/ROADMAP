@@ -27,7 +27,8 @@ ayrıca bağlam ölçümü bozulur). Model paketten kesin uygulanır; efor "en i
    `[ctx:atla]`: context-mode kancası Agent istemini değiştirince auto mod onayı düşer (kişi yokken zincir durur); yerel
    eklenti yaması bu işaretle istemi olduğu gibi bırakır (MOT-KOS-8).
 3. Alt ajanın ≤ 5 satırlık sonucu → `yh kos kaydet <ID> --ozet "<sonuç>"`. `TAMAM` → 1. `TEKRAR` → aynı madde bir kez daha
-   (efor +1). `DUR` → dur.
+   (efor +1). Satırın sonu `devam: aynı ajan` (model değişmedi) ise yeni ajan açma: aynı alt ajana SendMessage ile
+   "kapanmadı: <neden>; devam et" yaz (dosyaları yeniden okumaz); `devam: yeni ajan` (model değişti) ise yeni Agent. `DUR` → dur.
 4. Ana sohbete yalnız paket + 5 satır girer; dosya okuma, test çıktısı alt ajanda kalır.
 5. Paket ≤ 4 KB ve bağlamı taşır (`bağlam …` satırları, ≤ 1,4 KB): kaynak fikrin özeti, fikrin andığı TASARIM § başlık +
    ilk cümle (en çok 2), maddenin `.py` dosyalarında başlık / kabul sözcüğüne uyan fonksiyonların `dosya:satır ad` yerleri.

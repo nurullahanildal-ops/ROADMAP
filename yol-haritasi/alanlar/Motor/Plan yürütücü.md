@@ -177,7 +177,7 @@ Amaç: Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar dur
     - kabul:: yarıda kesilen madde [/] kalır ve yeni hesapla ilk o sürer; geçiş devir kartına yazılır; testli
   - [ ] **22d** Görünür limit: kos durum, devir kartı ve gece raporu her hesabın 5 saat / hafta yüzdesini ve sıfırlanma saatini hesap etiketiyle yazar [id:: mot-kos-22d] [dependsOn:: mot-kos-22a] ^mot-kos-22d
     - kabul:: iki hesap iki satır; okunma zamanı eskiyse (5 saatten eski) 'bayat' yazar; testli
-- [ ] **23** Token tasarrufu: alt ajan / claude -p oturumu daha az okusun (ölçüm 2026-11-27: açılış ~45K token; büyük madde 62-102 çağrı, bağlam 150-178K, madde başına 7-14M girdi token) [id:: mot-kos-23] ^mot-kos-23
+- [x] **23** Token tasarrufu: alt ajan / claude -p oturumu daha az okusun (ölçüm 2026-11-27: açılış ~45K token; büyük madde 62-102 çağrı, bağlam 150-178K, madde başına 7-14M girdi token) [id:: mot-kos-23] ^mot-kos-23
   - kabul:: madde başına toplam girdi token ölçülür; aynı boy maddede önceki ölçüme göre belirgin düşüş kanıtla yazılır
   - [x] **23a** Ölçüm: kos kaydet madde başına araç çağrısı sayısını ve toplam girdi token'ını (input + cache okuma + cache yazma) olaya yazar; kos durum ve gece raporu gösterir [id:: mot-kos-23a] ^mot-kos-23a
     - kabul:: claude -p yolunda stream-json usage'tan, sohbet içi alt ajanda subagents/*.jsonl'den okunur; okunamazsa 'ölçülemedi' yazar, uydurmaz; testli (sahte çıktı)
@@ -209,8 +209,9 @@ Amaç: Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar dur
     - oncelik:: P0
     - dosyalar:: motor/yolharitasi/kos.py,tests/test_kos.py,skills/yh/reference/kos.md
     - kanit:: test 239/239, 3 yeni (böl paketi, bol_nedeni boyut/ölçüm/tek sefer, BÖLÜNDÜ/BÖLÜNMEDİ); ruff + mypy temiz; motor/yolharitasi/kos.py tests/test_kos.py skills/yh/reference/kos.md
-  - [ ] **23f** Sıcak tekrar: sohbet içi zincirde TEKRAR geldi ve model değişmiyorsa yeni alt ajan açılmaz, SendMessage ile aynı ajana devam edilir (dosyaları yeniden okumaz); model değişiyorsa yeni ajan [id:: mot-kos-23f] ^mot-kos-23f
+  - [x] **23f** Sıcak tekrar: sohbet içi zincirde TEKRAR geldi ve model değişmiyorsa yeni alt ajan açılmaz, SendMessage ile aynı ajana devam edilir (dosyaları yeniden okumaz); model değişiyorsa yeni ajan [id:: mot-kos-23f] ^mot-kos-23f
     - kabul:: kaydet çıktısı TEKRAR satırında 'devam: aynı ajan | yeni ajan' yazar; kos.md ve commands/yh-kos.md bunu izler; testli
     - boyut:: S
     - oncelik:: P0
     - dosyalar:: motor/yolharitasi/kos.py,tests/test_kos.py,skills/yh/reference/kos.md,commands/yh-kos.md
+    - kanit:: kaydet TEKRAR satırı 'devam: aynı ajan | yeni ajan' (kos.py _tekrar_kademe); kos.md + yh-kos.md SendMessage kuralı; test_kos 46/46, ruff + mypy temiz

@@ -185,6 +185,14 @@ def model_efor(kademe: str) -> tuple[str, str]:
     return model, efor or "medium"
 
 
+def _tekrar_kademe(ayar: Ayar, h: Harita, m: Madde) -> tuple[str, str, str]:
+    """TEKRAR kademesi (efor +1) ve sıcak devam: model değişmezse `aynı ajan` (SendMessage), değişirse `yeni ajan`."""
+    e = efor_sec(ayar, h, m)
+    i = min(KADEMELER.index(e.kademe) + 1, len(KADEMELER) - 1)
+    model, efor = model_efor(KADEMELER[i])
+    return model, efor, "aynı ajan" if model == model_efor(e.kademe)[0] else "yeni ajan"
+
+
 def yurut_satiri(model: str, efor: str, oturum: str = "") -> str:
     """K-0024: model bu sohbetinkiyle aynıysa madde sohbette yapılır (alt ajan yok, token tasarrufu); değilse alt ajan."""
     if oturum and oturum.lower() == model:
@@ -842,10 +850,8 @@ def kaydet(ayar: Ayar, kimlik: str, ozet: str = "", kullanim: dict[str, int] | N
         olay.yaz(ayar.durum_dizini, "kos_deneme", id=m.id, ozet=ozet, **olcum)
         n = denemeler(ayar, m.id)
         if n < DENEME_SINIRI:
-            e = efor_sec(ayar, h, m)
-            i = min(KADEMELER.index(e.kademe) + 1, len(KADEMELER) - 1)
-            model, efor = model_efor(KADEMELER[i])
-            return f"TEKRAR {m.kod} ({n}. deneme: yazma sınırı aşıldı: {dis}) · model: {model} · efor: {efor}"
+            model, efor, devam = _tekrar_kademe(ayar, h, m)
+            return f"TEKRAR {m.kod} ({n}. deneme: yazma sınırı aşıldı: {dis}) · model: {model} · efor: {efor} · devam: {devam}"
         if m.kutu != "!":
             islem.sorun(ayar, m.id, f"yh kos: yazma sınırı aşıldı ({dis})", "engel", belirti=ozet)
         return _dur(f"{m.kod}: yazma sınırı aşıldı ({dis}), sorun açıldı (yh sorunlar)")
@@ -864,10 +870,8 @@ def kaydet(ayar: Ayar, kimlik: str, ozet: str = "", kullanim: dict[str, int] | N
     olay.yaz(ayar.durum_dizini, "kos_deneme", id=m.id, ozet=ozet or None, **olcum)
     n = denemeler(ayar, m.id)
     if n < DENEME_SINIRI:
-        e = efor_sec(ayar, h, m)
-        i = min(KADEMELER.index(e.kademe) + 1, len(KADEMELER) - 1)
-        model, efor = model_efor(KADEMELER[i])
-        return f"TEKRAR {m.kod} ({n}. deneme kapanmadı) · model: {model} · efor: {efor}"
+        model, efor, devam = _tekrar_kademe(ayar, h, m)
+        return f"TEKRAR {m.kod} ({n}. deneme kapanmadı) · model: {model} · efor: {efor} · devam: {devam}"
     if m.kutu != "!":
         islem.sorun(
             ayar,

@@ -52,6 +52,7 @@ class KosTesti(KasaTesti):
         t = kos.kaydet(self.ayar, self.bir, "durum: kapanmadı, test kırık")
         self.assertTrue(t.startswith("TEKRAR"), t)
         self.assertIn("model: opus · efor: high", t, "tekrar efor +1")
+        self.assertTrue(t.endswith("devam: yeni ajan"), "model değişti: yeni ajan")
         self.assertIn("deneme: 2.", kos.sonraki(self.ayar))
         d = kos.kaydet(self.ayar, self.bir, "durum: yine kapanmadı")
         self.assertTrue(d.startswith("DUR") and "sorun açıldı" in d, d)
@@ -61,6 +62,16 @@ class KosTesti(KasaTesti):
 
         olay.yaz(self.ayar.durum_dizini, "sorun_kapandi", sorun="S-1", id=self.bir)
         self.assertEqual(kos.denemeler(self.ayar, self.bir), 0, "sorun kapanınca deneme sayacı sıfırlanır")
+
+    def test_tekrar_model_ayniysa_ayni_ajan(self) -> None:
+        from unittest import mock
+
+        from yolharitasi.devir import Efor
+
+        kos.sonraki(self.ayar)
+        with mock.patch.object(kos, "efor_sec", return_value=Efor("opus-high", "test")):
+            t = kos.kaydet(self.ayar, self.bir, "durum: kapanmadı")
+        self.assertIn("model: opus · efor: xhigh · devam: aynı ajan", t, t)
 
     def test_soru_ve_baglam_durdurur(self) -> None:
         from yolharitasi.suzgec import suz
