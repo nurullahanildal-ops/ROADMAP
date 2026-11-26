@@ -46,3 +46,21 @@
 {"zaman": "2026-11-26T16:00:08+03:00", "olay": "devir", "model": "sonnet", "sohbet": "YENİ", "siradaki": null}
 {"zaman": "2026-11-26T16:02:44+03:00", "olay": "karar", "karar": "K-0001", "id": null, "kaynak": "kisi", "kapsam": "proje"}
 {"zaman": "2026-11-26T16:02:44+03:00", "olay": "karar", "karar": "K-0002", "id": null, "kaynak": "kisi", "kapsam": "proje"}
+{"zaman": "2026-11-26T16:14:54+03:00", "olay": "yeniden_kucuk", "id": "pil-vz-1", "islem": "bagla", "deger": "ekl-kur-1a..1f", "neden": "EKL-KUR-1g/1h kişinin eli (eklenti kurulumu, iki oturum); Y5 bekletilmesin (§2.5)"}
+{"zaman": "2026-11-26T16:14:57+03:00", "olay": "basla", "id": "pil-vz-1a", "zorla": null}
+{"zaman": "2026-11-26T16:14:57+03:00", "olay": "bitti_reddi", "id": "pil-vz-1a", "neden": "kanıt dosyası yok: ../Varez"}
+{"zaman": "2026-11-26T16:15:04+03:00", "olay": "bitti", "id": "pil-vz-1a", "kanit": "test 111/111; ölçüm: VAREZ init 25 dosya, dogrula 0 hata", "tur": ["test", "ölçüm"], "dogrulama": 0, "komutlar": null}
+{"zaman": "2026-11-26T16:15:04+03:00", "olay": "basla", "id": "pil-vz-1c", "zorla": null}
+{"zaman": "2026-11-26T16:15:05+03:00", "olay": "bitti", "id": "pil-vz-1c", "kanit": "test 111/111; ölçüm: pilot SES-NODE 12, SES-R108 7, UI-R102P 13 madde; CORE onayı [?]", "tur": ["test", "ölçüm"], "dogrulama": 0, "komutlar": null}
+{"zaman": "2026-11-26T16:15:05+03:00", "olay": "basla", "id": "pil-vz-1d", "zorla": null}
+{"zaman": "2026-11-26T16:15:05+03:00", "olay": "bitti", "id": "pil-vz-1d", "kanit": "test 111/111; ölçüm: 313 birim içe aktarıldı (defter, plans, dev-inbox, SORULAR, F0–F9, R-103, FINAL_ROADMAP havuz)", "tur": ["test", "ölçüm"], "dogrulama": 0, "komutlar": null}
+{"zaman": "2026-11-26T16:15:05+03:00", "olay": "basla", "id": "pil-vz-1e", "zorla": null}
+{"zaman": "2026-11-26T16:15:05+03:00", "olay": "bitti", "id": "pil-vz-1e", "kanit": "test 111/111; ölçüm: yh kapsam boş, 16 kişi kararı [?]", "tur": ["test", "ölçüm"], "dogrulama": 0, "komutlar": null}
+{"zaman": "2026-11-26T16:28:41+03:00", "olay": "bitti", "id": "mot-gor-1g", "kanit": "kişi: VAREZ docs kasası Obsidian'da açıldı 2026-11-26 (obsidian.json)", "tur": ["kişi"], "dogrulama": 0, "komutlar": null}
+{"zaman": "2026-11-26T16:28:41+03:00", "olay": "otomatik_bitti", "id": "mot-gor-1"}
+{"zaman": "2026-11-26T16:28:42+03:00", "olay": "bitti", "id": "pil-vz-1b", "kanit": "kişi: VAREZ docs kasası Obsidian'da açıldı 2026-11-26 (obsidian.json)", "tur": ["kişi"], "dogrulama": 0, "komutlar": null}
+{"zaman": "2026-11-26T16:28:42+03:00", "olay": "bitti", "id": "pil-vz-1f", "kanit": "kişi: ilk 30 sıra kararı 2026-11-26 (VAREZ K-0001)", "tur": ["kişi"], "dogrulama": 0, "komutlar": null}
+{"zaman": "2026-11-26T16:28:42+03:00", "olay": "otomatik_bitti", "id": "pil-vz-1"}
+{"zaman": "2026-11-26T16:28:42+03:00", "olay": "bitti", "id": "pil-vz-2a", "kanit": "kişi: CLAUDE.md farkı onaylandı 2026-11-26 (VAREZ K-0002)", "tur": ["kişi"], "dogrulama": 0, "komutlar": null}
+{"zaman": "2026-11-26T16:28:42+03:00", "olay": "bitti", "id": "pil-vz-2b", "kanit": "ölçüm: açılış 40,4 KB -> 23428 bayt", "tur": ["ölçüm"], "dogrulama": 0, "komutlar": null}
+{"zaman": "2026-11-26T16:28:42+03:00", "olay": "otomatik_bitti", "id": "pil-vz-2"}

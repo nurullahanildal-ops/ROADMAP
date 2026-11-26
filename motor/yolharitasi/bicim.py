@@ -41,6 +41,7 @@ BILINEN_ALANLAR = frozenset(
         "secenek",
         "oneri",
         "tasindi",
+        "ice",
     }
 )
 

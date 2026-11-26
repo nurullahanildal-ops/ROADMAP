@@ -8,7 +8,7 @@ efor: sonnet-medium
 
 Amaç: projeyi baştan sona görmek (§11, §23.1; Y3).
 
-- [ ] **1** Y3 Bilgi katmanı + görünüm [id:: mot-gor-1] [dependsOn:: mot-bey-1] ^mot-gor-1
+- [x] **1** Y3 Bilgi katmanı + görünüm [id:: mot-gor-1] [dependsOn:: mot-bey-1] ^mot-gor-1
   - kabul:: §16 Y3 kabul sütunu
   - [x] **1a** Katman: profil, belge dizini, sözlük, tarif, ders bağları, oturum maliyeti (karmayla yalnız değişen) [id:: mot-gor-1a] ^mot-gor-1a
     - kabul:: dizinler karmayla yalnız değişeni yeniler (test)
@@ -25,6 +25,7 @@ Amaç: projeyi baştan sona görmek (§11, §23.1; Y3).
     - kanit:: test 94/94; test_cizim.CanvasTesti (üst kutu ortada)
   - [x] **1f** `00 Proje Tanıtımı.md` (≤ 3 KB) + grafik renkleri [id:: mot-gor-1f] ^mot-gor-1f
     - kanit:: test 94/94; test_cizim (tanıtım ≤ 3 KB)
-  - [ ] **1g** "Nerede kaldık?": Obsidian'ı açma (§11.2) [id:: mot-gor-1g] ^mot-gor-1g
+  - [x] **1g** "Nerede kaldık?": Obsidian'ı açma (§11.2) [id:: mot-gor-1g] ^mot-gor-1g
     - kisi:: el
     - kabul:: örnek kasa Obsidian'da açılır (kişinin gözü)
+    - kanit:: kişi: VAREZ docs kasası Obsidian'da açıldı 2026-11-26 (obsidian.json)

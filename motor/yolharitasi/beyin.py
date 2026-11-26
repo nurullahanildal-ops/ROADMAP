@@ -18,7 +18,7 @@ from .dosya import motor as dosya_motoru
 from .harita import Harita
 from .hata import YhHata
 from .metin import benzerlik, kapsama, sade
-from .sira import acar, bekleme_nedeni, imlec
+from .sira import acar, bekleme_nedeni, havuzda, imlec
 
 NIYETLER = (
     "nedir",
@@ -61,6 +61,9 @@ ESLEME: list[tuple[str, str]] = [
 KIMLIK_RE = re.compile(r"\b([A-Za-zÇĞİÖŞÜçğıöşü0-9]+-[A-Za-zÇĞİÖŞÜçğıöşü0-9]+-[0-9][0-9a-z-]*)\b")
 
 
+IS_OLAYLARI = frozenset({"basla", "bitti", "iptal", "sorun", "sorun_kapandi", "cevap", "bitti_reddi"})
+
+
 def niyet_bul(metin: str) -> str | None:
     s = sade(metin)
     for desen, niyet in ESLEME:
@@ -90,7 +93,7 @@ def _sinirla(metin: str, sinir: int = 1024) -> str:
 
 
 def kaldigimiz_yer(ayar: Ayar, h: Harita, arg: str, dogrula: bool = False, imlece_al: bool = True) -> str:
-    olaylar = [k for k in olay.oku(ayar.durum_dizini) if k.get("olay") not in ("devir", "suzgec")]
+    olaylar = [k for k in olay.oku(ayar.durum_dizini) if k.get("olay") in IS_OLAYLARI]
     son = next((k for k in reversed(olaylar) if k.get("id") in h.maddeler), None)
     yapilan: Madde | None = next((x for x in h.maddeler.values() if x.kutu == "/" and x.yaprak), None)
     c = git.son_commit(ayar.kok)
@@ -282,7 +285,11 @@ def ilerleme(ayar: Ayar, h: Harita, arg: str) -> str:
     for k in ayar.kategoriler:
         if kat_filtre and sade(kat_filtre) not in sade(k.ad) and sade(kat_filtre) != sade(k.kod):
             continue
-        yap = [m for m in h.maddeler.values() if m.yaprak and m.kutu != "-" and h.not_kategori_kodu(m.alan) == k.kod]
+        yap = [
+            m
+            for m in h.maddeler.values()
+            if m.yaprak and m.kutu != "-" and not havuzda(h, m) and h.not_kategori_kodu(m.alan) == k.kod
+        ]
         if not yap:
             continue
         b = sum(1 for m in yap if m.kutu == "x")

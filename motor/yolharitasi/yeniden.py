@@ -51,6 +51,22 @@ def oncelik(ayar: Ayar, kimlik: str, deger: str, neden: str) -> None:
         olay.yaz(ayar.durum_dizini, "yeniden_kucuk", id=m.id, islem="oncelik", deger=deger, neden=neden.strip())
 
 
+AYARLANABILIR = frozenset({"kabul", "boyut", "efor", "oncelik", "dosyalar", "dogrulama", "kaynak", "not", "kisi", "onay"})
+
+
+def ayarla(ayar: Ayar, kimlik: str, ad: str, deger: str, neden: str) -> None:
+    """Küçük: madde alanını yazar (tek değerli alan değişir); `kisi` / `onay` kişi kararıdır, günlükte nedeniyle görünür."""
+    if ad not in AYARLANABILIR:
+        raise YhHata(f"alan {' | '.join(sorted(AYARLANABILIR))}")
+    if not neden.strip():
+        raise YhHata("--neden gerekli (günlüğe yazılır)")
+    with olay.Kilit(ayar.durum_dizini):
+        m = Harita.yukle(ayar).madde(kimlik)
+        alan_yaz(m.alan.satirlar, m, ad, deger)
+        not_yaz(m.alan.yol, m.alan.satirlar)
+        olay.yaz(ayar.durum_dizini, "yeniden_kucuk", id=m.id, islem=f"ayarla:{ad}", deger=deger, neden=neden.strip())
+
+
 def oner(ayar: Ayar, kimlik: str, islem: str, deger: str, gerekce: str, etkilenen: list[str] | None = None) -> Path:
     """Yapısal: öneri notu açar, madde [?] olur; kişi onaylarsa `yh uygula <not>`."""
     if islem not in YAPISAL:

@@ -13,7 +13,7 @@ from .bicim import BITMIS, Madde, link_adi, not_yaz
 from .dogrula import dogrula
 from .harita import Harita
 from .metin import sade
-from .sira import acar, bekleme_nedeni, imlec
+from .sira import acar, bekleme_nedeni, havuzda, imlec
 
 CIZGI = "─" * 62
 KADEMELER = ["sonnet-low", "sonnet-medium", "opus-high", "opus-xhigh"]
@@ -113,7 +113,11 @@ def baglam_oku(ayar: Ayar) -> int | None:
 
 
 def kilometre_yuzde(h: Harita, ad: str) -> tuple[int, int]:
-    yap = [m for m in h.maddeler.values() if m.yaprak and link_adi(m.alan.on_str("kilometre")) == ad and m.kutu != "-"]
+    yap = [
+        m
+        for m in h.maddeler.values()
+        if m.yaprak and not havuzda(h, m) and link_adi(m.alan.on_str("kilometre")) == ad and m.kutu != "-"
+    ]
     return sum(1 for m in yap if m.kutu == "x"), len(yap)
 
 
@@ -131,7 +135,7 @@ def kart(ayar: Ayar, baglam: int | None = None, model: str = "", yaz: bool = Tru
         adlar = {**MODEL_ADI, **dict(ayar.efor.get("modeller", {}) or {})}
         ters = h.ters_bagimli()
 
-        yap = [m for m in h.maddeler.values() if m.yaprak and m.kutu != "-"]
+        yap = [m for m in h.maddeler.values() if m.yaprak and m.kutu != "-" and not havuzda(h, m)]
         biten_sayi = sum(1 for m in yap if m.kutu == "x")
         yuzde = 100 * biten_sayi // len(yap) if yap else 0
         proje = f"{ayar.ad} · %{yuzde} ({biten_sayi} / {len(yap)})"

@@ -50,8 +50,9 @@ def denetle(kanit: str, kok: Path) -> list[str]:
     if OLCUM_RE.search(k):
         turler.append("ölçüm")
     for m in DOSYA_RE.finditer(k):
-        if not (kok / m.group(1)).exists():
-            raise YhHata(f"kanıt dosyası yok: {m.group(1)}")
+        yol = m.group(1).rstrip(";,.)")
+        if not (kok / yol).exists():
+            raise YhHata(f"kanıt dosyası yok: {yol}")
         turler.append("dosya")
     if KISI_RE.search(k):
         turler.append("kişi")

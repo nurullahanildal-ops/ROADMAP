@@ -144,3 +144,10 @@ class KilitTesti(KasaTesti):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class KanitNoktalamaTesti(KasaTesti):
+    def test_dosya_kaniti_sondaki_noktalama(self) -> None:
+        (self.kok / "rapor.md").write_text("x\n", encoding="utf-8")
+        r = islem.bitti(self.ayar, "be-ses-2", "dosya: rapor.md; ölçüm 1 kez")
+        self.assertIn("dosya", r["tur"])

@@ -20,7 +20,7 @@ from .ayar import Ayar
 from .bicim import BITMIS, Madde, Not, link_adi, not_yaz
 from .harita import Harita
 from .katman import blok_yaz
-from .sira import imlec, tam_sira
+from .sira import havuzda, imlec, tam_sira
 
 BOYUT_OTURUM = {"S": 1, "M": 2, "L": 4}
 RENK = {"bitti": "4", "yarim": "3", "simdi": "5", "karar": "6", "engelli": "1"}
@@ -133,7 +133,11 @@ def kilometreler(ayar: Ayar, h: Harita) -> list[tuple[str, int, int]]:
             adlar.append(k)
     sonuc = []
     for ad in adlar:
-        yap = [m for m in h.maddeler.values() if m.yaprak and m.kutu != "-" and link_adi(m.alan.on_str("kilometre")) == ad]
+        yap = [
+            m
+            for m in h.maddeler.values()
+            if m.yaprak and m.kutu != "-" and not havuzda(h, m) and link_adi(m.alan.on_str("kilometre")) == ad
+        ]
         sonuc.append((ad, sum(1 for m in yap if m.kutu == "x"), len(yap)))
     return sonuc
 
@@ -142,7 +146,7 @@ def roadmap_md(ayar: Ayar, h: Harita) -> list[str]:
     sira = tam_sira(h)
     simdi = imlec(h)
     yeniler = _yeni_maddeler(ayar)
-    yap = [m for m in h.maddeler.values() if m.yaprak and m.kutu != "-"]
+    yap = [m for m in h.maddeler.values() if m.yaprak and m.kutu != "-" and not havuzda(h, m)]
     biten = sum(1 for m in yap if m.kutu == "x")
     t = tahmin(ayar, h)
     kms = kilometreler(ayar, h)

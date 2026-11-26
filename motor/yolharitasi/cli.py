@@ -70,6 +70,14 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("--onay", action="store_true")
     k = alt.add_parser("kanca", help="Claude Code kancası (stdin JSON)")
     k.add_argument("olay", choices=("baslangic", "bitis"))
+    k = alt.add_parser("ice", help="içe aktarma: [[ice]] kaynaklarındaki eksik birimleri maddeye çevir")
+    k.add_argument("--kuru", action="store_true", help="yalnız say, yazma")
+    k = alt.add_parser("kapsam", help="kaynakta olup maddesi olmayan birimler (boş olmalı)")
+    k = alt.add_parser("ayarla", help="küçük yeniden planlama: madde alanı yaz (günlüğe nedenle)")
+    k.add_argument("id")
+    k.add_argument("alan")
+    k.add_argument("deger")
+    k.add_argument("--neden", required=True)
     k = alt.add_parser("kaynak", help="maddeye bağlı plan bölümü (yalnız o bölüm)")
     k.add_argument("id")
     k = alt.add_parser("maliyet", help="oturum maliyeti (Stop kancası çağırır)")
@@ -346,6 +354,8 @@ def _fikir(a: argparse.Namespace, ayar: Ayar, fikir: Any) -> int:
 DEGISTIREN = frozenset(
     {
         "alan",
+        "ice",
+        "ayarla",
         "basla",
         "bitti",
         "iptal",
@@ -391,6 +401,28 @@ def calistir(argv: list[str]) -> int:
 def _calistir(a: argparse.Namespace, ayar: Ayar) -> int:
     from . import cizim, katman
 
+    if a.komut in ("ice", "kapsam", "ayarla"):
+        from . import ice, yeniden
+
+        if a.komut == "ice":
+            r = ice.ice_aktar(ayar, a.kuru)
+            print(", ".join(f"{k} {v}" for k, v in r.items()))
+        elif a.komut == "kapsam":
+            eksik = ice.kapsam(ayar)
+            for birim in eksik[:40]:
+                print(f"- {birim.anahtar} · {birim.baslik[:80]}")
+            kapanan = ice.kaynagi_kapanan(ayar)
+            for kod, baslik in kapanan[:20]:
+                print(f"~ {kod} kaynakta yok (kapandı / değişti): {baslik[:70]}")
+            print(
+                f"kapsam: {'boş' if not eksik else str(len(eksik)) + ' birim maddesiz'}"
+                + (f" · {len(kapanan)} maddenin kaynağı kapandı" if kapanan else "")
+            )
+            return 0 if not eksik else 1
+        else:
+            yeniden.ayarla(ayar, a.id, a.alan, a.deger, a.neden)
+            print(f"{a.id} {a.alan}:: {a.deger}")
+        return 0
     if a.komut in ("saglik", "uyarla", "taban", "kaynak"):
         return _y4(a, ayar)
     y2 = _y2(a, ayar)

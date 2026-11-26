@@ -47,7 +47,7 @@ def karma(veri: bytes | str) -> str:
 
 def onbellek_dizini(ayar: Ayar) -> Path:
     d = ayar.ham.get("onbellek", {}).get("yer")
-    return Path(str(d)) if d else ayar.kok / ".yolharitasi" / "onbellek"
+    return Path(str(d)).expanduser() if d else ayar.kok / ".yolharitasi" / "onbellek"
 
 
 def _oku_json(yol: Path) -> dict[str, Any]:

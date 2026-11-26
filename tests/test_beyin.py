@@ -44,12 +44,21 @@ class NiyetTesti(KasaTesti):
         self.assertIn("KAPANDI", s)
         self.assertIn("Sıradaki: UI-AJN-1b", s)
 
-    def test_kaldigimiz_yer_basla_olmadan(self) -> None:
-        islem.ekle(self.ayar, "UI-AJN", "yeni iş")
+    def test_kaldigimiz_yer_is_kaydi_yoksa_imlec(self) -> None:
+        islem.ekle(self.ayar, "UI-AJN", "yeni iş")  # ekleme "son iş" sayılmaz
         s = beyin.sor(self.ayar, "kaldigimiz_yer")
-        self.assertIn("UI-AJN-3", s)
+        self.assertIn("Kayıt yok. Sıradaki: BE-SES-2", s)
+        self.assertEqual(self.harita().madde("ui-ajn-3").kutu, " ")
+
+    def test_kaldigimiz_yer_reddedilen_bitti_imlece_alir(self) -> None:
+        from yolharitasi.hata import YhHata
+
+        with self.assertRaises(YhHata):
+            islem.bitti(self.ayar, "ui-ajn-2b", "oldu")
+        s = beyin.sor(self.ayar, "kaldigimiz_yer")
+        self.assertIn("UI-AJN-2b", s)
         self.assertIn("[/] yapıldı", s)
-        self.assertEqual(self.harita().madde("ui-ajn-3").kutu, "/")
+        self.assertEqual(self.harita().madde("ui-ajn-2b").kutu, "/")
 
     def test_siradaki_ve_neden_bekliyor(self) -> None:
         s = beyin.sor(self.ayar, "siradaki")
@@ -83,7 +92,7 @@ class NiyetTesti(KasaTesti):
 
     def test_ilerleme(self) -> None:
         s = beyin.sor(self.ayar, "ilerleme")
-        self.assertIn("Backend / Çekirdek: %20 (1 / 5)", s)
+        self.assertIn("Backend / Çekirdek: %25 (1 / 4)", s, "havuzdaki madde sayılmaz")
         self.assertIn("Şu an: BE-SES-2", s)
         s = beyin.sor(self.ayar, "ilerleme UI")
         self.assertNotIn("Backend", s)

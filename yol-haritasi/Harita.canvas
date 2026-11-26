@@ -17,7 +17,7 @@
    "width": 260,
    "height": 60,
    "file": "yol-haritasi/kategoriler/Motor.md",
-   "color": "3"
+   "color": "4"
   },
   {
    "id": "k0a0",
@@ -37,7 +37,7 @@
    "width": 260,
    "height": 60,
    "file": "yol-haritasi/alanlar/Motor/Bilgi katmanı ve görünüm.md",
-   "color": "3"
+   "color": "4"
   },
   {
    "id": "k0a2",
@@ -76,7 +76,8 @@
    "y": 180,
    "width": 260,
    "height": 60,
-   "file": "yol-haritasi/kategoriler/Pilot VAREZ.md"
+   "file": "yol-haritasi/kategoriler/Pilot VAREZ.md",
+   "color": "3"
   },
   {
    "id": "k2a0",
@@ -85,7 +86,8 @@
    "y": 360,
    "width": 260,
    "height": 60,
-   "file": "yol-haritasi/alanlar/Pilot VAREZ/VAREZ pilotu.md"
+   "file": "yol-haritasi/alanlar/Pilot VAREZ/VAREZ pilotu.md",
+   "color": "3"
   },
   {
    "id": "k3",

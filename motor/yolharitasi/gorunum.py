@@ -8,7 +8,7 @@ from . import BICIM, olay
 from .ayar import Ayar
 from .bicim import BITMIS, KUTULAR, Madde, not_yaz
 from .harita import Harita
-from .sira import bekleme_nedeni, imlec, sirala
+from .sira import bekleme_nedeni, havuzda, imlec, sirala
 
 UYARI_ISARETI = "<!-- yh:uretildi"
 
@@ -21,7 +21,7 @@ def _kisalt(metin: str, sinir: int) -> str:
 
 
 def sayilar(h: Harita) -> dict[str, int]:
-    yap = [m for m in h.maddeler.values() if m.yaprak]
+    yap = [m for m in h.maddeler.values() if m.yaprak and not havuzda(h, m)]
     return {
         "toplam": len([m for m in yap if m.kutu != "-"]),
         "biten": len([m for m in yap if m.kutu == "x"]),
