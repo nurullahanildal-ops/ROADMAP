@@ -109,12 +109,52 @@ def karar_yaz(
         st.append(f"- Gerekçe: {gerekce}")
     not_yaz(yol, st)
     olay.yaz(ayar.durum_dizini, "karar", karar=kid, id=dugum or None, kaynak=kaynak, kapsam=kapsam)
-    beyin = ayar.ham.get("baglayicilar", {}).get("beyin")
+    beyin = ayar.baglayici("beyin")
     if kapsam == "hepsi" and beyin:
-        hedef = Path(str(beyin)) / "Kullanici" / f"yh-{ayar.kod or ayar.ad}-{kid}.md"
+        hedef = beyin / "Kullanici" / f"yh-{ayar.kod or ayar.ad}-{kid}.md"
         if not hedef.exists():
             not_yaz(hedef, [f"# {ayar.ad} {kid}: {soru.strip()}", "", f"- Cevap: {cevap.strip()}", f"- Kaynak: {yol}"])
     return kararlar_bul(ayar, kid)
+
+
+def ders_yaz(ayar: Ayar, baslik: str, belirti: str, sebep: str, cozum: str, yakala: str = "") -> Path:
+    """Projenin kendi hafızasına ders yazar: not + `00_INDEX.md` satırı. BEYİN'e yazılmaz, yalnız okunur (K-0012)."""
+    alanlar = {"başlık": baslik, "belirti": belirti, "sebep": sebep, "çözüm": cozum}
+    for ad, v in alanlar.items():
+        if not v.strip():
+            raise YhHata(f"ders için {ad} gerekli")
+    kok = ayar.baglayici("hafiza")
+    if kok is None:
+        raise YhHata('`.yolharitasi.toml` içinde [baglayicilar] hafiza = "yol-haritasi/hafiza" yok; ders yazılamaz')
+    ad = kisa_ad(baslik, 60)
+    if not ad:
+        raise YhHata("ders başlığı dosya adı olamıyor")
+    yol = kok / f"{ad}.md"
+    if yol.exists():
+        raise YhHata(f"ders zaten var: {yol} (üstüne yazılmaz)")
+    st = [
+        f"# {baslik.strip()}",
+        "",
+        f"- Tarih: {date.today().isoformat()}",
+        "",
+        "## Belirti",
+        belirti.strip(),
+        "",
+        "## Sebep",
+        sebep.strip(),
+        "",
+        "## Çözüm",
+        cozum.strip(),
+    ]
+    if yakala.strip():
+        st += ["", "## Nasıl yakalanır", yakala.strip()]
+    not_yaz(yol, st)
+    indeks = kok / "00_INDEX.md"
+    satir = f"- [[{ad}]] — {belirti.strip().splitlines()[0][:80]}"
+    onceki = indeks.read_text(encoding="utf-8").rstrip("\n").splitlines() if indeks.is_file() else ["# Hafıza dersleri", ""]
+    not_yaz(indeks, onceki + [satir])
+    olay.yaz(ayar.durum_dizini, "ders", ders=ad)
+    return yol
 
 
 def kararlar_bul(ayar: Ayar, kid: str) -> Karar:

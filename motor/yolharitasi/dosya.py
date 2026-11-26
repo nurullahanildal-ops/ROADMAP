@@ -17,7 +17,7 @@ from . import olay
 from .ayar import Ayar
 from .hata import YhHata
 
-KATMANLAR = ("gecici", "arastirma", "is", "cikti", "vendor")
+KATMANLAR = ("gecici", "arastirma", "is", "cikti", "vendor", "indirme")
 ONAYLI_TURLER = frozenset({"para", "fiziksel", "dis"})
 
 
@@ -69,6 +69,9 @@ class Yerlesik:
             return yol
         if katman == "is":
             return self.kok / "10-projeler" / self.proje / "is" / (ek or "claude") / k
+        if katman == "indirme":
+            # başlangıç hattının onaylı indirmeleri (MOT-BAS-1d): kalıcı, madde başına kendi boş klasörü
+            return self.kok / "10-projeler" / self.proje / "indirilen" / k
         if katman == "vendor":
             return self.ayar.kok / str(self.ayar.ham.get("dosya", {}).get("vendor", "vendor"))
         return self.kok / "20-ciktilar" / (ek or "genel") / self.proje

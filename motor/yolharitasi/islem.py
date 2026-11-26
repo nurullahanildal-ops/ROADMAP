@@ -16,7 +16,7 @@ from .ayar import Ayar
 from .bicim import BITMIS, Madde, Not, alan_yaz, bagimli_ekle, kutu_degistir, madde_satiri, not_ayristir, not_yaz
 from .harita import Harita, Sorun
 from .hata import YhHata
-from .sira import bekleme_nedeni, imlec
+from .sira import bekleme_nedeni, imlec, onayli, plan_kapisi
 
 SORUN_TURLERI = ("engel", "hata", "karar", "dis")
 HARFLER = "abcdefghijklmnopqrstuvwxyz"
@@ -106,8 +106,19 @@ def bitti(ayar: Ayar, kimlik: str, kanit: str) -> dict[str, Any]:
         for d in m.bagimli:
             if not h.bitmis(d):
                 raise YhHata(f"{m.kod} bağımlılığı bitmemiş: {d}")
+        if m.kutu == " ":
+            kapali = plan_kapisi(h, m)
+            if kapali:
+                raise YhHata(f"{m.kod} kapatılamaz: {kapali}")
+        if m.deger("kapi") == "kod" and not onayli(m):
+            raise YhHata(
+                f"{m.kod} kapatılamaz: kod kapısını açan madde kişi onayı ister (onay:: yok); "
+                f'kişi onaylayınca yh ayarla {m.kod} onay "kişi <tarih>" --neden "…"'
+            )
         try:
-            turler = kanit_mod.denetle(kanit, ayar.kok)
+            from .fikir import kart_bul
+
+            turler = kanit_mod.denetle(kanit, ayar.kok, lambda fid: kart_bul(ayar, fid).durum)
         except YhHata as e:
             _olay(ayar, "bitti_reddi", id=m.id, neden=str(e))
             raise
@@ -272,6 +283,31 @@ def alan_ac(ayar: Ayar, kod: str, baslik: str, kategori: str, kilometre: str = "
             on += [f"Amaç: {amac}", ""]
         not_yaz(yol, on)
         _olay(ayar, "alan", kod=kod, yol=str(yol.relative_to(ayar.harita)).replace("\\", "/"))
+        return yol
+
+
+def kilometre_ac(ayar: Ayar, ad: str, hedef: str, bitti_tanimi: str, sira: int | None = None, kapi: str = "") -> Path:
+    """Kilometre taşı notu (§4): bir cümle hedef + bitti tanımı. `sira` + `kapi: sirali` faz kapısı kurar (K-0008)."""
+    ad = GECERSIZ_AD.sub("", " ".join(ad.split())).strip()
+    if not ad or not hedef.strip():
+        raise YhHata("kilometre: ad ve --hedef gerekli")
+    if kapi not in ("", "sirali", "serbest"):
+        raise YhHata("kilometre --kapi sirali | serbest")
+    if kapi == "sirali" and sira is None:
+        raise YhHata("kilometre: sıralı kapı için --sira gerekli")
+    with olay.Kilit(ayar.durum_dizini):
+        yol = ayar.harita / "kilometre" / f"{ad}.md"
+        if yol.exists():
+            raise YhHata(f"kilometre var: {yol.name}")
+        on = [
+            "---",
+            "tur: kilometre",
+            *([f"sira: {sira}"] if sira is not None else []),
+            *([f"kapi: {kapi}"] if kapi else []),
+            "---",
+        ]
+        not_yaz(yol, [*on, f"# {ad}", "", f"Hedef: {hedef.strip()}", "", f"Bitti: {bitti_tanimi.strip() or '—'}", ""])
+        _olay(ayar, "kilometre", kilometre=ad, sira=sira, kapi=kapi or None)
         return yol
 
 

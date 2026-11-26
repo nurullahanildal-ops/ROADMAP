@@ -5,6 +5,7 @@ from __future__ import annotations
 import re
 import shutil
 import subprocess
+from collections.abc import Callable
 from pathlib import Path
 
 from .hata import YhHata
@@ -15,6 +16,8 @@ TEST_SAYI_RE = re.compile(r"(?i)\b(\d+)\s+test\w*\b.{0,20}?\b(geçti|gecti|ok|pa
 OLCUM_RE = re.compile(r"(?i)(ölçüm|olcum|ölçüldü)\D{0,30}\d")
 KISI_RE = re.compile(r"(?i)^\s*(kişi|kisi)\s*[:(]")
 DOSYA_RE = re.compile(r"(?i)\bdosya:\s*(\S+)")
+FIKIR_RE = re.compile(r"(?i)\bfikir:\s*(F-\d+)")
+FIKIR_KANITLI = ("kanitli", "yerlesti")
 
 
 def commit_var(kok: Path, sha: str) -> bool:
@@ -28,8 +31,9 @@ def commit_var(kok: Path, sha: str) -> bool:
     return r.returncode == 0
 
 
-def denetle(kanit: str, kok: Path) -> list[str]:
-    """Kanıtın türlerini döndürür; geçersizse YhHata."""
+def denetle(kanit: str, kok: Path, fikir_durumu: Callable[[str], str] | None = None) -> list[str]:
+    """Kanıtın türlerini döndürür; geçersizse YhHata. `fikir: F-NNNN` kartın durumuyla doğrulanır (kanıtlı ya da
+    yerleşmiş olmalı); doğrulayıcı verilmezse tanınmaz."""
     k = kanit.strip()
     if not k:
         raise YhHata('kanıtsız bitti yok: --kanit "commit / test N/N / ölçüm / dosya: yol / kişi: ..."')
@@ -54,10 +58,18 @@ def denetle(kanit: str, kok: Path) -> list[str]:
         if not (kok / yol).exists():
             raise YhHata(f"kanıt dosyası yok: {yol}")
         turler.append("dosya")
+    if fikir_durumu is not None:
+        for m in FIKIR_RE.finditer(k):
+            durum = fikir_durumu(m.group(1).upper())
+            if durum not in FIKIR_KANITLI:
+                raise YhHata(f"fikir kartı kanıtlı değil: {m.group(1).upper()} ({durum}); önce yh fikir dogrula")
+            turler.append("fikir")
     if KISI_RE.search(k):
         turler.append("kişi")
     if not turler:
-        raise YhHata("kanıt tanınmadı: commit SHA, `test N/N`, `ölçüm ... sayı`, `dosya: yol` ya da `kişi: ...` gerekir")
+        raise YhHata(
+            "kanıt tanınmadı: commit SHA, `test N/N`, `ölçüm ... sayı`, `dosya: yol`, `fikir: F-NNNN` ya da `kişi: ...` gerekir"
+        )
     return sorted(set(turler))
 
 

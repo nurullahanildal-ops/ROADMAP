@@ -51,7 +51,9 @@ def onceki_karar(ayar: Ayar, h: Harita, soru: str, dugum: str = "", konu: str = 
     for k in kararlar(ayar):
         if not _kapsar(h, k, dugum):
             continue
-        puan = 1.0 if konu and k.konu and sade(konu) == sade(k.konu) else benzerlik(soru, k.soru)
+        # "fikir" konu değil kategori: her fikir sorusu aynı konuya düşmesin, yalnız soru benzerliği
+        ayni_konu = konu and konu != "fikir" and k.konu and sade(konu) == sade(k.konu)
+        puan = 1.0 if ayni_konu else benzerlik(soru, k.soru)
         if puan >= BENZERLIK_ESIGI and puan > en[0]:
             en = (puan, k)
     return en[1]
@@ -103,8 +105,12 @@ def suz(
                 )
                 olay.yaz(ayar.durum_dizini, "operator_karari", id=kimlik or None, karar=kk.id, tur=tur)
                 return Sonuc("OTONOM", secim, kaynak=kk.id)
+        if m is None and konu == "fikir":
+            # /yh-fikir: henüz madde yok; soru aynı turda kişiye sorulur, cevap `yh karar … --konu fikir` olur
+            olay.yaz(ayar.durum_dizini, "soru", id=None, neden="fikir: maddesiz, aynı turda")
+            return Sonuc("SOR", soru.strip(), secenekler=secenekler, oneri=oneri)
         if m is None:
-            raise YhHata("kişiye sorulacak soru bir maddeye bağlanmalı: --dugum <ID>")
+            raise YhHata("kişiye sorulacak soru bir maddeye bağlanmalı: --dugum <ID> (fikir sorusu: --konu fikir)")
         if m.kutu == "x":
             raise YhHata(f"{m.kod} bitmiş; soru için yeni madde ya da sorun açın")
         satirlar = m.alan.satirlar
@@ -132,6 +138,7 @@ def cevap(ayar: Ayar, kimlik: str, cevap_metni: str, kapsam: str = "madde", konu
         if m.kutu != "?":
             raise YhHata(f"{m.kod} kişi kararı beklemiyor [{m.kutu}]")
         soru = m.deger("soru") or m.baslik
+        konu = konu or str(m.deger("konu") or "")
         k = karar_yaz(ayar, soru, cevap_metni, kapsam, m.id, konu, "kisi", m.alanlar.get("secenek", []))
         mm = Harita.yukle(ayar).madde(m.id)
         alan_yaz(mm.alan.satirlar, mm, "karar", k.id)

@@ -9,7 +9,7 @@ import unittest
 from pathlib import Path
 
 from tests.ornek import KasaTesti
-from yolharitasi import gorunum, kurulum
+from yolharitasi import bilgi, gorunum, kurulum
 from yolharitasi.ayar import yukle
 from yolharitasi.dogrula import dogrula
 
@@ -85,6 +85,54 @@ class InitTesti(unittest.TestCase):
             self.assertGreater(len(olusan), 5)
             self.assertEqual(kurulum.init(d), [])
             self.assertEqual(hatalar(dogrula(yukle(d))), [])
+        finally:
+            shutil.rmtree(d, ignore_errors=True)
+
+    def test_init_hafiza_klasoru_ve_ayar_satiri(self) -> None:
+        d = Path(tempfile.mkdtemp(prefix="yh-init-"))
+        try:
+            kurulum.init(d, ad="Deneme", kod="DN")
+            ayar = yukle(d)
+            self.assertEqual(ayar.ham["baglayicilar"]["hafiza"], "yol-haritasi/hafiza")
+            indeks = d / "yol-haritasi" / "hafiza" / "00_INDEX.md"
+            self.assertEqual(indeks.read_bytes(), b"# Haf\xc4\xb1za dersleri\n\n")
+            bilgi.ders_yaz(ayar, "Deneme dersi", "belirti", "sebep", "çözüm")
+            self.assertIn("[[Deneme dersi]]", indeks.read_text(encoding="utf-8"))
+        finally:
+            shutil.rmtree(d, ignore_errors=True)
+
+    def test_init_var_olan_ayara_satir_ekler_klasore_dokunmaz(self) -> None:
+        d = Path(tempfile.mkdtemp(prefix="yh-init-"))
+        try:
+            kurulum.init(d, ad="Deneme", kod="DN")
+            ayar_yolu = d / ".yolharitasi.toml"
+            eski = ayar_yolu.read_text(encoding="utf-8").split("[baglayicilar]")[0].rstrip("\n")
+            ayar_yolu.write_text(eski + '\n\n[baglayicilar]\nbeyin = "../BEYIN"\n', encoding="utf-8", newline="\n")
+            hafiza = d / "yol-haritasi" / "hafiza"
+            shutil.rmtree(hafiza)
+            hafiza.mkdir()
+            (hafiza / "kendi.md").write_text("kişinin notu\r\n", encoding="utf-8", newline="")
+            olusan = kurulum.init(d)
+            self.assertEqual(olusan, [ayar_yolu])
+            ayar = yukle(d)
+            self.assertEqual(ayar.ham["baglayicilar"], {"beyin": "../BEYIN", "hafiza": "yol-haritasi/hafiza"})
+            self.assertEqual([p.name for p in hafiza.iterdir()], ["kendi.md"])
+            self.assertEqual((hafiza / "kendi.md").read_bytes(), "kişinin notu\r\n".encode())
+            self.assertNotIn(b"\r\n", ayar_yolu.read_bytes())
+            self.assertEqual(kurulum.init(d), [])
+        finally:
+            shutil.rmtree(d, ignore_errors=True)
+
+    def test_init_baglayicisiz_ayara_bolum_ekler(self) -> None:
+        d = Path(tempfile.mkdtemp(prefix="yh-init-"))
+        try:
+            ayar_yolu = d / ".yolharitasi.toml"
+            st = kurulum.ayar_metni("Deneme", "DN", "yazilim", ".", "harita")
+            kes = st.index("[baglayicilar]")
+            ayar_yolu.write_text("\n".join(st[: kes - 1]) + "\n", encoding="utf-8", newline="\n")
+            kurulum.init(d)
+            self.assertEqual(yukle(d).ham["baglayicilar"], {"hafiza": "harita/hafiza"})
+            self.assertTrue((d / "harita" / "hafiza" / "00_INDEX.md").is_file())
         finally:
             shutil.rmtree(d, ignore_errors=True)
 

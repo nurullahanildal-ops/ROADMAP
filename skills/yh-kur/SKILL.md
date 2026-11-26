@@ -18,6 +18,11 @@ Komut: `py -3.12 <bu skill'in iki üst klasörü>/yh.py …`
    6. CLAUDE.md farkı (`yh uyarla`) ve çift kural taraması (`yh saglik --cift`);
    7. adımlar: her biri geri alınabilir, ayrı onaylı, geri alma yolu yazılı;
    8. en çok 5 soru, seçenekli ve önerili.
-3. **Onaydan sonra:** `yh init` → içe aktarma → `yh kapsam` boş → `yh anlik kurulum` → `yh uret` → `yh devir`.
+3. **Onaydan sonra:** `yh init` → içe aktarma → `yh kapsam` boş → `yh anlik kurulum` → `yh uret` → `yh devir`. `yh init`
+   `<harita>/hafiza/` (ders klasörü, `00_INDEX.md`) açar ve ayara `[baglayicilar] hafiza` yazar; var olan klasöre dokunmaz,
+   var olan ayara yalnız eksik satırı ekler (planın 7. maddesinde bu adım ayrıca yazılır).
+   Plan yürütücü: `/yh-kos` kullanıcı düzeyinde varsa (`kur_kullanici.py`) projeye bir şey yazılmaz. Proje bazlı istenirse
+   (kişi onayı; `.claude/` korunan yol) depodaki `commands/yh-kos.md` projenin `.claude/commands/` klasörüne kopyalanır; var olan
+   dosyaya dokunulmaz.
 4. **Yarım proje:** açık dallar ve commit'lenmemiş işler `[/]` maddelere bağlanır; ilk kart kaldığımız yerden başlar.
 5. **Taban:** `yh taban --onay` testleri bir kez çalıştırır; yalnız kişinin onayıyla.

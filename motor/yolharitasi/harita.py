@@ -103,6 +103,28 @@ class Harita:
                 return n
         raise YhHata(f"alan yok: {ad} (kod ya da not adı)")
 
+    def kilometre(self, m: Madde) -> str:
+        """Maddenin kilometre taşı: madde ya da üstünde `kilometre::`, yoksa alan notu (faz = kilometre taşı, K-0008)."""
+        for x in [m, *self.atalar(m)]:
+            v = x.deger("kilometre")
+            if v:
+                return link_adi(v)
+        return link_adi(m.alan.on_str("kilometre"))
+
+    def kilometre_bilgi(self) -> dict[str, tuple[int | None, str]]:
+        """Kilometre adı → (sira, kapi). Not `kilometre/<ad>.md` ön bilgisinden; notu olmayan ad (None, "")."""
+        bilgi: dict[str, tuple[int | None, str]] = {}
+        kd = self.ayar.harita / "kilometre"
+        if kd.is_dir():
+            for p in sorted(kd.glob("*.md")):
+                n = not_ayristir(p)
+                s = n.on_str("sira")
+                bilgi[p.stem] = (int(s) if s.isdigit() else None, n.on_str("kapi"))
+        for x in [*(self.kilometre(m) for m in self.maddeler.values()), *(link_adi(n.on_str("kilometre")) for n in self.notlar)]:
+            if x and x not in bilgi:
+                bilgi[x] = (None, "")
+        return dict(sorted(bilgi.items(), key=lambda kv: (kv[1][0] is None, kv[1][0] or 0, kv[0])))
+
     def atalar(self, m: Madde) -> list[Madde]:
         sonuc = []
         u = m.ust

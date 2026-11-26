@@ -50,6 +50,59 @@ def kapi(h: Harita, m: Madde, otomatik: bool = False) -> str | None:
         return f"kapı: korunan yol ({korunan[0]})"
     if otomatik and h.not_kategori_kodu(m.alan) in h.ayar.kisi_gereken:
         return "kapı: kişi kategorisi"
+    return plan_kapisi(h, m)
+
+
+def plan_kapisi(h: Harita, m: Madde) -> str | None:
+    """Plan kapıları: başlangıç hattının kod kapısı, sonra faz (kilometre taşı) kapısı."""
+    return kod_kapisi(h, m) or faz_kapisi(h, m)
+
+
+def faz_kapisi(h: Harita, m: Madde) -> str | None:
+    """Faz = kilometre taşı (K-0008): `kapi: sirali` kilometresinin maddesi, daha küçük `sira`lı kilometre bitmeden başlamaz."""
+    km = h.kilometre(m)
+    bilgi = h.kilometre_bilgi()
+    sira, kapi_turu = bilgi.get(km, (None, "")) if km else (None, "")
+    if sira is None or kapi_turu != "sirali":
+        return None
+    for ad, (s, _) in bilgi.items():
+        if s is None or s >= sira:
+            continue
+        yap = [x for x in h.maddeler.values() if x.yaprak and x.kutu != "-" and not havuzda(h, x) and h.kilometre(x) == ad]
+        acik = [x for x in yap if x.kutu != "x"]
+        if acik:
+            return f"faz kapısı: {ad} bitmedi ({len(yap) - len(acik)} / {len(yap)})"
+    return None
+
+
+def dal_listesi(k: Madde) -> list[str]:
+    return [d.strip().upper() for d in (k.deger("dal") or "").split(",") if d.strip()]
+
+
+def dalda_mi(h: Harita, m: Madde, dallar: list[str]) -> bool:
+    """Dal = kategori kodu (UI) ya da alan kodu (UI-AJN); boş liste bütün proje."""
+    if not dallar:
+        return True
+    kodlar = {h.not_kategori_kodu(m.alan).upper(), (m.alan.kod or "").upper()}
+    return bool(kodlar & set(dallar))
+
+
+def kod_kapisi(h: Harita, m: Madde) -> str | None:
+    """Başlangıç hattı (hat.py): `kapi:: kod` bitmeden hat dışındaki madde başlamaz.
+
+    Dal başına kapı (MOT-BAS-2h): `dal::` verilen kapı yalnız o kategori / alanlara uygulanır; planı tam dalda kod sürer,
+    eksik dalda bekler. Birden çok hat olabilir; maddeyi kapsayan her açık kapı bekletir.
+    """
+    if any(x.deger("hat") or x.deger("asama") for x in [m, *h.atalar(m)]):
+        return None
+    for k in h.maddeler.values():
+        if k.deger("kapi") != "kod" or h.etkin(k) in BITMIS:
+            continue
+        dallar = dal_listesi(k)
+        if not dalda_mi(h, m, dallar):
+            continue
+        yer = f"{', '.join(dallar)} dalı " if dallar else ""
+        return f"kod kapısı: {yer}planı bitmedi ({k.kod})"
     return None
 
 

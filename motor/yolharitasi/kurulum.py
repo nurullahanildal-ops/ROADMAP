@@ -1,4 +1,5 @@
-"""`yh init`: ayar + harita iskeleti + kategori notları (şablondan). Var olan dosyanın üstüne yazmaz."""
+"""`yh init`: ayar + harita iskeleti + kategori notları (şablondan) + `hafiza/`. Var olan dosyanın üstüne yazmaz; var olan ayara
+yalnız eksik `[baglayicilar] hafiza` satırı eklenir."""
 
 from __future__ import annotations
 
@@ -31,7 +32,25 @@ def ayar_metni(ad: str, kod: str, sablon: str, kasa: str, harita: str) -> list[s
         "",
         "[surucu]",
         "kademe = 1",
+        "",
+        "[baglayicilar]",
+        f'hafiza = "{harita}/hafiza"',
     ]
+
+
+def _hafiza_satiri(ayar_yolu: Path, deger: str) -> None:
+    """Var olan ayara `[baglayicilar] hafiza` satırını ekler; başka satıra dokunmaz."""
+    satirlar = ayar_yolu.read_text(encoding="utf-8").splitlines()
+    yeni = f'hafiza = "{deger}"'
+    for i, s in enumerate(satirlar):
+        if s.strip() == "[baglayicilar]":
+            satirlar.insert(i + 1, yeni)
+            break
+    else:
+        while satirlar and not satirlar[-1].strip():
+            satirlar.pop()
+        satirlar += ["", "[baglayicilar]", yeni]
+    not_yaz(ayar_yolu, satirlar)
 
 
 def init(
@@ -46,6 +65,11 @@ def init(
         not_yaz(ayar_yolu, ayar_metni(ad or kok.name, kod or kok.name[:2].upper(), sablon, kasa, harita))
         olusan.append(ayar_yolu)
     ayar: Ayar = yukle(kok)
+    if ayar.baglayici("hafiza") is None:
+        h = ayar.harita / "hafiza"
+        _hafiza_satiri(ayar_yolu, (h.relative_to(kok) if h.is_relative_to(kok) else h).as_posix())
+        olusan.append(ayar_yolu)
+        ayar = yukle(kok)
     for k in KLASORLER:
         d = ayar.harita / k
         if not d.is_dir():
@@ -58,6 +82,10 @@ def init(
             continue
         not_yaz(yol, ["---", "tur: kategori", f"kod: {kat.kod}", "---", f"# {kat.ad}", ""])
         olusan.append(yol)
+    hafiza = ayar.baglayici("hafiza")
+    if hafiza is not None and not hafiza.exists():  # var olan klasöre dokunulmaz
+        not_yaz(hafiza / "00_INDEX.md", ["# Hafıza dersleri", ""])
+        olusan.append(hafiza)
     tanim = ayar.harita / "Bitti tanımı.md"
     if not tanim.exists():
         not_yaz(tanim, ["# Bitti tanımı", "", str(sab.get("bitti_tanimi", "")).strip()])

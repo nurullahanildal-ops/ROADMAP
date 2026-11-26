@@ -1,7 +1,8 @@
 # yol-haritasi (`yh`) — tasarım v2
 
 - **Durum:** tasarım onaylı (kişi kararları 2026-11-26, §19). Kod yok; ilk adım Y1 (§16).
-- **Tek kaynak:** bu dosya. VAREZ'deki `docs/plans/R-109-yol-haritasi-otomasyonu.md` yalnız pilot kaydıdır.
+- **Tek kaynak:** bu dosya. Köken istek, VAREZ pilot ölçümleri ve kurulum promptu: `docs/PILOT-VAREZ.md` (VAREZ'den taşındı,
+  2026-11-26; VAREZ'de yalnız işaretçi kaldı).
 - **İlk pilot:** VAREZ (`C:\Projeler\Varez Şirket`). İkinci proje: `quest3_kask` (3B / donanım).
 
 ## 0. Amaç ve kullanım (kişi için)
@@ -73,7 +74,8 @@ C:\Projeler\yol-haritasi\
   skills/yh/SKILL.md             kısa: ne zaman, 10 kural, niyetler, komutlar (Y4)
   skills/yh/reference/           bicim.md, siralama.md, beyin.md, devir.md, dosya.md, fikir.md (yalnız gerekince okunur)
   skills/yh-kur/SKILL.md         "projeme kur": keşif + kurulum planı (§22; yalnız kurulumda yüklenir)
-  baglayicilar/                  isteğe bağlı: beyin (BEYİN dersleri), varez-dosya (VAREZ adaptörü); varsayılan kapalı
+  baglayicilar/                  hafiza (proje dersleri, depo içinde; `yh init` açar), isteğe bağlı: beyin (BEYİN, yalnız okunur),
+                                 varez-dosya (VAREZ adaptörü); isteğe bağlılar varsayılan kapalı
   commands/yh.md                 /yh (Y4)
   hooks/                         SessionStart: 3 satır imleç; Stop: kapatılmamış iş + bağlam tahmini (Y4)
   .claude-plugin/plugin.json     eklenti tanımı (Y4)
@@ -111,7 +113,11 @@ vendor = "vendor"                 # "uyarla" kararıyla alınan dış kod (§23.
 [arastirma]
 ag = "izinli"                     # izinli | sor | kapali (yeni projede varsayılan "sor")
 indirme = "sor"                   # depo kodu indirmek: yalnız "uyarla" adayı ve kişiye sorarak
-hafiza = "beyin"                  # projeler arası araştırma hafızası: beyin | yerel (~/.yolharitasi/arastirma)
+hafiza = "beyin"                  # projeler arası araştırma özeti: beyin | yerel (~/.yolharitasi/arastirma); dersler değil
+
+[baglayicilar]
+hafiza = "yol-haritasi/hafiza"    # proje dersleri, depo içinde, köke göre (F-0002); `yh init` yazar
+beyin = "C:/…/BEYIN"              # isteğe bağlı: BEYİN dersleri okunur, yazılmaz (K-0012)
 
 [tersine]
 araclar = ["rea", "ghidra"]       # makinede kurulu olanlar önce; her inceleme kişiye sorulur
@@ -250,7 +256,8 @@ P0 önceliği korunur.
 - `karar`: madde `[?]` olur, soru süzgece gider.
 - `dis`: donanım, şarj, Uygulama Denetimi gibi dış koşul. Madde `bekle::` alanıyla `[!]` olur.
 
-Aynı etiketli ikinci sorun ders notu yazılmadan kapanmaz (BEYİN `beyin.py ekle`; aynı hataya ikinci kez düşme).
+Aynı etiketli ikinci sorun ders notu yazılmadan kapanmaz (`yh ders ekle`, projenin `hafiza/` klasörüne; BEYİN'e yazılmaz, K-0012;
+aynı hataya ikinci kez düşme).
 
 **Küçük ve yapısal yeniden planlama:**
 - **Küçük** (çözüm maddesi, bağımlılık, öncelik): beyin kendisi yapar, günlüğe nedenini yazar.
@@ -384,6 +391,7 @@ Yeri `yh` söyler. Kural yalnız ayarın `[dosya]` ve `[bilgi]` bölümlerinde d
 | Araştırma (fikir) | `80-gecici/<F-ID>/`: indirilen her depo kendi boş klasöründe (`depolar/<sahip>__<ad>/`), tersine mühendislik çıktısı `re/`; indirilen kod çalıştırılmaz ve kurulmaz, Python ile okunacaksa `-I` | `yh yer arastirma <F-ID> [depo]` |
 | Vendor ("uyarla") | ayardaki `vendor` klasörü; kaynak `sahip/ad@sha`, lisans + NOTICE katalogda | `yh yayinla --tur vendor <F-ID>` |
 | İş / girdi | `10-projeler/<kod>/is/<ajan>/<ID>/` | `yh yer is <ID>` |
+| İndirilen (başlangıç hattı) | `10-projeler/<kod>/indirilen/<ID>/`: onaylı her indirme kendi boş klasöründe, kalıcı (çöp değil); indirilen kod çalıştırılmaz | `yh yer indirme <ID>`, kayıt `yh hat indirme kaydet` |
 | Çıktı | `20-ciktilar/<tür>/<proje>/<proje>_<ad>_vNNN` + `.kayit.json` | `yh yayinla <dosya> <ID> --tur …` (üstüne yazmaz) |
 
 - **Her dosyanın sahibi bir madde:** katalogda `gorev` = kimlik. `goster` maddenin dosyalarını tek sorguyla listeler.
@@ -538,7 +546,8 @@ Kişinin kararı: "CLAUDE.md'de olması gerekenler kalır, skill gerektiğinde o
 - otomatik kabul (`dogrulama` komutu, kategori bitti tanımı, commit kanıtını `git` ile doğrulama);
 - biçim sürümü ve `goc`;
 - kancalar;
-- BEYİN bağlantısı: `basla` ilgili en çok 3 dersi `goster` çıktısına koyar, sorun kapanınca ders yazılır;
+- ders bağlantısı: `basla` proje hafızası ve (bağlıysa) BEYİN'den ilgili en çok 3 dersi `goster` çıktısına koyar, sorun kapanınca
+  `yh ders ekle` projenin hafızasına yazar;
 - `saglik`: uzun süredir yarım kalan `[/]`, uzun bekleyen `[?]`, kanıtsız `[x]`, kaynak kayması (bağlı plan bölümü sonradan değişti),
   8 KB üstü alan, kırık bağlantı, çift kural.
 
@@ -834,7 +843,8 @@ Testleri keşif çalıştırmaz; taban, kurulum planındaki onaylı bir adımdı
 
 - `skills/yh-kur/SKILL.md`: yalnız "kur" deyince yüklenir.
 - README'nin "Claude için kurulum" bölümü: adımlar ve sınırlar Claude'un uygulayacağı biçimde yazılır.
-- `baglayicilar/`: isteğe bağlı bağlayıcılar (`beyin`, `varez-dosya`); varsayılan kapalıdır.
+- `baglayicilar/`: `hafiza` her kurulumda açılır (`<harita>/hafiza/` + `00_INDEX.md`; var olan klasöre dokunulmaz, var olan ayara
+  yalnız eksik satır eklenir). İsteğe bağlılar (`beyin`, `varez-dosya`) varsayılan kapalıdır.
 
 ### 22.6 Herkese açık sürüm
 
@@ -862,7 +872,7 @@ jeton harcamayan kısmı budur. Model yalnız kodun çıkaramadığı tek satır
 | **Sözlük** (`Sözlük.md`) | projenin özel terimleri → tek satır tanım + kaynak | kalın terimler, başlıklar, ADR başlıkları; kişi düzeltir | `nedir`, niyet eşleme, fikir arama sorgusunda jargonu genel terime çevirme, tanıtım | belge dizini değişince öneri |
 | **Tarif** (`Tarif.md`) | çalıştır / test / derle / yeniden başlat komutları + son başarılı kullanım | profil; CLAUDE.md'deki komutlar (yalnız kurulumda, bir kez); geçen `dogrulama` komutları | `nasil`, bitti tanımı, kurulum, taban | komut geçince / kalınca |
 | **Taban** | testlerin ve lint'in kurulumdaki hâli | testler bir kez çalıştırılır (kişi onayıyla) | sorun ("önceden var" ayrı tutulur), `bitti` ("yeni kırılma yok" karşılaştırması) | kişi isteyince / kilometre taşında |
-| **Ders bağları** | ders notu → dosya yolu / alan / etiket | BEYİN ve proje hafıza notlarındaki yollar ve etiketler | `goster`: maddenin dokunduğu dosyalara ait en çok 3 ders | not eklenince |
+| **Ders bağları** | ders notu → dosya yolu / alan / etiket | proje hafızası (`[baglayicilar] hafiza`, ana kaynak) ve bağlıysa BEYİN (yalnız okunur) notlarındaki yollar ve etiketler | `goster`: maddenin dokunduğu dosyalara ait en çok 3 ders | not eklenince |
 | **Oturum maliyeti** | madde başına konuşma boyutu, süre, deneme sayısı | Stop kancası (konuşma dosyasının boyutu) | devir (bağlam %), efor yükseltme, bitiş tahmini, haftalık rapor | her oturum |
 
 - **Yöntem kaynakları:** [aider depo haritası](https://aider.chat/2023/10/22/repomap.html) (tanımlardan ağ, ağ sıralaması, jeton bütçesine
@@ -948,7 +958,7 @@ jeton harcamayan kısmı budur. Model yalnız kodun çıkaramadığı tek satır
 
 ### 24.1 Nasıl ilerler
 
-- Kişi tek bir prompt yapıştırır (VAREZ'deki `docs/plans/R-109-yol-haritasi-otomasyonu.md`, "Sonraki oturum promptu").
+- Kişi tek bir prompt yapıştırır (`docs/PILOT-VAREZ.md`, "Kurulum promptu").
 - **Prompt kaldığı yerden sürer:** motorun kendi haritasına (`C:\Projeler\yol-haritasi\yol-haritasi\`) bakar, hangi adımın bittiğini
   görür; harita yoksa Y1'den başlar.
 - Oturum biterse kişi aynı promptu yeniden yapıştırır. Y4 bitip eklenti kurulunca prompt yerine yalnız `/yh` yazılır.
@@ -978,3 +988,86 @@ Yalnız bu noktalarda durulur. Soru seçenekli ve önerili gelir:
 
 **Bu kuruluma girmeyenler:** Y7'deki iki haftalık kullanım ve ölçüm, Y8 (otomatik sürücüler, DEV bağlantısı), Y9 (herkese açık
 sürüm, `quest3_kask`).
+
+## 25. Başlangıç hattı: plan bitince kod (F-0001, kişi isteği 2026-11-26)
+
+Kod yazılmadan önce yapılacak her şey sırayla, Claude'un sorularıyla kurulur; plan bitince kod başlar.
+
+- **Aşamalar** şablondadır (`sablonlar/yazilim/sablon.toml` `[[asama]]`; proje kendi listesini `.yolharitasi.toml`'a yazabilir):
+  amac → skill → benzer → indirme → dallar → kararlar → test → hesap → risk → maddeler → duzen → kapanis.
+- **`yh hat kur --alan <KAT-ALAN> [--dal UI,BE]`** aşamaları bir üst madde altında zincir olarak açar (`hat::`, `asama::`). Son aşama
+  `kapi:: kod` + `kisi:: onay` taşır; kişi onayı (`onay::`) ve kanıtla kapanır (`onay::` yoksa `bitti` reddedilir, `[ ]`
+  ya da `--zorla` ile başlamış olsa da).
+- **Skill aşaması** (MOT-BAS-1b): `yh hat skill [--sorgu …]` kurulu skill'leri (proje, kullanıcı, eklenti önbelleği) sorguyla ya da
+  `amac` kararlarıyla eşler; `npx skills find` komutunu `[arastirma] ag`'a göre önerir; kurma süzgeçten kişiye sorulur.
+- **Benzer aşaması** (MOT-BAS-1c): `yh hat benzer` amaç kararlarından fikir kartı açıp aşamaya bağlar (`fikir::`); merdiven §21,
+  kapalı benzerde tersine mühendislik yalnız önerilir (süzgeç `--tur tersine`); kart kanıtlı olunca aşama kapanır.
+- **İndirme aşaması** (MOT-BAS-1d): `yh hat indirme ekle "<ad>" --tur paket|model|dosya|depo --adres …` aşamanın altına madde
+  açar (`indir::`, `adres::`) ve onay sorusunu her zaman kişiye sorar (süzgeç `--geri-donussuz`, önceki karar geçmez). Onaylı
+  dosya `yh yer indirme <ID>` altına iner; `yh hat indirme kaydet <ID> --yol …` sha256 + bayt ölçüp `yer::` `ozet::` yazar ve
+  kanıtla kapatır (yer dışı reddedilir; paket `--kanit` ile). İstenmeyen `yh iptal`; liste bitince aşama kendiliğinden kapanır.
+- **Dallar aşaması** (MOT-BAS-1e): ana dal = kategori + ilk alan. `yh hat dallar ekle --sablon` şablonun `[[dal]]` önerilerini,
+  `yh hat dallar ekle "<ad>" --kod KAT-ALAN [--amac …] [--kategori-ad …]` projeye özgü dalı aşamanın altına açar (`anadal::`,
+  `amac::`, `yenikat::`). `yh hat dallar sor` bütün listeyi tek soruda kişiye sorar ve sorulan kodları `dallar::` olarak yazar;
+  onaydan sonra liste değişirse onay geçmez. `yh hat dallar uygula` yeni kategoriyi ayara + kategori notuna, her dalı alan notuna
+  yazar; öneriler `kişi: onay K-NNNN` kanıtıyla kapanır.
+- **Kararlar aşaması** (MOT-BAS-1f): şablon konuları `[[hat_karar]]` (dil, altyapi, tasarim) + projeye özgü konular.
+  `yh hat kararlar ekle <konu> --soru … --secenek … --oneri … [--gerekce …]` aşamanın altına `konu::` maddesi açar ve süzgeçten
+  geçirir (aynı konuda önceki karar CEVAP; `yh cevap` konuyu karar notuna yazar). Brandkit izi yoksa `yh hat kararlar istem`
+  amaçtan örnek tasarım dili istemi verir. Gereksiz konu `gec --neden` (`gec::`). `yh hat kararlar kapat` bütün konular cevaplıyken
+  hepsini birlikte kapatır; eksik ya da cevapsız konu varsa hiçbirine dokunmaz (aşama erken bitmez).
+- **Test aşaması** (MOT-BAS-1l): `yh hat test ekle --sablon` komut önerilerini (projede bilinen `[tarif]` / profil önde, eksik ad
+  şablonun `[[test_komut]]` listesinden `dil` kararına göre), `yh hat test ekle <ad> --komut …` projeye özgü komutu aşamanın altına
+  açar (`tarif::`, `komut::`). Bitti tanımı ayarınki; projeye özgüyse `yh hat test tanim "<madde>; …"` (`tanim::`). Kanıt biçimi
+  motorun kabul ettiğidir (§2.4). `yh hat test sor [--alan]` komutları, tanımı, kanıt biçimini ve iskelet yerini (`iskelet::`,
+  varsayılan ilk `TST-` alanı) tek soruda kişiye sorar, `imza::` yazar; onaydan sonra biri değişirse onay geçmez. `yh hat test
+  uygula` `[tarif]` ve `[bitti] tanim`'i `.yolharitasi.toml`'a yazar (öteki anahtarlar kalır; TOML bozulacaksa dokunmaz) ve test
+  iskeleti maddesini açar (`iskelet:: test`, `oncelik:: P0`, komutlar `dogrulama::`): kod kapısı açılınca ilk iş odur, komutlar
+  geçmeden kapanmaz. Komut maddeleri `kişi: onay K-NNNN` kanıtıyla kapanır, aşama kendiliğinden.
+- **Hesap aşaması** (MOT-BAS-1m): hesaplar, maliyet, gizli bilgi, lisans; her zaman kişiye (§8). `yh hat hesap ekle "<ad>" --tur
+  hesap|anahtar|barindirma|servis|alanadi --maliyet … [--gizli AD_1,AD_2]` aşamanın altına kalem açar (`hesap::`, `maliyet::`,
+  `gizli::`); gizli bilgi yalnız ortam değişkeni adıyla yazılır (`AD=değer` reddedilir, `.env` okunmaz). `yh hat hesap lisans
+  <SPDX|kapali>` lisansı önerir (`lisans::`; liste var olan lisans dosyasını tanır, öneri MIT). `yh hat hesap` kalemleri, ücretli
+  olanları, gizli adları, `.env`'in git dışı olup olmadığını ve örnek env'de kalemsiz adları gösterir. `yh hat hesap sor` hepsini
+  tek soruda sorar, `imza::` yazar; onaydan sonra kalem ya da lisans değişirse onay geçmez. `yh hat hesap uygula` eksik adları
+  `.env.example`'a (yalnız ad), `.env`'i `.gitignore`'a (git dışı değilse), lisansı `[proje] lisans`'a yazar; lisans dosyası
+  yoksa (kapalı değilse) `iskelet:: lisans` maddesi açılır (kod kapısından sonra). Kalemler `kişi: onay K-NNNN` kanıtıyla
+  kapanır, aşama kendiliğinden.
+- **Maddeler aşaması** (MOT-BAS-1g): alt dal = dal notunun üst düzey maddesi, madde = altındakiler. `yh hat maddeler ac` onaylı
+  her ana dal için aşamanın altına sıralı onay maddesi açar (`altdal::`, öncekine bağımlı; dallar aşaması yoksa `--kod`).
+  `yh hat maddeler sor` sıradaki dalın ağacını tek soruda kişiye sorar ve `imza::` (madde kimliği + başlık özeti) yazar; onaydan
+  sonra ağaç değişirse onay geçmez. `yh hat maddeler kapat` onaylı dalı kanıtla kapatır; son dal kapanınca aşama biter ve Obsidian
+  `Harita.canvas`'ı açar. Aşama başladıktan sonra canvas her üretimde alt dal seviyesini taşır (`cizim.agac_maddeli`, §11.3).
+- **Düzen aşaması** (MOT-BAS-1h): klasör iskeleti + CLAUDE.md taslağı, tek onayla yazılır (§12). `yh hat duzen ekle --sablon`
+  şablonun `[[duzen]]` klasörlerini, `yh hat duzen ekle "<yol>" --amac …` dile / kararlara göre klasörü aşamanın altına açar
+  (`klasor::`; kök dışı, `.git`, harita kasası, korunan yol reddedilir). `yh hat duzen taslak` CLAUDE.md taslağını plan
+  klasörüne yazar (`taslak::`): yalnız CLAUDE.md'nin evi olanlar (amaç, dil / altyapı / tasarım kararları, klasörler, `[tarif]`
+  komutları, `her_zaman_sor` sınırı, kanıt) + işaretli `yh` bloğu; kişi işaretler arasını düzenleyebilir. `yh hat duzen sor`
+  ikisini tek soruda kişiye sorar (her zaman), `imza::` yazar; onaydan sonra liste ya da taslak değişirse onay geçmez.
+  `yh hat duzen uygula` klasörleri açar (yeni klasöre `.gitkeep`, var olana dokunmaz), CLAUDE.md yoksa taslağı LF yazar, varsa
+  üstüne yazmaz, yalnız `yh` bloğunu ekler (§12.4); maddeler `kişi: onay K-NNNN` kanıtıyla kapanır, aşama kendiliğinden.
+- **Kod kapısı** (`sira.kod_kapisi`): açık bir `kapi:: kod` maddesi varken hat dışındaki madde `basla` ile başlamaz, `[ ]` iken `bitti`
+  ile de kapanmaz; imleç yalnız hattı önerir. Önceden `[/]` olan iş sürer. `dal::` verilen kapı yalnız o kategorilere uygulanır
+  (yarım projede dal başına kapı). `yh hat durum` sırayı ve kapıyı gösterir.
+- **Yarım proje** (MOT-BAS-2): koddan çıkar, yalnız boşluğu sor; sıra bak → amaç → taban → ağaca dök → boşluk → ayıkla → yeni sıra →
+  dal kapısı → deneme.
+- **Faz = kilometre taşı** (K-0008): faz zaman ekseni, dal konu ekseni. `yh kilometre "<ad>" --hedef … --bitti … --sira N --kapi
+  sirali|serbest` not açar; madde (ya da üstü) `kilometre::` taşır, yoksa alanınki geçerlidir. Sıralı kilometrenin maddesi, daha küçük
+  sıralı kilometre bitmeden başlamaz (`sira.faz_kapisi`).
+- **Fazlı plan promptu** (MOT-BAS-3): `yh faz ayir <dosya>` kodla fazları (satır başı işaret, yoksa `>` `→` `·` zinciri) ve `{cN}`
+  cümleleri çıkarır; Claude dalları yazar; `yh faz uygula <taslak> [--kuru]` kilometre + maddeleri açar. Karşılıksız cümle varsa hiçbir
+  şey yazılmaz (kayıpsız kapsam).
+
+## 26. Plan yürütücü: alt ajan zinciri, kişi gerekene kadar (F-0003, K-0013, K-0014)
+
+- **Bölünme:** motor ne yapılacağını söyler ve sonucu kanıttan doğrular; işi alt ajan yapar. `yh kos sonraki` sıradaki maddenin
+  paketini (≤ 2 KB: ID, model, efor, görev, kabul, dosyalar, doğrulama, dersler, `[tarif]` komutları) verir ve maddeyi `[/]` yapar,
+  ya da `DUR <neden>`. Kapılar `sira.kapi(otomatik=True)` + `bekleme_nedeni`; yeni kapı yok.
+- **Kayıt:** `yh kos kaydet <ID> --ozet …`: madde kanıtla kapandıysa `TAMAM`; değilse `kos_deneme` olayı, ilk başarısızlıkta
+  `TEKRAR` (efor +1), ikincisinde engel sorunu (`[!]`) + `DUR`. `[?]` açıldıysa `DUR`.
+- **Durma:** kişi alanı, korunan yol, kişi kategorisi, plan / kod / dal kapısı, bekleyen soru, iki başarısız deneme, hazır madde
+  yok ya da bağlam ≥ `[kos] baglam_esigi` (varsayılan %70, `baglam.json`). Durunca sorular tek turda, sonra devir kartı.
+- **Deney (MOT-KOS-1a):** Agent `model` alt ajanda uygulanıyor (haiku, sonnet doğrulandı); `effort` içeriden görünmüyor, en iyi
+  çaba sayılır; iç içe ajan kanca + auto mod yüzünden güvenilmez: zincir tek düzey. Ayrıntı ve alt ajan sözleşmesi
+  `skills/yh/reference/kos.md`; komut `commands/yh-kos.md`. §9'daki "model seçimini otomatikleştirmek" notu bununla karşılanır.
+

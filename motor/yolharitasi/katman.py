@@ -380,8 +380,7 @@ YOL_RE = re.compile(r"[\w./\\-]+\.(?:py|ts|tsx|js|json|toml|md|ps1|cs|gd|cpp|h)\
 
 def ders_baglari(ayar: Ayar) -> dict[str, list[str]]:
     """BEYİN / proje hafıza notlarındaki dosya yolları ve etiketler → not. Not karması değişmedikçe yeniden okunmaz."""
-    bag = ayar.ham.get("baglayicilar", {})
-    kokler = [Path(str(bag[k])) for k in ("beyin", "hafiza") if bag.get(k)]
+    kokler = [p for p in (ayar.baglayici("beyin"), ayar.baglayici("hafiza")) if p]
     yol = onbellek_dizini(ayar) / "ders-baglari.json"
     eski = _oku_json(yol).get("notlar", {})
     notlar: dict[str, Any] = {}

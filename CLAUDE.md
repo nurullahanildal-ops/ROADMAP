@@ -10,6 +10,8 @@ bölüm (§) okunur. İlk pilot VAREZ (`C:\Projeler\Varez Şirket`, R-109).
 - **Satır sonu:** LF (`.gitattributes`). Write aracı CRLF yazabilir; kontrol et.
 - **Sınır:** commit ve push kişiye sorulur. Paket ya da eklenti kurulumu, ağdan indirme ve proje deposuna (VAREZ vb.) yazma da kişiye
   sorulur. Kişinin Obsidian notlarının gövdesine kod dokunmaz.
+- **Hafıza:** dersler `yol-haritasi/hafiza/` (`yh ders ekle`); BEYİN yalnız okunur, yazılmaz (K-0012). Hata çözülünce ya da yöntem
+  oturunca ders yazılır.
 - **Kanıt:** test sonucu, commit, ölçüm uydurulmaz. Yarım iş yarım diye yazılır.
 - **İlerleme:** bu depo kendi yöntemiyle ilerler. Sıradaki iş `yol-haritasi/` haritasından gelir. Oturum sonunda `devir` kartı verilir
   (Y2'den önce elle, aynı biçimde: TASARIM §9).

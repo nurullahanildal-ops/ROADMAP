@@ -1,0 +1,1899 @@
+"""Başlangıç hattı (F-0001, MOT-BAS-1a): kod yazılmadan önceki aşamalar sıralı maddedir.
+
+`yh hat kur --alan <KAT-ALAN>` aşamaları şablondan (ya da projenin `[[asama]]` listesinden) üst madde + zincir olarak açar.
+Son aşama `kapi:: kod` taşır: o bitmeden hat dışındaki hiçbir madde başlamaz (`sira.kod_kapisi`). `dal::` verilen kapı
+yalnız o kategori / alanlara uygulanır. Dal başına kapı (MOT-BAS-2h): her dala ayrı hat kurulabilir; planı tam dalda kod
+sürer, eksik dalda bekler. Dalları çakışan iki hat (ya da dalsız hat varken ikinci hat) kurulmaz.
+"""
+
+from __future__ import annotations
+
+import re
+from collections.abc import Callable
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any
+
+from .ayar import Ayar, sablon_oku
+from .bicim import BITMIS
+from .harita import Harita
+from .hata import YhHata
+from .islem import ekle
+from .metin import kapsama, kisa_ad
+from .sira import dal_listesi
+
+
+def asamalar(ayar: Ayar) -> list[tuple[str, str]]:
+    liste: list[dict[str, Any]] = ayar.ham.get("asama") or sablon_oku(ayar.sablon).get("asama") or []
+    sonuc = [(str(a["kod"]), str(a["baslik"])) for a in liste]
+    if not sonuc:
+        raise YhHata(f"aşama listesi yok: şablon {ayar.sablon} ya da .yolharitasi.toml [[asama]]")
+    if sonuc[-1][0] != "kapanis":
+        raise YhHata("son aşama `kapanis` olmalı (kod kapısını taşır)")
+    return sonuc
+
+
+def hat_ustleri(h: Harita) -> list[Any]:
+    return [m for m in h.maddeler.values() if m.deger("hat")]
+
+
+def hat_ustu(h: Harita) -> Any:
+    ustler = hat_ustleri(h)
+    return ustler[0] if ustler else None
+
+
+def kapi_maddesi(ust: Any) -> Any:
+    return next((c for c in ust.cocuklar if c.deger("kapi") == "kod"), None)
+
+
+def hat_dallari(ust: Any) -> list[str]:
+    k = kapi_maddesi(ust)
+    return dal_listesi(k) if k is not None else []
+
+
+def kur(ayar: Ayar, alan: str, baslik: str = "Başlangıç hattı: plan bitince kod", dal: str = "") -> list[str]:
+    yeni = [d.strip().upper() for d in dal.split(",") if d.strip()]
+    for ust in hat_ustleri(Harita.yukle(ayar)):
+        var = hat_dallari(ust)
+        if not var or not yeni or set(var) & set(yeni):
+            yer = ", ".join(sorted(set(var) & set(yeni))) or "bütün proje"
+            raise YhHata(f"hat zaten kurulu: {ust.kod} ({yer}; yh hat durum)")
+    liste = asamalar(ayar)
+    ust = ekle(ayar, alan, baslik, alanlar={"hat": "baslangic"})
+    kimlikler = [ust]
+    onceki: str | None = None
+    for kod, ad in liste:
+        ek = {"asama": kod}
+        if kod == "kapanis":
+            ek.update({"kapi": "kod", "kisi": "onay", **({"dal": ",".join(yeni)} if yeni else {})})
+        onceki = ekle(ayar, None, ad, ust=ust, bagimli=[onceki] if onceki else None, alanlar=ek)
+        kimlikler.append(onceki)
+    return kimlikler
+
+
+def durum(ayar: Ayar) -> str:
+    h = Harita.yukle(ayar)
+    ustler = hat_ustleri(h)
+    if not ustler:
+        return "hat kurulu değil (yh hat kur --alan <KAT-ALAN>)"
+    bloklar = [_hat_durumu(h, u) for u in ustler]
+    if len(ustler) > 1:
+        ozet = []
+        for u in ustler:
+            k = kapi_maddesi(u)
+            acik = k is None or h.etkin(k) in BITMIS
+            ozet.append(f"{', '.join(hat_dallari(u)) or 'bütün proje'}: {'kod sürer' if acik else 'bekler'}")
+        bloklar.append("dallar: " + " · ".join(ozet))
+    return "\n\n".join(bloklar)
+
+
+def _hat_durumu(h: Harita, ust: Any) -> str:
+    dallar = hat_dallari(ust)
+    satirlar = [f"{ust.kod} {ust.baslik}" + (f" (dal: {', '.join(dallar)})" if dallar else "")]
+    simdiki = None
+    kapi_acik = True
+    for m in ust.cocuklar:
+        bitti = h.etkin(m) in BITMIS
+        if not bitti and simdiki is None:
+            simdiki = m
+        if m.deger("kapi") == "kod" and not bitti:
+            kapi_acik = False
+        isaret = "▶" if m is simdiki else " "
+        satirlar.append(f"{isaret} [{m.kutu}] {m.deger('asama') or '-':9} {m.kod} {m.baslik[:80]}")
+    satirlar.append("kod kapısı: " + ("AÇIK" if kapi_acik else f"kapalı (sıradaki aşama {simdiki.kod if simdiki else '-'})"))
+    return "\n".join(satirlar)
+
+
+# --- skill aşaması (MOT-BAS-1b): kurulu skill'ler + `npx skills find`; kurma kişiye sorulur ---------------------------
+
+
+@dataclass
+class Skill:
+    ad: str
+    aciklama: str
+    yol: Path
+    puan: float = 0.0
+
+
+def skill_kokleri(ayar: Ayar, ev: Path | None = None) -> list[Path]:
+    """Skill aranan yerler: proje `.claude/skills`, kullanıcı `~/.claude/skills`, eklenti önbelleği (`plugins/cache`)."""
+    ev = ev or Path.home()
+    return [ayar.kok / ".claude" / "skills", ev / ".claude" / "skills", ev / ".claude" / "plugins" / "cache"]
+
+
+def _on_bilgi(yol: Path) -> tuple[str, str]:
+    """SKILL.md ön bilgisinden `name` ve `description` (YAML ayrıştırıcısız; tek satır ya da `>` / `|` blok)."""
+    try:
+        satirlar = yol.read_text(encoding="utf-8", errors="replace").splitlines()
+    except OSError:
+        return "", ""
+    if not satirlar or satirlar[0].strip() != "---":
+        return "", ""
+    alan: dict[str, str] = {}
+    son = ""
+    for s in satirlar[1:]:
+        if s.strip() == "---":
+            break
+        m = re.match(r"([A-Za-z_-]+):\s*(.*)$", s)
+        if m and not s.startswith((" ", "\t")):
+            son = m.group(1)
+            deger = m.group(2).strip()
+            alan[son] = "" if deger in (">", "|", ">-", "|-") else deger.strip("\"'")
+        elif son and s.startswith((" ", "\t")):
+            alan[son] = (alan[son] + " " + s.strip()).strip()
+    return alan.get("name", ""), alan.get("description", "")
+
+
+def kurulu_skiller(koklar: list[Path]) -> list[Skill]:
+    gorulen: set[str] = set()
+    sonuc: list[Skill] = []
+    for kok in koklar:
+        if not kok.is_dir():
+            continue
+        for y in sorted(kok.rglob("SKILL.md")):
+            ad, aciklama = _on_bilgi(y)
+            ad = ad or y.parent.name
+            if ad in gorulen:
+                continue
+            gorulen.add(ad)
+            sonuc.append(Skill(ad, aciklama, y))
+    return sonuc
+
+
+def amac_sorgusu(ayar: Ayar) -> str:
+    """Sorgu verilmezse `amac` konulu kararların soru + cevabı (hattın ilk aşamasının çıktısı)."""
+    from .bilgi import kararlar
+
+    return " ".join(f"{k.soru} {k.cevap}" for k in kararlar(ayar) if k.konu == "amac").strip()
+
+
+def skill_tara(ayar: Ayar, sorgu: str = "", koklar: list[Path] | None = None, sinir: int = 8) -> str:
+    sorgu = sorgu.strip() or amac_sorgusu(ayar)
+    if not sorgu:
+        raise YhHata('skill: sorgu yok (--sorgu "…" ya da önce amaç kararı: yh karar … konu amac)')
+    skiller = kurulu_skiller(koklar if koklar is not None else skill_kokleri(ayar))
+    for s in skiller:
+        s.puan = kapsama(sorgu, f"{s.ad} {s.ad.replace('-', ' ')} {s.aciklama}")
+    adaylar = sorted((s for s in skiller if s.puan > 0), key=lambda s: (-s.puan, s.ad))[:sinir]
+    satirlar = [f"sorgu: {sorgu[:120]}", f"kurulu: {len(skiller)} skill, eşleşen {len(adaylar)}"]
+    for s in adaylar:
+        satirlar.append(f"  {s.puan:.2f} {s.ad} · {kisa_ad(s.aciklama, 90)}")
+    ag = str(ayar.ham.get("arastirma", {}).get("ag", "sor"))
+    komut = f'npx skills find "{sorgu[:80]}"'
+    if ag == "kapali":
+        satirlar.append("dış arama: ağ kapalı ([arastirma] ag = kapali); yalnız kurulu skill'ler")
+    else:
+        once = "çalıştır" if ag == "izinli" else "önce kişiye sor (ağ + npx indirir), sonra çalıştır"
+        satirlar.append(f"dış arama: {komut}  ({once})")
+    dugum = _skill_asamasi(ayar)
+    satirlar.append(
+        'kurma kişiye sorulur: yh sor --kisiye "Şu skill kurulsun mu: <ad>?"'
+        + (f" --dugum {dugum}" if dugum else "")
+        + " --secenek kur --secenek kurma --oneri kur"
+    )
+    return "\n".join(satirlar)
+
+
+def _skill_asamasi(ayar: Ayar) -> str:
+    m = _asama(Harita.yukle(ayar), "skill")
+    return str(m.kod) if m is not None else ""
+
+
+def _asama(h: Harita, kod: str) -> Any:
+    """Hattın açık (bitmemiş) `asama:: <kod>` maddesi; yoksa None."""
+    for ust in hat_ustleri(h):
+        for c in ust.cocuklar:
+            if c.deger("asama") == kod and h.etkin(c) not in BITMIS:
+                return c
+    return None
+
+
+# --- benzer aşaması (MOT-BAS-1c): fikir merdiveni projenin ana fikrine ------------------------------------------------
+
+
+def benzer(ayar: Ayar, boyut: str = "L") -> str:
+    """Benzer aşamasına fikir kartı bağlar (`fikir:: F-NNNN`); kart yoksa amaç kararlarından açar, varsa durumunu söyler."""
+    from . import fikir, olay
+    from .bicim import alan_yaz, not_yaz
+
+    m = _asama(Harita.yukle(ayar), "benzer")
+    if m is None:
+        raise YhHata("açık `benzer` aşaması yok (yh hat durum)")
+    fid = m.deger("fikir")
+    if fid:
+        k = fikir.kart_bul(ayar, str(fid))
+    else:
+        amac = amac_sorgusu(ayar)
+        if not amac:
+            raise YhHata("amaç kararı yok: önce `amac` aşaması (yh karar … konu amac)")
+        k = fikir.ac(ayar, f"Benzer yazılım: {ayar.ad}", amac=amac, boyut=boyut, kaynak="ajan")
+        with olay.Kilit(ayar.durum_dizini):
+            m = Harita.yukle(ayar).madde(m.id)
+            alan_yaz(m.alan.satirlar, m, "fikir", k.id)
+            not_yaz(m.alan.yol, m.alan.satirlar)
+    satirlar = [f"{m.kod} benzer · {k.id} ({k.durum}, boyut {k.boyut or '-'}) · {k.yol.name}"]
+    if k.durum in ("kanitli", "yerlesti"):
+        satirlar.append(f'aşama kapanabilir: yh bitti {m.kod} --kanit "fikir: {k.id} {k.durum}"')
+    else:
+        en_az = fikir.EN_AZ_DEPO.get(k.boyut, 3)
+        satirlar += [
+            f"1. merdiven (reference/fikir.md): iç tarama, dış tarama (en az {en_az} depo), seçilen yol",
+            "2. kapalı benzer program varsa tersine mühendislik yalnız önerilir (yasal kopya, kod kopyalanmaz):",
+            f'   yh sor --kisiye "Kapalı benzer <ad> için tersine mühendislik yapılsın mı?" --dugum {m.kod}'
+            " --secenek yap --secenek yapma --oneri yapma --tur tersine",
+            f"3. yh fikir dogrula {k.id}; kanıtlı olunca: yh hat benzer (kapanış komutu verir)",
+        ]
+    return "\n".join(satirlar)
+
+
+# --- indirme aşaması (MOT-BAS-1d): gereken dosya / paket / model sorulur, onayla iner, yeri `yh yer indirme` ---------
+
+INDIR_TURLERI = ("paket", "model", "dosya", "depo")
+ONAY_SOZLERI = frozenset({"indir", "evet", "onay", "tamam"})
+
+
+def _indirme_asamasi(h: Harita) -> Any:
+    m = _asama(h, "indirme")
+    if m is None:
+        raise YhHata("açık `indirme` aşaması yok (yh hat durum)")
+    return m
+
+
+def indirme_ekle(ayar: Ayar, ad: str, tur: str, adres: str) -> str:
+    """İndirme listesine madde (aşamanın çocuğu) ekler ve onay sorusunu süzgeçten geçirir: her zaman kişiye (madde [?])."""
+    from .suzgec import suz
+
+    if tur not in INDIR_TURLERI:
+        raise YhHata(f"indirme türü {' | '.join(INDIR_TURLERI)}")
+    if not adres.strip():
+        raise YhHata("indirme: --adres gerekli (URL, paket@sürüm, model adı)")
+    asama = _indirme_asamasi(Harita.yukle(ayar))
+    kimlik = ekle(ayar, None, f"İndir ({tur}): {ad}", ust=asama.id, alanlar={"indir": tur, "adres": adres.strip()})
+    kod = Harita.yukle(ayar).madde(kimlik).kod
+    eylem = "indirilip kurulsun" if tur == "paket" else "indirilsin"
+    suz(
+        ayar,
+        f"Şu {eylem} mı: {ad} ({tur}, {adres.strip()})?",
+        kod,
+        ["indir", "indirilmesin"],
+        "indir",
+        tur="indirme",
+        geri_donussuz=True,
+    )
+    return str(kod)
+
+
+def _onayli(ayar: Ayar, m: Any) -> bool:
+    from .bilgi import kararlar_bul
+    from .metin import sade
+
+    kid = m.deger("karar")
+    if not kid:
+        return False
+    sozler = sade(kararlar_bul(ayar, str(kid)).cevap).split()
+    return bool(sozler) and sozler[0].strip(".,:;!") in ONAY_SOZLERI
+
+
+def indirme_listesi(ayar: Ayar) -> str:
+    from . import dosya
+
+    h = Harita.yukle(ayar)
+    asama = _indirme_asamasi(h)
+    liste = [c for c in asama.cocuklar if c.deger("indir")]
+    satirlar = [f"{asama.kod} indirme · {len(liste)} kayıt"]
+    if not liste:
+        satirlar += [
+            "liste boş. Kişiye tek turda sor: amaca göre gereken dosya / paket / model / depo var mı?",
+            '  her biri: yh hat indirme ekle "<ad>" --tur paket|model|dosya|depo --adres <URL | paket@sürüm>',
+            f'  hiç yoksa: yh bitti {asama.kod} --kanit "kişi: indirme gerekmez"',
+        ]
+        return "\n".join(satirlar)
+    motor = dosya.motor(ayar)
+    for c in liste:
+        tur = str(c.deger("indir"))
+        durum = h.etkin(c)
+        if durum in BITMIS:
+            ne = "indi" if durum == "x" else "atlandı"
+        elif c.kutu == "?":
+            ne = "kişi onayı bekliyor (yh sor bekleyen_sorular)"
+        elif not c.deger("karar"):
+            ne = f'onay sorusu yok: yh sor --kisiye "…" --dugum {c.kod} --tur indirme --geri-donussuz'
+        elif not _onayli(ayar, c):
+            karar = str(c.deger("karar"))
+            ne = f'kişi istemedi ({karar}): yh iptal {c.kod} --neden "kişi: indirilmesin {karar}"'
+        elif tur == "paket":
+            ne = f'onaylı: paket yöneticisiyle kur, sonra yh hat indirme kaydet {c.kod} --kanit "ölçüm: <ad> <sürüm> kurulu"'
+        else:
+            yer = motor.yer("indirme", str(c.kod))
+            ne = f"onaylı: buraya indir {yer} · sonra yh hat indirme kaydet {c.kod} --yol <dosya | klasör>"
+        isaret = "x" if durum == "x" else c.kutu
+        satirlar.append(f"  [{isaret}] {c.kod} {tur}: {c.deger('adres')} · {ne}")
+    if any(c.deger("indir") in ("depo", "dosya") for c in liste):
+        satirlar.append("indirilen kod çalıştırılmaz ve kurulmaz; Python ile okunacaksa -I (TASARIM §10)")
+    if all(h.etkin(c) in BITMIS for c in liste):
+        satirlar.append("liste tamam: aşama kendiliğinden kapandı ya da yh hat durum ile bak")
+    return "\n".join(satirlar)
+
+
+def _olc(yol: Path) -> tuple[str, int, int]:
+    """Dosyanın sha256'sı; klasörde göreli yol + dosya sha256 satırlarının sha256'sı. (özet, bayt, dosya sayısı)"""
+    import hashlib
+
+    def tek(p: Path) -> str:
+        s = hashlib.sha256()
+        with p.open("rb") as f:
+            for parca in iter(lambda: f.read(1 << 20), b""):
+                s.update(parca)
+        return s.hexdigest()
+
+    if yol.is_file():
+        return tek(yol), yol.stat().st_size, 1
+    dosyalar = sorted(p for p in yol.rglob("*") if p.is_file())
+    if not dosyalar:
+        raise YhHata(f"klasör boş: {yol}")
+    ozet = hashlib.sha256()
+    bayt = 0
+    for p in dosyalar:
+        ozet.update(f"{p.relative_to(yol).as_posix()}\0{tek(p)}\n".encode())
+        bayt += p.stat().st_size
+    return ozet.hexdigest(), bayt, len(dosyalar)
+
+
+def indirme_kaydet(ayar: Ayar, kimlik: str, yol: str = "", kanit: str = "") -> str:
+    """Onaylı indirmeyi ölçer (sha256, bayt) ve kanıtla kapatır. Dosya `yh yer indirme <ID>` altında olmalı."""
+    from . import dosya, olay
+    from .bicim import alan_yaz, not_yaz
+    from .islem import bitti
+
+    h = Harita.yukle(ayar)
+    m = h.madde(kimlik)
+    tur = m.deger("indir")
+    if not tur or not any(a.deger("asama") == "indirme" for a in h.atalar(m)):
+        raise YhHata(f"{m.kod} indirme listesinde değil (yh hat indirme)")
+    if not _onayli(ayar, m):
+        raise YhHata(f'{m.kod} kişi onayı yok: önce soru + yh cevap {m.kod} "indir"')
+    if not yol:
+        if tur != "paket" or not kanit.strip():
+            raise YhHata("kaydet: --yol <dosya | klasör> (paket için --kanit da olur)")
+        bitti(ayar, m.id, kanit)
+        return f"{m.kod} kaydedildi: {kanit.strip()}"
+    yer = dosya.motor(ayar).yer("indirme", str(m.kod)).resolve()
+    p = Path(yol).resolve()
+    if not p.exists():
+        raise YhHata(f"yol yok: {p}")
+    if p != yer and yer not in p.parents:
+        raise YhHata(f"indirilen yer dışında: {p}\n  yeri: {yer} (yh yer indirme {m.kod})")
+    ozet, bayt, adet = _olc(p)
+    with olay.Kilit(ayar.durum_dizini):
+        for ad, deger in (("yer", str(p)), ("ozet", ozet)):
+            mm = Harita.yukle(ayar).madde(m.id)
+            alan_yaz(mm.alan.satirlar, mm, ad, deger)
+            not_yaz(mm.alan.yol, mm.alan.satirlar)
+    kanit_metni = f"ölçüm: sha256 {ozet} · {bayt} bayt · {adet} dosya · onay {m.deger('karar')}"
+    bitti(ayar, m.id, kanit_metni)
+    return f"{m.kod} kaydedildi: {kanit_metni}"
+
+
+# --- dallar aşaması (MOT-BAS-1e): şablon önerisi + Claude'un eklediği dallar, tek turda kişi onayı, alan notları ---------
+
+ONAY_DAL = ONAY_SOZLERI | {"onayla", "onaylandı", "olur"}
+DAL_KODU = re.compile(r"[A-Z0-9ÇĞİÖŞÜ]+(-[A-Z0-9ÇĞİÖŞÜ]+)+")
+
+
+def _dallar_asamasi(h: Harita) -> Any:
+    m = _asama(h, "dallar")
+    if m is None:
+        raise YhHata("açık `dallar` aşaması yok (yh hat durum)")
+    return m
+
+
+def dal_onerileri(ayar: Ayar) -> list[dict[str, str]]:
+    """Şablonun (ya da projenin) `[[dal]]` önerileri: kod (KAT-ALAN), ad, amac; kategori projede yoksa adı (`yenikat`)."""
+    sab = sablon_oku(ayar.sablon)
+    liste: list[dict[str, Any]] = ayar.ham.get("dal") or sab.get("dal") or []
+    sab_kat = {str(k["kod"]): str(k["ad"]) for k in sab.get("kategori", [])}
+    var = {k.kod for k in ayar.kategoriler}
+    sonuc = []
+    for d in liste:
+        kod = str(d["kod"]).upper()
+        kat = kod.split("-")[0]
+        yenikat = "" if kat in var else str(d.get("kategori_ad") or sab_kat.get(kat, ""))
+        sonuc.append({"kod": kod, "ad": str(d["ad"]), "amac": str(d.get("amac", "")), "yenikat": yenikat})
+    return sonuc
+
+
+def _dal_cocuklari(h: Harita, asama: Any, acik: bool = True) -> list[Any]:
+    return [c for c in asama.cocuklar if c.deger("anadal") and (not acik or h.etkin(c) not in BITMIS)]
+
+
+def _dal_kodlari(h: Harita, asama: Any) -> str:
+    return ",".join(sorted(str(c.deger("anadal")).upper() for c in _dal_cocuklari(h, asama)))
+
+
+def dal_ekle(ayar: Ayar, ad: str, kod: str, amac: str = "", kategori_ad: str = "") -> str:
+    """Ana dal önerisi: aşamanın çocuğu (`anadal:: KAT-ALAN`). Kategori projede yoksa `kategori_ad` ile yeni kategori önerilir."""
+    kod = kod.strip().upper()
+    if not DAL_KODU.fullmatch(kod):
+        raise YhHata(f"dal kodu `KAT-ALAN` biçiminde olmalı: {kod or '(boş)'}")
+    if not ad.strip():
+        raise YhHata("dal: ad gerekli")
+    h = Harita.yukle(ayar)
+    asama = _dallar_asamasi(h)
+    if kod in _dal_kodlari(h, asama).split(","):
+        raise YhHata(f"dal zaten önerili: {kod}")
+    kat = kod.split("-")[0]
+    alanlar = {"anadal": kod}
+    if amac.strip():
+        alanlar["amac"] = amac.strip()
+    if kat not in {k.kod for k in ayar.kategoriler}:
+        if not kategori_ad.strip():
+            raise YhHata(f'kategori yok: {kat} (yeni kategori için --kategori-ad "<ad>")')
+        alanlar["yenikat"] = kategori_ad.strip()
+    kimlik = ekle(ayar, None, f"Dal: {kod} {ad.strip()}", ust=asama.id, alanlar=alanlar)
+    return str(Harita.yukle(ayar).madde(kimlik).kod)
+
+
+def dal_sablondan(ayar: Ayar) -> list[str]:
+    """Şablon önerilerini ekler; aynı kodlu öneri ya da var olan alan atlanır. Claude sonra projeye göre ekler / iptal eder."""
+    h = Harita.yukle(ayar)
+    asama = _dallar_asamasi(h)
+    var = set(_dal_kodlari(h, asama).split(",")) | {n.kod.upper() for n in h.notlar if n.kod}
+    return [dal_ekle(ayar, d["ad"], d["kod"], d["amac"], d["yenikat"]) for d in dal_onerileri(ayar) if d["kod"] not in var]
+
+
+def _dal_adi(c: Any) -> str:
+    return str(c.baslik).removeprefix("Dal: ").removeprefix(str(c.deger("anadal"))).strip()
+
+
+def _dal_satiri(c: Any) -> str:
+    kod = str(c.deger("anadal"))
+    ek = f" (yeni kategori {kod.split('-')[0]} {c.deger('yenikat')})" if c.deger("yenikat") else ""
+    return f"{kod} {_dal_adi(c)}{ek}"
+
+
+def dal_sor(ayar: Ayar) -> str:
+    """Bütün açık önerileri tek soruda kişiye sorar (her zaman kişiye). Sorulan liste `dallar::` olarak aşamaya yazılır."""
+    from . import olay
+    from .bicim import alan_yaz, not_yaz
+    from .suzgec import suz
+
+    h = Harita.yukle(ayar)
+    asama = _dallar_asamasi(h)
+    liste = _dal_cocuklari(h, asama)
+    if not liste:
+        raise YhHata("dal önerisi yok: yh hat dallar ekle --sablon, sonra projeye göre ekle")
+    kodlar = _dal_kodlari(h, asama)
+    suz(
+        ayar,
+        "Ana dallar şunlar olsun mu: " + "; ".join(_dal_satiri(c) for c in liste) + "?",
+        str(asama.kod),
+        ["onayla", "değiştir"],
+        "onayla",
+        tur="dallar",
+        geri_donussuz=True,
+    )
+    with olay.Kilit(ayar.durum_dizini):
+        mm = Harita.yukle(ayar).madde(asama.id)
+        alan_yaz(mm.alan.satirlar, mm, "dallar", kodlar)
+        not_yaz(mm.alan.yol, mm.alan.satirlar)
+    return f"{asama.kod} [?] onay sorusu kişiye: {len(liste)} dal ({kodlar})"
+
+
+def _dal_onayi(ayar: Ayar, h: Harita, asama: Any) -> tuple[str, str]:
+    """(durum, karar); durum: yok | bekliyor | degisti | red | onay. Onaydan sonra liste değişirse onay geçmez."""
+    from .bilgi import kararlar_bul
+    from .metin import sade
+
+    if asama.kutu == "?":
+        return "bekliyor", ""
+    kid = asama.deger("karar")
+    if not kid or not asama.deger("dallar"):
+        return "yok", ""
+    if _dal_kodlari(h, asama) != str(asama.deger("dallar")):
+        return "degisti", str(kid)
+    sozler = sade(kararlar_bul(ayar, str(kid)).cevap).split()
+    return ("onay" if sozler and sozler[0].strip(".,:;!") in ONAY_DAL else "red"), str(kid)
+
+
+SONRAKI_DAL = {
+    "yok": "sıradaki: yh hat dallar sor (bütün liste tek soruda kişiye)",
+    "bekliyor": 'kişi onayı bekliyor (yh sor bekleyen_sorular); cevap: yh cevap <aşama> "onayla" | "<değişiklik>"',
+    "degisti": "liste onaydan sonra değişti: yh hat dallar sor (yeniden)",
+    "red": "kişi değişiklik istedi: listeyi düzelt (ekle / yh iptal <ID>), sonra yh hat dallar sor",
+    "onay": "onaylı: yh hat dallar uygula (alan notları açılır, aşama kapanır)",
+}
+
+
+def dal_listesi_metni(ayar: Ayar) -> str:
+    h = Harita.yukle(ayar)
+    asama = _dallar_asamasi(h)
+    liste = _dal_cocuklari(h, asama, acik=False)
+    durum, kid = _dal_onayi(ayar, h, asama)
+    satirlar = [f"{asama.kod} dallar · {len(liste)} öneri · onay: {durum}{f' ({kid})' if kid else ''}"]
+    if not liste:
+        satirlar.append("liste boş. Şablon önerileri (yh hat dallar ekle --sablon):")
+        for d in dal_onerileri(ayar):
+            yeni = f" (yeni kategori {d['yenikat']})" if d["yenikat"] else ""
+            satirlar.append(f"  {d['kod']} {d['ad']}{yeni} · {d['amac']}")
+        satirlar.append('projeye göre ekle: yh hat dallar ekle "<ad>" --kod KAT-ALAN --amac "…" [--kategori-ad "<ad>"]')
+        return "\n".join(satirlar)
+    for c in liste:
+        e = h.etkin(c)
+        amac = f" · {c.deger('amac')}" if c.deger("amac") else ""
+        satirlar.append(f"  [{e if e in BITMIS else c.kutu}] {c.kod} {_dal_satiri(c)}{amac}")
+    satirlar.append(SONRAKI_DAL[durum])
+    return "\n".join(satirlar)
+
+
+def _kategori_ekle(ayar: Ayar, kod: str, ad: str) -> None:
+    """`[[kategori]]` + kategori notu; projede liste yoksa şablonunki de yazılır (proje listesi yerine geçer)."""
+    from .ayar import AYAR_ADI
+    from .bicim import not_yaz
+    from .islem import kategori_not_adi
+
+    yol = ayar.kok / AYAR_ADI
+    satirlar = yol.read_text(encoding="utf-8").splitlines()
+    while satirlar and not satirlar[-1].strip():
+        satirlar.pop()
+    onceki = [] if ayar.ham.get("kategori") else [(k.kod, k.ad) for k in ayar.kategoriler]
+    for k, a in [*onceki, (kod, ad)]:
+        satirlar += ["", "[[kategori]]", f'kod = "{k}"', f'ad = "{a}"']
+    not_yaz(yol, satirlar)
+    kat_not = ayar.harita / "kategoriler" / f"{kategori_not_adi(ad)}.md"
+    if not kat_not.exists():
+        not_yaz(kat_not, ["---", "tur: kategori", f"kod: {kod}", "---", f"# {ad}", ""])
+
+
+def dal_uygula(ayar: Ayar) -> str:
+    """Onaylı listeden alan notlarını açar (yeni kategori önce ayara yazılır); her öneri kanıtla kapanır, aşama kendiliğinden."""
+    from .ayar import yukle
+    from .islem import alan_ac, bitti
+
+    h = Harita.yukle(ayar)
+    asama = _dallar_asamasi(h)
+    durum, kid = _dal_onayi(ayar, h, asama)
+    if durum != "onay":
+        raise YhHata(f"dallar onaylı değil ({durum}): yh hat dallar")
+    acilan = []
+    for c in _dal_cocuklari(h, asama):
+        kod = str(c.deger("anadal")).upper()
+        kat = kod.split("-")[0]
+        if kat not in {k.kod for k in ayar.kategoriler}:
+            if not c.deger("yenikat"):
+                raise YhHata(f"{c.kod}: kategori yok {kat} ve yeni kategori adı yok")
+            _kategori_ekle(ayar, kat, str(c.deger("yenikat")))
+            ayar = yukle(ayar.kok)
+        var = next((n for n in Harita.yukle(ayar).notlar if (n.kod or "").upper() == kod), None)
+        if var is not None:
+            kanit = f"kişi: onay {kid} · alan var {var.yol.name}"
+        else:
+            yol = alan_ac(ayar, kod, _dal_adi(c), kat, amac=str(c.deger("amac") or ""))
+            kanit = f"kişi: onay {kid} · alan {yol.relative_to(ayar.harita).as_posix()}"
+        bitti(ayar, c.id, kanit)
+        acilan.append(kod)
+    return f"{asama.kod} dallar: {len(acilan)} alan ({', '.join(acilan)}); aşama kapandı (yh hat durum)"
+
+
+# --- kararlar aşaması (MOT-BAS-1f): şablon konuları (dil, altyapı, tasarım) önerili soru; brandkit yoksa örnek istemi -----
+
+BRANDKIT_RE = re.compile(r"(?i)brand|marka|design[-_ ]?system|tasar[ıi]m[-_ ]?dili|design[-_ ]?tokens|tokens\.json")
+ATLA_DIZIN = frozenset({".git", "node_modules", ".venv", "venv", "__pycache__", "dist", "build", ".obsidian"})
+
+
+def _kararlar_asamasi(h: Harita) -> Any:
+    m = _asama(h, "kararlar")
+    if m is None:
+        raise YhHata("açık `kararlar` aşaması yok (yh hat durum)")
+    return m
+
+
+def karar_konulari(ayar: Ayar) -> list[dict[str, str]]:
+    """Şablonun (ya da projenin) `[[hat_karar]]` konuları: konu, soru, ipucu."""
+    liste: list[dict[str, Any]] = ayar.ham.get("hat_karar") or sablon_oku(ayar.sablon).get("hat_karar") or []
+    return [{"konu": str(d["konu"]), "soru": str(d["soru"]), "ipucu": str(d.get("ipucu", ""))} for d in liste]
+
+
+def brandkit_bul(ayar: Ayar, derinlik: int = 3) -> list[Path]:
+    """Projede brandkit / tasarım dili izi: `[tasarim] brandkit` ayarı ya da adı eşleşen dosya / klasör (harita dışı, sığ)."""
+    ayarli = ayar.ham.get("tasarim", {}).get("brandkit")
+    if ayarli:
+        p = Path(str(ayarli))
+        p = p if p.is_absolute() else ayar.kok / p
+        return [p] if p.exists() else []
+    bulunan: list[Path] = []
+    harita = ayar.harita.resolve()
+
+    def gez(d: Path, kalan: int) -> None:
+        try:
+            ogeler = sorted(d.iterdir())
+        except OSError:
+            return
+        for p in ogeler:
+            if p.name in ATLA_DIZIN or p.resolve() == harita:
+                continue
+            if BRANDKIT_RE.search(p.name):
+                bulunan.append(p)
+            elif p.is_dir() and kalan > 1:
+                gez(p, kalan - 1)
+
+    gez(ayar.kok, derinlik)
+    return bulunan[:5]
+
+
+def tasarim_istemi(ayar: Ayar) -> str:
+    """Brandkit yoksa: örnek tasarım dilleri üretmek için istem (görsel / tasarım aracına verilir; seçilen yön karar olur)."""
+    amac = amac_sorgusu(ayar) or f"{ayar.ad} (amaç kararı yok: önce `amac` aşaması)"
+    return "\n".join(
+        [
+            "Bir yazılım ürünü için birbirinden belirgin ayrılan 3 tasarım dili örneği üret.",
+            f"Ürün ve amaç: {amac}",
+            "Her örnek için:",
+            "- ad ve tek cümle ruh (ör. sakin, teknik, oyunsu);",
+            "- renk paleti: 5 renk, hex, rolüyle (ana, ikincil, vurgu, yüzey, metin); açık ve koyu tema;",
+            "- yazı tipleri: başlık + gövde, ücretsiz lisanslı;",
+            "- köşe yarıçapı, boşluk ölçeği, gölge; ikon tarzı;",
+            "- ana ekranın kısa tarifi ve bir örnek görsel.",
+            "Metin / arka plan karşıtlığı en az 4.5:1. Var olan bir markayı taklit etme.",
+        ]
+    )
+
+
+def _karar_cocuklari(h: Harita, asama: Any) -> list[Any]:
+    return [c for c in asama.cocuklar if c.deger("konu")]
+
+
+def karar_ekle(
+    ayar: Ayar, konu: str, soru: str, secenekler: list[str], oneri: str, gerekce: str = "", kapsam: str = "proje"
+) -> str:
+    """Konu sorusu (aşamanın çocuğu, `konu::`) açar ve süzgeçten geçirir. Önceki karar / otonom kapsam cevaplarsa `karar::`
+    yazılır; SOR ise madde [?] olur, cevap `yh cevap` (konu karar notuna geçer). Kapanış toplu: `yh hat kararlar kapat`
+    (konular tek tek kapanırsa aşama erken biter)."""
+    from . import olay
+    from .bicim import alan_yaz, not_yaz
+    from .suzgec import suz
+
+    konu = konu.strip().lower()
+    if not re.fullmatch(r"[a-zçğıöşü0-9_-]+", konu):
+        raise YhHata(f"konu tek sözcük olmalı: {konu or '(boş)'}")
+    if not soru.strip():
+        raise YhHata("karar: --soru gerekli")
+    if len([s for s in secenekler if s.strip()]) < 2 or not oneri.strip():
+        raise YhHata("karar önerili sorulur: en az 2 --secenek ve --oneri")
+    h = Harita.yukle(ayar)
+    asama = _kararlar_asamasi(h)
+    if any(c.deger("konu") == konu and h.etkin(c) not in BITMIS for c in _karar_cocuklari(h, asama)):
+        raise YhHata(f"konu zaten açık: {konu} (yh hat kararlar)")
+    alanlar = {"konu": konu, **({"gerekce": gerekce.strip()} if gerekce.strip() else {})}
+    kimlik = ekle(ayar, None, f"Karar ({konu}): {soru.strip()}", ust=asama.id, alanlar=alanlar)
+    kod = str(Harita.yukle(ayar).madde(kimlik).kod)
+    s = suz(ayar, soru.strip(), kod, secenekler, oneri.strip(), tur="karar", konu=konu)
+    if s.karar == "SOR":
+        return f"{kod} [?] kişiye: {soru.strip()} (öneri {oneri.strip()})"
+    kid = s.kaynak.split()[0]
+    with olay.Kilit(ayar.durum_dizini):
+        mm = Harita.yukle(ayar).madde(kimlik)
+        alan_yaz(mm.alan.satirlar, mm, "karar", kid)
+        not_yaz(mm.alan.yol, mm.alan.satirlar)
+    return f"{kod} {s.karar}: {s.metin} ({s.kaynak}); sorulmadı, yh hat kararlar kapat ile kapanır"
+
+
+def _karar_kaniti(ayar: Ayar, kid: str) -> str:
+    from .bilgi import kararlar_bul
+
+    k = kararlar_bul(ayar, kid)
+    if k.kaynak == "kisi":
+        return f"kişi: karar {k.id} · {k.cevap[:80]}"
+    return f"kişi: otonom kapsam izni ([kurallar] otonom_kapsam) · karar {k.id} ({k.kaynak})"
+
+
+def karar_gec(ayar: Ayar, konu: str, neden: str) -> str:
+    """Şablon konusu bu projede gereksizse: `gec::` nedenli madde açılır (konu eksik sayılmaz), `kapat` iptal eder."""
+    if not neden.strip():
+        raise YhHata("geç: --neden gerekli")
+    konu = konu.strip().lower()
+    h = Harita.yukle(ayar)
+    asama = _kararlar_asamasi(h)
+    if any(c.deger("konu") == konu and h.etkin(c) not in BITMIS for c in _karar_cocuklari(h, asama)):
+        raise YhHata(f"konu zaten açık: {konu} (yh hat kararlar)")
+    kimlik = ekle(ayar, None, f"Karar ({konu}): gerekmez", ust=asama.id, alanlar={"konu": konu, "gec": neden.strip()})
+    return f"{Harita.yukle(ayar).madde(kimlik).kod} geçilecek: {neden.strip()} (yh hat kararlar kapat)"
+
+
+def karar_kapat(ayar: Ayar) -> str:
+    """Cevaplanmış konuları kanıtla kapatır, geçilenleri iptal eder. Şablon konusu eksikse ya da cevapsız konu varsa hiçbirine
+    dokunmaz (aşama tek seferde kapanır)."""
+    from .islem import bitti, iptal
+
+    h = Harita.yukle(ayar)
+    asama = _kararlar_asamasi(h)
+    cocuklar = _karar_cocuklari(h, asama)
+    eksik = [k["konu"] for k in karar_konulari(ayar) if k["konu"] not in {c.deger("konu") for c in cocuklar}]
+    if eksik:
+        raise YhHata(f"şablon konusu eksik: {', '.join(eksik)} (yh hat kararlar ekle | gec)")
+    acik = [c for c in cocuklar if h.etkin(c) not in BITMIS]
+    bekleyen = [str(c.kod) for c in acik if not c.deger("gec") and (c.kutu == "?" or not c.deger("karar"))]
+    if bekleyen:
+        raise YhHata(f"cevapsız konu: {', '.join(bekleyen)} (yh sor bekleyen_sorular)")
+    for c in acik:
+        if c.deger("gec"):
+            iptal(ayar, c.id, f"geçildi: {c.deger('gec')}")
+        else:
+            bitti(ayar, c.id, _karar_kaniti(ayar, str(c.deger("karar"))))
+    return f"{len(acik)} konu kapandı; aşama kapandı (yh hat durum)"
+
+
+def kararlar_listesi(ayar: Ayar) -> str:
+    from .bilgi import kararlar_bul
+
+    h = Harita.yukle(ayar)
+    asama = _kararlar_asamasi(h)
+    cocuklar = _karar_cocuklari(h, asama)
+    satirlar = [f"{asama.kod} kararlar · {len(cocuklar)} konu"]
+    for c in cocuklar:
+        e = h.etkin(c)
+        if e == "-":
+            ne = f"geçildi ({c.deger('iptal') or '-'})"
+        elif c.deger("gec"):
+            ne = f"geçilecek: {c.deger('gec')}"
+        elif e == "x":
+            ne = f"karar {c.deger('karar')}"
+        elif c.kutu == "?":
+            ne = "kişi cevabı bekliyor (yh sor bekleyen_sorular)"
+        elif c.deger("karar"):
+            kr = kararlar_bul(ayar, str(c.deger("karar")))
+            ne = f"cevaplandı {kr.id}: {kr.cevap[:60]} · yh hat kararlar kapat"
+        else:
+            ne = "soru yok"
+        satirlar.append(f"  [{e if e in BITMIS else c.kutu}] {c.kod} {c.deger('konu')}: {ne}")
+    var = {c.deger("konu") for c in cocuklar}
+    for k in karar_konulari(ayar):
+        if k["konu"] in var:
+            continue
+        satirlar.append(f"  eksik {k['konu']}: {k['soru']} · {k['ipucu']}")
+        satirlar.append(
+            f'    yh hat kararlar ekle {k["konu"]} --soru "…" --secenek <önerilen> --secenek <diğer> --oneri <önerilen>'
+            ' --gerekce "…"  |  yh hat kararlar gec ' + f'{k["konu"]} --neden "…"'
+        )
+    tasarim_acik = any(k["konu"] == "tasarim" for k in karar_konulari(ayar)) and not any(
+        c.deger("konu") == "tasarim" and h.etkin(c) in BITMIS for c in cocuklar
+    )
+    if tasarim_acik:
+        iz = brandkit_bul(ayar)
+        if iz:
+            satirlar.append(
+                "brandkit izi: " + ", ".join(str(p.relative_to(ayar.kok)) for p in iz) + " (önce oku, öneri buna uysun)"
+            )
+        else:
+            satirlar.append("brandkit yok: örnek tasarım dilleri için istem: yh hat kararlar istem (çıktı seçeneklere girer)")
+    satirlar.append("projeye özgü karar (dallardan): yh hat kararlar ekle <konu> --soru … (en çok 3 seçenek, öneri önde)")
+    return "\n".join(satirlar)
+
+
+# --- maddeler aşaması (MOT-BAS-1g): ana dal sırayla alt dal + madde, dal başına tek onay; Harita.canvas + Obsidian -----
+
+
+def _maddeler_asamasi(h: Harita) -> Any:
+    m = _asama(h, "maddeler")
+    if m is None:
+        raise YhHata("açık `maddeler` aşaması yok (yh hat durum)")
+    return m
+
+
+def _onayli_dallar(h: Harita, asama: Any) -> list[str]:
+    """Aynı hattın `dallar` aşamasında onayla kapanmış ana dallar (not sırasıyla)."""
+    ust = asama.ust
+    dal_asamasi = next((c for c in ust.cocuklar if c.deger("asama") == "dallar"), None) if ust is not None else None
+    if dal_asamasi is None:
+        return []
+    return [str(c.deger("anadal")).upper() for c in dal_asamasi.cocuklar if c.deger("anadal") and h.etkin(c) == "x"]
+
+
+def _dal_notu(h: Harita, kod: str) -> Any:
+    return next((n for n in h.notlar if (n.kod or "").upper() == kod.upper()), None)
+
+
+def _alt_cocuklari(asama: Any) -> list[Any]:
+    return [c for c in asama.cocuklar if c.deger("altdal")]
+
+
+def _canli(n: Any) -> list[Any]:
+    return [m for m in n.maddeler if m.kutu != "-"] if n is not None else []
+
+
+def _imza(n: Any) -> str:
+    """Dal notundaki iptal olmayan maddelerin (kimlik + başlık) özeti: onaydan sonra ağaç değişirse onay geçmez."""
+    import hashlib
+
+    satirlar = sorted(f"{m.id}\t{m.baslik}" for m in _canli(n))
+    return hashlib.sha256("\n".join(satirlar).encode("utf-8")).hexdigest()[:12]
+
+
+def _sayim(n: Any) -> tuple[int, int]:
+    """(alt dal, madde): alt dal = notun üst düzey maddesi, madde = onun altındakiler (her derinlik)."""
+    canli = _canli(n)
+    alt = [m for m in canli if m.ust is None]
+    return len(alt), len(canli) - len(alt)
+
+
+def maddeler_ac(ayar: Ayar, kodlar: str = "") -> list[str]:
+    """Her ana dal için aşamanın altına sıralı onay maddesi (`altdal:: KAT-ALAN`, öncekine bağımlı) açar. Dallar `dallar`
+    aşamasında onaylananlardır; yoksa `kodlar` (virgüllü KAT-ALAN). Var olan dal atlanır, yeni dal zincirin sonuna eklenir."""
+    h = Harita.yukle(ayar)
+    asama = _maddeler_asamasi(h)
+    istenen = [k.strip().upper() for k in kodlar.split(",") if k.strip()] or _onayli_dallar(h, asama)
+    if not istenen:
+        raise YhHata("ana dal yok: önce `dallar` aşaması (yh hat dallar) ya da --kod KAT-ALAN,…")
+    eksik = [k for k in istenen if _dal_notu(h, k) is None]
+    if eksik:
+        raise YhHata(f"alan notu yok: {', '.join(eksik)} (yh hat dallar uygula ya da yh alan)")
+    cocuklar = _alt_cocuklari(asama)
+    var = {str(c.deger("altdal")).upper() for c in cocuklar}
+    onceki: str | None = cocuklar[-1].id if cocuklar else None
+    acilan = []
+    for kod in istenen:
+        if kod in var:
+            continue
+        n = _dal_notu(h, kod)
+        baslik = next((s[2:].strip() for s in n.satirlar if s.startswith("# ")), "") or n.yol.stem
+        onceki = ekle(
+            ayar,
+            None,
+            f"Alt dallar ve maddeler: {kod} {baslik}",
+            ust=asama.id,
+            bagimli=[onceki] if onceki else None,
+            alanlar={"altdal": kod},
+        )
+        var.add(kod)
+        acilan.append(kod)
+    return acilan
+
+
+def _alt_onayi(ayar: Ayar, h: Harita, c: Any) -> tuple[str, str]:
+    """(durum, karar); durum: yok | bekliyor | degisti | red | onay (dallar aşamasıyla aynı kural)."""
+    from .bilgi import kararlar_bul
+    from .metin import sade
+
+    if c.kutu == "?":
+        return "bekliyor", ""
+    kid = c.deger("karar")
+    if not kid or not c.deger("imza"):
+        return "yok", ""
+    if _imza(_dal_notu(h, str(c.deger("altdal")))) != str(c.deger("imza")):
+        return "degisti", str(kid)
+    sozler = sade(kararlar_bul(ayar, str(kid)).cevap).split()
+    return ("onay" if sozler and sozler[0].strip(".,:;!") in ONAY_DAL else "red"), str(kid)
+
+
+def _siradaki_dal(h: Harita, asama: Any) -> Any:
+    return next((c for c in _alt_cocuklari(asama) if h.etkin(c) not in BITMIS), None)
+
+
+def _agac_satirlari(n: Any) -> list[str]:
+    satirlar = []
+    for m in _canli(n):
+        derinlik, u = 0, m.ust
+        while u is not None:
+            derinlik, u = derinlik + 1, u.ust
+        satirlar.append(f"  {'  ' * derinlik}[{m.kutu}] {m.kod} {kisa_ad(m.baslik, 70)}")
+    return satirlar
+
+
+SONRAKI_ALT = {
+    "yok": "sıradaki: yh hat maddeler sor (bu dalın ağacı tek soruda kişiye)",
+    "bekliyor": 'kişi onayı bekliyor (yh sor bekleyen_sorular); cevap: yh cevap <ID> "onayla" | "<değişiklik>"',
+    "degisti": "ağaç onaydan sonra değişti: yh hat maddeler sor (yeniden)",
+    "red": "kişi değişiklik istedi: ağacı düzelt (yh ekle / yh iptal), sonra yh hat maddeler sor",
+    "onay": "onaylı: yh hat maddeler kapat (dal kapanır, sıradaki dala geçilir)",
+}
+
+
+def maddeler_listesi(ayar: Ayar) -> str:
+    h = Harita.yukle(ayar)
+    asama = _maddeler_asamasi(h)
+    cocuklar = _alt_cocuklari(asama)
+    satirlar = [f"{asama.kod} maddeler · {len(cocuklar)} dal"]
+    if not cocuklar:
+        dallar = _onayli_dallar(h, asama)
+        satirlar.append(
+            f"dal sırası açılmadı. Onaylı ana dallar: {', '.join(dallar) or 'yok'} · yh hat maddeler ac"
+            + ("" if dallar else " --kod KAT-ALAN,…")
+        )
+        return "\n".join(satirlar)
+    simdiki = _siradaki_dal(h, asama)
+    for c in cocuklar:
+        kod = str(c.deger("altdal"))
+        alt, madde = _sayim(_dal_notu(h, kod))
+        e = h.etkin(c)
+        if e in BITMIS:
+            ne = f"bitti ({c.deger('karar') or '-'})"
+        elif c is simdiki:
+            ne = "sırada · onay: " + _alt_onayi(ayar, h, c)[0]
+        else:
+            ne = "bekler (önceki dal bitmeden sorulmaz)"
+        isaret = "▶" if c is simdiki else " "
+        satirlar.append(f"{isaret} [{e if e in BITMIS else c.kutu}] {c.kod} {kod}: {alt} alt dal, {madde} madde · {ne}")
+    if simdiki is None:
+        satirlar.append("bütün dallar onaylı; aşama kapandı (yh hat durum)")
+        return "\n".join(satirlar)
+    kod = str(simdiki.deger("altdal"))
+    satirlar.append(f"{kod} ağacı (alt dal = üst düzey madde, madde = altındakiler):")
+    satirlar += _agac_satirlari(_dal_notu(h, kod)) or ["  (boş)"]
+    satirlar.append(
+        f'  alt dal: yh ekle {kod} "<alt dal>"  ·  madde: yh ekle {kod} "<madde>" --ust <alt dal ID> [--dependsOn <önceki>]'
+    )
+    satirlar.append(SONRAKI_ALT[_alt_onayi(ayar, h, simdiki)[0]].replace("<ID>", str(simdiki.kod)))
+    return "\n".join(satirlar)
+
+
+def _gorunum_yenile(ayar: Ayar) -> str:
+    """Görünümleri üretir (maddeler aşaması başladıysa Harita.canvas alt dal seviyesini taşır); canvas'ın Obsidian adresi."""
+    from . import cizim, gorunum
+
+    gorunum.uret(ayar)
+    return cizim.obsidian_url(ayar, ayar.harita / "Harita.canvas")
+
+
+def maddeler_sor(ayar: Ayar) -> str:
+    """Sıradaki dalın alt dal + madde ağacını tek soruda kişiye sorar (her zaman kişiye); sorulan ağacın imzası yazılır."""
+    from . import olay
+    from .bicim import alan_yaz, not_yaz
+    from .suzgec import suz
+
+    h = Harita.yukle(ayar)
+    asama = _maddeler_asamasi(h)
+    c = _siradaki_dal(h, asama)
+    if c is None:
+        raise YhHata("sorulacak dal yok: yh hat maddeler ac (ya da bütün dallar bitti)")
+    if c.kutu == "?":
+        raise YhHata(f"{c.kod} zaten kişide bekliyor (yh sor bekleyen_sorular)")
+    kod = str(c.deger("altdal"))
+    n = _dal_notu(h, kod)
+    alt = [m for m in _canli(n) if m.ust is None]
+    if not alt:
+        raise YhHata(f'{kod} dalında alt dal yok: yh ekle {kod} "<alt dal>", maddeler --ust ile')
+    parcalar = []
+    for m in alt:
+        cocuk = [x for x in m.cocuklar if x.kutu != "-"]
+        ic = f" ({'; '.join(f'{x.numara} {kisa_ad(x.baslik, 40)}' for x in cocuk)})" if cocuk else ""
+        parcalar.append(f"{m.numara} {kisa_ad(m.baslik, 50)}{ic}")
+    suz(
+        ayar,
+        f"{kod} alt dalları ve maddeleri şunlar olsun mu: " + " · ".join(parcalar) + "?",
+        str(c.kod),
+        ["onayla", "değiştir"],
+        "onayla",
+        tur="maddeler",
+        geri_donussuz=True,
+    )
+    with olay.Kilit(ayar.durum_dizini):
+        mm = Harita.yukle(ayar).madde(c.id)
+        alan_yaz(mm.alan.satirlar, mm, "imza", _imza(n))
+        not_yaz(mm.alan.yol, mm.alan.satirlar)
+    url = _gorunum_yenile(ayar)
+    alt_s, madde_s = _sayim(n)
+    return f"{c.kod} [?] onay sorusu kişiye: {kod} {alt_s} alt dal, {madde_s} madde · soy ağacı: {url}"
+
+
+def maddeler_kapat(ayar: Ayar, ac: bool = True) -> str:
+    """Sıradaki dal onaylıysa kanıtla kapatır; son dal kapanınca aşama kendiliğinden biter, Obsidian'da Harita.canvas açılır."""
+    from . import cizim
+    from .islem import bitti
+
+    h = Harita.yukle(ayar)
+    asama = _maddeler_asamasi(h)
+    c = _siradaki_dal(h, asama)
+    if c is None:
+        raise YhHata("kapanacak dal yok (yh hat maddeler)")
+    durum, kid = _alt_onayi(ayar, h, c)
+    if durum != "onay":
+        raise YhHata(f"{c.deger('altdal')} onaylı değil ({durum}): yh hat maddeler")
+    alt, madde = _sayim(_dal_notu(h, str(c.deger("altdal"))))
+    bitti(ayar, c.id, f"kişi: onay {kid} · {c.deger('altdal')} {alt} alt dal, {madde} madde")
+    url = _gorunum_yenile(ayar)
+    h = Harita.yukle(ayar)
+    sonraki = _siradaki_dal(h, h.madde(asama.id))
+    if sonraki is not None:
+        return f"{c.kod} kapandı; sıradaki dal {sonraki.deger('altdal')} ({sonraki.kod}): yh hat maddeler · soy ağacı: {url}"
+    if ac:
+        cizim.obsidian_ac(url)
+    return f"{c.kod} kapandı; bütün dallar onaylı, aşama kapandı · Obsidian{'' if ac else ' (açılmadı)'}: {url}"
+
+
+# --- düzen aşaması (MOT-BAS-1h): klasör iskeleti + CLAUDE.md taslağı, tek onayla yazılır (§12) ------------------------
+
+TASLAK_BAS, TASLAK_SON = "<!-- taslak:basla -->", "<!-- taslak:bitir -->"
+KARAR_SATIRLARI = (("dil", "Dil"), ("altyapi", "Altyapı"), ("tasarim", "Tasarım dili"))
+VARSAYILAN_SOR = ["push", "gizli dosya", "silme", "paket kurulumu"]
+
+
+def _duzen_asamasi(h: Harita) -> Any:
+    m = _asama(h, "duzen")
+    if m is None:
+        raise YhHata("açık `duzen` aşaması yok (yh hat durum)")
+    return m
+
+
+def duzen_onerileri(ayar: Ayar) -> list[dict[str, str]]:
+    """Şablonun (ya da projenin) `[[duzen]]` klasör önerileri: yol, amac."""
+    liste: list[dict[str, Any]] = ayar.ham.get("duzen") or sablon_oku(ayar.sablon).get("duzen") or []
+    return [{"yol": str(d["yol"]), "amac": str(d.get("amac", ""))} for d in liste]
+
+
+def _klasor_cocuklari(h: Harita, asama: Any, acik: bool = True) -> list[Any]:
+    return [c for c in asama.cocuklar if c.deger("klasor") and (not acik or h.etkin(c) not in BITMIS)]
+
+
+def _taslak_cocugu(asama: Any) -> Any:
+    return next((c for c in asama.cocuklar if c.deger("taslak") and c.kutu != "-"), None)
+
+
+def _klasor_yolu(ayar: Ayar, yol: str) -> str:
+    """Proje köküne göreli, `/` ayraçlı klasör yolu. Kök dışı, `.git`, harita kasası ve korunan yollar reddedilir."""
+    from pathlib import PurePosixPath
+
+    ham = yol.strip().replace("\\", "/").strip("/")
+    p = PurePosixPath(ham)
+    if not ham or re.match(r"^[A-Za-z]:", ham) or yol.strip().startswith(("/", "\\")) or ".." in p.parts:
+        raise YhHata(f"klasör proje köküne göreli olmalı: {yol or '(boş)'}")
+    if p.parts[0] == ".git":
+        raise YhHata(f"klasör .git altında olamaz: {ham}")
+    harita = ayar.harita.relative_to(ayar.kok).as_posix() if ayar.harita.is_relative_to(ayar.kok) else ""
+    if harita and harita != "." and (ham == harita or ham.startswith(harita + "/")):
+        raise YhHata(f"klasör yol haritası kasasında olamaz: {ham}")
+    for k in ayar.korunan:
+        kk = k.replace("\\", "/").strip("/")
+        if kk and (ham == kk or ham.startswith(kk + "/")):
+            raise YhHata(f"korunan yol: {ham} ({k})")
+    return ham
+
+
+def duzen_ekle(ayar: Ayar, yol: str, amac: str = "") -> str:
+    """Klasör önerisi: aşamanın çocuğu (`klasor:: yol`, `amac::`)."""
+    ham = _klasor_yolu(ayar, yol)
+    h = Harita.yukle(ayar)
+    asama = _duzen_asamasi(h)
+    if ham in {str(c.deger("klasor")) for c in _klasor_cocuklari(h, asama)}:
+        raise YhHata(f"klasör zaten önerili: {ham}")
+    alanlar = {"klasor": ham, **({"amac": amac.strip()} if amac.strip() else {})}
+    kimlik = ekle(ayar, None, f"Klasör: {ham}/", ust=asama.id, alanlar=alanlar)
+    return str(Harita.yukle(ayar).madde(kimlik).kod)
+
+
+def duzen_sablondan(ayar: Ayar) -> list[str]:
+    """Şablon klasörlerini ekler; önerili olan atlanır. Claude sonra dile / kararlara göre ekler ya da iptal eder."""
+    h = Harita.yukle(ayar)
+    var = {str(c.deger("klasor")) for c in _klasor_cocuklari(h, _duzen_asamasi(h))}
+    return [duzen_ekle(ayar, d["yol"], d["amac"]) for d in duzen_onerileri(ayar) if d["yol"].strip("/") not in var]
+
+
+def _son_karar(ayar: Ayar, konu: str) -> Any:
+    from .bilgi import kararlar
+
+    return next((k for k in reversed(kararlar(ayar)) if k.konu == konu and k.cevap), None)
+
+
+def claude_taslagi(ayar: Ayar, klasorler: list[tuple[str, str]]) -> list[str]:
+    """CLAUDE.md taslağı (§12): yalnız CLAUDE.md'nin evi olan kurallar (amaç, kararlar, klasörler, komutlar, sınır, kanıt)
+    + işaretli `yh` bloğu. Sıradaki iş, devir, dosya yeri skill'de kalır; burada tekrar edilmez."""
+    from .bilgi import kararlar
+    from .katman import tarif
+    from .saglik import YH_BLOGU
+
+    st = [f"# {ayar.ad}: depo kuralları", ""]
+    amaclar = [k for k in kararlar(ayar) if k.konu == "amac" and k.cevap]  # ilki amaç, sonrakiler kapsam (kapsam dışı …)
+    if amaclar:
+        st.append(f"Amaç: {amaclar[0].cevap} ({amaclar[0].id})")
+        st += [f"- {k.soru.rstrip(' ?')}: {k.cevap} ({k.id})" for k in amaclar[1:]]
+        st.append("")
+    for konu, ad in KARAR_SATIRLARI:
+        k = _son_karar(ayar, konu)
+        if k is not None:
+            st.append(f"- **{ad}:** {k.cevap} ({k.id})")
+    if klasorler:
+        st.append("- **Klasörler:** " + " · ".join(f"`{y}/`" + (f" {a}" if a else "") for y, a in klasorler))
+    komutlar = [(ad, t["komut"]) for ad, t in tarif(ayar).items()][:5]
+    if komutlar:
+        st.append("- **Komutlar:** " + " · ".join(f"{ad}: `{k}`" for ad, k in komutlar))
+    else:
+        st.append("- **Komutlar:** test / lint / doğrulama komutları test aşamasında yazılır (`[tarif]`).")
+    st.append(f"- **Sınır:** {', '.join(ayar.her_zaman_sor or VARSAYILAN_SOR)} kişiye sorulur.")
+    st.append("- **Kanıt:** test sonucu, commit, ölçüm uydurulmaz; yarım iş yarım diye yazılır.")
+    return [*st, "", *YH_BLOGU]
+
+
+def _taslak_yolu(ayar: Ayar, c: Any) -> Path:
+    return ayar.kok / str(c.deger("taslak"))
+
+
+def _taslak_govdesi(yol: Path) -> list[str]:
+    """Taslak notundaki işaretler arasındaki CLAUDE.md metni (kişi notu düzenleyebilir)."""
+    if not yol.is_file():
+        raise YhHata(f"taslak dosyası yok: {yol} (yh hat duzen taslak)")
+    satirlar = yol.read_text(encoding="utf-8").replace("\r\n", "\n").split("\n")
+    if TASLAK_BAS not in satirlar or TASLAK_SON not in satirlar:
+        raise YhHata(f"taslak işaretleri yok ({TASLAK_BAS} … {TASLAK_SON}): {yol}")
+    govde = satirlar[satirlar.index(TASLAK_BAS) + 1 : satirlar.index(TASLAK_SON)]
+    while govde and not govde[0].strip():
+        govde.pop(0)
+    while govde and not govde[-1].strip():
+        govde.pop()
+    if not govde:
+        raise YhHata(f"taslak boş: {yol}")
+    return govde
+
+
+def duzen_taslak(ayar: Ayar) -> str:
+    """CLAUDE.md taslağını plan klasörüne yazar ve aşamaya `taslak::` maddesi açar. Var olan taslağın üstüne yazmaz."""
+    from .bicim import not_yaz
+    from .bilgi import klasor
+
+    h = Harita.yukle(ayar)
+    asama = _duzen_asamasi(h)
+    c = _taslak_cocugu(asama)
+    if c is not None and _taslak_yolu(ayar, c).is_file():
+        raise YhHata(f"taslak var: {c.deger('taslak')} (elle düzenle; baştan üretmek için dosyayı sil)")
+    klasorler = [(str(k.deger("klasor")), str(k.deger("amac") or "")) for k in _klasor_cocuklari(h, asama)]
+    govde = claude_taslagi(ayar, klasorler)
+    yol = klasor(ayar, "plan") / f"{asama.kod}-claude-md-taslagi.md"
+    var = (ayar.kok / "CLAUDE.md").is_file()
+    not_yaz(
+        yol,
+        [
+            "---",
+            "tur: plan",
+            f"dugum: {asama.id}",
+            "konu: CLAUDE.md taslağı",
+            "---",
+            f"# {asama.kod} CLAUDE.md taslağı (§12)",
+            "",
+            "Kişi onaylamadan CLAUDE.md yazılmaz. İşaretler arasını düzenleyebilirsin; onaydan sonra değişirse onay geçmez.",
+            "Var olan CLAUDE.md'nin üstüne yazılmaz: yalnız `yh` bloğu eklenir, öteki satırlar elle taşınır."
+            if var
+            else "Projede CLAUDE.md yok: onaydan sonra işaretler arası olduğu gibi yazılır.",
+            "",
+            TASLAK_BAS,
+            *govde,
+            TASLAK_SON,
+        ],
+    )
+    goreli = yol.relative_to(ayar.kok).as_posix()
+    if c is None:
+        ekle(ayar, None, "CLAUDE.md taslağı", ust=asama.id, alanlar={"taslak": goreli})
+    return f"taslak: {goreli} ({len(govde)} satır{', CLAUDE.md var: yalnız yh bloğu eklenir' if var else ''})"
+
+
+def _duzen_imzasi(ayar: Ayar, h: Harita, asama: Any) -> str:
+    """Klasör listesi + taslak gövdesinin özeti: onaydan sonra biri değişirse onay geçmez."""
+    import hashlib
+
+    klasorler = sorted(f"{c.deger('klasor')}\t{c.deger('amac') or ''}" for c in _klasor_cocuklari(h, asama))
+    c = _taslak_cocugu(asama)
+    govde = _taslak_govdesi(_taslak_yolu(ayar, c)) if c is not None else []
+    return hashlib.sha256("\n".join([*klasorler, "--", *govde]).encode("utf-8")).hexdigest()[:12]
+
+
+def _imzali_onay(ayar: Ayar, asama: Any, imza: Callable[[], str]) -> tuple[str, str]:
+    """(durum, karar); durum: yok | bekliyor | degisti | red | onay. Sorulanın imzası (`imza::`) şimdikinden farklıysa onay
+    geçmez (dallar aşamasıyla aynı kural)."""
+    from .bilgi import kararlar_bul
+    from .metin import sade
+
+    if asama.kutu == "?":
+        return "bekliyor", ""
+    kid = asama.deger("karar")
+    if not kid or not asama.deger("imza"):
+        return "yok", ""
+    try:
+        simdi = imza()
+    except YhHata:
+        return "degisti", str(kid)
+    if simdi != str(asama.deger("imza")):
+        return "degisti", str(kid)
+    sozler = sade(kararlar_bul(ayar, str(kid)).cevap).split()
+    return ("onay" if sozler and sozler[0].strip(".,:;!") in ONAY_DAL else "red"), str(kid)
+
+
+def _duzen_onayi(ayar: Ayar, h: Harita, asama: Any) -> tuple[str, str]:
+    return _imzali_onay(ayar, asama, lambda: _duzen_imzasi(ayar, h, asama))
+
+
+SONRAKI_DUZEN = {
+    "yok": "sıradaki: yh hat duzen sor (klasörler + CLAUDE.md taslağı tek soruda kişiye)",
+    "bekliyor": 'kişi onayı bekliyor (yh sor bekleyen_sorular); cevap: yh cevap <aşama> "onayla" | "<değişiklik>"',
+    "degisti": "klasörler ya da taslak onaydan sonra değişti: yh hat duzen sor (yeniden)",
+    "red": "kişi değişiklik istedi: düzelt (ekle / yh iptal <ID> / taslağı düzenle), sonra yh hat duzen sor",
+    "onay": "onaylı: yh hat duzen uygula (klasörler açılır, CLAUDE.md yazılır, aşama kapanır)",
+}
+
+
+def duzen_listesi(ayar: Ayar) -> str:
+    h = Harita.yukle(ayar)
+    asama = _duzen_asamasi(h)
+    liste = _klasor_cocuklari(h, asama, acik=False)
+    durum, kid = _duzen_onayi(ayar, h, asama)
+    satirlar = [f"{asama.kod} duzen · {len(liste)} klasör · onay: {durum}{f' ({kid})' if kid else ''}"]
+    if not liste:
+        satirlar.append("klasör yok. Şablon önerileri (yh hat duzen ekle --sablon):")
+        satirlar += [f"  {d['yol']}/ · {d['amac']}" for d in duzen_onerileri(ayar)]
+        satirlar.append('dile / kararlara göre: yh hat duzen ekle "<yol>" --amac "…"')
+    for c in liste:
+        e = h.etkin(c)
+        var = " (var)" if (ayar.kok / str(c.deger("klasor"))).is_dir() else ""
+        amac = f" · {c.deger('amac')}" if c.deger("amac") else ""
+        satirlar.append(f"  [{e if e in BITMIS else c.kutu}] {c.kod} {c.deger('klasor')}/{var}{amac}")
+    t = _taslak_cocugu(asama)
+    if t is None or not _taslak_yolu(ayar, t).is_file():
+        satirlar.append("CLAUDE.md taslağı yok: yh hat duzen taslak (klasörlerden sonra; amaç ve kararlar içine girer)")
+        return "\n".join(satirlar)
+    govde = _taslak_govdesi(_taslak_yolu(ayar, t))
+    hedef = "var, yalnız yh bloğu eklenir" if (ayar.kok / "CLAUDE.md").is_file() else "yok, taslak yazılır"
+    satirlar.append(f"  [{h.etkin(t)}] {t.kod} CLAUDE.md taslağı: {t.deger('taslak')} ({len(govde)} satır; CLAUDE.md {hedef})")
+    if liste:
+        satirlar.append(SONRAKI_DUZEN[durum])
+    return "\n".join(satirlar)
+
+
+def duzen_sor(ayar: Ayar) -> str:
+    """Klasör listesi + CLAUDE.md taslağı tek soruda kişiye (her zaman kişiye, §12 onaylı yazım); imza aşamaya yazılır."""
+    from . import olay
+    from .bicim import alan_yaz, not_yaz
+    from .suzgec import suz
+
+    h = Harita.yukle(ayar)
+    asama = _duzen_asamasi(h)
+    if asama.kutu == "?":
+        raise YhHata(f"{asama.kod} zaten kişide bekliyor (yh sor bekleyen_sorular)")
+    liste = _klasor_cocuklari(h, asama)
+    if not liste:
+        raise YhHata("klasör önerisi yok: yh hat duzen ekle --sablon, sonra dile göre ekle")
+    t = _taslak_cocugu(asama)
+    if t is None:
+        raise YhHata("CLAUDE.md taslağı yok: yh hat duzen taslak")
+    govde = _taslak_govdesi(_taslak_yolu(ayar, t))
+    var = (ayar.kok / "CLAUDE.md").is_file()
+    hedef = "var olan CLAUDE.md'ye yalnız yh bloğu eklensin" if var else "CLAUDE.md taslaktaki gibi yazılsın"
+    klasorler = ", ".join(f"{c.deger('klasor')}/" for c in liste)
+    suz(
+        ayar,
+        f"Dosya düzeni şu olsun mu: klasörler {klasorler}; {hedef} (taslak {t.deger('taslak')}, {len(govde)} satır)?",
+        str(asama.kod),
+        ["onayla", "değiştir"],
+        "onayla",
+        tur="duzen",
+        geri_donussuz=True,
+    )
+    with olay.Kilit(ayar.durum_dizini):
+        hh = Harita.yukle(ayar)
+        mm = hh.madde(asama.id)
+        alan_yaz(mm.alan.satirlar, mm, "imza", _duzen_imzasi(ayar, hh, mm))
+        not_yaz(mm.alan.yol, mm.alan.satirlar)
+    return f"{asama.kod} [?] onay sorusu kişiye: {len(liste)} klasör, CLAUDE.md taslağı {len(govde)} satır"
+
+
+def duzen_uygula(ayar: Ayar) -> str:
+    """Onaylıysa klasörleri açar (yeni klasöre `.gitkeep`), CLAUDE.md'yi yazar (varsa yalnız `yh` bloğu, §12.4); her madde
+    kanıtla kapanır, aşama kendiliğinden."""
+    from .islem import bitti
+    from .saglik import uyarla_uygula
+
+    h = Harita.yukle(ayar)
+    asama = _duzen_asamasi(h)
+    durum, kid = _duzen_onayi(ayar, h, asama)
+    if durum != "onay":
+        raise YhHata(f"dosya düzeni onaylı değil ({durum}): yh hat duzen")
+    t = _taslak_cocugu(asama)
+    govde = _taslak_govdesi(_taslak_yolu(ayar, t))
+    acilan = 0
+    for c in _klasor_cocuklari(h, asama):
+        hedef = ayar.kok / str(c.deger("klasor"))
+        if hedef.is_dir():
+            kanit = f"kişi: onay {kid} · klasör vardı {c.deger('klasor')}/"
+        else:
+            hedef.mkdir(parents=True)
+            (hedef / ".gitkeep").write_bytes(b"")
+            acilan += 1
+            kanit = f"kişi: onay {kid} · klasör açıldı {c.deger('klasor')}/"
+        bitti(ayar, c.id, kanit)
+    claude = ayar.kok / "CLAUDE.md"
+    if claude.is_file():
+        uyarla_uygula(ayar, claude)
+        ne = "CLAUDE.md vardı, yalnız yh bloğu eklendi"
+    else:
+        claude.write_text("\n".join(govde) + "\n", encoding="utf-8", newline="\n")
+        ne = f"CLAUDE.md yazıldı ({len(govde)} satır)"
+    bitti(ayar, t.id, f"kişi: onay {kid} · {ne}")
+    return f"{asama.kod} duzen: {acilan} klasör açıldı, {ne}; aşama kapandı (yh hat durum)"
+
+
+# --- test aşaması (MOT-BAS-1l): test / lint / doğrulama komutları, bitti tanımı, kanıt biçimi; kod başlamadan iskelet ----
+
+TARIF_ADI = re.compile(r"^[a-z][a-z0-9_-]*$")
+TEST_ADLARI = ("test", "lint", "tip", "bicim")
+KANIT_BICIMI = (
+    "`test N/N` (geçen = toplam)",
+    "commit SHA (depoda var)",
+    "`ölçüm … sayı`",
+    "`dosya: yol` (var)",
+    "`kişi: …`",
+)
+SONRAKI_TEST = {
+    "yok": "sıradaki: yh hat test sor [--alan TST-…] (komutlar + bitti tanımı + iskelet tek soruda kişiye)",
+    "bekliyor": 'kişi onayı bekliyor (yh sor bekleyen_sorular); cevap: yh cevap <aşama> "onayla" | "<değişiklik>"',
+    "degisti": "komutlar, bitti tanımı ya da iskelet yeri onaydan sonra değişti: yh hat test sor (yeniden)",
+    "red": "kişi değişiklik istedi: düzelt (ekle / yh iptal <ID> / yh hat test tanim …), sonra yh hat test sor",
+    "onay": "onaylı: yh hat test uygula ([tarif] + bitti tanımı ayara, test iskeleti ilk kod maddesi, aşama kapanır)",
+}
+
+
+def _test_asamasi(h: Harita) -> Any:
+    m = _asama(h, "test")
+    if m is None:
+        raise YhHata("açık `test` aşaması yok (yh hat durum)")
+    return m
+
+
+def _komut_cocuklari(h: Harita, asama: Any, acik: bool = True) -> list[Any]:
+    return [c for c in asama.cocuklar if c.deger("tarif") and (not acik or h.etkin(c) not in BITMIS)]
+
+
+def test_onerileri(ayar: Ayar) -> list[dict[str, str]]:
+    """Komut önerileri: projede bilinen (`[tarif]`, profil, geçen doğrulama) önde; eksik ad şablonun (ya da projenin)
+    `[[test_komut]]` listesinden, `dil` kararına uyan."""
+    from .katman import tarif
+    from .metin import sade
+
+    oneriler: dict[str, dict[str, str]] = {}
+    for ad, t in tarif(ayar).items():
+        if ad in TEST_ADLARI:
+            oneriler[ad] = {"ad": ad, "komut": t["komut"], "kaynak": t["kaynak"]}
+    k = _son_karar(ayar, "dil")
+    dil = sade(k.cevap) if k is not None else ""
+    liste: list[dict[str, Any]] = ayar.ham.get("test_komut") or sablon_oku(ayar.sablon).get("test_komut") or []
+    for d in liste:
+        ad = str(d["ad"])
+        if ad not in oneriler and dil and re.search(rf"\b{re.escape(sade(str(d['dil'])))}\b", dil):
+            oneriler[ad] = {"ad": ad, "komut": str(d["komut"]), "kaynak": f"şablon ({d['dil']})"}
+    return list(oneriler.values())
+
+
+def test_ekle(ayar: Ayar, ad: str, komut: str) -> str:
+    """Komut önerisi: aşamanın çocuğu (`tarif:: ad`, `komut::`). Ad `[tarif]` anahtarı olur."""
+    ad, komut = ad.strip().lower(), " ".join(komut.split()).strip("`")
+    if not TARIF_ADI.match(ad):
+        raise YhHata(f"komut adı küçük harf, rakam, - ya da _ olmalı: {ad or '(boş)'} (ör. test, lint, tip)")
+    if not komut:
+        raise YhHata(f'komut boş: yh hat test ekle {ad} --komut "…"')
+    h = Harita.yukle(ayar)
+    asama = _test_asamasi(h)
+    if ad in {str(c.deger("tarif")) for c in _komut_cocuklari(h, asama)}:
+        raise YhHata(f"komut zaten önerili: {ad} (değiştirmek için önce yh iptal <ID>)")
+    kimlik = ekle(ayar, None, f"Komut: {ad}", ust=asama.id, alanlar={"tarif": ad, "komut": komut})
+    return str(Harita.yukle(ayar).madde(kimlik).kod)
+
+
+def test_sablondan(ayar: Ayar) -> list[str]:
+    """Önerileri ekler; önerili ad atlanır. Claude sonra projeye göre ekler ya da iptal eder."""
+    h = Harita.yukle(ayar)
+    var = {str(c.deger("tarif")) for c in _komut_cocuklari(h, _test_asamasi(h))}
+    return [test_ekle(ayar, o["ad"], o["komut"]) for o in test_onerileri(ayar) if o["ad"] not in var]
+
+
+def test_tanim(ayar: Ayar, metin: str) -> str:
+    """Projeye özgü bitti tanımı (`;` ayraçlı maddeler) aşamaya yazılır; verilmezse ayarın / şablonun tanımı geçerlidir."""
+    from . import olay
+    from .bicim import alan_yaz, not_yaz
+
+    maddeler = [s.strip(" -") for s in metin.split(";") if s.strip(" -")]
+    if not maddeler:
+        raise YhHata('bitti tanımı boş: yh hat test tanim "<madde>; <madde>"')
+    with olay.Kilit(ayar.durum_dizini):
+        h = Harita.yukle(ayar)
+        m = _test_asamasi(h)
+        alan_yaz(m.alan.satirlar, m, "tanim", "; ".join(maddeler))
+        not_yaz(m.alan.yol, m.alan.satirlar)
+    return f"bitti tanımı: {len(maddeler)} madde (yh hat test)"
+
+
+def _bitti_maddeleri(ayar: Ayar, asama: Any) -> tuple[list[str], str]:
+    """(maddeler, kaynak): aşamanın `tanim::` alanı ya da ayarın / şablonun bitti tanımı."""
+    t = asama.deger("tanim")
+    if t:
+        return [s.strip() for s in str(t).split(";") if s.strip()], "aşama"
+    satirlar = [s.strip().lstrip("-").strip() for s in ayar.bitti_tanimi.splitlines()]
+    return [s for s in satirlar if s], "ayar"
+
+
+def _iskelet_alani(h: Harita, asama: Any, alan: str = "") -> str:
+    """Test iskeleti maddesinin alanı: verilen, yoksa ilk `TST-` alanı (dallar aşaması açar), yoksa hattın alanı."""
+    if alan.strip():
+        return str(h.alan_bul(alan.strip()).kod)
+    tst = next((n for n in h.notlar if (n.kod or "").upper().startswith("TST-")), None)
+    return str((tst or asama.alan).kod)
+
+
+def _iskelet_maddesi(h: Harita) -> Any:
+    return next((m for m in h.maddeler.values() if m.deger("iskelet") == "test" and m.kutu != "-"), None)
+
+
+def _test_imzasi(h: Harita, asama: Any, maddeler: list[str]) -> str:
+    import hashlib
+
+    komutlar = sorted(f"{c.deger('tarif')}\t{c.deger('komut')}" for c in _komut_cocuklari(h, asama))
+    parca = [*komutlar, "--", *maddeler, "--", str(asama.deger("iskelet") or "")]
+    return hashlib.sha256("\n".join(parca).encode("utf-8")).hexdigest()[:12]
+
+
+def _test_onayi(ayar: Ayar, h: Harita, asama: Any) -> tuple[str, str]:
+    return _imzali_onay(ayar, asama, lambda: _test_imzasi(h, asama, _bitti_maddeleri(ayar, asama)[0]))
+
+
+def test_listesi(ayar: Ayar) -> str:
+    h = Harita.yukle(ayar)
+    asama = _test_asamasi(h)
+    liste = _komut_cocuklari(h, asama, acik=False)
+    durum, kid = _test_onayi(ayar, h, asama)
+    satirlar = [f"{asama.kod} test · {len(liste)} komut · onay: {durum}{f' ({kid})' if kid else ''}"]
+    for c in liste:
+        e = h.etkin(c)
+        satirlar.append(f"  [{e if e in BITMIS else c.kutu}] {c.kod} {c.deger('tarif')}: `{c.deger('komut')}`")
+    if not liste:
+        oneriler = test_onerileri(ayar)
+        if oneriler:
+            satirlar.append("komut yok. Öneriler (yh hat test ekle --sablon):")
+            satirlar += [f"  {o['ad']}: `{o['komut']}` ({o['kaynak']})" for o in oneriler]
+        else:
+            satirlar.append("komut yok, öneri de yok (dil kararı yok ya da şablonda o dil yok)")
+        satirlar.append('projeye göre: yh hat test ekle <ad> --komut "…" (ad: test, lint, tip, bicim …)')
+    maddeler, kaynak = _bitti_maddeleri(ayar, asama)
+    satirlar.append(f'bitti tanımı ({kaynak}; değiştir: yh hat test tanim "<madde>; <madde>"):')
+    satirlar += [f"  - {s}" for s in maddeler] or ["  (yok)"]
+    satirlar.append("kanıt biçimi (yh bitti --kanit): " + " · ".join(KANIT_BICIMI))
+    var = _iskelet_maddesi(h)
+    if var is not None:
+        satirlar.append(f"test iskeleti: {var.kod} (var)")
+    else:
+        yer = _iskelet_alani(h, asama, str(asama.deger("iskelet") or ""))
+        satirlar.append(f"test iskeleti: ilk kod maddesi {yer} alanında (P0, komutlar geçince kapanır)")
+    if liste:
+        satirlar.append(SONRAKI_TEST[durum])
+    return "\n".join(satirlar)
+
+
+def test_sor(ayar: Ayar, alan: str = "") -> str:
+    """Komutlar + bitti tanımı + kanıt biçimi + iskelet yeri tek soruda kişiye (her zaman); imza aşamaya yazılır."""
+    from . import olay
+    from .bicim import alan_yaz, not_yaz
+    from .suzgec import suz
+
+    h = Harita.yukle(ayar)
+    asama = _test_asamasi(h)
+    if asama.kutu == "?":
+        raise YhHata(f"{asama.kod} zaten kişide bekliyor (yh sor bekleyen_sorular)")
+    liste = _komut_cocuklari(h, asama)
+    if not liste:
+        raise YhHata('komut önerisi yok: yh hat test ekle --sablon ya da yh hat test ekle <ad> --komut "…"')
+    yer = _iskelet_alani(h, asama, alan or str(asama.deger("iskelet") or ""))
+    maddeler, _ = _bitti_maddeleri(ayar, asama)
+    komutlar = ", ".join(f"{c.deger('tarif')}: `{c.deger('komut')}`" for c in liste)
+    test_yok = "" if any(c.deger("tarif") == "test" for c in liste) else " (test komutu yok)"
+    suz(
+        ayar,
+        f"Test stratejisi şu olsun mu: komutlar {komutlar}{test_yok}; bitti tanımı {len(maddeler)} madde; kanıt "
+        f"{' · '.join(KANIT_BICIMI)}; ilk kod maddesi test iskeleti {yer} alanında (komutlar geçince kapanır)?",
+        str(asama.kod),
+        ["onayla", "değiştir"],
+        "onayla",
+        tur="test",
+        geri_donussuz=True,
+    )
+    with olay.Kilit(ayar.durum_dizini):
+        mm = Harita.yukle(ayar).madde(asama.id)
+        alan_yaz(mm.alan.satirlar, mm, "iskelet", yer)
+        not_yaz(mm.alan.yol, mm.alan.satirlar)
+        hh = Harita.yukle(ayar)
+        mm = hh.madde(asama.id)
+        alan_yaz(mm.alan.satirlar, mm, "imza", _test_imzasi(hh, mm, _bitti_maddeleri(ayar, mm)[0]))
+        not_yaz(mm.alan.yol, mm.alan.satirlar)
+    return f"{asama.kod} [?] onay sorusu kişiye: {len(liste)} komut, bitti tanımı {len(maddeler)} madde, iskelet {yer}"
+
+
+def _toml_bolum_yaz(ayar: Ayar, bolum: str, degerler: dict[str, str]) -> None:
+    """`.yolharitasi.toml` `[bolum]` içindeki anahtarları yazar (var olanı değiştirir, çok satırlı değer dahil); yoksa bölüm
+    sona eklenir. Sonuç TOML olarak okunamıyorsa hiçbir şey yazılmaz."""
+    import json
+    import tomllib
+
+    from .ayar import AYAR_ADI
+    from .bicim import not_yaz
+
+    yol = ayar.kok / AYAR_ADI
+    satirlar = yol.read_text(encoding="utf-8").replace("\r\n", "\n").split("\n")
+    while satirlar and not satirlar[-1].strip():
+        satirlar.pop()
+    yeni = {k: f"{k} = {json.dumps(v, ensure_ascii=False)}" for k, v in degerler.items()}
+    bas = next((i for i, s in enumerate(satirlar) if s.strip() == f"[{bolum}]"), None)
+    if bas is None:
+        satirlar += ["", f"[{bolum}]", *yeni.values()]
+    else:
+        i = bas + 1
+        while i < len(satirlar) and not satirlar[i].lstrip().startswith("["):
+            m = re.match(r"\s*([A-Za-z0-9_-]+)\s*=\s*(.*)$", satirlar[i])
+            if m and m.group(1) in yeni:
+                son = i
+                ayrac = next((a for a in ('"""', "'''") if m.group(2).startswith(a)), "")
+                if ayrac and m.group(2).count(ayrac) == 1:
+                    son = next((j for j in range(i + 1, len(satirlar)) if ayrac in satirlar[j]), i)
+                satirlar[i : son + 1] = [yeni.pop(m.group(1))]
+            i += 1
+        konum = i
+        while konum > bas + 1 and not satirlar[konum - 1].strip():
+            konum -= 1
+        satirlar[konum:konum] = list(yeni.values())
+    try:
+        tomllib.loads("\n".join(satirlar))
+    except tomllib.TOMLDecodeError as e:
+        raise YhHata(f"{AYAR_ADI} yazılamadı (TOML bozulurdu, dokunulmadı): {e}") from e
+    not_yaz(yol, satirlar)
+
+
+def test_uygula(ayar: Ayar) -> str:
+    """Onaylıysa: komutlar `[tarif]`'e, projeye özgü bitti tanımı `[bitti] tanim`'e yazılır; test iskeleti ilk kod maddesi
+    olarak açılır (`oncelik:: P0`, `dogrulama::` komutlar: kod kapısı açılınca önce o, komutlar geçmeden kapanmaz). Komut
+    maddeleri kanıtla kapanır, aşama kendiliğinden."""
+    from . import olay
+    from .bicim import alan_yaz, not_yaz
+    from .islem import bitti
+
+    h = Harita.yukle(ayar)
+    asama = _test_asamasi(h)
+    durum, kid = _test_onayi(ayar, h, asama)
+    if durum != "onay":
+        raise YhHata(f"test stratejisi onaylı değil ({durum}): yh hat test")
+    liste = _komut_cocuklari(h, asama)
+    komutlar = {str(c.deger("tarif")): str(c.deger("komut")) for c in liste}
+    _toml_bolum_yaz(ayar, "tarif", komutlar)
+    ne = [f"[tarif] {len(komutlar)} komut"]
+    if asama.deger("tanim"):
+        maddeler, _ = _bitti_maddeleri(ayar, asama)
+        _toml_bolum_yaz(ayar, "bitti", {"tanim": "\n".join(f"- {s}" for s in maddeler) + "\n"})
+        ne.append(f"bitti tanımı {len(maddeler)} madde")
+    var = _iskelet_maddesi(h)
+    if var is None:
+        sirali = sorted(komutlar.items(), key=lambda t: (t[0] != "test", t[0]))
+        yer = _iskelet_alani(h, asama, str(asama.deger("iskelet") or ""))
+        kimlik = ekle(
+            ayar,
+            yer,
+            f"Test iskeleti: {' / '.join(a for a, _ in sirali)} boş projede geçer (ilk kod maddesi)",
+            alanlar={"iskelet": "test", "oncelik": "P0", "dogrulama": sirali[0][1]},
+        )
+        with olay.Kilit(ayar.durum_dizini):
+            for _, komut in sirali[1:]:
+                m = Harita.yukle(ayar).madde(kimlik)
+                alan_yaz(m.alan.satirlar, m, "dogrulama", komut, coklu=True)
+                not_yaz(m.alan.yol, m.alan.satirlar)
+        iskelet = str(Harita.yukle(ayar).madde(kimlik).kod)
+        ne.append(f"iskelet {iskelet}")
+    else:
+        iskelet = str(var.kod)
+        ne.append(f"iskelet vardı {iskelet}")
+    for c in liste:
+        bitti(ayar, c.id, f"kişi: onay {kid} · [tarif] {c.deger('tarif')} yazıldı · iskelet {iskelet}")
+    return f"{asama.kod} test: {', '.join(ne)}; aşama kapandı (yh hat durum)"
+
+
+# --- hesap aşaması (MOT-BAS-1m): hesaplar, maliyet, gizli bilgi adları, .env düzeni, lisans; her zaman kişiye --------------
+
+HESAP_TURLERI = {
+    "hesap": "kullanıcı / kuruluş hesabı (GitHub, mağaza, bulut)",
+    "anahtar": "API anahtarı / belirteç",
+    "barindirma": "sunucu, barındırma, veritabanı",
+    "servis": "ücretli servis / abonelik",
+    "alanadi": "alan adı, e-posta, sertifika",
+}
+LISANS_ONERI = ("MIT", "Apache-2.0", "GPL-3.0-or-later", "kapali")
+GIZLI_ADI = re.compile(r"^[A-Z][A-Z0-9_]*$")
+SPDX_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9.+-]*$")
+UCRETSIZ = frozenset({"0", "yok", "ucretsiz", "bedava", "free"})
+ENV_ORNEK = (".env.example", ".env.sample", ".env.template")
+LISANS_DOSYALARI = ("LICENSE", "LICENSE.md", "LICENSE.txt", "COPYING")
+LISANS_IZLERI = (
+    ("MIT License", "MIT"),
+    ("Apache License", "Apache-2.0"),
+    ("GNU AFFERO GENERAL PUBLIC LICENSE", "AGPL-3.0"),
+    ("GNU LESSER GENERAL PUBLIC LICENSE", "LGPL-3.0"),
+    ("GNU GENERAL PUBLIC LICENSE", "GPL-3.0"),
+    ("Mozilla Public License", "MPL-2.0"),
+    ("BSD 3-Clause", "BSD-3-Clause"),
+    ("The Unlicense", "Unlicense"),
+)
+SONRAKI_HESAP = {
+    "yok": "sıradaki: yh hat hesap sor (kalemler + gizli adlar + lisans tek soruda kişiye)",
+    "bekliyor": 'kişi onayı bekliyor (yh sor bekleyen_sorular); cevap: yh cevap <aşama> "onayla" | "<değişiklik>"',
+    "degisti": "kalemler, gizli adlar ya da lisans onaydan sonra değişti: yh hat hesap sor (yeniden)",
+    "red": "kişi değişiklik istedi: düzelt (yh hat hesap ekle / lisans / yh iptal <ID>), sonra yh hat hesap sor",
+    "onay": "onaylı: yh hat hesap uygula (.env.example + .gitignore + [proje] lisans, aşama kapanır)",
+}
+
+
+def _hesap_asamasi(h: Harita) -> Any:
+    m = _asama(h, "hesap")
+    if m is None:
+        raise YhHata("açık `hesap` aşaması yok (yh hat durum)")
+    return m
+
+
+def _hesap_cocuklari(h: Harita, asama: Any, acik: bool = True) -> list[Any]:
+    return [c for c in asama.cocuklar if c.deger("hesap") and (not acik or h.etkin(c) not in BITMIS)]
+
+
+def _lisans_cocugu(h: Harita, asama: Any, acik: bool = True) -> Any:
+    return next((c for c in asama.cocuklar if c.deger("lisans") and (not acik or h.etkin(c) not in BITMIS)), None)
+
+
+def _gizli_adlar(c: Any) -> list[str]:
+    return [g for g in (s.strip() for s in str(c.deger("gizli") or "").split(",")) if g]
+
+
+def _tum_gizli(h: Harita, asama: Any) -> list[str]:
+    return list(dict.fromkeys(g for c in _hesap_cocuklari(h, asama) for g in _gizli_adlar(c)))
+
+
+def ucretsiz(maliyet: str) -> bool:
+    from .metin import sade
+
+    s = sade(maliyet).strip()
+    return s in UCRETSIZ or bool(re.match(r"^0([.,]0+)?(\s|$)", s))
+
+
+def env_yok_sayiliyor(kok: Path) -> bool:
+    """Kökteki `.gitignore` `.env`'i git dışında tutuyor mu (son eşleşen satır geçerli; `!` olumsuzlar)."""
+    import fnmatch
+
+    yol = kok / ".gitignore"
+    if not yol.is_file():
+        return False
+    durum = False
+    for satir in yol.read_text(encoding="utf-8", errors="replace").splitlines():
+        s = satir.strip()
+        if not s or s.startswith("#"):
+            continue
+        desen = s.lstrip("!").lstrip("/").rstrip("/")
+        if desen and fnmatch.fnmatchcase(".env", desen):
+            durum = not s.startswith("!")
+    return durum
+
+
+def env_ornek_adlari(kok: Path) -> list[str]:
+    """Örnek env dosyalarındaki adlar (örnek dosya gizli değildir); `.env`'in kendisi okunmaz."""
+    adlar: list[str] = []
+    for ad in ENV_ORNEK:
+        yol = kok / ad
+        if not yol.is_file():
+            continue
+        for satir in yol.read_text(encoding="utf-8", errors="replace").splitlines():
+            m = re.match(r"^\s*(?:export\s+)?([A-Za-z_][A-Za-z0-9_]*)\s*=", satir)
+            if m and m.group(1) not in adlar:
+                adlar.append(m.group(1))
+    return adlar
+
+
+def lisans_bul(kok: Path) -> tuple[str, str]:
+    """(dosya, SPDX tahmini): kökteki lisans dosyası; yoksa ("", "")."""
+    for ad in LISANS_DOSYALARI:
+        yol = kok / ad
+        if yol.is_file():
+            bas = yol.read_text(encoding="utf-8", errors="replace")[:2000].lower()
+            return ad, next((s for iz, s in LISANS_IZLERI if iz.lower() in bas), "")
+    return "", ""
+
+
+def hesap_ekle(ayar: Ayar, ad: str, tur: str, maliyet: str, gizli: str = "") -> str:
+    """Kalem (aşamanın çocuğu): `hesap:: tür`, `maliyet::`, `gizli::` (yalnız ortam değişkeni adları; değer yazılmaz)."""
+    ad, maliyet = " ".join(ad.split()), " ".join(maliyet.split())
+    if tur not in HESAP_TURLERI:
+        raise YhHata(f"hesap türü {' | '.join(HESAP_TURLERI)}")
+    if not ad:
+        raise YhHata('hesap: ad boş (yh hat hesap ekle "<ad>" --tur … --maliyet …)')
+    adlar = [g.strip() for g in gizli.split(",") if g.strip()]
+    for g in adlar:
+        if "=" in g or not GIZLI_ADI.match(g):
+            raise YhHata(f"gizli: yalnız ortam değişkeni adı (BÜYÜK_HARF), değer yazılmaz: {g.split('=')[0]}")
+    if not maliyet:
+        raise YhHata('maliyet gerekli: --maliyet 0 | "ücretsiz katman" | "20 USD/ay"')
+    from .metin import sade
+
+    h = Harita.yukle(ayar)
+    asama = _hesap_asamasi(h)
+    baslik = f"{tur}: {ad}"
+    if any(sade(c.baslik) == sade(baslik) for c in _hesap_cocuklari(h, asama)):
+        raise YhHata(f"kalem zaten var: {baslik} (değiştirmek için önce yh iptal <ID>)")
+    alanlar = {"hesap": tur, "maliyet": maliyet}
+    if adlar:
+        alanlar["gizli"] = ",".join(dict.fromkeys(adlar))
+    kimlik = ekle(ayar, None, baslik, ust=asama.id, alanlar=alanlar)
+    return str(Harita.yukle(ayar).madde(kimlik).kod)
+
+
+def hesap_lisans(ayar: Ayar, lisans: str) -> str:
+    """Projenin lisansı (SPDX kimliği ya da `kapali`): aşamanın çocuğu `lisans::`."""
+    from .metin import sade
+
+    lisans = lisans.strip()
+    if sade(lisans) in {"kapali", "proprietary", "unlicensed"}:
+        lisans = "kapali"
+    if not SPDX_RE.match(lisans):
+        raise YhHata(f"lisans SPDX kimliği ya da kapali olmalı: {lisans or '(boş)'} (öneri: {', '.join(LISANS_ONERI)})")
+    h = Harita.yukle(ayar)
+    asama = _hesap_asamasi(h)
+    var = _lisans_cocugu(h, asama)
+    if var is not None:
+        raise YhHata(f"lisans zaten önerili: {var.deger('lisans')} (değiştirmek için önce yh iptal {var.kod})")
+    kimlik = ekle(ayar, None, f"Lisans: {lisans}", ust=asama.id, alanlar={"lisans": lisans})
+    return str(Harita.yukle(ayar).madde(kimlik).kod)
+
+
+def _hesap_imzasi(h: Harita, asama: Any) -> str:
+    import hashlib
+
+    kalemler = sorted(
+        f"{c.deger('hesap')}\t{c.baslik}\t{c.deger('maliyet')}\t{c.deger('gizli') or ''}" for c in _hesap_cocuklari(h, asama)
+    )
+    lis = _lisans_cocugu(h, asama)
+    parca = [*kalemler, "--", str(lis.deger("lisans")) if lis is not None else ""]
+    return hashlib.sha256("\n".join(parca).encode("utf-8")).hexdigest()[:12]
+
+
+def _hesap_onayi(ayar: Ayar, h: Harita, asama: Any) -> tuple[str, str]:
+    return _imzali_onay(ayar, asama, lambda: _hesap_imzasi(h, asama))
+
+
+def hesap_listesi(ayar: Ayar) -> str:
+    h = Harita.yukle(ayar)
+    asama = _hesap_asamasi(h)
+    liste = _hesap_cocuklari(h, asama, acik=False)
+    durum, kid = _hesap_onayi(ayar, h, asama)
+    satirlar = [f"{asama.kod} hesap · {len(liste)} kalem · onay: {durum}{f' ({kid})' if kid else ''}"]
+    for c in liste:
+        e = h.etkin(c)
+        gizli = f" · gizli: {c.deger('gizli')}" if c.deger("gizli") else ""
+        satirlar.append(f"  [{e if e in BITMIS else c.kutu}] {c.kod} {c.baslik} · maliyet: {c.deger('maliyet')}{gizli}")
+    if not liste:
+        satirlar.append("kalem yok. Kontrol listesi (projeye göre; hiçbiri gerekmiyorsa kalem açılmaz):")
+        satirlar += [f"  {t}: {a}" for t, a in HESAP_TURLERI.items()]
+        satirlar.append('  yh hat hesap ekle "<ad>" --tur <tür> --maliyet "0 | 20 USD/ay" [--gizli AD_1,AD_2]')
+    acik = [c for c in liste if h.etkin(c) not in BITMIS]
+    ucretli = [f"{c.baslik} ({c.deger('maliyet')})" for c in acik if not ucretsiz(str(c.deger("maliyet")))]
+    satirlar.append("ücretli: " + ("; ".join(ucretli) if ucretli else "yok"))
+    adlar = _tum_gizli(h, asama)
+    bagsiz = [a for a in env_ornek_adlari(ayar.kok) if a not in adlar]
+    satirlar.append(
+        f"gizli adlar: {', '.join(adlar) or '-'} · .env git dışı: {'evet' if env_yok_sayiliyor(ayar.kok) else 'hayır'}"
+        + (f" · örnek env'de kalemsiz: {', '.join(bagsiz)}" if bagsiz else "")
+    )
+    lis = _lisans_cocugu(h, asama, acik=False)
+    dosya, spdx = lisans_bul(ayar.kok)
+    yer = f" · dosya {dosya}{f' ({spdx})' if spdx else ''}" if dosya else " · lisans dosyası yok"
+    if lis is None:
+        oneri = spdx or LISANS_ONERI[0]
+        satirlar.append(f"lisans: önerilmedi{yer}; yh hat hesap lisans <SPDX|kapali> (öneri {oneri}; {', '.join(LISANS_ONERI)})")
+    else:
+        satirlar.append(f"lisans: {lis.deger('lisans')} ({lis.kod}){yer}")
+        satirlar.append(SONRAKI_HESAP[durum])
+    return "\n".join(satirlar)
+
+
+def hesap_sor(ayar: Ayar) -> str:
+    """Kalemler + maliyet + gizli adlar + .env düzeni + lisans tek soruda kişiye (her zaman, §8); imza aşamaya yazılır."""
+    from . import olay
+    from .bicim import alan_yaz, not_yaz
+    from .suzgec import suz
+
+    h = Harita.yukle(ayar)
+    asama = _hesap_asamasi(h)
+    if asama.kutu == "?":
+        raise YhHata(f"{asama.kod} zaten kişide bekliyor (yh sor bekleyen_sorular)")
+    lis = _lisans_cocugu(h, asama)
+    if lis is None:
+        raise YhHata(f"lisans önerisi yok: yh hat hesap lisans <SPDX|kapali> (öneri: {', '.join(LISANS_ONERI)})")
+    liste = _hesap_cocuklari(h, asama)
+    ucretli = [f"{c.baslik} ({c.deger('maliyet')})" for c in liste if not ucretsiz(str(c.deger("maliyet")))]
+    adlar = _tum_gizli(h, asama)
+    if liste:
+        kalem = f"{len(liste)} kalem ({', '.join(c.baslik for c in liste)}), ücretli: {'; '.join(ucretli) or 'yok'}"
+    else:
+        kalem = "hesap / ücretli servis yok"
+    env = f"gizli adlar {', '.join(adlar)} .env'de (git dışı), .env.example'a yalnız ad" if adlar else "gizli bilgi yok"
+    suz(
+        ayar,
+        f"Hesap ve lisans şu olsun mu: {kalem}; {env}; lisans {lis.deger('lisans')}?",
+        str(asama.kod),
+        ["onayla", "değiştir"],
+        "onayla",
+        tur="gizli",
+        geri_donussuz=True,
+    )
+    with olay.Kilit(ayar.durum_dizini):
+        hh = Harita.yukle(ayar)
+        mm = hh.madde(asama.id)
+        alan_yaz(mm.alan.satirlar, mm, "imza", _hesap_imzasi(hh, mm))
+        not_yaz(mm.alan.yol, mm.alan.satirlar)
+    return (
+        f"{asama.kod} [?] onay sorusu kişiye: {len(liste)} kalem, {len(ucretli)} ücretli, {len(adlar)} gizli ad, "
+        f"lisans {lis.deger('lisans')}"
+    )
+
+
+def _satir_ekle(yol: Path, yeni: list[str], bas: list[str] | None = None) -> None:
+    """Dosyanın sonuna satır ekler (LF; dosya yoksa önce `bas`); var olan satıra dokunmaz."""
+    from .bicim import not_yaz
+
+    satirlar = yol.read_text(encoding="utf-8").replace("\r\n", "\n").split("\n") if yol.is_file() else list(bas or [])
+    while satirlar and not satirlar[-1].strip():
+        satirlar.pop()
+    not_yaz(yol, [*satirlar, *yeni])
+
+
+def hesap_uygula(ayar: Ayar) -> str:
+    """Onaylıysa: gizli adlar `.env.example`'a (yalnız ad; eksik olan eklenir), `.env` `.gitignore`'a (git dışı değilse),
+    lisans `[proje] lisans`'a yazılır; lisans dosyası yoksa (kapalı değilse) `iskelet:: lisans` maddesi açılır. Kalemler
+    kanıtla kapanır, aşama kendiliğinden. `.env`'in kendisi okunmaz, yazılmaz."""
+    from .islem import bitti
+
+    h = Harita.yukle(ayar)
+    asama = _hesap_asamasi(h)
+    durum, kid = _hesap_onayi(ayar, h, asama)
+    if durum != "onay":
+        raise YhHata(f"hesap / lisans onaylı değil ({durum}): yh hat hesap")
+    liste = _hesap_cocuklari(h, asama)
+    lis = _lisans_cocugu(h, asama)
+    lisans = str(lis.deger("lisans"))
+    adlar = _tum_gizli(h, asama)
+    ne: list[str] = []
+    if adlar:
+        ornek = ayar.kok / ".env.example"
+        var = set(env_ornek_adlari(ayar.kok)) if ornek.is_file() else set()
+        eksik = [a for a in adlar if a not in var]
+        if eksik:
+            _satir_ekle(ornek, [f"{a}=" for a in eksik], ["# Gizli bilgi adları (yh hat hesap); değerler .env'de, git'e girmez"])
+        ne.append(f".env.example +{len(eksik)} ad")
+        if not env_yok_sayiliyor(ayar.kok):
+            _satir_ekle(ayar.kok / ".gitignore", [".env"])
+            ne.append(".gitignore +.env")
+    _toml_bolum_yaz(ayar, "proje", {"lisans": lisans})
+    ne.append(f"[proje] lisans {lisans}")
+    dosya, _ = lisans_bul(ayar.kok)
+    lic_var = any(m.deger("iskelet") == "lisans" and m.kutu != "-" for m in h.maddeler.values())
+    if lisans != "kapali" and not dosya and not lic_var:
+        bel = next((n for n in h.notlar if (n.kod or "").upper().startswith("BEL-")), None)
+        kimlik = ekle(
+            ayar,
+            str((bel or asama.alan).kod),
+            f"Lisans dosyası: kökte LICENSE ({lisans})",
+            alanlar={"iskelet": "lisans", "lisans": lisans},
+        )
+        ne.append(f"LICENSE maddesi {Harita.yukle(ayar).madde(kimlik).kod}")
+    kanit = f"kişi: onay {kid} · " + " · ".join(ne)
+    for c in [*liste, lis]:
+        bitti(ayar, c.id, kanit)
+    return f"{asama.kod} hesap: {', '.join(ne)}; aşama kapandı (yh hat durum)"

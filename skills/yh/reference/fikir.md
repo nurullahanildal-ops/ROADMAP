@@ -14,3 +14,7 @@ Kartı doldur (Amaç, Kabul, Boyut gerekçesi, İç tarama, Dış tarama tablosu
 karar | not |`, Sorgular, Seçilen yol, Lisans, Yapı taslağı `alan: KAT-ALAN` + `- 1 başlık` / `  - 1a …`, Etki). Sorgulara proje kodu
 ya da kişisel bilgi koyma. Sonra `yh fikir dogrula F-NNNN` (depolar GitHub'dan doğrulanır; uydurma depo yakalanır) ve
 `yh fikir yerlestir F-NNNN` (kişinin fikri otomatik yerleşir; ajan önerisi kişiye gider).
+
+Soru turu (merdivenden önce): notta olmayan amaç / kabul / boyut / alan için en çok 4 soru; her biri
+`yh sor --kisiye "…" --konu fikir` süzgecinden geçer (madde gerekmez, hiçbir madde `[?]` olmaz). CEVAP / OTONOM sorulmaz; SOR gelenler
+tek turda sorulur, cevap `yh karar "<soru>" --cevap "…" --konu fikir`.

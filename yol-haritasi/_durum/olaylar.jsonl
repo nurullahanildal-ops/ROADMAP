@@ -64,3 +64,233 @@
 {"zaman": "2026-11-26T16:28:42+03:00", "olay": "bitti", "id": "pil-vz-2a", "kanit": "kişi: CLAUDE.md farkı onaylandı 2026-11-26 (VAREZ K-0002)", "tur": ["kişi"], "dogrulama": 0, "komutlar": null}
 {"zaman": "2026-11-26T16:28:42+03:00", "olay": "bitti", "id": "pil-vz-2b", "kanit": "ölçüm: açılış 40,4 KB -> 23428 bayt", "tur": ["ölçüm"], "dogrulama": 0, "komutlar": null}
 {"zaman": "2026-11-26T16:28:42+03:00", "olay": "otomatik_bitti", "id": "pil-vz-2"}
+{"zaman": "2026-11-26T16:34:50+03:00", "olay": "karar", "karar": "K-0003", "id": null, "kaynak": "kisi", "kapsam": "hepsi"}
+{"zaman": "2026-11-26T16:34:50+03:00", "olay": "bitti", "id": "ekl-kur-1g", "kanit": "kişi: kullanıcı düzeyi kurulum onayı 2026-11-26; dosya: kur_kullanici.py", "tur": ["dosya", "kişi"], "dogrulama": 0, "komutlar": null}
+{"zaman": "2026-11-26T16:44:59+03:00", "olay": "ekle", "id": "ekl-kur-1i", "ust": "ekl-kur-1", "bulundu": null}
+{"zaman": "2026-11-26T16:45:28+03:00", "olay": "bitti", "id": "ekl-kur-1i", "kanit": "test 117 koşu: 116 OK + test_kendi_haritasi (son Biten kanıtı kişi: idi; bu kapanışla düzelir); test_suzgec.test_fikir_sorusu_maddesiz; ruff temiz; mypy temiz; dosya: commands/yh.md, commands/yh-fikir.md, ~/.claude/commands kuruldu", "tur": ["dosya"], "dogrulama": 0, "komutlar": null}
+{"zaman": "2026-11-26T16:48:46+03:00", "olay": "soru", "id": null, "neden": "fikir: maddesiz, aynı turda"}
+{"zaman": "2026-11-26T16:48:47+03:00", "olay": "soru", "id": null, "neden": "fikir: maddesiz, aynı turda"}
+{"zaman": "2026-11-26T16:48:47+03:00", "olay": "soru", "id": null, "neden": "fikir: maddesiz, aynı turda"}
+{"zaman": "2026-11-26T16:48:47+03:00", "olay": "soru", "id": null, "neden": "fikir: maddesiz, aynı turda"}
+{"zaman": "2026-11-26T16:50:23+03:00", "olay": "karar", "karar": "K-0004", "id": null, "kaynak": "kisi", "kapsam": "proje"}
+{"zaman": "2026-11-26T16:50:23+03:00", "olay": "karar", "karar": "K-0005", "id": null, "kaynak": "kisi", "kapsam": "proje"}
+{"zaman": "2026-11-26T16:50:23+03:00", "olay": "karar", "karar": "K-0006", "id": null, "kaynak": "kisi", "kapsam": "proje"}
+{"zaman": "2026-11-26T16:50:23+03:00", "olay": "karar", "karar": "K-0007", "id": null, "kaynak": "kisi", "kapsam": "proje"}
+{"zaman": "2026-11-26T16:50:23+03:00", "olay": "fikir", "fikir": "F-0001", "kaynak": "kisi"}
+{"zaman": "2026-11-26T16:51:40+03:00", "olay": "alan", "kod": "MOT-BAS", "yol": "alanlar/Motor/Başlangıç hattı.md"}
+{"zaman": "2026-11-26T16:52:14+03:00", "olay": "fikir_dogrula", "fikir": "F-0001", "durum": "kanitli", "eksik": 0, "dogrulanmadi": true}
+{"zaman": "2026-11-26T16:52:23+03:00", "olay": "fikir_dogrula", "fikir": "F-0001", "durum": "kanitli", "eksik": 0, "dogrulanmadi": false}
+{"zaman": "2026-11-26T16:52:29+03:00", "olay": "ekle", "id": "mot-bas-1", "ust": null, "bulundu": null}
+{"zaman": "2026-11-26T16:52:29+03:00", "olay": "ekle", "id": "mot-bas-1a", "ust": "mot-bas-1", "bulundu": null}
+{"zaman": "2026-11-26T16:52:29+03:00", "olay": "ekle", "id": "mot-bas-1b", "ust": "mot-bas-1", "bulundu": null}
+{"zaman": "2026-11-26T16:52:29+03:00", "olay": "ekle", "id": "mot-bas-1c", "ust": "mot-bas-1", "bulundu": null}
+{"zaman": "2026-11-26T16:52:29+03:00", "olay": "ekle", "id": "mot-bas-1d", "ust": "mot-bas-1", "bulundu": null}
+{"zaman": "2026-11-26T16:52:29+03:00", "olay": "ekle", "id": "mot-bas-1e", "ust": "mot-bas-1", "bulundu": null}
+{"zaman": "2026-11-26T16:52:29+03:00", "olay": "ekle", "id": "mot-bas-1f", "ust": "mot-bas-1", "bulundu": null}
+{"zaman": "2026-11-26T16:52:29+03:00", "olay": "ekle", "id": "mot-bas-1g", "ust": "mot-bas-1", "bulundu": null}
+{"zaman": "2026-11-26T16:52:29+03:00", "olay": "ekle", "id": "mot-bas-1h", "ust": "mot-bas-1", "bulundu": null}
+{"zaman": "2026-11-26T16:52:29+03:00", "olay": "ekle", "id": "mot-bas-1i", "ust": "mot-bas-1", "bulundu": null}
+{"zaman": "2026-11-26T16:52:29+03:00", "olay": "ekle", "id": "mot-bas-1j", "ust": "mot-bas-1", "bulundu": null}
+{"zaman": "2026-11-26T16:52:29+03:00", "olay": "fikir_yerlesti", "fikir": "F-0001", "alan": "MOT-BAS", "maddeler": ["MOT-BAS-1", "MOT-BAS-1a", "MOT-BAS-1b", "MOT-BAS-1c", "MOT-BAS-1d", "MOT-BAS-1e", "MOT-BAS-1f", "MOT-BAS-1g", "MOT-BAS-1h", "MOT-BAS-1i", "MOT-BAS-1j"]}
+{"zaman": "2026-11-26T16:52:38+03:00", "olay": "yeniden_kucuk", "id": "yay-her-1", "islem": "bagla", "deger": "mot-bas-1", "neden": "K-0005: başlangıç hattı herkese açık sürümden önce"}
+{"zaman": "2026-11-26T16:52:38+03:00", "olay": "ekle", "id": "yay-her-1a", "ust": "yay-her-1", "bulundu": null}
+{"zaman": "2026-11-26T16:52:50+03:00", "olay": "devir", "model": "opus", "sohbet": "YENİ", "siradaki": "mot-bas-1a"}
+{"zaman": "2026-11-26T17:15:28+03:00", "olay": "ekle", "id": "mot-bas-2", "ust": null, "bulundu": null}
+{"zaman": "2026-11-26T17:15:28+03:00", "olay": "ekle", "id": "mot-bas-2a", "ust": "mot-bas-2", "bulundu": null}
+{"zaman": "2026-11-26T17:15:28+03:00", "olay": "ekle", "id": "mot-bas-2b", "ust": "mot-bas-2", "bulundu": null}
+{"zaman": "2026-11-26T17:15:28+03:00", "olay": "ekle", "id": "mot-bas-2c", "ust": "mot-bas-2", "bulundu": null}
+{"zaman": "2026-11-26T17:15:29+03:00", "olay": "ekle", "id": "mot-bas-2d", "ust": "mot-bas-2", "bulundu": null}
+{"zaman": "2026-11-26T17:15:29+03:00", "olay": "ekle", "id": "mot-bas-2e", "ust": "mot-bas-2", "bulundu": null}
+{"zaman": "2026-11-26T17:15:29+03:00", "olay": "ekle", "id": "mot-bas-2f", "ust": "mot-bas-2", "bulundu": null}
+{"zaman": "2026-11-26T17:15:29+03:00", "olay": "ekle", "id": "mot-bas-2g", "ust": "mot-bas-2", "bulundu": null}
+{"zaman": "2026-11-26T17:15:29+03:00", "olay": "ekle", "id": "mot-bas-2h", "ust": "mot-bas-2", "bulundu": null}
+{"zaman": "2026-11-26T17:15:29+03:00", "olay": "ekle", "id": "mot-bas-2i", "ust": "mot-bas-2", "bulundu": null}
+{"zaman": "2026-11-26T17:15:30+03:00", "olay": "iptal", "id": "mot-bas-1i", "neden": "MOT-BAS-2'ye bölündü (yarım proje sırası, kişi 2026-11-26)"}
+{"zaman": "2026-11-26T17:15:46+03:00", "olay": "ekle", "id": "mot-bas-1k", "ust": "mot-bas-1", "bulundu": null}
+{"zaman": "2026-11-26T17:15:47+03:00", "olay": "ekle", "id": "mot-bas-1l", "ust": "mot-bas-1", "bulundu": null}
+{"zaman": "2026-11-26T17:15:47+03:00", "olay": "ekle", "id": "mot-bas-1m", "ust": "mot-bas-1", "bulundu": null}
+{"zaman": "2026-11-26T17:15:47+03:00", "olay": "ekle", "id": "mot-bas-1n", "ust": "mot-bas-1", "bulundu": null}
+{"zaman": "2026-11-26T17:15:47+03:00", "olay": "ekle", "id": "mot-bas-1o", "ust": "mot-bas-1", "bulundu": null}
+{"zaman": "2026-11-26T17:15:47+03:00", "olay": "ekle", "id": "mot-bas-1p", "ust": "mot-bas-1", "bulundu": null}
+{"zaman": "2026-11-26T17:15:47+03:00", "olay": "yeniden_kucuk", "id": "mot-bas-1b", "islem": "bagla", "deger": "mot-bas-1k", "neden": "amaç önce (kişinin genel kuralı)"}
+{"zaman": "2026-11-26T17:15:48+03:00", "olay": "yeniden_kucuk", "id": "mot-bas-1p", "islem": "bagla", "deger": "mot-bas-2h", "neden": "dal başına kapı ile aynı mekanizma"}
+{"zaman": "2026-11-26T17:16:03+03:00", "olay": "ekle", "id": "mot-bas-3", "ust": null, "bulundu": null}
+{"zaman": "2026-11-26T17:16:03+03:00", "olay": "soru", "id": "mot-bas-3", "neden": "kapsam dışı"}
+{"zaman": "2026-11-26T17:16:19+03:00", "olay": "basla", "id": "mot-bas-1a", "zorla": null}
+{"zaman": "2026-11-26T17:19:43+03:00", "olay": "bitti", "id": "mot-bas-1a", "kanit": "test 121/121 (yeni tests/test_hat.py 4/4: zincir, plan bitmeden basla/bitti reddi, imleç yalnız hat, dal kapısı); ruff + mypy temiz; CLI kuru deneme geçici kopyada (hat kur 12 aşama); dosya: motor/yolharitasi/hat.py, sira.kod_kapisi, TASARIM §25", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null}
+{"zaman": "2026-11-26T17:19:48+03:00", "olay": "devir", "model": "opus", "sohbet": "AYNI", "siradaki": "mot-bas-1k"}
+{"zaman": "2026-11-26T17:23:56+03:00", "olay": "karar", "karar": "K-0008", "id": "mot-bas-3", "kaynak": "kisi", "kapsam": "proje"}
+{"zaman": "2026-11-26T17:23:56+03:00", "olay": "cevap", "id": "mot-bas-3", "karar": "K-0008"}
+{"zaman": "2026-11-26T17:24:15+03:00", "olay": "basla", "id": "mot-bas-1k", "zorla": null}
+{"zaman": "2026-11-26T17:26:47+03:00", "olay": "bitti_reddi", "id": "mot-bas-1k", "neden": "kanıt dosyası yok: yh"}
+{"zaman": "2026-11-26T17:26:54+03:00", "olay": "bitti", "id": "mot-bas-1k", "kanit": "test 123/123 (KilometreTesti 2/2: madde düzeyi kilometre + miras, faz kapısı sirali/serbest); ruff + mypy temiz; VAREZ ilerleme + dogrula temiz; yeni komut yh kilometre, Harita.kilometre, sira.faz_kapisi; dosya: skills/yh/reference/hat.md", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null}
+{"zaman": "2026-11-26T17:26:54+03:00", "olay": "basla", "id": "mot-bas-3", "zorla": null}
+{"zaman": "2026-11-26T17:30:56+03:00", "olay": "bitti", "id": "mot-bas-3", "kanit": "test 129/129 (test_faz 6/6: zincir + başlıklı + tek satır ayırıcı, kuru çalışma yazmaz, kilometre + madde + faz kapısı, karşılıksız cümle ve boş dal reddi); ruff + format + mypy temiz; ölçüm: kişinin F-0001 notu 6 faz + önsöz / 10 cümle, VAREZ R-091 satırı F0-F9 10 faz / 11 cümle; dosya: motor/yolharitasi/faz.py", "tur": ["dosya", "test", "ölçüm"], "dogrulama": 0, "komutlar": null}
+{"zaman": "2026-11-26T17:30:56+03:00", "olay": "devir", "model": "opus", "sohbet": "AYNI", "siradaki": "mot-bas-2h"}
+{"zaman": "2026-11-26T17:37:45+03:00", "olay": "ekle", "id": "ekl-kur-3", "ust": null, "bulundu": null}
+{"zaman": "2026-11-26T17:37:45+03:00", "olay": "ekle", "id": "ekl-kur-3a", "ust": "ekl-kur-3", "bulundu": null}
+{"zaman": "2026-11-26T17:37:46+03:00", "olay": "ekle", "id": "ekl-kur-3b", "ust": "ekl-kur-3", "bulundu": null}
+{"zaman": "2026-11-26T17:37:46+03:00", "olay": "ekle", "id": "ekl-kur-3c", "ust": "ekl-kur-3", "bulundu": null}
+{"zaman": "2026-11-26T17:37:46+03:00", "olay": "ekle", "id": "ekl-kur-3d", "ust": "ekl-kur-3", "bulundu": null}
+{"zaman": "2026-11-26T17:37:46+03:00", "olay": "ekle", "id": "ekl-kur-3e", "ust": "ekl-kur-3", "bulundu": null}
+{"zaman": "2026-11-26T17:37:55+03:00", "olay": "basla", "id": "ekl-kur-3a", "zorla": null}
+{"zaman": "2026-11-26T17:40:11+03:00", "olay": "bitti", "id": "ekl-kur-3a", "kanit": "test 132/132 (test_yerimi 3/3: öteki projedeki yarım iş kaldigimiz_yer + açılış kancasında, eski yer imi harita yeniden okunarak elenir, bozuk satır / eksik klasör); ruff + mypy temiz; ölçüm: VAREZ açılış kancası 'diğer: yol-haritasi › EKL-KUR-3a' gösterdi, 0,4 sn; dosya: motor/yolharitasi/yerimi.py", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null}
+{"zaman": "2026-11-26T17:40:11+03:00", "olay": "devir", "model": "opus", "sohbet": "YENİ", "siradaki": "mot-bas-2h"}
+{"zaman": "2026-11-26T17:44:07+03:00", "olay": "bitti", "id": "ekl-kur-3b", "kanit": "test 134/134 (tests/test_yerimi.py: sec() kural 1-4, tek Öneri + Diğer); commit'lenmemiş, commit yok", "tur": ["test"], "dogrulama": 0, "komutlar": null}
+{"zaman": "2026-11-26T17:44:07+03:00", "olay": "devir", "model": "opus", "sohbet": "YENİ", "siradaki": "mot-bas-2h"}
+{"zaman": "2026-11-26T17:47:39+03:00", "olay": "basla", "id": "mot-bas-2h", "zorla": null}
+{"zaman": "2026-11-26T17:47:40+03:00", "olay": "bitti_reddi", "id": "mot-bas-2h", "neden": "kanıt dosyası yok: sira.dal_listesi/dalda_mi/kod_kapisi"}
+{"zaman": "2026-11-26T17:47:40+03:00", "olay": "devir", "model": "opus", "sohbet": "AYNI", "siradaki": "mot-bas-2h"}
+{"zaman": "2026-11-26T17:47:46+03:00", "olay": "bitti", "id": "mot-bas-2h", "kanit": "test 135/135 (test_hat 7/7, yeni test_dal_basina_kapi: iki dal hattı, alan kodu eşleşmesi, çakışan/dalsız hat reddi, tam dal kod sürer / eksik dal bekler, imleç); ruff + format + mypy temiz; dosya: motor/yolharitasi/sira.py, motor/yolharitasi/hat.py, skills/yh/reference/hat.md; commit'lenmemiş", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null}
+{"zaman": "2026-11-26T17:47:46+03:00", "olay": "devir", "model": "opus", "sohbet": "AYNI", "siradaki": "mot-bas-1b"}
+{"zaman": "2026-11-26T17:57:24+03:00", "olay": "suzgec", "sonuc": "CEVAP", "id": null, "karar": "K-0004"}
+{"zaman": "2026-11-26T17:57:24+03:00", "olay": "suzgec", "sonuc": "CEVAP", "id": null, "karar": "K-0004"}
+{"zaman": "2026-11-26T17:57:25+03:00", "olay": "suzgec", "sonuc": "CEVAP", "id": null, "karar": "K-0004"}
+{"zaman": "2026-11-26T17:57:25+03:00", "olay": "suzgec", "sonuc": "CEVAP", "id": null, "karar": "K-0004"}
+{"zaman": "2026-11-26T17:57:56+03:00", "olay": "soru", "id": null, "neden": "fikir: maddesiz, aynı turda"}
+{"zaman": "2026-11-26T17:57:56+03:00", "olay": "soru", "id": null, "neden": "fikir: maddesiz, aynı turda"}
+{"zaman": "2026-11-26T17:57:57+03:00", "olay": "soru", "id": null, "neden": "fikir: maddesiz, aynı turda"}
+{"zaman": "2026-11-26T17:57:57+03:00", "olay": "soru", "id": null, "neden": "fikir: maddesiz, aynı turda"}
+{"zaman": "2026-11-26T18:15:11+03:00", "olay": "karar", "karar": "K-0009", "id": null, "kaynak": "kisi", "kapsam": "proje"}
+{"zaman": "2026-11-26T18:15:11+03:00", "olay": "karar", "karar": "K-0010", "id": null, "kaynak": "kisi", "kapsam": "proje"}
+{"zaman": "2026-11-26T18:15:11+03:00", "olay": "karar", "karar": "K-0011", "id": null, "kaynak": "kisi", "kapsam": "proje"}
+{"zaman": "2026-11-26T18:15:12+03:00", "olay": "karar", "karar": "K-0012", "id": null, "kaynak": "kisi", "kapsam": "proje"}
+{"zaman": "2026-11-26T18:15:12+03:00", "olay": "fikir", "fikir": "F-0002", "kaynak": "kisi"}
+{"zaman": "2026-11-26T18:18:18+03:00", "olay": "fikir_dogrula", "fikir": "F-0002", "durum": "kanitli", "eksik": 0, "dogrulanmadi": true}
+{"zaman": "2026-11-26T18:18:32+03:00", "olay": "fikir_dogrula", "fikir": "F-0002", "durum": "kanitli", "eksik": 0, "dogrulanmadi": false}
+{"zaman": "2026-11-26T18:18:37+03:00", "olay": "ekle", "id": "mot-bey-2", "ust": null, "bulundu": null}
+{"zaman": "2026-11-26T18:18:37+03:00", "olay": "ekle", "id": "mot-bey-2a", "ust": "mot-bey-2", "bulundu": null}
+{"zaman": "2026-11-26T18:18:37+03:00", "olay": "ekle", "id": "mot-bey-2b", "ust": "mot-bey-2", "bulundu": null}
+{"zaman": "2026-11-26T18:18:37+03:00", "olay": "ekle", "id": "mot-bey-2c", "ust": "mot-bey-2", "bulundu": null}
+{"zaman": "2026-11-26T18:18:37+03:00", "olay": "ekle", "id": "mot-bey-2d", "ust": "mot-bey-2", "bulundu": null}
+{"zaman": "2026-11-26T18:18:37+03:00", "olay": "ekle", "id": "mot-bey-2e", "ust": "mot-bey-2", "bulundu": null}
+{"zaman": "2026-11-26T18:18:37+03:00", "olay": "fikir_yerlesti", "fikir": "F-0002", "alan": "MOT-BEY", "maddeler": ["MOT-BEY-2", "MOT-BEY-2a", "MOT-BEY-2b", "MOT-BEY-2c", "MOT-BEY-2d", "MOT-BEY-2e"]}
+{"zaman": "2026-11-26T18:18:41+03:00", "olay": "yeniden_kucuk", "id": "mot-bas-1b", "islem": "bagla", "deger": "mot-bey-2", "neden": "K-0011: ürün hafızası sıradaki işten önce"}
+{"zaman": "2026-11-26T18:18:51+03:00", "olay": "devir", "model": "sonnet", "sohbet": "YENİ", "siradaki": "mot-bey-2a"}
+{"zaman": "2026-11-26T18:22:05+03:00", "olay": "basla", "id": "mot-bey-2a", "zorla": null}
+{"zaman": "2026-11-26T18:22:47+03:00", "olay": "bitti", "id": "mot-bey-2a", "kanit": "test 136/136; ruff + mypy temiz; test_cizim.test_hafiza_goreli_yol_ve_benzer; commit yok (kişi onayı bekliyor)", "tur": ["test"], "dogrulama": 0, "komutlar": null}
+{"zaman": "2026-11-26T18:22:47+03:00", "olay": "devir", "model": "sonnet", "sohbet": "YENİ", "siradaki": "mot-bey-2b"}
+{"zaman": "2026-11-26T18:23:35+03:00", "olay": "basla", "id": "mot-bey-2b", "zorla": null}
+{"zaman": "2026-11-26T18:24:16+03:00", "olay": "bitti", "id": "mot-bey-2b", "kanit": "test 137/137; ruff + mypy temiz; test_cizim.test_ders_ekle_beyinsiz (LF, dizin satırı, BEYIN'e yazmaz); commit yok", "tur": ["test"], "dogrulama": 0, "komutlar": null}
+{"zaman": "2026-11-26T18:24:16+03:00", "olay": "devir", "model": "sonnet", "sohbet": "YENİ", "siradaki": "mot-bey-2c"}
+{"zaman": "2026-11-26T18:28:49+03:00", "olay": "basla", "id": "mot-bey-2c", "zorla": null}
+{"zaman": "2026-11-26T18:29:17+03:00", "olay": "ders", "ders": "Heredoc ve çift tırnakta ters bölü yarılanır"}
+{"zaman": "2026-11-26T18:29:17+03:00", "olay": "ders", "ders": "Write aracı CRLF yazabilir"}
+{"zaman": "2026-11-26T18:29:18+03:00", "olay": "ders", "ders": "Kanıtta dosya yolu boşluk içeremez"}
+{"zaman": "2026-11-26T18:29:18+03:00", "olay": "ders", "ders": "VAREZ R-109 plan dosyası şişti ve çelişti"}
+{"zaman": "2026-11-26T18:29:18+03:00", "olay": "ders", "ders": "Süzgeç fikir konusunu konu sayıyordu"}
+{"zaman": "2026-11-26T18:29:43+03:00", "olay": "ders", "ders": "Heredoc ve çift tırnakta ters bölü yarılanır"}
+{"zaman": "2026-11-26T18:29:43+03:00", "olay": "ders", "ders": "Write aracı CRLF yazabilir"}
+{"zaman": "2026-11-26T18:29:43+03:00", "olay": "ders", "ders": "Kanıtta dosya yolu boşluk içeremez"}
+{"zaman": "2026-11-26T18:29:43+03:00", "olay": "ders", "ders": "VAREZ R-109 plan dosyası şişti ve çelişti"}
+{"zaman": "2026-11-26T18:29:43+03:00", "olay": "ders", "ders": "Süzgeç fikir konusunu konu sayıyordu"}
+{"zaman": "2026-11-26T18:29:53+03:00", "olay": "bitti", "id": "mot-bey-2c", "kanit": "test 137/137; ders bağı 4; dosya: yol-haritasi/hafiza/00_INDEX.md; 5 ders LF, hafiza ayarı .yolharitasi.toml'da", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null}
+{"zaman": "2026-11-26T18:29:53+03:00", "olay": "devir", "model": "sonnet", "sohbet": "YENİ", "siradaki": "mot-bey-2d"}
+{"zaman": "2026-11-26T18:38:25+03:00", "olay": "soru", "id": null, "neden": "fikir: maddesiz, aynı turda"}
+{"zaman": "2026-11-26T18:38:25+03:00", "olay": "soru", "id": null, "neden": "fikir: maddesiz, aynı turda"}
+{"zaman": "2026-11-26T18:38:25+03:00", "olay": "soru", "id": null, "neden": "fikir: maddesiz, aynı turda"}
+{"zaman": "2026-11-26T18:40:48+03:00", "olay": "karar", "karar": "K-0013", "id": null, "kaynak": "kisi", "kapsam": "proje"}
+{"zaman": "2026-11-26T18:40:48+03:00", "olay": "karar", "karar": "K-0014", "id": null, "kaynak": "kisi", "kapsam": "proje"}
+{"zaman": "2026-11-26T18:40:49+03:00", "olay": "karar", "karar": "K-0015", "id": null, "kaynak": "kisi", "kapsam": "proje"}
+{"zaman": "2026-11-26T18:40:49+03:00", "olay": "fikir", "fikir": "F-0003", "kaynak": "kisi"}
+{"zaman": "2026-11-26T18:42:24+03:00", "olay": "fikir_dogrula", "fikir": "F-0003", "durum": "kanitli", "eksik": 0, "dogrulanmadi": true}
+{"zaman": "2026-11-26T18:42:36+03:00", "olay": "fikir_dogrula", "fikir": "F-0003", "durum": "kanitli", "eksik": 0, "dogrulanmadi": false}
+{"zaman": "2026-11-26T18:42:44+03:00", "olay": "alan", "kod": "MOT-KOS", "yol": "alanlar/Motor/Plan yürütücü.md"}
+{"zaman": "2026-11-26T18:42:45+03:00", "olay": "ekle", "id": "mot-kos-1", "ust": null, "bulundu": null}
+{"zaman": "2026-11-26T18:42:45+03:00", "olay": "ekle", "id": "mot-kos-1a", "ust": "mot-kos-1", "bulundu": null}
+{"zaman": "2026-11-26T18:42:45+03:00", "olay": "ekle", "id": "mot-kos-1b", "ust": "mot-kos-1", "bulundu": null}
+{"zaman": "2026-11-26T18:42:45+03:00", "olay": "ekle", "id": "mot-kos-1c", "ust": "mot-kos-1", "bulundu": null}
+{"zaman": "2026-11-26T18:42:45+03:00", "olay": "ekle", "id": "mot-kos-1d", "ust": "mot-kos-1", "bulundu": null}
+{"zaman": "2026-11-26T18:42:45+03:00", "olay": "ekle", "id": "mot-kos-1e", "ust": "mot-kos-1", "bulundu": null}
+{"zaman": "2026-11-26T18:42:45+03:00", "olay": "ekle", "id": "mot-kos-1f", "ust": "mot-kos-1", "bulundu": null}
+{"zaman": "2026-11-26T18:42:45+03:00", "olay": "ekle", "id": "mot-kos-1g", "ust": "mot-kos-1", "bulundu": null}
+{"zaman": "2026-11-26T18:42:45+03:00", "olay": "ekle", "id": "mot-kos-1h", "ust": "mot-kos-1", "bulundu": null}
+{"zaman": "2026-11-26T18:42:45+03:00", "olay": "ekle", "id": "mot-kos-1i", "ust": "mot-kos-1", "bulundu": null}
+{"zaman": "2026-11-26T18:42:45+03:00", "olay": "fikir_yerlesti", "fikir": "F-0003", "alan": "MOT-KOS", "maddeler": ["MOT-KOS-1", "MOT-KOS-1a", "MOT-KOS-1b", "MOT-KOS-1c", "MOT-KOS-1d", "MOT-KOS-1e", "MOT-KOS-1f", "MOT-KOS-1g", "MOT-KOS-1h", "MOT-KOS-1i"]}
+{"zaman": "2026-11-26T18:42:48+03:00", "olay": "devir", "model": "sonnet", "sohbet": "YENİ", "siradaki": "mot-bey-2d"}
+{"zaman": "2026-11-26T19:16:35+03:00", "olay": "basla", "id": "mot-bey-2d", "zorla": null}
+{"zaman": "2026-11-26T19:17:55+03:00", "olay": "bitti", "id": "mot-bey-2d", "kanit": "test 140/140; ruff + mypy temiz; test_dogrula.InitTesti (yeni kurulum hafiza + 00_INDEX + ders yaz, var olan ayara satır, var olan klasöre dokunmaz, baglayicisiz ayara bölüm); commit yok", "tur": ["test"], "dogrulama": 0, "komutlar": null}
+{"zaman": "2026-11-26T19:18:01+03:00", "olay": "basla", "id": "mot-bey-2e", "zorla": null}
+{"zaman": "2026-11-26T19:18:35+03:00", "olay": "uyarla", "not_": "CLAUDE-uyarla-2026-11-26.md"}
+{"zaman": "2026-11-26T19:18:35+03:00", "olay": "soru", "id": "mot-bey-2e", "neden": "her_zaman_sor: CLAUDE.md"}
+{"zaman": "2026-11-26T19:19:03+03:00", "olay": "uyarla", "not_": "CLAUDE-uyarla-2026-11-26.md"}
+{"zaman": "2026-11-26T19:19:07+03:00", "olay": "devir", "model": "opus", "sohbet": "YENİ", "siradaki": "mot-bas-1c"}
+{"zaman": "2026-11-26T19:36:48+03:00", "olay": "karar", "karar": "K-0016", "id": "mot-bey-2e", "kaynak": "kisi", "kapsam": "madde"}
+{"zaman": "2026-11-26T19:36:48+03:00", "olay": "cevap", "id": "mot-bey-2e", "karar": "K-0016"}
+{"zaman": "2026-11-26T19:36:51+03:00", "olay": "basla", "id": "mot-bey-2e", "zorla": null}
+{"zaman": "2026-11-26T19:37:19+03:00", "olay": "bitti", "id": "mot-bey-2e", "kanit": "test 140/140; dosya: CLAUDE.md (Hafıza satırı, LF); TASARIM §3 ayar + §7 + §14 + §23 ders bağları satırı; kişi: ekle (K-0016); commit yok", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null}
+{"zaman": "2026-11-26T19:37:19+03:00", "olay": "otomatik_bitti", "id": "mot-bey-2"}
+{"zaman": "2026-11-26T19:37:22+03:00", "olay": "devir", "model": "opus", "sohbet": "YENİ", "siradaki": "mot-bas-1b"}
+{"zaman": "2026-11-26T19:39:01+03:00", "olay": "basla", "id": "mot-bas-1b", "zorla": null}
+{"zaman": "2026-11-26T19:41:04+03:00", "olay": "bitti", "id": "mot-bas-1b", "kanit": "test 141/141 (test_hat.test_skill_tara); ruff + mypy temiz; ölçüm: gerçek makinede 124 kurulu skill tarandı; dosya: motor/yolharitasi/hat.py, skills/yh/reference/hat.md, TASARIM §25; commit yok", "tur": ["dosya", "test", "ölçüm"], "dogrulama": 0, "komutlar": null}
+{"zaman": "2026-11-26T19:41:04+03:00", "olay": "devir", "model": "opus", "sohbet": "YENİ", "siradaki": "mot-bas-1c"}
+{"zaman": "2026-11-26T19:45:54+03:00", "olay": "basla", "id": "mot-bas-1c", "zorla": null}
+{"zaman": "2026-11-26T19:47:48+03:00", "olay": "bitti", "id": "mot-bas-1c", "kanit": "test 142/142 (test_hat.test_benzer_fikir_karti; bicim düzeltmesiz kırılır); ruff + mypy temiz; yh dogrula temiz; dosya: motor/yolharitasi/hat.py, bicim.py (hat alanları bilinir), skills/yh/reference/hat.md, TASARIM §25; commit yok", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null}
+{"zaman": "2026-11-26T19:47:48+03:00", "olay": "devir", "model": "opus", "sohbet": "YENİ", "siradaki": "mot-bas-1d"}
+{"zaman": "2026-11-26T19:53:28+03:00", "olay": "basla", "id": "mot-bas-1d", "zorla": null}
+{"zaman": "2026-11-26T19:57:43+03:00", "olay": "bitti", "id": "mot-bas-1d", "kanit": "test 143/143 (test_hat.test_indirme_onayla_iner_yeri_yh_yer: her indirme kişiye [?], onaysız/yer dışı kayıt reddi, sha256 ölçüm, paket kanıtı, liste bitince aşama kapanır); ruff + mypy temiz; yh dogrula temiz; dosya: motor/yolharitasi/hat.py, motor/yolharitasi/dosya.py (katman indirme), skills/yh/reference/hat.md, docs/TASARIM.md; commit yok", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null}
+{"zaman": "2026-11-26T19:57:44+03:00", "olay": "devir", "model": "opus", "sohbet": "YENİ", "siradaki": "mot-bas-1e"}
+{"zaman": "2026-11-26T19:59:58+03:00", "olay": "basla", "id": "mot-bas-1e", "zorla": null}
+{"zaman": "2026-11-26T20:05:03+03:00", "olay": "bitti", "id": "mot-bas-1e", "kanit": "test 144/144 (test_hat.test_dallar_sablon_onay_alan_notlari: şablon önerisi, yeni kategori, tek soru onayı, değişen liste onayı düşürür, alan notları + kategori ayarı, aşama kapanır); ruff + mypy temiz; CLI kuru deneme geçici projede 5 alan; dosya: motor/yolharitasi/hat.py, motor/yolharitasi/cli.py, sablonlar/yazilim/sablon.toml, skills/yh/reference/hat.md, docs/TASARIM.md; commit yok", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null}
+{"zaman": "2026-11-26T20:05:04+03:00", "olay": "ekle", "id": "mot-bas-4", "ust": null, "bulundu": "MOT-BAS-1e"}
+{"zaman": "2026-11-26T20:05:07+03:00", "olay": "devir", "model": "opus", "sohbet": "YENİ", "siradaki": "mot-bas-1f"}
+{"zaman": "2026-11-26T20:06:03+03:00", "olay": "basla", "id": "mot-bas-1f", "zorla": null}
+{"zaman": "2026-11-26T20:09:37+03:00", "olay": "bitti", "id": "mot-bas-1f", "kanit": "test 145/145 (test_hat.test_kararlar_onerili_soru_brandkit_istemi: şablon konuları, önceki karar CEVAP, SOR + cevap konusu, brandkit izi / istem, gec, cevapsızken kapat reddi, toplu kapanış); ruff + mypy temiz; CLI kuru deneme geçici projede; dosya: motor/yolharitasi/hat.py, motor/yolharitasi/cli.py, motor/yolharitasi/suzgec.py, sablonlar/yazilim/sablon.toml, skills/yh/reference/hat.md, docs/TASARIM.md; commit yok", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null}
+{"zaman": "2026-11-26T20:09:42+03:00", "olay": "ekle", "id": "mot-bas-5", "ust": null, "bulundu": "MOT-BAS-1f"}
+{"zaman": "2026-11-26T20:09:43+03:00", "olay": "devir", "model": "opus", "sohbet": "YENİ", "siradaki": "mot-bas-1g"}
+{"zaman": "2026-11-26T20:12:13+03:00", "olay": "basla", "id": "mot-kos-1a", "zorla": null}
+{"zaman": "2026-11-26T20:13:46+03:00", "olay": "bitti", "id": "mot-kos-1a", "kanit": "ölçüm: 2 alt ajan deneyi (haiku/low -> claude-haiku-5-5, sonnet/medium -> claude-sonnet-5-5; efor içeriden görünmez; iç içe ajan 1 denemede kanca+auto mod engeli, 2. denemede geçti); dosya: skills/yh/reference/kos.md", "tur": ["dosya", "ölçüm"], "dogrulama": 0, "komutlar": null}
+{"zaman": "2026-11-26T20:13:50+03:00", "olay": "basla", "id": "mot-kos-1b", "zorla": null}
+{"zaman": "2026-11-26T20:15:46+03:00", "olay": "bitti", "id": "mot-kos-1b", "kanit": "test 3/3 (tests/test_kos.py: paket ≤ 2 KB + model/efor + [/] başlatma, kapı / soru / bağlam DUR); ruff + mypy temiz; dosya: motor/yolharitasi/kos.py", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null}
+{"zaman": "2026-11-26T20:15:46+03:00", "olay": "basla", "id": "mot-kos-1c", "zorla": null}
+{"zaman": "2026-11-26T20:15:46+03:00", "olay": "bitti", "id": "mot-kos-1c", "kanit": "test 3/3 (test_kos.test_kaydet_deneme_tekrar_sonra_sorun: 1. TEKRAR efor +1, 2. DUR + engel sorunu [!], TAMAM kanıttan); dosya: motor/yolharitasi/kos.py", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null}
+{"zaman": "2026-11-26T20:16:16+03:00", "olay": "bitti", "id": "mot-kos-1d", "kanit": "dosya: skills/yh/reference/kos.md (sözleşme: giriş paket, çıkış ≤ 5 satır, commit/push/ağ/kurulum/iç içe ajan yok, yazma maddenin dosyaları); dosya: docs/TASARIM.md §26", "tur": ["dosya"], "dogrulama": 0, "komutlar": null}
+{"zaman": "2026-11-26T20:16:16+03:00", "olay": "basla", "id": "mot-kos-1e", "zorla": null}
+{"zaman": "2026-11-26T20:16:16+03:00", "olay": "bitti", "id": "mot-kos-1e", "kanit": "dosya: commands/yh-kos.md (döngü sonraki → Agent model+effort → kaydet; DUR'da sorular + devir); dosya: skills/yh/SKILL.md; test 3/3 test_kos bağlam ≥ %70 DUR", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null}
+{"zaman": "2026-11-26T20:16:30+03:00", "olay": "basla", "id": "mot-kos-1f", "zorla": null}
+{"zaman": "2026-11-26T20:16:45+03:00", "olay": "bitti", "id": "mot-kos-1f", "kanit": "test 3/3 (test_kos.test_soru_ve_baglam_durdurur: soru açılınca kaydet ve sonraki DUR + bekleyen soru sayısı, cevaptan sonra aynı madde PAKET); dosya: tests/test_kos.py", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null}
+{"zaman": "2026-11-26T20:16:46+03:00", "olay": "basla", "id": "mot-kos-1g", "zorla": null}
+{"zaman": "2026-11-26T20:17:22+03:00", "olay": "bitti", "id": "mot-kos-1g", "kanit": "test 149/149 (test_eklenti.test_kur_kullanici_yh_kos_koyar_var_olana_dokunmaz: yh-kos.md + kos.md yazılır, var olan dosya atlanır, ikinci kurulum boş, kanca bir kez); ruff + mypy temiz; dosya: kur_kullanici.py, skills/yh-kur/SKILL.md", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null}
+{"zaman": "2026-11-26T20:17:36+03:00", "olay": "soru", "id": "mot-kos-1h", "neden": "her_zaman_sor: kurulum"}
+{"zaman": "2026-11-26T20:19:01+03:00", "olay": "karar", "karar": "K-0017", "id": "mot-kos-1h", "kaynak": "kisi", "kapsam": "madde"}
+{"zaman": "2026-11-26T20:19:01+03:00", "olay": "cevap", "id": "mot-kos-1h", "karar": "K-0017"}
+{"zaman": "2026-11-26T20:19:21+03:00", "olay": "ders", "ders": "Hat aşaması çocukları tek tek kapanınca aşama erken biter"}
+{"zaman": "2026-11-26T20:19:21+03:00", "olay": "ders", "ders": "Alt ajan iç içe Agent çağrısı kanca yüzünden auto modda düşe"}
+{"zaman": "2026-11-26T20:19:21+03:00", "olay": "devir", "model": "opus", "sohbet": "YENİ", "siradaki": "mot-bas-1g"}
+{"zaman": "2026-11-26T20:21:31+03:00", "olay": "basla", "id": "mot-bas-1g", "zorla": null}
+{"zaman": "2026-11-26T20:21:35+03:00", "olay": "ekle", "id": "mot-kos-2", "ust": null, "bulundu": "MOT-KOS-1h"}
+{"zaman": "2026-11-26T20:27:29+03:00", "olay": "bitti", "id": "mot-bas-1g", "kanit": "test 150/150 (yeni test_hat.test_maddeler_dal_sirayla_onay_canvas_obsidian: onaylı dallardan sıralı onay maddeleri, sonraki dal öncekinden önce sorulmaz, tek soru [?], red / ağaç değişince onay geçmez, kanıtla kapanış, canvas alt dal seviyesi her üretimde kalır, son dalda aşama biter + Obsidian Harita.canvas açılır); ruff + mypy temiz; CLI kuru deneme geçici projede (dallar → maddeler ac / sor / cevap / kapat --acma, aşama [x]); dosya: motor/yolharitasi/hat.py, cli.py, cizim.py (agac_maddeli), gorunum.py, bicim.py (altdal, imza), tests/test_hat.py, skills/yh/reference/hat.md, docs/TASARIM.md §25; commit yok", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null}
+{"zaman": "2026-11-26T20:27:40+03:00", "olay": "kos_kaydet", "id": "mot-bas-1g", "sonuc": "tamam", "ozet": "durum: bitti dosyalar: hat.py (yh hat maddeler ac/sor/kapat), cli.py, cizim.py (agac_maddeli), gorunum.py, bicim.py, tests/test_hat.py, reference/hat.md, TASARIM §25 kanıt: test 150/150, ruff + mypy temiz, scratchpad projede CLI uçtan uca, aşama [x] kalan: ruff format --check tests/test_cizim.py (önceden), yh dogrula 1 uyarı = MOT-BAS-4 yeni iş yok"}
+{"zaman": "2026-11-26T20:27:43+03:00", "olay": "basla", "id": "mot-bas-1h", "zorla": null}
+{"zaman": "2026-11-26T20:34:18+03:00", "olay": "bitti", "id": "mot-bas-1h", "kanit": "test 152/152 (yeni test_hat 2: test_duzen_klasor_iskeleti_claude_md_onayli_yazim, test_duzen_var_olan_claude_md_ustune_yazilmaz: şablon + projeye özgü klasör, kök dışı/.git/kasa/korunan reddi, taslak §12 içerik + yh bloğu, tek soru [?], taslak düzenlenince onay geçmez, onaysız yazım yok, LF CLAUDE.md, var olan CLAUDE.md'ye yalnız yh bloğu); ruff + mypy temiz; CLI kuru deneme scratchpad projede (5 klasör, CLAUDE.md 13 satır, aşama [x]); dosya: motor/yolharitasi/hat.py, motor/yolharitasi/cli.py, motor/yolharitasi/bicim.py, sablonlar/yazilim/sablon.toml, skills/yh/reference/hat.md, docs/TASARIM.md; commit yok", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null}
+{"zaman": "2026-11-26T20:34:28+03:00", "olay": "kos_kaydet", "id": "mot-bas-1h", "sonuc": "tamam", "ozet": "durum: bitti dosyalar: hat.py (duzen aşaması ekle/sablon/taslak/sor/uygula, imzalı onay), cli.py (yh hat duzen), bicim.py, sablonlar/yazilim/sablon.toml ([[duzen]]), tests/test_hat.py (+2), reference/hat.md, TASARIM §25 kanıt: test 152/152, ruff + mypy temiz, scratchpad kuru deneme: 5 klasör, 13 satır CLAUDE.md LF, aşama [x]; var olan CLAUDE.md'ye yalnız yh bloğu eklenir kalan: yh dogrula 1 uyarı "}
+{"zaman": "2026-11-26T20:34:31+03:00", "olay": "devir", "model": "opus", "sohbet": "YENİ", "siradaki": "mot-bas-1j"}
+{"zaman": "2026-11-26T20:42:24+03:00", "olay": "basla", "id": "mot-bas-1j", "zorla": null}
+{"zaman": "2026-11-26T20:50:10+03:00", "olay": "ekle", "id": "mot-bas-6", "ust": null, "bulundu": "MOT-BAS-1j"}
+{"zaman": "2026-11-26T20:50:11+03:00", "olay": "ekle", "id": "mot-bas-7", "ust": null, "bulundu": "MOT-BAS-1j"}
+{"zaman": "2026-11-26T20:50:11+03:00", "olay": "ekle", "id": "mot-bas-8", "ust": null, "bulundu": "MOT-BAS-1j"}
+{"zaman": "2026-11-26T20:50:11+03:00", "olay": "ekle", "id": "mot-bas-9", "ust": null, "bulundu": "MOT-BAS-1j"}
+{"zaman": "2026-11-26T20:50:30+03:00", "olay": "bitti", "id": "mot-bas-1j", "kanit": "test 153/153 (yeni tests/test_uctan_uca.py: boş projede init → 12 aşama yalnız CLI → kod kapısı; 3 hata bulundu ve düzeltildi: hat benzer'in önerdiği fikir: kanıtı reddediliyordu, CLAUDE.md taslağında Amaç yerine kapsam dışı yazılıyordu, kapanış onay:: olmadan bitti ile kapanıp kod kapısını açıyordu; her düzeltme geri alınınca test kırılıyor); ruff + format + mypy temiz; bulunan MOT-BAS-6..9; dosya: tests/test_uctan_uca.py, motor/yolharitasi/kanit.py, motor/yolharitasi/islem.py, motor/yolharitasi/hat.py; commit yok", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null}
+{"zaman": "2026-11-26T20:50:30+03:00", "olay": "devir", "model": "opus", "sohbet": "YENİ", "siradaki": "mot-bas-1l"}
+{"zaman": "2026-11-26T20:54:49+03:00", "olay": "ekle", "id": "mot-kos-3", "ust": null, "bulundu": "MOT-BAS-1l"}
+{"zaman": "2026-11-26T20:54:49+03:00", "olay": "basla", "id": "mot-bas-1l", "zorla": null}
+{"zaman": "2026-11-26T21:03:59+03:00", "olay": "bitti", "id": "mot-bas-1l", "kanit": "test 155/155 (yeni test_hat 2: test_test_komutlar_bitti_tanimi_onay_tarif_iskelet, test_test_iskelet_komutlar_gecmeden_kapanmaz_toml_korunur; test_uctan_uca test aşaması artık CLI ile: ekle --sablon + ekle --komut, sor, cevap, uygula, [tarif] 4 komut, iskelet TST-OLC ilk iş); ruff + mypy temiz; yh dogrula 0 hata; mutasyon 4/4 yakalandı (imza, dogrulama, çok satırlı TOML, TOML koruması); dosya: motor/yolharitasi/hat.py, motor/yolharitasi/cli.py, motor/yolharitasi/bicim.py, sablonlar/yazilim/sablon.toml, skills/yh/reference/hat.md, docs/TASARIM.md; commit yok", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null}
+{"zaman": "2026-11-26T21:04:12+03:00", "olay": "kos_kaydet", "id": "mot-bas-1l", "sonuc": "tamam", "ozet": "durum: bitti. hat.py yh hat test aşaması (ekle/tanim/sor/uygula), cli.py, bicim.py, sablon.toml [[test_komut]], hat.md, TASARIM §25, test_hat +2, test_uctan_uca. kanıt: test 155/155, ruff+mypy temiz, dogrula 0 hata, mutasyon 4/4. --komut/hedef çakışması düzeltildi. not: test_cizim.py ruff format dışı (dokunulmadı)."}
+{"zaman": "2026-11-26T21:04:13+03:00", "olay": "basla", "id": "mot-bas-1m", "zorla": null}
+{"zaman": "2026-11-26T21:06:25+03:00", "olay": "ekle", "id": "mot-kos-4", "ust": null, "bulundu": null}
+{"zaman": "2026-11-26T21:06:25+03:00", "olay": "ekle", "id": "mot-kos-5", "ust": null, "bulundu": null}
+{"zaman": "2026-11-26T21:06:25+03:00", "olay": "ekle", "id": "mot-kos-6", "ust": null, "bulundu": null}
+{"zaman": "2026-11-26T21:06:25+03:00", "olay": "ekle", "id": "mot-kos-7", "ust": null, "bulundu": null}
+{"zaman": "2026-11-26T21:06:26+03:00", "olay": "ekle", "id": "mot-kos-8", "ust": null, "bulundu": null}
+{"zaman": "2026-11-26T21:06:35+03:00", "olay": "ders", "ders": "context-mode Agent istemini değiştirir, auto mod alt ajan ça"}
+{"zaman": "2026-11-26T21:10:48+03:00", "olay": "bitti", "id": "mot-bas-1m", "kanit": "test 157/157 · ruff temiz · mypy temiz · dosya: motor/yolharitasi/hat.py (yh hat hesap: ekle/lisans/sor/uygula), dosya: tests/test_hat.py (2 yeni test), dosya: tests/test_uctan_uca.py (hesap CLI)", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null}
+{"zaman": "2026-11-26T21:10:59+03:00", "olay": "kos_kaydet", "id": "mot-bas-1m", "sonuc": "tamam", "ozet": "durum: bitti. hat.py yh hat hesap (ekle/lisans/sor/uygula), cli.py --maliyet/--gizli, bicim.py, test_hat +2, test_uctan_uca adım 8, TASARIM §25, hat.md. gizli yalnız ad, .env okunmaz, lisans SPDX|kapali. kanıt: test 157/157, ruff+mypy temiz."}
+{"zaman": "2026-11-26T21:11:04+03:00", "olay": "devir", "model": "opus", "sohbet": "YENİ", "siradaki": "mot-bas-1n"}
+{"zaman": "2026-11-26T21:11:10+03:00", "olay": "ekle", "id": "mot-kos-9", "ust": null, "bulundu": "MOT-BAS-1m"}
+{"zaman": "2026-11-26T21:19:32+03:00", "olay": "ekle", "id": "mot-kos-10", "ust": null, "bulundu": null}
+{"zaman": "2026-11-26T21:19:39+03:00", "olay": "ekle", "id": "mot-kos-11", "ust": null, "bulundu": null}
+{"zaman": "2026-11-26T21:19:40+03:00", "olay": "ekle", "id": "mot-kos-12", "ust": null, "bulundu": null}
+{"zaman": "2026-11-26T21:19:44+03:00", "olay": "devir", "model": "sonnet", "sohbet": "YENİ", "siradaki": "mot-kos-10"}
+{"zaman": "2026-11-26T21:19:56+03:00", "olay": "yeniden_kucuk", "id": "mot-kos-10", "islem": "oncelik", "deger": "P1", "neden": "kişi: gece gözetimsiz yürütme isteği"}
+{"zaman": "2026-11-26T21:19:57+03:00", "olay": "yeniden_kucuk", "id": "mot-kos-11", "islem": "oncelik", "deger": "P1", "neden": "kişi: gece gözetimsiz yürütme isteği"}
+{"zaman": "2026-11-26T21:19:57+03:00", "olay": "yeniden_kucuk", "id": "mot-kos-12", "islem": "oncelik", "deger": "P1", "neden": "kişi: gece gözetimsiz yürütme isteği"}

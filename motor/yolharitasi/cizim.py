@@ -124,20 +124,10 @@ def _hafta(gun: float) -> str:
 
 
 def kilometreler(ayar: Ayar, h: Harita) -> list[tuple[str, int, int]]:
-    adlar: list[str] = []
-    kd = ayar.harita / "kilometre"
-    if kd.is_dir():
-        adlar += sorted(p.stem for p in kd.glob("*.md"))
-    for n in h.notlar:
-        if (k := link_adi(n.on_str("kilometre"))) and k not in adlar:
-            adlar.append(k)
+    adlar = list(h.kilometre_bilgi())
     sonuc = []
     for ad in adlar:
-        yap = [
-            m
-            for m in h.maddeler.values()
-            if m.yaprak and m.kutu != "-" and not havuzda(h, m) and link_adi(m.alan.on_str("kilometre")) == ad
-        ]
+        yap = [m for m in h.maddeler.values() if m.yaprak and m.kutu != "-" and not havuzda(h, m) and h.kilometre(m) == ad]
         sonuc.append((ad, sum(1 for m in yap if m.kutu == "x"), len(yap)))
     return sonuc
 
@@ -338,6 +328,11 @@ def _durum_rengi(h: Harita, yap: list[Madde], simdi: Madde | None) -> str:
     if any(m.kutu in "/x" for m in yap):
         return RENK["yarim"]
     return ""
+
+
+def agac_maddeli(h: Harita) -> bool:
+    """Başlangıç hattının `maddeler` aşaması başladıysa (dal sırası açık ya da aşama bitti) canvas alt dalları gösterir."""
+    return any(m.deger("asama") == "maddeler" and (m.cocuklar or m.kutu != " ") for m in h.maddeler.values())
 
 
 def canvas(ayar: Ayar, h: Harita, maddeler: bool = False) -> dict[str, Any]:

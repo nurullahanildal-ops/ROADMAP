@@ -1,0 +1,168 @@
+# Başlangıç hattı (`yh hat`, TASARIM §25)
+
+Yeni projede plan bitmeden kod yok. `yh hat kur --alan <KAT-ALAN>` aşamaları sıralı madde olarak açar; `yh hat durum` sırayı ve kod
+kapısını gösterir. Her aşama bir soru turudur: önce süzgeç (`yh sor --kisiye … --dugum <aşama ID>`), SOR gelenler tek turda, cevap
+`yh cevap` ya da `yh karar`. Aşama kanıtla kapanır (`yh bitti <ID> --kanit "kişi: …"` ya da dosya / karar kimliği).
+
+## amac: amaç ve kapsam (ilk aşama)
+
+Notta / sohbette yazanı sorma; eksik olanı sor (en çok 4 soru, önerili):
+
+1. **Amaç:** tek cümle, "kim için, ne işe yarar". Ürün amacını çıkar, kişiye doğrulat.
+2. **Hedef kullanıcı:** kim kullanacak, nerede (masaüstü, telefon, başlık …).
+3. **Kapsam dışı:** yapılmayacaklar listesi (en az 2 satır; yoksa öner).
+4. **Kilometre taşları + MVP:** 2–5 ara hedef; ilki MVP. Her biri:
+   `yh kilometre "M1 <kısa hedef>" --hedef "<bir cümle>" --bitti "<sınanabilir ölçüt>" --sira 1 --kapi sirali`
+   (`--kapi sirali`: önceki kilometre bitmeden sonrakinin maddesi başlamaz; paralel ise `serbest`).
+
+Çıktı: amaç + kapsam dışı `yh karar` (konu `amac`), kilometre notları `kilometre/`. Kanıt: karar kimlikleri + kilometre sayısı.
+
+## skill: ön skill kontrolü (ikinci aşama)
+
+1. `yh hat skill [--sorgu "<İngilizce anahtar sözcükler>"]`: proje `.claude/skills`, `~/.claude/skills` ve eklenti önbelleğindeki
+   SKILL.md'leri tarar, sorguyla eşleşenleri puanlar. Sorgu yoksa `amac` kararları kullanılır; skill açıklamaları çoğunlukla
+   İngilizce olduğundan sorguyu İngilizce ver.
+2. Çıktıdaki `npx skills find` komutu ağa çıkar ve paketi indirir: `[arastirma] ag = sor` ise önce kişiye sor, `kapali` ise atla.
+3. Kurulu olan kullanılır, kurulmaz. Eksik aday için süzgeç: `yh sor --kisiye "Şu skill kurulsun mu: <ad>?" --dugum <aşama ID>`.
+   Kurma kişinindir.
+
+Kanıt: `kişi: kur <ad> | kurma` ya da `kişi: skill kurulu <ad>, aday yok`.
+
+## benzer: benzer yazılım (üçüncü aşama)
+
+1. `yh hat benzer`: aşamaya fikir kartı bağlar (`fikir:: F-NNNN`). Kart yoksa amaç kararlarından açar (boyut L, en az 5 depo);
+   varsa durumunu söyler. Kartı fikir merdiveniyle doldur (`reference/fikir.md`): iç tarama, dış tarama, seçilen yol.
+2. Kapalı benzer program varsa tersine mühendislik yalnız **önerilir**: süzgeç `--tur tersine`, kişi karar verir. Yasal kopya,
+   kod kopyalanmaz.
+3. `yh fikir dogrula F-NNNN`; kart kanıtlı olunca `yh hat benzer` kapanış komutunu verir (`--kanit "fikir: F-NNNN kanitli"`).
+   `fikir:` kanıtı kartın durumuyla denetlenir: kanıtlı (ya da yerleşmiş) değilse madde kapanmaz.
+
+## indirme: indirme listesi (dördüncü aşama)
+
+1. Amaca ve benzer kartına göre gereken dosya / paket / model / depo listesini çıkar; kişiye tek turda sor. Her biri:
+   `yh hat indirme ekle "<ad>" --tur paket|model|dosya|depo --adres <URL | paket@sürüm>`. Madde açılır, onay sorusu
+   kişiye gider (`[?]`; önceki karar yerine geçmez). Hiç yoksa: `yh bitti <aşama ID> --kanit "kişi: indirme gerekmez"`.
+2. Cevap: `yh cevap <ID> "indir"` ya da `"indirilmesin"` (sonra `yh iptal <ID>`).
+3. `yh hat indirme`: liste ve her kaydın sıradaki adımı. Onaylı dosya `yh yer indirme <ID>` klasörüne iner (başka yer
+   reddedilir); indirilen kod çalıştırılmaz ve kurulmaz, Python ile okunacaksa `-I`.
+4. `yh hat indirme kaydet <ID> --yol <dosya | klasör>`: sha256 + bayt ölçülür, madde kanıtla kapanır. Paket:
+   `--kanit "ölçüm: <ad> <sürüm> kurulu"`. Liste bitince aşama kendiliğinden kapanır.
+
+## dallar: ana dallar (beşinci aşama)
+
+Ana dal = kategori + ilk alan notu (`KAT-ALAN`). Şablon önerir, Claude projeye göre ekler / çıkarır, kişi tek turda onaylar.
+
+1. `yh hat dallar`: liste ve onay durumu; boşsa şablon önerileri (`[[dal]]`: UI-BRK UI-UX ve Brandkit, BE-CEK Çekirdek,
+   ALT-DIL Altyapı ve dil, TST-OLC Test ve ölçüm). `yh hat dallar ekle --sablon` hepsini ekler (var olan alan atlanır).
+2. Projeye göre: `yh hat dallar ekle "<ad>" --kod KAT-ALAN --amac "<bir cümle>"`. Kategori projede yoksa
+   `--kategori-ad "<ad>"` (ör. donanım projesinde `DON-ELK` + `Donanım`). Gereksiz öneri `yh iptal <ID> --neden …`.
+3. `yh hat dallar sor`: bütün liste tek soruda kişiye (aşama `[?]`, her zaman sorulur). Cevap `yh cevap <aşama> "onayla"` ya da
+   değişiklik; değişiklikte listeyi düzelt, yeniden `sor`. Onaydan sonra liste değişirse onay geçmez.
+4. `yh hat dallar uygula`: yeni kategori `.yolharitasi.toml`'a (`[[kategori]]`, proje listesi yoksa şablonunki de) + kategori
+   notu; her dal için alan notu (`Amaç:` satırıyla). Öneriler `kişi: onay K-NNNN` kanıtıyla kapanır, aşama kendiliğinden.
+
+## kararlar: önerili kararlar (altıncı aşama)
+
+Şablon konuları (`[[hat_karar]]`): dil, altyapi, tasarim; dallardan çıkan projeye özgü konu da eklenir.
+
+1. `yh hat kararlar`: konular ve durumu; eksik konu için hazır komut. Öneriyi amaç, benzer kartı, indirme listesi ve dallara
+   göre kur: en çok 3 seçenek, önerilen önde, tek cümle gerekçe.
+2. `yh hat kararlar ekle <konu> --soru "…" --secenek A --secenek B --oneri A --gerekce "…"`: süzgeçten geçer. Aynı konuda
+   önceki karar varsa sorulmaz (CEVAP), yoksa madde `[?]` ve cevap `yh cevap <ID> "<seçim>"` (konu karara geçer).
+3. Tasarım: brandkit izi (`marka`, `brand`, `design-system`, `tokens` adlı dosya / klasör ya da `[tasarim] brandkit`) varsa
+   önce oku, öneri ona uysun. Yoksa `yh hat kararlar istem`: amaçtan 3 örnek tasarım dili istemi; çıktıyı kişiye göster,
+   seçenekler ondan gelir.
+4. Gereksiz konu: `yh hat kararlar gec <konu> --neden "…"`.
+5. `yh hat kararlar kapat`: bütün konular cevaplıysa hepsini birlikte kapatır (`kişi: karar K-NNNN`), geçilenleri iptal eder.
+   Konular tek tek kapanmaz: aşama erken biterdi.
+
+## test: test stratejisi ve bitti tanımı (yedinci aşama)
+
+Komutlar, bitti tanımı, kanıt biçimi ve test iskeletinin yeri tek onayla yazılır; iskelet kod kapısı açılınca ilk iştir.
+
+1. `yh hat test`: komutlar, bitti tanımı, kanıt biçimi, iskelet yeri ve onay durumu. Boşsa öneriler: projede bilinen komut
+   (`[tarif]`, profil, geçen doğrulama) önde, eksik ad şablonun `[[test_komut]]` listesinden `dil` kararına göre.
+2. `yh hat test ekle --sablon` önerileri ekler; projeye göre `yh hat test ekle <ad> --komut "…"` (ad `[tarif]` anahtarı:
+   test, lint, tip, bicim …). Gereksiz öneri `yh iptal <ID> --neden …`; komutu değiştirmek için önce iptal.
+3. Bitti tanımı ayarın / şablonun tanımıdır; projeye özgüyse `yh hat test tanim "<madde>; <madde>"`. Kanıt biçimi motorun
+   kabul ettiğidir (`test N/N`, commit SHA, `ölçüm … sayı`, `dosya: yol`, `kişi: …`), soruda gösterilir.
+4. `yh hat test sor [--alan KAT-ALAN]`: hepsi tek soruda kişiye (aşama `[?]`, her zaman sorulur). İskelet alanı verilmezse ilk
+   `TST-` alanı (dallar aşaması açar), yoksa hattın alanı. Onaydan sonra komut, tanım ya da iskelet yeri değişirse onay geçmez.
+5. `yh hat test uygula`: komutlar `.yolharitasi.toml` `[tarif]`'e (öteki anahtarlar kalır), projeye özgü tanım `[bitti] tanim`'e;
+   test iskeleti maddesi açılır (`iskelet:: test`, `oncelik:: P0`, her komut `dogrulama::`): kod kapısı açılınca imleç önce onu
+   önerir, komutlar geçmeden kapanmaz. Komut maddeleri `kişi: onay K-NNNN` kanıtıyla kapanır, aşama kendiliğinden.
+
+Düzen aşamasının CLAUDE.md taslağı `[tarif]` komutlarını buradan alır.
+
+## hesap: hesaplar, maliyet, gizli bilgi, lisans (sekizinci aşama)
+
+Hepsi tek onayla, her zaman kişiye (§8). Gizli bilginin değeri hiçbir yere yazılmaz, `.env` okunmaz.
+
+1. `yh hat hesap`: kalemler, ücretli olanlar, gizli adlar, `.env` git dışı mı, örnek env'de kalemsiz adlar, lisans ve onay
+   durumu. Boşsa kontrol listesi (hesap, anahtar, barindirma, servis, alanadi); projede hiçbiri yoksa kalem açılmaz.
+2. `yh hat hesap ekle "<ad>" --tur <tür> --maliyet "0 | 20 USD/ay" [--gizli AD_1,AD_2]` (ad BÜYÜK_HARF; `AD=değer` reddedilir).
+   Değiştirmek için önce `yh iptal <ID>`.
+3. `yh hat hesap lisans <SPDX|kapali>` (zorunlu; öneri MIT ya da var olan lisans dosyasınınki).
+4. `yh hat hesap sor`: tek soruda kişiye (aşama `[?]`); onaydan sonra kalem ya da lisans değişirse onay geçmez.
+5. `yh hat hesap uygula`: eksik adlar `.env.example`'a, `.env` `.gitignore`'a (git dışı değilse), lisans `[proje] lisans`'a;
+   lisans dosyası yoksa (kapalı değilse) `iskelet:: lisans` maddesi açılır. Kalemler `kişi: onay K-NNNN` kanıtıyla kapanır.
+
+## maddeler: alt dallar ve maddeler (onuncu aşama)
+
+Ana dal sırayla: bir dalın ağacı kurulur, kişi onaylar, sonra sıradaki dal. Alt dal = dal notunun üst düzey maddesi (`1`),
+madde = altındakiler (`1a`).
+
+1. `yh hat maddeler ac`: `dallar` aşamasında onaylanan her dal için aşamanın altına sıralı onay maddesi açar (`altdal::`,
+   öncekine bağımlı). Dallar aşaması yoksa `--kod KAT-ALAN,…`. Sonradan gelen dal yeniden `ac` ile zincirin sonuna eklenir.
+2. `yh hat maddeler`: dallar, sıradaki dalın ağacı ve sıradaki adım. Ağacı amaca, kararlara ve kilometrelere göre kur:
+   `yh ekle <KAT-ALAN> "<alt dal>"`, `yh ekle <KAT-ALAN> "<madde>" --ust <alt dal ID> [--dependsOn <önceki>]`.
+3. `yh hat maddeler sor`: sıradaki dalın bütün ağacı tek soruda kişiye (madde `[?]`, her zaman sorulur); sorulan ağacın imzası
+   `imza::` olarak yazılır, soy ağacı yenilenir ve Obsidian adresi verilir. Sonraki dal öncekinden önce sorulmaz.
+4. Cevap `yh cevap <ID> "onayla"` ya da değişiklik; değişiklikte ağacı düzelt (`yh ekle` / `yh iptal`), yeniden `sor`. Onaydan
+   sonra ağaç (madde ya da başlık) değişirse onay geçmez.
+5. `yh hat maddeler kapat`: onaylı dalı `kişi: onay K-NNNN · N alt dal, M madde` kanıtıyla kapatır, sıradaki dala geçer. Son dal
+   kapanınca aşama kendiliğinden biter ve Obsidian `Harita.canvas`'ı açar (`--acma`: yalnız adres).
+
+Aşama başladıktan sonra `Harita.canvas` her üretimde alt dal kutularını taşır (Roadmap › kategori › alan › alt dal).
+
+## duzen: dosya düzeni çekirdeği (on birinci aşama)
+
+Klasör iskeleti ve CLAUDE.md taslağı birlikte, tek onayla yazılır (§12: CLAUDE.md kişi onaylamadan değişmez).
+
+1. `yh hat duzen`: klasörler, taslak ve onay durumu; boşsa şablon önerileri (`[[duzen]]`: src, tests, docs, scripts).
+   `yh hat duzen ekle --sablon` hepsini ekler. Dile ve kararlara göre: `yh hat duzen ekle "<yol>" --amac "<bir cümle>"`
+   (ör. Python paketi `motor/yolharitasi`); gereksiz öneri `yh iptal <ID> --neden …`.
+2. `yh hat duzen taslak`: CLAUDE.md taslağı plan klasörüne (`<aşama>-claude-md-taslagi.md`). İçine yalnız CLAUDE.md'nin evi
+   olanlar girer: amaç, dil / altyapı / tasarım kararları, klasörler, `[tarif]` komutları, sınır (`her_zaman_sor`), kanıt +
+   `yh` bloğu. Sıradaki iş, devir, dosya yeri skill'de kalır, taslağa yazma. Projeye özgü tuzak varsa işaretler arasına ekle.
+   Klasörlerden sonra üret; baştan üretmek için dosyayı sil.
+3. `yh hat duzen sor`: klasörler + taslak tek soruda kişiye (aşama `[?]`, her zaman sorulur). Taslağın yolunu göster.
+   Cevap `yh cevap <aşama> "onayla"` ya da değişiklik; düzelt, yeniden `sor`. Onaydan sonra liste ya da taslak değişirse onay
+   geçmez.
+4. `yh hat duzen uygula`: klasörleri açar (yeni klasöre `.gitkeep`; var olana dokunmaz). CLAUDE.md yoksa taslak yazılır;
+   varsa üstüne yazılmaz, yalnız `yh` bloğu eklenir, öteki satırları kişiyle elle taşı (`yh uyarla`). Aşama kendiliğinden kapanır.
+
+## Fazlı plan promptu (faz = kilometre taşı, K-0008)
+
+Faz dal değildir: faz zaman ekseni (kilometre taşı), dal konu ekseni (kategori / alan). Bir fazın işleri dallara dağılır, her iş
+`kilometre::` taşır.
+
+1. Promptu dosyaya yaz (geçici kök), `yh faz ayir <dosya> --cikti <taslak.md>`: kod fazları ve `{cN}` cümleleri çıkarır.
+2. Taslakta her `ALAN?` yerine dal (`KAT-ALAN`, yoksa önce `yh alan`); cümle birleştir `{c1,c2}`, alt madde iki boşluk girintili,
+   yeri olmayan `dışarıda: {cN} neden`. Faz paralelse `kapi: serbest`; `bitti:` satırını doldur.
+3. Belirsizlik (faz sınırı, sıralı mı paralel mi, kişi kapısı) süzgeçten tek turda sorulur.
+4. `yh faz uygula <taslak> --kuru` özet; kişi görünce `yh faz uygula <taslak>`. Karşılıksız cümle varsa hiçbir şey yazılmaz.
+
+## Sonraki aşamalar
+
+risk · kapanis: her biri MOT-BAS-1n … 1o ile buraya yazılır. Kapanış kişi onayıyla (`onay::`) biter, kod kapısı açılır:
+onay yoksa `bitti` reddedilir (kişi onaylayınca `yh ayarla <ID> onay "kişi <tarih>" --neden …`, sonra `basla` +
+`bitti`).
+
+Uçtan uca örnek (boş projede `init`ten kod kapısına, yalnız CLI): `tests/test_uctan_uca.py`.
+
+## Dal başına kod kapısı (MOT-BAS-2h)
+
+Yarım projede her dala ayrı hat: `yh hat kur --alan <KAT-ALAN> --dal UI` (dal = kategori `UI` ya da alan `UI-AJN`, virgüllü).
+Planı tam dalda kod sürer, eksik dalda bekler (`kod kapısı: UI dalı planı bitmedi`); imleç eksik dalın kodunu önermez. Dalı
+çakışan ikinci hat ya da dalsız hat varken yeni hat reddedilir. `yh hat durum` sonda `dallar: UI: bekler · BE: kod sürer`.

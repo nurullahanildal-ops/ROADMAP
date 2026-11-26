@@ -1,0 +1,82 @@
+---
+tur: alan
+kategori: "[[Motor]]"
+kod: MOT-KOS
+---
+# Plan yürütücü
+
+Amaç: Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma (F-0003)
+
+- [ ] **1** Plan yürütücü: alt ajan zinciri, kişi gerekene kadar (F-0003) [id:: mot-kos-1] ^mot-kos-1
+  - kaynak:: [[F-0003 Plan yürütücü tüm projeyi alt ajan zinciriyle başt]]
+  - [x] **1a** Deney: Agent `model` ve `effort` alt ajanda uygulanıyor mu, alt ajan iç içe ajan çağırıyor mu; sonuç `reference/kos.md` girişine yazılır (ölçüm) [id:: mot-kos-1a] ^mot-kos-1a
+    - kaynak:: [[F-0003 Plan yürütücü tüm projeyi alt ajan zinciriyle başt]]
+    - kanit:: ölçüm: 2 alt ajan deneyi (haiku/low -> claude-haiku-5-5, sonnet/medium -> claude-sonnet-5-5; efor içeriden görünmez; iç içe ajan 1 denemede kanca+auto mod engeli, 2. denemede geçti); dosya: skills/yh/reference/kos.md
+  - [x] **1b** `yh kos sonraki`: iş paketi ≤ 2 KB ya da DUR + neden; kapılar `sira.kapi(otomatik=True)` (test) [id:: mot-kos-1b] ^mot-kos-1b
+    - kaynak:: [[F-0003 Plan yürütücü tüm projeyi alt ajan zinciriyle başt]]
+    - kanit:: test 3/3 (tests/test_kos.py: paket ≤ 2 KB + model/efor + [/] başlatma, kapı / soru / bağlam DUR); ruff + mypy temiz; dosya: motor/yolharitasi/kos.py
+  - [x] **1c** `yh kos kaydet <ID>`: sonucu doğrular, deneme sayar, ikinci başarısızlıkta durur + sorun açar, efor +1 (test) [id:: mot-kos-1c] ^mot-kos-1c
+    - kaynak:: [[F-0003 Plan yürütücü tüm projeyi alt ajan zinciriyle başt]]
+    - kanit:: test 3/3 (test_kos.test_kaydet_deneme_tekrar_sonra_sorun: 1. TEKRAR efor +1, 2. DUR + engel sorunu [!], TAMAM kanıttan); dosya: motor/yolharitasi/kos.py
+  - [x] **1d** Alt ajan sözleşmesi `reference/kos.md`: giriş paket, çıkış ≤ 5 satır, commit / push / ağ yok, yazma kapsamı maddenin dosyaları [id:: mot-kos-1d] ^mot-kos-1d
+    - kaynak:: [[F-0003 Plan yürütücü tüm projeyi alt ajan zinciriyle başt]]
+    - kanit:: dosya: skills/yh/reference/kos.md (sözleşme: giriş paket, çıkış ≤ 5 satır, commit/push/ağ/kurulum/iç içe ajan yok, yazma maddenin dosyaları); dosya: docs/TASARIM.md §26
+  - [x] **1e** `/yh-kos` komutu + SKILL.md orkestratör döngüsü; bağlam ≥ %70 → devir kartı ve dur [id:: mot-kos-1e] ^mot-kos-1e
+    - kaynak:: [[F-0003 Plan yürütücü tüm projeyi alt ajan zinciriyle başt]]
+    - kanit:: dosya: commands/yh-kos.md (döngü sonraki → Agent model+effort → kaydet; DUR'da sorular + devir); dosya: skills/yh/SKILL.md; test 3/3 test_kos bağlam ≥ %70 DUR
+  - [x] **1f** Durma toplu sorusu: kişi gereken maddeler tek turda (`yh sor bekleyen_sorular`) ve devamda zincir kaldığı yerden sürer (test) [id:: mot-kos-1f] ^mot-kos-1f
+    - kaynak:: [[F-0003 Plan yürütücü tüm projeyi alt ajan zinciriyle başt]]
+    - kanit:: test 3/3 (test_kos.test_soru_ve_baglam_durdurur: soru açılınca kaydet ve sonraki DUR + bekleyen soru sayısı, cevaptan sonra aynı madde PAKET); dosya: tests/test_kos.py
+  - [x] **1g** Kurulum: `kur_kullanici.py` genel, `yh-kur` proje bazlı `yh-kos` komutunu koyar; var olan dosyaya dokunmaz (test) [id:: mot-kos-1g] ^mot-kos-1g
+    - kaynak:: [[F-0003 Plan yürütücü tüm projeyi alt ajan zinciriyle başt]]
+    - kanit:: test 149/149 (test_eklenti.test_kur_kullanici_yh_kos_koyar_var_olana_dokunmaz: yh-kos.md + kos.md yazılır, var olan dosya atlanır, ikinci kurulum boş, kanca bir kez); ruff + mypy temiz; dosya: kur_kullanici.py, skills/yh-kur/SKILL.md
+  - [ ] **1h** Ölçüm: aynı 5 madde elle kart ile ve zincirle; ana sohbet baytı / madde karşılaştırması, TASARIM'a yazılır (ölçüm) [id:: mot-kos-1h] ^mot-kos-1h
+    - kaynak:: [[F-0003 Plan yürütücü tüm projeyi alt ajan zinciriyle başt]]
+    - soru:: Kullanıcı düzeyine kurulum: kur_kullanici.py çalıştırılsın mı (/yh-kos komutu + reference/kos.md eklenir; ~/.claude altındaki eski yh kopyaları güncellenmez)?
+    - secenek:: kur + eski kopyaları yenile
+    - secenek:: kur
+    - secenek:: kurma
+    - oneri:: kur + eski kopyaları yenile
+    - karar:: K-0017
+  - [ ] **1i** Uçtan uca: boş örnek projede kurulumdan plan sonuna zincir, kişi gözetiminde (kişi: …) [id:: mot-kos-1i] ^mot-kos-1i
+    - kaynak:: [[F-0003 Plan yürütücü tüm projeyi alt ajan zinciriyle başt]]
+- [ ] **2** kos: baglam.json /clear sonrası eski oturumdan kalıyor; SessionStart sıfırlasın ya da kos oturum kimliğini denetlesin [id:: mot-kos-2] ^mot-kos-2
+  - bulundu:: mot-kos-1h
+- [ ] **3** kos: başka oturumdan kalan baglam.json /clear sonrası ilk /yh-kos'u yanlış DUR'durur; tek tur içinde ölçüm güncellenmez (yalnız Stop kancası yazar) [id:: mot-kos-3] ^mot-kos-3
+  - kabul:: SessionStart'ta sıfırla ya da oturum kimliği farklıysa okuma yok sayılır; testli
+  - dosyalar:: motor/yolharitasi/devir.py,motor/yolharitasi/kanca.py
+  - bulundu:: mot-bas-1l
+- [ ] **4** yh-isci alt ajan tipi: sözleşme sistem isteminde, Agent istemi yalnız paket (~600 bayt) [id:: mot-kos-4] ^mot-kos-4
+  - kabul:: .claude/agents/yh-isci.md (kişi onayladı 2026-11-26); /yh-kos ve kos.md bunu kullanır; deneme: bir madde bu tiple kapanır
+  - dosyalar:: .claude/agents/yh-isci.md,commands/yh-kos.md,skills/yh/reference/kos.md
+- [ ] **5** Orkestratör hafif modelde: /yh-kos komutu sonnet ile koşar, işi alt ajanlar yapar [id:: mot-kos-5] ^mot-kos-5
+  - kabul:: commands/yh-kos.md frontmatter model; bir zincir turu sonnet ile TAMAM
+  - dosyalar:: commands/yh-kos.md
+- [ ] **6** Alt ajan çıkışı tek satır; kanıt motorda (yh bitti), kaydet özeti kısalır [id:: mot-kos-6] ^mot-kos-6
+  - kabul:: sözleşme tek satır; kos kaydet testleri geçer
+  - dosyalar:: skills/yh/reference/kos.md,motor/yolharitasi/kos.py
+- [ ] **7** Küçük maddeleri grupla: aynı alan + aynı model/efor + küçük boyut 2-3 madde tek alt ajana [id:: mot-kos-7] ^mot-kos-7
+  - kabul:: kos sonraki çoklu paket verir; her madde ayrı kanıtla kapanır; testli
+  - dosyalar:: motor/yolharitasi/kos.py
+- [ ] **8** Kişi yokken onay: context-mode Agent istemini değiştiriyor, auto mod ilk çağrıyı onaylamıyor. Yerel eklenti yaması ([ctx:atla]) eklenti güncellemesinde kaybolur; yh saglik denetlesin [id:: mot-kos-8] ^mot-kos-8
+  - kabul:: saglik yamanın yokluğunu uyarı olarak bildirir; testli
+  - dosyalar:: motor/yolharitasi/saglik.py
+- [ ] **9** Bağlam ölçümü abartılı: Stop kancası transcript JSONL baytını (meta + kanca yükü dahil) bağlam sayıyor; ince orkestratör %86 görünüp erken DUR alıyor [id:: mot-kos-9] ^mot-kos-9
+  - kabul:: ölçüm son assistant iletisinin usage (input + cache) tokenından; testli
+  - dosyalar:: motor/yolharitasi/katman.py,motor/yolharitasi/kanca.py
+  - bulundu:: mot-bas-1m
+- [ ] **10** Dış sürücü: her turda yeni oturum açan betik claude -p "/yh-kos" komutunu plan bitti ya da kişi bekliyor gelene kadar tekrar çalıştırır; bağlam eşiği sorun olmaz [id:: mot-kos-10] ^mot-kos-10
+  - kabul:: kos_sur betiği: bağlam DUR'unda yeni oturum açar, plan bitti / kişi bekliyor / limit çıkış kodlarıyla durur; çıkış nedeni yh kos durum'da görünür; sahte claude ile testli
+  - boyut:: M
+  - oncelik:: P1
+  - dosyalar:: motor/yolharitasi/kos.py,motor/yolharitasi/cli.py,commands/yh-kos.md,skills/yh/reference/kos.md
+- [ ] **11** Gözetimsiz kip: kişi yokken soru sorulmaz; kişi / onay gereken madde [?] olur ve atlanır, zincir yapılabilir başka maddeyle sürer; plan ilerleyebildiği kadar ilerler [id:: mot-kos-11] ^mot-kos-11
+  - kabul:: kos sonraki gözetimsiz kipte kapılı maddeyi [?]'ye alıp sıradaki hazır maddeyi verir; DUR yalnız hazır madde kalmayınca; sorular sabah tek turda (bekleyen_sorular) + gece raporu; testli
+  - boyut:: M
+  - oncelik:: P1
+  - dosyalar:: motor/yolharitasi/kos.py,motor/yolharitasi/sira.py,skills/yh/reference/kos.md
+- [ ] **12** 5 saatlik ve haftalık limit: herhangi biri %99'a varınca yeni madde başlatılmaz; kaldığı yer yh'a yazılır, rapor verilir, o limit sıfırlanınca sürücü aynı noktadan sürer [id:: mot-kos-12] [dependsOn:: mot-kos-10] ^mot-kos-12
+  - kabul:: sürücü stream-json rate_limit_event (five_hour ve seven_day: utilization, resetsAt) okur, _durum/limit.json yazar; kos sonraki ≥ [kos] limit_esigi (%99) iken DUR limit + hangi limit (5 saat | hafta) + sıfırlanma saati; devir kartı + olay; resetsAt'e kadar bekleyip yeniden açar; yarıda kesilen madde [/] kalır ve ilk iş o sürer; testli
+  - boyut:: M
+  - oncelik:: P1
+  - dosyalar:: motor/yolharitasi/kos.py,motor/yolharitasi/devir.py,skills/yh/reference/kos.md

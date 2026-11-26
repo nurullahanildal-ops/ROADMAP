@@ -49,3 +49,178 @@ opus-high = ["donanim", "cihaz", "protokol", "tersine", "kalibrasyon", "matemati
 opus-xhigh = ["belirsiz-arastirma", "kritik-karar"]
 sonnet-medium = ["kod", "test", "yeniden-duzenleme", "arayuz"]
 sonnet-low = ["belge", "defter", "kucuk-duzeltme"]
+
+# Başlangıç hattı (F-0001, `yh hat kur`): kod yazılmadan önceki aşamalar, sırayla. Son aşama `kapanis` kod kapısını taşır.
+# Projenin .yolharitasi.toml dosyasındaki [[asama]] listesi bunun yerine geçer.
+[[asama]]
+kod = "amac"
+baslik = "Amaç ve kapsam: tek cümle amaç, hedef kullanıcı, kapsam dışı, kilometre taşları + MVP"
+
+[[asama]]
+kod = "skill"
+baslik = "Ön skill kontrolü: kurulu skill'ler + `npx skills find`; kurmak kişiye sorulur"
+
+[[asama]]
+kod = "benzer"
+baslik = "Benzer yazılım: fikir merdiveni (hazır açık kaynak; kapalı benzerde tersine mühendislik önerisi onaya)"
+
+[[asama]]
+kod = "indirme"
+baslik = "İndirme listesi: gereken dosya / paket / model sorulur, onayla iner"
+
+[[asama]]
+kod = "dallar"
+baslik = "Ana dallar: UI/UX-Brandkit, Backend, Altyapı ve dil, … (projeye göre); kişi onayı, alan notları"
+
+[[asama]]
+kod = "kararlar"
+baslik = "Kararlar önerilerle: dil, altyapı, tasarım dili (brandkit yoksa örnek üretmek için prompt)"
+
+[[asama]]
+kod = "test"
+baslik = "Test stratejisi ve bitti tanımı: test / lint / doğrulama komutları, kanıt biçimi"
+
+[[asama]]
+kod = "hesap"
+baslik = "Hesaplar, maliyet, gizli bilgi, lisans (kişiye sorulur)"
+
+[[asama]]
+kod = "risk"
+baslik = "Risk ve deneme: belirsiz teknik kararlar için küçük deneme maddesi"
+
+[[asama]]
+kod = "maddeler"
+baslik = "Alt dallar ve maddeler sırayla; Harita.canvas soy ağacı"
+
+[[asama]]
+kod = "duzen"
+baslik = "Dosya düzeni çekirdeği: klasör iskeleti + CLAUDE.md taslağı (onaylı yazım)"
+
+[[asama]]
+kod = "kapanis"
+baslik = "Plan kapanışı: yh dogrula + kapsam temiz, kişi onayı; kod kapısı açılır"
+
+# Başlangıç hattı `test` aşaması komut önerileri (`yh hat test ekle --sablon`): `dil` kararına uyan dilin komutları. Projede
+# bilinen komut (`[tarif]`, profil) önce gelir; ad `[tarif]` anahtarı olur. Projenin [[test_komut]] listesi yerine geçer.
+[[test_komut]]
+dil = "python"
+ad = "test"
+komut = "python -m unittest discover -s tests -t ."
+
+[[test_komut]]
+dil = "python"
+ad = "lint"
+komut = "ruff check ."
+
+[[test_komut]]
+dil = "python"
+ad = "tip"
+komut = "mypy src"
+
+[[test_komut]]
+dil = "typescript"
+ad = "test"
+komut = "npm test"
+
+[[test_komut]]
+dil = "typescript"
+ad = "lint"
+komut = "npx eslint ."
+
+[[test_komut]]
+dil = "typescript"
+ad = "tip"
+komut = "npx tsc --noEmit"
+
+[[test_komut]]
+dil = "javascript"
+ad = "test"
+komut = "npm test"
+
+[[test_komut]]
+dil = "javascript"
+ad = "lint"
+komut = "npx eslint ."
+
+[[test_komut]]
+dil = "go"
+ad = "test"
+komut = "go test ./..."
+
+[[test_komut]]
+dil = "go"
+ad = "lint"
+komut = "go vet ./..."
+
+[[test_komut]]
+dil = "rust"
+ad = "test"
+komut = "cargo test"
+
+[[test_komut]]
+dil = "rust"
+ad = "lint"
+komut = "cargo clippy -- -D warnings"
+
+[[test_komut]]
+dil = "rust"
+ad = "bicim"
+komut = "cargo fmt --check"
+
+# Ana dal önerileri (başlangıç hattı `dallar` aşaması, `yh hat dallar ekle --sablon`). Claude projeye göre ekler / çıkarır;
+# kişi tek turda onaylar, onaylı her dal bir alan notu olur. Kategori projede yoksa yeni kategori önerilir (adı yukarıdan).
+# Projenin .yolharitasi.toml dosyasındaki [[dal]] listesi bunun yerine geçer.
+[[dal]]
+kod = "UI-BRK"
+ad = "UI-UX ve Brandkit"
+amac = "ekranlar, akış, tasarım dili (renk, yazı, logo)"
+
+[[dal]]
+kod = "BE-CEK"
+ad = "Çekirdek"
+amac = "iş kuralları, ana modüller, veri akışı"
+
+[[dal]]
+kod = "ALT-DIL"
+ad = "Altyapı ve dil"
+amac = "dil, çatı, derleme, paketleme, dağıtım"
+
+[[dal]]
+kod = "TST-OLC"
+ad = "Test ve ölçüm"
+amac = "test, lint, doğrulama komutları, kanıt"
+
+# Başlangıç hattı `duzen` aşaması klasör önerileri (`yh hat duzen ekle --sablon`). Claude dile / kararlara göre ekler ya da
+# iptal eder; kişi CLAUDE.md taslağıyla birlikte tek turda onaylar. Projenin .yolharitasi.toml [[duzen]] listesi yerine geçer.
+[[duzen]]
+yol = "src"
+amac = "kaynak kod"
+
+[[duzen]]
+yol = "tests"
+amac = "testler"
+
+[[duzen]]
+yol = "docs"
+amac = "tasarım ve belgeler"
+
+[[duzen]]
+yol = "scripts"
+amac = "yardımcı komutlar (kurulum, derleme)"
+
+# Başlangıç hattı `kararlar` aşaması konuları (`yh hat kararlar`). Her biri önerili soru olur (en çok 3 seçenek, öneri önde,
+# gerekçeli); süzgeç önceki kararı kullanır. Gereksiz konu `yh hat kararlar gec <konu> --neden …`. Proje [[hat_karar]] yazabilir.
+[[hat_karar]]
+konu = "dil"
+soru = "Hangi programlama dili / dilleri?"
+ipucu = "amaç, hedef cihaz, benzer kartın seçtiği yol, kişinin bildiği dil"
+
+[[hat_karar]]
+konu = "altyapi"
+soru = "Altyapı: çatı, veri saklama, barındırma / dağıtım?"
+ipucu = "yerel mi bulut mu, maliyet (hesap aşaması), indirme listesi"
+
+[[hat_karar]]
+konu = "tasarim"
+soru = "Tasarım dili: hangi yön (renk, yazı, bileşen)?"
+ipucu = "brandkit varsa ona uyar; yoksa yh hat kararlar istem ile örnek üret, kişi seçer"

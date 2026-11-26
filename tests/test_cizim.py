@@ -196,6 +196,60 @@ class KatmanTesti(KasaTesti):
         h = self.harita()
         self.assertIn("ders: ", gorunum.goster(h, h.madde("be-ses-6")))
 
+    def test_hafiza_goreli_yol_ve_benzer(self) -> None:
+        from yolharitasi import beyin
+
+        hafiza = self.kok / "yol-haritasi" / "hafiza"
+        hafiza.mkdir(parents=True)
+        (hafiza / "heredoc-ters-bolu.md").write_text(
+            "# Heredoc ters bölü\n\n`motor/yolharitasi/cli.py` yolu yarılanıyordu. #kabuk\n", encoding="utf-8"
+        )
+        yol = self.kok / ".yolharitasi.toml"
+        yol.write_text(
+            yol.read_text(encoding="utf-8") + '\n[baglayicilar]\nhafiza = "yol-haritasi/hafiza"\n', encoding="utf-8"
+        )
+        ayar = self.ayar
+        self.assertEqual(ayar.baglayici("hafiza"), self.kok / "yol-haritasi" / "hafiza")
+        self.assertIsNone(ayar.baglayici("beyin"))
+        d = katman.dersler(ayar, ["motor/yolharitasi/cli.py"])
+        self.assertEqual(len(d), 1)
+        self.assertTrue(d[0].endswith("heredoc-ters-bolu.md"))
+        self.assertIn("hafıza heredoc-ters-bolu.md", beyin.sor(ayar, "benzer heredoc ters bolu"))
+
+    def test_ders_ekle_beyinsiz(self) -> None:
+        from yolharitasi import bilgi
+        from yolharitasi.hata import YhHata
+
+        with self.assertRaisesRegex(YhHata, "hafiza"):
+            bilgi.ders_yaz(self.ayar, "Ders", "b", "s", "c")
+        beyin_kok = self.kok / "BEYIN"
+        beyin_kok.mkdir()
+        yol = self.kok / ".yolharitasi.toml"
+        yol.write_text(
+            yol.read_text(encoding="utf-8")
+            + f'\n[baglayicilar]\nhafiza = "yol-haritasi/hafiza"\nbeyin = "{beyin_kok.as_posix()}"\n',
+            encoding="utf-8",
+        )
+        ayar = self.ayar
+        n = bilgi.ders_yaz(
+            ayar, "Write CRLF yazar", "Dosya CRLF çıkıyor", "Araç Windows'ta CRLF yazar", "LF'e çevir", "git diff --check"
+        )
+        self.assertEqual(n, self.kok / "yol-haritasi" / "hafiza" / "Write CRLF yazar.md")
+        veri = n.read_bytes()
+        self.assertNotIn(b"\r", veri)
+        self.assertIn("## Nasıl yakalanır".encode(), veri)
+        bilgi.ders_yaz(ayar, "İkinci ders", "belirti 2", "sebep 2", "çözüm 2")
+        indeks = (n.parent / "00_INDEX.md").read_bytes()
+        self.assertNotIn(b"\r", indeks)
+        satirlar = indeks.decode("utf-8").splitlines()
+        self.assertEqual(satirlar[-2:], ["- [[Write CRLF yazar]] — Dosya CRLF çıkıyor", "- [[İkinci ders]] — belirti 2"])
+        with self.assertRaisesRegex(YhHata, "zaten var"):
+            bilgi.ders_yaz(ayar, "Write CRLF yazar", "b", "s", "c")
+        with self.assertRaisesRegex(YhHata, "çözüm gerekli"):
+            bilgi.ders_yaz(ayar, "Boş", "b", "s", " ")
+        self.assertEqual(list(beyin_kok.iterdir()), [], "BEYİN'e yazılmaz (K-0012)")
+        self.assertTrue(katman.dersler(ayar, [], []) == [])
+
     def test_maliyet_baglam(self) -> None:
         self.assertEqual(katman.maliyet_yaz(self.ayar, 720_000, "o1"), 60)
         self.assertIn("bağlam %60", devir.kart(self.ayar, model="sonnet"))

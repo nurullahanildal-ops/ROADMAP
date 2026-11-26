@@ -51,7 +51,9 @@ def oncelik(ayar: Ayar, kimlik: str, deger: str, neden: str) -> None:
         olay.yaz(ayar.durum_dizini, "yeniden_kucuk", id=m.id, islem="oncelik", deger=deger, neden=neden.strip())
 
 
-AYARLANABILIR = frozenset({"kabul", "boyut", "efor", "oncelik", "dosyalar", "dogrulama", "kaynak", "not", "kisi", "onay"})
+AYARLANABILIR = frozenset(
+    {"kabul", "boyut", "efor", "oncelik", "dosyalar", "dogrulama", "kaynak", "not", "kisi", "onay", "kilometre"}
+)
 
 
 def ayarla(ayar: Ayar, kimlik: str, ad: str, deger: str, neden: str) -> None:

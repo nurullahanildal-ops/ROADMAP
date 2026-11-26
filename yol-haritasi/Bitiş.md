@@ -1,7 +1,7 @@
 # Bitiş
 
-Bugünden son kilometre taşına kalan alanlar. Olası ~1 gün (en iyi ~1 gün, kötü ~1 gün).
-Güven: orta (29 bitti kaydı, 14 gün). Varsayım: boyut S / M / L = 1 / 2 / 4 oturum.
+Bugünden son kilometre taşına kalan alanlar. Olası ~1 gün (en iyi ~1 gün, kötü ~2 gün).
+Güven: orta (59 bitti kaydı, 14 gün). Varsayım: boyut S / M / L = 1 / 2 / 4 oturum.
 
 ```mermaid
 gantt
@@ -9,7 +9,9 @@ gantt
   dateFormat YYYY-MM-DD
   axisFormat %d.%m
   section Kilometre taşı yok
-  Eklenti ve kurulum :a0, 2026-11-26, 1d
-  VAREZ pilotu :a1, 2026-11-26, 1d
-  Herkese açık sürüm :a2, 2026-11-26, 1d
+  Başlangıç hattı :a0, 2026-11-26, 1d
+  Plan yürütücü :a1, 2026-11-26, 1d
+  Eklenti ve kurulum :a2, 2026-11-26, 1d
+  VAREZ pilotu :a3, 2026-11-26, 1d
+  Herkese açık sürüm :a4, after a0, 1d
 ```

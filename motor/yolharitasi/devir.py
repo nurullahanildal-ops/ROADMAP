@@ -9,7 +9,7 @@ from typing import Any
 
 from . import olay
 from .ayar import Ayar
-from .bicim import BITMIS, Madde, link_adi, not_yaz
+from .bicim import BITMIS, Madde, not_yaz
 from .dogrula import dogrula
 from .harita import Harita
 from .metin import sade
@@ -113,11 +113,7 @@ def baglam_oku(ayar: Ayar) -> int | None:
 
 
 def kilometre_yuzde(h: Harita, ad: str) -> tuple[int, int]:
-    yap = [
-        m
-        for m in h.maddeler.values()
-        if m.yaprak and not havuzda(h, m) and link_adi(m.alan.on_str("kilometre")) == ad and m.kutu != "-"
-    ]
+    yap = [m for m in h.maddeler.values() if m.yaprak and not havuzda(h, m) and h.kilometre(m) == ad and m.kutu != "-"]
     return sum(1 for m in yap if m.kutu == "x"), len(yap)
 
 
@@ -140,7 +136,7 @@ def kart(ayar: Ayar, baglam: int | None = None, model: str = "", yaz: bool = Tru
         yuzde = 100 * biten_sayi // len(yap) if yap else 0
         proje = f"{ayar.ad} · %{yuzde} ({biten_sayi} / {len(yap)})"
         m = imlec(h)
-        if m is not None and (km := link_adi(m.alan.on_str("kilometre"))):
+        if m is not None and (km := h.kilometre(m)):
             b, t = kilometre_yuzde(h, km)
             proje += f" · {km.split(' ', 1)[0]} %{100 * b // t if t else 0}"
         proje += " · " + tahmin(h, olaylar, len(yap) - biten_sayi)
@@ -184,7 +180,7 @@ def kart(ayar: Ayar, baglam: int | None = None, model: str = "", yaz: bool = Tru
             yeni_nedenler.insert(0, f"bağlam %{baglam} dolu")
         for k in oturum:
             if k.get("olay") in ("bitti", "otomatik_bitti") and k.get("id") in h.maddeler:
-                km = link_adi(h.maddeler[str(k["id"])].alan.on_str("kilometre"))
+                km = h.kilometre(h.maddeler[str(k["id"])])
                 if km:
                     b, t = kilometre_yuzde(h, km)
                     if t and b == t:

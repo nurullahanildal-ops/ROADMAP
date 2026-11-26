@@ -46,6 +46,14 @@ class Ayar:
     def durum_dizini(self) -> Path:
         return self.harita / "_durum"
 
+    def baglayici(self, ad: str) -> Path | None:
+        """`[baglayicilar] <ad>` yolu: göreli ise proje köküne göre çözülür, mutlak ise olduğu gibi. Yoksa None."""
+        ham = self.ham.get("baglayicilar", {}).get(ad)
+        if not ham:
+            return None
+        p = Path(str(ham)).expanduser()
+        return p if p.is_absolute() else self.kok / p
+
     def kategori_sirasi(self, kod: str) -> int:
         for i, k in enumerate(self.kategoriler):
             if k.kod == kod:

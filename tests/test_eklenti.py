@@ -123,6 +123,7 @@ class SaglikTesti(KasaTesti):
         self.assertEqual(metin.count("<!-- yh:basla -->"), 1, "iki kez uygulanınca blok bir kez")
         blok = metin[metin.index("<!-- yh:basla -->") : metin.index("<!-- yh:bitir -->")].splitlines()
         self.assertLessEqual(len(blok) + 1, 6)
+        self.assertTrue(any("`yh ders ekle`" in s for s in blok), "hafıza kuralı blokta")
 
 
 class KancaTesti(KasaTesti):
@@ -195,6 +196,25 @@ class EklentiDosyalariTesti(unittest.TestCase):
             self.assertIn(f"`{niyet}", skill, f"SKILL.md niyet listesi: {niyet}")
         self.assertIn("model: opus", (KOK / "commands" / "yh-agir.md").read_text(encoding="utf-8"))
         self.assertTrue((KOK / "commands" / "yh.md").is_file())
+        self.assertIn("--konu fikir", (KOK / "commands" / "yh-fikir.md").read_text(encoding="utf-8"))
+
+    def test_kur_kullanici_yh_kos_koyar_var_olana_dokunmaz(self) -> None:
+        import tempfile
+
+        import kur_kullanici
+
+        with tempfile.TemporaryDirectory() as d:
+            cl = Path(d)
+            (cl / "commands").mkdir()
+            (cl / "commands" / "yh.md").write_text("eski", encoding="utf-8")
+            yazilan = kur_kullanici.kur(KOK, cl)
+            self.assertEqual((cl / "commands" / "yh.md").read_text(encoding="utf-8"), "eski", "var olana dokunmaz")
+            self.assertIn(cl / "commands" / "yh-kos.md", yazilan)
+            self.assertIn("yh kos sonraki", (cl / "commands" / "yh-kos.md").read_text(encoding="utf-8"))
+            self.assertTrue((cl / "skills" / "yh" / "reference" / "kos.md").is_file())
+            self.assertEqual(kur_kullanici.kur(KOK, cl), [], "ikinci kurulum bir şey yazmaz")
+            hooks = json.loads((cl / "settings.json").read_text(encoding="utf-8"))["hooks"]
+            self.assertEqual({k: len(v) for k, v in hooks.items()}, {"SessionStart": 1, "Stop": 1}, "kanca bir kez")
 
     def test_skill_komutlari_cli_da_var(self) -> None:
         from yolharitasi.cli import _ayristirici

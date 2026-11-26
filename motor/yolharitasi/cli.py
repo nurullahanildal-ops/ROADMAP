@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
-from . import __version__, gorunum, islem, kurulum
+from . import __version__, gorunum, islem, kurulum, yerimi
 from .ayar import Ayar, yukle
 from .dogrula import dogrula
 from .harita import Harita
@@ -37,6 +37,13 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("--sablon", default="yazilim")
     k.add_argument("--kasa", default=".")
     k.add_argument("--harita", default="yol-haritasi")
+
+    k = alt.add_parser("kilometre", help="kilometre taşı notu (faz = kilometre taşı, K-0008)")
+    k.add_argument("ad")
+    k.add_argument("--hedef", required=True)
+    k.add_argument("--bitti", default="")
+    k.add_argument("--sira", type=int)
+    k.add_argument("--kapi", default="", choices=("", "sirali", "serbest"))
 
     k = alt.add_parser("alan", help="yeni alan notu")
     k.add_argument("kod")
@@ -168,7 +175,7 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("--yazma", action="store_true", help="_durum/devir.md'ye yazma, olay ekleme")
 
     k = alt.add_parser("yer", help="dosya yeri (§10)")
-    k.add_argument("katman", choices=("gecici", "arastirma", "is", "cikti", "vendor"))
+    k.add_argument("katman", choices=("gecici", "arastirma", "is", "cikti", "vendor", "indirme"))
     k.add_argument("id")
     k.add_argument("ek", nargs="?", default="")
     k = alt.add_parser("yayinla", help="çıktıyı sürümleyerek yayınla (üstüne yazmaz)")
@@ -186,10 +193,61 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("--kapsam", default="proje", choices=("madde", "alan", "proje", "hepsi"))
     k.add_argument("--dugum", default="")
     k.add_argument("--konu", default="")
+    k = alt.add_parser("ders", help="projenin hafızasına ders yaz (BEYİN'e yazılmaz, K-0012)")
+    k.add_argument("eylem", choices=("ekle",))
+    k.add_argument("--baslik", required=True)
+    k.add_argument("--belirti", required=True)
+    k.add_argument("--sebep", required=True)
+    k.add_argument("--cozum", required=True)
+    k.add_argument("--yakala", default="")
     k = alt.add_parser("rapor", help="madde raporu")
     k.add_argument("id")
     k = alt.add_parser("anlik", help="anlık görüntü (ne_degisti için)")
     k.add_argument("ad")
+    k = alt.add_parser("faz", help="fazlı plan promptu: ayir (taslak) | uygula (faz = kilometre taşı, K-0008)")
+    k.add_argument("eylem", choices=("ayir", "uygula"))
+    k.add_argument("dosya")
+    k.add_argument("--cikti", default="", help="ayir: taslağın yazılacağı dosya (yoksa ekrana)")
+    k.add_argument("--kuru", action="store_true", help="uygula: yazmadan özet")
+    k = alt.add_parser("kos", help="plan yürütücü: iş paketi / sonuç kaydı (F-0003)")
+    k.add_argument("eylem", choices=("sonraki", "kaydet", "durum"))
+    k.add_argument("id", nargs="?", default="")
+    k.add_argument("--ozet", default="", help="kaydet: alt ajanın ≤ 5 satırlık sonucu")
+    k.add_argument("--baslatma", action="store_true", help="sonraki: maddeyi [/] yapma (yalnız bak)")
+    k = alt.add_parser("hat", help="başlangıç hattı: aşamalar + kod kapısı (F-0001)")
+    k.add_argument(
+        "eylem",
+        choices=("kur", "durum", "skill", "benzer", "indirme", "dallar", "kararlar", "test", "hesap", "maddeler", "duzen"),
+    )
+    k.add_argument(
+        "alt",
+        nargs="*",
+        help='indirme: [ekle "<ad>" | kaydet <ID>] · dallar: [ekle "<ad>" | sor | uygula]'
+        " · kararlar: [ekle <konu> | gec <konu> | kapat | istem] · maddeler: [ac | sor | kapat]"
+        ' · test: [ekle <ad> --komut | ekle --sablon | tanim "<madde>; …" | sor | uygula]'
+        ' · hesap: [ekle "<ad>" --tur --maliyet [--gizli] | lisans <SPDX|kapali> | sor | uygula]'
+        ' · duzen: [ekle "<yol>" | ekle --sablon | taslak | sor | uygula]',
+    )
+    k.add_argument("--soru", default="", help="kararlar ekle: soru")
+    k.add_argument("--secenek", action="append", default=[], help="kararlar ekle: seçenek (2-3, önerilen önde)")
+    k.add_argument("--oneri", default="", help="kararlar ekle: önerilen seçenek")
+    k.add_argument("--gerekce", default="", help="kararlar ekle: önerinin gerekçesi")
+    k.add_argument("--neden", default="", help="kararlar gec: konunun bu projede gereksiz olma nedeni")
+    k.add_argument("--kod", default="", help="dallar ekle: alan kodu KAT-ALAN · maddeler ac: dallar KAT-ALAN,…")
+    k.add_argument("--amac", default="", help="dallar / duzen ekle: dalın ya da klasörün bir cümle amacı")
+    k.add_argument("--kategori-ad", default="", help="dallar ekle: kategori projede yoksa yeni kategorinin adı")
+    k.add_argument("--sablon", action="store_true", help="dallar / test / duzen ekle: şablonun önerilerini ekle")
+    k.add_argument("--alan", default="", help="kur: hattın açılacağı alan · test sor: test iskeletinin alanı (KAT-ALAN)")
+    k.add_argument("--komut", dest="test_komut", default="", help="test ekle: komut (ör. py -3.12 -m unittest discover -s tests)")
+    k.add_argument("--sorgu", default="", help="skill: arama metni (yoksa amaç kararları)")
+    k.add_argument("--dal", default="", help="kapı yalnız bu dallara: kategori ya da alan kodu, virgüllü (dal başına hat)")
+    k.add_argument("--tur", default="", help="indirme ekle: paket | model | dosya | depo · hesap ekle: hesap | anahtar | …")
+    k.add_argument("--maliyet", default="", help='hesap ekle: 0 | "ücretsiz katman" | "20 USD/ay"')
+    k.add_argument("--gizli", default="", help="hesap ekle: ortam değişkeni adları, virgüllü (değer yazılmaz)")
+    k.add_argument("--adres", default="", help="indirme ekle: URL, paket@sürüm, model adı")
+    k.add_argument("--yol", default="", help="indirme kaydet: indirilen dosya / klasör (yh yer indirme <ID> altında)")
+    k.add_argument("--kanit", default="", help="indirme kaydet: paket için kanıt")
+    k.add_argument("--acma", action="store_true", help="maddeler kapat: Obsidian'ı açma, yalnız adresi yaz")
 
     k = alt.add_parser("fikir", help="fikir hattı (§21)")
     k.add_argument("eylem", help='"başlık" | arastir | dogrula | yerlestir | reddet | havuz | liste')
@@ -238,6 +296,8 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
         print(yeniden.uygula(ayar, a.not_adi))
     elif a.komut == "devir":
         print(devir.kart(ayar, a.baglam, a.model, yaz=not a.yazma))
+        if not a.yazma:
+            yerimi.guncelle(ayar)
     elif a.komut == "yer":
         print(dosya.motor(ayar).yer(a.katman, a.id, a.ek))
     elif a.komut == "yayinla":
@@ -252,12 +312,67 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
         else:
             for k in bilgi.kararlar(ayar):
                 print(f"{k.id} ({k.tarih}, {k.kaynak}) {k.soru} → {k.cevap}")
+    elif a.komut == "ders":
+        print(f"ders yazıldı: {bilgi.ders_yaz(ayar, a.baslik, a.belirti, a.sebep, a.cozum, a.yakala)}")
     elif a.komut == "rapor":
         print(bilgi.rapor_ac(ayar, a.id))
     elif a.komut == "anlik":
         print(beyin.anlik_yaz(ayar, a.ad))
     elif a.komut == "fikir":
         return _fikir(a, ayar, fikir)
+    elif a.komut == "faz":
+        from . import faz
+
+        if a.eylem == "ayir":
+            ts = faz.taslak(Path(a.dosya).read_text(encoding="utf-8"), Path(a.dosya).name)
+            if a.cikti:
+                Path(a.cikti).write_bytes((ts + "\n").encode("utf-8"))
+                print(f"taslak: {a.cikti}")
+            else:
+                print(ts)
+        else:
+            oz = faz.uygula(ayar, Path(a.dosya), a.kuru)
+            kms = oz["kilometre"]
+            print(f"{'kuru: ' if a.kuru else ''}{len(kms)} kilometre, {oz['madde']} madde · {', '.join(kms)}")
+    elif a.komut == "kos":
+        from . import kos
+
+        if a.eylem == "sonraki":
+            print(kos.sonraki(ayar, baslat=not a.baslatma))
+        elif a.eylem == "kaydet":
+            if not a.id:
+                raise YhHata("kos kaydet <ID> [--ozet …]")
+            print(kos.kaydet(ayar, a.id, a.ozet))
+        else:
+            print(kos.durum_metni(ayar))
+    elif a.komut == "hat":
+        from . import hat
+
+        if a.eylem == "kur":
+            if not a.alan:
+                raise YhHata("hat kur: --alan <KAT-ALAN> gerekli")
+            ids = hat.kur(ayar, a.alan, dal=a.dal)
+            print(f"hat kuruldu: {ids[0]} + {len(ids) - 1} aşama")
+        if a.eylem == "skill":
+            print(hat.skill_tara(ayar, a.sorgu))
+        elif a.eylem == "benzer":
+            print(hat.benzer(ayar))
+        elif a.eylem == "indirme":
+            print(_hat_indirme(a, ayar, hat))
+        elif a.eylem == "dallar":
+            print(_hat_dallar(a, ayar, hat))
+        elif a.eylem == "kararlar":
+            print(_hat_kararlar(a, ayar, hat))
+        elif a.eylem == "maddeler":
+            print(_hat_maddeler(a, ayar, hat))
+        elif a.eylem == "duzen":
+            print(_hat_duzen(a, ayar, hat))
+        elif a.eylem == "test":
+            print(_hat_test(a, ayar, hat))
+        elif a.eylem == "hesap":
+            print(_hat_hesap(a, ayar, hat))
+        else:
+            print(hat.durum(ayar))
     else:
         return None
     return 0
@@ -313,6 +428,110 @@ def kaynak_bolumu(ayar: Ayar, kimlik: str) -> str:
             parcalar.append(f"--- {belge}:{bas}-{son}\n" + "\n".join(satirlar[bas - 1 : son]))
     metin = "\n".join(parcalar) or f"{m.kod}: kaynak:: yok"
     return metin if len(metin.encode("utf-8")) <= 4096 else metin.encode("utf-8")[:4090].decode("utf-8", errors="ignore") + " …"
+
+
+def _hat_indirme(a: argparse.Namespace, ayar: Ayar, hat: Any) -> str:
+    """`yh hat indirme` (liste) · `indirme ekle "<ad>" --tur --adres` · `indirme kaydet <ID> --yol | --kanit` (MOT-BAS-1d)."""
+    alt = list(a.alt)
+    if not alt:
+        return str(hat.indirme_listesi(ayar))
+    eylem, kalan = alt[0], alt[1:]
+    if eylem == "ekle" and len(kalan) == 1:
+        kod = hat.indirme_ekle(ayar, kalan[0], a.tur, a.adres)
+        return f"{kod} eklendi; onay sorusu kişiye ([?], yh sor bekleyen_sorular)"
+    if eylem == "kaydet" and len(kalan) == 1:
+        return str(hat.indirme_kaydet(ayar, kalan[0], a.yol, a.kanit))
+    raise YhHata('hat indirme [ekle "<ad>" --tur … --adres … | kaydet <ID> --yol …]')
+
+
+def _hat_dallar(a: argparse.Namespace, ayar: Ayar, hat: Any) -> str:
+    """`yh hat dallar` (liste) · `dallar ekle --sablon | "<ad>" --kod KAT-ALAN` · `dallar sor` · `dallar uygula` (MOT-BAS-1e)."""
+    alt = list(a.alt)
+    if not alt:
+        return str(hat.dal_listesi_metni(ayar))
+    eylem, kalan = alt[0], alt[1:]
+    if eylem == "ekle" and a.sablon and not kalan:
+        kodlar = hat.dal_sablondan(ayar)
+        return f"{len(kodlar)} şablon önerisi eklendi: {', '.join(kodlar) or '-'}\n" + str(hat.dal_listesi_metni(ayar))
+    if eylem == "ekle" and len(kalan) == 1:
+        return f"{hat.dal_ekle(ayar, kalan[0], a.kod, a.amac, a.kategori_ad)} eklendi (yh hat dallar)"
+    if eylem == "sor" and not kalan:
+        return str(hat.dal_sor(ayar))
+    if eylem == "uygula" and not kalan:
+        return str(hat.dal_uygula(ayar))
+    raise YhHata('hat dallar [ekle --sablon | ekle "<ad>" --kod KAT-ALAN [--amac …] [--kategori-ad …] | sor | uygula]')
+
+
+def _hat_kararlar(a: argparse.Namespace, ayar: Ayar, hat: Any) -> str:
+    """`yh hat kararlar` (liste) · `ekle <konu> --soru --secenek… --oneri [--gerekce]` · `gec <konu> --neden` · `kapat` ·
+    `istem` (brandkit yoksa örnek tasarım dili istemi) (MOT-BAS-1f)."""
+    alt = list(a.alt)
+    if not alt:
+        return str(hat.kararlar_listesi(ayar))
+    eylem, kalan = alt[0], alt[1:]
+    if eylem == "ekle" and len(kalan) == 1:
+        return str(hat.karar_ekle(ayar, kalan[0], a.soru, a.secenek, a.oneri, a.gerekce))
+    if eylem == "gec" and len(kalan) == 1:
+        return str(hat.karar_gec(ayar, kalan[0], a.neden))
+    if eylem == "kapat" and not kalan:
+        return str(hat.karar_kapat(ayar))
+    if eylem == "istem" and not kalan:
+        return str(hat.tasarim_istemi(ayar))
+    raise YhHata("hat kararlar [ekle <konu> --soru … --secenek … --oneri … | gec <konu> --neden … | kapat | istem]")
+
+
+def _hat_maddeler(a: argparse.Namespace, ayar: Ayar, hat: Any) -> str:
+    """`yh hat maddeler` (liste) · `ac [--kod KAT-ALAN,…]` · `sor` · `kapat [--acma]` (MOT-BAS-1g)."""
+    alt = list(a.alt)
+    if not alt:
+        return str(hat.maddeler_listesi(ayar))
+    if alt == ["ac"]:
+        kodlar = hat.maddeler_ac(ayar, a.kod)
+        return f"{len(kodlar)} dal sıraya girdi: {', '.join(kodlar) or '-'}\n" + str(hat.maddeler_listesi(ayar))
+    if alt == ["sor"]:
+        return str(hat.maddeler_sor(ayar))
+    if alt == ["kapat"]:
+        return str(hat.maddeler_kapat(ayar, ac=not a.acma))
+    raise YhHata("hat maddeler [ac [--kod KAT-ALAN,…] | sor | kapat [--acma]]")
+
+
+def _hat_duzen(a: argparse.Namespace, ayar: Ayar, hat: Any) -> str:
+    """`yh hat duzen` (liste) · `duzen ekle --sablon | "<yol>" --amac …` · `taslak` · `sor` · `uygula` (MOT-BAS-1h)."""
+    eylem, *kalan = a.alt or [""]
+    if not eylem:
+        return str(hat.duzen_listesi(ayar))
+    if eylem == "ekle" and a.sablon:
+        kodlar = hat.duzen_sablondan(ayar)
+        return f"{len(kodlar)} şablon klasörü eklendi: {', '.join(kodlar) or '-'}\n" + str(hat.duzen_listesi(ayar))
+    if eylem == "ekle" and kalan:
+        return f"{hat.duzen_ekle(ayar, kalan[0], a.amac)} eklendi (yh hat duzen)"
+    if eylem == "taslak":
+        return str(hat.duzen_taslak(ayar))
+    if eylem == "sor":
+        return str(hat.duzen_sor(ayar))
+    if eylem == "uygula":
+        return str(hat.duzen_uygula(ayar))
+    raise YhHata('hat duzen [ekle --sablon | ekle "<yol>" [--amac …] | taslak | sor | uygula]')
+
+
+def _hat_test(a: argparse.Namespace, ayar: Ayar, hat: Any) -> str:
+    """`yh hat test` (liste) · `test ekle --sablon | <ad> --komut "…"` · `tanim "<madde>; …"` · `sor [--alan]` · `uygula`
+    (MOT-BAS-1l)."""
+    eylem, *kalan = a.alt or [""]
+    if not eylem:
+        return str(hat.test_listesi(ayar))
+    if eylem == "ekle" and a.sablon:
+        kodlar = hat.test_sablondan(ayar)
+        return f"{len(kodlar)} komut önerisi eklendi: {', '.join(kodlar) or '-'}\n" + str(hat.test_listesi(ayar))
+    if eylem == "ekle" and kalan:
+        return f"{hat.test_ekle(ayar, kalan[0], a.test_komut)} eklendi (yh hat test)"
+    if eylem == "tanim" and kalan:
+        return str(hat.test_tanim(ayar, kalan[0]))
+    if eylem == "sor":
+        return str(hat.test_sor(ayar, a.alan))
+    if eylem == "uygula":
+        return str(hat.test_uygula(ayar))
+    raise YhHata('hat test [ekle --sablon | ekle <ad> --komut "…" | tanim "<madde>; <madde>" | sor [--alan KAT-ALAN] | uygula]')
 
 
 def _fikir(a: argparse.Namespace, ayar: Ayar, fikir: Any) -> int:
@@ -447,6 +666,8 @@ def _calistir(a: argparse.Namespace, ayar: Ayar) -> int:
         print(f"bağlam %{katman.maliyet_yaz(ayar, a.bayt, a.oturum, a.madde)}")
     elif a.komut == "alan":
         print(islem.alan_ac(ayar, a.kod, a.baslik, a.kategori, a.kilometre, a.efor, a.amac))
+    elif a.komut == "kilometre":
+        print(islem.kilometre_ac(ayar, a.ad, a.hedef, a.bitti, a.sira, a.kapi))
     elif a.komut == "simdi":
         print(gorunum.simdi(Harita.yukle(ayar), _otomatik(a)))
     elif a.komut == "sira":
@@ -462,16 +683,19 @@ def _calistir(a: argparse.Namespace, ayar: Ayar) -> int:
     elif a.komut == "basla":
         m = islem.basla(ayar, a.id, _otomatik(a), a.zorla)
         print(f"[/] {m.kod} {m.baslik}")
+        yerimi.guncelle(ayar)
     elif a.komut == "bitti":
         r = islem.bitti(ayar, a.id, a.kanit)
         ek = f" · üst: {', '.join(r['ust'])}" if r["ust"] else ""
         ek += f" · sorun kapandı: {', '.join(r['kapanan_sorun'])}" if r.get("kapanan_sorun") else ""
         print(f"[x] {r['id']} · kanıt: {', '.join(r['tur'])} · doğrulama {r['dogrulama']}{ek}")
+        yerimi.guncelle(ayar)
         for u in r.get("uyari", []):
             print(f"uyarı: {u}")
     elif a.komut == "iptal":
         m = islem.iptal(ayar, a.id, a.neden)
         print(f"[-] {m.kod}")
+        yerimi.guncelle(ayar)
     elif a.komut == "ekle":
         alanlar = {x: getattr(a, x) for x in ("kabul", "boyut", "efor", "oncelik", "kisi", "dosyalar", "dogrulama", "kaynak")}
         bag = [b for b in a.bagimli.split(",") if b.strip()]
@@ -508,3 +732,20 @@ def main(argv: list[str] | None = None) -> int:
     except YhHata as e:
         print(f"yh: {e}", file=sys.stderr)
         return 2
+
+
+def _hat_hesap(a: argparse.Namespace, ayar: Ayar, hat: Any) -> str:
+    """`yh hat hesap` (liste) · `hesap ekle "<ad>" --tur … --maliyet … [--gizli A,B]` · `lisans <SPDX|kapali>` · `sor` ·
+    `uygula` (MOT-BAS-1m)."""
+    eylem, *kalan = a.alt or [""]
+    if not eylem:
+        return str(hat.hesap_listesi(ayar))
+    if eylem == "ekle" and kalan:
+        return f"{hat.hesap_ekle(ayar, kalan[0], a.tur, a.maliyet, a.gizli)} eklendi (yh hat hesap)"
+    if eylem == "lisans" and kalan:
+        return f"{hat.hesap_lisans(ayar, kalan[0])} eklendi (yh hat hesap)"
+    if eylem == "sor":
+        return str(hat.hesap_sor(ayar))
+    if eylem == "uygula":
+        return str(hat.hesap_uygula(ayar))
+    raise YhHata('hat hesap [ekle "<ad>" --tur <tür> --maliyet … [--gizli AD,…] | lisans <SPDX|kapali> | sor | uygula]')

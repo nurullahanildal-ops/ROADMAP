@@ -23,10 +23,26 @@ Amaç: Claude Code eklentisi, /yh, kancalar, projeme kur (§12, §22; Y4).
     - kanit:: test 107/107; test_eklenti.KesifTesti; ölçüm: VAREZ keşfi 3,6 sn, git status aynı, özet 2793 bayt
   - [x] **1f** Keşif katmanı: kod haritası (graphify / stdlib), sıcak noktalar, taban, `etki` niyeti [id:: ekl-kur-1f] ^ekl-kur-1f
     - kanit:: test 107/107; test_eklenti (kod haritası karmalı, etki, taban --onay)
-  - [ ] **1g** .claude-plugin/plugin.json + kişinin kurulumu (`/plugin marketplace add`, `/plugin install`) [id:: ekl-kur-1g] ^ekl-kur-1g
+  - [x] **1g** .claude-plugin/plugin.json + kişinin kurulumu (`/plugin marketplace add`, `/plugin install`) [id:: ekl-kur-1g] ^ekl-kur-1g
     - kisi:: el
+    - kanit:: kişi: kullanıcı düzeyi kurulum onayı 2026-11-26; dosya: kur_kullanici.py
   - [ ] **1h** İki gerçek oturum `/yh` ile madde kapattı [id:: ekl-kur-1h] ^ekl-kur-1h
     - kisi:: el
+  - [x] **1i** /yh boş = devam, /yh <not> = önceki çıktıya ek, /yh-fikir <not> = soru turu + yerleştir [id:: ekl-kur-1i] ^ekl-kur-1i
+    - kabul:: komut dosyaları + süzgeç --konu fikir (maddesiz SOR) + test
+    - dosyalar:: commands/yh.md, commands/yh-fikir.md, motor/yolharitasi/suzgec.py
+    - kaynak:: kisi
+    - kanit:: test 117 koşu: 116 OK + test_kendi_haritasi (son Biten kanıtı kişi: idi; bu kapanışla düzelir); test_suzgec.test_fikir_sorusu_maddesiz; ruff temiz; mypy temiz; dosya: commands/yh.md, commands/yh-fikir.md, ~/.claude/commands kuruldu
 - [ ] **2** Y8 Kademe 2–3 sürücüler (VS Code döngüsü, gece operatörü) + VAREZ DEV → fikir hattı [id:: ekl-kur-2] [dependsOn:: ekl-kur-1] ^ekl-kur-2
   - kisi:: karar
   - kabul:: ayrı onay
+- [ ] **3** Çok proje / çok oturum: hangi kaldığımız yer (yer imi, seçim kuralı, ipucu, oturum başına [/], tam komut) [id:: ekl-kur-3] ^ekl-kur-3
+  - kabul:: VAREZ'de açılan yeni sohbet yol-haritasi'ndeki yarım işi görür; iki aday varsa gerekçeli tek öneri; iki oturum farklı alanda paralel
+  - kaynak:: kisi
+  - [x] **3a** Yer imi: devir kartı ~/.yolharitasi/yerimleri.jsonl'e de yazılır (proje, madde, oturum, zaman, commit'lenmemiş sayısı); kaldigimiz_yer bütün projeleri görür [id:: ekl-kur-3a] ^ekl-kur-3a
+    - kanit:: test 132/132 (test_yerimi 3/3: öteki projedeki yarım iş kaldigimiz_yer + açılış kancasında, eski yer imi harita yeniden okunarak elenir, bozuk satır / eksik klasör); ruff + mypy temiz; ölçüm: VAREZ açılış kancası 'diğer: yol-haritasi › EKL-KUR-3a' gösterdi, 0,4 sn; dosya: motor/yolharitasi/yerimi.py
+  - [x] **3b** Seçim kuralı: commit'lenmemiş yarım iş > açılan projenin [/] işi > son devir > en çok iş açan; tek öneri + 'Diğer:' satırı [id:: ekl-kur-3b] ^ekl-kur-3b
+    - kanit:: test 134/134 (tests/test_yerimi.py: sec() kural 1-4, tek Öneri + Diğer); commit'lenmemiş, commit yok
+  - [ ] **3c** İpucu: /yh <ID> | <proje> | <proje>:<ID> | <alan ya da kategori adı> seçimi doğrudan yapar [id:: ekl-kur-3c] ^ekl-kur-3c
+  - [ ] **3d** Oturum başına tek [/]: [/] maddeye oturum kimliği; farklı alanda paralel, aynı alan / dosyada çakışma reddi; yalnız sahibi kapanmış iş devralınır [id:: ekl-kur-3d] ^ekl-kur-3d
+  - [ ] **3e** Devir kartı 'Yaz' satırı tam komut: /yh <ID>, başka projede /yh <proje>:<ID> [id:: ekl-kur-3e] ^ekl-kur-3e

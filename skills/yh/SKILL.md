@@ -20,7 +20,7 @@ Komut: `py -3.12 <bu skill'in iki üst klasörü>/yh.py <komut>` (aşağıda kı
 7. Kişiye soru sormadan önce süzgeç: `yh sor --kisiye "<soru>" --dugum <ID> --secenek a --secenek b --oneri a [--tur <etiket>]`.
    CEVAP / OTONOM gelirse sorma; SOR gelirse madde `[?]` olur, iş başka maddeyle sürer. Sorular toplu sorulur (`yh sor bekleyen_sorular`).
 8. Kişinin cevabı: `yh cevap <ID> "<cevap>" [--kapsam alan|proje|hepsi]`. Aynı soru bir daha sorulmaz.
-9. Yeni fikir: `yh fikir "başlık"` → araştır (merdiven: reference/fikir.md) → `yh fikir dogrula F-NNNN` → `yh fikir yerlestir F-NNNN`.
+9. Yeni fikir (`/yh-fikir <not>`): eksikler için soru turu (süzgeç `--konu fikir`) → `yh fikir "başlık"` → araştır (merdiven: reference/fikir.md) → `yh fikir dogrula F-NNNN` → `yh fikir yerlestir F-NNNN`.
 10. Oturum sonunda `yh devir` çıktısını **olduğu gibi** cevabın sonuna koy. Kartı kendin yazma.
 
 CLAUDE.md'deki kurallar (§8 onay, push, gizli dosya, korunan yollar) geçerlidir; burada tekrar edilmez.
@@ -34,7 +34,7 @@ CLAUDE.md'deki kurallar (§8 onay, push, gizli dosya, korunan yollar) geçerlidi
 ## Komutlar
 
 `simdi` · `sira` · `goster <ID>` · `basla [ID]` · `bitti <ID> --kanit` · `iptal <ID> --neden` · `ekle` · `sorun` · `kapat <S-ID>` ·
-`cevap` · `bagla` · `oncelik` · `yeniden` / `uygula` · `devir` · `yer <katman> <ID>` · `yayinla` · `plan` · `karar` · `rapor` ·
+`cevap` · `bagla` · `oncelik` · `yeniden` / `uygula` · `hat kur|durum|skill|benzer|indirme` (başlangıç hattı, kod kapısı) · `kos sonraki|kaydet|durum` (plan yürütücü, `/yh-kos`, `reference/kos.md`) · `kilometre` · `faz ayir|uygula` (fazlı prompt, `reference/hat.md`) · `devir` · `yer <katman> <ID>` · `yayinla` · `plan` · `karar` · `rapor` ·
 `anlik` · `fikir …` · `uret` · `ac` (Obsidian Roadmap) · `katman` · `saglik [--cift]` · `dogrula`
 
-Ayrıntı yalnız gerekince: `reference/bicim.md` (madde biçimi), `siralama.md`, `beyin.md`, `devir.md`, `dosya.md`, `fikir.md`.
+Ayrıntı yalnız gerekince: `reference/bicim.md` (madde biçimi), `siralama.md`, `beyin.md`, `devir.md`, `dosya.md`, `fikir.md`, `hat.md`, `kos.md`.

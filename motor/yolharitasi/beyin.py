@@ -12,7 +12,7 @@ from typing import Any
 from . import fikir as fikir_mod
 from . import git, katman, kesif, olay
 from .ayar import Ayar
-from .bicim import BITMIS, Madde, link_adi
+from .bicim import BITMIS, Madde
 from .bilgi import kararlar
 from .dosya import motor as dosya_motoru
 from .harita import Harita
@@ -111,7 +111,7 @@ def kaldigimiz_yer(ayar: Ayar, h: Harita, arg: str, dogrula: bool = False, imlec
     st: list[str] = []
     if m is None:
         i = imlec(h)
-        return "Kayıt yok." + (f" Sıradaki: {i.kod} {i.baslik}" if i else "")
+        return "\n".join(["Kayıt yok." + (f" Sıradaki: {i.kod} {i.baslik}" if i else ""), *_diger_projeler(ayar)])
     kapandi = h.etkin(m) == "x" and (bool(m.deger("kanit")) or not m.yaprak)
     if kapandi and dogrula and m.alanlar.get("dogrulama"):
         from .kanit import komut_calistir
@@ -155,7 +155,22 @@ def kaldigimiz_yer(ayar: Ayar, h: Harita, arg: str, dogrula: bool = False, imlec
     sahipsiz_sayi = len([d for d in degisen if not any(d in v or any(d.startswith(p) for p in v) for v in sahibi.values())])
     if sahipsiz_sayi and ayar.harita.name not in " ".join(degisen):
         st.append(f"! {sahipsiz_sayi} sahipsiz değişiklik (yh sor sahipsiz)")
+    st[1:1] = _diger_projeler(ayar)  # kesilmesin: ilk satırın hemen altı
     return _sinirla("\n".join(st))
+
+
+def _diger_projeler(ayar: Ayar, en_cok: int = 1) -> list[str]:
+    """Başka projedeki iş (yer imi, EKL-KUR-3a/3b): seçim kuralı başka projeyi seçtiyse tek 'Öneri:', kalanı 'Diğer:'."""
+    from . import yerimi
+
+    secim = yerimi.sec(ayar)
+    digerleri = yerimi.digerleri(ayar)
+    satirlar: list[str] = []
+    if secim and Path(secim[0]["kok"]).resolve() != ayar.kok.resolve():
+        k, kural = secim
+        satirlar.append(f"Öneri: {yerimi.satir(k)} — {yerimi.NEDEN[kural]}")
+        digerleri = [d for d in digerleri if d["kok"] != k["kok"]]
+    return [*satirlar, *[f"Diğer: {yerimi.satir(k)}" for k in digerleri[:en_cok]]]
 
 
 def siradaki(ayar: Ayar, h: Harita, arg: str) -> str:
@@ -296,7 +311,7 @@ def ilerleme(ayar: Ayar, h: Harita, arg: str) -> str:
         toplam_b, toplam_t = toplam_b + b, toplam_t + len(yap)
         yap_ = sum(1 for m in yap if m.kutu == "/")
         satirlar.append(f"- {k.ad}: %{100 * b // len(yap)} ({b} / {len(yap)})" + (" · yapılıyor" if yap_ else ""))
-    kms = sorted({link_adi(n.on_str("kilometre")) for n in h.notlar if n.on_str("kilometre")})
+    kms = list(h.kilometre_bilgi())
     for km in kms:
         b, t = kilometre_yuzde(h, km)
         satirlar.append(f"- {km}: %{100 * b // t if t else 0} ({b} / {t})")
@@ -404,11 +419,19 @@ def benzer(ayar: Ayar, h: Harita, arg: str) -> str:
     if desen:
         for p in sorted(ayar.kok.glob(desen))[:400]:
             adaylar.append((benzerlik(arg, p.stem.replace("-", " ")), f"plan {p.relative_to(ayar.kok).as_posix()}"))
-    beyin = ayar.ham.get("baglayicilar", {}).get("beyin")
-    if beyin and (Path(str(beyin)) / "00_INDEX.md").is_file():
-        for s in (Path(str(beyin)) / "00_INDEX.md").read_text(encoding="utf-8").splitlines():
-            if s.startswith("- "):
-                adaylar.append((benzerlik(arg, s), f"BEYİN {s[2:80]}"))
+    for ad, etiket in (("beyin", "BEYİN"), ("hafiza", "hafıza")):
+        kok = ayar.baglayici(ad)
+        if not kok or not kok.is_dir():
+            continue
+        indeks = kok / "00_INDEX.md"
+        if indeks.is_file():
+            for s in indeks.read_text(encoding="utf-8", errors="replace").splitlines():
+                if s.startswith("- "):
+                    adaylar.append((benzerlik(arg, s), f"{etiket} {s[2:80]}"))
+        else:
+            for p in sorted(kok.rglob("*.md"))[:400]:
+                if p.name != "MEMORY.md":
+                    adaylar.append((benzerlik(arg, p.stem.replace("-", " ")), f"{etiket} {p.relative_to(kok).as_posix()}"))
     iyi = [m for p, m in sorted(adaylar, key=lambda x: -x[0]) if p >= 0.25][:8]
     return _sinirla("\n".join(f"- {x}" for x in iyi) if iyi else "Benzer kayıt yok.")
 

@@ -27,3 +27,25 @@ Amaç: sorgulama beyni, devir kartı, dosya yeri ve fikir hattı (§8–§10, §
   - [x] **1g** Fikir hattı (§21): kart, merdiven alanları, `dogrula` + GitHub doğrulaması, `yerlestir` [id:: mot-bey-1g] ^mot-bey-1g
     - kabul:: uydurma depo adı dogrula'da yakalanır
     - kanit:: test 81/81; test_fikir (aşamalar, uydurma depo, yerleştirme)
+- [x] **2** Ürün hafızası: dersler depo içinde, BEYİN isteğe bağlı (F-0002) [id:: mot-bey-2] ^mot-bey-2
+  - kaynak:: [[F-0002 Ürün hafızası dersler depo içinde, BEYİN isteğe ba]]
+  - [x] **2a** `ders_baglari` / `sor benzer`: `[baglayicilar] hafiza` ve `beyin` proje köküne göre çözülür; hafiza dizini `sor benzer`'e girer (test) [id:: mot-bey-2a] ^mot-bey-2a
+    - kaynak:: [[F-0002 Ürün hafızası dersler depo içinde, BEYİN isteğe ba]]
+    - kanit:: test 136/136; ruff + mypy temiz; test_cizim.test_hafiza_goreli_yol_ve_benzer; commit yok (kişi onayı bekliyor)
+  - [x] **2b** `yh ders ekle` (BEYİN'siz): not + `00_INDEX.md` satırı, LF; BEYİN'e yazmaz (K-0012) (test) [id:: mot-bey-2b] ^mot-bey-2b
+    - kaynak:: [[F-0002 Ürün hafızası dersler depo içinde, BEYİN isteğe ba]]
+    - kanit:: test 137/137; ruff + mypy temiz; test_cizim.test_ders_ekle_beyinsiz (LF, dizin satırı, BEYIN'e yazmaz); commit yok
+  - [x] **2c** Bu depoya `[baglayicilar] hafiza` + ilk dersler: heredoc ters bölü yarılanması, Write CRLF, `--kanit "dosya: …"` yolu, VAREZ R-109 tuzakları, süzgeç `--konu fikir` [id:: mot-bey-2c] ^mot-bey-2c
+    - kaynak:: [[F-0002 Ürün hafızası dersler depo içinde, BEYİN isteğe ba]]
+    - kanit:: test 137/137; ders bağı 4; dosya: yol-haritasi/hafiza/00_INDEX.md; 5 ders LF, hafiza ayarı .yolharitasi.toml'da
+  - [x] **2d** `yh-kur`: her projede `hafiza/` + ayar satırı; var olan klasöre dokunmaz (test) [id:: mot-bey-2d] ^mot-bey-2d
+    - kaynak:: [[F-0002 Ürün hafızası dersler depo içinde, BEYİN isteğe ba]]
+    - kanit:: test 140/140; ruff + mypy temiz; test_dogrula.InitTesti (yeni kurulum hafiza + 00_INDEX + ders yaz, var olan ayara satır, var olan klasöre dokunmaz, baglayicisiz ayara bölüm); commit yok
+  - [x] **2e** TASARIM §21 + ders bağları satırı güncellenir; CLAUDE.md hafıza kuralı farkı kişiye (onaya) [id:: mot-bey-2e] ^mot-bey-2e
+    - kaynak:: [[F-0002 Ürün hafızası dersler depo içinde, BEYİN isteğe ba]]
+    - soru:: Depo CLAUDE.md'ye hafıza kuralı satırı eklensin mi: 'Hafıza: dersler yol-haritasi/hafiza/ (yh ders ekle); BEYİN yalnız okunur, yazılmaz (K-0012). Hata çözülünce ya da yöntem oturunca ders yazılır.'
+    - secenek:: ekle
+    - secenek:: ekleme
+    - oneri:: ekle
+    - karar:: K-0016
+    - kanit:: test 140/140; dosya: CLAUDE.md (Hafıza satırı, LF); TASARIM §3 ayar + §7 + §14 + §23 ders bağları satırı; kişi: ekle (K-0016); commit yok

@@ -48,10 +48,12 @@ def baslangic(girdi: dict[str, Any]) -> dict[str, Any] | None:
     if s["acik_sorun"]:
         ek.append(f"{s['acik_sorun']} açık sorun")
     satirlar = [yer[0], next((x for x in yer[1:] if x.startswith(("Sıradaki", "Sırada"))), "")]
+    diger = next((x.split(": ", 1)[1] for x in yer if x.startswith(("Öneri: ", "Diğer: "))), "")
     satirlar.append(
         f"{ayar.ad} %{100 * s['biten'] // s['toplam'] if s['toplam'] else 0}"
         + (f" · {' · '.join(ek)}" if ek else "")
         + " · /yh ile sürer"
+        + (f" · diğer: {diger}" if diger else "")
     )
     metin = "\n".join(x for x in satirlar if x)[:600]
     return {

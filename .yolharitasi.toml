@@ -42,3 +42,6 @@ planlar = "docs/*.md"
 test = "py -3.12 -m unittest discover -s tests -t ."
 lint = "uvx ruff check ."
 tip = "uvx mypy motor"
+
+[baglayicilar]
+hafiza = "yol-haritasi/hafiza"

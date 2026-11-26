@@ -136,11 +136,12 @@ def simdi_md(h: Harita, otomatik: bool = False) -> str:
 
 
 def uret(ayar: Ayar, otomatik: bool = False, maddeler: bool = False) -> list[Path]:
-    """SIMDI.md + Roadmap.md + Bitiş.md + Harita.canvas + 00 Proje Tanıtımı.md (§11.4)."""
+    """SIMDI.md + Roadmap.md + Bitiş.md + Harita.canvas + 00 Proje Tanıtımı.md (§11.4). Hattın `maddeler` aşaması
+    başladıysa (MOT-BAS-1g) Harita.canvas alt dal seviyesini her üretimde taşır."""
     from . import cizim
 
     with olay.Kilit(ayar.durum_dizini):
         h = Harita.yukle(ayar)
         yol = ayar.harita / "SIMDI.md"
         not_yaz(yol, simdi_md(h, otomatik).split("\n"))
-        return [yol, *cizim.uret(ayar, h, maddeler)]
+        return [yol, *cizim.uret(ayar, h, maddeler or cizim.agac_maddeli(h))]

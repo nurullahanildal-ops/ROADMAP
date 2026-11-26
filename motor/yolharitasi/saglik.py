@@ -26,6 +26,7 @@ YH_BLOGU = [
     "- Sıradaki iş / kaldığımız yer / sonraki oturum / dosya yeri: `/yh` ve `yh` komutları; ayrıntı skill'de, burada"
     " tekrar edilmez.",
     "- Oturum sonunda `yh devir` kartı olduğu gibi konur.",
+    "- Hata çözülünce ya da yöntem oturunca `yh ders ekle` (projenin `hafiza/` klasörü); BEYİN bağlıysa yalnız okunur.",
     BLOK_SON,
 ]
 

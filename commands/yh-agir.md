@@ -1,6 +1,6 @@
 ---
 description: Yol haritası (ağır iş, Opus) — /yh ile aynı akış
-argument-hint: "[ID | sorular | pano]"
+argument-hint: "[boş = devam | ID | sorular | pano | fikir <not> | <ek not>]"
 model: opus
 ---
 
