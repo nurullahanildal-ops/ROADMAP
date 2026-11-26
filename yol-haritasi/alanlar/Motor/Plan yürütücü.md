@@ -191,11 +191,12 @@ Amaç: Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar dur
     - oncelik:: P0
     - dosyalar:: motor/yolharitasi/kos.py,tests/test_kos.py,skills/yh/reference/kos.md
     - kanit:: claude_calistir komutuna --strict-mcp-config --disable-slash-commands --tools Read,Edit,Write,Bash,Grep,Glob eklendi ([kos] hafif=true varsayılan, false eski); --bare yok. test_hafif_bayraklar_komutta + sur testi bayrakları doğrular; 234 test OK, ruff + mypy temiz. DOĞRULANMADI: gerçek tek maddede ilk çağrı açılış token'ı önce/sonra (ağ+maliyet, kişi başlatır). yh bu oturumda çalışır.
-  - [ ] **23c** Okuma kuralları sözleşmede: fikir / alan notu cat edilmez (yh goster); önce grep -n, sonra en çok 60 satır sed; 300 satırdan büyük dosya bütün okunmaz; test çıktısı -q | tail -20 [id:: mot-kos-23c] ^mot-kos-23c
+  - [x] **23c** Okuma kuralları sözleşmede: fikir / alan notu cat edilmez (yh goster); önce grep -n, sonra en çok 60 satır sed; 300 satırdan büyük dosya bütün okunmaz; test çıktısı -q | tail -20 [id:: mot-kos-23c] ^mot-kos-23c
     - kabul:: SOZLESME (kos.py) ve kos.md aynı kuralları taşır; sözleşme testi geçer
     - boyut:: S
     - oncelik:: P0
     - dosyalar:: motor/yolharitasi/kos.py,skills/yh/reference/kos.md,commands/yh-kos.md,tests/test_kos.py
+    - kanit:: test: tests.test_kos 41/41 OK (yeni test_sozlesme_okuma_kurallari_kos_md_ile_ayni); ruff + mypy temiz; dosya: motor/yolharitasi/kos.py
   - [ ] **23d** Paket bağlamı motordan: kos sonraki paketine ilgili TASARIM § özeti, kod haritasından maddenin dosyalarındaki fonksiyonların dosya:satır yerleri ve kaynak fikrin kısa özeti girer; alt ajan keşif okuması yapmaz [id:: mot-kos-23d] ^mot-kos-23d
     - kabul:: paket ≤ 4 KB kalır; paket testi bölümleri doğrular; gerçek bir maddede 23a ölçümüyle okuma çağrısı ve girdi token'ı öncekinden az
     - boyut:: M

@@ -98,4 +98,6 @@ yerden sürer.
 - Yasak: commit, push, ağ, paket kurulumu, korunan yollar (`CLAUDE.md`, `.claude/`), maddenin dosyaları dışına yazma
   (yeni test dosyası serbest), başka ajan başlatma, kişiye soru (soru gerekiyorsa `yh sor --kisiye … --dugum <ID>` ve dur).
 - Yeni iş bulunursa `yh ekle <alan> "başlık" --bulundu <ID>`.
+- Okuma: fikir / alan notu cat edilmez (`yh goster`); önce `grep -n`, sonra en çok 60 satır `sed`; 300 satırdan büyük dosya bütün
+  okunmaz; test çıktısı `-q | tail -20`.
 - Çıkış en çok 5 satır: `durum: bitti | kapanmadı | soru`, değişen dosyalar, kanıt, varsa bulunan iş / engel.

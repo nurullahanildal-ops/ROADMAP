@@ -748,6 +748,21 @@ class KosTesti(KasaTesti):
         k = [o for o in olay.oku(self.ayar.durum_dizini) if o.get("olay") == "kos_kaydet"][-1]
         self.assertEqual((k["arac"], k["token"]), (2, 335))
 
+    def test_sozlesme_okuma_kurallari_kos_md_ile_ayni(self) -> None:
+        md = (Path(kos.__file__).resolve().parents[2] / "skills" / "yh" / "reference" / "kos.md").read_text(
+            encoding="utf-8"
+        )
+        md = re.sub(r"\s+", " ", md)
+        sozlesme = re.sub(r"\s+", " ", kos.SOZLESME)
+        for parca in (
+            "fikir / alan notu cat edilmez (`yh goster`)",
+            "önce `grep -n`, sonra en çok 60 satır `sed`",
+            "300 satırdan büyük dosya bütün okunmaz",
+            "test çıktısı `-q | tail -20`",
+        ):
+            self.assertIn(parca, sozlesme)
+            self.assertIn(parca, md)
+
     def test_sur_gece_dali_kapali_ya_da_git_yok(self) -> None:
         self.assertIsNone(kos.gece_dali(self.ayar), "git deposu değil: sessiz")
         self._git("init", "-q", "-b", "main")

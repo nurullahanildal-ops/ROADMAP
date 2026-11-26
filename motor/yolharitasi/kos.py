@@ -716,6 +716,8 @@ SOZLESME = (
     "- Yasak: commit, push, ağ, paket kurulumu, korunan yollar, maddenin dosyaları dışına yazma, başka ajan başlatma, "
     "kişiye soru (gerekirse `yh sor --kisiye … --dugum <ID>` ve dur).\n"
     '- Yeni iş: `yh ekle <alan> "başlık" --bulundu <ID>`.\n'
+    "- Okuma: fikir / alan notu cat edilmez (`yh goster`); önce `grep -n`, sonra en çok 60 satır `sed`; "
+    "300 satırdan büyük dosya bütün okunmaz; test çıktısı `-q | tail -20`.\n"
     "- Çıkış en çok 5 satır: `durum: bitti | kapanmadı | soru`, değişen dosyalar, kanıt, bulunan iş / engel."
 )
 
