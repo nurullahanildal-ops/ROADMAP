@@ -63,6 +63,14 @@ kalmaz (her oturum taze). `TEKRAR`da model / efor `kaydet` çıktısındaki değ
   `[kos] gece_dali = false`. Ana dalda commit yine kişiye sorulur.
 - Sınır: `kos sur` gerçek claude çağırır (ağ + maliyet); kişi başlatır.
 
+## Ölçüm (MOT-KOS-23a)
+
+`kos kaydet` madde başına iki sayıyı olaya (`kos_kaydet` / `kos_deneme`) yazar: `arac` (araç çağrısı sayısı) ve `token` (toplam girdi: input + cache okuma + cache yazma). `yh kos durum` son ölçümü, gece raporu madde başına `- Ölçüm <kod>: …` satırını gösterir.
+
+- Gece sürücüsü (`claude -p --output-format stream-json`): `result` olayının `usage`ı; yoksa asistan iletilerinin `usage`ı ileti kimliğiyle tekilleştirilip toplanır. Araç sayısı `tool_use` kimliğiyle tekildir.
+- Sohbet içi alt ajan: `kaydet`, `CLAUDE_CODE_SESSION_ID` oturumunun `<oturum>/subagents/*.jsonl` dosyalarından, madde başladıktan sonra yazılanları toplar.
+- Okunamazsa olaya `olcum: ölçülemedi` yazılır; sayı uydurulmaz. DOĞRULANMADI: `subagents/` dizin yolu ve satır biçimi gerçek kayıtla sınanmadı (testte sahte kayıt); `result.usage` toplamı gerçek çıktıyla karşılaştırılmadı.
+
 ## Durma
 
 `kisi::`, §8 onayı, korunan yol, kişi kategorisi, plan / dal / kod kapısı, süzgeçten SOR (`[?]`), ikinci başarısız deneme,

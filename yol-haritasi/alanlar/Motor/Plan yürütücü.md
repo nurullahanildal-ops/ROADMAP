@@ -179,11 +179,12 @@ Amaç: Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar dur
     - kabul:: iki hesap iki satır; okunma zamanı eskiyse (5 saatten eski) 'bayat' yazar; testli
 - [ ] **23** Token tasarrufu: alt ajan / claude -p oturumu daha az okusun (ölçüm 2026-11-27: açılış ~45K token; büyük madde 62-102 çağrı, bağlam 150-178K, madde başına 7-14M girdi token) [id:: mot-kos-23] ^mot-kos-23
   - kabul:: madde başına toplam girdi token ölçülür; aynı boy maddede önceki ölçüme göre belirgin düşüş kanıtla yazılır
-  - [ ] **23a** Ölçüm: kos kaydet madde başına araç çağrısı sayısını ve toplam girdi token'ını (input + cache okuma + cache yazma) olaya yazar; kos durum ve gece raporu gösterir [id:: mot-kos-23a] ^mot-kos-23a
+  - [x] **23a** Ölçüm: kos kaydet madde başına araç çağrısı sayısını ve toplam girdi token'ını (input + cache okuma + cache yazma) olaya yazar; kos durum ve gece raporu gösterir [id:: mot-kos-23a] ^mot-kos-23a
     - kabul:: claude -p yolunda stream-json usage'tan, sohbet içi alt ajanda subagents/*.jsonl'den okunur; okunamazsa 'ölçülemedi' yazar, uydurmaz; testli (sahte çıktı)
     - boyut:: M
     - oncelik:: P0
     - dosyalar:: motor/yolharitasi/kos.py,tests/test_kos.py,skills/yh/reference/kos.md
+    - kanit:: test 233/233 (4 yeni: stream-json ayrıştırma, sur→olay/durum/rapor, ölçülemedi, subagents jsonl); ruff + mypy temiz; dosya: motor/yolharitasi/kos.py, tests/test_kos.py, skills/yh/reference/kos.md
   - [ ] **23b** Hafif claude -p oturumu: claude_calistir --strict-mcp-config --disable-slash-commands --tools Read,Edit,Write,Bash,Grep,Glob ile başlatır ([kos] hafif = true varsayılan); --bare kullanılmaz (yalnız ANTHROPIC_API_KEY, abonelik girişi çalışmaz) [id:: mot-kos-23b] ^mot-kos-23b
     - kabul:: komut testte bayrakları içerir; gerçek tek maddede ilk çağrının açılış token'ı önce/sonra kanıtta (ölçüm ağ + maliyet: kişi başlatır, yoksa DOĞRULANMADI yazılır); yh bu oturumda çalışır
     - boyut:: S

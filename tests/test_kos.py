@@ -623,6 +623,108 @@ class KosTesti(KasaTesti):
         kos.sur(self.ayar, calistir=sahte)
         self.assertEqual(self._git("rev-parse", "--abbrev-ref", "HEAD"), dal, "gece dalındaysa yeni dal açılmaz")
 
+    def _akis(self, tokenli: bool = True) -> str:
+        satir = [
+            {"type": "system", "subtype": "init"},
+            {
+                "type": "assistant",
+                "message": {
+                    "id": "m1",
+                    "usage": {
+                        "input_tokens": 10,
+                        "cache_read_input_tokens": 100,
+                        "cache_creation_input_tokens": 5,
+                        "output_tokens": 9,
+                    },
+                    "content": [{"type": "tool_use", "id": "t1", "name": "Read"}],
+                },
+            },
+            {
+                "type": "assistant",
+                "message": {
+                    "id": "m1",
+                    "usage": {"input_tokens": 10, "cache_read_input_tokens": 100, "cache_creation_input_tokens": 5},
+                    "content": [{"type": "tool_use", "id": "t2", "name": "Bash"}],
+                },
+            },
+            {
+                "type": "assistant",
+                "message": {
+                    "id": "m2",
+                    "usage": {"input_tokens": 20, "cache_read_input_tokens": 200, "cache_creation_input_tokens": 0},
+                    "content": [{"type": "text", "text": "x"}],
+                },
+            },
+        ]
+        if tokenli:
+            satir.append(
+                {
+                    "type": "result",
+                    "result": "durum: bitti",
+                    "usage": {
+                        "input_tokens": 30,
+                        "cache_read_input_tokens": 300,
+                        "cache_creation_input_tokens": 5,
+                        "output_tokens": 99,
+                    },
+                }
+            )
+        return "\n".join(json.dumps(o) for o in satir) + "\n"
+
+    def test_kullanim_ayikla_stream_json(self) -> None:
+        self.assertEqual(
+            kos.kullanim_ayikla(self._akis()), {"arac": 2, "token": 335}, "result.usage toplamı, aynı araç kimliği bir kez"
+        )
+        self.assertEqual(
+            kos.kullanim_ayikla(self._akis(False)), {"arac": 2, "token": 335}, "result yoksa ileti kimliğiyle tekil toplam"
+        )
+        self.assertIsNone(kos.kullanim_ayikla("düz metin\nçıktı"), "okunamazsa None, uydurma yok")
+        self.assertIsNone(kos.kullanim_ayikla('{"type": "result", "result": "x"}\n'), "asistan iletisi yok: ölçülemedi")
+
+    def test_sur_olcumu_olaya_durum_ve_rapora_yazar(self) -> None:
+        from yolharitasi import olay
+
+        def sahte(ayar, istem, model, efor):  # type: ignore[no-untyped-def]
+            m = self.harita().madde(self.bir)
+            if m.kutu == "/":
+                islem.bitti(self.ayar, self.bir, "test 1/1")
+                return 0, self._akis()
+            return 0, "olcum yok"
+
+        kos.sur(self.ayar, calistir=sahte, dal_ac=False, azami=1)
+        k = [o for o in olay.oku(self.ayar.durum_dizini) if o.get("olay") == "kos_kaydet" and o.get("id") == self.bir][0]
+        self.assertEqual((k["arac"], k["token"]), (2, 335))
+        self.assertIn("2 araç çağrısı · 335 girdi token", kos.durum_metni(self.ayar))
+        self.assertIn(
+            f"- Ölçüm {self.kod(self.bir)}: 2 araç çağrısı · 335", kos.rapor_yolu(self.ayar).read_text(encoding="utf-8")
+        )
+
+    def test_kaydet_olculemezse_yazar_uydurmaz(self) -> None:
+        from yolharitasi import olay
+
+        kos.sonraki(self.ayar)
+        islem.bitti(self.ayar, self.bir, "test 1/1")
+        kos.kaydet(self.ayar, self.bir, "durum: bitti")
+        k = [o for o in olay.oku(self.ayar.durum_dizini) if o.get("olay") == "kos_kaydet"][-1]
+        self.assertEqual(k.get("olcum"), "ölçülemedi")
+        self.assertNotIn("arac", k)
+        self.assertNotIn("token", k)
+        self.assertIn("ölçülemedi", kos.durum_metni(self.ayar))
+
+    def test_kaydet_alt_ajan_jsonl_okur(self) -> None:
+        from yolharitasi import olay
+
+        proje = self.ev / "projects" / re.sub(r"[^A-Za-z0-9]", "-", str(self.ayar.kok))
+        (proje / "oturum1" / "subagents").mkdir(parents=True)
+        (proje / "oturum1.jsonl").write_text("{}\n", encoding="utf-8")
+        kos.sonraki(self.ayar)
+        (proje / "oturum1" / "subagents" / "agent-a.jsonl").write_text(self._akis(False), encoding="utf-8")
+        islem.bitti(self.ayar, self.bir, "test 1/1")
+        with mock.patch.dict(os.environ, {"CLAUDE_CODE_SESSION_ID": "oturum1"}):
+            kos.kaydet(self.ayar, self.bir, "durum: bitti")
+        k = [o for o in olay.oku(self.ayar.durum_dizini) if o.get("olay") == "kos_kaydet"][-1]
+        self.assertEqual((k["arac"], k["token"]), (2, 335))
+
     def test_sur_gece_dali_kapali_ya_da_git_yok(self) -> None:
         self.assertIsNone(kos.gece_dali(self.ayar), "git deposu değil: sessiz")
         self._git("init", "-q", "-b", "main")

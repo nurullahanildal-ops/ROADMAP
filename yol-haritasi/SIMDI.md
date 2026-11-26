@@ -1,17 +1,17 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %52 (88 / 168 yaprak) · güncellendi 2026-11-27T01:15:20+03:00
+yol-haritasi · %52 (89 / 168 yaprak) · güncellendi 2026-11-27T01:19:06+03:00
 
-▶ **[[Plan yürütücü#^mot-kos-23a|MOT-KOS-23a]]** Ölçüm: kos kaydet madde başına araç çağrısı sayısını ve toplam girdi token'ını (input + cache okuma + cache yazma) olaya yazar; kos durum ve gece raporu gösterir · sırada
-  Motor › Plan yürütücü › 23 › 23a
+▶ **[[Plan yürütücü#^mot-kos-23b|MOT-KOS-23b]]** Hafif claude -p oturumu: claude_calistir --strict-mcp-config --disable-slash-commands --tools Read,Edit,Write,Bash,Grep,Glob ile başlatır ([kos] hafif = true varsayılan); --bare kullanılmaz (yalnız ANTHROPIC_API_KEY, abonelik girişi çalışmaz) · sırada
+  Motor › Plan yürütücü › 23 › 23b
 
 ## Sırada
 
-1. [[Plan yürütücü#^mot-kos-23a|MOT-KOS-23a]] Ölçüm: kos kaydet madde başına araç çağrısı sayısını ve toplam girdi token'ını (input + cache okuma + cache yazma) olaya yazar; kos durum ve gece raporu gösterir
-2. [[Plan yürütücü#^mot-kos-23b|MOT-KOS-23b]] Hafif claude -p oturumu: claude_calistir --strict-mcp-config --disable-slash-commands --tools Read,Edit,Write,Bash,Grep,Glob ile başlatır ([kos] hafif = true varsayılan); --bare kullanılmaz (yalnız ANTHROPIC_API_KEY, abonelik girişi çalışmaz)
-3. [[Plan yürütücü#^mot-kos-23c|MOT-KOS-23c]] Okuma kuralları sözleşmede: fikir / alan notu cat edilmez (yh goster); önce grep -n, sonra en çok 60 satır sed; 300 satırdan büyük dosya bütün okunmaz; test çıktısı -q | tail -20
-4. [[Plan yürütücü#^mot-kos-23d|MOT-KOS-23d]] Paket bağlamı motordan: kos sonraki paketine ilgili TASARIM § özeti, kod haritasından maddenin dosyalarındaki fonksiyonların dosya:satır yerleri ve kaynak fikrin kısa özeti girer; alt ajan keşif okuması yapmaz
+1. [[Plan yürütücü#^mot-kos-23b|MOT-KOS-23b]] Hafif claude -p oturumu: claude_calistir --strict-mcp-config --disable-slash-commands --tools Read,Edit,Write,Bash,Grep,Glob ile başlatır ([kos] hafif = true varsayılan); --bare kullanılmaz (yalnız ANTHROPIC_API_KEY, abonelik girişi çalışmaz)
+2. [[Plan yürütücü#^mot-kos-23c|MOT-KOS-23c]] Okuma kuralları sözleşmede: fikir / alan notu cat edilmez (yh goster); önce grep -n, sonra en çok 60 satır sed; 300 satırdan büyük dosya bütün okunmaz; test çıktısı -q | tail -20
+3. [[Plan yürütücü#^mot-kos-23d|MOT-KOS-23d]] Paket bağlamı motordan: kos sonraki paketine ilgili TASARIM § özeti, kod haritasından maddenin dosyalarındaki fonksiyonların dosya:satır yerleri ve kaynak fikrin kısa özeti girer; alt ajan keşif okuması yapmaz
+4. [[Plan yürütücü#^mot-kos-23e|MOT-KOS-23e]] Büyük madde önce bölünür: boyut:: L ya da 23a ölçümünde 25 çağrıyı aşmış türdeki yaprak madde için kos sonraki önce 'böl' paketi verir (alt ajan yalnız a/b/c alt maddeleri yazar, kod yazmaz), sonra alt maddeler sürer
 5. [[Plan yürütücü#^mot-kos-23f|MOT-KOS-23f]] Sıcak tekrar: sohbet içi zincirde TEKRAR geldi ve model değişmiyorsa yeni alt ajan açılmaz, SendMessage ile aynı ajana devam edilir (dosyaları yeniden okumaz); model değişiyorsa yeni ajan
 6. [[Başlangıç hattı#^mot-bas-10c|MOT-BAS-10c]] Dosya yapısı: şablon çekirdeğiyle (MOT-BAS-1h) karşılaştır; gerekirse çekirdek önerisi (klasör iskeleti taslağı)
 7. [[Başlangıç hattı#^mot-bas-10d|MOT-BAS-10d]] Bulgular haritaya: küçük düzeltme doğrudan madde; büyük mimari değişiklik kisi:: karar kapısı + tek turda soru (ölçüt: dokunduğu alan / çekirdek klasör)
@@ -32,4 +32,4 @@ yol-haritasi · %52 (88 / 168 yaprak) · güncellendi 2026-11-27T01:15:20+03:00
 
 - [[S-0018 YAY-HER-1k kişi onayı bekliyor (kapı kişi kategori]] (karar)
 
-Biten / iptal yaprak: 93
+Biten / iptal yaprak: 94

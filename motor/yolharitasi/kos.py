@@ -529,13 +529,116 @@ def sonraki(
     return paket(ayar, h, m, oturum)
 
 
-def kaydet(ayar: Ayar, kimlik: str, ozet: str = "") -> str:
+OLCULEMEDI = "ölçülemedi"
+_TOKEN_ALANLARI = ("input_tokens", "cache_read_input_tokens", "cache_creation_input_tokens")
+
+
+def _girdi_token(u: object) -> int:
+    return sum(int(u.get(k) or 0) for k in _TOKEN_ALANLARI) if isinstance(u, dict) else 0
+
+
+def _kullanim_topla(olaylar: Iterator[object]) -> dict[str, int] | None:
+    """Claude Code olaylarından (stream-json ya da oturum kaydı satırları) araç çağrısı sayısı + girdi token'ı
+    (input + cache okuma + cache yazma). `result` olayının `usage`ı varsa toplam odur; yoksa asistan iletilerinin
+    `usage`ı ileti kimliğiyle tekilleştirilip toplanır. Asistan iletisi yoksa None: uydurma sayı yok."""
+    araclar: set[str] = set()
+    iletiler: dict[str, int] = {}
+    sonuc: int | None = None
+    asistan = False
+    for o in olaylar:
+        if not isinstance(o, dict):
+            continue
+        if o.get("type") == "result" and isinstance(o.get("usage"), dict):
+            sonuc = _girdi_token(o["usage"])
+        if o.get("type") != "assistant" or not isinstance(o.get("message"), dict):
+            continue
+        asistan = True
+        ileti = o["message"]
+        for c in ileti.get("content") or []:
+            if isinstance(c, dict) and c.get("type") == "tool_use":
+                araclar.add(str(c.get("id") or f"#{len(araclar)}"))
+        if isinstance(ileti.get("usage"), dict):
+            iletiler[str(ileti.get("id") or f"#{len(iletiler)}")] = _girdi_token(ileti["usage"])
+    if not asistan:
+        return None
+    token = sonuc if sonuc is not None else sum(iletiler.values())
+    return {"arac": len(araclar), "token": token}
+
+
+def _json_satirlari(metin: str) -> Iterator[object]:
+    for satir in metin.splitlines():
+        t = satir.strip()
+        if t.startswith("{"):
+            try:
+                yield json.loads(t)
+            except ValueError:
+                continue
+
+
+def kullanim_ayikla(cikti: str) -> dict[str, int] | None:
+    """`claude -p --output-format stream-json` çıktısından madde ölçümü; okunamazsa None."""
+    return _kullanim_topla(_json_satirlari(cikti))
+
+
+def alt_ajan_kullanim(ayar: Ayar, baslangic: float | None, oturum: str | None = None) -> dict[str, int] | None:
+    """Sohbet içi alt ajan: `<oturum>/subagents/*.jsonl` (başlangıçtan sonra yazılanlar). Oturum ya da dosya yoksa None."""
+    from .devir import transcript_yolu
+
+    sid = os.environ.get("CLAUDE_CODE_SESSION_ID", "") if oturum is None else oturum
+    kayit = transcript_yolu(ayar, sid) if sid else None
+    if kayit is None:
+        return None
+    try:
+        dosyalar = [
+            d
+            for d in sorted((kayit.parent / kayit.stem / "subagents").glob("*.jsonl"))
+            if baslangic is None or d.stat().st_mtime >= baslangic
+        ]
+    except OSError:
+        return None
+    if not dosyalar:
+        return None
+
+    def satirlar() -> Iterator[object]:
+        for d in dosyalar:
+            with contextlib.suppress(OSError):
+                yield from _json_satirlari(d.read_text(encoding="utf-8", errors="replace"))
+
+    return _kullanim_topla(satirlar())
+
+
+def _olcum_alani(kullanim: dict[str, int] | None) -> dict[str, object]:
+    return {"arac": kullanim["arac"], "token": kullanim["token"]} if kullanim else {"olcum": OLCULEMEDI}
+
+
+def olcum_metni(o: dict[str, Any]) -> str:
+    if "arac" in o and "token" in o:
+        return f"{o['arac']} araç çağrısı · {o['token']} girdi token'ı"
+    return OLCULEMEDI
+
+
+def son_olcum(ayar: Ayar) -> tuple[str, dict[str, Any]] | None:
+    """Son ölçülen (ya da ölçülemeyen) `kos_kaydet` / `kos_deneme` olayı: (madde kimliği, olay)."""
+    from . import olay
+
+    for k in reversed(olay.oku(ayar.durum_dizini)):
+        if k.get("olay") in ("kos_kaydet", "kos_deneme") and ("arac" in k or "olcum" in k):
+            return str(k.get("id", "")), k
+    return None
+
+
+def kaydet(ayar: Ayar, kimlik: str, ozet: str = "", kullanim: dict[str, int] | None = None) -> str:
     """Alt ajanın işini doğrular: madde kanıtla kapandıysa TAMAM. Değilse deneme sayılır; ikinci başarısızlıkta engel sorunu
     açılır (efor sonraki denemede +1, `devir.efor_sec`) ve DUR. Soru açıldıysa ([?]) DUR."""
     from . import islem, olay
 
     h = Harita.yukle(ayar)
     m = h.madde(kimlik)
+    canli = canli_oku(ayar).get("madde")
+    if kullanim is None:  # sürücü kendi ölçümünü verir; sohbet içi alt ajan kaydı subagents/*.jsonl'den
+        bas = canli.get("baslangic") if isinstance(canli, dict) and canli.get("id") == m.id else None
+        kullanim = alt_ajan_kullanim(ayar, float(bas) if isinstance(bas, int | float) else None)
+    olcum = _olcum_alani(kullanim)
     canli_temizle(ayar)
     ozet = " ".join(ozet.split())[:400]
     durum = h.etkin(m)
@@ -547,7 +650,7 @@ def kaydet(ayar: Ayar, kimlik: str, ozet: str = "") -> str:
     if ihlal:
         dis = ", ".join(ihlal[:8]) + (f" (+{len(ihlal) - 8})" if len(ihlal) > 8 else "")
         ozet = f"yazma sınırı aşıldı, maddenin dosyaları dışında: {dis}. {ozet}".strip()[:400]
-        olay.yaz(ayar.durum_dizini, "kos_deneme", id=m.id, ozet=ozet)
+        olay.yaz(ayar.durum_dizini, "kos_deneme", id=m.id, ozet=ozet, **olcum)
         n = denemeler(ayar, m.id)
         if n < DENEME_SINIRI:
             e = efor_sec(ayar, h, m)
@@ -558,18 +661,18 @@ def kaydet(ayar: Ayar, kimlik: str, ozet: str = "") -> str:
             islem.sorun(ayar, m.id, f"yh kos: yazma sınırı aşıldı ({dis})", "engel", belirti=ozet)
         return _dur(f"{m.kod}: yazma sınırı aşıldı ({dis}), sorun açıldı (yh sorunlar)")
     if durum == "x":
-        olay.yaz(ayar.durum_dizini, "kos_kaydet", id=m.id, sonuc="tamam", ozet=ozet or None)
+        olay.yaz(ayar.durum_dizini, "kos_kaydet", id=m.id, sonuc="tamam", ozet=ozet or None, **olcum)
         return f"TAMAM {m.kod} · kanıt: {str(m.deger('kanit') or '-')[:160]}"
     if durum == "-":
-        olay.yaz(ayar.durum_dizini, "kos_kaydet", id=m.id, sonuc="iptal", ozet=ozet or None)
+        olay.yaz(ayar.durum_dizini, "kos_kaydet", id=m.id, sonuc="iptal", ozet=ozet or None, **olcum)
         return f"TAMAM {m.kod} iptal: {m.deger('iptal') or '-'}"
     if m.kutu == "?":
         v = _taban_oku(ayar)
         if v.pop(m.id, None) is not None:  # cevap günler sürebilir: aradaki başka iş sonraki denemede ihlal sayılmasın
             _taban_yaz(ayar, v)
-        olay.yaz(ayar.durum_dizini, "kos_kaydet", id=m.id, sonuc="soru", ozet=ozet or None)
+        olay.yaz(ayar.durum_dizini, "kos_kaydet", id=m.id, sonuc="soru", ozet=ozet or None, **olcum)
         return _dur(f"kişi: {m.kod} soru bekliyor (yh sor bekleyen_sorular)")
-    olay.yaz(ayar.durum_dizini, "kos_deneme", id=m.id, ozet=ozet or None)
+    olay.yaz(ayar.durum_dizini, "kos_deneme", id=m.id, ozet=ozet or None, **olcum)
     n = denemeler(ayar, m.id)
     if n < DENEME_SINIRI:
         e = efor_sec(ayar, h, m)
@@ -597,6 +700,11 @@ def durum_metni(ayar: Ayar) -> str:
         f"kos · bağlam {'%' + str(bag) if bag is not None else 'bilinmiyor'} (eşik %{esik(ayar)}) · "
         f"bekleyen soru {_bekleyen_soru(h)} · sıradaki {m.kod if m else '-'}"
         + (f" · son çıkış: {son_cikis(ayar)}" if son_cikis(ayar) else "")
+        + (
+            f" · son ölçüm {h.maddeler[so[0]].kod if so[0] in h.maddeler else so[0]}: {olcum_metni(so[1])}"
+            if (so := son_olcum(ayar))
+            else ""
+        )
     )
 
 
@@ -894,7 +1002,7 @@ def _sur(
             _devir_karti(ayar)
             break
         degisen = madde_degisenleri(ayar, m.id) if dal else []  # kaydet TAMAM'da tabanı siler: önce al
-        k = kaydet(ayar, m.id, _ozet(cikti) if rc == 0 else f"claude çıkış {rc}: {_ozet(cikti)}")
+        k = kaydet(ayar, m.id, _ozet(cikti) if rc == 0 else f"claude çıkış {rc}: {_ozet(cikti)}", kullanim_ayikla(cikti))
         if dal and k.startswith("TAMAM"):
             madde_commit(ayar, Harita.yukle(ayar).madde(m.id), degisen)
         olay.yaz(ayar.durum_dizini, "kos_sur_tur", id=m.id, sonuc=k.split(None, 1)[0])
@@ -1034,6 +1142,11 @@ def rapor_yaz(ayar: Ayar, baslangic: int, sonuc: str) -> str:
         f"- Kapanmayan: {', '.join(kapanmayan) or '-'}",
         f"- Kişi için askıya alınan: {', '.join(askida) or '-'}",
         *(f"- Gece dalı: {k['dal']} (push yok; incele, birleştir)" for k in kayit if k.get("olay") == "kos_dal"),
+        *(
+            f"- Ölçüm {kod(str(k['id']))}: {olcum_metni(k)}"
+            for k in kayit
+            if k.get("olay") in ("kos_kaydet", "kos_deneme") and ("arac" in k or "olcum" in k)
+        ),
         *(f"- Commit: {k.get('sha')} {kod(str(k['id']))}" for k in kayit if k.get("olay") == "kos_commit"),
         *(f"- Commit atılamadı: {kod(str(k['id']))}: {k.get('hata')}" for k in kayit if k.get("olay") == "kos_commit_hata"),
         "",
