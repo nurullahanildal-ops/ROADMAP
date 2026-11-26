@@ -6,3 +6,4 @@ __pycache__/
 .obsidian/workspace*.json
 .kilit
 .yolharitasi/
+yol-haritasi/_durum/baglam.json

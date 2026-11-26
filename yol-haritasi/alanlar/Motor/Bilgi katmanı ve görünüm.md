@@ -29,3 +29,32 @@ Amaç: projeyi baştan sona görmek (§11, §23.1; Y3).
     - kisi:: el
     - kabul:: örnek kasa Obsidian'da açılır (kişinin gözü)
     - kanit:: kişi: VAREZ docs kasası Obsidian'da açıldı 2026-11-26 (obsidian.json)
+- [ ] **2** Soy ağacı grafiği: Obsidian'da grafik görünümü gibi yuvarlak, tıklanır, sürüklenir düğümler; yerleri soy ağacı gibi yukarıdan aşağı [id:: mot-gor-2] ^mot-gor-2
+  - kabul:: kendi küçük eklentimiz (yh-agac, bağımlılıksız düz JS, ağdan indirme yok); alt maddeler biter; kişi kasada dener
+  - boyut:: L
+  - oncelik:: P1
+  - dosyalar:: motor/yolharitasi/cizim.py,eklenti/yh-agac/main.js,eklenti/yh-agac/manifest.json
+  - [ ] **2a** Konum dosyası: motor her düğümün soy ağacındaki yerini, rengini ve bağlı notunu bir dosyaya yazar [id:: mot-gor-2a] ^mot-gor-2a
+    - kabul:: yh uret _durum/agac.json yazar (düğüm: ad, not yolu, x, y, düzey, renk; çizgiler); yerleşim canvas ile aynı; testli
+    - boyut:: S
+    - dosyalar:: motor/yolharitasi/cizim.py,tests/test_cizim.py
+  - [ ] **2b** Anlaşılır adlar: düğümde kod değil Türkçe ad yazar; ana dal › alt dal › madde, madde adı başlığın iki nokta öncesi [id:: mot-gor-2b] ^mot-gor-2b
+    - kabul:: MOT-KOS-10 gibi kod düğümde görünmez, üzerine gelince görünür; başlık 'Gece sürücüsü: …' ise düğümde 'Gece sürücüsü'; testli
+    - boyut:: S
+    - dosyalar:: motor/yolharitasi/cizim.py,tests/test_cizim.py
+  - [ ] **2c** Grafik ekranı: eklenti dosyayı okuyup yuvarlak düğümleri ve üstten alta çizgileri çizer; yakınlaştırma, kaydırma, durum renkleri [id:: mot-gor-2c] ^mot-gor-2c
+    - kabul:: Obsidian'da 'Soy ağacı' görünümü açılır; düğüm boyu alt madde sayısıyla büyür; renkler canvas ile aynı; dosya değişince kendini yeniler
+    - boyut:: M
+    - dosyalar:: eklenti/yh-agac/main.js,eklenti/yh-agac/manifest.json,eklenti/yh-agac/styles.css
+  - [ ] **2d** Sürükleme ve tıklama: düğüm fareyle taşınır, çizgiler peşinden gelir; tıklayınca not açılır; üzerine gelince komşular vurgulanır; 'Düzenle' düğmesi ağaç yerleşimine döndürür [id:: mot-gor-2d] ^mot-gor-2d
+    - kabul:: sürükleme, tıklayınca not açma, vurgu ve düzenle düğmesi çalışır (kişinin gözü)
+    - boyut:: M
+    - dosyalar:: eklenti/yh-agac/main.js
+  - [ ] **2e** Kasaya kurulum: yh-kur eklentiyi projenin Obsidian kasasına koyar, var olan dosyaya dokunmaz; kurulum kişiye sorulur [id:: mot-gor-2e] ^mot-gor-2e
+    - kabul:: kur eklenti klasörünü .obsidian/plugins/yh-agac altına kopyalar; ikinci kurulum boş; testli
+    - boyut:: S
+    - dosyalar:: motor/yolharitasi/kurulum.py,skills/yh-kur/SKILL.md,tests/test_eklenti.py
+  - [ ] **2f** Deneme: kişi grafiği bu depoda ve VAREZ kasasında açıp dener [id:: mot-gor-2f] ^mot-gor-2f
+    - kabul:: kişi: grafik açıldı, sürükleme ve tıklama çalıştı
+    - boyut:: S
+    - kisi:: el

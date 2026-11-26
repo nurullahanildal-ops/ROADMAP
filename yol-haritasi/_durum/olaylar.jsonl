@@ -294,3 +294,15 @@
 {"zaman": "2026-11-26T21:19:56+03:00", "olay": "yeniden_kucuk", "id": "mot-kos-10", "islem": "oncelik", "deger": "P1", "neden": "kişi: gece gözetimsiz yürütme isteği"}
 {"zaman": "2026-11-26T21:19:57+03:00", "olay": "yeniden_kucuk", "id": "mot-kos-11", "islem": "oncelik", "deger": "P1", "neden": "kişi: gece gözetimsiz yürütme isteği"}
 {"zaman": "2026-11-26T21:19:57+03:00", "olay": "yeniden_kucuk", "id": "mot-kos-12", "islem": "oncelik", "deger": "P1", "neden": "kişi: gece gözetimsiz yürütme isteği"}
+{"zaman": "2026-11-26T21:33:23+03:00", "olay": "ekle", "id": "mot-kos-13", "ust": null, "bulundu": null}
+{"zaman": "2026-11-26T21:33:23+03:00", "olay": "ekle", "id": "mot-kos-14", "ust": null, "bulundu": null}
+{"zaman": "2026-11-26T21:33:23+03:00", "olay": "ekle", "id": "mot-cek-2", "ust": null, "bulundu": null}
+{"zaman": "2026-11-26T21:33:24+03:00", "olay": "iptal", "id": "mot-kos-2", "neden": "MOT-KOS-3 ile aynı sorun (baglam.json /clear sonrası kalıyor)"}
+{"zaman": "2026-11-26T21:33:30+03:00", "olay": "ekle", "id": "mot-gor-2", "ust": null, "bulundu": null}
+{"zaman": "2026-11-26T21:33:43+03:00", "olay": "ekle", "id": "mot-gor-2a", "ust": "mot-gor-2", "bulundu": null}
+{"zaman": "2026-11-26T21:33:43+03:00", "olay": "ekle", "id": "mot-gor-2b", "ust": "mot-gor-2", "bulundu": null}
+{"zaman": "2026-11-26T21:33:43+03:00", "olay": "ekle", "id": "mot-gor-2c", "ust": "mot-gor-2", "bulundu": null}
+{"zaman": "2026-11-26T21:33:43+03:00", "olay": "ekle", "id": "mot-gor-2d", "ust": "mot-gor-2", "bulundu": null}
+{"zaman": "2026-11-26T21:33:44+03:00", "olay": "ekle", "id": "mot-gor-2e", "ust": "mot-gor-2", "bulundu": null}
+{"zaman": "2026-11-26T21:33:44+03:00", "olay": "ekle", "id": "mot-gor-2f", "ust": "mot-gor-2", "bulundu": null}
+{"zaman": "2026-11-26T21:34:05+03:00", "olay": "devir", "model": "sonnet", "sohbet": "YENİ", "siradaki": "mot-kos-10"}

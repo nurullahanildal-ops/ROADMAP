@@ -40,8 +40,9 @@ Amaç: Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar dur
     - karar:: K-0017
   - [ ] **1i** Uçtan uca: boş örnek projede kurulumdan plan sonuna zincir, kişi gözetiminde (kişi: …) [id:: mot-kos-1i] ^mot-kos-1i
     - kaynak:: [[F-0003 Plan yürütücü tüm projeyi alt ajan zinciriyle başt]]
-- [ ] **2** kos: baglam.json /clear sonrası eski oturumdan kalıyor; SessionStart sıfırlasın ya da kos oturum kimliğini denetlesin [id:: mot-kos-2] ^mot-kos-2
+- [-] **2** kos: baglam.json /clear sonrası eski oturumdan kalıyor; SessionStart sıfırlasın ya da kos oturum kimliğini denetlesin [id:: mot-kos-2] ^mot-kos-2
   - bulundu:: mot-kos-1h
+  - iptal:: MOT-KOS-3 ile aynı sorun (baglam.json /clear sonrası kalıyor)
 - [ ] **3** kos: başka oturumdan kalan baglam.json /clear sonrası ilk /yh-kos'u yanlış DUR'durur; tek tur içinde ölçüm güncellenmez (yalnız Stop kancası yazar) [id:: mot-kos-3] ^mot-kos-3
   - kabul:: SessionStart'ta sıfırla ya da oturum kimliği farklıysa okuma yok sayılır; testli
   - dosyalar:: motor/yolharitasi/devir.py,motor/yolharitasi/kanca.py
@@ -65,18 +66,29 @@ Amaç: Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar dur
   - kabul:: ölçüm son assistant iletisinin usage (input + cache) tokenından; testli
   - dosyalar:: motor/yolharitasi/katman.py,motor/yolharitasi/kanca.py
   - bulundu:: mot-bas-1m
-- [ ] **10** Dış sürücü: her turda yeni oturum açan betik claude -p "/yh-kos" komutunu plan bitti ya da kişi bekliyor gelene kadar tekrar çalıştırır; bağlam eşiği sorun olmaz [id:: mot-kos-10] ^mot-kos-10
-  - kabul:: kos_sur betiği: bağlam DUR'unda yeni oturum açar, plan bitti / kişi bekliyor / limit çıkış kodlarıyla durur; çıkış nedeni yh kos durum'da görünür; sahte claude ile testli
+- [ ] **10** Gece sürücüsü: betik her madde için yeni bir Claude oturumu açar, işi yaptırır, sonucu kaydeder ve sıradakine geçer; ayrı yönetici sohbet ve bağlam eşiği kalmaz [id:: mot-kos-10] ^mot-kos-10
+  - kabul:: yh kos sur: kos sonraki → claude -p (paketteki model, efor ve istem) → kos kaydet döngüsü; plan bitti / kişi bekliyor / limit ile durur; çıkış nedeni kos durum'da görünür; sahte claude ile testli; bu yolda MOT-KOS-2, 3, 8, 9 gerekmez (onlar yalnız elle /yh-kos için)
   - boyut:: M
   - oncelik:: P1
   - dosyalar:: motor/yolharitasi/kos.py,motor/yolharitasi/cli.py,commands/yh-kos.md,skills/yh/reference/kos.md
-- [ ] **11** Gözetimsiz kip: kişi yokken soru sorulmaz; kişi / onay gereken madde [?] olur ve atlanır, zincir yapılabilir başka maddeyle sürer; plan ilerleyebildiği kadar ilerler [id:: mot-kos-11] ^mot-kos-11
+- [ ] **11** Kişi yokken çalışma: soru sorulmaz; kişi ya da onay gereken madde beklemeye alınıp atlanır, zincir yapılabilecek başka maddeyle sürer; plan ilerleyebildiği kadar ilerler [id:: mot-kos-11] ^mot-kos-11
   - kabul:: kos sonraki gözetimsiz kipte kapılı maddeyi [?]'ye alıp sıradaki hazır maddeyi verir; DUR yalnız hazır madde kalmayınca; sorular sabah tek turda (bekleyen_sorular) + gece raporu; testli
   - boyut:: M
   - oncelik:: P1
   - dosyalar:: motor/yolharitasi/kos.py,motor/yolharitasi/sira.py,skills/yh/reference/kos.md
-- [ ] **12** 5 saatlik ve haftalık limit: herhangi biri %99'a varınca yeni madde başlatılmaz; kaldığı yer yh'a yazılır, rapor verilir, o limit sıfırlanınca sürücü aynı noktadan sürer [id:: mot-kos-12] [dependsOn:: mot-kos-10] ^mot-kos-12
+- [ ] **12** Kullanım limiti (5 saatlik ve haftalık): herhangi biri %99'a varınca yeni madde başlatılmaz; kaldığı yer yh'a yazılır, rapor verilir, o limit sıfırlanınca sürücü aynı noktadan sürer [id:: mot-kos-12] [dependsOn:: mot-kos-10] ^mot-kos-12
   - kabul:: sürücü stream-json rate_limit_event (five_hour ve seven_day: utilization, resetsAt) okur, _durum/limit.json yazar; kos sonraki ≥ [kos] limit_esigi (%99) iken DUR limit + hangi limit (5 saat | hafta) + sıfırlanma saati; devir kartı + olay; resetsAt'e kadar bekleyip yeniden açar; yarıda kesilen madde [/] kalır ve ilk iş o sürer; testli
   - boyut:: M
   - oncelik:: P1
   - dosyalar:: motor/yolharitasi/kos.py,motor/yolharitasi/devir.py,skills/yh/reference/kos.md
+- [ ] **13** Gece dalı: kişi yokken yapılan iş ayrı bir dalda yürür, her madde ayrı commit olur, push yapılmaz; sabah kişi dalı inceleyip birleştirir [id:: mot-kos-13] ^mot-kos-13
+  - kabul:: kos sur gözetimsizde yh/gece-TARİH dalı açar, her TAMAM maddede tek commit (mesajda madde adı + kanıt); push yok; sabah raporu dal adını ve commit listesini verir; testli
+  - boyut:: M
+  - oncelik:: P2
+  - kisi:: §8
+  - dosyalar:: motor/yolharitasi/kos.py,skills/yh/reference/kos.md
+- [ ] **14** Yazma sınırı denetimi: alt ajan yalnız maddenin dosyalarına yazdı mı, motor sonucu kaydederken değişen dosyalara bakar [id:: mot-kos-14] ^mot-kos-14
+  - kabul:: kos kaydet değişen dosyaları maddenin dosyalar listesiyle karşılaştırır (yeni test dosyası serbest); dışına yazılmışsa TEKRAR, ikincide sorun; testli
+  - boyut:: S
+  - oncelik:: P1
+  - dosyalar:: motor/yolharitasi/kos.py,tests/test_kos.py
