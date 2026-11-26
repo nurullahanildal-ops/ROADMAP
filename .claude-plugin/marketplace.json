@@ -1,0 +1,13 @@
+{
+  "name": "yol-haritasi",
+  "owner": {
+    "name": "yol-haritasi"
+  },
+  "plugins": [
+    {
+      "name": "yh",
+      "source": "./",
+      "description": "Yol haritası motoru ve /yh komutu (yerel)."
+    }
+  ]
+}

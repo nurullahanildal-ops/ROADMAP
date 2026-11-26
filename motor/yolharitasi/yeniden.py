@@ -1,0 +1,175 @@
+"""Küçük ve yapısal yeniden planlama (TASARIM §7)."""
+
+from __future__ import annotations
+
+from datetime import date
+from pathlib import Path
+
+from . import olay
+from .ayar import Ayar
+from .bicim import BITMIS, alan_yaz, bagimli_ekle, girinti_olc, kutu_degistir, not_ayristir, not_yaz
+from .bilgi import klasor
+from .harita import Harita
+from .hata import YhHata
+
+YAPISAL = ("iptal", "kategori", "tasi", "elle")
+
+
+def bagla(ayar: Ayar, kimlik: str, bagimli: str, neden: str) -> None:
+    """Küçük: bağımlılık ekler; beyin kendisi yapar, nedenini günlüğe yazar."""
+    if not neden.strip():
+        raise YhHata("--neden gerekli (günlüğe yazılır)")
+    with olay.Kilit(ayar.durum_dizini):
+        h = Harita.yukle(ayar)
+        m, d = h.madde(kimlik), h.madde(bagimli)
+        if m is d or d in h.atalar(m) or m in h.atalar(d):
+            raise YhHata("madde kendine ya da soyuna bağlanamaz")
+        kenar = h.kenarlar()
+        gorulen, yigin = {d.id}, [d.id]
+        while yigin:
+            x = yigin.pop()
+            if x == m.id:
+                raise YhHata(f"döngü oluşurdu: {m.kod} -> {d.kod}; eklenmedi")
+            for y in kenar.get(x, []):
+                if y not in gorulen:
+                    gorulen.add(y)
+                    yigin.append(y)
+        bagimli_ekle(m.alan.satirlar, m, d.id)
+        not_yaz(m.alan.yol, m.alan.satirlar)
+        olay.yaz(ayar.durum_dizini, "yeniden_kucuk", id=m.id, islem="bagla", deger=d.id, neden=neden.strip())
+
+
+def oncelik(ayar: Ayar, kimlik: str, deger: str, neden: str) -> None:
+    if deger not in ("P0", "P1", "P2", "P3"):
+        raise YhHata("öncelik P0–P3")
+    if not neden.strip():
+        raise YhHata("--neden gerekli (günlüğe yazılır)")
+    with olay.Kilit(ayar.durum_dizini):
+        m = Harita.yukle(ayar).madde(kimlik)
+        alan_yaz(m.alan.satirlar, m, "oncelik", deger)
+        not_yaz(m.alan.yol, m.alan.satirlar)
+        olay.yaz(ayar.durum_dizini, "yeniden_kucuk", id=m.id, islem="oncelik", deger=deger, neden=neden.strip())
+
+
+def oner(ayar: Ayar, kimlik: str, islem: str, deger: str, gerekce: str, etkilenen: list[str] | None = None) -> Path:
+    """Yapısal: öneri notu açar, madde [?] olur; kişi onaylarsa `yh uygula <not>`."""
+    if islem not in YAPISAL:
+        raise YhHata(f"--islem {' | '.join(YAPISAL)}")
+    if not gerekce.strip():
+        raise YhHata("--gerekce gerekli")
+    with olay.Kilit(ayar.durum_dizini):
+        h = Harita.yukle(ayar)
+        m = h.madde(kimlik)
+        if m.kutu in BITMIS or m.kutu == "?":
+            raise YhHata(f"{m.kod} [{m.kutu}]: öneri açılamaz")
+        if islem == "tasi":
+            h.alan_bul(deger)
+        yol = klasor(ayar, "plan") / f"{m.kod}-yeniden-{date.today().isoformat()}.md"
+        if yol.exists():
+            raise YhHata(f"bugün için öneri var: {yol.name}")
+        eski = m.alan.satirlar[m.satir : m.son_satir + 1]
+        st = [
+            "---",
+            "tur: yeniden",
+            f"dugum: {m.id}",
+            f"islem: {islem}",
+            f"deger: {deger}",
+            "durum: oneri",
+            f"onceki_kutu: '{m.kutu}'",
+            f"tarih: {date.today().isoformat()}",
+            "---",
+            f"# {m.kod} yeniden planlama önerisi",
+            "",
+            "## Eski hâl",
+            "",
+            "```",
+            *eski,
+            "```",
+            "",
+            "## Önerilen hâl",
+            "",
+            f"{islem}: {deger}",
+            "",
+            "## Gerekçe",
+            "",
+            gerekce.strip(),
+            "",
+            "## Etkilenen maddeler",
+            "",
+        ]
+        st += [f"- {e}" for e in (etkilenen or [])] or ["- yok"]
+        not_yaz(yol, st)
+        kutu_degistir(m.alan.satirlar, m, "?")
+        not_yaz(m.alan.yol, m.alan.satirlar)
+        mm = Harita.yukle(ayar).madde(m.id)
+        alan_yaz(mm.alan.satirlar, mm, "soru", f"yapısal değişiklik onayı: [[{yol.stem}]]")
+        not_yaz(mm.alan.yol, mm.alan.satirlar)
+        olay.yaz(ayar.durum_dizini, "yeniden_oneri", id=m.id, islem=islem, not_=yol.name)
+        return yol
+
+
+def uygula(ayar: Ayar, not_adi: str) -> str:
+    with olay.Kilit(ayar.durum_dizini):
+        d = klasor(ayar, "plan")
+        yol = d / (not_adi if not_adi.endswith(".md") else f"{not_adi}.md")
+        if not yol.is_file():
+            raise YhHata(f"öneri notu yok: {yol}")
+        n = not_ayristir(yol)
+        if n.on_str("durum") != "oneri":
+            raise YhHata(f"öneri durumu {n.on_str('durum')}")
+        islem, deger = n.on_str("islem"), n.on_str("deger")
+        h = Harita.yukle(ayar)
+        m = h.madde(n.on_str("dugum"))
+        onceki = n.on_str("onceki_kutu") or " "
+        if islem == "iptal":
+            kutu_degistir(m.alan.satirlar, m, "-")
+            not_yaz(m.alan.yol, m.alan.satirlar)
+            mm = Harita.yukle(ayar).madde(m.id)
+            alan_yaz(mm.alan.satirlar, mm, "iptal", f"[[{yol.stem}]]")
+            not_yaz(mm.alan.yol, mm.alan.satirlar)
+        else:
+            kutu_degistir(m.alan.satirlar, m, onceki if onceki in " /!" else " ")
+            not_yaz(m.alan.yol, m.alan.satirlar)
+            if islem == "kategori":
+                _on_degistir(m.alan.yol, "kategori", f'"[[{deger}]]"')
+            elif islem == "tasi":
+                _tasi(ayar, m.id, deger)
+        _on_degistir(yol, "durum", "uygulandi")
+        olay.yaz(ayar.durum_dizini, "yeniden_uygulandi", id=m.id, islem=islem, not_=yol.name)
+        return f"{m.kod}: {islem} uygulandı" + (" (elle yapılacak iş notta)" if islem == "elle" else "")
+
+
+def _on_degistir(yol: Path, anahtar: str, deger: str) -> None:
+    n = not_ayristir(yol)
+    for i in range(1, n.govde_basi - 1):
+        if n.satirlar[i].split(":", 1)[0].strip() == anahtar:
+            n.satirlar[i] = f"{anahtar}: {deger}"
+            break
+    else:
+        n.satirlar.insert(n.govde_basi - 1, f"{anahtar}: {deger}")
+    not_yaz(yol, n.satirlar)
+
+
+def _tasi(ayar: Ayar, kimlik: str, hedef_alan: str) -> None:
+    """Madde alt ağacını başka alana taşır; kimlik değişmez (`tasindi::` ile işaretlenir)."""
+    h = Harita.yukle(ayar)
+    m = h.madde(kimlik)
+    hedef = h.alan_bul(hedef_alan)
+    if hedef is m.alan:
+        return
+    blok = m.alan.satirlar[m.satir : m.son_satir + 1]
+    taban = girinti_olc(m.girinti_ham)
+    yeni = []
+    for s in blok:
+        ham = s.expandtabs(4)
+        yeni.append(ham[taban:] if len(ham) - len(ham.lstrip()) >= taban else ham.lstrip())
+    kaynak = m.alan
+    del kaynak.satirlar[m.satir : m.son_satir + 1]
+    not_yaz(kaynak.yol, kaynak.satirlar)
+    ustler = [x for x in hedef.maddeler if x.ust is None]
+    konum = ustler[-1].son_satir + 1 if ustler else len(hedef.satirlar)
+    hedef.satirlar[konum:konum] = yeni
+    not_yaz(hedef.yol, hedef.satirlar)
+    mm = Harita.yukle(ayar).madde(kimlik)
+    alan_yaz(mm.alan.satirlar, mm, "tasindi", kaynak.kod)
+    not_yaz(mm.alan.yol, mm.alan.satirlar)

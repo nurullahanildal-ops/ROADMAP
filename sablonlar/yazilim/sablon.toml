@@ -1,0 +1,51 @@
+# yazilim şablonu: kategori seti, bitti tanımı, efor tablosu (TASARIM §3, §9).
+# Projenin .yolharitasi.toml dosyasındaki [[kategori]] listesi bunun yerine geçer.
+
+ad = "yazilim"
+bitti_tanimi = """
+- Kabul ölçütü (`kabul::`) sınandı.
+- Maddenin `dogrulama::` komutu ve kategori komutu (`[bitti.komut]`) geçti.
+- Testler geçti; lint ve tip denetimi temiz.
+- Kanıt maddede: commit SHA, `test N/N`, ölçüm ya da `kişi:` onayı.
+"""
+kisi_gereken_kategoriler = ["GUV", "YON"]
+
+[[kategori]]
+kod = "UI"
+ad = "UI / UX"
+
+[[kategori]]
+kod = "BE"
+ad = "Backend / Çekirdek"
+
+[[kategori]]
+kod = "VER"
+ad = "Veri"
+
+[[kategori]]
+kod = "ALT"
+ad = "Altyapı"
+
+[[kategori]]
+kod = "TST"
+ad = "Test / ölçüm"
+
+[[kategori]]
+kod = "GUV"
+ad = "Güvenlik ve onay"
+
+[[kategori]]
+kod = "BEL"
+ad = "Belgeler"
+
+[[kategori]]
+kod = "YON"
+ad = "Yönetim ve kararlar"
+
+# Model / efor kural tablosu (devir kartı, Y2). Anahtar: madde / alan / kategori etiketi.
+[efor]
+varsayilan = "sonnet-medium"
+opus-high = ["donanim", "cihaz", "protokol", "tersine", "kalibrasyon", "matematik", "mimari", "guvenlik", "zor-hata", "geri-donusu-zor"]
+opus-xhigh = ["belirsiz-arastirma", "kritik-karar"]
+sonnet-medium = ["kod", "test", "yeniden-duzenleme", "arayuz"]
+sonnet-low = ["belge", "defter", "kucuk-duzeltme"]

@@ -1,0 +1,223 @@
+"""`yh saglik` (TASARIM §14) ve `yh uyarla` (CLAUDE.md ↔ skill farkı, §12). Sağlık bildirir, sessizce düzeltmez."""
+
+from __future__ import annotations
+
+import difflib
+import re
+from datetime import date, datetime, timedelta
+from pathlib import Path
+from typing import Any
+
+from . import git, olay
+from .ayar import Ayar
+from .bicim import link_adi
+from .dogrula import NOT_SINIRI
+from .harita import Harita
+from .katman import _oku_json, _yaz_json, belge_dizini, onbellek_dizini
+from .metin import kokler
+
+YARIM_GUN = 3
+SORU_GUN = 7
+SKILL_KOKU = Path(__file__).resolve().parent.parent.parent / "skills"
+BLOK_BAS, BLOK_SON = "<!-- yh:basla -->", "<!-- yh:bitir -->"
+YH_BLOGU = [
+    BLOK_BAS,
+    "## Yol haritası (yh)",
+    "- Sıradaki iş / kaldığımız yer / sonraki oturum / dosya yeri: `/yh` ve `yh` komutları; ayrıntı skill'de, burada"
+    " tekrar edilmez.",
+    "- Oturum sonunda `yh devir` kartı olduğu gibi konur.",
+    BLOK_SON,
+]
+
+
+def _son_olay(olaylar: list[dict[str, Any]], kimlik: str, adlar: tuple[str, ...]) -> datetime | None:
+    for k in reversed(olaylar):
+        if k.get("id") == kimlik and k.get("olay") in adlar:
+            try:
+                return datetime.fromisoformat(str(k["zaman"]))
+            except (KeyError, ValueError):
+                return None
+    return None
+
+
+def kaynak_kaymasi(ayar: Ayar, h: Harita) -> tuple[list[str], list[str]]:
+    """Bağlı plan bölümü sonradan değişti mi (`kaynak:: [[dosya#bölüm]]`); kırık bağlantılar."""
+    dizin = belge_dizini(ayar)["dosyalar"]
+    gecmis_yol = onbellek_dizini(ayar) / "kaynak-karma.json"
+    gecmis = _oku_json(gecmis_yol)
+    kayan, kirik = [], []
+    for m in h.maddeler.values():
+        for v in m.alanlar.get("kaynak", []):
+            for bag in re.findall(r"\[\[([^\]]+)\]\]", v):
+                dosya_adi = link_adi(f"[[{bag}]]")
+                bolum = bag.split("#", 1)[1].split("|")[0] if "#" in bag else ""
+                if dosya_adi.startswith("F-") or dosya_adi.startswith("S-"):
+                    continue
+                belge = next((g for g in dizin if Path(g).stem == dosya_adi), None)
+                if belge is None:
+                    if not any(n.yol.stem == dosya_adi for n in h.notlar):
+                        kirik.append(f"{m.kod}: {bag}")
+                    continue
+                if not bolum:
+                    continue
+                b = next((x for x in dizin[belge]["bolumler"] if x["baslik"].startswith(bolum) or bolum in x["baslik"]), None)
+                if b is None:
+                    kirik.append(f"{m.kod}: {bag} (bölüm yok)")
+                    continue
+                anahtar = f"{m.id}|{bag}"
+                if anahtar in gecmis and gecmis[anahtar] != b["karma"]:
+                    kayan.append(f"{m.kod}: {bag}")
+                gecmis.setdefault(anahtar, b["karma"])
+    _yaz_json(gecmis_yol, gecmis)
+    return kayan, kirik
+
+
+def cift_kural(ayar: Ayar, claude_md: Path | None = None) -> list[str]:
+    """Aynı kural CLAUDE.md, SKILL.md, reference ve ayarda iki kez mi (başlık + anahtar sözcük, §12.5)."""
+    claude_md = claude_md or ayar.kok / "CLAUDE.md"
+    if not claude_md.is_file():
+        return []
+
+    def basliklar(metin: str) -> list[str]:
+        return [s.lstrip("#").strip() for s in metin.splitlines() if s.startswith("#")]
+
+    cmd = basliklar(claude_md.read_text(encoding="utf-8"))
+    skill = []
+    for p in sorted(SKILL_KOKU.rglob("*.md")) if SKILL_KOKU.is_dir() else []:
+        skill += [(p.relative_to(SKILL_KOKU).as_posix(), b) for b in basliklar(p.read_text(encoding="utf-8"))]
+    sonuc = []
+    for a in cmd:
+        ka = kokler(a)
+        for yer, b in skill:
+            kb = kokler(b)
+            if ka and kb and len(ka & kb) / len(ka | kb) >= 0.6:
+                sonuc.append(f'CLAUDE.md "{a}" ≈ {yer} "{b}" (öneri: skill\'de kalsın, CLAUDE.md tek satır)')
+    return sonuc
+
+
+def saglik(ayar: Ayar, cift: bool = False) -> list[str]:
+    h = Harita.yukle(ayar)
+    olaylar = olay.oku(ayar.durum_dizini)
+    simdi = datetime.now().astimezone()
+    st: list[str] = []
+    for m in h.maddeler.values():
+        if m.kutu == "/" and m.yaprak:
+            z = _son_olay(olaylar, m.id, ("basla",))
+            if z and simdi - z > timedelta(days=YARIM_GUN):
+                st.append(f"uzun yarım: {m.kod} {(simdi - z).days} gündür [/]")
+        if m.kutu == "?":
+            z = _son_olay(olaylar, m.id, ("soru", "sorun", "yeniden_oneri"))
+            if z and simdi - z > timedelta(days=SORU_GUN):
+                st.append(f"uzun bekleyen soru: {m.kod} {(simdi - z).days} gün")
+        if m.yaprak and m.kutu == "x" and not m.deger("kanit"):
+            st.append(f"kanıtsız [x]: {m.kod}")
+    for n in h.notlar:
+        if n.bayt > NOT_SINIRI:
+            st.append(f"8 KB üstü alan: {n.yol.name} ({n.bayt // 1024} KB) — bölünmeli")
+    kayan, kirik = kaynak_kaymasi(ayar, h)
+    st += [f"kaynak kayması (yeniden doğrula): {x}" for x in kayan]
+    st += [f"kırık bağlantı: {x}" for x in kirik]
+    harita_on = ayar.harita.relative_to(ayar.kok).as_posix() + "/"
+    sahipli = {p.strip().strip("`") for m in h.maddeler.values() for v in m.alanlar.get("dosyalar", []) for p in v.split(",")}
+    sahipsiz = [
+        d
+        for d in git.commitlenmemis(ayar.kok)
+        if not d.startswith(harita_on) and not any(d == s or d.startswith(s.rstrip("/") + "/") for s in sahipli if s)
+    ]
+    if sahipsiz:
+        st.append(f"sahipsiz değişiklik: {len(sahipsiz)} dosya (yh sor sahipsiz)")
+    vendor = ayar.kok / str(ayar.ham.get("dosya", {}).get("vendor", "vendor"))
+    if vendor.is_dir():
+        for d in vendor.iterdir():
+            if d.is_dir() and not any((d / ad).exists() for ad in ("LICENSE", "LICENSE.md", "LICENSE.txt", "NOTICE")):
+                st.append(f"vendor lisans yok: {d.name}")
+    son_commit = git.son_commit(ayar.kok)
+    if son_commit:
+        degisen = set(_degisen_dosyalar(ayar.kok, son_commit["sha"]))
+        for m in h.maddeler.values():
+            if m.kutu == "x" and any(p.strip() in degisen for v in m.alanlar.get("dosyalar", []) for p in v.split(",")):
+                st.append(f"etki: biten {m.kod} dosyası son commit'te değişti — yeniden doğrula")
+    if cift:
+        st += cift_kural(ayar)
+    olay.yaz(ayar.durum_dizini, "saglik", uyari=len(st))
+    return st
+
+
+def _degisen_dosyalar(kok: Path, sha: str) -> list[str]:
+    from .kesif import _git
+
+    return [s.strip() for s in _git(kok, "show", "--name-only", "--format=", sha).splitlines() if s.strip()]
+
+
+# --- uyarla (§12.4) ---
+
+VAREZ_TASINACAK = {
+    "2b": "İlerleme defteri: işlem kısmı skill'e (`yh`); defter biçimi CLAUDE.md'de kalır (recall.py)",
+    "2d": "SONRAKİ OTURUM bloğu → `yh devir` kartı (skill); CLAUDE.md'de tek satır",
+    "2f": "Dosya düzeni → `yh yer` / `yh yayinla` (ayar [dosya]); kural metni CLAUDE.md'de kısalır",
+    "4": "Açılış listesinin 'sıradaki iş' kısmı → `/yh` (SessionStart kancası)",
+}
+
+
+def uyarla(ayar: Ayar, claude_md: Path | None = None) -> tuple[str, Path]:
+    """CLAUDE.md'ye `yh` bloğunu ve taşınacak bölümleri gösteren farkı hazırlar; CLAUDE.md'ye dokunmaz."""
+    claude_md = claude_md or ayar.kok / "CLAUDE.md"
+    eski = claude_md.read_text(encoding="utf-8").replace("\r\n", "\n").split("\n") if claude_md.is_file() else []
+    yeni = list(eski)
+    if BLOK_BAS in yeni and BLOK_SON in yeni:
+        i, j = yeni.index(BLOK_BAS), yeni.index(BLOK_SON)
+        yeni[i : j + 1] = YH_BLOGU
+    else:
+        hedef = next((i for i, s in enumerate(yeni) if s.startswith("## ") and i > 0), len(yeni))
+        yeni[hedef:hedef] = [*YH_BLOGU, ""]
+    bolumler = []
+    for s in eski:
+        m = re.match(r"^## (\d+[a-z]?)\. (.+)$", s)
+        if m and m.group(1) in VAREZ_TASINACAK:
+            bolumler.append(f"- §{m.group(1)} {m.group(2)}: {VAREZ_TASINACAK[m.group(1)]}")
+    fark = "\n".join(difflib.unified_diff(eski, yeni, "CLAUDE.md (şimdi)", "CLAUDE.md (öneri)", lineterm="", n=2))
+    from .bicim import not_yaz
+    from .bilgi import klasor
+
+    yol = klasor(ayar, "plan") / f"CLAUDE-uyarla-{date.today().isoformat()}.md"
+    not_yaz(
+        yol,
+        [
+            "---",
+            "tur: yeniden",
+            "konu: CLAUDE.md uyarlaması",
+            "durum: oneri",
+            "---",
+            "# CLAUDE.md ↔ skill uyarlaması (§12)",
+            "",
+            "Kişi onaylamadan CLAUDE.md değişmez.",
+            "",
+            "## Fark (yalnız yh bloğu)",
+            "",
+            "```diff",
+            *fark.split("\n"),
+            "```",
+            "",
+            "## Taşınması önerilen bölümler",
+            "",
+            *(bolumler or ["- yok"]),
+        ],
+    )
+    olay.yaz(ayar.durum_dizini, "uyarla", not_=yol.name)
+    return fark, yol
+
+
+def uyarla_uygula(ayar: Ayar, claude_md: Path | None = None) -> Path:
+    """Kişi onayından sonra: yalnız işaretli `yh` bloğunu yazar (en çok 6 satır). Öteki bölümler elle / ayrı onayla."""
+    claude_md = claude_md or ayar.kok / "CLAUDE.md"
+    satirlar = claude_md.read_text(encoding="utf-8").replace("\r\n", "\n").split("\n")
+    if BLOK_BAS in satirlar and BLOK_SON in satirlar:
+        i, j = satirlar.index(BLOK_BAS), satirlar.index(BLOK_SON)
+        satirlar[i : j + 1] = YH_BLOGU
+    else:
+        hedef = next((i for i, s in enumerate(satirlar) if s.startswith("## ") and i > 0), len(satirlar))
+        satirlar[hedef:hedef] = [*YH_BLOGU, ""]
+    crlf = b"\r\n" in claude_md.read_bytes()
+    claude_md.write_text("\n".join(satirlar), encoding="utf-8", newline="\r\n" if crlf else "\n")
+    olay.yaz(ayar.durum_dizini, "uyarla_uygulandi", dosya=str(claude_md))
+    return claude_md

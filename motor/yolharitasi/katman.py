@@ -1,0 +1,457 @@
+"""Bilgi katmanı (TASARIM §23.1): profil, belge dizini, sözlük, tarif, ders bağları, oturum maliyeti.
+
+Dizinler önbellekte (git dışı) durur ve karmayla tutulur: kaynak değişmedikçe yeniden hesaplanmaz.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+import tomllib
+from datetime import datetime
+from pathlib import Path
+from typing import Any
+
+from . import olay
+from .ayar import Ayar
+from .bicim import not_yaz
+from .metin import kapsama, sade
+
+MANIFESTLER = ("pyproject.toml", "package.json", "requirements.txt", "Cargo.toml", "go.mod", "Makefile", "setup.cfg")
+GIZLI_DESEN = re.compile(r"(?i)(^\.env(\.|$)|\.pem$|\.key$|\.p12$|credentials?\.|secrets?\.|(^|[._-])tokens?\.(json|txt|env)$)")
+DIL_UZANTI = {
+    ".py": "Python",
+    ".ts": "TypeScript",
+    ".tsx": "TypeScript",
+    ".js": "JavaScript",
+    ".mjs": "JavaScript",
+    ".rs": "Rust",
+    ".go": "Go",
+    ".cs": "C#",
+    ".cpp": "C++",
+    ".c": "C",
+    ".java": "Java",
+    ".kt": "Kotlin",
+    ".gd": "GDScript",
+    ".lua": "Lua",
+}
+ATLA = {".git", "node_modules", ".venv", "venv", "__pycache__", "dist", "build", ".mypy_cache", ".ruff_cache", ".yolharitasi"}
+BLOK_BAS = "<!-- yh:{ad} -->"
+BLOK_SON = "<!-- /yh:{ad} -->"
+
+
+def karma(veri: bytes | str) -> str:
+    return hashlib.sha256(veri.encode("utf-8") if isinstance(veri, str) else veri).hexdigest()[:16]
+
+
+def onbellek_dizini(ayar: Ayar) -> Path:
+    d = ayar.ham.get("onbellek", {}).get("yer")
+    return Path(str(d)) if d else ayar.kok / ".yolharitasi" / "onbellek"
+
+
+def _oku_json(yol: Path) -> dict[str, Any]:
+    try:
+        v = json.loads(yol.read_text(encoding="utf-8"))
+        return v if isinstance(v, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def _yaz_json(yol: Path, veri: dict[str, Any]) -> None:
+    yol.parent.mkdir(parents=True, exist_ok=True)
+    yol.write_text(json.dumps(veri, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
+
+
+def blok_yaz(yol: Path, ad: str, satirlar: list[str], baslik: list[str]) -> None:
+    """Dosyada yalnız `<!-- yh:ad -->` bloğunu değiştirir; dışındaki (kişinin) metne dokunmaz."""
+    bas, son = BLOK_BAS.format(ad=ad), BLOK_SON.format(ad=ad)
+    blok = [bas, *satirlar, son]
+    if yol.is_file():
+        eski = yol.read_text(encoding="utf-8").replace("\r\n", "\n").split("\n")
+        if eski and eski[-1] == "":
+            eski.pop()
+        if bas in eski and son in eski:
+            i, j = eski.index(bas), eski.index(son)
+            yeni = eski[:i] + blok + eski[j + 1 :]
+        else:
+            yeni = [*eski, "", *blok]
+    else:
+        yeni = [*baslik, *blok]
+    not_yaz(yol, yeni)
+
+
+# --- proje profili ---
+
+
+def _dosyalar(kok: Path, sinir: int = 20000) -> list[Path]:
+    sonuc: list[Path] = []
+    yigin = [kok]
+    while yigin and len(sonuc) < sinir:
+        d = yigin.pop()
+        try:
+            for p in d.iterdir():
+                if p.name in ATLA or p.name.startswith(".") and p.is_dir():
+                    continue
+                if p.is_dir():
+                    yigin.append(p)
+                else:
+                    sonuc.append(p)
+        except OSError:
+            continue
+    return sonuc
+
+
+def profil(ayar: Ayar, zorla: bool = False) -> dict[str, Any]:
+    """Manifest karması değişmedikçe yeniden hesaplanmaz."""
+    kok = ayar.kok
+    manifestler = sorted(p for ad in MANIFESTLER for p in [kok / ad, *kok.glob(f"*/{ad}"), *kok.glob(f"*/*/{ad}")] if p.is_file())
+    imza = karma("".join(str(p.relative_to(kok)) + karma(p.read_bytes()) for p in manifestler))
+    yol = onbellek_dizini(ayar) / "profil.json"
+    eski = _oku_json(yol)
+    if not zorla and eski.get("karma") == imza:
+        return eski
+    diller: dict[str, int] = {}
+    gizli: list[str] = []
+    cikti: set[str] = set()
+    for p in _dosyalar(kok):
+        if dil := DIL_UZANTI.get(p.suffix.lower()):
+            diller[dil] = diller.get(dil, 0) + 1
+        if GIZLI_DESEN.search(p.name):
+            gizli.append(p.relative_to(kok).as_posix())
+    for ad in ("dist", "build", "out", "runtime"):
+        if (kok / ad).is_dir():
+            cikti.add(ad)
+    bagimlilik: list[str] = []
+    komutlar: dict[str, str] = {}
+    lisans = ""
+    for m in manifestler:
+        g = m.relative_to(kok).as_posix()
+        if m.name == "package.json":
+            try:
+                v = json.loads(m.read_text(encoding="utf-8"))
+            except ValueError:
+                continue
+            lisans = lisans or str(v.get("license", ""))
+            bagimlilik += [f"{g}:{d}" for d in list(v.get("dependencies", {}))[:30]]
+            for s in dict(v.get("scripts", {})):
+                if s in ("test", "build", "dev", "start", "lint", "typecheck"):
+                    on = f"npm --prefix {m.parent.relative_to(kok).as_posix()} run " if m.parent != kok else "npm run "
+                    komutlar.setdefault(s, on + s)
+        elif m.name == "pyproject.toml":
+            try:
+                v2 = tomllib.loads(m.read_text(encoding="utf-8"))
+            except (ValueError, tomllib.TOMLDecodeError):
+                continue
+            pr = v2.get("project", {})
+            lisans = lisans or str(
+                pr.get("license", "") if not isinstance(pr.get("license"), dict) else pr["license"].get("text", "")
+            )
+            bagimlilik += [f"{g}:{d}" for d in list(pr.get("dependencies", []))[:30]]
+            if "tool" in v2 and "ruff" in v2["tool"]:
+                komutlar.setdefault("lint", "uvx ruff check .")
+            if "tool" in v2 and "mypy" in v2["tool"]:
+                komutlar.setdefault("tip", "uvx mypy .")
+        elif m.name == "requirements.txt":
+            bagimlilik += [
+                f"{g}:{s.strip()}" for s in m.read_text(encoding="utf-8").splitlines()[:30] if s.strip() and not s.startswith("#")
+            ]
+    if (kok / "tests").is_dir() and "Python" in diller:
+        komutlar.setdefault("test", "python -m unittest discover -s tests -t .")
+    korunan_aday = [p for p in (".github/CODEOWNERS", "CODEOWNERS", ".gitignore") if (kok / p).is_file()]
+    v = {
+        "karma": imza,
+        "zaman": olay.simdi(),
+        "diller": dict(sorted(diller.items(), key=lambda x: -x[1])),
+        "manifestler": [p.relative_to(kok).as_posix() for p in manifestler],
+        "bagimlilik": bagimlilik[:120],
+        "lisans": lisans,
+        "komutlar": komutlar,
+        "cikti_klasorleri": sorted(cikti),
+        "gizli_adaylar": gizli[:50],
+        "korunan_adaylar": korunan_aday,
+    }
+    _yaz_json(yol, v)
+    return v
+
+
+# --- belge dizini ---
+
+
+def _belgeler(ayar: Ayar) -> list[Path]:
+    kaynak = ayar.ham.get("kaynaklar", {})
+    desenler = [str(kaynak.get("planlar", "docs/plans/*.md")), *[str(x) for x in kaynak.get("belgeler", [])]]
+    yollar: set[Path] = set()
+    for d in desenler:
+        yollar.update(p for p in ayar.kok.glob(d) if p.is_file())
+    return sorted(yollar)
+
+
+def _ilk_cumle(satirlar: list[str]) -> str:
+    for s in satirlar:
+        s = s.strip().lstrip("-*> ").strip()
+        if s and not s.startswith(("|", "```", "<!--", "#")):
+            m = re.match(r"(.+?[.!?])(\s|$)", s)
+            return (m.group(1) if m else s)[:160]
+    return ""
+
+
+def bolumler(metin: str) -> list[dict[str, Any]]:
+    satirlar = metin.replace("\r\n", "\n").split("\n")
+    basliklar = []
+    kod = False
+    for i, s in enumerate(satirlar):
+        if s.startswith("```"):
+            kod = not kod
+        elif not kod and (m := re.match(r"^(#{1,6})\s+(.+?)\s*$", s)):
+            basliklar.append((i, len(m.group(1)), m.group(2)))
+    sonuc = []
+    for n, (i, seviye, baslik) in enumerate(basliklar):
+        son = len(satirlar) - 1
+        for j, sv, _ in basliklar[n + 1 :]:
+            if sv <= seviye:
+                son = j - 1
+                break
+        govde = satirlar[i + 1 : son + 1]
+        sonuc.append(
+            {
+                "baslik": baslik,
+                "seviye": seviye,
+                "bas": i + 1,
+                "son": son + 1,
+                "ozet": _ilk_cumle(govde),
+                "karma": karma("\n".join(govde)),
+            }
+        )
+    return sonuc
+
+
+def belge_dizini(ayar: Ayar) -> dict[str, Any]:
+    """Yalnız karması değişen belgeler yeniden ayrıştırılır. Dönüş: {'dosyalar': {...}, 'yenilenen': n}."""
+    yol = onbellek_dizini(ayar) / "belge-dizini.json"
+    eski = _oku_json(yol).get("dosyalar", {})
+    yeni: dict[str, Any] = {}
+    yenilenen = 0
+    for p in _belgeler(ayar):
+        g = p.relative_to(ayar.kok).as_posix()
+        ham = p.read_bytes()
+        k = karma(ham)
+        if g in eski and eski[g].get("karma") == k:
+            yeni[g] = eski[g]
+            continue
+        yenilenen += 1
+        yeni[g] = {"karma": k, "bolumler": bolumler(ham.decode("utf-8", errors="replace"))}
+    _yaz_json(yol, {"zaman": olay.simdi(), "dosyalar": yeni})
+    return {"dosyalar": yeni, "yenilenen": yenilenen}
+
+
+# --- sözlük ---
+
+KALIN_RE = re.compile(r"\*\*([^*\n]{2,40})\*\*")
+KOD_TERIM_RE = re.compile(r"\b((?:ADR|MADR|R|DEV|OP|PHASE)-\d{2,4})\b")
+
+
+def sozluk_kur(ayar: Ayar, dizin: dict[str, Any] | None = None) -> dict[str, dict[str, str]]:
+    """Kalın terimler (≥ 2 kez) ve ADR / R başlıkları → tek satır tanım + kaynak. Kişinin yazdığı satırlar önce gelir."""
+    dizin = dizin or belge_dizini(ayar)
+    sayac: dict[str, int] = {}
+    tanim: dict[str, dict[str, str]] = {}
+    for g, v in dizin["dosyalar"].items():
+        try:
+            metin = (ayar.kok / g).read_text(encoding="utf-8")
+        except OSError:
+            continue
+        satirlar = metin.split("\n")
+        for i, s in enumerate(satirlar):
+            for m in KALIN_RE.finditer(s):
+                t = m.group(1).strip().rstrip(":")
+                if len(t.split()) > 4 or t[0].isdigit():
+                    continue
+                sayac[t] = sayac.get(t, 0) + 1
+                if t not in tanim:
+                    cumle = re.sub(r"\*\*", "", s).strip().lstrip("-* ").strip()
+                    tanim[t] = {"tanim": cumle[:140], "kaynak": f"{g}:{i + 1}"}
+        for b in v["bolumler"]:
+            for m in KOD_TERIM_RE.finditer(b["baslik"]):
+                if b["seviye"] <= 2 and m.group(1) not in tanim:
+                    tanim[m.group(1)] = {"tanim": b["baslik"][:140], "kaynak": f"{g}:{b['bas']}"}
+                    sayac[m.group(1)] = 2
+    return {t: d for t, d in tanim.items() if sayac.get(t, 0) >= 2}
+
+
+def sozluk_yaz(ayar: Ayar, terimler: dict[str, dict[str, str]]) -> Path:
+    yol = ayar.harita / "Sözlük.md"
+    satirlar = [f"- **{t}**: {d['tanim']} ({d['kaynak']})" for t, d in sorted(terimler.items(), key=lambda x: sade(x[0]))][:400]
+    blok_yaz(
+        yol,
+        "sozluk",
+        ["## Önerilen terimler (kod üretir)", "", *satirlar],
+        ["# Sözlük", "", "Kişinin yazdığı tanımlar bu satırın altına, bloğun dışına: `- **terim**: tanım`.", ""],
+    )
+    return yol
+
+
+def sozluk_oku(ayar: Ayar) -> list[tuple[str, str, bool]]:
+    """(terim, tanım, kişinin mi)."""
+    yol = ayar.harita / "Sözlük.md"
+    if not yol.is_file():
+        return []
+    sonuc = []
+    blokta = False
+    for s in yol.read_text(encoding="utf-8").splitlines():
+        if s.startswith("<!-- yh:sozluk"):
+            blokta = True
+        elif s.startswith("<!-- /yh:sozluk"):
+            blokta = False
+        elif m := re.match(r"^- \*\*(.+?)\*\*:\s*(.+)$", s):
+            sonuc.append((m.group(1), m.group(2), not blokta))
+    return sorted(sonuc, key=lambda x: not x[2])
+
+
+def nedir(ayar: Ayar, terim: str) -> str:
+    t = terim.strip().strip("?").strip()
+    for ad, tanim, kisi in sozluk_oku(ayar):
+        if sade(ad) == sade(t):
+            return f"{ad}: {tanim}" + ("" if kisi else " (önerilen tanım)")
+    adaylar = [(kapsama(t, ad), ad, tanim) for ad, tanim, _ in sozluk_oku(ayar)]
+    adaylar = sorted((a for a in adaylar if a[0] >= 0.5), key=lambda x: -x[0])
+    if adaylar:
+        return "\n".join(f"{ad}: {tanim}" for _, ad, tanim in adaylar[:3])
+    for g, v in belge_dizini(ayar)["dosyalar"].items():
+        for b in v["bolumler"]:
+            if sade(t) in sade(b["baslik"]):
+                return f"{b['baslik']}: {b['ozet']} ({g}:{b['bas']})"
+    return f'"{t}" sözlükte yok (Sözlük.md\'ye ekleyin).'
+
+
+# --- tarif ---
+
+EYLEM_ESLEME = [
+    (r"test", "test"),
+    (r"lint|ruff|bicim", "lint"),
+    (r"tip|mypy|typecheck", "tip"),
+    (r"derle|build|paketle", "build"),
+    (r"calistir|baslat|ac|run|dev|start", "calistir"),
+    (r"yeniden bas|restart", "yeniden_baslat"),
+]
+
+
+def tarif(ayar: Ayar) -> dict[str, dict[str, str]]:
+    """Komut adı → {komut, kaynak, son}. Kaynak: ayar `[tarif]` > geçen doğrulama komutları > profil."""
+    sonuc: dict[str, dict[str, str]] = {}
+    for ad, k in profil(ayar).get("komutlar", {}).items():
+        sonuc[ad] = {"komut": k, "kaynak": "profil", "son": ""}
+    for k in olay.oku(ayar.durum_dizini):
+        if k.get("olay") == "bitti":
+            for komut in k.get("komutlar", []) or []:
+                ad = next((e for d, e in EYLEM_ESLEME if re.search(d, sade(komut))), "dogrulama")
+                sonuc[ad] = {"komut": komut, "kaynak": "geçen doğrulama", "son": str(k.get("zaman", ""))[:16]}
+    for ad, komut in dict(ayar.ham.get("tarif", {})).items():
+        sonuc[str(ad)] = {"komut": str(komut), "kaynak": "ayar", "son": sonuc.get(str(ad), {}).get("son", "")}
+    return sonuc
+
+
+def tarif_yaz(ayar: Ayar) -> Path:
+    t = tarif(ayar)
+    yol = ayar.harita / "Tarif.md"
+    satirlar = ["| ne | komut | kaynak | son başarılı |", "|---|---|---|---|"]
+    satirlar += [f"| {ad} | `{d['komut']}` | {d['kaynak']} | {d['son'] or '—'} |" for ad, d in sorted(t.items())]
+    blok_yaz(yol, "tarif", satirlar, ["# Tarif", "", "Çalıştır / test / derle komutları. Kişinin notları bloğun dışına.", ""])
+    return yol
+
+
+def nasil(ayar: Ayar, eylem: str) -> str:
+    t = tarif(ayar)
+    s = sade(eylem)
+    for desen, ad in EYLEM_ESLEME:
+        if re.search(desen, s) and ad in t:
+            d = t[ad]
+            return f"{ad}: {d['komut']} ({d['kaynak']}{', son ' + d['son'] if d['son'] else ''})"
+    for ad, d in t.items():
+        if sade(ad) in s:
+            return f"{ad}: {d['komut']} ({d['kaynak']})"
+    return f'"{eylem}" için tarif yok (`.yolharitasi.toml` [tarif] ya da Tarif.md).'
+
+
+# --- ders bağları ---
+
+YOL_RE = re.compile(r"[\w./\\-]+\.(?:py|ts|tsx|js|json|toml|md|ps1|cs|gd|cpp|h)\b")
+
+
+def ders_baglari(ayar: Ayar) -> dict[str, list[str]]:
+    """BEYİN / proje hafıza notlarındaki dosya yolları ve etiketler → not. Not karması değişmedikçe yeniden okunmaz."""
+    bag = ayar.ham.get("baglayicilar", {})
+    kokler = [Path(str(bag[k])) for k in ("beyin", "hafiza") if bag.get(k)]
+    yol = onbellek_dizini(ayar) / "ders-baglari.json"
+    eski = _oku_json(yol).get("notlar", {})
+    notlar: dict[str, Any] = {}
+    for kok in kokler:
+        if not kok.is_dir():
+            continue
+        for p in kok.rglob("*.md"):
+            if p.name in ("MEMORY.md", "00_INDEX.md"):
+                continue
+            k = karma(p.read_bytes())
+            g = str(p)
+            if g in eski and eski[g]["karma"] == k:
+                notlar[g] = eski[g]
+                continue
+            metin = p.read_text(encoding="utf-8", errors="replace")
+            yollar = sorted({m.replace("\\", "/").lstrip("./") for m in YOL_RE.findall(metin)})
+            etiket = sorted(set(re.findall(r"(?<![\w&])#([A-Za-zçğıöşü][\w-]+)", metin)))
+            notlar[g] = {"karma": k, "yollar": yollar[:50], "etiketler": etiket[:20]}
+    _yaz_json(yol, {"zaman": olay.simdi(), "notlar": notlar})
+    ters: dict[str, list[str]] = {}
+    for g, v in notlar.items():
+        for y in v["yollar"]:
+            ters.setdefault(y, []).append(g)
+        for e in v["etiketler"]:
+            ters.setdefault("#" + e, []).append(g)
+    return ters
+
+
+def dersler(ayar: Ayar, dosyalar: list[str], etiketler: list[str] | None = None, sinir: int = 3) -> list[str]:
+    ters = ders_baglari(ayar)
+    puan: dict[str, int] = {}
+    for d in dosyalar:
+        d = d.replace("\\", "/").lstrip("./")
+        for y, notlar in ters.items():
+            if not y.startswith("#") and (y.endswith(d) or d.endswith(y) or Path(y).name == Path(d).name):
+                for n in notlar:
+                    puan[n] = puan.get(n, 0) + 2
+    for e in etiketler or []:
+        for n in ters.get("#" + e.lstrip("#"), []):
+            puan[n] = puan.get(n, 0) + 1
+    return [n for n, _ in sorted(puan.items(), key=lambda x: -x[1])[:sinir]]
+
+
+# --- oturum maliyeti ---
+
+
+def maliyet_yaz(ayar: Ayar, bayt: int, oturum: str = "", madde: str = "", sure: float = 0.0) -> int:
+    """Stop kancası çağırır: konuşma boyutundan bağlam yüzdesi (kaba; eşik ayarda, §18)."""
+    tam = int(ayar.ham.get("devir", {}).get("baglam_bayt", 1_200_000))
+    yuzde = min(100, round(100 * bayt / tam)) if tam else 0
+    ayar.durum_dizini.mkdir(parents=True, exist_ok=True)
+    _yaz_json(ayar.durum_dizini / "baglam.json", {"yuzde": yuzde, "bayt": bayt, "oturum": oturum, "zaman": olay.simdi()})
+    onbellek_dizini(ayar).mkdir(parents=True, exist_ok=True)
+    kayit = {"zaman": olay.simdi(), "oturum": oturum, "bayt": bayt, "yuzde": yuzde, "madde": madde, "sure": sure}
+    with (onbellek_dizini(ayar) / "maliyet.jsonl").open("a", encoding="utf-8", newline="\n") as f:
+        f.write(json.dumps(kayit, ensure_ascii=False) + "\n")
+    return yuzde
+
+
+def maliyet_ozet(ayar: Ayar) -> dict[str, Any]:
+    yol = onbellek_dizini(ayar) / "maliyet.jsonl"
+    if not yol.is_file():
+        return {"oturum": 0}
+    satirlar = [json.loads(s) for s in yol.read_text(encoding="utf-8").splitlines() if s.strip()]
+    son_oturum: dict[str, dict[str, Any]] = {}
+    for s in satirlar:
+        son_oturum[s.get("oturum") or s["zaman"]] = s
+    baytlar = [int(s["bayt"]) for s in son_oturum.values()]
+    return {
+        "oturum": len(son_oturum),
+        "ortalama_bayt": sum(baytlar) // len(baytlar) if baytlar else 0,
+        "son": datetime.fromisoformat(satirlar[-1]["zaman"]).isoformat(timespec="minutes") if satirlar else "",
+    }

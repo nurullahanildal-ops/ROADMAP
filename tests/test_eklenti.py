@@ -1,0 +1,211 @@
+from __future__ import annotations
+
+import io
+import json
+import os
+import re
+import shutil
+import sys
+import tempfile
+import unittest
+from datetime import datetime, timedelta
+from pathlib import Path
+from unittest import mock
+
+from tests.ornek import KasaTesti
+from yolharitasi import beyin, islem, kanca, kesif, saglik
+from yolharitasi.cli import kaynak_bolumu
+
+KOK = Path(__file__).resolve().parent.parent
+
+
+def agac(kok: Path) -> dict[str, int]:
+    return {p.relative_to(kok).as_posix(): p.stat().st_size for p in kok.rglob("*") if p.is_file()}
+
+
+class KesifTesti(unittest.TestCase):
+    def setUp(self) -> None:
+        self.d = Path(tempfile.mkdtemp(prefix="yh-keşif-"))
+        self.ev = self.d / "ev"
+        self.proje = self.d / "yarım proje"
+        (self.proje / "paket").mkdir(parents=True)
+        (self.proje / "web" / "src").mkdir(parents=True)
+        (self.proje / "paket" / "__init__.py").write_text("", encoding="utf-8")
+        (self.proje / "paket" / "cekirdek.py").write_text("X = 1\n", encoding="utf-8")
+        (self.proje / "paket" / "ses.py").write_text("from . import cekirdek\nfrom paket.cekirdek import X\n", encoding="utf-8")
+        (self.proje / "paket" / "arayuz.py").write_text("import paket.ses\n# TODO: düğme\n", encoding="utf-8")
+        (self.proje / "paket" / "baska.py").write_text("from paket import cekirdek\n", encoding="utf-8")
+        (self.proje / "web" / "src" / "a.ts").write_text("import { b } from './b'\n", encoding="utf-8")
+        (self.proje / "web" / "src" / "b.ts").write_text("export const b = 1\n", encoding="utf-8")
+        (self.proje / "ROADMAP.md").write_text("# Yol\n\n- [ ] bir\n- [ ] iki\n", encoding="utf-8")
+        (self.proje / "CLAUDE.md").write_text("# Kurallar\n", encoding="utf-8")
+        (self.proje / ".env").write_text("GIZLI=1\n", encoding="utf-8")
+        (self.proje / "pyproject.toml").write_text('[project]\nname = "p"\n', encoding="utf-8")
+        self.ortam = mock.patch.dict(os.environ, {"USERPROFILE": str(self.ev), "HOME": str(self.ev)})
+        self.ortam.start()
+
+    def tearDown(self) -> None:
+        self.ortam.stop()
+        shutil.rmtree(self.d, ignore_errors=True)
+
+    def test_kesif_projeye_yazmaz(self) -> None:
+        once = agac(self.proje)
+        ozet = kesif.kesif(self.proje)
+        self.assertEqual(agac(self.proje), once, "keşif projeye hiçbir dosya yazmadı")
+        self.assertLessEqual(len(ozet.encode("utf-8")), 3072)
+        for parca in ("**Kimlik:**", "Python", "açık kutucuk 2", "TODO/FIXME 1", "CLAUDE.md", ".env", "ROADMAP.md"):
+            self.assertIn(parca, ozet)
+        self.assertNotIn("GIZLI=1", ozet, "gizli dosyanın içeriği okunmaz")
+        self.assertTrue((self.ev / ".yolharitasi" / "onbellek" / "yarım_proje" / "kesif.json").is_file())
+
+    def test_kod_haritasi_ve_etki(self) -> None:
+        a = kesif.gecici_ayar(self.proje)
+        kh = kesif.kod_haritasi(a)
+        m = kh["moduller"]
+        self.assertEqual(m["paket/ses.py"]["import"], ["paket/cekirdek.py"])
+        self.assertEqual(m["paket/arayuz.py"]["import"], ["paket/ses.py"])
+        self.assertEqual(m["web/src/a.ts"]["import"], ["web/src/b.ts"])
+        self.assertEqual(kh["onem"][0], "paket/cekirdek.py")
+        self.assertEqual(kesif.kod_haritasi(a)["yenilenen"], 0, "karma değişmedi")
+        e = kesif.etki(a, "paket/cekirdek.py")
+        self.assertIn("3 dolaylı etkilenen", e)
+        self.assertIn("paket/arayuz.py", e)
+
+    def test_taban_onay_ister(self) -> None:
+        with self.assertRaises(PermissionError):
+            kesif.taban(kesif.gecici_ayar(self.proje), onay=False)
+
+
+class SaglikTesti(KasaTesti):
+    def test_uyarilar(self) -> None:
+        self.not_yaz(
+            "alanlar/UI-UX/Ajanlar ekranı.md",
+            self.not_metni("alanlar/UI-UX/Ajanlar ekranı.md").replace("    - kanit:: test 4/4\n", ""),
+        )
+        islem.basla(self.ayar, "be-ses-2")
+        yol = self.ayar.durum_dizini / "olaylar.jsonl"
+        eski = (datetime.now().astimezone() - timedelta(days=5)).isoformat(timespec="seconds")
+        satirlar = [json.loads(s) for s in yol.read_text(encoding="utf-8").splitlines()]
+        for s in satirlar:
+            if s["olay"] == "basla":
+                s["zaman"] = eski
+        yol.write_text("\n".join(json.dumps(s, ensure_ascii=False) for s in satirlar) + "\n", encoding="utf-8")
+        u = " | ".join(saglik.saglik(self.ayar))
+        self.assertIn("kanıtsız [x]: UI-AJN-1a", u)
+        self.assertIn("uzun yarım: BE-SES-2 5 gündür", u)
+
+    def test_kaynak_kaymasi_ve_kirik(self) -> None:
+        plan = self.kok / "docs" / "plans" / "R-001-ses.md"
+        plan.parent.mkdir(parents=True)
+        plan.write_text("# R-001\n\n## Geçiş\n\nÖnce A.\n\n## Son\n\nbitti.\n", encoding="utf-8")
+        islem.ekle(self.ayar, "BE-SES", "Geçiş", alanlar={"kaynak": "[[R-001-ses#Geçiş]] [[Yok-plan#x]]"})
+        u = saglik.saglik(self.ayar)
+        self.assertIn("kırık bağlantı: BE-SES-6: Yok-plan#x", u)
+        self.assertFalse(any("kayması" in x for x in u))
+        plan.write_text("# R-001\n\n## Geçiş\n\nÖnce B, sonra A.\n\n## Son\n\nbitti.\n", encoding="utf-8")
+        self.assertIn("kaynak kayması (yeniden doğrula): BE-SES-6: R-001-ses#Geçiş", saglik.saglik(self.ayar))
+        bolum = kaynak_bolumu(self.ayar, "be-ses-6")
+        self.assertIn("Önce B, sonra A.", bolum)
+        self.assertNotIn("bitti.", bolum, "yalnız bağlı bölüm")
+
+    def test_cift_kural_ve_uyarla(self) -> None:
+        cmd = self.kok / "CLAUDE.md"
+        cmd.write_text("# Proje\n\n## 1. Kaynak\n\nx\n\n## 2d. SONRAKİ ADIM kartı\n\ny\n", encoding="utf-8", newline="\n")
+        self.assertTrue(any("SONRAKİ ADIM kartı" in c for c in saglik.cift_kural(self.ayar)))
+        once = cmd.read_bytes()
+        fark, yol = saglik.uyarla(self.ayar)
+        self.assertEqual(cmd.read_bytes(), once, "uyarla CLAUDE.md'ye dokunmaz")
+        self.assertIn("+<!-- yh:basla -->", fark)
+        self.assertIn("§2d", yol.read_text(encoding="utf-8"))
+        saglik.uyarla_uygula(self.ayar)
+        saglik.uyarla_uygula(self.ayar)
+        metin = cmd.read_text(encoding="utf-8")
+        self.assertEqual(metin.count("<!-- yh:basla -->"), 1, "iki kez uygulanınca blok bir kez")
+        blok = metin[metin.index("<!-- yh:basla -->") : metin.index("<!-- yh:bitir -->")].splitlines()
+        self.assertLessEqual(len(blok) + 1, 6)
+
+
+class KancaTesti(KasaTesti):
+    def calistir(self, olay_adi: str, girdi: dict[str, object]) -> dict[str, object] | None:
+        cikti = io.BytesIO()
+        with (
+            mock.patch.object(sys, "stdin", io.TextIOWrapper(io.BytesIO(json.dumps(girdi).encode()))),
+            mock.patch.object(sys, "stdout", io.TextIOWrapper(cikti, encoding="utf-8")) as so,
+        ):
+            self.assertEqual(kanca.main([olay_adi]), 0)
+            so.flush()
+        return json.loads(cikti.getvalue().decode("utf-8")) if cikti.getvalue() else None
+
+    def test_baslangic(self) -> None:
+        v = self.calistir("baslangic", {"cwd": str(self.kok / "yol-haritasi")})
+        assert v is not None
+        baglam = v["hookSpecificOutput"]["additionalContext"]  # type: ignore[index]
+        self.assertLessEqual(len(str(baglam).splitlines()) - 1, 3)
+        self.assertIn("yh:", str(v["systemMessage"]))
+        self.assertEqual(self.harita().madde("be-ses-2").kutu, " ", "kanca durum değiştirmez")
+
+    def test_proje_disinda_sessiz(self) -> None:
+        self.assertIsNone(self.calistir("baslangic", {"cwd": str(self.kok.parent.parent)}))
+
+    def test_bitis_baglam_ve_yarim(self) -> None:
+        konusma = self.kok / "konusma.jsonl"
+        konusma.write_bytes(b"x" * 700_000)
+        islem.basla(self.ayar, "be-ses-2")
+        v = self.calistir("bitis", {"cwd": str(self.kok), "transcript_path": str(konusma), "session_id": "o1"})
+        assert v is not None
+        self.assertIn("BE-SES-2 hâlâ [/]", str(v["systemMessage"]))
+        self.assertIn("bağlam ~%58", str(v["systemMessage"]))
+        self.assertEqual(json.loads((self.ayar.durum_dizini / "baglam.json").read_text(encoding="utf-8"))["yuzde"], 58)
+
+
+class EtkiNiyetiTesti(KasaTesti):
+    def test_etki_maddeyi_bulur(self) -> None:
+        (self.kok / "çekirdek").mkdir()
+        (self.kok / "çekirdek" / "ses.py").write_text("X = 1\n", encoding="utf-8")
+        (self.kok / "kullanan.py").write_text("import çekirdek.ses\n", encoding="utf-8")
+        islem.basla(self.ayar, "be-ses-3", zorla=True)
+        islem.bitti(self.ayar, "be-ses-3", "test 1/1")
+        s = beyin.sor(self.ayar, "etki çekirdek/ses.py")
+        self.assertIn("kullanan.py", s)
+        self.assertIn("1 biten madde yeniden doğrulanmalı: BE-SES-3", s)
+        self.assertEqual(beyin.niyet_bul("Bu dosyayı değiştirirsem ne etkilenir?"), "etki")
+
+
+class EklentiDosyalariTesti(unittest.TestCase):
+    def test_manifestler(self) -> None:
+        p = json.loads((KOK / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
+        self.assertEqual(p["name"], "yh")
+        m = json.loads((KOK / ".claude-plugin" / "marketplace.json").read_text(encoding="utf-8"))
+        self.assertEqual(m["plugins"][0]["name"], "yh")
+        h = json.loads((KOK / "hooks" / "hooks.json").read_text(encoding="utf-8"))
+        for olay_adi in ("SessionStart", "Stop"):
+            komut = h["hooks"][olay_adi][0]["hooks"][0]["command"]
+            self.assertIn("${CLAUDE_PLUGIN_ROOT}/hooks/yh_kanca.py", komut)
+        self.assertTrue((KOK / "hooks" / "yh_kanca.py").is_file())
+
+    def test_skill_ve_komutlar(self) -> None:
+        for yol in ("skills/yh/SKILL.md", "skills/yh-kur/SKILL.md"):
+            metin = (KOK / yol).read_text(encoding="utf-8")
+            self.assertRegex(metin, r"^---\nname: [a-z-]+\ndescription: .+\n---\n")
+        skill = (KOK / "skills" / "yh" / "SKILL.md").read_text(encoding="utf-8")
+        self.assertLessEqual(len(skill.encode("utf-8")), 6 * 1024, "SKILL.md kısa kalır; ayrıntı reference/")
+        for ad in ("bicim", "siralama", "beyin", "devir", "dosya", "fikir"):
+            self.assertTrue((KOK / "skills" / "yh" / "reference" / f"{ad}.md").is_file())
+        for niyet in beyin.NIYETLER:
+            self.assertIn(f"`{niyet}", skill, f"SKILL.md niyet listesi: {niyet}")
+        self.assertIn("model: opus", (KOK / "commands" / "yh-agir.md").read_text(encoding="utf-8"))
+        self.assertTrue((KOK / "commands" / "yh.md").is_file())
+
+    def test_skill_komutlari_cli_da_var(self) -> None:
+        from yolharitasi.cli import _ayristirici
+
+        alt = next(a for a in _ayristirici()._actions if a.dest == "komut")
+        komutlar = set(alt.choices)  # type: ignore[arg-type]
+        skill = (KOK / "skills" / "yh" / "SKILL.md").read_text(encoding="utf-8")
+        bolum = skill[skill.index("## Komutlar") :]
+        for ad in re.findall(r"`([a-z]+)(?: [^`]*)?`", bolum):
+            self.assertIn(ad, komutlar, ad)
+
+
+if __name__ == "__main__":
+    unittest.main()

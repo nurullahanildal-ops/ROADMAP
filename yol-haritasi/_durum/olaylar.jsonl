@@ -1,0 +1,48 @@
+{"zaman": "2026-11-26T15:32:56+03:00", "olay": "init", "sablon": "yazilim", "bicim": 1}
+{"zaman": "2026-11-26T15:33:34+03:00", "olay": "basla", "id": "mot-cek-1", "zorla": null}
+{"zaman": "2026-11-26T15:33:42+03:00", "olay": "bitti", "id": "mot-cek-1", "kanit": "test 40/40; ruff + mypy temiz; LF; kendi haritasında dogrula temiz", "tur": ["test"], "dogrulama": 1}
+{"zaman": "2026-11-26T15:43:38+03:00", "olay": "basla", "id": "mot-bey-1a", "zorla": null}
+{"zaman": "2026-11-26T15:43:38+03:00", "olay": "bitti", "id": "mot-bey-1a", "kanit": "test 81/81; test_beyin (13 niyet + serbest metin)", "tur": ["test"], "dogrulama": 0}
+{"zaman": "2026-11-26T15:43:38+03:00", "olay": "basla", "id": "mot-bey-1b", "zorla": null}
+{"zaman": "2026-11-26T15:43:38+03:00", "olay": "bitti", "id": "mot-bey-1b", "kanit": "test 81/81; test_suzgec (CEVAP / OTONOM / SOR, cevap)", "tur": ["test"], "dogrulama": 0}
+{"zaman": "2026-11-26T15:43:38+03:00", "olay": "basla", "id": "mot-bey-1c", "zorla": null}
+{"zaman": "2026-11-26T15:43:39+03:00", "olay": "bitti", "id": "mot-bey-1c", "kanit": "test 81/81; test_suzgec.YenidenTesti", "tur": ["test"], "dogrulama": 0}
+{"zaman": "2026-11-26T15:43:39+03:00", "olay": "basla", "id": "mot-bey-1d", "zorla": null}
+{"zaman": "2026-11-26T15:43:39+03:00", "olay": "bitti", "id": "mot-bey-1d", "kanit": "test 81/81; test_devir (kurallar + gerçek Y1 olayları)", "tur": ["test"], "dogrulama": 0}
+{"zaman": "2026-11-26T15:43:39+03:00", "olay": "basla", "id": "mot-bey-1e", "zorla": null}
+{"zaman": "2026-11-26T15:43:39+03:00", "olay": "bitti", "id": "mot-bey-1e", "kanit": "test 81/81; test_fikir.DosyaTesti (yer / yayinla / katalog)", "tur": ["test"], "dogrulama": 0}
+{"zaman": "2026-11-26T15:43:39+03:00", "olay": "basla", "id": "mot-bey-1f", "zorla": null}
+{"zaman": "2026-11-26T15:43:39+03:00", "olay": "bitti", "id": "mot-bey-1f", "kanit": "test 81/81; test_fikir.DosyaTesti.test_plan_rapor", "tur": ["test"], "dogrulama": 0}
+{"zaman": "2026-11-26T15:43:39+03:00", "olay": "basla", "id": "mot-bey-1g", "zorla": null}
+{"zaman": "2026-11-26T15:43:39+03:00", "olay": "bitti", "id": "mot-bey-1g", "kanit": "test 81/81; test_fikir (aşamalar, uydurma depo, yerleştirme)", "tur": ["test"], "dogrulama": 0}
+{"zaman": "2026-11-26T15:43:39+03:00", "olay": "otomatik_bitti", "id": "mot-bey-1"}
+{"zaman": "2026-11-26T15:43:46+03:00", "olay": "devir", "model": "sonnet", "sohbet": "YENİ", "siradaki": "mot-gor-1a"}
+{"zaman": "2026-11-26T15:50:51+03:00", "olay": "yeniden_kucuk", "id": "ekl-kur-1", "islem": "bagla", "deger": "mot-gor-1a..1f", "neden": "MOT-GOR-1g kişinin gözü (Obsidian); Y4'ü bekletmesin (TASARIM §2.5)"}
+{"zaman": "2026-11-26T15:51:01+03:00", "olay": "basla", "id": "mot-gor-1a", "zorla": null}
+{"zaman": "2026-11-26T15:51:01+03:00", "olay": "bitti", "id": "mot-gor-1a", "kanit": "test 94/94; test_cizim.KatmanTesti (karmayla yalnız değişen)", "tur": ["test"], "dogrulama": 0, "komutlar": null}
+{"zaman": "2026-11-26T15:51:01+03:00", "olay": "basla", "id": "mot-gor-1b", "zorla": null}
+{"zaman": "2026-11-26T15:51:01+03:00", "olay": "bitti", "id": "mot-gor-1b", "kanit": "test 94/94; test_cizim.KatmanTesti.test_sozluk_nedir / test_tarif_nasil", "tur": ["test"], "dogrulama": 0, "komutlar": null}
+{"zaman": "2026-11-26T15:51:01+03:00", "olay": "basla", "id": "mot-gor-1c", "zorla": null}
+{"zaman": "2026-11-26T15:51:01+03:00", "olay": "bitti", "id": "mot-gor-1c", "kanit": "test 94/94; test_cizim.RoadmapTesti (her işaret)", "tur": ["test"], "dogrulama": 0, "komutlar": null}
+{"zaman": "2026-11-26T15:51:02+03:00", "olay": "basla", "id": "mot-gor-1d", "zorla": null}
+{"zaman": "2026-11-26T15:51:02+03:00", "olay": "bitti", "id": "mot-gor-1d", "kanit": "test 94/94; test_cizim.DigerGorunumTesti.test_bitis_ve_tanitim", "tur": ["test"], "dogrulama": 0, "komutlar": null}
+{"zaman": "2026-11-26T15:51:02+03:00", "olay": "basla", "id": "mot-gor-1e", "zorla": null}
+{"zaman": "2026-11-26T15:51:02+03:00", "olay": "bitti", "id": "mot-gor-1e", "kanit": "test 94/94; test_cizim.CanvasTesti (üst kutu ortada)", "tur": ["test"], "dogrulama": 0, "komutlar": null}
+{"zaman": "2026-11-26T15:51:02+03:00", "olay": "basla", "id": "mot-gor-1f", "zorla": null}
+{"zaman": "2026-11-26T15:51:02+03:00", "olay": "bitti", "id": "mot-gor-1f", "kanit": "test 94/94; test_cizim (tanıtım ≤ 3 KB)", "tur": ["test"], "dogrulama": 0, "komutlar": null}
+{"zaman": "2026-11-26T15:59:59+03:00", "olay": "basla", "id": "ekl-kur-1a", "zorla": null}
+{"zaman": "2026-11-26T15:59:59+03:00", "olay": "bitti", "id": "ekl-kur-1a", "kanit": "test 107/107; test_eklenti.EklentiDosyalariTesti (SKILL ≤ 6 KB, 6 reference, 16 niyet)", "tur": ["test"], "dogrulama": 0, "komutlar": null}
+{"zaman": "2026-11-26T15:59:59+03:00", "olay": "basla", "id": "ekl-kur-1b", "zorla": null}
+{"zaman": "2026-11-26T15:59:59+03:00", "olay": "bitti", "id": "ekl-kur-1b", "kanit": "test 107/107; test_eklenti.test_skill_ve_komutlar (/yh, /yh-agir model: opus)", "tur": ["test"], "dogrulama": 0, "komutlar": null}
+{"zaman": "2026-11-26T15:59:59+03:00", "olay": "basla", "id": "ekl-kur-1c", "zorla": null}
+{"zaman": "2026-11-26T16:00:00+03:00", "olay": "bitti", "id": "ekl-kur-1c", "kanit": "test 107/107; test_eklenti.KancaTesti (SessionStart ≤ 3 satır, Stop bağlam %)", "tur": ["test"], "dogrulama": 0, "komutlar": null}
+{"zaman": "2026-11-26T16:00:00+03:00", "olay": "basla", "id": "ekl-kur-1d", "zorla": null}
+{"zaman": "2026-11-26T16:00:00+03:00", "olay": "bitti", "id": "ekl-kur-1d", "kanit": "test 107/107; test_eklenti.SaglikTesti (saglik + uyarla CLAUDE.md'ye dokunmaz)", "tur": ["test"], "dogrulama": 0, "komutlar": null}
+{"zaman": "2026-11-26T16:00:00+03:00", "olay": "basla", "id": "ekl-kur-1e", "zorla": null}
+{"zaman": "2026-11-26T16:00:00+03:00", "olay": "bitti_reddi", "id": "ekl-kur-1e", "neden": "kanıt dosyası yok: docs/../yh.py;"}
+{"zaman": "2026-11-26T16:00:08+03:00", "olay": "bitti", "id": "ekl-kur-1e", "kanit": "test 107/107; test_eklenti.KesifTesti; ölçüm: VAREZ keşfi 3,6 sn, git status aynı, özet 2793 bayt", "tur": ["test", "ölçüm"], "dogrulama": 0, "komutlar": null}
+{"zaman": "2026-11-26T16:00:08+03:00", "olay": "basla", "id": "ekl-kur-1f", "zorla": null}
+{"zaman": "2026-11-26T16:00:08+03:00", "olay": "bitti", "id": "ekl-kur-1f", "kanit": "test 107/107; test_eklenti (kod haritası karmalı, etki, taban --onay)", "tur": ["test"], "dogrulama": 0, "komutlar": null}
+{"zaman": "2026-11-26T16:00:08+03:00", "olay": "devir", "model": "sonnet", "sohbet": "YENİ", "siradaki": null}
+{"zaman": "2026-11-26T16:02:44+03:00", "olay": "karar", "karar": "K-0001", "id": null, "kaynak": "kisi", "kapsam": "proje"}
+{"zaman": "2026-11-26T16:02:44+03:00", "olay": "karar", "karar": "K-0002", "id": null, "kaynak": "kisi", "kapsam": "proje"}

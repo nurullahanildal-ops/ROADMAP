@@ -1,0 +1,478 @@
+"""Üretilen görünümler (TASARIM §11): Roadmap.md (içindekiler + pano), Bitiş.md (gantt), Harita.canvas (soy ağacı),
+00 Proje Tanıtımı.md. Asıl kaynak alan notlarıdır; bunlar elle düzenlenmez."""
+
+from __future__ import annotations
+
+import json
+import math
+import os
+import re
+import sys
+import urllib.parse
+import webbrowser
+from dataclasses import dataclass, field
+from datetime import date, datetime, timedelta
+from pathlib import Path
+from typing import Any
+
+from . import olay
+from .ayar import Ayar
+from .bicim import BITMIS, Madde, Not, link_adi, not_yaz
+from .harita import Harita
+from .katman import blok_yaz
+from .sira import imlec, tam_sira
+
+BOYUT_OTURUM = {"S": 1, "M": 2, "L": 4}
+RENK = {"bitti": "4", "yarim": "3", "simdi": "5", "karar": "6", "engelli": "1"}
+YENI_GUN = 7
+
+ISARET_ACIKLAMA = [
+    "| Görünüm | Anlamı |",
+    "|---|---|",
+    "| ~~1a Başlık~~ | bitti |",
+    "| -- 1b Başlık · sıra 3 | yarım: başlandı, bitmedi |",
+    "| ★ 4 Başlık · sıra 12 | yeni (son 7 gün), sıraya girdi |",
+    "| ▶ 2 Başlık · sıra 1 | **şimdi**: kaldığımız yer |",
+    "| ❓ 2a Başlık | kişi kararı bekliyor |",
+    "| ⛔ 3 Başlık · sıra — | engelli (sorun notuna bağlı) |",
+    "| 5 Başlık · sıra 18 | bekliyor |",
+]
+
+
+def _link(m: Madde, metin: str = "") -> str:
+    return f"[[{m.alan.yol.stem}#^{m.blok or m.id}|{metin or (m.numara + ' ' + m.baslik).strip()}]]"
+
+
+def _yeni_maddeler(ayar: Ayar) -> set[str]:
+    sinir = datetime.now().astimezone() - timedelta(days=YENI_GUN)
+    yeni = set()
+    for k in olay.oku(ayar.durum_dizini):
+        if k.get("olay") == "ekle":
+            try:
+                if datetime.fromisoformat(str(k["zaman"])) >= sinir:
+                    yeni.add(str(k.get("id")))
+            except (KeyError, ValueError):
+                continue
+    return yeni
+
+
+def _yapraklar(m: Madde) -> list[Madde]:
+    if not m.cocuklar:
+        return [m]
+    return [y for c in m.cocuklar for y in _yapraklar(c)]
+
+
+def isaret(h: Harita, m: Madde, sira: dict[str, int], simdi: Madde | None, yeniler: set[str]) -> str:
+    """Bir maddenin içindekiler satırı (TASARIM §11.1 işaretleri)."""
+    etkin = h.etkin(m)
+    yap = _yapraklar(m)
+    numaralar = [sira[y.id] for y in yap if y.id in sira]
+    sira_metni = f" · sıra {min(numaralar)}" if numaralar else " · sıra —"
+    if etkin == "x":
+        return f"~~{_link(m)}~~"
+    if etkin == "-":
+        return f"~~{_link(m)}~~ (iptal)"
+    if simdi is not None and m is simdi:
+        return f"▶ **{_link(m)}**{sira_metni}"
+    if m.kutu == "?":
+        return f"❓ {_link(m)}"
+    if m.kutu == "!":
+        sorun = m.deger("sorun") or m.deger("bekle") or ""
+        return f"⛔ {_link(m)} · sıra —" + (f" · {sorun}" if sorun else "")
+    basladi = any(y.kutu in "/x" for y in yap)
+    if m.kutu == "/" or (m.cocuklar and basladi):
+        return f"-- {_link(m)}{sira_metni}"
+    if m.id in yeniler and not basladi:
+        return f"★ {_link(m)}{sira_metni}"
+    return f"{_link(m)}{sira_metni}"
+
+
+@dataclass
+class Tahmin:
+    en_iyi: float
+    olasi: float
+    kotu: float
+    guven: str
+    gunluk: float
+
+
+def tahmin(ayar: Ayar, h: Harita) -> Tahmin:
+    """`boyut` S / M / L = 1 / 2 / 4 oturum; gerçek hızla (son 14 gün) düzeltilir (§11.3)."""
+    kalan = sum(BOYUT_OTURUM.get(m.deger("boyut") or "S", 1) for m in h.maddeler.values() if m.yaprak and m.kutu not in BITMIS)
+    simdi = datetime.now().astimezone()
+    biten = []
+    for k in olay.oku(ayar.durum_dizini):
+        if k.get("olay") == "bitti":
+            try:
+                z = datetime.fromisoformat(str(k["zaman"]))
+            except (KeyError, ValueError):
+                continue
+            if simdi - z <= timedelta(days=14):
+                biten.append(z)
+    varsayilan = float(ayar.ham.get("tahmin", {}).get("gunluk_oturum", 2))
+    if len(biten) >= 3:
+        gun = max(1.0, (simdi - min(biten)).total_seconds() / 86400)
+        gunluk, guven = len(biten) / gun, f"orta ({len(biten)} bitti kaydı, 14 gün)"
+    else:
+        gunluk, guven = varsayilan, f"düşük (yalnız {len(biten)} bitti kaydı; varsayılan {varsayilan:g} oturum/gün)"
+    olasi = kalan / gunluk if gunluk else 0.0
+    return Tahmin(olasi * 0.7, olasi, olasi * 1.5, guven, gunluk)
+
+
+def _hafta(gun: float) -> str:
+    return f"{max(1, round(gun / 7))} hafta" if gun >= 7 else f"{max(1, math.ceil(gun))} gün"
+
+
+def kilometreler(ayar: Ayar, h: Harita) -> list[tuple[str, int, int]]:
+    adlar: list[str] = []
+    kd = ayar.harita / "kilometre"
+    if kd.is_dir():
+        adlar += sorted(p.stem for p in kd.glob("*.md"))
+    for n in h.notlar:
+        if (k := link_adi(n.on_str("kilometre"))) and k not in adlar:
+            adlar.append(k)
+    sonuc = []
+    for ad in adlar:
+        yap = [m for m in h.maddeler.values() if m.yaprak and m.kutu != "-" and link_adi(m.alan.on_str("kilometre")) == ad]
+        sonuc.append((ad, sum(1 for m in yap if m.kutu == "x"), len(yap)))
+    return sonuc
+
+
+def roadmap_md(ayar: Ayar, h: Harita) -> list[str]:
+    sira = tam_sira(h)
+    simdi = imlec(h)
+    yeniler = _yeni_maddeler(ayar)
+    yap = [m for m in h.maddeler.values() if m.yaprak and m.kutu != "-"]
+    biten = sum(1 for m in yap if m.kutu == "x")
+    t = tahmin(ayar, h)
+    kms = kilometreler(ayar, h)
+    durum = f"**%{100 * biten // len(yap) if yap else 0} bitti** ({biten} / {len(yap)})"
+    acik_km = next(((a, b, n) for a, b, n in kms if n and b < n), None)
+    if acik_km:
+        durum += f" · {acik_km[0].split(' ', 1)[0]} %{100 * acik_km[1] // acik_km[2]}"
+    durum += f" · bitiş ~{_hafta(t.olasi)}" if t.olasi else " · bitti"
+    st = [durum, ""]
+    if kms:
+        st.append(
+            "**Kilometre taşları:** "
+            + " · ".join(f"~~{a}~~" if n and b == n else f"{a} %{100 * b // n if n else 0}" for a, b, n in kms)
+        )
+        st.append("")
+    if simdi is not None:
+        st.append(f"▶ **Şimdi:** {_link(simdi, simdi.kod + ' ' + simdi.baslik)} · {h.yol_adi(simdi)}")
+    sirali = sorted(((n, k) for k, n in sira.items() if simdi is None or k != simdi.id), key=lambda x: x[0])[:3]
+    if sirali:
+        st.append("**Sıradaki:** " + " · ".join(f"{n}. {_link(h.maddeler[k], h.maddeler[k].kod)}" for n, k in sirali))
+    sorular = [m for m in h.maddeler.values() if m.kutu == "?"]
+    if sorular:
+        st.append(f"**Bekleyen sorular ({len(sorular)}):** " + " · ".join(_link(m, m.kod) for m in sorular[:8]))
+    sorunlar = [s for s in h.sorunlar.values() if s.durum == "acik"]
+    if sorunlar:
+        st.append(f"**Açık sorunlar ({len(sorunlar)}):** " + " · ".join(f"[[{s.yol.stem}|{s.id}]]" for s in sorunlar[:8]))
+    st.append(f"**Bitiş:** en iyi ~{_hafta(t.en_iyi)} · olası ~{_hafta(t.olasi)} · kötü ~{_hafta(t.kotu)} · güven {t.guven}")
+    st += ["", "```mermaid", "flowchart TD", f'  P["{_temiz(ayar.ad)}"]']
+    kat_kodlar: list[str] = []
+    for k in ayar.kategoriler:
+        kat_yap = [m for m in yap if h.not_kategori_kodu(m.alan) == k.kod]
+        if not kat_yap:
+            continue
+        b = sum(1 for m in kat_yap if m.kutu == "x")
+        st.append(f'  P --> K{len(kat_kodlar)}["{_temiz(k.ad)} %{100 * b // len(kat_yap)}"]')
+        kat_kodlar.append(k.kod)
+    for i, (a, b, n) in enumerate(kms):
+        st.append(f'  M{i}(["{_temiz(a)}{" ✓" if n and b == n else ""}"])')
+        if i:
+            st.append(f"  M{i - 1} --> M{i}")
+    st += ["```", "", "<details><summary>İşaretler</summary>", "", *ISARET_ACIKLAMA, "", "</details>", "", "## İçindekiler", ""]
+
+    for k in ayar.kategoriler:
+        notlar = [n for n in h.notlar if h.not_kategori_kodu(n) == k.kod]
+        if not notlar:
+            continue
+        kat_yap = [y for n in notlar for m in n.maddeler if m.ust is None for y in _yapraklar(m)]
+        kat_bitti = bool(kat_yap) and all(h.etkin(m) in BITMIS for m in kat_yap)
+        st += [f"### {'~~' + k.ad + '~~' if kat_bitti else k.ad}", ""]
+        for alan_not in notlar:
+            ustler = [m for m in alan_not.maddeler if m.ust is None]
+            alan_bitti = bool(ustler) and all(h.etkin(m) in BITMIS for m in ustler)
+            ad = f"[[{alan_not.yol.stem}|{alan_not.baslik}]]"
+            alan_yap = [y for m in ustler for y in _yapraklar(m)]
+            ek = "-- " if not alan_bitti and any(y.kutu in "/x" for y in alan_yap) else ""
+            st.append(f"- {'~~' + ad + '~~' if alan_bitti else ek + '**' + ad + '**'}")
+            if alan_bitti and ayar.ham.get("gorunum", {}).get("biten_alan_tek_satir", True):
+                continue
+            for m in ustler:
+                _agac(h, m, 1, st, sira, simdi, yeniler)
+        st.append("")
+    return st
+
+
+def _agac(
+    h: Harita, m: Madde, derinlik: int, st: list[str], sira: dict[str, int], simdi: Madde | None, yeniler: set[str]
+) -> None:
+    st.append(f"{'  ' * derinlik}- {isaret(h, m, sira, simdi, yeniler)}")
+    if h.etkin(m) in BITMIS:
+        return
+    for c in m.cocuklar:
+        _agac(h, c, derinlik + 1, st, sira, simdi, yeniler)
+
+
+def _temiz(metin: str) -> str:
+    return re.sub(r'["\[\]{}<>|#;:]', " ", metin).strip()
+
+
+def bitis_md(ayar: Ayar, h: Harita) -> list[str]:
+    t = tahmin(ayar, h)
+    alanlar: list[tuple[Not, float]] = []
+    for n in h.notlar:
+        acik = [m for m in n.maddeler if m.yaprak and m.kutu not in BITMIS]
+        if acik:
+            oturum = sum(BOYUT_OTURUM.get(m.deger("boyut") or "S", 1) for m in acik)
+            alanlar.append((n, oturum / t.gunluk if t.gunluk else 1.0))
+    bag: dict[int, set[int]] = {id(n): set() for n, _ in alanlar}
+    for n, _ in alanlar:
+        for m in n.maddeler:
+            for d in m.bagimli:
+                dm = h.maddeler.get(d)
+                if dm is not None and dm.alan is not n and id(dm.alan) in bag and h.etkin(dm) not in BITMIS:
+                    bag[id(n)].add(id(dm.alan))
+    # bağımlılık sırası (Kahn); döngüde kalanlar not sırasıyla eklenir, geriye bakan bağ çizilmez
+    kalan = list(alanlar)
+    sirali: list[tuple[Not, float]] = []
+    while kalan:
+        hazir = [x for x in kalan if not (bag[id(x[0])] & {id(k[0]) for k in kalan})] or kalan[:1]
+        sirali.append(hazir[0])
+        kalan.remove(hazir[0])
+    alanlar = sirali
+    kimlik = {id(n): f"a{i}" for i, (n, _) in enumerate(alanlar)}
+    sira_no = {id(n): i for i, (n, _) in enumerate(alanlar)}
+    st = [
+        "# Bitiş",
+        "",
+        f"Bugünden son kilometre taşına kalan alanlar. Olası ~{_hafta(t.olasi)}"
+        f" (en iyi ~{_hafta(t.en_iyi)}, kötü ~{_hafta(t.kotu)}).",
+        f"Güven: {t.guven}. Varsayım: boyut S / M / L = 1 / 2 / 4 oturum.",
+        "",
+        "```mermaid",
+        "gantt",
+        "  title Bitiş tahmini",
+        "  dateFormat YYYY-MM-DD",
+        "  axisFormat %d.%m",
+    ]
+    bolum: dict[str, list[tuple[Not, float]]] = {}
+    for n, gun in alanlar:
+        bolum.setdefault(link_adi(n.on_str("kilometre")) or "Kilometre taşı yok", []).append((n, gun))
+    for ad, liste in bolum.items():
+        st.append(f"  section {_temiz(ad)}")
+        for n, gun in liste:
+            once = [kimlik[b] for b in bag[id(n)] if sira_no[b] < sira_no[id(n)]]
+            bas = f"after {' '.join(once)}" if once else date.today().isoformat()
+            st.append(f"  {_temiz(n.baslik)} :{kimlik[id(n)]}, {bas}, {max(1, math.ceil(gun))}d")
+    st.append("```")
+    return st
+
+
+# --- soy ağacı (JSON Canvas) ---
+
+GEN, YUK, YATAY, DIKEY = 260, 60, 40, 120
+
+
+@dataclass
+class Kutu:
+    id: str
+    tur: str  # file | text
+    deger: str
+    renk: str = ""
+    cocuklar: list[Kutu] = field(default_factory=list)
+    x: float = 0.0
+    y: float = 0.0
+    genislik_: float = 0.0
+
+
+def _genislik(k: Kutu) -> float:
+    if not k.cocuklar:
+        k.genislik_ = GEN
+    else:
+        k.genislik_ = max(GEN, sum(_genislik(c) for c in k.cocuklar) + YATAY * (len(k.cocuklar) - 1))
+    return k.genislik_
+
+
+def _yerlestir(k: Kutu, sol: float, y: float) -> None:
+    k.y = y
+    if not k.cocuklar:
+        k.x = sol + (k.genislik_ - GEN) / 2
+        return
+    toplam = sum(c.genislik_ for c in k.cocuklar) + YATAY * (len(k.cocuklar) - 1)
+    x = sol + (k.genislik_ - toplam) / 2
+    for c in k.cocuklar:
+        _yerlestir(c, x, y + YUK + DIKEY)
+        x += c.genislik_ + YATAY
+    k.x = (k.cocuklar[0].x + k.cocuklar[-1].x) / 2
+
+
+def yerlesim(kok: Kutu) -> list[Kutu]:
+    """Yukarıdan aşağı soy ağacı: kardeşler yan yana, üst kutu çocuklarının ortasında (§11.3)."""
+    _genislik(kok)
+    _yerlestir(kok, 0.0, 0.0)
+    sonuc, yigin = [], [kok]
+    while yigin:
+        k = yigin.pop()
+        sonuc.append(k)
+        yigin.extend(reversed(k.cocuklar))
+    return sonuc
+
+
+def _durum_rengi(h: Harita, yap: list[Madde], simdi: Madde | None) -> str:
+    if yap and all(m.kutu in BITMIS for m in yap):
+        return RENK["bitti"]
+    if simdi is not None and simdi in yap:
+        return RENK["simdi"]
+    if any(m.kutu == "!" for m in yap):
+        return RENK["engelli"]
+    if any(m.kutu == "?" for m in yap):
+        return RENK["karar"]
+    if any(m.kutu in "/x" for m in yap):
+        return RENK["yarim"]
+    return ""
+
+
+def canvas(ayar: Ayar, h: Harita, maddeler: bool = False) -> dict[str, Any]:
+    simdi = imlec(h)
+
+    def goreli(p: Path) -> str:
+        try:
+            return p.relative_to(ayar.kasa).as_posix()
+        except ValueError:
+            return p.as_posix()
+
+    kok = Kutu("roadmap", "file", goreli(ayar.harita / "Roadmap.md"))
+    alan_kutusu: dict[int, Kutu] = {}
+    for i, k in enumerate(ayar.kategoriler):
+        notlar = [n for n in h.notlar if h.not_kategori_kodu(n) == k.kod]
+        if not notlar:
+            continue
+        kat_yol = next((n.yol for ad, n in h.kategori_notlari.items() if n.kod == k.kod), None)
+        kk = Kutu(f"k{i}", "file" if kat_yol else "text", goreli(kat_yol) if kat_yol else f"## {k.ad}")
+        kat_yap: list[Madde] = []
+        for j, n in enumerate(notlar):
+            yap = [y for m in n.maddeler if m.ust is None for y in _yapraklar(m)]
+            kat_yap += yap
+            ak = Kutu(f"k{i}a{j}", "file", goreli(n.yol), _durum_rengi(h, yap, simdi))
+            alan_kutusu[id(n)] = ak
+            if maddeler:
+                for m in n.maddeler:
+                    if m.ust is None:
+                        ak.cocuklar.append(
+                            Kutu(
+                                f"k{i}a{j}m{m.numara}",
+                                "text",
+                                _link(m, m.kod + " " + m.baslik[:40]),
+                                _durum_rengi(h, _yapraklar(m), simdi),
+                            )
+                        )
+            kk.cocuklar.append(ak)
+        kk.renk = _durum_rengi(h, kat_yap, simdi)
+        kok.cocuklar.append(kk)
+    kutular = yerlesim(kok)
+    nodes = []
+    for ku in kutular:
+        d: dict[str, Any] = {"id": ku.id, "type": ku.tur, "x": round(ku.x), "y": round(ku.y), "width": GEN, "height": YUK}
+        d["file" if ku.tur == "file" else "text"] = ku.deger
+        if ku.renk:
+            d["color"] = ku.renk
+        nodes.append(d)
+    edges = []
+    for ku in kutular:
+        for c in ku.cocuklar:
+            edges.append({"id": f"e-{ku.id}-{c.id}", "fromNode": ku.id, "fromSide": "bottom", "toNode": c.id, "toSide": "top"})
+    for n in h.notlar:
+        hedefler = {id(h.maddeler[d].alan) for m in n.maddeler for d in m.bagimli if d in h.maddeler} - {id(n)}
+        for hid in hedefler:
+            if hid in alan_kutusu and id(n) in alan_kutusu:
+                a, b = alan_kutusu[id(n)], alan_kutusu[hid]
+                edges.append(
+                    {
+                        "id": f"b-{a.id}-{b.id}",
+                        "fromNode": a.id,
+                        "fromSide": "right",
+                        "toNode": b.id,
+                        "toSide": "left",
+                        "label": "bekler",
+                        "color": "#888888",
+                    }
+                )
+    return {"nodes": nodes, "edges": edges}
+
+
+# --- tanıtım ---
+
+
+def tanitim_md(ayar: Ayar, h: Harita) -> list[str]:
+    from .katman import profil, sozluk_oku, tarif
+
+    p = profil(ayar)
+    amac = str(ayar.ham.get("proje", {}).get("amac", "")) or "(amaç cümlesi yok: `.yolharitasi.toml` [proje] amac; kişi onaylar)"
+    st = [f"# {ayar.ad}", "", f"**Amaç:** {amac}", ""]
+    diller = ", ".join(list(p.get("diller", {}))[:4]) or "—"
+    st += [f"**Profil:** {diller} · manifest {len(p.get('manifestler', []))} · lisans {p.get('lisans') or '—'}", ""]
+    terimler = [t for t, _, _ in sozluk_oku(ayar)][:20]
+    if terimler:
+        st += ["**Sözlük:** " + ", ".join(terimler) + " ([[Sözlük]])", ""]
+    tr = tarif(ayar)
+    if tr:
+        st += ["**Tarif:** " + " · ".join(f"{a}: `{d['komut']}`" for a, d in list(tr.items())[:6]) + " ([[Tarif]])", ""]
+    kms = kilometreler(ayar, h)
+    if kms:
+        st += ["**Kilometre taşları:** " + " · ".join(f"{a} ({b}/{n})" for a, b, n in kms), ""]
+    st += ["**Kod haritası:** keşif (Y4) kurunca ilk 10 modül burada.", "", "Ayrıntı: [[Roadmap]] · [[SIMDI]]"]
+    metin = "\n".join(st)
+    while len(metin.encode("utf-8")) > 3072 and len(st) > 4:
+        st.pop(-3)
+        metin = "\n".join(st)
+    return st
+
+
+# --- Obsidian ---
+
+
+def obsidian_url(ayar: Ayar, not_yolu: Path | None = None) -> str:
+    hedef = not_yolu or ayar.harita / "Roadmap.md"
+    try:
+        dosya = hedef.relative_to(ayar.kasa).as_posix()
+    except ValueError:
+        dosya = hedef.name
+    dosya = dosya.removesuffix(".md")
+    kasa = str(ayar.ham.get("proje", {}).get("kasa_adi", "")) or ayar.kasa.resolve().name
+    return f"obsidian://open?vault={urllib.parse.quote(kasa)}&file={urllib.parse.quote(dosya)}"
+
+
+def obsidian_ac(url: str) -> None:
+    if sys.platform == "win32":
+        getattr(os, "startfile")(url)  # noqa: B009 — obsidian:// şeması; yalnız Windows
+    else:
+        webbrowser.open(url)
+
+
+# --- hepsi ---
+
+
+def uret(ayar: Ayar, h: Harita, maddeler: bool = False) -> list[Path]:
+    yollar = []
+    r = ayar.harita / "Roadmap.md"
+    blok_yaz(
+        r,
+        "roadmap",
+        roadmap_md(ayar, h),
+        [f"# Roadmap · {ayar.ad}", "", "Kod üretir; asıl kaynak alan notları. Kişinin notu bloğun dışına.", ""],
+    )
+    yollar.append(r)
+    b = ayar.harita / "Bitiş.md"
+    not_yaz(b, bitis_md(ayar, h))
+    yollar.append(b)
+    c = ayar.harita / "Harita.canvas"
+    c.write_text(json.dumps(canvas(ayar, h, maddeler), ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
+    yollar.append(c)
+    t = ayar.harita / "00 Proje Tanıtımı.md"
+    not_yaz(t, tanitim_md(ayar, h))
+    yollar.append(t)
+    return yollar

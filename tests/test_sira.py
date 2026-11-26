@@ -1,0 +1,92 @@
+from __future__ import annotations
+
+import unittest
+
+from tests.ornek import KasaTesti
+from yolharitasi.sira import bekleme_nedeni, imlec, sirala
+
+
+class SiraTesti(KasaTesti):
+    def kimlikler(self, otomatik: bool = False) -> list[str]:
+        return [m.id for m in sirala(self.harita(), otomatik)]
+
+    def test_kurallar(self) -> None:
+        h = self.harita()
+        s = self.kimlikler()
+        self.assertNotIn("ui-ajn-1", s, "üst madde sıraya girmez")
+        self.assertNotIn("ui-ajn-1b", s, "bağımlılığı bitmemiş")
+        self.assertNotIn("ui-ajn-2a", s, "[?]")
+        self.assertNotIn("ui-ajn-2a-1", s, "üstü kişi kararı bekliyor")
+        self.assertNotIn("be-ses-4", s, "havuz")
+        self.assertNotIn("be-ses-5", s, "kisi:: el")
+        self.assertNotIn("be-ses-3", s, "korunan yol")
+        self.assertIn("be-ses-2", s)
+        self.assertIn("ui-ajn-2b", s)
+        self.assertEqual(bekleme_nedeni(h, h.madde("ui-ajn-1b")), "bekliyor: BE-SES-2")
+        self.assertEqual(bekleme_nedeni(h, h.madde("ui-ajn-2a-1")), "üstü [?] UI-AJN-2a")
+        self.assertTrue((bekleme_nedeni(h, h.madde("be-ses-3")) or "").startswith("kapı: korunan yol"))
+
+    def test_kritik_yol_one_cikar(self) -> None:
+        # be-ses-2 ui-ajn-1b'nin önünü açıyor; numara sırasında daha geride olsa da önce gelir
+        s = self.kimlikler()
+        self.assertEqual(s[0], "be-ses-2")
+
+    def test_oncelik(self) -> None:
+        metin = self.not_metni("alanlar/UI-UX/Ajanlar ekranı.md").replace(
+            "- [ ] **2b** Ayrıntıda geçmiş listesi [id:: ui-ajn-2b] ^ui-ajn-2b",
+            "- [ ] **2b** Ayrıntıda geçmiş listesi [id:: ui-ajn-2b] ^ui-ajn-2b\n    - oncelik:: P0",
+        )
+        self.not_yaz("alanlar/UI-UX/Ajanlar ekranı.md", metin)
+        self.assertEqual(self.kimlikler()[0], "ui-ajn-2b")
+
+    def test_elle_oncelik_ve_numara_sirasi(self) -> None:
+        self.not_yaz(
+            "alanlar/UI-UX/Liste.md",
+            '---\ntur: alan\nkod: UI-LST\nkategori: "[[UI-UX]]"\n---\n# Liste\n\n'
+            "- [ ] **1** bir [id:: ui-lst-1] ^ui-lst-1\n"
+            "  - oncelik:: P3\n"
+            "- [ ] **2** iki [id:: ui-lst-2] ^ui-lst-2\n"
+            "- [ ] **3** üç [id:: ui-lst-3] ^ui-lst-3\n"
+            "  - oncelik:: P2\n",
+        )
+        s = [x for x in self.kimlikler() if x.startswith("ui-lst")]
+        self.assertEqual(s, ["ui-lst-3", "ui-lst-2", "ui-lst-1"])
+
+    def test_kisi_kategorisi_otomatikte_secilmez(self) -> None:
+        self.assertIn("guv-ony-1", self.kimlikler(otomatik=False))
+        self.assertNotIn("guv-ony-1", self.kimlikler(otomatik=True))
+
+    def test_onay_kapiyi_acar(self) -> None:
+        metin = self.not_metni("alanlar/Backend-Çekirdek/Ses yolu.md").replace(
+            "  - dosyalar:: çekirdek/ses.py", "  - dosyalar:: çekirdek/ses.py\n  - onay:: kişi 2026-11-26"
+        )
+        self.not_yaz("alanlar/Backend-Çekirdek/Ses yolu.md", metin)
+        self.assertIn("be-ses-3", self.kimlikler())
+
+    def test_tek_yapilan_imlec(self) -> None:
+        metin = self.not_metni("alanlar/UI-UX/Ajanlar ekranı.md").replace("- [ ] **2b**", "- [/] **2b**")
+        self.not_yaz("alanlar/UI-UX/Ajanlar ekranı.md", metin)
+        m = imlec(self.harita())
+        assert m is not None
+        self.assertEqual(m.id, "ui-ajn-2b")
+
+    def test_dongu_siraya_girmez(self) -> None:
+        self.not_yaz(
+            "alanlar/UI-UX/Döngü.md",
+            '---\ntur: alan\nkod: UI-DNG\nkategori: "[[UI-UX]]"\n---\n# Döngü\n\n'
+            "- [ ] **1** a [id:: ui-dng-1] [dependsOn:: ui-dng-2] ^ui-dng-1\n"
+            "- [ ] **2** b [id:: ui-dng-2] [dependsOn:: ui-dng-1] ^ui-dng-2\n"
+            "- [ ] **3** üst [id:: ui-dng-3] ^ui-dng-3\n"
+            "  - [ ] **3a** üstünü bekleyen çocuk [id:: ui-dng-3a] [dependsOn:: ui-dng-3] ^ui-dng-3a\n",
+        )
+        h = self.harita()
+        gruplar = h.dongu_listesi()
+        self.assertIn(["ui-dng-1", "ui-dng-2"], gruplar)
+        self.assertIn(["ui-dng-3", "ui-dng-3a"], gruplar)
+        s = self.kimlikler()
+        for k in ("ui-dng-1", "ui-dng-2", "ui-dng-3a"):
+            self.assertNotIn(k, s)
+
+
+if __name__ == "__main__":
+    unittest.main()

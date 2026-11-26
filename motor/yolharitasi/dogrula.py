@@ -1,0 +1,139 @@
+"""Biçim, kimlik, bağımlılık ve döngü denetimi (`yh dogrula`). Denetim bildirir, sessizce düzeltmez (§18)."""
+
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass
+
+from . import BICIM
+from .ayar import Ayar
+from .bicim import ALAN_SATIRI_RE, BILINEN_ALANLAR, BITMIS, KUTULAR, Madde, link_adi
+from .harita import Harita
+
+ALAN_KOD_RE = re.compile(r"^[A-Z0-9ÇĞİÖŞÜ]+(-[A-Z0-9ÇĞİÖŞÜ]+)+$")
+NOT_SINIRI = 8 * 1024
+
+
+@dataclass(frozen=True)
+class Bulgu:
+    seviye: str  # hata | uyari
+    yer: str
+    mesaj: str
+
+    def __str__(self) -> str:
+        return f"{self.seviye.upper():5} {self.yer}: {self.mesaj}"
+
+
+def _tasindi(m: Madde) -> bool:
+    x: Madde | None = m
+    while x is not None:
+        if x.deger("tasindi"):
+            return True
+        x = x.ust
+    return False
+
+
+def dogrula(ayar: Ayar, h: Harita | None = None) -> list[Bulgu]:
+    h = h or Harita.yukle(ayar)
+    b: list[Bulgu] = []
+
+    def hata(yer: str, mesaj: str) -> None:
+        b.append(Bulgu("hata", yer, mesaj))
+
+    def uyari(yer: str, mesaj: str) -> None:
+        b.append(Bulgu("uyari", yer, mesaj))
+
+    if ayar.bicim != BICIM:
+        hata(".yolharitasi.toml", f"biçim sürümü {ayar.bicim}, motor {BICIM} bekliyor (yh goc)")
+    if ayar.korunan_hata:
+        hata(".yolharitasi.toml", ayar.korunan_hata)
+    if not ayar.harita.is_dir():
+        hata(str(ayar.harita), "harita klasörü yok (yh init)")
+        return b
+
+    for n in h.notlar:
+        yer = str(n.yol.relative_to(ayar.harita)).replace("\\", "/")
+        if n.on_hata:
+            hata(yer, n.on_hata)
+        if n.on.get("tur") != "alan":
+            uyari(yer, "ön bilgide `tur: alan` yok")
+        if not n.kod:
+            hata(yer, "ön bilgide `kod` yok")
+        elif not ALAN_KOD_RE.match(n.kod):
+            hata(yer, f"alan kodu `KAT-ALAN` biçiminde değil: {n.kod}")
+        kat = link_adi(n.on_str("kategori"))
+        if not kat:
+            uyari(yer, "ön bilgide `kategori` yok")
+        elif kat not in h.kategori_notlari:
+            uyari(yer, f"kategori notu yok: {kat}")
+        if n.bayt > NOT_SINIRI:
+            uyari(yer, f"alan notu {n.bayt // 1024} KB > 8 KB: bölünmeli")
+        if n.crlf:
+            uyari(yer, "CRLF satır sonu (LF olmalı)")
+        for i in n.yetim_alanlar:
+            uyari(f"{yer}:{i + 1}", "alan satırı hiçbir maddeye bağlı değil")
+
+        for m in n.maddeler:
+            my = f"{yer}:{m.satir + 1}"
+            if m.kutu not in KUTULAR:
+                hata(my, f"bilinmeyen kutucuk [{m.kutu}]")
+            if not m.id_satirda:
+                hata(my, f"`[id:: …]` yok ({m.baslik[:40]})")
+            elif n.kod and not m.id.startswith(n.kod.lower() + "-") and not _tasindi(m):
+                hata(my, f"kimlik alan koduyla başlamıyor: {m.id} (alan {n.kod})")
+            if m.blok != m.id:
+                uyari(my, f"satır sonunda `^{m.id}` blok bağlantısı yok ya da farklı")
+            if not m.numara:
+                uyari(my, "satır başında **numara** yok")
+            elif m.ust is not None and m.ust.numara and not m.numara.startswith(m.ust.numara):
+                uyari(my, f"numara üstüyle uyumsuz: {m.numara} (üst {m.ust.numara})")
+            for d in m.bagimli:
+                if d not in h.maddeler:
+                    hata(my, f"bilinmeyen bağımlılık: {d}")
+            for ad in m.alanlar:
+                if ad not in BILINEN_ALANLAR:
+                    uyari(my, f"bilinmeyen alan: {ad}")
+            if (k := m.deger("kisi")) and k not in ("karar", "el", "§8"):
+                uyari(my, f"kisi:: karar | el | §8 olmalı ({k})")
+            if (p := m.deger("oncelik")) and p not in ("P0", "P1", "P2", "P3"):
+                uyari(my, f"oncelik:: P0–P3 olmalı ({p})")
+            if (bo := m.deger("boyut")) and bo not in ("S", "M", "L"):
+                uyari(my, f"boyut:: S | M | L olmalı ({bo})")
+            if m.yaprak and m.kutu == "x" and not m.deger("kanit"):
+                hata(my, f"kanıtsız [x]: {m.kod}")
+            if m.cocuklar:
+                etkin = h.etkin(m)
+                if m.kutu == "x" and etkin not in BITMIS:
+                    hata(my, f"üst madde [x] ama açık çocuğu var: {m.kod}")
+                elif m.kutu in " /" and etkin in BITMIS:
+                    uyari(my, f"çocukları bitti, üst madde açık: {m.kod}")
+                if m.kutu == "/":
+                    uyari(my, f"üst madde [/] (yapraklar başlatılır): {m.kod}")
+            if m.kutu == "?" and not m.deger("soru"):
+                uyari(my, f"[?] ama soru:: yok: {m.kod}")
+            if m.kutu == "!" and not (m.deger("sorun") or m.deger("bekle")):
+                uyari(my, f"[!] ama sorun:: / bekle:: yok: {m.kod}")
+        for i, s in enumerate(n.satirlar):
+            a = ALAN_SATIRI_RE.match(s)
+            if a and a["ad"].lower() == "dependson":
+                uyari(f"{yer}:{i + 1}", "dependsOn satır içinde olmalı: [dependsOn:: …]")
+
+    for kimlik, yol in h.kopyalar:
+        hata(str(yol.relative_to(ayar.harita)).replace("\\", "/"), f"kimlik iki kez: {kimlik}")
+
+    yapilan = [m for m in h.maddeler.values() if m.kutu == "/" and m.yaprak]
+    if len(yapilan) > 1:
+        hata("harita", f"aynı anda tek [/] olmalı: {', '.join(m.kod for m in yapilan)}")
+    for grup in h.dongu_listesi():
+        adlar = [h.maddeler[g].kod for g in grup]
+        hata("harita", f"döngü: {' -> '.join(adlar)}")
+
+    for sr in h.sorunlar.values():
+        yer = str(sr.yol.relative_to(ayar.harita)).replace("\\", "/")
+        if sr.madde not in h.maddeler:
+            hata(yer, f"sorunun maddesi yok: {sr.madde}")
+        if sr.durum not in ("acik", "kapali"):
+            uyari(yer, f"durum acik | kapali olmalı ({sr.durum})")
+        if sr.cozum and sr.cozum not in h.maddeler:
+            hata(yer, f"çözüm maddesi yok: {sr.cozum}")
+    return b

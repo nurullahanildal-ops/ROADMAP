@@ -1,0 +1,20 @@
+[project]
+name = "yolharitasi"
+version = "0.1.0"
+description = "yol-haritasi (yh): Obsidian notlarından sıra, imleç ve devir kartı üreten motor"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.ruff]
+line-length = 130
+target-version = "py311"
+src = ["motor", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+mypy_path = "motor"
+explicit_package_bases = true

@@ -1,0 +1,478 @@
+"""`python -m yolharitasi <komut>` = `yh` (TASARIM §6)."""
+
+from __future__ import annotations
+
+import argparse
+import os
+import sys
+from pathlib import Path
+from typing import Any
+
+from . import __version__, gorunum, islem, kurulum
+from .ayar import Ayar, yukle
+from .dogrula import dogrula
+from .harita import Harita
+from .hata import YhHata
+from .metin import benzerlik
+from .sira import bekleme_nedeni, sirala
+
+
+def _ayar(a: argparse.Namespace) -> Ayar:
+    return yukle(Path(a.kok) if a.kok else None)
+
+
+def _otomatik(a: argparse.Namespace) -> bool:
+    return bool(getattr(a, "otomatik", False)) or os.environ.get("YH_OTOMATIK") == "1"
+
+
+def _ayristirici() -> argparse.ArgumentParser:
+    p = argparse.ArgumentParser(prog="yh", description="yol haritası motoru")
+    p.add_argument("--kok", help="proje kökü (.yolharitasi.toml olan klasör)")
+    p.add_argument("--surum", action="version", version=__version__)
+    alt = p.add_subparsers(dest="komut", required=True)
+
+    k = alt.add_parser("init", help="ayar + harita iskeleti")
+    k.add_argument("--ad", default="")
+    k.add_argument("--kod", default="")
+    k.add_argument("--sablon", default="yazilim")
+    k.add_argument("--kasa", default=".")
+    k.add_argument("--harita", default="yol-haritasi")
+
+    k = alt.add_parser("alan", help="yeni alan notu")
+    k.add_argument("kod")
+    k.add_argument("baslik")
+    k.add_argument("--kategori", required=True)
+    k.add_argument("--kilometre", default="")
+    k.add_argument("--efor", default="")
+    k.add_argument("--amac", default="")
+
+    for ad, yardim in (("simdi", "imleç"), ("sira", "hazır maddeler sırayla"), ("uret", "görünümleri üret (§11.4)")):
+        k = alt.add_parser(ad, help=yardim)
+        k.add_argument("--otomatik", action="store_true", help="otomatik sürücü kapıları")
+        if ad == "sira":
+            k.add_argument("-n", type=int, default=15)
+        if ad == "uret":
+            k.add_argument("--maddeler", action="store_true", help="Harita.canvas'a maddeler seviyesi")
+
+    k = alt.add_parser("ac", help="Obsidian'da Roadmap'ı (ya da notu) aç (§11.2)")
+    k.add_argument("not_", nargs="?", default="")
+    k.add_argument("--yalniz-url", action="store_true")
+    k = alt.add_parser("katman", help="bilgi katmanını yenile: profil, belge dizini, sözlük, tarif, ders bağları")
+    k = alt.add_parser("saglik", help="bakım denetimi (§14)")
+    k.add_argument("--cift", action="store_true", help="CLAUDE.md ↔ skill çift kural taraması")
+    k = alt.add_parser("uyarla", help="CLAUDE.md ↔ skill farkı (§12); --uygula yalnız kişi onayıyla")
+    k.add_argument("--uygula", action="store_true")
+    k.add_argument("--claude-md", default="")
+    k = alt.add_parser("kur", help="başka projeye kurulum: --kesif salt okuma (§22)")
+    k.add_argument("yol", nargs="?", default=".")
+    k.add_argument("--kesif", action="store_true", required=True)
+    k = alt.add_parser("taban", help="testlerin kurulumdaki hâli (kişi onayıyla, bir kez)")
+    k.add_argument("--onay", action="store_true")
+    k = alt.add_parser("kanca", help="Claude Code kancası (stdin JSON)")
+    k.add_argument("olay", choices=("baslangic", "bitis"))
+    k = alt.add_parser("kaynak", help="maddeye bağlı plan bölümü (yalnız o bölüm)")
+    k.add_argument("id")
+    k = alt.add_parser("maliyet", help="oturum maliyeti (Stop kancası çağırır)")
+    k.add_argument("--bayt", type=int, required=True)
+    k.add_argument("--oturum", default="")
+    k.add_argument("--madde", default="")
+
+    k = alt.add_parser("goster", help="madde (≤ 2 KB)")
+    k.add_argument("id")
+
+    k = alt.add_parser("basla", help="maddeyi [/] yap (ID yoksa imleç)")
+    k.add_argument("id", nargs="?")
+    k.add_argument("--otomatik", action="store_true")
+    k.add_argument("--zorla", action="store_true", help="kapıyı kişi onayıyla geç (bağımlılık geçilmez)")
+
+    k = alt.add_parser("bitti", help="kanıtla kapat; doğrulama komutu çalışır")
+    k.add_argument("id")
+    k.add_argument("--kanit", required=True)
+
+    k = alt.add_parser("iptal")
+    k.add_argument("id")
+    k.add_argument("--neden", required=True)
+
+    k = alt.add_parser("ekle", help="sıradaki boş numarayla madde")
+    k.add_argument("alan", help="alan kodu ya da not adı ('-' = --ust'un alanı)")
+    k.add_argument("baslik")
+    k.add_argument("--ust")
+    k.add_argument("--dependsOn", dest="bagimli", default="")
+    k.add_argument("--bulundu")
+    for alan in ("kabul", "boyut", "efor", "oncelik", "kisi", "dosyalar", "dogrulama", "kaynak"):
+        k.add_argument(f"--{alan}", default="")
+
+    k = alt.add_parser("sorun", help="sorun aç (§7)")
+    k.add_argument("id")
+    k.add_argument("--baslik", required=True)
+    k.add_argument("--tur", required=True, choices=islem.SORUN_TURLERI)
+    k.add_argument("--cozum", help="yeni | fikir | <ID>")
+    k.add_argument("--alan", "--kategori", dest="alan", help="çözüm maddesinin alanı")
+    k.add_argument("--etiket", default="")
+    k.add_argument("--belirti", default="")
+    k.add_argument("--kanit", default="")
+    k.add_argument("--bekle", default="")
+
+    k = alt.add_parser("kapat", help="sorunu kapat, maddeyi geri aç")
+    k.add_argument("sorun")
+    k.add_argument("--not", dest="not_", default="")
+    k.add_argument("--ders", default="")
+
+    alt.add_parser("dogrula", help="biçim / kimlik / döngü denetimi")
+
+    k = alt.add_parser("sor", help="sorgulama beyni: niyet ya da serbest metin (§8)")
+    k.add_argument("metin", nargs="*")
+    k.add_argument("--kisiye", help="süzgeç: kişiye sorulacak soru (§8.3)")
+    k.add_argument("--dugum", default="")
+    k.add_argument("--secenek", action="append", default=[])
+    k.add_argument("--oneri", default="")
+    k.add_argument("--tur", default="", help="karar türü (otonom_kapsam / her_zaman_sor ile eşlenir)")
+    k.add_argument("--konu", default="")
+    k.add_argument("--geri-donussuz", action="store_true")
+    k.add_argument("--dogrula", action="store_true", help="kaldigimiz_yer: doğrulama komutunu yeniden çalıştır")
+
+    k = alt.add_parser("cevap", help="kişinin cevabı: karar notu, madde [?] -> [ ]")
+    k.add_argument("id")
+    k.add_argument("cevap")
+    k.add_argument("--kapsam", default="madde", choices=("madde", "alan", "proje", "hepsi"))
+    k.add_argument("--konu", default="")
+
+    k = alt.add_parser("bagla", help="küçük yeniden planlama: bağımlılık")
+    k.add_argument("id")
+    k.add_argument("bagimli")
+    k.add_argument("--neden", required=True)
+    k = alt.add_parser("oncelik", help="küçük yeniden planlama: öncelik")
+    k.add_argument("id")
+    k.add_argument("deger", choices=("P0", "P1", "P2", "P3"))
+    k.add_argument("--neden", required=True)
+    k = alt.add_parser("yeniden", help="yapısal yeniden planlama önerisi")
+    k.add_argument("id")
+    k.add_argument("--islem", required=True, choices=("iptal", "kategori", "tasi", "elle"))
+    k.add_argument("--deger", default="")
+    k.add_argument("--gerekce", required=True)
+    k.add_argument("--etkilenen", default="")
+    k = alt.add_parser("uygula", help="onaylanan yapısal öneriyi uygula")
+    k.add_argument("not_adi")
+
+    k = alt.add_parser("devir", help="SONRAKİ ADIM kartı (§9)")
+    k.add_argument("--baglam", type=int)
+    k.add_argument("--model", default="", help="bu oturumun modeli (sonnet | opus)")
+    k.add_argument("--yazma", action="store_true", help="_durum/devir.md'ye yazma, olay ekleme")
+
+    k = alt.add_parser("yer", help="dosya yeri (§10)")
+    k.add_argument("katman", choices=("gecici", "arastirma", "is", "cikti", "vendor"))
+    k.add_argument("id")
+    k.add_argument("ek", nargs="?", default="")
+    k = alt.add_parser("yayinla", help="çıktıyı sürümleyerek yayınla (üstüne yazmaz)")
+    k.add_argument("dosya")
+    k.add_argument("id")
+    k.add_argument("--tur", required=True)
+    k.add_argument("--ad", default="")
+    k.add_argument("--onay", action="store_true", help="para / fiziksel / dış paylaşım: kişi onayı")
+
+    k = alt.add_parser("plan", help="maddenin plan notu")
+    k.add_argument("id")
+    k = alt.add_parser("karar", help="karar notu yaz / listele")
+    k.add_argument("soru", nargs="?")
+    k.add_argument("--cevap", default="")
+    k.add_argument("--kapsam", default="proje", choices=("madde", "alan", "proje", "hepsi"))
+    k.add_argument("--dugum", default="")
+    k.add_argument("--konu", default="")
+    k = alt.add_parser("rapor", help="madde raporu")
+    k.add_argument("id")
+    k = alt.add_parser("anlik", help="anlık görüntü (ne_degisti için)")
+    k.add_argument("ad")
+
+    k = alt.add_parser("fikir", help="fikir hattı (§21)")
+    k.add_argument("eylem", help='"başlık" | arastir | dogrula | yerlestir | reddet | havuz | liste')
+    k.add_argument("hedef", nargs="?", default="")
+    k.add_argument("--amac", default="")
+    k.add_argument("--boyut", default="")
+    k.add_argument("--kaynak", default="kisi", choices=("kisi", "ajan"))
+    k.add_argument("--alan", default="")
+    k.add_argument("--yapisal", action="store_true")
+    k.add_argument("--neden", default="")
+    k.add_argument("--ag", choices=("izinli", "sor", "kapali"))
+    return p
+
+
+def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
+    """Y2 komutları: beyin, süzgeç, yeniden planlama, devir, dosya, bilgi, fikir."""
+    from . import beyin, bilgi, devir, dosya, fikir, suzgec, yeniden
+
+    if a.komut == "sor":
+        if a.kisiye:
+            r = suzgec.suz(ayar, a.kisiye, a.dugum, a.secenek, a.oneri, a.tur, a.konu, a.geri_donussuz)
+            ek = f" · kaynak {r.kaynak}" if r.kaynak else ""
+            ek += f" · seçenek: {' | '.join(r.secenekler)}" if r.secenekler else ""
+            print(f"{r.karar}: {r.metin}{ek}")
+        else:
+            print(
+                beyin.sor(ayar, " ".join(a.metin), dogrula=a.dogrula)
+                if a.metin and a.metin[0] == "kaldigimiz_yer"
+                else beyin.sor(ayar, " ".join(a.metin))
+            )
+    elif a.komut == "cevap":
+        rc = suzgec.cevap(ayar, a.id, a.cevap, a.kapsam, a.konu)
+        print(
+            f"{rc['karar']} · {rc['madde']} açıldı"
+            + (f" · sorun kapandı: {', '.join(rc['kapanan_sorun'])}" if rc["kapanan_sorun"] else "")
+        )
+    elif a.komut == "bagla":
+        yeniden.bagla(ayar, a.id, a.bagimli, a.neden)
+        print(f"{a.id} -> {a.bagimli}")
+    elif a.komut == "oncelik":
+        yeniden.oncelik(ayar, a.id, a.deger, a.neden)
+        print(f"{a.id} {a.deger}")
+    elif a.komut == "yeniden":
+        print(yeniden.oner(ayar, a.id, a.islem, a.deger, a.gerekce, [e for e in a.etkilenen.split(",") if e.strip()]))
+    elif a.komut == "uygula":
+        print(yeniden.uygula(ayar, a.not_adi))
+    elif a.komut == "devir":
+        print(devir.kart(ayar, a.baglam, a.model, yaz=not a.yazma))
+    elif a.komut == "yer":
+        print(dosya.motor(ayar).yer(a.katman, a.id, a.ek))
+    elif a.komut == "yayinla":
+        print(dosya.motor(ayar).yayinla(Path(a.dosya), a.id, a.tur, a.ad, a.onay))
+    elif a.komut == "plan":
+        yol, yeni = bilgi.plan_ac(ayar, a.id)
+        print(f"{'açıldı' if yeni else 'var'}: {yol}")
+    elif a.komut == "karar":
+        if a.soru:
+            k = bilgi.karar_yaz(ayar, a.soru, a.cevap, a.kapsam, a.dugum.lower(), a.konu)
+            print(f"{k.id}: {k.yol}")
+        else:
+            for k in bilgi.kararlar(ayar):
+                print(f"{k.id} ({k.tarih}, {k.kaynak}) {k.soru} → {k.cevap}")
+    elif a.komut == "rapor":
+        print(bilgi.rapor_ac(ayar, a.id))
+    elif a.komut == "anlik":
+        print(beyin.anlik_yaz(ayar, a.ad))
+    elif a.komut == "fikir":
+        return _fikir(a, ayar, fikir)
+    else:
+        return None
+    return 0
+
+
+def _y4(a: argparse.Namespace, ayar: Ayar) -> int:
+    from . import kesif, saglik
+
+    if a.komut == "saglik":
+        uyarilar = saglik.saglik(ayar, a.cift)
+        print("\n".join(f"- {u}" for u in uyarilar) if uyarilar else "saglik: temiz")
+    elif a.komut == "uyarla":
+        hedef = Path(a.claude_md) if a.claude_md else None
+        if a.uygula:
+            print(f"yazıldı: {saglik.uyarla_uygula(ayar, hedef)}")
+        else:
+            fark, yol = saglik.uyarla(ayar, hedef)
+            print(fark or "fark yok")
+            print(f"öneri notu: {yol}")
+    elif a.komut == "taban":
+        try:
+            v = kesif.taban(ayar, a.onay)
+        except PermissionError as e:
+            raise YhHata(str(e)) from e
+        for ad, s in v["sonuc"].items():
+            print(f"{ad}: {'geçti' if s['ok'] else 'KIRIK (önceden var)'} · {s['komut']}")
+    elif a.komut == "kaynak":
+        print(kaynak_bolumu(ayar, a.id))
+    return 0
+
+
+def kaynak_bolumu(ayar: Ayar, kimlik: str) -> str:
+    """`kaynak:: [[belge#bölüm]]` → yalnız o bölümün satırları (≤ 4 KB)."""
+    import re
+
+    from .katman import belge_dizini
+
+    m = Harita.yukle(ayar).madde(kimlik)
+    dizin = belge_dizini(ayar)["dosyalar"]
+    parcalar = []
+    for v in m.alanlar.get("kaynak", []) or ([m.alan.on_str("kaynak")] if m.alan.on_str("kaynak") else []):
+        for bag in re.findall(r"\[\[([^\]]+)\]\]", v):
+            ad, _, bolum = bag.split("|")[0].partition("#")
+            belge = next((g for g in dizin if Path(g).stem == ad), None)
+            if belge is None:
+                parcalar.append(f"[{bag}] belge dizininde yok")
+                continue
+            satirlar = (ayar.kok / belge).read_text(encoding="utf-8").split("\n")
+            b = next(
+                (x for x in dizin[belge]["bolumler"] if bolum and (x["baslik"].startswith(bolum) or bolum in x["baslik"])), None
+            )
+            bas, son = (b["bas"], b["son"]) if b else (1, min(len(satirlar), 40))
+            parcalar.append(f"--- {belge}:{bas}-{son}\n" + "\n".join(satirlar[bas - 1 : son]))
+    metin = "\n".join(parcalar) or f"{m.kod}: kaynak:: yok"
+    return metin if len(metin.encode("utf-8")) <= 4096 else metin.encode("utf-8")[:4090].decode("utf-8", errors="ignore") + " …"
+
+
+def _fikir(a: argparse.Namespace, ayar: Ayar, fikir: Any) -> int:
+    e = a.eylem
+    if e == "arastir":
+        print(f"{fikir.arastir(ayar, a.hedef).id}: arastiriliyor")
+    elif e == "dogrula":
+        r = fikir.dogrula(ayar, a.hedef, ag=a.ag)
+        print(f"{r['fikir']}: {r['durum']}" + (" · ağdan doğrulanmadı" if r["dogrulanmadi"] else ""))
+        for x in r["eksik"]:
+            print(f"  eksik: {x}")
+        for x in r["uyari"]:
+            print(f"  uyarı: {x}")
+        return 0 if r["durum"] == "kanitli" else 1
+    elif e == "yerlestir":
+        r = fikir.yerlestir(ayar, a.hedef, a.alan, a.yapisal)
+        if r["karar"] == "SOR":
+            print(f"{r['fikir']}: kişiye öneri · adaylar: " + ", ".join(f"{k} ({p})" for p, k in r["adaylar"]))
+        else:
+            print(f"Eklenen {r['fikir']} → {', '.join(r['maddeler'])} ({r['alan']})")
+    elif e == "reddet":
+        print(f"reddedildi · karar {fikir.reddet(ayar, a.hedef, a.neden)}")
+    elif e == "havuz":
+        fikir.havuza(ayar, a.hedef)
+        print(f"{a.hedef}: havuz")
+    elif e == "liste":
+        for k in fikir.kartlar(ayar):
+            print(f"{k.yol.stem} · {k.durum}")
+    else:
+        baslik = " ".join(x for x in (e, a.hedef) if x)
+        onceki = [k for k in fikir.kartlar(ayar) if k.durum == "reddedildi" and benzerlik(baslik, k.yol.stem) >= 0.5]
+        k = fikir.ac(ayar, baslik, a.amac, a.boyut, a.kaynak)
+        print(f"{k.id}: {k.yol}")
+        for o in onceki:
+            print(f"  daha önce reddedildi: {o.yol.stem} (karar {o.on.get('karar', '?')})")
+    return 0
+
+
+DEGISTIREN = frozenset(
+    {
+        "alan",
+        "basla",
+        "bitti",
+        "iptal",
+        "ekle",
+        "sorun",
+        "kapat",
+        "cevap",
+        "bagla",
+        "oncelik",
+        "yeniden",
+        "uygula",
+        "fikir",
+        "sor",
+    }
+)
+
+
+def calistir(argv: list[str]) -> int:
+    a = _ayristirici().parse_args(argv)
+    if a.komut == "kanca":
+        from . import kanca
+
+        return kanca.main([a.olay])
+    if a.komut == "kur":
+        from . import kesif
+
+        print(kesif.kesif(Path(a.yol)))
+        return 0
+    if a.komut == "init":
+        olusan = kurulum.init(Path(a.kok or "."), a.ad, a.kod, a.sablon, a.kasa, a.harita)
+        print(f"init: {len(olusan)} yeni" + "".join(f"\n  {p}" for p in olusan))
+        return 0
+    ayar = _ayar(a)
+    kod = _calistir(a, ayar)
+    if a.komut in DEGISTIREN and ayar.ham.get("gorunum", {}).get("otomatik", True):
+        try:
+            gorunum.uret(ayar)  # Roadmap her durum değişikliğinde yenilenir (§11.1)
+        except YhHata as e:
+            print(f"uyarı: görünüm üretilemedi: {e}", file=sys.stderr)
+    return kod
+
+
+def _calistir(a: argparse.Namespace, ayar: Ayar) -> int:
+    from . import cizim, katman
+
+    if a.komut in ("saglik", "uyarla", "taban", "kaynak"):
+        return _y4(a, ayar)
+    y2 = _y2(a, ayar)
+    if y2 is not None:
+        return y2
+    if a.komut == "ac":
+        url = cizim.obsidian_url(ayar, (ayar.kasa / a.not_) if a.not_ else None)
+        print(url)
+        if not a.yalniz_url:
+            cizim.obsidian_ac(url)
+    elif a.komut == "katman":
+        p = katman.profil(ayar)
+        d = katman.belge_dizini(ayar)
+        s = katman.sozluk_yaz(ayar, katman.sozluk_kur(ayar, d))
+        t = katman.tarif_yaz(ayar)
+        b = katman.ders_baglari(ayar)
+        print(
+            f"profil: {', '.join(list(p['diller'])[:4]) or '—'} · belge {len(d['dosyalar'])} (yenilenen {d['yenilenen']})"
+            f" · {s.name} · {t.name} · ders bağı {len(b)}"
+        )
+    elif a.komut == "maliyet":
+        print(f"bağlam %{katman.maliyet_yaz(ayar, a.bayt, a.oturum, a.madde)}")
+    elif a.komut == "alan":
+        print(islem.alan_ac(ayar, a.kod, a.baslik, a.kategori, a.kilometre, a.efor, a.amac))
+    elif a.komut == "simdi":
+        print(gorunum.simdi(Harita.yukle(ayar), _otomatik(a)))
+    elif a.komut == "sira":
+        h = Harita.yukle(ayar)
+        for i, m in enumerate(sirala(h, _otomatik(a))[: a.n], 1):
+            print(f"{i:3}. {m.kod} {m.baslik}")
+    elif a.komut == "uret":
+        for y in gorunum.uret(ayar, _otomatik(a), a.maddeler):
+            print(y)
+    elif a.komut == "goster":
+        h = Harita.yukle(ayar)
+        print(gorunum.goster(h, h.madde(a.id)))
+    elif a.komut == "basla":
+        m = islem.basla(ayar, a.id, _otomatik(a), a.zorla)
+        print(f"[/] {m.kod} {m.baslik}")
+    elif a.komut == "bitti":
+        r = islem.bitti(ayar, a.id, a.kanit)
+        ek = f" · üst: {', '.join(r['ust'])}" if r["ust"] else ""
+        ek += f" · sorun kapandı: {', '.join(r['kapanan_sorun'])}" if r.get("kapanan_sorun") else ""
+        print(f"[x] {r['id']} · kanıt: {', '.join(r['tur'])} · doğrulama {r['dogrulama']}{ek}")
+        for u in r.get("uyari", []):
+            print(f"uyarı: {u}")
+    elif a.komut == "iptal":
+        m = islem.iptal(ayar, a.id, a.neden)
+        print(f"[-] {m.kod}")
+    elif a.komut == "ekle":
+        alanlar = {x: getattr(a, x) for x in ("kabul", "boyut", "efor", "oncelik", "kisi", "dosyalar", "dogrulama", "kaynak")}
+        bag = [b for b in a.bagimli.split(",") if b.strip()]
+        kimlik = islem.ekle(ayar, None if a.alan == "-" else a.alan, a.baslik, a.ust, bag, a.bulundu, alanlar)
+        h = Harita.yukle(ayar)
+        m = h.madde(kimlik)
+        neden = bekleme_nedeni(h, m)
+        print(f"+ {m.kod} {m.baslik}" + (f" · {neden}" if neden else " · hazır"))
+    elif a.komut == "sorun":
+        r = islem.sorun(ayar, a.id, a.baslik, a.tur, a.cozum, a.alan, a.etiket, a.belirti, a.kanit, a.bekle)
+        print(f"{r['sorun']} · {r['madde']}" + (f" · çözüm {r['cozum']} (P0)" if r.get("cozum") else ""))
+    elif a.komut == "kapat":
+        print(f"kapandı: {islem.kapat(ayar, a.sorun, a.not_, a.ders)}")
+    elif a.komut == "dogrula":
+        bulgular = dogrula(ayar)
+        if not bulgular:
+            print("dogrula: temiz")
+            return 0
+        for bulgu in bulgular:
+            print(bulgu)
+        hata = sum(1 for x in bulgular if x.seviye == "hata")
+        print(f"dogrula: {hata} hata, {len(bulgular) - hata} uyarı")
+        return 1 if hata else 0
+    return 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    for akis in (sys.stdout, sys.stderr):
+        reconfigure = getattr(akis, "reconfigure", None)
+        if reconfigure is not None:
+            reconfigure(encoding="utf-8")
+    try:
+        return calistir(sys.argv[1:] if argv is None else argv)
+    except YhHata as e:
+        print(f"yh: {e}", file=sys.stderr)
+        return 2

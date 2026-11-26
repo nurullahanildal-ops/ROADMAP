@@ -1,0 +1,194 @@
+"""Bilgi dosyaları: karar (K-NNNN), plan, rapor (TASARIM §8.3, §10). Yer ve ad ayardan gelir."""
+
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass
+from datetime import date
+from pathlib import Path
+
+from . import olay
+from .ayar import Ayar
+from .bicim import not_ayristir, not_yaz
+from .harita import Harita
+from .hata import YhHata
+from .metin import kisa_ad
+
+KAPSAMLAR = ("madde", "alan", "proje", "hepsi")
+
+
+@dataclass
+class Karar:
+    id: str
+    yol: Path
+    soru: str
+    cevap: str
+    kapsam: str
+    konu: str
+    dugum: str
+    kaynak: str
+    tarih: str
+
+
+def klasor(ayar: Ayar, tur: str) -> Path:
+    """Bilgi klasörü: `[bilgi] <tur>` ayarı (harita köküne göreli) ya da harita içinde varsayılan ad."""
+    bilgi = ayar.ham.get("bilgi", {})
+    varsayilan = {"karar": "kararlar", "plan": "planlar", "rapor": "raporlar", "fikir": "fikirler"}[tur]
+    ad = bilgi.get(f"{tur}_klasoru")
+    return (ayar.kok / str(ad)) if ad else ayar.harita / varsayilan
+
+
+def _sonraki(klasor_yolu: Path, onek: str) -> str:
+    en = 0
+    if klasor_yolu.is_dir():
+        for y in klasor_yolu.glob(f"{onek}-*.md"):
+            m = re.match(rf"{onek}-(\d+)", y.name)
+            if m:
+                en = max(en, int(m.group(1)))
+    return f"{onek}-{en + 1:04d}"
+
+
+def kararlar(ayar: Ayar) -> list[Karar]:
+    d = klasor(ayar, "karar")
+    sonuc: list[Karar] = []
+    if not d.is_dir():
+        return sonuc
+    for y in sorted(d.glob("K-*.md")):
+        n = not_ayristir(y)
+        govde = n.satirlar[n.govde_basi :]
+
+        def satir(ad: str, govde: list[str] = govde) -> str:
+            for s in govde:
+                if s.startswith(f"- {ad}:"):
+                    return s.split(":", 1)[1].strip()
+            return ""
+
+        sonuc.append(
+            Karar(
+                id=n.on_str("id") or y.stem.split(" ", 1)[0],
+                yol=y,
+                soru=satir("Soru"),
+                cevap=satir("Cevap"),
+                kapsam=n.on_str("kapsam") or "madde",
+                konu=n.on_str("konu"),
+                dugum=n.on_str("dugum").lower(),
+                kaynak=n.on_str("kaynak"),
+                tarih=n.on_str("tarih"),
+            )
+        )
+    return sonuc
+
+
+def karar_yaz(
+    ayar: Ayar,
+    soru: str,
+    cevap: str,
+    kapsam: str = "madde",
+    dugum: str = "",
+    konu: str = "",
+    kaynak: str = "kisi",
+    secenekler: list[str] | None = None,
+    gerekce: str = "",
+) -> Karar:
+    if kapsam not in KAPSAMLAR:
+        raise YhHata(f"kapsam {' | '.join(KAPSAMLAR)}")
+    if not soru.strip() or not cevap.strip():
+        raise YhHata("karar için soru ve cevap gerekli")
+    d = klasor(ayar, "karar")
+    kid = _sonraki(d, "K")
+    yol = d / f"{kid} {kisa_ad(soru)}.md"
+    st = ["---", "tur: karar", f"id: {kid}", f"kapsam: {kapsam}", f"kaynak: {kaynak}", f"tarih: {date.today().isoformat()}"]
+    if dugum:
+        st.append(f"dugum: {dugum}")
+    if konu:
+        st.append(f"konu: {konu}")
+    st += ["---", f"# {kid} {soru.strip()}", "", f"- Soru: {soru.strip()}", f"- Cevap: {cevap.strip()}"]
+    if secenekler:
+        st.append(f"- Seçenekler: {' | '.join(secenekler)}")
+    if gerekce:
+        st.append(f"- Gerekçe: {gerekce}")
+    not_yaz(yol, st)
+    olay.yaz(ayar.durum_dizini, "karar", karar=kid, id=dugum or None, kaynak=kaynak, kapsam=kapsam)
+    beyin = ayar.ham.get("baglayicilar", {}).get("beyin")
+    if kapsam == "hepsi" and beyin:
+        hedef = Path(str(beyin)) / "Kullanici" / f"yh-{ayar.kod or ayar.ad}-{kid}.md"
+        if not hedef.exists():
+            not_yaz(hedef, [f"# {ayar.ad} {kid}: {soru.strip()}", "", f"- Cevap: {cevap.strip()}", f"- Kaynak: {yol}"])
+    return kararlar_bul(ayar, kid)
+
+
+def kararlar_bul(ayar: Ayar, kid: str) -> Karar:
+    for k in kararlar(ayar):
+        if k.id == kid.upper():
+            return k
+    raise YhHata(f"karar yok: {kid}")
+
+
+def _ad_kalibi(ayar: Ayar, kimlik: str, kisa: str) -> str:
+    kalip = str(ayar.ham.get("bilgi", {}).get("ad_kalibi", "{id}-{kisa}.md"))
+    return kalip.format(id=kimlik, kisa=kisa)
+
+
+def plan_ac(ayar: Ayar, kimlik: str) -> tuple[Path, bool]:
+    """Maddenin plan notu: varsa yolu, yoksa açar (ön bilgide `dugum`)."""
+    h = Harita.yukle(ayar)
+    m = h.madde(kimlik)
+    d = klasor(ayar, "plan")
+    for y in d.glob(f"{m.kod}-*.md") if d.is_dir() else []:
+        return y, False
+    yol = d / _ad_kalibi(ayar, m.kod, kisa_ad(m.baslik, 40).replace(" ", "-").lower())
+    not_yaz(
+        yol,
+        [
+            "---",
+            "tur: plan",
+            f"dugum: {m.id}",
+            f"tarih: {date.today().isoformat()}",
+            "---",
+            f"# {m.kod} {m.baslik}",
+            "",
+            f"- Madde: [[{m.alan.yol.stem}#^{m.blok or m.id}|{m.kod}]]",
+            f"- Kabul: {m.deger('kabul') or '—'}",
+            "",
+            "## Uygulama planı",
+            "",
+            "## Riskler",
+            "",
+        ],
+    )
+    olay.yaz(ayar.durum_dizini, "plan", id=m.id, yol=str(yol.relative_to(ayar.kok)).replace("\\", "/"))
+    return yol, True
+
+
+def rapor_ac(ayar: Ayar, kimlik: str) -> Path:
+    h = Harita.yukle(ayar)
+    m = h.madde(kimlik)
+    olaylar = [k for k in olay.oku(ayar.durum_dizini) if k.get("id") == m.id or k.get("id") in {c.id for c in m.cocuklar}]
+    d = klasor(ayar, "rapor")
+    yol = d / f"{m.kod}-rapor-{date.today().isoformat()}.md"
+    st = [
+        "---",
+        "tur: rapor",
+        f"dugum: {m.id}",
+        f"tarih: {date.today().isoformat()}",
+        "---",
+        f"# Rapor: {m.kod} {m.baslik}",
+        "",
+        f"- Yer: {h.yol_adi(m)}",
+        f"- Durum: [{h.etkin(m)}]",
+        f"- Kanıt: {m.deger('kanit') or '—'}",
+        "",
+        "## Olaylar",
+        "",
+    ]
+    st += [
+        f"- {k.get('zaman', '')} {k.get('olay', '')} {k.get('id', '')} {k.get('kanit', '') or k.get('neden', '') or ''}".rstrip()
+        for k in olaylar
+    ] or ["- yok"]
+    if m.cocuklar:
+        st += ["", "## Alt maddeler", ""] + [
+            f"- [{h.etkin(c)}] {c.kod} {c.baslik} · {c.deger('kanit') or ''}" for c in m.cocuklar
+        ]
+    not_yaz(yol, st)
+    olay.yaz(ayar.durum_dizini, "rapor", id=m.id)
+    return yol

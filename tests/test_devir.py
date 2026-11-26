@@ -1,0 +1,128 @@
+from __future__ import annotations
+
+import json
+import shutil
+import tempfile
+import unittest
+from pathlib import Path
+
+from tests.ornek import KasaTesti
+from yolharitasi import devir, islem, olay, suzgec
+from yolharitasi.ayar import yukle
+
+KOK = Path(__file__).resolve().parent.parent
+
+
+def satir(kart: str, bas: str) -> str:
+    for s in kart.splitlines():
+        if s.startswith(bas):
+            return s[len(bas) :].strip()
+    return ""
+
+
+class DevirTesti(KasaTesti):
+    def test_bicim_ve_dosya(self) -> None:
+        k = devir.kart(self.ayar)
+        satirlar = k.splitlines()
+        self.assertTrue(satirlar[0].startswith("SONRAKİ ADIM ─"))
+        self.assertEqual(satirlar[-1], "─" * 62)
+        for bas in ("Proje", "Biten", "Sırada", "Sohbet", "Model", "Senden", "Yaz"):
+            self.assertTrue(satir(k, bas), bas)
+        self.assertIn("BE-SES-2 Node yolunu kapat", satir(k, "Sırada"))
+        self.assertIn("neden: 1 işin önünü açıyor", k)
+        self.assertIn("```", (self.ayar.durum_dizini / "devir.md").read_text(encoding="utf-8"))
+        self.assertEqual(olay.oku(self.ayar.durum_dizini)[-1]["olay"], "devir")
+
+    def test_biten_kanitla_ve_ayni_sohbet(self) -> None:
+        suzgec.cevap(self.ayar, "ui-ajn-2a", "yalnız çalışan işte")
+        islem.basla(self.ayar, "be-ses-2")
+        islem.bitti(self.ayar, "be-ses-2", "test 12/12")
+        k = devir.kart(self.ayar, baglam=20, model="sonnet")
+        self.assertEqual(satir(k, "Biten"), "BE-SES-2 Node yolunu kapat · kanıt test 12/12")
+        self.assertTrue(satir(k, "Sohbet").startswith("YENİ"), "sıradaki UI-AJN-1b başka alanda")
+        self.assertIn("sıradaki başka alanda", satir(k, "Sohbet"))
+        k2 = devir.kart(self.ayar, baglam=20, model="sonnet")
+        self.assertTrue(satir(k2, "Sohbet").startswith("AYNI"))
+        self.assertEqual(satir(k2, "Yaz"), "devam")
+        self.assertIn("yok", satir(k2, "Biten"))
+
+    def test_baglam_esigi_ve_model(self) -> None:
+        k = devir.kart(self.ayar, baglam=62, model="sonnet")
+        self.assertIn("bağlam %62 dolu", satir(k, "Sohbet"))
+        self.assertTrue(satir(k, "Sohbet").startswith("YENİ"))
+        k = devir.kart(self.ayar, baglam=10, model="opus")
+        self.assertIn("model değişiyor", satir(k, "Sohbet"))
+        (self.ayar.durum_dizini / "baglam.json").write_text(json.dumps({"yuzde": 55}), encoding="utf-8")
+        self.assertIn("bağlam %55", devir.kart(self.ayar, model="sonnet"))
+
+    def test_efor_kurallari(self) -> None:
+        h = self.harita()
+        e = devir.efor_sec(self.ayar, h, h.madde("be-ses-2"))
+        self.assertEqual(e.kademe, "sonnet-medium")
+        e = devir.efor_sec(self.ayar, h, h.madde("ui-ajn-2b"))
+        self.assertEqual((e.kademe, e.neden), ("sonnet-medium", "alan efor"))
+        e = devir.efor_sec(self.ayar, h, h.madde("ui-ajn-1b"))
+        self.assertEqual(e.kademe, "sonnet-medium")
+        islem.ekle(self.ayar, "BE-SES", "Quest protokol çözümü")
+        h = self.harita()
+        self.assertEqual(devir.efor_sec(self.ayar, h, h.madde("be-ses-6")).kademe, "opus-high")
+        islem.ekle(self.ayar, "BE-SES", "Büyük iş", alanlar={"boyut": "L"})
+        h = self.harita()
+        self.assertEqual(devir.efor_sec(self.ayar, h, h.madde("be-ses-7")).kademe, "opus-high")
+        islem.sorun(self.ayar, "be-ses-2", "olmadı", "dis")
+        h = self.harita()
+        e = devir.efor_sec(self.ayar, h, h.madde("be-ses-2"))
+        self.assertEqual(e.kademe, "opus-high")
+        self.assertIn("+1", e.neden)
+
+    def test_senden_ve_soru_turu(self) -> None:
+        k = devir.kart(self.ayar)
+        self.assertIn("1 soru (ilk: UI-AJN-2a", satir(k, "Senden"))
+        self.assertEqual(satir(k, "Yaz"), "/yh sorular", "kritik yoldaki soru (2a'nın çocuğu bekliyor)")
+        suzgec.cevap(self.ayar, "ui-ajn-2a", "yalnız çalışan işte")
+        k = devir.kart(self.ayar)
+        self.assertIn("iş elinizi bekliyor (ilk: BE-SES-5", satir(k, "Senden"))
+        self.assertNotEqual(satir(k, "Yaz"), "/yh sorular")
+
+    def test_kilometre_bitince_yeni(self) -> None:
+        yol = self.kok / "yol-haritasi" / "alanlar" / "Backend-Çekirdek" / "Ses yolu.md"
+        yol.write_text(
+            yol.read_text(encoding="utf-8").replace("kod: BE-SES\n", 'kod: BE-SES\nkilometre: "[[M1 Ses]]"\n'),
+            encoding="utf-8",
+            newline="\n",
+        )
+        for kim in ("be-ses-3", "be-ses-4", "be-ses-5"):
+            islem.iptal(self.ayar, kim, "test")
+        devir.kart(self.ayar, baglam=5, model="sonnet")
+        islem.bitti(self.ayar, "be-ses-2", "test 1/1")
+        k = devir.kart(self.ayar, baglam=5, model="sonnet")
+        self.assertIn("kilometre taşı bitti: M1 Ses", satir(k, "Sohbet"))
+
+    def test_eklenen_satiri(self) -> None:
+        olay.yaz(self.ayar.durum_dizini, "fikir_yerlesti", fikir="F-0001", maddeler=["UI-AJN-3"])
+        self.assertEqual(satir(devir.kart(self.ayar), "Eklenen"), "F-0001 → UI-AJN-3")
+
+
+class GercekOlaylarTesti(unittest.TestCase):
+    """Kart motorun kendi haritasındaki gerçek Y1 olaylarından üretilir (§16 Y2 kabul)."""
+
+    def test_kendi_haritasi(self) -> None:
+        if not (KOK / "yol-haritasi" / "_durum" / "olaylar.jsonl").is_file():
+            self.skipTest("kendi haritası yok")
+        d = Path(tempfile.mkdtemp(prefix="yh-kendi-"))
+        try:
+            shutil.copy2(KOK / ".yolharitasi.toml", d / ".yolharitasi.toml")
+            shutil.copytree(KOK / "yol-haritasi", d / "yol-haritasi", ignore=shutil.ignore_patterns(".kilit"))
+            g = d / "yol-haritasi" / "_durum" / "olaylar.jsonl"
+            satirlar = [s for s in g.read_text(encoding="utf-8").splitlines() if json.loads(s)["olay"] != "devir"]
+            g.write_text("\n".join(satirlar) + "\n", encoding="utf-8")
+            k = devir.kart(yukle(d), baglam=30, model="opus", yaz=False)
+            son = [json.loads(s) for s in satirlar if json.loads(s)["olay"] == "bitti"][-1]["id"]
+            self.assertTrue(satir(k, "Biten").lower().startswith(son), (son, satir(k, "Biten")))
+            self.assertIn("kanıt test", satir(k, "Biten"))
+        finally:
+            shutil.rmtree(d, ignore_errors=True)
+
+
+if __name__ == "__main__":
+    unittest.main()

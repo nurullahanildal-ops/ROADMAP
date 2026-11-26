@@ -1,0 +1,26 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "py -3.12 \"${CLAUDE_PLUGIN_ROOT}/hooks/yh_kanca.py\" baslangic",
+            "timeout": 20
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "py -3.12 \"${CLAUDE_PLUGIN_ROOT}/hooks/yh_kanca.py\" bitis",
+            "timeout": 20
+          }
+        ]
+      }
+    ]
+  }
+}

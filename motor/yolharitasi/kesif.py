@@ -1,0 +1,301 @@
+"""Keşif katmanı (TASARIM §22.2, §23.1): kod haritası, sıcak noktalar, taban, `etki`, `kur --kesif`.
+
+Keşif salt okumadır: projeye dosya yazmaz, proje kodunu / testlerini çalıştırmaz, ağ kullanmaz. Önbellek kurulum onayına kadar
+kullanıcının klasöründe durur (`~/.yolharitasi/onbellek/<proje>/`).
+"""
+
+from __future__ import annotations
+
+import ast
+import contextlib
+import json
+import re
+import shutil
+import subprocess
+import warnings
+from pathlib import Path
+from typing import Any
+
+from . import olay
+from .ayar import AYAR_ADI, Ayar
+from .katman import ATLA, GIZLI_DESEN, _dosyalar, _oku_json, _yaz_json, karma, onbellek_dizini, profil
+
+KOD_UZANTI = (".py", ".ts", ".tsx", ".js", ".mjs")
+JS_IMPORT = re.compile(r"""(?:import\s[^'"]*?from\s*|import\s*\(|require\s*\()\s*['"](\.{1,2}/[^'"]+)['"]""")
+PLAN_ADLARI = ("ROADMAP", "TODO", "CHANGELOG", "PLAN")
+TAKIPCILER = {".beads": "beads", "backlog": "Backlog.md", ".taskmaster": "Task Master"}
+KURAL_DOSYALARI = ("CLAUDE.md", "AGENTS.md", ".cursor/rules", ".claude")
+
+
+def kullanici_onbellegi(kok: Path) -> Path:
+    return Path.home() / ".yolharitasi" / "onbellek" / re.sub(r"[^\w.-]+", "_", kok.resolve().name)
+
+
+def gecici_ayar(kok: Path) -> Ayar:
+    """Kurulmamış proje için salt okuma ayarı (önbellek kullanıcı klasöründe)."""
+    kok = kok.resolve()
+    return Ayar(
+        kok=kok,
+        bicim=1,
+        ad=kok.name,
+        kod="",
+        sablon="yazilim",
+        kasa=kok,
+        harita=kok / "yol-haritasi",
+        kategoriler=[],
+        kisi_gereken=[],
+        korunan=[],
+        korunan_hata=None,
+        otonom_kapsam=[],
+        her_zaman_sor=[],
+        bitti_tanimi="",
+        bitti_komut={},
+        zaman_asimi=900,
+        ham={"onbellek": {"yer": str(kullanici_onbellegi(kok))}},
+    )
+
+
+def _git(kok: Path, *argv: str) -> str:
+    if shutil.which("git") is None:
+        return ""
+    r = subprocess.run(
+        ["git", "-C", str(kok), *argv], capture_output=True, text=True, encoding="utf-8", errors="replace", check=False
+    )
+    return r.stdout if r.returncode == 0 else ""
+
+
+def kod_dosyalari(kok: Path, sinir: int = 6000) -> list[Path]:
+    liste = _git(kok, "ls-files")
+    if liste:
+        yollar = [kok / s for s in liste.splitlines() if s.endswith(KOD_UZANTI)]
+    else:
+        yollar = [p for p in _dosyalar(kok) if p.suffix in KOD_UZANTI]
+    return [p for p in yollar if p.is_file()][:sinir]
+
+
+def _py_modul(kok: Path, p: Path) -> str:
+    g = p.relative_to(kok).with_suffix("")
+    parca = list(g.parts)
+    if parca and parca[-1] == "__init__":
+        parca.pop()
+    return ".".join(parca)
+
+
+def _py_importlar(metin: str) -> list[tuple[str, int]]:
+    try:
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            agac = ast.parse(metin)
+    except (SyntaxError, ValueError):
+        return []
+    sonuc = []
+    for d in ast.walk(agac):
+        if isinstance(d, ast.Import):
+            sonuc += [(a.name, 0) for a in d.names]
+        elif isinstance(d, ast.ImportFrom):
+            mod = d.module or ""
+            sonuc += [(f"{mod}.{a.name}" if mod else a.name, d.level) for a in d.names]
+    return sonuc
+
+
+def kod_haritasi(ayar: Ayar, zorla: bool = False) -> dict[str, Any]:
+    """Modüller ve içe aktarma ağı. `graphify-out/` varsa önce o okunur; yoksa stdlib asgari (ast + JS kalıbı).
+
+    Yalnız karması değişen dosyalar yeniden ayrıştırılır.
+    """
+    kok = ayar.kok
+    graf = kok / "graphify-out" / "graph.json"
+    if graf.is_file():
+        try:
+            v = json.loads(graf.read_text(encoding="utf-8"))
+            return {"kaynak": "graphify", "graf": v, "moduller": {}, "yenilenen": 0}
+        except ValueError:
+            pass
+    yol = onbellek_dizini(ayar) / "kod-haritasi.json"
+    eski = {} if zorla else _oku_json(yol).get("dosyalar", {})
+    dosyalar = kod_dosyalari(kok)
+    py_modul = {_py_modul(kok, p): p.relative_to(kok).as_posix() for p in dosyalar if p.suffix == ".py"}
+    yeni: dict[str, Any] = {}
+    yenilenen = 0
+    for p in dosyalar:
+        g = p.relative_to(kok).as_posix()
+        ham = p.read_bytes()
+        k = karma(ham)
+        if g in eski and eski[g]["karma"] == k:
+            yeni[g] = eski[g]
+            continue
+        yenilenen += 1
+        metin = ham.decode("utf-8", errors="replace")
+        hedefler: set[str] = set()
+        if p.suffix == ".py":
+            paket = _py_modul(kok, p).split(".")
+            if p.name != "__init__.py":
+                paket = paket[:-1]
+            for ad, seviye in _py_importlar(metin):
+                tam = ".".join(paket[: len(paket) - seviye + 1] + ([ad] if ad else [])) if seviye else ad
+                for aday in (tam, tam.rsplit(".", 1)[0]):
+                    if aday in py_modul:
+                        hedefler.add(py_modul[aday])
+                        break
+        else:
+            for m in JS_IMPORT.finditer(metin):
+                taban = (p.parent / m.group(1)).resolve()
+                for son in ("", ".ts", ".tsx", ".js", "/index.ts", "/index.js"):
+                    ayol = Path(str(taban) + son)
+                    if ayol.is_file():
+                        with contextlib.suppress(ValueError):
+                            hedefler.add(ayol.relative_to(kok).as_posix())
+                        break
+        yeni[g] = {"karma": k, "satir": metin.count("\n") + 1, "import": sorted(hedefler - {g})}
+    _yaz_json(yol, {"zaman": olay.simdi(), "dosyalar": yeni})
+    giren: dict[str, int] = {}
+    for v in yeni.values():
+        for h in v["import"]:
+            giren[h] = giren.get(h, 0) + 1
+    onem = sorted(yeni, key=lambda g: (-giren.get(g, 0), -yeni[g]["satir"]))
+    return {"kaynak": "stdlib", "moduller": yeni, "onem": onem, "giren": giren, "yenilenen": yenilenen}
+
+
+def sicak_noktalar(ayar: Ayar, harita: dict[str, Any], sinir: int = 10) -> list[tuple[str, int, int]]:
+    """Değişim sıklığı (son 500 commit) × boyut (Code Maat yöntemi, asgari)."""
+    say: dict[str, int] = {}
+    for s in _git(ayar.kok, "log", "-500", "--name-only", "--format=").splitlines():
+        s = s.strip()
+        if s:
+            say[s] = say.get(s, 0) + 1
+    moduller = harita.get("moduller", {})
+    puan = [(g, n, int(moduller.get(g, {}).get("satir", 0))) for g, n in say.items() if g in moduller]
+    return sorted(puan, key=lambda x: -(x[1] * max(1, x[2])))[:sinir]
+
+
+def etki(ayar: Ayar, hedef: str) -> str:
+    """`etki <dosya / ID>`: dosyayı içe aktaranlar (dolaylı) + o dosyalara dokunan maddeler + tabandaki durum."""
+    from .harita import Harita
+    from .sira import dosyalar
+
+    harita = kod_haritasi(ayar)
+    moduller: dict[str, Any] = harita.get("moduller", {})
+    h = Harita.yukle(ayar) if (ayar.kok / AYAR_ADI).is_file() else None
+    kaynaklar: list[str]
+    if h is not None and hedef.lower() in h.maddeler:
+        kaynaklar = dosyalar(h.maddeler[hedef.lower()])
+    else:
+        kaynaklar = [hedef.replace("\\", "/")]
+    ters: dict[str, list[str]] = {}
+    for g, v in moduller.items():
+        for i in v["import"]:
+            ters.setdefault(i, []).append(g)
+    bas = {g for g in moduller for k in kaynaklar if g == k or g.startswith(k.rstrip("/") + "/")}
+    etkilenen, yigin = set(bas), list(bas)
+    while yigin:
+        x = yigin.pop()
+        for y in ters.get(x, []):
+            if y not in etkilenen:
+                etkilenen.add(y)
+                yigin.append(y)
+    st = [f"{hedef}: {len(bas)} dosya, {len(etkilenen - bas)} dolaylı etkilenen"]
+    st += [f"- {g}" for g in sorted(etkilenen - bas)[:12]]
+    if h is not None:
+        maddeler = [
+            m for m in h.maddeler.values() if any(d in etkilenen or any(d.startswith(e) for e in etkilenen) for d in dosyalar(m))
+        ]
+        bitmis = [m for m in maddeler if m.kutu == "x"]
+        if maddeler:
+            st.append("maddeler: " + ", ".join(f"{m.kod}[{m.kutu}]" for m in maddeler[:10]))
+        if bitmis:
+            st.append(f"! {len(bitmis)} biten madde yeniden doğrulanmalı: " + ", ".join(m.kod for m in bitmis[:5]))
+    taban = _oku_json(onbellek_dizini(ayar) / "taban.json")
+    if taban:
+        kirik = [a for a, v in taban.get("sonuc", {}).items() if not v.get("ok")]
+        st.append(f"taban ({str(taban.get('zaman', ''))[:10]}): " + (f"önceden kırık: {', '.join(kirik)}" if kirik else "temiz"))
+    return "\n".join(st)[:2048]
+
+
+def taban(ayar: Ayar, onay: bool) -> dict[str, Any]:
+    """Testlerin ve lint'in kurulumdaki hâli. Proje kodu çalışır: yalnız kişi onayıyla (`--onay`), bir kez."""
+    from .kanit import komut_calistir
+    from .katman import tarif
+
+    if not onay:
+        raise PermissionError("taban testleri çalıştırır: kişi onayıyla --onay")
+    t = tarif(ayar)
+    sonuc: dict[str, Any] = {}
+    for ad in ("test", "lint", "tip"):
+        if ad in t:
+            ok, cikti = komut_calistir(t[ad]["komut"], ayar.kok, ayar.zaman_asimi)
+            sonuc[ad] = {"komut": t[ad]["komut"], "ok": ok, "son": cikti[-400:]}
+    v = {"zaman": olay.simdi(), "sonuc": sonuc}
+    _yaz_json(onbellek_dizini(ayar) / "taban.json", v)
+    return v
+
+
+def kesif(kok: Path) -> str:
+    """`yh kur --kesif`: ≤ 3 KB özet. Projeye yazmaz; önbellek ~/.yolharitasi/onbellek/<proje>/."""
+    kok = kok.resolve()
+    ayar = gecici_ayar(kok)
+    p = profil(ayar)
+    kh = kod_haritasi(ayar)
+    st = [f"# Keşif: {kok.name}", ""]
+    diller = ", ".join(f"{d} {n}" for d, n in list(p["diller"].items())[:5]) or "—"
+    st.append(f"**Kimlik:** {diller} · manifest: {', '.join(p['manifestler'][:6]) or '—'}")
+    ust = sorted(x.name + ("/" if x.is_dir() else "") for x in kok.iterdir() if x.name not in ATLA and not x.name.startswith("."))
+    st.append(f"**Klasörler:** {' '.join(ust[:25])}")
+    giris = [g for g in kh.get("onem", [])[:8]]
+    if giris:
+        st.append(f"**Önemli modüller:** {', '.join(giris)}")
+    ilk = _git(kok, "rev-list", "--max-parents=0", "HEAD").split()
+    yas = _git(kok, "log", "-1", "--format=%cs", ilk[-1]).strip() if ilk else ""
+    sayi = _git(kok, "rev-list", "--count", "HEAD").strip()
+    son = _git(kok, "log", "-30", "--format=%s").splitlines()
+    dallar = [d.strip("* ").strip() for d in _git(kok, "branch").splitlines() if d.strip()]
+    degisen = [s for s in _git(kok, "status", "--porcelain").splitlines() if s.strip()]
+    if sayi:
+        st.append(f"**Durum:** {sayi} commit (ilk {yas or '?'}) · dal {len(dallar)} · commit'lenmemiş {len(degisen)}")
+        st.append("**Son commit'ler:** " + " · ".join(s[:50] for s in son[:8]))
+    else:
+        st.append("**Durum:** git yok ya da commit yok")
+    st.append(
+        f"**Komutlar:** {', '.join(f'{a}: `{k}`' for a, k in p['komutlar'].items()) or '—'}"
+        + (" · CI var" if (kok / ".github" / "workflows").is_dir() else "")
+    )
+    planlar = [x.name for x in kok.iterdir() if x.is_file() and any(x.name.upper().startswith(a) for a in PLAN_ADLARI)]
+    if (kok / "docs" / "plans").is_dir():
+        planlar.append(f"docs/plans ({len(list((kok / 'docs' / 'plans').glob('*.md')))})")
+    hepsi = _dosyalar(kok, 50000)
+    mdler = [x for x in hepsi if x.suffix == ".md"]
+    adr = [x for x in mdler if re.search(r"(?i)(^|/)(adr|decisions?)", x.relative_to(kok).as_posix())][:200]
+    if adr:
+        planlar.append(f"ADR / karar ({len(adr)})")
+    kutu = todo = 0
+    for x in mdler:
+        try:
+            kutu += len(re.findall(r"(?m)^\s*[-*] \[ \]", x.read_text(encoding="utf-8", errors="replace")))
+        except OSError:
+            continue
+    for x in kod_dosyalari(kok):
+        try:
+            todo += len(re.findall(r"\b(TODO|FIXME|shortcut:)", x.read_text(encoding="utf-8", errors="replace")))
+        except OSError:
+            continue
+    takip = [ad for d, ad in TAKIPCILER.items() if (kok / d).exists()]
+    st.append(
+        f"**Plan kaynakları:** {', '.join(planlar) or '—'} · açık kutucuk {kutu} · TODO/FIXME {todo}"
+        + (f" · takipçi: {', '.join(takip)}" if takip else "")
+    )
+    kurallar = [k for k in KURAL_DOSYALARI if (kok / k).exists()]
+    st.append(f"**Ajan kuralları:** {', '.join(kurallar) or '—'}")
+    adaylar = [kok, *(x for x in kok.iterdir() if x.is_dir() and x.name not in ATLA)]
+    adaylar += [y for x in adaylar[1:] for y in x.iterdir() if y.is_dir() and y.name not in ATLA]
+    kasa = [(x.relative_to(kok).as_posix() or ".") for x in adaylar if (x / ".obsidian").is_dir()][:3]
+    gizli = [x.relative_to(kok).as_posix() for x in hepsi if GIZLI_DESEN.search(x.name)][:8]
+    st.append(
+        f"**Ortam:** Obsidian kasası: {', '.join(kasa) or 'yok'} · çıktı: {', '.join(p['cikti_klasorleri']) or '—'}"
+        f" · gizli (yalnız ad): {', '.join(gizli) or '—'} · korunan aday: {', '.join(p['korunan_adaylar']) or '—'}"
+    )
+    st.append("")
+    st.append(f"Önbellek: {onbellek_dizini(ayar)} (projeye yazılmadı). Sonraki adım: kurulum planı (yh-kur skill'i).")
+    metin = "\n".join(st)
+    while len(metin.encode("utf-8")) > 3072:
+        metin = metin[: len(metin) - 200]
+    _yaz_json(onbellek_dizini(ayar) / "kesif.json", {"zaman": olay.simdi(), "ozet": metin})
+    return metin

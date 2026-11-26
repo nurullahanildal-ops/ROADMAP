@@ -1,0 +1,226 @@
+{
+ "nodes": [
+  {
+   "id": "roadmap",
+   "type": "file",
+   "x": 900,
+   "y": 0,
+   "width": 260,
+   "height": 60,
+   "file": "yol-haritasi/Roadmap.md"
+  },
+  {
+   "id": "k0",
+   "type": "file",
+   "x": 300,
+   "y": 180,
+   "width": 260,
+   "height": 60,
+   "file": "yol-haritasi/kategoriler/Motor.md",
+   "color": "3"
+  },
+  {
+   "id": "k0a0",
+   "type": "file",
+   "x": 0,
+   "y": 360,
+   "width": 260,
+   "height": 60,
+   "file": "yol-haritasi/alanlar/Motor/Beyin ve devir.md",
+   "color": "4"
+  },
+  {
+   "id": "k0a1",
+   "type": "file",
+   "x": 300,
+   "y": 360,
+   "width": 260,
+   "height": 60,
+   "file": "yol-haritasi/alanlar/Motor/Bilgi katmanı ve görünüm.md",
+   "color": "3"
+  },
+  {
+   "id": "k0a2",
+   "type": "file",
+   "x": 600,
+   "y": 360,
+   "width": 260,
+   "height": 60,
+   "file": "yol-haritasi/alanlar/Motor/Çekirdek.md",
+   "color": "4"
+  },
+  {
+   "id": "k1",
+   "type": "file",
+   "x": 900,
+   "y": 180,
+   "width": 260,
+   "height": 60,
+   "file": "yol-haritasi/kategoriler/Eklenti.md",
+   "color": "3"
+  },
+  {
+   "id": "k1a0",
+   "type": "file",
+   "x": 900,
+   "y": 360,
+   "width": 260,
+   "height": 60,
+   "file": "yol-haritasi/alanlar/Eklenti/Eklenti ve kurulum.md",
+   "color": "3"
+  },
+  {
+   "id": "k2",
+   "type": "file",
+   "x": 1200,
+   "y": 180,
+   "width": 260,
+   "height": 60,
+   "file": "yol-haritasi/kategoriler/Pilot VAREZ.md"
+  },
+  {
+   "id": "k2a0",
+   "type": "file",
+   "x": 1200,
+   "y": 360,
+   "width": 260,
+   "height": 60,
+   "file": "yol-haritasi/alanlar/Pilot VAREZ/VAREZ pilotu.md"
+  },
+  {
+   "id": "k3",
+   "type": "file",
+   "x": 1500,
+   "y": 180,
+   "width": 260,
+   "height": 60,
+   "file": "yol-haritasi/kategoriler/Yayın.md"
+  },
+  {
+   "id": "k3a0",
+   "type": "file",
+   "x": 1500,
+   "y": 360,
+   "width": 260,
+   "height": 60,
+   "file": "yol-haritasi/alanlar/Yayın/Herkese açık sürüm.md"
+  }
+ ],
+ "edges": [
+  {
+   "id": "e-roadmap-k0",
+   "fromNode": "roadmap",
+   "fromSide": "bottom",
+   "toNode": "k0",
+   "toSide": "top"
+  },
+  {
+   "id": "e-roadmap-k1",
+   "fromNode": "roadmap",
+   "fromSide": "bottom",
+   "toNode": "k1",
+   "toSide": "top"
+  },
+  {
+   "id": "e-roadmap-k2",
+   "fromNode": "roadmap",
+   "fromSide": "bottom",
+   "toNode": "k2",
+   "toSide": "top"
+  },
+  {
+   "id": "e-roadmap-k3",
+   "fromNode": "roadmap",
+   "fromSide": "bottom",
+   "toNode": "k3",
+   "toSide": "top"
+  },
+  {
+   "id": "e-k0-k0a0",
+   "fromNode": "k0",
+   "fromSide": "bottom",
+   "toNode": "k0a0",
+   "toSide": "top"
+  },
+  {
+   "id": "e-k0-k0a1",
+   "fromNode": "k0",
+   "fromSide": "bottom",
+   "toNode": "k0a1",
+   "toSide": "top"
+  },
+  {
+   "id": "e-k0-k0a2",
+   "fromNode": "k0",
+   "fromSide": "bottom",
+   "toNode": "k0a2",
+   "toSide": "top"
+  },
+  {
+   "id": "e-k1-k1a0",
+   "fromNode": "k1",
+   "fromSide": "bottom",
+   "toNode": "k1a0",
+   "toSide": "top"
+  },
+  {
+   "id": "e-k2-k2a0",
+   "fromNode": "k2",
+   "fromSide": "bottom",
+   "toNode": "k2a0",
+   "toSide": "top"
+  },
+  {
+   "id": "e-k3-k3a0",
+   "fromNode": "k3",
+   "fromSide": "bottom",
+   "toNode": "k3a0",
+   "toSide": "top"
+  },
+  {
+   "id": "b-k0a0-k0a2",
+   "fromNode": "k0a0",
+   "fromSide": "right",
+   "toNode": "k0a2",
+   "toSide": "left",
+   "label": "bekler",
+   "color": "#888888"
+  },
+  {
+   "id": "b-k0a1-k0a0",
+   "fromNode": "k0a1",
+   "fromSide": "right",
+   "toNode": "k0a0",
+   "toSide": "left",
+   "label": "bekler",
+   "color": "#888888"
+  },
+  {
+   "id": "b-k1a0-k0a1",
+   "fromNode": "k1a0",
+   "fromSide": "right",
+   "toNode": "k0a1",
+   "toSide": "left",
+   "label": "bekler",
+   "color": "#888888"
+  },
+  {
+   "id": "b-k2a0-k1a0",
+   "fromNode": "k2a0",
+   "fromSide": "right",
+   "toNode": "k1a0",
+   "toSide": "left",
+   "label": "bekler",
+   "color": "#888888"
+  },
+  {
+   "id": "b-k3a0-k2a0",
+   "fromNode": "k3a0",
+   "fromSide": "right",
+   "toNode": "k2a0",
+   "toSide": "left",
+   "label": "bekler",
+   "color": "#888888"
+  }
+ ]
+}

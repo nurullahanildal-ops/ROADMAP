@@ -1,0 +1,186 @@
+"""Sıralama, kapılar ve imleç (TASARIM §5)."""
+
+from __future__ import annotations
+
+import fnmatch
+
+from . import olay
+from .bicim import BITMIS, Madde
+from .harita import Harita
+
+ONCELIK_ELLE = {"P2": 0, None: 1, "P3": 2}
+
+
+def onayli(m: Madde) -> bool:
+    v = m.deger("onay")
+    return bool(v) and v != "havuz"
+
+
+def havuzda(h: Harita, m: Madde) -> bool:
+    if m.alan.on_str("durum") == "havuz":
+        return True
+    return any(x.deger("onay") == "havuz" for x in [m, *h.atalar(m)])
+
+
+def dosyalar(m: Madde) -> list[str]:
+    sonuc: list[str] = []
+    for v in m.alanlar.get("dosyalar", []):
+        sonuc += [p.strip().strip("`").replace("\\", "/") for p in v.split(",") if p.strip()]
+    return sonuc
+
+
+def korunan_mu(yol: str, korunan: list[str]) -> bool:
+    y = yol.lstrip("./")
+    for k in korunan:
+        kk = k.lstrip("./")
+        if y == kk.rstrip("/") or y.startswith(kk.rstrip("/") + "/") or fnmatch.fnmatch(y, kk):
+            return True
+    return False
+
+
+def kapi(h: Harita, m: Madde, otomatik: bool = False) -> str | None:
+    """Güvenlik kapıları: kişi alanı, korunan yol, kişi kategorisi (otomatik sürücüde)."""
+    if onayli(m):
+        return None
+    kisi = m.deger("kisi")
+    if kisi:
+        return f"kapı: kişi ({kisi})"
+    korunan = [d for d in dosyalar(m) if korunan_mu(d, h.ayar.korunan)]
+    if korunan:
+        return f"kapı: korunan yol ({korunan[0]})"
+    if otomatik and h.not_kategori_kodu(m.alan) in h.ayar.kisi_gereken:
+        return "kapı: kişi kategorisi"
+    return None
+
+
+def bekleme_nedeni(h: Harita, m: Madde, otomatik: bool = False, kapilar: bool = True) -> str | None:
+    """Madde sıraya giremiyorsa nedeni; girebiliyorsa None."""
+    if m.cocuklar:
+        return "üst madde (yapraklar çalışılır)"
+    if m.kutu not in " /":
+        return f"durum [{m.kutu}]"
+    if h.dongude(m.id):
+        return "döngüde"
+    for a in h.atalar(m):
+        if a.kutu in "?!-":
+            return f"üstü [{a.kutu}] {a.kod}"
+    if havuzda(h, m):
+        return "havuzda"
+    for x in [m, *h.atalar(m)]:
+        for d in x.bagimli:
+            dm = h.maddeler.get(d)
+            if dm is None:
+                return f"bilinmeyen bağımlılık: {d}"
+            if h.etkin(dm) not in BITMIS:
+                return f"bekliyor: {dm.kod}"
+    if kapilar:
+        return kapi(h, m, otomatik)
+    return None
+
+
+def acar(h: Harita, m: Madde, ters: dict[str, list[str]]) -> int:
+    """Bu madde bitince (doğrudan ya da dolaylı) önü açılan bitmemiş madde sayısı (kritik yol)."""
+    gorulen: set[str] = set()
+    yigin = [m]
+    while yigin:
+        x = yigin.pop()
+        for a in [x, *h.atalar(x)]:
+            for d in ters.get(a.id, []):
+                dm = h.maddeler.get(d)
+                if dm is not None and d not in gorulen and h.etkin(dm) not in BITMIS:
+                    gorulen.add(d)
+                    yigin.append(dm)
+    return len(gorulen)
+
+
+def son_alan(h: Harita) -> str | None:
+    for m in h.maddeler.values():
+        if m.kutu == "/" and m.yaprak:
+            return str(m.alan.yol)
+    for kayit in reversed(olay.oku(h.ayar.durum_dizini)):
+        kim = kayit.get("id")
+        if isinstance(kim, str) and kim in h.maddeler:
+            return str(h.maddeler[kim].alan.yol)
+    return None
+
+
+def sirala(h: Harita, otomatik: bool = False) -> list[Madde]:
+    hazir = [m for m in h.maddeler.values() if bekleme_nedeni(h, m, otomatik) is None]
+    ters = h.ters_bagimli()
+    alan = son_alan(h)
+    not_sirasi = {id(n): i for i, n in enumerate(h.notlar)}
+
+    def anahtar(m: Madde) -> tuple[int, int, int, int, int, int]:
+        p = m.deger("oncelik")
+        ust = 0 if p == "P0" else 1 if p == "P1" else 2
+        return (
+            ust,
+            -acar(h, m, ters),
+            ONCELIK_ELLE.get(p, 1),
+            0 if alan is not None and str(m.alan.yol) == alan else 1,
+            not_sirasi.get(id(m.alan), 0),
+            m.satir,
+        )
+
+    return sorted(hazir, key=anahtar)
+
+
+def imlec(h: Harita, otomatik: bool = False) -> Madde | None:
+    """Aynı anda tek `[/]`: varsa odur; yoksa sıranın başı."""
+    for m in h.maddeler.values():
+        if m.kutu == "/" and m.yaprak:
+            return m
+    s = sirala(h, otomatik)
+    return s[0] if s else None
+
+
+def tam_sira(h: Harita) -> dict[str, int]:
+    """Bütün açık yaprakların iş sırası (Roadmap'taki `sıra N`): hazırı al, bitmiş say, yeniden sırala.
+
+    Kişi kararı, engel, havuz ya da kapı arkasında kalanlar sıra almaz ("—").
+    """
+    import heapq
+
+    ters = h.ters_bagimli()
+    not_sirasi = {id(n): i for i, n in enumerate(h.notlar)}
+    bitmis: set[str] = {m.id for m in h.maddeler.values() if h.etkin(m) in BITMIS}
+
+    def anahtar(m: Madde) -> tuple[int, int, int, int, int, int]:
+        p = m.deger("oncelik")
+        ust = 0 if m.kutu == "/" else 1 if p == "P0" else 2 if p == "P1" else 3
+        return (ust, -acar(h, m, ters), ONCELIK_ELLE.get(p, 1), not_sirasi.get(id(m.alan), 0), m.satir, 0)
+
+    def hazir(m: Madde) -> bool:
+        if m.cocuklar or m.kutu not in " /" or m.id in bitmis or h.dongude(m.id) or havuzda(h, m) or kapi(h, m):
+            return False
+        if any(a.kutu in "?!-" for a in h.atalar(m)):
+            return False
+        return all(d in bitmis for x in [m, *h.atalar(m)] for d in x.bagimli)
+
+    yigin = [(anahtar(m), m.id) for m in h.maddeler.values() if hazir(m)]
+    heapq.heapify(yigin)
+    sira: dict[str, int] = {}
+    kuyrukta = {k for _, k in yigin}
+    while yigin:
+        _, kim = heapq.heappop(yigin)
+        sira[kim] = len(sira) + 1
+        bitmis.add(kim)
+        biten = [kim]
+        x: Madde | None = h.maddeler[kim]
+        while x is not None and x.ust is not None and all(c.id in bitmis for c in x.ust.cocuklar):
+            bitmis.add(x.ust.id)
+            biten.append(x.ust.id)
+            x = x.ust
+        adaylar: list[Madde] = []
+        for b in biten:
+            for d in ters.get(b, []):
+                yig = [h.maddeler[d]] if d in h.maddeler else []
+                while yig:
+                    y = yig.pop()
+                    adaylar.append(y)
+                    yig.extend(y.cocuklar)
+        for m in adaylar:
+            if m.id not in kuyrukta and hazir(m):
+                kuyrukta.add(m.id)
+                heapq.heappush(yigin, (anahtar(m), m.id))
+    return sira

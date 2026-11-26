@@ -1,0 +1,79 @@
+"""Kanıt denetimi: kanıtsız "bitti" yok (TASARIM §2.4, §14)."""
+
+from __future__ import annotations
+
+import re
+import shutil
+import subprocess
+from pathlib import Path
+
+from .hata import YhHata
+
+SHA_RE = re.compile(r"\b[0-9a-f]{7,40}\b")
+TEST_ORAN_RE = re.compile(r"(?i)\btest\w*\b\D{0,15}?(\d+)\s*/\s*(\d+)|(\d+)\s*/\s*(\d+)\s*test")
+TEST_SAYI_RE = re.compile(r"(?i)\b(\d+)\s+test\w*\b.{0,20}?\b(geçti|gecti|ok|passed|temiz)\b|ran (\d+) tests?.{0,40}?\bok\b")
+OLCUM_RE = re.compile(r"(?i)(ölçüm|olcum|ölçüldü)\D{0,30}\d")
+KISI_RE = re.compile(r"(?i)^\s*(kişi|kisi)\s*[:(]")
+DOSYA_RE = re.compile(r"(?i)\bdosya:\s*(\S+)")
+
+
+def commit_var(kok: Path, sha: str) -> bool:
+    if shutil.which("git") is None:
+        return False
+    r = subprocess.run(
+        ["git", "-C", str(kok), "cat-file", "-e", f"{sha}^{{commit}}"],
+        capture_output=True,
+        check=False,
+    )
+    return r.returncode == 0
+
+
+def denetle(kanit: str, kok: Path) -> list[str]:
+    """Kanıtın türlerini döndürür; geçersizse YhHata."""
+    k = kanit.strip()
+    if not k:
+        raise YhHata('kanıtsız bitti yok: --kanit "commit / test N/N / ölçüm / dosya: yol / kişi: ..."')
+    turler: list[str] = []
+    adaylar = [s for s in SHA_RE.findall(k) if any(c.isalpha() for c in s) and any(c.isdigit() for c in s)]
+    if adaylar:
+        bulunmayan = [s for s in adaylar if not commit_var(kok, s)]
+        if bulunmayan:
+            raise YhHata(f"commit bulunamadı ({kok}): {', '.join(bulunmayan)}")
+        turler.append("commit")
+    for m in TEST_ORAN_RE.finditer(k):
+        gecen, toplam = (m.group(1), m.group(2)) if m.group(1) else (m.group(3), m.group(4))
+        if int(gecen) != int(toplam) or int(toplam) == 0:
+            raise YhHata(f"testler geçmemiş: {gecen}/{toplam}")
+        turler.append("test")
+    if "test" not in turler and TEST_SAYI_RE.search(k):
+        turler.append("test")
+    if OLCUM_RE.search(k):
+        turler.append("ölçüm")
+    for m in DOSYA_RE.finditer(k):
+        if not (kok / m.group(1)).exists():
+            raise YhHata(f"kanıt dosyası yok: {m.group(1)}")
+        turler.append("dosya")
+    if KISI_RE.search(k):
+        turler.append("kişi")
+    if not turler:
+        raise YhHata("kanıt tanınmadı: commit SHA, `test N/N`, `ölçüm ... sayı`, `dosya: yol` ya da `kişi: ...` gerekir")
+    return sorted(set(turler))
+
+
+def komut_calistir(komut: str, kok: Path, zaman_asimi: int) -> tuple[bool, str]:
+    try:
+        r = subprocess.run(
+            komut,
+            shell=True,
+            cwd=kok,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            timeout=zaman_asimi,
+            check=False,
+        )
+    except subprocess.TimeoutExpired:
+        return False, f"zaman aşımı ({zaman_asimi} sn)"
+    cikti = (r.stdout + r.stderr).strip().splitlines()
+    return r.returncode == 0, "\n".join(cikti[-8:])

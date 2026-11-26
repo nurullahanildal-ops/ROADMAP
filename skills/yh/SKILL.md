@@ -1,0 +1,40 @@
+---
+name: yh
+description: Yol haritası (yh). Projede `.yolharitasi.toml` varsa sıradaki iş, kaldığımız yer ("nerede kaldık?"), sorun / engel, kişiye soru, yeni fikir ("şunu ekleyelim"), dosya yeri ve oturum sonu SONRAKİ ADIM kartı için kullan. /yh komutu bunu çağırır.
+---
+
+# yh — yol haritası
+
+Komut: `py -3.12 <bu skill'in iki üst klasörü>/yh.py <komut>` (aşağıda kısaca `yh`). Cevabı kod bulur; notları sen ayrıştırma.
+
+## Kurallar
+
+1. Oturum açılışında `yh sor kaldigimiz_yer` (≤ 1 KB). İlk cevabında kaldığımız yeri tek satırla söyle.
+2. Yarım iş varsa onu sürdür; yoksa `yh basla` (imleç). Aynı anda tek `[/]`.
+3. Maddeyi `yh goster <ID>` ile oku (dosyalar, ilgili en çok 3 ders); bağlı plan bölümü gerekirse yalnız `yh kaynak <ID>`. Bütün
+   planı okuma.
+4. `boyut:: L`, `kisi::` ya da korunan yol: önce `yh plan <ID>` ile uygulama planını yaz.
+5. Kanıtsız bitti yok: `yh bitti <ID> --kanit "commit <sha> / test N/N / ölçüm … / kişi: …"`. Doğrulama komutu geçmezse madde
+   kapanmaz; sorunu `yh sorun` ile aç.
+6. İş sırasında bulunan yeni iş: `yh ekle <alan> "başlık" --bulundu <ID>`. Engel: `yh sorun <ID> --baslik … --tur engel --cozum yeni`.
+7. Kişiye soru sormadan önce süzgeç: `yh sor --kisiye "<soru>" --dugum <ID> --secenek a --secenek b --oneri a [--tur <etiket>]`.
+   CEVAP / OTONOM gelirse sorma; SOR gelirse madde `[?]` olur, iş başka maddeyle sürer. Sorular toplu sorulur (`yh sor bekleyen_sorular`).
+8. Kişinin cevabı: `yh cevap <ID> "<cevap>" [--kapsam alan|proje|hepsi]`. Aynı soru bir daha sorulmaz.
+9. Yeni fikir: `yh fikir "başlık"` → araştır (merdiven: reference/fikir.md) → `yh fikir dogrula F-NNNN` → `yh fikir yerlestir F-NNNN`.
+10. Oturum sonunda `yh devir` çıktısını **olduğu gibi** cevabın sonuna koy. Kartı kendin yazma.
+
+CLAUDE.md'deki kurallar (§8 onay, push, gizli dosya, korunan yollar) geçerlidir; burada tekrar edilmez.
+
+## Niyetler (`yh sor <niyet> [arg]` ya da serbest Türkçe metin)
+
+`kaldigimiz_yer` · `siradaki` · `neden_bekliyor <ID>` · `ne_bitti <dün|bugün|hafta|N gün|tarih>` · `sorunlar` · `bekleyen_sorular` ·
+`dosya_nerede <ad>` · `ilerleme [kategori]` · `ne_karar_verildi <konu>` · `ne_degisti [anlık]` · `sahipsiz` · `fikirler` ·
+`benzer <metin>` · `nedir <terim>` · `nasil <eylem>` · `etki <dosya|ID>`
+
+## Komutlar
+
+`simdi` · `sira` · `goster <ID>` · `basla [ID]` · `bitti <ID> --kanit` · `iptal <ID> --neden` · `ekle` · `sorun` · `kapat <S-ID>` ·
+`cevap` · `bagla` · `oncelik` · `yeniden` / `uygula` · `devir` · `yer <katman> <ID>` · `yayinla` · `plan` · `karar` · `rapor` ·
+`anlik` · `fikir …` · `uret` · `ac` (Obsidian Roadmap) · `katman` · `saglik [--cift]` · `dogrula`
+
+Ayrıntı yalnız gerekince: `reference/bicim.md` (madde biçimi), `siralama.md`, `beyin.md`, `devir.md`, `dosya.md`, `fikir.md`.

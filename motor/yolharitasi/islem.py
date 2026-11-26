@@ -1,0 +1,445 @@
+"""Durum değiştiren işlemler: basla, bitti, iptal, ekle, sorun, kapat, alan (TASARIM §6, §7).
+
+Her işlem kilit altında haritayı yeniden okur, yalnız ilgili satırları değiştirir, olay yazar.
+"""
+
+from __future__ import annotations
+
+import re
+from datetime import date
+from pathlib import Path
+from typing import Any
+
+from . import kanit as kanit_mod
+from . import olay
+from .ayar import Ayar
+from .bicim import BITMIS, Madde, Not, alan_yaz, bagimli_ekle, kutu_degistir, madde_satiri, not_ayristir, not_yaz
+from .harita import Harita, Sorun
+from .hata import YhHata
+from .sira import bekleme_nedeni, imlec
+
+SORUN_TURLERI = ("engel", "hata", "karar", "dis")
+HARFLER = "abcdefghijklmnopqrstuvwxyz"
+GECERSIZ_AD = re.compile(r'[\\/:*?"<>|#^\[\]]')
+
+
+def _yukle(ayar: Ayar) -> Harita:
+    return Harita.yukle(ayar)
+
+
+def _olay(ayar: Ayar, ad: str, **veri: Any) -> None:
+    olay.yaz(ayar.durum_dizini, ad, **veri)
+
+
+def _kutu(ayar: Ayar, kimlik: str, yeni: str) -> None:
+    h = _yukle(ayar)
+    m = h.madde(kimlik)
+    kutu_degistir(m.alan.satirlar, m, yeni)
+    not_yaz(m.alan.yol, m.alan.satirlar)
+
+
+def _alan(ayar: Ayar, kimlik: str, ad: str, deger: str, coklu: bool = False) -> None:
+    h = _yukle(ayar)
+    m = h.madde(kimlik)
+    alan_yaz(m.alan.satirlar, m, ad, deger, coklu)
+    not_yaz(m.alan.yol, m.alan.satirlar)
+
+
+def _bagimli(ayar: Ayar, kimlik: str, yeni: str) -> None:
+    h = _yukle(ayar)
+    m = h.madde(kimlik)
+    bagimli_ekle(m.alan.satirlar, m, yeni)
+    not_yaz(m.alan.yol, m.alan.satirlar)
+
+
+def _ustleri_kapat(ayar: Ayar, kimlik: str) -> list[str]:
+    """Çocukların hepsi bitince üst madde kendiliğinden biter (kutucuk yazılır)."""
+    kapanan: list[str] = []
+    while True:
+        h = _yukle(ayar)
+        m = h.madde(kimlik)
+        u = m.ust
+        if u is None or u.kutu in BITMIS or h.etkin(u) not in BITMIS:
+            return kapanan
+        kutu_degistir(u.alan.satirlar, u, "x")
+        not_yaz(u.alan.yol, u.alan.satirlar)
+        _olay(ayar, "otomatik_bitti", id=u.id)
+        kapanan.append(u.kod)
+        kimlik = u.id
+
+
+# --- basla / bitti / iptal ---
+
+
+def basla(ayar: Ayar, kimlik: str | None = None, otomatik: bool = False, zorla: bool = False) -> Madde:
+    with olay.Kilit(ayar.durum_dizini):
+        h = _yukle(ayar)
+        if kimlik is None:
+            m = imlec(h, otomatik)
+            if m is None:
+                raise YhHata("sırada hazır madde yok (yh sira / yh dogrula)")
+        else:
+            m = h.madde(kimlik)
+        if m.kutu == "/":
+            return m
+        diger = [x for x in h.maddeler.values() if x.kutu == "/" and x.yaprak and x is not m]
+        if diger:
+            raise YhHata(f"aynı anda tek [/]: {diger[0].kod} yapılıyor (önce bitti / sorun)")
+        neden = bekleme_nedeni(h, m, otomatik, kapilar=not zorla)
+        if neden:
+            raise YhHata(f"{m.kod} başlatılamaz: {neden}")
+        kutu_degistir(m.alan.satirlar, m, "/")
+        not_yaz(m.alan.yol, m.alan.satirlar)
+        _olay(ayar, "basla", id=m.id, zorla=zorla or None)
+        return _yukle(ayar).madde(m.id)
+
+
+def bitti(ayar: Ayar, kimlik: str, kanit: str) -> dict[str, Any]:
+    with olay.Kilit(ayar.durum_dizini):
+        h = _yukle(ayar)
+        m = h.madde(kimlik)
+        if not m.yaprak:
+            acik = [c.kod for c in m.cocuklar if h.etkin(c) not in BITMIS]
+            raise YhHata(f"{m.kod} üst madde; çocukları bitince kendiliğinden biter (açık: {', '.join(acik)})")
+        if m.kutu not in " /":
+            raise YhHata(f"{m.kod} durumu [{m.kutu}]; bitti yalnız [ ] ya da [/] için")
+        for d in m.bagimli:
+            if not h.bitmis(d):
+                raise YhHata(f"{m.kod} bağımlılığı bitmemiş: {d}")
+        try:
+            turler = kanit_mod.denetle(kanit, ayar.kok)
+        except YhHata as e:
+            _olay(ayar, "bitti_reddi", id=m.id, neden=str(e))
+            raise
+        komutlar = list(m.alanlar.get("dogrulama", []))
+        kat = h.not_kategori_kodu(m.alan)
+        if kat in ayar.bitti_komut:
+            komutlar.append(ayar.bitti_komut[kat])
+        for komut in komutlar:
+            ok, cikti = kanit_mod.komut_calistir(komut.strip().strip("`"), ayar.kok, ayar.zaman_asimi)
+            if not ok:
+                _olay(ayar, "bitti_reddi", id=m.id, neden=f"doğrulama geçmedi: {komut}")
+                raise YhHata(f"doğrulama geçmedi, madde kapanmadı: {komut}\n{cikti}")
+        kutu_degistir(m.alan.satirlar, m, "x")
+        not_yaz(m.alan.yol, m.alan.satirlar)
+        _alan(ayar, m.id, "kanit", kanit.strip())
+        _olay(ayar, "bitti", id=m.id, kanit=kanit.strip(), tur=turler, dogrulama=len(komutlar), komutlar=komutlar or None)
+        kapanan = _ustleri_kapat(ayar, m.id)
+        sorun_sonuc = _cozum_bitti(ayar, m.id)
+        return {"id": m.kod, "tur": turler, "dogrulama": len(komutlar), "ust": kapanan, **sorun_sonuc}
+
+
+def iptal(ayar: Ayar, kimlik: str, neden: str) -> Madde:
+    if not neden.strip():
+        raise YhHata("iptal için --neden gerekli")
+    with olay.Kilit(ayar.durum_dizini):
+        h = _yukle(ayar)
+        m = h.madde(kimlik)
+        if m.kutu in BITMIS:
+            raise YhHata(f"{m.kod} zaten [{m.kutu}]")
+        kutu_degistir(m.alan.satirlar, m, "-")
+        not_yaz(m.alan.yol, m.alan.satirlar)
+        _alan(ayar, m.id, "iptal", neden.strip())
+        _olay(ayar, "iptal", id=m.id, neden=neden.strip())
+        _ustleri_kapat(ayar, m.id)
+        return _yukle(ayar).madde(m.id)
+
+
+# --- ekle / alan ---
+
+
+def kullanilmis_kimlikler(ayar: Ayar, h: Harita) -> set[str]:
+    k = set(h.maddeler)
+    for kayit in olay.oku(ayar.durum_dizini):
+        for anahtar in ("id", "cozum_id"):
+            v = kayit.get(anahtar)
+            if isinstance(v, str):
+                k.add(v)
+    return k
+
+
+def _numara(ust: Madde | None, sira: int) -> str:
+    if ust is None:
+        return str(sira)
+    if ust.numara and ust.numara[-1].isdigit():
+        s = ""
+        n = sira
+        while n > 0:
+            n, r = divmod(n - 1, len(HARFLER))
+            s = HARFLER[r] + s
+        return ust.numara + s
+    return f"{ust.numara}-{sira}"
+
+
+def sonraki_numara(alan_not: Not, ust: Madde | None, kullanilmis: set[str]) -> str:
+    """Numara yeniden kullanılmaz: kullanılmış en büyüğün bir sonrası."""
+    if ust is not None and not ust.numara:
+        raise YhHata(f"üst maddenin numarası yok: {ust.kod}")
+    onek = alan_not.kod.lower() + "-"
+    en_buyuk = 0
+    for i in range(1, 5000):
+        if onek + _numara(ust, i) in kullanilmis:
+            en_buyuk = i
+    return _numara(ust, en_buyuk + 1)
+
+
+def ekle(
+    ayar: Ayar,
+    alan: str | None,
+    baslik: str,
+    ust: str | None = None,
+    bagimli: list[str] | None = None,
+    bulundu: str | None = None,
+    alanlar: dict[str, str] | None = None,
+) -> str:
+    baslik = " ".join(baslik.split())
+    if not baslik:
+        raise YhHata("başlık boş")
+    with olay.Kilit(ayar.durum_dizini):
+        h = _yukle(ayar)
+        ust_m = h.madde(ust) if ust else None
+        if alan:
+            n = h.alan_bul(alan)
+            if ust_m is not None and ust_m.alan is not n:
+                raise YhHata(f"üst madde {ust_m.kod} başka alanda")
+        elif ust_m is not None:
+            n = ust_m.alan
+        else:
+            raise YhHata("alan ya da --ust gerekli")
+        if not n.kod:
+            raise YhHata(f"alan notunda kod yok: {n.yol.name}")
+        bag = [b.strip().lower() for b in (bagimli or []) if b.strip()]
+        for b in bag:
+            h.madde(b)
+        if bulundu:
+            h.madde(bulundu)
+        numara = sonraki_numara(n, ust_m, kullanilmis_kimlikler(ayar, h))
+        kimlik = f"{n.kod.lower()}-{numara}"
+        if ust_m is not None:
+            girinti = ust_m.girinti_ham + ("\t" if "\t" in ust_m.girinti_ham else "  ")
+            konum = ust_m.son_satir + 1
+        else:
+            girinti = ""
+            ustler = [m for m in n.maddeler if m.ust is None]
+            if ustler:
+                konum = ustler[-1].son_satir + 1
+            else:
+                konum = len(n.satirlar)
+                if n.satirlar and n.satirlar[-1].strip():
+                    n.satirlar.append("")
+                    konum += 1
+        yeni = [madde_satiri(girinti, numara, baslik, kimlik, bag)]
+        alt = girinti + ("\t" if "\t" in girinti else "  ")
+        ek = dict(alanlar or {})
+        if bulundu:
+            ek["bulundu"] = h.madde(bulundu).id
+        for ad, deger in ek.items():
+            if deger:
+                yeni.append(f"{alt}- {ad}:: {deger}")
+        n.satirlar[konum:konum] = yeni
+        not_yaz(n.yol, n.satirlar)
+        _olay(ayar, "ekle", id=kimlik, ust=ust_m.id if ust_m else None, bulundu=bulundu)
+        if ust_m is not None and ust_m.kutu in BITMIS:
+            _kutu(ayar, ust_m.id, " ")
+            _olay(ayar, "yeniden_acildi", id=ust_m.id, neden=f"yeni alt madde {kimlik}")
+        return kimlik
+
+
+def alan_ac(ayar: Ayar, kod: str, baslik: str, kategori: str, kilometre: str = "", efor: str = "", amac: str = "") -> Path:
+    kod = kod.strip().upper()
+    if not re.fullmatch(r"[A-Z0-9ÇĞİÖŞÜ]+(-[A-Z0-9ÇĞİÖŞÜ]+)+", kod):
+        raise YhHata(f"alan kodu `KAT-ALAN` biçiminde olmalı: {kod}")
+    with olay.Kilit(ayar.durum_dizini):
+        h = _yukle(ayar)
+        for n in h.notlar:
+            if n.kod.upper() == kod:
+                raise YhHata(f"alan kodu kullanılıyor: {kod} ({n.yol.name})")
+        kat = next((k for k in ayar.kategoriler if k.kod == kategori or k.ad == kategori), None)
+        if kat is None:
+            raise YhHata(f"kategori yok: {kategori}")
+        kat_not = kategori_not_adi(kat.ad)
+        dosya_adi = GECERSIZ_AD.sub("", baslik).strip()
+        yol = ayar.harita / "alanlar" / kat_not / f"{dosya_adi}.md"
+        if yol.exists():
+            raise YhHata(f"not var: {yol}")
+        on = ["---", "tur: alan", f'kategori: "[[{kat_not}]]"', f"kod: {kod}"]
+        if kilometre:
+            on.append(f'kilometre: "[[{kilometre}]]"')
+        if efor:
+            on.append(f"efor: {efor}")
+        on += ["---", f"# {baslik}", ""]
+        if amac:
+            on += [f"Amaç: {amac}", ""]
+        not_yaz(yol, on)
+        _olay(ayar, "alan", kod=kod, yol=str(yol.relative_to(ayar.harita)).replace("\\", "/"))
+        return yol
+
+
+def kategori_not_adi(ad: str) -> str:
+    """`UI / UX` -> `UI-UX` (kategori notunun dosya adı)."""
+    return GECERSIZ_AD.sub("", re.sub(r"\s*/\s*", "-", ad)).strip()
+
+
+# --- sorun akışı (§7) ---
+
+
+def _sorun_no(ayar: Ayar, h: Harita) -> str:
+    en = 0
+    for sid in list(h.sorunlar) + [str(k.get("sorun", "")) for k in olay.oku(ayar.durum_dizini)]:
+        m = re.fullmatch(r"S-(\d+)", sid)
+        if m:
+            en = max(en, int(m.group(1)))
+    return f"S-{en + 1:04d}"
+
+
+def _on_ayarla(yol: Path, anahtar: str, deger: str) -> None:
+    n = not_ayristir(yol)
+    s = n.satirlar
+    for i in range(1, n.govde_basi - 1):
+        if s[i].split(":", 1)[0].strip() == anahtar:
+            s[i] = f"{anahtar}: {deger}"
+            break
+    else:
+        s.insert(n.govde_basi - 1, f"{anahtar}: {deger}")
+    not_yaz(yol, s)
+
+
+def sorun(
+    ayar: Ayar,
+    kimlik: str,
+    baslik: str,
+    tur: str,
+    cozum: str | None = None,
+    alan: str | None = None,
+    etiket: str = "",
+    belirti: str = "",
+    kanit: str = "",
+    bekle: str = "",
+) -> dict[str, Any]:
+    if tur not in SORUN_TURLERI:
+        raise YhHata(f"--tur {'|'.join(SORUN_TURLERI)}")
+    if cozum == "fikir":
+        raise YhHata("--cozum fikir: fikir hattı Y2'de gelir; şimdilik --cozum yeni")
+    if tur == "hata" and cozum is None:
+        cozum = "yeni"
+    with olay.Kilit(ayar.durum_dizini):
+        h = _yukle(ayar)
+        m = h.madde(kimlik)
+        if tur == "hata" and h.etkin(m) != "x":
+            raise YhHata("tür `hata` biten maddedeki gerileme içindir; açık madde için `engel`")
+        sid = _sorun_no(ayar, h)
+        kisa = GECERSIZ_AD.sub("", baslik).strip()[:50].strip()
+        yol = ayar.harita / "sorunlar" / f"{sid} {kisa}.md"
+        satirlar = [
+            "---",
+            "tur: sorun",
+            f"id: {sid}",
+            f"madde: {m.id}",
+            f"sorun_turu: {tur}",
+            "durum: acik",
+            f"tarih: {date.today().isoformat()}",
+        ]
+        if etiket:
+            satirlar.append(f"etiket: {etiket}")
+        satirlar += ["---", f"# {sid} {baslik}", "", f"- Madde: [[{m.alan.yol.stem}#^{m.blok or m.id}|{m.kod}]]"]
+        satirlar.append(f"- Belirti: {belirti or baslik}")
+        if kanit:
+            satirlar.append(f"- Kanıt: {kanit}")
+        not_yaz(yol, satirlar)
+        sonuc: dict[str, Any] = {"sorun": sid, "madde": m.kod, "yol": str(yol)}
+
+        cozum_id: str | None = None
+        if tur in ("engel", "dis"):
+            _kutu(ayar, m.id, "!")
+            _alan(ayar, m.id, "sorun", sid, coklu=True)
+            if tur == "dis":
+                _alan(ayar, m.id, "bekle", bekle or baslik)
+        elif tur == "karar":
+            _kutu(ayar, m.id, "?")
+            _alan(ayar, m.id, "soru", baslik)
+            _alan(ayar, m.id, "sorun", sid, coklu=True)
+
+        if cozum and tur != "karar":
+            if cozum == "yeni":
+                hedef_alan = alan or m.alan.kod
+                cozum_id = _ekle_kilitsiz(ayar, hedef_alan, f"Çözüm: {baslik}", {"oncelik": "P0", "sorun": sid})
+            else:
+                cm = _yukle(ayar).madde(cozum)
+                cozum_id = cm.id
+                _alan(ayar, cozum_id, "oncelik", "P0")
+                _alan(ayar, cozum_id, "sorun", sid, coklu=True)
+            if tur != "hata":
+                _bagimli(ayar, m.id, cozum_id)
+            _on_ayarla(yol, "cozum", cozum_id)
+            sonuc["cozum"] = _yukle(ayar).madde(cozum_id).kod
+        _olay(ayar, "sorun", sorun=sid, id=m.id, tur=tur, cozum_id=cozum_id)
+        return sonuc
+
+
+def _ekle_kilitsiz(ayar: Ayar, alan: str, baslik: str, alanlar: dict[str, str]) -> str:
+    """`ekle`nin kilit almayan iç hali (sorun akışı zaten kilit altında)."""
+    h = _yukle(ayar)
+    n = h.alan_bul(alan)
+    numara = sonraki_numara(n, None, kullanilmis_kimlikler(ayar, h))
+    kimlik = f"{n.kod.lower()}-{numara}"
+    ustler = [m for m in n.maddeler if m.ust is None]
+    konum = ustler[-1].son_satir + 1 if ustler else len(n.satirlar)
+    yeni = [madde_satiri("", numara, baslik, kimlik, [])] + [f"  - {a}:: {d}" for a, d in alanlar.items()]
+    n.satirlar[konum:konum] = yeni
+    not_yaz(n.yol, n.satirlar)
+    _olay(ayar, "ekle", id=kimlik, sorun=alanlar.get("sorun"))
+    return kimlik
+
+
+def _cozum_bitti(ayar: Ayar, kimlik: str) -> dict[str, Any]:
+    h = _yukle(ayar)
+    sonuc: dict[str, Any] = {}
+    for s in h.sorunlar.values():
+        if s.durum == "acik" and s.cozum == kimlik:
+            try:
+                _sorun_kapat(ayar, h, s, not_=f"çözüm maddesi bitti: {kimlik}", ders="")
+                sonuc.setdefault("kapanan_sorun", []).append(s.id)
+            except YhHata as e:
+                sonuc.setdefault("uyari", []).append(str(e))
+            h = _yukle(ayar)
+    return sonuc
+
+
+def _sorun_kapat(ayar: Ayar, h: Harita, s: Sorun, not_: str, ders: str) -> None:
+    if s.etiket and not ders:
+        ayni = [x.id for x in h.sorunlar.values() if x is not s and x.etiket == s.etiket]
+        if ayni:
+            raise YhHata(
+                f"{s.id}: aynı etiketli ({s.etiket}) önceki sorun var ({', '.join(ayni)}); ders notu yazılmadan "
+                f"kapanmaz: yh kapat {s.id} --ders <not yolu>"
+            )
+    if ders and not Path(ders).expanduser().exists() and not (ayar.kok / ders).exists():
+        raise YhHata(f"ders notu yok: {ders}")
+    _on_ayarla(s.yol, "durum", "kapali")
+    _on_ayarla(s.yol, "kapanis", date.today().isoformat())
+    if ders:
+        _on_ayarla(s.yol, "ders", ders)
+    m = h.maddeler.get(s.madde)
+    if m is not None and m.kutu in "!?":
+        acik_baska = [
+            x
+            for x in h.sorunlar.values()
+            if x is not s and x.durum == "acik" and x.madde == m.id and x.tur in ("engel", "dis", "karar")
+        ]
+        if not acik_baska:
+            _kutu(ayar, m.id, " ")
+    _olay(ayar, "sorun_kapandi", sorun=s.id, id=s.madde, not_=not_ or None, ders=ders or None)
+
+
+def kapat(ayar: Ayar, sorun_id: str, not_: str = "", ders: str = "") -> str:
+    with olay.Kilit(ayar.durum_dizini):
+        h = _yukle(ayar)
+        s = h.sorunlar.get(sorun_id.upper())
+        if s is None:
+            raise YhHata(f"sorun yok: {sorun_id}")
+        if s.durum != "acik":
+            raise YhHata(f"{s.id} zaten {s.durum}")
+        if s.cozum and not h.bitmis(s.cozum):
+            raise YhHata(f"{s.id} çözüm maddesi bitmedi: {s.cozum}")
+        _sorun_kapat(ayar, h, s, not_, ders)
+        return s.id

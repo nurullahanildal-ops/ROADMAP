@@ -1,0 +1,156 @@
+"""Proje ayarı: `.yolharitasi.toml` + şablon (TASARIM §3)."""
+
+from __future__ import annotations
+
+import ast
+import os
+import tomllib
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any
+
+from .hata import YhHata
+
+AYAR_ADI = ".yolharitasi.toml"
+SABLON_KOKU = Path(__file__).resolve().parent.parent.parent / "sablonlar"
+
+
+@dataclass(frozen=True)
+class Kategori:
+    kod: str
+    ad: str
+
+
+@dataclass
+class Ayar:
+    kok: Path
+    bicim: int
+    ad: str
+    kod: str
+    sablon: str
+    kasa: Path
+    harita: Path
+    kategoriler: list[Kategori]
+    kisi_gereken: list[str]
+    korunan: list[str]
+    korunan_hata: str | None
+    otonom_kapsam: list[str]
+    her_zaman_sor: list[str]
+    bitti_tanimi: str
+    bitti_komut: dict[str, str]
+    zaman_asimi: int
+    efor: dict[str, Any] = field(default_factory=dict)
+    ham: dict[str, Any] = field(default_factory=dict)
+
+    @property
+    def durum_dizini(self) -> Path:
+        return self.harita / "_durum"
+
+    def kategori_sirasi(self, kod: str) -> int:
+        for i, k in enumerate(self.kategoriler):
+            if k.kod == kod:
+                return i
+        return len(self.kategoriler)
+
+
+def kok_bul(baslangic: Path) -> Path:
+    yol = baslangic.resolve()
+    for aday in (yol, *yol.parents):
+        if (aday / AYAR_ADI).is_file():
+            return aday
+    raise YhHata(f"{AYAR_ADI} bulunamadı ({baslangic} ve üstleri). Önce `yh init`.")
+
+
+def sablon_oku(ad: str) -> dict[str, Any]:
+    yol = SABLON_KOKU / ad / "sablon.toml"
+    if not yol.is_file():
+        raise YhHata(f"şablon yok: {ad} ({yol})")
+    with yol.open("rb") as f:
+        return tomllib.load(f)
+
+
+def korunan_coz(kok: Path, kaynak: str) -> list[str]:
+    """`paket.modul:AD` biçimindeki kaynaktan korunan yol listesini kodu çalıştırmadan (ast) okur."""
+    if ":" not in kaynak:
+        raise YhHata(f"korunan_yollar_kaynagi biçimi `paket.modul:AD` olmalı: {kaynak}")
+    modul, ad = kaynak.split(":", 1)
+    taban = kok.joinpath(*modul.split("."))
+    adaylar = [taban.with_suffix(".py"), taban / "__init__.py"]
+    dosya = next((a for a in adaylar if a.is_file()), None)
+    if dosya is None:
+        raise YhHata(f"korunan yol kaynağı yok: {kaynak}")
+    agac = ast.parse(dosya.read_text(encoding="utf-8"))
+    for dugum in agac.body:
+        hedef: ast.expr | None = None
+        deger: ast.expr | None = None
+        if isinstance(dugum, ast.Assign) and len(dugum.targets) == 1:
+            hedef, deger = dugum.targets[0], dugum.value
+        elif isinstance(dugum, ast.AnnAssign):
+            hedef, deger = dugum.target, dugum.value
+        if isinstance(hedef, ast.Name) and hedef.id == ad and deger is not None:
+            if isinstance(deger, ast.Call) and len(deger.args) == 1:
+                deger = deger.args[0]
+            try:
+                sonuc = ast.literal_eval(deger)
+            except ValueError as e:
+                raise YhHata(f"korunan yol kaynağı düz değer değil: {kaynak}") from e
+            return [str(x) for x in sonuc]
+    raise YhHata(f"korunan yol kaynağında {ad} yok: {dosya}")
+
+
+def _liste(d: dict[str, Any], ad: str, varsayilan: list[str] | None = None) -> list[str]:
+    v = d.get(ad, varsayilan or [])
+    if not isinstance(v, list):
+        raise YhHata(f"ayar: {ad} liste olmalı")
+    return [str(x) for x in v]
+
+
+def yukle(kok: Path | None = None) -> Ayar:
+    if kok is None:
+        ortam = os.environ.get("YH_KOK")
+        kok = kok_bul(Path(ortam) if ortam else Path.cwd())
+    kok = kok.resolve()
+    yol = kok / AYAR_ADI
+    if not yol.is_file():
+        raise YhHata(f"{AYAR_ADI} yok: {kok}")
+    with yol.open("rb") as f:
+        ham = tomllib.load(f)
+    proje = ham.get("proje", {})
+    sablon_adi = str(proje.get("sablon", "yazilim"))
+    sablon = sablon_oku(sablon_adi)
+    kurallar = ham.get("kurallar", {})
+    bitti = ham.get("bitti", {})
+
+    kat_ham = ham.get("kategori") or sablon.get("kategori", [])
+    kategoriler = [Kategori(str(k["kod"]), str(k["ad"])) for k in kat_ham]
+
+    korunan = _liste(kurallar, "korunan_yollar")
+    korunan_hata: str | None = None
+    kaynak = kurallar.get("korunan_yollar_kaynagi")
+    if kaynak:
+        try:
+            korunan += korunan_coz(kok, str(kaynak))
+        except YhHata as e:
+            korunan_hata = str(e)
+
+    kasa = kok / str(proje.get("kasa", "."))
+    return Ayar(
+        kok=kok,
+        bicim=int(ham.get("bicim", 0)),
+        ad=str(proje.get("ad", kok.name)),
+        kod=str(proje.get("kod", "")),
+        sablon=sablon_adi,
+        kasa=kasa,
+        harita=kok / str(proje.get("harita", "yol-haritasi")),
+        kategoriler=kategoriler,
+        kisi_gereken=_liste(kurallar, "kisi_gereken_kategoriler", list(sablon.get("kisi_gereken_kategoriler", []))),
+        korunan=[k.replace("\\", "/") for k in korunan],
+        korunan_hata=korunan_hata,
+        otonom_kapsam=_liste(kurallar, "otonom_kapsam"),
+        her_zaman_sor=_liste(kurallar, "her_zaman_sor"),
+        bitti_tanimi=str(bitti.get("tanim", sablon.get("bitti_tanimi", ""))),
+        bitti_komut={str(k): str(v) for k, v in dict(bitti.get("komut", {})).items()},
+        zaman_asimi=int(bitti.get("zaman_asimi", 900)),
+        efor=dict(ham.get("efor", sablon.get("efor", {}))),
+        ham=ham,
+    )

@@ -1,0 +1,44 @@
+bicim = 1
+
+[proje]
+ad = "yol-haritasi"
+kod = "YH"
+sablon = "yazilim"
+kasa = "."
+harita = "yol-haritasi"
+
+[kurallar]
+korunan_yollar = [".claude/", "CLAUDE.md"]
+kisi_gereken_kategoriler = ["YAY"]
+otonom_kapsam = ["test", "kod", "dosya_adi", "sira", "kucuk_yeniden_plan", "kisi_fikri_yerlestir"]
+her_zaman_sor = ["push", "commit", "gizli", "CLAUDE.md", "silme", "kurulum", "indirme"]
+
+[bitti]
+zaman_asimi = 900
+
+[[kategori]]
+kod = "MOT"
+ad = "Motor"
+
+[[kategori]]
+kod = "EKL"
+ad = "Eklenti"
+
+[[kategori]]
+kod = "PIL"
+ad = "Pilot VAREZ"
+
+[[kategori]]
+kod = "YAY"
+ad = "Yayın"
+
+[surucu]
+kademe = 1
+
+[kaynaklar]
+planlar = "docs/*.md"
+
+[tarif]
+test = "py -3.12 -m unittest discover -s tests -t ."
+lint = "uvx ruff check ."
+tip = "uvx mypy motor"

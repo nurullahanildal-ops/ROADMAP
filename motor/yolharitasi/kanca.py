@@ -1,0 +1,97 @@
+"""Claude Code kancaları (TASARIM §6, §11.2, §12.7): SessionStart en çok 3 satır imleç; Stop kapatılmamış iş + bağlam tahmini.
+
+Kancalar sessiz başarısız olur: proje `yh` kullanmıyorsa ya da hata olursa hiçbir şey basmaz, çıkış kodu 0.
+"""
+
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+from typing import Any
+
+from .ayar import AYAR_ADI, yukle
+
+
+def _girdi() -> dict[str, Any]:
+    try:
+        ham = sys.stdin.buffer.read().decode("utf-8", errors="replace")
+        v = json.loads(ham) if ham.strip() else {}
+        return v if isinstance(v, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def _kok(girdi: dict[str, Any]) -> Path | None:
+    bas = Path(str(girdi.get("cwd") or Path.cwd()))
+    for aday in (bas, *bas.parents):
+        if (aday / AYAR_ADI).is_file():
+            return aday
+    return None
+
+
+def baslangic(girdi: dict[str, Any]) -> dict[str, Any] | None:
+    from .beyin import kaldigimiz_yer
+    from .gorunum import sayilar
+    from .harita import Harita
+
+    kok = _kok(girdi)
+    if kok is None:
+        return None
+    ayar = yukle(kok)
+    h = Harita.yukle(ayar)
+    yer = kaldigimiz_yer(ayar, h, "", imlece_al=False).splitlines()
+    s = sayilar(h)
+    ek = []
+    if s["soru"]:
+        ek.append(f"{s['soru']} soru")
+    if s["acik_sorun"]:
+        ek.append(f"{s['acik_sorun']} açık sorun")
+    satirlar = [yer[0], next((x for x in yer[1:] if x.startswith(("Sıradaki", "Sırada"))), "")]
+    satirlar.append(
+        f"{ayar.ad} %{100 * s['biten'] // s['toplam'] if s['toplam'] else 0}"
+        + (f" · {' · '.join(ek)}" if ek else "")
+        + " · /yh ile sürer"
+    )
+    metin = "\n".join(x for x in satirlar if x)[:600]
+    return {
+        "systemMessage": f"yh: {metin.splitlines()[0][:200]}",
+        "hookSpecificOutput": {"hookEventName": "SessionStart", "additionalContext": f"[yh kaldığımız yer]\n{metin}"},
+    }
+
+
+def bitis(girdi: dict[str, Any]) -> dict[str, Any] | None:
+    from .harita import Harita
+    from .katman import maliyet_yaz
+
+    kok = _kok(girdi)
+    if kok is None:
+        return None
+    ayar = yukle(kok)
+    bayt = 0
+    yol = girdi.get("transcript_path")
+    if yol and Path(str(yol)).is_file():
+        bayt = Path(str(yol)).stat().st_size
+    h = Harita.yukle(ayar)
+    yapilan = next((m for m in h.maddeler.values() if m.kutu == "/" and m.yaprak), None)
+    yuzde = maliyet_yaz(ayar, bayt, str(girdi.get("session_id", "")), yapilan.id if yapilan else "") if bayt else None
+    uyari = []
+    if yapilan is not None:
+        uyari.append(f"{yapilan.kod} hâlâ [/]: bitti ise `yh bitti {yapilan.kod} --kanit …`")
+    if yuzde is not None and yuzde >= int(ayar.ham.get("devir", {}).get("baglam_esigi", 50)):
+        uyari.append(f"bağlam ~%{yuzde}: `yh devir` kartı YENİ sohbet önerir")
+    if not uyari:
+        return None
+    return {"systemMessage": "yh: " + " · ".join(uyari)}
+
+
+def main(argv: list[str]) -> int:
+    olay_adi = argv[0] if argv else ""
+    try:
+        girdi = _girdi()
+        cikti = baslangic(girdi) if olay_adi == "baslangic" else bitis(girdi) if olay_adi == "bitis" else None
+    except Exception:  # noqa: BLE001 — kanca oturumu asla bozmaz
+        return 0
+    if cikti:
+        sys.stdout.buffer.write(json.dumps(cikti, ensure_ascii=False).encode("utf-8"))
+    return 0

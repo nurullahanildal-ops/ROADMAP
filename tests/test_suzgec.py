@@ -1,0 +1,105 @@
+from __future__ import annotations
+
+import unittest
+
+from tests.ornek import KasaTesti
+from yolharitasi import bilgi, olay, suzgec, yeniden
+from yolharitasi.hata import YhHata
+
+
+class SuzgecTesti(KasaTesti):
+    def ayar_ekle(self, metin: str) -> None:
+        yol = self.kok / ".yolharitasi.toml"
+        yol.write_text(
+            yol.read_text(encoding="utf-8").replace("[kurallar]\n", "[kurallar]\n" + metin + "\n"), encoding="utf-8", newline="\n"
+        )
+
+    def test_sor_madde_bekler_is_surer(self) -> None:
+        r = suzgec.suz(self.ayar, "Liste kaç gün tutulsun?", "ui-ajn-2b", ["30 gün", "7 gün"], "7 gün")
+        self.assertEqual(r.karar, "SOR")
+        self.assertEqual(r.secenekler, ["7 gün", "30 gün"], "önerilen önde")
+        m = self.harita().madde("ui-ajn-2b")
+        self.assertEqual((m.kutu, m.deger("soru"), m.deger("oneri")), ("?", "Liste kaç gün tutulsun?", "7 gün"))
+        self.assertEqual(m.alanlar["secenek"], ["7 gün", "30 gün"])
+        with self.assertRaises(YhHata):
+            suzgec.suz(self.ayar, "a?", "ui-ajn-2b", ["1", "2", "3", "4"])
+
+    def test_cevap_karar_olur_ikinci_kez_sorulmaz(self) -> None:
+        suzgec.suz(self.ayar, "Liste kaç gün tutulsun?", "ui-ajn-2b", ["7 gün", "30 gün"], "7 gün")
+        r = suzgec.cevap(self.ayar, "ui-ajn-2b", "7 gün", kapsam="alan")
+        self.assertEqual(r["karar"], "K-0001")
+        m = self.harita().madde("ui-ajn-2b")
+        self.assertEqual((m.kutu, m.deger("karar")), (" ", "K-0001"))
+        tekrar = suzgec.suz(self.ayar, "Liste kaç gün tutulsun?", "ui-ajn-2b")
+        self.assertEqual((tekrar.karar, tekrar.metin), ("CEVAP", "7 gün"))
+        self.assertIn("K-0001", tekrar.kaynak)
+        # alan kapsamı: aynı alandaki başka maddeyi kapsar, başka alandakini kapsamaz
+        self.assertEqual(suzgec.suz(self.ayar, "Liste kaç gün tutulsun?", "ui-ajn-1b").karar, "CEVAP")
+        self.assertEqual(suzgec.suz(self.ayar, "Liste kaç gün tutulsun?", "be-ses-2").karar, "SOR")
+
+    def test_otonom_kapsam(self) -> None:
+        self.ayar_ekle('otonom_kapsam = ["dosya_adi"]\nher_zaman_sor = ["push", "silme"]')
+        r = suzgec.suz(
+            self.ayar, "Test dosyasının adı ne olsun?", "be-ses-2", ["test_ses.py", "ses_test.py"], "test_ses.py", tur="dosya_adi"
+        )
+        self.assertEqual((r.karar, r.metin), ("OTONOM", "test_ses.py"))
+        self.assertEqual(self.harita().madde("be-ses-2").kutu, " ", "otonom karar maddeyi bekletmez")
+        k = bilgi.kararlar(self.ayar)[0]
+        self.assertEqual(k.kaynak, "operator")
+        self.assertIn("operator_karari", [x["olay"] for x in olay.oku(self.ayar.durum_dizini)])
+
+    def test_her_zaman_sor_onceki_karari_ezer(self) -> None:
+        self.ayar_ekle('otonom_kapsam = ["sira"]\nher_zaman_sor = ["push"]')
+        bilgi.karar_yaz(self.ayar, "Dalı push edeyim mi?", "evet", "proje")
+        r = suzgec.suz(self.ayar, "Dalı push edeyim mi?", "be-ses-2", ["evet", "hayır"], "hayır", tur="sira")
+        self.assertEqual(r.karar, "SOR")
+
+    def test_karar_sorunu_cevapla_kapanir(self) -> None:
+        from yolharitasi import islem
+
+        islem.sorun(self.ayar, "ui-ajn-2b", "liste kaç gün?", "karar")
+        r = suzgec.cevap(self.ayar, "ui-ajn-2b", "7 gün")
+        self.assertEqual(r["kapanan_sorun"], ["S-0001"])
+        self.assertEqual(self.harita().sorunlar["S-0001"].durum, "kapali")
+
+    def test_dugumsuz_sor_reddi(self) -> None:
+        with self.assertRaisesRegex(YhHata, "--dugum"):
+            suzgec.suz(self.ayar, "Hangi renk?")
+
+
+class YenidenTesti(KasaTesti):
+    def test_kucuk(self) -> None:
+        yeniden.bagla(self.ayar, "ui-ajn-2b", "be-ses-2", "geçmiş için ses kaydı gerekiyor")
+        self.assertIn("be-ses-2", self.harita().madde("ui-ajn-2b").bagimli)
+        with self.assertRaisesRegex(YhHata, "döngü"):
+            yeniden.bagla(self.ayar, "be-ses-2", "ui-ajn-1b", "x")
+        with self.assertRaises(YhHata):
+            yeniden.bagla(self.ayar, "be-ses-2", "be-ses-1", "")
+        yeniden.oncelik(self.ayar, "ui-ajn-2b", "P1", "canlıyı bozuyor")
+        self.assertEqual(self.harita().madde("ui-ajn-2b").deger("oncelik"), "P1")
+        self.assertEqual(olay.oku(self.ayar.durum_dizini)[-1]["neden"], "canlıyı bozuyor")
+
+    def test_yapisal_iptal(self) -> None:
+        yol = yeniden.oner(self.ayar, "ui-ajn-2b", "iptal", "", "kapsam dışı kaldı", ["UI-AJN-2"])
+        self.assertEqual(self.harita().madde("ui-ajn-2b").kutu, "?")
+        self.assertIn("## Eski hâl", yol.read_text(encoding="utf-8"))
+        yeniden.uygula(self.ayar, yol.name)
+        self.assertEqual(self.harita().madde("ui-ajn-2b").kutu, "-")
+        with self.assertRaises(YhHata):
+            yeniden.uygula(self.ayar, yol.name)
+
+    def test_yapisal_tasi_kimlik_degismez(self) -> None:
+        yol = yeniden.oner(self.ayar, "ui-ajn-2", "tasi", "BE-SES", "ses alanına ait")
+        yeniden.uygula(self.ayar, yol.stem)
+        h = self.harita()
+        m = h.madde("ui-ajn-2")
+        self.assertEqual(m.alan.kod, "BE-SES")
+        self.assertEqual([c.id for c in m.cocuklar], ["ui-ajn-2a", "ui-ajn-2b"])
+        self.assertEqual(m.deger("tasindi"), "UI-AJN")
+        from yolharitasi.dogrula import dogrula
+
+        self.assertEqual([b.mesaj for b in dogrula(self.ayar) if b.seviye == "hata"], [])
+
+
+if __name__ == "__main__":
+    unittest.main()

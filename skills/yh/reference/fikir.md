@@ -1,0 +1,16 @@
+# Fikir hattı (hazırı yeniden yazma)
+
+`yh fikir "başlık" [--boyut S|M|L|XL] [--kaynak kisi|ajan]` → kart `fikirler/F-NNNN …md`. Merdiven, ilk tutan basamakta dur:
+
+0. Gerekli mi? Amaca / kilometre taşına bağlanmıyorsa `yh fikir havuz F-NNNN`.
+1. Projede var mı? `yh sor benzer "<metin>"`, kod araması. Varsa yeni yapı açma, mevcut maddeye bağla.
+2. Kurulu bağımlılık / platform yapıyor mu?
+3. Hazır açık kaynak: S ≥ 2, M 3–5, L/XL 5+ depo. Her depoya karar: kullan / uyarla / ilham / reddet. Kodları indirme; yalnız
+   README / API. "uyarla" için indirmeyi kişiye sor.
+4. L/XL ve kapalı benzer program varsa tersine mühendislik **önerisi** (her zaman kişiye sorulur; yalnız yasal kopya, kod kopyalanmaz).
+5. Ancak sonra en küçük yeni yapı + "Neden hazırı değil" gerekçesi.
+
+Kartı doldur (Amaç, Kabul, Boyut gerekçesi, İç tarama, Dış tarama tablosu `| depo | yıldız | son güncelleme | lisans | dil | uyum |
+karar | not |`, Sorgular, Seçilen yol, Lisans, Yapı taslağı `alan: KAT-ALAN` + `- 1 başlık` / `  - 1a …`, Etki). Sorgulara proje kodu
+ya da kişisel bilgi koyma. Sonra `yh fikir dogrula F-NNNN` (depolar GitHub'dan doğrulanır; uydurma depo yakalanır) ve
+`yh fikir yerlestir F-NNNN` (kişinin fikri otomatik yerleşir; ajan önerisi kişiye gider).
