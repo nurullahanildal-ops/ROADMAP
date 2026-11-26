@@ -131,7 +131,15 @@ def limit_dur_metni(ayar: Ayar, dolu: tuple[str, float | None]) -> str:
 def denemeler(ayar: Ayar, kimlik: str) -> int:
     from . import olay
 
-    return sum(1 for k in olay.oku(ayar.durum_dizini) if k.get("olay") == "kos_deneme" and k.get("id") == kimlik)
+    n = 0
+    for k in olay.oku(ayar.durum_dizini):
+        if k.get("id") != kimlik:
+            continue
+        if k.get("olay") == "kos_deneme":
+            n += 1
+        elif k.get("olay") == "sorun_kapandi":
+            n = 0  # sorun çözüldü: madde taze denemeyle başlar
+    return n
 
 
 def _dur(neden: str) -> str:
@@ -196,7 +204,7 @@ def paket(ayar: Ayar, h: Harita, m: Madde, oturum: str = "") -> str:
 
 
 TABAN_DOSYASI = "kos_taban.json"
-DENETIM_DISI = (".obsidian/", ".vscode/", "__pycache__/", ".git/")
+DENETIM_DISI = (".obsidian/", ".vscode/", "__pycache__/", ".git/", "kos_canli.json")
 
 
 def _anlik(ayar: Ayar) -> dict[str, str] | None:
@@ -267,6 +275,117 @@ def taban_al(ayar: Ayar, kimlik: str) -> None:
     v[kimlik] = a
     _taban_yaz(ayar, v)
 
+CANLI_DOSYASI = "kos_canli.json"
+
+
+def canli_yolu(ayar: Ayar) -> Path:
+    return ayar.durum_dizini / CANLI_DOSYASI
+
+
+def canli_oku(ayar: Ayar) -> dict[str, object]:
+    """Canlı durum: `{madde: {...} | yok, surucu: {...} | yok, guncelleme: zaman}`. Dosya yok / bozuksa boş."""
+    try:
+        v = json.loads(canli_yolu(ayar).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    return v if isinstance(v, dict) else {}
+
+
+def _canli_kaydet(ayar: Ayar, v: dict[str, object], simdi: float) -> None:
+    v["guncelleme"] = simdi
+    yol = canli_yolu(ayar)
+    gecici = yol.with_name(yol.name + f".{os.getpid()}.tmp")
+    with contextlib.suppress(OSError):  # gösterge: yazılamasa da koşu aksamaz
+        gecici.write_text(json.dumps(v, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+        os.replace(gecici, yol)
+    with contextlib.suppress(OSError):
+        gecici.unlink()
+
+
+def canli_madde(ayar: Ayar, m: Madde, model: str, efor: str, yer: str, saat: Callable[[], float] = time.time) -> None:
+    """`sonraki` paketi verince: şu an yürüyen madde. Aynı madde sürerse başlangıç korunur."""
+    v = canli_oku(ayar)
+    onceki = v.get("madde")
+    simdi = saat()
+    ayni = isinstance(onceki, dict) and onceki.get("id") == m.id
+    v["madde"] = {
+        "id": m.id,
+        "kod": m.kod,
+        "model": model,
+        "efor": efor,
+        "yer": yer,
+        "baslangic": onceki.get("baslangic", simdi) if ayni and isinstance(onceki, dict) else simdi,
+    }
+    _canli_kaydet(ayar, v, simdi)
+
+
+def canli_temizle(ayar: Ayar, saat: Callable[[], float] = time.time) -> None:
+    """`kaydet`: madde bitti ya da döndü. Sürücü bölümü kalır (sürücü sonraki maddeye geçer); hiçbiri kalmazsa dosya silinir."""
+    v = canli_oku(ayar)
+    if not v:
+        return
+    v.pop("madde", None)
+    if isinstance(v.get("surucu"), dict):
+        _canli_kaydet(ayar, v, saat())
+    else:
+        with contextlib.suppress(OSError):
+            canli_yolu(ayar).unlink()
+
+
+def canli_surucu(ayar: Ayar, pid: int, saat: Callable[[], float] = time.time) -> None:
+    v = canli_oku(ayar)
+    simdi = saat()
+    v["surucu"] = {"pid": pid, "baslangic": simdi}
+    _canli_kaydet(ayar, v, simdi)
+
+
+def canli_yer(ayar: Ayar, yer: str, saat: Callable[[], float] = time.time) -> None:
+    v = canli_oku(ayar)
+    if isinstance(v.get("madde"), dict):
+        v["madde"]["yer"] = yer  # type: ignore[index]
+        _canli_kaydet(ayar, v, saat())
+
+
+def canli_arac(ayar: Ayar, arac: str, saat: Callable[[], float] = time.time) -> None:
+    """Sürücü: alt oturumun son aracı + zamanı (stream-json `tool_use`)."""
+    v = canli_oku(ayar)
+    simdi = saat()
+    s = v.get("surucu")
+    v["surucu"] = {**(s if isinstance(s, dict) else {"pid": os.getpid()}), "arac": arac, "arac_zaman": simdi}
+    _canli_kaydet(ayar, v, simdi)
+
+
+def canli_bitir(ayar: Ayar) -> None:
+    """Sürücü çıkarken: canlı dosya kalkar (neden `kos_sur_bitti` olayında)."""
+    with contextlib.suppress(OSError):
+        canli_yolu(ayar).unlink()
+
+
+def canli_bayat(
+    ayar: Ayar, saat: Callable[[], float] = time.time, canli: Callable[[int], bool] | None = None
+) -> str | None:
+    """Dosya var ama güvenilmez mi: sürücü pid'i yaşamıyorsa ya da son güncelleme `[kos] oturum_sn`'den eskiyse neden
+    metni; taze ya da dosya yoksa None."""
+    v = canli_oku(ayar)
+    if not v:
+        return None
+    s = v.get("surucu")
+    if isinstance(s, dict):
+        try:
+            pid = int(s.get("pid") or 0)
+        except (TypeError, ValueError):
+            pid = 0
+        if not (canli or yasiyor)(pid):
+            return f"sürücü yaşamıyor (pid {pid})"
+    sn = int(ayar.ham.get("kos", {}).get("oturum_sn", 3600))
+    try:
+        yas = saat() - float(v.get("guncelleme") or 0)  # type: ignore[arg-type]
+    except (TypeError, ValueError):
+        return "güncelleme zamanı okunamadı"
+    if yas > sn:
+        return f"{int(yas)} sn güncellenmedi (sınır {sn} sn)"
+    return None
+
 
 def _harita_goreli(ayar: Ayar) -> str:
     try:
@@ -277,7 +396,8 @@ def _harita_goreli(ayar: Ayar) -> str:
 
 def yazma_ihlali(ayar: Ayar, m: Madde) -> list[str]:
     """Taban alındıktan sonra değişen, maddenin `dosyalar` listesi dışındaki dosyalar. Yeni test dosyası, motorun durum
-    dosyaları (harita klasörü) ve editör klasörleri serbest. Taban ya da git yoksa boş."""
+    dosyaları (harita klasörü), editör klasörleri ve maddenin `x.py` dosyasının `test_x.py`si serbest. Taban ya da git yoksa
+    boş."""
     from .sira import dosyalar
 
     izinli = [d.rstrip("/") for d in dosyalar(m)]
@@ -286,6 +406,7 @@ def yazma_ihlali(ayar: Ayar, m: Madde) -> list[str]:
     if taban is None or simdi is None or not izinli:
         return []
     harita = _harita_goreli(ayar)
+    kendi_testi = {f"test_{Path(d).stem}.py" for d in izinli if d.endswith(".py")}  # x.py -> test_x.py da serbest
     ihlal = []
     for yol, ozet in sorted(simdi.items()):
         if taban.get(yol) == ozet or yol.startswith(harita) or any(s in f"/{yol}" for s in DENETIM_DISI):
@@ -295,6 +416,8 @@ def yazma_ihlali(ayar: Ayar, m: Madde) -> list[str]:
         ad = yol.rsplit("/", 1)[-1]
         if yol not in taban and ozet.startswith("?") and ad.startswith("test") and ad.endswith(".py"):
             continue  # yeni test dosyası
+        if ad in kendi_testi:
+            continue  # maddenin modülünün mevcut test dosyası
         ihlal.append(yol)
     return ihlal
 
@@ -374,6 +497,9 @@ def sonraki(
         h = Harita.yukle(ayar)
         m = h.madde(m.id)
     taban_al(ayar, m.id)
+    e = efor_sec(ayar, h, m)
+    model, efor = model_efor(e.kademe)
+    canli_madde(ayar, m, model, efor, "bu sohbet" if oturum and oturum.lower() == model else "alt ajan", saat)
     return paket(ayar, h, m, oturum)
 
 
@@ -384,6 +510,7 @@ def kaydet(ayar: Ayar, kimlik: str, ozet: str = "") -> str:
 
     h = Harita.yukle(ayar)
     m = h.madde(kimlik)
+    canli_temizle(ayar)
     ozet = " ".join(ozet.split())[:400]
     durum = h.etkin(m)
     ihlal = yazma_ihlali(ayar, m) if durum in ("x", "/", " ") else []
@@ -411,6 +538,9 @@ def kaydet(ayar: Ayar, kimlik: str, ozet: str = "") -> str:
         olay.yaz(ayar.durum_dizini, "kos_kaydet", id=m.id, sonuc="iptal", ozet=ozet or None)
         return f"TAMAM {m.kod} iptal: {m.deger('iptal') or '-'}"
     if m.kutu == "?":
+        v = _taban_oku(ayar)
+        if v.pop(m.id, None) is not None:  # cevap günler sürebilir: aradaki başka iş sonraki denemede ihlal sayılmasın
+            _taban_yaz(ayar, v)
         olay.yaz(ayar.durum_dizini, "kos_kaydet", id=m.id, sonuc="soru", ozet=ozet or None)
         return _dur(f"kişi: {m.kod} soru bekliyor (yh sor bekleyen_sorular)")
     olay.yaz(ayar.durum_dizini, "kos_deneme", id=m.id, ozet=ozet or None)
@@ -467,25 +597,69 @@ def claude_komutu(ayar: Ayar) -> list[str]:
 
 def claude_calistir(ayar: Ayar, istem: str, model: str, efor: str) -> tuple[int, str]:
     """Yeni bir `claude -p` oturumu: istem stdin'den, model ve efor paketten."""
+    kip = str(ayar.ham.get("kos", {}).get("izin_kipi", "auto"))  # kişi yok: izin sorusu takılırsa madde boş geçer
     komut = [*claude_komutu(ayar), "-p", "--output-format", "stream-json", "--verbose", "--model", model, "--effort", efor]
+    komut += ["--permission-mode", kip]
     sn = int(ayar.ham.get("kos", {}).get("oturum_sn", 3600))
+    import threading
+
     try:
-        r = subprocess.run(
+        p = subprocess.Popen(  # noqa: S603
             komut,
-            input=istem,
-            capture_output=True,
+            stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
             text=True,
             encoding="utf-8",
             errors="replace",
             cwd=ayar.kok,
-            timeout=sn,
-            check=False,
         )
-    except subprocess.TimeoutExpired:
-        return 124, f"zaman aşımı ({sn} sn)"
     except OSError as e:
         return 127, f"claude başlatılamadı: {e}"
-    return r.returncode, (r.stdout or "") + ("\n" + r.stderr if r.stderr else "")
+    asildi = threading.Event()
+
+    def kes() -> None:
+        asildi.set()
+        with contextlib.suppress(OSError):
+            p.kill()
+
+    def girdi() -> None:
+        with contextlib.suppress(OSError, ValueError):
+            assert p.stdin is not None
+            p.stdin.write(istem)
+            p.stdin.close()
+
+    sayac = threading.Timer(sn, kes)
+    sayac.start()
+    threading.Thread(target=girdi, daemon=True).start()
+    satirlar: list[str] = []
+    assert p.stdout is not None
+    for satir in p.stdout:  # canlı: her araç çağrısı kos_canli.json'a
+        satirlar.append(satir)
+        if arac := _satir_araci(satir):
+            canli_arac(ayar, arac)
+    p.stdout.close()
+    rc = p.wait()
+    sayac.cancel()
+    if asildi.is_set():
+        return 124, f"zaman aşımı ({sn} sn)"
+    return rc, "".join(satirlar)
+
+
+def _satir_araci(satir: str) -> str | None:
+    """stream-json `assistant` olayındaki son `tool_use` adı; başka satır None."""
+    t = satir.strip()
+    if not t.startswith("{") or '"tool_use"' not in t:
+        return None
+    try:
+        o = json.loads(t)
+    except ValueError:
+        return None
+    icerik = o.get("message", {}).get("content") if isinstance(o, dict) and o.get("type") == "assistant" else None
+    if not isinstance(icerik, list):
+        return None
+    adlar = [str(c.get("name")) for c in icerik if isinstance(c, dict) and c.get("type") == "tool_use" and c.get("name")]
+    return adlar[-1] if adlar else None
 
 
 def _sonuc_metni(cikti: str) -> str:
@@ -511,6 +685,73 @@ def _ozet(cikti: str) -> str:
     return " | ".join(satir[-5:])
 
 
+GECE_DALI = "yh/gece-"
+
+
+def _git(ayar: Ayar, *a: str) -> tuple[int, str]:
+    try:
+        r = subprocess.run(["git", *a], cwd=ayar.kok, capture_output=True, timeout=60)
+    except (OSError, subprocess.SubprocessError) as e:
+        return 1, str(e)
+    return r.returncode, (r.stdout or r.stderr).decode("utf-8", errors="replace").strip()
+
+
+def gece_dali(ayar: Ayar, saat: Callable[[], float] = time.time) -> str | None:
+    """MOT-KOS-13 (K-0036): sürücü işi `yh/gece-TARİH` dalında yürütür. Zaten gece dalındaysa orada kalır; ad doluysa
+    `-2`, `-3` … Değişmemiş iş ağacı dala taşınır (`git switch -c`, kayıp yok). Git yok / ayar kapalı / hata: None."""
+    from . import olay
+
+    if not ayar.ham.get("kos", {}).get("gece_dali", True) or _anlik(ayar) is None:
+        return None
+    rc, dal = _git(ayar, "rev-parse", "--abbrev-ref", "HEAD")
+    if rc != 0:
+        return None
+    if dal.startswith(GECE_DALI):
+        return dal
+    taban = GECE_DALI + datetime.fromtimestamp(saat()).strftime("%Y-%m-%d")
+    ad, n = taban, 2
+    while _git(ayar, "rev-parse", "--verify", "--quiet", f"refs/heads/{ad}")[0] == 0:
+        ad, n = f"{taban}-{n}", n + 1
+    rc, hata = _git(ayar, "switch", "-c", ad)
+    if rc != 0:
+        olay.yaz(ayar.durum_dizini, "kos_dal_hata", dal=ad, hata=hata[:300])
+        return None
+    olay.yaz(ayar.durum_dizini, "kos_dal", dal=ad, onceki=dal)
+    return ad
+
+
+def madde_degisenleri(ayar: Ayar, kimlik: str) -> list[str]:
+    """Madde tabanından (başladığı an) bu yana değişen / silinen / yeni dosyalar (kök-göreli). Taban ya da git yoksa boş."""
+    taban = _taban_oku(ayar).get(kimlik)
+    simdi = _anlik(ayar)
+    if taban is None or simdi is None:
+        return []
+    yollar = {y for y, o in simdi.items() if taban.get(y) != o} | {y for y in taban if y not in simdi}
+    return sorted(y for y in yollar if not any(d in f"/{y}" for d in DENETIM_DISI))
+
+
+def madde_commit(ayar: Ayar, m: Madde, yollar: list[str]) -> str | None:
+    """Gece dalında maddenin tek commit'i: yalnız madde sırasında değişen yollar (önceden var olan başka değişiklik
+    girmez; aynı dosyada önceden değişiklik varsa dosya bütün girer). Push yok. Dönüş kısa sha ya da None."""
+    from . import olay
+
+    if not yollar:
+        return None
+    mesaj = (
+        f"yh gece: {m.kod} {m.baslik}"[:120]
+        + f"\n\nkanıt: {str(m.deger('kanit') or '-')[:400]}\n\nCo-Authored-By: Claude <noreply@anthropic.com>\n"
+    )
+    rc, hata = _git(ayar, "add", "-A", "--", *yollar)
+    if rc == 0:
+        rc, hata = _git(ayar, "commit", "--no-edit", "-m", mesaj, "--only", "--", *yollar)
+    if rc != 0:
+        olay.yaz(ayar.durum_dizini, "kos_commit_hata", id=m.id, hata=hata[:300])
+        return None
+    sha = _git(ayar, "rev-parse", "--short", "HEAD")[1]
+    olay.yaz(ayar.durum_dizini, "kos_commit", id=m.id, sha=sha, dosya=len(yollar))
+    return sha
+
+
 def sur(
     ayar: Ayar,
     calistir: Callable[[Ayar, str, str, str], tuple[int, str]] | None = None,
@@ -518,14 +759,18 @@ def sur(
     uyku: Callable[[float], None] = time.sleep,
     saat: Callable[[], float] = time.time,
     bekle: bool = True,
+    dal_ac: bool = True,
 ) -> str:
-    """Gece sürücüsü: sonraki -> claude -p -> kaydet döngüsü. Dönüş `DUR <neden>`; neden olaya da yazılır."""
+    """Gece sürücüsü: sonraki -> claude -p -> kaydet döngüsü. Dönüş `DUR <neden>`; neden olaya da yazılır.
+    `dal_ac`: iş gece dalında yürür, her TAMAM madde tek commit (MOT-KOS-13, K-0036); push yok."""
     from . import olay
 
     calistir = calistir or claude_calistir
     baslangic = len(olay.oku(ayar.durum_dizini))
     sonuc = _dur("azami tur doldu")
     tekrar: dict[str, tuple[str, str]] = {}
+    dal = gece_dali(ayar, saat) if dal_ac else None
+    canli_surucu(ayar, os.getpid(), saat)
     for _ in range(azami):
         p = sonraki(ayar, gozetimsiz=True, saat=saat, baglam_denetle=False)
         if p.startswith("DUR limit") and bekle and (d := limit_doldu(ayar, saat())) and d[1]:
@@ -543,6 +788,7 @@ def sur(
             sonuc = _dur(f"paket maddesi bulunamadı: {kod}")
             break
         model, efor = tekrar.get(m.id, (model, efor))
+        canli_yer(ayar, "sürücü", saat)
         rc, cikti = calistir(ayar, f"[ctx:atla]\n{p}\n\n{SOZLESME}", model, efor)
         limit_yaz(ayar, limit_ayikla(cikti), saat())
         dolu = limit_doldu(ayar, saat())
@@ -565,14 +811,20 @@ def sur(
             )
             _devir_karti(ayar)
             break
+        degisen = madde_degisenleri(ayar, m.id) if dal else []  # kaydet TAMAM'da tabanı siler: önce al
         k = kaydet(ayar, m.id, _ozet(cikti) if rc == 0 else f"claude çıkış {rc}: {_ozet(cikti)}")
+        if dal and k.startswith("TAMAM"):
+            madde_commit(ayar, Harita.yukle(ayar).madde(m.id), degisen)
         olay.yaz(ayar.durum_dizini, "kos_sur_tur", id=m.id, sonuc=k.split(None, 1)[0])
         if tm := re.search(r"model: (\w+) · efor: (\w+)", k):
             tekrar[m.id] = (tm.group(1), tm.group(2))
         if k.startswith("DUR"):
+            if Harita.yukle(ayar).madde(m.id).kutu == "?":
+                continue  # soru: madde [?] kalır, zincir başka hazır maddeyle sürer (MOT-KOS-19)
             sonuc = k
             break
     olay.yaz(ayar.durum_dizini, "kos_sur_bitti", neden=sonuc)
+    canli_bitir(ayar)
     rapor_yaz(ayar, baslangic, sonuc)
     return sonuc
 
@@ -586,6 +838,8 @@ def _surucu_baslat(komut: list[str], gunluk: Path) -> int:
     import sys
 
     ortam = dict(os.environ)
+    ortam.pop("CLAUDE_CODE_SESSION_ID", None)  # sürücü ana sohbetin oturumu değil; alt oturumlar kendi kimliğini alır
+    ortam["YH_KOS_SURUCU"] = "1"
     ortam["PYTHONPATH"] = str(Path(__file__).resolve().parents[1]) + os.pathsep + ortam.get("PYTHONPATH", "")
     ek: dict[str, object] = {}
     if os.name == "nt":
@@ -599,16 +853,50 @@ def _surucu_baslat(komut: list[str], gunluk: Path) -> int:
     return int(s.pid)
 
 
+def yasiyor(pid: int) -> bool:
+    """Süreç hâlâ çalışıyor mu (Windows: OpenProcess + GetExitCodeProcess; POSIX: kill 0)."""
+    if pid <= 0:
+        return False
+    if os.name == "nt":
+        import ctypes
+        from ctypes import wintypes
+
+        k = ctypes.windll.kernel32
+        tut = k.OpenProcess(0x1000, False, pid)  # PROCESS_QUERY_LIMITED_INFORMATION
+        if not tut:
+            return False
+        try:
+            kod = wintypes.DWORD()
+            return bool(k.GetExitCodeProcess(tut, ctypes.byref(kod))) and kod.value == 259  # STILL_ACTIVE
+        finally:
+            k.CloseHandle(tut)
+    try:
+        os.kill(pid, 0)
+    except ProcessLookupError:
+        return False
+    except PermissionError:
+        return True
+    return True
+
+
 def devret(
-    ayar: Ayar, azami: int = 100, zorla: bool = False, baslat: Callable[[list[str], Path], int] | None = None
+    ayar: Ayar,
+    azami: int = 100,
+    zorla: bool = False,
+    baslat: Callable[[list[str], Path], int] | None = None,
+    canli: Callable[[int], bool] = yasiyor,
 ) -> str:
-    """K-0024: bağlam eşiğinde zincir durmaz; gece sürücüsü (`kos sur`) ayrı süreçte başlar. Aynı anda tek sürücü."""
+    """K-0024: bağlam eşiğinde zincir durmaz; gece sürücüsü (`kos sur`) ayrı süreçte başlar. Aynı anda tek sürücü;
+    kayıttaki sürücü ölmüşse (çöktü, bilgisayar kapandı) `--zorla` gerekmez (MOT-KOS-20c)."""
     from . import olay
 
     olaylar = olay.oku(ayar.durum_dizini)
     son = next((o for o in reversed(olaylar) if o.get("olay") in ("kos_devret", "kos_sur_bitti")), None)
     if son and son.get("olay") == "kos_devret" and not zorla:
-        return f"ZATEN SÜRÜYOR pid {son.get('pid')} · günlük {devret_gunlugu(ayar)} (yh kos durum; takıldıysa --zorla)"
+        pid = int(son.get("pid") or 0)
+        if canli(pid):
+            return f"ZATEN SÜRÜYOR pid {pid} · günlük {devret_gunlugu(ayar)} (yh kos durum; takıldıysa --zorla)"
+        olay.yaz(ayar.durum_dizini, "kos_sur_bitti", neden=f"ölü sürücü: pid {pid} yaşamıyor (devret yeniden başlattı)")
     komut = ["-m", "yolharitasi", "--kok", str(ayar.kok), "kos", "sur", "--azami", str(azami)]
     pid = (baslat or _surucu_baslat)(komut, devret_gunlugu(ayar))
     olay.yaz(ayar.durum_dizini, "kos_devret", pid=pid, azami=azami)
@@ -660,6 +948,9 @@ def rapor_yaz(ayar: Ayar, baslangic: int, sonuc: str) -> str:
         f"- Biten ({len(biten)}): {', '.join(biten) or '-'}",
         f"- Kapanmayan: {', '.join(kapanmayan) or '-'}",
         f"- Kişi için askıya alınan: {', '.join(askida) or '-'}",
+        *(f"- Gece dalı: {k['dal']} (push yok; incele, birleştir)" for k in kayit if k.get("olay") == "kos_dal"),
+        *(f"- Commit: {k.get('sha')} {kod(str(k['id']))}" for k in kayit if k.get("olay") == "kos_commit"),
+        *(f"- Commit atılamadı: {kod(str(k['id']))}: {k.get('hata')}" for k in kayit if k.get("olay") == "kos_commit_hata"),
         "",
         "## Sabah: kişiye sorular (tek tur)",
         "",

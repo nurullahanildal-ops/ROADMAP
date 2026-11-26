@@ -1,8 +1,13 @@
 from __future__ import annotations
 
 import json
+import os
+import re
 import shutil
+import tempfile
 import unittest
+from pathlib import Path
+from unittest import mock
 
 from tests.ornek import KasaTesti
 from yolharitasi import islem, kos
@@ -16,6 +21,12 @@ class KosTesti(KasaTesti):
         self.bir = islem.ekle(self.ayar, "BE-KOS", "Birinci iş", alanlar={"kabul": "çıktı doğru"})
         self.iki = islem.ekle(self.ayar, "BE-KOS", "İkinci iş", bagimli=[self.bir])
         self.kisi = islem.ekle(self.ayar, "BE-KOS", "Kişinin eli", alanlar={"kisi": "el"})
+        ev = tempfile.TemporaryDirectory()
+        self.addCleanup(ev.cleanup)
+        self.ev = Path(ev.name)  # sahte ~/.claude: gerçek oturum kaydı testlere karışmaz
+        yama = mock.patch.dict(os.environ, {"CLAUDE_CONFIG_DIR": ev.name})
+        yama.start()
+        self.addCleanup(yama.stop)
 
     def kod(self, kimlik: str) -> str:
         return str(self.harita().madde(kimlik).kod)
@@ -46,6 +57,10 @@ class KosTesti(KasaTesti):
         self.assertTrue(d.startswith("DUR") and "sorun açıldı" in d, d)
         self.assertEqual(self.harita().madde(self.bir).kutu, "!")
         self.assertTrue(kos.sonraki(self.ayar).startswith("DUR"), "engelli madde ve bağımlısı yürümez")
+        from yolharitasi import olay
+
+        olay.yaz(self.ayar.durum_dizini, "sorun_kapandi", sorun="S-1", id=self.bir)
+        self.assertEqual(kos.denemeler(self.ayar, self.bir), 0, "sorun kapanınca deneme sayacı sıfırlanır")
 
     def test_soru_ve_baglam_durdurur(self) -> None:
         from yolharitasi.suzgec import suz
@@ -80,6 +95,7 @@ class KosTesti(KasaTesti):
             "src/a.py": "h2",
             "pkg/x/b.py": "?h3",
             "tests/test_yeni.py": "?h4",
+            "tests/test_a.py": "h7",  # maddenin src/a.py'sinin mevcut testi
             "yol-haritasi/SIMDI.md": "h5",
             ".obsidian/app.json": "?h6",
         }
@@ -97,6 +113,17 @@ class KosTesti(KasaTesti):
             d = kos.kaydet(self.ayar, self.kim, "durum: yine")
         self.assertTrue(d.startswith("DUR") and "yazma sınırı" in d and "sorun açıldı" in d, d)
         self.assertEqual(self.harita().madde(self.kim).kutu, "!")
+
+    def test_soruda_taban_silinir(self) -> None:
+        """Madde soruda ([?]) beklerken başka iş yapılır; cevaptan sonra madde taze tabanla sürer, aradaki iş ihlal değil."""
+        kim = islem.ekle(self.ayar, "BE-KOS", "Sorulu", alanlar={"dosyalar": "src/a.py"})
+        with mock.patch.object(kos, "_anlik", return_value={"src/a.py": "h1"}):
+            kos.taban_al(self.ayar, kim)
+        islem.sorun(self.ayar, kim, "Hangisi?", "karar")
+        self.assertEqual(self.harita().madde(kim).kutu, "?")
+        with mock.patch.object(kos, "_anlik", return_value={"src/a.py": "h1"}):
+            self.assertTrue(kos.kaydet(self.ayar, kim, "durum: soru").startswith("DUR kişi"))
+        self.assertNotIn(kim, kos._taban_oku(self.ayar))
 
     def test_yazma_siniri_git_yoksa_sessiz(self) -> None:
         from unittest import mock
@@ -133,6 +160,28 @@ class KosTesti(KasaTesti):
         self.assertEqual(cagrilar, [("sonnet", "medium"), ("sonnet", "medium")])
         self.assertTrue(son.startswith("DUR"), son)
         self.assertIn(son, kos.durum_metni(self.ayar))
+
+    def test_sur_soru_sonrasi_sonraki_maddeye_gecer(self) -> None:
+        """MOT-KOS-19: alt ajan soru açınca madde [?] kalır, sürücü durmaz, başka hazır maddeyle sürer."""
+        from yolharitasi.suzgec import suz
+
+        bagimsiz = islem.ekle(self.ayar, "BE-KOS", "Bağımsız iş", alanlar={"kabul": "çıktı doğru"})
+        sirali: list[str] = []
+
+        def sahte(ayar, istem, model, efor):  # type: ignore[no-untyped-def]
+            if f"PAKET {self.kod(self.bir)}" in istem:
+                sirali.append("bir")
+                suz(ayar, "Çıktı biçimi ne olsun?", self.kod(self.bir), ["json", "metin"], "json", geri_donussuz=True)
+                return 0, "durum: soru"
+            sirali.append("bagimsiz")
+            islem.bitti(ayar, bagimsiz, "test 1/1")
+            return 0, "durum: bitti"
+
+        son = kos.sur(self.ayar, calistir=sahte)
+        self.assertEqual(sirali, ["bir", "bagimsiz"])
+        self.assertEqual(self.harita().madde(self.bir).kutu, "?")
+        self.assertEqual(self.harita().madde(bagimsiz).kutu, "x")
+        self.assertTrue(son.startswith("DUR") and "soru bekliyor" in son, son)
 
     def test_sur_ana_oturum_baglamina_bakmaz(self) -> None:
         """Sürücünün her maddesi yeni `claude -p` oturumu: ana sohbetin baglam.json'u onu durdurmaz."""
@@ -172,12 +221,89 @@ class KosTesti(KasaTesti):
         self.assertTrue(s.startswith("DEVREDİLDİ pid 4242"), s)
         self.assertEqual(baslatilan[0][-4:], ["kos", "sur", "--azami", "5"])
         self.assertIn(str(self.ayar.kok), baslatilan[0])
-        self.assertTrue(kos.devret(self.ayar, baslat=baslat).startswith("ZATEN SÜRÜYOR"))
+        self.assertTrue(kos.devret(self.ayar, baslat=baslat, canli=lambda pid: True).startswith("ZATEN SÜRÜYOR"))
         self.assertEqual(len(baslatilan), 1)
         from yolharitasi import olay
 
         olay.yaz(self.ayar.durum_dizini, "kos_sur_bitti", neden="DUR plan bitti")
         self.assertTrue(kos.devret(self.ayar, baslat=baslat).startswith("DEVREDİLDİ"))
+
+    def test_olu_surucu_zorla_istemez(self) -> None:
+        """MOT-KOS-20c: kayıttaki sürücü yaşamıyorsa devret ölü kaydı kapatıp yeniden başlatır."""
+        from yolharitasi import olay
+
+        olay.yaz(self.ayar.durum_dizini, "kos_devret", pid=999999, azami=5)
+        pidler = iter([111, 222])
+        s = kos.devret(self.ayar, baslat=lambda k, g: next(pidler), canli=lambda pid: False)
+        self.assertTrue(s.startswith("DEVREDİLDİ pid 111"), s)
+        self.assertTrue(any("ölü sürücü" in str(o.get("neden")) for o in olay.oku(self.ayar.durum_dizini)))
+        self.assertTrue(kos.devret(self.ayar, baslat=lambda k, g: 0, canli=lambda pid: pid == 111).startswith("ZATEN"))
+        self.assertFalse(kos.yasiyor(0))
+        self.assertTrue(kos.yasiyor(os.getpid()))
+
+    def _transcript(self, oturum: str, tokenler: list[int]) -> Path:
+        """Sahte Claude Code oturum kaydı: her token sayısı bir asistan iletisi (usage)."""
+        klasor = self.ev / "projects" / re.sub(r"[^A-Za-z0-9]", "-", str(self.ayar.kok))
+        klasor.mkdir(parents=True, exist_ok=True)
+        yol = klasor / f"{oturum}.jsonl"
+        with yol.open("a", encoding="utf-8") as f:
+            for t in tokenler:
+                f.write(json.dumps({"type": "user", "message": {"content": "x"}}) + "\n")
+                u = {"input_tokens": 2, "cache_read_input_tokens": t - 102, "cache_creation_input_tokens": 50}
+                u["output_tokens"] = 50
+                f.write(json.dumps({"type": "assistant", "isSidechain": False, "message": {"usage": u}}) + "\n")
+                yan = {"type": "assistant", "isSidechain": True, "message": {"usage": {"input_tokens": 190_000}}}
+                f.write(json.dumps(yan) + "\n")
+        return yol
+
+    def test_baglam_canli_olcum_oturuma_bagli(self) -> None:
+        """MOT-KOS-20a: bağlam bu oturumun kaydından (token) okunur; tur içinde güncel; başka oturumun baglam.json'u
+        yanlış DEVRET vermez; sıkıştırma sonrası düşüş görülür."""
+        (self.ayar.durum_dizini / "baglam.json").write_text(
+            json.dumps({"yuzde": 89, "oturum": "baska-oturum"}), encoding="utf-8"
+        )
+        ortam = {"CLAUDE_CONFIG_DIR": str(self.ev), "CLAUDE_CODE_SESSION_ID": "bu-oturum"}
+        with mock.patch.dict(os.environ, ortam):
+            self.assertIsNone(kos.baglam_oku(self.ayar), "başka oturumun değeri sayılmaz")
+            self.assertTrue(kos.sonraki(self.ayar, baslat=False).startswith("PAKET"))
+            yol = self._transcript("bu-oturum", [40_000, 100_000])
+            self.assertEqual(kos.baglam_oku(self.ayar), 50, "yan zincir (alt ajan) sayılmaz")
+            self.assertTrue(kos.sonraki(self.ayar, baslat=False).startswith("PAKET"))
+            self._transcript("bu-oturum", [141_000])
+            self.assertTrue(kos.sonraki(self.ayar).startswith("DEVRET bağlam %70"), "tur bitmeden görülür")
+            self._transcript("bu-oturum", [30_000])
+            self.assertEqual(kos.baglam_oku(self.ayar), 15, "sıkıştırma sonrası son değer")
+            with yol.open("a", encoding="utf-8") as f:
+                f.write('{"type": "assistant", "message": {"usa')  # yarım satır (yazılırken okundu)
+            self.assertEqual(kos.baglam_oku(self.ayar), 15)
+        with mock.patch.dict(os.environ, {"CLAUDE_CODE_SESSION_ID": ""}):
+            self.assertEqual(kos.baglam_oku(self.ayar), 89, "oturum bilinmiyorsa (terminal) baglam.json")
+
+    def test_esik_sonrasi_ilk_madde_bitince_devret(self) -> None:
+        """Kişinin istediği uçtan uca: eşik altında madde yürür; madde sırasında eşik geçilir; madde biter (kaydet),
+        sonraki çağrı DEVRET; devret sürücüyü başlatır; sürücü ana oturumun bağlamına bakmadan kalan maddeyi bitirir."""
+        ortam = {"CLAUDE_CONFIG_DIR": str(self.ev), "CLAUDE_CODE_SESSION_ID": "orkestra"}
+        with mock.patch.dict(os.environ, ortam):
+            self._transcript("orkestra", [60_000])
+            p = kos.sonraki(self.ayar)
+            self.assertTrue(p.startswith(f"PAKET {self.kod(self.bir)}"), p)
+            self._transcript("orkestra", [150_000])  # madde sırasında %75
+            islem.bitti(self.ayar, self.bir, "test 1/1")
+            self.assertTrue(kos.kaydet(self.ayar, self.bir, "durum: bitti").startswith("TAMAM"))
+            d = kos.sonraki(self.ayar)
+            self.assertTrue(d.startswith("DEVRET bağlam %75"), d)
+            self.assertEqual(self.harita().madde(self.iki).kutu, " ", "DEVRET maddeyi başlatmaz")
+            komutlar: list[list[str]] = []
+            s = kos.devret(self.ayar, baslat=lambda k, g: komutlar.append(k) or 77)
+            self.assertTrue(s.startswith("DEVREDİLDİ pid 77"), s)
+
+            def sahte(ayar, istem, model, efor):  # type: ignore[no-untyped-def]
+                islem.bitti(ayar, self.iki, "test 1/1")
+                return 0, "durum: bitti"
+
+            son = kos.sur(self.ayar, calistir=sahte)
+        self.assertNotIn("bağlam", son)
+        self.assertEqual(self.harita().madde(self.iki).kutu, "x")
 
     def test_gozetimsiz_kapili_maddeyi_sorar_digerine_gecer(self) -> None:
         normal = kos.sonraki(self.ayar, baslat=False)
@@ -287,6 +413,90 @@ class KosTesti(KasaTesti):
         self.assertIn("DUR limit: hafta limiti", son)
         self.assertEqual(self.harita().madde(self.bir).kutu, "/")
 
+    def test_canli_sonraki_yazar_kaydet_temizler(self) -> None:
+        self.assertEqual(kos.canli_oku(self.ayar), {})
+        kos.sonraki(self.ayar, saat=lambda: 1000.0)
+        v = kos.canli_oku(self.ayar)
+        m = v["madde"]
+        self.assertEqual(m["kod"], self.kod(self.bir))
+        self.assertEqual((m["model"], m["efor"], m["yer"], m["baslangic"]), ("sonnet", "medium", "alt ajan", 1000.0))
+        kos.sonraki(self.ayar, saat=lambda: 1500.0)
+        self.assertEqual(kos.canli_oku(self.ayar)["madde"]["baslangic"], 1000.0, "aynı madde sürerse başlangıç korunur")
+        islem.bitti(self.ayar, self.bir, "test 1/1")
+        kos.kaydet(self.ayar, self.bir, "durum: bitti")
+        self.assertFalse(kos.canli_yolu(self.ayar).exists(), "kaydet temizler (sürücü yoksa dosya kalmaz)")
+        kos.sonraki(self.ayar, oturum="sonnet")
+        self.assertEqual(kos.canli_oku(self.ayar)["madde"]["yer"], "bu sohbet")
+
+    def test_canli_surucu_pid_arac_madde_temizlenince_kalir(self) -> None:
+        kos.canli_surucu(self.ayar, 4242, lambda: 10.0)
+        kos.sonraki(self.ayar, saat=lambda: 11.0)
+        kos.canli_yer(self.ayar, "sürücü", lambda: 12.0)
+        kos.canli_arac(self.ayar, "Bash", lambda: 13.0)
+        v = kos.canli_oku(self.ayar)
+        self.assertEqual(v["madde"]["yer"], "sürücü")
+        self.assertEqual((v["surucu"]["pid"], v["surucu"]["arac"], v["surucu"]["arac_zaman"]), (4242, "Bash", 13.0))
+        kos.kaydet(self.ayar, self.bir, "durum: kapanmadı")
+        v = kos.canli_oku(self.ayar)
+        self.assertNotIn("madde", v)
+        self.assertEqual(v["surucu"]["pid"], 4242, "sürücü bölümü kaydetten sonra da kalır")
+        kos.canli_bitir(self.ayar)
+        self.assertEqual(kos.canli_oku(self.ayar), {})
+
+    def test_canli_bayatlik(self) -> None:
+        self.assertIsNone(kos.canli_bayat(self.ayar), "dosya yok: bayat değil")
+        kos.sonraki(self.ayar, saat=lambda: 1000.0)
+        sn = int(self.ayar.ham.get("kos", {}).get("oturum_sn", 3600))
+        self.assertIsNone(kos.canli_bayat(self.ayar, saat=lambda: 1000.0 + sn))
+        self.assertIn("güncellenmedi", kos.canli_bayat(self.ayar, saat=lambda: 1000.0 + sn + 1) or "")
+        kos.canli_surucu(self.ayar, 777, lambda: 2000.0)
+        self.assertIsNone(kos.canli_bayat(self.ayar, saat=lambda: 2001.0, canli=lambda p: True))
+        ol = kos.canli_bayat(self.ayar, saat=lambda: 2001.0, canli=lambda p: False)
+        self.assertIn("yaşamıyor", ol or "")
+        self.assertIn("777", ol or "")
+        kos.canli_yolu(self.ayar).write_text("{bozuk", encoding="utf-8")
+        self.assertIsNone(kos.canli_bayat(self.ayar), "bozuk dosya boş sayılır")
+
+    def test_canli_arac_satirdan_ayiklanir(self) -> None:
+        icerik = [{"type": "text", "text": "x"}, {"type": "tool_use", "name": "Read"}, {"type": "tool_use", "name": "Edit"}]
+        sat = json.dumps({"type": "assistant", "message": {"content": icerik}})
+        self.assertEqual(kos._satir_araci(sat), "Edit")
+        self.assertIsNone(kos._satir_araci('{"type":"result","result":"tool_use"}'))
+        self.assertIsNone(kos._satir_araci("düz satır"))
+
+    def test_sur_canli_dosyayi_yazar_ve_bitince_siler(self) -> None:
+        gorulen: list[dict] = []
+
+        def sahte(ayar, istem, model, efor):  # type: ignore[no-untyped-def]
+            v = kos.canli_oku(ayar)
+            gorulen.append(v)
+            kos.canli_arac(ayar, "Bash")
+            islem.bitti(ayar, self.harita().madde(v["madde"]["id"]).id, "test 1/1")
+            return 0, "durum: bitti"
+
+        kos.sur(self.ayar, calistir=sahte, dal_ac=False)
+        self.assertTrue(gorulen)
+        self.assertEqual(gorulen[0]["madde"]["yer"], "sürücü")
+        self.assertEqual(gorulen[0]["surucu"]["pid"], os.getpid())
+        self.assertFalse(kos.canli_yolu(self.ayar).exists(), "sürücü çıkınca dosya kalkar")
+
+    def test_claude_calistir_akista_son_araci_yazar(self) -> None:
+        with tempfile.TemporaryDirectory() as d:
+            betik = Path(d) / "sahte.py"
+            betik.write_text(
+                "import json,sys\nsys.stdin.read()\n"
+                "print(json.dumps({'type':'assistant','message':{'content':[{'type':'tool_use','name':'Grep'}]}}))\n"
+                "print(json.dumps({'type':'result','result':'durum: bitti'}))\n",
+                encoding="utf-8",
+            )
+            import sys
+
+            with mock.patch.dict(os.environ, {"YH_CLAUDE": f'"{sys.executable}" "{betik}"'}):
+                rc, cikti = kos.claude_calistir(self.ayar, "istem", "sonnet", "medium")
+        self.assertEqual(rc, 0)
+        self.assertIn("durum: bitti", kos._ozet(cikti))
+        self.assertEqual(kos.canli_oku(self.ayar)["surucu"]["arac"], "Grep")
+
     def test_sur_gercek_surec_sahte_claude(self) -> None:
         import os
         import sys
@@ -315,11 +525,61 @@ class KosTesti(KasaTesti):
             satir = gunluk.read_text(encoding="utf-8").splitlines()
             self.assertEqual(len(satir), 2, satir)
             self.assertTrue(
-            satir[0].startswith("-p --output-format stream-json --verbose --model sonnet --effort medium|[ctx:atla]~P"),
+            satir[0].startswith(
+                "-p --output-format stream-json --verbose --model sonnet --effort medium --permission-mode auto|[ctx:atla]~P"
+            ),
             satir[0],
         )
             self.assertIn("deneme kapanmadı", son)
 
+
+    def _git(self, *a: str) -> str:
+        import subprocess
+
+        r = subprocess.run(["git", *a], cwd=self.ayar.kok, capture_output=True, text=True, encoding="utf-8", check=True)
+        return r.stdout.strip()
+
+    def test_sur_gece_dali_madde_basi_commit(self) -> None:
+        """MOT-KOS-13 (K-0036): kos sur yh/gece-TARİH dalı açar; her TAMAM madde tek commit (madde adı + kanıt), yalnız
+        madde sırasında değişen dosyalar; önceden kirli dosya girmez; push yok; rapor dal + commit listesini verir."""
+        self._git("init", "-q", "-b", "main")
+        self._git("config", "user.email", "t@t")
+        self._git("config", "user.name", "t")
+        self._git("add", "-A")
+        self._git("commit", "-q", "-m", "ilk")
+        (self.ayar.kok / "kirli.txt").write_text("önceden\n", encoding="utf-8")
+        yazilan = {self.bir: "bir.txt", self.iki: "iki.txt"}
+
+        def sahte(ayar, istem, model, efor):  # type: ignore[no-untyped-def]
+            kimlik = self.bir if f"PAKET {self.kod(self.bir)}" in istem else self.iki
+            (ayar.kok / yazilan[kimlik]).write_text("iş\n", encoding="utf-8")
+            islem.bitti(ayar, kimlik, "test 1/1")
+            return 0, "durum: bitti"
+
+        kos.sur(self.ayar, calistir=sahte, saat=lambda: 1_790_000_000.0)
+        dal = self._git("rev-parse", "--abbrev-ref", "HEAD")
+        self.assertTrue(dal.startswith("yh/gece-2026-"), dal)
+        kayit = self._git("log", "--format=%s", "main..HEAD").splitlines()
+        self.assertEqual(len(kayit), 2, kayit)
+        self.assertIn(self.kod(self.bir), kayit[1])
+        self.assertIn("kanıt: test 1/1", self._git("log", "-1", "--format=%B", "HEAD~1"))
+        ilk = self._git("show", "--name-only", "--format=", "HEAD~1").splitlines()
+        self.assertIn("bir.txt", ilk)
+        self.assertNotIn("iki.txt", ilk)
+        tum = self._git("diff", "--name-only", "main", "HEAD").splitlines()
+        self.assertNotIn("kirli.txt", tum, "madde öncesi değişiklik commit'e girmez")
+        self.assertIn("kirli.txt", self._git("status", "--porcelain"))
+        self.assertEqual(self._git("remote"), "", "push yok")
+        rapor = kos.rapor_yolu(self.ayar).read_text(encoding="utf-8")
+        self.assertIn(f"Gece dalı: {dal}", rapor)
+        self.assertEqual(rapor.count("- Commit: "), 2)
+        kos.sur(self.ayar, calistir=sahte)
+        self.assertEqual(self._git("rev-parse", "--abbrev-ref", "HEAD"), dal, "gece dalındaysa yeni dal açılmaz")
+
+    def test_sur_gece_dali_kapali_ya_da_git_yok(self) -> None:
+        self.assertIsNone(kos.gece_dali(self.ayar), "git deposu değil: sessiz")
+        self._git("init", "-q", "-b", "main")
+        self.assertIsNone(kos.gece_dali(self.ayar), "commit yok (HEAD yok): sessiz")
 
 if __name__ == "__main__":
     unittest.main()

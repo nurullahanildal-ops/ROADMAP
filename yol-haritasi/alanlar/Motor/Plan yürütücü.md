@@ -88,15 +88,21 @@ Amaç: Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar dur
   - oncelik:: P1
   - dosyalar:: motor/yolharitasi/kos.py,motor/yolharitasi/devir.py,skills/yh/reference/kos.md
   - kanit:: test 167/167 (4 yeni limit testi), ruff + mypy temiz / dosya: motor/yolharitasi/kos.py, skills/yh/reference/kos.md, tests/test_kos.py
-- [ ] **13** Gece dalı: kişi yokken yapılan iş ayrı bir dalda yürür, her madde ayrı commit olur, push yapılmaz; sabah kişi dalı inceleyip birleştirir [id:: mot-kos-13] ^mot-kos-13
+- [x] **13** Gece dalı: kişi yokken yapılan iş ayrı bir dalda yürür, her madde ayrı commit olur, push yapılmaz; sabah kişi dalı inceleyip birleştirir [id:: mot-kos-13] ^mot-kos-13
   - kabul:: kos sur gözetimsizde yh/gece-TARİH dalı açar, her TAMAM maddede tek commit (mesajda madde adı + kanıt); push yok; sabah raporu dal adını ve commit listesini verir; testli
   - boyut:: M
   - oncelik:: P1
   - kisi:: §8
   - dosyalar:: motor/yolharitasi/kos.py,skills/yh/reference/kos.md
-  - soru:: MOT-KOS-13 kişi onayı bekliyor (kapı: kişi (§8)); verilirse maddeye `onay:: kisi` yazılır
+  - soru:: MOT-KOS-13 kabulü her TAMAM maddede otomatik commit istiyor; K-0030 cevabın 'otomatik commit yok, commit her seferinde kişiye sorulur' diyor. Çelişki: kabul nasıl değişsin?
   - sorun:: S-0003
-  - karar:: K-0030
+  - karar:: K-0036
+  - onay:: kisi
+  - secenek:: gece dalı açılır, commit yok; sabah raporu dal adı + madde başına değişen dosyalar + hazır commit mesajı verir; kişi onaylayınca 'yh kos commit' maddeleri tek tek commit eder
+  - secenek:: kabul olduğu gibi: sürücü dalda otomatik commit atar (K-0030 değişir)
+  - secenek:: madde iptal
+  - oneri:: gece dalı açılır, commit yok; sabah raporu dal adı + madde başına değişen dosyalar + hazır commit mesajı verir; kişi onaylayınca 'yh kos commit' maddeleri tek tek commit eder
+  - kanit:: test 196/196 (test_sur_gece_dali_madde_basi_commit, test_sur_gece_dali_kapali_ya_da_git_yok) · ruff temiz · mypy temiz · dosya: motor/yolharitasi/kos.py (gece_dali, madde_degisenleri, madde_commit, rapor), skills/yh/reference/kos.md
 - [x] **14** Yazma sınırı denetimi: alt ajan yalnız maddenin dosyalarına yazdı mı, motor sonucu kaydederken değişen dosyalara bakar [id:: mot-kos-14] ^mot-kos-14
   - kabul:: kos kaydet değişen dosyaları maddenin dosyalar listesiyle karşılaştırır (yeni test dosyası serbest); dışına yazılmışsa TEKRAR, ikincide sorun; testli
   - boyut:: S
@@ -123,9 +129,39 @@ Amaç: Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar dur
   - dosyalar:: motor/yolharitasi/kos.py, tests/test_kos.py
   - bulundu:: yay-her-2a
   - kanit:: test 176/176 (test_kos.test_sur_ana_oturum_baglamina_bakmaz); ruff + mypy temiz
-- [ ] **19** kos sur soru açılınca durmaz: madde [?] kalır, zincir başka hazır maddeyle sürer; DUR yalnız hazır madde kalmayınca [id:: mot-kos-19] ^mot-kos-19
+- [x] **19** kos sur soru açılınca durmaz: madde [?] kalır, zincir başka hazır maddeyle sürer; DUR yalnız hazır madde kalmayınca [id:: mot-kos-19] ^mot-kos-19
   - kabul:: sur'da kaydet 'soru' sonrası sonraki maddeye geçer (test)
   - boyut:: S
   - oncelik:: P1
   - dosyalar:: motor/yolharitasi/kos.py, tests/test_kos.py
   - bulundu:: yay-her-2h
+  - kanit:: test 188/188
+- [ ] **20** Kesintisiz kos: kişi yokken plan bitene ya da kişi gerekene kadar sürer (F-0005) [id:: mot-kos-20] ^mot-kos-20
+  - kaynak:: [[F-0005 Kesintisiz kos bağlam devri sağlam, sürücü kendini]]
+  - [x] **20a** Bağlam ölçümü oturuma bağlı: sürücü alt oturumları (YH_KOS_SURUCU=1) baglam.json yazmaz; SessionStart yeni oturumda sıfırlar; MOT-KOS-3'ü kapatır (test) [id:: mot-kos-20a] ^mot-kos-20a
+    - kaynak:: [[F-0005 Kesintisiz kos bağlam devri sağlam, sürücü kendini]]
+    - kanit:: test 198/198 (test_baglam_canli_olcum_oturuma_bagli, test_esik_sonrasi_ilk_madde_bitince_devret, test_bitis_token_olcer_surucu_yazmaz) · ruff/mypy temiz · dosya: motor/yolharitasi/devir.py, motor/yolharitasi/kanca.py, motor/yolharitasi/katman.py, tests/ornek.py · SessionStart sıfırlama yerine oturum kimliği denetimi
+  - [ ] **20b** Sürücü kendini tazeler: tur sonunda motor kodu değiştiyse kos sur yeni süreçte yeniden başlar, eski kodla sürmez (test) [id:: mot-kos-20b] ^mot-kos-20b
+    - kaynak:: [[F-0005 Kesintisiz kos bağlam devri sağlam, sürücü kendini]]
+  - [x] **20c** Ölü sürücü: devret son kos_devret pid'i yaşamıyorsa kos_sur_bitti yazıp yeniden başlatır, --zorla gerekmez (test) [id:: mot-kos-20c] ^mot-kos-20c
+    - kaynak:: [[F-0005 Kesintisiz kos bağlam devri sağlam, sürücü kendini]]
+    - kanit:: test 198/198 (test_olu_surucu_zorla_istemez) · dosya: motor/yolharitasi/kos.py (yasiyor, devret canli=) · ruff/mypy temiz
+  - [ ] **20d** Uyku engeli: kos sur çalışırken Windows sistem uykusu SetThreadExecutionState ile engellenir, bitince bırakılır (test: sahte çağrı) [id:: mot-kos-20d] ^mot-kos-20d
+    - kaynak:: [[F-0005 Kesintisiz kos bağlam devri sağlam, sürücü kendini]]
+  - [ ] **20e** Telefon bildirimi: kos sur durunca ve soru açılınca ntfy konusuna kısa ileti; konu [kos] ntfy_konu, yoksa sessiz; ağ kişi onayıyla (test: sahte gönderici) [id:: mot-kos-20e] ^mot-kos-20e
+    - kaynak:: [[F-0005 Kesintisiz kos bağlam devri sağlam, sürücü kendini]]
+  - [ ] **20f** Hazır madde kalmayınca rapor + dur (K-0033): gece_raporu ilk satırı bekleyen soru sayısı ve ilk soru (test) [id:: mot-kos-20f] ^mot-kos-20f
+    - kaynak:: [[F-0005 Kesintisiz kos bağlam devri sağlam, sürücü kendini]]
+  - [ ] **20g** Kurulum eski komutu bildirir: kur_kullanici.py kurulu commands/yh*.md depodakinden farklıysa listeler, üstüne yazmaz (test) [id:: mot-kos-20g] ^mot-kos-20g
+    - kaynak:: [[F-0005 Kesintisiz kos bağlam devri sağlam, sürücü kendini]]
+- [ ] **21** Kos canlı durum: durum satırında hangi madde, kim yürütüyor, sürücü canlı mı (F-0008) [id:: mot-kos-21] ^mot-kos-21
+  - kaynak:: [[F-0008 Kos canlı durum durum satırında ne çalışıyor]]
+  - [x] **21a** Canlı durum dosyası _durum/kos_canli.json: kos sonraki yazar (madde, model, yürütme yeri, başlangıç), kaydet temizler, sur pid ve son aracı yazar; bayatlık denetimi (test) [id:: mot-kos-21a] ^mot-kos-21a
+    - kaynak:: [[F-0008 Kos canlı durum durum satırında ne çalışıyor]]
+    - kanit:: kos.py: canli_madde/temizle/surucu/arac/bayat + akışlı claude_calistir; test_kos +6 test; unittest 206 OK, ruff temiz, mypy temiz
+  - [ ] **21b** yh durum-satiri: statusLine için tek satır (kos ▶ madde · alt ajan model · süre · son araç / kos ✖ durdu / yh yüzde · sıradaki); ağ yok, hızlı (test) [id:: mot-kos-21b] ^mot-kos-21b
+    - kaynak:: [[F-0008 Kos canlı durum durum satırında ne çalışıyor]]
+  - [ ] **21c** Kurulum: kur_kullanici.py statusLine ayarını kişiye sorarak ekler, var olanın üstüne yazmaz (test) [id:: mot-kos-21c] ^mot-kos-21c
+    - kaynak:: [[F-0008 Kos canlı durum durum satırında ne çalışıyor]]
+  - [ ] **21d** yh kos durum aynı dosyayı kullanır: sürücü canlı mı, şu anki madde, süre (test) [id:: mot-kos-21d] ^mot-kos-21d
+    - kaynak:: [[F-0008 Kos canlı durum durum satırında ne çalışıyor]]

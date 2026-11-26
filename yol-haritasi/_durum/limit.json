@@ -1,12 +1,12 @@
 {
- "okundu": 1795728886.3508122,
+ "okundu": 1795729034.286688,
  "limitler": {
   "five_hour": {
    "utilization": 98.0,
    "resetsAt": 1795734600.0
   },
   "seven_day": {
-   "utilization": 80.0,
+   "utilization": 81.0,
    "resetsAt": 1796162400.0
   }
  }

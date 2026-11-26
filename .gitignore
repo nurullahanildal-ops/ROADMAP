@@ -7,3 +7,5 @@ __pycache__/
 .kilit
 .yolharitasi/
 yol-haritasi/_durum/baglam.json
+yol-haritasi/_durum/kos_canli.json
+yol-haritasi/_durum/kos_canli.json.*.tmp
