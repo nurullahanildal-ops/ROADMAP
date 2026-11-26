@@ -798,6 +798,51 @@ class KosTesti(KasaTesti):
         self.assertIn("kapanış: yh bitti", kos.paket(self.ayar, h, h.madde(kimlik)), "kapanış satırı kesilmez")
         self.assertIn("bağlam fikir:", kos.paket(self.ayar, h, h.madde(kimlik)))
 
+    def test_buyuk_madde_once_bolunur(self) -> None:
+        from yolharitasi import olay
+
+        buyuk = islem.ekle(
+            self.ayar, "BE-KOS", "Büyük iş", alanlar={"boyut": "L", "kabul": "hepsi çalışır", "dosyalar": "a.py,b.py"}
+        )
+        islem.bitti(self.ayar, self.bir, "test 1/1")
+        islem.bitti(self.ayar, self.iki, "test 1/1")
+        p = kos.sonraki(self.ayar)
+        self.assertTrue(p.startswith(f"PAKET {self.kod(buyuk)}"), p)
+        self.assertIn("BÖL", p)
+        self.assertIn("kabul: hepsi çalışır", p)
+        self.assertIn("dosyalar: a.py,b.py", p)
+        self.assertIn("--ust", p)
+        self.assertEqual(self.harita().madde(buyuk).kutu, " ", "bölme paketi maddeyi başlatmaz")
+        self.assertEqual(sum(1 for k in olay.oku(self.ayar.durum_dizini) if k.get("olay") == "kos_bol"), 1)
+
+    def test_bol_nedeni_boyut_olcum_ve_tek_sefer(self) -> None:
+        from yolharitasi import olay
+
+        h = self.harita()
+        self.assertIsNone(kos.bol_nedeni(self.ayar, h.madde(self.bir)))
+        olay.yaz(self.ayar.durum_dizini, "kos_deneme", id=self.bir, arac=kos.ARAC_SINIRI)
+        self.assertIsNone(kos.bol_nedeni(self.ayar, h.madde(self.bir)), "sınırın kendisi bölmez")
+        olay.yaz(self.ayar.durum_dizini, "kos_deneme", id=self.bir, arac=kos.ARAC_SINIRI + 1)
+        self.assertIn("26 araç", str(kos.bol_nedeni(self.ayar, h.madde(self.bir))))
+        olay.yaz(self.ayar.durum_dizini, "kos_bol", id=self.bir, neden="x")
+        self.assertIsNone(kos.bol_nedeni(self.ayar, h.madde(self.bir)), "bir kez denenir")
+
+    def test_bolme_sonucu_bolundu_ya_da_bolunmedi(self) -> None:
+        from yolharitasi import olay
+
+        olay.yaz(self.ayar.durum_dizini, "kos_bol", id=self.bir, neden="boyut L")
+        k = kos.kaydet(self.ayar, self.bir, "durum: bolunmedi", {"arac": 3, "token": 10})
+        self.assertTrue(k.startswith("BÖLÜNMEDİ"), k)
+        self.assertEqual(kos.denemeler(self.ayar, self.bir), 0, "bölünmeme deneme sayılmaz")
+        olay.yaz(self.ayar.durum_dizini, "kos_bol", id=self.bir, neden="boyut L")
+        a = islem.ekle(self.ayar, "BE-KOS", "Alt a", ust=self.bir, alanlar={"kabul": "a ölçülür", "dosyalar": "a.py"})
+        islem.ekle(self.ayar, "BE-KOS", "Alt b", ust=self.bir, bagimli=[a])
+        k = kos.kaydet(self.ayar, self.bir, "bölündü", {"arac": 3, "token": 10})
+        self.assertTrue(k.startswith("BÖLÜNDÜ"), k)
+        self.assertEqual(kos.denemeler(self.ayar, self.bir), 0)
+        self.assertEqual(self.harita().madde(a).alanlar.get("kabul"), ["a ölçülür"], "alt madde kabul taşır")
+        self.assertEqual(self.harita().madde(a).alanlar.get("dosyalar"), ["a.py"])
+
 
 if __name__ == "__main__":
     unittest.main()

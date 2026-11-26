@@ -78,6 +78,10 @@ kalmaz (her oturum taze). `TEKRAR`da model / efor `kaydet` çıktısındaki değ
 - Sohbet içi alt ajan: `kaydet`, `CLAUDE_CODE_SESSION_ID` oturumunun `<oturum>/subagents/*.jsonl` dosyalarından, madde başladıktan sonra yazılanları toplar.
 - Okunamazsa olaya `olcum: ölçülemedi` yazılır; sayı uydurulmaz. DOĞRULANMADI: `subagents/` dizin yolu ve satır biçimi gerçek kayıtla sınanmadı (testte sahte kayıt); `result.usage` toplamı gerçek çıktıyla karşılaştırılmadı.
 
+## Büyük madde önce bölünür (MOT-KOS-23e)
+
+`kos sonraki`, yaprak madde `boyut:: L` ise ya da önceki ölçümünde (`kos_kaydet` / `kos_deneme`) `arac` > 25 ise önce `görev: BÖL …` paketi verir (madde başlatılmaz, `kos_bol` olayı yazılır; bir madde bir kez bölünmeye çalışılır). Alt ajan kod yazmaz: `yh ekle - "<başlık>" --ust <ID> --kabul … --dosyalar … --boyut S|M` ile 2-4 alt madde yazar (kabul + dosyalar taşır, ≤ 20 çağrılık) ve `yh kos kaydet <ID> --ozet "bölündü: …"` der. `kaydet`: alt madde varsa `BÖLÜNDÜ` (alt maddeler sürer), yoksa `BÖLÜNMEDİ` (deneme sayılmaz, sonraki paket maddenin kendisi). Gözetimsiz sürücü (`kos sur`) aynı paketi kullanır; `BÖLÜNDÜ` / `BÖLÜNMEDİ` zinciri durdurmaz.
+
 ## Durma
 
 `kisi::`, §8 onayı, korunan yol, kişi kategorisi, plan / dal / kod kapısı, süzgeçten SOR (`[?]`), ikinci başarısız deneme,

@@ -28,6 +28,7 @@ from .harita import Harita
 PAKET_SINIRI = 4096
 BAGLAM_SINIRI = 1400
 DENEME_SINIRI = 2
+ARAC_SINIRI = 25  # 23a ölçümünde bu kadar araç çağrısını aşan madde türü bölünür (MOT-KOS-23e)
 
 
 def esik(ayar: Ayar) -> int:
@@ -304,6 +305,47 @@ def baglam(ayar: Ayar, h: Harita, m: Madde) -> list[str]:
             break
         sonuc.append(s)
     return sonuc
+
+
+def bol_nedeni(ayar: Ayar, m: Madde) -> str | None:
+    """Yaprak madde bölünmeli mi: `boyut:: L` ya da önceki ölçümde `arac` > ARAC_SINIRI. Bir madde bir kez bölünmeye
+    çalışılır (`kos_bol` olayı); bölünmediyse normal paketle sürer, döngü yok."""
+    from . import olay
+
+    if not m.yaprak or m.kutu not in (" ", "/"):
+        return None
+    neden = "boyut L" if m.deger("boyut") == "L" else None
+    for k in olay.oku(ayar.durum_dizini):
+        if k.get("id") != m.id:
+            continue
+        if k.get("olay") == "kos_bol":
+            return None
+        a = k.get("arac")
+        if neden is None and k.get("olay") in ("kos_kaydet", "kos_deneme") and isinstance(a, int) and a > ARAC_SINIRI:
+            neden = f"önceki ölçüm {a} araç çağrısı > {ARAC_SINIRI}"
+    return neden
+
+
+def bol_paketi(ayar: Ayar, h: Harita, m: Madde, neden: str, oturum: str = "") -> str:
+    """Bölme paketi: alt ajan yalnız a / b / c alt maddelerini yazar (kabul + dosyalar taşır), kod yazmaz."""
+    model, efor = model_efor(efor_sec(ayar, h, m).kademe)
+    st = [
+        f"PAKET {m.kod}",
+        f"model: {model} · efor: {efor} (bölme: {neden})",
+        yurut_satiri(model, efor, oturum),
+        f"görev: BÖL {m.kod} ({m.baslik[:160]}). Maddeyi YAPMA, kod yazma; yalnız 2-4 alt madde yaz.",
+        f"yer: {h.yol_adi(m)} · not: {m.alan.yol.relative_to(ayar.kok).as_posix()}#^{m.blok or m.id}",
+    ]
+    for ad in ("kabul", "dosyalar", "dogrulama", "kaynak"):
+        for v in m.alanlar.get(ad, []):
+            st.append(f"{ad}: {v}")
+    st += [
+        "bölme kuralı: her alt madde ≤ 20 araç çağrısına sığar (tek iş, en çok 1-2 dosya); sırayla bağımlı (--dependsOn).",
+        f'komut: yh ekle - "<alt başlık>" --ust {m.kod} --kabul "<ölçülür kabul>" --dosyalar "<yol,yol>" --boyut S|M'
+        " (alt maddelerin kabul / dosyaları ana maddeninkini örter)",
+        f"kapanış: yh kos kaydet {m.kod} --ozet 'bölündü: <alt kodlar>' (yh bitti DEĞİL; ana madde alt maddelerle kapanır)",
+    ]
+    return "\n".join(st)
 
 
 def paket(ayar: Ayar, h: Harita, m: Madde, oturum: str = "") -> str:
@@ -627,6 +669,14 @@ def sonraki(
         return _dur(f"{m.kod}: {neden}")
     if denemeler(ayar, m.id) >= DENEME_SINIRI:
         return _dur(f"{m.kod}: {DENEME_SINIRI} deneme kapanmadı (yh sorunlar)")
+    if nedeni := bol_nedeni(ayar, m):  # büyük yaprak önce bölünür; alt ajan yalnız alt madde yazar
+        from . import olay
+
+        olay.yaz(ayar.durum_dizini, "kos_bol", id=m.id, neden=nedeni)
+        taban_al(ayar, m.id)
+        model, efor = model_efor(efor_sec(ayar, h, m).kademe)
+        canli_madde(ayar, m, model, efor, "bu sohbet" if oturum and oturum.lower() == model else "alt ajan", saat)
+        return bol_paketi(ayar, h, m, nedeni, oturum)
     if baslat and m.kutu == " ":
         m = islem.basla(ayar, m.id, otomatik=True)
         h = Harita.yukle(ayar)
@@ -736,6 +786,33 @@ def son_olcum(ayar: Ayar) -> tuple[str, dict[str, Any]] | None:
     return None
 
 
+def _bolme_sonucu(ayar: Ayar, h: Harita, m: Madde, ozet: str, olcum: dict[str, object]) -> str | None:
+    """Bölme paketinin sonucu (son `kos_bol` sonrası kayıt yok): alt madde yazıldıysa BÖLÜNDÜ, yazılmadıysa BÖLÜNMEDİ
+    (deneme sayılmaz; sonraki paket maddenin kendisi). Bölme turu değilse None."""
+    from . import olay
+
+    bekleyen = False
+    for k in olay.oku(ayar.durum_dizini):
+        if k.get("id") != m.id:
+            continue
+        if k.get("olay") == "kos_bol":
+            bekleyen = True
+        elif k.get("olay") in ("kos_kaydet", "kos_deneme"):
+            bekleyen = False
+    if not bekleyen or h.etkin(m) in BITMIS:
+        return None
+    ozet = " ".join(ozet.split())[:400]
+    v = _taban_oku(ayar)
+    if v.pop(m.id, None) is not None:
+        _taban_yaz(ayar, v)
+    if m.yaprak:
+        olay.yaz(ayar.durum_dizini, "kos_kaydet", id=m.id, sonuc="bolunmedi", ozet=ozet or None, **olcum)
+        return f"BÖLÜNMEDİ {m.kod}: alt madde yazılmadı; sonraki paket maddenin kendisi"
+    cocuklar = ", ".join(c.kod for c in h.maddeler.values() if c.ust is m)
+    olay.yaz(ayar.durum_dizini, "kos_kaydet", id=m.id, sonuc="bolundu", ozet=ozet or None, **olcum)
+    return f"BÖLÜNDÜ {m.kod} · alt maddeler: {cocuklar or '-'}"
+
+
 def kaydet(ayar: Ayar, kimlik: str, ozet: str = "", kullanim: dict[str, int] | None = None) -> str:
     """Alt ajanın işini doğrular: madde kanıtla kapandıysa TAMAM. Değilse deneme sayılır; ikinci başarısızlıkta engel sorunu
     açılır (efor sonraki denemede +1, `devir.efor_sec`) ve DUR. Soru açıldıysa ([?]) DUR."""
@@ -749,6 +826,9 @@ def kaydet(ayar: Ayar, kimlik: str, ozet: str = "", kullanim: dict[str, int] | N
         kullanim = alt_ajan_kullanim(ayar, float(bas) if isinstance(bas, int | float) else None)
     olcum = _olcum_alani(kullanim)
     canli_temizle(ayar)
+    bolme = _bolme_sonucu(ayar, h, m, ozet, olcum)
+    if bolme:
+        return bolme
     ozet = " ".join(ozet.split())[:400]
     durum = h.etkin(m)
     ihlal = yazma_ihlali(ayar, m) if durum in ("x", "/", " ") else []

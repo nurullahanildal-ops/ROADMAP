@@ -203,11 +203,12 @@ Amaç: Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar dur
     - oncelik:: P0
     - dosyalar:: motor/yolharitasi/kos.py,tests/test_kos.py,skills/yh/reference/kos.md
     - kanit:: test 236/236 (yeni: test_paket_baglami_fikir_tasarim_ve_fonksiyon_yeri: fikir özeti, TASARIM § özeti, fonksiyon yeri, paket ≤ 4096, kapanış satırı kesilmez); ruff + mypy temiz; gerçek MOT-KOS-23d paketi 1936 B (önce 1107 B), bağlam fikir + TASARIM + yerler satırı taşır; dosya: motor/yolharitasi/kos.py, tests/test_kos.py, skills/yh/reference/kos.md. DOĞRULANMADI: gerçek maddede 23a ölçümüyle okuma çağrısı / girdi token'ı önce-sonra (ağ + maliyet, kişi başlatır). Not: fikirden seçilen § en çok anılana göre; F-0003 için §8/§9 seçti, §26 değil
-  - [ ] **23e** Büyük madde önce bölünür: boyut:: L ya da 23a ölçümünde 25 çağrıyı aşmış türdeki yaprak madde için kos sonraki önce 'böl' paketi verir (alt ajan yalnız a/b/c alt maddeleri yazar, kod yazmaz), sonra alt maddeler sürer [id:: mot-kos-23e] [dependsOn:: mot-kos-23a] ^mot-kos-23e
+  - [x] **23e** Büyük madde önce bölünür: boyut:: L ya da 23a ölçümünde 25 çağrıyı aşmış türdeki yaprak madde için kos sonraki önce 'böl' paketi verir (alt ajan yalnız a/b/c alt maddeleri yazar, kod yazmaz), sonra alt maddeler sürer [id:: mot-kos-23e] [dependsOn:: mot-kos-23a] ^mot-kos-23e
     - kabul:: böl paketi testli; bölünen maddenin alt maddeleri kabul / dosyalar taşır; gözetimsiz kipte de çalışır
     - boyut:: M
     - oncelik:: P0
     - dosyalar:: motor/yolharitasi/kos.py,tests/test_kos.py,skills/yh/reference/kos.md
+    - kanit:: test 239/239, 3 yeni (böl paketi, bol_nedeni boyut/ölçüm/tek sefer, BÖLÜNDÜ/BÖLÜNMEDİ); ruff + mypy temiz; motor/yolharitasi/kos.py tests/test_kos.py skills/yh/reference/kos.md
   - [ ] **23f** Sıcak tekrar: sohbet içi zincirde TEKRAR geldi ve model değişmiyorsa yeni alt ajan açılmaz, SendMessage ile aynı ajana devam edilir (dosyaları yeniden okumaz); model değişiyorsa yeni ajan [id:: mot-kos-23f] ^mot-kos-23f
     - kabul:: kaydet çıktısı TEKRAR satırında 'devam: aynı ajan | yeni ajan' yazar; kos.md ve commands/yh-kos.md bunu izler; testli
     - boyut:: S
