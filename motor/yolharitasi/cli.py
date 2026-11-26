@@ -83,13 +83,13 @@ def _ayristirici() -> argparse.ArgumentParser:
     k = alt.add_parser(
         "yarim",
         help="yarım proje hattı: agac = var olanı ağaca dök (MOT-BAS-2d) · mimari = amaç ↔ mimari özeti (MOT-BAS-10a)"
-        " · backend = backend denetimi (MOT-BAS-10b)",
+        " · backend = backend denetimi (MOT-BAS-10b) · yapi = dosya yapısı ↔ çekirdek (MOT-BAS-10c)",
     )
-    k.add_argument("eylem", choices=("agac", "mimari", "backend"))
-    k.add_argument("--uygula", action="store_true", help="agac / backend: haritaya yaz (yoksa yalnız göster)")
+    k.add_argument("eylem", choices=("agac", "mimari", "backend", "yapi"))
+    k.add_argument("--uygula", action="store_true", help="agac / backend / yapi: haritaya yaz (yoksa yalnız göster)")
     k.add_argument("--fikir", action="store_true", help="mimari: konu: mimari fikir kartı aç (benzer projeler, §21.2)")
-    k.add_argument("--dugum", help="backend --uygula: bulguların bulunduğu madde (bulundu::, sorun bu maddeye)")
-    k.add_argument("--alan", help="backend --uygula: dalı bulunamayan bulgunun alanı (yoksa düğümün alanı)")
+    k.add_argument("--dugum", help="backend / yapi --uygula: bulguların bulunduğu madde (bulundu::, sorun bu maddeye)")
+    k.add_argument("--alan", help="backend / yapi --uygula: dalı bulunamayan bulgunun alanı (yoksa düğümün alanı)")
     k = alt.add_parser("ayarla", help="küçük yeniden planlama: madde alanı yaz (günlüğe nedenle)")
     k.add_argument("id")
     k.add_argument("alan")
@@ -681,6 +681,11 @@ def _calistir(a: argparse.Namespace, ayar: Ayar) -> int:
             from . import backend
 
             print(backend.calistir(ayar, a.uygula, a.dugum, a.alan))
+            return 0
+        if a.eylem == "yapi":
+            from . import yapi
+
+            print(yapi.calistir(ayar, a.uygula, a.dugum, a.alan))
             return 0
         if a.eylem == "mimari":
             from . import mimari

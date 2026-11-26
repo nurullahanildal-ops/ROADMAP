@@ -256,3 +256,19 @@ API `uygulanmaz`, hata / test / gizli bilgi / SQL yine taranır.
 - **Haritaya:** sorun → `yh sorun <dugum> --tur engel --cozum yeni` (önce kırığı onar: düğüm `[!]`, P0 çözüm maddesi);
   madde → `bulundu:: <dugum>`, `not::` kanıt + öneri, `dosyalar::`. Alan: ilk dosyanın dalına ait alan notu (MOT-BAS-2d
   `yol:`). Her madde `ice:: denetim:backend:…`; yeniden çalışınca yalnız eksik. Büyük değişikliğin kişiye gitmesi MOT-BAS-10d.
+
+## Mimari denetim 3/3: dosya yapısı (MOT-BAS-10c)
+
+`yh yarim yapi` salt okuma; `--uygula --dugum <ID>` bulguları `bulundu:: <ID>` madde olarak yazar (`--alan KOD` backend gibi).
+Çekirdek: dosya düzeni aşamasının klasör listesi (MOT-BAS-1h; projenin `[[duzen]]`'i, yoksa şablon: src, tests, docs, scripts).
+
+- **Karşılaştırma:** her çekirdek `var`, `eşdeğer` (src: lib, app, … ya da kod taşıyan üst klasör; tests: test, spec,
+  `__tests__`; docs: doc; scripts: bin, tools) ya da `yok`. Var olan ad korunur: yeniden adlandırma önerilmez (değişim maliyeti).
+- **Bulgular:** kökte ≥ 5 kod dosyası (yapılandırma ve test hariç) **büyük** (`kisi:: karar`, onaysız sıraya girmez);
+  kökte ≥ 2 test ya da ≥ 3 betik; aynı işe iki klasör (`test/` + `tests/`); > 20 kod dosyası ve belge klasörü yok; kökte
+  > 25 dosya; README yok; git var, `.gitignore` yok; CLAUDE.md yok ya da eksik (yh bloğu, test komutu, çekirdek klasör adı);
+  git'te üretilen dosya (`__pycache__`, `node_modules`, `dist`, `*.pyc` …). Test dosyası hiç yoksa burada değil, backend Test.
+- **Çekirdek önerisi:** her çekirdek için `var` / `eşdeğer: … (ad korunur)` / `aç` (bulgu gerektiriyorsa) / `gerek yok
+  (şimdilik)`, ardından projeye özgü kod klasörleri `kalır`. Claude bunu amaçla tartıp gerekçeli öneri olarak sunar.
+- **Haritaya:** alan = ilk dosyanın dal notu (MOT-BAS-2d `yol:`, kök dosyası kök dalına), dosyasız bulgu düğümün alanına.
+  `ice:: denetim:yapi:…`; yeniden çalışınca yalnız eksik. Büyük bulgunun tek turda kişiye sorulması MOT-BAS-10d.

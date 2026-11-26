@@ -1085,6 +1085,12 @@ Kod yazılmadan önce yapılacak her şey sırayla, Claude'un sorularıyla kurul
   altı başlık (katmanlar, veri, API, hata, test, gizli bilgi; backend yoksa ilk üçü `uygulanmaz`). Bulgu `sorun` (git'teki
   gizli dosya, kodda gizli bilgi, SQL dize birleştirme: düğüme `engel` + P0 çözüm) ya da `madde` (`bulundu:: <ID>`, dalın alanı);
   `ice:: denetim:backend:…` ile yeniden çalışınca eklemez. Gizli değer hiçbir çıktıya yazılmaz.
+  **Mimari denetim 3/3: dosya yapısı** (MOT-BAS-10c): `yh yarim yapi [--uygula --dugum <ID> [--alan KOD]]` klasörleri dosya
+  düzeni çekirdeğiyle (MOT-BAS-1h `[[duzen]]`) karşılaştırır: her çekirdek `var` / `eşdeğer` (başka adla: `test/`, `lib/`, kod
+  taşıyan klasör) / `yok`. Bulgular: kökte dağınık kod (**büyük**: taşıma içe aktarmaya dokunur, `kisi:: karar`), kökte test /
+  betik, aynı işe iki klasör, büyük projede belge klasörü yok, kalabalık kök, README / `.gitignore` yok, CLAUDE.md yok ya da
+  eksik (§12: yh bloğu, komutlar, klasörler), git'te üretilen dosya. Çıktının sonunda çekirdek önerisi (klasör iskeleti
+  taslağı): var olan ad korunur, yalnız gereken çekirdek açılır. Madde `bulundu:: <ID>`, `ice:: denetim:yapi:…`.
 - **Faz = kilometre taşı** (K-0008): faz zaman ekseni, dal konu ekseni. `yh kilometre "<ad>" --hedef … --bitti … --sira N --kapi
   sirali|serbest` not açar; madde (ya da üstü) `kilometre::` taşır, yoksa alanınki geçerlidir. Sıralı kilometrenin maddesi, daha küçük
   sıralı kilometre bitmeden başlamaz (`sira.faz_kapisi`).
