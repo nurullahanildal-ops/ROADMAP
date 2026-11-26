@@ -23,7 +23,7 @@ DEFTER = """# Defter
 ## Kapalı istekler (sıkıştırılmış)
 
 - **R-106 (2026-11-25, DEV-0022)** — Eski karar yolu kapalı (`af9de72`)
-- **R-103 (2026-11-24)** — VAREZ envanteri
+- **R-103 (2026-11-24)** — Proje envanteri
 """
 
 PLAN = """# R-200 Plan

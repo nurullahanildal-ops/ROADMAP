@@ -150,6 +150,20 @@ class DosyaTesti(KasaTesti):
         with self.assertRaises(YhHata):
             m.yer("arastirma", "F-0001", "../kaçak")
 
+    def test_komut_adaptoru_ve_bilinmeyen_motor(self) -> None:
+        yol = self.kok / ".yolharitasi.toml"
+        eski = yol.read_text(encoding="utf-8")
+
+        def yaz(ek: str) -> None:
+            yol.write_text(eski.replace('kok = "veri"', ek + "\nkok = \"veri\""), encoding="utf-8", newline="\n")
+
+        for motor in ("komut", "bilinmeyen"):
+            yaz(f'motor = "{motor}"')
+            with self.assertRaises(YhHata):  # komut tanımsız / bilinmeyen motor
+                dosya.motor(self.ayar)._komut()  # type: ignore[attr-defined]
+        yaz('motor = "komut"\nkomut = ["py", "-3.12", "-c", "print(1)"]')
+        self.assertIsInstance(dosya.motor(self.ayar), dosya.KomutAdaptor)
+
     def test_yayinla_ustune_yazmaz_ve_katalog(self) -> None:
         kaynak = self.kok / "render.png"
         kaynak.write_bytes(b"\x89PNG")

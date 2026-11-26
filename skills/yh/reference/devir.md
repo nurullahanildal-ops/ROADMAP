@@ -6,5 +6,5 @@
   çözümü başka alanda. Hiçbiri yoksa AYNI ve Yaz "devam".
 - Model / efor: madde `efor` → alan → `[efor.kategori]` → şablon kural tablosu; önceki deneme sorunla bittiyse bir kademe yukarı;
   `boyut:: L` en az Opus · high.
-- Yaz: `/yh` · kritik yolda soru varsa `/yh sorular` · Opus gerekiyorsa `/yh-agir` (model ön bilgiyle; efor kartta yazılı kalır).
+- Yaz: `/yh` · kritik yolda soru varsa `/yh sorular` · Model satırı bilgi: `/yh` model farklıysa maddeyi o modelle alt ajana verir (`yh kos yurut`, K-0024).
 - Bağlam yüzdesi Stop kancasından gelir (`_durum/baglam.json`); yoksa "bilinmiyor".

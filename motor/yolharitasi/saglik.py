@@ -152,12 +152,10 @@ def _degisen_dosyalar(kok: Path, sha: str) -> list[str]:
 
 # --- uyarla (§12.4) ---
 
-VAREZ_TASINACAK = {
-    "2b": "İlerleme defteri: işlem kısmı skill'e (`yh`); defter biçimi CLAUDE.md'de kalır (recall.py)",
-    "2d": "SONRAKİ OTURUM bloğu → `yh devir` kartı (skill); CLAUDE.md'de tek satır",
-    "2f": "Dosya düzeni → `yh yer` / `yh yayinla` (ayar [dosya]); kural metni CLAUDE.md'de kısalır",
-    "4": "Açılış listesinin 'sıradaki iş' kısmı → `/yh` (SessionStart kancası)",
-}
+def _tasinacak(ayar: Ayar) -> dict[str, str]:
+    """Taşınacak CLAUDE.md bölümleri projenin toml'unda: `[uyarla.tasinacak]` (bölüm no = açıklama). Motor listeyi taşımaz."""
+    ham = ayar.ham.get("uyarla", {}).get("tasinacak", {})
+    return {str(k): str(v) for k, v in ham.items()} if isinstance(ham, dict) else {}
 
 
 def uyarla(ayar: Ayar, claude_md: Path | None = None) -> tuple[str, Path]:
@@ -171,11 +169,12 @@ def uyarla(ayar: Ayar, claude_md: Path | None = None) -> tuple[str, Path]:
     else:
         hedef = next((i for i, s in enumerate(yeni) if s.startswith("## ") and i > 0), len(yeni))
         yeni[hedef:hedef] = [*YH_BLOGU, ""]
+    tasinacak = _tasinacak(ayar)
     bolumler = []
     for s in eski:
         m = re.match(r"^## (\d+[a-z]?)\. (.+)$", s)
-        if m and m.group(1) in VAREZ_TASINACAK:
-            bolumler.append(f"- §{m.group(1)} {m.group(2)}: {VAREZ_TASINACAK[m.group(1)]}")
+        if m and m.group(1) in tasinacak:
+            bolumler.append(f"- §{m.group(1)} {m.group(2)}: {tasinacak[m.group(1)]}")
     fark = "\n".join(difflib.unified_diff(eski, yeni, "CLAUDE.md (şimdi)", "CLAUDE.md (öneri)", lineterm="", n=2))
     from .bicim import not_yaz
     from .bilgi import klasor

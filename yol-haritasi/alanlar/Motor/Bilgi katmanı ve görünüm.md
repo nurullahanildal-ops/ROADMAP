@@ -54,9 +54,10 @@ Amaç: projeyi baştan sona görmek (§11, §23.1; Y3).
     - kabul:: kur eklenti klasörünü .obsidian/plugins/yh-agac altına kopyalar; ikinci kurulum boş; testli
     - boyut:: S
     - dosyalar:: motor/yolharitasi/kurulum.py,skills/yh-kur/SKILL.md,tests/test_eklenti.py
-  - [?] **2f** Deneme: kişi grafiği bu depoda ve VAREZ kasasında açıp dener [id:: mot-gor-2f] ^mot-gor-2f
-    - kabul:: kişi: grafik açıldı, sürükleme ve tıklama çalıştı
+  - [ ] **2f** Deneme: kişi grafiği bu depoda ve ikinci projenin kasasında açıp dener [id:: mot-gor-2f] [dependsOn:: mot-gor-2a, mot-gor-2b, mot-gor-2c, mot-gor-2d, mot-gor-2e] ^mot-gor-2f
+    - kabul:: kişi: grafik bu depoda ve bir örnek projede açıldı, sürükleme ve tıklama çalıştı
     - boyut:: S
     - kisi:: el
     - soru:: MOT-GOR-2f kişi onayı bekliyor (kapı: kişi (el)); verilirse maddeye `onay:: kisi` yazılır
     - sorun:: S-0001
+    - karar:: K-0027

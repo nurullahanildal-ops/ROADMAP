@@ -113,6 +113,12 @@ class SaglikTesti(KasaTesti):
         cmd.write_text("# Proje\n\n## 1. Kaynak\n\nx\n\n## 2d. SONRAKİ ADIM kartı\n\ny\n", encoding="utf-8", newline="\n")
         self.assertTrue(any("SONRAKİ ADIM kartı" in c for c in saglik.cift_kural(self.ayar)))
         once = cmd.read_bytes()
+        toml = self.kok / ".yolharitasi.toml"
+        toml.write_text(
+            toml.read_text(encoding="utf-8") + "\n[uyarla.tasinacak]\n\"2d\" = \"kart skill\"\n",
+            encoding="utf-8",
+            newline="\n",
+        )
         fark, yol = saglik.uyarla(self.ayar)
         self.assertEqual(cmd.read_bytes(), once, "uyarla CLAUDE.md'ye dokunmaz")
         self.assertIn("+<!-- yh:basla -->", fark)
@@ -194,7 +200,8 @@ class EklentiDosyalariTesti(unittest.TestCase):
             self.assertTrue((KOK / "skills" / "yh" / "reference" / f"{ad}.md").is_file())
         for niyet in beyin.NIYETLER:
             self.assertIn(f"`{niyet}", skill, f"SKILL.md niyet listesi: {niyet}")
-        self.assertIn("model: opus", (KOK / "commands" / "yh-agir.md").read_text(encoding="utf-8"))
+        self.assertFalse((KOK / "commands" / "yh-agir.md").exists(), "K-0024: model seçimi /yh içinde, ayrı komut yok")
+        self.assertIn("yh kos yurut", skill)
         self.assertTrue((KOK / "commands" / "yh.md").is_file())
         self.assertIn("--konu fikir", (KOK / "commands" / "yh-fikir.md").read_text(encoding="utf-8"))
 

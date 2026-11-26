@@ -210,12 +210,14 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("--cikti", default="", help="ayir: taslağın yazılacağı dosya (yoksa ekrana)")
     k.add_argument("--kuru", action="store_true", help="uygula: yazmadan özet")
     k = alt.add_parser("kos", help="plan yürütücü: iş paketi / sonuç kaydı (F-0003)")
-    k.add_argument("eylem", choices=("sonraki", "kaydet", "durum", "sur"))
+    k.add_argument("eylem", choices=("sonraki", "kaydet", "durum", "sur", "devret", "yurut"))
     k.add_argument("id", nargs="?", default="")
     k.add_argument("--azami", type=int, default=100, help="sur: en çok kaç madde")
     k.add_argument("--ozet", default="", help="kaydet: alt ajanın ≤ 5 satırlık sonucu")
     k.add_argument("--baslatma", action="store_true", help="sonraki: maddeyi [/] yapma (yalnız bak)")
     k.add_argument("--gozetimsiz", action="store_true", help="sonraki: kişi kapılı maddeyi [?]'ye alıp atla (kişi yok)")
+    k.add_argument("--oturum", default="", help="sonraki / yurut: bu sohbetin modeli (opus | sonnet | haiku)")
+    k.add_argument("--zorla", action="store_true", help="devret: önceki sürücü bitti kaydı olmasa da başlat")
     k = alt.add_parser("hat", help="başlangıç hattı: aşamalar + kod kapısı (F-0001)")
     eylemler = ("kur", "durum", "skill", "benzer", "indirme", "dallar", "kararlar", "test", "hesap", "risk", "maddeler", "duzen")
     k.add_argument("eylem", choices=eylemler)
@@ -342,7 +344,13 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
         from . import kos
 
         if a.eylem == "sonraki":
-            print(kos.sonraki(ayar, baslat=not a.baslatma, gozetimsiz=a.gozetimsiz))
+            print(kos.sonraki(ayar, baslat=not a.baslatma, gozetimsiz=a.gozetimsiz, oturum=a.oturum))
+        elif a.eylem == "devret":
+            print(kos.devret(ayar, azami=a.azami, zorla=a.zorla))
+        elif a.eylem == "yurut":
+            if not a.id or not a.oturum:
+                raise YhHata("kos yurut <ID> --oturum <model>")
+            print(kos.yurut(ayar, a.id, a.oturum))
         elif a.eylem == "kaydet":
             if not a.id:
                 raise YhHata("kos kaydet <ID> [--ozet …]")

@@ -7,7 +7,7 @@ kod: YAY-HER
 
 Amaç: herkese açık sürüm ve ikinci proje (§22.6; Y9).
 
-- [ ] **1** Y9 Herkese açık sürüm (README TR / EN, lisans) + quest3_kask "projeme kur" ile [id:: yay-her-1] [dependsOn:: pil-vz-1, mot-bas-1] ^yay-her-1
+- [ ] **1** Y9 Herkese açık sürüm (README TR / EN, lisans) + quest3_kask "projeme kur" ile [id:: yay-her-1] [dependsOn:: mot-bas-1] ^yay-her-1
   - kisi:: karar
   - kabul:: kurulum planı onaydan önce dosya yazmadı; yh kapsam boş; push kişinin
   - [ ] **1a** Ayrı GitHub reposu: claude-vscode kullanıcı düzeyi genel kurulum (proje bağımsız); önce özel, ikinci projede deneme, sonra açık (K-0007) [id:: yay-her-1a] ^yay-her-1a
@@ -18,11 +18,12 @@ Amaç: herkese açık sürüm ve ikinci proje (§22.6; Y9).
     - kabul:: paket listesi tek dosyada; paketi kuran kişiye VAREZ bilgisi gitmez (kişi 2026-11-26)
     - boyut:: M
     - iptal:: F-0004 ile değişti: repo kendisi skill, yeni temiz repo YAY-HER-3 (K-0018)
-  - [ ] **1c** VAREZ adaptörünü motordan çıkar: dosya.py VAREZ adaptörü ve saglik.py VAREZ_TASINACAK yerel bağlayıcıya (yayına girmez); motor genel kalır [id:: yay-her-1c] ^yay-her-1c
+  - [-] **1c** VAREZ adaptörünü motordan çıkar: dosya.py VAREZ adaptörü ve saglik.py VAREZ_TASINACAK yerel bağlayıcıya (yayına girmez); motor genel kalır [id:: yay-her-1c] ^yay-her-1c
     - kabul:: motor/ içinde VAREZ sözcüğü 0; VAREZ pilotu bağlayıcıyla eskisi gibi çalışır (test)
     - boyut:: M
     - dosyalar:: motor/yolharitasi/dosya.py, motor/yolharitasi/saglik.py, baglayicilar/
-  - [ ] **1d** Gizlilik denetimi: yayın paketinde VAREZ, kişisel yol, e-posta, kullanıcı adı yok; denetim testi yayından önce çalışır [id:: yay-her-1d] ^yay-her-1d
+    - iptal:: F-0004 ile YAY-HER-2'ye taşındı (kişi: VAREZ şimdi tamamen çıkar)
+  - [ ] **1d** Gizlilik denetimi: yayın paketinde proje adı, kişisel yol, e-posta, kullanıcı adı yok; denetim testi yayından önce çalışır [id:: yay-her-1d] ^yay-her-1d
     - kabul:: denetim testi pakette 0 bulgu
     - boyut:: S
   - [ ] **1e** Çok platform başlatıcı: py -3.12 yerine py / python3 seçimi (hooks.json, kur_kullanici.py, SKILL.md); Linux ve macOS'ta çalışır [id:: yay-her-1e] ^yay-her-1e
@@ -53,23 +54,73 @@ Amaç: herkese açık sürüm ve ikinci proje (§22.6; Y9).
     - kabul:: repo açık, About + topics yazılı, VAREZ bilgisi yok (gizlilik denetimi 0)
     - boyut:: M
     - kisi:: §8
-- [ ] **2** VAREZ'i repodan tamamen çıkar; yh kendi başına Claude skill'i (F-0004) [id:: yay-her-2] ^yay-her-2
-  - kaynak:: [[F-0004 VAREZ'i repodan tamamen çıkar; yh kendi başına Cla]]
-  - [ ] **2a** Ürün amacı: 00 Proje Tanıtımı, TASARIM §0 ve README taslağı kişinin amaç cümleleriyle (yeni proje, yarım proje, doğru plan / analiz / soru, dosya düzeni, ana harita, gece ilerleme, ayrıntılı plan + benzer mimari, token tasarrufu, araştırmayla fikir) [id:: yay-her-2a] ^yay-her-2a
-    - kaynak:: [[F-0004 VAREZ'i repodan tamamen çıkar; yh kendi başına Cla]]
-  - [ ] **2b** Pilot belgesi VAREZ'e: docs/PILOT-VAREZ.md içeriği VAREZ Şirket R-109 planına taşınır, buradan silinir (K-0019; VAREZ'e yazma bu karara dayanır) [id:: yay-her-2b] ^yay-her-2b
-    - kaynak:: [[F-0004 VAREZ'i repodan tamamen çıkar; yh kendi başına Cla]]
-  - [ ] **2c** TASARIM'dan VAREZ: §1, §13, §17, §24 ve öteki VAREZ geçişleri genel anlatıma çevrilir; VAREZ'e özgü ölçüm ve adımlar 2b ile VAREZ'e gider [id:: yay-her-2c] ^yay-her-2c
-    - kaynak:: [[F-0004 VAREZ'i repodan tamamen çıkar; yh kendi başına Cla]]
-  - [ ] **2d** Pilot VAREZ dalı haritadan çıkar: PIL kategorisi ve PIL-VZ alanı silinir; VAREZ'in kendi haritasında yoksa maddeler oraya taşınır; pil-vz bağımlılıkları temizlenir [id:: yay-her-2d] ^yay-her-2d
-    - kaynak:: [[F-0004 VAREZ'i repodan tamamen çıkar; yh kendi başına Cla]]
-  - [ ] **2e** Kasa temizliği: kararlar, dersler, fikirler, Sözlük, devir ve olay günlüğünde VAREZ geçişleri genel ada; motor günlüğü yine okur (test); kasa örnek olarak kalır (K-0020) [id:: yay-her-2e] ^yay-her-2e
-    - kaynak:: [[F-0004 VAREZ'i repodan tamamen çıkar; yh kendi başına Cla]]
-  - [ ] **2f** Testler ve ayar: test_cizim, test_ice fixture'ları genel ad; .yolharitasi.toml PIL kategorisi çıkar; YAYIN-METNI temiz [id:: yay-her-2f] ^yay-her-2f
-    - kaynak:: [[F-0004 VAREZ'i repodan tamamen çıkar; yh kendi başına Cla]]
-  - [ ] **2g** CLAUDE.md (korunan yol): "İlk pilot VAREZ" satırı çıkar, amaç cümlesi girer; kişi onayıyla [id:: yay-her-2g] ^yay-her-2g
-    - kaynak:: [[F-0004 VAREZ'i repodan tamamen çıkar; yh kendi başına Cla]]
-  - [ ] **2h** Bekçi testi: depoda VAREZ sözcüğü 0 (test); YAY-HER-1c bitince açılır [id:: yay-her-2h] [dependsOn:: yay-her-1c] ^yay-her-2h
-    - kaynak:: [[F-0004 VAREZ'i repodan tamamen çıkar; yh kendi başına Cla]]
-- [ ] **3** Yeni temiz repo (K-0018): yetenek bitince tek temiz commit; aynı sürüm VAREZ'e temiz commitle kurulur, VAREZ /yh ile sürer [id:: yay-her-3] [dependsOn:: yay-her-2] ^yay-her-3
-  - kaynak:: [[F-0004 VAREZ'i repodan tamamen çıkar; yh kendi başına Cla]]
+- [x] **2** VAREZ'i repodan tamamen çıkar; yh kendi başına Claude skill'i (F-0004) [id:: yay-her-2] ^yay-her-2
+  - kaynak:: [[F-0004 İkinci projeyi repodan tamamen çıkar; yh kendi başına]]
+  - [x] **2a** Ürün amacı: 00 Proje Tanıtımı, TASARIM §0 ve README taslağı kişinin amaç cümleleriyle (yeni proje, yarım proje, doğru plan / analiz / soru, dosya düzeni, ana harita, gece ilerleme, ayrıntılı plan + benzer mimari, token tasarrufu, araştırmayla fikir) [id:: yay-her-2a] ^yay-her-2a
+    - kaynak:: [[F-0004 İkinci projeyi repodan tamamen çıkar; yh kendi başına]]
+    - onay:: kisi
+    - oncelik:: P1
+    - kanit:: test test_urun_amaci 2/2 (amaç cümleleri toml [proje] amac = TASARIM §0 = README taslağı = 00 Proje Tanıtımı); takım 178/179 (test_devir kendi_haritasi: önceki YAY-HER-2i kanıt biçimi); ruff+mypy temiz; dogrula 0 hata; dosya: .yolharitasi.toml, docs/TASARIM.md §0, docs/YAYIN-METNI.md, 00 Proje Tanıtımı (yh uret), tests/test_urun_amaci.py
+  - [x] **2b** Pilot belgesi VAREZ'e: docs/PILOT-VAREZ.md içeriği VAREZ Şirket R-109 planına taşınır, buradan silinir (K-0019; VAREZ'e yazma bu karara dayanır) [id:: yay-her-2b] ^yay-her-2b
+    - kaynak:: [[F-0004 İkinci projeyi repodan tamamen çıkar; yh kendi başına]]
+    - onay:: kisi
+    - oncelik:: P1
+    - dosyalar:: docs/PILOT-VAREZ.md, C:/Projeler/Varez Şirket/docs/plans/R-109-yol-haritasi-otomasyonu.md
+    - kanit:: PILOT-VAREZ.md içeriği (köken, ölçümler, Y5-Y7, kurulum promptu) VAREZ R-109 planına taşındı (82 satır, LF); docs/PILOT-VAREZ.md silindi
+  - [x] **2c** TASARIM'dan VAREZ: §1, §13, §17, §24 ve öteki VAREZ geçişleri genel anlatıma çevrilir; VAREZ'e özgü ölçüm ve adımlar 2b ile VAREZ'e gider [id:: yay-her-2c] ^yay-her-2c
+    - kaynak:: [[F-0004 İkinci projeyi repodan tamamen çıkar; yh kendi başına]]
+    - onay:: kisi
+    - oncelik:: P1
+    - kanit:: test takım 181/181 (kapanış sonrası), ruff+mypy temiz, dogrula 0 hata; docs/TASARIM.md: §1, §13, §17, §24 + toml örneği, devir kartı örneği, Y-tablosu, §21/§22/§23 VAREZ geçişleri genel anlatıma çevrildi; grep VAREZ/Jarvis/Torvis/PILOT- = 0; LF
+  - [x] **2d** Pilot VAREZ dalı haritadan çıkar: PIL kategorisi ve PIL-VZ alanı silinir; VAREZ'in kendi haritasında yoksa maddeler oraya taşınır; pil-vz bağımlılıkları temizlenir [id:: yay-her-2d] ^yay-her-2d
+    - kaynak:: [[F-0004 İkinci projeyi repodan tamamen çıkar; yh kendi başına]]
+    - onay:: kisi
+    - oncelik:: P1
+    - dosyalar:: .yolharitasi.toml, yol-haritasi/, C:/Projeler/Varez Şirket/docs/yol-haritasi/
+    - kanit:: test 181/181 OK, ruff + mypy temiz; dogrula 0 hata; silindi: alanlar/Pilot VAREZ/, kategoriler/Pilot VAREZ.md, S-0005 (kapatıldı, maddesi kalktı); .yolharitasi.toml PIL kategorisi çıktı; yay-her-1 dependsOn pil-vz-1 kalktı; pil-vz-1/2 bitmişti, pil-vz-3 VAREZ haritasında yon-r109-4 (kabul satırı eklendi), VAREZ dogrula temiz
+  - [x] **2e** Kasa temizliği: kararlar, dersler, fikirler, Sözlük, devir ve olay günlüğünde VAREZ geçişleri genel ada; motor günlüğü yine okur (test); kasa örnek olarak kalır (K-0020) [id:: yay-her-2e] ^yay-her-2e
+    - kaynak:: [[F-0004 İkinci projeyi repodan tamamen çıkar; yh kendi başına]]
+    - onay:: kisi
+    - oncelik:: P1
+    - kanit:: test 184/184 OK (yeni tests/test_kasa_temiz.py: kasada ad 0, olay günlüğü motorla okunur, hafıza bağları çözülür); ruff + mypy temiz; dogrula 0 hata; kararlar, hafiza, fikirler, Sözlük, devir, olaylar.jsonl genel ad; K-0018, K-0019, F-0004, hafıza notu yeniden adlandı, bağlar güncel
+  - [x] **2f** Testler ve ayar: test_cizim, test_ice fixture'ları genel ad; .yolharitasi.toml PIL kategorisi çıkar; YAYIN-METNI temiz [id:: yay-her-2f] ^yay-her-2f
+    - kaynak:: [[F-0004 İkinci projeyi repodan tamamen çıkar; yh kendi başına]]
+    - onay:: kisi
+    - oncelik:: P1
+    - kanit:: test 184/184; ruff + mypy temiz; dosya: tests/test_ice.py
+  - [x] **2g** CLAUDE.md (korunan yol): "İlk pilot VAREZ" satırı çıkar, amaç cümlesi girer; kişi onayıyla [id:: yay-her-2g] ^yay-her-2g
+    - kaynak:: [[F-0004 İkinci projeyi repodan tamamen çıkar; yh kendi başına]]
+    - soru:: YAY-HER-2g kişi onayı bekliyor (kapı: kişi kategorisi); verilirse maddeye `onay:: kisi` yazılır
+    - sorun:: S-0006
+    - karar:: K-0023
+    - kanit:: kişi: 2026-11-26 YAY-HER-2'yi bitir talimatı; dosya: CLAUDE.md (VAREZ 0, amaç cümlesi)
+  - [x] **2h** Bekçi testi: depoda ikinci projenin adı 0 (test); YAY-HER-1c bitince açılır [id:: yay-her-2h] [dependsOn:: yay-her-1c, yay-her-2i] ^yay-her-2h
+    - kaynak:: [[F-0004 İkinci projeyi repodan tamamen çıkar; yh kendi başına]]
+    - onay:: kisi
+    - oncelik:: P1
+    - soru:: Bekçi testi (tests/test_bekci.py) 2 yerde takılıyor: baglayicilar/varez/dosya.toml (VAREZ bağlayıcı örneği) ve tests/test_fikir.py:160 (bilinmeyen motor adı olarak 'varez'). Öneri: bağlayıcıyı VAREZ Şirket deposuna taşı (başka depoya yazma, onayın gerekir), test_fikir'de adı 'bilinmeyen' yap.
+    - oneri:: bağlayıcıyı VAREZ deposuna taşı + test_fikir adını genel yap
+    - karar:: K-0029
+    - kanit:: test 187/187 (test_bekci 3/3, test_kasa_temiz OK); ruff + mypy temiz; dogrula 0 hata; bağlayıcı ikinci proje deposuna taşındı (config/yh_baglayici.toml, cmp aynı), baglayicilar/ silindi; kişi: taşı onayı 2026-11-26
+  - [x] **2i** VAREZ adaptörünü motordan çıkar: dosya.py VAREZ adaptörü ve saglik.py VAREZ_TASINACAK VAREZ tarafında yerel bağlayıcıya; motor genel, VAREZ'de /yh çalışır [id:: yay-her-2i] ^yay-her-2i
+    - kabul:: motor/ içinde VAREZ sözcüğü 0; testler geçer
+    - boyut:: M
+    - dosyalar:: motor/yolharitasi/dosya.py, motor/yolharitasi/saglik.py, baglayicilar/, tests/, C:/Projeler/Varez Şirket/
+    - onay:: kisi
+    - oncelik:: P1
+    - kanit:: motor/ içinde VAREZ sözcüğü 0 (grep); 164 test OK; ruff+mypy temiz; KomutAdaptor + [uyarla.tasinacak] genel; bağlayıcı örneği baglayicilar/varez/dosya.toml
+- [ ] **3** Yeni temiz repo (K-0018): yetenek bitince tek temiz commit; aynı sürüm ikinci projeye temiz commitle kurulur, ikinci proje /yh ile sürer [id:: yay-her-3] [dependsOn:: yay-her-2] ^yay-her-3
+  - kaynak:: [[F-0004 İkinci projeyi repodan tamamen çıkar; yh kendi başına]]
+- [x] **4** baglayicilar/<proje>/ klasörü ve .yolharitasi.toml eski motor adı genel adaptör adına çevrilir (TASARIM artık dosya-adaptörü diyor) [id:: yay-her-4] ^yay-her-4
+  - bulundu:: yay-her-2c
+  - soru:: YAY-HER-4 kişi onayı bekliyor (kapı: kişi kategorisi); verilirse maddeye `onay:: kisi` yazılır
+  - sorun:: S-0007
+  - karar:: K-0025
+  - onay:: kisi
+  - kabul:: baglayicilar/ içinde VAREZ yok, genel örnek var; VAREZ Şirket'te bağlayıcı + .yolharitasi.toml yolu; VAREZ'de /yh çalışır; test
+  - kanit:: test 187/187; ruff + mypy temiz; dogrula 0 hata; baglayicilar/ornek/dosya.toml genel örnek (ad yok, bekçi OK); ikinci projede .yolharitasi.toml motor=komut + [uyarla.tasinacak] 4 bölüm, ölçüm: yh sor dosya_nerede adaptör hatası yok, ikinci projede dogrula temiz; kişi: Edit izni 2026-11-26
+- [ ] **5** Kasada kalan VAREZ geçişleri (46: madde başlıkları, kanıtlar, Roadmap, _durum) genel ada; bekçi testi kasayı da kapsar (K-0020) [id:: yay-her-5] ^yay-her-5
+  - kabul:: git grep -i varez 0 (kasa dahil); test_bekci kasayı tarar
+  - boyut:: S
+  - oncelik:: P1
+  - bulundu:: yay-her-2e

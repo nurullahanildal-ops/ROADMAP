@@ -1,6 +1,6 @@
 # Yayın metni (taslak)
 
-GitHub sayfası için. Kaynak: YAY-HER-1g (README), YAY-HER-1m (tarayıcıyla paylaşım). Bu metinde VAREZ ya da kişisel bilgi yok;
+GitHub sayfası için. Kaynak: YAY-HER-1g (README), YAY-HER-1m (tarayıcıyla paylaşım). Bu metinde başka bir projeye ya da kişiye ait bilgi yok;
 öyle kalmalı (YAY-HER-1d).
 
 ## About (≤ 350 karakter)
@@ -23,11 +23,17 @@ Topics: `claude-code` `claude-skill` `obsidian` `roadmap` `project-management` `
 ```markdown
 # yol-haritasi (`yh`)
 
-Büyük projede kaybolma. Yeni sohbette `/yh` yaz; Claude kaldığın yeri söyler, sıradaki işi alır,
-kanıtla kapatır ve sonunda ne yapacağını yazan SONRAKİ ADIM kartını verir.
-Harita Obsidian notlarında durur; durumu motor tutar, Claude notları ayrıştırmaz.
+Kişi yeni bir projeye başlarken ya da yarım projede kaybolmuşken ona yol gösterir. Doğru planı kurar, doğru analizi yapar, doğru soruyu sorar. Dosyaları düzenler, projenin ana haritasını gösterir; kişi uyurken plan ilerler. Bir konuda ayrıntılı plan çıkarır, benzerlerini bularak proje mimarisine yardım eder. Büyük yarım projelerde yol gösterir ve token tasarrufu sağlar. Projeyle ilgili araştırma yaparak fikri geliştirir.
+
+Yeni sohbette `/yh` yaz; Claude kaldığın yeri söyler, sıradaki işi alır, kanıtla kapatır ve sonunda ne yapacağını
+yazan SONRAKİ ADIM kartını verir. Harita Obsidian notlarında durur; durumu motor tutar, Claude notları ayrıştırmaz.
 
 ## Ne işe yarar
+
+- **Yeni proje:** başlangıç hattı fikirden plana götürür; plan bitmeden kod başlamaz.
+- **Yarım proje:** "projeme kur" der; önce salt okuma keşif, var olan planlar maddeye çevrilir.
+- **Kişi uyurken:** gece sürücüsü maddeleri sırayla yürütür, sabah raporu ve toplu soru bırakır.
+- **Token tasarrufu:** her oturum kalınan yerden, en az okumayla; madde paketi ≤ 2 KB, tasarımın yalnız gereken bölümü.
 
 - **Kaldığın yer:** oturum açılınca son iş, sıradaki iş ve yarım iş kendiliğinden gelir.
 - **Roadmap notu:** projenin içindekiler sayfası. Biten üstü çizili, yarım `--`, yeni ★, şimdi ▶.

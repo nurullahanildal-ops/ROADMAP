@@ -49,3 +49,6 @@ Amaç: sorgulama beyni, devir kartı, dosya yeri ve fikir hattı (§8–§10, §
     - oneri:: ekle
     - karar:: K-0016
     - kanit:: test 140/140; dosya: CLAUDE.md (Hafıza satırı, LF); TASARIM §3 ayar + §7 + §14 + §23 ders bağları satırı; kişi: ekle (K-0016); commit yok
+- [ ] **3** test_devir.test_kendi_haritasi gerçek olay günlüğüne bağlı: son Biten kanıtı 'test|commit|ölçüm|kişi' ile başlamazsa kırılır (YAY-HER-2i 'motor/…' kanıtı kırdı); kanıt sınıfından denetle [id:: mot-bey-3] ^mot-bey-3
+  - dosyalar:: tests/test_devir.py
+  - bulundu:: yay-her-2a

@@ -1,4 +1,4 @@
-"""Dosya yeri: tek karar noktası (TASARIM §10). Yerleşik motor (sqlite3 + hashlib) ve VAREZ adaptörü."""
+"""Dosya yeri: tek karar noktası (TASARIM §10). Yerleşik motor (sqlite3 + hashlib) ve dış komut adaptörü."""
 
 from __future__ import annotations
 
@@ -8,7 +8,6 @@ import re
 import shutil
 import sqlite3
 import subprocess
-import sys
 import tomllib
 from pathlib import Path
 from typing import Any, Protocol
@@ -126,12 +125,18 @@ class Yerlesik:
         return [{"yol": y, "gorev": g, "tur": t} for y, g, t in satirlar]
 
 
-class VarezAdaptor(Yerlesik):
-    """Pilot: `python -m varez.dosya` çağrılır, VAREZ kodu değişmez (§10). Yerler aynı düzen (R-104)."""
+class KomutAdaptor(Yerlesik):
+    """Dış komut: `[dosya] komut = [...]` çağrılır (§10); proje kendi dosya katmanını bağlar. Yerler aynı düzen."""
+
+    def _komut(self) -> list[str]:
+        k = self.ayar.ham.get("dosya", {}).get("komut")
+        if not isinstance(k, list) or not k or not all(isinstance(x, str) for x in k):
+            raise YhHata('[dosya] motor = "komut" için `komut = ["python", "-m", "modül"]` gerekir')
+        return list(k)
 
     def _cagir(self, *argv: str) -> str:
         r = subprocess.run(
-            [sys.executable, "-m", "varez.dosya", *argv],
+            [*self._komut(), *argv],
             cwd=self.ayar.kok,
             capture_output=True,
             text=True,
@@ -140,7 +145,7 @@ class VarezAdaptor(Yerlesik):
             check=False,
         )
         if r.returncode != 0:
-            raise YhHata(f"varez.dosya {argv[0]} başarısız: {(r.stderr or r.stdout).strip()[-300:]}")
+            raise YhHata(f"dosya komutu {argv[0]} başarısız: {(r.stderr or r.stdout).strip()[-300:]}")
         return r.stdout
 
     def yayinla(self, dosya: Path, kimlik: str, tur: str, ad: str = "", onay: bool = False) -> Path:
@@ -162,8 +167,8 @@ class VarezAdaptor(Yerlesik):
 
 def motor(ayar: Ayar) -> DosyaMotoru:
     tur = str(ayar.ham.get("dosya", {}).get("motor", "yerlesik"))
-    if tur == "varez":
-        return VarezAdaptor(ayar)
+    if tur == "komut":
+        return KomutAdaptor(ayar)
     if tur != "yerlesik":
-        raise YhHata(f"[dosya] motor yerlesik | varez ({tur})")
+        raise YhHata(f"[dosya] motor yerlesik | komut ({tur})")
     return Yerlesik(ayar)

@@ -182,17 +182,17 @@ class KatmanTesti(KasaTesti):
         beyin_kok = self.kok / "BEYIN"
         (beyin_kok / "Hatalar").mkdir(parents=True)
         (beyin_kok / "Hatalar" / "ses-kopma.md").write_text(
-            "# Ses kopma\n\n`varez/voice/aec.py` ıraksıyordu. #ses\n", encoding="utf-8"
+            "# Ses kopma\n\n`uygulama/ses/aec.py` ıraksıyordu. #ses\n", encoding="utf-8"
         )
         yol = self.kok / ".yolharitasi.toml"
         yol.write_text(
             yol.read_text(encoding="utf-8") + f'\n[baglayicilar]\nbeyin = "{beyin_kok.as_posix()}"\n', encoding="utf-8"
         )
-        d = katman.dersler(self.ayar, ["varez/voice/aec.py"])
+        d = katman.dersler(self.ayar, ["uygulama/ses/aec.py"])
         self.assertEqual(len(d), 1)
         self.assertTrue(d[0].endswith("ses-kopma.md"))
         self.assertEqual(katman.dersler(self.ayar, [], ["ses"]), d)
-        islem.ekle(self.ayar, "BE-SES", "AEC", alanlar={"dosyalar": "varez/voice/aec.py"})
+        islem.ekle(self.ayar, "BE-SES", "AEC", alanlar={"dosyalar": "uygulama/ses/aec.py"})
         h = self.harita()
         self.assertIn("ders: ", gorunum.goster(h, h.madde("be-ses-6")))
 

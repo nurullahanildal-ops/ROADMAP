@@ -9,6 +9,8 @@ argument-hint: "[boş = devam | ID | sorular | pano | fikir <not> | <ek not>]"
   adımı bitir, kart "SONRAKİ ADIM" dediyse onu yap; yeni `kaldigimiz_yer` turu açma. Sohbette yh çıktısı yoksa
   `yh sor kaldigimiz_yer` → yarım iş varsa onu sürdür, yoksa imleçteki maddeye `yh basla`.
 - Bir kimlikse (`UI-AJN-1b`): o maddeyi seç (`yh basla <ID>`).
+- Maddeye başlarken `yh kos yurut <ID> --oturum <bu sohbetin modeli>`: `bu sohbet` → burada yap; `alt ajan · model · efor`
+  → maddeyi o model + eforla alt ajana ver (istem: `yh goster <ID>` + kos.md "Alt ajan sözleşmesi"), sonucu `yh kos kaydet`.
 - `sorular`: `yh sor bekleyen_sorular` → soru turu (seçenekli, önerili; cevap `yh cevap <ID> "…"`).
 - `pano`: `yh sor ilerleme` + `yh ac` (Obsidian Roadmap).
 - `fikir <not>`: `/yh-fikir <not>` akışı.

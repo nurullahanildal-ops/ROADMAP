@@ -11,7 +11,9 @@ Komut: `py -3.12 <bu skill'in iki üst klasörü>/yh.py <komut>` (aşağıda kı
 
 1. Oturum açılışında `yh sor kaldigimiz_yer` (≤ 1 KB). İlk cevabında kaldığımız yeri tek satırla söyle.
 2. Yarım iş varsa onu sürdür; yoksa `yh basla` (imleç). Aynı anda tek `[/]`.
-3. Maddeyi `yh goster <ID>` ile oku (dosyalar, ilgili en çok 3 ders); bağlı plan bölümü gerekirse yalnız `yh kaynak <ID>`. Bütün
+3. Model (K-0024): `yh kos yurut <ID> --oturum <bu sohbetin modeli>`. `bu sohbet` → burada yap; `alt ajan` → o model +
+   eforla alt ajan (`/yh-kos` döngüsü, `reference/kos.md`). Ayrı model komutu yok.
+   Maddeyi `yh goster <ID>` ile oku (dosyalar, ilgili en çok 3 ders); bağlı plan bölümü gerekirse yalnız `yh kaynak <ID>`. Bütün
    planı okuma.
 4. `boyut:: L`, `kisi::` ya da korunan yol: önce `yh plan <ID>` ile uygulama planını yaz.
 5. Kanıtsız bitti yok: `yh bitti <ID> --kanit "commit <sha> / test N/N / ölçüm … / kişi: …"`. Doğrulama komutu geçmezse madde
@@ -34,7 +36,7 @@ CLAUDE.md'deki kurallar (§8 onay, push, gizli dosya, korunan yollar) geçerlidi
 ## Komutlar
 
 `simdi` · `sira` · `goster <ID>` · `basla [ID]` · `bitti <ID> --kanit` · `iptal <ID> --neden` · `ekle` · `sorun` · `kapat <S-ID>` ·
-`cevap` · `bagla` · `oncelik` · `yeniden` / `uygula` · `hat kur|durum|skill|benzer|indirme` (başlangıç hattı, kod kapısı) · `kos sonraki|kaydet|durum` (plan yürütücü, `/yh-kos`, `reference/kos.md`) · `kilometre` · `faz ayir|uygula` (fazlı prompt, `reference/hat.md`) · `devir` · `yer <katman> <ID>` · `yayinla` · `plan` · `karar` · `rapor` ·
+`cevap` · `bagla` · `oncelik` · `yeniden` / `uygula` · `hat kur|durum|skill|benzer|indirme` (başlangıç hattı, kod kapısı) · `kos sonraki|kaydet|durum|sur|devret|yurut` (plan yürütücü, `/yh-kos`, `reference/kos.md`) · `kilometre` · `faz ayir|uygula` (fazlı prompt, `reference/hat.md`) · `devir` · `yer <katman> <ID>` · `yayinla` · `plan` · `karar` · `rapor` ·
 `anlik` · `fikir …` · `uret` · `ac` (Obsidian Roadmap) · `katman` · `saglik [--cift]` · `dogrula`
 
 Ayrıntı yalnız gerekince: `reference/bicim.md` (madde biçimi), `siralama.md`, `beyin.md`, `devir.md`, `dosya.md`, `fikir.md`, `hat.md`, `kos.md`.

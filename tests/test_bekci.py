@@ -1,0 +1,44 @@
+"""Bekçi (YAY-HER-2h, F-0004): depoda belli bir projenin adı geçmez; yh kendi başına bir skill'dir.
+
+Kapsam: motor, test, skill, komut, belge, kök dosyalar ve bağlayıcı klasörü. Kasa (`yol-haritasi/`) dışarıda:
+orada yalnız örnek kasa alt kümesi `test_kasa_temiz` ile denetlenir; kasanın plan notları bu temizliğin kendisini anlatır.
+"""
+
+import unittest
+from pathlib import Path
+
+KOK = Path(__file__).resolve().parent.parent
+YASAK = "va" + "rez"  # bu dosyanın kendisi bekçiye takılmasın
+ATLA_DIZIN = {".git", ".obsidian", ".venv", "__pycache__", ".mypy_cache", ".ruff_cache", ".yolharitasi", "yol-haritasi"}
+UZANTI = {".py", ".md", ".toml", ".json", ".jsonl", ".txt", ".cfg", ".yml", ".yaml", ".canvas", ".gitignore", ".gitattributes"}
+
+
+def _dosyalar() -> list[Path]:
+    liste: list[Path] = []
+    for p in sorted(KOK.rglob("*")):
+        rel = p.relative_to(KOK)
+        if not p.is_file() or ATLA_DIZIN & set(rel.parts):
+            continue
+        if p.suffix.lower() in UZANTI or p.name.startswith("."):
+            liste.append(p)
+    return liste
+
+
+class BekciTesti(unittest.TestCase):
+    def test_tarama_bos_degil(self) -> None:
+        adlar = {p.relative_to(KOK).parts[0] for p in _dosyalar()}
+        for beklenen in ("motor", "tests", "skills", "docs"):
+            self.assertIn(beklenen, adlar)
+
+    def test_dosya_adinda_yok(self) -> None:
+        for p in _dosyalar():
+            self.assertNotIn(YASAK, str(p.relative_to(KOK)).lower(), f"yol: {p.relative_to(KOK)}")
+
+    def test_icerikte_yok(self) -> None:
+        for p in _dosyalar():
+            metin = p.read_text(encoding="utf-8", errors="replace").lower()
+            self.assertNotIn(YASAK, metin, f"içerik: {p.relative_to(KOK)}")
+
+
+if __name__ == "__main__":
+    unittest.main()

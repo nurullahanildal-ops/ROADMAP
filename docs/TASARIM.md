@@ -1,14 +1,23 @@
 # yol-haritasi (`yh`) — tasarım v2
 
 - **Durum:** tasarım onaylı (kişi kararları 2026-11-26, §19). Kod yok; ilk adım Y1 (§16).
-- **Tek kaynak:** bu dosya. Köken istek, VAREZ pilot ölçümleri ve kurulum promptu: `docs/PILOT-VAREZ.md` (VAREZ'den taşındı,
-  2026-11-26; VAREZ'de yalnız işaretçi kaldı).
-- **İlk pilot:** VAREZ (`C:\Projeler\Varez Şirket`). İkinci proje: `quest3_kask` (3B / donanım).
+- **Tek kaynak:** bu dosya. Köken istek, pilot ölçümleri ve kurulum promptu pilot projenin kendi planındadır; bu depoda
+  tutulmaz (K-0019).
+- **İlk pilot:** büyük, yarım bir yazılım projesi (Python + ses + arayüz). İkinci proje: `quest3_kask` (3B / donanım).
 
 ## 0. Amaç ve kullanım (kişi için)
 
-**Amaç:** büyük projede kişi en az çabayla kaybolmasın, projeyi baştan sona görsün. Her oturum kalınan yerden, en az okumayla devam
-etsin.
+**Amaç:** Kişi yeni bir projeye başlarken ya da yarım projede kaybolmuşken ona yol gösterir. Doğru planı kurar, doğru analizi yapar, doğru soruyu sorar. Dosyaları düzenler, projenin ana haritasını gösterir; kişi uyurken plan ilerler. Bir konuda ayrıntılı plan çıkarır, benzerlerini bularak proje mimarisine yardım eder. Büyük yarım projelerde yol gösterir ve token tasarrufu sağlar. Projeyle ilgili araştırma yaparak fikri geliştirir.
+
+Amacın karşılığı (kaynak: `.yolharitasi.toml` [proje] amac; `00 Proje Tanıtımı` ve README aynı cümleleri taşır):
+
+- yeni proje: başlangıç hattı, fikirden plana; plan bitmeden kod başlamaz (§25);
+- yarım proje: "projeme kur", önce salt okuma keşif, içe aktarma ve kapsam (§22);
+- doğru plan / analiz / soru: sıralama (§5), sorgulama beyni, toplu ve önerili soru (§8);
+- dosya düzeni: tek karar noktası (§10); ana harita: Roadmap, soy ağacı, Bitiş (§11);
+- kişi uyurken ilerleme: plan yürütücü ve gece sürücüsü (§26);
+- ayrıntılı plan + benzer mimari, araştırmayla fikir: fikir hattı, iç ve dış tarama (§21, §25);
+- token tasarrufu: her oturum kalınan yerden, en az okumayla; madde ≤ 2 KB, yalnız gereken § (§2, §9).
 
 Kişinin yaptığı yalnız şunlar:
 
@@ -29,11 +38,11 @@ Kişinin yaptığı yalnız şunlar:
 6. **Başka bir projede** bu deponun linkini Claude'a verip "projeme kur" der. Claude önce projeyi yalnız okuyarak inceler ve bir
    kurulum planı ("planın planı") sunar; kişi onaylamadan hiçbir şey yazılmaz (§22).
 
-## 1. Neden (VAREZ'de ölçüldü, 2026-11-26)
+## 1. Neden (ilk pilotta ölçüldü, 2026-11-26)
 
-- "Sıradaki iş" sekiz yerde: FINAL_ROADMAP (5278 satır), PHASE_STATE (14 Kasım'dan beri donuk), 45 plan dosyası (736 KB), PROGRESS,
-  R-091 F0–F9, R-103 envanter, operatör zinciri, dev-inbox. Aynı iş birkaç yerde geçiyor, neyin neyi beklettiği yazmıyor.
-- Oturum açılışında okunan: CLAUDE.md 13,8 KB + genel CLAUDE.md 3,0 KB + MEMORY.md 14,9 KB + defter görünümü 8,4 KB = **40 KB**.
+- "Sıradaki iş" sekiz yerde: binlerce satırlık vizyon yol haritası, haftalardır donuk faz durumu, onlarca plan dosyası (yüzlerce KB),
+  ilerleme defteri, faz planları, envanter notu, operatör zinciri, geliştirme istek kutusu. Aynı iş birkaç yerde geçiyor, neyin neyi beklettiği yazmıyor.
+- Oturum açılışında okunan: proje CLAUDE.md'si + genel CLAUDE.md + hafıza dizini + defter görünümü ≈ **40 KB** (pilot ölçümü).
   Buna açılan plan bölümleri eklenir.
 - Her sonraki oturum promptu elle, uzun yazılıyor; kişi boşluk dolduruyor ("K1 ... K10 (yaz)").
 
@@ -75,7 +84,7 @@ C:\Projeler\yol-haritasi\
   skills/yh/reference/           bicim.md, siralama.md, beyin.md, devir.md, dosya.md, fikir.md (yalnız gerekince okunur)
   skills/yh-kur/SKILL.md         "projeme kur": keşif + kurulum planı (§22; yalnız kurulumda yüklenir)
   baglayicilar/                  hafiza (proje dersleri, depo içinde; `yh init` açar), isteğe bağlı: beyin (BEYİN, yalnız okunur),
-                                 varez-dosya (VAREZ adaptörü); isteğe bağlılar varsayılan kapalı
+                                 dosya-adaptörü (projeye özgü dosya motoru); isteğe bağlılar varsayılan kapalı
   commands/yh.md                 /yh (Y4)
   hooks/                         SessionStart: 3 satır imleç; Stop: kapatılmamış iş + bağlam tahmini (Y4)
   .claude-plugin/plugin.json     eklenti tanımı (Y4)
@@ -83,14 +92,14 @@ C:\Projeler\yol-haritasi\
   yol-haritasi/                  motorun KENDİ haritası (Y1'den itibaren; kendi yöntemiyle ilerler)
 ```
 
-`.yolharitasi.toml` örneği (VAREZ pilotu):
+`.yolharitasi.toml` örneği (yazılım projesi):
 
 ```toml
 bicim = 1
 
 [proje]
-ad = "VAREZ"
-kod = "VZ"
+ad = "ÖRNEK"
+kod = "ORN"
 sablon = "yazilim"
 kasa = "docs"                     # Obsidian kasası kökü
 harita = "docs/yol-haritasi"
@@ -100,13 +109,13 @@ planlar = "docs/plans"
 ad_kalibi = "{id}-{kisa}.md"
 
 [kurallar]
-korunan_yollar_kaynagi = "varez.config:CORE_PATHS"   # tek kaynak kodda, burada kopyası yok
+korunan_yollar_kaynagi = "proje.config:CORE_PATHS"   # tek kaynak kodda, burada kopyası yok
 kisi_gereken_kategoriler = ["GUV", "YON"]
 otonom_kapsam = ["test", "kod", "dosya_adi", "sira", "kucuk_yeniden_plan", "kisi_fikri_yerlestir"]
 her_zaman_sor = ["§8", "push", "gizli", "MADR", "CLAUDE.md", "silme", "kurulum"]
 
 [dosya]
-motor = "varez"                   # pilot: python -m varez.dosya adaptörü; başka projede "yerlesik"
+motor = "yerlesik"                # "yerlesik" | projenin kendi adaptörü (python -m <paket>.dosya)
 kok_kaynagi = "config/veri.toml"
 vendor = "vendor"                 # "uyarla" kararıyla alınan dış kod (§23.3)
 
@@ -182,7 +191,7 @@ Amaç: şirketin bütün ajanları tek ekranda, ne yaptıkları görünür.
   - `kabul`, `boyut` (S / M / L), `efor`, `kisi` (karar / el / §8), `oncelik` (P0–P3);
   - `soru`, `sorun`, `dogrulama` (komut), `dosyalar` (paralel iş için);
   - `bulundu` (iş sırasında bulunduysa: hangi maddede), `onay:: havuz` (fikir; sıraya girmez).
-- **Kategoriler** şablondan gelir. VAREZ için 17 tane; içe aktarma sonunda küçük kalanlar birleşir:
+- **Kategoriler** şablondan gelir. Yazılım şablonu örneği (ilk pilottan, 17 tane); içe aktarma sonunda küçük kalanlar birleşir:
   - UI / UX, XR / Quest 3, Ses, Backend / Çekirdek, Ajanlar ve Şirket, Beyin ve modeller, Hafıza ve öğrenme;
   - Kendini geliştirme, Ayarlar ve cihazlar, Güvenlik ve onay, Atölye / 3B / tarama, Medya, Sosyal / PR;
   - Altyapı, Test / ölçüm, Yönetim ve kararlar, Dış departmanlar (yalnız bağlantı).
@@ -267,7 +276,7 @@ aynı hataya ikinci kez düşme).
 ## 8. Sorgulama beyni (`yh sor`)
 
 Proje kayıtlarına soru sorar: madde ağı, olay günlüğü, sorunlar, kararlar, dosya kataloğu, git. **Cevabı kod bulur.** Model yalnız
-sorunun hangi niyete düştüğünü seçer. Claude Code'da bunu Claude yapar (niyet listesi SKILL.md'de); VAREZ sesinde yerel model kapalı
+sorunun hangi niyete düştüğünü seçer. Claude Code'da bunu Claude yapar (niyet listesi SKILL.md'de); sesli arayüzlü projede yerel model kapalı
 listeden seçer. Serbest metin Türkçe kök sözcüklerle de eşlenir.
 
 ### 8.1 Niyetler
@@ -301,10 +310,10 @@ listeden seçer. Serbest metin Türkçe kök sözcüklerle de eşlenir.
 5. Kanıtsız `[x]`, sahipsiz değişiklik ya da geçmeyen doğrulama varsa sorun kaydı önerir.
 
 ```
-Son iş: BE-SES-3a "Mikrofon kaydı ağ geçidine" (Backend › Ses yolu › 3 › 3a) — KAPANMADI
-- son olay 27.11 16:40 basla · son commit 4f2a1c0 (3a) · commit'lenmemiş: varez/gateway/jarvis_api.py
-- kalan: 3a-2 Node yolu kapalıyken canlı uyanma (kabul: 10/10 kayıt)
-- dosyalar: C:\VAREZ\80-gecici\BE-SES-3a\ (4 wav) · plan: [[BE-SES-3-ses-tasima#Geçiş]]
+Son iş: BE-API-3a "Kayıt ucu sunucuya" (Backend › API › 3 › 3a) — KAPANMADI
+- son olay 27.11 16:40 basla · son commit 4f2a1c0 (3a) · commit'lenmemiş: src/sunucu/api.py
+- kalan: 3a-2 eski yol kapalıyken canlı doğrulama (kabul: 10/10 kayıt)
+- dosyalar: gecici/BE-API-3a/ (4 dosya) · plan: [[BE-API-3-tasima#Geçiş]]
 Sıradaki adım: 3a-2.
 ```
 
@@ -332,9 +341,9 @@ sohbet kaybolsa bile `/yh` aynı yerden sürer.
 
 ```
 SONRAKİ ADIM ─────────────────────────────────────────────────
-Proje   VAREZ · %34 (120 / 352) · M1 %80 · bitiş ~9 hafta (olası 7–12)
-Biten   BE-SES-3a Mikrofon kaydı ağ geçidine · kanıt 4f2a1c0, test 12/12
-Sırada  BE-SES-3b Node yolunu kapat · Backend › Ses yolu › 3 › 3b
+Proje   ÖRNEK · %34 (120 / 352) · M1 %80 · bitiş ~9 hafta (olası 7–12)
+Biten   BE-API-3a Kayıt ucu sunucuya · kanıt 4f2a1c0, test 12/12
+Sırada  BE-API-3b Eski yolu kapat · Backend › API › 3 › 3b
         neden: 7 işin önünü açıyor, bağımlılığı bitti
 Sohbet  YENİ · bağlam %62 dolu
 Model   Opus 5.5 · high · canlı ses yolu, geri dönüşü zor
@@ -398,9 +407,9 @@ Yeri `yh` söyler. Kural yalnız ayarın `[dosya]` ve `[bilgi]` bölümlerinde d
 - **Çöp:** madde kapanınca `80-gecici/<ID>` çöpe aday olur (30 gün).
 - **Sahipsiz dosya ve sahipsiz değişiklik** sağlık denetiminde çıkar.
 - **Yayın onayı:** para, fiziksel iş ve dış paylaşım türleri her zaman kişiye sorulur.
-- **Ortak kök:** bütün projeler `C:\VAREZ\10-projeler\<kod>\` altında, tek katalogla. "Dosya nerede" sorusu projeler arası cevaplanır.
-- **Motor:** VAREZ pilotunda `python -m varez.dosya` adaptörle çağrılır, VAREZ kodu değişmez. Başka projeler yerleşik modülü
-  kullanır (`sqlite3` + `hashlib`).
+- **Ortak kök:** bütün projeler ayarda verilen tek kök altında (`<kök>\<kod>\`), tek katalogla. "Dosya nerede" sorusu projeler arası cevaplanır.
+- **Motor:** projenin kendi dosya motoru varsa ayardaki adaptörle (`python -m <paket>.dosya`) çağrılır, proje kodu değişmez. Başka
+  projeler yerleşik modülü kullanır (`sqlite3` + `hashlib`).
 
 ## 11. Görünüm: projeyi baştan sona görmek
 
@@ -506,7 +515,7 @@ Kişinin kararı: "CLAUDE.md'de olması gerekenler kalır, skill gerektiğinde o
 | Sonraki oturum kartı ve kuralları | skill (`yh devir`) | CLAUDE.md'de tek satır |
 | Dosya yeri ve adı | skill + ayar | CLAUDE.md'de tek satır |
 | Model / efor tablosu | ayar `[efor]` | — |
-| Korunan yollar | projenin kodu (VAREZ: `CORE_PATHS`) | ayarda kaynağı |
+| Korunan yollar | projenin kodu (örn. `CORE_PATHS`) | ayarda kaynağı |
 
 3. **CLAUDE.md'deki `yh` bloğu** işaretlidir ve en çok 6 satırdır. Aşağıdakini `yh init` önerir:
 
@@ -518,26 +527,26 @@ Kişinin kararı: "CLAUDE.md'de olması gerekenler kalır, skill gerektiğinde o
    <!-- yh:bitir -->
    ```
 
-4. **`yh uyarla`** CLAUDE.md'deki işlem bölümlerini skill'e ya da ayara taşıyan farkı hazırlar (VAREZ: §2b defter işlemleri, §2d
-   SONRAKİ OTURUM, §2f dosya yerleri, §4 açılış listesinin ilgili kısmı). CLAUDE.md değişikliği kişiye fark olarak gösterilir, onayla
+4. **`yh uyarla`** CLAUDE.md'deki işlem bölümlerini skill'e ya da ayara taşıyan farkı hazırlar (örnek: defter işlemleri, SONRAKİ OTURUM
+   bölümü, dosya yerleri, açılış listesinin ilgili kısmı). CLAUDE.md değişikliği kişiye fark olarak gösterilir, onayla
    uygulanır.
 5. **`yh saglik --cift`** aynı kuralın CLAUDE.md, SKILL.md, reference ve ayarda iki kez yazıldığını yakalar (başlık + anahtar sözcük)
    ve hangisinin kalacağını önerir.
 6. **SKILL.md kısa tutulur:** ayrıntı `reference/` altındadır ve yalnız o konu gerekince okunur.
 7. **Kanca çıktıları kısadır:** SessionStart en çok 3 satır basar. Kancalar CLAUDE.md'deki bilgiyi yinelemez.
 
-## 13. Var olan kayıtlarla ilişki (VAREZ)
+## 13. Var olan kayıtlarla ilişki (yarım proje)
 
 | Kayıt | Bundan sonra |
 |---|---|
-| `VAREZ_FINAL_ROADMAP.md` | vizyon başvurusu; başlanmamış bölümleri havuzda madde olur |
-| `docs/PHASE_STATE.yaml` | donar (PHASE-59 son), `next_phase` yol haritasını gösterir |
-| `docs/PROGRESS.md` | kişinin istek defteri olarak kalır (`recall.py` biçimi değişmez); R satırı madde kimliğini anar |
+| vizyon yol haritası dosyası (örn. `FINAL_ROADMAP.md`) | vizyon başvurusu; başlanmamış bölümleri havuzda madde olur |
+| faz durum dosyası (örn. `PHASE_STATE.yaml`) | donar, `next_phase` yol haritasını gösterir |
+| ilerleme / istek defteri (örn. `PROGRESS.md`) | kişinin defteri olarak kalır (başka araç okuyorsa biçimi değişmez); satır madde kimliğini anar |
 | `docs/plans/*.md` | ayrıntı belgesi, silinmez; maddeler § ile bağlanır; yeni planlar `yh plan` ile açılır, kutucuk tutmaz |
-| `docs/dev-inbox/` | DEV isteği ("kendini geliştir") fikir hattına girer: `yh fikir --kaynak DEV-NNNN` (§21; sesli geliştirme döngüsünün davranışı değişeceği için bağlantı ayrı onayla) |
-| REA + Ghidra (kurulu), R-096 / R-068 | tersine mühendislik önerisinin VAREZ araçları (`[tersine]` ayarı) |
-| BEYİN `Araclar/`, R-097, R-103 | fikir hattının iç taramasında önceki araştırmalar; aynı araştırma yeniden yapılmaz |
-| operatör zinciri | kademe 3'te imleçten beslenir |
+| geliştirme istek kutusu (örn. `docs/dev-inbox/`) | istek ("kendini geliştir") fikir hattına girer: `yh fikir --kaynak <istek kimliği>` (§21; geliştirme döngüsünün davranışı değişeceği için bağlantı ayrı onayla) |
+| tersine mühendislik araçları (REA, Ghidra; kuruluysa) | tersine mühendislik önerisinin araçları (`[tersine]` ayarı) |
+| BEYİN `Araclar/` (varsa), projenin önceki araştırma notları | fikir hattının iç taramasında önceki araştırmalar; aynı araştırma yeniden yapılmaz |
+| operatör zinciri (varsa) | kademe 3'te imleçten beslenir |
 
 ## 14. Sürdürülebilirlik ve çok proje
 
@@ -567,7 +576,7 @@ Kişinin kararı: "CLAUDE.md'de olması gerekenler kalır, skill gerektiğinde o
 **Sonra:**
 - dosyaları çakışmayan maddeleri paralel worktree'lerde yürütmek;
 - isteğe bağlı GitHub Issues eşleme;
-- VAREZ sesle "sıradaki iş ne".
+- sesli arayüzlü projede sesle "sıradaki iş ne".
 
 ## 15. Araştırma özeti (2026-11-26) ve neden kendi motorumuz
 
@@ -591,21 +600,21 @@ vermiyor. Bunlar yine yazılmak zorunda kalacağı için hazır araç benimsemek
 | Adım | Nerede | İş | Kabul |
 |---|---|---|---|
 | **Y1** | bu depo | Motor çekirdeği: ayrıştırıcı (Tasks biçimi, §4), ağ + döngü, sıralama (§5), imleç, `basla` / `bitti` (kanıt + doğrulama), `iptal`, `ekle` (`--bulundu`), `sorun` akışı (§7), `init` + `yazilim` şablonu, kapılar, biçim sürümü, olay günlüğü, `dogrula`, `uret` içinde yalnız `SIMDI.md`. CLI `python -m yolharitasi`. Motorun kendi haritası (Y2–Y8 maddeleri) | testler (örnek kasa, Türkçe adlar): biçim, döngü, sıralama kuralları, kanıtsız ya da doğrulaması geçmeyen `bitti` reddi, sorun → çözüm → geri açma, korunan yol / kişi kategorisi seçilmez; `ruff` + `mypy` temiz; LF; motorun kendi haritasında `yh dogrula` temiz |
-| **Y2** | bu depo | Beyin + devir + dosya + fikir hattı: `sor` (13 niyet; `nedir` / `nasil` Y3'te, `etki` Y4'te: toplam 16), süzgeç + karar notları, küçük / yapısal yeniden planlama, `devir` kartı + kurallar (§9), `yer` / `yayinla` + katalog (yerleşik), VAREZ adaptörü arayüzü, `plan` / `karar` / `rapor`, `fikir` (§21: kart, merdiven alanları, `dogrula` + GitHub doğrulaması, `yerlestir`) | her niyet, kart kuralı ve fikir aşaması için test; uydurma depo adı `dogrula`da yakalanır; kart Y1'deki gerçek olaylardan üretilir |
+| **Y2** | bu depo | Beyin + devir + dosya + fikir hattı: `sor` (13 niyet; `nedir` / `nasil` Y3'te, `etki` Y4'te: toplam 16), süzgeç + karar notları, küçük / yapısal yeniden planlama, `devir` kartı + kurallar (§9), `yer` / `yayinla` + katalog (yerleşik), proje dosya adaptörü arayüzü, `plan` / `karar` / `rapor`, `fikir` (§21: kart, merdiven alanları, `dogrula` + GitHub doğrulaması, `yerlestir`) | her niyet, kart kuralı ve fikir aşaması için test; uydurma depo adı `dogrula`da yakalanır; kart Y1'deki gerçek olaylardan üretilir |
 | **Y3** | bu depo | Bilgi katmanı + görünüm. Katman (§23.1): profil, belge dizini, sözlük, tarif, ders bağları, oturum maliyeti; `nedir` / `nasil` niyetleri. Görünüm: `Roadmap.md` (içindekiler + işaretler + pano, §11.1), `Bitiş.md` (gantt), `Harita.canvas` soy ağacı yerleşimi (§11.3), grafik renkleri, tahmin, `00 Proje Tanıtımı.md`, Obsidian'ı açma (§11.2) | dizinler karmayla yalnız değişeni yeniler (test); tanıtım ≤ 3 KB; Roadmap işaretleri her durum için test; Canvas'ta üst kutu çocuklarının ortasında (test); örnek kasa Obsidian'da açılır (kişinin gözü) |
-| **Y4** | bu depo | Eklenti: SKILL.md + reference + `/yh` (+ `/yh-agir` denemesi) + kancalar; `saglik`, `uyarla`; `yh-kur` skill'i + `kur --kesif` (§22). Keşif katmanı ilk kez kurar: kod haritası (`graphify` varsa onun çıktısı, yoksa stdlib asgari; sıcak noktalar git geçmişinden), taban (testler kişi onayıyla bir kez), `etki` niyeti | kurulum kişinin onayıyla; iki gerçek oturum `/yh` ile madde kapattı; keşif VAREZ'de salt okuma çalıştı, projeye hiçbir dosya yazmadı (önbellek kullanıcı klasöründe) |
-| **Y5** | VAREZ | `.yolharitasi.toml`, `yh init` (kasa `docs/`). İçe aktarma iki parça: önce pilot alanları ayrıntılı (Node (Jarvis) ses yolunun ağ geçidine taşınması envanteri, R-108 açıkları, R-102 taşıma listesi: Backend + Ses + UI mikrofon), ardından kalan her şey (Y7'nin içe aktarma kısmı; v2.3) | her açık satır bir maddede (`yh kapsam` boş); kişi kararı gerekenler `[?]`; Roadmap Obsidian'da açılıyor; "Nerede kaldık?" ▶ satırını gösteriyor |
-| **Y6** | VAREZ | CLAUDE.md ↔ skill uyarlaması (§12), açılışın yeniden ölçülmesi | §17 ölçütleri |
-| **Y7** | VAREZ | İlk 30 maddenin kişiyle gözden geçirilmesi, `anlik "onay"`; iki hafta kullanım ve §17 ölçümleri (içe aktarma v2.3'te Y5'e geçti) | kişi onayı; §17 ölçütleri |
-| **Y8** | — | Ayrı onayla: kademe 2–3 sürücüler; VAREZ DEV → fikir hattı bağlantısı | — |
+| **Y4** | bu depo | Eklenti: SKILL.md + reference + `/yh` (+ `/yh-agir` denemesi) + kancalar; `saglik`, `uyarla`; `yh-kur` skill'i + `kur --kesif` (§22). Keşif katmanı ilk kez kurar: kod haritası (`graphify` varsa onun çıktısı, yoksa stdlib asgari; sıcak noktalar git geçmişinden), taban (testler kişi onayıyla bir kez), `etki` niyeti | kurulum kişinin onayıyla; iki gerçek oturum `/yh` ile madde kapattı; keşif ilk pilotta salt okuma çalıştı, projeye hiçbir dosya yazmadı (önbellek kullanıcı klasöründe) |
+| **Y5** | pilot proje | `.yolharitasi.toml`, `yh init` (kasa `docs/`). İçe aktarma iki parça: önce pilotun öncelikli alanları ayrıntılı (kişinin seçtiği taşıma işinin envanteri, açıkları ve taşıma listesi), ardından kalan her şey (Y7'nin içe aktarma kısmı; v2.3) | her açık satır bir maddede (`yh kapsam` boş); kişi kararı gerekenler `[?]`; Roadmap Obsidian'da açılıyor; "Nerede kaldık?" ▶ satırını gösteriyor |
+| **Y6** | pilot proje | CLAUDE.md ↔ skill uyarlaması (§12), açılışın yeniden ölçülmesi | §17 ölçütleri |
+| **Y7** | pilot proje | İlk 30 maddenin kişiyle gözden geçirilmesi, `anlik "onay"`; iki hafta kullanım ve §17 ölçümleri (içe aktarma v2.3'te Y5'e geçti) | kişi onayı; §17 ölçütleri |
+| **Y8** | — | Ayrı onayla: kademe 2–3 sürücüler; pilotun geliştirme istek kutusu → fikir hattı bağlantısı | — |
 | **Y9** | bu depo + `quest3_kask` | Herkese açık sürüm (§22.6: README TR / EN, "Claude için kurulum", lisans, bağlayıcılar varsayılan kapalı) + ikinci proje **"projeme kur" akışıyla** kurulur (akışın gerçek sınavı) | kurulum planı kişi onayından önce hiçbir dosya yazmadı; `yh kapsam` boş; push kişinin |
 
 Y1'den itibaren bu depo kendi yöntemiyle ilerler: her oturum sonunda motorun kendi haritasından `devir` kartı üretilir (Y2'ye kadar
 basit sürümü).
 
-## 17. Pilot ölçütleri (VAREZ)
+## 17. Pilot ölçütleri
 
-1. **Oturum açılışında okunan bayt:** 40 KB'tan ≤ 25 KB'a (CLAUDE.md uyarlaması + `yh sor` ≤ 1 KB).
+1. **Oturum açılışında okunan bayt:** ilk ölçümden en az %35 düşer (pilot hedefi: 40 KB → ≤ 25 KB; CLAUDE.md uyarlaması + `yh sor` ≤ 1 KB).
 2. **Kayıp iş 0:** `yh kapsam` boş. **Kanıtsız `[x]` 0.**
 3. **Sorun akışı:** en az 3 gerçek sorun "yeniden sırala → çöz → geri aç" akışından geçer.
 4. **Kartlar:** Yaz satırı kartların ≥ %90'ında yalnız `/yh` (ya da "devam"). Kişinin boşluk doldurması 0.
@@ -628,18 +637,18 @@ basit sürümü).
 2. Soru süzgeci `otonom_kapsam` içinde karar verebilir; `her_zaman_sor` listesi her zaman kişiye gelir; her karar raporda görünür.
 3. CLAUDE.md ve skill ortak çalışır, birbirine uyarlanır, çift okuma yok (§12).
 4. Önerilen varsayılanlar kabul:
-   - Obsidian kasası `docs/` (VAREZ);
+   - Obsidian kasası `docs/` (pilot);
    - ilk hafta yalnız `/yh`;
    - biten işler alan / madde düzeyinde tek satır;
    - dar pilot (Backend + Ses + UI mikrofon) → v2.3'te değişti: önce bu alanlar ayrıntılı, ardından her şey sıraya girer (kişi:
      "her şey bir sıralamaya konacak");
    - ikinci proje `quest3_kask`;
    - madde biçimi Obsidian Tasks standardı;
-   - pilotta `varez.dosya` adaptörü.
+   - pilotta projenin kendi dosya adaptörü.
 5. Kişiye ayrıca sorulacaklar (sırası gelince): eklenti kurulumu (Y4), Obsidian eklentileri (Tasks / Task Flow, isteğe bağlı),
    CLAUDE.md farkı (Y6), commit / push (her seferinde); Ponytail eklentisi uygulamaya eşlik etsin mi (§21.8, kurulum); herkese açık
    sürümün dili (TR / EN / ikisi) ve lisansı (öneri MIT) (Y9); her tersine mühendislik incelemesi (§21.5).
-6. Fikir hattı ve başka projeye kurulum (kişi isteği 2026-11-26): §21, §22. Yarım kalmış projelerde de çalışır; pilot VAREZ.
+6. Fikir hattı ve başka projeye kurulum (kişi isteği 2026-11-26): §21, §22. Yarım kalmış projelerde de çalışır; ilk pilot yarım bir yazılım projesi.
 
 ## 20. v1 → v2 değişikliği
 
@@ -654,7 +663,7 @@ basit sürümü).
   - büyük ya da riskli işte önce plan;
   - `--bulundu` (iş sırasında bulunan iş);
   - CLAUDE.md ↔ skill sözleşmesi (§12).
-- **Taşınan:** tasarım VAREZ'den bu depoya.
+- **Taşınan:** tasarım pilot projenin deposundan bu depoya.
 - **v2.1 (aynı gün):** §21 fikir hattı (Ponytail merdiveninin fikir düzeyine uyarlaması, en az 2 depo, tersine mühendislik önerisi,
   kanıt kartı, yerleştirme) ve §22 başka projeye kurulum / yarım projeler / herkese açık sürüm. Y2, Y4 genişledi; Y9 eklendi.
 - **v2.2 (aynı gün):** §23 bilgi katmanı ve otomasyonlar arası bağlar (fikir ↔ dosya dahil), ilke 9 "tek omurga", üç yeni niyet
@@ -670,7 +679,7 @@ basit sürümü).
 
 ## 21. Fikir hattı: sonradan eklenen geliştirme
 
-**Ne zaman:** proje yolundayken, yarım bile olsa, kişi ya da bir ajan "şunu da ekleyelim" dediğinde. VAREZ'de buna sesli "kendini
+**Ne zaman:** proje yolundayken, yarım bile olsa, kişi ya da bir ajan "şunu da ekleyelim" dediğinde. Sesli arayüzü olan projede buna sesli "kendini
 geliştir" istekleri de girer.
 
 **Amaç:** hazır olanı yeniden yazmamak, fikri kanıtla büyütmek ve doğru yere koymak. Fikir haritaya ancak kanıtı tamamlanınca girer.
@@ -733,7 +742,7 @@ geliştir" istekleri de girer.
 ### 21.4 Ağ ve gizlilik
 
 - Arama sorguları fikrin konusunu dışarıya (GitHub, web) taşır. Proje kodu, kişisel veri ve gizli bilgi sorguya girmez.
-- Ayar: `[arastirma] ag = "izinli" | "sor" | "kapali"`. Yeni projede varsayılan `sor`; VAREZ'de `izinli` (CLAUDE.md §10 web
+- Ayar: `[arastirma] ag = "izinli" | "sor" | "kapali"`. Yeni projede varsayılan `sor`; pilotta `izinli` (projenin CLAUDE.md'si web
   araştırmasına izin veriyor).
 
 ### 21.5 Tersine mühendislik önerisi (her zaman kişiye sorulur)
@@ -760,8 +769,8 @@ geliştir" istekleri de girer.
 | Electron / JS | asar açma, kaynak haritaları | — |
 | Davranış (çalışırken) | Process Monitor, Frida, x64dbg, Wireshark (yalnız kendi trafiği) | — |
 
-- **VAREZ'de kurulu:** REA (`rea.cmd`; `--filter-output normalized_result` çıktıyı ~%95 kısaltır) ve Ghidra 12.1. Örnek analiz:
-  R-096 (Torvis).
+- **Kuruluysa:** REA (`rea.cmd`; `--filter-output normalized_result` çıktıyı ~%95 kısaltır) ve Ghidra 12.1. Kurulu değilse kurulum
+  kişiye sorulur.
 - **Çıktı:** `fikirler/F-NNNN-re.md`. İçinde davranış özeti ve "alınacak fikirler" yazar, kod yazmaz.
 
 ### 21.6 Yerleştirme (sorgulama beyni)
@@ -844,11 +853,11 @@ Testleri keşif çalıştırmaz; taban, kurulum planındaki onaylı bir adımdı
 - `skills/yh-kur/SKILL.md`: yalnız "kur" deyince yüklenir.
 - README'nin "Claude için kurulum" bölümü: adımlar ve sınırlar Claude'un uygulayacağı biçimde yazılır.
 - `baglayicilar/`: `hafiza` her kurulumda açılır (`<harita>/hafiza/` + `00_INDEX.md`; var olan klasöre dokunulmaz, var olan ayara
-  yalnız eksik satır eklenir). İsteğe bağlılar (`beyin`, `varez-dosya`) varsayılan kapalıdır.
+  yalnız eksik satır eklenir). İsteğe bağlılar (`beyin`, `dosya-adaptörü`) varsayılan kapalıdır.
 
 ### 22.6 Herkese açık sürüm
 
-- **Kişiye özel bilgi yok:** `C:\VAREZ`, BEYİN ve VAREZ adaptörü gibi şeyler ya ayarda ya bağlayıcıda durur; yayımlanan dosyalarda yer
+- **Kişiye özel bilgi yok:** Kişiye ait yollar (`C:\…`), BEYİN ve projeye özgü adaptörler gibi şeyler ya ayarda ya bağlayıcıda durur; yayımlanan dosyalarda yer
   almaz.
 - **Dil:** `dil = "tr" | "en"` ayarı; README TR + EN. SKILL.md'nin dili kişinin kararı (Y9).
 - **Lisans:** kişinin kararı (öneri MIT; Ponytail ve Backlog.md de MIT).
@@ -930,7 +939,7 @@ jeton harcamayan kısmı budur. Model yalnız kodun çıkaramadığı tek satır
 - **Kilometre taşı kapanışı:** taş bitince kısa bir rapor çıkar (ne bitti, sorunlar, dersler, otonom kararlar). Biten alanların arşive
   inmesi önerilir, devir kartı YENİ sohbet der.
 - **Keşif → dosya:** projede bulunan çıktı klasörleri, kurulum planında "kopyalayarak geçiş" adımı olur. Eski yer silinmez, silmek ayrı
-  onaydır (VAREZ R-104 yöntemi).
+  onaydır (pilotta oturan yöntem).
 
 ### 23.5 Nerede durur
 
@@ -954,17 +963,17 @@ jeton harcamayan kısmı budur. Model yalnız kodun çıkaramadığı tek satır
 | Önceden var olan test hatası ile yeni kırılma ayrılamıyordu | taban (§23.1) |
 | Kilometre taşı bitince ne olacağı yazılı değildi | kapanış raporu + arşiv önerisi (§23.4) |
 
-## 24. Tek promptla kurulum (VAREZ, kişi isteği 2026-11-26)
+## 24. Tek promptla kurulum (kişi isteği 2026-11-26)
 
 ### 24.1 Nasıl ilerler
 
-- Kişi tek bir prompt yapıştırır (`docs/PILOT-VAREZ.md`, "Kurulum promptu").
+- Kişi tek bir prompt yapıştırır (pilot projenin planındaki "Kurulum promptu"; kopyası bu depoda tutulmaz).
 - **Prompt kaldığı yerden sürer:** motorun kendi haritasına (`C:\Projeler\yol-haritasi\yol-haritasi\`) bakar, hangi adımın bittiğini
   görür; harita yoksa Y1'den başlar.
 - Oturum biterse kişi aynı promptu yeniden yapıştırır. Y4 bitip eklenti kurulunca prompt yerine yalnız `/yh` yazılır.
 - **Sıra:** Y1 → Y2 → Y3 → Y4 → Y5 → Y6.
-  - Her adım bitince testler koşar, motorun kendi haritasında madde kanıtla kapanır ve VAREZ `docs/PROGRESS.md` R-109 satırı
-    işaretlenir.
+  - Her adım bitince testler koşar, motorun kendi haritasında madde kanıtla kapanır ve pilot projenin ilerleme defterindeki ilgili
+    satır işaretlenir.
   - Kısa bir ara kart yazılır. Bağlam izin veriyorsa durmadan sonraki adıma geçilir.
 
 ### 24.2 Kişinin durak noktaları
@@ -973,7 +982,7 @@ Yalnız bu noktalarda durulur. Soru seçenekli ve önerili gelir:
 
 1. **Y4:** eklentinin Claude Code'a kurulması. Kişi iki komutu kendisi yazar (`/plugin marketplace add C:\Projeler\yol-haritasi` ve
    `/plugin install …`); Claude komutları tam metniyle verir.
-2. **Y5:** Obsidian'da `C:\Projeler\Varez Şirket\docs` klasörünün bir kez "kasa olarak açılması" (kişinin eli).
+2. **Y5:** Obsidian'da pilot projenin `docs` klasörünün bir kez "kasa olarak açılması" (kişinin eli).
 3. **Y5 sonu:** Roadmap'ta ilk 30 maddenin sırasına göz atmak (onay ya da düzeltme).
 4. **Y6:** CLAUDE.md'ye eklenecek `yh` bloğu ve taşınan bölümlerin farkı.
 5. **Her commit:** adım sonunda tek soru.
@@ -984,7 +993,7 @@ Yalnız bu noktalarda durulur. Soru seçenekli ve önerili gelir:
 - Obsidian'da `Roadmap` notu içindekiler gibi açılıyor: işaretler doğru, ▶ satırı imleçle aynı.
 - Yeni bir sohbette oturum açılınca kaldığımız yer kendiliğinden bildiriliyor; "Nerede kaldık?" Roadmap'ı açıyor.
 - `Harita.canvas` soy ağacı gibi yukarıdan aşağı açılıyor.
-- `yh kapsam` boş: VAREZ'in bütün açık işleri sırada.
+- `yh kapsam` boş: pilot projenin bütün açık işleri sırada.
 
 **Bu kuruluma girmeyenler:** Y7'deki iki haftalık kullanım ve ölçüm, Y8 (otomatik sürücüler, DEV bağlantısı), Y9 (herkese açık
 sürüm, `quest3_kask`).

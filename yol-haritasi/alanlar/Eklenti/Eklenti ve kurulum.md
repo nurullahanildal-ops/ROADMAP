@@ -8,7 +8,7 @@ efor: opus-high
 
 Amaç: Claude Code eklentisi, /yh, kancalar, projeme kur (§12, §22; Y4).
 
-- [ ] **1** Y4 Eklenti + /yh + yh-kur + keşif [id:: ekl-kur-1] [dependsOn:: mot-gor-1a, mot-gor-1b, mot-gor-1c, mot-gor-1d, mot-gor-1e, mot-gor-1f] ^ekl-kur-1
+- [x] **1** Y4 Eklenti + /yh + yh-kur + keşif [id:: ekl-kur-1] [dependsOn:: mot-gor-1a, mot-gor-1b, mot-gor-1c, mot-gor-1d, mot-gor-1e, mot-gor-1f] ^ekl-kur-1
   - kabul:: §16 Y4 kabul sütunu
   - [x] **1a** skills/yh/SKILL.md + reference/ (bicim, siralama, beyin, devir, dosya, fikir) [id:: ekl-kur-1a] ^ekl-kur-1a
     - kanit:: test 107/107; test_eklenti.EklentiDosyalariTesti (SKILL ≤ 6 KB, 6 reference, 16 niyet)
@@ -26,10 +26,12 @@ Amaç: Claude Code eklentisi, /yh, kancalar, projeme kur (§12, §22; Y4).
   - [x] **1g** .claude-plugin/plugin.json + kişinin kurulumu (`/plugin marketplace add`, `/plugin install`) [id:: ekl-kur-1g] ^ekl-kur-1g
     - kisi:: el
     - kanit:: kişi: kullanıcı düzeyi kurulum onayı 2026-11-26; dosya: kur_kullanici.py
-  - [?] **1h** İki gerçek oturum `/yh` ile madde kapattı [id:: ekl-kur-1h] ^ekl-kur-1h
+  - [x] **1h** İki gerçek oturum `/yh` ile madde kapattı [id:: ekl-kur-1h] ^ekl-kur-1h
     - kisi:: el
     - soru:: EKL-KUR-1h kişi onayı bekliyor (kapı: kişi (el)); verilirse maddeye `onay:: kisi` yazılır
     - sorun:: S-0004
+    - karar:: K-0028
+    - kanit:: kişi: 2026-11-26 iki gerçek oturumda /yh (yh-fikir, yh-kos) ile madde kapandı
   - [x] **1i** /yh boş = devam, /yh <not> = önceki çıktıya ek, /yh-fikir <not> = soru turu + yerleştir [id:: ekl-kur-1i] ^ekl-kur-1i
     - kabul:: komut dosyaları + süzgeç --konu fikir (maddesiz SOR) + test
     - dosyalar:: commands/yh.md, commands/yh-fikir.md, motor/yolharitasi/suzgec.py

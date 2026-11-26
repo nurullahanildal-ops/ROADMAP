@@ -9,4 +9,4 @@ konu: fikir
 # K-0020 Bu deponun kendi haritası nerede dursun?
 
 - Soru: Bu deponun kendi haritası nerede dursun?
-- Cevap: Temizlenip (VAREZ'siz) örnek olarak repoda kalır.
+- Cevap: Temizlenip (belli bir proje adı olmadan) örnek olarak repoda kalır.

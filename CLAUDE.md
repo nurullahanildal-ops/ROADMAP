@@ -1,14 +1,16 @@
 # yol-haritasi (`yh`) — depo kuralları
 
-Her projede kullanılacak yol haritası skill'i ve motoru. Tasarımın tek kaynağı `docs/TASARIM.md`; tamamı okunmaz, işin gerektirdiği
-bölüm (§) okunur. İlk pilot VAREZ (`C:\Projeler\Varez Şirket`, R-109).
+Kendi başına bir Claude skill'i: yol haritası skill'i ve motoru. Amaç: kişi yeni bir projeye başlarken ya da yarım projede
+kaybolmuşken ona yol göstermek. Doğru plan, doğru analiz, doğru soru; dosya düzeni, projenin ana haritası, kişi uyurken ilerleyen
+plan; benzerlerini bularak mimariye yardım, araştırmayla fikir geliştirme, büyük yarım projelerde token tasarrufu. Tasarımın tek
+kaynağı `docs/TASARIM.md`; tamamı okunmaz, işin gerektirdiği bölüm (§) okunur. Belli bir projeye ait ad, yol, ölçüm bu depoya girmez.
 
 - **Dil:** belgeler ve kullanıcıya görünen metin Türkçe, düz ve kısa.
 - **Python:** yalnız standart kitaplık, 3.11+. Çalıştırma: `py -3.12 -m yolharitasi …` (`motor/` PYTHONPATH'te). Venv yok: bu
   makinede yeni venv `python.exe` Uygulama Denetimi'ne takılıyor.
 - **Test:** `py -3.12 -m unittest discover -s tests -t .`; `uvx ruff check .` ve `uvx mypy motor` temiz olmalı.
 - **Satır sonu:** LF (`.gitattributes`). Write aracı CRLF yazabilir; kontrol et.
-- **Sınır:** commit ve push kişiye sorulur. Paket ya da eklenti kurulumu, ağdan indirme ve proje deposuna (VAREZ vb.) yazma da kişiye
+- **Sınır:** commit ve push kişiye sorulur. Paket ya da eklenti kurulumu, ağdan indirme ve başka proje deposuna yazma da kişiye
   sorulur. Kişinin Obsidian notlarının gövdesine kod dokunmaz.
 - **Hafıza:** dersler `yol-haritasi/hafiza/` (`yh ders ekle`); BEYİN yalnız okunur, yazılmaz (K-0012). Hata çözülünce ya da yöntem
   oturunca ders yazılır.

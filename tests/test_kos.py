@@ -134,6 +134,51 @@ class KosTesti(KasaTesti):
         self.assertTrue(son.startswith("DUR"), son)
         self.assertIn(son, kos.durum_metni(self.ayar))
 
+    def test_sur_ana_oturum_baglamina_bakmaz(self) -> None:
+        """Sürücünün her maddesi yeni `claude -p` oturumu: ana sohbetin baglam.json'u onu durdurmaz."""
+        (self.ayar.durum_dizini / "baglam.json").write_text(json.dumps({"yuzde": 100}), encoding="utf-8")
+        self.assertIn("bağlam %100", kos.sonraki(self.ayar, baslat=False))
+
+        def sahte(ayar, istem, model, efor):  # type: ignore[no-untyped-def]
+            kimlik = self.bir if f"PAKET {self.kod(self.bir)}" in istem else self.iki
+            islem.bitti(ayar, kimlik, "test 1/1")
+            return 0, "durum: bitti"
+
+        son = kos.sur(self.ayar, calistir=sahte)
+        self.assertNotIn("bağlam", son)
+        self.assertEqual(self.harita().madde(self.bir).kutu, "x")
+
+    def test_yurut_ayni_model_sohbette_farkli_model_alt_ajan(self) -> None:
+        """K-0024: model aynıysa madde bu sohbette yapılır (alt ajan yok); farklıysa alt ajan o modelle."""
+        p = kos.sonraki(self.ayar, baslat=False, oturum="sonnet")
+        self.assertIn("yürüt: bu sohbet", p)
+        p = kos.sonraki(self.ayar, baslat=False, oturum="opus")
+        self.assertIn("yürüt: alt ajan · model: sonnet · efor: medium", p)
+        self.assertIn("yürüt: alt ajan", kos.sonraki(self.ayar, baslat=False))
+        self.assertEqual(kos.yurut(self.ayar, self.kod(self.bir), "sonnet"), f"{self.kod(self.bir)} yürüt: bu sohbet")
+        self.assertIn("alt ajan", kos.yurut(self.ayar, self.kod(self.bir), "opus"))
+
+    def test_baglam_esiginde_devret(self) -> None:
+        """K-0024: bağlam eşiği DUR değil DEVRET; devret sürücüyü ayrı süreçte bir kez başlatır."""
+        (self.ayar.durum_dizini / "baglam.json").write_text(json.dumps({"yuzde": 80}), encoding="utf-8")
+        self.assertTrue(kos.sonraki(self.ayar).startswith("DEVRET bağlam %80"))
+        baslatilan: list[list[str]] = []
+
+        def baslat(komut, gunluk):  # type: ignore[no-untyped-def]
+            baslatilan.append(komut)
+            return 4242
+
+        s = kos.devret(self.ayar, azami=5, baslat=baslat)
+        self.assertTrue(s.startswith("DEVREDİLDİ pid 4242"), s)
+        self.assertEqual(baslatilan[0][-4:], ["kos", "sur", "--azami", "5"])
+        self.assertIn(str(self.ayar.kok), baslatilan[0])
+        self.assertTrue(kos.devret(self.ayar, baslat=baslat).startswith("ZATEN SÜRÜYOR"))
+        self.assertEqual(len(baslatilan), 1)
+        from yolharitasi import olay
+
+        olay.yaz(self.ayar.durum_dizini, "kos_sur_bitti", neden="DUR plan bitti")
+        self.assertTrue(kos.devret(self.ayar, baslat=baslat).startswith("DEVREDİLDİ"))
+
     def test_gozetimsiz_kapili_maddeyi_sorar_digerine_gecer(self) -> None:
         normal = kos.sonraki(self.ayar, baslat=False)
         self.assertTrue(normal.startswith(f"PAKET {self.kod(self.bir)}"), "kapılı madde zaten atlanır")

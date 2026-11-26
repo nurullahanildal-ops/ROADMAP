@@ -1,7 +1,8 @@
 # Plan yürütücü (`yh kos`, `/yh-kos`, F-0003)
 
-İnce orkestratör sohbet + her madde için taze bağlamlı alt ajan. Motor ne yapılacağını söyler (`yh kos sonraki`) ve sonucu
-doğrular (`yh kos kaydet`); işi alt ajan yapar. Kişi gerekene kadar durmaz (K-0014).
+Motor ne yapılacağını söyler (`yh kos sonraki`) ve sonucu doğrular (`yh kos kaydet`). Kişi gerekene kadar durmaz (K-0014).
+Token tasarrufu (K-0024): madde bu sohbetin modeliyle yapılabiliyorsa sohbette yapılır, alt ajan açılmaz; model değişecekse alt
+ajan o modelle açılır. Bağlam eşiğinde zincir durmaz, gece sürücüsüne devredilir (her madde yeni oturum).
 
 ## Giriş: deney sonucu (MOT-KOS-1a, 2026-11-26)
 
@@ -17,8 +18,11 @@ ayrıca bağlam ölçümü bozulur). Model paketten kesin uygulanır; efor "en i
 
 ## Döngü (orkestratör)
 
-1. `yh kos sonraki` → `DUR <neden>` ise dur (aşağıda). Değilse paket: ID, model, efor, görev, dosyalar, doğrulama, dersler.
-2. Agent: `model` = paketteki model, `effort` = paketteki efor (kişi `/yh-kos` yazdı: açık istek), `subagent_type`
+1. `yh kos sonraki --oturum <bu sohbetin modeli>` → `DUR <neden>` ise dur (aşağıda); `DEVRET …` ise `yh kos devret`, çıktıyı
+   tek satırla ver ve dur (sürücü ayrı süreçte, sohbet kapansa da sürer; izleme `yh kos durum`). Değilse paket: ID, model,
+   efor, `yürüt:` satırı, görev, dosyalar, doğrulama, dersler.
+2. `yürüt: bu sohbet` → maddeyi bu sohbette yap; aşağıdaki sözleşme aynen geçerli (yalnız maddenin dosyaları, kanıtla
+   `yh bitti`), sonucu 5 satır yaz ve 3'e geç. `yürüt: alt ajan` → Agent: `model` = paketteki model, `effort` = paketteki efor (kişi `/yh-kos` yazdı: açık istek), `subagent_type`
    general-purpose, istem = `[ctx:atla]` + paketin tamamı + aşağıdaki sözleşme. Ön planda bekle (sonuç gerekir).
    `[ctx:atla]`: context-mode kancası Agent istemini değiştirince auto mod onayı düşer (kişi yokken zincir durur); yerel
    eklenti yaması bu işaretle istemi olduğu gibi bırakır (MOT-KOS-8).
@@ -52,7 +56,8 @@ kalmaz (her oturum taze). `TEKRAR`da model / efor `kaydet` çıktısındaki değ
 ## Durma
 
 `kisi::`, §8 onayı, korunan yol, kişi kategorisi, plan / dal / kod kapısı, süzgeçten SOR (`[?]`), ikinci başarısız deneme,
-sırada hazır madde yok, ya da bağlam ≥ `[kos] baglam_esigi` (varsayılan %70, `baglam.json`). Durunca:
+ya da sırada hazır madde yok. Bağlam ≥ `[kos] baglam_esigi` (varsayılan %70, `baglam.json`) durma değil devirdir: `DEVRET` →
+`yh kos devret` (aynı anda tek sürücü; önceki `kos_sur_bitti` kaydı yoksa `ZATEN SÜRÜYOR`, takıldıysa `--zorla`). Durunca:
 bekleyen sorular tek turda (`yh sor bekleyen_sorular`), sonra `yh devir` kartı olduğu gibi. Kişi cevaplayınca `/yh-kos` kaldığı
 yerden sürer.
 

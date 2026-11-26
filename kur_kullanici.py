@@ -1,4 +1,4 @@
-"""yh'yi kullanıcı düzeyine kur (VS Code'da /plugin yok): komutlar (yh, yh-agir, yh-fikir, yh-kos), skill'ler, kancalar.
+"""yh'yi kullanıcı düzeyine kur (VS Code'da /plugin yok): komutlar (yh, yh-fikir, yh-kos), skill'ler, kancalar.
 
 Var olan dosyanın üstüne yazmaz, atlar (güncel kopya için önce kişi eski dosyayı kaldırır). Kancalar yalnız eksikse eklenir.
 """

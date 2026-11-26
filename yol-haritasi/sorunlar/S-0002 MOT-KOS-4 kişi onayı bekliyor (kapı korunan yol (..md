@@ -3,8 +3,9 @@ tur: sorun
 id: S-0002
 madde: mot-kos-4
 sorun_turu: karar
-durum: acik
+durum: kapali
 tarih: 2026-11-26
+kapanis: 2026-11-26
 ---
 # S-0002 MOT-KOS-4 kişi onayı bekliyor (kapı: korunan yol (.claude/agents/yh-isci.md)); verilirse maddeye `onay:: kisi` yazılır
 

@@ -148,7 +148,22 @@ def model_efor(kademe: str) -> tuple[str, str]:
     return model, efor or "medium"
 
 
-def paket(ayar: Ayar, h: Harita, m: Madde) -> str:
+def yurut_satiri(model: str, efor: str, oturum: str = "") -> str:
+    """K-0024: model bu sohbetinkiyle aynıysa madde sohbette yapılır (alt ajan yok, token tasarrufu); değilse alt ajan."""
+    if oturum and oturum.lower() == model:
+        return "yürüt: bu sohbet"
+    return f"yürüt: alt ajan · model: {model} · efor: {efor}"
+
+
+def yurut(ayar: Ayar, kimlik: str, oturum: str) -> str:
+    """`/yh` için: maddeyi bu sohbet mi yapar, alt ajan mı (tek satır)."""
+    h = Harita.yukle(ayar)
+    m = h.madde(kimlik)
+    model, efor = model_efor(efor_sec(ayar, h, m).kademe)
+    return f"{m.kod} {yurut_satiri(model, efor, oturum)}"
+
+
+def paket(ayar: Ayar, h: Harita, m: Madde, oturum: str = "") -> str:
     from .katman import dersler
     from .sira import dosyalar
 
@@ -157,6 +172,7 @@ def paket(ayar: Ayar, h: Harita, m: Madde) -> str:
     st = [
         f"PAKET {m.kod}",
         f"model: {model} · efor: {efor} ({e.neden})",
+        yurut_satiri(model, efor, oturum),
         f"görev: {m.baslik}",
         f"yer: {h.yol_adi(m)} · not: {m.alan.yol.relative_to(ayar.kok).as_posix()}#^{m.blok or m.id}",
     ]
@@ -321,7 +337,12 @@ def askiya_al(ayar: Ayar) -> list[str]:
 
 
 def sonraki(
-    ayar: Ayar, baslat: bool = True, gozetimsiz: bool = False, saat: Callable[[], float] = time.time
+    ayar: Ayar,
+    baslat: bool = True,
+    gozetimsiz: bool = False,
+    saat: Callable[[], float] = time.time,
+    baglam_denetle: bool = True,
+    oturum: str = "",
 ) -> str:
     """Sıradaki maddenin paketi ya da `DUR <neden>`. `baslat` ise madde `[/]` olur. `gozetimsiz`: kişi / onay gereken hazır
     maddeler `[?]`'ye alınıp atlanır, zincir başka hazır maddeyle sürer; DUR yalnız hazır madde kalmayınca."""
@@ -330,9 +351,9 @@ def sonraki(
 
     if dolu := limit_doldu(ayar, saat()):
         return limit_dur_metni(ayar, dolu)
-    bag = baglam_oku(ayar)
+    bag = baglam_oku(ayar) if baglam_denetle else None  # sürücü: her madde yeni oturum, ana sohbetin bağlamı ilgisiz
     if bag is not None and bag >= esik(ayar):
-        return _dur(f"bağlam %{bag} ≥ %{esik(ayar)}: yh devir kartı, sonra /clear + /yh-kos")
+        return f"DEVRET bağlam %{bag} ≥ %{esik(ayar)}: yh kos devret (gece sürücüsü ayrı süreçte, her madde yeni oturum)"
     if gozetimsiz:
         askiya_al(ayar)
     h = Harita.yukle(ayar)
@@ -353,7 +374,7 @@ def sonraki(
         h = Harita.yukle(ayar)
         m = h.madde(m.id)
     taban_al(ayar, m.id)
-    return paket(ayar, h, m)
+    return paket(ayar, h, m, oturum)
 
 
 def kaydet(ayar: Ayar, kimlik: str, ozet: str = "") -> str:
@@ -506,7 +527,7 @@ def sur(
     sonuc = _dur("azami tur doldu")
     tekrar: dict[str, tuple[str, str]] = {}
     for _ in range(azami):
-        p = sonraki(ayar, gozetimsiz=True, saat=saat)
+        p = sonraki(ayar, gozetimsiz=True, saat=saat, baglam_denetle=False)
         if p.startswith("DUR limit") and bekle and (d := limit_doldu(ayar, saat())) and d[1]:
             _limit_bekle(ayar, d, uyku, saat)  # kayıt yok: madde [/] kalır, sıfırlanınca ilk o sürer
             continue
@@ -554,6 +575,44 @@ def sur(
     olay.yaz(ayar.durum_dizini, "kos_sur_bitti", neden=sonuc)
     rapor_yaz(ayar, baslangic, sonuc)
     return sonuc
+
+
+def devret_gunlugu(ayar: Ayar) -> Path:
+    return ayar.durum_dizini / "kos_devret.log"
+
+
+def _surucu_baslat(komut: list[str], gunluk: Path) -> int:
+    """Sürücüyü bu sohbetten bağımsız süreçte başlat (sohbet kapansa da sürer)."""
+    import sys
+
+    ortam = dict(os.environ)
+    ortam["PYTHONPATH"] = str(Path(__file__).resolve().parents[1]) + os.pathsep + ortam.get("PYTHONPATH", "")
+    ek: dict[str, object] = {}
+    if os.name == "nt":
+        ek["creationflags"] = subprocess.CREATE_NEW_PROCESS_GROUP | subprocess.DETACHED_PROCESS
+    else:
+        ek["start_new_session"] = True
+    with gunluk.open("ab") as g:
+        s = subprocess.Popen(  # noqa: S603
+            [sys.executable, *komut], stdin=subprocess.DEVNULL, stdout=g, stderr=subprocess.STDOUT, env=ortam, **ek  # type: ignore[call-overload]
+        )
+    return int(s.pid)
+
+
+def devret(
+    ayar: Ayar, azami: int = 100, zorla: bool = False, baslat: Callable[[list[str], Path], int] | None = None
+) -> str:
+    """K-0024: bağlam eşiğinde zincir durmaz; gece sürücüsü (`kos sur`) ayrı süreçte başlar. Aynı anda tek sürücü."""
+    from . import olay
+
+    olaylar = olay.oku(ayar.durum_dizini)
+    son = next((o for o in reversed(olaylar) if o.get("olay") in ("kos_devret", "kos_sur_bitti")), None)
+    if son and son.get("olay") == "kos_devret" and not zorla:
+        return f"ZATEN SÜRÜYOR pid {son.get('pid')} · günlük {devret_gunlugu(ayar)} (yh kos durum; takıldıysa --zorla)"
+    komut = ["-m", "yolharitasi", "--kok", str(ayar.kok), "kos", "sur", "--azami", str(azami)]
+    pid = (baslat or _surucu_baslat)(komut, devret_gunlugu(ayar))
+    olay.yaz(ayar.durum_dizini, "kos_devret", pid=pid, azami=azami)
+    return f"DEVREDİLDİ pid {pid} · günlük {devret_gunlugu(ayar)} · rapor {rapor_yolu(ayar)}"
 
 
 def _devir_karti(ayar: Ayar) -> None:

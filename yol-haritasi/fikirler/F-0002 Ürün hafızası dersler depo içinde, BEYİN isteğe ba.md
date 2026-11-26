@@ -20,7 +20,7 @@ yol-haritasi kendi derslerini depo içinde tutsun (yol-haritasi/hafiza/); BEYİN
 - `yh ders ekle --baslik … --belirti … --sebep … --cozum … --yakala …` BEYİN olmadan not + dizin satırı yazar; LF, Türkçe ad (test).
 - BEYİN bağlıysa yalnız okunur, ders oraya yazılmaz (K-0012); `yh goster` iki kaynaktan en çok 3 ders getirir.
 - `yh-kur` her projede `hafiza/` açar ve `[baglayicilar] hafiza` yazar; var olan klasöre dokunmaz.
-- İlk dört ders bu depoda: heredoc ters bölü yarılanması, Write CRLF, `--kanit "dosya: …"` yolu, VAREZ R-109 tuzakları.
+- İlk dört ders bu depoda: heredoc ters bölü yarılanması, Write CRLF, `--kanit "dosya: …"` yolu, öteki projenin plan tuzakları.
 - CLAUDE.md hafıza kuralı farkı kişiye gösterilir; onaysız yazılmaz.
 
 ## Boyut gerekçesi
@@ -38,7 +38,7 @@ not ve bir kural satırı. Tek oturum.
 - TASARIM §21 (araştırma hafızası `hafiza = "beyin"`, satır 114) ve ders bağları tablosu (satır 865) BEYİN'i ana kaynak sayıyor;
   güncellenmeli.
 - Dersler: `CLAUDE.md:10` (Write CRLF), `kanit.py:17` `DOSYA_RE = dosya:\s*(\S+)` (yol boşluk içeremez, köke göre aranır),
-  VAREZ `docs/plans/R-109-yol-haritasi-otomasyonu.md` §3 (v1'de sona eklenen bölümler eskilerle çelişti; "sıradaki iş" sekiz
+  öteki projenin plan dosyası §3 (v1'de sona eklenen bölümler eskilerle çelişti; "sıradaki iş" sekiz
   yerde; açılış bağlamı 40 KB, hedef ≤ 25 KB).
 - Bu oturumda bulunan hata (düzeltildi): süzgeç `--konu fikir`'i konu sayıyordu, her fikir sorusu K-0004'e eşleşiyordu
   (`suzgec.py` `onceki_karar`; test_suzgec). Beşinci ders adayı.
@@ -79,7 +79,7 @@ alan: MOT-BEY
 - 2 Ürün hafızası: dersler depo içinde, BEYİN isteğe bağlı (F-0002)
   - 2a `ders_baglari` / `sor benzer`: `[baglayicilar] hafiza` ve `beyin` proje köküne göre çözülür; hafiza dizini `sor benzer`'e girer (test)
   - 2b `yh ders ekle` (BEYİN'siz): not + `00_INDEX.md` satırı, LF; BEYİN'e yazmaz (K-0012) (test)
-  - 2c Bu depoya `[baglayicilar] hafiza` + ilk dersler: heredoc ters bölü yarılanması, Write CRLF, `--kanit "dosya: …"` yolu, VAREZ R-109 tuzakları, süzgeç `--konu fikir`
+  - 2c Bu depoya `[baglayicilar] hafiza` + ilk dersler: heredoc ters bölü yarılanması, Write CRLF, `--kanit "dosya: …"` yolu, öteki projenin plan tuzakları, süzgeç `--konu fikir`
   - 2d `yh-kur`: her projede `hafiza/` + ayar satırı; var olan klasöre dokunmaz (test)
   - 2e TASARIM §21 + ders bağları satırı güncellenir; CLAUDE.md hafıza kuralı farkı kişiye (onaya)
 
@@ -87,4 +87,4 @@ alan: MOT-BEY
 
 - MOT-BEY'e madde 2; MOT-BAS-1b buna bağlanır (K-0011: sıradaki işten önce).
 - `yh-kur` (EKL-KUR) davranışı değişir: kurulumda yeni klasör.
-- VAREZ'e yazım yok; VAREZ kendi `hafiza/`'sını ileride yh-kur ile alır (proje deposuna yazma kişiye sorulur).
+- İkinci projeye yazım yok; ikinci proje kendi `hafiza/`'sını ileride yh-kur ile alır (proje deposuna yazma kişiye sorulur).
