@@ -87,7 +87,7 @@ Amaç: Fikirden soy ağacına: kod yazılmadan önceki her adım sırayla sorula
   - bulundu:: mot-bas-1j
 - [ ] **9** bitti [ ] iken yalnız plan kapısını denetler: kisi:: (karar / el) maddesi onaysız kapanır; kapı türüne göre karar [id:: mot-bas-9] ^mot-bas-9
   - bulundu:: mot-bas-1j
-- [ ] **10** Yarım projede mimari denetim: amaç ↔ mimari, backend, dosya yapısı; düzeltme maddeye, büyük değişiklik kişiye (F-0006) [id:: mot-bas-10] [dependsOn:: mot-bas-2d] ^mot-bas-10
+- [ ] **10** Yarım projede mimari denetim: amaç ↔ mimari, backend, dosya yapısı; düzeltme maddeye, büyük değişiklik kişiye (F-0006) [id:: mot-bas-10] [dependsOn:: mot-bas-2d, mot-srg-1c] ^mot-bas-10
   - kaynak:: [[F-0006 Yarım projede mimari denetim 3 soru]]
   - [ ] **10a** Amaç ↔ mimari: geri çıkarılan amaç (2b) + kod haritası (EKL-KUR-1f) ile mimari özet; daha iyi yöntem için benzer projeler (§21.2); gerekçeli öneri [id:: mot-bas-10a] ^mot-bas-10a
     - kaynak:: [[F-0006 Yarım projede mimari denetim 3 soru]]

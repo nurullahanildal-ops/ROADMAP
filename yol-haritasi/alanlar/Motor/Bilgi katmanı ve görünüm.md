@@ -28,7 +28,7 @@ Amaç: projeyi baştan sona görmek (§11, §23.1; Y3).
   - [x] **1g** "Nerede kaldık?": Obsidian'ı açma (§11.2) [id:: mot-gor-1g] ^mot-gor-1g
     - kisi:: el
     - kabul:: örnek kasa Obsidian'da açılır (kişinin gözü)
-    - kanit:: kişi: VAREZ docs kasası Obsidian'da açıldı 2026-11-26 (obsidian.json)
+    - kanit:: kişi: ikinci projenin docs kasası Obsidian'da açıldı 2026-11-26 (obsidian.json)
 - [ ] **2** Soy ağacı grafiği: Obsidian'da grafik görünümü gibi yuvarlak, tıklanır, sürüklenir düğümler; yerleri soy ağacı gibi yukarıdan aşağı [id:: mot-gor-2] ^mot-gor-2
   - kabul:: kendi küçük eklentimiz (yh-agac, bağımlılıksız düz JS, ağdan indirme yok); alt maddeler biter; kişi kasada dener
   - boyut:: L
@@ -42,10 +42,11 @@ Amaç: projeyi baştan sona görmek (§11, §23.1; Y3).
     - kabul:: MOT-KOS-10 gibi kod düğümde görünmez, üzerine gelince görünür; başlık 'Gece sürücüsü: …' ise düğümde 'Gece sürücüsü'; testli
     - boyut:: S
     - dosyalar:: motor/yolharitasi/cizim.py,tests/test_cizim.py
-  - [ ] **2c** Grafik ekranı: eklenti dosyayı okuyup yuvarlak düğümleri ve üstten alta çizgileri çizer; yakınlaştırma, kaydırma, durum renkleri [id:: mot-gor-2c] ^mot-gor-2c
+  - [x] **2c** Grafik ekranı: eklenti dosyayı okuyup yuvarlak düğümleri ve üstten alta çizgileri çizer; yakınlaştırma, kaydırma, durum renkleri [id:: mot-gor-2c] ^mot-gor-2c
     - kabul:: Obsidian'da 'Soy ağacı' görünümü açılır; düğüm boyu alt madde sayısıyla büyür; renkler canvas ile aynı; dosya değişince kendini yeniler
     - boyut:: M
     - dosyalar:: eklenti/yh-agac/main.js,eklenti/yh-agac/manifest.json,eklenti/yh-agac/styles.css
+    - kanit:: test 22/22 node sahte-obsidian sınaması (scratchpad agac_sina.js): 'Soy ağacı' görünümü açılır; dosya yok / bozuk JSON mesajı; yarıçap alt sayısıyla büyür; çizgi üstten alta, etiketli kesikli; wheel yakınlaştırır, sürükleme kaydırır; raw/modify olayında yeniden çizer, görünümü korur; boy 0 iken sığdırma onResize'a kalır; renkler Obsidian canvas --canvas-color-1..6 (obsidian.asar'dan okundu). unittest 200/200, ruff + mypy temiz, LF. dosya: eklenti/yh-agac/main.js. Gerçek Obsidian'da açılmadı: agac.json yazıcısı MOT-GOR-2a yok, kişi denemesi MOT-GOR-2f
   - [ ] **2d** Sürükleme ve tıklama: düğüm fareyle taşınır, çizgiler peşinden gelir; tıklayınca not açılır; üzerine gelince komşular vurgulanır; 'Düzenle' düğmesi ağaç yerleşimine döndürür [id:: mot-gor-2d] ^mot-gor-2d
     - kabul:: sürükleme, tıklayınca not açma, vurgu ve düzenle düğmesi çalışır (kişinin gözü)
     - boyut:: M
@@ -54,10 +55,17 @@ Amaç: projeyi baştan sona görmek (§11, §23.1; Y3).
     - kabul:: kur eklenti klasörünü .obsidian/plugins/yh-agac altına kopyalar; ikinci kurulum boş; testli
     - boyut:: S
     - dosyalar:: motor/yolharitasi/kurulum.py,skills/yh-kur/SKILL.md,tests/test_eklenti.py
-  - [ ] **2f** Deneme: kişi grafiği bu depoda ve ikinci projenin kasasında açıp dener [id:: mot-gor-2f] [dependsOn:: mot-gor-2a, mot-gor-2b, mot-gor-2c, mot-gor-2d, mot-gor-2e] ^mot-gor-2f
+  - [ ] **2f** Deneme: kişi grafiği bu depoda ve ikinci projenin kasasında açıp dener [id:: mot-gor-2f] [dependsOn:: mot-gor-2a, mot-gor-2b, mot-gor-2c, mot-gor-2d, mot-gor-2e, mot-gor-2g] ^mot-gor-2f
     - kabul:: kişi: grafik bu depoda ve bir örnek projede açıldı, sürükleme ve tıklama çalıştı
     - boyut:: S
     - kisi:: el
     - soru:: MOT-GOR-2f kişi onayı bekliyor (kapı: kişi (el)); verilirse maddeye `onay:: kisi` yazılır
     - sorun:: S-0001
     - karar:: K-0027
+  - [ ] **2g** Canlı vurgu: eklenti _durum/kos_canli.json'u izler; çalışan düğüm yanıp söner, biten yeşile döner [id:: mot-gor-2g] [dependsOn:: mot-gor-2c, mot-kos-21a] ^mot-gor-2g
+    - kabul:: kos çalışırken sürdüğü madde grafikte vurgulu; bitince renk değişir; dosya yoksa vurgu yok (kişinin gözü + test)
+    - boyut:: S
+    - dosyalar:: eklenti/yh-agac/main.js
+    - kaynak:: [[K-0041 yh-kos çalışırken ne olduğu nereden görünsün]]
+- [ ] **3** yh-agac eklentisine kalıcı node sınaması: sahte obsidian + sahte DOM, tests altında; node yoksa atlanır [id:: mot-gor-3] ^mot-gor-3
+  - bulundu:: mot-gor-2c

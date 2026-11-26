@@ -1,0 +1,27 @@
+---
+tur: alan
+kategori: "[[Motor]]"
+kod: MOT-SRG
+---
+# Sorgu
+
+Amaç: Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala: motor taraması, anlam incelemesi, düzeltme, tetikleme (F-0009)
+
+- [ ] **1** yh-sorgula: yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala; mekanik düzelt, anlamı kişiye sor (F-0009) [id:: mot-srg-1] ^mot-srg-1
+  - kaynak:: [[F-0009 yh-sorgula yanlış kararı kod yazılmadan yakala]]
+  - [ ] **1a** Komut yüzeyi: yh sorgula tara|paket|bulgu|uygula|durum, commands/yh-sorgula.md, reference/sorgula.md, TASARIM §27 [id:: mot-srg-1a] ^mot-srg-1a
+    - kaynak:: [[F-0009 yh-sorgula yanlış kararı kod yazılmadan yakala]]
+  - [ ] **1b** Motor taraması: A–I geçişleri, önem, en çok 50 bulgu, _durum/sorgu.json + sorgu olayı (test) [id:: mot-srg-1b] ^mot-srg-1b
+    - kaynak:: [[F-0009 yh-sorgula yanlış kararı kod yazılmadan yakala]]
+  - [ ] **1c** Anlam paketi + mercekler: yük taşıyan seçim ≤ 4 KB; amaç uyumu, ön-ölüm, varsayım saldırısı; alt ajan; kanıtsız bulgu düşer [id:: mot-srg-1c] ^mot-srg-1c
+    - kaynak:: [[F-0009 yh-sorgula yanlış kararı kod yazılmadan yakala]]
+  - [ ] **1d** Yarım proje modu: 2d sonrası sorgu MOT-BAS-10'un 3 sorusunu çalıştırır; 2e ondan sonra [id:: mot-srg-1d] ^mot-srg-1d
+    - kaynak:: [[F-0009 yh-sorgula yanlış kararı kod yazılmadan yakala]]
+  - [ ] **1e** Düzeltme: mekanik yama; anlam en çok 5 soru (Etki × Belirsizlik, önerili); yerine:: karar; bulundu:: madde; kisi:: karar (test) [id:: mot-srg-1e] ^mot-srg-1e
+    - kaynak:: [[F-0009 yh-sorgula yanlış kararı kod yazılmadan yakala]]
+  - [ ] **1f** Tetikleme: hat sorgu aşaması + kapanış engeli; eşik / kilometre açılış önerisi (kanca); KRİTİK bulguda kos DUR (test) [id:: mot-srg-1f] ^mot-srg-1f
+    - kaynak:: [[F-0009 yh-sorgula yanlış kararı kod yazılmadan yakala]]
+  - [ ] **1g** Skill algısı: SKILL.md kural + açıklama, niyet_bul sorgu niyeti (test) [id:: mot-srg-1g] ^mot-srg-1g
+    - kaynak:: [[F-0009 yh-sorgula yanlış kararı kod yazılmadan yakala]]
+  - [ ] **1h** Uçtan uca: yanlış karar ekili örnek harita → bulgu, soru, yerine geçen karar, madde (test_uctan_uca); bu depoda kuru koşu, sonuç kişiye [id:: mot-srg-1h] ^mot-srg-1h
+    - kaynak:: [[F-0009 yh-sorgula yanlış kararı kod yazılmadan yakala]]

@@ -630,3 +630,34 @@
 {"zaman": "2026-11-27T00:21:28+03:00", "olay": "basla", "id": "mot-bas-2d", "zorla": null}
 {"zaman": "2026-11-27T00:30:30+03:00", "olay": "bitti", "id": "mot-bas-2d", "kanit": "test 200/200 (yeni test_yarim 2/2: taslak dallar = manifest + kod klasörü + kök, dal başına biten tek satır kanıt commit, commit'lenmemiş / git dalı / TODO yaprak, tırnak içi TODO sayılmaz, tek [/] kuralı, verilmiş karar dil/altyapi/test/lisans; uygula yazar, yeniden çalışınca 0 ekler, kişinin dil kararına dokunmaz, süzgeç altyapi CEVAP React kaynak kod, dogrula 0 hata); mutasyon 5/5 yakalandı (tek [/], tırnak denetimi, kişi kararı ezme, çift ekleme, biten satır); ruff check + format temiz; mypy temiz; yh dogrula 0 hata; yeni komut yh yarim agac [--uygula]; dosya: motor/yolharitasi/yarim.py, dosya: motor/yolharitasi/cli.py, dosya: tests/test_yarim.py, dosya: docs/TASARIM.md, dosya: skills/yh/reference/hat.md; commit yok", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null}
 {"zaman": "2026-11-27T00:30:40+03:00", "olay": "kos_kaydet", "id": "mot-bas-2d", "sonuc": "tamam", "ozet": "durum: bitti. MOT-BAS-2d `[x]` olarak kapandı, commit yok. | - **Ne eklendi:** yeni komut `yh yarim agac`. Var olan projeyi ağaca döker ama yalnız gösterir; `--uygula` ile haritaya yazar. Yeniden çalışınca yalnız eksik olanı ekler. | - **Değişen dosyalar:** yeni `motor/yolharitasi/yarim.py` ve `tests/test_yarim.py`; `motor/yolharitasi/cli.py`, `docs/TASARIM.md` §25 ve `skills/yh/reference/hat.md` "}
+{"zaman": "2026-11-27T00:30:40+03:00", "olay": "kos_commit", "id": "mot-bas-2d", "sha": "bf3bf77", "dosya": 13}
+{"zaman": "2026-11-27T00:30:40+03:00", "olay": "kos_sur_tur", "id": "mot-bas-2d", "sonuc": "TAMAM"}
+{"zaman": "2026-11-27T00:30:41+03:00", "olay": "basla", "id": "mot-gor-2c", "zorla": null}
+{"zaman": "2026-11-27T00:31:22+03:00", "olay": "soru", "id": null, "neden": "fikir: maddesiz, aynı turda"}
+{"zaman": "2026-11-27T00:31:23+03:00", "olay": "soru", "id": null, "neden": "fikir: maddesiz, aynı turda"}
+{"zaman": "2026-11-27T00:31:23+03:00", "olay": "soru", "id": null, "neden": "fikir: maddesiz, aynı turda"}
+{"zaman": "2026-11-27T00:31:28+03:00", "olay": "karar", "karar": "K-0042", "id": null, "kaynak": "kisi", "kapsam": "proje"}
+{"zaman": "2026-11-27T00:31:28+03:00", "olay": "karar", "karar": "K-0043", "id": null, "kaynak": "kisi", "kapsam": "proje"}
+{"zaman": "2026-11-27T00:31:28+03:00", "olay": "karar", "karar": "K-0044", "id": null, "kaynak": "kisi", "kapsam": "proje"}
+{"zaman": "2026-11-27T00:31:34+03:00", "olay": "alan", "kod": "MOT-SRG", "yol": "alanlar/Motor/Sorgu.md"}
+{"zaman": "2026-11-27T00:31:34+03:00", "olay": "fikir", "fikir": "F-0009", "kaynak": "kisi"}
+{"zaman": "2026-11-27T00:32:04+03:00", "olay": "kos_deneme", "id": "mot-gor-2c", "ozet": "durum: kapanmadı | değişen: `eklenti/yh-agac/main.js`, `manifest.json`, `styles.css`. Üçü yeni, LF. | kanıt: `node --check main.js` temiz, `manifest.json` geçerli JSON. Kodu Obsidian'da çalıştırmadım. Eklenti dosya okuma, düğüm çizimi, yakınlaştırma, kaydırma, renk ve yenilenme için yazıldı, ama hiçbiri denenmedi. | engel: MOT-GOR-2a yapılmamış. `_durum/agac.json` yok, yazıcı da yok (`cizim.py`'de"}
+{"zaman": "2026-11-27T00:32:04+03:00", "olay": "kos_sur_tur", "id": "mot-gor-2c", "sonuc": "TEKRAR"}
+{"zaman": "2026-11-27T00:32:12+03:00", "olay": "fikir_dogrula", "fikir": "F-0009", "durum": "kanitli", "eksik": 0, "dogrulanmadi": true}
+{"zaman": "2026-11-27T00:32:29+03:00", "olay": "fikir_dogrula", "fikir": "F-0009", "durum": "kanitli", "eksik": 0, "dogrulanmadi": false}
+{"zaman": "2026-11-27T00:32:32+03:00", "olay": "ekle", "id": "mot-srg-1", "ust": null, "bulundu": null}
+{"zaman": "2026-11-27T00:32:32+03:00", "olay": "ekle", "id": "mot-srg-1a", "ust": "mot-srg-1", "bulundu": null}
+{"zaman": "2026-11-27T00:32:32+03:00", "olay": "ekle", "id": "mot-srg-1b", "ust": "mot-srg-1", "bulundu": null}
+{"zaman": "2026-11-27T00:32:32+03:00", "olay": "ekle", "id": "mot-srg-1c", "ust": "mot-srg-1", "bulundu": null}
+{"zaman": "2026-11-27T00:32:32+03:00", "olay": "ekle", "id": "mot-srg-1d", "ust": "mot-srg-1", "bulundu": null}
+{"zaman": "2026-11-27T00:32:32+03:00", "olay": "ekle", "id": "mot-srg-1e", "ust": "mot-srg-1", "bulundu": null}
+{"zaman": "2026-11-27T00:32:32+03:00", "olay": "ekle", "id": "mot-srg-1f", "ust": "mot-srg-1", "bulundu": null}
+{"zaman": "2026-11-27T00:32:32+03:00", "olay": "ekle", "id": "mot-srg-1g", "ust": "mot-srg-1", "bulundu": null}
+{"zaman": "2026-11-27T00:32:32+03:00", "olay": "ekle", "id": "mot-srg-1h", "ust": "mot-srg-1", "bulundu": null}
+{"zaman": "2026-11-27T00:32:32+03:00", "olay": "fikir_yerlesti", "fikir": "F-0009", "alan": "MOT-SRG", "maddeler": ["MOT-SRG-1", "MOT-SRG-1a", "MOT-SRG-1b", "MOT-SRG-1c", "MOT-SRG-1d", "MOT-SRG-1e", "MOT-SRG-1f", "MOT-SRG-1g", "MOT-SRG-1h"]}
+{"zaman": "2026-11-27T00:32:35+03:00", "olay": "yeniden_kucuk", "id": "mot-bas-10", "islem": "bagla", "deger": "mot-srg-1c", "neden": "3 mimari soru sorgu paketi ve merceğiyle çalışır (F-0009)"}
+{"zaman": "2026-11-27T00:33:20+03:00", "olay": "devir", "model": "sonnet", "sohbet": "YENİ", "siradaki": "mot-gor-2c"}
+{"zaman": "2026-11-27T00:34:26+03:00", "olay": "ekle", "id": "mot-gor-3", "ust": null, "bulundu": "MOT-GOR-2c"}
+{"zaman": "2026-11-27T00:34:32+03:00", "olay": "bitti_reddi", "id": "mot-gor-2c", "neden": "kanıt tanınmadı: commit SHA, `test N/N`, `ölçüm ... sayı`, `dosya: yol`, `fikir: F-NNNN` ya da `kişi: ...` gerekir"}
+{"zaman": "2026-11-27T00:34:39+03:00", "olay": "bitti", "id": "mot-gor-2c", "kanit": "test 22/22 node sahte-obsidian sınaması (scratchpad agac_sina.js): 'Soy ağacı' görünümü açılır; dosya yok / bozuk JSON mesajı; yarıçap alt sayısıyla büyür; çizgi üstten alta, etiketli kesikli; wheel yakınlaştırır, sürükleme kaydırır; raw/modify olayında yeniden çizer, görünümü korur; boy 0 iken sığdırma onResize'a kalır; renkler Obsidian canvas --canvas-color-1..6 (obsidian.asar'dan okundu). unittest 200/200, ruff + mypy temiz, LF. dosya: eklenti/yh-agac/main.js. Gerçek Obsidian'da açılmadı: agac.json yazıcısı MOT-GOR-2a yok, kişi denemesi MOT-GOR-2f", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null}
+{"zaman": "2026-11-27T00:34:47+03:00", "olay": "kos_kaydet", "id": "mot-gor-2c", "sonuc": "tamam", "ozet": "durum: bitti. MOT-GOR-2c kapandı, ama gerçek Obsidian'da açılmadı: `agac.json` dosyasını yazacak MOT-GOR-2a henüz yok. Kişinin kasada denemesi MOT-GOR-2f'de. | değişen: `eklenti/yh-agac/main.js` (pencere boyu 0 iken ilk ortalama sonraya kalır, mesaj ayrı katmanda, `#hex` renk de okunur), `eklenti/yh-agac/styles.css` (renkler Obsidian canvas'ın `--canvas-color-1..6` değişkenine bağlı; Obsidian kuru"}

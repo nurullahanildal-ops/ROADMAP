@@ -3,7 +3,7 @@
   {
    "id": "roadmap",
    "type": "file",
-   "x": 1200,
+   "x": 1425,
    "y": 0,
    "width": 260,
    "height": 60,
@@ -12,7 +12,7 @@
   {
    "id": "k0",
    "type": "file",
-   "x": 600,
+   "x": 750,
    "y": 180,
    "width": 260,
    "height": 60,
@@ -47,7 +47,7 @@
    "width": 260,
    "height": 60,
    "file": "yol-haritasi/alanlar/Motor/Bilgi katmanı ve görünüm.md",
-   "color": "5"
+   "color": "3"
   },
   {
    "id": "k0a3",
@@ -57,12 +57,21 @@
    "width": 260,
    "height": 60,
    "file": "yol-haritasi/alanlar/Motor/Plan yürütücü.md",
-   "color": "3"
+   "color": "5"
   },
   {
    "id": "k0a4",
    "type": "file",
    "x": 1200,
+   "y": 360,
+   "width": 260,
+   "height": 60,
+   "file": "yol-haritasi/alanlar/Motor/Sorgu.md"
+  },
+  {
+   "id": "k0a5",
+   "type": "file",
+   "x": 1500,
    "y": 360,
    "width": 260,
    "height": 60,
@@ -72,7 +81,7 @@
   {
    "id": "k1",
    "type": "file",
-   "x": 1500,
+   "x": 1800,
    "y": 180,
    "width": 260,
    "height": 60,
@@ -82,7 +91,7 @@
   {
    "id": "k1a0",
    "type": "file",
-   "x": 1500,
+   "x": 1800,
    "y": 360,
    "width": 260,
    "height": 60,
@@ -92,7 +101,7 @@
   {
    "id": "k2",
    "type": "file",
-   "x": 1800,
+   "x": 2100,
    "y": 180,
    "width": 260,
    "height": 60,
@@ -102,7 +111,7 @@
   {
    "id": "k2a0",
    "type": "file",
-   "x": 1800,
+   "x": 2100,
    "y": 360,
    "width": 260,
    "height": 60,
@@ -168,6 +177,13 @@
    "toSide": "top"
   },
   {
+   "id": "e-k0-k0a5",
+   "fromNode": "k0",
+   "fromSide": "bottom",
+   "toNode": "k0a5",
+   "toSide": "top"
+  },
+  {
    "id": "e-k1-k1a0",
    "fromNode": "k1",
    "fromSide": "bottom",
@@ -191,10 +207,19 @@
    "color": "#888888"
   },
   {
-   "id": "b-k0a1-k0a4",
-   "fromNode": "k0a1",
+   "id": "b-k0a0-k0a4",
+   "fromNode": "k0a0",
    "fromSide": "right",
    "toNode": "k0a4",
+   "toSide": "left",
+   "label": "bekler",
+   "color": "#888888"
+  },
+  {
+   "id": "b-k0a1-k0a5",
+   "fromNode": "k0a1",
+   "fromSide": "right",
+   "toNode": "k0a5",
    "toSide": "left",
    "label": "bekler",
    "color": "#888888"
