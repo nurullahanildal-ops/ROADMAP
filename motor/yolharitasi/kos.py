@@ -13,10 +13,12 @@ import re
 import shlex
 import shutil
 import subprocess
+import sys
 import time
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import Any
 
 from .ayar import Ayar
 from .bicim import BITMIS, Madde
@@ -109,9 +111,7 @@ def _limit_dosyasi(ayar: Ayar) -> dict[str, Limitler]:
         return {}
     hesaplar = veri.get("hesaplar")
     if isinstance(hesaplar, dict):
-        return {
-            str(k): v["limitler"] for k, v in hesaplar.items() if isinstance(v, dict) and isinstance(v.get("limitler"), dict)
-        }
+        return {str(k): v["limitler"] for k, v in hesaplar.items() if isinstance(v, dict) and isinstance(v.get("limitler"), dict)}
     eski = veri.get("limitler")
     return {VARSAYILAN_HESAP: eski} if isinstance(eski, dict) else {}
 
@@ -302,6 +302,7 @@ def taban_al(ayar: Ayar, kimlik: str) -> None:
     v[kimlik] = a
     _taban_yaz(ayar, v)
 
+
 CANLI_DOSYASI = "kos_canli.json"
 
 
@@ -388,9 +389,7 @@ def canli_bitir(ayar: Ayar) -> None:
         canli_yolu(ayar).unlink()
 
 
-def canli_bayat(
-    ayar: Ayar, saat: Callable[[], float] = time.time, canli: Callable[[int], bool] | None = None
-) -> str | None:
+def canli_bayat(ayar: Ayar, saat: Callable[[], float] = time.time, canli: Callable[[int], bool] | None = None) -> str | None:
     """Dosya var ama güvenilmez mi: sürücü pid'i yaşamıyorsa ya da son güncelleme `[kos] oturum_sn`'den eskiyse neden
     metni; taze ya da dosya yoksa None."""
     v = canli_oku(ayar)
@@ -622,12 +621,44 @@ def claude_komutu(ayar: Ayar) -> list[str]:
     return parca
 
 
+def hesap_dizinleri(ayar: Ayar) -> tuple[list[Path], list[str]]:
+    """`[kos] hesaplar` (config dizin listesi): kullanılabilir olanlar sırayla + atlananlar için uyarılar.
+    Dizin ya da içinde `.credentials.json` yoksa hesap atlanır. Ayar yoksa boş (tek hesap: bugünkü davranış)."""
+    ham = ayar.ham.get("kos", {}).get("hesaplar")
+    if not isinstance(ham, list):
+        return [], []
+    uygun: list[Path] = []
+    uyari: list[str] = []
+    for g in ham:
+        d = Path(str(g)).expanduser()
+        if not d.is_dir():
+            uyari.append(f"hesap atlandı (dizin yok): {d}")
+        elif not (d / ".credentials.json").is_file():
+            uyari.append(f"hesap atlandı (.credentials.json yok): {d}")
+        else:
+            uygun.append(d)
+    return uygun, uyari
+
+
+def hesap_sec(ayar: Ayar) -> Path | None:
+    """Alt oturumun `CLAUDE_CONFIG_DIR`i: listedeki ilk kullanılabilir hesap; liste yoksa ya da hiçbiri uygun değilse None
+    (None = claude kendi varsayılanıyla, bugünkü gibi). Atlanan hesaplar stderr'e uyarı yazar."""
+    uygun, uyari = hesap_dizinleri(ayar)
+    for u in uyari:
+        print(f"UYARI {u}", file=sys.stderr)
+    return uygun[0] if uygun else None
+
+
 def claude_calistir(ayar: Ayar, istem: str, model: str, efor: str) -> tuple[int, str]:
-    """Yeni bir `claude -p` oturumu: istem stdin'den, model ve efor paketten."""
+    """Yeni bir `claude -p` oturumu: istem stdin'den, model ve efor paketten. `[kos] hesaplar` varsa seçili hesabın
+    `CLAUDE_CONFIG_DIR`iyle başlar."""
     kip = str(ayar.ham.get("kos", {}).get("izin_kipi", "auto"))  # kişi yok: izin sorusu takılırsa madde boş geçer
     komut = [*claude_komutu(ayar), "-p", "--output-format", "stream-json", "--verbose", "--model", model, "--effort", efor]
     komut += ["--permission-mode", kip]
     sn = int(ayar.ham.get("kos", {}).get("oturum_sn", 3600))
+    ortam = dict(os.environ)
+    if (hesap := hesap_sec(ayar)) is not None:
+        ortam["CLAUDE_CONFIG_DIR"] = str(hesap)
     import threading
 
     try:
@@ -640,6 +671,7 @@ def claude_calistir(ayar: Ayar, istem: str, model: str, efor: str) -> tuple[int,
             encoding="utf-8",
             errors="replace",
             cwd=ayar.kok,
+            env=ortam,
         )
     except OSError as e:
         return 127, f"claude başlatılamadı: {e}"
@@ -779,7 +811,30 @@ def madde_commit(ayar: Ayar, m: Madde, yollar: list[str]) -> str | None:
     return sha
 
 
-def sur(
+def sur(ayar: Ayar, *args: Any, **kw: Any) -> str:
+    """Gece sürücüsü (`_sur`); `[kos] hesaplar` varsa limit kaydı da seçili hesabın etiketiyle tutulsun diye
+    `CLAUDE_CONFIG_DIR` süreç boyunca o hesaba ayarlanır."""
+    hesap = hesap_sec(ayar)
+    if hesap is None:
+        return _sur(ayar, *args, **kw)
+    with _ortam_gecici("CLAUDE_CONFIG_DIR", str(hesap)):
+        return _sur(ayar, *args, **kw)
+
+
+@contextlib.contextmanager
+def _ortam_gecici(ad: str, deger: str) -> Iterator[None]:
+    eski = os.environ.get(ad)
+    os.environ[ad] = deger
+    try:
+        yield
+    finally:
+        if eski is None:
+            os.environ.pop(ad, None)
+        else:
+            os.environ[ad] = eski
+
+
+def _sur(
     ayar: Ayar,
     calistir: Callable[[Ayar, str, str, str], tuple[int, str]] | None = None,
     azami: int = 100,
@@ -875,7 +930,12 @@ def _surucu_baslat(komut: list[str], gunluk: Path) -> int:
         ek["start_new_session"] = True
     with gunluk.open("ab") as g:
         s = subprocess.Popen(  # noqa: S603
-            [sys.executable, *komut], stdin=subprocess.DEVNULL, stdout=g, stderr=subprocess.STDOUT, env=ortam, **ek  # type: ignore[call-overload]
+            [sys.executable, *komut],
+            stdin=subprocess.DEVNULL,
+            stdout=g,
+            stderr=subprocess.STDOUT,
+            env=ortam,
+            **ek,  # type: ignore[call-overload]
         )
     return int(s.pid)
 
@@ -937,9 +997,7 @@ def _devir_karti(ayar: Ayar) -> None:
         devir.kart(ayar)
 
 
-def _limit_bekle(
-    ayar: Ayar, dolu: tuple[str, float | None], uyku: Callable[[float], None], saat: Callable[[], float]
-) -> None:
+def _limit_bekle(ayar: Ayar, dolu: tuple[str, float | None], uyku: Callable[[float], None], saat: Callable[[], float]) -> None:
     """Devir kartı + olay, sonra resetsAt'e kadar bekle; o limit sıfırlanmış sayılır."""
     from . import olay
 

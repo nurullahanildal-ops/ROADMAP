@@ -259,9 +259,7 @@ class KosTesti(KasaTesti):
     def test_baglam_canli_olcum_oturuma_bagli(self) -> None:
         """MOT-KOS-20a: bağlam bu oturumun kaydından (token) okunur; tur içinde güncel; başka oturumun baglam.json'u
         yanlış DEVRET vermez; sıkıştırma sonrası düşüş görülür."""
-        (self.ayar.durum_dizini / "baglam.json").write_text(
-            json.dumps({"yuzde": 89, "oturum": "baska-oturum"}), encoding="utf-8"
-        )
+        (self.ayar.durum_dizini / "baglam.json").write_text(json.dumps({"yuzde": 89, "oturum": "baska-oturum"}), encoding="utf-8")
         ortam = {"CLAUDE_CONFIG_DIR": str(self.ev), "CLAUDE_CODE_SESSION_ID": "bu-oturum"}
         with mock.patch.dict(os.environ, ortam):
             self.assertIsNone(kos.baglam_oku(self.ayar), "başka oturumun değeri sayılmaz")
@@ -515,6 +513,38 @@ class KosTesti(KasaTesti):
         self.assertIn("durum: bitti", kos._ozet(cikti))
         self.assertEqual(kos.canli_oku(self.ayar)["surucu"]["arac"], "Grep")
 
+    def test_hesaplar_ayari_claude_o_dizinle_baslar(self) -> None:
+        import contextlib
+        import io
+        import sys
+
+        ayar = self.ayar
+        ok, eksik_kimlik, yok = self.ev / "a", self.ev / "b", self.ev / "yok"
+        ok.mkdir()
+        (ok / ".credentials.json").write_text("{}", encoding="utf-8")
+        eksik_kimlik.mkdir()
+        ayar.ham.setdefault("kos", {})["hesaplar"] = [str(yok), str(eksik_kimlik), str(ok)]
+        uygun, uyari = kos.hesap_dizinleri(ayar)
+        self.assertEqual(uygun, [ok])
+        self.assertEqual(len(uyari), 2)
+        with tempfile.TemporaryDirectory() as d:
+            betik = Path(d) / "sahte.py"
+            betik.write_text(
+                "import os,sys\nsys.stdin.read()\nprint(os.environ.get('CLAUDE_CONFIG_DIR'))\n",
+                encoding="utf-8",
+            )
+            with mock.patch.dict(os.environ, {"YH_CLAUDE": f'"{sys.executable}" "{betik}"'}):
+                err = io.StringIO()
+                with contextlib.redirect_stderr(err):
+                    rc, cikti = kos.claude_calistir(ayar, "i", "sonnet", "medium")
+                self.assertEqual((rc, cikti.strip()), (0, str(ok)))
+                self.assertIn("UYARI hesap atlandı", err.getvalue())
+                del ayar.ham["kos"]["hesaplar"]  # ayar yok: bugünkü gibi, ortam olduğu gibi
+                rc, cikti = kos.claude_calistir(ayar, "i", "sonnet", "medium")
+                self.assertEqual(cikti.strip(), str(self.ev))
+        ayar.ham["kos"]["hesaplar"] = [str(yok)]
+        self.assertIsNone(kos.hesap_sec(ayar))
+
     def test_sur_gercek_surec_sahte_claude(self) -> None:
         import os
         import sys
@@ -543,13 +573,12 @@ class KosTesti(KasaTesti):
             satir = gunluk.read_text(encoding="utf-8").splitlines()
             self.assertEqual(len(satir), 2, satir)
             self.assertTrue(
-            satir[0].startswith(
-                "-p --output-format stream-json --verbose --model sonnet --effort medium --permission-mode auto|[ctx:atla]~P"
-            ),
-            satir[0],
-        )
+                satir[0].startswith(
+                    "-p --output-format stream-json --verbose --model sonnet --effort medium --permission-mode auto|[ctx:atla]~P"
+                ),
+                satir[0],
+            )
             self.assertIn("deneme kapanmadı", son)
-
 
     def _git(self, *a: str) -> str:
         import subprocess
@@ -598,6 +627,7 @@ class KosTesti(KasaTesti):
         self.assertIsNone(kos.gece_dali(self.ayar), "git deposu değil: sessiz")
         self._git("init", "-q", "-b", "main")
         self.assertIsNone(kos.gece_dali(self.ayar), "commit yok (HEAD yok): sessiz")
+
 
 if __name__ == "__main__":
     unittest.main()

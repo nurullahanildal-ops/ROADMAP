@@ -46,18 +46,35 @@ kalmaz (her oturum taze). `TEKRAR`da model / efor `kaydet` çıktısındaki değ
   Python: `sur(..., uyku=, saat=, bekle=)` enjekte edilebilir. DOĞRULANMADI: olay alan adları (`rateLimitType` / `type`,
   `utilization` 0–1 kesir ya da 0–100, `resetsAt` epoch sn / ms / ISO) gerçek çıktıyla sınanmadı; ayrıştırıcı toleranslı
   (alan yoksa sessiz geçer), `utilization` ≤ 1 kesir sayılır.
-- Komut: `YH_CLAUDE` ortam değişkeni > `[kos] claude` > `claude` (testte sahte betik). `[kos] oturum_sn` oturum zaman aşımı (3600).
+- Hesaplar (MOT-KOS-22b): `[kos] hesaplar = ["~/.claude", "~/.claude-ikinci"]`. Alt oturum listedeki ilk kullanılabilir hesabın
+  `CLAUDE_CONFIG_DIR`iyle başlar; dizin ya da `.credentials.json` yoksa hesap atlanır, stderr'e `UYARI` yazılır. Ayar yoksa
+  bugünkü gibi tek hesap. Limite göre hesap değiştirme ayrı iş.
+- Komut: `YH_CLAUDE` ortam değişkeni > `[kos] claude` > `claude` (testte sahte betik). İzin kipi açık verilir:
+  `--permission-mode` = `[kos] izin_kipi` (varsayılan `auto`); verilmezse alt oturum her Edit / Bash için onay bekler,
+  kişi yok, madde boş geçer (2026-11-26 gözlem: iki deneme "izin yok" ile kapanmadı). `[kos] oturum_sn` oturum zaman aşımı (3600).
 - Gözetimsiz kip (MOT-KOS-11): `kos sur` her turda `kos sonraki --gozetimsiz` kullanır. Kişi / korunan yol / kişi kategorisi
   kapısındaki hazır madde `[?]`'ye alınır (karar sorunu açılır), zincir başka hazır maddeyle sürer; `DUR` yalnız hazır madde
   kalmayınca. Cevaplanmış (`karar::`) madde yeniden sorulmaz; onay için maddeye `onay:: kisi` yazılır. Sorular sabah tek turda
   `yh sor bekleyen_sorular`; koşu sonu `_durum/gece_raporu.md` (biten, kapanmayan, askıya alınan, sorular) yazılır ve basılır.
+- Gece dalı (MOT-KOS-13, K-0036): `kos sur` başta `yh/gece-TARİH` dalını açar (`git switch -c`, kirli ağaç taşınır;
+  zaten gece dalındaysa orada kalır; ad doluysa `-2` …). Her TAMAM madde tek commit: yalnız madde sırasında değişen yollar
+  (taban → kaydet), mesajda madde adı + kanıt. Madde öncesi kirli dosya girmez; aynı dosyada önceden değişiklik varsa dosya
+  bütün girer. Push yok. Rapor dal adını ve commit listesini verir; kişi sabah inceleyip birleştirir. Kapatma:
+  `[kos] gece_dali = false`. Ana dalda commit yine kişiye sorulur.
 - Sınır: `kos sur` gerçek claude çağırır (ağ + maliyet); kişi başlatır.
 
 ## Durma
 
 `kisi::`, §8 onayı, korunan yol, kişi kategorisi, plan / dal / kod kapısı, süzgeçten SOR (`[?]`), ikinci başarısız deneme,
-ya da sırada hazır madde yok. Bağlam ≥ `[kos] baglam_esigi` (varsayılan %70, `baglam.json`) durma değil devirdir: `DEVRET` →
-`yh kos devret` (aynı anda tek sürücü; önceki `kos_sur_bitti` kaydı yoksa `ZATEN SÜRÜYOR`, takıldıysa `--zorla`). Durunca:
+ya da sırada hazır madde yok. Bağlam ≥ `[kos] baglam_esigi` (varsayılan %70) durma değil devirdir: `DEVRET` → `yh kos devret`
+(aynı anda tek sürücü: kayıttaki sürücü yaşıyorsa `ZATEN SÜRÜYOR`; pid ölmüşse kayıt kapanır, yeniden başlar; takıldıysa
+`--zorla`). Sürücü ortamında `YH_KOS_SURUCU=1`, ana oturum kimliği yok.
+
+Bağlam ölçümü (MOT-KOS-20a): `kos sonraki` her çağrıda bu oturumun kaydını okur (`CLAUDE_CODE_SESSION_ID` →
+`~/.claude/projects/<kök>/<oturum>.jsonl`, son ana zincir asistan iletisinin `usage` toplamı / `[kos] baglam_token`,
+varsayılan 200000). Zincir tek turda koştuğu için Stop kancasının `baglam.json`u koşu boyunca bayattır; o yalnız oturum
+bilinmeyince (terminal) ve aynı oturumunsa sayılır, başka oturumun değeri yanlış `DEVRET` vermez. Eşik geçildikten sonra
+biten ilk maddenin `kaydet`inden sonraki `sonraki` `DEVRET` verir (madde yarıda kesilmez). Durunca:
 bekleyen sorular tek turda (`yh sor bekleyen_sorular`), sonra `yh devir` kartı olduğu gibi. Kişi cevaplayınca `/yh-kos` kaldığı
 yerden sürer.
 

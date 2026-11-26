@@ -170,8 +170,9 @@ Amaç: Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar dur
   - [x] **22a** limit.json hesap başına: kayıt claude'a verilen CLAUDE_CONFIG_DIR'e bağlı (yoksa ~/.claude); etiket dizin adı, e-posta yazılmaz; eski düz biçim okunur, varsayılan hesaba taşınır [id:: mot-kos-22a] ^mot-kos-22a
     - kabul:: limit_yaz / limit_oku / limit_doldu hesap anahtarıyla çalışır; bir hesabın değeri öbürünün üstüne yazılmaz; eski biçim testi; testli
     - kanit:: test 216/216; test_kos.test_limit_hesap_basina_ve_eski_bicim (hesap ayrı, üstüne yazmaz, eski biçim .claude'a); ruff + mypy temiz; dosya: motor/yolharitasi/kos.py
-  - [ ] **22b** [kos] hesaplar ayarı: config dizin listesi; claude_calistir seçili hesabın CLAUDE_CONFIG_DIR'iyle başlatır; ayar yoksa bugünkü gibi tek hesap [id:: mot-kos-22b] [dependsOn:: mot-kos-22a] ^mot-kos-22b
+  - [x] **22b** [kos] hesaplar ayarı: config dizin listesi; claude_calistir seçili hesabın CLAUDE_CONFIG_DIR'iyle başlatır; ayar yoksa bugünkü gibi tek hesap [id:: mot-kos-22b] [dependsOn:: mot-kos-22a] ^mot-kos-22b
     - kabul:: .yolharitasi.toml [kos] hesaplar = [~/.claude, ~/.claude-ikinci]; dizin ya da .credentials.json yoksa o hesap atlanır ve uyarı yazılır; testli (sahte claude)
+    - kanit:: hesap_dizinleri/hesap_sec + claude_calistir env + sur env; test_hesaplar_ayari_claude_o_dizinle_baslar; 217 test OK, ruff+mypy temiz
   - [ ] **22c** Otomatik hesap geçişi: seçili hesap limit_esigi'ne gelince dolmamış öbür hesaba geçer (olay kos_hesap_gecis); hepsi doluysa en erken resetsAt'e kadar bekler [id:: mot-kos-22c] [dependsOn:: mot-kos-22b] ^mot-kos-22c
     - kabul:: yarıda kesilen madde [/] kalır ve yeni hesapla ilk o sürer; geçiş devir kartına yazılır; testli
   - [ ] **22d** Görünür limit: kos durum, devir kartı ve gece raporu her hesabın 5 saat / hafta yüzdesini ve sıfırlanma saatini hesap etiketiyle yazar [id:: mot-kos-22d] [dependsOn:: mot-kos-22a] ^mot-kos-22d

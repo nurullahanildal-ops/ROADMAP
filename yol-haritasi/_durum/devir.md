@@ -2,14 +2,13 @@
 
 ```
 SONRAKİ ADIM ─────────────────────────────────────────────────
-Proje   yol-haritasi · %51 (80 / 154) · bitiş ~1 hafta (olası 1–1)
-Biten   MOT-BAS-2d Var olanı ağaca dök: klasör / manifestten ana dallar, biten  · kanıt test 200/200 (yeni test_yarim 2/2: taslak dallar = manifest 
-Sırada  MOT-GOR-2c Grafik ekranı: eklenti dosyayı okuyup yuvarlak düğümleri ve üstten alt · Motor › Bilgi katmanı ve görünüm › 2 › 2c
-        neden: 2 işin önünü açıyor
-Sohbet  YENİ · bağlam %75 dolu
-Model   Sonnet 5.5 · medium · alan efor
-Senden  hiçbir şey
-Eklenen F-0009 → MOT-SRG-1, MOT-SRG-1a, MOT-SRG-1b, MOT-SRG-1c, MOT-SRG-1d, MOT-SRG-1e, MOT-SRG-1f, MOT-SRG-1g, MOT-SRG-1h
-Yaz     /yh
+Proje   yol-haritasi · %53 (85 / 160) · bitiş ~1 hafta (olası 1–1)
+Biten   MOT-KOS-22a limit.json hesap başına: kayıt claude'a verilen CLAUDE_CONFI · kanıt test 216/216; test_kos.test_limit_hesap_basina_ve_eski_bicim (+4)
+Sırada  MOT-KOS-22b [kos] hesaplar ayarı: config dizin listesi; claude_calistir seçili hes · Motor › Plan yürütücü › 22 › 22b
+        neden: 1 işin önünü açıyor, bağımlılığı bitti
+Sohbet  AYNI · bağlam %33
+Model   Sonnet 5.5 · medium · varsayılan
+Senden  1 soru (ilk: YAY-HER-1k YAY-HER-1k kişi onayı bekliyor (kapı: kişi kategorisi); veri)
+Yaz     /yh sorular
 ──────────────────────────────────────────────────────────────
 ```

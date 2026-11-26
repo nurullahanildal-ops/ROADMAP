@@ -703,3 +703,30 @@
 {"zaman": "2026-11-27T00:57:02+03:00", "olay": "bitti", "id": "mot-kos-22a", "kanit": "test 216/216; test_kos.test_limit_hesap_basina_ve_eski_bicim (hesap ayrı, üstüne yazmaz, eski biçim .claude'a); ruff + mypy temiz; dosya: motor/yolharitasi/kos.py", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null}
 {"zaman": "2026-11-27T00:57:15+03:00", "olay": "ders", "ders": "Plan metnine sızan özel ad bütün maddeleri kapatmaz"}
 {"zaman": "2026-11-27T00:57:24+03:00", "olay": "kos_kaydet", "id": "mot-kos-22a", "sonuc": "tamam", "ozet": "durum: bitti. MOT-KOS-22a kapandı. Önceki deneme `yh bitti` reddiyle kalmıştı (\"testler geçmemiş: 214/216\"). Kod doğruydu. Düşen iki bekçi testi kasada yasak özel adı yakalıyordu: MOT-KOS-22 kabul metnindeki hesap dizini, MOT-BAS-1p kanıtında da alıntılanıp olay günlüğüne geçmişti. | Değişen dosyalar: `motor/yolharitasi/kos.py` ve `tests/test_kos.py` (kod önceki denemeden). Bu turda özel ad genel "}
+{"zaman": "2026-11-27T00:57:25+03:00", "olay": "kos_commit", "id": "mot-kos-22a", "sha": "44ec3de", "dosya": 13}
+{"zaman": "2026-11-27T00:57:25+03:00", "olay": "kos_sur_tur", "id": "mot-kos-22a", "sonuc": "TAMAM"}
+{"zaman": "2026-11-27T00:57:25+03:00", "olay": "basla", "id": "mot-kos-22b", "zorla": null}
+{"zaman": "2026-11-27T01:00:19+03:00", "olay": "karar", "karar": "K-0045", "id": "yay-her-1a", "kaynak": "kisi", "kapsam": "madde"}
+{"zaman": "2026-11-27T01:00:19+03:00", "olay": "sorun_kapandi", "sorun": "S-0012", "id": "yay-her-1a", "not_": "karar K-0045", "ders": null}
+{"zaman": "2026-11-27T01:00:19+03:00", "olay": "cevap", "id": "yay-her-1a", "karar": "K-0045"}
+{"zaman": "2026-11-27T01:00:19+03:00", "olay": "karar", "karar": "K-0046", "id": "yay-her-1l", "kaynak": "kisi", "kapsam": "madde"}
+{"zaman": "2026-11-27T01:00:19+03:00", "olay": "sorun_kapandi", "sorun": "S-0019", "id": "yay-her-1l", "not_": "karar K-0046", "ders": null}
+{"zaman": "2026-11-27T01:00:19+03:00", "olay": "cevap", "id": "yay-her-1l", "karar": "K-0046"}
+{"zaman": "2026-11-27T01:00:19+03:00", "olay": "karar", "karar": "K-0047", "id": "yay-her-1d", "kaynak": "kisi", "kapsam": "madde"}
+{"zaman": "2026-11-27T01:00:19+03:00", "olay": "sorun_kapandi", "sorun": "S-0013", "id": "yay-her-1d", "not_": "karar K-0047", "ders": null}
+{"zaman": "2026-11-27T01:00:19+03:00", "olay": "cevap", "id": "yay-her-1d", "karar": "K-0047"}
+{"zaman": "2026-11-27T01:00:20+03:00", "olay": "karar", "karar": "K-0048", "id": "yay-her-1e", "kaynak": "kisi", "kapsam": "madde"}
+{"zaman": "2026-11-27T01:00:20+03:00", "olay": "sorun_kapandi", "sorun": "S-0014", "id": "yay-her-1e", "not_": "karar K-0048", "ders": null}
+{"zaman": "2026-11-27T01:00:20+03:00", "olay": "cevap", "id": "yay-her-1e", "karar": "K-0048"}
+{"zaman": "2026-11-27T01:00:20+03:00", "olay": "karar", "karar": "K-0049", "id": "yay-her-1g", "kaynak": "kisi", "kapsam": "madde"}
+{"zaman": "2026-11-27T01:00:20+03:00", "olay": "sorun_kapandi", "sorun": "S-0015", "id": "yay-her-1g", "not_": "karar K-0049", "ders": null}
+{"zaman": "2026-11-27T01:00:20+03:00", "olay": "cevap", "id": "yay-her-1g", "karar": "K-0049"}
+{"zaman": "2026-11-27T01:00:20+03:00", "olay": "karar", "karar": "K-0050", "id": "yay-her-1h", "kaynak": "kisi", "kapsam": "madde"}
+{"zaman": "2026-11-27T01:00:20+03:00", "olay": "sorun_kapandi", "sorun": "S-0016", "id": "yay-her-1h", "not_": "karar K-0050", "ders": null}
+{"zaman": "2026-11-27T01:00:20+03:00", "olay": "cevap", "id": "yay-her-1h", "karar": "K-0050"}
+{"zaman": "2026-11-27T01:00:20+03:00", "olay": "karar", "karar": "K-0051", "id": "yay-her-1i", "kaynak": "kisi", "kapsam": "madde"}
+{"zaman": "2026-11-27T01:00:20+03:00", "olay": "sorun_kapandi", "sorun": "S-0017", "id": "yay-her-1i", "not_": "karar K-0051", "ders": null}
+{"zaman": "2026-11-27T01:00:20+03:00", "olay": "cevap", "id": "yay-her-1i", "karar": "K-0051"}
+{"zaman": "2026-11-27T01:00:23+03:00", "olay": "devir", "model": "sonnet", "sohbet": "AYNI", "siradaki": "mot-kos-22b"}
+{"zaman": "2026-11-27T01:00:43+03:00", "olay": "bitti", "id": "mot-kos-22b", "kanit": "hesap_dizinleri/hesap_sec + claude_calistir env + sur env; test_hesaplar_ayari_claude_o_dizinle_baslar; 217 test OK, ruff+mypy temiz", "tur": ["test"], "dogrulama": 0, "komutlar": null}
+{"zaman": "2026-11-27T01:00:49+03:00", "olay": "kos_kaydet", "id": "mot-kos-22b", "sonuc": "tamam", "ozet": "durum: bitti | dosyalar: `motor/yolharitasi/kos.py` (`hesap_dizinleri`, `hesap_sec`, `claude_calistir` env, `sur` sarmalayıcı), `tests/test_kos.py`, `skills/yh/reference/kos.md`. | kanıt: yeni test sahte claude ile geçti. 217 test OK, ruff ve mypy temiz. `yh bitti MOT-KOS-22b` kapandı. | kapsam: `[kos] hesaplar` listesindeki ilk kullanılabilir hesap seçilir. Dizin ya da `.credentials.json` yoksa o"}
