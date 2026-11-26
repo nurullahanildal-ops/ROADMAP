@@ -80,6 +80,9 @@ def _ayristirici() -> argparse.ArgumentParser:
     k = alt.add_parser("ice", help="içe aktarma: [[ice]] kaynaklarındaki eksik birimleri maddeye çevir")
     k.add_argument("--kuru", action="store_true", help="yalnız say, yazma")
     k = alt.add_parser("kapsam", help="kaynakta olup maddesi olmayan birimler (boş olmalı)")
+    k = alt.add_parser("yarim", help="yarım proje hattı: agac = var olanı ağaca dök (MOT-BAS-2d)")
+    k.add_argument("eylem", choices=("agac",))
+    k.add_argument("--uygula", action="store_true", help="taslağı haritaya yaz (yoksa yalnız göster)")
     k = alt.add_parser("ayarla", help="küçük yeniden planlama: madde alanı yaz (günlüğe nedenle)")
     k.add_argument("id")
     k.add_argument("alan")
@@ -219,7 +222,8 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("--oturum", default="", help="sonraki / yurut: bu sohbetin modeli (opus | sonnet | haiku)")
     k.add_argument("--zorla", action="store_true", help="devret: önceki sürücü bitti kaydı olmasa da başlat")
     k = alt.add_parser("hat", help="başlangıç hattı: aşamalar + kod kapısı (F-0001)")
-    eylemler = ("kur", "durum", "skill", "benzer", "indirme", "dallar", "kararlar", "test", "hesap", "risk", "maddeler", "duzen")
+    eylemler = ["kur", "durum", "skill", "benzer", "indirme", "dallar", "kararlar", "test", "hesap", "risk", "maddeler"]
+    eylemler += ["duzen", "kapanis"]
     k.add_argument("eylem", choices=eylemler)
     k.add_argument(
         "alt",
@@ -229,7 +233,7 @@ def _ayristirici() -> argparse.ArgumentParser:
         ' · test: [ekle <ad> --komut | ekle --sablon | tanim "<madde>; …" | sor | uygula]'
         ' · hesap: [ekle "<ad>" --tur --maliyet [--gizli] | lisans <SPDX|kapali> | sor | uygula]'
         " · risk: [ekle <konu> --soru --olcut [--sure] | sonuc <ID> --karar --kanit | yok --neden | kapat]"
-        ' · duzen: [ekle "<yol>" | ekle --sablon | taslak | sor | uygula]',
+        ' · duzen: [ekle "<yol>" | ekle --sablon | taslak | sor | uygula] · kapanis: [sor | uygula]',
     )
     k.add_argument("--soru", default="", help="kararlar ekle: soru")
     k.add_argument("--secenek", action="append", default=[], help="kararlar ekle: seçenek (2-3, önerilen önde)")
@@ -388,6 +392,8 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
             print(_hat_hesap(a, ayar, hat))
         elif a.eylem == "risk":
             print(_hat_risk(a, ayar, hat))
+        elif a.eylem == "kapanis":
+            print(_hat_kapanis(a, ayar, hat))
         else:
             print(hat.durum(ayar))
     else:
@@ -591,6 +597,7 @@ DEGISTIREN = frozenset(
     {
         "alan",
         "ice",
+        "yarim",
         "ayarla",
         "basla",
         "bitti",
@@ -658,6 +665,12 @@ def _calistir(a: argparse.Namespace, ayar: Ayar) -> int:
         else:
             yeniden.ayarla(ayar, a.id, a.alan, a.deger, a.neden)
             print(f"{a.id} {a.alan}:: {a.deger}")
+        return 0
+    if a.komut == "yarim":
+        from . import yarim
+
+        agac = yarim.taslak(ayar)
+        print(yarim.metin(agac, yarim.uygula(ayar, agac) if a.uygula else None))
         return 0
     if a.komut in ("saglik", "uyarla", "taban", "kaynak"):
         return _y4(a, ayar)
@@ -783,3 +796,15 @@ def _hat_risk(a: argparse.Namespace, ayar: Ayar, hat: Any) -> str:
     if eylem == "kapat":
         return str(hat.risk_kapat(ayar))
     raise YhHata("hat risk [ekle <konu> --soru … --olcut … [--sure 1g] | sonuc <ID> --karar … --kanit … | yok --neden … | kapat]")
+
+
+def _hat_kapanis(a: argparse.Namespace, ayar: Ayar, hat: Any) -> str:
+    """`yh hat kapanis` (ağaç + doğrulama özeti) · `sor` (tek soruda kişiye) · `uygula` (onaylıysa kapanır) (MOT-BAS-1o)."""
+    eylem = (a.alt or [""])[0]
+    if not eylem:
+        return str(hat.kapanis_listesi(ayar))
+    if eylem == "sor":
+        return str(hat.kapanis_sor(ayar))
+    if eylem == "uygula":
+        return str(hat.kapanis_uygula(ayar))
+    raise YhHata("hat kapanis [sor | uygula]")

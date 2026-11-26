@@ -1060,11 +1060,21 @@ Kod yazılmadan önce yapılacak her şey sırayla, Claude'un sorularıyla kurul
   ikisini tek soruda kişiye sorar (her zaman), `imza::` yazar; onaydan sonra liste ya da taslak değişirse onay geçmez.
   `yh hat duzen uygula` klasörleri açar (yeni klasöre `.gitkeep`, var olana dokunmaz), CLAUDE.md yoksa taslağı LF yazar, varsa
   üstüne yazmaz, yalnız `yh` bloğunu ekler (§12.4); maddeler `kişi: onay K-NNNN` kanıtıyla kapanır, aşama kendiliğinden.
+- **Kapanış aşaması** (MOT-BAS-1o): son aşama, kod kapısını taşır. `yh hat kapanis` bütün ağacı gözden geçirir: önceki
+  aşamalar bitti mi, kapının kapsadığı kod ağacı (hat dışı, iptal olmayan, `dal::` içi) alan alan açık / biten madde, kişide
+  bekleyen soru, `yh dogrula` hata / uyarı, `yh kapsam`. Engel (bitmemiş aşama, açık kod maddesi yok, dogrula hatası, kapsam
+  birimi, bekleyen soru) varken soru açılmaz. `yh hat kapanis sor` planı tek soruda kişiye sorar (her zaman, geri dönüşsüz),
+  kod ağacının `imza::`'sını yazar; onaydan sonra madde eklenir / çıkar / adı değişirse onay geçmez. `yh hat kapanis uygula`
+  denetimi yeniden çalıştırır, `onay:: kişi K-NNNN <tarih>` yazar ve aşamayı `kişi: onay K-NNNN · yh dogrula 0 hata · yh kapsam
+  boş` kanıtıyla kapatır: kod kapısı açılır. Elle yol (`yh ayarla <ID> onay …` + `bitti`) da kalır.
 - **Kod kapısı** (`sira.kod_kapisi`): açık bir `kapi:: kod` maddesi varken hat dışındaki madde `basla` ile başlamaz, `[ ]` iken `bitti`
   ile de kapanmaz; imleç yalnız hattı önerir. Önceden `[/]` olan iş sürer. `dal::` verilen kapı yalnız o kategorilere uygulanır
   (yarım projede dal başına kapı). `yh hat durum` sırayı ve kapıyı gösterir.
 - **Yarım proje** (MOT-BAS-2): koddan çıkar, yalnız boşluğu sor; sıra bak → amaç → taban → ağaca dök → boşluk → ayıkla → yeni sıra →
-  dal kapısı → deneme.
+  dal kapısı → deneme. **Ağaca dök** (MOT-BAS-2d): `yh yarim agac [--uygula]` klasör / manifestten ana dal (alan notu,
+  `kaynak_tur: yarim`), git geçmişinden dal başına biten tek satır (`[x]`, kanıt son commit), açık yaprak (commit'lenmemiş iş,
+  önde git dalı, yorum TODO; tek `[/]` kuralı korunur), koddan okunan kararlar `kaynak: kod` karar notu (süzgeç CEVAP: sorulmaz;
+  aynı konudaki karara dokunmaz). Yeniden çalışınca yalnız eksik eklenir (`ice:: yarim:…`).
 - **Faz = kilometre taşı** (K-0008): faz zaman ekseni, dal konu ekseni. `yh kilometre "<ad>" --hedef … --bitti … --sira N --kapi
   sirali|serbest` not açar; madde (ya da üstü) `kilometre::` taşır, yoksa alanınki geçerlidir. Sıralı kilometrenin maddesi, daha küçük
   sıralı kilometre bitmeden başlamaz (`sira.faz_kapisi`).

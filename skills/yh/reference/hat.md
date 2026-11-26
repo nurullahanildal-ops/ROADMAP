@@ -169,11 +169,21 @@ Faz dal değildir: faz zaman ekseni (kilometre taşı), dal konu ekseni (kategor
 3. Belirsizlik (faz sınırı, sıralı mı paralel mi, kişi kapısı) süzgeçten tek turda sorulur.
 4. `yh faz uygula <taslak> --kuru` özet; kişi görünce `yh faz uygula <taslak>`. Karşılıksız cümle varsa hiçbir şey yazılmaz.
 
-## Sonraki aşamalar
+## kapanis: plan kapanışı (son aşama, kod kapısı)
 
-kapanis: MOT-BAS-1o ile buraya yazılır. Kapanış kişi onayıyla (`onay::`) biter, kod kapısı açılır:
-onay yoksa `bitti` reddedilir (kişi onaylayınca `yh ayarla <ID> onay "kişi <tarih>" --neden …`, sonra `basla` +
-`bitti`).
+Bütün ağaç gözden geçirilir; temizse kişi tek soruda onaylar, kod kapısı açılır.
+
+1. `yh hat kapanis`: aşamalar (bitti mi), kod ağacı alan alan (açık / biten), kişide bekleyen soru, `yh dogrula` hata / uyarı,
+   `yh kapsam`. Engel satırı varsa önce onu gider: bitmemiş aşama, kod ağacında açık madde yok, dogrula hatası, kapsam birimi
+   (`yh ice`), bekleyen soru (`yh cevap`). Engel varken soru açılmaz.
+2. Kişiye sormadan önce ağacı kendin oku (`Roadmap.md`, alan notları): kabulsüz iş, yinelenen iş, amaçla çelişen iş varsa düzelt.
+3. `yh hat kapanis sor`: plan tek soruda kişiye (her zaman, geri dönüşsüz). Cevap `yh cevap <aşama> "onayla"` ya da değişiklik;
+   düzelt, yeniden `sor`. Onaydan sonra madde eklenir / çıkar / adı değişirse onay geçmez.
+4. `yh hat kapanis uygula`: denetim yeniden; temizse `onay:: kişi K-NNNN <tarih>` yazılır, aşama kanıtla kapanır, kod kapısı
+   AÇIK. İlk kod işi test iskeletidir.
+
+Elle yol da kalır: onay yoksa `bitti` reddedilir; kişi onaylayınca `yh ayarla <ID> onay "kişi <tarih>" --neden …`, sonra `basla`
++ `bitti`.
 
 Uçtan uca örnek (boş projede `init`ten kod kapısına, yalnız CLI): `tests/test_uctan_uca.py`.
 
@@ -182,3 +192,19 @@ Uçtan uca örnek (boş projede `init`ten kod kapısına, yalnız CLI): `tests/t
 Yarım projede her dala ayrı hat: `yh hat kur --alan <KAT-ALAN> --dal UI` (dal = kategori `UI` ya da alan `UI-AJN`, virgüllü).
 Planı tam dalda kod sürer, eksik dalda bekler (`kod kapısı: UI dalı planı bitmedi`); imleç eksik dalın kodunu önermez. Dalı
 çakışan ikinci hat ya da dalsız hat varken yeni hat reddedilir. `yh hat durum` sonda `dallar: UI: bekler · BE: kod sürer`.
+
+## Var olanı ağaca dök (MOT-BAS-2d)
+
+Yarım projede koddan ağaç: `yh yarim agac` taslağı gösterir, yazmaz; `yh yarim agac --uygula` haritaya yazar (yeniden
+çalıştırılabilir, yalnız eksik eklenir: `ice:: yarim:…`).
+
+- **Ana dal:** kök dışı manifest klasörü (`web/package.json` → `web`) ve kod taşıyan üst klasör. Dosya en uzun öneke düşer,
+  kalan kök dosyaları kök dalıdır. Kategori `[ice.kategori]` kurallarından (yoksa ilk kategori), alan kodu `KAT-KIS`;
+  alan notu `kaynak_tur: yarim` + `yol:` taşır, yeniden çalışınca aynı not kullanılır.
+- **Biten tek satır:** dalın git geçmişi `[x] Biten: N commit (ilk → son); son: …`, kanıt son commit.
+- **Açık yaprak:** commit'lenmemiş iş (dal başına bir yaprak), önde commit'i olan yerel git dalı, yorumdaki TODO / FIXME /
+  XXX / `shortcut:` (dal başına 20'den çoksa dosya başına tek yaprak). Haritada aynı anda tek `[/]`: haritada `[/]` yoksa
+  en çok dosyalı commit'lenmemiş iş `[/]` olur ("kaldığımız yer"), öteki yarım işler `[ ]` + `not:: yarım …` (ayıklama 2f).
+- **Verilmiş karar:** dil (dosya sayısı, %10 eşiği), altyapı (manifest bağımlılığı / `project.godot` gibi iz), test komutları,
+  lisans; `kaynak: kod`, `kapsam: proje` karar notu. Süzgeç aynı konuda CEVAP döner: kişiye sorulmaz. Aynı konuda karar
+  varsa (kişinin ya da önceki) dokunulmaz.

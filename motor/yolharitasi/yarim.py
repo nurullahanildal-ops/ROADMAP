@@ -1,0 +1,502 @@
+"""Yarım proje hattı (MOT-BAS-2, TASARIM §25, §22.4): var olanı ağaca dökme (MOT-BAS-2d).
+
+`yh yarim agac` koddan ağaç taslağı çıkarır, yazmaz: klasör / manifestten ana dallar, git geçmişinden dal başına biten tek
+satır, açık yapraklar (commit'lenmemiş değişiklik, açık git dalı, kod içi TODO / FIXME) ve koddan okunan kararlar.
+`--uygula` taslağı haritaya yazar: dal başına alan notu (`yol:` ön bilgisi), biten satır `[x]` (kanıt: son commit), açık iş
+yaprak (`[/]` ya da `[ ]`), kararlar `kaynak: kod` karar notu. Verilmiş karar süzgeçte aynı konuya CEVAP döner: kişiye
+sorulmaz. Her birim `ice:: yarim:…` anahtarı taşır; yeniden çalışınca yalnız eksik eklenir, kişinin aynı konudaki kararına
+dokunulmaz.
+"""
+
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any
+
+from . import olay
+from .ayar import Ayar, sablon_oku
+from .bicim import madde_satiri, not_yaz
+from .bilgi import karar_yaz, kararlar
+from .git import _git, commitlenmemis
+from .harita import Harita
+from .hata import YhHata
+from .ice import _karma, _temiz, kategori_bul
+from .islem import GECERSIZ_AD, kategori_not_adi, kullanilmis_kimlikler
+from .katman import DIL_UZANTI, MANIFESTLER, _dosyalar, profil
+from .metin import sade
+
+KOK = "."
+TODO_RE = re.compile(r"(?:#|//|/\*|<!--|--|;)\s*(TODO|FIXME|XXX|shortcut:)[\s:(-]*(.*)")
+TODO_SINIR = 20  # dal başına; üstünde TODO'lar dosya başına tek yaprak olur (kayıpsız, dosya düzeyinde)
+DIL_ESIGI = 0.1  # dosyaların %10'undan azı olan dil karar sayılmaz
+ALTYAPI = {
+    "react": "React",
+    "next": "Next.js",
+    "vue": "Vue",
+    "svelte": "Svelte",
+    "vite": "Vite",
+    "express": "Express",
+    "fastify": "Fastify",
+    "electron": "Electron",
+    "three": "three.js",
+    "fastapi": "FastAPI",
+    "django": "Django",
+    "flask": "Flask",
+    "pygame": "pygame",
+    "torch": "PyTorch",
+    "bpy": "Blender (bpy)",
+    "trimesh": "trimesh",
+    "sqlalchemy": "SQLAlchemy",
+    "prisma": "Prisma",
+}
+ALTYAPI_DOSYA = {
+    "project.godot": "Godot",
+    "ProjectSettings/ProjectVersion.txt": "Unity",
+    "Cargo.toml": "Cargo",
+    "go.mod": "Go modülü",
+}
+KONU_SORU = {
+    "dil": "Hangi programlama dili / dilleri?",
+    "altyapi": "Altyapı: çatı, veri saklama, barındırma / dağıtım?",
+    "test": "Test / lint / tip komutları?",
+    "lisans": "Lisans?",
+}
+
+
+@dataclass
+class Yaprak:
+    anahtar: str
+    baslik: str
+    kutu: str = " "  # " " açık · "/" yarım · "x" biten
+    alanlar: dict[str, str] = field(default_factory=dict)
+    agirlik: int = 0  # yarım işin dosya sayısı: tek [/] seçimi
+
+
+@dataclass
+class Dal:
+    yol: str  # proje köküne göreli; "." kök dosyaları
+    ad: str
+    kategori: str
+    kod: str = ""
+    manifest: str = ""
+    dosya: int = 0
+    yapraklar: list[Yaprak] = field(default_factory=list)
+
+
+@dataclass
+class VerilmisKarar:
+    konu: str
+    soru: str
+    cevap: str
+    kanit: str
+
+
+@dataclass
+class Taslak:
+    dallar: list[Dal]
+    kararlar: list[VerilmisKarar]
+
+
+# --- dallar ---
+
+
+def _harita_goreli(ayar: Ayar) -> str:
+    try:
+        return ayar.harita.resolve().relative_to(ayar.kok.resolve()).as_posix()
+    except ValueError:
+        return ""
+
+
+def _proje_dosyasi(ayar: Ayar, g: str) -> bool:
+    """Ağaca girer mi: gizli klasör, harita kasası ve yh durumu dışarıda."""
+    hr = _harita_goreli(ayar)
+    if hr and (g == hr or g.startswith(hr + "/")):
+        return False
+    return not any(p.startswith(".") for p in g.split("/")[:-1])
+
+
+def kod_dosyalari(ayar: Ayar) -> list[str]:
+    kok = ayar.kok
+    sonuc = []
+    for p in _dosyalar(kok):
+        g = p.relative_to(kok).as_posix()
+        if p.suffix.lower() in DIL_UZANTI and _proje_dosyasi(ayar, g):
+            sonuc.append(g)
+    return sorted(sonuc)
+
+
+def _manifest_dizinleri(ayar: Ayar) -> dict[str, str]:
+    """Kök dışındaki manifest klasörü → manifest adı (ilk bulunan)."""
+    kok = ayar.kok
+    sonuc: dict[str, str] = {}
+    for ad in MANIFESTLER:
+        for p in sorted([*kok.glob(f"*/{ad}"), *kok.glob(f"*/*/{ad}")]):
+            g = p.relative_to(kok).as_posix()
+            if p.is_file() and _proje_dosyasi(ayar, g) and not any(x in g.split("/") for x in ("node_modules", "venv", ".venv")):
+                sonuc.setdefault(p.parent.relative_to(kok).as_posix(), ad)
+    return sonuc
+
+
+def dal_yolu(g: str, yollar: list[str]) -> str:
+    """Dosyanın dalı: en uzun önek; yoksa kök."""
+    en = KOK
+    for y in yollar:
+        if (g == y or g.startswith(y + "/")) and (en == KOK or len(y) > len(en)):
+            en = y
+    return en
+
+
+def dal_yollari(ayar: Ayar, dosyalar: list[str]) -> tuple[list[str], dict[str, str]]:
+    """Ana dallar: manifest klasörleri + kod taşıyan üst klasörler. Dosya en uzun öneke düşer; dosyasız ata dal olmaz."""
+    man = _manifest_dizinleri(ayar)
+    yollar = set(man)
+    for g in dosyalar:
+        parca = g.split("/")
+        if len(parca) > 1:
+            yollar.add(parca[0])
+    return sorted(yollar), man
+
+
+def _kisaltma(ad: str) -> str:
+    harf = re.sub(r"[^A-Z0-9]", "", sade(ad).upper())
+    return harf[:3] if len(harf) >= 2 else "KOK"
+
+
+def _kodlari_ver(h: Harita, dallar: list[Dal]) -> None:
+    """Alan kodu: önceki çalıştırmanın notu (`yol:`) varsa onun kodu; yoksa KAT-KIS, çakışırsa sayı eklenir."""
+    eski = {n.on_str("yol"): n.kod for n in h.notlar if n.on_str("kaynak_tur") == "yarim" and n.kod}
+    alinmis = {n.kod.upper() for n in h.notlar if n.kod}
+    for d in dallar:
+        if d.yol in eski:
+            d.kod = eski[d.yol]
+            continue
+        taban = f"{d.kategori}-{_kisaltma(d.ad if d.yol != KOK else 'kok')}"
+        kod, i = taban, 2
+        while kod.upper() in alinmis:
+            kod, i = f"{taban}{i}", i + 1
+        d.kod = kod
+        alinmis.add(kod.upper())
+
+
+# --- yapraklar ---
+
+
+def _biten(ayar: Ayar, yol: str) -> Yaprak | None:
+    """Dalın git geçmişi tek satır: commit sayısı, ilk → son tarih, son konu; kanıt son commit."""
+    spec = ":(glob)*" if yol == KOK else yol
+    cikti = _git(ayar.kok, "log", "--format=%h%x09%cs%x09%s", "--", spec) or ""
+    satirlar = [s.split("\t") for s in cikti.splitlines() if s.count("\t") >= 2]
+    if not satirlar:
+        return None
+    son, ilk = satirlar[0], satirlar[-1]
+    baslik = f"Biten: {len(satirlar)} commit ({ilk[1]} → {son[1]}); son: {_temiz(son[2], 70)}"
+    return Yaprak(f"yarim:biten:{yol}", baslik, "x", {"kanit": f"commit {son[0]}", "kaynak": "git log"})
+
+
+def _gecerli_dal(ayar: Ayar) -> str:
+    return (_git(ayar.kok, "rev-parse", "--abbrev-ref", "HEAD") or "").strip()
+
+
+def acik_git_dallari(ayar: Ayar) -> list[tuple[str, int, list[str]]]:
+    """Geçerli dala göre önde commit'i olan yerel dallar: (ad, önde commit, değişen dosyalar)."""
+    simdi = _gecerli_dal(ayar)
+    sonuc = []
+    for ad in (_git(ayar.kok, "branch", "--format=%(refname:short)") or "").split():
+        if not ad or ad == simdi:
+            continue
+        sayi = (_git(ayar.kok, "rev-list", "--count", f"HEAD..{ad}") or "0").strip()
+        if not sayi.isdigit() or int(sayi) == 0:
+            continue
+        dosya = [g for g in (_git(ayar.kok, "diff", "--name-only", f"HEAD...{ad}") or "").splitlines() if g.strip()]
+        sonuc.append((ad, int(sayi), dosya))
+    return sonuc
+
+
+def _cogunluk(dosyalar: list[str], yollar: list[str]) -> str:
+    sayim: dict[str, int] = {}
+    for g in dosyalar:
+        y = dal_yolu(g, yollar)
+        sayim[y] = sayim.get(y, 0) + 1
+    return max(sorted(sayim), key=lambda y: sayim[y]) if sayim else KOK
+
+
+def _liste(dosyalar: list[str], sinir: int = 8) -> str:
+    return ", ".join(dosyalar[:sinir]) + (f" (+{len(dosyalar) - sinir})" if len(dosyalar) > sinir else "")
+
+
+def todolar(ayar: Ayar, g: str) -> list[tuple[int, str, str]]:
+    """(satır, tür, metin): yalnız yorumdaki TODO / FIXME / XXX / shortcut:."""
+    try:
+        metin = (ayar.kok / g).read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return []
+    sonuc = []
+    for i, s in enumerate(metin.splitlines(), 1):
+        m = TODO_RE.search(s)
+        if m and not (s[: m.start()].count('"') % 2 or s[: m.start()].count("'") % 2):  # tırnak içi yorum değil
+            sonuc.append((i, m.group(1).rstrip(":"), _temiz(m.group(2).rstrip("*/->").strip(), 90)))
+    return sonuc
+
+
+def _todo_yapraklari(ayar: Ayar, dosyalar: list[str]) -> list[Yaprak]:
+    hepsi = [(g, *t) for g in dosyalar for t in todolar(ayar, g)]
+    if len(hepsi) > TODO_SINIR:
+        gruplar: dict[str, list[tuple[int, str, str]]] = {}
+        for g, i, tur, metin in hepsi:
+            gruplar.setdefault(g, []).append((i, tur, metin))
+        return [
+            Yaprak(
+                f"yarim:todo:{g}",
+                f"TODO ×{len(t)}: {g} (ilk: {t[0][2] or t[0][1]})",
+                " ",
+                {"dosyalar": g, "kaynak": f"{g}:{','.join(str(x[0]) for x in t[:12])}"},
+            )
+            for g, t in gruplar.items()
+        ]
+    sonuc, gorulen = [], set()
+    for g, i, tur, metin in hepsi:
+        anahtar = f"yarim:todo:{g}:{_karma(tur + ' ' + metin)}"
+        n = 2
+        while anahtar in gorulen:
+            anahtar, n = f"{anahtar.rsplit('#', 1)[0]}#{n}", n + 1
+        gorulen.add(anahtar)
+        sonuc.append(Yaprak(anahtar, f"{tur}: {metin or '(metinsiz)'}", " ", {"dosyalar": g, "kaynak": f"{g}:{i}"}))
+    return sonuc
+
+
+# --- verilmiş kararlar ---
+
+
+def _soru(ayar: Ayar, konu: str) -> str:
+    for k in sablon_oku(ayar.sablon).get("hat_karar", []) or []:
+        if str(k.get("konu")) == konu and k.get("soru"):
+            return str(k["soru"])
+    return KONU_SORU[konu]
+
+
+def koddan_kararlar(ayar: Ayar) -> list[VerilmisKarar]:
+    """Koddan okunan kararlar: dil (dosya sayısı), altyapı (manifest bağımlılığı), test komutları, lisans."""
+    from .hat import lisans_bul
+
+    p = profil(ayar)
+    sonuc: list[VerilmisKarar] = []
+    diller: dict[str, int] = p.get("diller", {})
+    toplam = sum(diller.values())
+    if toplam:
+        secilen = [d for d, n in diller.items() if n / toplam >= DIL_ESIGI] or list(diller)[:1]
+        kanit = " · ".join(f"{d} {diller[d]}" for d in secilen) + " dosya"
+        sonuc.append(VerilmisKarar("dil", _soru(ayar, "dil"), ", ".join(secilen), kanit))
+    bulunan: list[str] = []
+    kaynak: list[str] = []
+    for b in p.get("bagimlilik", []):
+        yer, _, ad = str(b).partition(":")
+        isim = re.split(r"[<>=!~\[ ;@]", ad.strip())[0].lower()
+        if (x := ALTYAPI.get(isim)) and x not in bulunan:
+            bulunan.append(x)
+            kaynak.append(yer)
+    for dosya, ad in ALTYAPI_DOSYA.items():
+        if (ayar.kok / dosya).is_file() and ad not in bulunan:
+            bulunan.append(ad)
+            kaynak.append(dosya)
+    if bulunan:
+        kanit = "bağımlılık: " + ", ".join(sorted(set(kaynak)))
+        sonuc.append(VerilmisKarar("altyapi", _soru(ayar, "altyapi"), ", ".join(bulunan), kanit))
+    komutlar: dict[str, str] = p.get("komutlar", {})
+    secili = {a: k for a, k in komutlar.items() if a in ("test", "lint", "tip", "typecheck")}
+    if secili:
+        cevap = " · ".join(f"{a}: `{k}`" for a, k in secili.items())
+        sonuc.append(VerilmisKarar("test", _soru(ayar, "test"), cevap, "manifest / tests klasörü (profil)"))
+    dosya, spdx = lisans_bul(ayar.kok)
+    lisans = str(p.get("lisans", "")) or spdx
+    if lisans or dosya:
+        sonuc.append(VerilmisKarar("lisans", _soru(ayar, "lisans"), lisans or "lisans dosyası var", dosya or "manifest"))
+    return sonuc
+
+
+# --- taslak ---
+
+
+def taslak(ayar: Ayar) -> Taslak:
+    """Ağaç taslağı (yazmaz)."""
+    if not ayar.kategoriler:
+        raise YhHata("kategori yok: .yolharitasi.toml [[kategori]] gerekli (ana dal = kategori + alan)")
+    dosyalar = kod_dosyalari(ayar)
+    yollar, man = dal_yollari(ayar, dosyalar)
+    dagilim: dict[str, list[str]] = {}
+    for g in dosyalar:
+        dagilim.setdefault(dal_yolu(g, yollar), []).append(g)
+    degisen: dict[str, list[str]] = {}
+    for g in commitlenmemis(ayar.kok):
+        if _proje_dosyasi(ayar, g):
+            degisen.setdefault(dal_yolu(g, yollar), []).append(g)
+    gitdal = [(ad, sayi, dosya, _cogunluk(dosya, yollar)) for ad, sayi, dosya in acik_git_dallari(ayar)]
+    kok_man = next((m for m in MANIFESTLER if (ayar.kok / m).is_file()), "")
+    sirali = [y for y in yollar if dagilim.get(y) or y in man]
+    if dagilim.get(KOK) or kok_man or degisen.get(KOK) or any(x[3] == KOK for x in gitdal) or not sirali:
+        sirali.append(KOK)
+    dallar = []
+    for y in sirali:
+        ad = ayar.ad if y == KOK else y.rsplit("/", 1)[-1]
+        d = Dal(y, ad, kategori_bul(ayar, f"{ad} {y}"), manifest=man.get(y, kok_man if y == KOK else ""))
+        d.dosya = len(dagilim.get(y, []))
+        dallar.append(d)
+    yolu = {d.yol: d for d in dallar}
+    bitti = {d.yol: _biten(ayar, d.yol) for d in dallar}
+    for d in dallar:
+        if (b := bitti[d.yol]) is not None:
+            d.yapraklar.append(b)
+        if dg := degisen.get(d.yol):
+            d.yapraklar.append(
+                Yaprak(f"yarim:degisen:{d.yol}", f"Commit'lenmemiş iş: {len(dg)} dosya", "/", {"dosyalar": _liste(dg)}, len(dg))
+            )
+    for ad, sayi, dosya, yer in gitdal:
+        hedef = yolu.get(yer) or yolu.get(KOK) or dallar[-1]
+        hedef.yapraklar.append(
+            Yaprak(
+                f"yarim:gitdal:{ad}",
+                f"Açık git dalı: {ad} ({sayi} commit önde)",
+                "/",
+                {"kaynak": f"git dal {ad}", "dosyalar": _liste(dosya)},
+            )
+        )
+    for d in dallar:
+        d.yapraklar += _todo_yapraklari(ayar, dagilim.get(d.yol, []))
+    h = Harita.yukle(ayar)
+    _kodlari_ver(h, dallar)
+    _tek_yarim(h, dallar)
+    return Taslak(dallar, koddan_kararlar(ayar))
+
+
+def _tek_yarim(h: Harita, dallar: list[Dal]) -> None:
+    """Haritada aynı anda tek [/] (dogrula): haritada [/] yoksa en çok dosyalı commit'lenmemiş iş [/] kalır ("kaldığımız
+    yer", §22.4), öteki yarım işler `[ ]` + `not::` (ayıklama MOT-BAS-2f)."""
+    var = {v for m in h.maddeler.values() for v in m.alanlar.get("ice", [])}
+    dolu = any(m.kutu == "/" and m.yaprak for m in h.maddeler.values())
+    adaylar = [y for d in dallar for y in d.yapraklar if y.kutu == "/" and y.anahtar not in var]
+    secilen = None
+    if not dolu and adaylar:
+        secilen = max(adaylar, key=lambda y: (y.anahtar.startswith("yarim:degisen:"), y.agirlik))
+    for y in adaylar:
+        if y is not secilen:
+            y.kutu = " "
+            y.alanlar["not"] = "yarım: başlanmış, bitmemiş (tek [/] kuralı; ayıklama MOT-BAS-2f)"
+
+
+def _sayim(d: Dal) -> str:
+    yarim = sum(1 for y in d.yapraklar if y.kutu == "/" or y.alanlar.get("not", "").startswith("yarım"))
+    acik = sum(1 for y in d.yapraklar if y.kutu != "x") - yarim
+    return f"yarım {yarim} · açık {acik}"
+
+
+def metin(t: Taslak, yazildi: dict[str, Any] | None = None) -> str:
+    acik = sum(1 for d in t.dallar for y in d.yapraklar if y.kutu != "x")
+    biten = sum(1 for d in t.dallar for y in d.yapraklar if y.kutu == "x")
+    st = [
+        f"# Yarım proje ağacı ({'yazıldı' if yazildi else 'taslak, yazılmadı'})",
+        f"ana dal {len(t.dallar)} · biten satır {biten} · açık yaprak {acik} · verilmiş karar {len(t.kararlar)}",
+        "",
+    ]
+    for d in t.dallar:
+        yer = "kök" if d.yol == KOK else f"{d.yol}/"
+        ek = f", {d.manifest}" if d.manifest else ""
+        st.append(f"- {d.kod} {d.ad} ({yer}, {d.dosya} kod dosyası{ek}) · {_sayim(d)}")
+        for y in d.yapraklar[:6]:
+            st.append(f"  - [{y.kutu}] {y.baslik[:100]}")
+        if len(d.yapraklar) > 6:
+            st.append(f"  - … +{len(d.yapraklar) - 6} yaprak")
+    st += ["", "Verilmiş kararlar (koddan okundu, kişiye sorulmaz):"]
+    for k in t.kararlar:
+        durum = (yazildi or {}).get("karar_durum", {}).get(k.konu, "")
+        st.append(f"- {k.konu}: {k.cevap[:90]} (kanıt: {k.kanit[:60]})" + (f" · {durum}" if durum else ""))
+    if not t.kararlar:
+        st.append("- yok")
+    st.append("")
+    if yazildi:
+        st.append(
+            f"yazıldı: yeni alan {yazildi['yeni_alan']} · madde {yazildi['madde']} · karar {yazildi['karar']}"
+            " · sıradaki: boşluk analizi (MOT-BAS-2e)"
+        )
+    else:
+        st.append("sıradaki: yh yarim agac --uygula (yeniden çalıştırılabilir; yalnız eksik eklenir)")
+    return "\n".join(st)
+
+
+# --- uygula ---
+
+
+def _alan_notu(ayar: Ayar, h: Harita, d: Dal) -> tuple[Path, list[str], bool]:
+    n = next((x for x in h.notlar if x.kod.upper() == d.kod.upper()), None)
+    if n is not None:
+        return n.yol, list(n.satirlar), False
+    kat = next((k for k in ayar.kategoriler if k.kod == d.kategori), None)
+    if kat is None:
+        raise YhHata(f"kategori yok: {d.kategori} ({d.kod})")
+    kat_not = kategori_not_adi(kat.ad)
+    baslik = d.ad if d.yol == KOK else d.yol
+    dosya = GECERSIZ_AD.sub("", baslik.replace("/", " · ")).strip() or d.kod
+    yol = ayar.harita / "alanlar" / kat_not / f"{dosya}.md"
+    while yol.exists():
+        dosya += " (kod)"
+        yol = yol.with_name(f"{dosya}.md")
+    yer = "kök dosyaları" if d.yol == KOK else f"`{d.yol}/`"
+    satirlar = [
+        "---",
+        "tur: alan",
+        f'kategori: "[[{kat_not}]]"',
+        f"kod: {d.kod}",
+        "kaynak_tur: yarim",
+        f"yol: {d.yol}",
+        "---",
+        f"# {baslik}",
+        "",
+        f"Koddan çıkarıldı (yarım proje, MOT-BAS-2d): {yer} · {d.dosya} kod dosyası"
+        + (f" · manifest {d.manifest}" if d.manifest else ""),
+        "",
+    ]
+    return yol, satirlar, True
+
+
+def uygula(ayar: Ayar, t: Taslak | None = None) -> dict[str, Any]:
+    """Taslağı haritaya yazar. Var olan `ice::` anahtarına ve aynı konudaki kararlara dokunmaz."""
+    with olay.Kilit(ayar.durum_dizini):
+        t = t or taslak(ayar)
+        h = Harita.yukle(ayar)
+        var = {v for m in h.maddeler.values() for v in m.alanlar.get("ice", [])}
+        kullanilmis = kullanilmis_kimlikler(ayar, h)
+        yeni_alan = madde = 0
+        for d in t.dallar:
+            eksik = [y for y in d.yapraklar if y.anahtar not in var]
+            yol, satirlar, yeni = _alan_notu(ayar, h, d)
+            if not eksik and not yeni:
+                continue
+            ustler = [m for m in h.maddeler.values() if m.alan.yol == yol and m.ust is None and m.numara.isdigit()]
+            en_buyuk = max((int(m.numara) for m in ustler), default=0)
+            onek = d.kod.lower() + "-"
+            for kul in kullanilmis:
+                if kul.startswith(onek) and kul[len(onek) :].isdigit():
+                    en_buyuk = max(en_buyuk, int(kul[len(onek) :]))
+            for y in eksik:
+                en_buyuk += 1
+                kimlik = f"{onek}{en_buyuk}"
+                st = madde_satiri("", str(en_buyuk), y.baslik, kimlik, [])
+                satirlar.append(st[:3] + y.kutu + st[4:])
+                satirlar += [f"  - {ad}:: {v}" for ad, v in y.alanlar.items() if v]
+                satirlar.append(f"  - ice:: {y.anahtar}")
+                kullanilmis.add(kimlik)
+                madde += 1
+            not_yaz(yol, satirlar)
+            yeni_alan += int(yeni)
+        var_konu = {sade(k.konu): k.id for k in kararlar(ayar) if k.konu}
+        karar_durum: dict[str, str] = {}
+        karar = 0
+        for k in t.kararlar:
+            if kid := var_konu.get(sade(k.konu)):
+                karar_durum[k.konu] = f"var: {kid} (dokunulmadı)"
+                continue
+            yk = karar_yaz(ayar, k.soru, k.cevap, "proje", "", k.konu, "kod", gerekce=f"koddan okundu: {k.kanit}")
+            karar_durum[k.konu] = yk.id
+            karar += 1
+        olay.yaz(ayar.durum_dizini, "yarim_agac", dal=len(t.dallar), yeni_alan=yeni_alan, madde=madde, karar=karar)
+        return {"yeni_alan": yeni_alan, "madde": madde, "karar": karar, "karar_durum": karar_durum}
