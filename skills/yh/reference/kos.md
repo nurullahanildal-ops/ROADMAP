@@ -26,6 +26,29 @@ ayrıca bağlam ölçümü bozulur). Model paketten kesin uygulanır; efor "en i
    (efor +1). `DUR` → dur.
 4. Ana sohbete yalnız paket + 5 satır girer; dosya okuma, test çıktısı alt ajanda kalır.
 
+## Gece sürücüsü (`yh kos sur`, MOT-KOS-10)
+
+Yönetici sohbet yok: betik her madde için yeni bir `claude -p --model <m> --effort <e>` oturumu açar (istem stdin'den:
+`[ctx:atla]` + paket + sözleşme), çıkışın son 5 satırını `kos kaydet`e verir, `TAMAM` / `TEKRAR` ile sürer. Bağlam eşiği
+kalmaz (her oturum taze). `TEKRAR`da model / efor `kaydet` çıktısındaki değerle yükselir.
+
+- Durur: plan bitti, kişi bekliyor, kapı / engel, 2 deneme kapanmadı, limit (çıkış ≠ 0 + "usage/rate limit"; madde `[/]` kalır),
+  `--azami` tur. Neden son satırda `DUR …` ve olaya yazılır; `yh kos durum` "son çıkış" olarak gösterir.
+- Kullanım limiti (MOT-KOS-12): sürücü `claude -p --output-format stream-json --verbose` çalıştırır, `rate_limit_event`
+  satırlarından `five_hour` / `seven_day` (`utilization`, `resetsAt`) okur, `_durum/limit.json`a yazar. `kos sonraki`, biri
+  `[kos] limit_esigi` (varsayılan %99) ve sıfırlanmamışken `DUR limit: 5 saat | hafta … sıfırlanma <saat>` verir. `kos sur`
+  limite takılınca olay (`kos_limit`, `kos_limit_bekle`) + devir kartı yazar, `resetsAt`'e kadar uyur (+5 sn), o limiti
+  sıfırlar ve aynı noktadan sürer (yarıda kesilen madde `[/]` kalır, ilk o sürer). `resetsAt` bilinmiyorsa `DUR limit`.
+  Python: `sur(..., uyku=, saat=, bekle=)` enjekte edilebilir. DOĞRULANMADI: olay alan adları (`rateLimitType` / `type`,
+  `utilization` 0–1 kesir ya da 0–100, `resetsAt` epoch sn / ms / ISO) gerçek çıktıyla sınanmadı; ayrıştırıcı toleranslı
+  (alan yoksa sessiz geçer), `utilization` ≤ 1 kesir sayılır.
+- Komut: `YH_CLAUDE` ortam değişkeni > `[kos] claude` > `claude` (testte sahte betik). `[kos] oturum_sn` oturum zaman aşımı (3600).
+- Gözetimsiz kip (MOT-KOS-11): `kos sur` her turda `kos sonraki --gozetimsiz` kullanır. Kişi / korunan yol / kişi kategorisi
+  kapısındaki hazır madde `[?]`'ye alınır (karar sorunu açılır), zincir başka hazır maddeyle sürer; `DUR` yalnız hazır madde
+  kalmayınca. Cevaplanmış (`karar::`) madde yeniden sorulmaz; onay için maddeye `onay:: kisi` yazılır. Sorular sabah tek turda
+  `yh sor bekleyen_sorular`; koşu sonu `_durum/gece_raporu.md` (biten, kapanmayan, askıya alınan, sorular) yazılır ve basılır.
+- Sınır: `kos sur` gerçek claude çağırır (ağ + maliyet); kişi başlatır.
+
 ## Durma
 
 `kisi::`, §8 onayı, korunan yol, kişi kategorisi, plan / dal / kod kapısı, süzgeçten SOR (`[?]`), ikinci başarısız deneme,

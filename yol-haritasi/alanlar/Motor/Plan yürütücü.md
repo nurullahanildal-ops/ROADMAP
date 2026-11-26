@@ -66,29 +66,43 @@ Amaç: Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar dur
   - kabul:: ölçüm son assistant iletisinin usage (input + cache) tokenından; testli
   - dosyalar:: motor/yolharitasi/katman.py,motor/yolharitasi/kanca.py
   - bulundu:: mot-bas-1m
-- [ ] **10** Gece sürücüsü: betik her madde için yeni bir Claude oturumu açar, işi yaptırır, sonucu kaydeder ve sıradakine geçer; ayrı yönetici sohbet ve bağlam eşiği kalmaz [id:: mot-kos-10] ^mot-kos-10
+- [x] **10** Gece sürücüsü: betik her madde için yeni bir Claude oturumu açar, işi yaptırır, sonucu kaydeder ve sıradakine geçer; ayrı yönetici sohbet ve bağlam eşiği kalmaz [id:: mot-kos-10] ^mot-kos-10
   - kabul:: yh kos sur: kos sonraki → claude -p (paketteki model, efor ve istem) → kos kaydet döngüsü; plan bitti / kişi bekliyor / limit ile durur; çıkış nedeni kos durum'da görünür; sahte claude ile testli; bu yolda MOT-KOS-2, 3, 8, 9 gerekmez (onlar yalnız elle /yh-kos için)
   - boyut:: M
   - oncelik:: P1
   - dosyalar:: motor/yolharitasi/kos.py,motor/yolharitasi/cli.py,commands/yh-kos.md,skills/yh/reference/kos.md
-- [ ] **11** Kişi yokken çalışma: soru sorulmaz; kişi ya da onay gereken madde beklemeye alınıp atlanır, zincir yapılabilecek başka maddeyle sürer; plan ilerleyebildiği kadar ilerler [id:: mot-kos-11] ^mot-kos-11
+  - kanit:: test 161/161 (4 yeni: sur sahte claude, tekrar, limit, gerçek süreç); ruff + mypy temiz; dosya: motor/yolharitasi/kos.py, cli.py, commands/yh-kos.md, skills/yh/reference/kos.md
+- [x] **11** Kişi yokken çalışma: soru sorulmaz; kişi ya da onay gereken madde beklemeye alınıp atlanır, zincir yapılabilecek başka maddeyle sürer; plan ilerleyebildiği kadar ilerler [id:: mot-kos-11] ^mot-kos-11
   - kabul:: kos sonraki gözetimsiz kipte kapılı maddeyi [?]'ye alıp sıradaki hazır maddeyi verir; DUR yalnız hazır madde kalmayınca; sorular sabah tek turda (bekleyen_sorular) + gece raporu; testli
   - boyut:: M
   - oncelik:: P1
   - dosyalar:: motor/yolharitasi/kos.py,motor/yolharitasi/sira.py,skills/yh/reference/kos.md
-- [ ] **12** Kullanım limiti (5 saatlik ve haftalık): herhangi biri %99'a varınca yeni madde başlatılmaz; kaldığı yer yh'a yazılır, rapor verilir, o limit sıfırlanınca sürücü aynı noktadan sürer [id:: mot-kos-12] [dependsOn:: mot-kos-10] ^mot-kos-12
+  - kanit:: test 163/163, ruff ve mypy temiz; kos.py askiya_al + sonraki(gozetimsiz) + gece raporu, cli --gozetimsiz, reference/kos.md
+- [x] **12** Kullanım limiti (5 saatlik ve haftalık): herhangi biri %99'a varınca yeni madde başlatılmaz; kaldığı yer yh'a yazılır, rapor verilir, o limit sıfırlanınca sürücü aynı noktadan sürer [id:: mot-kos-12] [dependsOn:: mot-kos-10] ^mot-kos-12
   - kabul:: sürücü stream-json rate_limit_event (five_hour ve seven_day: utilization, resetsAt) okur, _durum/limit.json yazar; kos sonraki ≥ [kos] limit_esigi (%99) iken DUR limit + hangi limit (5 saat | hafta) + sıfırlanma saati; devir kartı + olay; resetsAt'e kadar bekleyip yeniden açar; yarıda kesilen madde [/] kalır ve ilk iş o sürer; testli
   - boyut:: M
   - oncelik:: P1
   - dosyalar:: motor/yolharitasi/kos.py,motor/yolharitasi/devir.py,skills/yh/reference/kos.md
+  - kanit:: test 167/167 (4 yeni limit testi), ruff + mypy temiz / dosya: motor/yolharitasi/kos.py, skills/yh/reference/kos.md, tests/test_kos.py
 - [ ] **13** Gece dalı: kişi yokken yapılan iş ayrı bir dalda yürür, her madde ayrı commit olur, push yapılmaz; sabah kişi dalı inceleyip birleştirir [id:: mot-kos-13] ^mot-kos-13
   - kabul:: kos sur gözetimsizde yh/gece-TARİH dalı açar, her TAMAM maddede tek commit (mesajda madde adı + kanıt); push yok; sabah raporu dal adını ve commit listesini verir; testli
   - boyut:: M
-  - oncelik:: P2
+  - oncelik:: P1
   - kisi:: §8
   - dosyalar:: motor/yolharitasi/kos.py,skills/yh/reference/kos.md
-- [ ] **14** Yazma sınırı denetimi: alt ajan yalnız maddenin dosyalarına yazdı mı, motor sonucu kaydederken değişen dosyalara bakar [id:: mot-kos-14] ^mot-kos-14
+- [x] **14** Yazma sınırı denetimi: alt ajan yalnız maddenin dosyalarına yazdı mı, motor sonucu kaydederken değişen dosyalara bakar [id:: mot-kos-14] ^mot-kos-14
   - kabul:: kos kaydet değişen dosyaları maddenin dosyalar listesiyle karşılaştırır (yeni test dosyası serbest); dışına yazılmışsa TEKRAR, ikincide sorun; testli
   - boyut:: S
   - oncelik:: P1
   - dosyalar:: motor/yolharitasi/kos.py,tests/test_kos.py
+  - kanit:: test 171/171 (yeni 4: yazma sınırı), ruff + mypy temiz; dosya: motor/yolharitasi/kos.py, tests/test_kos.py
+- [ ] **15** Model seçimi otomatik: /yh maddeyi efor kademesindeki modelle alt ajana verir (opus gerekiyorsa opus); /yh-agir kalkar, devir kartındaki model satırı yalnız bilgi [id:: mot-kos-15] ^mot-kos-15
+  - kabul:: commands/yh-agir.md yok; /yh opus-high maddede Agent model=opus açar (test); kur_kullanici ve yh-kur yh-agir koymaz
+  - boyut:: M
+  - dosyalar:: commands/yh.md, commands/yh-agir.md, skills/yh/SKILL.md, motor/yolharitasi/devir.py, kur_kullanici.py, tests/test_eklenti.py
+- [ ] **16** Model kararı Claude'da: madde eklenirken (yh ekle, hat maddeler, fikir yerlestir) Claude zorluğu değerlendirip efor:: yazar; anahtar sözcük tablosu yalnız yedek [id:: mot-kos-16] ^mot-kos-16
+  - kabul:: efor:: yazılmamış yeni maddede dogrula uyarı verir; SKILL kuralı efor yazmayı ister (test)
+  - boyut:: M
+- [ ] **17** Bağlam dolunca devret: /yh-kos kendi kendine /clear yapamaz; bağlam eşiğinde ya da DUR bağlamda kalan zinciri arka planda yh kos sur'a (her madde yeni claude -p oturumu) devreder, kişi izni ayarda [id:: mot-kos-17] ^mot-kos-17
+  - kabul:: [kos] devret = true iken bağlam DUR'unda yh kos sur arka planda başlar, rapor dosyası yazılır (test)
+  - boyut:: M

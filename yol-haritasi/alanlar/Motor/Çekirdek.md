@@ -16,3 +16,6 @@ Amaç: motorun çekirdeği (TASARIM §16 Y1).
   - boyut:: S
   - oncelik:: P2
   - dosyalar:: motor/yolharitasi/cli.py,motor/yolharitasi/islem.py
+- [ ] **3** Alan notlarını böl: Başlangıç hattı (12 KB) ve Plan yürütücü (10 KB) ≤ 8 KB; kimlikler ve bağlar korunur [id:: mot-cek-3] ^mot-cek-3
+  - kabul:: yh dogrula 0 uyarı; kimlik sayısı aynı
+  - boyut:: S

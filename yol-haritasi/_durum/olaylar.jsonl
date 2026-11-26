@@ -306,3 +306,37 @@
 {"zaman": "2026-11-26T21:33:44+03:00", "olay": "ekle", "id": "mot-gor-2e", "ust": "mot-gor-2", "bulundu": null}
 {"zaman": "2026-11-26T21:33:44+03:00", "olay": "ekle", "id": "mot-gor-2f", "ust": "mot-gor-2", "bulundu": null}
 {"zaman": "2026-11-26T21:34:05+03:00", "olay": "devir", "model": "sonnet", "sohbet": "YENİ", "siradaki": "mot-kos-10"}
+{"zaman": "2026-11-26T21:41:58+03:00", "olay": "devir", "model": "sonnet", "sohbet": "YENİ", "siradaki": "mot-kos-10"}
+{"zaman": "2026-11-26T21:44:49+03:00", "olay": "devir", "model": "sonnet", "sohbet": "YENİ", "siradaki": "mot-kos-10"}
+{"zaman": "2026-11-26T21:52:18+03:00", "olay": "basla", "id": "mot-kos-10", "zorla": null}
+{"zaman": "2026-11-26T21:55:11+03:00", "olay": "bitti", "id": "mot-kos-10", "kanit": "test 161/161 (4 yeni: sur sahte claude, tekrar, limit, gerçek süreç); ruff + mypy temiz; dosya: motor/yolharitasi/kos.py, cli.py, commands/yh-kos.md, skills/yh/reference/kos.md", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null}
+{"zaman": "2026-11-26T21:55:21+03:00", "olay": "kos_kaydet", "id": "mot-kos-10", "sonuc": "tamam", "ozet": "durum: bitti dosyalar: motor/yolharitasi/kos.py (sur, claude_calistir, claude_komutu, son_cikis), cli.py (kos sur --azami), tests/test_kos.py (+4), skills/yh/reference/kos.md, commands/yh-kos.md kanıt: test 161/161, ruff + mypy temiz; yh bitti MOT-KOS-10 kapandı; gerçek claude çalıştırılmadı, yalnız sahte claude not: limit tespiti sade (çıkış≠0 + usage/rate limit); stream-json rate_limit_event / l"}
+{"zaman": "2026-11-26T21:55:25+03:00", "olay": "basla", "id": "mot-kos-11", "zorla": null}
+{"zaman": "2026-11-26T21:57:40+03:00", "olay": "bitti", "id": "mot-kos-11", "kanit": "test 163/163, ruff ve mypy temiz; kos.py askiya_al + sonraki(gozetimsiz) + gece raporu, cli --gozetimsiz, reference/kos.md", "tur": ["test"], "dogrulama": 0, "komutlar": null}
+{"zaman": "2026-11-26T21:57:52+03:00", "olay": "kos_kaydet", "id": "mot-kos-11", "sonuc": "tamam", "ozet": "durum: bitti dosyalar: motor/yolharitasi/kos.py (askiya_al, sonraki gozetimsiz, rapor_yaz), cli.py (kos sonraki --gozetimsiz), tests/test_kos.py (+2), skills/yh/reference/kos.md; sira.py değişmedi kanıt: test 163/163, ruff + mypy temiz; yh bitti MOT-KOS-11 [x], fakat kayıtlı kanıt 'test · doğrulama 0' diye kısaldı davranış: kapılı madde [?] + karar sorunu, zincir sürer, DUR yalnız hazır madde yokk"}
+{"zaman": "2026-11-26T21:57:57+03:00", "olay": "basla", "id": "mot-kos-12", "zorla": null}
+{"zaman": "2026-11-26T22:00:34+03:00", "olay": "bitti", "id": "mot-kos-12", "kanit": "test 167/167 (4 yeni limit testi), ruff + mypy temiz / dosya: motor/yolharitasi/kos.py, skills/yh/reference/kos.md, tests/test_kos.py", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null}
+{"zaman": "2026-11-26T22:00:45+03:00", "olay": "kos_kaydet", "id": "mot-kos-12", "sonuc": "tamam", "ozet": "durum: bitti dosyalar: motor/yolharitasi/kos.py, tests/test_kos.py (+4), skills/yh/reference/kos.md; devir.py değişmedi (devir.kart çağrılıyor) kanıt: test 167/167, ruff + mypy temiz; stream-json rate_limit_event ayrıştırıcı, _durum/limit.json, DUR limit 5 saat|hafta + sıfırlanma, resetsAt bekle + aynı noktadan sür, [/] madde ilk iş doğrulanmadı: rate_limit_event alan adları gerçek çıktıyla sınanm"}
+{"zaman": "2026-11-26T22:00:46+03:00", "olay": "basla", "id": "mot-kos-14", "zorla": null}
+{"zaman": "2026-11-26T22:02:29+03:00", "olay": "bitti", "id": "mot-kos-14", "kanit": "test 171/171 (yeni 4: yazma sınırı), ruff + mypy temiz; dosya: motor/yolharitasi/kos.py, tests/test_kos.py", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null}
+{"zaman": "2026-11-26T22:02:42+03:00", "olay": "kos_kaydet", "id": "mot-kos-14", "sonuc": "tamam", "ozet": "durum: bitti dosyalar: motor/yolharitasi/kos.py (taban_al, yazma_ihlali), tests/test_kos.py (+4) kanıt: test 171/171, ruff + mypy temiz; yh bitti MOT-KOS-14 kapandı; testler kos._anlik sahtesiyle, gerçek git ile uçtan uca sınanmadı davranış: sonraki tabanı _durum/kos_taban.json'a yazar; kaydet dışarı yazımda 1. TEKRAR, 2. DUR + engel; yol-haritasi/, .obsidian/, .vscode/, yeni test*.py serbest eksi"}
+{"zaman": "2026-11-26T22:02:47+03:00", "olay": "devir", "model": "opus", "sohbet": "YENİ", "siradaki": "mot-bas-1n"}
+{"zaman": "2026-11-26T22:05:27+03:00", "olay": "saglik", "uyari": 3}
+{"zaman": "2026-11-26T22:14:39+03:00", "olay": "ekle", "id": "mot-kos-15", "ust": null, "bulundu": null}
+{"zaman": "2026-11-26T22:14:39+03:00", "olay": "ekle", "id": "mot-kos-16", "ust": null, "bulundu": null}
+{"zaman": "2026-11-26T22:14:39+03:00", "olay": "ekle", "id": "mot-kos-17", "ust": null, "bulundu": null}
+{"zaman": "2026-11-26T22:14:39+03:00", "olay": "ekle", "id": "mot-cek-3", "ust": null, "bulundu": null}
+{"zaman": "2026-11-26T22:14:39+03:00", "olay": "yeniden_kucuk", "id": "mot-kos-13", "islem": "oncelik", "deger": "P1", "neden": "gece sürücüsü bitti; kişi yokken iş main'e yazılıyor, ayrı dal ilk onaylanacak kapı"}
+{"zaman": "2026-11-26T22:14:40+03:00", "olay": "iptal", "id": "ekl-kur-2", "neden": "gece operatörü MOT-KOS-10/11/12 ile bitti; VAREZ DEV kısmı yetenek reposuna girmez (kişi 2026-11-26)"}
+{"zaman": "2026-11-26T22:14:53+03:00", "olay": "ekle", "id": "yay-her-1b", "ust": "yay-her-1", "bulundu": null}
+{"zaman": "2026-11-26T22:14:53+03:00", "olay": "ekle", "id": "yay-her-1c", "ust": "yay-her-1", "bulundu": null}
+{"zaman": "2026-11-26T22:14:53+03:00", "olay": "ekle", "id": "yay-her-1d", "ust": "yay-her-1", "bulundu": null}
+{"zaman": "2026-11-26T22:14:53+03:00", "olay": "ekle", "id": "yay-her-1e", "ust": "yay-her-1", "bulundu": null}
+{"zaman": "2026-11-26T22:14:54+03:00", "olay": "ekle", "id": "yay-her-1f", "ust": "yay-her-1", "bulundu": null}
+{"zaman": "2026-11-26T22:14:54+03:00", "olay": "ekle", "id": "yay-her-1g", "ust": "yay-her-1", "bulundu": null}
+{"zaman": "2026-11-26T22:14:54+03:00", "olay": "ekle", "id": "yay-her-1h", "ust": "yay-her-1", "bulundu": null}
+{"zaman": "2026-11-26T22:14:54+03:00", "olay": "ekle", "id": "yay-her-1i", "ust": "yay-her-1", "bulundu": null}
+{"zaman": "2026-11-26T22:14:54+03:00", "olay": "ekle", "id": "yay-her-1j", "ust": "yay-her-1", "bulundu": null}
+{"zaman": "2026-11-26T22:14:55+03:00", "olay": "ekle", "id": "yay-her-1k", "ust": "yay-her-1", "bulundu": null}
+{"zaman": "2026-11-26T22:14:55+03:00", "olay": "ekle", "id": "yay-her-1l", "ust": "yay-her-1", "bulundu": null}
+{"zaman": "2026-11-26T22:15:02+03:00", "olay": "ekle", "id": "yay-her-1m", "ust": "yay-her-1", "bulundu": null}

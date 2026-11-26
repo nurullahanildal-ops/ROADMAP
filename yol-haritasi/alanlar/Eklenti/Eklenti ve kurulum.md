@@ -33,9 +33,10 @@ Amaç: Claude Code eklentisi, /yh, kancalar, projeme kur (§12, §22; Y4).
     - dosyalar:: commands/yh.md, commands/yh-fikir.md, motor/yolharitasi/suzgec.py
     - kaynak:: kisi
     - kanit:: test 117 koşu: 116 OK + test_kendi_haritasi (son Biten kanıtı kişi: idi; bu kapanışla düzelir); test_suzgec.test_fikir_sorusu_maddesiz; ruff temiz; mypy temiz; dosya: commands/yh.md, commands/yh-fikir.md, ~/.claude/commands kuruldu
-- [ ] **2** Y8 Kademe 2–3 sürücüler (VS Code döngüsü, gece operatörü) + VAREZ DEV → fikir hattı [id:: ekl-kur-2] [dependsOn:: ekl-kur-1] ^ekl-kur-2
+- [-] **2** Y8 Kademe 2–3 sürücüler (VS Code döngüsü, gece operatörü) + VAREZ DEV → fikir hattı [id:: ekl-kur-2] [dependsOn:: ekl-kur-1] ^ekl-kur-2
   - kisi:: karar
   - kabul:: ayrı onay
+  - iptal:: gece operatörü MOT-KOS-10/11/12 ile bitti; VAREZ DEV kısmı yetenek reposuna girmez (kişi 2026-11-26)
 - [ ] **3** Çok proje / çok oturum: hangi kaldığımız yer (yer imi, seçim kuralı, ipucu, oturum başına [/], tam komut) [id:: ekl-kur-3] ^ekl-kur-3
   - kabul:: VAREZ'de açılan yeni sohbet yol-haritasi'ndeki yarım işi görür; iki aday varsa gerekçeli tek öneri; iki oturum farklı alanda paralel
   - kaynak:: kisi

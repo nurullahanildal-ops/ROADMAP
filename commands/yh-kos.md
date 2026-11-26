@@ -17,3 +17,5 @@ Döngü (kişi bu komutla alt ajan model + eforunu açıkça istedi):
    `/clear` + `/yh-kos` yazar; zincir kaldığı yerden sürer.
 
 Commit, push, kurulum, ağ yok (CLAUDE.md §8). Ana sohbete dosya okuma, test çıktısı taşıma; yalnız paket + sonuç.
+
+Gece boyu kişisiz: terminalde `py -3.12 yh.py kos sur` (yeni `claude -p` oturumu / madde; ayrıntı kos.md "Gece sürücüsü").
