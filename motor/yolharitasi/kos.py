@@ -757,13 +757,25 @@ def hesap_sec(ayar: Ayar) -> Path | None:
     return uygun[0] if uygun else None
 
 
+HAFIF_ARACLAR = "Read,Edit,Write,Bash,Grep,Glob"
+
+
+def hafif_bayraklari(ayar: Ayar) -> list[str]:
+    """`[kos] hafif` (varsayılan true): MCP, slash komutu / skill ve gereksiz araç tanımları açılış token'ına girmesin.
+    `--bare` kullanılmaz: yalnız ANTHROPIC_API_KEY ile çalışır, abonelik girişi geçmez."""
+    if not ayar.ham.get("kos", {}).get("hafif", True):
+        return []
+    return ["--strict-mcp-config", "--disable-slash-commands", "--tools", HAFIF_ARACLAR]
+
+
 def claude_calistir(ayar: Ayar, istem: str, model: str, efor: str) -> tuple[int, str]:
     """Yeni bir `claude -p` oturumu: istem stdin'den, model ve efor paketten. `[kos] hesaplar` varsa seçili hesabın
-    `CLAUDE_CONFIG_DIR`iyle başlar."""
+    `CLAUDE_CONFIG_DIR`iyle başlar. `[kos] hafif` (varsayılan true) hafif bayrakları ekler."""
     kip = str(ayar.ham.get("kos", {}).get("izin_kipi", "auto"))  # kişi yok: izin sorusu takılırsa madde boş geçer
     komut = [*claude_komutu(ayar), "-p", "--output-format", "stream-json", "--verbose", "--model", model, "--effort", efor]
     komut += ["--permission-mode", kip]
-    sn = int(ayar.ham.get("kos", {}).get("oturum_sn", 3600))
+    komut += hafif_bayraklari(ayar)
+    sn =int(ayar.ham.get("kos", {}).get("oturum_sn", 3600))
     ortam = dict(os.environ)
     if (hesap := hesap_sec(ayar)) is not None:
         ortam["CLAUDE_CONFIG_DIR"] = str(hesap)

@@ -52,6 +52,10 @@ kalmaz (her oturum taze). `TEKRAR`da model / efor `kaydet` çıktısındaki değ
 - Komut: `YH_CLAUDE` ortam değişkeni > `[kos] claude` > `claude` (testte sahte betik). İzin kipi açık verilir:
   `--permission-mode` = `[kos] izin_kipi` (varsayılan `auto`); verilmezse alt oturum her Edit / Bash için onay bekler,
   kişi yok, madde boş geçer (2026-11-26 gözlem: iki deneme "izin yok" ile kapanmadı). `[kos] oturum_sn` oturum zaman aşımı (3600).
+- Hafif oturum (MOT-KOS-23b): `[kos] hafif` (varsayılan true) alt oturuma `--strict-mcp-config --disable-slash-commands
+  --tools Read,Edit,Write,Bash,Grep,Glob` ekler; MCP / skill / ek araç tanımları açılış token'ına girmez. `yh` komutları Bash
+  ile yine çalışır. `--bare` kullanılmaz (yalnız ANTHROPIC_API_KEY okur, abonelik girişi çalışmaz). `hafif = false` eski davranış.
+  DOĞRULANMADI: gerçek tek maddede ilk çağrının açılış token'ı önce/sonra (ağ + maliyet; kişi başlatır, `kos kaydet` ölçümü).
 - Gözetimsiz kip (MOT-KOS-11): `kos sur` her turda `kos sonraki --gozetimsiz` kullanır. Kişi / korunan yol / kişi kategorisi
   kapısındaki hazır madde `[?]`'ye alınır (karar sorunu açılır), zincir başka hazır maddeyle sürer; `DUR` yalnız hazır madde
   kalmayınca. Cevaplanmış (`karar::`) madde yeniden sorulmaz; onay için maddeye `onay:: kisi` yazılır. Sorular sabah tek turda

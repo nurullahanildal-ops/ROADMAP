@@ -185,11 +185,12 @@ Amaç: Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar dur
     - oncelik:: P0
     - dosyalar:: motor/yolharitasi/kos.py,tests/test_kos.py,skills/yh/reference/kos.md
     - kanit:: test 233/233 (4 yeni: stream-json ayrıştırma, sur→olay/durum/rapor, ölçülemedi, subagents jsonl); ruff + mypy temiz; dosya: motor/yolharitasi/kos.py, tests/test_kos.py, skills/yh/reference/kos.md
-  - [ ] **23b** Hafif claude -p oturumu: claude_calistir --strict-mcp-config --disable-slash-commands --tools Read,Edit,Write,Bash,Grep,Glob ile başlatır ([kos] hafif = true varsayılan); --bare kullanılmaz (yalnız ANTHROPIC_API_KEY, abonelik girişi çalışmaz) [id:: mot-kos-23b] ^mot-kos-23b
+  - [x] **23b** Hafif claude -p oturumu: claude_calistir --strict-mcp-config --disable-slash-commands --tools Read,Edit,Write,Bash,Grep,Glob ile başlatır ([kos] hafif = true varsayılan); --bare kullanılmaz (yalnız ANTHROPIC_API_KEY, abonelik girişi çalışmaz) [id:: mot-kos-23b] ^mot-kos-23b
     - kabul:: komut testte bayrakları içerir; gerçek tek maddede ilk çağrının açılış token'ı önce/sonra kanıtta (ölçüm ağ + maliyet: kişi başlatır, yoksa DOĞRULANMADI yazılır); yh bu oturumda çalışır
     - boyut:: S
     - oncelik:: P0
     - dosyalar:: motor/yolharitasi/kos.py,tests/test_kos.py,skills/yh/reference/kos.md
+    - kanit:: claude_calistir komutuna --strict-mcp-config --disable-slash-commands --tools Read,Edit,Write,Bash,Grep,Glob eklendi ([kos] hafif=true varsayılan, false eski); --bare yok. test_hafif_bayraklar_komutta + sur testi bayrakları doğrular; 234 test OK, ruff + mypy temiz. DOĞRULANMADI: gerçek tek maddede ilk çağrı açılış token'ı önce/sonra (ağ+maliyet, kişi başlatır). yh bu oturumda çalışır.
   - [ ] **23c** Okuma kuralları sözleşmede: fikir / alan notu cat edilmez (yh goster); önce grep -n, sonra en çok 60 satır sed; 300 satırdan büyük dosya bütün okunmaz; test çıktısı -q | tail -20 [id:: mot-kos-23c] ^mot-kos-23c
     - kabul:: SOZLESME (kos.py) ve kos.md aynı kuralları taşır; sözleşme testi geçer
     - boyut:: S

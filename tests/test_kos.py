@@ -513,6 +513,26 @@ class KosTesti(KasaTesti):
         self.assertIn("durum: bitti", kos._ozet(cikti))
         self.assertEqual(kos.canli_oku(self.ayar)["surucu"]["arac"], "Grep")
 
+    def test_hafif_bayraklar_komutta(self) -> None:
+        import sys
+
+        ayar = self.ayar  # property: her çağrıda yeni nesne, tek örnek tut
+
+        with tempfile.TemporaryDirectory() as d:
+            betik = Path(d) / "sahte.py"
+            betik.write_text("import sys\nsys.stdin.read()\nprint(' '.join(sys.argv[1:]))\n", encoding="utf-8")
+            with mock.patch.dict(os.environ, {"YH_CLAUDE": f'"{sys.executable}" "{betik}"'}):
+                rc, cikti = kos.claude_calistir(ayar, "i", "sonnet", "medium")
+                self.assertEqual(rc, 0)
+                self.assertIn("--strict-mcp-config", cikti)
+                self.assertIn("--disable-slash-commands", cikti)
+                self.assertIn("--tools Read,Edit,Write,Bash,Grep,Glob", cikti)
+                self.assertNotIn("--bare", cikti)
+                ayar.ham.setdefault("kos", {})["hafif"] = False
+                rc, cikti = kos.claude_calistir(ayar, "i", "sonnet", "medium")
+                self.assertNotIn("--strict-mcp-config", cikti)
+                self.assertNotIn("--tools", cikti)
+
     def test_hesaplar_ayari_claude_o_dizinle_baslar(self) -> None:
         import contextlib
         import io
@@ -574,7 +594,10 @@ class KosTesti(KasaTesti):
             self.assertEqual(len(satir), 2, satir)
             self.assertTrue(
                 satir[0].startswith(
-                    "-p --output-format stream-json --verbose --model sonnet --effort medium --permission-mode auto|[ctx:atla]~P"
+
+                    "-p --output-format stream-json --verbose --model sonnet --effort medium --permission-mode auto "
+                    "--strict-mcp-config --disable-slash-commands --tools Read,Edit,Write,Bash,Grep,Glob|[ctx:atla]~P"
+
                 ),
                 satir[0],
             )
