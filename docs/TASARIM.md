@@ -1070,11 +1070,17 @@ Kod yazılmadan önce yapılacak her şey sırayla, Claude'un sorularıyla kurul
 - **Kod kapısı** (`sira.kod_kapisi`): açık bir `kapi:: kod` maddesi varken hat dışındaki madde `basla` ile başlamaz, `[ ]` iken `bitti`
   ile de kapanmaz; imleç yalnız hattı önerir. Önceden `[/]` olan iş sürer. `dal::` verilen kapı yalnız o kategorilere uygulanır
   (yarım projede dal başına kapı). `yh hat durum` sırayı ve kapıyı gösterir.
+- **Sonradan gelen ana dal** (MOT-BAS-1p): dalsız hat onayla kapanınca (kod başladı) planı onaylı ana dallar + alt dal ağaçlarıdır;
+  planda olmayan alanın maddesi `kod kapısı: yeni dal <KOD> planı yok` ile bekler. `yh hat kur --dal <KOD>` o dal için kısa hat
+  açar (`[[dal_asama]]`, yoksa dallar → maddeler → kapanis); kapanınca o dalda kod sürer. Planlı dala ikinci hat kurulmaz.
 - **Yarım proje** (MOT-BAS-2): koddan çıkar, yalnız boşluğu sor; sıra bak → amaç → taban → ağaca dök → boşluk → ayıkla → yeni sıra →
   dal kapısı → deneme. **Ağaca dök** (MOT-BAS-2d): `yh yarim agac [--uygula]` klasör / manifestten ana dal (alan notu,
   `kaynak_tur: yarim`), git geçmişinden dal başına biten tek satır (`[x]`, kanıt son commit), açık yaprak (commit'lenmemiş iş,
   önde git dalı, yorum TODO; tek `[/]` kuralı korunur), koddan okunan kararlar `kaynak: kod` karar notu (süzgeç CEVAP: sorulmaz;
   aynı konudaki karara dokunmaz). Yeniden çalışınca yalnız eksik eklenir (`ice:: yarim:…`).
+  **Mimari denetim 1/3** (MOT-BAS-10a, F-0006): `yh yarim mimari [--fikir]` amaç (karar ya da README tahmini) + kod haritası
+  özeti (dal yönleri, döngü, merkez / büyük modül, sıcak nokta) + işaretler; `--fikir` `konu: mimari` fikir kartıyla benzer projeler
+  (§21.2), gerekçeli öneri kartın Seçilen yol'una (`cevap · kanıt · öneri`).
 - **Faz = kilometre taşı** (K-0008): faz zaman ekseni, dal konu ekseni. `yh kilometre "<ad>" --hedef … --bitti … --sira N --kapi
   sirali|serbest` not açar; madde (ya da üstü) `kilometre::` taşır, yoksa alanınki geçerlidir. Sıralı kilometrenin maddesi, daha küçük
   sıralı kilometre bitmeden başlamaz (`sira.faz_kapisi`).

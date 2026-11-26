@@ -90,8 +90,9 @@ Amaç: Fikirden soy ağacına: kod yazılmadan önceki her adım sırayla sorula
   - bulundu:: mot-bas-1j
 - [ ] **10** Yarım projede mimari denetim: amaç ↔ mimari, backend, dosya yapısı; düzeltme maddeye, büyük değişiklik kişiye (F-0006) [id:: mot-bas-10] [dependsOn:: mot-bas-2d, mot-srg-1c] ^mot-bas-10
   - kaynak:: [[F-0006 Yarım projede mimari denetim 3 soru]]
-  - [ ] **10a** Amaç ↔ mimari: geri çıkarılan amaç (2b) + kod haritası (EKL-KUR-1f) ile mimari özet; daha iyi yöntem için benzer projeler (§21.2); gerekçeli öneri [id:: mot-bas-10a] ^mot-bas-10a
+  - [x] **10a** Amaç ↔ mimari: geri çıkarılan amaç (2b) + kod haritası (EKL-KUR-1f) ile mimari özet; daha iyi yöntem için benzer projeler (§21.2); gerekçeli öneri [id:: mot-bas-10a] ^mot-bas-10a
     - kaynak:: [[F-0006 Yarım projede mimari denetim 3 soru]]
+    - kanit:: test test_mimari 5/5 (yeni: özet dallar / yönler / döngü / merkez / büyük / işaretler, amaç kararı README tahmininden önce, amaç yoksa kart açılmaz, konu: mimari fikir kartı İç tarama özeti + tekrar açmaz + kanıtlı kartın Seçilen yol önerisi özette, CLI yh yarim mimari --fikir); tam takım 221/222, 1 kırmızı ilgisiz (test_devir: son biten MOT-KOS-22b kanıt biçimi); mutasyon 6/6 yakalandı; ruff check + format + mypy temiz; yh dogrula 0 hata; gerçek depoda yh yarim mimari çalıştı (bulunan EKL-KUR-4); dosya: motor/yolharitasi/mimari.py, motor/yolharitasi/cli.py, tests/test_mimari.py, skills/yh/reference/hat.md, docs/TASARIM.md; commit yok
   - [ ] **10b** Backend denetimi: katmanlar, veri, API, hata ve test, gizli bilgi; her bulgu sorun ya da madde (bulundu::) [id:: mot-bas-10b] ^mot-bas-10b
     - kaynak:: [[F-0006 Yarım projede mimari denetim 3 soru]]
   - [ ] **10c** Dosya yapısı: şablon çekirdeğiyle (MOT-BAS-1h) karşılaştır; gerekirse çekirdek önerisi (klasör iskeleti taslağı) [id:: mot-bas-10c] ^mot-bas-10c

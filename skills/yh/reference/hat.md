@@ -193,6 +193,18 @@ Yarım projede her dala ayrı hat: `yh hat kur --alan <KAT-ALAN> --dal UI` (dal 
 Planı tam dalda kod sürer, eksik dalda bekler (`kod kapısı: UI dalı planı bitmedi`); imleç eksik dalın kodunu önermez. Dalı
 çakışan ikinci hat ya da dalsız hat varken yeni hat reddedilir. `yh hat durum` sonda `dallar: UI: bekler · BE: kod sürer`.
 
+## Sonradan gelen ana dal (MOT-BAS-1p)
+
+Bütün projenin (dalsız) hattı kapandıysa kod başlamıştır; plan = onaylı ana dallar + alt dal ağaçları (+ kapanmış dal
+hatlarınınki + hat alanları). Sonra açılan, planda olmayan alanın maddesi bekler: `kod kapısı: yeni dal UI-AYR planı yok`;
+imleç önermez, `yh hat durum` `yeni dal, planı yok (kodu bekler): UI-AYR` yazar.
+
+- `yh hat kur --alan <KAT-ALAN> --dal UI-AYR`: kısa hat (`hat:: dal`) — `[[dal_asama]]` yoksa ana listeden yalnız dallar →
+  maddeler → kapanis. Kısa hat kapanana kadar `UI-AYR dalı planı bitmedi`; kapanınca o dalda kod sürer.
+- Dal hattında `dallar ekle` / `--sablon` yalnız hattın dalına düşen kodu kabul eder.
+- Red: kod başladıktan sonra dalsız hat (`kod başladı`), planda olan dala hat (`dal zaten planda`: maddeyi doğrudan ekle).
+- Yalnız dal hatları kapandıysa (yarım proje) ya da kapanan hattın planı kayıtlı değilse kapı uygulanmaz.
+
 ## Var olanı ağaca dök (MOT-BAS-2d)
 
 Yarım projede koddan ağaç: `yh yarim agac` taslağı gösterir, yazmaz; `yh yarim agac --uygula` haritaya yazar (yeniden
@@ -208,3 +220,19 @@ Yarım projede koddan ağaç: `yh yarim agac` taslağı gösterir, yazmaz; `yh y
 - **Verilmiş karar:** dil (dosya sayısı, %10 eşiği), altyapı (manifest bağımlılığı / `project.godot` gibi iz), test komutları,
   lisans; `kaynak: kod`, `kapsam: proje` karar notu. Süzgeç aynı konuda CEVAP döner: kişiye sorulmaz. Aynı konuda karar
   varsa (kişinin ya da önceki) dokunulmaz.
+
+## Mimari denetim 1/3: amaç ↔ mimari (MOT-BAS-10a)
+
+Ağaca dökmeden (2d) sonra: `yh yarim mimari` salt okuma özet (≤ 3 KB), `--fikir` mimari fikir kartını açar.
+
+- **Amaç:** kişinin `amac` kararı; yoksa README'nin ilk düz paragrafı "README (tahmin)" (kişi doğrulamadan öneri kesinleşmez,
+  MOT-BAS-2b). İkisi de yoksa kart açılmaz: önce amaç.
+- **Özet:** kod haritasından (EKL-KUR-1f, `graphify-out` varsa o) dal başına dosya / satır, dallar arası içe aktarma yönleri,
+  döngüler, merkez modül (≥ 5 giren), büyük modül (> 800 satır), sıcak noktalar, koddan okunan kararlar.
+- **İşaretler (kanıt, hüküm değil):** amaç yok / tahmin, döngü, yığılma (kodun > %70'i tek dalda), tanrı modül adayı (hem
+  merkez hem büyük), katman yok (bütün kod kökte), test komutu yok.
+- **Daha iyi yöntem (§21.2):** `--fikir` `konu: mimari` fikir kartı (boyut M, kaynak ajan) açar; Amaç = proje amacı, özet ve
+  işaretler İç tarama'ya yazılır. Varsa aynı kart döner. Claude dış taramayı yapar (en az 3 benzer proje / mimari kalıp).
+- **Gerekçeli öneri, menü değil:** kartın Seçilen yol bölümüne `cevap: uygun | kısmen | değil · kanıt: <dosya / işaret / depo>
+  · öneri: <tek yol, neden>`; `yh fikir dogrula F-…`. Kart kanıtlı olunca `yh yarim mimari` öneriyi gösterir; bulgular
+  haritaya MOT-BAS-10d ile girer (küçük düzeltme madde, büyük değişiklik `kisi:: karar`).

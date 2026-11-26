@@ -80,9 +80,12 @@ def _ayristirici() -> argparse.ArgumentParser:
     k = alt.add_parser("ice", help="içe aktarma: [[ice]] kaynaklarındaki eksik birimleri maddeye çevir")
     k.add_argument("--kuru", action="store_true", help="yalnız say, yazma")
     k = alt.add_parser("kapsam", help="kaynakta olup maddesi olmayan birimler (boş olmalı)")
-    k = alt.add_parser("yarim", help="yarım proje hattı: agac = var olanı ağaca dök (MOT-BAS-2d)")
-    k.add_argument("eylem", choices=("agac",))
-    k.add_argument("--uygula", action="store_true", help="taslağı haritaya yaz (yoksa yalnız göster)")
+    k = alt.add_parser(
+        "yarim", help="yarım proje hattı: agac = var olanı ağaca dök (MOT-BAS-2d) · mimari = amaç ↔ mimari özeti (MOT-BAS-10a)"
+    )
+    k.add_argument("eylem", choices=("agac", "mimari"))
+    k.add_argument("--uygula", action="store_true", help="agac: taslağı haritaya yaz (yoksa yalnız göster)")
+    k.add_argument("--fikir", action="store_true", help="mimari: konu: mimari fikir kartı aç (benzer projeler, §21.2)")
     k = alt.add_parser("ayarla", help="küçük yeniden planlama: madde alanı yaz (günlüğe nedenle)")
     k.add_argument("id")
     k.add_argument("alan")
@@ -371,7 +374,8 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
             if not a.alan:
                 raise YhHata("hat kur: --alan <KAT-ALAN> gerekli")
             ids = hat.kur(ayar, a.alan, dal=a.dal)
-            print(f"hat kuruldu: {ids[0]} + {len(ids) - 1} aşama")
+            kisa = Harita.yukle(ayar).madde(ids[0]).deger("hat") == "dal"
+            print(f"hat kuruldu: {ids[0]} + {len(ids) - 1} aşama" + (" (kısa hat: sonradan gelen dal)" if kisa else ""))
         if a.eylem == "skill":
             print(hat.skill_tara(ayar, a.sorgu))
         elif a.eylem == "benzer":
@@ -669,6 +673,14 @@ def _calistir(a: argparse.Namespace, ayar: Ayar) -> int:
     if a.komut == "yarim":
         from . import yarim
 
+        if a.eylem == "mimari":
+            from . import mimari
+
+            o = mimari.ozet(ayar)
+            if a.fikir:
+                mimari.fikir_ac(ayar, o)
+            print(mimari.metin(o))
+            return 0
         agac = yarim.taslak(ayar)
         print(yarim.metin(agac, yarim.uygula(ayar, agac) if a.uygula else None))
         return 0
