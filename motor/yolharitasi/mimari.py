@@ -177,7 +177,8 @@ def metin(o: Ozet) -> str:
     elif k.durum in ("kanitli", "yerlesti") and k.secilen_yol():
         st += [
             f"**Öneri ({k.id}, {k.durum}):** {k.secilen_yol()[:600]}",
-            "Sıradaki: bulgular haritaya (MOT-BAS-10d): küçük düzeltme yh ekle … --bulundu <ID>; büyük değişiklik kisi:: karar",
+            "Sıradaki: bulgular haritaya (MOT-BAS-10d): yh yarim bulgular --uygula --dugum <ID>"
+            " (küçük → madde; büyük → kisi:: karar + tek soru)",
         ]
     else:
         st += [

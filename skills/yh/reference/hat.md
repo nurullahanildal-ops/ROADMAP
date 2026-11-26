@@ -272,3 +272,17 @@ API `uygulanmaz`, hata / test / gizli bilgi / SQL yine taranır.
   (şimdilik)`, ardından projeye özgü kod klasörleri `kalır`. Claude bunu amaçla tartıp gerekçeli öneri olarak sunar.
 - **Haritaya:** alan = ilk dosyanın dal notu (MOT-BAS-2d `yol:`, kök dosyası kök dalına), dosyasız bulgu düğümün alanına.
   `ice:: denetim:yapi:…`; yeniden çalışınca yalnız eksik. Büyük bulgunun tek turda kişiye sorulması MOT-BAS-10d.
+
+## Mimari denetim: bulgular haritaya (MOT-BAS-10d)
+
+Üç sorudan sonra: `yh yarim bulgular --dugum <ID>` (göster), `--uygula` (yaz + sor). Düğüm: denetimin yapıldığı madde.
+
+- **Ölçüt:** büyük = birden çok harita alanı (dosyaların dal notu) · kod çekirdeği klasörünün kendisi (src ya da karşılığı;
+  ör. dallar arası döngü) · denetimin büyük dediği (kökte dağınık kod, kanıtlı mimari kartı `cevap: kısmen | değil`). Gerisi
+  küçük: doğrudan madde. Backend sorunu (gizli bilgi, SQL f-dizesi) her zaman engel + P0, kapıya girmez.
+- **Mimari bulguları (10a):** dallar arası döngü, tanrı modül adayı, kanıtlı kartın önerisi (`ice:: denetim:mimari:…`). Amaç,
+  yığılma, graphify işaretleri bulgu değil, bağlam.
+- **Tek turda soru:** `--uygula` bekleyen büyükleri tek karar maddesinde sorar (madde kodları + nedenleri). Claude önerisini
+  `--oneri hepsi|hiçbiri|yalnız` ile verir (menü değil, gerekçeli). Kişi cevaplar: `yh cevap <karar> "hepsi"` / `"hiçbiri"` /
+  `"<kod> <kod>"`; sonra `yh yarim bulgular --onay --dugum <ID>`: seçilene `onay::` (kapı açılır), ötekine iptal.
+- **Bekleyen soru varken** yeniden `--uygula` yeni soru açmaz; liste sonradan değiştiyse `--onay` reddeder: `--sor` ile yeniden.

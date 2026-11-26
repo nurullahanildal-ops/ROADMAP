@@ -6,8 +6,8 @@ Ayrıca kök düzeni (kökte dağınık kod / test / betik, kalabalık kök, REA
 klasörler) ve git'te üretilen dosya taranır. Çıktının sonunda çekirdek önerisi: klasör iskeleti taslağı (var olan ad korunur,
 değişim maliyeti; yalnız eksik çekirdek açılır).
 `--uygula --dugum <ID>` bulguları `bulundu:: <ID>` madde olarak yazar (`ice:: denetim:yapi:…`, yeniden çalışınca eklemez). Kodu
-taşıyan bulgu `büyük`: çekirdek klasöre ve içe aktarmalara dokunur, onaysız sıraya girmesin diye `kisi:: karar` kapısıyla yazılır;
-tek turda kişiye sorulması MOT-BAS-10d.
+taşıyan bulgu `büyük`: çekirdek klasöre ve içe aktarmalara dokunur, onaysız sıraya girmesin diye `kisi:: karar` kapısıyla yazılır.
+Ölçüt (birden çok alan, kod çekirdeği klasörü) ve tek turda kişiye soru `bulgular.py` (MOT-BAS-10d).
 """
 
 from __future__ import annotations
@@ -342,39 +342,24 @@ def metin(d: Denetim, yazildi: dict[str, Any] | None = None) -> str:
     return "\n".join(st)[:3072]
 
 
-def _alan_sec(h: Harita, dosyalar: list[str], varsayilan: str) -> str:
-    """Bulgunun alanı: ilk dosyasının dalına ait (MOT-BAS-2d `yol:`) alan notu; yoksa varsayılan."""
-    from .yarim import KOK, dal_yolu
-
-    yollar = {str(n.on.get("yol")): n.kod for n in h.notlar if isinstance(n.on.get("yol"), str) and n.kod}
-    if not dosyalar or not yollar:
-        return varsayilan
-    return yollar.get(dal_yolu(dosyalar[0], [y for y in yollar if y != KOK]), varsayilan)
-
-
-def uygula(ayar: Ayar, d: Denetim, dugum: str, alan: str | None = None) -> dict[str, Any]:
-    """Bulguları `bulundu:: <dugum>` madde olarak yazar; büyük olan `kisi:: karar`. Var olan anahtara dokunmaz."""
-    from . import islem
+def uygula(ayar: Ayar, d: Denetim, dugum: str, alan: str | None = None, olc: Any = None) -> dict[str, Any]:
+    """Bulguları `bulundu:: <dugum>` madde olarak yazar; büyük olan (MOT-BAS-10d ölçütü: `bulgular.Olcut`) `kisi:: karar`.
+    Var olan anahtara dokunmaz."""
+    from .bulgular import Olcut, yaz
 
     h = Harita.yukle(ayar)
     dm = h.madde(dugum)
-    varsayilan = h.alan_bul(alan).kod if alan else dm.alan.kod
+    olc = olc or Olcut.kur(ayar, h, h.alan_bul(alan).kod if alan else dm.alan.kod, d.cekirdek)
     var = {v for m in h.maddeler.values() for v in m.alanlar.get("ice", [])}
     sonuc: dict[str, Any] = {"madde": 0, "buyuk": 0, "var": 0, "satirlar": []}
     for x in d.bulgular:
         if x.anahtar in var:
             sonuc["var"] += 1
             continue
-        hedef = _alan_sec(Harita.yukle(ayar), x.dosyalar, varsayilan)
-        yer = ", ".join(x.kanit[:KANIT_SINIR])
-        alanlar = {"not": f"denetim: {yer} · öneri: {x.oneri}" if yer else f"öneri: {x.oneri}", "ice": x.anahtar}
-        if x.dosyalar:
-            alanlar["dosyalar"] = ", ".join(x.dosyalar[:KANIT_SINIR])
-        if x.buyuk:
-            alanlar["kisi"] = "karar"
-        kid = islem.ekle(ayar, hedef, x.baslik, bulundu=dm.id, alanlar=alanlar)
-        sonuc["buyuk" if x.buyuk else "madde"] += 1
-        sonuc["satirlar"].append(f"{'büyük' if x.buyuk else 'madde'} {kid.upper()}: {x.baslik}")
+        neden = olc.neden(x.dosyalar, x.kanit, "kökteki kodu çekirdeğe taşır (içe aktarmalar değişir)" if x.buyuk else "")
+        kid = yaz(ayar, olc, dm.id, x.baslik, x.oneri, x.kanit, x.dosyalar, x.anahtar, neden)
+        sonuc["buyuk" if neden else "madde"] += 1
+        sonuc["satirlar"].append(f"{'büyük' if neden else 'madde'} {kid.upper()}: {x.baslik}")
         var.add(x.anahtar)
     olay.yaz(ayar.durum_dizini, "yarim_yapi", dugum=dm.id, madde=sonuc["madde"], buyuk=sonuc["buyuk"], var=sonuc["var"])
     return sonuc

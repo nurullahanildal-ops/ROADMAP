@@ -1091,6 +1091,14 @@ Kod yazılmadan önce yapılacak her şey sırayla, Claude'un sorularıyla kurul
   betik, aynı işe iki klasör, büyük projede belge klasörü yok, kalabalık kök, README / `.gitignore` yok, CLAUDE.md yok ya da
   eksik (§12: yh bloğu, komutlar, klasörler), git'te üretilen dosya. Çıktının sonunda çekirdek önerisi (klasör iskeleti
   taslağı): var olan ad korunur, yalnız gereken çekirdek açılır. Madde `bulundu:: <ID>`, `ice:: denetim:yapi:…`.
+  **Bulgular haritaya** (MOT-BAS-10d): `yh yarim bulgular --dugum <ID> [--uygula] [--alan KOD] [--oneri hepsi|hiçbiri]` üç
+  denetimi tek ölçütle ayırır. **Büyük** = birden çok harita alanına dokunur (dosyaların dal notları, MOT-BAS-2d `yol:`), kod
+  çekirdeği klasörünün kendisini taşır / birleştirir (src ya da karşılığı: dallar arası döngü …) ya da denetim büyük der (kökteki
+  kodu çekirdeğe taşımak; kanıtlı mimari kartı `cevap: kısmen | değil`). Büyük madde `kisi:: karar` (onaysız sıraya girmez),
+  küçük madde doğrudan `bulundu::`; backend sorunu ölçüte girmez (engel + P0). Aynı ölçütü `yh yarim backend / yapi --uygula`
+  da kullanır. Bekleyen büyükler **tek turda** kişiye: ayrı karar maddesi (`kisi:: karar`, `ice:: denetim:karar:<düğüm>:<imza>`)
+  bütün listeyi tek soruda taşır; cevap `yh cevap <karar> "hepsi" | "hiçbiri" | "<kodlar>"`, `--onay` onaylanana `onay::`
+  yazar, ötekini iptal eder, karar maddesini kapatır. Liste sorulduktan sonra değişirse onay geçmez (`--sor` yeniden).
 - **Faz = kilometre taşı** (K-0008): faz zaman ekseni, dal konu ekseni. `yh kilometre "<ad>" --hedef … --bitti … --sira N --kapi
   sirali|serbest` not açar; madde (ya da üstü) `kilometre::` taşır, yoksa alanınki geçerlidir. Sıralı kilometrenin maddesi, daha küçük
   sıralı kilometre bitmeden başlamaz (`sira.faz_kapisi`).
