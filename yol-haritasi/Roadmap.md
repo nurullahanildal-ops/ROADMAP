@@ -3,11 +3,11 @@
 Kod üretir; asıl kaynak alan notları. Kişinin notu bloğun dışına.
 
 <!-- yh:roadmap -->
-**%91 bitti** (223 / 245) · bitiş ~1 gün
+**%91 bitti** (224 / 246) · bitiş ~1 gün
 
-▶ **Şimdi:** [[Harita 2#^mot-hrt-5b|MOT-HRT-5b Uçtan uca: boş örnek projede kurulum, karşılama, harita; madde bitince panel ve yedek yenilenir; dogrula temiz (test)]] · Motor › Harita (2. parça) › 5 › 5b
+▶ **Şimdi:** [[Harita 3#^mot-hrt-5d|MOT-HRT-5d Kokpit Devir satırı bayat: son devir kartından sonra iş kapandıysa eski /yh komutunu gösterme]] · Motor › Harita (3. parça) › 5 › 5d
 **Sıradaki:** 2. [[Harita 2#^mot-hrt-5a|MOT-HRT-5a]] · 3. [[Harita 2#^mot-hrt-5c|MOT-HRT-5c]] · 4. [[Herkese açık sürüm#^yay-her-1d|YAY-HER-1d]]
-**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (232 bitti kaydı, 14 gün)
+**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (233 bitti kaydı, 14 gün)
 
 ```mermaid
 flowchart TD
@@ -57,11 +57,13 @@ flowchart TD
 - ~~[[Bilgi katmanı ve görünüm 2|Bilgi katmanı ve görünüm (2. parça)]]~~
 - ~~[[Bilgi katmanı ve görünüm 3|Bilgi katmanı ve görünüm (3. parça)]]~~
 - ~~[[Harita|Harita]]~~
-- **[[Harita 2|Harita (2. parça)]]**
-  - ★ [[Harita 2#^mot-hrt-5|5 Geçiş ve deneme]] · sıra 1
+- -- **[[Harita 2|Harita (2. parça)]]**
+  - -- [[Harita 2#^mot-hrt-5|5 Geçiş ve deneme]] · sıra 1
     - ★ [[Harita 2#^mot-hrt-5a|5a Obsidian isteğe bağlı: yh-agac ve Harita.canvas varsayılan kurulumdan çıkar, yeni özellik almaz; TASARIM §11 yeniden; K-0067 yerine K-0071 (test: kurulum listesi)]] · sıra 2
-    - ▶ **[[Harita 2#^mot-hrt-5b|5b Uçtan uca: boş örnek projede kurulum, karşılama, harita; madde bitince panel ve yedek yenilenir; dogrula temiz (test)]]** · sıra 1
+    - ~~[[Harita 2#^mot-hrt-5b|5b Uçtan uca: boş örnek projede kurulum, karşılama, harita; madde bitince panel ve yedek yenilenir; dogrula temiz (test)]]~~
     - ★ [[Harita 2#^mot-hrt-5c|5c Görsel deneme: kişi haritadan nerede kaldığımızı, sıradaki işi, kendisinden bekleneni, sorunları ve hataları söyleyebiliyorsa onay]] · sıra 3
+    - ▶ **[[Harita 3#^mot-hrt-5d|5d Kokpit Devir satırı bayat: son devir kartından sonra iş kapandıysa eski /yh komutunu gösterme]]** · sıra 1
+- **[[Harita 3|Harita (3. parça)]]**
 - ~~[[Plan yürütücü|Plan yürütücü (1. parça)]]~~
 - ~~[[Plan yürütücü 2|Plan yürütücü (2. parça)]]~~
 - ~~[[Plan yürütücü 3|Plan yürütücü (3. parça)]]~~

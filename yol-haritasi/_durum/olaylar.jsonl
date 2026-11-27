@@ -1662,3 +1662,12 @@
 {"zaman": "2026-11-27T22:30:22+03:00", "olay": "bitti", "id": "mot-hrt-4b", "kanit": "package.json contributes.walkthroughs 4 adım (kur, anlat, aç, sür) + media/*.md; vsix.py .md içerik tipi; tests/test_harita_baslarken.py 3 test; tam takım 580 OK, ruff+mypy temiz", "tur": ["test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
 {"zaman": "2026-11-27T22:30:22+03:00", "olay": "otomatik_bitti", "id": "mot-hrt-4"}
 {"zaman": "2026-11-27T22:30:25+03:00", "olay": "kos_kaydet", "id": "mot-hrt-4b", "sonuc": "tamam", "ozet": "durum: bitti", "arac": 8, "token": 211305}
+{"zaman": "2026-11-27T22:30:25+03:00", "olay": "kos_commit", "id": "mot-hrt-4b", "sha": "5867f77", "dosya": 17}
+{"zaman": "2026-11-27T22:30:25+03:00", "olay": "kos_sur_tur", "id": "mot-hrt-4b", "sonuc": "TAMAM"}
+{"zaman": "2026-11-27T22:30:25+03:00", "olay": "kos_sur_bitti", "neden": "motor kodu değişti: sürücü yeni süreçte yeniden başlıyor"}
+{"zaman": "2026-11-27T22:30:25+03:00", "olay": "kos_devret", "pid": 46780, "azami": 98}
+{"zaman": "2026-11-27T22:30:26+03:00", "olay": "kos_sur_basla"}
+{"zaman": "2026-11-27T22:30:26+03:00", "olay": "basla", "id": "mot-hrt-5b", "zorla": null, "oturum": null}
+{"zaman": "2026-11-27T22:31:45+03:00", "olay": "ekle", "id": "mot-hrt-5d", "ust": "mot-hrt-5", "bulundu": "MOT-HRT-4a"}
+{"zaman": "2026-11-27T22:33:13+03:00", "olay": "bitti", "id": "mot-hrt-5b", "kanit": "test: tests/test_harita_uctan_uca.py 2/2; tam takım 582 test OK; ruff + mypy temiz; gorunum.uret Harita.html'i de yeniler", "tur": ["test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-27T22:33:17+03:00", "olay": "kos_kaydet", "id": "mot-hrt-5b", "sonuc": "tamam", "ozet": "durum: bitti", "arac": 28, "token": 1187912}

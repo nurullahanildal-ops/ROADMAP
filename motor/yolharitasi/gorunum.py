@@ -139,11 +139,14 @@ def uret(ayar: Ayar, otomatik: bool = False, maddeler: bool = False) -> list[Pat
     """SIMDI.md + Roadmap.md + Bitiş.md + Harita.canvas + 00 Proje Tanıtımı.md (§11.4) + `_durum/harita.json` (F-0012;
     okuma kipinde yazılmaz). Hattın `maddeler` aşaması başladıysa (MOT-BAS-1g) Harita.canvas alt dal seviyesini her
     üretimde taşır."""
-    from . import cizim, haritaveri
+    from . import cizim, harita_sayfa, haritaveri
 
     with olay.Kilit(ayar.durum_dizini):
         h = Harita.yukle(ayar)
         yol = ayar.harita / "SIMDI.md"
         not_yaz(yol, simdi_md(h, otomatik).split("\n"))
         veri = haritaveri.yaz(ayar, h, otomatik)
+        yedek = ayar.durum_dizini / harita_sayfa.DOSYA
+        if veri and yedek.is_file():  # MOT-HRT-5b: yedek sayfa daha önce açıldıysa panelle birlikte yenilenir
+            harita_sayfa.yaz(ayar, h, otomatik)
         return [yol, *cizim.uret(ayar, h, maddeler or cizim.agac_maddeli(h)), *([veri] if veri else [])]

@@ -11,6 +11,7 @@ kod: MOT-HRT
   - sade:: İlk oturumda yh kendini tanıtır ve yapılacak ilk adımı söyler
   - efor:: sonnet-medium
   - kanit:: test 575/575 (tests/test_kanca_karsilama.py 4/4: ilk oturum 3 satır tanıtım + sonraki adım + harita, sonra sessiz; resume karşılamaz; kurulu olmayan projede bir kez /yh-kur; YH_TARAYICI=0 iken açıcı çağrılmaz) · takım koşusunda tarayıcı çağrısı 0 · ruff+mypy temiz · dosya: motor/yolharitasi/kanca.py, harita_sayfa.py, tests/__init__.py
+  - bulunan:: 0/1
 - [x] **4c** Haritada Buradan başla kutusu: harita boşken ya da ilk günlerde komutlar ve ilk adım (test) [id:: mot-hrt-4c] [dependsOn:: mot-hrt-2a] ^mot-hrt-4c
   - ust:: mot-hrt-4
   - kaynak:: [[F-0012 Kendi harita VS Code panelinde kokpit + yol, yeni]]
@@ -25,10 +26,11 @@ kod: MOT-HRT
     - kaynak:: [[F-0012 Kendi harita VS Code panelinde kokpit + yol, yeni]]
     - sade:: Obsidian zorunlu olmaktan çıkar, isteyen yine kullanır
     - efor:: sonnet-medium
-  - [ ] **5b** Uçtan uca: boş örnek projede kurulum, karşılama, harita; madde bitince panel ve yedek yenilenir; dogrula temiz (test) [id:: mot-hrt-5b] [dependsOn:: mot-hrt-3, mot-hrt-4] ^mot-hrt-5b
+  - [x] **5b** Uçtan uca: boş örnek projede kurulum, karşılama, harita; madde bitince panel ve yedek yenilenir; dogrula temiz (test) [id:: mot-hrt-5b] [dependsOn:: mot-hrt-3, mot-hrt-4] ^mot-hrt-5b
     - kaynak:: [[F-0012 Kendi harita VS Code panelinde kokpit + yol, yeni]]
     - sade:: Sıfırdan kurulumdan ilk biten işe kadar bütün akış sınanır
     - efor:: sonnet-medium
+    - kanit:: test: tests/test_harita_uctan_uca.py 2/2; tam takım 582 test OK; ruff + mypy temiz; gorunum.uret Harita.html'i de yeniler
   - [ ] **5c** Görsel deneme: kişi haritadan nerede kaldığımızı, sıradaki işi, kendisinden bekleneni, sorunları ve hataları söyleyebiliyorsa onay [id:: mot-hrt-5c] [dependsOn:: mot-hrt-5b] ^mot-hrt-5c
     - kaynak:: [[F-0012 Kendi harita VS Code panelinde kokpit + yol, yeni]]
     - sade:: Kişi haritaya bakıp her şeyi anlayabiliyorsa iş biter

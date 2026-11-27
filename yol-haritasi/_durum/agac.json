@@ -4,7 +4,7 @@
    "id": "roadmap",
    "ad": "Roadmap",
    "not": "yol-haritasi/Roadmap.md",
-   "x": 4500,
+   "x": 4725,
    "y": 0,
    "duzey": 0,
    "kod": "",
@@ -14,7 +14,7 @@
    "id": "k0",
    "ad": "Motor",
    "not": "yol-haritasi/kategoriler/Motor.md",
-   "x": 2700,
+   "x": 2850,
    "y": 180,
    "duzey": 1,
    "kod": "",
@@ -132,18 +132,18 @@
   },
   {
    "id": "k0a11",
-   "ad": "Plan yürütücü",
-   "not": "yol-haritasi/alanlar/Motor/Plan yürütücü.md",
+   "ad": "Harita 3",
+   "not": "yol-haritasi/alanlar/Motor/Harita 3.md",
    "x": 3300,
    "y": 360,
    "duzey": 2,
    "kod": "",
-   "renk": "4"
+   "renk": ""
   },
   {
    "id": "k0a12",
-   "ad": "Plan yürütücü 2",
-   "not": "yol-haritasi/alanlar/Motor/Plan yürütücü 2.md",
+   "ad": "Plan yürütücü",
+   "not": "yol-haritasi/alanlar/Motor/Plan yürütücü.md",
    "x": 3600,
    "y": 360,
    "duzey": 2,
@@ -152,8 +152,8 @@
   },
   {
    "id": "k0a13",
-   "ad": "Plan yürütücü 3",
-   "not": "yol-haritasi/alanlar/Motor/Plan yürütücü 3.md",
+   "ad": "Plan yürütücü 2",
+   "not": "yol-haritasi/alanlar/Motor/Plan yürütücü 2.md",
    "x": 3900,
    "y": 360,
    "duzey": 2,
@@ -162,8 +162,8 @@
   },
   {
    "id": "k0a14",
-   "ad": "Plan yürütücü 4",
-   "not": "yol-haritasi/alanlar/Motor/Plan yürütücü 4.md",
+   "ad": "Plan yürütücü 3",
+   "not": "yol-haritasi/alanlar/Motor/Plan yürütücü 3.md",
    "x": 4200,
    "y": 360,
    "duzey": 2,
@@ -172,28 +172,28 @@
   },
   {
    "id": "k0a15",
-   "ad": "Plan yürütücü 5",
-   "not": "yol-haritasi/alanlar/Motor/Plan yürütücü 5.md",
+   "ad": "Plan yürütücü 4",
+   "not": "yol-haritasi/alanlar/Motor/Plan yürütücü 4.md",
    "x": 4500,
-   "y": 360,
-   "duzey": 2,
-   "kod": "",
-   "renk": "3"
-  },
-  {
-   "id": "k0a16",
-   "ad": "Sinir ağı",
-   "not": "yol-haritasi/alanlar/Motor/Sinir ağı.md",
-   "x": 4800,
    "y": 360,
    "duzey": 2,
    "kod": "",
    "renk": "4"
   },
   {
+   "id": "k0a16",
+   "ad": "Plan yürütücü 5",
+   "not": "yol-haritasi/alanlar/Motor/Plan yürütücü 5.md",
+   "x": 4800,
+   "y": 360,
+   "duzey": 2,
+   "kod": "",
+   "renk": "3"
+  },
+  {
    "id": "k0a17",
-   "ad": "Sorgu",
-   "not": "yol-haritasi/alanlar/Motor/Sorgu.md",
+   "ad": "Sinir ağı",
+   "not": "yol-haritasi/alanlar/Motor/Sinir ağı.md",
    "x": 5100,
    "y": 360,
    "duzey": 2,
@@ -202,9 +202,19 @@
   },
   {
    "id": "k0a18",
+   "ad": "Sorgu",
+   "not": "yol-haritasi/alanlar/Motor/Sorgu.md",
+   "x": 5400,
+   "y": 360,
+   "duzey": 2,
+   "kod": "",
+   "renk": "4"
+  },
+  {
+   "id": "k0a19",
    "ad": "Çekirdek",
    "not": "yol-haritasi/alanlar/Motor/Çekirdek.md",
-   "x": 5400,
+   "x": 5700,
    "y": 360,
    "duzey": 2,
    "kod": "",
@@ -214,7 +224,7 @@
    "id": "k1",
    "ad": "Eklenti",
    "not": "yol-haritasi/kategoriler/Eklenti.md",
-   "x": 5700,
+   "x": 6000,
    "y": 180,
    "duzey": 1,
    "kod": "",
@@ -224,7 +234,7 @@
    "id": "k1a0",
    "ad": "Eklenti ve kurulum",
    "not": "yol-haritasi/alanlar/Eklenti/Eklenti ve kurulum.md",
-   "x": 5700,
+   "x": 6000,
    "y": 360,
    "duzey": 2,
    "kod": "",
@@ -234,7 +244,7 @@
    "id": "k2",
    "ad": "Yayın",
    "not": "yol-haritasi/kategoriler/Yayın.md",
-   "x": 6300,
+   "x": 6600,
    "y": 180,
    "duzey": 1,
    "kod": "",
@@ -244,7 +254,7 @@
    "id": "k2a0",
    "ad": "Herkese açık sürüm",
    "not": "yol-haritasi/alanlar/Yayın/Herkese açık sürüm.md",
-   "x": 6000,
+   "x": 6300,
    "y": 360,
    "duzey": 2,
    "kod": "",
@@ -254,7 +264,7 @@
    "id": "k2a1",
    "ad": "Herkese açık sürüm 2",
    "not": "yol-haritasi/alanlar/Yayın/Herkese açık sürüm 2.md",
-   "x": 6300,
+   "x": 6600,
    "y": 360,
    "duzey": 2,
    "kod": "",
@@ -264,7 +274,7 @@
    "id": "k2a2",
    "ad": "Herkese açık sürüm 3",
    "not": "yol-haritasi/alanlar/Yayın/Herkese açık sürüm 3.md",
-   "x": 6600,
+   "x": 6900,
    "y": 360,
    "duzey": 2,
    "kod": "",
@@ -361,6 +371,10 @@
    "alt": "k0a18"
   },
   {
+   "ust": "k0",
+   "alt": "k0a19"
+  },
+  {
    "ust": "k1",
    "alt": "k1a0"
   },
@@ -380,14 +394,14 @@
  "sunum": {
   "proje": {
    "ad": "yol-haritasi",
-   "biten": 223,
-   "toplam": 245,
+   "biten": 224,
+   "toplam": 246,
    "yuzde": 91
   },
   "simdi": {
-   "kod": "MOT-HRT-5b",
-   "baslik": "Uçtan uca: boş örnek projede kurulum, karşılama, harita; madde bitince panel ve yedek yenilenir; dogrula temiz (test)",
-   "sade": "Sıfırdan kurulumdan ilk biten işe kadar bütün akış sınanır",
+   "kod": "MOT-HRT-5d",
+   "baslik": "Kokpit Devir satırı bayat: son devir kartından sonra iş kapandıysa eski /yh komutunu gösterme",
+   "sade": "Kokpitteki Devir satırı eski kalmasın, şu anki sürdürme komutunu göstersin",
    "kilometre": ""
   },
   "kilometreler": [],
@@ -2744,9 +2758,9 @@
       "kod": "MOT-HRT",
       "ad": "Harita 2",
       "not": "Harita 2.md",
-      "biten": 0,
-      "toplam": 3,
-      "yuzde": 0,
+      "biten": 1,
+      "toplam": 4,
+      "yuzde": 25,
       "simdi": true,
       "maddeler": [
        {
@@ -2760,9 +2774,9 @@
         "kilometre": "",
         "bagimli": [],
         "simdi": true,
-        "biten": 0,
-        "toplam": 3,
-        "yuzde": 0,
+        "biten": 1,
+        "toplam": 4,
+        "yuzde": 25,
         "alt": [
          {
           "kod": "MOT-HRT-5a",
@@ -2788,17 +2802,17 @@
           "numara": "5b",
           "baslik": "Uçtan uca: boş örnek projede kurulum, karşılama, harita; madde bitince panel ve yedek yenilenir; dogrula temiz (test)",
           "sade": "Sıfırdan kurulumdan ilk biten işe kadar bütün akış sınanır",
-          "durum": "bekliyor",
+          "durum": "bitti",
           "havuz": false,
           "kilometre": "",
           "bagimli": [
            "MOT-HRT-3",
            "MOT-HRT-4"
           ],
-          "simdi": true,
-          "biten": 0,
+          "simdi": false,
+          "biten": 1,
           "toplam": 1,
-          "yuzde": 0,
+          "yuzde": 100,
           "alt": []
          },
          {
@@ -2818,10 +2832,36 @@
           "toplam": 1,
           "yuzde": 0,
           "alt": []
+         },
+         {
+          "kod": "MOT-HRT-5d",
+          "id": "mot-hrt-5d",
+          "numara": "5d",
+          "baslik": "Kokpit Devir satırı bayat: son devir kartından sonra iş kapandıysa eski /yh komutunu gösterme",
+          "sade": "Kokpitteki Devir satırı eski kalmasın, şu anki sürdürme komutunu göstersin",
+          "durum": "bekliyor",
+          "havuz": false,
+          "kilometre": "",
+          "bagimli": [],
+          "simdi": true,
+          "biten": 0,
+          "toplam": 1,
+          "yuzde": 0,
+          "alt": []
          }
         ]
        }
       ]
+     },
+     {
+      "kod": "MOT-HRT",
+      "ad": "Harita 3",
+      "not": "Harita 3.md",
+      "biten": 0,
+      "toplam": 0,
+      "yuzde": 0,
+      "simdi": false,
+      "maddeler": []
      },
      {
       "kod": "MOT-KOS",
@@ -5252,8 +5292,8 @@
       ]
      }
     ],
-    "biten": 223,
-    "toplam": 245,
+    "biten": 224,
+    "toplam": 246,
     "yuzde": 91,
     "simdi": true
    }
