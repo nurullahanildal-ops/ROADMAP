@@ -7,7 +7,7 @@
    "y": 0,
    "width": 400,
    "height": 120,
-   "text": "# yol-haritasi\n██████████████████░░ %92\n234 / 254 iş bitti"
+   "text": "# yol-haritasi\n██████████████████░░ %92\n235 / 254 iş bitti"
   },
   {
    "id": "buradasin",
@@ -16,7 +16,7 @@
    "y": 0,
    "width": 400,
    "height": 120,
-   "text": "**Buradasın**\nHaritada işin durumu işaretle değil kelimeyle yazar: tamamlanan, devam eden, yarım kalan",
+   "text": "**Buradasın**\nVar olan bütün işlere kod bilmeyenin anlayacağı açıklama yazılır",
    "color": "5"
   },
   {
@@ -35,7 +35,7 @@
    "y": 200,
    "width": 320,
    "height": 90,
-   "text": "## Diğer\n█████████░ %92 (234/254)",
+   "text": "## Diğer\n█████████░ %92 (235/254)",
    "color": "5"
   },
   {
@@ -156,7 +156,7 @@
    "width": 320,
    "height": 118,
    "text": "**Harita 3**\n█████░░░░░ %50 (3/6)\nVar olan bütün işlere kod bilmeyenin anlayacağı açıklama ya…",
-   "color": "3"
+   "color": "5"
   },
   {
    "id": "d0a12",
@@ -164,15 +164,15 @@
    "x": 0,
    "y": 1742,
    "width": 320,
-   "height": 118,
-   "text": "**Harita 4**\n░░░░░░░░░░ %0 (0/1)\nHaritada işin durumu işaretle değil kelimeyle yazar: tamaml…",
-   "color": "5"
+   "height": 92,
+   "text": "**Harita 4**\n██████████ %100 (1/1)",
+   "color": "4"
   },
   {
    "id": "d0a13",
    "type": "text",
    "x": 0,
-   "y": 1880,
+   "y": 1854,
    "width": 320,
    "height": 92,
    "text": "**Plan yürütücü**\n██████████ %100 (14/14)",
@@ -182,7 +182,7 @@
    "id": "d0a14",
    "type": "text",
    "x": 0,
-   "y": 1992,
+   "y": 1966,
    "width": 320,
    "height": 92,
    "text": "**Plan yürütücü 2**\n██████████ %100 (10/10)",
@@ -192,7 +192,7 @@
    "id": "d0a15",
    "type": "text",
    "x": 0,
-   "y": 2104,
+   "y": 2078,
    "width": 320,
    "height": 92,
    "text": "**Plan yürütücü 3**\n██████████ %100 (15/15)",
@@ -202,7 +202,7 @@
    "id": "d0a16",
    "type": "text",
    "x": 0,
-   "y": 2216,
+   "y": 2190,
    "width": 320,
    "height": 92,
    "text": "**Plan yürütücü 4**\n██████████ %100 (8/8)",
@@ -212,7 +212,7 @@
    "id": "d0a17",
    "type": "text",
    "x": 0,
-   "y": 2328,
+   "y": 2302,
    "width": 320,
    "height": 118,
    "text": "**Plan yürütücü 5**\n███████░░░ %66 (8/12)\nGece işi sürerken de sohbetten yazılabilir, yazılar karışmaz",
@@ -222,7 +222,7 @@
    "id": "d0a18",
    "type": "text",
    "x": 0,
-   "y": 2466,
+   "y": 2440,
    "width": 320,
    "height": 118,
    "text": "**Plan yürütücü 6**\n░░░░░░░░░░ %0 (0/1)\nGece sürücüsü çalışırken bile projenin dışındaki geçici dos…"
@@ -231,7 +231,7 @@
    "id": "d0a19",
    "type": "text",
    "x": 0,
-   "y": 2604,
+   "y": 2578,
    "width": 320,
    "height": 92,
    "text": "**Sinir ağı**\n██████████ %100 (7/7)",
@@ -241,7 +241,7 @@
    "id": "d0a20",
    "type": "text",
    "x": 0,
-   "y": 2716,
+   "y": 2690,
    "width": 320,
    "height": 92,
    "text": "**Sorgu**\n██████████ %100 (8/8)",
@@ -251,7 +251,7 @@
    "id": "d0a21",
    "type": "text",
    "x": 0,
-   "y": 2828,
+   "y": 2802,
    "width": 320,
    "height": 92,
    "text": "**Çekirdek**\n██████████ %100 (11/11)",
@@ -261,7 +261,7 @@
    "id": "d0a22",
    "type": "text",
    "x": 0,
-   "y": 2940,
+   "y": 2914,
    "width": 320,
    "height": 92,
    "text": "**Eklenti ve kurulum**\n██████████ %100 (15/15)",
@@ -271,7 +271,7 @@
    "id": "d0a23",
    "type": "text",
    "x": 0,
-   "y": 3052,
+   "y": 3026,
    "width": 320,
    "height": 118,
    "text": "**Herkese açık sürüm**\n██░░░░░░░░ %18 (2/11)\nY9 Herkese açık sürüm (README TR / EN, lisans) + ikinci pro…",
@@ -281,7 +281,7 @@
    "id": "d0a24",
    "type": "text",
    "x": 0,
-   "y": 3190,
+   "y": 3164,
    "width": 320,
    "height": 92,
    "text": "**Herkese açık sürüm 2**\n██████████ %100 (9/9)",
@@ -291,7 +291,7 @@
    "id": "d0a25",
    "type": "text",
    "x": 0,
-   "y": 3302,
+   "y": 3276,
    "width": 320,
    "height": 92,
    "text": "**Herkese açık sürüm 3**\n██████████ %100 (4/4)",
@@ -482,10 +482,10 @@
    "toSide": "top"
   },
   {
-   "id": "e-buradasin-d0a12",
+   "id": "e-buradasin-d0a11",
    "fromNode": "buradasin",
    "fromSide": "bottom",
-   "toNode": "d0a12",
+   "toNode": "d0a11",
    "toSide": "top",
    "color": "5"
   },

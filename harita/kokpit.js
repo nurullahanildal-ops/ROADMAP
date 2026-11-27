@@ -144,12 +144,20 @@ function kokpitHtml(veri) {
 }
 
 // Yol (MOT-HRT-2b): alan başına bir dal şeridi; ilerleme, Buradasın, biten dallar katlı.
-var DURUM = { "x": "☑", " ": "☐", "/": "◐", "?": "?", "!": "!", "-": "–" };
+var DURUM = { "x": "☑", " ": "☐", "/": "◐", "y": "◑", "?": "?", "!": "!", "-": "–" };
+// Tek durum adı tablosu (MOT-HRT-12): süzgeç, renk anahtarı, çekmeceler ve metro aynı adı yazar.
+// "y" gerçek durum değil: `[/]` madde ve yarim: true (kos ya da açık oturum üzerinde değil).
+var DURUMAD = { "x": "Tamamlanan", "/": "Devam eden", "y": "Yarım kalan", " ": "Sırada", "?": "Soru bekleyen", "!": "Engelli", "-": "İptal edilen" };
+
+// Maddenin gösterim anahtarı: yarım kalan `/` maddesi "y" olur.
+function durumAnahtar(m) { return m && m.durum === "/" && m.yarim ? "y" : (m && m.durum) || " "; }
+function durumAdi(m) { return DURUMAD[durumAnahtar(m)] || DURUMAD[" "]; }
 var BITTI = "x-";
 
 function maddeHtml(m, cocuk, burada) {
-  var kendi = '<button type="button" class="mad" data-kod="' + esc(m.kod) + '">' + (DURUM[m.durum] || "☐") +
-    " " + kodDuz(m) + "</button> " + ac("madde", m.kod, "↗") + (m.kod === burada ? ' <span class="burada">◀ Buradasın</span>' : "");
+  var kendi = '<button type="button" class="mad" data-kod="' + esc(m.kod) + '" title="' + esc(durumAdi(m)) + '">' +
+    (DURUM[durumAnahtar(m)] || "☐") + " " + kodDuz(m) + "</button> " + ac("madde", m.kod, "↗") +
+    (m.kod === burada ? ' <span class="burada">◀ Buradasın</span>' : "");
   return "<li>" + kendi + (cocuk ? "<ul>" + cocuk + "</ul>" : "") + "</li>";
 }
 
@@ -158,7 +166,7 @@ function suzgecVar(z) { return !!(z && (z.q || z.durum || z.dal)); }
 function eslesir(m, z) {
   var q = String(z.q || "").trim().toLowerCase();
   if (q && (m.kod + " " + m.baslik).toLowerCase().indexOf(q) < 0) return false;
-  if (z.durum && m.durum !== z.durum) return false;
+  if (z.durum && durumAnahtar(m) !== z.durum) return false;
   if (z.dal && m.alan !== z.dal) return false;
   return true;
 }
@@ -173,9 +181,9 @@ function suzgecHtml(veri, z) {
         return '<option value="' + esc(o[0]) + '"' + (o[0] === deger ? " selected" : "") + ">" + esc(o[1]) + "</option>";
       }).join("") + "</select>";
   }
-  var durumlar = Object.keys(DURUM).map(function (k) { return [k, DURUM[k] + " " + k]; });
-  var anahtar = Object.keys(DURUM).map(function (k) {
-    return '<span class="d-' + (k === " " ? "bos" : esc(k)) + '">' + DURUM[k] + "</span>";
+  var durumlar = Object.keys(DURUMAD).map(function (k) { return [k, DURUMAD[k]]; });
+  var anahtar = Object.keys(DURUMAD).map(function (k) {
+    return '<span class="d-' + (k === " " ? "bos" : esc(k)) + '">' + DURUM[k] + " " + esc(DURUMAD[k]) + "</span>";
   }).join(" ");
   return '<div class="suzgec"><input type="search" class="f-q" placeholder="Ara: kimlik ya da başlık" value="' + esc(s.q || "") + '">' +
     sec("f-durum", s.durum, durumlar) + sec("f-dal", s.dal, alanlar.map(function (a) { return [a, a]; })) +
@@ -222,11 +230,11 @@ function yolHtml(veri, suz) {
 }
 
 // Metro (MOT-HRT-6): ana dal başlık, yan dal = hat ("N. parça" birleşik), üst madde = istasyon. Kod varsayılan gizli (.k).
-var MIKON = { "x": ["x", "✓", "bitti"], "/": ["s", "◐", "yapılıyor"], "?": ["q", "?", "soru bekliyor"], "!": ["u", "!", "engelli"],
-  " ": ["b", "○", "sırada"], "-": ["i", "–", "iptal"] };
+var MIKON = { "x": ["x", "✓", DURUMAD["x"]], "/": ["s", "◐", DURUMAD["/"]], "y": ["y", "◑", DURUMAD["y"]], "?": ["q", "?", DURUMAD["?"]],
+  "!": ["u", "!", DURUMAD["!"]], " ": ["b", "○", DURUMAD[" "]], "-": ["i", "–", DURUMAD["-"]] };
 var MRENK = ["#2bd576", "#3fa9ff", "#ffb020", "#c86bff", "#ff5d73", "#2ee6d6", "#ff8a3d", "#9ccc65", "#7c8cff", "#f06292", "#4dd0e1", "#ffca28"];
 
-function mdur(k) { return MIKON[k] || MIKON[" "]; }
+function mdur(m) { return MIKON[durumAnahtar(m)] || MIKON[" "]; }
 
 // Hat adı: "Harita (3. parça)" -> "Harita".
 function hatAdi(alan) { return String(alan || "").replace(/\s*\(\d+\.\s*parça\)\s*$/, ""); }
@@ -281,7 +289,7 @@ function metroHtml(veri, suz) {
         '<summary><span class="ad" style="background:' + renk + '">' + esc(h.ad) + '</span><span class="ilerleme"><i style="width:' + yuzde +
         "%;background:" + renk + '"></i></span><span class="sayi">' + biten + " / " + yaprak.length + " iş · %" + yuzde + (tam ? " · tamamlandı" : "") +
         '</span></summary><div class="ray">' + ist.map(function (m) {
-          var d = mdur(m.durum), e = etiket(m), alt = h.maddeler.filter(function (c) { return c.ust === m.kod; });
+          var d = mdur(m), e = etiket(m), alt = h.maddeler.filter(function (c) { return c.ust === m.kod; });
           var bit = alt.filter(function (c) { return c.durum === "x"; }).length;
           var bur = h.maddeler.some(function (c) { return c.kod === burada && (c.kod === m.kod || c.ust === m.kod); });
           return '<div class="ist" data-kod="' + esc(m.kod) + '">' + (bur ? '<span class="burada">Buradasın</span>' : "") +
@@ -298,7 +306,7 @@ function metroHtml(veri, suz) {
 function metroCekmeceHtml(veri, kodu) {
   var v = veri || {}, liste = v.yol || [], m = liste.filter(function (x) { return x.kod === kodu; })[0];
   if (!m) return "";
-  var d = mdur(m.durum), e = etiket(m), a = (v.ayrinti || {})[kodu] || {};
+  var d = mdur(m), e = etiket(m), a = (v.ayrinti || {})[kodu] || {};
   var g = '<button type="button" class="kapat" title="Kapat">×</button><div class="yol">' + esc(m.ana || "") + " › " + esc(hatAdi(m.alan)) + "</div><h3>" + esc(e.ad) +
     '</h3><div class="yol"><i class="ik ' + d[0] + '">' + d[1] + "</i> " + d[2] + ' <span class="k">' + esc(m.kod) + "</span></div>";
   if (a.kabul) g += "<p><b>Ne bekleniyor:</b> " + esc(a.kabul) + "</p>";
@@ -307,8 +315,8 @@ function metroCekmeceHtml(veri, kodu) {
     liste.forEach(function (c) { if (c.ust === k) { alt.push(c); topla(c.kod); } });
   })(kodu);
   g += "<ul>" + alt.map(function (c) {
-    var y = mdur(c.durum), t = etiket(c);
-    return '<li><i class="ik ' + y[0] + '">' + y[1] + '</i><div><div class="' + (t.sade ? "" : "tureme") + '">' + esc(t.ad) + '</div><span class="k">' + esc(c.kod) + "</span></div></li>";
+    var y = mdur(c), t = etiket(c);
+    return '<li><i class="ik ' + y[0] + '" title="' + esc(y[2]) + '">' + y[1] + '</i><div><div class="' + (t.sade ? "" : "tureme") + '">' + esc(t.ad) + '</div><span class="yol">' + esc(y[2]) + ' </span><span class="k">' + esc(c.kod) + "</span></div></li>";
   }).join("") + (alt.length ? "" : '<li class="yol">Alt adımı yok.</li>') + "</ul>";
   return '<aside class="cekmece">' + g + "</aside>";
 }
@@ -319,7 +327,7 @@ function cekmeceHtml(veri, kodu) {
   if (!m) return "";
   var a = (v.ayrinti || {})[kodu] || {};
   var g = "<h3>" + kodDuz(m) + "</h3>";
-  g += '<p class="sade">' + esc(m.alan) + " · durum " + esc(DURUM[m.durum] || m.durum) + (m.ust ? " · üst " + esc(m.ust) : "") + "</p>";
+  g += '<p class="sade">' + esc(m.alan) + " · durum " + esc(DURUM[durumAnahtar(m)] || "") + " " + esc(durumAdi(m)) + (m.ust ? " · üst " + esc(m.ust) : "") + "</p>";
   [["kabul", "Kabul"], ["kanit", "Kanıt"], ["onay", "Onay (kim, ne zaman, hangi sözle)"]].forEach(function (x) {
     if (a[x[0]]) g += "<p><b>" + x[1] + ":</b> " + esc(a[x[0]]) + "</p>";
   });

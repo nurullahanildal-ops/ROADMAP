@@ -138,7 +138,7 @@
    "y": 360,
    "duzey": 2,
    "kod": "",
-   "renk": "3"
+   "renk": "5"
   },
   {
    "id": "k0a12",
@@ -148,7 +148,7 @@
    "y": 360,
    "duzey": 2,
    "kod": "",
-   "renk": "5"
+   "renk": "4"
   },
   {
    "id": "k0a13",
@@ -422,14 +422,14 @@
  "sunum": {
   "proje": {
    "ad": "yol-haritasi",
-   "biten": 234,
+   "biten": 235,
    "toplam": 254,
    "yuzde": 92
   },
   "simdi": {
-   "kod": "MOT-HRT-12",
-   "baslik": "Durumlar yazıyla: süzgeç, renk anahtarı ve ayrıntıda sembol yerine Tamamlanan, Devam eden, Yarım kalan, Sırada",
-   "sade": "Haritada işin durumu işaretle değil kelimeyle yazar: tamamlanan, devam eden, yarım kalan",
+   "kod": "MOT-HRT-8",
+   "baslik": "Eksik düz Türkçe açıklamaları doldur: 240 madde ve her hat için bir amaç cümlesi",
+   "sade": "Var olan bütün işlere kod bilmeyenin anlayacağı açıklama yazılır",
    "kilometre": ""
   },
   "kilometreler": [],
@@ -2888,7 +2888,7 @@
       "biten": 3,
       "toplam": 6,
       "yuzde": 50,
-      "simdi": false,
+      "simdi": true,
       "maddeler": [
        {
         "kod": "MOT-HRT-6",
@@ -2932,7 +2932,7 @@
         "havuz": false,
         "kilometre": "",
         "bagimli": [],
-        "simdi": false,
+        "simdi": true,
         "biten": 0,
         "toplam": 1,
         "yuzde": 0,
@@ -2994,10 +2994,10 @@
       "kod": "MOT-HRT",
       "ad": "Harita 4",
       "not": "Harita 4.md",
-      "biten": 0,
+      "biten": 1,
       "toplam": 1,
-      "yuzde": 0,
-      "simdi": true,
+      "yuzde": 100,
+      "simdi": false,
       "maddeler": [
        {
         "kod": "MOT-HRT-12",
@@ -3005,14 +3005,14 @@
         "numara": "12",
         "baslik": "Durumlar yazıyla: süzgeç, renk anahtarı ve ayrıntıda sembol yerine Tamamlanan, Devam eden, Yarım kalan, Sırada",
         "sade": "Haritada işin durumu işaretle değil kelimeyle yazar: tamamlanan, devam eden, yarım kalan",
-        "durum": "bekliyor",
+        "durum": "bitti",
         "havuz": false,
         "kilometre": "",
         "bagimli": [],
-        "simdi": true,
-        "biten": 0,
+        "simdi": false,
+        "biten": 1,
         "toplam": 1,
-        "yuzde": 0,
+        "yuzde": 100,
         "alt": []
        }
       ]
@@ -5473,7 +5473,7 @@
       ]
      }
     ],
-    "biten": 234,
+    "biten": 235,
     "toplam": 254,
     "yuzde": 92,
     "simdi": true

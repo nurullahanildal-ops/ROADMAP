@@ -1780,3 +1780,17 @@
 {"zaman": "2026-11-27T23:07:47+03:00", "olay": "basla", "id": "mot-hrt-11", "zorla": null, "oturum": null}
 {"zaman": "2026-11-27T23:11:51+03:00", "olay": "bitti", "id": "mot-hrt-11", "kanit": "tests/test_harita_webview.py 6 test geçti (CSP default-src none + nonce, asWebviewUri/localResourceRoots, --vscode-* yedekli, setState açık hat/kod/kaydırma, dar panel kuralları); tam takım 618 test OK, ruff ve mypy temiz. Gerçek tarayıcıda 400 px görsel doğrulama yapılmadı (yalnız CSS kural denetimi)", "tur": ["test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
 {"zaman": "2026-11-27T23:11:55+03:00", "olay": "kos_kaydet", "id": "mot-hrt-11", "sonuc": "tamam", "ozet": "Uyarı: bir ara yanlışlıkla `git stash` çalıştırdım. Hemen `git stash pop` ile geri aldım. Değişiklikler yerinde, kayıp yok.", "arac": 35, "token": 1545269}
+{"zaman": "2026-11-27T23:11:55+03:00", "olay": "kos_commit", "id": "mot-hrt-11", "sha": "8e94026", "dosya": 14}
+{"zaman": "2026-11-27T23:11:55+03:00", "olay": "kos_sur_tur", "id": "mot-hrt-11", "sonuc": "TAMAM"}
+{"zaman": "2026-11-27T23:11:55+03:00", "olay": "kos_sur_bitti", "neden": "motor kodu değişti: sürücü yeni süreçte yeniden başlıyor"}
+{"zaman": "2026-11-27T23:11:55+03:00", "olay": "kos_devret", "pid": 56636, "azami": 86}
+{"zaman": "2026-11-27T23:11:55+03:00", "olay": "kos_sur_basla"}
+{"zaman": "2026-11-27T23:11:55+03:00", "olay": "basla", "id": "mot-hrt-12", "zorla": null, "oturum": null}
+{"zaman": "2026-11-27T23:15:46+03:00", "olay": "bitti_reddi", "id": "mot-hrt-12", "neden": "kanıt tanınmadı: commit SHA, `test N/N`, `ölçüm ... sayı`, `dosya: yol`, `fikir: F-NNNN` ya da `kişi: ...` gerekir"}
+{"zaman": "2026-11-27T23:15:46+03:00", "olay": "kalip_taslak", "kalip": "ret|kanıt tanınmadı: commit sha, `test n/n`, `ölçüm ... sayı`, `dosya: yol`, `fikir: f-nnnn` ya da `kişi", "sayi": 24, "ders": "Tekrar eden ret kanıt tanınmadı commit sha, `test nn`, `ölçü", "maddeler": ["mot-kos-18", "yay-her-2f", "mot-kos-19", "mot-gor-2c", "mot-kos-22a"]}
+{"zaman": "2026-11-27T23:15:47+03:00", "olay": "soru", "id": null, "neden": "fikir: maddesiz, aynı turda"}
+{"zaman": "2026-11-27T23:15:48+03:00", "olay": "soru", "id": null, "neden": "fikir: maddesiz, aynı turda"}
+{"zaman": "2026-11-27T23:15:48+03:00", "olay": "soru", "id": null, "neden": "fikir: maddesiz, aynı turda"}
+{"zaman": "2026-11-27T23:15:49+03:00", "olay": "bitti", "id": "mot-hrt-12", "kanit": "test 622/622; ruff ve mypy temiz; dosya: harita/kokpit.js", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-27T23:15:49+03:00", "olay": "soru", "id": null, "neden": "fikir: maddesiz, aynı turda"}
+{"zaman": "2026-11-27T23:15:53+03:00", "olay": "kos_kaydet", "id": "mot-hrt-12", "sonuc": "tamam", "ozet": "durum: bitti. `harita.html`'e yarım kalan için renk (`.d-y`, `.ik.y`) eklenmedi, çünkü o dosya madde listesinde yok. Yarım kalan şimdilik varsayılan stille görü", "arac": 27, "token": 700967}

@@ -37,7 +37,7 @@ kod: MOT-HRT
     - sade:: Kişi haritaya bakıp her şeyi anlayabiliyorsa iş biter
     - efor:: sonnet-medium
     - soru:: Haritayı aç (yol-haritasi/_durum/Harita.html). Nerede kaldığımızı, sıradaki işi, senden beklenen şeyi, açık sorunları ve hataları buradan söyleyebiliyor musun? Onay mı, hangi kısım eksik?
-    - bulunan:: 0/1
+    - bulunan:: 1/1
 - [x] **1e** Sağlık verisi: yh bitti test / lint / tip sonucunu Tarif'e son başarılı olarak yazar; panoda son yeşil test, sayısı ve zamanı (test) [id:: mot-hrt-1e] ^mot-hrt-1e
   - ust:: mot-hrt-1
   - efor:: sonnet-medium

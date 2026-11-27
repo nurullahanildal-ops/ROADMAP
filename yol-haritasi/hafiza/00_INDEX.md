@@ -21,3 +21,4 @@
 - [[Sorgu motoru yanlış kanıt ve sahte yerine üretiyordu]] — sorgula tara kanıt satırı maddenin bir üstünü gösteriyor; E geçişi 'VS Code' ve 
 - [[Testler gerçek tarayıcı açıyordu]] — Test koşusu sırasında Edge'de file:///…/Temp/yh-örnek-*/proje kökü/yol-haritasi/
 - [[Harita tasarımı tarayıcıya göre yapıldı, hedef VS Code eklen]] — Metro örneği sabit lacivert renk, satır içi betik ve geniş ekranla tasarlandı; k
+- [[Tekrar eden ret kanıt tanınmadı commit sha, `test nn`, `ölçü]] — TASLAK: 24 kez: kanıt tanınmadı: commit sha, `test n/n`, `ölçüm ... sayı`, `dosya: yol`,

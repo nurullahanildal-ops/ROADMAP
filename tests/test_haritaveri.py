@@ -35,6 +35,20 @@ class PanoTesti(KasaTesti):
         self.assertFalse(list(hedef.parent.glob("*.tmp")), "geçici dosya kalmaz")
         self.assertNotIn(b"\r\n", hedef.read_bytes())
 
+    def test_yarim_ayrimi(self) -> None:
+        from yolharitasi.harita import Harita
+
+        h = Harita.yukle(self.ayar)
+        m = next(iter(h.maddeler.values()))
+        m.kutu = "/"
+        yarim = {x["kod"]: x["yarim"] for x in haritaveri.yol_listesi(h)}
+        self.assertTrue(yarim[m.kod], "canlı kos maddesi değil: yarım")
+        self.assertFalse(any(v for k, v in yarim.items() if k != m.kod), "[/] olmayan yarım sayılmaz")
+        canli = self.ayar.durum_dizini / "kos_canli.json"
+        canli.write_text(json.dumps({"madde": {"kod": m.kod}}), encoding="utf-8")
+        yarim = {x["kod"]: x["yarim"] for x in haritaveri.yol_listesi(h, self.ayar)}
+        self.assertFalse(yarim[m.kod], "kos canlı maddesi yarım değil")
+
     def test_durum_degisince_yenilenir(self) -> None:
         gorunum.uret(self.ayar)
         self.assertIsNone(self.oku()["pano"]["kaldigimiz_yer"], "iş kaydı yok")
@@ -82,6 +96,19 @@ class PanoTesti(KasaTesti):
         self.assertTrue(any(s.startswith("Sırada") for s in d["kart"]))
         self.assertFalse(any("───" in s for s in d["kart"]), "çerçeve çizgisi yok")
         self.assertTrue(d["yaz"], "Yaz satırının komutu")
+
+    def test_son_devir_bayat_ve_taze(self) -> None:
+        from yolharitasi import olay
+
+        devir.kart(self.ayar, baglam=10, calisma=self.kok)
+        taze = haritaveri.pano(self.ayar, self.harita())["son_devir"]
+        self.assertFalse(taze["bayat"], "devirden sonra iş bitmedi")
+        self.assertIsNone(taze["surdur"])
+        olay.yaz(self.ayar.durum_dizini, "bitti", id="x-yok-1")
+        d = haritaveri.pano(self.ayar, self.harita())["son_devir"]
+        self.assertTrue(d["bayat"], "devirden sonra bitti olayı")
+        self.assertTrue(d["surdur"], "sürdürülecek kod verilir")
+        self.assertTrue(d["zaman"] and d["yaz"], "eski kart tarihiyle kalır")
 
     def test_bitis_ve_ilerleme(self) -> None:
         b = haritaveri.pano(self.ayar, self.harita())["bitis"]

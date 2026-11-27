@@ -3,17 +3,17 @@
 Kod üretir; asıl kaynak alan notları. Kişinin notu bloğun dışına.
 
 <!-- yh:roadmap -->
-**%92 bitti** (234 / 254) · bitiş ~1 gün
+**%92 bitti** (235 / 254) · bitiş ~1 gün
 
-▶ **Şimdi:** [[Harita 4#^mot-hrt-12|MOT-HRT-12 Durumlar yazıyla: süzgeç, renk anahtarı ve ayrıntıda sembol yerine Tamamlanan, Devam eden, Yarım kalan, Sırada]] · Motor › Harita (4. parça) › 12
-**Sıradaki:** 2. [[Harita 3#^mot-hrt-8|MOT-HRT-8]] · 3. [[Harita 3#^mot-hrt-9|MOT-HRT-9]] · 4. [[Harita 3#^mot-hrt-10|MOT-HRT-10]]
+▶ **Şimdi:** [[Harita 3#^mot-hrt-8|MOT-HRT-8 Eksik düz Türkçe açıklamaları doldur: 240 madde ve her hat için bir amaç cümlesi]] · Motor › Harita (3. parça) › 8
+**Sıradaki:** 2. [[Harita 3#^mot-hrt-9|MOT-HRT-9]] · 3. [[Harita 3#^mot-hrt-10|MOT-HRT-10]] · 4. [[Plan yürütücü 6#^mot-kos-33|MOT-KOS-33]]
 **Bekleyen sorular (1):** [[Harita 2#^mot-hrt-5c|MOT-HRT-5c]]
-**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (243 bitti kaydı, 14 gün)
+**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (244 bitti kaydı, 14 gün)
 
 ```mermaid
 flowchart TD
   P["yol-haritasi"]
-  P --> K0["Motor %94"]
+  P --> K0["Motor %95"]
   P --> K1["Eklenti %100"]
   P --> K2["Yayın %62"]
 ```
@@ -42,12 +42,12 @@ flowchart TD
 - ~~[[Başlangıç hattı 4|Başlangıç hattı (4. parça)]]~~
 - ~~[[Beyin ve devir|Beyin ve devir]]~~
 - -- **[[Beyin ve devir 2|Beyin ve devir (2. parça)]]**
-  - -- [[Beyin ve devir 2#^mot-bey-6|6 Hatadan derse otomatik: tekrar eden ret ders olur, paket dersi taşır (F-0013)]] · sıra 6
+  - -- [[Beyin ve devir 2#^mot-bey-6|6 Hatadan derse otomatik: tekrar eden ret ders olur, paket dersi taşır (F-0013)]] · sıra 5
     - ~~[[Beyin ve devir 2#^mot-bey-6a|6a Kalıp ve sayaç: ret ve sorun nedenleri kalıba indirgenir (sayı, kimlik, yol atılır); 3. tekrarda taslak ders ve olay (test)]]~~
     - ~~[[Beyin ve devir 2#^mot-bey-6b|6b Taslak dersin dolması: yh ve kos turunda taslak ders varsa önce doldurulur; dolmayan taslak işaretli kalır (test)]]~~
     - ~~[[Beyin ve devir 2#^mot-bey-6c|6c Süreç dersi pakete: dosyaya bağlı olmayan dersler her kos paketinde en çok 2 satır (test)]]~~
     - ~~[[Beyin ve devir 2#^mot-bey-6d|6d Sorun kapanışında ders: dersiz kapanışta uyarı; aynı tür 2. kez kapanıyorsa ders önerisi; engellemez (test)]]~~
-    - ★ [[Beyin ve devir 2#^mot-bey-6e|6e Harita verisi ve geçmiş: tekrar eden kalıplar harita verisine girer; günlükteki 36 ret bir kez taranır, kuru koşu kişiye (test)]] · sıra 6
+    - ★ [[Beyin ve devir 2#^mot-bey-6e|6e Harita verisi ve geçmiş: tekrar eden kalıplar harita verisine girer; günlükteki 36 ret bir kez taranır, kuru koşu kişiye (test)]] · sıra 5
 - ~~[[Bilgi katmanı ve görünüm|Bilgi katmanı ve görünüm]]~~
 - ~~[[Bilgi katmanı ve görünüm 2|Bilgi katmanı ve görünüm (2. parça)]]~~
 - ~~[[Bilgi katmanı ve görünüm 3|Bilgi katmanı ve görünüm (3. parça)]]~~
@@ -61,12 +61,11 @@ flowchart TD
 - -- **[[Harita 3|Harita (3. parça)]]**
   - ~~[[Harita 3#^mot-hrt-6|6 Metro görünümü: yol şeritlerinin yerine metro haritası, istasyonlarda kod değil düz Türkçe açıklama]]~~
   - ~~[[Harita 3#^mot-hrt-7|7 Her madde düz Türkçe açıklamayla kaydedilir: yh ekle sade ister, dogrula eksik açıklamayı uyarır]]~~
-  - ★ [[Harita 3#^mot-hrt-8|8 Eksik düz Türkçe açıklamaları doldur: 240 madde ve her hat için bir amaç cümlesi]] · sıra 2
-  - ★ [[Harita 3#^mot-hrt-9|9 Etkinlik çubuğunda yh simgesi: kenar panelinde kısa kokpit, tıklayınca tam metro haritası]] · sıra 3
-  - ★ [[Harita 3#^mot-hrt-10|10 Dosya adları Türkçe açıklamalı: alan, karar ve fikir notları işin amacıyla adlandırılır, bağlantılar bozulmaz]] · sıra 4
+  - ▶ **[[Harita 3#^mot-hrt-8|8 Eksik düz Türkçe açıklamaları doldur: 240 madde ve her hat için bir amaç cümlesi]]** · sıra 1
+  - ★ [[Harita 3#^mot-hrt-9|9 Etkinlik çubuğunda yh simgesi: kenar panelinde kısa kokpit, tıklayınca tam metro haritası]] · sıra 2
+  - ★ [[Harita 3#^mot-hrt-10|10 Dosya adları Türkçe açıklamalı: alan, karar ve fikir notları işin amacıyla adlandırılır, bağlantılar bozulmaz]] · sıra 3
   - ~~[[Harita 3#^mot-hrt-11|11 Webview eklenti kuralları: CSP ve nonce, tema değişkenleri, durum saklama, dar panel]]~~
-- **[[Harita 4|Harita (4. parça)]]**
-  - ▶ **[[Harita 4#^mot-hrt-12|12 Durumlar yazıyla: süzgeç, renk anahtarı ve ayrıntıda sembol yerine Tamamlanan, Devam eden, Yarım kalan, Sırada]]** · sıra 1
+- ~~[[Harita 4|Harita (4. parça)]]~~
 - ~~[[Plan yürütücü|Plan yürütücü (1. parça)]]~~
 - ~~[[Plan yürütücü 2|Plan yürütücü (2. parça)]]~~
 - ~~[[Plan yürütücü 3|Plan yürütücü (3. parça)]]~~
@@ -80,13 +79,13 @@ flowchart TD
   - ~~[[Plan yürütücü 5#^mot-kos-31|31 Aynı hesapta ikinci sohbet kilidi (oturum kimliği) + yazma kancası: zincir başka yerde sürerken Edit/Write reddedilir]]~~
   - ~~[[Plan yürütücü 5#^mot-kos-8|8 Kişi yokken onay: context-mode Agent istemini değiştiriyor, auto mod ilk çağrıyı onaylamıyor. Yerel eklenti yaması ([ctx:atla]) eklenti güncellemesinde kaybolur; yh saglik denetlesin]]~~
   - ~~[[Plan yürütücü 5#^mot-kos-9|9 Bağlam ölçümü abartılı: Stop kancası transcript JSONL baytını (meta + kanca yükü dahil) bağlam sayıyor; ince orkestratör %86 görünüp erken DUR alıyor]]~~
-  - ★ [[Plan yürütücü 5#^mot-kos-32|32 Sürücü yazma kuyruğu: sohbet beklemez, commit yalnız maddenin dosyaları (F-0014)]] · sıra 7
-    - ★ [[Plan yürütücü 5#^mot-kos-32a|32a İşçi yazı kaydı ve commit sınırı: sürücü ortamında yazma kancası işçinin yollarını kaydeder; madde commit'i yalnız bunları alır; kayıt yoksa fark yöntemi (test)]] · sıra 7
-    - ★ [[Plan yürütücü 5#^mot-kos-32b|32b Yazma kuyruğu: sürücü canlıyken yh yazıları kuyruğa girer; madde arasında ve bitişte sırayla uygulanır; olay yazılır (test)]] · sıra 8
-    - ★ [[Plan yürütücü 5#^mot-kos-32c|32c Sohbet kancası: fikir ve karar yolları engellenmez, kuyruğa alınır ve kişiye söylenir; kod dosyasında engel sürer (test)]] · sıra 9
-    - ★ [[Plan yürütücü 5#^mot-kos-32d|32d Harita ve çakışma: pano sürücünün yerini ve kuyruk sayısını gösterir; uygulanamayan yazı sorun olur (test)]] · sıra 10
+  - ★ [[Plan yürütücü 5#^mot-kos-32|32 Sürücü yazma kuyruğu: sohbet beklemez, commit yalnız maddenin dosyaları (F-0014)]] · sıra 6
+    - ★ [[Plan yürütücü 5#^mot-kos-32a|32a İşçi yazı kaydı ve commit sınırı: sürücü ortamında yazma kancası işçinin yollarını kaydeder; madde commit'i yalnız bunları alır; kayıt yoksa fark yöntemi (test)]] · sıra 6
+    - ★ [[Plan yürütücü 5#^mot-kos-32b|32b Yazma kuyruğu: sürücü canlıyken yh yazıları kuyruğa girer; madde arasında ve bitişte sırayla uygulanır; olay yazılır (test)]] · sıra 7
+    - ★ [[Plan yürütücü 5#^mot-kos-32c|32c Sohbet kancası: fikir ve karar yolları engellenmez, kuyruğa alınır ve kişiye söylenir; kod dosyasında engel sürer (test)]] · sıra 8
+    - ★ [[Plan yürütücü 5#^mot-kos-32d|32d Harita ve çakışma: pano sürücünün yerini ve kuyruk sayısını gösterir; uygulanamayan yazı sorun olur (test)]] · sıra 9
 - **[[Plan yürütücü 6|Plan yürütücü (6. parça)]]**
-  - ★ [[Plan yürütücü 6#^mot-kos-33|33 Yazma kancası proje dışına yazmayı da reddediyor (geçici klasör)]] · sıra 5
+  - ★ [[Plan yürütücü 6#^mot-kos-33|33 Yazma kancası proje dışına yazmayı da reddediyor (geçici klasör)]] · sıra 4
 - ~~[[Sinir ağı|Sinir ağı]]~~
 - ~~[[Sorgu|Sorgu]]~~
 - ~~[[Çekirdek|Çekirdek]]~~

@@ -390,9 +390,21 @@ def veri(ayar: Ayar, h: Harita, otomatik: bool = False) -> dict[str, Any]:
         del h.kilometre_bilgi
 
 
-def yol_listesi(h: Harita) -> list[dict[str, Any]]:
+def _canli_kod(ayar: Ayar | None) -> str:
+    """Kos canlı dosyasında yürüyen maddenin kodu; dosya yok / bozuksa boş."""
+    if ayar is None:
+        return ""
+    from . import kos  # geç içe aktarma: kos ağır, yalnız burada gerekir
+
+    m = kos.canli_oku(ayar).get("madde")
+    return str(m.get("kod", "")) if isinstance(m, dict) else ""
+
+
+def yol_listesi(h: Harita, ayar: Ayar | None = None) -> list[dict[str, Any]]:
     """Yol çizimi (MOT-HRT-2b, 6): dosya sırasıyla düz madde listesi; `ust` üst maddenin kodu (yoksa boş),
-    `alan` yan dal, `ana` ana dal, `sade` düz etiket. Ağaç tarafta kurulur; veri küçük kalır."""
+    `alan` yan dal, `ana` ana dal, `sade` düz etiket. Ağaç tarafta kurulur; veri küçük kalır.
+    `yarim` (MOT-HRT-12): `[/]` madde kos canlı maddesi değilse yarım kalmıştır (üzerinde çalışan yok)."""
+    canli = _canli_kod(ayar)
     return [
         {
             "kod": m.kod,
@@ -402,6 +414,7 @@ def yol_listesi(h: Harita) -> list[dict[str, Any]]:
             "alan": m.alan.baslik,
             "ana": h.kategori_adi(m.alan),  # metro: ana dal (MOT-HRT-6)
             "sade": (m.deger("sade") or "").strip(),  # düz Türkçe etiket; boşsa tarafta başlık temizlenir
+            "yarim": m.kutu == "/" and m.kod != canli,
         }
         for m in h.maddeler.values()
     ]
@@ -416,7 +429,7 @@ def _veri(ayar: Ayar, h: Harita, otomatik: bool) -> dict[str, Any]:
         "proje": ayar.ad,
         "uretildi": olay.simdi(),
         "pano": pano(ayar, h, otomatik),
-        "yol": yol_listesi(h),
+        "yol": yol_listesi(h, ayar),
         "saglik": _saglik(olaylar),
         "sorunlar": sor,
         "kararlar": kar,
