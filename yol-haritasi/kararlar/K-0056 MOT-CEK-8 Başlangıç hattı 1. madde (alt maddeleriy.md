@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: kisi
 tarih: 2026-11-27
 dugum: mot-cek-8
+uygulandi: 2026-11-27
 ---
 # K-0056 MOT-CEK-8: Başlangıç hattı 1. madde (alt maddeleriyle 10 KB) bölünemiyor. A) 1a–1p'yi 'yh yeniden tasi' ile ayrı alana taşı (üst bağı kopar). B) Sınır istisnası tanı (10 KB kalsın). Hangisi?
 

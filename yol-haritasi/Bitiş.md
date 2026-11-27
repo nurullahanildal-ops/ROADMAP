@@ -1,7 +1,7 @@
 # Bitiş
 
 Bugünden son kilometre taşına kalan alanlar. Olası ~1 gün (en iyi ~1 gün, kötü ~1 gün).
-Güven: orta (208 bitti kaydı, 14 gün). Varsayım: boyut S / M / L = 1 / 2 / 4 oturum.
+Güven: orta (209 bitti kaydı, 14 gün). Varsayım: boyut S / M / L = 1 / 2 / 4 oturum.
 
 ```mermaid
 gantt
@@ -10,7 +10,6 @@ gantt
   axisFormat %d.%m
   section Kilometre taşı yok
   Bilgi katmanı ve görünüm :a0, 2026-11-27, 1d
-  Çekirdek :a1, 2026-11-27, 1d
-  Eklenti ve kurulum :a2, 2026-11-27, 1d
-  Herkese açık sürüm :a3, 2026-11-27, 1d
+  Eklenti ve kurulum :a1, 2026-11-27, 1d
+  Herkese açık sürüm :a2, 2026-11-27, 1d
 ```

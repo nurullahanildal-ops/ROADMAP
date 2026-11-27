@@ -28,7 +28,7 @@ Amaç: motorun çekirdeği (TASARIM §16 Y1).
   - secenek:: 1a–1p'yi ayrı alana taşı (üst bağı kopar)
   - oneri:: sınır istisnası: tek üst maddeli (bölünemez) alan notunda dogrula 8 KB uyarısı vermez (dogrula.py + saglik.py)
   - karar:: [[K-0055 Başlangıç hattı 1. madde (1a–1p alt maddeleriyle)]]
-  - bulunan:: 1/2
+  - bulunan:: 2/2
   - kanit:: test 485/485 OK, ruff+mypy temiz; kimlik 194=194; Plan yürütücü.md 9108→8015 B (mot-kos-8,9 → 5. parça); Başlangıç hattı.md K-0055 istisnası / dosya: motor/yolharitasi/bicim.py, motor/yolharitasi/dogrula.py, motor/yolharitasi/saglik.py, tests/test_dogrula.py
 - [x] **4** test_devir.test_kendi_haritasi düşüyor: gerçek harita 'Biten' satırı 'kanıt (test|commit|ölçüm|kişi)' yerine 'kanıt eklenti/…' (dosya kanıtı) gösteriyor [id:: mot-cek-4] ^mot-cek-4
   - boyut:: S
@@ -44,10 +44,11 @@ Amaç: motorun çekirdeği (TASARIM §16 Y1).
   - bulundu:: [[Çekirdek#^mot-cek-2|MOT-CEK-2]]
   - kanit:: test 271/271 (3 düz + 17 .tmp çalkalama altında OK; 1 çalkalamalı koşu errors=1, yakalanmadı: MOT-CEK-11). Sebep: test_devir.test_kendi_haritasi canlı _durum'u copytree ediyordu; kos'un kos_canli.json.<pid>.tmp dosyası kopyadan önce silinince shutil.Error (yarışta 300 kopyada 70). Düzeltme: tests/canli.py kasa_kopyala (.kilit/*.tmp atlar, kaybolanı yok sayar, PermissionError'da yeniden dener), jsonl_oku (yarım son satır); test_bekci, test_kasa_temiz aynı korumayı aldı; tests/test_canli.py yarış regresyonu (eski yöntemle error verir). ruff + mypy temiz
   - bulunan:: 2/2
-- [ ] **8** Başlangıç hattı 1. madde (alt maddeleriyle 10 KB) bölünemiyor: ya 1a–1p yh yeniden tasi ile ayrı alana (üst bağı kopar) ya sınır istisnası; kişi karar verir [id:: mot-cek-8] ^mot-cek-8
+- [x] **8** Başlangıç hattı 1. madde (alt maddeleriyle 10 KB) bölünemiyor: ya 1a–1p yh yeniden tasi ile ayrı alana (üst bağı kopar) ya sınır istisnası; kişi karar verir [id:: mot-cek-8] ^mot-cek-8
   - bulundu:: [[Çekirdek#^mot-cek-3|MOT-CEK-3]]
   - soru:: MOT-CEK-8: Başlangıç hattı 1. madde (alt maddeleriyle 10 KB) bölünemiyor. A) 1a–1p'yi 'yh yeniden tasi' ile ayrı alana taşı (üst bağı kopar). B) Sınır istisnası tanı (10 KB kalsın). Hangisi?
   - karar:: [[K-0056 MOT-CEK-8 Başlangıç hattı 1. madde (alt maddeleriy]]
+  - kanit:: K-0056 kişi kararı B: sınır istisnası; bolunemez (bicim.py:158) dogrula/saglik'ta 8 KB uyarısını susturur; dogrula Başlangıç hattı.md için uyarı vermiyor; 485 test OK
 - [x] **9** Yayın › Herkese açık sürüm alan notu 14 KB > 8 KB: böl (1. madde büyük; MOT-CEK-3 kararına bağlı) [id:: mot-cek-9] ^mot-cek-9
   - bulundu:: [[Çekirdek#^mot-cek-3|MOT-CEK-3]]
   - kanit:: test 271/271; ölçüm Yayın alan notu 15 KB bölündü 3 parça en büyük 6 KB; dosya: yol-haritasi/alanlar/Yayın

@@ -178,7 +178,7 @@
    "y": 360,
    "duzey": 2,
    "kod": "",
-   "renk": "3"
+   "renk": "4"
   },
   {
    "id": "k1",
@@ -338,9 +338,9 @@
  "sunum": {
   "proje": {
    "ad": "yol-haritasi",
-   "biten": 199,
+   "biten": 200,
    "toplam": 214,
-   "yuzde": 92
+   "yuzde": 93
   },
   "simdi": {
    "kod": "YAY-HER-1d",
@@ -3521,9 +3521,9 @@
       "kod": "MOT-CEK",
       "ad": "Çekirdek",
       "not": "Çekirdek.md",
-      "biten": 10,
+      "biten": 11,
       "toplam": 11,
-      "yuzde": 90,
+      "yuzde": 100,
       "simdi": false,
       "maddeler": [
        {
@@ -3644,14 +3644,14 @@
         "numara": "8",
         "baslik": "Başlangıç hattı 1. madde (alt maddeleriyle 10 KB) bölünemiyor: ya 1a–1p yh yeniden tasi ile ayrı alana (üst bağı kopar) ya sınır istisnası; kişi karar verir",
         "sade": "",
-        "durum": "bekliyor",
+        "durum": "bitti",
         "havuz": false,
         "kilometre": "",
         "bagimli": [],
         "simdi": false,
-        "biten": 0,
+        "biten": 1,
         "toplam": 1,
-        "yuzde": 0,
+        "yuzde": 100,
         "alt": []
        },
        {
@@ -4520,9 +4520,9 @@
       ]
      }
     ],
-    "biten": 199,
+    "biten": 200,
     "toplam": 214,
-    "yuzde": 92,
+    "yuzde": 93,
     "simdi": true
    }
   ]

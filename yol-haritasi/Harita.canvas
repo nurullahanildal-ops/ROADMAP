@@ -7,7 +7,7 @@
    "y": 0,
    "width": 400,
    "height": 120,
-   "text": "# yol-haritasi\n██████████████████░░ %92\n199 / 214 iş bitti"
+   "text": "# yol-haritasi\n███████████████████░ %93\n200 / 214 iş bitti"
   },
   {
    "id": "buradasin",
@@ -35,7 +35,7 @@
    "y": 200,
    "width": 320,
    "height": 90,
-   "text": "## Diğer\n█████████░ %92 (199/214)",
+   "text": "## Diğer\n█████████░ %93 (200/214)",
    "color": "5"
   },
   {
@@ -194,15 +194,15 @@
    "x": 0,
    "y": 2026,
    "width": 320,
-   "height": 118,
-   "text": "**Çekirdek**\n█████████░ %90 (10/11)\nBaşlangıç hattı 1. madde (alt maddeleriyle 10 KB) bölünemiy…",
-   "color": "3"
+   "height": 92,
+   "text": "**Çekirdek**\n██████████ %100 (11/11)",
+   "color": "4"
   },
   {
    "id": "d0a16",
    "type": "text",
    "x": 0,
-   "y": 2164,
+   "y": 2138,
    "width": 320,
    "height": 118,
    "text": "**Eklenti ve kurulum**\n███████░░░ %73 (11/15)\nÇok proje / çok oturum: hangi kaldığımız yer (yer imi, seçi…",
@@ -212,7 +212,7 @@
    "id": "d0a17",
    "type": "text",
    "x": 0,
-   "y": 2302,
+   "y": 2276,
    "width": 320,
    "height": 118,
    "text": "**Herkese açık sürüm**\n██░░░░░░░░ %18 (2/11)\nY9 Herkese açık sürüm (README TR / EN, lisans) + quest3_kas…",
@@ -222,7 +222,7 @@
    "id": "d0a18",
    "type": "text",
    "x": 0,
-   "y": 2440,
+   "y": 2414,
    "width": 320,
    "height": 92,
    "text": "**Herkese açık sürüm 2**\n██████████ %100 (9/9)",
@@ -232,7 +232,7 @@
    "id": "d0a19",
    "type": "text",
    "x": 0,
-   "y": 2552,
+   "y": 2526,
    "width": 320,
    "height": 92,
    "text": "**Herkese açık sürüm 3**\n██████████ %100 (4/4)",

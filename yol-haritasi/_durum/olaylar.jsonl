@@ -1487,3 +1487,8 @@
 {"zaman": "2026-11-27T18:27:56+03:00", "olay": "bitti_reddi", "id": "mot-cek-3", "neden": "kanıt tanınmadı: commit SHA, `test N/N`, `ölçüm ... sayı`, `dosya: yol`, `fikir: F-NNNN` ya da `kişi: ...` gerekir"}
 {"zaman": "2026-11-27T18:28:00+03:00", "olay": "bitti", "id": "mot-cek-3", "kanit": "test 485/485 OK, ruff+mypy temiz; kimlik 194=194; Plan yürütücü.md 9108→8015 B (mot-kos-8,9 → 5. parça); Başlangıç hattı.md K-0055 istisnası / dosya: motor/yolharitasi/bicim.py, motor/yolharitasi/dogrula.py, motor/yolharitasi/saglik.py, tests/test_dogrula.py", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null}
 {"zaman": "2026-11-27T18:28:03+03:00", "olay": "kos_kaydet", "id": "mot-cek-3", "sonuc": "tamam", "ozet": "durum: bitti. Kalan 8 KB uyarıları başka notlarda: Başlangıç hattı 2, Plan yürütücü 3, Bilgi katmanı 2.", "arac": 29, "token": 859726}
+{"zaman": "2026-11-27T18:28:03+03:00", "olay": "kos_commit", "id": "mot-cek-3", "sha": "21a4f7d", "dosya": 21}
+{"zaman": "2026-11-27T18:28:03+03:00", "olay": "kos_sur_tur", "id": "mot-cek-3", "sonuc": "TAMAM"}
+{"zaman": "2026-11-27T18:28:03+03:00", "olay": "basla", "id": "mot-cek-8", "zorla": null}
+{"zaman": "2026-11-27T18:29:12+03:00", "olay": "bitti", "id": "mot-cek-8", "kanit": "K-0056 kişi kararı B: sınır istisnası; bolunemez (bicim.py:158) dogrula/saglik'ta 8 KB uyarısını susturur; dogrula Başlangıç hattı.md için uyarı vermiyor; 485 test OK", "tur": ["test"], "dogrulama": 0, "komutlar": null}
+{"zaman": "2026-11-27T18:29:16+03:00", "olay": "kos_kaydet", "id": "mot-cek-8", "sonuc": "tamam", "ozet": "durum: bitti", "arac": 5, "token": 116327}
