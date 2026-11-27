@@ -10,7 +10,8 @@ Komut: `py -3.12 <bu skill'in iki üst klasörü>/yh.py <komut>` (aşağıda kı
 ## Kurallar
 
 1. Oturum açılışında `yh sor kaldigimiz_yer` (≤ 1 KB). İlk cevabında kaldığımız yeri tek satırla söyle.
-2. Yarım iş varsa onu sürdür; yoksa `yh basla` (imleç). Aynı anda tek `[/]`.
+2. Yarım iş varsa onu sürdür; yoksa `yh basla` (imleç). Oturum başına tek `[/]`; başka oturumun işi ya da onunla aynı alan / dosya
+   reddedilir, sahibi kapanınca devralınır (`--devral`: kişi söylerse).
 3. Model (K-0024): `yh kos yurut <ID> --oturum <bu sohbetin modeli>`. `bu sohbet` → burada yap; `alt ajan` → o model +
    eforla alt ajan (`/yh-kos` döngüsü, `reference/kos.md`). Ayrı model komutu yok.
    Maddeyi `yh goster <ID>` ile oku (dosyalar, ilgili en çok 3 ders); bağlı plan bölümü gerekirse yalnız `yh kaynak <ID>`. Bütün

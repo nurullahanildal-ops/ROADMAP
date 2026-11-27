@@ -85,7 +85,7 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("--onay", action="store_true")
     k.add_argument("--yeniden", action="store_true", help="taban varken yeniden al (kişi isteyince / kilometre taşında)")
     k = alt.add_parser("kanca", help="Claude Code kancası (stdin JSON)")
-    k.add_argument("olay", choices=("baslangic", "bitis", "yazma"))
+    k.add_argument("olay", choices=("baslangic", "bitis", "yazma", "kapanis"))
     k = alt.add_parser("ice", help="içe aktarma: [[ice]] kaynaklarındaki eksik birimleri maddeye çevir")
     k.add_argument("--kuru", action="store_true", help="yalnız say, yazma")
     k = alt.add_parser("kapsam", help="kaynakta olup maddesi olmayan birimler (boş olmalı)")
@@ -145,6 +145,7 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("id", nargs="?")
     k.add_argument("--otomatik", action="store_true")
     k.add_argument("--zorla", action="store_true", help="kapıyı kişi onayıyla geç (bağımlılık geçilmez)")
+    k.add_argument("--devral", action="store_true", help="başka oturumun [/] işini al: sahibi kapandı (kişi söyler)")
 
     k = alt.add_parser("sec", help="/yh girdisini çöz: <ID> | <proje> | <proje>:<ID> | <alan ya da kategori adı>")
     k.add_argument("girdi", nargs="+")
@@ -880,7 +881,7 @@ def _calistir(a: argparse.Namespace, ayar: Ayar) -> int:
         h = Harita.yukle(ayar)
         print(gorunum.goster(h, h.madde(a.id)))
     elif a.komut == "basla":
-        m = islem.basla(ayar, a.id, _otomatik(a), a.zorla)
+        m = islem.basla(ayar, a.id, _otomatik(a), a.zorla, devral=a.devral)
         print(f"[/] {m.kod} {m.baslik}")
     elif a.komut == "sec":
         from . import yerimi

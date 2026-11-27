@@ -1,0 +1,166 @@
+"""Oturum başına tek `[/]` (EKL-KUR-3d, TASARIM §5).
+
+`[/]` maddenin sahibi onu başlatan (ya da devralan) oturumdur: `basla` / `devral` olayının `oturum` alanı
+(`CLAUDE_CODE_SESSION_ID`; terminalde boş = kişi). Kurallar:
+
+- bir oturumda en çok bir `[/]` yaprak;
+- farklı oturumlar paralel yürür, ama aynı alanda ya da ortak `dosyalar` yolunda iki `[/]` olmaz (çakışma reddi);
+- başka oturumun `[/]` maddesi yalnız sahibi kapanınca devralınır.
+
+Kapanmış oturum: `SessionEnd` kancası `oturum_kapandi` yazmış (sonra etkinlik yok) ya da son etkinliği (olay ya da Claude
+Code kaydının değişme zamanı) `[kos] oturum_sn`'den (3600) eski. Sahibi bilinmeyen eski `[/]` kapanmış sayılır.
+"""
+
+from __future__ import annotations
+
+import contextlib
+import os
+import time
+from collections.abc import Callable
+from datetime import datetime
+from typing import Any
+
+from . import olay
+from .ayar import Ayar
+from .bicim import Madde
+from .harita import Harita
+
+SAHIP_OLAYLARI = ("basla", "devral")
+KAPANDI = "oturum_kapandi"
+PAY_SN = 5.0  # kapanış olayı ile kaydın son yazımı arasındaki zaman payı (sn)
+
+
+def kimlik() -> str:
+    """Bu sürecin oturumu (Claude Code Bash aracı `CLAUDE_CODE_SESSION_ID` verir; terminalde boş)."""
+    return os.environ.get("CLAUDE_CODE_SESSION_ID", "")
+
+
+def sahipler(olaylar: list[dict[str, Any]]) -> dict[str, str]:
+    """Madde kimliği → son `basla` / `devral` olayındaki oturum."""
+    s: dict[str, str] = {}
+    for k in olaylar:
+        if k.get("olay") in SAHIP_OLAYLARI and k.get("id"):
+            s[str(k["id"])] = str(k.get("oturum") or "")
+    return s
+
+
+def _zaman(k: dict[str, Any]) -> float:
+    try:
+        return datetime.fromisoformat(str(k.get("zaman"))).timestamp()
+    except ValueError:
+        return 0.0
+
+
+def kapanmis(ayar: Ayar, oturum: str, olaylar: list[dict[str, Any]], saat: Callable[[], float] = time.time) -> bool:
+    if not oturum:
+        return True
+    son = 0.0
+    kapandi = 0.0
+    for k in olaylar:
+        if k.get("oturum") != oturum:
+            continue
+        z = _zaman(k)
+        if k.get("olay") == KAPANDI:
+            kapandi = max(kapandi, z)
+        else:
+            son = max(son, z)
+    from .devir import transcript_yolu
+
+    yol = transcript_yolu(ayar, oturum)
+    if yol is not None:
+        with contextlib.suppress(OSError):
+            son = max(son, yol.stat().st_mtime)
+    if kapandi and son <= kapandi + PAY_SN:  # `--resume` ile yeniden açılan oturum sonra yazar: açık sayılır
+        return True
+    sn = int(ayar.ham.get("kos", {}).get("oturum_sn", 3600))
+    return saat() - son > sn
+
+
+def _ortak_yol(a: list[str], b: list[str]) -> str | None:
+    for x in a:
+        xx = x.strip("/").lstrip("./")
+        for y in b:
+            yy = y.strip("/").lstrip("./")
+            if xx and yy and (xx == yy or xx.startswith(yy + "/") or yy.startswith(xx + "/")):
+                return x
+    return None
+
+
+def cakisma(m: Madde, x: Madde) -> str | None:
+    """İki madde aynı anda `[/]` olamaz mı: aynı alan (alan kodu; devam notları dahil) ya da ortak dosya / klasör."""
+    from .sira import dosyalar
+
+    if m.alan is x.alan or (m.alan.kod and m.alan.kod == x.alan.kod):
+        return f"aynı alan ({m.alan.kod or m.alan.yol.stem})"
+    ortak = _ortak_yol(dosyalar(m), dosyalar(x))
+    return f"aynı dosya ({ortak})" if ortak else None
+
+
+def yapilanlar(h: Harita) -> list[Madde]:
+    return [x for x in h.maddeler.values() if x.kutu == "/" and x.yaprak]
+
+
+def benim(ayar: Ayar, h: Harita, oturum: str | None = None) -> Madde | None:
+    """Bu oturumun `[/]` yaprağı (yoksa None)."""
+    sid = kimlik() if oturum is None else oturum
+    s = sahipler(olay.oku(ayar.durum_dizini))
+    return next((x for x in yapilanlar(h) if s.get(x.id, "") == sid), None)
+
+
+def engel(
+    ayar: Ayar,
+    h: Harita,
+    m: Madde,
+    oturum: str | None = None,
+    saat: Callable[[], float] = time.time,
+    devral: bool = False,
+) -> str | None:
+    """`m` bu oturumda `[/]` olamazsa neden metni; olabilirse None (`m` zaten bu oturumunsa da None). `devral`: kişi
+    "sahibi kapandı" diyor (`--devral` / `kos --zorla`): `m`'nin sahibi canlı görünse de devralınır."""
+    sid = kimlik() if oturum is None else oturum
+    olaylar = olay.oku(ayar.durum_dizini)
+    s = sahipler(olaylar)
+    sahip_m = s.get(m.id, "")
+    if m.kutu == "/" and sahip_m != sid and not devral and not kapanmis(ayar, sahip_m, olaylar, saat):
+        return f"{m.kod} başka oturumda sürüyor (oturum {s.get(m.id, '')[:8]}); yalnız sahibi kapanınca devralınır"
+    for x in yapilanlar(h):
+        if x is m:
+            continue
+        sahip = s.get(x.id, "")
+        if sahip == sid:
+            return f"aynı anda tek [/]: bu oturumda {x.kod} yapılıyor (önce bitti / sorun)"
+        neden = cakisma(m, x)
+        if neden:
+            if kapanmis(ayar, sahip, olaylar, saat):
+                return f"{m.kod} başlatılamaz: {x.kod} ile {neden}; {x.kod} sahibi kapanmış, önce onu devral (yh basla {x.kod})"
+            return f"{m.kod} başlatılamaz: {x.kod} ile {neden}, o iş başka oturumda sürüyor (oturum {sahip[:8]})"
+    return None
+
+
+def devralinacak(ayar: Ayar, h: Harita, m: Madde, oturum: str | None = None) -> str | None:
+    """`m` başka (kapanmış) oturumun `[/]` maddesiyse onun oturumu; değilse None."""
+    if m.kutu != "/":
+        return None
+    sid = kimlik() if oturum is None else oturum
+    sahip = sahipler(olay.oku(ayar.durum_dizini)).get(m.id, "")
+    return sahip if sahip != sid else None
+
+
+def sec(
+    ayar: Ayar, h: Harita, otomatik: bool = False, oturum: str | None = None, devral: bool = False
+) -> tuple[Madde | None, str | None]:
+    """ID'siz başlatma: bu oturumun `[/]` işi; yoksa sıradaki ilk madde ki bu oturum onu alabilir (başka oturumun canlı
+    işi ya da onunla çakışan geçilir). Dönüş (madde, None) ya da (None, neden); sıra boşsa (None, None)."""
+    from .sira import imlec, sirala
+
+    sid = kimlik() if oturum is None else oturum
+    m = benim(ayar, h, sid) or imlec(h, otomatik)
+    if m is None:
+        return None, None
+    ilk = engel(ayar, h, m, sid, devral=devral)
+    if ilk is None:
+        return m, None
+    for x in sirala(h, otomatik):
+        if x.yaprak and engel(ayar, h, x, sid) is None:
+            return x, None
+    return None, ilk

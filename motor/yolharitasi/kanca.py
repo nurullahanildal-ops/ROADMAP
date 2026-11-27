@@ -106,7 +106,10 @@ def bitis(girdi: dict[str, Any]) -> dict[str, Any] | None:
     if yol and Path(str(yol)).is_file():
         bayt = Path(str(yol)).stat().st_size
     h = Harita.yukle(ayar)
-    yapilan = next((m for m in h.maddeler.values() if m.kutu == "/" and m.yaprak), None)
+    from . import sahiplik
+
+    # EKL-KUR-3d: bu oturumun ya da sahibi bilinmeyen (terminal) [/] işi; başka oturumunki değil
+    yapilan = sahiplik.benim(ayar, h, str(girdi.get("session_id", ""))) or sahiplik.benim(ayar, h, "")
     token = baglam_token(Path(str(yol))) if bayt else None
     canli = baglam_yuzde(ayar, token) if token is not None else None
     oturum = str(girdi.get("session_id", ""))
@@ -159,11 +162,27 @@ def yazma(girdi: dict[str, Any]) -> dict[str, Any] | None:
     }
 
 
+def kapanis(girdi: dict[str, Any]) -> dict[str, Any] | None:
+    """SessionEnd (EKL-KUR-3d): bu oturumun `[/]` işi varsa `oturum_kapandi` yazılır; o iş artık başka oturumca devralınır."""
+    from . import olay, sahiplik
+    from .harita import Harita
+
+    kok = _kok(girdi)
+    sid = str(girdi.get("session_id") or os.environ.get("CLAUDE_CODE_SESSION_ID", ""))
+    if kok is None or not sid:
+        return None
+    ayar = yukle(kok)
+    m = sahiplik.benim(ayar, Harita.yukle(ayar), sid)
+    if m is not None:
+        olay.yaz(ayar.durum_dizini, sahiplik.KAPANDI, oturum=sid, id=m.id, neden=str(girdi.get("reason") or "") or None)
+    return None
+
+
 def main(argv: list[str]) -> int:
     olay_adi = argv[0] if argv else ""
     try:
         girdi = _girdi()
-        islev = {"baslangic": baslangic, "bitis": bitis, "yazma": yazma}.get(olay_adi)
+        islev = {"baslangic": baslangic, "bitis": bitis, "yazma": yazma, "kapanis": kapanis}.get(olay_adi)
         cikti = islev(girdi) if islev else None
     except Exception:  # noqa: BLE001 — kanca oturumu asla bozmaz
         return 0

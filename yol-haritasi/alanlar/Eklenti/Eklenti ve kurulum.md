@@ -50,7 +50,8 @@ Amaç: Claude Code eklentisi, /yh, kancalar, projeme kur (§12, §22; Y4).
     - kanit:: test 134/134 (tests/test_yerimi.py: sec() kural 1-4, tek Öneri + Diğer); commit'lenmemiş, commit yok
   - [x] **3c** İpucu: /yh <ID> | <proje> | <proje>:<ID> | <alan ya da kategori adı> seçimi doğrudan yapar [id:: ekl-kur-3c] ^ekl-kur-3c
     - kanit:: test 486/486 (tests/test_yerimi.py test_yh_girdisi_secimi_dogrudan_yapar: kimlik, yaprak olmayan kimlik, alan, kategori, proje, proje:ID --kok komutu, belirsiz proje, eşleşmeyen = ek not çıkış 3, cli sec --basla öteki haritada [/], kaldigimiz_yer İpucu satırı); ruff + mypy temiz; ölçüm: gerçek depoda yh sec EKL-KUR-3c / 'Eklenti ve kurulum' / Eklenti / yol-haritasi / quest3_kask doğru çözdü; dosya: motor/yolharitasi/yerimi.py coz, cli.py sec, beyin.py İpucu, commands/yh.md; commit'lenmemiş
-  - [ ] **3d** Oturum başına tek [/]: [/] maddeye oturum kimliği; farklı alanda paralel, aynı alan / dosyada çakışma reddi; yalnız sahibi kapanmış iş devralınır [id:: ekl-kur-3d] ^ekl-kur-3d
+  - [x] **3d** Oturum başına tek [/]: [/] maddeye oturum kimliği; farklı alanda paralel, aynı alan / dosyada çakışma reddi; yalnız sahibi kapanmış iş devralınır [id:: ekl-kur-3d] ^ekl-kur-3d
+    - kanit:: test 498/498 OK (yeni tests/test_sahiplik.py 12 test: oturum kimliği, oturum başına tek, farklı alan paralel, aynı alan/dosya reddi, kapanınca devral, --devral, SessionEnd); ruff temiz; mypy temiz; dogrula 0 hata. sahiplik.py + basla/kos/dogrula/kanca; SessionEnd kancası hooks.json + kur_kullanici (kullanıcı settings.json'a yeniden kurulumla girer)
   - [ ] **3e** Devir kartı 'Yaz' satırı tam komut: /yh <ID>, başka projede /yh <proje>:<ID> [id:: ekl-kur-3e] ^ekl-kur-3e
 - [ ] **4** Kod haritası src düzeni: PYTHONPATH kökü altındaki paketlerin içe aktarmaları çözülmüyor (motor/yolharitasi ← tests kenarı yok); son ek eşleşmesi [id:: ekl-kur-4] ^ekl-kur-4
   - bulundu:: [[Başlangıç hattı 3#^mot-bas-10a|MOT-BAS-10a]]

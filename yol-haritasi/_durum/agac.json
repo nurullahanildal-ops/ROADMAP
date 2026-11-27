@@ -338,9 +338,9 @@
  "sunum": {
   "proje": {
    "ad": "yol-haritasi",
-   "biten": 201,
+   "biten": 202,
    "toplam": 214,
-   "yuzde": 93
+   "yuzde": 94
   },
   "simdi": {
    "kod": "YAY-HER-1d",
@@ -3708,9 +3708,9 @@
       "kod": "EKL-KUR",
       "ad": "Eklenti ve kurulum",
       "not": "Eklenti ve kurulum.md",
-      "biten": 12,
+      "biten": 13,
       "toplam": 15,
-      "yuzde": 80,
+      "yuzde": 86,
       "simdi": false,
       "maddeler": [
        {
@@ -3910,9 +3910,9 @@
         "kilometre": "",
         "bagimli": [],
         "simdi": false,
-        "biten": 3,
+        "biten": 4,
         "toplam": 5,
-        "yuzde": 60,
+        "yuzde": 80,
         "alt": [
          {
           "kod": "EKL-KUR-3a",
@@ -3968,14 +3968,14 @@
           "numara": "3d",
           "baslik": "Oturum başına tek [/]: [/] maddeye oturum kimliği; farklı alanda paralel, aynı alan / dosyada çakışma reddi; yalnız sahibi kapanmış iş devralınır",
           "sade": "",
-          "durum": "bekliyor",
+          "durum": "bitti",
           "havuz": false,
           "kilometre": "",
           "bagimli": [],
           "simdi": false,
-          "biten": 0,
+          "biten": 1,
           "toplam": 1,
-          "yuzde": 0,
+          "yuzde": 100,
           "alt": []
          },
          {
@@ -4520,9 +4520,9 @@
       ]
      }
     ],
-    "biten": 201,
+    "biten": 202,
     "toplam": 214,
-    "yuzde": 93,
+    "yuzde": 94,
     "simdi": true
    }
   ]

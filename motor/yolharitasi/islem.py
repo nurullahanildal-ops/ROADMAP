@@ -11,13 +11,13 @@ from pathlib import Path
 from typing import Any
 
 from . import kanit as kanit_mod
-from . import olay
+from . import olay, sahiplik
 from .ayar import Ayar
 from .bicim import BITMIS, Madde, Not, alan_yaz, bagimli_ekle, kutu_degistir, madde_satiri, not_ayristir, not_yaz
 from .devir import efor_tablo
 from .harita import Harita, Sorun
 from .hata import YhHata
-from .sira import bekleme_nedeni, imlec, korunan_kapisi, onayli, plan_kapisi
+from .sira import bekleme_nedeni, korunan_kapisi, onayli, plan_kapisi
 
 SORUN_TURLERI = ("engel", "hata", "karar", "dis", "borc")
 BORC_ONCELIK = "P2"  # borç (eski bağımlılık, teknik borç) bloklamaz: çözüm sıraya normal öncelikle girer (MOT-BAS-2f)
@@ -73,26 +73,41 @@ def _ustleri_kapat(ayar: Ayar, kimlik: str) -> list[str]:
 # --- basla / bitti / iptal ---
 
 
-def basla(ayar: Ayar, kimlik: str | None = None, otomatik: bool = False, zorla: bool = False) -> Madde:
+def basla(
+    ayar: Ayar,
+    kimlik: str | None = None,
+    otomatik: bool = False,
+    zorla: bool = False,
+    oturum: str | None = None,
+    devral: bool = False,
+) -> Madde:
+    """Maddeyi bu oturumun `[/]` işi yapar (EKL-KUR-3d): oturum başına tek `[/]`; başka oturumla aynı alan / dosya
+    çakışırsa red; başka oturumun `[/]` maddesi yalnız sahibi kapanınca devralınır (`devral` olayı). `devral`: kişi sahibin
+    kapandığını söylüyor (kanca kaçtı, oturum asılı): canlı görünse de devralınır."""
+    sid = sahiplik.kimlik() if oturum is None else oturum
     with olay.Kilit(ayar.durum_dizini):
         h = _yukle(ayar)
         if kimlik is None:
-            m = imlec(h, otomatik)
-            if m is None:
-                raise YhHata("sırada hazır madde yok (yh sira / yh dogrula)")
+            secilen, neden = sahiplik.sec(ayar, h, otomatik, sid, devral)
+            if secilen is None:
+                raise YhHata(neden or "sırada hazır madde yok (yh sira / yh dogrula)")
+            m = secilen
         else:
             m = h.madde(kimlik)
-        if m.kutu == "/":
+        if m.kutu == "/" and (not m.yaprak or sahiplik.devralinacak(ayar, h, m, sid) is None):
             return m
-        diger = [x for x in h.maddeler.values() if x.kutu == "/" and x.yaprak and x is not m]
-        if diger:
-            raise YhHata(f"aynı anda tek [/]: {diger[0].kod} yapılıyor (önce bitti / sorun)")
+        engel = sahiplik.engel(ayar, h, m, sid, devral=devral)
+        if engel:
+            raise YhHata(engel)
+        if m.kutu == "/":
+            _olay(ayar, "devral", id=m.id, oturum=sid, eski=sahiplik.devralinacak(ayar, h, m, sid) or None)
+            return m
         neden = bekleme_nedeni(h, m, otomatik, kapilar=not zorla)
         if neden:
             raise YhHata(f"{m.kod} başlatılamaz: {neden}")
         kutu_degistir(m.alan.satirlar, m, "/")
         not_yaz(m.alan.yol, m.alan.satirlar)
-        _olay(ayar, "basla", id=m.id, zorla=zorla or None)
+        _olay(ayar, "basla", id=m.id, zorla=zorla or None, oturum=sid or None)
         return _yukle(ayar).madde(m.id)
 
 

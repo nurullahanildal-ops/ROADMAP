@@ -217,7 +217,10 @@ Amaç: şirketin bütün ajanları tek ekranda, ne yaptıkları görünür.
 5. aynı alan ve aynı depo (bağlam değişmez);
 6. numara sırası.
 
-Aynı anda tek `[/]` olur. Sıra not dosyalarına yazılmaz; yalnız üretilen dosyalarda durur.
+Oturum başına tek `[/]` olur (EKL-KUR-3d): `basla` olayı oturum kimliğini (`CLAUDE_CODE_SESSION_ID`; terminalde boş = kişi)
+yazar. Farklı oturumlar paralel yürür, ama aynı alanda ya da ortak `dosyalar` yolunda iki `[/]` olmaz. Başka oturumun `[/]` işi
+yalnız sahibi kapanınca (`SessionEnd` kancası `oturum_kapandi` yazdı ya da `[kos] oturum_sn`'den uzun ses yok) devralınır
+(`devral` olayı); kişi `yh basla <ID> --devral` ile zorlar. Sıra not dosyalarına yazılmaz; yalnız üretilen dosyalarda durur.
 
 ## 6. `/yh` akışı ve komutlar
 

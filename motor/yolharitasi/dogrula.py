@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
-from . import BICIM, sadesatir
+from . import BICIM, olay, sadesatir
 from .ayar import Ayar
 from .bicim import ALAN_SATIRI_RE, BILINEN_ALANLAR, BITMIS, KUTULAR, Madde, link_adi
 from .harita import Harita
@@ -127,9 +127,21 @@ def dogrula(ayar: Ayar, h: Harita | None = None) -> list[Bulgu]:
     for kimlik, yol in h.kopyalar:
         hata(str(yol.relative_to(ayar.harita)).replace("\\", "/"), f"kimlik iki kez: {kimlik}")
 
-    yapilan = [m for m in h.maddeler.values() if m.kutu == "/" and m.yaprak]
-    if len(yapilan) > 1:
-        hata("harita", f"aynı anda tek [/] olmalı: {', '.join(m.kod for m in yapilan)}")
+    from . import sahiplik
+
+    yapilan = sahiplik.yapilanlar(h)
+    sahip = sahiplik.sahipler(olay.oku(ayar.durum_dizini)) if len(yapilan) > 1 else {}
+    oturumlar: dict[str, list[str]] = {}
+    for m in yapilan:
+        oturumlar.setdefault(sahip.get(m.id, ""), []).append(m.kod)
+    for sid, kodlar in oturumlar.items():
+        if len(kodlar) > 1:
+            hata("harita", f"aynı anda tek [/] olmalı (oturum {sid[:8] or 'yok'}): {', '.join(kodlar)}")
+    for i, ya in enumerate(yapilan):  # EKL-KUR-3d: farklı oturumlar paralel, ama aynı alan / dosyada değil
+        for yb in yapilan[i + 1 :]:
+            ortak = sahiplik.cakisma(ya, yb)
+            if ortak and sahip.get(ya.id, "") != sahip.get(yb.id, ""):
+                hata("harita", f"çakışan [/]: {ya.kod} ve {yb.kod} ({ortak})")
     for grup in h.dongu_listesi():
         adlar = [h.maddeler[g].kod for g in grup]
         hata("harita", f"döngü: {' -> '.join(adlar)}")

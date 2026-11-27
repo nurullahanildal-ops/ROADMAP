@@ -228,7 +228,7 @@ class EklentiDosyalariTesti(unittest.TestCase):
         m = json.loads((KOK / ".claude-plugin" / "marketplace.json").read_text(encoding="utf-8"))
         self.assertEqual(m["plugins"][0]["name"], "yh")
         h = json.loads((KOK / "hooks" / "hooks.json").read_text(encoding="utf-8"))
-        for olay_adi in ("SessionStart", "Stop"):
+        for olay_adi in ("SessionStart", "Stop", "SessionEnd"):
             komut = h["hooks"][olay_adi][0]["hooks"][0]["command"]
             self.assertIn("${CLAUDE_PLUGIN_ROOT}/hooks/yh_kanca.py", komut)
         self.assertTrue((KOK / "hooks" / "yh_kanca.py").is_file())
@@ -283,7 +283,8 @@ class EklentiDosyalariTesti(unittest.TestCase):
             self.assertTrue((cl / "skills" / "yh" / "reference" / "kos.md").is_file())
             self.assertEqual(kur_kullanici.kur(KOK, cl), [], "ikinci kurulum bir şey yazmaz")
             hooks = json.loads((cl / "settings.json").read_text(encoding="utf-8"))["hooks"]
-            self.assertEqual({k: len(v) for k, v in hooks.items()}, {"SessionStart": 1, "Stop": 1}, "kanca bir kez")
+            sayi = {k: len(v) for k, v in hooks.items()}
+            self.assertEqual(sayi, {"SessionStart": 1, "Stop": 1, "SessionEnd": 1}, "kanca bir kez")
 
     def test_kur_kullanici_durum_satiri_sorar_var_olani_ezmez(self) -> None:
         import tempfile

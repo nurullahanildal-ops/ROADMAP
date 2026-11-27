@@ -21,6 +21,17 @@
           }
         ]
       }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "py -3.12 \"${CLAUDE_PLUGIN_ROOT}/hooks/yh_kanca.py\" kapanis",
+            "timeout": 20
+          }
+        ]
+      }
     ]
   }
 }

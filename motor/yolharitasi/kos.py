@@ -859,7 +859,7 @@ def sonraki(
     `grupla` > 1: aynı alan + aynı kademe + küçük (boyut S / boş) + ayrık dosyalı hazır maddeler tek pakette (en çok
     GRUP_SINIRI); uygun eş yoksa çıktı tek paketle aynıdır."""
     from . import islem
-    from .sira import bekleme_nedeni, imlec, kapi
+    from .sira import bekleme_nedeni, kapi
 
     if not zorla and (baska := baska_zincir(ayar, saat)):
         return _dur(baska + " · sahibi kapandıysa: yh kos sonraki --zorla")
@@ -875,7 +875,11 @@ def sonraki(
 
     if kritik := sorgu.kritik_metni(ayar):  # MOT-SRG-1f: yanlış karar üstüne kod yazılmaz
         return _dur(f"sorgu: {kritik}")
-    m = imlec(h, otomatik=True)
+    from . import sahiplik
+
+    m, oturum_engeli = sahiplik.sec(ayar, h, otomatik=True, devral=zorla)  # EKL-KUR-3d: başka oturumun canlı [/] işi
+    if oturum_engeli:
+        return _dur(oturum_engeli + " · sahibi kapandıysa: yh kos sonraki --zorla")
     if m is None:
         soru = _bekleyen_soru(h)
         acik = sum(1 for x in h.maddeler.values() if x.yaprak and h.etkin(x) not in BITMIS)
@@ -895,8 +899,8 @@ def sonraki(
         model, efor = model_efor(efor_sec(ayar, h, m).kademe)
         canli_madde(ayar, m, model, efor, "bu sohbet" if oturum and oturum.lower() == model else "alt ajan", saat)
         return bol_paketi(ayar, h, m, nedeni, oturum)
-    if baslat and m.kutu == " ":
-        m = islem.basla(ayar, m.id, otomatik=True)
+    if baslat and (m.kutu == " " or sahiplik.devralinacak(ayar, h, m) is not None):
+        m = islem.basla(ayar, m.id, otomatik=True, devral=zorla)
         h = Harita.yukle(ayar)
         m = h.madde(m.id)
     taban_al(ayar, m.id)

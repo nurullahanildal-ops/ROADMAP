@@ -58,7 +58,7 @@ def kur(
         ayar = cl / "settings.json"
         d = json.loads(ayar.read_text(encoding="utf-8")) if ayar.is_file() else {}
         hooks = d.setdefault("hooks", {})
-        for olay, arg in (("SessionStart", "baslangic"), ("Stop", "bitis")):
+        for olay, arg in (("SessionStart", "baslangic"), ("Stop", "bitis"), ("SessionEnd", "kapanis")):
             komut = f'py -3.12 "{depo.as_posix()}/hooks/yh_kanca.py" {arg}'
             liste = hooks.setdefault(olay, [])
             if any(komut == h.get("command") for g in liste for h in g.get("hooks", [])):
