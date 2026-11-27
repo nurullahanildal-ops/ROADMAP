@@ -5,8 +5,8 @@ tarih: 2026-11-27
 ---
 # MOT-AG-1 Sinir ağı: bir iş bitince bütün notlar ve durum dosyaları senkron, notlar çift yönlü bağlı (F-0010)
 
-- Madde: [[Sinir ağı#^mot-ag-1|MOT-AG-1]]
-- Fikir: [[F-0010 Sinir ağı komutlar arası senkron ve notlar arası ç|F-0010]]
+- Madde: [[Sinir ağı — Bir iş bitince bütün notlar ve durum dosyaları senkron; madde#^mot-ag-1|MOT-AG-1]]
+- Fikir: [[F-0010 Sinir ağı komutlar arası senkron ve notlar arası çift yönlü bağ|F-0010]]
 - Kabul: F-0010 "Kabul" bölümü (7 madde, her biri testli).
 
 ## Uygulama planı
@@ -24,7 +24,7 @@ Sıra: 1a → 1e → 1b → 1c → 1d → 1f → 1g. 1a omurga; ötekiler onun t
 2. **1e Bayat durum.** `kos.son_cikis` nedeninde geçen madde / sorun kimliğini çözer; madde `[x]` ya da sorun `kapali` ise
    "(çözüldü)" ekler. Devir kartı ve SIMDI aynı yardımcıyı kullanır (`ag.guncel_mi`).
 3. **1b Wikilink alanlar.** Yazıcılar (`islem.sorun`, `suzgec`/`bilgi.karar`, `islem.ekle --bulundu`) değeri
-   `[[S-0020 başlık|S-0020]]` / `[[Çekirdek#^mot-cek-2|MOT-CEK-2]]` yazar. Ayrıştırıcı `[[…|KİMLİK]]` ve `[[…#^id]]` biçimini düz
+   `[[S-0020 başlık|S-0020]]` / `[[Çekirdek — motorun çekirdeği#^mot-cek-2|MOT-CEK-2]]` yazar. Ayrıştırıcı `[[…|KİMLİK]]` ve `[[…#^id]]` biçimini düz
    kimliğe indirger (tek yardımcı `bicim.kimlik_coz`). `yh yeniden bagla [--uygula]`: eski düz değerleri dönüştürür; kuru koşu
    sayı verir; kimlik sayısı öncesi = sonrası.
 4. **1c Geri bağ bloğu.** `geri_bag` tüketicisi değişen düğümlerin sorun / karar / ders / fikir notlarına

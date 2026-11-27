@@ -9,10 +9,10 @@ kapanis: 2026-11-27
 ---
 # S-0014 YAY-HER-1e kişi onayı bekliyor (kapı: kişi kategorisi); verilirse maddeye `onay:: kisi` yazılır
 
-- Madde: [[Herkese açık sürüm#^yay-her-1e|YAY-HER-1e]]
+- Madde: [[Herkese açık sürüm — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-1e|YAY-HER-1e]]
 - Belirti: gözetimsiz koşu kapı: kişi kategorisi nedeniyle atladı
 
 <!-- yh:baglar -->
 ## Bağlar (yh üretti)
-- Maddeler: [[Herkese açık sürüm#^yay-her-1e|YAY-HER-1e]]
+- Maddeler: [[Herkese açık sürüm — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-1e|YAY-HER-1e]]
 <!-- /yh:baglar -->

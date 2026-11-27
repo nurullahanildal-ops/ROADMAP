@@ -66,7 +66,7 @@ Amaç: Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek.
     - sade:: Bütün döngü tek testte denenir.
     - efor:: sonnet-medium
     - kanit:: test 741/741 OK (yeni tests/test_kos_soru_uctan_uca.py: soru, atla, bağımsız biter, DUR '1 madde atlandı', cevap öne girer, bağlı açılır) · ruff, mypy temiz · dosya: tests/test_kos_soru_uctan_uca.py
-- [ ] **36** Kişi yokken koşu: yh-kos sürücüyü başlatır, kişi dönünce durur; yh-gece gece koşusu [id:: mot-kos-36] ^mot-kos-36
+- [x] **36** Kişi yokken koşu: yh-kos sürücüyü başlatır, kişi dönünce durur; yh-gece gece koşusu [id:: mot-kos-36] ^mot-kos-36
   - kaynak:: [[F-0017 Kişi yokken kendi kendine ilerleyen koşu yh-kos sürücüyü başlatır]]
   - sade:: Kişi yokken işler kendiliğinden ilerler.
   - efor:: sonnet-medium

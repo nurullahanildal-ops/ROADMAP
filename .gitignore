@@ -15,3 +15,5 @@ yol-haritasi/_durum/kos_canli.json.*.tmp
 motor/.obsidian/
 .vscode/*.log
 yol-haritasi/_durum/kos_devret.log
+yol-haritasi/_durum/kos_yazi.json
+yol-haritasi/_durum/vsix/

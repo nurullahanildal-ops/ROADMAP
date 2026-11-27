@@ -5,7 +5,7 @@ tarih: 2026-11-27
 ---
 # MOT-KOS-1i Uçtan uca: boş örnek projede kurulumdan plan sonuna zincir, kişi gözetiminde (kişi: …)
 
-- Madde: [[Plan yürütücü#^mot-kos-1i|MOT-KOS-1i]]
+- Madde: [[Plan yürütücü — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-1i|MOT-KOS-1i]]
 - Kabul: boş klasörden başlayan örnek projede kurulum → başlangıç hattı → maddeler → `/yh-kos` zinciri plan sonuna varır;
   kişi yalnız 3 noktada durdurulur (K-0069); her madde kanıtla kapanır; zincirde bulunan motor hataları bu depoda madde olur.
 

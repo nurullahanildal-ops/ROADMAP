@@ -74,5 +74,5 @@ alan: MOT-KOS
 
 <!-- yh:baglar -->
 ## Bağlar (yh üretti)
-- Maddeler: [[Plan yürütücü 3#^mot-kos-21a|MOT-KOS-21a]], [[Plan yürütücü 3#^mot-kos-21b|MOT-KOS-21b]], [[Plan yürütücü 3#^mot-kos-21c|MOT-KOS-21c]], [[Plan yürütücü 3#^mot-kos-21d|MOT-KOS-21d]], [[Plan yürütücü 3#^mot-kos-21|MOT-KOS-21]]
+- Maddeler: [[Plan yürütücü 3 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-21a|MOT-KOS-21a]], [[Plan yürütücü 3 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-21b|MOT-KOS-21b]], [[Plan yürütücü 3 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-21c|MOT-KOS-21c]], [[Plan yürütücü 3 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-21d|MOT-KOS-21d]], [[Plan yürütücü 3 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-21|MOT-KOS-21]]
 <!-- /yh:baglar -->

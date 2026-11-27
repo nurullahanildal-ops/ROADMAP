@@ -81,5 +81,5 @@ alan: MOT-BAS
 
 <!-- yh:baglar -->
 ## Bağlar (yh üretti)
-- Maddeler: [[Başlangıç hattı 3#^mot-bas-10a|MOT-BAS-10a]], [[Başlangıç hattı 3#^mot-bas-10b|MOT-BAS-10b]], [[Başlangıç hattı 3#^mot-bas-10c|MOT-BAS-10c]], [[Başlangıç hattı 3#^mot-bas-10d|MOT-BAS-10d]], [[Başlangıç hattı 3#^mot-bas-10e|MOT-BAS-10e]], [[Başlangıç hattı 3#^mot-bas-10|MOT-BAS-10]]
+- Maddeler: [[Başlangıç hattı 3 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-10a|MOT-BAS-10a]], [[Başlangıç hattı 3 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-10b|MOT-BAS-10b]], [[Başlangıç hattı 3 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-10c|MOT-BAS-10c]], [[Başlangıç hattı 3 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-10d|MOT-BAS-10d]], [[Başlangıç hattı 3 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-10e|MOT-BAS-10e]], [[Başlangıç hattı 3 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-10|MOT-BAS-10]]
 <!-- /yh:baglar -->

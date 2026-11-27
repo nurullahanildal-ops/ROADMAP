@@ -1,0 +1,38 @@
+---
+tur: alan
+kategori: "[[Motor]]"
+kod: MOT-BEY
+---
+# Beyin ve devir (2. parça)
+
+Amaç: Sorgulama beyni, devir kartı ve dosya yeri düzeni.
+
+- [x] **6** Hatadan derse otomatik: tekrar eden ret ders olur, paket dersi taşır (F-0013) [id:: mot-bey-6] ^mot-bey-6
+  - kaynak:: [[F-0013 Hatadan derse otomatik tekrar eden ret ders olur, paket dersi taşır]]
+  - sade:: Aynı hata tekrar edince ders yazılır ve sonraki işe hatırlatılır
+  - efor:: sonnet-medium
+  - [x] **6a** Kalıp ve sayaç: ret ve sorun nedenleri kalıba indirgenir (sayı, kimlik, yol atılır); 3. tekrarda taslak ders ve olay (test) [id:: mot-bey-6a] ^mot-bey-6a
+    - kaynak:: [[F-0013 Hatadan derse otomatik tekrar eden ret ders olur, paket dersi taşır]]
+    - sade:: Aynı hatanın kaçıncı kez yaşandığı sayılır, üçüncüde ders açılır
+    - efor:: sonnet-medium
+    - kanit:: test 593/593
+  - [x] **6b** Taslak dersin dolması: yh ve kos turunda taslak ders varsa önce doldurulur; dolmayan taslak işaretli kalır (test) [id:: mot-bey-6b] ^mot-bey-6b
+    - kaynak:: [[F-0013 Hatadan derse otomatik tekrar eden ret ders olur, paket dersi taşır]]
+    - sade:: Açılan dersin sebebi ve çözümü ilk fırsatta yazılır
+    - efor:: sonnet-medium
+    - kanit:: test 596/596; ruff ve mypy temiz; kalip.bekleyenler/doldur, yh ders doldur|bekleyen, kos paketi 'önce taslak ders' satırı; dolmayan taslak işaretli kalır (tests/test_kalip.py)
+  - [x] **6c** Süreç dersi pakete: dosyaya bağlı olmayan dersler her kos paketinde en çok 2 satır (test) [id:: mot-bey-6c] ^mot-bey-6c
+    - kaynak:: [[F-0013 Hatadan derse otomatik tekrar eden ret ders olur, paket dersi taşır]]
+    - sade:: Dosyayla ilgili olmayan dersler de her işe hatırlatılır
+    - efor:: sonnet-medium
+    - kanit:: test 597/597; ruff ve mypy temiz; kalip.surec_dersleri + kos paketinde 'süreç dersi' satırı en çok 2, taslak ve dosyalı ders girmez (tests/test_kalip.py)
+  - [x] **6d** Sorun kapanışında ders: dersiz kapanışta uyarı; aynı tür 2. kez kapanıyorsa ders önerisi; engellemez (test) [id:: mot-bey-6d] ^mot-bey-6d
+    - kaynak:: [[F-0013 Hatadan derse otomatik tekrar eden ret ders olur, paket dersi taşır]]
+    - sade:: Sorun kapanırken ders gerekip gerekmediği sorulur
+    - efor:: sonnet-medium
+    - kanit:: test: 601 test OK (yeni tests/test_sorun_ders_uyari.py 4 test); ruff temiz; mypy 61 dosya temiz. islem.kapat_uyarili: dersiz kapanışta uyarı, aynı tür 2. kez kapanınca ders önerisi, engellemez
+  - [x] **6e** Harita verisi ve geçmiş: tekrar eden kalıplar harita verisine girer; günlükteki 36 ret bir kez taranır, kuru koşu kişiye (test) [id:: mot-bey-6e] [dependsOn:: mot-hrt-1b] ^mot-bey-6e
+    - kaynak:: [[F-0013 Hatadan derse otomatik tekrar eden ret ders olur, paket dersi taşır]]
+    - sade:: Haritada tekrar eden hatalar sayısıyla görünür, eski hatalar da taranır
+    - efor:: sonnet-medium
+    - kanit:: test: 632 test OK (yeni tests/test_kalip_tara.py 5 test); ruff ve mypy temiz. kalip.tekrarlar -> haritaveri sorunlar['tekrarlar']; kalip.gecmis_tara + yh ders tara (kuru koşu, --yaz ile açar); gerçek günlükte kuru koşu 0 kalıp

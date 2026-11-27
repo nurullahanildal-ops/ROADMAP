@@ -5,7 +5,7 @@ kod: MOT-HRT
 ---
 # Harita (5. parça)
 
-- [ ] **13** Pano düzeni: üst şerit, altı kart, sağ ayrıntı, alt şerit; metro sekmede kalır [id:: mot-hrt-13] ^mot-hrt-13
+- [x] **13** Pano düzeni: üst şerit, altı kart, sağ ayrıntı, alt şerit; metro sekmede kalır [id:: mot-hrt-13] ^mot-hrt-13
   - kaynak:: [[F-0015 Harita paneli görseldeki pano düzeninde üst şerit, altı kart]]
   - sade:: Harita paneli tek bakışta her şeyi gösteren panoya döner.
   - efor:: sonnet-medium
@@ -49,7 +49,8 @@ kod: MOT-HRT
     - sade:: Paneldeki düğmeler gerçekten iş yaptırır.
     - efor:: sonnet-medium
     - kanit:: eklenti extension.js eylemKomutu (Sürdür: terminalde claude "/yh X" yazılır, Enter kişide; İncele: git log --stat main..yh/gece-*; regex doğrulama) + panel mesajı eylem; harita.html .eylem tıklaması postMessage; Onayla/Reddet 3e cevap yolunda zaten bağlı; tests/test_harita_eylem.py 3 test; 730 test OK, ruff+mypy temiz
-  - [ ] **13i** Kokpit testi her bölüm ve boş durum; ekran görüntüsü kişinin gözüne [id:: mot-hrt-13i] [dependsOn:: mot-hrt-13h, mot-hrt-13c, mot-hrt-13e, mot-hrt-13f, mot-hrt-13g] ^mot-hrt-13i
+  - [x] **13i** Kokpit testi her bölüm ve boş durum; ekran görüntüsü kişinin gözüne [id:: mot-hrt-13i] [dependsOn:: mot-hrt-13h, mot-hrt-13c, mot-hrt-13e, mot-hrt-13f, mot-hrt-13g] ^mot-hrt-13i
     - kaynak:: [[F-0015 Harita paneli görseldeki pano düzeninde üst şerit, altı kart]]
     - sade:: Pano testle denenir, son bakışı kişi yapar.
     - efor:: sonnet-medium
+    - kanit:: tests/test_harita_kokpit_tam.py 10 test (boş ve dolu: üst şerit, 6 kart, ayrıntı, alt şerit, çekmeceler, limit sınırları, gerçek harita.json); tam takım 740 test OK; ruff ve mypy temiz; Edge ekran görüntüsü dolu ve boş alındı (dolu.png, bos.png, oturum geçici klasöründe), kişi bakacak

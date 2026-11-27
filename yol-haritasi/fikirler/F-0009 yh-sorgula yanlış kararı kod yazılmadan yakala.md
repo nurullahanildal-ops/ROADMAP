@@ -89,5 +89,5 @@ alan: MOT-SRG
 
 <!-- yh:baglar -->
 ## Bağlar (yh üretti)
-- Maddeler: [[Sorgu#^mot-srg-1a|MOT-SRG-1a]], [[Sorgu#^mot-srg-1b|MOT-SRG-1b]], [[Sorgu#^mot-srg-1c|MOT-SRG-1c]], [[Sorgu#^mot-srg-1d|MOT-SRG-1d]], [[Sorgu#^mot-srg-1e|MOT-SRG-1e]], [[Sorgu#^mot-srg-1f|MOT-SRG-1f]], [[Sorgu#^mot-srg-1g|MOT-SRG-1g]], [[Sorgu#^mot-srg-1h|MOT-SRG-1h]], [[Sorgu#^mot-srg-1|MOT-SRG-1]]
+- Maddeler: [[Sorgu — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-1a|MOT-SRG-1a]], [[Sorgu — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-1b|MOT-SRG-1b]], [[Sorgu — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-1c|MOT-SRG-1c]], [[Sorgu — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-1d|MOT-SRG-1d]], [[Sorgu — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-1e|MOT-SRG-1e]], [[Sorgu — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-1f|MOT-SRG-1f]], [[Sorgu — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-1g|MOT-SRG-1g]], [[Sorgu — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-1h|MOT-SRG-1h]], [[Sorgu — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-1|MOT-SRG-1]]
 <!-- /yh:baglar -->
