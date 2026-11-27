@@ -1,0 +1,73 @@
+"""MOT-CEK-7: canlı kasa kopyası başka bir yh yazıcısıyla yarışta düşmez, yazıcıyı da düşürmez."""
+
+from __future__ import annotations
+
+import contextlib
+import os
+import shutil
+import tempfile
+import threading
+import unittest
+from collections import Counter
+from pathlib import Path
+
+from tests.canli import jsonl_oku, kasa_kopyala
+from yolharitasi import olay
+
+
+class KasaKopyaYarisTesti(unittest.TestCase):
+    def setUp(self) -> None:
+        self.kok = Path(tempfile.mkdtemp(prefix="yh-yaris-"))
+        self.kasa = self.kok / "kasa"
+        self.durum = self.kasa / "_durum"
+        self.durum.mkdir(parents=True)
+        for i in range(20):
+            (self.kasa / f"n{i}.md").write_text("x" * 2000, encoding="utf-8")
+
+    def tearDown(self) -> None:
+        shutil.rmtree(self.kok, ignore_errors=True)
+
+    def test_yazici_ile_yarista_dusmez(self) -> None:
+        # Yazıcı kos sürücüsü gibi: kilit al, olay ekle; canlı durumu .tmp + os.replace ile yaz, .tmp'yi sil.
+        dur = threading.Event()
+        yazici: Counter[str] = Counter()
+
+        def calkala() -> None:
+            while not dur.is_set():
+                try:
+                    with olay.Kilit(self.durum):
+                        olay.yaz(self.durum, "deneme", veri="y" * 300)
+                    yazici["olay"] += 1
+                except OSError as e:
+                    yazici[type(e).__name__] += 1
+                g = self.durum / f"kos_canli.json.{os.getpid()}.tmp"
+                with contextlib.suppress(OSError):
+                    g.write_text("{}", encoding="utf-8")
+                    os.replace(g, self.durum / "kos_canli.json")
+                with contextlib.suppress(OSError):
+                    g.unlink()
+
+        t = threading.Thread(target=calkala)
+        t.start()
+        try:
+            for i in range(60):
+                hedef = self.kok / f"kopya{i}"
+                kasa_kopyala(self.kasa, hedef)  # eski copytree + copy2 burada shutil.Error veriyordu
+                self.assertFalse(list(hedef.rglob("*.tmp")))
+                jsonl_oku((hedef / "_durum" / "olaylar.jsonl").read_text(encoding="utf-8"))
+                shutil.rmtree(hedef, ignore_errors=True)
+        finally:
+            dur.set()
+            t.join()
+        self.assertGreater(yazici["olay"], 0)
+        self.assertEqual(yazici["PermissionError"], 0, "kopya olay günlüğünü yazmaya kilitledi")
+
+    def test_yarim_son_satir_atlanir(self) -> None:
+        self.assertEqual(jsonl_oku('{"olay": "a"}\n{"olay": "b"}\n{"ola'), [{"olay": "a"}, {"olay": "b"}])
+        self.assertEqual(jsonl_oku('{"olay": "a"}\n'), [{"olay": "a"}])
+        with self.assertRaises(ValueError):
+            jsonl_oku('{"ola\n{"olay": "b"}\n')  # tam satır bozuksa düşer
+
+
+if __name__ == "__main__":
+    unittest.main()

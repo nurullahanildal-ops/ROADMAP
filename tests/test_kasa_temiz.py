@@ -1,10 +1,12 @@
 """Kasa temizliği (YAY-HER-2e, F-0004): örnek kasada kararlar, dersler, fikirler, Sözlük, devir ve
 olay günlüğü belli bir projenin adını taşımaz; motor günlüğü yine okur."""
 
-import json
+import shutil
+import tempfile
 import unittest
 from pathlib import Path
 
+from tests.canli import jsonl_oku
 from yolharitasi import ayar as ayar_mod
 from yolharitasi import olay
 
@@ -28,12 +30,15 @@ class KasaTemizTesti(unittest.TestCase):
             self.assertNotIn(YASAK, p.read_text(encoding="utf-8").lower(), f"içerik: {p.name}")
 
     def test_olay_gunlugu_okunur(self) -> None:
-        ham = (KASA / "_durum" / "olaylar.jsonl").read_text(encoding="utf-8").splitlines()
-        for satir in ham:
-            json.loads(satir)  # bozuk satır varsa burada düşer
-        ayar = ayar_mod.yukle(KOK)
-        kayitlar = olay.oku(ayar.durum_dizini)
-        self.assertEqual(len(kayitlar), len([s for s in ham if s.strip()]))
+        # Tek anlık görüntü: koşu sırasında başka yh süreci satır ekleyebilir (MOT-CEK-7).
+        metin = (ayar_mod.yukle(KOK).durum_dizini / olay.GUNLUK).read_text(encoding="utf-8")
+        ham = jsonl_oku(metin)  # bozuk tam satır varsa burada düşer; yazılmakta olan yarım son satır atlanır
+        d = Path(tempfile.mkdtemp(prefix="yh-olay-"))
+        try:
+            (d / olay.GUNLUK).write_text(metin[: metin.rfind("\n") + 1], encoding="utf-8", newline="\n")
+            self.assertEqual(len(olay.oku(d)), len(ham))
+        finally:
+            shutil.rmtree(d, ignore_errors=True)
 
     def test_hafiza_baglari_cozulur(self) -> None:
         indeks = (KASA / "hafiza" / "00_INDEX.md").read_text(encoding="utf-8")

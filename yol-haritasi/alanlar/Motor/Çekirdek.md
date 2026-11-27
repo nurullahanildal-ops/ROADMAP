@@ -36,9 +36,14 @@ Amaç: motorun çekirdeği (TASARIM §16 Y1).
 - [x] **6** Okuma komutları başka projede durum yazmasın: saglik / sor kaldigimiz_yer imleç (basla) ve harita üretimi yapıyor; keşif ve okuma kipinde salt okuma [id:: mot-cek-6] ^mot-cek-6
   - bulundu:: yay-her-3
   - kanit:: test 269/269; SaltOkumaTesti 3 yeni; ruff, mypy temiz
-- [ ] **7** Kararsız test avı: ilk koşuda 265 testten 1'i error verdi, tekrar koşularda temiz; hangi test olduğu yakalanmadı [id:: mot-cek-7] ^mot-cek-7
+- [x] **7** Kararsız test avı: ilk koşuda 265 testten 1'i error verdi, tekrar koşularda temiz; hangi test olduğu yakalanmadı [id:: mot-cek-7] ^mot-cek-7
   - bulundu:: mot-cek-2
+  - kanit:: test 271/271 (3 düz + 17 .tmp çalkalama altında OK; 1 çalkalamalı koşu errors=1, yakalanmadı: MOT-CEK-11). Sebep: test_devir.test_kendi_haritasi canlı _durum'u copytree ediyordu; kos'un kos_canli.json.<pid>.tmp dosyası kopyadan önce silinince shutil.Error (yarışta 300 kopyada 70). Düzeltme: tests/canli.py kasa_kopyala (.kilit/*.tmp atlar, kaybolanı yok sayar, PermissionError'da yeniden dener), jsonl_oku (yarım son satır); test_bekci, test_kasa_temiz aynı korumayı aldı; tests/test_canli.py yarış regresyonu (eski yöntemle error verir). ruff + mypy temiz
 - [ ] **8** Başlangıç hattı 1. madde (alt maddeleriyle 10 KB) bölünemiyor: ya 1a–1p yh yeniden tasi ile ayrı alana (üst bağı kopar) ya sınır istisnası; kişi karar verir [id:: mot-cek-8] ^mot-cek-8
   - bulundu:: mot-cek-3
 - [ ] **9** Yayın › Herkese açık sürüm alan notu 14 KB > 8 KB: böl (1. madde büyük; MOT-CEK-3 kararına bağlı) [id:: mot-cek-9] ^mot-cek-9
   - bulundu:: mot-cek-3
+- [ ] **10** olay.yaz Windows'ta PermissionError: başka süreç olaylar.jsonl'ı shutil.copy2 ile kopyalarken ekleme düşüyor (yarış denemesinde 300 kopyada 104); kısa yeniden deneme ya da paylaşımlı açılış [id:: mot-cek-10] ^mot-cek-10
+  - bulundu:: mot-cek-7
+- [ ] **11** Kalan kararsızlık: canlı _durum'da .tmp çalkalanırken 23 tam koşudan 1'i errors=1 verdi, çıktı kaydedilmediği için test yakalanmadı; koşu çıktısını dosyaya yazan tekrar düzeneği [id:: mot-cek-11] ^mot-cek-11
+  - bulundu:: mot-cek-7

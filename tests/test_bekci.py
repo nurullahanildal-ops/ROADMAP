@@ -7,6 +7,8 @@ notları, kararlar, Roadmap, `_durum` dahil; K-0020).
 import unittest
 from pathlib import Path
 
+from tests.canli import gecici_mi
+
 KOK = Path(__file__).resolve().parent.parent
 YASAK = "va" + "rez"  # bu dosyanın kendisi bekçiye takılmasın
 ATLA_DIZIN = {".git", ".obsidian", ".venv", "__pycache__", ".mypy_cache", ".ruff_cache", ".yolharitasi"}
@@ -20,7 +22,7 @@ def _dosyalar() -> list[Path]:
     liste: list[Path] = []
     for p in sorted(KOK.rglob("*")):
         rel = p.relative_to(KOK)
-        if not p.is_file() or ATLA_DIZIN & set(rel.parts):
+        if not p.is_file() or ATLA_DIZIN & set(rel.parts) or gecici_mi(p):  # kilit / .tmp: başka yh süreci (MOT-CEK-7)
             continue
         if p.suffix.lower() in UZANTI or p.name.startswith("."):
             liste.append(p)
@@ -42,7 +44,10 @@ class BekciTesti(unittest.TestCase):
 
     def test_icerikte_yok(self) -> None:
         for p in _dosyalar():
-            metin = p.read_text(encoding="utf-8", errors="replace").lower()
+            try:
+                metin = p.read_text(encoding="utf-8", errors="replace").lower()
+            except FileNotFoundError:
+                continue  # taramadan sonra silindi (MOT-CEK-7)
             self.assertNotIn(YASAK, metin, f"içerik: {p.relative_to(KOK)}")
 
 

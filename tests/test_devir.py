@@ -6,6 +6,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from tests.canli import jsonl_oku, kasa_kopyala
 from tests.ornek import KasaTesti
 from yolharitasi import devir, islem, olay, suzgec
 from yolharitasi.ayar import yukle
@@ -112,13 +113,13 @@ class GercekOlaylarTesti(unittest.TestCase):
         d = Path(tempfile.mkdtemp(prefix="yh-kendi-"))
         try:
             shutil.copy2(KOK / ".yolharitasi.toml", d / ".yolharitasi.toml")
-            shutil.copytree(KOK / "yol-haritasi", d / "yol-haritasi", ignore=shutil.ignore_patterns(".kilit"))
+            # Canlı kasa: koşu sırasında başka yh süreci yazabilir (MOT-CEK-7); kopya yarışa dayanıklı.
+            kasa_kopyala(KOK / "yol-haritasi", d / "yol-haritasi")
             g = d / "yol-haritasi" / "_durum" / "olaylar.jsonl"
-            satirlar = [s for s in g.read_text(encoding="utf-8").splitlines() if json.loads(s)["olay"] != "devir"]
-            g.write_text("\n".join(satirlar) + "\n", encoding="utf-8")
+            kayitlar = [x for x in jsonl_oku(g.read_text(encoding="utf-8")) if x["olay"] != "devir"]
+            g.write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in kayitlar), encoding="utf-8")
             k = devir.kart(yukle(d), baglam=30, model="opus", yaz=False)
-            son_olay = [json.loads(s) for s in satirlar if json.loads(s)["olay"] == "bitti"][-1]
-            son = son_olay["id"]
+            son = [x for x in kayitlar if x["olay"] == "bitti"][-1]["id"]
             self.assertTrue(satir(k, "Biten").lower().startswith(son), (son, satir(k, "Biten")))
             # Kanıt türü gerçek haritaya bağlı: son kayıt dosya kanıtı da olabilir; yalnız "kanıt <şey>" biçimi aranır.
             self.assertRegex(satir(k, "Biten"), r"kanıt \S+")
