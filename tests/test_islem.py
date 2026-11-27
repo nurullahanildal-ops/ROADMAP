@@ -27,6 +27,22 @@ class BaslaBittiTesti(KasaTesti):
         m = islem.basla(self.ayar, "be-ses-3", zorla=True)
         self.assertEqual(m.kutu, "/")
 
+    def test_korunan_yol_bitti_kapisi(self) -> None:
+        with self.assertRaisesRegex(YhHata, "kapatılamaz: kapı: korunan yol"):
+            islem.bitti(self.ayar, "be-ses-3", "test 3/3")
+        self.assertEqual(self.harita().madde("be-ses-3").kutu, " ")
+        metin = self.not_metni("alanlar/Backend-Çekirdek/Ses yolu.md").replace(
+            "  - dosyalar:: çekirdek/ses.py", "  - dosyalar:: çekirdek/ses.py\n  - onay:: kişi 2026-11-27"
+        )
+        self.not_yaz("alanlar/Backend-Çekirdek/Ses yolu.md", metin)
+        islem.bitti(self.ayar, "be-ses-3", "test 3/3")
+        self.assertEqual(self.harita().madde("be-ses-3").kutu, "x")
+
+    def test_zorla_baslanan_korunan_madde_kapanir(self) -> None:
+        islem.basla(self.ayar, "be-ses-3", zorla=True)
+        islem.bitti(self.ayar, "be-ses-3", "test 3/3")
+        self.assertEqual(self.harita().madde("be-ses-3").kutu, "x")
+
     def test_kanitsiz_bitti_reddedilir(self) -> None:
         for kanit in ("", "   ", "oldu bence", "test 11/12"):
             with self.assertRaises(YhHata):

@@ -1114,3 +1114,15 @@
 {"zaman": "2026-11-27T13:40:12+03:00", "olay": "ekle", "id": "mot-gor-4e", "ust": "mot-gor-4", "bulundu": null}
 {"zaman": "2026-11-27T13:40:12+03:00", "olay": "fikir_yerlesti", "fikir": "F-0011", "alan": "MOT-GOR", "maddeler": ["MOT-GOR-4", "MOT-GOR-4a", "MOT-GOR-4b", "MOT-GOR-4c", "MOT-GOR-4d", "MOT-GOR-4e"]}
 {"zaman": "2026-11-27T13:40:19+03:00", "olay": "kos_kaydet", "id": "mot-bas-12", "sonuc": "tamam", "ozet": "MOT-BAS-12 kapandı. `yh kapsam` artık `yarim:`, `denetim:`, `ayikla:` ve `bosluk:` anahtarlı maddeleri \"kaynakta yok (kapandı)\" diye göstermiyor. | - **durum:** bitti | - **değişen dosyalar:** `motor/yolharitasi/ice.py` — `kaynagi_kapanan` yalnız [[ice]] bağdaştırıcılarının ürettiği önekli anahtarlara bakıyor (`defter:`, `kutucuk:`, `dizin:` ve diğerleri; liste `ICE_ONEK` sabitinde). `tests/test_i", "arac": 18, "token": 495919}
+{"zaman": "2026-11-27T13:40:19+03:00", "olay": "kos_commit", "id": "mot-bas-12", "sha": "03762f3", "dosya": 17}
+{"zaman": "2026-11-27T13:40:19+03:00", "olay": "kos_sur_tur", "id": "mot-bas-12", "sonuc": "TAMAM"}
+{"zaman": "2026-11-27T13:40:19+03:00", "olay": "basla", "id": "mot-bas-17", "zorla": null}
+{"zaman": "2026-11-27T13:40:35+03:00", "olay": "karar", "karar": "K-0061", "id": null, "kaynak": "kisi", "kapsam": "proje"}
+{"zaman": "2026-11-27T13:40:35+03:00", "olay": "ekle", "id": "mot-gor-4f", "ust": "mot-gor-4", "bulundu": null}
+{"zaman": "2026-11-27T13:40:41+03:00", "olay": "yeniden_kucuk", "id": "mot-gor-4e", "islem": "bagla", "deger": "mot-gor-4f", "neden": "uçtan uca test soy ağacı açılışını da kapsar"}
+{"zaman": "2026-11-27T13:40:42+03:00", "olay": "devir", "model": "opus", "sohbet": "AYNI", "siradaki": "mot-bas-17"}
+{"zaman": "2026-11-27T13:45:27+03:00", "olay": "soru", "id": "mot-gor-4", "neden": "kapsam dışı"}
+{"zaman": "2026-11-27T13:45:27+03:00", "olay": "soru", "id": "mot-gor-4", "neden": "kapsam dışı"}
+{"zaman": "2026-11-27T13:45:28+03:00", "olay": "soru", "id": "mot-gor-4", "neden": "kapsam dışı"}
+{"zaman": "2026-11-27T13:45:42+03:00", "olay": "bitti", "id": "mot-bas-17", "kanit": "test 377/377 OK (3 tam koşu; ilk koşuda 1 kararsız ERROR, adı yakalanamadı, tekrarlanmadı); tests.test_islem 22/22, yeni test_korunan_yol_bitti_kapisi düzeltmesiz FAIL, düzeltmeyle geçer; ruff temiz; mypy 48 dosya temiz", "tur": ["test"], "dogrulama": 0, "komutlar": null}
+{"zaman": "2026-11-27T13:45:51+03:00", "olay": "kos_kaydet", "id": "mot-bas-17", "sonuc": "tamam", "ozet": "durum: bitti. MOT-BAS-17 kapandı. Artık `[ ]` maddesi `dosyalar::` ile korunan bir yola dokunuyorsa ve `onay::` yoksa `yh bitti` kapatmıyor. Önce kod kapısını atlıyordu. | değişen dosyalar: `motor/yolharitasi/sira.py` (`kapi()` artık kapıyı yeni `korunan_kapisi()` ile denetliyor), `motor/yolharitasi/islem.py` (`bitti` artık `[ ]` iken önce korunan yolu, sonra plan kapısını denetliyor) ve `tests/te", "arac": 17, "token": 472493}

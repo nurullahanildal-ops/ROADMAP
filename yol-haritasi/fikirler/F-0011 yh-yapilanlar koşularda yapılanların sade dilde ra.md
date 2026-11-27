@@ -8,6 +8,7 @@ boyut: M
 merdiven: 1
 dogrulandi: evet
 maddeler: mot-gor-4, mot-gor-4a, mot-gor-4b, mot-gor-4c, mot-gor-4d, mot-gor-4e
+ilerleme: 0/6
 ---
 # F-0011 yh-yapilanlar: koşularda yapılanların sade dilde raporu
 
@@ -21,6 +22,7 @@ Kod bilmeyen biri de yh koşularıyla ne yapıldığını ve maddelerin hangi am
 - Koşu sınırı belli: `kos sur` başlarken `kos_sur_basla` olayı yazılır; son koşu = son başla..bitti (sürüyorsa şimdiye kadar); sohbet içi kos için ardışık `kos_kaydet` bloğu; eski günlükte başla yoksa önceki `kos_sur_bitti`'den sonrası (test).
 - Obsidian notu: `yol-haritasi/rapor/Yapılanlar.md` ve `Tüm yapılanlar.md`; olgu bölümü kodun sahip olduğu blokta yenilenir, ajanın yazdığı sade anlatım bloğu ayrı ve korunur; terminal özeti en çok 10 satır (test).
 - Komutlar `commands/yh-yapilanlar.md` ve `commands/yh-tumyapilanlar.md`: motoru çalıştırır, ajan her maddeyi üç soruyla sade dile çevirir (ne yapıldı / neden / kişiye ne kazandırdı); madde kodu, dosya yolu, fonksiyon adı sade bölümde geçmez, gerekli terim `Sözlük.md`'den açıklanır (test: sade bölüm denetimi).
+- Komut çalışınca soy ağacı (`Harita.canvas`) Obsidian'da kendiliğinden açılır; `--acma` ile kapanır; açılamazsa bağlantı yazılır, komut düşmez (test). Ek istek, K-0061.
 - Uçtan uca: örnek kasada bir koşu sonrası iki komut çalışır, iki not güncel, `yh dogrula` temiz (test).
 
 ## Boyut gerekçesi
@@ -68,6 +70,7 @@ alan: MOT-GOR
   - 1b yh yapilanlar [--tum] toplayıcı: biten maddeler + amaç zinciri (madde › üst › alan › kilometre amacı), kanıt özeti, sorunlar, kararlar, iptal / askı, kapanmayanlar, ilerleme; amaca göre gruplu (test)
   - 1c Obsidian notu rapor/Yapılanlar.md ve Tüm yapılanlar.md: olgu bloğu kodun, sade anlatım bloğu ajanın ve korunur; terminal özeti en çok 10 satır (test)
   - 1d Komut dosyaları yh-yapilanlar.md ve yh-tumyapilanlar.md: ne yapıldı / neden / ne kazandırdı; sade bölümde madde kodu, dosya yolu, fonksiyon adı yok, terim Sözlük.md'den (test: sade bölüm denetimi)
+  - 1f Soy ağacı otomatik açılsın: iki komut sonunda Harita.canvas Obsidian'da açılır; --acma ile kapanır (test)
   - 1e Uçtan uca: örnek kasada koşu sonrası iki komut, iki not güncel, dogrula temiz (test)
 
 ## Etki
@@ -76,5 +79,5 @@ Kişi ve kod bilmeyen paydaş, koşuların ne yaptığını haritayı okumadan g
 
 <!-- yh:baglar -->
 ## Bağlar (yh üretti)
-- Maddeler: [[Bilgi katmanı ve görünüm 2#^mot-gor-4a|MOT-GOR-4a]], [[Bilgi katmanı ve görünüm 2#^mot-gor-4b|MOT-GOR-4b]], [[Bilgi katmanı ve görünüm 2#^mot-gor-4c|MOT-GOR-4c]], [[Bilgi katmanı ve görünüm 2#^mot-gor-4d|MOT-GOR-4d]], [[Bilgi katmanı ve görünüm 2#^mot-gor-4e|MOT-GOR-4e]], [[Bilgi katmanı ve görünüm 2#^mot-gor-4|MOT-GOR-4]]
+- Maddeler: [[Bilgi katmanı ve görünüm 2#^mot-gor-4a|MOT-GOR-4a]], [[Bilgi katmanı ve görünüm 2#^mot-gor-4b|MOT-GOR-4b]], [[Bilgi katmanı ve görünüm 2#^mot-gor-4c|MOT-GOR-4c]], [[Bilgi katmanı ve görünüm 2#^mot-gor-4d|MOT-GOR-4d]], [[Bilgi katmanı ve görünüm 2#^mot-gor-4e|MOT-GOR-4e]], [[Bilgi katmanı ve görünüm 2#^mot-gor-4f|MOT-GOR-4f]], [[Bilgi katmanı ve görünüm 2#^mot-gor-4|MOT-GOR-4]]
 <!-- /yh:baglar -->

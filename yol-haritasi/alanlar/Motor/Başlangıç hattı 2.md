@@ -58,7 +58,7 @@ Amaç: Fikirden soy ağacına: kod yazılmadan önceki her adım sırayla sorula
 - [x] **9** bitti [ ] iken yalnız plan kapısını denetler: kisi:: (karar / el) maddesi onaysız kapanır; kapı türüne göre karar [id:: mot-bas-9] ^mot-bas-9
   - bulundu:: [[Başlangıç hattı#^mot-bas-1j|MOT-BAS-1j]]
   - kanit:: test 323/323 (unittest discover; yeni test_islem.test_kisi_kapisi_ture_gore_bitti); ruff + mypy temiz; dosya: motor/yolharitasi/islem.py
-  - bulunan:: 0/1
+  - bulunan:: 1/1
 - [x] **13** git.commitlenmemis Türkçe yolu sekizli kaçışla döndürüyor (core.quotePath): yarim / sahipsiz yanlış yol görür [id:: mot-bas-13] ^mot-bas-13
   - dosyalar:: motor/yolharitasi/git.py
   - bulundu:: [[Başlangıç hattı 2#^mot-bas-2a|MOT-BAS-2a]]

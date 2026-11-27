@@ -45,12 +45,20 @@ def kapi(h: Harita, m: Madde, otomatik: bool = False) -> str | None:
     kisi = m.deger("kisi")
     if kisi:
         return f"kapı: kişi ({kisi})"
-    korunan = [d for d in dosyalar(m) if korunan_mu(d, h.ayar.korunan)]
+    korunan = korunan_kapisi(h, m)
     if korunan:
-        return f"kapı: korunan yol ({korunan[0]})"
+        return korunan
     if otomatik and h.not_kategori_kodu(m.alan) in h.ayar.kisi_gereken:
         return "kapı: kişi kategorisi"
     return plan_kapisi(h, m)
+
+
+def korunan_kapisi(h: Harita, m: Madde) -> str | None:
+    """`dosyalar::` korunan yola dokunan madde `onay::` olmadan başlamaz / kapanmaz."""
+    if onayli(m):
+        return None
+    korunan = [d for d in dosyalar(m) if korunan_mu(d, h.ayar.korunan)]
+    return f"kapı: korunan yol ({korunan[0]})" if korunan else None
 
 
 def plan_kapisi(h: Harita, m: Madde) -> str | None:

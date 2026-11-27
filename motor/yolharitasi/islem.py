@@ -16,7 +16,7 @@ from .ayar import Ayar
 from .bicim import BITMIS, Madde, Not, alan_yaz, bagimli_ekle, kutu_degistir, madde_satiri, not_ayristir, not_yaz
 from .harita import Harita, Sorun
 from .hata import YhHata
-from .sira import bekleme_nedeni, imlec, onayli, plan_kapisi
+from .sira import bekleme_nedeni, imlec, korunan_kapisi, onayli, plan_kapisi
 
 SORUN_TURLERI = ("engel", "hata", "karar", "dis", "borc")
 BORC_ONCELIK = "P2"  # borç (eski bağımlılık, teknik borç) bloklamaz: çözüm sıraya normal öncelikle girer (MOT-BAS-2f)
@@ -125,7 +125,7 @@ def bitti(ayar: Ayar, kimlik: str, kanit: str) -> dict[str, Any]:
             if not h.bitmis(d):
                 raise YhHata(f"{m.kod} bağımlılığı bitmemiş: {d}")
         if m.kutu == " ":
-            kapali = plan_kapisi(h, m)
+            kapali = korunan_kapisi(h, m) or plan_kapisi(h, m)
             if kapali:
                 raise YhHata(f"{m.kod} kapatılamaz: {kapali}")
         if m.deger("kapi") == "kod" and not onayli(m):
