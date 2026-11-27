@@ -1934,3 +1934,11 @@
 {"zaman": "2026-11-27T23:49:04+03:00", "olay": "basla", "id": "mot-kos-34a", "zorla": null, "oturum": null}
 {"zaman": "2026-11-27T23:51:29+03:00", "olay": "bitti", "id": "mot-kos-34a", "kanit": "test: 644/644 OK (yeni test_kisiden_onden_sirasi_gelmemis_kapi, test_onden_kapi_dugmesi); ruff, mypy temiz; motor/yolharitasi/haritaveri.py _onden, harita/kokpit.js Önceden satırı", "tur": ["test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
 {"zaman": "2026-11-27T23:51:32+03:00", "olay": "kos_kaydet", "id": "mot-kos-34a", "sonuc": "tamam", "ozet": "durum: bitti", "arac": 17, "token": 566877}
+{"zaman": "2026-11-27T23:51:33+03:00", "olay": "kos_commit", "id": "mot-kos-34a", "sha": "698bd4a", "dosya": 15}
+{"zaman": "2026-11-27T23:51:33+03:00", "olay": "kos_sur_tur", "id": "mot-kos-34a", "sonuc": "TAMAM"}
+{"zaman": "2026-11-27T23:51:33+03:00", "olay": "kos_sur_bitti", "neden": "motor kodu değişti: sürücü yeni süreçte yeniden başlıyor"}
+{"zaman": "2026-11-27T23:51:33+03:00", "olay": "kos_devret", "pid": 5384, "azami": 71}
+{"zaman": "2026-11-27T23:51:33+03:00", "olay": "kos_sur_basla"}
+{"zaman": "2026-11-27T23:51:33+03:00", "olay": "basla", "id": "mot-kos-34b", "zorla": null, "oturum": null}
+{"zaman": "2026-11-27T23:54:21+03:00", "olay": "bitti", "id": "mot-kos-34b", "kanit": "test: 646/646 OK (yeni test_onden_cevap_suzgec_cevap_verir_kapi_acilir, test_onden_ret_kapiyi_acmaz); ruff, mypy temiz; suzgec.onden_yaz/onden_uygula, yh cevap --onden, kos.py sonraki başında onden_uygula, panel Önceden düğmesi tur=onden", "tur": ["test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-27T23:54:25+03:00", "olay": "kos_kaydet", "id": "mot-kos-34b", "sonuc": "tamam", "ozet": "durum: bitti", "arac": 21, "token": 728013}

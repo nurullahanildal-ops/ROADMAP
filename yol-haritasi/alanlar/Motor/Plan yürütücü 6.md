@@ -23,10 +23,11 @@ Amaç: Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek.
     - sade:: Sırası gelmemiş işlerin soruları da panelde görünür.
     - efor:: sonnet-medium
     - kanit:: test: 644/644 OK (yeni test_kisiden_onden_sirasi_gelmemis_kapi, test_onden_kapi_dugmesi); ruff, mypy temiz; motor/yolharitasi/haritaveri.py _onden, harita/kokpit.js Önceden satırı
-  - [ ] **34b** Ön cevap süzgece yazılır; sırası gelince süzgeç CEVAP verir, madde beklemeye düşmez [id:: mot-kos-34b] ^mot-kos-34b
+  - [x] **34b** Ön cevap süzgece yazılır; sırası gelince süzgeç CEVAP verir, madde beklemeye düşmez [id:: mot-kos-34b] ^mot-kos-34b
     - kaynak:: [[F-0016 Soruları önceden cevapla sıradaki işlerin kişi kap]]
     - sade:: Önceden verilen cevap sırası gelince kullanılır.
     - efor:: sonnet-medium
+    - kanit:: test: 646/646 OK (yeni test_onden_cevap_suzgec_cevap_verir_kapi_acilir, test_onden_ret_kapiyi_acmaz); ruff, mypy temiz; suzgec.onden_yaz/onden_uygula, yh cevap --onden, kos.py sonraki başında onden_uygula, panel Önceden düğmesi tur=onden
   - [ ] **34c** Cevaptan sonra madde değiştiyse ön cevap bayat sayılır, yeniden sorulur [id:: mot-kos-34c] ^mot-kos-34c
     - kaynak:: [[F-0016 Soruları önceden cevapla sıradaki işlerin kişi kap]]
     - sade:: Madde değişirse eski cevap yeniden sorulur.

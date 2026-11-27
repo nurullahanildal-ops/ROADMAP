@@ -44,7 +44,7 @@ class DugmeTest(unittest.TestCase):
         h = node("const {kokpitHtml}=require(process.argv[1]);process.stdout.write(kokpitHtml(JSON.parse(require('fs').readFileSync(0,'utf8'))))", str(JS), girdi=json.dumps(v))
         self.assertIn("Önceden:", h)
         self.assertIn("öneri: onay", h)
-        self.assertIn('data-tur="kapi" data-kod="A-9" data-yanit="onay"', h)
+        self.assertIn('data-tur="onden" data-kod="A-9" data-yanit="onay"', h)
 
     def test_komutlar(self) -> None:
         a = komut({"tur": "kapi", "kod": "A-1", "yanit": "onay", "soz": "olur, yap"}, "C:/x")

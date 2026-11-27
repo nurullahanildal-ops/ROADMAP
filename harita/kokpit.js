@@ -76,7 +76,7 @@ function beklenen(p) {
   });
   (k.onden || []).forEach(function (m) {
     o.push("Önceden: " + kod(m) + ' <span class="sade">(' + esc(m.neden) + "; " + esc(m.bekleme) + ")</span> " + esc(m.soru) +
-      (m.oneri ? " · öneri: " + esc(m.oneri) : "") + cevapSatiri("kapi", m.kod, []));
+      (m.oneri ? " · öneri: " + esc(m.oneri) : "") + cevapSatiri("onden", m.kod, []));
   });
   return kutu("beklenen", "Senden beklenen (" + (k.sayi || 0) + ")", o.length ? liste(o) : "<p>Senden beklenen yok.</p>");
 }

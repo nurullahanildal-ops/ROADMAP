@@ -436,14 +436,14 @@
  "sunum": {
   "proje": {
    "ad": "yol-haritasi",
-   "biten": 246,
+   "biten": 247,
    "toplam": 267,
    "yuzde": 92
   },
   "simdi": {
-   "kod": "MOT-KOS-34b",
-   "baslik": "Ön cevap süzgece yazılır; sırası gelince süzgeç CEVAP verir, madde beklemeye düşmez",
-   "sade": "Önceden verilen cevap sırası gelince kullanılır.",
+   "kod": "MOT-KOS-34c",
+   "baslik": "Cevaptan sonra madde değiştiyse ön cevap bayat sayılır, yeniden sorulur",
+   "sade": "Madde değişirse eski cevap yeniden sorulur.",
    "kilometre": ""
   },
   "kilometreler": [],
@@ -4235,9 +4235,9 @@
       "kod": "MOT-KOS",
       "ad": "Plan yürütücü 6",
       "not": "Plan yürütücü 6.md",
-      "biten": 2,
+      "biten": 3,
       "toplam": 10,
-      "yuzde": 20,
+      "yuzde": 30,
       "simdi": true,
       "maddeler": [
        {
@@ -4267,9 +4267,9 @@
         "kilometre": "",
         "bagimli": [],
         "simdi": true,
-        "biten": 1,
+        "biten": 2,
         "toplam": 3,
-        "yuzde": 33,
+        "yuzde": 66,
         "alt": [
          {
           "kod": "MOT-KOS-34a",
@@ -4293,14 +4293,14 @@
           "numara": "34b",
           "baslik": "Ön cevap süzgece yazılır; sırası gelince süzgeç CEVAP verir, madde beklemeye düşmez",
           "sade": "Önceden verilen cevap sırası gelince kullanılır.",
-          "durum": "bekliyor",
+          "durum": "bitti",
           "havuz": false,
           "kilometre": "",
           "bagimli": [],
-          "simdi": true,
-          "biten": 0,
+          "simdi": false,
+          "biten": 1,
           "toplam": 1,
-          "yuzde": 0,
+          "yuzde": 100,
           "alt": []
          },
          {
@@ -4313,7 +4313,7 @@
           "havuz": false,
           "kilometre": "",
           "bagimli": [],
-          "simdi": false,
+          "simdi": true,
           "biten": 0,
           "toplam": 1,
           "yuzde": 0,
@@ -5763,7 +5763,7 @@
       ]
      }
     ],
-    "biten": 246,
+    "biten": 247,
     "toplam": 267,
     "yuzde": 92,
     "simdi": true

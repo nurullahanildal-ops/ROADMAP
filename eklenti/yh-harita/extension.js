@@ -73,6 +73,7 @@ function cevapKomutu(kok, c, bugun) {
     if (ret) return [...taban, "ayarla", c.kod, "not", "kişi reddetti " + bugun + " panelden: " + (soz || "ret"), "--neden", "panelden ret: " + (soz || "ret")];
     return [...taban, "ayarla", c.kod, "onay", "kişi " + bugun + " panelden: " + (soz || "onay"), "--neden", "panelden onay: " + (soz || "onay")];
   }
+  if (c.tur === "onden") return [...taban, "cevap", c.kod, "--onden", (ret ? "ret: " : "") + kayit];
   if (c.tur === "soru") return [...taban, "cevap", c.kod, (ret ? "ret: " : "") + kayit];
   return null;
 }

@@ -217,6 +217,7 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("cevap")
     k.add_argument("--kapsam", default="madde", choices=("madde", "alan", "proje", "hepsi"))
     k.add_argument("--konu", default="")
+    k.add_argument("--onden", action="store_true", help="sırası gelmemiş maddenin kişi kapısına ön cevap (süzgece yazılır)")
 
     k = alt.add_parser("bagla", help="küçük yeniden planlama: bağımlılık")
     k.add_argument("id")
@@ -364,6 +365,9 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
                 if a.metin and a.metin[0] == "kaldigimiz_yer"
                 else beyin.sor(ayar, " ".join(a.metin))
             )
+    elif a.komut == "cevap" and a.onden:
+        ro = suzgec.onden_yaz(ayar, a.id, a.cevap)
+        print(f"{ro['karar']} · {ro['madde']} ön cevap yazıldı")
     elif a.komut == "cevap":
         rc = suzgec.cevap(ayar, a.id, a.cevap, a.kapsam, a.konu)
         print(

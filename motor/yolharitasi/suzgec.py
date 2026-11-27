@@ -14,6 +14,7 @@ from .hata import YhHata
 from .metin import benzerlik, sade
 
 BENZERLIK_ESIGI = 0.5
+ONDEN_KONU = "onden"
 
 
 @dataclass
@@ -50,6 +51,10 @@ def onceki_karar(ayar: Ayar, h: Harita, soru: str, dugum: str = "", konu: str = 
     en: tuple[float, Karar | None] = (0.0, None)
     for k in kararlar(ayar):
         if not _kapsar(h, k, dugum):
+            continue
+        if k.konu == ONDEN_KONU and dugum and k.dugum == dugum:  # önceden cevap (MOT-KOS-34b): soru metni aranmaz
+            if en[0] < 2.0 or k.id > (en[1].id if en[1] else ""):
+                en = (2.0, k)
             continue
         # "fikir" konu değil kategori: her fikir sorusu aynı konuya düşmesin, yalnız soru benzerliği
         ayni_konu = konu and konu != "fikir" and k.konu and sade(konu) == sade(k.konu)
@@ -157,3 +162,52 @@ def cevap(ayar: Ayar, kimlik: str, cevap_metni: str, kapsam: str = "madde", konu
         olay.yaz(ayar.durum_dizini, "cevap", id=m.id, karar=k.id, ayni=ayni or None)
         kodlar = [Harita.yukle(ayar).madde(i).kod for i in ayni]
         return {"karar": k.id, "madde": m.kod, "kapanan_sorun": kapanan, "ayni_soru": kodlar}
+
+
+def onden_soru(m: Any) -> str:
+    """Panelin Önceden satırıyla aynı soru metni (haritaveri._onden)."""
+    return str(m.deger("soru") or f"{m.kod} sırası gelince kişi onayı gerekecek; şimdi onaylansın mı?")
+
+
+def onden_yaz(ayar: Ayar, kimlik: str, cevap_metni: str) -> dict[str, Any]:
+    """Sırası gelmemiş maddenin kişi kapısına ön cevap (MOT-KOS-34b): karar notu (konu `onden`, kapsam madde).
+    Sırası gelince süzgeç CEVAP verir (`onceki_karar`), sürücü kapıyı kendisi açar (`onden_uygula`)."""
+    with olay.Kilit(ayar.durum_dizini):
+        m = Harita.yukle(ayar).madde(kimlik)
+        if m.kutu not in " /":
+            raise YhHata(f"{m.kod} [{m.kutu}]: önceden cevap yalnız açık maddeye yazılır")
+        k = karar_yaz(ayar, onden_soru(m), cevap_metni, "madde", m.id, ONDEN_KONU, "kisi", m.alanlar.get("secenek", []))
+        olay.yaz(ayar.durum_dizini, "onden_cevap", id=m.id, karar=k.id)
+        return {"karar": k.id, "madde": m.kod}
+
+
+def _onay_mi(cevap_metni: str) -> bool:
+    c = sade(cevap_metni)
+    return not c.startswith(("ret", "hayir", "olmaz"))
+
+
+def onden_uygula(ayar: Ayar) -> list[str]:
+    """Kişi kapısı olan, ön cevabı onay olan maddelere `onay::` yazar; madde beklemeye (kişi sorunu) düşmez.
+    Ret ön cevabı kapıyı açmaz. Uygulanan madde kodlarını döndürür."""
+    from .sira import kapi, onayli
+    from .yeniden import ayarla
+
+    son: dict[str, Karar] = {}
+    for k in kararlar(ayar):
+        if k.konu == ONDEN_KONU and k.kapsam == "madde" and k.dugum and (k.dugum not in son or k.id > son[k.dugum].id):
+            son[k.dugum] = k
+    if not son:
+        return []
+    uygulanan: list[str] = []
+    for kimlik, k in son.items():
+        h = Harita.yukle(ayar)
+        m = h.maddeler.get(kimlik)
+        if m is None or m.kutu not in " /" or onayli(m) or not _onay_mi(k.cevap):
+            continue
+        neden = kapi(h, m, otomatik=True)
+        if not neden or not neden.startswith(("kapı: kişi", "kapı: korunan")):
+            continue
+        ayarla(ayar, m.id, "onay", f"kişi {k.tarih} önceden: {k.cevap} ({k.id})", f"süzgeç CEVAP: ön cevap {k.id}")
+        olay.yaz(ayar.durum_dizini, "suzgec", sonuc="CEVAP", id=m.id, karar=k.id)
+        uygulanan.append(m.kod)
+    return uygulanan

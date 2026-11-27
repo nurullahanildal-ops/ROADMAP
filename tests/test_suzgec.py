@@ -5,6 +5,7 @@ import unittest
 from tests.ornek import KasaTesti
 from yolharitasi import bilgi, olay, suzgec, yeniden
 from yolharitasi.hata import YhHata
+from yolharitasi.sira import kapi
 
 
 class SuzgecTesti(KasaTesti):
@@ -36,6 +37,31 @@ class SuzgecTesti(KasaTesti):
         # alan kapsamı: aynı alandaki başka maddeyi kapsar, başka alandakini kapsamaz
         self.assertEqual(suzgec.suz(self.ayar, "Liste kaç gün tutulsun?", "ui-ajn-1b").karar, "CEVAP")
         self.assertEqual(suzgec.suz(self.ayar, "Liste kaç gün tutulsun?", "be-ses-2").karar, "SOR")
+
+    def test_onden_cevap_suzgec_cevap_verir_kapi_acilir(self) -> None:
+        yeniden.ayarla(self.ayar, "be-ses-2", "kisi", "el", "test")
+        self.assertTrue(kapi(self.harita(), self.harita().madde("be-ses-2")).startswith("kapı: kişi"))
+        r = suzgec.onden_yaz(self.ayar, "be-ses-2", "onay (panelden)")
+        self.assertEqual(r["karar"], "K-0001")
+        # sırası gelince madde kendi sorusunu sorsa da süzgeç ön cevabı verir, madde [?] olmaz
+        s = suzgec.suz(self.ayar, "Bambaşka sözcüklerle soru?", "be-ses-2")
+        self.assertEqual((s.karar, s.metin), ("CEVAP", "onay (panelden)"))
+        self.assertEqual(self.harita().madde("be-ses-2").kutu, " ")
+        self.assertEqual(suzgec.suz(self.ayar, "Bambaşka sözcüklerle soru?", "ui-ajn-1b").karar, "SOR", "başka madde etkilenmez")
+        # sürücü başlamadan kapıyı süzgeçten açar
+        self.assertEqual(suzgec.onden_uygula(self.ayar), ["BE-SES-2"])
+        m = self.harita().madde("be-ses-2")
+        self.assertIn("önceden", m.deger("onay"))
+        self.assertIsNone(kapi(self.harita(), m))
+        self.assertEqual(suzgec.onden_uygula(self.ayar), [], "ikinci kez yazmaz")
+
+    def test_onden_ret_kapiyi_acmaz(self) -> None:
+        yeniden.ayarla(self.ayar, "be-ses-2", "kisi", "el", "test")
+        suzgec.onden_yaz(self.ayar, "be-ses-2", "ret: şimdilik yok")
+        self.assertEqual(suzgec.onden_uygula(self.ayar), [])
+        self.assertTrue(kapi(self.harita(), self.harita().madde("be-ses-2")).startswith("kapı: kişi"))
+        with self.assertRaises(YhHata):
+            suzgec.onden_yaz(self.ayar, "ui-ajn-2b-yok", "onay")
 
     def test_otonom_kapsam(self) -> None:
         self.ayar_ekle('otonom_kapsam = ["dosya_adi"]\nher_zaman_sor = ["push", "silme"]')

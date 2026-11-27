@@ -3,17 +3,17 @@
 Kod üretir; asıl kaynak alan notları. Kişinin notu bloğun dışına.
 
 <!-- yh:roadmap -->
-**%92 bitti** (246 / 267) · bitiş ~1 gün
+**%92 bitti** (247 / 267) · bitiş ~1 gün
 
-▶ **Şimdi:** [[Plan yürütücü 6#^mot-kos-34b|MOT-KOS-34b Ön cevap süzgece yazılır; sırası gelince süzgeç CEVAP verir, madde beklemeye düşmez]] · Motor › Plan yürütücü (6. parça) › 34 › 34b
-**Sıradaki:** 1. [[Plan yürütücü 5#^mot-kos-32d|MOT-KOS-32d]] · 3. [[Plan yürütücü 6#^mot-kos-34c|MOT-KOS-34c]] · 4. [[Plan yürütücü 6#^mot-kos-35a|MOT-KOS-35a]]
+▶ **Şimdi:** [[Plan yürütücü 6#^mot-kos-34c|MOT-KOS-34c Cevaptan sonra madde değiştiyse ön cevap bayat sayılır, yeniden sorulur]] · Motor › Plan yürütücü (6. parça) › 34 › 34c
+**Sıradaki:** 1. [[Plan yürütücü 5#^mot-kos-32d|MOT-KOS-32d]] · 3. [[Plan yürütücü 6#^mot-kos-35a|MOT-KOS-35a]] · 4. [[Plan yürütücü 6#^mot-kos-35b|MOT-KOS-35b]]
 **Bekleyen sorular (2):** [[Harita 2#^mot-hrt-5c|MOT-HRT-5c]] · [[Harita 4#^mot-hrt-8d|MOT-HRT-8d]]
-**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (255 bitti kaydı, 14 gün)
+**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (256 bitti kaydı, 14 gün)
 
 ```mermaid
 flowchart TD
   P["yol-haritasi"]
-  P --> K0["Motor %94"]
+  P --> K0["Motor %95"]
   P --> K1["Eklenti %100"]
   P --> K2["Yayın %62"]
 ```
@@ -86,15 +86,15 @@ flowchart TD
   - ~~[[Plan yürütücü 6#^mot-kos-33|33 Yazma kancası proje dışına yazmayı da reddediyor (geçici klasör)]]~~
   - -- [[Plan yürütücü 6#^mot-kos-34|34 Önceden cevaplama: sıradaki işlerin kişi kapıları panelde sırası gelmeden cevaplanır]] · sıra 2
     - ~~[[Plan yürütücü 6#^mot-kos-34a|34a Panel Sorular sıradaki işlerin kişi kapılarını ve olası sorularını öneri cevaplı listeler]]~~
-    - ▶ **[[Plan yürütücü 6#^mot-kos-34b|34b Ön cevap süzgece yazılır; sırası gelince süzgeç CEVAP verir, madde beklemeye düşmez]]** · sıra 2
-    - ★ [[Plan yürütücü 6#^mot-kos-34c|34c Cevaptan sonra madde değiştiyse ön cevap bayat sayılır, yeniden sorulur]] · sıra 3
-  - ★ [[Plan yürütücü 6#^mot-kos-35|35 Soruda atla, sür, cevapla geri ekle]] · sıra 4
-    - ★ [[Plan yürütücü 6#^mot-kos-35a|35a Sohbet koşusu soruda ve kişi kapısında durmaz; askiya_al yalnız yürüyen maddeyi korur]] · sıra 4
-    - ★ [[Plan yürütücü 6#^mot-kos-35b|35b Kişi sorusu en az 2 seçenek ve öneri taşır (işçi sorusu, kapı sorusu)]] · sıra 5
-    - ★ [[Plan yürütücü 6#^mot-kos-35c|35c Panel Sorular her sorunun altında atlanan bağlı maddeleri gösterir]] · sıra 6
-    - ★ [[Plan yürütücü 6#^mot-kos-35d|35d Cevaplanan madde ve bağlıları sıranın önüne girer]] · sıra 7
-    - ★ [[Plan yürütücü 6#^mot-kos-35e|35e Hazır iş bitince sürücü ve sohbet koşusu durur; DUR metni bekleyen soru ve atlanan madde sayısını verir]] · sıra 8
-    - ★ [[Plan yürütücü 6#^mot-kos-35f|35f Uçtan uca test: soru, atla, başka madde biter, cevap, öne girer, bağlı açılır]] · sıra 9
+    - ~~[[Plan yürütücü 6#^mot-kos-34b|34b Ön cevap süzgece yazılır; sırası gelince süzgeç CEVAP verir, madde beklemeye düşmez]]~~
+    - ▶ **[[Plan yürütücü 6#^mot-kos-34c|34c Cevaptan sonra madde değiştiyse ön cevap bayat sayılır, yeniden sorulur]]** · sıra 2
+  - ★ [[Plan yürütücü 6#^mot-kos-35|35 Soruda atla, sür, cevapla geri ekle]] · sıra 3
+    - ★ [[Plan yürütücü 6#^mot-kos-35a|35a Sohbet koşusu soruda ve kişi kapısında durmaz; askiya_al yalnız yürüyen maddeyi korur]] · sıra 3
+    - ★ [[Plan yürütücü 6#^mot-kos-35b|35b Kişi sorusu en az 2 seçenek ve öneri taşır (işçi sorusu, kapı sorusu)]] · sıra 4
+    - ★ [[Plan yürütücü 6#^mot-kos-35c|35c Panel Sorular her sorunun altında atlanan bağlı maddeleri gösterir]] · sıra 5
+    - ★ [[Plan yürütücü 6#^mot-kos-35d|35d Cevaplanan madde ve bağlıları sıranın önüne girer]] · sıra 6
+    - ★ [[Plan yürütücü 6#^mot-kos-35e|35e Hazır iş bitince sürücü ve sohbet koşusu durur; DUR metni bekleyen soru ve atlanan madde sayısını verir]] · sıra 7
+    - ★ [[Plan yürütücü 6#^mot-kos-35f|35f Uçtan uca test: soru, atla, başka madde biter, cevap, öne girer, bağlı açılır]] · sıra 8
 - ~~[[Sinir ağı|Sinir ağı]]~~
 - ~~[[Sorgu|Sorgu]]~~
 - ~~[[Çekirdek|Çekirdek]]~~

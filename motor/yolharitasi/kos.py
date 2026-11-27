@@ -880,6 +880,9 @@ def sonraki(
         return f"DEVRET bağlam %{bag} ≥ %{esik(ayar)}: yh kos devret (gece sürücüsü ayrı süreçte, her madde yeni oturum)"
     if gozetimsiz:
         askiya_al(ayar)
+    from . import suzgec
+
+    suzgec.onden_uygula(ayar)  # MOT-KOS-34b: ön cevaplı kişi kapıları süzgeçten CEVAP alır, madde beklemeye düşmez
     h = Harita.yukle(ayar)
     from . import sorgu
 
