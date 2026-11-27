@@ -5,6 +5,7 @@ import unittest
 from tests.ornek import KasaTesti
 from yolharitasi import ice
 from yolharitasi.dogrula import dogrula
+from yolharitasi.islem import ekle
 
 DEFTER = """# Defter
 
@@ -179,3 +180,13 @@ class KaynagiKapananTesti(IceTesti):
             encoding="utf-8",
         )
         self.assertEqual([b for _, b in ice.kaynagi_kapanan(self.ayar)], ["taşıma listesi gözden geçir"])
+
+    def test_baska_ureticinin_anahtari_sayilmaz(self) -> None:
+        """MOT-BAS-12: `yarim:` / `denetim:` anahtarlı maddeler [[ice]] kaynağından gelmez; 'kaynakta yok' sayılmaz."""
+        ice.ice_aktar(self.ayar)
+        alan = "GUV-FAZ"
+        for anahtar in ("yarim:todo:src/a.py:1234abcd", "denetim:backend:x", "ayikla:borc:y", "bosluk:amac"):
+            ekle(self.ayar, alan, f"başka üretici {anahtar}", alanlar={"ice": anahtar})
+        self.assertEqual(ice.kaynagi_kapanan(self.ayar), [])
+        ekle(self.ayar, alan, "silinmiş kaynak birimi", alanlar={"ice": "defter:yok:00000000"})
+        self.assertEqual([b for _, b in ice.kaynagi_kapanan(self.ayar)], ["silinmiş kaynak birimi"])

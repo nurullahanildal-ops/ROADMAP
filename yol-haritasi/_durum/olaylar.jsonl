@@ -1092,3 +1092,25 @@
 {"zaman": "2026-11-27T13:35:32+03:00", "olay": "ekle", "id": "mot-bas-18", "ust": null, "bulundu": "MOT-BAS-11"}
 {"zaman": "2026-11-27T13:35:32+03:00", "olay": "bitti", "id": "mot-bas-11", "kanit": "test 374/374 OK (test_hat.CokluHatTesti 2/2: iki kısa hat açıkken seçimsiz ilk açık hat, hat.secili_hat / --hat <ID> hat üstü ya da aşama ID'siyle öteki hat, dallar ekle seçilen hatta, durum çoklu açık hat ipucu) · ruff temiz · mypy 48 dosya temiz · dosya: motor/yolharitasi/hat.py", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null}
 {"zaman": "2026-11-27T13:35:38+03:00", "olay": "kos_kaydet", "id": "mot-bas-11", "sonuc": "tamam", "ozet": "durum: bitti. MOT-BAS-11 kapandı. | - **Değişen dosyalar:** `motor/yolharitasi/hat.py`, `motor/yolharitasi/cli.py`, `tests/test_hat.py`. | - **Ne yapıldı:** Aşama komutları artık `--hat <ID>` alıyor. ID hattın üst maddesi ya da aşamalarından biri olabilir; verilmezse ilk açık hat seçilir. `yh hat durum` birden çok açık hat varken bunları listeliyor ve `--hat` ile seçmeyi hatırlatıyor. | - **Kanıt:", "arac": 27, "token": 1302882}
+{"zaman": "2026-11-27T13:35:39+03:00", "olay": "kos_commit", "id": "mot-bas-11", "sha": "d79ff2a", "dosya": 14}
+{"zaman": "2026-11-27T13:35:39+03:00", "olay": "kos_sur_tur", "id": "mot-bas-11", "sonuc": "TAMAM"}
+{"zaman": "2026-11-27T13:35:39+03:00", "olay": "basla", "id": "mot-bas-12", "zorla": null}
+{"zaman": "2026-11-27T13:37:14+03:00", "olay": "soru", "id": null, "neden": "fikir: maddesiz, aynı turda"}
+{"zaman": "2026-11-27T13:37:14+03:00", "olay": "soru", "id": null, "neden": "fikir: maddesiz, aynı turda"}
+{"zaman": "2026-11-27T13:37:15+03:00", "olay": "soru", "id": null, "neden": "fikir: maddesiz, aynı turda"}
+{"zaman": "2026-11-27T13:37:15+03:00", "olay": "soru", "id": null, "neden": "fikir: maddesiz, aynı turda"}
+{"zaman": "2026-11-27T13:39:17+03:00", "olay": "karar", "karar": "K-0057", "id": null, "kaynak": "kisi", "kapsam": "proje"}
+{"zaman": "2026-11-27T13:39:18+03:00", "olay": "karar", "karar": "K-0058", "id": null, "kaynak": "kisi", "kapsam": "proje"}
+{"zaman": "2026-11-27T13:39:18+03:00", "olay": "karar", "karar": "K-0059", "id": null, "kaynak": "kisi", "kapsam": "proje"}
+{"zaman": "2026-11-27T13:39:18+03:00", "olay": "karar", "karar": "K-0060", "id": null, "kaynak": "kisi", "kapsam": "proje"}
+{"zaman": "2026-11-27T13:39:18+03:00", "olay": "fikir", "fikir": "F-0011", "kaynak": "kisi"}
+{"zaman": "2026-11-27T13:40:11+03:00", "olay": "bitti", "id": "mot-bas-12", "kanit": "ice.kaynagi_kapanan yalnız [[ice]] önekli anahtarlara bakar (ICE_ONEK); yarim:/denetim:/ayikla:/bosluk: sayılmaz; test_ice.test_baska_ureticinin_anahtari_sayilmaz; 375 test OK, ruff + mypy temiz", "tur": ["test"], "dogrulama": 0, "komutlar": null}
+{"zaman": "2026-11-27T13:40:12+03:00", "olay": "fikir_dogrula", "fikir": "F-0011", "durum": "kanitli", "eksik": 0, "dogrulanmadi": false}
+{"zaman": "2026-11-27T13:40:12+03:00", "olay": "ekle", "id": "mot-gor-4", "ust": null, "bulundu": null}
+{"zaman": "2026-11-27T13:40:12+03:00", "olay": "ekle", "id": "mot-gor-4a", "ust": "mot-gor-4", "bulundu": null}
+{"zaman": "2026-11-27T13:40:12+03:00", "olay": "ekle", "id": "mot-gor-4b", "ust": "mot-gor-4", "bulundu": null}
+{"zaman": "2026-11-27T13:40:12+03:00", "olay": "ekle", "id": "mot-gor-4c", "ust": "mot-gor-4", "bulundu": null}
+{"zaman": "2026-11-27T13:40:12+03:00", "olay": "ekle", "id": "mot-gor-4d", "ust": "mot-gor-4", "bulundu": null}
+{"zaman": "2026-11-27T13:40:12+03:00", "olay": "ekle", "id": "mot-gor-4e", "ust": "mot-gor-4", "bulundu": null}
+{"zaman": "2026-11-27T13:40:12+03:00", "olay": "fikir_yerlesti", "fikir": "F-0011", "alan": "MOT-GOR", "maddeler": ["MOT-GOR-4", "MOT-GOR-4a", "MOT-GOR-4b", "MOT-GOR-4c", "MOT-GOR-4d", "MOT-GOR-4e"]}
+{"zaman": "2026-11-27T13:40:19+03:00", "olay": "kos_kaydet", "id": "mot-bas-12", "sonuc": "tamam", "ozet": "MOT-BAS-12 kapandı. `yh kapsam` artık `yarim:`, `denetim:`, `ayikla:` ve `bosluk:` anahtarlı maddeleri \"kaynakta yok (kapandı)\" diye göstermiyor. | - **durum:** bitti | - **değişen dosyalar:** `motor/yolharitasi/ice.py` — `kaynagi_kapanan` yalnız [[ice]] bağdaştırıcılarının ürettiği önekli anahtarlara bakıyor (`defter:`, `kutucuk:`, `dizin:` ve diğerleri; liste `ICE_ONEK` sabitinde). `tests/test_i", "arac": 18, "token": 495919}

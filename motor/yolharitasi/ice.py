@@ -475,12 +475,20 @@ def ice_aktar(ayar: Ayar, kuru: bool = False) -> dict[str, Any]:
         return {"eklenen": len(eksik), "yeni_alan": alan_sayisi}
 
 
+# [[ice]] bağdaştırıcılarının yazdığı anahtar önekleri. `yarim:` / `denetim:` / `ayikla:` / `bosluk:` gibi başka üreticilerin
+# anahtarları [[ice]] kaynağından gelmez; "kaynakta yok" sayılmaz (MOT-BAS-12).
+ICE_ONEK = ("defter:", "defter-kapali:", "kutucuk:", "dizin:", "bolum:", "ayir:", "baslik:", "kod:")
+
+
 def kaynagi_kapanan(ayar: Ayar) -> list[tuple[str, str]]:
-    """Kaynakta artık olmayan (kapanmış ya da değişmiş) ama haritada açık duran içe aktarma maddeleri: (kod, başlık)."""
+    """Kaynakta artık olmayan (kapanmış ya da değişmiş) ama haritada açık duran içe aktarma maddeleri: (kod, başlık).
+
+    Yalnız [[ice]] birim anahtarlarına bakar (`ICE_ONEK`); başka üreticilerin `ice::` anahtarları burada sayılmaz."""
     simdi = {b.anahtar for b in birimler(ayar)}
     h = Harita.yukle(ayar)
-    return [
-        (m.kod, m.baslik)
-        for m in h.maddeler.values()
-        if m.yaprak and m.kutu in " /?!" and m.deger("ice") and m.deger("ice") not in simdi
-    ]
+    sonuc = []
+    for m in h.maddeler.values():
+        anahtar = str(m.deger("ice") or "")
+        if m.yaprak and m.kutu in " /?!" and anahtar.startswith(ICE_ONEK) and anahtar not in simdi:
+            sonuc.append((m.kod, m.baslik))
+    return sonuc
