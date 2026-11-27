@@ -1809,6 +1809,49 @@ def devret(
     return f"DEVREDİLDİ pid {pid} · günlük {devret_gunlugu(ayar)} · rapor {rapor_yolu(ayar)}"
 
 
+# Sürücü bu nedenlerle durduysa yeniden başlamak doğru: çökme, limit, tur sınırı, kod değişimi. Plan bitti / soru / dur isteği /
+# sorun açılan madde gibi kişi kararı isteyen çıkışlarda bekçi başlatmaz.
+_BEKCI_YENIDEN = ("azami tur", "limit", "ölü sürücü", "motor kodu değişti")
+
+
+def bekci(
+    ayar: Ayar,
+    azami: int = 100,
+    baslat: Callable[[list[str], Path], int] | None = None,
+    canli: Callable[[int], bool] = yasiyor,
+) -> str:
+    """MOT-KOS-36f: ölü gece sürücüsünü yeniden başlatır (Windows görevi / cron düzenli çağırır). Başlatmaz: sürücü
+    yaşıyorsa, hiç gece koşusu başlamadıysa, kos kipiydi, çıkış kişi kararı istiyorsa (plan bitti, soru, dur isteği, sorun),
+    ya da hazır iş kalmadıysa. Çıktı tek satır: `BAŞLATILDI …` | `SÜRÜYOR …` | `BAŞLATMADI <neden>`."""
+    from . import olay
+
+    kayit = olay.oku(ayar.durum_dizini)
+    son = next((o for o in reversed(kayit) if o.get("olay") in ("kos_devret", "kos_sur_bitti")), None)
+    if son is None:
+        return "BAŞLATMADI: hiç koşu başlamamış (önce yh kos devret)"
+    devret_kaydi = next((o for o in reversed(kayit) if o.get("olay") == "kos_devret"), None)
+    if devret_kaydi is None or devret_kaydi.get("kip", "gece") != "gece":
+        return "BAŞLATMADI: son koşu gece kipi değil"
+    if son.get("olay") == "kos_devret":
+        pid = int(son.get("pid") or 0)
+        if canli(pid):
+            return f"SÜRÜYOR pid {pid}"
+    else:
+        neden = str(son.get("neden", ""))
+        if not any(a in neden for a in _BEKCI_YENIDEN):
+            return f"BAŞLATMADI: çıkış kişi kararı istiyor ({neden[:100]})"
+    if dur_isareti(ayar).exists():
+        return "BAŞLATMADI: dur isteği var (kişi döndü)"
+    hazir = sonraki(ayar, baslat=False, gozetimsiz=False, baglam_denetle=False)
+    if not (hazir.startswith("PAKET") or hazir.startswith("DUR limit")):
+        return f"BAŞLATMADI: hazır iş yok ({hazir[:100]})"
+    sonuc = devret(ayar, azami=azami, baslat=baslat, canli=canli, kip="gece")
+    if sonuc.startswith("ZATEN SÜRÜYOR"):
+        return "SÜRÜYOR " + sonuc.removeprefix("ZATEN SÜRÜYOR ")
+    olay.yaz(ayar.durum_dizini, "kos_bekci", sonuc=sonuc[:120])
+    return "BAŞLATILDI " + sonuc
+
+
 def _devir_karti(ayar: Ayar) -> None:
     from . import devir
 

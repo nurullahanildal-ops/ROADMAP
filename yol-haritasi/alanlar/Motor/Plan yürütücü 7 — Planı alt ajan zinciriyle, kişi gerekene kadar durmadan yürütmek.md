@@ -29,11 +29,12 @@ kod: MOT-KOS
   - sade:: İki komutla gündüz ve gece koşusu başlar.
   - efor:: sonnet-medium
   - kanit:: test 703/703; dosya: commands/yh-gece.md; dosya: commands/yh-kos.md
-- [ ] **36f** Bekçi: yh kos bekci ölü gece sürücüsünü yeniden başlatır; plan bitince ya da hazır iş yokken başlatmaz [id:: mot-kos-36f] [dependsOn:: mot-kos-36a] ^mot-kos-36f
+- [x] **36f** Bekçi: yh kos bekci ölü gece sürücüsünü yeniden başlatır; plan bitince ya da hazır iş yokken başlatmaz [id:: mot-kos-36f] [dependsOn:: mot-kos-36a] ^mot-kos-36f
   - ust:: mot-kos-36
   - kaynak:: [[F-0017 Kişi yokken kendi kendine ilerleyen koşu yh-kos sürücüyü başlatır]]
   - sade:: Gece koşusu çökerse kendiliğinden yeniden başlar.
   - efor:: sonnet-medium
+  - kanit:: test 710/710; ruff, mypy temiz; dosya: motor/yolharitasi/kos.py (bekci); dosya: motor/yolharitasi/cli.py; dosya: tests/test_kos_kip.py
 - [ ] **36g** Uçtan uca test: dur isteği, kişi dönüşü, gece kipi limit beklemesi, bekçi [id:: mot-kos-36g] [dependsOn:: mot-kos-36c, mot-kos-36d, mot-kos-36e, mot-kos-36f] ^mot-kos-36g
   - ust:: mot-kos-36
   - kaynak:: [[F-0017 Kişi yokken kendi kendine ilerleyen koşu yh-kos sürücüyü başlatır]]

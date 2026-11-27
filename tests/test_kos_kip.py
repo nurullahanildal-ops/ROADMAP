@@ -89,3 +89,77 @@ class KosKipiTesti(KasaTesti):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class KosBekciTesti(KasaTesti):
+    def setUp(self) -> None:
+        super().setUp()
+        shutil.rmtree(self.ayar.harita / "alanlar")
+        islem.alan_ac(self.ayar, "BE-KOS", "Yürütücü", "BE")
+        islem.ekle(self.ayar, "BE-KOS", "Birinci iş", alanlar={"kabul": "çıktı doğru"})
+        ev = tempfile.TemporaryDirectory()
+        self.addCleanup(ev.cleanup)
+        yama = mock.patch.dict(os.environ, {"CLAUDE_CONFIG_DIR": ev.name})
+        yama.start()
+        self.addCleanup(yama.stop)
+        self.baslayan: list[list[str]] = []
+
+    def baslat(self, komut: list[str], gunluk: Any) -> int:
+        self.baslayan.append(komut)
+        return 777
+
+    def yaz(self, olay_adi: str, **v: Any) -> None:
+        from yolharitasi import olay
+
+        olay.yaz(self.ayar.durum_dizini, olay_adi, **v)
+
+    def bekci(self, canli: bool = False) -> str:
+        return kos.bekci(self.ayar, baslat=self.baslat, canli=lambda pid: canli)
+
+    def test_hic_kosu_yoksa_baslatmaz(self) -> None:
+        self.assertTrue(self.bekci().startswith("BAŞLATMADI"))
+        self.assertEqual(self.baslayan, [])
+
+    def test_olu_surucuyu_yeniden_baslatir(self) -> None:
+        self.yaz("kos_devret", pid=999999, azami=5, kip="gece")
+        s = self.bekci()
+        self.assertTrue(s.startswith("BAŞLATILDI"), s)
+        self.assertEqual(len(self.baslayan), 1)
+
+    def test_canli_surucuye_dokunmaz(self) -> None:
+        self.yaz("kos_devret", pid=4242, azami=5, kip="gece")
+        self.assertEqual(self.bekci(canli=True), "SÜRÜYOR pid 4242")
+        self.assertEqual(self.baslayan, [])
+
+    def test_limit_ve_azami_turdan_sonra_baslatir(self) -> None:
+        for neden in ("DUR azami tur doldu", "DUR limit: hafta limiti ≥ %95"):
+            self.baslayan.clear()
+            self.yaz("kos_devret", pid=1, azami=5, kip="gece")
+            self.yaz("kos_sur_bitti", neden=neden)
+            self.assertTrue(self.bekci().startswith("BAŞLATILDI"), neden)
+            self.assertEqual(len(self.baslayan), 1)
+
+    def test_plan_bitti_ve_kisi_kararinda_baslatmaz(self) -> None:
+        for neden in ("DUR plan bitti", "DUR dur isteği (kişi döndü)", "DUR kişi: 2 soru bekliyor"):
+            self.yaz("kos_devret", pid=1, azami=5, kip="gece")
+            self.yaz("kos_sur_bitti", neden=neden)
+            self.assertTrue(self.bekci().startswith("BAŞLATMADI"), neden)
+        self.assertEqual(self.baslayan, [])
+
+    def test_hazir_is_yoksa_baslatmaz(self) -> None:
+        self.yaz("kos_devret", pid=1, azami=5, kip="gece")
+        self.yaz("kos_sur_bitti", neden="DUR azami tur doldu")
+        h = self.harita()
+        for m in list(h.maddeler.values()):
+            islem.bitti(self.ayar, m.id, "test 1/1")
+        s = self.bekci()
+        self.assertTrue(s.startswith("BAŞLATMADI: hazır iş yok"), s)
+        self.assertEqual(self.baslayan, [])
+
+    def test_kos_kipi_ve_dur_isareti_baslatmaz(self) -> None:
+        self.yaz("kos_devret", pid=1, azami=5, kip="kos")
+        self.assertIn("gece kipi değil", self.bekci())
+        self.yaz("kos_devret", pid=1, azami=5, kip="gece")
+        kos.dur_iste(self.ayar)
+        self.assertIn("dur isteği", self.bekci())
+        self.assertEqual(self.baslayan, [])
