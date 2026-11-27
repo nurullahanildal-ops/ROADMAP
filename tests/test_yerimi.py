@@ -78,6 +78,19 @@ class YerimiTesti(KasaTesti):
         yerimi.dosya().write_text('bozuk\n{"kok": "C:/yok/boyle"}\n', encoding="utf-8")
         self.assertEqual(yerimi.digerleri(self.ayar), [])
 
+    def test_devir_yaz_komutu_baska_projede_cozulur(self) -> None:
+        """EKL-KUR-3e: öteki projenin kartı bu projede okununca Yaz /yh <proje>:<ID>; aynı girdi coz ile o maddeye gider."""
+        from yolharitasi import devir, suzgec
+
+        suzgec.cevap(self.oayar, "ui-ajn-2a", "yalnız çalışan işte")
+        kart = devir.kart(self.oayar, baglam=70, model="sonnet", calisma=self.kok)
+        yaz = next(s for s in kart.splitlines() if s.startswith("Yaz"))[3:].strip()
+        self.assertEqual(yaz, "/yh öteki proje:BE-SES-2")
+        yerimi.guncelle(self.oayar)
+        k = yerimi.coz(self.ayar, yaz.removeprefix("/yh "))
+        assert k is not None
+        self.assertEqual((k["madde"], k["baska_proje"]), ("BE-SES-2", True))
+        self.assertEqual(Path(k["kok"]), self.oteki.resolve())
 
     def test_yh_girdisi_secimi_dogrudan_yapar(self) -> None:
         """EKL-KUR-3c: /yh <ID> | <proje> | <proje>:<ID> | <alan ya da kategori adı>."""

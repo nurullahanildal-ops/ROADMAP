@@ -1502,3 +1502,9 @@
 {"zaman": "2026-11-27T18:33:38+03:00", "olay": "basla", "id": "ekl-kur-3d", "zorla": null}
 {"zaman": "2026-11-27T18:44:32+03:00", "olay": "bitti", "id": "ekl-kur-3d", "kanit": "test 498/498 OK (yeni tests/test_sahiplik.py 12 test: oturum kimliği, oturum başına tek, farklı alan paralel, aynı alan/dosya reddi, kapanınca devral, --devral, SessionEnd); ruff temiz; mypy temiz; dogrula 0 hata. sahiplik.py + basla/kos/dogrula/kanca; SessionEnd kancası hooks.json + kur_kullanici (kullanıcı settings.json'a yeniden kurulumla girer)", "tur": ["test"], "dogrulama": 0, "komutlar": null}
 {"zaman": "2026-11-27T18:44:47+03:00", "olay": "kos_kaydet", "id": "ekl-kur-3d", "sonuc": "tamam", "ozet": "Commit atılmadı.", "arac": 46, "token": 3004034}
+{"zaman": "2026-11-27T18:44:47+03:00", "olay": "kos_commit", "id": "ekl-kur-3d", "sha": "44975ce", "dosya": 22}
+{"zaman": "2026-11-27T18:44:47+03:00", "olay": "kos_sur_tur", "id": "ekl-kur-3d", "sonuc": "TAMAM"}
+{"zaman": "2026-11-27T18:44:47+03:00", "olay": "basla", "id": "ekl-kur-3e", "zorla": null}
+{"zaman": "2026-11-27T18:48:54+03:00", "olay": "bitti", "id": "ekl-kur-3e", "kanit": "test 500/500 (tests/test_devir.py test_yaz_tam_komut + AYNI/başka dizin; tests/test_yerimi.py test_devir_yaz_komutu_baska_projede_cozulur: kart Yaz '/yh öteki proje:BE-SES-2' coz ile aynı maddeye); ruff + mypy temiz; ölçüm: gerçek depoda yh devir --yazma Yaz /yh EKL-KUR-3e; dosya: motor/yolharitasi/devir.py kart(calisma), skills/yh/reference/devir.md, docs/TASARIM.md §9; commit'lenmemiş", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null}
+{"zaman": "2026-11-27T18:48:54+03:00", "olay": "otomatik_bitti", "id": "ekl-kur-3"}
+{"zaman": "2026-11-27T18:48:59+03:00", "olay": "kos_kaydet", "id": "ekl-kur-3e", "sonuc": "tamam", "ozet": "durum: bitti — Yaz satırı artık `/yh <ID>` yazıyor; proje kökü dışında `/yh <klasör>:<ID>`. Testler 500/500, ruff ve mypy temiz.", "arac": 18, "token": 609592}

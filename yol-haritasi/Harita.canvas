@@ -7,7 +7,7 @@
    "y": 0,
    "width": 400,
    "height": 120,
-   "text": "# yol-haritasi\n███████████████████░ %94\n202 / 214 iş bitti"
+   "text": "# yol-haritasi\n███████████████████░ %94\n203 / 214 iş bitti"
   },
   {
    "id": "buradasin",
@@ -35,7 +35,7 @@
    "y": 200,
    "width": 320,
    "height": 90,
-   "text": "## Diğer\n█████████░ %94 (202/214)",
+   "text": "## Diğer\n█████████░ %94 (203/214)",
    "color": "5"
   },
   {
@@ -205,7 +205,7 @@
    "y": 2138,
    "width": 320,
    "height": 118,
-   "text": "**Eklenti ve kurulum**\n█████████░ %86 (13/15)\nÇok proje / çok oturum: hangi kaldığımız yer (yer imi, seçi…",
+   "text": "**Eklenti ve kurulum**\n█████████░ %93 (14/15)\nKod haritası src düzeni: PYTHONPATH kökü altındaki paketler…",
    "color": "3"
   },
   {

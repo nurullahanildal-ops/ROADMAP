@@ -41,7 +41,7 @@ Amaç: Claude Code eklentisi, /yh, kancalar, projeme kur (§12, §22; Y4).
   - kisi:: karar
   - kabul:: ayrı onay
   - iptal:: gece operatörü MOT-KOS-10/11/12 ile bitti; ikinci projenin DEV kısmı yetenek reposuna girmez (kişi 2026-11-26)
-- [ ] **3** Çok proje / çok oturum: hangi kaldığımız yer (yer imi, seçim kuralı, ipucu, oturum başına [/], tam komut) [id:: ekl-kur-3] ^ekl-kur-3
+- [x] **3** Çok proje / çok oturum: hangi kaldığımız yer (yer imi, seçim kuralı, ipucu, oturum başına [/], tam komut) [id:: ekl-kur-3] ^ekl-kur-3
   - kabul:: ikinci projede açılan yeni sohbet yol-haritasi'ndeki yarım işi görür; iki aday varsa gerekçeli tek öneri; iki oturum farklı alanda paralel
   - kaynak:: kisi
   - [x] **3a** Yer imi: devir kartı ~/.yolharitasi/yerimleri.jsonl'e de yazılır (proje, madde, oturum, zaman, commit'lenmemiş sayısı); kaldigimiz_yer bütün projeleri görür [id:: ekl-kur-3a] ^ekl-kur-3a
@@ -52,6 +52,7 @@ Amaç: Claude Code eklentisi, /yh, kancalar, projeme kur (§12, §22; Y4).
     - kanit:: test 486/486 (tests/test_yerimi.py test_yh_girdisi_secimi_dogrudan_yapar: kimlik, yaprak olmayan kimlik, alan, kategori, proje, proje:ID --kok komutu, belirsiz proje, eşleşmeyen = ek not çıkış 3, cli sec --basla öteki haritada [/], kaldigimiz_yer İpucu satırı); ruff + mypy temiz; ölçüm: gerçek depoda yh sec EKL-KUR-3c / 'Eklenti ve kurulum' / Eklenti / yol-haritasi / quest3_kask doğru çözdü; dosya: motor/yolharitasi/yerimi.py coz, cli.py sec, beyin.py İpucu, commands/yh.md; commit'lenmemiş
   - [x] **3d** Oturum başına tek [/]: [/] maddeye oturum kimliği; farklı alanda paralel, aynı alan / dosyada çakışma reddi; yalnız sahibi kapanmış iş devralınır [id:: ekl-kur-3d] ^ekl-kur-3d
     - kanit:: test 498/498 OK (yeni tests/test_sahiplik.py 12 test: oturum kimliği, oturum başına tek, farklı alan paralel, aynı alan/dosya reddi, kapanınca devral, --devral, SessionEnd); ruff temiz; mypy temiz; dogrula 0 hata. sahiplik.py + basla/kos/dogrula/kanca; SessionEnd kancası hooks.json + kur_kullanici (kullanıcı settings.json'a yeniden kurulumla girer)
-  - [ ] **3e** Devir kartı 'Yaz' satırı tam komut: /yh <ID>, başka projede /yh <proje>:<ID> [id:: ekl-kur-3e] ^ekl-kur-3e
+  - [x] **3e** Devir kartı 'Yaz' satırı tam komut: /yh <ID>, başka projede /yh <proje>:<ID> [id:: ekl-kur-3e] ^ekl-kur-3e
+    - kanit:: test 500/500 (tests/test_devir.py test_yaz_tam_komut + AYNI/başka dizin; tests/test_yerimi.py test_devir_yaz_komutu_baska_projede_cozulur: kart Yaz '/yh öteki proje:BE-SES-2' coz ile aynı maddeye); ruff + mypy temiz; ölçüm: gerçek depoda yh devir --yazma Yaz /yh EKL-KUR-3e; dosya: motor/yolharitasi/devir.py kart(calisma), skills/yh/reference/devir.md, docs/TASARIM.md §9; commit'lenmemiş
 - [ ] **4** Kod haritası src düzeni: PYTHONPATH kökü altındaki paketlerin içe aktarmaları çözülmüyor (motor/yolharitasi ← tests kenarı yok); son ek eşleşmesi [id:: ekl-kur-4] ^ekl-kur-4
   - bulundu:: [[Başlangıç hattı 3#^mot-bas-10a|MOT-BAS-10a]]

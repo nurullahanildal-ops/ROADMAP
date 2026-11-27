@@ -338,7 +338,7 @@
  "sunum": {
   "proje": {
    "ad": "yol-haritasi",
-   "biten": 202,
+   "biten": 203,
    "toplam": 214,
    "yuzde": 94
   },
@@ -3708,9 +3708,9 @@
       "kod": "EKL-KUR",
       "ad": "Eklenti ve kurulum",
       "not": "Eklenti ve kurulum.md",
-      "biten": 13,
+      "biten": 14,
       "toplam": 15,
-      "yuzde": 86,
+      "yuzde": 93,
       "simdi": false,
       "maddeler": [
        {
@@ -3905,14 +3905,14 @@
         "numara": "3",
         "baslik": "Çok proje / çok oturum: hangi kaldığımız yer (yer imi, seçim kuralı, ipucu, oturum başına [/], tam komut)",
         "sade": "",
-        "durum": "bekliyor",
+        "durum": "bitti",
         "havuz": false,
         "kilometre": "",
         "bagimli": [],
         "simdi": false,
-        "biten": 4,
+        "biten": 5,
         "toplam": 5,
-        "yuzde": 80,
+        "yuzde": 100,
         "alt": [
          {
           "kod": "EKL-KUR-3a",
@@ -3984,14 +3984,14 @@
           "numara": "3e",
           "baslik": "Devir kartı 'Yaz' satırı tam komut: /yh <ID>, başka projede /yh <proje>:<ID>",
           "sade": "",
-          "durum": "bekliyor",
+          "durum": "bitti",
           "havuz": false,
           "kilometre": "",
           "bagimli": [],
           "simdi": false,
-          "biten": 0,
+          "biten": 1,
           "toplam": 1,
-          "yuzde": 0,
+          "yuzde": 100,
           "alt": []
          }
         ]
@@ -4520,7 +4520,7 @@
       ]
      }
     ],
-    "biten": 202,
+    "biten": 203,
     "toplam": 214,
     "yuzde": 94,
     "simdi": true

@@ -42,10 +42,21 @@ class DevirTesti(KasaTesti):
         self.assertEqual(satir(k, "Biten"), "BE-SES-2 Node yolunu kapat · kanıt test 12/12")
         self.assertTrue(satir(k, "Sohbet").startswith("YENİ"), "sıradaki UI-AJN-1b başka alanda")
         self.assertIn("sıradaki başka alanda", satir(k, "Sohbet"))
-        k2 = devir.kart(self.ayar, baglam=20, model="sonnet")
+        k2 = devir.kart(self.ayar, baglam=20, model="sonnet", calisma=self.kok)
         self.assertTrue(satir(k2, "Sohbet").startswith("AYNI"))
         self.assertEqual(satir(k2, "Yaz"), "devam")
         self.assertIn("yok", satir(k2, "Biten"))
+        k3 = devir.kart(self.ayar, baglam=20, model="sonnet", calisma=self.kok.parent)
+        self.assertEqual(satir(k3, "Yaz"), f"/yh {self.kok.resolve().name}:UI-AJN-1b", "başka dizinde 'devam' yerine tam komut")
+
+    def test_yaz_tam_komut(self) -> None:
+        """EKL-KUR-3e: YENİ kartta Yaz = /yh <ID>; kart proje kökü dışında okunuyorsa /yh <klasör>:<ID>."""
+        suzgec.cevap(self.ayar, "ui-ajn-2a", "yalnız çalışan işte")
+        k = devir.kart(self.ayar, baglam=70, model="sonnet", calisma=self.kok / "yol-haritasi")
+        self.assertTrue(satir(k, "Sohbet").startswith("YENİ"))
+        self.assertEqual(satir(k, "Yaz"), "/yh BE-SES-2", "alt dizin de aynı proje")
+        k = devir.kart(self.ayar, baglam=70, model="sonnet", calisma=self.kok.parent)
+        self.assertEqual(satir(k, "Yaz"), f"/yh {self.kok.resolve().name}:BE-SES-2")
 
     def test_baglam_esigi_ve_model(self) -> None:
         k = devir.kart(self.ayar, baglam=62, model="sonnet")

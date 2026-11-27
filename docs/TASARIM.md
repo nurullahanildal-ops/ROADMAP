@@ -355,7 +355,7 @@ Sırada  BE-API-3b Eski yolu kapat · Backend › API › 3 › 3b
 Sohbet  YENİ · bağlam %62 dolu
 Model   Opus 5.5 · high · canlı ses yolu, geri dönüşü zor
 Senden  hiçbir şey
-Yaz     /yh
+Yaz     /yh BE-API-3b
 ──────────────────────────────────────────────────────────────
 ```
 
@@ -364,7 +364,7 @@ Eski "SONRAKİ OTURUM" bloğuna göre farklar:
 - **Biten satırı:** kanıtıyla.
 - **Neden satırı:** sıradaki işin neden seçildiği.
 - **Senden satırı:** kişinin tek bakışta göreceği yapılacak iş.
-- **Yaz satırı:** uzun prompt yerine `/yh`. Bağlam maddede durduğu için kopyalanacak metin yok, boşluk doldurma yok.
+- **Yaz satırı:** uzun prompt yerine tam komut `/yh <ID>`; kart başka projede okunuyorsa `/yh <proje>:<ID>` (EKL-KUR-3e). Bağlam maddede durduğu için kopyalanacak metin yok, boşluk doldurma yok.
 
 **Karar kuralları** (kodda; ayarla değiştirilebilir):
 

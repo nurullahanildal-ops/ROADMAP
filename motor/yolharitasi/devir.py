@@ -178,7 +178,16 @@ def kilometre_yuzde(h: Harita, ad: str) -> tuple[int, int]:
     return sum(1 for m in yap if m.kutu == "x"), len(yap)
 
 
-def kart(ayar: Ayar, baglam: int | None = None, model: str = "", yaz: bool = True) -> str:
+def _icinde(yol: Path, kok: Path) -> bool:
+    try:
+        yol.resolve().relative_to(kok.resolve())
+    except ValueError:
+        return False
+    return True
+
+
+def kart(ayar: Ayar, baglam: int | None = None, model: str = "", yaz: bool = True, calisma: Path | str | None = None) -> str:
+    """SONRAKİ ADIM kartı. `calisma`: kartın okunduğu dizin (yoksa cwd); proje kökü dışındaysa Yaz `/yh <proje>:<ID>`."""
     with olay.Kilit(ayar.durum_dizini):
         h = Harita.yukle(ayar)
         olaylar = olay.oku(ayar.durum_dizini)
@@ -282,12 +291,16 @@ def kart(ayar: Ayar, baglam: int | None = None, model: str = "", yaz: bool = Tru
             if hatalar:
                 satirlar.append(f"Not     {len(hatalar)} biçim hatası (yh dogrula): {hatalar[0].mesaj[:60]}")
         kritik_soru = any(acar(h, x, ters) > 0 or any(c.kutu not in BITMIS for c in x.cocuklar) for x in sorular)
+        baska = not _icinde(Path(calisma) if calisma is not None else Path.cwd(), ayar.kok)
         if kritik_soru:
             yaz_satiri = "/yh sorular"
-        elif not yeni_nedenler and m is not None:
+        elif m is None:
+            yaz_satiri = "/yh"
+        elif not yeni_nedenler and not baska:
             yaz_satiri = "devam"
         else:
-            yaz_satiri = "/yh"
+            # Tam komut (EKL-KUR-3e): sıradaki madde adıyla; kart başka projede okunuyorsa klasör adı önekiyle (yerimi.coz).
+            yaz_satiri = f"/yh {ayar.kok.resolve().name}:{m.kod}" if baska else f"/yh {m.kod}"
         satirlar.append(f"Yaz     {yaz_satiri}")
         satirlar.append(CIZGI)
         metin = "\n".join(satirlar)
