@@ -129,6 +129,57 @@ def _limit_dosyasi(ayar: Ayar) -> dict[str, Limitler]:
     return {VARSAYILAN_HESAP: eski} if isinstance(eski, dict) else {}
 
 
+def _limit_okundu(ayar: Ayar) -> dict[str, float]:
+    """Hesap başına son okunma zamanı (eski biçimde yalnız genel `okundu`: varsayılan hesaba)."""
+    try:
+        veri = json.loads((ayar.durum_dizini / "limit.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    if not isinstance(veri, dict):
+        return {}
+    hesaplar = veri.get("hesaplar")
+    if isinstance(hesaplar, dict):
+        return {
+            str(k): float(v["okundu"])
+            for k, v in hesaplar.items()
+            if isinstance(v, dict) and isinstance(v.get("okundu"), (int, float))
+        }
+    o = veri.get("okundu")
+    return {VARSAYILAN_HESAP: float(o)} if isinstance(o, (int, float)) else {}
+
+
+BAYAT_SURESI = 5 * 3600  # 5 saatlik pencereden eski okuma güvenilmez
+
+
+def limit_satirlari(ayar: Ayar, simdi: float) -> list[str]:
+    """MOT-KOS-22d: her hesap bir satır: `.claude · 5 saat %40 (sıfırlanma 14:30) · hafta %12 (sıfırlanma 30.11 09:00)`.
+    Okunma zamanı 5 saatten eskiyse sonuna `bayat (okundu …)` yazılır."""
+    tum, okundu = _limit_dosyasi(ayar), _limit_okundu(ayar)
+    satirlar = []
+    for et in sorted(tum):
+        parca = []
+        for ad in ("five_hour", "seven_day"):
+            d = tum[et].get(ad)
+            if not isinstance(d, dict) or not isinstance(d.get("utilization"), (int, float)):
+                continue
+            s = d.get("resetsAt")
+            if isinstance(s, (int, float)):
+                bicim = "%H:%M" if ad == "five_hour" else "%d.%m %H:%M"
+                zaman = "sıfırlandı" if s <= simdi else f"sıfırlanma {datetime.fromtimestamp(s).strftime(bicim)}"
+            else:
+                zaman = "sıfırlanma bilinmiyor"
+            parca.append(f"{LIMIT_ADI[ad]} %{d['utilization']:.0f} ({zaman})")
+        if not parca:
+            continue
+        o = okundu.get(et)
+        if o is None:
+            parca.append("bayat (okunma zamanı yok)")
+        elif simdi - o > BAYAT_SURESI:
+            parca.append(f"bayat (okundu {datetime.fromtimestamp(o).strftime('%d.%m %H:%M')})")
+        satirlar.append(f"{et} · " + " · ".join(parca))
+    return satirlar
+
+
 def _limit_oku(ayar: Ayar) -> Limitler:
     return _limit_dosyasi(ayar).get(hesap_etiketi(), {})
 
@@ -142,7 +193,11 @@ def limit_yaz(ayar: Ayar, yeni: Limitler, simdi: float, etiket: str = "") -> Non
     tum = _limit_dosyasi(ayar)
     et = etiket or hesap_etiketi()
     tum[et] = {**tum.get(et, {}), **yeni}
+    onceki = _limit_okundu(ayar)
     hesaplar: dict[str, dict[str, object]] = {k: {"limitler": v} for k, v in tum.items()}
+    for k, o in onceki.items():
+        if k in hesaplar:
+            hesaplar[k]["okundu"] = o
     hesaplar[et]["okundu"] = simdi
     veri = {"okundu": simdi, "hesaplar": hesaplar}
     yol.write_text(json.dumps(veri, indent=1) + "\n", encoding="utf-8", newline="\n")
@@ -1084,7 +1139,7 @@ def durum_metni(ayar: Ayar, saat: Callable[[], float] = time.time, canli: Callab
     h = Harita.yukle(ayar)
     bag = baglam_oku(ayar)
     m = imlec(h, otomatik=True)
-    return (
+    ana = (
         f"kos · bağlam {'%' + str(bag) if bag is not None else 'bilinmiyor'} (eşik %{esik(ayar)}) · "
         f"bekleyen soru {_bekleyen_soru(h)} · sıradaki {m.kod if m else '-'}"
         + (f" · {cm}" if (cm := canli_metni(ayar, saat, canli)) else "")
@@ -1095,6 +1150,7 @@ def durum_metni(ayar: Ayar, saat: Callable[[], float] = time.time, canli: Callab
             else ""
         )
     )
+    return "\n".join([ana,*(f"limit {x}" for x in limit_satirlari(ayar, saat()))])
 
 
 LIMIT_DESENI = re.compile(r"usage limit|rate limit|limit reached|limit_reached|too many requests", re.I)
@@ -1674,6 +1730,7 @@ def rapor_yaz(ayar: Ayar, baslangic: int, sonuc: str) -> str:
         f"- Biten ({len(biten)}): {', '.join(biten) or '-'}",
         f"- Kapanmayan: {', '.join(kapanmayan) or '-'}",
         f"- Kişi için askıya alınan: {', '.join(askida) or '-'}",
+        *(f"- Limit {x}" for x in limit_satirlari(ayar, time.time())),
         *(f"- Gece dalı: {k['dal']} (push yok; incele, birleştir)" for k in kayit if k.get("olay") == "kos_dal"),
         *(
             f"- Ölçüm {kod(str(k['id']))}: {olcum_metni(k)}"

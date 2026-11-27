@@ -5,6 +5,7 @@ import os
 import re
 import shutil
 import tempfile
+import time
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -475,6 +476,26 @@ class KosTesti(KasaTesti):
         veri = json.loads(yol.read_text(encoding="utf-8"))
         self.assertEqual(set(veri["hesaplar"]), {".claude", ".claude-ikinci"})
         self.assertNotIn("@", yol.read_text(encoding="utf-8"))
+
+    def test_limit_satirlari_iki_hesap_iki_satir_bayat(self) -> None:
+        ana, ikinci = self.ev / ".claude", self.ev / ".claude-ikinci"
+        simdi = 100000.0
+        with mock.patch.dict(os.environ, {"CLAUDE_CONFIG_DIR": str(ana)}):
+            kos.limit_yaz(self.ayar, {"five_hour": {"utilization": 40.0, "resetsAt": simdi + 3600}}, simdi - 600)
+        with mock.patch.dict(os.environ, {"CLAUDE_CONFIG_DIR": str(ikinci)}):
+            kos.limit_yaz(self.ayar, {"seven_day": {"utilization": 12.0, "resetsAt": simdi + 9000}}, simdi - 6 * 3600)
+        sat = kos.limit_satirlari(self.ayar, simdi)
+        self.assertEqual(len(sat), 2)
+        self.assertTrue(sat[0].startswith(".claude · 5 saat %40 (sıfırlanma "))
+        self.assertNotIn("bayat", sat[0])
+        self.assertTrue(sat[1].startswith(".claude-ikinci · hafta %12"))
+        self.assertIn("bayat (okundu", sat[1])
+        d = kos.durum_metni(self.ayar, saat=lambda: simdi)
+        self.assertIn("\nlimit .claude · 5 saat %40", d)
+        self.assertIn("\nlimit .claude-ikinci · hafta %12", d)
+        with mock.patch.dict(os.environ, {"CLAUDE_CONFIG_DIR": str(ana)}):
+            kos.limit_yaz(self.ayar, {"five_hour": {"utilization": 41.0, "resetsAt": time.time() + 3600}}, time.time())
+        self.assertIn("- Limit .claude · 5 saat %41", kos.rapor_yaz(self.ayar, 0, "x"))
 
     def test_limit_tazele_her_hesabi_ayri_yazar(self) -> None:
         ayar = self.ayar

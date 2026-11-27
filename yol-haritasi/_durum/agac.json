@@ -128,7 +128,7 @@
    "y": 360,
    "duzey": 2,
    "kod": "",
-   "renk": "3"
+   "renk": "4"
   },
   {
    "id": "k0a11",
@@ -338,7 +338,7 @@
  "sunum": {
   "proje": {
    "ad": "yol-haritasi",
-   "biten": 187,
+   "biten": 188,
    "toplam": 214,
    "yuzde": 87
   },
@@ -2652,9 +2652,9 @@
       "kod": "MOT-KOS",
       "ad": "Plan yürütücü 3",
       "not": "Plan yürütücü 3.md",
-      "biten": 14,
+      "biten": 15,
       "toplam": 15,
-      "yuzde": 93,
+      "yuzde": 100,
       "simdi": false,
       "maddeler": [
        {
@@ -2873,14 +2873,14 @@
         "numara": "22",
         "baslik": "Çok hesap: limit.json her hesabı ayrı tutar, biri dolunca kos öbür hesapla sürer",
         "sade": "",
-        "durum": "bekliyor",
+        "durum": "bitti",
         "havuz": false,
         "kilometre": "",
         "bagimli": [],
         "simdi": false,
-        "biten": 3,
+        "biten": 4,
         "toplam": 4,
-        "yuzde": 75,
+        "yuzde": 100,
         "alt": [
          {
           "kod": "MOT-KOS-22a",
@@ -2940,16 +2940,16 @@
           "numara": "22d",
           "baslik": "Görünür limit: kos durum, devir kartı ve gece raporu her hesabın 5 saat / hafta yüzdesini ve sıfırlanma saatini hesap etiketiyle yazar",
           "sade": "",
-          "durum": "bekliyor",
+          "durum": "bitti",
           "havuz": false,
           "kilometre": "",
           "bagimli": [
            "MOT-KOS-22a"
           ],
           "simdi": false,
-          "biten": 0,
+          "biten": 1,
           "toplam": 1,
-          "yuzde": 0,
+          "yuzde": 100,
           "alt": []
          }
         ]
@@ -4520,7 +4520,7 @@
       ]
      }
     ],
-    "biten": 187,
+    "biten": 188,
     "toplam": 214,
     "yuzde": 87,
     "simdi": true

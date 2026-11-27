@@ -1,7 +1,7 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %87 (187 / 214 yaprak) · güncellendi 2026-11-27T17:46:33+03:00
+yol-haritasi · %87 (188 / 214 yaprak) · güncellendi 2026-11-27T17:50:36+03:00
 
 ▶ **[[Herkese açık sürüm#^yay-her-1d|YAY-HER-1d]]** Gizlilik denetimi: yayın paketinde proje adı, kişisel yol, e-posta, kullanıcı adı yok; denetim testi yayından önce çalışır · sırada
   Yayın › Herkese açık sürüm › 1 › 1d
@@ -14,10 +14,10 @@ yol-haritasi · %87 (187 / 214 yaprak) · güncellendi 2026-11-27T17:46:33+03:00
 4. [[Herkese açık sürüm#^yay-her-1h|YAY-HER-1h]] CI: GitHub Actions unittest + ruff + mypy, Windows ve Ubuntu
 5. [[Herkese açık sürüm#^yay-her-1i|YAY-HER-1i]] Kaldırma ve güncelleme: kur_kullanici.py --kaldir; sürüm yükselince biçim göçü yolu
 6. [[Herkese açık sürüm#^yay-her-1k|YAY-HER-1k]] CHANGELOG ve sürüm düzeni (0.1.0 → etiketler)
-7. [[Plan yürütücü 3#^mot-kos-22d|MOT-KOS-22d]] Görünür limit: kos durum, devir kartı ve gece raporu her hesabın 5 saat / hafta yüzdesini ve sıfırlanma saatini hesap etiketiyle yazar
-8. [[Plan yürütücü 4#^mot-kos-24|MOT-KOS-24]] Küçük madde (tahmini 1–3 araç) zincire gitmesin: paket yürüt: bu sohbet seçer; MOT-KOS-1h ölçümü sabit zincir maliyeti 6–11 KB
-9. [[Plan yürütücü 4#^mot-kos-25|MOT-KOS-25]] kos paketi proje kökünü taşımıyor: alt ajan orkestratör deposunda başlar, yh --kok ve çalışma dizini pakete girmeli
-10. [[Sorgu#^mot-srg-1a|MOT-SRG-1a]] Komut yüzeyi: yh sorgula tara|paket|bulgu|uygula|durum, commands/yh-sorgula.md, reference/sorgula.md, TASARIM §27
+7. [[Plan yürütücü 4#^mot-kos-24|MOT-KOS-24]] Küçük madde (tahmini 1–3 araç) zincire gitmesin: paket yürüt: bu sohbet seçer; MOT-KOS-1h ölçümü sabit zincir maliyeti 6–11 KB
+8. [[Plan yürütücü 4#^mot-kos-25|MOT-KOS-25]] kos paketi proje kökünü taşımıyor: alt ajan orkestratör deposunda başlar, yh --kok ve çalışma dizini pakete girmeli
+9. [[Sorgu#^mot-srg-1a|MOT-SRG-1a]] Komut yüzeyi: yh sorgula tara|paket|bulgu|uygula|durum, commands/yh-sorgula.md, reference/sorgula.md, TASARIM §27
+10. [[Sorgu#^mot-srg-1b|MOT-SRG-1b]] Motor taraması: A–I geçişleri, önem, en çok 50 bulgu, _durum/sorgu.json + sorgu olayı (test)
 
 ## Kişi kararı bekliyor
 
@@ -33,4 +33,4 @@ yol-haritasi · %87 (187 / 214 yaprak) · güncellendi 2026-11-27T17:46:33+03:00
 
 - [[S-0022 MOT-GOR-5f kişi onayı bekliyor (kapı kişi (onay));]] (karar)
 
-Biten / iptal yaprak: 192
+Biten / iptal yaprak: 193

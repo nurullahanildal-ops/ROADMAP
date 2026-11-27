@@ -44,7 +44,7 @@ Amaç: Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar dur
   - [x] **21d** yh kos durum aynı dosyayı kullanır: sürücü canlı mı, şu anki madde, süre (test) [id:: mot-kos-21d] ^mot-kos-21d
     - kaynak:: [[F-0008 Kos canlı durum durum satırında ne çalışıyor]]
     - kanit:: kos.canli_metni: durum_metni kos_canli.json'u durum_satiriyla aynı okur (sürücü canlı/durdu, madde, süre); test_durum_metni_canli_dosyayi_kullanir; 446 test OK, ruff+mypy temiz
-- [ ] **22** Çok hesap: limit.json her hesabı ayrı tutar, biri dolunca kos öbür hesapla sürer [id:: mot-kos-22] ^mot-kos-22
+- [x] **22** Çok hesap: limit.json her hesabı ayrı tutar, biri dolunca kos öbür hesapla sürer [id:: mot-kos-22] ^mot-kos-22
   - kabul:: iki hesap (~/.claude, ~/.claude-ikinci) ayrı görünür; biri %99'a gelince kos öbürüyle sürer; ikisi doluysa en erken sıfırlanana kadar bekler; testli
   - [x] **22a** limit.json hesap başına: kayıt claude'a verilen CLAUDE_CONFIG_DIR'e bağlı (yoksa ~/.claude); etiket dizin adı, e-posta yazılmaz; eski düz biçim okunur, varsayılan hesaba taşınır [id:: mot-kos-22a] ^mot-kos-22a
     - kabul:: limit_yaz / limit_oku / limit_doldu hesap anahtarıyla çalışır; bir hesabın değeri öbürünün üstüne yazılmaz; eski biçim testi; testli
@@ -55,5 +55,6 @@ Amaç: Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar dur
   - [x] **22c** Otomatik hesap geçişi: seçili hesap limit_esigi'ne gelince dolmamış öbür hesaba geçer (olay kos_hesap_gecis); hepsi doluysa en erken resetsAt'e kadar bekler [id:: mot-kos-22c] [dependsOn:: mot-kos-22b] ^mot-kos-22c
     - kabul:: yarıda kesilen madde [/] kalır ve yeni hesapla ilk o sürer; geçiş devir kartına yazılır; testli
     - kanit:: kos._limit_bekle önce dolmamış hesaba geçer (kos_hesap_gecis + devir kartı 'Hesap' satırı), hepsi doluysa en erken resetsAt'i bekler; hesap_sec dolu hesabı atlar; test_sur_limitte_dolmamis_hesaba_gecer + test_sur_hepsi_doluysa_en_erken_sifirlanani_bekler; 448 test OK, ruff+mypy temiz
-  - [ ] **22d** Görünür limit: kos durum, devir kartı ve gece raporu her hesabın 5 saat / hafta yüzdesini ve sıfırlanma saatini hesap etiketiyle yazar [id:: mot-kos-22d] [dependsOn:: mot-kos-22a] ^mot-kos-22d
+  - [x] **22d** Görünür limit: kos durum, devir kartı ve gece raporu her hesabın 5 saat / hafta yüzdesini ve sıfırlanma saatini hesap etiketiyle yazar [id:: mot-kos-22d] [dependsOn:: mot-kos-22a] ^mot-kos-22d
     - kabul:: iki hesap iki satır; okunma zamanı eskiyse (5 saatten eski) 'bayat' yazar; testli
+    - kanit:: kos.limit_satirlari: hesap başına satır (5 saat/hafta %, sıfırlanma saati, 5 saatten eski okuma 'bayat'); kos durum, devir kartı (Limit satırı), gece raporu bağlandı; limit_yaz hesap başına okundu korur; test_limit_satirlari_iki_hesap_iki_satir_bayat; 449 test OK, ruff+mypy temiz

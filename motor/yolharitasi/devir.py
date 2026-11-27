@@ -270,6 +270,9 @@ def kart(ayar: Ayar, baglam: int | None = None, model: str = "", yaz: bool = Tru
         if gecis:
             g = gecis[-1]
             satirlar.append(f"Hesap   {g.get('kimden')} → {g.get('kime')} ({g.get('limit')} limiti doldu; {len(gecis)} geçiş)")
+        from . import kos
+
+        satirlar.extend(f"Limit   {x}" for x in kos.limit_satirlari(ayar, datetime.now().timestamp()))
         eklenen = [k for k in oturum if k.get("olay") == "fikir_yerlesti"]
         if eklenen:
             e = eklenen[-1]
