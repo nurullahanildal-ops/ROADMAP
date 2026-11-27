@@ -28,6 +28,6 @@ Amaç: Fikirden soy ağacına: kod yazılmadan önceki her adım sırayla sorula
     - kaynak:: [[F-0006 Yarım projede mimari denetim 3 soru]]
     - kanit:: test 260/260 OK (test_uctan_uca 2/2; test_yarim_projede_uc_soru_maddelere_doner: ağaç→mimari/backend/yapı bulguları bulundu:: maddeye, büyükler kisi::karar tek soru, onay sonrası sıradaki boşluk analizi 2e) · ruff temiz · mypy 39 dosya temiz · dosya: tests/test_uctan_uca.py
 - [ ] **11** Birden çok açık hat: aşama komutları (dallar / maddeler / kapanis) ilk açık hattı seçer; iki kısa hat aynı anda açıkken hat seçimi (--hat <ID>) [id:: mot-bas-11] ^mot-bas-11
-  - bulundu:: mot-bas-1p
+  - bulundu:: [[Başlangıç hattı#^mot-bas-1p|MOT-BAS-1p]]
 - [ ] **12** yh kapsam: ice:: yarim:… / denetim:… anahtarlı maddeler [[ice]] kaynağı olmadığı için 'kaynakta yok (kapandı)' sayılıyor; kaynagi_kapanan yalnız [[ice]] birim anahtarlarına baksın [id:: mot-bas-12] ^mot-bas-12
-  - bulundu:: mot-bas-10b
+  - bulundu:: [[Başlangıç hattı 3#^mot-bas-10b|MOT-BAS-10b]]

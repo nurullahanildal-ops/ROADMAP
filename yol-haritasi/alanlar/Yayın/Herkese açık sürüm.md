@@ -15,8 +15,8 @@ Amaç: herkese açık sürüm ve ikinci proje (§22.6; Y9).
     - kisi:: karar
     - kaynak:: [[F-0001 Başlangıç hattı fikirden soy ağacına, plan bitince]]
     - soru:: YAY-HER-1a kişi onayı bekliyor (kapı: kişi (karar)); verilirse maddeye `onay:: kisi` yazılır
-    - sorun:: S-0012
-    - karar:: K-0045
+    - sorun:: [[S-0012 YAY-HER-1a kişi onayı bekliyor (kapı kişi (karar))]]
+    - karar:: [[K-0045 YAY-HER-1a kişi onayı bekliyor (kapı kişi (karar))]]
   - [-] **1b** Yayın paketi ayrı repo: yalnız otomasyonlar (motor, skills, commands, hooks, sablonlar, tests, README); yol-haritasi/ kasası, pilot dalı ve ikinci projeye ait her şey dışarıda [id:: yay-her-1b] ^yay-her-1b
     - kabul:: paket listesi tek dosyada; paketi kuran kişiye ikinci proje bilgisi gitmez (kişi 2026-11-26)
     - boyut:: M
@@ -30,15 +30,15 @@ Amaç: herkese açık sürüm ve ikinci proje (§22.6; Y9).
     - kabul:: denetim testi pakette 0 bulgu
     - boyut:: S
     - soru:: YAY-HER-1d kişi onayı bekliyor (kapı: kişi kategorisi); verilirse maddeye `onay:: kisi` yazılır
-    - sorun:: S-0013
-    - karar:: K-0047
+    - sorun:: [[S-0013 YAY-HER-1d kişi onayı bekliyor (kapı kişi kategori]]
+    - karar:: [[K-0047 YAY-HER-1d kişi onayı bekliyor (kapı kişi kategori]]
   - [ ] **1e** Çok platform başlatıcı: py -3.12 yerine py / python3 seçimi (hooks.json, kur_kullanici.py, SKILL.md); Linux ve macOS'ta çalışır [id:: yay-her-1e] ^yay-her-1e
     - kabul:: Ubuntu'da kanca ve yh komutu çalışır (CI)
     - boyut:: M
     - dosyalar:: hooks/hooks.json, kur_kullanici.py, skills/yh/SKILL.md, skills/yh-kur/SKILL.md
     - soru:: YAY-HER-1e kişi onayı bekliyor (kapı: kişi kategorisi); verilirse maddeye `onay:: kisi` yazılır
-    - sorun:: S-0014
-    - karar:: K-0048
+    - sorun:: [[S-0014 YAY-HER-1e kişi onayı bekliyor (kapı kişi kategori]]
+    - karar:: [[K-0048 YAY-HER-1e kişi onayı bekliyor (kapı kişi kategori]]
   - [x] **1f** Lisans: LICENSE dosyası + plugin.json license (öneri MIT) [id:: yay-her-1f] ^yay-her-1f
     - boyut:: S
     - kisi:: karar
@@ -46,19 +46,19 @@ Amaç: herkese açık sürüm ve ikinci proje (§22.6; Y9).
   - [ ] **1g** README TR / EN: ne işe yarar, kısa yollar, kurulum; plugin.json repository / homepage / author, marketplace owner (taslak docs/YAYIN-METNI.md) [id:: yay-her-1g] ^yay-her-1g
     - boyut:: M
     - soru:: YAY-HER-1g kişi onayı bekliyor (kapı: kişi kategorisi); verilirse maddeye `onay:: kisi` yazılır
-    - sorun:: S-0015
-    - karar:: K-0049
+    - sorun:: [[S-0015 YAY-HER-1g kişi onayı bekliyor (kapı kişi kategori]]
+    - karar:: [[K-0049 YAY-HER-1g kişi onayı bekliyor (kapı kişi kategori]]
   - [ ] **1h** CI: GitHub Actions unittest + ruff + mypy, Windows ve Ubuntu [id:: yay-her-1h] ^yay-her-1h
     - boyut:: S
     - soru:: YAY-HER-1h kişi onayı bekliyor (kapı: kişi kategorisi); verilirse maddeye `onay:: kisi` yazılır
-    - sorun:: S-0016
-    - karar:: K-0050
+    - sorun:: [[S-0016 YAY-HER-1h kişi onayı bekliyor (kapı kişi kategori]]
+    - karar:: [[K-0050 YAY-HER-1h kişi onayı bekliyor (kapı kişi kategori]]
   - [ ] **1i** Kaldırma ve güncelleme: kur_kullanici.py --kaldir; sürüm yükselince biçim göçü yolu [id:: yay-her-1i] ^yay-her-1i
     - kabul:: kur sonra kaldır: kullanıcı klasörü kurulum öncesiyle aynı (test)
     - boyut:: M
     - soru:: YAY-HER-1i kişi onayı bekliyor (kapı: kişi kategorisi); verilirse maddeye `onay:: kisi` yazılır
-    - sorun:: S-0017
-    - karar:: K-0051
+    - sorun:: [[S-0017 YAY-HER-1i kişi onayı bekliyor (kapı kişi kategori]]
+    - karar:: [[K-0051 YAY-HER-1i kişi onayı bekliyor (kapı kişi kategori]]
   - [x] **1j** Dil: İngilizce motor çıktısı v1'de var mı yoksa kapsam dışı mı [id:: yay-her-1j] ^yay-her-1j
     - boyut:: S
     - kisi:: karar
@@ -66,14 +66,14 @@ Amaç: herkese açık sürüm ve ikinci proje (§22.6; Y9).
   - [ ] **1k** CHANGELOG ve sürüm düzeni (0.1.0 → etiketler) [id:: yay-her-1k] ^yay-her-1k
     - boyut:: S
     - soru:: YAY-HER-1k kişi onayı bekliyor (kapı: kişi kategorisi); verilirse maddeye `onay:: kisi` yazılır
-    - sorun:: S-0018
-    - karar:: K-0052
+    - sorun:: [[S-0018 YAY-HER-1k kişi onayı bekliyor (kapı kişi kategori]]
+    - karar:: [[K-0052 YAY-HER-1k kişi onayı bekliyor (kapı kişi kategori]]
   - [ ] **1l** Kilometre taşları: v0.1 özel yetenek reposu (ikinci projede deneme), v1.0 açık sürüm; maddeler bağlanır, Bitiş tahmini taşlara göre [id:: yay-her-1l] ^yay-her-1l
     - boyut:: S
     - kisi:: karar
     - soru:: YAY-HER-1l kişi onayı bekliyor (kapı: kişi (karar)); verilirse maddeye `onay:: kisi` yazılır
-    - sorun:: S-0019
-    - karar:: K-0046
+    - sorun:: [[S-0019 YAY-HER-1l kişi onayı bekliyor (kapı kişi (karar))]]
+    - karar:: [[K-0046 YAY-HER-1l kişi onayı bekliyor (kapı kişi (karar))]]
   - [ ] **1m** Tarayıcıyla paylaşım: harita bitince Claude, Claude in Chrome ile GitHub'da yetenek reposunu açar; About, topics, README docs/YAYIN-METNI.md'den; şimdilik bekler (kişi izni 2026-11-26, başlarken son kez söylenir) [id:: yay-her-1m] [dependsOn:: yay-her-1a, yay-her-1b, yay-her-1c, yay-her-1d, yay-her-1e, yay-her-1f, yay-her-1g, yay-her-1h, yay-her-1i, yay-her-1j, yay-her-1k, yay-her-1l, yay-her-3] ^yay-her-1m
     - kabul:: repo açık, About + topics yazılı, ikinci proje bilgisi yok (gizlilik denetimi 0)
     - boyut:: M

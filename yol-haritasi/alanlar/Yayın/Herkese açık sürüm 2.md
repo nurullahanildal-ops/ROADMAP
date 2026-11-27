@@ -47,8 +47,8 @@ Amaç: herkese açık sürüm ve ikinci proje (§22.6; Y9).
   - [x] **2g** CLAUDE.md (korunan yol): "İlk pilot …" satırı çıkar, amaç cümlesi girer; kişi onayıyla [id:: yay-her-2g] ^yay-her-2g
     - kaynak:: [[F-0004 İkinci projeyi repodan tamamen çıkar; yh kendi başına]]
     - soru:: YAY-HER-2g kişi onayı bekliyor (kapı: kişi kategorisi); verilirse maddeye `onay:: kisi` yazılır
-    - sorun:: S-0006
-    - karar:: K-0023
+    - sorun:: [[S-0006 YAY-HER-2g kişi onayı bekliyor (kapı kişi kategori]]
+    - karar:: [[K-0023 YAY-HER-2g kişi onayı bekliyor (kapı kişi kategori]]
     - kanit:: kişi: 2026-11-26 YAY-HER-2'yi bitir talimatı; dosya: CLAUDE.md (proje adı 0, amaç cümlesi)
   - [x] **2h** Bekçi testi: depoda ikinci projenin adı 0 (test); YAY-HER-1c bitince açılır [id:: yay-her-2h] [dependsOn:: yay-her-1c, yay-her-2i] ^yay-her-2h
     - kaynak:: [[F-0004 İkinci projeyi repodan tamamen çıkar; yh kendi başına]]
@@ -56,7 +56,7 @@ Amaç: herkese açık sürüm ve ikinci proje (§22.6; Y9).
     - oncelik:: P1
     - soru:: Bekçi testi (tests/test_bekci.py) 2 yerde takılıyor: baglayicilar/ikinci-proje/dosya.toml (ikinci proje bağlayıcı örneği) ve tests/test_fikir.py:160 (bilinmeyen motor adı olarak 'ikinci-proje'). Öneri: bağlayıcıyı ikinci projenin deposuna taşı (başka depoya yazma, onayın gerekir), test_fikir'de adı 'bilinmeyen' yap.
     - oneri:: bağlayıcıyı ikinci projenin deposuna taşı + test_fikir adını genel yap
-    - karar:: K-0029
+    - karar:: [[K-0029 Bekçi testi (teststest_bekci.py) 2 yerde takılıyor]]
     - kanit:: test 187/187 (test_bekci 3/3, test_kasa_temiz OK); ruff + mypy temiz; dogrula 0 hata; bağlayıcı ikinci proje deposuna taşındı (config/yh_baglayici.toml, cmp aynı), baglayicilar/ silindi; kişi: taşı onayı 2026-11-26
     - bulunan:: 1/1
   - [x] **2i** ikinci proje adaptörünü motordan çıkar: dosya.py ikinci proje adaptörü ve saglik.py PROJE_TASINACAK ikinci proje tarafında yerel bağlayıcıya; motor genel, ikinci projede /yh çalışır [id:: yay-her-2i] ^yay-her-2i

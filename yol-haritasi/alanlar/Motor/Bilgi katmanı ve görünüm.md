@@ -65,8 +65,8 @@ Amaç: projeyi baştan sona görmek (§11, §23.1; Y3).
     - boyut:: S
     - kisi:: el
     - soru:: MOT-GOR-2f kişi onayı bekliyor (kapı: kişi (el)); verilirse maddeye `onay:: kisi` yazılır
-    - sorun:: S-0001
-    - karar:: K-0027
+    - sorun:: [[S-0001 MOT-GOR-2f kişi onayı bekliyor (kapı kişi (el)); v]]
+    - karar:: [[K-0027 MOT-GOR-2f kişi onayı bekliyor (kapı kişi (el)); v]]
   - [x] **2g** Canlı vurgu: eklenti _durum/kos_canli.json'u izler; çalışan düğüm yanıp söner, biten yeşile döner [id:: mot-gor-2g] [dependsOn:: mot-gor-2c, mot-kos-21a] ^mot-gor-2g
     - kabul:: kos çalışırken sürdüğü madde grafikte vurgulu; bitince renk değişir; dosya yoksa vurgu yok (kişinin gözü + test)
     - boyut:: S
@@ -74,4 +74,4 @@ Amaç: projeyi baştan sona görmek (§11, §23.1; Y3).
     - kaynak:: [[K-0041 yh-kos çalışırken ne olduğu nereden görünsün]]
     - kanit:: eklenti/yh-agac/main.js: kos_canli.json izlenir (raw/modify/delete + 5sn yoklama), çalışan düğüm yanıp söner, madde kalkınca yeşil, dosya yok/bozuk/bayat vurgu yok; node harness TAMAM (eşleşme, bitiş, bozuk, bayat, dosya yok); 263 test OK, ruff+mypy temiz; gerçek Obsidian'da göz kontrolü kişide
 - [ ] **3** yh-agac eklentisine kalıcı node sınaması: sahte obsidian + sahte DOM, tests altında; node yoksa atlanır [id:: mot-gor-3] ^mot-gor-3
-  - bulundu:: mot-gor-2c
+  - bulundu:: [[Bilgi katmanı ve görünüm#^mot-gor-2c|MOT-GOR-2c]]

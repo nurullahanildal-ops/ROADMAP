@@ -7,7 +7,8 @@ tarih: 2026-11-27
 boyut: L
 dogrulandi: evet
 maddeler: mot-ag-1, mot-ag-1a, mot-ag-1b, mot-ag-1c, mot-ag-1d, mot-ag-1e, mot-ag-1f, mot-ag-1g
-ilerleme: 5/8
+ilerleme: 8/8
+uygulandi: 2026-11-27
 ---
 # F-0010 Sinir ağı: komutlar arası senkron ve notlar arası çift yönlü bağ
 

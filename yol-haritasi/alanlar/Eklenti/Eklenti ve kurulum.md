@@ -29,8 +29,8 @@ Amaç: Claude Code eklentisi, /yh, kancalar, projeme kur (§12, §22; Y4).
   - [x] **1h** İki gerçek oturum `/yh` ile madde kapattı [id:: ekl-kur-1h] ^ekl-kur-1h
     - kisi:: el
     - soru:: EKL-KUR-1h kişi onayı bekliyor (kapı: kişi (el)); verilirse maddeye `onay:: kisi` yazılır
-    - sorun:: S-0004
-    - karar:: K-0028
+    - sorun:: [[S-0004 EKL-KUR-1h kişi onayı bekliyor (kapı kişi (el)); v]]
+    - karar:: [[K-0028 EKL-KUR-1h kişi onayı bekliyor (kapı kişi (el)); v]]
     - kanit:: kişi: 2026-11-26 iki gerçek oturumda /yh (yh-fikir, yh-kos) ile madde kapandı
   - [x] **1i** /yh boş = devam, /yh <not> = önceki çıktıya ek, /yh-fikir <not> = soru turu + yerleştir [id:: ekl-kur-1i] ^ekl-kur-1i
     - kabul:: komut dosyaları + süzgeç --konu fikir (maddesiz SOR) + test
@@ -52,4 +52,4 @@ Amaç: Claude Code eklentisi, /yh, kancalar, projeme kur (§12, §22; Y4).
   - [ ] **3d** Oturum başına tek [/]: [/] maddeye oturum kimliği; farklı alanda paralel, aynı alan / dosyada çakışma reddi; yalnız sahibi kapanmış iş devralınır [id:: ekl-kur-3d] ^ekl-kur-3d
   - [ ] **3e** Devir kartı 'Yaz' satırı tam komut: /yh <ID>, başka projede /yh <proje>:<ID> [id:: ekl-kur-3e] ^ekl-kur-3e
 - [ ] **4** Kod haritası src düzeni: PYTHONPATH kökü altındaki paketlerin içe aktarmaları çözülmüyor (motor/yolharitasi ← tests kenarı yok); son ek eşleşmesi [id:: ekl-kur-4] ^ekl-kur-4
-  - bulundu:: mot-bas-10a
+  - bulundu:: [[Başlangıç hattı 3#^mot-bas-10a|MOT-BAS-10a]]

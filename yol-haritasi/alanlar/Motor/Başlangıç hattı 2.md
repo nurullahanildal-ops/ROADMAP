@@ -38,36 +38,36 @@ Amaç: Fikirden soy ağacına: kod yazılmadan önceki her adım sırayla sorula
   - secenek:: her faz ayrı alan
   - secenek:: ayrı faz dosyası
   - oneri:: faz = kilometre taşı, işler dallara
-  - karar:: K-0008
+  - karar:: [[K-0008 Fazlı plan promptunda fazlar haritaya nasıl girsin]]
   - kanit:: test 129/129 (test_faz 6/6: zincir + başlıklı + tek satır ayırıcı, kuru çalışma yazmaz, kilometre + madde + faz kapısı, karşılıksız cümle ve boş dal reddi); ruff + format + mypy temiz; ölçüm: kişinin F-0001 notu 6 faz + önsöz / 10 cümle, ikinci projenin R-091 satırı F0-F9 10 faz / 11 cümle; dosya: motor/yolharitasi/faz.py
 - [x] **4** hat kur: kapanış aşamasındaki kisi:: onay yh dogrula uyarısı verir (karar | el | §8 bekler) [id:: mot-bas-4] ^mot-bas-4
-  - bulundu:: mot-bas-1e
+  - bulundu:: [[Başlangıç hattı#^mot-bas-1e|MOT-BAS-1e]]
   - kanit:: dogrula.py + islem.py kisi:: kümesi onay içeriyor (48a4939); yeni test tests/test_dogrula.py::test_kisi_degerleri onay/karar/el/§8 uyarısız, bilinmeyen değer uyarılı; 317 test OK, ruff + mypy temiz
 - [x] **5** indirme aşaması erken kapanır: ilk kayıt kaydedilince başka kayıt yoksa aşama biter, sonra ekle reddedilir (kararlar gibi toplu kapanış) [id:: mot-bas-5] ^mot-bas-5
-  - bulundu:: mot-bas-1f
+  - bulundu:: [[Başlangıç hattı#^mot-bas-1f|MOT-BAS-1f]]
   - kanit:: test 318/318 (unittest discover; yeni test_indirme_ilk_kayit_asamayi_erken_kapatmaz); ruff + mypy temiz; dosya: motor/yolharitasi/hat.py
 - [x] **6** hat skill: tek ortak sözcük (text, notes) ilgisiz skill'leri 0.33 ile eşler; İngilizce dur sözcüğü ve en az 2 kök eşiği [id:: mot-bas-6] ^mot-bas-6
-  - bulundu:: mot-bas-1j
+  - bulundu:: [[Başlangıç hattı#^mot-bas-1j|MOT-BAS-1j]]
   - kanit:: test 319/319 (test_hat.test_skill_puani_esik); ruff + mypy temiz; dosya: motor/yolharitasi/hat.py
 - [x] **7** hat alan notu yeni projede hemen 8 KB sınırını aşar (dogrula uyarısı); hat maddeleri ayrı nota ya da kısa alanlar [id:: mot-bas-7] ^mot-bas-7
-  - bulundu:: mot-bas-1j
+  - bulundu:: [[Başlangıç hattı#^mot-bas-1j|MOT-BAS-1j]]
   - kanit:: test 321/321 (unittest discover); ruff temiz; mypy temiz; uçtan uca hat: dogrula temiz, her hat notu ≤ 8 KB (DevamNotuTesti + test_uctan_uca)
 - [x] **8** amac_sorgusu soru + cevabı birleştirir: benzer kartı Amaç ve tasarım istemi okunaksız; yalnız cevaplar, ilki amaç [id:: mot-bas-8] ^mot-bas-8
-  - bulundu:: mot-bas-1j
+  - bulundu:: [[Başlangıç hattı#^mot-bas-1j|MOT-BAS-1j]]
   - kanit:: test 322/322 (unittest discover; yeni test_amac_sorgusu_yalniz_cevaplar_ilki_amac); ruff + mypy temiz; dosya: motor/yolharitasi/hat.py
 - [x] **9** bitti [ ] iken yalnız plan kapısını denetler: kisi:: (karar / el) maddesi onaysız kapanır; kapı türüne göre karar [id:: mot-bas-9] ^mot-bas-9
-  - bulundu:: mot-bas-1j
+  - bulundu:: [[Başlangıç hattı#^mot-bas-1j|MOT-BAS-1j]]
   - kanit:: test 323/323 (unittest discover; yeni test_islem.test_kisi_kapisi_ture_gore_bitti); ruff + mypy temiz; dosya: motor/yolharitasi/islem.py
   - bulunan:: 0/1
 - [x] **13** git.commitlenmemis Türkçe yolu sekizli kaçışla döndürüyor (core.quotePath): yarim / sahipsiz yanlış yol görür [id:: mot-bas-13] ^mot-bas-13
   - dosyalar:: motor/yolharitasi/git.py
-  - bulundu:: mot-bas-2a
+  - bulundu:: [[Başlangıç hattı 2#^mot-bas-2a|MOT-BAS-2a]]
   - kanit:: test 324/324; dosya: motor/yolharitasi/git.py (status --porcelain -z, kaçışsız, ad değişiminde yeni yol); test_commitlenmemis_bosluklu_turkce_ad_degisimi; ruff + mypy temiz
 - [x] **14** Sapma: JOURNAL / günlük olay satırları istek sayılmasın (quest3_kask'ta 64 yanlış 'iz yok') [id:: mot-bas-14] ^mot-bas-14
-  - bulundu:: mot-bas-2i
+  - bulundu:: [[Başlangıç hattı 2#^mot-bas-2i|MOT-BAS-2i]]
   - kanit:: test 325/325 (yeni test_gunluk_olay_satiri_istek_degil: JOURNAL / STATE kutusuz maddesi istek değil, defterde yalnız istek başlığı altı, tarihli kutusuz madde plan dosyasında da olay, kutucuk her yerde istek); mutasyon 2/2 yakalandı; ruff check + format temiz; mypy temiz; ölçüm quest3_kask salt okuma (git status önce = sonra): istek 178 -> 0, iz yok 64 -> 0; dosya: motor/yolharitasi/amac.py, dosya: tests/test_amac.py; commit yok
 - [x] **15** Kurulum şablonu 3B / donanım projesine uysun: kategoriler yazılım (UI / Backend), src dalı UI-SRC'ye düşüyor [id:: mot-bas-15] ^mot-bas-15
-  - bulundu:: mot-bas-2i
+  - bulundu:: [[Başlangıç hattı 2#^mot-bas-2i|MOT-BAS-2i]]
   - kanit:: test 332/332 (yeni test_sablon_3b 7/7: klasörden şablon önerisi (boş yazilim; bpy/trimesh çoğunluğu + scad donanim-3b; yazılımda birkaç stl/obj + 1 bpy yazilim kalır), yh init --sablon verilmezse donanim-3b seçer, kategoriler MOD URE ELK BET OLC GUV BEL YON + bitti tanımı, yarim taslak src dalı BET-SRC (UI-/BE- yok), uygula sonrası dogrula 0 hata; kural src BET / model MOD / Baskı URE / Ölçüm OLC, eşleşmeyen şablon varsayılanı BET, sözcük başı eşleşme; yazilim şablonu src BE / web UI / tests TST, bilinmeyen BE (UI değil); proje [ice_kategori] varsa şablon kuralı ve varsayılanı geçmez, şablon varsayılanı projede yoksa ilk kategori; keşif Şablon önerisi satırı yazmaz, var olan ayar ezilmez); mutasyon 7/8 yakalandı (kaçan eşdeğer: ayar varken şablon yalnız klasör denetimi); ruff check + format temiz; mypy temiz; yh dogrula 0 hata (2 uyarı önceden var: alan notu > 8 KB); ölçüm quest3_kask: gerçek klasörde salt okuma sablon_oner = donanim-3b (2 model dosyası, 139/173 kod dosyası 3B kitaplığı), git status önce = sonra; scratchpad kopyasında init + taslak: dallar BET-SRC (173 dosya), BET-KOK (önce UI-SRC); dosya: sablonlar/donanim-3b/sablon.toml, dosya: sablonlar/yazilim/sablon.toml, dosya: motor/yolharitasi/katman.py, dosya: motor/yolharitasi/ice.py, dosya: motor/yolharitasi/kurulum.py, dosya: motor/yolharitasi/kesif.py, dosya: motor/yolharitasi/cli.py, dosya: tests/test_sablon_3b.py, dosya: docs/TASARIM.md, dosya: skills/yh-kur/SKILL.md, dosya: skills/yh/reference/hat.md; commit yok
 - [ ] **16** Ağaç: tek büyük src/ dalı (175 dosya) alt klasörlerine (ironman/, k16/, k17/ sürüm dalları) bölünsün [id:: mot-bas-16] ^mot-bas-16
-  - bulundu:: mot-bas-2i
+  - bulundu:: [[Başlangıç hattı 2#^mot-bas-2i|MOT-BAS-2i]]

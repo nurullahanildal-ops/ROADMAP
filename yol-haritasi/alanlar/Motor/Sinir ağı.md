@@ -7,7 +7,7 @@ kod: MOT-AG
 
 Amaç: Bir iş bitince bütün notlar ve durum dosyaları senkron; madde, sorun, karar, ders, fikir notları çift yönlü bağlı (F-0010)
 
-- [ ] **1** Sinir ağı: bir iş bitince bütün notlar ve durum dosyaları senkron, notlar çift yönlü bağlı (F-0010) [id:: mot-ag-1] ^mot-ag-1
+- [x] **1** Sinir ağı: bir iş bitince bütün notlar ve durum dosyaları senkron, notlar çift yönlü bağlı (F-0010) [id:: mot-ag-1] ^mot-ag-1
   - kaynak:: [[F-0010 Sinir ağı komutlar arası senkron ve notlar arası ç]]
   - oncelik:: P1
   - [x] **1a** Yayılım: ag.py bağ tablosu (olay → tüketici), ag.yay her yazma komutundan sonra; DEGISTIREN ve yerimi çağrıları tabloya; tüketici hatası uyarı (test) [id:: mot-ag-1a] ^mot-ag-1a
@@ -30,9 +30,11 @@ Amaç: Bir iş bitince bütün notlar ve durum dosyaları senkron; madde, sorun,
     - kaynak:: [[F-0010 Sinir ağı komutlar arası senkron ve notlar arası ç]]
     - oncelik:: P1
     - kanit:: test 355/355 · ruff temiz · mypy temiz · tests/test_bayat.py 4 test: kos son_cikis kapanan madde / plan bitti bayatsa düşer (kos.py _cikis_bayat), devir kartı ve SIMDI bitti sonrası güncel
-  - [ ] **1f** Denetim: dogrula kopuk / tek yönlü / yetim bağ; yh ag durum ≤ 1 KB (test) [id:: mot-ag-1f] ^mot-ag-1f
+  - [x] **1f** Denetim: dogrula kopuk / tek yönlü / yetim bağ; yh ag durum ≤ 1 KB (test) [id:: mot-ag-1f] ^mot-ag-1f
     - kaynak:: [[F-0010 Sinir ağı komutlar arası senkron ve notlar arası ç]]
     - oncelik:: P1
-  - [ ] **1g** Uçtan uca: örnek kasada zincir, türetilmiş dosyalar güncel, dogrula temiz; bu kasada bagla kuru koşusu kişiye (test_uctan_uca) [id:: mot-ag-1g] ^mot-ag-1g
+    - kanit:: geribag.denetle (kopuk/tek yönlü/yetim) + dogrula entegre + yh ag durum 50 B; 361 test OK, ruff+mypy temiz
+  - [x] **1g** Uçtan uca: örnek kasada zincir, türetilmiş dosyalar güncel, dogrula temiz; bu kasada bagla kuru koşusu kişiye (test_uctan_uca) [id:: mot-ag-1g] ^mot-ag-1g
     - kaynak:: [[F-0010 Sinir ağı komutlar arası senkron ve notlar arası ç]]
     - oncelik:: P1
+    - kanit:: tests/test_ag_uctan_uca.py 2/2; tam takım 366 OK; ruff temiz; mypy temiz (48 dosya). Bu kasada bagla kuru koşusu: çevrilecek 0, zaten wikilink 75, çözülmedi 0 (75 dönüşüm 13:18 yeniden_bagla ile çalışma ağacında, commit'lenmemiş); dogrula hata 0 uyarı 23; yh ag durum temiz
