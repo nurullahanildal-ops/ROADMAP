@@ -463,6 +463,11 @@ Aynı şey otomatik olarak da olur:
 
 ### 11.3 Soy ağacı görünümü
 
+> **K-0071 (2026-11-27):** Ana harita VS Code eklentisi (yedek: `Harita.html`). Obsidian isteğe bağlıdır: notlar md kalır;
+> `yh-agac` eklentisi ve `Harita.canvas` varsayılan kurulumdan çıkar, yeni özellik almaz. `Harita.canvas` yalnız `.yolharitasi.toml`
+> içinde `[gorunum] obsidian = true` ise ya da dosya zaten varsa üretilir; `yh kur --eklenti` yalnız kişi isterse (`--onay`) çalışır.
+> K-0067'nin yerine geçer. Aşağıdaki canvas anlatımı isteyen kişi içindir.
+
 Obsidian'ın yerleşik grafik görünümü serbest yerleşimlidir; ağacı yukarıdan aşağı dizemez. Bu yüzden soy ağacı üç yoldan çizilir:
 
 1. **`Harita.canvas` (yerleşik, önerilen):**
@@ -497,7 +502,7 @@ ve bağımlılık sırasıyla çizilir.
 
 **Üretilen dosyalar yalnız şunlar:**
 - `Roadmap.md` (pano + içindekiler);
-- `SIMDI.md`, `Bitiş.md`, `Harita.canvas` (soy ağacı);
+- `SIMDI.md`, `Bitiş.md`, `Harita.canvas` (soy ağacı; yalnız Obsidian istenirse, K-0071);
 - `00 Proje Tanıtımı.md`;
 - `_durum/devir.md`;
 - `_durum/harita.json` (F-0012 harita verisi: pano; `yh uret` yeniler, okuma kipinde yazılmaz, git dışı).

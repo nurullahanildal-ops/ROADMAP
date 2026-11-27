@@ -137,6 +137,11 @@ class KasaTesti(unittest.TestCase):
     def ayar(self) -> Ayar:
         return yukle(self.kok)
 
+    def obsidian_ac(self) -> None:
+        """`[gorunum] obsidian = true` (K-0071: Obsidian parçaları isteğe bağlı)."""
+        t = self.kok / ".yolharitasi.toml"
+        t.write_text(t.read_text(encoding="utf-8") + "\n[gorunum]\nobsidian = true\n", encoding="utf-8", newline="\n")
+
     def harita(self) -> Harita:
         return Harita.yukle(self.ayar)
 

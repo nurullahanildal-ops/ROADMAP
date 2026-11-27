@@ -681,6 +681,11 @@ def agac_ac(ayar: Ayar, acma: bool = False, dal: str = "") -> str:
 # --- hepsi ---
 
 
+def obsidian_istendi(ayar: Ayar) -> bool:
+    """Obsidian parçaları (Harita.canvas) isteğe bağlıdır (K-0071): `[gorunum] obsidian = true` ya da canvas zaten var."""
+    return bool(ayar.ham.get("gorunum", {}).get("obsidian")) or (ayar.harita / "Harita.canvas").is_file()
+
+
 def uret(ayar: Ayar, h: Harita, maddeler: bool = False) -> list[Path]:
     yollar = []
     r = ayar.harita / "Roadmap.md"
@@ -695,8 +700,9 @@ def uret(ayar: Ayar, h: Harita, maddeler: bool = False) -> list[Path]:
     not_yaz(b, bitis_md(ayar, h))
     yollar.append(b)
     c = ayar.harita / "Harita.canvas"
-    c.write_text(json.dumps(sade_canvas(ayar, h, maddeler), ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
-    yollar.append(c)
+    if obsidian_istendi(ayar):  # K-0071: Obsidian isteğe bağlı; Harita.canvas varsayılan üretimde yok
+        c.write_text(json.dumps(sade_canvas(ayar, h, maddeler), ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
+        yollar.append(c)
     a = ayar.durum_dizini / "agac.json"
     a.parent.mkdir(parents=True, exist_ok=True)
     a.write_text(

@@ -394,14 +394,14 @@
  "sunum": {
   "proje": {
    "ad": "yol-haritasi",
-   "biten": 224,
+   "biten": 226,
    "toplam": 246,
    "yuzde": 91
   },
   "simdi": {
-   "kod": "MOT-HRT-5d",
-   "baslik": "Kokpit Devir satırı bayat: son devir kartından sonra iş kapandıysa eski /yh komutunu gösterme",
-   "sade": "Kokpitteki Devir satırı eski kalmasın, şu anki sürdürme komutunu göstersin",
+   "kod": "MOT-HRT-5c",
+   "baslik": "Görsel deneme: kişi haritadan nerede kaldığımızı, sıradaki işi, kendisinden bekleneni, sorunları ve hataları söyleyebiliyorsa onay",
+   "sade": "Kişi haritaya bakıp her şeyi anlayabiliyorsa iş biter",
    "kilometre": ""
   },
   "kilometreler": [],
@@ -2758,9 +2758,9 @@
       "kod": "MOT-HRT",
       "ad": "Harita 2",
       "not": "Harita 2.md",
-      "biten": 1,
+      "biten": 3,
       "toplam": 4,
-      "yuzde": 25,
+      "yuzde": 75,
       "simdi": true,
       "maddeler": [
        {
@@ -2774,9 +2774,9 @@
         "kilometre": "",
         "bagimli": [],
         "simdi": true,
-        "biten": 1,
+        "biten": 3,
         "toplam": 4,
-        "yuzde": 25,
+        "yuzde": 75,
         "alt": [
          {
           "kod": "MOT-HRT-5a",
@@ -2784,16 +2784,16 @@
           "numara": "5a",
           "baslik": "Obsidian isteğe bağlı: yh-agac ve Harita.canvas varsayılan kurulumdan çıkar, yeni özellik almaz; TASARIM §11 yeniden; K-0067 yerine K-0071 (test: kurulum listesi)",
           "sade": "Obsidian zorunlu olmaktan çıkar, isteyen yine kullanır",
-          "durum": "bekliyor",
+          "durum": "bitti",
           "havuz": false,
           "kilometre": "",
           "bagimli": [
            "MOT-HRT-3"
           ],
           "simdi": false,
-          "biten": 0,
+          "biten": 1,
           "toplam": 1,
-          "yuzde": 0,
+          "yuzde": 100,
           "alt": []
          },
          {
@@ -2827,7 +2827,7 @@
           "bagimli": [
            "MOT-HRT-5b"
           ],
-          "simdi": false,
+          "simdi": true,
           "biten": 0,
           "toplam": 1,
           "yuzde": 0,
@@ -2839,14 +2839,14 @@
           "numara": "5d",
           "baslik": "Kokpit Devir satırı bayat: son devir kartından sonra iş kapandıysa eski /yh komutunu gösterme",
           "sade": "Kokpitteki Devir satırı eski kalmasın, şu anki sürdürme komutunu göstersin",
-          "durum": "bekliyor",
+          "durum": "bitti",
           "havuz": false,
           "kilometre": "",
           "bagimli": [],
-          "simdi": true,
-          "biten": 0,
+          "simdi": false,
+          "biten": 1,
           "toplam": 1,
-          "yuzde": 0,
+          "yuzde": 100,
           "alt": []
          }
         ]
@@ -5292,7 +5292,7 @@
       ]
      }
     ],
-    "biten": 224,
+    "biten": 226,
     "toplam": 246,
     "yuzde": 91,
     "simdi": true

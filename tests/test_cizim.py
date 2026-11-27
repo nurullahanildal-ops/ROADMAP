@@ -101,8 +101,20 @@ class CanvasTesti(KasaTesti):
         kat = [n for n in c["nodes"] if n["id"].startswith("k") and "a" not in n["id"][1:]]
         self.assertTrue(all(k["y"] > dugum["roadmap"]["y"] for k in kat))
 
+    def test_varsayilan_uretimde_canvas_yok_istenirse_var(self) -> None:
+        """K-0071: Obsidian isteğe bağlı. Kurulum listesi: varsayılan üretim Harita.canvas yazmaz, ayar açınca yazar."""
+        canvas = self.kok / "yol-haritasi" / "Harita.canvas"
+        yollar = gorunum.uret(self.ayar)
+        self.assertFalse(canvas.exists())
+        self.assertNotIn(canvas, yollar)
+        self.assertTrue((self.kok / "yol-haritasi" / "Roadmap.md").is_file(), "md görünümler kalır")
+        self.obsidian_ac()
+        self.assertIn(canvas, gorunum.uret(self.ayar))
+        self.assertTrue(canvas.is_file())
+
     def test_sade_canvas(self) -> None:
         islem.basla(self.ayar, "be-ses-2")
+        self.obsidian_ac()
         gorunum.uret(self.ayar)
         c = json.loads((self.kok / "yol-haritasi" / "Harita.canvas").read_text(encoding="utf-8"))
         self.assertTrue(all(n["type"] == "text" for n in c["nodes"]), "not kutusu yok, sade metin kutusu")

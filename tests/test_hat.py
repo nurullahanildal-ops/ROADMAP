@@ -446,6 +446,7 @@ class KilometreTesti(KasaTesti):
         from yolharitasi import cizim, gorunum, suzgec
         from yolharitasi.dogrula import dogrula
 
+        self.obsidian_ac()  # K-0071: canvas isteğe bağlı
         islem.alan_ac(self.ayar, "BE-HAT", "Başlangıç", "BE")
         ids = hat.kur(self.ayar, "BE-HAT")
         asama = self.harita().madde(ids[10])

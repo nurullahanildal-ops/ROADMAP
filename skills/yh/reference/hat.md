@@ -26,7 +26,8 @@ Notta / sohbette yazanı sorma; eksik olanı sor (en çok 4 soru, önerili):
 3. Kurulu olan kullanılır, kurulmaz. Eksik aday için süzgeç: `yh sor --kisiye "Şu skill kurulsun mu: <ad>?" --dugum <aşama ID>`.
    Kurma kişinindir.
 
-Kanıt: `kişi: kur <ad> | kurma` ya da `kişi: skill kurulu <ad>, aday yok`.
+Kanıt: kişiye sorulduysa `kişi: kur <ad> | kurma`; eksik aday yoksa `yh hat skill` çıktısındaki kapanış satırı
+(`ölçüm: N kurulu skill, eşleşen M · kullanılır: <ad> · aday yok`). `skill: …` diye başlayan kanıt tanınmaz.
 
 ## benzer: benzer yazılım (üçüncü aşama)
 
@@ -134,7 +135,9 @@ madde = altındakiler (`1a`).
 1. `yh hat maddeler ac`: `dallar` aşamasında onaylanan her dal için aşamanın altına sıralı onay maddesi açar (`altdal::`,
    öncekine bağımlı). Dallar aşaması yoksa `--kod KAT-ALAN,…`. Sonradan gelen dal yeniden `ac` ile zincirin sonuna eklenir.
 2. `yh hat maddeler`: dallar, sıradaki dalın ağacı ve sıradaki adım. Ağacı amaca, kararlara ve kilometrelere göre kur:
-   `yh ekle <KAT-ALAN> "<alt dal>"`, `yh ekle <KAT-ALAN> "<madde>" --ust <alt dal ID> [--dependsOn <önceki>]`.
+   `yh ekle <KAT-ALAN> "<alt dal>" --kilometre <taş>`, `yh ekle <KAT-ALAN> "<madde>" --ust <alt dal ID> [--dependsOn <önceki>]`.
+   Alan notunda `kilometre:` yoksa her alt dal `--kilometre` (tam ad ya da `M1` gibi tekil önek) ile taşa bağlanır; madde taşı
+   üstünden alır. Bağlanmayan ağaçta plan sonunda kilometre ilerlemesi 0/0 görünür.
 3. `yh hat maddeler sor`: sıradaki dalın bütün ağacı tek soruda kişiye (madde `[?]`, her zaman sorulur); sorulan ağacın imzası
    `imza::` olarak yazılır, soy ağacı yenilenir ve Obsidian adresi verilir. Sonraki dal öncekinden önce sorulmaz.
 4. Cevap `yh cevap <ID> "onayla"` ya da değişiklik; değişiklikte ağacı düzelt (`yh ekle` / `yh iptal`), yeniden `sor`. Onaydan
@@ -142,7 +145,7 @@ madde = altındakiler (`1a`).
 5. `yh hat maddeler kapat`: onaylı dalı `kişi: onay K-NNNN · N alt dal, M madde` kanıtıyla kapatır, sıradaki dala geçer. Son dal
    kapanınca aşama kendiliğinden biter ve Obsidian `Harita.canvas`'ı açar (`--acma`: yalnız adres).
 
-Aşama başladıktan sonra `Harita.canvas` her üretimde alt dal kutularını taşır (Roadmap › kategori › alan › alt dal).
+Aşama başladıktan sonra (Obsidian istenmişse, K-0071) `Harita.canvas` her üretimde alt dal kutularını taşır (Roadmap › kategori › alan › alt dal).
 
 ## duzen: dosya düzeni çekirdeği (on birinci aşama)
 

@@ -1671,3 +1671,19 @@
 {"zaman": "2026-11-27T22:31:45+03:00", "olay": "ekle", "id": "mot-hrt-5d", "ust": "mot-hrt-5", "bulundu": "MOT-HRT-4a"}
 {"zaman": "2026-11-27T22:33:13+03:00", "olay": "bitti", "id": "mot-hrt-5b", "kanit": "test: tests/test_harita_uctan_uca.py 2/2; tam takım 582 test OK; ruff + mypy temiz; gorunum.uret Harita.html'i de yeniler", "tur": ["test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
 {"zaman": "2026-11-27T22:33:17+03:00", "olay": "kos_kaydet", "id": "mot-hrt-5b", "sonuc": "tamam", "ozet": "durum: bitti", "arac": 28, "token": 1187912}
+{"zaman": "2026-11-27T22:33:17+03:00", "olay": "kos_commit", "id": "mot-hrt-5b", "sha": "24e3791", "dosya": 14}
+{"zaman": "2026-11-27T22:33:17+03:00", "olay": "kos_sur_tur", "id": "mot-hrt-5b", "sonuc": "TAMAM"}
+{"zaman": "2026-11-27T22:33:17+03:00", "olay": "kos_sur_bitti", "neden": "motor kodu değişti: sürücü yeni süreçte yeniden başlıyor"}
+{"zaman": "2026-11-27T22:33:17+03:00", "olay": "kos_devret", "pid": 59336, "azami": 97}
+{"zaman": "2026-11-27T22:33:17+03:00", "olay": "kos_sur_basla"}
+{"zaman": "2026-11-27T22:33:17+03:00", "olay": "basla", "id": "mot-hrt-5d", "zorla": null, "oturum": null}
+{"zaman": "2026-11-27T22:37:56+03:00", "olay": "bitti_reddi", "id": "mot-hrt-5d", "neden": "kanıt tanınmadı: commit SHA, `test N/N`, `ölçüm ... sayı`, `dosya: yol`, `fikir: F-NNNN` ya da `kişi: ...` gerekir"}
+{"zaman": "2026-11-27T22:37:58+03:00", "olay": "bitti", "id": "mot-hrt-5d", "kanit": "test 583/583", "tur": ["test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-27T22:38:02+03:00", "olay": "kos_deneme", "id": "mot-hrt-5d", "ozet": "yazma sınırı aşıldı, maddenin dosyaları dışında: harita/harita.html. durum: bitti", "arac": 14, "token": 403485}
+{"zaman": "2026-11-27T22:38:02+03:00", "olay": "kos_sur_tur", "id": "mot-hrt-5d", "sonuc": "TEKRAR"}
+{"zaman": "2026-11-27T22:38:02+03:00", "olay": "kos_sur_bitti", "neden": "motor kodu değişti: sürücü yeni süreçte yeniden başlıyor"}
+{"zaman": "2026-11-27T22:38:02+03:00", "olay": "kos_devret", "pid": 35396, "azami": 96}
+{"zaman": "2026-11-27T22:38:02+03:00", "olay": "kos_sur_basla"}
+{"zaman": "2026-11-27T22:38:02+03:00", "olay": "basla", "id": "mot-hrt-5a", "zorla": null, "oturum": null}
+{"zaman": "2026-11-27T22:44:17+03:00", "olay": "bitti", "id": "mot-hrt-5a", "kanit": "Harita.canvas varsayılan üretimden çıktı: yalnız [gorunum] obsidian=true ya da var olan dosyada yazılır (cizim.obsidian_istendi); yh-agac kurulumu yalnız yh kur --eklenti --onay; TASARIM §11.3/11.4, yh-kur, hat.md K-0071 notu; yeni test test_varsayilan_uretimde_canvas_yok_istenirse_var; 584 test OK, ruff temiz, mypy temiz", "tur": ["test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-27T22:44:20+03:00", "olay": "kos_kaydet", "id": "mot-hrt-5a", "sonuc": "tamam", "ozet": "durum: bitti", "arac": 24, "token": 997726}

@@ -11,7 +11,7 @@ kod: MOT-HRT
   - sade:: İlk oturumda yh kendini tanıtır ve yapılacak ilk adımı söyler
   - efor:: sonnet-medium
   - kanit:: test 575/575 (tests/test_kanca_karsilama.py 4/4: ilk oturum 3 satır tanıtım + sonraki adım + harita, sonra sessiz; resume karşılamaz; kurulu olmayan projede bir kez /yh-kur; YH_TARAYICI=0 iken açıcı çağrılmaz) · takım koşusunda tarayıcı çağrısı 0 · ruff+mypy temiz · dosya: motor/yolharitasi/kanca.py, harita_sayfa.py, tests/__init__.py
-  - bulunan:: 0/1
+  - bulunan:: 1/1
 - [x] **4c** Haritada Buradan başla kutusu: harita boşken ya da ilk günlerde komutlar ve ilk adım (test) [id:: mot-hrt-4c] [dependsOn:: mot-hrt-2a] ^mot-hrt-4c
   - ust:: mot-hrt-4
   - kaynak:: [[F-0012 Kendi harita VS Code panelinde kokpit + yol, yeni]]
@@ -22,10 +22,11 @@ kod: MOT-HRT
   - kaynak:: [[F-0012 Kendi harita VS Code panelinde kokpit + yol, yeni]]
   - sade:: Eski Obsidian haritası isteğe bağlı kalır, yeni harita kişiyle denenir
   - efor:: sonnet-medium
-  - [ ] **5a** Obsidian isteğe bağlı: yh-agac ve Harita.canvas varsayılan kurulumdan çıkar, yeni özellik almaz; TASARIM §11 yeniden; K-0067 yerine K-0071 (test: kurulum listesi) [id:: mot-hrt-5a] [dependsOn:: mot-hrt-3] ^mot-hrt-5a
+  - [x] **5a** Obsidian isteğe bağlı: yh-agac ve Harita.canvas varsayılan kurulumdan çıkar, yeni özellik almaz; TASARIM §11 yeniden; K-0067 yerine K-0071 (test: kurulum listesi) [id:: mot-hrt-5a] [dependsOn:: mot-hrt-3] ^mot-hrt-5a
     - kaynak:: [[F-0012 Kendi harita VS Code panelinde kokpit + yol, yeni]]
     - sade:: Obsidian zorunlu olmaktan çıkar, isteyen yine kullanır
     - efor:: sonnet-medium
+    - kanit:: Harita.canvas varsayılan üretimden çıktı: yalnız [gorunum] obsidian=true ya da var olan dosyada yazılır (cizim.obsidian_istendi); yh-agac kurulumu yalnız yh kur --eklenti --onay; TASARIM §11.3/11.4, yh-kur, hat.md K-0071 notu; yeni test test_varsayilan_uretimde_canvas_yok_istenirse_var; 584 test OK, ruff temiz, mypy temiz
   - [x] **5b** Uçtan uca: boş örnek projede kurulum, karşılama, harita; madde bitince panel ve yedek yenilenir; dogrula temiz (test) [id:: mot-hrt-5b] [dependsOn:: mot-hrt-3, mot-hrt-4] ^mot-hrt-5b
     - kaynak:: [[F-0012 Kendi harita VS Code panelinde kokpit + yol, yeni]]
     - sade:: Sıfırdan kurulumdan ilk biten işe kadar bütün akış sınanır

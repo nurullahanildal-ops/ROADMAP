@@ -64,6 +64,8 @@ def _ayristirici() -> argparse.ArgumentParser:
     k = alt.add_parser("ac", help="Obsidian'da Roadmap'ı (ya da notu) aç (§11.2)")
     k.add_argument("not_", nargs="?", default="")
     k.add_argument("--yalniz-url", action="store_true")
+    k = alt.add_parser("harita", help="kokpit sayfasını (veri gömülü Harita.html) tarayıcıda aç; açılamazsa adresi yaz (F-0012)")
+    k.add_argument("--yalniz-adres", action="store_true", help="tarayıcı açma, yalnız adresi yaz")
     k = alt.add_parser("katman", help="bilgi katmanını yenile: profil, belge dizini, sözlük, tarif, ders bağları")
     k = alt.add_parser("yapilanlar", help="yapılanların olgu dökümü, amaca göre gruplu (MOT-GOR-4b)")
     k.add_argument("--tum", action="store_true", help="en baştan beri (yoksa son koşu)")
@@ -79,8 +81,10 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("yol", nargs="?", default=".")
     k.add_argument("--kesif", action="store_true", help="salt okuma keşif")
     k.add_argument("--yarim", action="store_true", help="--kesif: yarım iş + anlık görüntü (MOT-BAS-2a, önce bak dokunma)")
-    k.add_argument("--eklenti", action="store_true", help="yh-agac eklentisini kasanın .obsidian/plugins altına koy (MOT-GOR-2e)")
-    k.add_argument("--onay", action="store_true", help="--eklenti: kişi onayı; yoksa yalnız ne yazılacağı gösterilir")
+    k.add_argument("--eklenti", action="store_true", help="isteğe bağlı Obsidian: yh-agac eklentisini kasaya koy (K-0071)")
+    k.add_argument("--vsix", action="store_true", help="yh-harita .vsix üret, kurulumu kişiye sor (MOT-HRT-3d)")
+    k.add_argument("--vsix-kaldir", action="store_true", help="VS Code eklentisi yh-harita kaldırılır (kişi onayıyla)")
+    k.add_argument("--onay", action="store_true", help="--eklenti / --vsix: kişi onayı; yoksa yalnız ne yazılacağı gösterilir")
     k = alt.add_parser("taban", help="testlerin kurulumdaki hâli (kişi onayıyla, bir kez)")
     k.add_argument("--onay", action="store_true")
     k.add_argument("--yeniden", action="store_true", help="taban varken yeniden al (kişi isteyince / kilometre taşında)")
@@ -722,6 +726,17 @@ def calistir(argv: list[str]) -> int:
         from . import kanca
 
         return kanca.main([a.olay])
+    if a.komut == "kur" and (a.vsix or a.vsix_kaldir):
+        from . import vsix
+
+        ayar = _ayar(a)
+        if a.vsix_kaldir:
+            print(vsix.kaldir(vsix.KAYNAK, a.onay))
+            return 0
+        yol = vsix.uret(ayar.durum_dizini / "vsix")
+        print(f"vsix: {yol}")
+        print(vsix.kur(yol, a.onay))
+        return 0
     if a.komut == "kur" and a.eklenti:
         ayar = _ayar(a)
         hedef = ayar.kasa / kurulum.EKLENTI_HEDEF
@@ -852,6 +867,11 @@ def _calistir(a: argparse.Namespace, ayar: Ayar) -> int:
         print(url)
         if not a.yalniz_url:
             cizim.obsidian_ac(url)
+    elif a.komut == "harita":
+        from . import harita_sayfa
+
+        dosya = harita_sayfa.yaz(ayar, Harita.yukle(ayar), _otomatik(a))
+        print(harita_sayfa.ac(dosya, (lambda _u: False) if a.yalniz_adres else harita_sayfa.ACICI))
     elif a.komut == "katman":
         p = katman.profil(ayar)
         d = katman.belge_dizini(ayar)
