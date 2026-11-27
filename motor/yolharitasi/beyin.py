@@ -98,12 +98,14 @@ def _sinirla(metin: str, sinir: int = 1024) -> str:
 # --- niyetler ---
 
 
-def kaldigimiz_yer(ayar: Ayar, h: Harita, arg: str, dogrula: bool = False, imlece_al: bool = True) -> str:
-    olaylar = [k for k in olay.oku(ayar.durum_dizini) if k.get("olay") in IS_OLAYLARI]
-    son = next((k for k in reversed(olaylar) if k.get("id") in h.maddeler), None)
+def son_is(
+    h: Harita, olaylar: list[dict[str, Any]], degisen: list[str]
+) -> tuple[Madde | None, dict[str, Any] | None, dict[str, list[str]]]:
+    """Kaldığımız yerin maddesi: yapılan yaprak `[/]`, yoksa son iş olayının maddesi, yoksa commit'lenmemiş dosyanın sahibi.
+    Dönüş: (madde, son iş olayı, madde kimliği → sahiplendiği değişen yollar). `kaldigimiz_yer` ve pano (haritaveri) ortak."""
+    isler = [k for k in olaylar if k.get("olay") in IS_OLAYLARI]
+    son = next((k for k in reversed(isler) if k.get("id") in h.maddeler), None)
     yapilan: Madde | None = next((x for x in h.maddeler.values() if x.kutu == "/" and x.yaprak), None)
-    c = git.son_commit(ayar.kok)
-    degisen = git.commitlenmemis(ayar.kok)
     sahibi: dict[str, list[str]] = {}
     for x2 in h.maddeler.values():
         for d in x2.alanlar.get("dosyalar", []):
@@ -114,12 +116,32 @@ def kaldigimiz_yer(ayar: Ayar, h: Harita, arg: str, dogrula: bool = False, imlec
     m: Madde | None = yapilan or (h.maddeler[str(son["id"])] if son else None)
     if m is None and sahibi:
         m = h.maddeler[next(iter(sahibi))]
+    return m, son, sahibi
+
+
+def kapandi_mi(h: Harita, m: Madde) -> bool:
+    """Madde kapandı sayılır: iptal `[-]`, ya da etkin `[x]` ve yaprakta kanıt var (üst madde kanıtsız kapanır)."""
+    e = h.etkin(m)
+    return e == "-" or (e == "x" and (bool(m.deger("kanit")) or not m.yaprak))
+
+
+def sahipsiz_degisen(ayar: Ayar, degisen: list[str], sahibi: dict[str, list[str]]) -> int:
+    """Hiçbir maddenin `dosyalar::` alanına düşmeyen commit'lenmemiş yol sayısı; harita klasörü değiştiyse 0 (not işi)."""
+    if ayar.harita.name in " ".join(degisen):
+        return 0
+    return len([d for d in degisen if not any(d in v or any(d.startswith(p) for p in v) for v in sahibi.values())])
+
+
+def kaldigimiz_yer(ayar: Ayar, h: Harita, arg: str, dogrula: bool = False, imlece_al: bool = True) -> str:
+    c = git.son_commit(ayar.kok)
+    degisen = git.commitlenmemis(ayar.kok)
+    m, son, sahibi = son_is(h, olay.oku(ayar.durum_dizini), degisen)
     st: list[str] = []
     if m is None:
         i = imlec(h)
         return "\n".join(["Kayıt yok." + (f" Sıradaki: {i.kod} {i.baslik}" if i else ""), *_diger_projeler(ayar)])
-    kapandi = h.etkin(m) == "x" and (bool(m.deger("kanit")) or not m.yaprak)
-    if kapandi and dogrula and m.alanlar.get("dogrulama"):
+    kapandi = kapandi_mi(h, m)
+    if kapandi and h.etkin(m) == "x" and dogrula and m.alanlar.get("dogrulama"):
         from .kanit import komut_calistir
 
         for komut in m.alanlar["dogrulama"]:
@@ -127,7 +149,7 @@ def kaldigimiz_yer(ayar: Ayar, h: Harita, arg: str, dogrula: bool = False, imlec
             if not ok:
                 kapandi = False
                 st.append(f"! doğrulama artık geçmiyor: {komut} (yh sorun {m.kod} --tur hata)")
-    durum = "KAPANDI" if kapandi else "KAPANMADI"
+    durum = ("İPTAL" if h.etkin(m) == "-" else "KAPANDI") if kapandi else "KAPANMADI"
     st.insert(0, f'Son iş: {m.kod} "{m.baslik[:70]}" ({h.yol_adi(m)}) — {durum}')
     ayrinti = []
     if son:
@@ -158,8 +180,8 @@ def kaldigimiz_yer(ayar: Ayar, h: Harita, arg: str, dogrula: bool = False, imlec
         st.append(f"Sıradaki: {i.kod} {i.baslik[:70]}" if i else "Sırada hazır madde yok.")
     if h.etkin(m) == "x" and m.yaprak and not m.deger("kanit"):
         st.append(f"! kanıtsız [x]: yh sorun {m.kod} --tur hata önerilir")
-    sahipsiz_sayi = len([d for d in degisen if not any(d in v or any(d.startswith(p) for p in v) for v in sahibi.values())])
-    if sahipsiz_sayi and ayar.harita.name not in " ".join(degisen):
+    sahipsiz_sayi = sahipsiz_degisen(ayar, degisen, sahibi)
+    if sahipsiz_sayi:
         st.append(f"! {sahipsiz_sayi} sahipsiz değişiklik (yh sor sahipsiz)")
     st[1:1] = _diger_projeler(ayar)  # kesilmesin: ilk satırın hemen altı
     return _sinirla("\n".join(st))

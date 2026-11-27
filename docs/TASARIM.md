@@ -499,7 +499,8 @@ ve bağımlılık sırasıyla çizilir.
 - `Roadmap.md` (pano + içindekiler);
 - `SIMDI.md`, `Bitiş.md`, `Harita.canvas` (soy ağacı);
 - `00 Proje Tanıtımı.md`;
-- `_durum/devir.md`.
+- `_durum/devir.md`;
+- `_durum/harita.json` (F-0012 harita verisi: pano; `yh uret` yeniler, okuma kipinde yazılmaz, git dışı).
 
 `_durum/olaylar.jsonl` üretilmez, eklenir. Dizinler önbellektedir (§23.5). Ayrı bir SIRA.md yok: sıra, Roadmap'taki `sıra N`
 numaralarında ve Tasks sorgularında görünür.

@@ -8,6 +8,8 @@ __pycache__/
 .yolharitasi/
 yol-haritasi/_durum/baglam.json
 yol-haritasi/_durum/kos_canli.json
+yol-haritasi/_durum/harita.json
+yol-haritasi/_durum/harita.json.*.tmp
 yol-haritasi/_durum/kos_canli.json.*.tmp
 .obsidian/
 motor/.obsidian/

@@ -11,10 +11,11 @@ Amaç: Kendi harita: VS Code panelinde (yoksa tarayıcıda) kokpit + yol; nerede
   - kaynak:: [[F-0012 Kendi harita VS Code panelinde kokpit + yol, yeni]]
   - sade:: Haritanın bütün bilgisi tek dosyada toplanır, her değişiklikte kendiliğinden yenilenir
   - efor:: sonnet-medium
-  - [ ] **1a** Pano verisi: kaldığımız yer, son devir, commit'lenmemiş iş, sıradaki 5, kişiden beklenen kapı ve soru, bitiş tahmini; uret yeniler, okuma kipinde yazılmaz (test) [id:: mot-hrt-1a] ^mot-hrt-1a
+  - [x] **1a** Pano verisi: kaldığımız yer, son devir, commit'lenmemiş iş, sıradaki 5, kişiden beklenen kapı ve soru, bitiş tahmini; uret yeniler, okuma kipinde yazılmaz (test) [id:: mot-hrt-1a] ^mot-hrt-1a
     - kaynak:: [[F-0012 Kendi harita VS Code panelinde kokpit + yol, yeni]]
     - sade:: Nerede kaldık, sırada ne var ve kişiden ne beklendiği tek yerde
     - efor:: sonnet-medium
+    - kanit:: test 512/512 (yeni tests/test_haritaveri.py 11/11) · ruff temiz · mypy temiz · ölçüm: bu depoda yh uret 343 ms, harita.json 5.9 KB · commit yok (kişiye sorulacak)
   - [ ] **1b** Sorunlar ve yolda çıkan hatalar: açık / kapanan sorunlar ve engelledikleri maddeler, dersler (belirti, sebep, çözüm), reddedilen kanıtlar; madde bağları (test) [id:: mot-hrt-1b] ^mot-hrt-1b
     - kaynak:: [[F-0012 Kendi harita VS Code panelinde kokpit + yol, yeni]]
     - sade:: Açık sorunlar ve yolda karşılaşılan hatalar dersleriyle birlikte görünür

@@ -17,3 +17,4 @@
 - [[Alt ajan çağrısı context-mode kancası yüzünden auto modda re]] — Agent çağrısı 'a hook changed this call's input' ile reddedilir; aynı girdiyle i
 - [[Başka projede kos paket kökü ve önbellek yazımı]] — Alt ajan orkestratör deposunda başlar; kos kaydet her maddeye 'yazma sınırı aşıl
 - [[Yeni .claudeagents tipi açık oturumda yüklenmez]] — Agent subagent_type yh-isci: Agent type 'yh-isci' not found (dosya yazıldıktan h
+- [[İptal maddesi kaldığımız yerde açık iş sanıldı]] — Oturum açılışı 'Son iş: X — KAPANMADI, Sıradaki adım: X' dedi; X [-] iptaldi

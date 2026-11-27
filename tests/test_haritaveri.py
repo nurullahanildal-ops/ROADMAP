@@ -1,0 +1,153 @@
+"""MOT-HRT-1a: harita veri dosyası `_durum/harita.json` pano bölümü."""
+
+from __future__ import annotations
+
+import json
+import shutil
+import subprocess
+import unittest
+from pathlib import Path
+from typing import Any
+
+from tests.ornek import KasaTesti
+from yolharitasi import ag, beyin, devir, gorunum, haritaveri, islem
+
+
+def agac(kok: Path) -> dict[str, bytes]:
+    return {p.relative_to(kok).as_posix(): p.read_bytes() for p in kok.rglob("*") if p.is_file()}
+
+
+class PanoTesti(KasaTesti):
+    def oku(self) -> dict[str, Any]:
+        v: dict[str, Any] = json.loads(haritaveri.yol(self.ayar).read_text(encoding="utf-8"))
+        return v
+
+    def test_uret_yazar_ve_bicim(self) -> None:
+        yollar = gorunum.uret(self.ayar)
+        hedef = haritaveri.yol(self.ayar)
+        self.assertIn(hedef, yollar)
+        v = self.oku()
+        self.assertEqual((v["bicim"], v["proje"]), (haritaveri.VERI_BICIMI, "Örnek"))
+        self.assertEqual(
+            set(v["pano"]),
+            {"kaldigimiz_yer", "simdi", "son_devir", "commitlenmemis", "siradaki", "kisiden", "bitis"},
+        )
+        self.assertFalse(list(hedef.parent.glob("*.tmp")), "geçici dosya kalmaz")
+        self.assertNotIn(b"\r\n", hedef.read_bytes())
+
+    def test_durum_degisince_yenilenir(self) -> None:
+        gorunum.uret(self.ayar)
+        self.assertIsNone(self.oku()["pano"]["kaldigimiz_yer"], "iş kaydı yok")
+        islem.basla(self.ayar, "be-ses-2")
+        self.assertEqual(ag.yay(self.ayar, "basla"), [])  # CLI her yazma komutundan sonra: gorunum.uret
+        p = self.oku()["pano"]
+        self.assertEqual(p["simdi"]["kod"], "BE-SES-2")
+        self.assertTrue(p["simdi"]["yapiliyor"])
+        k = p["kaldigimiz_yer"]
+        self.assertEqual((k["kod"], k["kapandi"], k["siradaki"]), ("BE-SES-2", False, "BE-SES-2"))
+        self.assertEqual(k["son_olay"]["olay"], "basla")
+        islem.bitti(self.ayar, "be-ses-2", "test 3/3")
+        ag.yay(self.ayar, "bitti")
+        k = self.oku()["pano"]["kaldigimiz_yer"]
+        self.assertEqual((k["kod"], k["kapandi"], k["durum"], k["siradaki"]), ("BE-SES-2", True, "x", "UI-AJN-1b"))
+
+    def test_siradaki_bes_ve_yapilan_haric(self) -> None:
+        for i in range(6):
+            islem.ekle(self.ayar, "UI-AJN", f"ek iş {i}")
+        islem.basla(self.ayar, "be-ses-2")
+        p = haritaveri.pano(self.ayar, self.harita())
+        kodlar = [x["kod"] for x in p["siradaki"]]
+        self.assertEqual(len(kodlar), haritaveri.SIRADAKI)
+        self.assertNotIn("BE-SES-2", kodlar, "yapılan madde 'simdi'de, sırada değil")
+        self.assertTrue(all(x["yol"] and x["baslik"] for x in p["siradaki"]))
+
+    def test_kisiden_kapi_ve_soru(self) -> None:
+        ki = haritaveri.pano(self.ayar, self.harita())["kisiden"]
+        kapi = {x["kod"]: x["neden"] for x in ki["kapilar"]}
+        self.assertIn("korunan yol", kapi["BE-SES-3"])
+        self.assertIn("kişi (el)", kapi["BE-SES-5"])
+        self.assertNotIn("GUV-ONY-1", kapi, "kişi kategorisi yalnız otomatik sürücüde kapı")
+        ki_oto = haritaveri.pano(self.ayar, self.harita(), otomatik=True)["kisiden"]
+        self.assertIn("GUV-ONY-1", {x["kod"] for x in ki_oto["kapilar"]})
+        soru = ki["sorular"]
+        self.assertEqual([x["kod"] for x in soru], ["UI-AJN-2a"])
+        self.assertIn("düğme her ajanda", soru[0]["soru"])
+        self.assertEqual(ki["sayi"], len(ki["kapilar"]) + 1)
+
+    def test_son_devir_karti(self) -> None:
+        self.assertIsNone(haritaveri.pano(self.ayar, self.harita())["son_devir"])
+        devir.kart(self.ayar, baglam=10, calisma=self.kok)
+        d = haritaveri.pano(self.ayar, self.harita())["son_devir"]
+        self.assertTrue(d["zaman"])
+        self.assertTrue(any(s.startswith("Sırada") for s in d["kart"]))
+        self.assertFalse(any("───" in s for s in d["kart"]), "çerçeve çizgisi yok")
+        self.assertTrue(d["yaz"], "Yaz satırının komutu")
+
+    def test_bitis_ve_ilerleme(self) -> None:
+        b = haritaveri.pano(self.ayar, self.harita())["bitis"]
+        s = gorunum.sayilar(self.harita())
+        self.assertEqual((b["toplam"], b["biten"]), (s["toplam"], s["biten"]))
+        self.assertEqual(b["yuzde"], 100 * s["biten"] // s["toplam"])
+        self.assertTrue(b["tahmin"]["metin"].startswith("~"))
+        self.assertIn("düşük", b["tahmin"]["guven"])
+
+    @unittest.skipIf(shutil.which("git") is None, "git yok")
+    def test_commitlenmemis(self) -> None:
+        def git(*argv: str) -> None:
+            subprocess.run(
+                ["git", "-c", "user.name=t", "-c", "user.email=t@t", *argv], cwd=self.kok, check=True, capture_output=True
+            )
+
+        git("init", "-q")
+        git("add", "-A")
+        git("commit", "-q", "-m", "ilk")
+        (self.kok / "çekirdek").mkdir()
+        (self.kok / "çekirdek" / "ses.py").write_text("X = 1\n", encoding="utf-8")
+        (self.kok / "başka.txt").write_text("y\n", encoding="utf-8")
+        c = haritaveri.pano(self.ayar, self.harita())["commitlenmemis"]
+        self.assertEqual(c["sayi"], 2)
+        self.assertIn("çekirdek/ses.py", c["dosyalar"])
+        self.assertEqual(c["sahipli"], {"BE-SES-3": ["çekirdek/ses.py"]})
+        self.assertEqual(c["sahipsiz"], 1)
+        self.assertEqual(c["son_commit"]["konu"], "ilk")
+
+
+class OkumaKipiTesti(KasaTesti):
+    def test_salt_okumada_yazilmaz(self) -> None:
+        ayar = self.ayar
+        ayar.salt_okuma = True
+        gorunum.uret(ayar)
+        self.assertFalse(haritaveri.yol(ayar).exists())
+        self.assertIsNone(haritaveri.yaz(ayar, self.harita()))
+
+    def test_okuma_komutlari_yazmaz(self) -> None:
+        once = agac(self.kok)
+        h = self.harita()
+        haritaveri.pano(self.ayar, h)
+        haritaveri.veri(self.ayar, h, otomatik=True)
+        gorunum.simdi(h)
+        self.assertEqual(once, agac(self.kok), "pano hesabı dosya / imleç / olay yazmaz")
+        self.assertFalse(any(m.kutu == "/" for m in self.harita().maddeler.values()))
+
+    def test_salt_okuma_sorgusu_dosya_acmaz(self) -> None:
+        islem.basla(self.ayar, "be-ses-2")
+        ayar = self.ayar
+        ayar.salt_okuma = True
+        beyin.sor(ayar, "kaldigimiz_yer")
+        self.assertFalse(haritaveri.yol(ayar).exists())
+
+
+class IptalTesti(KasaTesti):
+    def test_iptal_kapanmis_sayilir(self) -> None:
+        islem.basla(self.ayar, "be-ses-2")
+        islem.iptal(self.ayar, "be-ses-2", "gereksiz")
+        s = beyin.sor(self.ayar, "kaldigimiz_yer")
+        self.assertIn("İPTAL", s)
+        self.assertNotIn("Sıradaki adım: BE-SES-2", s)
+        k = haritaveri.pano(self.ayar, self.harita())["kaldigimiz_yer"]
+        self.assertTrue(k["kapandi"])
+        self.assertNotEqual(k["siradaki"], "BE-SES-2")
+
+
+if __name__ == "__main__":
+    unittest.main()
