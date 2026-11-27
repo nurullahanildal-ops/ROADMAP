@@ -59,4 +59,4 @@ Amaç: Fikirden soy ağacına: kod yazılmadan önceki her adım sırayla sorula
   - [x] **1p** Sonradan gelen ana dal: kod başladıktan sonra yeni dal eklenirse o dal için kısa hat (dal planı bitmeden o dalda kod yok) [id:: mot-bas-1p] [dependsOn:: mot-bas-2h] ^mot-bas-1p
     - sorun:: [[S-0011 yh kos 2 deneme kapanmadı]]
     - kanit:: test test_hat 27/27 + test_uctan_uca 1/1 (yeni: test_sonradan_dal_kisa_hat_bitmeden_kod_yok, test_dal_hatti_kapaninca_hatsiz_dal_beklemez, uçtan uca 13. adım yalnız CLI: yeni alan bekler, kısa hat 3 aşama, dal dışı öneri reddi, kapanış onayıyla yeni dal kod sürer); tam takım 213/215, 2 kırmızı bu maddeyle ilgisiz (test_bekci: Plan yürütücü.md MOT-KOS-22 özel ad; test_devir: son biten MOT-SRG-1c kanıt biçimi); mutasyon 6/6 yakalandı (kapı, kısa hat, dalsız koşulu, dal sınırı, planlı red, iptal dal); ruff + mypy temiz; yh dogrula 0 hata; dosya: motor/yolharitasi/sira.py, motor/yolharitasi/hat.py, motor/yolharitasi/cli.py, tests/test_hat.py, tests/test_uctan_uca.py, skills/yh/reference/hat.md, docs/TASARIM.md; commit yok
-    - bulunan:: 0/1
+    - bulunan:: 1/1

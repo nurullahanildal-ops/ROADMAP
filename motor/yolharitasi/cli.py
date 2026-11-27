@@ -241,6 +241,8 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("--sebep", required=True)
     k.add_argument("--cozum", required=True)
     k.add_argument("--yakala", default="")
+    k = alt.add_parser("ag", help="sinir ağı: durum (bağ denetimi, ≤ 1 KB) | yay (geri bağ bloklarını yenile)")
+    k.add_argument("eylem", choices=("durum", "yay"))
     k = alt.add_parser("rapor", help="madde raporu")
     k.add_argument("id")
     k = alt.add_parser("anlik", help="anlık görüntü (ne_degisti için)")
@@ -286,6 +288,7 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("--komut", dest="test_komut", default="", help="test ekle: komut (ör. py -3.12 -m unittest discover -s tests)")
     k.add_argument("--sorgu", default="", help="skill: arama metni (yoksa amaç kararları)")
     k.add_argument("--dal", default="", help="kapı yalnız bu dallara: kategori ya da alan kodu, virgüllü (dal başına hat)")
+    k.add_argument("--hat", default="", help="aşama komutları bu hatta (hat üstü ya da aşama ID); yoksa ilk açık hat")
     k.add_argument("--tur", default="", help="indirme ekle: paket | model | dosya | depo · hesap ekle: hesap | anahtar | …")
     k.add_argument("--maliyet", default="", help='hesap ekle: 0 | "ücretsiz katman" | "20 USD/ay"')
     k.add_argument("--gizli", default="", help="hesap ekle: ortam değişkeni adları, virgüllü (değer yazılmaz)")
@@ -365,6 +368,13 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
                 print(f"{k.id} ({k.tarih}, {k.kaynak}) {k.soru} → {k.cevap}")
     elif a.komut == "ders":
         print(f"ders yazıldı: {bilgi.ders_yaz(ayar, a.baslik, a.belirti, a.sebep, a.cozum, a.yakala)}")
+    elif a.komut == "ag":
+        from . import geribag
+
+        if a.eylem == "yay":
+            print(f"geri bağ: {geribag.guncelle(ayar)} not değişti")
+        else:
+            print(geribag.durum_metni(ayar))
     elif a.komut == "rapor":
         print(bilgi.rapor_ac(ayar, a.id))
     elif a.komut == "anlik":
@@ -419,30 +429,31 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
             ids = hat.kur(ayar, a.alan, dal=a.dal)
             kisa = Harita.yukle(ayar).madde(ids[0]).deger("hat") == "dal"
             print(f"hat kuruldu: {ids[0]} + {len(ids) - 1} aşama" + (" (kısa hat: sonradan gelen dal)" if kisa else ""))
-        if a.eylem == "skill":
-            print(hat.skill_tara(ayar, a.sorgu))
-        elif a.eylem == "benzer":
-            print(hat.benzer(ayar))
-        elif a.eylem == "indirme":
-            print(_hat_indirme(a, ayar, hat))
-        elif a.eylem == "dallar":
-            print(_hat_dallar(a, ayar, hat))
-        elif a.eylem == "kararlar":
-            print(_hat_kararlar(a, ayar, hat))
-        elif a.eylem == "maddeler":
-            print(_hat_maddeler(a, ayar, hat))
-        elif a.eylem == "duzen":
-            print(_hat_duzen(a, ayar, hat))
-        elif a.eylem == "test":
-            print(_hat_test(a, ayar, hat))
-        elif a.eylem == "hesap":
-            print(_hat_hesap(a, ayar, hat))
-        elif a.eylem == "risk":
-            print(_hat_risk(a, ayar, hat))
-        elif a.eylem == "kapanis":
-            print(_hat_kapanis(a, ayar, hat))
-        else:
-            print(hat.durum(ayar))
+        with hat.secili_hat(ayar, "" if a.eylem == "kur" else a.hat):  # --hat: iki açık hattan biri (MOT-BAS-11)
+            if a.eylem == "skill":
+                print(hat.skill_tara(ayar, a.sorgu))
+            elif a.eylem == "benzer":
+                print(hat.benzer(ayar))
+            elif a.eylem == "indirme":
+                print(_hat_indirme(a, ayar, hat))
+            elif a.eylem == "dallar":
+                print(_hat_dallar(a, ayar, hat))
+            elif a.eylem == "kararlar":
+                print(_hat_kararlar(a, ayar, hat))
+            elif a.eylem == "maddeler":
+                print(_hat_maddeler(a, ayar, hat))
+            elif a.eylem == "duzen":
+                print(_hat_duzen(a, ayar, hat))
+            elif a.eylem == "test":
+                print(_hat_test(a, ayar, hat))
+            elif a.eylem == "hesap":
+                print(_hat_hesap(a, ayar, hat))
+            elif a.eylem == "risk":
+                print(_hat_risk(a, ayar, hat))
+            elif a.eylem == "kapanis":
+                print(_hat_kapanis(a, ayar, hat))
+            else:
+                print(hat.durum(ayar))
     else:
         return None
     return 0

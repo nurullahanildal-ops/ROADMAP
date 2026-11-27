@@ -8,12 +8,17 @@ sürer, eksik dalda bekler. Dalları çakışan iki hat (ya da dalsız hat varke
 Sonradan gelen ana dal (MOT-BAS-1p): bir hattın kapısı kapandıktan (kod başladıktan) sonra planda olmayan bir dalın maddesi
 bekler (`sira.kod_kapisi`). O dal için `yh hat kur --dal KAT-ALAN` kısa hat açar: `[[dal_asama]]` ya da ana listeden
 yalnız dallar → maddeler → kapanis. Kısa hat bitince o dalda kod sürer; planda olan dala ikinci hat kurulmaz.
+
+Birden çok açık hat (MOT-BAS-11): aşama komutları (`yh hat dallar | maddeler | kapanis …`) ilk açık hattın aşamasını
+seçer. İki kısa hat aynı anda açıkken `--hat <ID>` (hat üstü ya da aşamalarından biri) o hattı seçer (`secili_hat`).
 """
 
 from __future__ import annotations
 
 import re
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
+from contextlib import contextmanager
+from contextvars import ContextVar
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -27,6 +32,7 @@ from .metin import DUR_EN, kisa_ad, kokler
 from .sira import baslangic_plani, dal_listesi, plan_dallari, plansiz_dallar
 
 DAL_KISA = ("dallar", "maddeler", "kapanis")
+_SECILI: ContextVar[str] = ContextVar("yh_secili_hat", default="")  # --hat: hat üstünün id'si
 
 
 def asamalar(ayar: Ayar, sonradan: bool = False) -> list[tuple[str, str]]:
@@ -56,6 +62,34 @@ def hat_ustleri(h: Harita) -> list[Any]:
 def hat_ustu(h: Harita) -> Any:
     ustler = hat_ustleri(h)
     return ustler[0] if ustler else None
+
+
+def hat_bul(h: Harita, kimlik: str) -> Any:
+    """`--hat <ID>`: hat üstü ya da aşamalarından biri → hat üstü."""
+    m = h.madde(kimlik)
+    ust = m if m.deger("hat") else m.ust if m.ust is not None and m.ust.deger("hat") else None
+    if ust is None:
+        raise YhHata(f"hat değil: {m.kod} (hatlar: {', '.join(u.kod for u in hat_ustleri(h)) or 'yok'})")
+    return ust
+
+
+@contextmanager
+def secili_hat(ayar: Ayar, kimlik: str = "") -> Iterator[Any]:
+    """Blok içinde aşama komutları yalnız bu hatta çalışır; `kimlik` boşsa seçim yok (ilk açık hat)."""
+    if not kimlik:
+        yield None
+        return
+    ust = hat_bul(Harita.yukle(ayar), kimlik)
+    belirtec = _SECILI.set(ust.id)
+    try:
+        yield ust
+    finally:
+        _SECILI.reset(belirtec)
+
+
+def acik_hatlar(h: Harita) -> list[Any]:
+    """Kapısı kapanmamış (planı süren) hat üstleri."""
+    return [u for u in hat_ustleri(h) if (k := kapi_maddesi(u)) is not None and h.etkin(k) not in BITMIS]
 
 
 def kapi_maddesi(ust: Any) -> Any:
@@ -120,6 +154,12 @@ def durum(ayar: Ayar) -> str:
             acik = k is None or h.etkin(k) in BITMIS
             ozet.append(f"{', '.join(hat_dallari(u)) or 'bütün proje'}: {'kod sürer' if acik else 'bekler'}")
         bloklar.append("dallar: " + " · ".join(ozet))
+    suren = acik_hatlar(h)
+    if len(suren) > 1:
+        bloklar.append(
+            f"birden çok açık hat: aşama komutları ilk açık hattı seçer ({suren[0].kod}); başkası için --hat <ID>: "
+            + ", ".join(u.kod for u in suren)
+        )
     if baslangic_plani(h):
         yeni = plansiz_dallar(h)
         alan = ustler[0].alan.kod or "<KAT-ALAN>"
@@ -267,8 +307,11 @@ def _skill_asamasi(ayar: Ayar) -> str:
 
 
 def _asama(h: Harita, kod: str) -> Any:
-    """Hattın açık (bitmemiş) `asama:: <kod>` maddesi; yoksa None."""
+    """Hattın açık (bitmemiş) `asama:: <kod>` maddesi; yoksa None. `--hat` seçiliyse yalnız o hat, değilse ilk açık hat."""
+    secili = _SECILI.get()
     for ust in hat_ustleri(h):
+        if secili and ust.id != secili:
+            continue
         for c in ust.cocuklar:
             if c.deger("asama") == kod and h.etkin(c) not in BITMIS:
                 return c

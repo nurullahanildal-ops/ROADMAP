@@ -3,11 +3,11 @@
 Kod üretir; asıl kaynak alan notları. Kişinin notu bloğun dışına.
 
 <!-- yh:roadmap -->
-**%71 bitti** (135 / 189) · bitiş ~1 gün
+**%71 bitti** (136 / 190) · bitiş ~1 gün
 
 ▶ **Şimdi:** [[Herkese açık sürüm#^yay-her-1d|YAY-HER-1d Gizlilik denetimi: yayın paketinde proje adı, kişisel yol, e-posta, kullanıcı adı yok; denetim testi yayından önce çalışır]] · Yayın › Herkese açık sürüm › 1 › 1d
 **Sıradaki:** 2. [[Herkese açık sürüm#^yay-her-1e|YAY-HER-1e]] · 3. [[Herkese açık sürüm#^yay-her-1g|YAY-HER-1g]] · 4. [[Herkese açık sürüm#^yay-her-1h|YAY-HER-1h]]
-**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (144 bitti kaydı, 14 gün)
+**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (145 bitti kaydı, 14 gün)
 
 ```mermaid
 flowchart TD
@@ -39,10 +39,11 @@ flowchart TD
 - ~~[[Başlangıç hattı 2|Başlangıç hattı (2. parça)]]~~
 - -- **[[Başlangıç hattı 3|Başlangıç hattı (3. parça)]]**
   - ~~[[Başlangıç hattı 3#^mot-bas-10|10 Yarım projede mimari denetim: amaç ↔ mimari, backend, dosya yapısı; düzeltme maddeye, büyük değişiklik kişiye (F-0006)]]~~
-  - ★ [[Başlangıç hattı 3#^mot-bas-11|11 Birden çok açık hat: aşama komutları (dallar / maddeler / kapanis) ilk açık hattı seçer; iki kısa hat aynı anda açıkken hat seçimi (--hat <ID>)]] · sıra 7
-  - ★ [[Başlangıç hattı 3#^mot-bas-12|12 yh kapsam: ice:: yarim:… / denetim:… anahtarlı maddeler [[ice]] kaynağı olmadığı için 'kaynakta yok (kapandı)' sayılıyor; kaynagi_kapanan yalnız [[ice]] birim anahtarlarına baksın]] · sıra 8
+  - ~~[[Başlangıç hattı 3#^mot-bas-11|11 Birden çok açık hat: aşama komutları (dallar / maddeler / kapanis) ilk açık hattı seçer; iki kısa hat aynı anda açıkken hat seçimi (--hat <ID>)]]~~
+  - ★ [[Başlangıç hattı 3#^mot-bas-12|12 yh kapsam: ice:: yarim:… / denetim:… anahtarlı maddeler [[ice]] kaynağı olmadığı için 'kaynakta yok (kapandı)' sayılıyor; kaynagi_kapanan yalnız [[ice]] birim anahtarlarına baksın]] · sıra 7
 - **[[Başlangıç hattı 4|Başlangıç hattı (4. parça)]]**
-  - ★ [[Başlangıç hattı 4#^mot-bas-17|17 bitti [ ] iken korunan yol kapısı denetlenmez: dosyalar:: korunan yoldaki madde onaysız kapanır]] · sıra 9
+  - ★ [[Başlangıç hattı 4#^mot-bas-17|17 bitti [ ] iken korunan yol kapısı denetlenmez: dosyalar:: korunan yoldaki madde onaysız kapanır]] · sıra 8
+  - ★ [[Başlangıç hattı 4#^mot-bas-18|18 test_commit_kaniti_git_ile_dogrulanir kararsız: tam takımda bir kez 'kanıt tanınmadı' (commit SHA doğrulanmadı), tek başına geçer]] · sıra 9
 - -- **[[Beyin ve devir|Beyin ve devir]]**
   - ~~[[Beyin ve devir#^mot-bey-1|1 Y2 Beyin + devir + dosya + fikir hattı]]~~
   - ~~[[Beyin ve devir#^mot-bey-2|2 Ürün hafızası: dersler depo içinde, BEYİN isteğe bağlı (F-0002)]]~~

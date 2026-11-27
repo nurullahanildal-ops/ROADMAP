@@ -1,10 +1,13 @@
 from __future__ import annotations
 
+import contextlib
+import io
 import unittest
 from pathlib import Path
 
 from tests.ornek import KasaTesti
 from yolharitasi import hat, islem, yeniden
+from yolharitasi.cli import calistir
 from yolharitasi.hata import YhHata
 from yolharitasi.sira import imlec
 
@@ -974,6 +977,55 @@ class KilometreTesti(KasaTesti):
         with self.assertRaisesRegex(YhHata, r"onaylı değil \(red\)"):
             hat.kapanis_uygula(self.ayar)
         self.assertNotIn(self.harita().etkin(self.harita().madde(asama)), "x-")
+
+
+class CokluHatTesti(KasaTesti):
+    """MOT-BAS-11: iki kısa hat aynı anda açık; aşama komutları ilk açık hattı seçer, --hat ötekini."""
+
+    hat_kur = HatTesti.hat_kur
+    asamalari_bitir = HatTesti.asamalari_bitir
+
+    def yh(self, *argv: str) -> str:
+        cikti = io.StringIO()
+        with contextlib.redirect_stdout(cikti):
+            self.assertEqual(calistir(["--kok", str(self.kok), *argv]), 0)
+        return cikti.getvalue()
+
+    def iki_kisa_hat(self) -> tuple[list[str], list[str]]:
+        ids = self.hat_kur()
+        dallar = next(i for i in ids if self.harita().madde(i).deger("asama") == "dallar")
+        d = islem.ekle(self.ayar, None, "Dal: BE-SES Ses", ust=dallar, alanlar={"anadal": "BE-SES"})
+        islem.bitti(self.ayar, d, "kişi: onay")
+        self.asamalari_bitir(ids)
+        return hat.kur(self.ayar, "BE-HAT", dal="UI-AJN"), hat.kur(self.ayar, "BE-HAT", dal="GUV-ONY")
+
+    def test_ilk_acik_hat_ve_hat_secimi(self) -> None:
+        ui, guv = self.iki_kisa_hat()
+        h = self.harita()
+        self.assertEqual(hat._asama(h, "dallar").ust.id, ui[0], "seçim yok: ilk açık hat")
+        d = hat.durum(self.ayar)
+        self.assertIn("birden çok açık hat", d)
+        self.assertIn(h.madde(guv[0]).kod, d.split("birden çok açık hat")[1], "öteki hat --hat için listelenir")
+        with self.assertRaisesRegex(YhHata, "yalnız kendi dalını"):
+            hat.dal_ekle(self.ayar, "Onay", "GUV-ONY")  # ilk hat UI-AJN
+        with hat.secili_hat(self.ayar, guv[0]):
+            self.assertEqual(hat._asama(self.harita(), "dallar").id, guv[1])
+            self.assertEqual(hat._asama(self.harita(), "kapanis").id, guv[3])
+        with hat.secili_hat(self.ayar, guv[2]):
+            self.assertEqual(hat._asama(self.harita(), "maddeler").id, guv[2], "aşama ID'si de hattı seçer")
+        self.assertEqual(hat._asama(self.harita(), "dallar").id, ui[1], "seçim blok dışına taşmaz")
+        with self.assertRaisesRegex(YhHata, "hat değil"), hat.secili_hat(self.ayar, "be-ses-2"):
+            pass
+
+    def test_cli_hat_secimi(self) -> None:
+        ui, guv = self.iki_kisa_hat()
+        guv_kod = self.harita().madde(guv[0]).kod
+        self.yh("hat", "dallar", "ekle", "Onay", "--kod", "GUV-ONY", "--hat", guv_kod)
+        h = self.harita()
+        self.assertEqual([c.deger("anadal") for c in h.madde(guv[1]).cocuklar], ["GUV-ONY"], "dal seçilen hatta")
+        self.assertFalse(h.madde(ui[1]).cocuklar, "ilk hatta dokunulmadı")
+        self.assertIn("GUV-ONY", self.yh("hat", "dallar", "--hat", guv_kod))
+        self.assertNotIn("GUV-ONY", self.yh("hat", "dallar"), "seçimsiz: ilk açık hat (UI-AJN)")
 
 
 if __name__ == "__main__":
