@@ -262,6 +262,10 @@ Yarım projede koddan ağaç: `yh yarim agac` taslağı gösterir, yazmaz; `yh y
 - **Ana dal:** kök dışı manifest klasörü (`web/package.json` → `web`) ve kod taşıyan üst klasör. Dosya en uzun öneke düşer,
   kalan kök dosyaları kök dalıdır. Kategori `[ice.kategori]` kurallarından (yoksa ilk kategori), alan kodu `KAT-KIS`;
   alan notu `kaynak_tur: yarim` + `yol:` taşır, yeniden çalışınca aynı not kullanılır.
+- **Büyük dal bölünür** (MOT-BAS-16): 40'tan çok kod dosyalı dalda en az 3 kod dosyalı her alt klasör ayrı dal olur
+  (`src/ironman`, `src/k16`); azı ve doğrudan dosyalar üst dalda kalır, iç içe en çok 3 kat, dosyasız sarıcı dal olmaz. Üst
+  dalın biten satırı alt dalın commit'ini saymaz. Haritaya bölünmeden yazılmış dal bölünmez (yaprak ikilenmez). Düzen
+  sorusu (boşluk) üst klasöre bakar.
 - **Biten tek satır:** dalın git geçmişi `[x] Biten: N commit (ilk → son); son: …`, kanıt son commit.
 - **Açık yaprak:** commit'lenmemiş iş (dal başına bir yaprak), önde commit'i olan yerel git dalı, yorumdaki TODO / FIXME /
   XXX / `shortcut:` (dal başına 20'den çoksa dosya başına tek yaprak). Haritada aynı anda tek `[/]`: haritada `[/]` yoksa

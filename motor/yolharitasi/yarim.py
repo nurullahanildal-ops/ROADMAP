@@ -16,7 +16,7 @@ from pathlib import Path
 from typing import Any
 
 from . import olay
-from .ayar import Ayar, sablon_oku
+from .ayar import AYAR_ADI, Ayar, sablon_oku
 from .bicim import madde_satiri, not_yaz
 from .bilgi import karar_yaz, kararlar
 from .git import _git, commitlenmemis
@@ -31,6 +31,9 @@ KOK = "."
 TODO_RE = re.compile(r"(?:#|//|/\*|<!--|--|;)\s*(TODO|FIXME|XXX|shortcut:)[\s:(-]*(.*)")
 TODO_SINIR = 20  # dal başına; üstünde TODO'lar dosya başına tek yaprak olur (kayıpsız, dosya düzeyinde)
 DIL_ESIGI = 0.1  # dosyaların %10'undan azı olan dil karar sayılmaz
+BOL_ESIGI = 40  # bundan çok kod dosyalı dal alt klasörlerine bölünür (MOT-BAS-16)
+BOL_EN_AZ = 3  # alt klasör en az bu kadar kod dosyasıyla ayrı dal olur; azı üst dalda kalır
+BOL_DERINLIK = 3  # iç içe bölme sınırı
 # F-0006: ağaca dökmeden (2d) sonra önce mimari denetim (MOT-BAS-10), boşluk analizi (MOT-BAS-2e) denetimden sonra.
 SONRAKI = "mimari denetim, 3 soru (yh yarim mimari → backend → yapi → bulgular; MOT-BAS-10), sonra boşluk analizi (MOT-BAS-2e)"
 ALTYAPI = {
@@ -114,9 +117,27 @@ def _harita_goreli(ayar: Ayar) -> str:
 def _proje_dosyasi(ayar: Ayar, g: str) -> bool:
     """Ağaca girer mi: gizli klasör, harita kasası ve yh durumu dışarıda."""
     hr = _harita_goreli(ayar)
-    if hr and (g == hr or g.startswith(hr + "/")):
+    if hr and (g == hr or g.startswith(hr + "/")) or g == AYAR_ADI:
         return False
     return not any(p.startswith(".") for p in g.split("/")[:-1])
+
+
+def kaldigimiz_yer(ayar: Ayar) -> Yaprak | None:
+    """Kişinin defterindeki "Sıradaki adım" bölümü (STATE / HANDOFF önce): ilk devir buradan sürer (§22.4 "kaldığımız
+    yer"), commit'lenmemiş dosya yığınından değil. Başlık ilk madde, kaynak `dosya:satır`; defter bütün yazılmaz."""
+    from .bak import KALDIK_RE, defter_bolumu
+
+    b = defter_bolumu(ayar.kok, KALDIK_RE)
+    if b is None:
+        return None
+    dosya = b.kaynak.rsplit(":", 1)[0]
+    return Yaprak(
+        f"yarim:kaldik:{dosya}",
+        f"Kaldığımız yer: {_temiz(b.maddeler[0], 110)}",
+        "/",
+        {"kaynak": f"{b.kaynak} ({b.baslik}, {len(b.maddeler)} madde)", "dosyalar": dosya},
+        10**6,
+    )
 
 
 def kod_dosyalari(ayar: Ayar) -> list[str]:
@@ -150,14 +171,48 @@ def dal_yolu(g: str, yollar: list[str]) -> str:
     return en
 
 
-def dal_yollari(ayar: Ayar, dosyalar: list[str]) -> tuple[list[str], dict[str, str]]:
-    """Ana dallar: manifest klasörleri + kod taşıyan üst klasörler. Dosya en uzun öneke düşer; dosyasız ata dal olmaz."""
+def _bol(yol: str, dosyalar: list[str], korunan: set[str], derinlik: int = 1) -> list[str]:
+    """Büyük dalın alt dalları (MOT-BAS-16): `BOL_ESIGI`'nden çok kod dosyalı dalda en az `BOL_EN_AZ` kod dosyası
+    taşıyan her alt klasör ayrı dal olur (sürüm / bölüm klasörleri: `src/ironman`, `src/k16` …); azı ve doğrudan
+    dosyalar üst dalda kalır. Alt dal da büyükse aynı kuralla bölünür (en çok `BOL_DERINLIK`). Haritaya önceden bölünmeden
+    yazılmış dal (`korunan`, alt dalı yazılmamış) bölünmez: yeniden çalışınca yaprak ikilenmez."""
+    if len(dosyalar) <= BOL_ESIGI or derinlik > BOL_DERINLIK:
+        return []
+    on = yol + "/"
+    if yol in korunan and not any(k.startswith(on) for k in korunan):
+        return []
+    alt: dict[str, list[str]] = {}
+    for g in dosyalar:
+        kalan = g[len(on) :].split("/")
+        if len(kalan) > 1:
+            alt.setdefault(on + kalan[0], []).append(g)
+    sonuc: list[str] = []
+    for a, ds in sorted(alt.items()):
+        if len(ds) >= BOL_EN_AZ:
+            sonuc += [a, *_bol(a, ds, korunan, derinlik + 1)]
+    return sonuc
+
+
+def dal_yollari(
+    ayar: Ayar, dosyalar: list[str], korunan: set[str] | None = None, bol: bool = True
+) -> tuple[list[str], dict[str, str]]:
+    """Ana dallar: manifest klasörleri + kod taşıyan üst klasörler; `bol` ise büyük dal alt klasörlerine bölünür
+    (`_bol`). Dosya en uzun öneke düşer; dosyasız ata dal olmaz."""
     man = _manifest_dizinleri(ayar)
     yollar = set(man)
     for g in dosyalar:
         parca = g.split("/")
         if len(parca) > 1:
             yollar.add(parca[0])
+    taban = sorted(yollar)
+    if not bol:
+        return taban, man
+    dagilim: dict[str, list[str]] = {}
+    for g in dosyalar:
+        dagilim.setdefault(dal_yolu(g, taban), []).append(g)
+    for y in taban:
+        if y != KOK:
+            yollar.update(_bol(y, dagilim.get(y, []), korunan or set()))
     return sorted(yollar), man
 
 
@@ -185,10 +240,12 @@ def _kodlari_ver(h: Harita, dallar: list[Dal]) -> None:
 # --- yapraklar ---
 
 
-def _biten(ayar: Ayar, yol: str) -> Yaprak | None:
-    """Dalın git geçmişi tek satır: commit sayısı, ilk → son tarih, son konu; kanıt son commit."""
+def _biten(ayar: Ayar, yol: str, alt: tuple[str, ...] = ()) -> Yaprak | None:
+    """Dalın git geçmişi tek satır: commit sayısı, ilk → son tarih, son konu; kanıt son commit. `alt`: dalın içindeki
+    başka dallar (bölünmüş büyük dal, MOT-BAS-16), geçmişleri sayılmaz."""
     spec = ":(glob)*" if yol == KOK else yol
-    cikti = _git(ayar.kok, "log", "--format=%h%x09%cs%x09%s", "--", spec) or ""
+    haric = [f":(exclude){a}" for a in alt]
+    cikti = _git(ayar.kok, "log", "--format=%h%x09%cs%x09%s", "--", spec, *haric) or ""
     satirlar = [s.split("\t") for s in cikti.splitlines() if s.count("\t") >= 2]
     if not satirlar:
         return None
@@ -325,7 +382,9 @@ def taslak(ayar: Ayar) -> Taslak:
     if not ayar.kategoriler:
         raise YhHata("kategori yok: .yolharitasi.toml [[kategori]] gerekli (ana dal = kategori + alan)")
     dosyalar = kod_dosyalari(ayar)
-    yollar, man = dal_yollari(ayar, dosyalar)
+    h = Harita.yukle(ayar)
+    yazili = {n.on_str("yol") for n in h.notlar if n.on_str("kaynak_tur") == "yarim"}
+    yollar, man = dal_yollari(ayar, dosyalar, yazili)
     dagilim: dict[str, list[str]] = {}
     for g in dosyalar:
         dagilim.setdefault(dal_yolu(g, yollar), []).append(g)
@@ -335,8 +394,9 @@ def taslak(ayar: Ayar) -> Taslak:
             degisen.setdefault(dal_yolu(g, yollar), []).append(g)
     gitdal = [(ad, sayi, dosya, _cogunluk(dosya, yollar)) for ad, sayi, dosya in acik_git_dallari(ayar)]
     kok_man = next((m for m in MANIFESTLER if (ayar.kok / m).is_file()), "")
+    kaldik = kaldigimiz_yer(ayar)
     sirali = [y for y in yollar if dagilim.get(y) or y in man]
-    if dagilim.get(KOK) or kok_man or degisen.get(KOK) or any(x[3] == KOK for x in gitdal) or not sirali:
+    if dagilim.get(KOK) or kok_man or degisen.get(KOK) or any(x[3] == KOK for x in gitdal) or kaldik or not sirali:
         sirali.append(KOK)
     dallar = []
     for y in sirali:
@@ -345,7 +405,9 @@ def taslak(ayar: Ayar) -> Taslak:
         d.dosya = len(dagilim.get(y, []))
         dallar.append(d)
     yolu = {d.yol: d for d in dallar}
-    bitti = {d.yol: _biten(ayar, d.yol) for d in dallar}
+    if kaldik is not None:
+        yolu[KOK].yapraklar.append(kaldik)
+    bitti = {d.yol: _biten(ayar, d.yol, tuple(y for y in sirali if d.yol != KOK and y.startswith(d.yol + "/"))) for d in dallar}
     for d in dallar:
         if (b := bitti[d.yol]) is not None:
             d.yapraklar.append(b)
@@ -365,7 +427,6 @@ def taslak(ayar: Ayar) -> Taslak:
         )
     for d in dallar:
         d.yapraklar += _todo_yapraklari(ayar, dagilim.get(d.yol, []))
-    h = Harita.yukle(ayar)
     _kodlari_ver(h, dallar)
     _tek_yarim(h, dallar)
     return Taslak(dallar, koddan_kararlar(ayar))
@@ -379,7 +440,10 @@ def _tek_yarim(h: Harita, dallar: list[Dal]) -> None:
     adaylar = [y for d in dallar for y in d.yapraklar if y.kutu == "/" and y.anahtar not in var]
     secilen = None
     if not dolu and adaylar:
-        secilen = max(adaylar, key=lambda y: (y.anahtar.startswith("yarim:degisen:"), y.agirlik))
+        secilen = max(
+            adaylar,
+            key=lambda y: (y.anahtar.startswith("yarim:kaldik:"), y.anahtar.startswith("yarim:degisen:"), y.agirlik),
+        )
     for y in adaylar:
         if y is not secilen:
             y.kutu = " "

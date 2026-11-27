@@ -1094,7 +1094,8 @@ Kod yazılmadan önce yapılacak her şey sırayla, Claude'un sorularıyla kurul
   **Ağaca dök** (MOT-BAS-2d): `yh yarim agac [--uygula]` klasör / manifestten ana dal (alan notu,
   `kaynak_tur: yarim`), git geçmişinden dal başına biten tek satır (`[x]`, kanıt son commit), açık yaprak (commit'lenmemiş iş,
   önde git dalı, yorum TODO; tek `[/]` kuralı korunur), koddan okunan kararlar `kaynak: kod` karar notu (süzgeç CEVAP: sorulmaz;
-  aynı konudaki karara dokunmaz). Yeniden çalışınca yalnız eksik eklenir (`ice:: yarim:…`).
+  aynı konudaki karara dokunmaz). Yeniden çalışınca yalnız eksik eklenir (`ice:: yarim:…`). Büyük dal (40'tan çok kod
+  dosyası) alt klasörlerine bölünür (MOT-BAS-16): en az 3 kod dosyalı alt klasör ayrı dal (`src/k16`), geçmişi üst dala sayılmaz.
   **Mimari denetim 1/3** (MOT-BAS-10a, F-0006): `yh yarim mimari [--fikir]` amaç (karar ya da 2b adayı, tahmin) + kod haritası
   özeti (dal yönleri, döngü, merkez / büyük modül, sıcak nokta) + işaretler; `--fikir` `konu: mimari` fikir kartıyla benzer projeler
   (§21.2), gerekçeli öneri kartın Seçilen yol'una (`cevap · kanıt · öneri`).

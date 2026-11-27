@@ -1,10 +1,10 @@
 {
- "okundu": 1795774881.1413476,
+ "okundu": 1795775313.1450202,
  "hesaplar": {
   ".claude": {
    "limitler": {
     "five_hour": {
-     "utilization": 15.0,
+     "utilization": 20.0,
      "resetsAt": 1795789800.0
     },
     "seven_day": {
@@ -12,7 +12,7 @@
      "resetsAt": 1796162400.0
     }
    },
-   "okundu": 1795774881.1413476
+   "okundu": 1795775313.1450202
   },
   ".claude-ikinci": {
    "limitler": {

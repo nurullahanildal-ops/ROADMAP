@@ -192,6 +192,13 @@ def _dallar(a: Asama, ayar: Ayar, kar: dict[str, Karar], h: Harita) -> None:
         a.ajan = "yh yarim agac --uygula"
 
 
+def _not_kararlari(ayar: Ayar) -> Any:
+    """Defterdeki "Kesinleşmiş kararlar" / "Kararlar" / "Decisions" bölümü (en az bir madde) ya da None."""
+    from .bak import KARAR_BOLUM_RE, defter_bolumu
+
+    return defter_bolumu(ayar.kok, KARAR_BOLUM_RE)
+
+
 def _kararlar(a: Asama, ayar: Ayar, kar: dict[str, Karar], h: Harita) -> None:
     from .hat import brandkit_bul, karar_konulari
     from .yarim import koddan_kararlar
@@ -211,6 +218,10 @@ def _kararlar(a: Asama, ayar: Ayar, kar: dict[str, Karar], h: Harita) -> None:
             a.kanit.append("tasarim: arayüz dosyası yok, gerek yok")
         else:
             eksik.append(d)
+    if eksik and (b := _not_kararlari(ayar)) is not None:  # notta yazanı sorma: kişinin karar bölümü önce okunur
+        a.kanit.append(f"kişi kararları notta: {b.kaynak} ({len(b.maddeler)} madde)")
+        a.ajan = f"{', '.join(d['konu'] for d in eksik)}: önce {b.kaynak} kararlarıyla eşle (yh karar ekle), notta yoksa sor"
+        eksik = []
     a.durum = "eksik" if not a.kanit else ("kısmen" if eksik or a.ajan else "var")
     if eksik:  # tek aşama tek soru: ilk eksik konu sorulur, ötekiler sonraki turda
         a.soru, a.konu = eksik[0]["soru"], eksik[0]["konu"]
@@ -348,7 +359,7 @@ def celiskiler(ayar: Ayar, kar: dict[str, Karar]) -> list[Celiski]:
         sonuc.append(Celiski("test", ad, f"`{komut}`", f"`{var}`", maliyet))
     # dosya düzeni: çekirdek klasör başka adla var
     klasorler = {p.name for p in ayar.kok.iterdir() if p.is_dir() and not p.name.startswith(".")}
-    yollar, _ = dal_yollari(ayar, dosyalar)
+    yollar, _ = dal_yollari(ayar, dosyalar, bol=False)  # düzen sorusu üst klasöre bakar, alt dala (src/k16) değil
     for c in cekirdek_karsilastir(ayar, klasorler, [y for y in yollar if y != "."]):
         if c.durum == "esdeger":
             n = sum(_klasor_dosyasi(ayar, k) for k in c.karsilik)
