@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -20,6 +21,13 @@ class Sorun:
     etiket: str
     cozum: str
     baslik: str
+
+
+def not_sirasi(yol: Path) -> tuple[str, str, int]:
+    """Not sırası: klasör, ad, parça. Devam notu (`<ad> 2.md`) ana notun hemen ardından gelir (MOT-BAS-7)."""
+    m = re.fullmatch(r"(.*\S) (\d+)", yol.stem)
+    ad, parca = (m[1], int(m[2])) if m else (yol.stem, 1)
+    return str(yol.parent).casefold(), ad.casefold(), parca
 
 
 class Harita:
@@ -44,7 +52,7 @@ class Harita:
                 h.kategori_notlari[y.stem] = not_ayristir(y)
         alandir = kok / "alanlar"
         notlar = [not_ayristir(y) for y in alandir.rglob("*.md")] if alandir.is_dir() else []
-        notlar.sort(key=lambda n: (ayar.kategori_sirasi(h.not_kategori_kodu(n)), str(n.yol).casefold()))
+        notlar.sort(key=lambda n: (ayar.kategori_sirasi(h.not_kategori_kodu(n)), *not_sirasi(n.yol)))
         h.notlar = notlar
         for n in notlar:
             for m in n.maddeler:
@@ -52,6 +60,7 @@ class Harita:
                     h.kopyalar.append((m.id, n.yol))
                 else:
                     h.maddeler[m.id] = m
+        h._devam_bagla()
         sordir = kok / "sorunlar"
         if sordir.is_dir():
             for y in sorted(sordir.glob("S-*.md")):
@@ -68,6 +77,37 @@ class Harita:
                     baslik=sn.baslik.removeprefix(sid).strip(),
                 )
         return h
+
+    def _devam_bagla(self) -> None:
+        """Devam notundaki kök madde `ust:: <id>` ile başka nottaki üstüne bağlanır (MOT-BAS-7: alan notu ≤ 8 KB).
+        Aynı alan kodu şart; hedef yoksa, başka alandaysa ya da döngü kurarsa bağlanmaz (`yh dogrula` uyarır)."""
+        for m in list(self.maddeler.values()):
+            if m.ust is not None or not m.deger("ust"):
+                continue
+            u = self.maddeler.get(str(m.deger("ust")).strip().lower())
+            if u is None or u.alan.kod.lower() != m.alan.kod.lower():
+                continue
+            x: Madde | None = u
+            while x is not None and x is not m:
+                x = x.ust
+            if x is m:
+                continue
+            m.ust = u
+            u.cocuklar.append(m)
+
+    def devam_hatasi(self, m: Madde) -> str:
+        """`ust::` bağı kurulamadıysa nedeni; kurulduysa ya da alan yoksa boş."""
+        hedef = (m.deger("ust") or "").strip().lower()
+        if not hedef or m.ust is not None and m.ust.id == hedef:
+            return ""
+        u = self.maddeler.get(hedef)
+        if u is None:
+            return f"ust:: {hedef} yok"
+        if m.ust is not None:
+            return f"ust:: {hedef} ama madde notta {m.ust.kod} altında"
+        if u.alan.kod.lower() != m.alan.kod.lower():
+            return f"ust:: {u.kod} başka alanda ({u.alan.kod})"
+        return f"ust:: {u.kod} döngü kurar"
 
     # --- kategori ---
 

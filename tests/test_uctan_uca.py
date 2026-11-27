@@ -108,7 +108,7 @@ class UctanUcaTesti(unittest.TestCase):
         self.assertIn('--kanit "fikir: F-0001 kanitli"', kapanis, "hat benzer kapanış komutu verir")
         self.assertIn("kanıt: fikir", self.yh("bitti", a, "--kanit", "fikir: F-0001 kanitli"))
 
-        # 4. indirme: kişi onayı, yh yer altına iner, sha256 ile kapanır.
+        # 4. indirme: kişi onayı, yh yer altına iner, sha256 ölçülür, toplu kapanış.
         a = self.basla_asama("indirme")
         kayit = self.yh("hat", "indirme", "ekle", "Ses modeli", "--tur", "model", "--adres", "https://ornek/ses.zip").split()[0]
         self.assertEqual(self.etkin(kayit), "?", "indirme kişiye sorulur")
@@ -118,6 +118,8 @@ class UctanUcaTesti(unittest.TestCase):
         yer.mkdir(parents=True)
         (yer / "model.bin").write_bytes(b"model")
         self.assertIn("5 bayt", self.yh("hat", "indirme", "kaydet", kayit, "--yol", str(yer)))
+        self.assertNotIn(self.etkin(a), ("x", "-"), "kaydet aşamayı erken kapatmaz")
+        self.assertIn("1 kayıt kapandı", self.yh("hat", "indirme", "kapat"))
         self.assertEqual(self.etkin(a), "x")
 
         # 5. dallar: şablon + projeye özgü dal, tek soruda onay, alan notları.
@@ -210,7 +212,7 @@ class UctanUcaTesti(unittest.TestCase):
 
         # 12. kapanis: doğrulama temiz; kişi onayı olmadan kapanmaz, onayla kod kapısı açılır.
         a = self.asama("kapanis")
-        self.assertIn("0 hata", self.yh("dogrula"))
+        self.assertIn("dogrula: temiz", self.yh("dogrula"), "hat alan notu 8 KB'ı aşmaz (MOT-BAS-7)")
         self.assertIn("kapsam: boş", self.yh("kapsam"))
         with self.assertRaisesRegex(YhHata, "kişi onayı ister"):
             self.yh("bitti", a, "--kanit", "kişi: plan tamam")
@@ -270,6 +272,14 @@ class UctanUcaTesti(unittest.TestCase):
         self.assertIn("kod kapısı AÇIK", self.yh("hat", "kapanis", "uygula"))
         self.assertIn(f"[/] {yeni}", self.yh("basla", yeni), "kısa hat bitince yeni dal kod sürer")
         self.assertIn("sonradan gelen dal: yh hat kur --alan YON-HAT --dal KAT-ALAN", self.yh("hat", "durum"))
+        # MOT-BAS-7: hat notu dolunca alt maddeler devam notuna (`ust::`), hat ağacı bütün, her not ≤ 8 KB.
+        hat_notlari = sorted((self.kok / "yol-haritasi" / "alanlar").rglob("Başlangıç hattı*.md"))
+        self.assertGreater(len(hat_notlari), 1, "devam notu açıldı")
+        self.assertTrue(all(y.stat().st_size <= 8 * 1024 for y in hat_notlari), [y.stat().st_size for y in hat_notlari])
+        h = self.harita()
+        bagli = [m for m in h.maddeler.values() if m.deger("ust")]
+        self.assertTrue(bagli and all(m.ust is not None and m.ust.id == m.deger("ust") for m in bagli))
+        self.assertIn("dogrula: temiz", self.yh("dogrula"))
 
     def yaz(self, goreli: str, metin: str = "x = 1\n") -> None:
         y = self.kok / goreli

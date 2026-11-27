@@ -192,6 +192,63 @@ class EkleTesti(KasaTesti):
             islem.alan_ac(self.ayar, "UI-AYR", "başka", "UI")
 
 
+class DevamNotuTesti(KasaTesti):
+    """MOT-BAS-7: dolu alan notuna eklenen madde `<ad> N.md` devam notuna gider; `ust::` bağı ağacı korur."""
+
+    YOL = "alanlar/Backend-Çekirdek/Ses yolu.md"
+
+    def doldur(self) -> None:
+        metin = self.not_metni(self.YOL) + "\n"
+        while len(metin.encode("utf-8")) <= islem.DEVAM_SINIRI:
+            metin += "Dolgu satırı: alan notunu büyütür, madde değildir.\n"
+        self.not_yaz(self.YOL, metin)
+        self.assertLess(len(metin.encode("utf-8")), 8 * 1024)
+
+    def test_alt_madde_devam_notuna_bagla_gider(self) -> None:
+        from yolharitasi.dogrula import dogrula
+
+        self.doldur()
+        once = self.not_metni(self.YOL)
+        k = islem.ekle(self.ayar, None, "taşan alt", ust="be-ses-2", alanlar={"kabul": "görünür"})
+        self.assertEqual(k, "be-ses-2a")
+        self.assertEqual(self.not_metni(self.YOL), once, "dolu not büyümez")
+        devam = self.not_metni("alanlar/Backend-Çekirdek/Ses yolu 2.md")
+        self.assertIn("kod: BE-SES", devam)
+        self.assertIn("(2. parça)", devam)
+        self.assertIn("  - ust:: be-ses-2\n  - kabul:: görünür", devam)
+        self.assertEqual(islem.ekle(self.ayar, None, "ikinci", ust="be-ses-2"), "be-ses-2b")
+        self.assertEqual(islem.ekle(self.ayar, "BE-SES", "torun", ust="be-ses-2a"), "be-ses-2a-1")
+        h = self.harita()
+        self.assertEqual([c.id for c in h.madde("be-ses-2").cocuklar], ["be-ses-2a", "be-ses-2b"])
+        torun = h.madde("be-ses-2a-1")
+        self.assertEqual(torun.alan.yol.name, "Ses yolu 2.md")
+        self.assertEqual([a.id for a in h.atalar(torun)][:2], ["be-ses-2a", "be-ses-2"])
+        self.assertFalse(h.madde("be-ses-2").yaprak)
+        bulgular = [str(b) for b in dogrula(self.ayar, h) if "Ses yolu" in b.yer]
+        self.assertEqual([b for b in bulgular if "devam" in b or "8 KB" in b or "numara" in b], [])
+        islem.bitti(self.ayar, "be-ses-2a-1", "test 1/1")
+        islem.bitti(self.ayar, "be-ses-2b", "test 1/1")
+        self.assertEqual(self.harita().madde("be-ses-2").kutu, "x", "devam notundaki çocuklar bitince üst biter")
+
+    def test_kirik_bag_uyarilir_dongu_baglanmaz(self) -> None:
+        from yolharitasi.dogrula import dogrula
+
+        self.not_yaz(
+            "alanlar/Backend-Çekirdek/Ses yolu 2.md",
+            '---\ntur: alan\nkategori: "[[Backend-Çekirdek]]"\nkod: BE-SES\n---\n# Ses yolu (2. parça)\n\n'
+            "- [ ] **8** yetim [id:: be-ses-8] ^be-ses-8\n  - ust:: be-ses-99\n"
+            "- [ ] **9** döngü [id:: be-ses-9] ^be-ses-9\n  - ust:: be-ses-9a\n"
+            "  - [ ] **9a** çocuk [id:: be-ses-9a] ^be-ses-9a\n",
+        )
+        h = self.harita()
+        self.assertIsNone(h.madde("be-ses-8").ust)
+        self.assertIsNone(h.madde("be-ses-9").ust, "döngü kurulmaz")
+        uyarilar = [b.mesaj for b in dogrula(self.ayar, h) if "devam bağı" in b.mesaj]
+        self.assertEqual(len(uyarilar), 2, uyarilar)
+        self.assertTrue(any("be-ses-99 yok" in u for u in uyarilar))
+        self.assertTrue(any("döngü" in u for u in uyarilar))
+
+
 class KilitTesti(KasaTesti):
     def test_ikinci_yazici_bekler(self) -> None:
         with (

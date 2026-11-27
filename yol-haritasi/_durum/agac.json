@@ -22,18 +22,18 @@
   },
   {
    "id": "k0a0",
-   "ad": "Başlangıç hattı 2",
-   "not": "yol-haritasi/alanlar/Motor/Başlangıç hattı 2.md",
+   "ad": "Başlangıç hattı",
+   "not": "yol-haritasi/alanlar/Motor/Başlangıç hattı.md",
    "x": 0,
    "y": 360,
    "duzey": 2,
    "kod": "",
-   "renk": "3"
+   "renk": "4"
   },
   {
    "id": "k0a1",
-   "ad": "Başlangıç hattı 3",
-   "not": "yol-haritasi/alanlar/Motor/Başlangıç hattı 3.md",
+   "ad": "Başlangıç hattı 2",
+   "not": "yol-haritasi/alanlar/Motor/Başlangıç hattı 2.md",
    "x": 300,
    "y": 360,
    "duzey": 2,
@@ -42,13 +42,13 @@
   },
   {
    "id": "k0a2",
-   "ad": "Başlangıç hattı",
-   "not": "yol-haritasi/alanlar/Motor/Başlangıç hattı.md",
+   "ad": "Başlangıç hattı 3",
+   "not": "yol-haritasi/alanlar/Motor/Başlangıç hattı 3.md",
    "x": 600,
    "y": 360,
    "duzey": 2,
    "kod": "",
-   "renk": "4"
+   "renk": "3"
   },
   {
    "id": "k0a3",
@@ -72,8 +72,8 @@
   },
   {
    "id": "k0a5",
-   "ad": "Plan yürütücü 2",
-   "not": "yol-haritasi/alanlar/Motor/Plan yürütücü 2.md",
+   "ad": "Plan yürütücü",
+   "not": "yol-haritasi/alanlar/Motor/Plan yürütücü.md",
    "x": 1500,
    "y": 360,
    "duzey": 2,
@@ -82,8 +82,8 @@
   },
   {
    "id": "k0a6",
-   "ad": "Plan yürütücü 3",
-   "not": "yol-haritasi/alanlar/Motor/Plan yürütücü 3.md",
+   "ad": "Plan yürütücü 2",
+   "not": "yol-haritasi/alanlar/Motor/Plan yürütücü 2.md",
    "x": 1800,
    "y": 360,
    "duzey": 2,
@@ -92,23 +92,23 @@
   },
   {
    "id": "k0a7",
-   "ad": "Plan yürütücü 4",
-   "not": "yol-haritasi/alanlar/Motor/Plan yürütücü 4.md",
+   "ad": "Plan yürütücü 3",
+   "not": "yol-haritasi/alanlar/Motor/Plan yürütücü 3.md",
    "x": 2100,
    "y": 360,
    "duzey": 2,
    "kod": "",
-   "renk": "4"
+   "renk": "3"
   },
   {
    "id": "k0a8",
-   "ad": "Plan yürütücü",
-   "not": "yol-haritasi/alanlar/Motor/Plan yürütücü.md",
+   "ad": "Plan yürütücü 4",
+   "not": "yol-haritasi/alanlar/Motor/Plan yürütücü 4.md",
    "x": 2400,
    "y": 360,
    "duzey": 2,
    "kod": "",
-   "renk": "3"
+   "renk": "4"
   },
   {
    "id": "k0a9",
@@ -162,18 +162,18 @@
   },
   {
    "id": "k2a0",
-   "ad": "Herkese açık sürüm 2",
-   "not": "yol-haritasi/alanlar/Yayın/Herkese açık sürüm 2.md",
+   "ad": "Herkese açık sürüm",
+   "not": "yol-haritasi/alanlar/Yayın/Herkese açık sürüm.md",
    "x": 3600,
    "y": 360,
    "duzey": 2,
    "kod": "",
-   "renk": "4"
+   "renk": "5"
   },
   {
    "id": "k2a1",
-   "ad": "Herkese açık sürüm 3",
-   "not": "yol-haritasi/alanlar/Yayın/Herkese açık sürüm 3.md",
+   "ad": "Herkese açık sürüm 2",
+   "not": "yol-haritasi/alanlar/Yayın/Herkese açık sürüm 2.md",
    "x": 3900,
    "y": 360,
    "duzey": 2,
@@ -182,13 +182,13 @@
   },
   {
    "id": "k2a2",
-   "ad": "Herkese açık sürüm",
-   "not": "yol-haritasi/alanlar/Yayın/Herkese açık sürüm.md",
+   "ad": "Herkese açık sürüm 3",
+   "not": "yol-haritasi/alanlar/Yayın/Herkese açık sürüm 3.md",
    "x": 4200,
    "y": 360,
    "duzey": 2,
    "kod": "",
-   "renk": "5"
+   "renk": "4"
   }
  ],
  "cizgiler": [

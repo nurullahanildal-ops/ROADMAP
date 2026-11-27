@@ -154,7 +154,9 @@ Kilometre taşı              M2 "Yeni arayüz tek başına yeter"          kilo
 - **Kimlik:** alan kodu + numara, ör. `UI-AJN-1b` (Tasks `id` alanında küçük harf: `ui-ajn-1b`). Kimlik değişmez, numara yeniden
   kullanılmaz. İş sırası numaradan bağımsızdır (§5).
 - **Yaprak:** tek oturumluk, kabulü sınanabilir iş. Daha büyükse bölünür. Üst madde, altındakilerin hepsi bitince kendiliğinden biter.
-- **Alan notu en çok ~8 KB:** büyürse bölünür (denetim uyarır).
+- **Alan notu en çok ~8 KB:** büyürse bölünür (denetim uyarır). `yh ekle` dolan nota (~6 KB; kanıt / soru alanlarına pay)
+  yazmaz: yeni madde aynı kodlu devam notuna (`<ad> 2.md`, `(2. parça)`) gider, alt madde `ust:: <üst id>` ile üstüne
+  bağlanır; ağaç, sıra ve kendiliğinden bitme notlar arasında aynı işler (MOT-BAS-7).
 - **Kilometre taşı:** kişinin gözünde anlamlı ara hedef, ör. "M1 sesli konuşma yalnız ağ geçidinden". İçinde bir cümle hedef, bitti
   tanımı ve bağlı alanlar durur. Projenin bitişi son kilometre taşının bitişidir. Pano ve Bitiş görünümü bunlara göre çizilir.
 
@@ -1017,8 +1019,9 @@ Kod yazılmadan önce yapılacak her şey sırayla, Claude'un sorularıyla kurul
   kapalı benzerde tersine mühendislik yalnız önerilir (süzgeç `--tur tersine`); kart kanıtlı olunca aşama kapanır.
 - **İndirme aşaması** (MOT-BAS-1d): `yh hat indirme ekle "<ad>" --tur paket|model|dosya|depo --adres …` aşamanın altına madde
   açar (`indir::`, `adres::`) ve onay sorusunu her zaman kişiye sorar (süzgeç `--geri-donussuz`, önceki karar geçmez). Onaylı
-  dosya `yh yer indirme <ID>` altına iner; `yh hat indirme kaydet <ID> --yol …` sha256 + bayt ölçüp `yer::` `ozet::` yazar ve
-  kanıtla kapatır (yer dışı reddedilir; paket `--kanit` ile). İstenmeyen `yh iptal`; liste bitince aşama kendiliğinden kapanır.
+  dosya `yh yer indirme <ID>` altına iner; `yh hat indirme kaydet <ID> --yol …` sha256 + bayt ölçüp `yer::` `ozet::` `olcum::`
+  yazar, kapatmaz (yer dışı reddedilir; paket `--kanit` ile). Kapanış toplu (MOT-BAS-5): `yh hat indirme kapat` kaydedilenleri
+  ölçüm kanıtıyla kapatır, istenmeyenleri iptal eder; bekleyen kayıt varsa hiçbirine dokunmaz. Sonra `ekle` reddedilir.
 - **Dallar aşaması** (MOT-BAS-1e): ana dal = kategori + ilk alan. `yh hat dallar ekle --sablon` şablonun `[[dal]]` önerilerini,
   `yh hat dallar ekle "<ad>" --kod KAT-ALAN [--amac …] [--kategori-ad …]` projeye özgü dalı aşamanın altına açar (`anadal::`,
   `amac::`, `yenikat::`). `yh hat dallar sor` bütün listeyi tek soruda kişiye sorar ve sorulan kodları `dallar::` olarak yazar;

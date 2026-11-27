@@ -47,8 +47,9 @@ Amaç: Fikirden soy ağacına: kod yazılmadan önceki her adım sırayla sorula
 - [x] **6** hat skill: tek ortak sözcük (text, notes) ilgisiz skill'leri 0.33 ile eşler; İngilizce dur sözcüğü ve en az 2 kök eşiği [id:: mot-bas-6] ^mot-bas-6
   - bulundu:: mot-bas-1j
   - kanit:: test 319/319 (test_hat.test_skill_puani_esik); ruff + mypy temiz; dosya: motor/yolharitasi/hat.py
-- [ ] **7** hat alan notu yeni projede hemen 8 KB sınırını aşar (dogrula uyarısı); hat maddeleri ayrı nota ya da kısa alanlar [id:: mot-bas-7] ^mot-bas-7
+- [x] **7** hat alan notu yeni projede hemen 8 KB sınırını aşar (dogrula uyarısı); hat maddeleri ayrı nota ya da kısa alanlar [id:: mot-bas-7] ^mot-bas-7
   - bulundu:: mot-bas-1j
+  - kanit:: test 321/321 (unittest discover); ruff temiz; mypy temiz; uçtan uca hat: dogrula temiz, her hat notu ≤ 8 KB (DevamNotuTesti + test_uctan_uca)
 - [ ] **8** amac_sorgusu soru + cevabı birleştirir: benzer kartı Amaç ve tasarım istemi okunaksız; yalnız cevaplar, ilki amaç [id:: mot-bas-8] ^mot-bas-8
   - bulundu:: mot-bas-1j
 - [ ] **9** bitti [ ] iken yalnız plan kapısını denetler: kisi:: (karar / el) maddesi onaysız kapanır; kapı türüne göre karar [id:: mot-bas-9] ^mot-bas-9

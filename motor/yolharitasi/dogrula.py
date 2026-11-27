@@ -87,6 +87,8 @@ def dogrula(ayar: Ayar, h: Harita | None = None) -> list[Bulgu]:
                 uyari(my, "satır başında **numara** yok")
             elif m.ust is not None and m.ust.numara and not m.numara.startswith(m.ust.numara):
                 uyari(my, f"numara üstüyle uyumsuz: {m.numara} (üst {m.ust.numara})")
+            if neden := h.devam_hatasi(m):
+                uyari(my, f"devam bağı kurulmadı: {neden}")
             for d in m.bagimli:
                 if d not in h.maddeler:
                     hata(my, f"bilinmeyen bağımlılık: {d}")

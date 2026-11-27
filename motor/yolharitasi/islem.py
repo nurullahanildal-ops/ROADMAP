@@ -211,6 +211,42 @@ def alanlari_denetle(alanlar: dict[str, str] | None) -> None:
             raise YhHata(f"{ad} geçersiz: {deger!r}; olmalı: {' | '.join(izinli)}")
 
 
+DEVAM_SINIRI = 6 * 1024  # alt madde bu boyutu aşacaksa devam notuna gider; 8 KB uyarısına kanıt / soru alanları için pay
+
+
+def _bayt(satirlar: list[str]) -> int:
+    return sum(len(s.encode("utf-8")) + 1 for s in satirlar)
+
+
+def _kok_sonu(n: Not) -> int:
+    """Notun son kök maddesinin (girintisiz) bittiği satırın sonrası; kök yoksa not sonu (gerekirse boş satırla)."""
+    kokler = [m for m in n.maddeler if not m.girinti_ham]
+    if kokler:
+        return kokler[-1].son_satir + 1
+    if n.satirlar and n.satirlar[-1].strip():
+        n.satirlar.append("")
+    return len(n.satirlar)
+
+
+def _devam_notu(h: Harita, kaynak: Not, gerek: int) -> Not:
+    """Dolu alan notunun devamı (MOT-BAS-7): aynı klasörde aynı kodlu, yeri olan not; yoksa `<ad> N.md` açılır.
+    Ön bilgi kaynaktan kopyalanır (tur, kategori, kod, efor); başlık `<ad> (N. parça)`. Alt madde oraya kök olarak
+    `ust:: <üst id>` bağıyla yazılır; `Harita.yukle` bağı ağaca çevirir."""
+    kardes = [x for x in h.notlar if x.kod.lower() == kaynak.kod.lower() and x.yol.parent == kaynak.yol.parent]
+    for x in kardes:
+        if x is not kaynak and _bayt(x.satirlar) + gerek <= DEVAM_SINIRI:
+            return x
+    kok_ad = re.sub(r" \d+$", "", kaynak.yol.stem)
+    sira = 2
+    while (kaynak.yol.parent / f"{kok_ad} {sira}.md").exists():
+        sira += 1
+    yol = kaynak.yol.parent / f"{kok_ad} {sira}.md"
+    on = kaynak.satirlar[: kaynak.govde_basi] or ["---", "tur: alan", f"kod: {kaynak.kod}", "---"]
+    baslik = re.sub(r"\s*\(\d+\. parça\)$", "", kaynak.baslik)
+    not_yaz(yol, [*on, f"# {baslik} ({sira}. parça)", ""])
+    return not_ayristir(yol)
+
+
 def ekle(
     ayar: Ayar,
     alan: str | None,
@@ -229,8 +265,10 @@ def ekle(
         ust_m = h.madde(ust) if ust else None
         if alan:
             n = h.alan_bul(alan)
-            if ust_m is not None and ust_m.alan is not n:
-                raise YhHata(f"üst madde {ust_m.kod} başka alanda")
+            if ust_m is not None:
+                if ust_m.alan.kod.lower() != n.kod.lower():
+                    raise YhHata(f"üst madde {ust_m.kod} başka alanda")
+                n = ust_m.alan
         elif ust_m is not None:
             n = ust_m.alan
         else:
@@ -265,6 +303,12 @@ def ekle(
         for ad, deger in ek.items():
             if deger:
                 yeni.append(f"{alt}- {ad}:: {deger}")
+        if _bayt(n.satirlar) + _bayt(yeni) > DEVAM_SINIRI:
+            # Dolu not: madde devam notuna kök olarak gider; üstü varsa `ust::` bağıyla (MOT-BAS-7).
+            bag_satiri = [f"  - ust:: {ust_m.id}"] if ust_m is not None else []
+            yeni = [madde_satiri("", numara, baslik, kimlik, bag), *bag_satiri, *(f"  {s.lstrip()}" for s in yeni[1:])]
+            n = _devam_notu(h, n, _bayt(yeni))
+            konum = _kok_sonu(n)
         n.satirlar[konum:konum] = yeni
         not_yaz(n.yol, n.satirlar)
         _olay(ayar, "ekle", id=kimlik, ust=ust_m.id if ust_m else None, bulundu=bulundu)
