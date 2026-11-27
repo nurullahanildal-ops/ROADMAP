@@ -1,7 +1,7 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %67 (122 / 181 yaprak) · güncellendi 2026-11-27T12:09:57+03:00
+yol-haritasi · %67 (123 / 181 yaprak) · güncellendi 2026-11-27T12:11:50+03:00
 
 ▶ **[[Herkese açık sürüm#^yay-her-1d|YAY-HER-1d]]** Gizlilik denetimi: yayın paketinde proje adı, kişisel yol, e-posta, kullanıcı adı yok; denetim testi yayından önce çalışır · sırada
   Yayın › Herkese açık sürüm › 1 › 1d
@@ -14,10 +14,10 @@ yol-haritasi · %67 (122 / 181 yaprak) · güncellendi 2026-11-27T12:09:57+03:00
 4. [[Herkese açık sürüm#^yay-her-1h|YAY-HER-1h]] CI: GitHub Actions unittest + ruff + mypy, Windows ve Ubuntu
 5. [[Herkese açık sürüm#^yay-her-1i|YAY-HER-1i]] Kaldırma ve güncelleme: kur_kullanici.py --kaldir; sürüm yükselince biçim göçü yolu
 6. [[Herkese açık sürüm#^yay-her-1k|YAY-HER-1k]] CHANGELOG ve sürüm düzeni (0.1.0 → etiketler)
-7. [[Başlangıç hattı 2#^mot-bas-8|MOT-BAS-8]] amac_sorgusu soru + cevabı birleştirir: benzer kartı Amaç ve tasarım istemi okunaksız; yalnız cevaplar, ilki amaç
-8. [[Başlangıç hattı 2#^mot-bas-9|MOT-BAS-9]] bitti [ ] iken yalnız plan kapısını denetler: kisi:: (karar / el) maddesi onaysız kapanır; kapı türüne göre karar
-9. [[Başlangıç hattı 2#^mot-bas-13|MOT-BAS-13]] git.commitlenmemis Türkçe yolu sekizli kaçışla döndürüyor (core.quotePath): yarim / sahipsiz yanlış yol görür
-10. [[Başlangıç hattı 2#^mot-bas-14|MOT-BAS-14]] Sapma: JOURNAL / günlük olay satırları istek sayılmasın (quest3_kask'ta 64 yanlış 'iz yok')
+7. [[Başlangıç hattı 2#^mot-bas-9|MOT-BAS-9]] bitti [ ] iken yalnız plan kapısını denetler: kisi:: (karar / el) maddesi onaysız kapanır; kapı türüne göre karar
+8. [[Başlangıç hattı 2#^mot-bas-13|MOT-BAS-13]] git.commitlenmemis Türkçe yolu sekizli kaçışla döndürüyor (core.quotePath): yarim / sahipsiz yanlış yol görür
+9. [[Başlangıç hattı 2#^mot-bas-14|MOT-BAS-14]] Sapma: JOURNAL / günlük olay satırları istek sayılmasın (quest3_kask'ta 64 yanlış 'iz yok')
+10. [[Başlangıç hattı 2#^mot-bas-15|MOT-BAS-15]] Kurulum şablonu 3B / donanım projesine uysun: kategoriler yazılım (UI / Backend), src dalı UI-SRC'ye düşüyor
 
 ## Kişi kararı bekliyor
 
@@ -30,4 +30,4 @@ yol-haritasi · %67 (122 / 181 yaprak) · güncellendi 2026-11-27T12:09:57+03:00
 - [[Herkese açık sürüm#^yay-her-1a|YAY-HER-1a]] Ayrı GitHub reposu: claude-vscode kullanıcı düzeyi genel kurulum (proje bağımsız); önce özel, ikinci projede deneme, sonra açık (K-0007) · kapı: kişi (karar)
 - [[Herkese açık sürüm#^yay-her-1l|YAY-HER-1l]] Kilometre taşları: v0.1 özel yetenek reposu (ikinci projede deneme), v1.0 açık sürüm; maddeler bağlanır, Bitiş tahmini taşlara göre · kapı: kişi (karar)
 
-Biten / iptal yaprak: 127
+Biten / iptal yaprak: 128

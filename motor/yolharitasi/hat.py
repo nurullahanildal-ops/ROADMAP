@@ -207,10 +207,16 @@ def kurulu_skiller(koklar: list[Path]) -> list[Skill]:
 
 
 def amac_sorgusu(ayar: Ayar) -> str:
-    """Sorgu verilmezse `amac` konulu kararların soru + cevabı (hattın ilk aşamasının çıktısı)."""
+    """`amac` konulu kararların yalnız cevapları, kayıt sırasıyla (ilki amaç cümlesi); soru metni okunaksızlaştırdığı için
+    girmez. Boş ve tekrar eden cevap atlanır; cevaplar `; ` ile birleşir (benzer kartı Amaç, tasarım istemi, skill sorgusu)."""
     from .bilgi import kararlar
 
-    return " ".join(f"{k.soru} {k.cevap}" for k in kararlar(ayar) if k.konu == "amac").strip()
+    cevaplar: list[str] = []
+    for k in kararlar(ayar):
+        c = " ".join(k.cevap.split()).rstrip(" .;")
+        if k.konu == "amac" and c and c.casefold() not in (x.casefold() for x in cevaplar):
+            cevaplar.append(c)
+    return "; ".join(cevaplar)
 
 
 SKILL_EN_AZ_KOK = 2

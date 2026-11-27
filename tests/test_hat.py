@@ -352,6 +352,19 @@ class KilometreTesti(KasaTesti):
         self.assertEqual(h.etkin(h.madde(asama.id)), "x", "öneriler bitince aşama kapanır")
         self.assertEqual([b for b in dogrula(self.ayar) if "bilinmeyen alan" in str(b)], [])
 
+    def test_amac_sorgusu_yalniz_cevaplar_ilki_amac(self) -> None:
+        from yolharitasi import bilgi
+
+        self.assertEqual(hat.amac_sorgusu(self.ayar), "", "amaç kararı yoksa boş")
+        bilgi.karar_yaz(self.ayar, "Projenin amacı bu tek cümle mi?", "Sesli not defteri.", "proje", konu="amac")
+        bilgi.karar_yaz(self.ayar, "Hangi dil?", "Python", "proje", konu="dil")
+        bilgi.karar_yaz(self.ayar, "Kim kullanır?", "Saha  ekibi", "proje", konu="amac")
+        bilgi.karar_yaz(self.ayar, "Amaç yine?", "sesli not defteri", "proje", konu="amac")
+        sorgu = hat.amac_sorgusu(self.ayar)
+        self.assertEqual(sorgu, "Sesli not defteri; Saha ekibi", "yalnız cevaplar, ilki amaç, tekrar yok")
+        self.assertNotIn("?", sorgu)
+        self.assertIn("Ürün ve amaç: Sesli not defteri; Saha ekibi", hat.tasarim_istemi(self.ayar))
+
     def test_kararlar_onerili_soru_brandkit_istemi(self) -> None:
         from yolharitasi import bilgi, suzgec
         from yolharitasi.dogrula import dogrula
