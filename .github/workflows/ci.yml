@@ -1,0 +1,57 @@
+# Her push ve pull request'te testler, ruff ve mypy Windows ile Ubuntu'da çalışır (YAY-HER-1h).
+# Yerel komutlarla aynı: py -3.12 -m unittest discover -s tests -t . · uvx ruff check . · uvx mypy motor
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: ${{ matrix.os }} · Python ${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+        python: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+
+      - name: Sürüm bilgisi
+        shell: bash
+        run: |
+          python --version
+          git --version
+          node --version || echo "node yok: eklenti testleri atlanır"
+
+      - name: Testler (unittest)
+        shell: bash
+        run: python -m unittest discover -s tests -t .
+
+      - name: Lint ve tip araçları
+        shell: bash
+        run: python -m pip install --disable-pip-version-check ruff mypy
+
+      - name: Lint (ruff)
+        shell: bash
+        run: python -m ruff check .
+
+      - name: Tip (mypy)
+        shell: bash
+        run: python -m mypy motor

@@ -192,7 +192,10 @@ class AmacTesti(unittest.TestCase):
         self.assertIn("istenmemiş klasör 1", cikti)
 
     def test_git_yok(self) -> None:
-        shutil.rmtree(self.proje / ".git", onexc=lambda f, y, _: (os.chmod(y, stat.S_IWRITE), f(y)))
+        git = self.proje / ".git"
+        for y in git.rglob("*"):  # Windows salt okunur nesne dosyaları; onexc 3.12+, onerror 3.12'de eskidi
+            os.chmod(y, stat.S_IWRITE | stat.S_IREAD | (stat.S_IEXEC if y.is_dir() else 0))
+        shutil.rmtree(git)
         s = amac.cikar(self.proje)
         self.assertTrue(s.adaylar)
         self.assertIn("git yok", "\n".join(s.notlar))
