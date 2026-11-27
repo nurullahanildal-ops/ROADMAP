@@ -48,5 +48,6 @@ Amaç: motorun çekirdeği (TASARIM §16 Y1).
 - [x] **10** olay.yaz Windows'ta PermissionError: başka süreç olaylar.jsonl'ı shutil.copy2 ile kopyalarken ekleme düşüyor (yarış denemesinde 300 kopyada 104); kısa yeniden deneme ya da paylaşımlı açılış [id:: mot-cek-10] ^mot-cek-10
   - bulundu:: mot-cek-7
   - kanit:: test: olay.yaz PermissionError'da 5 sn'ye kadar 10 ms aralıkla yeniden dener; tests/test_canli 2 yeni test (geçici hata toparlanır, kalıcı hata yükselir); 273 test OK, ruff+mypy temiz
-- [ ] **11** Kalan kararsızlık: canlı _durum'da .tmp çalkalanırken 23 tam koşudan 1'i errors=1 verdi, çıktı kaydedilmediği için test yakalanmadı; koşu çıktısını dosyaya yazan tekrar düzeneği [id:: mot-cek-11] ^mot-cek-11
+- [x] **11** Kalan kararsızlık: canlı _durum'da .tmp çalkalanırken 23 tam koşudan 1'i errors=1 verdi, çıktı kaydedilmediği için test yakalanmadı; koşu çıktısını dosyaya yazan tekrar düzeneği [id:: mot-cek-11] ^mot-cek-11
   - bulundu:: mot-cek-7
+  - kanit:: test 23/23 tekrar koşusu temiz (tests/tekrar_kos.py: koşu çıktısı kos-NN.log, başarısız .BASARISIZ.log + ozet.txt); errors=1 yeniden üretilmedi; ruff+mypy temiz
