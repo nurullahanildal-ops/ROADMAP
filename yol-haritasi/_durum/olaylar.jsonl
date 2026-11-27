@@ -1422,3 +1422,8 @@
 {"zaman": "2026-11-27T17:52:52+03:00", "olay": "basla", "id": "mot-kos-25", "zorla": null}
 {"zaman": "2026-11-27T17:55:14+03:00", "olay": "bitti", "id": "mot-kos-25", "kanit": "kos.paket kök: satırı ekledi (kok_satiri: proje kökü + yh --kok); test_paket_proje_kokunu_tasir; 451 test OK, ruff+mypy temiz", "tur": ["test"], "dogrulama": 0, "komutlar": null}
 {"zaman": "2026-11-27T17:55:18+03:00", "olay": "kos_kaydet", "id": "mot-kos-25", "sonuc": "tamam", "ozet": "durum: bitti", "arac": 8, "token": 183589}
+{"zaman": "2026-11-27T17:55:18+03:00", "olay": "kos_commit", "id": "mot-kos-25", "sha": "6788d13", "dosya": 12}
+{"zaman": "2026-11-27T17:55:18+03:00", "olay": "kos_sur_tur", "id": "mot-kos-25", "sonuc": "TAMAM"}
+{"zaman": "2026-11-27T17:55:18+03:00", "olay": "basla", "id": "mot-srg-1a", "zorla": null}
+{"zaman": "2026-11-27T17:57:18+03:00", "olay": "bitti", "id": "mot-srg-1a", "kanit": "sorgu.py + cli 'yh sorgula tara|paket|bulgu|uygula|durum' (tara/uygula 1b/1e'ye kadar 'henüz yok'), commands/yh-sorgula.md, reference/sorgula.md, TASARIM §27; tests/test_sorgu.py 4/4; tam takım 455 OK; ruff+mypy temiz", "tur": ["test"], "dogrulama": 0, "komutlar": null}
+{"zaman": "2026-11-27T17:57:21+03:00", "olay": "kos_kaydet", "id": "mot-srg-1a", "sonuc": "tamam", "ozet": "durum: bitti", "arac": 11, "token": 393092}

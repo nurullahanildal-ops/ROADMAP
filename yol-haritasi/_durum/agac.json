@@ -338,9 +338,9 @@
  "sunum": {
   "proje": {
    "ad": "yol-haritasi",
-   "biten": 190,
+   "biten": 191,
    "toplam": 214,
-   "yuzde": 88
+   "yuzde": 89
   },
   "simdi": {
    "kod": "YAY-HER-1d",
@@ -3365,9 +3365,9 @@
       "kod": "MOT-SRG",
       "ad": "Sorgu",
       "not": "Sorgu.md",
-      "biten": 1,
+      "biten": 2,
       "toplam": 8,
-      "yuzde": 12,
+      "yuzde": 25,
       "simdi": false,
       "maddeler": [
        {
@@ -3381,9 +3381,9 @@
         "kilometre": "",
         "bagimli": [],
         "simdi": false,
-        "biten": 1,
+        "biten": 2,
         "toplam": 8,
-        "yuzde": 12,
+        "yuzde": 25,
         "alt": [
          {
           "kod": "MOT-SRG-1a",
@@ -3391,14 +3391,14 @@
           "numara": "1a",
           "baslik": "Komut yüzeyi: yh sorgula tara|paket|bulgu|uygula|durum, commands/yh-sorgula.md, reference/sorgula.md, TASARIM §27",
           "sade": "",
-          "durum": "bekliyor",
+          "durum": "bitti",
           "havuz": false,
           "kilometre": "",
           "bagimli": [],
           "simdi": false,
-          "biten": 0,
+          "biten": 1,
           "toplam": 1,
-          "yuzde": 0,
+          "yuzde": 100,
           "alt": []
          },
          {
@@ -4520,9 +4520,9 @@
       ]
      }
     ],
-    "biten": 190,
+    "biten": 191,
     "toplam": 214,
-    "yuzde": 88,
+    "yuzde": 89,
     "simdi": true
    }
   ]

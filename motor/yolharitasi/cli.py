@@ -278,6 +278,11 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("--oturum", default="", help="sonraki / yurut: bu sohbetin modeli (opus | sonnet | haiku)")
     k.add_argument("--grupla", type=int, default=1, help="sonraki: eş maddeleri tek pakette topla (en çok N; 1 = tek)")
     k.add_argument("--zorla", action="store_true", help="devret: önceki sürücü bitti kaydı olmasa da başlat")
+    k = alt.add_parser("sorgula", help="yanlış kararı kod yazılmadan yakala (§27)")
+    k.add_argument("eylem", choices=("tara", "paket", "bulgu", "uygula", "durum"), nargs="?", default="durum")
+    k.add_argument("--ajan", action="store_true", help="paket: alt ajan istemi olarak ver")
+    k.add_argument("--dosya", default="", help="bulgu: ajan çıktısı dosyası (yoksa stdin)")
+    k.add_argument("--ikinci", default="", help="bulgu: ikinci tur çıktı dosyası")
     alt.add_parser("durum-satiri", help="statusLine için tek satır: kos canlı durumu ya da yüzde + sıradaki (F-0008)")
     k = alt.add_parser("hat", help="başlangıç hattı: aşamalar + kod kapısı (F-0001)")
     eylemler = ["kur", "durum", "skill", "benzer", "indirme", "dallar", "kararlar", "test", "hesap", "risk", "maddeler"]
@@ -413,6 +418,14 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
             oz = faz.uygula(ayar, Path(a.dosya), a.kuru)
             kms = oz["kilometre"]
             print(f"{'kuru: ' if a.kuru else ''}{len(kms)} kilometre, {oz['madde']} madde · {', '.join(kms)}")
+    elif a.komut == "sorgula":
+        from . import sorgu
+
+        girdi = ""
+        if a.eylem == "bulgu":
+            girdi = Path(a.dosya).read_text(encoding="utf-8") if a.dosya else sys.stdin.read()
+        ikinci = Path(a.ikinci).read_text(encoding="utf-8") if a.ikinci else None
+        print(sorgu.calistir(ayar, Harita.yukle(ayar), a.eylem, ajan=a.ajan, girdi=girdi, ikinci=ikinci))
     elif a.komut == "durum-satiri":
         from . import kos
 

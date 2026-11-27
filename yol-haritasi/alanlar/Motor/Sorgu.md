@@ -9,8 +9,9 @@ Amaç: Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala: motor ta
 
 - [ ] **1** yh-sorgula: yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala; mekanik düzelt, anlamı kişiye sor (F-0009) [id:: mot-srg-1] ^mot-srg-1
   - kaynak:: [[F-0009 yh-sorgula yanlış kararı kod yazılmadan yakala]]
-  - [ ] **1a** Komut yüzeyi: yh sorgula tara|paket|bulgu|uygula|durum, commands/yh-sorgula.md, reference/sorgula.md, TASARIM §27 [id:: mot-srg-1a] ^mot-srg-1a
+  - [x] **1a** Komut yüzeyi: yh sorgula tara|paket|bulgu|uygula|durum, commands/yh-sorgula.md, reference/sorgula.md, TASARIM §27 [id:: mot-srg-1a] ^mot-srg-1a
     - kaynak:: [[F-0009 yh-sorgula yanlış kararı kod yazılmadan yakala]]
+    - kanit:: sorgu.py + cli 'yh sorgula tara|paket|bulgu|uygula|durum' (tara/uygula 1b/1e'ye kadar 'henüz yok'), commands/yh-sorgula.md, reference/sorgula.md, TASARIM §27; tests/test_sorgu.py 4/4; tam takım 455 OK; ruff+mypy temiz
   - [ ] **1b** Motor taraması: A–I geçişleri, önem, en çok 50 bulgu, _durum/sorgu.json + sorgu olayı (test) [id:: mot-srg-1b] ^mot-srg-1b
     - kaynak:: [[F-0009 yh-sorgula yanlış kararı kod yazılmadan yakala]]
   - [x] **1c** Anlam paketi + mercekler: yük taşıyan seçim ≤ 4 KB; amaç uyumu, ön-ölüm, varsayım saldırısı; alt ajan; kanıtsız bulgu düşer [id:: mot-srg-1c] ^mot-srg-1c
