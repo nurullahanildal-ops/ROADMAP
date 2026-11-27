@@ -464,9 +464,9 @@
  "sunum": {
   "proje": {
    "ad": "yol-haritasi",
-   "biten": 271,
+   "biten": 272,
    "toplam": 289,
-   "yuzde": 93
+   "yuzde": 94
   },
   "simdi": {
    "kod": "YAY-HER-1d",
@@ -3134,9 +3134,9 @@
       "kod": "MOT-HRT",
       "ad": "Harita 5 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol",
       "not": "Harita 5 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol.md",
-      "biten": 4,
+      "biten": 5,
       "toplam": 9,
-      "yuzde": 44,
+      "yuzde": 55,
       "simdi": false,
       "maddeler": [
        {
@@ -3150,9 +3150,9 @@
         "kilometre": "",
         "bagimli": [],
         "simdi": false,
-        "biten": 4,
+        "biten": 5,
         "toplam": 9,
-        "yuzde": 44,
+        "yuzde": 55,
         "alt": [
          {
           "kod": "MOT-HRT-13a",
@@ -3194,16 +3194,16 @@
           "numara": "13c",
           "baslik": "Üst şerit: durum ve dal seçicisi, kelimeli renk anahtarı, tema, gece sürücüsü hapı",
           "sade": "Üstte durum, renkler ve gece koşusu görünür.",
-          "durum": "bekliyor",
+          "durum": "bitti",
           "havuz": false,
           "kilometre": "",
           "bagimli": [
            "MOT-HRT-13b"
           ],
           "simdi": false,
-          "biten": 0,
+          "biten": 1,
           "toplam": 1,
-          "yuzde": 0,
+          "yuzde": 100,
           "alt": []
          },
          {
@@ -6265,9 +6265,9 @@
       ]
      }
     ],
-    "biten": 271,
+    "biten": 272,
     "toplam": 289,
-    "yuzde": 93,
+    "yuzde": 94,
     "simdi": true
    }
   ]

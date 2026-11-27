@@ -2262,3 +2262,11 @@
 {"zaman": "2026-11-28T01:15:54+03:00", "olay": "basla", "id": "mot-kos-37e", "zorla": null, "oturum": null}
 {"zaman": "2026-11-28T01:18:34+03:00", "olay": "bitti", "id": "mot-kos-37e", "kanit": "harita/kokpit.js istekSatiri: sorun, soru, hata satırında düğme + istek durumu; extension.js isteKomutu yh iste çağırır; cli _iste harita.json yeniler (istekler); tests/test_harita_iste.py 7 test, tam takım 723 OK, ruff ve mypy temiz", "tur": ["test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
 {"zaman": "2026-11-28T01:18:38+03:00", "olay": "kos_kaydet", "id": "mot-kos-37e", "sonuc": "tamam", "ozet": "durum: bitti", "arac": 20, "token": 872003}
+{"zaman": "2026-11-28T01:18:38+03:00", "olay": "kos_commit", "id": "mot-kos-37e", "sha": "a2083d8", "dosya": 17}
+{"zaman": "2026-11-28T01:18:38+03:00", "olay": "kos_sur_tur", "id": "mot-kos-37e", "sonuc": "TAMAM"}
+{"zaman": "2026-11-28T01:18:38+03:00", "olay": "kos_sur_bitti", "neden": "motor kodu değişti: sürücü yeni süreçte yeniden başlıyor"}
+{"zaman": "2026-11-28T01:18:38+03:00", "olay": "kos_devret", "pid": 39240, "azami": 48, "kip": "gece"}
+{"zaman": "2026-11-28T01:18:38+03:00", "olay": "kos_sur_basla", "kip": "gece"}
+{"zaman": "2026-11-28T01:18:39+03:00", "olay": "basla", "id": "mot-hrt-13c", "zorla": null, "oturum": null}
+{"zaman": "2026-11-28T01:20:44+03:00", "olay": "bitti", "id": "mot-hrt-13c", "kanit": "harita/kokpit.js ustSerit(v, z): Durum ve Dal seçicileri (f-durum, f-dal, seçili değer süzgeçten), kelimeli renk anahtarı, Tema düğmesi, 'Gece sürücüsü: Canlı/Durdu · madde' hapı; harita.html seçici değişince pano ve süzgeç yeniden çizilir; tests/test_harita_yerlesim.py +2 test; 725 test OK, ruff+mypy temiz", "tur": ["test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-28T01:20:52+03:00", "olay": "kos_kaydet", "id": "mot-hrt-13c", "sonuc": "tamam", "ozet": "durum: bitti", "arac": 13, "token": 608494}

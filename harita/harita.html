@@ -96,7 +96,7 @@ details.hat>summary{list-style:none;display:flex;flex-wrap:wrap;gap:8px 12px;ali
     var y0 = window.scrollY || 0;
     son = v;
     document.getElementById("suzgec").innerHTML = window.suzgecHtml(v, suz);
-    document.getElementById("kok").innerHTML = window.yerlesimHtml(v);
+    document.getElementById("kok").innerHTML = window.yerlesimHtml(v, suz);
     yolCiz();
     isaretle();
     durumUygula();
@@ -123,6 +123,7 @@ details.hat>summary{list-style:none;display:flex;flex-wrap:wrap;gap:8px 12px;ali
     else if (t.classList.contains("f-dal")) suz.dal = t.value;
     else return;
     yolCiz();
+    if (t.tagName === "SELECT" && son) { document.getElementById("suzgec").innerHTML = window.suzgecHtml(son, suz); document.getElementById("kok").innerHTML = window.yerlesimHtml(son, suz); durumUygula(); }
   });
   document.addEventListener("click", function (e) {
     var t = e.target, c = document.getElementById("cekmece");

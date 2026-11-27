@@ -44,6 +44,25 @@ class Yerlesim(unittest.TestCase):
         for parca in ('class="ust"', 'class="kartlar"', 'id="ayrinti"', 'class="alt-serit"', "Tamamlanan", "Canlı", "MOT-1"):
             self.assertIn(parca, h)
 
+    def test_ust_serit_13c(self) -> None:
+        h = self.html()
+        parcalar = (
+            'class="f-durum"', 'class="f-dal"', "Soru bekleyen", "Motor (1/4)",
+            'class="tema"', "Gece sürücüsü: Canlı", "yh/gece")
+        for parca in parcalar:
+            self.assertIn(parca, h)
+
+    def test_ust_serit_secili_suzgec(self) -> None:
+        kod = (
+            "const {yerlesimHtml}=require(process.argv[1]);"
+            "process.stdout.write(yerlesimHtml(JSON.parse(require('fs').readFileSync(0,'utf8')),{durum:'?',dal:'Motor'}))"
+        )
+        r = subprocess.run(
+            [NODE, "-e", kod, str(JS)], input=json.dumps(VERI), capture_output=True, text=True, encoding="utf-8", check=True
+        )
+        self.assertIn('value="?" selected', r.stdout)
+        self.assertIn('value="Motor" selected', r.stdout)
+
     def test_metin_kacirilir(self) -> None:
         self.assertNotIn("<b>?", self.html())
 
@@ -51,7 +70,7 @@ class Yerlesim(unittest.TestCase):
         s = (KOK / "harita" / "harita.html").read_text(encoding="utf-8")
         self.assertIn('data-sekme="pano"', s)
         self.assertIn('data-sekme="metro"', s)
-        self.assertIn("yerlesimHtml", s)
+        self.assertIn("yerlesimHtml(v, suz)", s)
 
 
 if __name__ == "__main__":

@@ -190,18 +190,25 @@ function kokpitHtml(veri) {
 }
 
 // Yerleşim (MOT-HRT-13b): üst şerit, altı kart ızgarası, sağ ayrıntı, alt şerit. Metro görünümü ayrı sekmede kalır.
-function ustSerit(v) {
-  var s = v.serit || {}, c = v.durum_cubugu || {}, su = s.surucu || {};
-  var dal = '<span class="dal">' + esc(s.dal || "") + "</span>";
-  var dallar = (s.dallar || []).map(function (d) {
-    return "<option>" + esc(d.ad) + " (" + d.biten + "/" + d.toplam + ")</option>";
-  }).join("");
+function ustSerit(v, z) {
+  var s = v.serit || {}, c = v.durum_cubugu || {}, su = s.surucu || {}, f = z || {};
+  var dal = '<span class="dal" title="Git dalı">' + esc(s.dal || "") + "</span>";
+  function sec(sinif, etiket, hepsi, deger, secenekler) {
+    return '<select class="' + sinif + '" aria-label="' + etiket + '"><option value="">' + hepsi + "</option>" +
+      secenekler.map(function (o) {
+        return '<option value="' + esc(o[0]) + '"' + (o[0] === deger ? " selected" : "") + ">" + esc(o[1]) + "</option>";
+      }).join("") + "</select>";
+  }
+  var durumlar = Object.keys(DURUMAD).map(function (k) { return [k, DURUMAD[k]]; });
+  var dallar = (s.dallar || []).map(function (d) { return [d.ad, d.ad + " (" + d.biten + "/" + d.toplam + ")"]; });
   var renk = (s.renkler || []).map(function (r) {
     return '<span class="renk r-' + esc(r.kod) + '"><i></i>' + esc(r.ad) + " <b>" + r.sayi + "</b></span>";
   }).join("");
-  var hap = '<span class="hap ' + (su.canli ? "canli" : "durdu") + '">' + (su.canli ? "Canlı" : "Durdu") + (su.madde ? " · " + esc(su.madde) : "") + "</span>";
-  return '<header class="ust">' + dal + '<select class="dalsec" aria-label="Dal">' + dallar + "</select>" +
-    '<span class="renkler">' + renk + "</span>" + hap + (c.metin ? '<span class="sade">' + esc(c.metin) + "</span>" : "") + "</header>";
+  var hap = '<span class="hap ' + (su.canli ? "canli" : "durdu") + '" title="Gece sürücüsü">Gece sürücüsü: ' + (su.canli ? "Canlı" : "Durdu") + (su.madde ? " · " + esc(su.madde) : "") + "</span>";
+  return '<header class="ust">' + dal + sec("f-durum", "Durum", "Tüm durumlar", f.durum || "", durumlar) +
+    sec("f-dal", "Dal", "Tüm dallar", f.dal || "", dallar) +
+    '<span class="renkler" aria-label="Renk anahtarı">' + renk + '</span><button type="button" class="tema" title="Açık / koyu tema">Tema</button>' + hap +
+    (c.metin ? '<span class="sade">' + esc(c.metin) + "</span>" : "") + "</header>";
 }
 
 function altSerit(v) {
@@ -220,10 +227,10 @@ function altSerit(v) {
   return '<footer class="alt-serit">' + b("Son 7 gün", gun) + b("Son kararlar", kar) + b("Gece raporu", gece) + b("Limitler", lim) + "</footer>";
 }
 
-function yerlesimHtml(veri) {
+function yerlesimHtml(veri, z) {
   var v = veri || {}, p = v.pano || {};
   var kartlar = [kaldik(p, v), sirada(p), beklenen(p, v), sorunlar(v), hatalar(v), bitis(p)].join("");
-  return ustSerit(v) + '<div class="yerlesim"><main class="kartlar">' + basla(v) + kartlar +
+  return ustSerit(v, z) + '<div class="yerlesim"><main class="kartlar">' + basla(v) + kartlar +
     '</main><aside class="ayrinti" id="ayrinti"><p class="sade">Bir maddeye tıkla: ayrıntısı burada açılır.</p></aside></div>' + altSerit(v);
 }
 

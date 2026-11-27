@@ -19,10 +19,11 @@ kod: MOT-HRT
     - sade:: Panel yeni düzene geçer, eski metro görünümü sekmede kalır.
     - efor:: sonnet-medium
     - kanit:: harita/kokpit.js yerlesimHtml (üst şerit, altı kart, sağ ayrıntı, alt şerit); harita.html Pano/Metro sekmeleri, sekme durumu saklanır; tests/test_harita_yerlesim.py; 675 test OK, ruff+mypy temiz
-  - [ ] **13c** Üst şerit: durum ve dal seçicisi, kelimeli renk anahtarı, tema, gece sürücüsü hapı [id:: mot-hrt-13c] [dependsOn:: mot-hrt-13b] ^mot-hrt-13c
+  - [x] **13c** Üst şerit: durum ve dal seçicisi, kelimeli renk anahtarı, tema, gece sürücüsü hapı [id:: mot-hrt-13c] [dependsOn:: mot-hrt-13b] ^mot-hrt-13c
     - kaynak:: [[F-0015 Harita paneli görseldeki pano düzeninde üst şerit, altı kart]]
     - sade:: Üstte durum, renkler ve gece koşusu görünür.
     - efor:: sonnet-medium
+    - kanit:: harita/kokpit.js ustSerit(v, z): Durum ve Dal seçicileri (f-durum, f-dal, seçili değer süzgeçten), kelimeli renk anahtarı, Tema düğmesi, 'Gece sürücüsü: Canlı/Durdu · madde' hapı; harita.html seçici değişince pano ve süzgeç yeniden çizilir; tests/test_harita_yerlesim.py +2 test; 725 test OK, ruff+mypy temiz
   - [x] **13d** Kartlar 1: nerede kaldık + Sürdür, sırada 5, senden beklenen Onayla / Reddet + gece dalı İncele [id:: mot-hrt-13d] [dependsOn:: mot-hrt-13b] ^mot-hrt-13d
     - kaynak:: [[F-0015 Harita paneli görseldeki pano düzeninde üst şerit, altı kart]]
     - sade:: Nerede kalındığı, sıradaki işler ve kişiden beklenenler kartta durur.
