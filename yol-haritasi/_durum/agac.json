@@ -18,7 +18,7 @@
    "y": 180,
    "duzey": 1,
    "kod": "",
-   "renk": "3"
+   "renk": "4"
   },
   {
    "id": "k0a0",
@@ -218,7 +218,7 @@
    "y": 360,
    "duzey": 2,
    "kod": "",
-   "renk": "3"
+   "renk": "4"
   },
   {
    "id": "k0a20",
@@ -228,7 +228,7 @@
    "y": 360,
    "duzey": 2,
    "kod": "",
-   "renk": "3"
+   "renk": "4"
   },
   {
    "id": "k0a21",
@@ -464,7 +464,7 @@
  "sunum": {
   "proje": {
    "ad": "yol-haritasi",
-   "biten": 278,
+   "biten": 280,
    "toplam": 289,
    "yuzde": 96
   },
@@ -4455,9 +4455,9 @@
       "kod": "MOT-KOS",
       "ad": "Plan yürütücü 6 — Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek",
       "not": "Plan yürütücü 6 — Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek.md",
-      "biten": 16,
+      "biten": 17,
       "toplam": 17,
-      "yuzde": 94,
+      "yuzde": 100,
       "simdi": false,
       "maddeler": [
        {
@@ -4660,14 +4660,14 @@
         "numara": "36",
         "baslik": "Kişi yokken koşu: yh-kos sürücüyü başlatır, kişi dönünce durur; yh-gece gece koşusu",
         "sade": "Kişi yokken işler kendiliğinden ilerler.",
-        "durum": "bekliyor",
+        "durum": "bitti",
         "havuz": false,
         "kilometre": "",
         "bagimli": [],
         "simdi": false,
-        "biten": 6,
+        "biten": 7,
         "toplam": 7,
-        "yuzde": 85,
+        "yuzde": 100,
         "alt": [
          {
           "kod": "MOT-KOS-36a",
@@ -4781,7 +4781,7 @@
           "numara": "36g",
           "baslik": "Uçtan uca test: dur isteği, kişi dönüşü, gece kipi limit beklemesi, bekçi",
           "sade": "İki koşu da tek testte denenir.",
-          "durum": "bekliyor",
+          "durum": "bitti",
           "havuz": false,
           "kilometre": "",
           "bagimli": [
@@ -4791,9 +4791,9 @@
            "MOT-KOS-36f"
           ],
           "simdi": false,
-          "biten": 0,
+          "biten": 1,
           "toplam": 1,
-          "yuzde": 0,
+          "yuzde": 100,
           "alt": []
          }
         ]
@@ -4804,9 +4804,9 @@
       "kod": "MOT-KOS",
       "ad": "Plan yürütücü 7 — Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek",
       "not": "Plan yürütücü 7 — Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek.md",
-      "biten": 5,
+      "biten": 6,
       "toplam": 6,
-      "yuzde": 83,
+      "yuzde": 100,
       "simdi": false,
       "maddeler": [
        {
@@ -4815,14 +4815,14 @@
         "numara": "37",
         "baslik": "Claude'a sor: panel satırından istek, koşu çözer",
         "sade": "Paneldeki bir sorun ya da hata tek düğmeyle Claude'a çözdürülür.",
-        "durum": "bekliyor",
+        "durum": "bitti",
         "havuz": false,
         "kilometre": "",
         "bagimli": [],
         "simdi": false,
-        "biten": 5,
+        "biten": 6,
         "toplam": 6,
-        "yuzde": 83,
+        "yuzde": 100,
         "alt": [
          {
           "kod": "MOT-KOS-37a",
@@ -4920,7 +4920,7 @@
           "numara": "37f",
           "baslik": "Uçtan uca test: hata satırından istek, sürücü alır, madde kapanır, panel durumu",
           "sade": "Bütün döngü tek testte denenir.",
-          "durum": "bekliyor",
+          "durum": "bitti",
           "havuz": false,
           "kilometre": "",
           "bagimli": [
@@ -4929,9 +4929,9 @@
            "MOT-KOS-37e"
           ],
           "simdi": false,
-          "biten": 0,
+          "biten": 1,
           "toplam": 1,
-          "yuzde": 0,
+          "yuzde": 100,
           "alt": []
          }
         ]
@@ -6265,7 +6265,7 @@
       ]
      }
     ],
-    "biten": 278,
+    "biten": 280,
     "toplam": 289,
     "yuzde": 96,
     "simdi": true

@@ -2307,3 +2307,15 @@
 {"zaman": "2026-11-28T01:34:31+03:00", "olay": "bitti", "id": "mot-kos-35f", "kanit": "test 741/741 OK (yeni tests/test_kos_soru_uctan_uca.py: soru, atla, bağımsız biter, DUR '1 madde atlandı', cevap öne girer, bağlı açılır) · ruff, mypy temiz · dosya: tests/test_kos_soru_uctan_uca.py", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
 {"zaman": "2026-11-28T01:34:31+03:00", "olay": "otomatik_bitti", "id": "mot-kos-35"}
 {"zaman": "2026-11-28T01:34:35+03:00", "olay": "kos_kaydet", "id": "mot-kos-35f", "sonuc": "tamam", "ozet": "durum: bitti", "arac": 10, "token": 296950}
+{"zaman": "2026-11-28T01:34:35+03:00", "olay": "kos_commit", "id": "mot-kos-35f", "sha": "06a92e1", "dosya": 12}
+{"zaman": "2026-11-28T01:34:35+03:00", "olay": "kos_sur_tur", "id": "mot-kos-35f", "sonuc": "TAMAM"}
+{"zaman": "2026-11-28T01:34:35+03:00", "olay": "basla", "id": "mot-kos-36g", "zorla": null, "oturum": null}
+{"zaman": "2026-11-28T01:36:53+03:00", "olay": "bitti", "id": "mot-kos-36g", "kanit": "tests/test_kos_dur_gece_uctan_uca.py 1/1: gece limit bekleme + dur yok sayma, bekçi başlatır/başlatmaz, kos dur isteği, kişi dönüşü; tam takım 742 OK, ruff temiz", "tur": ["test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-28T01:36:53+03:00", "olay": "otomatik_bitti", "id": "mot-kos-36"}
+{"zaman": "2026-11-28T01:36:57+03:00", "olay": "kos_kaydet", "id": "mot-kos-36g", "sonuc": "tamam", "ozet": "durum: bitti", "arac": 16, "token": 536220}
+{"zaman": "2026-11-28T01:36:57+03:00", "olay": "kos_commit", "id": "mot-kos-36g", "sha": "40f0ced", "dosya": 1}
+{"zaman": "2026-11-28T01:36:57+03:00", "olay": "kos_sur_tur", "id": "mot-kos-36g", "sonuc": "TAMAM"}
+{"zaman": "2026-11-28T01:36:57+03:00", "olay": "basla", "id": "mot-kos-37f", "zorla": null, "oturum": null}
+{"zaman": "2026-11-28T01:38:59+03:00", "olay": "bitti", "id": "mot-kos-37f", "kanit": "tests/test_istek_uctan_uca.py 1/1: iste hata, sürücü alır, paket, bitti, panel durumu; tam takım 743 OK; ruff temiz", "tur": ["test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-28T01:38:59+03:00", "olay": "otomatik_bitti", "id": "mot-kos-37"}
+{"zaman": "2026-11-28T01:39:03+03:00", "olay": "kos_kaydet", "id": "mot-kos-37f", "sonuc": "tamam", "ozet": "durum: bitti", "arac": 9, "token": 290039}

@@ -35,12 +35,13 @@ kod: MOT-KOS
   - sade:: Gece koşusu çökerse kendiliğinden yeniden başlar.
   - efor:: sonnet-medium
   - kanit:: test 710/710; ruff, mypy temiz; dosya: motor/yolharitasi/kos.py (bekci); dosya: motor/yolharitasi/cli.py; dosya: tests/test_kos_kip.py
-- [ ] **36g** Uçtan uca test: dur isteği, kişi dönüşü, gece kipi limit beklemesi, bekçi [id:: mot-kos-36g] [dependsOn:: mot-kos-36c, mot-kos-36d, mot-kos-36e, mot-kos-36f] ^mot-kos-36g
+- [x] **36g** Uçtan uca test: dur isteği, kişi dönüşü, gece kipi limit beklemesi, bekçi [id:: mot-kos-36g] [dependsOn:: mot-kos-36c, mot-kos-36d, mot-kos-36e, mot-kos-36f] ^mot-kos-36g
   - ust:: mot-kos-36
   - kaynak:: [[F-0017 Kişi yokken kendi kendine ilerleyen koşu yh-kos sürücüyü başlatır]]
   - sade:: İki koşu da tek testte denenir.
   - efor:: sonnet-medium
-- [ ] **37** Claude'a sor: panel satırından istek, koşu çözer [id:: mot-kos-37] ^mot-kos-37
+  - kanit:: tests/test_kos_dur_gece_uctan_uca.py 1/1: gece limit bekleme + dur yok sayma, bekçi başlatır/başlatmaz, kos dur isteği, kişi dönüşü; tam takım 742 OK, ruff temiz
+- [x] **37** Claude'a sor: panel satırından istek, koşu çözer [id:: mot-kos-37] ^mot-kos-37
   - kaynak:: [[F-0018 Claude'a sor düğmeleri sorun, soru ve hata satırından çözüm üret]]
   - sade:: Paneldeki bir sorun ya da hata tek düğmeyle Claude'a çözdürülür.
   - efor:: sonnet-medium
@@ -69,7 +70,8 @@ kod: MOT-KOS
     - sade:: Panelde her satırda düğme ve isteğin durumu görünür.
     - efor:: sonnet-medium
     - kanit:: harita/kokpit.js istekSatiri: sorun, soru, hata satırında düğme + istek durumu; extension.js isteKomutu yh iste çağırır; cli _iste harita.json yeniler (istekler); tests/test_harita_iste.py 7 test, tam takım 723 OK, ruff ve mypy temiz
-  - [ ] **37f** Uçtan uca test: hata satırından istek, sürücü alır, madde kapanır, panel durumu [id:: mot-kos-37f] [dependsOn:: mot-kos-37c, mot-kos-37d, mot-kos-37e] ^mot-kos-37f
+  - [x] **37f** Uçtan uca test: hata satırından istek, sürücü alır, madde kapanır, panel durumu [id:: mot-kos-37f] [dependsOn:: mot-kos-37c, mot-kos-37d, mot-kos-37e] ^mot-kos-37f
     - kaynak:: [[F-0018 Claude'a sor düğmeleri sorun, soru ve hata satırından çözüm üret]]
     - sade:: Bütün döngü tek testte denenir.
     - efor:: sonnet-medium
+    - kanit:: tests/test_istek_uctan_uca.py 1/1: iste hata, sürücü alır, paket, bitti, panel durumu; tam takım 743 OK; ruff temiz
