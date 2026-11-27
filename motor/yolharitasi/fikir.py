@@ -219,6 +219,13 @@ def dogrula(ayar: Ayar, fid: str, getir: Getirici | None = None, ag: str | None 
             eksik.append(f"{d.ad}: karar {' | '.join(KARARLAR)} olmalı ({d.karar})")
         if d.karar in ("kullan", "uyarla") and (not d.lisans or d.lisans in ("?", "-")):
             eksik.append(f"{d.ad}: lisans satırı yok")
+    _, taslak_maddeler = taslak_oku(k)
+    if k.dolu("Yapı taslağı"):
+        for t in taslak_maddeler:
+            if not t.alt:
+                eksik.append(f"Yapı taslağı: `{t.numara} {t.baslik}` alt maddesiz (alan › madde › alt madde)")
+        if not taslak_maddeler:
+            eksik.append("Yapı taslağı: madde yok (alan › madde › alt madde)")
     yol = k.secilen_yol().lower()
     if ("yaz" in yol or "yeni yapı" in yol) and not k.dolu("Neden hazırı değil"):
         eksik.append("yazılacak: `Neden hazırı değil` gerekçesi yok")

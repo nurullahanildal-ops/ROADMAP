@@ -61,8 +61,9 @@ Amaç: sorgulama beyni, devir kartı, dosya yeri ve fikir hattı (§8–§10, §
   - [x] **4b** Çok işli not bölünür: her iş ayrı fikir ya da var olan maddeye ek; bölme kişiye tek soru [id:: mot-bey-4b] ^mot-bey-4b
     - kaynak:: [[F-0007 Fikir süreci plan mode'da araştır, sor, dallara bö]]
     - kanit:: test 379/379 tam takım OK (ilk koşuda tmp g.log kilidi, ikincide temiz); ruff temiz; yh-fikir.md 1b, reference/fikir.md, TASARIM §21.1 çok işli not bölme + test_yh_fikir_cok_isli_not_boler
-  - [ ] **4c** Yapı taslağı zorunlu: alan › madde › alt madde; fikir dogrula alt maddesiz taslağı reddeder (test) [id:: mot-bey-4c] ^mot-bey-4c
+  - [x] **4c** Yapı taslağı zorunlu: alan › madde › alt madde; fikir dogrula alt maddesiz taslağı reddeder (test) [id:: mot-bey-4c] ^mot-bey-4c
     - kaynak:: [[F-0007 Fikir süreci plan mode'da araştır, sor, dallara bö]]
+    - kanit:: test: 380 test OK (yeni test_alt_maddesiz_taslak_reddedilir); ruff + mypy temiz
   - [ ] **4d** Araştırmadan sonra son soru turu: bulgular seçenek olur (kullan / uyarla / kendimiz), en çok 4 soru [id:: mot-bey-4d] ^mot-bey-4d
     - kaynak:: [[F-0007 Fikir süreci plan mode'da araştır, sor, dallara bö]]
   - [ ] **4e** Görünürlük: yh sor fikirler yerleştiği maddeleri ve ilerlemeyi (k/n bitti) basar; /yh-fikir sonu da (test) [id:: mot-bey-4e] ^mot-bey-4e

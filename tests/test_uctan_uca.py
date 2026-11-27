@@ -23,7 +23,7 @@ KART = {
     "## Sorgular\n": "## Sorgular\n\n- speech to text notes\n",
     "## Seçilen yol\n": "## Seçilen yol\n\nKendimiz yazarız, yerel model.\n",
     "## Neden hazırı değil\n": "## Neden hazırı değil\n\nAdayların hiçbiri yerel çalışmıyor.\n",
-    "## Yapı taslağı\n": "## Yapı taslağı\n\n- 1 Ses kaydı\n",
+    "## Yapı taslağı\n": "## Yapı taslağı\n\n- 1 Ses kaydı\n  - 1a Kayıt al\n",
     "## Etki\n": "## Etki\n\nYeni proje, etki yok.\n",
 }
 DEPOLAR = "".join(f"| ornek/depo{i} | 10 | 2026-01 | MIT | Python | 1 | reddet | örnek |\n" for i in range(1, 6))

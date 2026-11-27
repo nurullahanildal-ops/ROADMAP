@@ -77,6 +77,16 @@ class FikirTesti(KasaTesti):
         self.assertIn("depo yok (uydurma?): hayal/depo", r["eksik"])
         self.assertEqual(r["durum"], "arastiriliyor")
 
+    def test_alt_maddesiz_taslak_reddedilir(self) -> None:
+        self.izinli()
+        k = fikir.ac(self.ayar, "Alt maddesiz", boyut="S")
+        kart_doldur(k.yol, IKI_DEPO)
+        t = k.yol.read_text(encoding="utf-8").replace("  - 4a Durum rengi\n  - 4b Durum metni\n", "")
+        k.yol.write_text(t, encoding="utf-8", newline="\n")
+        r = fikir.dogrula(self.ayar, "F-0001", getir=sahte_github)
+        self.assertTrue(any("alt maddesiz" in e for e in r["eksik"]))
+        self.assertEqual(r["durum"], "arastiriliyor")
+
     def test_depo_sayisi_lisans_gerekce(self) -> None:
         self.izinli()
         k = fikir.ac(self.ayar, "Orta boy", boyut="M")
