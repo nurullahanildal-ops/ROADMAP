@@ -1,6 +1,7 @@
 """yh'yi kullanıcı düzeyine kur (VS Code'da /plugin yok): komutlar (yh, yh-fikir, yh-kos), skill'ler, kancalar.
 
-Var olan dosyanın üstüne yazmaz, atlar (güncel kopya için önce kişi eski dosyayı kaldırır). Kancalar yalnız eksikse eklenir.
+Var olan dosyanın üstüne yazmaz, atlar; eski (depodakinden farklı) dosyayı güncellemeyi ve depoda olmayan
+yh dosyasını kaldırmayı sorar (sor yoksa yalnız bildirir). Kancalar yalnız eksikse eklenir.
 """
 
 import json
@@ -27,6 +28,54 @@ def uyarla(metin: str, yh: str = YH) -> str:
     )
 
 
+def beklenen(depo: Path = DEPO) -> dict[str, str]:
+    """Kurulu olması gereken dosyalar: `~/.claude`a göre göreli yol (posix) -> uyarlanmış metin."""
+    yh = f"py -3.12 {depo.as_posix()}/yh.py"
+    sonuc: dict[str, str] = {}
+    for ad in ("yh", "yh-kur"):
+        kaynak = depo / "skills" / ad
+        for p in sorted(kaynak.rglob("*.md")):
+            sonuc[f"skills/{ad}/{p.relative_to(kaynak).as_posix()}"] = uyarla(p.read_text(encoding="utf-8"), yh)
+    for p in sorted((depo / "commands").glob("yh*.md")):
+        sonuc[f"commands/{p.name}"] = p.read_text(encoding="utf-8").replace(
+            "`yh` skill'ini izle", f"`yh` skill'ini izle (komut: `{yh}`)"
+        )
+    return sonuc
+
+
+def durum(depo: Path = DEPO, cl: Path | None = None) -> tuple[list[Path], list[Path], list[Path]]:
+    """Kurulu kopyayı depoyla karşılaştırır: (eksik, eski, fazla). Hiçbir şey yazmaz."""
+    cl = cl or Path.home() / ".claude"
+    bek = beklenen(depo)
+    eksik: list[Path] = []
+    eski: list[Path] = []
+    for rel, metin in bek.items():
+        hedef = cl / rel
+        if not hedef.is_file():
+            eksik.append(hedef)
+        elif hedef.read_text(encoding="utf-8").splitlines() != metin.splitlines():
+            eski.append(hedef)
+    fazla = [p for p in sorted((cl / "commands").glob("yh*.md")) if f"commands/{p.name}" not in bek]
+    for ad in ("yh", "yh-kur"):
+        kok = cl / "skills" / ad
+        fazla += [p for p in sorted(kok.rglob("*")) if p.is_file() and p.relative_to(cl).as_posix() not in bek]
+    return eksik, eski, fazla
+
+
+def kurulu_uyarisi(depo: Path = DEPO, cl: Path | None = None) -> str | None:
+    """`yh saglik` için tek satır: kurulu kopya eski / eksik / fazlaysa. Hiç kurulmamışsa sessiz."""
+    cl = cl or Path.home() / ".claude"
+    if not ((cl / "commands" / "yh.md").is_file() or (cl / "skills" / "yh").is_dir()):
+        return None
+    eksik, eski, fazla = durum(depo, cl)
+    if not (eksik or eski or fazla):
+        return None
+    return (
+        f"kurulu yh kopyası güncel değil ({cl}): {len(eksik)} eksik, {len(eski)} eski, {len(fazla)} fazla "
+        f"(py -3.12 {depo.as_posix()}/kur_kullanici.py)"
+    )
+
+
 def kur(
     depo: Path = DEPO,
     cl: Path | None = None,
@@ -36,24 +85,28 @@ def kur(
     cl = cl or Path.home() / ".claude"
     yh = f"py -3.12 {depo.as_posix()}/yh.py"
     yazilan: list[Path] = []
-    eski: list[Path] = []
-    for ad in ("yh", "yh-kur"):
-        kaynak = depo / "skills" / ad
-        for p in sorted(kaynak.rglob("*.md")):
-            hedef = cl / "skills" / ad / p.relative_to(kaynak)
-            if yaz(hedef, uyarla(p.read_text(encoding="utf-8"), yh)):
-                yazilan.append(hedef)
-    for p in sorted((depo / "commands").glob("yh*.md")):
-        m = p.read_text(encoding="utf-8").replace("`yh` skill'ini izle", f"`yh` skill'ini izle (komut: `{yh}`)")
-        hedef = cl / "commands" / p.name
-        if hedef.is_file() and hedef.read_text(encoding="utf-8").splitlines() != m.splitlines():
-            eski.append(hedef)
-        if yaz(hedef, m):
-            yazilan.append(hedef)
+    bek = beklenen(depo)
+    for rel, metin in bek.items():
+        if yaz(cl / rel, metin):
+            yazilan.append(cl / rel)
+    _, eski, fazla = durum(depo, cl)
     if eski:
-        print("ESKİ komut (depodakinden farklı, üstüne yazılmadı; güncellemek için dosyayı silip yeniden kur):")
+        print("ESKİ komut / skill (depodakinden farklı):")
         for h in eski:
             print("  -", h)
+            if sor is not None and sor(f"Eski: {h} depodakiyle güncellensin mi?"):
+                h.write_text(bek[h.relative_to(cl).as_posix()], encoding="utf-8", newline="\n")
+                print("güncellendi:", h)
+                yazilan.append(h)
+        if sor is None:
+            print("(üstüne yazılmadı; güncellemek için kur_kullanici.py'yi etkileşimli çalıştır)")
+    if fazla:
+        print("FAZLA (depoda yok):")
+        for h in fazla:
+            print("  -", h)
+            if sor is not None and sor(f"Depoda yok: {h} kaldırılsın mı?"):
+                h.unlink()
+                print("kaldırıldı:", h)
     if kancalar:
         ayar = cl / "settings.json"
         d = json.loads(ayar.read_text(encoding="utf-8")) if ayar.is_file() else {}

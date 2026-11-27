@@ -1,7 +1,7 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %92 (238 / 257 yaprak) · güncellendi 2026-11-27T23:21:36+03:00
+yol-haritasi · %92 (239 / 258 yaprak) · güncellendi 2026-11-27T23:32:36+03:00
 
 ▶ **[[Harita 4#^mot-hrt-8b|MOT-HRT-8b]]** Başlangıç hattı, sorgu ve çekirdek maddelerine düz açıklama (MOT-BAS, MOT-SRG, MOT-CEK; ~66 madde) · sırada
   Motor › Harita (4. parça) › 8 › 8b
@@ -19,4 +19,4 @@ yol-haritasi · %92 (238 / 257 yaprak) · güncellendi 2026-11-27T23:21:36+03:00
 
 - [[Harita 2#^mot-hrt-5c|MOT-HRT-5c]] Haritayı aç (yol-haritasi/_durum/Harita.html). Nerede kaldığımızı, sıradaki işi, senden beklenen şeyi, açık sorunları ve hataları buradan söyleyebiliyor musun? Onay mı, hangi kısım eksik?
 
-Biten / iptal yaprak: 244
+Biten / iptal yaprak: 245

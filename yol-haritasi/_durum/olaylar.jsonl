@@ -1832,3 +1832,16 @@
 {"zaman": "2026-11-27T23:21:30+03:00", "olay": "bitti_reddi", "id": "mot-hrt-8a", "neden": "kanıt tanınmadı: commit SHA, `test N/N`, `ölçüm ... sayı`, `dosya: yol`, `fikir: F-NNNN` ya da `kişi: ...` gerekir"}
 {"zaman": "2026-11-27T23:21:36+03:00", "olay": "bitti", "id": "mot-hrt-8a", "kanit": "ölçüm: 62 madde yazıldı, kalan eksik 0", "tur": ["ölçüm"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
 {"zaman": "2026-11-27T23:21:39+03:00", "olay": "kos_kaydet", "id": "mot-hrt-8a", "sonuc": "tamam", "ozet": "durum: bitti", "arac": 12, "token": 460640}
+{"zaman": "2026-11-27T23:21:40+03:00", "olay": "kos_commit", "id": "mot-hrt-8a", "sha": "3db8d7e", "dosya": 22}
+{"zaman": "2026-11-27T23:21:40+03:00", "olay": "kos_sur_tur", "id": "mot-hrt-8a", "sonuc": "TAMAM"}
+{"zaman": "2026-11-27T23:21:40+03:00", "olay": "kos_limit_bekle", "limit": "five_hour", "sifirlanma": 1795811400.0, "hesap": ".claude"}
+{"zaman": "2026-11-27T23:21:40+03:00", "olay": "devir", "model": "sonnet", "sohbet": "AYNI", "siradaki": "mot-hrt-8b"}
+{"zaman": "2026-11-27T23:21:48+03:00", "olay": "ekle", "id": "ekl-kur-5", "ust": null, "bulundu": null}
+{"zaman": "2026-11-27T23:23:20+03:00", "olay": "fikir", "fikir": "F-0015", "kaynak": "kisi"}
+{"zaman": "2026-11-27T23:23:20+03:00", "olay": "fikir", "fikir": "F-0016", "kaynak": "kisi"}
+{"zaman": "2026-11-27T23:23:21+03:00", "olay": "fikir", "fikir": "F-0017", "kaynak": "kisi"}
+{"zaman": "2026-11-27T23:23:21+03:00", "olay": "fikir", "fikir": "F-0018", "kaynak": "kisi"}
+{"zaman": "2026-11-27T23:30:05+03:00", "olay": "basla", "id": "ekl-kur-5", "zorla": null, "oturum": null}
+{"zaman": "2026-11-27T23:32:34+03:00", "olay": "bitti_reddi", "id": "ekl-kur-5", "neden": "kanıt tanınmadı: commit SHA, `test N/N`, `ölçüm ... sayı`, `dosya: yol`, `fikir: F-NNNN` ya da `kişi: ...` gerekir"}
+{"zaman": "2026-11-27T23:32:36+03:00", "olay": "bitti", "id": "ekl-kur-5", "kanit": "test 627/627; dosya: kur_kullanici.py", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-27T23:32:40+03:00", "olay": "kos_kaydet", "id": "ekl-kur-5", "sonuc": "tamam", "ozet": "durum: bitti", "arac": 17, "token": 568620}

@@ -125,6 +125,22 @@ def ctx_yamasi(ev: Path | None = None) -> list[str]:
     return sonuc
 
 
+def kurulu_kopya() -> list[str]:
+    """Kullanıcı düzeyi kurulu komut / skill kopyası depodan eski, eksik ya da fazlaysa tek satır (EKL-KUR-5)."""
+    import sys
+
+    depo = Path(__file__).resolve().parents[2]
+    if not (depo / "kur_kullanici.py").is_file():
+        return []
+    sys.path.insert(0, str(depo))
+    try:
+        import kur_kullanici
+    finally:
+        sys.path.remove(str(depo))
+    satir = kur_kullanici.kurulu_uyarisi(depo)
+    return [satir] if satir else []
+
+
 def saglik(ayar: Ayar, cift: bool = False) -> list[str]:
     h = Harita.yukle(ayar)
     olaylar = olay.oku(ayar.durum_dizini)
@@ -168,6 +184,7 @@ def saglik(ayar: Ayar, cift: bool = False) -> list[str]:
             if m.kutu == "x" and any(p.strip() in degisen for v in m.alanlar.get("dosyalar", []) for p in v.split(",")):
                 st.append(f"etki: biten {m.kod} dosyası son commit'te değişti — yeniden doğrula")
     st += ctx_yamasi()
+    st += kurulu_kopya()
     if cift:
         st += cift_kural(ayar)
     if not ayar.salt_okuma:

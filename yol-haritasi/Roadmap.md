@@ -3,12 +3,12 @@
 Kod üretir; asıl kaynak alan notları. Kişinin notu bloğun dışına.
 
 <!-- yh:roadmap -->
-**%92 bitti** (238 / 257) · bitiş ~1 gün
+**%92 bitti** (239 / 258) · bitiş ~1 gün
 
 ▶ **Şimdi:** [[Harita 4#^mot-hrt-8b|MOT-HRT-8b Başlangıç hattı, sorgu ve çekirdek maddelerine düz açıklama (MOT-BAS, MOT-SRG, MOT-CEK; ~66 madde)]] · Motor › Harita (4. parça) › 8 › 8b
 **Sıradaki:** 2. [[Harita 4#^mot-hrt-8c|MOT-HRT-8c]] · 3. [[Harita 4#^mot-hrt-8d|MOT-HRT-8d]] · 4. [[Harita 3#^mot-hrt-10|MOT-HRT-10]]
 **Bekleyen sorular (1):** [[Harita 2#^mot-hrt-5c|MOT-HRT-5c]]
-**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (247 bitti kaydı, 14 gün)
+**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (248 bitti kaydı, 14 gün)
 
 ```mermaid
 flowchart TD
@@ -96,6 +96,7 @@ flowchart TD
 ### ~~Eklenti~~
 
 - ~~[[Eklenti ve kurulum|Eklenti ve kurulum]]~~
+- ~~[[Eklenti ve kurulum 2|Eklenti ve kurulum (2. parça)]]~~
 
 ### Yayın
 

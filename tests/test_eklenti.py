@@ -365,6 +365,65 @@ class EklentiDosyalariTesti(unittest.TestCase):
             self.assertIn("yh-kos.md", cikti.getvalue().split("ESKİ komut")[1])
             self.assertNotIn("yh-fikir.md", cikti.getvalue().split("ESKİ komut")[1], "güncel olan listelenmez")
 
+    def test_kur_kullanici_eksik_eski_fazla_sorar_saglik_uyarir(self) -> None:
+        import contextlib
+        import io
+        import tempfile
+
+        import kur_kullanici
+
+        with tempfile.TemporaryDirectory() as d:
+            cl = Path(d)
+            self.assertIsNone(kur_kullanici.kurulu_uyarisi(KOK, cl), "hiç kurulmamışsa sessiz")
+            kur_kullanici.kur(KOK, cl, kancalar=False)
+            self.assertEqual(kur_kullanici.durum(KOK, cl), ([], [], []))
+            self.assertIsNone(kur_kullanici.kurulu_uyarisi(KOK, cl))
+            # eksik
+            (cl / "commands" / "yh-kos.md").unlink()
+            # eski (komut + skill)
+            (cl / "commands" / "yh-fikir.md").write_text("eski", encoding="utf-8")
+            skill = next((cl / "skills" / "yh").rglob("kos.md"))
+            skill.write_text("eski skill", encoding="utf-8")
+            # fazla (komut + skill + yh-kur)
+            (cl / "commands" / "yh-agir.md").write_text("x", encoding="utf-8")
+            (cl / "skills" / "yh" / "eski.md").write_text("x", encoding="utf-8")
+            (cl / "skills" / "yh-kur" / "yok.md").write_text("x", encoding="utf-8")
+            baska = cl / "commands" / "baska.md"
+            baska.write_text("benim", encoding="utf-8")
+            eksik, eski, fazla = kur_kullanici.durum(KOK, cl)
+            self.assertEqual([p.name for p in eksik], ["yh-kos.md"])
+            self.assertEqual({p.name for p in eski}, {"yh-fikir.md", "kos.md"})
+            self.assertEqual({p.name for p in fazla}, {"yh-agir.md", "eski.md", "yok.md"})
+            uyari = kur_kullanici.kurulu_uyarisi(KOK, cl)
+            assert uyari is not None
+            self.assertIn("1 eksik, 2 eski, 3 fazla", uyari)
+            self.assertNotIn("\n", uyari, "tek satır")
+            # sor yok: yalnız bildirir
+            with contextlib.redirect_stdout(io.StringIO()):
+                kur_kullanici.kur(KOK, cl, kancalar=False)
+            self.assertEqual((cl / "commands" / "yh-fikir.md").read_text(encoding="utf-8"), "eski")
+            self.assertTrue((cl / "commands" / "yh-agir.md").is_file())
+            self.assertTrue((cl / "commands" / "yh-kos.md").is_file(), "eksik sormadan kurulur")
+            # hayır: dokunmaz
+            with contextlib.redirect_stdout(io.StringIO()):
+                kur_kullanici.kur(KOK, cl, kancalar=False, sor=lambda s: False)
+            self.assertEqual((cl / "commands" / "yh-fikir.md").read_text(encoding="utf-8"), "eski")
+            self.assertTrue((cl / "commands" / "yh-agir.md").is_file())
+            # evet: günceller, kaldırır; yh ile başlamayan dosyaya dokunmaz
+            with contextlib.redirect_stdout(io.StringIO()):
+                kur_kullanici.kur(KOK, cl, kancalar=False, sor=lambda s: True)
+            self.assertEqual(kur_kullanici.durum(KOK, cl), ([], [], []))
+            self.assertTrue(baska.is_file())
+            self.assertIsNone(kur_kullanici.kurulu_uyarisi(KOK, cl))
+
+    def test_saglik_kurulu_kopya_tek_satir(self) -> None:
+        import kur_kullanici
+
+        with mock.patch.object(kur_kullanici, "kurulu_uyarisi", return_value="kurulu yh kopyası güncel değil (x)"):
+            self.assertEqual(saglik.kurulu_kopya(), ["kurulu yh kopyası güncel değil (x)"])
+        with mock.patch.object(kur_kullanici, "kurulu_uyarisi", return_value=None):
+            self.assertEqual(saglik.kurulu_kopya(), [])
+
     def test_eklenti_kasaya_kurulur_ikinci_bos(self) -> None:
         from yolharitasi import kurulum
 

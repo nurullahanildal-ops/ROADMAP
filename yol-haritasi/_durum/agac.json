@@ -4,7 +4,7 @@
    "id": "roadmap",
    "ad": "Roadmap",
    "not": "yol-haritasi/Roadmap.md",
-   "x": 5175,
+   "x": 5325,
    "y": 0,
    "duzey": 0,
    "kod": "",
@@ -244,7 +244,7 @@
    "id": "k1",
    "ad": "Eklenti",
    "not": "yol-haritasi/kategoriler/Eklenti.md",
-   "x": 6600,
+   "x": 6750,
    "y": 180,
    "duzey": 1,
    "kod": "",
@@ -261,10 +261,20 @@
    "renk": "4"
   },
   {
+   "id": "k1a1",
+   "ad": "Eklenti ve kurulum 2",
+   "not": "yol-haritasi/alanlar/Eklenti/Eklenti ve kurulum 2.md",
+   "x": 6900,
+   "y": 360,
+   "duzey": 2,
+   "kod": "",
+   "renk": "4"
+  },
+  {
    "id": "k2",
    "ad": "Yayın",
    "not": "yol-haritasi/kategoriler/Yayın.md",
-   "x": 7200,
+   "x": 7500,
    "y": 180,
    "duzey": 1,
    "kod": "",
@@ -274,7 +284,7 @@
    "id": "k2a0",
    "ad": "Herkese açık sürüm",
    "not": "yol-haritasi/alanlar/Yayın/Herkese açık sürüm.md",
-   "x": 6900,
+   "x": 7200,
    "y": 360,
    "duzey": 2,
    "kod": "",
@@ -284,7 +294,7 @@
    "id": "k2a1",
    "ad": "Herkese açık sürüm 2",
    "not": "yol-haritasi/alanlar/Yayın/Herkese açık sürüm 2.md",
-   "x": 7200,
+   "x": 7500,
    "y": 360,
    "duzey": 2,
    "kod": "",
@@ -294,7 +304,7 @@
    "id": "k2a2",
    "ad": "Herkese açık sürüm 3",
    "not": "yol-haritasi/alanlar/Yayın/Herkese açık sürüm 3.md",
-   "x": 7500,
+   "x": 7800,
    "y": 360,
    "duzey": 2,
    "kod": "",
@@ -407,6 +417,10 @@
    "alt": "k1a0"
   },
   {
+   "ust": "k1",
+   "alt": "k1a1"
+  },
+  {
    "ust": "k2",
    "alt": "k2a0"
   },
@@ -422,8 +436,8 @@
  "sunum": {
   "proje": {
    "ad": "yol-haritasi",
-   "biten": 238,
-   "toplam": 257,
+   "biten": 239,
+   "toplam": 258,
    "yuzde": 92
   },
   "simdi": {
@@ -5038,6 +5052,33 @@
       ]
      },
      {
+      "kod": "EKL-KUR",
+      "ad": "Eklenti ve kurulum 2",
+      "not": "Eklenti ve kurulum 2.md",
+      "biten": 1,
+      "toplam": 1,
+      "yuzde": 100,
+      "simdi": false,
+      "maddeler": [
+       {
+        "kod": "EKL-KUR-5",
+        "id": "ekl-kur-5",
+        "numara": "5",
+        "baslik": "Kurulum güncel tutar: depoda olmayan komut ve skill kaldırılır, eski sürüm sorularak güncellenir",
+        "sade": "Kurulumdan sonra silinen komut menüde kalmaz, yeni komut hemen görünür",
+        "durum": "bitti",
+        "havuz": false,
+        "kilometre": "",
+        "bagimli": [],
+        "simdi": false,
+        "biten": 1,
+        "toplam": 1,
+        "yuzde": 100,
+        "alt": []
+       }
+      ]
+     },
+     {
       "kod": "YAY-HER",
       "ad": "Herkese açık sürüm",
       "not": "Herkese açık sürüm.md",
@@ -5544,8 +5585,8 @@
       ]
      }
     ],
-    "biten": 238,
-    "toplam": 257,
+    "biten": 239,
+    "toplam": 258,
     "yuzde": 92,
     "simdi": true
    }
