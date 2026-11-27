@@ -1108,6 +1108,13 @@ Kod yazılmadan önce yapılacak her şey sırayla, Claude'un sorularıyla kurul
   da kullanır. Bekleyen büyükler **tek turda** kişiye: ayrı karar maddesi (`kisi:: karar`, `ice:: denetim:karar:<düğüm>:<imza>`)
   bütün listeyi tek soruda taşır; cevap `yh cevap <karar> "hepsi" | "hiçbiri" | "<kodlar>"`, `--onay` onaylanana `onay::`
   yazar, ötekini iptal eder, karar maddesini kapatır. Liste sorulduktan sonra değişirse onay geçmez (`--sor` yeniden).
+  **Boşluk analizi** (MOT-BAS-2e): `yh yarim bosluk [--sor --dugum <ID>]` hattın her aşamasını var olanla karşılaştırır:
+  `var` (kanıt: karar kimliği, koddan karar, alan notu, `[tarif]`, taban, CLAUDE.md …) · `kısmen` · `eksik` · `sonra`
+  (kapanış). Eksik kişi gerekenler (amaç doğrulama, eksik karar konusu, hesap) ve Claude'un kapattıkları (komutla) ayrılır;
+  yalnız ilki sorulur, aynı konuda karar varsa sorulmaz. Çelişkide (şablon test aracı ↔ `[tarif]`, çekirdek klasör başka
+  adla, kanıtlı mimari kartı `kısmen | değil`) varsayılan mevcut, değişim maliyeti yazılır, sorulmaz. `--sor` her boşluğa
+  düğümün altında çocuk madde (`ice:: bosluk:<aşama>`) + süzgeç: tek turda `[?]`, yeniden açılmaz. `yh yarim` göster kipi
+  (`--uygula / --sor / --onay` yok) görünüm üretmez.
 - **Faz = kilometre taşı** (K-0008): faz zaman ekseni, dal konu ekseni. `yh kilometre "<ad>" --hedef … --bitti … --sira N --kapi
   sirali|serbest` not açar; madde (ya da üstü) `kilometre::` taşır, yoksa alanınki geçerlidir. Sıralı kilometrenin maddesi, daha küçük
   sıralı kilometre bitmeden başlamaz (`sira.faz_kapisi`).

@@ -267,6 +267,28 @@ Yarım projede koddan ağaç: `yh yarim agac` taslağı gösterir, yazmaz; `yh y
   lisans; `kaynak: kod`, `kapsam: proje` karar notu. Süzgeç aynı konuda CEVAP döner: kişiye sorulmaz. Aynı konuda karar
   varsa (kişinin ya da önceki) dokunulmaz.
 
+## Boşluk analizi: hat aşamaları ↔ var olan (MOT-BAS-2e)
+
+Ağaç (2d) ve mimari denetimden (10) sonra: `yh yarim bosluk` salt okuma (≤ 3 KB, haritaya yazmaz). Hattın her aşaması
+(şablonun `[[asama]]` listesi, sırayla) `var` (kanıtıyla) · `kısmen` · `eksik` · `sonra` (kapanış: dal kapısı 2h).
+
+- **Kanıt:** amac = `amac` kararı + kilometre taşı (yoksa 2b adayı öneri olur) · skill = `skill` kararı, `.claude/skills` ·
+  benzer = mimari kartı (kanıtlı mı) · indirme = manifest bağımlılığı · dallar = `kaynak_tur: yarim` alan notları · kararlar
+  = `[[hat_karar]]` konuları (karar, koddan, brandkit; arayüz dosyası yoksa tasarım gerekmez) · test = `test` kararı ya da
+  `[tarif]` komutu + taban · hesap = `hesap` kararı (lisans koddan) · risk = `risk` kararı, açık sorun, deneme · maddeler =
+  açık madde · duzen = CLAUDE.md, yapı denetimi maddesi. Projenin kendi aşaması koddan çıkmaz: kişiye.
+- **Yalnız eksik sorulur:** eksik iki türlü. Kişi gereken (amaç doğrulama, eksik karar konusu, hesap): `sor (konu)`. Claude
+  kapatır (skill tarama, mimari kartı, ağaca dökme, taban, yapı): `Claude: <komut>`, soru değil. Aynı konuda karar varsa
+  sorulmaz; kararlar aşaması tek turda tek konu sorar, kalan konular sonraki tura.
+- **Çelişki:** hattın önerisi var olandan ayrışırsa varsayılan **mevcut**, sorulmaz; satırda değişim maliyeti: şablon test
+  komutu ↔ `[tarif]` (aynı araç, ör. `uvx ruff` ↔ `ruff`, çelişki değil; maliyet test dosyası + komutun geçtiği belge),
+  çekirdek klasör başka adla (`test/` ↔ `tests/`, taşınacak dosya), kanıtlı mimari kartı `kısmen | değil` (kod dosyası + dal;
+  büyük değişiklik 10d). Değiştirmek kişinin isteğiyle.
+- **Tek turda soru:** `yh yarim bosluk --sor --dugum <ID>`: kişi gereken her boşluğa düğümün altında çocuk madde
+  (`Boşluk: <aşama> (<konu>)`, `ice:: bosluk:<aşama>`) + süzgeç (`[?]`, seçenek ve öneri). Süzgeç önceki karar bulursa
+  CEVAP, madde açılmaz. Yeniden çalışınca var olan çocuk açılmaz. Cevap: `yh cevap <ID> "…" --kapsam proje --konu <konu>`.
+  Sonra 2f: yarım iş ayıklama.
+
 ## Mimari denetim 1/3: amaç ↔ mimari (MOT-BAS-10a)
 
 Ağaca dökmeden (2d) sonra: `yh yarim mimari` salt okuma özet (≤ 3 KB), `--fikir` mimari fikir kartını açar.

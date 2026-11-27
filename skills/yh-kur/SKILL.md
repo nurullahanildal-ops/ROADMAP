@@ -32,3 +32,5 @@ Komut: `py -3.12 <bu skill'in iki üst klasörü>/yh.py …`
 4. **Yarım proje:** açık dallar ve commit'lenmemiş işler `[/]` maddelere bağlanır; ilk kart kaldığımız yerden başlar.
 5. **Taban:** `yh yarim taban` çalışacak komutları gösterir; kişi onaylarsa `yh yarim taban --onay --uygula --dugum <ID>`
    build + test + lint + tip bir kez çalışır, kırmızılar ilk sorun kayıtları olur (MOT-BAS-2c). Yeniden: `--yeniden`.
+6. **Boşluk:** ağaç ve denetimden sonra `yh yarim bosluk` hat aşamalarını var olanla karşılaştırır; yalnız kişi gereken
+   eksikler `yh yarim bosluk --sor --dugum <ID>` ile tek turda sorulur, çelişkide varsayılan mevcut (MOT-BAS-2e).

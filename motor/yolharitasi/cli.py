@@ -90,14 +90,20 @@ def _ayristirici() -> argparse.ArgumentParser:
         " · backend = backend denetimi (MOT-BAS-10b) · yapi = dosya yapısı ↔ çekirdek (MOT-BAS-10c)"
         " · bulgular = üç denetim haritaya, büyük değişiklik tek soruda kişiye (MOT-BAS-10d)"
         " · amac = amacı geri çıkar + istenen ↔ yapılmış sapma listesi (MOT-BAS-2b)"
-        " · taban = build + test kişi onayıyla bir kez, kırmızılar ilk sorun kayıtları (MOT-BAS-2c)",
+        " · taban = build + test kişi onayıyla bir kez, kırmızılar ilk sorun kayıtları (MOT-BAS-2c)"
+        " · bosluk = başlangıç hattı aşamaları ↔ var olan, yalnız eksikleri sor (MOT-BAS-2e)",
     )
-    k.add_argument("eylem", choices=("agac", "mimari", "backend", "yapi", "bulgular", "amac", "taban"))
+    k.add_argument("eylem", choices=("agac", "mimari", "backend", "yapi", "bulgular", "amac", "taban", "bosluk"))
     k.add_argument("--uygula", action="store_true", help="agac / backend / yapi / bulgular: haritaya yaz (yoksa yalnız göster)")
     k.add_argument("--fikir", action="store_true", help="mimari: konu: mimari fikir kartı aç (benzer projeler, §21.2)")
     k.add_argument("--dugum", help="backend / yapi / bulgular / taban: bulguların bulunduğu madde (bulundu::, sorun bu maddeye)")
     k.add_argument("--alan", help="backend / yapi / bulgular --uygula: dalı bulunamayan bulgunun alanı (yoksa düğümün alanı)")
-    k.add_argument("--sor", action="store_true", help="bulgular: büyük değişiklikler tek soruda · amac: aday kişiye doğrulatılır")
+    k.add_argument(
+        "--sor",
+        action="store_true",
+        help="bulgular: büyük değişiklikler tek soruda · amac: aday kişiye doğrulatılır"
+        " · bosluk: kişi gereken boşluklar tek turda (düğümün altında)",
+    )
     k.add_argument(
         "--onay",
         action="store_true",
@@ -678,7 +684,8 @@ def calistir(argv: list[str]) -> int:
         return 0
     ayar = _ayar(a)
     kod = _calistir(a, ayar)
-    if a.komut in DEGISTIREN and ayar.ham.get("gorunum", {}).get("otomatik", True):
+    salt = a.komut == "yarim" and not (a.uygula or a.sor or a.onay)  # yarim göster kipi haritaya yazmaz
+    if a.komut in DEGISTIREN and not salt and ayar.ham.get("gorunum", {}).get("otomatik", True):
         try:
             gorunum.uret(ayar)  # Roadmap her durum değişikliğinde yenilenir (§11.1)
         except YhHata as e:
@@ -729,6 +736,11 @@ def _calistir(a: argparse.Namespace, ayar: Ayar) -> int:
             from . import bulgular as denetim_bulgulari
 
             print(denetim_bulgulari.calistir(ayar, a.dugum, a.alan, a.uygula, a.sor, a.onay, a.oneri))
+            return 0
+        if a.eylem == "bosluk":
+            from . import bosluk
+
+            print(bosluk.calistir(ayar, a.sor, a.dugum))
             return 0
         if a.eylem == "taban":
             from . import taban
