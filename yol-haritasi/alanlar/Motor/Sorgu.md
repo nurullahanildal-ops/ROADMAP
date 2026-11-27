@@ -27,7 +27,8 @@ Amaç: Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala: motor ta
   - [x] **1f** Tetikleme: hat sorgu aşaması + kapanış engeli; eşik / kilometre açılış önerisi (kanca); KRİTİK bulguda kos DUR (test) [id:: mot-srg-1f] ^mot-srg-1f
     - kaynak:: [[F-0009 yh-sorgula yanlış kararı kod yazılmadan yakala]]
     - kanit:: hat sorgu aşaması (sablon + hat.sorgu_listesi + bosluk._sorgu), kapanış engeli, kanca eşik/kilometre önerisi (sorgu.oneri), kos DUR KRİTİK; tests/test_sorgu_tetik.py 7/7; tam takım 484 OK; ruff+mypy temiz
-  - [ ] **1g** Skill algısı: SKILL.md kural + açıklama, niyet_bul sorgu niyeti (test) [id:: mot-srg-1g] ^mot-srg-1g
+  - [x] **1g** Skill algısı: SKILL.md kural + açıklama, niyet_bul sorgu niyeti (test) [id:: mot-srg-1g] ^mot-srg-1g
     - kaynak:: [[F-0009 yh-sorgula yanlış kararı kod yazılmadan yakala]]
+    - kanit:: test 485/485 OK; ruff + mypy temiz; niyet_bul sorgula niyeti (test_serbest_metin_eslemesi, test_sorgula_niyeti); SKILL.md kural 10 + açıklama + niyet listesi
   - [ ] **1h** Uçtan uca: yanlış karar ekili örnek harita → bulgu, soru, yerine geçen karar, madde (test_uctan_uca); bu depoda kuru koşu, sonuç kişiye [id:: mot-srg-1h] ^mot-srg-1h
     - kaynak:: [[F-0009 yh-sorgula yanlış kararı kod yazılmadan yakala]]

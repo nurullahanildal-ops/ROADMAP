@@ -25,10 +25,13 @@ class NiyetTesti(KasaTesti):
             "Kayıtsız iş var mı?": "sahipsiz",
             "Bekleyen fikir var mı?": "fikirler",
             "Bunu daha önce yaptık mı?": "benzer",
+            "Yanlış karar var mı?": "sorgula",
+            "Çelişen kararları sorgula": "sorgula",
+            "Yanıltıcı belge var mı?": "sorgula",
         }
         for metin, niyet in ornekler.items():
             self.assertEqual(beyin.niyet_bul(metin), niyet, metin)
-        self.assertEqual(len(beyin.NIYETLER), 16, "13 + nedir / nasil (Y3) + etki (Y4)")
+        self.assertEqual(len(beyin.NIYETLER), 17, "13 + nedir / nasil (Y3) + etki (Y4) + sorgula (SRG-1g)")
 
     def test_kaldigimiz_yer_kapanmadi_imlece_alir(self) -> None:
         islem.basla(self.ayar, "be-ses-2")
@@ -139,6 +142,11 @@ class NiyetTesti(KasaTesti):
         b = sum(1 for m in yapraklar if m.kutu == "x")
         s = beyin.sor(self.ayar, "fikirler")
         self.assertIn(f"yerleşti: {', '.join(m.kod for m in yapraklar)} · {b} / 2 bitti", s)
+
+    def test_sorgula_niyeti(self) -> None:
+        cikti = beyin.sor(self.ayar, "yanlış karar var mı")
+        self.assertIn("sorgu:", cikti)
+        self.assertIn("yh sorgula tara", cikti)
 
     def test_bilinmeyen_niyet(self) -> None:
         with self.assertRaisesRegex(YhHata, "niyet bulunamadı"):

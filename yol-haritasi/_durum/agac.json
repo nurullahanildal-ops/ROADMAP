@@ -338,7 +338,7 @@
  "sunum": {
   "proje": {
    "ad": "yol-haritasi",
-   "biten": 195,
+   "biten": 196,
    "toplam": 214,
    "yuzde": 91
   },
@@ -3365,9 +3365,9 @@
       "kod": "MOT-SRG",
       "ad": "Sorgu",
       "not": "Sorgu.md",
-      "biten": 6,
+      "biten": 7,
       "toplam": 8,
-      "yuzde": 75,
+      "yuzde": 87,
       "simdi": false,
       "maddeler": [
        {
@@ -3381,9 +3381,9 @@
         "kilometre": "",
         "bagimli": [],
         "simdi": false,
-        "biten": 6,
+        "biten": 7,
         "toplam": 8,
-        "yuzde": 75,
+        "yuzde": 87,
         "alt": [
          {
           "kod": "MOT-SRG-1a",
@@ -3487,14 +3487,14 @@
           "numara": "1g",
           "baslik": "Skill algısı: SKILL.md kural + açıklama, niyet_bul sorgu niyeti (test)",
           "sade": "",
-          "durum": "bekliyor",
+          "durum": "bitti",
           "havuz": false,
           "kilometre": "",
           "bagimli": [],
           "simdi": false,
-          "biten": 0,
+          "biten": 1,
           "toplam": 1,
-          "yuzde": 0,
+          "yuzde": 100,
           "alt": []
          },
          {
@@ -4520,7 +4520,7 @@
       ]
      }
     ],
-    "biten": 195,
+    "biten": 196,
     "toplam": 214,
     "yuzde": 91,
     "simdi": true

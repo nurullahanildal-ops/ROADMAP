@@ -1454,3 +1454,8 @@
 {"zaman": "2026-11-27T18:10:44+03:00", "olay": "basla", "id": "mot-srg-1f", "zorla": null}
 {"zaman": "2026-11-27T18:17:46+03:00", "olay": "bitti", "id": "mot-srg-1f", "kanit": "hat sorgu aşaması (sablon + hat.sorgu_listesi + bosluk._sorgu), kapanış engeli, kanca eşik/kilometre önerisi (sorgu.oneri), kos DUR KRİTİK; tests/test_sorgu_tetik.py 7/7; tam takım 484 OK; ruff+mypy temiz", "tur": ["test"], "dogrulama": 0, "komutlar": null}
 {"zaman": "2026-11-27T18:17:50+03:00", "olay": "kos_kaydet", "id": "mot-srg-1f", "sonuc": "tamam", "ozet": "durum: bitti", "arac": 37, "token": 2146635}
+{"zaman": "2026-11-27T18:17:50+03:00", "olay": "kos_commit", "id": "mot-srg-1f", "sha": "aceef41", "dosya": 24}
+{"zaman": "2026-11-27T18:17:50+03:00", "olay": "kos_sur_tur", "id": "mot-srg-1f", "sonuc": "TAMAM"}
+{"zaman": "2026-11-27T18:17:50+03:00", "olay": "basla", "id": "mot-srg-1g", "zorla": null}
+{"zaman": "2026-11-27T18:21:26+03:00", "olay": "bitti", "id": "mot-srg-1g", "kanit": "test 485/485 OK; ruff + mypy temiz; niyet_bul sorgula niyeti (test_serbest_metin_eslemesi, test_sorgula_niyeti); SKILL.md kural 10 + açıklama + niyet listesi", "tur": ["test"], "dogrulama": 0, "komutlar": null}
+{"zaman": "2026-11-27T18:21:29+03:00", "olay": "kos_kaydet", "id": "mot-srg-1g", "sonuc": "tamam", "ozet": "durum: bitti", "arac": 14, "token": 406557}

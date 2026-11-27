@@ -1,6 +1,6 @@
 ---
 name: yh
-description: Yol haritası (yh). Projede `.yolharitasi.toml` varsa sıradaki iş, kaldığımız yer ("nerede kaldık?"), sorun / engel, kişiye soru, yeni fikir ("şunu ekleyelim"), dosya yeri ve oturum sonu SONRAKİ ADIM kartı için kullan. /yh komutu bunu çağırır.
+description: Yol haritası (yh). Projede `.yolharitasi.toml` varsa sıradaki iş, kaldığımız yer ("nerede kaldık?"), sorun / engel, kişiye soru, yanlış karar / yanıltıcı belge sorgusu ("kararı sorgula"), yeni fikir ("şunu ekleyelim"), dosya yeri ve oturum sonu SONRAKİ ADIM kartı için kullan. /yh komutu bunu çağırır.
 ---
 
 # yh — yol haritası
@@ -23,7 +23,8 @@ Komut: `py -3.12 <bu skill'in iki üst klasörü>/yh.py <komut>` (aşağıda kı
    CEVAP / OTONOM gelirse sorma; SOR gelirse madde `[?]` olur, iş başka maddeyle sürer. Sorular toplu sorulur (`yh sor bekleyen_sorular`).
 8. Kişinin cevabı: `yh cevap <ID> "<cevap>" [--kapsam alan|proje|hepsi]`. Aynı soru bir daha sorulmaz.
 9. Yeni fikir (`/yh-fikir <not>`): eksikler için soru turu (süzgeç `--konu fikir`) → `yh fikir "başlık"` → araştır (merdiven: reference/fikir.md) → `yh fikir dogrula F-NNNN` → `yh fikir yerlestir F-NNNN`.
-10. Oturum sonunda `yh devir` çıktısını **olduğu gibi** cevabın sonuna koy. Kartı kendin yazma.
+10. Kod yazmadan önce karar ya da belgeden şüphe varsa (`yanlış karar`, `yanıltıcı belge`, `çelişen karar`): `yh sorgula tara`; ayrıntı `reference/sorgula.md`. Cevapsız KRİTİK bulgu varken kapanış / kos durur.
+11. Oturum sonunda `yh devir` çıktısını **olduğu gibi** cevabın sonuna koy. Kartı kendin yazma.
 
 CLAUDE.md'deki kurallar (§8 onay, push, gizli dosya, korunan yollar) geçerlidir; burada tekrar edilmez.
 
@@ -31,7 +32,7 @@ CLAUDE.md'deki kurallar (§8 onay, push, gizli dosya, korunan yollar) geçerlidi
 
 `kaldigimiz_yer` · `siradaki` · `neden_bekliyor <ID>` · `ne_bitti <dün|bugün|hafta|N gün|tarih>` · `sorunlar` · `bekleyen_sorular` ·
 `dosya_nerede <ad>` · `ilerleme [kategori]` · `ne_karar_verildi <konu>` · `ne_degisti [anlık]` · `sahipsiz` · `fikirler` ·
-`benzer <metin>` · `nedir <terim>` · `nasil <eylem>` · `etki <dosya|ID>`
+`benzer <metin>` · `sorgula` · `nedir <terim>` · `nasil <eylem>` · `etki <dosya|ID>`
 
 ## Komutlar
 
@@ -39,4 +40,4 @@ CLAUDE.md'deki kurallar (§8 onay, push, gizli dosya, korunan yollar) geçerlidi
 `cevap` · `bagla` · `oncelik` · `yeniden` / `uygula` · `hat kur|durum|skill|benzer|indirme` (başlangıç hattı, kod kapısı) · `kos sonraki|kaydet|durum|sur|devret|yurut` (plan yürütücü, `/yh-kos`, `reference/kos.md`) · `kilometre` · `faz ayir|uygula` (fazlı prompt, `reference/hat.md`) · `devir` · `yer <katman> <ID>` · `yayinla` · `plan` · `karar` · `rapor` ·
 `anlik` · `fikir …` · `uret` · `ac` (Obsidian Roadmap) · `katman` · `saglik [--cift]` · `dogrula`
 
-Ayrıntı yalnız gerekince: `reference/bicim.md` (madde biçimi), `siralama.md`, `beyin.md`, `devir.md`, `dosya.md`, `fikir.md`, `hat.md`, `kos.md`.
+Ayrıntı yalnız gerekince: `reference/bicim.md` (madde biçimi), `siralama.md`, `beyin.md`, `devir.md`, `dosya.md`, `fikir.md`, `hat.md`, `kos.md`, `sorgula.md`.
