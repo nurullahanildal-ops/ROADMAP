@@ -174,3 +174,134 @@ def satir(k: dict[str, Any]) -> str:
     if k.get("commitlenmemis"):
         ek.insert(1, f"commit'lenmemiş {k['commitlenmemis']}")
     return f"{k['proje']} › {k.get('madde') or '-'} {str(k.get('baslik', ''))[:50]} ({', '.join(ek)})"
+
+
+IPUCU = "İpucu: /yh <ID> | <proje> | <proje>:<ID> | <alan ya da kategori adı> seçimi doğrudan yapar"
+
+
+def _projeler(ayar: Ayar) -> list[Path]:
+    """Bilinen proje kökleri: açılan proje önce, sonra yer imindekiler."""
+    kokler = [ayar.kok.resolve()]
+    for k in son_kayitlar().values():
+        p = Path(k["kok"])
+        if p.is_dir() and _anahtar(p) not in {_anahtar(x) for x in kokler}:
+            kokler.append(p.resolve())
+    return kokler
+
+
+def _proje_bul(ayar: Ayar, ad: str) -> Ayar | None:
+    """Proje adı ya da klasör adı (büyük/küçük harf duyarsız). Birden çok eşleşme belirsizdir."""
+    a = ad.strip().casefold()
+    bulunan: list[Ayar] = []
+    for kok in _projeler(ayar):
+        try:
+            oa = ayar if _anahtar(kok) == _anahtar(ayar.kok) else yukle(kok)
+        except (OSError, YhHata, ValueError):
+            continue
+        if a in (oa.ad.casefold(), kok.name.casefold()):
+            bulunan.append(oa)
+    tam = [x for x in bulunan if x.kok.resolve().name.casefold() == a]
+    if len(tam) == 1:
+        return tam[0]
+    if len(bulunan) > 1:
+        raise YhHata(f"proje belirsiz: {ad} ({', '.join(str(x.kok) for x in bulunan)}); klasör adını yaz")
+    return bulunan[0] if bulunan else None
+
+
+def _kapsam(ayar: Ayar, h: Harita, metin: str) -> tuple[str, list[Any]] | None:
+    """`metin` bu haritada ne: madde kimliği, alan (kod / not adı / başlık) ya da kategori (kod / ad)."""
+    a = metin.strip().casefold()
+    if not a:
+        return None
+    if a in h.maddeler:
+        return "kimlik", [h.maddeler[a]]
+    alanlar = [n for n in h.notlar if a in (n.kod.casefold(), n.yol.stem.casefold(), n.baslik.casefold())]
+    if alanlar:
+        return "alan", alanlar
+    kodlar = {k.kod for k in ayar.kategoriler if a in (k.kod.casefold(), k.ad.casefold())}
+    kodlar |= {kn.kod for ad, kn in h.kategori_notlari.items() if kn.kod and a in (ad.casefold(), kn.baslik.casefold())}
+    if kodlar:
+        return "kategori", [n for n in h.notlar if h.not_kategori_kodu(n) in kodlar]
+    return None
+
+
+def _madde_sec(h: Harita, tur: str, ogeler: list[Any]) -> Any:
+    """Kapsamdaki iş: kimlik yaprak ise kendisi; değilse kapsamın yarım işi, yoksa sıradaki hazır yaprak."""
+    from .sira import sirala
+
+    if tur == "kimlik":
+        if ogeler[0].yaprak:
+            return ogeler[0]
+        icinde: set[str] = set()
+        yigin = list(ogeler[0].cocuklar)
+        while yigin:
+            x = yigin.pop()
+            icinde.add(x.id)
+            yigin.extend(x.cocuklar)
+    else:
+        notlar = {id(n) for n in ogeler}
+        icinde = {x.id for x in h.maddeler.values() if id(x.alan) in notlar}
+    yarim = next((x for x in h.maddeler.values() if x.kutu == "/" and x.yaprak and x.id in icinde), None)
+    return yarim or next((x for x in sirala(h) if x.id in icinde), None)
+
+
+def coz(ayar: Ayar, girdi: str) -> dict[str, Any] | None:
+    """`/yh <girdi>` seçimi (EKL-KUR-3c): `<ID>` | `<proje>` | `<proje>:<ID>` | `<alan ya da kategori adı>`.
+
+    Sıra: `proje:` öneki → açılan projede kimlik / alan / kategori → proje adı. Eşleşme yoksa None (girdi 'ek not' sayılır).
+    Dönen kayıt: proje, kok, madde, baslik, durum, tur, komut (başlatma komutu; başka projede `--kok` ile).
+    """
+    g = girdi.strip()
+    if not g:
+        return None
+    hedef: Ayar | None = None
+    kalan = g
+    if ":" in g and not Path(g).drive:
+        sol, sag = g.split(":", 1)
+        hedef = _proje_bul(ayar, sol)
+        if hedef is not None:
+            kalan = sag.strip()
+    if hedef is None:
+        h = Harita.yukle(ayar)
+        if (kapsam := _kapsam(ayar, h, g)) is not None:
+            hedef = ayar
+        elif (pa := _proje_bul(ayar, g)) is not None:
+            hedef, kalan = pa, ""
+        else:
+            return None
+    h = Harita.yukle(hedef)
+    if kalan:
+        kapsam = _kapsam(hedef, h, kalan)
+        if kapsam is None:
+            raise YhHata(f"{hedef.ad} içinde yok: {kalan} (madde kimliği, alan ya da kategori adı)")
+        tur = kapsam[0]
+        m = _madde_sec(h, *kapsam)
+    else:
+        from .sira import imlec
+
+        tur, m = "proje", imlec(h)
+    baska = _anahtar(hedef.kok) != _anahtar(ayar.kok)
+    on = f'yh --kok "{hedef.kok.resolve()}" ' if baska else "yh "
+    return {
+        "proje": hedef.ad,
+        "kok": str(hedef.kok.resolve()),
+        "madde": m.kod if m else None,
+        "baslik": m.baslik[:80] if m else "",
+        "durum": ("yarim" if m.kutu == "/" else "bitmis" if h.etkin(m) in ("x", "-") else "sirada") if m else "yok",
+        "tur": tur,
+        "baska_proje": baska,
+        "komut": f"{on}basla {m.kod}" if m and m.kutu != "/" and h.etkin(m) not in ("x", "-") else "",
+    }
+
+
+def coz_metni(k: dict[str, Any]) -> str:
+    if not k["madde"]:
+        return f"seçim: {k['proje']} ({k['tur']}) — hazır madde yok"
+    st = [f"seçim: {k['proje']} › {k['madde']} {k['baslik'][:60]} ({k['tur']}, {k['durum']})"]
+    if k["baska_proje"]:
+        st.append(f"kök: {k['kok']}")
+    if k["komut"]:
+        st.append(f"başlat: {k['komut']}")
+    elif k["durum"] == "yarim":
+        st.append("başlat: zaten [/], sürdür")
+    return "\n".join(st)

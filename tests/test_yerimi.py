@@ -8,9 +8,10 @@ from pathlib import Path
 
 from tests import ornek
 from tests.ornek import KasaTesti
-from yolharitasi import beyin, islem, kanca, yerimi
+from yolharitasi import beyin, cli, islem, kanca, yerimi
 from yolharitasi.ayar import yukle
 from yolharitasi.harita import Harita
+from yolharitasi.hata import YhHata
 
 
 class YerimiTesti(KasaTesti):
@@ -76,6 +77,41 @@ class YerimiTesti(KasaTesti):
         yerimi.dosya().parent.mkdir(parents=True, exist_ok=True)
         yerimi.dosya().write_text('bozuk\n{"kok": "C:/yok/boyle"}\n', encoding="utf-8")
         self.assertEqual(yerimi.digerleri(self.ayar), [])
+
+
+    def test_yh_girdisi_secimi_dogrudan_yapar(self) -> None:
+        """EKL-KUR-3c: /yh <ID> | <proje> | <proje>:<ID> | <alan ya da kategori adı>."""
+        k = yerimi.coz(self.ayar, "BE-SES-2")
+        assert k is not None
+        self.assertEqual((k["madde"], k["tur"], k["komut"], k["baska_proje"]), ("BE-SES-2", "kimlik", "yh basla BE-SES-2", False))
+        k = yerimi.coz(self.ayar, "ui-ajn-2")
+        assert k is not None
+        self.assertEqual(k["madde"], "UI-AJN-2b", "yaprak olmayan kimlik: içindeki hazır yaprak")
+        k = yerimi.coz(self.ayar, "ajanlar ekranı")
+        assert k is not None
+        self.assertEqual((k["tur"], k["madde"][:6]), ("alan", "UI-AJN"))
+        k = yerimi.coz(self.ayar, "Backend / Çekirdek")
+        assert k is not None
+        self.assertEqual((k["tur"], k["madde"][:6]), ("kategori", "BE-SES"))
+        self.assertIsNone(yerimi.coz(self.ayar, "kartlara bir not daha"), "eşleşmeyen metin ek not sayılır")
+        self.assertIsNone(yerimi.coz(self.ayar, "öteki proje"), "yer iminde olmayan proje bilinmez")
+        yerimi.guncelle(self.oayar)
+        k = yerimi.coz(self.ayar, "öteki proje")
+        assert k is not None
+        self.assertEqual((k["tur"], k["durum"], k["baska_proje"]), ("proje", "sirada", True))
+        k = yerimi.coz(self.ayar, "Öteki Proje:be-ses-2")
+        assert k is not None
+        self.assertEqual(Path(k["kok"]), self.oteki.resolve())
+        self.assertEqual(k["komut"], f'yh --kok "{self.oteki.resolve()}" basla BE-SES-2')
+        with self.assertRaisesRegex(YhHata, "proje belirsiz"):
+            yerimi.coz(self.ayar, "Örnek")  # iki projenin adı da Örnek: klasör adı istenir
+        with self.assertRaisesRegex(YhHata, "içinde yok"):
+            yerimi.coz(self.ayar, "öteki proje:yok-1")
+        yer = beyin.kaldigimiz_yer(self.ayar, Harita.yukle(self.ayar), "", imlece_al=False)
+        self.assertIn(yerimi.IPUCU, yer, "başka projede iş varken ipucu görünür")
+        self.assertEqual(cli.main(["--kok", str(self.kok), "sec", "öteki", "proje:be-ses-2", "--basla"]), 0)
+        self.assertEqual(Harita.yukle(self.oayar).madde("be-ses-2").kutu, "/", "başka projenin haritasında başlar")
+        self.assertEqual(cli.main(["--kok", str(self.kok), "sec", "kartlara", "not"]), 3)
 
 
 if __name__ == "__main__":

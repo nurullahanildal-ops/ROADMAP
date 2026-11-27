@@ -146,6 +146,10 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("--otomatik", action="store_true")
     k.add_argument("--zorla", action="store_true", help="kapıyı kişi onayıyla geç (bağımlılık geçilmez)")
 
+    k = alt.add_parser("sec", help="/yh girdisini çöz: <ID> | <proje> | <proje>:<ID> | <alan ya da kategori adı>")
+    k.add_argument("girdi", nargs="+")
+    k.add_argument("--basla", action="store_true", help="çözülen maddeyi [/] yap (başka projede o projenin haritasında)")
+
     k = alt.add_parser("bitti", help="kanıtla kapat; doğrulama komutu çalışır")
     k.add_argument("id")
     k.add_argument("--kanit", required=True)
@@ -878,6 +882,17 @@ def _calistir(a: argparse.Namespace, ayar: Ayar) -> int:
     elif a.komut == "basla":
         m = islem.basla(ayar, a.id, _otomatik(a), a.zorla)
         print(f"[/] {m.kod} {m.baslik}")
+    elif a.komut == "sec":
+        from . import yerimi
+
+        secim = yerimi.coz(ayar, " ".join(a.girdi))
+        if secim is None:
+            print("seçim yok: girdi kimlik, proje, alan ya da kategori değil (ek not say)")
+            return 3
+        print(yerimi.coz_metni(secim))
+        if a.basla and secim["komut"]:
+            m = islem.basla(yukle(Path(secim["kok"])), secim["madde"])
+            print(f"[/] {m.kod} {m.baslik}")
     elif a.komut == "bitti":
         r = islem.bitti(ayar, a.id, a.kanit)
         ek = f" · üst: {', '.join(r['ust'])}" if r["ust"] else ""

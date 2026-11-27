@@ -1492,3 +1492,8 @@
 {"zaman": "2026-11-27T18:28:03+03:00", "olay": "basla", "id": "mot-cek-8", "zorla": null}
 {"zaman": "2026-11-27T18:29:12+03:00", "olay": "bitti", "id": "mot-cek-8", "kanit": "K-0056 kişi kararı B: sınır istisnası; bolunemez (bicim.py:158) dogrula/saglik'ta 8 KB uyarısını susturur; dogrula Başlangıç hattı.md için uyarı vermiyor; 485 test OK", "tur": ["test"], "dogrulama": 0, "komutlar": null}
 {"zaman": "2026-11-27T18:29:16+03:00", "olay": "kos_kaydet", "id": "mot-cek-8", "sonuc": "tamam", "ozet": "durum: bitti", "arac": 5, "token": 116327}
+{"zaman": "2026-11-27T18:29:16+03:00", "olay": "kos_commit", "id": "mot-cek-8", "sha": "6d6264b", "dosya": 10}
+{"zaman": "2026-11-27T18:29:16+03:00", "olay": "kos_sur_tur", "id": "mot-cek-8", "sonuc": "TAMAM"}
+{"zaman": "2026-11-27T18:29:16+03:00", "olay": "basla", "id": "ekl-kur-3c", "zorla": null}
+{"zaman": "2026-11-27T18:33:34+03:00", "olay": "bitti", "id": "ekl-kur-3c", "kanit": "test 486/486 (tests/test_yerimi.py test_yh_girdisi_secimi_dogrudan_yapar: kimlik, yaprak olmayan kimlik, alan, kategori, proje, proje:ID --kok komutu, belirsiz proje, eşleşmeyen = ek not çıkış 3, cli sec --basla öteki haritada [/], kaldigimiz_yer İpucu satırı); ruff + mypy temiz; ölçüm: gerçek depoda yh sec EKL-KUR-3c / 'Eklenti ve kurulum' / Eklenti / yol-haritasi / quest3_kask doğru çözdü; dosya: motor/yolharitasi/yerimi.py coz, cli.py sec, beyin.py İpucu, commands/yh.md; commit'lenmemiş", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null}
+{"zaman": "2026-11-27T18:33:38+03:00", "olay": "kos_kaydet", "id": "ekl-kur-3c", "sonuc": "tamam", "ozet": "durum: bitti", "arac": 24, "token": 962801}

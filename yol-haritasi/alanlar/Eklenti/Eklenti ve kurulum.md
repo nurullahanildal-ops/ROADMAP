@@ -48,7 +48,8 @@ Amaç: Claude Code eklentisi, /yh, kancalar, projeme kur (§12, §22; Y4).
     - kanit:: test 132/132 (test_yerimi 3/3: öteki projedeki yarım iş kaldigimiz_yer + açılış kancasında, eski yer imi harita yeniden okunarak elenir, bozuk satır / eksik klasör); ruff + mypy temiz; ölçüm: ikinci proje açılış kancası 'diğer: yol-haritasi › EKL-KUR-3a' gösterdi, 0,4 sn; dosya: motor/yolharitasi/yerimi.py
   - [x] **3b** Seçim kuralı: commit'lenmemiş yarım iş > açılan projenin [/] işi > son devir > en çok iş açan; tek öneri + 'Diğer:' satırı [id:: ekl-kur-3b] ^ekl-kur-3b
     - kanit:: test 134/134 (tests/test_yerimi.py: sec() kural 1-4, tek Öneri + Diğer); commit'lenmemiş, commit yok
-  - [ ] **3c** İpucu: /yh <ID> | <proje> | <proje>:<ID> | <alan ya da kategori adı> seçimi doğrudan yapar [id:: ekl-kur-3c] ^ekl-kur-3c
+  - [x] **3c** İpucu: /yh <ID> | <proje> | <proje>:<ID> | <alan ya da kategori adı> seçimi doğrudan yapar [id:: ekl-kur-3c] ^ekl-kur-3c
+    - kanit:: test 486/486 (tests/test_yerimi.py test_yh_girdisi_secimi_dogrudan_yapar: kimlik, yaprak olmayan kimlik, alan, kategori, proje, proje:ID --kok komutu, belirsiz proje, eşleşmeyen = ek not çıkış 3, cli sec --basla öteki haritada [/], kaldigimiz_yer İpucu satırı); ruff + mypy temiz; ölçüm: gerçek depoda yh sec EKL-KUR-3c / 'Eklenti ve kurulum' / Eklenti / yol-haritasi / quest3_kask doğru çözdü; dosya: motor/yolharitasi/yerimi.py coz, cli.py sec, beyin.py İpucu, commands/yh.md; commit'lenmemiş
   - [ ] **3d** Oturum başına tek [/]: [/] maddeye oturum kimliği; farklı alanda paralel, aynı alan / dosyada çakışma reddi; yalnız sahibi kapanmış iş devralınır [id:: ekl-kur-3d] ^ekl-kur-3d
   - [ ] **3e** Devir kartı 'Yaz' satırı tam komut: /yh <ID>, başka projede /yh <proje>:<ID> [id:: ekl-kur-3e] ^ekl-kur-3e
 - [ ] **4** Kod haritası src düzeni: PYTHONPATH kökü altındaki paketlerin içe aktarmaları çözülmüyor (motor/yolharitasi ← tests kenarı yok); son ek eşleşmesi [id:: ekl-kur-4] ^ekl-kur-4

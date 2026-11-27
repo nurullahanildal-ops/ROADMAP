@@ -1,6 +1,6 @@
 ---
 description: Yol haritası — kaldığın yerden sür, önceki çıktıya ekle, işi kanıtla kapat, SONRAKİ ADIM kartını koy
-argument-hint: "[boş = devam | ID | sorular | pano | fikir <not> | <ek not>]"
+argument-hint: "[boş = devam | ID | proje | proje:ID | alan/kategori | sorular | pano | fikir <not> | <ek not>]"
 ---
 
 `yh` skill'ini izle. Girdi: `$ARGUMENTS`
@@ -8,7 +8,9 @@ argument-hint: "[boş = devam | ID | sorular | pano | fikir <not> | <ek not>]"
 - Boşsa = **devam**. Bu sohbette önceki bir yh çıktısı (madde, plan, soru turu, fikir, devir kartı) varsa oradan sürdür: yarım
   adımı bitir, kart "SONRAKİ ADIM" dediyse onu yap; yeni `kaldigimiz_yer` turu açma. Sohbette yh çıktısı yoksa
   `yh sor kaldigimiz_yer` → yarım iş varsa onu sürdür, yoksa imleçteki maddeye `yh basla`.
-- Bir kimlikse (`UI-AJN-1b`): o maddeyi seç (`yh basla <ID>`).
+- Seçim girdisiyse (`<ID>` | `<proje>` | `<proje>:<ID>` | `<alan ya da kategori adı>`; `sorular` `pano` `fikir` önce gelir):
+  `yh sec <girdi> --basla` çözer ve seçimi doğrudan yapar (başka projede `--kok` ile o projenin haritasında). Çıkış 3 =
+  "seçim yok": metin aşağıdaki gibi önceki çıktıya ektir. `proje belirsiz` derse klasör adıyla yeniden dene.
 - Maddeye başlarken `yh kos yurut <ID> --oturum <bu sohbetin modeli>`: `bu sohbet` → burada yap; `alt ajan · model · efor`
   → maddeyi o model + eforla alt ajana ver (istem: `yh goster <ID>` + kos.md "Alt ajan sözleşmesi"), sonucu `yh kos kaydet`.
 - `sorular`: `yh sor bekleyen_sorular` → soru turu (seçenekli, önerili; cevap `yh cevap <ID> "…"`).

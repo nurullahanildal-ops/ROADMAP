@@ -176,7 +176,8 @@ def _diger_projeler(ayar: Ayar, en_cok: int = 1) -> list[str]:
         k, kural = secim
         satirlar.append(f"Öneri: {yerimi.satir(k)} — {yerimi.NEDEN[kural]}")
         digerleri = [d for d in digerleri if d["kok"] != k["kok"]]
-    return [*satirlar, *[f"Diğer: {yerimi.satir(k)}" for k in digerleri[:en_cok]]]
+    satirlar += [f"Diğer: {yerimi.satir(k)}" for k in digerleri[:en_cok]]
+    return [*satirlar, yerimi.IPUCU] if satirlar else []
 
 
 def siradaki(ayar: Ayar, h: Harita, arg: str) -> str:
