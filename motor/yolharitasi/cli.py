@@ -93,6 +93,7 @@ def _ayristirici() -> argparse.ArgumentParser:
     k = alt.add_parser("ice", help="içe aktarma: [[ice]] kaynaklarındaki eksik birimleri maddeye çevir")
     k.add_argument("--kuru", action="store_true", help="yalnız say, yazma")
     k = alt.add_parser("kapsam", help="kaynakta olup maddesi olmayan birimler (boş olmalı)")
+    alt.add_parser("gizlilik", help="yayın paketinde kişisel bilgi denetimi: e-posta, ev yolu, ad (YAY-HER-1d)")
     k = alt.add_parser(
         "yarim",
         help="yarım proje hattı: agac = var olanı ağaca dök (MOT-BAS-2d) · mimari = amaç ↔ mimari özeti (MOT-BAS-10a)"
@@ -829,6 +830,14 @@ def calistir(argv: list[str]) -> int:
         olusan = kurulum.init(Path(a.kok or "."), a.ad, a.kod, a.sablon, a.kasa, a.harita)
         print(f"init: {len(olusan)} yeni" + "".join(f"\n  {p}" for p in olusan))
         return 0
+    if a.komut == "gizlilik":
+        from . import gizlilik
+
+        bulgular = gizlilik.denetle(Path(a.kok or "."))
+        for g in bulgular[:60]:
+            print(f"- {g.metin()}")
+        print(f"gizlilik: {'0 bulgu' if not bulgular else str(len(bulgular)) + ' bulgu'}")
+        return 0 if not bulgular else 1
     ayar = _ayar(a)
     from . import kuyruk
 
