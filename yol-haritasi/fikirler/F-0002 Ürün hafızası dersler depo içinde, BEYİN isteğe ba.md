@@ -7,6 +7,8 @@ tarih: 2026-11-26
 boyut: M
 dogrulandi: evet
 maddeler: mot-bey-2, mot-bey-2a, mot-bey-2b, mot-bey-2c, mot-bey-2d, mot-bey-2e
+ilerleme: 6/6
+uygulandi: 2026-11-27
 ---
 # F-0002 Ürün hafızası: dersler depo içinde, BEYİN isteğe bağlı
 

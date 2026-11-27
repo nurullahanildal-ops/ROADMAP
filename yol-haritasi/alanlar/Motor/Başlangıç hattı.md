@@ -4,7 +4,7 @@ kategori: "[[Motor]]"
 kod: MOT-BAS
 efor: opus-high
 ---
-# Başlangıç hattı
+# Başlangıç hattı (1. parça)
 
 Amaç: Fikirden soy ağacına: kod yazılmadan önceki her adım sırayla sorularak kurulur; plan bitince kod (F-0001)
 
@@ -25,9 +25,11 @@ Amaç: Fikirden soy ağacına: kod yazılmadan önceki her adım sırayla sorula
   - [x] **1e** Ana dallar: şablona göre öneri (UI/UX-Brandkit, Backend, Altyapı ve dil, …; Claude projeye göre ekler), kişi onayı, alan notları [id:: mot-bas-1e] ^mot-bas-1e
     - kaynak:: [[F-0001 Başlangıç hattı fikirden soy ağacına, plan bitince]]
     - kanit:: test 144/144 (test_hat.test_dallar_sablon_onay_alan_notlari: şablon önerisi, yeni kategori, tek soru onayı, değişen liste onayı düşürür, alan notları + kategori ayarı, aşama kapanır); ruff + mypy temiz; CLI kuru deneme geçici projede 5 alan; dosya: motor/yolharitasi/hat.py, motor/yolharitasi/cli.py, sablonlar/yazilim/sablon.toml, skills/yh/reference/hat.md, docs/TASARIM.md; commit yok
+    - bulunan:: 1/1
   - [x] **1f** Kararlar önerilerle: dil, altyapı, tasarım dili (brandkit yoksa örnek üretmek için prompt) → `yh karar` [id:: mot-bas-1f] ^mot-bas-1f
     - kaynak:: [[F-0001 Başlangıç hattı fikirden soy ağacına, plan bitince]]
     - kanit:: test 145/145 (test_hat.test_kararlar_onerili_soru_brandkit_istemi: şablon konuları, önceki karar CEVAP, SOR + cevap konusu, brandkit izi / istem, gec, cevapsızken kapat reddi, toplu kapanış); ruff + mypy temiz; CLI kuru deneme geçici projede; dosya: motor/yolharitasi/hat.py, motor/yolharitasi/cli.py, motor/yolharitasi/suzgec.py, sablonlar/yazilim/sablon.toml, skills/yh/reference/hat.md, docs/TASARIM.md; commit yok
+    - bulunan:: 1/1
   - [x] **1g** Alt dallar ve maddeler sırayla; `Harita.canvas` soy ağacı + Obsidian kasası açılır [id:: mot-bas-1g] ^mot-bas-1g
     - kaynak:: [[F-0001 Başlangıç hattı fikirden soy ağacına, plan bitince]]
     - kanit:: test 150/150 (yeni test_hat.test_maddeler_dal_sirayla_onay_canvas_obsidian: onaylı dallardan sıralı onay maddeleri, sonraki dal öncekinden önce sorulmaz, tek soru [?], red / ağaç değişince onay geçmez, kanıtla kapanış, canvas alt dal seviyesi her üretimde kalır, son dalda aşama biter + Obsidian Harita.canvas açılır); ruff + mypy temiz; CLI kuru deneme geçici projede (dallar → maddeler ac / sor / cevap / kapat --acma, aşama [x]); dosya: motor/yolharitasi/hat.py, cli.py, cizim.py (agac_maddeli), gorunum.py, bicim.py (altdal, imza), tests/test_hat.py, skills/yh/reference/hat.md, docs/TASARIM.md §25; commit yok
@@ -40,72 +42,21 @@ Amaç: Fikirden soy ağacına: kod yazılmadan önceki her adım sırayla sorula
   - [x] **1j** Uçtan uca deneme: boş örnek projede hat baştan sona, kod kapısı testle [id:: mot-bas-1j] ^mot-bas-1j
     - kaynak:: [[F-0001 Başlangıç hattı fikirden soy ağacına, plan bitince]]
     - kanit:: test 153/153 (yeni tests/test_uctan_uca.py: boş projede init → 12 aşama yalnız CLI → kod kapısı; 3 hata bulundu ve düzeltildi: hat benzer'in önerdiği fikir: kanıtı reddediliyordu, CLAUDE.md taslağında Amaç yerine kapsam dışı yazılıyordu, kapanış onay:: olmadan bitti ile kapanıp kod kapısını açıyordu; her düzeltme geri alınınca test kırılıyor); ruff + format + mypy temiz; bulunan MOT-BAS-6..9; dosya: tests/test_uctan_uca.py, motor/yolharitasi/kanit.py, motor/yolharitasi/islem.py, motor/yolharitasi/hat.py; commit yok
+    - bulunan:: 4/4
   - [x] **1k** Amaç ve kapsam: tek cümle amaç, hedef kullanıcı, kapsam dışı (yapılmayacaklar), kilometre taşları + MVP; hattın ilk aşaması [id:: mot-bas-1k] ^mot-bas-1k
     - kanit:: test 123/123 (KilometreTesti 2/2: madde düzeyi kilometre + miras, faz kapısı sirali/serbest); ruff + mypy temiz; ikinci proje ilerleme + dogrula temiz; yeni komut yh kilometre, Harita.kilometre, sira.faz_kapisi; dosya: skills/yh/reference/hat.md
   - [x] **1l** Test stratejisi ve bitti tanımı: test / lint / doğrulama komutları, kanıt biçimi; kod başlamadan iskelet [id:: mot-bas-1l] ^mot-bas-1l
     - kanit:: test 155/155 (yeni test_hat 2: test_test_komutlar_bitti_tanimi_onay_tarif_iskelet, test_test_iskelet_komutlar_gecmeden_kapanmaz_toml_korunur; test_uctan_uca test aşaması artık CLI ile: ekle --sablon + ekle --komut, sor, cevap, uygula, [tarif] 4 komut, iskelet TST-OLC ilk iş); ruff + mypy temiz; yh dogrula 0 hata; mutasyon 4/4 yakalandı (imza, dogrulama, çok satırlı TOML, TOML koruması); dosya: motor/yolharitasi/hat.py, motor/yolharitasi/cli.py, motor/yolharitasi/bicim.py, sablonlar/yazilim/sablon.toml, skills/yh/reference/hat.md, docs/TASARIM.md; commit yok
+    - bulunan:: 0/1
   - [x] **1m** Hesaplar, maliyet, gizli bilgi, lisans: API anahtarı, barındırma, ücretli servis, .env düzeni, projenin lisansı (§8 kişiye) [id:: mot-bas-1m] ^mot-bas-1m
     - kanit:: test 157/157 · ruff temiz · mypy temiz · dosya: motor/yolharitasi/hat.py (yh hat hesap: ekle/lisans/sor/uygula), dosya: tests/test_hat.py (2 yeni test), dosya: tests/test_uctan_uca.py (hesap CLI)
+    - bulunan:: 0/1
   - [x] **1n** Risk ve deneme: belirsiz teknik kararlar için küçük deneme (spike) maddesi; sonucu karar olur, sonra kod [id:: mot-bas-1n] ^mot-bas-1n
     - kanit:: test 174/174 (yeni test_hat 3: risk deneme kanıtla karar olur + aşama kendiliğinden kapanır, risk yok kişiye red deneme ister, risk yok onayla kapanır; test_uctan_uca risk adımı CLI ekle + sonuc); ruff check temiz; mypy temiz; yh dogrula 0 hata; yeni komut yh hat risk ekle/sonuc/yok/kapat; dosya: motor/yolharitasi/hat.py, dosya: motor/yolharitasi/cli.py, dosya: motor/yolharitasi/bicim.py, dosya: tests/test_hat.py, dosya: tests/test_uctan_uca.py, dosya: skills/yh/reference/hat.md, dosya: docs/TASARIM.md; commit yok
   - [x] **1o** Plan kapanışı: bütün ağaç gözden geçirilir, yh dogrula + kapsam temiz, kişi onayı; kod kapısını açan madde [id:: mot-bas-1o] ^mot-bas-1o
     - kanit:: test 26/26 (test_hat + test_uctan_uca; yeni test_hat 3: kapanis engel varken sorulmaz, onayla kod kapısı açılır + ağaç değişirse onay geçmez + onaydan sonra bekleyen soru engeller, red değişiklik ister; uçtan uca 12. adım CLI hat kapanis sor/cevap/uygula); tam takım 190/191, tek kırmızı test_kasa_temiz.test_ad_yok başka oturumun K-0031 notu yüzünden (YAY-HER-6); mutasyon 5/5 yakalandı (imza, uygula engeli, dogrula, soru, aşama); ruff check temiz; mypy temiz; yh dogrula 0 hata; yh kapsam boş; yeni komut yh hat kapanis [sor | uygula]; dosya: motor/yolharitasi/hat.py, dosya: motor/yolharitasi/cli.py, dosya: tests/test_hat.py, dosya: tests/test_uctan_uca.py, dosya: skills/yh/reference/hat.md, dosya: docs/TASARIM.md; commit yok
+    - bulunan:: 1/1
   - [x] **1p** Sonradan gelen ana dal: kod başladıktan sonra yeni dal eklenirse o dal için kısa hat (dal planı bitmeden o dalda kod yok) [id:: mot-bas-1p] [dependsOn:: mot-bas-2h] ^mot-bas-1p
     - sorun:: S-0011
     - kanit:: test test_hat 27/27 + test_uctan_uca 1/1 (yeni: test_sonradan_dal_kisa_hat_bitmeden_kod_yok, test_dal_hatti_kapaninca_hatsiz_dal_beklemez, uçtan uca 13. adım yalnız CLI: yeni alan bekler, kısa hat 3 aşama, dal dışı öneri reddi, kapanış onayıyla yeni dal kod sürer); tam takım 213/215, 2 kırmızı bu maddeyle ilgisiz (test_bekci: Plan yürütücü.md MOT-KOS-22 özel ad; test_devir: son biten MOT-SRG-1c kanıt biçimi); mutasyon 6/6 yakalandı (kapı, kısa hat, dalsız koşulu, dal sınırı, planlı red, iptal dal); ruff + mypy temiz; yh dogrula 0 hata; dosya: motor/yolharitasi/sira.py, motor/yolharitasi/hat.py, motor/yolharitasi/cli.py, tests/test_hat.py, tests/test_uctan_uca.py, skills/yh/reference/hat.md, docs/TASARIM.md; commit yok
-- [ ] **2** Yarım proje hattı: koddan çıkar, yalnız boşluğu sor, dal başına kod kapısı (K-0006) [id:: mot-bas-2] ^mot-bas-2
-  - kabul:: quest3_kask üzerinde 1..9 adım; sorulan soru sayısı yeni projeden az; ilk devir kaldığımız yerden
-  - kaynak:: [[F-0001 Başlangıç hattı fikirden soy ağacına, plan bitince]]
-  - [ ] **2a** Önce bak, dokunma: keşif (§22.2) + son commit, açık dal, commit'lenmemiş iş, STATE/JOURNAL notları + anlık görüntü [id:: mot-bas-2a] ^mot-bas-2a
-  - [ ] **2b** Amacı geri çıkar: README / commit / notlardan tek cümle, kişi doğrular; istenen ↔ yapılmış farkı (sapma listesi) [id:: mot-bas-2b] ^mot-bas-2b
-  - [ ] **2c** Taban: build + test kişi onayıyla bir kez; kırmızılar ilk sorun kayıtları [id:: mot-bas-2c] ^mot-bas-2c
-  - [x] **2d** Var olanı ağaca dök: klasör / manifestten ana dallar, biten tek satır, açık yaprak; koddan okunan kararlar 'verilmiş karar' (sorulmaz) [id:: mot-bas-2d] ^mot-bas-2d
-    - kanit:: test 200/200 (yeni test_yarim 2/2: taslak dallar = manifest + kod klasörü + kök, dal başına biten tek satır kanıt commit, commit'lenmemiş / git dalı / TODO yaprak, tırnak içi TODO sayılmaz, tek [/] kuralı, verilmiş karar dil/altyapi/test/lisans; uygula yazar, yeniden çalışınca 0 ekler, kişinin dil kararına dokunmaz, süzgeç altyapi CEVAP React kaynak kod, dogrula 0 hata); mutasyon 5/5 yakalandı (tek [/], tırnak denetimi, kişi kararı ezme, çift ekleme, biten satır); ruff check + format temiz; mypy temiz; yh dogrula 0 hata; yeni komut yh yarim agac [--uygula]; dosya: motor/yolharitasi/yarim.py, dosya: motor/yolharitasi/cli.py, dosya: tests/test_yarim.py, dosya: docs/TASARIM.md, dosya: skills/yh/reference/hat.md; commit yok
-  - [ ] **2e** Boşluk analizi: başlangıç hattı aşamalarıyla karşılaştır, yalnız eksikleri sor; çelişen öneride varsayılan mevcut karar + değişim maliyeti [id:: mot-bas-2e] [dependsOn:: mot-bas-10] ^mot-bas-2e
-  - [ ] **2f** Yarım iş ayıklama: açık dal / TODO / yarım madde için bitir · dondur · at önerisi, tek turda; eski bağımlılık ve borç sorun olur [id:: mot-bas-2f] ^mot-bas-2f
-  - [ ] **2g** Yeni sıra: önce kırığı onar, sonra en çok iş açan yarımı bitir, en son yeni dallar [id:: mot-bas-2g] ^mot-bas-2g
-  - [x] **2h** Dal başına kod kapısı: planı tam dalda kod sürer, eksik dalda bekler [id:: mot-bas-2h] ^mot-bas-2h
-    - kanit:: test 135/135 (test_hat 7/7, yeni test_dal_basina_kapi: iki dal hattı, alan kodu eşleşmesi, çakışan/dalsız hat reddi, tam dal kod sürer / eksik dal bekler, imleç); ruff + format + mypy temiz; dosya: motor/yolharitasi/sira.py, motor/yolharitasi/hat.py, skills/yh/reference/hat.md; commit'lenmemiş
-  - [ ] **2i** Uçtan uca deneme: quest3_kask (YAY-HER-1 ikinci proje), ilk devir kaldığımız yerden [id:: mot-bas-2i] ^mot-bas-2i
-- [x] **3** Fazlı plan promptunu ayırma: faz = kilometre taşı, işler dallara, faz kapısı, kayıpsız kapsam [id:: mot-bas-3] ^mot-bas-3
-  - kabul:: örnek fazlı promptlar (kişinin F-0001 notu, ikinci projenin R-091 faz listesi) kuru çalışmada doğru ayrılır; her cümle bir maddeye düşer (kapsam boş)
-  - soru:: Fazlı plan promptunda fazlar haritaya nasıl girsin?
-  - secenek:: faz = kilometre taşı, işler dallara
-  - secenek:: her faz ayrı alan
-  - secenek:: ayrı faz dosyası
-  - oneri:: faz = kilometre taşı, işler dallara
-  - karar:: K-0008
-  - kanit:: test 129/129 (test_faz 6/6: zincir + başlıklı + tek satır ayırıcı, kuru çalışma yazmaz, kilometre + madde + faz kapısı, karşılıksız cümle ve boş dal reddi); ruff + format + mypy temiz; ölçüm: kişinin F-0001 notu 6 faz + önsöz / 10 cümle, ikinci projenin R-091 satırı F0-F9 10 faz / 11 cümle; dosya: motor/yolharitasi/faz.py
-- [ ] **4** hat kur: kapanış aşamasındaki kisi:: onay yh dogrula uyarısı verir (karar | el | §8 bekler) [id:: mot-bas-4] ^mot-bas-4
-  - bulundu:: mot-bas-1e
-- [ ] **5** indirme aşaması erken kapanır: ilk kayıt kaydedilince başka kayıt yoksa aşama biter, sonra ekle reddedilir (kararlar gibi toplu kapanış) [id:: mot-bas-5] ^mot-bas-5
-  - bulundu:: mot-bas-1f
-- [ ] **6** hat skill: tek ortak sözcük (text, notes) ilgisiz skill'leri 0.33 ile eşler; İngilizce dur sözcüğü ve en az 2 kök eşiği [id:: mot-bas-6] ^mot-bas-6
-  - bulundu:: mot-bas-1j
-- [ ] **7** hat alan notu yeni projede hemen 8 KB sınırını aşar (dogrula uyarısı); hat maddeleri ayrı nota ya da kısa alanlar [id:: mot-bas-7] ^mot-bas-7
-  - bulundu:: mot-bas-1j
-- [ ] **8** amac_sorgusu soru + cevabı birleştirir: benzer kartı Amaç ve tasarım istemi okunaksız; yalnız cevaplar, ilki amaç [id:: mot-bas-8] ^mot-bas-8
-  - bulundu:: mot-bas-1j
-- [ ] **9** bitti [ ] iken yalnız plan kapısını denetler: kisi:: (karar / el) maddesi onaysız kapanır; kapı türüne göre karar [id:: mot-bas-9] ^mot-bas-9
-  - bulundu:: mot-bas-1j
-- [x] **10** Yarım projede mimari denetim: amaç ↔ mimari, backend, dosya yapısı; düzeltme maddeye, büyük değişiklik kişiye (F-0006) [id:: mot-bas-10] [dependsOn:: mot-bas-2d, mot-srg-1c] ^mot-bas-10
-  - kaynak:: [[F-0006 Yarım projede mimari denetim 3 soru]]
-  - [x] **10a** Amaç ↔ mimari: geri çıkarılan amaç (2b) + kod haritası (EKL-KUR-1f) ile mimari özet; daha iyi yöntem için benzer projeler (§21.2); gerekçeli öneri [id:: mot-bas-10a] ^mot-bas-10a
-    - kaynak:: [[F-0006 Yarım projede mimari denetim 3 soru]]
-    - kanit:: test test_mimari 5/5 (yeni: özet dallar / yönler / döngü / merkez / büyük / işaretler, amaç kararı README tahmininden önce, amaç yoksa kart açılmaz, konu: mimari fikir kartı İç tarama özeti + tekrar açmaz + kanıtlı kartın Seçilen yol önerisi özette, CLI yh yarim mimari --fikir); tam takım 221/222, 1 kırmızı ilgisiz (test_devir: son biten MOT-KOS-22b kanıt biçimi); mutasyon 6/6 yakalandı; ruff check + format + mypy temiz; yh dogrula 0 hata; gerçek depoda yh yarim mimari çalıştı (bulunan EKL-KUR-4); dosya: motor/yolharitasi/mimari.py, motor/yolharitasi/cli.py, tests/test_mimari.py, skills/yh/reference/hat.md, docs/TASARIM.md; commit yok
-  - [x] **10b** Backend denetimi: katmanlar, veri, API, hata ve test, gizli bilgi; her bulgu sorun ya da madde (bulundu::) [id:: mot-bas-10b] ^mot-bas-10b
-    - kaynak:: [[F-0006 Yarım projede mimari denetim 3 soru]]
-    - kanit:: test test_backend 7/7 (yeni: altı başlık bulguları Flask örneği: ters katman / atlama, SQL f-dizesi sorun, giriş katmanında SQL, göç yok, OpenAPI yok, doğrulayıcı yok, boş except, .env .gitignore'da değil, kodda AWS + parola sorun, yer tutucu ve .env.example sayılmaz, gizli değer çıktıya yazılmaz; testsiz uç nokta; backend yoksa uygulanmaz; git: izlenen .env sorun, yok sayılan dosya madde değil, git'te sqlite; uygula: sorun düğümü engeller + P0 çözüm, madde bulundu::, dal notuna (yol:) düşer, tekrar yazmaz, harita gizli değer içermez, dogrula 0 hata; JS: express rota, boş catch, şablon SQL, test komutu tanımsız; CLI yh yarim backend --uygula --dugum); tam takım 229/229; mutasyon 8/8 yakalandı; ruff check + format (kendi dosyaları) + mypy temiz; yh dogrula 0 hata; gerçek depoda yh yarim backend çalıştı (backend yok, 1 hata bulgusu); bulunan MOT-BAS-12; dosya: motor/yolharitasi/backend.py, motor/yolharitasi/cli.py, tests/test_backend.py, skills/yh/reference/hat.md, docs/TASARIM.md; commit yok
-  - [x] **10c** Dosya yapısı: şablon çekirdeğiyle (MOT-BAS-1h) karşılaştır; gerekirse çekirdek önerisi (klasör iskeleti taslağı) [id:: mot-bas-10c] ^mot-bas-10c
-    - kaynak:: [[F-0006 Yarım projede mimari denetim 3 soru]]
-    - kanit:: test test_yapi 9/9 (yeni: çekirdek var / eşdeğer / yok (lib, spec, kod taşıyan motor/ src eşdeğeri, test/ projeye özgü sayılmaz), kökte dağınık kod büyük + kisi:: karar (setup.py / test hariç, hedef eşdeğer klasör), kökte test, betik, test/ + tests/ ikiz, büyük projede docs yok, küçük projede docs / scripts gerekmez, kalabalık kök, README, git'te .gitignore yok, git'te __pycache__, CLAUDE.md yok / eksik (yh bloğu, komutlar, klasörler), projenin [[duzen]] listesi şablonun yerine, çekirdek önerisi iskelet taslağı (var / eşdeğer ad korunur / aç / gerek yok), uygula bulundu:: + ice:: denetim:yapi + dal notuna / kök dalına / düğüme alan, büyük madde sira.kapi kişi kapısı, tekrar yazmaz, dogrula 0 hata, CLI yh yarim yapi --uygula); tam takım 248/249, 1 kırmızı ilgisiz (test_devir.test_kendi_haritasi: gerçek haritada son biten MOT-KOS-23f kanıt biçimi); mutasyon 7/7 yakalandı; ruff check temiz, ruff format (kendi dosyaları) temiz, mypy temiz; yh dogrula 0 hata; gerçek depoda yh yarim yapi çalıştı (README yok: YAY-HER-1g'de planlı; CLAUDE.md'de yh bloğu yok); dosya: motor/yolharitasi/yapi.py, motor/yolharitasi/cli.py, tests/test_yapi.py, skills/yh/reference/hat.md, docs/TASARIM.md; commit yok
-  - [x] **10d** Bulgular haritaya: küçük düzeltme doğrudan madde; büyük mimari değişiklik kisi:: karar kapısı + tek turda soru (ölçüt: dokunduğu alan / çekirdek klasör) [id:: mot-bas-10d] ^mot-bas-10d
-    - kaynak:: [[F-0006 Yarım projede mimari denetim 3 soru]]
-    - kanit:: test test_bulgular 9/9 (yeni: ölçüt alan sayısı / kod çekirdeği klasörü / bayrak, test klasörü çekirdek değil; mimari kart önerisi kanıtlı + cevap kısmen/değil büyük; uygula küçük madde kapısız, büyük kisi:: karar + sira.kapi kişi, tek karar maddesi [?] bütün büyük kodları soruda, yeniden çalışınca eklemez ve ikinci soru açmaz; onay hepsi: onay:: + kapı açılır + karar maddesi biter; kodla seçim: seçilmeyen iptal; anlaşılmayan cevap hata; liste sonradan değişti: onay reddedilir, --sor aynı karar maddesini yeni imzayla sorar, eski seçenek / cevap silinir; hiçbiri: hepsi iptal; backend ters katman iki dal alanı büyük, SQL sorunu kapıya girmez; yapi --uygula da ortak ölçüt; CLI yh yarim bulgular göster / --uygula --oneri); tam takım 258/258; mutasyon 13/13 yakalandı; ruff check + format (kendi dosyaları) + mypy temiz; yh dogrula 0 hata; gerçek depoda yh yarim bulgular çalıştı (2 küçük, 0 büyük); dosya: motor/yolharitasi/bulgular.py, motor/yolharitasi/yapi.py, motor/yolharitasi/backend.py, motor/yolharitasi/mimari.py, motor/yolharitasi/cli.py, tests/test_bulgular.py, skills/yh/reference/hat.md, docs/TASARIM.md; commit yok
-  - [x] **10e** Uçtan uca: örnek yarım projede 3 soru maddelere döner; boşluk analizi (2e) denetimden sonra (test_uctan_uca) [id:: mot-bas-10e] ^mot-bas-10e
-    - kaynak:: [[F-0006 Yarım projede mimari denetim 3 soru]]
-    - kanit:: test 260/260 OK (test_uctan_uca 2/2; test_yarim_projede_uc_soru_maddelere_doner: ağaç→mimari/backend/yapı bulguları bulundu:: maddeye, büyükler kisi::karar tek soru, onay sonrası sıradaki boşluk analizi 2e) · ruff temiz · mypy 39 dosya temiz · dosya: tests/test_uctan_uca.py
-- [ ] **11** Birden çok açık hat: aşama komutları (dallar / maddeler / kapanis) ilk açık hattı seçer; iki kısa hat aynı anda açıkken hat seçimi (--hat <ID>) [id:: mot-bas-11] ^mot-bas-11
-  - bulundu:: mot-bas-1p
-- [ ] **12** yh kapsam: ice:: yarim:… / denetim:… anahtarlı maddeler [[ice]] kaynağı olmadığı için 'kaynakta yok (kapandı)' sayılıyor; kaynagi_kapanan yalnız [[ice]] birim anahtarlarına baksın [id:: mot-bas-12] ^mot-bas-12
-  - bulundu:: mot-bas-10b
+    - bulunan:: 0/1

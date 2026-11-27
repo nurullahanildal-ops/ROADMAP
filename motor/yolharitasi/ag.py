@@ -9,12 +9,13 @@ from __future__ import annotations
 from collections.abc import Callable
 from typing import Any
 
-from . import geribag, gorunum, yerimi
+from . import geribag, gorunum, kapanis, yerimi
 from .ayar import Ayar
 
 GORUNUM = "gorunum"
 YERIMI = "yerimi"
 GERIBAG = "geribag"
+KAPANIS = "kapanis"
 
 # Olay → tüketici adları (sıralı). Yeni bağ buraya bir satır.
 OLAYLAR: dict[str, tuple[str, ...]] = {
@@ -23,8 +24,8 @@ OLAYLAR: dict[str, tuple[str, ...]] = {
     "yarim": (GORUNUM,),
     "ayarla": (GORUNUM,),
     "basla": (GORUNUM, YERIMI),
-    "bitti": (GORUNUM, YERIMI, GERIBAG),
-    "iptal": (GORUNUM, YERIMI),
+    "bitti": (GORUNUM, YERIMI, KAPANIS, GERIBAG),
+    "iptal": (GORUNUM, YERIMI, KAPANIS),
     "ekle": (GORUNUM, GERIBAG),
     "sorun": (GORUNUM, GERIBAG),
     "kapat": (GORUNUM, GERIBAG),
@@ -53,6 +54,7 @@ TUKETICILER: dict[str, Callable[[Ayar], Any]] = {
     GORUNUM: _gorunum,
     YERIMI: yerimi.guncelle,
     GERIBAG: geribag.guncelle,
+    KAPANIS: kapanis.guncelle,
 }
 
 

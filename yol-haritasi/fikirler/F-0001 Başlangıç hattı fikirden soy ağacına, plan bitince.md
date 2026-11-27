@@ -7,6 +7,8 @@ tarih: 2026-11-26
 boyut: XL
 dogrulandi: evet
 maddeler: mot-bas-1, mot-bas-1a, mot-bas-1b, mot-bas-1c, mot-bas-1d, mot-bas-1e, mot-bas-1f, mot-bas-1g, mot-bas-1h, mot-bas-1i, mot-bas-1j
+ilerleme: 10/10
+uygulandi: 2026-11-27
 ---
 # F-0001 Başlangıç hattı: fikirden soy ağacına, plan bitince kod
 

@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: kisi
 tarih: 2026-11-26
 dugum: mot-kos-13
+uygulandi: 2026-11-27
 ---
 # K-0036 MOT-KOS-13 kabulü her TAMAM maddede otomatik commit istiyor; K-0030 cevabın 'otomatik commit yok, commit her seferinde kişiye sorulur' diyor. Çelişki: kabul nasıl değişsin?
 

@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: kisi
 tarih: 2026-11-26
 dugum: yay-her-5
+uygulandi: 2026-11-27
 ---
 # K-0031 YAY-HER-5 kişi onayı bekliyor (kapı: kişi kategorisi); verilirse maddeye `onay:: kisi` yazılır
 

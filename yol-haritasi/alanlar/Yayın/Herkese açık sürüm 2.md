@@ -14,6 +14,7 @@ Amaç: herkese açık sürüm ve ikinci proje (§22.6; Y9).
     - onay:: kisi
     - oncelik:: P1
     - kanit:: test test_urun_amaci 2/2 (amaç cümleleri toml [proje] amac = TASARIM §0 = README taslağı = 00 Proje Tanıtımı); takım 178/179 (test_devir kendi_haritasi: önceki YAY-HER-2i kanıt biçimi); ruff+mypy temiz; dogrula 0 hata; dosya: .yolharitasi.toml, docs/TASARIM.md §0, docs/YAYIN-METNI.md, 00 Proje Tanıtımı (yh uret), tests/test_urun_amaci.py
+    - bulunan:: 1/2
   - [x] **2b** Pilot belgesi ikinci projeye: docs/PILOT-*.md içeriği ikinci projenin R-109 planına taşınır, buradan silinir (K-0019; ikinci projeye yazma bu karara dayanır) [id:: yay-her-2b] ^yay-her-2b
     - kaynak:: [[F-0004 İkinci projeyi repodan tamamen çıkar; yh kendi başına]]
     - onay:: kisi
@@ -25,6 +26,7 @@ Amaç: herkese açık sürüm ve ikinci proje (§22.6; Y9).
     - onay:: kisi
     - oncelik:: P1
     - kanit:: test takım 181/181 (kapanış sonrası), ruff+mypy temiz, dogrula 0 hata; docs/TASARIM.md: §1, §13, §17, §24 + toml örneği, devir kartı örneği, Y-tablosu, §21/§22/§23 proje adı geçişleri genel anlatıma çevrildi; grep proje adları, Torvis, PILOT- = 0; LF
+    - bulunan:: 1/1
   - [x] **2d** pilot dalı dalı haritadan çıkar: PIL kategorisi ve PIL-VZ alanı silinir; ikinci projenin kendi haritasında yoksa maddeler oraya taşınır; pil-vz bağımlılıkları temizlenir [id:: yay-her-2d] ^yay-her-2d
     - kaynak:: [[F-0004 İkinci projeyi repodan tamamen çıkar; yh kendi başına]]
     - onay:: kisi
@@ -36,6 +38,7 @@ Amaç: herkese açık sürüm ve ikinci proje (§22.6; Y9).
     - onay:: kisi
     - oncelik:: P1
     - kanit:: test 184/184 OK (yeni tests/test_kasa_temiz.py: kasada ad 0, olay günlüğü motorla okunur, hafıza bağları çözülür); ruff + mypy temiz; dogrula 0 hata; kararlar, hafiza, fikirler, Sözlük, devir, olaylar.jsonl genel ad; K-0018, K-0019, F-0004, hafıza notu yeniden adlandı, bağlar güncel
+    - bulunan:: 1/1
   - [x] **2f** Testler ve ayar: test_cizim, test_ice fixture'ları genel ad; .yolharitasi.toml PIL kategorisi çıkar; YAYIN-METNI temiz [id:: yay-her-2f] ^yay-her-2f
     - kaynak:: [[F-0004 İkinci projeyi repodan tamamen çıkar; yh kendi başına]]
     - onay:: kisi
@@ -55,6 +58,7 @@ Amaç: herkese açık sürüm ve ikinci proje (§22.6; Y9).
     - oneri:: bağlayıcıyı ikinci projenin deposuna taşı + test_fikir adını genel yap
     - karar:: K-0029
     - kanit:: test 187/187 (test_bekci 3/3, test_kasa_temiz OK); ruff + mypy temiz; dogrula 0 hata; bağlayıcı ikinci proje deposuna taşındı (config/yh_baglayici.toml, cmp aynı), baglayicilar/ silindi; kişi: taşı onayı 2026-11-26
+    - bulunan:: 1/1
   - [x] **2i** ikinci proje adaptörünü motordan çıkar: dosya.py ikinci proje adaptörü ve saglik.py PROJE_TASINACAK ikinci proje tarafında yerel bağlayıcıya; motor genel, ikinci projede /yh çalışır [id:: yay-her-2i] ^yay-her-2i
     - kabul:: motor/ içinde proje adı 0; testler geçer
     - boyut:: M

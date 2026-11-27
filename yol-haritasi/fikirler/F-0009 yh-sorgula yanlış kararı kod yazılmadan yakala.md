@@ -8,6 +8,7 @@ boyut: L
 merdiven: 3
 dogrulandi: evet
 maddeler: mot-srg-1, mot-srg-1a, mot-srg-1b, mot-srg-1c, mot-srg-1d, mot-srg-1e, mot-srg-1f, mot-srg-1g, mot-srg-1h
+ilerleme: 1/9
 ---
 # F-0009 yh-sorgula: yanlış kararı kod yazılmadan yakala
 

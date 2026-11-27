@@ -22,9 +22,10 @@ Amaç: Bir iş bitince bütün notlar ve durum dosyaları senkron; madde, sorun,
     - kaynak:: [[F-0010 Sinir ağı komutlar arası senkron ve notlar arası ç]]
     - oncelik:: P1
     - kanit:: test 345/345; ruff, mypy temiz; tests/test_geribag.py 4 test
-  - [ ] **1d** Kapanış zinciri: bitti → sorun, üst, fikir ilerlemesi, kilometre, karar uygulandı, bulundu kaynağı; aynı soru tek cevapla kapanır (test) [id:: mot-ag-1d] ^mot-ag-1d
+  - [x] **1d** Kapanış zinciri: bitti → sorun, üst, fikir ilerlemesi, kilometre, karar uygulandı, bulundu kaynağı; aynı soru tek cevapla kapanır (test) [id:: mot-ag-1d] ^mot-ag-1d
     - kaynak:: [[F-0010 Sinir ağı komutlar arası senkron ve notlar arası ç]]
     - oncelik:: P1
+    - kanit:: test 351/351 (6 yeni: tests/test_kapanis.py); ruff, mypy temiz; kapanis.py zinciri + suzgec.cevap aynı soru
   - [ ] **1e** Bayat durum: kos durum son çıkışı, devir, SIMDI kaynağın güncel hâline bakar (test) [id:: mot-ag-1e] ^mot-ag-1e
     - kaynak:: [[F-0010 Sinir ağı komutlar arası senkron ve notlar arası ç]]
     - oncelik:: P1

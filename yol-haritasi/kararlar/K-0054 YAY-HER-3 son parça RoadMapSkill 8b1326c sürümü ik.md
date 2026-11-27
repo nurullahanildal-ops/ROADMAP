@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: kisi
 tarih: 2026-11-27
 dugum: yay-her-3
+uygulandi: 2026-11-27
 ---
 # K-0054 YAY-HER-3 son parça: RoadMapSkill 8b1326c sürümü ikinci projeye kurulsun mu? İkinci projenin deposuna yazma + orada commit gerekiyor (orada commit'lenmemiş iş var).
 

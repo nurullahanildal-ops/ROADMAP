@@ -18,6 +18,7 @@ Amaç: motorun çekirdeği (TASARIM §16 Y1).
   - dosyalar:: motor/yolharitasi/cli.py,motor/yolharitasi/islem.py
   - kanit:: test: tests.test_islem.test_gecersiz_alan_degeri_reddedilir_nota_yazilmaz + test_komut_yolu_gecersiz_degeri_yazmaz (yh ekle --oncelik yuksek, yh ayarla boyut XL / kisi ben çıkış 2 + doğru biçim iletisi; yh oncelik yuksek argparse reddi; not değişmez); cli ayarla da islem.alanlari_denetle'den geçer; tam takım 265 test OK (4 koşudan 1'inde tanımlanamayan 1 error, tekrarı temiz), ruff ve mypy temiz
   - sorun:: S-0020
+  - bulunan:: 2/2
 - [ ] **3** Alan notlarını böl: Başlangıç hattı (12 KB) ve Plan yürütücü (10 KB) ≤ 8 KB; kimlikler ve bağlar korunur [id:: mot-cek-3] ^mot-cek-3
   - kabul:: yh dogrula 0 uyarı; kimlik sayısı aynı
   - boyut:: S
@@ -27,6 +28,7 @@ Amaç: motorun çekirdeği (TASARIM §16 Y1).
   - secenek:: 1a–1p'yi ayrı alana taşı (üst bağı kopar)
   - oneri:: sınır istisnası: tek üst maddeli (bölünemez) alan notunda dogrula 8 KB uyarısı vermez (dogrula.py + saglik.py)
   - karar:: K-0055
+  - bulunan:: 1/2
 - [x] **4** test_devir.test_kendi_haritasi düşüyor: gerçek harita 'Biten' satırı 'kanıt (test|commit|ölçüm|kişi)' yerine 'kanıt eklenti/…' (dosya kanıtı) gösteriyor [id:: mot-cek-4] ^mot-cek-4
   - boyut:: S
   - bulundu:: mot-cek-2
@@ -40,6 +42,7 @@ Amaç: motorun çekirdeği (TASARIM §16 Y1).
 - [x] **7** Kararsız test avı: ilk koşuda 265 testten 1'i error verdi, tekrar koşularda temiz; hangi test olduğu yakalanmadı [id:: mot-cek-7] ^mot-cek-7
   - bulundu:: mot-cek-2
   - kanit:: test 271/271 (3 düz + 17 .tmp çalkalama altında OK; 1 çalkalamalı koşu errors=1, yakalanmadı: MOT-CEK-11). Sebep: test_devir.test_kendi_haritasi canlı _durum'u copytree ediyordu; kos'un kos_canli.json.<pid>.tmp dosyası kopyadan önce silinince shutil.Error (yarışta 300 kopyada 70). Düzeltme: tests/canli.py kasa_kopyala (.kilit/*.tmp atlar, kaybolanı yok sayar, PermissionError'da yeniden dener), jsonl_oku (yarım son satır); test_bekci, test_kasa_temiz aynı korumayı aldı; tests/test_canli.py yarış regresyonu (eski yöntemle error verir). ruff + mypy temiz
+  - bulunan:: 2/2
 - [ ] **8** Başlangıç hattı 1. madde (alt maddeleriyle 10 KB) bölünemiyor: ya 1a–1p yh yeniden tasi ile ayrı alana (üst bağı kopar) ya sınır istisnası; kişi karar verir [id:: mot-cek-8] ^mot-cek-8
   - bulundu:: mot-cek-3
   - soru:: MOT-CEK-8: Başlangıç hattı 1. madde (alt maddeleriyle 10 KB) bölünemiyor. A) 1a–1p'yi 'yh yeniden tasi' ile ayrı alana taşı (üst bağı kopar). B) Sınır istisnası tanı (10 KB kalsın). Hangisi?

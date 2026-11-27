@@ -8,6 +8,8 @@ boyut: M
 merdiven: 3
 dogrulandi: evet
 maddeler: mot-bas-10, mot-bas-10a, mot-bas-10b, mot-bas-10c, mot-bas-10d, mot-bas-10e
+ilerleme: 6/6
+uygulandi: 2026-11-27
 ---
 # F-0006 Yarım projede mimari denetim: 3 soru
 

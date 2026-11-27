@@ -5,6 +5,7 @@ kapsam: proje
 kaynak: kisi
 tarih: 2026-11-26
 dugum: mot-bas-3
+uygulandi: 2026-11-27
 ---
 # K-0008 Fazlı plan promptunda fazlar haritaya nasıl girsin?
 

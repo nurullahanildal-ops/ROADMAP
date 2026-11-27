@@ -8,6 +8,7 @@ boyut: L
 merdiven: 1
 dogrulandi: evet
 maddeler: mot-kos-20, mot-kos-20a, mot-kos-20b, mot-kos-20c, mot-kos-20d, mot-kos-20e, mot-kos-20f, mot-kos-20g
+ilerleme: 2/8
 ---
 # F-0005 Kesintisiz kos: bağlam devri sağlam, sürücü kendini tazeler, uyku engeli, telefon bildirimi
 

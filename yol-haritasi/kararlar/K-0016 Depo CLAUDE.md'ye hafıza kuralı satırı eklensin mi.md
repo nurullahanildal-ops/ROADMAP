@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: kisi
 tarih: 2026-11-26
 dugum: mot-bey-2e
+uygulandi: 2026-11-27
 ---
 # K-0016 Depo CLAUDE.md'ye hafıza kuralı satırı eklensin mi: 'Hafıza: dersler yol-haritasi/hafiza/ (yh ders ekle); BEYİN yalnız okunur, yazılmaz (K-0012). Hata çözülünce ya da yöntem oturunca ders yazılır.'
 

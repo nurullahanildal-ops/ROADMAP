@@ -140,16 +140,20 @@ def cevap(ayar: Ayar, kimlik: str, cevap_metni: str, kapsam: str = "madde", konu
         soru = m.deger("soru") or m.baslik
         konu = konu or str(m.deger("konu") or "")
         k = karar_yaz(ayar, soru, cevap_metni, kapsam, m.id, konu, "kisi", m.alanlar.get("secenek", []))
-        mm = Harita.yukle(ayar).madde(m.id)
-        alan_yaz(mm.alan.satirlar, mm, "karar", k.id)
-        kutu_degistir(mm.alan.satirlar, mm, " ")
-        not_yaz(mm.alan.yol, mm.alan.satirlar)
-        h = Harita.yukle(ayar)
-        kapanan = []
-        for s in list(h.sorunlar.values()):
-            if s.durum == "acik" and s.madde == m.id and s.tur == "karar":
-                _sorun_kapat(ayar, h, s, f"karar {k.id}", "")
-                kapanan.append(s.id)
-                h = Harita.yukle(ayar)
-        olay.yaz(ayar.durum_dizini, "cevap", id=m.id, karar=k.id)
-        return {"karar": k.id, "madde": m.kod, "kapanan_sorun": kapanan}
+        # aynı soru başka maddelerde de bekliyorsa tek cevapla hepsi kapanır (MOT-AG-1d)
+        ayni = [x.id for x in h.maddeler.values() if x.kutu == "?" and x.id != m.id and (x.deger("soru") or x.baslik) == soru]
+        kapanan: list[str] = []
+        for mid in [m.id, *ayni]:
+            mm = Harita.yukle(ayar).madde(mid)
+            alan_yaz(mm.alan.satirlar, mm, "karar", k.id)
+            kutu_degistir(mm.alan.satirlar, mm, " ")
+            not_yaz(mm.alan.yol, mm.alan.satirlar)
+            h = Harita.yukle(ayar)
+            for s in list(h.sorunlar.values()):
+                if s.durum == "acik" and s.madde == mid and s.tur == "karar":
+                    _sorun_kapat(ayar, h, s, f"karar {k.id}", "")
+                    kapanan.append(s.id)
+                    h = Harita.yukle(ayar)
+        olay.yaz(ayar.durum_dizini, "cevap", id=m.id, karar=k.id, ayni=ayni or None)
+        kodlar = [Harita.yukle(ayar).madde(i).kod for i in ayni]
+        return {"karar": k.id, "madde": m.kod, "kapanan_sorun": kapanan, "ayni_soru": kodlar}

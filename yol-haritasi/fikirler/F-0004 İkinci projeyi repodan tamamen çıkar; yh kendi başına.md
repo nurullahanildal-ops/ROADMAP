@@ -8,6 +8,8 @@ boyut: L
 merdiven: 2
 dogrulandi: evet
 maddeler: yay-her-2, yay-her-2a, yay-her-2b, yay-her-2c, yay-her-2d, yay-her-2e, yay-her-2f, yay-her-2g, yay-her-2h, yay-her-3
+ilerleme: 10/10
+uygulandi: 2026-11-27
 ---
 # F-0004 İkinci projeyi repodan tamamen çıkar; yh kendi başına Claude skill'i
 
