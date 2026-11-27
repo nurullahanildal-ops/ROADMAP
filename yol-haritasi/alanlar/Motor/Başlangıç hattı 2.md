@@ -8,7 +8,7 @@ efor: opus-high
 
 Amaç: Fikirden soy ağacına: kod yazılmadan önceki her adım sırayla sorularak kurulur; plan bitince kod (F-0001)
 
-- [ ] **2** Yarım proje hattı: koddan çıkar, yalnız boşluğu sor, dal başına kod kapısı (K-0006) [id:: mot-bas-2] ^mot-bas-2
+- [x] **2** Yarım proje hattı: koddan çıkar, yalnız boşluğu sor, dal başına kod kapısı (K-0006) [id:: mot-bas-2] ^mot-bas-2
   - kabul:: quest3_kask üzerinde 1..9 adım; sorulan soru sayısı yeni projeden az; ilk devir kaldığımız yerden
   - kaynak:: [[F-0001 Başlangıç hattı fikirden soy ağacına, plan bitince]]
   - [x] **2a** Önce bak, dokunma: keşif (§22.2) + son commit, açık dal, commit'lenmemiş iş, STATE/JOURNAL notları + anlık görüntü [id:: mot-bas-2a] ^mot-bas-2a
@@ -27,7 +27,8 @@ Amaç: Fikirden soy ağacına: kod yazılmadan önceki her adım sırayla sorula
     - kanit:: test 310/310 (yeni test_yenisira 6/6: dört katman kırık P0 / yarım [/]·ice yarim:·ayıklama bitir / var olan dal kaynak_tur yarim / yeni dal; hat aşaması, havuz, kişi eli, [?] altı, düğüm, biten girmez; sıra kırık → en çok iş açan yarım (acar) → var → yeni; göster kipi yazmaz ve uygulanınca olacak sıra N'yi gösterir (önizleme = uygulama sonrası tam_sira, 13 madde); --uygula yalnız önceliksize yarım P1 / yeni dal P3 yazar, kişinin P1 / P2 / P3'ü ezilmez (çelişki dokunulmadı), imleç kırık, günlük yeniden_kucuk 7 nedenli + yarim_sira özeti, yeniden çalışınca 0 yazar ve not aynı, dogrula 0 hata; ağaca dökülmüş dal yoksa yeni dal katmanı yok + --uygula reddeder; --dugum gerekli); mutasyon 11/11 yakalandı; ruff check + format temiz; mypy temiz; yh dogrula 0 hata (2 uyarı önceden var: alan notu 8 KB); bu depoda göster kipi: 56 iş (yarım 1, var olan 55), --uygula reddetti (yarım proje dalı yok), yazılmadı; yeni komut yh yarim sira [--uygula --dugum ID]; dosya: motor/yolharitasi/yenisira.py, dosya: motor/yolharitasi/cli.py, dosya: motor/yolharitasi/ayikla.py, dosya: tests/test_yenisira.py, dosya: docs/TASARIM.md, dosya: skills/yh/reference/hat.md, dosya: skills/yh-kur/SKILL.md; commit yok
   - [x] **2h** Dal başına kod kapısı: planı tam dalda kod sürer, eksik dalda bekler [id:: mot-bas-2h] ^mot-bas-2h
     - kanit:: test 135/135 (test_hat 7/7, yeni test_dal_basina_kapi: iki dal hattı, alan kodu eşleşmesi, çakışan/dalsız hat reddi, tam dal kod sürer / eksik dal bekler, imleç); ruff + format + mypy temiz; dosya: motor/yolharitasi/sira.py, motor/yolharitasi/hat.py, skills/yh/reference/hat.md; commit'lenmemiş
-  - [ ] **2i** Uçtan uca deneme: quest3_kask (YAY-HER-1 ikinci proje), ilk devir kaldığımız yerden [id:: mot-bas-2i] ^mot-bas-2i
+  - [x] **2i** Uçtan uca deneme: quest3_kask (YAY-HER-1 ikinci proje), ilk devir kaldığımız yerden [id:: mot-bas-2i] ^mot-bas-2i
+    - kanit:: test 316/316 (yeni test_yarim_uctan_uca 6/6: alt klasör projesi büyük depoda, geçmiş / durum yalnız o klasör (git -- .), başka projenin commit'i ve değişikliği sayılmaz, status yolu proje köküne göreli + Türkçe ad kaçışsız (quotePath); klasörün kendi commit'i sayılır; amaç ## Amaç başlığından (STATE.md:N), boş başlık sonraki bölümü almaz; defter bölümü okuyucu (Kesinleşmiş kararlar, SIRADAKİ ADIM, Türkçe İ); 2d kök dalda [/] Kaldığımız yer (kaynak STATE.md:satır), commit'lenmemiş yığın [ ], .yolharitasi.toml iş sayılmaz, taslak yazmaz, dogrula 0 hata; 2e notta karar varsa altyapı sorulmaz: soru 3 (amac, test, hesap) < boş yeni proje 4; 2g sıra 1 = kaldığımız yer; yh devir Sırada = Kaldığımız yer; defter yoksa eski davranış); mutasyon 9/9 yakalandı; ruff check + format temiz; mypy temiz; yh dogrula 0 hata (2 uyarı önceden var: alan notu > 8 KB); ölçüm quest3_kask: gerçek klasörde salt okuma keşif (workspace git status önce = sonra, projeye dosya yazılmadı): önce 255 commit / son commit başka proje / amaç ilk commit'ten, sonra 'bu klasörde commit yok, 179 commit'lenmemiş', amaç STATE.md:6; 2c..2h scratchpad kopyasında (gerçek projeye kurulum kişi onayı ister, YAY-HER-1): taban komut yok, ağaç 2 dal + Kaldığımız yer: k33 …, boşluk 3 soru, ayıklama 3 yarım + 1 borç (107 bastırma), sıra 1 kaldığımız yer, devir kartı Sırada UI-KOK-1 Kaldığımız yer: k33; bulunan iş MOT-BAS-14/15/16; dosya: motor/yolharitasi/git.py, dosya: motor/yolharitasi/kesif.py, dosya: motor/yolharitasi/bak.py, dosya: motor/yolharitasi/amac.py, dosya: motor/yolharitasi/yarim.py, dosya: motor/yolharitasi/bosluk.py, dosya: motor/yolharitasi/yenisira.py, dosya: tests/test_yarim_uctan_uca.py, dosya: skills/yh/reference/hat.md; commit yok
 - [x] **3** Fazlı plan promptunu ayırma: faz = kilometre taşı, işler dallara, faz kapısı, kayıpsız kapsam [id:: mot-bas-3] ^mot-bas-3
   - kabul:: örnek fazlı promptlar (kişinin F-0001 notu, ikinci projenin R-091 faz listesi) kuru çalışmada doğru ayrılır; her cümle bir maddeye düşer (kapsam boş)
   - soru:: Fazlı plan promptunda fazlar haritaya nasıl girsin?
@@ -37,8 +38,9 @@ Amaç: Fikirden soy ağacına: kod yazılmadan önceki her adım sırayla sorula
   - oneri:: faz = kilometre taşı, işler dallara
   - karar:: K-0008
   - kanit:: test 129/129 (test_faz 6/6: zincir + başlıklı + tek satır ayırıcı, kuru çalışma yazmaz, kilometre + madde + faz kapısı, karşılıksız cümle ve boş dal reddi); ruff + format + mypy temiz; ölçüm: kişinin F-0001 notu 6 faz + önsöz / 10 cümle, ikinci projenin R-091 satırı F0-F9 10 faz / 11 cümle; dosya: motor/yolharitasi/faz.py
-- [ ] **4** hat kur: kapanış aşamasındaki kisi:: onay yh dogrula uyarısı verir (karar | el | §8 bekler) [id:: mot-bas-4] ^mot-bas-4
+- [x] **4** hat kur: kapanış aşamasındaki kisi:: onay yh dogrula uyarısı verir (karar | el | §8 bekler) [id:: mot-bas-4] ^mot-bas-4
   - bulundu:: mot-bas-1e
+  - kanit:: dogrula.py + islem.py kisi:: kümesi onay içeriyor (48a4939); yeni test tests/test_dogrula.py::test_kisi_degerleri onay/karar/el/§8 uyarısız, bilinmeyen değer uyarılı; 317 test OK, ruff + mypy temiz
 - [ ] **5** indirme aşaması erken kapanır: ilk kayıt kaydedilince başka kayıt yoksa aşama biter, sonra ekle reddedilir (kararlar gibi toplu kapanış) [id:: mot-bas-5] ^mot-bas-5
   - bulundu:: mot-bas-1f
 - [ ] **6** hat skill: tek ortak sözcük (text, notes) ilgisiz skill'leri 0.33 ile eşler; İngilizce dur sözcüğü ve en az 2 kök eşiği [id:: mot-bas-6] ^mot-bas-6
@@ -52,3 +54,9 @@ Amaç: Fikirden soy ağacına: kod yazılmadan önceki her adım sırayla sorula
 - [ ] **13** git.commitlenmemis Türkçe yolu sekizli kaçışla döndürüyor (core.quotePath): yarim / sahipsiz yanlış yol görür [id:: mot-bas-13] ^mot-bas-13
   - dosyalar:: motor/yolharitasi/git.py
   - bulundu:: mot-bas-2a
+- [ ] **14** Sapma: JOURNAL / günlük olay satırları istek sayılmasın (quest3_kask'ta 64 yanlış 'iz yok') [id:: mot-bas-14] ^mot-bas-14
+  - bulundu:: mot-bas-2i
+- [ ] **15** Kurulum şablonu 3B / donanım projesine uysun: kategoriler yazılım (UI / Backend), src dalı UI-SRC'ye düşüyor [id:: mot-bas-15] ^mot-bas-15
+  - bulundu:: mot-bas-2i
+- [ ] **16** Ağaç: tek büyük src/ dalı (175 dosya) alt klasörlerine (ironman/, k16/, k17/ sürüm dalları) bölünsün [id:: mot-bas-16] ^mot-bas-16
+  - bulundu:: mot-bas-2i

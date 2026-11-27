@@ -49,6 +49,20 @@ class DogrulaTesti(KasaTesti):
         ):
             self.assertIn(parca, h)
 
+    def test_kisi_degerleri(self) -> None:
+        # Hat kapanışı `kisi:: onay` yazar (hat.py); dogrula bunu uyarısız geçmeli (MOT-BAS-4).
+        self.not_yaz(
+            "alanlar/UI-UX/Kisi.md",
+            '---\ntur: alan\nkod: UI-KIS\nkategori: "[[UI-UX]]"\n---\n# Kisi\n\n'
+            "- [ ] **1** a [id:: ui-kis-1] ^ui-kis-1\n  - kisi:: onay\n"
+            "- [ ] **2** b [id:: ui-kis-2] ^ui-kis-2\n  - kisi:: karar\n"
+            "- [ ] **3** c [id:: ui-kis-3] ^ui-kis-3\n  - kisi:: el\n"
+            "- [ ] **4** d [id:: ui-kis-4] ^ui-kis-4\n  - kisi:: §8\n"
+            "- [ ] **5** e [id:: ui-kis-5] ^ui-kis-5\n  - kisi:: ben\n",
+        )
+        kisi = [b.mesaj for b in dogrula(self.ayar) if b.mesaj.startswith("kisi::")]
+        self.assertEqual(kisi, ["kisi:: karar | el | onay | §8 olmalı (ben)"])
+
     def test_bicim_surumu(self) -> None:
         yol = self.kok / ".yolharitasi.toml"
         yol.write_text(yol.read_text(encoding="utf-8").replace("bicim = 1", "bicim = 2"), encoding="utf-8")
