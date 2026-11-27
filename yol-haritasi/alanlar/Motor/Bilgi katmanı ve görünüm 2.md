@@ -48,9 +48,10 @@ efor: sonnet-medium
     - kabul:: eşleme okunur, eksik eşleme uyarı; öneri tek soruda kişiye (test)
     - kaynak:: [[F-0011 yh-yapilanlar koşularda yapılanların sade dilde ra]]
     - kanit:: test: 396 test OK (tests/test_anadal.py 6 yeni: eşleme okunur, eksik / fazla alan uyarısı, öneri+onay yazımı, tek soru, cli) · ruff temiz · mypy temiz
-  - [ ] **5c** Sunum verisi: eklentinin okuduğu _durum/agac.json genişler: ana dal › alan › madde, durum, ilerleme, kilometre durağı, sade satır, bağımlılık, şu anki madde; uret ile yenilenir, eski alanlar korunur (test) [id:: mot-gor-5c] [dependsOn:: mot-gor-5a, mot-gor-5b] ^mot-gor-5c
+  - [x] **5c** Sunum verisi: eklentinin okuduğu _durum/agac.json genişler: ana dal › alan › madde, durum, ilerleme, kilometre durağı, sade satır, bağımlılık, şu anki madde; uret ile yenilenir, eski alanlar korunur (test) [id:: mot-gor-5c] [dependsOn:: mot-gor-5a, mot-gor-5b] ^mot-gor-5c
     - kabul:: agac.json haritayla tutarlı; yüzdeler devir kartıyla aynı; eski eklenti alanları bozulmaz (test)
     - kaynak:: [[F-0011 yh-yapilanlar koşularda yapılanların sade dilde ra]]
+    - kanit:: test: 397 test OK (tests/test_cizim.py yeni test_agac_json_sunum_verisi: eski dugumler/cizgiler alanları korunur, sunum yüzdeleri devir kartı ve kilometre_yuzde ile aynı, ana dal toplamı proje toplamı, şu anki madde işaretli) · ruff temiz · mypy temiz
   - [ ] **5d** yh-agac eklentisi sunum görünümü (Harita.html yazılmaz, K-0067): soldan sağa yol (geçilen durak yeşil, Buradasın işareti, ilerisi gri), ana dal şeritleri, her madde; ana dala tıkla diğerleri hayalet (saydam), alt dala tıkla yalnız maddeleri; renk anahtarı, genel ve dal yüzdesi, sade satır üstte, kod yalnız üzerine gelince; var olan sürükleme, not açma, canlı vurgu korunur; obsidian:// adresiyle açılır (test: tests/js node sınaması) [id:: mot-gor-5d] [dependsOn:: mot-gor-5c] ^mot-gor-5d
     - kabul:: seçim, hayalet, içe inme, Buradasın node sınamasında geçer; eski sınamalar yeşil; dış istek yok (test)
     - kaynak:: [[F-0011 yh-yapilanlar koşularda yapılanların sade dilde ra]]

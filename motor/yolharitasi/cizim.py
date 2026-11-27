@@ -436,7 +436,9 @@ def agac_json(ayar: Ayar, h: Harita, maddeler: bool = False) -> dict[str, Any]:
         for k in kutular
     ]
     cizgiler = [{"ust": k.id, "alt": c.id} for k in kutular for c in k.cocuklar]
-    return {"dugumler": dugumler, "cizgiler": cizgiler}
+    from .sunum import sunum
+
+    return {"dugumler": dugumler, "cizgiler": cizgiler, "sunum": sunum(ayar, h)}
 
 
 # --- tanıtım ---

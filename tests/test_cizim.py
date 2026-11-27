@@ -6,7 +6,7 @@ import unittest
 from tests.ornek import KasaTesti
 from yolharitasi import beyin, cizim, devir, gorunum, islem, katman
 from yolharitasi.cizim import GEN, Kutu, yerlesim
-from yolharitasi.sira import tam_sira
+from yolharitasi.sira import havuzda, tam_sira
 
 
 def satir_bul(metin: str, parca: str) -> str:
@@ -116,6 +116,39 @@ class CanvasTesti(KasaTesti):
         self.assertEqual((ses["ad"], ses["duzey"], ses["renk"]), ("Ses yolu", 2, "5"))
         self.assertIn({"ust": "roadmap", "alt": "k0"}, a["cizgiler"])
         self.assertTrue(all(d["duzey"] == 0 or d["y"] > dugum["roadmap"]["y"] for d in a["dugumler"]))
+
+    def test_agac_json_sunum_verisi(self) -> None:
+        islem.basla(self.ayar, "be-ses-2")
+        gorunum.uret(self.ayar)
+        a = json.loads((self.ayar.durum_dizini / "agac.json").read_text(encoding="utf-8"))
+        # eski eklenti alanları korunur
+        self.assertIn("dugumler", a)
+        self.assertIn("cizgiler", a)
+        for d in a["dugumler"]:
+            for alan in ("id", "ad", "not", "x", "y", "duzey", "kod", "renk"):
+                self.assertIn(alan, d)
+        s = a["sunum"]
+        h = self.harita()
+        # yüzde devir kartıyla aynı sayım
+        yap = [m for m in h.maddeler.values() if m.yaprak and m.kutu != "-" and not havuzda(h, m)]
+        biten = sum(1 for m in yap if m.kutu == "x")
+        self.assertEqual((s["proje"]["biten"], s["proje"]["toplam"]), (biten, len(yap)))
+        self.assertEqual(s["proje"]["yuzde"], 100 * biten // len(yap))
+        self.assertIn(f"%{s['proje']['yuzde']} ({biten} / {len(yap)})", devir.kart(self.ayar, baglam=10, yaz=False))
+        for km in s["kilometreler"]:
+            self.assertEqual((km["biten"], km["toplam"]), devir.kilometre_yuzde(h, km["ad"]))
+        # ana dal > alan > madde toplamı projeyle tutarlı; şu anki madde işaretli
+        self.assertEqual(sum(d["toplam"] for d in s["anadallar"]), s["proje"]["toplam"])
+        alanlar = [al for d in s["anadallar"] for al in d["alanlar"]]
+        self.assertEqual(sorted(al["kod"] for al in alanlar), sorted(n.kod for n in h.notlar))
+        maddeler = {m["id"]: m for al in alanlar for m in al["maddeler"]}
+        self.assertEqual(s["simdi"]["kod"], h.madde("be-ses-2").kod)
+        self.assertTrue(maddeler["be-ses-2"]["simdi"])
+        self.assertEqual(maddeler["be-ses-2"]["durum"], "yapiliyor")
+        self.assertEqual(maddeler["be-ses-1"]["durum"], "bitti")
+        self.assertEqual(sum(1 for d in s["anadallar"] if d["simdi"]), 1)
+        adlar = [k["ad"] for k in s["kilometreler"]]
+        self.assertEqual([k["durum"] for k in s["kilometreler"]].count("simdi"), 1 if s["simdi"]["kilometre"] in adlar else 0)
 
     def test_anlasilir_ad_kod_degil(self) -> None:
         h = self.harita()
