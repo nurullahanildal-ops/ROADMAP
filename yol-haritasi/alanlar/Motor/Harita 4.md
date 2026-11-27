@@ -23,13 +23,14 @@ kod: MOT-HRT
   - dosyalar:: yol-haritasi/alanlar/Motor/Plan yürütücü.md,yol-haritasi/alanlar/Motor/Plan yürütücü 2.md,yol-haritasi/alanlar/Motor/Plan yürütücü 3.md,yol-haritasi/alanlar/Motor/Plan yürütücü 4.md,yol-haritasi/alanlar/Motor/Plan yürütücü 5.md,yol-haritasi/alanlar/Motor/Plan yürütücü 6.md,yol-haritasi/alanlar/Motor/Sinir ağı.md
   - sade:: Plan yürütücü ve sinir ağı işlerinin her birine kod bilmeyenin anlayacağı açıklama yazılır
   - kanit:: ölçüm: 62 madde yazıldı, kalan eksik 0
-- [ ] **8b** Başlangıç hattı, sorgu ve çekirdek maddelerine düz açıklama (MOT-BAS, MOT-SRG, MOT-CEK; ~66 madde) [id:: mot-hrt-8b] [dependsOn:: mot-hrt-8a] ^mot-hrt-8b
+- [x] **8b** Başlangıç hattı, sorgu ve çekirdek maddelerine düz açıklama (MOT-BAS, MOT-SRG, MOT-CEK; ~66 madde) [id:: mot-hrt-8b] [dependsOn:: mot-hrt-8a] ^mot-hrt-8b
   - ust:: mot-hrt-8
   - kabul:: yh sade eksik --n 300 çıktısında MOT-BAS, MOT-SRG, MOT-CEK maddesi 0; her cümle tek, ≤ 90 karakter, kod / dosya adı yok, ne işe yaradığını söyler; yh sade yaz ile toplu yazılır
   - boyut:: M
   - efor:: sonnet-medium
   - dosyalar:: yol-haritasi/alanlar/Motor/Başlangıç hattı.md,yol-haritasi/alanlar/Motor/Başlangıç hattı 2.md,yol-haritasi/alanlar/Motor/Başlangıç hattı 3.md,yol-haritasi/alanlar/Motor/Başlangıç hattı 4.md,yol-haritasi/alanlar/Motor/Sorgu.md,yol-haritasi/alanlar/Motor/Çekirdek.md
   - sade:: Başlangıç, arama ve çekirdek işlerinin her birine anlaşılır açıklama yazılır
+  - kanit:: ölçüm: yh sade eksik --n 300 çıktısında MOT-BAS, MOT-SRG, MOT-CEK maddesi 0 (66 madde yh sade yaz ile yazıldı, hepsi ≤ 90 karakter)
 - [ ] **8c** Görünüm, beyin, eklenti ve yayın maddelerine düz açıklama (MOT-GOR, MOT-BEY, EKL-KUR, YAY-HER; ~85 madde) [id:: mot-hrt-8c] [dependsOn:: mot-hrt-8b] ^mot-hrt-8c
   - ust:: mot-hrt-8
   - kabul:: yh sade eksik --n 300 çıktısı 'eksik 0 madde'; her cümle tek, ≤ 90 karakter, kod / dosya adı yok, ne işe yaradığını söyler; yh sade yaz ile toplu yazılır

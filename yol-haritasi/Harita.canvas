@@ -7,7 +7,7 @@
    "y": 0,
    "width": 400,
    "height": 120,
-   "text": "# yol-haritasi\n██████████████████░░ %92\n239 / 258 iş bitti"
+   "text": "# yol-haritasi\n███████████████████░ %93\n240 / 258 iş bitti"
   },
   {
    "id": "buradasin",
@@ -16,7 +16,7 @@
    "y": 0,
    "width": 400,
    "height": 120,
-   "text": "**Buradasın**\nBaşlangıç, arama ve çekirdek işlerinin her birine anlaşılır açıklama yazılır",
+   "text": "**Buradasın**\nGörünüm, hafıza, eklenti ve yayın işlerinin her birine anlaşılır açıklama yazılır",
    "color": "5"
   },
   {
@@ -35,7 +35,7 @@
    "y": 200,
    "width": 320,
    "height": 90,
-   "text": "## Diğer\n█████████░ %92 (239/258)",
+   "text": "## Diğer\n█████████░ %93 (240/258)",
    "color": "5"
   },
   {
@@ -155,7 +155,7 @@
    "y": 1604,
    "width": 320,
    "height": 118,
-   "text": "**Harita 3**\n██████░░░░ %55 (5/9)\nVar olan bütün işlere kod bilmeyenin anlayacağı açıklama ya…",
+   "text": "**Harita 3**\n███████░░░ %66 (6/9)\nVar olan bütün işlere kod bilmeyenin anlayacağı açıklama ya…",
    "color": "5"
   },
   {
