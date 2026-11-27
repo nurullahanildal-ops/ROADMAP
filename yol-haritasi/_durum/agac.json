@@ -394,14 +394,14 @@
  "sunum": {
   "proje": {
    "ad": "yol-haritasi",
-   "biten": 227,
+   "biten": 228,
    "toplam": 246,
    "yuzde": 92
   },
   "simdi": {
-   "kod": "MOT-BEY-6a",
-   "baslik": "Kalıp ve sayaç: ret ve sorun nedenleri kalıba indirgenir (sayı, kimlik, yol atılır); 3. tekrarda taslak ders ve olay (test)",
-   "sade": "Aynı hatanın kaçıncı kez yaşandığı sayılır, üçüncüde ders açılır",
+   "kod": "MOT-BEY-6b",
+   "baslik": "Taslak dersin dolması: yh ve kos turunda taslak ders varsa önce doldurulur; dolmayan taslak işaretli kalır (test)",
+   "sade": "Açılan dersin sebebi ve çözümü ilk fırsatta yazılır",
    "kilometre": ""
   },
   "kilometreler": [],
@@ -1671,9 +1671,9 @@
       "kod": "MOT-BEY",
       "ad": "Beyin ve devir 2",
       "not": "Beyin ve devir 2.md",
-      "biten": 0,
+      "biten": 1,
       "toplam": 5,
-      "yuzde": 0,
+      "yuzde": 20,
       "simdi": true,
       "maddeler": [
        {
@@ -1687,9 +1687,9 @@
         "kilometre": "",
         "bagimli": [],
         "simdi": true,
-        "biten": 0,
+        "biten": 1,
         "toplam": 5,
-        "yuzde": 0,
+        "yuzde": 20,
         "alt": [
          {
           "kod": "MOT-BEY-6a",
@@ -1697,14 +1697,14 @@
           "numara": "6a",
           "baslik": "Kalıp ve sayaç: ret ve sorun nedenleri kalıba indirgenir (sayı, kimlik, yol atılır); 3. tekrarda taslak ders ve olay (test)",
           "sade": "Aynı hatanın kaçıncı kez yaşandığı sayılır, üçüncüde ders açılır",
-          "durum": "bekliyor",
+          "durum": "bitti",
           "havuz": false,
           "kilometre": "",
           "bagimli": [],
-          "simdi": true,
-          "biten": 0,
+          "simdi": false,
+          "biten": 1,
           "toplam": 1,
-          "yuzde": 0,
+          "yuzde": 100,
           "alt": []
          },
          {
@@ -1717,7 +1717,7 @@
           "havuz": false,
           "kilometre": "",
           "bagimli": [],
-          "simdi": false,
+          "simdi": true,
           "biten": 0,
           "toplam": 1,
           "yuzde": 0,
@@ -5292,7 +5292,7 @@
       ]
      }
     ],
-    "biten": 227,
+    "biten": 228,
     "toplam": 246,
     "yuzde": 92,
     "simdi": true

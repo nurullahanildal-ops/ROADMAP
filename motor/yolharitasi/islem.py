@@ -10,8 +10,8 @@ from datetime import date
 from pathlib import Path
 from typing import Any
 
+from . import kalip, olay, sahiplik
 from . import kanit as kanit_mod
-from . import olay, sahiplik
 from .ayar import Ayar
 from .bicim import BITMIS, Madde, Not, alan_yaz, bagimli_ekle, kutu_degistir, madde_satiri, not_ayristir, not_yaz
 from .devir import efor_tablo
@@ -30,7 +30,9 @@ def _yukle(ayar: Ayar) -> Harita:
 
 
 def _olay(ayar: Ayar, ad: str, **veri: Any) -> None:
-    olay.yaz(ayar.durum_dizini, ad, **veri)
+    kayit = olay.yaz(ayar.durum_dizini, ad, **veri)
+    if ad in kalip.KAYNAK_OLAYLAR:
+        kalip.isle(ayar, ad, kayit)  # F-0013: tekrar eden ret/sorun nedeni 3. kez görülünce taslak ders
 
 
 def _kutu(ayar: Ayar, kimlik: str, yeni: str) -> None:
@@ -164,15 +166,21 @@ def bitti(ayar: Ayar, kimlik: str, kanit: str) -> dict[str, Any]:
         kat = h.not_kategori_kodu(m.alan)
         if kat in ayar.bitti_komut:
             komutlar.append(ayar.bitti_komut[kat])
+        sonuclar: list[dict[str, Any]] = []
         for komut in komutlar:
             ok, cikti = kanit_mod.komut_calistir(komut.strip().strip("`"), ayar.kok, ayar.zaman_asimi)
+            if ok:
+                sonuclar.append({"komut": komut, "sayi": kanit_mod.cikti_sayisi(cikti)})
             if not ok:
                 _olay(ayar, "bitti_reddi", id=m.id, neden=f"doğrulama geçmedi: {komut}")
                 raise YhHata(f"doğrulama geçmedi, madde kapanmadı: {komut}\n{cikti}")
         kutu_degistir(m.alan.satirlar, m, "x")
         not_yaz(m.alan.yol, m.alan.satirlar)
         _alan(ayar, m.id, "kanit", kanit.strip())
-        _olay(ayar, "bitti", id=m.id, kanit=kanit.strip(), tur=turler, dogrulama=len(komutlar), komutlar=komutlar or None)
+        _olay(
+            ayar, "bitti", id=m.id, kanit=kanit.strip(), tur=turler, dogrulama=len(komutlar),
+            komutlar=komutlar or None, sonuclar=sonuclar or None,
+        )
         kapanan = _ustleri_kapat(ayar, m.id)
         sorun_sonuc = _cozum_bitti(ayar, m.id)
         return {"id": m.kod, "tur": turler, "dogrulama": len(komutlar), "ust": kapanan, **sorun_sonuc}
@@ -532,7 +540,7 @@ def sorun(
             _on_ayarla(yol, "cozum", cozum_id)
             sonuc["cozum"] = _yukle(ayar).madde(cozum_id).kod
             sonuc["oncelik"] = oncelik
-        _olay(ayar, "sorun", sorun=sid, id=m.id, tur=tur, cozum_id=cozum_id)
+        _olay(ayar, "sorun", sorun=sid, id=m.id, tur=tur, cozum_id=cozum_id, neden=baslik)
         return sonuc
 
 

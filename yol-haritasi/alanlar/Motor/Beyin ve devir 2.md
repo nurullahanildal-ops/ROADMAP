@@ -1,0 +1,32 @@
+---
+tur: alan
+kategori: "[[Motor]]"
+kod: MOT-BEY
+---
+# Beyin ve devir (2. parça)
+
+- [ ] **6** Hatadan derse otomatik: tekrar eden ret ders olur, paket dersi taşır (F-0013) [id:: mot-bey-6] ^mot-bey-6
+  - kaynak:: [[F-0013 Hatadan derse otomatik tekrar eden ret ders olur,]]
+  - sade:: Aynı hata tekrar edince ders yazılır ve sonraki işe hatırlatılır
+  - efor:: sonnet-medium
+  - [x] **6a** Kalıp ve sayaç: ret ve sorun nedenleri kalıba indirgenir (sayı, kimlik, yol atılır); 3. tekrarda taslak ders ve olay (test) [id:: mot-bey-6a] ^mot-bey-6a
+    - kaynak:: [[F-0013 Hatadan derse otomatik tekrar eden ret ders olur,]]
+    - sade:: Aynı hatanın kaçıncı kez yaşandığı sayılır, üçüncüde ders açılır
+    - efor:: sonnet-medium
+    - kanit:: test 593/593
+  - [ ] **6b** Taslak dersin dolması: yh ve kos turunda taslak ders varsa önce doldurulur; dolmayan taslak işaretli kalır (test) [id:: mot-bey-6b] ^mot-bey-6b
+    - kaynak:: [[F-0013 Hatadan derse otomatik tekrar eden ret ders olur,]]
+    - sade:: Açılan dersin sebebi ve çözümü ilk fırsatta yazılır
+    - efor:: sonnet-medium
+  - [ ] **6c** Süreç dersi pakete: dosyaya bağlı olmayan dersler her kos paketinde en çok 2 satır (test) [id:: mot-bey-6c] ^mot-bey-6c
+    - kaynak:: [[F-0013 Hatadan derse otomatik tekrar eden ret ders olur,]]
+    - sade:: Dosyayla ilgili olmayan dersler de her işe hatırlatılır
+    - efor:: sonnet-medium
+  - [ ] **6d** Sorun kapanışında ders: dersiz kapanışta uyarı; aynı tür 2. kez kapanıyorsa ders önerisi; engellemez (test) [id:: mot-bey-6d] ^mot-bey-6d
+    - kaynak:: [[F-0013 Hatadan derse otomatik tekrar eden ret ders olur,]]
+    - sade:: Sorun kapanırken ders gerekip gerekmediği sorulur
+    - efor:: sonnet-medium
+  - [ ] **6e** Harita verisi ve geçmiş: tekrar eden kalıplar harita verisine girer; günlükteki 36 ret bir kez taranır, kuru koşu kişiye (test) [id:: mot-bey-6e] [dependsOn:: mot-hrt-1b] ^mot-bey-6e
+    - kaynak:: [[F-0013 Hatadan derse otomatik tekrar eden ret ders olur,]]
+    - sade:: Haritada tekrar eden hatalar sayısıyla görünür, eski hatalar da taranır
+    - efor:: sonnet-medium
