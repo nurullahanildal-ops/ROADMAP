@@ -250,7 +250,7 @@ Türevleri: `/yh <ID>` (belli bir maddeyi seç), `/yh sorular` (soru turu), `/yh
 
 ## 7. Sorun ve yeniden planlama
 
-`yh sorun <ID> --baslik "…" --tur engel|hata|karar|dis [--cozum yeni|fikir|<ID>] [--kategori X]`
+`yh sorun <ID> --baslik "…" --tur engel|hata|karar|dis|borc [--cozum yeni|fikir|<ID>] [--kategori X]`
 
 `--cozum fikir`: çözüm yeni bir yetenek gerektiriyorsa fikir hattından geçer (§21). "Hazırı yazma" kuralı sorunlarda da geçerlidir;
 P0 önceliği korunur.
@@ -264,6 +264,8 @@ P0 önceliği korunur.
 - `hata`: biten maddede gerileme. Madde `[x]` kalır, çözüm maddesi açılır; istenirse arkasındaki maddeler bekletilir.
 - `karar`: madde `[?]` olur, soru süzgece gider.
 - `dis`: donanım, şarj, Uygulama Denetimi gibi dış koşul. Madde `bekle::` alanıyla `[!]` olur.
+- `borc`: eski bağımlılık, teknik borç (MOT-BAS-2f). Madde değişmez (engellemez); çözüm maddesi P2, madde ona bağlanmaz;
+  çözüm bitince sorun kapanır.
 
 Aynı etiketli ikinci sorun ders notu yazılmadan kapanmaz (`yh ders ekle`, projenin `hafiza/` klasörüne; BEYİN'e yazılmaz, K-0012;
 aynı hataya ikinci kez düşme).
@@ -1115,6 +1117,13 @@ Kod yazılmadan önce yapılacak her şey sırayla, Claude'un sorularıyla kurul
   adla, kanıtlı mimari kartı `kısmen | değil`) varsayılan mevcut, değişim maliyeti yazılır, sorulmaz. `--sor` her boşluğa
   düğümün altında çocuk madde (`ice:: bosluk:<aşama>`) + süzgeç: tek turda `[?]`, yeniden açılmaz. `yh yarim` göster kipi
   (`--uygula / --sor / --onay` yok) görünüm üretmez.
+  **Yarım iş ayıklama** (MOT-BAS-2f): `yh yarim ayikla [--uygula | --sor | --onay] --dugum <ID>` 2d'nin yarım yaprakları
+  (açık git dalı, commit'lenmemiş iş, TODO) ve açık `[/]` maddeler için git yaşıyla gerekçeli öneri: bitir · dondur · at (dal
+  birleşmiş / yok, TODO kodda yok ya da > 1 yıl → at; kişinin commit'lenmemiş işi en çok dondur). Liste tek soruda kişiye
+  (karar maddesi `ice:: ayikla:karar:<düğüm>:<imza>`); cevap `öneri | hiçbiri | hepsi <seçim> | <KOD> <seçim> …`, `--onay`
+  uygular: bitir `not::`, dondur `dis` sorunu (`[!]` + `bekle::`, `yh kapat` ile açılır), at iptal. Motor koda ve git'e
+  dokunmaz (ipucu iptal nedeninde). Eski bağımlılık (desteği biten Python / Node, kalkmış standart modül, bakımı bitmiş paket,
+  2 yıllık kilit dosyası) ve borç (atlanan test, ≥ 10 bastırma, HACK) sorulmaz: `borc` sorunu (§7), `ice:: ayikla:borc:…`.
 - **Faz = kilometre taşı** (K-0008): faz zaman ekseni, dal konu ekseni. `yh kilometre "<ad>" --hedef … --bitti … --sira N --kapi
   sirali|serbest` not açar; madde (ya da üstü) `kilometre::` taşır, yoksa alanınki geçerlidir. Sıralı kilometrenin maddesi, daha küçük
   sıralı kilometre bitmeden başlamaz (`sira.faz_kapisi`).

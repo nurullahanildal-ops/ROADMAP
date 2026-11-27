@@ -91,10 +91,13 @@ def _ayristirici() -> argparse.ArgumentParser:
         " · bulgular = üç denetim haritaya, büyük değişiklik tek soruda kişiye (MOT-BAS-10d)"
         " · amac = amacı geri çıkar + istenen ↔ yapılmış sapma listesi (MOT-BAS-2b)"
         " · taban = build + test kişi onayıyla bir kez, kırmızılar ilk sorun kayıtları (MOT-BAS-2c)"
-        " · bosluk = başlangıç hattı aşamaları ↔ var olan, yalnız eksikleri sor (MOT-BAS-2e)",
+        " · bosluk = başlangıç hattı aşamaları ↔ var olan, yalnız eksikleri sor (MOT-BAS-2e)"
+        " · ayikla = yarım işe bitir / dondur / at önerisi tek turda, borç sorun olur (MOT-BAS-2f)",
     )
-    k.add_argument("eylem", choices=("agac", "mimari", "backend", "yapi", "bulgular", "amac", "taban", "bosluk"))
-    k.add_argument("--uygula", action="store_true", help="agac / backend / yapi / bulgular: haritaya yaz (yoksa yalnız göster)")
+    k.add_argument("eylem", choices=("agac", "mimari", "backend", "yapi", "bulgular", "amac", "taban", "bosluk", "ayikla"))
+    k.add_argument(
+        "--uygula", action="store_true", help="agac / backend / yapi / bulgular / ayikla: haritaya yaz (yoksa yalnız göster)"
+    )
     k.add_argument("--fikir", action="store_true", help="mimari: konu: mimari fikir kartı aç (benzer projeler, §21.2)")
     k.add_argument("--dugum", help="backend / yapi / bulgular / taban: bulguların bulunduğu madde (bulundu::, sorun bu maddeye)")
     k.add_argument("--alan", help="backend / yapi / bulgular --uygula: dalı bulunamayan bulgunun alanı (yoksa düğümün alanı)")
@@ -102,12 +105,13 @@ def _ayristirici() -> argparse.ArgumentParser:
         "--sor",
         action="store_true",
         help="bulgular: büyük değişiklikler tek soruda · amac: aday kişiye doğrulatılır"
-        " · bosluk: kişi gereken boşluklar tek turda (düğümün altında)",
+        " · bosluk: kişi gereken boşluklar tek turda (düğümün altında) · ayikla: yarım işler yeniden tek soruda",
     )
     k.add_argument(
         "--onay",
         action="store_true",
-        help="bulgular: kişinin cevabını uygula (onay:: ya da iptal) · taban: kişi onayı, komutlar çalışır",
+        help="bulgular: kişinin cevabını uygula (onay:: ya da iptal) · taban: kişi onayı, komutlar çalışır"
+        " · ayikla: cevabı uygula (bitir / dondur / at)",
     )
     k.add_argument("--yeniden", action="store_true", help="taban: alınmış tabanı yeniden al (kişi isteyince)")
     k.add_argument("--oneri", default="", help="bulgular: soruda önerilen seçenek (hepsi | hiçbiri | yalnız)")
@@ -737,6 +741,11 @@ def _calistir(a: argparse.Namespace, ayar: Ayar) -> int:
 
             print(denetim_bulgulari.calistir(ayar, a.dugum, a.alan, a.uygula, a.sor, a.onay, a.oneri))
             return 0
+        if a.eylem == "ayikla":
+            from . import ayikla
+
+            print(ayikla.calistir(ayar, a.dugum, a.alan, a.uygula, a.sor, a.onay))
+            return 0
         if a.eylem == "bosluk":
             from . import bosluk
 
@@ -833,7 +842,7 @@ def _calistir(a: argparse.Namespace, ayar: Ayar) -> int:
         print(f"+ {m.kod} {m.baslik}" + (f" · {neden}" if neden else " · hazır"))
     elif a.komut == "sorun":
         r = islem.sorun(ayar, a.id, a.baslik, a.tur, a.cozum, a.alan, a.etiket, a.belirti, a.kanit, a.bekle)
-        print(f"{r['sorun']} · {r['madde']}" + (f" · çözüm {r['cozum']} (P0)" if r.get("cozum") else ""))
+        print(f"{r['sorun']} · {r['madde']}" + (f" · çözüm {r['cozum']} ({r.get('oncelik', 'P0')})" if r.get("cozum") else ""))
     elif a.komut == "kapat":
         print(f"kapandı: {islem.kapat(ayar, a.sorun, a.not_, a.ders)}")
     elif a.komut == "dogrula":

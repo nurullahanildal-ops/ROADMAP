@@ -34,3 +34,5 @@ Komut: `py -3.12 <bu skill'in iki üst klasörü>/yh.py …`
    build + test + lint + tip bir kez çalışır, kırmızılar ilk sorun kayıtları olur (MOT-BAS-2c). Yeniden: `--yeniden`.
 6. **Boşluk:** ağaç ve denetimden sonra `yh yarim bosluk` hat aşamalarını var olanla karşılaştırır; yalnız kişi gereken
    eksikler `yh yarim bosluk --sor --dugum <ID>` ile tek turda sorulur, çelişkide varsayılan mevcut (MOT-BAS-2e).
+7. **Ayıklama:** `yh yarim ayikla` açık dal / commit'lenmemiş iş / TODO / yarım madde için bitir · dondur · at önerir;
+   `--uygula --dugum <ID>` borçları sorun yapar (bloklamaz) ve listeyi tek soruda sorar, `--onay` cevabı uygular (MOT-BAS-2f).

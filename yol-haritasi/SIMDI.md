@@ -1,7 +1,7 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %64 (115 / 178 yaprak) · güncellendi 2026-11-27T10:57:44+03:00
+yol-haritasi · %65 (116 / 178 yaprak) · güncellendi 2026-11-27T11:13:03+03:00
 
 ▶ **[[Herkese açık sürüm#^yay-her-1d|YAY-HER-1d]]** Gizlilik denetimi: yayın paketinde proje adı, kişisel yol, e-posta, kullanıcı adı yok; denetim testi yayından önce çalışır · sırada
   Yayın › Herkese açık sürüm › 1 › 1d
@@ -14,10 +14,10 @@ yol-haritasi · %64 (115 / 178 yaprak) · güncellendi 2026-11-27T10:57:44+03:00
 4. [[Herkese açık sürüm#^yay-her-1h|YAY-HER-1h]] CI: GitHub Actions unittest + ruff + mypy, Windows ve Ubuntu
 5. [[Herkese açık sürüm#^yay-her-1i|YAY-HER-1i]] Kaldırma ve güncelleme: kur_kullanici.py --kaldir; sürüm yükselince biçim göçü yolu
 6. [[Herkese açık sürüm#^yay-her-1k|YAY-HER-1k]] CHANGELOG ve sürüm düzeni (0.1.0 → etiketler)
-7. [[Başlangıç hattı 2#^mot-bas-2f|MOT-BAS-2f]] Yarım iş ayıklama: açık dal / TODO / yarım madde için bitir · dondur · at önerisi, tek turda; eski bağımlılık ve borç sorun olur
-8. [[Başlangıç hattı 2#^mot-bas-2g|MOT-BAS-2g]] Yeni sıra: önce kırığı onar, sonra en çok iş açan yarımı bitir, en son yeni dallar
-9. [[Başlangıç hattı 2#^mot-bas-2i|MOT-BAS-2i]] Uçtan uca deneme: quest3_kask (YAY-HER-1 ikinci proje), ilk devir kaldığımız yerden
-10. [[Başlangıç hattı 2#^mot-bas-4|MOT-BAS-4]] hat kur: kapanış aşamasındaki kisi:: onay yh dogrula uyarısı verir (karar | el | §8 bekler)
+7. [[Başlangıç hattı 2#^mot-bas-2g|MOT-BAS-2g]] Yeni sıra: önce kırığı onar, sonra en çok iş açan yarımı bitir, en son yeni dallar
+8. [[Başlangıç hattı 2#^mot-bas-2i|MOT-BAS-2i]] Uçtan uca deneme: quest3_kask (YAY-HER-1 ikinci proje), ilk devir kaldığımız yerden
+9. [[Başlangıç hattı 2#^mot-bas-4|MOT-BAS-4]] hat kur: kapanış aşamasındaki kisi:: onay yh dogrula uyarısı verir (karar | el | §8 bekler)
+10. [[Başlangıç hattı 2#^mot-bas-5|MOT-BAS-5]] indirme aşaması erken kapanır: ilk kayıt kaydedilince başka kayıt yoksa aşama biter, sonra ekle reddedilir (kararlar gibi toplu kapanış)
 
 ## Kişi kararı bekliyor
 
@@ -30,4 +30,4 @@ yol-haritasi · %64 (115 / 178 yaprak) · güncellendi 2026-11-27T10:57:44+03:00
 - [[Herkese açık sürüm#^yay-her-1a|YAY-HER-1a]] Ayrı GitHub reposu: claude-vscode kullanıcı düzeyi genel kurulum (proje bağımsız); önce özel, ikinci projede deneme, sonra açık (K-0007) · kapı: kişi (karar)
 - [[Herkese açık sürüm#^yay-her-1l|YAY-HER-1l]] Kilometre taşları: v0.1 özel yetenek reposu (ikinci projede deneme), v1.0 açık sürüm; maddeler bağlanır, Bitiş tahmini taşlara göre · kapı: kişi (karar)
 
-Biten / iptal yaprak: 120
+Biten / iptal yaprak: 121

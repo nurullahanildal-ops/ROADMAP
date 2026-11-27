@@ -18,7 +18,8 @@ from .harita import Harita, Sorun
 from .hata import YhHata
 from .sira import bekleme_nedeni, imlec, onayli, plan_kapisi
 
-SORUN_TURLERI = ("engel", "hata", "karar", "dis")
+SORUN_TURLERI = ("engel", "hata", "karar", "dis", "borc")
+BORC_ONCELIK = "P2"  # borç (eski bağımlılık, teknik borç) bloklamaz: çözüm sıraya normal öncelikle girer (MOT-BAS-2f)
 HARFLER = "abcdefghijklmnopqrstuvwxyz"
 GECERSIZ_AD = re.compile(r'[\\/:*?"<>|#^\[\]]')
 
@@ -413,18 +414,20 @@ def sorun(
             _alan(ayar, m.id, "sorun", sid, coklu=True)
 
         if cozum and tur != "karar":
+            oncelik = BORC_ONCELIK if tur == "borc" else "P0"
             if cozum == "yeni":
                 hedef_alan = alan or m.alan.kod
-                cozum_id = _ekle_kilitsiz(ayar, hedef_alan, f"Çözüm: {baslik}", {"oncelik": "P0", "sorun": sid})
+                cozum_id = _ekle_kilitsiz(ayar, hedef_alan, f"Çözüm: {baslik}", {"oncelik": oncelik, "sorun": sid})
             else:
                 cm = _yukle(ayar).madde(cozum)
                 cozum_id = cm.id
-                _alan(ayar, cozum_id, "oncelik", "P0")
+                _alan(ayar, cozum_id, "oncelik", oncelik)
                 _alan(ayar, cozum_id, "sorun", sid, coklu=True)
-            if tur != "hata":
+            if tur not in ("hata", "borc"):
                 _bagimli(ayar, m.id, cozum_id)
             _on_ayarla(yol, "cozum", cozum_id)
             sonuc["cozum"] = _yukle(ayar).madde(cozum_id).kod
+            sonuc["oncelik"] = oncelik
         _olay(ayar, "sorun", sorun=sid, id=m.id, tur=tur, cozum_id=cozum_id)
         return sonuc
 

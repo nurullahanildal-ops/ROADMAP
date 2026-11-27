@@ -289,6 +289,27 @@ Ağaç (2d) ve mimari denetimden (10) sonra: `yh yarim bosluk` salt okuma (≤ 3
   CEVAP, madde açılmaz. Yeniden çalışınca var olan çocuk açılmaz. Cevap: `yh cevap <ID> "…" --kapsam proje --konu <konu>`.
   Sonra 2f: yarım iş ayıklama.
 
+## Yarım iş ayıklama: bitir · dondur · at (MOT-BAS-2f)
+
+Boşluk analizinden (2e) sonra: `yh yarim ayikla` salt okuma liste (haritaya yazmaz). Girdi 2d'nin yarım yaprakları (`ice::
+yarim:gitdal:` · `yarim:degisen:` · `yarim:todo:`) ve açık `[/]` maddeler (düğüm ve ataları hariç). Öneri git'ten yaşla:
+
+- **Açık dal:** dal yok / birleşmiş → at · son commit ≤ 30 gün bitir · ≤ 180 gün dondur · daha eski at (birleşmemiş commit
+  uyarısıyla).
+- **Commit'lenmemiş iş:** dosyalar temiz → at · ≤ 30 gün bitir · daha eski dondur. Kişinin işi hiçbir zaman "at" önerilmez.
+- **TODO / FIXME:** kodda yok → at · FIXME / XXX ≤ 365 gün bitir, eski dondur · TODO ≤ 90 bitir, ≤ 365 dondur, eski at
+  (yaş `git blame`).
+- **Yarım madde:** son olay ≤ 14 gün bitir, eski dondur.
+- **Tek turda:** `yh yarim ayikla --uygula --dugum <ID>` borçları yazar ve bütün listeyi tek soruda sorar (karar maddesi
+  `kisi:: karar`, `ice:: ayikla:karar:<düğüm>:<imza>`). Cevap `yh cevap <karar> "öneri" | "hiçbiri" | "hepsi at" | "<KOD>
+  at, <KOD> dondur"` (yazılmayan öneride kalır); `yh yarim ayikla --onay --dugum <ID>` uygular: bitir → `not:: ayıklama:
+  bitir …`, dondur → `dis` sorunu (`[!]` + `bekle::`; açmak `yh kapat <S>`), at → iptal; hiçbiri → `not:: ayıklama: olduğu
+  gibi`. Karar verilen yeniden sorulmaz. Liste sorulduktan sonra değişirse onay geçmez (`--sor`).
+- **Koda dokunmaz:** dal silme (`git branch -D`), TODO yorumu, stash kişinin / Claude'un işidir; ipucu iptal nedenine yazılır.
+- **Borç sorun olur, sorulmaz:** desteği biten Python / Node, kalkmış standart modül (`distutils`, `imp` …), bakımı bitmiş
+  paket (`request`, `nose` …), 2 yıldır güncellenmemiş kilit dosyası; atlanan test, ≥ 10 lint / tip bastırma, HACK. Tür
+  `borc`: düğümü engellemez, çözüm maddesi P2 (`bulundu::`, `ice:: ayikla:borc:…`, yeniden yazılmaz). Sonra 2g: yeni sıra.
+
 ## Mimari denetim 1/3: amaç ↔ mimari (MOT-BAS-10a)
 
 Ağaca dökmeden (2d) sonra: `yh yarim mimari` salt okuma özet (≤ 3 KB), `--fikir` mimari fikir kartını açar.
