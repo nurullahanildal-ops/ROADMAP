@@ -2,13 +2,13 @@
 
 ```
 SONRAKİ ADIM ─────────────────────────────────────────────────
-Proje   yol-haritasi · %53 (85 / 160) · bitiş ~1 hafta (olası 1–1)
-Biten   MOT-KOS-22a limit.json hesap başına: kayıt claude'a verilen CLAUDE_CONFI · kanıt test 216/216; test_kos.test_limit_hesap_basina_ve_eski_bicim (+4)
-Sırada  MOT-KOS-22b [kos] hesaplar ayarı: config dizin listesi; claude_calistir seçili hes · Motor › Plan yürütücü › 22 › 22b
-        neden: 1 işin önünü açıyor, bağımlılığı bitti
-Sohbet  AYNI · bağlam %33
-Model   Sonnet 5.5 · medium · varsayılan
-Senden  1 soru (ilk: YAY-HER-1k YAY-HER-1k kişi onayı bekliyor (kapı: kişi kategorisi); veri)
-Yaz     /yh sorular
+Proje   yol-haritasi · %58 (99 / 168) · bitiş ~1 hafta (olası 1–1)
+Biten   MOT-GOR-2b Anlaşılır adlar: düğümde kod değil Türkçe ad yazar; ana dal  · kanıt test 262/262 (yeni test_anlasilir_ad_kod_degil); ruff + mypy (+2)
+Sırada  MOT-GOR-2d Sürükleme ve tıklama: düğüm fareyle taşınır, çizgiler peşinden gelir;  · Motor › Bilgi katmanı ve görünüm › 2 › 2d
+        neden: 1 işin önünü açıyor
+Sohbet  YENİ · bağlam %63 dolu, model değişiyor
+Model   Sonnet 5.5 · medium · alan efor
+Senden  hiçbir şey
+Yaz     /yh
 ──────────────────────────────────────────────────────────────
 ```

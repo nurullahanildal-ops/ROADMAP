@@ -38,11 +38,27 @@ class AgacGorunumu extends ItemView {
     this.contentEl.appendChild(this.svg);
     this.katman = el("g", {}, this.svg);
     this.mesaj = el("text", { x: 20, y: 40, class: "yh-agac-mesaj" }, this.svg);
+    this.konum = {};
     this.baglaFare();
+    this.duzenleDugmesi();
     await this.yukle();
   }
   async onClose() { this.contentEl.empty(); }
   onResize() { if (this.sigacak && this.veri) this.sigdir(this.veri.dugumler || []); }
+
+  // 'Düzenle': elle taşınan düğümleri bırakır, ağaç yerleşimine (agac.json x,y) döner.
+  duzenleDugmesi() {
+    const b = document.createElement("button");
+    b.textContent = "Düzenle";
+    b.title = "Düğümleri ağaç yerleşimine döndür";
+    b.style.cssText = "position:absolute;top:8px;right:8px;z-index:2;";
+    b.addEventListener("click", () => {
+      this.konum = {};
+      if (this.veri) this.ciz(true);
+    });
+    this.contentEl.style.position = "relative";
+    this.contentEl.appendChild(b);
+  }
 
   baglaFare() {
     const svg = this.svg;
@@ -64,14 +80,67 @@ class AgacGorunumu extends ItemView {
       svg.classList.add("yh-agac-tutuluyor");
     });
     svg.addEventListener("pointermove", (o) => {
+      const s = this.sur;
+      if (s) {
+        const dx = o.clientX - s.x, dy = o.clientY - s.y;
+        if (!s.tasindi && Math.hypot(dx, dy) < 4) return;
+        s.tasindi = true;
+        const d = s.dugum, k = this.donus.k;
+        d._cx = s.cx + dx / k;
+        d._cy = s.cy + dy / k;
+        this.konum[d.id] = { cx: d._cx, cy: d._cy };
+        this.yerlestir(d);
+        return;
+      }
       if (!tut) return;
       this.donus.x = tut.dx + o.clientX - tut.x;
       this.donus.y = tut.dy + o.clientY - tut.y;
       this.uygula();
     });
-    const birak = () => { tut = null; svg.classList.remove("yh-agac-tutuluyor"); };
+    const birak = () => {
+      const s = this.sur;
+      this.sur = null;
+      if (s && !s.tasindi) this.notAc(s.dugum);
+      tut = null;
+      svg.classList.remove("yh-agac-tutuluyor");
+    };
     svg.addEventListener("pointerup", birak);
     svg.addEventListener("pointercancel", birak);
+  }
+
+  notAc(d) {
+    if (d.not) this.app.workspace.openLinkText(String(d.not).replace(/\.md$/, ""), "", false);
+  }
+
+  // Düğümün ve ona bağlı çizgilerin yerini güncelle (sürüklerken).
+  yerlestir(d) {
+    d._c.setAttribute("cx", d._cx);
+    d._c.setAttribute("cy", d._cy);
+    d._ad.setAttribute("x", d._cx);
+    d._ad.setAttribute("y", d._cy + d._r + 14);
+    for (const c of this.hatlar || []) {
+      if (c.a === d || c.b === d) c.p.setAttribute("d", this.egri(c.a, c.b));
+    }
+  }
+
+  egri(a, b) {
+    const orta = (a._cy + b._cy) / 2;
+    return `M ${a._cx} ${a._cy + a._r} C ${a._cx} ${orta}, ${b._cx} ${orta}, ${b._cx} ${b._cy - b._r}`;
+  }
+
+  // Üzerine gelince düğüm + komşuları parlak, gerisi soluk.
+  vurgula(d) {
+    const komsu = new Set(d ? [d.id] : []);
+    if (d) for (const c of this.hatlar || []) {
+      if (c.a === d) komsu.add(c.b.id);
+      if (c.b === d) komsu.add(c.a.id);
+    }
+    for (const x of this.dugumGrubu || []) {
+      x.g.style.opacity = !d || komsu.has(x.d.id) ? "" : "0.2";
+    }
+    for (const c of this.hatlar || []) {
+      c.p.style.opacity = !d || c.a === d || c.b === d ? "" : "0.1";
+    }
   }
 
   uygula() {
@@ -110,28 +179,40 @@ class AgacGorunumu extends ItemView {
     for (const d of dugumler) {
       const alt = Number(d.alt) || 0;
       d._r = 16 + 7 * Math.sqrt(alt);
-      d._cx = (Number(d.x) || 0) + KUTU_G / 2;
-      d._cy = (Number(d.y) || 0) + KUTU_Y / 2;
+      const k = this.konum[d.id];
+      d._cx = k ? k.cx : (Number(d.x) || 0) + KUTU_G / 2;
+      d._cy = k ? k.cy : (Number(d.y) || 0) + KUTU_Y / 2;
       kimlik[d.id] = d;
     }
+    this.hatlar = [];
+    this.dugumGrubu = [];
     const cizgiler = el("g", {}, this.katman);
     for (const c of v.cizgiler || []) {
       const a = kimlik[c.kimden], b = kimlik[c.kime];
       if (!a || !b) continue;
       const bekler = !!c.etiket;
-      const orta = (a._cy + b._cy) / 2;
-      const yol = `M ${a._cx} ${a._cy + a._r} C ${a._cx} ${orta}, ${b._cx} ${orta}, ${b._cx} ${b._cy - b._r}`;
-      const p = el("path", { d: yol, class: "yh-agac-cizgi" + (bekler ? " yh-agac-bekler" : "") }, cizgiler);
+      const p = el("path", { d: this.egri(a, b), class: "yh-agac-cizgi" + (bekler ? " yh-agac-bekler" : "") }, cizgiler);
       if (bekler) { const t = el("title", {}, p); t.textContent = c.etiket; }
+      this.hatlar.push({ a, b, p });
     }
     for (const d of dugumler) {
       const g = el("g", { class: "yh-agac-dugum-grup" }, this.katman);
+      g.style.cursor = "pointer";
       const renk = String(d.renk || "").trim();
       const n = /^[1-6]$/.test(renk) ? renk : "";
       const c = el("circle", { cx: d._cx, cy: d._cy, r: d._r, class: "yh-agac-dugum" + (n ? ` yh-agac-r${n}` : "") }, g);
       if (/^#[0-9a-fA-F]{3,8}$/.test(renk)) c.style.fill = renk;
       const ad = el("text", { x: d._cx, y: d._cy + d._r + 14, class: "yh-agac-ad" }, g);
       ad.textContent = d.ad || d.id;
+      d._c = c; d._ad = ad;
+      this.dugumGrubu.push({ g, d });
+      g.addEventListener("pointerdown", (o) => {
+        o.stopPropagation();
+        this.sur = { dugum: d, x: o.clientX, y: o.clientY, cx: d._cx, cy: d._cy, tasindi: false };
+        this.svg.setPointerCapture(o.pointerId);
+      });
+      g.addEventListener("pointerenter", () => this.vurgula(d));
+      g.addEventListener("pointerleave", () => this.vurgula(null));
       const ipucu = el("title", {}, g);
       ipucu.textContent = [d.kod, d.ad].filter(Boolean).join(" · ");
     }

@@ -34,23 +34,26 @@ Amaç: projeyi baştan sona görmek (§11, §23.1; Y3).
   - boyut:: L
   - oncelik:: P1
   - dosyalar:: motor/yolharitasi/cizim.py,eklenti/yh-agac/main.js,eklenti/yh-agac/manifest.json
-  - [ ] **2a** Konum dosyası: motor her düğümün soy ağacındaki yerini, rengini ve bağlı notunu bir dosyaya yazar [id:: mot-gor-2a] ^mot-gor-2a
+  - [x] **2a** Konum dosyası: motor her düğümün soy ağacındaki yerini, rengini ve bağlı notunu bir dosyaya yazar [id:: mot-gor-2a] ^mot-gor-2a
     - kabul:: yh uret _durum/agac.json yazar (düğüm: ad, not yolu, x, y, düzey, renk; çizgiler); yerleşim canvas ile aynı; testli
     - boyut:: S
     - dosyalar:: motor/yolharitasi/cizim.py,tests/test_cizim.py
-  - [ ] **2b** Anlaşılır adlar: düğümde kod değil Türkçe ad yazar; ana dal › alt dal › madde, madde adı başlığın iki nokta öncesi [id:: mot-gor-2b] ^mot-gor-2b
+    - kanit:: test 261/261 (yeni test_agac_json_canvas_ile_ayni_yerlesim); ruff + mypy temiz; yh uret _durum/agac.json yazdı; dosya: motor/yolharitasi/cizim.py, tests/test_cizim.py
+  - [x] **2b** Anlaşılır adlar: düğümde kod değil Türkçe ad yazar; ana dal › alt dal › madde, madde adı başlığın iki nokta öncesi [id:: mot-gor-2b] ^mot-gor-2b
     - kabul:: MOT-KOS-10 gibi kod düğümde görünmez, üzerine gelince görünür; başlık 'Gece sürücüsü: …' ise düğümde 'Gece sürücüsü'; testli
     - boyut:: S
     - dosyalar:: motor/yolharitasi/cizim.py,tests/test_cizim.py
+    - kanit:: test 262/262 (yeni test_anlasilir_ad_kod_degil); ruff + mypy temiz; canvas maddeleri anlasilir_ad ile yazar, kod agac.json'da; dosya: motor/yolharitasi/cizim.py, tests/test_cizim.py
   - [x] **2c** Grafik ekranı: eklenti dosyayı okuyup yuvarlak düğümleri ve üstten alta çizgileri çizer; yakınlaştırma, kaydırma, durum renkleri [id:: mot-gor-2c] ^mot-gor-2c
     - kabul:: Obsidian'da 'Soy ağacı' görünümü açılır; düğüm boyu alt madde sayısıyla büyür; renkler canvas ile aynı; dosya değişince kendini yeniler
     - boyut:: M
     - dosyalar:: eklenti/yh-agac/main.js,eklenti/yh-agac/manifest.json,eklenti/yh-agac/styles.css
     - kanit:: test 22/22 node sahte-obsidian sınaması (scratchpad agac_sina.js): 'Soy ağacı' görünümü açılır; dosya yok / bozuk JSON mesajı; yarıçap alt sayısıyla büyür; çizgi üstten alta, etiketli kesikli; wheel yakınlaştırır, sürükleme kaydırır; raw/modify olayında yeniden çizer, görünümü korur; boy 0 iken sığdırma onResize'a kalır; renkler Obsidian canvas --canvas-color-1..6 (obsidian.asar'dan okundu). unittest 200/200, ruff + mypy temiz, LF. dosya: eklenti/yh-agac/main.js. Gerçek Obsidian'da açılmadı: agac.json yazıcısı MOT-GOR-2a yok, kişi denemesi MOT-GOR-2f
-  - [ ] **2d** Sürükleme ve tıklama: düğüm fareyle taşınır, çizgiler peşinden gelir; tıklayınca not açılır; üzerine gelince komşular vurgulanır; 'Düzenle' düğmesi ağaç yerleşimine döndürür [id:: mot-gor-2d] ^mot-gor-2d
+  - [x] **2d** Sürükleme ve tıklama: düğüm fareyle taşınır, çizgiler peşinden gelir; tıklayınca not açılır; üzerine gelince komşular vurgulanır; 'Düzenle' düğmesi ağaç yerleşimine döndürür [id:: mot-gor-2d] ^mot-gor-2d
     - kabul:: sürükleme, tıklayınca not açma, vurgu ve düzenle düğmesi çalışır (kişinin gözü)
     - boyut:: M
     - dosyalar:: eklenti/yh-agac/main.js
+    - kanit:: main.js: sürükleme (4px eşik, çizgiler peşinden), tıkla not aç, hover komşu vurgu, Düzenle düğmesi ağaç yerleşimine döner. node --check temiz; 262 test OK, ruff+mypy temiz. Obsidian'da görsel doğrulama YAPILMADI: kişinin gözü bekliyor.
   - [ ] **2e** Kasaya kurulum: yh-kur eklentiyi projenin Obsidian kasasına koyar, var olan dosyaya dokunmaz; kurulum kişiye sorulur [id:: mot-gor-2e] ^mot-gor-2e
     - kabul:: kur eklenti klasörünü .obsidian/plugins/yh-agac altına kopyalar; ikinci kurulum boş; testli
     - boyut:: S
