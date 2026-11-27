@@ -1079,7 +1079,11 @@ Kod yazılmadan önce yapılacak her şey sırayla, Claude'un sorularıyla kurul
   dal kapısı → deneme. **Amaç** (MOT-BAS-2b): `yh yarim amac [--sor --dugum <ID>]` notlardaki `Amaç:` satırı / README /
   manifest / CLAUDE.md / ilk commit'ten tek cümle aday (aynı şeyi söyleyenler birleşir, commit desteği), kişi doğrular (`konu:
   amac` kararı); istenen (README özellik başlıkları, ROADMAP / TODO / plan kutucukları) ↔ yapılmış (commit konusu, dosya yolu)
-  sapma listesi: iz yok · `[x]` izsiz · açık izli · istenmemiş kod klasörü. **Ağaca dök** (MOT-BAS-2d): `yh yarim agac [--uygula]` klasör / manifestten ana dal (alan notu,
+  sapma listesi: iz yok · `[x]` izsiz · açık izli · istenmemiş kod klasörü. **Taban** (MOT-BAS-2c): `yh yarim taban
+  [--onay [--yeniden] --uygula --dugum <ID>]` onaysız yalnız komut listesi (build → test → lint → tip; sunucu komutu girmez);
+  onayla bir kez çalışır (önbellekte `taban.json`, varsa çalışmaz), kırık komut başına bir sorun (düğüme `engel` + P0 çözüm,
+  `etiket: taban`, "önceden var", kırmızı test adları / `dosya:satır`; ham çıktı nota girmez; `ice:: taban:…` ile tekrar yazmaz).
+  **Ağaca dök** (MOT-BAS-2d): `yh yarim agac [--uygula]` klasör / manifestten ana dal (alan notu,
   `kaynak_tur: yarim`), git geçmişinden dal başına biten tek satır (`[x]`, kanıt son commit), açık yaprak (commit'lenmemiş iş,
   önde git dalı, yorum TODO; tek `[/]` kuralı korunur), koddan okunan kararlar `kaynak: kod` karar notu (süzgeç CEVAP: sorulmaz;
   aynı konudaki karara dokunmaz). Yeniden çalışınca yalnız eksik eklenir (`ice:: yarim:…`).

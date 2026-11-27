@@ -212,22 +212,12 @@ def etki(ayar: Ayar, hedef: str) -> str:
     return "\n".join(st)[:2048]
 
 
-def taban(ayar: Ayar, onay: bool) -> dict[str, Any]:
-    """Testlerin ve lint'in kurulumdaki hâli. Proje kodu çalışır: yalnız kişi onayıyla (`--onay`), bir kez."""
-    from .kanit import komut_calistir
-    from .katman import tarif
+def taban(ayar: Ayar, onay: bool, yeniden: bool = False) -> dict[str, Any]:
+    """Testlerin, derlemenin ve lint'in kurulumdaki hâli (MOT-BAS-2c: `taban.al`). Proje kodu çalışır: yalnız kişi onayıyla
+    (`--onay`), bir kez; varsa çalıştırmadan döner, yeniden almak `yeniden` ister."""
+    from . import taban as taban_
 
-    if not onay:
-        raise PermissionError("taban testleri çalıştırır: kişi onayıyla --onay")
-    t = tarif(ayar)
-    sonuc: dict[str, Any] = {}
-    for ad in ("test", "lint", "tip"):
-        if ad in t:
-            ok, cikti = komut_calistir(t[ad]["komut"], ayar.kok, ayar.zaman_asimi)
-            sonuc[ad] = {"komut": t[ad]["komut"], "ok": ok, "son": cikti[-400:]}
-    v = {"zaman": olay.simdi(), "sonuc": sonuc}
-    _yaz_json(onbellek_dizini(ayar) / "taban.json", v)
-    return v
+    return taban_.al(ayar, onay, yeniden)
 
 
 def kesif(kok: Path) -> str:

@@ -78,6 +78,7 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("--onay", action="store_true", help="--eklenti: kişi onayı; yoksa yalnız ne yazılacağı gösterilir")
     k = alt.add_parser("taban", help="testlerin kurulumdaki hâli (kişi onayıyla, bir kez)")
     k.add_argument("--onay", action="store_true")
+    k.add_argument("--yeniden", action="store_true", help="taban varken yeniden al (kişi isteyince / kilometre taşında)")
     k = alt.add_parser("kanca", help="Claude Code kancası (stdin JSON)")
     k.add_argument("olay", choices=("baslangic", "bitis"))
     k = alt.add_parser("ice", help="içe aktarma: [[ice]] kaynaklarındaki eksik birimleri maddeye çevir")
@@ -88,15 +89,21 @@ def _ayristirici() -> argparse.ArgumentParser:
         help="yarım proje hattı: agac = var olanı ağaca dök (MOT-BAS-2d) · mimari = amaç ↔ mimari özeti (MOT-BAS-10a)"
         " · backend = backend denetimi (MOT-BAS-10b) · yapi = dosya yapısı ↔ çekirdek (MOT-BAS-10c)"
         " · bulgular = üç denetim haritaya, büyük değişiklik tek soruda kişiye (MOT-BAS-10d)"
-        " · amac = amacı geri çıkar + istenen ↔ yapılmış sapma listesi (MOT-BAS-2b)",
+        " · amac = amacı geri çıkar + istenen ↔ yapılmış sapma listesi (MOT-BAS-2b)"
+        " · taban = build + test kişi onayıyla bir kez, kırmızılar ilk sorun kayıtları (MOT-BAS-2c)",
     )
-    k.add_argument("eylem", choices=("agac", "mimari", "backend", "yapi", "bulgular", "amac"))
+    k.add_argument("eylem", choices=("agac", "mimari", "backend", "yapi", "bulgular", "amac", "taban"))
     k.add_argument("--uygula", action="store_true", help="agac / backend / yapi / bulgular: haritaya yaz (yoksa yalnız göster)")
     k.add_argument("--fikir", action="store_true", help="mimari: konu: mimari fikir kartı aç (benzer projeler, §21.2)")
-    k.add_argument("--dugum", help="backend / yapi / bulgular: bulguların bulunduğu madde (bulundu::, sorun bu maddeye)")
+    k.add_argument("--dugum", help="backend / yapi / bulgular / taban: bulguların bulunduğu madde (bulundu::, sorun bu maddeye)")
     k.add_argument("--alan", help="backend / yapi / bulgular --uygula: dalı bulunamayan bulgunun alanı (yoksa düğümün alanı)")
     k.add_argument("--sor", action="store_true", help="bulgular: büyük değişiklikler tek soruda · amac: aday kişiye doğrulatılır")
-    k.add_argument("--onay", action="store_true", help="bulgular: kişinin cevabını uygula (onay:: ya da iptal)")
+    k.add_argument(
+        "--onay",
+        action="store_true",
+        help="bulgular: kişinin cevabını uygula (onay:: ya da iptal) · taban: kişi onayı, komutlar çalışır",
+    )
+    k.add_argument("--yeniden", action="store_true", help="taban: alınmış tabanı yeniden al (kişi isteyince)")
     k.add_argument("--oneri", default="", help="bulgular: soruda önerilen seçenek (hepsi | hiçbiri | yalnız)")
     k = alt.add_parser("ayarla", help="küçük yeniden planlama: madde alanı yaz (günlüğe nedenle)")
     k.add_argument("id")
@@ -438,11 +445,12 @@ def _y4(a: argparse.Namespace, ayar: Ayar) -> int:
             print(f"öneri notu: {yol}")
     elif a.komut == "taban":
         try:
-            v = kesif.taban(ayar, a.onay)
+            v = kesif.taban(ayar, a.onay, a.yeniden)
         except PermissionError as e:
             raise YhHata(str(e)) from e
-        for ad, s in v["sonuc"].items():
-            print(f"{ad}: {'geçti' if s['ok'] else 'KIRIK (önceden var)'} · {s['komut']}")
+        from . import taban
+
+        print(taban.metin(ayar, v))
     elif a.komut == "kaynak":
         print(kaynak_bolumu(ayar, a.id))
     return 0
@@ -721,6 +729,11 @@ def _calistir(a: argparse.Namespace, ayar: Ayar) -> int:
             from . import bulgular as denetim_bulgulari
 
             print(denetim_bulgulari.calistir(ayar, a.dugum, a.alan, a.uygula, a.sor, a.onay, a.oneri))
+            return 0
+        if a.eylem == "taban":
+            from . import taban
+
+            print(taban.calistir(ayar, a.onay, a.yeniden, a.uygula, a.dugum, a.alan))
             return 0
         if a.eylem == "amac":
             from . import amac

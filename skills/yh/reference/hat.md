@@ -235,6 +235,22 @@ proje kodu çalışmaz, ağ yok, gizli dosya içeriği okunmaz.
 - **Sapma:** istenmiş, iz yok · işaretli `[x]`, iz yok · açık `[ ]`, iz var (← iz) · yapılmış, istenmemiş (kod klasörü adı
   hiçbir istekte / amaçta / README'de geçmiyor). Liste öneridir; ayıklama 2f, boşluk analizi 2e.
 
+## Taban: build + test bir kez, kırmızılar sorun (MOT-BAS-2c)
+
+Proje kodu çalışır: önce kişiye hangi komutların çalışacağını göster, onay al. `yh yarim taban` yalnız listeyi verir (build →
+test → lint → tip; `[tarif]` / geçen doğrulama / profil; `typecheck` → tip, `derle` → build; `dev` / `start` sunucu komutu
+girmez). Kişi onaylarsa `yh yarim taban --onay [--uygula --dugum <ID> [--alan KOD]]`.
+
+- **Bir kez:** sonuç önbellekte (`taban.json`, git dışı: komut, geçti/kırık, son 400 karakter, kırmızılar, dosyalar, özet).
+  Taban varken ikinci çağrı çalıştırmaz ("zaten alınmış"); yeniden almak `--onay --yeniden` (kişi isteyince / kilometre
+  taşında). `yh taban --onay` aynı motoru kullanır.
+- **Kırmızılar:** unittest `FAIL/ERROR:` adı, pytest `FAILED x.py::t`, jest `FAIL dosya`; lint / tip / build'de var olan
+  `dosya:satır`; özet satırı (`FAILED (…)`, `N failed`, `Found N errors`). Ham çıktı nota girmez.
+- **Sorun:** kırık komut başına bir sorun: düğüme `engel` + P0 çözüm (`etiket: taban`, belirti "önceden var (taban …)" +
+  kırmızı adları; çözüm maddesi `bulundu::`, `dosyalar::`, `ice:: taban:<ad>:<karma>`, alanı dosyanın dalı). Aynı komut
+  yeniden sorun açmaz; sorun kimliği tabana yazılır (sonradan kırılan "yeni", tabandaki "önceden var"). `--uygula` taban
+  varken onaysız çalışır (komut çalışmaz, yalnız yazar). Sıra 2g: önce kırığı onar.
+
 ## Var olanı ağaca dök (MOT-BAS-2d)
 
 Yarım projede koddan ağaç: `yh yarim agac` taslağı gösterir, yazmaz; `yh yarim agac --uygula` haritaya yazar (yeniden

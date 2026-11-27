@@ -30,4 +30,5 @@ Komut: `py -3.12 <bu skill'in iki üst klasörü>/yh.py …`
    `eklenti/yh-agac` dosyalarını `<kasa>/.obsidian/plugins/yh-agac/` altına kopyalar. Var olan dosyaya dokunmaz, ikinci
    kurulum boştur; eklentiyi Obsidian'da açmak kişinin işidir.
 4. **Yarım proje:** açık dallar ve commit'lenmemiş işler `[/]` maddelere bağlanır; ilk kart kaldığımız yerden başlar.
-5. **Taban:** `yh taban --onay` testleri bir kez çalıştırır; yalnız kişinin onayıyla.
+5. **Taban:** `yh yarim taban` çalışacak komutları gösterir; kişi onaylarsa `yh yarim taban --onay --uygula --dugum <ID>`
+   build + test + lint + tip bir kez çalışır, kırmızılar ilk sorun kayıtları olur (MOT-BAS-2c). Yeniden: `--yeniden`.
