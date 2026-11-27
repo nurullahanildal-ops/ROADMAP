@@ -1358,3 +1358,8 @@
 {"zaman": "2026-11-27T17:23:38+03:00", "olay": "kos_sur_basla"}
 {"zaman": "2026-11-27T17:26:00+03:00", "olay": "bitti", "id": "mot-kos-16", "kanit": "dogrula efor:: yok uyarısı (dogrula.py:104), yh ekle yedek efor yazar, SKILL kuralı; test_dogrula.test_efor_yok_uyarir_ekle_yazar + test_eklenti; 435 test OK, ruff+mypy temiz", "tur": ["test"], "dogrulama": 0, "komutlar": null}
 {"zaman": "2026-11-27T17:26:04+03:00", "olay": "kos_kaydet", "id": "mot-kos-16", "sonuc": "tamam", "ozet": "MOT-KOS-16 kapandı. `tests/test_dogrula.py` içinde bozuk satır sonu kaçışları vardı, onları düzelttim. Test fixture'ı artık yalnızca `ui-efr` uyarılarını sayıyo", "arac": 9, "token": 229145}
+{"zaman": "2026-11-27T17:26:05+03:00", "olay": "kos_commit", "id": "mot-kos-16", "sha": "2a57c78", "dosya": 22}
+{"zaman": "2026-11-27T17:26:05+03:00", "olay": "kos_sur_tur", "id": "mot-kos-16", "sonuc": "TAMAM"}
+{"zaman": "2026-11-27T17:26:05+03:00", "olay": "basla", "id": "mot-kos-20b", "zorla": null}
+{"zaman": "2026-11-27T17:28:01+03:00", "olay": "bitti", "id": "mot-kos-20b", "kanit": "kos.kod_izi + _sur tur sonu iz kontrolü: değişirse devret ile yeni süreç (YENİDEN DEVREDİLDİ), eski kodla tur sürülmez; 2 test; 437 test OK, ruff+mypy temiz", "tur": ["test"], "dogrulama": 0, "komutlar": null}
+{"zaman": "2026-11-27T17:28:05+03:00", "olay": "kos_kaydet", "id": "mot-kos-20b", "sonuc": "tamam", "ozet": "durum: bitti", "arac": 14, "token": 442862}

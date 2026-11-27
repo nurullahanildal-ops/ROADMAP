@@ -1283,6 +1283,17 @@ def _ortam_gecici(ad: str, deger: str) -> Iterator[None]:
             os.environ[ad] = eski
 
 
+def kod_izi() -> str:
+    """Motor kodunun izi (dosya adı, boyut, değişme zamanı): sürücü başlarken ve her tur sonunda karşılaştırır (MOT-KOS-20b)."""
+    import hashlib
+
+    h = hashlib.sha1()  # noqa: S324
+    for f in sorted(Path(__file__).resolve().parent.glob("*.py")):
+        st = f.stat()
+        h.update(f"{f.name}:{st.st_size}:{st.st_mtime_ns}\n".encode())
+    return h.hexdigest()
+
+
 def _sur(
     ayar: Ayar,
     calistir: Callable[[Ayar, str, str, str], tuple[int, str]] | None = None,
@@ -1291,6 +1302,8 @@ def _sur(
     saat: Callable[[], float] = time.time,
     bekle: bool = True,
     dal_ac: bool = True,
+    iz: Callable[[], str] = kod_izi,
+    baslat: Callable[[list[str], Path], int] | None = None,
 ) -> str:
     """Gece sürücüsü: sonraki -> claude -p -> kaydet döngüsü. Dönüş `DUR <neden>`; neden olaya da yazılır.
     `dal_ac`: iş gece dalında yürür, her TAMAM madde tek commit (MOT-KOS-13, K-0036); push yok."""
@@ -1303,7 +1316,8 @@ def _sur(
     tekrar: dict[str, tuple[str, str]] = {}
     dal = gece_dali(ayar, saat) if dal_ac else None
     canli_surucu(ayar, os.getpid(), saat)
-    for _ in range(azami):
+    ilk_iz = iz()
+    for tur in range(azami):
         p = sonraki(ayar, gozetimsiz=True, saat=saat, baglam_denetle=False)
         if p.startswith("DUR limit") and bekle and (d := limit_doldu(ayar, saat())) and d[1]:
             _limit_bekle(ayar, d, uyku, saat)  # kayıt yok: madde [/] kalır, sıfırlanınca ilk o sürer
@@ -1355,6 +1369,10 @@ def _sur(
                 continue  # soru: madde [?] kalır, zincir başka hazır maddeyle sürer (MOT-KOS-19)
             sonuc = k
             break
+        if iz() != ilk_iz and azami - tur - 1 > 0:  # motor kodu değişti: eski kodla sürme, yeni süreçte yeniden başla
+            olay.yaz(ayar.durum_dizini, "kos_sur_bitti", neden="motor kodu değişti: sürücü yeni süreçte yeniden başlıyor")
+            canli_bitir(ayar)
+            return "YENİDEN " + devret(ayar, azami=azami - tur - 1, baslat=baslat)
     olay.yaz(ayar.durum_dizini, "kos_sur_bitti", neden=sonuc)
     canli_bitir(ayar)
     rapor_yaz(ayar, baslangic, sonuc)

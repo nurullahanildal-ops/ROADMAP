@@ -12,8 +12,9 @@ Amaç: Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar dur
   - [x] **20a** Bağlam ölçümü oturuma bağlı: sürücü alt oturumları (YH_KOS_SURUCU=1) baglam.json yazmaz; SessionStart yeni oturumda sıfırlar; MOT-KOS-3'ü kapatır (test) [id:: mot-kos-20a] ^mot-kos-20a
     - kaynak:: [[F-0005 Kesintisiz kos bağlam devri sağlam, sürücü kendini]]
     - kanit:: test 198/198 (test_baglam_canli_olcum_oturuma_bagli, test_esik_sonrasi_ilk_madde_bitince_devret, test_bitis_token_olcer_surucu_yazmaz) · ruff/mypy temiz · dosya: motor/yolharitasi/devir.py, motor/yolharitasi/kanca.py, motor/yolharitasi/katman.py, tests/ornek.py · SessionStart sıfırlama yerine oturum kimliği denetimi
-  - [ ] **20b** Sürücü kendini tazeler: tur sonunda motor kodu değiştiyse kos sur yeni süreçte yeniden başlar, eski kodla sürmez (test) [id:: mot-kos-20b] ^mot-kos-20b
+  - [x] **20b** Sürücü kendini tazeler: tur sonunda motor kodu değiştiyse kos sur yeni süreçte yeniden başlar, eski kodla sürmez (test) [id:: mot-kos-20b] ^mot-kos-20b
     - kaynak:: [[F-0005 Kesintisiz kos bağlam devri sağlam, sürücü kendini]]
+    - kanit:: kos.kod_izi + _sur tur sonu iz kontrolü: değişirse devret ile yeni süreç (YENİDEN DEVREDİLDİ), eski kodla tur sürülmez; 2 test; 437 test OK, ruff+mypy temiz
   - [x] **20c** Ölü sürücü: devret son kos_devret pid'i yaşamıyorsa kos_sur_bitti yazıp yeniden başlatır, --zorla gerekmez (test) [id:: mot-kos-20c] ^mot-kos-20c
     - kaynak:: [[F-0005 Kesintisiz kos bağlam devri sağlam, sürücü kendini]]
     - kanit:: test 198/198 (test_olu_surucu_zorla_istemez) · dosya: motor/yolharitasi/kos.py (yasiyor, devret canli=) · ruff/mypy temiz

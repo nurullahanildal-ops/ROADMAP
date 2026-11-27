@@ -204,6 +204,39 @@ class KosTesti(KasaTesti):
         self.assertTrue(son.startswith("DUR"), son)
         self.assertIn(son, kos.durum_metni(self.ayar))
 
+    def test_sur_kod_degisince_yeni_surecte_yeniden_baslar(self) -> None:
+        cagrilar: list[str] = []
+        baslatilan: list[list[str]] = []
+        izler = iter(["a", "b", "b"])  # başlangıç a, tur 1 sonu b
+
+        def sahte(ayar, istem, model, efor):  # type: ignore[no-untyped-def]
+            kimlik = self.bir if f"PAKET {self.kod(self.bir)}" in istem else self.iki
+            cagrilar.append(kimlik)
+            islem.bitti(ayar, kimlik, "test 1/1")
+            return 0, "durum: bitti\nkanıt: test 1/1"
+
+        def baslat(komut, gunluk):  # type: ignore[no-untyped-def]
+            baslatilan.append(komut)
+            return 4242
+
+        son = kos._sur(self.ayar, calistir=sahte, azami=5, iz=lambda: next(izler), baslat=baslat)
+        self.assertTrue(son.startswith("YENİDEN DEVREDİLDİ pid 4242"), son)
+        self.assertEqual(len(cagrilar), 1)  # eski kodla ikinci tur sürülmedi
+        self.assertEqual(len(baslatilan), 1)
+        self.assertEqual(baslatilan[0][-2:], ["--azami", "4"])
+
+    def test_sur_kod_ayniysa_yeniden_baslamaz(self) -> None:
+        baslatilan: list[object] = []
+
+        def sahte(ayar, istem, model, efor):  # type: ignore[no-untyped-def]
+            kimlik = self.bir if f"PAKET {self.kod(self.bir)}" in istem else self.iki
+            islem.bitti(ayar, kimlik, "test 1/1")
+            return 0, "durum: bitti\nkanıt: test 1/1"
+
+        son = kos._sur(self.ayar, calistir=sahte, iz=lambda: "a", baslat=lambda k, g: baslatilan.append(k) or 1)
+        self.assertTrue(son.startswith("DUR"), son)
+        self.assertEqual(baslatilan, [])
+
     def test_sur_soru_sonrasi_sonraki_maddeye_gecer(self) -> None:
         """MOT-KOS-19: alt ajan soru açınca madde [?] kalır, sürücü durmaz, başka hazır maddeyle sürer."""
         from yolharitasi.suzgec import suz
