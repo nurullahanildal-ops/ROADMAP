@@ -1,7 +1,7 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %85 (182 / 214 yaprak) · güncellendi 2026-11-27T17:33:22+03:00
+yol-haritasi · %85 (183 / 214 yaprak) · güncellendi 2026-11-27T17:37:48+03:00
 
 ▶ **[[Herkese açık sürüm#^yay-her-1d|YAY-HER-1d]]** Gizlilik denetimi: yayın paketinde proje adı, kişisel yol, e-posta, kullanıcı adı yok; denetim testi yayından önce çalışır · sırada
   Yayın › Herkese açık sürüm › 1 › 1d
@@ -14,10 +14,10 @@ yol-haritasi · %85 (182 / 214 yaprak) · güncellendi 2026-11-27T17:33:22+03:00
 4. [[Herkese açık sürüm#^yay-her-1h|YAY-HER-1h]] CI: GitHub Actions unittest + ruff + mypy, Windows ve Ubuntu
 5. [[Herkese açık sürüm#^yay-her-1i|YAY-HER-1i]] Kaldırma ve güncelleme: kur_kullanici.py --kaldir; sürüm yükselince biçim göçü yolu
 6. [[Herkese açık sürüm#^yay-her-1k|YAY-HER-1k]] CHANGELOG ve sürüm düzeni (0.1.0 → etiketler)
-7. [[Plan yürütücü 3#^mot-kos-20g|MOT-KOS-20g]] Kurulum eski komutu bildirir: kur_kullanici.py kurulu commands/yh*.md depodakinden farklıysa listeler, üstüne yazmaz (test)
-8. [[Plan yürütücü 3#^mot-kos-21b|MOT-KOS-21b]] yh durum-satiri: statusLine için tek satır (kos ▶ madde · alt ajan model · süre · son araç / kos ✖ durdu / yh yüzde · sıradaki); ağ yok, hızlı (test)
-9. [[Plan yürütücü 3#^mot-kos-21c|MOT-KOS-21c]] Kurulum: kur_kullanici.py statusLine ayarını kişiye sorarak ekler, var olanın üstüne yazmaz (test)
-10. [[Plan yürütücü 3#^mot-kos-21d|MOT-KOS-21d]] yh kos durum aynı dosyayı kullanır: sürücü canlı mı, şu anki madde, süre (test)
+7. [[Plan yürütücü 3#^mot-kos-21b|MOT-KOS-21b]] yh durum-satiri: statusLine için tek satır (kos ▶ madde · alt ajan model · süre · son araç / kos ✖ durdu / yh yüzde · sıradaki); ağ yok, hızlı (test)
+8. [[Plan yürütücü 3#^mot-kos-21c|MOT-KOS-21c]] Kurulum: kur_kullanici.py statusLine ayarını kişiye sorarak ekler, var olanın üstüne yazmaz (test)
+9. [[Plan yürütücü 3#^mot-kos-21d|MOT-KOS-21d]] yh kos durum aynı dosyayı kullanır: sürücü canlı mı, şu anki madde, süre (test)
+10. [[Plan yürütücü 3#^mot-kos-22c|MOT-KOS-22c]] Otomatik hesap geçişi: seçili hesap limit_esigi'ne gelince dolmamış öbür hesaba geçer (olay kos_hesap_gecis); hepsi doluysa en erken resetsAt'e kadar bekler
 
 ## Kişi kararı bekliyor
 
@@ -33,4 +33,4 @@ yol-haritasi · %85 (182 / 214 yaprak) · güncellendi 2026-11-27T17:33:22+03:00
 
 - [[S-0022 MOT-GOR-5f kişi onayı bekliyor (kapı kişi (onay));]] (karar)
 
-Biten / iptal yaprak: 187
+Biten / iptal yaprak: 188

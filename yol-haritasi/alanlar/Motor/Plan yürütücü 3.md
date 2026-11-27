@@ -7,7 +7,7 @@ kod: MOT-KOS
 
 Amaç: Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma (F-0003)
 
-- [ ] **20** Kesintisiz kos: kişi yokken plan bitene ya da kişi gerekene kadar sürer (F-0005) [id:: mot-kos-20] ^mot-kos-20
+- [x] **20** Kesintisiz kos: kişi yokken plan bitene ya da kişi gerekene kadar sürer (F-0005) [id:: mot-kos-20] ^mot-kos-20
   - kaynak:: [[F-0005 Kesintisiz kos bağlam devri sağlam, sürücü kendini]]
   - [x] **20a** Bağlam ölçümü oturuma bağlı: sürücü alt oturumları (YH_KOS_SURUCU=1) baglam.json yazmaz; SessionStart yeni oturumda sıfırlar; MOT-KOS-3'ü kapatır (test) [id:: mot-kos-20a] ^mot-kos-20a
     - kaynak:: [[F-0005 Kesintisiz kos bağlam devri sağlam, sürücü kendini]]
@@ -27,8 +27,9 @@ Amaç: Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar dur
   - [x] **20f** Hazır madde kalmayınca rapor + dur (K-0033): gece_raporu ilk satırı bekleyen soru sayısı ve ilk soru (test) [id:: mot-kos-20f] ^mot-kos-20f
     - kaynak:: [[F-0005 Kesintisiz kos bağlam devri sağlam, sürücü kendini]]
     - kanit:: gece_raporu ilk satırı 'Bekleyen soru: N · ilk: KOD: soru'; test_sur_gece_raporu genişletildi; 442 test OK, ruff+mypy temiz
-  - [ ] **20g** Kurulum eski komutu bildirir: kur_kullanici.py kurulu commands/yh*.md depodakinden farklıysa listeler, üstüne yazmaz (test) [id:: mot-kos-20g] ^mot-kos-20g
+  - [x] **20g** Kurulum eski komutu bildirir: kur_kullanici.py kurulu commands/yh*.md depodakinden farklıysa listeler, üstüne yazmaz (test) [id:: mot-kos-20g] ^mot-kos-20g
     - kaynak:: [[F-0005 Kesintisiz kos bağlam devri sağlam, sürücü kendini]]
+    - kanit:: kur_kullanici.kur eski commands/yh*.md'yi listeler, ezmez; test_kur_kullanici_eski_komutu_bildirir_ezmez; 443 test OK, ruff+mypy temiz
 - [ ] **21** Kos canlı durum: durum satırında hangi madde, kim yürütüyor, sürücü canlı mı (F-0008) [id:: mot-kos-21] ^mot-kos-21
   - kaynak:: [[F-0008 Kos canlı durum durum satırında ne çalışıyor]]
   - [x] **21a** Canlı durum dosyası _durum/kos_canli.json: kos sonraki yazar (madde, model, yürütme yeri, başlangıç), kaydet temizler, sur pid ve son aracı yazar; bayatlık denetimi (test) [id:: mot-kos-21a] ^mot-kos-21a

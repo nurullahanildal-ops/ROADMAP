@@ -30,6 +30,7 @@ def kur(depo: Path = DEPO, cl: Path | None = None, kancalar: bool = True) -> lis
     cl = cl or Path.home() / ".claude"
     yh = f"py -3.12 {depo.as_posix()}/yh.py"
     yazilan: list[Path] = []
+    eski: list[Path] = []
     for ad in ("yh", "yh-kur"):
         kaynak = depo / "skills" / ad
         for p in sorted(kaynak.rglob("*.md")):
@@ -38,8 +39,15 @@ def kur(depo: Path = DEPO, cl: Path | None = None, kancalar: bool = True) -> lis
                 yazilan.append(hedef)
     for p in sorted((depo / "commands").glob("yh*.md")):
         m = p.read_text(encoding="utf-8").replace("`yh` skill'ini izle", f"`yh` skill'ini izle (komut: `{yh}`)")
-        if yaz(cl / "commands" / p.name, m):
-            yazilan.append(cl / "commands" / p.name)
+        hedef = cl / "commands" / p.name
+        if hedef.is_file() and hedef.read_text(encoding="utf-8").splitlines() != m.splitlines():
+            eski.append(hedef)
+        if yaz(hedef, m):
+            yazilan.append(hedef)
+    if eski:
+        print("ESKİ komut (depodakinden farklı, üstüne yazılmadı; güncellemek için dosyayı silip yeniden kur):")
+        for h in eski:
+            print("  -", h)
     if kancalar:
         ayar = cl / "settings.json"
         d = json.loads(ayar.read_text(encoding="utf-8")) if ayar.is_file() else {}

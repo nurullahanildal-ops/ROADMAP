@@ -285,6 +285,26 @@ class EklentiDosyalariTesti(unittest.TestCase):
             hooks = json.loads((cl / "settings.json").read_text(encoding="utf-8"))["hooks"]
             self.assertEqual({k: len(v) for k, v in hooks.items()}, {"SessionStart": 1, "Stop": 1}, "kanca bir kez")
 
+    def test_kur_kullanici_eski_komutu_bildirir_ezmez(self) -> None:
+        import contextlib
+        import io
+        import tempfile
+
+        import kur_kullanici
+
+        with tempfile.TemporaryDirectory() as d:
+            cl = Path(d)
+            kur_kullanici.kur(KOK, cl, kancalar=False)
+            yeni = cl / "commands" / "yh-kos.md"
+            yeni.write_text("eski surum", encoding="utf-8")
+            cikti = io.StringIO()
+            with contextlib.redirect_stdout(cikti):
+                kur_kullanici.kur(KOK, cl, kancalar=False)
+            self.assertEqual(yeni.read_text(encoding="utf-8"), "eski surum", "üstüne yazmaz")
+            self.assertIn("ESKİ komut", cikti.getvalue())
+            self.assertIn("yh-kos.md", cikti.getvalue().split("ESKİ komut")[1])
+            self.assertNotIn("yh-fikir.md", cikti.getvalue().split("ESKİ komut")[1], "güncel olan listelenmez")
+
     def test_eklenti_kasaya_kurulur_ikinci_bos(self) -> None:
         from yolharitasi import kurulum
 
