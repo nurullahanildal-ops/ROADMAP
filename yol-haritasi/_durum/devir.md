@@ -2,14 +2,13 @@
 
 ```
 SONRAKİ ADIM ─────────────────────────────────────────────────
-Proje   yol-haritasi · %69 (137 / 196) · bitiş ~1 hafta (olası 1–1)
-Biten   MOT-BAS-12 yh kapsam: ice:: yarim:… / denetim:… anahtarlı maddeler [[ic · kanıt ice.kaynagi_kapanan yalnız [[ice]] önekli anahtarlara bakar  (+1)
-Sırada  MOT-BAS-17 bitti [ ] iken korunan yol kapısı denetlenmez: dosyalar:: korunan yold · Motor › Başlangıç hattı (4. parça) › 17
+Proje   yol-haritasi · %72 (147 / 202) · bitiş ~1 hafta (olası 1–1)
+Biten   MOT-GOR-3 yh-agac eklentisine kalıcı node sınaması: sahte obsidian + s · kanıt test 383/383; dosya: tests/js/agac_sinama.js (8 node sınamas (+9)
+Sırada  MOT-KOS-1h Ölçüm: aynı 5 madde elle kart ile ve zincirle; ana sohbet baytı / madd · Motor › Plan yürütücü (1. parça) › 1 › 1h
         neden: yarım iş
-Sohbet  AYNI · bağlam %43
-Model   Opus 5.5 · high · alan efor
-Senden  1 iş elinizi bekliyor (ilk: MOT-GOR-2f Deneme: kişi grafiği bu depoda ve ikinci projenin )
-Eklenen F-0011 → MOT-GOR-4, MOT-GOR-4a, MOT-GOR-4b, MOT-GOR-4c, MOT-GOR-4d, MOT-GOR-4e
-Yaz     devam
+Sohbet  YENİ · bağlam %54 dolu, model değişiyor
+Model   Sonnet 5.5 · medium · varsayılan
+Senden  1 soru (ilk: MOT-GOR-4 Tıklayınca dal seçme ve hayalet görünüm Obsidian Canvas'ta y); 1 iş elinizi bekliyor (ilk: MOT-GOR-2f Deneme: kişi grafiği bu depoda ve ikinci projenin )
+Yaz     /yh sorular
 ──────────────────────────────────────────────────────────────
 ```

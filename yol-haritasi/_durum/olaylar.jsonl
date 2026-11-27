@@ -1175,3 +1175,34 @@
 {"zaman": "2026-11-27T14:02:18+03:00", "olay": "bitti_reddi", "id": "mot-gor-3", "neden": "kanıt tanınmadı: commit SHA, `test N/N`, `ölçüm ... sayı`, `dosya: yol`, `fikir: F-NNNN` ya da `kişi: ...` gerekir"}
 {"zaman": "2026-11-27T14:02:21+03:00", "olay": "bitti", "id": "mot-gor-3", "kanit": "test 383/383; dosya: tests/js/agac_sinama.js (8 node sınaması) + tests/test_eklenti_node.py (node yoksa atlanır)", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null}
 {"zaman": "2026-11-27T14:02:26+03:00", "olay": "kos_kaydet", "id": "mot-gor-3", "sonuc": "tamam", "ozet": "durum: bitti | dosyalar: `tests/js/agac_sinama.js` (yeni, 8 node:test sınaması, sahte obsidian + sahte DOM), `tests/test_eklenti_node.py` (yeni, node yoksa atlar) | kanıt: unittest 383/383 OK, ruff ve mypy temiz, `yh bitti MOT-GOR-3` kabul etti | bulunan iş/engel: yok. İlk Bash heredoc'u kabuk hatasıyla düştü, dosyayı Write ile yazdım.", "arac": 14, "token": 393332}
+{"zaman": "2026-11-27T14:02:26+03:00", "olay": "kos_commit", "id": "mot-gor-3", "sha": "d3aa6f2", "dosya": 9}
+{"zaman": "2026-11-27T14:02:26+03:00", "olay": "kos_sur_tur", "id": "mot-gor-3", "sonuc": "TAMAM"}
+{"zaman": "2026-11-27T14:02:26+03:00", "olay": "basla", "id": "mot-kos-1h", "zorla": null}
+{"zaman": "2026-11-27T14:03:58+03:00", "olay": "kos_deneme", "id": "mot-kos-1h", "ozet": "durum: kapanmadı | değişen: `docs/TASARIM.md` §26, yeni \"Ölçüm (MOT-KOS-1h, YARIM)\" maddesi. LF doğrulandı, 383 test OK. | kanıt: zincir tarafı `olaylar.jsonl` içindeki 47 `kos_kaydet` kaydından ölçüldü. Alt ajanın madde başına yükü: ortanca 15 araç çağrısı, ortanca ≈ 430 bin girdi token'ı. Ana sohbete giren: paket (en çok 4 KB) ve ≤ 5 satırlık özet (ortanca 422 bayt). | engel: elle kart tarafı öl", "arac": 8, "token": 216217}
+{"zaman": "2026-11-27T14:03:58+03:00", "olay": "kos_sur_tur", "id": "mot-kos-1h", "sonuc": "TEKRAR"}
+{"zaman": "2026-11-27T14:06:09+03:00", "olay": "karar", "karar": "K-0062", "id": null, "kaynak": "kisi", "kapsam": "proje"}
+{"zaman": "2026-11-27T14:06:09+03:00", "olay": "karar", "karar": "K-0063", "id": null, "kaynak": "kisi", "kapsam": "proje"}
+{"zaman": "2026-11-27T14:06:09+03:00", "olay": "karar", "karar": "K-0064", "id": null, "kaynak": "kisi", "kapsam": "proje"}
+{"zaman": "2026-11-27T14:06:09+03:00", "olay": "karar", "karar": "K-0065", "id": null, "kaynak": "kisi", "kapsam": "proje"}
+{"zaman": "2026-11-27T14:06:09+03:00", "olay": "karar", "karar": "K-0066", "id": null, "kaynak": "kisi", "kapsam": "proje"}
+{"zaman": "2026-11-27T14:06:24+03:00", "olay": "ekle", "id": "mot-gor-5", "ust": null, "bulundu": null}
+{"zaman": "2026-11-27T14:06:35+03:00", "olay": "ekle", "id": "mot-gor-5a", "ust": "mot-gor-5", "bulundu": null}
+{"zaman": "2026-11-27T14:06:35+03:00", "olay": "ekle", "id": "mot-gor-5b", "ust": "mot-gor-5", "bulundu": null}
+{"zaman": "2026-11-27T14:06:35+03:00", "olay": "ekle", "id": "mot-gor-5c", "ust": "mot-gor-5", "bulundu": null}
+{"zaman": "2026-11-27T14:06:35+03:00", "olay": "ekle", "id": "mot-gor-5d", "ust": "mot-gor-5", "bulundu": null}
+{"zaman": "2026-11-27T14:06:36+03:00", "olay": "ekle", "id": "mot-gor-5e", "ust": "mot-gor-5", "bulundu": null}
+{"zaman": "2026-11-27T14:06:40+03:00", "olay": "ekle", "id": "mot-gor-5f", "ust": "mot-gor-5", "bulundu": null}
+{"zaman": "2026-11-27T14:06:40+03:00", "olay": "yeniden_kucuk", "id": "mot-gor-5c", "islem": "bagla", "deger": "mot-gor-5a", "neden": "F-0011 sunum haritası sırası"}
+{"zaman": "2026-11-27T14:06:41+03:00", "olay": "yeniden_kucuk", "id": "mot-gor-5c", "islem": "bagla", "deger": "mot-gor-5b", "neden": "F-0011 sunum haritası sırası"}
+{"zaman": "2026-11-27T14:06:41+03:00", "olay": "yeniden_kucuk", "id": "mot-gor-5d", "islem": "bagla", "deger": "mot-gor-5c", "neden": "F-0011 sunum haritası sırası"}
+{"zaman": "2026-11-27T14:06:41+03:00", "olay": "yeniden_kucuk", "id": "mot-gor-5e", "islem": "bagla", "deger": "mot-gor-5c", "neden": "F-0011 sunum haritası sırası"}
+{"zaman": "2026-11-27T14:06:41+03:00", "olay": "yeniden_kucuk", "id": "mot-gor-5f", "islem": "bagla", "deger": "mot-gor-5d", "neden": "F-0011 sunum haritası sırası"}
+{"zaman": "2026-11-27T14:06:42+03:00", "olay": "yeniden_kucuk", "id": "mot-gor-5f", "islem": "bagla", "deger": "mot-gor-5e", "neden": "F-0011 sunum haritası sırası"}
+{"zaman": "2026-11-27T14:06:42+03:00", "olay": "yeniden_kucuk", "id": "mot-gor-4f", "islem": "bagla", "deger": "mot-gor-5d", "neden": "F-0011 sunum haritası sırası"}
+{"zaman": "2026-11-27T14:06:42+03:00", "olay": "yeniden_kucuk", "id": "mot-gor-4b", "islem": "bagla", "deger": "mot-gor-5a", "neden": "F-0011 sunum haritası sırası"}
+{"zaman": "2026-11-27T14:06:42+03:00", "olay": "yeniden_kucuk", "id": "mot-gor-4d", "islem": "bagla", "deger": "mot-gor-5a", "neden": "F-0011 sunum haritası sırası"}
+{"zaman": "2026-11-27T14:07:06+03:00", "olay": "fikir_dogrula", "fikir": "F-0011", "durum": "kanitli", "eksik": 0, "dogrulanmadi": false}
+{"zaman": "2026-11-27T14:07:09+03:00", "olay": "devir", "model": "sonnet", "sohbet": "YENİ", "siradaki": "mot-kos-1h"}
+{"zaman": "2026-11-27T14:07:30+03:00", "olay": "bitti", "id": "mot-kos-1h", "kanit": "ölçüm: 10 madde oturum dökümünden (elle = kart + alt ajan dökümü, zincir = Agent çağrısı + dönüş), toplam 1 003 355 → 85 257 bayt (11,8 kat), ortanca 59 805 → 7 631; küçük maddede kazanç yok; TASARIM §26 Ölçüm", "tur": ["ölçüm"], "dogrulama": 0, "komutlar": null}
+{"zaman": "2026-11-27T14:07:39+03:00", "olay": "ekle", "id": "mot-kos-24", "ust": null, "bulundu": "MOT-KOS-1h"}
+{"zaman": "2026-11-27T14:07:49+03:00", "olay": "kos_kaydet", "id": "mot-kos-1h", "sonuc": "tamam", "ozet": "durum: bitti. MOT-KOS-1h kanıtla kapandı (`[x]`), 383 test geçti, `docs/TASARIM.md` LF. | değişen: yalnız `docs/TASARIM.md` §26: \"Ölçüm (MOT-KOS-1h)\" maddesindeki YARIM notunun yerine ölçüm yöntemi ve sonuç yazıldı. | kanıt: 10 gerçek `/yh-kos` maddesinin oturum dökümlerinden ölçüldü. Maddeler iki kez koşulmadı: elle taraf = kart + o maddeyi yapan alt ajanın kendi dökümü; zincir taraf = ana sohbet", "arac": 26, "token": 893966}

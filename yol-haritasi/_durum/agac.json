@@ -4,7 +4,7 @@
    "id": "roadmap",
    "ad": "Roadmap",
    "not": "yol-haritasi/Roadmap.md",
-   "x": 3375,
+   "x": 3600,
    "y": 0,
    "duzey": 0,
    "kod": "",
@@ -14,11 +14,11 @@
    "id": "k0",
    "ad": "Motor",
    "not": "yol-haritasi/kategoriler/Motor.md",
-   "x": 1950,
+   "x": 2100,
    "y": 180,
    "duzey": 1,
    "kod": "",
-   "renk": "3"
+   "renk": "5"
   },
   {
    "id": "k0a0",
@@ -88,22 +88,22 @@
    "y": 360,
    "duzey": 2,
    "kod": "",
-   "renk": ""
+   "renk": "5"
   },
   {
    "id": "k0a7",
-   "ad": "Plan yürütücü",
-   "not": "yol-haritasi/alanlar/Motor/Plan yürütücü.md",
+   "ad": "Bilgi katmanı ve görünüm 3",
+   "not": "yol-haritasi/alanlar/Motor/Bilgi katmanı ve görünüm 3.md",
    "x": 2100,
    "y": 360,
    "duzey": 2,
    "kod": "",
-   "renk": "3"
+   "renk": ""
   },
   {
    "id": "k0a8",
-   "ad": "Plan yürütücü 2",
-   "not": "yol-haritasi/alanlar/Motor/Plan yürütücü 2.md",
+   "ad": "Plan yürütücü",
+   "not": "yol-haritasi/alanlar/Motor/Plan yürütücü.md",
    "x": 2400,
    "y": 360,
    "duzey": 2,
@@ -112,8 +112,8 @@
   },
   {
    "id": "k0a9",
-   "ad": "Plan yürütücü 3",
-   "not": "yol-haritasi/alanlar/Motor/Plan yürütücü 3.md",
+   "ad": "Plan yürütücü 2",
+   "not": "yol-haritasi/alanlar/Motor/Plan yürütücü 2.md",
    "x": 2700,
    "y": 360,
    "duzey": 2,
@@ -122,39 +122,49 @@
   },
   {
    "id": "k0a10",
-   "ad": "Plan yürütücü 4",
-   "not": "yol-haritasi/alanlar/Motor/Plan yürütücü 4.md",
+   "ad": "Plan yürütücü 3",
+   "not": "yol-haritasi/alanlar/Motor/Plan yürütücü 3.md",
    "x": 3000,
-   "y": 360,
-   "duzey": 2,
-   "kod": "",
-   "renk": "4"
-  },
-  {
-   "id": "k0a11",
-   "ad": "Sinir ağı",
-   "not": "yol-haritasi/alanlar/Motor/Sinir ağı.md",
-   "x": 3300,
-   "y": 360,
-   "duzey": 2,
-   "kod": "",
-   "renk": "4"
-  },
-  {
-   "id": "k0a12",
-   "ad": "Sorgu",
-   "not": "yol-haritasi/alanlar/Motor/Sorgu.md",
-   "x": 3600,
    "y": 360,
    "duzey": 2,
    "kod": "",
    "renk": "3"
   },
   {
+   "id": "k0a11",
+   "ad": "Plan yürütücü 4",
+   "not": "yol-haritasi/alanlar/Motor/Plan yürütücü 4.md",
+   "x": 3300,
+   "y": 360,
+   "duzey": 2,
+   "kod": "",
+   "renk": "3"
+  },
+  {
+   "id": "k0a12",
+   "ad": "Sinir ağı",
+   "not": "yol-haritasi/alanlar/Motor/Sinir ağı.md",
+   "x": 3600,
+   "y": 360,
+   "duzey": 2,
+   "kod": "",
+   "renk": "4"
+  },
+  {
    "id": "k0a13",
+   "ad": "Sorgu",
+   "not": "yol-haritasi/alanlar/Motor/Sorgu.md",
+   "x": 3900,
+   "y": 360,
+   "duzey": 2,
+   "kod": "",
+   "renk": "3"
+  },
+  {
+   "id": "k0a14",
    "ad": "Çekirdek",
    "not": "yol-haritasi/alanlar/Motor/Çekirdek.md",
-   "x": 3900,
+   "x": 4200,
    "y": 360,
    "duzey": 2,
    "kod": "",
@@ -164,7 +174,7 @@
    "id": "k1",
    "ad": "Eklenti",
    "not": "yol-haritasi/kategoriler/Eklenti.md",
-   "x": 4200,
+   "x": 4500,
    "y": 180,
    "duzey": 1,
    "kod": "",
@@ -174,7 +184,7 @@
    "id": "k1a0",
    "ad": "Eklenti ve kurulum",
    "not": "yol-haritasi/alanlar/Eklenti/Eklenti ve kurulum.md",
-   "x": 4200,
+   "x": 4500,
    "y": 360,
    "duzey": 2,
    "kod": "",
@@ -184,27 +194,27 @@
    "id": "k2",
    "ad": "Yayın",
    "not": "yol-haritasi/kategoriler/Yayın.md",
-   "x": 4800,
+   "x": 5100,
    "y": 180,
    "duzey": 1,
    "kod": "",
-   "renk": "5"
+   "renk": "3"
   },
   {
    "id": "k2a0",
    "ad": "Herkese açık sürüm",
    "not": "yol-haritasi/alanlar/Yayın/Herkese açık sürüm.md",
-   "x": 4500,
+   "x": 4800,
    "y": 360,
    "duzey": 2,
    "kod": "",
-   "renk": "5"
+   "renk": "3"
   },
   {
    "id": "k2a1",
    "ad": "Herkese açık sürüm 2",
    "not": "yol-haritasi/alanlar/Yayın/Herkese açık sürüm 2.md",
-   "x": 4800,
+   "x": 5100,
    "y": 360,
    "duzey": 2,
    "kod": "",
@@ -214,7 +224,7 @@
    "id": "k2a2",
    "ad": "Herkese açık sürüm 3",
    "not": "yol-haritasi/alanlar/Yayın/Herkese açık sürüm 3.md",
-   "x": 5100,
+   "x": 5400,
    "y": 360,
    "duzey": 2,
    "kod": "",
@@ -289,6 +299,10 @@
   {
    "ust": "k0",
    "alt": "k0a13"
+  },
+  {
+   "ust": "k0",
+   "alt": "k0a14"
   },
   {
    "ust": "k1",

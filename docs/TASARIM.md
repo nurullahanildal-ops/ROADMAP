@@ -1164,4 +1164,24 @@ Kod yazılmadan önce yapılacak her şey sırayla, Claude'un sorularıyla kurul
 - **Deney (MOT-KOS-1a):** Agent `model` alt ajanda uygulanıyor (haiku, sonnet doğrulandı); `effort` içeriden görünmüyor, en iyi
   çaba sayılır; iç içe ajan kanca + auto mod yüzünden güvenilmez: zincir tek düzey. Ayrıntı ve alt ajan sözleşmesi
   `skills/yh/reference/kos.md`; komut `commands/yh-kos.md`. §9'daki "model seçimini otomatikleştirmek" notu bununla karşılanır.
+- **Ölçüm (MOT-KOS-1h, 2026-11-27):** ana sohbet baytı / madde, elle kart ↔ zincir. Zincir ana sohbeti madde başına ortanca
+  ≈ 11,8 kat az bayt alır (toplam); küçük maddede fark kaybolur.
+  - Yöntem: Claude Code oturum dökümleri (`~/.claude/projects/<proje>/*.jsonl` + `<oturum>/subagents/agent-*.jsonl`). Sayılan: kullanıcı
+    iletisi, araç sonucu, asistan metni ve araç girdisi (UTF-8 bayt). Sayılmayan: sistem istemi, CLAUDE.md / kanca eki (iki tarafta
+    aynı), düşünme bloğu, `api-request-*` kayıtları (kopya). Aynı madde iki kez koşulmadı: zincirde alt ajanın kendi dökümü, o maddeyi
+    tek sohbetin kartla elle yapmasıyla aynı iştir; elle = kart (alt ajan istemi) + alt ajan dökümü, zincir = ana sohbette Agent
+    çağrısı + başlatma sonucu + dönüş iletisi / bildirimi.
+  - Aynı 10 madde (gerçek `/yh-kos` oturumları, alt ajan sonnet / opus), bayt elle → zincir (kat): MOT-BAS-10e 18 377 → 5 815 (3,2);
+    MOT-BAS-16 9 376 → 6 709 (1,4); MOT-BAS-1g 181 923 → 10 820 (16,8); MOT-BAS-1h 193 672 → 10 802 (17,9); MOT-BAS-1l 215 074 →
+    11 252 (19,1); MOT-BAS-1m 165 933 → 11 012 (15,1); MOT-KOS-10 54 443 → 6 702 (8,1); MOT-KOS-11 60 653 → 6 884 (8,8);
+    MOT-KOS-12 58 957 → 7 992 (7,4); MOT-KOS-14 44 947 → 7 269 (6,2). Ortanca 59 805 → 7 631; toplam 1 003 355 → 85 257 (11,8 kat).
+  - Zincir maliyeti madde başına sabit ≈ 6–11 KB: istem 2–7 KB (eski uzun istem ≈ 6,5 KB, paketle ≈ 2,5 KB), başlatma sonucu
+    1 073 bayt (sabit metin), dönüş 2,7–3,6 KB (özet + bildirim zarfı). Bu yüzden küçük maddede (MOT-BAS-16, araç 6; deney maddeleri,
+    araç 2–3: elle 6,8–11,9 KB, zincir ≈ 8,4 KB) kazanç yok ya da ters; kazanç büyük maddede (40+ araç) 15–19 kat.
+  - Elle tarafın dağılımı (gece sürücüsünün tek sohbet + kart oturumları, 83 döküm): madde başına ortanca 42 KB, en az 3,5 KB, en çok
+    228 KB. Zincir ana sohbeti bunu madde başına ≈ 7–11 KB'ye sabitler: 200 KB bağlamda elle ≈ 4–5, zincirle ≈ 20+ madde.
+  - Sayılmayan ve zincir aleyhine olan: yönetici sohbetin `yh kos sonraki` / `kaydet` çıktıları (paket kadar, ≈ +2–4 KB / madde).
+    Bunlarla da oran ≈ 8–10 kat (toplam). Gece sürücüsünde yönetici sohbet yok: ana sohbete giren 0.
+  - Sonuç: zincir 1–2 araçlık maddede gereksiz; `yürüt: bu sohbet` küçük maddede kalmalı (paket zaten `yürüt:` taşır). Dönüş zarfını
+    kısaltmak sabit maliyeti düşürür (başlatma sonucu 1 KB sabit metin, dönüşün bir kısmı bildirim zarfı).
 
