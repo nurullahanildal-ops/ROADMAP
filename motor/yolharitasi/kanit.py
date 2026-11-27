@@ -11,6 +11,7 @@ from pathlib import Path
 from .hata import YhHata
 
 SHA_RE = re.compile(r"\b[0-9a-f]{7,40}\b")
+DIS_SHA_RE = re.compile(r"(?<![\w.-])([A-Za-z0-9][\w.-]*)@([0-9a-f]{7,40})\b")
 TEST_ORAN_RE = re.compile(r"(?i)\btest\w*\b\D{0,15}?(\d+)\s*/\s*(\d+)|(\d+)\s*/\s*(\d+)\s*test")
 TEST_SAYI_RE = re.compile(r"(?i)\b(\d+)\s+test\w*\b.{0,20}?\b(geçti|gecti|ok|passed|temiz)\b|ran (\d+) tests?.{0,40}?\bok\b")
 OLCUM_RE = re.compile(r"(?i)(ölçüm|olcum|ölçüldü)\D{0,30}\d")
@@ -31,6 +32,16 @@ def commit_var(kok: Path, sha: str) -> bool:
     return r.returncode == 0
 
 
+def _sha_gecerli(s: str) -> bool:
+    return any(c.isalpha() for c in s) and any(c.isdigit() for c in s)
+
+
+def dis_depo(kok: Path, ad: str) -> Path | None:
+    """`repo@sha` içindeki depo: bu deponun kardeş dizini (yalnız okunur). Yoksa ya da git deposu değilse None."""
+    yol = kok.parent / ad
+    return yol if (yol / ".git").exists() else None
+
+
 def denetle(kanit: str, kok: Path, fikir_durumu: Callable[[str], str] | None = None) -> list[str]:
     """Kanıtın türlerini döndürür; geçersizse YhHata. `fikir: F-NNNN` kartın durumuyla doğrulanır (kanıtlı ya da
     yerleşmiş olmalı); doğrulayıcı verilmezse tanınmaz."""
@@ -38,7 +49,17 @@ def denetle(kanit: str, kok: Path, fikir_durumu: Callable[[str], str] | None = N
     if not k:
         raise YhHata('kanıtsız bitti yok: --kanit "commit / test N/N / ölçüm / dosya: yol / kişi: ..."')
     turler: list[str] = []
-    adaylar = [s for s in SHA_RE.findall(k) if any(c.isalpha() for c in s) and any(c.isdigit() for c in s)]
+    for m in DIS_SHA_RE.finditer(k):
+        ad, sha = m.group(1), m.group(2)
+        if not _sha_gecerli(sha):
+            continue
+        depo = dis_depo(kok, ad)
+        if depo is None:
+            raise YhHata(f"başka depo bulunamadı ({kok.parent / ad}): {ad}@{sha}")
+        if not commit_var(depo, sha):
+            raise YhHata(f"commit bulunamadı ({depo}): {ad}@{sha}")
+        turler.append("commit")
+    adaylar = [s for s in SHA_RE.findall(DIS_SHA_RE.sub(" ", k)) if _sha_gecerli(s)]
     if adaylar:
         bulunmayan = [s for s in adaylar if not commit_var(kok, s)]
         if bulunmayan:

@@ -30,8 +30,9 @@ Amaç: motorun çekirdeği (TASARIM §16 Y1).
   - boyut:: S
   - bulundu:: mot-cek-2
   - kanit:: test 265/265: test_devir.test_kendi_haritasi artık gerçek haritanın son kanıt türüne bağlı değil (regex 'kanıt \S+'); ruff + mypy temiz
-- [ ] **5** Kanıtta başka depo commit'i: repo@sha biçimi (ör. RoadMapSkill@8b1326c, ikinci-proje@5f05105); şimdi her SHA yalnız bu depoda aranıyor [id:: mot-cek-5] ^mot-cek-5
+- [x] **5** Kanıtta başka depo commit'i: repo@sha biçimi (ör. RoadMapSkill@8b1326c, ikinci-proje@5f05105); şimdi her SHA yalnız bu depoda aranıyor [id:: mot-cek-5] ^mot-cek-5
   - bulundu:: yay-her-3
+  - kanit:: test 266/266; dosya: motor/yolharitasi/kanit.py; ruff+mypy temiz
 - [ ] **6** Okuma komutları başka projede durum yazmasın: saglik / sor kaldigimiz_yer imleç (basla) ve harita üretimi yapıyor; keşif ve okuma kipinde salt okuma [id:: mot-cek-6] ^mot-cek-6
   - bulundu:: yay-her-3
 - [ ] **7** Kararsız test avı: ilk koşuda 265 testten 1'i error verdi, tekrar koşularda temiz; hangi test olduğu yakalanmadı [id:: mot-cek-7] ^mot-cek-7

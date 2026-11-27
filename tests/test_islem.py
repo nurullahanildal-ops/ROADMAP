@@ -74,6 +74,27 @@ class BaslaBittiTesti(KasaTesti):
         r = islem.bitti(self.ayar, "be-ses-2", f"commit {sha}")
         self.assertIn("commit", r["tur"])
 
+    @unittest.skipIf(shutil.which("git") is None, "git yok")
+    def test_baska_depo_commit_kaniti(self) -> None:
+        diger = self.kok.parent / "diger-depo"
+        diger.mkdir()
+        self.addCleanup(shutil.rmtree, diger, True)
+
+        def git(*a: str) -> str:
+            return subprocess.run(["git", "-C", str(diger), *a], capture_output=True, text=True, check=True).stdout
+
+        git("init", "-q")
+        git("-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "--allow-empty", "-m", "ilk")
+        sha = git("rev-parse", "--short", "HEAD").strip()
+        if not any(c.isalpha() for c in sha) or not any(c.isdigit() for c in sha):
+            self.skipTest("SHA hem harf hem rakam içermiyor")
+        with self.assertRaisesRegex(YhHata, "başka depo bulunamadı"):
+            islem.bitti(self.ayar, "be-ses-2", f"yok-depo@{sha}")
+        with self.assertRaisesRegex(YhHata, "commit bulunamadı"):
+            islem.bitti(self.ayar, "be-ses-2", "diger-depo@0badc0de1")
+        r = islem.bitti(self.ayar, "be-ses-2", f"diger-depo@{sha}")
+        self.assertIn("commit", r["tur"])
+
     def test_iptal(self) -> None:
         with self.assertRaises(YhHata):
             islem.iptal(self.ayar, "ui-ajn-2b", "")
@@ -137,6 +158,31 @@ class EkleTesti(KasaTesti):
         self.assertEqual(self.not_metni("alanlar/Backend-Çekirdek/Ses yolu.md"), once)
         k = islem.ekle(self.ayar, "BE-SES", "iyi", alanlar={"oncelik": "P1", "boyut": "M", "efor": "opus-high", "kisi": "karar"})
         self.assertEqual(self.harita().madde(k).deger("oncelik"), "P1")
+
+    def test_komut_yolu_gecersiz_degeri_yazmaz(self) -> None:
+        import contextlib
+        import io
+
+        from yolharitasi.cli import main
+
+        yol = "alanlar/Backend-Çekirdek/Ses yolu.md"
+        once = self.not_metni(yol)
+        kok = str(self.kok)
+        for argv, ipucu in (
+            (["ekle", "BE-SES", "kötü", "--oncelik", "yuksek"], "P0 | P1 | P2 | P3"),
+            (["ayarla", "be-ses-2", "boyut", "XL", "--neden", "deneme"], "S | M | L"),
+            (["ayarla", "be-ses-2", "kisi", "ben", "--neden", "deneme"], "karar | el"),
+        ):
+            with self.subTest(argv=argv):
+                hata = io.StringIO()
+                with contextlib.redirect_stderr(hata):
+                    self.assertEqual(main(["--kok", kok, *argv]), 2)
+                self.assertIn(ipucu, hata.getvalue())
+        hata = io.StringIO()
+        with contextlib.redirect_stderr(hata), self.assertRaises(SystemExit):
+            main(["--kok", kok, "oncelik", "be-ses-2", "yuksek", "--neden", "deneme"])
+        self.assertIn("P0", hata.getvalue())
+        self.assertEqual(self.not_metni(yol), once)
 
     def test_alan_ac(self) -> None:
         yol = islem.alan_ac(self.ayar, "UI-AYR", "Ayarlar ekranı", "UI")
