@@ -294,7 +294,7 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("--cikti", default="", help="ayir: taslağın yazılacağı dosya (yoksa ekrana)")
     k.add_argument("--kuru", action="store_true", help="uygula: yazmadan özet")
     k = alt.add_parser("kos", help="plan yürütücü: iş paketi / sonuç kaydı (F-0003)")
-    k.add_argument("eylem", choices=("sonraki", "kaydet", "durum", "sur", "devret", "yurut", "limit"))
+    k.add_argument("eylem", choices=("sonraki", "kaydet", "durum", "sur", "devret", "yurut", "limit", "dur"))
     k.add_argument("id", nargs="?", default="")
     k.add_argument("--azami", type=int, default=100, help="sur: en çok kaç madde")
     k.add_argument("--kip", choices=("kos", "gece"), default="gece", help="sur / devret: kos (dal yok) | gece (dal, bekler)")
@@ -507,6 +507,8 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
 
             for et, v in kos.limit_tazele(ayar, time.time()).items():
                 print(et, " · ".join(f"{kos.LIMIT_ADI[k]} %{d['utilization']:.0f}" for k, d in v.items()))
+        elif a.eylem == "dur":
+            print(kos.dur_iste(ayar))
         elif a.eylem == "devret":
             print(kos.devret(ayar, azami=a.azami, zorla=a.zorla, kip=a.kip))
         elif a.eylem == "yurut":

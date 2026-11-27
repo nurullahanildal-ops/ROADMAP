@@ -2177,3 +2177,15 @@
 {"zaman": "2026-11-28T00:42:58+03:00", "olay": "basla", "id": "mot-kos-37a", "zorla": null, "oturum": null}
 {"zaman": "2026-11-28T00:45:19+03:00", "olay": "bitti", "id": "mot-kos-37a", "kanit": "motor/yolharitasi/istek.py + yh iste sorun|soru|hata|liste|durum (cli.py); kayıt _durum/istekler/I-NNNN.json, durum kuyrukta/yapılıyor/çözüldü, çözüldü kanıt ister, aynı hedef çoğalmaz, sürücü canlıyken doğrudan yazar; tests/test_istek.py 7 test; tüm paket 689 test OK, ruff + mypy temiz", "tur": ["test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
 {"zaman": "2026-11-28T00:45:23+03:00", "olay": "kos_kaydet", "id": "mot-kos-37a", "sonuc": "tamam", "ozet": "durum: bitti", "arac": 14, "token": 502698}
+{"zaman": "2026-11-28T00:45:23+03:00", "olay": "kos_commit", "id": "mot-kos-37a", "sha": "56e42d4", "dosya": 14}
+{"zaman": "2026-11-28T00:45:23+03:00", "olay": "kos_sur_tur", "id": "mot-kos-37a", "sonuc": "TAMAM"}
+{"zaman": "2026-11-28T00:45:23+03:00", "olay": "kos_sur_bitti", "neden": "motor kodu değişti: sürücü yeni süreçte yeniden başlıyor"}
+{"zaman": "2026-11-28T00:45:23+03:00", "olay": "kos_devret", "pid": 63404, "azami": 59, "kip": "gece"}
+{"zaman": "2026-11-28T00:45:23+03:00", "olay": "kos_sur_basla", "kip": "gece"}
+{"zaman": "2026-11-28T00:45:23+03:00", "olay": "basla", "id": "mot-kos-36b", "zorla": null, "oturum": null}
+{"zaman": "2026-11-28T00:46:39+03:00", "olay": "ilk_oturum_olcum", "oturum": "f8b26047-8670-4be2-adfb-27e6cdb076ba", "id": "mot-hrt-6", "token": 186989}
+{"zaman": "2026-11-28T00:47:34+03:00", "olay": "devir", "model": "sonnet", "sohbet": "YENİ", "siradaki": "mot-kos-36b"}
+{"zaman": "2026-11-28T00:47:42+03:00", "olay": "ilk_oturum_olcum", "oturum": "f8b26047-8670-4be2-adfb-27e6cdb076ba", "id": "mot-hrt-6", "token": 189241}
+{"zaman": "2026-11-28T00:48:11+03:00", "olay": "bitti_reddi", "id": "mot-kos-36b", "neden": "kanıt tanınmadı: commit SHA, `test N/N`, `ölçüm ... sayı`, `dosya: yol`, `fikir: F-NNNN` ya da `kişi: ...` gerekir"}
+{"zaman": "2026-11-28T00:48:13+03:00", "olay": "bitti", "id": "mot-kos-36b", "kanit": "test 690/690; dosya: motor/yolharitasi/kos.py", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-28T00:48:17+03:00", "olay": "kos_kaydet", "id": "mot-kos-36b", "sonuc": "tamam", "ozet": "durum: bitti", "arac": 11, "token": 320214}

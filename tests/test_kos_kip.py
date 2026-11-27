@@ -34,7 +34,7 @@ class KosKipiTesti(KasaTesti):
             kimlik = self.bir if f"PAKET {self.kod(self.bir)}" in istem else self.iki
             islem.bitti(ayar, kimlik, "test 1/1")
             if isteyen and len(cagrilar) == 1:
-                kos.dur_isareti(ayar).write_text("dur", encoding="utf-8")
+                kos.dur_iste(ayar)
             return 0, "durum: bitti"
 
         return sahte
@@ -47,6 +47,11 @@ class KosKipiTesti(KasaTesti):
         self.assertEqual(self.harita().madde(self.bir).kutu, "x")
         self.assertEqual(self.harita().madde(self.iki).kutu, " ")
         self.assertFalse(kos.dur_isareti(self.ayar).exists(), "işaret koşu sonunda silinir")
+
+    def test_dur_iste_isaret_yazar(self) -> None:
+        self.assertFalse(kos.dur_isareti(self.ayar).exists())
+        self.assertIn("dur isteği yazıldı", kos.dur_iste(self.ayar))
+        self.assertTrue(kos.dur_isareti(self.ayar).exists())
 
     def test_gece_kipi_dur_isteğini_yok_sayar(self) -> None:
         cagrilar: list[str] = []

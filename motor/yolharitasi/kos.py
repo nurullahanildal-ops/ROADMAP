@@ -1591,6 +1591,14 @@ def dur_isareti(ayar: Ayar) -> Path:
     return ayar.durum_dizini / "kos_dur_istegi"
 
 
+def dur_iste(ayar: Ayar) -> str:
+    """`yh kos dur`: işaret yazar; sürücü madde arasında görür, eldeki maddeyi bitirip durur (MOT-KOS-36b)."""
+    isaret = dur_isareti(ayar)
+    isaret.parent.mkdir(parents=True, exist_ok=True)
+    isaret.write_text("dur", encoding="utf-8")
+    return "dur isteği yazıldı: koşu eldeki maddeyi bitirip durur (gece kipi yok sayar)"
+
+
 def _sur(
     ayar: Ayar,
     calistir: Callable[[Ayar, str, str, str], tuple[int, str]] | None = None,

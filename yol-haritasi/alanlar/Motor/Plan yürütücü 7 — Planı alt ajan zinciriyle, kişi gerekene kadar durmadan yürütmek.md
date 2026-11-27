@@ -5,11 +5,12 @@ kod: MOT-KOS
 ---
 # Plan yürütücü (7. parça)
 
-- [ ] **36b** Dur isteği: yh kos dur işaret yazar; sürücü madde arasında görür, eldeki maddeyi bitirip durur [id:: mot-kos-36b] [dependsOn:: mot-kos-36a] ^mot-kos-36b
+- [x] **36b** Dur isteği: yh kos dur işaret yazar; sürücü madde arasında görür, eldeki maddeyi bitirip durur [id:: mot-kos-36b] [dependsOn:: mot-kos-36a] ^mot-kos-36b
   - ust:: mot-kos-36
   - kaynak:: [[F-0017 Kişi yokken kendi kendine ilerleyen koşu yh-kos sürücüyü başlatır]]
   - sade:: Dur denince koşu eldeki işi bitirip durur.
   - efor:: sonnet-medium
+  - kanit:: test 690/690; dosya: motor/yolharitasi/kos.py
 - [ ] **36c** Kişi dönüşü: UserPromptSubmit kancası kos kipinde canlı sürücüye dur isteği yazar [id:: mot-kos-36c] [dependsOn:: mot-kos-36b] ^mot-kos-36c
   - ust:: mot-kos-36
   - kaynak:: [[F-0017 Kişi yokken kendi kendine ilerleyen koşu yh-kos sürücüyü başlatır]]
