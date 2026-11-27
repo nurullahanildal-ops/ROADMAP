@@ -9,3 +9,7 @@ __pycache__/
 yol-haritasi/_durum/baglam.json
 yol-haritasi/_durum/kos_canli.json
 yol-haritasi/_durum/kos_canli.json.*.tmp
+.obsidian/
+motor/.obsidian/
+.vscode/*.log
+yol-haritasi/_durum/kos_devret.log
