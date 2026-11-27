@@ -1,0 +1,77 @@
+---
+tur: alan
+kategori: "[[Motor]]"
+kod: MOT-HRT
+---
+# Harita
+
+Amaç: Kendi harita: VS Code panelinde (yoksa tarayıcıda) kokpit + yol; nerede kaldık, sırada, kişiden beklenen, sorunlar, yolda çıkan hatalar, kararlar; yeni kişi ilk oturumda yönlendirilir (F-0012)
+
+- [ ] **1** Tek veri dosyası: pano, yol, sorunlar, dersler, kararlar, zaman çizelgesi tek dosyada (F-0012) [id:: mot-hrt-1] ^mot-hrt-1
+  - kaynak:: [[F-0012 Kendi harita VS Code panelinde kokpit + yol, yeni]]
+  - sade:: Haritanın bütün bilgisi tek dosyada toplanır, her değişiklikte kendiliğinden yenilenir
+  - efor:: sonnet-medium
+  - [ ] **1a** Pano verisi: kaldığımız yer, son devir, commit'lenmemiş iş, sıradaki 5, kişiden beklenen kapı ve soru, bitiş tahmini; uret yeniler, okuma kipinde yazılmaz (test) [id:: mot-hrt-1a] ^mot-hrt-1a
+    - kaynak:: [[F-0012 Kendi harita VS Code panelinde kokpit + yol, yeni]]
+    - sade:: Nerede kaldık, sırada ne var ve kişiden ne beklendiği tek yerde
+    - efor:: sonnet-medium
+  - [ ] **1b** Sorunlar ve yolda çıkan hatalar: açık / kapanan sorunlar ve engelledikleri maddeler, dersler (belirti, sebep, çözüm), reddedilen kanıtlar; madde bağları (test) [id:: mot-hrt-1b] ^mot-hrt-1b
+    - kaynak:: [[F-0012 Kendi harita VS Code panelinde kokpit + yol, yeni]]
+    - sade:: Açık sorunlar ve yolda karşılaşılan hatalar dersleriyle birlikte görünür
+    - efor:: sonnet-medium
+  - [ ] **1c** Kararlar ve zaman çizelgesi: kararlar (soru, cevap, bağlı madde), olay günlüğünden günlere göre biten / açılan / reddedilen (test) [id:: mot-hrt-1c] ^mot-hrt-1c
+    - kaynak:: [[F-0012 Kendi harita VS Code panelinde kokpit + yol, yeni]]
+    - sade:: Hangi kararın neden verildiği ve ne zaman ne bittiği görünür
+    - efor:: sonnet-medium
+  - [ ] **1d** Yol ve madde ayrıntısı: sunum verisi kabul, kanıt, bağlı karar / ders / sorun ile genişler; 2000 maddelik örnekte veri ≤ 2 MB, üretim ≤ 2 sn (test) [id:: mot-hrt-1d] ^mot-hrt-1d
+    - kaynak:: [[F-0012 Kendi harita VS Code panelinde kokpit + yol, yeni]]
+    - sade:: Her işin kabulü, kanıtı ve bağlı notları açılır; büyük projede de hızlı
+    - efor:: sonnet-medium
+- [ ] **2** Harita sayfası: düz HTML + JS, kokpit + yol, ağsız (K-0072) [id:: mot-hrt-2] [dependsOn:: mot-hrt-1] ^mot-hrt-2
+  - kaynak:: [[F-0012 Kendi harita VS Code panelinde kokpit + yol, yeni]]
+  - sade:: Tek bakışta durum, altında tıklanır yol haritası
+  - efor:: sonnet-medium
+  - [ ] **2a** Kokpit: nerede kaldık, sırada, senden beklenen, sorunlar, yolda çıkan hatalar, bitiş kutuları; node sınaması (test) [id:: mot-hrt-2a] ^mot-hrt-2a
+    - kaynak:: [[F-0012 Kendi harita VS Code panelinde kokpit + yol, yeni]]
+    - sade:: Üstteki pano projenin anlık durumunu altı kutuda söyler
+    - efor:: sonnet-medium
+  - [ ] **2b** Yol: dal şeritleri, ilerleme, Buradasın, biten dallar katlı; maddeye tıklayınca ayrıntı çekmecesi (test) [id:: mot-hrt-2b] ^mot-hrt-2b
+    - kaynak:: [[F-0012 Kendi harita VS Code panelinde kokpit + yol, yeni]]
+    - sade:: Yol haritasında bulunduğumuz yer işaretli, her işe tıklanınca ayrıntısı açılır
+    - efor:: sonnet-medium
+  - [ ] **2c** Arama ve süzgeç: durum, dal, kimlik; renk anahtarı; açık / koyu tema (test) [id:: mot-hrt-2c] ^mot-hrt-2c
+    - kaynak:: [[F-0012 Kendi harita VS Code panelinde kokpit + yol, yeni]]
+    - sade:: Büyük projede aranan iş hemen bulunur
+    - efor:: sonnet-medium
+  - [ ] **2d** VS Code dışı yedek: aynı sayfa veri gömülü Harita.html; yh harita tarayıcıda açar, açılamazsa adres yazar (test) [id:: mot-hrt-2d] ^mot-hrt-2d
+    - kaynak:: [[F-0012 Kendi harita VS Code panelinde kokpit + yol, yeni]]
+    - sade:: VS Code kullanmayan kişi aynı haritayı tarayıcıda açar
+    - efor:: sonnet-medium
+- [ ] **3** VS Code eklentisi: düz JS, derleme ve npm bağımlılığı yok (K-0071) [id:: mot-hrt-3] [dependsOn:: mot-hrt-2] ^mot-hrt-3
+  - kaynak:: [[F-0012 Kendi harita VS Code panelinde kokpit + yol, yeni]]
+  - sade:: Harita VS Code içinde sohbetin yanında bir panelde durur
+  - efor:: sonnet-medium
+  - [ ] **3a** Panel ve canlı yenileme: 'yh: Haritayı aç' komutu; veri ve canlı koşu dosyası izlenir, çalışan madde vurgulu; sahte vscode ile node sınaması (test) [id:: mot-hrt-3a] ^mot-hrt-3a
+    - kaynak:: [[F-0012 Kendi harita VS Code panelinde kokpit + yol, yeni]]
+    - sade:: Harita iş ilerledikçe kendiliğinden güncellenir, çalışan iş yanıp söner
+    - efor:: sonnet-medium
+  - [ ] **3b** Tıkla aç: madde, sorun, ders, karar notu VS Code'da ilgili satırda açılır (test) [id:: mot-hrt-3b] ^mot-hrt-3b
+    - kaynak:: [[F-0012 Kendi harita VS Code panelinde kokpit + yol, yeni]]
+    - sade:: Haritadaki bir işe tıklayınca ilgili not doğru satırda açılır
+    - efor:: sonnet-medium
+  - [ ] **3c** Durum çubuğu: yüzde ve şu anki madde; tıklayınca harita (test) [id:: mot-hrt-3c] ^mot-hrt-3c
+    - kaynak:: [[F-0012 Kendi harita VS Code panelinde kokpit + yol, yeni]]
+    - sade:: Ekranın altında ilerleme ve şu anki iş hep görünür
+    - efor:: sonnet-medium
+  - [ ] **3d** Paket ve kurulum: motor .vsix'i zipfile ile üretir; yh-kur kurulumu kişiye sorar (code --install-extension); kaldırma yolu (test) [id:: mot-hrt-3d] ^mot-hrt-3d
+    - kaynak:: [[F-0012 Kendi harita VS Code panelinde kokpit + yol, yeni]]
+    - sade:: Eklenti tek komutla kurulur ve kaldırılır, kurmadan önce sorulur
+    - efor:: sonnet-medium
+- [ ] **4** İlk kurulum yönlendirmesi (K-0073) [id:: mot-hrt-4] ^mot-hrt-4
+  - kaynak:: [[F-0012 Kendi harita VS Code panelinde kokpit + yol, yeni]]
+  - sade:: yh'yi bilmeden kuran kişi ilk açılışta adım adım yönlendirilir
+  - efor:: sonnet-medium
+  - [ ] **4b** VS Code Başlarken adımları: kur, projeni anlat, haritayı aç, /yh ile sür (test: bildirim dosyası) [id:: mot-hrt-4b] [dependsOn:: mot-hrt-3] ^mot-hrt-4b
+    - kaynak:: [[F-0012 Kendi harita VS Code panelinde kokpit + yol, yeni]]
+    - sade:: VS Code'un başlangıç sayfasında yh'nin kullanım adımları görünür
+    - efor:: sonnet-medium

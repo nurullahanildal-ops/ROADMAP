@@ -1,24 +1,16 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %95 (204 / 214 yaprak) · güncellendi 2026-11-27T18:52:15+03:00
+yol-haritasi · %88 (204 / 231 yaprak) · güncellendi 2026-11-27T19:37:05+03:00
 
-▶ **[[Herkese açık sürüm#^yay-her-1d|YAY-HER-1d]]** Gizlilik denetimi: yayın paketinde proje adı, kişisel yol, e-posta, kullanıcı adı yok; denetim testi yayından önce çalışır · sırada
-  Yayın › Herkese açık sürüm › 1 › 1d
+▶ **[[Harita#^mot-hrt-1a|MOT-HRT-1a]]** Pano verisi: kaldığımız yer, son devir, commit'lenmemiş iş, sıradaki 5, kişiden beklenen kapı ve soru, bitiş tahmini; uret yeniler, okuma kipinde yazılmaz (test) · sırada
+  Motor › Harita › 1 › 1a
 
 ## Sırada
 
-1. [[Herkese açık sürüm#^yay-her-1d|YAY-HER-1d]] Gizlilik denetimi: yayın paketinde proje adı, kişisel yol, e-posta, kullanıcı adı yok; denetim testi yayından önce çalışır
-2. [[Herkese açık sürüm#^yay-her-1e|YAY-HER-1e]] Çok platform başlatıcı: py -3.12 yerine py / python3 seçimi (hooks.json, kur_kullanici.py, SKILL.md); Linux ve macOS'ta çalışır
-3. [[Herkese açık sürüm#^yay-her-1g|YAY-HER-1g]] README TR / EN: ne işe yarar, kısa yollar, kurulum; plugin.json repository / homepage / author, marketplace owner (taslak docs/YAYIN-METNI.md)
-4. [[Herkese açık sürüm#^yay-her-1h|YAY-HER-1h]] CI: GitHub Actions unittest + ruff + mypy, Windows ve Ubuntu
-5. [[Herkese açık sürüm#^yay-her-1i|YAY-HER-1i]] Kaldırma ve güncelleme: kur_kullanici.py --kaldir; sürüm yükselince biçim göçü yolu
-6. [[Herkese açık sürüm#^yay-her-1k|YAY-HER-1k]] CHANGELOG ve sürüm düzeni (0.1.0 → etiketler)
+1. [[Harita#^mot-hrt-1a|MOT-HRT-1a]] Pano verisi: kaldığımız yer, son devir, commit'lenmemiş iş, sıradaki 5, kişiden beklenen kapı ve soru, bitiş tahmini; uret yeniler, okuma kipinde yazılmaz (test)
+2. [[Harita#^mot-hrt-1b|MOT-HRT-1b]] Sorunlar ve yolda çıkan hatalar: açık / kapanan sorunlar ve engelledikleri maddeler, dersler (belirti, sebep, çözüm), reddedilen kanıtlar; madde bağları (test)
+3. [[Harita#^mot-hrt-1c|MOT-HRT-1c]] Kararlar ve zaman çizelgesi: kararlar (soru, cevap, bağlı madde), olay günlüğünden günlere göre biten / açılan / reddedilen (test)
+4. [[Harita#^mot-hrt-1d|MOT-HRT-1d]] Yol ve madde ayrıntısı: sunum verisi kabul, kanıt, bağlı karar / ders / sorun ile genişler; 2000 maddelik örnekte veri ≤ 2 MB, üretim ≤ 2 sn (test)
 
-## Kişi onayı bekliyor (kapı)
-
-- [[Bilgi katmanı ve görünüm#^mot-gor-2f|MOT-GOR-2f]] Deneme: kişi grafiği bu depoda ve ikinci projenin kasasında açıp dener · kapı: kişi (el)
-- [[Herkese açık sürüm#^yay-her-1a|YAY-HER-1a]] Ayrı GitHub reposu: claude-vscode kullanıcı düzeyi genel kurulum (proje bağımsız); önce özel, ikinci projede deneme, sonra açık (K-0007) · kapı: kişi (karar)
-- [[Herkese açık sürüm#^yay-her-1l|YAY-HER-1l]] Kilometre taşları: v0.1 özel yetenek reposu (ikinci projede deneme), v1.0 açık sürüm; maddeler bağlanır, Bitiş tahmini taşlara göre · kapı: kişi (karar)
-
-Biten / iptal yaprak: 209
+Biten / iptal yaprak: 210

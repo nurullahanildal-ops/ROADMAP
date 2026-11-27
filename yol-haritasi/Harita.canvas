@@ -7,7 +7,7 @@
    "y": 0,
    "width": 400,
    "height": 120,
-   "text": "# yol-haritasi\n███████████████████░ %95\n204 / 214 iş bitti"
+   "text": "# yol-haritasi\n██████████████████░░ %88\n204 / 231 iş bitti"
   },
   {
    "id": "buradasin",
@@ -16,7 +16,7 @@
    "y": 0,
    "width": 400,
    "height": 120,
-   "text": "**Buradasın**\nGizlilik denetimi: yayın paketinde proje adı, kişisel yol, e-posta, kullanıcı adı yok; de…",
+   "text": "**Buradasın**\nNerede kaldık, sırada ne var ve kişiden ne beklendiği tek yerde",
    "color": "5"
   },
   {
@@ -35,7 +35,7 @@
    "y": 200,
    "width": 320,
    "height": 90,
-   "text": "## Diğer\n██████████ %95 (204/214)",
+   "text": "## Diğer\n█████████░ %88 (204/231)",
    "color": "5"
   },
   {
@@ -94,15 +94,15 @@
    "x": 0,
    "y": 880,
    "width": 320,
-   "height": 118,
-   "text": "**Bilgi katmanı ve görünüm**\n█████████░ %93 (14/15)\nSoy ağacı grafiği: Obsidian'da grafik görünümü gibi yuvarla…",
-   "color": "3"
+   "height": 92,
+   "text": "**Bilgi katmanı ve görünüm**\n██████████ %100 (14/14)",
+   "color": "4"
   },
   {
    "id": "d0a6",
    "type": "text",
    "x": 0,
-   "y": 1018,
+   "y": 992,
    "width": 320,
    "height": 92,
    "text": "**Bilgi katmanı ve görünüm 2**\n██████████ %100 (12/12)",
@@ -112,7 +112,7 @@
    "id": "d0a7",
    "type": "text",
    "x": 0,
-   "y": 1130,
+   "y": 1104,
    "width": 320,
    "height": 92,
    "text": "**Bilgi katmanı ve görünüm 3**\n██████████ %100 (1/1)",
@@ -122,11 +122,11 @@
    "id": "d0a8",
    "type": "text",
    "x": 0,
-   "y": 1242,
+   "y": 1216,
    "width": 320,
-   "height": 92,
-   "text": "**Plan yürütücü**\n██████████ %100 (14/14)",
-   "color": "4"
+   "height": 118,
+   "text": "**Harita**\n░░░░░░░░░░ %0 (0/15)\nHaritanın bütün bilgisi tek dosyada toplanır, her değişikli…",
+   "color": "5"
   },
   {
    "id": "d0a9",
@@ -134,89 +134,88 @@
    "x": 0,
    "y": 1354,
    "width": 320,
-   "height": 92,
-   "text": "**Plan yürütücü 2**\n██████████ %100 (10/10)",
-   "color": "4"
+   "height": 118,
+   "text": "**Harita 2**\n░░░░░░░░░░ %0 (0/3)\nEski Obsidian haritası isteğe bağlı kalır, yeni harita kişi…"
   },
   {
    "id": "d0a10",
    "type": "text",
    "x": 0,
-   "y": 1466,
+   "y": 1492,
    "width": 320,
    "height": 92,
-   "text": "**Plan yürütücü 3**\n██████████ %100 (15/15)",
+   "text": "**Plan yürütücü**\n██████████ %100 (14/14)",
    "color": "4"
   },
   {
    "id": "d0a11",
    "type": "text",
    "x": 0,
-   "y": 1578,
+   "y": 1604,
    "width": 320,
    "height": 92,
-   "text": "**Plan yürütücü 4**\n██████████ %100 (8/8)",
+   "text": "**Plan yürütücü 2**\n██████████ %100 (10/10)",
    "color": "4"
   },
   {
    "id": "d0a12",
    "type": "text",
    "x": 0,
-   "y": 1690,
+   "y": 1716,
    "width": 320,
    "height": 92,
-   "text": "**Plan yürütücü 5**\n██████████ %100 (8/8)",
+   "text": "**Plan yürütücü 3**\n██████████ %100 (15/15)",
    "color": "4"
   },
   {
    "id": "d0a13",
    "type": "text",
    "x": 0,
-   "y": 1802,
+   "y": 1828,
    "width": 320,
    "height": 92,
-   "text": "**Sinir ağı**\n██████████ %100 (7/7)",
+   "text": "**Plan yürütücü 4**\n██████████ %100 (8/8)",
    "color": "4"
   },
   {
    "id": "d0a14",
    "type": "text",
    "x": 0,
-   "y": 1914,
+   "y": 1940,
    "width": 320,
    "height": 92,
-   "text": "**Sorgu**\n██████████ %100 (8/8)",
+   "text": "**Plan yürütücü 5**\n██████████ %100 (8/8)",
    "color": "4"
   },
   {
    "id": "d0a15",
    "type": "text",
    "x": 0,
-   "y": 2026,
+   "y": 2052,
    "width": 320,
    "height": 92,
-   "text": "**Çekirdek**\n██████████ %100 (11/11)",
+   "text": "**Sinir ağı**\n██████████ %100 (7/7)",
    "color": "4"
   },
   {
    "id": "d0a16",
    "type": "text",
    "x": 0,
-   "y": 2138,
+   "y": 2164,
    "width": 320,
    "height": 92,
-   "text": "**Eklenti ve kurulum**\n██████████ %100 (15/15)",
+   "text": "**Sorgu**\n██████████ %100 (8/8)",
    "color": "4"
   },
   {
    "id": "d0a17",
    "type": "text",
    "x": 0,
-   "y": 2250,
+   "y": 2276,
    "width": 320,
-   "height": 118,
-   "text": "**Herkese açık sürüm**\n██░░░░░░░░ %18 (2/11)\nY9 Herkese açık sürüm (README TR / EN, lisans) + quest3_kas…",
-   "color": "5"
+   "height": 92,
+   "text": "**Çekirdek**\n██████████ %100 (11/11)",
+   "color": "4"
   },
   {
    "id": "d0a18",
@@ -225,7 +224,7 @@
    "y": 2388,
    "width": 320,
    "height": 92,
-   "text": "**Herkese açık sürüm 2**\n██████████ %100 (9/9)",
+   "text": "**Eklenti ve kurulum**\n██████████ %100 (15/15)",
    "color": "4"
   },
   {
@@ -233,6 +232,26 @@
    "type": "text",
    "x": 0,
    "y": 2500,
+   "width": 320,
+   "height": 118,
+   "text": "**Herkese açık sürüm**\n██░░░░░░░░ %18 (2/11)\nY9 Herkese açık sürüm (README TR / EN, lisans) + quest3_kas…",
+   "color": "3"
+  },
+  {
+   "id": "d0a20",
+   "type": "text",
+   "x": 0,
+   "y": 2638,
+   "width": 320,
+   "height": 92,
+   "text": "**Herkese açık sürüm 2**\n██████████ %100 (9/9)",
+   "color": "4"
+  },
+  {
+   "id": "d0a21",
+   "type": "text",
+   "x": 0,
+   "y": 2750,
    "width": 320,
    "height": 92,
    "text": "**Herkese açık sürüm 3**\n██████████ %100 (4/4)",
@@ -381,10 +400,24 @@
    "toSide": "top"
   },
   {
-   "id": "e-buradasin-d0a17",
+   "id": "e-d0a19-d0a20",
+   "fromNode": "d0a19",
+   "fromSide": "bottom",
+   "toNode": "d0a20",
+   "toSide": "top"
+  },
+  {
+   "id": "e-d0a20-d0a21",
+   "fromNode": "d0a20",
+   "fromSide": "bottom",
+   "toNode": "d0a21",
+   "toSide": "top"
+  },
+  {
+   "id": "e-buradasin-d0a8",
    "fromNode": "buradasin",
    "fromSide": "bottom",
-   "toNode": "d0a17",
+   "toNode": "d0a8",
    "toSide": "top",
    "color": "5"
   },
@@ -425,19 +458,19 @@
    "color": "#888888"
   },
   {
-   "id": "b-d0a2-d0a14",
+   "id": "b-d0a2-d0a16",
    "fromNode": "d0a2",
    "fromSide": "right",
-   "toNode": "d0a14",
+   "toNode": "d0a16",
    "toSide": "left",
    "label": "bekler",
    "color": "#888888"
   },
   {
-   "id": "b-d0a4-d0a15",
+   "id": "b-d0a4-d0a17",
    "fromNode": "d0a4",
    "fromSide": "right",
-   "toNode": "d0a15",
+   "toNode": "d0a17",
    "toSide": "left",
    "label": "bekler",
    "color": "#888888"
@@ -452,10 +485,10 @@
    "color": "#888888"
   },
   {
-   "id": "b-d0a5-d0a10",
+   "id": "b-d0a5-d0a12",
    "fromNode": "d0a5",
    "fromSide": "right",
-   "toNode": "d0a10",
+   "toNode": "d0a12",
    "toSide": "left",
    "label": "bekler",
    "color": "#888888"
@@ -470,8 +503,17 @@
    "color": "#888888"
   },
   {
-   "id": "b-d0a16-d0a5",
-   "fromNode": "d0a16",
+   "id": "b-d0a9-d0a8",
+   "fromNode": "d0a9",
+   "fromSide": "right",
+   "toNode": "d0a8",
+   "toSide": "left",
+   "label": "bekler",
+   "color": "#888888"
+  },
+  {
+   "id": "b-d0a18-d0a5",
+   "fromNode": "d0a18",
    "fromSide": "right",
    "toNode": "d0a5",
    "toSide": "left",
@@ -479,8 +521,8 @@
    "color": "#888888"
   },
   {
-   "id": "b-d0a17-d0a0",
-   "fromNode": "d0a17",
+   "id": "b-d0a19-d0a0",
+   "fromNode": "d0a19",
    "fromSide": "right",
    "toNode": "d0a0",
    "toSide": "left",
@@ -488,8 +530,26 @@
    "color": "#888888"
   },
   {
-   "id": "b-d0a17-d0a19",
-   "fromNode": "d0a17",
+   "id": "b-d0a19-d0a9",
+   "fromNode": "d0a19",
+   "fromSide": "right",
+   "toNode": "d0a9",
+   "toSide": "left",
+   "label": "bekler",
+   "color": "#888888"
+  },
+  {
+   "id": "b-d0a19-d0a21",
+   "fromNode": "d0a19",
+   "fromSide": "right",
+   "toNode": "d0a21",
+   "toSide": "left",
+   "label": "bekler",
+   "color": "#888888"
+  },
+  {
+   "id": "b-d0a20-d0a19",
+   "fromNode": "d0a20",
    "fromSide": "right",
    "toNode": "d0a19",
    "toSide": "left",
@@ -497,19 +557,10 @@
    "color": "#888888"
   },
   {
-   "id": "b-d0a18-d0a17",
-   "fromNode": "d0a18",
+   "id": "b-d0a21-d0a20",
+   "fromNode": "d0a21",
    "fromSide": "right",
-   "toNode": "d0a17",
-   "toSide": "left",
-   "label": "bekler",
-   "color": "#888888"
-  },
-  {
-   "id": "b-d0a19-d0a18",
-   "fromNode": "d0a19",
-   "fromSide": "right",
-   "toNode": "d0a18",
+   "toNode": "d0a20",
    "toSide": "left",
    "label": "bekler",
    "color": "#888888"

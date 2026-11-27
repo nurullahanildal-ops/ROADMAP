@@ -29,7 +29,7 @@ Amaç: projeyi baştan sona görmek (§11, §23.1; Y3).
     - kisi:: el
     - kabul:: örnek kasa Obsidian'da açılır (kişinin gözü)
     - kanit:: kişi: ikinci projenin docs kasası Obsidian'da açıldı 2026-11-26 (obsidian.json)
-- [ ] **2** Soy ağacı grafiği: Obsidian'da grafik görünümü gibi yuvarlak, tıklanır, sürüklenir düğümler; yerleri soy ağacı gibi yukarıdan aşağı [id:: mot-gor-2] ^mot-gor-2
+- [x] **2** Soy ağacı grafiği: Obsidian'da grafik görünümü gibi yuvarlak, tıklanır, sürüklenir düğümler; yerleri soy ağacı gibi yukarıdan aşağı [id:: mot-gor-2] ^mot-gor-2
   - kabul:: kendi küçük eklentimiz (yh-agac, bağımlılıksız düz JS, ağdan indirme yok); alt maddeler biter; kişi kasada dener
   - boyut:: L
   - oncelik:: P1
@@ -60,13 +60,14 @@ Amaç: projeyi baştan sona görmek (§11, §23.1; Y3).
     - boyut:: S
     - dosyalar:: motor/yolharitasi/kurulum.py,skills/yh-kur/SKILL.md,tests/test_eklenti.py
     - kanit:: test 9/9 (tests.test_eklenti, yeni test_eklenti_kasaya_kurulur_ikinci_bos); ruff, mypy temiz
-  - [ ] **2f** Deneme: kişi grafiği bu depoda ve ikinci projenin kasasında açıp dener [id:: mot-gor-2f] [dependsOn:: mot-gor-2a, mot-gor-2b, mot-gor-2c, mot-gor-2d, mot-gor-2e, mot-gor-2g] ^mot-gor-2f
+  - [-] **2f** Deneme: kişi grafiği bu depoda ve ikinci projenin kasasında açıp dener [id:: mot-gor-2f] [dependsOn:: mot-gor-2a, mot-gor-2b, mot-gor-2c, mot-gor-2d, mot-gor-2e, mot-gor-2g] ^mot-gor-2f
     - kabul:: kişi: grafik bu depoda ve bir örnek projede açıldı, sürükleme ve tıklama çalıştı
     - boyut:: S
     - kisi:: el
     - soru:: MOT-GOR-2f kişi onayı bekliyor (kapı: kişi (el)); verilirse maddeye `onay:: kisi` yazılır
     - sorun:: [[S-0001 MOT-GOR-2f kişi onayı bekliyor (kapı kişi (el)); v]]
     - karar:: [[K-0027 MOT-GOR-2f kişi onayı bekliyor (kapı kişi (el)); v]]
+    - iptal:: Kişi 2026-11-27: Obsidian haritası beğenilmedi; yh-agac isteğe bağlı kalıyor (K-0071), yeni harita denemesi MOT-HRT-5c (F-0012)
   - [x] **2g** Canlı vurgu: eklenti _durum/kos_canli.json'u izler; çalışan düğüm yanıp söner, biten yeşile döner [id:: mot-gor-2g] [dependsOn:: mot-gor-2c, mot-kos-21a] ^mot-gor-2g
     - kabul:: kos çalışırken sürdüğü madde grafikte vurgulu; bitince renk değişir; dosya yoksa vurgu yok (kişinin gözü + test)
     - boyut:: S

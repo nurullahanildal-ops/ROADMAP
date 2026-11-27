@@ -1513,3 +1513,45 @@
 {"zaman": "2026-11-27T18:48:59+03:00", "olay": "basla", "id": "ekl-kur-4", "zorla": null}
 {"zaman": "2026-11-27T18:52:15+03:00", "olay": "bitti", "id": "ekl-kur-4", "kanit": "test test_eklenti 26/26 (yeni test_kod_haritasi_src_duzeni: motor/<paket> PYTHONPATH kökü adıyla import (from yh import ayar, import yh.alt.is_, import yh), tests -> motor kenarı, göreli import, __init__.py'siz ad alanı son ek eşleşmesi (src/ad/alani/mod.py <- alani.mod), iki kökte aynı ad belirsiz: kenar yok, paketsiz betik/json.py std adı çalmaz, kökten tam ad bozulmadı); tam takım 501/501; mutasyon 1/1 yakalandı (eski tam-ad haritası); ruff check + format (kendi dosyaları) + mypy temiz; yh dogrula 0 hata; gerçek depoda kod haritası tests->motor 269 kenar (önce 0), cli.py 44 import; dosya: motor/yolharitasi/kesif.py (_py_ad_haritasi), tests/test_eklenti.py; commit yok", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null}
 {"zaman": "2026-11-27T18:52:30+03:00", "olay": "kos_kaydet", "id": "ekl-kur-4", "sonuc": "tamam", "ozet": "Kod haritası artık `yolharitasi.cli` gibi PYTHONPATH kökü adlarını `motor/yolharitasi/...` dosyalarına bağlıyor. Bu depoda `tests` ile `motor` arasında önce 0 k", "arac": 19, "token": 596341}
+{"zaman": "2026-11-27T18:52:30+03:00", "olay": "kos_commit", "id": "ekl-kur-4", "sha": "3e4db33", "dosya": 12}
+{"zaman": "2026-11-27T18:52:30+03:00", "olay": "kos_sur_tur", "id": "ekl-kur-4", "sonuc": "TAMAM"}
+{"zaman": "2026-11-27T18:52:30+03:00", "olay": "kos_sur_bitti", "neden": "DUR sırada hazır madde yok (10 açık yaprak kapı / bekleme arkasında)"}
+{"zaman": "2026-11-27T18:54:08+03:00", "olay": "fikir_dogrula", "fikir": "F-0012", "durum": "kanitli", "eksik": 0, "dogrulanmadi": false}
+{"zaman": "2026-11-27T18:54:13+03:00", "olay": "alan", "kod": "MOT-HRT", "yol": "alanlar/Motor/Harita.md"}
+{"zaman": "2026-11-27T18:54:13+03:00", "olay": "ekle", "id": "mot-hrt-1", "ust": null, "bulundu": null}
+{"zaman": "2026-11-27T18:54:13+03:00", "olay": "ekle", "id": "mot-hrt-1a", "ust": "mot-hrt-1", "bulundu": null}
+{"zaman": "2026-11-27T18:54:13+03:00", "olay": "ekle", "id": "mot-hrt-1b", "ust": "mot-hrt-1", "bulundu": null}
+{"zaman": "2026-11-27T18:54:13+03:00", "olay": "ekle", "id": "mot-hrt-1c", "ust": "mot-hrt-1", "bulundu": null}
+{"zaman": "2026-11-27T18:54:13+03:00", "olay": "ekle", "id": "mot-hrt-1d", "ust": "mot-hrt-1", "bulundu": null}
+{"zaman": "2026-11-27T18:54:13+03:00", "olay": "ekle", "id": "mot-hrt-2", "ust": null, "bulundu": null}
+{"zaman": "2026-11-27T18:54:13+03:00", "olay": "ekle", "id": "mot-hrt-2a", "ust": "mot-hrt-2", "bulundu": null}
+{"zaman": "2026-11-27T18:54:13+03:00", "olay": "ekle", "id": "mot-hrt-2b", "ust": "mot-hrt-2", "bulundu": null}
+{"zaman": "2026-11-27T18:54:13+03:00", "olay": "ekle", "id": "mot-hrt-2c", "ust": "mot-hrt-2", "bulundu": null}
+{"zaman": "2026-11-27T18:54:13+03:00", "olay": "ekle", "id": "mot-hrt-2d", "ust": "mot-hrt-2", "bulundu": null}
+{"zaman": "2026-11-27T18:54:13+03:00", "olay": "ekle", "id": "mot-hrt-3", "ust": null, "bulundu": null}
+{"zaman": "2026-11-27T18:54:13+03:00", "olay": "ekle", "id": "mot-hrt-3a", "ust": "mot-hrt-3", "bulundu": null}
+{"zaman": "2026-11-27T18:54:13+03:00", "olay": "ekle", "id": "mot-hrt-3b", "ust": "mot-hrt-3", "bulundu": null}
+{"zaman": "2026-11-27T18:54:14+03:00", "olay": "ekle", "id": "mot-hrt-3c", "ust": "mot-hrt-3", "bulundu": null}
+{"zaman": "2026-11-27T18:54:14+03:00", "olay": "ekle", "id": "mot-hrt-3d", "ust": "mot-hrt-3", "bulundu": null}
+{"zaman": "2026-11-27T18:54:14+03:00", "olay": "ekle", "id": "mot-hrt-4", "ust": null, "bulundu": null}
+{"zaman": "2026-11-27T18:54:14+03:00", "olay": "ekle", "id": "mot-hrt-4a", "ust": "mot-hrt-4", "bulundu": null}
+{"zaman": "2026-11-27T18:54:14+03:00", "olay": "ekle", "id": "mot-hrt-4b", "ust": "mot-hrt-4", "bulundu": null}
+{"zaman": "2026-11-27T18:54:14+03:00", "olay": "ekle", "id": "mot-hrt-4c", "ust": "mot-hrt-4", "bulundu": null}
+{"zaman": "2026-11-27T18:54:14+03:00", "olay": "ekle", "id": "mot-hrt-5", "ust": null, "bulundu": null}
+{"zaman": "2026-11-27T18:54:14+03:00", "olay": "ekle", "id": "mot-hrt-5a", "ust": "mot-hrt-5", "bulundu": null}
+{"zaman": "2026-11-27T18:54:14+03:00", "olay": "ekle", "id": "mot-hrt-5b", "ust": "mot-hrt-5", "bulundu": null}
+{"zaman": "2026-11-27T18:54:14+03:00", "olay": "ekle", "id": "mot-hrt-5c", "ust": "mot-hrt-5", "bulundu": null}
+{"zaman": "2026-11-27T18:54:14+03:00", "olay": "fikir_yerlesti", "fikir": "F-0012", "alan": "MOT-HRT", "maddeler": ["MOT-HRT-1", "MOT-HRT-1a", "MOT-HRT-1b", "MOT-HRT-1c", "MOT-HRT-1d", "MOT-HRT-2", "MOT-HRT-2a", "MOT-HRT-2b", "MOT-HRT-2c", "MOT-HRT-2d", "MOT-HRT-3", "MOT-HRT-3a", "MOT-HRT-3b", "MOT-HRT-3c", "MOT-HRT-3d", "MOT-HRT-4", "MOT-HRT-4a", "MOT-HRT-4b", "MOT-HRT-4c", "MOT-HRT-5", "MOT-HRT-5a", "MOT-HRT-5b", "MOT-HRT-5c"]}
+{"zaman": "2026-11-27T18:54:43+03:00", "olay": "yeniden_kucuk", "id": "mot-hrt-2", "islem": "bagla", "deger": "mot-hrt-1", "neden": "F-0012 sırası: veri, sayfa, eklenti, yönlendirme, deneme"}
+{"zaman": "2026-11-27T18:54:44+03:00", "olay": "yeniden_kucuk", "id": "mot-hrt-3", "islem": "bagla", "deger": "mot-hrt-2", "neden": "F-0012 sırası: veri, sayfa, eklenti, yönlendirme, deneme"}
+{"zaman": "2026-11-27T18:54:44+03:00", "olay": "yeniden_kucuk", "id": "mot-hrt-4a", "islem": "bagla", "deger": "mot-hrt-2d", "neden": "F-0012 sırası: veri, sayfa, eklenti, yönlendirme, deneme"}
+{"zaman": "2026-11-27T18:54:44+03:00", "olay": "yeniden_kucuk", "id": "mot-hrt-4b", "islem": "bagla", "deger": "mot-hrt-3", "neden": "F-0012 sırası: veri, sayfa, eklenti, yönlendirme, deneme"}
+{"zaman": "2026-11-27T18:54:44+03:00", "olay": "yeniden_kucuk", "id": "mot-hrt-4c", "islem": "bagla", "deger": "mot-hrt-2a", "neden": "F-0012 sırası: veri, sayfa, eklenti, yönlendirme, deneme"}
+{"zaman": "2026-11-27T18:54:45+03:00", "olay": "yeniden_kucuk", "id": "mot-hrt-5a", "islem": "bagla", "deger": "mot-hrt-3", "neden": "F-0012 sırası: veri, sayfa, eklenti, yönlendirme, deneme"}
+{"zaman": "2026-11-27T18:54:45+03:00", "olay": "yeniden_kucuk", "id": "mot-hrt-5b", "islem": "bagla", "deger": "mot-hrt-3", "neden": "F-0012 sırası: veri, sayfa, eklenti, yönlendirme, deneme"}
+{"zaman": "2026-11-27T18:54:45+03:00", "olay": "yeniden_kucuk", "id": "mot-hrt-5b", "islem": "bagla", "deger": "mot-hrt-4", "neden": "F-0012 sırası: veri, sayfa, eklenti, yönlendirme, deneme"}
+{"zaman": "2026-11-27T18:54:45+03:00", "olay": "yeniden_kucuk", "id": "mot-hrt-5c", "islem": "bagla", "deger": "mot-hrt-5b", "neden": "F-0012 sırası: veri, sayfa, eklenti, yönlendirme, deneme"}
+{"zaman": "2026-11-27T18:54:46+03:00", "olay": "yeniden_kucuk", "id": "yay-her-1", "islem": "bagla", "deger": "mot-hrt-5", "neden": "K-0074: yeni kişinin yönlendirilmesi açık sürüm için şart; yayın yeni haritadan sonra"}
+{"zaman": "2026-11-27T18:54:57+03:00", "olay": "devir", "model": "sonnet", "sohbet": "YENİ", "siradaki": "mot-hrt-1a"}
+{"zaman": "2026-11-27T19:37:04+03:00", "olay": "iptal", "id": "mot-gor-2f", "neden": "Kişi 2026-11-27: Obsidian haritası beğenilmedi; yh-agac isteğe bağlı kalıyor (K-0071), yeni harita denemesi MOT-HRT-5c (F-0012)"}
+{"zaman": "2026-11-27T19:37:04+03:00", "olay": "otomatik_bitti", "id": "mot-gor-2"}

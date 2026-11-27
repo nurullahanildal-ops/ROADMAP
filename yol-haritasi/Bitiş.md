@@ -9,6 +9,7 @@ gantt
   dateFormat YYYY-MM-DD
   axisFormat %d.%m
   section Kilometre taşı yok
-  Bilgi katmanı ve görünüm :a0, 2026-11-27, 1d
-  Herkese açık sürüm :a1, 2026-11-27, 1d
+  Harita :a0, 2026-11-27, 1d
+  Harita (2. parça) :a1, after a0, 1d
+  Herkese açık sürüm :a2, after a1, 1d
 ```
