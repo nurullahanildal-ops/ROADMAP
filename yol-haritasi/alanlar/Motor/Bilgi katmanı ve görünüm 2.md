@@ -52,10 +52,11 @@ efor: sonnet-medium
     - kabul:: agac.json haritayla tutarlı; yüzdeler devir kartıyla aynı; eski eklenti alanları bozulmaz (test)
     - kaynak:: [[F-0011 yh-yapilanlar koşularda yapılanların sade dilde ra]]
     - kanit:: test: 397 test OK (tests/test_cizim.py yeni test_agac_json_sunum_verisi: eski dugumler/cizgiler alanları korunur, sunum yüzdeleri devir kartı ve kilometre_yuzde ile aynı, ana dal toplamı proje toplamı, şu anki madde işaretli) · ruff temiz · mypy temiz
-  - [ ] **5d** yh-agac eklentisi sunum görünümü (Harita.html yazılmaz, K-0067): soldan sağa yol (geçilen durak yeşil, Buradasın işareti, ilerisi gri), ana dal şeritleri, her madde; ana dala tıkla diğerleri hayalet (saydam), alt dala tıkla yalnız maddeleri; renk anahtarı, genel ve dal yüzdesi, sade satır üstte, kod yalnız üzerine gelince; var olan sürükleme, not açma, canlı vurgu korunur; obsidian:// adresiyle açılır (test: tests/js node sınaması) [id:: mot-gor-5d] [dependsOn:: mot-gor-5c] ^mot-gor-5d
+  - [x] **5d** yh-agac eklentisi sunum görünümü (Harita.html yazılmaz, K-0067): soldan sağa yol (geçilen durak yeşil, Buradasın işareti, ilerisi gri), ana dal şeritleri, her madde; ana dala tıkla diğerleri hayalet (saydam), alt dala tıkla yalnız maddeleri; renk anahtarı, genel ve dal yüzdesi, sade satır üstte, kod yalnız üzerine gelince; var olan sürükleme, not açma, canlı vurgu korunur; obsidian:// adresiyle açılır (test: tests/js node sınaması) [id:: mot-gor-5d] [dependsOn:: mot-gor-5c] ^mot-gor-5d
     - kabul:: seçim, hayalet, içe inme, Buradasın node sınamasında geçer; eski sınamalar yeşil; dış istek yok (test)
     - kaynak:: [[F-0011 yh-yapilanlar koşularda yapılanların sade dilde ra]]
     - dosyalar:: eklenti/yh-agac/main.js,tests/js/agac_sinama.js
+    - kanit:: test: node sınaması 15/15 (7 yeni: yol durakları + tek Buradasın + yüzdeler + renk anahtarı, ana dal seçimi + hayalet, alana içe inme + kod yalnız title, Ağaç/Sunum düğmesi, canlı vurgu sunumda, obsidian://yh-agac + dış istek yok; 8 eski yeşil) · python 397 test OK · ruff temiz · mypy temiz
   - [ ] **5e** Harita.canvas sade özet: not kutuları yerine sade metin kutuları, yol düzeni, durum renkleri, ilerleme çubuğu, Buradasın işareti, renk anahtarı, bağımlılık okları; tek sıraya 5000 px yayılma yok (test: genişlik / yükseklik oranı) [id:: mot-gor-5e] [dependsOn:: mot-gor-5c] ^mot-gor-5e
     - kabul:: canvas metin kutulu, oran sınırında, Buradasın tek (test)
     - kaynak:: [[F-0011 yh-yapilanlar koşularda yapılanların sade dilde ra]]

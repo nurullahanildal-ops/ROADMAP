@@ -324,13 +324,13 @@
  "sunum": {
   "proje": {
    "ad": "yol-haritasi",
-   "biten": 151,
+   "biten": 152,
    "toplam": 203,
    "yuzde": 74
   },
   "simdi": {
-   "kod": "MOT-GOR-5d",
-   "baslik": "yh-agac eklentisi sunum görünümü (Harita.html yazılmaz, K-0067): soldan sağa yol (geçilen durak yeşil, Buradasın işareti, ilerisi gri), ana dal şeritleri, her madde; ana dala tıkla diğerleri hayalet (saydam), alt dala tıkla yalnız maddeleri; renk anahtarı, genel ve dal yüzdesi, sade satır üstte, kod yalnız üzerine gelince; var olan sürükleme, not açma, canlı vurgu korunur; obsidian:// adresiyle açılır (test: tests/js node sınaması)",
+   "kod": "MOT-GOR-4f",
+   "baslik": "Harita otomatik açılsın: yh-yapilanlar ve yh-tumyapilanlar sonunda yh-agac haritası Obsidian'da açılır (eklentinin obsidian:// adresi, K-0067); --acma ile kapanır; açılamazsa adres yazılır, komut düşmez (test)",
    "sade": "",
    "kilometre": ""
   },
@@ -1834,9 +1834,9 @@
       "kod": "MOT-GOR",
       "ad": "Bilgi katmanı ve görünüm 2",
       "not": "Bilgi katmanı ve görünüm 2.md",
-      "biten": 3,
+      "biten": 4,
       "toplam": 12,
-      "yuzde": 25,
+      "yuzde": 33,
       "simdi": true,
       "maddeler": [
        {
@@ -1849,7 +1849,7 @@
         "havuz": false,
         "kilometre": "",
         "bagimli": [],
-        "simdi": false,
+        "simdi": true,
         "biten": 0,
         "toplam": 6,
         "yuzde": 0,
@@ -1952,7 +1952,7 @@
           "bagimli": [
            "MOT-GOR-5d"
           ],
-          "simdi": false,
+          "simdi": true,
           "biten": 0,
           "toplam": 1,
           "yuzde": 0,
@@ -1970,10 +1970,10 @@
         "havuz": false,
         "kilometre": "",
         "bagimli": [],
-        "simdi": true,
-        "biten": 3,
+        "simdi": false,
+        "biten": 4,
         "toplam": 6,
-        "yuzde": 50,
+        "yuzde": 66,
         "alt": [
          {
           "kod": "MOT-GOR-5a",
@@ -2032,16 +2032,16 @@
           "numara": "5d",
           "baslik": "yh-agac eklentisi sunum görünümü (Harita.html yazılmaz, K-0067): soldan sağa yol (geçilen durak yeşil, Buradasın işareti, ilerisi gri), ana dal şeritleri, her madde; ana dala tıkla diğerleri hayalet (saydam), alt dala tıkla yalnız maddeleri; renk anahtarı, genel ve dal yüzdesi, sade satır üstte, kod yalnız üzerine gelince; var olan sürükleme, not açma, canlı vurgu korunur; obsidian:// adresiyle açılır (test: tests/js node sınaması)",
           "sade": "",
-          "durum": "bekliyor",
+          "durum": "bitti",
           "havuz": false,
           "kilometre": "",
           "bagimli": [
            "MOT-GOR-5c"
           ],
-          "simdi": true,
-          "biten": 0,
+          "simdi": false,
+          "biten": 1,
           "toplam": 1,
-          "yuzde": 0,
+          "yuzde": 100,
           "alt": []
          },
          {
@@ -4317,7 +4317,7 @@
       ]
      }
     ],
-    "biten": 151,
+    "biten": 152,
     "toplam": 203,
     "yuzde": 74,
     "simdi": true

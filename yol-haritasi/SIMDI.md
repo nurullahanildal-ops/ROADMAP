@@ -1,14 +1,14 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %74 (151 / 203 yaprak) · güncellendi 2026-11-27T14:16:11+03:00
+yol-haritasi · %74 (152 / 203 yaprak) · güncellendi 2026-11-27T14:20:04+03:00
 
-▶ **[[Bilgi katmanı ve görünüm 2#^mot-gor-5d|MOT-GOR-5d]]** yh-agac eklentisi sunum görünümü (Harita.html yazılmaz, K-0067): soldan sağa yol (geçilen durak yeşil, Buradasın işareti, ilerisi gri), ana dal şeritleri, her madde; ana dala tıkla diğerleri hayalet (saydam), alt dala tıkla yalnız maddeleri; renk anahtarı, genel ve dal yüzdesi, sade satır üstte, kod yalnız üzerine gelince; var olan sürükleme, not açma, canlı vurgu korunur; obsidian:// adresiyle açılır (test: tests/js node sınaması) · sırada
-  Motor › Bilgi katmanı ve görünüm (2. parça) › 5 › 5d
+▶ **[[Bilgi katmanı ve görünüm 2#^mot-gor-4f|MOT-GOR-4f]]** Harita otomatik açılsın: yh-yapilanlar ve yh-tumyapilanlar sonunda yh-agac haritası Obsidian'da açılır (eklentinin obsidian:// adresi, K-0067); --acma ile kapanır; açılamazsa adres yazılır, komut düşmez (test) · sırada
+  Motor › Bilgi katmanı ve görünüm (2. parça) › 4 › 4f
 
 ## Sırada
 
-1. [[Bilgi katmanı ve görünüm 2#^mot-gor-5d|MOT-GOR-5d]] yh-agac eklentisi sunum görünümü (Harita.html yazılmaz, K-0067): soldan sağa yol (geçilen durak yeşil, Buradasın işareti, ilerisi gri), ana dal şeritleri, her madde; ana dala tıkla diğerleri hayalet (saydam), alt dala tıkla yalnız maddeleri; renk anahtarı, genel ve dal yüzdesi, sade satır üstte, kod yalnız üzerine gelince; var olan sürükleme, not açma, canlı vurgu korunur; obsidian:// adresiyle açılır (test: tests/js node sınaması)
+1. [[Bilgi katmanı ve görünüm 2#^mot-gor-4f|MOT-GOR-4f]] Harita otomatik açılsın: yh-yapilanlar ve yh-tumyapilanlar sonunda yh-agac haritası Obsidian'da açılır (eklentinin obsidian:// adresi, K-0067); --acma ile kapanır; açılamazsa adres yazılır, komut düşmez (test)
 2. [[Bilgi katmanı ve görünüm 2#^mot-gor-5e|MOT-GOR-5e]] Harita.canvas sade özet: not kutuları yerine sade metin kutuları, yol düzeni, durum renkleri, ilerleme çubuğu, Buradasın işareti, renk anahtarı, bağımlılık okları; tek sıraya 5000 px yayılma yok (test: genişlik / yükseklik oranı)
 3. [[Herkese açık sürüm#^yay-her-1d|YAY-HER-1d]] Gizlilik denetimi: yayın paketinde proje adı, kişisel yol, e-posta, kullanıcı adı yok; denetim testi yayından önce çalışır
 4. [[Herkese açık sürüm#^yay-her-1e|YAY-HER-1e]] Çok platform başlatıcı: py -3.12 yerine py / python3 seçimi (hooks.json, kur_kullanici.py, SKILL.md); Linux ve macOS'ta çalışır
@@ -25,4 +25,4 @@ yol-haritasi · %74 (151 / 203 yaprak) · güncellendi 2026-11-27T14:16:11+03:00
 - [[Herkese açık sürüm#^yay-her-1a|YAY-HER-1a]] Ayrı GitHub reposu: claude-vscode kullanıcı düzeyi genel kurulum (proje bağımsız); önce özel, ikinci projede deneme, sonra açık (K-0007) · kapı: kişi (karar)
 - [[Herkese açık sürüm#^yay-her-1l|YAY-HER-1l]] Kilometre taşları: v0.1 özel yetenek reposu (ikinci projede deneme), v1.0 açık sürüm; maddeler bağlanır, Bitiş tahmini taşlara göre · kapı: kişi (karar)
 
-Biten / iptal yaprak: 156
+Biten / iptal yaprak: 157

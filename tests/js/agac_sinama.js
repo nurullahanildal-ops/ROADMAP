@@ -234,3 +234,144 @@ test("eklenti: komut, stil eklenir ve kapanışta kalkar, yedek yoklama kurulur"
   ek.onunload();
   assert.equal(document.getElementById("yh-agac-canli-stil"), null);
 });
+
+// ---------- sunum görünümü (MOT-GOR-5d) ----------
+const mad = (kod, durum, ekstra = {}) => ({
+  kod, id: kod.toLowerCase(), numara: "1", baslik: "Başlık " + kod, sade: "Sade " + kod, durum, havuz: false,
+  kilometre: "", bagimli: [], simdi: false, biten: durum === "bitti" ? 1 : 0, toplam: 1, yuzde: durum === "bitti" ? 100 : 0, alt: [], ...ekstra,
+});
+const SUNUM = {
+  proje: { ad: "deneme", biten: 2, toplam: 4, yuzde: 50 },
+  simdi: { kod: "B-2", baslik: "Uzun başlık", sade: "Şimdi bunu yapıyoruz", kilometre: "" },
+  kilometreler: [
+    { ad: "Temel", biten: 2, toplam: 2, yuzde: 100, durum: "gecildi" },
+    { ad: "Sunum", biten: 0, toplam: 2, yuzde: 0, durum: "simdi" },
+    { ad: "Son", biten: 0, toplam: 0, yuzde: 0, durum: "ileri" },
+  ],
+  anadallar: [
+    { kod: "A", ad: "Arayüz", biten: 2, toplam: 2, yuzde: 100, simdi: false, alanlar: [
+      { kod: "A-1", ad: "Ekran", not: "Ekran.md", biten: 2, toplam: 2, yuzde: 100, simdi: false, maddeler: [mad("A-1a", "bitti"), mad("A-1b", "bitti")] },
+    ] },
+    { kod: "B", ad: "Veri", biten: 0, toplam: 2, yuzde: 0, simdi: true, alanlar: [
+      { kod: "B-1", ad: "Okuma", not: "Okuma.md", biten: 0, toplam: 1, yuzde: 0, simdi: false, maddeler: [mad("B-1a", "bekliyor")] },
+      { kod: "B-2", ad: "Yazma", not: "Yazma.md", biten: 0, toplam: 1, yuzde: 0, simdi: true, maddeler: [mad("B-2", "yapiliyor", { simdi: true, alt: [mad("B-2a", "bekliyor")] })] },
+    ] },
+  ],
+};
+const SUNUM_VERI = { ...AGAC_VERI, sunum: SUNUM };
+const hepsi = (o, f, s = []) => { if (f(o)) s.push(o); o.cocuklar.forEach((c) => hepsi(c, f, s)); return s; };
+const sinifli = (g, sinif) => hepsi(g.panel, (o) => o.classList.contains(sinif));
+const seritler = (g) => sinifli(g, "yh-agac-serit");
+const yazilar = (g) => hepsi(g.panel, () => true).map((o) => o.textContent).join("|");
+
+test("sunum: varsayılan görünüm, yol durakları, Buradasın, yüzdeler, renk anahtarı", async () => {
+  const { g } = await gorunum({ [AGAC]: JSON.stringify(SUNUM_VERI) });
+  assert.equal(g.panel.style.display, "");
+  assert.equal(g.svg.style.display, "none");
+  const duraklar = sinifli(g, "yh-agac-durak");
+  assert.deepEqual(duraklar.map((d) => ["gecildi", "simdi", "ileri"].find((c) => d.classList.contains("yh-agac-" + c))), ["gecildi", "simdi", "ileri"]);
+  const burada = sinifli(g, "yh-agac-burada");
+  assert.equal(burada.length, 1, "Buradasın tek");
+  assert.ok(burada[0].ust.classList.contains("yh-agac-simdi"));
+  assert.match(yazilar(g), /Buradasın: Şimdi bunu yapıyoruz/, "sade satır üstte");
+  assert.match(sinifli(g, "yh-agac-genel-yuzde")[0].textContent, /^%50 \(2\/4\)$/);
+  assert.deepEqual(sinifli(g, "yh-agac-dal-yuzde").map((x) => x.textContent), ["%100 (2/2)", "%0 (0/2)"]);
+  assert.equal(sinifli(g, "yh-agac-anahtar-oge").length, 5, "renk anahtarı");
+  assert.equal(seritler(g).length, 2);
+  assert.equal(sinifli(g, "yh-agac-kutu").length, 5, "her madde (alt dahil) bir kutu");
+  assert.equal(sinifli(g, "yh-agac-kutu").filter((k) => k.classList.contains("yh-agac-d-bitti")).length, 2);
+});
+
+test("sunum: yol durağı kilometre yoksa ana daldan türer", async () => {
+  const { g } = await gorunum({ [AGAC]: JSON.stringify({ ...AGAC_VERI, sunum: { ...SUNUM, kilometreler: [] } }) });
+  const d = sinifli(g, "yh-agac-durak");
+  assert.equal(d.length, 2);
+  assert.ok(d[0].classList.contains("yh-agac-gecildi") && d[1].classList.contains("yh-agac-simdi"));
+});
+
+test("sunum: ana dala tık seçer, öbürleri hayalet; yine tık kaldırır", async () => {
+  const { g } = await gorunum({ [AGAC]: JSON.stringify(SUNUM_VERI) });
+  seritler(g)[1].yay("click", {});
+  let s = seritler(g);
+  assert.ok(s[1].classList.contains("yh-agac-secili"));
+  assert.ok(s[0].classList.contains("yh-agac-hayalet"));
+  assert.equal(s[0].style.opacity, "0.2");
+  assert.equal(s[1].style.opacity, undefined);
+  seritler(g)[1].yay("click", {});
+  s = seritler(g);
+  assert.ok(s.every((x) => !x.classList.contains("yh-agac-hayalet") && !x.classList.contains("yh-agac-secili")));
+});
+
+test("sunum: alt dala (alana) tık yalnız o alanın maddelerini gösterir; kod yalnız üzerine gelince", async () => {
+  const { g, acilan } = await gorunum({ [AGAC]: JSON.stringify(SUNUM_VERI) });
+  const alanlar = sinifli(g, "yh-agac-alan");
+  assert.equal(alanlar.length, 3);
+  alanlar[2].yay("click", {}); // Yazma
+  assert.deepEqual(g.secim, { dal: "B", alan: "Yazma.md" });
+  assert.equal(sinifli(g, "yh-agac-alan").length, 1, "yalnız seçilen alan");
+  const satirlar = sinifli(g, "yh-agac-m");
+  assert.deepEqual(satirlar.map((x) => x.getAttribute("title").split(" · ")[0]), ["B-2", "B-2a"], "kod title'da");
+  const yazi = sinifli(g, "yh-agac-m-sade").map((o) => o.textContent);
+  assert.deepEqual(yazi, ["Sade B-2", "Sade B-2a"], "satırda kod yok, sade var");
+  assert.ok(seritler(g)[0].classList.contains("yh-agac-hayalet"));
+  satirlar[0].yay("click", {});
+  assert.deepEqual(acilan, [["Yazma", "", false]], "madde alan notunu açar");
+  sinifli(g, "yh-agac-geri")[0].yay("click", {});
+  assert.deepEqual(g.secim, { dal: "B", alan: "" });
+  assert.equal(sinifli(g, "yh-agac-alan").length, 3, "geri: alanlar yine görünür");
+});
+
+test("sunum: Ağaç/Sunum düğmesi görünümü değiştirir; sunum verisi yoksa ağaç ve düğme gizli", async () => {
+  const { g } = await gorunum({ [AGAC]: JSON.stringify(SUNUM_VERI) });
+  const dugme = g.contentEl.cocuklar.filter((x) => x.ad === "button")[1];
+  dugme.yay("click", {});
+  assert.equal(g.panel.style.display, "none");
+  assert.equal(g.svg.style.display, "");
+  assert.equal(daire(g).length, 2, "ağaç hâlâ çizili (sürükleme, not açma korunur)");
+  dugme.yay("click", {});
+  assert.equal(g.panel.style.display, "");
+  const o = await gorunum({ [AGAC]: JSON.stringify(AGAC_VERI) });
+  assert.equal(o.g.panel.style.display, "none");
+  assert.equal(o.g.modDugmesi.style.display, "none");
+});
+
+test("sunum: canlı vurgu madde kutusunda yanar, biten yeşile döner", async () => {
+  const { g, dosyalar } = await gorunum({
+    [AGAC]: JSON.stringify(SUNUM_VERI),
+    [CANLI]: JSON.stringify({ madde: { id: "b-2", kod: "B-2" }, guncelleme: Date.now() / 1000 }),
+  });
+  const canli = () => sinifli(g, "yh-agac-kutu").filter((k) => k.classList.contains("yh-agac-canli"));
+  assert.equal(canli().length, 1);
+  assert.match(canli()[0].getAttribute("title"), /^B-2/);
+  delete dosyalar[CANLI];
+  await g.canliYukle();
+  assert.equal(canli().length, 0);
+  assert.equal(sinifli(g, "yh-agac-kutu").filter((k) => k.classList.contains("yh-agac-bitti")).length, 1);
+});
+
+test("sunum: obsidian://yh-agac adresi görünümü açar, dal seçili gelir; dış istek yok", async () => {
+  const o = kur({ [AGAC]: JSON.stringify(SUNUM_VERI) });
+  const ek = new YhAgac(o.app);
+  const isleyiciler = {};
+  ek.registerObsidianProtocolHandler = (ad, f) => { isleyiciler[ad] = f; };
+  let acik = null;
+  o.app.workspace.getLeaf = () => ({
+    setViewState: async (d) => {
+      acik = d;
+      const g = ek.gorunumler["yh-agac-gorunum"](o.leaf);
+      o.yaprak.push({ view: g });
+      await g.onOpen();
+    },
+  });
+  await ek.onload();
+  assert.ok(isleyiciler["yh-agac"]);
+  await isleyiciler["yh-agac"]({ action: "yh-agac", vault: "k", dal: "B" });
+  assert.equal(acik.type, "yh-agac-gorunum");
+  const g = o.yaprak[0].view;
+  assert.deepEqual(g.secim, { dal: "B", alan: "" });
+  assert.ok(seritler(g)[0].classList.contains("yh-agac-hayalet"));
+  await isleyiciler["yh-agac"]({ action: "yh-agac", dal: "A" }); // açık görünüm: seçimi değiştirir
+  assert.equal(g.secim.dal, "A");
+  const kaynak = require("node:fs").readFileSync(path.resolve(__dirname, "../../eklenti/yh-agac/main.js"), "utf8");
+  assert.ok(!/\bfetch\s*\(|XMLHttpRequest|https?:\/\/(?!www\.w3\.org)/.test(kaynak), "dış istek yok");
+});
