@@ -3,19 +3,18 @@
 Kod üretir; asıl kaynak alan notları. Kişinin notu bloğun dışına.
 
 <!-- yh:roadmap -->
-**%60 bitti** (102 / 170) · bitiş ~1 gün
+**%59 bitti** (103 / 172) · bitiş ~1 gün
 
 ▶ **Şimdi:** [[Herkese açık sürüm#^yay-her-1d|YAY-HER-1d Gizlilik denetimi: yayın paketinde proje adı, kişisel yol, e-posta, kullanıcı adı yok; denetim testi yayından önce çalışır]] · Yayın › Herkese açık sürüm › 1 › 1d
 **Sıradaki:** 2. [[Herkese açık sürüm#^yay-her-1e|YAY-HER-1e]] · 3. [[Herkese açık sürüm#^yay-her-1g|YAY-HER-1g]] · 4. [[Herkese açık sürüm#^yay-her-1h|YAY-HER-1h]]
-**Bekleyen sorular (1):** [[Herkese açık sürüm#^yay-her-3|YAY-HER-3]]
-**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (111 bitti kaydı, 14 gün)
+**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (112 bitti kaydı, 14 gün)
 
 ```mermaid
 flowchart TD
   P["yol-haritasi"]
-  P --> K0["Motor %58"]
+  P --> K0["Motor %57"]
   P --> K1["Eklenti %73"]
-  P --> K2["Yayın %58"]
+  P --> K2["Yayın %62"]
 ```
 
 <details><summary>İşaretler</summary>
@@ -143,19 +142,21 @@ flowchart TD
   - ★ [[Çekirdek#^mot-cek-2|2 Ekleme denetimi: yh ekle yanlış değeri (ör. öncelik yuksek) yazmadan önce reddeder, doğru biçimi söyler]] · sıra 7
   - ★ [[Çekirdek#^mot-cek-3|3 Alan notlarını böl: Başlangıç hattı (12 KB) ve Plan yürütücü (10 KB) ≤ 8 KB; kimlikler ve bağlar korunur]] · sıra 58
   - ★ [[Çekirdek#^mot-cek-4|4 test_devir.test_kendi_haritasi düşüyor: gerçek harita 'Biten' satırı 'kanıt (test|commit|ölçüm|kişi)' yerine 'kanıt eklenti/…' (dosya kanıtı) gösteriyor]] · sıra 59
+  - ★ [[Çekirdek#^mot-cek-5|5 Kanıtta başka depo commit'i: repo@sha biçimi (ör. RoadMapSkill@8b1326c, ikinci-proje@5f05105); şimdi her SHA yalnız bu depoda aranıyor]] · sıra 60
+  - ★ [[Çekirdek#^mot-cek-6|6 Okuma komutları başka projede durum yazmasın: saglik / sor kaldigimiz_yer imleç (basla) ve harita üretimi yapıyor; keşif ve okuma kipinde salt okuma]] · sıra 61
 
 ### Eklenti
 
 - -- **[[Eklenti ve kurulum|Eklenti ve kurulum]]**
   - ~~[[Eklenti ve kurulum#^ekl-kur-1|1 Y4 Eklenti + /yh + yh-kur + keşif]]~~
   - ~~[[Eklenti ve kurulum#^ekl-kur-2|2 Y8 Kademe 2–3 sürücüler (VS Code döngüsü, gece operatörü) + ikinci projenin DEV → fikir hattı]]~~ (iptal)
-  - -- [[Eklenti ve kurulum#^ekl-kur-3|3 Çok proje / çok oturum: hangi kaldığımız yer (yer imi, seçim kuralı, ipucu, oturum başına [/], tam komut)]] · sıra 60
+  - -- [[Eklenti ve kurulum#^ekl-kur-3|3 Çok proje / çok oturum: hangi kaldığımız yer (yer imi, seçim kuralı, ipucu, oturum başına [/], tam komut)]] · sıra 62
     - ~~[[Eklenti ve kurulum#^ekl-kur-3a|3a Yer imi: devir kartı ~/.yolharitasi/yerimleri.jsonl'e de yazılır (proje, madde, oturum, zaman, commit'lenmemiş sayısı); kaldigimiz_yer bütün projeleri görür]]~~
     - ~~[[Eklenti ve kurulum#^ekl-kur-3b|3b Seçim kuralı: commit'lenmemiş yarım iş > açılan projenin [/] işi > son devir > en çok iş açan; tek öneri + 'Diğer:' satırı]]~~
-    - ★ [[Eklenti ve kurulum#^ekl-kur-3c|3c İpucu: /yh <ID> | <proje> | <proje>:<ID> | <alan ya da kategori adı> seçimi doğrudan yapar]] · sıra 60
-    - ★ [[Eklenti ve kurulum#^ekl-kur-3d|3d Oturum başına tek [/]: [/] maddeye oturum kimliği; farklı alanda paralel, aynı alan / dosyada çakışma reddi; yalnız sahibi kapanmış iş devralınır]] · sıra 61
-    - ★ [[Eklenti ve kurulum#^ekl-kur-3e|3e Devir kartı 'Yaz' satırı tam komut: /yh <ID>, başka projede /yh <proje>:<ID>]] · sıra 62
-  - ★ [[Eklenti ve kurulum#^ekl-kur-4|4 Kod haritası src düzeni: PYTHONPATH kökü altındaki paketlerin içe aktarmaları çözülmüyor (motor/yolharitasi ← tests kenarı yok); son ek eşleşmesi]] · sıra 63
+    - ★ [[Eklenti ve kurulum#^ekl-kur-3c|3c İpucu: /yh <ID> | <proje> | <proje>:<ID> | <alan ya da kategori adı> seçimi doğrudan yapar]] · sıra 62
+    - ★ [[Eklenti ve kurulum#^ekl-kur-3d|3d Oturum başına tek [/]: [/] maddeye oturum kimliği; farklı alanda paralel, aynı alan / dosyada çakışma reddi; yalnız sahibi kapanmış iş devralınır]] · sıra 63
+    - ★ [[Eklenti ve kurulum#^ekl-kur-3e|3e Devir kartı 'Yaz' satırı tam komut: /yh <ID>, başka projede /yh <proje>:<ID>]] · sıra 64
+  - ★ [[Eklenti ve kurulum#^ekl-kur-4|4 Kod haritası src düzeni: PYTHONPATH kökü altındaki paketlerin içe aktarmaları çözülmüyor (motor/yolharitasi ← tests kenarı yok); son ek eşleşmesi]] · sıra 65
 
 ### Yayın
 
@@ -175,7 +176,7 @@ flowchart TD
     - ★ [[Herkese açık sürüm#^yay-her-1l|1l Kilometre taşları: v0.1 özel yetenek reposu (ikinci projede deneme), v1.0 açık sürüm; maddeler bağlanır, Bitiş tahmini taşlara göre]] · sıra —
     - ★ [[Herkese açık sürüm#^yay-her-1m|1m Tarayıcıyla paylaşım: harita bitince Claude, Claude in Chrome ile GitHub'da yetenek reposunu açar; About, topics, README docs/YAYIN-METNI.md'den; şimdilik bekler (kişi izni 2026-11-26, başlarken son kez söylenir)]] · sıra —
   - ~~[[Herkese açık sürüm#^yay-her-2|2 ikinci projeyi repodan tamamen çıkar; yh kendi başına Claude skill'i (F-0004)]]~~
-  - ❓ [[Herkese açık sürüm#^yay-her-3|3 Yeni temiz repo (K-0018): yetenek bitince tek temiz commit; aynı sürüm ikinci projeye temiz commitle kurulur, ikinci proje /yh ile sürer]]
+  - ~~[[Herkese açık sürüm#^yay-her-3|3 Yeni temiz repo (K-0018): yetenek bitince tek temiz commit; aynı sürüm ikinci projeye temiz commitle kurulur, ikinci proje /yh ile sürer]]~~
   - ~~[[Herkese açık sürüm#^yay-her-4|4 baglayicilar/<proje>/ klasörü ve .yolharitasi.toml eski motor adı genel adaptör adına çevrilir (TASARIM artık dosya-adaptörü diyor)]]~~
   - ~~[[Herkese açık sürüm#^yay-her-5|5 Kasada kalan proje adı geçişleri (46: madde başlıkları, kanıtlar, Roadmap, _durum) genel ada; bekçi testi kasayı da kapsar (K-0020)]]~~
   - ~~[[Herkese açık sürüm#^yay-her-6|6 Kasa bekçisi kırmızı: K-0031 karar notunun cevabında yasak proje adı geçiyor (test_kasa_temiz.test_ad_yok)]]~~

@@ -1,7 +1,7 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %60 (102 / 170 yaprak) · güncellendi 2026-11-27T08:42:46+03:00
+yol-haritasi · %59 (103 / 172 yaprak) · güncellendi 2026-11-27T09:11:16+03:00
 
 ▶ **[[Herkese açık sürüm#^yay-her-1d|YAY-HER-1d]]** Gizlilik denetimi: yayın paketinde proje adı, kişisel yol, e-posta, kullanıcı adı yok; denetim testi yayından önce çalışır · sırada
   Yayın › Herkese açık sürüm › 1 › 1d
@@ -17,11 +17,7 @@ yol-haritasi · %60 (102 / 170 yaprak) · güncellendi 2026-11-27T08:42:46+03:00
 7. [[Çekirdek#^mot-cek-2|MOT-CEK-2]] Ekleme denetimi: yh ekle yanlış değeri (ör. öncelik yuksek) yazmadan önce reddeder, doğru biçimi söyler
 8. [[Çekirdek#^mot-cek-3|MOT-CEK-3]] Alan notlarını böl: Başlangıç hattı (12 KB) ve Plan yürütücü (10 KB) ≤ 8 KB; kimlikler ve bağlar korunur
 9. [[Çekirdek#^mot-cek-4|MOT-CEK-4]] test_devir.test_kendi_haritasi düşüyor: gerçek harita 'Biten' satırı 'kanıt (test|commit|ölçüm|kişi)' yerine 'kanıt eklenti/…' (dosya kanıtı) gösteriyor
-10. [[Başlangıç hattı#^mot-bas-2a|MOT-BAS-2a]] Önce bak, dokunma: keşif (§22.2) + son commit, açık dal, commit'lenmemiş iş, STATE/JOURNAL notları + anlık görüntü
-
-## Kişi kararı bekliyor
-
-- [[Herkese açık sürüm#^yay-her-3|YAY-HER-3]] YAY-HER-3 hangi durumdan kurulsun? Gece dalı yh/gece-2026-11-26 main'e birleşmemiş (18 commit), ağaçta commit'lenmemiş 29 dosya + izlenmeyen baglayicilar/ var, 1 test kırmızı (test_devir.test_kendi_haritasi). K-0032 yalnız yeni repoyu kapsıyor; ikinci projeye kurulum + commit (orada da commit'lenmemiş iş var) ayrıca izin ister. Yeni repo yolu da belli değil.
+10. [[Çekirdek#^mot-cek-5|MOT-CEK-5]] Kanıtta başka depo commit'i: repo@sha biçimi (ör. RoadMapSkill@8b1326c, ikinci-proje@5f05105); şimdi her SHA yalnız bu depoda aranıyor
 
 ## Kişi onayı bekliyor (kapı)
 
@@ -29,4 +25,4 @@ yol-haritasi · %60 (102 / 170 yaprak) · güncellendi 2026-11-27T08:42:46+03:00
 - [[Herkese açık sürüm#^yay-her-1a|YAY-HER-1a]] Ayrı GitHub reposu: claude-vscode kullanıcı düzeyi genel kurulum (proje bağımsız); önce özel, ikinci projede deneme, sonra açık (K-0007) · kapı: kişi (karar)
 - [[Herkese açık sürüm#^yay-her-1l|YAY-HER-1l]] Kilometre taşları: v0.1 özel yetenek reposu (ikinci projede deneme), v1.0 açık sürüm; maddeler bağlanır, Bitiş tahmini taşlara göre · kapı: kişi (karar)
 
-Biten / iptal yaprak: 107
+Biten / iptal yaprak: 108

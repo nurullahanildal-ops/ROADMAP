@@ -24,3 +24,7 @@ Amaç: motorun çekirdeği (TASARIM §16 Y1).
 - [ ] **4** test_devir.test_kendi_haritasi düşüyor: gerçek harita 'Biten' satırı 'kanıt (test|commit|ölçüm|kişi)' yerine 'kanıt eklenti/…' (dosya kanıtı) gösteriyor [id:: mot-cek-4] ^mot-cek-4
   - boyut:: S
   - bulundu:: mot-cek-2
+- [ ] **5** Kanıtta başka depo commit'i: repo@sha biçimi (ör. RoadMapSkill@8b1326c, ikinci-proje@5f05105); şimdi her SHA yalnız bu depoda aranıyor [id:: mot-cek-5] ^mot-cek-5
+  - bulundu:: yay-her-3
+- [ ] **6** Okuma komutları başka projede durum yazmasın: saglik / sor kaldigimiz_yer imleç (basla) ve harita üretimi yapıyor; keşif ve okuma kipinde salt okuma [id:: mot-cek-6] ^mot-cek-6
+  - bulundu:: yay-her-3

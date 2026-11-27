@@ -2,13 +2,13 @@
 
 ```
 SONRAKİ ADIM ─────────────────────────────────────────────────
-Proje   yol-haritasi · %58 (99 / 168) · bitiş ~1 hafta (olası 1–1)
-Biten   MOT-GOR-2b Anlaşılır adlar: düğümde kod değil Türkçe ad yazar; ana dal  · kanıt test 262/262 (yeni test_anlasilir_ad_kod_degil); ruff + mypy (+2)
-Sırada  MOT-GOR-2d Sürükleme ve tıklama: düğüm fareyle taşınır, çizgiler peşinden gelir;  · Motor › Bilgi katmanı ve görünüm › 2 › 2d
+Proje   yol-haritasi · %60 (103 / 171) · bitiş ~1 hafta (olası 1–1)
+Biten   YAY-HER-3 Yeni temiz repo (K-0018): yetenek bitince tek temiz commit;  · kanıt kişi: K-0053, K-0054 onay / ölçüm: 2 depoda tek temiz commit
+Sırada  YAY-HER-1d Gizlilik denetimi: yayın paketinde proje adı, kişisel yol, e-posta, ku · Yayın › Herkese açık sürüm › 1 › 1d
         neden: 1 işin önünü açıyor
-Sohbet  YENİ · bağlam %63 dolu, model değişiyor
-Model   Sonnet 5.5 · medium · alan efor
-Senden  hiçbir şey
-Yaz     /yh
+Sohbet  AYNI · bağlam %49
+Model   Opus 5.5 · high · test; +1: önceki deneme sorunla bitti
+Senden  1 iş elinizi bekliyor (ilk: MOT-GOR-2f Deneme: kişi grafiği bu depoda ve ikinci projenin )
+Yaz     devam
 ──────────────────────────────────────────────────────────────
 ```

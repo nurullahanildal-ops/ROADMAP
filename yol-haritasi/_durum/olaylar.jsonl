@@ -845,3 +845,17 @@
 {"zaman": "2026-11-27T05:22:24+03:00", "olay": "kos_sur_tur", "id": "mot-cek-2", "sonuc": "DUR"}
 {"zaman": "2026-11-27T05:22:24+03:00", "olay": "kos_sur_bitti", "neden": "DUR MOT-CEK-2: yazma sınırı aşıldı (motor/yolharitasi/dogrula.py), sorun açıldı (yh sorunlar)"}
 {"zaman": "2026-11-27T08:42:46+03:00", "olay": "sorun_kapandi", "sorun": "S-0020", "id": "mot-cek-2", "not_": "Kişi dogrula.py farkını onayladı (kisi:: onay geçerli değer, islem.alanlari_denetle ile aynı küme); MOT-CEK-2 ile commit'lendi.", "ders": null}
+{"zaman": "2026-11-27T08:52:01+03:00", "olay": "karar", "karar": "K-0053", "id": "yay-her-3", "kaynak": "kisi", "kapsam": "madde"}
+{"zaman": "2026-11-27T08:52:01+03:00", "olay": "cevap", "id": "yay-her-3", "karar": "K-0053"}
+{"zaman": "2026-11-27T08:55:17+03:00", "olay": "basla", "id": "yay-her-3", "zorla": null}
+{"zaman": "2026-11-27T08:55:17+03:00", "olay": "soru", "id": "yay-her-3", "neden": "her_zaman_sor: commit"}
+{"zaman": "2026-11-27T09:03:16+03:00", "olay": "karar", "karar": "K-0054", "id": "yay-her-3", "kaynak": "kisi", "kapsam": "madde"}
+{"zaman": "2026-11-27T09:03:16+03:00", "olay": "cevap", "id": "yay-her-3", "karar": "K-0054"}
+{"zaman": "2026-11-27T09:04:38+03:00", "olay": "devir", "model": "opus", "sohbet": "YENİ", "siradaki": "yay-her-1d"}
+{"zaman": "2026-11-27T09:09:29+03:00", "olay": "bitti_reddi", "id": "yay-her-3", "neden": "commit bulunamadı (C:\\Projeler\\yol-haritasi): 8b1326c, 5f05105"}
+{"zaman": "2026-11-27T09:09:35+03:00", "olay": "bitti_reddi", "id": "yay-her-3", "neden": "commit bulunamadı (C:\\Projeler\\yol-haritasi): 8b1326c, 5f05105"}
+{"zaman": "2026-11-27T09:09:52+03:00", "olay": "ekle", "id": "mot-cek-5", "ust": null, "bulundu": "YAY-HER-3"}
+{"zaman": "2026-11-27T09:09:52+03:00", "olay": "bitti_reddi", "id": "yay-her-3", "neden": "kanıt tanınmadı: commit SHA, `test N/N`, `ölçüm ... sayı`, `dosya: yol`, `fikir: F-NNNN` ya da `kişi: ...` gerekir"}
+{"zaman": "2026-11-27T09:10:03+03:00", "olay": "bitti", "id": "yay-her-3", "kanit": "kişi: K-0053, K-0054 onay / ölçüm: 2 depoda tek temiz commit, ağaç temiz; ikinci projede aynı sürümle harita üretildi, yeni motorla dogrula temiz (SHA'lar MOT-CEK-5'te)", "tur": ["kişi", "ölçüm"], "dogrulama": 0, "komutlar": null}
+{"zaman": "2026-11-27T09:10:07+03:00", "olay": "devir", "model": "opus", "sohbet": "AYNI", "siradaki": "yay-her-1d"}
+{"zaman": "2026-11-27T09:11:16+03:00", "olay": "ekle", "id": "mot-cek-6", "ust": null, "bulundu": "YAY-HER-3"}
