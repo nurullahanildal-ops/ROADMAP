@@ -55,7 +55,7 @@ class UctanUcaTesti(unittest.TestCase):
         # 2) kurulum + ilk iş
         _yh(self.kok, "init")
         _yh(self.kok, "alan", "BE-ORN", "Örnek alan", "--kategori", "BE")
-        _yh(self.kok, "ekle", "BE-ORN", "İlk iş")
+        _yh(self.kok, "ekle", "BE-ORN", "İlk iş", "--sade", "İlk iş kısaca")
         ayar = yukle(self.kok)
         durum = ayar.durum_dizini
         # 3) karşılama: ilk oturumda tanıtım + yeni proje adımı, harita sayfası yazılır; ikinci oturum sessiz
@@ -84,7 +84,7 @@ class UctanUcaTesti(unittest.TestCase):
     def test_yedek_sayfa_hic_acilmadiysa_olusturulmaz(self) -> None:
         _yh(self.kok, "init")
         _yh(self.kok, "alan", "BE-ORN", "Örnek alan", "--kategori", "BE")
-        _yh(self.kok, "ekle", "BE-ORN", "İlk iş")
+        _yh(self.kok, "ekle", "BE-ORN", "İlk iş", "--sade", "İlk iş kısaca")
         _yh(self.kok, "uret")
         self.assertTrue((yukle(self.kok).durum_dizini / "harita.json").is_file())
         self.assertFalse((yukle(self.kok).durum_dizini / "Harita.html").exists())

@@ -226,7 +226,7 @@ class EkleTesti(KasaTesti):
         once = self.not_metni(yol)
         kok = str(self.kok)
         for argv, ipucu in (
-            (["ekle", "BE-SES", "kötü", "--oncelik", "yuksek"], "P0 | P1 | P2 | P3"),
+            (["ekle", "BE-SES", "kötü", "--oncelik", "yuksek", "--sade", "Kötü iş"], "P0 | P1 | P2 | P3"),
             (["ayarla", "be-ses-2", "boyut", "XL", "--neden", "deneme"], "S | M | L"),
             (["ayarla", "be-ses-2", "kisi", "ben", "--neden", "deneme"], "karar | el"),
         ):

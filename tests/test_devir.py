@@ -131,7 +131,7 @@ class GercekOlaylarTesti(unittest.TestCase):
             g.write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in kayitlar), encoding="utf-8")
             k = devir.kart(yukle(d), baglam=30, model="opus", yaz=False)
             son = [x for x in kayitlar if x["olay"] == "bitti"][-1]["id"]
-            self.assertTrue(satir(k, "Biten").lower().startswith(son), (son, satir(k, "Biten")))
+            self.assertIn(son, satir(k, "Biten").lower(), (son, satir(k, "Biten")))
             # Kanıt içeriği gerçek haritaya bağlı (test|commit|ölçüm|kişi|motor/… olabilir): sınıf değil, kart
             # kanıtı son 'bitti' kaydının kanıtının ilk 60 karakteri olmalı.
             kanit = str([x for x in kayitlar if x["olay"] == "bitti"][-1].get("kanit", ""))[:60]

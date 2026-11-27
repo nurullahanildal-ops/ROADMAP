@@ -207,7 +207,7 @@ class CliTesti(KasaTesti):
         self.assertIn("kanıt tanınmadı", r.stderr)
         r = self.yh("bitti", "BE-SES-2", "--kanit", "test 9/9")
         self.assertEqual(r.returncode, 0, r.stderr)
-        r = self.yh("ekle", "UI-AJN", "Yeni iş", "--bulundu", "be-ses-2", "--boyut", "S")
+        r = self.yh("ekle", "UI-AJN", "Yeni iş", "--bulundu", "be-ses-2", "--boyut", "S", "--sade", "Yeni iş kısaca")
         self.assertIn("+ UI-AJN-3 Yeni iş", r.stdout)
         r = self.yh("dogrula")
         self.assertEqual(r.returncode, 0, r.stdout)

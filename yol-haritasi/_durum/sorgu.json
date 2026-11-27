@@ -1,104 +1,79 @@
 {
   "bulgular": [
     {
-      "gecis": "D",
-      "onem": "DÜŞÜK",
-      "ozet": "EKL-KUR-4 amaca bağlanmıyor (kaynak:: yok)",
-      "kanit": "yol-haritasi/alanlar/Eklenti/Eklenti ve kurulum.md:53",
-      "mercek": "motor"
+      "mercek": "amac",
+      "onem": "YÜKSEK",
+      "ozet": "İki yük taşıyan karar birbiriyle çelişiyor. K-0067 etkileşimli haritayı Obsidian'daki yh-agac eklentisini büyüterek kuruyor. K-0071 ise VS Code eklentisini ana harita yapıyor ve Obsidian'ın token tasarrufu için gerekmediğini söylüyor. Haritada VS Code maddesi (MOT-HRT-4b) açık duruyor. Sonuçta canvas ile birlikte üç ayrı harita yüzeyi aynı anda planda.",
+      "kanit": "yol-haritasi/alanlar/Motor/Harita.md:74",
+      "oneri": "K-0071'e 'K-0067'nin yerine geçer' bağını açıkça yaz. Tek ana yüzey seç (motorun ürettiği veri ve bir görünüm). Öteki yüzeyleri yalnız okunan görünüm olarak dondur ya da haritadan çıkar.",
+      "durum": "karar",
+      "karar": "K-0078"
     },
     {
-      "gecis": "D",
-      "onem": "DÜŞÜK",
-      "ozet": "MOT-GOR-2f amaca bağlanmıyor (kaynak:: yok)",
-      "kanit": "yol-haritasi/alanlar/Motor/Bilgi katmanı ve görünüm.md:62",
-      "mercek": "motor"
+      "mercek": "on-olum",
+      "onem": "YÜKSEK",
+      "ozet": "Proje 6 ay sonra battıysa en olası sebep şu: emek arayüz kabuğuna gitti (Obsidian eklentisi, VS Code paneli, canvas, harita.json). Çekirdek amaç ise ölçülmedi: doğru plan, doğru soru, yarım projede yol gösterme, token tasarrufu. Kararların çoğu repo, harita yüzeyi ve yayın temizliğiyle ilgili. Çekirdek akışa doğrudan dokunan tek karar K-0006 (yarım projede eksik dalları sorma).",
+      "kanit": "yol-haritasi/alanlar/Motor/Harita.md:74",
+      "oneri": "Bir çekirdek ölçüt koy: yarım bir projede ilk oturumda doğru sıradaki işin bulunması ve harcanan token. Harita arayüzü maddelerini bu ölçütü iyileştirdiklerini gösterene kadar beklet.",
+      "durum": "karar",
+      "karar": "K-0076"
     },
     {
-      "gecis": "D",
-      "onem": "DÜŞÜK",
-      "ozet": "MOT-CEK-3 amaca bağlanmıyor (kaynak:: yok)",
-      "kanit": "yol-haritasi/alanlar/Motor/Çekirdek.md:21",
-      "mercek": "motor"
+      "mercek": "varsayim",
+      "onem": "ORTA",
+      "ozet": "K-0071 doğrulanmamış bir varsayıma dayanıyor: kişinin VS Code kullandığı. Amaçtaki kişi genel biri ('yeni projeye başlayan'), Yayın alanı da herkese açık sürümü hedefliyor. Terminalden ya da başka bir editörle çalışan kişi ana haritayı göremez.",
+      "kanit": "yol-haritasi/alanlar/Motor/Harita.md:74",
+      "oneri": "En ucuz test: aynı harita verisini VS Code olmadan, yalnız motorun metin çıktısıyla bir oturumda dene. Akış tamamlanıyorsa VS Code panelini isteğe bağlı bir katman olarak yeniden adlandır. Ana harita editöre bağlı olmasın.",
+      "durum": "karar",
+      "karar": "K-0079"
     },
     {
-      "gecis": "D",
+      "mercek": "varsayim",
       "onem": "DÜŞÜK",
-      "ozet": "MOT-CEK-8 amaca bağlanmıyor (kaynak:: yok)",
-      "kanit": "yol-haritasi/alanlar/Motor/Çekirdek.md:45",
-      "mercek": "motor"
+      "ozet": "Motorun 'test edilemez kabul: VS' bulgusu yanıltıcı olabilir. Belirsiz sözcük denetçisi 'VS' kısaltmasını (VS Code) belirsiz bir sözcük sanmış olabilir, bu durumda yanlış pozitif. Ya da kabul gerçekten 'VS Code'da görünür' gibi ölçülemeyen bir ifade. Her iki durumda da bulgu sorunun gerçek yerini göstermiyor.",
+      "kanit": "yol-haritasi/alanlar/Motor/Harita.md:74",
+      "oneri": "Satırı aç. Kabulü bir komutla doğrulanır hale getir (ör. harita.json alanlarını bir testle denetle). Denetçiye büyük harfli kısaltma istisnası ekle ve bunu bir birim testiyle sabitle.",
+      "durum": "karar",
+      "karar": "K-0081"
     },
     {
-      "gecis": "D",
-      "onem": "DÜŞÜK",
-      "ozet": "YAY-HER-1d amaca bağlanmıyor (kaynak:: yok)",
+      "mercek": "amac",
+      "onem": "ORTA",
+      "ozet": "Herkese açık sürüm alanında 8 alt madde amaca bağlanmıyor (1d, 1e, 1g, 1h, 1i, 1k, 1l, 1m; hiçbirinde kaynak:: yok). Motor her birini ayrı DÜŞÜK bulgu sayıyor. Toplamda alanın neredeyse tamamı amaçtan kopuk, yani önem olduğundan düşük gösteriliyor. Amaç metninde yayın ya da herkese açık sürüm geçmiyor; alanın amaca bağı hiç yazılmamış.",
       "kanit": "yol-haritasi/alanlar/Yayın/Herkese açık sürüm.md:28",
-      "mercek": "motor"
+      "oneri": "Üst maddeye amaç bağını yaz (ör. 'başka bir kişi kurup kendi projesinde yol bulabilir'), alt maddeler bunu miras alsın. Motor aynı alanda 3 ya da daha çok bağsız madde görünce bunları tek bir ORTA bulguda toplasın.",
+      "durum": "karar",
+      "karar": "K-0077"
     },
     {
-      "gecis": "D",
-      "onem": "DÜŞÜK",
-      "ozet": "YAY-HER-1e amaca bağlanmıyor (kaynak:: yok)",
-      "kanit": "yol-haritasi/alanlar/Yayın/Herkese açık sürüm.md:34",
-      "mercek": "motor"
-    },
-    {
-      "gecis": "D",
-      "onem": "DÜŞÜK",
-      "ozet": "YAY-HER-1g amaca bağlanmıyor (kaynak:: yok)",
-      "kanit": "yol-haritasi/alanlar/Yayın/Herkese açık sürüm.md:45",
-      "mercek": "motor"
-    },
-    {
-      "gecis": "D",
-      "onem": "DÜŞÜK",
-      "ozet": "YAY-HER-1h amaca bağlanmıyor (kaynak:: yok)",
-      "kanit": "yol-haritasi/alanlar/Yayın/Herkese açık sürüm.md:50",
-      "mercek": "motor"
-    },
-    {
-      "gecis": "D",
-      "onem": "DÜŞÜK",
-      "ozet": "YAY-HER-1i amaca bağlanmıyor (kaynak:: yok)",
-      "kanit": "yol-haritasi/alanlar/Yayın/Herkese açık sürüm.md:55",
-      "mercek": "motor"
-    },
-    {
-      "gecis": "D",
-      "onem": "DÜŞÜK",
-      "ozet": "YAY-HER-1k amaca bağlanmıyor (kaynak:: yok)",
-      "kanit": "yol-haritasi/alanlar/Yayın/Herkese açık sürüm.md:65",
-      "mercek": "motor"
-    },
-    {
-      "gecis": "D",
-      "onem": "DÜŞÜK",
-      "ozet": "YAY-HER-1l amaca bağlanmıyor (kaynak:: yok)",
-      "kanit": "yol-haritasi/alanlar/Yayın/Herkese açık sürüm.md:70",
-      "mercek": "motor"
-    },
-    {
-      "gecis": "D",
-      "onem": "DÜŞÜK",
-      "ozet": "YAY-HER-1m amaca bağlanmıyor (kaynak:: yok)",
-      "kanit": "yol-haritasi/alanlar/Yayın/Herkese açık sürüm.md:76",
-      "mercek": "motor"
+      "mercek": "on-olum",
+      "onem": "ORTA",
+      "ozet": "K-0018 yeni repoyu 'yh bitince' açılacak temiz tek commit olarak tanımlıyor. 'Bitince' tetiği tanımsız, bu yüzden yayın süresiz ertelenebilir. Yayın maddeleri de amaca bağsız. Ayrıca tek commit, maddelerin ve kararların commit kanıt zincirini koparır (ör. 'MOT-HRT-1a' bağlı commit'ler). Bu, depo kuralındaki kanıt ilkesiyle çelişir.",
+      "kanit": "yol-haritasi/alanlar/Yayın/Herkese açık sürüm.md:28",
+      "oneri": "Yayın alanına ölçülebilir bir bitiş ölçütü yaz (ör. temiz bir makinede yh-kur ile başka bir projeye kurulum ve testler yeşil). Tek commit yerine eski commit'leri yeni repoda eşleyen bir tablo bırak ya da commit'leri temizlenmiş geçmişle taşı.",
+      "durum": "karar",
+      "karar": "K-0080"
     }
   ],
   "motor": {
-    "zaman": "2026-11-27T18:00:55+03:00",
-    "toplam": 12,
+    "zaman": "2026-11-27T23:06:03+03:00",
+    "toplam": 0,
     "tasan": 0,
     "sayim": {
       "A": 0,
       "B": 0,
       "C": 0,
-      "D": 12,
+      "D": 0,
       "E": 0,
       "F": 0,
       "G": 0,
       "H": 0,
       "I": 0
     }
-  }
+  },
+  "taban": {
+    "bitmis": 232,
+    "kilometre": []
+  },
+  "sorular": []
 }

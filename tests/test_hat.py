@@ -168,7 +168,8 @@ class KilometreTesti(KasaTesti):
         islem.kilometre_ac(self.ayar, "M2x Yedek", "yedek", "kişi", sira=3)
         cikti = io.StringIO()
         with contextlib.redirect_stdout(cikti):
-            self.assertEqual(calistir(["--kok", str(self.kok), "ekle", "BE-SES", "Taşlı alt dal", "--kilometre", "M1"]), 0)
+            argv = ["--kok", str(self.kok), "ekle", "BE-SES", "Taşlı alt dal", "--kilometre", "M1", "--sade", "Taşlı alt dal"]
+            self.assertEqual(calistir(argv), 0)
         kod = cikti.getvalue().split()[1].lower()
         h = self.harita()
         self.assertEqual(h.madde(kod).deger("kilometre"), "[[M1 Ses hazır]]")

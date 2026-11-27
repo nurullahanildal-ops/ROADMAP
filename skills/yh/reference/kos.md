@@ -95,7 +95,7 @@ kalmaz (her oturum taze). `TEKRAR`da model / efor `kaydet` çıktısındaki değ
 
 ## Büyük madde önce bölünür (MOT-KOS-23e)
 
-`kos sonraki`, yaprak madde `boyut:: L` ise ya da önceki ölçümünde (`kos_kaydet` / `kos_deneme`) `arac` > 25 ise önce `görev: BÖL …` paketi verir (madde başlatılmaz, `kos_bol` olayı yazılır; bir madde bir kez bölünmeye çalışılır). Alt ajan kod yazmaz: `yh ekle - "<başlık>" --ust <ID> --kabul … --dosyalar … --boyut S|M` ile 2-4 alt madde yazar (kabul + dosyalar taşır, ≤ 20 çağrılık) ve `yh kos kaydet <ID> --ozet "bölündü: …"` der. `kaydet`: alt madde varsa `BÖLÜNDÜ` (alt maddeler sürer), yoksa `BÖLÜNMEDİ` (deneme sayılmaz, sonraki paket maddenin kendisi). Gözetimsiz sürücü (`kos sur`) aynı paketi kullanır; `BÖLÜNDÜ` / `BÖLÜNMEDİ` zinciri durdurmaz.
+`kos sonraki`, yaprak madde `boyut:: L` ise ya da önceki ölçümünde (`kos_kaydet` / `kos_deneme`) `arac` > 25 ise önce `görev: BÖL …` paketi verir (madde başlatılmaz, `kos_bol` olayı yazılır; bir madde bir kez bölünmeye çalışılır). Alt ajan kod yazmaz: `yh ekle - "<başlık>" --ust <ID> --kabul … --dosyalar … --boyut S|M --sade "<düz cümle>"` ile 2-4 alt madde yazar (kabul + dosyalar taşır, ≤ 20 çağrılık) ve `yh kos kaydet <ID> --ozet "bölündü: …"` der. `kaydet`: alt madde varsa `BÖLÜNDÜ` (alt maddeler sürer), yoksa `BÖLÜNMEDİ` (deneme sayılmaz, sonraki paket maddenin kendisi). Gözetimsiz sürücü (`kos sur`) aynı paketi kullanır; `BÖLÜNDÜ` / `BÖLÜNMEDİ` zinciri durdurmaz.
 
 ## Durma
 
@@ -131,7 +131,7 @@ Aynısı `.claude/agents/yh-isci.md` gövdesinde (ikisi birlikte değişir); gec
   `yh bitti <ID> --kanit "test N/N … / ölçüm … / dosya: …"`. Kanıt uydurulmaz; kapanmıyorsa kapatma, nedenini yaz.
 - Yasak: commit, push, ağ, paket kurulumu, korunan yollar (`CLAUDE.md`, `.claude/`), maddenin dosyaları dışına yazma
   (yeni test dosyası serbest), başka ajan başlatma, kişiye soru (soru gerekiyorsa `yh sor --kisiye … --dugum <ID>` ve dur).
-- Yeni iş bulunursa `yh ekle <alan> "başlık" --bulundu <ID>`.
+- Yeni iş bulunursa `yh ekle <alan> "başlık" --bulundu <ID> --sade "<düz cümle>"`.
 - Okuma: fikir / alan notu cat edilmez (`yh goster`); önce `grep -n`, sonra en çok 60 satır `sed`; 300 satırdan büyük dosya bütün
   okunmaz; test çıktısı `-q | tail -20`.
 - Çıkış TEK satır: `durum: bitti | kapanmadı | soru` + gerekiyorsa en çok 100 karakter neden / engel. Kanıt `yh bitti`de,

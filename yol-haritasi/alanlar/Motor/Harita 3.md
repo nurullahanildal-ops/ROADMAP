@@ -23,18 +23,21 @@ kod: MOT-HRT
   - dosyalar:: motor/yolharitasi/haritaveri.py, harita/kokpit.js, harita/harita.html, tests/test_harita_metro.py
   - sade:: Harita metro gibi çizilir; her durakta o işin ne için yapıldığı Türkçe yazar
   - kanit:: yol_listesi sade+ana; kokpit.js metroHtml/metroCekmeceHtml; harita.html metro+Kodları göster; tests/test_harita_metro.py 8 test; tam suite 609 OK, ruff+mypy temiz
-- [ ] **7** Her madde düz Türkçe açıklamayla kaydedilir: yh ekle sade ister, dogrula eksik açıklamayı uyarır [id:: mot-hrt-7] ^mot-hrt-7
+- [x] **7** Her madde düz Türkçe açıklamayla kaydedilir: yh ekle sade ister, dogrula eksik açıklamayı uyarır [id:: mot-hrt-7] ^mot-hrt-7
   - kabul:: yh ekle --sade yoksa reddeder ve nasıl yazılacağını söyler; plan yazan akışlar (fikir, plan, kos BÖL paketi şablonu) her yeni maddeye --sade verir; yh dogrula sade eksik madde sayısını uyarır; gece commit mesajı ve devir kartında önce düz açıklama, sonra kod; test
   - boyut:: M
   - efor:: sonnet-medium
   - oncelik:: P0
   - sade:: Yeni her işin yanına kod bilmeyenin anlayacağı bir cümle yazılması zorunlu olur
+  - kaynak:: [[F-0012 Kendi harita VS Code panelinde kokpit + yol, yeni]]
+  - kanit:: test 612/612 OK; ruff+mypy temiz; yh ekle --sade zorunlu (ret+yönerge), dogrula sade eksik uyarısı, BÖL şablonu, gece commit ve devir kartı sade önde
 - [ ] **8** Eksik düz Türkçe açıklamaları doldur: 240 madde ve her hat için bir amaç cümlesi [id:: mot-hrt-8] ^mot-hrt-8
   - kabul:: sade'si olmayan her maddeye yh ayarla <ID> sade ile tek cümle (≤ 90 karakter): ne işe yarar, kod ve dosya adı yok, kod bilmeyen anlar; her yan dal (alan notu) için bir cümle amaç; sonunda yh dogrula sade uyarısı 0; örnek 10 madde kişiye sorulur (yh sor)
   - boyut:: L
   - efor:: sonnet-medium
   - oncelik:: P1
   - sade:: Var olan bütün işlere kod bilmeyenin anlayacağı açıklama yazılır
+  - kaynak:: [[F-0012 Kendi harita VS Code panelinde kokpit + yol, yeni]]
 - [ ] **9** Etkinlik çubuğunda yh simgesi: kenar panelinde kısa kokpit, tıklayınca tam metro haritası [id:: mot-hrt-9] ^mot-hrt-9
   - kabul:: package.json viewsContainers.activitybar + views (webview view); kenar görünümü: yüzde, şu anki iş (düz Türkçe), senden beklenen sayısı, sıradaki 3 iş; 'Haritayı aç' düğmesi tam paneli açar; tema uyumlu; sahte vscode ile node testi
   - boyut:: M
@@ -42,12 +45,14 @@ kod: MOT-HRT
   - oncelik:: P1
   - dosyalar:: eklenti/yh-harita/extension.js, eklenti/yh-harita/package.json, eklenti/yh-harita/yh.svg, tests/test_harita_kenar.py
   - sade:: VS Code'un sol çubuğunda yh simgesi olur; tıklayınca projenin durumu kısaca görünür
+  - kaynak:: [[F-0012 Kendi harita VS Code panelinde kokpit + yol, yeni]]
 - [ ] **10** Dosya adları Türkçe açıklamalı: alan, karar ve fikir notları işin amacıyla adlandırılır, bağlantılar bozulmaz [id:: mot-hrt-10] [dependsOn:: mot-hrt-8] ^mot-hrt-10
   - kabul:: alan notu adı '<hat adı> — <amaç cümlesi>' (parça notunda '<hat> <n> — <amaç>'), karar ve fikir notu adı düz Türkçe, kod (MOT-KOS-4 gibi) ad içinde yok, kesme kelime sınırında, sonda yarım parantez ya da noktalama yok, Windows yol sınırı içinde; yeniden adlandırma yh komutuyla: [[bağlantılar]], ^çapa yolları, agac.json, Harita.canvas, paket 'not:' satırları güncellenir; yh dogrula kırık bağlantı 0; mevcut notlar tek seferde taşınır (git mv ile geçmiş korunur); test
   - boyut:: M
   - efor:: sonnet-medium
   - oncelik:: P1
   - sade:: Not dosyalarının adından ne için yazıldığı anlaşılır; kod bilmeyen de bulur
+  - kaynak:: [[F-0012 Kendi harita VS Code panelinde kokpit + yol, yeni]]
 - [ ] **11** Webview eklenti kuralları: CSP ve nonce, tema değişkenleri, durum saklama, dar panel [id:: mot-hrt-11] ^mot-hrt-11
   - kabul:: webview HTML'i Content-Security-Policy (default-src 'none'; betik yalnız nonce; stil cspSource) taşır, yerel dosyalar asWebviewUri + localResourceRoots; renk ve yazı tipi --vscode-* değişkenleriyle (tarayıcı yedeğinde aynı değişkenlere geri dönüş değeri); body.vscode-light / vscode-dark / vscode-high-contrast doğru görünür; açık hatlar, Kodları göster, kaydırma vscode.setState ile saklanır; 400 px genişlikte yatay taşma yok; sahte vscode ile node testi
   - boyut:: M
@@ -55,3 +60,4 @@ kod: MOT-HRT
   - oncelik:: P0
   - dosyalar:: eklenti/yh-harita/extension.js, eklenti/yh-harita/package.json, harita/harita.html, harita/kokpit.js, tests/test_harita_webview.py
   - sade:: Harita VS Code içinde güvenli çalışır, temaya uyar, açılınca yerini hatırlar
+  - kaynak:: [[F-0012 Kendi harita VS Code panelinde kokpit + yol, yeni]]

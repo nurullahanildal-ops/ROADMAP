@@ -11,3 +11,4 @@ kod: MOT-KOS
   - efor:: sonnet-medium
   - oncelik:: P1
   - sade:: Gece sürücüsü çalışırken bile projenin dışındaki geçici dosyalara yazılabilmeli
+  - kaynak:: [[F-0014 Sürücü yazma kuyruğu sohbet beklemez, commit yalnı]]

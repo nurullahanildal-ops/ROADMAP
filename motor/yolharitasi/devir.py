@@ -214,7 +214,8 @@ def kart(ayar: Ayar, baglam: int | None = None, model: str = "", yaz: bool = Tru
         bitenler = [k for k in oturum if k.get("olay") == "bitti" and k.get("id") in h.maddeler]
         if bitenler:
             bm = h.maddeler[str(bitenler[-1]["id"])]
-            biten = f"{bm.kod} {bm.baslik[:60]} · kanıt {str(bitenler[-1].get('kanit', ''))[:60]}"
+            biten = f"{bm.deger('sade') or ''} ({bm.kod}) " if bm.deger("sade") else f"{bm.kod} {bm.baslik[:60]} "
+            biten += f"· kanıt {str(bitenler[-1].get('kanit', ''))[:60]}"
             if len(bitenler) > 1:
                 biten += f" (+{len(bitenler) - 1})"
         else:
@@ -226,7 +227,11 @@ def kart(ayar: Ayar, baglam: int | None = None, model: str = "", yaz: bool = Tru
             satirlar.append("Sırada  hazır madde yok (yh sor bekleyen_sorular)")
             ef = Efor("sonnet-low", "sırada iş yok")
         else:
-            satirlar.append(f"Sırada  {m.kod} {m.baslik[:70]} · {h.yol_adi(m)}")
+            if sd := m.deger("sade"):
+                satirlar.append(f"Sırada  {sd}")
+                satirlar.append(f"        ({m.kod} {m.baslik[:70]} · {h.yol_adi(m)})")
+            else:
+                satirlar.append(f"Sırada  {m.kod} {m.baslik[:70]} · {h.yol_adi(m)}")
             satirlar.append(f"        neden: {_neden(h, m, ters)}")
             ef = efor_sec(ayar, h, m)
             calisilan = [

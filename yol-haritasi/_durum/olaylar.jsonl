@@ -1749,3 +1749,26 @@
 {"zaman": "2026-11-27T23:00:47+03:00", "olay": "ilk_oturum", "oturum": "f8b26047-8670-4be2-adfb-27e6cdb076ba", "id": "mot-hrt-6", "yarim": true}
 {"zaman": "2026-11-27T23:00:57+03:00", "olay": "bitti", "id": "mot-hrt-6", "kanit": "yol_listesi sade+ana; kokpit.js metroHtml/metroCekmeceHtml; harita.html metro+Kodları göster; tests/test_harita_metro.py 8 test; tam suite 609 OK, ruff+mypy temiz", "tur": ["test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
 {"zaman": "2026-11-27T23:01:01+03:00", "olay": "kos_kaydet", "id": "mot-hrt-6", "sonuc": "tamam", "ozet": "durum: bitti", "arac": 18, "token": 730103}
+{"zaman": "2026-11-27T23:01:01+03:00", "olay": "kos_commit", "id": "mot-hrt-6", "sha": "3316534", "dosya": 17}
+{"zaman": "2026-11-27T23:01:01+03:00", "olay": "kos_sur_tur", "id": "mot-hrt-6", "sonuc": "TAMAM"}
+{"zaman": "2026-11-27T23:01:01+03:00", "olay": "kos_sur_bitti", "neden": "motor kodu değişti: sürücü yeni süreçte yeniden başlıyor"}
+{"zaman": "2026-11-27T23:01:01+03:00", "olay": "kos_devret", "pid": 61192, "azami": 88}
+{"zaman": "2026-11-27T23:01:01+03:00", "olay": "kos_sur_basla"}
+{"zaman": "2026-11-27T23:01:01+03:00", "olay": "basla", "id": "mot-hrt-7", "zorla": null, "oturum": null}
+{"zaman": "2026-11-27T23:01:12+03:00", "olay": "devir", "model": "sonnet", "sohbet": "AYNI", "siradaki": "mot-hrt-7"}
+{"zaman": "2026-11-27T23:01:21+03:00", "olay": "ilk_oturum_olcum", "oturum": "f8b26047-8670-4be2-adfb-27e6cdb076ba", "id": "mot-hrt-6", "token": 61897}
+{"zaman": "2026-11-27T23:03:38+03:00", "olay": "sorgu", "eylem": "tara", "toplam": 6, "tasan": 0, "sayim": {"A": 0, "B": 0, "C": 0, "D": 6, "E": 0, "F": 0, "G": 0, "H": 0, "I": 0}}
+{"zaman": "2026-11-27T23:03:47+03:00", "olay": "sorgu", "eylem": "uygula", "yama": 0, "cevap": 0, "soru": 5}
+{"zaman": "2026-11-27T23:05:41+03:00", "olay": "yeniden_kucuk", "id": "mot-hrt-7", "islem": "ayarla:kaynak", "deger": "[[F-0012 Kendi harita VS Code panelinde kokpit + yol, yeni]]", "neden": "sorgula D: kardeş Harita maddeleri F-0012'ye bağlı"}
+{"zaman": "2026-11-27T23:05:41+03:00", "olay": "yeniden_kucuk", "id": "mot-hrt-8", "islem": "ayarla:kaynak", "deger": "[[F-0012 Kendi harita VS Code panelinde kokpit + yol, yeni]]", "neden": "sorgula D: kardeş Harita maddeleri F-0012'ye bağlı"}
+{"zaman": "2026-11-27T23:05:42+03:00", "olay": "yeniden_kucuk", "id": "mot-hrt-9", "islem": "ayarla:kaynak", "deger": "[[F-0012 Kendi harita VS Code panelinde kokpit + yol, yeni]]", "neden": "sorgula D: kardeş Harita maddeleri F-0012'ye bağlı"}
+{"zaman": "2026-11-27T23:05:42+03:00", "olay": "yeniden_kucuk", "id": "mot-hrt-10", "islem": "ayarla:kaynak", "deger": "[[F-0012 Kendi harita VS Code panelinde kokpit + yol, yeni]]", "neden": "sorgula D: kardeş Harita maddeleri F-0012'ye bağlı"}
+{"zaman": "2026-11-27T23:05:43+03:00", "olay": "yeniden_kucuk", "id": "mot-hrt-11", "islem": "ayarla:kaynak", "deger": "[[F-0012 Kendi harita VS Code panelinde kokpit + yol, yeni]]", "neden": "sorgula D: kardeş Harita maddeleri F-0012'ye bağlı"}
+{"zaman": "2026-11-27T23:05:43+03:00", "olay": "yeniden_kucuk", "id": "mot-kos-33", "islem": "ayarla:kaynak", "deger": "[[F-0014 Sürücü yazma kuyruğu sohbet beklemez, commit yalnı]]", "neden": "sorgula D: yazma kancası F-0014 kapsamında"}
+{"zaman": "2026-11-27T23:05:58+03:00", "olay": "ekle", "id": "mot-hrt-12", "ust": null, "bulundu": "MOT-HRT-5c"}
+{"zaman": "2026-11-27T23:06:03+03:00", "olay": "sorgu", "eylem": "tara", "toplam": 0, "tasan": 0, "sayim": {"A": 0, "B": 0, "C": 0, "D": 0, "E": 0, "F": 0, "G": 0, "H": 0, "I": 0}}
+{"zaman": "2026-11-27T23:06:13+03:00", "olay": "sorgu", "eylem": "uygula", "yama": 0, "cevap": 0, "soru": 0}
+{"zaman": "2026-11-27T23:06:17+03:00", "olay": "devir", "model": "sonnet", "sohbet": "AYNI", "siradaki": "mot-hrt-7"}
+{"zaman": "2026-11-27T23:06:32+03:00", "olay": "ilk_oturum_olcum", "oturum": "f8b26047-8670-4be2-adfb-27e6cdb076ba", "id": "mot-hrt-6", "token": 100234}
+{"zaman": "2026-11-27T23:07:40+03:00", "olay": "bitti", "id": "mot-hrt-7", "kanit": "test 612/612 OK; ruff+mypy temiz; yh ekle --sade zorunlu (ret+yönerge), dogrula sade eksik uyarısı, BÖL şablonu, gece commit ve devir kartı sade önde", "tur": ["test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-27T23:07:47+03:00", "olay": "kos_kaydet", "id": "mot-hrt-7", "sonuc": "tamam", "ozet": "`islem.ekle`'nin kendisine zorunluluk koymadım. Kontrol yalnız `yh ekle` komutunda, çünkü hat, faz ve bosluk gibi iç akışlar onu sadesiz çağırıyor. Onlara zorun", "arac": 24, "token": 1014772}

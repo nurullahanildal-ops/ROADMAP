@@ -32,10 +32,12 @@ kod: MOT-HRT
     - sade:: Sıfırdan kurulumdan ilk biten işe kadar bütün akış sınanır
     - efor:: sonnet-medium
     - kanit:: test: tests/test_harita_uctan_uca.py 2/2; tam takım 582 test OK; ruff + mypy temiz; gorunum.uret Harita.html'i de yeniler
-  - [ ] **5c** Görsel deneme: kişi haritadan nerede kaldığımızı, sıradaki işi, kendisinden bekleneni, sorunları ve hataları söyleyebiliyorsa onay [id:: mot-hrt-5c] [dependsOn:: mot-hrt-5b] ^mot-hrt-5c
+  - [?] **5c** Görsel deneme: kişi haritadan nerede kaldığımızı, sıradaki işi, kendisinden bekleneni, sorunları ve hataları söyleyebiliyorsa onay [id:: mot-hrt-5c] [dependsOn:: mot-hrt-5b] ^mot-hrt-5c
     - kaynak:: [[F-0012 Kendi harita VS Code panelinde kokpit + yol, yeni]]
     - sade:: Kişi haritaya bakıp her şeyi anlayabiliyorsa iş biter
     - efor:: sonnet-medium
+    - soru:: Haritayı aç (yol-haritasi/_durum/Harita.html). Nerede kaldığımızı, sıradaki işi, senden beklenen şeyi, açık sorunları ve hataları buradan söyleyebiliyor musun? Onay mı, hangi kısım eksik?
+    - bulunan:: 0/1
 - [x] **1e** Sağlık verisi: yh bitti test / lint / tip sonucunu Tarif'e son başarılı olarak yazar; panoda son yeşil test, sayısı ve zamanı (test) [id:: mot-hrt-1e] ^mot-hrt-1e
   - ust:: mot-hrt-1
   - efor:: sonnet-medium

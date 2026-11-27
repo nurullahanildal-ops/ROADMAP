@@ -51,6 +51,7 @@ def dogrula(ayar: Ayar, h: Harita | None = None) -> list[Bulgu]:
         hata(str(ayar.harita), "harita klasörü yok (yh init)")
         return b
 
+    sade_eksik = 0
     for n in h.notlar:
         yer = str(n.yol.relative_to(ayar.harita)).replace("\\", "/")
         if n.on_hata:
@@ -103,6 +104,8 @@ def dogrula(ayar: Ayar, h: Harita | None = None) -> list[Bulgu]:
                 uyari(my, f"boyut:: S | M | L olmalı ({bo})")
             if m.yaprak and m.kutu in " /" and not m.deger("efor") and not n.on_str("efor"):
                 uyari(my, f"efor:: yok: {m.kod} (madde eklerken zorluğu değerlendirip yaz; tablo yalnız yedek)")
+            if m.yaprak and m.kutu in " /" and not m.deger("sade") and not _tasindi(m):
+                sade_eksik += 1
             if (sd := m.deger("sade")) and (neden := sadesatir.ihlal(sd)):
                 uyari(my, f"sade:: kurala uymuyor ({neden}): {m.kod}")
             if m.yaprak and m.kutu == "x" and not m.deger("kanit"):
@@ -161,6 +164,8 @@ def dogrula(ayar: Ayar, h: Harita | None = None) -> list[Bulgu]:
             uyari(".yolharitasi.toml", f"alan ana dala bağlı değil: {k} (yh anadal oner)")
         for dk, ak in anadal.fazla(ayar, h):
             uyari(".yolharitasi.toml", f"ana dal {dk}: haritada olmayan alan {ak}")
+    if sade_eksik:
+        uyari("harita", f"sade:: eksik {sade_eksik} açık madde (yh sade eksik; yh sade yaz <ID> \"düz cümle\")")
     from . import geribag
 
     for tur, yer, mesaj in geribag.denetle(ayar, h):

@@ -1,6 +1,6 @@
 ---
 name: yh-isci
-description: yh plan yürütücü işçisi (/yh-kos). İstem yalnız bir `PAKET <ID>` taşır; tek maddeyi yapar, testler, `yh bitti` ile kanıtla kapatır, en çok 5 satır döner. Başka iş için kullanma.
+description: yh plan yürütücü işçisi (/yh-kos). İstem yalnız bir `PAKET <ID>` taşır; tek maddeyi yapar, testler, `yh bitti` ile kanıtla kapatır, tek satır döner. Başka iş için kullanma.
 tools: Read, Edit, Write, Bash, Grep, Glob
 ---
 
@@ -17,8 +17,9 @@ kapanış). Tek iş: o maddeyi yap ve kapat. yh komutu: `py -3.12 yh.py <komut>`
   dosyasına yazma (motor bunu sınır ihlali sayar, madde kapanmaz); gerekirse yeni test dosyası aç.
 - Yasak: commit, push, ağ, paket kurulumu, korunan yollar (`CLAUDE.md`, `.claude/`), başka ajan başlatma, kişiye soru (soru
   gerekiyorsa `yh sor --kisiye "<soru>" --dugum <ID> --secenek a --secenek b --oneri a` ve dur).
-- Yeni iş bulunursa `yh ekle <alan> "başlık" --bulundu <ID>`.
+- Yeni iş bulunursa `yh ekle <alan> "başlık" --bulundu <ID> --sade "<düz cümle>"`.
 - Okuma: fikir / alan notu cat edilmez (`yh goster`); önce `grep -n`, sonra en çok 60 satır `sed`; 300 satırdan büyük dosya
   bütün okunmaz; test çıktısı `-q | tail -20`.
 - Python yalnız standart kitaplık; dosyalar LF satır sonu (Write CRLF yazarsa düzelt).
-- Çıkış en çok 5 satır: `durum: bitti | kapanmadı | soru`, değişen dosyalar, kanıt, varsa bulunan iş / engel.
+- Çıkış TEK satır: `durum: bitti | kapanmadı | soru` + gerekiyorsa en çok 100 karakter neden / engel. Kanıt `yh bitti`de,
+  dosyalar yazma sınırı denetiminde: çıkışa yazılmaz.

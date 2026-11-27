@@ -19,7 +19,7 @@ Komut: `py -3.12 <bu skill'in iki üst klasörü>/yh.py <komut>` (aşağıda kı
 4. `boyut:: L`, `kisi::` ya da korunan yol: önce `yh plan <ID>` ile uygulama planını yaz.
 5. Kanıtsız bitti yok: `yh bitti <ID> --kanit "commit <sha> / test N/N / ölçüm … / kişi: …"`. Doğrulama komutu geçmezse madde
    kapanmaz; sorunu `yh sorun` ile aç.
-6. İş sırasında bulunan yeni iş: `yh ekle <alan> "başlık" --bulundu <ID>`. Madde eklerken (`yh ekle`, `hat maddeler`, `fikir yerlestir`) zorluğu sen değerlendir, `efor:: <model>-<efor>` yaz (K-0024); anahtar sözcük tablosu yalnız yedek, `efor::` yoksa `yh dogrula` uyarır. Engel: `yh sorun <ID> --baslik … --tur engel --cozum yeni`.
+6. İş sırasında bulunan yeni iş: `yh ekle <alan> "başlık" --bulundu <ID> --sade "<kod bilmeyenin anlayacağı tek cümle>"` (`--sade` zorunlu; yoksa ret, `yh dogrula` eksik sayısını uyarır). Madde eklerken (`yh ekle`, `hat maddeler`, `fikir yerlestir`) zorluğu sen değerlendir, `efor:: <model>-<efor>` yaz (K-0024); anahtar sözcük tablosu yalnız yedek, `efor::` yoksa `yh dogrula` uyarır. Engel: `yh sorun <ID> --baslik … --tur engel --cozum yeni`.
 7. Kişiye soru sormadan önce süzgeç: `yh sor --kisiye "<soru>" --dugum <ID> --secenek a --secenek b --oneri a [--tur <etiket>]`.
    CEVAP / OTONOM gelirse sorma; SOR gelirse madde `[?]` olur, iş başka maddeyle sürer. Sorular toplu sorulur (`yh sor bekleyen_sorular`).
 8. Kişinin cevabı: `yh cevap <ID> "<cevap>" [--kapsam alan|proje|hepsi]`. Aynı soru bir daha sorulmaz.

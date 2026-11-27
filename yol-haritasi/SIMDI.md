@@ -1,15 +1,15 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %91 (232 / 253 yaprak) · güncellendi 2026-11-27T23:00:57+03:00
+yol-haritasi · %91 (233 / 254 yaprak) · güncellendi 2026-11-27T23:07:40+03:00
 
-▶ **[[Harita 3#^mot-hrt-7|MOT-HRT-7]]** Her madde düz Türkçe açıklamayla kaydedilir: yh ekle sade ister, dogrula eksik açıklamayı uyarır · sırada
-  Motor › Harita (3. parça) › 7
+▶ **[[Harita 3#^mot-hrt-11|MOT-HRT-11]]** Webview eklenti kuralları: CSP ve nonce, tema değişkenleri, durum saklama, dar panel · sırada
+  Motor › Harita (3. parça) › 11
 
 ## Sırada
 
-1. [[Harita 3#^mot-hrt-7|MOT-HRT-7]] Her madde düz Türkçe açıklamayla kaydedilir: yh ekle sade ister, dogrula eksik açıklamayı uyarır
-2. [[Harita 3#^mot-hrt-11|MOT-HRT-11]] Webview eklenti kuralları: CSP ve nonce, tema değişkenleri, durum saklama, dar panel
+1. [[Harita 3#^mot-hrt-11|MOT-HRT-11]] Webview eklenti kuralları: CSP ve nonce, tema değişkenleri, durum saklama, dar panel
+2. [[Harita 4#^mot-hrt-12|MOT-HRT-12]] Durumlar yazıyla: süzgeç, renk anahtarı ve ayrıntıda sembol yerine Tamamlanan, Devam eden, Yarım kalan, Sırada
 3. [[Harita 3#^mot-hrt-8|MOT-HRT-8]] Eksik düz Türkçe açıklamaları doldur: 240 madde ve her hat için bir amaç cümlesi
 4. [[Harita 3#^mot-hrt-9|MOT-HRT-9]] Etkinlik çubuğunda yh simgesi: kenar panelinde kısa kokpit, tıklayınca tam metro haritası
 5. [[Plan yürütücü 6#^mot-kos-33|MOT-KOS-33]] Yazma kancası proje dışına yazmayı da reddediyor (geçici klasör)
@@ -23,4 +23,4 @@ yol-haritasi · %91 (232 / 253 yaprak) · güncellendi 2026-11-27T23:00:57+03:00
 
 - [[Harita 2#^mot-hrt-5c|MOT-HRT-5c]] Haritayı aç (yol-haritasi/_durum/Harita.html). Nerede kaldığımızı, sıradaki işi, senden beklenen şeyi, açık sorunları ve hataları buradan söyleyebiliyor musun? Onay mı, hangi kısım eksik?
 
-Biten / iptal yaprak: 238
+Biten / iptal yaprak: 239

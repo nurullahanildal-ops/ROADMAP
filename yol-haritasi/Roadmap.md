@@ -3,12 +3,12 @@
 Kod üretir; asıl kaynak alan notları. Kişinin notu bloğun dışına.
 
 <!-- yh:roadmap -->
-**%91 bitti** (232 / 253) · bitiş ~1 gün
+**%91 bitti** (233 / 254) · bitiş ~1 gün
 
-▶ **Şimdi:** [[Harita 3#^mot-hrt-7|MOT-HRT-7 Her madde düz Türkçe açıklamayla kaydedilir: yh ekle sade ister, dogrula eksik açıklamayı uyarır]] · Motor › Harita (3. parça) › 7
-**Sıradaki:** 2. [[Harita 3#^mot-hrt-11|MOT-HRT-11]] · 3. [[Harita 3#^mot-hrt-8|MOT-HRT-8]] · 4. [[Harita 3#^mot-hrt-9|MOT-HRT-9]]
+▶ **Şimdi:** [[Harita 3#^mot-hrt-11|MOT-HRT-11 Webview eklenti kuralları: CSP ve nonce, tema değişkenleri, durum saklama, dar panel]] · Motor › Harita (3. parça) › 11
+**Sıradaki:** 2. [[Harita 4#^mot-hrt-12|MOT-HRT-12]] · 3. [[Harita 3#^mot-hrt-8|MOT-HRT-8]] · 4. [[Harita 3#^mot-hrt-9|MOT-HRT-9]]
 **Bekleyen sorular (1):** [[Harita 2#^mot-hrt-5c|MOT-HRT-5c]]
-**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (241 bitti kaydı, 14 gün)
+**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (242 bitti kaydı, 14 gün)
 
 ```mermaid
 flowchart TD
@@ -60,11 +60,13 @@ flowchart TD
     - ~~[[Harita 3#^mot-hrt-5d|5d Kokpit Devir satırı bayat: son devir kartından sonra iş kapandıysa eski /yh komutunu gösterme]]~~
 - -- **[[Harita 3|Harita (3. parça)]]**
   - ~~[[Harita 3#^mot-hrt-6|6 Metro görünümü: yol şeritlerinin yerine metro haritası, istasyonlarda kod değil düz Türkçe açıklama]]~~
-  - ▶ **[[Harita 3#^mot-hrt-7|7 Her madde düz Türkçe açıklamayla kaydedilir: yh ekle sade ister, dogrula eksik açıklamayı uyarır]]** · sıra 1
+  - ~~[[Harita 3#^mot-hrt-7|7 Her madde düz Türkçe açıklamayla kaydedilir: yh ekle sade ister, dogrula eksik açıklamayı uyarır]]~~
   - ★ [[Harita 3#^mot-hrt-8|8 Eksik düz Türkçe açıklamaları doldur: 240 madde ve her hat için bir amaç cümlesi]] · sıra 3
   - ★ [[Harita 3#^mot-hrt-9|9 Etkinlik çubuğunda yh simgesi: kenar panelinde kısa kokpit, tıklayınca tam metro haritası]] · sıra 4
   - ★ [[Harita 3#^mot-hrt-10|10 Dosya adları Türkçe açıklamalı: alan, karar ve fikir notları işin amacıyla adlandırılır, bağlantılar bozulmaz]] · sıra 5
-  - ★ [[Harita 3#^mot-hrt-11|11 Webview eklenti kuralları: CSP ve nonce, tema değişkenleri, durum saklama, dar panel]] · sıra 2
+  - ▶ **[[Harita 3#^mot-hrt-11|11 Webview eklenti kuralları: CSP ve nonce, tema değişkenleri, durum saklama, dar panel]]** · sıra 1
+- **[[Harita 4|Harita (4. parça)]]**
+  - ★ [[Harita 4#^mot-hrt-12|12 Durumlar yazıyla: süzgeç, renk anahtarı ve ayrıntıda sembol yerine Tamamlanan, Devam eden, Yarım kalan, Sırada]] · sıra 2
 - ~~[[Plan yürütücü|Plan yürütücü (1. parça)]]~~
 - ~~[[Plan yürütücü 2|Plan yürütücü (2. parça)]]~~
 - ~~[[Plan yürütücü 3|Plan yürütücü (3. parça)]]~~

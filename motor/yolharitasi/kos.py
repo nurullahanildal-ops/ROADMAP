@@ -469,6 +469,7 @@ def bol_paketi(ayar: Ayar, h: Harita, m: Madde, neden: str, oturum: str = "") ->
     st += [
         "bölme kuralı: her alt madde ≤ 20 araç çağrısına sığar (tek iş, en çok 1-2 dosya); sırayla bağımlı (--dependsOn).",
         f'komut: yh ekle - "<alt başlık>" --ust {m.kod} --kabul "<ölçülür kabul>" --dosyalar "<yol,yol>" --boyut S|M'
+        ' --sade "<kod bilmeyenin anlayacağı tek cümle>"'
         " (alt maddelerin kabul / dosyaları ana maddeninkini örter)",
         f"kapanış: yh kos kaydet {m.kod} --ozet 'bölündü: <alt kodlar>' (yh bitti DEĞİL; ana madde alt maddelerle kapanır)",
     ]
@@ -1202,7 +1203,7 @@ SOZLESME = (
     '- İş: maddeyi yap, testini yaz / çalıştır, kanıtla kapat: `yh bitti <ID> --kanit "…"`. Kanıt uydurulmaz.\n'
     "- Yasak: commit, push, ağ, paket kurulumu, korunan yollar, maddenin dosyaları dışına yazma, başka ajan başlatma, "
     "kişiye soru (gerekirse `yh sor --kisiye … --dugum <ID>` ve dur).\n"
-    '- Yeni iş: `yh ekle <alan> "başlık" --bulundu <ID>`.\n'
+    '- Yeni iş: `yh ekle <alan> "başlık" --bulundu <ID> --sade "<düz cümle>"`.\n'
     "- Okuma: fikir / alan notu cat edilmez (`yh goster`); önce `grep -n`, sonra en çok 60 satır `sed`; "
     "300 satırdan büyük dosya bütün okunmaz; test çıktısı `-q | tail -20`.\n"
     "- Çıkış TEK satır: `durum: bitti | kapanmadı | soru` + gerekiyorsa en çok 100 karakter neden / engel. "
@@ -1412,9 +1413,10 @@ def madde_commit(ayar: Ayar, m: Madde, yollar: list[str]) -> str | None:
 
     if not yollar:
         return None
+    sade = f"{m.deger('sade')}\n\n" if m.deger("sade") else ""
     mesaj = (
         f"yh gece: {m.kod} {m.baslik}"[:120]
-        + f"\n\nkanıt: {str(m.deger('kanit') or '-')[:400]}\n\nCo-Authored-By: Claude <noreply@anthropic.com>\n"
+        + f"\n\n{sade}kanıt: {str(m.deger('kanit') or '-')[:400]}\n\nCo-Authored-By: Claude <noreply@anthropic.com>\n"
     )
     rc, hata = _git(ayar, "add", "-A", "--", *yollar)
     if rc == 0:

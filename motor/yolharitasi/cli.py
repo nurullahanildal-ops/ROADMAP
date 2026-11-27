@@ -934,6 +934,14 @@ def _calistir(a: argparse.Namespace, ayar: Ayar) -> int:
     elif a.komut == "ekle":
         ad_listesi = ("kabul", "boyut", "efor", "oncelik", "kisi", "dosyalar", "dogrulama", "kaynak", "sade")
         alanlar = {x: getattr(a, x) for x in ad_listesi}
+        if not a.sade.strip():
+            raise YhHata(
+                'her madde düz açıklamayla kaydedilir: --sade "<kod bilmeyenin anlayacağı tek cümle>" ver '
+                "(tek satır, en çok 90 karakter, madde kodu / dosya yolu / fonksiyon adı yok)"
+            )
+        from . import sadesatir
+
+        alanlar["sade"] = sadesatir.denetle_yaz(a.sade)
         if a.kilometre:
             alanlar["kilometre"] = f"[[{islem.kilometre_adi(ayar, a.kilometre)}]]"
         bag = [b for b in a.bagimli.split(",") if b.strip()]

@@ -43,7 +43,8 @@ class SadeSatirTesti(KasaTesti):
         with self.assertRaises(YhHata):
             sadesatir.yaz(self.ayar, kimlik, "dosya.py bozuldu")
         self.assertEqual(self.harita().madde(kimlik).deger("sade"), "Yeni söz")
-        self.assertFalse([b for b in dogrula(self.ayar) if "sade" in b.mesaj or "bilinmeyen alan" in b.mesaj])
+        bulgu = [b for b in dogrula(self.ayar) if "sade:: kurala" in b.mesaj or "bilinmeyen alan" in b.mesaj]
+        self.assertFalse(bulgu)
 
     def test_ekle_sade(self) -> None:
         kimlik = islem.ekle(self.ayar, "UI-AJN", "Yeni iş", alanlar={"sade": "Yeni iş kısaca"})
@@ -59,7 +60,7 @@ class SadeSatirTesti(KasaTesti):
 
         alan_yaz(satirlar, m, "sade", "x" * 100)
         not_yaz(m.alan.yol, satirlar)
-        b = [x for x in dogrula(self.ayar) if "sade::" in x.mesaj]
+        b = [x for x in dogrula(self.ayar) if "sade:: kurala" in x.mesaj]
         self.assertEqual([x.seviye for x in b], ["uyari"])
 
     def test_eksik_listesi(self) -> None:
@@ -99,3 +100,41 @@ class SadeSatirTesti(KasaTesti):
         h = self.harita()
         self.assertEqual(h.madde(r["maddeler"][0].lower()).deger("sade"), "Kartta işin durumu canlı görünür")
         self.assertIsNone(h.madde(r["maddeler"][1].lower()).deger("sade"))
+
+    def test_cli_ekle_sade_ister(self) -> None:
+        import contextlib
+        import io
+
+        from yolharitasi.cli import main
+
+        once = len(self.harita().maddeler)
+        hata = io.StringIO()
+        with contextlib.redirect_stderr(hata):
+            self.assertEqual(main(["--kok", str(self.kok), "ekle", "UI-AJN", "Sadesiz"]), 2)
+        self.assertIn("--sade", hata.getvalue())
+        self.assertIn("90 karakter", hata.getvalue())
+        self.assertEqual(len(self.harita().maddeler), once)
+        hata = io.StringIO()
+        with contextlib.redirect_stderr(hata):
+            self.assertEqual(main(["--kok", str(self.kok), "ekle", "UI-AJN", "Kötü", "--sade", "cli.py değişti"]), 2)
+        self.assertEqual(len(self.harita().maddeler), once)
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(main(["--kok", str(self.kok), "ekle", "UI-AJN", "İyi", "--sade", "İyi iş kısaca"]), 0)
+        self.assertEqual(len(self.harita().maddeler), once + 1)
+
+    def test_dogrula_eksik_sayisi(self) -> None:
+        def say() -> int:
+            b = [x for x in dogrula(self.ayar) if "sade:: eksik" in x.mesaj]
+            self.assertEqual([x.seviye for x in b], ["uyari"])
+            return int(b[0].mesaj.split("eksik ")[1].split()[0])
+
+        n = say()
+        islem.ekle(self.ayar, "UI-AJN", "Sadesiz iş")
+        self.assertEqual(say(), n + 1)
+
+    def test_bol_paketi_sade_ister(self) -> None:
+        from yolharitasi import kos
+
+        h = self.harita()
+        m = next(iter(h.maddeler.values()))
+        self.assertIn("--sade", kos.bol_paketi(self.ayar, h, m, "deneme"))
