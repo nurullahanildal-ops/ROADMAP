@@ -39,9 +39,10 @@ efor: sonnet-medium
   - kabul:: iki harita aynı sunum verisinden üretilir; token harcamaz; kişi görsel denemede onaylar
   - boyut:: L
   - kaynak:: [[F-0011 yh-yapilanlar koşularda yapılanların sade dilde ra]]
-  - [ ] **5a** Sade satır: maddeye kalıcı sade:: alanı (tek satır, en çok 90 karakter, madde kodu / dosya yolu / fonksiyon adı yok); yh ekle --sade; fikir yerleştirme karttan alır; yh sade eksik listesi ve yh sade yaz; dogrula biçim denetimi (test) [id:: mot-gor-5a] ^mot-gor-5a
+  - [x] **5a** Sade satır: maddeye kalıcı sade:: alanı (tek satır, en çok 90 karakter, madde kodu / dosya yolu / fonksiyon adı yok); yh ekle --sade; fikir yerleştirme karttan alır; yh sade eksik listesi ve yh sade yaz; dogrula biçim denetimi (test) [id:: mot-gor-5a] ^mot-gor-5a
     - kabul:: sade:: yazılır, okunur, kurala uymayan dogrula uyarısı; eksik listesi doğru (test)
     - kaynak:: [[F-0011 yh-yapilanlar koşularda yapılanların sade dilde ra]]
+    - kanit:: test: 390 test OK (tests/test_sadesatir.py 7 yeni: kural, yaz/oku, ekle --sade, dogrula uyarısı, eksik listesi, cli, fikir karttan) · ruff temiz · mypy temiz
   - [ ] **5b** Ana dallar: projeye göre işlevsel kategoriler (örnek arayüz / işleyiş / veri / kurulum); alan → ana dal eşlemesi ayarda; ajan önerir, kişi bir kez onaylar; eşlemesiz yeni alan dogrula uyarısı (test) [id:: mot-gor-5b] ^mot-gor-5b
     - kabul:: eşleme okunur, eksik eşleme uyarı; öneri tek soruda kişiye (test)
     - kaynak:: [[F-0011 yh-yapilanlar koşularda yapılanların sade dilde ra]]

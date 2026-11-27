@@ -39,6 +39,7 @@ Amaç: Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar dur
     - oneri:: kur + eski kopyaları yenile
     - karar:: [[K-0017 Kullanıcı düzeyine kurulum kur_kullanici.py çalışt]]
     - kanit:: ölçüm: 10 madde oturum dökümünden (elle = kart + alt ajan dökümü, zincir = Agent çağrısı + dönüş), toplam 1 003 355 → 85 257 bayt (11,8 kat), ortanca 59 805 → 7 631; küçük maddede kazanç yok; TASARIM §26 Ölçüm
+    - bulunan:: 0/1
   - [ ] **1i** Uçtan uca: boş örnek projede kurulumdan plan sonuna zincir, kişi gözetiminde (kişi: …) [id:: mot-kos-1i] ^mot-kos-1i
     - kaynak:: [[F-0003 Plan yürütücü tüm projeyi alt ajan zinciriyle başt]]
 - [-] **2** kos: baglam.json /clear sonrası eski oturumdan kalıyor; SessionStart sıfırlasın ya da kos oturum kimliğini denetlesin [id:: mot-kos-2] ^mot-kos-2

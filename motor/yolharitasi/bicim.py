@@ -36,6 +36,7 @@ BILINEN_ALANLAR = frozenset(
         "bekle",
         "iptal",
         "kaynak",
+        "sade",
         "plan",
         "not",
         "karar",

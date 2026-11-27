@@ -155,8 +155,14 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("--ust")
     k.add_argument("--dependsOn", dest="bagimli", default="")
     k.add_argument("--bulundu")
-    for alan in ("kabul", "boyut", "efor", "oncelik", "kisi", "dosyalar", "dogrulama", "kaynak"):
+    for alan in ("kabul", "boyut", "efor", "oncelik", "kisi", "dosyalar", "dogrulama", "kaynak", "sade"):
         k.add_argument(f"--{alan}", default="")
+
+    k = alt.add_parser("sade", help="sade satır (sade::): eksik listesi | yaz <ID> \"metin\"")
+    k.add_argument("eylem", choices=("eksik", "yaz"))
+    k.add_argument("id", nargs="?", default="")
+    k.add_argument("metin", nargs="?", default="")
+    k.add_argument("--n", type=int, default=30)
 
     k = alt.add_parser("sorun", help="sorun aç (§7)")
     k.add_argument("id")
@@ -832,13 +838,27 @@ def _calistir(a: argparse.Namespace, ayar: Ayar) -> int:
         m = islem.iptal(ayar, a.id, a.neden)
         print(f"[-] {m.kod}")
     elif a.komut == "ekle":
-        alanlar = {x: getattr(a, x) for x in ("kabul", "boyut", "efor", "oncelik", "kisi", "dosyalar", "dogrulama", "kaynak")}
+        ad_listesi = ("kabul", "boyut", "efor", "oncelik", "kisi", "dosyalar", "dogrulama", "kaynak", "sade")
+        alanlar = {x: getattr(a, x) for x in ad_listesi}
         bag = [b for b in a.bagimli.split(",") if b.strip()]
         kimlik = islem.ekle(ayar, None if a.alan == "-" else a.alan, a.baslik, a.ust, bag, a.bulundu, alanlar)
         h = Harita.yukle(ayar)
         m = h.madde(kimlik)
         neden = bekleme_nedeni(h, m)
         print(f"+ {m.kod} {m.baslik}" + (f" · {neden}" if neden else " · hazır"))
+    elif a.komut == "sade":
+        from . import sadesatir
+
+        if a.eylem == "yaz":
+            if not a.id or not a.metin:
+                raise YhHata("kullanım: yh sade yaz <ID> \"metin\"")
+            m = Harita.yukle(ayar).madde(a.id)
+            print(f"sade:: {m.kod}: {sadesatir.yaz(ayar, a.id, a.metin)}")
+        else:
+            liste = sadesatir.eksik(Harita.yukle(ayar))
+            print(f"sade:: eksik {len(liste)} madde")
+            for m in liste[: a.n]:
+                print(f"  {m.kod} {m.baslik[:70]}")
     elif a.komut == "sorun":
         r = islem.sorun(ayar, a.id, a.baslik, a.tur, a.cozum, a.alan, a.etiket, a.belirti, a.kanit, a.bekle)
         print(f"{r['sorun']} · {r['madde']}" + (f" · çözüm {r['cozum']} ({r.get('oncelik', 'P0')})" if r.get("cozum") else ""))

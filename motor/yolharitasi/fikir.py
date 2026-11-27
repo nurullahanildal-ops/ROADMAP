@@ -266,6 +266,7 @@ class TaslakMadde:
     numara: str
     baslik: str
     alt: list[TaslakMadde] = field(default_factory=list)
+    sade: str = ""
 
 
 def taslak_oku(k: Kart) -> tuple[str, list[TaslakMadde]]:
@@ -281,7 +282,8 @@ def taslak_oku(k: Kart) -> tuple[str, list[TaslakMadde]]:
             continue
         m = re.match(r"^(\s*)- (\S+)\s+(.+)$", s)
         if m:
-            t = TaslakMadde(m.group(2), m.group(3).strip())
+            baslik, _, sade_ = m.group(3).partition(" | sade:")
+            t = TaslakMadde(m.group(2), baslik.strip(), sade=sade_.strip())
             if m.group(1) and ustler:
                 ustler[-1].alt.append(t)
             else:
@@ -301,6 +303,16 @@ def adaylar(ayar: Ayar, k: Kart) -> list[tuple[float, str]]:
     if taslak_alan:
         puanlar = [(p + (1.0 if kod == taslak_alan else 0.0), kod) for p, kod in puanlar]
     return sorted((p for p in puanlar if p[0] > 0), key=lambda x: -x[0])[:3]
+
+
+def _yer_alanlari(k: Kart, t: TaslakMadde) -> dict[str, str]:
+    """Yerleşen maddenin alanları: kaynak + kartın taslak satırındaki `| sade:` (kurala uymuyorsa yazılmaz)."""
+    from . import sadesatir
+
+    alanlar = {"kaynak": f"[[{k.yol.stem}]]"}
+    if t.sade and not sadesatir.ihlal(sadesatir.temizle(t.sade)):
+        alanlar["sade"] = t.sade
+    return alanlar
 
 
 def yerlestir(ayar: Ayar, fid: str, alan: str = "", yapisal: bool = False) -> dict[str, Any]:
@@ -324,10 +336,10 @@ def yerlestir(ayar: Ayar, fid: str, alan: str = "", yapisal: bool = False) -> di
         return {"fikir": k.id, "karar": "SOR", "adaylar": aday}
     eklenen: list[str] = []
     for t in maddeler:
-        ust = ekle(ayar, secilen, t.baslik, alanlar={"kaynak": f"[[{k.yol.stem}]]"})
+        ust = ekle(ayar, secilen, t.baslik, alanlar=_yer_alanlari(k, t))
         eklenen.append(ust)
         for a in t.alt:
-            eklenen.append(ekle(ayar, None, a.baslik, ust=ust, alanlar={"kaynak": f"[[{k.yol.stem}]]"}))
+            eklenen.append(ekle(ayar, None, a.baslik, ust=ust, alanlar=_yer_alanlari(k, a)))
     h = Harita.yukle(ayar)
     kodlar = [h.madde(e).kod for e in eklenen]
     _durum_yaz(k, "yerlesti", maddeler=", ".join(eklenen))

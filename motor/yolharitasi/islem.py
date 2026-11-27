@@ -226,6 +226,11 @@ def alanlari_denetle(alanlar: dict[str, str] | None) -> None:
         "efor": tuple(KADEMELER),
         "kisi": ("karar", "el", "onay", "§8"),
     }
+    if (alanlar or {}).get("sade"):
+        from . import sadesatir
+
+        assert alanlar is not None
+        alanlar["sade"] = sadesatir.denetle_yaz(alanlar["sade"])
     for ad, izinli in kurallar.items():
         deger = (alanlar or {}).get(ad)
         if deger and deger not in izinli:

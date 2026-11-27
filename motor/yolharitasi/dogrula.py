@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
-from . import BICIM
+from . import BICIM, sadesatir
 from .ayar import Ayar
 from .bicim import ALAN_SATIRI_RE, BILINEN_ALANLAR, BITMIS, KUTULAR, Madde, link_adi
 from .harita import Harita
@@ -101,6 +101,8 @@ def dogrula(ayar: Ayar, h: Harita | None = None) -> list[Bulgu]:
                 uyari(my, f"oncelik:: P0–P3 olmalı ({p})")
             if (bo := m.deger("boyut")) and bo not in ("S", "M", "L"):
                 uyari(my, f"boyut:: S | M | L olmalı ({bo})")
+            if (sd := m.deger("sade")) and (neden := sadesatir.ihlal(sd)):
+                uyari(my, f"sade:: kurala uymuyor ({neden}): {m.kod}")
             if m.yaprak and m.kutu == "x" and not m.deger("kanit"):
                 hata(my, f"kanıtsız [x]: {m.kod}")
             if m.cocuklar:
@@ -138,4 +140,8 @@ def dogrula(ayar: Ayar, h: Harita | None = None) -> list[Bulgu]:
             uyari(yer, f"durum acik | kapali olmalı ({sr.durum})")
         if sr.cozum and sr.cozum not in h.maddeler:
             hata(yer, f"çözüm maddesi yok: {sr.cozum}")
+    from . import geribag
+
+    for tur, yer, mesaj in geribag.denetle(ayar, h):
+        (hata if tur == "kopuk" else uyari)(yer, f"{tur} bağ: {mesaj}")
     return b
