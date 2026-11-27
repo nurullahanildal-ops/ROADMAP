@@ -1685,6 +1685,7 @@ def _sur(
             madde_commit(ayar, Harita.yukle(ayar).madde(m.id), degisen)
         olay.yaz(ayar.durum_dizini, "kos_sur_tur", id=m.id, sonuc=k.split(None, 1)[0])
         _kuyruk_uygula(ayar)  # madde arası: sohbetten gelen yazılar sırayla (MOT-KOS-32b)
+        _istek_uygula(ayar)  # madde arası: panel istekleri ilgili alanda madde olur (MOT-KOS-37b)
         if tm := re.search(r"model: (\w+) · efor: (\w+)", k):
             tekrar[m.id] = (tm.group(1), tm.group(2))
         if k.startswith("DUR"):
@@ -1715,6 +1716,16 @@ def _kuyruk_uygula(ayar: Ayar) -> None:
         kuyruk.uygula(ayar)
     except Exception as e:  # noqa: BLE001
         olay.yaz(ayar.durum_dizini, "kos_kuyruk_hata", dosya="", neden=f"{type(e).__name__}: {e}"[:200])
+
+
+def _istek_uygula(ayar: Ayar) -> None:
+    """İstekleri madde yapar; hata sürücüyü durdurmaz (olaya yazılır)."""
+    from . import istek, olay
+
+    try:
+        istek.uygula(ayar)
+    except Exception as e:  # noqa: BLE001
+        olay.yaz(ayar.durum_dizini, "kos_istek_hata", neden=f"{type(e).__name__}: {e}"[:200])
 
 
 def devret_gunlugu(ayar: Ayar) -> Path:

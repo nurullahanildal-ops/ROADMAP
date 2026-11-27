@@ -217,7 +217,11 @@ def one_alinanlar(h: Harita) -> dict[str, int]:
     """Kişi cevabı sonrası öne giren maddeler (MOT-KOS-35d): cevaplanan açık madde 0, onun önünü açtığı bağlılar 1.
     Ön cevap (`onden_cevap`) sayılmaz: sırası gelmemiş işi öne çekmez."""
     cevaplanan: list[str] = []
+    istekten: list[str] = []
     for k in olay.oku(h.ayar.durum_dizini):
+        if k.get("olay") == "istek_madde" and isinstance(k.get("madde"), str):
+            istekten.append(k["madde"])  # panel isteği (MOT-KOS-37b): açık maddesi sıranın önüne girer
+            continue
         if k.get("olay") != "cevap":
             continue
         for kim in [k.get("id"), *(k.get("ayni") or [])]:
@@ -225,6 +229,9 @@ def one_alinanlar(h: Harita) -> dict[str, int]:
                 cevaplanan.append(kim)
     ters = h.ters_bagimli()
     sonuc: dict[str, int] = {}
+    for kim in istekten:
+        if kim in h.maddeler and h.maddeler[kim].kutu in " /":
+            sonuc[kim] = 0
     for kim in cevaplanan:
         m = h.maddeler[kim]
         if m.kutu not in " /" or m.cocuklar:

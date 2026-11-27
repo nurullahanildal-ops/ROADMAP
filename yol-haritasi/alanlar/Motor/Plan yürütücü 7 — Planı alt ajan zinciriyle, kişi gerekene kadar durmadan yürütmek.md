@@ -45,10 +45,11 @@ kod: MOT-KOS
     - sade:: Düğmeye basınca istek kayda girer.
     - efor:: sonnet-medium
     - kanit:: motor/yolharitasi/istek.py + yh iste sorun|soru|hata|liste|durum (cli.py); kayıt _durum/istekler/I-NNNN.json, durum kuyrukta/yapılıyor/çözüldü, çözüldü kanıt ister, aynı hedef çoğalmaz, sürücü canlıyken doğrudan yazar; tests/test_istek.py 7 test; tüm paket 689 test OK, ruff + mypy temiz
-  - [ ] **37b** Koşu isteği alır: madde arasında istek ilgili alanda madde olur, kaynağı istek, sıranın önüne girer [id:: mot-kos-37b] [dependsOn:: mot-kos-37a, mot-kos-35d] ^mot-kos-37b
+  - [x] **37b** Koşu isteği alır: madde arasında istek ilgili alanda madde olur, kaynağı istek, sıranın önüne girer [id:: mot-kos-37b] [dependsOn:: mot-kos-37a, mot-kos-35d] ^mot-kos-37b
     - kaynak:: [[F-0018 Claude'a sor düğmeleri sorun, soru ve hata satırından çözüm üret]]
     - sade:: Çalışan koşu isteği sıradaki iş olarak alır.
     - efor:: sonnet-medium
+    - kanit:: test 696/696; dosya: motor/yolharitasi/istek.py
   - [ ] **37c** Paket isteğin bağlamını taşır (sorun metni, ret nedeni, ders); madde kapanınca istek çözüldü ve sorun kapanır [id:: mot-kos-37c] [dependsOn:: mot-kos-37b] ^mot-kos-37c
     - kaynak:: [[F-0018 Claude'a sor düğmeleri sorun, soru ve hata satırından çözüm üret]]
     - sade:: Claude sorunu tüm bağlamıyla görür ve kapatınca istek çözülür.

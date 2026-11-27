@@ -106,3 +106,34 @@ def satir(i: Istek) -> str:
     ek = f" · madde {i.madde}" if i.madde else ""
     ek += f" · kanıt: {i.kanit}" if i.kanit else ""
     return f"{i.id} [{i.durum}] {i.tur} {i.hedef}{ek}"
+
+
+def uygula(ayar: Ayar) -> list[str]:
+    """Madde arası (MOT-KOS-37b): kuyruktaki her istek ilgili alanda P0 madde olur, kaynağı istek, sıranın önüne girer;
+    istek `yapılıyor` olur. Hedef madde ya da alan olmalı; çözülemeyen istek kuyrukta kalır. Dönüş: açılan madde kodları."""
+    from . import islem, olay
+    from .harita import Harita
+    from .hata import YhHata
+
+    acilan: list[str] = []
+    for i in liste(ayar):
+        if i.durum != "kuyrukta":
+            continue
+        h = Harita.yukle(ayar)
+        hedef_madde = h.maddeler.get(i.hedef.strip().lower())
+        try:
+            alan = hedef_madde.alan.kod if hedef_madde is not None else h.alan_bul(i.hedef).kod
+        except YhHata:
+            olay.yaz(ayar.durum_dizini, "istek_atla", id=i.id, neden="hedef madde ya da alan değil")
+            continue
+        baslik = f"İstek {i.id}: {i.tur} {i.hedef} için çözüm üret"
+        alanlar = {
+            "oncelik": "P0",
+            "kaynak": f"istek {i.id}",
+            "sade": f"Panelden gelen {i.tur} isteği çözülür.",
+        }
+        kimlik = islem.ekle(ayar, alan, baslik, bulundu=hedef_madde.id if hedef_madde is not None else None, alanlar=alanlar)
+        durum_ata(ayar, i.id, "yapılıyor", madde=kimlik)
+        olay.yaz(ayar.durum_dizini, "istek_madde", id=i.id, madde=kimlik)
+        acilan.append(kimlik)
+    return acilan

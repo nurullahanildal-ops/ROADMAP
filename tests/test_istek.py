@@ -88,6 +88,38 @@ class IstekTesti(KasaTesti):
         self.assertEqual(len(istek.liste(self.ayar)), 1)
         self.assertFalse((self.ayar.durum_dizini / "kuyruk").is_dir() and any((self.ayar.durum_dizini / "kuyruk").glob("*.json")))
 
+    def test_uygula_istek_hedef_alaninda_p0_madde_olur_kaynagi_istek(self) -> None:
+        istek.ekle(self.ayar, "hata", "BE-SES-1", "ret")
+        acilan = istek.uygula(self.ayar)
+        self.assertEqual(len(acilan), 1)
+        self.assertTrue(acilan[0].startswith("be-ses-"))
+        m = self.harita().madde(acilan[0])
+        self.assertEqual(m.deger("oncelik"), "P0")
+        self.assertEqual(m.deger("kaynak"), "istek I-0001")
+        self.assertEqual(m.deger("bulundu"), "be-ses-1")
+        i = istek.liste(self.ayar)[0]
+        self.assertEqual((i.durum, i.madde), ("yapılıyor", acilan[0]))
+        self.assertEqual(istek.uygula(self.ayar), [])  # ikinci geçiş çoğaltmaz
+
+    def test_uygula_istek_maddesi_sirada_one_girer(self) -> None:
+        from yolharitasi import sira
+
+        istek.ekle(self.ayar, "soru", "guv-ony-1")
+        (kod,) = istek.uygula(self.ayar)
+        h = self.harita()
+        self.assertEqual(sira.sirala(h)[0].id, kod)
+
+    def test_uygula_cozulemeyen_hedef_kuyrukta_kalir(self) -> None:
+        istek.ekle(self.ayar, "sorun", "S-1")
+        self.assertEqual(istek.uygula(self.ayar), [])
+        self.assertEqual(istek.liste(self.ayar)[0].durum, "kuyrukta")
+        self.assertIn("istek_atla", [o.get("olay") for o in olay.oku(self.ayar.durum_dizini)])
+
+    def test_kos_istek_uygula_hata_surucuyu_dusurmez(self) -> None:
+        with mock.patch.object(istek, "uygula", side_effect=RuntimeError("x")):
+            kos._istek_uygula(self.ayar)
+        self.assertIn("kos_istek_hata", [o.get("olay") for o in olay.oku(self.ayar.durum_dizini)])
+
 
 if __name__ == "__main__":
     unittest.main()

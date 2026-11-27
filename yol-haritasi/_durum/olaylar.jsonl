@@ -2202,3 +2202,9 @@
 {"zaman": "2026-11-28T00:50:21+03:00", "olay": "basla", "id": "mot-hrt-13d", "zorla": null, "oturum": null}
 {"zaman": "2026-11-28T00:52:26+03:00", "olay": "bitti", "id": "mot-hrt-13d", "kanit": "harita/kokpit.js: Nerede kaldık kartına Sürdür düğmesi (data-eylem=surdur) + gece dalı (yh/gece-) İncele düğmesi; Sırada en çok 5 + sayı; Onay/Ret etiketleri Onayla/Reddet; kokpitHtml(v) kaldik'e veri geçirir; tests/test_harita_kokpit.py yeni test_kartlar_1_surdur_onayla_reddet_incele; 692 test OK, mypy temiz, ruff temiz", "tur": ["test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
 {"zaman": "2026-11-28T00:52:30+03:00", "olay": "kos_kaydet", "id": "mot-hrt-13d", "sonuc": "tamam", "ozet": "durum: bitti", "arac": 15, "token": 469281}
+{"zaman": "2026-11-28T00:52:30+03:00", "olay": "kos_commit", "id": "mot-hrt-13d", "sha": "0f0cd8c", "dosya": 13}
+{"zaman": "2026-11-28T00:52:30+03:00", "olay": "kos_sur_tur", "id": "mot-hrt-13d", "sonuc": "TAMAM"}
+{"zaman": "2026-11-28T00:52:31+03:00", "olay": "basla", "id": "mot-kos-37b", "zorla": null, "oturum": null}
+{"zaman": "2026-11-28T00:54:47+03:00", "olay": "bitti_reddi", "id": "mot-kos-37b", "neden": "kanıt tanınmadı: commit SHA, `test N/N`, `ölçüm ... sayı`, `dosya: yol`, `fikir: F-NNNN` ya da `kişi: ...` gerekir"}
+{"zaman": "2026-11-28T00:54:50+03:00", "olay": "bitti", "id": "mot-kos-37b", "kanit": "test 696/696; dosya: motor/yolharitasi/istek.py", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-28T00:54:54+03:00", "olay": "kos_kaydet", "id": "mot-kos-37b", "sonuc": "tamam", "ozet": "durum: bitti", "arac": 17, "token": 583498}
