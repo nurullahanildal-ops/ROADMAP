@@ -1960,3 +1960,39 @@
 {"zaman": "2026-11-28T00:00:23+03:00", "olay": "bitti_reddi", "id": "mot-kos-35a", "neden": "kanıt tanınmadı: commit SHA, `test N/N`, `ölçüm ... sayı`, `dosya: yol`, `fikir: F-NNNN` ya da `kişi: ...` gerekir"}
 {"zaman": "2026-11-28T00:00:26+03:00", "olay": "bitti", "id": "mot-kos-35a", "kanit": "test 647/647", "tur": ["test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
 {"zaman": "2026-11-28T00:00:29+03:00", "olay": "kos_kaydet", "id": "mot-kos-35a", "sonuc": "tamam", "ozet": "durum: bitti", "arac": 9, "token": 256946}
+{"zaman": "2026-11-28T00:00:29+03:00", "olay": "kos_commit", "id": "mot-kos-35a", "sha": "3f3127f", "dosya": 13}
+{"zaman": "2026-11-28T00:00:29+03:00", "olay": "kos_sur_tur", "id": "mot-kos-35a", "sonuc": "TAMAM"}
+{"zaman": "2026-11-28T00:00:29+03:00", "olay": "kos_sur_bitti", "neden": "motor kodu değişti: sürücü yeni süreçte yeniden başlıyor"}
+{"zaman": "2026-11-28T00:00:29+03:00", "olay": "kos_devret", "pid": 34288, "azami": 68}
+{"zaman": "2026-11-28T00:00:29+03:00", "olay": "kos_sur_basla"}
+{"zaman": "2026-11-28T00:00:30+03:00", "olay": "basla", "id": "mot-kos-35b", "zorla": null, "oturum": null}
+{"zaman": "2026-11-28T00:03:40+03:00", "olay": "karar", "karar": "K-0089", "id": "mot-hrt-5c", "kaynak": "kisi", "kapsam": "madde"}
+{"zaman": "2026-11-28T00:03:40+03:00", "olay": "cevap", "id": "mot-hrt-5c", "karar": "K-0089", "ayni": null}
+{"zaman": "2026-11-28T00:03:41+03:00", "olay": "karar", "karar": "K-0090", "id": "mot-hrt-8d", "kaynak": "kisi", "kapsam": "madde"}
+{"zaman": "2026-11-28T00:03:41+03:00", "olay": "cevap", "id": "mot-hrt-8d", "karar": "K-0090", "ayni": null}
+{"zaman": "2026-11-28T00:04:01+03:00", "olay": "bitti", "id": "mot-hrt-5c", "kanit": "kişi: onay (K-0089), Harita.html beş bilgiyi okutuyor", "tur": ["kişi"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-28T00:04:01+03:00", "olay": "otomatik_bitti", "id": "mot-hrt-5"}
+{"zaman": "2026-11-28T00:04:01+03:00", "olay": "bitti", "id": "mot-hrt-8d", "kanit": "kişi: 10 sade cümle anlaşılır (K-0090) / grep -L '^Amaç:' alanlar boş / dogrula sade uyarısı 0, 0 hata", "tur": ["kişi"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-28T00:04:01+03:00", "olay": "otomatik_bitti", "id": "mot-hrt-8"}
+{"zaman": "2026-11-28T00:04:05+03:00", "olay": "devir", "model": "sonnet", "sohbet": "YENİ", "siradaki": "mot-kos-35b"}
+{"zaman": "2026-11-28T00:04:41+03:00", "olay": "devir", "model": "sonnet", "sohbet": "AYNI", "siradaki": "mot-kos-35b"}
+{"zaman": "2026-11-28T00:05:36+03:00", "olay": "bitti_reddi", "id": "mot-kos-35b", "neden": "kanıt tanınmadı: commit SHA, `test N/N`, `ölçüm ... sayı`, `dosya: yol`, `fikir: F-NNNN` ya da `kişi: ...` gerekir"}
+{"zaman": "2026-11-28T00:05:38+03:00", "olay": "bitti", "id": "mot-kos-35b", "kanit": "test 648/648 · dosya: tests/test_suzgec.py", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-28T00:05:42+03:00", "olay": "kos_kaydet", "id": "mot-kos-35b", "sonuc": "tamam", "ozet": "durum: bitti", "arac": 21, "token": 677902}
+{"zaman": "2026-11-28T00:05:42+03:00", "olay": "kos_commit", "id": "mot-kos-35b", "sha": "3603a27", "dosya": 1}
+{"zaman": "2026-11-28T00:05:42+03:00", "olay": "kos_sur_tur", "id": "mot-kos-35b", "sonuc": "TAMAM"}
+{"zaman": "2026-11-28T00:05:42+03:00", "olay": "kos_sur_bitti", "neden": "motor kodu değişti: sürücü yeni süreçte yeniden başlıyor"}
+{"zaman": "2026-11-28T00:05:42+03:00", "olay": "kos_devret", "pid": 19000, "azami": 67}
+{"zaman": "2026-11-28T00:05:42+03:00", "olay": "kos_sur_basla"}
+{"zaman": "2026-11-28T00:05:43+03:00", "olay": "basla", "id": "mot-hrt-10", "zorla": null, "oturum": null}
+{"zaman": "2026-11-28T00:16:25+03:00", "olay": "bitti", "id": "mot-hrt-10", "kanit": "test 661/661; yh adlandir --toplu --uygula: 99 not git mv ile taşındı, 96 dosyada bağlantı güncellendi; yh dogrula 0 hata, kırık bağlantı 0; ruff ve mypy temiz", "tur": ["test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-28T00:16:28+03:00", "olay": "kos_kaydet", "id": "mot-hrt-10", "sonuc": "tamam", "ozet": "durum: bitti", "arac": 79, "token": 7188610}
+{"zaman": "2026-11-28T00:16:29+03:00", "olay": "kos_commit", "id": "mot-hrt-10", "sha": "891ec04", "dosya": 2}
+{"zaman": "2026-11-28T00:16:29+03:00", "olay": "kos_sur_tur", "id": "mot-hrt-10", "sonuc": "TAMAM"}
+{"zaman": "2026-11-28T00:16:29+03:00", "olay": "kos_sur_bitti", "neden": "motor kodu değişti: sürücü yeni süreçte yeniden başlıyor"}
+{"zaman": "2026-11-28T00:16:29+03:00", "olay": "kos_devret", "pid": 18532, "azami": 66}
+{"zaman": "2026-11-28T00:16:29+03:00", "olay": "kos_sur_basla"}
+{"zaman": "2026-11-28T00:16:29+03:00", "olay": "basla", "id": "mot-kos-32d", "zorla": null, "oturum": null}
+{"zaman": "2026-11-28T00:21:23+03:00", "olay": "bitti", "id": "mot-kos-32d", "kanit": "test 664/664 (yeni test_kos_kuyruk: pano surucu {canli, madde, bekleyen, hatali}; uygulanamayan yazı yürüyen maddeye borç sorunu açar, madde yokken yalnız olay); kokpit.js sürücü yeri + sıra + uygulanamayan satırı; ruff ve mypy temiz", "tur": ["test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-28T00:21:23+03:00", "olay": "otomatik_bitti", "id": "mot-kos-32"}
+{"zaman": "2026-11-28T00:21:27+03:00", "olay": "kos_kaydet", "id": "mot-kos-32d", "sonuc": "tamam", "ozet": "durum: bitti", "arac": 22, "token": 806264}

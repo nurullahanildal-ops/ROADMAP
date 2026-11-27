@@ -146,6 +146,41 @@ class KuyrukTesti(KasaTesti):
             assert alan is not None
             self.assertEqual(alan["hookSpecificOutput"]["permissionDecision"], "deny", "alan notu engelli")
 
+    def test_pano_surucu_yerini_ve_kuyruk_sayisini_gosterir(self) -> None:
+        from yolharitasi import haritaveri
+
+        def sur() -> dict:  # type: ignore[type-arg]
+            return haritaveri.pano(self.ayar, self.harita())["surucu"]  # type: ignore[no-any-return]
+
+        self.assertEqual(sur(), {"canli": False, "madde": "", "bekleyen": 0, "hatali": 0})
+        self.canli()
+        m = self.harita().madde("be-ses-2")
+        kos.canli_madde(self.ayar, m, "sonnet", "medium", "Yer")
+        kuyruk.ekle(self.ayar, ["ekle", "UI-AJN", "Bir"], saat=lambda: 1.0)
+        self.assertEqual(sur(), {"canli": True, "madde": "BE-SES-2", "bekleyen": 1, "hatali": 0})
+
+    def test_uygulanamayan_yazi_yuruyen_maddeye_sorun_olur(self) -> None:
+        self.canli()
+        kos.canli_madde(self.ayar, self.harita().madde("be-ses-2"), "sonnet", "medium", "Yer")
+        kuyruk.ekle(self.ayar, ["ekle", "x"], saat=lambda: 1.0)
+        kuyruk.uygula(self.ayar, lambda argv: 1)
+        sorunlar = self.harita().sorunlar
+        self.assertEqual(len(sorunlar), 1)
+        sn = next(iter(sorunlar.values()))
+        self.assertEqual(sn.madde.lower(), "be-ses-2")
+        self.assertIn("Kuyruk yazısı uygulanamadı", sn.baslik)
+        from yolharitasi import haritaveri
+
+        pano = haritaveri.pano(self.ayar, self.harita())["surucu"]
+        self.assertEqual((pano["bekleyen"], pano["hatali"]), (0, 1))
+        self.assertIn(self.harita().madde("be-ses-2").kutu, ("/", " ", "-", ""), "madde engellenmedi")
+
+    def test_uygulanamayan_yazi_yuruyen_madde_yokken_yalniz_olay(self) -> None:
+        kuyruk.ekle(self.ayar, ["ekle", "x"], saat=lambda: 1.0)
+        kuyruk.uygula(self.ayar, lambda argv: 1)
+        self.assertEqual(self.harita().sorunlar, {})
+        self.assertIn("kos_kuyruk_hata", self.olaylar())
+
 
 if __name__ == "__main__":
     unittest.main()

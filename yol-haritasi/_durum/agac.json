@@ -18,12 +18,12 @@
    "y": 180,
    "duzey": 1,
    "kod": "",
-   "renk": "5"
+   "renk": "3"
   },
   {
    "id": "k0a0",
-   "ad": "Başlangıç hattı",
-   "not": "yol-haritasi/alanlar/Motor/Başlangıç hattı.md",
+   "ad": "Başlangıç hattı — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak",
+   "not": "yol-haritasi/alanlar/Motor/Başlangıç hattı — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak.md",
    "x": 0,
    "y": 360,
    "duzey": 2,
@@ -32,8 +32,8 @@
   },
   {
    "id": "k0a1",
-   "ad": "Başlangıç hattı 2",
-   "not": "yol-haritasi/alanlar/Motor/Başlangıç hattı 2.md",
+   "ad": "Başlangıç hattı 2 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak",
+   "not": "yol-haritasi/alanlar/Motor/Başlangıç hattı 2 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak.md",
    "x": 300,
    "y": 360,
    "duzey": 2,
@@ -42,8 +42,8 @@
   },
   {
    "id": "k0a2",
-   "ad": "Başlangıç hattı 3",
-   "not": "yol-haritasi/alanlar/Motor/Başlangıç hattı 3.md",
+   "ad": "Başlangıç hattı 3 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak",
+   "not": "yol-haritasi/alanlar/Motor/Başlangıç hattı 3 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak.md",
    "x": 600,
    "y": 360,
    "duzey": 2,
@@ -52,8 +52,8 @@
   },
   {
    "id": "k0a3",
-   "ad": "Başlangıç hattı 4",
-   "not": "yol-haritasi/alanlar/Motor/Başlangıç hattı 4.md",
+   "ad": "Başlangıç hattı 4 — Fikirden soy ağacına kadar planı sırayla sorarak kurmak",
+   "not": "yol-haritasi/alanlar/Motor/Başlangıç hattı 4 — Fikirden soy ağacına kadar planı sırayla sorarak kurmak.md",
    "x": 900,
    "y": 360,
    "duzey": 2,
@@ -62,8 +62,8 @@
   },
   {
    "id": "k0a4",
-   "ad": "Beyin ve devir",
-   "not": "yol-haritasi/alanlar/Motor/Beyin ve devir.md",
+   "ad": "Beyin ve devir — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı",
+   "not": "yol-haritasi/alanlar/Motor/Beyin ve devir — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı.md",
    "x": 1200,
    "y": 360,
    "duzey": 2,
@@ -72,8 +72,8 @@
   },
   {
    "id": "k0a5",
-   "ad": "Beyin ve devir 2",
-   "not": "yol-haritasi/alanlar/Motor/Beyin ve devir 2.md",
+   "ad": "Beyin ve devir 2 — Sorgulama beyni, devir kartı ve dosya yeri düzeni",
+   "not": "yol-haritasi/alanlar/Motor/Beyin ve devir 2 — Sorgulama beyni, devir kartı ve dosya yeri düzeni.md",
    "x": 1500,
    "y": 360,
    "duzey": 2,
@@ -82,8 +82,8 @@
   },
   {
    "id": "k0a6",
-   "ad": "Bilgi katmanı ve görünüm",
-   "not": "yol-haritasi/alanlar/Motor/Bilgi katmanı ve görünüm.md",
+   "ad": "Bilgi katmanı ve görünüm — projeyi baştan sona görmek",
+   "not": "yol-haritasi/alanlar/Motor/Bilgi katmanı ve görünüm — projeyi baştan sona görmek.md",
    "x": 1800,
    "y": 360,
    "duzey": 2,
@@ -92,8 +92,8 @@
   },
   {
    "id": "k0a7",
-   "ad": "Bilgi katmanı ve görünüm 2",
-   "not": "yol-haritasi/alanlar/Motor/Bilgi katmanı ve görünüm 2.md",
+   "ad": "Bilgi katmanı ve görünüm 2 — Projeyi baştan sona tek yerden görmek",
+   "not": "yol-haritasi/alanlar/Motor/Bilgi katmanı ve görünüm 2 — Projeyi baştan sona tek yerden görmek.md",
    "x": 2100,
    "y": 360,
    "duzey": 2,
@@ -102,8 +102,8 @@
   },
   {
    "id": "k0a8",
-   "ad": "Bilgi katmanı ve görünüm 3",
-   "not": "yol-haritasi/alanlar/Motor/Bilgi katmanı ve görünüm 3.md",
+   "ad": "Bilgi katmanı ve görünüm 3 — Projeyi baştan sona tek yerden görmek",
+   "not": "yol-haritasi/alanlar/Motor/Bilgi katmanı ve görünüm 3 — Projeyi baştan sona tek yerden görmek.md",
    "x": 2400,
    "y": 360,
    "duzey": 2,
@@ -112,8 +112,8 @@
   },
   {
    "id": "k0a9",
-   "ad": "Harita",
-   "not": "yol-haritasi/alanlar/Motor/Harita.md",
+   "ad": "Harita — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol",
+   "not": "yol-haritasi/alanlar/Motor/Harita — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol.md",
    "x": 2700,
    "y": 360,
    "duzey": 2,
@@ -122,28 +122,28 @@
   },
   {
    "id": "k0a10",
-   "ad": "Harita 2",
-   "not": "yol-haritasi/alanlar/Motor/Harita 2.md",
+   "ad": "Harita 2 — Projenin her ayrıntısını tek panelde görmek nerede kaldık",
+   "not": "yol-haritasi/alanlar/Motor/Harita 2 — Projenin her ayrıntısını tek panelde görmek nerede kaldık.md",
    "x": 3000,
    "y": 360,
    "duzey": 2,
    "kod": "",
-   "renk": "6"
+   "renk": "4"
   },
   {
    "id": "k0a11",
-   "ad": "Harita 3",
-   "not": "yol-haritasi/alanlar/Motor/Harita 3.md",
+   "ad": "Harita 3 — Projenin her ayrıntısını tek panelde görmek nerede kaldık",
+   "not": "yol-haritasi/alanlar/Motor/Harita 3 — Projenin her ayrıntısını tek panelde görmek nerede kaldık.md",
    "x": 3300,
    "y": 360,
    "duzey": 2,
    "kod": "",
-   "renk": "6"
+   "renk": "4"
   },
   {
    "id": "k0a12",
-   "ad": "Harita 4",
-   "not": "yol-haritasi/alanlar/Motor/Harita 4.md",
+   "ad": "Harita 4 — Projenin her ayrıntısını tek panelde görmek nerede kaldık",
+   "not": "yol-haritasi/alanlar/Motor/Harita 4 — Projenin her ayrıntısını tek panelde görmek nerede kaldık.md",
    "x": 3600,
    "y": 360,
    "duzey": 2,
@@ -152,8 +152,8 @@
   },
   {
    "id": "k0a13",
-   "ad": "Plan yürütücü",
-   "not": "yol-haritasi/alanlar/Motor/Plan yürütücü.md",
+   "ad": "Plan yürütücü — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma",
+   "not": "yol-haritasi/alanlar/Motor/Plan yürütücü — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma.md",
    "x": 3900,
    "y": 360,
    "duzey": 2,
@@ -162,8 +162,8 @@
   },
   {
    "id": "k0a14",
-   "ad": "Plan yürütücü 2",
-   "not": "yol-haritasi/alanlar/Motor/Plan yürütücü 2.md",
+   "ad": "Plan yürütücü 2 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma",
+   "not": "yol-haritasi/alanlar/Motor/Plan yürütücü 2 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma.md",
    "x": 4200,
    "y": 360,
    "duzey": 2,
@@ -172,8 +172,8 @@
   },
   {
    "id": "k0a15",
-   "ad": "Plan yürütücü 3",
-   "not": "yol-haritasi/alanlar/Motor/Plan yürütücü 3.md",
+   "ad": "Plan yürütücü 3 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma",
+   "not": "yol-haritasi/alanlar/Motor/Plan yürütücü 3 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma.md",
    "x": 4500,
    "y": 360,
    "duzey": 2,
@@ -182,8 +182,8 @@
   },
   {
    "id": "k0a16",
-   "ad": "Plan yürütücü 4",
-   "not": "yol-haritasi/alanlar/Motor/Plan yürütücü 4.md",
+   "ad": "Plan yürütücü 4 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma",
+   "not": "yol-haritasi/alanlar/Motor/Plan yürütücü 4 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma.md",
    "x": 4800,
    "y": 360,
    "duzey": 2,
@@ -192,28 +192,28 @@
   },
   {
    "id": "k0a17",
-   "ad": "Plan yürütücü 5",
-   "not": "yol-haritasi/alanlar/Motor/Plan yürütücü 5.md",
+   "ad": "Plan yürütücü 5 — Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek",
+   "not": "yol-haritasi/alanlar/Motor/Plan yürütücü 5 — Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek.md",
    "x": 5100,
+   "y": 360,
+   "duzey": 2,
+   "kod": "",
+   "renk": "4"
+  },
+  {
+   "id": "k0a18",
+   "ad": "Plan yürütücü 6 — Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek",
+   "not": "yol-haritasi/alanlar/Motor/Plan yürütücü 6 — Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek.md",
+   "x": 5400,
    "y": 360,
    "duzey": 2,
    "kod": "",
    "renk": "3"
   },
   {
-   "id": "k0a18",
-   "ad": "Plan yürütücü 6",
-   "not": "yol-haritasi/alanlar/Motor/Plan yürütücü 6.md",
-   "x": 5400,
-   "y": 360,
-   "duzey": 2,
-   "kod": "",
-   "renk": "5"
-  },
-  {
    "id": "k0a19",
-   "ad": "Sinir ağı",
-   "not": "yol-haritasi/alanlar/Motor/Sinir ağı.md",
+   "ad": "Sinir ağı — Bir iş bitince bütün notlar ve durum dosyaları senkron; madde",
+   "not": "yol-haritasi/alanlar/Motor/Sinir ağı — Bir iş bitince bütün notlar ve durum dosyaları senkron; madde.md",
    "x": 5700,
    "y": 360,
    "duzey": 2,
@@ -222,8 +222,8 @@
   },
   {
    "id": "k0a20",
-   "ad": "Sorgu",
-   "not": "yol-haritasi/alanlar/Motor/Sorgu.md",
+   "ad": "Sorgu — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor",
+   "not": "yol-haritasi/alanlar/Motor/Sorgu — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor.md",
    "x": 6000,
    "y": 360,
    "duzey": 2,
@@ -232,8 +232,8 @@
   },
   {
    "id": "k0a21",
-   "ad": "Çekirdek",
-   "not": "yol-haritasi/alanlar/Motor/Çekirdek.md",
+   "ad": "Çekirdek — motorun çekirdeği",
+   "not": "yol-haritasi/alanlar/Motor/Çekirdek — motorun çekirdeği.md",
    "x": 6300,
    "y": 360,
    "duzey": 2,
@@ -252,8 +252,8 @@
   },
   {
    "id": "k1a0",
-   "ad": "Eklenti ve kurulum",
-   "not": "yol-haritasi/alanlar/Eklenti/Eklenti ve kurulum.md",
+   "ad": "Eklenti ve kurulum — Claude Code eklentisi, yh, kancalar, projeme kur",
+   "not": "yol-haritasi/alanlar/Eklenti/Eklenti ve kurulum — Claude Code eklentisi, yh, kancalar, projeme kur.md",
    "x": 6600,
    "y": 360,
    "duzey": 2,
@@ -262,8 +262,8 @@
   },
   {
    "id": "k1a1",
-   "ad": "Eklenti ve kurulum 2",
-   "not": "yol-haritasi/alanlar/Eklenti/Eklenti ve kurulum 2.md",
+   "ad": "Eklenti ve kurulum 2 — Claude Code eklentisi ve komutlar kolayca kurulur, güncel kalır",
+   "not": "yol-haritasi/alanlar/Eklenti/Eklenti ve kurulum 2 — Claude Code eklentisi ve komutlar kolayca kurulur, güncel kalır.md",
    "x": 6900,
    "y": 360,
    "duzey": 2,
@@ -278,22 +278,22 @@
    "y": 180,
    "duzey": 1,
    "kod": "",
-   "renk": "3"
+   "renk": "5"
   },
   {
    "id": "k2a0",
-   "ad": "Herkese açık sürüm",
-   "not": "yol-haritasi/alanlar/Yayın/Herkese açık sürüm.md",
+   "ad": "Herkese açık sürüm — başka biri yh'yi kurup kendi projesinde yol bulabilsin",
+   "not": "yol-haritasi/alanlar/Yayın/Herkese açık sürüm — başka biri yh'yi kurup kendi projesinde yol bulabilsin.md",
    "x": 7200,
    "y": 360,
    "duzey": 2,
    "kod": "",
-   "renk": "3"
+   "renk": "5"
   },
   {
    "id": "k2a1",
-   "ad": "Herkese açık sürüm 2",
-   "not": "yol-haritasi/alanlar/Yayın/Herkese açık sürüm 2.md",
+   "ad": "Herkese açık sürüm 2 — başka biri yh'yi kurup kendi projesinde yol bulabilsin",
+   "not": "yol-haritasi/alanlar/Yayın/Herkese açık sürüm 2 — başka biri yh'yi kurup kendi projesinde yol bulabilsin.md",
    "x": 7500,
    "y": 360,
    "duzey": 2,
@@ -302,8 +302,8 @@
   },
   {
    "id": "k2a2",
-   "ad": "Herkese açık sürüm 3",
-   "not": "yol-haritasi/alanlar/Yayın/Herkese açık sürüm 3.md",
+   "ad": "Herkese açık sürüm 3 — başka biri yh'yi kurup kendi projesinde yol bulabilsin",
+   "not": "yol-haritasi/alanlar/Yayın/Herkese açık sürüm 3 — başka biri yh'yi kurup kendi projesinde yol bulabilsin.md",
    "x": 7800,
    "y": 360,
    "duzey": 2,
@@ -436,14 +436,14 @@
  "sunum": {
   "proje": {
    "ad": "yol-haritasi",
-   "biten": 249,
+   "biten": 254,
    "toplam": 267,
-   "yuzde": 93
+   "yuzde": 95
   },
   "simdi": {
-   "kod": "MOT-KOS-35b",
-   "baslik": "Kişi sorusu en az 2 seçenek ve öneri taşır (işçi sorusu, kapı sorusu)",
-   "sade": "Her soru panelde önerilen cevapla durur.",
+   "kod": "YAY-HER-1d",
+   "baslik": "Gizlilik denetimi: yayın paketinde proje adı, kişisel yol, e-posta, kullanıcı adı yok; denetim testi yayından önce çalışır",
+   "sade": "Yayından önce kişisel bilgi sızıp sızmadığı otomatik denetlenir.",
    "kilometre": ""
   },
   "kilometreler": [],
@@ -454,8 +454,8 @@
     "alanlar": [
      {
       "kod": "MOT-BAS",
-      "ad": "Başlangıç hattı",
-      "not": "Başlangıç hattı.md",
+      "ad": "Başlangıç hattı — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak",
+      "not": "Başlangıç hattı — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak.md",
       "biten": 15,
       "toplam": 15,
       "yuzde": 100,
@@ -743,8 +743,8 @@
      },
      {
       "kod": "MOT-BAS",
-      "ad": "Başlangıç hattı 2",
-      "not": "Başlangıç hattı 2.md",
+      "ad": "Başlangıç hattı 2 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak",
+      "not": "Başlangıç hattı 2 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak.md",
       "biten": 20,
       "toplam": 20,
       "yuzde": 100,
@@ -1093,8 +1093,8 @@
      },
      {
       "kod": "MOT-BAS",
-      "ad": "Başlangıç hattı 3",
-      "not": "Başlangıç hattı 3.md",
+      "ad": "Başlangıç hattı 3 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak",
+      "not": "Başlangıç hattı 3 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak.md",
       "biten": 7,
       "toplam": 7,
       "yuzde": 100,
@@ -1220,7 +1220,7 @@
         "kod": "MOT-BAS-12",
         "id": "mot-bas-12",
         "numara": "12",
-        "baslik": "yh kapsam: ice:: yarim:… / denetim:… anahtarlı maddeler [[ice]] kaynağı olmadığı için 'kaynakta yok (kapandı)' sayılıyor; kaynagi_kapanan yalnız [[ice]] birim anahtarlarına baksın",
+        "baslik": "yh kapsam: ice:: yarim:… / denetim:… anahtarlı maddeler `[[ice]]` kaynağı olmadığı için 'kaynakta yok (kapandı)' sayılıyor; kaynagi_kapanan yalnız `[[ice]]` birim anahtarlarına baksın",
         "sade": "Kapsam kontrolü kaynağı olmayan kayıtları yanlışlıkla kapanmış saymasın.",
         "durum": "bitti",
         "havuz": false,
@@ -1236,8 +1236,8 @@
      },
      {
       "kod": "MOT-BAS",
-      "ad": "Başlangıç hattı 4",
-      "not": "Başlangıç hattı 4.md",
+      "ad": "Başlangıç hattı 4 — Fikirden soy ağacına kadar planı sırayla sorarak kurmak",
+      "not": "Başlangıç hattı 4 — Fikirden soy ağacına kadar planı sırayla sorarak kurmak.md",
       "biten": 6,
       "toplam": 6,
       "yuzde": 100,
@@ -1343,8 +1343,8 @@
      },
      {
       "kod": "MOT-BEY",
-      "ad": "Beyin ve devir",
-      "not": "Beyin ve devir.md",
+      "ad": "Beyin ve devir — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı",
+      "not": "Beyin ve devir — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı.md",
       "biten": 19,
       "toplam": 19,
       "yuzde": 100,
@@ -1711,8 +1711,8 @@
      },
      {
       "kod": "MOT-BEY",
-      "ad": "Beyin ve devir 2",
-      "not": "Beyin ve devir 2.md",
+      "ad": "Beyin ve devir 2 — Sorgulama beyni, devir kartı ve dosya yeri düzeni",
+      "not": "Beyin ve devir 2 — Sorgulama beyni, devir kartı ve dosya yeri düzeni.md",
       "biten": 5,
       "toplam": 5,
       "yuzde": 100,
@@ -1821,8 +1821,8 @@
      },
      {
       "kod": "MOT-GOR",
-      "ad": "Bilgi katmanı ve görünüm",
-      "not": "Bilgi katmanı ve görünüm.md",
+      "ad": "Bilgi katmanı ve görünüm — projeyi baştan sona görmek",
+      "not": "Bilgi katmanı ve görünüm — projeyi baştan sona görmek.md",
       "biten": 14,
       "toplam": 14,
       "yuzde": 100,
@@ -2118,8 +2118,8 @@
      },
      {
       "kod": "MOT-GOR",
-      "ad": "Bilgi katmanı ve görünüm 2",
-      "not": "Bilgi katmanı ve görünüm 2.md",
+      "ad": "Bilgi katmanı ve görünüm 2 — Projeyi baştan sona tek yerden görmek",
+      "not": "Bilgi katmanı ve görünüm 2 — Projeyi baştan sona tek yerden görmek.md",
       "biten": 12,
       "toplam": 12,
       "yuzde": 100,
@@ -2374,8 +2374,8 @@
      },
      {
       "kod": "MOT-GOR",
-      "ad": "Bilgi katmanı ve görünüm 3",
-      "not": "Bilgi katmanı ve görünüm 3.md",
+      "ad": "Bilgi katmanı ve görünüm 3 — Projeyi baştan sona tek yerden görmek",
+      "not": "Bilgi katmanı ve görünüm 3 — Projeyi baştan sona tek yerden görmek.md",
       "biten": 1,
       "toplam": 1,
       "yuzde": 100,
@@ -2401,8 +2401,8 @@
      },
      {
       "kod": "MOT-HRT",
-      "ad": "Harita",
-      "not": "Harita.md",
+      "ad": "Harita — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol",
+      "not": "Harita — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol.md",
       "biten": 19,
       "toplam": 19,
       "yuzde": 100,
@@ -2798,11 +2798,11 @@
      },
      {
       "kod": "MOT-HRT",
-      "ad": "Harita 2",
-      "not": "Harita 2.md",
-      "biten": 3,
+      "ad": "Harita 2 — Projenin her ayrıntısını tek panelde görmek nerede kaldık",
+      "not": "Harita 2 — Projenin her ayrıntısını tek panelde görmek nerede kaldık.md",
+      "biten": 4,
       "toplam": 4,
-      "yuzde": 75,
+      "yuzde": 100,
       "simdi": false,
       "maddeler": [
        {
@@ -2811,14 +2811,14 @@
         "numara": "5",
         "baslik": "Geçiş ve deneme",
         "sade": "Eski Obsidian haritası isteğe bağlı kalır, yeni harita kişiyle denenir",
-        "durum": "bekliyor",
+        "durum": "bitti",
         "havuz": false,
         "kilometre": "",
         "bagimli": [],
         "simdi": false,
-        "biten": 3,
+        "biten": 4,
         "toplam": 4,
-        "yuzde": 75,
+        "yuzde": 100,
         "alt": [
          {
           "kod": "MOT-HRT-5a",
@@ -2863,16 +2863,16 @@
           "numara": "5c",
           "baslik": "Görsel deneme: kişi haritadan nerede kaldığımızı, sıradaki işi, kendisinden bekleneni, sorunları ve hataları söyleyebiliyorsa onay",
           "sade": "Kişi haritaya bakıp her şeyi anlayabiliyorsa iş biter",
-          "durum": "karar",
+          "durum": "bitti",
           "havuz": false,
           "kilometre": "",
           "bagimli": [
            "MOT-HRT-5b"
           ],
           "simdi": false,
-          "biten": 0,
+          "biten": 1,
           "toplam": 1,
-          "yuzde": 0,
+          "yuzde": 100,
           "alt": []
          },
          {
@@ -2897,11 +2897,11 @@
      },
      {
       "kod": "MOT-HRT",
-      "ad": "Harita 3",
-      "not": "Harita 3.md",
-      "biten": 7,
+      "ad": "Harita 3 — Projenin her ayrıntısını tek panelde görmek nerede kaldık",
+      "not": "Harita 3 — Projenin her ayrıntısını tek panelde görmek nerede kaldık.md",
+      "biten": 9,
       "toplam": 9,
-      "yuzde": 77,
+      "yuzde": 100,
       "simdi": false,
       "maddeler": [
        {
@@ -2942,14 +2942,14 @@
         "numara": "8",
         "baslik": "Eksik düz Türkçe açıklamaları doldur: 240 madde ve her hat için bir amaç cümlesi",
         "sade": "Var olan bütün işlere kod bilmeyenin anlayacağı açıklama yazılır",
-        "durum": "bekliyor",
+        "durum": "bitti",
         "havuz": false,
         "kilometre": "",
         "bagimli": [],
         "simdi": false,
-        "biten": 3,
+        "biten": 4,
         "toplam": 4,
-        "yuzde": 75,
+        "yuzde": 100,
         "alt": [
          {
           "kod": "MOT-HRT-8a",
@@ -3009,16 +3009,16 @@
           "numara": "8d",
           "baslik": "Her yan dala bir amaç cümlesi, son doğrulama ve 10 örneği kişiye sorma",
           "sade": "Her iş kolunun ne için var olduğu tek cümleyle yazılır, örnekler kişiye onaylatılır",
-          "durum": "karar",
+          "durum": "bitti",
           "havuz": false,
           "kilometre": "",
           "bagimli": [
            "MOT-HRT-8c"
           ],
           "simdi": false,
-          "biten": 0,
+          "biten": 1,
           "toplam": 1,
-          "yuzde": 0,
+          "yuzde": 100,
           "alt": []
          }
         ]
@@ -3045,16 +3045,16 @@
         "numara": "10",
         "baslik": "Dosya adları Türkçe açıklamalı: alan, karar ve fikir notları işin amacıyla adlandırılır, bağlantılar bozulmaz",
         "sade": "Not dosyalarının adından ne için yazıldığı anlaşılır; kod bilmeyen de bulur",
-        "durum": "bekliyor",
+        "durum": "bitti",
         "havuz": false,
         "kilometre": "",
         "bagimli": [
          "MOT-HRT-8"
         ],
         "simdi": false,
-        "biten": 0,
+        "biten": 1,
         "toplam": 1,
-        "yuzde": 0,
+        "yuzde": 100,
         "alt": []
        },
        {
@@ -3077,8 +3077,8 @@
      },
      {
       "kod": "MOT-HRT",
-      "ad": "Harita 4",
-      "not": "Harita 4.md",
+      "ad": "Harita 4 — Projenin her ayrıntısını tek panelde görmek nerede kaldık",
+      "not": "Harita 4 — Projenin her ayrıntısını tek panelde görmek nerede kaldık.md",
       "biten": 1,
       "toplam": 1,
       "yuzde": 100,
@@ -3104,8 +3104,8 @@
      },
      {
       "kod": "MOT-KOS",
-      "ad": "Plan yürütücü",
-      "not": "Plan yürütücü.md",
+      "ad": "Plan yürütücü — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma",
+      "not": "Plan yürütücü — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma.md",
       "biten": 14,
       "toplam": 14,
       "yuzde": 100,
@@ -3372,8 +3372,8 @@
      },
      {
       "kod": "MOT-KOS",
-      "ad": "Plan yürütücü 2",
-      "not": "Plan yürütücü 2.md",
+      "ad": "Plan yürütücü 2 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma",
+      "not": "Plan yürütücü 2 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma.md",
       "biten": 10,
       "toplam": 10,
       "yuzde": 100,
@@ -3545,8 +3545,8 @@
      },
      {
       "kod": "MOT-KOS",
-      "ad": "Plan yürütücü 3",
-      "not": "Plan yürütücü 3.md",
+      "ad": "Plan yürütücü 3 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma",
+      "not": "Plan yürütücü 3 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma.md",
       "biten": 15,
       "toplam": 15,
       "yuzde": 100,
@@ -3853,8 +3853,8 @@
      },
      {
       "kod": "MOT-KOS",
-      "ad": "Plan yürütücü 4",
-      "not": "Plan yürütücü 4.md",
+      "ad": "Plan yürütücü 4 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma",
+      "not": "Plan yürütücü 4 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma.md",
       "biten": 8,
       "toplam": 8,
       "yuzde": 100,
@@ -4011,11 +4011,11 @@
      },
      {
       "kod": "MOT-KOS",
-      "ad": "Plan yürütücü 5",
-      "not": "Plan yürütücü 5.md",
-      "biten": 11,
+      "ad": "Plan yürütücü 5 — Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek",
+      "not": "Plan yürütücü 5 — Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek.md",
+      "biten": 12,
       "toplam": 12,
-      "yuzde": 91,
+      "yuzde": 100,
       "simdi": false,
       "maddeler": [
        {
@@ -4152,14 +4152,14 @@
         "numara": "32",
         "baslik": "Sürücü yazma kuyruğu: sohbet beklemez, commit yalnız maddenin dosyaları (F-0014)",
         "sade": "Gece işi sürerken de sohbetten yazılabilir, yazılar karışmaz",
-        "durum": "bekliyor",
+        "durum": "bitti",
         "havuz": false,
         "kilometre": "",
         "bagimli": [],
         "simdi": false,
-        "biten": 3,
+        "biten": 4,
         "toplam": 4,
-        "yuzde": 75,
+        "yuzde": 100,
         "alt": [
          {
           "kod": "MOT-KOS-32a",
@@ -4215,16 +4215,16 @@
           "numara": "32d",
           "baslik": "Harita ve çakışma: pano sürücünün yerini ve kuyruk sayısını gösterir; uygulanamayan yazı sorun olur (test)",
           "sade": "Haritada gece işinin nerede olduğu ve sırada bekleyen yazılar görünür",
-          "durum": "bekliyor",
+          "durum": "bitti",
           "havuz": false,
           "kilometre": "",
           "bagimli": [
            "MOT-HRT-1a"
           ],
           "simdi": false,
-          "biten": 0,
+          "biten": 1,
           "toplam": 1,
-          "yuzde": 0,
+          "yuzde": 100,
           "alt": []
          }
         ]
@@ -4233,12 +4233,12 @@
      },
      {
       "kod": "MOT-KOS",
-      "ad": "Plan yürütücü 6",
-      "not": "Plan yürütücü 6.md",
-      "biten": 5,
+      "ad": "Plan yürütücü 6 — Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek",
+      "not": "Plan yürütücü 6 — Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek.md",
+      "biten": 6,
       "toplam": 10,
-      "yuzde": 50,
-      "simdi": true,
+      "yuzde": 60,
+      "simdi": false,
       "maddeler": [
        {
         "kod": "MOT-KOS-33",
@@ -4331,10 +4331,10 @@
         "havuz": false,
         "kilometre": "",
         "bagimli": [],
-        "simdi": true,
-        "biten": 1,
+        "simdi": false,
+        "biten": 2,
         "toplam": 6,
-        "yuzde": 16,
+        "yuzde": 33,
         "alt": [
          {
           "kod": "MOT-KOS-35a",
@@ -4358,14 +4358,14 @@
           "numara": "35b",
           "baslik": "Kişi sorusu en az 2 seçenek ve öneri taşır (işçi sorusu, kapı sorusu)",
           "sade": "Her soru panelde önerilen cevapla durur.",
-          "durum": "bekliyor",
+          "durum": "bitti",
           "havuz": false,
           "kilometre": "",
           "bagimli": [],
-          "simdi": true,
-          "biten": 0,
+          "simdi": false,
+          "biten": 1,
           "toplam": 1,
-          "yuzde": 0,
+          "yuzde": 100,
           "alt": []
          },
          {
@@ -4438,8 +4438,8 @@
      },
      {
       "kod": "MOT-AG",
-      "ad": "Sinir ağı",
-      "not": "Sinir ağı.md",
+      "ad": "Sinir ağı — Bir iş bitince bütün notlar ve durum dosyaları senkron; madde",
+      "not": "Sinir ağı — Bir iş bitince bütün notlar ve durum dosyaları senkron; madde.md",
       "biten": 7,
       "toplam": 7,
       "yuzde": 100,
@@ -4578,8 +4578,8 @@
      },
      {
       "kod": "MOT-SRG",
-      "ad": "Sorgu",
-      "not": "Sorgu.md",
+      "ad": "Sorgu — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor",
+      "not": "Sorgu — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor.md",
       "biten": 8,
       "toplam": 8,
       "yuzde": 100,
@@ -4734,8 +4734,8 @@
      },
      {
       "kod": "MOT-CEK",
-      "ad": "Çekirdek",
-      "not": "Çekirdek.md",
+      "ad": "Çekirdek — motorun çekirdeği",
+      "not": "Çekirdek — motorun çekirdeği.md",
       "biten": 11,
       "toplam": 11,
       "yuzde": 100,
@@ -4921,8 +4921,8 @@
      },
      {
       "kod": "EKL-KUR",
-      "ad": "Eklenti ve kurulum",
-      "not": "Eklenti ve kurulum.md",
+      "ad": "Eklenti ve kurulum — Claude Code eklentisi, yh, kancalar, projeme kur",
+      "not": "Eklenti ve kurulum — Claude Code eklentisi, yh, kancalar, projeme kur.md",
       "biten": 15,
       "toplam": 15,
       "yuzde": 100,
@@ -5231,8 +5231,8 @@
      },
      {
       "kod": "EKL-KUR",
-      "ad": "Eklenti ve kurulum 2",
-      "not": "Eklenti ve kurulum 2.md",
+      "ad": "Eklenti ve kurulum 2 — Claude Code eklentisi ve komutlar kolayca kurulur, güncel kalır",
+      "not": "Eklenti ve kurulum 2 — Claude Code eklentisi ve komutlar kolayca kurulur, güncel kalır.md",
       "biten": 1,
       "toplam": 1,
       "yuzde": 100,
@@ -5258,12 +5258,12 @@
      },
      {
       "kod": "YAY-HER",
-      "ad": "Herkese açık sürüm",
-      "not": "Herkese açık sürüm.md",
+      "ad": "Herkese açık sürüm — başka biri yh'yi kurup kendi projesinde yol bulabilsin",
+      "not": "Herkese açık sürüm — başka biri yh'yi kurup kendi projesinde yol bulabilsin.md",
       "biten": 2,
       "toplam": 11,
       "yuzde": 18,
-      "simdi": false,
+      "simdi": true,
       "maddeler": [
        {
         "kod": "YAY-HER-1",
@@ -5278,7 +5278,7 @@
          "MOT-BAS-1",
          "MOT-HRT-5"
         ],
-        "simdi": false,
+        "simdi": true,
         "biten": 2,
         "toplam": 11,
         "yuzde": 18,
@@ -5341,7 +5341,7 @@
           "havuz": false,
           "kilometre": "",
           "bagimli": [],
-          "simdi": false,
+          "simdi": true,
           "biten": 0,
           "toplam": 1,
           "yuzde": 0,
@@ -5511,8 +5511,8 @@
      },
      {
       "kod": "YAY-HER",
-      "ad": "Herkese açık sürüm 2",
-      "not": "Herkese açık sürüm 2.md",
+      "ad": "Herkese açık sürüm 2 — başka biri yh'yi kurup kendi projesinde yol bulabilsin",
+      "not": "Herkese açık sürüm 2 — başka biri yh'yi kurup kendi projesinde yol bulabilsin.md",
       "biten": 9,
       "toplam": 9,
       "yuzde": 100,
@@ -5686,8 +5686,8 @@
      },
      {
       "kod": "YAY-HER",
-      "ad": "Herkese açık sürüm 3",
-      "not": "Herkese açık sürüm 3.md",
+      "ad": "Herkese açık sürüm 3 — başka biri yh'yi kurup kendi projesinde yol bulabilsin",
+      "not": "Herkese açık sürüm 3 — başka biri yh'yi kurup kendi projesinde yol bulabilsin.md",
       "biten": 4,
       "toplam": 4,
       "yuzde": 100,
@@ -5763,9 +5763,9 @@
       ]
      }
     ],
-    "biten": 249,
+    "biten": 254,
     "toplam": 267,
-    "yuzde": 93,
+    "yuzde": 95,
     "simdi": true
    }
   ]

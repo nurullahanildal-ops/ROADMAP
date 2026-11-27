@@ -1,0 +1,76 @@
+---
+tur: alan
+kategori: "[[Motor]]"
+kod: MOT-KOS
+---
+# Plan yürütücü (5. parça)
+
+Amaç: Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek.
+
+- [x] **26** kos kaydet yazma sınırı motorun kendi önbelleğini (.yolharitasi/onbellek/*.json) alt ajan yazması sayıyor; kapanmış maddeye TEKRAR (opus) veriyor [id:: mot-kos-26] ^mot-kos-26
+  - boyut:: S
+  - bulundu:: mot-kos-1i
+  - kanit:: test 425/425, ruff+mypy temiz / dosya: motor/yolharitasi/kos.py (DENETIM_DISI'ye .yolharitasi/), tests/test_kos.py yeni test
+  - sade:: Motorun kendi önbelleği alt ajan yazısı sayılmaz, biten iş tekrar verilmez.
+- [x] **27** kos durum zincirde bağlamı ve madde ölçümünü okuyamıyor ('bağlam bilinmiyor', 'ölçülemedi'): %70 eşiği fiilen çalışmıyor [id:: mot-kos-27] ^mot-kos-27
+  - boyut:: M
+  - bulundu:: mot-kos-1i
+  - kanit:: test 426/426, ruff+mypy temiz / dosya: motor/yolharitasi/devir.py (transcript_yolu: kök slug'ında yoksa oturum kimliğiyle ~/.claude*/projects/*/ ara), tests/test_kos.py yeni test. Not: bu oturumda bağlam %42 ve ölçüm okunuyordu; hata yalnız oturum başka kökte/hesapta açılınca (örnek proje) çıkıyordu
+  - bulunan:: 1/1
+  - sade:: Zincirde bağlam ve iş ölçümü okunur, doluluk eşiği gerçekten çalışır.
+- [x] **28** context-mode kancası alt ajan istemini değiştiriyor: blok isteme önceden konunca ilk çağrı geçiyor ama ana sohbete madde başına ~4 KB ekleniyor; reference/kos.md'ye yaz ya da kancayı alt ajanda kapat [id:: mot-kos-28] ^mot-kos-28
+  - boyut:: S
+  - bulundu:: mot-kos-1i
+  - kanit:: test 426/426, ruff+mypy temiz / dosya: skills/yh/reference/kos.md (yeni bölüm: [ctx:atla] ilk satır, kalan ~4 KB maliyet, kanca kapatma kişiye ait); kos.py:1292 zaten [ctx:atla] ilk satır, testli (test_kos.py:197)
+  - sade:: Eklentinin alt ajan istemini değiştirmesi ana sohbeti şişirmesin diye çözülür.
+- [x] **29** kos sonraki --grupla N CLI bayrağı (cli.py) + kos.md ve yh-kos.md GRUP akış metni [id:: mot-kos-29] ^mot-kos-29
+  - bulundu:: mot-kos-7
+  - kanit:: test 427/427 OK (yeni KosGrupBayragiTesti), ruff+mypy temiz; dosya: motor/yolharitasi/cli.py, skills/yh/reference/kos.md, commands/yh-kos.md, tests/test_kos.py
+  - sade:: Birkaç küçük işi tek paket yapma seçeneği komut satırından da kullanılır.
+- [x] **30** Tek zincir kilidi: sürücü ya da başka hesap zinciri sürerken kos sonraki DUR verir (iki hesap aynı işi yapmasın) [id:: mot-kos-30] ^mot-kos-30
+  - boyut:: S
+  - bulundu:: mot-kos-27
+  - kanit:: test 59/59 OK (test_kos + bekci + kasa_temiz; yeni test_tek_zincir_kilidi); ruff+mypy temiz; canlı ölçüm: yaşayan sürücü pid 60892 varken kos sonraki 1 kez DUR verdi; dosya: motor/yolharitasi/kos.py
+  - bulunan:: 1/1
+  - sade:: Zincir bir yerde sürerken ikinci bir zincir başlamaz, iki hesap aynı işi yapmaz.
+- [x] **31** Aynı hesapta ikinci sohbet kilidi (oturum kimliği) + yazma kancası: zincir başka yerde sürerken Edit/Write reddedilir [id:: mot-kos-31] ^mot-kos-31
+  - boyut:: S
+  - efor:: sonnet-medium
+  - bulundu:: mot-kos-30
+  - kanit:: test 422/422 OK (test_dogrula hariç: sürücünün yarım MOT-KOS-16 işi, satır 73 sözdizimi); yeni test_ayni_hesapta_ikinci_sohbet_kilitli + test_yazma_kancasi; ölçüm: canlı kanca 1 deny (yaşayan pid), kayıt yokken 0 çıktı; ruff+mypy temiz; dosya: motor/yolharitasi/kanca.py
+  - sade:: Zincir başka yerde sürerken aynı hesaptaki ikinci sohbet dosya yazamaz.
+- [x] **8** Kişi yokken onay: context-mode Agent istemini değiştiriyor, auto mod ilk çağrıyı onaylamıyor. Yerel eklenti yaması ([ctx:atla]) eklenti güncellemesinde kaybolur; yh saglik denetlesin [id:: mot-kos-8] ^mot-kos-8
+  - kabul:: saglik yamanın yokluğunu uyarı olarak bildirir; testli
+  - dosyalar:: motor/yolharitasi/saglik.py
+  - kanit:: saglik.ctx_yamasi(): context-mode routing.mjs'te [ctx:atla] yoksa uyarı; eklenti yoksa sessiz; saglik()e bağlı. test_eklenti.test_ctx_yamasi_denetimi; test 430/430, ruff+mypy temiz
+  - sade:: Kişi yokken onay istemeyen kurulum denetlenir, bozulursa sağlık denetimi uyarır.
+- [x] **9** Bağlam ölçümü abartılı: Stop kancası transcript JSONL baytını (meta + kanca yükü dahil) bağlam sayıyor; ince orkestratör %86 görünüp erken DUR alıyor [id:: mot-kos-9] ^mot-kos-9
+  - kabul:: ölçüm son assistant iletisinin usage (input + cache) tokenından; testli
+  - dosyalar:: motor/yolharitasi/katman.py,motor/yolharitasi/kanca.py
+  - bulundu:: [[Başlangıç hattı — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-1m|MOT-BAS-1m]]
+  - kanit:: test 2/2 tests.test_eklenti+test_kanca: bağlam son assistant usage'tan, 1.5MB transcript %10; ruff+mypy temiz
+  - sade:: Bağlam doluluğu abartılmaz, böylece zincir gereksiz yere erken durmaz.
+- [x] **32** Sürücü yazma kuyruğu: sohbet beklemez, commit yalnız maddenin dosyaları (F-0014) [id:: mot-kos-32] ^mot-kos-32
+  - kaynak:: [[F-0014 Sürücü yazma kuyruğu sohbet beklemez, commit yalnız maddenin dosyaları]]
+  - sade:: Gece işi sürerken de sohbetten yazılabilir, yazılar karışmaz
+  - efor:: sonnet-medium
+  - [x] **32a** İşçi yazı kaydı ve commit sınırı: sürücü ortamında yazma kancası işçinin yollarını kaydeder; madde commit'i yalnız bunları alır; kayıt yoksa fark yöntemi (test) [id:: mot-kos-32a] ^mot-kos-32a
+    - kaynak:: [[F-0014 Sürücü yazma kuyruğu sohbet beklemez, commit yalnız maddenin dosyaları]]
+    - sade:: Gece işinin kaydı yalnız o işin dosyalarını içerir
+    - efor:: sonnet-medium
+    - kanit:: test 1/1 tests.test_kos.test_sur_commit_yalniz_isci_yazi_kaydi: kanca yazma YH_KOS_SURUCU'da yolu kos_yazi.json'a kaydeder, madde_commit yalniz kayit∩fark, dis dosya girmez, kayit yoksa fark yontemi; tum 633 test, ruff, mypy temiz
+  - [x] **32b** Yazma kuyruğu: sürücü canlıyken yh yazıları kuyruğa girer; madde arasında ve bitişte sırayla uygulanır; olay yazılır (test) [id:: mot-kos-32b] ^mot-kos-32b
+    - kaynak:: [[F-0014 Sürücü yazma kuyruğu sohbet beklemez, commit yalnız maddenin dosyaları]]
+    - sade:: Gece işi sürerken verilen kararlar sıraya girer, sonra uygulanır
+    - efor:: sonnet-medium
+    - kanit:: test 641/641 (yeni tests/test_kos_kuyruk.py 7 test: kuyruğa alma, sıralı uygulama, olay, hatalı yazı, madde arası+bitiş); ruff ve mypy temiz
+  - [x] **32c** Sohbet kancası: fikir ve karar yolları engellenmez, kuyruğa alınır ve kişiye söylenir; kod dosyasında engel sürer (test) [id:: mot-kos-32c] ^mot-kos-32c
+    - kaynak:: [[F-0014 Sürücü yazma kuyruğu sohbet beklemez, commit yalnız maddenin dosyaları]]
+    - sade:: Kişi beklemez, yazısının sıraya alındığını görür
+    - efor:: sonnet-medium
+    - kanit:: test 642/642 (yeni test_kos_kuyruk.test_sohbet_kancasi_fikir_karar_gecer_kod_engellenir: sürücü canlıyken fikir/karar yolu engellenmez, kos_kuyruk_ekle olayı + systemMessage; kod ve alan notu deny sürer); ruff ve mypy temiz
+  - [x] **32d** Harita ve çakışma: pano sürücünün yerini ve kuyruk sayısını gösterir; uygulanamayan yazı sorun olur (test) [id:: mot-kos-32d] [dependsOn:: mot-hrt-1a] ^mot-kos-32d
+    - kaynak:: [[F-0014 Sürücü yazma kuyruğu sohbet beklemez, commit yalnız maddenin dosyaları]]
+    - sade:: Haritada gece işinin nerede olduğu ve sırada bekleyen yazılar görünür
+    - efor:: sonnet-medium
+    - kanit:: test 664/664 (yeni test_kos_kuyruk: pano surucu {canli, madde, bekleyen, hatali}; uygulanamayan yazı yürüyen maddeye borç sorunu açar, madde yokken yalnız olay); kokpit.js sürücü yeri + sıra + uygulanamayan satırı; ruff ve mypy temiz

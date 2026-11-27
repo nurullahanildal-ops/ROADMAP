@@ -45,6 +45,10 @@ function kaldik(p) {
   var c = p.commitlenmemis;
   if (c && c.sayi) g += '<p class="sade">Commit\'lenmemiş: ' + esc(c.sayi) + " dosya" +
     (c.sahipsiz && c.sahipsiz.length ? ", sahipsiz " + esc(c.sahipsiz.length) : "") + "</p>";
+  var u = p.surucu;
+  if (u && u.canli) g += '<p class="sade">Gece sürücüsü çalışıyor' + (u.madde ? ": " + esc(u.madde) : "") +
+    (u.bekleyen ? ", sırada " + esc(u.bekleyen) + " yazı" : "") + "</p>";
+  if (u && u.hatali) g += '<p class="sade">Uygulanamayan yazı: ' + esc(u.hatali) + " (sorun açıldı)</p>";
   return kutu("kaldik", "Nerede kaldık", g);
 }
 

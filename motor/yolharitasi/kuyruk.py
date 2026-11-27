@@ -121,3 +121,23 @@ def _hataliya(ayar: Ayar, yol: Path, neden: str) -> None:
         hedef.mkdir(parents=True, exist_ok=True)
         os.replace(yol, hedef / yol.name)
     olay.yaz(ayar.durum_dizini, "kos_kuyruk_hata", dosya=yol.name, neden=neden)
+    _sorun_ac(ayar, yol.name, neden)
+
+
+def _sorun_ac(ayar: Ayar, dosya: str, neden: str) -> None:
+    """Uygulanamayan yazı kaybolmasın (MOT-KOS-32d): yürüyen maddeye `borc` sorunu açılır (madde engellenmez, çözüm
+    maddesi eklenmez). Yürüyen madde yoksa ya da sorun açılamazsa yalnız olay kalır; kuyruk durmaz."""
+    from . import islem, kos
+
+    m = kos.canli_oku(ayar).get("madde")
+    kod = str(m.get("kod", "")) if isinstance(m, dict) else ""
+    if not kod:
+        return
+    with contextlib.suppress(Exception):
+        islem.sorun(ayar, kod, f"Kuyruk yazısı uygulanamadı: {dosya}", "borc", belirti=neden, kanit=f"kuyruk/hatali/{dosya}")
+
+
+def sayilar(ayar: Ayar) -> dict[str, int]:
+    """Pano için: sırada bekleyen ve uygulanamayıp `hatali/`ya düşen yazı sayısı."""
+    h = dizin(ayar) / HATALI_DIZINI
+    return {"bekleyen": len(bekleyen(ayar)), "hatali": len(list(h.glob("*.json"))) if h.is_dir() else 0}

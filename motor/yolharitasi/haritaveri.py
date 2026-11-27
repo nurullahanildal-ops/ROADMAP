@@ -381,6 +381,21 @@ def pano(ayar: Ayar, h: Harita, otomatik: bool = False) -> dict[str, Any]:
         "siradaki": [_madde(h, x) for x in sirala(h, otomatik) if x.kutu != "/"][:SIRADAKI],
         "kisiden": _kisiden(h, otomatik),
         "bitis": _bitis(ayar, h),
+        "surucu": _surucu(ayar),
+    }
+
+
+def _surucu(ayar: Ayar) -> dict[str, Any]:
+    """Gece sürücüsü (MOT-KOS-32d): canlı mı, hangi maddede, kuyrukta kaç yazı bekliyor / uygulanamadı. Yan etkisiz."""
+    from . import kos, kuyruk  # geç içe aktarma: kos ağır
+
+    v = kos.canli_oku(ayar)
+    m = v.get("madde")
+    canli = isinstance(v.get("surucu"), dict) and kos.canli_bayat(ayar) is None
+    return {
+        "canli": canli,
+        "madde": str(m.get("kod", "")) if canli and isinstance(m, dict) else "",
+        **kuyruk.sayilar(ayar),
     }
 
 
