@@ -436,14 +436,14 @@
  "sunum": {
   "proje": {
    "ad": "yol-haritasi",
-   "biten": 247,
+   "biten": 249,
    "toplam": 267,
-   "yuzde": 92
+   "yuzde": 93
   },
   "simdi": {
-   "kod": "MOT-KOS-34c",
-   "baslik": "Cevaptan sonra madde değiştiyse ön cevap bayat sayılır, yeniden sorulur",
-   "sade": "Madde değişirse eski cevap yeniden sorulur.",
+   "kod": "MOT-KOS-35b",
+   "baslik": "Kişi sorusu en az 2 seçenek ve öneri taşır (işçi sorusu, kapı sorusu)",
+   "sade": "Her soru panelde önerilen cevapla durur.",
    "kilometre": ""
   },
   "kilometreler": [],
@@ -4235,9 +4235,9 @@
       "kod": "MOT-KOS",
       "ad": "Plan yürütücü 6",
       "not": "Plan yürütücü 6.md",
-      "biten": 3,
+      "biten": 5,
       "toplam": 10,
-      "yuzde": 30,
+      "yuzde": 50,
       "simdi": true,
       "maddeler": [
        {
@@ -4262,14 +4262,14 @@
         "numara": "34",
         "baslik": "Önceden cevaplama: sıradaki işlerin kişi kapıları panelde sırası gelmeden cevaplanır",
         "sade": "",
-        "durum": "bekliyor",
+        "durum": "bitti",
         "havuz": false,
         "kilometre": "",
         "bagimli": [],
-        "simdi": true,
-        "biten": 2,
+        "simdi": false,
+        "biten": 3,
         "toplam": 3,
-        "yuzde": 66,
+        "yuzde": 100,
         "alt": [
          {
           "kod": "MOT-KOS-34a",
@@ -4309,14 +4309,14 @@
           "numara": "34c",
           "baslik": "Cevaptan sonra madde değiştiyse ön cevap bayat sayılır, yeniden sorulur",
           "sade": "Madde değişirse eski cevap yeniden sorulur.",
-          "durum": "bekliyor",
+          "durum": "bitti",
           "havuz": false,
           "kilometre": "",
           "bagimli": [],
-          "simdi": true,
-          "biten": 0,
+          "simdi": false,
+          "biten": 1,
           "toplam": 1,
-          "yuzde": 0,
+          "yuzde": 100,
           "alt": []
          }
         ]
@@ -4331,10 +4331,10 @@
         "havuz": false,
         "kilometre": "",
         "bagimli": [],
-        "simdi": false,
-        "biten": 0,
+        "simdi": true,
+        "biten": 1,
         "toplam": 6,
-        "yuzde": 0,
+        "yuzde": 16,
         "alt": [
          {
           "kod": "MOT-KOS-35a",
@@ -4342,14 +4342,14 @@
           "numara": "35a",
           "baslik": "Sohbet koşusu soruda ve kişi kapısında durmaz; askiya_al yalnız yürüyen maddeyi korur",
           "sade": "Koşu soru gelince durmaz, başka işe geçer.",
-          "durum": "bekliyor",
+          "durum": "bitti",
           "havuz": false,
           "kilometre": "",
           "bagimli": [],
           "simdi": false,
-          "biten": 0,
+          "biten": 1,
           "toplam": 1,
-          "yuzde": 0,
+          "yuzde": 100,
           "alt": []
          },
          {
@@ -4362,7 +4362,7 @@
           "havuz": false,
           "kilometre": "",
           "bagimli": [],
-          "simdi": false,
+          "simdi": true,
           "biten": 0,
           "toplam": 1,
           "yuzde": 0,
@@ -5763,9 +5763,9 @@
       ]
      }
     ],
-    "biten": 247,
+    "biten": 249,
     "toplam": 267,
-    "yuzde": 92,
+    "yuzde": 93,
     "simdi": true
    }
   ]

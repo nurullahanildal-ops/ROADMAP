@@ -1942,3 +1942,21 @@
 {"zaman": "2026-11-27T23:51:33+03:00", "olay": "basla", "id": "mot-kos-34b", "zorla": null, "oturum": null}
 {"zaman": "2026-11-27T23:54:21+03:00", "olay": "bitti", "id": "mot-kos-34b", "kanit": "test: 646/646 OK (yeni test_onden_cevap_suzgec_cevap_verir_kapi_acilir, test_onden_ret_kapiyi_acmaz); ruff, mypy temiz; suzgec.onden_yaz/onden_uygula, yh cevap --onden, kos.py sonraki başında onden_uygula, panel Önceden düğmesi tur=onden", "tur": ["test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
 {"zaman": "2026-11-27T23:54:25+03:00", "olay": "kos_kaydet", "id": "mot-kos-34b", "sonuc": "tamam", "ozet": "durum: bitti", "arac": 21, "token": 728013}
+{"zaman": "2026-11-27T23:54:25+03:00", "olay": "kos_commit", "id": "mot-kos-34b", "sha": "e21eeb2", "dosya": 18}
+{"zaman": "2026-11-27T23:54:25+03:00", "olay": "kos_sur_tur", "id": "mot-kos-34b", "sonuc": "TAMAM"}
+{"zaman": "2026-11-27T23:54:25+03:00", "olay": "kos_sur_bitti", "neden": "motor kodu değişti: sürücü yeni süreçte yeniden başlıyor"}
+{"zaman": "2026-11-27T23:54:25+03:00", "olay": "kos_devret", "pid": 15612, "azami": 70}
+{"zaman": "2026-11-27T23:54:25+03:00", "olay": "kos_sur_basla"}
+{"zaman": "2026-11-27T23:54:25+03:00", "olay": "basla", "id": "mot-kos-34c", "zorla": null, "oturum": null}
+{"zaman": "2026-11-27T23:56:57+03:00", "olay": "bitti", "id": "mot-kos-34c", "kanit": "suzgec.madde_imza/onden_bayat: ön cevap karara imza yazılır; madde değişince onceki_karar ve onden_uygula atlar, yeniden sorulur. test_suzgec yeni test; 647 test OK, ruff+mypy temiz", "tur": ["test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-27T23:56:57+03:00", "olay": "otomatik_bitti", "id": "mot-kos-34"}
+{"zaman": "2026-11-27T23:57:01+03:00", "olay": "kos_kaydet", "id": "mot-kos-34c", "sonuc": "tamam", "ozet": "durum: bitti", "arac": 20, "token": 697949}
+{"zaman": "2026-11-27T23:57:01+03:00", "olay": "kos_commit", "id": "mot-kos-34c", "sha": "3f1c272", "dosya": 1}
+{"zaman": "2026-11-27T23:57:01+03:00", "olay": "kos_sur_tur", "id": "mot-kos-34c", "sonuc": "TAMAM"}
+{"zaman": "2026-11-27T23:57:01+03:00", "olay": "kos_sur_bitti", "neden": "motor kodu değişti: sürücü yeni süreçte yeniden başlıyor"}
+{"zaman": "2026-11-27T23:57:01+03:00", "olay": "kos_devret", "pid": 20332, "azami": 69}
+{"zaman": "2026-11-27T23:57:01+03:00", "olay": "kos_sur_basla"}
+{"zaman": "2026-11-27T23:57:01+03:00", "olay": "basla", "id": "mot-kos-35a", "zorla": null, "oturum": null}
+{"zaman": "2026-11-28T00:00:23+03:00", "olay": "bitti_reddi", "id": "mot-kos-35a", "neden": "kanıt tanınmadı: commit SHA, `test N/N`, `ölçüm ... sayı`, `dosya: yol`, `fikir: F-NNNN` ya da `kişi: ...` gerekir"}
+{"zaman": "2026-11-28T00:00:26+03:00", "olay": "bitti", "id": "mot-kos-35a", "kanit": "test 647/647", "tur": ["test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-28T00:00:29+03:00", "olay": "kos_kaydet", "id": "mot-kos-35a", "sonuc": "tamam", "ozet": "durum: bitti", "arac": 9, "token": 256946}

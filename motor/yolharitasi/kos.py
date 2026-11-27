@@ -821,15 +821,14 @@ KISI_KAPILARI = ("kapı: kişi", "kapı: korunan yol")
 
 
 def askiya_al(ayar: Ayar) -> list[str]:
-    """Gözetimsiz kip: yalnız kişi / korunan yol / kişi kategorisi kapısında bekleyen hazır maddeler `[?]` olur (soru
-    kişiye, sabah `yh sor bekleyen_sorular`). Cevaplanmış (`karar::`) madde yeniden sorulmaz. Dönüş: askıya alınan kodlar."""
+    """Koşu (sohbet de gece de) soruda durmaz: kişi / korunan yol / kişi kategorisi kapısında bekleyen hazır maddeler
+    `[?]` olur (soru kişiye, sabah `yh sor bekleyen_sorular`). Yürüyen `[/]` madde korunur. Cevaplanmış (`karar::`)
+    madde yeniden sorulmaz. Dönüş: askıya alınan kodlar."""
     from . import islem
     from .sira import bekleme_nedeni, kapi
 
     h = Harita.yukle(ayar)
-    if any(m.kutu == "/" and m.yaprak for m in h.maddeler.values()):
-        return []
-    adaylar = []
+    adaylar = []  # yürüyen `[/]` madde aday olamaz (kutu " " şart): askıya yalnız o korunur, öbürleri alınır
     for m in h.maddeler.values():
         if m.kutu != " " or m.deger("karar") or bekleme_nedeni(h, m, otomatik=True, kapilar=False) is not None:
             continue
@@ -878,8 +877,7 @@ def sonraki(
     bag = baglam_oku(ayar) if baglam_denetle else None  # sürücü: her madde yeni oturum, ana sohbetin bağlamı ilgisiz
     if bag is not None and bag >= esik(ayar):
         return f"DEVRET bağlam %{bag} ≥ %{esik(ayar)}: yh kos devret (gece sürücüsü ayrı süreçte, her madde yeni oturum)"
-    if gozetimsiz:
-        askiya_al(ayar)
+    askiya_al(ayar)  # MOT-KOS-35a: sohbet koşusu da kişi kapısında durmaz; `gozetimsiz` yalnız eski imza
     from . import suzgec
 
     suzgec.onden_uygula(ayar)  # MOT-KOS-34b: ön cevaplı kişi kapıları süzgeçten CEVAP alır, madde beklemeye düşmez

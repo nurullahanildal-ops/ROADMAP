@@ -103,7 +103,7 @@ class KosTesti(KasaTesti):
         kos.sonraki(self.ayar)
         suz(self.ayar, "Çıktı biçimi ne olsun?", self.kod(self.bir), ["json", "metin"], "json", geri_donussuz=True)
         self.assertIn("soru bekliyor", kos.kaydet(self.ayar, self.bir, "durum: soru"))
-        self.assertIn("kişi: 1 soru bekliyor", kos.sonraki(self.ayar))
+        self.assertIn("kişi: 2 soru bekliyor", kos.sonraki(self.ayar))
         from yolharitasi.suzgec import cevap
 
         cevap(self.ayar, self.bir, "json")
@@ -400,7 +400,7 @@ class KosTesti(KasaTesti):
     def test_gozetimsiz_kapili_maddeyi_sorar_digerine_gecer(self) -> None:
         normal = kos.sonraki(self.ayar, baslat=False)
         self.assertTrue(normal.startswith(f"PAKET {self.kod(self.bir)}"), "kapılı madde zaten atlanır")
-        self.assertEqual(self.harita().madde(self.kisi).kutu, " ", "gözetimli kip [?] yazmaz")
+        self.assertEqual(self.harita().madde(self.kisi).kutu, "?", "sohbet koşusu da kişi kapısını askıya alır")
         p = kos.sonraki(self.ayar, gozetimsiz=True)
         self.assertTrue(p.startswith(f"PAKET {self.kod(self.bir)}"), p)
         self.assertEqual(self.harita().madde(self.kisi).kutu, "?")

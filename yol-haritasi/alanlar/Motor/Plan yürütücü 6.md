@@ -15,7 +15,7 @@ Amaç: Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek.
   - sade:: Gece sürücüsü çalışırken bile projenin dışındaki geçici dosyalara yazılabilmeli
   - kaynak:: [[F-0014 Sürücü yazma kuyruğu sohbet beklemez, commit yalnı]]
   - kanit:: test: tests.test_kos 70/70 OK (yeni test_yazma_kancasi_kok_disi_gecer: kök içi + göreli ret, kök dışı geçer); ruff, mypy temiz; motor/yolharitasi/kanca.py _kok_disi
-- [ ] **34** Önceden cevaplama: sıradaki işlerin kişi kapıları panelde sırası gelmeden cevaplanır [id:: mot-kos-34] ^mot-kos-34
+- [x] **34** Önceden cevaplama: sıradaki işlerin kişi kapıları panelde sırası gelmeden cevaplanır [id:: mot-kos-34] ^mot-kos-34
   - kaynak:: [[F-0016 Soruları önceden cevapla sıradaki işlerin kişi kap]]
   - efor:: sonnet-medium
   - [x] **34a** Panel Sorular sıradaki işlerin kişi kapılarını ve olası sorularını öneri cevaplı listeler [id:: mot-kos-34a] ^mot-kos-34a
@@ -28,17 +28,19 @@ Amaç: Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek.
     - sade:: Önceden verilen cevap sırası gelince kullanılır.
     - efor:: sonnet-medium
     - kanit:: test: 646/646 OK (yeni test_onden_cevap_suzgec_cevap_verir_kapi_acilir, test_onden_ret_kapiyi_acmaz); ruff, mypy temiz; suzgec.onden_yaz/onden_uygula, yh cevap --onden, kos.py sonraki başında onden_uygula, panel Önceden düğmesi tur=onden
-  - [ ] **34c** Cevaptan sonra madde değiştiyse ön cevap bayat sayılır, yeniden sorulur [id:: mot-kos-34c] ^mot-kos-34c
+  - [x] **34c** Cevaptan sonra madde değiştiyse ön cevap bayat sayılır, yeniden sorulur [id:: mot-kos-34c] ^mot-kos-34c
     - kaynak:: [[F-0016 Soruları önceden cevapla sıradaki işlerin kişi kap]]
     - sade:: Madde değişirse eski cevap yeniden sorulur.
     - efor:: sonnet-medium
+    - kanit:: suzgec.madde_imza/onden_bayat: ön cevap karara imza yazılır; madde değişince onceki_karar ve onden_uygula atlar, yeniden sorulur. test_suzgec yeni test; 647 test OK, ruff+mypy temiz
 - [ ] **35** Soruda atla, sür, cevapla geri ekle [id:: mot-kos-35] ^mot-kos-35
   - kaynak:: [[F-0016 Soruları önceden cevapla sıradaki işlerin kişi kap]]
   - efor:: sonnet-medium
-  - [ ] **35a** Sohbet koşusu soruda ve kişi kapısında durmaz; askiya_al yalnız yürüyen maddeyi korur [id:: mot-kos-35a] ^mot-kos-35a
+  - [x] **35a** Sohbet koşusu soruda ve kişi kapısında durmaz; askiya_al yalnız yürüyen maddeyi korur [id:: mot-kos-35a] ^mot-kos-35a
     - kaynak:: [[F-0016 Soruları önceden cevapla sıradaki işlerin kişi kap]]
     - sade:: Koşu soru gelince durmaz, başka işe geçer.
     - efor:: sonnet-medium
+    - kanit:: test 647/647
   - [ ] **35b** Kişi sorusu en az 2 seçenek ve öneri taşır (işçi sorusu, kapı sorusu) [id:: mot-kos-35b] ^mot-kos-35b
     - kaynak:: [[F-0016 Soruları önceden cevapla sıradaki işlerin kişi kap]]
     - sade:: Her soru panelde önerilen cevapla durur.
