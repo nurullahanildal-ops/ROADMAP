@@ -1263,11 +1263,41 @@ def madde_commit(ayar: Ayar, m: Madde, yollar: list[str]) -> str | None:
 def sur(ayar: Ayar, *args: Any, **kw: Any) -> str:
     """Gece sürücüsü (`_sur`); `[kos] hesaplar` varsa limit kaydı da seçili hesabın etiketiyle tutulsun diye
     `CLAUDE_CONFIG_DIR` süreç boyunca o hesaba ayarlanır."""
+    ses = kw.pop("uyku_engeli_cagri", None)
     hesap = hesap_sec(ayar)
-    if hesap is None:
-        return _sur(ayar, *args, **kw)
-    with _ortam_gecici("CLAUDE_CONFIG_DIR", str(hesap)):
-        return _sur(ayar, *args, **kw)
+    with uyku_engeli(ses):
+        if hesap is None:
+            return _sur(ayar, *args, **kw)
+        with _ortam_gecici("CLAUDE_CONFIG_DIR", str(hesap)):
+            return _sur(ayar, *args, **kw)
+
+
+_ES_CONTINUOUS = 0x80000000
+_ES_SYSTEM_REQUIRED = 0x00000001
+
+
+def _durum_ayarla(bayrak: int) -> int:
+    """Windows `SetThreadExecutionState`; başka sistemde ya da hata olursa 0 döner, iş durmaz."""
+    if sys.platform != "win32":
+        return 0
+    try:
+        import ctypes
+
+        return int(ctypes.windll.kernel32.SetThreadExecutionState(bayrak))
+    except Exception:  # noqa: BLE001
+        return 0
+
+
+@contextlib.contextmanager
+def uyku_engeli(cagri: Callable[[int], int] | None = None) -> Iterator[None]:
+    """`kos sur` boyunca sistem uykusunu engeller, çıkışta (hata dahil) bırakır (MOT-KOS-20d).
+    `cagri` testte sahte çağrıdır; boşsa gerçek Windows çağrısı."""
+    cagri = cagri or _durum_ayarla
+    cagri(_ES_CONTINUOUS | _ES_SYSTEM_REQUIRED)
+    try:
+        yield
+    finally:
+        cagri(_ES_CONTINUOUS)
 
 
 @contextlib.contextmanager

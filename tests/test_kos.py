@@ -500,6 +500,28 @@ class KosTesti(KasaTesti):
         self.assertEqual(set(veri["hesaplar"]), set(r))
         self.assertEqual(kos.limit_tazele(ayar, 6.0, lambda d: "çıktı yok"), {}, "okunamayan hesap eski kaydı bozmaz")
 
+    def test_uyku_engeli_sur_boyunca_acik_sonra_birakilir(self) -> None:
+        bayraklar: list[int] = []
+
+        def sahte(b: int) -> int:
+            bayraklar.append(b)
+            return 1
+
+        with self.assertRaises(RuntimeError), kos.uyku_engeli(sahte):
+            self.assertEqual(bayraklar, [0x80000001])
+            raise RuntimeError("tur patladı")
+        self.assertEqual(bayraklar, [0x80000001, 0x80000000], "hatada da bırakılır")
+
+    def test_sur_uyku_engelini_sarar(self) -> None:
+        bayraklar: list[int] = []
+        def sahte(b: int) -> int:
+            bayraklar.append(b)
+            return 1
+
+        kos.sur(self.ayar, calistir=lambda *a: (0, "durum: kapanmadı"), azami=1, uyku_engeli_cagri=sahte)
+        self.assertEqual(bayraklar[0], 0x80000001)
+        self.assertEqual(bayraklar[-1], 0x80000000)
+
     def test_sur_limitte_bekler_ve_ayni_maddeden_surer(self) -> None:
         simdi = [1000.0]
         uykular: list[float] = []

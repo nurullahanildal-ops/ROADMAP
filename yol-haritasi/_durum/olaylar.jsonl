@@ -1363,3 +1363,8 @@
 {"zaman": "2026-11-27T17:26:05+03:00", "olay": "basla", "id": "mot-kos-20b", "zorla": null}
 {"zaman": "2026-11-27T17:28:01+03:00", "olay": "bitti", "id": "mot-kos-20b", "kanit": "kos.kod_izi + _sur tur sonu iz kontrolü: değişirse devret ile yeni süreç (YENİDEN DEVREDİLDİ), eski kodla tur sürülmez; 2 test; 437 test OK, ruff+mypy temiz", "tur": ["test"], "dogrulama": 0, "komutlar": null}
 {"zaman": "2026-11-27T17:28:05+03:00", "olay": "kos_kaydet", "id": "mot-kos-20b", "sonuc": "tamam", "ozet": "durum: bitti", "arac": 14, "token": 442862}
+{"zaman": "2026-11-27T17:28:05+03:00", "olay": "kos_commit", "id": "mot-kos-20b", "sha": "40e8839", "dosya": 12}
+{"zaman": "2026-11-27T17:28:05+03:00", "olay": "kos_sur_tur", "id": "mot-kos-20b", "sonuc": "TAMAM"}
+{"zaman": "2026-11-27T17:28:05+03:00", "olay": "basla", "id": "mot-kos-20d", "zorla": null}
+{"zaman": "2026-11-27T17:29:33+03:00", "olay": "bitti", "id": "mot-kos-20d", "kanit": "kos.uyku_engeli: SetThreadExecutionState(CONTINUOUS|SYSTEM_REQUIRED) sur başında, finally'de bırakılır; 2 yeni test (sahte çağrı, hatada bırakma); 439 test OK, ruff+mypy temiz", "tur": ["test"], "dogrulama": 0, "komutlar": null}
+{"zaman": "2026-11-27T17:29:36+03:00", "olay": "kos_kaydet", "id": "mot-kos-20d", "sonuc": "tamam", "ozet": "durum: bitti", "arac": 6, "token": 157564}

@@ -18,8 +18,9 @@ Amaç: Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar dur
   - [x] **20c** Ölü sürücü: devret son kos_devret pid'i yaşamıyorsa kos_sur_bitti yazıp yeniden başlatır, --zorla gerekmez (test) [id:: mot-kos-20c] ^mot-kos-20c
     - kaynak:: [[F-0005 Kesintisiz kos bağlam devri sağlam, sürücü kendini]]
     - kanit:: test 198/198 (test_olu_surucu_zorla_istemez) · dosya: motor/yolharitasi/kos.py (yasiyor, devret canli=) · ruff/mypy temiz
-  - [ ] **20d** Uyku engeli: kos sur çalışırken Windows sistem uykusu SetThreadExecutionState ile engellenir, bitince bırakılır (test: sahte çağrı) [id:: mot-kos-20d] ^mot-kos-20d
+  - [x] **20d** Uyku engeli: kos sur çalışırken Windows sistem uykusu SetThreadExecutionState ile engellenir, bitince bırakılır (test: sahte çağrı) [id:: mot-kos-20d] ^mot-kos-20d
     - kaynak:: [[F-0005 Kesintisiz kos bağlam devri sağlam, sürücü kendini]]
+    - kanit:: kos.uyku_engeli: SetThreadExecutionState(CONTINUOUS|SYSTEM_REQUIRED) sur başında, finally'de bırakılır; 2 yeni test (sahte çağrı, hatada bırakma); 439 test OK, ruff+mypy temiz
   - [ ] **20e** Telefon bildirimi: kos sur durunca ve soru açılınca ntfy konusuna kısa ileti; konu [kos] ntfy_konu, yoksa sessiz; ağ kişi onayıyla (test: sahte gönderici) [id:: mot-kos-20e] ^mot-kos-20e
     - kaynak:: [[F-0005 Kesintisiz kos bağlam devri sağlam, sürücü kendini]]
   - [ ] **20f** Hazır madde kalmayınca rapor + dur (K-0033): gece_raporu ilk satırı bekleyen soru sayısı ve ilk soru (test) [id:: mot-kos-20f] ^mot-kos-20f
