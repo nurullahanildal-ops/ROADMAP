@@ -260,7 +260,8 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("--dugum", default="")
     k.add_argument("--konu", default="")
     k = alt.add_parser("ders", help="projenin hafızasına ders yaz (BEYİN'e yazılmaz, K-0012)")
-    k.add_argument("eylem", choices=("ekle", "doldur", "bekleyen"))
+    k.add_argument("eylem", choices=("ekle", "doldur", "bekleyen", "tara"))
+    k.add_argument("--yaz", action="store_true", help="tara: taslakları gerçekten aç (varsayılan kuru koşu)")
     k.add_argument("ad", nargs="?", default="", help="doldur: taslak dersin dosya adı")
     k.add_argument("--baslik", default="")
     k.add_argument("--belirti", default="")
@@ -404,6 +405,13 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
         if a.eylem == "bekleyen":
             for ad, belirti in kalip.bekleyenler(ayar):
                 print(f"{ad} — {belirti[:100]}")
+        elif a.eylem == "tara":
+            bulunan = kalip.gecmis_tara(ayar, yaz=a.yaz)
+            for b in bulunan:
+                ders = f" → {b['ders']}" if b["ders"] else ""
+                print(f"{b['sayi']} kez: {b['kalip']} (ilk {b['ilk']}, son {b['son']}){ders}")
+            son = "taslak açıldı" if a.yaz else "kuru koşu, yazılmadı (açmak için --yaz)"
+            print(f"{len(bulunan)} kalıp; {son}")
         elif a.eylem == "doldur":
             print(f"ders dolduruldu: {kalip.doldur(ayar, a.ad, a.sebep, a.cozum)}")
         else:

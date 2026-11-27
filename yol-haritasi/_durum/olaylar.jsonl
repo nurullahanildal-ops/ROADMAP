@@ -1860,3 +1860,13 @@
 {"zaman": "2026-11-27T23:36:11+03:00", "olay": "ilk_oturum_olcum", "oturum": "f8b26047-8670-4be2-adfb-27e6cdb076ba", "id": "mot-hrt-6", "token": 180119}
 {"zaman": "2026-11-27T23:36:30+03:00", "olay": "bitti", "id": "mot-hrt-8c", "kanit": "test: 627 test OK; yh sade eksik --n 300 = eksik 0 madde (85 madde yazıldı, her cümle ≤ 90 karakter); dogrula 0 hata", "tur": ["test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
 {"zaman": "2026-11-27T23:36:34+03:00", "olay": "kos_kaydet", "id": "mot-hrt-8c", "sonuc": "tamam", "ozet": "durum: bitti", "arac": 8, "token": 268451}
+{"zaman": "2026-11-27T23:36:34+03:00", "olay": "kos_commit", "id": "mot-hrt-8c", "sha": "c8c2beb", "dosya": 19}
+{"zaman": "2026-11-27T23:36:34+03:00", "olay": "kos_sur_tur", "id": "mot-hrt-8c", "sonuc": "TAMAM"}
+{"zaman": "2026-11-27T23:36:34+03:00", "olay": "basla", "id": "mot-hrt-8d", "zorla": null, "oturum": null}
+{"zaman": "2026-11-27T23:37:06+03:00", "olay": "soru", "id": "mot-hrt-8d", "neden": "her_zaman_sor: kurulum"}
+{"zaman": "2026-11-27T23:37:10+03:00", "olay": "kos_kaydet", "id": "mot-hrt-8d", "sonuc": "soru", "ozet": "durum: soru — 10 örnek sade cümle kişiye soruldu (`yh sor --kisiye`, düğüm MOT-HRT-8d); amaç satırları eklendi, dogrula sade 0.", "arac": 8, "token": 221924}
+{"zaman": "2026-11-27T23:37:10+03:00", "olay": "kos_sur_tur", "id": "mot-hrt-8d", "sonuc": "DUR"}
+{"zaman": "2026-11-27T23:37:10+03:00", "olay": "basla", "id": "mot-bey-6e", "zorla": null, "oturum": null}
+{"zaman": "2026-11-27T23:39:17+03:00", "olay": "bitti", "id": "mot-bey-6e", "kanit": "test: 632 test OK (yeni tests/test_kalip_tara.py 5 test); ruff ve mypy temiz. kalip.tekrarlar -> haritaveri sorunlar['tekrarlar']; kalip.gecmis_tara + yh ders tara (kuru koşu, --yaz ile açar); gerçek günlükte kuru koşu 0 kalıp", "tur": ["test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-27T23:39:17+03:00", "olay": "otomatik_bitti", "id": "mot-bey-6"}
+{"zaman": "2026-11-27T23:39:24+03:00", "olay": "kos_kaydet", "id": "mot-bey-6e", "sonuc": "tamam", "ozet": "durum: bitti — `yh ders tara` (kuru koşu, `--yaz` taslak açar) ve haritadaki `sorunlar.tekrarlar` eklendi. 632 test, ruff ve mypy temiz. Gerçek günlükte kuru ko", "arac": 12, "token": 408906}

@@ -14,7 +14,7 @@ import re
 from pathlib import Path
 from typing import Any
 
-from . import beyin, cizim, git, olay
+from . import beyin, cizim, git, kalip, olay
 from .ayar import Ayar
 from .bicim import BITMIS, Madde
 from .bilgi import kararlar as bilgi_kararlar
@@ -271,6 +271,7 @@ def sorunlar(ayar: Ayar, h: Harita, olaylar: list[dict[str, Any]]) -> dict[str, 
         "ders_sayi": len(dersler),
         "reddedilen": reddedilen,
         "reddedilen_sayi": len(red),
+        "tekrarlar": kalip.tekrarlar(olaylar),
     }
 
 

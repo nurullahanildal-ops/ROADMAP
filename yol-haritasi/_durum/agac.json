@@ -78,7 +78,7 @@
    "y": 360,
    "duzey": 2,
    "kod": "",
-   "renk": "3"
+   "renk": "4"
   },
   {
    "id": "k0a6",
@@ -138,7 +138,7 @@
    "y": 360,
    "duzey": 2,
    "kod": "",
-   "renk": "5"
+   "renk": "6"
   },
   {
    "id": "k0a12",
@@ -198,7 +198,7 @@
    "y": 360,
    "duzey": 2,
    "kod": "",
-   "renk": "3"
+   "renk": "5"
   },
   {
    "id": "k0a18",
@@ -436,14 +436,14 @@
  "sunum": {
   "proje": {
    "ad": "yol-haritasi",
-   "biten": 241,
+   "biten": 242,
    "toplam": 258,
    "yuzde": 93
   },
   "simdi": {
-   "kod": "MOT-HRT-8d",
-   "baslik": "Her yan dala bir amaç cümlesi, son doğrulama ve 10 örneği kişiye sorma",
-   "sade": "Her iş kolunun ne için var olduğu tek cümleyle yazılır, örnekler kişiye onaylatılır",
+   "kod": "MOT-KOS-32a",
+   "baslik": "İşçi yazı kaydı ve commit sınırı: sürücü ortamında yazma kancası işçinin yollarını kaydeder; madde commit'i yalnız bunları alır; kayıt yoksa fark yöntemi (test)",
+   "sade": "Gece işinin kaydı yalnız o işin dosyalarını içerir",
    "kilometre": ""
   },
   "kilometreler": [],
@@ -1713,9 +1713,9 @@
       "kod": "MOT-BEY",
       "ad": "Beyin ve devir 2",
       "not": "Beyin ve devir 2.md",
-      "biten": 4,
+      "biten": 5,
       "toplam": 5,
-      "yuzde": 80,
+      "yuzde": 100,
       "simdi": false,
       "maddeler": [
        {
@@ -1724,14 +1724,14 @@
         "numara": "6",
         "baslik": "Hatadan derse otomatik: tekrar eden ret ders olur, paket dersi taşır (F-0013)",
         "sade": "Aynı hata tekrar edince ders yazılır ve sonraki işe hatırlatılır",
-        "durum": "bekliyor",
+        "durum": "bitti",
         "havuz": false,
         "kilometre": "",
         "bagimli": [],
         "simdi": false,
-        "biten": 4,
+        "biten": 5,
         "toplam": 5,
-        "yuzde": 80,
+        "yuzde": 100,
         "alt": [
          {
           "kod": "MOT-BEY-6a",
@@ -1803,16 +1803,16 @@
           "numara": "6e",
           "baslik": "Harita verisi ve geçmiş: tekrar eden kalıplar harita verisine girer; günlükteki 36 ret bir kez taranır, kuru koşu kişiye (test)",
           "sade": "Haritada tekrar eden hatalar sayısıyla görünür, eski hatalar da taranır",
-          "durum": "bekliyor",
+          "durum": "bitti",
           "havuz": false,
           "kilometre": "",
           "bagimli": [
            "MOT-HRT-1b"
           ],
           "simdi": false,
-          "biten": 0,
+          "biten": 1,
           "toplam": 1,
-          "yuzde": 0,
+          "yuzde": 100,
           "alt": []
          }
         ]
@@ -2902,7 +2902,7 @@
       "biten": 7,
       "toplam": 9,
       "yuzde": 77,
-      "simdi": true,
+      "simdi": false,
       "maddeler": [
        {
         "kod": "MOT-HRT-6",
@@ -2946,7 +2946,7 @@
         "havuz": false,
         "kilometre": "",
         "bagimli": [],
-        "simdi": true,
+        "simdi": false,
         "biten": 3,
         "toplam": 4,
         "yuzde": 75,
@@ -3009,13 +3009,13 @@
           "numara": "8d",
           "baslik": "Her yan dala bir amaç cümlesi, son doğrulama ve 10 örneği kişiye sorma",
           "sade": "Her iş kolunun ne için var olduğu tek cümleyle yazılır, örnekler kişiye onaylatılır",
-          "durum": "bekliyor",
+          "durum": "karar",
           "havuz": false,
           "kilometre": "",
           "bagimli": [
            "MOT-HRT-8c"
           ],
-          "simdi": true,
+          "simdi": false,
           "biten": 0,
           "toplam": 1,
           "yuzde": 0,
@@ -4016,7 +4016,7 @@
       "biten": 8,
       "toplam": 12,
       "yuzde": 66,
-      "simdi": false,
+      "simdi": true,
       "maddeler": [
        {
         "kod": "MOT-KOS-26",
@@ -4156,7 +4156,7 @@
         "havuz": false,
         "kilometre": "",
         "bagimli": [],
-        "simdi": false,
+        "simdi": true,
         "biten": 0,
         "toplam": 4,
         "yuzde": 0,
@@ -4171,7 +4171,7 @@
           "havuz": false,
           "kilometre": "",
           "bagimli": [],
-          "simdi": false,
+          "simdi": true,
           "biten": 0,
           "toplam": 1,
           "yuzde": 0,
@@ -5585,7 +5585,7 @@
       ]
      }
     ],
-    "biten": 241,
+    "biten": 242,
     "toplam": 258,
     "yuzde": 93,
     "simdi": true

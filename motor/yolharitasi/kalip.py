@@ -139,6 +139,53 @@ def isle(ayar: Ayar, olay_ad: str, kayit: dict[str, Any]) -> str | None:
         return None
 
 
+def tekrarlar(olaylar: list[dict[str, Any]], en_az: int = 2) -> list[dict[str, Any]]:
+    """Harita verisi için tekrar eden kalıplar (MOT-BEY-6e): sayısı `en_az` ve üstü, çoktan aza. Yan etkisiz.
+
+    Her kayıt: tur (ret | sorun-…), kalip (kısa metin), sayi, ilk, son, maddeler, ders (açılmış taslak/ders adı ya da None).
+    """
+    acilan = {str(k.get("kalip")): k.get("ders") for k in olaylar if k.get("olay") == TASLAK_OLAY}
+    sonuc: list[dict[str, Any]] = []
+    for a, b in say(olaylar).items():
+        if b["sayi"] < en_az:
+            continue
+        tur, kalip = a.split("|", 1)
+        sonuc.append(
+            {
+                "tur": tur,
+                "kalip": kalip,
+                "sayi": b["sayi"],
+                "ilk": b["ilk"],
+                "son": b["son"],
+                "maddeler": list(b["maddeler"]),
+                "ders": acilan.get(a),
+            }
+        )
+    sonuc.sort(key=lambda x: (-x["sayi"], x["tur"], x["kalip"]))
+    return sonuc
+
+
+def gecmis_tara(ayar: Ayar, yaz: bool = False) -> list[dict[str, Any]]:
+    """Günlükteki eski ret/sorunları bir kez tarar: ESIK'e ulaşmış ama taslağı açılmamış kalıpları bulur.
+
+    Varsayılan kuru koşu (`yaz=False`): hiçbir şey yazmaz, yalnız ne açılacağını döner. `yaz=True` taslakları açar
+    (kişi kuru koşuyu gördükten sonra). Kayıt: kalip anahtarı, sayi, ilk, son, maddeler, ders (yazıldıysa ad, yoksa None).
+    """
+    kayitlar = olay.oku(ayar.durum_dizini)
+    acilan = {k.get("kalip") for k in kayitlar if k.get("olay") == TASLAK_OLAY}
+    bulunan: list[dict[str, Any]] = []
+    for a, b in sorted(say(kayitlar).items(), key=lambda x: (-x[1]["sayi"], x[0])):
+        if b["sayi"] < ESIK or a in acilan:
+            continue
+        ders = None
+        if yaz:
+            ders = _taslak_yaz(ayar, a, b)
+            if ders is not None:
+                olay.yaz(ayar.durum_dizini, TASLAK_OLAY, kalip=a, sayi=b["sayi"], ders=ders, maddeler=b["maddeler"])
+        bulunan.append({"kalip": a, "sayi": b["sayi"], "ilk": b["ilk"], "son": b["son"], "maddeler": b["maddeler"], "ders": ders})
+    return bulunan
+
+
 def bekleyenler(ayar: Ayar) -> list[tuple[str, str]]:
     """`taslak: evet` işaretli dersler: [(ad, belirti ilk satırı)], ada göre sıralı. Hafıza bağlayıcısı yoksa boş."""
     kok = ayar.baglayici("hafiza")
