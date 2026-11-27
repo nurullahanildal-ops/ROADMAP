@@ -2275,3 +2275,8 @@
 {"zaman": "2026-11-28T01:20:53+03:00", "olay": "basla", "id": "mot-hrt-13f", "zorla": null, "oturum": null}
 {"zaman": "2026-11-28T01:22:49+03:00", "olay": "bitti", "id": "mot-hrt-13f", "kanit": "harita/kokpit.js cekmeceHtml: kabul ; ile bölünüp tik listesi (madde bitmişse tikli), kanıt/onay, bağımlı, karar/sorun/ders geçmiş satırı (tıkla aç), VS Code'da aç düğmesi; harita.html .tikli/.vsac CSS; tests/test_harita_yol.py yeni test_cekmece_kabul_tik_ve_vscode; 726 test OK, ruff+mypy temiz", "tur": ["test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
 {"zaman": "2026-11-28T01:22:53+03:00", "olay": "kos_kaydet", "id": "mot-hrt-13f", "sonuc": "tamam", "ozet": "durum: bitti", "arac": 11, "token": 336339}
+{"zaman": "2026-11-28T01:22:53+03:00", "olay": "kos_commit", "id": "mot-hrt-13f", "sha": "4a06a30", "dosya": 14}
+{"zaman": "2026-11-28T01:22:53+03:00", "olay": "kos_sur_tur", "id": "mot-hrt-13f", "sonuc": "TAMAM"}
+{"zaman": "2026-11-28T01:22:53+03:00", "olay": "basla", "id": "mot-hrt-13g", "zorla": null, "oturum": null}
+{"zaman": "2026-11-28T01:25:00+03:00", "olay": "bitti", "id": "mot-hrt-13g", "kanit": "harita/kokpit.js altSerit: 7 gün mini çubuk (biten/açılan/ret) + toplam, limitHalka SVG halkaları (5 saat/hafta, yeşil/sarı/kırmızı, sıfırlanma title, bayat); harita.html CSS; tests/test_harita_yerlesim.py test_alt_serit_13g; 727 test OK, ruff+mypy temiz", "tur": ["test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-28T01:25:03+03:00", "olay": "kos_kaydet", "id": "mot-hrt-13g", "sonuc": "tamam", "ozet": "durum: bitti", "arac": 11, "token": 363930}

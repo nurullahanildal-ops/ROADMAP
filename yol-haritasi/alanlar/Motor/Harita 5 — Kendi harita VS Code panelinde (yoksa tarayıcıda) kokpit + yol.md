@@ -39,10 +39,11 @@ kod: MOT-HRT
     - sade:: Bir işe tıklayınca bütün ayrıntısı sağda açılır.
     - efor:: sonnet-medium
     - kanit:: harita/kokpit.js cekmeceHtml: kabul ; ile bölünüp tik listesi (madde bitmişse tikli), kanıt/onay, bağımlı, karar/sorun/ders geçmiş satırı (tıkla aç), VS Code'da aç düğmesi; harita.html .tikli/.vsac CSS; tests/test_harita_yol.py yeni test_cekmece_kabul_tik_ve_vscode; 726 test OK, ruff+mypy temiz
-  - [ ] **13g** Alt şerit: 7 günlük özet, son kararlar, gece raporu ve limit halkaları [id:: mot-hrt-13g] [dependsOn:: mot-hrt-13b] ^mot-hrt-13g
+  - [x] **13g** Alt şerit: 7 günlük özet, son kararlar, gece raporu ve limit halkaları [id:: mot-hrt-13g] [dependsOn:: mot-hrt-13b] ^mot-hrt-13g
     - kaynak:: [[F-0015 Harita paneli görseldeki pano düzeninde üst şerit, altı kart]]
     - sade:: Altta son hafta, kararlar ve gece koşusunun özeti durur.
     - efor:: sonnet-medium
+    - kanit:: harita/kokpit.js altSerit: 7 gün mini çubuk (biten/açılan/ret) + toplam, limitHalka SVG halkaları (5 saat/hafta, yeşil/sarı/kırmızı, sıfırlanma title, bayat); harita.html CSS; tests/test_harita_yerlesim.py test_alt_serit_13g; 727 test OK, ruff+mypy temiz
   - [ ] **13h** Durum çubuğu satırı ve düğme eylemleri: Sürdür, Onayla / Reddet, İncele eklentide yh komutuna bağlanır [id:: mot-hrt-13h] [dependsOn:: mot-hrt-13d] ^mot-hrt-13h
     - kaynak:: [[F-0015 Harita paneli görseldeki pano düzeninde üst şerit, altı kart]]
     - sade:: Paneldeki düğmeler gerçekten iş yaptırır.

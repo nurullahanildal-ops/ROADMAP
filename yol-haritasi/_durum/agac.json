@@ -464,7 +464,7 @@
  "sunum": {
   "proje": {
    "ad": "yol-haritasi",
-   "biten": 273,
+   "biten": 274,
    "toplam": 289,
    "yuzde": 94
   },
@@ -3134,9 +3134,9 @@
       "kod": "MOT-HRT",
       "ad": "Harita 5 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol",
       "not": "Harita 5 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol.md",
-      "biten": 6,
+      "biten": 7,
       "toplam": 9,
-      "yuzde": 66,
+      "yuzde": 77,
       "simdi": false,
       "maddeler": [
        {
@@ -3150,9 +3150,9 @@
         "kilometre": "",
         "bagimli": [],
         "simdi": false,
-        "biten": 6,
+        "biten": 7,
         "toplam": 9,
-        "yuzde": 66,
+        "yuzde": 77,
         "alt": [
          {
           "kod": "MOT-HRT-13a",
@@ -3266,16 +3266,16 @@
           "numara": "13g",
           "baslik": "Alt şerit: 7 günlük özet, son kararlar, gece raporu ve limit halkaları",
           "sade": "Altta son hafta, kararlar ve gece koşusunun özeti durur.",
-          "durum": "bekliyor",
+          "durum": "bitti",
           "havuz": false,
           "kilometre": "",
           "bagimli": [
            "MOT-HRT-13b"
           ],
           "simdi": false,
-          "biten": 0,
+          "biten": 1,
           "toplam": 1,
-          "yuzde": 0,
+          "yuzde": 100,
           "alt": []
          },
          {
@@ -6265,7 +6265,7 @@
       ]
      }
     ],
-    "biten": 273,
+    "biten": 274,
     "toplam": 289,
     "yuzde": 94,
     "simdi": true

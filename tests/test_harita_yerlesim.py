@@ -52,6 +52,14 @@ class Yerlesim(unittest.TestCase):
         for parca in parcalar:
             self.assertIn(parca, h)
 
+    def test_alt_serit_13g(self) -> None:
+        h = self.html()
+        parcalar = (
+            'class="cubuk"', "7 günde 2 biten, 1 açılan, 0 reddedilen", 'class="lh yesil"',
+            'aria-valuenow="40"', "<b>ana</b>", "Gece raporu yok", "&lt;b&gt;?")
+        for parca in parcalar:
+            self.assertIn(parca, h)
+
     def test_ust_serit_secili_suzgec(self) -> None:
         kod = (
             "const {yerlesimHtml}=require(process.argv[1]);"

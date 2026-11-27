@@ -211,20 +211,47 @@ function ustSerit(v, z) {
     (c.metin ? '<span class="sade">' + esc(c.metin) + "</span>" : "") + "</header>";
 }
 
+function limitHalka(ad, d) {
+  var y = Math.max(0, Math.min(100, Number(d.yuzde) || 0));
+  var R = 15, C = 2 * Math.PI * R, dolu = (C * y / 100).toFixed(1);
+  var sinif = y >= 90 ? "kirmizi" : y >= 70 ? "sari" : "yesil";
+  var sf = "";
+  if (d.sifirlanma) {
+    var t = new Date(d.sifirlanma * 1000);
+    if (!isNaN(t.getTime())) sf = " · sıfırlanma " + t.toLocaleString("tr-TR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+  }
+  return '<span class="lh ' + sinif + '" title="' + esc(ad + " %" + y + sf) + '">' +
+    '<svg viewBox="0 0 40 40" role="progressbar" aria-label="' + esc(ad) + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + y + '">' +
+    '<circle class="lh-iz" cx="20" cy="20" r="' + R + '"/>' +
+    '<circle class="lh-dolu" cx="20" cy="20" r="' + R + '" stroke-dasharray="' + dolu + " " + C.toFixed(1) + '" transform="rotate(-90 20 20)"/>' +
+    '<text x="20" y="23" text-anchor="middle" class="lh-yazi">' + y + "</text></svg><small>" + esc(ad) + "</small></span>";
+}
+
 function altSerit(v) {
   var a = v.alt_serit || {};
-  var gun = (a.yedi_gun || []).map(function (g) {
-    return '<li title="' + esc(g.gun) + '">' + esc(String(g.gun).slice(5)) + ": " + g.biten + " biten, " + g.acilan + " açılan</li>";
+  var gunler = a.yedi_gun || [];
+  var en = 1;
+  gunler.forEach(function (g) { en = Math.max(en, g.biten, g.acilan, g.reddedilen || 0); });
+  var gun = gunler.map(function (g) {
+    var h = function (n) { return Math.round(100 * n / en); };
+    return '<li class="gun" title="' + esc(g.gun) + ": " + g.biten + " biten, " + g.acilan + " açılan, " + (g.reddedilen || 0) + ' reddedilen">' +
+      '<span class="cubuk"><i class="c-biten" style="height:' + h(g.biten) + '%"></i><i class="c-acilan" style="height:' + h(g.acilan) + '%"></i><i class="c-ret" style="height:' + h(g.reddedilen || 0) + '%"></i></span>' +
+      "<small>" + esc(String(g.gun).slice(8)) + "</small></li>";
   }).join("");
-  var kar = (a.son_kararlar || []).map(function (k) { return "<li>" + esc(k.id) + " " + esc(k.soru) + " → " + esc(k.cevap) + "</li>"; }).join("");
+  var topla = function (ad) { return gunler.reduce(function (t, g) { return t + (g[ad] || 0); }, 0); };
+  var ozet = gunler.length ? '<p class="sade">7 günde ' + topla("biten") + " biten, " + topla("acilan") + " açılan, " + topla("reddedilen") + " reddedilen</p>" : "";
+  var kar = (a.son_kararlar || []).map(function (k) { return "<li>" + esc(k.id) + " " + esc(k.soru) + " → " + esc(k.cevap) + "</li>"; }).
+    join("");
   var r = a.gece_raporu || {};
   var gece = r.var ? (r.ozet || []).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") : '<li class="sade">Gece raporu yok.</li>';
   var lim = (a.limitler || []).map(function (l) {
-    var f = function (ad, d) { return d ? ad + " %" + d.yuzde : ""; };
-    return "<li>" + esc(l.hesap) + ": " + [f("5 saat", l.bes_saat), f("hafta", l.hafta)].filter(Boolean).join(", ") + (l.bayat ? " (bayat)" : "") + "</li>";
+    var hl = [l.bes_saat ? limitHalka("5 saat", l.bes_saat) : "", l.hafta ? limitHalka("hafta", l.hafta) : ""].join("");
+    return '<li class="hesap"><b>' + esc(l.hesap) + "</b>" + hl + (l.bayat ? ' <span class="bayat">(bayat)</span>' : "") + "</li>";
   }).join("");
-  function b(ad, ic) { return '<section class="kutu"><h3>' + ad + "</h3><ul>" + (ic || '<li class="sade">Yok.</li>') + "</ul></section>"; }
-  return '<footer class="alt-serit">' + b("Son 7 gün", gun) + b("Son kararlar", kar) + b("Gece raporu", gece) + b("Limitler", lim) + "</footer>";
+  function b(ad, ic, sinif, son) {
+    return '<section class="kutu"><h3>' + ad + "</h3><ul" + (sinif ? ' class="' + sinif + '"' : "") + ">" + (ic || '<li class="sade">Yok.</li>') + "</ul>" + (son || "") + "</section>";
+  }
+  return '<footer class="alt-serit">' + b("Son 7 gün", gun, "yedi", ozet) + b("Son kararlar", kar) + b("Gece raporu", gece) + b("Limitler", lim, "limitler") + "</footer>";
 }
 
 function yerlesimHtml(veri, z) {
