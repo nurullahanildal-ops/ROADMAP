@@ -1687,3 +1687,15 @@
 {"zaman": "2026-11-27T22:38:02+03:00", "olay": "basla", "id": "mot-hrt-5a", "zorla": null, "oturum": null}
 {"zaman": "2026-11-27T22:44:17+03:00", "olay": "bitti", "id": "mot-hrt-5a", "kanit": "Harita.canvas varsayılan üretimden çıktı: yalnız [gorunum] obsidian=true ya da var olan dosyada yazılır (cizim.obsidian_istendi); yh-agac kurulumu yalnız yh kur --eklenti --onay; TASARIM §11.3/11.4, yh-kur, hat.md K-0071 notu; yeni test test_varsayilan_uretimde_canvas_yok_istenirse_var; 584 test OK, ruff temiz, mypy temiz", "tur": ["test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
 {"zaman": "2026-11-27T22:44:20+03:00", "olay": "kos_kaydet", "id": "mot-hrt-5a", "sonuc": "tamam", "ozet": "durum: bitti", "arac": 24, "token": 997726}
+{"zaman": "2026-11-27T22:44:21+03:00", "olay": "kos_commit", "id": "mot-hrt-5a", "sha": "35840d9", "dosya": 19}
+{"zaman": "2026-11-27T22:44:21+03:00", "olay": "kos_sur_tur", "id": "mot-hrt-5a", "sonuc": "TAMAM"}
+{"zaman": "2026-11-27T22:44:21+03:00", "olay": "kos_sur_bitti", "neden": "motor kodu değişti: sürücü yeni süreçte yeniden başlıyor"}
+{"zaman": "2026-11-27T22:44:21+03:00", "olay": "kos_devret", "pid": 34376, "azami": 95}
+{"zaman": "2026-11-27T22:44:21+03:00", "olay": "kos_sur_basla"}
+{"zaman": "2026-11-27T22:44:21+03:00", "olay": "basla", "id": "mot-hrt-5c", "zorla": null, "oturum": null}
+{"zaman": "2026-11-27T22:44:37+03:00", "olay": "soru", "id": "mot-hrt-5c", "neden": "kapsam dışı"}
+{"zaman": "2026-11-27T22:44:41+03:00", "olay": "kos_kaydet", "id": "mot-hrt-5c", "sonuc": "soru", "ozet": "durum: soru — 5c görsel onay kişide. Veri hazır, ama `kaldigimiz_yer` MOT-HRT-5a gösteriyor, 5c değil. Kişi onayı bekleniyor.", "arac": 5, "token": 123313}
+{"zaman": "2026-11-27T22:44:41+03:00", "olay": "kos_sur_tur", "id": "mot-hrt-5c", "sonuc": "DUR"}
+{"zaman": "2026-11-27T22:44:41+03:00", "olay": "basla", "id": "mot-bas-22", "zorla": null, "oturum": null}
+{"zaman": "2026-11-27T22:46:47+03:00", "olay": "bitti", "id": "mot-bas-22", "kanit": "test 586/586 OK (yeni tests/test_ilk_oturum_olcut.py: ilk oturum sıradaki BE-SES-2 olaya, girdi token'ı ilk_oturum_olcum olayına ve gece raporuna 'İlk oturum' satırı), ruff+mypy temiz; dosyalar: motor/yolharitasi/kanca.py, kos.py", "tur": ["test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-27T22:46:50+03:00", "olay": "kos_kaydet", "id": "mot-bas-22", "sonuc": "tamam", "ozet": "durum: bitti", "arac": 10, "token": 328291}

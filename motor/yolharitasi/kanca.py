@@ -55,6 +55,70 @@ def _limit_tazele_baslat(ayar: Any, girdi: dict[str, Any]) -> None:
         )
 
 
+def _karsilandi_yolu() -> Path:
+    return Path(os.environ.get("CLAUDE_CONFIG_DIR") or Path.home() / ".claude") / "yh-karsilandi.json"
+
+
+def _bir_kez(anahtar: str) -> bool:
+    """Bu anahtar için ilk çağrıda True (ve kaydeder), sonra False. Yazılamazsa False: tekrar tekrar sormaz."""
+    yol = _karsilandi_yolu()
+    try:
+        v = json.loads(yol.read_text(encoding="utf-8")) if yol.is_file() else []
+        v = v if isinstance(v, list) else []
+        if anahtar in v:
+            return False
+        yol.parent.mkdir(parents=True, exist_ok=True)
+        yol.write_text(json.dumps([*v, anahtar], ensure_ascii=False), encoding="utf-8", newline="\n")
+    except (OSError, ValueError):
+        return False
+    return True
+
+
+def _karsilama_yeni(girdi: dict[str, Any]) -> dict[str, Any] | None:
+    """MOT-HRT-4a: yh kurulu olmayan projede bir kez `/yh-kur` önerisi."""
+    if os.environ.get("YH_KOS_SURUCU") or girdi.get("source", "startup") != "startup":
+        return None
+    bas = str(Path(str(girdi.get("cwd") or Path.cwd())).resolve()).lower()
+    if not _bir_kez("kur:" + bas):
+        return None
+    metin = (
+        "yh bu projede kurulu değil. yh: yeni ya da yarım projede yol gösteren plan ve harita aracı.\n"
+        "Başlamak için tek adım: `/yh-kur` yaz; kurulum yapılır, harita açılır."
+    )
+    return {"systemMessage": "yh: bu projede kurulu değil · /yh-kur", "hookSpecificOutput": {
+        "hookEventName": "SessionStart", "additionalContext": f"[yh karşılama]\n{metin}"}}
+
+
+def _karsilama(ayar: Any, h: Any, s: dict[str, int], girdi: dict[str, Any], acici: Any = None) -> list[str]:
+    """MOT-HRT-4a: ilk oturumda 3 satır tanıtım + tek sonraki adım; haritayı açar. Sonraki oturumlarda boş döner."""
+    if os.environ.get("YH_KOS_SURUCU") or girdi.get("source", "startup") != "startup":
+        return []
+    bayrak = ayar.durum_dizini / "karsilandi"
+    if bayrak.exists():
+        return []
+    with contextlib.suppress(OSError):
+        bayrak.write_text("1\n", encoding="utf-8", newline="\n")
+    yeni = not s["biten"]
+    with contextlib.suppress(Exception):  # MOT-BAS-22: ilk oturumun bulduğu sıradaki iş olaya yazılır
+        from . import olay
+        from .sira import imlec
+
+        i = imlec(h)
+        olay.yaz(ayar.durum_dizini, "ilk_oturum", oturum=str(girdi.get("session_id", "")),
+                 id=i.id if i else None, yarim=not yeni)
+    with contextlib.suppress(Exception):
+        from . import harita_sayfa
+
+        dosya = harita_sayfa.yaz(ayar, h)
+        harita_sayfa.ac(dosya, acici or harita_sayfa.ACICI)
+    return [
+        "yh: bu projeyi tanıyor: plan, harita ve devir kartı ile kaldığın yeri tutar.",
+        "Harita tarayıcıda açıldı: nerede kaldık, sırada ne var, senden ne bekleniyor orada.",
+        "Sonraki adım: " + ("yeni proje: `/yh` yaz, ilk soruları birlikte netleştirelim." if yeni
+                            else "yarım proje: `/yh` yaz, kaldığın yerden sürelim."),
+    ]
+
+
 def baslangic(girdi: dict[str, Any]) -> dict[str, Any] | None:
     from .beyin import kaldigimiz_yer
     from .gorunum import sayilar
@@ -62,7 +126,7 @@ def baslangic(girdi: dict[str, Any]) -> dict[str, Any] | None:
 
     kok = _kok(girdi)
     if kok is None:
-        return None
+        return _karsilama_yeni(girdi)
     ayar = yukle(kok)
     _limit_tazele_baslat(ayar, girdi)
     with contextlib.suppress(OSError):  # MOT-KOS-3: yeni/temizlenen oturum önceki oturumun bağlam ölçümünü devralmaz
@@ -84,10 +148,23 @@ def baslangic(girdi: dict[str, Any]) -> dict[str, Any] | None:
         + (f" · diğer: {diger}" if diger else "")
     )
     metin = "\n".join(x for x in satirlar if x)[:600]
+    tanitim = _karsilama(ayar, h, s, girdi)
+    # tanıtım kişiye görünen systemMessage'a gider; bağlam (additionalContext) 3 satırlık imleç olarak kalır
     return {
-        "systemMessage": f"yh: {metin.splitlines()[0][:200]}",
+        "systemMessage": "\n".join(tanitim) if tanitim else f"yh: {metin.splitlines()[0][:200]}",
         "hookSpecificOutput": {"hookEventName": "SessionStart", "additionalContext": f"[yh kaldığımız yer]\n{metin}"},
     }
+
+
+def _ilk_oturum_olc(ayar: Any, oturum: str, token: int) -> None:
+    """MOT-BAS-22: ilk oturumun (karşılamada `ilk_oturum` yazılan) girdi token'ı; her Stop'ta yeni ölçüm eklenir."""
+    from . import olay
+
+    kayit = olay.oku(ayar.durum_dizini)
+    ilk = next((k for k in kayit if k.get("olay") == "ilk_oturum"), None)
+    if ilk is None or ilk.get("oturum") != oturum:
+        return
+    olay.yaz(ayar.durum_dizini, "ilk_oturum_olcum", oturum=oturum, id=ilk.get("id"), token=token)
 
 
 def bitis(girdi: dict[str, Any]) -> dict[str, Any] | None:
@@ -114,6 +191,9 @@ def bitis(girdi: dict[str, Any]) -> dict[str, Any] | None:
     canli = baglam_yuzde(ayar, token) if token is not None else None
     oturum = str(girdi.get("session_id", ""))
     yuzde = maliyet_yaz(ayar, bayt, oturum, yapilan.id if yapilan else "", yuzde=canli) if bayt else None
+    if token is not None:
+        with contextlib.suppress(Exception):
+            _ilk_oturum_olc(ayar, oturum, token)
     uyari = []
     if yapilan is not None:
         uyari.append(f"{yapilan.kod} hâlâ [/]: bitti ise `yh bitti {yapilan.kod} --kanit …`")

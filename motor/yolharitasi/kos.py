@@ -1738,6 +1738,16 @@ def rapor_yolu(ayar: Ayar) -> Path:
     return ayar.durum_dizini / "gece_raporu.md"
 
 
+def _ilk_oturum_satiri(kayit: list[dict[str, Any]], kod: Callable[[str], str]) -> list[str]:
+    """MOT-BAS-22: ilk oturumun bulduğu sıradaki iş + girdi token'ı (son ölçüm)."""
+    ilk = next((k for k in kayit if k.get("olay") == "ilk_oturum"), None)
+    if ilk is None:
+        return []
+    olc = next((k for k in reversed(kayit) if k.get("olay") == "ilk_oturum_olcum" and k.get("oturum") == ilk.get("oturum")), None)
+    sira = kod(str(ilk["id"])) if ilk.get("id") else "-"
+    return [f"- İlk oturum: sıradaki {sira} · " + (f"{olc['token']} girdi token'ı" if olc else OLCULEMEDI)]
+
+
 def rapor_yaz(ayar: Ayar, baslangic: int, sonuc: str) -> str:
     """Gece raporu: bu koşuda biten / askıya alınan / kapanmayan maddeler + sabah soruları (tek tur)."""
     from . import olay
@@ -1770,6 +1780,7 @@ def rapor_yaz(ayar: Ayar, baslangic: int, sonuc: str) -> str:
             for k in kayit
             if k.get("olay") in ("kos_kaydet", "kos_deneme") and ("arac" in k or "olcum" in k)
         ),
+        *_ilk_oturum_satiri(olay.oku(ayar.durum_dizini), kod),
         *(f"- Commit: {k.get('sha')} {kod(str(k['id']))}" for k in kayit if k.get("olay") == "kos_commit"),
         *(f"- Commit atılamadı: {kod(str(k['id']))}: {k.get('hata')}" for k in kayit if k.get("olay") == "kos_commit_hata"),
         "",

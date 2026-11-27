@@ -58,7 +58,7 @@
    "y": 360,
    "duzey": 2,
    "kod": "",
-   "renk": "3"
+   "renk": "4"
   },
   {
    "id": "k0a4",
@@ -78,7 +78,7 @@
    "y": 360,
    "duzey": 2,
    "kod": "",
-   "renk": ""
+   "renk": "5"
   },
   {
    "id": "k0a6",
@@ -128,7 +128,7 @@
    "y": 360,
    "duzey": 2,
    "kod": "",
-   "renk": "5"
+   "renk": "6"
   },
   {
    "id": "k0a11",
@@ -394,14 +394,14 @@
  "sunum": {
   "proje": {
    "ad": "yol-haritasi",
-   "biten": 226,
+   "biten": 227,
    "toplam": 246,
-   "yuzde": 91
+   "yuzde": 92
   },
   "simdi": {
-   "kod": "MOT-HRT-5c",
-   "baslik": "Görsel deneme: kişi haritadan nerede kaldığımızı, sıradaki işi, kendisinden bekleneni, sorunları ve hataları söyleyebiliyorsa onay",
-   "sade": "Kişi haritaya bakıp her şeyi anlayabiliyorsa iş biter",
+   "kod": "MOT-BEY-6a",
+   "baslik": "Kalıp ve sayaç: ret ve sorun nedenleri kalıba indirgenir (sayı, kimlik, yol atılır); 3. tekrarda taslak ders ve olay (test)",
+   "sade": "Aynı hatanın kaçıncı kez yaşandığı sayılır, üçüncüde ders açılır",
    "kilometre": ""
   },
   "kilometreler": [],
@@ -1196,9 +1196,9 @@
       "kod": "MOT-BAS",
       "ad": "Başlangıç hattı 4",
       "not": "Başlangıç hattı 4.md",
-      "biten": 5,
+      "biten": 6,
       "toplam": 6,
-      "yuzde": 83,
+      "yuzde": 100,
       "simdi": false,
       "maddeler": [
        {
@@ -1287,14 +1287,14 @@
         "numara": "22",
         "baslik": "Çekirdek ölçüt: yarım projede ilk oturum doğru sıradaki işi buluyor mu, kaç token harcıyor (test)",
         "sade": "yh'nin yarım bir projede doğru işi bulup bulmadığı ve bunun kaça mal olduğu ölçülür",
-        "durum": "bekliyor",
+        "durum": "bitti",
         "havuz": false,
         "kilometre": "",
         "bagimli": [],
         "simdi": false,
-        "biten": 0,
+        "biten": 1,
         "toplam": 1,
-        "yuzde": 0,
+        "yuzde": 100,
         "alt": []
        }
       ]
@@ -1674,7 +1674,7 @@
       "biten": 0,
       "toplam": 5,
       "yuzde": 0,
-      "simdi": false,
+      "simdi": true,
       "maddeler": [
        {
         "kod": "MOT-BEY-6",
@@ -1686,7 +1686,7 @@
         "havuz": false,
         "kilometre": "",
         "bagimli": [],
-        "simdi": false,
+        "simdi": true,
         "biten": 0,
         "toplam": 5,
         "yuzde": 0,
@@ -1701,7 +1701,7 @@
           "havuz": false,
           "kilometre": "",
           "bagimli": [],
-          "simdi": false,
+          "simdi": true,
           "biten": 0,
           "toplam": 1,
           "yuzde": 0,
@@ -2761,7 +2761,7 @@
       "biten": 3,
       "toplam": 4,
       "yuzde": 75,
-      "simdi": true,
+      "simdi": false,
       "maddeler": [
        {
         "kod": "MOT-HRT-5",
@@ -2773,7 +2773,7 @@
         "havuz": false,
         "kilometre": "",
         "bagimli": [],
-        "simdi": true,
+        "simdi": false,
         "biten": 3,
         "toplam": 4,
         "yuzde": 75,
@@ -2821,13 +2821,13 @@
           "numara": "5c",
           "baslik": "Görsel deneme: kişi haritadan nerede kaldığımızı, sıradaki işi, kendisinden bekleneni, sorunları ve hataları söyleyebiliyorsa onay",
           "sade": "Kişi haritaya bakıp her şeyi anlayabiliyorsa iş biter",
-          "durum": "bekliyor",
+          "durum": "karar",
           "havuz": false,
           "kilometre": "",
           "bagimli": [
            "MOT-HRT-5b"
           ],
-          "simdi": true,
+          "simdi": false,
           "biten": 0,
           "toplam": 1,
           "yuzde": 0,
@@ -5292,9 +5292,9 @@
       ]
      }
     ],
-    "biten": 226,
+    "biten": 227,
     "toplam": 246,
-    "yuzde": 91,
+    "yuzde": 92,
     "simdi": true
    }
   ]
