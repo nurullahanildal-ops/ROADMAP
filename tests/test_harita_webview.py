@@ -75,7 +75,7 @@ const ctx = {
   acquireVsCodeApi: () => ({ getState: () => durum, setState: (s) => { durum = JSON.parse(JSON.stringify(s)); kayit.setState.push(durum); },
     postMessage: (m) => kayit.post.push(m) }),
   matchMedia: () => ({ matches: false }), fetch: () => new Promise(() => {}),
-  suzgecHtml: () => "", kokpitHtml: () => "", metroHtml: () => "", sonBakisHtml: () => "", cekmeceHtml: () => "", metroCekmeceHtml: () => "",
+  suzgecHtml: () => "", kokpitHtml: () => "", yerlesimHtml: () => "", metroHtml: () => "", sonBakisHtml: () => "", cekmeceHtml: () => "", metroCekmeceHtml: () => "",
 };
 ctx.window = Object.assign(ctx, { scrollY: 0, scrollTo: (x, y) => kayit.kaydir.push(y),
   addEventListener: (t, f) => { (dinleyici.win[t] = dinleyici.win[t] || []).push(f); } });

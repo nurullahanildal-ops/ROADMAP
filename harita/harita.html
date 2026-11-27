@@ -40,8 +40,15 @@ details.hat>summary{list-style:none;display:flex;flex-wrap:wrap;gap:8px 12px;ali
 .ik.x{background:#2bd576;color:#06210f}.ik.s{border:2px solid #ffb020;color:#ffb020}.ik.b{border:2px solid #5a6780}.ik.q{background:#3fa9ff;color:#04182b}.ik.u{background:#ff5d73;color:#2b050b}.ik.i{border:2px dashed #5a6780;opacity:.6}
 .cekmece li{display:flex;gap:10px;align-items:flex-start;padding:6px 0;list-style:none}.cekmece ul{padding:0}.cekmece .kapat{float:right;font-size:18px}
 .kodsec{font-size:13px;cursor:pointer}.kokpit>*,.suzgec>*{min-width:0;max-width:100%}
+.sekmeler{display:flex;gap:6px;margin:0 0 10px}.sekmeler button{all:unset;cursor:pointer;padding:4px 14px;border:1px solid var(--yh-kenar);border-radius:999px}.sekmeler button[aria-selected=true]{background:var(--yh-link);color:var(--yh-bg)}
+.ust{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:0 0 10px;padding:6px 12px;border:1px solid var(--yh-kenar);border-radius:6px}.renkler{display:flex;flex-wrap:wrap;gap:4px 12px}.renk i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;background:#8886}
+.r-tamam i{background:#2bd576}.r-devam i{background:#e90}.r-yarim i{background:#ffb020}.r-sirada i{background:#5a6780}.r-soru i{background:#3fa9ff}.r-engelli i{background:#ff5d73}
+.hap{border-radius:999px;padding:1px 10px;font-size:12px;border:1px solid var(--yh-kenar)}.hap.canli{background:#2bd576;color:#06210f}
+.yerlesim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,280px);gap:10px;align-items:start}.kartlar{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:10px}.ayrinti{border:1px solid var(--yh-kenar);border-radius:6px;padding:8px 12px;position:sticky;top:8px}
+.alt-serit{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:10px;margin-top:10px}.alt-serit ul{margin:0;padding-left:18px}
+@media(max-width:700px){.yerlesim{grid-template-columns:1fr}.ayrinti{position:static}}
 @media(max-width:480px){.metro .ilerleme{width:100%}.serit .cubuk{width:80px}.cekmece{width:100vw}}
-</style></head><body><div id="sonbak"></div><label class="kodsec"><input type="checkbox" class="kodsec"> Kodları göster</label><div id="suzgec"></div><div id="kok">Veri yok.</div><div id="yol"></div><div id="cekmece"></div>
+</style></head><body><div id="sonbak"></div><label class="kodsec"><input type="checkbox" class="kodsec"> Kodları göster</label><div class="sekmeler" role="tablist"><button type="button" role="tab" class="sekme" data-sekme="pano" aria-selected="true">Pano</button><button type="button" role="tab" class="sekme" data-sekme="metro" aria-selected="false">Metro</button></div><div id="kok">Veri yok.</div><div id="metro" hidden><div id="suzgec"></div><div id="yol"></div></div><div id="cekmece"></div>
 <script src="kokpit.js"></script>
 <script>
 // Veri: gömülü <script id="veri" type="application/json"> varsa o, yoksa harita.json okunur.
@@ -66,7 +73,7 @@ details.hat>summary{list-style:none;display:flex;flex-wrap:wrap;gap:8px 12px;ali
   }
   var kaydirIlk = true;
   function durumUygula() {
-    kodUygula(); hatUygula();
+    kodUygula(); hatUygula(); sekmeUygula();
     if (kaydirIlk) { kaydirIlk = false; if (ds.kaydir) window.scrollTo(0, ds.kaydir); }
   }
   document.addEventListener("toggle", function (e) {
@@ -78,12 +85,17 @@ details.hat>summary{list-style:none;display:flex;flex-wrap:wrap;gap:8px 12px;ali
     clearTimeout(kaydirZ);
     kaydirZ = setTimeout(function () { ds.kaydir = window.scrollY || 0; sakla(); }, 150);
   });
+  function sekmeUygula() {
+    var m = ds.sekme === "metro";
+    var k = document.getElementById("kok"), me = document.getElementById("metro"); if (k) k.hidden = m; if (me) me.hidden = !m;
+    Array.prototype.forEach.call(document.querySelectorAll(".sekme"), function (b) { b.setAttribute("aria-selected", String(b.getAttribute("data-sekme") === (m ? "metro" : "pano"))); });
+  }
   function yolCiz() { document.getElementById("yol").innerHTML = window.metroHtml(son, suz); isaretle(); }
   function ciz(v) {
     var y0 = window.scrollY || 0;
     son = v;
     document.getElementById("suzgec").innerHTML = window.suzgecHtml(v, suz);
-    document.getElementById("kok").innerHTML = window.kokpitHtml(v);
+    document.getElementById("kok").innerHTML = window.yerlesimHtml(v);
     yolCiz();
     isaretle();
     durumUygula();
@@ -126,10 +138,14 @@ details.hat>summary{list-style:none;display:flex;flex-wrap:wrap;gap:8px 12px;ali
         yanit: t.getAttribute("data-yanit"), soz: kutu ? kutu.value : "" } });
       return;
     }
+    if (t.classList.contains("sekme")) { ds.sekme = t.getAttribute("data-sekme"); sekmeUygula(); sakla(); return; }
     var ist = t.closest ? t.closest(".ist") : null;
     if (ist) c.innerHTML = window.metroCekmeceHtml(son, ist.getAttribute("data-kod"));
     else if (t.classList.contains("kodsec")) { if (t.tagName !== "INPUT") return; ds.kod = !!t.checked; kodUygula(); sakla(); }
-    else if (t.classList.contains("mad")) c.innerHTML = window.cekmeceHtml(son, t.getAttribute("data-kod"));
+    else if (t.classList.contains("mad")) {
+      var ay = document.getElementById("ayrinti"), kd = t.getAttribute("data-kod");
+      if (ay && ds.sekme !== "metro") ay.innerHTML = window.cekmeceHtml(son, kd).replace("cekmece","ayr-ic"); else c.innerHTML = window.cekmeceHtml(son, kd);
+    }
     else if (t.classList.contains("tema")) {
       var b = document.body, k = b.getAttribute("data-tema");
       var koyu = k ? k === "koyu" : window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;

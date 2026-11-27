@@ -1,11 +1,14 @@
 ---
 tur: fikir
 id: F-0015
-durum: taslak
+durum: yerlesti
 kaynak: kisi
 tarih: 2026-11-27
 boyut: L
 merdiven: 1
+dogrulandi: evet
+maddeler: mot-hrt-13, mot-hrt-13a, mot-hrt-13b, mot-hrt-13c, mot-hrt-13d, mot-hrt-13e, mot-hrt-13f, mot-hrt-13g, mot-hrt-13h, mot-hrt-13i
+ilerleme: 2/10
 ---
 # F-0015 Harita paneli görseldeki pano düzeninde: üst şerit, altı kart, sağ ayrıntı, alt şerit; metro kalır
 
@@ -86,3 +89,8 @@ alan: MOT-HRT
 - Sıra: 13a önce; 13b 13a'ya, 13c–13g 13b'ye, 13h 13d'ye, 13i hepsine bağlı.
 - F-0018 (Claude'a sor düğmeleri) 13d / 13e kartlarına düğme ekler; 13e'den sonra gelir.
 - F-0016 (Sorular paneli, MOT-KOS-34a / 35c) "senden beklenen" kartına taşınır; çift görünüm kalmaz.
+
+<!-- yh:baglar -->
+## Bağlar (yh üretti)
+- Maddeler: [[Harita 5 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-13a|MOT-HRT-13a]], [[Harita 5 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-13b|MOT-HRT-13b]], [[Harita 5 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-13c|MOT-HRT-13c]], [[Harita 5 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-13d|MOT-HRT-13d]], [[Harita 5 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-13e|MOT-HRT-13e]], [[Harita 5 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-13f|MOT-HRT-13f]], [[Harita 5 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-13g|MOT-HRT-13g]], [[Harita 5 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-13h|MOT-HRT-13h]], [[Harita 5 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-13i|MOT-HRT-13i]], [[Harita 5 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-13|MOT-HRT-13]]
+<!-- /yh:baglar -->

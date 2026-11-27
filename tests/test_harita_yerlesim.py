@@ -1,0 +1,58 @@
+"""Yerleşim iskeleti (harita/kokpit.js yerlesimHtml, harita.html sekmeleri): MOT-HRT-13b."""
+import json
+import shutil
+import subprocess
+import unittest
+from pathlib import Path
+
+KOK = Path(__file__).resolve().parent.parent
+JS = KOK / "harita" / "kokpit.js"
+NODE = shutil.which("node")
+
+VERI = {
+    "serit": {
+        "dal": "yh/gece",
+        "dallar": [{"ad": "Motor", "toplam": 4, "biten": 1}],
+        "renkler": [{"kod": "tamam", "ad": "Tamamlanan", "sayi": 3}, {"kod": "engelli", "ad": "Engelli", "sayi": 0}],
+        "surucu": {"canli": True, "madde": "MOT-1"},
+    },
+    "alt_serit": {
+        "yedi_gun": [{"gun": "2026-11-27", "biten": 2, "acilan": 1, "reddedilen": 0}],
+        "son_kararlar": [{"id": "K-1", "soru": "<b>?", "cevap": "evet", "tarih": "x"}],
+        "gece_raporu": {"var": False, "ozet": []},
+        "limitler": [{"hesap": "ana", "bes_saat": {"yuzde": 40}, "bayat": False}],
+    },
+    "durum_cubugu": {"metin": "%40"},
+    "pano": {"bitis": {"biten": 9}},
+}
+
+
+@unittest.skipUnless(NODE, "node yok")
+class Yerlesim(unittest.TestCase):
+    def html(self) -> str:
+        kod = (
+            "const {yerlesimHtml}=require(process.argv[1]);"
+            "process.stdout.write(yerlesimHtml(JSON.parse(require('fs').readFileSync(0,'utf8'))))"
+        )
+        r = subprocess.run(
+            [NODE, "-e", kod, str(JS)], input=json.dumps(VERI), capture_output=True, text=True, encoding="utf-8", check=True
+        )
+        return r.stdout
+
+    def test_dort_bolge(self) -> None:
+        h = self.html()
+        for parca in ('class="ust"', 'class="kartlar"', 'id="ayrinti"', 'class="alt-serit"', "Tamamlanan", "Canlı", "MOT-1"):
+            self.assertIn(parca, h)
+
+    def test_metin_kacirilir(self) -> None:
+        self.assertNotIn("<b>?", self.html())
+
+    def test_sayfada_iki_sekme(self) -> None:
+        s = (KOK / "harita" / "harita.html").read_text(encoding="utf-8")
+        self.assertIn('data-sekme="pano"', s)
+        self.assertIn('data-sekme="metro"', s)
+        self.assertIn("yerlesimHtml", s)
+
+
+if __name__ == "__main__":
+    unittest.main()

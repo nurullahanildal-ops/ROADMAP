@@ -4,7 +4,7 @@
    "id": "roadmap",
    "ad": "Roadmap",
    "not": "yol-haritasi/Roadmap.md",
-   "x": 5325,
+   "x": 5775,
    "y": 0,
    "duzey": 0,
    "kod": "",
@@ -14,7 +14,7 @@
    "id": "k0",
    "ad": "Motor",
    "not": "yol-haritasi/kategoriler/Motor.md",
-   "x": 3150,
+   "x": 3450,
    "y": 180,
    "duzey": 1,
    "kod": "",
@@ -152,18 +152,18 @@
   },
   {
    "id": "k0a13",
-   "ad": "Plan yürütücü — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma",
-   "not": "yol-haritasi/alanlar/Motor/Plan yürütücü — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma.md",
+   "ad": "Harita 5 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol",
+   "not": "yol-haritasi/alanlar/Motor/Harita 5 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol.md",
    "x": 3900,
    "y": 360,
    "duzey": 2,
    "kod": "",
-   "renk": "4"
+   "renk": "3"
   },
   {
    "id": "k0a14",
-   "ad": "Plan yürütücü 2 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma",
-   "not": "yol-haritasi/alanlar/Motor/Plan yürütücü 2 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma.md",
+   "ad": "Plan yürütücü — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma",
+   "not": "yol-haritasi/alanlar/Motor/Plan yürütücü — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma.md",
    "x": 4200,
    "y": 360,
    "duzey": 2,
@@ -172,8 +172,8 @@
   },
   {
    "id": "k0a15",
-   "ad": "Plan yürütücü 3 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma",
-   "not": "yol-haritasi/alanlar/Motor/Plan yürütücü 3 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma.md",
+   "ad": "Plan yürütücü 2 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma",
+   "not": "yol-haritasi/alanlar/Motor/Plan yürütücü 2 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma.md",
    "x": 4500,
    "y": 360,
    "duzey": 2,
@@ -182,8 +182,8 @@
   },
   {
    "id": "k0a16",
-   "ad": "Plan yürütücü 4 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma",
-   "not": "yol-haritasi/alanlar/Motor/Plan yürütücü 4 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma.md",
+   "ad": "Plan yürütücü 3 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma",
+   "not": "yol-haritasi/alanlar/Motor/Plan yürütücü 3 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma.md",
    "x": 4800,
    "y": 360,
    "duzey": 2,
@@ -192,8 +192,8 @@
   },
   {
    "id": "k0a17",
-   "ad": "Plan yürütücü 5 — Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek",
-   "not": "yol-haritasi/alanlar/Motor/Plan yürütücü 5 — Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek.md",
+   "ad": "Plan yürütücü 4 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma",
+   "not": "yol-haritasi/alanlar/Motor/Plan yürütücü 4 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma.md",
    "x": 5100,
    "y": 360,
    "duzey": 2,
@@ -202,39 +202,59 @@
   },
   {
    "id": "k0a18",
+   "ad": "Plan yürütücü 5 — Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek",
+   "not": "yol-haritasi/alanlar/Motor/Plan yürütücü 5 — Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek.md",
+   "x": 5400,
+   "y": 360,
+   "duzey": 2,
+   "kod": "",
+   "renk": "4"
+  },
+  {
+   "id": "k0a19",
    "ad": "Plan yürütücü 6 — Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek",
    "not": "yol-haritasi/alanlar/Motor/Plan yürütücü 6 — Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek.md",
-   "x": 5400,
+   "x": 5700,
    "y": 360,
    "duzey": 2,
    "kod": "",
    "renk": "3"
   },
   {
-   "id": "k0a19",
-   "ad": "Sinir ağı — Bir iş bitince bütün notlar ve durum dosyaları senkron; madde",
-   "not": "yol-haritasi/alanlar/Motor/Sinir ağı — Bir iş bitince bütün notlar ve durum dosyaları senkron; madde.md",
-   "x": 5700,
-   "y": 360,
-   "duzey": 2,
-   "kod": "",
-   "renk": "4"
-  },
-  {
    "id": "k0a20",
-   "ad": "Sorgu — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor",
-   "not": "yol-haritasi/alanlar/Motor/Sorgu — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor.md",
+   "ad": "Plan yürütücü 7 — Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek",
+   "not": "yol-haritasi/alanlar/Motor/Plan yürütücü 7 — Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek.md",
    "x": 6000,
    "y": 360,
    "duzey": 2,
    "kod": "",
-   "renk": "4"
+   "renk": ""
   },
   {
    "id": "k0a21",
+   "ad": "Sinir ağı — Bir iş bitince bütün notlar ve durum dosyaları senkron; madde",
+   "not": "yol-haritasi/alanlar/Motor/Sinir ağı — Bir iş bitince bütün notlar ve durum dosyaları senkron; madde.md",
+   "x": 6300,
+   "y": 360,
+   "duzey": 2,
+   "kod": "",
+   "renk": "4"
+  },
+  {
+   "id": "k0a22",
+   "ad": "Sorgu — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor",
+   "not": "yol-haritasi/alanlar/Motor/Sorgu — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor.md",
+   "x": 6600,
+   "y": 360,
+   "duzey": 2,
+   "kod": "",
+   "renk": "4"
+  },
+  {
+   "id": "k0a23",
    "ad": "Çekirdek — motorun çekirdeği",
    "not": "yol-haritasi/alanlar/Motor/Çekirdek — motorun çekirdeği.md",
-   "x": 6300,
+   "x": 6900,
    "y": 360,
    "duzey": 2,
    "kod": "",
@@ -244,7 +264,7 @@
    "id": "k1",
    "ad": "Eklenti",
    "not": "yol-haritasi/kategoriler/Eklenti.md",
-   "x": 6750,
+   "x": 7350,
    "y": 180,
    "duzey": 1,
    "kod": "",
@@ -254,7 +274,7 @@
    "id": "k1a0",
    "ad": "Eklenti ve kurulum — Claude Code eklentisi, yh, kancalar, projeme kur",
    "not": "yol-haritasi/alanlar/Eklenti/Eklenti ve kurulum — Claude Code eklentisi, yh, kancalar, projeme kur.md",
-   "x": 6600,
+   "x": 7200,
    "y": 360,
    "duzey": 2,
    "kod": "",
@@ -264,7 +284,7 @@
    "id": "k1a1",
    "ad": "Eklenti ve kurulum 2 — Claude Code eklentisi ve komutlar kolayca kurulur, güncel kalır",
    "not": "yol-haritasi/alanlar/Eklenti/Eklenti ve kurulum 2 — Claude Code eklentisi ve komutlar kolayca kurulur, güncel kalır.md",
-   "x": 6900,
+   "x": 7500,
    "y": 360,
    "duzey": 2,
    "kod": "",
@@ -274,7 +294,7 @@
    "id": "k2",
    "ad": "Yayın",
    "not": "yol-haritasi/kategoriler/Yayın.md",
-   "x": 7500,
+   "x": 8100,
    "y": 180,
    "duzey": 1,
    "kod": "",
@@ -284,7 +304,7 @@
    "id": "k2a0",
    "ad": "Herkese açık sürüm — başka biri yh'yi kurup kendi projesinde yol bulabilsin",
    "not": "yol-haritasi/alanlar/Yayın/Herkese açık sürüm — başka biri yh'yi kurup kendi projesinde yol bulabilsin.md",
-   "x": 7200,
+   "x": 7800,
    "y": 360,
    "duzey": 2,
    "kod": "",
@@ -294,7 +314,7 @@
    "id": "k2a1",
    "ad": "Herkese açık sürüm 2 — başka biri yh'yi kurup kendi projesinde yol bulabilsin",
    "not": "yol-haritasi/alanlar/Yayın/Herkese açık sürüm 2 — başka biri yh'yi kurup kendi projesinde yol bulabilsin.md",
-   "x": 7500,
+   "x": 8100,
    "y": 360,
    "duzey": 2,
    "kod": "",
@@ -304,7 +324,7 @@
    "id": "k2a2",
    "ad": "Herkese açık sürüm 3 — başka biri yh'yi kurup kendi projesinde yol bulabilsin",
    "not": "yol-haritasi/alanlar/Yayın/Herkese açık sürüm 3 — başka biri yh'yi kurup kendi projesinde yol bulabilsin.md",
-   "x": 7800,
+   "x": 8400,
    "y": 360,
    "duzey": 2,
    "kod": "",
@@ -413,6 +433,14 @@
    "alt": "k0a21"
   },
   {
+   "ust": "k0",
+   "alt": "k0a22"
+  },
+  {
+   "ust": "k0",
+   "alt": "k0a23"
+  },
+  {
    "ust": "k1",
    "alt": "k1a0"
   },
@@ -436,9 +464,9 @@
  "sunum": {
   "proje": {
    "ad": "yol-haritasi",
-   "biten": 256,
-   "toplam": 267,
-   "yuzde": 95
+   "biten": 258,
+   "toplam": 289,
+   "yuzde": 89
   },
   "simdi": {
    "kod": "YAY-HER-1d",
@@ -3103,6 +3131,198 @@
       ]
      },
      {
+      "kod": "MOT-HRT",
+      "ad": "Harita 5 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol",
+      "not": "Harita 5 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol.md",
+      "biten": 2,
+      "toplam": 9,
+      "yuzde": 22,
+      "simdi": false,
+      "maddeler": [
+       {
+        "kod": "MOT-HRT-13",
+        "id": "mot-hrt-13",
+        "numara": "13",
+        "baslik": "Pano düzeni: üst şerit, altı kart, sağ ayrıntı, alt şerit; metro sekmede kalır",
+        "sade": "Harita paneli tek bakışta her şeyi gösteren panoya döner.",
+        "durum": "bekliyor",
+        "havuz": false,
+        "kilometre": "",
+        "bagimli": [],
+        "simdi": false,
+        "biten": 2,
+        "toplam": 9,
+        "yuzde": 22,
+        "alt": [
+         {
+          "kod": "MOT-HRT-13a",
+          "id": "mot-hrt-13a",
+          "numara": "13a",
+          "baslik": "Pano verisi: haritaveri altı kartın, şeritlerin ve durum çubuğunun alanlarını agac.json'a tek yerden yazar",
+          "sade": "Panonun bütün bilgisi tek dosyadan gelir.",
+          "durum": "bitti",
+          "havuz": false,
+          "kilometre": "",
+          "bagimli": [],
+          "simdi": false,
+          "biten": 1,
+          "toplam": 1,
+          "yuzde": 100,
+          "alt": []
+         },
+         {
+          "kod": "MOT-HRT-13b",
+          "id": "mot-hrt-13b",
+          "numara": "13b",
+          "baslik": "Yerleşim iskeleti: üst şerit, altı kart ızgarası, sağ ayrıntı, alt şerit; metro görünümü ikinci sekme",
+          "sade": "Panel yeni düzene geçer, eski metro görünümü sekmede kalır.",
+          "durum": "bitti",
+          "havuz": false,
+          "kilometre": "",
+          "bagimli": [
+           "MOT-HRT-13a"
+          ],
+          "simdi": false,
+          "biten": 1,
+          "toplam": 1,
+          "yuzde": 100,
+          "alt": []
+         },
+         {
+          "kod": "MOT-HRT-13c",
+          "id": "mot-hrt-13c",
+          "numara": "13c",
+          "baslik": "Üst şerit: durum ve dal seçicisi, kelimeli renk anahtarı, tema, gece sürücüsü hapı",
+          "sade": "Üstte durum, renkler ve gece koşusu görünür.",
+          "durum": "bekliyor",
+          "havuz": false,
+          "kilometre": "",
+          "bagimli": [
+           "MOT-HRT-13b"
+          ],
+          "simdi": false,
+          "biten": 0,
+          "toplam": 1,
+          "yuzde": 0,
+          "alt": []
+         },
+         {
+          "kod": "MOT-HRT-13d",
+          "id": "mot-hrt-13d",
+          "numara": "13d",
+          "baslik": "Kartlar 1: nerede kaldık + Sürdür, sırada 5, senden beklenen Onayla / Reddet + gece dalı İncele",
+          "sade": "Nerede kalındığı, sıradaki işler ve kişiden beklenenler kartta durur.",
+          "durum": "bekliyor",
+          "havuz": false,
+          "kilometre": "",
+          "bagimli": [
+           "MOT-HRT-13b"
+          ],
+          "simdi": false,
+          "biten": 0,
+          "toplam": 1,
+          "yuzde": 0,
+          "alt": []
+         },
+         {
+          "kod": "MOT-HRT-13e",
+          "id": "mot-hrt-13e",
+          "numara": "13e",
+          "baslik": "Kartlar 2: sorunlar, yolda çıkan hatalar (ret ve ders), bitiş halkası + kilometre noktaları",
+          "sade": "Sorunlar, hatalar ve bitişe ne kaldığı kartta durur.",
+          "durum": "bekliyor",
+          "havuz": false,
+          "kilometre": "",
+          "bagimli": [
+           "MOT-HRT-13b"
+          ],
+          "simdi": false,
+          "biten": 0,
+          "toplam": 1,
+          "yuzde": 0,
+          "alt": []
+         },
+         {
+          "kod": "MOT-HRT-13f",
+          "id": "mot-hrt-13f",
+          "numara": "13f",
+          "baslik": "Sağ ayrıntı paneli: kabul tik listesi, kanıt, karar / ders, VS Code'da aç, geçmiş",
+          "sade": "Bir işe tıklayınca bütün ayrıntısı sağda açılır.",
+          "durum": "bekliyor",
+          "havuz": false,
+          "kilometre": "",
+          "bagimli": [
+           "MOT-HRT-13b"
+          ],
+          "simdi": false,
+          "biten": 0,
+          "toplam": 1,
+          "yuzde": 0,
+          "alt": []
+         },
+         {
+          "kod": "MOT-HRT-13g",
+          "id": "mot-hrt-13g",
+          "numara": "13g",
+          "baslik": "Alt şerit: 7 günlük özet, son kararlar, gece raporu ve limit halkaları",
+          "sade": "Altta son hafta, kararlar ve gece koşusunun özeti durur.",
+          "durum": "bekliyor",
+          "havuz": false,
+          "kilometre": "",
+          "bagimli": [
+           "MOT-HRT-13b"
+          ],
+          "simdi": false,
+          "biten": 0,
+          "toplam": 1,
+          "yuzde": 0,
+          "alt": []
+         },
+         {
+          "kod": "MOT-HRT-13h",
+          "id": "mot-hrt-13h",
+          "numara": "13h",
+          "baslik": "Durum çubuğu satırı ve düğme eylemleri: Sürdür, Onayla / Reddet, İncele eklentide yh komutuna bağlanır",
+          "sade": "Paneldeki düğmeler gerçekten iş yaptırır.",
+          "durum": "bekliyor",
+          "havuz": false,
+          "kilometre": "",
+          "bagimli": [
+           "MOT-HRT-13d"
+          ],
+          "simdi": false,
+          "biten": 0,
+          "toplam": 1,
+          "yuzde": 0,
+          "alt": []
+         },
+         {
+          "kod": "MOT-HRT-13i",
+          "id": "mot-hrt-13i",
+          "numara": "13i",
+          "baslik": "Kokpit testi her bölüm ve boş durum; ekran görüntüsü kişinin gözüne",
+          "sade": "Pano testle denenir, son bakışı kişi yapar.",
+          "durum": "bekliyor",
+          "havuz": false,
+          "kilometre": "",
+          "bagimli": [
+           "MOT-HRT-13h",
+           "MOT-HRT-13c",
+           "MOT-HRT-13e",
+           "MOT-HRT-13f",
+           "MOT-HRT-13g"
+          ],
+          "simdi": false,
+          "biten": 0,
+          "toplam": 1,
+          "yuzde": 0,
+          "alt": []
+         }
+        ]
+       }
+      ]
+     },
+     {
       "kod": "MOT-KOS",
       "ad": "Plan yürütücü — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma",
       "not": "Plan yürütücü — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma.md",
@@ -4236,8 +4456,8 @@
       "ad": "Plan yürütücü 6 — Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek",
       "not": "Plan yürütücü 6 — Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek.md",
       "biten": 8,
-      "toplam": 10,
-      "yuzde": 80,
+      "toplam": 17,
+      "yuzde": 47,
       "simdi": false,
       "maddeler": [
        {
@@ -4426,6 +4646,288 @@
           "havuz": false,
           "kilometre": "",
           "bagimli": [],
+          "simdi": false,
+          "biten": 0,
+          "toplam": 1,
+          "yuzde": 0,
+          "alt": []
+         }
+        ]
+       },
+       {
+        "kod": "MOT-KOS-36",
+        "id": "mot-kos-36",
+        "numara": "36",
+        "baslik": "Kişi yokken koşu: yh-kos sürücüyü başlatır, kişi dönünce durur; yh-gece gece koşusu",
+        "sade": "Kişi yokken işler kendiliğinden ilerler.",
+        "durum": "bekliyor",
+        "havuz": false,
+        "kilometre": "",
+        "bagimli": [],
+        "simdi": false,
+        "biten": 0,
+        "toplam": 7,
+        "yuzde": 0,
+        "alt": [
+         {
+          "kod": "MOT-KOS-36a",
+          "id": "mot-kos-36a",
+          "numara": "36a",
+          "baslik": "Sürücü kipi: kos (dal yok, limitte durur, dur isteğinde durur) ve gece (gece dalı, limit bekler, dur isteğini yok sayar, rapor)",
+          "sade": "Gündüz ve gece koşusu ayrı kurallarla yürür.",
+          "durum": "bekliyor",
+          "havuz": false,
+          "kilometre": "",
+          "bagimli": [],
+          "simdi": false,
+          "biten": 0,
+          "toplam": 1,
+          "yuzde": 0,
+          "alt": []
+         },
+         {
+          "kod": "MOT-KOS-36b",
+          "id": "mot-kos-36b",
+          "numara": "36b",
+          "baslik": "Dur isteği: yh kos dur işaret yazar; sürücü madde arasında görür, eldeki maddeyi bitirip durur",
+          "sade": "Dur denince koşu eldeki işi bitirip durur.",
+          "durum": "bekliyor",
+          "havuz": false,
+          "kilometre": "",
+          "bagimli": [
+           "MOT-KOS-36a"
+          ],
+          "simdi": false,
+          "biten": 0,
+          "toplam": 1,
+          "yuzde": 0,
+          "alt": []
+         },
+         {
+          "kod": "MOT-KOS-36c",
+          "id": "mot-kos-36c",
+          "numara": "36c",
+          "baslik": "Kişi dönüşü: UserPromptSubmit kancası kos kipinde canlı sürücüye dur isteği yazar",
+          "sade": "Kişi yazınca gündüz koşusu kendiliğinden durur.",
+          "durum": "bekliyor",
+          "havuz": false,
+          "kilometre": "",
+          "bagimli": [
+           "MOT-KOS-36b"
+          ],
+          "simdi": false,
+          "biten": 0,
+          "toplam": 1,
+          "yuzde": 0,
+          "alt": []
+         },
+         {
+          "kod": "MOT-KOS-36d",
+          "id": "mot-kos-36d",
+          "numara": "36d",
+          "baslik": "Sen yokken özeti: sürücü durunca biten, açılan soru ve kapanmayan madde kısa özeti kişinin ilk yanıtında",
+          "sade": "Kişi dönünce yokken ne yapıldığını görür.",
+          "durum": "bekliyor",
+          "havuz": false,
+          "kilometre": "",
+          "bagimli": [
+           "MOT-KOS-36b"
+          ],
+          "simdi": false,
+          "biten": 0,
+          "toplam": 1,
+          "yuzde": 0,
+          "alt": []
+         },
+         {
+          "kod": "MOT-KOS-36e",
+          "id": "mot-kos-36e",
+          "numara": "36e",
+          "baslik": "Komutlar: /yh-kos sürücüyü başlatır (durum kalır), yeni /yh-gece; kurulum ikisini kurar",
+          "sade": "İki komutla gündüz ve gece koşusu başlar.",
+          "durum": "bekliyor",
+          "havuz": false,
+          "kilometre": "",
+          "bagimli": [
+           "MOT-KOS-36a"
+          ],
+          "simdi": false,
+          "biten": 0,
+          "toplam": 1,
+          "yuzde": 0,
+          "alt": []
+         },
+         {
+          "kod": "MOT-KOS-36f",
+          "id": "mot-kos-36f",
+          "numara": "36f",
+          "baslik": "Bekçi: yh kos bekci ölü gece sürücüsünü yeniden başlatır; plan bitince ya da hazır iş yokken başlatmaz",
+          "sade": "Gece koşusu çökerse kendiliğinden yeniden başlar.",
+          "durum": "bekliyor",
+          "havuz": false,
+          "kilometre": "",
+          "bagimli": [
+           "MOT-KOS-36a"
+          ],
+          "simdi": false,
+          "biten": 0,
+          "toplam": 1,
+          "yuzde": 0,
+          "alt": []
+         },
+         {
+          "kod": "MOT-KOS-36g",
+          "id": "mot-kos-36g",
+          "numara": "36g",
+          "baslik": "Uçtan uca test: dur isteği, kişi dönüşü, gece kipi limit beklemesi, bekçi",
+          "sade": "İki koşu da tek testte denenir.",
+          "durum": "bekliyor",
+          "havuz": false,
+          "kilometre": "",
+          "bagimli": [
+           "MOT-KOS-36c",
+           "MOT-KOS-36d",
+           "MOT-KOS-36e",
+           "MOT-KOS-36f"
+          ],
+          "simdi": false,
+          "biten": 0,
+          "toplam": 1,
+          "yuzde": 0,
+          "alt": []
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "kod": "MOT-KOS",
+      "ad": "Plan yürütücü 7 — Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek",
+      "not": "Plan yürütücü 7 — Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek.md",
+      "biten": 0,
+      "toplam": 6,
+      "yuzde": 0,
+      "simdi": false,
+      "maddeler": [
+       {
+        "kod": "MOT-KOS-37",
+        "id": "mot-kos-37",
+        "numara": "37",
+        "baslik": "Claude'a sor: panel satırından istek, koşu çözer",
+        "sade": "Paneldeki bir sorun ya da hata tek düğmeyle Claude'a çözdürülür.",
+        "durum": "bekliyor",
+        "havuz": false,
+        "kilometre": "",
+        "bagimli": [],
+        "simdi": false,
+        "biten": 0,
+        "toplam": 6,
+        "yuzde": 0,
+        "alt": [
+         {
+          "kod": "MOT-KOS-37a",
+          "id": "mot-kos-37a",
+          "numara": "37a",
+          "baslik": "İstek kaydı: yh iste sorun|soru|hata hedef; _durum/istekler altında durum kuyrukta, yapılıyor, çözüldü",
+          "sade": "Düğmeye basınca istek kayda girer.",
+          "durum": "bekliyor",
+          "havuz": false,
+          "kilometre": "",
+          "bagimli": [],
+          "simdi": false,
+          "biten": 0,
+          "toplam": 1,
+          "yuzde": 0,
+          "alt": []
+         },
+         {
+          "kod": "MOT-KOS-37b",
+          "id": "mot-kos-37b",
+          "numara": "37b",
+          "baslik": "Koşu isteği alır: madde arasında istek ilgili alanda madde olur, kaynağı istek, sıranın önüne girer",
+          "sade": "Çalışan koşu isteği sıradaki iş olarak alır.",
+          "durum": "bekliyor",
+          "havuz": false,
+          "kilometre": "",
+          "bagimli": [
+           "MOT-KOS-37a",
+           "MOT-KOS-35d"
+          ],
+          "simdi": false,
+          "biten": 0,
+          "toplam": 1,
+          "yuzde": 0,
+          "alt": []
+         },
+         {
+          "kod": "MOT-KOS-37c",
+          "id": "mot-kos-37c",
+          "numara": "37c",
+          "baslik": "Paket isteğin bağlamını taşır (sorun metni, ret nedeni, ders); madde kapanınca istek çözüldü ve sorun kapanır",
+          "sade": "Claude sorunu tüm bağlamıyla görür ve kapatınca istek çözülür.",
+          "durum": "bekliyor",
+          "havuz": false,
+          "kilometre": "",
+          "bagimli": [
+           "MOT-KOS-37b"
+          ],
+          "simdi": false,
+          "biten": 0,
+          "toplam": 1,
+          "yuzde": 0,
+          "alt": []
+         },
+         {
+          "kod": "MOT-KOS-37d",
+          "id": "mot-kos-37d",
+          "numara": "37d",
+          "baslik": "Soru isteği: öneri seçeneklerini zenginleştirir, cevabı kişi verir",
+          "sade": "Soru için Claude öneri hazırlar, karar kişide kalır.",
+          "durum": "bekliyor",
+          "havuz": false,
+          "kilometre": "",
+          "bagimli": [
+           "MOT-KOS-37a"
+          ],
+          "simdi": false,
+          "biten": 0,
+          "toplam": 1,
+          "yuzde": 0,
+          "alt": []
+         },
+         {
+          "kod": "MOT-KOS-37e",
+          "id": "mot-kos-37e",
+          "numara": "37e",
+          "baslik": "Panel düğmeleri: sorunlar, sorular, yolda çıkan hatalar satırında; eklenti yh iste çağırır; istek durumu satırda",
+          "sade": "Panelde her satırda düğme ve isteğin durumu görünür.",
+          "durum": "bekliyor",
+          "havuz": false,
+          "kilometre": "",
+          "bagimli": [
+           "MOT-KOS-37a",
+           "MOT-HRT-13e"
+          ],
+          "simdi": false,
+          "biten": 0,
+          "toplam": 1,
+          "yuzde": 0,
+          "alt": []
+         },
+         {
+          "kod": "MOT-KOS-37f",
+          "id": "mot-kos-37f",
+          "numara": "37f",
+          "baslik": "Uçtan uca test: hata satırından istek, sürücü alır, madde kapanır, panel durumu",
+          "sade": "Bütün döngü tek testte denenir.",
+          "durum": "bekliyor",
+          "havuz": false,
+          "kilometre": "",
+          "bagimli": [
+           "MOT-KOS-37c",
+           "MOT-KOS-37d",
+           "MOT-KOS-37e"
+          ],
           "simdi": false,
           "biten": 0,
           "toplam": 1,
@@ -5763,9 +6265,9 @@
       ]
      }
     ],
-    "biten": 256,
-    "toplam": 267,
-    "yuzde": 95,
+    "biten": 258,
+    "toplam": 289,
+    "yuzde": 89,
     "simdi": true
    }
   ]

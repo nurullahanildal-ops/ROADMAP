@@ -159,6 +159,44 @@ function kokpitHtml(veri) {
   return '<div class="kokpit">' + basla(v) + [kaldik(p), sirada(p), beklenen(p), sorunlar(v), hatalar(v), bitis(p)].join("") + "</div>";
 }
 
+// Yerleşim (MOT-HRT-13b): üst şerit, altı kart ızgarası, sağ ayrıntı, alt şerit. Metro görünümü ayrı sekmede kalır.
+function ustSerit(v) {
+  var s = v.serit || {}, c = v.durum_cubugu || {}, su = s.surucu || {};
+  var dal = '<span class="dal">' + esc(s.dal || "") + "</span>";
+  var dallar = (s.dallar || []).map(function (d) {
+    return "<option>" + esc(d.ad) + " (" + d.biten + "/" + d.toplam + ")</option>";
+  }).join("");
+  var renk = (s.renkler || []).map(function (r) {
+    return '<span class="renk r-' + esc(r.kod) + '"><i></i>' + esc(r.ad) + " <b>" + r.sayi + "</b></span>";
+  }).join("");
+  var hap = '<span class="hap ' + (su.canli ? "canli" : "durdu") + '">' + (su.canli ? "Canlı" : "Durdu") + (su.madde ? " · " + esc(su.madde) : "") + "</span>";
+  return '<header class="ust">' + dal + '<select class="dalsec" aria-label="Dal">' + dallar + "</select>" +
+    '<span class="renkler">' + renk + "</span>" + hap + (c.metin ? '<span class="sade">' + esc(c.metin) + "</span>" : "") + "</header>";
+}
+
+function altSerit(v) {
+  var a = v.alt_serit || {};
+  var gun = (a.yedi_gun || []).map(function (g) {
+    return '<li title="' + esc(g.gun) + '">' + esc(String(g.gun).slice(5)) + ": " + g.biten + " biten, " + g.acilan + " açılan</li>";
+  }).join("");
+  var kar = (a.son_kararlar || []).map(function (k) { return "<li>" + esc(k.id) + " " + esc(k.soru) + " → " + esc(k.cevap) + "</li>"; }).join("");
+  var r = a.gece_raporu || {};
+  var gece = r.var ? (r.ozet || []).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") : '<li class="sade">Gece raporu yok.</li>';
+  var lim = (a.limitler || []).map(function (l) {
+    var f = function (ad, d) { return d ? ad + " %" + d.yuzde : ""; };
+    return "<li>" + esc(l.hesap) + ": " + [f("5 saat", l.bes_saat), f("hafta", l.hafta)].filter(Boolean).join(", ") + (l.bayat ? " (bayat)" : "") + "</li>";
+  }).join("");
+  function b(ad, ic) { return '<section class="kutu"><h3>' + ad + "</h3><ul>" + (ic || '<li class="sade">Yok.</li>') + "</ul></section>"; }
+  return '<footer class="alt-serit">' + b("Son 7 gün", gun) + b("Son kararlar", kar) + b("Gece raporu", gece) + b("Limitler", lim) + "</footer>";
+}
+
+function yerlesimHtml(veri) {
+  var v = veri || {}, p = v.pano || {};
+  var kartlar = [kaldik(p), sirada(p), beklenen(p), sorunlar(v), hatalar(v), bitis(p)].join("");
+  return ustSerit(v) + '<div class="yerlesim"><main class="kartlar">' + basla(v) + kartlar +
+    '</main><aside class="ayrinti" id="ayrinti"><p class="sade">Bir maddeye tıkla: ayrıntısı burada açılır.</p></aside></div>' + altSerit(v);
+}
+
 // Yol (MOT-HRT-2b): alan başına bir dal şeridi; ilerleme, Buradasın, biten dallar katlı.
 var DURUM = { "x": "☑", " ": "☐", "/": "◐", "y": "◑", "?": "?", "!": "!", "-": "–" };
 // Tek durum adı tablosu (MOT-HRT-12): süzgeç, renk anahtarı, çekmeceler ve metro aynı adı yazar.
@@ -357,9 +395,10 @@ function cekmeceHtml(veri, kodu) {
   return '<aside class="cekmece">' + g + '<button type="button" class="kapat">Kapat</button></aside>';
 }
 
-if (typeof module !== "undefined") module.exports = { sonBakisHtml: sonBakisHtml, suzgecHtml: suzgecHtml, kokpitHtml: kokpitHtml, yolHtml: yolHtml, metroHtml: metroHtml, metroCekmeceHtml: metroCekmeceHtml, cekmeceHtml: cekmeceHtml, esc: esc };
+if (typeof module !== "undefined") module.exports = { yerlesimHtml: yerlesimHtml, sonBakisHtml: sonBakisHtml, suzgecHtml: suzgecHtml, kokpitHtml: kokpitHtml, yolHtml: yolHtml, metroHtml: metroHtml, metroCekmeceHtml: metroCekmeceHtml, cekmeceHtml: cekmeceHtml, esc: esc };
 if (typeof window !== "undefined") {
   window.kokpitHtml = kokpitHtml;
+  window.yerlesimHtml = yerlesimHtml;
   window.sonBakisHtml = sonBakisHtml;
   window.yolHtml = yolHtml;
   window.metroHtml = metroHtml;
