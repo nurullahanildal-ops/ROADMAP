@@ -338,9 +338,9 @@
  "sunum": {
   "proje": {
    "ad": "yol-haritasi",
-   "biten": 186,
+   "biten": 187,
    "toplam": 214,
-   "yuzde": 86
+   "yuzde": 87
   },
   "simdi": {
    "kod": "YAY-HER-1d",
@@ -2652,9 +2652,9 @@
       "kod": "MOT-KOS",
       "ad": "Plan yürütücü 3",
       "not": "Plan yürütücü 3.md",
-      "biten": 13,
+      "biten": 14,
       "toplam": 15,
-      "yuzde": 86,
+      "yuzde": 93,
       "simdi": false,
       "maddeler": [
        {
@@ -2878,9 +2878,9 @@
         "kilometre": "",
         "bagimli": [],
         "simdi": false,
-        "biten": 2,
+        "biten": 3,
         "toplam": 4,
-        "yuzde": 50,
+        "yuzde": 75,
         "alt": [
          {
           "kod": "MOT-KOS-22a",
@@ -2922,16 +2922,16 @@
           "numara": "22c",
           "baslik": "Otomatik hesap geçişi: seçili hesap limit_esigi'ne gelince dolmamış öbür hesaba geçer (olay kos_hesap_gecis); hepsi doluysa en erken resetsAt'e kadar bekler",
           "sade": "",
-          "durum": "bekliyor",
+          "durum": "bitti",
           "havuz": false,
           "kilometre": "",
           "bagimli": [
            "MOT-KOS-22b"
           ],
           "simdi": false,
-          "biten": 0,
+          "biten": 1,
           "toplam": 1,
-          "yuzde": 0,
+          "yuzde": 100,
           "alt": []
          },
          {
@@ -4520,9 +4520,9 @@
       ]
      }
     ],
-    "biten": 186,
+    "biten": 187,
     "toplam": 214,
-    "yuzde": 86,
+    "yuzde": 87,
     "simdi": true
    }
   ]

@@ -52,7 +52,8 @@ Amaç: Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar dur
   - [x] **22b** [kos] hesaplar ayarı: config dizin listesi; claude_calistir seçili hesabın CLAUDE_CONFIG_DIR'iyle başlatır; ayar yoksa bugünkü gibi tek hesap [id:: mot-kos-22b] [dependsOn:: mot-kos-22a] ^mot-kos-22b
     - kabul:: .yolharitasi.toml [kos] hesaplar = [~/.claude, ~/.claude-ikinci]; dizin ya da .credentials.json yoksa o hesap atlanır ve uyarı yazılır; testli (sahte claude)
     - kanit:: hesap_dizinleri/hesap_sec + claude_calistir env + sur env; test_hesaplar_ayari_claude_o_dizinle_baslar; 217 test OK, ruff+mypy temiz
-  - [ ] **22c** Otomatik hesap geçişi: seçili hesap limit_esigi'ne gelince dolmamış öbür hesaba geçer (olay kos_hesap_gecis); hepsi doluysa en erken resetsAt'e kadar bekler [id:: mot-kos-22c] [dependsOn:: mot-kos-22b] ^mot-kos-22c
+  - [x] **22c** Otomatik hesap geçişi: seçili hesap limit_esigi'ne gelince dolmamış öbür hesaba geçer (olay kos_hesap_gecis); hepsi doluysa en erken resetsAt'e kadar bekler [id:: mot-kos-22c] [dependsOn:: mot-kos-22b] ^mot-kos-22c
     - kabul:: yarıda kesilen madde [/] kalır ve yeni hesapla ilk o sürer; geçiş devir kartına yazılır; testli
+    - kanit:: kos._limit_bekle önce dolmamış hesaba geçer (kos_hesap_gecis + devir kartı 'Hesap' satırı), hepsi doluysa en erken resetsAt'i bekler; hesap_sec dolu hesabı atlar; test_sur_limitte_dolmamis_hesaba_gecer + test_sur_hepsi_doluysa_en_erken_sifirlanani_bekler; 448 test OK, ruff+mypy temiz
   - [ ] **22d** Görünür limit: kos durum, devir kartı ve gece raporu her hesabın 5 saat / hafta yüzdesini ve sıfırlanma saatini hesap etiketiyle yazar [id:: mot-kos-22d] [dependsOn:: mot-kos-22a] ^mot-kos-22d
     - kabul:: iki hesap iki satır; okunma zamanı eskiyse (5 saatten eski) 'bayat' yazar; testli

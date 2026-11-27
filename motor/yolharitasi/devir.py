@@ -266,6 +266,10 @@ def kart(ayar: Ayar, baglam: int | None = None, model: str = "", yaz: bool = Tru
         if el:
             senden.append(f"{len(el)} iş elinizi bekliyor (ilk: {el[0].kod} {el[0].baslik[:50]})")
         satirlar.append(f"Senden  {'; '.join(senden) if senden else 'hiçbir şey'}")
+        gecis = [k for k in oturum if k.get("olay") == "kos_hesap_gecis"]
+        if gecis:
+            g = gecis[-1]
+            satirlar.append(f"Hesap   {g.get('kimden')} → {g.get('kime')} ({g.get('limit')} limiti doldu; {len(gecis)} geçiş)")
         eklenen = [k for k in oturum if k.get("olay") == "fikir_yerlesti"]
         if eklenen:
             e = eklenen[-1]

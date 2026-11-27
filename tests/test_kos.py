@@ -11,6 +11,7 @@ from unittest import mock
 
 from tests.ornek import KasaTesti
 from yolharitasi import islem, kos
+from yolharitasi.ayar import Ayar
 
 
 class KosTesti(KasaTesti):
@@ -587,6 +588,67 @@ class KosTesti(KasaTesti):
         adlar = [k.get("olay") for k in __import__("yolharitasi.olay", fromlist=["x"]).oku(self.ayar.durum_dizini)]
         self.assertIn("kos_limit_bekle", adlar)
         self.assertIn("devir", adlar)
+
+    def _iki_hesap(self, ayar: Ayar) -> tuple[Path, Path]:
+        a, b = self.ev / "hesapA", self.ev / "hesapB"
+        for d in (a, b):
+            d.mkdir()
+            (d / ".credentials.json").write_text("{}", encoding="utf-8")
+        ayar.ham.setdefault("kos", {})["hesaplar"] = [str(a), str(b)]
+        return a, b
+
+    def _gecis_kos(self, ayar: Ayar, b: Path, simdi: list[float], uykular: list[float], b_dolu: float | None) -> list[str]:
+        import time
+
+        if b_dolu is not None:
+            kos.limit_yaz(ayar, {"five_hour": {"utilization": 100.0, "resetsAt": b_dolu}}, simdi[0], "hesapB")
+        envler: list[str] = []
+
+        def uyu(sn: float) -> None:
+            uykular.append(sn)
+            simdi[0] += sn
+
+        def sahte(ayar, istem, model, efor):  # type: ignore[no-untyped-def]
+            envler.append(os.environ.get("CLAUDE_CONFIG_DIR", ""))
+            if len(envler) == 1:
+                return 1, self.olay_satiri("five_hour", 1.0, int(time.time()) + 3000)
+            kimlik = self.bir if f"PAKET {self.kod(self.bir)}" in istem else self.iki
+            islem.bitti(ayar, kimlik, "test 1/1")
+            return 0, "durum: bitti"
+
+        kos.sur(ayar, calistir=sahte, uyku=uyu, saat=lambda: simdi[0])
+        return envler
+
+    def test_sur_limitte_dolmamis_hesaba_gecer(self) -> None:
+        import time
+
+        ayar = self.ayar
+        a, b = self._iki_hesap(ayar)
+        uykular: list[float] = []
+        envler = self._gecis_kos(ayar, b, [time.time()], uykular, None)
+        self.assertEqual(envler[:2], [str(a), str(b)])  # ilk çağrı A, limit dolunca B
+        self.assertEqual(uykular, [], "öbür hesap boşken bekleme yok")
+        self.assertEqual(self.harita().madde(self.bir).kutu, "x", "yarıda kalan madde yeni hesapla sürdü")
+        olaylar = __import__("yolharitasi.olay", fromlist=["x"]).oku(self.ayar.durum_dizini)
+        g = [k for k in olaylar if k.get("olay") == "kos_hesap_gecis"]
+        self.assertEqual([(k["kimden"], k["kime"]) for k in g], [("hesapA", "hesapB")])
+        self.assertNotIn("kos_limit_bekle", [k.get("olay") for k in olaylar])
+        self.assertIn("Hesap   hesapA → hesapB", (self.ayar.durum_dizini / "devir.md").read_text(encoding="utf-8"))
+
+    def test_sur_hepsi_doluysa_en_erken_sifirlanani_bekler(self) -> None:
+        import time
+
+        ayar = self.ayar
+        a, b = self._iki_hesap(ayar)
+        simdi = [time.time()]
+        uykular: list[float] = []
+        envler = self._gecis_kos(ayar, b, simdi, uykular, simdi[0] + 500)
+        self.assertEqual(envler[:2], [str(a), str(b)])
+        self.assertEqual(len(uykular), 1)
+        self.assertTrue(500 <= uykular[0] < 600, uykular)  # A'nın 3000 sn'sini değil B'nin 500 sn'sini bekler
+        olaylar = __import__("yolharitasi.olay", fromlist=["x"]).oku(self.ayar.durum_dizini)
+        self.assertEqual([k["hesap"] for k in olaylar if k.get("olay") == "kos_limit_bekle"], ["hesapB"])
+        self.assertEqual(self.harita().madde(self.bir).kutu, "x")
 
     def test_sur_limit_bekleme_kapali_durur(self) -> None:
         sahte = lambda *a: (1, self.olay_satiri("seven_day", 100.0, 4000))  # noqa: E731

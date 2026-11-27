@@ -180,9 +180,10 @@ def _limit_sorgu(ayar: Ayar, hesap: Path | None) -> str:
     return r.stdout
 
 
-def limit_doldu(ayar: Ayar, simdi: float) -> tuple[str, float | None] | None:
-    """Eşiği (`[kos] limit_esigi`, %99) aşan ve sıfırlanmamış limit: (ad, resetsAt). Yoksa None."""
-    tum = _limit_oku(ayar)
+def limit_doldu(ayar: Ayar, simdi: float, etiket: str = "") -> tuple[str, float | None] | None:
+    """Eşiği (`[kos] limit_esigi`, %99) aşan ve sıfırlanmamış limit: (ad, resetsAt). Yoksa None.
+    `etiket` boşsa şu anki hesap (`CLAUDE_CONFIG_DIR`), doluysa o hesap."""
+    tum = _limit_dosyasi(ayar).get(etiket, {}) if etiket else _limit_oku(ayar)
     for ad in ("five_hour", "seven_day"):
         d = tum.get(ad) or {}
         sifirla, u = d.get("resetsAt"), d.get("utilization")
@@ -1145,7 +1146,13 @@ def hesap_sec(ayar: Ayar) -> Path | None:
     uygun, uyari = hesap_dizinleri(ayar)
     for u in uyari:
         print(f"UYARI {u}", file=sys.stderr)
-    return uygun[0] if uygun else None
+    if not uygun:
+        return None
+    simdi = time.time()
+    for d in uygun:  # MOT-KOS-22c: limiti dolmamış ilk hesap; hepsi doluysa ilki
+        if limit_doldu(ayar, simdi, _etiket(d.name)) is None:
+            return d
+    return uygun[0]
 
 
 HAFIF_ARACLAR = "Read,Edit,Write,Bash,Grep,Glob"
@@ -1604,14 +1611,38 @@ def _devir_karti(ayar: Ayar) -> None:
 
 
 def _limit_bekle(ayar: Ayar, dolu: tuple[str, float | None], uyku: Callable[[float], None], saat: Callable[[], float]) -> None:
-    """Devir kartı + olay, sonra resetsAt'e kadar bekle; o limit sıfırlanmış sayılır."""
+    """Önce dolmamış öbür hesaba geç (`kos_hesap_gecis`, bekleme yok). Hepsi doluysa devir kartı + olay, sonra en erken
+    resetsAt'e kadar bekle; o hesabın o limiti sıfırlanmış sayılır ve sürücü o hesaba geçer."""
     from . import olay
 
+    simdi = saat()
+    uygun, _ = hesap_dizinleri(ayar)
+    sira = [(d, _etiket(d.name)) for d in uygun]
+    su = hesap_etiketi()
+    for d, et in sira:
+        if et != su and limit_doldu(ayar, simdi, et) is None:
+            _hesap_gec(ayar, su, et, d, dolu[0])
+            return
     ad, sifirla = dolu
-    olay.yaz(ayar.durum_dizini, "kos_limit_bekle", limit=ad, sifirlanma=sifirla)
+    et_bekle = su
+    for _d, et in sira:  # en erken sıfırlanan hesap
+        o = limit_doldu(ayar, simdi, et)
+        if o and o[1] and (sifirla is None or o[1] < sifirla):
+            ad, sifirla, et_bekle = o[0], o[1], et
+    olay.yaz(ayar.durum_dizini, "kos_limit_bekle", limit=ad, sifirlanma=sifirla, hesap=et_bekle)
     _devir_karti(ayar)
     uyku(max(0.0, (sifirla or 0) - saat()) + 5)
-    limit_yaz(ayar, {ad: {"utilization": 0.0, "resetsAt": None}}, saat())
+    limit_yaz(ayar, {ad: {"utilization": 0.0, "resetsAt": None}}, saat(), et_bekle)
+    if et_bekle != su:
+        _hesap_gec(ayar, su, et_bekle, next(d for d, et in sira if et == et_bekle), ad)
+
+
+def _hesap_gec(ayar: Ayar, kimden: str, kime: str, dizin: Path, limit: str) -> None:
+    from . import olay
+
+    olay.yaz(ayar.durum_dizini, "kos_hesap_gecis", kimden=kimden, kime=kime, limit=limit)
+    os.environ["CLAUDE_CONFIG_DIR"] = str(dizin)  # sur() süreç sonunda eski değeri geri koyar
+    _devir_karti(ayar)
 
 
 def rapor_yolu(ayar: Ayar) -> Path:
