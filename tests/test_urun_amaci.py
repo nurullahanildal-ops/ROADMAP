@@ -1,5 +1,5 @@
 """Ürün amacı bekçisi (YAY-HER-2a, F-0004 kabul): `.yolharitasi.toml` [proje] amac cümleleri
-00 Proje Tanıtımı, TASARIM §0 ve README taslağında aynen geçer."""
+00 Proje Tanıtımı, TASARIM §0 ve README.md'de aynen geçer (README tek kaynak: YAY-HER-1g)."""
 
 import re
 import tomllib
@@ -42,10 +42,9 @@ class UrunAmaciTest(unittest.TestCase):
     def test_uc_yerde_ayni(self) -> None:
         tasarim = (KOK / "docs" / "TASARIM.md").read_text(encoding="utf-8")
         bolum0 = tasarim.split("## 0.", 1)[1].split("\n## 1.", 1)[0]
-        readme = (KOK / "docs" / "YAYIN-METNI.md").read_text(encoding="utf-8")
-        readme_giris = readme.split("## README girişi", 1)[1]
+        readme_giris = (KOK / "README.md").read_text(encoding="utf-8").split("\n## ", 1)[0]
         tanitim = (KOK / "yol-haritasi" / "00 Proje Tanıtımı.md").read_text(encoding="utf-8")
-        for ad, metin in [("TASARIM §0", bolum0), ("README taslağı", readme_giris), ("00 Proje Tanıtımı", tanitim)]:
+        for ad, metin in [("TASARIM §0", bolum0), ("README.md", readme_giris), ("00 Proje Tanıtımı", tanitim)]:
             with self.subTest(yer=ad):
                 self.assertIn(self.amac, _duz(metin))
 

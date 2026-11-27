@@ -1,0 +1,79 @@
+# yol-haritasi (`yh`)
+
+[Türkçe](README.md)
+
+Guides you when you start a new project or get lost in a half-finished one. It builds the right plan, does the right
+analysis and asks the right question. It organizes files, shows the project's main map, and keeps the plan moving while you
+sleep. It drafts detailed plans, helps with architecture by finding similar projects, saves tokens on large unfinished
+projects, and grows ideas through research.
+
+A skill and engine for Claude Code. Type `/yh` in a new chat: Claude tells you where you left off, takes the next task, closes
+it with evidence and ends with a NEXT STEP card. The map lives in Obsidian notes; the engine keeps the state, Claude does not
+parse notes.
+
+The commands and notes are in Turkish.
+
+## What it does
+
+- **New project:** the start pipeline takes an idea to a plan: goal and scope, similar software, decisions, branches, tasks,
+  file layout. No code before the plan is done (code gate).
+- **Unfinished project:** say "projeme kur" (install into my project); first a read-only scan, existing plans become tasks.
+  Nothing is written without approval.
+- **While you sleep:** the night run executes tasks in order through a subagent chain, picks model and effort per task, waits
+  at usage limits and leaves a morning report with batched questions.
+- **Token savings:** every session starts where you left off with minimal reading; task packets are small and only the needed
+  part of the design is read.
+- **Where we left off:** last task, next task and unfinished work appear when a session opens.
+- **Roadmap note:** the project's table of contents. Done is struck through, unfinished `--`, new ★, now ▶. Also a family tree
+  (`Harita.canvas`) and a finish estimate (`Bitiş`).
+- **No done without evidence:** a task closes with a commit, test or measurement; if verification fails an issue is opened.
+- **Batched questions:** questions come with options and a recommendation, are answered once and never asked again.
+- **Idea pipeline:** say "let's add this"; the idea is researched (already in the project? existing open source?) and placed
+  on the map with its evidence.
+
+## Shortcuts
+
+| Command | What it does |
+|---|---|
+| `/yh` | Continue where you left off (empty = continue) |
+| `/yh <ID>` | Start that task |
+| `/yh sorular` | Ask pending questions in one round |
+| `/yh pano` | Progress + Roadmap in Obsidian |
+| `/yh <note>` | Add a note to the previous output |
+| `/yh-fikir <note>` | New idea: questions, research, placement on the map |
+| `/yh-kos` | Day run: subagent chain, stops when you type |
+| `/yh-gece` | Night run: waits at limits, leaves a morning report |
+| `/yh-sorgula` | Catch wrong decisions and misleading docs before code is written |
+| `/yh-yapilanlar` | What the last run did, in plain words |
+| `/yh-tumyapilanlar` | Everything done since the start |
+| "projeme kur" | `yh-kur` skill: scan + install plan |
+
+Common engine commands: `yh sor kaldigimiz_yer` · `yh sira` · `yh basla` · `yh bitti <ID> --kanit "…"` · `yh ekle` ·
+`yh sorun` · `yh devir` · `yh hat durum` · `yh kos durum` · `yh dogrula` · `yh saglik` · `yh gizlilik`
+
+## Install
+
+Requires: Python 3.11+ (standard library only, no extra packages), git, Claude Code. Obsidian is optional, for viewing.
+
+As a plugin (Claude Code):
+
+    /plugin marketplace add <repo-url>
+    /plugin install yh@yol-haritasi
+
+User-level install (works for the VS Code extension too; one command, project independent; the repo goes to
+`~/.yol-haritasi`):
+
+    # Linux / macOS
+    git clone <repo-url> "$HOME/.yol-haritasi" && python3 "$HOME/.yol-haritasi/kur.py"
+
+    # Windows (PowerShell)
+    git clone <repo-url> "$HOME/.yol-haritasi"; py -3 "$HOME/.yol-haritasi/kur.py"
+
+Update: add `--guncelle` to the same `kur.py` command. The installer never overwrites an existing file without asking.
+
+First step: open Claude Code in your project and type "projeme kur" (unfinished project) or start with `/yh-fikir <idea>`
+(new project).
+
+## License
+
+MIT. See [LICENSE](LICENSE).
