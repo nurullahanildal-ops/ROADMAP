@@ -3,12 +3,12 @@
 Kod üretir; asıl kaynak alan notları. Kişinin notu bloğun dışına.
 
 <!-- yh:roadmap -->
-**%62 bitti** (111 / 177) · bitiş ~1 gün
+**%62 bitti** (112 / 178) · bitiş ~1 gün
 
 ▶ **Şimdi:** [[Herkese açık sürüm#^yay-her-1d|YAY-HER-1d Gizlilik denetimi: yayın paketinde proje adı, kişisel yol, e-posta, kullanıcı adı yok; denetim testi yayından önce çalışır]] · Yayın › Herkese açık sürüm › 1 › 1d
 **Sıradaki:** 2. [[Herkese açık sürüm#^yay-her-1e|YAY-HER-1e]] · 3. [[Herkese açık sürüm#^yay-her-1g|YAY-HER-1g]] · 4. [[Herkese açık sürüm#^yay-her-1h|YAY-HER-1h]]
 **Bekleyen sorular (2):** [[Çekirdek#^mot-cek-3|MOT-CEK-3]] · [[Çekirdek#^mot-cek-8|MOT-CEK-8]]
-**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (120 bitti kaydı, 14 gün)
+**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (121 bitti kaydı, 14 gün)
 
 ```mermaid
 flowchart TD
@@ -38,22 +38,23 @@ flowchart TD
 
 - -- **[[Başlangıç hattı 2|Başlangıç hattı (2. parça)]]**
   - -- [[Başlangıç hattı 2#^mot-bas-2|2 Yarım proje hattı: koddan çıkar, yalnız boşluğu sor, dal başına kod kapısı (K-0006)]] · sıra 7
-    - ★ [[Başlangıç hattı 2#^mot-bas-2a|2a Önce bak, dokunma: keşif (§22.2) + son commit, açık dal, commit'lenmemiş iş, STATE/JOURNAL notları + anlık görüntü]] · sıra 7
-    - ★ [[Başlangıç hattı 2#^mot-bas-2b|2b Amacı geri çıkar: README / commit / notlardan tek cümle, kişi doğrular; istenen ↔ yapılmış farkı (sapma listesi)]] · sıra 8
-    - ★ [[Başlangıç hattı 2#^mot-bas-2c|2c Taban: build + test kişi onayıyla bir kez; kırmızılar ilk sorun kayıtları]] · sıra 9
+    - ~~[[Başlangıç hattı 2#^mot-bas-2a|2a Önce bak, dokunma: keşif (§22.2) + son commit, açık dal, commit'lenmemiş iş, STATE/JOURNAL notları + anlık görüntü]]~~
+    - ★ [[Başlangıç hattı 2#^mot-bas-2b|2b Amacı geri çıkar: README / commit / notlardan tek cümle, kişi doğrular; istenen ↔ yapılmış farkı (sapma listesi)]] · sıra 7
+    - ★ [[Başlangıç hattı 2#^mot-bas-2c|2c Taban: build + test kişi onayıyla bir kez; kırmızılar ilk sorun kayıtları]] · sıra 8
     - ~~[[Başlangıç hattı 2#^mot-bas-2d|2d Var olanı ağaca dök: klasör / manifestten ana dallar, biten tek satır, açık yaprak; koddan okunan kararlar 'verilmiş karar' (sorulmaz)]]~~
-    - ★ [[Başlangıç hattı 2#^mot-bas-2e|2e Boşluk analizi: başlangıç hattı aşamalarıyla karşılaştır, yalnız eksikleri sor; çelişen öneride varsayılan mevcut karar + değişim maliyeti]] · sıra 10
-    - ★ [[Başlangıç hattı 2#^mot-bas-2f|2f Yarım iş ayıklama: açık dal / TODO / yarım madde için bitir · dondur · at önerisi, tek turda; eski bağımlılık ve borç sorun olur]] · sıra 11
-    - ★ [[Başlangıç hattı 2#^mot-bas-2g|2g Yeni sıra: önce kırığı onar, sonra en çok iş açan yarımı bitir, en son yeni dallar]] · sıra 12
+    - ★ [[Başlangıç hattı 2#^mot-bas-2e|2e Boşluk analizi: başlangıç hattı aşamalarıyla karşılaştır, yalnız eksikleri sor; çelişen öneride varsayılan mevcut karar + değişim maliyeti]] · sıra 9
+    - ★ [[Başlangıç hattı 2#^mot-bas-2f|2f Yarım iş ayıklama: açık dal / TODO / yarım madde için bitir · dondur · at önerisi, tek turda; eski bağımlılık ve borç sorun olur]] · sıra 10
+    - ★ [[Başlangıç hattı 2#^mot-bas-2g|2g Yeni sıra: önce kırığı onar, sonra en çok iş açan yarımı bitir, en son yeni dallar]] · sıra 11
     - ~~[[Başlangıç hattı 2#^mot-bas-2h|2h Dal başına kod kapısı: planı tam dalda kod sürer, eksik dalda bekler]]~~
-    - ★ [[Başlangıç hattı 2#^mot-bas-2i|2i Uçtan uca deneme: quest3_kask (YAY-HER-1 ikinci proje), ilk devir kaldığımız yerden]] · sıra 13
+    - ★ [[Başlangıç hattı 2#^mot-bas-2i|2i Uçtan uca deneme: quest3_kask (YAY-HER-1 ikinci proje), ilk devir kaldığımız yerden]] · sıra 12
   - ~~[[Başlangıç hattı 2#^mot-bas-3|3 Fazlı plan promptunu ayırma: faz = kilometre taşı, işler dallara, faz kapısı, kayıpsız kapsam]]~~
-  - ★ [[Başlangıç hattı 2#^mot-bas-4|4 hat kur: kapanış aşamasındaki kisi:: onay yh dogrula uyarısı verir (karar | el | §8 bekler)]] · sıra 14
-  - ★ [[Başlangıç hattı 2#^mot-bas-5|5 indirme aşaması erken kapanır: ilk kayıt kaydedilince başka kayıt yoksa aşama biter, sonra ekle reddedilir (kararlar gibi toplu kapanış)]] · sıra 15
-  - ★ [[Başlangıç hattı 2#^mot-bas-6|6 hat skill: tek ortak sözcük (text, notes) ilgisiz skill'leri 0.33 ile eşler; İngilizce dur sözcüğü ve en az 2 kök eşiği]] · sıra 16
-  - ★ [[Başlangıç hattı 2#^mot-bas-7|7 hat alan notu yeni projede hemen 8 KB sınırını aşar (dogrula uyarısı); hat maddeleri ayrı nota ya da kısa alanlar]] · sıra 17
-  - ★ [[Başlangıç hattı 2#^mot-bas-8|8 amac_sorgusu soru + cevabı birleştirir: benzer kartı Amaç ve tasarım istemi okunaksız; yalnız cevaplar, ilki amaç]] · sıra 18
-  - ★ [[Başlangıç hattı 2#^mot-bas-9|9 bitti [ ] iken yalnız plan kapısını denetler: kisi:: (karar / el) maddesi onaysız kapanır; kapı türüne göre karar]] · sıra 19
+  - ★ [[Başlangıç hattı 2#^mot-bas-4|4 hat kur: kapanış aşamasındaki kisi:: onay yh dogrula uyarısı verir (karar | el | §8 bekler)]] · sıra 13
+  - ★ [[Başlangıç hattı 2#^mot-bas-5|5 indirme aşaması erken kapanır: ilk kayıt kaydedilince başka kayıt yoksa aşama biter, sonra ekle reddedilir (kararlar gibi toplu kapanış)]] · sıra 14
+  - ★ [[Başlangıç hattı 2#^mot-bas-6|6 hat skill: tek ortak sözcük (text, notes) ilgisiz skill'leri 0.33 ile eşler; İngilizce dur sözcüğü ve en az 2 kök eşiği]] · sıra 15
+  - ★ [[Başlangıç hattı 2#^mot-bas-7|7 hat alan notu yeni projede hemen 8 KB sınırını aşar (dogrula uyarısı); hat maddeleri ayrı nota ya da kısa alanlar]] · sıra 16
+  - ★ [[Başlangıç hattı 2#^mot-bas-8|8 amac_sorgusu soru + cevabı birleştirir: benzer kartı Amaç ve tasarım istemi okunaksız; yalnız cevaplar, ilki amaç]] · sıra 17
+  - ★ [[Başlangıç hattı 2#^mot-bas-9|9 bitti [ ] iken yalnız plan kapısını denetler: kisi:: (karar / el) maddesi onaysız kapanır; kapı türüne göre karar]] · sıra 18
+  - ★ [[Başlangıç hattı 2#^mot-bas-13|13 git.commitlenmemis Türkçe yolu sekizli kaçışla döndürüyor (core.quotePath): yarim / sahipsiz yanlış yol görür]] · sıra 19
 - -- **[[Başlangıç hattı 3|Başlangıç hattı (3. parça)]]**
   - ~~[[Başlangıç hattı 3#^mot-bas-10|10 Yarım projede mimari denetim: amaç ↔ mimari, backend, dosya yapısı; düzeltme maddeye, büyük değişiklik kişiye (F-0006)]]~~
   - ★ [[Başlangıç hattı 3#^mot-bas-11|11 Birden çok açık hat: aşama komutları (dallar / maddeler / kapanis) ilk açık hattı seçer; iki kısa hat aynı anda açıkken hat seçimi (--hat <ID>)]] · sıra 20

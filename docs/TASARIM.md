@@ -811,7 +811,8 @@ Fikir hattı haritanın tamamlanmış olmasını beklemez. Harita daha içe akta
 
 Kod yapar, jeton harcamaz. Çıktısı ≤ 3 KB'lık bir özettir. Keşif aynı zamanda bilgi katmanını (§23) ilk kez kurar. Projeye yazmadığı
 için dizinler kurulum onayına kadar kullanıcının klasöründe durur (`~/.yolharitasi/onbellek/<proje>/`); `yh init` ile projeye geçer.
-Testleri keşif çalıştırmaz; taban, kurulum planındaki onaylı bir adımdır.
+Testleri keşif çalıştırmaz; taban, kurulum planındaki onaylı bir adımdır. Yarım projede `--yarim` son commit / açık dal /
+commit'lenmemiş iş / STATE-JOURNAL defterlerini ekler ve ilk anlık görüntüyü önbelleğe alır (§22.4; MOT-BAS-2a).
 
 - **Kimlik:** diller, çatılar (manifest dosyaları), boyut, iki seviye klasör haritası, giriş noktaları.
 - **Durum:**

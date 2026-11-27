@@ -73,6 +73,7 @@ def _ayristirici() -> argparse.ArgumentParser:
     k = alt.add_parser("kur", help="başka projeye kurulum: --kesif salt okuma (§22)")
     k.add_argument("yol", nargs="?", default=".")
     k.add_argument("--kesif", action="store_true", help="salt okuma keşif")
+    k.add_argument("--yarim", action="store_true", help="--kesif: yarım iş + anlık görüntü (MOT-BAS-2a, önce bak dokunma)")
     k.add_argument("--eklenti", action="store_true", help="yh-agac eklentisini kasanın .obsidian/plugins altına koy (MOT-GOR-2e)")
     k.add_argument("--onay", action="store_true", help="--eklenti: kişi onayı; yoksa yalnız ne yazılacağı gösterilir")
     k = alt.add_parser("taban", help="testlerin kurulumdaki hâli (kişi onayıyla, bir kez)")
@@ -653,6 +654,11 @@ def calistir(argv: list[str]) -> int:
     if a.komut == "kur":
         if not a.kesif:
             raise YhHata("yh kur: --kesif ya da --eklenti ver")
+        if a.yarim:
+            from . import bak
+
+            print(bak.bak(Path(a.yol)))
+            return 0
         from . import kesif
 
         print(kesif.kesif(Path(a.yol)))
@@ -693,6 +699,7 @@ def _calistir(a: argparse.Namespace, ayar: Ayar) -> int:
             )
             return 0 if not eksik else 1
         else:
+            islem.alanlari_denetle({a.alan: a.deger})
             yeniden.ayarla(ayar, a.id, a.alan, a.deger, a.neden)
             print(f"{a.id} {a.alan}:: {a.deger}")
         return 0

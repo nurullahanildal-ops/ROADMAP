@@ -9,6 +9,8 @@ Komut: `py -3.12 <bu skill'in iki üst klasörü>/yh.py …`
 
 1. **Keşif (salt okuma):** `yh kur --kesif <proje yolu>`. Projeye hiçbir dosya yazılmaz, proje kodu / testleri çalışmaz, ağ yok;
    önbellek `~/.yolharitasi/onbellek/<proje>/`. Bu tek istisnada projenin CLAUDE.md / AGENTS.md kurallarını bir kez oku.
+   Yarım projede `yh kur --kesif --yarim <yol>`: + son commit, açık dallar, commit'lenmemiş iş, STATE / JOURNAL defterleri,
+   anlık görüntü (MOT-BAS-2a).
 2. **Kurulum planı** ("planın planı", önce sohbette göster; kaydetmeyi ayrıca sor):
    1. amaç cümlesi (kişiye doğrulat);
    2. kasa yeri, şablon (`yazilim | donanim-3b | arastirma | icerik`), kategori ve kilometre taşı taslağı;

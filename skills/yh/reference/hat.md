@@ -205,6 +205,18 @@ imleç önermez, `yh hat durum` `yeni dal, planı yok (kodu bekler): UI-AYR` yaz
 - Red: kod başladıktan sonra dalsız hat (`kod başladı`), planda olan dala hat (`dal zaten planda`: maddeyi doğrudan ekle).
 - Yalnız dal hatları kapandıysa (yarım proje) ya da kapanan hattın planı kayıtlı değilse kapı uygulanmaz.
 
+## Önce bak, dokunma (MOT-BAS-2a)
+
+Yarım projede ilk adım: `yh kur --kesif --yarim <yol>`. Keşif özetine (≤ 3 KB) yarım iş bölümü (≤ 2 KB) eklenir; projeye yazmaz,
+proje kodu çalışmaz, ağ yok, gizli dosya içeriği okunmaz.
+
+- **Bölüm:** son commit (sha, tarih, konu, geçerli dal); açık dallar (önde / geride commit, son tarih, dosya sayısı; geçerli
+  dalla aynı olan `birleşmiş/boş` sayılır); commit'lenmemiş iş (durum kodlu sayım + ilk yollar); stash; defterler (STATE /
+  JOURNAL / PROGRESS / HANDOFF / devir … adlı `.md` / `.txt`, en çok 3 seviye: başlıklar + son başlığın ilk satırı).
+- **Anlık görüntü:** `~/.yolharitasi/onbellek/<proje>/anlik-kurulum.json` (HEAD, dal, dallar, değişen dosya karması, defter
+  karması; gizli dosyada yalnız boyut). İlk anlık korunur ("kurduğumuzda neredeydik"); sonraki çalıştırma üzerine yazmaz, o
+  zamandan beri değişeni söyler (HEAD, dal, `+dal / -dal / ~dal`, commit'lenmemiş `+ − ~`, `defter değişti`).
+
 ## Var olanı ağaca dök (MOT-BAS-2d)
 
 Yarım projede koddan ağaç: `yh yarim agac` taslağı gösterir, yazmaz; `yh yarim agac --uygula` haritaya yazar (yeniden
