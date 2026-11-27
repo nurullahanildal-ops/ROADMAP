@@ -4,7 +4,7 @@
    "id": "roadmap",
    "ad": "Roadmap",
    "not": "yol-haritasi/Roadmap.md",
-   "x": 4275,
+   "x": 4500,
    "y": 0,
    "duzey": 0,
    "kod": "",
@@ -14,7 +14,7 @@
    "id": "k0",
    "ad": "Motor",
    "not": "yol-haritasi/kategoriler/Motor.md",
-   "x": 2550,
+   "x": 2700,
    "y": 180,
    "duzey": 1,
    "kod": "",
@@ -58,7 +58,7 @@
    "y": 360,
    "duzey": 2,
    "kod": "",
-   "renk": "4"
+   "renk": "3"
   },
   {
    "id": "k0a4",
@@ -72,18 +72,18 @@
   },
   {
    "id": "k0a5",
-   "ad": "Bilgi katmanı ve görünüm",
-   "not": "yol-haritasi/alanlar/Motor/Bilgi katmanı ve görünüm.md",
+   "ad": "Beyin ve devir 2",
+   "not": "yol-haritasi/alanlar/Motor/Beyin ve devir 2.md",
    "x": 1500,
    "y": 360,
    "duzey": 2,
    "kod": "",
-   "renk": "4"
+   "renk": ""
   },
   {
    "id": "k0a6",
-   "ad": "Bilgi katmanı ve görünüm 2",
-   "not": "yol-haritasi/alanlar/Motor/Bilgi katmanı ve görünüm 2.md",
+   "ad": "Bilgi katmanı ve görünüm",
+   "not": "yol-haritasi/alanlar/Motor/Bilgi katmanı ve görünüm.md",
    "x": 1800,
    "y": 360,
    "duzey": 2,
@@ -92,8 +92,8 @@
   },
   {
    "id": "k0a7",
-   "ad": "Bilgi katmanı ve görünüm 3",
-   "not": "yol-haritasi/alanlar/Motor/Bilgi katmanı ve görünüm 3.md",
+   "ad": "Bilgi katmanı ve görünüm 2",
+   "not": "yol-haritasi/alanlar/Motor/Bilgi katmanı ve görünüm 2.md",
    "x": 2100,
    "y": 360,
    "duzey": 2,
@@ -102,38 +102,38 @@
   },
   {
    "id": "k0a8",
-   "ad": "Harita",
-   "not": "yol-haritasi/alanlar/Motor/Harita.md",
+   "ad": "Bilgi katmanı ve görünüm 3",
+   "not": "yol-haritasi/alanlar/Motor/Bilgi katmanı ve görünüm 3.md",
    "x": 2400,
-   "y": 360,
-   "duzey": 2,
-   "kod": "",
-   "renk": "5"
-  },
-  {
-   "id": "k0a9",
-   "ad": "Harita 2",
-   "not": "yol-haritasi/alanlar/Motor/Harita 2.md",
-   "x": 2700,
-   "y": 360,
-   "duzey": 2,
-   "kod": "",
-   "renk": ""
-  },
-  {
-   "id": "k0a10",
-   "ad": "Plan yürütücü",
-   "not": "yol-haritasi/alanlar/Motor/Plan yürütücü.md",
-   "x": 3000,
    "y": 360,
    "duzey": 2,
    "kod": "",
    "renk": "4"
   },
   {
+   "id": "k0a9",
+   "ad": "Harita",
+   "not": "yol-haritasi/alanlar/Motor/Harita.md",
+   "x": 2700,
+   "y": 360,
+   "duzey": 2,
+   "kod": "",
+   "renk": "5"
+  },
+  {
+   "id": "k0a10",
+   "ad": "Harita 2",
+   "not": "yol-haritasi/alanlar/Motor/Harita 2.md",
+   "x": 3000,
+   "y": 360,
+   "duzey": 2,
+   "kod": "",
+   "renk": ""
+  },
+  {
    "id": "k0a11",
-   "ad": "Plan yürütücü 2",
-   "not": "yol-haritasi/alanlar/Motor/Plan yürütücü 2.md",
+   "ad": "Plan yürütücü",
+   "not": "yol-haritasi/alanlar/Motor/Plan yürütücü.md",
    "x": 3300,
    "y": 360,
    "duzey": 2,
@@ -142,8 +142,8 @@
   },
   {
    "id": "k0a12",
-   "ad": "Plan yürütücü 3",
-   "not": "yol-haritasi/alanlar/Motor/Plan yürütücü 3.md",
+   "ad": "Plan yürütücü 2",
+   "not": "yol-haritasi/alanlar/Motor/Plan yürütücü 2.md",
    "x": 3600,
    "y": 360,
    "duzey": 2,
@@ -152,8 +152,8 @@
   },
   {
    "id": "k0a13",
-   "ad": "Plan yürütücü 4",
-   "not": "yol-haritasi/alanlar/Motor/Plan yürütücü 4.md",
+   "ad": "Plan yürütücü 3",
+   "not": "yol-haritasi/alanlar/Motor/Plan yürütücü 3.md",
    "x": 3900,
    "y": 360,
    "duzey": 2,
@@ -162,8 +162,8 @@
   },
   {
    "id": "k0a14",
-   "ad": "Plan yürütücü 5",
-   "not": "yol-haritasi/alanlar/Motor/Plan yürütücü 5.md",
+   "ad": "Plan yürütücü 4",
+   "not": "yol-haritasi/alanlar/Motor/Plan yürütücü 4.md",
    "x": 4200,
    "y": 360,
    "duzey": 2,
@@ -172,18 +172,18 @@
   },
   {
    "id": "k0a15",
-   "ad": "Sinir ağı",
-   "not": "yol-haritasi/alanlar/Motor/Sinir ağı.md",
+   "ad": "Plan yürütücü 5",
+   "not": "yol-haritasi/alanlar/Motor/Plan yürütücü 5.md",
    "x": 4500,
    "y": 360,
    "duzey": 2,
    "kod": "",
-   "renk": "4"
+   "renk": "3"
   },
   {
    "id": "k0a16",
-   "ad": "Sorgu",
-   "not": "yol-haritasi/alanlar/Motor/Sorgu.md",
+   "ad": "Sinir ağı",
+   "not": "yol-haritasi/alanlar/Motor/Sinir ağı.md",
    "x": 4800,
    "y": 360,
    "duzey": 2,
@@ -192,9 +192,19 @@
   },
   {
    "id": "k0a17",
+   "ad": "Sorgu",
+   "not": "yol-haritasi/alanlar/Motor/Sorgu.md",
+   "x": 5100,
+   "y": 360,
+   "duzey": 2,
+   "kod": "",
+   "renk": "4"
+  },
+  {
+   "id": "k0a18",
    "ad": "Çekirdek",
    "not": "yol-haritasi/alanlar/Motor/Çekirdek.md",
-   "x": 5100,
+   "x": 5400,
    "y": 360,
    "duzey": 2,
    "kod": "",
@@ -204,7 +214,7 @@
    "id": "k1",
    "ad": "Eklenti",
    "not": "yol-haritasi/kategoriler/Eklenti.md",
-   "x": 5400,
+   "x": 5700,
    "y": 180,
    "duzey": 1,
    "kod": "",
@@ -214,7 +224,7 @@
    "id": "k1a0",
    "ad": "Eklenti ve kurulum",
    "not": "yol-haritasi/alanlar/Eklenti/Eklenti ve kurulum.md",
-   "x": 5400,
+   "x": 5700,
    "y": 360,
    "duzey": 2,
    "kod": "",
@@ -224,7 +234,7 @@
    "id": "k2",
    "ad": "Yayın",
    "not": "yol-haritasi/kategoriler/Yayın.md",
-   "x": 6000,
+   "x": 6300,
    "y": 180,
    "duzey": 1,
    "kod": "",
@@ -234,7 +244,7 @@
    "id": "k2a0",
    "ad": "Herkese açık sürüm",
    "not": "yol-haritasi/alanlar/Yayın/Herkese açık sürüm.md",
-   "x": 5700,
+   "x": 6000,
    "y": 360,
    "duzey": 2,
    "kod": "",
@@ -244,7 +254,7 @@
    "id": "k2a1",
    "ad": "Herkese açık sürüm 2",
    "not": "yol-haritasi/alanlar/Yayın/Herkese açık sürüm 2.md",
-   "x": 6000,
+   "x": 6300,
    "y": 360,
    "duzey": 2,
    "kod": "",
@@ -254,7 +264,7 @@
    "id": "k2a2",
    "ad": "Herkese açık sürüm 3",
    "not": "yol-haritasi/alanlar/Yayın/Herkese açık sürüm 3.md",
-   "x": 6300,
+   "x": 6600,
    "y": 360,
    "duzey": 2,
    "kod": "",
@@ -347,6 +357,10 @@
    "alt": "k0a17"
   },
   {
+   "ust": "k0",
+   "alt": "k0a18"
+  },
+  {
    "ust": "k1",
    "alt": "k1a0"
   },
@@ -366,14 +380,14 @@
  "sunum": {
   "proje": {
    "ad": "yol-haritasi",
-   "biten": 204,
-   "toplam": 231,
-   "yuzde": 88
+   "biten": 222,
+   "toplam": 245,
+   "yuzde": 90
   },
   "simdi": {
-   "kod": "MOT-HRT-1a",
-   "baslik": "Pano verisi: kaldığımız yer, son devir, commit'lenmemiş iş, sıradaki 5, kişiden beklenen kapı ve soru, bitiş tahmini; uret yeniler, okuma kipinde yazılmaz (test)",
-   "sade": "Nerede kaldık, sırada ne var ve kişiden ne beklendiği tek yerde",
+   "kod": "MOT-HRT-4b",
+   "baslik": "VS Code Başlarken adımları: kur, projeni anlat, haritayı aç, /yh ile sür (test: bildirim dosyası)",
+   "sade": "VS Code'un başlangıç sayfasında yh'nin kullanım adımları görünür",
    "kilometre": ""
   },
   "kilometreler": [],
@@ -1169,8 +1183,8 @@
       "ad": "Başlangıç hattı 4",
       "not": "Başlangıç hattı 4.md",
       "biten": 5,
-      "toplam": 5,
-      "yuzde": 100,
+      "toplam": 6,
+      "yuzde": 83,
       "simdi": false,
       "maddeler": [
        {
@@ -1251,6 +1265,22 @@
         "biten": 1,
         "toplam": 1,
         "yuzde": 100,
+        "alt": []
+       },
+       {
+        "kod": "MOT-BAS-22",
+        "id": "mot-bas-22",
+        "numara": "22",
+        "baslik": "Çekirdek ölçüt: yarım projede ilk oturum doğru sıradaki işi buluyor mu, kaç token harcıyor (test)",
+        "sade": "yh'nin yarım bir projede doğru işi bulup bulmadığı ve bunun kaça mal olduğu ölçülür",
+        "durum": "bekliyor",
+        "havuz": false,
+        "kilometre": "",
+        "bagimli": [],
+        "simdi": false,
+        "biten": 0,
+        "toplam": 1,
+        "yuzde": 0,
         "alt": []
        }
       ]
@@ -1620,6 +1650,116 @@
         "toplam": 1,
         "yuzde": 100,
         "alt": []
+       }
+      ]
+     },
+     {
+      "kod": "MOT-BEY",
+      "ad": "Beyin ve devir 2",
+      "not": "Beyin ve devir 2.md",
+      "biten": 0,
+      "toplam": 5,
+      "yuzde": 0,
+      "simdi": false,
+      "maddeler": [
+       {
+        "kod": "MOT-BEY-6",
+        "id": "mot-bey-6",
+        "numara": "6",
+        "baslik": "Hatadan derse otomatik: tekrar eden ret ders olur, paket dersi taşır (F-0013)",
+        "sade": "Aynı hata tekrar edince ders yazılır ve sonraki işe hatırlatılır",
+        "durum": "bekliyor",
+        "havuz": false,
+        "kilometre": "",
+        "bagimli": [],
+        "simdi": false,
+        "biten": 0,
+        "toplam": 5,
+        "yuzde": 0,
+        "alt": [
+         {
+          "kod": "MOT-BEY-6a",
+          "id": "mot-bey-6a",
+          "numara": "6a",
+          "baslik": "Kalıp ve sayaç: ret ve sorun nedenleri kalıba indirgenir (sayı, kimlik, yol atılır); 3. tekrarda taslak ders ve olay (test)",
+          "sade": "Aynı hatanın kaçıncı kez yaşandığı sayılır, üçüncüde ders açılır",
+          "durum": "bekliyor",
+          "havuz": false,
+          "kilometre": "",
+          "bagimli": [],
+          "simdi": false,
+          "biten": 0,
+          "toplam": 1,
+          "yuzde": 0,
+          "alt": []
+         },
+         {
+          "kod": "MOT-BEY-6b",
+          "id": "mot-bey-6b",
+          "numara": "6b",
+          "baslik": "Taslak dersin dolması: yh ve kos turunda taslak ders varsa önce doldurulur; dolmayan taslak işaretli kalır (test)",
+          "sade": "Açılan dersin sebebi ve çözümü ilk fırsatta yazılır",
+          "durum": "bekliyor",
+          "havuz": false,
+          "kilometre": "",
+          "bagimli": [],
+          "simdi": false,
+          "biten": 0,
+          "toplam": 1,
+          "yuzde": 0,
+          "alt": []
+         },
+         {
+          "kod": "MOT-BEY-6c",
+          "id": "mot-bey-6c",
+          "numara": "6c",
+          "baslik": "Süreç dersi pakete: dosyaya bağlı olmayan dersler her kos paketinde en çok 2 satır (test)",
+          "sade": "Dosyayla ilgili olmayan dersler de her işe hatırlatılır",
+          "durum": "bekliyor",
+          "havuz": false,
+          "kilometre": "",
+          "bagimli": [],
+          "simdi": false,
+          "biten": 0,
+          "toplam": 1,
+          "yuzde": 0,
+          "alt": []
+         },
+         {
+          "kod": "MOT-BEY-6d",
+          "id": "mot-bey-6d",
+          "numara": "6d",
+          "baslik": "Sorun kapanışında ders: dersiz kapanışta uyarı; aynı tür 2. kez kapanıyorsa ders önerisi; engellemez (test)",
+          "sade": "Sorun kapanırken ders gerekip gerekmediği sorulur",
+          "durum": "bekliyor",
+          "havuz": false,
+          "kilometre": "",
+          "bagimli": [],
+          "simdi": false,
+          "biten": 0,
+          "toplam": 1,
+          "yuzde": 0,
+          "alt": []
+         },
+         {
+          "kod": "MOT-BEY-6e",
+          "id": "mot-bey-6e",
+          "numara": "6e",
+          "baslik": "Harita verisi ve geçmiş: tekrar eden kalıplar harita verisine girer; günlükteki 36 ret bir kez taranır, kuru koşu kişiye (test)",
+          "sade": "Haritada tekrar eden hatalar sayısıyla görünür, eski hatalar da taranır",
+          "durum": "bekliyor",
+          "havuz": false,
+          "kilometre": "",
+          "bagimli": [
+           "MOT-HRT-1b"
+          ],
+          "simdi": false,
+          "biten": 0,
+          "toplam": 1,
+          "yuzde": 0,
+          "alt": []
+         }
+        ]
        }
       ]
      },
@@ -2207,9 +2347,9 @@
       "kod": "MOT-HRT",
       "ad": "Harita",
       "not": "Harita.md",
-      "biten": 0,
-      "toplam": 15,
-      "yuzde": 0,
+      "biten": 18,
+      "toplam": 19,
+      "yuzde": 94,
       "simdi": true,
       "maddeler": [
        {
@@ -2218,14 +2358,14 @@
         "numara": "1",
         "baslik": "Tek veri dosyası: pano, yol, sorunlar, dersler, kararlar, zaman çizelgesi tek dosyada (F-0012)",
         "sade": "Haritanın bütün bilgisi tek dosyada toplanır, her değişiklikte kendiliğinden yenilenir",
-        "durum": "bekliyor",
+        "durum": "bitti",
         "havuz": false,
         "kilometre": "",
         "bagimli": [],
-        "simdi": true,
-        "biten": 0,
-        "toplam": 4,
-        "yuzde": 0,
+        "simdi": false,
+        "biten": 6,
+        "toplam": 6,
+        "yuzde": 100,
         "alt": [
          {
           "kod": "MOT-HRT-1a",
@@ -2233,14 +2373,14 @@
           "numara": "1a",
           "baslik": "Pano verisi: kaldığımız yer, son devir, commit'lenmemiş iş, sıradaki 5, kişiden beklenen kapı ve soru, bitiş tahmini; uret yeniler, okuma kipinde yazılmaz (test)",
           "sade": "Nerede kaldık, sırada ne var ve kişiden ne beklendiği tek yerde",
-          "durum": "bekliyor",
+          "durum": "bitti",
           "havuz": false,
           "kilometre": "",
           "bagimli": [],
-          "simdi": true,
-          "biten": 0,
+          "simdi": false,
+          "biten": 1,
           "toplam": 1,
-          "yuzde": 0,
+          "yuzde": 100,
           "alt": []
          },
          {
@@ -2249,14 +2389,14 @@
           "numara": "1b",
           "baslik": "Sorunlar ve yolda çıkan hatalar: açık / kapanan sorunlar ve engelledikleri maddeler, dersler (belirti, sebep, çözüm), reddedilen kanıtlar; madde bağları (test)",
           "sade": "Açık sorunlar ve yolda karşılaşılan hatalar dersleriyle birlikte görünür",
-          "durum": "bekliyor",
+          "durum": "bitti",
           "havuz": false,
           "kilometre": "",
           "bagimli": [],
           "simdi": false,
-          "biten": 0,
+          "biten": 1,
           "toplam": 1,
-          "yuzde": 0,
+          "yuzde": 100,
           "alt": []
          },
          {
@@ -2265,14 +2405,14 @@
           "numara": "1c",
           "baslik": "Kararlar ve zaman çizelgesi: kararlar (soru, cevap, bağlı madde), olay günlüğünden günlere göre biten / açılan / reddedilen (test)",
           "sade": "Hangi kararın neden verildiği ve ne zaman ne bittiği görünür",
-          "durum": "bekliyor",
+          "durum": "bitti",
           "havuz": false,
           "kilometre": "",
           "bagimli": [],
           "simdi": false,
-          "biten": 0,
+          "biten": 1,
           "toplam": 1,
-          "yuzde": 0,
+          "yuzde": 100,
           "alt": []
          },
          {
@@ -2281,14 +2421,46 @@
           "numara": "1d",
           "baslik": "Yol ve madde ayrıntısı: sunum verisi kabul, kanıt, bağlı karar / ders / sorun ile genişler; 2000 maddelik örnekte veri ≤ 2 MB, üretim ≤ 2 sn (test)",
           "sade": "Her işin kabulü, kanıtı ve bağlı notları açılır; büyük projede de hızlı",
-          "durum": "bekliyor",
+          "durum": "bitti",
           "havuz": false,
           "kilometre": "",
           "bagimli": [],
           "simdi": false,
-          "biten": 0,
+          "biten": 1,
           "toplam": 1,
-          "yuzde": 0,
+          "yuzde": 100,
+          "alt": []
+         },
+         {
+          "kod": "MOT-HRT-1e",
+          "id": "mot-hrt-1e",
+          "numara": "1e",
+          "baslik": "Sağlık verisi: yh bitti test / lint / tip sonucunu Tarif'e son başarılı olarak yazar; panoda son yeşil test, sayısı ve zamanı (test)",
+          "sade": "Panoda testlerin en son ne zaman ve kaç taneyle geçtiği görünür",
+          "durum": "bitti",
+          "havuz": false,
+          "kilometre": "",
+          "bagimli": [],
+          "simdi": false,
+          "biten": 1,
+          "toplam": 1,
+          "yuzde": 100,
+          "alt": []
+         },
+         {
+          "kod": "MOT-HRT-1f",
+          "id": "mot-hrt-1f",
+          "numara": "1f",
+          "baslik": "Kilometre önerisi: kilometre taşı yoksa motor kategori ve fikirlerden 2–3 durak önerir, kişiye bir kez sorulur; bitiş tahmini duraklara göre (test)",
+          "sade": "Yolda ara duraklar önerilir, bitiş tahmini bu duraklara göre yapılır",
+          "durum": "bitti",
+          "havuz": false,
+          "kilometre": "",
+          "bagimli": [],
+          "simdi": false,
+          "biten": 1,
+          "toplam": 1,
+          "yuzde": 100,
           "alt": []
          }
         ]
@@ -2299,16 +2471,16 @@
         "numara": "2",
         "baslik": "Harita sayfası: düz HTML + JS, kokpit + yol, ağsız (K-0072)",
         "sade": "Tek bakışta durum, altında tıklanır yol haritası",
-        "durum": "bekliyor",
+        "durum": "bitti",
         "havuz": false,
         "kilometre": "",
         "bagimli": [
          "MOT-HRT-1"
         ],
         "simdi": false,
-        "biten": 0,
+        "biten": 4,
         "toplam": 4,
-        "yuzde": 0,
+        "yuzde": 100,
         "alt": [
          {
           "kod": "MOT-HRT-2a",
@@ -2316,14 +2488,14 @@
           "numara": "2a",
           "baslik": "Kokpit: nerede kaldık, sırada, senden beklenen, sorunlar, yolda çıkan hatalar, bitiş kutuları; node sınaması (test)",
           "sade": "Üstteki pano projenin anlık durumunu altı kutuda söyler",
-          "durum": "bekliyor",
+          "durum": "bitti",
           "havuz": false,
           "kilometre": "",
           "bagimli": [],
           "simdi": false,
-          "biten": 0,
+          "biten": 1,
           "toplam": 1,
-          "yuzde": 0,
+          "yuzde": 100,
           "alt": []
          },
          {
@@ -2332,14 +2504,14 @@
           "numara": "2b",
           "baslik": "Yol: dal şeritleri, ilerleme, Buradasın, biten dallar katlı; maddeye tıklayınca ayrıntı çekmecesi (test)",
           "sade": "Yol haritasında bulunduğumuz yer işaretli, her işe tıklanınca ayrıntısı açılır",
-          "durum": "bekliyor",
+          "durum": "bitti",
           "havuz": false,
           "kilometre": "",
           "bagimli": [],
           "simdi": false,
-          "biten": 0,
+          "biten": 1,
           "toplam": 1,
-          "yuzde": 0,
+          "yuzde": 100,
           "alt": []
          },
          {
@@ -2348,14 +2520,14 @@
           "numara": "2c",
           "baslik": "Arama ve süzgeç: durum, dal, kimlik; renk anahtarı; açık / koyu tema (test)",
           "sade": "Büyük projede aranan iş hemen bulunur",
-          "durum": "bekliyor",
+          "durum": "bitti",
           "havuz": false,
           "kilometre": "",
           "bagimli": [],
           "simdi": false,
-          "biten": 0,
+          "biten": 1,
           "toplam": 1,
-          "yuzde": 0,
+          "yuzde": 100,
           "alt": []
          },
          {
@@ -2364,14 +2536,14 @@
           "numara": "2d",
           "baslik": "VS Code dışı yedek: aynı sayfa veri gömülü Harita.html; yh harita tarayıcıda açar, açılamazsa adres yazar (test)",
           "sade": "VS Code kullanmayan kişi aynı haritayı tarayıcıda açar",
-          "durum": "bekliyor",
+          "durum": "bitti",
           "havuz": false,
           "kilometre": "",
           "bagimli": [],
           "simdi": false,
-          "biten": 0,
+          "biten": 1,
           "toplam": 1,
-          "yuzde": 0,
+          "yuzde": 100,
           "alt": []
          }
         ]
@@ -2382,16 +2554,16 @@
         "numara": "3",
         "baslik": "VS Code eklentisi: düz JS, derleme ve npm bağımlılığı yok (K-0071)",
         "sade": "Harita VS Code içinde sohbetin yanında bir panelde durur",
-        "durum": "bekliyor",
+        "durum": "bitti",
         "havuz": false,
         "kilometre": "",
         "bagimli": [
          "MOT-HRT-2"
         ],
         "simdi": false,
-        "biten": 0,
-        "toplam": 4,
-        "yuzde": 0,
+        "biten": 6,
+        "toplam": 6,
+        "yuzde": 100,
         "alt": [
          {
           "kod": "MOT-HRT-3a",
@@ -2399,14 +2571,14 @@
           "numara": "3a",
           "baslik": "Panel ve canlı yenileme: 'yh: Haritayı aç' komutu; veri ve canlı koşu dosyası izlenir, çalışan madde vurgulu; sahte vscode ile node sınaması (test)",
           "sade": "Harita iş ilerledikçe kendiliğinden güncellenir, çalışan iş yanıp söner",
-          "durum": "bekliyor",
+          "durum": "bitti",
           "havuz": false,
           "kilometre": "",
           "bagimli": [],
           "simdi": false,
-          "biten": 0,
+          "biten": 1,
           "toplam": 1,
-          "yuzde": 0,
+          "yuzde": 100,
           "alt": []
          },
          {
@@ -2415,14 +2587,14 @@
           "numara": "3b",
           "baslik": "Tıkla aç: madde, sorun, ders, karar notu VS Code'da ilgili satırda açılır (test)",
           "sade": "Haritadaki bir işe tıklayınca ilgili not doğru satırda açılır",
-          "durum": "bekliyor",
+          "durum": "bitti",
           "havuz": false,
           "kilometre": "",
           "bagimli": [],
           "simdi": false,
-          "biten": 0,
+          "biten": 1,
           "toplam": 1,
-          "yuzde": 0,
+          "yuzde": 100,
           "alt": []
          },
          {
@@ -2431,14 +2603,14 @@
           "numara": "3c",
           "baslik": "Durum çubuğu: yüzde ve şu anki madde; tıklayınca harita (test)",
           "sade": "Ekranın altında ilerleme ve şu anki iş hep görünür",
-          "durum": "bekliyor",
+          "durum": "bitti",
           "havuz": false,
           "kilometre": "",
           "bagimli": [],
           "simdi": false,
-          "biten": 0,
+          "biten": 1,
           "toplam": 1,
-          "yuzde": 0,
+          "yuzde": 100,
           "alt": []
          },
          {
@@ -2447,14 +2619,50 @@
           "numara": "3d",
           "baslik": "Paket ve kurulum: motor .vsix'i zipfile ile üretir; yh-kur kurulumu kişiye sorar (code --install-extension); kaldırma yolu (test)",
           "sade": "Eklenti tek komutla kurulur ve kaldırılır, kurmadan önce sorulur",
-          "durum": "bekliyor",
+          "durum": "bitti",
           "havuz": false,
           "kilometre": "",
           "bagimli": [],
           "simdi": false,
-          "biten": 0,
+          "biten": 1,
           "toplam": 1,
-          "yuzde": 0,
+          "yuzde": 100,
+          "alt": []
+         },
+         {
+          "kod": "MOT-HRT-3e",
+          "id": "mot-hrt-3e",
+          "numara": "3e",
+          "baslik": "Panelden kapı cevabı: kişi kapıları ve sorular panelde onay / ret düğmesiyle cevaplanır, yh cevap yazılır; kanıta panelden, tarih ve kişinin sözü düşer; madde ayrıntısında kim, ne zaman, hangi sözle onayladı (test)",
+          "sade": "Onay bekleyen işler haritaya bakarken tek tıkla cevaplanır",
+          "durum": "bitti",
+          "havuz": false,
+          "kilometre": "",
+          "bagimli": [
+           "MOT-HRT-3a"
+          ],
+          "simdi": false,
+          "biten": 1,
+          "toplam": 1,
+          "yuzde": 100,
+          "alt": []
+         },
+         {
+          "kod": "MOT-HRT-3f",
+          "id": "mot-hrt-3f",
+          "numara": "3f",
+          "baslik": "Son bakışından beri: panelde son açılıştan beri biten iş, açılan sorun, yeni ders şeridi; sürücü durunca VS Code bildirimi: N iş bitti, M iş seni bekliyor (test)",
+          "sade": "Haritayı açınca son bakıştan beri neyin değiştiği ve gece ne bittiği görünür",
+          "durum": "bitti",
+          "havuz": false,
+          "kilometre": "",
+          "bagimli": [
+           "MOT-HRT-3a"
+          ],
+          "simdi": false,
+          "biten": 1,
+          "toplam": 1,
+          "yuzde": 100,
           "alt": []
          }
         ]
@@ -2469,10 +2677,10 @@
         "havuz": false,
         "kilometre": "",
         "bagimli": [],
-        "simdi": false,
-        "biten": 0,
+        "simdi": true,
+        "biten": 2,
         "toplam": 3,
-        "yuzde": 0,
+        "yuzde": 66,
         "alt": [
          {
           "kod": "MOT-HRT-4b",
@@ -2486,7 +2694,7 @@
           "bagimli": [
            "MOT-HRT-3"
           ],
-          "simdi": false,
+          "simdi": true,
           "biten": 0,
           "toplam": 1,
           "yuzde": 0,
@@ -2498,16 +2706,16 @@
           "numara": "4a",
           "baslik": "Karşılama: SessionStart kancası ilk oturumu fark eder; 3 satır tanıtım + tek sonraki adım (yeni / yarım proje) + harita açılır; kurulu olmayan projede bir kez /yh-kur önerisi (test)",
           "sade": "İlk oturumda yh kendini tanıtır ve yapılacak ilk adımı söyler",
-          "durum": "bekliyor",
+          "durum": "bitti",
           "havuz": false,
           "kilometre": "",
           "bagimli": [
            "MOT-HRT-2d"
           ],
           "simdi": false,
-          "biten": 0,
+          "biten": 1,
           "toplam": 1,
-          "yuzde": 0,
+          "yuzde": 100,
           "alt": []
          },
          {
@@ -2516,16 +2724,16 @@
           "numara": "4c",
           "baslik": "Haritada Buradan başla kutusu: harita boşken ya da ilk günlerde komutlar ve ilk adım (test)",
           "sade": "Haritada yeni kişiye ne yapacağını söyleyen bir kutu durur",
-          "durum": "bekliyor",
+          "durum": "bitti",
           "havuz": false,
           "kilometre": "",
           "bagimli": [
            "MOT-HRT-2a"
           ],
           "simdi": false,
-          "biten": 0,
+          "biten": 1,
           "toplam": 1,
-          "yuzde": 0,
+          "yuzde": 100,
           "alt": []
          }
         ]
@@ -3527,8 +3735,8 @@
       "ad": "Plan yürütücü 5",
       "not": "Plan yürütücü 5.md",
       "biten": 8,
-      "toplam": 8,
-      "yuzde": 100,
+      "toplam": 12,
+      "yuzde": 66,
       "simdi": false,
       "maddeler": [
        {
@@ -3658,6 +3866,89 @@
         "toplam": 1,
         "yuzde": 100,
         "alt": []
+       },
+       {
+        "kod": "MOT-KOS-32",
+        "id": "mot-kos-32",
+        "numara": "32",
+        "baslik": "Sürücü yazma kuyruğu: sohbet beklemez, commit yalnız maddenin dosyaları (F-0014)",
+        "sade": "Gece işi sürerken de sohbetten yazılabilir, yazılar karışmaz",
+        "durum": "bekliyor",
+        "havuz": false,
+        "kilometre": "",
+        "bagimli": [],
+        "simdi": false,
+        "biten": 0,
+        "toplam": 4,
+        "yuzde": 0,
+        "alt": [
+         {
+          "kod": "MOT-KOS-32a",
+          "id": "mot-kos-32a",
+          "numara": "32a",
+          "baslik": "İşçi yazı kaydı ve commit sınırı: sürücü ortamında yazma kancası işçinin yollarını kaydeder; madde commit'i yalnız bunları alır; kayıt yoksa fark yöntemi (test)",
+          "sade": "Gece işinin kaydı yalnız o işin dosyalarını içerir",
+          "durum": "bekliyor",
+          "havuz": false,
+          "kilometre": "",
+          "bagimli": [],
+          "simdi": false,
+          "biten": 0,
+          "toplam": 1,
+          "yuzde": 0,
+          "alt": []
+         },
+         {
+          "kod": "MOT-KOS-32b",
+          "id": "mot-kos-32b",
+          "numara": "32b",
+          "baslik": "Yazma kuyruğu: sürücü canlıyken yh yazıları kuyruğa girer; madde arasında ve bitişte sırayla uygulanır; olay yazılır (test)",
+          "sade": "Gece işi sürerken verilen kararlar sıraya girer, sonra uygulanır",
+          "durum": "bekliyor",
+          "havuz": false,
+          "kilometre": "",
+          "bagimli": [],
+          "simdi": false,
+          "biten": 0,
+          "toplam": 1,
+          "yuzde": 0,
+          "alt": []
+         },
+         {
+          "kod": "MOT-KOS-32c",
+          "id": "mot-kos-32c",
+          "numara": "32c",
+          "baslik": "Sohbet kancası: fikir ve karar yolları engellenmez, kuyruğa alınır ve kişiye söylenir; kod dosyasında engel sürer (test)",
+          "sade": "Kişi beklemez, yazısının sıraya alındığını görür",
+          "durum": "bekliyor",
+          "havuz": false,
+          "kilometre": "",
+          "bagimli": [],
+          "simdi": false,
+          "biten": 0,
+          "toplam": 1,
+          "yuzde": 0,
+          "alt": []
+         },
+         {
+          "kod": "MOT-KOS-32d",
+          "id": "mot-kos-32d",
+          "numara": "32d",
+          "baslik": "Harita ve çakışma: pano sürücünün yerini ve kuyruk sayısını gösterir; uygulanamayan yazı sorun olur (test)",
+          "sade": "Haritada gece işinin nerede olduğu ve sırada bekleyen yazılar görünür",
+          "durum": "bekliyor",
+          "havuz": false,
+          "kilometre": "",
+          "bagimli": [
+           "MOT-HRT-1a"
+          ],
+          "simdi": false,
+          "biten": 0,
+          "toplam": 1,
+          "yuzde": 0,
+          "alt": []
+         }
+        ]
        }
       ]
      },
@@ -4467,7 +4758,7 @@
         "kod": "YAY-HER-1",
         "id": "yay-her-1",
         "numara": "1",
-        "baslik": "Y9 Herkese açık sürüm (README TR / EN, lisans) + quest3_kask \"projeme kur\" ile",
+        "baslik": "Y9 Herkese açık sürüm (README TR / EN, lisans) + ikinci projede \"projeme kur\" ile",
         "sade": "",
         "durum": "bekliyor",
         "havuz": false,
@@ -4961,9 +5252,9 @@
       ]
      }
     ],
-    "biten": 204,
-    "toplam": 231,
-    "yuzde": 88,
+    "biten": 222,
+    "toplam": 245,
+    "yuzde": 90,
     "simdi": true
    }
   ]

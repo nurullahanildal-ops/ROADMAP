@@ -1,0 +1,90 @@
+"""Kokpit (harita/kokpit.js) node sınaması: MOT-HRT-2a."""
+import json
+import shutil
+import subprocess
+import unittest
+from pathlib import Path
+
+KOK = Path(__file__).resolve().parent.parent
+JS = KOK / "harita" / "kokpit.js"
+NODE = shutil.which("node")
+
+VERI = {
+    "pano": {
+        "kaldigimiz_yer": {"kod": "A-1", "baslik": "Bitti <b>", "kapandi": False, "kabul": "k", "kalan": ["A-1a"]},
+        "simdi": {"kod": "A-2", "baslik": "Sıradaki", "yapiliyor": True},
+        "son_devir": {"yaz": "/yh A-2"},
+        "commitlenmemis": {"sayi": 3, "sahipsiz": ["x"]},
+        "siradaki": [{"kod": "A-3", "baslik": "üç"}],
+        "kisiden": {"sayi": 1, "kapilar": [], "sorular": [{"soru": "Olur mu?", "secenek": ["a", "b"], "oneri": "a"}]},
+        "bitis": {
+            "toplam": 10,
+            "biten": 4,
+            "yuzde": 40,
+            "tahmin": {"metin": "~1 hafta"},
+            "kilometreler": [{"ad": "K1", "biten": 2, "toplam": 2}],
+        },
+    },
+    "sorunlar": {
+        "acik": [{"id": "S-1", "baslik": "sorun"}],
+        "engellenen": ["A-9"],
+        "reddedilen": [{"madde": {"kod": "A-5", "baslik": "b"}, "neden": "kanıt yok"}],
+        "reddedilen_sayi": 1,
+        "dersler": [{"baslik": "D", "cozum": "çöz"}],
+        "ders_sayi": 1,
+    },
+}
+
+
+def calistir(veri: object) -> str:
+    kod = (
+        "const {kokpitHtml}=require(process.argv[1]);"
+        "process.stdout.write(kokpitHtml(JSON.parse(require('fs').readFileSync(0,'utf8'))))"
+    )
+    r = subprocess.run(
+        [NODE or "node", "-e", kod, str(JS)], input=json.dumps(veri), capture_output=True, encoding="utf-8"
+    )
+    assert r.returncode == 0, r.stderr
+    return r.stdout
+
+
+@unittest.skipUnless(NODE, "node yok")
+class KokpitTest(unittest.TestCase):
+    def test_alti_kutu_ve_icerik(self) -> None:
+        h = calistir(VERI)
+        self.assertEqual(h.count('<section class="kutu'), 6)
+        for parca in ("Nerede kaldık", "KAPANMADI", "A-3", "Olur mu?", "S-1", "A-9", "Ret", "Ders: D", "%40", "☑", "~1 hafta"):
+            self.assertIn(parca, h)
+
+    def test_kacis(self) -> None:
+        h = calistir(VERI)
+        self.assertIn("Bitti &lt;b&gt;", h)
+        self.assertNotIn("Bitti <b>", h)
+
+    def test_bos_veri_cokmez(self) -> None:
+        h = calistir({})
+        self.assertEqual(h.count('<section class="kutu'), 6)
+        self.assertIn("Senden beklenen yok", h)
+        self.assertIn("Açık sorun yok", h)
+
+    def test_buradan_basla_bos_ve_ilk_gunler(self) -> None:
+        for veri in ({}, {"pano": {"bitis": {"biten": 2, "toplam": 9}, "siradaki": [{"kod": "A-1", "baslik": "ilk"}]}}):
+            h = calistir(veri)
+            for parca in ("Buradan başla", "/yh-kur", "yh ekle", "yh goster", "İlk adım"):
+                self.assertIn(parca, h)
+            self.assertEqual(h.count('<section class="kutu'), 6)
+        self.assertIn("A-1", calistir({"pano": {"siradaki": [{"kod": "A-1", "baslik": "ilk"}]}}))
+
+    def test_buradan_basla_olgun_haritada_yok(self) -> None:
+        self.assertNotIn("Buradan başla", calistir(VERI))
+
+    def test_gercek_harita_json(self) -> None:
+        y = KOK / "yol-haritasi" / "_durum" / "harita.json"
+        if not y.is_file():
+            self.skipTest("harita.json yok")
+        h = calistir(json.loads(y.read_text(encoding="utf-8")))
+        self.assertEqual(h.count('<section class="kutu'), 6)
+
+
+if __name__ == "__main__":
+    unittest.main()

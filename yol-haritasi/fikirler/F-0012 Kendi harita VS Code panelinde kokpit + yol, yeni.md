@@ -7,8 +7,8 @@ tarih: 2026-11-27
 boyut: XL
 merdiven: 2
 dogrulandi: evet
-maddeler: mot-hrt-1, mot-hrt-1a, mot-hrt-1b, mot-hrt-1c, mot-hrt-1d, mot-hrt-2, mot-hrt-2a, mot-hrt-2b, mot-hrt-2c, mot-hrt-2d, mot-hrt-3, mot-hrt-3a, mot-hrt-3b, mot-hrt-3c, mot-hrt-3d, mot-hrt-4, mot-hrt-4a, mot-hrt-4b, mot-hrt-4c, mot-hrt-5, mot-hrt-5a, mot-hrt-5b, mot-hrt-5c
-ilerleme: 0/23
+maddeler: mot-hrt-1, mot-hrt-1a, mot-hrt-1b, mot-hrt-1c, mot-hrt-1d, mot-hrt-2, mot-hrt-2a, mot-hrt-2b, mot-hrt-2c, mot-hrt-2d, mot-hrt-3, mot-hrt-3a, mot-hrt-3b, mot-hrt-3c, mot-hrt-3d, mot-hrt-4, mot-hrt-4a, mot-hrt-4b, mot-hrt-4c, mot-hrt-5, mot-hrt-5a, mot-hrt-5b, mot-hrt-5c, mot-hrt-1e, mot-hrt-1f, mot-hrt-3e, mot-hrt-3f
+ilerleme: 21/27
 ---
 # F-0012 Kendi harita: VS Code panelinde kokpit + yol, yeni kişi yönlendirilir
 
@@ -133,5 +133,13 @@ alan: MOT-HRT
 
 <!-- yh:baglar -->
 ## Bağlar (yh üretti)
-- Maddeler: [[Harita 2#^mot-hrt-4a|MOT-HRT-4a]], [[Harita 2#^mot-hrt-4c|MOT-HRT-4c]], [[Harita 2#^mot-hrt-5a|MOT-HRT-5a]], [[Harita 2#^mot-hrt-5b|MOT-HRT-5b]], [[Harita 2#^mot-hrt-5c|MOT-HRT-5c]], [[Harita 2#^mot-hrt-5|MOT-HRT-5]], [[Harita#^mot-hrt-1a|MOT-HRT-1a]], [[Harita#^mot-hrt-1b|MOT-HRT-1b]], [[Harita#^mot-hrt-1c|MOT-HRT-1c]], [[Harita#^mot-hrt-1d|MOT-HRT-1d]], [[Harita#^mot-hrt-1|MOT-HRT-1]], [[Harita#^mot-hrt-2a|MOT-HRT-2a]], [[Harita#^mot-hrt-2b|MOT-HRT-2b]], [[Harita#^mot-hrt-2c|MOT-HRT-2c]], [[Harita#^mot-hrt-2d|MOT-HRT-2d]], [[Harita#^mot-hrt-2|MOT-HRT-2]], [[Harita#^mot-hrt-3a|MOT-HRT-3a]], [[Harita#^mot-hrt-3b|MOT-HRT-3b]], [[Harita#^mot-hrt-3c|MOT-HRT-3c]], [[Harita#^mot-hrt-3d|MOT-HRT-3d]], [[Harita#^mot-hrt-3|MOT-HRT-3]], [[Harita#^mot-hrt-4b|MOT-HRT-4b]], [[Harita#^mot-hrt-4|MOT-HRT-4]]
+- Maddeler: [[Harita 2#^mot-hrt-1e|MOT-HRT-1e]], [[Harita 2#^mot-hrt-1f|MOT-HRT-1f]], [[Harita 2#^mot-hrt-3e|MOT-HRT-3e]], [[Harita 2#^mot-hrt-3f|MOT-HRT-3f]], [[Harita 2#^mot-hrt-4a|MOT-HRT-4a]], [[Harita 2#^mot-hrt-4c|MOT-HRT-4c]], [[Harita 2#^mot-hrt-5a|MOT-HRT-5a]], [[Harita 2#^mot-hrt-5b|MOT-HRT-5b]], [[Harita 2#^mot-hrt-5c|MOT-HRT-5c]], [[Harita 2#^mot-hrt-5|MOT-HRT-5]], [[Harita#^mot-hrt-1a|MOT-HRT-1a]], [[Harita#^mot-hrt-1b|MOT-HRT-1b]], [[Harita#^mot-hrt-1c|MOT-HRT-1c]], [[Harita#^mot-hrt-1d|MOT-HRT-1d]], [[Harita#^mot-hrt-1|MOT-HRT-1]], [[Harita#^mot-hrt-2a|MOT-HRT-2a]], [[Harita#^mot-hrt-2b|MOT-HRT-2b]], [[Harita#^mot-hrt-2c|MOT-HRT-2c]], [[Harita#^mot-hrt-2d|MOT-HRT-2d]], [[Harita#^mot-hrt-2|MOT-HRT-2]], [[Harita#^mot-hrt-3a|MOT-HRT-3a]], [[Harita#^mot-hrt-3b|MOT-HRT-3b]], [[Harita#^mot-hrt-3c|MOT-HRT-3c]], [[Harita#^mot-hrt-3d|MOT-HRT-3d]], [[Harita#^mot-hrt-3|MOT-HRT-3]], [[Harita#^mot-hrt-4b|MOT-HRT-4b]], [[Harita#^mot-hrt-4|MOT-HRT-4]]
 <!-- /yh:baglar -->
+
+## Ekler (K-0075, 2026-11-27)
+
+- 1e Sağlık verisi: son yeşil test panoda.
+- 1f Kilometre önerisi: durak yoksa motor önerir, kişiye bir kez sorulur.
+- 3e Panelden kapı cevabı: onay / ret düğmesi, kanıta kişinin sözü.
+- 3f Son bakışından beri şeridi + sürücü durunca VS Code bildirimi.
+- Ayrı fikirler: hatadan derse otomatik, sürücü yazma kuyruğu.

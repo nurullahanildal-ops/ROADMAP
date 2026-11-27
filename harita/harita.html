@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><title>Harita</title>
+<style>
+body{font:14px system-ui,sans-serif;margin:12px;color:#222;background:#fff}
+@media(prefers-color-scheme:dark){body:not([data-tema=acik]){color:#ddd;background:#1e1e1e}}
+body[data-tema=koyu]{color:#ddd;background:#1e1e1e}body[data-tema=koyu] .cekmece{background:#252526;color:#ddd}
+body[data-tema=acik]{color:#222;background:#fff}body[data-tema=acik] .cekmece{background:#fff;color:#222}
+a{color:#0b62c4}body[data-tema=koyu] a{color:#7cb7ff}@media(prefers-color-scheme:dark){body:not([data-tema=acik]) a{color:#7cb7ff}}
+.suzgec{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.d-x{color:#3a8}.d-\/{color:#e90}.d-\?{color:#59f}.d-\!{color:#e44}
+.kokpit{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px}
+.kutu{border:1px solid #8886;border-radius:6px;padding:8px 12px}
+.basla{grid-column:1/-1;border:2px solid #4a90d9;border-radius:6px;padding:8px 12px}.basla h3{margin:0 0 6px;font-size:14px}
+.kutu h3{margin:0 0 6px;font-size:14px}.kutu ul{margin:0;padding-left:18px}
+.sonbak{border-left:3px solid #3a8;padding:4px 10px;margin:0 0 8px}.sade{opacity:.7}.cubuk{height:8px;background:#8884;border-radius:4px}.cubuk i{display:block;height:8px;background:#3a8;border-radius:4px}
+.yol{margin-top:14px}.serit{border:1px solid #8886;border-radius:6px;padding:6px 12px;margin-bottom:8px}.serit.biten{opacity:.75}
+.serit summary{cursor:pointer;font-weight:600}.serit .cubuk{display:inline-block;width:120px;margin-left:8px;vertical-align:middle}
+.serit ul{margin:4px 0;padding-left:18px;list-style:none}.mad{all:unset;cursor:pointer}.mad:hover{text-decoration:underline}
+.mad.calisiyor{animation:yan 1s steps(2) infinite;font-weight:700}@keyframes yan{50%{opacity:.35}}
+.burada{background:#fc3;color:#000;border-radius:4px;padding:0 6px;font-size:12px}
+.cekmece{position:fixed;top:0;right:0;width:min(420px,90vw);height:100%;overflow:auto;box-sizing:border-box;padding:12px 16px;background:#fff;color:#222;border-left:1px solid #8886;box-shadow:-4px 0 12px #0003}
+@media(prefers-color-scheme:dark){body:not([data-tema=acik]) .cekmece{background:#252526;color:#ddd}}
+</style></head><body><div id="sonbak"></div><div id="suzgec"></div><div id="kok">Veri yok.</div><div id="yol"></div><div id="cekmece"></div>
+<script src="kokpit.js"></script>
+<script>
+// Veri: gömülü <script id="veri" type="application/json"> varsa o, yoksa harita.json okunur.
+(function () {
+  var g = document.getElementById("veri");
+  var son = null;
+  var vs = typeof acquireVsCodeApi === "function" ? acquireVsCodeApi() : null;
+  var suz = { q: "", durum: "", dal: "" }, odak = false;
+  function yolCiz() { document.getElementById("yol").innerHTML = window.yolHtml(son, suz); isaretle(); }
+  function ciz(v) {
+    son = v;
+    document.getElementById("suzgec").innerHTML = window.suzgecHtml(v, suz);
+    document.getElementById("kok").innerHTML = window.kokpitHtml(v);
+    yolCiz();
+    isaretle();
+  }
+  var canliKod = "";
+  function isaretle() {
+    Array.prototype.forEach.call(document.querySelectorAll(".mad"), function (b) {
+      b.classList.toggle("calisiyor", !!canliKod && b.getAttribute("data-kod") === canliKod);
+    });
+  }
+  // VS Code paneli: {veri, canli} iletisi gelir (veri yenilenir, çalışan madde vurgulanır).
+  window.addEventListener("message", function (e) {
+    var d = e.data || {};
+    if (d.canli !== undefined) canliKod = d.canli || "";
+    if (d.sonbak !== undefined) document.getElementById("sonbak").innerHTML = window.sonBakisHtml(d.sonbak);
+    if (d.veri) ciz(d.veri); else isaretle();
+  });
+  document.addEventListener("input", function (e) {
+    var t = e.target;
+    if (!t.classList) return;
+    if (t.classList.contains("f-q")) suz.q = t.value;
+    else if (t.classList.contains("f-durum")) suz.durum = t.value;
+    else if (t.classList.contains("f-dal")) suz.dal = t.value;
+    else return;
+    yolCiz();
+  });
+  document.addEventListener("click", function (e) {
+    var t = e.target, c = document.getElementById("cekmece");
+    if (!t.classList) return;
+    var a = t.closest ? t.closest(".ac") : null;
+    if (a) { // Tıkla aç: VS Code paneli notu ilgili satırda açar
+      e.preventDefault();
+      if (vs) vs.postMessage({ ac: { tur: a.getAttribute("data-tur"), ref: a.getAttribute("data-ref") } });
+      return;
+    }
+    if (t.classList.contains("cevap")) { // Kapı / soru cevabı: söz kutusuyla birlikte yh'ye gider
+      var kutu = t.parentNode.querySelector ? t.parentNode.querySelector(".soz") : null;
+      if (vs) vs.postMessage({ cevap: { tur: t.getAttribute("data-tur"), kod: t.getAttribute("data-kod"),
+        yanit: t.getAttribute("data-yanit"), soz: kutu ? kutu.value : "" } });
+      return;
+    }
+    if (t.classList.contains("mad")) c.innerHTML = window.cekmeceHtml(son, t.getAttribute("data-kod"));
+    else if (t.classList.contains("tema")) {
+      var b = document.body, k = b.getAttribute("data-tema");
+      var koyu = k ? k === "koyu" : window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      b.setAttribute("data-tema", koyu ? "acik" : "koyu");
+    } else if (t.classList.contains("kapat")) c.innerHTML = "";
+  });
+  if (g) return ciz(JSON.parse(g.textContent));
+  fetch("../yol-haritasi/_durum/harita.json").then(function (r) { return r.json(); }).then(ciz);
+})();
+</script></body></html>
