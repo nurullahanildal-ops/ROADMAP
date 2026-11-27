@@ -62,6 +62,13 @@ def _git(kok: Path, *argv: str) -> str | None:
     return _kirp(c, on) if c is not None and on else c
 
 
+def dal(kok: Path) -> str:
+    """Çalışılan dalın adı; git yok / depo değil / ayrık HEAD: boş."""
+    c = _git(kok, "rev-parse", "--abbrev-ref", "HEAD")
+    ad = c.strip() if c else ""
+    return "" if ad == "HEAD" else ad
+
+
 def son_commit(kok: Path) -> dict[str, str] | None:
     c = _git(kok, "log", "-1", "--format=%h%x09%s%x09%cI")
     if not c or not c.strip():

@@ -11,6 +11,8 @@ import contextlib
 import json
 import os
 import re
+import time
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -483,20 +485,149 @@ def yol_listesi(h: Harita, ayar: Ayar | None = None) -> list[dict[str, Any]]:
     ]
 
 
+RENK_ADLARI = (
+    ("tamam", "Tamamlanan"),
+    ("devam", "Devam eden"),
+    ("yarim", "Yarım kalan"),
+    ("sirada", "Sırada"),
+    ("soru", "Soru bekleyen"),
+    ("engelli", "Engelli"),
+)
+YEDI_GUN = 7
+SON_KARAR = 5
+RAPOR_SATIR = 8
+
+
+def _renkler(h: Harita, canli: str) -> list[dict[str, Any]]:
+    """Renk anahtarı (MOT-HRT-13a): altı durum, kelimesi ve yaprak madde sayısı. Havuzdaki / iptal maddeler sayılmaz."""
+    sayi = dict.fromkeys((a for a, _ in RENK_ADLARI), 0)
+    for m in h.maddeler.values():
+        if not m.yaprak or havuzda(h, m) or m.kutu == "-":
+            continue
+        if m.kutu == "x":
+            sayi["tamam"] += 1
+        elif m.kutu == "/":
+            sayi["devam" if m.kod == canli else "yarim"] += 1
+        elif m.kutu == "?":
+            sayi["soru"] += 1
+        elif m.kutu == "!":
+            sayi["engelli"] += 1
+        else:
+            sayi["sirada"] += 1
+    return [{"kod": a, "ad": ad, "sayi": sayi[a]} for a, ad in RENK_ADLARI]
+
+
+def _dallar(h: Harita) -> list[dict[str, Any]]:
+    """Dal seçicisi: ana dal başına yaprak madde toplamı ve biteni (dosya sırasıyla)."""
+    sonuc: dict[str, dict[str, int]] = {}
+    for m in h.maddeler.values():
+        if not m.yaprak or havuzda(h, m) or m.kutu == "-":
+            continue
+        d = sonuc.setdefault(h.kategori_adi(m.alan), {"toplam": 0, "biten": 0})
+        d["toplam"] += 1
+        d["biten"] += m.kutu == "x"
+    return [{"ad": ad, **d} for ad, d in sonuc.items()]
+
+
+def serit(ayar: Ayar, h: Harita, surucu: dict[str, Any]) -> dict[str, Any]:
+    """Üst şerit: git dalı, dal seçicisi, renk anahtarı, gece sürücüsü hapı (canlı / durdu + yürüyen madde)."""
+    return {
+        "dal": git.dal(ayar.kok),
+        "dallar": _dallar(h),
+        "renkler": _renkler(h, surucu.get("madde") or ""),
+        "surucu": {"canli": surucu["canli"], "madde": surucu["madde"]},
+    }
+
+
+def yedi_gun(zaman: list[dict[str, Any]], bugun: date | None = None) -> list[dict[str, Any]]:
+    """Son 7 gün (bugün dahil, eskiden yeniye): gün başına biten / açılan / reddedilen sayısı; olmayan gün 0."""
+    bugun = bugun or date.today()
+    gunluk = {g["gun"]: g for g in zaman}
+    sonuc = []
+    for i in range(YEDI_GUN - 1, -1, -1):
+        gun = (bugun - timedelta(days=i)).isoformat()
+        g = gunluk.get(gun, {})
+        sonuc.append({"gun": gun, **{a: len(g.get(a, [])) for a in ("biten", "acilan", "reddedilen")}})
+    return sonuc
+
+
+def _gece_raporu(ayar: Ayar) -> dict[str, Any]:
+    from . import kos  # geç içe aktarma: kos ağır
+
+    yol = kos.rapor_yolu(ayar)
+    try:
+        satirlar = [x.strip() for x in yol.read_text(encoding="utf-8").splitlines() if x.strip()]
+        zaman = datetime.fromtimestamp(yol.stat().st_mtime).astimezone().isoformat(timespec="seconds")
+    except OSError:
+        return {"var": False, "zaman": "", "ozet": []}
+    return {"var": True, "zaman": zaman, "ozet": satirlar[:RAPOR_SATIR]}
+
+
+def _limit_halkalari(ayar: Ayar, simdi: float) -> list[dict[str, Any]]:
+    """Hesap başına 5 saat / hafta kullanım yüzdesi, sıfırlanma zamanı ve bayatlık (kos.limit_satirlari ile aynı kaynak)."""
+    from . import kos  # geç içe aktarma: kos ağır
+
+    tum, okundu = kos._limit_dosyasi(ayar), kos._limit_okundu(ayar)
+    sonuc = []
+    for hesap in sorted(tum):
+        kayit: dict[str, Any] = {"hesap": hesap}
+        for ad, anahtar in (("bes_saat", "five_hour"), ("hafta", "seven_day")):
+            d = tum[hesap].get(anahtar)
+            u = d.get("utilization") if isinstance(d, dict) else None
+            if isinstance(d, dict) and isinstance(u, (int, float)):
+                s = d.get("resetsAt")
+                kayit[ad] = {
+                    "yuzde": round(float(u)),
+                    "sifirlanma": float(s) if isinstance(s, (int, float)) else None,
+                }
+        if len(kayit) == 1:
+            continue
+        o = okundu.get(hesap)
+        kayit["bayat"] = o is None or simdi - o > kos.BAYAT_SURESI
+        sonuc.append(kayit)
+    return sonuc
+
+
+def alt_serit(ayar: Ayar, kararlar: list[dict[str, Any]], zaman: list[dict[str, Any]]) -> dict[str, Any]:
+    """Alt şerit: 7 günlük özet, son kararlar, gece raporu özeti, iki hesabın limit halkaları."""
+    return {
+        "yedi_gun": yedi_gun(zaman),
+        "son_kararlar": [{k: x[k] for k in ("id", "soru", "cevap", "tarih")} for x in kararlar[:SON_KARAR]],
+        "gece_raporu": _gece_raporu(ayar),
+        "limitler": _limit_halkalari(ayar, time.time()),
+    }
+
+
+def durum_cubugu(p: dict[str, Any]) -> dict[str, Any]:
+    """VS Code durum çubuğu satırı: yüzde, yürüyen madde, bekleyen soru sayısı (+ hazır metin)."""
+    yuzde, madde, soru = p["bitis"]["yuzde"], p["surucu"]["madde"], p["kisiden"]["sayi"]
+    parca = [f"%{yuzde}"]
+    if madde:
+        parca.append(madde)
+    if soru:
+        parca.append(f"{soru} soru")
+    return {"yuzde": yuzde, "madde": madde, "soru": soru, "metin": " · ".join(parca)}
+
+
 def _veri(ayar: Ayar, h: Harita, otomatik: bool) -> dict[str, Any]:
     olaylar = olay.oku(ayar.durum_dizini)
     sor = sorunlar(ayar, h, olaylar)
     kar = karar_listesi(ayar, h)
+    p = pano(ayar, h, otomatik)
+    zaman = zaman_cizelgesi(h, olaylar)
     return {
         "bicim": VERI_BICIMI,
         "proje": ayar.ad,
         "uretildi": olay.simdi(),
-        "pano": pano(ayar, h, otomatik),
+        "pano": p,
+        "serit": serit(ayar, h, p["surucu"]),
+        "alt_serit": alt_serit(ayar, kar, zaman),
+        "durum_cubugu": durum_cubugu(p),
         "yol": yol_listesi(h, ayar),
         "saglik": _saglik(olaylar),
         "sorunlar": sor,
         "kararlar": kar,
-        "zaman": zaman_cizelgesi(h, olaylar),
+        "zaman": zaman,
         "ayrinti": ayrinti(ayar, h, kar, sor["dersler"]),
     }
 
