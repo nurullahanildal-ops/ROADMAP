@@ -20,7 +20,7 @@ Amaç: herkese açık sürüm ve ikinci proje (§22.6; Y9).
   - secenek:: şimdi kur: yh-kur salt okuma keşif, plan, kişi onayıyla tek commit
   - secenek:: şimdilik bekle; 1d gizlilik denetimine geç
   - kanit:: kişi: K-0053, K-0054 onay / ölçüm: 2 depoda tek temiz commit, ağaç temiz; ikinci projede aynı sürümle harita üretildi, yeni motorla dogrula temiz (SHA'lar MOT-CEK-5'te)
-  - bulunan:: 2/3
+  - bulunan:: 3/3
 - [x] **4** baglayicilar/<proje>/ klasörü ve .yolharitasi.toml eski motor adı genel adaptör adına çevrilir (TASARIM artık dosya-adaptörü diyor) [id:: yay-her-4] ^yay-her-4
   - bulundu:: [[Herkese açık sürüm 2#^yay-her-2c|YAY-HER-2c]]
   - soru:: YAY-HER-4 kişi onayı bekliyor (kapı: kişi kategorisi); verilirse maddeye `onay:: kisi` yazılır

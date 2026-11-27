@@ -70,5 +70,6 @@ Amaç: sorgulama beyni, devir kartı, dosya yeri ve fikir hattı (§8–§10, §
   - [x] **4e** Görünürlük: yh sor fikirler yerleştiği maddeleri ve ilerlemeyi (k/n bitti) basar; /yh-fikir sonu da (test) [id:: mot-bey-4e] ^mot-bey-4e
     - kaynak:: [[F-0007 Fikir süreci plan mode'da araştır, sor, dallara bö]]
     - kanit:: test 382/382 · ruff ve mypy temiz · yh sor fikirler yerleşen kodlar ve k / n bitti basar
-- [ ] **5** test_devir.test_kendi_haritasi kırmızı: MOT-GOR-2g kanıtı 'kanıt test|commit|ölçüm|kişi' biçiminde değil (gerçek olay günlüğü) [id:: mot-bey-5] ^mot-bey-5
+- [x] **5** test_devir.test_kendi_haritasi kırmızı: MOT-GOR-2g kanıtı 'kanıt test|commit|ölçüm|kişi' biçiminde değil (gerçek olay günlüğü) [id:: mot-bey-5] ^mot-bey-5
   - bulundu:: [[Herkese açık sürüm 3#^yay-her-3|YAY-HER-3]]
+  - kanit:: test: tests.test_devir 8 test OK, tam takım 382 test OK; test_kendi_haritasi artık yeşil (kod değişikliği bu oturumda yok, önceki çalışma düzeltmiş)
