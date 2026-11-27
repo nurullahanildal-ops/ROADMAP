@@ -168,7 +168,7 @@
    "y": 360,
    "duzey": 2,
    "kod": "",
-   "renk": "3"
+   "renk": "4"
   },
   {
    "id": "k0a15",
@@ -338,9 +338,9 @@
  "sunum": {
   "proje": {
    "ad": "yol-haritasi",
-   "biten": 196,
+   "biten": 197,
    "toplam": 214,
-   "yuzde": 91
+   "yuzde": 92
   },
   "simdi": {
    "kod": "YAY-HER-1d",
@@ -3365,9 +3365,9 @@
       "kod": "MOT-SRG",
       "ad": "Sorgu",
       "not": "Sorgu.md",
-      "biten": 7,
+      "biten": 8,
       "toplam": 8,
-      "yuzde": 87,
+      "yuzde": 100,
       "simdi": false,
       "maddeler": [
        {
@@ -3376,14 +3376,14 @@
         "numara": "1",
         "baslik": "yh-sorgula: yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala; mekanik düzelt, anlamı kişiye sor (F-0009)",
         "sade": "",
-        "durum": "bekliyor",
+        "durum": "bitti",
         "havuz": false,
         "kilometre": "",
         "bagimli": [],
         "simdi": false,
-        "biten": 7,
+        "biten": 8,
         "toplam": 8,
-        "yuzde": 87,
+        "yuzde": 100,
         "alt": [
          {
           "kod": "MOT-SRG-1a",
@@ -3503,14 +3503,14 @@
           "numara": "1h",
           "baslik": "Uçtan uca: yanlış karar ekili örnek harita → bulgu, soru, yerine geçen karar, madde (test_uctan_uca); bu depoda kuru koşu, sonuç kişiye",
           "sade": "",
-          "durum": "bekliyor",
+          "durum": "bitti",
           "havuz": false,
           "kilometre": "",
           "bagimli": [],
           "simdi": false,
-          "biten": 0,
+          "biten": 1,
           "toplam": 1,
-          "yuzde": 0,
+          "yuzde": 100,
           "alt": []
          }
         ]
@@ -4520,9 +4520,9 @@
       ]
      }
     ],
-    "biten": 196,
+    "biten": 197,
     "toplam": 214,
-    "yuzde": 91,
+    "yuzde": 92,
     "simdi": true
    }
   ]

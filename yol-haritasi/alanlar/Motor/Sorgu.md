@@ -7,7 +7,7 @@ kod: MOT-SRG
 
 Amaç: Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala: motor taraması, anlam incelemesi, düzeltme, tetikleme (F-0009)
 
-- [ ] **1** yh-sorgula: yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala; mekanik düzelt, anlamı kişiye sor (F-0009) [id:: mot-srg-1] ^mot-srg-1
+- [x] **1** yh-sorgula: yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala; mekanik düzelt, anlamı kişiye sor (F-0009) [id:: mot-srg-1] ^mot-srg-1
   - kaynak:: [[F-0009 yh-sorgula yanlış kararı kod yazılmadan yakala]]
   - [x] **1a** Komut yüzeyi: yh sorgula tara|paket|bulgu|uygula|durum, commands/yh-sorgula.md, reference/sorgula.md, TASARIM §27 [id:: mot-srg-1a] ^mot-srg-1a
     - kaynak:: [[F-0009 yh-sorgula yanlış kararı kod yazılmadan yakala]]
@@ -30,5 +30,6 @@ Amaç: Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala: motor ta
   - [x] **1g** Skill algısı: SKILL.md kural + açıklama, niyet_bul sorgu niyeti (test) [id:: mot-srg-1g] ^mot-srg-1g
     - kaynak:: [[F-0009 yh-sorgula yanlış kararı kod yazılmadan yakala]]
     - kanit:: test 485/485 OK; ruff + mypy temiz; niyet_bul sorgula niyeti (test_serbest_metin_eslemesi, test_sorgula_niyeti); SKILL.md kural 10 + açıklama + niyet listesi
-  - [ ] **1h** Uçtan uca: yanlış karar ekili örnek harita → bulgu, soru, yerine geçen karar, madde (test_uctan_uca); bu depoda kuru koşu, sonuç kişiye [id:: mot-srg-1h] ^mot-srg-1h
+  - [x] **1h** Uçtan uca: yanlış karar ekili örnek harita → bulgu, soru, yerine geçen karar, madde (test_uctan_uca); bu depoda kuru koşu, sonuç kişiye [id:: mot-srg-1h] ^mot-srg-1h
     - kaynak:: [[F-0009 yh-sorgula yanlış kararı kod yazılmadan yakala]]
+    - kanit:: tests/test_uctan_uca.py: yanlış karar → B bulgusu → soru (önerili) → yerine geçen karar + bulundu:: madde; 484 test OK, ruff ve mypy temiz. Bu depoda kuru koşu yapılmadı (tara _durum/sorgu.json yazar)
