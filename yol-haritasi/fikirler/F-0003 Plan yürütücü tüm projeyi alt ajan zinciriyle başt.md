@@ -7,7 +7,8 @@ tarih: 2026-11-26
 boyut: XL
 dogrulandi: evet
 maddeler: mot-kos-1, mot-kos-1a, mot-kos-1b, mot-kos-1c, mot-kos-1d, mot-kos-1e, mot-kos-1f, mot-kos-1g, mot-kos-1h, mot-kos-1i
-ilerleme: 8/10
+ilerleme: 10/10
+uygulandi: 2026-11-27
 ---
 # F-0003 Plan yürütücü: tüm projeyi alt ajan zinciriyle baştan sona
 

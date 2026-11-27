@@ -1,7 +1,7 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %78 (160 / 204 yaprak) · güncellendi 2026-11-27T14:47:32+03:00
+yol-haritasi · %76 (161 / 211 yaprak) · güncellendi 2026-11-27T15:49:03+03:00
 
 ▶ **[[Herkese açık sürüm#^yay-her-1d|YAY-HER-1d]]** Gizlilik denetimi: yayın paketinde proje adı, kişisel yol, e-posta, kullanıcı adı yok; denetim testi yayından önce çalışır · sırada
   Yayın › Herkese açık sürüm › 1 › 1d
@@ -19,10 +19,6 @@ yol-haritasi · %78 (160 / 204 yaprak) · güncellendi 2026-11-27T14:47:32+03:00
 9. [[Plan yürütücü#^mot-kos-5|MOT-KOS-5]] Orkestratör hafif modelde: /yh-kos komutu sonnet ile koşar, işi alt ajanlar yapar
 10. [[Plan yürütücü#^mot-kos-6|MOT-KOS-6]] Alt ajan çıkışı tek satır; kanıt motorda (yh bitti), kaydet özeti kısalır
 
-## Kişi kararı bekliyor
-
-- [[Plan yürütücü#^mot-kos-1i|MOT-KOS-1i]] MOT-KOS-1i uçtan uca zincir (boş örnek projede kurulumdan plan sonuna) kişi gözetiminde yapılacak. Ne zaman başlatalım ve gözetimde sen ne yapacaksın (her adımı onaylamak mı, yalnız sonucu izlemek mi)?
-
 ## Kişi onayı bekliyor (kapı)
 
 - [[Bilgi katmanı ve görünüm#^mot-gor-2f|MOT-GOR-2f]] Deneme: kişi grafiği bu depoda ve ikinci projenin kasasında açıp dener · kapı: kişi (el)
@@ -30,4 +26,4 @@ yol-haritasi · %78 (160 / 204 yaprak) · güncellendi 2026-11-27T14:47:32+03:00
 - [[Herkese açık sürüm#^yay-her-1a|YAY-HER-1a]] Ayrı GitHub reposu: claude-vscode kullanıcı düzeyi genel kurulum (proje bağımsız); önce özel, ikinci projede deneme, sonra açık (K-0007) · kapı: kişi (karar)
 - [[Herkese açık sürüm#^yay-her-1l|YAY-HER-1l]] Kilometre taşları: v0.1 özel yetenek reposu (ikinci projede deneme), v1.0 açık sürüm; maddeler bağlanır, Bitiş tahmini taşlara göre · kapı: kişi (karar)
 
-Biten / iptal yaprak: 165
+Biten / iptal yaprak: 166

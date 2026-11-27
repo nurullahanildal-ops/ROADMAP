@@ -7,7 +7,7 @@ kod: MOT-KOS
 
 Amaç: Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma (F-0003)
 
-- [ ] **1** Plan yürütücü: alt ajan zinciri, kişi gerekene kadar (F-0003) [id:: mot-kos-1] ^mot-kos-1
+- [x] **1** Plan yürütücü: alt ajan zinciri, kişi gerekene kadar (F-0003) [id:: mot-kos-1] ^mot-kos-1
   - kaynak:: [[F-0003 Plan yürütücü tüm projeyi alt ajan zinciriyle başt]]
   - [x] **1a** Deney: Agent `model` ve `effort` alt ajanda uygulanıyor mu, alt ajan iç içe ajan çağırıyor mu; sonuç `reference/kos.md` girişine yazılır (ölçüm) [id:: mot-kos-1a] ^mot-kos-1a
     - kaynak:: [[F-0003 Plan yürütücü tüm projeyi alt ajan zinciriyle başt]]
@@ -40,9 +40,12 @@ Amaç: Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar dur
     - karar:: [[K-0017 Kullanıcı düzeyine kurulum kur_kullanici.py çalışt]]
     - kanit:: ölçüm: 10 madde oturum dökümünden (elle = kart + alt ajan dökümü, zincir = Agent çağrısı + dönüş), toplam 1 003 355 → 85 257 bayt (11,8 kat), ortanca 59 805 → 7 631; küçük maddede kazanç yok; TASARIM §26 Ölçüm
     - bulunan:: 0/1
-  - [?] **1i** Uçtan uca: boş örnek projede kurulumdan plan sonuna zincir, kişi gözetiminde (kişi: …) [id:: mot-kos-1i] ^mot-kos-1i
+  - [x] **1i** Uçtan uca: boş örnek projede kurulumdan plan sonuna zincir, kişi gözetiminde (kişi: …) [id:: mot-kos-1i] ^mot-kos-1i
     - kaynak:: [[F-0003 Plan yürütücü tüm projeyi alt ajan zinciriyle başt]]
     - soru:: MOT-KOS-1i uçtan uca zincir (boş örnek projede kurulumdan plan sonuna) kişi gözetiminde yapılacak. Ne zaman başlatalım ve gözetimde sen ne yapacaksın (her adımı onaylamak mı, yalnız sonucu izlemek mi)?
+    - karar:: K-0069
+    - kanit:: kişi: ONAY 3 kapat · test 17/17 (yh-ornek) · ölçüm: 7 alt ajan, 7 madde, gerçek TEKRAR 0, bulgu 7 madde
+    - bulunan:: 0/7
 - [-] **2** kos: baglam.json /clear sonrası eski oturumdan kalıyor; SessionStart sıfırlasın ya da kos oturum kimliğini denetlesin [id:: mot-kos-2] ^mot-kos-2
   - bulundu:: [[Plan yürütücü#^mot-kos-1h|MOT-KOS-1h]]
   - iptal:: MOT-KOS-3 ile aynı sorun (baglam.json /clear sonrası kalıyor)

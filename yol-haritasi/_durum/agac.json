@@ -4,7 +4,7 @@
    "id": "roadmap",
    "ad": "Roadmap",
    "not": "yol-haritasi/Roadmap.md",
-   "x": 3600,
+   "x": 3825,
    "y": 0,
    "duzey": 0,
    "kod": "",
@@ -14,11 +14,11 @@
    "id": "k0",
    "ad": "Motor",
    "not": "yol-haritasi/kategoriler/Motor.md",
-   "x": 2100,
+   "x": 2250,
    "y": 180,
    "duzey": 1,
    "kod": "",
-   "renk": "6"
+   "renk": "3"
   },
   {
    "id": "k0a0",
@@ -58,7 +58,7 @@
    "y": 360,
    "duzey": 2,
    "kod": "",
-   "renk": "4"
+   "renk": "3"
   },
   {
    "id": "k0a4",
@@ -108,7 +108,7 @@
    "y": 360,
    "duzey": 2,
    "kod": "",
-   "renk": "6"
+   "renk": "3"
   },
   {
    "id": "k0a9",
@@ -142,29 +142,39 @@
   },
   {
    "id": "k0a12",
+   "ad": "Plan yürütücü 5",
+   "not": "yol-haritasi/alanlar/Motor/Plan yürütücü 5.md",
+   "x": 3600,
+   "y": 360,
+   "duzey": 2,
+   "kod": "",
+   "renk": ""
+  },
+  {
+   "id": "k0a13",
    "ad": "Sinir ağı",
    "not": "yol-haritasi/alanlar/Motor/Sinir ağı.md",
-   "x": 3600,
+   "x": 3900,
    "y": 360,
    "duzey": 2,
    "kod": "",
    "renk": "4"
   },
   {
-   "id": "k0a13",
+   "id": "k0a14",
    "ad": "Sorgu",
    "not": "yol-haritasi/alanlar/Motor/Sorgu.md",
-   "x": 3900,
+   "x": 4200,
    "y": 360,
    "duzey": 2,
    "kod": "",
    "renk": "3"
   },
   {
-   "id": "k0a14",
+   "id": "k0a15",
    "ad": "Çekirdek",
    "not": "yol-haritasi/alanlar/Motor/Çekirdek.md",
-   "x": 4200,
+   "x": 4500,
    "y": 360,
    "duzey": 2,
    "kod": "",
@@ -174,7 +184,7 @@
    "id": "k1",
    "ad": "Eklenti",
    "not": "yol-haritasi/kategoriler/Eklenti.md",
-   "x": 4500,
+   "x": 4800,
    "y": 180,
    "duzey": 1,
    "kod": "",
@@ -184,7 +194,7 @@
    "id": "k1a0",
    "ad": "Eklenti ve kurulum",
    "not": "yol-haritasi/alanlar/Eklenti/Eklenti ve kurulum.md",
-   "x": 4500,
+   "x": 4800,
    "y": 360,
    "duzey": 2,
    "kod": "",
@@ -194,7 +204,7 @@
    "id": "k2",
    "ad": "Yayın",
    "not": "yol-haritasi/kategoriler/Yayın.md",
-   "x": 5100,
+   "x": 5400,
    "y": 180,
    "duzey": 1,
    "kod": "",
@@ -204,7 +214,7 @@
    "id": "k2a0",
    "ad": "Herkese açık sürüm",
    "not": "yol-haritasi/alanlar/Yayın/Herkese açık sürüm.md",
-   "x": 4800,
+   "x": 5100,
    "y": 360,
    "duzey": 2,
    "kod": "",
@@ -214,7 +224,7 @@
    "id": "k2a1",
    "ad": "Herkese açık sürüm 2",
    "not": "yol-haritasi/alanlar/Yayın/Herkese açık sürüm 2.md",
-   "x": 5100,
+   "x": 5400,
    "y": 360,
    "duzey": 2,
    "kod": "",
@@ -224,7 +234,7 @@
    "id": "k2a2",
    "ad": "Herkese açık sürüm 3",
    "not": "yol-haritasi/alanlar/Yayın/Herkese açık sürüm 3.md",
-   "x": 5400,
+   "x": 5700,
    "y": 360,
    "duzey": 2,
    "kod": "",
@@ -305,6 +315,10 @@
    "alt": "k0a14"
   },
   {
+   "ust": "k0",
+   "alt": "k0a15"
+  },
+  {
    "ust": "k1",
    "alt": "k1a0"
   },
@@ -324,9 +338,9 @@
  "sunum": {
   "proje": {
    "ad": "yol-haritasi",
-   "biten": 160,
-   "toplam": 204,
-   "yuzde": 78
+   "biten": 161,
+   "toplam": 211,
+   "yuzde": 76
   },
   "simdi": {
    "kod": "YAY-HER-1d",
@@ -1127,8 +1141,8 @@
       "ad": "Başlangıç hattı 4",
       "not": "Başlangıç hattı 4.md",
       "biten": 2,
-      "toplam": 2,
-      "yuzde": 100,
+      "toplam": 5,
+      "yuzde": 40,
       "simdi": false,
       "maddeler": [
        {
@@ -1161,6 +1175,54 @@
         "biten": 1,
         "toplam": 1,
         "yuzde": 100,
+        "alt": []
+       },
+       {
+        "kod": "MOT-BAS-19",
+        "id": "mot-bas-19",
+        "numara": "19",
+        "baslik": "Kanıt biçimi: hat.md önerdiği 'skill: kurulu <ad>, aday yok' kanıtı yh bitti'de tanınmıyor",
+        "sade": "",
+        "durum": "bekliyor",
+        "havuz": false,
+        "kilometre": "",
+        "bagimli": [],
+        "simdi": false,
+        "biten": 0,
+        "toplam": 1,
+        "yuzde": 0,
+        "alt": []
+       },
+       {
+        "kod": "MOT-BAS-20",
+        "id": "mot-bas-20",
+        "numara": "20",
+        "baslik": "benzer aşaması [arastirma] ag = kapali iken kapanamıyor: L boyut 5 depo + GitHub doğrulaması ister; iç taramayla kapanış yolu",
+        "sade": "",
+        "durum": "bekliyor",
+        "havuz": false,
+        "kilometre": "",
+        "bagimli": [],
+        "simdi": false,
+        "biten": 0,
+        "toplam": 1,
+        "yuzde": 0,
+        "alt": []
+       },
+       {
+        "kod": "MOT-BAS-21",
+        "id": "mot-bas-21",
+        "numara": "21",
+        "baslik": "maddeler aşaması kilometre taşına bağlamıyor: yh ekle --kilometre yok, plan sonunda M1/M2 0/0 görünüyor",
+        "sade": "",
+        "durum": "bekliyor",
+        "havuz": false,
+        "kilometre": "",
+        "bagimli": [],
+        "simdi": false,
+        "biten": 0,
+        "toplam": 1,
+        "yuzde": 0,
         "alt": []
        }
       ]
@@ -2117,9 +2179,9 @@
       "kod": "MOT-KOS",
       "ad": "Plan yürütücü",
       "not": "Plan yürütücü.md",
-      "biten": 8,
+      "biten": 9,
       "toplam": 16,
-      "yuzde": 50,
+      "yuzde": 56,
       "simdi": false,
       "maddeler": [
        {
@@ -2128,14 +2190,14 @@
         "numara": "1",
         "baslik": "Plan yürütücü: alt ajan zinciri, kişi gerekene kadar (F-0003)",
         "sade": "",
-        "durum": "bekliyor",
+        "durum": "bitti",
         "havuz": false,
         "kilometre": "",
         "bagimli": [],
         "simdi": false,
-        "biten": 8,
+        "biten": 9,
         "toplam": 9,
-        "yuzde": 88,
+        "yuzde": 100,
         "alt": [
          {
           "kod": "MOT-KOS-1a",
@@ -2271,14 +2333,14 @@
           "numara": "1i",
           "baslik": "Uçtan uca: boş örnek projede kurulumdan plan sonuna zincir, kişi gözetiminde (kişi: …)",
           "sade": "",
-          "durum": "karar",
+          "durum": "bitti",
           "havuz": false,
           "kilometre": "",
           "bagimli": [],
           "simdi": false,
-          "biten": 0,
+          "biten": 1,
           "toplam": 1,
-          "yuzde": 0,
+          "yuzde": 100,
           "alt": []
          }
         ]
@@ -2899,8 +2961,8 @@
       "ad": "Plan yürütücü 4",
       "not": "Plan yürütücü 4.md",
       "biten": 6,
-      "toplam": 7,
-      "yuzde": 85,
+      "toplam": 8,
+      "yuzde": 75,
       "simdi": false,
       "maddeler": [
        {
@@ -3023,6 +3085,81 @@
         "id": "mot-kos-24",
         "numara": "24",
         "baslik": "Küçük madde (tahmini 1–3 araç) zincire gitmesin: paket yürüt: bu sohbet seçer; MOT-KOS-1h ölçümü sabit zincir maliyeti 6–11 KB",
+        "sade": "",
+        "durum": "bekliyor",
+        "havuz": false,
+        "kilometre": "",
+        "bagimli": [],
+        "simdi": false,
+        "biten": 0,
+        "toplam": 1,
+        "yuzde": 0,
+        "alt": []
+       },
+       {
+        "kod": "MOT-KOS-25",
+        "id": "mot-kos-25",
+        "numara": "25",
+        "baslik": "kos paketi proje kökünü taşımıyor: alt ajan orkestratör deposunda başlar, yh --kok ve çalışma dizini pakete girmeli",
+        "sade": "",
+        "durum": "bekliyor",
+        "havuz": false,
+        "kilometre": "",
+        "bagimli": [],
+        "simdi": false,
+        "biten": 0,
+        "toplam": 1,
+        "yuzde": 0,
+        "alt": []
+       }
+      ]
+     },
+     {
+      "kod": "MOT-KOS",
+      "ad": "Plan yürütücü 5",
+      "not": "Plan yürütücü 5.md",
+      "biten": 0,
+      "toplam": 3,
+      "yuzde": 0,
+      "simdi": false,
+      "maddeler": [
+       {
+        "kod": "MOT-KOS-26",
+        "id": "mot-kos-26",
+        "numara": "26",
+        "baslik": "kos kaydet yazma sınırı motorun kendi önbelleğini (.yolharitasi/onbellek/*.json) alt ajan yazması sayıyor; kapanmış maddeye TEKRAR (opus) veriyor",
+        "sade": "",
+        "durum": "bekliyor",
+        "havuz": false,
+        "kilometre": "",
+        "bagimli": [],
+        "simdi": false,
+        "biten": 0,
+        "toplam": 1,
+        "yuzde": 0,
+        "alt": []
+       },
+       {
+        "kod": "MOT-KOS-27",
+        "id": "mot-kos-27",
+        "numara": "27",
+        "baslik": "kos durum zincirde bağlamı ve madde ölçümünü okuyamıyor ('bağlam bilinmiyor', 'ölçülemedi'): %70 eşiği fiilen çalışmıyor",
+        "sade": "",
+        "durum": "bekliyor",
+        "havuz": false,
+        "kilometre": "",
+        "bagimli": [],
+        "simdi": false,
+        "biten": 0,
+        "toplam": 1,
+        "yuzde": 0,
+        "alt": []
+       },
+       {
+        "kod": "MOT-KOS-28",
+        "id": "mot-kos-28",
+        "numara": "28",
+        "baslik": "context-mode kancası alt ajan istemini değiştiriyor: blok isteme önceden konunca ilk çağrı geçiyor ama ana sohbete madde başına ~4 KB ekleniyor; reference/kos.md'ye yaz ya da kancayı alt ajanda kapat",
         "sade": "",
         "durum": "bekliyor",
         "havuz": false,
@@ -4335,9 +4472,9 @@
       ]
      }
     ],
-    "biten": 160,
-    "toplam": 204,
-    "yuzde": 78,
+    "biten": 161,
+    "toplam": 211,
+    "yuzde": 76,
     "simdi": true
    }
   ]

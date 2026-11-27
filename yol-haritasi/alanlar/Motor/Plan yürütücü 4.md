@@ -47,3 +47,6 @@ Amaç: Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar dur
     - kanit:: kaydet TEKRAR satırı 'devam: aynı ajan | yeni ajan' (kos.py _tekrar_kademe); kos.md + yh-kos.md SendMessage kuralı; test_kos 46/46, ruff + mypy temiz
 - [ ] **24** Küçük madde (tahmini 1–3 araç) zincire gitmesin: paket yürüt: bu sohbet seçer; MOT-KOS-1h ölçümü sabit zincir maliyeti 6–11 KB [id:: mot-kos-24] ^mot-kos-24
   - bulundu:: mot-kos-1h
+- [ ] **25** kos paketi proje kökünü taşımıyor: alt ajan orkestratör deposunda başlar, yh --kok ve çalışma dizini pakete girmeli [id:: mot-kos-25] ^mot-kos-25
+  - boyut:: S
+  - bulundu:: mot-kos-1i

@@ -7,7 +7,7 @@
    "y": 0,
    "width": 400,
    "height": 120,
-   "text": "# yol-haritasi\n████████████████░░░░ %78\n160 / 204 iş bitti"
+   "text": "# yol-haritasi\n███████████████░░░░░ %76\n161 / 211 iş bitti"
   },
   {
    "id": "buradasin",
@@ -35,7 +35,7 @@
    "y": 200,
    "width": 320,
    "height": 90,
-   "text": "## Diğer\n████████░░ %78 (160/204)",
+   "text": "## Diğer\n████████░░ %76 (161/211)",
    "color": "5"
   },
   {
@@ -74,15 +74,15 @@
    "x": 0,
    "y": 656,
    "width": 320,
-   "height": 92,
-   "text": "**Başlangıç hattı 4**\n██████████ %100 (2/2)",
-   "color": "4"
+   "height": 118,
+   "text": "**Başlangıç hattı 4**\n████░░░░░░ %40 (2/5)\nKanıt biçimi: hat.md önerdiği 'skill: kurulu <ad>, aday yok…",
+   "color": "3"
   },
   {
    "id": "d0a4",
    "type": "text",
    "x": 0,
-   "y": 768,
+   "y": 794,
    "width": 320,
    "height": 92,
    "text": "**Beyin ve devir**\n██████████ %100 (19/19)",
@@ -92,7 +92,7 @@
    "id": "d0a5",
    "type": "text",
    "x": 0,
-   "y": 880,
+   "y": 906,
    "width": 320,
    "height": 118,
    "text": "**Bilgi katmanı ve görünüm**\n█████████░ %93 (14/15)\nSoy ağacı grafiği: Obsidian'da grafik görünümü gibi yuvarla…",
@@ -102,7 +102,7 @@
    "id": "d0a6",
    "type": "text",
    "x": 0,
-   "y": 1018,
+   "y": 1044,
    "width": 320,
    "height": 118,
    "text": "**Bilgi katmanı ve görünüm 2**\n█████████░ %91 (11/12)\nSunum haritası: yh-agac eklentisi genişler + sade Harita.ca…",
@@ -112,7 +112,7 @@
    "id": "d0a7",
    "type": "text",
    "x": 0,
-   "y": 1156,
+   "y": 1182,
    "width": 320,
    "height": 92,
    "text": "**Bilgi katmanı ve görünüm 3**\n██████████ %100 (1/1)",
@@ -122,17 +122,17 @@
    "id": "d0a8",
    "type": "text",
    "x": 0,
-   "y": 1268,
+   "y": 1294,
    "width": 320,
    "height": 118,
-   "text": "**Plan yürütücü**\n█████░░░░░ %50 (8/16)\nPlan yürütücü: alt ajan zinciri, kişi gerekene kadar (F-000…",
-   "color": "6"
+   "text": "**Plan yürütücü**\n██████░░░░ %56 (9/16)\nkos: başka oturumdan kalan baglam.json /clear sonrası ilk /…",
+   "color": "3"
   },
   {
    "id": "d0a9",
    "type": "text",
    "x": 0,
-   "y": 1406,
+   "y": 1432,
    "width": 320,
    "height": 118,
    "text": "**Plan yürütücü 2**\n█████████░ %90 (9/10)\nModel kararı Claude'da: madde eklenirken (yh ekle, hat madd…",
@@ -142,7 +142,7 @@
    "id": "d0a10",
    "type": "text",
    "x": 0,
-   "y": 1544,
+   "y": 1570,
    "width": 320,
    "height": 118,
    "text": "**Plan yürütücü 3**\n███░░░░░░░ %33 (5/15)\nKesintisiz kos: kişi yokken plan bitene ya da kişi gerekene…",
@@ -152,77 +152,86 @@
    "id": "d0a11",
    "type": "text",
    "x": 0,
-   "y": 1682,
+   "y": 1708,
    "width": 320,
    "height": 118,
-   "text": "**Plan yürütücü 4**\n████████░░ %85 (6/7)\nKüçük madde (tahmini 1–3 araç) zincire gitmesin: paket yürü…",
+   "text": "**Plan yürütücü 4**\n████████░░ %75 (6/8)\nKüçük madde (tahmini 1–3 araç) zincire gitmesin: paket yürü…",
    "color": "3"
   },
   {
    "id": "d0a12",
    "type": "text",
    "x": 0,
-   "y": 1820,
+   "y": 1846,
+   "width": 320,
+   "height": 118,
+   "text": "**Plan yürütücü 5**\n░░░░░░░░░░ %0 (0/3)\nkos kaydet yazma sınırı motorun kendi önbelleğini (.yolhari…"
+  },
+  {
+   "id": "d0a13",
+   "type": "text",
+   "x": 0,
+   "y": 1984,
    "width": 320,
    "height": 92,
    "text": "**Sinir ağı**\n██████████ %100 (7/7)",
    "color": "4"
   },
   {
-   "id": "d0a13",
+   "id": "d0a14",
    "type": "text",
    "x": 0,
-   "y": 1932,
+   "y": 2096,
    "width": 320,
    "height": 118,
    "text": "**Sorgu**\n█░░░░░░░░░ %12 (1/8)\nyh-sorgula: yanlış kararı ve yanıltıcı belgeyi kod yazılmad…",
    "color": "3"
   },
   {
-   "id": "d0a14",
+   "id": "d0a15",
    "type": "text",
    "x": 0,
-   "y": 2070,
+   "y": 2234,
    "width": 320,
    "height": 118,
    "text": "**Çekirdek**\n████████░░ %81 (9/11)\nAlan notlarını böl: Başlangıç hattı (12 KB) ve Plan yürütüc…",
    "color": "3"
   },
   {
-   "id": "d0a15",
+   "id": "d0a16",
    "type": "text",
    "x": 0,
-   "y": 2208,
+   "y": 2372,
    "width": 320,
    "height": 118,
    "text": "**Eklenti ve kurulum**\n███████░░░ %73 (11/15)\nÇok proje / çok oturum: hangi kaldığımız yer (yer imi, seçi…",
    "color": "3"
   },
   {
-   "id": "d0a16",
+   "id": "d0a17",
    "type": "text",
    "x": 0,
-   "y": 2346,
+   "y": 2510,
    "width": 320,
    "height": 118,
    "text": "**Herkese açık sürüm**\n██░░░░░░░░ %18 (2/11)\nY9 Herkese açık sürüm (README TR / EN, lisans) + quest3_kas…",
    "color": "5"
   },
   {
-   "id": "d0a17",
+   "id": "d0a18",
    "type": "text",
    "x": 0,
-   "y": 2484,
+   "y": 2648,
    "width": 320,
    "height": 92,
    "text": "**Herkese açık sürüm 2**\n██████████ %100 (9/9)",
    "color": "4"
   },
   {
-   "id": "d0a18",
+   "id": "d0a19",
    "type": "text",
    "x": 0,
-   "y": 2596,
+   "y": 2760,
    "width": 320,
    "height": 92,
    "text": "**Herkese açık sürüm 3**\n██████████ %100 (4/4)",
@@ -364,10 +373,17 @@
    "toSide": "top"
   },
   {
-   "id": "e-buradasin-d0a16",
+   "id": "e-d0a18-d0a19",
+   "fromNode": "d0a18",
+   "fromSide": "bottom",
+   "toNode": "d0a19",
+   "toSide": "top"
+  },
+  {
+   "id": "e-buradasin-d0a17",
    "fromNode": "buradasin",
    "fromSide": "bottom",
-   "toNode": "d0a16",
+   "toNode": "d0a17",
    "toSide": "top",
    "color": "5"
   },
@@ -408,19 +424,19 @@
    "color": "#888888"
   },
   {
-   "id": "b-d0a2-d0a13",
+   "id": "b-d0a2-d0a14",
    "fromNode": "d0a2",
    "fromSide": "right",
-   "toNode": "d0a13",
+   "toNode": "d0a14",
    "toSide": "left",
    "label": "bekler",
    "color": "#888888"
   },
   {
-   "id": "b-d0a4-d0a14",
+   "id": "b-d0a4-d0a15",
    "fromNode": "d0a4",
    "fromSide": "right",
-   "toNode": "d0a14",
+   "toNode": "d0a15",
    "toSide": "left",
    "label": "bekler",
    "color": "#888888"
@@ -453,8 +469,8 @@
    "color": "#888888"
   },
   {
-   "id": "b-d0a15-d0a5",
-   "fromNode": "d0a15",
+   "id": "b-d0a16-d0a5",
+   "fromNode": "d0a16",
    "fromSide": "right",
    "toNode": "d0a5",
    "toSide": "left",
@@ -462,8 +478,8 @@
    "color": "#888888"
   },
   {
-   "id": "b-d0a16-d0a0",
-   "fromNode": "d0a16",
+   "id": "b-d0a17-d0a0",
+   "fromNode": "d0a17",
    "fromSide": "right",
    "toNode": "d0a0",
    "toSide": "left",
@@ -471,19 +487,10 @@
    "color": "#888888"
   },
   {
-   "id": "b-d0a16-d0a18",
-   "fromNode": "d0a16",
-   "fromSide": "right",
-   "toNode": "d0a18",
-   "toSide": "left",
-   "label": "bekler",
-   "color": "#888888"
-  },
-  {
-   "id": "b-d0a17-d0a16",
+   "id": "b-d0a17-d0a19",
    "fromNode": "d0a17",
    "fromSide": "right",
-   "toNode": "d0a16",
+   "toNode": "d0a19",
    "toSide": "left",
    "label": "bekler",
    "color": "#888888"
@@ -493,6 +500,15 @@
    "fromNode": "d0a18",
    "fromSide": "right",
    "toNode": "d0a17",
+   "toSide": "left",
+   "label": "bekler",
+   "color": "#888888"
+  },
+  {
+   "id": "b-d0a19-d0a18",
+   "fromNode": "d0a19",
+   "fromSide": "right",
+   "toNode": "d0a18",
    "toSide": "left",
    "label": "bekler",
    "color": "#888888"

@@ -1277,3 +1277,19 @@
 {"zaman": "2026-11-27T14:47:29+03:00", "olay": "soru", "id": "mot-kos-1i", "neden": "her_zaman_sor: kurulum"}
 {"zaman": "2026-11-27T14:47:29+03:00", "olay": "kos_kaydet", "id": "mot-kos-1i", "sonuc": "soru", "ozet": "durum: soru | madde kişi gözetimi istiyor (kişi: … boş); alt ajan başlatılmadı | soru kişiye kaydedildi (yh sor --kisiye)", "olcum": "ölçülemedi"}
 {"zaman": "2026-11-27T14:47:33+03:00", "olay": "devir", "model": "opus", "sohbet": "YENİ", "siradaki": "yay-her-1d"}
+{"zaman": "2026-11-27T15:09:49+03:00", "olay": "karar", "karar": "K-0069", "id": "mot-kos-1i", "kaynak": "kisi", "kapsam": "madde"}
+{"zaman": "2026-11-27T15:09:49+03:00", "olay": "cevap", "id": "mot-kos-1i", "karar": "K-0069", "ayni": null}
+{"zaman": "2026-11-27T15:09:53+03:00", "olay": "basla", "id": "mot-kos-1i", "zorla": null}
+{"zaman": "2026-11-27T15:10:09+03:00", "olay": "plan", "id": "mot-kos-1i", "yol": "yol-haritasi/planlar/MOT-KOS-1i-uçtan-uca-boş-örnek-projede-kurulumdan-p.md"}
+{"zaman": "2026-11-27T15:42:22+03:00", "olay": "ekle", "id": "mot-bas-19", "ust": null, "bulundu": "MOT-KOS-1i"}
+{"zaman": "2026-11-27T15:42:23+03:00", "olay": "ekle", "id": "mot-bas-20", "ust": null, "bulundu": "MOT-KOS-1i"}
+{"zaman": "2026-11-27T15:42:23+03:00", "olay": "ekle", "id": "mot-kos-25", "ust": null, "bulundu": "MOT-KOS-1i"}
+{"zaman": "2026-11-27T15:43:49+03:00", "olay": "ekle", "id": "mot-kos-26", "ust": null, "bulundu": "MOT-KOS-1i"}
+{"zaman": "2026-11-27T15:47:45+03:00", "olay": "ekle", "id": "mot-bas-21", "ust": null, "bulundu": "MOT-KOS-1i"}
+{"zaman": "2026-11-27T15:47:46+03:00", "olay": "ekle", "id": "mot-kos-27", "ust": null, "bulundu": "MOT-KOS-1i"}
+{"zaman": "2026-11-27T15:47:46+03:00", "olay": "ekle", "id": "mot-kos-28", "ust": null, "bulundu": "MOT-KOS-1i"}
+{"zaman": "2026-11-27T15:49:03+03:00", "olay": "bitti", "id": "mot-kos-1i", "kanit": "kişi: ONAY 3 kapat · test 17/17 (yh-ornek) · ölçüm: 7 alt ajan, 7 madde, gerçek TEKRAR 0, bulgu 7 madde", "tur": ["kişi", "test", "ölçüm"], "dogrulama": 0, "komutlar": null}
+{"zaman": "2026-11-27T15:49:03+03:00", "olay": "otomatik_bitti", "id": "mot-kos-1"}
+{"zaman": "2026-11-27T15:49:12+03:00", "olay": "ders", "ders": "Alt ajan çağrısı context-mode kancası yüzünden auto modda re"}
+{"zaman": "2026-11-27T15:49:12+03:00", "olay": "ders", "ders": "Başka projede kos paket kökü ve önbellek yazımı"}
+{"zaman": "2026-11-27T15:49:17+03:00", "olay": "devir", "model": "opus", "sohbet": "YENİ", "siradaki": "yay-her-1d"}

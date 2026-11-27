@@ -14,3 +14,5 @@
 - [[Plan metnine sızan özel ad bütün maddeleri kapatmaz]] — yh bitti 'testler geçmemiş: 214/216' ile reddeder; madde kodu doğru, kırmızı tes
 - [[Kaynak düzenlemede Bash heredoc ters bölüyü yutar; yeni test]] — regex içinde görünmez backspace (\b), dize içinde gerçek satır sonu; Write 'upda
 - [[Arka plan sürecinde DETACHED_PROCESS pencere yağmuru yapar]] — Windows'ta ardı ardına boş claude / cmd pencereleri açılır
+- [[Alt ajan çağrısı context-mode kancası yüzünden auto modda re]] — Agent çağrısı 'a hook changed this call's input' ile reddedilir; aynı girdiyle i
+- [[Başka projede kos paket kökü ve önbellek yazımı]] — Alt ajan orkestratör deposunda başlar; kos kaydet her maddeye 'yazma sınırı aşıl
