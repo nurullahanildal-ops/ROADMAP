@@ -31,6 +31,26 @@ class SiraTesti(KasaTesti):
         s = self.kimlikler()
         self.assertEqual(s[0], "be-ses-2")
 
+    def test_cevaplanan_madde_one_girer(self) -> None:
+        """MOT-KOS-35d: soruda atlanan madde cevaplanınca sıranın başına geçer; ön cevap öne çekmez."""
+        from yolharitasi import suzgec
+
+        self.assertEqual(self.kimlikler()[0], "be-ses-2")
+        suzgec.suz(self.ayar, "Liste kaç gün tutulsun?", "ui-ajn-2b", ["7 gün", "30 gün"], "7 gün")
+        self.assertNotIn("ui-ajn-2b", self.kimlikler(), "soruda bekler")
+        suzgec.cevap(self.ayar, "ui-ajn-2b", "7 gün")
+        self.assertEqual(self.kimlikler()[0], "ui-ajn-2b")
+        from yolharitasi.sira import tam_sira
+
+        self.assertEqual(tam_sira(self.harita())["ui-ajn-2b"], 1)
+        self.assertEqual(self.kimlikler()[1], "be-ses-2")
+
+    def test_onden_cevap_one_cekmez(self) -> None:
+        from yolharitasi import suzgec
+
+        suzgec.onden_yaz(self.ayar, "ui-ajn-2b", "onay")
+        self.assertEqual(self.kimlikler()[0], "be-ses-2")
+
     def test_oncelik(self) -> None:
         metin = self.not_metni("alanlar/UI-UX/Ajanlar ekranı.md").replace(
             "- [ ] **2b** Ayrıntıda geçmiş listesi [id:: ui-ajn-2b] ^ui-ajn-2b",

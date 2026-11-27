@@ -213,16 +213,40 @@ def son_alan(h: Harita) -> str | None:
     return None
 
 
+def one_alinanlar(h: Harita) -> dict[str, int]:
+    """Kişi cevabı sonrası öne giren maddeler (MOT-KOS-35d): cevaplanan açık madde 0, onun önünü açtığı bağlılar 1.
+    Ön cevap (`onden_cevap`) sayılmaz: sırası gelmemiş işi öne çekmez."""
+    cevaplanan: list[str] = []
+    for k in olay.oku(h.ayar.durum_dizini):
+        if k.get("olay") != "cevap":
+            continue
+        for kim in [k.get("id"), *(k.get("ayni") or [])]:
+            if isinstance(kim, str) and kim in h.maddeler and kim not in cevaplanan:
+                cevaplanan.append(kim)
+    ters = h.ters_bagimli()
+    sonuc: dict[str, int] = {}
+    for kim in cevaplanan:
+        m = h.maddeler[kim]
+        if m.kutu not in " /" or m.cocuklar:
+            continue
+        sonuc[kim] = 0
+        for x in acilanlar(h, m, ters):
+            sonuc.setdefault(x.id, 1)
+    return sonuc
+
+
 def sirala(h: Harita, otomatik: bool = False) -> list[Madde]:
     hazir = [m for m in h.maddeler.values() if bekleme_nedeni(h, m, otomatik) is None]
     ters = h.ters_bagimli()
     alan = son_alan(h)
     not_sirasi = {id(n): i for i, n in enumerate(h.notlar)}
+    once = one_alinanlar(h)
 
-    def anahtar(m: Madde) -> tuple[int, int, int, int, int, int]:
+    def anahtar(m: Madde) -> tuple[int, int, int, int, int, int, int]:
         p = m.deger("oncelik")
         ust = 0 if p == "P0" else 1 if p == "P1" else 2
         return (
+            once.get(m.id, 2),
             ust,
             -acar(h, m, ters),
             ONCELIK_ELLE.get(p, 1),
@@ -254,10 +278,12 @@ def tam_sira(h: Harita) -> dict[str, int]:
     not_sirasi = {id(n): i for i, n in enumerate(h.notlar)}
     bitmis: set[str] = {m.id for m in h.maddeler.values() if h.etkin(m) in BITMIS}
 
-    def anahtar(m: Madde) -> tuple[int, int, int, int, int, int]:
+    once = one_alinanlar(h)
+
+    def anahtar(m: Madde) -> tuple[int, int, int, int, int, int, int]:
         p = m.deger("oncelik")
         ust = 0 if m.kutu == "/" else 1 if p == "P0" else 2 if p == "P1" else 3
-        return (ust, -acar(h, m, ters), ONCELIK_ELLE.get(p, 1), not_sirasi.get(id(m.alan), 0), m.satir, 0)
+        return (once.get(m.id, 2), ust, -acar(h, m, ters), ONCELIK_ELLE.get(p, 1), not_sirasi.get(id(m.alan), 0), m.satir, 0)
 
     def hazir(m: Madde) -> bool:
         if m.cocuklar or m.kutu not in " /" or m.id in bitmis or h.dongude(m.id) or havuzda(h, m) or kapi(h, m):

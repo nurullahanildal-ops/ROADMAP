@@ -2006,3 +2006,48 @@
 {"zaman": "2026-11-28T00:23:19+03:00", "olay": "kos_kuyruk_ekle", "dosya": "yol-haritasi/fikirler/F-0017 Kişi yokken kendi kendine ilerleyen koşu yh-kos sürücüyü başlatır.md", "komut": "yazi"}
 {"zaman": "2026-11-28T00:23:33+03:00", "olay": "bitti", "id": "mot-kos-35c", "kanit": "test 666 (ek 2: tests/test_haritaveri.py, tests/test_harita_cevap.py) · ruff, mypy temiz · dosya: motor/yolharitasi/sira.py, motor/yolharitasi/haritaveri.py, harita/kokpit.js", "tur": ["dosya"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
 {"zaman": "2026-11-28T00:23:37+03:00", "olay": "kos_kaydet", "id": "mot-kos-35c", "sonuc": "tamam", "ozet": "durum: bitti", "arac": 14, "token": 413992}
+{"zaman": "2026-11-28T00:23:37+03:00", "olay": "kos_commit", "id": "mot-kos-35c", "sha": "be405ad", "dosya": 17}
+{"zaman": "2026-11-28T00:23:37+03:00", "olay": "kos_sur_tur", "id": "mot-kos-35c", "sonuc": "TAMAM"}
+{"zaman": "2026-11-28T00:23:37+03:00", "olay": "kos_sur_bitti", "neden": "motor kodu değişti: sürücü yeni süreçte yeniden başlıyor"}
+{"zaman": "2026-11-28T00:23:37+03:00", "olay": "kos_devret", "pid": 55220, "azami": 64}
+{"zaman": "2026-11-28T00:23:37+03:00", "olay": "kos_sur_basla"}
+{"zaman": "2026-11-28T00:23:37+03:00", "olay": "basla", "id": "mot-kos-35d", "zorla": null, "oturum": null}
+{"zaman": "2026-11-28T00:23:39+03:00", "olay": "kos_kuyruk_ekle", "dosya": "yol-haritasi/fikirler/F-0018 Claude'a sor düğmeleri sorun, soru ve hata satırından çözüm üret.md", "komut": "yazi"}
+{"zaman": "2026-11-28T00:23:45+03:00", "olay": "kos_kuyruk_ekle", "dosya": "001795814625094-0000.json", "komut": "fikir"}
+{"zaman": "2026-11-28T00:23:45+03:00", "olay": "kos_kuyruk_ekle", "dosya": "001795814625244-0001.json", "komut": "fikir"}
+{"zaman": "2026-11-28T00:23:45+03:00", "olay": "kos_kuyruk_ekle", "dosya": "001795814625371-0002.json", "komut": "fikir"}
+{"zaman": "2026-11-28T00:23:53+03:00", "olay": "kos_kuyruk_ekle", "dosya": "001795814633126-0003.json", "komut": "fikir"}
+{"zaman": "2026-11-28T00:23:53+03:00", "olay": "kos_kuyruk_ekle", "dosya": "001795814633257-0004.json", "komut": "fikir"}
+{"zaman": "2026-11-28T00:23:53+03:00", "olay": "kos_kuyruk_ekle", "dosya": "001795814633410-0005.json", "komut": "fikir"}
+{"zaman": "2026-11-28T00:24:53+03:00", "olay": "kos_kuyruk_ekle", "dosya": "001795814692999-0006.json", "komut": "bagla"}
+{"zaman": "2026-11-28T00:24:53+03:00", "olay": "kos_kuyruk_ekle", "dosya": "001795814693152-0007.json", "komut": "bagla"}
+{"zaman": "2026-11-28T00:24:53+03:00", "olay": "kos_kuyruk_ekle", "dosya": "001795814693291-0008.json", "komut": "bagla"}
+{"zaman": "2026-11-28T00:24:53+03:00", "olay": "kos_kuyruk_ekle", "dosya": "001795814693431-0009.json", "komut": "bagla"}
+{"zaman": "2026-11-28T00:24:53+03:00", "olay": "kos_kuyruk_ekle", "dosya": "001795814693586-0010.json", "komut": "bagla"}
+{"zaman": "2026-11-28T00:24:53+03:00", "olay": "kos_kuyruk_ekle", "dosya": "001795814693737-0011.json", "komut": "bagla"}
+{"zaman": "2026-11-28T00:24:53+03:00", "olay": "kos_kuyruk_ekle", "dosya": "001795814693865-0012.json", "komut": "bagla"}
+{"zaman": "2026-11-28T00:24:54+03:00", "olay": "kos_kuyruk_ekle", "dosya": "001795814694022-0013.json", "komut": "bagla"}
+{"zaman": "2026-11-28T00:24:54+03:00", "olay": "kos_kuyruk_ekle", "dosya": "001795814694174-0014.json", "komut": "bagla"}
+{"zaman": "2026-11-28T00:24:54+03:00", "olay": "kos_kuyruk_ekle", "dosya": "001795814694304-0015.json", "komut": "bagla"}
+{"zaman": "2026-11-28T00:24:54+03:00", "olay": "kos_kuyruk_ekle", "dosya": "001795814694455-0016.json", "komut": "bagla"}
+{"zaman": "2026-11-28T00:24:54+03:00", "olay": "kos_kuyruk_ekle", "dosya": "001795814694608-0017.json", "komut": "bagla"}
+{"zaman": "2026-11-28T00:24:54+03:00", "olay": "kos_kuyruk_ekle", "dosya": "001795814694733-0018.json", "komut": "bagla"}
+{"zaman": "2026-11-28T00:24:54+03:00", "olay": "kos_kuyruk_ekle", "dosya": "001795814694901-0019.json", "komut": "bagla"}
+{"zaman": "2026-11-28T00:24:55+03:00", "olay": "kos_kuyruk_ekle", "dosya": "001795814695033-0020.json", "komut": "bagla"}
+{"zaman": "2026-11-28T00:24:55+03:00", "olay": "kos_kuyruk_ekle", "dosya": "001795814695185-0021.json", "komut": "bagla"}
+{"zaman": "2026-11-28T00:24:55+03:00", "olay": "kos_kuyruk_ekle", "dosya": "001795814695338-0022.json", "komut": "bagla"}
+{"zaman": "2026-11-28T00:24:55+03:00", "olay": "kos_kuyruk_ekle", "dosya": "001795814695471-0023.json", "komut": "bagla"}
+{"zaman": "2026-11-28T00:24:55+03:00", "olay": "kos_kuyruk_ekle", "dosya": "001795814695621-0024.json", "komut": "bagla"}
+{"zaman": "2026-11-28T00:24:55+03:00", "olay": "kos_kuyruk_ekle", "dosya": "001795814695775-0025.json", "komut": "bagla"}
+{"zaman": "2026-11-28T00:24:55+03:00", "olay": "kos_kuyruk_ekle", "dosya": "001795814695916-0026.json", "komut": "bagla"}
+{"zaman": "2026-11-28T00:24:56+03:00", "olay": "kos_kuyruk_ekle", "dosya": "001795814696052-0027.json", "komut": "bagla"}
+{"zaman": "2026-11-28T00:24:56+03:00", "olay": "kos_kuyruk_ekle", "dosya": "001795814696210-0028.json", "komut": "bagla"}
+{"zaman": "2026-11-28T00:24:56+03:00", "olay": "kos_kuyruk_ekle", "dosya": "001795814696373-0029.json", "komut": "bagla"}
+{"zaman": "2026-11-28T00:24:56+03:00", "olay": "kos_kuyruk_ekle", "dosya": "001795814696507-0030.json", "komut": "bagla"}
+{"zaman": "2026-11-28T00:24:56+03:00", "olay": "kos_kuyruk_ekle", "dosya": "001795814696661-0031.json", "komut": "bagla"}
+{"zaman": "2026-11-28T00:24:56+03:00", "olay": "kos_kuyruk_ekle", "dosya": "001795814696816-0032.json", "komut": "bagla"}
+{"zaman": "2026-11-28T00:24:56+03:00", "olay": "kos_kuyruk_ekle", "dosya": "001795814696978-0033.json", "komut": "bagla"}
+{"zaman": "2026-11-28T00:24:57+03:00", "olay": "kos_kuyruk_ekle", "dosya": "001795814697112-0034.json", "komut": "bagla"}
+{"zaman": "2026-11-28T00:24:57+03:00", "olay": "kos_kuyruk_ekle", "dosya": "001795814697266-0035.json", "komut": "bagla"}
+{"zaman": "2026-11-28T00:25:55+03:00", "olay": "bitti", "id": "mot-kos-35d", "kanit": "test 668/668 OK (yeni test_cevaplanan_madde_one_girer, test_onden_cevap_one_cekmez) · ruff, mypy temiz · dosya: motor/yolharitasi/sira.py, tests/test_sira.py", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-28T00:25:59+03:00", "olay": "kos_kaydet", "id": "mot-kos-35d", "sonuc": "tamam", "ozet": "durum: bitti", "arac": 16, "token": 577443}

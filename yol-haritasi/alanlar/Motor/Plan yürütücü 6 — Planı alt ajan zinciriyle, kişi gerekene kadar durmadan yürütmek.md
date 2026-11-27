@@ -51,10 +51,11 @@ Amaç: Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek.
     - sade:: Panel hangi işlerin bu soruyu beklediğini gösterir.
     - efor:: sonnet-medium
     - kanit:: test 666 (ek 2: tests/test_haritaveri.py, tests/test_harita_cevap.py) · ruff, mypy temiz · dosya: motor/yolharitasi/sira.py, motor/yolharitasi/haritaveri.py, harita/kokpit.js
-  - [ ] **35d** Cevaplanan madde ve bağlıları sıranın önüne girer [id:: mot-kos-35d] ^mot-kos-35d
+  - [x] **35d** Cevaplanan madde ve bağlıları sıranın önüne girer [id:: mot-kos-35d] ^mot-kos-35d
     - kaynak:: [[F-0016 Soruları önceden cevapla sıradaki işlerin kişi kapıları ve olası]]
     - sade:: Cevaplanan iş sıranın başına geçer.
     - efor:: sonnet-medium
+    - kanit:: test 668/668 OK (yeni test_cevaplanan_madde_one_girer, test_onden_cevap_one_cekmez) · ruff, mypy temiz · dosya: motor/yolharitasi/sira.py, tests/test_sira.py
   - [ ] **35e** Hazır iş bitince sürücü ve sohbet koşusu durur; DUR metni bekleyen soru ve atlanan madde sayısını verir [id:: mot-kos-35e] ^mot-kos-35e
     - kaynak:: [[F-0016 Soruları önceden cevapla sıradaki işlerin kişi kapıları ve olası]]
     - sade:: İş kalmayınca koşu durur ve kaç sorunun beklediğini söyler.
