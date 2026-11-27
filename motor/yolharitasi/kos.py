@@ -1414,5 +1414,19 @@ def son_cikis(ayar: Ayar) -> str:
 
     for k in reversed(olay.oku(ayar.durum_dizini)):
         if k.get("olay") == "kos_sur_bitti":
-            return str(k.get("neden", ""))
+            neden = str(k.get("neden", ""))
+            return "" if _cikis_bayat(ayar, neden) else neden
     return ""
+
+
+def _cikis_bayat(ayar: Ayar, neden: str) -> bool:
+    """Çıkış nedeni kaynağın şimdiki hâliyle çelişiyor mu (MOT-AG-1e): anılan madde sonradan bitti / iptal oldu ya da
+    `plan bitti` / `hazır madde yok` dendi ama sırada iş var."""
+    from .sira import imlec
+
+    h = Harita.yukle(ayar)
+    if (a := re.match(r"DUR (\S+?):", neden)) and (m := next((x for x in h.maddeler.values() if x.kod == a.group(1)), None)):
+        return m.kutu in ("x", "-")
+    if neden.startswith(("DUR plan bitti", "DUR sırada hazır madde yok")):
+        return imlec(h, otomatik=True) is not None
+    return False

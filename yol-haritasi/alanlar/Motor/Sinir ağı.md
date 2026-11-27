@@ -26,9 +26,10 @@ Amaç: Bir iş bitince bütün notlar ve durum dosyaları senkron; madde, sorun,
     - kaynak:: [[F-0010 Sinir ağı komutlar arası senkron ve notlar arası ç]]
     - oncelik:: P1
     - kanit:: test 351/351 (6 yeni: tests/test_kapanis.py); ruff, mypy temiz; kapanis.py zinciri + suzgec.cevap aynı soru
-  - [ ] **1e** Bayat durum: kos durum son çıkışı, devir, SIMDI kaynağın güncel hâline bakar (test) [id:: mot-ag-1e] ^mot-ag-1e
+  - [x] **1e** Bayat durum: kos durum son çıkışı, devir, SIMDI kaynağın güncel hâline bakar (test) [id:: mot-ag-1e] ^mot-ag-1e
     - kaynak:: [[F-0010 Sinir ağı komutlar arası senkron ve notlar arası ç]]
     - oncelik:: P1
+    - kanit:: test 355/355 · ruff temiz · mypy temiz · tests/test_bayat.py 4 test: kos son_cikis kapanan madde / plan bitti bayatsa düşer (kos.py _cikis_bayat), devir kartı ve SIMDI bitti sonrası güncel
   - [ ] **1f** Denetim: dogrula kopuk / tek yönlü / yetim bağ; yh ag durum ≤ 1 KB (test) [id:: mot-ag-1f] ^mot-ag-1f
     - kaynak:: [[F-0010 Sinir ağı komutlar arası senkron ve notlar arası ç]]
     - oncelik:: P1
