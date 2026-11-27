@@ -18,7 +18,7 @@
    "y": 180,
    "duzey": 1,
    "kod": "",
-   "renk": "5"
+   "renk": "6"
   },
   {
    "id": "k0a0",
@@ -88,7 +88,7 @@
    "y": 360,
    "duzey": 2,
    "kod": "",
-   "renk": "5"
+   "renk": "3"
   },
   {
    "id": "k0a7",
@@ -98,7 +98,7 @@
    "y": 360,
    "duzey": 2,
    "kod": "",
-   "renk": ""
+   "renk": "4"
   },
   {
    "id": "k0a8",
@@ -108,7 +108,7 @@
    "y": 360,
    "duzey": 2,
    "kod": "",
-   "renk": "3"
+   "renk": "6"
   },
   {
    "id": "k0a9",
@@ -198,7 +198,7 @@
    "y": 180,
    "duzey": 1,
    "kod": "",
-   "renk": "3"
+   "renk": "5"
   },
   {
    "id": "k2a0",
@@ -208,7 +208,7 @@
    "y": 360,
    "duzey": 2,
    "kod": "",
-   "renk": "3"
+   "renk": "5"
   },
   {
    "id": "k2a1",
@@ -324,13 +324,13 @@
  "sunum": {
   "proje": {
    "ad": "yol-haritasi",
-   "biten": 152,
-   "toplam": 203,
-   "yuzde": 74
+   "biten": 160,
+   "toplam": 204,
+   "yuzde": 78
   },
   "simdi": {
-   "kod": "MOT-GOR-4f",
-   "baslik": "Harita otomatik açılsın: yh-yapilanlar ve yh-tumyapilanlar sonunda yh-agac haritası Obsidian'da açılır (eklentinin obsidian:// adresi, K-0067); --acma ile kapanır; açılamazsa adres yazılır, komut düşmez (test)",
+   "kod": "YAY-HER-1d",
+   "baslik": "Gizlilik denetimi: yayın paketinde proje adı, kişisel yol, e-posta, kullanıcı adı yok; denetim testi yayından önce çalışır",
    "sade": "",
    "kilometre": ""
   },
@@ -1834,10 +1834,10 @@
       "kod": "MOT-GOR",
       "ad": "Bilgi katmanı ve görünüm 2",
       "not": "Bilgi katmanı ve görünüm 2.md",
-      "biten": 4,
+      "biten": 11,
       "toplam": 12,
-      "yuzde": 33,
-      "simdi": true,
+      "yuzde": 91,
+      "simdi": false,
       "maddeler": [
        {
         "kod": "MOT-GOR-4",
@@ -1845,14 +1845,14 @@
         "numara": "4",
         "baslik": "yh-yapilanlar: koşularda yapılanların sade dilde raporu (F-0011)",
         "sade": "",
-        "durum": "bekliyor",
+        "durum": "bitti",
         "havuz": false,
         "kilometre": "",
         "bagimli": [],
-        "simdi": true,
-        "biten": 0,
+        "simdi": false,
+        "biten": 6,
         "toplam": 6,
-        "yuzde": 0,
+        "yuzde": 100,
         "alt": [
          {
           "kod": "MOT-GOR-4a",
@@ -1860,14 +1860,14 @@
           "numara": "4a",
           "baslik": "Koşu sınırı: kos sur başlarken kos_sur_basla olayı; son koşu aralığı = son başla..bitti ya da şimdiye; sohbet içi kos için ardışık kos_kaydet bloğu; eski günlükte önceki kos_sur_bitti'den sonrası (test)",
           "sade": "",
-          "durum": "bekliyor",
+          "durum": "bitti",
           "havuz": false,
           "kilometre": "",
           "bagimli": [],
           "simdi": false,
-          "biten": 0,
+          "biten": 1,
           "toplam": 1,
-          "yuzde": 0,
+          "yuzde": 100,
           "alt": []
          },
          {
@@ -1876,16 +1876,16 @@
           "numara": "4b",
           "baslik": "yh yapilanlar [--tum] toplayıcı: biten maddeler + amaç zinciri (madde › üst › alan › kilometre amacı), kanıt özeti, sorunlar, kararlar, iptal / askı, kapanmayanlar, ilerleme; amaca göre gruplu (test)",
           "sade": "",
-          "durum": "bekliyor",
+          "durum": "bitti",
           "havuz": false,
           "kilometre": "",
           "bagimli": [
            "MOT-GOR-5a"
           ],
           "simdi": false,
-          "biten": 0,
+          "biten": 1,
           "toplam": 1,
-          "yuzde": 0,
+          "yuzde": 100,
           "alt": []
          },
          {
@@ -1894,14 +1894,14 @@
           "numara": "4c",
           "baslik": "Obsidian notu rapor/Yapılanlar.md ve Tüm yapılanlar.md: olgu bloğu kodun, sade anlatım bloğu ajanın ve korunur; terminal özeti en çok 10 satır (test)",
           "sade": "",
-          "durum": "bekliyor",
+          "durum": "bitti",
           "havuz": false,
           "kilometre": "",
           "bagimli": [],
           "simdi": false,
-          "biten": 0,
+          "biten": 1,
           "toplam": 1,
-          "yuzde": 0,
+          "yuzde": 100,
           "alt": []
          },
          {
@@ -1910,16 +1910,16 @@
           "numara": "4d",
           "baslik": "Komut dosyaları yh-yapilanlar.md ve yh-tumyapilanlar.md: ne yapıldı / neden / ne kazandırdı; sade bölümde madde kodu, dosya yolu, fonksiyon adı yok, terim Sözlük.md'den (test: sade bölüm denetimi)",
           "sade": "",
-          "durum": "bekliyor",
+          "durum": "bitti",
           "havuz": false,
           "kilometre": "",
           "bagimli": [
            "MOT-GOR-5a"
           ],
           "simdi": false,
-          "biten": 0,
+          "biten": 1,
           "toplam": 1,
-          "yuzde": 0,
+          "yuzde": 100,
           "alt": []
          },
          {
@@ -1928,16 +1928,16 @@
           "numara": "4e",
           "baslik": "Uçtan uca: örnek kasada koşu sonrası iki komut, iki not güncel, dogrula temiz (test)",
           "sade": "",
-          "durum": "bekliyor",
+          "durum": "bitti",
           "havuz": false,
           "kilometre": "",
           "bagimli": [
            "MOT-GOR-4f"
           ],
           "simdi": false,
-          "biten": 0,
+          "biten": 1,
           "toplam": 1,
-          "yuzde": 0,
+          "yuzde": 100,
           "alt": []
          },
          {
@@ -1946,16 +1946,17 @@
           "numara": "4f",
           "baslik": "Harita otomatik açılsın: yh-yapilanlar ve yh-tumyapilanlar sonunda yh-agac haritası Obsidian'da açılır (eklentinin obsidian:// adresi, K-0067); --acma ile kapanır; açılamazsa adres yazılır, komut düşmez (test)",
           "sade": "",
-          "durum": "bekliyor",
+          "durum": "bitti",
           "havuz": false,
           "kilometre": "",
           "bagimli": [
-           "MOT-GOR-5d"
+           "MOT-GOR-5d",
+           "MOT-GOR-4b"
           ],
-          "simdi": true,
-          "biten": 0,
+          "simdi": false,
+          "biten": 1,
           "toplam": 1,
-          "yuzde": 0,
+          "yuzde": 100,
           "alt": []
          }
         ]
@@ -1971,9 +1972,9 @@
         "kilometre": "",
         "bagimli": [],
         "simdi": false,
-        "biten": 4,
+        "biten": 5,
         "toplam": 6,
-        "yuzde": 66,
+        "yuzde": 83,
         "alt": [
          {
           "kod": "MOT-GOR-5a",
@@ -2050,16 +2051,16 @@
           "numara": "5e",
           "baslik": "Harita.canvas sade özet: not kutuları yerine sade metin kutuları, yol düzeni, durum renkleri, ilerleme çubuğu, Buradasın işareti, renk anahtarı, bağımlılık okları; tek sıraya 5000 px yayılma yok (test: genişlik / yükseklik oranı)",
           "sade": "",
-          "durum": "bekliyor",
+          "durum": "bitti",
           "havuz": false,
           "kilometre": "",
           "bagimli": [
            "MOT-GOR-5c"
           ],
           "simdi": false,
-          "biten": 0,
+          "biten": 1,
           "toplam": 1,
-          "yuzde": 0,
+          "yuzde": 100,
           "alt": []
          },
          {
@@ -2089,11 +2090,28 @@
       "kod": "MOT-GOR",
       "ad": "Bilgi katmanı ve görünüm 3",
       "not": "Bilgi katmanı ve görünüm 3.md",
-      "biten": 0,
-      "toplam": 0,
-      "yuzde": 0,
+      "biten": 1,
+      "toplam": 1,
+      "yuzde": 100,
       "simdi": false,
-      "maddeler": []
+      "maddeler": [
+       {
+        "kod": "MOT-GOR-6",
+        "id": "mot-gor-6",
+        "numara": "6",
+        "baslik": "yh yapilanlar / tumyapilanlar sonunda cizim.agac_ac(ayar, acma) çağrısını bağla; --acma bayrağı (4f yardımcısı hazır)",
+        "sade": "",
+        "durum": "bitti",
+        "havuz": false,
+        "kilometre": "",
+        "bagimli": [],
+        "simdi": false,
+        "biten": 1,
+        "toplam": 1,
+        "yuzde": 100,
+        "alt": []
+       }
+      ]
      },
      {
       "kod": "MOT-KOS",
@@ -2253,7 +2271,7 @@
           "numara": "1i",
           "baslik": "Uçtan uca: boş örnek projede kurulumdan plan sonuna zincir, kişi gözetiminde (kişi: …)",
           "sade": "",
-          "durum": "bekliyor",
+          "durum": "karar",
           "havuz": false,
           "kilometre": "",
           "bagimli": [],
@@ -3818,7 +3836,7 @@
       "biten": 2,
       "toplam": 11,
       "yuzde": 18,
-      "simdi": false,
+      "simdi": true,
       "maddeler": [
        {
         "kod": "YAY-HER-1",
@@ -3832,7 +3850,7 @@
         "bagimli": [
          "MOT-BAS-1"
         ],
-        "simdi": false,
+        "simdi": true,
         "biten": 2,
         "toplam": 11,
         "yuzde": 18,
@@ -3895,7 +3913,7 @@
           "havuz": false,
           "kilometre": "",
           "bagimli": [],
-          "simdi": false,
+          "simdi": true,
           "biten": 0,
           "toplam": 1,
           "yuzde": 0,
@@ -4317,9 +4335,9 @@
       ]
      }
     ],
-    "biten": 152,
-    "toplam": 203,
-    "yuzde": 74,
+    "biten": 160,
+    "toplam": 204,
+    "yuzde": 78,
     "simdi": true
    }
   ]

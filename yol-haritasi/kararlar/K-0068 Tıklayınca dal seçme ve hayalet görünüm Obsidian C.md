@@ -6,6 +6,7 @@ kaynak: kisi
 tarih: 2026-11-27
 dugum: mot-gor-4
 konu: fikir
+uygulandi: 2026-11-27
 ---
 # K-0068 Tıklayınca dal seçme ve hayalet görünüm Obsidian Canvas'ta yapılamaz; harita hangi biçimde olsun?
 

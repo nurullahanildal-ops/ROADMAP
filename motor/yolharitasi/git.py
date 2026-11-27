@@ -6,14 +6,60 @@ import shutil
 import subprocess
 from pathlib import Path
 
+KAPSAMLI = frozenset({"log", "rev-list", "status", "shortlog"})
 
-def _git(kok: Path, *argv: str) -> str | None:
-    if shutil.which("git") is None:
-        return None
+
+def _calistir(kok: Path, argv: list[str]) -> str | None:
     r = subprocess.run(
         ["git", "-C", str(kok), *argv], capture_output=True, text=True, encoding="utf-8", errors="replace", check=False
     )
     return r.stdout if r.returncode == 0 else None
+
+
+def onek(kok: Path) -> str:
+    """Proje kökü daha büyük bir deponun alt klasörüyse depo kökünden göreli önek ("projects/x/"); değilse ""."""
+    if shutil.which("git") is None:
+        return ""
+    return (_calistir(kok, ["rev-parse", "--show-prefix"]) or "").strip()
+
+
+def _kirp(cikti: str, on: str) -> str:
+    """`status --porcelain` yollarını (depo kökünden göreli) proje köküne göreli yap."""
+
+    def yol(y: str) -> str:
+        t = y.startswith('"')
+        y = y.strip('"')
+        y = y[len(on) :] if y.startswith(on) else y
+        return f'"{y}"' if t else y
+
+    st = []
+    for s in cikti.splitlines():
+        st.append(s[:3] + " -> ".join(yol(y) for y in s[3:].split(" -> ")) if len(s) > 3 else s)
+    return "\n".join(st) + ("\n" if cikti.endswith("\n") else "")
+
+
+def kapsa(kok: Path, argv: tuple[str, ...]) -> tuple[list[str], str]:
+    """Alt klasördeki proje için geçmiş / durum komutları yalnız o klasörü görür (`-- .`): büyük çalışma alanının
+    başka projelerinin commit'i ya da değişikliği bu projenin sayılmaz. Dönüş: (argv, status için kırpılacak önek)."""
+    i = 0
+    while i < len(argv) and argv[i] == "-c":
+        i += 2
+    alt = argv[i] if i < len(argv) else ""
+    if alt not in KAPSAMLI:
+        return list(argv), ""
+    on = onek(kok)
+    if not on:
+        return list(argv), ""
+    yeni = list(argv) if "--" in argv else [*argv, "--", "."]
+    return yeni, on if alt == "status" else ""
+
+
+def _git(kok: Path, *argv: str) -> str | None:
+    if shutil.which("git") is None:
+        return None
+    yeni, on = kapsa(kok, argv)
+    c = _calistir(kok, yeni)
+    return _kirp(c, on) if c is not None and on else c
 
 
 def son_commit(kok: Path) -> dict[str, str] | None:
@@ -25,12 +71,25 @@ def son_commit(kok: Path) -> dict[str, str] | None:
 
 
 def commitlenmemis(kok: Path) -> list[str]:
-    c = _git(kok, "status", "--porcelain", "-uall")
+    """Commit'lenmemiş yollar, proje köküne göreli. `-z` çıktısı hiç kaçışlamaz (Türkçe harf, boşluk, tırnak olduğu
+    gibi gelir; core.quotePath sekizli kaçışı yok); ad değişiminde `XY yeni\\0eski\\0`: yalnız yeni yol alınır."""
+    if shutil.which("git") is None:
+        return []
+    argv, on = kapsa(kok, ("status", "--porcelain", "-z", "-uall"))
+    c = _calistir(kok, argv)
     if not c:
         return []
+    parca = c.split("\0")
     yollar = []
-    for s in c.splitlines():
-        if len(s) > 3:
-            y = s[3:].split(" -> ")[-1].strip().strip('"')
-            yollar.append(y.replace("\\", "/"))
+    i = 0
+    while i < len(parca):
+        s = parca[i]
+        i += 1
+        if len(s) <= 3:
+            continue
+        if s[0] in "RC" or s[1] in "RC":
+            i += 1  # eski yol
+        y = s[3:]
+        y = y[len(on) :] if on and y.startswith(on) else y
+        yollar.append(y.replace("\\", "/"))
     return yollar

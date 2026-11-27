@@ -1,32 +1,53 @@
 # Gece raporu
 
-- Çıkış: DUR MOT-CEK-2: yazma sınırı aşıldı (motor/yolharitasi/dogrula.py), sorun açıldı (yh sorunlar)
-- Biten (19): MOT-BAS-2d, MOT-GOR-2c, MOT-KOS-21a, MOT-SRG-1c, MOT-BAS-1p, MOT-KOS-22a, MOT-KOS-22b, MOT-BAS-10a, MOT-BAS-10b, MOT-KOS-23a, MOT-KOS-23b, MOT-KOS-23c, MOT-KOS-23d, MOT-KOS-23e, MOT-KOS-23f, MOT-BAS-10c, MOT-BAS-10d, MOT-GOR-2d, MOT-GOR-2g
-- Kapanmayan: MOT-CEK-2, MOT-GOR-2e
-- Kişi için askıya alınan: YAY-HER-1a, YAY-HER-1d, YAY-HER-1e, YAY-HER-1g, YAY-HER-1h, YAY-HER-1i, YAY-HER-1k, YAY-HER-1l
-- Commit: bf3bf77 MOT-BAS-2d
-- Commit: fef7f3a MOT-GOR-2c
-- Commit: 9be6de8 MOT-KOS-21a
-- Commit: 346033d MOT-SRG-1c
-- Commit: 44ec3de MOT-KOS-22a
-- Commit: 7e113b9 MOT-KOS-22b
-- Commit: 011849a MOT-BAS-10a
-- Commit: a91e735 MOT-BAS-10b
-- Commit: 70f4fec MOT-KOS-23a
-- Commit: def3023 MOT-KOS-23b
-- Commit: 0ddd04b MOT-KOS-23c
-- Commit: a028383 MOT-KOS-23d
-- Commit: 9c1c679 MOT-KOS-23e
-- Commit: c68a48e MOT-KOS-23f
-- Commit: 127acea MOT-BAS-10c
-- Commit: 9a72204 MOT-BAS-10d
-- Commit: 32d4b35 MOT-GOR-2d
-- Commit: fff7f00 MOT-GOR-2g
-- Commit atılamadı: MOT-BAS-1p: 
+- Çıkış: DUR MOT-GOR-4f: 2 deneme kapanmadı, sorun açıldı (yh sorunlar)
+- Biten (19): MOT-AG-1g, MOT-BAS-16, MOT-BAS-11, MOT-BAS-12, MOT-BAS-17, MOT-BAS-18, MOT-BEY-3, MOT-BEY-4a, MOT-BEY-4b, MOT-BEY-4c, MOT-BEY-4d, MOT-BEY-4e, MOT-BEY-5, MOT-GOR-3, MOT-KOS-1h, MOT-GOR-5a, MOT-GOR-5b, MOT-GOR-5c, MOT-GOR-5d
+- Kapanmayan: MOT-GOR-4f
+- Kişi için askıya alınan: -
+- Ölçüm MOT-AG-1g: 5 araç çağrısı · 123063 girdi token'ı
+- Ölçüm MOT-AG-1g: 13 araç çağrısı · 374121 girdi token'ı
+- Ölçüm MOT-BAS-16: 38 araç çağrısı · 1965369 girdi token'ı
+- Ölçüm MOT-BAS-16: 6 araç çağrısı · 299111 girdi token'ı
+- Ölçüm MOT-BAS-11: 27 araç çağrısı · 1302882 girdi token'ı
+- Ölçüm MOT-BAS-12: 18 araç çağrısı · 495919 girdi token'ı
+- Ölçüm MOT-BAS-17: 17 araç çağrısı · 472493 girdi token'ı
+- Ölçüm MOT-BAS-18: 11 araç çağrısı · 292390 girdi token'ı
+- Ölçüm MOT-BEY-3: 5 araç çağrısı · 121271 girdi token'ı
+- Ölçüm MOT-BEY-4a: 9 araç çağrısı · 226129 girdi token'ı
+- Ölçüm MOT-BEY-4b: 9 araç çağrısı · 247910 girdi token'ı
+- Ölçüm MOT-BEY-4c: 14 araç çağrısı · 383235 girdi token'ı
+- Ölçüm MOT-BEY-4d: 8 araç çağrısı · 215870 girdi token'ı
+- Ölçüm MOT-BEY-4e: 12 araç çağrısı · 360933 girdi token'ı
+- Ölçüm MOT-BEY-5: 3 araç çağrısı · 75386 girdi token'ı
+- Ölçüm MOT-GOR-3: 14 araç çağrısı · 393332 girdi token'ı
+- Ölçüm MOT-KOS-1h: 8 araç çağrısı · 216217 girdi token'ı
+- Ölçüm MOT-KOS-1h: 26 araç çağrısı · 893966 girdi token'ı
+- Ölçüm MOT-GOR-5a: 28 araç çağrısı · 1253343 girdi token'ı
+- Ölçüm MOT-GOR-5b: 16 araç çağrısı · 591032 girdi token'ı
+- Ölçüm MOT-GOR-5c: 14 araç çağrısı · 466799 girdi token'ı
+- Ölçüm MOT-GOR-5d: 28 araç çağrısı · 977792 girdi token'ı
+- Ölçüm MOT-GOR-4f: 12 araç çağrısı · 331514 girdi token'ı
+- Ölçüm MOT-GOR-4f: 9 araç çağrısı · 235223 girdi token'ı
+- Commit: 73aad63 MOT-AG-1g
+- Commit: 5305690 MOT-BAS-16
+- Commit: d79ff2a MOT-BAS-11
+- Commit: 03762f3 MOT-BAS-12
+- Commit: 0ba2888 MOT-BAS-17
+- Commit: 08198ba MOT-BAS-18
+- Commit: b576062 MOT-BEY-3
+- Commit: 9f2408a MOT-BEY-4a
+- Commit: 180bad5 MOT-BEY-4b
+- Commit: 452c9b7 MOT-BEY-4c
+- Commit: ebf8814 MOT-BEY-4d
+- Commit: 0f9c63f MOT-BEY-4e
+- Commit: 72a1abf MOT-BEY-5
+- Commit: d3aa6f2 MOT-GOR-3
+- Commit: d733347 MOT-KOS-1h
+- Commit: a82ac7c MOT-GOR-5a
+- Commit: e6eef7d MOT-GOR-5b
+- Commit: 4abc24c MOT-GOR-5c
+- Commit: b979823 MOT-GOR-5d
 
 ## Sabah: kişiye sorular (tek tur)
 
-1 soru (1 alan)
-## Herkese açık sürüm
-- YAY-HER-3: YAY-HER-3 hangi durumdan kurulsun? Gece dalı yh/gece-2026-11-26 main'e birleşmemiş (18 commit), ağaçta commit'lenmemiş 29 dosya + izlenmeyen baglayicilar/ var, 1 test kırmızı (test_devir.test_kendi_haritasi). K-0032 yalnız yeni repoyu kapsıyor; ikinci projeye kurulum + commit (orada da commit'lenmemiş iş var) ayrıca izin ister. Yeni repo yolu da belli değil.
-  seçenek: önce kişi dalı inceler, birleştirir, ağaç temiz + test yeşil olur; sonra o commit git archive ile C:\Projeler\yh'ye tek commit; ikinci proje kurulumu ayrı maddede kişi commit'iyle (öneri) (öneri) | şimdiki HEAD (fff7f00, commit'lenmemişler hariç) git archive ile yeni repoya; ikinci proje sonra | şimdiki ağaç (commit'lenmemişler dahil) yeni repoya, ikinci projeye de şimdi kur + commit
+Bekleyen soru yok.

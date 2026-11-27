@@ -157,6 +157,28 @@ class AmacTesti(unittest.TestCase):
         self.assertIn("telemetri (2 dosya)", m)
         self.assertLessEqual(len(m.encode("utf-8")), amac.CIKTI_SINIR)
 
+    def test_gunluk_olay_satiri_istek_degil(self) -> None:
+        """MOT-BAS-14: JOURNAL / STATE defterinin kutusuz maddeleri (yapılanın kaydı) istek sayılmaz; README gibi yalnız
+        istek başlığı altında. Tarihle başlayan kutusuz madde plan dosyasında da günlük olayıdır. Kutucuk her yerde istek."""
+        self.yaz(
+            "JOURNAL.md",
+            "# kask — JOURNAL\n\n- 2026-11-16 08:09 proje oluşturuldu\n- 2026-11-17 [KARAR] vizör bandı tek parça\n"
+            "- kafes denemesi bozuk çıktı\n- [ ] çene menteşesi ölçülecek\n",
+        )
+        self.yaz(
+            "STATE.md",
+            STATE + "\n## Kesinleşmiş kararlar\n- Quest yüze en yakın\n\n## Yapılacaklar\n- boyun eteği kalıbı\n"
+            "- 2026-11-20 k33 Blender çöktü\n",
+        )
+        self.yaz("TODO.md", "# İş\n\n- kayış ayarı düğmesi\n- [2026-11-18] ilk baskı alındı\n- 18.11.2026 renk denendi\n")
+        ist = {i.metin: i for i in amac.cikar(self.proje).istekler}
+        for olay in ("proje oluşturuldu", "vizör bandı", "kafes denemesi", "Quest yüze", "k33 Blender", "ilk baskı", "renk"):
+            self.assertFalse([m for m in ist if olay in m], f"günlük / defter maddesi istek değil: {olay}")
+        self.assertEqual(ist["çene menteşesi ölçülecek"].durum, " ", "defter kutucuğu istek")
+        self.assertEqual(ist["boyun eteği kalıbı"].kaynak, "STATE.md:16", "defterde istek başlığı altı istek")
+        self.assertEqual(ist["kayış ayarı düğmesi"].durum, "-", "plan dosyasında tarihsiz kutusuz madde istek")
+        self.assertIn("kulaklık boşluğu", ist)
+
     def test_salt_okuma_ve_kesif_satiri(self) -> None:
         once, durum = agac(self.proje), self.git("status", "--porcelain")
         amac.cikar(self.proje)

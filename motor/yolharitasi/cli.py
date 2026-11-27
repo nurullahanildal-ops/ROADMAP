@@ -65,6 +65,11 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("not_", nargs="?", default="")
     k.add_argument("--yalniz-url", action="store_true")
     k = alt.add_parser("katman", help="bilgi katmanını yenile: profil, belge dizini, sözlük, tarif, ders bağları")
+    k = alt.add_parser("yapilanlar", help="yapılanların olgu dökümü, amaca göre gruplu (MOT-GOR-4b)")
+    k.add_argument("--tum", action="store_true", help="en baştan beri (yoksa son koşu)")
+    k.add_argument("--json", action="store_true")
+    k.add_argument("--acma", action="store_true", help="sonunda yh-agac haritasını açma, yalnız adresi yaz (MOT-GOR-4f)")
+    k.add_argument("--denetle", action="store_true", help="sade bölümü denetle: kod / yol / fonksiyon adı (MOT-GOR-4d)")
     k = alt.add_parser("saglik", help="bakım denetimi (§14)")
     k.add_argument("--cift", action="store_true", help="CLAUDE.md ↔ skill çift kural taraması")
     k = alt.add_parser("uyarla", help="CLAUDE.md ↔ skill farkı (§12); --uygula yalnız kişi onayıyla")
@@ -470,8 +475,23 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
 
 
 def _y4(a: argparse.Namespace, ayar: Ayar) -> int:
-    from . import kesif, saglik
+    from . import cizim, kesif, saglik
 
+    if a.komut == "yapilanlar":
+        import json as _json
+
+        from . import yapilanlar
+
+        if a.denetle:
+            ihlal = yapilanlar.sade_denetle(ayar, a.tum)
+            print("\n".join(ihlal) if ihlal else "sade bölüm temiz")
+            return 1 if ihlal else 0
+        v = yapilanlar.topla(ayar, a.tum)
+        yol = yapilanlar.not_yaz(ayar, v)
+        print(_json.dumps(v, ensure_ascii=False, indent=1) if a.json else yapilanlar.ozet(v, yol), end="")
+        # harita açılışı (K-0067): --json çıktısı temiz kalsın diye satır stderr'e
+        print(cizim.agac_ac(ayar, acma=a.acma), file=sys.stderr if a.json else sys.stdout)
+        return 0
     if a.komut == "saglik":
         uyarilar = saglik.saglik(ayar, a.cift)
         print("\n".join(f"- {u}" for u in uyarilar) if uyarilar else "saglik: temiz")
@@ -790,7 +810,7 @@ def _calistir(a: argparse.Namespace, ayar: Ayar) -> int:
         agac = yarim.taslak(ayar)
         print(yarim.metin(agac, yarim.uygula(ayar, agac) if a.uygula else None))
         return 0
-    if a.komut in ("saglik", "uyarla", "taban", "kaynak"):
+    if a.komut in ("saglik", "uyarla", "taban", "kaynak", "yapilanlar"):
         return _y4(a, ayar)
     y2 = _y2(a, ayar)
     if y2 is not None:

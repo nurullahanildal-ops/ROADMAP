@@ -30,11 +30,14 @@ NOT_ADLARI = ("CLAUDE.md", "AGENTS.md")
 AMAC_RE = re.compile(
     r"(?i)^\s*(?:[-*>]\s*)?(?:\*\*|__)?(amaç|amac|purpose|goal|mission)(?:\*\*|__)?\s*[:：]\s*(?:\*\*|__)?\s*(.{12,})$"
 )
+AMAC_BASLIK_RE = re.compile(r"(?i)^#{1,6}\s+(?:projenin\s+)?(amaç|amac|amacı|purpose|goal|mission)\s*[:：]?\s*$")
 ISTEK_BASLIK_RE = re.compile(
     r"(?i)(özellik|ozellik|feature|roadmap|yol harita|plan|yapılacak|yapilacak|todo|hedef|goal|kapsam|scope|istenen|gereksinim)"
 )
 KUTU_RE = re.compile(r"^\s*[-*+]\s+\[([ xX/?-])\]\s+(.+)$")
 MADDE_RE = re.compile(r"^\s*(?:[-*+]|\d+[.)])\s+(?!\[[ xX/?-]\])(.+)$")
+# günlük / olay satırı: tarihle başlayan madde (2026-11-16 08:09 …, [2026-11-16], 16.11.2026): yapılanın kaydı, istek değil
+OLAY_RE = re.compile(r"^\s*[\[(]?(?:\d{4}-\d{2}-\d{2}|\d{1,2}[./]\d{1,2}[./]\d{4})(?!\d)")
 BASLIK_RE = re.compile(r"^(#{1,6})\s+(.+)$")
 GENEL_COMMIT = re.compile(r"(?i)^(initial commit|first commit|init|ilk commit|ilk|wip|merge\b|update\b|readme)")
 COMMIT_SINIR = 500
@@ -202,7 +205,8 @@ def _amac_satirlari(kok: Path) -> list[tuple[str, str]]:
     sonuc = []
     for p in _not_dosyalari(kok):
         kod = False
-        for i, s in enumerate(_oku(p).splitlines()[:AMAC_SATIR], 1):
+        satirlar = _oku(p).splitlines()
+        for i, s in enumerate(satirlar[:AMAC_SATIR], 1):
             if s.strip().startswith(("```", "~~~")):
                 kod = not kod
                 continue
@@ -210,7 +214,25 @@ def _amac_satirlari(kok: Path) -> list[tuple[str, str]]:
             if m:
                 sonuc.append((m.group(2), f"{p.relative_to(kok).as_posix()}:{i}"))
                 break
+            if not kod and AMAC_BASLIK_RE.match(s):
+                c = _baslik_alti(satirlar, i)
+                if c:
+                    sonuc.append((c[0], f"{p.relative_to(kok).as_posix()}:{c[1]}"))
+                    break
     return sonuc[:6]
+
+
+def _baslik_alti(satirlar: list[str], i: int) -> tuple[str, int] | None:
+    """ "## Amaç" başlığının altındaki ilk dolu satır (madde imi atılır); başka başlık gelirse yok."""
+    for j in range(i, min(len(satirlar), i + 8)):
+        s = satirlar[j].strip()
+        if not s or s.startswith("<!--"):
+            continue
+        if BASLIK_RE.match(s) or s.startswith(("```", "~~~")):
+            return None
+        s = re.sub(r"^(?:[-*+>]|\d+[.)])\s+", "", s).strip()
+        return (s, j + 1) if len(s) >= 12 else None
+    return None
 
 
 def commitler(kok: Path) -> list[tuple[str, str]]:
@@ -286,7 +308,8 @@ def _ortusme(a: set[str], b: set[str]) -> float:
 # --- istenen ↔ yapılmış --------------------------------------------------------------------------
 
 
-def _istek_dosyalari(kok: Path, haric: tuple[Path, ...]) -> list[Path]:
+def _istek_dosyalari(kok: Path, haric: tuple[Path, ...]) -> list[tuple[Path, bool]]:
+    """(dosya, defter mi). Defter (STATE / JOURNAL / günlük …) çoğunlukla yapılanın kaydıdır: README gibi okunur."""
     yollar = [kok / a for a in README_ADLARI]
     for p in sorted(kok.iterdir()) if kok.is_dir() else []:
         ust = p.stem.upper()
@@ -297,23 +320,25 @@ def _istek_dosyalari(kok: Path, haric: tuple[Path, ...]) -> list[Path]:
             yollar += sorted(d.rglob("*.md"))[:40]
     from .bak import defterler
 
-    yollar += defterler(kok)
+    defter = defterler(kok)
+    yollar += defter
     gorulen: set[Path] = set()
     sonuc = []
     for p in yollar:
         if not p.is_file() or p in gorulen or any(p.resolve().is_relative_to(h) for h in haric):
             continue
         gorulen.add(p)
-        sonuc.append(p)
+        sonuc.append((p, p in defter))
     return sonuc
 
 
 def istekler(kok: Path, haric: tuple[Path, ...] = ()) -> list[Istek]:
-    """README / plan / defterlerdeki istenenler: kutucuklar her yerde, kutusuz madde yalnız istek başlığı altında."""
+    """README / plan / defterlerdeki istenenler: kutucuklar her yerde; kutusuz madde plan dosyasında her yerde, README ve
+    defterde (STATE / JOURNAL …) yalnız istek başlığı altında. Tarihle başlayan kutusuz madde günlük olayıdır, sayılmaz."""
     sonuc: list[Istek] = []
-    for p in _istek_dosyalari(kok, haric):
+    for p, defter in _istek_dosyalari(kok, haric):
         goreli = p.relative_to(kok).as_posix()
-        plan_dosyasi = not p.stem.upper().startswith("README")
+        plan_dosyasi = not defter and not p.stem.upper().startswith("README")
         baslik_ici = plan_dosyasi  # plan dosyasında kutusuz madde de istek
         seviye = 0
         kod = False
@@ -334,7 +359,7 @@ def istekler(kok: Path, haric: tuple[Path, ...] = ()) -> list[Istek]:
             if k:
                 durum = "x" if k.group(1) in "xX" else " "
                 sonuc.append(Istek(sadelestir(k.group(2))[:160], f"{goreli}:{i}", durum))
-            elif baslik_ici and s[:1] in "-*+0123456789" and (m := MADDE_RE.match(s)):
+            elif baslik_ici and s[:1] in "-*+0123456789" and (m := MADDE_RE.match(s)) and not OLAY_RE.match(m.group(1)):
                 metin = sadelestir(m.group(1))
                 if len(_anlamli(metin)) >= 1 and not metin.startswith(("http", "`")):
                     sonuc.append(Istek(metin[:160], f"{goreli}:{i}", "-"))

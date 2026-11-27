@@ -93,7 +93,9 @@ def siniflar(h: Harita, dugum: str | None = None) -> list[Satir]:
         sonuc.append(s)
     not_sirasi = {str(n.yol): i for i, n in enumerate(h.notlar)}
     satir = {m.id: (not_sirasi.get(str(m.alan.yol), 0), m.satir) for m in h.maddeler.values()}
-    sonuc.sort(key=lambda s: (KATMANLAR.index(s.katman), -s.acar, *satir[s.id]))
+    kaldik = {m.id for m in h.maddeler.values() if any(v.startswith("yarim:kaldik:") for v in m.alanlar.get("ice", []))}
+    # kişinin defterindeki "sıradaki adım" yarım katmanın başında: ilk devir kaldığımız yerden (§22.4)
+    sonuc.sort(key=lambda s: (KATMANLAR.index(s.katman), s.id not in kaldik, -s.acar, *satir[s.id]))
     return sonuc
 
 

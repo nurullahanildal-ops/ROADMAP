@@ -9,6 +9,7 @@ Bağ yoksa blok yazılmaz, eski blok kalkar. Tekrar çalıştırmak aynı sonucu
 from __future__ import annotations
 
 import re
+import time
 from pathlib import Path
 
 from .ayar import Ayar
@@ -20,6 +21,7 @@ BASLA = "<!-- yh:baglar -->"
 BITIR = "<!-- /yh:baglar -->"
 _BLOK_RE = re.compile(re.escape(BASLA) + r".*?" + re.escape(BITIR) + r"\n?", re.DOTALL)
 _LINK_RE = re.compile(r"\[\[([^\[\]]+)\]\]")
+_YH_NOT_RE = re.compile(r"^[FKS]-\d{4}")
 KAYNAK_ALANLARI = ("sorun", "karar", "kaynak")
 BASLIKLAR = (("madde", "Maddeler"), ("sorun", "Sorunlar"), ("karar", "Kararlar"), ("fikir", "Fikirler"), ("ders", "Dersler"))
 
@@ -123,3 +125,62 @@ def guncelle(ayar: Ayar) -> int:
         elif crlf:
             continue  # blok aynı; satır sonuna dokunma
     return degisen
+
+
+def denetle(ayar: Ayar, h: Harita | None = None, yetim_bekleme: float = 86400.0) -> list[tuple[str, str, str]]:
+    """Bağ denetimi: (tür, yer, mesaj). tür: kopuk | tek yönlü | yetim.
+
+    kopuk: madde alanındaki [[…]] hedefi yok. tek yönlü: notun geri bağ bloğu olması gerekenden farklı.
+    yetim: sorun / karar / fikir / ders notuna giden de çıkan da bağ yok; taze not (`yetim_bekleme` sn) sayılmaz. Yazmaz.
+    """
+    h = h or Harita.yukle(ayar)
+    hedefler = _hedef_notlar(ayar)
+    adlar = {y.stem: k for k, (_, y) in hedefler.items()}
+    kodlar: dict[str, str] = {}
+    for k, (_, y) in hedefler.items():
+        e = _KOD_RE.match(y.stem)
+        if e:
+            kodlar.setdefault(e.group(0).upper(), k)
+    sonuc: list[tuple[str, str, str]] = []
+    for m in h.maddeler.values():
+        for alan in KAYNAK_ALANLARI:
+            for d in m.alanlar.get(alan, []):
+                if not d.strip().startswith("[["):
+                    continue
+                ad = link_adi(d)
+                if alan == "kaynak" and not _YH_NOT_RE.match(ad):
+                    continue  # kaynak:: dış belgeye de bağlanabilir; yalnız F- / K- / S- notu kopuksa bildirilir
+                if _coz(ad, adlar, kodlar) is None and ad not in h.maddeler and not _vault_notu(ayar, ad):
+                    sonuc.append(("kopuk", m.kod, f"{alan}:: {d.strip()} hedefi yok"))
+    bag = hesapla(ayar, h)
+    for k, (tur, y) in hedefler.items():
+        metin = y.read_text(encoding="utf-8", errors="replace").replace("\r\n", "\n")
+        var = _BLOK_RE.search(metin)
+        beklenen = "\n".join(blok_metni(bag[k])) + "\n" if bag.get(k) else ""
+        if (var.group(0) if var else "") != beklenen:
+            sonuc.append(("tek yönlü", y.stem, "geri bağ bloğu eski / eksik (yh ag yay)"))
+        govde = _blok_disi(metin.split("\n"))
+        if not bag.get(k) and not _LINK_RE.search(govde) and time.time() - y.stat().st_mtime >= yetim_bekleme:
+            sonuc.append(("yetim", y.stem, f"{tur} notuna giden ve çıkan bağ yok"))
+    return sonuc
+
+
+def _vault_notu(ayar: Ayar, ad: str) -> bool:
+    """Link adı harita klasöründeki bir notun adı mı (alan notu, plan notu)?"""
+    ad = ad.split("#")[0].split("|")[0].strip()
+    return bool(ad) and any(True for _ in ayar.harita.rglob(ad + ".md"))
+
+
+def durum_metni(ayar: Ayar, h: Harita | None = None, sinir: int = 1000, yetim_bekleme: float = 86400.0) -> str:
+    """`yh ag durum`: en çok `sinir` bayt (≤ 1 KB). Sayılar + her türden ilk örnekler."""
+    b = denetle(ayar, h, yetim_bekleme)
+    sayi = {t: sum(1 for x in b if x[0] == t) for t in ("kopuk", "tek yönlü", "yetim")}
+    satirlar = ["ağ: " + (" · ".join(f"{t} {n}" for t, n in sayi.items()) if b else "temiz (kopuk 0 · tek yönlü 0 · yetim 0)")]
+    for t in sayi:
+        for _, yer, msj in [x for x in b if x[0] == t][:3]:
+            satirlar.append(f"  {t}: {yer[:60]} — {msj[:60]}")
+    metin = "\n".join(satirlar)
+    while len(metin.encode("utf-8")) > sinir and len(satirlar) > 1:
+        satirlar.pop()
+        metin = "\n".join(satirlar)
+    return metin

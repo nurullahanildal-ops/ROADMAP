@@ -63,3 +63,26 @@ class GeriBagTesti(KasaTesti):
         self.assertIn(ag.GERIBAG, ag.tuketiciler("bitti"))
         self.assertIn(ag.GERIBAG, ag.tuketiciler("ders"))
         self.assertEqual(geribag.guncelle(yukle(self.kok)), 0)
+
+
+class DenetimTesti(GeriBagTesti):
+    def test_yetim_tek_yonlu_kopuk_ve_durum_boyutu(self) -> None:
+        self._kur()
+        ayar = yukle(self.kok)
+        self._not("hafiza", "Yalniz ders.md", "# Yalnız ders\n\nbağsız\n")
+        once = {(t, y) for t, y, _ in geribag.denetle(ayar, yetim_bekleme=0)}
+        self.assertIn(("yetim", "Yalniz ders"), once)
+        self.assertIn(("tek yönlü", "K-0001 deneme karar"), once)  # blok henüz yazılmadı
+        geribag.guncelle(ayar)
+        sonra = {(t, y) for t, y, _ in geribag.denetle(ayar, yetim_bekleme=0)}
+        self.assertNotIn(("tek yönlü", "K-0001 deneme karar"), sonra)
+        self.assertIn(("yetim", "Yalniz ders"), sonra)
+        self.assertFalse([x for x in sonra if x[0] == "kopuk"])
+
+    def test_durum_en_cok_1kb(self) -> None:
+        self._kur()
+        for i in range(60):
+            self._not("hafiza", f"Yetim {i} " + "u" * 80 + ".md", "# x\n")
+        m = geribag.durum_metni(yukle(self.kok), yetim_bekleme=0)
+        self.assertLessEqual(len(m.encode("utf-8")), 1024)
+        self.assertIn("yetim", m)

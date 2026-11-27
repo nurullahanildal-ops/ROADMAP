@@ -11,3 +11,6 @@ efor: sonnet-medium
   - kabul:: kişi onayı
   - kisi:: onay
   - kaynak:: [[F-0011 yh-yapilanlar koşularda yapılanların sade dilde ra]]
+- [x] **6** yh yapilanlar / tumyapilanlar sonunda cizim.agac_ac(ayar, acma) çağrısını bağla; --acma bayrağı (4f yardımcısı hazır) [id:: mot-gor-6] ^mot-gor-6
+  - bulundu:: mot-gor-4f
+  - kanit:: cli.py yapilanlar sonunda cizim.agac_ac(ayar, acma=a.acma) bagli (--tum dahil, --json'da stderr); test_yapilanlar harita_acilir/acma_acmaz/acma_hatasi/json_temiz; test 420/420, ruff ve mypy temiz

@@ -11,6 +11,7 @@ dosyaların karması, defterlerin karması. İlk anlık korunur; sonraki çalı�
 from __future__ import annotations
 
 import re
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
@@ -66,6 +67,55 @@ def defterler(kok: Path) -> list[Path]:
         if len(p.relative_to(kok).parts) <= 4 and DEFTER_RE.match(p.stem):
             bulunan.append(p)
     return sorted(bulunan, key=lambda p: (len(p.relative_to(kok).parts), p.relative_to(kok).as_posix()))[:12]
+
+
+KALDIK_RE = re.compile(r"^(siradaki( adim| adimlar| is)?|next steps?|kaldigimiz yer|where we left off|devam noktasi)\b")
+KARAR_BOLUM_RE = re.compile(r"^((kesinlesmis|verilmis|alinan|kullanici) )?kararlar?\b|^decisions?\b")
+DURUM_DEFTERI = re.compile(r"(?i)^(state|handoff|devir|progress|durum|ilerleme)")
+
+
+@dataclass
+class Bolum:
+    """Defterde bir başlığın altı: birinci düzey maddeler (madde imi atılmış) ve `dosya:satır` kaynağı."""
+
+    baslik: str
+    maddeler: list[str]
+    kaynak: str
+
+
+def defter_bolumu(kok: Path, desen: re.Pattern[str]) -> Bolum | None:
+    """Defterlerde (STATE / HANDOFF önce, JOURNAL sonra) sadeleşmiş başlığı `desen`e uyan ilk bölüm. Başlık altı bir
+    sonraki aynı / üst düzey başlığa dek; girintili satırlar bir önceki maddeye eklenir. Gizli dosya okunmaz."""
+    from .metin import sade
+
+    sirali = sorted(defterler(kok), key=lambda p: (not DURUM_DEFTERI.match(p.stem), len(p.relative_to(kok).parts)))
+    for p in sirali:
+        try:
+            satirlar = p.read_text(encoding="utf-8", errors="replace").splitlines()
+        except OSError:
+            continue
+        for i, s in enumerate(satirlar):
+            m = re.match(r"^(#{1,6})\s+(.+?)\s*#*\s*$", s)
+            if not m or not desen.match(sade(m.group(2)).strip(" :*_")):
+                continue
+            duzey, ilk = len(m.group(1)), 0
+            maddeler: list[str] = []
+            for j in range(i + 1, len(satirlar)):
+                t = satirlar[j]
+                b = re.match(r"^(#{1,6})\s", t)
+                if b and len(b.group(1)) <= duzey:
+                    break
+                if not t.strip() or t.strip().startswith("<!--"):
+                    continue
+                madde = re.match(r"^(?:[-*+]|\d+[.)])\s+(.+)$", t)
+                if madde or not maddeler:
+                    maddeler.append((madde.group(1) if madde else t).strip())
+                    ilk = ilk or j + 1
+                else:
+                    maddeler[-1] += " " + t.strip()
+            if maddeler:
+                return Bolum(m.group(2).strip(), maddeler, f"{p.relative_to(kok).as_posix()}:{ilk}")
+    return None
 
 
 def defter_ozeti(p: Path) -> dict[str, Any]:

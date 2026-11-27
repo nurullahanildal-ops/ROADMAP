@@ -1207,6 +1207,7 @@ def _sur(
 
     calistir = calistir or claude_calistir
     baslangic = len(olay.oku(ayar.durum_dizini))
+    olay.yaz(ayar.durum_dizini, "kos_sur_basla")  # yh yapilanlar aralığı (MOT-GOR-4a)
     sonuc = _dur("azami tur doldu")
     tekrar: dict[str, tuple[str, str]] = {}
     dal = gece_dali(ayar, saat) if dal_ac else None
