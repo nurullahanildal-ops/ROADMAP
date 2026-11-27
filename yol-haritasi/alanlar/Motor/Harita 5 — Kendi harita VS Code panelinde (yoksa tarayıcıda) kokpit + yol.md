@@ -27,10 +27,11 @@ kod: MOT-HRT
     - kaynak:: [[F-0015 Harita paneli görseldeki pano düzeninde üst şerit, altı kart]]
     - sade:: Nerede kalındığı, sıradaki işler ve kişiden beklenenler kartta durur.
     - efor:: sonnet-medium
-  - [ ] **13e** Kartlar 2: sorunlar, yolda çıkan hatalar (ret ve ders), bitiş halkası + kilometre noktaları [id:: mot-hrt-13e] [dependsOn:: mot-hrt-13b] ^mot-hrt-13e
+  - [x] **13e** Kartlar 2: sorunlar, yolda çıkan hatalar (ret ve ders), bitiş halkası + kilometre noktaları [id:: mot-hrt-13e] [dependsOn:: mot-hrt-13b] ^mot-hrt-13e
     - kaynak:: [[F-0015 Harita paneli görseldeki pano düzeninde üst şerit, altı kart]]
     - sade:: Sorunlar, hatalar ve bitişe ne kaldığı kartta durur.
     - efor:: sonnet-medium
+    - kanit:: harita/kokpit.js bitis(): SVG bitiş halkası (progressbar, yüzde 0-100 sınırlı) + kilometre noktaları (tam/yolda/boş); harita.html halka ve nokta CSS; sorunlar ve hatalar (ret, ders) kartları mevcut, testli; tests/test_harita_kokpit.py yeni test_bitis_halkasi_ve_noktalar; 691 test OK, ruff+mypy temiz
   - [ ] **13f** Sağ ayrıntı paneli: kabul tik listesi, kanıt, karar / ders, VS Code'da aç, geçmiş [id:: mot-hrt-13f] [dependsOn:: mot-hrt-13b] ^mot-hrt-13f
     - kaynak:: [[F-0015 Harita paneli görseldeki pano düzeninde üst şerit, altı kart]]
     - sade:: Bir işe tıklayınca bütün ayrıntısı sağda açılır.

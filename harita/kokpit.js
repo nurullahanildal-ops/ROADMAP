@@ -116,16 +116,22 @@ function hatalar(v) {
 function bitis(p) {
   var b = p.bitis;
   if (!b) return kutu("bitis", "Bitiş", "<p>Veri yok.</p>");
-  var y = Math.max(0, Math.min(100, b.yuzde || 0));
-  var g = '<div class="cubuk" role="progressbar" aria-valuenow="' + y + '"><i style="width:' + y + '%"></i></div>' +
-    "<p>%" + y + " (" + esc(b.biten) + " / " + esc(b.toplam) + ")</p>";
-  if (b.tahmin) g += "<p>Tahmini bitiş: " + esc(b.tahmin.metin) + "</p>";
+  var y = Math.max(0, Math.min(100, Number(b.yuzde) || 0));
+  var R = 42, C = 2 * Math.PI * R, dolu = (C * y / 100).toFixed(1);
+  var halka = '<svg class="halka" viewBox="0 0 100 100" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + y + '">' +
+    '<circle class="halka-iz" cx="50" cy="50" r="' + R + '"/>' +
+    '<circle class="halka-dolu" cx="50" cy="50" r="' + R + '" stroke-dasharray="' + dolu + " " + C.toFixed(1) + '" transform="rotate(-90 50 50)"/>' +
+    '<text x="50" y="56" text-anchor="middle" class="halka-yazi">%' + y + "</text></svg>";
+  var yan = "<p>%" + y + " (" + esc(b.biten) + " / " + esc(b.toplam) + ")</p>";
+  if (b.tahmin) yan += "<p>Tahmini bitiş: " + esc(b.tahmin.metin) + "</p>";
+  var g = '<div class="bitis-ust">' + halka + "<div>" + yan + "</div></div>";
   var km = b.kilometreler || [];
-  if (km.length) g += liste(km.map(function (x) {
-    var tam = x.biten >= x.toplam;
-    return '<span class="kk' + (tam ? " tam" : "") + '">' + (tam ? "☑" : "☐") + "</span> " +
-      esc(x.ad) + " " + esc(x.biten) + "/" + esc(x.toplam);
-  }));
+  if (km.length) g += '<ol class="noktalar">' + km.map(function (x) {
+    var tam = x.toplam > 0 && x.biten >= x.toplam, basladi = x.biten > 0;
+    var d = tam ? "tam" : basladi ? "yolda" : "bos";
+    return '<li class="nokta ' + d + '"><span class="kk' + (tam ? " tam" : "") + '" aria-hidden="true">' +
+      (tam ? "●" : basladi ? "◐" : "○") + "</span> " + esc(x.ad) + " " + esc(x.biten) + "/" + esc(x.toplam) + "</li>";
+  }).join("") + "</ol>";
   else if (b.kilometre_onerisi && b.kilometre_onerisi.soru) g += '<p class="sade">' + esc(b.kilometre_onerisi.soru) + "</p>";
   return kutu("bitis", "Bitiş", g);
 }

@@ -53,8 +53,25 @@ class KokpitTest(unittest.TestCase):
     def test_alti_kutu_ve_icerik(self) -> None:
         h = calistir(VERI)
         self.assertEqual(h.count('<section class="kutu'), 6)
-        for parca in ("Nerede kaldık", "KAPANMADI", "A-3", "Olur mu?", "S-1", "A-9", "Ret", "Ders: D", "%40", "☑", "~1 hafta"):
+        for parca in ("Nerede kaldık", "KAPANMADI", "A-3", "Olur mu?", "S-1", "A-9", "Ret", "Ders: D", "%40", "●", "~1 hafta"):
             self.assertIn(parca, h)
+
+    def test_bitis_halkasi_ve_noktalar(self) -> None:
+        v = json.loads(json.dumps(VERI))
+        v["pano"]["bitis"]["kilometreler"] = [
+            {"ad": "K1", "biten": 2, "toplam": 2},
+            {"ad": "K2<", "biten": 1, "toplam": 3},
+            {"ad": "K3", "biten": 0, "toplam": 4},
+        ]
+        h = calistir(v)
+        self.assertIn('class="halka"', h)
+        self.assertIn('aria-valuenow="40"', h)
+        self.assertIn("stroke-dasharray=", h)
+        for sinif in ("nokta tam", "nokta yolda", "nokta bos"):
+            self.assertIn(sinif, h)
+        self.assertIn("K2&lt; 1/3", h)
+        v["pano"]["bitis"]["yuzde"] = 900
+        self.assertIn('aria-valuenow="100"', calistir(v))
 
     def test_kacis(self) -> None:
         h = calistir(VERI)

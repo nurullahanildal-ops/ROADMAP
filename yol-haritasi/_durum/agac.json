@@ -464,7 +464,7 @@
  "sunum": {
   "proje": {
    "ad": "yol-haritasi",
-   "biten": 261,
+   "biten": 262,
    "toplam": 289,
    "yuzde": 90
   },
@@ -3134,9 +3134,9 @@
       "kod": "MOT-HRT",
       "ad": "Harita 5 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol",
       "not": "Harita 5 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol.md",
-      "biten": 2,
+      "biten": 3,
       "toplam": 9,
-      "yuzde": 22,
+      "yuzde": 33,
       "simdi": false,
       "maddeler": [
        {
@@ -3150,9 +3150,9 @@
         "kilometre": "",
         "bagimli": [],
         "simdi": false,
-        "biten": 2,
+        "biten": 3,
         "toplam": 9,
-        "yuzde": 22,
+        "yuzde": 33,
         "alt": [
          {
           "kod": "MOT-HRT-13a",
@@ -3230,16 +3230,16 @@
           "numara": "13e",
           "baslik": "Kartlar 2: sorunlar, yolda çıkan hatalar (ret ve ders), bitiş halkası + kilometre noktaları",
           "sade": "Sorunlar, hatalar ve bitişe ne kaldığı kartta durur.",
-          "durum": "bekliyor",
+          "durum": "bitti",
           "havuz": false,
           "kilometre": "",
           "bagimli": [
            "MOT-HRT-13b"
           ],
           "simdi": false,
-          "biten": 0,
+          "biten": 1,
           "toplam": 1,
-          "yuzde": 0,
+          "yuzde": 100,
           "alt": []
          },
          {
@@ -6265,7 +6265,7 @@
       ]
      }
     ],
-    "biten": 261,
+    "biten": 262,
     "toplam": 289,
     "yuzde": 90,
     "simdi": true
