@@ -11,20 +11,32 @@ Amaç: motorun çekirdeği (TASARIM §16 Y1).
   - kabul:: §16 Y1 kabul sütunu: testler (örnek kasa, Türkçe adlar), ruff + mypy temiz, LF, kendi haritasında dogrula temiz
   - dogrulama:: py -3.12 -m unittest discover -s tests -t .
   - kanit:: test 40/40; ruff + mypy temiz; LF; kendi haritasında dogrula temiz
-- [ ] **2** Ekleme denetimi: yh ekle yanlış değeri (ör. öncelik yuksek) yazmadan önce reddeder, doğru biçimi söyler [id:: mot-cek-2] ^mot-cek-2
+- [x] **2** Ekleme denetimi: yh ekle yanlış değeri (ör. öncelik yuksek) yazmadan önce reddeder, doğru biçimi söyler [id:: mot-cek-2] ^mot-cek-2
   - kabul:: ekle ve oncelik geçersiz öncelik / boyut / efor / kisi değerinde hata verir, nota yazmaz; testli
   - boyut:: S
   - oncelik:: P2
   - dosyalar:: motor/yolharitasi/cli.py,motor/yolharitasi/islem.py
-  - kanit:: test: tests.test_islem.test_gecersiz_alan_degeri_reddedilir_nota_yazilmaz (oncelik yuksek / boyut XL / efor opus / kisi ben reddedilir, not değişmez, ileti doğru biçimi söyler); islem.alanlari_denetle ekle'de kilitten önce; yh oncelik argparse choices + yeniden.oncelik P0–P3; tam takım 264 test, ruff ve mypy temiz
+  - kanit:: test: tests.test_islem.test_gecersiz_alan_degeri_reddedilir_nota_yazilmaz + test_komut_yolu_gecersiz_degeri_yazmaz (yh ekle --oncelik yuksek, yh ayarla boyut XL / kisi ben çıkış 2 + doğru biçim iletisi; yh oncelik yuksek argparse reddi; not değişmez); cli ayarla da islem.alanlari_denetle'den geçer; tam takım 265 test OK (4 koşudan 1'inde tanımlanamayan 1 error, tekrarı temiz), ruff ve mypy temiz
   - sorun:: S-0020
-- [ ] **3** Alan notlarını böl: Başlangıç hattı (12 KB) ve Plan yürütücü (10 KB) ≤ 8 KB; kimlikler ve bağlar korunur [id:: mot-cek-3] ^mot-cek-3
+- [?] **3** Alan notlarını böl: Başlangıç hattı (12 KB) ve Plan yürütücü (10 KB) ≤ 8 KB; kimlikler ve bağlar korunur [id:: mot-cek-3] ^mot-cek-3
   - kabul:: yh dogrula 0 uyarı; kimlik sayısı aynı
   - boyut:: S
-- [ ] **4** test_devir.test_kendi_haritasi düşüyor: gerçek harita 'Biten' satırı 'kanıt (test|commit|ölçüm|kişi)' yerine 'kanıt eklenti/…' (dosya kanıtı) gösteriyor [id:: mot-cek-4] ^mot-cek-4
+  - soru:: Başlangıç hattı 1. madde (1a–1p alt maddeleriyle) tek başına 10 KB; ağaç bozulmadan 8 KB altına inmiyor. Plan yürütücü bölündü (7 KB + 3 parça), kimlikler korundu (197, kayıp yok). Nasıl sürelim?
+  - secenek:: sınır istisnası: tek üst maddeli (bölünemez) alan notunda dogrula 8 KB uyarısı vermez (dogrula.py + saglik.py)
+  - secenek:: 1k–1p'yi yeni üst madde olarak 2. parçaya taşı (kimlikler korunur, 1'in alt dalı olmaktan çıkar)
+  - secenek:: 1a–1p'yi ayrı alana taşı (üst bağı kopar)
+  - oneri:: sınır istisnası: tek üst maddeli (bölünemez) alan notunda dogrula 8 KB uyarısı vermez (dogrula.py + saglik.py)
+- [x] **4** test_devir.test_kendi_haritasi düşüyor: gerçek harita 'Biten' satırı 'kanıt (test|commit|ölçüm|kişi)' yerine 'kanıt eklenti/…' (dosya kanıtı) gösteriyor [id:: mot-cek-4] ^mot-cek-4
   - boyut:: S
   - bulundu:: mot-cek-2
+  - kanit:: test 265/265: test_devir.test_kendi_haritasi artık gerçek haritanın son kanıt türüne bağlı değil (regex 'kanıt \S+'); ruff + mypy temiz
 - [ ] **5** Kanıtta başka depo commit'i: repo@sha biçimi (ör. RoadMapSkill@8b1326c, ikinci-proje@5f05105); şimdi her SHA yalnız bu depoda aranıyor [id:: mot-cek-5] ^mot-cek-5
   - bulundu:: yay-her-3
 - [ ] **6** Okuma komutları başka projede durum yazmasın: saglik / sor kaldigimiz_yer imleç (basla) ve harita üretimi yapıyor; keşif ve okuma kipinde salt okuma [id:: mot-cek-6] ^mot-cek-6
   - bulundu:: yay-her-3
+- [ ] **7** Kararsız test avı: ilk koşuda 265 testten 1'i error verdi, tekrar koşularda temiz; hangi test olduğu yakalanmadı [id:: mot-cek-7] ^mot-cek-7
+  - bulundu:: mot-cek-2
+- [ ] **8** Başlangıç hattı 1. madde (alt maddeleriyle 10 KB) bölünemiyor: ya 1a–1p yh yeniden tasi ile ayrı alana (üst bağı kopar) ya sınır istisnası; kişi karar verir [id:: mot-cek-8] ^mot-cek-8
+  - bulundu:: mot-cek-3
+- [ ] **9** Yayın › Herkese açık sürüm alan notu 14 KB > 8 KB: böl (1. madde büyük; MOT-CEK-3 kararına bağlı) [id:: mot-cek-9] ^mot-cek-9
+  - bulundu:: mot-cek-3
