@@ -338,9 +338,9 @@
  "sunum": {
   "proje": {
    "ad": "yol-haritasi",
-   "biten": 188,
+   "biten": 189,
    "toplam": 214,
-   "yuzde": 87
+   "yuzde": 88
   },
   "simdi": {
    "kod": "YAY-HER-1d",
@@ -2960,9 +2960,9 @@
       "kod": "MOT-KOS",
       "ad": "Plan yürütücü 4",
       "not": "Plan yürütücü 4.md",
-      "biten": 6,
+      "biten": 7,
       "toplam": 8,
-      "yuzde": 75,
+      "yuzde": 87,
       "simdi": false,
       "maddeler": [
        {
@@ -3086,14 +3086,14 @@
         "numara": "24",
         "baslik": "Küçük madde (tahmini 1–3 araç) zincire gitmesin: paket yürüt: bu sohbet seçer; MOT-KOS-1h ölçümü sabit zincir maliyeti 6–11 KB",
         "sade": "",
-        "durum": "bekliyor",
+        "durum": "bitti",
         "havuz": false,
         "kilometre": "",
         "bagimli": [],
         "simdi": false,
-        "biten": 0,
+        "biten": 1,
         "toplam": 1,
-        "yuzde": 0,
+        "yuzde": 100,
         "alt": []
        },
        {
@@ -4520,9 +4520,9 @@
       ]
      }
     ],
-    "biten": 188,
+    "biten": 189,
     "toplam": 214,
-    "yuzde": 87,
+    "yuzde": 88,
     "simdi": true
    }
   ]

@@ -29,6 +29,7 @@ PAKET_SINIRI = 4096
 BAGLAM_SINIRI = 1400
 OZET_SINIRI = 160  # `kaydet` özeti: kanıt motorda (`yh bitti`), alt ajan çıkışı tek satır
 DENEME_SINIRI = 2
+KUCUK_ARAC = 3  # tahmini ≤ 3 araçlık madde zincire gitmez, bu sohbette yapılır (MOT-KOS-24)
 ARAC_SINIRI = 25  # 23a ölçümünde bu kadar araç çağrısını aşan madde türü bölünür (MOT-KOS-23e)
 
 
@@ -292,11 +293,28 @@ def _tekrar_kademe(ayar: Ayar, h: Harita, m: Madde) -> tuple[str, str, str]:
     return model, efor, "aynı ajan" if model == model_efor(e.kademe)[0] else "yeni ajan"
 
 
-def yurut_satiri(model: str, efor: str, oturum: str = "") -> str:
-    """K-0024: model bu sohbetinkiyle aynıysa madde sohbette yapılır (alt ajan yok, token tasarrufu); değilse alt ajan."""
-    if oturum and oturum.lower() == model:
+def yurut_satiri(model: str, efor: str, oturum: str = "", kucuk: bool = False) -> str:
+    """K-0024: model bu sohbetinkiyle aynıysa madde sohbette yapılır (alt ajan yok, token tasarrufu); değilse alt ajan.
+    MOT-KOS-24: küçük madde (tahmini ≤ KUCUK_ARAC araç) model ne olursa olsun sohbette yapılır: zincir sabit maliyeti 6–11 KB."""
+    if oturum and (kucuk or oturum.lower() == model):
         return "yürüt: bu sohbet"
     return f"yürüt: alt ajan · model: {model} · efor: {efor}"
+
+
+def kucuk_mu(ayar: Ayar, m: Madde) -> bool:
+    """Tahmini 1–KUCUK_ARAC araç: `arac:: N` alanı ya da son ölçüm (`kos_kaydet` / `kos_deneme`). `boyut:: L` küçük değil."""
+    from . import olay
+
+    if m.deger("boyut") == "L":
+        return False
+    tahmin = m.deger("arac")
+    if tahmin and tahmin.isdigit():
+        return 1 <= int(tahmin) <= KUCUK_ARAC
+    son = None
+    for k in olay.oku(ayar.durum_dizini):
+        if k.get("id") == m.id and k.get("olay") in ("kos_kaydet", "kos_deneme") and isinstance(k.get("arac"), int):
+            son = k["arac"]
+    return son is not None and 1 <= son <= KUCUK_ARAC
 
 
 def yurut(ayar: Ayar, kimlik: str, oturum: str) -> str:
@@ -304,7 +322,7 @@ def yurut(ayar: Ayar, kimlik: str, oturum: str) -> str:
     h = Harita.yukle(ayar)
     m = h.madde(kimlik)
     model, efor = model_efor(efor_sec(ayar, h, m).kademe)
-    return f"{m.kod} {yurut_satiri(model, efor, oturum)}"
+    return f"{m.kod} {yurut_satiri(model, efor, oturum, kucuk_mu(ayar, m))}"
 
 
 def _kaynak_baglari(h: Harita, m: Madde) -> list[str]:
@@ -465,7 +483,7 @@ def paket(ayar: Ayar, h: Harita, m: Madde, oturum: str = "") -> str:
     st = [
         f"PAKET {m.kod}",
         f"model: {model} · efor: {efor} ({e.neden})",
-        yurut_satiri(model, efor, oturum),
+        yurut_satiri(model, efor, oturum, kucuk_mu(ayar, m)),
         f"görev: {m.baslik}",
         f"yer: {h.yol_adi(m)} · not: {m.alan.yol.relative_to(ayar.kok).as_posix()}#^{m.blok or m.id}",
     ]
@@ -874,7 +892,8 @@ def sonraki(
     taban_al(ayar, m.id)
     e = efor_sec(ayar, h, m)
     model, efor = model_efor(e.kademe)
-    canli_madde(ayar, m, model, efor, "bu sohbet" if oturum and oturum.lower() == model else "alt ajan", saat)
+    yer = "bu sohbet" if oturum and (kucuk_mu(ayar, m) or oturum.lower() == model) else "alt ajan"
+    canli_madde(ayar, m, model, efor, yer, saat)
     es = grup_esleri(ayar, h, m, min(grupla, GRUP_SINIRI) - 1) if grupla > 1 else []
     _canli_grup(ayar, [m.id, *[x.id for x in es]], saat)
     if not es:

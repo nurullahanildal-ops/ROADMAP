@@ -3,18 +3,18 @@
 Kod üretir; asıl kaynak alan notları. Kişinin notu bloğun dışına.
 
 <!-- yh:roadmap -->
-**%87 bitti** (188 / 214) · bitiş ~1 gün
+**%88 bitti** (189 / 214) · bitiş ~1 gün
 
 ▶ **Şimdi:** [[Herkese açık sürüm#^yay-her-1d|YAY-HER-1d Gizlilik denetimi: yayın paketinde proje adı, kişisel yol, e-posta, kullanıcı adı yok; denetim testi yayından önce çalışır]] · Yayın › Herkese açık sürüm › 1 › 1d
 **Sıradaki:** 2. [[Herkese açık sürüm#^yay-her-1e|YAY-HER-1e]] · 3. [[Herkese açık sürüm#^yay-her-1g|YAY-HER-1g]] · 4. [[Herkese açık sürüm#^yay-her-1h|YAY-HER-1h]]
 **Bekleyen sorular (1):** [[Bilgi katmanı ve görünüm 3#^mot-gor-5f|MOT-GOR-5f]]
 **Açık sorunlar (1):** [[S-0022 MOT-GOR-5f kişi onayı bekliyor (kapı kişi (onay));|S-0022]]
-**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (197 bitti kaydı, 14 gün)
+**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (198 bitti kaydı, 14 gün)
 
 ```mermaid
 flowchart TD
   P["yol-haritasi"]
-  P --> K0["Motor %92"]
+  P --> K0["Motor %93"]
   P --> K1["Eklenti %73"]
   P --> K2["Yayın %62"]
 ```
@@ -68,29 +68,29 @@ flowchart TD
 - ~~[[Plan yürütücü 3|Plan yürütücü (3. parça)]]~~
 - -- **[[Plan yürütücü 4|Plan yürütücü (4. parça)]]**
   - ~~[[Plan yürütücü 4#^mot-kos-23|23 Token tasarrufu: alt ajan / claude -p oturumu daha az okusun (ölçüm 2026-11-27: açılış ~45K token; büyük madde 62-102 çağrı, bağlam 150-178K, madde başına 7-14M girdi token)]]~~
-  - ★ [[Plan yürütücü 4#^mot-kos-24|24 Küçük madde (tahmini 1–3 araç) zincire gitmesin: paket yürüt: bu sohbet seçer; MOT-KOS-1h ölçümü sabit zincir maliyeti 6–11 KB]] · sıra 7
-  - ★ [[Plan yürütücü 4#^mot-kos-25|25 kos paketi proje kökünü taşımıyor: alt ajan orkestratör deposunda başlar, yh --kok ve çalışma dizini pakete girmeli]] · sıra 8
+  - ~~[[Plan yürütücü 4#^mot-kos-24|24 Küçük madde (tahmini 1–3 araç) zincire gitmesin: paket yürüt: bu sohbet seçer; MOT-KOS-1h ölçümü sabit zincir maliyeti 6–11 KB]]~~
+  - ★ [[Plan yürütücü 4#^mot-kos-25|25 kos paketi proje kökünü taşımıyor: alt ajan orkestratör deposunda başlar, yh --kok ve çalışma dizini pakete girmeli]] · sıra 7
 - ~~[[Plan yürütücü 5|Plan yürütücü (5. parça)]]~~
 - ~~[[Sinir ağı|Sinir ağı]]~~
 - -- **[[Sorgu|Sorgu]]**
-  - -- [[Sorgu#^mot-srg-1|1 yh-sorgula: yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala; mekanik düzelt, anlamı kişiye sor (F-0009)]] · sıra 9
-    - ★ [[Sorgu#^mot-srg-1a|1a Komut yüzeyi: yh sorgula tara|paket|bulgu|uygula|durum, commands/yh-sorgula.md, reference/sorgula.md, TASARIM §27]] · sıra 9
-    - ★ [[Sorgu#^mot-srg-1b|1b Motor taraması: A–I geçişleri, önem, en çok 50 bulgu, _durum/sorgu.json + sorgu olayı (test)]] · sıra 10
+  - -- [[Sorgu#^mot-srg-1|1 yh-sorgula: yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala; mekanik düzelt, anlamı kişiye sor (F-0009)]] · sıra 8
+    - ★ [[Sorgu#^mot-srg-1a|1a Komut yüzeyi: yh sorgula tara|paket|bulgu|uygula|durum, commands/yh-sorgula.md, reference/sorgula.md, TASARIM §27]] · sıra 8
+    - ★ [[Sorgu#^mot-srg-1b|1b Motor taraması: A–I geçişleri, önem, en çok 50 bulgu, _durum/sorgu.json + sorgu olayı (test)]] · sıra 9
     - ~~[[Sorgu#^mot-srg-1c|1c Anlam paketi + mercekler: yük taşıyan seçim ≤ 4 KB; amaç uyumu, ön-ölüm, varsayım saldırısı; alt ajan; kanıtsız bulgu düşer]]~~
-    - ★ [[Sorgu#^mot-srg-1d|1d Yarım proje modu: 2d sonrası sorgu MOT-BAS-10'un 3 sorusunu çalıştırır; 2e ondan sonra]] · sıra 11
-    - ★ [[Sorgu#^mot-srg-1e|1e Düzeltme: mekanik yama; anlam en çok 5 soru (Etki × Belirsizlik, önerili); yerine:: karar; bulundu:: madde; kisi:: karar (test)]] · sıra 12
-    - ★ [[Sorgu#^mot-srg-1f|1f Tetikleme: hat sorgu aşaması + kapanış engeli; eşik / kilometre açılış önerisi (kanca); KRİTİK bulguda kos DUR (test)]] · sıra 13
-    - ★ [[Sorgu#^mot-srg-1g|1g Skill algısı: SKILL.md kural + açıklama, niyet_bul sorgu niyeti (test)]] · sıra 14
-    - ★ [[Sorgu#^mot-srg-1h|1h Uçtan uca: yanlış karar ekili örnek harita → bulgu, soru, yerine geçen karar, madde (test_uctan_uca); bu depoda kuru koşu, sonuç kişiye]] · sıra 15
+    - ★ [[Sorgu#^mot-srg-1d|1d Yarım proje modu: 2d sonrası sorgu MOT-BAS-10'un 3 sorusunu çalıştırır; 2e ondan sonra]] · sıra 10
+    - ★ [[Sorgu#^mot-srg-1e|1e Düzeltme: mekanik yama; anlam en çok 5 soru (Etki × Belirsizlik, önerili); yerine:: karar; bulundu:: madde; kisi:: karar (test)]] · sıra 11
+    - ★ [[Sorgu#^mot-srg-1f|1f Tetikleme: hat sorgu aşaması + kapanış engeli; eşik / kilometre açılış önerisi (kanca); KRİTİK bulguda kos DUR (test)]] · sıra 12
+    - ★ [[Sorgu#^mot-srg-1g|1g Skill algısı: SKILL.md kural + açıklama, niyet_bul sorgu niyeti (test)]] · sıra 13
+    - ★ [[Sorgu#^mot-srg-1h|1h Uçtan uca: yanlış karar ekili örnek harita → bulgu, soru, yerine geçen karar, madde (test_uctan_uca); bu depoda kuru koşu, sonuç kişiye]] · sıra 14
 - -- **[[Çekirdek|Çekirdek]]**
   - ~~[[Çekirdek#^mot-cek-1|1 Y1 Motor çekirdeği: ayrıştırıcı, ağ + döngü, sıralama, imleç, basla / bitti / iptal / ekle, sorun akışı, init + yazilim şablonu, kapılar, biçim sürümü, olay günlüğü, dogrula, SIMDI.md]]~~
   - ~~[[Çekirdek#^mot-cek-2|2 Ekleme denetimi: yh ekle yanlış değeri (ör. öncelik yuksek) yazmadan önce reddeder, doğru biçimi söyler]]~~
-  - ★ [[Çekirdek#^mot-cek-3|3 Alan notlarını böl: Başlangıç hattı (12 KB) ve Plan yürütücü (10 KB) ≤ 8 KB; kimlikler ve bağlar korunur]] · sıra 16
+  - ★ [[Çekirdek#^mot-cek-3|3 Alan notlarını böl: Başlangıç hattı (12 KB) ve Plan yürütücü (10 KB) ≤ 8 KB; kimlikler ve bağlar korunur]] · sıra 15
   - ~~[[Çekirdek#^mot-cek-4|4 test_devir.test_kendi_haritasi düşüyor: gerçek harita 'Biten' satırı 'kanıt (test|commit|ölçüm|kişi)' yerine 'kanıt eklenti/…' (dosya kanıtı) gösteriyor]]~~
   - ~~[[Çekirdek#^mot-cek-5|5 Kanıtta başka depo commit'i: repo@sha biçimi (ör. RoadMapSkill@8b1326c, ikinci-proje@5f05105); şimdi her SHA yalnız bu depoda aranıyor]]~~
   - ~~[[Çekirdek#^mot-cek-6|6 Okuma komutları başka projede durum yazmasın: saglik / sor kaldigimiz_yer imleç (basla) ve harita üretimi yapıyor; keşif ve okuma kipinde salt okuma]]~~
   - ~~[[Çekirdek#^mot-cek-7|7 Kararsız test avı: ilk koşuda 265 testten 1'i error verdi, tekrar koşularda temiz; hangi test olduğu yakalanmadı]]~~
-  - ★ [[Çekirdek#^mot-cek-8|8 Başlangıç hattı 1. madde (alt maddeleriyle 10 KB) bölünemiyor: ya 1a–1p yh yeniden tasi ile ayrı alana (üst bağı kopar) ya sınır istisnası; kişi karar verir]] · sıra 17
+  - ★ [[Çekirdek#^mot-cek-8|8 Başlangıç hattı 1. madde (alt maddeleriyle 10 KB) bölünemiyor: ya 1a–1p yh yeniden tasi ile ayrı alana (üst bağı kopar) ya sınır istisnası; kişi karar verir]] · sıra 16
   - ~~[[Çekirdek#^mot-cek-9|9 Yayın › Herkese açık sürüm alan notu 14 KB > 8 KB: böl (1. madde büyük; MOT-CEK-3 kararına bağlı)]]~~
   - ~~[[Çekirdek#^mot-cek-10|10 olay.yaz Windows'ta PermissionError: başka süreç olaylar.jsonl'ı shutil.copy2 ile kopyalarken ekleme düşüyor (yarış denemesinde 300 kopyada 104); kısa yeniden deneme ya da paylaşımlı açılış]]~~
   - ~~[[Çekirdek#^mot-cek-11|11 Kalan kararsızlık: canlı _durum'da .tmp çalkalanırken 23 tam koşudan 1'i errors=1 verdi, çıktı kaydedilmediği için test yakalanmadı; koşu çıktısını dosyaya yazan tekrar düzeneği]]~~
@@ -100,13 +100,13 @@ flowchart TD
 - -- **[[Eklenti ve kurulum|Eklenti ve kurulum]]**
   - ~~[[Eklenti ve kurulum#^ekl-kur-1|1 Y4 Eklenti + /yh + yh-kur + keşif]]~~
   - ~~[[Eklenti ve kurulum#^ekl-kur-2|2 Y8 Kademe 2–3 sürücüler (VS Code döngüsü, gece operatörü) + ikinci projenin DEV → fikir hattı]]~~ (iptal)
-  - -- [[Eklenti ve kurulum#^ekl-kur-3|3 Çok proje / çok oturum: hangi kaldığımız yer (yer imi, seçim kuralı, ipucu, oturum başına [/], tam komut)]] · sıra 18
+  - -- [[Eklenti ve kurulum#^ekl-kur-3|3 Çok proje / çok oturum: hangi kaldığımız yer (yer imi, seçim kuralı, ipucu, oturum başına [/], tam komut)]] · sıra 17
     - ~~[[Eklenti ve kurulum#^ekl-kur-3a|3a Yer imi: devir kartı ~/.yolharitasi/yerimleri.jsonl'e de yazılır (proje, madde, oturum, zaman, commit'lenmemiş sayısı); kaldigimiz_yer bütün projeleri görür]]~~
     - ~~[[Eklenti ve kurulum#^ekl-kur-3b|3b Seçim kuralı: commit'lenmemiş yarım iş > açılan projenin [/] işi > son devir > en çok iş açan; tek öneri + 'Diğer:' satırı]]~~
-    - ★ [[Eklenti ve kurulum#^ekl-kur-3c|3c İpucu: /yh <ID> | <proje> | <proje>:<ID> | <alan ya da kategori adı> seçimi doğrudan yapar]] · sıra 18
-    - ★ [[Eklenti ve kurulum#^ekl-kur-3d|3d Oturum başına tek [/]: [/] maddeye oturum kimliği; farklı alanda paralel, aynı alan / dosyada çakışma reddi; yalnız sahibi kapanmış iş devralınır]] · sıra 19
-    - ★ [[Eklenti ve kurulum#^ekl-kur-3e|3e Devir kartı 'Yaz' satırı tam komut: /yh <ID>, başka projede /yh <proje>:<ID>]] · sıra 20
-  - ★ [[Eklenti ve kurulum#^ekl-kur-4|4 Kod haritası src düzeni: PYTHONPATH kökü altındaki paketlerin içe aktarmaları çözülmüyor (motor/yolharitasi ← tests kenarı yok); son ek eşleşmesi]] · sıra 21
+    - ★ [[Eklenti ve kurulum#^ekl-kur-3c|3c İpucu: /yh <ID> | <proje> | <proje>:<ID> | <alan ya da kategori adı> seçimi doğrudan yapar]] · sıra 17
+    - ★ [[Eklenti ve kurulum#^ekl-kur-3d|3d Oturum başına tek [/]: [/] maddeye oturum kimliği; farklı alanda paralel, aynı alan / dosyada çakışma reddi; yalnız sahibi kapanmış iş devralınır]] · sıra 18
+    - ★ [[Eklenti ve kurulum#^ekl-kur-3e|3e Devir kartı 'Yaz' satırı tam komut: /yh <ID>, başka projede /yh <proje>:<ID>]] · sıra 19
+  - ★ [[Eklenti ve kurulum#^ekl-kur-4|4 Kod haritası src düzeni: PYTHONPATH kökü altındaki paketlerin içe aktarmaları çözülmüyor (motor/yolharitasi ← tests kenarı yok); son ek eşleşmesi]] · sıra 20
 
 ### Yayın
 

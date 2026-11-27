@@ -285,6 +285,22 @@ class KosTesti(KasaTesti):
         self.assertEqual(kos.yurut(self.ayar, self.kod(self.bir), "sonnet"), f"{self.kod(self.bir)} yürüt: bu sohbet")
         self.assertIn("alt ajan", kos.yurut(self.ayar, self.kod(self.bir), "opus"))
 
+    def test_kucuk_madde_model_farkli_olsa_da_sohbette(self) -> None:
+        """MOT-KOS-24: tahmini ≤ 3 araç (`arac:: N` ya da son ölçüm) → bu sohbet; büyükse ya da oturum yoksa alt ajan."""
+        kucuk = islem.ekle(self.ayar, "BE-KOS", "Küçük iş", alanlar={"arac": "2"})
+        buyuk = islem.ekle(self.ayar, "BE-KOS", "Orta iş", alanlar={"arac": "9"})
+        h = self.harita()
+        self.assertTrue(kos.kucuk_mu(self.ayar, h.madde(kucuk)))
+        self.assertFalse(kos.kucuk_mu(self.ayar, h.madde(buyuk)))
+        self.assertFalse(kos.kucuk_mu(self.ayar, h.madde(self.bir)))
+        self.assertEqual(kos.yurut(self.ayar, kucuk, "opus"), f"{self.kod(kucuk)} yürüt: bu sohbet")
+        self.assertIn("alt ajan", kos.yurut(self.ayar, buyuk, "opus"))
+        self.assertIn("alt ajan", kos.yurut(self.ayar, kucuk, ""))
+        from yolharitasi import olay
+
+        olay.yaz(self.ayar.durum_dizini, "kos_kaydet", id=self.bir, arac=3)
+        self.assertTrue(kos.kucuk_mu(self.ayar, self.harita().madde(self.bir)))
+
     def test_baglam_esiginde_devret(self) -> None:
         """K-0024: bağlam eşiği DUR değil DEVRET; devret sürücüyü ayrı süreçte bir kez başlatır."""
         (self.ayar.durum_dizini / "baglam.json").write_text(json.dumps({"yuzde": 80}), encoding="utf-8")

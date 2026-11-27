@@ -7,7 +7,7 @@
    "y": 0,
    "width": 400,
    "height": 120,
-   "text": "# yol-haritasi\n█████████████████░░░ %87\n188 / 214 iş bitti"
+   "text": "# yol-haritasi\n██████████████████░░ %88\n189 / 214 iş bitti"
   },
   {
    "id": "buradasin",
@@ -35,7 +35,7 @@
    "y": 200,
    "width": 320,
    "height": 90,
-   "text": "## Diğer\n█████████░ %87 (188/214)",
+   "text": "## Diğer\n█████████░ %88 (189/214)",
    "color": "5"
   },
   {
@@ -155,7 +155,7 @@
    "y": 1604,
    "width": 320,
    "height": 118,
-   "text": "**Plan yürütücü 4**\n████████░░ %75 (6/8)\nKüçük madde (tahmini 1–3 araç) zincire gitmesin: paket yürü…",
+   "text": "**Plan yürütücü 4**\n█████████░ %87 (7/8)\nkos paketi proje kökünü taşımıyor: alt ajan orkestratör dep…",
    "color": "3"
   },
   {

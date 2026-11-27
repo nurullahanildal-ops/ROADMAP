@@ -39,13 +39,13 @@ Amaç: Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar dur
     - oneri:: kur + eski kopyaları yenile
     - karar:: [[K-0017 Kullanıcı düzeyine kurulum kur_kullanici.py çalışt]]
     - kanit:: ölçüm: 10 madde oturum dökümünden (elle = kart + alt ajan dökümü, zincir = Agent çağrısı + dönüş), toplam 1 003 355 → 85 257 bayt (11,8 kat), ortanca 59 805 → 7 631; küçük maddede kazanç yok; TASARIM §26 Ölçüm
-    - bulunan:: 0/1
+    - bulunan:: 1/1
   - [x] **1i** Uçtan uca: boş örnek projede kurulumdan plan sonuna zincir, kişi gözetiminde (kişi: …) [id:: mot-kos-1i] ^mot-kos-1i
     - kaynak:: [[F-0003 Plan yürütücü tüm projeyi alt ajan zinciriyle başt]]
     - soru:: MOT-KOS-1i uçtan uca zincir (boş örnek projede kurulumdan plan sonuna) kişi gözetiminde yapılacak. Ne zaman başlatalım ve gözetimde sen ne yapacaksın (her adımı onaylamak mı, yalnız sonucu izlemek mi)?
     - karar:: K-0069
     - kanit:: kişi: ONAY 3 kapat · test 17/17 (yh-ornek) · ölçüm: 7 alt ajan, 7 madde, gerçek TEKRAR 0, bulgu 7 madde
-    - bulunan:: 0/7
+    - bulunan:: 6/7
 - [-] **2** kos: baglam.json /clear sonrası eski oturumdan kalıyor; SessionStart sıfırlasın ya da kos oturum kimliğini denetlesin [id:: mot-kos-2] ^mot-kos-2
   - bulundu:: [[Plan yürütücü#^mot-kos-1h|MOT-KOS-1h]]
   - iptal:: MOT-KOS-3 ile aynı sorun (baglam.json /clear sonrası kalıyor)
@@ -54,26 +54,33 @@ Amaç: Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar dur
   - dosyalar:: motor/yolharitasi/devir.py,motor/yolharitasi/kanca.py
   - bulundu:: [[Başlangıç hattı#^mot-bas-1l|MOT-BAS-1l]]
   - kanit:: test 421/421 (+SessionStart sıfırlama testi, etiketsiz baglam.json testi), ruff+mypy temiz; dosya: motor/yolharitasi/kanca.py, devir.py
-- [/] **4** yh-isci alt ajan tipi: sözleşme sistem isteminde, Agent istemi yalnız paket (~600 bayt) [id:: mot-kos-4] ^mot-kos-4
+- [x] **4** yh-isci alt ajan tipi: sözleşme sistem isteminde, Agent istemi yalnız paket (~600 bayt) [id:: mot-kos-4] ^mot-kos-4
   - kabul:: .claude/agents/yh-isci.md (kişi onayladı 2026-11-26); /yh-kos ve kos.md bunu kullanır; deneme: bir madde bu tiple kapanır
   - dosyalar:: .claude/agents/yh-isci.md,commands/yh-kos.md,skills/yh/reference/kos.md
   - soru:: MOT-KOS-4 kişi onayı bekliyor (kapı: korunan yol (.claude/agents/yh-isci.md)); verilirse maddeye `onay:: kisi` yazılır
   - sorun:: [[S-0002 MOT-KOS-4 kişi onayı bekliyor (kapı korunan yol (.]]
   - karar:: [[K-0026 MOT-KOS-4 kişi onayı bekliyor (kapı korunan yol (.]]
   - onay:: kisi
-- [ ] **5** Orkestratör hafif modelde: /yh-kos komutu sonnet ile koşar, işi alt ajanlar yapar [id:: mot-kos-5] ^mot-kos-5
+  - kanit:: deneme: madde yh-isci tipiyle kapandı (Agent subagent_type yh-isci, opus/high) / dosya: .claude/agents/yh-isci.md, commands/yh-kos.md, skills/yh/reference/kos.md / test 422/422 ruff mypy temiz
+- [x] **5** Orkestratör hafif modelde: /yh-kos komutu sonnet ile koşar, işi alt ajanlar yapar [id:: mot-kos-5] ^mot-kos-5
   - kabul:: commands/yh-kos.md frontmatter model; bir zincir turu sonnet ile TAMAM
   - dosyalar:: commands/yh-kos.md
-- [ ] **6** Alt ajan çıkışı tek satır; kanıt motorda (yh bitti), kaydet özeti kısalır [id:: mot-kos-6] ^mot-kos-6
+  - kanit:: dosya: commands/yh-kos.md frontmatter'da 'model: sonnet' var (git diff dogrulandi); test 422/422 OK; bu tur sonnet alt ajanla kosuldu
+- [x] **6** Alt ajan çıkışı tek satır; kanıt motorda (yh bitti), kaydet özeti kısalır [id:: mot-kos-6] ^mot-kos-6
   - kabul:: sözleşme tek satır; kos kaydet testleri geçer
   - dosyalar:: skills/yh/reference/kos.md,motor/yolharitasi/kos.py
-- [ ] **7** Küçük maddeleri grupla: aynı alan + aynı model/efor + küçük boyut 2-3 madde tek alt ajana [id:: mot-kos-7] ^mot-kos-7
+  - kanit:: test 422/422 geçti, ruff + mypy temiz; SOZLESME ve kos.md çıkış tek satır, OZET_SINIRI=160, _ozet son satır; dosya: motor/yolharitasi/kos.py, skills/yh/reference/kos.md
+- [x] **7** Küçük maddeleri grupla: aynı alan + aynı model/efor + küçük boyut 2-3 madde tek alt ajana [id:: mot-kos-7] ^mot-kos-7
   - kabul:: kos sonraki çoklu paket verir; her madde ayrı kanıtla kapanır; testli
   - dosyalar:: motor/yolharitasi/kos.py
-- [ ] **8** Kişi yokken onay: context-mode Agent istemini değiştiriyor, auto mod ilk çağrıyı onaylamıyor. Yerel eklenti yaması ([ctx:atla]) eklenti güncellemesinde kaybolur; yh saglik denetlesin [id:: mot-kos-8] ^mot-kos-8
+  - kanit:: test 424/424 (yeni: test_grupla_* 2); ruff + mypy temiz; dosya: motor/yolharitasi/kos.py
+  - bulunan:: 1/1
+- [x] **8** Kişi yokken onay: context-mode Agent istemini değiştiriyor, auto mod ilk çağrıyı onaylamıyor. Yerel eklenti yaması ([ctx:atla]) eklenti güncellemesinde kaybolur; yh saglik denetlesin [id:: mot-kos-8] ^mot-kos-8
   - kabul:: saglik yamanın yokluğunu uyarı olarak bildirir; testli
   - dosyalar:: motor/yolharitasi/saglik.py
-- [ ] **9** Bağlam ölçümü abartılı: Stop kancası transcript JSONL baytını (meta + kanca yükü dahil) bağlam sayıyor; ince orkestratör %86 görünüp erken DUR alıyor [id:: mot-kos-9] ^mot-kos-9
+  - kanit:: saglik.ctx_yamasi(): context-mode routing.mjs'te [ctx:atla] yoksa uyarı; eklenti yoksa sessiz; saglik()e bağlı. test_eklenti.test_ctx_yamasi_denetimi; test 430/430, ruff+mypy temiz
+- [x] **9** Bağlam ölçümü abartılı: Stop kancası transcript JSONL baytını (meta + kanca yükü dahil) bağlam sayıyor; ince orkestratör %86 görünüp erken DUR alıyor [id:: mot-kos-9] ^mot-kos-9
   - kabul:: ölçüm son assistant iletisinin usage (input + cache) tokenından; testli
   - dosyalar:: motor/yolharitasi/katman.py,motor/yolharitasi/kanca.py
   - bulundu:: [[Başlangıç hattı#^mot-bas-1m|MOT-BAS-1m]]
+  - kanit:: test 2/2 tests.test_eklenti+test_kanca: bağlam son assistant usage'tan, 1.5MB transcript %10; ruff+mypy temiz
