@@ -10,7 +10,7 @@ from contextlib import redirect_stdout
 from pathlib import Path
 from unittest import mock
 
-from yolharitasi import cli, hat
+from yolharitasi import bulgular, cli, hat, sira
 from yolharitasi.ayar import yukle
 from yolharitasi.harita import Harita
 from yolharitasi.hata import YhHata
@@ -47,8 +47,10 @@ class UctanUcaTesti(unittest.TestCase):
     def harita(self) -> Harita:
         return Harita.yukle(yukle(self.kok))
 
-    def asama(self, ad: str) -> str:
-        return next(str(m.kod) for m in self.harita().maddeler.values() if m.deger("asama") == ad)
+    def asama(self, ad: str, son: bool = False) -> str:
+        """Aşamanın kodu; `son`: en son kurulan hattınki (sonradan gelen dalın kısa hattı)."""
+        kodlar = [str(m.kod) for m in self.harita().maddeler.values() if m.deger("asama") == ad]
+        return kodlar[-1] if son else kodlar[0]
 
     def etkin(self, kod: str) -> str:
         h = self.harita()
@@ -214,14 +216,166 @@ class UctanUcaTesti(unittest.TestCase):
             self.yh("bitti", a, "--kanit", "kişi: plan tamam")
         with self.assertRaisesRegex(YhHata, "kod kapısı"):
             self.yh("basla", kod_maddesi)
-        self.yh("ayarla", a, "onay", "kişi 2026-11-26", "--neden", "kişi planı onayladı")
-        self.yh("basla", a)
-        self.yh("bitti", a, "--kanit", "kişi: plan kapanışı onaylandı")
+        self.assertIn("yh kapsam: boş", self.yh("hat", "kapanis"))
+        self.assertIn("[?] onay sorusu kişiye", self.yh("hat", "kapanis", "sor"))
+        with self.assertRaisesRegex(YhHata, "kod kapısı"):
+            self.yh("basla", kod_maddesi)
+        self.yh("cevap", a, "onayla")
+        self.assertIn("kod kapısı AÇIK", self.yh("hat", "kapanis", "uygula"))
         self.assertIn("kod kapısı: AÇIK", self.yh("hat", "durum"))
         self.assertEqual(sirala(self.harita())[0].id, iskelet.id, "ilk kod işi test iskeleti")
         self.assertIn(f"[/] {kod_maddesi}", self.yh("basla", kod_maddesi))
         self.yh("bitti", kod_maddesi, "--kanit", "test 1/1")
         self.assertIn("SONRAKİ ADIM", self.yh("devir"))
+        self.sonradan_dal()
+
+    def sonradan_dal(self) -> None:
+        """13. Sonradan gelen ana dal (MOT-BAS-1p): kod başladıktan sonra açılan dalda kısa hat bitmeden kod yok."""
+        self.yh("alan", "UI-AYR", "Ayar ekranı", "--kategori", "UI", "--amac", "ses ayarları")
+        ust = self.yh("ekle", "UI-AYR", "Ayar ekranı temeli").split()[1]
+        yeni = self.yh("ekle", "-", "ayar kaydı", "--ust", ust).split()[1]
+        with self.assertRaisesRegex(YhHata, "yeni dal UI-AYR planı yok"):
+            self.yh("basla", yeni)
+        self.assertNotIn(yeni, [m.kod for m in sirala(self.harita())], "imleç yeni dalı önermez")
+        self.assertIn("yeni dal, planı yok (kodu bekler): UI-AYR", self.yh("hat", "durum"))
+        with self.assertRaisesRegex(YhHata, "kod başladı"):
+            self.yh("hat", "kur", "--alan", "YON-HAT")
+        with self.assertRaisesRegex(YhHata, "dal zaten planda: BE-SES"):
+            self.yh("hat", "kur", "--alan", "YON-HAT", "--dal", "BE-SES")
+        self.assertIn("3 aşama (kısa hat", self.yh("hat", "kur", "--alan", "YON-HAT", "--dal", "UI-AYR"))
+        with self.assertRaisesRegex(YhHata, "UI-AYR dalı planı bitmedi"):
+            self.yh("basla", yeni)
+        eski = self.yh("ekle", "BE-SES", "kayıt biçimi").split()[1]
+        self.assertIn(f"[/] {eski}", self.yh("basla", eski), "planlı dala sonradan eklenen madde kod sürer")
+        self.yh("bitti", eski, "--kanit", "test 1/1")
+
+        dallar, maddeler, kapanis = (self.asama(ad, son=True) for ad in ("dallar", "maddeler", "kapanis"))
+        self.yh("basla", dallar)
+        with self.assertRaisesRegex(YhHata, "yalnız kendi dalını"):
+            self.yh("hat", "dallar", "ekle", "Bulut", "--kod", "BE-BLT")
+        self.yh("hat", "dallar", "ekle", "Ayar ekranı", "--kod", "UI-AYR", "--amac", "ses ayarları")
+        self.yh("hat", "dallar", "sor")
+        self.yh("cevap", dallar, "onayla")
+        self.assertIn("1 alan (UI-AYR)", self.yh("hat", "dallar", "uygula"))
+        self.yh("basla", maddeler)
+        self.assertIn("1 dal sıraya girdi: UI-AYR", self.yh("hat", "maddeler", "ac").splitlines()[0])
+        sira = next(c for c in self.harita().madde(maddeler).cocuklar if c.deger("altdal") == "UI-AYR")
+        self.yh("hat", "maddeler", "sor")
+        self.yh("cevap", str(sira.kod), "onayla")
+        self.yh("hat", "maddeler", "kapat", "--acma")
+        with self.assertRaisesRegex(YhHata, "UI-AYR dalı planı bitmedi"):
+            self.yh("basla", yeni)
+        self.assertIn("[?] onay sorusu kişiye: 1 açık madde, 1 alan", self.yh("hat", "kapanis", "sor"))
+        self.yh("cevap", kapanis, "onayla")
+        self.assertIn("kod kapısı AÇIK", self.yh("hat", "kapanis", "uygula"))
+        self.assertIn(f"[/] {yeni}", self.yh("basla", yeni), "kısa hat bitince yeni dal kod sürer")
+        self.assertIn("sonradan gelen dal: yh hat kur --alan YON-HAT --dal KAT-ALAN", self.yh("hat", "durum"))
+
+    def yaz(self, goreli: str, metin: str = "x = 1\n") -> None:
+        y = self.kok / goreli
+        y.parent.mkdir(parents=True, exist_ok=True)
+        y.write_text(metin, encoding="utf-8", newline="\n")
+
+    def denetim(self, tur: str) -> list:
+        return [m for m in self.harita().maddeler.values() if str(m.deger("ice") or "").startswith(f"denetim:{tur}:")]
+
+    def test_yarim_projede_uc_soru_maddelere_doner(self) -> None:
+        """MOT-BAS-10e (F-0006): yarım projede ağaca dök → 3 soru (mimari, backend, yapı) → bulgular madde / tek soru;
+        boşluk analizi (2e) denetimden sonra gelir."""
+        # Örnek yarım proje: api ↔ cekirdek döngüsü, tanrı modül, Flask uç noktası boş except'li, kökte dağınık kod.
+        self.yaz("requirements.txt", "flask>=3\n")
+        self.yaz("cekirdek/__init__.py", "")
+        self.yaz("cekirdek/ortak.py", "X = 1\n" * 900)
+        self.yaz("cekirdek/is.py", "from api import uc\nfrom cekirdek import ortak\n")
+        self.yaz("api/__init__.py", "")
+        self.yaz(
+            "api/uc.py",
+            "from flask import Flask\nfrom cekirdek import ortak\n\napp = Flask(__name__)\n\n\n"
+            "@app.get('/not/<int:nid>')\ndef oku(nid):\n    try:\n        return str(ortak.X + nid)\n"
+            "    except Exception:\n        pass\n",
+        )
+        for i in range(4):
+            self.yaz(f"arayuz/e{i}.py", "from cekirdek import ortak\nfrom api import uc\n")
+        for i in range(5):
+            self.yaz(f"modul{i}.py")
+        self.yh("init", "--ad", "Not servisi", "--kod", "NOTS")
+        ayar_yolu = self.kok / ".yolharitasi.toml"
+        ayar_yolu.write_text(ayar_yolu.read_text(encoding="utf-8") + '\n[arastirma]\nag = "kapali"\n', encoding="utf-8")
+
+        # 2d: var olanı ağaca dök; sıradaki adım boşluk analizi değil, mimari denetim (F-0006 sırası).
+        agac = self.yh("yarim", "agac", "--uygula")
+        self.assertIn("sıradaki: mimari denetim, 3 soru", agac)
+        self.assertLess(agac.index("mimari denetim"), agac.index("boşluk analizi (MOT-BAS-2e)"), "2e denetimden sonra")
+        self.yh("alan", "YON-DEN", "Mimari denetim", "--kategori", "YON", "--amac", "yarım projede 3 soru")
+        dugum = self.yh("ekle", "YON-DEN", "Mimari denetim: 3 soru").split()[1]
+        self.assertIn(f"[/] {dugum}", self.yh("basla", dugum))
+
+        # Soru 1: amaç ↔ mimari. Amaç kararı, mimari kartı, gerekçeli öneri (menü değil), kart kanıtlı.
+        with self.assertRaisesRegex(YhHata, "amaç yok"):
+            self.yh("yarim", "mimari", "--fikir")
+        self.yh("karar", "Proje ne için?", "--cevap", "Notları ağ üzerinden okuyan küçük servis", "--konu", "amac")
+        self.assertIn("döngü", self.yh("yarim", "mimari", "--fikir"))
+        kart = next((self.kok / "yol-haritasi" / "fikirler").glob("F-0001*.md"))
+        metin = kart.read_text(encoding="utf-8")
+        for eski, yeni in KART.items():
+            if eski == "## Seçilen yol\n":
+                yeni = (
+                    "## Seçilen yol\n\ncevap: kısmen · kanıt: api ↔ cekirdek döngüsü · öneri: api yalnız çekirdeği"
+                    " çağırır, çekirdek api'yi bilmez\n"
+                )
+            metin = metin.replace(eski, yeni, 1)
+        metin = metin.replace("|---|---|---|---|---|---|---|---|\n", "|---|---|---|---|---|---|---|---|\n" + DEPOLAR, 1)
+        kart.write_text(metin, encoding="utf-8", newline="\n")
+        self.assertIn("F-0001: kanitli", self.yh("fikir", "dogrula", "F-0001"))
+
+        # Soru 2: backend. Soru 3: dosya yapısı. İkisi de bulguyu `bulundu:: <düğüm>` madde yazar.
+        self.assertIn("boş", self.yh("yarim", "backend"))
+        self.yh("yarim", "backend", "--uygula", "--dugum", dugum)
+        self.yh("yarim", "yapi", "--uygula", "--dugum", dugum)
+
+        # Bulgular: üç sorunun bulguları haritada; küçük doğrudan madde, büyük kisi:: karar + tek soru.
+        cikti = self.yh("yarim", "bulgular", "--dugum", dugum, "--uygula", "--oneri", "hepsi")
+        self.assertIn("soru kişiye", cikti)
+        self.assertNotIn("sıradaki: boşluk analizi", cikti, "kişide soru varken boşluk analizine geçilmez")
+        h = self.harita()
+        dm = h.madde(dugum)
+        for tur in ("mimari", "backend", "yapi"):
+            maddeler = self.denetim(tur)
+            self.assertTrue(maddeler, f"{tur} sorusu maddeye döndü")
+            self.assertTrue(all(m.deger("bulundu") == dm.id for m in maddeler), tur)
+        basliklar = {m.baslik: m for t in ("mimari", "backend", "yapi") for m in self.denetim(t)}
+        dongu = next(m for b, m in basliklar.items() if b.startswith("Dallar arası döngü"))
+        oneri = next(m for b, m in basliklar.items() if b.startswith("Mimari öneri"))
+        dagınık = next(m for b, m in basliklar.items() if b.startswith("Kod kökte dağınık"))
+        buyukler = [dongu, oneri, dagınık]
+        for m in buyukler:
+            self.assertEqual(m.deger("kisi"), "karar", m.baslik)
+            self.assertEqual(sira.kapi(h, m), "kapı: kişi (karar)", "büyük onaysız sıraya girmez")
+        kucuk = [m for m in basliklar.values() if m.deger("kisi") is None]
+        self.assertTrue(any(b.startswith("Tanrı modül adayı") for b in (m.baslik for m in kucuk)), "küçük: doğrudan madde")
+        self.assertTrue(any(m.baslik == "README yok" for m in kucuk))
+        km = bulgular.karar_maddesi(h, dm.id)
+        self.assertEqual(km.kutu, "?")
+        for m in buyukler:
+            self.assertIn(m.kod, km.deger("soru"), "bütün büyükler tek soruda")
+        self.assertEqual(sum(1 for m in h.maddeler.values() if m.kutu == "?" and m.deger("bulundu") == dm.id), 1)
+        self.assertNotIn(km.kod, [str(m.kod) for m in sirala(h)], "karar maddesi sürücüye iş olmaz")
+
+        # Kişi tek turda cevaplar; onaylanan büyükler sıraya girer, sonra boşluk analizi.
+        self.yh("cevap", km.kod, "hepsi")
+        onay = self.yh("yarim", "bulgular", "--onay", "--dugum", dugum)
+        self.assertIn(f"{len(buyukler)} onay", onay)
+        self.assertIn("sıradaki: boşluk analizi (MOT-BAS-2e)", onay)
+        h = self.harita()
+        for m in buyukler:
+            self.assertTrue(sira.onayli(h.madde(m.id)), m.baslik)
+            self.assertNotEqual(sira.kapi(h, h.madde(m.id)), "kapı: kişi (karar)")
+        self.assertEqual(h.madde(km.id).kutu, "x")
+        tekrar = self.yh("yarim", "bulgular", "--dugum", dugum, "--uygula")
+        self.assertIn("Yazıldı: 0 madde, 0 büyük", tekrar, "yeniden çalışınca eklemez")
+        self.assertIn("sıradaki: boşluk analizi (MOT-BAS-2e)", tekrar)
+        self.assertIn("dogrula: temiz", self.yh("dogrula"))
+        self.yh("bitti", dugum, "--kanit", "kişi: 3 soru maddelere döndü, karar onaylandı")
 
 
 if __name__ == "__main__":

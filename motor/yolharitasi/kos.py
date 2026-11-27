@@ -18,7 +18,7 @@ import time
 from collections.abc import Callable, Iterator
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 from .ayar import Ayar
 from .bicim import BITMIS, Madde
@@ -71,8 +71,13 @@ def _limit_bul(o: object, bulunan: Limitler) -> None:
                 "utilization": float(u) * 100 if u <= 1 else float(u),
                 "resetsAt": _zaman(o.get("resetsAt", o.get("resets_at"))),
             }
-        for v in o.values():
-            _limit_bul(v, bulunan)
+        for k, v in o.items():
+            if (
+                k in LIMIT_ADI and isinstance(v, dict) and "type" not in v and "rateLimitType" not in v
+            ):  # unifiedWindows: {five_hour: {…}}
+                _limit_bul({**v, "rateLimitType": k}, bulunan)
+            else:
+                _limit_bul(v, bulunan)
     elif isinstance(o, list):
         for v in o:
             _limit_bul(v, bulunan)
@@ -100,7 +105,12 @@ VARSAYILAN_HESAP = ".claude"
 def hesap_etiketi() -> str:
     """Limit kaydının hesabı: claude'a verilen `CLAUDE_CONFIG_DIR` dizin adı (yoksa `.claude`). E-posta yazılmaz."""
     d = os.environ.get("CLAUDE_CONFIG_DIR")
-    return (Path(d).name if d else "") or VARSAYILAN_HESAP
+    return _etiket(Path(d).name if d else "")
+
+
+def _etiket(ad: str) -> str:
+    """Dizin adı -> etiket: `.claude` olduğu gibi, `.claude-<kişi>-ikinci` gibi adlar `.claude-ikinci` (kişi adı kayda girmez)."""
+    return f".claude-{ad.rsplit('-', 1)[1]}" if "-" in ad else ad or VARSAYILAN_HESAP
 
 
 def _limit_dosyasi(ayar: Ayar) -> dict[str, Limitler]:
@@ -122,19 +132,51 @@ def _limit_oku(ayar: Ayar) -> Limitler:
     return _limit_dosyasi(ayar).get(hesap_etiketi(), {})
 
 
-def limit_yaz(ayar: Ayar, yeni: Limitler, simdi: float) -> None:
+def limit_yaz(ayar: Ayar, yeni: Limitler, simdi: float, etiket: str = "") -> None:
     """`_durum/limit.json`: hesap başına son bilinen değerler (yeni olay o hesabın eskisinin üstüne yazar)."""
     if not yeni:
         return
     yol = ayar.durum_dizini / "limit.json"
     yol.parent.mkdir(parents=True, exist_ok=True)
     tum = _limit_dosyasi(ayar)
-    et = hesap_etiketi()
+    et = etiket or hesap_etiketi()
     tum[et] = {**tum.get(et, {}), **yeni}
     hesaplar: dict[str, dict[str, object]] = {k: {"limitler": v} for k, v in tum.items()}
     hesaplar[et]["okundu"] = simdi
     veri = {"okundu": simdi, "hesaplar": hesaplar}
     yol.write_text(json.dumps(veri, indent=1) + "\n", encoding="utf-8", newline="\n")
+
+
+def limit_tazele(ayar: Ayar, simdi: float, calistir: Callable[[Path | None], str] | None = None) -> dict[str, Limitler]:
+    """Her hesabın limitini tek küçük `claude -p` çağrısıyla okuyup `limit.json`a yazar (hesap başına). `[kos] hesaplar`
+    yoksa girişli tüm `~/.claude*` hesapları. Okunamayan hesap atlanır, eski kayıt kalır. kanca sohbet başına çağırır."""
+    uygun, _ = hesap_dizinleri(ayar)
+    if not uygun and not isinstance(ayar.ham.get("kos", {}).get("hesaplar"), list):
+        uygun = sorted(p.parent for p in Path.home().glob(".claude*/.credentials.json"))  # ayar yoksa girişli tüm hesaplar
+    bulunan: dict[str, Limitler] = {}
+    for d in cast("list[Path | None]", uygun) or [None]:
+        try:
+            cikti = (calistir or (lambda x: _limit_sorgu(ayar, x)))(d)
+        except (OSError, subprocess.SubprocessError):
+            continue
+        yeni = limit_ayikla(cikti)
+        if yeni:
+            et = _etiket(d.name if d else "")
+            limit_yaz(ayar, yeni, simdi, et)
+            bulunan[et] = yeni
+    return bulunan
+
+
+def _limit_sorgu(ayar: Ayar, hesap: Path | None) -> str:
+    ortam = {k: v for k, v in os.environ.items() if k != "YH_KOS_SURUCU"}
+    ortam["YH_KOS_SURUCU"] = "1"  # bu alt oturumun kancaları ana sohbet kaydına karışmasın
+    if hesap is not None:
+        ortam["CLAUDE_CONFIG_DIR"] = str(hesap)
+    komut = [*claude_komutu(ayar), "-p", "--output-format", "stream-json", "--verbose", "--model", "haiku", "--tools", ""]
+    r = subprocess.run(  # noqa: S603
+        komut, input=".", capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=90, env=ortam, cwd=ayar.kok
+    )
+    return r.stdout
 
 
 def limit_doldu(ayar: Ayar, simdi: float) -> tuple[str, float | None] | None:
@@ -210,6 +252,7 @@ def yurut(ayar: Ayar, kimlik: str, oturum: str) -> str:
 
 def _kaynak_baglari(h: Harita, m: Madde) -> list[str]:
     """Maddenin `kaynak::` bağları; yoksa atanınki; o da yoksa alan notunun ortak kaynağı."""
+
     def baglar(x: Madde) -> list[str]:
         v = x.alanlar.get("kaynak", []) or ([x.alan.on_str("kaynak")] if x.alan.on_str("kaynak") else [])
         return [b for s in v for b in re.findall(r"\[\[([^\]]+)\]\]", s)]
@@ -377,7 +420,7 @@ def paket(ayar: Ayar, h: Harita, m: Madde, oturum: str = "") -> str:
     for d in dersler(ayar, dosyalar(m)):
         st.append(f"ders: {d}")
     st += [f"bağlam {x}" for x in baglam(ayar, h, m)]
-    tarif =ayar.ham.get("tarif", {})
+    tarif = ayar.ham.get("tarif", {})
     if tarif:
         st.append("komutlar: " + " · ".join(f"{k}: {v}" for k, v in tarif.items()))
     n = denemeler(ayar, m.id)
@@ -970,7 +1013,7 @@ def claude_calistir(ayar: Ayar, istem: str, model: str, efor: str) -> tuple[int,
     komut = [*claude_komutu(ayar), "-p", "--output-format", "stream-json", "--verbose", "--model", model, "--effort", efor]
     komut += ["--permission-mode", kip]
     komut += hafif_bayraklari(ayar)
-    sn =int(ayar.ham.get("kos", {}).get("oturum_sn", 3600))
+    sn = int(ayar.ham.get("kos", {}).get("oturum_sn", 3600))
     ortam = dict(os.environ)
     if (hesap := hesap_sec(ayar)) is not None:
         ortam["CLAUDE_CONFIG_DIR"] = str(hesap)

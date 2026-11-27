@@ -1,0 +1,11 @@
+# Yerel bağlayıcı örneği. Motor projeyi tanımaz; proje bu satırları kendi .yolharitasi.toml'una ekler.
+# Proje kendi dosya katmanını bir komutla bağlar (TASARIM §10): yh "yayinla" ve "ara" alt komutlarını bu komuta geçirir.
+
+[dosya]
+motor = "komut"
+komut = ["py", "-3.12", "-m", "projem.dosya"]   # projem.dosya: projenin kendi modülü
+
+# Uyum taraması (`yh saglik`): CLAUDE.md'den skill'e taşınacak bölümler, bölüm no = açıklama.
+[uyarla.tasinacak]
+"2" = "ilerleme defteri: işlem kısmı skill'e (`yh`); defter biçimi CLAUDE.md'de kalır"
+"4" = "açılış listesinin 'sıradaki iş' kısmı → `/yh` (SessionStart kancası)"

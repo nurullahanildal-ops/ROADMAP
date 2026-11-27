@@ -76,8 +76,7 @@ def paket(ayar: Ayar, h: Harita, bulgular: list[dict[str, Any]] | None = None) -
     def kur(n_yuk: int, n_bul: int, kesim: int) -> str:
         parcalar = [f"## Amaç\n{amac}"]
         parcalar.append(
-            "## Yük taşıyan seçim\n"
-            + "\n".join(f"- {a['id']} ({a['tur']}): {_kes(a['metin'], kesim)}" for a in yuk[:n_yuk])
+            "## Yük taşıyan seçim\n" + "\n".join(f"- {a['id']} ({a['tur']}): {_kes(a['metin'], kesim)}" for a in yuk[:n_yuk])
         )
         parcalar.append(
             "## Motor bulguları\n"
@@ -115,8 +114,7 @@ def ajan_istemi(paket_metni: str) -> str:
         "Sen bağımsız bir denetçisin. Yalnız aşağıdaki paketi bil; projeyi sana savunan yok.\n"
         "Üç mercekle (amac, on-olum, varsayim) yanlış kararı ve yanıltıcı belgeyi ara. Dosya yazma, soru sorma.\n"
         'Çıktı yalnız JSON liste: [{"mercek": "...", "onem": "KRİTİK|YÜKSEK|ORTA|DÜŞÜK", "ozet": "...", '
-        '"kanit": "dosya:satır", "oneri": "..."}]. Kanıtı (dosya:satır) olmayan bulgu atılır. Bulgu yoksa [].\n\n'
-        + paket_metni
+        '"kanit": "dosya:satır", "oneri": "..."}]. Kanıtı (dosya:satır) olmayan bulgu atılır. Bulgu yoksa [].\n\n' + paket_metni
     )
 
 
@@ -170,9 +168,7 @@ def suz(ayar: Ayar, ham: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], li
     return kabul, dusen
 
 
-def incele(
-    ayar: Ayar, ham: list[dict[str, Any]], ikinci_tur: list[dict[str, Any]] | None = None
-) -> dict[str, Any]:
+def incele(ayar: Ayar, ham: list[dict[str, Any]], ikinci_tur: list[dict[str, Any]] | None = None) -> dict[str, Any]:
     """Ajan bulgularını süz. Süzülmüş sıfır bulgu ve ikinci tur verilmemişse `yeniden_bak` işareti döner (bir kez)."""
     kabul, dusen = suz(ayar, ham)
     yeniden = False

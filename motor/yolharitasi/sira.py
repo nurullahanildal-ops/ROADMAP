@@ -87,11 +87,40 @@ def dalda_mi(h: Harita, m: Madde, dallar: list[str]) -> bool:
     return bool(kodlar & set(dallar))
 
 
+def plan_dallari(h: Harita, k: Madde) -> list[str]:
+    """Kapanmış kapının planladığı dallar (MOT-BAS-1p): aynı hattın `dallar` aşamasında onaylanan ana dallar + `maddeler`
+    aşamasında onaylanan alt dal ağaçları; ikisi de yoksa kapının `dal::` listesi. Boş liste: plan bilinmiyor."""
+    kodlar: list[str] = []
+    for c in k.ust.cocuklar if k.ust is not None else []:
+        alan = {"dallar": "anadal", "maddeler": "altdal"}.get(str(c.deger("asama") or ""), "")
+        for x in c.cocuklar if alan else []:
+            kod = str(x.deger(alan) or "").upper()
+            if kod and h.etkin(x) == "x" and kod not in kodlar:
+                kodlar.append(kod)
+    return kodlar or dal_listesi(k)
+
+
+def baslangic_plani(h: Harita) -> list[str]:
+    """Kod başladıysa planlı dallar: bütün projenin (dalsız) hattı onayla kapandı ve planı biliniyor; sonuç kapanmış her
+    hattın planı + hat alanları. Kod başlamadıysa, yalnız dal hatları kapandıysa (yarım proje, MOT-BAS-2h) ya da plan
+    bilinmiyorsa boş: yeni dal kapısı uygulanmaz."""
+    kapanan = [k for k in h.maddeler.values() if k.deger("kapi") == "kod" and h.etkin(k) == "x"]
+    if not any(not dal_listesi(k) and plan_dallari(h, k) for k in kapanan):
+        return []
+    plan: list[str] = []
+    for k in kapanan:
+        plan += [p for p in [*plan_dallari(h, k), (k.alan.kod or "").upper()] if p and p not in plan]
+    return plan
+
+
 def kod_kapisi(h: Harita, m: Madde) -> str | None:
     """Başlangıç hattı (hat.py): `kapi:: kod` bitmeden hat dışındaki madde başlamaz.
 
     Dal başına kapı (MOT-BAS-2h): `dal::` verilen kapı yalnız o kategori / alanlara uygulanır; planı tam dalda kod sürer,
     eksik dalda bekler. Birden çok hat olabilir; maddeyi kapsayan her açık kapı bekletir.
+
+    Sonradan gelen ana dal (MOT-BAS-1p): kod başladıysa (`baslangic_plani`) ve maddenin alanı hiçbir hattın planında yoksa
+    madde bekler: o dal için kısa hat (`yh hat kur --dal`) kurulup kapanana kadar o dalda kod yok.
     """
     if any(x.deger("hat") or x.deger("asama") for x in [m, *h.atalar(m)]):
         return None
@@ -103,7 +132,21 @@ def kod_kapisi(h: Harita, m: Madde) -> str | None:
             continue
         yer = f"{', '.join(dallar)} dalı " if dallar else ""
         return f"kod kapısı: {yer}planı bitmedi ({k.kod})"
+    kod = (m.alan.kod or "").upper()
+    plan = baslangic_plani(h) if kod else []
+    if plan and not dalda_mi(h, m, plan):
+        return f"kod kapısı: yeni dal {kod} planı yok (yh hat kur --alan <KAT-ALAN> --dal {kod})"
     return None
+
+
+def plansiz_dallar(h: Harita) -> list[str]:
+    """Kod başladıktan sonra açılan, hiçbir hattın planında olmayan dallar (açık maddesi olan alan kodları, sırayla)."""
+    kodlar: list[str] = []
+    for m in h.maddeler.values():
+        kod = (m.alan.kod or "").upper()
+        if m.yaprak and kod not in kodlar and h.etkin(m) not in BITMIS and "yeni dal" in (kod_kapisi(h, m) or ""):
+            kodlar.append(kod)
+    return kodlar
 
 
 def bekleme_nedeni(h: Harita, m: Madde, otomatik: bool = False, kapilar: bool = True) -> str | None:

@@ -24,5 +24,8 @@ Komut: `py -3.12 <bu skill'in iki üst klasörü>/yh.py …`
    Plan yürütücü: `/yh-kos` kullanıcı düzeyinde varsa (`kur_kullanici.py`) projeye bir şey yazılmaz. Proje bazlı istenirse
    (kişi onayı; `.claude/` korunan yol) depodaki `commands/yh-kos.md` projenin `.claude/commands/` klasörüne kopyalanır; var olan
    dosyaya dokunulmaz.
+   Ağaç görünümü eklentisi: `yh kur --eklenti` ne yazılacağını gösterir; kişi onaylarsa `yh kur --eklenti --onay`
+   `eklenti/yh-agac` dosyalarını `<kasa>/.obsidian/plugins/yh-agac/` altına kopyalar. Var olan dosyaya dokunmaz, ikinci
+   kurulum boştur; eklentiyi Obsidian'da açmak kişinin işidir.
 4. **Yarım proje:** açık dallar ve commit'lenmemiş işler `[/]` maddelere bağlanır; ilk kart kaldığımız yerden başlar.
 5. **Taban:** `yh taban --onay` testleri bir kez çalıştırır; yalnız kişinin onayıyla.

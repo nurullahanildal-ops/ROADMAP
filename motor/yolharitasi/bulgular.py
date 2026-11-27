@@ -30,6 +30,7 @@ from .metin import sade
 ANAHTAR_ON = "denetim:mimari:"
 KARAR_ON = "denetim:karar:"
 KANIT_SINIR = 3
+BOSLUK = "boşluk analizi (MOT-BAS-2e), denetim bitince"  # F-0006: 2e denetimden sonra
 SECENEKLER = ["hepsi", "hiçbiri", "yalnız şu kodlar: …"]
 HEPSI = frozenset({"hepsi", "tamami", "tumu", "onayla", "onay", "evet", "tamam", "olur"})
 HICBIRI = frozenset({"hicbiri", "hayir", "red", "reddet", "yok"})
@@ -388,7 +389,7 @@ def onay(ayar: Ayar, dugum: str) -> str:
     islem.bitti(ayar, km.id, f"kişi: {kid} · {len(secilen)} onay, {len(liste) - len(secilen)} iptal")
     olay.yaz(ayar.durum_dizini, "yarim_bulgular_onay", dugum=dm.id, karar=kid, onay=len(secilen), iptal=len(liste) - len(secilen))
     onaylar = ", ".join(sorted(secilen)) or "—"
-    return f"{km.kod} kapandı ({kid}): {len(secilen)} onay ({onaylar}), {len(liste) - len(secilen)} iptal"
+    return f"{km.kod} kapandı ({kid}): {len(secilen)} onay ({onaylar}), {len(liste) - len(secilen)} iptal · sıradaki: {BOSLUK}"
 
 
 def metin(t: list[dict[str, Any]], yazildi: dict[str, Any] | None = None) -> str:
@@ -406,7 +407,7 @@ def metin(t: list[dict[str, Any]], yazildi: dict[str, Any] | None = None) -> str
             f" {yazildi['var']} zaten vardı"
         )
         st += [f"- {s}" for s in yazildi["satirlar"][:20]]
-        st.append(yazildi["soru"] or "Kişiye soru yok: bekleyen büyük değişiklik yok")
+        st.append(yazildi["soru"] or f"Kişiye soru yok: bekleyen büyük değişiklik yok · sıradaki: {BOSLUK}")
         if yazildi["soru"]:
             st.append(
                 'Cevap: yh cevap <karar maddesi> "hepsi" | "hiçbiri" | "<kodlar>"; sonra yh yarim bulgular --onay --dugum <ID>'

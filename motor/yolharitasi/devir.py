@@ -3,8 +3,11 @@
 from __future__ import annotations
 
 import json
+import os
+import re
 from dataclasses import dataclass
 from datetime import datetime, timedelta
+from pathlib import Path
 from typing import Any
 
 from . import olay
@@ -104,11 +107,57 @@ def tahmin(h: Harita, olaylar: list[dict[str, Any]], kalan: int) -> str:
     return f"bitiş ~{max(1, round(hafta))} hafta (olası {max(1, round(hafta * 0.7))}–{max(1, round(hafta * 1.5))})"
 
 
-def baglam_oku(ayar: Ayar) -> int | None:
+def transcript_yolu(ayar: Ayar, oturum: str) -> Path | None:
+    """Claude Code oturum kaydı: `<CLAUDE_CONFIG_DIR | ~/.claude>/projects/<kök, harf-rakam dışı '-'>/<oturum>.jsonl`."""
+    taban = Path(os.environ.get("CLAUDE_CONFIG_DIR") or Path.home() / ".claude") / "projects"
+    yol = taban / re.sub(r"[^A-Za-z0-9]", "-", str(ayar.kok)) / f"{oturum}.jsonl"
+    return yol if yol.is_file() else None
+
+
+def baglam_token(yol: Path, kuyruk: int = 2_000_000) -> int | None:
+    """Ana zincirdeki son asistan iletisinin `usage` toplamı = o anki bağlam (token). Sıkıştırma sonrası da doğru."""
+    try:
+        with yol.open("rb") as f:
+            f.seek(0, 2)
+            f.seek(max(0, f.tell() - kuyruk))
+            veri = f.read()
+    except OSError:
+        return None
+    for satir in reversed(veri.splitlines()):
+        if b'"usage"' not in satir:
+            continue
+        try:
+            o = json.loads(satir)
+        except ValueError:
+            continue
+        if not isinstance(o, dict) or o.get("type") != "assistant" or o.get("isSidechain"):
+            continue
+        u = (o.get("message") or {}).get("usage")
+        if isinstance(u, dict):
+            alan = ("input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens", "output_tokens")
+            return sum(int(u.get(k) or 0) for k in alan)
+    return None
+
+
+def baglam_yuzde(ayar: Ayar, token: int) -> int:
+    tam = int(ayar.ham.get("kos", {}).get("baglam_token", 200_000))
+    return min(100, round(100 * token / tam)) if tam else 0
+
+
+def baglam_oku(ayar: Ayar, oturum: str | None = None) -> int | None:
+    """Bu oturumun bağlamı (%). Önce canlı: `CLAUDE_CODE_SESSION_ID` oturumunun kaydındaki son token sayısı (Stop kancası
+    tur sonunda yazar; `/yh-kos` zinciri tek turda koştuğu için baglam.json koşu boyunca bayat kalır). Yoksa baglam.json,
+    ama başka oturumun yazdığı değer sayılmaz (sürücü alt oturumu / başka sohbet yanlış DEVRET vermesin)."""
+    sid = os.environ.get("CLAUDE_CODE_SESSION_ID", "") if oturum is None else oturum
+    if sid and (y := transcript_yolu(ayar, sid)) and (t := baglam_token(y)) is not None:
+        return baglam_yuzde(ayar, t)
     yol = ayar.durum_dizini / "baglam.json"
     try:
-        return int(json.loads(yol.read_text(encoding="utf-8"))["yuzde"])
-    except (OSError, ValueError, KeyError, TypeError):
+        v = json.loads(yol.read_text(encoding="utf-8"))
+        if sid and v.get("oturum") and v["oturum"] != sid:
+            return None
+        return int(v["yuzde"])
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
         return None
 
 

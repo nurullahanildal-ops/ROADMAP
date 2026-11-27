@@ -152,6 +152,7 @@ def _degisen_dosyalar(kok: Path, sha: str) -> list[str]:
 
 # --- uyarla (§12.4) ---
 
+
 def _tasinacak(ayar: Ayar) -> dict[str, str]:
     """Taşınacak CLAUDE.md bölümleri projenin toml'unda: `[uyarla.tasinacak]` (bölüm no = açıklama). Motor listeyi taşımaz."""
     ham = ayar.ham.get("uyarla", {}).get("tasinacak", {})

@@ -43,6 +43,13 @@ def _link(m: Madde, metin: str = "") -> str:
     return f"[[{m.alan.yol.stem}#^{m.blok or m.id}|{metin or (m.numara + ' ' + m.baslik).strip()}]]"
 
 
+def anlasilir_ad(m: Madde) -> str:
+    """Düğüm adı: kod değil Türkçe ad; başlığın iki nokta öncesi (`Gece sürücüsü: …` -> `Gece sürücüsü`), yoksa ilk 40 harf."""
+    bas = m.baslik.strip()
+    ad = bas.split(":", 1)[0].strip() if ":" in bas else bas[:40]
+    return ad or m.kod
+
+
 def _yeni_maddeler(ayar: Ayar) -> set[str]:
     sinir = datetime.now().astimezone() - timedelta(days=YENI_GUN)
     yeni = set()
@@ -281,6 +288,8 @@ class Kutu:
     x: float = 0.0
     y: float = 0.0
     genislik_: float = 0.0
+    duzey: int = 0
+    kod: str = ""  # madde kodu: düğümde görünmez, üzerine gelince (agac.json)
 
 
 def _genislik(k: Kutu) -> float:
@@ -291,15 +300,16 @@ def _genislik(k: Kutu) -> float:
     return k.genislik_
 
 
-def _yerlestir(k: Kutu, sol: float, y: float) -> None:
+def _yerlestir(k: Kutu, sol: float, y: float, duzey: int = 0) -> None:
     k.y = y
+    k.duzey = duzey
     if not k.cocuklar:
         k.x = sol + (k.genislik_ - GEN) / 2
         return
     toplam = sum(c.genislik_ for c in k.cocuklar) + YATAY * (len(k.cocuklar) - 1)
     x = sol + (k.genislik_ - toplam) / 2
     for c in k.cocuklar:
-        _yerlestir(c, x, y + YUK + DIKEY)
+        _yerlestir(c, x, y + YUK + DIKEY, duzey + 1)
         x += c.genislik_ + YATAY
     k.x = (k.cocuklar[0].x + k.cocuklar[-1].x) / 2
 
@@ -335,7 +345,8 @@ def agac_maddeli(h: Harita) -> bool:
     return any(m.deger("asama") == "maddeler" and (m.cocuklar or m.kutu != " ") for m in h.maddeler.values())
 
 
-def canvas(ayar: Ayar, h: Harita, maddeler: bool = False) -> dict[str, Any]:
+def _kutular(ayar: Ayar, h: Harita, maddeler: bool) -> tuple[list[Kutu], dict[int, Kutu]]:
+    """Soy ağacı kutuları (yerleşimli) + alan notu -> kutu; canvas ve `agac.json` aynı yerleşimi kullanır."""
     simdi = imlec(h)
 
     def goreli(p: Path) -> str:
@@ -365,14 +376,19 @@ def canvas(ayar: Ayar, h: Harita, maddeler: bool = False) -> dict[str, Any]:
                             Kutu(
                                 f"k{i}a{j}m{m.numara}",
                                 "text",
-                                _link(m, m.kod + " " + m.baslik[:40]),
+                                _link(m, anlasilir_ad(m)),
                                 _durum_rengi(h, _yapraklar(m), simdi),
+                                kod=m.kod,
                             )
                         )
             kk.cocuklar.append(ak)
         kk.renk = _durum_rengi(h, kat_yap, simdi)
         kok.cocuklar.append(kk)
-    kutular = yerlesim(kok)
+    return yerlesim(kok), alan_kutusu
+
+
+def canvas(ayar: Ayar, h: Harita, maddeler: bool = False) -> dict[str, Any]:
+    kutular, alan_kutusu = _kutular(ayar, h, maddeler)
     nodes = []
     for ku in kutular:
         d: dict[str, Any] = {"id": ku.id, "type": ku.tur, "x": round(ku.x), "y": round(ku.y), "width": GEN, "height": YUK}
@@ -401,6 +417,26 @@ def canvas(ayar: Ayar, h: Harita, maddeler: bool = False) -> dict[str, Any]:
                     }
                 )
     return {"nodes": nodes, "edges": edges}
+
+
+def agac_json(ayar: Ayar, h: Harita, maddeler: bool = False) -> dict[str, Any]:
+    """`_durum/agac.json`: her düğümün soy ağacındaki yeri (canvas ile aynı yerleşim)."""
+    kutular, _ = _kutular(ayar, h, maddeler)
+    dugumler = [
+        {
+            "id": k.id,
+            "ad": Path(k.deger).stem if k.tur == "file" else k.deger,
+            "not": k.deger if k.tur == "file" else "",
+            "x": round(k.x),
+            "y": round(k.y),
+            "duzey": k.duzey,
+            "kod": k.kod,
+            "renk": k.renk,
+        }
+        for k in kutular
+    ]
+    cizgiler = [{"ust": k.id, "alt": c.id} for k in kutular for c in k.cocuklar]
+    return {"dugumler": dugumler, "cizgiler": cizgiler}
 
 
 # --- tanıtım ---
@@ -471,6 +507,12 @@ def uret(ayar: Ayar, h: Harita, maddeler: bool = False) -> list[Path]:
     c = ayar.harita / "Harita.canvas"
     c.write_text(json.dumps(canvas(ayar, h, maddeler), ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
     yollar.append(c)
+    a = ayar.durum_dizini / "agac.json"
+    a.parent.mkdir(parents=True, exist_ok=True)
+    a.write_text(
+        json.dumps(agac_json(ayar, h, maddeler), ensure_ascii=False, indent=1) + chr(10), encoding="utf-8", newline=chr(10)
+    )
+    yollar.append(a)
     t = ayar.harita / "00 Proje Tanıtımı.md"
     not_yaz(t, tanitim_md(ayar, h))
     yollar.append(t)

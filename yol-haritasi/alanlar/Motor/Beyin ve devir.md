@@ -20,7 +20,7 @@ Amaç: sorgulama beyni, devir kartı, dosya yeri ve fikir hattı (§8–§10, §
   - [x] **1d** `yh devir` kartı + karar kuralları (§9), `_durum/devir.md` [id:: mot-bey-1d] ^mot-bey-1d
     - kabul:: kart Y1'deki gerçek olaylardan üretilir; her kural test
     - kanit:: test 81/81; test_devir (kurallar + gerçek Y1 olayları)
-  - [x] **1e** `yer` / `yayinla` + katalog (yerleşik) + VAREZ adaptörü arayüzü (§10) [id:: mot-bey-1e] ^mot-bey-1e
+  - [x] **1e** `yer` / `yayinla` + katalog (yerleşik) + ikinci proje adaptörü arayüzü (§10) [id:: mot-bey-1e] ^mot-bey-1e
     - kanit:: test 81/81; test_fikir.DosyaTesti (yer / yayinla / katalog)
   - [x] **1f** `plan` / `karar` / `rapor` bilgi dosyaları [id:: mot-bey-1f] ^mot-bey-1f
     - kanit:: test 81/81; test_fikir.DosyaTesti.test_plan_rapor
@@ -35,7 +35,7 @@ Amaç: sorgulama beyni, devir kartı, dosya yeri ve fikir hattı (§8–§10, §
   - [x] **2b** `yh ders ekle` (BEYİN'siz): not + `00_INDEX.md` satırı, LF; BEYİN'e yazmaz (K-0012) (test) [id:: mot-bey-2b] ^mot-bey-2b
     - kaynak:: [[F-0002 Ürün hafızası dersler depo içinde, BEYİN isteğe ba]]
     - kanit:: test 137/137; ruff + mypy temiz; test_cizim.test_ders_ekle_beyinsiz (LF, dizin satırı, BEYIN'e yazmaz); commit yok
-  - [x] **2c** Bu depoya `[baglayicilar] hafiza` + ilk dersler: heredoc ters bölü yarılanması, Write CRLF, `--kanit "dosya: …"` yolu, VAREZ R-109 tuzakları, süzgeç `--konu fikir` [id:: mot-bey-2c] ^mot-bey-2c
+  - [x] **2c** Bu depoya `[baglayicilar] hafiza` + ilk dersler: heredoc ters bölü yarılanması, Write CRLF, `--kanit "dosya: …"` yolu, ikinci projenin R-109 tuzakları, süzgeç `--konu fikir` [id:: mot-bey-2c] ^mot-bey-2c
     - kaynak:: [[F-0002 Ürün hafızası dersler depo içinde, BEYİN isteğe ba]]
     - kanit:: test 137/137; ders bağı 4; dosya: yol-haritasi/hafiza/00_INDEX.md; 5 ders LF, hafiza ayarı .yolharitasi.toml'da
   - [x] **2d** `yh-kur`: her projede `hafiza/` + ayar satırı; var olan klasöre dokunmaz (test) [id:: mot-bey-2d] ^mot-bey-2d
@@ -52,3 +52,17 @@ Amaç: sorgulama beyni, devir kartı, dosya yeri ve fikir hattı (§8–§10, §
 - [ ] **3** test_devir.test_kendi_haritasi gerçek olay günlüğüne bağlı: son Biten kanıtı 'test|commit|ölçüm|kişi' ile başlamazsa kırılır (YAY-HER-2i 'motor/…' kanıtı kırdı); kanıt sınıfından denetle [id:: mot-bey-3] ^mot-bey-3
   - dosyalar:: tests/test_devir.py
   - bulundu:: yay-her-2a
+- [ ] **4** Fikir süreci: plan mode'da araştır, sor, onaydan sonra dallara ve maddelere böl (F-0007) [id:: mot-bey-4] ^mot-bey-4
+  - kaynak:: [[F-0007 Fikir süreci plan mode'da araştır, sor, dallara bö]]
+  - [ ] **4a** /yh-fikir plan mode'a girer: benzer, merdiven ve soru turu salt okuma; yazım onaydan sonra (commands/yh-fikir.md, reference/fikir.md, TASARIM §21) [id:: mot-bey-4a] ^mot-bey-4a
+    - kaynak:: [[F-0007 Fikir süreci plan mode'da araştır, sor, dallara bö]]
+  - [ ] **4b** Çok işli not bölünür: her iş ayrı fikir ya da var olan maddeye ek; bölme kişiye tek soru [id:: mot-bey-4b] ^mot-bey-4b
+    - kaynak:: [[F-0007 Fikir süreci plan mode'da araştır, sor, dallara bö]]
+  - [ ] **4c** Yapı taslağı zorunlu: alan › madde › alt madde; fikir dogrula alt maddesiz taslağı reddeder (test) [id:: mot-bey-4c] ^mot-bey-4c
+    - kaynak:: [[F-0007 Fikir süreci plan mode'da araştır, sor, dallara bö]]
+  - [ ] **4d** Araştırmadan sonra son soru turu: bulgular seçenek olur (kullan / uyarla / kendimiz), en çok 4 soru [id:: mot-bey-4d] ^mot-bey-4d
+    - kaynak:: [[F-0007 Fikir süreci plan mode'da araştır, sor, dallara bö]]
+  - [ ] **4e** Görünürlük: yh sor fikirler yerleştiği maddeleri ve ilerlemeyi (k/n bitti) basar; /yh-fikir sonu da (test) [id:: mot-bey-4e] ^mot-bey-4e
+    - kaynak:: [[F-0007 Fikir süreci plan mode'da araştır, sor, dallara bö]]
+- [ ] **5** test_devir.test_kendi_haritasi kırmızı: MOT-GOR-2g kanıtı 'kanıt test|commit|ölçüm|kişi' biçiminde değil (gerçek olay günlüğü) [id:: mot-bey-5] ^mot-bey-5
+  - bulundu:: yay-her-3

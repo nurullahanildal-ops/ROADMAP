@@ -31,6 +31,8 @@ KOK = "."
 TODO_RE = re.compile(r"(?:#|//|/\*|<!--|--|;)\s*(TODO|FIXME|XXX|shortcut:)[\s:(-]*(.*)")
 TODO_SINIR = 20  # dal başına; üstünde TODO'lar dosya başına tek yaprak olur (kayıpsız, dosya düzeyinde)
 DIL_ESIGI = 0.1  # dosyaların %10'undan azı olan dil karar sayılmaz
+# F-0006: ağaca dökmeden (2d) sonra önce mimari denetim (MOT-BAS-10), boşluk analizi (MOT-BAS-2e) denetimden sonra.
+SONRAKI = "mimari denetim, 3 soru (yh yarim mimari → backend → yapi → bulgular; MOT-BAS-10), sonra boşluk analizi (MOT-BAS-2e)"
 ALTYAPI = {
     "react": "React",
     "next": "Next.js",
@@ -416,7 +418,7 @@ def metin(t: Taslak, yazildi: dict[str, Any] | None = None) -> str:
     if yazildi:
         st.append(
             f"yazıldı: yeni alan {yazildi['yeni_alan']} · madde {yazildi['madde']} · karar {yazildi['karar']}"
-            " · sıradaki: boşluk analizi (MOT-BAS-2e)"
+            f" · sıradaki: {SONRAKI}"
         )
     else:
         st.append("sıradaki: yh yarim agac --uygula (yeniden çalıştırılabilir; yalnız eksik eklenir)")

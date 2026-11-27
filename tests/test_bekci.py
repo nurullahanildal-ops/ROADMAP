@@ -1,7 +1,7 @@
-"""Bekçi (YAY-HER-2h, F-0004): depoda belli bir projenin adı geçmez; yh kendi başına bir skill'dir.
+"""Bekçi (YAY-HER-2h, YAY-HER-5, F-0004): depoda belli bir projenin adı geçmez; yh kendi başına bir skill'dir.
 
-Kapsam: motor, test, skill, komut, belge, kök dosyalar ve bağlayıcı klasörü. Kasa (`yol-haritasi/`) dışarıda:
-orada yalnız örnek kasa alt kümesi `test_kasa_temiz` ile denetlenir; kasanın plan notları bu temizliğin kendisini anlatır.
+Kapsam: motor, test, skill, komut, belge, kök dosyalar, bağlayıcı klasörü ve örnek kasa (`yol-haritasi/`: madde
+notları, kararlar, Roadmap, `_durum` dahil; K-0020).
 """
 
 import unittest
@@ -9,8 +9,11 @@ from pathlib import Path
 
 KOK = Path(__file__).resolve().parent.parent
 YASAK = "va" + "rez"  # bu dosyanın kendisi bekçiye takılmasın
-ATLA_DIZIN = {".git", ".obsidian", ".venv", "__pycache__", ".mypy_cache", ".ruff_cache", ".yolharitasi", "yol-haritasi"}
-UZANTI = {".py", ".md", ".toml", ".json", ".jsonl", ".txt", ".cfg", ".yml", ".yaml", ".canvas", ".gitignore", ".gitattributes"}
+ATLA_DIZIN = {".git", ".obsidian", ".venv", "__pycache__", ".mypy_cache", ".ruff_cache", ".yolharitasi"}
+UZANTI = {
+    ".py", ".md", ".toml", ".json", ".jsonl", ".txt", ".log", ".cfg", ".yml", ".yaml", ".canvas",
+    ".gitignore", ".gitattributes",
+}  # fmt: skip
 
 
 def _dosyalar() -> list[Path]:
@@ -27,8 +30,11 @@ def _dosyalar() -> list[Path]:
 class BekciTesti(unittest.TestCase):
     def test_tarama_bos_degil(self) -> None:
         adlar = {p.relative_to(KOK).parts[0] for p in _dosyalar()}
-        for beklenen in ("motor", "tests", "skills", "docs"):
+        for beklenen in ("motor", "tests", "skills", "docs", "yol-haritasi"):
             self.assertIn(beklenen, adlar)
+        kasa = {p.relative_to(KOK).as_posix() for p in _dosyalar() if p.relative_to(KOK).parts[0] == "yol-haritasi"}
+        for beklenen in ("yol-haritasi/Roadmap.md", "yol-haritasi/_durum/olaylar.jsonl"):
+            self.assertIn(beklenen, kasa)  # kasa da taranır (YAY-HER-5)
 
     def test_dosya_adinda_yok(self) -> None:
         for p in _dosyalar():

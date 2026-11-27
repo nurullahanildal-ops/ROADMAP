@@ -1,0 +1,12 @@
+---
+tur: karar
+id: K-0037
+kapsam: madde
+kaynak: kisi
+tarih: 2026-11-26
+dugum: yay-her-6
+---
+# K-0037 YAY-HER-6 kişi onayı bekliyor (kapı: kişi kategorisi); verilirse maddeye `onay:: kisi` yazılır
+
+- Soru: YAY-HER-6 kişi onayı bekliyor (kapı: kişi kategorisi); verilirse maddeye `onay:: kisi` yazılır
+- Cevap: onay: K-0031 cevabındaki proje adı nötr ifadeyle değişir, anlam aynı kalır

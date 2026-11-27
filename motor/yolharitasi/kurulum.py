@@ -11,6 +11,8 @@ from .bicim import not_yaz
 from .hata import YhHata
 from .islem import kategori_not_adi
 
+EKLENTI_KAYNAK = Path(__file__).resolve().parent.parent.parent / "eklenti" / "yh-agac"
+EKLENTI_HEDEF = Path(".obsidian") / "plugins" / "yh-agac"
 KLASORLER = ("kategoriler", "alanlar", "kilometre", "sorunlar", "planlar", "_durum")
 
 
@@ -95,3 +97,20 @@ def init(
         olay.yaz(ayar.durum_dizini, "init", sablon=ayar.sablon, bicim=BICIM)
         olusan.append(gunluk)
     return olusan
+
+
+def eklenti_kur(kasa: Path, kaynak: Path = EKLENTI_KAYNAK) -> list[Path]:
+    """`eklenti/yh-agac` dosyalarını `<kasa>/.obsidian/plugins/yh-agac/` altına kopyalar. Var olan dosyaya dokunmaz
+    (ikinci kurulum boş döner); `community-plugins.json` yazılmaz, eklentiyi açmak kişinin işi."""
+    if not kaynak.is_dir():
+        raise YhHata(f"eklenti kaynağı yok: {kaynak}")
+    hedef = kasa.resolve() / EKLENTI_HEDEF
+    yazilan: list[Path] = []
+    for f in sorted(p for p in kaynak.rglob("*") if p.is_file()):
+        yol = hedef / f.relative_to(kaynak)
+        if yol.exists():
+            continue
+        yol.parent.mkdir(parents=True, exist_ok=True)
+        yol.write_bytes(f.read_bytes())
+        yazilan.append(yol)
+    return yazilan

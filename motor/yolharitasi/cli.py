@@ -72,7 +72,9 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("--claude-md", default="")
     k = alt.add_parser("kur", help="başka projeye kurulum: --kesif salt okuma (§22)")
     k.add_argument("yol", nargs="?", default=".")
-    k.add_argument("--kesif", action="store_true", required=True)
+    k.add_argument("--kesif", action="store_true", help="salt okuma keşif")
+    k.add_argument("--eklenti", action="store_true", help="yh-agac eklentisini kasanın .obsidian/plugins altına koy (MOT-GOR-2e)")
+    k.add_argument("--onay", action="store_true", help="--eklenti: kişi onayı; yoksa yalnız ne yazılacağı gösterilir")
     k = alt.add_parser("taban", help="testlerin kurulumdaki hâli (kişi onayıyla, bir kez)")
     k.add_argument("--onay", action="store_true")
     k = alt.add_parser("kanca", help="Claude Code kancası (stdin JSON)")
@@ -224,7 +226,7 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("--cikti", default="", help="ayir: taslağın yazılacağı dosya (yoksa ekrana)")
     k.add_argument("--kuru", action="store_true", help="uygula: yazmadan özet")
     k = alt.add_parser("kos", help="plan yürütücü: iş paketi / sonuç kaydı (F-0003)")
-    k.add_argument("eylem", choices=("sonraki", "kaydet", "durum", "sur", "devret", "yurut"))
+    k.add_argument("eylem", choices=("sonraki", "kaydet", "durum", "sur", "devret", "yurut", "limit"))
     k.add_argument("id", nargs="?", default="")
     k.add_argument("--azami", type=int, default=100, help="sur: en çok kaç madde")
     k.add_argument("--ozet", default="", help="kaydet: alt ajanın ≤ 5 satırlık sonucu")
@@ -360,6 +362,11 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
 
         if a.eylem == "sonraki":
             print(kos.sonraki(ayar, baslat=not a.baslatma, gozetimsiz=a.gozetimsiz, oturum=a.oturum))
+        elif a.eylem == "limit":
+            import time
+
+            for et, v in kos.limit_tazele(ayar, time.time()).items():
+                print(et, " · ".join(f"{kos.LIMIT_ADI[k]} %{d['utilization']:.0f}" for k, d in v.items()))
         elif a.eylem == "devret":
             print(kos.devret(ayar, azami=a.azami, zorla=a.zorla))
         elif a.eylem == "yurut":
@@ -634,7 +641,18 @@ def calistir(argv: list[str]) -> int:
         from . import kanca
 
         return kanca.main([a.olay])
+    if a.komut == "kur" and a.eklenti:
+        ayar = _ayar(a)
+        hedef = ayar.kasa / kurulum.EKLENTI_HEDEF
+        if not a.onay:
+            print(f"eklenti kurulumu kişiye sorulur: yh kur --eklenti --onay → {hedef} (var olan dosyaya dokunulmaz)")
+            return 0
+        yazilan = kurulum.eklenti_kur(ayar.kasa)
+        print(f"eklenti: {len(yazilan)} yeni" + "".join(f"\n  {p}" for p in yazilan))
+        return 0
     if a.komut == "kur":
+        if not a.kesif:
+            raise YhHata("yh kur: --kesif ya da --eklenti ver")
         from . import kesif
 
         print(kesif.kesif(Path(a.yol)))

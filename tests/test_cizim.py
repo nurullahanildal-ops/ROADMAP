@@ -100,6 +100,32 @@ class CanvasTesti(KasaTesti):
         kat = [n for n in c["nodes"] if n["id"].startswith("k") and "a" not in n["id"][1:]]
         self.assertTrue(all(k["y"] > dugum["roadmap"]["y"] for k in kat))
 
+    def test_agac_json_canvas_ile_ayni_yerlesim(self) -> None:
+        islem.basla(self.ayar, "be-ses-2")
+        gorunum.uret(self.ayar)
+        c = json.loads((self.kok / "yol-haritasi" / "Harita.canvas").read_text(encoding="utf-8"))
+        a = json.loads((self.ayar.durum_dizini / "agac.json").read_text(encoding="utf-8"))
+        kanvas = {n["id"]: n for n in c["nodes"]}
+        dugum = {d["id"]: d for d in a["dugumler"]}
+        self.assertEqual(set(dugum), set(kanvas))
+        for kimlik, d in dugum.items():
+            self.assertEqual((d["x"], d["y"]), (kanvas[kimlik]["x"], kanvas[kimlik]["y"]))
+            self.assertEqual(d["renk"], kanvas[kimlik].get("color", ""))
+        self.assertEqual(dugum["roadmap"]["duzey"], 0)
+        ses = next(d for d in a["dugumler"] if d["not"].endswith("Ses yolu.md"))
+        self.assertEqual((ses["ad"], ses["duzey"], ses["renk"]), ("Ses yolu", 2, "5"))
+        self.assertIn({"ust": "roadmap", "alt": "k0"}, a["cizgiler"])
+        self.assertTrue(all(d["duzey"] == 0 or d["y"] > dugum["roadmap"]["y"] for d in a["dugumler"]))
+
+    def test_anlasilir_ad_kod_degil(self) -> None:
+        h = self.harita()
+        m = h.madde("be-ses-2")
+        m.baslik = "Gece sürücüsü: kos sur, limitte bekler"
+        self.assertEqual(cizim.anlasilir_ad(m), "Gece sürücüsü")
+        m.baslik = "Başlıkta iki nokta yok, kırkı geçen uzun bir madde başlığı"
+        self.assertEqual(cizim.anlasilir_ad(m), m.baslik[:40].strip() if m.baslik[:40].strip() else m.kod)
+        self.assertNotIn(m.kod, cizim._link(m, cizim.anlasilir_ad(m)).split("|")[1])
+
 
 class DigerGorunumTesti(KasaTesti):
     def test_bitis_ve_tanitim(self) -> None:
@@ -205,9 +231,7 @@ class KatmanTesti(KasaTesti):
             "# Heredoc ters bölü\n\n`motor/yolharitasi/cli.py` yolu yarılanıyordu. #kabuk\n", encoding="utf-8"
         )
         yol = self.kok / ".yolharitasi.toml"
-        yol.write_text(
-            yol.read_text(encoding="utf-8") + '\n[baglayicilar]\nhafiza = "yol-haritasi/hafiza"\n', encoding="utf-8"
-        )
+        yol.write_text(yol.read_text(encoding="utf-8") + '\n[baglayicilar]\nhafiza = "yol-haritasi/hafiza"\n', encoding="utf-8")
         ayar = self.ayar
         self.assertEqual(ayar.baglayici("hafiza"), self.kok / "yol-haritasi" / "hafiza")
         self.assertIsNone(ayar.baglayici("beyin"))

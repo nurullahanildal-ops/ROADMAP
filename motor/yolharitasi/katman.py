@@ -427,10 +427,11 @@ def dersler(ayar: Ayar, dosyalar: list[str], etiketler: list[str] | None = None,
 # --- oturum maliyeti ---
 
 
-def maliyet_yaz(ayar: Ayar, bayt: int, oturum: str = "", madde: str = "", sure: float = 0.0) -> int:
-    """Stop kancası çağırır: konuşma boyutundan bağlam yüzdesi (kaba; eşik ayarda, §18)."""
-    tam = int(ayar.ham.get("devir", {}).get("baglam_bayt", 1_200_000))
-    yuzde = min(100, round(100 * bayt / tam)) if tam else 0
+def maliyet_yaz(ayar: Ayar, bayt: int, oturum: str = "", madde: str = "", sure: float = 0.0, yuzde: int | None = None) -> int:
+    """Stop kancası çağırır: bağlam yüzdesi (`yuzde` verilmezse konuşma boyutundan kaba tahmin; eşik ayarda, §18)."""
+    if yuzde is None:
+        tam = int(ayar.ham.get("devir", {}).get("baglam_bayt", 1_200_000))
+        yuzde = min(100, round(100 * bayt / tam)) if tam else 0
     ayar.durum_dizini.mkdir(parents=True, exist_ok=True)
     _yaz_json(ayar.durum_dizini / "baglam.json", {"yuzde": yuzde, "bayt": bayt, "oturum": oturum, "zaman": olay.simdi()})
     onbellek_dizini(ayar).mkdir(parents=True, exist_ok=True)

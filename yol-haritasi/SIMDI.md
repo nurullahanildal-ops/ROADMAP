@@ -1,7 +1,7 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %60 (102 / 168 yaprak) · güncellendi 2026-11-27T05:15:48+03:00
+yol-haritasi · %60 (102 / 170 yaprak) · güncellendi 2026-11-27T08:42:46+03:00
 
 ▶ **[[Herkese açık sürüm#^yay-her-1d|YAY-HER-1d]]** Gizlilik denetimi: yayın paketinde proje adı, kişisel yol, e-posta, kullanıcı adı yok; denetim testi yayından önce çalışır · sırada
   Yayın › Herkese açık sürüm › 1 › 1d
@@ -14,10 +14,14 @@ yol-haritasi · %60 (102 / 168 yaprak) · güncellendi 2026-11-27T05:15:48+03:00
 4. [[Herkese açık sürüm#^yay-her-1h|YAY-HER-1h]] CI: GitHub Actions unittest + ruff + mypy, Windows ve Ubuntu
 5. [[Herkese açık sürüm#^yay-her-1i|YAY-HER-1i]] Kaldırma ve güncelleme: kur_kullanici.py --kaldir; sürüm yükselince biçim göçü yolu
 6. [[Herkese açık sürüm#^yay-her-1k|YAY-HER-1k]] CHANGELOG ve sürüm düzeni (0.1.0 → etiketler)
-7. [[Herkese açık sürüm#^yay-her-3|YAY-HER-3]] Yeni temiz repo (K-0018): yetenek bitince tek temiz commit; aynı sürüm ikinci projeye temiz commitle kurulur, ikinci proje /yh ile sürer
-8. [[Çekirdek#^mot-cek-2|MOT-CEK-2]] Ekleme denetimi: yh ekle yanlış değeri (ör. öncelik yuksek) yazmadan önce reddeder, doğru biçimi söyler
-9. [[Bilgi katmanı ve görünüm#^mot-gor-3|MOT-GOR-3]] yh-agac eklentisine kalıcı node sınaması: sahte obsidian + sahte DOM, tests altında; node yoksa atlanır
+7. [[Çekirdek#^mot-cek-2|MOT-CEK-2]] Ekleme denetimi: yh ekle yanlış değeri (ör. öncelik yuksek) yazmadan önce reddeder, doğru biçimi söyler
+8. [[Çekirdek#^mot-cek-3|MOT-CEK-3]] Alan notlarını böl: Başlangıç hattı (12 KB) ve Plan yürütücü (10 KB) ≤ 8 KB; kimlikler ve bağlar korunur
+9. [[Çekirdek#^mot-cek-4|MOT-CEK-4]] test_devir.test_kendi_haritasi düşüyor: gerçek harita 'Biten' satırı 'kanıt (test|commit|ölçüm|kişi)' yerine 'kanıt eklenti/…' (dosya kanıtı) gösteriyor
 10. [[Başlangıç hattı#^mot-bas-2a|MOT-BAS-2a]] Önce bak, dokunma: keşif (§22.2) + son commit, açık dal, commit'lenmemiş iş, STATE/JOURNAL notları + anlık görüntü
+
+## Kişi kararı bekliyor
+
+- [[Herkese açık sürüm#^yay-her-3|YAY-HER-3]] YAY-HER-3 hangi durumdan kurulsun? Gece dalı yh/gece-2026-11-26 main'e birleşmemiş (18 commit), ağaçta commit'lenmemiş 29 dosya + izlenmeyen baglayicilar/ var, 1 test kırmızı (test_devir.test_kendi_haritasi). K-0032 yalnız yeni repoyu kapsıyor; ikinci projeye kurulum + commit (orada da commit'lenmemiş iş var) ayrıca izin ister. Yeni repo yolu da belli değil.
 
 ## Kişi onayı bekliyor (kapı)
 

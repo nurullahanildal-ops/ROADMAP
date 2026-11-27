@@ -63,10 +63,11 @@ Amaç: herkese açık sürüm ve ikinci proje (§22.6; Y9).
     - boyut:: S
     - kisi:: karar
     - kanit:: kişi: İngilizce motor çıktısı kapsam dışı (K-0022)
-  - [?] **1k** CHANGELOG ve sürüm düzeni (0.1.0 → etiketler) [id:: yay-her-1k] ^yay-her-1k
+  - [ ] **1k** CHANGELOG ve sürüm düzeni (0.1.0 → etiketler) [id:: yay-her-1k] ^yay-her-1k
     - boyut:: S
     - soru:: YAY-HER-1k kişi onayı bekliyor (kapı: kişi kategorisi); verilirse maddeye `onay:: kisi` yazılır
     - sorun:: S-0018
+    - karar:: K-0052
   - [ ] **1l** Kilometre taşları: v0.1 özel yetenek reposu (ikinci projede deneme), v1.0 açık sürüm; maddeler bağlanır, Bitiş tahmini taşlara göre [id:: yay-her-1l] ^yay-her-1l
     - boyut:: S
     - kisi:: karar
@@ -132,12 +133,16 @@ Amaç: herkese açık sürüm ve ikinci proje (§22.6; Y9).
     - onay:: kisi
     - oncelik:: P1
     - kanit:: motor/ içinde proje adı 0 (grep); 164 test OK; ruff+mypy temiz; KomutAdaptor + [uyarla.tasinacak] genel; bağlayıcı örneği baglayicilar/ikinci-proje/dosya.toml
-- [ ] **3** Yeni temiz repo (K-0018): yetenek bitince tek temiz commit; aynı sürüm ikinci projeye temiz commitle kurulur, ikinci proje /yh ile sürer [id:: yay-her-3] [dependsOn:: yay-her-2, yay-her-5] ^yay-her-3
+- [?] **3** Yeni temiz repo (K-0018): yetenek bitince tek temiz commit; aynı sürüm ikinci projeye temiz commitle kurulur, ikinci proje /yh ile sürer [id:: yay-her-3] [dependsOn:: yay-her-2, yay-her-5] ^yay-her-3
   - kaynak:: [[F-0004 İkinci projeyi repodan tamamen çıkar; yh kendi başına]]
-  - soru:: YAY-HER-3 kişi onayı bekliyor (kapı: kişi kategorisi); verilirse maddeye `onay:: kisi` yazılır
+  - soru:: YAY-HER-3 hangi durumdan kurulsun? Gece dalı yh/gece-2026-11-26 main'e birleşmemiş (18 commit), ağaçta commit'lenmemiş 29 dosya + izlenmeyen baglayicilar/ var, 1 test kırmızı (test_devir.test_kendi_haritasi). K-0032 yalnız yeni repoyu kapsıyor; ikinci projeye kurulum + commit (orada da commit'lenmemiş iş var) ayrıca izin ister. Yeni repo yolu da belli değil.
   - sorun:: S-0008
   - karar:: K-0032
   - onay:: kisi
+  - secenek:: önce kişi dalı inceler, birleştirir, ağaç temiz + test yeşil olur; sonra o commit git archive ile C:\Projeler\yh'ye tek commit; ikinci proje kurulumu ayrı maddede kişi commit'iyle (öneri)
+  - secenek:: şimdiki HEAD (fff7f00, commit'lenmemişler hariç) git archive ile yeni repoya; ikinci proje sonra
+  - secenek:: şimdiki ağaç (commit'lenmemişler dahil) yeni repoya, ikinci projeye de şimdi kur + commit
+  - oneri:: önce kişi dalı inceler, birleştirir, ağaç temiz + test yeşil olur; sonra o commit git archive ile C:\Projeler\yh'ye tek commit; ikinci proje kurulumu ayrı maddede kişi commit'iyle (öneri)
 - [x] **4** baglayicilar/<proje>/ klasörü ve .yolharitasi.toml eski motor adı genel adaptör adına çevrilir (TASARIM artık dosya-adaptörü diyor) [id:: yay-her-4] ^yay-her-4
   - bulundu:: yay-her-2c
   - soru:: YAY-HER-4 kişi onayı bekliyor (kapı: kişi kategorisi); verilirse maddeye `onay:: kisi` yazılır

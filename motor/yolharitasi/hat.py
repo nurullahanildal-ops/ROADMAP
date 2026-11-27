@@ -4,6 +4,10 @@
 Son aşama `kapi:: kod` taşır: o bitmeden hat dışındaki hiçbir madde başlamaz (`sira.kod_kapisi`). `dal::` verilen kapı
 yalnız o kategori / alanlara uygulanır. Dal başına kapı (MOT-BAS-2h): her dala ayrı hat kurulabilir; planı tam dalda kod
 sürer, eksik dalda bekler. Dalları çakışan iki hat (ya da dalsız hat varken ikinci hat) kurulmaz.
+
+Sonradan gelen ana dal (MOT-BAS-1p): bir hattın kapısı kapandıktan (kod başladıktan) sonra planda olmayan bir dalın maddesi
+bekler (`sira.kod_kapisi`). O dal için `yh hat kur --dal KAT-ALAN` kısa hat açar: `[[dal_asama]]` ya da ana listeden
+yalnız dallar → maddeler → kapanis. Kısa hat bitince o dalda kod sürer; planda olan dala ikinci hat kurulmaz.
 """
 
 from __future__ import annotations
@@ -20,17 +24,29 @@ from .harita import Harita
 from .hata import YhHata
 from .islem import ekle
 from .metin import kapsama, kisa_ad
-from .sira import dal_listesi
+from .sira import baslangic_plani, dal_listesi, plan_dallari, plansiz_dallar
+
+DAL_KISA = ("dallar", "maddeler", "kapanis")
 
 
-def asamalar(ayar: Ayar) -> list[tuple[str, str]]:
-    liste: list[dict[str, Any]] = ayar.ham.get("asama") or sablon_oku(ayar.sablon).get("asama") or []
+def asamalar(ayar: Ayar, sonradan: bool = False) -> list[tuple[str, str]]:
+    """Hattın aşamaları; `sonradan` (kod başladıktan sonra gelen dal): `[[dal_asama]]`, yoksa ana listeden `DAL_KISA`."""
+    sab = sablon_oku(ayar.sablon)
+    liste: list[dict[str, Any]] = ayar.ham.get("asama") or sab.get("asama") or []
+    if sonradan:
+        kisa: list[dict[str, Any]] = ayar.ham.get("dal_asama") or sab.get("dal_asama") or []
+        liste = kisa or [a for a in liste if str(a["kod"]) in DAL_KISA]
     sonuc = [(str(a["kod"]), str(a["baslik"])) for a in liste]
     if not sonuc:
         raise YhHata(f"aşama listesi yok: şablon {ayar.sablon} ya da .yolharitasi.toml [[asama]]")
     if sonuc[-1][0] != "kapanis":
         raise YhHata("son aşama `kapanis` olmalı (kod kapısını taşır)")
     return sonuc
+
+
+def kesisir(a: str, b: str) -> bool:
+    """İki dal kodu aynı yeri kapsıyor mu: aynı kod ya da biri ötekinin kategorisi (UI ↔ UI-AJN)."""
+    return a == b or a.split("-")[0] == b or b.split("-")[0] == a
 
 
 def hat_ustleri(h: Harita) -> list[Any]:
@@ -51,15 +67,35 @@ def hat_dallari(ust: Any) -> list[str]:
     return dal_listesi(k) if k is not None else []
 
 
-def kur(ayar: Ayar, alan: str, baslik: str = "Başlangıç hattı: plan bitince kod", dal: str = "") -> list[str]:
+def kod_basladi(h: Harita, ust: Any) -> bool:
+    """Hattın kapısı onayla kapandı mı (iptal sayılmaz)."""
+    k = kapi_maddesi(ust)
+    return k is not None and h.etkin(k) == "x"
+
+
+def kur(ayar: Ayar, alan: str, baslik: str = "", dal: str = "") -> list[str]:
+    """Hattı kurar. Kapanmış hat yalnız planına düşen dalı reddeder. Kod başladıysa (`sira.baslangic_plani`) planda
+    olmayan dal için kısa hat kurulur (`--dal`)."""
     yeni = [d.strip().upper() for d in dal.split(",") if d.strip()]
-    for ust in hat_ustleri(Harita.yukle(ayar)):
+    h = Harita.yukle(ayar)
+    for ust in hat_ustleri(h):
         var = hat_dallari(ust)
-        if not var or not yeni or set(var) & set(yeni):
-            yer = ", ".join(sorted(set(var) & set(yeni))) or "bütün proje"
+        if kod_basladi(h, ust):
+            if not yeni:
+                raise YhHata(f"hat zaten kurulu: {ust.kod} (kod başladı; sonradan gelen dal için --dal KAT-ALAN)")
+            planli = sorted({d for d in yeni for p in plan_dallari(h, kapi_maddesi(ust)) if kesisir(d, p)})
+            if planli:
+                raise YhHata(f"dal zaten planda: {', '.join(planli)} ({ust.kod}); maddeyi doğrudan ekle (yh ekle)")
+            continue
+        cakisan = sorted({d for d in yeni for v in var if kesisir(d, v)})
+        if not var or not yeni or cakisan:
+            yer = ", ".join(cakisan) or "bütün proje"
             raise YhHata(f"hat zaten kurulu: {ust.kod} ({yer}; yh hat durum)")
-    liste = asamalar(ayar)
-    ust = ekle(ayar, alan, baslik, alanlar={"hat": "baslangic"})
+    sonradan = bool(baslangic_plani(h))
+    liste = asamalar(ayar, sonradan)
+    if not baslik:
+        baslik = f"Sonradan dal {', '.join(yeni)}: plan bitince kod" if sonradan else "Başlangıç hattı: plan bitince kod"
+    ust = ekle(ayar, alan, baslik, alanlar={"hat": "dal" if sonradan else "baslangic"})
     kimlikler = [ust]
     onceki: str | None = None
     for kod, ad in liste:
@@ -84,12 +120,22 @@ def durum(ayar: Ayar) -> str:
             acik = k is None or h.etkin(k) in BITMIS
             ozet.append(f"{', '.join(hat_dallari(u)) or 'bütün proje'}: {'kod sürer' if acik else 'bekler'}")
         bloklar.append("dallar: " + " · ".join(ozet))
+    if baslangic_plani(h):
+        yeni = plansiz_dallar(h)
+        alan = ustler[0].alan.kod or "<KAT-ALAN>"
+        if yeni:
+            bloklar.append(
+                f"yeni dal, planı yok (kodu bekler): {', '.join(yeni)} · kısa hat: yh hat kur --alan {alan} --dal {yeni[0]}"
+            )
+        else:
+            bloklar.append(f"sonradan gelen dal: yh hat kur --alan {alan} --dal KAT-ALAN (kısa hat; plan bitmeden kod yok)")
     return "\n\n".join(bloklar)
 
 
 def _hat_durumu(h: Harita, ust: Any) -> str:
     dallar = hat_dallari(ust)
-    satirlar = [f"{ust.kod} {ust.baslik}" + (f" (dal: {', '.join(dallar)})" if dallar else "")]
+    tur = "kısa hat, " if ust.deger("hat") == "dal" else ""
+    satirlar = [f"{ust.kod} {ust.baslik}" + (f" ({tur}dal: {', '.join(dallar)})" if dallar else "")]
     simdiki = None
     kapi_acik = True
     for m in ust.cocuklar:
@@ -430,6 +476,11 @@ def _dal_kodlari(h: Harita, asama: Any) -> str:
     return ",".join(sorted(str(c.deger("anadal")).upper() for c in _dal_cocuklari(h, asama)))
 
 
+def _hat_siniri(asama: Any) -> list[str]:
+    """Aşamanın hattı dal hattıysa (`dal::`) dalları: o hatta yalnız bu dallara düşen ana dal önerilir. Boş: sınır yok."""
+    return hat_dallari(asama.ust) if asama.ust is not None else []
+
+
 def dal_ekle(ayar: Ayar, ad: str, kod: str, amac: str = "", kategori_ad: str = "") -> str:
     """Ana dal önerisi: aşamanın çocuğu (`anadal:: KAT-ALAN`). Kategori projede yoksa `kategori_ad` ile yeni kategori önerilir."""
     kod = kod.strip().upper()
@@ -441,6 +492,9 @@ def dal_ekle(ayar: Ayar, ad: str, kod: str, amac: str = "", kategori_ad: str = "
     asama = _dallar_asamasi(h)
     if kod in _dal_kodlari(h, asama).split(","):
         raise YhHata(f"dal zaten önerili: {kod}")
+    sinir = _hat_siniri(asama)
+    if sinir and not any(kesisir(kod, d) for d in sinir):
+        raise YhHata(f"dal hattı yalnız kendi dalını önerir ({', '.join(sinir)}): {kod}")
     kat = kod.split("-")[0]
     alanlar = {"anadal": kod}
     if amac.strip():
@@ -458,7 +512,12 @@ def dal_sablondan(ayar: Ayar) -> list[str]:
     h = Harita.yukle(ayar)
     asama = _dallar_asamasi(h)
     var = set(_dal_kodlari(h, asama).split(",")) | {n.kod.upper() for n in h.notlar if n.kod}
-    return [dal_ekle(ayar, d["ad"], d["kod"], d["amac"], d["yenikat"]) for d in dal_onerileri(ayar) if d["kod"] not in var]
+    oneriler = _sinirda(dal_onerileri(ayar), _hat_siniri(asama))
+    return [dal_ekle(ayar, d["ad"], d["kod"], d["amac"], d["yenikat"]) for d in oneriler if d["kod"] not in var]
+
+
+def _sinirda(oneriler: list[dict[str, str]], sinir: list[str]) -> list[dict[str, str]]:
+    return [d for d in oneriler if not sinir or any(kesisir(d["kod"], s) for s in sinir)]
 
 
 def _dal_adi(c: Any) -> str:
@@ -531,8 +590,11 @@ def dal_listesi_metni(ayar: Ayar) -> str:
     durum, kid = _dal_onayi(ayar, h, asama)
     satirlar = [f"{asama.kod} dallar · {len(liste)} öneri · onay: {durum}{f' ({kid})' if kid else ''}"]
     if not liste:
+        sinir = _hat_siniri(asama)
+        if sinir:
+            satirlar.append(f"dal hattı: yalnız {', '.join(sinir)} önerilir")
         satirlar.append("liste boş. Şablon önerileri (yh hat dallar ekle --sablon):")
-        for d in dal_onerileri(ayar):
+        for d in _sinirda(dal_onerileri(ayar), sinir):
             yeni = f" (yeni kategori {d['yenikat']})" if d["yenikat"] else ""
             satirlar.append(f"  {d['kod']} {d['ad']}{yeni} · {d['amac']}")
         satirlar.append('projeye göre ekle: yh hat dallar ekle "<ad>" --kod KAT-ALAN --amac "…" [--kategori-ad "<ad>"]')
@@ -2074,3 +2136,156 @@ def risk_listesi(ayar: Ayar) -> str:
     satirlar.append('  yh hat risk ekle <konu> --soru "…" --olcut "neyi görünce evet" [--sure 30dk|2sa|1g]')
     satirlar.append('  hiçbiri yoksa: yh hat risk yok --neden "…"')
     return "\n".join(satirlar)
+
+
+# --- kapanış aşaması (MOT-BAS-1o): bütün ağaç gözden geçirilir, dogrula + kapsam temiz, kişi onayı; kod kapısı açılır ---
+
+SONRAKI_KAPANIS = {
+    "yok": "sıradaki: yh hat kapanis sor (ağaç + doğrulama tek soruda kişiye)",
+    "bekliyor": 'kişi onayı bekliyor (yh sor bekleyen_sorular); cevap: yh cevap <aşama> "onayla" | "<değişiklik>"',
+    "degisti": "ağaç onaydan sonra değişti: yh hat kapanis sor (yeniden)",
+    "red": "kişi değişiklik istedi: ağacı düzelt (yh ekle / yh iptal <ID>), sonra yh hat kapanis sor",
+    "onay": "onaylı: yh hat kapanis uygula (onay:: yazılır, aşama kapanır, kod kapısı açılır)",
+}
+
+
+def _kapanis_asamasi(h: Harita) -> Any:
+    m = _asama(h, "kapanis")
+    if m is None:
+        raise YhHata("açık `kapanis` aşaması yok (yh hat durum)")
+    return m
+
+
+def _kod_agaci(h: Harita, asama: Any) -> list[Any]:
+    """Kapının kapsadığı plan maddeleri: hat dışında, iptal olmayan, kapının dalında (dalsız hat: bütün proje)."""
+    from .sira import dalda_mi
+
+    dallar = dal_listesi(asama)
+    return [
+        m
+        for m in h.maddeler.values()
+        if m.kutu != "-" and not any(x.deger("hat") or x.deger("asama") for x in [m, *h.atalar(m)]) and dalda_mi(h, m, dallar)
+    ]
+
+
+def _kapanis_imzasi(h: Harita, asama: Any) -> str:
+    """Kod ağacının (kimlik + başlık) özeti: onaydan sonra madde eklenir / çıkar / adı değişirse onay geçmez."""
+    import hashlib
+
+    satirlar = sorted(f"{m.id}\t{m.baslik}" for m in _kod_agaci(h, asama))
+    return hashlib.sha256("\n".join(satirlar).encode("utf-8")).hexdigest()[:12]
+
+
+@dataclass
+class Kapanis:
+    asama: Any
+    asamalar: list[tuple[str, str, str]]  # (aşama, kod, etkin)
+    alanlar: list[tuple[str, int, int]]  # (alan kodu, açık yaprak, bitmiş yaprak)
+    hata: int
+    uyari: int
+    kapsam: int
+    sorular: list[str]
+    engeller: list[str]
+
+
+def kapanis_ozeti(ayar: Ayar) -> Kapanis:
+    """Plan kapanışı denetimi: önceki aşamalar bitti mi, kod ağacında iş var mı, kişide bekleyen soru var mı, `yh dogrula`
+    hatası ve `yh kapsam` birimi sıfır mı. Engel varsa kişiye sorulmaz."""
+    from .dogrula import dogrula
+    from .ice import kapsam
+
+    h = Harita.yukle(ayar)
+    asama = _kapanis_asamasi(h)
+    ust = asama.ust
+    asamalar = [(str(c.deger("asama") or "-"), str(c.kod), h.etkin(c)) for c in ust.cocuklar if c is not asama]
+    agac = _kod_agaci(h, asama)
+    sayim: dict[str, list[int]] = {}
+    for m in agac:
+        if m.yaprak:
+            s = sayim.setdefault(str(m.alan.kod or m.alan.yol.stem), [0, 0])
+            s[1 if h.etkin(m) in BITMIS else 0] += 1
+    alanlar = [(k, a, b) for k, (a, b) in sayim.items()]
+    bulgular = dogrula(ayar, h)
+    hata = sum(1 for b in bulgular if b.seviye == "hata")
+    eksik = len(kapsam(ayar))
+    sorular = [str(m.kod) for m in agac if m.kutu == "?"]
+    engeller = [f"aşama bitmedi: {a} {k}" for a, k, e in asamalar if e not in BITMIS]
+    if not any(a for _, a, _ in alanlar):
+        engeller.append("kod ağacında açık madde yok (yh hat maddeler)")
+    if hata:
+        engeller.append(f"yh dogrula: {hata} hata")
+    if eksik:
+        engeller.append(f"yh kapsam: {eksik} birim maddesiz (yh ice)")
+    if sorular:
+        engeller.append(f"kişide bekleyen soru: {', '.join(sorular)} (yh sor bekleyen_sorular)")
+    return Kapanis(asama, asamalar, alanlar, hata, len(bulgular) - hata, eksik, sorular, engeller)
+
+
+def _kapanis_onayi(ayar: Ayar, h: Harita, asama: Any) -> tuple[str, str]:
+    return _imzali_onay(ayar, asama, lambda: _kapanis_imzasi(h, asama))
+
+
+def kapanis_listesi(ayar: Ayar) -> str:
+    k = kapanis_ozeti(ayar)
+    h = Harita.yukle(ayar)
+    asama = h.madde(k.asama.id)
+    durum, kid = _kapanis_onayi(ayar, h, asama)
+    acik = sum(a for _, a, _ in k.alanlar)
+    satirlar = [f"{asama.kod} kapanis · onay: {durum}{f' ({kid})' if kid else ''}"]
+    satirlar.append("aşamalar: " + " · ".join(f"{a} {'✓' if e in BITMIS else '…'}" for a, _, e in k.asamalar))
+    satirlar.append(f"kod ağacı: {len(k.alanlar)} alan, {acik} açık madde")
+    satirlar += [f"  {kod}: {a} açık, {b} bitti" for kod, a, b in k.alanlar]
+    satirlar.append(f"yh dogrula: {k.hata} hata, {k.uyari} uyarı · yh kapsam: {'boş' if not k.kapsam else k.kapsam}")
+    if k.engeller:
+        satirlar.append("engel (kişiye sorulmaz):")
+        satirlar += [f"  {e}" for e in k.engeller]
+        return "\n".join(satirlar)
+    satirlar.append(SONRAKI_KAPANIS[durum])
+    return "\n".join(satirlar)
+
+
+def kapanis_sor(ayar: Ayar) -> str:
+    """Engel yoksa planın tamamı tek soruda kişiye (her zaman kişiye, geri dönüşsüz: kod kapısı açılır); imza yazılır."""
+    from . import olay
+    from .bicim import alan_yaz, not_yaz
+    from .suzgec import suz
+
+    k = kapanis_ozeti(ayar)
+    if k.asama.kutu == "?":
+        raise YhHata(f"{k.asama.kod} zaten kişide bekliyor (yh sor bekleyen_sorular)")
+    if k.engeller:
+        raise YhHata("plan kapanmaz: " + "; ".join(k.engeller))
+    acik = sum(a for _, a, _ in k.alanlar)
+    alanlar = ", ".join(f"{kod} {a}" for kod, a, _ in k.alanlar if a)
+    soru = (
+        f"Plan bitti mi, kod başlasın mı: {len(k.asamalar)} aşama tamam; kod ağacı {acik} açık madde ({alanlar}); "
+        f"yh dogrula {k.hata} hata, {k.uyari} uyarı; yh kapsam boş. Onaylanırsa kod kapısı açılır."
+    )
+    suz(ayar, soru, str(k.asama.kod), ["onayla", "değiştir"], "onayla", tur="kapanis", geri_donussuz=True)
+    with olay.Kilit(ayar.durum_dizini):
+        hh = Harita.yukle(ayar)
+        mm = hh.madde(k.asama.id)
+        alan_yaz(mm.alan.satirlar, mm, "imza", _kapanis_imzasi(hh, mm))
+        not_yaz(mm.alan.yol, mm.alan.satirlar)
+    return f"{k.asama.kod} [?] onay sorusu kişiye: {acik} açık madde, {len(k.alanlar)} alan"
+
+
+def kapanis_uygula(ayar: Ayar) -> str:
+    """Onaylıysa denetimi yeniden çalıştırır (engel çıkarsa kapanmaz), `onay::` alanına kişi kararını yazar ve aşamayı
+    kanıtla kapatır: kod kapısı açılır."""
+    from datetime import date
+
+    from .islem import bitti
+
+    h = Harita.yukle(ayar)
+    asama = _kapanis_asamasi(h)
+    durum, kid = _kapanis_onayi(ayar, h, asama)
+    if durum != "onay":
+        raise YhHata(f"plan kapanışı onaylı değil ({durum}): yh hat kapanis")
+    k = kapanis_ozeti(ayar)
+    if k.engeller:
+        raise YhHata("plan kapanmaz (onaydan sonra): " + "; ".join(k.engeller))
+    _alan_koy(ayar, asama.id, "onay", f"kişi {kid} {date.today().isoformat()}")
+    acik = sum(a for _, a, _ in k.alanlar)
+    bitti(ayar, asama.id, f"kişi: onay {kid} · yh dogrula {k.hata} hata · yh kapsam boş · {acik} açık madde")
+    return f"{asama.kod} plan kapandı (onay {kid}); kod kapısı AÇIK (yh hat durum)"

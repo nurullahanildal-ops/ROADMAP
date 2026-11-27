@@ -35,6 +35,9 @@ kademe = 1
 [kaynaklar]
 planlar = "docs/*.md"
 
+[kos]
+limit_basta = true  # yeni sohbette her hesabın limiti bir kez okunur
+
 [tarif]
 test = "py -3.12 -m unittest discover -s tests -t ."
 lint = "uvx ruff check ."

@@ -2,10 +2,12 @@
 
 from __future__ import annotations
 
+import os
 import shutil
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 from yolharitasi.ayar import Ayar, yukle
 from yolharitasi.harita import Harita
@@ -119,6 +121,10 @@ class KasaTesti(unittest.TestCase):
     def setUp(self) -> None:
         self._gecici = Path(tempfile.mkdtemp(prefix="yh-örnek-"))
         self.kok = kur(self._gecici / "proje kökü")
+        # Claude Code içinden koşulan testler gerçek oturumun bağlamını okumasın (devir.baglam_oku)
+        yama = mock.patch.dict(os.environ, {"CLAUDE_CODE_SESSION_ID": "", "YH_KOS_SURUCU": ""})
+        yama.start()
+        self.addCleanup(yama.stop)
 
     def tearDown(self) -> None:
         shutil.rmtree(self._gecici, ignore_errors=True)

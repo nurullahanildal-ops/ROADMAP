@@ -122,6 +122,22 @@ class EkleTesti(KasaTesti):
         islem.ekle(self.ayar, None, "gerileme testi", ust="be-ses-1")
         self.assertEqual(self.harita().madde("be-ses-1").kutu, " ")
 
+    def test_gecersiz_alan_degeri_reddedilir_nota_yazilmaz(self) -> None:
+        once = self.not_metni("alanlar/Backend-Çekirdek/Ses yolu.md")
+        for ad, deger, ipucu in (
+            ("oncelik", "yuksek", "P0 | P1 | P2 | P3"),
+            ("boyut", "XL", "S | M | L"),
+            ("efor", "opus", "sonnet-low"),
+            ("kisi", "ben", "karar | el"),
+        ):
+            with self.subTest(ad=ad):
+                with self.assertRaises(YhHata) as c:
+                    islem.ekle(self.ayar, "BE-SES", "kötü", alanlar={ad: deger})
+                self.assertIn(ipucu, str(c.exception))
+        self.assertEqual(self.not_metni("alanlar/Backend-Çekirdek/Ses yolu.md"), once)
+        k = islem.ekle(self.ayar, "BE-SES", "iyi", alanlar={"oncelik": "P1", "boyut": "M", "efor": "opus-high", "kisi": "karar"})
+        self.assertEqual(self.harita().madde(k).deger("oncelik"), "P1")
+
     def test_alan_ac(self) -> None:
         yol = islem.alan_ac(self.ayar, "UI-AYR", "Ayarlar ekranı", "UI")
         self.assertEqual(yol.name, "Ayarlar ekranı.md")

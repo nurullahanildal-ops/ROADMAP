@@ -16,8 +16,11 @@ class HatTesti(KasaTesti):
 
     def asamalari_bitir(self, ids: list[str]) -> None:
         for i in ids[1:]:
-            if self.harita().madde(i).deger("kapi"):
+            m = self.harita().madde(i)
+            if m.deger("kapi"):
                 yeniden.ayarla(self.ayar, i, "onay", "kişi", "plan kapanışı onaylandı")
+            if m.cocuklar:
+                continue  # üst aşama çocukları bitince kendiliğinden biter
             islem.basla(self.ayar, i)
             islem.bitti(self.ayar, i, "kişi: aşama tamam")
 
@@ -77,6 +80,49 @@ class HatTesti(KasaTesti):
         self.assertTrue(m.deger("asama") or not m.kod.startswith("UI"), "imleç eksik dalın kodunu önermez")
         self.asamalari_bitir(ui)
         self.assertEqual(islem.basla(self.ayar, "ui-ajn-2b").kutu, "/")
+
+    def test_sonradan_dal_kisa_hat_bitmeden_kod_yok(self) -> None:
+        ids = self.hat_kur()
+        dallar = next(i for i in ids if self.harita().madde(i).deger("asama") == "dallar")
+        d = islem.ekle(self.ayar, None, "Dal: BE-SES Ses", ust=dallar, alanlar={"anadal": "BE-SES"})
+        islem.bitti(self.ayar, d, "kişi: onay")
+        g = islem.ekle(self.ayar, None, "Dal: GUV-ONY Onay", ust=dallar, alanlar={"anadal": "GUV-ONY"})
+        islem.iptal(self.ayar, g, "kişi istemedi")
+        self.asamalari_bitir(ids)
+        with self.assertRaisesRegex(YhHata, "yeni dal GUV-ONY planı yok"):
+            islem.basla(self.ayar, "guv-ony-1")
+        with self.assertRaisesRegex(YhHata, "yeni dal UI-AJN planı yok"):
+            islem.basla(self.ayar, "ui-ajn-2b")
+        self.assertEqual(islem.basla(self.ayar, "be-ses-2").kutu, "/", "planlı dal kod sürer")
+        islem.bitti(self.ayar, "be-ses-2", "test 1/1")
+        self.assertIn("yeni dal, planı yok (kodu bekler): UI-AJN", hat.durum(self.ayar))
+        with self.assertRaisesRegex(YhHata, "kod başladı"):
+            hat.kur(self.ayar, "BE-HAT")
+        with self.assertRaisesRegex(YhHata, "dal zaten planda: BE-SES"):
+            hat.kur(self.ayar, "BE-HAT", dal="BE-SES")
+        with self.assertRaisesRegex(YhHata, "dal zaten planda: BE"):
+            hat.kur(self.ayar, "BE-HAT", dal="BE")
+        kisa = hat.kur(self.ayar, "BE-HAT", dal="UI-AJN")
+        h = self.harita()
+        self.assertEqual([h.madde(i).deger("asama") for i in kisa[1:]], ["dallar", "maddeler", "kapanis"], "kısa hat")
+        self.assertEqual(h.madde(kisa[0]).deger("hat"), "dal")
+        self.assertIn("kısa hat, dal: UI-AJN", hat.durum(self.ayar))
+        with self.assertRaisesRegex(YhHata, "kod kapısı: UI-AJN dalı planı bitmedi"):
+            islem.basla(self.ayar, "ui-ajn-2b")
+        with self.assertRaisesRegex(YhHata, "zaten kurulu.*UI"):
+            hat.kur(self.ayar, "BE-HAT", dal="UI")
+        with self.assertRaisesRegex(YhHata, "yalnız kendi dalını"):
+            hat.dal_ekle(self.ayar, "Yeni", "BE-YENI")
+        self.assertEqual(hat.dal_sablondan(self.ayar), [], "şablon önerileri dal dışında")
+        self.asamalari_bitir(kisa)
+        self.assertEqual(islem.basla(self.ayar, "ui-ajn-2b").kutu, "/", "kısa hat bitince yeni dal kod sürer")
+        self.assertIn("yeni dal, planı yok (kodu bekler): GUV-ONY · kısa hat", hat.durum(self.ayar), "UI-AJN listeden çıktı")
+
+    def test_dal_hatti_kapaninca_hatsiz_dal_beklemez(self) -> None:
+        be = self.hat_kur(dal="BE-SES")
+        self.asamalari_bitir(be)
+        self.assertEqual(islem.basla(self.ayar, "ui-ajn-2b").kutu, "/", "yarım projede hatsız dal yeni dal sayılmaz")
+        self.assertEqual(len(hat.kur(self.ayar, "BE-HAT", dal="UI")), 13, "bütün proje planı yok: tam hat")
 
     def test_hat_yoksa_etkisiz(self) -> None:
         self.assertIn("kurulu değil", hat.durum(self.ayar))
@@ -782,6 +828,94 @@ class KilometreTesti(KasaTesti):
         m = self.harita().madde(asama)
         self.assertEqual(self.harita().etkin(m), "x")
         self.assertIn("kişi: karar K-", str(m.deger("kanit")))
+
+    # --- kapanış aşaması (MOT-BAS-1o) ---
+
+    def hat_kapanis_asamasi(self) -> tuple[list[str], str]:
+        from yolharitasi import suzgec
+
+        islem.alan_ac(self.ayar, "BE-HAT", "Başlangıç", "BE")
+        ids = hat.kur(self.ayar, "BE-HAT")
+        for i in ids[1:-1]:
+            islem.basla(self.ayar, i)
+            islem.bitti(self.ayar, i, "kişi: aşama tamam")
+        suzgec.cevap(self.ayar, "UI-AJN-2a", "evet")  # örnek kasada kişide bekleyen soru: kapanış engeli
+        return ids, ids[-1]
+
+    def test_kapanis_engel_varken_sorulmaz(self) -> None:
+        islem.alan_ac(self.ayar, "BE-HAT", "Başlangıç", "BE")
+        ids = hat.kur(self.ayar, "BE-HAT")
+        for i in ids[1:-2]:
+            islem.basla(self.ayar, i)
+            islem.bitti(self.ayar, i, "kişi: aşama tamam")
+        yeniden.ayarla(self.ayar, ids[-1], "onay", "kişi", "elle")  # elle onay bağımlılığı aşmaz
+        with self.assertRaisesRegex(YhHata, "açık `kapanis`|bağımlılığı bitmemiş"):
+            islem.bitti(self.ayar, ids[-1], "kişi: tamam")
+        liste = hat.kapanis_listesi(self.ayar)
+        self.assertIn("aşama bitmedi: duzen", liste)
+        self.assertIn("kişide bekleyen soru: UI-AJN-2a", liste)
+        with self.assertRaisesRegex(YhHata, "plan kapanmaz: aşama bitmedi: duzen"):
+            hat.kapanis_sor(self.ayar)
+        islem.basla(self.ayar, ids[-2])
+        islem.bitti(self.ayar, ids[-2], "kişi: aşama tamam")
+        kirik = "---\ntur: alan\nkod: BE-KIR\n---\n# Kırık\n\n- [ ] **1** Bağımlı [id:: be-kir-1] [dependsOn:: yok-1]\n"
+        self.not_yaz("alanlar/Backend-Çekirdek/Kırık.md", kirik)
+        liste = hat.kapanis_listesi(self.ayar)
+        self.assertRegex(liste, r"yh dogrula: [1-9]\d* hata")
+        self.assertIn("engel (kişiye sorulmaz)", liste)
+        with self.assertRaisesRegex(YhHata, "yh dogrula: [1-9]"):
+            hat.kapanis_sor(self.ayar)
+        self.assertNotEqual(self.harita().madde(ids[-1]).kutu, "?", "engelde soru açılmaz")
+
+    def test_kapanis_onayla_kod_kapisi_acilir_agac_degisirse_onay_gecmez(self) -> None:
+        from yolharitasi import suzgec
+        from yolharitasi.sira import kod_kapisi
+
+        ids, asama = self.hat_kapanis_asamasi()
+        kod = islem.ekle(self.ayar, "BE-SES", "Kod işi")
+        h = self.harita()
+        self.assertIsNotNone(kod_kapisi(h, h.madde(kod)), "kapanmadan kod kapalı")
+        liste = hat.kapanis_listesi(self.ayar)
+        self.assertIn("yh kapsam: boş", liste)
+        self.assertIn("BE-SES:", liste)
+        self.assertIn("hat kapanis sor", liste)
+        with self.assertRaisesRegex(YhHata, r"onaylı değil \(yok\)"):
+            hat.kapanis_uygula(self.ayar)
+        self.assertIn("[?] onay sorusu kişiye", hat.kapanis_sor(self.ayar))
+        self.assertEqual(self.harita().madde(asama).kutu, "?")
+        with self.assertRaisesRegex(YhHata, "zaten kişide"):
+            hat.kapanis_sor(self.ayar)
+        suzgec.cevap(self.ayar, asama, "onayla")
+        islem.ekle(self.ayar, "BE-SES", "Sonradan eklenen iş")
+        self.assertIn("onay: degisti", hat.kapanis_listesi(self.ayar))
+        with self.assertRaisesRegex(YhHata, r"onaylı değil \(degisti\)"):
+            hat.kapanis_uygula(self.ayar)
+        hat.kapanis_sor(self.ayar)
+        suzgec.cevap(self.ayar, asama, "onayla")
+        kod_kodu = str(self.harita().madde(kod).kod)
+        suzgec.suz(self.ayar, "Kod işi hangi kitaplıkla?", kod_kodu, ["a", "b"], "a", geri_donussuz=True)
+        with self.assertRaisesRegex(YhHata, f"onaydan sonra.*kişide bekleyen soru: {kod_kodu}"):
+            hat.kapanis_uygula(self.ayar)
+        suzgec.cevap(self.ayar, kod_kodu, "a")
+        self.assertIn("kod kapısı AÇIK", hat.kapanis_uygula(self.ayar))
+        h = self.harita()
+        m = h.madde(asama)
+        self.assertEqual(h.etkin(m), "x")
+        self.assertRegex(str(m.deger("onay")), r"^kişi K-\d+ \d{4}-\d\d-\d\d$")
+        self.assertIn("yh dogrula 0 hata · yh kapsam boş", str(m.deger("kanit")))
+        self.assertIsNone(kod_kapisi(h, h.madde(kod)), "onaylı kapanışla kod kapısı açık")
+
+    def test_kapanis_red_degisiklik_ister(self) -> None:
+        from yolharitasi import suzgec
+
+        _, asama = self.hat_kapanis_asamasi()
+        islem.ekle(self.ayar, "BE-SES", "Kod işi")
+        hat.kapanis_sor(self.ayar)
+        suzgec.cevap(self.ayar, asama, "değiştir: API dalı eksik")
+        self.assertIn("kişi değişiklik istedi", hat.kapanis_listesi(self.ayar))
+        with self.assertRaisesRegex(YhHata, r"onaylı değil \(red\)"):
+            hat.kapanis_uygula(self.ayar)
+        self.assertNotIn(self.harita().etkin(self.harita().madde(asama)), "x-")
 
 
 if __name__ == "__main__":

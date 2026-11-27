@@ -93,8 +93,8 @@ def dogrula(ayar: Ayar, h: Harita | None = None) -> list[Bulgu]:
             for ad in m.alanlar:
                 if ad not in BILINEN_ALANLAR:
                     uyari(my, f"bilinmeyen alan: {ad}")
-            if (k := m.deger("kisi")) and k not in ("karar", "el", "§8"):
-                uyari(my, f"kisi:: karar | el | §8 olmalı ({k})")
+            if (k := m.deger("kisi")) and k not in ("karar", "el", "onay", "§8"):
+                uyari(my, f"kisi:: karar | el | onay | §8 olmalı ({k})")
             if (p := m.deger("oncelik")) and p not in ("P0", "P1", "P2", "P3"):
                 uyari(my, f"oncelik:: P0–P3 olmalı ({p})")
             if (bo := m.deger("boyut")) and bo not in ("S", "M", "L"):

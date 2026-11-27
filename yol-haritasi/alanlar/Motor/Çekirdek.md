@@ -16,6 +16,11 @@ Amaç: motorun çekirdeği (TASARIM §16 Y1).
   - boyut:: S
   - oncelik:: P2
   - dosyalar:: motor/yolharitasi/cli.py,motor/yolharitasi/islem.py
+  - kanit:: test: tests.test_islem.test_gecersiz_alan_degeri_reddedilir_nota_yazilmaz (oncelik yuksek / boyut XL / efor opus / kisi ben reddedilir, not değişmez, ileti doğru biçimi söyler); islem.alanlari_denetle ekle'de kilitten önce; yh oncelik argparse choices + yeniden.oncelik P0–P3; tam takım 264 test, ruff ve mypy temiz
+  - sorun:: S-0020
 - [ ] **3** Alan notlarını böl: Başlangıç hattı (12 KB) ve Plan yürütücü (10 KB) ≤ 8 KB; kimlikler ve bağlar korunur [id:: mot-cek-3] ^mot-cek-3
   - kabul:: yh dogrula 0 uyarı; kimlik sayısı aynı
   - boyut:: S
+- [ ] **4** test_devir.test_kendi_haritasi düşüyor: gerçek harita 'Biten' satırı 'kanıt (test|commit|ölçüm|kişi)' yerine 'kanıt eklenti/…' (dosya kanıtı) gösteriyor [id:: mot-cek-4] ^mot-cek-4
+  - boyut:: S
+  - bulundu:: mot-cek-2

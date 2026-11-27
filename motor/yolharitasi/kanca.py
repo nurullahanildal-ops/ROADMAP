@@ -5,7 +5,9 @@ Kancalar sessiz başarısız olur: proje `yh` kullanmıyorsa ya da hata olursa h
 
 from __future__ import annotations
 
+import contextlib
 import json
+import os
 import sys
 from pathlib import Path
 from typing import Any
@@ -30,6 +32,28 @@ def _kok(girdi: dict[str, Any]) -> Path | None:
     return None
 
 
+def _limit_tazele_baslat(ayar: Any, girdi: dict[str, Any]) -> None:
+    """Yeni sohbette (`source: startup`) hesap başına limiti arka planda tazeler; oturumu bekletmez, sürücüde çalışmaz."""
+    if os.environ.get("YH_KOS_SURUCU") or girdi.get("source", "startup") != "startup":
+        return
+    if not ayar.ham.get("kos", {}).get("limit_basta", True):
+        return
+    import subprocess
+
+    giris = Path(__file__).resolve().parent.parent.parent / "yh.py"
+    bayrak = getattr(subprocess, "CREATE_NO_WINDOW", 0) | getattr(subprocess, "DETACHED_PROCESS", 0)
+    with contextlib.suppress(OSError):
+        subprocess.Popen(  # noqa: S603
+            [sys.executable, str(giris), "kos", "limit"],
+            cwd=ayar.kok,
+            stdin=subprocess.DEVNULL,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            creationflags=bayrak,
+            close_fds=True,
+        )
+
+
 def baslangic(girdi: dict[str, Any]) -> dict[str, Any] | None:
     from .beyin import kaldigimiz_yer
     from .gorunum import sayilar
@@ -39,6 +63,7 @@ def baslangic(girdi: dict[str, Any]) -> dict[str, Any] | None:
     if kok is None:
         return None
     ayar = yukle(kok)
+    _limit_tazele_baslat(ayar, girdi)
     h = Harita.yukle(ayar)
     yer = kaldigimiz_yer(ayar, h, "", imlece_al=False).splitlines()
     s = sayilar(h)
@@ -63,12 +88,13 @@ def baslangic(girdi: dict[str, Any]) -> dict[str, Any] | None:
 
 
 def bitis(girdi: dict[str, Any]) -> dict[str, Any] | None:
+    from .devir import baglam_token, baglam_yuzde
     from .harita import Harita
     from .katman import maliyet_yaz
 
     kok = _kok(girdi)
-    if kok is None:
-        return None
+    if kok is None or os.environ.get("YH_KOS_SURUCU"):
+        return None  # sürücünün `claude -p` alt oturumu: ana sohbetin bağlam kaydına karışmaz (MOT-KOS-20a)
     ayar = yukle(kok)
     bayt = 0
     yol = girdi.get("transcript_path")
@@ -76,7 +102,10 @@ def bitis(girdi: dict[str, Any]) -> dict[str, Any] | None:
         bayt = Path(str(yol)).stat().st_size
     h = Harita.yukle(ayar)
     yapilan = next((m for m in h.maddeler.values() if m.kutu == "/" and m.yaprak), None)
-    yuzde = maliyet_yaz(ayar, bayt, str(girdi.get("session_id", "")), yapilan.id if yapilan else "") if bayt else None
+    token = baglam_token(Path(str(yol))) if bayt else None
+    canli = baglam_yuzde(ayar, token) if token is not None else None
+    oturum = str(girdi.get("session_id", ""))
+    yuzde = maliyet_yaz(ayar, bayt, oturum, yapilan.id if yapilan else "", yuzde=canli) if bayt else None
     uyari = []
     if yapilan is not None:
         uyari.append(f"{yapilan.kod} hâlâ [/]: bitti ise `yh bitti {yapilan.kod} --kanit …`")

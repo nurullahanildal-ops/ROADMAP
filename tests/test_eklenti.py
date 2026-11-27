@@ -115,7 +115,7 @@ class SaglikTesti(KasaTesti):
         once = cmd.read_bytes()
         toml = self.kok / ".yolharitasi.toml"
         toml.write_text(
-            toml.read_text(encoding="utf-8") + "\n[uyarla.tasinacak]\n\"2d\" = \"kart skill\"\n",
+            toml.read_text(encoding="utf-8") + '\n[uyarla.tasinacak]\n"2d" = "kart skill"\n',
             encoding="utf-8",
             newline="\n",
         )
@@ -163,6 +163,19 @@ class KancaTesti(KasaTesti):
         self.assertIn("BE-SES-2 hâlâ [/]", str(v["systemMessage"]))
         self.assertIn("bağlam ~%58", str(v["systemMessage"]))
         self.assertEqual(json.loads((self.ayar.durum_dizini / "baglam.json").read_text(encoding="utf-8"))["yuzde"], 58)
+
+    def test_bitis_token_olcer_surucu_yazmaz(self) -> None:
+        """MOT-KOS-20a: kayıtta usage varsa yüzde token'dan; sürücü alt oturumu (YH_KOS_SURUCU=1) baglam.json yazmaz."""
+        konusma = self.kok / "konusma.jsonl"
+        u = {"input_tokens": 1, "cache_read_input_tokens": 99_999, "output_tokens": 0}
+        konusma.write_text(json.dumps({"type": "assistant", "message": {"usage": u}}) + "\n", encoding="utf-8")
+        girdi = {"cwd": str(self.kok), "transcript_path": str(konusma), "session_id": "o2"}
+        with mock.patch.dict(os.environ, {"YH_KOS_SURUCU": "1"}):
+            self.calistir("bitis", girdi)
+        self.assertFalse((self.ayar.durum_dizini / "baglam.json").exists())
+        self.calistir("bitis", girdi)
+        v = json.loads((self.ayar.durum_dizini / "baglam.json").read_text(encoding="utf-8"))
+        self.assertEqual((v["yuzde"], v["oturum"]), (50, "o2"))
 
 
 class EtkiNiyetiTesti(KasaTesti):
@@ -222,6 +235,22 @@ class EklentiDosyalariTesti(unittest.TestCase):
             self.assertEqual(kur_kullanici.kur(KOK, cl), [], "ikinci kurulum bir şey yazmaz")
             hooks = json.loads((cl / "settings.json").read_text(encoding="utf-8"))["hooks"]
             self.assertEqual({k: len(v) for k, v in hooks.items()}, {"SessionStart": 1, "Stop": 1}, "kanca bir kez")
+
+    def test_eklenti_kasaya_kurulur_ikinci_bos(self) -> None:
+        from yolharitasi import kurulum
+
+        with tempfile.TemporaryDirectory() as d:
+            kasa = Path(d)
+            hedef = kasa / ".obsidian" / "plugins" / "yh-agac"
+            hedef.mkdir(parents=True)
+            (hedef / "main.js").write_text("eski", encoding="utf-8")
+            yazilan = kurulum.eklenti_kur(kasa)
+            self.assertEqual((hedef / "main.js").read_text(encoding="utf-8"), "eski", "var olana dokunmaz")
+            self.assertEqual({p.name for p in yazilan}, {"manifest.json", "styles.css"})
+            self.assertTrue((hedef / "manifest.json").is_file())
+            self.assertEqual(kurulum.eklenti_kur(kasa), [], "ikinci kurulum boş")
+        with tempfile.TemporaryDirectory() as d:
+            self.assertEqual(len(kurulum.eklenti_kur(Path(d))), 3)
 
     def test_skill_komutlari_cli_da_var(self) -> None:
         from yolharitasi.cli import _ayristirici

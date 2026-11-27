@@ -88,7 +88,7 @@ Amaç: Fikirden soy ağacına: kod yazılmadan önceki her adım sırayla sorula
   - bulundu:: mot-bas-1j
 - [ ] **9** bitti [ ] iken yalnız plan kapısını denetler: kisi:: (karar / el) maddesi onaysız kapanır; kapı türüne göre karar [id:: mot-bas-9] ^mot-bas-9
   - bulundu:: mot-bas-1j
-- [ ] **10** Yarım projede mimari denetim: amaç ↔ mimari, backend, dosya yapısı; düzeltme maddeye, büyük değişiklik kişiye (F-0006) [id:: mot-bas-10] [dependsOn:: mot-bas-2d, mot-srg-1c] ^mot-bas-10
+- [x] **10** Yarım projede mimari denetim: amaç ↔ mimari, backend, dosya yapısı; düzeltme maddeye, büyük değişiklik kişiye (F-0006) [id:: mot-bas-10] [dependsOn:: mot-bas-2d, mot-srg-1c] ^mot-bas-10
   - kaynak:: [[F-0006 Yarım projede mimari denetim 3 soru]]
   - [x] **10a** Amaç ↔ mimari: geri çıkarılan amaç (2b) + kod haritası (EKL-KUR-1f) ile mimari özet; daha iyi yöntem için benzer projeler (§21.2); gerekçeli öneri [id:: mot-bas-10a] ^mot-bas-10a
     - kaynak:: [[F-0006 Yarım projede mimari denetim 3 soru]]
@@ -102,8 +102,9 @@ Amaç: Fikirden soy ağacına: kod yazılmadan önceki her adım sırayla sorula
   - [x] **10d** Bulgular haritaya: küçük düzeltme doğrudan madde; büyük mimari değişiklik kisi:: karar kapısı + tek turda soru (ölçüt: dokunduğu alan / çekirdek klasör) [id:: mot-bas-10d] ^mot-bas-10d
     - kaynak:: [[F-0006 Yarım projede mimari denetim 3 soru]]
     - kanit:: test test_bulgular 9/9 (yeni: ölçüt alan sayısı / kod çekirdeği klasörü / bayrak, test klasörü çekirdek değil; mimari kart önerisi kanıtlı + cevap kısmen/değil büyük; uygula küçük madde kapısız, büyük kisi:: karar + sira.kapi kişi, tek karar maddesi [?] bütün büyük kodları soruda, yeniden çalışınca eklemez ve ikinci soru açmaz; onay hepsi: onay:: + kapı açılır + karar maddesi biter; kodla seçim: seçilmeyen iptal; anlaşılmayan cevap hata; liste sonradan değişti: onay reddedilir, --sor aynı karar maddesini yeni imzayla sorar, eski seçenek / cevap silinir; hiçbiri: hepsi iptal; backend ters katman iki dal alanı büyük, SQL sorunu kapıya girmez; yapi --uygula da ortak ölçüt; CLI yh yarim bulgular göster / --uygula --oneri); tam takım 258/258; mutasyon 13/13 yakalandı; ruff check + format (kendi dosyaları) + mypy temiz; yh dogrula 0 hata; gerçek depoda yh yarim bulgular çalıştı (2 küçük, 0 büyük); dosya: motor/yolharitasi/bulgular.py, motor/yolharitasi/yapi.py, motor/yolharitasi/backend.py, motor/yolharitasi/mimari.py, motor/yolharitasi/cli.py, tests/test_bulgular.py, skills/yh/reference/hat.md, docs/TASARIM.md; commit yok
-  - [ ] **10e** Uçtan uca: örnek yarım projede 3 soru maddelere döner; boşluk analizi (2e) denetimden sonra (test_uctan_uca) [id:: mot-bas-10e] ^mot-bas-10e
+  - [x] **10e** Uçtan uca: örnek yarım projede 3 soru maddelere döner; boşluk analizi (2e) denetimden sonra (test_uctan_uca) [id:: mot-bas-10e] ^mot-bas-10e
     - kaynak:: [[F-0006 Yarım projede mimari denetim 3 soru]]
+    - kanit:: test 260/260 OK (test_uctan_uca 2/2; test_yarim_projede_uc_soru_maddelere_doner: ağaç→mimari/backend/yapı bulguları bulundu:: maddeye, büyükler kisi::karar tek soru, onay sonrası sıradaki boşluk analizi 2e) · ruff temiz · mypy 39 dosya temiz · dosya: tests/test_uctan_uca.py
 - [ ] **11** Birden çok açık hat: aşama komutları (dallar / maddeler / kapanis) ilk açık hattı seçer; iki kısa hat aynı anda açıkken hat seçimi (--hat <ID>) [id:: mot-bas-11] ^mot-bas-11
   - bulundu:: mot-bas-1p
 - [ ] **12** yh kapsam: ice:: yarim:… / denetim:… anahtarlı maddeler [[ice]] kaynağı olmadığı için 'kaynakta yok (kapandı)' sayılıyor; kaynagi_kapanan yalnız [[ice]] birim anahtarlarına baksın [id:: mot-bas-12] ^mot-bas-12

@@ -155,7 +155,7 @@ class DosyaTesti(KasaTesti):
         eski = yol.read_text(encoding="utf-8")
 
         def yaz(ek: str) -> None:
-            yol.write_text(eski.replace('kok = "veri"', ek + "\nkok = \"veri\""), encoding="utf-8", newline="\n")
+            yol.write_text(eski.replace('kok = "veri"', ek + '\nkok = "veri"'), encoding="utf-8", newline="\n")
 
         for motor in ("komut", "bilinmeyen"):
             yaz(f'motor = "{motor}"')

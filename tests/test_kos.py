@@ -407,6 +407,34 @@ class KosTesti(KasaTesti):
         self.assertEqual(set(veri["hesaplar"]), {".claude", ".claude-ikinci"})
         self.assertNotIn("@", yol.read_text(encoding="utf-8"))
 
+    def test_limit_tazele_her_hesabi_ayri_yazar(self) -> None:
+        ayar = self.ayar
+        pencere = {
+            "unifiedWindows": {
+                "five_hour": {"utilization": 0.5, "resetsAt": 9000},
+                "seven_day": {"utilization": 0.1, "resetsAt": 9500},
+            }
+        }
+        cikti = json.dumps({"type": "rate_limit_event", "rate_limit_info": pencere})
+        ana, ikinci = self.ev / ".claude", self.ev / ".claude-ikinci"
+        for d in (ana, ikinci):
+            d.mkdir()
+            (d / ".credentials.json").write_text("{}", encoding="utf-8")
+        ayar.ham.setdefault("kos", {})["hesaplar"] = [str(ana), str(ikinci)]
+        gelen: list[Path | None] = []
+
+        def sahte(d: Path | None) -> str:
+            gelen.append(d)
+            return cikti
+
+        r = kos.limit_tazele(ayar, 5.0, sahte)
+        self.assertEqual(gelen, [ana, ikinci])
+        self.assertEqual(set(r), {".claude", ".claude-ikinci"})
+        self.assertEqual(r[".claude"]["five_hour"], {"utilization": 50.0, "resetsAt": 9000.0})
+        veri = json.loads((ayar.durum_dizini / "limit.json").read_text(encoding="utf-8"))
+        self.assertEqual(set(veri["hesaplar"]), set(r))
+        self.assertEqual(kos.limit_tazele(ayar, 6.0, lambda d: "çıktı yok"), {}, "okunamayan hesap eski kaydı bozmaz")
+
     def test_sur_limitte_bekler_ve_ayni_maddeden_surer(self) -> None:
         simdi = [1000.0]
         uykular: list[float] = []
@@ -605,10 +633,8 @@ class KosTesti(KasaTesti):
             self.assertEqual(len(satir), 2, satir)
             self.assertTrue(
                 satir[0].startswith(
-
                     "-p --output-format stream-json --verbose --model sonnet --effort medium --permission-mode auto "
                     "--strict-mcp-config --disable-slash-commands --tools Read,Edit,Write,Bash,Grep,Glob|[ctx:atla]~P"
-
                 ),
                 satir[0],
             )
@@ -760,9 +786,7 @@ class KosTesti(KasaTesti):
         self.assertEqual((k["arac"], k["token"]), (2, 335))
 
     def test_sozlesme_okuma_kurallari_kos_md_ile_ayni(self) -> None:
-        md = (Path(kos.__file__).resolve().parents[2] / "skills" / "yh" / "reference" / "kos.md").read_text(
-            encoding="utf-8"
-        )
+        md = (Path(kos.__file__).resolve().parents[2] / "skills" / "yh" / "reference" / "kos.md").read_text(encoding="utf-8")
         md = re.sub(r"\s+", " ", md)
         sozlesme = re.sub(r"\s+", " ", kos.SOZLESME)
         for parca in (
