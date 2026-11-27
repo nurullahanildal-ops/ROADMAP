@@ -645,6 +645,47 @@ def canli_bayat(ayar: Ayar, saat: Callable[[], float] = time.time, canli: Callab
     return None
 
 
+def _sure(sn: float) -> str:
+    sn = max(0, int(sn))
+    return f"{sn // 60} dk" if sn >= 60 else f"{sn} sn"
+
+
+def durum_satiri(ayar: Ayar, saat: Callable[[], float] = time.time, canli: Callable[[int], bool] | None = None) -> str:
+    """Claude Code `statusLine` için TEK satır (F-0008); ağ yok, yalnız yerel dosya.
+    Taze canlı dosya: `kos ▶ KOD · yer model · süre · son araç`; sürücü kaydı var ama ölü / bayat: `kos ✖ durdu (neden)`;
+    kayıt yoksa: `ad %yüzde · sıradaki KOD`."""
+    v = canli_oku(ayar)
+    simdi = saat()
+    if v:
+        neden = canli_bayat(ayar, saat, canli)
+        if neden:
+            if isinstance(v.get("surucu"), dict):
+                return f"kos ✖ durdu ({neden})"
+        else:
+            m = v.get("madde")
+            sv = v.get("surucu")
+            s: dict[str, Any] = sv if isinstance(sv, dict) else {}
+            if isinstance(m, dict):
+                try:
+                    sure = _sure(simdi - float(m.get("baslangic") or simdi))
+                except (TypeError, ValueError):
+                    sure = "?"
+                parcalar = [f"kos ▶ {m.get('kod') or m.get('id')}", f"{m.get('yer') or '?'} {m.get('model') or ''}".strip(), sure]
+                if s.get("arac"):
+                    parcalar.append(str(s["arac"]))
+                return " · ".join(parcalar)
+            if s:
+                return "kos ▶ sürücü canlı · madde arası"
+    from .gorunum import sayilar
+    from .sira import imlec
+
+    h = Harita.yukle(ayar)
+    n = sayilar(h)
+    yuzde = 100 * n["biten"] // n["toplam"] if n["toplam"] else 0
+    sonraki_m = imlec(h)
+    return f"{ayar.ad} %{yuzde}" + (f" · sıradaki {sonraki_m.kod}" if sonraki_m else "")
+
+
 def _harita_goreli(ayar: Ayar) -> str:
     try:
         return ayar.harita.relative_to(ayar.kok).as_posix().rstrip("/") + "/"

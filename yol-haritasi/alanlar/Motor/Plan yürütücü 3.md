@@ -35,8 +35,9 @@ Amaç: Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar dur
   - [x] **21a** Canlı durum dosyası _durum/kos_canli.json: kos sonraki yazar (madde, model, yürütme yeri, başlangıç), kaydet temizler, sur pid ve son aracı yazar; bayatlık denetimi (test) [id:: mot-kos-21a] ^mot-kos-21a
     - kaynak:: [[F-0008 Kos canlı durum durum satırında ne çalışıyor]]
     - kanit:: kos.py: canli_madde/temizle/surucu/arac/bayat + akışlı claude_calistir; test_kos +6 test; unittest 206 OK, ruff temiz, mypy temiz
-  - [ ] **21b** yh durum-satiri: statusLine için tek satır (kos ▶ madde · alt ajan model · süre · son araç / kos ✖ durdu / yh yüzde · sıradaki); ağ yok, hızlı (test) [id:: mot-kos-21b] ^mot-kos-21b
+  - [x] **21b** yh durum-satiri: statusLine için tek satır (kos ▶ madde · alt ajan model · süre · son araç / kos ✖ durdu / yh yüzde · sıradaki); ağ yok, hızlı (test) [id:: mot-kos-21b] ^mot-kos-21b
     - kaynak:: [[F-0008 Kos canlı durum durum satırında ne çalışıyor]]
+    - kanit:: kos.py durum_satiri + cli durum-satiri (kos ▶ / ✖ durdu / yüzde+sıradaki); test_kos +1 test; unittest 444 OK, ruff temiz, mypy temiz
   - [ ] **21c** Kurulum: kur_kullanici.py statusLine ayarını kişiye sorarak ekler, var olanın üstüne yazmaz (test) [id:: mot-kos-21c] ^mot-kos-21c
     - kaynak:: [[F-0008 Kos canlı durum durum satırında ne çalışıyor]]
   - [ ] **21d** yh kos durum aynı dosyayı kullanır: sürücü canlı mı, şu anki madde, süre (test) [id:: mot-kos-21d] ^mot-kos-21d

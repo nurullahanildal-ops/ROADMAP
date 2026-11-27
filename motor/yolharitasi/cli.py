@@ -278,6 +278,7 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("--oturum", default="", help="sonraki / yurut: bu sohbetin modeli (opus | sonnet | haiku)")
     k.add_argument("--grupla", type=int, default=1, help="sonraki: eş maddeleri tek pakette topla (en çok N; 1 = tek)")
     k.add_argument("--zorla", action="store_true", help="devret: önceki sürücü bitti kaydı olmasa da başlat")
+    alt.add_parser("durum-satiri", help="statusLine için tek satır: kos canlı durumu ya da yüzde + sıradaki (F-0008)")
     k = alt.add_parser("hat", help="başlangıç hattı: aşamalar + kod kapısı (F-0001)")
     eylemler = ["kur", "durum", "skill", "benzer", "indirme", "dallar", "kararlar", "test", "hesap", "risk", "maddeler"]
     eylemler += ["duzen", "kapanis"]
@@ -412,6 +413,10 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
             oz = faz.uygula(ayar, Path(a.dosya), a.kuru)
             kms = oz["kilometre"]
             print(f"{'kuru: ' if a.kuru else ''}{len(kms)} kilometre, {oz['madde']} madde · {', '.join(kms)}")
+    elif a.komut == "durum-satiri":
+        from . import kos
+
+        print(kos.durum_satiri(ayar))
     elif a.komut == "kos":
         from . import kos
 
