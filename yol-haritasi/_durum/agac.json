@@ -4,7 +4,7 @@
    "id": "roadmap",
    "ad": "Roadmap",
    "not": "yol-haritasi/Roadmap.md",
-   "x": 1425,
+   "x": 2700,
    "y": 0,
    "duzey": 0,
    "kod": "",
@@ -14,16 +14,16 @@
    "id": "k0",
    "ad": "Motor",
    "not": "yol-haritasi/kategoriler/Motor.md",
-   "x": 750,
+   "x": 1500,
    "y": 180,
    "duzey": 1,
    "kod": "",
-   "renk": "3"
+   "renk": "6"
   },
   {
    "id": "k0a0",
-   "ad": "Başlangıç hattı",
-   "not": "yol-haritasi/alanlar/Motor/Başlangıç hattı.md",
+   "ad": "Başlangıç hattı 2",
+   "not": "yol-haritasi/alanlar/Motor/Başlangıç hattı 2.md",
    "x": 0,
    "y": 360,
    "duzey": 2,
@@ -32,8 +32,8 @@
   },
   {
    "id": "k0a1",
-   "ad": "Beyin ve devir",
-   "not": "yol-haritasi/alanlar/Motor/Beyin ve devir.md",
+   "ad": "Başlangıç hattı 3",
+   "not": "yol-haritasi/alanlar/Motor/Başlangıç hattı 3.md",
    "x": 300,
    "y": 360,
    "duzey": 2,
@@ -42,18 +42,18 @@
   },
   {
    "id": "k0a2",
-   "ad": "Bilgi katmanı ve görünüm",
-   "not": "yol-haritasi/alanlar/Motor/Bilgi katmanı ve görünüm.md",
+   "ad": "Başlangıç hattı",
+   "not": "yol-haritasi/alanlar/Motor/Başlangıç hattı.md",
    "x": 600,
    "y": 360,
    "duzey": 2,
    "kod": "",
-   "renk": "3"
+   "renk": "4"
   },
   {
    "id": "k0a3",
-   "ad": "Plan yürütücü",
-   "not": "yol-haritasi/alanlar/Motor/Plan yürütücü.md",
+   "ad": "Beyin ve devir",
+   "not": "yol-haritasi/alanlar/Motor/Beyin ve devir.md",
    "x": 900,
    "y": 360,
    "duzey": 2,
@@ -62,8 +62,8 @@
   },
   {
    "id": "k0a4",
-   "ad": "Sorgu",
-   "not": "yol-haritasi/alanlar/Motor/Sorgu.md",
+   "ad": "Bilgi katmanı ve görünüm",
+   "not": "yol-haritasi/alanlar/Motor/Bilgi katmanı ve görünüm.md",
    "x": 1200,
    "y": 360,
    "duzey": 2,
@@ -72,8 +72,8 @@
   },
   {
    "id": "k0a5",
-   "ad": "Çekirdek",
-   "not": "yol-haritasi/alanlar/Motor/Çekirdek.md",
+   "ad": "Plan yürütücü 2",
+   "not": "yol-haritasi/alanlar/Motor/Plan yürütücü 2.md",
    "x": 1500,
    "y": 360,
    "duzey": 2,
@@ -81,10 +81,60 @@
    "renk": "3"
   },
   {
+   "id": "k0a6",
+   "ad": "Plan yürütücü 3",
+   "not": "yol-haritasi/alanlar/Motor/Plan yürütücü 3.md",
+   "x": 1800,
+   "y": 360,
+   "duzey": 2,
+   "kod": "",
+   "renk": "3"
+  },
+  {
+   "id": "k0a7",
+   "ad": "Plan yürütücü 4",
+   "not": "yol-haritasi/alanlar/Motor/Plan yürütücü 4.md",
+   "x": 2100,
+   "y": 360,
+   "duzey": 2,
+   "kod": "",
+   "renk": "4"
+  },
+  {
+   "id": "k0a8",
+   "ad": "Plan yürütücü",
+   "not": "yol-haritasi/alanlar/Motor/Plan yürütücü.md",
+   "x": 2400,
+   "y": 360,
+   "duzey": 2,
+   "kod": "",
+   "renk": "3"
+  },
+  {
+   "id": "k0a9",
+   "ad": "Sorgu",
+   "not": "yol-haritasi/alanlar/Motor/Sorgu.md",
+   "x": 2700,
+   "y": 360,
+   "duzey": 2,
+   "kod": "",
+   "renk": "3"
+  },
+  {
+   "id": "k0a10",
+   "ad": "Çekirdek",
+   "not": "yol-haritasi/alanlar/Motor/Çekirdek.md",
+   "x": 3000,
+   "y": 360,
+   "duzey": 2,
+   "kod": "",
+   "renk": "6"
+  },
+  {
    "id": "k1",
    "ad": "Eklenti",
    "not": "yol-haritasi/kategoriler/Eklenti.md",
-   "x": 1800,
+   "x": 3300,
    "y": 180,
    "duzey": 1,
    "kod": "",
@@ -94,7 +144,7 @@
    "id": "k1a0",
    "ad": "Eklenti ve kurulum",
    "not": "yol-haritasi/alanlar/Eklenti/Eklenti ve kurulum.md",
-   "x": 1800,
+   "x": 3300,
    "y": 360,
    "duzey": 2,
    "kod": "",
@@ -104,7 +154,7 @@
    "id": "k2",
    "ad": "Yayın",
    "not": "yol-haritasi/kategoriler/Yayın.md",
-   "x": 2100,
+   "x": 3900,
    "y": 180,
    "duzey": 1,
    "kod": "",
@@ -112,9 +162,29 @@
   },
   {
    "id": "k2a0",
+   "ad": "Herkese açık sürüm 2",
+   "not": "yol-haritasi/alanlar/Yayın/Herkese açık sürüm 2.md",
+   "x": 3600,
+   "y": 360,
+   "duzey": 2,
+   "kod": "",
+   "renk": "4"
+  },
+  {
+   "id": "k2a1",
+   "ad": "Herkese açık sürüm 3",
+   "not": "yol-haritasi/alanlar/Yayın/Herkese açık sürüm 3.md",
+   "x": 3900,
+   "y": 360,
+   "duzey": 2,
+   "kod": "",
+   "renk": "4"
+  },
+  {
+   "id": "k2a2",
    "ad": "Herkese açık sürüm",
    "not": "yol-haritasi/alanlar/Yayın/Herkese açık sürüm.md",
-   "x": 2100,
+   "x": 4200,
    "y": 360,
    "duzey": 2,
    "kod": "",
@@ -159,12 +229,40 @@
    "alt": "k0a5"
   },
   {
+   "ust": "k0",
+   "alt": "k0a6"
+  },
+  {
+   "ust": "k0",
+   "alt": "k0a7"
+  },
+  {
+   "ust": "k0",
+   "alt": "k0a8"
+  },
+  {
+   "ust": "k0",
+   "alt": "k0a9"
+  },
+  {
+   "ust": "k0",
+   "alt": "k0a10"
+  },
+  {
    "ust": "k1",
    "alt": "k1a0"
   },
   {
    "ust": "k2",
    "alt": "k2a0"
+  },
+  {
+   "ust": "k2",
+   "alt": "k2a1"
+  },
+  {
+   "ust": "k2",
+   "alt": "k2a2"
   }
  ]
 }
