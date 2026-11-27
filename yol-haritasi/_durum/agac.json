@@ -464,9 +464,9 @@
  "sunum": {
   "proje": {
    "ad": "yol-haritasi",
-   "biten": 277,
+   "biten": 278,
    "toplam": 289,
-   "yuzde": 95
+   "yuzde": 96
   },
   "simdi": {
    "kod": "YAY-HER-1d",
@@ -4455,9 +4455,9 @@
       "kod": "MOT-KOS",
       "ad": "Plan yürütücü 6 — Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek",
       "not": "Plan yürütücü 6 — Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek.md",
-      "biten": 15,
+      "biten": 16,
       "toplam": 17,
-      "yuzde": 88,
+      "yuzde": 94,
       "simdi": false,
       "maddeler": [
        {
@@ -4547,14 +4547,14 @@
         "numara": "35",
         "baslik": "Soruda atla, sür, cevapla geri ekle",
         "sade": "",
-        "durum": "bekliyor",
+        "durum": "bitti",
         "havuz": false,
         "kilometre": "",
         "bagimli": [],
         "simdi": false,
-        "biten": 5,
+        "biten": 6,
         "toplam": 6,
-        "yuzde": 83,
+        "yuzde": 100,
         "alt": [
          {
           "kod": "MOT-KOS-35a",
@@ -4642,14 +4642,14 @@
           "numara": "35f",
           "baslik": "Uçtan uca test: soru, atla, başka madde biter, cevap, öne girer, bağlı açılır",
           "sade": "Bütün döngü tek testte denenir.",
-          "durum": "bekliyor",
+          "durum": "bitti",
           "havuz": false,
           "kilometre": "",
           "bagimli": [],
           "simdi": false,
-          "biten": 0,
+          "biten": 1,
           "toplam": 1,
-          "yuzde": 0,
+          "yuzde": 100,
           "alt": []
          }
         ]
@@ -6265,9 +6265,9 @@
       ]
      }
     ],
-    "biten": 277,
+    "biten": 278,
     "toplam": 289,
-    "yuzde": 95,
+    "yuzde": 96,
     "simdi": true
    }
   ]

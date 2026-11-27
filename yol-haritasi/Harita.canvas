@@ -7,7 +7,7 @@
    "y": 0,
    "width": 400,
    "height": 120,
-   "text": "# yol-haritasi\n███████████████████░ %95\n277 / 289 iş bitti"
+   "text": "# yol-haritasi\n███████████████████░ %96\n278 / 289 iş bitti"
   },
   {
    "id": "buradasin",
@@ -35,7 +35,7 @@
    "y": 200,
    "width": 320,
    "height": 90,
-   "text": "## Diğer\n██████████ %95 (277/289)",
+   "text": "## Diğer\n██████████ %96 (278/289)",
    "color": "5"
   },
   {
@@ -235,7 +235,7 @@
    "y": 2448,
    "width": 320,
    "height": 118,
-   "text": "**Plan yürütücü 6 — Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek**\n█████████░ %88 (15/17)\nSoruda atla, sür, cevapla geri ekle",
+   "text": "**Plan yürütücü 6 — Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek**\n█████████░ %94 (16/17)\nKişi yokken işler kendiliğinden ilerler.",
    "color": "3"
   },
   {

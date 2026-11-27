@@ -3,16 +3,16 @@
 Kod üretir; asıl kaynak alan notları. Kişinin notu bloğun dışına.
 
 <!-- yh:roadmap -->
-**%95 bitti** (277 / 289) · bitiş ~1 gün
+**%96 bitti** (278 / 289) · bitiş ~1 gün
 
 ▶ **Şimdi:** [[Herkese açık sürüm — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-1d|YAY-HER-1d Gizlilik denetimi: yayın paketinde proje adı, kişisel yol, e-posta, kullanıcı adı yok; denetim testi yayından önce çalışır]] · Yayın › Herkese açık sürüm › 1 › 1d
 **Sıradaki:** 2. [[Herkese açık sürüm — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-1e|YAY-HER-1e]] · 3. [[Herkese açık sürüm — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-1g|YAY-HER-1g]] · 4. [[Herkese açık sürüm — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-1h|YAY-HER-1h]]
-**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (286 bitti kaydı, 14 gün)
+**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (287 bitti kaydı, 14 gün)
 
 ```mermaid
 flowchart TD
   P["yol-haritasi"]
-  P --> K0["Motor %98"]
+  P --> K0["Motor %99"]
   P --> K1["Eklenti %100"]
   P --> K2["Yayın %62"]
 ```
@@ -57,29 +57,23 @@ flowchart TD
 - -- **[[Plan yürütücü 6 — Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek|Plan yürütücü (6. parça)]]**
   - ~~[[Plan yürütücü 6 — Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek#^mot-kos-33|33 Yazma kancası proje dışına yazmayı da reddediyor (geçici klasör)]]~~
   - ~~[[Plan yürütücü 6 — Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek#^mot-kos-34|34 Önceden cevaplama: sıradaki işlerin kişi kapıları panelde sırası gelmeden cevaplanır]]~~
-  - -- [[Plan yürütücü 6 — Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek#^mot-kos-35|35 Soruda atla, sür, cevapla geri ekle]] · sıra 7
-    - ~~[[Plan yürütücü 6 — Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek#^mot-kos-35a|35a Sohbet koşusu soruda ve kişi kapısında durmaz; askiya_al yalnız yürüyen maddeyi korur]]~~
-    - ~~[[Plan yürütücü 6 — Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek#^mot-kos-35b|35b Kişi sorusu en az 2 seçenek ve öneri taşır (işçi sorusu, kapı sorusu)]]~~
-    - ~~[[Plan yürütücü 6 — Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek#^mot-kos-35c|35c Panel Sorular her sorunun altında atlanan bağlı maddeleri gösterir]]~~
-    - ~~[[Plan yürütücü 6 — Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek#^mot-kos-35d|35d Cevaplanan madde ve bağlıları sıranın önüne girer]]~~
-    - ~~[[Plan yürütücü 6 — Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek#^mot-kos-35e|35e Hazır iş bitince sürücü ve sohbet koşusu durur; DUR metni bekleyen soru ve atlanan madde sayısını verir]]~~
-    - ★ [[Plan yürütücü 6 — Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek#^mot-kos-35f|35f Uçtan uca test: soru, atla, başka madde biter, cevap, öne girer, bağlı açılır]] · sıra 7
-  - -- [[Plan yürütücü 6 — Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek#^mot-kos-36|36 Kişi yokken koşu: yh-kos sürücüyü başlatır, kişi dönünce durur; yh-gece gece koşusu]] · sıra 8
+  - ~~[[Plan yürütücü 6 — Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek#^mot-kos-35|35 Soruda atla, sür, cevapla geri ekle]]~~
+  - -- [[Plan yürütücü 6 — Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek#^mot-kos-36|36 Kişi yokken koşu: yh-kos sürücüyü başlatır, kişi dönünce durur; yh-gece gece koşusu]] · sıra 7
     - ~~[[Plan yürütücü 6 — Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek#^mot-kos-36a|36a Sürücü kipi: kos (dal yok, limitte durur, dur isteğinde durur) ve gece (gece dalı, limit bekler, dur isteğini yok sayar, rapor)]]~~
     - ~~[[Plan yürütücü 7 — Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek#^mot-kos-36b|36b Dur isteği: yh kos dur işaret yazar; sürücü madde arasında görür, eldeki maddeyi bitirip durur]]~~
     - ~~[[Plan yürütücü 7 — Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek#^mot-kos-36c|36c Kişi dönüşü: UserPromptSubmit kancası kos kipinde canlı sürücüye dur isteği yazar]]~~
     - ~~[[Plan yürütücü 7 — Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek#^mot-kos-36d|36d Sen yokken özeti: sürücü durunca biten, açılan soru ve kapanmayan madde kısa özeti kişinin ilk yanıtında]]~~
     - ~~[[Plan yürütücü 7 — Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek#^mot-kos-36e|36e Komutlar: /yh-kos sürücüyü başlatır (durum kalır), yeni /yh-gece; kurulum ikisini kurar]]~~
     - ~~[[Plan yürütücü 7 — Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek#^mot-kos-36f|36f Bekçi: yh kos bekci ölü gece sürücüsünü yeniden başlatır; plan bitince ya da hazır iş yokken başlatmaz]]~~
-    - ★ [[Plan yürütücü 7 — Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek#^mot-kos-36g|36g Uçtan uca test: dur isteği, kişi dönüşü, gece kipi limit beklemesi, bekçi]] · sıra 8
+    - ★ [[Plan yürütücü 7 — Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek#^mot-kos-36g|36g Uçtan uca test: dur isteği, kişi dönüşü, gece kipi limit beklemesi, bekçi]] · sıra 7
 - -- **[[Plan yürütücü 7 — Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek|Plan yürütücü (7. parça)]]**
-  - -- [[Plan yürütücü 7 — Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek#^mot-kos-37|37 Claude'a sor: panel satırından istek, koşu çözer]] · sıra 9
+  - -- [[Plan yürütücü 7 — Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek#^mot-kos-37|37 Claude'a sor: panel satırından istek, koşu çözer]] · sıra 8
     - ~~[[Plan yürütücü 7 — Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek#^mot-kos-37a|37a İstek kaydı: yh iste sorun|soru|hata hedef; _durum/istekler altında durum kuyrukta, yapılıyor, çözüldü]]~~
     - ~~[[Plan yürütücü 7 — Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek#^mot-kos-37b|37b Koşu isteği alır: madde arasında istek ilgili alanda madde olur, kaynağı istek, sıranın önüne girer]]~~
     - ~~[[Plan yürütücü 7 — Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek#^mot-kos-37c|37c Paket isteğin bağlamını taşır (sorun metni, ret nedeni, ders); madde kapanınca istek çözüldü ve sorun kapanır]]~~
     - ~~[[Plan yürütücü 7 — Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek#^mot-kos-37d|37d Soru isteği: öneri seçeneklerini zenginleştirir, cevabı kişi verir]]~~
     - ~~[[Plan yürütücü 7 — Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek#^mot-kos-37e|37e Panel düğmeleri: sorunlar, sorular, yolda çıkan hatalar satırında; eklenti yh iste çağırır; istek durumu satırda]]~~
-    - ★ [[Plan yürütücü 7 — Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek#^mot-kos-37f|37f Uçtan uca test: hata satırından istek, sürücü alır, madde kapanır, panel durumu]] · sıra 9
+    - ★ [[Plan yürütücü 7 — Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek#^mot-kos-37f|37f Uçtan uca test: hata satırından istek, sürücü alır, madde kapanır, panel durumu]] · sıra 8
 - ~~[[Sinir ağı — Bir iş bitince bütün notlar ve durum dosyaları senkron; madde|Sinir ağı]]~~
 - ~~[[Sorgu — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor|Sorgu]]~~
 - ~~[[Çekirdek — motorun çekirdeği|Çekirdek]]~~

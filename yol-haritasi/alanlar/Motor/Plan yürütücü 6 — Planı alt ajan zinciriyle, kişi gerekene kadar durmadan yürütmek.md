@@ -33,7 +33,7 @@ Amaç: Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek.
     - sade:: Madde değişirse eski cevap yeniden sorulur.
     - efor:: sonnet-medium
     - kanit:: suzgec.madde_imza/onden_bayat: ön cevap karara imza yazılır; madde değişince onceki_karar ve onden_uygula atlar, yeniden sorulur. test_suzgec yeni test; 647 test OK, ruff+mypy temiz
-- [ ] **35** Soruda atla, sür, cevapla geri ekle [id:: mot-kos-35] ^mot-kos-35
+- [x] **35** Soruda atla, sür, cevapla geri ekle [id:: mot-kos-35] ^mot-kos-35
   - kaynak:: [[F-0016 Soruları önceden cevapla sıradaki işlerin kişi kapıları ve olası]]
   - efor:: sonnet-medium
   - [x] **35a** Sohbet koşusu soruda ve kişi kapısında durmaz; askiya_al yalnız yürüyen maddeyi korur [id:: mot-kos-35a] ^mot-kos-35a
@@ -61,10 +61,11 @@ Amaç: Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek.
     - sade:: İş kalmayınca koşu durur ve kaç sorunun beklediğini söyler.
     - efor:: sonnet-medium
     - kanit:: test 740/740 OK (test_kos.test_soru_ve_baglam_durdurur: DUR metni '1 madde atlandı') · ruff, mypy temiz · dosya: motor/yolharitasi/kos.py, tests/test_kos.py
-  - [ ] **35f** Uçtan uca test: soru, atla, başka madde biter, cevap, öne girer, bağlı açılır [id:: mot-kos-35f] ^mot-kos-35f
+  - [x] **35f** Uçtan uca test: soru, atla, başka madde biter, cevap, öne girer, bağlı açılır [id:: mot-kos-35f] ^mot-kos-35f
     - kaynak:: [[F-0016 Soruları önceden cevapla sıradaki işlerin kişi kapıları ve olası]]
     - sade:: Bütün döngü tek testte denenir.
     - efor:: sonnet-medium
+    - kanit:: test 741/741 OK (yeni tests/test_kos_soru_uctan_uca.py: soru, atla, bağımsız biter, DUR '1 madde atlandı', cevap öne girer, bağlı açılır) · ruff, mypy temiz · dosya: tests/test_kos_soru_uctan_uca.py
 - [ ] **36** Kişi yokken koşu: yh-kos sürücüyü başlatır, kişi dönünce durur; yh-gece gece koşusu [id:: mot-kos-36] ^mot-kos-36
   - kaynak:: [[F-0017 Kişi yokken kendi kendine ilerleyen koşu yh-kos sürücüyü başlatır]]
   - sade:: Kişi yokken işler kendiliğinden ilerler.

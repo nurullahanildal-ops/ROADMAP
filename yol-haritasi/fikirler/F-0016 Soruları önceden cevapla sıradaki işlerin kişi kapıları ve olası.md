@@ -8,7 +8,8 @@ boyut: L
 merdiven: 1
 dogrulandi: evet
 maddeler: mot-kos-34, mot-kos-34a, mot-kos-34b, mot-kos-34c, mot-kos-35, mot-kos-35a, mot-kos-35b, mot-kos-35c, mot-kos-35d, mot-kos-35e, mot-kos-35f
-ilerleme: 9/11
+ilerleme: 11/11
+uygulandi: 2026-11-28
 ---
 # F-0016 Soruları önceden cevapla: sıradaki işlerin kişi kapıları ve olası soruları panelde toplu cevaplanır, koşu bölünmez
 
