@@ -394,14 +394,14 @@
  "sunum": {
   "proje": {
    "ad": "yol-haritasi",
-   "biten": 229,
+   "biten": 230,
    "toplam": 246,
    "yuzde": 93
   },
   "simdi": {
-   "kod": "MOT-BEY-6c",
-   "baslik": "Süreç dersi pakete: dosyaya bağlı olmayan dersler her kos paketinde en çok 2 satır (test)",
-   "sade": "Dosyayla ilgili olmayan dersler de her işe hatırlatılır",
+   "kod": "MOT-BEY-6d",
+   "baslik": "Sorun kapanışında ders: dersiz kapanışta uyarı; aynı tür 2. kez kapanıyorsa ders önerisi; engellemez (test)",
+   "sade": "Sorun kapanırken ders gerekip gerekmediği sorulur",
    "kilometre": ""
   },
   "kilometreler": [],
@@ -1671,9 +1671,9 @@
       "kod": "MOT-BEY",
       "ad": "Beyin ve devir 2",
       "not": "Beyin ve devir 2.md",
-      "biten": 2,
+      "biten": 3,
       "toplam": 5,
-      "yuzde": 40,
+      "yuzde": 60,
       "simdi": true,
       "maddeler": [
        {
@@ -1687,9 +1687,9 @@
         "kilometre": "",
         "bagimli": [],
         "simdi": true,
-        "biten": 2,
+        "biten": 3,
         "toplam": 5,
-        "yuzde": 40,
+        "yuzde": 60,
         "alt": [
          {
           "kod": "MOT-BEY-6a",
@@ -1729,14 +1729,14 @@
           "numara": "6c",
           "baslik": "Süreç dersi pakete: dosyaya bağlı olmayan dersler her kos paketinde en çok 2 satır (test)",
           "sade": "Dosyayla ilgili olmayan dersler de her işe hatırlatılır",
-          "durum": "bekliyor",
+          "durum": "bitti",
           "havuz": false,
           "kilometre": "",
           "bagimli": [],
-          "simdi": true,
-          "biten": 0,
+          "simdi": false,
+          "biten": 1,
           "toplam": 1,
-          "yuzde": 0,
+          "yuzde": 100,
           "alt": []
          },
          {
@@ -1749,7 +1749,7 @@
           "havuz": false,
           "kilometre": "",
           "bagimli": [],
-          "simdi": false,
+          "simdi": true,
           "biten": 0,
           "toplam": 1,
           "yuzde": 0,
@@ -5292,7 +5292,7 @@
       ]
      }
     ],
-    "biten": 229,
+    "biten": 230,
     "toplam": 246,
     "yuzde": 93,
     "simdi": true

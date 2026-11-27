@@ -1715,3 +1715,11 @@
 {"zaman": "2026-11-27T22:50:24+03:00", "olay": "basla", "id": "mot-bey-6b", "zorla": null, "oturum": null}
 {"zaman": "2026-11-27T22:53:13+03:00", "olay": "bitti", "id": "mot-bey-6b", "kanit": "test 596/596; ruff ve mypy temiz; kalip.bekleyenler/doldur, yh ders doldur|bekleyen, kos paketi 'önce taslak ders' satırı; dolmayan taslak işaretli kalır (tests/test_kalip.py)", "tur": ["test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
 {"zaman": "2026-11-27T22:53:17+03:00", "olay": "kos_kaydet", "id": "mot-bey-6b", "sonuc": "tamam", "ozet": "durum: bitti", "arac": 19, "token": 759697}
+{"zaman": "2026-11-27T22:53:18+03:00", "olay": "kos_commit", "id": "mot-bey-6b", "sha": "1c0be1b", "dosya": 16}
+{"zaman": "2026-11-27T22:53:18+03:00", "olay": "kos_sur_tur", "id": "mot-bey-6b", "sonuc": "TAMAM"}
+{"zaman": "2026-11-27T22:53:18+03:00", "olay": "kos_sur_bitti", "neden": "motor kodu değişti: sürücü yeni süreçte yeniden başlıyor"}
+{"zaman": "2026-11-27T22:53:18+03:00", "olay": "kos_devret", "pid": 46144, "azami": 91}
+{"zaman": "2026-11-27T22:53:18+03:00", "olay": "kos_sur_basla"}
+{"zaman": "2026-11-27T22:53:18+03:00", "olay": "basla", "id": "mot-bey-6c", "zorla": null, "oturum": null}
+{"zaman": "2026-11-27T22:55:31+03:00", "olay": "bitti", "id": "mot-bey-6c", "kanit": "test 597/597; ruff ve mypy temiz; kalip.surec_dersleri + kos paketinde 'süreç dersi' satırı en çok 2, taslak ve dosyalı ders girmez (tests/test_kalip.py)", "tur": ["test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-27T22:55:35+03:00", "olay": "kos_kaydet", "id": "mot-bey-6c", "sonuc": "tamam", "ozet": "durum: bitti", "arac": 14, "token": 427877}

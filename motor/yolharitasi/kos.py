@@ -501,6 +501,7 @@ def paket(ayar: Ayar, h: Harita, m: Madde, oturum: str = "") -> str:
             st.append(f"{ad}: {v}")
     for d in dersler(ayar, dosyalar(m)):
         st.append(f"ders: {d}")
+    st += [f"süreç dersi: {ad}" for ad in kalip.surec_dersleri(ayar) if f"ders: {ad}" not in st]
     bekleyen = kalip.bekleyenler(ayar)
     if bekleyen:
         ad, belirti = bekleyen[0]

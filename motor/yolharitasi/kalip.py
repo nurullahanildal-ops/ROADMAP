@@ -159,6 +159,22 @@ def bekleyenler(ayar: Ayar) -> list[tuple[str, str]]:
     return sonuc
 
 
+def surec_dersleri(ayar: Ayar, sinir: int = 2) -> list[str]:
+    """Dosyaya bağlı olmayan süreç dersleri (`etiket: surec`, taslak değil): en yeni `sinir` ad. Her kos paketine girer."""
+    kok = ayar.baglayici("hafiza")
+    if kok is None or not kok.is_dir():
+        return []
+    bulunan: list[tuple[float, str]] = []
+    for yol in kok.glob("*.md"):
+        satirlar = yol.read_text(encoding="utf-8").splitlines()
+        if not satirlar or satirlar[0].strip() != "---" or "---" not in satirlar[1:]:
+            continue
+        ust = [x.strip() for x in satirlar[1 : satirlar.index("---", 1)]]
+        if "etiket: surec" in ust and "taslak: evet" not in ust:
+            bulunan.append((yol.stat().st_mtime, yol.stem))
+    return [ad for _, ad in sorted(bulunan, key=lambda x: (-x[0], x[1]))[:sinir]]
+
+
 def doldur(ayar: Ayar, ad: str, sebep: str, cozum: str) -> str:
     """Taslak dersin sebep ve çözümünü yazar, `taslak` işaretini ve indeksteki TASLAK ibaresini kaldırır.
 

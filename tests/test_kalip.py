@@ -120,6 +120,27 @@ class TaslakTesti(KasaTesti):
         kalip.doldur(self.ayar, ad, "a", "b")
         self.assertNotIn("önce taslak ders", kos.paket(self.ayar, h, m))
 
+    def test_paket_surec_dersi_en_cok_iki(self) -> None:
+        from yolharitasi import kos
+        from yolharitasi.harita import Harita
+
+        self.hafiza_ac()
+        hd = self.kok / "yol-haritasi" / "hafiza"
+        hd.mkdir(parents=True, exist_ok=True)
+
+        def yaz(ad: str, *satir: str) -> None:
+            (hd / f"{ad}.md").write_text("\n".join(satir) + "\n", encoding="utf-8", newline="\n")
+
+        for i in range(3):
+            yaz(f"Süreç {i}", "---", "etiket: surec", "---", f"# Süreç {i}")
+        yaz("Taslak", "---", "taslak: evet", "etiket: surec", "---", "# T")
+        yaz("Dosyalı", "# D", "kos.py")
+        h = Harita.yukle(self.ayar)
+        paket = kos.paket(self.ayar, h, h.madde("be-ses-2"))
+        self.assertEqual(len([x for x in paket.splitlines() if x.startswith("süreç dersi: ")]), 2)
+        self.assertNotIn("süreç dersi: Taslak", paket)
+        self.assertNotIn("Dosyalı", paket)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -19,10 +19,11 @@ kod: MOT-BEY
     - sade:: Açılan dersin sebebi ve çözümü ilk fırsatta yazılır
     - efor:: sonnet-medium
     - kanit:: test 596/596; ruff ve mypy temiz; kalip.bekleyenler/doldur, yh ders doldur|bekleyen, kos paketi 'önce taslak ders' satırı; dolmayan taslak işaretli kalır (tests/test_kalip.py)
-  - [ ] **6c** Süreç dersi pakete: dosyaya bağlı olmayan dersler her kos paketinde en çok 2 satır (test) [id:: mot-bey-6c] ^mot-bey-6c
+  - [x] **6c** Süreç dersi pakete: dosyaya bağlı olmayan dersler her kos paketinde en çok 2 satır (test) [id:: mot-bey-6c] ^mot-bey-6c
     - kaynak:: [[F-0013 Hatadan derse otomatik tekrar eden ret ders olur,]]
     - sade:: Dosyayla ilgili olmayan dersler de her işe hatırlatılır
     - efor:: sonnet-medium
+    - kanit:: test 597/597; ruff ve mypy temiz; kalip.surec_dersleri + kos paketinde 'süreç dersi' satırı en çok 2, taslak ve dosyalı ders girmez (tests/test_kalip.py)
   - [ ] **6d** Sorun kapanışında ders: dersiz kapanışta uyarı; aynı tür 2. kez kapanıyorsa ders önerisi; engellemez (test) [id:: mot-bey-6d] ^mot-bey-6d
     - kaynak:: [[F-0013 Hatadan derse otomatik tekrar eden ret ders olur,]]
     - sade:: Sorun kapanırken ders gerekip gerekmediği sorulur
