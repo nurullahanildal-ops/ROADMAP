@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -53,6 +54,9 @@ def onceki_karar(ayar: Ayar, h: Harita, soru: str, dugum: str = "", konu: str = 
         if not _kapsar(h, k, dugum):
             continue
         if k.konu == ONDEN_KONU and dugum and k.dugum == dugum:  # önceden cevap (MOT-KOS-34b): soru metni aranmaz
+            mm = h.maddeler.get(dugum)
+            if mm is not None and onden_bayat(k, mm):
+                continue  # madde cevaptan sonra değişti (MOT-KOS-34c): yeniden sorulur
             if en[0] < 2.0 or k.id > (en[1].id if en[1] else ""):
                 en = (2.0, k)
             continue
@@ -164,6 +168,24 @@ def cevap(ayar: Ayar, kimlik: str, cevap_metni: str, kapsam: str = "madde", konu
         return {"karar": k.id, "madde": m.kod, "kapanan_sorun": kapanan, "ayni_soru": kodlar}
 
 
+# Sistemin kendi yazdığı alanlar madde içeriği değişikliği sayılmaz (cevap / onay yazmak imzayı bozmasın)
+_IMZA_DISI = {"onay", "karar", "soru", "oneri", "secenek", "kanit", "sade", "efor"}
+
+
+def madde_imza(m: Any) -> str:
+    """Maddenin içerik imzası (MOT-KOS-34c): başlık + sistemin yazmadığı alanlar. Ön cevap bu imzayla birlikte yazılır."""
+    parca = [m.baslik.strip()]
+    for ad in sorted(m.alanlar):
+        if ad not in _IMZA_DISI:
+            parca.append(f"{ad}={'|'.join(m.alanlar[ad])}")
+    return hashlib.sha1("\n".join(parca).encode("utf-8")).hexdigest()[:12]
+
+
+def onden_bayat(k: Karar, m: Any) -> bool:
+    """Ön cevaptan sonra madde değiştiyse bayat: cevap sayılmaz, madde yeniden sorulur. İmzasız eski cevap bayat sayılmaz."""
+    return bool(k.imza) and k.imza != madde_imza(m)
+
+
 def onden_soru(m: Any) -> str:
     """Panelin Önceden satırıyla aynı soru metni (haritaveri._onden)."""
     return str(m.deger("soru") or f"{m.kod} sırası gelince kişi onayı gerekecek; şimdi onaylansın mı?")
@@ -176,7 +198,9 @@ def onden_yaz(ayar: Ayar, kimlik: str, cevap_metni: str) -> dict[str, Any]:
         m = Harita.yukle(ayar).madde(kimlik)
         if m.kutu not in " /":
             raise YhHata(f"{m.kod} [{m.kutu}]: önceden cevap yalnız açık maddeye yazılır")
-        k = karar_yaz(ayar, onden_soru(m), cevap_metni, "madde", m.id, ONDEN_KONU, "kisi", m.alanlar.get("secenek", []))
+        k = karar_yaz(
+            ayar, onden_soru(m), cevap_metni, "madde", m.id, ONDEN_KONU, "kisi", m.alanlar.get("secenek", []), imza=madde_imza(m)
+        )
         olay.yaz(ayar.durum_dizini, "onden_cevap", id=m.id, karar=k.id)
         return {"karar": k.id, "madde": m.kod}
 
@@ -202,7 +226,7 @@ def onden_uygula(ayar: Ayar) -> list[str]:
     for kimlik, k in son.items():
         h = Harita.yukle(ayar)
         m = h.maddeler.get(kimlik)
-        if m is None or m.kutu not in " /" or onayli(m) or not _onay_mi(k.cevap):
+        if m is None or m.kutu not in " /" or onayli(m) or not _onay_mi(k.cevap) or onden_bayat(k, m):
             continue
         neden = kapi(h, m, otomatik=True)
         if not neden or not neden.startswith(("kapı: kişi", "kapı: korunan")):
