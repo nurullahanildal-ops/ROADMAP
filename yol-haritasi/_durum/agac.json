@@ -88,7 +88,7 @@
    "y": 360,
    "duzey": 2,
    "kod": "",
-   "renk": "3"
+   "renk": "4"
   },
   {
    "id": "k0a7",
@@ -338,7 +338,7 @@
  "sunum": {
   "proje": {
    "ad": "yol-haritasi",
-   "biten": 197,
+   "biten": 198,
    "toplam": 214,
    "yuzde": 92
   },
@@ -1896,9 +1896,9 @@
       "kod": "MOT-GOR",
       "ad": "Bilgi katmanı ve görünüm 2",
       "not": "Bilgi katmanı ve görünüm 2.md",
-      "biten": 11,
+      "biten": 12,
       "toplam": 12,
-      "yuzde": 91,
+      "yuzde": 100,
       "simdi": false,
       "maddeler": [
        {
@@ -2029,14 +2029,14 @@
         "numara": "5",
         "baslik": "Sunum haritası: yh-agac eklentisi genişler + sade Harita.canvas, aynı veriden (K-0067); nerede olduğumuz ve ne kadar kaldığı renk, çizgi, işaretle okunur (F-0011)",
         "sade": "",
-        "durum": "bekliyor",
+        "durum": "bitti",
         "havuz": false,
         "kilometre": "",
         "bagimli": [],
         "simdi": false,
-        "biten": 5,
+        "biten": 6,
         "toplam": 6,
-        "yuzde": 83,
+        "yuzde": 100,
         "alt": [
          {
           "kod": "MOT-GOR-5a",
@@ -2131,7 +2131,7 @@
           "numara": "5f",
           "baslik": "Görsel deneme: bu depoda iki harita üretilir, kişiye gösterilir; kişi nerede olduğumuzu ve ne kadar kaldığını haritadan söyleyebiliyorsa onay",
           "sade": "",
-          "durum": "bekliyor",
+          "durum": "bitti",
           "havuz": false,
           "kilometre": "",
           "bagimli": [
@@ -2139,9 +2139,9 @@
            "MOT-GOR-5e"
           ],
           "simdi": false,
-          "biten": 0,
+          "biten": 1,
           "toplam": 1,
-          "yuzde": 0,
+          "yuzde": 100,
           "alt": []
          }
         ]
@@ -4520,7 +4520,7 @@
       ]
      }
     ],
-    "biten": 197,
+    "biten": 198,
     "toplam": 214,
     "yuzde": 92,
     "simdi": true

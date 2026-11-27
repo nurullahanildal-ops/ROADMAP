@@ -45,7 +45,7 @@ efor: sonnet-medium
     - sorun:: S-0021
     - bulunan:: 1/1
     - kanit:: test 407/407 OK (tests/test_yapilanlar.py 4 yeni: iki kapsamda açılır, --acma açmaz, açma hatası düşürmez, --json temiz; test_cizim agac_ac 3) · ruff, mypy temiz / dosya: motor/yolharitasi/cli.py (yapilanlar --acma, sonunda cizim.agac_ac), tests/test_yapilanlar.py
-- [ ] **5** Sunum haritası: yh-agac eklentisi genişler + sade Harita.canvas, aynı veriden (K-0067); nerede olduğumuz ve ne kadar kaldığı renk, çizgi, işaretle okunur (F-0011) [id:: mot-gor-5] ^mot-gor-5
+- [x] **5** Sunum haritası: yh-agac eklentisi genişler + sade Harita.canvas, aynı veriden (K-0067); nerede olduğumuz ve ne kadar kaldığı renk, çizgi, işaretle okunur (F-0011) [id:: mot-gor-5] ^mot-gor-5
   - kabul:: eklenti ve canvas aynı sunum verisinden çizilir; token harcamaz; kişi görsel denemede onaylar
   - boyut:: L
   - kaynak:: [[F-0011 yh-yapilanlar koşularda yapılanların sade dilde ra]]

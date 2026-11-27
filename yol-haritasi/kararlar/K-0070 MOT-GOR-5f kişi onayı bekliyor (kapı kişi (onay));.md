@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: kisi
 tarih: 2026-11-27
 dugum: mot-gor-5f
+uygulandi: 2026-11-27
 ---
 # K-0070 MOT-GOR-5f kişi onayı bekliyor (kapı: kişi (onay)); verilirse maddeye `onay:: kisi` yazılır
 

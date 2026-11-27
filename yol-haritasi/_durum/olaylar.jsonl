@@ -1469,3 +1469,10 @@
 {"zaman": "2026-11-27T18:22:56+03:00", "olay": "bitti", "id": "mot-srg-1h", "kanit": "tests/test_uctan_uca.py: yanlış karar → B bulgusu → soru (önerili) → yerine geçen karar + bulundu:: madde; 484 test OK, ruff ve mypy temiz. Bu depoda kuru koşu yapılmadı (tara _durum/sorgu.json yazar)", "tur": ["test"], "dogrulama": 0, "komutlar": null}
 {"zaman": "2026-11-27T18:22:56+03:00", "olay": "otomatik_bitti", "id": "mot-srg-1"}
 {"zaman": "2026-11-27T18:23:00+03:00", "olay": "kos_kaydet", "id": "mot-srg-1h", "sonuc": "tamam", "ozet": "484 test geçti, ruff ve mypy temiz.", "arac": 7, "token": 223903}
+{"zaman": "2026-11-27T18:23:00+03:00", "olay": "kos_commit", "id": "mot-srg-1h", "sha": "e3f1c98", "dosya": 11}
+{"zaman": "2026-11-27T18:23:00+03:00", "olay": "kos_sur_tur", "id": "mot-srg-1h", "sonuc": "TAMAM"}
+{"zaman": "2026-11-27T18:23:00+03:00", "olay": "basla", "id": "mot-gor-5f", "zorla": null}
+{"zaman": "2026-11-27T18:25:12+03:00", "olay": "bitti_reddi", "id": "mot-gor-5f", "neden": "kanıt tanınmadı: commit SHA, `test N/N`, `ölçüm ... sayı`, `dosya: yol`, `fikir: F-NNNN` ya da `kişi: ...` gerekir"}
+{"zaman": "2026-11-27T18:25:18+03:00", "olay": "bitti", "id": "mot-gor-5f", "kanit": "kişi: onay K-0070 (2026-11-27); dosya: yol-haritasi/Harita.canvas (24 metin kutusu, 35 ok, oran 0.48, Buradasın tek MOT-GOR-5f, %92 197/214); dosya: yol-haritasi/_durum/agac.json (yh-agac sunum aynı: %92 197/214, simdi MOT-GOR-5f); test 484/484, node agac_sinama 15/15, ruff+mypy temiz", "tur": ["dosya", "kişi", "test"], "dogrulama": 0, "komutlar": null}
+{"zaman": "2026-11-27T18:25:18+03:00", "olay": "otomatik_bitti", "id": "mot-gor-5"}
+{"zaman": "2026-11-27T18:25:25+03:00", "olay": "kos_kaydet", "id": "mot-gor-5f", "sonuc": "tamam", "ozet": "durum: bitti", "arac": 15, "token": 386481}
