@@ -10,7 +10,9 @@
 4. L/XL ve kapalı benzer program varsa tersine mühendislik **önerisi** (her zaman kişiye sorulur; yalnız yasal kopya, kod kopyalanmaz).
 5. Ancak sonra en küçük yeni yapı + "Neden hazırı değil" gerekçesi.
 
-Durulan basamak kartın ön bilgisine `merdiven: N` yazılır; 0–2'de dış tarama (depo sayısı) gerekmez.
+Durulan basamak kartın ön bilgisine `merdiven: N` yazılır; 0–2'de dış tarama (depo sayısı) gerekmez. `[arastirma] ag = kapali`
+iken de gerekmez: `Dış tarama` bölümüne "ağ kapalı, yapılmadı" yazılır, depo hafızadan yazılmaz; kart iç taramayla kanıtlanır
+ama doğrulanmamış sayılır (yerleştirme kişi onayına düşer, ağ açılınca yeniden `dogrula`).
 
 Kartı doldur (Amaç, Kabul, Boyut gerekçesi, İç tarama, Dış tarama tablosu `| depo | yıldız | son güncelleme | lisans | dil | uyum |
 karar | not |`, Sorgular, Seçilen yol, Lisans, Yapı taslağı `alan: KAT-ALAN` + `- 1 başlık` / `  - 1a …`, Etki). Sorgulara proje kodu

@@ -342,7 +342,8 @@ def sor(ayar: Ayar, dugum: str, oneri: str = "") -> str:
         oneri = next((s for s in secenekler if sade(s).startswith(sade(oneri).split()[0])), "")
         if not oneri:
             raise YhHata(f"öneri seçeneklerden biri olmalı: {' | '.join(SECENEKLER)}")
-    suz(ayar, _soru_metni(liste), str(km.kod), secenekler, oneri, tur="mimari", konu="mimari_denetim", geri_donussuz=True)
+    soru = _soru_metni(liste)
+    suz(ayar, soru, str(km.kod), secenekler, oneri or secenekler[0], tur="mimari", konu="mimari_denetim", geri_donussuz=True)
     with olay.Kilit(ayar.durum_dizini):
         hh = Harita.yukle(ayar)
         mm = hh.madde(km.id)

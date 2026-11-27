@@ -115,7 +115,19 @@ class FikirTesti(KasaTesti):
         kart_doldur(k2.yol, [])
         t = k2.yol.read_text(encoding="utf-8").replace("boyut: L\n", "boyut: L\nmerdiven: 3\n", 1)
         k2.yol.write_text(t, encoding="utf-8", newline="\n")
-        self.assertTrue(any("depo sayısı 0 < 5" in e for e in fikir.dogrula(self.ayar, "F-0002", ag="kapali")["eksik"]))
+        self.assertTrue(any("depo sayısı 0 < 5" in e for e in fikir.dogrula(self.ayar, "F-0002", ag="sor")["eksik"]))
+
+    def test_ag_kapali_ic_taramayla_kanitlanir(self) -> None:
+        """MOT-BAS-20: ag = kapali iken L kart depo şartı olmadan kanıtlanır; doğrulanmamış sayılır, yerleştirme kişiye."""
+        k = fikir.ac(self.ayar, "Ağsız büyük", boyut="L")
+        kart_doldur(k.yol, [])
+        r = fikir.dogrula(self.ayar, "F-0001", ag="kapali")
+        self.assertFalse(any("depo sayısı" in e for e in r["eksik"]), r["eksik"])
+        self.assertEqual(r["durum"], "kanitli")
+        self.assertTrue(r["dogrulanmadi"])
+        self.assertTrue(any("dış tarama yapılmadı" in u for u in r["uyari"]), r["uyari"])
+        with self.assertRaisesRegex(YhHata, "kişi onayına"):
+            fikir.yerlestir(self.ayar, "F-0001")
 
     def test_ag_yoksa_dogrulanmadi_kisiye_duser(self) -> None:
         k = fikir.ac(self.ayar, "Ağsız", boyut="S")

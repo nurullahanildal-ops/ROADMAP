@@ -13,5 +13,5 @@ konu: fikir
 
 <!-- yh:baglar -->
 ## Bağlar (yh üretti)
-- Maddeler: [[Bilgi katmanı ve görünüm#^mot-gor-2g|MOT-GOR-2g]]
+- Maddeler: [[Bilgi katmanı ve görünüm — projeyi baştan sona görmek#^mot-gor-2g|MOT-GOR-2g]]
 <!-- /yh:baglar -->

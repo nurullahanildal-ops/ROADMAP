@@ -36,7 +36,7 @@ class SuzgecTesti(KasaTesti):
         self.assertIn("K-0001", tekrar.kaynak)
         # alan kapsamı: aynı alandaki başka maddeyi kapsar, başka alandakini kapsamaz
         self.assertEqual(suzgec.suz(self.ayar, "Liste kaç gün tutulsun?", "ui-ajn-1b").karar, "CEVAP")
-        self.assertEqual(suzgec.suz(self.ayar, "Liste kaç gün tutulsun?", "be-ses-2").karar, "SOR")
+        self.assertEqual(suzgec.suz(self.ayar, "Liste kaç gün tutulsun?", "be-ses-2", ["7 gün", "30 gün"], "7 gün").karar, "SOR")
 
     def test_onden_cevap_suzgec_cevap_verir_kapi_acilir(self) -> None:
         yeniden.ayarla(self.ayar, "be-ses-2", "kisi", "el", "test")
@@ -47,7 +47,8 @@ class SuzgecTesti(KasaTesti):
         s = suzgec.suz(self.ayar, "Bambaşka sözcüklerle soru?", "be-ses-2")
         self.assertEqual((s.karar, s.metin), ("CEVAP", "onay (panelden)"))
         self.assertEqual(self.harita().madde("be-ses-2").kutu, " ")
-        self.assertEqual(suzgec.suz(self.ayar, "Bambaşka sözcüklerle soru?", "ui-ajn-1b").karar, "SOR", "başka madde etkilenmez")
+        baska = suzgec.suz(self.ayar, "Bambaşka sözcüklerle soru?", "ui-ajn-1b", ["a", "b"], "a")
+        self.assertEqual(baska.karar, "SOR", "başka madde etkilenmez")
         # sürücü başlamadan kapıyı süzgeçten açar
         self.assertEqual(suzgec.onden_uygula(self.ayar), ["BE-SES-2"])
         m = self.harita().madde("be-ses-2")
@@ -62,6 +63,24 @@ class SuzgecTesti(KasaTesti):
         self.assertTrue(kapi(self.harita(), self.harita().madde("be-ses-2")).startswith("kapı: kişi"))
         with self.assertRaises(YhHata):
             suzgec.onden_yaz(self.ayar, "ui-ajn-2b-yok", "onay")
+
+    def test_onden_cevap_madde_degisince_bayatlar(self) -> None:
+        """MOT-KOS-34c: cevaptan sonra madde değiştiyse ön cevap geçmez, madde yeniden sorulur."""
+        from yolharitasi import bicim
+
+        yeniden.ayarla(self.ayar, "be-ses-2", "kisi", "el", "test")
+        suzgec.onden_yaz(self.ayar, "be-ses-2", "onay")
+        # sistemin kendi yazdığı alan (soru) imzayı bozmaz
+        m = self.harita().madde("be-ses-2")
+        bicim.alan_yaz(m.alan.satirlar, m, "soru", "başka soru")
+        bicim.not_yaz(m.alan.yol, m.alan.satirlar)
+        self.assertEqual(suzgec.suz(self.ayar, "Bambaşka?", "be-ses-2", ["a", "b"], "a").karar, "CEVAP")
+        # içerik değişir (yeni alan)
+        m = self.harita().madde("be-ses-2")
+        bicim.alan_yaz(m.alan.satirlar, m, "kapsam", "genişledi")
+        bicim.not_yaz(m.alan.yol, m.alan.satirlar)
+        self.assertEqual(suzgec.suz(self.ayar, "Bambaşka?", "be-ses-2", ["a", "b"], "a").karar, "SOR", "bayat cevap geçmez")
+        self.assertEqual(suzgec.onden_uygula(self.ayar), [], "bayat ön cevap kapıyı açmaz")
 
     def test_otonom_kapsam(self) -> None:
         self.ayar_ekle('otonom_kapsam = ["dosya_adi"]\nher_zaman_sor = ["push", "silme"]')
@@ -87,6 +106,18 @@ class SuzgecTesti(KasaTesti):
         r = suzgec.cevap(self.ayar, "ui-ajn-2b", "7 gün")
         self.assertEqual(r["kapanan_sorun"], ["S-0001"])
         self.assertEqual(self.harita().sorunlar["S-0001"].durum, "kapali")
+
+    def test_soru_en_az_iki_secenek_ve_oneri_ister(self) -> None:
+        """MOT-KOS-35b: seçeneksiz / tek seçenekli / önerisiz kişi sorusu reddedilir, madde [?] olmaz."""
+        with self.assertRaisesRegex(YhHata, "en az 2 seçenek"):
+            suzgec.suz(self.ayar, "Hangi renk?", "be-ses-2")
+        with self.assertRaisesRegex(YhHata, "en az 2 seçenek"):
+            suzgec.suz(self.ayar, "Hangi renk?", "be-ses-2", ["mavi"], "mavi")
+        with self.assertRaisesRegex(YhHata, "öneri"):
+            suzgec.suz(self.ayar, "Hangi renk?", "be-ses-2", ["mavi", "kırmızı"])
+        with self.assertRaisesRegex(YhHata, "en az 2 seçenek"):
+            suzgec.suz(self.ayar, "Fikir mi?", "", konu="fikir")
+        self.assertNotEqual(self.harita().madde("be-ses-2").kutu, "?")
 
     def test_dugumsuz_sor_reddi(self) -> None:
         with self.assertRaisesRegex(YhHata, "--dugum"):

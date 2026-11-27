@@ -31,7 +31,9 @@ GECISLER = {
 }
 _YOL = re.compile(r"`((?:[\w.\-]+/)+[\w.\-]+\.(?:py|md|json|toml|jsonl))`")
 _MADDE_KOD = re.compile(r"\b([A-Z]{2,5}-[A-Z]{2,5}-\d+[a-z]?)\b")
-_BELIRSIZ = re.compile(r"\b(uygun|iyi|hızlı|kolay|düzgün|gerekirse|vb\.?|vs\.?|ve benzeri)\b", re.IGNORECASE)
+# vb / vs yalnız küçük harf: "VS Code" kısaltması belirsiz sözcük değil
+_BELIRSIZ = re.compile(r"\b(uygun|iyi|hızlı|kolay|düzgün|gerekirse|ve benzeri)\b|(?-i:\b(?:vb|vs)\b\.?)", re.IGNORECASE)
+_TESTLI = re.compile(r"\(test\b")  # "(test)" ya da "(test: …)"
 _DENEME = re.compile(r"deneme|ölçüm|ölçül|kanıt|test|prototip|kuru koşu", re.IGNORECASE)
 
 
@@ -43,7 +45,7 @@ def _goreli(ayar: Ayar, yol: Path) -> str:
 
 
 def _madde_kanit(ayar: Ayar, m: Madde) -> str:
-    return f"{_goreli(ayar, m.alan.yol)}:{m.satir}"
+    return f"{_goreli(ayar, m.alan.yol)}:{m.satir + 1}"  # Madde.satir 0 tabanlı, kanıt 1 tabanlı
 
 
 def _karar_kanit(ayar: Ayar, k: bilgi.Karar) -> str:
@@ -127,7 +129,7 @@ def gecis_e(ayar: Ayar, h: Harita, kararlar: list[bilgi.Karar]) -> list[dict[str
     sonuc = []
     for m in _acik_yaprak(h):
         e = _BELIRSIZ.search(m.baslik)
-        if e and "(test)" not in m.baslik and not re.search(r"\d", m.baslik):
+        if e and not _TESTLI.search(m.baslik) and not re.search(r"\d", m.baslik):
             sonuc.append(_b("E", "DÜŞÜK", f"{m.kod} test edilemez kabul: '{e.group(0)}'", _madde_kanit(ayar, m)))
     return sonuc
 

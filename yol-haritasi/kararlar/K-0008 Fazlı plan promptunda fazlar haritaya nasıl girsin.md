@@ -15,5 +15,5 @@ uygulandi: 2026-11-27
 
 <!-- yh:baglar -->
 ## Bağlar (yh üretti)
-- Maddeler: [[Başlangıç hattı 2#^mot-bas-3|MOT-BAS-3]]
+- Maddeler: [[Başlangıç hattı 2 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-3|MOT-BAS-3]]
 <!-- /yh:baglar -->

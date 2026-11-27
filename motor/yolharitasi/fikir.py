@@ -15,13 +15,13 @@ from datetime import date
 from pathlib import Path
 from typing import Any
 
-from . import olay
+from . import adlandir, olay
 from .ayar import Ayar
 from .bicim import not_ayristir, not_yaz
 from .bilgi import karar_yaz, klasor
 from .harita import Harita
 from .hata import YhHata
-from .metin import kapsama, kisa_ad
+from .metin import kapsama
 
 DURUMLAR = ("taslak", "arastiriliyor", "kanitli", "yerlesti", "havuz", "reddedildi")
 BOLUMLER = (
@@ -138,7 +138,7 @@ def ac(ayar: Ayar, baslik: str, amac: str = "", boyut: str = "", kaynak: str = "
     d = klasor(ayar, "fikir")
     en = max((int(m.group(1)) for y in d.glob("F-*.md") if (m := re.match(r"F-(\d+)", y.name))), default=0) if d.is_dir() else 0
     fid = f"F-{en + 1:04d}"
-    yol = d / f"{fid} {kisa_ad(baslik)}.md"
+    yol = d / f"{adlandir.fikir_adi(fid, baslik)}.md"
     st = ["---", "tur: fikir", f"id: {fid}", "durum: taslak", f"kaynak: {kaynak}", f"tarih: {date.today().isoformat()}"]
     if boyut:
         st.append(f"boyut: {boyut}")
@@ -210,6 +210,13 @@ def dogrula(ayar: Ayar, fid: str, getir: Getirici | None = None, ag: str | None 
     basamak = str(k.on.get("merdiven", "")).strip()
     if basamak in ("0", "1", "2"):
         gerekli = 0
+    ag = ag or str(ayar.ham.get("arastirma", {}).get("ag", "sor"))
+    # MOT-BAS-20: ağ kapalıyken dış tarama yapılamaz; depo şartı aranmaz, kart iç taramayla kanıtlanır ama doğrulanmamış
+    # sayılır (yerleştirme kişi onayına düşer). Depo hafızadan uydurulmaz.
+    ag_kapali_atla = ag == "kapali" and gerekli > 0
+    if ag_kapali_atla:
+        uyari.append(f"dış tarama yapılmadı (ag = kapali): {gerekli} depo şartı aranmadı; ağ açılınca yeniden doğrula")
+        gerekli = 0
     if len(depolar) < gerekli:
         eksik.append(f"depo sayısı {len(depolar)} < {gerekli} (boyut {k.boyut or '?'})")
     for d in depolar:
@@ -230,7 +237,6 @@ def dogrula(ayar: Ayar, fid: str, getir: Getirici | None = None, ag: str | None 
     if ("yaz" in yol or "yeni yapı" in yol) and not k.dolu("Neden hazırı değil"):
         eksik.append("yazılacak: `Neden hazırı değil` gerekçesi yok")
 
-    ag = ag or str(ayar.ham.get("arastirma", {}).get("ag", "sor"))
     dogrulanmadi = False
     if ag == "izinli":
         getir = getir or github_getir
@@ -248,7 +254,7 @@ def dogrula(ayar: Ayar, fid: str, getir: Getirici | None = None, ag: str | None 
                 if r.get("arsiv"):
                     uyari.append(f"{d.ad}: arşivlenmiş")
     else:
-        dogrulanmadi = bool(depolar)
+        dogrulanmadi = bool(depolar) or ag_kapali_atla
     sonuc: dict[str, Any] = {"fikir": k.id, "eksik": eksik, "uyari": uyari, "dogrulanmadi": dogrulanmadi}
     if eksik:
         if k.durum == "taslak":

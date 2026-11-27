@@ -13,6 +13,17 @@ class SorguPaketTesti(KasaTesti):
         self.assertTrue(any(a["tur"] == "madde" and a["id"] == "BE-SES-2" for a in yuk), yuk)
         self.assertLessEqual(len(yuk), sorgu_paket.YUK_SAYISI)
 
+    def test_yerine_gecilen_karar_yuk_tasiyan_degil(self) -> None:
+        a = bilgi.karar_yaz(self.ayar, "Harita nerede?", "Obsidian eklentisi", kapsam="proje")
+        b = bilgi.karar_yaz(self.ayar, "Harita dosyası?", "Harita.html", kapsam="proje")
+        c = bilgi.karar_yaz(self.ayar, "Ana harita ne?", f"VS Code paneli. {a.id} ve {b.id}'nin yerine.", kapsam="proje")
+        d = bilgi.karar_yaz(self.ayar, "Panel nerede?", "sohbetin yanında", kapsam="proje")
+        e = bilgi.karar_yaz(self.ayar, "Panel yeri?", f"alt panel (yerine {d.id})", kapsam="proje")
+        self.assertEqual(sorgu_paket.yerine_gecilen(bilgi.kararlar(self.ayar)), {a.id, b.id, d.id})
+        ids = {x["id"] for x in sorgu_paket.yuk_tasiyan(self.ayar, self.harita(), sayi=50)}
+        self.assertTrue({c.id, e.id} <= ids, ids)
+        self.assertFalse({a.id, b.id, d.id} & ids, ids)
+
     def test_paket_dort_kb_sinirinda(self) -> None:
         bulgular = [
             {"id": f"B{i}", "onem": "ORTA", "ozet": "çok uzun özet " * 40, "kanit": "yol-haritasi/x.md:1"} for i in range(60)

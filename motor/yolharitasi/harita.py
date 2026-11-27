@@ -2,10 +2,10 @@
 
 from __future__ import annotations
 
-import re
 from dataclasses import dataclass
 from pathlib import Path
 
+from .adlandir import ayir
 from .ayar import Ayar
 from .bicim import BITMIS, Madde, Not, link_adi, not_ayristir
 from .hata import YhHata
@@ -24,9 +24,8 @@ class Sorun:
 
 
 def not_sirasi(yol: Path) -> tuple[str, str, int]:
-    """Not sırası: klasör, ad, parça. Devam notu (`<ad> 2.md`) ana notun hemen ardından gelir (MOT-BAS-7)."""
-    m = re.fullmatch(r"(.*\S) (\d+)", yol.stem)
-    ad, parca = (m[1], int(m[2])) if m else (yol.stem, 1)
+    """Not sırası: klasör, ad, parça. Devam notu (`<ad> 2 — <amaç>.md`) ana notun hemen ardından gelir (MOT-BAS-7)."""
+    ad, parca, _ = ayir(yol.stem)
     return str(yol.parent).casefold(), ad.casefold(), parca
 
 

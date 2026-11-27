@@ -78,6 +78,16 @@ class SorguUygulaTesti(KasaTesti):
         self.assertIn("yerine K-0001", k.cevap)
         self.assertEqual(k.dugum, "")
 
+    def test_ozet_ortasindaki_karar_ve_koru_yerine_yazmaz(self) -> None:
+        a = {"mercek": "varsayim", "onem": "ORTA", "ozet": "Harita K-0071 kararındaki varsayıma dayanıyor", "kanit": "a:1"}
+        b = {"gecis": "B", "onem": "ORTA", "ozet": "K-0002 var olmayan yolu anıyor: a/b.py", "kanit": "a:1", "mercek": "motor"}
+        sorgu.yaz(self.ayar, {"bulgular": [a, b]})
+        cev = [f"{sorgu_uygula.bulgu_no(a)}=yeni ölçüt maddesi", f"{sorgu_uygula.bulgu_no(b)}=koru"]
+        sorgu.calistir(self.ayar, self.harita(), "uygula", cevaplar=cev)
+        k = bilgi.kararlar(self.ayar)
+        self.assertEqual(len(k), 2)
+        self.assertFalse([x.cevap for x in k if "yerine" in x.cevap])  # bağlamda anılan karar eskimiş sayılmaz
+
     def test_yanlis_no(self) -> None:
         sorgu.yaz(self.ayar, {"bulgular": [{"gecis": "D", "onem": "DÜŞÜK", "ozet": "x", "kanit": "a:1"}]})
         with self.assertRaises(YhHata):

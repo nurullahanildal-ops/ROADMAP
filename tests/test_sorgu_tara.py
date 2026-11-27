@@ -35,6 +35,28 @@ class SorguTaraTesti(KasaTesti):
         self.not_yaz(yol, self.not_metni(yol) + "\n" + f"{k.id} " * 6 + "\n")
         self.assertEqual(sorgu_tara.tara(self.ayar, self.harita())["sayim"]["I"], 1)
 
+    def _ses_ekle(self, *satirlar: str) -> None:
+        yol = "alanlar/Backend-Çekirdek/Ses yolu.md"
+        self.not_yaz(yol, self.not_metni(yol) + "\n".join(satirlar) + "\n")
+
+    def test_kanit_satiri_maddenin_kendi_satiri(self) -> None:
+        self._ses_ekle("- [ ] **6** Ekranı uygun yap [id:: be-ses-6] ^be-ses-6")
+        e = [b for b in sorgu_tara.tara(self.ayar, self.harita())["bulgular"] if b["gecis"] == "E"]
+        self.assertEqual(len(e), 1, e)
+        yol, _, no = e[0]["kanit"].rpartition(":")
+        satir = (self.ayar.kok / yol).read_text(encoding="utf-8").splitlines()[int(no) - 1]
+        self.assertIn("be-ses-6", satir)  # kanıt 1 tabanlı: bir üst satırı göstermez
+
+    def test_belirsiz_sozcuk_E_yanlis_alarm_vermez(self) -> None:
+        self._ses_ekle(
+            "- [ ] **6** VS Code panelinde göster [id:: be-ses-6] ^be-ses-6",
+            "- [ ] **7** Kolay kurulum (test: kurulum betiği) [id:: be-ses-7] ^be-ses-7",
+            "- [ ] **8** Sesler, renkler vs. düzenlenir [id:: be-ses-8] ^be-ses-8",
+        )
+        e = [b["ozet"] for b in sorgu_tara.tara(self.ayar, self.harita())["bulgular"] if b["gecis"] == "E"]
+        self.assertEqual(len(e), 1, e)  # "VS Code" kısaltması ve "(test: …)" kabulü bulgu değil
+        self.assertIn("BE-SES-8", e[0])
+
     def test_olmayan_yol_B(self) -> None:
         bilgi.karar_yaz(self.ayar, "Giriş?", "`motor/yok_dosya.py` kullanılır")
         self.assertGreaterEqual(sorgu_tara.tara(self.ayar, self.harita())["sayim"]["B"], 1)

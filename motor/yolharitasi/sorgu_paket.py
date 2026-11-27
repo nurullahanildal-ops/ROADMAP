@@ -24,6 +24,18 @@ MERCEKLER = {
     "varsayim": "Varsayım saldırısı: yük taşıyan kararın dayandığı doğrulanmamış varsayım hangisi? En ucuz test nedir?",
 }
 _KANIT = re.compile(r"^(?P<yol>[^:\n]+?):(?P<satir>\d+)$")
+_KARAR_ID = re.compile(r"\bK-\d+\b")
+_YAN_CUMLE = re.compile(r"[.;()\n]")
+
+
+def yerine_gecilen(kararlar: list[bilgi.Karar]) -> set[str]:
+    """Başka bir kararın cevabında 'yerine' ile anılan kararlar ("K-0067'nin yerine", "(yerine K-0001)"): artık yük taşımaz."""
+    eski: set[str] = set()
+    for k in kararlar:
+        for parca in _YAN_CUMLE.split(k.cevap):
+            if "yerine" in parca:
+                eski.update(x for x in _KARAR_ID.findall(parca) if x != k.id)
+    return eski
 
 
 def _ardillar(ters: dict[str, list[str]], kimlik: str) -> int:
@@ -48,7 +60,11 @@ def yuk_tasiyan(ayar: Ayar, h: Harita, sayi: int = YUK_SAYISI) -> list[dict[str,
         if puan:
             adaylar.append({"tur": "madde", "id": m.kod, "metin": m.baslik, "puan": puan})
     tum_metin = "\n".join("\n".join(n.satirlar) for n in h.notlar)
-    for k in bilgi.kararlar(ayar):
+    kararlar = bilgi.kararlar(ayar)
+    eski = yerine_gecilen(kararlar)
+    for k in kararlar:
+        if k.id in eski:
+            continue
         puan = tum_metin.count(k.id) + (2 if k.kapsam in ("proje", "hepsi") else 0)
         adaylar.append({"tur": "karar", "id": k.id, "metin": f"{k.soru} → {k.cevap}", "puan": puan})
     adaylar.sort(key=lambda a: (-a["puan"], a["id"]))

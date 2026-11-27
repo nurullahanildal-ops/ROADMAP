@@ -111,3 +111,18 @@ def komut_calistir(komut: str, kok: Path, zaman_asimi: int) -> tuple[bool, str]:
         return False, f"zaman aşımı ({zaman_asimi} sn)"
     cikti = (r.stdout + r.stderr).strip().splitlines()
     return r.returncode == 0, "\n".join(cikti[-8:])
+
+
+SAYI_DESENLERI = (
+    re.compile(r"(?i)\bRan (\d+) tests?\b"),
+    re.compile(r"(?i)\b(\d+) passed\b"),
+    re.compile(r"(?i)no issues found in (\d+) source files?"),
+)
+
+
+def cikti_sayisi(cikti: str) -> int | None:
+    """Doğrulama çıktısından test / dosya sayısı (unittest, pytest, mypy); bulunmazsa None."""
+    for d in SAYI_DESENLERI:
+        if m := d.search(cikti):
+            return int(m.group(1))
+    return None

@@ -7,7 +7,7 @@ from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
 
-from . import olay
+from . import adlandir, olay
 from .ayar import Ayar
 from .bicim import not_ayristir, not_yaz
 from .harita import Harita
@@ -28,6 +28,7 @@ class Karar:
     dugum: str
     kaynak: str
     tarih: str
+    imza: str = ""  # ön cevapta (MOT-KOS-34c) cevap anındaki madde imzası; madde değişince cevap bayatlar
 
 
 def klasor(ayar: Ayar, tur: str) -> Path:
@@ -74,6 +75,7 @@ def kararlar(ayar: Ayar) -> list[Karar]:
                 dugum=n.on_str("dugum").lower(),
                 kaynak=n.on_str("kaynak"),
                 tarih=n.on_str("tarih"),
+                imza=n.on_str("imza"),
             )
         )
     return sonuc
@@ -89,6 +91,7 @@ def karar_yaz(
     kaynak: str = "kisi",
     secenekler: list[str] | None = None,
     gerekce: str = "",
+    imza: str = "",
 ) -> Karar:
     if kapsam not in KAPSAMLAR:
         raise YhHata(f"kapsam {' | '.join(KAPSAMLAR)}")
@@ -96,12 +99,15 @@ def karar_yaz(
         raise YhHata("karar için soru ve cevap gerekli")
     d = klasor(ayar, "karar")
     kid = _sonraki(d, "K")
-    yol = d / f"{kid} {kisa_ad(soru)}.md"
+    on = adlandir.ONAY_RE.match(soru.strip())
+    yol = d / f"{adlandir.karar_adi(kid, soru.strip(), adlandir.madde_basligi(ayar, on[1]) if on else '')}.md"
     st = ["---", "tur: karar", f"id: {kid}", f"kapsam: {kapsam}", f"kaynak: {kaynak}", f"tarih: {date.today().isoformat()}"]
     if dugum:
         st.append(f"dugum: {dugum}")
     if konu:
         st.append(f"konu: {konu}")
+    if imza:
+        st.append(f"imza: {imza}")
     st += ["---", f"# {kid} {soru.strip()}", "", f"- Soru: {soru.strip()}", f"- Cevap: {cevap.strip()}"]
     if secenekler:
         st.append(f"- Seçenekler: {' | '.join(secenekler)}")

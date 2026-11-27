@@ -447,7 +447,7 @@ def metin(an: Analiz, yazildi: dict[str, Any] | None = None) -> str:
 def sor(ayar: Ayar, an: Analiz, dugum: str) -> dict[str, Any]:
     """Kişi gereken her boşluğa düğümün altında çocuk madde + süzgeç. Önceki karar varsa CEVAP (madde açılmaz)."""
     from .islem import ekle
-    from .suzgec import onceki_karar, suz
+    from .suzgec import onceki_karar, suz, tamamla
 
     h = Harita.yukle(ayar)
     ust = h.madde(dugum)
@@ -464,7 +464,8 @@ def sor(ayar: Ayar, an: Analiz, dugum: str) -> dict[str, Any]:
             sonuc["cevap"][a.kod] = f"{k.cevap} · kaynak {k.id}"
             continue
         kimlik = ekle(ayar, None, f"Boşluk: {a.kod} ({a.konu})", ust=ust.id, alanlar={"ice": anahtar})
-        r = suz(ayar, a.soru, kimlik, a.secenekler, a.oneri, "", a.konu)
+        sec, one = tamamla(a.secenekler, a.oneri)
+        r = suz(ayar, a.soru, kimlik, sec, one, "", a.konu)
         if r.karar == "SOR":
             sonuc["soru"].append(kimlik)
         else:

@@ -521,13 +521,14 @@ def kesif_satiri(kok: Path) -> str:
 
 def sor(ayar: Any, s: Sonuc, dugum: str) -> str:
     """Amaç adayını kişiye doğrulat (konu `amac`; önceki kararı varsa sorulmaz)."""
-    from .suzgec import suz
+    from .suzgec import suz, tamamla
 
     if s.dogrulanmis is not None:
         return f"CEVAP: {s.dogrulanmis.cevap} · kaynak {s.dogrulanmis.id} (amaç zaten doğrulanmış; sorulmaz)"
     secenek = [a.cumle for a in s.adaylar[:2]]
     soru = "Projenin amacı bu tek cümle mi? (düzeltmek için kendi cümlenizi yazın)"
-    r = suz(ayar, soru, dugum, secenek, secenek[0] if secenek else "", "", "amac")
+    secenek, oneri = tamamla(secenek)
+    r = suz(ayar, soru, dugum, secenek, oneri, "", "amac")
     ek = f" · kaynak {r.kaynak}" if r.kaynak else ""
     ek += f" · seçenek: {' | '.join(r.secenekler)}" if r.secenekler else ""
     return f"{r.karar}: {r.metin}{ek}"

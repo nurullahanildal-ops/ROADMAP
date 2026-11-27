@@ -23,3 +23,4 @@
 - [[Harita tasarımı tarayıcıya göre yapıldı, hedef VS Code eklen]] — Metro örneği sabit lacivert renk, satır içi betik ve geniş ekranla tasarlandı; k
 - [[Tekrar eden ret kanıt tanınmadı commit sha, `test nn`, `ölçü]] — TASLAK: 24 kez: kanıt tanınmadı: commit sha, `test n/n`, `ölçüm ... sayı`, `dosya: yol`,
 - [[Tekrar eden ret kanıt dosyası yok]] — TASLAK: 10 kez: kanıt dosyası yok (ilk 2026-11-26, son 2026-11-27). Örnek maddeler: ekl-
+- [[Tekrar eden ret commit bulunamadı (c )]] — TASLAK: 3 kez: commit bulunamadı (c:\ ) (ilk 2026-11-27, son 2026-11-28). Örnek maddeler

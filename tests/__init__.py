@@ -10,3 +10,5 @@ import os  # noqa: E402
 import tempfile  # noqa: E402
 
 os.environ["YH_EV"] = tempfile.mkdtemp(prefix="yh-ev-")
+
+os.environ.setdefault("YH_TARAYICI", "0")  # testler gerçek tarayıcı açmaz (MOT-HRT-4a)

@@ -353,9 +353,16 @@ def tarif(ayar: Ayar) -> dict[str, dict[str, str]]:
         if k.get("olay") == "bitti":
             for komut in k.get("komutlar", []) or []:
                 ad = next((e for d, e in EYLEM_ESLEME if re.search(d, sade(komut))), "dogrulama")
-                sonuc[ad] = {"komut": komut, "kaynak": "geçen doğrulama", "son": str(k.get("zaman", ""))[:16]}
+                sayi = next((x.get("sayi") for x in k.get("sonuclar") or [] if x.get("komut") == komut), None)
+                sonuc[ad] = {
+                    "komut": komut,
+                    "kaynak": "geçen doğrulama",
+                    "son": str(k.get("zaman", ""))[:16],
+                    "sayi": "" if sayi is None else str(sayi),
+                }
     for ad, komut in dict(ayar.ham.get("tarif", {})).items():
-        sonuc[str(ad)] = {"komut": str(komut), "kaynak": "ayar", "son": sonuc.get(str(ad), {}).get("son", "")}
+        onceki = sonuc.get(str(ad), {})
+        sonuc[str(ad)] = {"komut": str(komut), "kaynak": "ayar", "son": onceki.get("son", ""), "sayi": onceki.get("sayi", "")}
     return sonuc
 
 
@@ -363,7 +370,9 @@ def tarif_yaz(ayar: Ayar) -> Path:
     t = tarif(ayar)
     yol = ayar.harita / "Tarif.md"
     satirlar = ["| ne | komut | kaynak | son başarılı |", "|---|---|---|---|"]
-    satirlar += [f"| {ad} | `{d['komut']}` | {d['kaynak']} | {d['son'] or '—'} |" for ad, d in sorted(t.items())]
+    for ad, d in sorted(t.items()):
+        son = (d["son"] + (" · " + d["sayi"] if d.get("sayi") else "")) if d["son"] else "—"
+        satirlar.append(f"| {ad} | `{d['komut']}` | {d['kaynak']} | {son} |")
     blok_yaz(yol, "tarif", satirlar, ["# Tarif", "", "Çalıştır / test / derle komutları. Kişinin notları bloğun dışına.", ""])
     return yol
 

@@ -118,14 +118,16 @@ def cevapla(ayar: Ayar, h: Harita, bulgular: list[dict[str, Any]], no: str, ceva
     if cevap.lower() == "öneri":
         cevap = str(b.get("oneri") or ONERI.get(str(b.get("gecis")), "Düzelt, sonra yeniden tara"))
     dugum = _dugum(ozet, h)
-    eski = _KARAR.search(ozet)
+    koru = cevap.lower() in KORU
+    # yalnız özet kararla başlıyorsa (B, I, A geçişi) o karar eskir; ortada bağlam olarak anılan karar eskimez
+    eski = None if koru else _KARAR.match(ozet)
     metin = f"{cevap} (yerine {eski[1]})" if eski else cevap
     kapsam = "madde" if dugum else "proje"
     k = bilgi.karar_yaz(ayar, f"{ozet}?", metin, kapsam=kapsam, dugum=dugum, konu="sorgu", kaynak="kisi")
     b["durum"] = "karar"
     b["karar"] = k.id
     satir = f"{no}: {k.id}"
-    if dugum and cevap.lower() not in KORU:
+    if dugum and not koru:
         m = next(x for x in h.maddeler.values() if x.kod == dugum)
         yeni = islem.ekle(ayar, m.alan.kod, f"Sorgu düzeltmesi: {ozet[:80]}", bulundu=m.id)
         b["madde"] = yeni

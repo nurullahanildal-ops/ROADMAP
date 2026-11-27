@@ -170,4 +170,12 @@ def dogrula(ayar: Ayar, h: Harita | None = None) -> list[Bulgu]:
 
     for tur, yer, mesaj in geribag.denetle(ayar, h):
         (hata if tur == "kopuk" else uyari)(yer, f"{tur} bağ: {mesaj}")
+    from . import adlandir
+
+    for yer, hedef in adlandir.kirik_baglantilar(ayar):
+        uyari(yer, f"kırık bağlantı: [[{hedef}]] (not yok; yh adlandir ile taşınmış olabilir)")
+    for klasor in ("alanlar", "kararlar", "fikirler"):
+        for y in sorted((ayar.harita / klasor).rglob("*.md")) if (ayar.harita / klasor).is_dir() else []:
+            if sorun := adlandir.ad_sorunu(y):
+                uyari(y.stem, f"not adı: {sorun} (yh adlandir --toplu)")
     return b
