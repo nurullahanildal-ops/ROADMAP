@@ -313,7 +313,7 @@ class KosTesti(KasaTesti):
 
         s = kos.devret(self.ayar, azami=5, baslat=baslat)
         self.assertTrue(s.startswith("DEVREDİLDİ pid 4242"), s)
-        self.assertEqual(baslatilan[0][-4:], ["kos", "sur", "--azami", "5"])
+        self.assertEqual(baslatilan[0][-6:], ["kos", "sur", "--kip", "gece", "--azami", "5"])
         self.assertIn(str(self.ayar.kok), baslatilan[0])
         self.assertTrue(kos.devret(self.ayar, baslat=baslat, canli=lambda pid: True).startswith("ZATEN SÜRÜYOR"))
         self.assertEqual(len(baslatilan), 1)

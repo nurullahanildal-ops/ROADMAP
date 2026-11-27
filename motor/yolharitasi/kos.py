@@ -25,6 +25,7 @@ from .ayar import Ayar
 from .bicim import BITMIS, Madde
 from .devir import KADEMELER, baglam_oku, efor_sec
 from .harita import Harita
+from .hata import YhHata
 
 PAKET_SINIRI = 4096
 BAGLAM_SINIRI = 1400
@@ -1582,6 +1583,14 @@ def kod_izi() -> str:
     return h.hexdigest()
 
 
+KIPLER = ("kos", "gece")
+
+
+def dur_isareti(ayar: Ayar) -> Path:
+    """Dur isteği işaret dosyası (`yh kos dur` yazar, MOT-KOS-36b); kos kipi madde arasında bakar."""
+    return ayar.durum_dizini / "kos_dur_istegi"
+
+
 def _sur(
     ayar: Ayar,
     calistir: Callable[[Ayar, str, str, str], tuple[int, str]] | None = None,
@@ -1593,20 +1602,35 @@ def _sur(
     iz: Callable[[], str] = kod_izi,
     baslat: Callable[[list[str], Path], int] | None = None,
     bildir: Callable[[str, str], object] | None = None,
+    kip: str = "gece",
 ) -> str:
     """Gece sürücüsü: sonraki -> claude -p -> kaydet döngüsü. Dönüş `DUR <neden>`; neden olaya da yazılır.
-    `dal_ac`: iş gece dalında yürür, her TAMAM madde tek commit (MOT-KOS-13, K-0036); push yok."""
+    `dal_ac`: iş gece dalında yürür, her TAMAM madde tek commit (MOT-KOS-13, K-0036); push yok.
+    `kip` (MOT-KOS-36a): `gece` = gece dalı, limitte bekler, dur isteğini yok sayar; `kos` = dal yok, limitte durur,
+    dur isteğinde eldeki maddeyi bitirip durur. İkisi de rapor yazar."""
     from . import olay
+
+    if kip not in KIPLER:
+        raise YhHata(f"kos sur: kip {kip!r} yok ({' | '.join(KIPLER)})")
+    gece = kip == "gece"
+    if not gece:
+        dal_ac = bekle = False
+    isaret = dur_isareti(ayar)
+    with contextlib.suppress(OSError):
+        isaret.unlink()  # eski koşudan kalan istek yeni koşuyu durdurmasın
 
     calistir = calistir or claude_calistir
     baslangic = len(olay.oku(ayar.durum_dizini))
-    olay.yaz(ayar.durum_dizini, "kos_sur_basla")  # yh yapilanlar aralığı (MOT-GOR-4a)
+    olay.yaz(ayar.durum_dizini, "kos_sur_basla", kip=kip)  # yh yapilanlar aralığı (MOT-GOR-4a)
     sonuc = _dur("azami tur doldu")
     tekrar: dict[str, tuple[str, str]] = {}
     dal = gece_dali(ayar, saat) if dal_ac else None
     canli_surucu(ayar, os.getpid(), saat)
     ilk_iz = iz()
     for tur in range(azami):
+        if not gece and isaret.exists():  # madde arası: eldeki bitti, yenisi başlamaz
+            sonuc = _dur("dur isteği (kişi döndü)")
+            break
         p = sonraki(ayar, gozetimsiz=True, saat=saat, baglam_denetle=False)
         if p.startswith("DUR limit") and bekle and (d := limit_doldu(ayar, saat())) and d[1]:
             _limit_bekle(ayar, d, uyku, saat)  # kayıt yok: madde [/] kalır, sıfırlanınca ilk o sürer
@@ -1664,9 +1688,11 @@ def _sur(
         if iz() != ilk_iz and azami - tur - 1 > 0:  # motor kodu değişti: eski kodla sürme, yeni süreçte yeniden başla
             olay.yaz(ayar.durum_dizini, "kos_sur_bitti", neden="motor kodu değişti: sürücü yeni süreçte yeniden başlıyor")
             canli_bitir(ayar)
-            return "YENİDEN " + devret(ayar, azami=azami - tur - 1, baslat=baslat)
+            return "YENİDEN " + devret(ayar, azami=azami - tur - 1, baslat=baslat, kip=kip)
     olay.yaz(ayar.durum_dizini, "kos_sur_bitti", neden=sonuc)
     canli_bitir(ayar)
+    with contextlib.suppress(OSError):
+        isaret.unlink()
     _kuyruk_uygula(ayar)  # bitişte kalanlar (canlı dosya kalktı: yeni yazılar doğrudan gider)
     rapor_yaz(ayar, baslangic, sonuc)
     _bildir(ayar, bildir, "yh: kos sur durdu", sonuc)
@@ -1745,6 +1771,7 @@ def devret(
     zorla: bool = False,
     baslat: Callable[[list[str], Path], int] | None = None,
     canli: Callable[[int], bool] = yasiyor,
+    kip: str = "gece",
 ) -> str:
     """K-0024: bağlam eşiğinde zincir durmaz; gece sürücüsü (`kos sur`) ayrı süreçte başlar. Aynı anda tek sürücü;
     kayıttaki sürücü ölmüşse (çöktü, bilgisayar kapandı) `--zorla` gerekmez (MOT-KOS-20c)."""
@@ -1757,9 +1784,9 @@ def devret(
         if canli(pid):
             return f"ZATEN SÜRÜYOR pid {pid} · günlük {devret_gunlugu(ayar)} (yh kos durum; takıldıysa --zorla)"
         olay.yaz(ayar.durum_dizini, "kos_sur_bitti", neden=f"ölü sürücü: pid {pid} yaşamıyor (devret yeniden başlattı)")
-    komut = ["-m", "yolharitasi", "--kok", str(ayar.kok), "kos", "sur", "--azami", str(azami)]
+    komut = ["-m", "yolharitasi", "--kok", str(ayar.kok), "kos", "sur", "--kip", kip, "--azami", str(azami)]
     pid = (baslat or _surucu_baslat)(komut, devret_gunlugu(ayar))
-    olay.yaz(ayar.durum_dizini, "kos_devret", pid=pid, azami=azami)
+    olay.yaz(ayar.durum_dizini, "kos_devret", pid=pid, azami=azami, kip=kip)
     return f"DEVREDİLDİ pid {pid} · günlük {devret_gunlugu(ayar)} · rapor {rapor_yolu(ayar)}"
 
 

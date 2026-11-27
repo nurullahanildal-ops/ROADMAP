@@ -64,3 +64,12 @@ Amaç: Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek.
     - kaynak:: [[F-0016 Soruları önceden cevapla sıradaki işlerin kişi kapıları ve olası]]
     - sade:: Bütün döngü tek testte denenir.
     - efor:: sonnet-medium
+- [ ] **36** Kişi yokken koşu: yh-kos sürücüyü başlatır, kişi dönünce durur; yh-gece gece koşusu [id:: mot-kos-36] ^mot-kos-36
+  - kaynak:: [[F-0017 Kişi yokken kendi kendine ilerleyen koşu yh-kos sürücüyü başlatır]]
+  - sade:: Kişi yokken işler kendiliğinden ilerler.
+  - efor:: sonnet-medium
+  - [x] **36a** Sürücü kipi: kos (dal yok, limitte durur, dur isteğinde durur) ve gece (gece dalı, limit bekler, dur isteğini yok sayar, rapor) [id:: mot-kos-36a] ^mot-kos-36a
+    - kaynak:: [[F-0017 Kişi yokken kendi kendine ilerleyen koşu yh-kos sürücüyü başlatır]]
+    - sade:: Gündüz ve gece koşusu ayrı kurallarla yürür.
+    - efor:: sonnet-medium
+    - kanit:: test 682/682 (yeni tests/test_kos_kip.py 7); ruff + mypy temiz; dosya: motor/yolharitasi/kos.py, cli.py (--kip kos|gece)

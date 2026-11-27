@@ -1,11 +1,14 @@
 ---
 tur: fikir
 id: F-0017
-durum: taslak
+durum: yerlesti
 kaynak: kisi
 tarih: 2026-11-27
 boyut: M
 merdiven: 1
+dogrulandi: evet
+maddeler: mot-kos-36, mot-kos-36a, mot-kos-36b, mot-kos-36c, mot-kos-36d, mot-kos-36e, mot-kos-36f, mot-kos-36g
+ilerleme: 1/8
 ---
 # F-0017 Kişi yokken kendi kendine ilerleyen koşu: yh-kos sürücüyü başlatır ve kişi dönünce durur, yh-gece gece koşusu
 
@@ -83,3 +86,8 @@ alan: MOT-KOS
 - Sıra: 36a önce; 36b 36a'ya, 36c 36b'ye, 36d 36b'ye, 36e 36a'ya, 36f 36a'ya, 36g hepsine bağlı.
 - F-0016 MOT-KOS-35a (sohbet koşusu soruda durmaz) /yh-kos sürücüye geçince sürücünün davranışına düşer; 35e'deki "sohbet koşusu" ifadesi 36e ile birlikte güncellenir.
 - Geçici `yh-kos-bekci` ve `yh-kos-0511` Windows görevleri 36f bitince silinir (kişiye sorulur).
+
+<!-- yh:baglar -->
+## Bağlar (yh üretti)
+- Maddeler: [[Plan yürütücü 6 — Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek#^mot-kos-36a|MOT-KOS-36a]], [[Plan yürütücü 6 — Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek#^mot-kos-36|MOT-KOS-36]], [[Plan yürütücü 7 — Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek#^mot-kos-36b|MOT-KOS-36b]], [[Plan yürütücü 7 — Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek#^mot-kos-36c|MOT-KOS-36c]], [[Plan yürütücü 7 — Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek#^mot-kos-36d|MOT-KOS-36d]], [[Plan yürütücü 7 — Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek#^mot-kos-36e|MOT-KOS-36e]], [[Plan yürütücü 7 — Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek#^mot-kos-36f|MOT-KOS-36f]], [[Plan yürütücü 7 — Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek#^mot-kos-36g|MOT-KOS-36g]]
+<!-- /yh:baglar -->

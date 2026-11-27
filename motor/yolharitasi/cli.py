@@ -201,6 +201,12 @@ def _ayristirici() -> argparse.ArgumentParser:
 
     alt.add_parser("dogrula", help="biçim / kimlik / döngü denetimi")
 
+    k = alt.add_parser("adlandir", help="not adı: <eski> <yeni> taşır (git mv + bağlantılar) | --toplu planı gösterir")
+    k.add_argument("eski", nargs="?", default="")
+    k.add_argument("yeni", nargs="?", default="")
+    k.add_argument("--toplu", action="store_true", help="alan / karar / fikir notlarının amaç adlarını planla")
+    k.add_argument("--uygula", action="store_true", help="--toplu planını uygula (yoksa yalnız listeler)")
+
     k = alt.add_parser("sor", help="sorgulama beyni: niyet ya da serbest metin (§8)")
     k.add_argument("metin", nargs="*")
     k.add_argument("--kisiye", help="süzgeç: kişiye sorulacak soru (§8.3)")
@@ -284,6 +290,7 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("eylem", choices=("sonraki", "kaydet", "durum", "sur", "devret", "yurut", "limit"))
     k.add_argument("id", nargs="?", default="")
     k.add_argument("--azami", type=int, default=100, help="sur: en çok kaç madde")
+    k.add_argument("--kip", choices=("kos", "gece"), default="gece", help="sur / devret: kos (dal yok) | gece (dal, bekler)")
     k.add_argument("--ozet", default="", help="kaydet: alt ajanın ≤ 5 satırlık sonucu")
     k.add_argument("--baslatma", action="store_true", help="sonraki: maddeyi [/] yapma (yalnız bak)")
     k.add_argument("--gozetimsiz", action="store_true", help="sonraki: kişi kapılı maddeyi [?]'ye alıp atla (kişi yok)")
@@ -474,7 +481,7 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
             for et, v in kos.limit_tazele(ayar, time.time()).items():
                 print(et, " · ".join(f"{kos.LIMIT_ADI[k]} %{d['utilization']:.0f}" for k, d in v.items()))
         elif a.eylem == "devret":
-            print(kos.devret(ayar, azami=a.azami, zorla=a.zorla))
+            print(kos.devret(ayar, azami=a.azami, zorla=a.zorla, kip=a.kip))
         elif a.eylem == "yurut":
             if not a.id or not a.oturum:
                 raise YhHata("kos yurut <ID> --oturum <model>")
@@ -484,7 +491,7 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
                 raise YhHata("kos kaydet <ID> [--ozet …]")
             print(kos.kaydet(ayar, a.id, a.ozet))
         elif a.eylem == "sur":
-            print(kos.sur(ayar, azami=a.azami))
+            print(kos.sur(ayar, azami=a.azami, kip=a.kip))
             print(kos.rapor_yolu(ayar).read_text(encoding="utf-8"))
         else:
             print(kos.durum_metni(ayar))
@@ -1002,6 +1009,25 @@ def _calistir(a: argparse.Namespace, ayar: Ayar) -> int:
         print(f"kapandı: {kapanan_id}")
         for u in kapanis_uyarilari:
             print(f"uyarı: {u}")
+    elif a.komut == "adlandir":
+        from . import adlandir
+
+        if a.toplu:
+            plan = adlandir.toplu_plan(ayar)
+            for tas in plan:
+                print(f"{tas.eski.name} -> {tas.yeni.name}")
+            if a.uygula:
+                sonuc = adlandir.uygula(ayar, plan)
+                gorunum.uret(ayar, _otomatik(a), False)
+                print(f"adlandir: {sonuc['tasinan']} not taşındı, {sonuc['baglanti_dosyasi']} dosyada bağlantı güncellendi")
+            else:
+                print(f"adlandir: {len(plan)} not taşınacak (uygulamak için --uygula)")
+        elif a.eski and a.yeni:
+            sonuc = adlandir.tekil(ayar, a.eski, a.yeni)
+            gorunum.uret(ayar, _otomatik(a), False)
+            print(f"adlandir: {sonuc['tasinan']} not taşındı, {sonuc['baglanti_dosyasi']} dosyada bağlantı güncellendi")
+        else:
+            raise YhHata("kullanım: yh adlandir <eski ad> <yeni ad> | yh adlandir --toplu [--uygula]")
     elif a.komut == "dogrula":
         bulgular = dogrula(ayar)
         if not bulgular:

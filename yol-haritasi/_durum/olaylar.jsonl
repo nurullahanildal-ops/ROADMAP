@@ -2164,3 +2164,8 @@
 {"zaman": "2026-11-28T00:29:16+03:00", "olay": "basla", "id": "mot-hrt-13b", "zorla": null, "oturum": null}
 {"zaman": "2026-11-28T00:36:43+03:00", "olay": "bitti", "id": "mot-hrt-13b", "kanit": "harita/kokpit.js yerlesimHtml (üst şerit, altı kart, sağ ayrıntı, alt şerit); harita.html Pano/Metro sekmeleri, sekme durumu saklanır; tests/test_harita_yerlesim.py; 675 test OK, ruff+mypy temiz", "tur": ["test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
 {"zaman": "2026-11-28T00:36:47+03:00", "olay": "kos_kaydet", "id": "mot-hrt-13b", "sonuc": "tamam", "ozet": "durum: bitti", "arac": 16, "token": 589820}
+{"zaman": "2026-11-28T00:36:47+03:00", "olay": "kos_commit", "id": "mot-hrt-13b", "sha": "2eebd1e", "dosya": 15}
+{"zaman": "2026-11-28T00:36:47+03:00", "olay": "kos_sur_tur", "id": "mot-hrt-13b", "sonuc": "TAMAM"}
+{"zaman": "2026-11-28T00:36:47+03:00", "olay": "basla", "id": "mot-kos-36a", "zorla": null, "oturum": null}
+{"zaman": "2026-11-28T00:42:38+03:00", "olay": "bitti", "id": "mot-kos-36a", "kanit": "test 682/682 (yeni tests/test_kos_kip.py 7); ruff + mypy temiz; dosya: motor/yolharitasi/kos.py, cli.py (--kip kos|gece)", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-28T00:42:57+03:00", "olay": "kos_kaydet", "id": "mot-kos-36a", "sonuc": "tamam", "ozet": "durum: bitti", "arac": 24, "token": 881409}
