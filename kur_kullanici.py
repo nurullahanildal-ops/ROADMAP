@@ -4,6 +4,7 @@ Var olan dosyanın üstüne yazmaz, atlar (güncel kopya için önce kişi eski 
 """
 
 import json
+from collections.abc import Callable
 from pathlib import Path
 
 DEPO = Path(__file__).resolve().parent
@@ -26,7 +27,12 @@ def uyarla(metin: str, yh: str = YH) -> str:
     )
 
 
-def kur(depo: Path = DEPO, cl: Path | None = None, kancalar: bool = True) -> list[Path]:
+def kur(
+    depo: Path = DEPO,
+    cl: Path | None = None,
+    kancalar: bool = True,
+    sor: Callable[[str], bool] | None = None,
+) -> list[Path]:
     cl = cl or Path.home() / ".claude"
     yh = f"py -3.12 {depo.as_posix()}/yh.py"
     yazilan: list[Path] = []
@@ -58,11 +64,25 @@ def kur(depo: Path = DEPO, cl: Path | None = None, kancalar: bool = True) -> lis
             if any(komut == h.get("command") for g in liste for h in g.get("hooks", [])):
                 continue
             liste.append({"hooks": [{"type": "command", "command": komut, "timeout": 20}]})
+        if "statusLine" in d:
+            print("statusLine var, dokunulmadı (yh durum satırı için elle: yh durum-satiri komutunu çağır)")
+        elif sor is not None and sor("Claude Code durum satırına yh kos canlı durumu eklensin mi? (statusLine)"):
+            d["statusLine"] = {"type": "command", "command": f"{yh} durum-satiri"}
+            print("statusLine eklendi")
+        else:
+            print("statusLine eklenmedi (sorulmadı ya da hayır)")
         ayar.parent.mkdir(parents=True, exist_ok=True)
         ayar.write_text(json.dumps(d, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         print("kancalar:", {k: len(v) for k, v in hooks.items()})
     return yazilan
 
 
+def _sor(soru: str) -> bool:
+    try:
+        return input(f"{soru} [e/H] ").strip().lower() in ("e", "evet", "y", "yes")
+    except EOFError:
+        return False
+
+
 if __name__ == "__main__":
-    kur()
+    kur(sor=_sor)

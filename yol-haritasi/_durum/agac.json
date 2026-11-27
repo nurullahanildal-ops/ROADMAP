@@ -338,9 +338,9 @@
  "sunum": {
   "proje": {
    "ad": "yol-haritasi",
-   "biten": 184,
+   "biten": 185,
    "toplam": 214,
-   "yuzde": 85
+   "yuzde": 86
   },
   "simdi": {
    "kod": "YAY-HER-1d",
@@ -2652,9 +2652,9 @@
       "kod": "MOT-KOS",
       "ad": "Plan yürütücü 3",
       "not": "Plan yürütücü 3.md",
-      "biten": 11,
+      "biten": 12,
       "toplam": 15,
-      "yuzde": 73,
+      "yuzde": 80,
       "simdi": false,
       "maddeler": [
        {
@@ -2797,9 +2797,9 @@
         "kilometre": "",
         "bagimli": [],
         "simdi": false,
-        "biten": 2,
+        "biten": 3,
         "toplam": 4,
-        "yuzde": 50,
+        "yuzde": 75,
         "alt": [
          {
           "kod": "MOT-KOS-21a",
@@ -2839,14 +2839,14 @@
           "numara": "21c",
           "baslik": "Kurulum: kur_kullanici.py statusLine ayarını kişiye sorarak ekler, var olanın üstüne yazmaz (test)",
           "sade": "",
-          "durum": "bekliyor",
+          "durum": "bitti",
           "havuz": false,
           "kilometre": "",
           "bagimli": [],
           "simdi": false,
-          "biten": 0,
+          "biten": 1,
           "toplam": 1,
-          "yuzde": 0,
+          "yuzde": 100,
           "alt": []
          },
          {
@@ -4520,9 +4520,9 @@
       ]
      }
     ],
-    "biten": 184,
+    "biten": 185,
     "toplam": 214,
-    "yuzde": 85,
+    "yuzde": 86,
     "simdi": true
    }
   ]

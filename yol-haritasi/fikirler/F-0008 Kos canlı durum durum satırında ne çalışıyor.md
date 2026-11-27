@@ -8,7 +8,7 @@ boyut: M
 merdiven: 2
 dogrulandi: evet
 maddeler: mot-kos-21, mot-kos-21a, mot-kos-21b, mot-kos-21c, mot-kos-21d
-ilerleme: 2/5
+ilerleme: 3/5
 ---
 # F-0008 Kos canlı durum: durum satırında ne çalışıyor
 

@@ -1390,3 +1390,8 @@
 {"zaman": "2026-11-27T17:37:52+03:00", "olay": "basla", "id": "mot-kos-21b", "zorla": null}
 {"zaman": "2026-11-27T17:39:44+03:00", "olay": "bitti", "id": "mot-kos-21b", "kanit": "kos.py durum_satiri + cli durum-satiri (kos ▶ / ✖ durdu / yüzde+sıradaki); test_kos +1 test; unittest 444 OK, ruff temiz, mypy temiz", "tur": ["test"], "dogrulama": 0, "komutlar": null}
 {"zaman": "2026-11-27T17:39:48+03:00", "olay": "kos_kaydet", "id": "mot-kos-21b", "sonuc": "tamam", "ozet": "durum: bitti", "arac": 10, "token": 355871}
+{"zaman": "2026-11-27T17:39:48+03:00", "olay": "kos_commit", "id": "mot-kos-21b", "sha": "f6b3630", "dosya": 13}
+{"zaman": "2026-11-27T17:39:48+03:00", "olay": "kos_sur_tur", "id": "mot-kos-21b", "sonuc": "TAMAM"}
+{"zaman": "2026-11-27T17:39:48+03:00", "olay": "basla", "id": "mot-kos-21c", "zorla": null}
+{"zaman": "2026-11-27T17:41:26+03:00", "olay": "bitti", "id": "mot-kos-21c", "kanit": "kur_kullanici.kur(sor=...) statusLine'ı yalnız onayla ekler, var olana dokunmaz; yeni test geçti, 445 test OK, ruff+mypy temiz", "tur": ["test"], "dogrulama": 0, "komutlar": null}
+{"zaman": "2026-11-27T17:41:29+03:00", "olay": "kos_kaydet", "id": "mot-kos-21c", "sonuc": "tamam", "ozet": "durum: bitti", "arac": 8, "token": 196581}

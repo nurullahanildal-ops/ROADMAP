@@ -285,6 +285,35 @@ class EklentiDosyalariTesti(unittest.TestCase):
             hooks = json.loads((cl / "settings.json").read_text(encoding="utf-8"))["hooks"]
             self.assertEqual({k: len(v) for k, v in hooks.items()}, {"SessionStart": 1, "Stop": 1}, "kanca bir kez")
 
+    def test_kur_kullanici_durum_satiri_sorar_var_olani_ezmez(self) -> None:
+        import tempfile
+
+        import kur_kullanici
+
+        sorular: list[str] = []
+
+        def evet(soru: str) -> bool:
+            sorular.append(soru)
+            return True
+
+        with tempfile.TemporaryDirectory() as d:
+            cl = Path(d)
+            kur_kullanici.kur(KOK, cl)
+            self.assertNotIn("statusLine", json.loads((cl / "settings.json").read_text(encoding="utf-8")), "sorulmadan eklenmez")
+            kur_kullanici.kur(KOK, cl, sor=lambda s: False)
+            self.assertNotIn("statusLine", json.loads((cl / "settings.json").read_text(encoding="utf-8")), "hayır")
+            kur_kullanici.kur(KOK, cl, sor=evet)
+            sl = json.loads((cl / "settings.json").read_text(encoding="utf-8"))["statusLine"]
+            self.assertTrue(sl["command"].endswith("yh.py durum-satiri"))
+            self.assertEqual(len(sorular), 1)
+        with tempfile.TemporaryDirectory() as d:
+            cl = Path(d)
+            ozel = {"statusLine": {"type": "command", "command": "benim"}}
+            (cl / "settings.json").write_text(json.dumps(ozel), encoding="utf-8")
+            kur_kullanici.kur(KOK, cl, sor=evet)
+            self.assertEqual(json.loads((cl / "settings.json").read_text(encoding="utf-8"))["statusLine"], ozel["statusLine"])
+            self.assertEqual(len(sorular), 1, "var olan için sorulmaz")
+
     def test_kur_kullanici_eski_komutu_bildirir_ezmez(self) -> None:
         import contextlib
         import io
