@@ -158,7 +158,7 @@
    "y": 360,
    "duzey": 2,
    "kod": "",
-   "renk": "3"
+   "renk": "4"
   },
   {
    "id": "k0a14",
@@ -464,7 +464,7 @@
  "sunum": {
   "proje": {
    "ad": "yol-haritasi",
-   "biten": 275,
+   "biten": 277,
    "toplam": 289,
    "yuzde": 95
   },
@@ -3134,9 +3134,9 @@
       "kod": "MOT-HRT",
       "ad": "Harita 5 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol",
       "not": "Harita 5 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol.md",
-      "biten": 8,
+      "biten": 9,
       "toplam": 9,
-      "yuzde": 88,
+      "yuzde": 100,
       "simdi": false,
       "maddeler": [
        {
@@ -3145,14 +3145,14 @@
         "numara": "13",
         "baslik": "Pano düzeni: üst şerit, altı kart, sağ ayrıntı, alt şerit; metro sekmede kalır",
         "sade": "Harita paneli tek bakışta her şeyi gösteren panoya döner.",
-        "durum": "bekliyor",
+        "durum": "bitti",
         "havuz": false,
         "kilometre": "",
         "bagimli": [],
         "simdi": false,
-        "biten": 8,
+        "biten": 9,
         "toplam": 9,
-        "yuzde": 88,
+        "yuzde": 100,
         "alt": [
          {
           "kod": "MOT-HRT-13a",
@@ -3302,7 +3302,7 @@
           "numara": "13i",
           "baslik": "Kokpit testi her bölüm ve boş durum; ekran görüntüsü kişinin gözüne",
           "sade": "Pano testle denenir, son bakışı kişi yapar.",
-          "durum": "bekliyor",
+          "durum": "bitti",
           "havuz": false,
           "kilometre": "",
           "bagimli": [
@@ -3313,9 +3313,9 @@
            "MOT-HRT-13g"
           ],
           "simdi": false,
-          "biten": 0,
+          "biten": 1,
           "toplam": 1,
-          "yuzde": 0,
+          "yuzde": 100,
           "alt": []
          }
         ]
@@ -4455,9 +4455,9 @@
       "kod": "MOT-KOS",
       "ad": "Plan yürütücü 6 — Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek",
       "not": "Plan yürütücü 6 — Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek.md",
-      "biten": 14,
+      "biten": 15,
       "toplam": 17,
-      "yuzde": 82,
+      "yuzde": 88,
       "simdi": false,
       "maddeler": [
        {
@@ -4552,9 +4552,9 @@
         "kilometre": "",
         "bagimli": [],
         "simdi": false,
-        "biten": 4,
+        "biten": 5,
         "toplam": 6,
-        "yuzde": 66,
+        "yuzde": 83,
         "alt": [
          {
           "kod": "MOT-KOS-35a",
@@ -4626,14 +4626,14 @@
           "numara": "35e",
           "baslik": "Hazır iş bitince sürücü ve sohbet koşusu durur; DUR metni bekleyen soru ve atlanan madde sayısını verir",
           "sade": "İş kalmayınca koşu durur ve kaç sorunun beklediğini söyler.",
-          "durum": "bekliyor",
+          "durum": "bitti",
           "havuz": false,
           "kilometre": "",
           "bagimli": [],
           "simdi": false,
-          "biten": 0,
+          "biten": 1,
           "toplam": 1,
-          "yuzde": 0,
+          "yuzde": 100,
           "alt": []
          },
          {
@@ -6265,7 +6265,7 @@
       ]
      }
     ],
-    "biten": 275,
+    "biten": 277,
     "toplam": 289,
     "yuzde": 95,
     "simdi": true

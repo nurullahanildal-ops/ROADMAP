@@ -277,6 +277,18 @@ def _dur(neden: str) -> str:
     return f"DUR {neden}"
 
 
+def _atlanan_sayi(h: Harita) -> int:
+    """MOT-KOS-35e: bekleyen sorulardan (`[?]`) herhangi birine bağlı, bitmemiş, cevap gelene dek atlanan madde sayısı."""
+    from .sira import acilanlar
+
+    ters = h.ters_bagimli()
+    kimlikler: set[str] = set()
+    for m in h.maddeler.values():
+        if m.kutu == "?":
+            kimlikler.update(x.id for x in acilanlar(h, m, ters) if x.kutu != "?")
+    return len(kimlikler)
+
+
 def _bekleyen_soru(h: Harita) -> int:
     return sum(1 for m in h.maddeler.values() if m.kutu == "?")
 
@@ -896,8 +908,9 @@ def sonraki(
     if m is None:
         soru = _bekleyen_soru(h)
         acik = sum(1 for x in h.maddeler.values() if x.yaprak and h.etkin(x) not in BITMIS)
+        atlanan = _atlanan_sayi(h)
         if soru:
-            return _dur(f"kişi: {soru} soru bekliyor (yh sor bekleyen_sorular)")
+            return _dur(f"kişi: {soru} soru bekliyor · {atlanan} madde atlandı (yh sor bekleyen_sorular)")
         return _dur("plan bitti" if not acik else f"sırada hazır madde yok ({acik} açık yaprak kapı / bekleme arkasında)")
     neden = kapi(h, m, otomatik=True) or bekleme_nedeni(h, m, otomatik=True)
     if neden:

@@ -56,10 +56,11 @@ Amaç: Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek.
     - sade:: Cevaplanan iş sıranın başına geçer.
     - efor:: sonnet-medium
     - kanit:: test 668/668 OK (yeni test_cevaplanan_madde_one_girer, test_onden_cevap_one_cekmez) · ruff, mypy temiz · dosya: motor/yolharitasi/sira.py, tests/test_sira.py
-  - [ ] **35e** Hazır iş bitince sürücü ve sohbet koşusu durur; DUR metni bekleyen soru ve atlanan madde sayısını verir [id:: mot-kos-35e] ^mot-kos-35e
+  - [x] **35e** Hazır iş bitince sürücü ve sohbet koşusu durur; DUR metni bekleyen soru ve atlanan madde sayısını verir [id:: mot-kos-35e] ^mot-kos-35e
     - kaynak:: [[F-0016 Soruları önceden cevapla sıradaki işlerin kişi kapıları ve olası]]
     - sade:: İş kalmayınca koşu durur ve kaç sorunun beklediğini söyler.
     - efor:: sonnet-medium
+    - kanit:: test 740/740 OK (test_kos.test_soru_ve_baglam_durdurur: DUR metni '1 madde atlandı') · ruff, mypy temiz · dosya: motor/yolharitasi/kos.py, tests/test_kos.py
   - [ ] **35f** Uçtan uca test: soru, atla, başka madde biter, cevap, öne girer, bağlı açılır [id:: mot-kos-35f] ^mot-kos-35f
     - kaynak:: [[F-0016 Soruları önceden cevapla sıradaki işlerin kişi kapıları ve olası]]
     - sade:: Bütün döngü tek testte denenir.

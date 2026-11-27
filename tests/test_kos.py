@@ -103,7 +103,9 @@ class KosTesti(KasaTesti):
         kos.sonraki(self.ayar)
         suz(self.ayar, "Çıktı biçimi ne olsun?", self.kod(self.bir), ["json", "metin"], "json", geri_donussuz=True)
         self.assertIn("soru bekliyor", kos.kaydet(self.ayar, self.bir, "durum: soru"))
-        self.assertIn("kişi: 2 soru bekliyor", kos.sonraki(self.ayar))
+        dur = kos.sonraki(self.ayar)
+        self.assertIn("kişi: 2 soru bekliyor", dur)
+        self.assertIn("1 madde atlandı", dur, "İkinci iş birinci soruya bağlı: atlanan sayısı DUR metninde")
         from yolharitasi.suzgec import cevap
 
         cevap(self.ayar, self.bir, "json")

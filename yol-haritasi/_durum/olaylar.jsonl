@@ -2285,3 +2285,16 @@
 {"zaman": "2026-11-28T01:25:04+03:00", "olay": "basla", "id": "mot-hrt-13h", "zorla": null, "oturum": null}
 {"zaman": "2026-11-28T01:27:15+03:00", "olay": "bitti", "id": "mot-hrt-13h", "kanit": "eklenti extension.js eylemKomutu (Sürdür: terminalde claude \"/yh X\" yazılır, Enter kişide; İncele: git log --stat main..yh/gece-*; regex doğrulama) + panel mesajı eylem; harita.html .eylem tıklaması postMessage; Onayla/Reddet 3e cevap yolunda zaten bağlı; tests/test_harita_eylem.py 3 test; 730 test OK, ruff+mypy temiz", "tur": ["test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
 {"zaman": "2026-11-28T01:27:19+03:00", "olay": "kos_kaydet", "id": "mot-hrt-13h", "sonuc": "tamam", "ozet": "durum: bitti", "arac": 12, "token": 369114}
+{"zaman": "2026-11-28T01:27:19+03:00", "olay": "kos_commit", "id": "mot-hrt-13h", "sha": "f06c5dc", "dosya": 14}
+{"zaman": "2026-11-28T01:27:19+03:00", "olay": "kos_sur_tur", "id": "mot-hrt-13h", "sonuc": "TAMAM"}
+{"zaman": "2026-11-28T01:27:19+03:00", "olay": "basla", "id": "mot-hrt-13i", "zorla": null, "oturum": null}
+{"zaman": "2026-11-28T01:29:54+03:00", "olay": "bitti_reddi", "id": "mot-hrt-13i", "neden": "commit bulunamadı (C:\\Projeler\\yol-haritasi): 6d682fdf6c42ab59, 5dce14ab, 9beff860f294, 6d682fdf6c42ab59, 5dce14ab, 9beff860f294"}
+{"zaman": "2026-11-28T01:29:54+03:00", "olay": "kalip_taslak", "kalip": "ret|commit bulunamadı (c:\\ )", "sayi": 3, "ders": "Tekrar eden ret commit bulunamadı (c )", "maddeler": ["yay-her-3", "mot-hrt-13i"]}
+{"zaman": "2026-11-28T01:29:57+03:00", "olay": "bitti", "id": "mot-hrt-13i", "kanit": "tests/test_harita_kokpit_tam.py 10 test (boş ve dolu: üst şerit, 6 kart, ayrıntı, alt şerit, çekmeceler, limit sınırları, gerçek harita.json); tam takım 740 test OK; ruff ve mypy temiz; Edge ekran görüntüsü dolu ve boş alındı (dolu.png, bos.png, oturum geçici klasöründe), kişi bakacak", "tur": ["test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-28T01:29:57+03:00", "olay": "otomatik_bitti", "id": "mot-hrt-13"}
+{"zaman": "2026-11-28T01:30:05+03:00", "olay": "kos_kaydet", "id": "mot-hrt-13i", "sonuc": "tamam", "ozet": "- **Kapanış:** `yh bitti` kanıt satırında bir dizin adı olan hex parçaları commit SHA sanıldı ve ilk kapanış reddedildi. Yolu çıkarınca kapandı. Kanıtta ekran g", "arac": 20, "token": 939578}
+{"zaman": "2026-11-28T01:30:05+03:00", "olay": "kos_commit", "id": "mot-hrt-13i", "sha": "ef09a19", "dosya": 1}
+{"zaman": "2026-11-28T01:30:05+03:00", "olay": "kos_sur_tur", "id": "mot-hrt-13i", "sonuc": "TAMAM"}
+{"zaman": "2026-11-28T01:30:05+03:00", "olay": "basla", "id": "mot-kos-35e", "zorla": null, "oturum": null}
+{"zaman": "2026-11-28T01:32:01+03:00", "olay": "bitti", "id": "mot-kos-35e", "kanit": "test 740/740 OK (test_kos.test_soru_ve_baglam_durdurur: DUR metni '1 madde atlandı') · ruff, mypy temiz · dosya: motor/yolharitasi/kos.py, tests/test_kos.py", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-28T01:32:05+03:00", "olay": "kos_kaydet", "id": "mot-kos-35e", "sonuc": "tamam", "ozet": "durum: bitti", "arac": 10, "token": 298010}
