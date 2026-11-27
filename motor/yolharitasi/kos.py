@@ -20,6 +20,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, cast
 
+from . import kalip
 from .ayar import Ayar
 from .bicim import BITMIS, Madde
 from .devir import KADEMELER, baglam_oku, efor_sec
@@ -500,6 +501,13 @@ def paket(ayar: Ayar, h: Harita, m: Madde, oturum: str = "") -> str:
             st.append(f"{ad}: {v}")
     for d in dersler(ayar, dosyalar(m)):
         st.append(f"ders: {d}")
+    bekleyen = kalip.bekleyenler(ayar)
+    if bekleyen:
+        ad, belirti = bekleyen[0]
+        st.append(
+            f"önce taslak ders ({len(bekleyen)}): {ad} — {belirti[:80]} · sebep ve çözümü biliyorsan "
+            f'`yh ders doldur {ad} --sebep "…" --cozum "…"`; bilmiyorsan dokunma, taslak işaretli kalır'
+        )
     st += [f"bağlam {x}" for x in baglam(ayar, h, m)]
     tarif = ayar.ham.get("tarif", {})
     if tarif:

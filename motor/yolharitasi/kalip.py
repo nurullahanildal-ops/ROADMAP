@@ -15,6 +15,7 @@ from typing import Any
 from . import olay
 from .ayar import Ayar
 from .bicim import not_yaz
+from .hata import YhHata
 from .metin import kisa_ad
 
 ESIK = 3
@@ -136,3 +137,68 @@ def isle(ayar: Ayar, olay_ad: str, kayit: dict[str, Any]) -> str | None:
         return ders
     except Exception:  # noqa: BLE001 — ders açma işlemi bozmaz
         return None
+
+
+def bekleyenler(ayar: Ayar) -> list[tuple[str, str]]:
+    """`taslak: evet` işaretli dersler: [(ad, belirti ilk satırı)], ada göre sıralı. Hafıza bağlayıcısı yoksa boş."""
+    kok = ayar.baglayici("hafiza")
+    if kok is None or not kok.is_dir():
+        return []
+    sonuc: list[tuple[str, str]] = []
+    for yol in sorted(kok.glob("*.md")):
+        satirlar = yol.read_text(encoding="utf-8").splitlines()
+        if not satirlar or satirlar[0].strip() != "---" or "---" not in satirlar[1:]:
+            continue
+        if "taslak: evet" not in satirlar[1 : satirlar.index("---", 1)]:
+            continue
+        belirti = ""
+        if "## Belirti" in satirlar:
+            i = satirlar.index("## Belirti") + 1
+            belirti = satirlar[i] if i < len(satirlar) else ""
+        sonuc.append((yol.stem, belirti))
+    return sonuc
+
+
+def doldur(ayar: Ayar, ad: str, sebep: str, cozum: str) -> str:
+    """Taslak dersin sebep ve çözümünü yazar, `taslak` işaretini ve indeksteki TASLAK ibaresini kaldırır.
+
+    Sebep ya da çözüm boşsa YhHata: taslak olduğu gibi (işaretli) kalır.
+    """
+    if not sebep.strip() or not cozum.strip():
+        raise YhHata("taslak ders için sebep ve çözüm ikisi de gerekli; dolmayan taslak işaretli kalır")
+    kok = ayar.baglayici("hafiza")
+    yol = None if kok is None else kok / f"{ad}.md"
+    if yol is None or ad not in dict(bekleyenler(ayar)):
+        raise YhHata(f"taslak ders yok: {ad}")
+    st = yol.read_text(encoding="utf-8").splitlines()
+    son = st.index("---", 1)
+    ust = [s for s in st[1:son] if s.strip() != "taslak: evet"]
+    gov = [s for s in st[son + 1 :] if not s.startswith("- Durum: TASLAK")]
+    cikti: list[str] = []
+    atla = False
+    for s in gov:
+        if s.startswith("## "):
+            atla = s in ("## Sebep", "## Çözüm")
+            cikti.append(s)
+            if s == "## Sebep":
+                cikti.append(sebep.strip())
+            elif s == "## Çözüm":
+                cikti.append(cozum.strip())
+            continue
+        if not atla or not s.strip():
+            cikti.append(s)
+    # boş satır birikmesini toparla
+    temiz: list[str] = []
+    for s in cikti:
+        if not s.strip() and temiz and not temiz[-1].strip():
+            continue
+        temiz.append(s)
+    not_yaz(yol, (["---", *ust, "---"] if ust else []) + temiz)
+    indeks = kok / "00_INDEX.md" if kok else None
+    if indeks is not None and indeks.is_file():
+        on = f"- [[{ad}]]"
+        satirlar = indeks.read_text(encoding="utf-8").splitlines()
+        yeni = [s.replace(" — TASLAK: ", " — ") if s.startswith(on) else s for s in satirlar]
+        not_yaz(indeks, yeni)
+    olay.yaz(ayar.durum_dizini, "ders_doldu", ders=ad)
+    return ad

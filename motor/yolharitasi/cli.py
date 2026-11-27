@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
-from . import __version__, ag, gorunum, islem, kurulum
+from . import __version__, ag, gorunum, islem, kalip, kurulum
 from .ayar import Ayar, yukle
 from .dogrula import dogrula
 from .harita import Harita
@@ -260,11 +260,12 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("--dugum", default="")
     k.add_argument("--konu", default="")
     k = alt.add_parser("ders", help="projenin hafızasına ders yaz (BEYİN'e yazılmaz, K-0012)")
-    k.add_argument("eylem", choices=("ekle",))
-    k.add_argument("--baslik", required=True)
-    k.add_argument("--belirti", required=True)
-    k.add_argument("--sebep", required=True)
-    k.add_argument("--cozum", required=True)
+    k.add_argument("eylem", choices=("ekle", "doldur", "bekleyen"))
+    k.add_argument("ad", nargs="?", default="", help="doldur: taslak dersin dosya adı")
+    k.add_argument("--baslik", default="")
+    k.add_argument("--belirti", default="")
+    k.add_argument("--sebep", default="")
+    k.add_argument("--cozum", default="")
     k.add_argument("--yakala", default="")
     k = alt.add_parser("ag", help="sinir ağı: durum (bağ denetimi, ≤ 1 KB) | yay (geri bağ bloklarını yenile)")
     k.add_argument("eylem", choices=("durum", "yay"))
@@ -400,7 +401,13 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
             for k in bilgi.kararlar(ayar):
                 print(f"{k.id} ({k.tarih}, {k.kaynak}) {k.soru} → {k.cevap}")
     elif a.komut == "ders":
-        print(f"ders yazıldı: {bilgi.ders_yaz(ayar, a.baslik, a.belirti, a.sebep, a.cozum, a.yakala)}")
+        if a.eylem == "bekleyen":
+            for ad, belirti in kalip.bekleyenler(ayar):
+                print(f"{ad} — {belirti[:100]}")
+        elif a.eylem == "doldur":
+            print(f"ders dolduruldu: {kalip.doldur(ayar, a.ad, a.sebep, a.cozum)}")
+        else:
+            print(f"ders yazıldı: {bilgi.ders_yaz(ayar, a.baslik, a.belirti, a.sebep, a.cozum, a.yakala)}")
     elif a.komut == "ag":
         from . import geribag
 

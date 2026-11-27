@@ -7,7 +7,7 @@
    "y": 0,
    "width": 400,
    "height": 120,
-   "text": "# yol-haritasi\n██████████████████░░ %92\n228 / 246 iş bitti"
+   "text": "# yol-haritasi\n███████████████████░ %93\n229 / 246 iş bitti"
   },
   {
    "id": "buradasin",
@@ -16,7 +16,7 @@
    "y": 0,
    "width": 400,
    "height": 120,
-   "text": "**Buradasın**\nAçılan dersin sebebi ve çözümü ilk fırsatta yazılır",
+   "text": "**Buradasın**\nDosyayla ilgili olmayan dersler de her işe hatırlatılır",
    "color": "5"
   },
   {
@@ -35,7 +35,7 @@
    "y": 200,
    "width": 320,
    "height": 90,
-   "text": "## Diğer\n█████████░ %92 (228/246)",
+   "text": "## Diğer\n█████████░ %93 (229/246)",
    "color": "5"
   },
   {
@@ -95,7 +95,7 @@
    "y": 880,
    "width": 320,
    "height": 118,
-   "text": "**Beyin ve devir 2**\n██░░░░░░░░ %20 (1/5)\nAynı hata tekrar edince ders yazılır ve sonraki işe hatırla…",
+   "text": "**Beyin ve devir 2**\n████░░░░░░ %40 (2/5)\nAynı hata tekrar edince ders yazılır ve sonraki işe hatırla…",
    "color": "5"
   },
   {

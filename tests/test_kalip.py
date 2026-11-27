@@ -80,6 +80,46 @@ class TaslakTesti(KasaTesti):
         self.assertEqual(len(t), 1)
         self.assertTrue(t[0]["kalip"].startswith("sorun-engel|"))
 
+    def taslak_ac(self) -> str:
+        self.hafiza_ac()
+        for m in ("be-ses-2", "be-ses-4", "be-ses-2"):
+            self.ret(m)
+        return self.taslaklar()[0]["ders"]
+
+    def test_bekleyen_ve_doldur(self) -> None:
+        ad = self.taslak_ac()
+        self.assertEqual([a for a, _ in kalip.bekleyenler(self.ayar)], [ad])
+        kalip.doldur(self.ayar, ad, "Kanıt biçimi yanlış.", "Kanıta test sonucunu yaz.")
+        self.assertEqual(kalip.bekleyenler(self.ayar), [])
+        hafiza = self.kok / "yol-haritasi" / "hafiza"
+        metin = (hafiza / f"{ad}.md").read_text(encoding="utf-8")
+        self.assertNotIn("taslak: evet", metin)
+        self.assertNotIn("TASLAK", metin)
+        self.assertIn("## Sebep\nKanıt biçimi yanlış.", metin)
+        self.assertIn("## Çözüm\nKanıta test sonucunu yaz.", metin)
+        self.assertNotIn("TASLAK", (hafiza / "00_INDEX.md").read_text(encoding="utf-8"))
+        self.assertTrue(any(k["olay"] == "ders_doldu" for k in olay.oku(self.ayar.durum_dizini)))
+
+    def test_dolmayan_taslak_isaretli_kalir(self) -> None:
+        ad = self.taslak_ac()
+        with self.assertRaises(YhHata):
+            kalip.doldur(self.ayar, ad, "sebep var", "  ")
+        with self.assertRaises(YhHata):
+            kalip.doldur(self.ayar, "olmayan-ders", "a", "b")
+        self.assertEqual([a for a, _ in kalip.bekleyenler(self.ayar)], [ad])
+        self.assertIn("taslak: evet", (self.kok / "yol-haritasi" / "hafiza" / f"{ad}.md").read_text(encoding="utf-8"))
+
+    def test_paket_taslak_dersi_onde_soyler(self) -> None:
+        from yolharitasi import kos
+        from yolharitasi.harita import Harita
+
+        ad = self.taslak_ac()
+        h = Harita.yukle(self.ayar)
+        m = h.madde("be-ses-2")
+        self.assertIn(f"önce taslak ders (1): {ad}", kos.paket(self.ayar, h, m))
+        kalip.doldur(self.ayar, ad, "a", "b")
+        self.assertNotIn("önce taslak ders", kos.paket(self.ayar, h, m))
+
 
 if __name__ == "__main__":
     unittest.main()

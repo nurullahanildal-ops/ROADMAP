@@ -14,10 +14,11 @@ kod: MOT-BEY
     - sade:: Aynı hatanın kaçıncı kez yaşandığı sayılır, üçüncüde ders açılır
     - efor:: sonnet-medium
     - kanit:: test 593/593
-  - [ ] **6b** Taslak dersin dolması: yh ve kos turunda taslak ders varsa önce doldurulur; dolmayan taslak işaretli kalır (test) [id:: mot-bey-6b] ^mot-bey-6b
+  - [x] **6b** Taslak dersin dolması: yh ve kos turunda taslak ders varsa önce doldurulur; dolmayan taslak işaretli kalır (test) [id:: mot-bey-6b] ^mot-bey-6b
     - kaynak:: [[F-0013 Hatadan derse otomatik tekrar eden ret ders olur,]]
     - sade:: Açılan dersin sebebi ve çözümü ilk fırsatta yazılır
     - efor:: sonnet-medium
+    - kanit:: test 596/596; ruff ve mypy temiz; kalip.bekleyenler/doldur, yh ders doldur|bekleyen, kos paketi 'önce taslak ders' satırı; dolmayan taslak işaretli kalır (tests/test_kalip.py)
   - [ ] **6c** Süreç dersi pakete: dosyaya bağlı olmayan dersler her kos paketinde en çok 2 satır (test) [id:: mot-bey-6c] ^mot-bey-6c
     - kaynak:: [[F-0013 Hatadan derse otomatik tekrar eden ret ders olur,]]
     - sade:: Dosyayla ilgili olmayan dersler de her işe hatırlatılır

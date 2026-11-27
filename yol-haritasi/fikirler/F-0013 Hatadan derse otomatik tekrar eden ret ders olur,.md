@@ -8,7 +8,7 @@ boyut: M
 merdiven: 1
 dogrulandi: evet
 maddeler: mot-bey-6, mot-bey-6a, mot-bey-6b, mot-bey-6c, mot-bey-6d, mot-bey-6e
-ilerleme: 1/6
+ilerleme: 2/6
 ---
 # F-0013 Hatadan derse otomatik: tekrar eden ret ders olur, paket dersi taşır
 
