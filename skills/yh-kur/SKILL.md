@@ -36,3 +36,5 @@ Komut: `py -3.12 <bu skill'in iki üst klasörü>/yh.py …`
    eksikler `yh yarim bosluk --sor --dugum <ID>` ile tek turda sorulur, çelişkide varsayılan mevcut (MOT-BAS-2e).
 7. **Ayıklama:** `yh yarim ayikla` açık dal / commit'lenmemiş iş / TODO / yarım madde için bitir · dondur · at önerir;
    `--uygula --dugum <ID>` borçları sorun yapar (bloklamaz) ve listeyi tek soruda sorar, `--onay` cevabı uygular (MOT-BAS-2f).
+8. **Yeni sıra:** `yh yarim sira` önce kırık (P0), sonra en çok iş açan yarım (P1), en son yeni dal (P3) sırasını gösterir;
+   `--uygula --dugum <ID>` yalnız önceliksiz maddeye yazar, kişinin önceliğine dokunmaz (MOT-BAS-2g).

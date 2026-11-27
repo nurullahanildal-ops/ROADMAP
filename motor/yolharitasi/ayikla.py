@@ -49,7 +49,7 @@ TODO_GUN = (90, 365)
 MADDE_GUN = 14
 KILIT_GUN = 730
 BASTIRMA_ESIK = 10
-SONRAKI = "yeni sıra (MOT-BAS-2g): önce kırığı onar, sonra en çok iş açan yarımı bitir, en son yeni dallar"
+SONRAKI = "yeni sıra (MOT-BAS-2g): yh yarim sira --uygula --dugum <ID> (önce kırık, sonra en çok iş açan yarım, en son yeni dal)"
 GUN = 86400
 
 PY_EOL = {(3, 7): "2023-06", (3, 8): "2024-10", (3, 9): "2025-10", (3, 10): "2026-10", (3, 11): "2027-10", (3, 12): "2028-10"}

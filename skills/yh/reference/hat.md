@@ -310,6 +310,23 @@ yarim:gitdal:` · `yarim:degisen:` · `yarim:todo:`) ve açık `[/]` maddeler (d
   paket (`request`, `nose` …), 2 yıldır güncellenmemiş kilit dosyası; atlanan test, ≥ 10 lint / tip bastırma, HACK. Tür
   `borc`: düğümü engellemez, çözüm maddesi P2 (`bulundu::`, `ice:: ayikla:borc:…`, yeniden yazılmaz). Sonra 2g: yeni sıra.
 
+## Yeni sıra: kırık → yarım → yeni dal (MOT-BAS-2g)
+
+Ayıklamadan (2f) sonra: `yh yarim sira [--dugum <ID>]` salt okuma; açık yaprakları dört katmana ayırır ve uygulanınca olacak
+motor sırasını (`sıra N`) gösterir. `--uygula --dugum <ID>` yalnız önceliksiz maddeye öncelik yazar (`yh ayarla` gibi, günlüğe
+nedenle); yeniden çalışınca yazacak bir şey kalmaz.
+
+- **Kırık:** `oncelik:: P0` (taban / backend / engel sorununun çözümü). Zaten P0; önce bunlar.
+- **Yarım:** `[/]`, 2d yarım yaprağı (`ice:: yarim:…`), 2f'de "bitir" denen (`not:: ayıklama: bitir`). Önceliksizse P1. P1
+  içinde motor önü açılan iş sayısına bakar (`sira.acar`): en çok iş açan yarım önce.
+- **Var olan dal:** ağaca dökülmüş alanın (`kaynak_tur: yarim`) öteki işi (borç P2, denetim bulgusu). Dokunulmaz.
+- **Yeni dal:** ağaca dökülmemiş alanın işi. Önceliksizse P3: önü açılan iş eşitse en sona. Daha çok iş açan yeni dal işi
+  kritik yol gereği öne geçebilir.
+- **Girmez:** hat maddeleri (`hat::` / `asama::`), kişi bekleyen (`kisi::` onaysız), havuz, `[?] [!] [-]` altı, düğüm.
+- **Kişinin önceliği:** katmanla çelişen öncelik (yarımda P2 / P3, yeni dalda P0 / P1) yazılmaz, "dokunulmadı" diye listelenir.
+- Ağaca dökülmüş dal yoksa (yarım proje değil) yeni dal katmanı yok, `--uygula` hata verir: önce `yh yarim agac --uygula`.
+  Sonra 2h: dal başına kod kapısı.
+
 ## Mimari denetim 1/3: amaç ↔ mimari (MOT-BAS-10a)
 
 Ağaca dökmeden (2d) sonra: `yh yarim mimari` salt okuma özet (≤ 3 KB), `--fikir` mimari fikir kartını açar.

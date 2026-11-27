@@ -1124,6 +1124,13 @@ Kod yazılmadan önce yapılacak her şey sırayla, Claude'un sorularıyla kurul
   uygular: bitir `not::`, dondur `dis` sorunu (`[!]` + `bekle::`, `yh kapat` ile açılır), at iptal. Motor koda ve git'e
   dokunmaz (ipucu iptal nedeninde). Eski bağımlılık (desteği biten Python / Node, kalkmış standart modül, bakımı bitmiş paket,
   2 yıllık kilit dosyası) ve borç (atlanan test, ≥ 10 bastırma, HACK) sorulmaz: `borc` sorunu (§7), `ice:: ayikla:borc:…`.
+  **Yeni sıra** (MOT-BAS-2g): `yh yarim sira [--uygula --dugum <ID>]` açık yaprakları katmana ayırır: kırık (`oncelik:: P0`:
+  taban / backend / engel çözümü) → yarım (`[/]`, `ice:: yarim:…`, `not:: ayıklama: bitir`; önceliksizse P1, içinde motor
+  `sira.acar` ile en çok iş açanı öne alır) → var olan dal (`kaynak_tur: yarim` alanın öteki işi; dokunulmaz) → yeni dal
+  (ağaca dökülmemiş alan; önceliksizse P3). Sıra motorun kendi anahtarıdır (§5), ayrı sıra alanı yok; göster kipi yazılacak
+  öncelikleri yalnız bellekte uygulayıp olacak `sıra N`'yi gösterir. Hat maddeleri, kişi bekleyen, havuz, `[?!-]` altı, düğüm
+  katmana girmez. Kişinin yazdığı öncelik ezilmez (çelişki "dokunulmadı" listelenir); yazım `yh ayarla` gibi günlüğe nedenle
+  (`yeniden_kucuk`), özet `yarim_sira` olayı. Ağaca dökülmüş dal yoksa yeni dal katmanı yok, `--uygula` reddeder.
 - **Faz = kilometre taşı** (K-0008): faz zaman ekseni, dal konu ekseni. `yh kilometre "<ad>" --hedef … --bitti … --sira N --kapi
   sirali|serbest` not açar; madde (ya da üstü) `kilometre::` taşır, yoksa alanınki geçerlidir. Sıralı kilometrenin maddesi, daha küçük
   sıralı kilometre bitmeden başlamaz (`sira.faz_kapisi`).

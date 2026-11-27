@@ -92,14 +92,20 @@ def _ayristirici() -> argparse.ArgumentParser:
         " · amac = amacı geri çıkar + istenen ↔ yapılmış sapma listesi (MOT-BAS-2b)"
         " · taban = build + test kişi onayıyla bir kez, kırmızılar ilk sorun kayıtları (MOT-BAS-2c)"
         " · bosluk = başlangıç hattı aşamaları ↔ var olan, yalnız eksikleri sor (MOT-BAS-2e)"
-        " · ayikla = yarım işe bitir / dondur / at önerisi tek turda, borç sorun olur (MOT-BAS-2f)",
+        " · ayikla = yarım işe bitir / dondur / at önerisi tek turda, borç sorun olur (MOT-BAS-2f)"
+        " · sira = yeni sıra: önce kırık, sonra en çok iş açan yarım, en son yeni dal (MOT-BAS-2g)",
     )
-    k.add_argument("eylem", choices=("agac", "mimari", "backend", "yapi", "bulgular", "amac", "taban", "bosluk", "ayikla"))
     k.add_argument(
-        "--uygula", action="store_true", help="agac / backend / yapi / bulgular / ayikla: haritaya yaz (yoksa yalnız göster)"
+        "eylem",
+        choices=("agac", "mimari", "backend", "yapi", "bulgular", "amac", "taban", "bosluk", "ayikla", "sira"),
+    )
+    k.add_argument(
+        "--uygula",
+        action="store_true",
+        help="agac / backend / yapi / bulgular / ayikla / sira: haritaya yaz (yoksa yalnız göster)",
     )
     k.add_argument("--fikir", action="store_true", help="mimari: konu: mimari fikir kartı aç (benzer projeler, §21.2)")
-    k.add_argument("--dugum", help="backend / yapi / bulgular / taban: bulguların bulunduğu madde (bulundu::, sorun bu maddeye)")
+    k.add_argument("--dugum", help="backend / yapi / bulgular / taban / sira: işin bulunduğu madde (bulundu::, sorun bu maddeye)")
     k.add_argument("--alan", help="backend / yapi / bulgular --uygula: dalı bulunamayan bulgunun alanı (yoksa düğümün alanı)")
     k.add_argument(
         "--sor",
@@ -745,6 +751,11 @@ def _calistir(a: argparse.Namespace, ayar: Ayar) -> int:
             from . import ayikla
 
             print(ayikla.calistir(ayar, a.dugum, a.alan, a.uygula, a.sor, a.onay))
+            return 0
+        if a.eylem == "sira":
+            from . import yenisira
+
+            print(yenisira.calistir(ayar, a.dugum, a.uygula))
             return 0
         if a.eylem == "bosluk":
             from . import bosluk
