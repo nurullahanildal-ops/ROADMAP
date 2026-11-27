@@ -82,5 +82,29 @@
 "yol-haritasi/sorunlar/S-0010 YAY-HER-6 kişi onayı bekliyor (kapı kişi kategoris.md": "?0f7c74e31ab2b8c0425eba0cd8e7a0778df36165",
 "yol-haritasi/sorunlar/S-0011 yh kos 2 deneme kapanmadı.md": "?799cb33682ae5bd7dd34d5a90916ae64c2cc04c4",
 "yol-haritasi/sorunlar/S-0018 YAY-HER-1k kişi onayı bekliyor (kapı kişi kategori.md": "?0e5e4503c448bb3884981d90b225c3501c938fc7"
+},
+"mot-bas-13": {
+"motor/yolharitasi/amac.py": "7fdaf48ef538815f61a63c2e21027c8f69504d4e",
+"motor/yolharitasi/bak.py": "8bc6d2c0c58b1507f75aa57ead63faafc9bbe245",
+"motor/yolharitasi/bosluk.py": "b5bab8ac578cc7c89ce8bd5a3bf85b9cbd08a570",
+"motor/yolharitasi/cli.py": "87213409aa88fe6b0b042e82c06f38ee96b420f4",
+"motor/yolharitasi/git.py": "c4ec7798b8040bc428f6371fee0d5ed85966d47a",
+"motor/yolharitasi/kesif.py": "be014dae6675b61293311249e20ae2fd06eca355",
+"motor/yolharitasi/yarim.py": "792deede53786b3a19b398363dfb136d57f5daf6",
+"motor/yolharitasi/yenisira.py": "89db12f0b98be5a7ad99fdadcd73b9a80064fbc3",
+"skills/yh/reference/hat.md": "d3542ef381cfb501905662cd749a6f6c0e5ca477",
+"tests/test_yarim_uctan_uca.py": "4217a3207869f46674af77cfda3a264368eff612",
+"yol-haritasi/_durum/devir.md": "922b543585a38f24f76b33e702729728e40c9b6d",
+"yol-haritasi/_durum/olaylar.jsonl": "b575812f41711c7ff78aaf46fe60d9abaa7d4563",
+"yol-haritasi/alanlar/Motor/Başlangıç hattı 2.md": "06ac011709e82368ae4e4b6ad7465ba01f21fa34",
+"yol-haritasi/alanlar/Motor/Başlangıç hattı.md": "8cf872454750d7648464946caa4a462d597d0f4f",
+"yol-haritasi/alanlar/Motor/Plan yürütücü.md": "1eef95e595fd888e9886a50e89bba99babd287df",
+"yol-haritasi/hafiza/00_INDEX.md": "5a92f0aaa2fc4983af88c287a0eb781376e00d08",
+"yol-haritasi/hafiza/Kaynak düzenlemede Bash heredoc ters bölüyü yutar; yeni test.md": "182848062537225366070ae813b4ab6af3e72786",
+"yol-haritasi/sorunlar/S-0003 MOT-KOS-13 kişi onayı bekliyor (kapı kişi (§8)); v.md": "edcef99a4648ea8bfd1ba33d8620aa299efb7c87",
+"yol-haritasi/alanlar/Motor/Başlangıç hattı 3.md": "?afda4da7e73863d88590b7d5753957c4c87dd9c6",
+"yol-haritasi/alanlar/Motor/Plan yürütücü 2.md": "?d3d295c1fb313874f2a247d25212ab8481979828",
+"yol-haritasi/alanlar/Motor/Plan yürütücü 3.md": "?529763dc89e686c1cd0ce9d5100793122379b113",
+"yol-haritasi/alanlar/Motor/Plan yürütücü 4.md": "?03228adb55dbcdc0a8cf9b75b7d8375772c186cc"
 }
 }

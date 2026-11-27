@@ -3,7 +3,7 @@
   {
    "id": "roadmap",
    "type": "file",
-   "x": 2925,
+   "x": 3150,
    "y": 0,
    "width": 260,
    "height": 60,
@@ -12,12 +12,12 @@
   {
    "id": "k0",
    "type": "file",
-   "x": 1650,
+   "x": 1800,
    "y": 180,
    "width": 260,
    "height": 60,
    "file": "yol-haritasi/kategoriler/Motor.md",
-   "color": "6"
+   "color": "5"
   },
   {
    "id": "k0a0",
@@ -125,8 +125,8 @@
    "y": 360,
    "width": 260,
    "height": 60,
-   "file": "yol-haritasi/alanlar/Motor/Sorgu.md",
-   "color": "3"
+   "file": "yol-haritasi/alanlar/Motor/Sinir ağı.md",
+   "color": "5"
   },
   {
    "id": "k0a11",
@@ -135,13 +135,23 @@
    "y": 360,
    "width": 260,
    "height": 60,
+   "file": "yol-haritasi/alanlar/Motor/Sorgu.md",
+   "color": "3"
+  },
+  {
+   "id": "k0a12",
+   "type": "file",
+   "x": 3600,
+   "y": 360,
+   "width": 260,
+   "height": 60,
    "file": "yol-haritasi/alanlar/Motor/Çekirdek.md",
-   "color": "6"
+   "color": "3"
   },
   {
    "id": "k1",
    "type": "file",
-   "x": 3600,
+   "x": 3900,
    "y": 180,
    "width": 260,
    "height": 60,
@@ -151,7 +161,7 @@
   {
    "id": "k1a0",
    "type": "file",
-   "x": 3600,
+   "x": 3900,
    "y": 360,
    "width": 260,
    "height": 60,
@@ -161,27 +171,27 @@
   {
    "id": "k2",
    "type": "file",
-   "x": 4200,
+   "x": 4500,
    "y": 180,
    "width": 260,
    "height": 60,
    "file": "yol-haritasi/kategoriler/Yayın.md",
-   "color": "5"
+   "color": "3"
   },
   {
    "id": "k2a0",
    "type": "file",
-   "x": 3900,
+   "x": 4200,
    "y": 360,
    "width": 260,
    "height": 60,
    "file": "yol-haritasi/alanlar/Yayın/Herkese açık sürüm.md",
-   "color": "5"
+   "color": "3"
   },
   {
    "id": "k2a1",
    "type": "file",
-   "x": 4200,
+   "x": 4500,
    "y": 360,
    "width": 260,
    "height": 60,
@@ -191,7 +201,7 @@
   {
    "id": "k2a2",
    "type": "file",
-   "x": 4500,
+   "x": 4800,
    "y": 360,
    "width": 260,
    "height": 60,
@@ -306,6 +316,13 @@
    "toSide": "top"
   },
   {
+   "id": "e-k0-k0a12",
+   "fromNode": "k0",
+   "fromSide": "bottom",
+   "toNode": "k0a12",
+   "toSide": "top"
+  },
+  {
    "id": "e-k1-k1a0",
    "fromNode": "k1",
    "fromSide": "bottom",
@@ -334,19 +351,19 @@
    "toSide": "top"
   },
   {
-   "id": "b-k0a0-k0a1",
+   "id": "b-k0a0-k0a4",
    "fromNode": "k0a0",
    "fromSide": "right",
-   "toNode": "k0a1",
+   "toNode": "k0a4",
    "toSide": "left",
    "label": "bekler",
    "color": "#888888"
   },
   {
-   "id": "b-k0a0-k0a4",
+   "id": "b-k0a0-k0a1",
    "fromNode": "k0a0",
    "fromSide": "right",
-   "toNode": "k0a4",
+   "toNode": "k0a1",
    "toSide": "left",
    "label": "bekler",
    "color": "#888888"
@@ -370,19 +387,19 @@
    "color": "#888888"
   },
   {
-   "id": "b-k0a2-k0a10",
+   "id": "b-k0a2-k0a11",
    "fromNode": "k0a2",
    "fromSide": "right",
-   "toNode": "k0a10",
+   "toNode": "k0a11",
    "toSide": "left",
    "label": "bekler",
    "color": "#888888"
   },
   {
-   "id": "b-k0a4-k0a11",
+   "id": "b-k0a4-k0a12",
    "fromNode": "k0a4",
    "fromSide": "right",
-   "toNode": "k0a11",
+   "toNode": "k0a12",
    "toSide": "left",
    "label": "bekler",
    "color": "#888888"

@@ -4,7 +4,7 @@
    "id": "roadmap",
    "ad": "Roadmap",
    "not": "yol-haritasi/Roadmap.md",
-   "x": 2925,
+   "x": 3150,
    "y": 0,
    "duzey": 0,
    "kod": "",
@@ -14,11 +14,11 @@
    "id": "k0",
    "ad": "Motor",
    "not": "yol-haritasi/kategoriler/Motor.md",
-   "x": 1650,
+   "x": 1800,
    "y": 180,
    "duzey": 1,
    "kod": "",
-   "renk": "6"
+   "renk": "5"
   },
   {
    "id": "k0a0",
@@ -122,29 +122,39 @@
   },
   {
    "id": "k0a10",
+   "ad": "Sinir ağı",
+   "not": "yol-haritasi/alanlar/Motor/Sinir ağı.md",
+   "x": 3000,
+   "y": 360,
+   "duzey": 2,
+   "kod": "",
+   "renk": "5"
+  },
+  {
+   "id": "k0a11",
    "ad": "Sorgu",
    "not": "yol-haritasi/alanlar/Motor/Sorgu.md",
-   "x": 3000,
+   "x": 3300,
    "y": 360,
    "duzey": 2,
    "kod": "",
    "renk": "3"
   },
   {
-   "id": "k0a11",
+   "id": "k0a12",
    "ad": "Çekirdek",
    "not": "yol-haritasi/alanlar/Motor/Çekirdek.md",
-   "x": 3300,
+   "x": 3600,
    "y": 360,
    "duzey": 2,
    "kod": "",
-   "renk": "6"
+   "renk": "3"
   },
   {
    "id": "k1",
    "ad": "Eklenti",
    "not": "yol-haritasi/kategoriler/Eklenti.md",
-   "x": 3600,
+   "x": 3900,
    "y": 180,
    "duzey": 1,
    "kod": "",
@@ -154,7 +164,7 @@
    "id": "k1a0",
    "ad": "Eklenti ve kurulum",
    "not": "yol-haritasi/alanlar/Eklenti/Eklenti ve kurulum.md",
-   "x": 3600,
+   "x": 3900,
    "y": 360,
    "duzey": 2,
    "kod": "",
@@ -164,27 +174,27 @@
    "id": "k2",
    "ad": "Yayın",
    "not": "yol-haritasi/kategoriler/Yayın.md",
-   "x": 4200,
+   "x": 4500,
    "y": 180,
    "duzey": 1,
    "kod": "",
-   "renk": "5"
+   "renk": "3"
   },
   {
    "id": "k2a0",
    "ad": "Herkese açık sürüm",
    "not": "yol-haritasi/alanlar/Yayın/Herkese açık sürüm.md",
-   "x": 3900,
+   "x": 4200,
    "y": 360,
    "duzey": 2,
    "kod": "",
-   "renk": "5"
+   "renk": "3"
   },
   {
    "id": "k2a1",
    "ad": "Herkese açık sürüm 2",
    "not": "yol-haritasi/alanlar/Yayın/Herkese açık sürüm 2.md",
-   "x": 4200,
+   "x": 4500,
    "y": 360,
    "duzey": 2,
    "kod": "",
@@ -194,7 +204,7 @@
    "id": "k2a2",
    "ad": "Herkese açık sürüm 3",
    "not": "yol-haritasi/alanlar/Yayın/Herkese açık sürüm 3.md",
-   "x": 4500,
+   "x": 4800,
    "y": 360,
    "duzey": 2,
    "kod": "",
@@ -261,6 +271,10 @@
   {
    "ust": "k0",
    "alt": "k0a11"
+  },
+  {
+   "ust": "k0",
+   "alt": "k0a12"
   },
   {
    "ust": "k1",

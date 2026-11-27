@@ -1,0 +1,33 @@
+---
+tur: alan
+kategori: "[[Motor]]"
+kod: MOT-AG
+---
+# Sinir ağı
+
+Amaç: Bir iş bitince bütün notlar ve durum dosyaları senkron; madde, sorun, karar, ders, fikir notları çift yönlü bağlı (F-0010)
+
+- [ ] **1** Sinir ağı: bir iş bitince bütün notlar ve durum dosyaları senkron, notlar çift yönlü bağlı (F-0010) [id:: mot-ag-1] ^mot-ag-1
+  - kaynak:: [[F-0010 Sinir ağı komutlar arası senkron ve notlar arası ç]]
+  - oncelik:: P1
+  - [ ] **1a** Yayılım: ag.py bağ tablosu (olay → tüketici), ag.yay her yazma komutundan sonra; DEGISTIREN ve yerimi çağrıları tabloya; tüketici hatası uyarı (test) [id:: mot-ag-1a] ^mot-ag-1a
+    - kaynak:: [[F-0010 Sinir ağı komutlar arası senkron ve notlar arası ç]]
+    - oncelik:: P1
+  - [ ] **1b** Wikilink alanlar: sorun / karar / bulundu / kaynak değerleri [[…]]; ayrıştırıcı iki biçimi okur; yh yeniden bagla dönüştürür (test) [id:: mot-ag-1b] ^mot-ag-1b
+    - kaynak:: [[F-0010 Sinir ağı komutlar arası senkron ve notlar arası ç]]
+    - oncelik:: P1
+  - [ ] **1c** Geri bağ bloğu: sorun, karar, ders, fikir notlarında yh:baglar bloğu, iki yönlü; gövdeye dokunmaz (test) [id:: mot-ag-1c] ^mot-ag-1c
+    - kaynak:: [[F-0010 Sinir ağı komutlar arası senkron ve notlar arası ç]]
+    - oncelik:: P1
+  - [ ] **1d** Kapanış zinciri: bitti → sorun, üst, fikir ilerlemesi, kilometre, karar uygulandı, bulundu kaynağı; aynı soru tek cevapla kapanır (test) [id:: mot-ag-1d] ^mot-ag-1d
+    - kaynak:: [[F-0010 Sinir ağı komutlar arası senkron ve notlar arası ç]]
+    - oncelik:: P1
+  - [ ] **1e** Bayat durum: kos durum son çıkışı, devir, SIMDI kaynağın güncel hâline bakar (test) [id:: mot-ag-1e] ^mot-ag-1e
+    - kaynak:: [[F-0010 Sinir ağı komutlar arası senkron ve notlar arası ç]]
+    - oncelik:: P1
+  - [ ] **1f** Denetim: dogrula kopuk / tek yönlü / yetim bağ; yh ag durum ≤ 1 KB (test) [id:: mot-ag-1f] ^mot-ag-1f
+    - kaynak:: [[F-0010 Sinir ağı komutlar arası senkron ve notlar arası ç]]
+    - oncelik:: P1
+  - [ ] **1g** Uçtan uca: örnek kasada zincir, türetilmiş dosyalar güncel, dogrula temiz; bu kasada bagla kuru koşusu kişiye (test_uctan_uca) [id:: mot-ag-1g] ^mot-ag-1g
+    - kaynak:: [[F-0010 Sinir ağı komutlar arası senkron ve notlar arası ç]]
+    - oncelik:: P1

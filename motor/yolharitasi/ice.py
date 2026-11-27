@@ -13,7 +13,7 @@ from pathlib import Path
 from typing import Any
 
 from . import olay
-from .ayar import Ayar
+from .ayar import Ayar, sablon_oku
 from .bicim import madde_satiri, not_yaz, on_bilgi
 from .harita import Harita
 from .hata import YhHata
@@ -59,14 +59,28 @@ def kisi_eli_mi(metin: str) -> bool:
 
 
 def kategori_bul(ayar: Ayar, metin: str, varsayilan: str = "") -> str:
-    """`[ice.kategori]` kök sözcük kuralları: kategori kodu → sözcükler. Sıra ayardaki kategori sırasıdır."""
-    kurallar: dict[str, Any] = dict(ayar.ham.get("ice_kategori", {}))
+    """`[ice_kategori]` kök sözcük kuralları: kategori kodu → sözcükler. Sıra ayardaki kategori sırasıdır. Projede tablo yoksa
+    şablonunki (`donanim-3b`: `src` → BET, model → MOD) ve şablon varsayılanı; projede olmayan kategoriye düşmez. Proje kendi
+    tablosunu verirse şablon hiç kullanılmaz: varsayılan projeninki ya da ilk kategori (MOT-BAS-15)."""
+    sab: dict[str, Any] = {}
+    if not ayar.ham.get("ice_kategori"):
+        try:
+            sab = sablon_oku(ayar.sablon)
+        except YhHata:
+            sab = {}
+    kurallar: dict[str, Any] = dict(ayar.ham.get("ice_kategori") or sab.get("ice_kategori") or {})
     s = sade(metin)
     for k in ayar.kategoriler:
         for kok in kurallar.get(k.kod, []):
             if re.search(r"(?<![a-z0-9])" + re.escape(sade(str(kok))), s):
                 return k.kod
-    return varsayilan or str(ayar.ham.get("ice_varsayilan_kategori", ayar.kategoriler[0].kod if ayar.kategoriler else ""))
+    if varsayilan:
+        return varsayilan
+    if ayar.ham.get("ice_varsayilan_kategori"):
+        return str(ayar.ham["ice_varsayilan_kategori"])
+    kodlar = [k.kod for k in ayar.kategoriler]
+    sab_var = str(sab.get("ice_varsayilan_kategori") or "")
+    return sab_var if sab_var in kodlar else (kodlar[0] if kodlar else "")
 
 
 def _r_kod(metin: str) -> str:

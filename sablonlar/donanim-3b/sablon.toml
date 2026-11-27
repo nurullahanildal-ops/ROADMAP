@@ -1,0 +1,188 @@
+# donanim-3b şablonu: 3B model / baskı / donanım projesi (TASARIM §3, §9, §22.3). Kategori seti, bitti tanımı, efor tablosu.
+# Projenin .yolharitasi.toml dosyasındaki [[kategori]] listesi bunun yerine geçer.
+
+ad = "donanim-3b"
+bitti_tanimi = """
+- Kabul ölçütü (`kabul::`) sınandı: ölçü / tolerans, çakışma testi ya da baskı denemesi.
+- Maddenin `dogrulama::` komutu ve kategori komutu (`[bitti.komut]`) geçti.
+- Model hatasız: kapalı mesh, ters normal yok, ölçek doğru (otomatik tarama + görsel kontrol).
+- Kanıt maddede: commit SHA, ölçüm (mm, hata sayısı), render / fotoğraf yolu ya da `kişi:` onayı.
+"""
+kisi_gereken_kategoriler = ["GUV", "YON"]
+# Dal / içe aktarma kategori kuralı (`kategori_bul`, [ice_kategori] aşağıda): kategori kodu → kök sözcükler (sözcük başına
+# eşleşir), sıra kategori sırası; eşleşme yoksa bu varsayılan. Projenin [ice_kategori] tablosu bunun yerine geçer.
+ice_varsayilan_kategori = "BET"
+
+[[kategori]]
+kod = "MOD"
+ad = "Model ve geometri"
+
+[[kategori]]
+kod = "URE"
+ad = "Üretim ve baskı"
+
+[[kategori]]
+kod = "ELK"
+ad = "Elektronik ve donanım"
+
+[[kategori]]
+kod = "BET"
+ad = "Betik ve yazılım"
+
+[[kategori]]
+kod = "OLC"
+ad = "Ölçüm ve test"
+
+[[kategori]]
+kod = "GUV"
+ad = "Güvenlik ve onay"
+
+[[kategori]]
+kod = "BEL"
+ad = "Belgeler"
+
+[[kategori]]
+kod = "YON"
+ad = "Yönetim ve kararlar"
+
+[ice_kategori]
+MOD = ["model", "mesh", "geometri", "blend", "stl", "obj", "3mf", "step", "stp", "cad", "scad", "tarama", "scan", "parca", "logo"]
+URE = ["baski", "print", "dilim", "slice", "gcode", "uretim", "malzeme", "filament"]
+ELK = ["elektronik", "devre", "pcb", "kicad", "sensor", "kablo", "firmware", "arduino", "esp32"]
+BET = ["src", "script", "betik", "kod", "arac", "tool"]
+OLC = ["test", "olcum", "olcu", "kontrol", "render", "isik"]
+BEL = ["docs", "belge", "readme", "notlar"]
+
+# Model / efor kural tablosu (devir kartı). Anahtar: madde / alan / kategori etiketi.
+[efor]
+varsayilan = "sonnet-medium"
+opus-high = ["donanim", "cihaz", "mesh", "geometri", "boolean", "tarama", "kalibrasyon", "matematik", "mimari", "guvenlik", "zor-hata", "geri-donusu-zor"]
+opus-xhigh = ["belirsiz-arastirma", "kritik-karar"]
+sonnet-medium = ["kod", "betik", "test", "olcum", "yeniden-duzenleme"]
+sonnet-low = ["belge", "defter", "kucuk-duzeltme"]
+
+# Başlangıç hattı (F-0001, `yh hat kur`): üretime / betiğe geçmeden önceki aşamalar, sırayla. Son aşama `kapanis` kod kapısını
+# taşır. Projenin .yolharitasi.toml dosyasındaki [[asama]] listesi bunun yerine geçer.
+[[asama]]
+kod = "amac"
+baslik = "Amaç ve kapsam: tek cümle amaç, kim kullanır / giyer, yük ve montaj, kapsam dışı, kilometre taşları + ilk baskı"
+
+[[asama]]
+kod = "skill"
+baslik = "Ön skill kontrolü: kurulu skill'ler (Blender, mesh, CAD) + `npx skills find`; kurmak kişiye sorulur"
+
+[[asama]]
+kod = "benzer"
+baslik = "Benzer tasarım: hazır açık model / proje (lisansı), yoksa ölçüden kurma önerisi onaya"
+
+[[asama]]
+kod = "indirme"
+baslik = "İndirme listesi: tarama, model, kitaplık, araç sorulur, onayla iner"
+
+[[asama]]
+kod = "dallar"
+baslik = "Ana dallar: Model ve geometri, Üretim ve baskı, Betik, Ölçüm, … (projeye göre); kişi onayı, alan notları"
+
+[[asama]]
+kod = "kararlar"
+baslik = "Kararlar önerilerle: araç ve betik dili, üretim yöntemi / malzeme, ölçek ve tolerans, görünüş"
+
+[[asama]]
+kod = "test"
+baslik = "Ölçüm ve bitti tanımı: mesh tarama, çakışma testi, ölçü komutları, kanıt biçimi"
+
+[[asama]]
+kod = "hesap"
+baslik = "Hesaplar, maliyet (malzeme, parça), lisans (kişiye sorulur)"
+
+[[asama]]
+kod = "risk"
+baslik = "Risk ve deneme: belirsiz ölçü / oturma için küçük deneme baskısı maddesi"
+
+[[asama]]
+kod = "maddeler"
+baslik = "Alt dallar ve maddeler sırayla; Harita.canvas soy ağacı"
+
+[[asama]]
+kod = "duzen"
+baslik = "Dosya düzeni çekirdeği: model / betik / çıktı klasörleri + CLAUDE.md taslağı (onaylı yazım)"
+
+[[asama]]
+kod = "kapanis"
+baslik = "Plan kapanışı: yh dogrula + kapsam temiz, kişi onayı; üretim / betik kapısı açılır"
+
+# `test` aşaması komut önerileri (`yh hat test ekle --sablon`): betik dili kararına uyan komutlar. Projede bilinen komut
+# (`[tarif]`, profil) önce gelir. Projenin [[test_komut]] listesi yerine geçer.
+[[test_komut]]
+dil = "python"
+ad = "test"
+komut = "python -m unittest discover -s tests -t ."
+
+[[test_komut]]
+dil = "python"
+ad = "lint"
+komut = "ruff check ."
+
+# Ana dal önerileri (`yh hat dallar ekle --sablon`). Claude projeye göre ekler / çıkarır; kişi tek turda onaylar.
+# Projenin .yolharitasi.toml dosyasındaki [[dal]] listesi bunun yerine geçer.
+[[dal]]
+kod = "MOD-GEO"
+ad = "Model ve geometri"
+amac = "parçalar, ölçüler, tarama uyarlama, birleşim ve oturma"
+
+[[dal]]
+kod = "URE-BAS"
+ad = "Üretim ve baskı"
+amac = "dilimleme, malzeme, baskı yönü, destek, son işlem"
+
+[[dal]]
+kod = "BET-ARC"
+ad = "Betik ve araçlar"
+amac = "Blender / CAD betikleri, dışa aktarma, otomatik hata tarama"
+
+[[dal]]
+kod = "OLC-KON"
+ad = "Ölçüm ve kontrol"
+amac = "çakışma testi, mesh tarama, ışık / görünüş kontrolü, kanıt"
+
+# `duzen` aşaması klasör önerileri (`yh hat duzen ekle --sablon`). Projenin [[duzen]] listesi yerine geçer.
+[[duzen]]
+yol = "model"
+amac = "kaynak modeller (blend, step, scad)"
+
+[[duzen]]
+yol = "src"
+amac = "betikler (Blender / CAD, dışa aktarma)"
+
+[[duzen]]
+yol = "cikti"
+amac = "baskıya giden dosyalar (stl, 3mf, gcode); kaynaktan üretilir"
+
+[[duzen]]
+yol = "olcum"
+amac = "ölçüm, render, kontrol görüntüleri"
+
+[[duzen]]
+yol = "docs"
+amac = "tasarım notları ve kararlar"
+
+# `kararlar` aşaması konuları (`yh hat kararlar`). Her biri önerili soru olur. Proje [[hat_karar]] yazabilir.
+[[hat_karar]]
+konu = "dil"
+soru = "Hangi araç ve betik dili (Blender + Python, OpenSCAD, CadQuery, FreeCAD …)?"
+ipucu = "parça türü (organik / mekanik), kişinin bildiği araç, benzer tasarımın kullandığı"
+
+[[hat_karar]]
+konu = "altyapi"
+soru = "Üretim: yöntem (FDM / reçine / CNC), yazıcı, malzeme?"
+ipucu = "dayanım, ağırlık, yüzey, eldeki yazıcı ve hacmi, maliyet (hesap aşaması)"
+
+[[hat_karar]]
+konu = "tasarim"
+soru = "Görünüş: hangi yön (form dili, yüzey, renk, logo yeri)?"
+ipucu = "özgün form / tarama varsa ona uyar; yoksa yh hat kararlar istem ile örnek üret, kişi seçer"
+
+[[hat_karar]]
+konu = "olcek"
+soru = "Ölçek ve tolerans: referans ölçü, oturma boşluğu, baskı payı?"
+ipucu = "gerçek ölçüm ya da tarama; parça baskı hacmine sığar mı, bölme gerekir mi"

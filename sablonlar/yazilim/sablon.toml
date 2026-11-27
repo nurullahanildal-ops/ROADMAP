@@ -9,6 +9,9 @@ bitti_tanimi = """
 - Kanıt maddede: commit SHA, `test N/N`, ölçüm ya da `kişi:` onayı.
 """
 kisi_gereken_kategoriler = ["GUV", "YON"]
+# Dal / içe aktarma kategori kuralı (`kategori_bul`, [ice_kategori] aşağıda): kategori kodu → kök sözcükler (sözcük başına
+# eşleşir), sıra kategori sırası; eşleşme yoksa bu varsayılan. Projenin [ice_kategori] tablosu bunun yerine geçer.
+ice_varsayilan_kategori = "BE"
 
 [[kategori]]
 kod = "UI"
@@ -41,6 +44,14 @@ ad = "Belgeler"
 [[kategori]]
 kod = "YON"
 ad = "Yönetim ve kararlar"
+
+[ice_kategori]
+UI = ["ui", "ux", "frontend", "arayuz", "ekran", "web", "component", "bilesen"]
+BE = ["src", "lib", "core", "cekirdek", "server", "sunucu", "backend", "api"]
+VER = ["data", "veri", "db", "migration", "schema", "sema"]
+ALT = ["scripts", "infra", "deploy", "docker", "altyapi", "kurulum"]
+TST = ["test", "spec", "e2e"]
+BEL = ["docs", "belge", "readme"]
 
 # Model / efor kural tablosu (devir kartı, Y2). Anahtar: madde / alan / kategori etiketi.
 [efor]

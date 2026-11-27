@@ -56,12 +56,15 @@ Amaç: Fikirden soy ağacına: kod yazılmadan önceki her adım sırayla sorula
 - [x] **9** bitti [ ] iken yalnız plan kapısını denetler: kisi:: (karar / el) maddesi onaysız kapanır; kapı türüne göre karar [id:: mot-bas-9] ^mot-bas-9
   - bulundu:: mot-bas-1j
   - kanit:: test 323/323 (unittest discover; yeni test_islem.test_kisi_kapisi_ture_gore_bitti); ruff + mypy temiz; dosya: motor/yolharitasi/islem.py
-- [ ] **13** git.commitlenmemis Türkçe yolu sekizli kaçışla döndürüyor (core.quotePath): yarim / sahipsiz yanlış yol görür [id:: mot-bas-13] ^mot-bas-13
+- [x] **13** git.commitlenmemis Türkçe yolu sekizli kaçışla döndürüyor (core.quotePath): yarim / sahipsiz yanlış yol görür [id:: mot-bas-13] ^mot-bas-13
   - dosyalar:: motor/yolharitasi/git.py
   - bulundu:: mot-bas-2a
-- [ ] **14** Sapma: JOURNAL / günlük olay satırları istek sayılmasın (quest3_kask'ta 64 yanlış 'iz yok') [id:: mot-bas-14] ^mot-bas-14
+  - kanit:: test 324/324; dosya: motor/yolharitasi/git.py (status --porcelain -z, kaçışsız, ad değişiminde yeni yol); test_commitlenmemis_bosluklu_turkce_ad_degisimi; ruff + mypy temiz
+- [x] **14** Sapma: JOURNAL / günlük olay satırları istek sayılmasın (quest3_kask'ta 64 yanlış 'iz yok') [id:: mot-bas-14] ^mot-bas-14
   - bulundu:: mot-bas-2i
-- [ ] **15** Kurulum şablonu 3B / donanım projesine uysun: kategoriler yazılım (UI / Backend), src dalı UI-SRC'ye düşüyor [id:: mot-bas-15] ^mot-bas-15
+  - kanit:: test 325/325 (yeni test_gunluk_olay_satiri_istek_degil: JOURNAL / STATE kutusuz maddesi istek değil, defterde yalnız istek başlığı altı, tarihli kutusuz madde plan dosyasında da olay, kutucuk her yerde istek); mutasyon 2/2 yakalandı; ruff check + format temiz; mypy temiz; ölçüm quest3_kask salt okuma (git status önce = sonra): istek 178 -> 0, iz yok 64 -> 0; dosya: motor/yolharitasi/amac.py, dosya: tests/test_amac.py; commit yok
+- [x] **15** Kurulum şablonu 3B / donanım projesine uysun: kategoriler yazılım (UI / Backend), src dalı UI-SRC'ye düşüyor [id:: mot-bas-15] ^mot-bas-15
   - bulundu:: mot-bas-2i
+  - kanit:: test 332/332 (yeni test_sablon_3b 7/7: klasörden şablon önerisi (boş yazilim; bpy/trimesh çoğunluğu + scad donanim-3b; yazılımda birkaç stl/obj + 1 bpy yazilim kalır), yh init --sablon verilmezse donanim-3b seçer, kategoriler MOD URE ELK BET OLC GUV BEL YON + bitti tanımı, yarim taslak src dalı BET-SRC (UI-/BE- yok), uygula sonrası dogrula 0 hata; kural src BET / model MOD / Baskı URE / Ölçüm OLC, eşleşmeyen şablon varsayılanı BET, sözcük başı eşleşme; yazilim şablonu src BE / web UI / tests TST, bilinmeyen BE (UI değil); proje [ice_kategori] varsa şablon kuralı ve varsayılanı geçmez, şablon varsayılanı projede yoksa ilk kategori; keşif Şablon önerisi satırı yazmaz, var olan ayar ezilmez); mutasyon 7/8 yakalandı (kaçan eşdeğer: ayar varken şablon yalnız klasör denetimi); ruff check + format temiz; mypy temiz; yh dogrula 0 hata (2 uyarı önceden var: alan notu > 8 KB); ölçüm quest3_kask: gerçek klasörde salt okuma sablon_oner = donanim-3b (2 model dosyası, 139/173 kod dosyası 3B kitaplığı), git status önce = sonra; scratchpad kopyasında init + taslak: dallar BET-SRC (173 dosya), BET-KOK (önce UI-SRC); dosya: sablonlar/donanim-3b/sablon.toml, dosya: sablonlar/yazilim/sablon.toml, dosya: motor/yolharitasi/katman.py, dosya: motor/yolharitasi/ice.py, dosya: motor/yolharitasi/kurulum.py, dosya: motor/yolharitasi/kesif.py, dosya: motor/yolharitasi/cli.py, dosya: tests/test_sablon_3b.py, dosya: docs/TASARIM.md, dosya: skills/yh-kur/SKILL.md, dosya: skills/yh/reference/hat.md; commit yok
 - [ ] **16** Ağaç: tek büyük src/ dalı (175 dosya) alt klasörlerine (ironman/, k16/, k17/ sürüm dalları) bölünsün [id:: mot-bas-16] ^mot-bas-16
   - bulundu:: mot-bas-2i

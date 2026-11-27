@@ -840,6 +840,9 @@ commit'lenmemiş iş / STATE-JOURNAL defterlerini ekler ve ilk anlık görüntü
 1. **Amaç çıkarımı:** bir cümle, kişiye doğrulatılır (önce amaç). Notlar / README / manifest / commit'ten aday ve istenen ↔
    yapılmış sapma listesi: `yh yarim amac` (MOT-BAS-2b).
 2. **Kasa ve yapı:** kasa yeri önerisi; şablon ve kategori taslağı (klasör yapısından çıkarılır); kilometre taşı taslağı.
+   Şablon `katman.sablon_oner`: 3B dosya (stl, blend, scad, kicad …) + 3B kitaplığı (bpy, trimesh, cadquery …) kullanan kod
+   dosyası en az 3 ve öbür kod dosyalarından az değilse `donanim-3b`, yoksa `yazilim`; `yh init --sablon` verilmezse bunu
+   seçer. Dal kategorisi şablonun `[ice_kategori]` kök kuralından (`src` → BET / BE); proje tablosu varsa şablonunki geçmez.
 3. **Kaynak tablosu:** kaynak → bağdaştırıcı → tahmini madde sayısı. Biten iş git geçmişinden alan başına tek satır olarak girer.
 4. **Var olan takipçiyle ilişki:** yerine geçmez; içe aktarılır ya da yan yana çalışır (ör. beads için bağdaştırıcı).
 5. **Ayar taslağı:** `.yolharitasi.toml`, korunan yollar, bitti tanımı (bulunan test / lint komutlarından), `[arastirma] ag`.

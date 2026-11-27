@@ -10,15 +10,15 @@ import ast
 import contextlib
 import json
 import re
-import shutil
-import subprocess
 import warnings
 from pathlib import Path
 from typing import Any
 
 from . import olay
 from .ayar import AYAR_ADI, Ayar
-from .katman import ATLA, GIZLI_DESEN, _dosyalar, _oku_json, _yaz_json, karma, onbellek_dizini, profil
+from .git import _git as git_
+from .git import onek
+from .katman import ATLA, GIZLI_DESEN, _dosyalar, _oku_json, _yaz_json, karma, onbellek_dizini, profil, sablon_oner
 
 KOD_UZANTI = (".py", ".ts", ".tsx", ".js", ".mjs")
 JS_IMPORT = re.compile(r"""(?:import\s[^'"]*?from\s*|import\s*\(|require\s*\()\s*['"](\.{1,2}/[^'"]+)['"]""")
@@ -57,12 +57,8 @@ def gecici_ayar(kok: Path) -> Ayar:
 
 
 def _git(kok: Path, *argv: str) -> str:
-    if shutil.which("git") is None:
-        return ""
-    r = subprocess.run(
-        ["git", "-C", str(kok), *argv], capture_output=True, text=True, encoding="utf-8", errors="replace", check=False
-    )
-    return r.stdout if r.returncode == 0 else ""
+    """Salt okuma git; alt klasör projesinde geçmiş / durum yalnız o klasörü görür (`git.kapsa`)."""
+    return git_(kok, *argv) or ""
 
 
 def kod_dosyalari(kok: Path, sinir: int = 6000) -> list[Path]:
@@ -231,18 +227,24 @@ def kesif(kok: Path) -> str:
     st.append(f"**Kimlik:** {diller} · manifest: {', '.join(p['manifestler'][:6]) or '—'}")
     ust = sorted(x.name + ("/" if x.is_dir() else "") for x in kok.iterdir() if x.name not in ATLA and not x.name.startswith("."))
     st.append(f"**Klasörler:** {' '.join(ust[:25])}")
+    sab, neden = sablon_oner(kok)
+    st.append(f"**Şablon önerisi:** {sab} ({neden}) · yh init --sablon {sab}")
     giris = [g for g in kh.get("onem", [])[:8]]
     if giris:
         st.append(f"**Önemli modüller:** {', '.join(giris)}")
-    ilk = _git(kok, "rev-list", "--max-parents=0", "HEAD").split()
-    yas = _git(kok, "log", "-1", "--format=%cs", ilk[-1]).strip() if ilk else ""
+    tarihler = _git(kok, "log", "--format=%cs").split()
+    yas = tarihler[-1] if tarihler else ""
     sayi = _git(kok, "rev-list", "--count", "HEAD").strip()
     son = _git(kok, "log", "-30", "--format=%s").splitlines()
     dallar = [d.strip("* ").strip() for d in _git(kok, "branch").splitlines() if d.strip()]
-    degisen = [s for s in _git(kok, "status", "--porcelain").splitlines() if s.strip()]
-    if sayi:
-        st.append(f"**Durum:** {sayi} commit (ilk {yas or '?'}) · dal {len(dallar)} · commit'lenmemiş {len(degisen)}")
+    degisen = [s for s in _git(kok, "status", "--porcelain", "-uall").splitlines() if s.strip()]
+    on = onek(kok)
+    alt = f" · alt klasör: {on.rstrip('/')} (geçmiş yalnız bu klasör)" if on else ""
+    if sayi and sayi != "0":
+        st.append(f"**Durum:** {sayi} commit (ilk {yas or '?'}) · dal {len(dallar)} · commit'lenmemiş {len(degisen)}{alt}")
         st.append("**Son commit'ler:** " + " · ".join(s[:50] for s in son[:8]))
+    elif on:
+        st.append(f"**Durum:** bu klasörde commit yok, hepsi commit'lenmemiş ({len(degisen)}){alt}")
     else:
         st.append("**Durum:** git yok ya da commit yok")
     st.append(

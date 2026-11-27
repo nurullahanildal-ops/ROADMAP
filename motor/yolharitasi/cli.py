@@ -34,7 +34,7 @@ def _ayristirici() -> argparse.ArgumentParser:
     k = alt.add_parser("init", help="ayar + harita iskeleti")
     k.add_argument("--ad", default="")
     k.add_argument("--kod", default="")
-    k.add_argument("--sablon", default="yazilim")
+    k.add_argument("--sablon", default="", help="yazilim | donanim-3b; verilmezse klasörden seçilir")
     k.add_argument("--kasa", default=".")
     k.add_argument("--harita", default="yol-haritasi")
 
@@ -266,7 +266,7 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument(
         "alt",
         nargs="*",
-        help='indirme: [ekle "<ad>" | kaydet <ID>] · dallar: [ekle "<ad>" | sor | uygula]'
+        help='indirme: [ekle "<ad>" | kaydet <ID> | kapat] · dallar: [ekle "<ad>" | sor | uygula]'
         " · kararlar: [ekle <konu> | gec <konu> | kapat | istem] · maddeler: [ac | sor | kapat]"
         ' · test: [ekle <ad> --komut | ekle --sablon | tanim "<madde>; …" | sor | uygula]'
         ' · hesap: [ekle "<ad>" --tur --maliyet [--gizli] | lisans <SPDX|kapali> | sor | uygula]'
@@ -499,7 +499,7 @@ def kaynak_bolumu(ayar: Ayar, kimlik: str) -> str:
 
 
 def _hat_indirme(a: argparse.Namespace, ayar: Ayar, hat: Any) -> str:
-    """`yh hat indirme` (liste) · `indirme ekle "<ad>" --tur --adres` · `indirme kaydet <ID> --yol | --kanit` (MOT-BAS-1d)."""
+    """`yh hat indirme` (liste) · `indirme ekle "<ad>" --tur --adres` · `kaydet <ID> --yol | --kanit` · `kapat`."""
     alt = list(a.alt)
     if not alt:
         return str(hat.indirme_listesi(ayar))
@@ -509,7 +509,9 @@ def _hat_indirme(a: argparse.Namespace, ayar: Ayar, hat: Any) -> str:
         return f"{kod} eklendi; onay sorusu kişiye ([?], yh sor bekleyen_sorular)"
     if eylem == "kaydet" and len(kalan) == 1:
         return str(hat.indirme_kaydet(ayar, kalan[0], a.yol, a.kanit))
-    raise YhHata('hat indirme [ekle "<ad>" --tur … --adres … | kaydet <ID> --yol …]')
+    if eylem == "kapat" and not kalan:
+        return str(hat.indirme_kapat(ayar))
+    raise YhHata('hat indirme [ekle "<ad>" --tur … --adres … | kaydet <ID> --yol … | kapat]')
 
 
 def _hat_dallar(a: argparse.Namespace, ayar: Ayar, hat: Any) -> str:

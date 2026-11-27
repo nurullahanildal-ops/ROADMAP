@@ -36,6 +36,13 @@ DIL_UZANTI = {
     ".gd": "GDScript",
     ".lua": "Lua",
 }
+UC_B_UZANTI = frozenset(
+    {".stl", ".blend", ".3mf", ".obj", ".ply", ".fbx", ".step", ".stp", ".iges", ".igs", ".scad", ".f3d", ".fcstd", ".gcode"}
+    | {".kicad_pcb", ".kicad_sch", ".ino"}
+)
+UC_B_KITAPLIK = re.compile(
+    r"(?m)^\s*(?:import|from)\s+(bpy|bmesh|mathutils|trimesh|cadquery|build123d|open3d|pymeshlab|solid2?|stl|OCP|FreeCAD)\b"
+)
 ATLA = {".git", "node_modules", ".venv", "venv", "__pycache__", "dist", "build", ".mypy_cache", ".ruff_cache", ".yolharitasi"}
 BLOK_BAS = "<!-- yh:{ad} -->"
 BLOK_SON = "<!-- /yh:{ad} -->"
@@ -456,3 +463,27 @@ def maliyet_ozet(ayar: Ayar) -> dict[str, Any]:
         "ortalama_bayt": sum(baytlar) // len(baytlar) if baytlar else 0,
         "son": datetime.fromisoformat(satirlar[-1]["zaman"]).isoformat(timespec="minutes") if satirlar else "",
     }
+
+
+def sablon_oner(kok: Path, sinir: int = 20000) -> tuple[str, str]:
+    """Klasör içeriğinden şablon önerisi + gerekçe (§22.3 madde 2, MOT-BAS-15). 3B / donanım puanı = 3B dosya (stl, blend,
+    scad, kicad …) + 3B kitaplığı (bpy, trimesh, cadquery …) kullanan kod dosyası; en az 3 ve öbür kod dosyalarından az değilse
+    `donanim-3b`, yoksa `yazilim`. Salt okuma."""
+    uc_b = kitap = kod = 0
+    for p in _dosyalar(kok, sinir):
+        uz = p.suffix.lower()
+        if uz in UC_B_UZANTI:
+            uc_b += 1
+        elif uz in DIL_UZANTI:
+            kod += 1
+            try:
+                with p.open(encoding="utf-8", errors="replace") as f:
+                    bas = f.read(20000)
+            except OSError:
+                continue
+            if UC_B_KITAPLIK.search(bas):
+                kitap += 1
+    puan = uc_b + kitap
+    if puan >= 3 and puan >= kod - kitap:
+        return "donanim-3b", f"3B / donanım: {uc_b} model dosyası, {kitap}/{kod} kod dosyası 3B kitaplığı kullanıyor"
+    return "yazilim", f"yazılım: {kod} kod dosyası, 3B işareti {puan}"

@@ -42,18 +42,21 @@ Kanıt: `kişi: kur <ad> | kurma` ya da `kişi: skill kurulu <ad>, aday yok`.
 1. Amaca ve benzer kartına göre gereken dosya / paket / model / depo listesini çıkar; kişiye tek turda sor. Her biri:
    `yh hat indirme ekle "<ad>" --tur paket|model|dosya|depo --adres <URL | paket@sürüm>`. Madde açılır, onay sorusu
    kişiye gider (`[?]`; önceki karar yerine geçmez). Hiç yoksa: `yh bitti <aşama ID> --kanit "kişi: indirme gerekmez"`.
-2. Cevap: `yh cevap <ID> "indir"` ya da `"indirilmesin"` (sonra `yh iptal <ID>`).
+2. Cevap: `yh cevap <ID> "indir"` ya da `"indirilmesin"` (istenmeyen kapanışta iptal edilir; elle `yh iptal` gerekmez).
 3. `yh hat indirme`: liste ve her kaydın sıradaki adımı. Onaylı dosya `yh yer indirme <ID>` klasörüne iner (başka yer
    reddedilir); indirilen kod çalıştırılmaz ve kurulmaz, Python ile okunacaksa `-I`.
-4. `yh hat indirme kaydet <ID> --yol <dosya | klasör>`: sha256 + bayt ölçülür, madde kanıtla kapanır. Paket:
-   `--kanit "ölçüm: <ad> <sürüm> kurulu"`. Liste bitince aşama kendiliğinden kapanır.
+4. `yh hat indirme kaydet <ID> --yol <dosya | klasör>`: sha256 + bayt ölçülür, `olcum::` yazılır; madde kapanmaz (ilk
+   kayıt aşamayı erken bitirmesin). Paket: `--kanit "ölçüm: <ad> <sürüm> kurulu"`.
+5. `yh hat indirme kapat`: kapanış toplu (kararlar gibi). Kaydedilenler ölçüm kanıtıyla kapanır, istenmeyenler iptal
+   edilir, aşama biter; cevapsız ya da ölçülmemiş kayıt varsa hiçbirine dokunulmaz. Sonra `indirme ekle` reddedilir.
 
 ## dallar: ana dallar (beşinci aşama)
 
 Ana dal = kategori + ilk alan notu (`KAT-ALAN`). Şablon önerir, Claude projeye göre ekler / çıkarır, kişi tek turda onaylar.
 
 1. `yh hat dallar`: liste ve onay durumu; boşsa şablon önerileri (`[[dal]]`: UI-BRK UI-UX ve Brandkit, BE-CEK Çekirdek,
-   ALT-DIL Altyapı ve dil, TST-OLC Test ve ölçüm). `yh hat dallar ekle --sablon` hepsini ekler (var olan alan atlanır).
+   ALT-DIL Altyapı ve dil, TST-OLC Test ve ölçüm; `donanim-3b`: MOD-GEO, URE-BAS, BET-ARC, OLC-KON). `yh hat dallar ekle
+   --sablon` hepsini ekler (var olan alan atlanır).
 2. Projeye göre: `yh hat dallar ekle "<ad>" --kod KAT-ALAN --amac "<bir cümle>"`. Kategori projede yoksa
    `--kategori-ad "<ad>"` (ör. donanım projesinde `DON-ELK` + `Donanım`). Gereksiz öneri `yh iptal <ID> --neden …`.
 3. `yh hat dallar sor`: bütün liste tek soruda kişiye (aşama `[?]`, her zaman sorulur). Cevap `yh cevap <aşama> "onayla"` ya da
@@ -262,7 +265,11 @@ Yarım projede koddan ağaç: `yh yarim agac` taslağı gösterir, yazmaz; `yh y
 - **Biten tek satır:** dalın git geçmişi `[x] Biten: N commit (ilk → son); son: …`, kanıt son commit.
 - **Açık yaprak:** commit'lenmemiş iş (dal başına bir yaprak), önde commit'i olan yerel git dalı, yorumdaki TODO / FIXME /
   XXX / `shortcut:` (dal başına 20'den çoksa dosya başına tek yaprak). Haritada aynı anda tek `[/]`: haritada `[/]` yoksa
-  en çok dosyalı commit'lenmemiş iş `[/]` olur ("kaldığımız yer"), öteki yarım işler `[ ]` + `not:: yarım …` (ayıklama 2f).
+  kişinin defterindeki "Sıradaki adım" bölümü (STATE / HANDOFF önce: `## SIRADAKİ ADIM`, `Next steps`, `Kaldığımız yer`)
+  kök dalda `[/] Kaldığımız yer: …` olur, kaynak `dosya:satır`; defter yoksa en çok dosyalı commit'lenmemiş iş `[/]` olur.
+  Öteki yarım işler `[ ]` + `not:: yarım …` (ayıklama 2f). Yeni sıra (2g) "kaldığımız yer"i yarım katmanın başına koyar:
+  ilk devir oradan sürer. Defterdeki karar bölümü (`## Kesinleşmiş kararlar`, `Decisions`) varsa 2e eksik karar konusunu
+  sormaz, Claude notla eşler. Proje büyük bir deponun alt klasörüyse geçmiş / durum yalnız o klasörden okunur (`-- .`).
 - **Verilmiş karar:** dil (dosya sayısı, %10 eşiği), altyapı (manifest bağımlılığı / `project.godot` gibi iz), test komutları,
   lisans; `kaynak: kod`, `kapsam: proje` karar notu. Süzgeç aynı konuda CEVAP döner: kişiye sorulmaz. Aynı konuda karar
   varsa (kişinin ya da önceki) dokunulmaz.

@@ -10,6 +10,7 @@ from .ayar import AYAR_ADI, SABLON_KOKU, Ayar, sablon_oku, yukle
 from .bicim import not_yaz
 from .hata import YhHata
 from .islem import kategori_not_adi
+from .katman import sablon_oner
 
 EKLENTI_KAYNAK = Path(__file__).resolve().parent.parent.parent / "eklenti" / "yh-agac"
 EKLENTI_HEDEF = Path(".obsidian") / "plugins" / "yh-agac"
@@ -55,10 +56,11 @@ def _hafiza_satiri(ayar_yolu: Path, deger: str) -> None:
     not_yaz(ayar_yolu, satirlar)
 
 
-def init(
-    kok: Path, ad: str = "", kod: str = "", sablon: str = "yazilim", kasa: str = ".", harita: str = "yol-haritasi"
-) -> list[Path]:
+def init(kok: Path, ad: str = "", kod: str = "", sablon: str = "", kasa: str = ".", harita: str = "yol-haritasi") -> list[Path]:
+    """Şablon verilmezse klasör içeriğinden seçilir (`katman.sablon_oner`: 3B / donanım projesi `donanim-3b`, MOT-BAS-15)."""
     kok = kok.resolve()
+    if not sablon:
+        sablon = sablon_oner(kok)[0] if not (kok / AYAR_ADI).exists() else "yazilim"
     if not (SABLON_KOKU / sablon).is_dir():
         raise YhHata(f"şablon yok: {sablon}")
     olusan: list[Path] = []

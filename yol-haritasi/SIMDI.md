@@ -1,28 +1,23 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %68 (124 / 182 yaprak) · güncellendi 2026-11-27T12:16:51+03:00
+yol-haritasi · %67 (127 / 189 yaprak) · güncellendi 2026-11-27T12:34:35+03:00
 
-▶ **[[Herkese açık sürüm#^yay-her-1d|YAY-HER-1d]]** Gizlilik denetimi: yayın paketinde proje adı, kişisel yol, e-posta, kullanıcı adı yok; denetim testi yayından önce çalışır · sırada
-  Yayın › Herkese açık sürüm › 1 › 1d
+▶ **[[Sinir ağı#^mot-ag-1a|MOT-AG-1a]]** Yayılım: ag.py bağ tablosu (olay → tüketici), ag.yay her yazma komutundan sonra; DEGISTIREN ve yerimi çağrıları tabloya; tüketici hatası uyarı (test) · sırada
+  Motor › Sinir ağı › 1 › 1a
 
 ## Sırada
 
-1. [[Herkese açık sürüm#^yay-her-1d|YAY-HER-1d]] Gizlilik denetimi: yayın paketinde proje adı, kişisel yol, e-posta, kullanıcı adı yok; denetim testi yayından önce çalışır
-2. [[Herkese açık sürüm#^yay-her-1e|YAY-HER-1e]] Çok platform başlatıcı: py -3.12 yerine py / python3 seçimi (hooks.json, kur_kullanici.py, SKILL.md); Linux ve macOS'ta çalışır
-3. [[Herkese açık sürüm#^yay-her-1g|YAY-HER-1g]] README TR / EN: ne işe yarar, kısa yollar, kurulum; plugin.json repository / homepage / author, marketplace owner (taslak docs/YAYIN-METNI.md)
-4. [[Herkese açık sürüm#^yay-her-1h|YAY-HER-1h]] CI: GitHub Actions unittest + ruff + mypy, Windows ve Ubuntu
-5. [[Herkese açık sürüm#^yay-her-1i|YAY-HER-1i]] Kaldırma ve güncelleme: kur_kullanici.py --kaldir; sürüm yükselince biçim göçü yolu
-6. [[Herkese açık sürüm#^yay-her-1k|YAY-HER-1k]] CHANGELOG ve sürüm düzeni (0.1.0 → etiketler)
-7. [[Başlangıç hattı 2#^mot-bas-13|MOT-BAS-13]] git.commitlenmemis Türkçe yolu sekizli kaçışla döndürüyor (core.quotePath): yarim / sahipsiz yanlış yol görür
-8. [[Başlangıç hattı 2#^mot-bas-14|MOT-BAS-14]] Sapma: JOURNAL / günlük olay satırları istek sayılmasın (quest3_kask'ta 64 yanlış 'iz yok')
-9. [[Başlangıç hattı 2#^mot-bas-15|MOT-BAS-15]] Kurulum şablonu 3B / donanım projesine uysun: kategoriler yazılım (UI / Backend), src dalı UI-SRC'ye düşüyor
-10. [[Başlangıç hattı 2#^mot-bas-16|MOT-BAS-16]] Ağaç: tek büyük src/ dalı (175 dosya) alt klasörlerine (ironman/, k16/, k17/ sürüm dalları) bölünsün
-
-## Kişi kararı bekliyor
-
-- [[Çekirdek#^mot-cek-3|MOT-CEK-3]] Başlangıç hattı 1. madde (1a–1p alt maddeleriyle) tek başına 10 KB; ağaç bozulmadan 8 KB altına inmiyor. Plan yürütücü bölündü (7 KB + 3 parça), kimlikler korundu (197, kayıp yok). Nasıl sürelim?
-- [[Çekirdek#^mot-cek-8|MOT-CEK-8]] MOT-CEK-8: Başlangıç hattı 1. madde (alt maddeleriyle 10 KB) bölünemiyor. A) 1a–1p'yi 'yh yeniden tasi' ile ayrı alana taşı (üst bağı kopar). B) Sınır istisnası tanı (10 KB kalsın). Hangisi?
+1. [[Sinir ağı#^mot-ag-1a|MOT-AG-1a]] Yayılım: ag.py bağ tablosu (olay → tüketici), ag.yay her yazma komutundan sonra; DEGISTIREN ve yerimi çağrıları tabloya; tüketici hatası uyarı (test)
+2. [[Sinir ağı#^mot-ag-1b|MOT-AG-1b]] Wikilink alanlar: sorun / karar / bulundu / kaynak değerleri [[…]]; ayrıştırıcı iki biçimi okur; yh yeniden bagla dönüştürür (test)
+3. [[Sinir ağı#^mot-ag-1c|MOT-AG-1c]] Geri bağ bloğu: sorun, karar, ders, fikir notlarında yh:baglar bloğu, iki yönlü; gövdeye dokunmaz (test)
+4. [[Sinir ağı#^mot-ag-1d|MOT-AG-1d]] Kapanış zinciri: bitti → sorun, üst, fikir ilerlemesi, kilometre, karar uygulandı, bulundu kaynağı; aynı soru tek cevapla kapanır (test)
+5. [[Sinir ağı#^mot-ag-1e|MOT-AG-1e]] Bayat durum: kos durum son çıkışı, devir, SIMDI kaynağın güncel hâline bakar (test)
+6. [[Sinir ağı#^mot-ag-1f|MOT-AG-1f]] Denetim: dogrula kopuk / tek yönlü / yetim bağ; yh ag durum ≤ 1 KB (test)
+7. [[Sinir ağı#^mot-ag-1g|MOT-AG-1g]] Uçtan uca: örnek kasada zincir, türetilmiş dosyalar güncel, dogrula temiz; bu kasada bagla kuru koşusu kişiye (test_uctan_uca)
+8. [[Herkese açık sürüm#^yay-her-1d|YAY-HER-1d]] Gizlilik denetimi: yayın paketinde proje adı, kişisel yol, e-posta, kullanıcı adı yok; denetim testi yayından önce çalışır
+9. [[Herkese açık sürüm#^yay-her-1e|YAY-HER-1e]] Çok platform başlatıcı: py -3.12 yerine py / python3 seçimi (hooks.json, kur_kullanici.py, SKILL.md); Linux ve macOS'ta çalışır
+10. [[Herkese açık sürüm#^yay-her-1g|YAY-HER-1g]] README TR / EN: ne işe yarar, kısa yollar, kurulum; plugin.json repository / homepage / author, marketplace owner (taslak docs/YAYIN-METNI.md)
 
 ## Kişi onayı bekliyor (kapı)
 
@@ -30,4 +25,4 @@ yol-haritasi · %68 (124 / 182 yaprak) · güncellendi 2026-11-27T12:16:51+03:00
 - [[Herkese açık sürüm#^yay-her-1a|YAY-HER-1a]] Ayrı GitHub reposu: claude-vscode kullanıcı düzeyi genel kurulum (proje bağımsız); önce özel, ikinci projede deneme, sonra açık (K-0007) · kapı: kişi (karar)
 - [[Herkese açık sürüm#^yay-her-1l|YAY-HER-1l]] Kilometre taşları: v0.1 özel yetenek reposu (ikinci projede deneme), v1.0 açık sürüm; maddeler bağlanır, Bitiş tahmini taşlara göre · kapı: kişi (karar)
 
-Biten / iptal yaprak: 129
+Biten / iptal yaprak: 132
