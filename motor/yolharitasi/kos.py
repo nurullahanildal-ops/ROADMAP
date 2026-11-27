@@ -840,6 +840,7 @@ def askiya_al(ayar: Ayar) -> list[str]:
     madde yeniden sorulmaz. Dönüş: askıya alınan kodlar."""
     from . import islem
     from .sira import bekleme_nedeni, kapi
+    from .suzgec import KAPI_SORUSU
 
     h = Harita.yukle(ayar)
     adaylar = []  # yürüyen `[/]` madde aday olamaz (kutu " " şart): askıya yalnız o korunur, öbürleri alınır
@@ -855,7 +856,7 @@ def askiya_al(ayar: Ayar) -> list[str]:
         islem.sorun(
             ayar,
             kimlik,
-            f"{m.kod} kişi onayı bekliyor ({neden}); verilirse maddeye `onay:: kisi` yazılır",
+            f"{m.kod} kişi onayı bekliyor ({neden}); {KAPI_SORUSU}",
             "karar",
             belirti=f"gözetimsiz koşu {neden} nedeniyle atladı",
         )
@@ -895,6 +896,7 @@ def sonraki(
     from . import suzgec
 
     suzgec.onden_uygula(ayar)  # MOT-KOS-34b: ön cevaplı kişi kapıları süzgeçten CEVAP alır, madde beklemeye düşmez
+    suzgec.kapi_cevabi_uygula(ayar)  # cevaplanmış kapı sorusu: onay cevabı `onay::` olur (eski takılı cevaplar da)
     h = Harita.yukle(ayar)
     from . import sorgu
 

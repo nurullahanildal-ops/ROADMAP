@@ -184,7 +184,42 @@ def cevap(ayar: Ayar, kimlik: str, cevap_metni: str, kapsam: str = "madde", konu
                     h = Harita.yukle(ayar)
         olay.yaz(ayar.durum_dizini, "cevap", id=m.id, karar=k.id, ayni=ayni or None)
         kodlar = [Harita.yukle(ayar).madde(i).kod for i in ayni]
-        return {"karar": k.id, "madde": m.kod, "kapanan_sorun": kapanan, "ayni_soru": kodlar}
+    kapi_cevabi_uygula(ayar, {m.id, *ayni})
+    return {"karar": k.id, "madde": m.kod, "kapanan_sorun": kapanan, "ayni_soru": kodlar}
+
+
+# Koşunun kişi kapısı sorusunun eki (kos.askiya_al); bu ekli soruya onay cevabı maddeye `onay::` yazar
+KAPI_SORUSU = "verilirse maddeye `onay:: kisi` yazılır"
+
+
+def kapi_cevabi_uygula(ayar: Ayar, kimlikler: set[str] | None = None) -> list[str]:
+    """Kişi kapısı sorusuna gelen onay cevabını maddeye `onay::` olarak yazar (kapı açılır). `cevap` yalnız `karar::`
+    yazıyordu: madde bir daha sorulmuyor ama kapı da açılmıyordu. Sürücü her madde öncesi de çağırır (eski takılı
+    cevaplar onarılır). Ret kapıyı açmaz. Uygulanan madde kodlarını döndürür."""
+    from .sira import kapi, onayli
+    from .yeniden import ayarla
+
+    son: dict[str, Karar] = {}
+    for k in kararlar(ayar):
+        if k.kaynak != "kisi" or k.kapsam != "madde" or not k.dugum or KAPI_SORUSU not in k.soru:
+            continue
+        if kimlikler is not None and k.dugum not in kimlikler:
+            continue
+        if k.dugum not in son or k.id > son[k.dugum].id:
+            son[k.dugum] = k
+    uygulanan: list[str] = []
+    for kimlik, k in son.items():
+        h = Harita.yukle(ayar)
+        m = h.maddeler.get(kimlik)
+        if m is None or m.kutu not in " /" or onayli(m) or not _onay_mi(k.cevap):
+            continue
+        neden = kapi(h, m, otomatik=True)
+        if not neden or not neden.startswith(("kapı: kişi", "kapı: korunan")):
+            continue
+        ayarla(ayar, m.id, "onay", f"kişi {k.tarih}: {k.cevap} ({k.id})", f"kapı cevabı {k.id}")
+        olay.yaz(ayar.durum_dizini, "kapi_onay", id=m.id, karar=k.id)
+        uygulanan.append(m.kod)
+    return uygulanan
 
 
 # Sistemin kendi yazdığı alanlar madde içeriği değişikliği sayılmaz (cevap / onay yazmak imzayı bozmasın)
