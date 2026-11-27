@@ -1,33 +1,37 @@
 <!doctype html>
 <html lang="tr"><head><meta charset="utf-8"><title>Harita</title>
 <style>
-body{font:14px system-ui,sans-serif;margin:12px;color:#222;background:#fff}
-@media(prefers-color-scheme:dark){body:not([data-tema=acik]){color:#ddd;background:#1e1e1e}}
-body[data-tema=koyu]{color:#ddd;background:#1e1e1e}body[data-tema=koyu] .cekmece{background:#252526;color:#ddd}
-body[data-tema=acik]{color:#222;background:#fff}body[data-tema=acik] .cekmece{background:#fff;color:#222}
-a{color:#0b62c4}body[data-tema=koyu] a{color:#7cb7ff}@media(prefers-color-scheme:dark){body:not([data-tema=acik]) a{color:#7cb7ff}}
+body{--yh-fg:var(--vscode-foreground,#222);--yh-bg:var(--vscode-editor-background,#fff);--yh-pan:var(--vscode-sideBar-background,#fff);--yh-link:var(--vscode-textLink-foreground,#0b62c4);--yh-kenar:var(--vscode-contrastBorder,#8886);
+font:var(--vscode-font-size,14px) var(--vscode-font-family,system-ui,sans-serif);margin:12px;color:var(--yh-fg);background:var(--yh-bg);overflow-wrap:anywhere}
+@media(prefers-color-scheme:dark){body:not([data-tema=acik]){--yh-fg:var(--vscode-foreground,#ddd);--yh-bg:var(--vscode-editor-background,#1e1e1e);--yh-pan:var(--vscode-sideBar-background,#252526);--yh-link:var(--vscode-textLink-foreground,#7cb7ff)}}
+body[data-tema=koyu]{--yh-fg:#ddd;--yh-bg:#1e1e1e;--yh-pan:#252526;--yh-link:#7cb7ff}
+body[data-tema=acik]{--yh-fg:#222;--yh-bg:#fff;--yh-pan:#fff;--yh-link:#0b62c4}
+body.vscode-light{color-scheme:light}body.vscode-dark{color-scheme:dark}
+body.vscode-high-contrast,body.vscode-high-contrast-light{--yh-kenar:var(--vscode-contrastBorder,currentColor)}
+body.vscode-high-contrast .cubuk,body.vscode-high-contrast-light .cubuk{border:1px solid var(--yh-kenar)}
+a{color:var(--yh-link)}button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,.ist:focus-visible{outline:1px solid var(--vscode-focusBorder,#0b62c4);outline-offset:2px}
+pre,code,img,svg,table{max-width:100%}pre{white-space:pre-wrap}
 .suzgec{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
 .d-x{color:#3a8}.d-\/{color:#e90}.d-\?{color:#59f}.d-\!{color:#e44}
-.kokpit{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px}
-.kutu{border:1px solid #8886;border-radius:6px;padding:8px 12px}
-.basla{grid-column:1/-1;border:2px solid #4a90d9;border-radius:6px;padding:8px 12px}.basla h3{margin:0 0 6px;font-size:14px}
+.kokpit{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:10px}
+.kutu{border:1px solid var(--yh-kenar);border-radius:6px;padding:8px 12px}
+.basla{grid-column:1/-1;border:2px solid var(--vscode-focusBorder,#4a90d9);border-radius:6px;padding:8px 12px}.basla h3{margin:0 0 6px;font-size:14px}
 .kutu h3{margin:0 0 6px;font-size:14px}.kutu ul{margin:0;padding-left:18px}
 .sonbak{border-left:3px solid #3a8;padding:4px 10px;margin:0 0 8px}.sade{opacity:.7}.soluk{opacity:.45}.cubuk{height:8px;background:#8884;border-radius:4px}.cubuk i{display:block;height:8px;background:#3a8;border-radius:4px}
-.yol{margin-top:14px}.serit{border:1px solid #8886;border-radius:6px;padding:6px 12px;margin-bottom:8px}.serit.biten{opacity:.75}
+.yol{margin-top:14px}.serit{border:1px solid var(--yh-kenar);border-radius:6px;padding:6px 12px;margin-bottom:8px}.serit.biten{opacity:.75}
 .serit summary{cursor:pointer;font-weight:600}.serit .cubuk{display:inline-block;width:120px;margin-left:8px;vertical-align:middle}
 .serit ul{margin:4px 0;padding-left:18px;list-style:none}.mad{all:unset;cursor:pointer}.mad:hover{text-decoration:underline}
 .mad.calisiyor{animation:yan 1s steps(2) infinite;font-weight:700}@keyframes yan{50%{opacity:.35}}
 .burada{background:#fc3;color:#000;border-radius:4px;padding:0 6px;font-size:12px}
-.cekmece{position:fixed;top:0;right:0;width:min(420px,90vw);height:100%;overflow:auto;box-sizing:border-box;padding:12px 16px;background:#fff;color:#222;border-left:1px solid #8886;box-shadow:-4px 0 12px #0003}
-@media(prefers-color-scheme:dark){body:not([data-tema=acik]) .cekmece{background:#252526;color:#ddd}}
+.cekmece{position:fixed;top:0;right:0;width:min(420px,90vw);height:100%;overflow:auto;box-sizing:border-box;padding:12px 16px;background:var(--yh-pan);color:var(--yh-fg);border-left:1px solid var(--yh-kenar);box-shadow:-4px 0 12px #0003}
 .metro h2{font-size:13px;letter-spacing:.12em;text-transform:uppercase;opacity:.7;margin:22px 0 8px}
-details.hat{border:1px solid #8886;border-radius:10px;margin:0 0 10px;overflow:hidden}details.hat.biten{opacity:.75}
-details.hat>summary{list-style:none;display:flex;gap:12px;align-items:center;padding:8px 14px;cursor:pointer}details.hat>summary::-webkit-details-marker{display:none}
+details.hat{border:1px solid var(--yh-kenar);border-radius:10px;margin:0 0 10px;overflow:hidden}details.hat.biten{opacity:.75}
+details.hat>summary{list-style:none;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:8px 14px;cursor:pointer}details.hat>summary::-webkit-details-marker{display:none}
 .metro .ad{font-weight:650;padding:3px 12px;border-radius:999px;color:#0b0f16}.metro .ilerleme{flex:none;width:140px;height:6px;border-radius:3px;background:#8884}.metro .ilerleme i{display:block;height:6px;border-radius:3px}
 .metro .sayi{opacity:.7;font-size:13px}.ray{position:relative;display:flex;overflow-x:auto;padding:34px 24px 16px}
 .ray::before{content:"";position:absolute;left:24px;right:24px;top:52px;height:6px;border-radius:3px;background:var(--renk)}
 .ist{position:relative;flex:none;width:168px;display:flex;flex-direction:column;align-items:center;cursor:pointer;text-align:center;padding:0 8px}
-.dur{position:relative;z-index:1;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;background:Canvas;border:4px solid var(--renk)}
+.dur{position:relative;z-index:1;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;background:var(--yh-bg);border:4px solid var(--renk)}
 .dur.x{background:var(--renk);color:#0b0f16}.dur.s{border-color:#ffb020;color:#ffb020}.dur.q{background:#3fa9ff;border-color:#3fa9ff;color:#04182b}.dur.u{background:#ff5d73;border-color:#ff5d73;color:#2b050b}.dur.i{opacity:.45;border-style:dashed}
 .etiket{margin-top:8px;font-size:13px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.tureme{font-style:italic;opacity:.85}.alt{margin-top:3px;font-size:11.5px;opacity:.7}
 .k{font-family:Consolas,monospace;font-size:11px;opacity:.6;display:none}body.kodlu .k{display:inline}
@@ -35,7 +39,8 @@ details.hat>summary{list-style:none;display:flex;gap:12px;align-items:center;pad
 .ik{display:inline-flex;width:18px;height:18px;border-radius:50%;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex:none;font-style:normal}
 .ik.x{background:#2bd576;color:#06210f}.ik.s{border:2px solid #ffb020;color:#ffb020}.ik.b{border:2px solid #5a6780}.ik.q{background:#3fa9ff;color:#04182b}.ik.u{background:#ff5d73;color:#2b050b}.ik.i{border:2px dashed #5a6780;opacity:.6}
 .cekmece li{display:flex;gap:10px;align-items:flex-start;padding:6px 0;list-style:none}.cekmece ul{padding:0}.cekmece .kapat{float:right;font-size:18px}
-.kodsec{font-size:13px;cursor:pointer}
+.kodsec{font-size:13px;cursor:pointer}.kokpit>*,.suzgec>*{min-width:0;max-width:100%}
+@media(max-width:480px){.metro .ilerleme{width:100%}.serit .cubuk{width:80px}.cekmece{width:100vw}}
 </style></head><body><div id="sonbak"></div><label class="kodsec"><input type="checkbox" class="kodsec"> Kodları göster</label><div id="suzgec"></div><div id="kok">Veri yok.</div><div id="yol"></div><div id="cekmece"></div>
 <script src="kokpit.js"></script>
 <script>
@@ -45,13 +50,44 @@ details.hat>summary{list-style:none;display:flex;gap:12px;align-items:center;pad
   var son = null;
   var vs = typeof acquireVsCodeApi === "function" ? acquireVsCodeApi() : null;
   var suz = { q: "", durum: "", dal: "" }, odak = false;
+  // Durum saklama (MOT-HRT-11): açık hatlar, Kodları göster, kaydırma; panel gizlenip açılınca vscode.setState ile döner.
+  var ds = (vs && vs.getState && vs.getState()) || {};
+  ds.acik = ds.acik || {};
+  function sakla() { if (vs && vs.setState) vs.setState(ds); }
+  function kodUygula() {
+    document.body.classList.toggle("kodlu", !!ds.kod);
+    var kc = document.querySelector("input.kodsec"); if (kc) kc.checked = !!ds.kod;
+  }
+  function hatUygula() {
+    Array.prototype.forEach.call(document.querySelectorAll("details.hat"), function (d) {
+      var k = d.getAttribute("data-hat");
+      if (Object.prototype.hasOwnProperty.call(ds.acik, k)) d.open = !!ds.acik[k];
+    });
+  }
+  var kaydirIlk = true;
+  function durumUygula() {
+    kodUygula(); hatUygula();
+    if (kaydirIlk) { kaydirIlk = false; if (ds.kaydir) window.scrollTo(0, ds.kaydir); }
+  }
+  document.addEventListener("toggle", function (e) {
+    var d = e.target;
+    if (d && d.classList && d.classList.contains("hat")) { ds.acik[d.getAttribute("data-hat")] = d.open; sakla(); }
+  }, true);
+  var kaydirZ = 0;
+  window.addEventListener("scroll", function () {
+    clearTimeout(kaydirZ);
+    kaydirZ = setTimeout(function () { ds.kaydir = window.scrollY || 0; sakla(); }, 150);
+  });
   function yolCiz() { document.getElementById("yol").innerHTML = window.metroHtml(son, suz); isaretle(); }
   function ciz(v) {
+    var y0 = window.scrollY || 0;
     son = v;
     document.getElementById("suzgec").innerHTML = window.suzgecHtml(v, suz);
     document.getElementById("kok").innerHTML = window.kokpitHtml(v);
     yolCiz();
     isaretle();
+    durumUygula();
+    if (!kaydirIlk && y0) window.scrollTo(0, y0);
   }
   var canliKod = "";
   function isaretle() {
@@ -92,7 +128,7 @@ details.hat>summary{list-style:none;display:flex;gap:12px;align-items:center;pad
     }
     var ist = t.closest ? t.closest(".ist") : null;
     if (ist) c.innerHTML = window.metroCekmeceHtml(son, ist.getAttribute("data-kod"));
-    else if (t.classList.contains("kodsec")) document.body.classList.toggle("kodlu", t.checked);
+    else if (t.classList.contains("kodsec")) { if (t.tagName !== "INPUT") return; ds.kod = !!t.checked; kodUygula(); sakla(); }
     else if (t.classList.contains("mad")) c.innerHTML = window.cekmeceHtml(son, t.getAttribute("data-kod"));
     else if (t.classList.contains("tema")) {
       var b = document.body, k = b.getAttribute("data-tema");

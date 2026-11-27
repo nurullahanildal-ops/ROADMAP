@@ -1772,3 +1772,11 @@
 {"zaman": "2026-11-27T23:06:32+03:00", "olay": "ilk_oturum_olcum", "oturum": "f8b26047-8670-4be2-adfb-27e6cdb076ba", "id": "mot-hrt-6", "token": 100234}
 {"zaman": "2026-11-27T23:07:40+03:00", "olay": "bitti", "id": "mot-hrt-7", "kanit": "test 612/612 OK; ruff+mypy temiz; yh ekle --sade zorunlu (ret+yönerge), dogrula sade eksik uyarısı, BÖL şablonu, gece commit ve devir kartı sade önde", "tur": ["test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
 {"zaman": "2026-11-27T23:07:47+03:00", "olay": "kos_kaydet", "id": "mot-hrt-7", "sonuc": "tamam", "ozet": "`islem.ekle`'nin kendisine zorunluluk koymadım. Kontrol yalnız `yh ekle` komutunda, çünkü hat, faz ve bosluk gibi iç akışlar onu sadesiz çağırıyor. Onlara zorun", "arac": 24, "token": 1014772}
+{"zaman": "2026-11-27T23:07:47+03:00", "olay": "kos_commit", "id": "mot-hrt-7", "sha": "12345a7", "dosya": 30}
+{"zaman": "2026-11-27T23:07:47+03:00", "olay": "kos_sur_tur", "id": "mot-hrt-7", "sonuc": "TAMAM"}
+{"zaman": "2026-11-27T23:07:47+03:00", "olay": "kos_sur_bitti", "neden": "motor kodu değişti: sürücü yeni süreçte yeniden başlıyor"}
+{"zaman": "2026-11-27T23:07:47+03:00", "olay": "kos_devret", "pid": 30996, "azami": 87}
+{"zaman": "2026-11-27T23:07:47+03:00", "olay": "kos_sur_basla"}
+{"zaman": "2026-11-27T23:07:47+03:00", "olay": "basla", "id": "mot-hrt-11", "zorla": null, "oturum": null}
+{"zaman": "2026-11-27T23:11:51+03:00", "olay": "bitti", "id": "mot-hrt-11", "kanit": "tests/test_harita_webview.py 6 test geçti (CSP default-src none + nonce, asWebviewUri/localResourceRoots, --vscode-* yedekli, setState açık hat/kod/kaydırma, dar panel kuralları); tam takım 618 test OK, ruff ve mypy temiz. Gerçek tarayıcıda 400 px görsel doğrulama yapılmadı (yalnız CSS kural denetimi)", "tur": ["test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-27T23:11:55+03:00", "olay": "kos_kaydet", "id": "mot-hrt-11", "sonuc": "tamam", "ozet": "Uyarı: bir ara yanlışlıkla `git stash` çalıştırdım. Hemen `git stash pop` ile geri aldım. Değişiklikler yerinde, kayıp yok.", "arac": 35, "token": 1545269}

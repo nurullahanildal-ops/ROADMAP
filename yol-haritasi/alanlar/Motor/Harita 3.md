@@ -53,7 +53,7 @@ kod: MOT-HRT
   - oncelik:: P1
   - sade:: Not dosyalarının adından ne için yazıldığı anlaşılır; kod bilmeyen de bulur
   - kaynak:: [[F-0012 Kendi harita VS Code panelinde kokpit + yol, yeni]]
-- [ ] **11** Webview eklenti kuralları: CSP ve nonce, tema değişkenleri, durum saklama, dar panel [id:: mot-hrt-11] ^mot-hrt-11
+- [x] **11** Webview eklenti kuralları: CSP ve nonce, tema değişkenleri, durum saklama, dar panel [id:: mot-hrt-11] ^mot-hrt-11
   - kabul:: webview HTML'i Content-Security-Policy (default-src 'none'; betik yalnız nonce; stil cspSource) taşır, yerel dosyalar asWebviewUri + localResourceRoots; renk ve yazı tipi --vscode-* değişkenleriyle (tarayıcı yedeğinde aynı değişkenlere geri dönüş değeri); body.vscode-light / vscode-dark / vscode-high-contrast doğru görünür; açık hatlar, Kodları göster, kaydırma vscode.setState ile saklanır; 400 px genişlikte yatay taşma yok; sahte vscode ile node testi
   - boyut:: M
   - efor:: sonnet-medium
@@ -61,3 +61,4 @@ kod: MOT-HRT
   - dosyalar:: eklenti/yh-harita/extension.js, eklenti/yh-harita/package.json, harita/harita.html, harita/kokpit.js, tests/test_harita_webview.py
   - sade:: Harita VS Code içinde güvenli çalışır, temaya uyar, açılınca yerini hatırlar
   - kaynak:: [[F-0012 Kendi harita VS Code panelinde kokpit + yol, yeni]]
+  - kanit:: tests/test_harita_webview.py 6 test geçti (CSP default-src none + nonce, asWebviewUri/localResourceRoots, --vscode-* yedekli, setState açık hat/kod/kaydırma, dar panel kuralları); tam takım 618 test OK, ruff ve mypy temiz. Gerçek tarayıcıda 400 px görsel doğrulama yapılmadı (yalnız CSS kural denetimi)

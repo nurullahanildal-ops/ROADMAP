@@ -7,7 +7,7 @@
    "y": 0,
    "width": 400,
    "height": 120,
-   "text": "# yol-haritasi\n██████████████████░░ %91\n233 / 254 iş bitti"
+   "text": "# yol-haritasi\n██████████████████░░ %92\n234 / 254 iş bitti"
   },
   {
    "id": "buradasin",
@@ -16,7 +16,7 @@
    "y": 0,
    "width": 400,
    "height": 120,
-   "text": "**Buradasın**\nHarita VS Code içinde güvenli çalışır, temaya uyar, açılınca yerini hatırlar",
+   "text": "**Buradasın**\nHaritada işin durumu işaretle değil kelimeyle yazar: tamamlanan, devam eden, yarım kalan",
    "color": "5"
   },
   {
@@ -35,7 +35,7 @@
    "y": 200,
    "width": 320,
    "height": 90,
-   "text": "## Diğer\n█████████░ %91 (233/254)",
+   "text": "## Diğer\n█████████░ %92 (234/254)",
    "color": "5"
   },
   {
@@ -155,8 +155,8 @@
    "y": 1604,
    "width": 320,
    "height": 118,
-   "text": "**Harita 3**\n███░░░░░░░ %33 (2/6)\nHarita VS Code içinde güvenli çalışır, temaya uyar, açılınc…",
-   "color": "5"
+   "text": "**Harita 3**\n█████░░░░░ %50 (3/6)\nVar olan bütün işlere kod bilmeyenin anlayacağı açıklama ya…",
+   "color": "3"
   },
   {
    "id": "d0a12",
@@ -165,7 +165,8 @@
    "y": 1742,
    "width": 320,
    "height": 118,
-   "text": "**Harita 4**\n░░░░░░░░░░ %0 (0/1)\nHaritada işin durumu işaretle değil kelimeyle yazar: tamaml…"
+   "text": "**Harita 4**\n░░░░░░░░░░ %0 (0/1)\nHaritada işin durumu işaretle değil kelimeyle yazar: tamaml…",
+   "color": "5"
   },
   {
    "id": "d0a13",
@@ -481,10 +482,10 @@
    "toSide": "top"
   },
   {
-   "id": "e-buradasin-d0a11",
+   "id": "e-buradasin-d0a12",
    "fromNode": "buradasin",
    "fromSide": "bottom",
-   "toNode": "d0a11",
+   "toNode": "d0a12",
    "toSide": "top",
    "color": "5"
   },

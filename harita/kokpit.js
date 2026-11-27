@@ -277,7 +277,7 @@ function metroHtml(veri, suz) {
       var ist = h.maddeler.filter(function (m) { return !m.ust || !kodlar[m.ust]; });
       var icinde = h.maddeler.some(function (m) { return m.kod === burada; });
       var tam = yaprak.length > 0 && biten === yaprak.length;
-      html += '<details class="hat' + (tam ? " biten" : "") + '" style="--renk:' + renk + '"' + (tam && !icinde && !suzuk ? "" : " open") + ">" +
+      html += '<details class="hat' + (tam ? " biten" : "") + '" data-hat="' + esc(h.ad) + '" style="--renk:' + renk + '"' + (tam && !icinde && !suzuk ? "" : " open") + ">" +
         '<summary><span class="ad" style="background:' + renk + '">' + esc(h.ad) + '</span><span class="ilerleme"><i style="width:' + yuzde +
         "%;background:" + renk + '"></i></span><span class="sayi">' + biten + " / " + yaprak.length + " iş · %" + yuzde + (tam ? " · tamamlandı" : "") +
         '</span></summary><div class="ray">' + ist.map(function (m) {

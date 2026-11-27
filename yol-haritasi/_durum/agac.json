@@ -138,7 +138,7 @@
    "y": 360,
    "duzey": 2,
    "kod": "",
-   "renk": "5"
+   "renk": "3"
   },
   {
    "id": "k0a12",
@@ -148,7 +148,7 @@
    "y": 360,
    "duzey": 2,
    "kod": "",
-   "renk": ""
+   "renk": "5"
   },
   {
    "id": "k0a13",
@@ -422,14 +422,14 @@
  "sunum": {
   "proje": {
    "ad": "yol-haritasi",
-   "biten": 233,
+   "biten": 234,
    "toplam": 254,
-   "yuzde": 91
+   "yuzde": 92
   },
   "simdi": {
-   "kod": "MOT-HRT-11",
-   "baslik": "Webview eklenti kuralları: CSP ve nonce, tema değişkenleri, durum saklama, dar panel",
-   "sade": "Harita VS Code içinde güvenli çalışır, temaya uyar, açılınca yerini hatırlar",
+   "kod": "MOT-HRT-12",
+   "baslik": "Durumlar yazıyla: süzgeç, renk anahtarı ve ayrıntıda sembol yerine Tamamlanan, Devam eden, Yarım kalan, Sırada",
+   "sade": "Haritada işin durumu işaretle değil kelimeyle yazar: tamamlanan, devam eden, yarım kalan",
    "kilometre": ""
   },
   "kilometreler": [],
@@ -2885,10 +2885,10 @@
       "kod": "MOT-HRT",
       "ad": "Harita 3",
       "not": "Harita 3.md",
-      "biten": 2,
+      "biten": 3,
       "toplam": 6,
-      "yuzde": 33,
-      "simdi": true,
+      "yuzde": 50,
+      "simdi": false,
       "maddeler": [
        {
         "kod": "MOT-HRT-6",
@@ -2978,14 +2978,14 @@
         "numara": "11",
         "baslik": "Webview eklenti kuralları: CSP ve nonce, tema değişkenleri, durum saklama, dar panel",
         "sade": "Harita VS Code içinde güvenli çalışır, temaya uyar, açılınca yerini hatırlar",
-        "durum": "bekliyor",
+        "durum": "bitti",
         "havuz": false,
         "kilometre": "",
         "bagimli": [],
-        "simdi": true,
-        "biten": 0,
+        "simdi": false,
+        "biten": 1,
         "toplam": 1,
-        "yuzde": 0,
+        "yuzde": 100,
         "alt": []
        }
       ]
@@ -2997,7 +2997,7 @@
       "biten": 0,
       "toplam": 1,
       "yuzde": 0,
-      "simdi": false,
+      "simdi": true,
       "maddeler": [
        {
         "kod": "MOT-HRT-12",
@@ -3009,7 +3009,7 @@
         "havuz": false,
         "kilometre": "",
         "bagimli": [],
-        "simdi": false,
+        "simdi": true,
         "biten": 0,
         "toplam": 1,
         "yuzde": 0,
@@ -5473,9 +5473,9 @@
       ]
      }
     ],
-    "biten": 233,
+    "biten": 234,
     "toplam": 254,
-    "yuzde": 91,
+    "yuzde": 92,
     "simdi": true
    }
   ]
