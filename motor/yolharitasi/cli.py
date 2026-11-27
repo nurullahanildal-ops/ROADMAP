@@ -972,7 +972,10 @@ def _calistir(a: argparse.Namespace, ayar: Ayar) -> int:
         r = islem.sorun(ayar, a.id, a.baslik, a.tur, a.cozum, a.alan, a.etiket, a.belirti, a.kanit, a.bekle)
         print(f"{r['sorun']} · {r['madde']}" + (f" · çözüm {r['cozum']} ({r.get('oncelik', 'P0')})" if r.get("cozum") else ""))
     elif a.komut == "kapat":
-        print(f"kapandı: {islem.kapat(ayar, a.sorun, a.not_, a.ders)}")
+        kapanan_id, kapanis_uyarilari = islem.kapat_uyarili(ayar, a.sorun, a.not_, a.ders)
+        print(f"kapandı: {kapanan_id}")
+        for u in kapanis_uyarilari:
+            print(f"uyarı: {u}")
     elif a.komut == "dogrula":
         bulgular = dogrula(ayar)
         if not bulgular:

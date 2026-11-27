@@ -1723,3 +1723,15 @@
 {"zaman": "2026-11-27T22:53:18+03:00", "olay": "basla", "id": "mot-bey-6c", "zorla": null, "oturum": null}
 {"zaman": "2026-11-27T22:55:31+03:00", "olay": "bitti", "id": "mot-bey-6c", "kanit": "test 597/597; ruff ve mypy temiz; kalip.surec_dersleri + kos paketinde 'süreç dersi' satırı en çok 2, taslak ve dosyalı ders girmez (tests/test_kalip.py)", "tur": ["test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
 {"zaman": "2026-11-27T22:55:35+03:00", "olay": "kos_kaydet", "id": "mot-bey-6c", "sonuc": "tamam", "ozet": "durum: bitti", "arac": 14, "token": 427877}
+{"zaman": "2026-11-27T22:55:36+03:00", "olay": "kos_commit", "id": "mot-bey-6c", "sha": "9107ba8", "dosya": 14}
+{"zaman": "2026-11-27T22:55:36+03:00", "olay": "kos_sur_tur", "id": "mot-bey-6c", "sonuc": "TAMAM"}
+{"zaman": "2026-11-27T22:55:36+03:00", "olay": "kos_sur_bitti", "neden": "motor kodu değişti: sürücü yeni süreçte yeniden başlıyor"}
+{"zaman": "2026-11-27T22:55:36+03:00", "olay": "kos_devret", "pid": 10752, "azami": 90}
+{"zaman": "2026-11-27T22:55:36+03:00", "olay": "kos_sur_basla"}
+{"zaman": "2026-11-27T22:55:36+03:00", "olay": "basla", "id": "mot-bey-6d", "zorla": null, "oturum": null}
+{"zaman": "2026-11-27T22:56:40+03:00", "olay": "ekle", "id": "mot-hrt-6", "ust": null, "bulundu": null}
+{"zaman": "2026-11-27T22:56:40+03:00", "olay": "ekle", "id": "mot-hrt-7", "ust": null, "bulundu": null}
+{"zaman": "2026-11-27T22:56:41+03:00", "olay": "ekle", "id": "mot-hrt-8", "ust": null, "bulundu": null}
+{"zaman": "2026-11-27T22:56:41+03:00", "olay": "ekle", "id": "mot-kos-33", "ust": null, "bulundu": null}
+{"zaman": "2026-11-27T22:57:33+03:00", "olay": "bitti", "id": "mot-bey-6d", "kanit": "test: 601 test OK (yeni tests/test_sorun_ders_uyari.py 4 test); ruff temiz; mypy 61 dosya temiz. islem.kapat_uyarili: dersiz kapanışta uyarı, aynı tür 2. kez kapanınca ders önerisi, engellemez", "tur": ["test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-27T22:57:37+03:00", "olay": "kos_kaydet", "id": "mot-bey-6d", "sonuc": "tamam", "ozet": "durum: bitti", "arac": 9, "token": 244133}

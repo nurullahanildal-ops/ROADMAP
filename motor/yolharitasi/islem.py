@@ -565,15 +565,30 @@ def _cozum_bitti(ayar: Ayar, kimlik: str) -> dict[str, Any]:
     for s in h.sorunlar.values():
         if s.durum == "acik" and s.cozum == kimlik:
             try:
-                _sorun_kapat(ayar, h, s, not_=f"çözüm maddesi bitti: {kimlik}", ders="")
+                uyarilar = _sorun_kapat(ayar, h, s, not_=f"çözüm maddesi bitti: {kimlik}", ders="")
                 sonuc.setdefault("kapanan_sorun", []).append(s.id)
+                sonuc.setdefault("uyari", []).extend(uyarilar)
             except YhHata as e:
                 sonuc.setdefault("uyari", []).append(str(e))
             h = _yukle(ayar)
     return sonuc
 
 
-def _sorun_kapat(ayar: Ayar, h: Harita, s: Sorun, not_: str, ders: str) -> None:
+def _ders_uyarilari(h: Harita, s: Sorun, ders: str) -> list[str]:
+    """Dersiz kapanışta uyarı; aynı tür 2. kez kapanıyorsa ders önerisi (MOT-BEY-6d). Engellemez."""
+    if ders:
+        return []
+    uyarilar = [f"{s.id}: ders yazılmadan kapandı; ders gerekiyorsa: yh ders ekle, sonra yh kapat ile bağla"]
+    onceki = [x.id for x in h.sorunlar.values() if x is not s and x.durum == "kapali" and x.tur == s.tur]
+    if onceki:
+        uyarilar.append(
+            f"{s.id}: '{s.tur}' türü {len(onceki) + 1}. kez kapanıyor (önceki: {', '.join(onceki[:3])}); "
+            "tekrar eden sorun ders olmalı: yh ders ekle"
+        )
+    return uyarilar
+
+
+def _sorun_kapat(ayar: Ayar, h: Harita, s: Sorun, not_: str, ders: str) -> list[str]:
     if s.etiket and not ders:
         ayni = [x.id for x in h.sorunlar.values() if x is not s and x.etiket == s.etiket]
         if ayni:
@@ -597,9 +612,14 @@ def _sorun_kapat(ayar: Ayar, h: Harita, s: Sorun, not_: str, ders: str) -> None:
         if not acik_baska:
             _kutu(ayar, m.id, " ")
     _olay(ayar, "sorun_kapandi", sorun=s.id, id=s.madde, not_=not_ or None, ders=ders or None)
+    return _ders_uyarilari(h, s, ders)
 
 
 def kapat(ayar: Ayar, sorun_id: str, not_: str = "", ders: str = "") -> str:
+    return kapat_uyarili(ayar, sorun_id, not_, ders)[0]
+
+
+def kapat_uyarili(ayar: Ayar, sorun_id: str, not_: str = "", ders: str = "") -> tuple[str, list[str]]:
     with olay.Kilit(ayar.durum_dizini):
         h = _yukle(ayar)
         s = h.sorunlar.get(sorun_id.upper())
@@ -609,5 +629,4 @@ def kapat(ayar: Ayar, sorun_id: str, not_: str = "", ders: str = "") -> str:
             raise YhHata(f"{s.id} zaten {s.durum}")
         if s.cozum and not h.bitmis(s.cozum):
             raise YhHata(f"{s.id} çözüm maddesi bitmedi: {s.cozum}")
-        _sorun_kapat(ayar, h, s, not_, ders)
-        return s.id
+        return s.id, _sorun_kapat(ayar, h, s, not_, ders)

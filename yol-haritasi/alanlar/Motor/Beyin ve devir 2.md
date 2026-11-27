@@ -24,10 +24,11 @@ kod: MOT-BEY
     - sade:: Dosyayla ilgili olmayan dersler de her işe hatırlatılır
     - efor:: sonnet-medium
     - kanit:: test 597/597; ruff ve mypy temiz; kalip.surec_dersleri + kos paketinde 'süreç dersi' satırı en çok 2, taslak ve dosyalı ders girmez (tests/test_kalip.py)
-  - [ ] **6d** Sorun kapanışında ders: dersiz kapanışta uyarı; aynı tür 2. kez kapanıyorsa ders önerisi; engellemez (test) [id:: mot-bey-6d] ^mot-bey-6d
+  - [x] **6d** Sorun kapanışında ders: dersiz kapanışta uyarı; aynı tür 2. kez kapanıyorsa ders önerisi; engellemez (test) [id:: mot-bey-6d] ^mot-bey-6d
     - kaynak:: [[F-0013 Hatadan derse otomatik tekrar eden ret ders olur,]]
     - sade:: Sorun kapanırken ders gerekip gerekmediği sorulur
     - efor:: sonnet-medium
+    - kanit:: test: 601 test OK (yeni tests/test_sorun_ders_uyari.py 4 test); ruff temiz; mypy 61 dosya temiz. islem.kapat_uyarili: dersiz kapanışta uyarı, aynı tür 2. kez kapanınca ders önerisi, engellemez
   - [ ] **6e** Harita verisi ve geçmiş: tekrar eden kalıplar harita verisine girer; günlükteki 36 ret bir kez taranır, kuru koşu kişiye (test) [id:: mot-bey-6e] [dependsOn:: mot-hrt-1b] ^mot-bey-6e
     - kaynak:: [[F-0013 Hatadan derse otomatik tekrar eden ret ders olur,]]
     - sade:: Haritada tekrar eden hatalar sayısıyla görünür, eski hatalar da taranır

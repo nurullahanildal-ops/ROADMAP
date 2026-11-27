@@ -7,7 +7,7 @@
    "y": 0,
    "width": 400,
    "height": 120,
-   "text": "# yol-haritasi\n███████████████████░ %93\n230 / 246 iş bitti"
+   "text": "# yol-haritasi\n██████████████████░░ %92\n231 / 250 iş bitti"
   },
   {
    "id": "buradasin",
@@ -16,7 +16,7 @@
    "y": 0,
    "width": 400,
    "height": 120,
-   "text": "**Buradasın**\nSorun kapanırken ders gerekip gerekmediği sorulur",
+   "text": "**Buradasın**\nHarita metro gibi çizilir; her durakta o işin ne için yapıldığı Türkçe yazar",
    "color": "5"
   },
   {
@@ -35,7 +35,7 @@
    "y": 200,
    "width": 320,
    "height": 90,
-   "text": "## Diğer\n█████████░ %93 (230/246)",
+   "text": "## Diğer\n█████████░ %92 (231/250)",
    "color": "5"
   },
   {
@@ -95,8 +95,8 @@
    "y": 880,
    "width": 320,
    "height": 118,
-   "text": "**Beyin ve devir 2**\n██████░░░░ %60 (3/5)\nAynı hata tekrar edince ders yazılır ve sonraki işe hatırla…",
-   "color": "5"
+   "text": "**Beyin ve devir 2**\n████████░░ %80 (4/5)\nAynı hata tekrar edince ders yazılır ve sonraki işe hatırla…",
+   "color": "3"
   },
   {
    "id": "d0a6",
@@ -154,14 +154,15 @@
    "x": 0,
    "y": 1604,
    "width": 320,
-   "height": 92,
-   "text": "**Harita 3**\n░░░░░░░░░░ %0 (0/0)"
+   "height": 118,
+   "text": "**Harita 3**\n░░░░░░░░░░ %0 (0/3)\nHarita metro gibi çizilir; her durakta o işin ne için yapıl…",
+   "color": "5"
   },
   {
    "id": "d0a12",
    "type": "text",
    "x": 0,
-   "y": 1716,
+   "y": 1742,
    "width": 320,
    "height": 92,
    "text": "**Plan yürütücü**\n██████████ %100 (14/14)",
@@ -171,7 +172,7 @@
    "id": "d0a13",
    "type": "text",
    "x": 0,
-   "y": 1828,
+   "y": 1854,
    "width": 320,
    "height": 92,
    "text": "**Plan yürütücü 2**\n██████████ %100 (10/10)",
@@ -181,7 +182,7 @@
    "id": "d0a14",
    "type": "text",
    "x": 0,
-   "y": 1940,
+   "y": 1966,
    "width": 320,
    "height": 92,
    "text": "**Plan yürütücü 3**\n██████████ %100 (15/15)",
@@ -191,7 +192,7 @@
    "id": "d0a15",
    "type": "text",
    "x": 0,
-   "y": 2052,
+   "y": 2078,
    "width": 320,
    "height": 92,
    "text": "**Plan yürütücü 4**\n██████████ %100 (8/8)",
@@ -201,7 +202,7 @@
    "id": "d0a16",
    "type": "text",
    "x": 0,
-   "y": 2164,
+   "y": 2190,
    "width": 320,
    "height": 118,
    "text": "**Plan yürütücü 5**\n███████░░░ %66 (8/12)\nGece işi sürerken de sohbetten yazılabilir, yazılar karışmaz",
@@ -211,67 +212,76 @@
    "id": "d0a17",
    "type": "text",
    "x": 0,
-   "y": 2302,
+   "y": 2328,
+   "width": 320,
+   "height": 118,
+   "text": "**Plan yürütücü 6**\n░░░░░░░░░░ %0 (0/1)\nGece sürücüsü çalışırken bile projenin dışındaki geçici dos…"
+  },
+  {
+   "id": "d0a18",
+   "type": "text",
+   "x": 0,
+   "y": 2466,
    "width": 320,
    "height": 92,
    "text": "**Sinir ağı**\n██████████ %100 (7/7)",
    "color": "4"
   },
   {
-   "id": "d0a18",
+   "id": "d0a19",
    "type": "text",
    "x": 0,
-   "y": 2414,
+   "y": 2578,
    "width": 320,
    "height": 92,
    "text": "**Sorgu**\n██████████ %100 (8/8)",
    "color": "4"
   },
   {
-   "id": "d0a19",
+   "id": "d0a20",
    "type": "text",
    "x": 0,
-   "y": 2526,
+   "y": 2690,
    "width": 320,
    "height": 92,
    "text": "**Çekirdek**\n██████████ %100 (11/11)",
    "color": "4"
   },
   {
-   "id": "d0a20",
+   "id": "d0a21",
    "type": "text",
    "x": 0,
-   "y": 2638,
+   "y": 2802,
    "width": 320,
    "height": 92,
    "text": "**Eklenti ve kurulum**\n██████████ %100 (15/15)",
    "color": "4"
   },
   {
-   "id": "d0a21",
+   "id": "d0a22",
    "type": "text",
    "x": 0,
-   "y": 2750,
+   "y": 2914,
    "width": 320,
    "height": 118,
    "text": "**Herkese açık sürüm**\n██░░░░░░░░ %18 (2/11)\nY9 Herkese açık sürüm (README TR / EN, lisans) + ikinci pro…",
    "color": "3"
   },
   {
-   "id": "d0a22",
+   "id": "d0a23",
    "type": "text",
    "x": 0,
-   "y": 2888,
+   "y": 3052,
    "width": 320,
    "height": 92,
    "text": "**Herkese açık sürüm 2**\n██████████ %100 (9/9)",
    "color": "4"
   },
   {
-   "id": "d0a23",
+   "id": "d0a24",
    "type": "text",
    "x": 0,
-   "y": 3000,
+   "y": 3164,
    "width": 320,
    "height": 92,
    "text": "**Herkese açık sürüm 3**\n██████████ %100 (4/4)",
@@ -448,10 +458,17 @@
    "toSide": "top"
   },
   {
-   "id": "e-buradasin-d0a5",
+   "id": "e-d0a23-d0a24",
+   "fromNode": "d0a23",
+   "fromSide": "bottom",
+   "toNode": "d0a24",
+   "toSide": "top"
+  },
+  {
+   "id": "e-buradasin-d0a11",
    "fromNode": "buradasin",
    "fromSide": "bottom",
-   "toNode": "d0a5",
+   "toNode": "d0a11",
    "toSide": "top",
    "color": "5"
   },
@@ -492,19 +509,19 @@
    "color": "#888888"
   },
   {
-   "id": "b-d0a2-d0a18",
+   "id": "b-d0a2-d0a19",
    "fromNode": "d0a2",
    "fromSide": "right",
-   "toNode": "d0a18",
+   "toNode": "d0a19",
    "toSide": "left",
    "label": "bekler",
    "color": "#888888"
   },
   {
-   "id": "b-d0a4-d0a19",
+   "id": "b-d0a4-d0a20",
    "fromNode": "d0a4",
    "fromSide": "right",
-   "toNode": "d0a19",
+   "toNode": "d0a20",
    "toSide": "left",
    "label": "bekler",
    "color": "#888888"
@@ -564,8 +581,8 @@
    "color": "#888888"
   },
   {
-   "id": "b-d0a20-d0a6",
-   "fromNode": "d0a20",
+   "id": "b-d0a21-d0a6",
+   "fromNode": "d0a21",
    "fromSide": "right",
    "toNode": "d0a6",
    "toSide": "left",
@@ -573,8 +590,8 @@
    "color": "#888888"
   },
   {
-   "id": "b-d0a21-d0a0",
-   "fromNode": "d0a21",
+   "id": "b-d0a22-d0a0",
+   "fromNode": "d0a22",
    "fromSide": "right",
    "toNode": "d0a0",
    "toSide": "left",
@@ -582,8 +599,8 @@
    "color": "#888888"
   },
   {
-   "id": "b-d0a21-d0a10",
-   "fromNode": "d0a21",
+   "id": "b-d0a22-d0a10",
+   "fromNode": "d0a22",
    "fromSide": "right",
    "toNode": "d0a10",
    "toSide": "left",
@@ -591,19 +608,10 @@
    "color": "#888888"
   },
   {
-   "id": "b-d0a21-d0a23",
-   "fromNode": "d0a21",
-   "fromSide": "right",
-   "toNode": "d0a23",
-   "toSide": "left",
-   "label": "bekler",
-   "color": "#888888"
-  },
-  {
-   "id": "b-d0a22-d0a21",
+   "id": "b-d0a22-d0a24",
    "fromNode": "d0a22",
    "fromSide": "right",
-   "toNode": "d0a21",
+   "toNode": "d0a24",
    "toSide": "left",
    "label": "bekler",
    "color": "#888888"
@@ -613,6 +621,15 @@
    "fromNode": "d0a23",
    "fromSide": "right",
    "toNode": "d0a22",
+   "toSide": "left",
+   "label": "bekler",
+   "color": "#888888"
+  },
+  {
+   "id": "b-d0a24-d0a23",
+   "fromNode": "d0a24",
+   "fromSide": "right",
+   "toNode": "d0a23",
    "toSide": "left",
    "label": "bekler",
    "color": "#888888"
