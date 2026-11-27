@@ -34,10 +34,11 @@ kod: MOT-HRT
     - sade:: Sorunlar, hatalar ve bitişe ne kaldığı kartta durur.
     - efor:: sonnet-medium
     - kanit:: harita/kokpit.js bitis(): SVG bitiş halkası (progressbar, yüzde 0-100 sınırlı) + kilometre noktaları (tam/yolda/boş); harita.html halka ve nokta CSS; sorunlar ve hatalar (ret, ders) kartları mevcut, testli; tests/test_harita_kokpit.py yeni test_bitis_halkasi_ve_noktalar; 691 test OK, ruff+mypy temiz
-  - [ ] **13f** Sağ ayrıntı paneli: kabul tik listesi, kanıt, karar / ders, VS Code'da aç, geçmiş [id:: mot-hrt-13f] [dependsOn:: mot-hrt-13b] ^mot-hrt-13f
+  - [x] **13f** Sağ ayrıntı paneli: kabul tik listesi, kanıt, karar / ders, VS Code'da aç, geçmiş [id:: mot-hrt-13f] [dependsOn:: mot-hrt-13b] ^mot-hrt-13f
     - kaynak:: [[F-0015 Harita paneli görseldeki pano düzeninde üst şerit, altı kart]]
     - sade:: Bir işe tıklayınca bütün ayrıntısı sağda açılır.
     - efor:: sonnet-medium
+    - kanit:: harita/kokpit.js cekmeceHtml: kabul ; ile bölünüp tik listesi (madde bitmişse tikli), kanıt/onay, bağımlı, karar/sorun/ders geçmiş satırı (tıkla aç), VS Code'da aç düğmesi; harita.html .tikli/.vsac CSS; tests/test_harita_yol.py yeni test_cekmece_kabul_tik_ve_vscode; 726 test OK, ruff+mypy temiz
   - [ ] **13g** Alt şerit: 7 günlük özet, son kararlar, gece raporu ve limit halkaları [id:: mot-hrt-13g] [dependsOn:: mot-hrt-13b] ^mot-hrt-13g
     - kaynak:: [[F-0015 Harita paneli görseldeki pano düzeninde üst şerit, altı kart]]
     - sade:: Altta son hafta, kararlar ve gece koşusunun özeti durur.

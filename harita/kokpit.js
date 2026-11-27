@@ -419,15 +419,24 @@ function cekmeceHtml(veri, kodu) {
   var a = (v.ayrinti || {})[kodu] || {};
   var g = "<h3>" + kodDuz(m) + "</h3>";
   g += '<p class="sade">' + esc(m.alan) + " · durum " + esc(DURUM[durumAnahtar(m)] || "") + " " + esc(durumAdi(m)) + (m.ust ? " · üst " + esc(m.ust) : "") + "</p>";
-  [["kabul", "Kabul"], ["kanit", "Kanıt"], ["onay", "Onay (kim, ne zaman, hangi sözle)"]].forEach(function (x) {
+  if (a.kabul) { // Kabul tik listesi (MOT-HRT-13f): ";" ile bölünür; madde bitmişse hepsi tikli
+    var bitti = m.durum === "x", ogeler = String(a.kabul).split(/\s*;\s*/).filter(Boolean);
+    g += '<div class="kabul"><b>Kabul:</b><ul class="tikli">' + ogeler.map(function (o) {
+      return '<li><input type="checkbox" disabled' + (bitti ? " checked" : "") + "> " + esc(o) + "</li>";
+    }).join("") + "</ul></div>";
+  }
+  [["kanit", "Kanıt"], ["onay", "Onay (kim, ne zaman, hangi sözle)"]].forEach(function (x) {
     if (a[x[0]]) g += "<p><b>" + x[1] + ":</b> " + esc(a[x[0]]) + "</p>";
   });
   var TUR = { kararlar: "karar", sorunlar: "sorun", dersler: "ders" };
-  [["bagimli", "Bağımlı"], ["kararlar", "Kararlar"], ["sorunlar", "Sorunlar"], ["dersler", "Dersler"]].forEach(function (x) {
-    if (a[x[0]] && a[x[0]].length) g += "<p><b>" + x[1] + ":</b> " + a[x[0]].map(function (r) {
-      return TUR[x[0]] ? ac(TUR[x[0]], r, esc(r)) : esc(r);
-    }).join(", ") + "</p>";
+  [["bagimli", "Bağımlı"]].forEach(function (x) {
+    if (a[x[0]] && a[x[0]].length) g += "<p><b>" + x[1] + ":</b> " + a[x[0]].map(esc).join(", ") + "</p>";
   });
+  var gec = [["kararlar", "Karar"], ["sorunlar", "Sorun"], ["dersler", "Ders"]].filter(function (x) { return a[x[0]] && a[x[0]].length; });
+  if (gec.length) g += '<div class="gecmis"><b>Karar / ders / geçmiş:</b><ul>' + gec.map(function (x) {
+    return "<li>" + x[1] + ": " + a[x[0]].map(function (r) { return ac(TUR[x[0]], r, esc(r)); }).join(", ") + "</li>";
+  }).join("") + "</ul></div>";
+  g += '<p>' + ac("madde", m.kod, "VS Code'da aç").replace('class="ac"', 'class="ac vsac"') + "</p>";
   if (!Object.keys(a).length) g += '<p class="sade">Ek ayrıntı yok.</p>';
   return '<aside class="cekmece">' + g + '<button type="button" class="kapat">Kapat</button></aside>';
 }
