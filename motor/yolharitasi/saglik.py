@@ -69,7 +69,8 @@ def kaynak_kaymasi(ayar: Ayar, h: Harita) -> tuple[list[str], list[str]]:
                 if anahtar in gecmis and gecmis[anahtar] != b["karma"]:
                     kayan.append(f"{m.kod}: {bag}")
                 gecmis.setdefault(anahtar, b["karma"])
-    _yaz_json(gecmis_yol, gecmis)
+    if not ayar.salt_okuma:
+        _yaz_json(gecmis_yol, gecmis)
     return kayan, kirik
 
 
@@ -140,7 +141,8 @@ def saglik(ayar: Ayar, cift: bool = False) -> list[str]:
                 st.append(f"etki: biten {m.kod} dosyası son commit'te değişti — yeniden doğrula")
     if cift:
         st += cift_kural(ayar)
-    olay.yaz(ayar.durum_dizini, "saglik", uyari=len(st))
+    if not ayar.salt_okuma:
+        olay.yaz(ayar.durum_dizini, "saglik", uyari=len(st))
     return st
 
 

@@ -241,7 +241,8 @@ def belge_dizini(ayar: Ayar) -> dict[str, Any]:
             continue
         yenilenen += 1
         yeni[g] = {"karma": k, "bolumler": bolumler(ham.decode("utf-8", errors="replace"))}
-    _yaz_json(yol, {"zaman": olay.simdi(), "dosyalar": yeni})
+    if not ayar.salt_okuma:
+        _yaz_json(yol, {"zaman": olay.simdi(), "dosyalar": yeni})
     return {"dosyalar": yeni, "yenilenen": yenilenen}
 
 

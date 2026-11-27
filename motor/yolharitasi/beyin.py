@@ -141,7 +141,7 @@ def kaldigimiz_yer(ayar: Ayar, h: Harita, arg: str, dogrula: bool = False, imlec
         if src := m.deger("kaynak"):
             st.append(f"- plan: {src[:100]}")
         bos = not any(x.kutu == "/" and x.yaprak for x in h.maddeler.values())
-        if m.yaprak and m.kutu == " " and imlece_al and bos and bekleme_nedeni(h, m) is None:
+        if m.yaprak and m.kutu == " " and imlece_al and not ayar.salt_okuma and bos and bekleme_nedeni(h, m) is None:
             from .islem import basla
 
             basla(ayar, m.id)

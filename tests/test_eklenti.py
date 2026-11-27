@@ -265,3 +265,29 @@ class EklentiDosyalariTesti(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SaltOkumaTesti(KasaTesti):
+    """MOT-CEK-6: başka projede saglik / sor kaldigimiz_yer durum, önbellek ve imleç yazmaz."""
+
+    def test_saglik_yazmaz(self) -> None:
+        ayar = self.ayar
+        ayar.salt_okuma = True
+        once = agac(self.kok)
+        saglik.saglik(ayar)
+        self.assertEqual(once, agac(self.kok))
+
+    def test_kaldigimiz_yer_imlece_almaz(self) -> None:
+        ayar = self.ayar
+        ayar.salt_okuma = True
+        once = agac(self.kok)
+        beyin.sor(ayar, "kaldigimiz_yer")
+        self.assertEqual(once, agac(self.kok))
+
+    def test_baska_proje_kok_salt_okuma(self) -> None:
+        from yolharitasi import ayar as ayar_modulu
+
+        with mock.patch.dict(os.environ, {"YH_KOK": str(self.kok)}), mock.patch("pathlib.Path.cwd", return_value=KOK / "tests"):
+            self.assertTrue(ayar_modulu.yukle().salt_okuma)
+        with mock.patch.dict(os.environ, {"YH_KOK": str(KOK)}), mock.patch("pathlib.Path.cwd", return_value=KOK / "tests"):
+            self.assertFalse(ayar_modulu.yukle().salt_okuma)

@@ -52,6 +52,7 @@ def gecici_ayar(kok: Path) -> Ayar:
         bitti_komut={},
         zaman_asimi=900,
         ham={"onbellek": {"yer": str(kullanici_onbellegi(kok))}},
+        salt_okuma=True,
     )
 
 

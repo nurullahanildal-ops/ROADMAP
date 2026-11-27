@@ -41,6 +41,7 @@ class Ayar:
     zaman_asimi: int
     efor: dict[str, Any] = field(default_factory=dict)
     ham: dict[str, Any] = field(default_factory=dict)
+    salt_okuma: bool = False  # okuma komutları durum / önbellek / imleç yazmaz (başka proje, YH_SALT_OKUMA)
 
     @property
     def durum_dizini(self) -> Path:
@@ -113,6 +114,18 @@ def _liste(d: dict[str, Any], ad: str, varsayilan: list[str] | None = None) -> l
     return [str(x) for x in v]
 
 
+def _salt_okuma(kok: Path) -> bool:
+    """`YH_SALT_OKUMA=1`, ya da `YH_KOK` çalışma dizininin projesinden başka bir projeyi gösteriyorsa: salt okuma."""
+    if os.environ.get("YH_SALT_OKUMA", "").strip().lower() in ("1", "true", "evet"):
+        return True
+    if not os.environ.get("YH_KOK"):
+        return False
+    try:
+        return kok_bul(Path.cwd()) != kok
+    except YhHata:
+        return True
+
+
 def yukle(kok: Path | None = None) -> Ayar:
     if kok is None:
         ortam = os.environ.get("YH_KOK")
@@ -161,4 +174,5 @@ def yukle(kok: Path | None = None) -> Ayar:
         zaman_asimi=int(bitti.get("zaman_asimi", 900)),
         efor=dict(ham.get("efor", sablon.get("efor", {}))),
         ham=ham,
+        salt_okuma=_salt_okuma(kok),
     )

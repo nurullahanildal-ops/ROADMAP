@@ -33,8 +33,9 @@ Amaç: motorun çekirdeği (TASARIM §16 Y1).
 - [x] **5** Kanıtta başka depo commit'i: repo@sha biçimi (ör. RoadMapSkill@8b1326c, ikinci-proje@5f05105); şimdi her SHA yalnız bu depoda aranıyor [id:: mot-cek-5] ^mot-cek-5
   - bulundu:: yay-her-3
   - kanit:: test 266/266; dosya: motor/yolharitasi/kanit.py; ruff+mypy temiz
-- [ ] **6** Okuma komutları başka projede durum yazmasın: saglik / sor kaldigimiz_yer imleç (basla) ve harita üretimi yapıyor; keşif ve okuma kipinde salt okuma [id:: mot-cek-6] ^mot-cek-6
+- [x] **6** Okuma komutları başka projede durum yazmasın: saglik / sor kaldigimiz_yer imleç (basla) ve harita üretimi yapıyor; keşif ve okuma kipinde salt okuma [id:: mot-cek-6] ^mot-cek-6
   - bulundu:: yay-her-3
+  - kanit:: test 269/269; SaltOkumaTesti 3 yeni; ruff, mypy temiz
 - [ ] **7** Kararsız test avı: ilk koşuda 265 testten 1'i error verdi, tekrar koşularda temiz; hangi test olduğu yakalanmadı [id:: mot-cek-7] ^mot-cek-7
   - bulundu:: mot-cek-2
 - [ ] **8** Başlangıç hattı 1. madde (alt maddeleriyle 10 KB) bölünemiyor: ya 1a–1p yh yeniden tasi ile ayrı alana (üst bağı kopar) ya sınır istisnası; kişi karar verir [id:: mot-cek-8] ^mot-cek-8
