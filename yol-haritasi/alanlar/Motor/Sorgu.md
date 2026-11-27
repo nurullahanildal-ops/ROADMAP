@@ -21,8 +21,9 @@ Amaç: Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala: motor ta
   - [x] **1d** Yarım proje modu: 2d sonrası sorgu MOT-BAS-10'un 3 sorusunu çalıştırır; 2e ondan sonra [id:: mot-srg-1d] ^mot-srg-1d
     - kaynak:: [[F-0009 yh-sorgula yanlış kararı kod yazılmadan yakala]]
     - kanit:: sorgu_yarim.py: 'yh sorgula yarim' 2d ağacından (yarim_agac olayı) sonra mimari+backend+yapı sorularını çalıştırır, bulgular mercek yarim, kanıtsız düşer, yeniden koşu yarım bulguları yeniler, ağaç yoksa çalışmaz; tests/test_sorgu_yarim.py 4/4; tam takım 469 OK; ruff+mypy temiz
-  - [ ] **1e** Düzeltme: mekanik yama; anlam en çok 5 soru (Etki × Belirsizlik, önerili); yerine:: karar; bulundu:: madde; kisi:: karar (test) [id:: mot-srg-1e] ^mot-srg-1e
+  - [x] **1e** Düzeltme: mekanik yama; anlam en çok 5 soru (Etki × Belirsizlik, önerili); yerine:: karar; bulundu:: madde; kisi:: karar (test) [id:: mot-srg-1e] ^mot-srg-1e
     - kaynak:: [[F-0009 yh-sorgula yanlış kararı kod yazılmadan yakala]]
+    - kanit:: sorgu_uygula.py: G mekanik yama (bozuk bağ silinir), anlam en çok 5 soru Etki×Belirsizlik önerili, --cevap kisi kararı (yerine) + bulundu:: madde, cevapsız karar yazmaz; tests/test_sorgu_uygula.py 8/8; tam takım 477 OK; ruff+mypy temiz
   - [ ] **1f** Tetikleme: hat sorgu aşaması + kapanış engeli; eşik / kilometre açılış önerisi (kanca); KRİTİK bulguda kos DUR (test) [id:: mot-srg-1f] ^mot-srg-1f
     - kaynak:: [[F-0009 yh-sorgula yanlış kararı kod yazılmadan yakala]]
   - [ ] **1g** Skill algısı: SKILL.md kural + açıklama, niyet_bul sorgu niyeti (test) [id:: mot-srg-1g] ^mot-srg-1g

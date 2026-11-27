@@ -1,0 +1,168 @@
+"""Sorgu düzeltmesi (MOT-SRG-1e, F-0009, TASARIM §27): mekanik yama + anlam için en çok 5 soru.
+
+Mekanik: yalnız G geçişi (kendine / olmayan maddeye bağ) → `dependsOn` değeri silinir; kişi gerekmez.
+Anlam: kalan açık bulgular Etki × Belirsizlik puanıyla sıralanır, ilk 5'i soru olur (önerili seçenek).
+Kişi cevabı `kisi` kaynaklı karar olur (`yerine` ile eskiyi anar); düzeltme gerekiyorsa `bulundu::` bağlı madde açılır.
+Cevap yoksa karar yazılmaz: karar kişinindir.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import re
+from typing import Any
+
+from . import bilgi, islem, olay, sorgu
+from .ayar import Ayar
+from .bicim import BAGIMLI_RE, not_yaz
+from .harita import Harita
+from .hata import YhHata
+
+EN_COK_SORU = 5
+ETKI = {"KRİTİK": 4, "YÜKSEK": 3, "ORTA": 2, "DÜŞÜK": 1}
+BELIRSIZLIK = {"motor": 1, "yarim": 2}  # ajan mercekleri (amac, on-olum, varsayim) varsayılan 3
+KORU = ("koru", "gerek yok", "yok")  # karar yazılır, düzeltme maddesi açılmaz
+ATLA = ("atla",)
+ONERI = {
+    "A": "Birini seç, öteki kararı yerine geçen kararla kapat",
+    "B": "Kararı gerçek yola göre güncelle",
+    "C": "CLAUDE.md'yi haritaya göre düzelt",
+    "D": "Maddeyi amaca bağla (kaynak::) ya da iptal et",
+    "E": "Kabulü ölçülebilir yaz: sayı ya da (test)",
+    "F": "Yinelenen maddeyi birleştir",
+    "H": "Bağı kaldır ya da kilometreyi düzelt",
+    "I": "Kararı küçük bir denemeyle sına",
+}
+_MADDE = re.compile(r"\b([A-Z]{2,5}-[A-Z]{2,5}-\d+[a-z]?)\b")
+_KARAR = re.compile(r"\b(K-\d+)\b")
+_KENDINE = re.compile(r"^(\S+) kendine bağımlı$")
+_OLMAYAN = re.compile(r"^(\S+) olmayan maddeye bağlı: (\S+)$")
+
+
+def bulgu_no(b: dict[str, Any]) -> str:
+    """Kararlı kısa kimlik: aynı bulgu yeniden taramada aynı no'yu alır."""
+    ham = f"{b.get('gecis', '')}|{b.get('ozet', '')}|{b.get('kanit', '')}"
+    return "S-" + hashlib.sha1(ham.encode("utf-8")).hexdigest()[:6]
+
+
+def puan(b: dict[str, Any]) -> int:
+    bel = b.get("belirsizlik")
+    if not isinstance(bel, int) or not 1 <= bel <= 3:
+        bel = BELIRSIZLIK.get(str(b.get("mercek")), 3)
+    return ETKI.get(str(b.get("onem")), 1) * bel
+
+
+def mekanik_mi(b: dict[str, Any]) -> bool:
+    return b.get("gecis") == "G" and b.get("durum") is None
+
+
+def _bagi_sil(satir: str, hedef: str) -> str:
+    mb = BAGIMLI_RE.search(satir)
+    if mb is None:
+        return satir
+    kalan = [x.strip() for x in mb["deger"].split(",") if x.strip() and x.strip().lower() != hedef.lower()]
+    if kalan:
+        return satir[: mb.start("deger")] + ", ".join(kalan) + satir[mb.end("deger") :]
+    return (satir[: mb.start()].rstrip() + " " + satir[mb.end() :].lstrip()).rstrip()
+
+
+def yamala(ayar: Ayar, h: Harita, b: dict[str, Any]) -> bool:
+    """G bulgusunu yamala: kendine / olmayan madde bağı silinir. Başarıyla yamalandıysa True."""
+    ozet = str(b.get("ozet", ""))
+    e = _KENDINE.match(ozet)
+    o = _OLMAYAN.match(ozet)
+    kod, hedef = (e[1], e[1]) if e else ((o[1], o[2]) if o else ("", ""))
+    if not kod:
+        return False
+    m = next((x for x in h.maddeler.values() if x.kod == kod), None)
+    if m is None or hedef.lower() not in m.bagimli:
+        return False
+    yeni = _bagi_sil(m.alan.satirlar[m.satir], hedef)
+    if yeni == m.alan.satirlar[m.satir]:
+        return False
+    m.alan.satirlar[m.satir] = yeni
+    not_yaz(m.alan.yol, m.alan.satirlar)
+    return True
+
+
+def sorular(bulgular: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Açık anlam bulgularından en çok 5 soru: puan (Etki × Belirsizlik) azalan, sonra no."""
+    adaylar = [b for b in bulgular if b.get("durum") is None and not mekanik_mi(b)]
+    adaylar.sort(key=lambda b: (-puan(b), bulgu_no(b)))
+    sonuc = []
+    for b in adaylar[:EN_COK_SORU]:
+        oneri = str(b.get("oneri") or ONERI.get(str(b.get("gecis")), "Düzelt, sonra yeniden tara"))
+        sonuc.append({"no": bulgu_no(b), "soru": f"{b.get('ozet', '')} — ne yapılsın?", "oneri": oneri, "puan": puan(b)})
+    return sonuc
+
+
+def _dugum(ozet: str, h: Harita) -> str:
+    for kod in _MADDE.findall(ozet):
+        if any(m.kod == kod for m in h.maddeler.values()):
+            return str(kod)
+    return ""
+
+
+def cevapla(ayar: Ayar, h: Harita, bulgular: list[dict[str, Any]], no: str, cevap: str) -> str:
+    """Kişi cevabı: karar yaz (kaynak kisi), gerekirse `bulundu::` bağlı madde aç; bulguyu kapat. Tek satır sonuç."""
+    b = next((x for x in bulgular if bulgu_no(x) == no and x.get("durum") is None), None)
+    if b is None:
+        raise YhHata(f"açık bulgu yok: {no}")
+    cevap = " ".join(cevap.split())
+    if not cevap:
+        raise YhHata(f"{no}: cevap boş")
+    if cevap.lower() in ATLA:
+        b["durum"] = "atlandi"
+        return f"{no}: atlandı"
+    ozet = str(b.get("ozet", ""))
+    if cevap.lower() == "öneri":
+        cevap = str(b.get("oneri") or ONERI.get(str(b.get("gecis")), "Düzelt, sonra yeniden tara"))
+    dugum = _dugum(ozet, h)
+    eski = _KARAR.search(ozet)
+    metin = f"{cevap} (yerine {eski[1]})" if eski else cevap
+    kapsam = "madde" if dugum else "proje"
+    k = bilgi.karar_yaz(ayar, f"{ozet}?", metin, kapsam=kapsam, dugum=dugum, konu="sorgu", kaynak="kisi")
+    b["durum"] = "karar"
+    b["karar"] = k.id
+    satir = f"{no}: {k.id}"
+    if dugum and cevap.lower() not in KORU:
+        m = next(x for x in h.maddeler.values() if x.kod == dugum)
+        yeni = islem.ekle(ayar, m.alan.kod, f"Sorgu düzeltmesi: {ozet[:80]}", bulundu=m.id)
+        b["madde"] = yeni
+        satir += f" · madde {yeni}"
+    return satir
+
+
+def calistir(ayar: Ayar, h: Harita, cevaplar: list[str] | None = None) -> str:
+    veri = sorgu.oku(ayar)
+    bul: list[dict[str, Any]] = veri.setdefault("bulgular", [])
+    satir: list[str] = []
+    if not bul:
+        return "sorgula uygula: kayıtlı bulgu yok (önce yh sorgula tara)"
+    # 1) kişi cevapları (varsa) önce
+    for c in cevaplar or []:
+        no, _, metin = c.partition("=")
+        satir.append(cevapla(ayar, h, bul, no.strip(), metin))
+    # 2) mekanik yama
+    yamali = 0
+    if not cevaplar:
+        with olay.Kilit(ayar.durum_dizini):
+            for b in bul:
+                if mekanik_mi(b) and yamala(ayar, h, b):
+                    b["durum"] = "yamalandi"
+                    yamali += 1
+        satir.insert(0, f"mekanik yama: {yamali}")
+    veri["sorular"] = sorular(bul)
+    sorgu.yaz(ayar, veri)
+    olay.yaz(ayar.durum_dizini, "sorgu", eylem="uygula", yama=yamali, cevap=len(cevaplar or []), soru=len(veri["sorular"]))
+    if veri["sorular"]:
+        satir.append(f"anlam soruları (en çok {EN_COK_SORU}, Etki × Belirsizlik):")
+        for s in veri["sorular"]:
+            satir.append(f"  {s['no']} [{s['puan']}] {s['soru']}\n    önerili: {s['oneri']}")
+        satir.append('cevap: yh sorgula uygula --cevap "S-xxxxxx=öneri|koru|atla|<metin>" (kişi karar verir)')
+    elif not cevaplar:
+        satir.append("anlam sorusu yok")
+    kalan = sum(1 for b in bul if b.get("durum") is None) - len(veri["sorular"])
+    if kalan > 0:
+        satir.append(f"  … {kalan} bulgu daha sırada (yh sorgula durum)")
+    return "\n".join(satir)

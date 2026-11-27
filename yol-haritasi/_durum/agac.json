@@ -338,7 +338,7 @@
  "sunum": {
   "proje": {
    "ad": "yol-haritasi",
-   "biten": 193,
+   "biten": 194,
    "toplam": 214,
    "yuzde": 90
   },
@@ -3365,9 +3365,9 @@
       "kod": "MOT-SRG",
       "ad": "Sorgu",
       "not": "Sorgu.md",
-      "biten": 4,
+      "biten": 5,
       "toplam": 8,
-      "yuzde": 50,
+      "yuzde": 62,
       "simdi": false,
       "maddeler": [
        {
@@ -3381,9 +3381,9 @@
         "kilometre": "",
         "bagimli": [],
         "simdi": false,
-        "biten": 4,
+        "biten": 5,
         "toplam": 8,
-        "yuzde": 50,
+        "yuzde": 62,
         "alt": [
          {
           "kod": "MOT-SRG-1a",
@@ -3455,14 +3455,14 @@
           "numara": "1e",
           "baslik": "Düzeltme: mekanik yama; anlam en çok 5 soru (Etki × Belirsizlik, önerili); yerine:: karar; bulundu:: madde; kisi:: karar (test)",
           "sade": "",
-          "durum": "bekliyor",
+          "durum": "bitti",
           "havuz": false,
           "kilometre": "",
           "bagimli": [],
           "simdi": false,
-          "biten": 0,
+          "biten": 1,
           "toplam": 1,
-          "yuzde": 0,
+          "yuzde": 100,
           "alt": []
          },
          {
@@ -4520,7 +4520,7 @@
       ]
      }
     ],
-    "biten": 193,
+    "biten": 194,
     "toplam": 214,
     "yuzde": 90,
     "simdi": true

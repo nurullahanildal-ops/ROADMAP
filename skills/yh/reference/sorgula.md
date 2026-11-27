@@ -8,7 +8,7 @@ Amaç: yanlış kararı, projeyi yanlış yönlendiren markdown'ı ve eksik soru
 | `yh sorgula yarim` | yarım proje modu (1d): `yh yarim agac --uygula` (2d) yapılmışsa MOT-BAS-10'un 3 sorusu: mimari (10a) · backend (10b) · dosya yapısı (10c); bulgular `mercek: yarim`, kanıtsız düşer; ağaç yoksa çalışmaz |
 | `yh sorgula paket [--ajan]` | ≤ 4 KB anlam paketi; `--ajan` ile alt ajan istemi | var |
 | `yh sorgula bulgu [--dosya f] [--ikinci f]` | ajan çıktısını süz, kaydet; sıfır bulguda bir kez `YENİDEN BAK` | var |
-| `yh sorgula uygula` | mekanik yama, anlam için en çok 5 soru | MOT-SRG-1e |
+| `yh sorgula uygula [--cevap "S-xxxxxx=öneri\|koru\|atla\|<metin>"]` | mekanik yama (G: bozuk bağ silinir); anlam bulguları Etki × Belirsizlik puanıyla en çok 5 soru, önerili seçenekle; cevap `kisi` kaynaklı karar olur (`yerine`), düzeltme gerekiyorsa `bulundu::` bağlı madde açılır; cevapsız karar yazılmaz | var |
 | `yh sorgula durum` | kayıttaki bulgular, önem başına | var |
 
 - Kayıt: `_durum/sorgu.json`. Önem: KRİTİK, YÜKSEK, ORTA, DÜŞÜK. Her bulgu `dosya:satır` kanıtı taşır; kanıtsız düşer.

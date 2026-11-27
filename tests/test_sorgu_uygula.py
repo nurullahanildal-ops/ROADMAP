@@ -1,0 +1,90 @@
+"""Sorgula düzeltme: mekanik yama, en çok 5 soru, kişi cevabı → karar + bulundu:: madde (MOT-SRG-1e)."""
+
+from __future__ import annotations
+
+from tests.ornek import KasaTesti
+from yolharitasi import bilgi, sorgu, sorgu_tara, sorgu_uygula
+from yolharitasi.hata import YhHata
+
+
+class SorguUygulaTesti(KasaTesti):
+    def ses(self) -> str:
+        return (self.kok / "yol-haritasi/alanlar/Backend-Çekirdek/Ses yolu.md").read_text(encoding="utf-8")
+
+    def bozuk_bag(self) -> None:
+        y = self.kok / "yol-haritasi/alanlar/Backend-Çekirdek/Ses yolu.md"
+        yeni = self.ses().replace("[dependsOn:: be-ses-1]", "[dependsOn:: be-ses-1, be-ses-99]")
+        y.write_text(yeni, encoding="utf-8", newline="\n")
+
+    def test_bulgu_yoksa(self) -> None:
+        self.assertIn("kayıtlı bulgu yok", sorgu.calistir(self.ayar, self.harita(), "uygula"))
+
+    def test_mekanik_yama_bagi_siler(self) -> None:
+        self.bozuk_bag()
+        sorgu_tara.calistir(self.ayar, self.harita())
+        m = sorgu.calistir(self.ayar, self.harita(), "uygula")
+        self.assertIn("mekanik yama: 1", m)
+        self.assertIn("[dependsOn:: be-ses-1]", self.ses())
+        self.assertNotIn("be-ses-99", self.ses())
+        self.assertEqual(sorgu_tara.tara(self.ayar, self.harita())["sayim"]["G"], 0)
+
+    def test_en_cok_5_soru_puan_sirali(self) -> None:
+        bul = [{"gecis": "D", "onem": "DÜŞÜK", "ozet": f"madde {i}", "kanit": "a:1", "mercek": "motor"} for i in range(6)]
+        bul.append({"gecis": "A", "onem": "YÜKSEK", "ozet": "karar çelişkisi", "kanit": "a:1", "mercek": "amac"})
+        s = sorgu_uygula.sorular(bul)
+        self.assertEqual(len(s), 5)
+        self.assertEqual(s[0]["soru"].split(" — ")[0], "karar çelişkisi")  # 3 × 3 = 9 en önde
+        self.assertTrue(all(x["oneri"] for x in s))
+        self.assertEqual([x["puan"] for x in s], sorted((x["puan"] for x in s), reverse=True))
+
+    def test_cevapsiz_karar_yazmaz(self) -> None:
+        bilgi.karar_yaz(self.ayar, "Giriş?", "`motor/yok_dosya.py`")
+        sorgu_tara.calistir(self.ayar, self.harita())
+        m = sorgu.calistir(self.ayar, self.harita(), "uygula")
+        self.assertIn("önerili:", m)
+        self.assertEqual(len(bilgi.kararlar(self.ayar)), 1)
+
+    def test_cevap_karar_ve_madde(self) -> None:
+        ozet = "BE-SES-2 test edilemez kabul: 'uygun'"
+        bul = [{"gecis": "E", "onem": "DÜŞÜK", "ozet": ozet, "kanit": "a:1", "mercek": "motor"}]
+        sorgu.yaz(self.ayar, {"bulgular": bul})
+        no = sorgu_uygula.bulgu_no(bul[0])
+        m = sorgu.calistir(self.ayar, self.harita(), "uygula", cevaplar=[f"{no}=öneri"])
+        k = bilgi.kararlar(self.ayar)
+        self.assertEqual(len(k), 1)
+        self.assertEqual(k[0].kaynak, "kisi")
+        self.assertEqual(k[0].dugum.lower(), "be-ses-2")
+        self.assertIn(k[0].id, m)
+        h = self.harita()
+        yeni = [x for x in h.maddeler.values() if x.baslik.startswith("Sorgu düzeltmesi")]
+        self.assertEqual(len(yeni), 1)
+        self.assertEqual(yeni[0].deger("bulundu"), "be-ses-2")
+        self.assertEqual(sorgu.oku(self.ayar)["bulgular"][0]["durum"], "karar")
+
+    def test_koru_madde_acmaz_atla_karar_yazmaz(self) -> None:
+        a = {"gecis": "E", "onem": "DÜŞÜK", "ozet": "BE-SES-2 test edilemez kabul: 'uygun'", "kanit": "a:1", "mercek": "motor"}
+        b = {"gecis": "E", "onem": "DÜŞÜK", "ozet": "BE-SES-3 test edilemez kabul: 'iyi'", "kanit": "a:1", "mercek": "motor"}
+        sorgu.yaz(self.ayar, {"bulgular": [a, b]})
+        cev = [f"{sorgu_uygula.bulgu_no(a)}=koru", f"{sorgu_uygula.bulgu_no(b)}=atla"]
+        sorgu.calistir(self.ayar, self.harita(), "uygula", cevaplar=cev)
+        self.assertEqual(len(bilgi.kararlar(self.ayar)), 1)
+        self.assertFalse([x for x in self.harita().maddeler.values() if x.baslik.startswith("Sorgu düzeltmesi")])
+
+    def test_karar_bulgusu_yerine_anar(self) -> None:
+        b = {"gecis": "B", "onem": "ORTA", "ozet": "K-0001 var olmayan yolu anıyor: a/b.py", "kanit": "a:1", "mercek": "motor"}
+        sorgu.yaz(self.ayar, {"bulgular": [b]})
+        sorgu.calistir(self.ayar, self.harita(), "uygula", cevaplar=[f"{sorgu_uygula.bulgu_no(b)}=yolu düzelt"])
+        k = bilgi.kararlar(self.ayar)[0]
+        self.assertIn("yerine K-0001", k.cevap)
+        self.assertEqual(k.dugum, "")
+
+    def test_yanlis_no(self) -> None:
+        sorgu.yaz(self.ayar, {"bulgular": [{"gecis": "D", "onem": "DÜŞÜK", "ozet": "x", "kanit": "a:1"}]})
+        with self.assertRaises(YhHata):
+            sorgu.calistir(self.ayar, self.harita(), "uygula", cevaplar=["S-yok000=öneri"])
+
+
+if __name__ == "__main__":
+    import unittest
+
+    unittest.main()

@@ -1192,4 +1192,8 @@ Kod yazılmadan önce yapılacak her şey sırayla, Claude'un sorularıyla kurul
   (yüzey), `sorgu_paket.py` (anlam paketi, süzme), `sorgu_tara.py` (9 geçiş; her biri `{gecis, onem, ozet, kanit}`, `sorgu` olayı). Kayıt `_durum/sorgu.json`.
 - **İki katman:** motor taraması (jeton harcamaz, A–I geçişleri, en çok 50 bulgu; MOT-SRG-1b) ve anlam incelemesi (≤ 4 KB paket, üç mercek,
   alt ajan; kanıtsız bulgu düşer, sıfır bulguda bir kez yeniden bakılır).
-- **Düzeltme / tetikleme / yarım proje modu:** MOT-SRG-1d, 1e, 1f. Durum: yüzey ve `tara` var, `uygula` henüz yok.
+- **Düzeltme (MOT-SRG-1e, `sorgu_uygula.py`):** `yh sorgula uygula`. Mekanik yama yalnız G geçişi (kendine / olmayan maddeye bağ silinir). Anlam bulguları
+  Etki (KRİTİK 4 … DÜŞÜK 1) × Belirsizlik (motor 1, yarım 2, ajan 3; bulgu `belirsizlik` taşırsa o) puanıyla sıralanır, en çok 5 soru, önerili seçenekle
+  (`_durum/sorgu.json` `sorular`). Bulgu no `S-<6 hane>` kararlıdır. Karar kişinindir: `--cevap` olmadan karar yazılmaz; cevap `kisi` kaynaklı karar
+  olur (eski karar anılırsa `yerine K-…`), `koru` / `atla` dışında düzeltme maddesi `bulundu::` bağıyla açılır.
+- **Tetikleme / yarım proje modu:** MOT-SRG-1d (var), 1f (henüz yok).

@@ -15,7 +15,7 @@ from .ayar import Ayar
 from .harita import Harita
 
 EYLEMLER = ("tara", "yarim", "paket", "bulgu", "uygula", "durum")
-ENGELLI = {"uygula": "MOT-SRG-1e"}  # henüz yazılmamış eylemler → hangi madde
+ENGELLI: dict[str, str] = {}  # henüz yazılmamış eylemler → hangi madde
 
 
 def _dosya(ayar: Ayar):  # type: ignore[no-untyped-def]
@@ -65,7 +65,16 @@ def bulgu_kaydet(ayar: Ayar, ajan_ciktisi: str, ikinci_tur: str | None = None) -
     return "\n".join(satir)
 
 
-def calistir(ayar: Ayar, h: Harita, eylem: str, *, ajan: bool = False, girdi: str = "", ikinci: str | None = None) -> str:
+def calistir(
+    ayar: Ayar,
+    h: Harita,
+    eylem: str,
+    *,
+    ajan: bool = False,
+    girdi: str = "",
+    ikinci: str | None = None,
+    cevaplar: list[str] | None = None,
+) -> str:
     if eylem in ENGELLI:
         return f"sorgula {eylem}: henüz yok ({ENGELLI[eylem]})"
     if eylem == "tara":
@@ -76,6 +85,10 @@ def calistir(ayar: Ayar, h: Harita, eylem: str, *, ajan: bool = False, girdi: st
         from . import sorgu_yarim
 
         return sorgu_yarim.calistir(ayar)
+    if eylem == "uygula":
+        from . import sorgu_uygula
+
+        return sorgu_uygula.calistir(ayar, h, cevaplar)
     if eylem == "paket":
         return paket_metni(ayar, h, ajan)
     if eylem == "bulgu":

@@ -1444,3 +1444,8 @@
 {"zaman": "2026-11-27T18:02:15+03:00", "olay": "yeniden_kucuk", "id": "mot-gor-5f", "islem": "ayarla:onay", "deger": "kişi 2026-11-27", "neden": "kişi sohbette onayladı"}
 {"zaman": "2026-11-27T18:05:35+03:00", "olay": "bitti", "id": "mot-srg-1d", "kanit": "sorgu_yarim.py: 'yh sorgula yarim' 2d ağacından (yarim_agac olayı) sonra mimari+backend+yapı sorularını çalıştırır, bulgular mercek yarim, kanıtsız düşer, yeniden koşu yarım bulguları yeniler, ağaç yoksa çalışmaz; tests/test_sorgu_yarim.py 4/4; tam takım 469 OK; ruff+mypy temiz", "tur": ["test"], "dogrulama": 0, "komutlar": null}
 {"zaman": "2026-11-27T18:05:47+03:00", "olay": "kos_kaydet", "id": "mot-srg-1d", "sonuc": "tamam", "ozet": "`yh sorgula yarim` eklendi. MOT-SRG-1d kapandı. Ruff, mypy ve tam takım (469 test) temiz. Kapanış kanıtını ruff düzeltmesinden önce yazdım; sonradan ruff'ı yeni", "arac": 21, "token": 807622}
+{"zaman": "2026-11-27T18:05:47+03:00", "olay": "kos_commit", "id": "mot-srg-1d", "sha": "3cf431d", "dosya": 20}
+{"zaman": "2026-11-27T18:05:47+03:00", "olay": "kos_sur_tur", "id": "mot-srg-1d", "sonuc": "TAMAM"}
+{"zaman": "2026-11-27T18:05:47+03:00", "olay": "basla", "id": "mot-srg-1e", "zorla": null}
+{"zaman": "2026-11-27T18:10:40+03:00", "olay": "bitti", "id": "mot-srg-1e", "kanit": "sorgu_uygula.py: G mekanik yama (bozuk bağ silinir), anlam en çok 5 soru Etki×Belirsizlik önerili, --cevap kisi kararı (yerine) + bulundu:: madde, cevapsız karar yazmaz; tests/test_sorgu_uygula.py 8/8; tam takım 477 OK; ruff+mypy temiz", "tur": ["test"], "dogrulama": 0, "komutlar": null}
+{"zaman": "2026-11-27T18:10:44+03:00", "olay": "kos_kaydet", "id": "mot-srg-1e", "sonuc": "tamam", "ozet": "durum: bitti", "arac": 27, "token": 1466987}

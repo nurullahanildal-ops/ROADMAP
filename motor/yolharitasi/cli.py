@@ -283,6 +283,7 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("--ajan", action="store_true", help="paket: alt ajan istemi olarak ver")
     k.add_argument("--dosya", default="", help="bulgu: ajan çıktısı dosyası (yoksa stdin)")
     k.add_argument("--ikinci", default="", help="bulgu: ikinci tur çıktı dosyası")
+    k.add_argument("--cevap", action="append", default=[], help='uygula: kişi cevabı "S-xxxxxx=öneri|koru|atla|<metin>"')
     alt.add_parser("durum-satiri", help="statusLine için tek satır: kos canlı durumu ya da yüzde + sıradaki (F-0008)")
     k = alt.add_parser("hat", help="başlangıç hattı: aşamalar + kod kapısı (F-0001)")
     eylemler = ["kur", "durum", "skill", "benzer", "indirme", "dallar", "kararlar", "test", "hesap", "risk", "maddeler"]
@@ -425,7 +426,7 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
         if a.eylem == "bulgu":
             girdi = Path(a.dosya).read_text(encoding="utf-8") if a.dosya else sys.stdin.read()
         ikinci = Path(a.ikinci).read_text(encoding="utf-8") if a.ikinci else None
-        print(sorgu.calistir(ayar, Harita.yukle(ayar), a.eylem, ajan=a.ajan, girdi=girdi, ikinci=ikinci))
+        print(sorgu.calistir(ayar, Harita.yukle(ayar), a.eylem, ajan=a.ajan, girdi=girdi, ikinci=ikinci, cevaplar=a.cevap))
     elif a.komut == "durum-satiri":
         from . import kos
 

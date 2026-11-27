@@ -27,8 +27,8 @@ class SorguYuzeyi(unittest.TestCase):
             self.assertIn("2 bulgu", sorgu.durum(a))
             self.assertIn("KRİTİK 1", sorgu.durum(a))
 
-    def test_engelli_eylem(self) -> None:
-        self.assertIn("MOT-SRG-1e", sorgu.calistir(None, None, "uygula"))  # type: ignore[arg-type]
+    def test_engelli_eylem_kalmadi(self) -> None:
+        self.assertEqual(sorgu.ENGELLI, {})
 
 
 if __name__ == "__main__":
