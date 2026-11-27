@@ -253,6 +253,30 @@ def _isci_yazi_kaydet(girdi: dict[str, Any], kok: Path) -> None:
         return
 
 
+def _bilgi_yolu(girdi: dict[str, Any], ayar: Any) -> str | None:
+    """MOT-KOS-32c: yazılan yol fikir ya da karar klasörünün altındaysa kökten göreli yolu, değilse None."""
+    from . import bilgi
+
+    ti = girdi.get("tool_input")
+    ham = (ti.get("file_path") or ti.get("notebook_path") or ti.get("path")) if isinstance(ti, dict) else None
+    if not ham or not isinstance(ham, str):
+        return None
+    try:
+        yol = Path(ham)
+        if not yol.is_absolute():
+            yol = Path(str(girdi.get("cwd") or Path.cwd())) / yol
+        yol = yol.resolve()
+        for tur in ("fikir", "karar"):
+            try:
+                yol.relative_to(bilgi.klasor(ayar, tur).resolve())
+            except ValueError:
+                continue
+            return yol.relative_to(ayar.kok.resolve()).as_posix()
+    except (OSError, ValueError):
+        return None
+    return None
+
+
 def yazma(girdi: dict[str, Any]) -> dict[str, Any] | None:
     """PreToolUse (Edit / Write / NotebookEdit), MOT-KOS-31: zincir başka yerde sürerken bu sohbet aynı ağaca yazmasın
     (sürücünün maddesi yazma sınırına takılır, iki hesap aynı işi yapar). Yaşayan sürücü varsa ya da kaydedilmemiş taze
@@ -281,6 +305,16 @@ def yazma(girdi: dict[str, Any]) -> dict[str, Any] | None:
         neden = f"{m.get('kod')} başka sohbette sürüyor (hesap {m.get('hesap') or '?'}, oturum {str(m.get('oturum'))[:8]})"
     if not neden:
         return None
+    bilgi_yolu = _bilgi_yolu(girdi, ayar)
+    if bilgi_yolu is not None:
+        # MOT-KOS-32c (F-0014): fikir ve karar yazısı engellenmez; sıraya alındı olarak kaydedilir, kişiye söylenir.
+        from . import olay
+
+        olay.yaz(ayar.durum_dizini, "kos_kuyruk_ekle", dosya=bilgi_yolu, komut="yazi")
+        return {
+            "systemMessage": f"yh: {neden}; {bilgi_yolu} engellenmedi, sıraya alındı. Sürücünün commit'i yalnız maddenin "
+            "dosyalarını alır; bu yazı sonra ayrı commit'lenir.",
+        }
     return {
         "hookSpecificOutput": {
             "hookEventName": "PreToolUse",

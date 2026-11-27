@@ -117,6 +117,35 @@ class KuyrukTesti(KasaTesti):
             kos._kuyruk_uygula(self.ayar)
         self.assertIn("kos_kuyruk_hata", self.olaylar())
 
+    def test_sohbet_kancasi_fikir_karar_gecer_kod_engellenir(self) -> None:
+        """MOT-KOS-32c: sürücü canlıyken fikir/karar yazısı engellenmez (sıraya alınır, kişiye söylenir); kod yolu engelli."""
+        from yolharitasi import bilgi, kanca
+
+        temel = {"cwd": str(self.kok), "session_id": "bbbb2222-oturum", "tool_name": "Write"}
+
+        def girdi(yol: object) -> dict:
+            return {**temel, "tool_input": {"file_path": str(yol)}}
+
+        kos.canli_surucu(self.ayar, 999999)
+        with mock.patch.object(kos, "yasiyor", return_value=True):
+            fikir = bilgi.klasor(self.ayar, "fikir") / "F-9999 deneme.md"
+            r = kanca.yazma(girdi(fikir))
+            assert r is not None
+            self.assertNotIn("hookSpecificOutput", r, "engel yok")
+            self.assertIn("sıraya alındı", r["systemMessage"])
+            self.assertIn("gece sürücüsü çalışıyor", r["systemMessage"])
+            karar = bilgi.klasor(self.ayar, "karar") / "K-9999 deneme.md"
+            r2 = kanca.yazma(girdi(karar))
+            assert r2 is not None
+            self.assertIn("sıraya alındı", r2["systemMessage"])
+            self.assertEqual(self.olaylar().count("kos_kuyruk_ekle"), 2)
+            kod = kanca.yazma(girdi(self.kok / "motor" / "x.py"))
+            assert kod is not None
+            self.assertEqual(kod["hookSpecificOutput"]["permissionDecision"], "deny", "kod dosyasında engel sürer")
+            alan = kanca.yazma(girdi(self.kok / "yol-haritasi" / "alanlar" / "A.md"))
+            assert alan is not None
+            self.assertEqual(alan["hookSpecificOutput"]["permissionDecision"], "deny", "alan notu engelli")
+
 
 if __name__ == "__main__":
     unittest.main()
