@@ -1,7 +1,7 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %74 (146 / 196 yaprak) · güncellendi 2026-11-27T13:59:56+03:00
+yol-haritasi · %75 (147 / 196 yaprak) · güncellendi 2026-11-27T14:02:21+03:00
 
 ▶ **[[Herkese açık sürüm#^yay-her-1d|YAY-HER-1d]]** Gizlilik denetimi: yayın paketinde proje adı, kişisel yol, e-posta, kullanıcı adı yok; denetim testi yayından önce çalışır · sırada
   Yayın › Herkese açık sürüm › 1 › 1d
@@ -14,10 +14,10 @@ yol-haritasi · %74 (146 / 196 yaprak) · güncellendi 2026-11-27T13:59:56+03:00
 4. [[Herkese açık sürüm#^yay-her-1h|YAY-HER-1h]] CI: GitHub Actions unittest + ruff + mypy, Windows ve Ubuntu
 5. [[Herkese açık sürüm#^yay-her-1i|YAY-HER-1i]] Kaldırma ve güncelleme: kur_kullanici.py --kaldir; sürüm yükselince biçim göçü yolu
 6. [[Herkese açık sürüm#^yay-her-1k|YAY-HER-1k]] CHANGELOG ve sürüm düzeni (0.1.0 → etiketler)
-7. [[Bilgi katmanı ve görünüm#^mot-gor-3|MOT-GOR-3]] yh-agac eklentisine kalıcı node sınaması: sahte obsidian + sahte DOM, tests altında; node yoksa atlanır
-8. [[Plan yürütücü#^mot-kos-1h|MOT-KOS-1h]] Ölçüm: aynı 5 madde elle kart ile ve zincirle; ana sohbet baytı / madde karşılaştırması, TASARIM'a yazılır (ölçüm)
-9. [[Plan yürütücü#^mot-kos-1i|MOT-KOS-1i]] Uçtan uca: boş örnek projede kurulumdan plan sonuna zincir, kişi gözetiminde (kişi: …)
-10. [[Plan yürütücü#^mot-kos-3|MOT-KOS-3]] kos: başka oturumdan kalan baglam.json /clear sonrası ilk /yh-kos'u yanlış DUR'durur; tek tur içinde ölçüm güncellenmez (yalnız Stop kancası yazar)
+7. [[Plan yürütücü#^mot-kos-1h|MOT-KOS-1h]] Ölçüm: aynı 5 madde elle kart ile ve zincirle; ana sohbet baytı / madde karşılaştırması, TASARIM'a yazılır (ölçüm)
+8. [[Plan yürütücü#^mot-kos-1i|MOT-KOS-1i]] Uçtan uca: boş örnek projede kurulumdan plan sonuna zincir, kişi gözetiminde (kişi: …)
+9. [[Plan yürütücü#^mot-kos-3|MOT-KOS-3]] kos: başka oturumdan kalan baglam.json /clear sonrası ilk /yh-kos'u yanlış DUR'durur; tek tur içinde ölçüm güncellenmez (yalnız Stop kancası yazar)
+10. [[Plan yürütücü#^mot-kos-4|MOT-KOS-4]] yh-isci alt ajan tipi: sözleşme sistem isteminde, Agent istemi yalnız paket (~600 bayt)
 
 ## Kişi kararı bekliyor
 
@@ -29,4 +29,4 @@ yol-haritasi · %74 (146 / 196 yaprak) · güncellendi 2026-11-27T13:59:56+03:00
 - [[Herkese açık sürüm#^yay-her-1a|YAY-HER-1a]] Ayrı GitHub reposu: claude-vscode kullanıcı düzeyi genel kurulum (proje bağımsız); önce özel, ikinci projede deneme, sonra açık (K-0007) · kapı: kişi (karar)
 - [[Herkese açık sürüm#^yay-her-1l|YAY-HER-1l]] Kilometre taşları: v0.1 özel yetenek reposu (ikinci projede deneme), v1.0 açık sürüm; maddeler bağlanır, Bitiş tahmini taşlara göre · kapı: kişi (karar)
 
-Biten / iptal yaprak: 151
+Biten / iptal yaprak: 152

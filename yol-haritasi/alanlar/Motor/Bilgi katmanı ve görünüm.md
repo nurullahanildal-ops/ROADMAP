@@ -49,7 +49,7 @@ Amaç: projeyi baştan sona görmek (§11, §23.1; Y3).
     - boyut:: M
     - dosyalar:: eklenti/yh-agac/main.js,eklenti/yh-agac/manifest.json,eklenti/yh-agac/styles.css
     - kanit:: test 22/22 node sahte-obsidian sınaması (scratchpad agac_sina.js): 'Soy ağacı' görünümü açılır; dosya yok / bozuk JSON mesajı; yarıçap alt sayısıyla büyür; çizgi üstten alta, etiketli kesikli; wheel yakınlaştırır, sürükleme kaydırır; raw/modify olayında yeniden çizer, görünümü korur; boy 0 iken sığdırma onResize'a kalır; renkler Obsidian canvas --canvas-color-1..6 (obsidian.asar'dan okundu). unittest 200/200, ruff + mypy temiz, LF. dosya: eklenti/yh-agac/main.js. Gerçek Obsidian'da açılmadı: agac.json yazıcısı MOT-GOR-2a yok, kişi denemesi MOT-GOR-2f
-    - bulunan:: 0/1
+    - bulunan:: 1/1
   - [x] **2d** Sürükleme ve tıklama: düğüm fareyle taşınır, çizgiler peşinden gelir; tıklayınca not açılır; üzerine gelince komşular vurgulanır; 'Düzenle' düğmesi ağaç yerleşimine döndürür [id:: mot-gor-2d] ^mot-gor-2d
     - kabul:: sürükleme, tıklayınca not açma, vurgu ve düzenle düğmesi çalışır (kişinin gözü)
     - boyut:: M
@@ -73,5 +73,6 @@ Amaç: projeyi baştan sona görmek (§11, §23.1; Y3).
     - dosyalar:: eklenti/yh-agac/main.js
     - kaynak:: [[K-0041 yh-kos çalışırken ne olduğu nereden görünsün]]
     - kanit:: eklenti/yh-agac/main.js: kos_canli.json izlenir (raw/modify/delete + 5sn yoklama), çalışan düğüm yanıp söner, madde kalkınca yeşil, dosya yok/bozuk/bayat vurgu yok; node harness TAMAM (eşleşme, bitiş, bozuk, bayat, dosya yok); 263 test OK, ruff+mypy temiz; gerçek Obsidian'da göz kontrolü kişide
-- [ ] **3** yh-agac eklentisine kalıcı node sınaması: sahte obsidian + sahte DOM, tests altında; node yoksa atlanır [id:: mot-gor-3] ^mot-gor-3
+- [x] **3** yh-agac eklentisine kalıcı node sınaması: sahte obsidian + sahte DOM, tests altında; node yoksa atlanır [id:: mot-gor-3] ^mot-gor-3
   - bulundu:: [[Bilgi katmanı ve görünüm#^mot-gor-2c|MOT-GOR-2c]]
+  - kanit:: test 383/383; dosya: tests/js/agac_sinama.js (8 node sınaması) + tests/test_eklenti_node.py (node yoksa atlanır)
