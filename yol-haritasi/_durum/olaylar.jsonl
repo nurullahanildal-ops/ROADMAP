@@ -2254,3 +2254,11 @@
 {"zaman": "2026-11-28T01:13:55+03:00", "olay": "basla", "id": "mot-kos-37d", "zorla": null, "oturum": null}
 {"zaman": "2026-11-28T01:15:49+03:00", "olay": "bitti", "id": "mot-kos-37d", "kanit": "motor/yolharitasi/istek.py: soru isteği zenginleştirme maddesi + _soru_baglami; tests/test_istek.py yeni test; 716 test OK, ruff ve mypy temiz", "tur": ["test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
 {"zaman": "2026-11-28T01:15:53+03:00", "olay": "kos_kaydet", "id": "mot-kos-37d", "sonuc": "tamam", "ozet": "durum: bitti", "arac": 11, "token": 313651}
+{"zaman": "2026-11-28T01:15:54+03:00", "olay": "kos_commit", "id": "mot-kos-37d", "sha": "e1804d2", "dosya": 13}
+{"zaman": "2026-11-28T01:15:54+03:00", "olay": "kos_sur_tur", "id": "mot-kos-37d", "sonuc": "TAMAM"}
+{"zaman": "2026-11-28T01:15:54+03:00", "olay": "kos_sur_bitti", "neden": "motor kodu değişti: sürücü yeni süreçte yeniden başlıyor"}
+{"zaman": "2026-11-28T01:15:54+03:00", "olay": "kos_devret", "pid": 33000, "azami": 49, "kip": "gece"}
+{"zaman": "2026-11-28T01:15:54+03:00", "olay": "kos_sur_basla", "kip": "gece"}
+{"zaman": "2026-11-28T01:15:54+03:00", "olay": "basla", "id": "mot-kos-37e", "zorla": null, "oturum": null}
+{"zaman": "2026-11-28T01:18:34+03:00", "olay": "bitti", "id": "mot-kos-37e", "kanit": "harita/kokpit.js istekSatiri: sorun, soru, hata satırında düğme + istek durumu; extension.js isteKomutu yh iste çağırır; cli _iste harita.json yeniler (istekler); tests/test_harita_iste.py 7 test, tam takım 723 OK, ruff ve mypy temiz", "tur": ["test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-28T01:18:38+03:00", "olay": "kos_kaydet", "id": "mot-kos-37e", "sonuc": "tamam", "ozet": "durum: bitti", "arac": 20, "token": 872003}

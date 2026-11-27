@@ -8,7 +8,7 @@ boyut: M
 merdiven: 1
 dogrulandi: evet
 maddeler: mot-kos-37, mot-kos-37a, mot-kos-37b, mot-kos-37c, mot-kos-37d, mot-kos-37e, mot-kos-37f
-ilerleme: 4/7
+ilerleme: 5/7
 ---
 # F-0018 Claude'a sor düğmeleri: sorun, soru ve hata satırından çözüm üret, istek kuyruğa girer ve koşu çözer
 

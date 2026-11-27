@@ -324,6 +324,13 @@ def sorunlar(ayar: Ayar, h: Harita, olaylar: list[dict[str, Any]]) -> dict[str, 
     }
 
 
+def istekler(ayar: Ayar) -> list[dict[str, str]]:
+    """Panel satırı durumu (MOT-KOS-37e): `yh iste` kayıtları (tür, hedef, durum, madde). Yan etkisiz."""
+    from . import istek
+
+    return [{"id": i.id, "tur": i.tur, "hedef": i.hedef, "durum": i.durum, "madde": i.madde} for i in istek.liste(ayar)]
+
+
 def karar_listesi(ayar: Ayar, h: Harita) -> list[dict[str, Any]]:
     """Kararlar (soru, cevap, bağlı madde), yeniden eskiye. Yan etkisiz."""
     sonuc = []
@@ -626,6 +633,7 @@ def _veri(ayar: Ayar, h: Harita, otomatik: bool) -> dict[str, Any]:
         "yol": yol_listesi(h, ayar),
         "saglik": _saglik(olaylar),
         "sorunlar": sor,
+        "istekler": istekler(ayar),
         "kararlar": kar,
         "zaman": zaman,
         "ayrinti": ayrinti(ayar, h, kar, sor["dersler"]),

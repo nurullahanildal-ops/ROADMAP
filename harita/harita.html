@@ -139,6 +139,10 @@ details.hat>summary{list-style:none;display:flex;flex-wrap:wrap;gap:8px 12px;ali
         yanit: t.getAttribute("data-yanit"), soz: kutu ? kutu.value : "" } });
       return;
     }
+    if (t.classList.contains("iste")) { // Claude'a sor: yh iste <tür> <hedef>
+      if (vs) vs.postMessage({ iste: { tur: t.getAttribute("data-tur"), hedef: t.getAttribute("data-hedef") } });
+      return;
+    }
     if (t.classList.contains("sekme")) { ds.sekme = t.getAttribute("data-sekme"); sekmeUygula(); sakla(); return; }
     var ist = t.closest ? t.closest(".ist") : null;
     if (ist) c.innerHTML = window.metroCekmeceHtml(son, ist.getAttribute("data-kod"));

@@ -363,6 +363,14 @@ def _ayristirici() -> argparse.ArgumentParser:
     return p
 
 
+def _istek_panel_yenile(ayar: Ayar, a: argparse.Namespace) -> None:
+    """Panel isteğin durumunu satırda görsün (MOT-KOS-37e): yalnız `_durum/harita.json` yenilenir."""
+    from . import haritaveri, olay
+
+    with olay.Kilit(ayar.durum_dizini):
+        haritaveri.yaz(ayar, Harita.yukle(ayar), _otomatik(a))
+
+
 def _iste(a: argparse.Namespace, ayar: Ayar) -> int:
     from . import istek
 
@@ -375,6 +383,8 @@ def _iste(a: argparse.Namespace, ayar: Ayar) -> int:
         else:
             i, yeni = istek.ekle(ayar, a.tur, a.hedef, a.metin)
             print(f"{'istek alındı' if yeni else 'istek zaten açık'}: {istek.satir(i)}")
+        if a.tur != "liste":
+            _istek_panel_yenile(ayar, a)
     except istek.IstekHatasi as e:
         print(f"yh: {e}", file=sys.stderr)
         return 1

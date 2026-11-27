@@ -64,10 +64,11 @@ kod: MOT-KOS
     - sade:: Soru için Claude öneri hazırlar, karar kişide kalır.
     - efor:: sonnet-medium
     - kanit:: motor/yolharitasi/istek.py: soru isteği zenginleştirme maddesi + _soru_baglami; tests/test_istek.py yeni test; 716 test OK, ruff ve mypy temiz
-  - [ ] **37e** Panel düğmeleri: sorunlar, sorular, yolda çıkan hatalar satırında; eklenti yh iste çağırır; istek durumu satırda [id:: mot-kos-37e] [dependsOn:: mot-kos-37a, mot-hrt-13e] ^mot-kos-37e
+  - [x] **37e** Panel düğmeleri: sorunlar, sorular, yolda çıkan hatalar satırında; eklenti yh iste çağırır; istek durumu satırda [id:: mot-kos-37e] [dependsOn:: mot-kos-37a, mot-hrt-13e] ^mot-kos-37e
     - kaynak:: [[F-0018 Claude'a sor düğmeleri sorun, soru ve hata satırından çözüm üret]]
     - sade:: Panelde her satırda düğme ve isteğin durumu görünür.
     - efor:: sonnet-medium
+    - kanit:: harita/kokpit.js istekSatiri: sorun, soru, hata satırında düğme + istek durumu; extension.js isteKomutu yh iste çağırır; cli _iste harita.json yeniler (istekler); tests/test_harita_iste.py 7 test, tam takım 723 OK, ruff ve mypy temiz
   - [ ] **37f** Uçtan uca test: hata satırından istek, sürücü alır, madde kapanır, panel durumu [id:: mot-kos-37f] [dependsOn:: mot-kos-37c, mot-kos-37d, mot-kos-37e] ^mot-kos-37f
     - kaynak:: [[F-0018 Claude'a sor düğmeleri sorun, soru ve hata satırından çözüm üret]]
     - sade:: Bütün döngü tek testte denenir.

@@ -78,6 +78,14 @@ function cevapKomutu(kok, c, bugun) {
   return null;
 }
 
+// Claude'a sor (MOT-KOS-37e): düğme `yh iste <tür> <hedef>` çağırır; tür ve hedef doğrulanır.
+function isteKomutu(kok, c) {
+  if (!c || !["sorun", "soru", "hata"].includes(c.tur)) return null;
+  const hedef = String(c.hedef || "").trim();
+  if (!hedef || hedef.startsWith("-")) return null;
+  return ["-3.12", "-m", "yolharitasi", "--kok", kok, "iste", c.tur, hedef];
+}
+
 function bugunTarih(d) {
   const p = (n) => String(n).padStart(2, "0");
   return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
@@ -276,6 +284,15 @@ function activate(context, vscode, calistir) {
         });
         return;
       }
+      if (m && m.iste) {
+        const args = isteKomutu(k, m.iste);
+        if (!args) return;
+        calistir(k, args, (err, out, errout) => {
+          if (err) vscode.window.showWarningMessage("yh: istek yazılamadı: " + String(errout || err.message).slice(0, 200));
+          else { if (vscode.window.showInformationMessage) vscode.window.showInformationMessage("yh: " + String(out).trim().slice(0, 120)); gonder(); }
+        });
+        return;
+      }
       const a = m && m.ac;
       if (!a) return;
       const b = bul(k, a.tur, a.ref);
@@ -320,4 +337,4 @@ function activate(context, vscode, calistir) {
 
 function deactivate() {}
 
-module.exports = { kenarSayfa, kacis, anlik, sonBakisFark, bildirimMetni, activate, deactivate, sayfa, csp, nonceUret, canliKod, bul, durumMetni, cevapKomutu, bugunTarih };
+module.exports = { kenarSayfa, kacis, anlik, sonBakisFark, bildirimMetni, activate, deactivate, sayfa, csp, nonceUret, canliKod, bul, durumMetni, cevapKomutu, isteKomutu, bugunTarih };

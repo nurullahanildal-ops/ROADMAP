@@ -464,7 +464,7 @@
  "sunum": {
   "proje": {
    "ad": "yol-haritasi",
-   "biten": 270,
+   "biten": 271,
    "toplam": 289,
    "yuzde": 93
   },
@@ -4804,9 +4804,9 @@
       "kod": "MOT-KOS",
       "ad": "Plan yürütücü 7 — Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek",
       "not": "Plan yürütücü 7 — Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek.md",
-      "biten": 4,
+      "biten": 5,
       "toplam": 6,
-      "yuzde": 66,
+      "yuzde": 83,
       "simdi": false,
       "maddeler": [
        {
@@ -4820,9 +4820,9 @@
         "kilometre": "",
         "bagimli": [],
         "simdi": false,
-        "biten": 4,
+        "biten": 5,
         "toplam": 6,
-        "yuzde": 66,
+        "yuzde": 83,
         "alt": [
          {
           "kod": "MOT-KOS-37a",
@@ -4901,7 +4901,7 @@
           "numara": "37e",
           "baslik": "Panel düğmeleri: sorunlar, sorular, yolda çıkan hatalar satırında; eklenti yh iste çağırır; istek durumu satırda",
           "sade": "Panelde her satırda düğme ve isteğin durumu görünür.",
-          "durum": "bekliyor",
+          "durum": "bitti",
           "havuz": false,
           "kilometre": "",
           "bagimli": [
@@ -4909,9 +4909,9 @@
            "MOT-HRT-13e"
           ],
           "simdi": false,
-          "biten": 0,
+          "biten": 1,
           "toplam": 1,
-          "yuzde": 0,
+          "yuzde": 100,
           "alt": []
          },
          {
@@ -6265,7 +6265,7 @@
       ]
      }
     ],
-    "biten": 270,
+    "biten": 271,
     "toplam": 289,
     "yuzde": 93,
     "simdi": true

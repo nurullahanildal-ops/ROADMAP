@@ -79,6 +79,22 @@ function cevapSatiri(tur, kod, secenekler) {
   return ' <span class="cevapsatir"><input type="text" class="soz" placeholder="Sözün (isteğe bağlı)"> ' + d.join(" ") + "</span>";
 }
 
+// Claude'a sor (MOT-KOS-37e, F-0018): satırda düğme; bu tür + hedef için bitmemiş istek varsa düğme yerine durumu görünür.
+function istekSatiri(v, tur, hedef) {
+  if (!hedef) return "";
+  var h = String(hedef).toLowerCase(), son = null, acik = null;
+  ((v || {}).istekler || []).forEach(function (i) {
+    if (i.tur !== tur || String(i.hedef).toLowerCase() !== h) return;
+    son = i;
+    if (i.durum !== "çözüldü") acik = i;
+  });
+  var i = acik || son, g = "";
+  if (i) g += ' <span class="istekdurum sade" data-durum="' + esc(i.durum) + '">istek ' + esc(i.id) + ": " + esc(i.durum) + (i.madde ? " (" + esc(i.madde) + ")" : "") + "</span>";
+  if (!acik) g += ' <button type="button" class="iste" data-tur="' + esc(tur) + '" data-hedef="' + esc(hedef) + '">' +
+    (tur === "soru" ? "Öneri iste" : tur === "hata" ? "Hata için çözüm üret" : "Sorun için çözüm üret") + "</button>";
+  return g;
+}
+
 function atlananSatiri(q) {
   var a = q.atlanan || [];
   if (!a.length) return "";
@@ -87,12 +103,12 @@ function atlananSatiri(q) {
     a.map(function (x) { return esc(x.kod) + " " + esc(x.baslik); }).join(" · ") + (n > a.length ? " …" : "") + "</div>";
 }
 
-function beklenen(p) {
+function beklenen(p, v) {
   var k = p.kisiden || { sayi: 0, kapilar: [], sorular: [] }, o = [];
   (k.kapilar || []).forEach(function (m) { o.push(kod(m) + ' <span class="sade">(' + esc(m.neden) + ")</span>" + cevapSatiri("kapi", m.kod, [])); });
   (k.sorular || []).forEach(function (q) {
     o.push(esc(q.soru) + ((q.secenek || []).length ? " [" + q.secenek.map(esc).join(" / ") + "]" : "") +
-      (q.oneri ? " · öneri: " + esc(q.oneri) : "") + cevapSatiri("soru", q.kod, q.secenek) + atlananSatiri(q));
+      (q.oneri ? " · öneri: " + esc(q.oneri) : "") + cevapSatiri("soru", q.kod, q.secenek) + istekSatiri(v, "soru", q.kod) + atlananSatiri(q));
   });
   (k.onden || []).forEach(function (m) {
     o.push("Önceden: " + kod(m) + ' <span class="sade">(' + esc(m.neden) + "; " + esc(m.bekleme) + ")</span> " + esc(m.soru) +
@@ -103,7 +119,7 @@ function beklenen(p) {
 
 function sorunlar(v) {
   var s = v.sorunlar || {}, acik = s.acik || [];
-  var o = acik.map(function (x) { return ac("sorun", x.id, "<b>" + esc(x.id) + "</b>") + " " + esc(x.baslik); });
+  var o = acik.map(function (x) { return ac("sorun", x.id, "<b>" + esc(x.id) + "</b>") + " " + esc(x.baslik) + istekSatiri(v, "sorun", x.id); });
   var g = o.length ? liste(o) : "<p>Açık sorun yok.</p>";
   if ((s.engellenen || []).length) g += "<p>Engellenen: " + s.engellenen.map(esc).join(", ") + "</p>";
   return kutu("sorunlar", "Sorunlar (" + acik.length + ")", g);
@@ -112,7 +128,7 @@ function sorunlar(v) {
 function hatalar(v) {
   var s = v.sorunlar || {}, o = [];
   (s.reddedilen || []).slice(0, 5).forEach(function (r) {
-    o.push("Ret " + kod(r.madde) + ' <span class="sade">' + esc(String(r.neden || "").slice(0, 120)) + "</span>");
+    o.push("Ret " + kod(r.madde) + ' <span class="sade">' + esc(String(r.neden || "").slice(0, 120)) + "</span>" + istekSatiri(v, "hata", r.madde && r.madde.kod));
   });
   (s.dersler || []).slice(0, 3).forEach(function (d) {
     o.push(ac("ders", d.baslik, "Ders: " + esc(d.baslik)) + (d.cozum ? ' <span class="sade">→ ' + esc(String(d.cozum).slice(0, 120)) + "</span>" : ""));
@@ -170,7 +186,7 @@ function basla(v) {
 
 function kokpitHtml(veri) {
   var v = veri || {}, p = v.pano || {};
-  return '<div class="kokpit">' + basla(v) + [kaldik(p, v), sirada(p), beklenen(p), sorunlar(v), hatalar(v), bitis(p)].join("") + "</div>";
+  return '<div class="kokpit">' + basla(v) + [kaldik(p, v), sirada(p), beklenen(p, v), sorunlar(v), hatalar(v), bitis(p)].join("") + "</div>";
 }
 
 // Yerleşim (MOT-HRT-13b): üst şerit, altı kart ızgarası, sağ ayrıntı, alt şerit. Metro görünümü ayrı sekmede kalır.
@@ -206,7 +222,7 @@ function altSerit(v) {
 
 function yerlesimHtml(veri) {
   var v = veri || {}, p = v.pano || {};
-  var kartlar = [kaldik(p, v), sirada(p), beklenen(p), sorunlar(v), hatalar(v), bitis(p)].join("");
+  var kartlar = [kaldik(p, v), sirada(p), beklenen(p, v), sorunlar(v), hatalar(v), bitis(p)].join("");
   return ustSerit(v) + '<div class="yerlesim"><main class="kartlar">' + basla(v) + kartlar +
     '</main><aside class="ayrinti" id="ayrinti"><p class="sade">Bir maddeye tıkla: ayrıntısı burada açılır.</p></aside></div>' + altSerit(v);
 }
