@@ -48,7 +48,7 @@ class BoslukTesti(KasaTesti):
         kodlar = [a.kod for a in an.asamalar]
         self.assertEqual(kodlar[0], "amac")
         self.assertEqual(kodlar[-1], "kapanis", "şablonun bütün aşamaları sırayla")
-        self.assertEqual(len(kodlar), 12)
+        self.assertEqual(len(kodlar), 13)
         self.assertTrue(all(a.durum in bosluk.DURUMLAR for a in an.asamalar))
         amac = self.asama(an, "amac")
         self.assertEqual(amac.durum, "kısmen")

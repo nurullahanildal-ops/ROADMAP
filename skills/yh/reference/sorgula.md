@@ -14,3 +14,10 @@ Amaç: yanlış kararı, projeyi yanlış yönlendiren markdown'ı ve eksik soru
 - Kayıt: `_durum/sorgu.json`. Önem: KRİTİK, YÜKSEK, ORTA, DÜŞÜK. Her bulgu `dosya:satır` kanıtı taşır; kanıtsız düşer.
 - Mercekler: amaç ↔ karar, ön-ölüm, yük taşıyan varsayım. Alt ajan salt okur, yazmaz, soru sormaz.
 - Plan mode: inceleme salt okuma; yazım onaydan sonra.
+
+## Tetikleme (MOT-SRG-1f)
+
+- Hat: `sorgu` aşaması `duzen` ile `kapanis` arasında (`yh hat sorgu`: durum + sıradaki adım). Kısa (sonradan dal) hatta yok.
+- Kapanış engeli: cevapsız KRİTİK bulgu varken `yh hat kapanis` engel verir, kod kapısı açılmaz.
+- Kanca (Stop): son taramadan beri 25 yaprak bitince ya da bir kilometre taşı tamamlanınca `yh sorgula tara` önerilir.
+- Kos: cevapsız KRİTİK bulgu varken `yh kos sonraki` `DUR sorgu: …` verir; `yh sorgula uygula` ile cevaplanınca sürer.

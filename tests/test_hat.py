@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 
 from tests.ornek import KasaTesti
-from yolharitasi import hat, islem, yeniden
+from yolharitasi import hat, islem, kanit, yeniden
 from yolharitasi.cli import calistir
 from yolharitasi.hata import YhHata
 from yolharitasi.sira import imlec
@@ -125,7 +125,7 @@ class HatTesti(KasaTesti):
         be = self.hat_kur(dal="BE-SES")
         self.asamalari_bitir(be)
         self.assertEqual(islem.basla(self.ayar, "ui-ajn-2b").kutu, "/", "yarım projede hatsız dal yeni dal sayılmaz")
-        self.assertEqual(len(hat.kur(self.ayar, "BE-HAT", dal="UI")), 13, "bütün proje planı yok: tam hat")
+        self.assertEqual(len(hat.kur(self.ayar, "BE-HAT", dal="UI")), 14, "bütün proje planı yok: tam hat")
 
     def test_hat_yoksa_etkisiz(self) -> None:
         self.assertIn("kurulu değil", hat.durum(self.ayar))
@@ -159,6 +159,28 @@ class KilometreTesti(KasaTesti):
         yeniden.ayarla(self.ayar, "ui-ajn-2b", "kilometre", "[[M2 b]]", "x")
         self.assertEqual(islem.basla(self.ayar, "ui-ajn-2b").kutu, "/")
 
+    def test_ekle_kilometre_bagi(self) -> None:
+        """MOT-BAS-21: `yh ekle --kilometre` maddeyi taşa bağlar (tekil önek yeter); yok / belirsiz ad reddedilir."""
+        from yolharitasi import devir
+
+        islem.kilometre_ac(self.ayar, "M1 Ses hazır", "ses", "test", sira=1)
+        islem.kilometre_ac(self.ayar, "M2 Ekran", "ekran", "kişi", sira=2)
+        islem.kilometre_ac(self.ayar, "M2x Yedek", "yedek", "kişi", sira=3)
+        cikti = io.StringIO()
+        with contextlib.redirect_stdout(cikti):
+            self.assertEqual(calistir(["--kok", str(self.kok), "ekle", "BE-SES", "Taşlı alt dal", "--kilometre", "M1"]), 0)
+        kod = cikti.getvalue().split()[1].lower()
+        h = self.harita()
+        self.assertEqual(h.madde(kod).deger("kilometre"), "[[M1 Ses hazır]]")
+        self.assertEqual(h.kilometre(h.madde(kod)), "M1 Ses hazır")
+        self.assertEqual(devir.kilometre_yuzde(h, "M1 Ses hazır"), (0, 1), "plan sonunda 0/0 değil")
+        self.assertEqual(islem.kilometre_adi(self.ayar, "[[M2 Ekran]]"), "M2 Ekran")
+        with self.assertRaisesRegex(YhHata, "kilometre taşı yok"):
+            islem.kilometre_adi(self.ayar, "M9")
+        islem.kilometre_ac(self.ayar, "M2 Ekran ikinci", "x", "x", sira=4)
+        with self.assertRaisesRegex(YhHata, "belirsiz"):
+            islem.kilometre_adi(self.ayar, "M2")
+
     def skill_yaz(self, kok: Path, ad: str, on: str) -> None:
         d = kok / ad
         d.mkdir(parents=True)
@@ -181,6 +203,11 @@ class KilometreTesti(KasaTesti):
         self.assertIn('npx skills find "pdf form doldurma"', cikti)
         self.assertIn("önce kişiye sor", cikti, "varsayılan ag = sor")
         self.assertIn(f"--dugum {self.harita().madde(ids[2]).kod}", cikti, "soru skill aşamasına bağlanır")
+        # MOT-BAS-19: önerilen kapanış kanıtı yh bitti'de tanınır (ölçüm)
+        satir = next(s for s in cikti.splitlines() if s.startswith("aday yoksa kapanış:"))
+        self.assertIn("kullanılır: pdf", satir)
+        onerilen = satir.split("--kanit ", 1)[1].strip('"')
+        self.assertEqual(kanit.denetle(onerilen, self.kok), ["ölçüm"])
         self.assertIn("grafik", hat.skill_tara(self.ayar, "grafik çizimi", koklar), "blok açıklama okunur")
         with self.assertRaisesRegex(YhHata, "sorgu yok"):
             hat.skill_tara(self.ayar, "", koklar)
@@ -913,9 +940,9 @@ class KilometreTesti(KasaTesti):
         with self.assertRaisesRegex(YhHata, "açık `kapanis`|bağımlılığı bitmemiş"):
             islem.bitti(self.ayar, ids[-1], "kişi: tamam")
         liste = hat.kapanis_listesi(self.ayar)
-        self.assertIn("aşama bitmedi: duzen", liste)
+        self.assertIn("aşama bitmedi: sorgu", liste)
         self.assertIn("kişide bekleyen soru: UI-AJN-2a", liste)
-        with self.assertRaisesRegex(YhHata, "plan kapanmaz: aşama bitmedi: duzen"):
+        with self.assertRaisesRegex(YhHata, "plan kapanmaz: aşama bitmedi: sorgu"):
             hat.kapanis_sor(self.ayar)
         islem.basla(self.ayar, ids[-2])
         islem.bitti(self.ayar, ids[-2], "kişi: aşama tamam")

@@ -24,7 +24,7 @@ from pathlib import Path
 from typing import Any
 
 from .ayar import Ayar, sablon_oku
-from .bicim import BITMIS
+from .bicim import BITMIS, link_adi
 from .harita import Harita
 from .hata import YhHata
 from .islem import ekle
@@ -298,6 +298,12 @@ def skill_tara(ayar: Ayar, sorgu: str = "", koklar: list[Path] | None = None, si
         + (f" --dugum {dugum}" if dugum else "")
         + " --secenek kur --secenek kurma --oneri kur"
     )
+    # MOT-BAS-19: eksik aday yoksa kapanış ölçüm kanıtıyla (kişi beyanı uydurulmaz); kanit.denetle bunu tanır
+    kullan = ", ".join(s.ad for s in adaylar[:5]) or "yok"
+    satirlar.append(
+        f"aday yoksa kapanış: yh bitti {dugum or '<aşama ID>'} --kanit "
+        f'"ölçüm: {len(skiller)} kurulu skill, eşleşen {len(adaylar)} · kullanılır: {kullan} · aday yok"'
+    )
     return "\n".join(satirlar)
 
 
@@ -346,8 +352,13 @@ def benzer(ayar: Ayar, boyut: str = "L") -> str:
         satirlar.append(f'aşama kapanabilir: yh bitti {m.kod} --kanit "fikir: {k.id} {k.durum}"')
     else:
         en_az = fikir.EN_AZ_DEPO.get(k.boyut, 3)
+        if str(ayar.ham.get("arastirma", {}).get("ag", "sor")) == "kapali":
+            # MOT-BAS-20: ağ kapalı; depo hafızadan yazılmaz, kart iç taramayla kanıtlanır (yerleştirme kişi onayına düşer)
+            dis = "dış tarama yok (ag = kapali: `Dış tarama` bölümüne yalnız 'ağ kapalı, yapılmadı' yaz)"
+        else:
+            dis = f"dış tarama (en az {en_az} depo)"
         satirlar += [
-            f"1. merdiven (reference/fikir.md): iç tarama, dış tarama (en az {en_az} depo), seçilen yol",
+            f"1. merdiven (reference/fikir.md): iç tarama, {dis}, seçilen yol",
             "2. kapalı benzer program varsa tersine mühendislik yalnız önerilir (yasal kopya, kod kopyalanmaz):",
             f'   yh sor --kisiye "Kapalı benzer <ad> için tersine mühendislik yapılsın mı?" --dugum {m.kod}'
             " --secenek yap --secenek yapma --oneri yapma --tur tersine",
@@ -1104,8 +1115,13 @@ def maddeler_listesi(ayar: Ayar) -> str:
     satirlar.append(f"{kod} ağacı (alt dal = üst düzey madde, madde = altındakiler):")
     satirlar += _agac_satirlari(_dal_notu(h, kod)) or ["  (boş)"]
     satirlar.append(
-        f'  alt dal: yh ekle {kod} "<alt dal>"  ·  madde: yh ekle {kod} "<madde>" --ust <alt dal ID> [--dependsOn <önceki>]'
+        f'  alt dal: yh ekle {kod} "<alt dal>" [--kilometre <taş>]  ·  madde: yh ekle {kod} "<madde>" --ust <alt dal ID>'
+        " [--dependsOn <önceki>]"
     )
+    # MOT-BAS-21: alt dal taşa bağlanmazsa plan sonunda kilometre ilerlemesi 0/0 kalır (madde taşı üstünden alır)
+    dal = _dal_notu(h, kod)
+    if (ayar.harita / "kilometre").is_dir() and dal is not None and not link_adi(dal.on_str("kilometre")):
+        satirlar.append("  kilometre: alan notunda taş yok; her alt dalı --kilometre ile bağla (yoksa ilerleme 0/0)")
     satirlar.append(SONRAKI_ALT[_alt_onayi(ayar, h, simdiki)[0]].replace("<ID>", str(simdiki.kod)))
     return "\n".join(satirlar)
 
@@ -2252,6 +2268,33 @@ SONRAKI_KAPANIS = {
 }
 
 
+def sorgu_listesi(ayar: Ayar) -> str:
+    """Hat `sorgu` aşaması (MOT-SRG-1f): kapıdan önce yanlış karar / yanıltıcı belge taraması; durum + sıradaki adım."""
+    from . import sorgu
+    from .sorgu_uygula import bulgu_no
+
+    h = Harita.yukle(ayar)
+    m = _asama(h, "sorgu")
+    if m is None:
+        raise YhHata("açık `sorgu` aşaması yok (yh hat durum)")
+    veri = sorgu.oku(ayar)
+    bul = veri.get("bulgular", [])
+    satirlar = [f"{m.kod} sorgu · {sorgu.durum(ayar)}"]
+    if "motor" not in veri:
+        satirlar.append("sıradaki: yh sorgula tara (motor taraması), sonra yh sorgula uygula")
+        return "\n".join(satirlar)
+    acik = [b for b in bul if b.get("durum") is None]
+    kritik = sorgu.kritik_acik(ayar)
+    satirlar.append(f"açık {len(acik)} · KRİTİK açık {len(kritik)}")
+    satirlar += [f"  {bulgu_no(b)} {b.get('ozet', '')[:80]}" for b in kritik[:5]]
+    if kritik:
+        satirlar.append("sıradaki: yh sorgula uygula (KRİTİK cevaplanmadan aşama kapanmaz, kos DUR)")
+    else:
+        kanit = f"sorgu: tara {len(bul)} bulgu, KRİTİK açık 0, açık {len(acik)}"
+        satirlar.append(f'aşama kapanabilir: yh bitti {m.kod} --kanit "{kanit}"')
+    return "\n".join(satirlar)
+
+
 def _kapanis_asamasi(h: Harita) -> Any:
     m = _asama(h, "kapanis")
     if m is None:
@@ -2315,6 +2358,10 @@ def kapanis_ozeti(ayar: Ayar) -> Kapanis:
     engeller = [f"aşama bitmedi: {a} {k}" for a, k, e in asamalar if e not in BITMIS]
     if not any(a for _, a, _ in alanlar):
         engeller.append("kod ağacında açık madde yok (yh hat maddeler)")
+    from .sorgu import kritik_metni
+
+    if kritik := kritik_metni(ayar):
+        engeller.append(f"sorgu: {kritik}")
     if hata:
         engeller.append(f"yh dogrula: {hata} hata")
     if eksik:

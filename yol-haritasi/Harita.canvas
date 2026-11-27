@@ -7,7 +7,7 @@
    "y": 0,
    "width": 400,
    "height": 120,
-   "text": "# yol-haritasi\n██████████████████░░ %90\n194 / 214 iş bitti"
+   "text": "# yol-haritasi\n██████████████████░░ %91\n195 / 214 iş bitti"
   },
   {
    "id": "buradasin",
@@ -35,7 +35,7 @@
    "y": 200,
    "width": 320,
    "height": 90,
-   "text": "## Diğer\n█████████░ %90 (194/214)",
+   "text": "## Diğer\n█████████░ %91 (195/214)",
    "color": "5"
   },
   {
@@ -185,7 +185,7 @@
    "y": 1940,
    "width": 320,
    "height": 118,
-   "text": "**Sorgu**\n██████░░░░ %62 (5/8)\nyh-sorgula: yanlış kararı ve yanıltıcı belgeyi kod yazılmad…",
+   "text": "**Sorgu**\n████████░░ %75 (6/8)\nyh-sorgula: yanlış kararı ve yanıltıcı belgeyi kod yazılmad…",
    "color": "3"
   },
   {

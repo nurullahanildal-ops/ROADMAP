@@ -871,6 +871,10 @@ def sonraki(
     if gozetimsiz:
         askiya_al(ayar)
     h = Harita.yukle(ayar)
+    from . import sorgu
+
+    if kritik := sorgu.kritik_metni(ayar):  # MOT-SRG-1f: yanlış karar üstüne kod yazılmaz
+        return _dur(f"sorgu: {kritik}")
     m = imlec(h, otomatik=True)
     if m is None:
         soru = _bekleyen_soru(h)

@@ -35,6 +35,51 @@ def yaz(ayar: Ayar, veri: dict[str, Any]) -> None:
     _dosya(ayar).write_text(json.dumps(veri, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
 
 
+ESIK = 25  # son taramadan beri bu kadar yaprak bitince yeniden tarama önerilir (MOT-SRG-1f)
+
+
+def kritik_acik(ayar: Ayar) -> list[dict[str, Any]]:
+    """Cevaplanmamış (durum yok) KRİTİK bulgular: kos DUR, plan kapanışı engeli."""
+    return [b for b in oku(ayar).get("bulgular", []) if b.get("onem") == "KRİTİK" and b.get("durum") is None]
+
+
+def kritik_metni(ayar: Ayar) -> str:
+    k = kritik_acik(ayar)
+    if not k:
+        return ""
+    from .sorgu_uygula import bulgu_no
+
+    no = ", ".join(bulgu_no(b) for b in k[:3])
+    return f"{len(k)} KRİTİK sorgu bulgusu açık ({no}): yh sorgula uygula"
+
+
+def _bitmis_yaprak(h: Harita) -> int:
+    return sum(1 for m in h.maddeler.values() if m.yaprak and m.kutu == "x")
+
+
+def _tam_kilometreler(ayar: Ayar, h: Harita) -> list[str]:
+    from .cizim import kilometreler
+
+    return [ad for ad, b, t in kilometreler(ayar, h) if t and b == t]
+
+
+def taban_yaz(ayar: Ayar, h: Harita, veri: dict[str, Any]) -> None:
+    """Tarama anındaki ilerleme: eşik / kilometre önerisi bundan sonrasını sayar."""
+    veri["taban"] = {"bitmis": _bitmis_yaprak(h), "kilometre": _tam_kilometreler(ayar, h)}
+
+
+def oneri(ayar: Ayar, h: Harita) -> str:
+    """Yeni tarama gerekiyorsa tek satır öneri (kanca), yoksa boş. Eşik: `ESIK` yaprak ya da yeni tamamlanan kilometre taşı."""
+    taban = oku(ayar).get("taban") or {}
+    yeni_km = [k for k in _tam_kilometreler(ayar, h) if k not in taban.get("kilometre", [])]
+    fark = _bitmis_yaprak(h) - int(taban.get("bitmis", 0))
+    if yeni_km:
+        return f"kilometre taşı tamam ({', '.join(yeni_km[:2])}): `yh sorgula tara` önerilir"
+    if fark >= ESIK:
+        return f"son taramadan beri {fark} madde bitti (eşik {ESIK}): `yh sorgula tara` önerilir"
+    return ""
+
+
 def durum(ayar: Ayar) -> str:
     bul = oku(ayar).get("bulgular", [])
     if not bul:

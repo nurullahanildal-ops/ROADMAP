@@ -307,6 +307,15 @@ def _duzen(a: Asama, ayar: Ayar, kar: dict[str, Karar], h: Harita) -> None:
         a.ajan = "yh yarim yapi --uygula --dugum <ID> (CLAUDE.md taslağı onaylı yazım)"
 
 
+def _sorgu(a: Asama, ayar: Ayar, kar: dict[str, Karar], h: Harita) -> None:
+    """Sorgu aşaması motor işi (MOT-SRG-1f): kişiye sorulmaz; tarama kaydı varsa kısmen, yoksa ajan komutu."""
+    from . import sorgu
+
+    if "motor" in sorgu.oku(ayar):
+        a.durum, a.kanit = "kısmen", [sorgu.durum(ayar)]
+    a.ajan = "yh sorgula tara; yh sorgula uygula; KRİTİK kalmayınca yh bitti"
+
+
 def _kapanis(a: Asama, ayar: Ayar, kar: dict[str, Karar], h: Harita) -> None:
     a.durum = "sonra"
     a.kanit.append("dal başına kod kapısı (2h); önce ayıklama (2f) ve yeni sıra (2g)")
@@ -324,6 +333,7 @@ DENETIM = {
     "risk": _risk,
     "maddeler": _maddeler,
     "duzen": _duzen,
+    "sorgu": _sorgu,
     "kapanis": _kapanis,
 }
 

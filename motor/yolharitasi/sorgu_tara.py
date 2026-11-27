@@ -222,6 +222,7 @@ def calistir(ayar: Ayar, h: Harita) -> tuple[dict[str, Any], str]:
     kalan = [b for b in veri.get("bulgular", []) if b.get("mercek") != "motor"]
     veri["bulgular"] = kalan + s["bulgular"]
     veri["motor"] = {"zaman": olay.simdi(), "toplam": s["toplam"], "tasan": s["tasan"], "sayim": s["sayim"]}
+    sorgu.taban_yaz(ayar, h, veri)
     sorgu.yaz(ayar, veri)
     olay.yaz(ayar.durum_dizini, "sorgu", eylem="tara", toplam=s["toplam"], tasan=s["tasan"], sayim=s["sayim"])
     satir = [f"sorgula tara: {s['toplam']} bulgu" + (f" (ilk {EN_COK} kayıtta, taşan {s['tasan']})" if s["tasan"] else "")]

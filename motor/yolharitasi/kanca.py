@@ -91,8 +91,10 @@ def baslangic(girdi: dict[str, Any]) -> dict[str, Any] | None:
 
 
 def bitis(girdi: dict[str, Any]) -> dict[str, Any] | None:
+    from . import sorgu
     from .devir import baglam_token, baglam_yuzde
     from .harita import Harita
+    from .hata import YhHata
     from .katman import maliyet_yaz
 
     kok = _kok(girdi)
@@ -114,6 +116,11 @@ def bitis(girdi: dict[str, Any]) -> dict[str, Any] | None:
         uyari.append(f"{yapilan.kod} hâlâ [/]: bitti ise `yh bitti {yapilan.kod} --kanit …`")
     if yuzde is not None and yuzde >= int(ayar.ham.get("devir", {}).get("baglam_esigi", 50)):
         uyari.append(f"bağlam ~%{yuzde}: `yh devir` kartı YENİ sohbet önerir")
+    try:
+        if (o := sorgu.oneri(ayar, h)):
+            uyari.append(o)
+    except (OSError, ValueError, YhHata):
+        pass
     if not uyari:
         return None
     return {"systemMessage": "yh: " + " · ".join(uyari)}

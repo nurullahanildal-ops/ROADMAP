@@ -287,7 +287,7 @@ def _ayristirici() -> argparse.ArgumentParser:
     alt.add_parser("durum-satiri", help="statusLine için tek satır: kos canlı durumu ya da yüzde + sıradaki (F-0008)")
     k = alt.add_parser("hat", help="başlangıç hattı: aşamalar + kod kapısı (F-0001)")
     eylemler = ["kur", "durum", "skill", "benzer", "indirme", "dallar", "kararlar", "test", "hesap", "risk", "maddeler"]
-    eylemler += ["duzen", "kapanis"]
+    eylemler += ["duzen", "sorgu", "kapanis"]
     k.add_argument("eylem", choices=eylemler)
     k.add_argument(
         "alt",
@@ -490,6 +490,8 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
                 print(_hat_hesap(a, ayar, hat))
             elif a.eylem == "risk":
                 print(_hat_risk(a, ayar, hat))
+            elif a.eylem == "sorgu":
+                print(hat.sorgu_listesi(ayar))
             elif a.eylem == "kapanis":
                 print(_hat_kapanis(a, ayar, hat))
             else:

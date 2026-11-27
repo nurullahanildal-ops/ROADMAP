@@ -1449,3 +1449,8 @@
 {"zaman": "2026-11-27T18:05:47+03:00", "olay": "basla", "id": "mot-srg-1e", "zorla": null}
 {"zaman": "2026-11-27T18:10:40+03:00", "olay": "bitti", "id": "mot-srg-1e", "kanit": "sorgu_uygula.py: G mekanik yama (bozuk bağ silinir), anlam en çok 5 soru Etki×Belirsizlik önerili, --cevap kisi kararı (yerine) + bulundu:: madde, cevapsız karar yazmaz; tests/test_sorgu_uygula.py 8/8; tam takım 477 OK; ruff+mypy temiz", "tur": ["test"], "dogrulama": 0, "komutlar": null}
 {"zaman": "2026-11-27T18:10:44+03:00", "olay": "kos_kaydet", "id": "mot-srg-1e", "sonuc": "tamam", "ozet": "durum: bitti", "arac": 27, "token": 1466987}
+{"zaman": "2026-11-27T18:10:44+03:00", "olay": "kos_commit", "id": "mot-srg-1e", "sha": "f6f8e9b", "dosya": 17}
+{"zaman": "2026-11-27T18:10:44+03:00", "olay": "kos_sur_tur", "id": "mot-srg-1e", "sonuc": "TAMAM"}
+{"zaman": "2026-11-27T18:10:44+03:00", "olay": "basla", "id": "mot-srg-1f", "zorla": null}
+{"zaman": "2026-11-27T18:17:46+03:00", "olay": "bitti", "id": "mot-srg-1f", "kanit": "hat sorgu aşaması (sablon + hat.sorgu_listesi + bosluk._sorgu), kapanış engeli, kanca eşik/kilometre önerisi (sorgu.oneri), kos DUR KRİTİK; tests/test_sorgu_tetik.py 7/7; tam takım 484 OK; ruff+mypy temiz", "tur": ["test"], "dogrulama": 0, "komutlar": null}
+{"zaman": "2026-11-27T18:17:50+03:00", "olay": "kos_kaydet", "id": "mot-srg-1f", "sonuc": "tamam", "ozet": "durum: bitti", "arac": 37, "token": 2146635}

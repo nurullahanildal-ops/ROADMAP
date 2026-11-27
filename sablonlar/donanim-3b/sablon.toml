@@ -108,6 +108,10 @@ kod = "duzen"
 baslik = "Dosya düzeni çekirdeği: model / betik / çıktı klasörleri + CLAUDE.md taslağı (onaylı yazım)"
 
 [[asama]]
+kod = "sorgu"
+baslik = "Sorgu: yanlış karar ve yanıltıcı belge kod yazılmadan taranır (yh sorgula); KRİTİK bulgu açıkken kapı kapalı"
+
+[[asama]]
 kod = "kapanis"
 baslik = "Plan kapanışı: yh dogrula + kapsam temiz, kişi onayı; üretim / betik kapısı açılır"
 

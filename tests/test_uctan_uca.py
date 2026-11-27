@@ -71,7 +71,7 @@ class UctanUcaTesti(unittest.TestCase):
             encoding="utf-8",
         )
         self.yh("alan", "YON-HAT", "Başlangıç hattı", "--kategori", "YON", "--amac", "plan bitince kod")
-        self.assertIn("12 aşama", self.yh("hat", "kur", "--alan", "YON-HAT"))
+        self.assertIn("13 aşama", self.yh("hat", "kur", "--alan", "YON-HAT"))
         self.assertIn("kod kapısı: kapalı", self.yh("hat", "durum"))
 
         # 1. amac: amaç + kapsam dışı kararı, kilometre (MVP).
@@ -209,6 +209,13 @@ class UctanUcaTesti(unittest.TestCase):
         self.yh("hat", "duzen", "uygula")
         self.assertNotIn(b"\r\n", (self.kok / "CLAUDE.md").read_bytes())
         self.assertTrue((self.kok / "src" / ".gitkeep").is_file())
+
+        # 12a. sorgu: motor taraması, KRİTİK açık değil (MOT-SRG-1f).
+        s = self.asama("sorgu")
+        self.assertIn("yh sorgula tara", self.yh("hat", "sorgu"))
+        self.yh("sorgula", "tara")
+        self.assertIn("aşama kapanabilir", self.yh("hat", "sorgu"))
+        self.yh("bitti", s, "--kanit", "kişi: sorgu tarandı, KRİTİK açık 0")
 
         # 12. kapanis: doğrulama temiz; kişi onayı olmadan kapanmaz, onayla kod kapısı açılır.
         a = self.asama("kapanis")
