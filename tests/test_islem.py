@@ -4,10 +4,18 @@ import shutil
 import subprocess
 import sys
 import unittest
+from pathlib import Path
 
 from tests.ornek import KasaTesti
 from yolharitasi import islem, olay
 from yolharitasi.hata import YhHata
+from yolharitasi.kanit import _sha_gecerli, denetle
+
+
+def _kisa_sha(tam: str) -> str:
+    """Kanıtın tanıdığı en kısa önek (en az 7). `--short` SHA hepsi rakam çıkabilir (~%4); öyle SHA kanıt
+    sayılmaz (sayıyla karışır), test rastgele düşerdi (MOT-BAS-18)."""
+    return next(tam[:n] for n in range(7, len(tam) + 1) if _sha_gecerli(tam[:n]))
 
 
 class BaslaBittiTesti(KasaTesti):
@@ -110,7 +118,7 @@ class BaslaBittiTesti(KasaTesti):
 
         git("init", "-q")
         git("-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "--allow-empty", "-m", "ilk")
-        sha = git("rev-parse", "--short", "HEAD").strip()
+        sha = _kisa_sha(git("rev-parse", "HEAD").strip())
         with self.assertRaisesRegex(YhHata, "commit bulunamadı"):
             islem.bitti(self.ayar, "be-ses-2", "commit 0badc0de1")
         r = islem.bitti(self.ayar, "be-ses-2", f"commit {sha}")
@@ -127,9 +135,7 @@ class BaslaBittiTesti(KasaTesti):
 
         git("init", "-q")
         git("-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "--allow-empty", "-m", "ilk")
-        sha = git("rev-parse", "--short", "HEAD").strip()
-        if not any(c.isalpha() for c in sha) or not any(c.isdigit() for c in sha):
-            self.skipTest("SHA hem harf hem rakam içermiyor")
+        sha = _kisa_sha(git("rev-parse", "HEAD").strip())
         with self.assertRaisesRegex(YhHata, "başka depo bulunamadı"):
             islem.bitti(self.ayar, "be-ses-2", f"yok-depo@{sha}")
         with self.assertRaisesRegex(YhHata, "commit bulunamadı"):
@@ -143,6 +149,15 @@ class BaslaBittiTesti(KasaTesti):
         islem.iptal(self.ayar, "ui-ajn-2b", "kapsam dışı")
         m = self.harita().madde("ui-ajn-2b")
         self.assertEqual((m.kutu, m.deger("iptal")), ("-", "kapsam dışı"))
+
+
+class KisaShaTesti(unittest.TestCase):
+    def test_hepsi_rakam_sha_kanit_sayilmaz_onek_uzar(self) -> None:
+        tam = "1234567" + "a" + "0" * 32
+        with self.assertRaisesRegex(YhHata, "kanıt tanınmadı"):
+            denetle(f"commit {tam[:7]}", Path("."))
+        self.assertEqual(_kisa_sha(tam), tam[:8])
+        self.assertEqual(_kisa_sha("abc1234" + "0" * 33), "abc1234")
 
 
 class EkleTesti(KasaTesti):

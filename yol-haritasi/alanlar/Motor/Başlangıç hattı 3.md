@@ -30,7 +30,7 @@ Amaç: Fikirden soy ağacına: kod yazılmadan önceki her adım sırayla sorula
 - [x] **11** Birden çok açık hat: aşama komutları (dallar / maddeler / kapanis) ilk açık hattı seçer; iki kısa hat aynı anda açıkken hat seçimi (--hat <ID>) [id:: mot-bas-11] ^mot-bas-11
   - bulundu:: [[Başlangıç hattı#^mot-bas-1p|MOT-BAS-1p]]
   - kanit:: test 374/374 OK (test_hat.CokluHatTesti 2/2: iki kısa hat açıkken seçimsiz ilk açık hat, hat.secili_hat / --hat <ID> hat üstü ya da aşama ID'siyle öteki hat, dallar ekle seçilen hatta, durum çoklu açık hat ipucu) · ruff temiz · mypy 48 dosya temiz · dosya: motor/yolharitasi/hat.py
-  - bulunan:: 0/1
+  - bulunan:: 1/1
 - [x] **12** yh kapsam: ice:: yarim:… / denetim:… anahtarlı maddeler [[ice]] kaynağı olmadığı için 'kaynakta yok (kapandı)' sayılıyor; kaynagi_kapanan yalnız [[ice]] birim anahtarlarına baksın [id:: mot-bas-12] ^mot-bas-12
   - bulundu:: [[Başlangıç hattı 3#^mot-bas-10b|MOT-BAS-10b]]
   - kanit:: ice.kaynagi_kapanan yalnız [[ice]] önekli anahtarlara bakar (ICE_ONEK); yarim:/denetim:/ayikla:/bosluk: sayılmaz; test_ice.test_baska_ureticinin_anahtari_sayilmaz; 375 test OK, ruff + mypy temiz
