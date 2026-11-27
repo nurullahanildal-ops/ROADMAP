@@ -1,0 +1,39 @@
+# Değişiklikler
+
+Her sürümün değişiklikleri burada toplanır; en yeni üstte. Biçim: [Keep a Changelog](https://keepachangelog.com/),
+sürüm numarası: [Semantic Versioning](https://semver.org/).
+
+## Sürüm düzeni
+
+- Sürüm numarası tek yerden okunur: `motor/yolharitasi/__init__.py` içindeki `__version__`. Aynı numara
+  `pyproject.toml`, `.claude-plugin/plugin.json`, `eklenti/yh-agac/manifest.json` ve `eklenti/yh-harita/package.json`
+  içinde de yazar; test (`tests/test_surum.py`) hepsinin eşit olduğunu ve burada o sürümün başlığı bulunduğunu denetler.
+- `0.x` döneminde: yeni özellik ya da uyumu bozan değişiklik ikinci haneyi (`0.2.0`), yalnız düzeltme üçüncü haneyi
+  (`0.1.1`) artırır. `1.0.0` ile biçim ve komutlar sabitlenir.
+- Not / ayar biçimi (`BICIM`) yükselirse sürüm de yükselir ve bu notta "Göç" satırı yazılır: her projede `yh goc`, sonra
+  `yh goc --uygula`.
+- Yeni değişiklik önce **Yayımlanmamış** başlığına yazılır. Sürüm çıkarken başlık `## [X.Y.Z] — YYYY-AA-GG` olur, numara
+  beş dosyada birlikte değişir, commit'ten sonra etiket konur: `git tag -a vX.Y.Z -m "yh X.Y.Z"` ve
+  `git push origin vX.Y.Z`. Etiket ve push kişinin işidir.
+
+## [Yayımlanmamış]
+
+## [0.1.0] — yayımlanmadı (ilk sürüm, etiket `v0.1.0` bekliyor)
+
+Biçim: `BICIM = 1`.
+
+### Eklendi
+
+- `/yh` komutu ve motor: kaldığın yer, sıradaki iş, kanıtla kapanış ve SONRAKİ ADIM (devir) kartı. Harita Obsidian
+  notlarında durur, durumu motor tutar.
+- Yeni proje başlangıç hattı: amaç ve kapsam, benzer yazılım, kararlar, dallar, maddeler, dosya düzeni; plan bitmeden kod
+  başlamaz (kod kapısı).
+- Yarım projeye kurulum: salt okuma keşif, var olan planların maddeye çevrilmesi; onaysız dosya yazılmaz.
+- Gece koşusu: maddeler alt ajan zinciriyle sırayla yürür; model ve efor seçimi, limitte bekleme, sabah raporu ve toplu
+  soru.
+- Roadmap notu, soy ağacı (`Harita.canvas`), bitiş tahmini ve HTML harita / VS Code eklentileri.
+- Kanıt denetimi (commit, test, ölçüm), toplu soru, fikir hattı ve proje içi ders hafızası.
+- Kullanıcı düzeyi kurulum (`kur.py`), güncelleme (`--guncelle`), kaldırma (`kur_kullanici.py --kaldir`) ve biçim göçü
+  (`yh goc`).
+- Linux, macOS ve Windows başlatıcısı (`py` / `python3` seçimi); GitHub Actions ile Windows ve Ubuntu'da test, ruff, mypy.
+- Yayın paketi için gizlilik denetimi; Türkçe ve İngilizce README.
