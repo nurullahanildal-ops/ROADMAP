@@ -49,9 +49,10 @@ Amaç: sorgulama beyni, devir kartı, dosya yeri ve fikir hattı (§8–§10, §
     - oneri:: ekle
     - karar:: [[K-0016 Depo CLAUDE.md'ye hafıza kuralı satırı eklensin mi]]
     - kanit:: test 140/140; dosya: CLAUDE.md (Hafıza satırı, LF); TASARIM §3 ayar + §7 + §14 + §23 ders bağları satırı; kişi: ekle (K-0016); commit yok
-- [ ] **3** test_devir.test_kendi_haritasi gerçek olay günlüğüne bağlı: son Biten kanıtı 'test|commit|ölçüm|kişi' ile başlamazsa kırılır (YAY-HER-2i 'motor/…' kanıtı kırdı); kanıt sınıfından denetle [id:: mot-bey-3] ^mot-bey-3
+- [x] **3** test_devir.test_kendi_haritasi gerçek olay günlüğüne bağlı: son Biten kanıtı 'test|commit|ölçüm|kişi' ile başlamazsa kırılır (YAY-HER-2i 'motor/…' kanıtı kırdı); kanıt sınıfından denetle [id:: mot-bey-3] ^mot-bey-3
   - dosyalar:: tests/test_devir.py
   - bulundu:: [[Herkese açık sürüm 2#^yay-her-2a|YAY-HER-2a]]
+  - kanit:: test 378/378 tam takım OK; ruff temiz; test_kendi_haritasi kanıt sınıfına değil son bitti kaydının kanıt metnine bağlandı
 - [ ] **4** Fikir süreci: plan mode'da araştır, sor, onaydan sonra dallara ve maddelere böl (F-0007) [id:: mot-bey-4] ^mot-bey-4
   - kaynak:: [[F-0007 Fikir süreci plan mode'da araştır, sor, dallara bö]]
   - [ ] **4a** /yh-fikir plan mode'a girer: benzer, merdiven ve soru turu salt okuma; yazım onaydan sonra (commands/yh-fikir.md, reference/fikir.md, TASARIM §21) [id:: mot-bey-4a] ^mot-bey-4a

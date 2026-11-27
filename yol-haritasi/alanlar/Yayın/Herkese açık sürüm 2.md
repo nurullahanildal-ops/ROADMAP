@@ -14,7 +14,7 @@ Amaç: herkese açık sürüm ve ikinci proje (§22.6; Y9).
     - onay:: kisi
     - oncelik:: P1
     - kanit:: test test_urun_amaci 2/2 (amaç cümleleri toml [proje] amac = TASARIM §0 = README taslağı = 00 Proje Tanıtımı); takım 178/179 (test_devir kendi_haritasi: önceki YAY-HER-2i kanıt biçimi); ruff+mypy temiz; dogrula 0 hata; dosya: .yolharitasi.toml, docs/TASARIM.md §0, docs/YAYIN-METNI.md, 00 Proje Tanıtımı (yh uret), tests/test_urun_amaci.py
-    - bulunan:: 1/2
+    - bulunan:: 2/2
   - [x] **2b** Pilot belgesi ikinci projeye: docs/PILOT-*.md içeriği ikinci projenin R-109 planına taşınır, buradan silinir (K-0019; ikinci projeye yazma bu karara dayanır) [id:: yay-her-2b] ^yay-her-2b
     - kaynak:: [[F-0004 İkinci projeyi repodan tamamen çıkar; yh kendi başına]]
     - onay:: kisi

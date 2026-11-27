@@ -121,8 +121,10 @@ class GercekOlaylarTesti(unittest.TestCase):
             k = devir.kart(yukle(d), baglam=30, model="opus", yaz=False)
             son = [x for x in kayitlar if x["olay"] == "bitti"][-1]["id"]
             self.assertTrue(satir(k, "Biten").lower().startswith(son), (son, satir(k, "Biten")))
-            # Kanıt türü gerçek haritaya bağlı: son kayıt dosya kanıtı da olabilir; yalnız "kanıt <şey>" biçimi aranır.
-            self.assertRegex(satir(k, "Biten"), r"kanıt \S+")
+            # Kanıt içeriği gerçek haritaya bağlı (test|commit|ölçüm|kişi|motor/… olabilir): sınıf değil, kart
+            # kanıtı son 'bitti' kaydının kanıtının ilk 60 karakteri olmalı.
+            kanit = str([x for x in kayitlar if x["olay"] == "bitti"][-1].get("kanit", ""))[:60]
+            self.assertTrue(f"· kanıt {kanit}" in satir(k, "Biten"), (kanit, satir(k, "Biten")))
         finally:
             shutil.rmtree(d, ignore_errors=True)
 
