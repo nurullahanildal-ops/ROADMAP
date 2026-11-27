@@ -65,6 +65,8 @@ def baslangic(girdi: dict[str, Any]) -> dict[str, Any] | None:
         return None
     ayar = yukle(kok)
     _limit_tazele_baslat(ayar, girdi)
+    with contextlib.suppress(OSError):  # MOT-KOS-3: yeni/temizlenen oturum önceki oturumun bağlam ölçümünü devralmaz
+        (ayar.durum_dizini / "baglam.json").unlink(missing_ok=True)
     h = Harita.yukle(ayar)
     yer = kaldigimiz_yer(ayar, h, "", imlece_al=False).splitlines()
     s = sayilar(h)

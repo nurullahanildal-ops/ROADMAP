@@ -47,7 +47,7 @@ Amaç: Fikirden soy ağacına: kod yazılmadan önceki her adım sırayla sorula
     - kanit:: test 123/123 (KilometreTesti 2/2: madde düzeyi kilometre + miras, faz kapısı sirali/serbest); ruff + mypy temiz; ikinci proje ilerleme + dogrula temiz; yeni komut yh kilometre, Harita.kilometre, sira.faz_kapisi; dosya: skills/yh/reference/hat.md
   - [x] **1l** Test stratejisi ve bitti tanımı: test / lint / doğrulama komutları, kanıt biçimi; kod başlamadan iskelet [id:: mot-bas-1l] ^mot-bas-1l
     - kanit:: test 155/155 (yeni test_hat 2: test_test_komutlar_bitti_tanimi_onay_tarif_iskelet, test_test_iskelet_komutlar_gecmeden_kapanmaz_toml_korunur; test_uctan_uca test aşaması artık CLI ile: ekle --sablon + ekle --komut, sor, cevap, uygula, [tarif] 4 komut, iskelet TST-OLC ilk iş); ruff + mypy temiz; yh dogrula 0 hata; mutasyon 4/4 yakalandı (imza, dogrulama, çok satırlı TOML, TOML koruması); dosya: motor/yolharitasi/hat.py, motor/yolharitasi/cli.py, motor/yolharitasi/bicim.py, sablonlar/yazilim/sablon.toml, skills/yh/reference/hat.md, docs/TASARIM.md; commit yok
-    - bulunan:: 0/1
+    - bulunan:: 1/1
   - [x] **1m** Hesaplar, maliyet, gizli bilgi, lisans: API anahtarı, barındırma, ücretli servis, .env düzeni, projenin lisansı (§8 kişiye) [id:: mot-bas-1m] ^mot-bas-1m
     - kanit:: test 157/157 · ruff temiz · mypy temiz · dosya: motor/yolharitasi/hat.py (yh hat hesap: ekle/lisans/sor/uygula), dosya: tests/test_hat.py (2 yeni test), dosya: tests/test_uctan_uca.py (hesap CLI)
     - bulunan:: 0/1

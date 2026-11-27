@@ -49,11 +49,12 @@ Amaç: Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar dur
 - [-] **2** kos: baglam.json /clear sonrası eski oturumdan kalıyor; SessionStart sıfırlasın ya da kos oturum kimliğini denetlesin [id:: mot-kos-2] ^mot-kos-2
   - bulundu:: [[Plan yürütücü#^mot-kos-1h|MOT-KOS-1h]]
   - iptal:: MOT-KOS-3 ile aynı sorun (baglam.json /clear sonrası kalıyor)
-- [ ] **3** kos: başka oturumdan kalan baglam.json /clear sonrası ilk /yh-kos'u yanlış DUR'durur; tek tur içinde ölçüm güncellenmez (yalnız Stop kancası yazar) [id:: mot-kos-3] ^mot-kos-3
+- [x] **3** kos: başka oturumdan kalan baglam.json /clear sonrası ilk /yh-kos'u yanlış DUR'durur; tek tur içinde ölçüm güncellenmez (yalnız Stop kancası yazar) [id:: mot-kos-3] ^mot-kos-3
   - kabul:: SessionStart'ta sıfırla ya da oturum kimliği farklıysa okuma yok sayılır; testli
   - dosyalar:: motor/yolharitasi/devir.py,motor/yolharitasi/kanca.py
   - bulundu:: [[Başlangıç hattı#^mot-bas-1l|MOT-BAS-1l]]
-- [ ] **4** yh-isci alt ajan tipi: sözleşme sistem isteminde, Agent istemi yalnız paket (~600 bayt) [id:: mot-kos-4] ^mot-kos-4
+  - kanit:: test 421/421 (+SessionStart sıfırlama testi, etiketsiz baglam.json testi), ruff+mypy temiz; dosya: motor/yolharitasi/kanca.py, devir.py
+- [/] **4** yh-isci alt ajan tipi: sözleşme sistem isteminde, Agent istemi yalnız paket (~600 bayt) [id:: mot-kos-4] ^mot-kos-4
   - kabul:: .claude/agents/yh-isci.md (kişi onayladı 2026-11-26); /yh-kos ve kos.md bunu kullanır; deneme: bir madde bu tiple kapanır
   - dosyalar:: .claude/agents/yh-isci.md,commands/yh-kos.md,skills/yh/reference/kos.md
   - soru:: MOT-KOS-4 kişi onayı bekliyor (kapı: korunan yol (.claude/agents/yh-isci.md)); verilirse maddeye `onay:: kisi` yazılır

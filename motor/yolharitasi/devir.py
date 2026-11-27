@@ -154,7 +154,7 @@ def baglam_oku(ayar: Ayar, oturum: str | None = None) -> int | None:
     yol = ayar.durum_dizini / "baglam.json"
     try:
         v = json.loads(yol.read_text(encoding="utf-8"))
-        if sid and v.get("oturum") and v["oturum"] != sid:
+        if sid and v.get("oturum") != sid:  # oturumu bilinmeyen (eski/etiketsiz) dosya da bu oturuma ait sayılmaz
             return None
         return int(v["yuzde"])
     except (OSError, ValueError, KeyError, TypeError, AttributeError):

@@ -106,5 +106,20 @@
 "yol-haritasi/alanlar/Motor/Plan yürütücü 2.md": "?d3d295c1fb313874f2a247d25212ab8481979828",
 "yol-haritasi/alanlar/Motor/Plan yürütücü 3.md": "?529763dc89e686c1cd0ce9d5100793122379b113",
 "yol-haritasi/alanlar/Motor/Plan yürütücü 4.md": "?03228adb55dbcdc0a8cf9b75b7d8375772c186cc"
+},
+"mot-kos-4": {
+"motor/yolharitasi/devir.py": "2dc26e042acd52c729c2a8f9d08cdd51c848d0d4",
+"motor/yolharitasi/kanca.py": "b82c46cadbc2906f4a03761041e19a11a6cf2579",
+"tests/test_eklenti.py": "ad58bea7a583d9180520c6dee85a75bf8520ec96",
+"tests/test_kos.py": "8a19e50dda61db92e706cfaf5b1d36982c8c1b5f",
+"yol-haritasi/Bitiş.md": "ddea56a1512fdfe667b405600cbc054ded73bc28",
+"yol-haritasi/Harita.canvas": "90968fab8f9c354f2ed2c3545b97f5d162202dc1",
+"yol-haritasi/Roadmap.md": "ac19d8586b34c665295c7b360db095c220dc3fa7",
+"yol-haritasi/SIMDI.md": "de70a8877d89541a18c2e0abbfb04b93047197b9",
+"yol-haritasi/_durum/agac.json": "6c05595d9f35c760f84391a047ecf3a3a11fc647",
+"yol-haritasi/_durum/kos_taban.json": "fbd85b40c04a661516e6ed9aa59559f295ecb8df",
+"yol-haritasi/_durum/olaylar.jsonl": "c0077fc92cf21c222fd5bd45db1a725dedeb694f",
+"yol-haritasi/alanlar/Motor/Başlangıç hattı.md": "12aa8334d37ceea1b57501aa9d4b6aca5633ac18",
+"yol-haritasi/alanlar/Motor/Plan yürütücü.md": "f373dc1d46d13a40b7f86fae0d03c9b7de7c2f37"
 }
 }

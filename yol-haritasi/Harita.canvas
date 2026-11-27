@@ -7,7 +7,7 @@
    "y": 0,
    "width": 400,
    "height": 120,
-   "text": "# yol-haritasi\n███████████████░░░░░ %76\n161 / 211 iş bitti"
+   "text": "# yol-haritasi\n███████████████░░░░░ %76\n162 / 211 iş bitti"
   },
   {
    "id": "buradasin",
@@ -16,7 +16,7 @@
    "y": 0,
    "width": 400,
    "height": 120,
-   "text": "**Buradasın**\nGizlilik denetimi: yayın paketinde proje adı, kişisel yol, e-posta, kullanıcı adı yok; de…",
+   "text": "**Buradasın**\nyh-isci alt ajan tipi: sözleşme sistem isteminde, Agent istemi yalnız paket (~600 bayt)",
    "color": "5"
   },
   {
@@ -35,7 +35,7 @@
    "y": 200,
    "width": 320,
    "height": 90,
-   "text": "## Diğer\n████████░░ %76 (161/211)",
+   "text": "## Diğer\n████████░░ %76 (162/211)",
    "color": "5"
   },
   {
@@ -125,8 +125,8 @@
    "y": 1294,
    "width": 320,
    "height": 118,
-   "text": "**Plan yürütücü**\n██████░░░░ %56 (9/16)\nkos: başka oturumdan kalan baglam.json /clear sonrası ilk /…",
-   "color": "3"
+   "text": "**Plan yürütücü**\n██████░░░░ %62 (10/16)\nyh-isci alt ajan tipi: sözleşme sistem isteminde, Agent ist…",
+   "color": "5"
   },
   {
    "id": "d0a9",
@@ -215,7 +215,7 @@
    "width": 320,
    "height": 118,
    "text": "**Herkese açık sürüm**\n██░░░░░░░░ %18 (2/11)\nY9 Herkese açık sürüm (README TR / EN, lisans) + quest3_kas…",
-   "color": "5"
+   "color": "3"
   },
   {
    "id": "d0a18",
@@ -380,10 +380,10 @@
    "toSide": "top"
   },
   {
-   "id": "e-buradasin-d0a17",
+   "id": "e-buradasin-d0a8",
    "fromNode": "buradasin",
    "fromSide": "bottom",
-   "toNode": "d0a17",
+   "toNode": "d0a8",
    "toSide": "top",
    "color": "5"
   },

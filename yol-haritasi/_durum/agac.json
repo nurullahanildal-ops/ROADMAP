@@ -18,7 +18,7 @@
    "y": 180,
    "duzey": 1,
    "kod": "",
-   "renk": "3"
+   "renk": "5"
   },
   {
    "id": "k0a0",
@@ -108,7 +108,7 @@
    "y": 360,
    "duzey": 2,
    "kod": "",
-   "renk": "3"
+   "renk": "5"
   },
   {
    "id": "k0a9",
@@ -208,7 +208,7 @@
    "y": 180,
    "duzey": 1,
    "kod": "",
-   "renk": "5"
+   "renk": "3"
   },
   {
    "id": "k2a0",
@@ -218,7 +218,7 @@
    "y": 360,
    "duzey": 2,
    "kod": "",
-   "renk": "5"
+   "renk": "3"
   },
   {
    "id": "k2a1",
@@ -338,13 +338,13 @@
  "sunum": {
   "proje": {
    "ad": "yol-haritasi",
-   "biten": 161,
+   "biten": 162,
    "toplam": 211,
    "yuzde": 76
   },
   "simdi": {
-   "kod": "YAY-HER-1d",
-   "baslik": "Gizlilik denetimi: yayın paketinde proje adı, kişisel yol, e-posta, kullanıcı adı yok; denetim testi yayından önce çalışır",
+   "kod": "MOT-KOS-4",
+   "baslik": "yh-isci alt ajan tipi: sözleşme sistem isteminde, Agent istemi yalnız paket (~600 bayt)",
    "sade": "",
    "kilometre": ""
   },
@@ -2179,10 +2179,10 @@
       "kod": "MOT-KOS",
       "ad": "Plan yürütücü",
       "not": "Plan yürütücü.md",
-      "biten": 9,
+      "biten": 10,
       "toplam": 16,
-      "yuzde": 56,
-      "simdi": false,
+      "yuzde": 62,
+      "simdi": true,
       "maddeler": [
        {
         "kod": "MOT-KOS-1",
@@ -2367,14 +2367,14 @@
         "numara": "3",
         "baslik": "kos: başka oturumdan kalan baglam.json /clear sonrası ilk /yh-kos'u yanlış DUR'durur; tek tur içinde ölçüm güncellenmez (yalnız Stop kancası yazar)",
         "sade": "",
-        "durum": "bekliyor",
+        "durum": "bitti",
         "havuz": false,
         "kilometre": "",
         "bagimli": [],
         "simdi": false,
-        "biten": 0,
+        "biten": 1,
         "toplam": 1,
-        "yuzde": 0,
+        "yuzde": 100,
         "alt": []
        },
        {
@@ -2383,11 +2383,11 @@
         "numara": "4",
         "baslik": "yh-isci alt ajan tipi: sözleşme sistem isteminde, Agent istemi yalnız paket (~600 bayt)",
         "sade": "",
-        "durum": "bekliyor",
+        "durum": "yapiliyor",
         "havuz": false,
         "kilometre": "",
         "bagimli": [],
-        "simdi": false,
+        "simdi": true,
         "biten": 0,
         "toplam": 1,
         "yuzde": 0,
@@ -3973,7 +3973,7 @@
       "biten": 2,
       "toplam": 11,
       "yuzde": 18,
-      "simdi": true,
+      "simdi": false,
       "maddeler": [
        {
         "kod": "YAY-HER-1",
@@ -3987,7 +3987,7 @@
         "bagimli": [
          "MOT-BAS-1"
         ],
-        "simdi": true,
+        "simdi": false,
         "biten": 2,
         "toplam": 11,
         "yuzde": 18,
@@ -4050,7 +4050,7 @@
           "havuz": false,
           "kilometre": "",
           "bagimli": [],
-          "simdi": true,
+          "simdi": false,
           "biten": 0,
           "toplam": 1,
           "yuzde": 0,
@@ -4472,7 +4472,7 @@
       ]
      }
     ],
-    "biten": 161,
+    "biten": 162,
     "toplam": 211,
     "yuzde": 76,
     "simdi": true

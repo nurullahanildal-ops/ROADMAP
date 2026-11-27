@@ -16,3 +16,4 @@
 - [[Arka plan sürecinde DETACHED_PROCESS pencere yağmuru yapar]] — Windows'ta ardı ardına boş claude / cmd pencereleri açılır
 - [[Alt ajan çağrısı context-mode kancası yüzünden auto modda re]] — Agent çağrısı 'a hook changed this call's input' ile reddedilir; aynı girdiyle i
 - [[Başka projede kos paket kökü ve önbellek yazımı]] — Alt ajan orkestratör deposunda başlar; kos kaydet her maddeye 'yazma sınırı aşıl
+- [[Yeni .claudeagents tipi açık oturumda yüklenmez]] — Agent subagent_type yh-isci: Agent type 'yh-isci' not found (dosya yazıldıktan h

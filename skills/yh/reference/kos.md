@@ -22,8 +22,10 @@ ayrıca bağlam ölçümü bozulur). Model paketten kesin uygulanır; efor "en i
    tek satırla ver ve dur (sürücü ayrı süreçte, sohbet kapansa da sürer; izleme `yh kos durum`). Değilse paket: ID, model,
    efor, `yürüt:` satırı, görev, dosyalar, doğrulama, dersler.
 2. `yürüt: bu sohbet` → maddeyi bu sohbette yap; aşağıdaki sözleşme aynen geçerli (yalnız maddenin dosyaları, kanıtla
-   `yh bitti`), sonucu 5 satır yaz ve 3'e geç. `yürüt: alt ajan` → Agent: `model` = paketteki model, `effort` = paketteki efor (kişi `/yh-kos` yazdı: açık istek), `subagent_type`
-   general-purpose, istem = `[ctx:atla]` + paketin tamamı + aşağıdaki sözleşme. Ön planda bekle (sonuç gerekir).
+   `yh bitti`), sonucu 5 satır yaz ve 3'e geç. `yürüt: alt ajan` → Agent: `model` = paketteki model, `effort` = paketteki
+   efor (kişi `/yh-kos` yazdı: açık istek), `subagent_type` `yh-isci`, istem = `[ctx:atla]` + paketin tamamı, başka bir şey
+   değil. Sözleşme `.claude/agents/yh-isci.md` sistem isteminde (MOT-KOS-4), istemde tekrarlanmaz; yh-isci'de Agent aracı
+   yok. Tip yüklü değilse (oturum açıldıktan sonra yazıldı) general-purpose + paket + aşağıdaki sözleşme. Ön planda bekle.
    `[ctx:atla]`: context-mode kancası Agent istemini değiştirince auto mod onayı düşer (kişi yokken zincir durur); yerel
    eklenti yaması bu işaretle istemi olduğu gibi bırakır (MOT-KOS-8).
 3. Alt ajanın ≤ 5 satırlık sonucu → `yh kos kaydet <ID> --ozet "<sonuç>"`. `TAMAM` → 1. `TEKRAR` → aynı madde bir kez daha
@@ -99,6 +101,8 @@ bekleyen sorular tek turda (`yh sor bekleyen_sorular`), sonra `yh devir` kartı 
 yerden sürer.
 
 ## Alt ajan sözleşmesi
+
+Aynısı `.claude/agents/yh-isci.md` gövdesinde (ikisi birlikte değişir); gece sürücüsü `kos.SOZLESME`yi kullanır.
 
 - Giriş: paket. Bütün planı okuma; gerekirse yalnız `yh goster <ID>` / `yh kaynak <ID>`.
 - İş: maddeyi yap, testini yaz / çalıştır (`[tarif]` komutları), kanıtla kapat:
