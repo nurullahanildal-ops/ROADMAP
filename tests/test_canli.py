@@ -10,6 +10,8 @@ import threading
 import unittest
 from collections import Counter
 from pathlib import Path
+from typing import Any
+from unittest import mock
 
 from tests.canli import jsonl_oku, kasa_kopyala
 from yolharitasi import olay
@@ -61,6 +63,32 @@ class KasaKopyaYarisTesti(unittest.TestCase):
             t.join()
         self.assertGreater(yazici["olay"], 0)
         self.assertEqual(yazici["PermissionError"], 0, "kopya olay günlüğünü yazmaya kilitledi")
+
+    def test_gecici_izin_hatasinda_yeniden_dener(self) -> None:
+        gercek = Path.open
+        kalan = [3]
+
+        def sahte(yol: Path, *a: Any, **k: Any) -> Any:
+            if yol.name == olay.GUNLUK and kalan[0] > 0:
+                kalan[0] -= 1
+                raise PermissionError(13, "paylaşım ihlali")
+            return gercek(yol, *a, **k)
+
+        with mock.patch.object(Path, "open", sahte):
+            olay.yaz(self.durum, "deneme")
+        self.assertEqual(kalan[0], 0)
+        self.assertEqual(len(olay.oku(self.durum)), 1)
+
+    def test_kalici_izin_hatasi_sonunda_yukselir(self) -> None:
+        def sahte(yol: Path, *a: Any, **k: Any) -> Any:
+            raise PermissionError(13, "kalıcı")
+
+        with (
+            mock.patch.object(olay, "EKLE_BEKLE", 0.05),
+            mock.patch.object(Path, "open", sahte),
+            self.assertRaises(PermissionError),
+        ):
+            olay.yaz(self.durum, "deneme")
 
     def test_yarim_son_satir_atlanir(self) -> None:
         self.assertEqual(jsonl_oku('{"olay": "a"}\n{"olay": "b"}\n{"ola'), [{"olay": "a"}, {"olay": "b"}])

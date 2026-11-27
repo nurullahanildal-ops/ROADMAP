@@ -345,19 +345,19 @@
    "color": "#888888"
   },
   {
-   "id": "b-k0a2-k0a0",
+   "id": "b-k0a2-k0a3",
    "fromNode": "k0a2",
    "fromSide": "right",
-   "toNode": "k0a0",
+   "toNode": "k0a3",
    "toSide": "left",
    "label": "bekler",
    "color": "#888888"
   },
   {
-   "id": "b-k0a2-k0a3",
+   "id": "b-k0a2-k0a0",
    "fromNode": "k0a2",
    "fromSide": "right",
-   "toNode": "k0a3",
+   "toNode": "k0a0",
    "toSide": "left",
    "label": "bekler",
    "color": "#888888"

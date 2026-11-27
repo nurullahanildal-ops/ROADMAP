@@ -14,6 +14,8 @@ from .hata import YhHata
 
 GUNLUK = "olaylar.jsonl"
 KILIT = ".kilit"
+EKLE_BEKLE = 5.0  # sn: paylaşım ihlalinde yeniden deneme süresi
+EKLE_ARA = 0.01
 
 
 def simdi() -> str:
@@ -23,9 +25,18 @@ def simdi() -> str:
 def yaz(durum_dizini: Path, olay: str, **veri: Any) -> dict[str, Any]:
     durum_dizini.mkdir(parents=True, exist_ok=True)
     kayit: dict[str, Any] = {"zaman": simdi(), "olay": olay, **veri}
-    with (durum_dizini / GUNLUK).open("a", encoding="utf-8", newline="\n") as f:
-        f.write(json.dumps(kayit, ensure_ascii=False) + "\n")
-    return kayit
+    satir = json.dumps(kayit, ensure_ascii=False) + "\n"
+    son = time.monotonic() + EKLE_BEKLE
+    while True:
+        try:
+            with (durum_dizini / GUNLUK).open("a", encoding="utf-8", newline="\n") as f:
+                f.write(satir)
+            return kayit
+        except PermissionError:
+            # Windows: başka süreç dosyayı kopyalarken paylaşım ihlali verir; kısa süre sonra düzelir.
+            if time.monotonic() >= son:
+                raise
+            time.sleep(EKLE_ARA)
 
 
 def oku(durum_dizini: Path) -> list[dict[str, Any]]:
