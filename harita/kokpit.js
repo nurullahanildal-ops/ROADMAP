@@ -29,7 +29,11 @@ function kodDuz(m) {
   return '<b class="kod">' + esc(m.kod) + "</b> " + esc(m.baslik);
 }
 
-function kaldik(p) {
+function eylem(ad, komut, etiket) {
+  return '<button type="button" class="eylem" data-eylem="' + esc(ad) + '" data-komut="' + esc(komut) + '">' + esc(etiket) + "</button>";
+}
+
+function kaldik(p, v) {
   var k = p.kaldigimiz_yer, s = p.simdi, g = "";
   if (k) {
     g += "<p>" + (k.kapandi ? "Son iş kapandı: " : "Son iş KAPANMADI: ") + kod(k) + "</p>";
@@ -49,12 +53,16 @@ function kaldik(p) {
   if (u && u.canli) g += '<p class="sade">Gece sürücüsü çalışıyor' + (u.madde ? ": " + esc(u.madde) : "") +
     (u.bekleyen ? ", sırada " + esc(u.bekleyen) + " yazı" : "") + "</p>";
   if (u && u.hatali) g += '<p class="sade">Uygulanamayan yazı: ' + esc(u.hatali) + " (sorun açıldı)</p>";
+  var sd = (d && d.surdur) || (s && s.kod) || (k && k.siradaki) || "";
+  if (k || s || d) g += "<p>" + eylem("surdur", "/yh" + (sd ? " " + sd : ""), "Sürdür") + "</p>";
+  var dal = ((v || {}).serit || {}).dal || "";
+  if (String(dal).indexOf("yh/gece-") === 0) g += '<p class="sade">Gece dalı: <code>' + esc(dal) + "</code> " + eylem("incele", dal, "İncele") + "</p>";
   return kutu("kaldik", "Nerede kaldık", g);
 }
 
 function sirada(p) {
-  var l = (p.siradaki || []).map(kod);
-  return kutu("sirada", "Sırada", l.length ? liste(l) : "<p>Sırada iş yok.</p>");
+  var l = (p.siradaki || []).slice(0, 5).map(kod);
+  return kutu("sirada", "Sırada" + (l.length ? " (" + l.length + ")" : ""), l.length ? liste(l) : "<p>Sırada iş yok.</p>");
 }
 
 // Panelden cevap (MOT-HRT-3e): düğmeler data-tur (kapi | soru), data-kod, data-yanit taşır; söz kutusu .soz.
@@ -66,8 +74,8 @@ function dugme(tur, kod, yanit, ad) {
 function cevapSatiri(tur, kod, secenekler) {
   if (!kod) return "";
   var d = (secenekler || []).map(function (s) { return dugme(tur, kod, s, s); });
-  if (!d.length) d.push(dugme(tur, kod, "onay", "Onay"));
-  d.push(dugme(tur, kod, "ret", "Ret"));
+  if (!d.length) d.push(dugme(tur, kod, "onay", "Onayla"));
+  d.push(dugme(tur, kod, "ret", "Reddet"));
   return ' <span class="cevapsatir"><input type="text" class="soz" placeholder="Sözün (isteğe bağlı)"> ' + d.join(" ") + "</span>";
 }
 
@@ -162,7 +170,7 @@ function basla(v) {
 
 function kokpitHtml(veri) {
   var v = veri || {}, p = v.pano || {};
-  return '<div class="kokpit">' + basla(v) + [kaldik(p), sirada(p), beklenen(p), sorunlar(v), hatalar(v), bitis(p)].join("") + "</div>";
+  return '<div class="kokpit">' + basla(v) + [kaldik(p, v), sirada(p), beklenen(p), sorunlar(v), hatalar(v), bitis(p)].join("") + "</div>";
 }
 
 // Yerleşim (MOT-HRT-13b): üst şerit, altı kart ızgarası, sağ ayrıntı, alt şerit. Metro görünümü ayrı sekmede kalır.
@@ -198,7 +206,7 @@ function altSerit(v) {
 
 function yerlesimHtml(veri) {
   var v = veri || {}, p = v.pano || {};
-  var kartlar = [kaldik(p), sirada(p), beklenen(p), sorunlar(v), hatalar(v), bitis(p)].join("");
+  var kartlar = [kaldik(p, v), sirada(p), beklenen(p), sorunlar(v), hatalar(v), bitis(p)].join("");
   return ustSerit(v) + '<div class="yerlesim"><main class="kartlar">' + basla(v) + kartlar +
     '</main><aside class="ayrinti" id="ayrinti"><p class="sade">Bir maddeye tıkla: ayrıntısı burada açılır.</p></aside></div>' + altSerit(v);
 }

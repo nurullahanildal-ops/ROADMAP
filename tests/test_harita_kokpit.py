@@ -73,6 +73,21 @@ class KokpitTest(unittest.TestCase):
         v["pano"]["bitis"]["yuzde"] = 900
         self.assertIn('aria-valuenow="100"', calistir(v))
 
+    def test_kartlar_1_surdur_onayla_reddet_incele(self) -> None:
+        v = json.loads(json.dumps(VERI))
+        v["pano"]["siradaki"] = [{"kod": f"A-{i}", "baslik": "b"} for i in range(8)]
+        v["pano"]["kisiden"]["kapilar"] = [{"kod": "K-1", "baslik": "kapı", "neden": "n"}]
+        v["serit"] = {"dal": "yh/gece-2026-11-27"}
+        h = calistir(v)
+        self.assertIn('data-eylem="surdur" data-komut="/yh A-2"', h)
+        self.assertIn('data-eylem="incele" data-komut="yh/gece-2026-11-27"', h)
+        self.assertIn(">Onayla<", h)
+        self.assertIn(">Reddet<", h)
+        self.assertIn("Sırada (5)", h)
+        self.assertNotIn("A-5", h.split("Sırada")[1].split("</section>")[0])
+        v["serit"] = {"dal": "main"}
+        self.assertNotIn("İncele", calistir(v))
+
     def test_kacis(self) -> None:
         h = calistir(VERI)
         self.assertIn("Bitti &lt;b&gt;", h)

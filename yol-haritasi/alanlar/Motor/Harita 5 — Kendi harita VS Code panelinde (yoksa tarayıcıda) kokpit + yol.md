@@ -23,10 +23,11 @@ kod: MOT-HRT
     - kaynak:: [[F-0015 Harita paneli görseldeki pano düzeninde üst şerit, altı kart]]
     - sade:: Üstte durum, renkler ve gece koşusu görünür.
     - efor:: sonnet-medium
-  - [ ] **13d** Kartlar 1: nerede kaldık + Sürdür, sırada 5, senden beklenen Onayla / Reddet + gece dalı İncele [id:: mot-hrt-13d] [dependsOn:: mot-hrt-13b] ^mot-hrt-13d
+  - [x] **13d** Kartlar 1: nerede kaldık + Sürdür, sırada 5, senden beklenen Onayla / Reddet + gece dalı İncele [id:: mot-hrt-13d] [dependsOn:: mot-hrt-13b] ^mot-hrt-13d
     - kaynak:: [[F-0015 Harita paneli görseldeki pano düzeninde üst şerit, altı kart]]
     - sade:: Nerede kalındığı, sıradaki işler ve kişiden beklenenler kartta durur.
     - efor:: sonnet-medium
+    - kanit:: harita/kokpit.js: Nerede kaldık kartına Sürdür düğmesi (data-eylem=surdur) + gece dalı (yh/gece-) İncele düğmesi; Sırada en çok 5 + sayı; Onay/Ret etiketleri Onayla/Reddet; kokpitHtml(v) kaldik'e veri geçirir; tests/test_harita_kokpit.py yeni test_kartlar_1_surdur_onayla_reddet_incele; 692 test OK, mypy temiz, ruff temiz
   - [x] **13e** Kartlar 2: sorunlar, yolda çıkan hatalar (ret ve ders), bitiş halkası + kilometre noktaları [id:: mot-hrt-13e] [dependsOn:: mot-hrt-13b] ^mot-hrt-13e
     - kaynak:: [[F-0015 Harita paneli görseldeki pano düzeninde üst şerit, altı kart]]
     - sade:: Sorunlar, hatalar ve bitişe ne kaldığı kartta durur.

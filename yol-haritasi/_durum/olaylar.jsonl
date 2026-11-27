@@ -2197,3 +2197,8 @@
 {"zaman": "2026-11-28T00:48:17+03:00", "olay": "basla", "id": "mot-hrt-13e", "zorla": null, "oturum": null}
 {"zaman": "2026-11-28T00:50:17+03:00", "olay": "bitti", "id": "mot-hrt-13e", "kanit": "harita/kokpit.js bitis(): SVG bitiş halkası (progressbar, yüzde 0-100 sınırlı) + kilometre noktaları (tam/yolda/boş); harita.html halka ve nokta CSS; sorunlar ve hatalar (ret, ders) kartları mevcut, testli; tests/test_harita_kokpit.py yeni test_bitis_halkasi_ve_noktalar; 691 test OK, ruff+mypy temiz", "tur": ["test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
 {"zaman": "2026-11-28T00:50:21+03:00", "olay": "kos_kaydet", "id": "mot-hrt-13e", "sonuc": "tamam", "ozet": "durum: bitti", "arac": 12, "token": 354171}
+{"zaman": "2026-11-28T00:50:21+03:00", "olay": "kos_commit", "id": "mot-hrt-13e", "sha": "1e99405", "dosya": 14}
+{"zaman": "2026-11-28T00:50:21+03:00", "olay": "kos_sur_tur", "id": "mot-hrt-13e", "sonuc": "TAMAM"}
+{"zaman": "2026-11-28T00:50:21+03:00", "olay": "basla", "id": "mot-hrt-13d", "zorla": null, "oturum": null}
+{"zaman": "2026-11-28T00:52:26+03:00", "olay": "bitti", "id": "mot-hrt-13d", "kanit": "harita/kokpit.js: Nerede kaldık kartına Sürdür düğmesi (data-eylem=surdur) + gece dalı (yh/gece-) İncele düğmesi; Sırada en çok 5 + sayı; Onay/Ret etiketleri Onayla/Reddet; kokpitHtml(v) kaldik'e veri geçirir; tests/test_harita_kokpit.py yeni test_kartlar_1_surdur_onayla_reddet_incele; 692 test OK, mypy temiz, ruff temiz", "tur": ["test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-28T00:52:30+03:00", "olay": "kos_kaydet", "id": "mot-hrt-13d", "sonuc": "tamam", "ozet": "durum: bitti", "arac": 15, "token": 469281}
