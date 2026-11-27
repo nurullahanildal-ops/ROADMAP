@@ -1794,3 +1794,19 @@
 {"zaman": "2026-11-27T23:15:49+03:00", "olay": "bitti", "id": "mot-hrt-12", "kanit": "test 622/622; ruff ve mypy temiz; dosya: harita/kokpit.js", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
 {"zaman": "2026-11-27T23:15:49+03:00", "olay": "soru", "id": null, "neden": "fikir: maddesiz, aynı turda"}
 {"zaman": "2026-11-27T23:15:53+03:00", "olay": "kos_kaydet", "id": "mot-hrt-12", "sonuc": "tamam", "ozet": "durum: bitti. `harita.html`'e yarım kalan için renk (`.d-y`, `.ik.y`) eklenmedi, çünkü o dosya madde listesinde yok. Yarım kalan şimdilik varsayılan stille görü", "arac": 27, "token": 700967}
+{"zaman": "2026-11-27T23:15:53+03:00", "olay": "kos_commit", "id": "mot-hrt-12", "sha": "6d5c79c", "dosya": 17}
+{"zaman": "2026-11-27T23:15:53+03:00", "olay": "kos_sur_tur", "id": "mot-hrt-12", "sonuc": "TAMAM"}
+{"zaman": "2026-11-27T23:15:53+03:00", "olay": "kos_sur_bitti", "neden": "motor kodu değişti: sürücü yeni süreçte yeniden başlıyor"}
+{"zaman": "2026-11-27T23:15:53+03:00", "olay": "kos_devret", "pid": 53488, "azami": 85}
+{"zaman": "2026-11-27T23:15:53+03:00", "olay": "kos_sur_basla"}
+{"zaman": "2026-11-27T23:15:53+03:00", "olay": "kos_bol", "id": "mot-hrt-8", "neden": "boyut L"}
+{"zaman": "2026-11-27T23:16:42+03:00", "olay": "ekle", "id": "mot-hrt-8a", "ust": "mot-hrt-8", "bulundu": null}
+{"zaman": "2026-11-27T23:17:06+03:00", "olay": "ekle", "id": "mot-hrt-8b", "ust": "mot-hrt-8", "bulundu": null}
+{"zaman": "2026-11-27T23:17:07+03:00", "olay": "ekle", "id": "mot-hrt-8c", "ust": "mot-hrt-8", "bulundu": null}
+{"zaman": "2026-11-27T23:17:07+03:00", "olay": "ekle", "id": "mot-hrt-8d", "ust": "mot-hrt-8", "bulundu": null}
+{"zaman": "2026-11-27T23:17:13+03:00", "olay": "kos_kaydet", "id": "mot-hrt-8", "sonuc": "bolundu", "ozet": "bölündü: MOT-HRT-8a, MOT-HRT-8b, MOT-HRT-8c, MOT-HRT-8d", "olcum": "ölçülemedi"}
+{"zaman": "2026-11-27T23:17:17+03:00", "olay": "kos_deneme", "id": "mot-hrt-8", "ozet": "durum: bitti", "arac": 11, "token": 294419}
+{"zaman": "2026-11-27T23:17:17+03:00", "olay": "kos_sur_tur", "id": "mot-hrt-8", "sonuc": "TEKRAR"}
+{"zaman": "2026-11-27T23:17:18+03:00", "olay": "basla", "id": "mot-hrt-9", "zorla": null, "oturum": null}
+{"zaman": "2026-11-27T23:19:41+03:00", "olay": "bitti", "id": "mot-hrt-9", "kanit": "test: 624 test OK (tests/test_harita_kenar.py: package.json activitybar+views, sahte vscode ile kenar görünümü yüzde/şu anki iş/senden beklenen/sıradaki 3/Haritayı aç/CSP/tema); ruff temiz", "tur": ["test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-27T23:19:45+03:00", "olay": "kos_kaydet", "id": "mot-hrt-9", "sonuc": "tamam", "ozet": "durum: bitti", "arac": 15, "token": 348549}

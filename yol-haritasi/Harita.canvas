@@ -7,7 +7,7 @@
    "y": 0,
    "width": 400,
    "height": 120,
-   "text": "# yol-haritasi\n██████████████████░░ %92\n235 / 254 iş bitti"
+   "text": "# yol-haritasi\n██████████████████░░ %91\n236 / 257 iş bitti"
   },
   {
    "id": "buradasin",
@@ -16,7 +16,7 @@
    "y": 0,
    "width": 400,
    "height": 120,
-   "text": "**Buradasın**\nVar olan bütün işlere kod bilmeyenin anlayacağı açıklama yazılır",
+   "text": "**Buradasın**\nGece sürücüsü çalışırken bile projenin dışındaki geçici dosyalara yazılabilmeli",
    "color": "5"
   },
   {
@@ -35,7 +35,7 @@
    "y": 200,
    "width": 320,
    "height": 90,
-   "text": "## Diğer\n█████████░ %92 (235/254)",
+   "text": "## Diğer\n█████████░ %91 (236/257)",
    "color": "5"
   },
   {
@@ -155,8 +155,8 @@
    "y": 1604,
    "width": 320,
    "height": 118,
-   "text": "**Harita 3**\n█████░░░░░ %50 (3/6)\nVar olan bütün işlere kod bilmeyenin anlayacağı açıklama ya…",
-   "color": "5"
+   "text": "**Harita 3**\n████░░░░░░ %44 (4/9)\nVar olan bütün işlere kod bilmeyenin anlayacağı açıklama ya…",
+   "color": "3"
   },
   {
    "id": "d0a12",
@@ -225,7 +225,8 @@
    "y": 2440,
    "width": 320,
    "height": 118,
-   "text": "**Plan yürütücü 6**\n░░░░░░░░░░ %0 (0/1)\nGece sürücüsü çalışırken bile projenin dışındaki geçici dos…"
+   "text": "**Plan yürütücü 6**\n░░░░░░░░░░ %0 (0/1)\nGece sürücüsü çalışırken bile projenin dışındaki geçici dos…",
+   "color": "5"
   },
   {
    "id": "d0a19",
@@ -482,10 +483,10 @@
    "toSide": "top"
   },
   {
-   "id": "e-buradasin-d0a11",
+   "id": "e-buradasin-d0a18",
    "fromNode": "buradasin",
    "fromSide": "bottom",
-   "toNode": "d0a11",
+   "toNode": "d0a18",
    "toSide": "top",
    "color": "5"
   },

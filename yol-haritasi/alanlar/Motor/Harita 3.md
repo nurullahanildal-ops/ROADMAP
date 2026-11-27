@@ -38,7 +38,7 @@ kod: MOT-HRT
   - oncelik:: P1
   - sade:: Var olan bütün işlere kod bilmeyenin anlayacağı açıklama yazılır
   - kaynak:: [[F-0012 Kendi harita VS Code panelinde kokpit + yol, yeni]]
-- [ ] **9** Etkinlik çubuğunda yh simgesi: kenar panelinde kısa kokpit, tıklayınca tam metro haritası [id:: mot-hrt-9] ^mot-hrt-9
+- [x] **9** Etkinlik çubuğunda yh simgesi: kenar panelinde kısa kokpit, tıklayınca tam metro haritası [id:: mot-hrt-9] ^mot-hrt-9
   - kabul:: package.json viewsContainers.activitybar + views (webview view); kenar görünümü: yüzde, şu anki iş (düz Türkçe), senden beklenen sayısı, sıradaki 3 iş; 'Haritayı aç' düğmesi tam paneli açar; tema uyumlu; sahte vscode ile node testi
   - boyut:: M
   - efor:: sonnet-medium
@@ -46,6 +46,7 @@ kod: MOT-HRT
   - dosyalar:: eklenti/yh-harita/extension.js, eklenti/yh-harita/package.json, eklenti/yh-harita/yh.svg, tests/test_harita_kenar.py
   - sade:: VS Code'un sol çubuğunda yh simgesi olur; tıklayınca projenin durumu kısaca görünür
   - kaynak:: [[F-0012 Kendi harita VS Code panelinde kokpit + yol, yeni]]
+  - kanit:: test: 624 test OK (tests/test_harita_kenar.py: package.json activitybar+views, sahte vscode ile kenar görünümü yüzde/şu anki iş/senden beklenen/sıradaki 3/Haritayı aç/CSP/tema); ruff temiz
 - [ ] **10** Dosya adları Türkçe açıklamalı: alan, karar ve fikir notları işin amacıyla adlandırılır, bağlantılar bozulmaz [id:: mot-hrt-10] [dependsOn:: mot-hrt-8] ^mot-hrt-10
   - kabul:: alan notu adı '<hat adı> — <amaç cümlesi>' (parça notunda '<hat> <n> — <amaç>'), karar ve fikir notu adı düz Türkçe, kod (MOT-KOS-4 gibi) ad içinde yok, kesme kelime sınırında, sonda yarım parantez ya da noktalama yok, Windows yol sınırı içinde; yeniden adlandırma yh komutuyla: [[bağlantılar]], ^çapa yolları, agac.json, Harita.canvas, paket 'not:' satırları güncellenir; yh dogrula kırık bağlantı 0; mevcut notlar tek seferde taşınır (git mv ile geçmiş korunur); test
   - boyut:: M

@@ -170,6 +170,39 @@ function bildirimMetni(veri, koşuBasi) {
   return "yh: " + n + " iş bitti, " + m + " iş seni bekliyor";
 }
 
+// Kenar görünümü (MOT-HRT-9): etkinlik çubuğundaki yh simgesi; kısa kokpit. Metin kaçışlanır, betik yalnız nonce'lı.
+function kacis(t) {
+  return String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+function kenarSayfa(veri, ayar) {
+  const p = (veri && veri.pano) || {};
+  const y = Number(p.bitis && p.bitis.yuzde != null ? p.bitis.yuzde : 0) || 0;
+  const simdi = p.simdi || {};
+  const sade = simdi.sade || simdi.baslik || "";
+  const bekle = (p.kisiden && p.kisiden.sayi) || 0;
+  const sira = (p.siradaki || []).slice(0, 3);
+  const nonce = (ayar && ayar.nonce) || "";
+  const n = nonce ? ' nonce="' + nonce + '"' : "";
+  const kuralCsp = nonce ? '<meta http-equiv="Content-Security-Policy" content="' + csp(nonce, ayar.cspSource) + '">' : "";
+  const li = sira.map((m) => "<li><b>" + kacis(m.kod) + "</b> " + kacis(m.sade || m.baslik) + "</li>").join("") || "<li>Sırada iş yok</li>";
+  return '<!doctype html><html lang="tr"><head><meta charset="utf-8">' + kuralCsp + "<style" + n + ">" +
+    "body{font-family:var(--vscode-font-family);color:var(--vscode-foreground);background:var(--vscode-sideBar-background);padding:8px;font-size:var(--vscode-font-size)}" +
+    ".cubuk{height:8px;background:var(--vscode-progressBar-background);border-radius:4px;opacity:.9}" +
+    ".iz{height:8px;background:var(--vscode-input-background);border-radius:4px;margin-top:4px}" +
+    "h4{margin:12px 0 4px;color:var(--vscode-descriptionForeground);font-weight:600}ul{padding-left:16px;margin:0}li{margin:2px 0}" +
+    "button{width:100%;margin-top:12px;padding:6px;border:0;cursor:pointer;color:var(--vscode-button-foreground);background:var(--vscode-button-background)}" +
+    "button:hover{background:var(--vscode-button-hoverBackground)}" +
+    "</style></head><body>" +
+    "<div><b>%" + y + '</b> tamam</div><div class="iz"><div class="cubuk" style="width:' + y + '%"></div></div>' +
+    "<h4>Şu anki iş</h4><div>" + (kacis(sade) || "Şu an iş yok") + "</div>" +
+    "<h4>Senden beklenen</h4><div>" + (bekle ? bekle + " iş seni bekliyor" : "Seni bekleyen yok") + "</div>" +
+    "<h4>Sıradaki 3 iş</h4><ul>" + li + "</ul>" +
+    '<button id="ac">Haritayı aç</button>' +
+    "<script" + n + ">const v=acquireVsCodeApi();document.getElementById('ac').addEventListener('click',()=>v.postMessage({komut:'ac'}));</script>" +
+    "</body></html>";
+}
+
 function activate(context, vscode, calistir) {
   calistir = calistir || yhCalistir;
   vscode = vscode || require("vscode");
@@ -257,9 +290,33 @@ function activate(context, vscode, calistir) {
     panel.onDidDispose(() => { izleyiciler.forEach((w) => w.dispose()); panel = null; sonbak = null; });
     gonder();
   };
+  if (vscode.window.registerWebviewViewProvider) {
+    let gorunum = null;
+    const kenarYaz = () => {
+      if (!gorunum) return;
+      gorunum.webview.html = kenarSayfa(jsonOku(path.join(kok(), ...DURUM, "harita.json")) || {}, { nonce: nonceUret(), cspSource: gorunum.webview.cspSource || "" });
+    };
+    context.subscriptions.push(vscode.window.registerWebviewViewProvider("yh.kenar", {
+      resolveWebviewView(g) {
+        gorunum = g;
+        g.webview.options = { enableScripts: true };
+        if (g.webview.onDidReceiveMessage) g.webview.onDidReceiveMessage((m) => {
+          if (m && m.komut === "ac") vscode.commands.executeCommand("yh.haritayiAc");
+        });
+        if (g.onDidDispose) g.onDidDispose(() => { gorunum = null; });
+        kenarYaz();
+      },
+    }));
+    const k0 = kok();
+    if (k0 && vscode.workspace.createFileSystemWatcher) {
+      const w = vscode.workspace.createFileSystemWatcher(new vscode.RelativePattern(k0, DURUM.join("/") + "/harita.json"));
+      w.onDidChange(kenarYaz); w.onDidCreate(kenarYaz);
+      context.subscriptions.push(w);
+    }
+  }
   context.subscriptions.push(vscode.commands.registerCommand("yh.haritayiAc", ac));
 }
 
 function deactivate() {}
 
-module.exports = { anlik, sonBakisFark, bildirimMetni, activate, deactivate, sayfa, csp, nonceUret, canliKod, bul, durumMetni, cevapKomutu, bugunTarih };
+module.exports = { kenarSayfa, kacis, anlik, sonBakisFark, bildirimMetni, activate, deactivate, sayfa, csp, nonceUret, canliKod, bul, durumMetni, cevapKomutu, bugunTarih };

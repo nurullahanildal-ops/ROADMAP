@@ -9,9 +9,28 @@
   "main": "./extension.js",
   "activationEvents": [
     "onCommand:yh.haritayiAc",
-    "workspaceContains:yol-haritasi/_durum/harita.json"
+    "workspaceContains:yol-haritasi/_durum/harita.json",
+    "onView:yh.kenar"
   ],
   "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "yh",
+          "title": "yh",
+          "icon": "yh.svg"
+        }
+      ]
+    },
+    "views": {
+      "yh": [
+        {
+          "type": "webview",
+          "id": "yh.kenar",
+          "name": "Kokpit"
+        }
+      ]
+    },
     "commands": [
       {
         "command": "yh.haritayiAc",
