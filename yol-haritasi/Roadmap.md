@@ -3,12 +3,12 @@
 Kod üretir; asıl kaynak alan notları. Kişinin notu bloğun dışına.
 
 <!-- yh:roadmap -->
-**%94 bitti** (243 / 258) · bitiş ~1 gün
+**%94 bitti** (244 / 258) · bitiş ~1 gün
 
-▶ **Şimdi:** [[Plan yürütücü 5#^mot-kos-32b|MOT-KOS-32b Yazma kuyruğu: sürücü canlıyken yh yazıları kuyruğa girer; madde arasında ve bitişte sırayla uygulanır; olay yazılır (test)]] · Motor › Plan yürütücü (5. parça) › 32 › 32b
-**Sıradaki:** 2. [[Plan yürütücü 5#^mot-kos-32c|MOT-KOS-32c]] · 3. [[Plan yürütücü 5#^mot-kos-32d|MOT-KOS-32d]]
+▶ **Şimdi:** [[Plan yürütücü 5#^mot-kos-32c|MOT-KOS-32c Sohbet kancası: fikir ve karar yolları engellenmez, kuyruğa alınır ve kişiye söylenir; kod dosyasında engel sürer (test)]] · Motor › Plan yürütücü (5. parça) › 32 › 32c
+**Sıradaki:** 2. [[Plan yürütücü 5#^mot-kos-32d|MOT-KOS-32d]]
 **Bekleyen sorular (2):** [[Harita 2#^mot-hrt-5c|MOT-HRT-5c]] · [[Harita 4#^mot-hrt-8d|MOT-HRT-8d]]
-**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (252 bitti kaydı, 14 gün)
+**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (253 bitti kaydı, 14 gün)
 
 ```mermaid
 flowchart TD
@@ -79,9 +79,9 @@ flowchart TD
   - ~~[[Plan yürütücü 5#^mot-kos-9|9 Bağlam ölçümü abartılı: Stop kancası transcript JSONL baytını (meta + kanca yükü dahil) bağlam sayıyor; ince orkestratör %86 görünüp erken DUR alıyor]]~~
   - -- [[Plan yürütücü 5#^mot-kos-32|32 Sürücü yazma kuyruğu: sohbet beklemez, commit yalnız maddenin dosyaları (F-0014)]] · sıra 1
     - ~~[[Plan yürütücü 5#^mot-kos-32a|32a İşçi yazı kaydı ve commit sınırı: sürücü ortamında yazma kancası işçinin yollarını kaydeder; madde commit'i yalnız bunları alır; kayıt yoksa fark yöntemi (test)]]~~
-    - ▶ **[[Plan yürütücü 5#^mot-kos-32b|32b Yazma kuyruğu: sürücü canlıyken yh yazıları kuyruğa girer; madde arasında ve bitişte sırayla uygulanır; olay yazılır (test)]]** · sıra 1
-    - ★ [[Plan yürütücü 5#^mot-kos-32c|32c Sohbet kancası: fikir ve karar yolları engellenmez, kuyruğa alınır ve kişiye söylenir; kod dosyasında engel sürer (test)]] · sıra 2
-    - ★ [[Plan yürütücü 5#^mot-kos-32d|32d Harita ve çakışma: pano sürücünün yerini ve kuyruk sayısını gösterir; uygulanamayan yazı sorun olur (test)]] · sıra 3
+    - ~~[[Plan yürütücü 5#^mot-kos-32b|32b Yazma kuyruğu: sürücü canlıyken yh yazıları kuyruğa girer; madde arasında ve bitişte sırayla uygulanır; olay yazılır (test)]]~~
+    - ▶ **[[Plan yürütücü 5#^mot-kos-32c|32c Sohbet kancası: fikir ve karar yolları engellenmez, kuyruğa alınır ve kişiye söylenir; kod dosyasında engel sürer (test)]]** · sıra 1
+    - ★ [[Plan yürütücü 5#^mot-kos-32d|32d Harita ve çakışma: pano sürücünün yerini ve kuyruk sayısını gösterir; uygulanamayan yazı sorun olur (test)]] · sıra 2
 - ~~[[Plan yürütücü 6|Plan yürütücü (6. parça)]]~~
 - ~~[[Sinir ağı|Sinir ağı]]~~
 - ~~[[Sorgu|Sorgu]]~~

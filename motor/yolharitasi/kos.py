@@ -1651,6 +1651,7 @@ def _sur(
         if dal and k.startswith("TAMAM"):
             madde_commit(ayar, Harita.yukle(ayar).madde(m.id), degisen)
         olay.yaz(ayar.durum_dizini, "kos_sur_tur", id=m.id, sonuc=k.split(None, 1)[0])
+        _kuyruk_uygula(ayar)  # madde arası: sohbetten gelen yazılar sırayla (MOT-KOS-32b)
         if tm := re.search(r"model: (\w+) · efor: (\w+)", k):
             tekrar[m.id] = (tm.group(1), tm.group(2))
         if k.startswith("DUR"):
@@ -1665,9 +1666,20 @@ def _sur(
             return "YENİDEN " + devret(ayar, azami=azami - tur - 1, baslat=baslat)
     olay.yaz(ayar.durum_dizini, "kos_sur_bitti", neden=sonuc)
     canli_bitir(ayar)
+    _kuyruk_uygula(ayar)  # bitişte kalanlar (canlı dosya kalktı: yeni yazılar doğrudan gider)
     rapor_yaz(ayar, baslangic, sonuc)
     _bildir(ayar, bildir, "yh: kos sur durdu", sonuc)
     return sonuc
+
+
+def _kuyruk_uygula(ayar: Ayar) -> None:
+    """Yazma kuyruğunu uygular; hata sürücüyü durdurmaz (olaya yazılır)."""
+    from . import kuyruk, olay
+
+    try:
+        kuyruk.uygula(ayar)
+    except Exception as e:  # noqa: BLE001
+        olay.yaz(ayar.durum_dizini, "kos_kuyruk_hata", dosya="", neden=f"{type(e).__name__}: {e}"[:200])
 
 
 def devret_gunlugu(ayar: Ayar) -> Path:

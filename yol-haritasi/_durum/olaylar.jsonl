@@ -1878,3 +1878,14 @@
 {"zaman": "2026-11-27T23:39:24+03:00", "olay": "basla", "id": "mot-kos-32a", "zorla": null, "oturum": null}
 {"zaman": "2026-11-27T23:42:06+03:00", "olay": "bitti", "id": "mot-kos-32a", "kanit": "test 1/1 tests.test_kos.test_sur_commit_yalniz_isci_yazi_kaydi: kanca yazma YH_KOS_SURUCU'da yolu kos_yazi.json'a kaydeder, madde_commit yalniz kayit∩fark, dis dosya girmez, kayit yoksa fark yontemi; tum 633 test, ruff, mypy temiz", "tur": ["test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
 {"zaman": "2026-11-27T23:42:10+03:00", "olay": "kos_kaydet", "id": "mot-kos-32a", "sonuc": "tamam", "ozet": "durum: bitti", "arac": 15, "token": 536856}
+{"zaman": "2026-11-27T23:42:10+03:00", "olay": "kos_commit", "id": "mot-kos-32a", "sha": "3b95826", "dosya": 14}
+{"zaman": "2026-11-27T23:42:10+03:00", "olay": "kos_sur_tur", "id": "mot-kos-32a", "sonuc": "TAMAM"}
+{"zaman": "2026-11-27T23:42:10+03:00", "olay": "kos_sur_bitti", "neden": "motor kodu değişti: sürücü yeni süreçte yeniden başlıyor"}
+{"zaman": "2026-11-27T23:42:10+03:00", "olay": "kos_devret", "pid": 51868, "azami": 74}
+{"zaman": "2026-11-27T23:42:10+03:00", "olay": "kos_sur_basla"}
+{"zaman": "2026-11-27T23:42:10+03:00", "olay": "basla", "id": "mot-kos-32b", "zorla": null, "oturum": null}
+{"zaman": "2026-11-27T23:43:26+03:00", "olay": "soru", "id": null, "neden": "fikir: maddesiz, aynı turda"}
+{"zaman": "2026-11-27T23:43:26+03:00", "olay": "soru", "id": null, "neden": "fikir: maddesiz, aynı turda"}
+{"zaman": "2026-11-27T23:43:27+03:00", "olay": "soru", "id": null, "neden": "fikir: maddesiz, aynı turda"}
+{"zaman": "2026-11-27T23:46:23+03:00", "olay": "bitti", "id": "mot-kos-32b", "kanit": "test 641/641 (yeni tests/test_kos_kuyruk.py 7 test: kuyruğa alma, sıralı uygulama, olay, hatalı yazı, madde arası+bitiş); ruff ve mypy temiz", "tur": ["test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-27T23:46:26+03:00", "olay": "kos_kaydet", "id": "mot-kos-32b", "sonuc": "tamam", "ozet": "durum: bitti", "arac": 19, "token": 760304}

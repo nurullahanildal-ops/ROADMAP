@@ -7,7 +7,7 @@
    "y": 0,
    "width": 400,
    "height": 120,
-   "text": "# yol-haritasi\n███████████████████░ %94\n243 / 258 iş bitti"
+   "text": "# yol-haritasi\n███████████████████░ %94\n244 / 258 iş bitti"
   },
   {
    "id": "buradasin",
@@ -16,7 +16,7 @@
    "y": 0,
    "width": 400,
    "height": 120,
-   "text": "**Buradasın**\nGece işi sürerken verilen kararlar sıraya girer, sonra uygulanır",
+   "text": "**Buradasın**\nKişi beklemez, yazısının sıraya alındığını görür",
    "color": "5"
   },
   {
@@ -35,7 +35,7 @@
    "y": 200,
    "width": 320,
    "height": 90,
-   "text": "## Diğer\n█████████░ %94 (243/258)",
+   "text": "## Diğer\n█████████░ %94 (244/258)",
    "color": "5"
   },
   {
@@ -215,7 +215,7 @@
    "y": 2276,
    "width": 320,
    "height": 118,
-   "text": "**Plan yürütücü 5**\n████████░░ %75 (9/12)\nGece işi sürerken de sohbetten yazılabilir, yazılar karışmaz",
+   "text": "**Plan yürütücü 5**\n████████░░ %83 (10/12)\nGece işi sürerken de sohbetten yazılabilir, yazılar karışmaz",
    "color": "5"
   },
   {

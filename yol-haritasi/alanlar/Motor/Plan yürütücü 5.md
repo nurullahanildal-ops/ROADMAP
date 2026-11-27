@@ -59,10 +59,11 @@ Amaç: Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek.
     - sade:: Gece işinin kaydı yalnız o işin dosyalarını içerir
     - efor:: sonnet-medium
     - kanit:: test 1/1 tests.test_kos.test_sur_commit_yalniz_isci_yazi_kaydi: kanca yazma YH_KOS_SURUCU'da yolu kos_yazi.json'a kaydeder, madde_commit yalniz kayit∩fark, dis dosya girmez, kayit yoksa fark yontemi; tum 633 test, ruff, mypy temiz
-  - [ ] **32b** Yazma kuyruğu: sürücü canlıyken yh yazıları kuyruğa girer; madde arasında ve bitişte sırayla uygulanır; olay yazılır (test) [id:: mot-kos-32b] ^mot-kos-32b
+  - [x] **32b** Yazma kuyruğu: sürücü canlıyken yh yazıları kuyruğa girer; madde arasında ve bitişte sırayla uygulanır; olay yazılır (test) [id:: mot-kos-32b] ^mot-kos-32b
     - kaynak:: [[F-0014 Sürücü yazma kuyruğu sohbet beklemez, commit yalnı]]
     - sade:: Gece işi sürerken verilen kararlar sıraya girer, sonra uygulanır
     - efor:: sonnet-medium
+    - kanit:: test 641/641 (yeni tests/test_kos_kuyruk.py 7 test: kuyruğa alma, sıralı uygulama, olay, hatalı yazı, madde arası+bitiş); ruff ve mypy temiz
   - [ ] **32c** Sohbet kancası: fikir ve karar yolları engellenmez, kuyruğa alınır ve kişiye söylenir; kod dosyasında engel sürer (test) [id:: mot-kos-32c] ^mot-kos-32c
     - kaynak:: [[F-0014 Sürücü yazma kuyruğu sohbet beklemez, commit yalnı]]
     - sade:: Kişi beklemez, yazısının sıraya alındığını görür

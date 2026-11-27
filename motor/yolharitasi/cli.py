@@ -778,6 +778,12 @@ def calistir(argv: list[str]) -> int:
         print(f"init: {len(olusan)} yeni" + "".join(f"\n  {p}" for p in olusan))
         return 0
     ayar = _ayar(a)
+    from . import kuyruk
+
+    if a.komut in kuyruk.YAZAN_KOMUTLAR and kuyruk.kuyruga_girer(argv) and kuyruk.surucu_canli(ayar):
+        kuyruk.ekle(ayar, argv)
+        print("kuyruğa alındı, sürücü bitince uygulanır (yh kos durum)")
+        return 0
     kod = _calistir(a, ayar)
     salt = a.komut == "yarim" and not (a.uygula or a.sor or a.onay)  # yarim göster kipi haritaya yazmaz
     salt = salt or (a.komut == "devir" and a.yazma)  # devir --yazma dosya yazmaz
