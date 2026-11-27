@@ -10,7 +10,6 @@ MOT-BAS-10d ile girer.
 
 from __future__ import annotations
 
-import re
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -21,14 +20,13 @@ from .hata import YhHata
 MERKEZ_GIREN = 5  # en az bu kadar modülün içe aktardığı modül "merkez"
 BUYUK_SATIR = 800  # bu satırın üstü "büyük modül"
 YIGILMA = 0.7  # kod satırlarının bu oranından çoğu tek dalda: yığılma
-README_ADLARI = ("README.md", "README.rst", "README.txt", "README")
 KONU = "mimari"
 
 
 @dataclass
 class Ozet:
     amac: str
-    amac_kaynak: str  # "karar K-…" · "README (tahmin)" · ""
+    amac_kaynak: str  # "karar K-…" · "README (tahmin)" · "README + pyproject.toml (tahmin)" · ""
     kaynak: str  # kod haritası kaynağı: stdlib | graphify
     dallar: list[tuple[str, int, int]]  # (yol, dosya, satır)
     yonler: list[tuple[str, str, int]]  # (kaynak dal, hedef dal, içe aktarma sayısı)
@@ -41,38 +39,16 @@ class Ozet:
     kart: Any = None
 
 
-def _readme_amaci(ayar: Ayar) -> str:
-    """README'nin başlıktan sonraki ilk düz paragrafı (rozet, görsel, HTML atlanır); yoksa boş."""
-    for ad in README_ADLARI:
-        y = ayar.kok / ad
-        if not y.is_file():
-            continue
-        parca: list[str] = []
-        for s in y.read_text(encoding="utf-8", errors="replace").splitlines():
-            t = s.strip()
-            if not t:
-                if parca:
-                    break
-                continue
-            if t.startswith(("#", "!", "[!", "<", "=", "-->", "```", "|")) or set(t) <= set("=-~*"):
-                if parca:
-                    break
-                continue
-            parca.append(t)
-        if parca:
-            return re.sub(r"\s+", " ", " ".join(parca))[:300]
-    return ""
-
-
 def amac(ayar: Ayar) -> tuple[str, str]:
-    """(amaç, kaynak): kişinin `amac` kararı önce (MOT-BAS-2b), yoksa README tahmini."""
+    """(amaç, kaynak): kişinin `amac` kararı önce, yoksa en iyi aday (MOT-BAS-2b: README / manifest / notlar)."""
+    from .amac import adaylar
     from .bilgi import kararlar
 
     ak = [k for k in kararlar(ayar) if k.konu == "amac" and k.cevap.strip()]
     if ak:
         return ak[-1].cevap.strip()[:300], f"karar {ak[-1].id}"
-    r = _readme_amaci(ayar)
-    return (r, "README (tahmin)") if r else ("", "")
+    a = adaylar(ayar.kok)
+    return (a[0].cumle[:300], f"{' + '.join(a[0].kaynaklar)} (tahmin)") if a else ("", "")
 
 
 def mimari_karti(ayar: Ayar) -> Any:
@@ -127,9 +103,9 @@ def isaretler(o: Ozet, kok: str = ".") -> list[str]:
     """Kanıtlı işaretler: değerlendirmenin dayanağı. Hüküm değil; Claude amaçla tartıp öneriye çevirir."""
     st: list[str] = []
     if not o.amac:
-        st.append("amaç yok: README'de de bulunamadı; önce amacı geri çıkar (MOT-BAS-2b), mimari amaca göre ölçülür")
-    elif o.amac_kaynak.startswith("README"):
-        st.append("amaç README tahmini: kişi doğrulamadan öneri kesinleşmez (MOT-BAS-2b)")
+        st.append("amaç yok: README / manifest / notlarda yok; önce amacı geri çıkar (MOT-BAS-2b), mimari amaca göre ölçülür")
+    elif o.amac_kaynak.endswith("(tahmin)"):
+        st.append(f"amaç {o.amac_kaynak[:-9]} tahmini: kişi doğrulamadan öneri kesinleşmez (yh yarim amac --sor, MOT-BAS-2b)")
     if o.kaynak == "graphify":
         st.append("kod haritası graphify-out'tan: dal yönleri burada sayılmadı; graphify sorgusuyla bak")
     for x, y in o.donguler:

@@ -217,6 +217,24 @@ proje kodu çalışmaz, ağ yok, gizli dosya içeriği okunmaz.
   karması; gizli dosyada yalnız boyut). İlk anlık korunur ("kurduğumuzda neredeydik"); sonraki çalıştırma üzerine yazmaz, o
   zamandan beri değişeni söyler (HEAD, dal, `+dal / -dal / ~dal`, commit'lenmemiş `+ − ~`, `defter değişti`).
 
+## Amacı geri çıkar + sapma listesi (MOT-BAS-2b)
+
+`yh yarim amac` (kurulu proje) salt okuma: tek cümle amaç adayı + istenen ↔ yapılmış farkı (≤ 3 KB). Kurulmamış projede
+`yh kur --kesif --yarim` sonuna iki satır ekler (aday + sapma sayıları); kurulum planının 1. maddesi bu adaydır.
+
+- **Aday kaynakları (ağırlık):** notlardaki açık `Amaç: …` satırı (README / CLAUDE.md / AGENTS.md / `docs/*.md` / defterler;
+  dosya başına ilki, ilk 80 satır, kod bloğu atlanır) 3 · README ilk düz paragrafı 2 · manifest açıklaması (pyproject /
+  package.json / Cargo.toml) 2 · CLAUDE.md / AGENTS.md ilk paragrafı 1.5 · ilk anlamlı commit 0.5. Aynı şeyi söyleyenler (kök
+  örtüşmesi ≥ 0.5) birleşir, puan toplanır; commit konularındaki kök oranı (`commit desteği`) eklenir. İlk 3 aday gösterilir.
+- **Kişi doğrular:** `yh yarim amac --sor --dugum <ID>` (konu `amac`, ilk iki aday seçenek, ilki öneri; madde `[?]`).
+  Cevap: `yh cevap <ID> "<cümle>" --kapsam proje --konu amac` → `konu: amac` kararı; `yh yarim mimari` onu okur. Karar
+  varsa `--sor` yeniden sormaz, özet `Doğrulanmış:` gösterir.
+- **İstenen:** README'nin özellik / plan / yapılacak / kapsam başlıkları altındaki maddeler, ROADMAP / TODO / PLAN dosyaları,
+  `docs/plans`, defter kutucukları (harita kasası ve gizli adlı dosya sayılmaz). **Yapılmış izi:** en çok kök paylaşan commit
+  konusu, yoksa izlenen dosya yolu (≤ 2 kökte 1, fazlasında 2 ortak kök).
+- **Sapma:** istenmiş, iz yok · işaretli `[x]`, iz yok · açık `[ ]`, iz var (← iz) · yapılmış, istenmemiş (kod klasörü adı
+  hiçbir istekte / amaçta / README'de geçmiyor). Liste öneridir; ayıklama 2f, boşluk analizi 2e.
+
 ## Var olanı ağaca dök (MOT-BAS-2d)
 
 Yarım projede koddan ağaç: `yh yarim agac` taslağı gösterir, yazmaz; `yh yarim agac --uygula` haritaya yazar (yeniden
@@ -237,8 +255,8 @@ Yarım projede koddan ağaç: `yh yarim agac` taslağı gösterir, yazmaz; `yh y
 
 Ağaca dökmeden (2d) sonra: `yh yarim mimari` salt okuma özet (≤ 3 KB), `--fikir` mimari fikir kartını açar.
 
-- **Amaç:** kişinin `amac` kararı; yoksa README'nin ilk düz paragrafı "README (tahmin)" (kişi doğrulamadan öneri kesinleşmez,
-  MOT-BAS-2b). İkisi de yoksa kart açılmaz: önce amaç.
+- **Amaç:** kişinin `amac` kararı; yoksa en iyi MOT-BAS-2b adayı "<kaynaklar> (tahmin)" (kişi doğrulamadan öneri kesinleşmez,
+  `yh yarim amac --sor`). İkisi de yoksa kart açılmaz: önce amaç.
 - **Özet:** kod haritasından (EKL-KUR-1f, `graphify-out` varsa o) dal başına dosya / satır, dallar arası içe aktarma yönleri,
   döngüler, merkez modül (≥ 5 giren), büyük modül (> 800 satır), sıcak noktalar, koddan okunan kararlar.
 - **İşaretler (kanıt, hüküm değil):** amaç yok / tahmin, döngü, yığılma (kodun > %70'i tek dalda), tanrı modül adayı (hem

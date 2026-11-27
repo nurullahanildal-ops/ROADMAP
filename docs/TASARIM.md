@@ -833,7 +833,8 @@ commit'lenmemiş iş / STATE-JOURNAL defterlerini ekler ve ilk anlık görüntü
 
 ### 22.3 Kurulum planı (`KURULUM-PLANI.md`)
 
-1. **Amaç çıkarımı:** bir cümle, kişiye doğrulatılır (önce amaç).
+1. **Amaç çıkarımı:** bir cümle, kişiye doğrulatılır (önce amaç). Notlar / README / manifest / commit'ten aday ve istenen ↔
+   yapılmış sapma listesi: `yh yarim amac` (MOT-BAS-2b).
 2. **Kasa ve yapı:** kasa yeri önerisi; şablon ve kategori taslağı (klasör yapısından çıkarılır); kilometre taşı taslağı.
 3. **Kaynak tablosu:** kaynak → bağdaştırıcı → tahmini madde sayısı. Biten iş git geçmişinden alan başına tek satır olarak girer.
 4. **Var olan takipçiyle ilişki:** yerine geçmez; içe aktarılır ya da yan yana çalışır (ör. beads için bağdaştırıcı).
@@ -1075,11 +1076,14 @@ Kod yazılmadan önce yapılacak her şey sırayla, Claude'un sorularıyla kurul
   planda olmayan alanın maddesi `kod kapısı: yeni dal <KOD> planı yok` ile bekler. `yh hat kur --dal <KOD>` o dal için kısa hat
   açar (`[[dal_asama]]`, yoksa dallar → maddeler → kapanis); kapanınca o dalda kod sürer. Planlı dala ikinci hat kurulmaz.
 - **Yarım proje** (MOT-BAS-2): koddan çıkar, yalnız boşluğu sor; sıra bak → amaç → taban → ağaca dök → boşluk → ayıkla → yeni sıra →
-  dal kapısı → deneme. **Ağaca dök** (MOT-BAS-2d): `yh yarim agac [--uygula]` klasör / manifestten ana dal (alan notu,
+  dal kapısı → deneme. **Amaç** (MOT-BAS-2b): `yh yarim amac [--sor --dugum <ID>]` notlardaki `Amaç:` satırı / README /
+  manifest / CLAUDE.md / ilk commit'ten tek cümle aday (aynı şeyi söyleyenler birleşir, commit desteği), kişi doğrular (`konu:
+  amac` kararı); istenen (README özellik başlıkları, ROADMAP / TODO / plan kutucukları) ↔ yapılmış (commit konusu, dosya yolu)
+  sapma listesi: iz yok · `[x]` izsiz · açık izli · istenmemiş kod klasörü. **Ağaca dök** (MOT-BAS-2d): `yh yarim agac [--uygula]` klasör / manifestten ana dal (alan notu,
   `kaynak_tur: yarim`), git geçmişinden dal başına biten tek satır (`[x]`, kanıt son commit), açık yaprak (commit'lenmemiş iş,
   önde git dalı, yorum TODO; tek `[/]` kuralı korunur), koddan okunan kararlar `kaynak: kod` karar notu (süzgeç CEVAP: sorulmaz;
   aynı konudaki karara dokunmaz). Yeniden çalışınca yalnız eksik eklenir (`ice:: yarim:…`).
-  **Mimari denetim 1/3** (MOT-BAS-10a, F-0006): `yh yarim mimari [--fikir]` amaç (karar ya da README tahmini) + kod haritası
+  **Mimari denetim 1/3** (MOT-BAS-10a, F-0006): `yh yarim mimari [--fikir]` amaç (karar ya da 2b adayı, tahmin) + kod haritası
   özeti (dal yönleri, döngü, merkez / büyük modül, sıcak nokta) + işaretler; `--fikir` `konu: mimari` fikir kartıyla benzer projeler
   (§21.2), gerekçeli öneri kartın Seçilen yol'una (`cevap · kanıt · öneri`).
   **Mimari denetim 2/3: backend** (MOT-BAS-10b): `yh yarim backend [--uygula --dugum <ID> [--alan KOD]]` salt okuma tarama,

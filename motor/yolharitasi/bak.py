@@ -196,7 +196,9 @@ def yarim_bolumu(kok: Path, onbellek: Path) -> str:
 
 
 def bak(kok: Path) -> str:
-    """`yh kur --kesif --yarim`: keşif özeti (≤ 3 KB) + yarım iş bölümü (≤ 2 KB). Projeye yazmaz."""
+    """`yh kur --kesif --yarim`: keşif (≤ 3 KB) + yarım iş (≤ 2 KB) + amaç adayı / sapma (MOT-BAS-2b). Projeye yazmaz."""
+    from .amac import kesif_satiri
+
     kok = kok.resolve()
     ozet = kesif.kesif(kok)
-    return ozet + "\n" + yarim_bolumu(kok, onbellek_dizini(kesif.gecici_ayar(kok)))
+    return ozet + "\n" + yarim_bolumu(kok, onbellek_dizini(kesif.gecici_ayar(kok))) + "\n" + kesif_satiri(kok)
