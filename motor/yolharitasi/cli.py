@@ -266,6 +266,13 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("--kapsam", default="proje", choices=("madde", "alan", "proje", "hepsi"))
     k.add_argument("--dugum", default="")
     k.add_argument("--konu", default="")
+    k = alt.add_parser("iste", help="Claude'a istek: sorun | soru | hata <hedef> · liste · durum <ID> --yeni <durum>")
+    k.add_argument("tur", choices=("sorun", "soru", "hata", "liste", "durum"))
+    k.add_argument("hedef", nargs="?", default="")
+    k.add_argument("--metin", default="")
+    k.add_argument("--yeni", default="", help="durum: kuyrukta | yapılıyor | çözüldü")
+    k.add_argument("--kanit", default="")
+    k.add_argument("--madde", default="")
     k = alt.add_parser("ders", help="projenin hafızasına ders yaz (BEYİN'e yazılmaz, K-0012)")
     k.add_argument("eylem", choices=("ekle", "doldur", "bekleyen", "tara"))
     k.add_argument("--yaz", action="store_true", help="tara: taslakları gerçekten aç (varsayılan kuru koşu)")
@@ -356,6 +363,24 @@ def _ayristirici() -> argparse.ArgumentParser:
     return p
 
 
+def _iste(a: argparse.Namespace, ayar: Ayar) -> int:
+    from . import istek
+
+    try:
+        if a.tur == "liste":
+            for i in istek.liste(ayar):
+                print(istek.satir(i))
+        elif a.tur == "durum":
+            print(istek.satir(istek.durum_ata(ayar, a.hedef, a.yeni, a.kanit, a.madde)))
+        else:
+            i, yeni = istek.ekle(ayar, a.tur, a.hedef, a.metin)
+            print(f"{'istek alındı' if yeni else 'istek zaten açık'}: {istek.satir(i)}")
+    except istek.IstekHatasi as e:
+        print(f"yh: {e}", file=sys.stderr)
+        return 1
+    return 0
+
+
 def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
     """Y2 komutları: beyin, süzgeç, yeniden planlama, devir, dosya, bilgi, fikir."""
     from . import beyin, bilgi, devir, dosya, fikir, suzgec, yeniden
@@ -412,6 +437,8 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
         else:
             for k in bilgi.kararlar(ayar):
                 print(f"{k.id} ({k.tarih}, {k.kaynak}) {k.soru} → {k.cevap}")
+    elif a.komut == "iste":
+        return _iste(a, ayar)
     elif a.komut == "ders":
         if a.eylem == "bekleyen":
             for ad, belirti in kalip.bekleyenler(ayar):

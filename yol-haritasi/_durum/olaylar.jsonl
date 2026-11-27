@@ -2169,3 +2169,11 @@
 {"zaman": "2026-11-28T00:36:47+03:00", "olay": "basla", "id": "mot-kos-36a", "zorla": null, "oturum": null}
 {"zaman": "2026-11-28T00:42:38+03:00", "olay": "bitti", "id": "mot-kos-36a", "kanit": "test 682/682 (yeni tests/test_kos_kip.py 7); ruff + mypy temiz; dosya: motor/yolharitasi/kos.py, cli.py (--kip kos|gece)", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
 {"zaman": "2026-11-28T00:42:57+03:00", "olay": "kos_kaydet", "id": "mot-kos-36a", "sonuc": "tamam", "ozet": "durum: bitti", "arac": 24, "token": 881409}
+{"zaman": "2026-11-28T00:42:57+03:00", "olay": "kos_commit", "id": "mot-kos-36a", "sha": "d6529bd", "dosya": 15}
+{"zaman": "2026-11-28T00:42:57+03:00", "olay": "kos_sur_tur", "id": "mot-kos-36a", "sonuc": "TAMAM"}
+{"zaman": "2026-11-28T00:42:57+03:00", "olay": "kos_sur_bitti", "neden": "motor kodu değişti: sürücü yeni süreçte yeniden başlıyor"}
+{"zaman": "2026-11-28T00:42:58+03:00", "olay": "kos_devret", "pid": 50832, "azami": 60}
+{"zaman": "2026-11-28T00:42:58+03:00", "olay": "kos_sur_basla", "kip": "gece"}
+{"zaman": "2026-11-28T00:42:58+03:00", "olay": "basla", "id": "mot-kos-37a", "zorla": null, "oturum": null}
+{"zaman": "2026-11-28T00:45:19+03:00", "olay": "bitti", "id": "mot-kos-37a", "kanit": "motor/yolharitasi/istek.py + yh iste sorun|soru|hata|liste|durum (cli.py); kayıt _durum/istekler/I-NNNN.json, durum kuyrukta/yapılıyor/çözüldü, çözüldü kanıt ister, aynı hedef çoğalmaz, sürücü canlıyken doğrudan yazar; tests/test_istek.py 7 test; tüm paket 689 test OK, ruff + mypy temiz", "tur": ["test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-28T00:45:23+03:00", "olay": "kos_kaydet", "id": "mot-kos-37a", "sonuc": "tamam", "ozet": "durum: bitti", "arac": 14, "token": 502698}

@@ -1,0 +1,66 @@
+---
+tur: alan
+kategori: "[[Motor]]"
+kod: MOT-KOS
+---
+# Plan yürütücü (7. parça)
+
+- [ ] **36b** Dur isteği: yh kos dur işaret yazar; sürücü madde arasında görür, eldeki maddeyi bitirip durur [id:: mot-kos-36b] [dependsOn:: mot-kos-36a] ^mot-kos-36b
+  - ust:: mot-kos-36
+  - kaynak:: [[F-0017 Kişi yokken kendi kendine ilerleyen koşu yh-kos sürücüyü başlatır]]
+  - sade:: Dur denince koşu eldeki işi bitirip durur.
+  - efor:: sonnet-medium
+- [ ] **36c** Kişi dönüşü: UserPromptSubmit kancası kos kipinde canlı sürücüye dur isteği yazar [id:: mot-kos-36c] [dependsOn:: mot-kos-36b] ^mot-kos-36c
+  - ust:: mot-kos-36
+  - kaynak:: [[F-0017 Kişi yokken kendi kendine ilerleyen koşu yh-kos sürücüyü başlatır]]
+  - sade:: Kişi yazınca gündüz koşusu kendiliğinden durur.
+  - efor:: sonnet-medium
+- [ ] **36d** Sen yokken özeti: sürücü durunca biten, açılan soru ve kapanmayan madde kısa özeti kişinin ilk yanıtında [id:: mot-kos-36d] [dependsOn:: mot-kos-36b] ^mot-kos-36d
+  - ust:: mot-kos-36
+  - kaynak:: [[F-0017 Kişi yokken kendi kendine ilerleyen koşu yh-kos sürücüyü başlatır]]
+  - sade:: Kişi dönünce yokken ne yapıldığını görür.
+  - efor:: sonnet-medium
+- [ ] **36e** Komutlar: /yh-kos sürücüyü başlatır (durum kalır), yeni /yh-gece; kurulum ikisini kurar [id:: mot-kos-36e] [dependsOn:: mot-kos-36a] ^mot-kos-36e
+  - ust:: mot-kos-36
+  - kaynak:: [[F-0017 Kişi yokken kendi kendine ilerleyen koşu yh-kos sürücüyü başlatır]]
+  - sade:: İki komutla gündüz ve gece koşusu başlar.
+  - efor:: sonnet-medium
+- [ ] **36f** Bekçi: yh kos bekci ölü gece sürücüsünü yeniden başlatır; plan bitince ya da hazır iş yokken başlatmaz [id:: mot-kos-36f] [dependsOn:: mot-kos-36a] ^mot-kos-36f
+  - ust:: mot-kos-36
+  - kaynak:: [[F-0017 Kişi yokken kendi kendine ilerleyen koşu yh-kos sürücüyü başlatır]]
+  - sade:: Gece koşusu çökerse kendiliğinden yeniden başlar.
+  - efor:: sonnet-medium
+- [ ] **36g** Uçtan uca test: dur isteği, kişi dönüşü, gece kipi limit beklemesi, bekçi [id:: mot-kos-36g] [dependsOn:: mot-kos-36c, mot-kos-36d, mot-kos-36e, mot-kos-36f] ^mot-kos-36g
+  - ust:: mot-kos-36
+  - kaynak:: [[F-0017 Kişi yokken kendi kendine ilerleyen koşu yh-kos sürücüyü başlatır]]
+  - sade:: İki koşu da tek testte denenir.
+  - efor:: sonnet-medium
+- [ ] **37** Claude'a sor: panel satırından istek, koşu çözer [id:: mot-kos-37] ^mot-kos-37
+  - kaynak:: [[F-0018 Claude'a sor düğmeleri sorun, soru ve hata satırından çözüm üret]]
+  - sade:: Paneldeki bir sorun ya da hata tek düğmeyle Claude'a çözdürülür.
+  - efor:: sonnet-medium
+  - [x] **37a** İstek kaydı: yh iste sorun|soru|hata hedef; _durum/istekler altında durum kuyrukta, yapılıyor, çözüldü [id:: mot-kos-37a] ^mot-kos-37a
+    - kaynak:: [[F-0018 Claude'a sor düğmeleri sorun, soru ve hata satırından çözüm üret]]
+    - sade:: Düğmeye basınca istek kayda girer.
+    - efor:: sonnet-medium
+    - kanit:: motor/yolharitasi/istek.py + yh iste sorun|soru|hata|liste|durum (cli.py); kayıt _durum/istekler/I-NNNN.json, durum kuyrukta/yapılıyor/çözüldü, çözüldü kanıt ister, aynı hedef çoğalmaz, sürücü canlıyken doğrudan yazar; tests/test_istek.py 7 test; tüm paket 689 test OK, ruff + mypy temiz
+  - [ ] **37b** Koşu isteği alır: madde arasında istek ilgili alanda madde olur, kaynağı istek, sıranın önüne girer [id:: mot-kos-37b] [dependsOn:: mot-kos-37a, mot-kos-35d] ^mot-kos-37b
+    - kaynak:: [[F-0018 Claude'a sor düğmeleri sorun, soru ve hata satırından çözüm üret]]
+    - sade:: Çalışan koşu isteği sıradaki iş olarak alır.
+    - efor:: sonnet-medium
+  - [ ] **37c** Paket isteğin bağlamını taşır (sorun metni, ret nedeni, ders); madde kapanınca istek çözüldü ve sorun kapanır [id:: mot-kos-37c] [dependsOn:: mot-kos-37b] ^mot-kos-37c
+    - kaynak:: [[F-0018 Claude'a sor düğmeleri sorun, soru ve hata satırından çözüm üret]]
+    - sade:: Claude sorunu tüm bağlamıyla görür ve kapatınca istek çözülür.
+    - efor:: sonnet-medium
+  - [ ] **37d** Soru isteği: öneri seçeneklerini zenginleştirir, cevabı kişi verir [id:: mot-kos-37d] [dependsOn:: mot-kos-37a] ^mot-kos-37d
+    - kaynak:: [[F-0018 Claude'a sor düğmeleri sorun, soru ve hata satırından çözüm üret]]
+    - sade:: Soru için Claude öneri hazırlar, karar kişide kalır.
+    - efor:: sonnet-medium
+  - [ ] **37e** Panel düğmeleri: sorunlar, sorular, yolda çıkan hatalar satırında; eklenti yh iste çağırır; istek durumu satırda [id:: mot-kos-37e] [dependsOn:: mot-kos-37a, mot-hrt-13e] ^mot-kos-37e
+    - kaynak:: [[F-0018 Claude'a sor düğmeleri sorun, soru ve hata satırından çözüm üret]]
+    - sade:: Panelde her satırda düğme ve isteğin durumu görünür.
+    - efor:: sonnet-medium
+  - [ ] **37f** Uçtan uca test: hata satırından istek, sürücü alır, madde kapanır, panel durumu [id:: mot-kos-37f] [dependsOn:: mot-kos-37c, mot-kos-37d, mot-kos-37e] ^mot-kos-37f
+    - kaynak:: [[F-0018 Claude'a sor düğmeleri sorun, soru ve hata satırından çözüm üret]]
+    - sade:: Bütün döngü tek testte denenir.
+    - efor:: sonnet-medium

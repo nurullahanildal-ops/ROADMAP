@@ -1,11 +1,14 @@
 ---
 tur: fikir
 id: F-0018
-durum: taslak
+durum: yerlesti
 kaynak: kisi
 tarih: 2026-11-27
 boyut: M
 merdiven: 1
+dogrulandi: evet
+maddeler: mot-kos-37, mot-kos-37a, mot-kos-37b, mot-kos-37c, mot-kos-37d, mot-kos-37e, mot-kos-37f
+ilerleme: 1/7
 ---
 # F-0018 Claude'a sor düğmeleri: sorun, soru ve hata satırından çözüm üret, istek kuyruğa girer ve koşu çözer
 
@@ -82,3 +85,8 @@ alan: MOT-KOS
 
 - Sıra: 37a önce; 37b 37a'ya, 37c 37b'ye, 37d 37a'ya, 37e 37a'ya ve F-0015 kartlarına (MOT-HRT-13e), 37f hepsine bağlı.
 - 37b F-0016 35d'nin "sıranın önüne girer" yolunu kullanır; 35d'den sonra.
+
+<!-- yh:baglar -->
+## Bağlar (yh üretti)
+- Maddeler: [[Plan yürütücü 7 — Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek#^mot-kos-37a|MOT-KOS-37a]], [[Plan yürütücü 7 — Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek#^mot-kos-37b|MOT-KOS-37b]], [[Plan yürütücü 7 — Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek#^mot-kos-37c|MOT-KOS-37c]], [[Plan yürütücü 7 — Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek#^mot-kos-37d|MOT-KOS-37d]], [[Plan yürütücü 7 — Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek#^mot-kos-37e|MOT-KOS-37e]], [[Plan yürütücü 7 — Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek#^mot-kos-37f|MOT-KOS-37f]], [[Plan yürütücü 7 — Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek#^mot-kos-37|MOT-KOS-37]]
+<!-- /yh:baglar -->
