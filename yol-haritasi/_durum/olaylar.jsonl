@@ -1853,3 +1853,10 @@
 {"zaman": "2026-11-27T23:32:40+03:00", "olay": "basla", "id": "mot-hrt-8b", "zorla": null, "oturum": null}
 {"zaman": "2026-11-27T23:33:57+03:00", "olay": "bitti", "id": "mot-hrt-8b", "kanit": "ölçüm: yh sade eksik --n 300 çıktısında MOT-BAS, MOT-SRG, MOT-CEK maddesi 0 (66 madde yh sade yaz ile yazıldı, hepsi ≤ 90 karakter)", "tur": ["ölçüm"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
 {"zaman": "2026-11-27T23:34:00+03:00", "olay": "kos_kaydet", "id": "mot-hrt-8b", "sonuc": "tamam", "ozet": "durum: bitti", "arac": 12, "token": 290298}
+{"zaman": "2026-11-27T23:34:01+03:00", "olay": "kos_commit", "id": "mot-hrt-8b", "sha": "6fa0ba7", "dosya": 16}
+{"zaman": "2026-11-27T23:34:01+03:00", "olay": "kos_sur_tur", "id": "mot-hrt-8b", "sonuc": "TAMAM"}
+{"zaman": "2026-11-27T23:34:01+03:00", "olay": "basla", "id": "mot-hrt-8c", "zorla": null, "oturum": null}
+{"zaman": "2026-11-27T23:35:49+03:00", "olay": "devir", "model": "sonnet", "sohbet": "YENİ", "siradaki": "mot-hrt-8c"}
+{"zaman": "2026-11-27T23:36:11+03:00", "olay": "ilk_oturum_olcum", "oturum": "f8b26047-8670-4be2-adfb-27e6cdb076ba", "id": "mot-hrt-6", "token": 180119}
+{"zaman": "2026-11-27T23:36:30+03:00", "olay": "bitti", "id": "mot-hrt-8c", "kanit": "test: 627 test OK; yh sade eksik --n 300 = eksik 0 madde (85 madde yazıldı, her cümle ≤ 90 karakter); dogrula 0 hata", "tur": ["test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-27T23:36:34+03:00", "olay": "kos_kaydet", "id": "mot-hrt-8c", "sonuc": "tamam", "ozet": "durum: bitti", "arac": 8, "token": 268451}
