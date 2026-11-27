@@ -55,8 +55,9 @@ Amaç: sorgulama beyni, devir kartı, dosya yeri ve fikir hattı (§8–§10, §
   - kanit:: test 378/378 tam takım OK; ruff temiz; test_kendi_haritasi kanıt sınıfına değil son bitti kaydının kanıt metnine bağlandı
 - [ ] **4** Fikir süreci: plan mode'da araştır, sor, onaydan sonra dallara ve maddelere böl (F-0007) [id:: mot-bey-4] ^mot-bey-4
   - kaynak:: [[F-0007 Fikir süreci plan mode'da araştır, sor, dallara bö]]
-  - [ ] **4a** /yh-fikir plan mode'a girer: benzer, merdiven ve soru turu salt okuma; yazım onaydan sonra (commands/yh-fikir.md, reference/fikir.md, TASARIM §21) [id:: mot-bey-4a] ^mot-bey-4a
+  - [x] **4a** /yh-fikir plan mode'a girer: benzer, merdiven ve soru turu salt okuma; yazım onaydan sonra (commands/yh-fikir.md, reference/fikir.md, TASARIM §21) [id:: mot-bey-4a] ^mot-bey-4a
     - kaynak:: [[F-0007 Fikir süreci plan mode'da araştır, sor, dallara bö]]
+    - kanit:: test: tests.test_eklenti + tests.test_fikir 30 test OK; commands/yh-fikir.md plan mode akışı, reference/fikir.md ve TASARIM §21.1 güncellendi
   - [ ] **4b** Çok işli not bölünür: her iş ayrı fikir ya da var olan maddeye ek; bölme kişiye tek soru [id:: mot-bey-4b] ^mot-bey-4b
     - kaynak:: [[F-0007 Fikir süreci plan mode'da araştır, sor, dallara bö]]
   - [ ] **4c** Yapı taslağı zorunlu: alan › madde › alt madde; fikir dogrula alt maddesiz taslağı reddeder (test) [id:: mot-bey-4c] ^mot-bey-4c

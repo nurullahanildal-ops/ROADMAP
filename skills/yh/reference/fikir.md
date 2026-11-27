@@ -17,6 +17,9 @@ karar | not |`, Sorgular, Seçilen yol, Lisans, Yapı taslağı `alan: KAT-ALAN`
 ya da kişisel bilgi koyma. Sonra `yh fikir dogrula F-NNNN` (depolar GitHub'dan doğrulanır; uydurma depo yakalanır) ve
 `yh fikir yerlestir F-NNNN` (kişinin fikri otomatik yerleşir; ajan önerisi kişiye gider).
 
+Plan mode (`/yh-fikir`): benzer araması, merdiven ve soru turu plan mode'da salt okunur yürür; kart, karar ve yerleştirme
+yazımı `ExitPlanMode` onayından sonra yapılır. Onay yoksa harita ve fikir kartı değişmez.
+
 Soru turu (merdivenden önce): notta olmayan amaç / kabul / boyut / alan için en çok 4 soru; her biri
 `yh sor --kisiye "…" --konu fikir` süzgecinden geçer (madde gerekmez, hiçbir madde `[?]` olmaz). CEVAP / OTONOM sorulmaz; SOR gelenler
-tek turda sorulur, cevap `yh karar "<soru>" --cevap "…" --konu fikir`.
+tek turda sorulur, cevap (onaydan sonra) `yh karar "<soru>" --cevap "…" --konu fikir`.

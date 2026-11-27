@@ -7,16 +7,27 @@ argument-hint: "<fikir notu>"
 
 Boşsa: `yh sor fikirler`, hangisinin süreceğini sor; dur.
 
+**Plan mode:** önce `EnterPlanMode`. Plan mode'da yalnız okunur: harita, fikir kartı, karar, not ve kaynak dosyalarına yazılmaz.
+Yazım onaydan sonra (`ExitPlanMode`) başlar.
+
+Plan mode'da (salt okuma):
 1. Notu ayrıştır: kısa başlık, amaç, kabul, boyut, alan. Bu sohbette önceki yh çıktısına bağlı mı bak.
-2. `yh sor benzer "<not>"`: aynı iş haritada varsa yeni fikir açma; `/yh <not>` gibi o maddeye ek say ve bunu söyle.
-3. Plan için eksikleri soru yap (en çok 4; her biri en çok 3 seçenek, önerilen önde): amaç / kabul ölçütü, boyut (S M L XL),
+2. `yh sor benzer "<not>"`: aynı iş haritada varsa yeni fikir açma; `/yh <not>` gibi o maddeye ek say ve bunu planda yaz.
+3. Merdiven (`reference/fikir.md`) yalnız okuyarak yürür: iç tarama, kod araması, hazır depo README / API. `yh fikir` kartı
+   açılmaz; bulgu planda tutulur. Durulan basamak ve depo kararları (kullan / uyarla / ilham / reddet) plana yazılır.
+4. Plan için eksikleri soru yap (en çok 4; her biri en çok 3 seçenek, önerilen önde): amaç / kabul ölçütü, boyut (S M L XL),
    alan (kategori › alan), öncelik ya da neye bağlı. Notta yazanı sorma. Her soru önce süzgeçten:
-   `yh sor --kisiye "<soru>" --secenek a --secenek b --oneri a --konu fikir` (madde yoksa `--dugum` verme).
+   `yh sor --kisiye "<soru>" --secenek a --secenek b --oneri a --konu fikir` (madde yoksa `--dugum` verme; süzgeç yalnız olay günlüğüne yazar).
    - CEVAP / OTONOM: sorma, o cevabı kullan.
-   - SOR gelenleri tek turda AskUserQuestion ile sor. Her cevabı `yh karar "<soru>" --cevap "<cevap>" --konu fikir` ile yaz.
-4. Sonra: `yh fikir "<başlık>" --kaynak kisi --amac "…" --boyut <B> [--alan <KAT-ALAN>]` → merdiven → kartı doldur →
+   - SOR gelenleri tek turda AskUserQuestion ile sor. Cevaplar plana yazılır; `yh karar` henüz çalışmaz.
+5. Planı `ExitPlanMode` ile sun: başlık, amaç, kabul, boyut, alan, durulan basamak, depo kararları, yapı taslağı (dallar ve
+   maddeler), soru cevapları. Onay yoksa hiçbir şey yazılmaz.
+
+Onaydan sonra (yazım):
+6. Her cevap: `yh karar "<soru>" --cevap "<cevap>" --konu fikir`.
+7. `yh fikir "<başlık>" --kaynak kisi --amac "…" --boyut <B> [--alan <KAT-ALAN>]` → kartı plandaki bulguyla doldur →
    `yh fikir dogrula F-NNNN` → `yh fikir yerlestir F-NNNN`.
-5. Kişiye kısa: fikir kimliği, yerleştiği madde(ler), hangi cevabın neyi değiştirdiği.
+8. Kişiye kısa: fikir kimliği, yerleşen madde(ler), hangi cevabın neyi değiştirdiği.
 
 Bu sohbette sonra gelen `/yh <not>` bu fikre ek sayılır.
 
