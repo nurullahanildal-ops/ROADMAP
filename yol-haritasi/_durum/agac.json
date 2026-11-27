@@ -338,9 +338,9 @@
  "sunum": {
   "proje": {
    "ad": "yol-haritasi",
-   "biten": 181,
+   "biten": 182,
    "toplam": 214,
-   "yuzde": 84
+   "yuzde": 85
   },
   "simdi": {
    "kod": "YAY-HER-1d",
@@ -2652,9 +2652,9 @@
       "kod": "MOT-KOS",
       "ad": "Plan yürütücü 3",
       "not": "Plan yürütücü 3.md",
-      "biten": 8,
+      "biten": 9,
       "toplam": 15,
-      "yuzde": 53,
+      "yuzde": 60,
       "simdi": false,
       "maddeler": [
        {
@@ -2668,9 +2668,9 @@
         "kilometre": "",
         "bagimli": [],
         "simdi": false,
-        "biten": 5,
+        "biten": 6,
         "toplam": 7,
-        "yuzde": 71,
+        "yuzde": 85,
         "alt": [
          {
           "kod": "MOT-KOS-20a",
@@ -2758,14 +2758,14 @@
           "numara": "20f",
           "baslik": "Hazır madde kalmayınca rapor + dur (K-0033): gece_raporu ilk satırı bekleyen soru sayısı ve ilk soru (test)",
           "sade": "",
-          "durum": "bekliyor",
+          "durum": "bitti",
           "havuz": false,
           "kilometre": "",
           "bagimli": [],
           "simdi": false,
-          "biten": 0,
+          "biten": 1,
           "toplam": 1,
-          "yuzde": 0,
+          "yuzde": 100,
           "alt": []
          },
          {
@@ -4520,9 +4520,9 @@
       ]
      }
     ],
-    "biten": 181,
+    "biten": 182,
     "toplam": 214,
-    "yuzde": 84,
+    "yuzde": 85,
     "simdi": true
    }
   ]

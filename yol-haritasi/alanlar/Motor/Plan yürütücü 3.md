@@ -24,8 +24,9 @@ Amaç: Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar dur
   - [x] **20e** Telefon bildirimi: kos sur durunca ve soru açılınca ntfy konusuna kısa ileti; konu [kos] ntfy_konu, yoksa sessiz; ağ kişi onayıyla (test: sahte gönderici) [id:: mot-kos-20e] ^mot-kos-20e
     - kaynak:: [[F-0005 Kesintisiz kos bağlam devri sağlam, sürücü kendini]]
     - kanit:: kos.py ntfy_konu/ntfy_gonder/_bildir + sur(bildir=); 3 yeni test (sessiz/durunca/soru/hata), 442 test OK, ruff+mypy temiz; gerçek ağ çağrısı yapılmadı
-  - [ ] **20f** Hazır madde kalmayınca rapor + dur (K-0033): gece_raporu ilk satırı bekleyen soru sayısı ve ilk soru (test) [id:: mot-kos-20f] ^mot-kos-20f
+  - [x] **20f** Hazır madde kalmayınca rapor + dur (K-0033): gece_raporu ilk satırı bekleyen soru sayısı ve ilk soru (test) [id:: mot-kos-20f] ^mot-kos-20f
     - kaynak:: [[F-0005 Kesintisiz kos bağlam devri sağlam, sürücü kendini]]
+    - kanit:: gece_raporu ilk satırı 'Bekleyen soru: N · ilk: KOD: soru'; test_sur_gece_raporu genişletildi; 442 test OK, ruff+mypy temiz
   - [ ] **20g** Kurulum eski komutu bildirir: kur_kullanici.py kurulu commands/yh*.md depodakinden farklıysa listeler, üstüne yazmaz (test) [id:: mot-kos-20g] ^mot-kos-20g
     - kaynak:: [[F-0005 Kesintisiz kos bağlam devri sağlam, sürücü kendini]]
 - [ ] **21** Kos canlı durum: durum satırında hangi madde, kim yürütüyor, sürücü canlı mı (F-0008) [id:: mot-kos-21] ^mot-kos-21

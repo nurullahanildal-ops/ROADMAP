@@ -1570,7 +1570,11 @@ def rapor_yaz(ayar: Ayar, baslangic: int, sonuc: str) -> str:
     biten = [kod(str(k["id"])) for k in kayit if k.get("olay") == "kos_sur_tur" and k.get("sonuc") == "TAMAM"]
     kapanmayan = sorted({kod(str(k["id"])) for k in kayit if k.get("olay") == "kos_deneme"} - set(biten))
     askida = [str(k.get("maddeler")) for k in kayit if k.get("olay") == "kos_askiya"]
+    sorular = [m for m in h.maddeler.values() if m.kutu == "?"]
+    ilk = f" · ilk: {sorular[0].kod}: {sorular[0].deger('soru') or sorular[0].baslik}" if sorular else ""
     st = [
+        f"Bekleyen soru: {len(sorular)}{ilk}",
+        "",
         "# Gece raporu",
         "",
         f"- Çıkış: {sonuc}",

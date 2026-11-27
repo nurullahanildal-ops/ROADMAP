@@ -408,6 +408,9 @@ class KosTesti(KasaTesti):
         self.assertIn(f"askıya alınan: {self.kod(self.kisi)}", r)
         self.assertIn("Sabah: kişiye sorular", r)
         self.assertIn(self.kod(self.kisi), r.split("Sabah")[1])
+        ilk = r.splitlines()[0]
+        self.assertTrue(ilk.startswith("Bekleyen soru: 1 · ilk: "), ilk)
+        self.assertIn(self.kod(self.kisi), ilk)
 
     def test_sur_kapanmayan_madde_tekrar_sonra_durur(self) -> None:
         modeller: list[str] = []

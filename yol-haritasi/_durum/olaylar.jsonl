@@ -1373,3 +1373,8 @@
 {"zaman": "2026-11-27T17:29:37+03:00", "olay": "basla", "id": "mot-kos-20e", "zorla": null}
 {"zaman": "2026-11-27T17:32:03+03:00", "olay": "bitti", "id": "mot-kos-20e", "kanit": "kos.py ntfy_konu/ntfy_gonder/_bildir + sur(bildir=); 3 yeni test (sessiz/durunca/soru/hata), 442 test OK, ruff+mypy temiz; gerçek ağ çağrısı yapılmadı", "tur": ["test"], "dogrulama": 0, "komutlar": null}
 {"zaman": "2026-11-27T17:32:06+03:00", "olay": "kos_kaydet", "id": "mot-kos-20e", "sonuc": "tamam", "ozet": "durum: bitti", "arac": 19, "token": 644582}
+{"zaman": "2026-11-27T17:32:06+03:00", "olay": "kos_commit", "id": "mot-kos-20e", "sha": "093e1b1", "dosya": 13}
+{"zaman": "2026-11-27T17:32:06+03:00", "olay": "kos_sur_tur", "id": "mot-kos-20e", "sonuc": "TAMAM"}
+{"zaman": "2026-11-27T17:32:06+03:00", "olay": "basla", "id": "mot-kos-20f", "zorla": null}
+{"zaman": "2026-11-27T17:33:22+03:00", "olay": "bitti", "id": "mot-kos-20f", "kanit": "gece_raporu ilk satırı 'Bekleyen soru: N · ilk: KOD: soru'; test_sur_gece_raporu genişletildi; 442 test OK, ruff+mypy temiz", "tur": ["test"], "dogrulama": 0, "komutlar": null}
+{"zaman": "2026-11-27T17:33:25+03:00", "olay": "kos_kaydet", "id": "mot-kos-20f", "sonuc": "tamam", "ozet": "durum: bitti", "arac": 6, "token": 144808}
