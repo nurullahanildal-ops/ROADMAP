@@ -166,6 +166,31 @@ def link_adi(deger: str) -> str:
     return d.split("|", 1)[0].split("#", 1)[0].strip()
 
 
+BAG_ALANLARI = frozenset({"sorun", "karar", "bulundu"})
+_KOD_RE = re.compile(r"^[A-Za-z]+-[0-9][0-9A-Za-z-]*")
+
+
+def bag_kimligi(ad: str, deger: str) -> str:
+    """`sorun / karar / bulundu` değeri: düz kimlik ya da wikilink -> kimlik (MOT-AG-1b).
+
+    `[[S-0003 başlık]]` -> `S-0003`; `[[Not#^blok|MOT-AG-1b]]` -> `MOT-AG-1b`; `[[Not#^mot-ag-1b]]` -> `mot-ag-1b`.
+    Başka alanlara ve düz değerlere dokunmaz.
+    """
+    d = deger.strip()
+    if ad not in BAG_ALANLARI or not (d.startswith("[[") and d.endswith("]]")):
+        return deger
+    ic = d[2:-2]
+    hedef, _, takma = ic.partition("|")
+    if takma.strip():
+        return takma.strip()
+    _, _, bolum = hedef.partition("#")
+    if bolum.startswith("^") and bolum[1:]:
+        return bolum[1:]
+    ilk = hedef.split("#", 1)[0].strip()
+    m = _KOD_RE.match(ilk)
+    return m.group(0) if m else ilk
+
+
 def _tirnak_sok(d: str) -> str:
     if len(d) >= 2 and d[0] == d[-1] and d[0] in "\"'":
         return d[1:-1]
@@ -305,7 +330,9 @@ def not_ayristir(yol: Path) -> Not:
             while yigin and yigin[-1].girinti >= gir:
                 yigin.pop()
             if yigin:
-                yigin[-1].alanlar.setdefault(a["ad"].lower(), []).append(a["deger"])
+                yigin[-1].alanlar.setdefault(a["ad"].lower(), []).append(
+                    bag_kimligi(a["ad"].lower(), a["deger"])
+                )
                 yigin[-1].alan_satirlari.append(i)
             else:
                 not_.yetim_alanlar.append(i)

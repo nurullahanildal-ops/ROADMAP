@@ -7,7 +7,7 @@ from pathlib import Path
 
 from . import olay
 from .ayar import Ayar
-from .bicim import BITMIS, alan_yaz, bagimli_ekle, girinti_olc, kutu_degistir, not_ayristir, not_yaz
+from .bicim import ALAN_SATIRI_RE, BAG_ALANLARI, BITMIS, alan_yaz, bagimli_ekle, girinti_olc, kutu_degistir, not_ayristir, not_yaz
 from .bilgi import klasor
 from .harita import Harita
 from .hata import YhHata
@@ -191,3 +191,52 @@ def _tasi(ayar: Ayar, kimlik: str, hedef_alan: str) -> None:
     mm = Harita.yukle(ayar).madde(kimlik)
     alan_yaz(mm.alan.satirlar, mm, "tasindi", kaynak.kod)
     not_yaz(mm.alan.yol, mm.alan.satirlar)
+
+
+def _bag_hedefi(ayar: Ayar, h: Harita, ad: str, kimlik: str) -> str | None:
+    """Düz kimlik için wikilink; hedef bulunamazsa None."""
+    if ad == "bulundu":
+        d = h.maddeler.get(kimlik.strip().lower())
+        if d is None:
+            return None
+        return f"[[{d.alan.yol.stem}#^{d.blok or d.id}|{d.kod}]]"
+    klasoru = ayar.harita / "sorunlar" if ad == "sorun" else klasor(ayar, "karar")
+    if not klasoru.is_dir():
+        return None
+    for y in sorted(klasoru.glob("*.md")):
+        if y.stem == kimlik or y.stem.startswith(kimlik + " "):
+            return f"[[{y.stem}]]"
+    return None
+
+
+def yeniden_bagla(ayar: Ayar, uygula: bool = True) -> dict[str, int]:
+    """`sorun:: / karar:: / bulundu::` düz kimliklerini wikilinke çevirir (MOT-AG-1b); var olan wikilinke dokunmaz.
+
+    Hedefi bulunamayan değer olduğu gibi kalır (`cozulmedi`). Ayrıştırıcı iki biçimi de okur, bu yüzden güvenle tekrarlanır.
+    """
+    sonuc = {"cevrildi": 0, "zaten": 0, "cozulmedi": 0}
+    with olay.Kilit(ayar.durum_dizini):
+        h = Harita.yukle(ayar)
+        for n in h.notlar:
+            degisti = False
+            for m in n.maddeler:
+                for i in m.alan_satirlari:
+                    a = ALAN_SATIRI_RE.match(n.satirlar[i])
+                    if not a or a["ad"].lower() not in BAG_ALANLARI:
+                        continue
+                    ad, deger = a["ad"].lower(), a["deger"].strip()
+                    if deger.startswith("[["):
+                        sonuc["zaten"] += 1
+                        continue
+                    hedef = _bag_hedefi(ayar, h, ad, deger)
+                    if hedef is None:
+                        sonuc["cozulmedi"] += 1
+                        continue
+                    n.satirlar[i] = f"{a['girinti']}- {ad}:: {hedef}"
+                    sonuc["cevrildi"] += 1
+                    degisti = True
+            if degisti and uygula:
+                not_yaz(n.yol, n.satirlar)
+        if uygula and sonuc["cevrildi"]:
+            olay.yaz(ayar.durum_dizini, "yeniden_bagla", **sonuc)
+    return sonuc

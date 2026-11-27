@@ -203,9 +203,9 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("--neden", required=True)
     k = alt.add_parser("yeniden", help="yapısal yeniden planlama önerisi")
     k.add_argument("id")
-    k.add_argument("--islem", required=True, choices=("iptal", "kategori", "tasi", "elle"))
+    k.add_argument("--islem", choices=("iptal", "kategori", "tasi", "elle"), help="`yh yeniden bagla`: gerekmez")
     k.add_argument("--deger", default="")
-    k.add_argument("--gerekce", required=True)
+    k.add_argument("--gerekce", help="`yh yeniden bagla`: gerekmez")
     k.add_argument("--etkilenen", default="")
     k = alt.add_parser("uygula", help="onaylanan yapısal öneriyi uygula")
     k.add_argument("not_adi")
@@ -338,7 +338,12 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
     elif a.komut == "oncelik":
         yeniden.oncelik(ayar, a.id, a.deger, a.neden)
         print(f"{a.id} {a.deger}")
+    elif a.komut == "yeniden" and a.id == "bagla":
+        wl = yeniden.yeniden_bagla(ayar)
+        print(f"wikilink: {wl['cevrildi']} çevrildi, {wl['zaten']} zaten, {wl['cozulmedi']} çözülmedi")
     elif a.komut == "yeniden":
+        if not a.islem or not a.gerekce:
+            raise YhHata("--islem ve --gerekce gerekli")
         print(yeniden.oner(ayar, a.id, a.islem, a.deger, a.gerekce, [e for e in a.etkilenen.split(",") if e.strip()]))
     elif a.komut == "uygula":
         print(yeniden.uygula(ayar, a.not_adi))
