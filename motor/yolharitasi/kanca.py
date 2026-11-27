@@ -341,11 +341,33 @@ def kapanis(girdi: dict[str, Any]) -> dict[str, Any] | None:
     return None
 
 
+def istek(girdi: dict[str, Any]) -> dict[str, Any] | None:
+    """UserPromptSubmit (MOT-KOS-36c): kos kipinde canlı sürücü varken kişi yazarsa dur isteği yazılır (eldeki madde biter,
+    koşu durur). Sürücünün kendi alt oturumu (`YH_KOS_SURUCU`), gece kipi, ölü / bayat sürücü ve boş istem dokunmaz."""
+    from . import kos
+
+    if os.environ.get("YH_KOS_SURUCU") or not str(girdi.get("prompt") or "").strip():
+        return None
+    kok = _kok(girdi)
+    if kok is None:
+        return None
+    ayar = yukle(kok)
+    v = kos.canli_oku(ayar)
+    s = v.get("surucu")
+    if not isinstance(s, dict) or s.get("kip") != "kos" or kos.canli_bayat(ayar):
+        return None
+    kos.dur_iste(ayar)
+    return {"hookSpecificOutput": {
+        "hookEventName": "UserPromptSubmit",
+        "additionalContext": "[yh] koşu sürücüsü çalışıyordu: dur isteği yazıldı, eldeki madde bitince durur.",
+    }}
+
+
 def main(argv: list[str]) -> int:
     olay_adi = argv[0] if argv else ""
     try:
         girdi = _girdi()
-        islev = {"baslangic": baslangic, "bitis": bitis, "yazma": yazma, "kapanis": kapanis}.get(olay_adi)
+        islev = {"baslangic": baslangic, "bitis": bitis, "yazma": yazma, "kapanis": kapanis, "istek": istek}.get(olay_adi)
         cikti = islev(girdi) if islev else None
     except Exception:  # noqa: BLE001 — kanca oturumu asla bozmaz
         return 0

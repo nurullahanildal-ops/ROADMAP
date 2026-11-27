@@ -114,6 +114,10 @@ Yazma kancası (MOT-KOS-31): `hooks/yh_kanca.py yazma`, PreToolUse `Edit|Write|M
 `settings.json`unda. Aynı koşulda (yaşayan sürücü ya da başka oturumun taze maddesi) yazmayı reddeder; sürücünün alt oturumu
 (`YH_KOS_SURUCU`) ve zinciri yürüten sohbet geçer. Bash ile yazma kapsam dışı.
 
+İstek kancası (MOT-KOS-36c): `hooks/yh_kanca.py istek`, UserPromptSubmit. Canlı sürücü `kos` kipindeyse (`kos_canli.json`
+`surucu.kip`) kişi yazınca `yh kos dur` işareti yazılır; eldeki madde biter, koşu durur. Gece kipi, ölü sürücü, boş istem ve
+sürücünün alt oturumu (`YH_KOS_SURUCU`) dokunmaz.
+
 Bağlam ölçümü (MOT-KOS-20a): `kos sonraki` her çağrıda bu oturumun kaydını okur (`CLAUDE_CODE_SESSION_ID` →
 `~/.claude/projects/<kök>/<oturum>.jsonl`, son ana zincir asistan iletisinin `usage` toplamı / `[kos] baglam_token`,
 varsayılan 200000). Zincir tek turda koştuğu için Stop kancasının `baglam.json`u koşu boyunca bayattır; o yalnız oturum

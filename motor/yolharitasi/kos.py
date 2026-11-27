@@ -656,10 +656,10 @@ def canli_temizle(ayar: Ayar, saat: Callable[[], float] = time.time) -> None:
             canli_yolu(ayar).unlink()
 
 
-def canli_surucu(ayar: Ayar, pid: int, saat: Callable[[], float] = time.time) -> None:
+def canli_surucu(ayar: Ayar, pid: int, saat: Callable[[], float] = time.time, kip: str = "gece") -> None:
     v = canli_oku(ayar)
     simdi = saat()
-    v["surucu"] = {"pid": pid, "baslangic": simdi, "hesap": hesap_etiketi()}
+    v["surucu"] = {"pid": pid, "baslangic": simdi, "hesap": hesap_etiketi(), "kip": kip}
     _canli_kaydet(ayar, v, simdi)
 
 
@@ -1633,7 +1633,7 @@ def _sur(
     sonuc = _dur("azami tur doldu")
     tekrar: dict[str, tuple[str, str]] = {}
     dal = gece_dali(ayar, saat) if dal_ac else None
-    canli_surucu(ayar, os.getpid(), saat)
+    canli_surucu(ayar, os.getpid(), saat, kip)
     ilk_iz = iz()
     for tur in range(azami):
         if not gece and isaret.exists():  # madde arası: eldeki bitti, yenisi başlamaz

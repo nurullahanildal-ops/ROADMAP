@@ -8,7 +8,7 @@ import tempfile
 from unittest import mock
 
 from tests.ornek import KasaTesti
-from yolharitasi import devir, kanca
+from yolharitasi import devir, kanca, kos
 
 
 class BaglamOturumTesti(KasaTesti):
@@ -41,3 +41,51 @@ class BaglamOturumTesti(KasaTesti):
             self.assertIsNone(devir.baglam_oku(self.ayar), "başka oturumun değeri sayılmaz")
             self.yol.write_text(json.dumps({"yuzde": 89, "oturum": "bu-oturum"}), encoding="utf-8")
             self.assertEqual(devir.baglam_oku(self.ayar), 89, "aynı oturumun değeri sayılır")
+
+
+class IstekKancasiTesti(KasaTesti):
+    """MOT-KOS-36c: kos kipinde canlı sürücü varken kişi yazınca dur isteği yazılır."""
+
+    def setUp(self) -> None:
+        super().setUp()
+        ev = tempfile.TemporaryDirectory()
+        self.addCleanup(ev.cleanup)
+        yama = mock.patch.dict(os.environ, {"CLAUDE_CONFIG_DIR": ev.name})
+        yama.start()
+        self.addCleanup(yama.stop)
+        os.environ.pop("YH_KOS_SURUCU", None)
+
+    def girdi(self, prompt: str = "dur bakalım") -> dict[str, object]:
+        return {"cwd": str(self.kok), "prompt": prompt}
+
+    def test_kos_kipi_canli_surucu_dur_istegi_yazar(self) -> None:
+        kos.canli_surucu(self.ayar, os.getpid(), kip="kos")
+        cikti = kanca.istek(self.girdi())
+        self.assertTrue(kos.dur_isareti(self.ayar).exists())
+        self.assertIn("dur isteği", json.dumps(cikti, ensure_ascii=False))
+
+    def test_gece_kipi_dokunmaz(self) -> None:
+        kos.canli_surucu(self.ayar, os.getpid(), kip="gece")
+        self.assertIsNone(kanca.istek(self.girdi()))
+        self.assertFalse(kos.dur_isareti(self.ayar).exists())
+
+    def test_surucu_yoksa_ya_da_oluyse_dokunmaz(self) -> None:
+        self.assertIsNone(kanca.istek(self.girdi()))
+        kos.canli_surucu(self.ayar, 999999, kip="kos")
+        self.assertIsNone(kanca.istek(self.girdi()))
+        self.assertFalse(kos.dur_isareti(self.ayar).exists())
+
+    def test_surucunun_kendi_alt_oturumu_ve_bos_istem_dokunmaz(self) -> None:
+        kos.canli_surucu(self.ayar, os.getpid(), kip="kos")
+        self.assertIsNone(kanca.istek(self.girdi("  ")))
+        with mock.patch.dict(os.environ, {"YH_KOS_SURUCU": "1"}):
+            self.assertIsNone(kanca.istek(self.girdi()))
+        self.assertFalse(kos.dur_isareti(self.ayar).exists())
+
+    def test_main_istek_sessiz_cikar(self) -> None:
+        kos.canli_surucu(self.ayar, os.getpid(), kip="kos")
+        girdi = io.TextIOWrapper(io.BytesIO(json.dumps(self.girdi()).encode()))
+        cikti = io.TextIOWrapper(io.BytesIO(), encoding="utf-8")
+        with mock.patch.object(sys, "stdin", girdi), mock.patch.object(sys, "stdout", cikti):
+            self.assertEqual(kanca.main(["istek"]), 0)
+        self.assertTrue(kos.dur_isareti(self.ayar).exists())

@@ -11,11 +11,12 @@ kod: MOT-KOS
   - sade:: Dur denince koşu eldeki işi bitirip durur.
   - efor:: sonnet-medium
   - kanit:: test 690/690; dosya: motor/yolharitasi/kos.py
-- [ ] **36c** Kişi dönüşü: UserPromptSubmit kancası kos kipinde canlı sürücüye dur isteği yazar [id:: mot-kos-36c] [dependsOn:: mot-kos-36b] ^mot-kos-36c
+- [x] **36c** Kişi dönüşü: UserPromptSubmit kancası kos kipinde canlı sürücüye dur isteği yazar [id:: mot-kos-36c] [dependsOn:: mot-kos-36b] ^mot-kos-36c
   - ust:: mot-kos-36
   - kaynak:: [[F-0017 Kişi yokken kendi kendine ilerleyen koşu yh-kos sürücüyü başlatır]]
   - sade:: Kişi yazınca gündüz koşusu kendiliğinden durur.
   - efor:: sonnet-medium
+  - kanit:: kanca.istek + hooks.json/kur_kullanici UserPromptSubmit; test_kanca 5 yeni test; tüm paket 701 test, ruff, mypy temiz
 - [ ] **36d** Sen yokken özeti: sürücü durunca biten, açılan soru ve kapanmayan madde kısa özeti kişinin ilk yanıtında [id:: mot-kos-36d] [dependsOn:: mot-kos-36b] ^mot-kos-36d
   - ust:: mot-kos-36
   - kaynak:: [[F-0017 Kişi yokken kendi kendine ilerleyen koşu yh-kos sürücüyü başlatır]]
