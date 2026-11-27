@@ -1427,3 +1427,11 @@
 {"zaman": "2026-11-27T17:55:18+03:00", "olay": "basla", "id": "mot-srg-1a", "zorla": null}
 {"zaman": "2026-11-27T17:57:18+03:00", "olay": "bitti", "id": "mot-srg-1a", "kanit": "sorgu.py + cli 'yh sorgula tara|paket|bulgu|uygula|durum' (tara/uygula 1b/1e'ye kadar 'henüz yok'), commands/yh-sorgula.md, reference/sorgula.md, TASARIM §27; tests/test_sorgu.py 4/4; tam takım 455 OK; ruff+mypy temiz", "tur": ["test"], "dogrulama": 0, "komutlar": null}
 {"zaman": "2026-11-27T17:57:21+03:00", "olay": "kos_kaydet", "id": "mot-srg-1a", "sonuc": "tamam", "ozet": "durum: bitti", "arac": 11, "token": 393092}
+{"zaman": "2026-11-27T17:57:21+03:00", "olay": "kos_commit", "id": "mot-srg-1a", "sha": "8fbca01", "dosya": 16}
+{"zaman": "2026-11-27T17:57:21+03:00", "olay": "kos_sur_tur", "id": "mot-srg-1a", "sonuc": "TAMAM"}
+{"zaman": "2026-11-27T17:57:21+03:00", "olay": "basla", "id": "mot-srg-1b", "zorla": null}
+{"zaman": "2026-11-27T17:59:51+03:00", "olay": "sorgu", "eylem": "tara", "toplam": 645, "tasan": 595, "sayim": {"A": 592, "B": 0, "C": 0, "D": 12, "E": 0, "F": 0, "G": 0, "H": 0, "I": 41}}
+{"zaman": "2026-11-27T17:59:59+03:00", "olay": "sorgu", "eylem": "tara", "toplam": 53, "tasan": 3, "sayim": {"A": 0, "B": 0, "C": 0, "D": 12, "E": 0, "F": 0, "G": 0, "H": 0, "I": 41}}
+{"zaman": "2026-11-27T18:00:55+03:00", "olay": "sorgu", "eylem": "tara", "toplam": 12, "tasan": 0, "sayim": {"A": 0, "B": 0, "C": 0, "D": 12, "E": 0, "F": 0, "G": 0, "H": 0, "I": 0}}
+{"zaman": "2026-11-27T18:02:03+03:00", "olay": "bitti", "id": "mot-srg-1b", "kanit": "sorgu_tara.py: 9 geçiş A–I, önem sıralı, en çok 50 bulgu + taşan, _durum/sorgu.json (ajan bulguları korunur) + sorgu olayı; yh sorgula tara bağlı; tests/test_sorgu_tara.py 10/10; tam takım 465 OK; ruff+mypy temiz; gerçek depoda 12 bulgu", "tur": ["test"], "dogrulama": 0, "komutlar": null}
+{"zaman": "2026-11-27T18:02:07+03:00", "olay": "kos_kaydet", "id": "mot-srg-1b", "sonuc": "tamam", "ozet": "durum: bitti", "arac": 31, "token": 1433566}

@@ -1,0 +1,80 @@
+from __future__ import annotations
+
+import json
+import unittest
+
+from tests.ornek import KasaTesti
+from yolharitasi import bilgi, olay, sorgu, sorgu_tara
+
+
+class SorguTaraTesti(KasaTesti):
+    def test_dokuz_gecis(self) -> None:
+        self.assertEqual(list(sorgu_tara.GECISLER), list("ABCDEFGHI"))
+        self.assertEqual(len(sorgu_tara.GECIS_FONKSIYONLARI), 9)
+
+    def test_tara_bulgu_biçimi_ve_kanit(self) -> None:
+        s = sorgu_tara.tara(self.ayar, self.harita())
+        self.assertEqual(set(s["sayim"]), set("ABCDEFGHI"))
+        for b in s["bulgular"]:
+            self.assertIn(b["onem"], sorgu_tara.sorgu_paket.ONEMLER)
+            self.assertTrue(sorgu_tara.sorgu_paket.kanit_gecerli(self.ayar, b["kanit"]), b)
+
+    def test_celisen_karar_A(self) -> None:
+        bilgi.karar_yaz(self.ayar, "Ses nereden?", "mikrofon", kapsam="proje", konu="ses-kaynagi")
+        bilgi.karar_yaz(self.ayar, "Ses nereden gelir?", "dosya", kapsam="proje", konu="ses-kaynagi")
+        # aynı konu, farklı soru: çelişki değil
+        bilgi.karar_yaz(self.ayar, "Bambaşka bir soru", "başka", kapsam="proje", konu="ses-kaynagi")
+        s = sorgu_tara.tara(self.ayar, self.harita())
+        self.assertEqual(s["sayim"]["A"], 1)
+        self.assertTrue(any(b["gecis"] == "A" and b["onem"] == "YÜKSEK" for b in s["bulgular"]))
+
+    def test_riskli_karar_I(self) -> None:
+        k = bilgi.karar_yaz(self.ayar, "Veritabanı?", "sqlite", kapsam="proje")
+        self.assertEqual(sorgu_tara.tara(self.ayar, self.harita())["sayim"]["I"], 0)  # anılmayan karar riskli değil
+        yol = "alanlar/Backend-Çekirdek/Ses yolu.md"
+        self.not_yaz(yol, self.not_metni(yol) + "\n" + f"{k.id} " * 6 + "\n")
+        self.assertEqual(sorgu_tara.tara(self.ayar, self.harita())["sayim"]["I"], 1)
+
+    def test_olmayan_yol_B(self) -> None:
+        bilgi.karar_yaz(self.ayar, "Giriş?", "`motor/yok_dosya.py` kullanılır")
+        self.assertGreaterEqual(sorgu_tara.tara(self.ayar, self.harita())["sayim"]["B"], 1)
+
+    def test_claude_md_C(self) -> None:
+        (self.ayar.kok / "CLAUDE.md").write_text("a\nbak `docs/yok.md` ve XX-YOK-9\n", encoding="utf-8", newline="\n")
+        s = sorgu_tara.tara(self.ayar, self.harita())
+        self.assertEqual(s["sayim"]["C"], 2)
+        self.assertTrue(all(b["kanit"] == "CLAUDE.md:2" for b in s["bulgular"] if b["gecis"] == "C"))
+
+    def test_en_cok_50_ve_tasan(self) -> None:
+        for i in range(60):
+            bilgi.karar_yaz(self.ayar, f"Soru {i}?", f"`motor/yok{i}.py`")
+        s = sorgu_tara.tara(self.ayar, self.harita())
+        self.assertLessEqual(len(s["bulgular"]), 50)
+        self.assertEqual(s["tasan"], s["toplam"] - len(s["bulgular"]))
+        self.assertGreater(s["tasan"], 0)
+
+    def test_onem_sirali(self) -> None:
+        for i in range(3):
+            bilgi.karar_yaz(self.ayar, f"S{i}?", f"`motor/yok{i}.py`")
+        sira = [sorgu_tara.sorgu_paket.ONEMLER.index(b["onem"]) for b in sorgu_tara.tara(self.ayar, self.harita())["bulgular"]]
+        self.assertEqual(sira, sorted(sira))
+
+    def test_calistir_kayit_ve_olay(self) -> None:
+        bilgi.karar_yaz(self.ayar, "Giriş?", "`motor/yok_dosya.py`")
+        sorgu.yaz(self.ayar, {"bulgular": [{"mercek": "amac", "onem": "ORTA", "ozet": "ajan", "kanit": "a:1"}]})
+        _, metin = sorgu_tara.calistir(self.ayar, self.harita())
+        self.assertIn("sorgula tara:", metin)
+        veri = json.loads((self.ayar.durum_dizini / "sorgu.json").read_text(encoding="utf-8"))
+        self.assertTrue(any(b["mercek"] == "amac" for b in veri["bulgular"]))  # ajan bulgusu korunur
+        self.assertTrue(any(b["mercek"] == "motor" for b in veri["bulgular"]))
+        self.assertTrue(any(o["olay"] == "sorgu" for o in olay.oku(self.ayar.durum_dizini)))
+        sorgu_tara.calistir(self.ayar, self.harita())  # yeniden tarama motor bulgularını çoğaltmaz
+        veri2 = json.loads((self.ayar.durum_dizini / "sorgu.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(veri["bulgular"]), len(veri2["bulgular"]))
+
+    def test_yuzey_tara(self) -> None:
+        self.assertIn("sorgula tara:", sorgu.calistir(self.ayar, self.harita(), "tara"))
+
+
+if __name__ == "__main__":
+    unittest.main()

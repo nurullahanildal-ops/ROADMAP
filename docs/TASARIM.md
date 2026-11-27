@@ -1189,7 +1189,7 @@ Kod yazılmadan önce yapılacak her şey sırayla, Claude'un sorularıyla kurul
 ## 27. Sorgula: yanlış kararı kod yazılmadan yakala (F-0009)
 
 - **Komut:** `yh sorgula tara|paket|bulgu|uygula|durum`; `/yh-sorgula`; ayrıntı `skills/yh/reference/sorgula.md`. Modül `motor/yolharitasi/sorgu.py`
-  (yüzey), `sorgu_paket.py` (anlam paketi, süzme). Kayıt `_durum/sorgu.json`.
+  (yüzey), `sorgu_paket.py` (anlam paketi, süzme), `sorgu_tara.py` (9 geçiş; her biri `{gecis, onem, ozet, kanit}`, `sorgu` olayı). Kayıt `_durum/sorgu.json`.
 - **İki katman:** motor taraması (jeton harcamaz, A–I geçişleri, en çok 50 bulgu; MOT-SRG-1b) ve anlam incelemesi (≤ 4 KB paket, üç mercek,
   alt ajan; kanıtsız bulgu düşer, sıfır bulguda bir kez yeniden bakılır).
-- **Düzeltme / tetikleme / yarım proje modu:** MOT-SRG-1d, 1e, 1f. Durum: yüzey var, `tara` ve `uygula` henüz yok.
+- **Düzeltme / tetikleme / yarım proje modu:** MOT-SRG-1d, 1e, 1f. Durum: yüzey ve `tara` var, `uygula` henüz yok.

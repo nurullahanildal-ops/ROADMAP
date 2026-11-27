@@ -1,0 +1,232 @@
+"""Sorgu motor taraması (MOT-SRG-1b, F-0009, TASARIM §27): jeton harcamayan 9 geçiş, A–I.
+
+A çelişen karar · B kod ↔ karar · C CLAUDE.md ↔ harita · D amaçsız madde · E test edilemez kabul ·
+F yinelenen açık madde · G bayat bağ · H kilometre sırası ters bağımlılık · I denemesiz riskli karar.
+Her bulgu `{gecis, onem, ozet, kanit}`; kanıt `dosya:satır` (kök'e göreli). En çok 50 bulgu, önem sırasıyla; taşan sayılır.
+"""
+
+from __future__ import annotations
+
+import re
+from pathlib import Path
+from typing import Any
+
+from . import bilgi, olay, sorgu_paket
+from .ayar import Ayar
+from .bicim import BITMIS, Madde, not_ayristir
+from .harita import Harita
+
+EN_COK = 50
+RISKLI_ANIM = 5  # I geçişi: haritada bu kadar anılan karar yük taşır
+GECISLER = {
+    "A": "çelişen karar",
+    "B": "kod ↔ karar",
+    "C": "CLAUDE.md ↔ harita",
+    "D": "amaçsız madde",
+    "E": "test edilemez kabul",
+    "F": "yinelenen açık madde",
+    "G": "bayat bağ",
+    "H": "kilometre sırası ters bağımlılık",
+    "I": "denemesiz riskli karar",
+}
+_YOL = re.compile(r"`((?:[\w.\-]+/)+[\w.\-]+\.(?:py|md|json|toml|jsonl))`")
+_MADDE_KOD = re.compile(r"\b([A-Z]{2,5}-[A-Z]{2,5}-\d+[a-z]?)\b")
+_BELIRSIZ = re.compile(r"\b(uygun|iyi|hızlı|kolay|düzgün|gerekirse|vb\.?|vs\.?|ve benzeri)\b", re.IGNORECASE)
+_DENEME = re.compile(r"deneme|ölçüm|ölçül|kanıt|test|prototip|kuru koşu", re.IGNORECASE)
+
+
+def _goreli(ayar: Ayar, yol: Path) -> str:
+    try:
+        return yol.resolve().relative_to(ayar.kok.resolve()).as_posix()
+    except ValueError:
+        return yol.as_posix()
+
+
+def _madde_kanit(ayar: Ayar, m: Madde) -> str:
+    return f"{_goreli(ayar, m.alan.yol)}:{m.satir}"
+
+
+def _karar_kanit(ayar: Ayar, k: bilgi.Karar) -> str:
+    return f"{_goreli(ayar, k.yol)}:1"
+
+
+def _b(gecis: str, onem: str, ozet: str, kanit: str) -> dict[str, Any]:
+    return {"gecis": gecis, "onem": onem, "ozet": ozet, "kanit": kanit}
+
+
+def _acik_yaprak(h: Harita) -> list[Madde]:
+    return [m for m in h.maddeler.values() if m.yaprak and h.etkin(m) not in BITMIS and h.etkin(m) not in "-"]
+
+
+def _benzerlik(a: str, b: str) -> float:
+    """Sözcük kümesi Jaccard benzerliği (0–1)."""
+    x, y = set(_norm(a).split()), set(_norm(b).split())
+    return len(x & y) / len(x | y) if x | y else 0.0
+
+
+def gecis_a(ayar: Ayar, h: Harita, kararlar: list[bilgi.Karar]) -> list[dict[str, Any]]:
+    """Aynı düğümde aynı soruya (konu etiketi ortak, soru metni benzer) farklı cevap veren iki karar."""
+    sonuc: list[dict[str, Any]] = []
+    gruplar: dict[tuple[str, str], list[bilgi.Karar]] = {}
+    for k in kararlar:
+        if k.konu:
+            gruplar.setdefault((k.konu.lower(), k.dugum), []).append(k)
+    for (konu, _), ks in gruplar.items():
+        for i, x in enumerate(ks):
+            for y in ks[i + 1 :]:
+                if x.cevap.strip().lower() == y.cevap.strip().lower() or _benzerlik(x.soru, y.soru) < 0.6:
+                    continue
+                if x.id in y.cevap + y.soru or y.id in x.cevap + x.soru:  # biri ötekine atıf yapıyorsa yerine geçmiştir
+                    continue
+                sonuc.append(_b("A", "YÜKSEK", f"{x.id} ile {y.id} aynı konuda ('{konu}') farklı cevap", _karar_kanit(ayar, y)))
+    return sonuc
+
+
+def gecis_b(ayar: Ayar, h: Harita, kararlar: list[bilgi.Karar]) -> list[dict[str, Any]]:
+    """Kararın cevabında anılan dosya yolu kodda yok."""
+    sonuc = []
+    for k in kararlar:
+        for yol in _YOL.findall(k.cevap):
+            if not (ayar.kok / yol).exists():
+                sonuc.append(_b("B", "ORTA", f"{k.id} var olmayan yolu anıyor: {yol}", _karar_kanit(ayar, k)))
+    return sonuc
+
+
+def gecis_c(ayar: Ayar, h: Harita, kararlar: list[bilgi.Karar]) -> list[dict[str, Any]]:
+    """CLAUDE.md'de anılan yol ya da madde kimliği haritada / diskte yok."""
+    dosya = ayar.kok / "CLAUDE.md"
+    if not dosya.is_file():
+        return []
+    sonuc = []
+    kodlar = {m.kod for m in h.maddeler.values()}
+    for no, satir in enumerate(dosya.read_text(encoding="utf-8").splitlines(), 1):
+        for yol in _YOL.findall(satir):
+            if not any(c in yol for c in "*<>{}") and not (ayar.kok / yol).exists():
+                sonuc.append(_b("C", "ORTA", f"CLAUDE.md var olmayan yolu anıyor: {yol}", f"CLAUDE.md:{no}"))
+        for kod in _MADDE_KOD.findall(satir):
+            if kod not in kodlar:
+                sonuc.append(_b("C", "ORTA", f"CLAUDE.md haritada olmayan maddeyi anıyor: {kod}", f"CLAUDE.md:{no}"))
+    return sonuc
+
+
+def _kaynakli(m: Madde, h: Harita) -> bool:
+    return any(x.deger("kaynak") for x in [m, *h.atalar(m)]) or bool(m.alan.on_str("kaynak"))
+
+
+def gecis_d(ayar: Ayar, h: Harita, kararlar: list[bilgi.Karar]) -> list[dict[str, Any]]:
+    """Açık yaprak madde: kendisinde, atalarında ve alan notunda kaynak (amaç bağı) yok."""
+    return [
+        _b("D", "DÜŞÜK", f"{m.kod} amaca bağlanmıyor (kaynak:: yok)", _madde_kanit(ayar, m))
+        for m in _acik_yaprak(h)
+        if not _kaynakli(m, h)
+    ]
+
+
+def gecis_e(ayar: Ayar, h: Harita, kararlar: list[bilgi.Karar]) -> list[dict[str, Any]]:
+    """Açık yaprak maddenin başlığı ölçülemez sözcük taşıyor ve `(test)` ya da sayı yok."""
+    sonuc = []
+    for m in _acik_yaprak(h):
+        e = _BELIRSIZ.search(m.baslik)
+        if e and "(test)" not in m.baslik and not re.search(r"\d", m.baslik):
+            sonuc.append(_b("E", "DÜŞÜK", f"{m.kod} test edilemez kabul: '{e.group(0)}'", _madde_kanit(ayar, m)))
+    return sonuc
+
+
+def _norm(metin: str) -> str:
+    return " ".join(re.sub(r"[^\w\s]", " ", metin.lower()).split())
+
+
+def gecis_f(ayar: Ayar, h: Harita, kararlar: list[bilgi.Karar]) -> list[dict[str, Any]]:
+    """İki açık yaprak madde aynı başlıkta."""
+    gorulen: dict[str, Madde] = {}
+    sonuc = []
+    for m in _acik_yaprak(h):
+        a = _norm(m.baslik)
+        if len(a) < 12:
+            continue
+        if a in gorulen:
+            sonuc.append(_b("F", "ORTA", f"{m.kod} ile {gorulen[a].kod} aynı başlıkta", _madde_kanit(ayar, m)))
+        else:
+            gorulen[a] = m
+    return sonuc
+
+
+def gecis_g(ayar: Ayar, h: Harita, kararlar: list[bilgi.Karar]) -> list[dict[str, Any]]:
+    """Bağımlılık haritada olmayan maddeyi gösteriyor ya da kendine bağlı."""
+    sonuc = []
+    for m in h.maddeler.values():
+        for d in m.bagimli:
+            if d == m.id:
+                sonuc.append(_b("G", "KRİTİK", f"{m.kod} kendine bağımlı", _madde_kanit(ayar, m)))
+            elif d not in h.maddeler:
+                sonuc.append(_b("G", "YÜKSEK", f"{m.kod} olmayan maddeye bağlı: {d}", _madde_kanit(ayar, m)))
+    return sonuc
+
+
+def gecis_h(ayar: Ayar, h: Harita, kararlar: list[bilgi.Karar]) -> list[dict[str, Any]]:
+    """Daha erken kilometredeki madde, daha geç kilometredeki maddeye bağımlı."""
+    sira = {ad: s for ad, (s, _) in h.kilometre_bilgi().items() if s is not None}
+    sonuc = []
+    for m in h.maddeler.values():
+        km = h.kilometre(m)
+        for d in m.bagimli:
+            o = h.maddeler.get(d)
+            if o is None or km not in sira:
+                continue
+            ok = h.kilometre(o)
+            if ok in sira and sira[ok] > sira[km]:
+                ozet = f"{m.kod} ({km}) daha geç kilometredeki {o.kod} ({ok}) maddesine bağlı"
+                sonuc.append(_b("H", "YÜKSEK", ozet, _madde_kanit(ayar, m)))
+    return sonuc
+
+
+def gecis_i(ayar: Ayar, h: Harita, kararlar: list[bilgi.Karar]) -> list[dict[str, Any]]:
+    """Riskli (proje çapında ve haritada en az 5 kez anılan = yük taşıyan) karar deneme / ölçüm / kanıt izi taşımıyor."""
+    sonuc = []
+    tum = "\n".join("\n".join(n.satirlar) for n in h.notlar)
+    for k in kararlar:
+        if k.kapsam not in ("proje", "hepsi") or tum.count(k.id) < RISKLI_ANIM:
+            continue
+        govde = "\n".join(not_ayristir(k.yol).satirlar)
+        if not _DENEME.search(govde):
+            sonuc.append(_b("I", "ORTA", f"{k.id} proje çapında ama deneme / ölçüm izi yok", _karar_kanit(ayar, k)))
+    return sonuc
+
+
+GECIS_FONKSIYONLARI = (gecis_a, gecis_b, gecis_c, gecis_d, gecis_e, gecis_f, gecis_g, gecis_h, gecis_i)
+
+
+def tara(ayar: Ayar, h: Harita) -> dict[str, Any]:
+    """9 geçişi yürüt. {bulgular (≤ 50, önem sıralı), toplam, tasan, sayim {geçiş: n}}. Geçersiz kanıtlı bulgu atılır."""
+    kararlar = bilgi.kararlar(ayar)
+    tum: list[dict[str, Any]] = []
+    sayim: dict[str, int] = {}
+    for harf, f in zip(GECISLER, GECIS_FONKSIYONLARI, strict=True):
+        bul = [b for b in f(ayar, h, kararlar) if sorgu_paket.kanit_gecerli(ayar, b["kanit"])]
+        sayim[harf] = len(bul)
+        tum += bul
+    sira = {o: i for i, o in enumerate(sorgu_paket.ONEMLER)}
+    tum.sort(key=lambda b: (sira[b["onem"]], b["gecis"], b["kanit"], b["ozet"]))
+    secilen = tum[:EN_COK]
+    for b in secilen:
+        b["mercek"] = "motor"
+    return {"bulgular": secilen, "toplam": len(tum), "tasan": max(0, len(tum) - EN_COK), "sayim": sayim}
+
+
+def calistir(ayar: Ayar, h: Harita) -> tuple[dict[str, Any], str]:
+    """Tara, `_durum/sorgu.json` motor bulgularını yenile (ajan bulguları kalır), sorgu olayı yaz; (sonuç, metin)."""
+    from . import sorgu
+
+    s = tara(ayar, h)
+    veri = sorgu.oku(ayar)
+    kalan = [b for b in veri.get("bulgular", []) if b.get("mercek") != "motor"]
+    veri["bulgular"] = kalan + s["bulgular"]
+    veri["motor"] = {"zaman": olay.simdi(), "toplam": s["toplam"], "tasan": s["tasan"], "sayim": s["sayim"]}
+    sorgu.yaz(ayar, veri)
+    olay.yaz(ayar.durum_dizini, "sorgu", eylem="tara", toplam=s["toplam"], tasan=s["tasan"], sayim=s["sayim"])
+    satir = [f"sorgula tara: {s['toplam']} bulgu" + (f" (ilk {EN_COK} kayıtta, taşan {s['tasan']})" if s["tasan"] else "")]
+    satir += [f"  {harf} {ad}: {s['sayim'][harf]}" for harf, ad in GECISLER.items()]
+    satir += [f"- {b['onem']} [{b['gecis']}] {b['ozet']} ({b['kanit']})" for b in s["bulgular"][:10]]
+    if len(s["bulgular"]) > 10:
+        satir.append(f"  … {len(s['bulgular']) - 10} bulgu daha: yh sorgula durum, _durum/sorgu.json")
+    return s, "\n".join(satir)

@@ -1,0 +1,104 @@
+{
+  "bulgular": [
+    {
+      "gecis": "D",
+      "onem": "DÜŞÜK",
+      "ozet": "EKL-KUR-4 amaca bağlanmıyor (kaynak:: yok)",
+      "kanit": "yol-haritasi/alanlar/Eklenti/Eklenti ve kurulum.md:53",
+      "mercek": "motor"
+    },
+    {
+      "gecis": "D",
+      "onem": "DÜŞÜK",
+      "ozet": "MOT-GOR-2f amaca bağlanmıyor (kaynak:: yok)",
+      "kanit": "yol-haritasi/alanlar/Motor/Bilgi katmanı ve görünüm.md:62",
+      "mercek": "motor"
+    },
+    {
+      "gecis": "D",
+      "onem": "DÜŞÜK",
+      "ozet": "MOT-CEK-3 amaca bağlanmıyor (kaynak:: yok)",
+      "kanit": "yol-haritasi/alanlar/Motor/Çekirdek.md:21",
+      "mercek": "motor"
+    },
+    {
+      "gecis": "D",
+      "onem": "DÜŞÜK",
+      "ozet": "MOT-CEK-8 amaca bağlanmıyor (kaynak:: yok)",
+      "kanit": "yol-haritasi/alanlar/Motor/Çekirdek.md:45",
+      "mercek": "motor"
+    },
+    {
+      "gecis": "D",
+      "onem": "DÜŞÜK",
+      "ozet": "YAY-HER-1d amaca bağlanmıyor (kaynak:: yok)",
+      "kanit": "yol-haritasi/alanlar/Yayın/Herkese açık sürüm.md:28",
+      "mercek": "motor"
+    },
+    {
+      "gecis": "D",
+      "onem": "DÜŞÜK",
+      "ozet": "YAY-HER-1e amaca bağlanmıyor (kaynak:: yok)",
+      "kanit": "yol-haritasi/alanlar/Yayın/Herkese açık sürüm.md:34",
+      "mercek": "motor"
+    },
+    {
+      "gecis": "D",
+      "onem": "DÜŞÜK",
+      "ozet": "YAY-HER-1g amaca bağlanmıyor (kaynak:: yok)",
+      "kanit": "yol-haritasi/alanlar/Yayın/Herkese açık sürüm.md:45",
+      "mercek": "motor"
+    },
+    {
+      "gecis": "D",
+      "onem": "DÜŞÜK",
+      "ozet": "YAY-HER-1h amaca bağlanmıyor (kaynak:: yok)",
+      "kanit": "yol-haritasi/alanlar/Yayın/Herkese açık sürüm.md:50",
+      "mercek": "motor"
+    },
+    {
+      "gecis": "D",
+      "onem": "DÜŞÜK",
+      "ozet": "YAY-HER-1i amaca bağlanmıyor (kaynak:: yok)",
+      "kanit": "yol-haritasi/alanlar/Yayın/Herkese açık sürüm.md:55",
+      "mercek": "motor"
+    },
+    {
+      "gecis": "D",
+      "onem": "DÜŞÜK",
+      "ozet": "YAY-HER-1k amaca bağlanmıyor (kaynak:: yok)",
+      "kanit": "yol-haritasi/alanlar/Yayın/Herkese açık sürüm.md:65",
+      "mercek": "motor"
+    },
+    {
+      "gecis": "D",
+      "onem": "DÜŞÜK",
+      "ozet": "YAY-HER-1l amaca bağlanmıyor (kaynak:: yok)",
+      "kanit": "yol-haritasi/alanlar/Yayın/Herkese açık sürüm.md:70",
+      "mercek": "motor"
+    },
+    {
+      "gecis": "D",
+      "onem": "DÜŞÜK",
+      "ozet": "YAY-HER-1m amaca bağlanmıyor (kaynak:: yok)",
+      "kanit": "yol-haritasi/alanlar/Yayın/Herkese açık sürüm.md:76",
+      "mercek": "motor"
+    }
+  ],
+  "motor": {
+    "zaman": "2026-11-27T18:00:55+03:00",
+    "toplam": 12,
+    "tasan": 0,
+    "sayim": {
+      "A": 0,
+      "B": 0,
+      "C": 0,
+      "D": 12,
+      "E": 0,
+      "F": 0,
+      "G": 0,
+      "H": 0,
+      "I": 0
+    }
+  }
+}
