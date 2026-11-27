@@ -35,6 +35,7 @@ Onaydan sonra (yazım):
 7. `yh fikir "<başlık>" --kaynak kisi --amac "…" --boyut <B> [--alan <KAT-ALAN>]` → kartı plandaki bulguyla doldur →
    `yh fikir dogrula F-NNNN` → `yh fikir yerlestir F-NNNN`.
 8. Kişiye kısa: fikir kimliği, yerleşen madde(ler), hangi cevabın neyi değiştirdiği.
+   Sonra `yh sor fikirler F-NNNN` çıktısını ekle: yerleştiği maddeler ve ilerleme (k / n bitti).
 
 Bu sohbette sonra gelen `/yh <not>` bu fikre ek sayılır.
 

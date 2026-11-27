@@ -127,6 +127,19 @@ class NiyetTesti(KasaTesti):
         s = beyin.sor(self.ayar, "benzer ajan görseli kartı")
         self.assertIn("madde UI-AJN-1b", s)
 
+    def test_fikirler_yerlesim_ve_ilerleme(self) -> None:
+        from yolharitasi import fikir
+        from yolharitasi.harita import Harita
+
+        k = fikir.ac(self.ayar, "Yerleşen fikir görünürlüğü")
+        h = Harita.yukle(self.ayar)
+        yapraklar = [m for m in h.maddeler.values() if m.yaprak and m.kutu in ("x", " ")][:2]
+        self.assertEqual(len(yapraklar), 2)
+        fikir._durum_yaz(k, "yerlesti", maddeler=", ".join(m.id for m in yapraklar))
+        b = sum(1 for m in yapraklar if m.kutu == "x")
+        s = beyin.sor(self.ayar, "fikirler")
+        self.assertIn(f"yerleşti: {', '.join(m.kod for m in yapraklar)} · {b} / 2 bitti", s)
+
     def test_bilinmeyen_niyet(self) -> None:
         with self.assertRaisesRegex(YhHata, "niyet bulunamadı"):
             beyin.sor(self.ayar, "zzz qqq")

@@ -53,7 +53,7 @@ Amaç: sorgulama beyni, devir kartı, dosya yeri ve fikir hattı (§8–§10, §
   - dosyalar:: tests/test_devir.py
   - bulundu:: [[Herkese açık sürüm 2#^yay-her-2a|YAY-HER-2a]]
   - kanit:: test 378/378 tam takım OK; ruff temiz; test_kendi_haritasi kanıt sınıfına değil son bitti kaydının kanıt metnine bağlandı
-- [ ] **4** Fikir süreci: plan mode'da araştır, sor, onaydan sonra dallara ve maddelere böl (F-0007) [id:: mot-bey-4] ^mot-bey-4
+- [x] **4** Fikir süreci: plan mode'da araştır, sor, onaydan sonra dallara ve maddelere böl (F-0007) [id:: mot-bey-4] ^mot-bey-4
   - kaynak:: [[F-0007 Fikir süreci plan mode'da araştır, sor, dallara bö]]
   - [x] **4a** /yh-fikir plan mode'a girer: benzer, merdiven ve soru turu salt okuma; yazım onaydan sonra (commands/yh-fikir.md, reference/fikir.md, TASARIM §21) [id:: mot-bey-4a] ^mot-bey-4a
     - kaynak:: [[F-0007 Fikir süreci plan mode'da araştır, sor, dallara bö]]
@@ -67,7 +67,8 @@ Amaç: sorgulama beyni, devir kartı, dosya yeri ve fikir hattı (§8–§10, §
   - [x] **4d** Araştırmadan sonra son soru turu: bulgular seçenek olur (kullan / uyarla / kendimiz), en çok 4 soru [id:: mot-bey-4d] ^mot-bey-4d
     - kaynak:: [[F-0007 Fikir süreci plan mode'da araştır, sor, dallara bö]]
     - kanit:: test: 381 test OK (yeni test_yh_fikir_son_soru_turu); ruff + mypy temiz; yh-fikir.md 4b, reference/fikir.md, TASARIM §21.1 son soru turu
-  - [ ] **4e** Görünürlük: yh sor fikirler yerleştiği maddeleri ve ilerlemeyi (k/n bitti) basar; /yh-fikir sonu da (test) [id:: mot-bey-4e] ^mot-bey-4e
+  - [x] **4e** Görünürlük: yh sor fikirler yerleştiği maddeleri ve ilerlemeyi (k/n bitti) basar; /yh-fikir sonu da (test) [id:: mot-bey-4e] ^mot-bey-4e
     - kaynak:: [[F-0007 Fikir süreci plan mode'da araştır, sor, dallara bö]]
+    - kanit:: test 382/382 · ruff ve mypy temiz · yh sor fikirler yerleşen kodlar ve k / n bitti basar
 - [ ] **5** test_devir.test_kendi_haritasi kırmızı: MOT-GOR-2g kanıtı 'kanıt test|commit|ölçüm|kişi' biçiminde değil (gerçek olay günlüğü) [id:: mot-bey-5] ^mot-bey-5
   - bulundu:: [[Herkese açık sürüm 3#^yay-her-3|YAY-HER-3]]

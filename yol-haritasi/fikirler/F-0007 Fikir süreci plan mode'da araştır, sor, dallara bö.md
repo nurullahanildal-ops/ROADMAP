@@ -8,7 +8,8 @@ boyut: M
 merdiven: 2
 dogrulandi: evet
 maddeler: mot-bey-4, mot-bey-4a, mot-bey-4b, mot-bey-4c, mot-bey-4d, mot-bey-4e
-ilerleme: 4/6
+ilerleme: 6/6
+uygulandi: 2026-11-27
 ---
 # F-0007 Fikir süreci: plan mode'da araştır, sor, dallara böl
 

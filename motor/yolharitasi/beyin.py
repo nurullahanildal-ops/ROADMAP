@@ -387,6 +387,19 @@ def sahipsiz(ayar: Ayar, h: Harita, arg: str) -> str:
     )
 
 
+def _yerlesim(h: Harita, k: Any) -> str:
+    """Yerleşen fikir: kodlar + ilerleme (k / n bitti); yerleşmemişse boş."""
+    from .kapanis import _oran
+
+    ham = k.on.get("maddeler", "")
+    ids = [x.strip().lower() for x in (ham if isinstance(ham, str) else ",".join(ham)).split(",") if x.strip()]
+    if k.durum != "yerlesti" or not ids:
+        return ""
+    kodlar = [h.maddeler[i].kod for i in ids if i in h.maddeler]
+    b, t = _oran(h, ids)
+    return f" · yerleşti: {', '.join(kodlar)} · {b} / {t} bitti"
+
+
 def fikirler(ayar: Ayar, h: Harita, arg: str) -> str:
     ks = fikir_mod.kartlar(ayar)
     if arg.strip():
@@ -399,6 +412,7 @@ def fikirler(ayar: Ayar, h: Harita, arg: str) -> str:
         st.append(
             f"- {k.yol.stem} · {k.durum}"
             + (f" · eksik: {', '.join(eksik)}" if eksik and k.durum in ("taslak", "arastiriliyor") else "")
+            + _yerlesim(h, k)
         )
     return _sinirla("\n".join(st))
 
