@@ -71,16 +71,24 @@ function cevapSatiri(tur, kod, secenekler) {
   return ' <span class="cevapsatir"><input type="text" class="soz" placeholder="Sözün (isteğe bağlı)"> ' + d.join(" ") + "</span>";
 }
 
+function atlananSatiri(q) {
+  var a = q.atlanan || [];
+  if (!a.length) return "";
+  var n = q.atlanan_sayi || a.length;
+  return ' <div class="atlanan sade">Atlanan bağlı işler (' + n + "): " +
+    a.map(function (x) { return esc(x.kod) + " " + esc(x.baslik); }).join(" · ") + (n > a.length ? " …" : "") + "</div>";
+}
+
 function beklenen(p) {
   var k = p.kisiden || { sayi: 0, kapilar: [], sorular: [] }, o = [];
   (k.kapilar || []).forEach(function (m) { o.push(kod(m) + ' <span class="sade">(' + esc(m.neden) + ")</span>" + cevapSatiri("kapi", m.kod, [])); });
   (k.sorular || []).forEach(function (q) {
     o.push(esc(q.soru) + ((q.secenek || []).length ? " [" + q.secenek.map(esc).join(" / ") + "]" : "") +
-      (q.oneri ? " · öneri: " + esc(q.oneri) : "") + cevapSatiri("soru", q.kod, q.secenek));
+      (q.oneri ? " · öneri: " + esc(q.oneri) : "") + cevapSatiri("soru", q.kod, q.secenek) + atlananSatiri(q));
   });
   (k.onden || []).forEach(function (m) {
     o.push("Önceden: " + kod(m) + ' <span class="sade">(' + esc(m.neden) + "; " + esc(m.bekleme) + ")</span> " + esc(m.soru) +
-      (m.oneri ? " · öneri: " + esc(m.oneri) : "") + cevapSatiri("onden", m.kod, []));
+      (m.oneri ? " · öneri: " + esc(m.oneri) : "") + cevapSatiri("onden", m.kod, []) + atlananSatiri(m));
   });
   return kutu("beklenen", "Senden beklenen (" + (k.sayi || 0) + ")", o.length ? liste(o) : "<p>Senden beklenen yok.</p>");
 }

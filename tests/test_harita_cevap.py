@@ -46,6 +46,13 @@ class DugmeTest(unittest.TestCase):
         self.assertIn("öneri: onay", h)
         self.assertIn('data-tur="onden" data-kod="A-9" data-yanit="onay"', h)
 
+    def test_soru_altinda_atlanan_maddeler(self) -> None:
+        v = {"pano": {"kisiden": {"sayi": 1, "kapilar": [], "onden": [], "sorular": [
+            {"kod": "A-2", "baslik": "b", "soru": "Hangisi?", "secenek": ["a", "b"], "oneri": "a",
+             "atlanan": [{"kod": "A-3", "baslik": "Üç"}, {"kod": "A-4", "baslik": "Dört"}], "atlanan_sayi": 7}]}}}
+        h = node("const {kokpitHtml}=require(process.argv[1]);process.stdout.write(kokpitHtml(JSON.parse(require('fs').readFileSync(0,'utf8'))))", str(JS), girdi=json.dumps(v))
+        self.assertIn("Atlanan bağlı işler (7): A-3 Üç · A-4 Dört …", h)
+
     def test_komutlar(self) -> None:
         a = komut({"tur": "kapi", "kod": "A-1", "yanit": "onay", "soz": "olur, yap"}, "C:/x")
         self.assertEqual(a[:5], ["-3.12", "-m", "yolharitasi", "--kok", "C:/x"])

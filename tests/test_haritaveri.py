@@ -88,6 +88,17 @@ class PanoTesti(KasaTesti):
         self.assertIn("düğme her ajanda", soru[0]["soru"])
         self.assertEqual(ki["sayi"], len(ki["kapilar"]) + 1)
 
+    def test_kisiden_soru_atlanan_bagli_maddeler(self) -> None:
+        """MOT-KOS-35c: her sorunun altında önü ona bağlı bitmemiş maddeler (atlanan) adıyla ve sayısıyla gelir."""
+        islem.ekle(self.ayar, "UI-AJN", "Soruya bağlı iş", bagimli=["ui-ajn-2a"])
+        ki = haritaveri.pano(self.ayar, self.harita())["kisiden"]
+        soru = next(q for q in ki["sorular"] if q["kod"] == "UI-AJN-2a")
+        self.assertIn("Soruya bağlı iş", [x["baslik"] for x in soru["atlanan"]])
+        for q in ki["sorular"] + ki["onden"]:
+            self.assertEqual(q["atlanan_sayi"], q["acar"])
+            self.assertEqual(len(q["atlanan"]), min(q["acar"], haritaveri.ATLANAN_EN_COK))
+            self.assertTrue(all(x["kod"] and x["baslik"] for x in q["atlanan"]))
+
     def test_kisiden_onden_sirasi_gelmemis_kapi(self) -> None:
         """MOT-KOS-34a: bağımlılığı bitmemiş kişi kapılı iş `onden`de öneri cevapla durur; hazır kapı `kapilar`da kalır."""
         alanlar = {"kisi": "el", "oneri": "onay"}

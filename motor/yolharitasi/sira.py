@@ -182,9 +182,9 @@ def bekleme_nedeni(h: Harita, m: Madde, otomatik: bool = False, kapilar: bool = 
     return None
 
 
-def acar(h: Harita, m: Madde, ters: dict[str, list[str]]) -> int:
-    """Bu madde bitince (doğrudan ya da dolaylı) önü açılan bitmemiş madde sayısı (kritik yol)."""
-    gorulen: set[str] = set()
+def acilanlar(h: Harita, m: Madde, ters: dict[str, list[str]]) -> list[Madde]:
+    """Bu madde bitince (doğrudan ya da dolaylı) önü açılan bitmemiş maddeler, bulunma sırasıyla."""
+    gorulen: dict[str, Madde] = {}
     yigin = [m]
     while yigin:
         x = yigin.pop()
@@ -192,9 +192,14 @@ def acar(h: Harita, m: Madde, ters: dict[str, list[str]]) -> int:
             for d in ters.get(a.id, []):
                 dm = h.maddeler.get(d)
                 if dm is not None and d not in gorulen and h.etkin(dm) not in BITMIS:
-                    gorulen.add(d)
+                    gorulen[d] = dm
                     yigin.append(dm)
-    return len(gorulen)
+    return list(gorulen.values())
+
+
+def acar(h: Harita, m: Madde, ters: dict[str, list[str]]) -> int:
+    """Bu madde bitince (doğrudan ya da dolaylı) önü açılan bitmemiş madde sayısı (kritik yol)."""
+    return len(acilanlar(h, m, ters))
 
 
 def son_alan(h: Harita) -> str | None:

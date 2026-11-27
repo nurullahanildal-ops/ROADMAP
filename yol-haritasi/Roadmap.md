@@ -3,11 +3,11 @@
 Kod üretir; asıl kaynak alan notları. Kişinin notu bloğun dışına.
 
 <!-- yh:roadmap -->
-**%95 bitti** (254 / 267) · bitiş ~1 gün
+**%95 bitti** (255 / 267) · bitiş ~1 gün
 
 ▶ **Şimdi:** [[Herkese açık sürüm — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-1d|YAY-HER-1d Gizlilik denetimi: yayın paketinde proje adı, kişisel yol, e-posta, kullanıcı adı yok; denetim testi yayından önce çalışır]] · Yayın › Herkese açık sürüm › 1 › 1d
 **Sıradaki:** 2. [[Herkese açık sürüm — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-1e|YAY-HER-1e]] · 3. [[Herkese açık sürüm — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-1g|YAY-HER-1g]] · 4. [[Herkese açık sürüm — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-1h|YAY-HER-1h]]
-**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (263 bitti kaydı, 14 gün)
+**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (264 bitti kaydı, 14 gün)
 
 ```mermaid
 flowchart TD
@@ -59,10 +59,10 @@ flowchart TD
   - -- [[Plan yürütücü 6 — Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek#^mot-kos-35|35 Soruda atla, sür, cevapla geri ekle]] · sıra 7
     - ~~[[Plan yürütücü 6 — Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek#^mot-kos-35a|35a Sohbet koşusu soruda ve kişi kapısında durmaz; askiya_al yalnız yürüyen maddeyi korur]]~~
     - ~~[[Plan yürütücü 6 — Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek#^mot-kos-35b|35b Kişi sorusu en az 2 seçenek ve öneri taşır (işçi sorusu, kapı sorusu)]]~~
-    - ★ [[Plan yürütücü 6 — Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek#^mot-kos-35c|35c Panel Sorular her sorunun altında atlanan bağlı maddeleri gösterir]] · sıra 7
-    - ★ [[Plan yürütücü 6 — Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek#^mot-kos-35d|35d Cevaplanan madde ve bağlıları sıranın önüne girer]] · sıra 8
-    - ★ [[Plan yürütücü 6 — Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek#^mot-kos-35e|35e Hazır iş bitince sürücü ve sohbet koşusu durur; DUR metni bekleyen soru ve atlanan madde sayısını verir]] · sıra 9
-    - ★ [[Plan yürütücü 6 — Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek#^mot-kos-35f|35f Uçtan uca test: soru, atla, başka madde biter, cevap, öne girer, bağlı açılır]] · sıra 10
+    - ~~[[Plan yürütücü 6 — Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek#^mot-kos-35c|35c Panel Sorular her sorunun altında atlanan bağlı maddeleri gösterir]]~~
+    - ★ [[Plan yürütücü 6 — Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek#^mot-kos-35d|35d Cevaplanan madde ve bağlıları sıranın önüne girer]] · sıra 7
+    - ★ [[Plan yürütücü 6 — Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek#^mot-kos-35e|35e Hazır iş bitince sürücü ve sohbet koşusu durur; DUR metni bekleyen soru ve atlanan madde sayısını verir]] · sıra 8
+    - ★ [[Plan yürütücü 6 — Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek#^mot-kos-35f|35f Uçtan uca test: soru, atla, başka madde biter, cevap, öne girer, bağlı açılır]] · sıra 9
 - ~~[[Sinir ağı — Bir iş bitince bütün notlar ve durum dosyaları senkron; madde|Sinir ağı]]~~
 - ~~[[Sorgu — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor|Sorgu]]~~
 - ~~[[Çekirdek — motorun çekirdeği|Çekirdek]]~~

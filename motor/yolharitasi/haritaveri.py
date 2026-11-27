@@ -20,11 +20,12 @@ from .bicim import BITMIS, Madde
 from .bilgi import kararlar as bilgi_kararlar
 from .gorunum import sayilar
 from .harita import Harita
-from .sira import acar, bekleme_nedeni, havuzda, imlec, kapi, sirala
+from .sira import acar, acilanlar, bekleme_nedeni, havuzda, imlec, kapi, sirala
 
 VERI_BICIMI = 1
 DOSYA = "harita.json"
 SIRADAKI = 5
+ATLANAN_EN_COK = 5  # her sorunun altında en çok kaç atlanan bağlı madde adı yazılır
 ONDEN_EN_COK = 10  # sırası gelmemiş işlerden en çok kaç kişi kapısı panelde önceden sorulur
 REDDEDILEN_EN_COK = 20
 GUN_EN_COK = 30  # zaman çizelgesinde en son kaç gün
@@ -120,6 +121,15 @@ def _commitlenmemis(ayar: Ayar, h: Harita, degisen: list[str], sahibi: dict[str,
     }
 
 
+def _atlanan(h: Harita, m: Madde, ters: dict[str, list[str]]) -> dict[str, Any]:
+    """Bu soru cevaplanmadan atlanan bağlı maddeler (MOT-KOS-35c): önü bu maddeye bağlı, bitmemiş olanlar."""
+    liste = acilanlar(h, m, ters)
+    return {
+        "atlanan": [{"kod": x.kod, "baslik": x.baslik} for x in liste[:ATLANAN_EN_COK]],
+        "atlanan_sayi": len(liste),
+    }
+
+
 def _kisiden(h: Harita, otomatik: bool) -> dict[str, Any]:
     ters = h.ters_bagimli()
     kapilar = []
@@ -135,6 +145,7 @@ def _kisiden(h: Harita, otomatik: bool) -> dict[str, Any]:
                 "secenek": list(m.alanlar.get("secenek", [])),
                 "oneri": m.deger("oneri") or "",
                 "acar": acar(h, m, ters),
+                **_atlanan(h, m, ters),
             }
         )
     return {
@@ -168,6 +179,7 @@ def _onden(h: Harita, otomatik: bool, ters: dict[str, list[str]]) -> list[dict[s
                 "secenek": secenek,
                 "oneri": m.deger("oneri") or secenek[0],
                 "acar": acar(h, m, ters),
+                **_atlanan(h, m, ters),
             }
         )
     sonuc.sort(key=lambda x: (-x["acar"], x["kod"]))
