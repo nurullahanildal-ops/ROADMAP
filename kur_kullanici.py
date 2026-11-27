@@ -2,14 +2,65 @@
 
 Var olan dosyanın üstüne yazmaz, atlar; eski (depodakinden farklı) dosyayı güncellemeyi ve depoda olmayan
 yh dosyasını kaldırmayı sorar (sor yoksa yalnız bildirir). Kancalar yalnız eksikse eklenir.
+
+Kurulum kaydı `~/.claude/yh-kurulum.json`: kurulumun yazdığı dosyalar ve klasörler, kurulumdan önceki settings.json,
+sürüm ve biçim. `--kaldir` bu kayda bakarak yalnız yh'nin eklediğini siler; kullanıcı klasörü kurulum öncesine döner.
+`--guncelle`: eski dosyaları sormadan yeniler, depoda olmayanları siler; biçim yükseldiyse `yh goc` yolunu söyler.
 """
 
+import argparse
 import json
+import os
+import re
+import shutil
 from collections.abc import Callable
 from pathlib import Path
+from typing import Any
 
 DEPO = Path(__file__).resolve().parent
-YH = f"py -3.12 {DEPO.as_posix()}/yh.py"
+KAYIT = "yh-kurulum.json"
+KANCA = "/hooks/yh_kanca.py"
+
+
+def baslatici(windows: bool | None = None, py_var: bool | None = None) -> str:
+    """Python başlatıcısı (3.11+): Windows'ta `py -3` (yoksa `python`), Linux / macOS'ta `python3`.
+
+    Windows'taki `python3` çoğu makinede Mağaza yönlendiricisidir; bu yüzden orada seçilmez.
+    """
+    windows = os.name == "nt" if windows is None else windows
+    if not windows:
+        return "python3"
+    py_var = shutil.which("py") is not None if py_var is None else py_var
+    return "py -3" if py_var else "python"
+
+
+def yh_komutu(depo: Path = DEPO, py: str | None = None) -> str:
+    return f"{py or baslatici()} {depo.as_posix()}/yh.py"
+
+
+YH = yh_komutu()
+# skills/*/SKILL.md içindeki yer tutucu (kurulumda gerçek komutla değişir)
+YER_TUTUCU = "`python3 <bu skill'in iki üst klasörü>/yh.py"
+WINDOWS_NOTU = " (Windows: `py -3`)"
+
+
+def surum_bicim(depo: Path = DEPO) -> tuple[str, int]:
+    """Motorun sürümü ve biçimi (`motor/yolharitasi/__init__.py`; içe aktarmadan okunur)."""
+    metin = (depo / "motor" / "yolharitasi" / "__init__.py").read_text(encoding="utf-8")
+    s = re.search(r'(?m)^__version__\s*=\s*"([^"]+)"', metin)
+    b = re.search(r"(?m)^BICIM\s*=\s*(\d+)", metin)
+    return (s.group(1) if s else "?"), (int(b.group(1)) if b else 0)
+
+
+def kayit_oku(cl: Path) -> dict[str, Any] | None:
+    yol = cl / KAYIT
+    if not yol.is_file():
+        return None
+    try:
+        d = json.loads(yol.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    return d if isinstance(d, dict) else None
 
 
 def yaz(hedef: Path, metin: str) -> bool:
@@ -23,14 +74,14 @@ def yaz(hedef: Path, metin: str) -> bool:
 
 
 def uyarla(metin: str, yh: str = YH) -> str:
-    return metin.replace("`py -3.12 <bu skill'in iki üst klasörü>/yh.py <komut>`", f"`{yh} <komut>`").replace(
-        "`py -3.12 <bu skill'in iki üst klasörü>/yh.py …`", f"`{yh} …`"
-    )
+    for son in (" <komut>`", " …`"):
+        metin = metin.replace(f"{YER_TUTUCU}{son}{WINDOWS_NOTU}", f"`{yh}{son}").replace(f"{YER_TUTUCU}{son}", f"`{yh}{son}")
+    return metin
 
 
-def beklenen(depo: Path = DEPO) -> dict[str, str]:
+def beklenen(depo: Path = DEPO, py: str | None = None) -> dict[str, str]:
     """Kurulu olması gereken dosyalar: `~/.claude`a göre göreli yol (posix) -> uyarlanmış metin."""
-    yh = f"py -3.12 {depo.as_posix()}/yh.py"
+    yh = yh_komutu(depo, py)
     sonuc: dict[str, str] = {}
     for ad in ("yh", "yh-kur"):
         kaynak = depo / "skills" / ad
@@ -43,10 +94,12 @@ def beklenen(depo: Path = DEPO) -> dict[str, str]:
     return sonuc
 
 
-def durum(depo: Path = DEPO, cl: Path | None = None) -> tuple[list[Path], list[Path], list[Path]]:
+def durum(
+    depo: Path = DEPO, cl: Path | None = None, py: str | None = None
+) -> tuple[list[Path], list[Path], list[Path]]:
     """Kurulu kopyayı depoyla karşılaştırır: (eksik, eski, fazla). Hiçbir şey yazmaz."""
     cl = cl or Path.home() / ".claude"
-    bek = beklenen(depo)
+    bek = beklenen(depo, py)
     eksik: list[Path] = []
     eski: list[Path] = []
     for rel, metin in bek.items():
@@ -72,8 +125,21 @@ def kurulu_uyarisi(depo: Path = DEPO, cl: Path | None = None) -> str | None:
         return None
     return (
         f"kurulu yh kopyası güncel değil ({cl}): {len(eksik)} eksik, {len(eski)} eski, {len(fazla)} fazla "
-        f"(py -3.12 {depo.as_posix()}/kur_kullanici.py)"
+        f"({baslatici()} {depo.as_posix()}/kur_kullanici.py --guncelle)"
     )
+
+
+def _yeni_kayit(cl: Path) -> dict[str, Any]:
+    """İlk kurulumdan önceki hâl. Kayıtsız eski bir kurulum varsa `onceki_kurulum`: kaldırma o zaman tam yapılır."""
+    ayar = cl / "settings.json"
+    onceki = (cl / "commands" / "yh.md").is_file() or (cl / "skills" / "yh").is_dir()
+    return {
+        "onceki_kurulum": onceki,
+        "ayar_vardi": ayar.is_file(),
+        "ayar_onceki": ayar.read_bytes().decode("utf-8") if ayar.is_file() and not onceki else None,
+        "dosyalar": [],
+        "dizinler": [],
+    }
 
 
 def kur(
@@ -81,15 +147,38 @@ def kur(
     cl: Path | None = None,
     kancalar: bool = True,
     sor: Callable[[str], bool] | None = None,
+    py: str | None = None,
 ) -> list[Path]:
     cl = cl or Path.home() / ".claude"
-    yh = f"py -3.12 {depo.as_posix()}/yh.py"
+    py = py or baslatici()
+    yh = yh_komutu(depo, py)
     yazilan: list[Path] = []
-    bek = beklenen(depo)
+    bek = beklenen(depo, py)
+    surum, bicim = surum_bicim(depo)
+    kayit = kayit_oku(cl)
+    if kayit is None:
+        kayit = _yeni_kayit(cl)
+    else:
+        if kayit.get("surum") != surum:
+            print(f"sürüm: {kayit.get('surum')} -> {surum}")
+        if int(kayit.get("bicim", bicim)) < bicim:
+            print(f"biçim {kayit.get('bicim')} -> {bicim}: her projede önce `{yh} goc`, sonra `{yh} goc --uygula`")
+    dosyalar: set[str] = set(kayit.get("dosyalar", []))
+    dizinler: list[str] = list(kayit.get("dizinler", []))
+    # kurulumun yaratacağı klasörler (kaldırırken boşsa silinir); kullanıcının var olan klasörü sayılmaz
+    for rel in bek:
+        for ust in reversed((cl / rel).parents):
+            if (ust == cl or cl in ust.parents) and not ust.exists():
+                r = "." if ust == cl else ust.relative_to(cl).as_posix()
+                if r not in dizinler:
+                    dizinler.append(r)
+    if kancalar and not cl.exists() and "." not in dizinler:
+        dizinler.append(".")
     for rel, metin in bek.items():
         if yaz(cl / rel, metin):
             yazilan.append(cl / rel)
-    _, eski, fazla = durum(depo, cl)
+            dosyalar.add(rel)
+    _, eski, fazla = durum(depo, cl, py)
     if eski:
         print("ESKİ komut / skill (depodakinden farklı):")
         for h in eski:
@@ -99,13 +188,14 @@ def kur(
                 print("güncellendi:", h)
                 yazilan.append(h)
         if sor is None:
-            print("(üstüne yazılmadı; güncellemek için kur_kullanici.py'yi etkileşimli çalıştır)")
+            print("(üstüne yazılmadı; güncellemek için kur_kullanici.py --guncelle)")
     if fazla:
         print("FAZLA (depoda yok):")
         for h in fazla:
             print("  -", h)
             if sor is not None and sor(f"Depoda yok: {h} kaldırılsın mı?"):
                 h.unlink()
+                dosyalar.discard(h.relative_to(cl).as_posix())
                 print("kaldırıldı:", h)
     if kancalar:
         ayar = cl / "settings.json"
@@ -118,9 +208,11 @@ def kur(
             ("UserPromptSubmit", "istek"),
         )
         for olay, arg in olaylar:
-            komut = f'py -3.12 "{depo.as_posix()}/hooks/yh_kanca.py" {arg}'
+            hedef = f'"{depo.as_posix()}/hooks/yh_kanca.py" {arg}'
+            komut = f"{py} {hedef}"
             liste = hooks.setdefault(olay, [])
-            if any(komut == h.get("command") for g in liste for h in g.get("hooks", [])):
+            # başka başlatıcıyla (ör. eski `py -3.12`) kurulmuş aynı kanca da sayılır: ikinci kez eklenmez
+            if any(str(h.get("command", "")).endswith(hedef) for g in liste for h in g.get("hooks", [])):
                 continue
             liste.append({"hooks": [{"type": "command", "command": komut, "timeout": 20}]})
         if "statusLine" in d:
@@ -133,7 +225,98 @@ def kur(
         ayar.parent.mkdir(parents=True, exist_ok=True)
         ayar.write_text(json.dumps(d, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         print("kancalar:", {k: len(v) for k, v in hooks.items()})
+    kayit.update(surum=surum, bicim=bicim, depo=depo.as_posix(), dosyalar=sorted(dosyalar), dizinler=dizinler)
+    cl.mkdir(parents=True, exist_ok=True)
+    (cl / KAYIT).write_text(json.dumps(kayit, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
     return yazilan
+
+
+def _yh_kancasi_mi(h: Any) -> bool:
+    return isinstance(h, dict) and KANCA in str(h.get("command", ""))
+
+
+def _yh_durum_satiri_mi(d: dict[str, Any]) -> bool:
+    s = d.get("statusLine")
+    k = str(s.get("command", "")) if isinstance(s, dict) else ""
+    return k.endswith(" durum-satiri") and "yh.py" in k
+
+
+def ayar_temizle(d: dict[str, Any]) -> dict[str, Any]:
+    """settings.json'dan yh kancalarını ve yh durum satırını çıkarır; boşalan grup / olay / `hooks` da gider."""
+    hooks = d.get("hooks")
+    if isinstance(hooks, dict):
+        for olay in list(hooks):
+            liste = hooks[olay]
+            if not isinstance(liste, list):
+                continue
+            yeni = []
+            for g in liste:
+                if isinstance(g, dict) and isinstance(g.get("hooks"), list) and any(map(_yh_kancasi_mi, g["hooks"])):
+                    g = {**g, "hooks": [h for h in g["hooks"] if not _yh_kancasi_mi(h)]}
+                    if not g["hooks"]:
+                        continue
+                yeni.append(g)
+            if yeni:
+                hooks[olay] = yeni
+            else:
+                del hooks[olay]
+        if not hooks:
+            del d["hooks"]
+    if _yh_durum_satiri_mi(d):
+        del d["statusLine"]
+    return d
+
+
+def kaldir(depo: Path = DEPO, cl: Path | None = None) -> list[Path]:
+    """yh'yi kullanıcı düzeyinden kaldırır; silinen dosyaları döndürür.
+
+    Kurulum kaydı varsa yalnız kurulumun yazdığı dosyaları ve yarattığı (boş kalan) klasörleri siler, settings.json'u
+    (arada başka değişiklik yoksa) kurulum öncesindeki metnine bayt bayt döndürür; kurulum yaratmışsa siler.
+    Kayıt yoksa (kayıttan önceki kurulum) bütün yh dosyalarını, kancalarını ve yh durum satırını siler.
+    """
+    cl = cl or Path.home() / ".claude"
+    kayit = kayit_oku(cl)
+    tam = kayit is None or bool(kayit.get("onceki_kurulum"))
+    kayitli: set[str] = set((kayit or {}).get("dosyalar", []))
+    adaylar = set(beklenen(depo)) | kayitli
+    if tam:
+        adaylar |= {p.relative_to(cl).as_posix() for p in durum(depo, cl)[2]}
+    silinen: list[Path] = []
+    for rel in sorted(adaylar):
+        h = cl / rel
+        if not h.is_file():
+            continue
+        if not tam and rel not in kayitli:
+            print("kurulumdan önce vardı, bırakıldı:", h)
+            continue
+        h.unlink()
+        silinen.append(h)
+        print("silindi:", h)
+    ayar = cl / "settings.json"
+    if ayar.is_file():
+        metin = ayar.read_bytes().decode("utf-8")
+        d = ayar_temizle(json.loads(metin))
+        onceki = None if kayit is None or tam else kayit.get("ayar_onceki")
+        if kayit is not None and not tam and not kayit.get("ayar_vardi") and d == {}:
+            ayar.unlink()
+            print("settings.json silindi (kurulum yaratmıştı)")
+        elif isinstance(onceki, str) and json.loads(onceki) == d:
+            if metin != onceki:
+                ayar.write_text(onceki, encoding="utf-8", newline="")
+            print("settings.json kurulum öncesine döndü")
+        elif d != json.loads(metin):
+            ayar.write_text(json.dumps(d, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            print("settings.json: yh kancaları ve durum satırı çıkarıldı")
+    (cl / KAYIT).unlink(missing_ok=True)
+    budanacak = [] if tam else [cl / r for r in (kayit or {}).get("dizinler", [])]
+    for ad in ("yh", "yh-kur"):
+        kok = cl / "skills" / ad
+        if kok.is_dir():
+            budanacak += [p for p in kok.rglob("*") if p.is_dir()] + [kok]
+    for dz in sorted(set(budanacak), key=lambda p: len(p.parts), reverse=True):
+        if dz.is_dir() and not any(dz.iterdir()):
+            dz.rmdir()
+    return silinen
 
 
 def _sor(soru: str) -> bool:
@@ -143,5 +326,27 @@ def _sor(soru: str) -> bool:
         return False
 
 
+def _guncelle_sor(soru: str) -> bool:
+    """--guncelle: eski / fazla dosya için evet; durum satırı gibi yeni bir şey eklemeyi yine kişiye sorar."""
+    return True if soru.startswith(("Eski:", "Depoda yok:")) else _sor(soru)
+
+
+def main(argv: list[str] | None = None) -> int:
+    p = argparse.ArgumentParser(prog="kur_kullanici.py", description="yh'yi kullanıcı düzeyine (~/.claude) kur.")
+    g = p.add_mutually_exclusive_group()
+    g.add_argument("--kaldir", action="store_true", help="yh'yi kaldır: kullanıcı klasörü kurulum öncesine döner")
+    g.add_argument("--guncelle", action="store_true", help="eski dosyaları sormadan yenile, depoda olmayanları sil")
+    p.add_argument("--evet", action="store_true", help="--kaldir için onay sorma")
+    a = p.parse_args(argv)
+    if a.kaldir:
+        if not (a.evet or _sor("yh kullanıcı düzeyinden (~/.claude) kaldırılsın mı?")):
+            print("kaldırılmadı")
+            return 1
+        print(f"kaldırıldı: {len(kaldir())} dosya")
+        return 0
+    kur(sor=_guncelle_sor if a.guncelle else _sor)
+    return 0
+
+
 if __name__ == "__main__":
-    kur(sor=_sor)
+    raise SystemExit(main())
