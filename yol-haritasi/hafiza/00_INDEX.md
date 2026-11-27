@@ -12,3 +12,5 @@
 - [[Kos tabanı soru beklerken bayatlıyor]] — Soru cevaplanıp madde sürünce kaydet yazma sınırı ihlali verir, TEKRAR sonra DUR
 - [[Mutasyon kopyası testleri depodaki motorla koşuyor]] — scratchpad'e kopyalanan motor/ bozuldu, PYTHONPATH ona verildi; bütün mutasyonla
 - [[Plan metnine sızan özel ad bütün maddeleri kapatmaz]] — yh bitti 'testler geçmemiş: 214/216' ile reddeder; madde kodu doğru, kırmızı tes
+- [[Kaynak düzenlemede Bash heredoc ters bölüyü yutar; yeni test]] — regex içinde görünmez backspace (\b), dize içinde gerçek satır sonu; Write 'upda
+- [[Arka plan sürecinde DETACHED_PROCESS pencere yağmuru yapar]] — Windows'ta ardı ardına boş claude / cmd pencereleri açılır

@@ -1283,7 +1283,8 @@ def _surucu_baslat(komut: list[str], gunluk: Path) -> int:
     ortam["PYTHONPATH"] = str(Path(__file__).resolve().parents[1]) + os.pathsep + ortam.get("PYTHONPATH", "")
     ek: dict[str, object] = {}
     if os.name == "nt":
-        ek["creationflags"] = subprocess.CREATE_NEW_PROCESS_GROUP | subprocess.DETACHED_PROCESS
+        # Gizli konsol, çocuklara (claude, git) miras kalır; DETACHED_PROCESS'te her çocuk kendi penceresini açar
+        ek["creationflags"] = subprocess.CREATE_NEW_PROCESS_GROUP | subprocess.CREATE_NO_WINDOW
     else:
         ek["start_new_session"] = True
     with gunluk.open("ab") as g:

@@ -125,6 +125,10 @@ class KasaTesti(unittest.TestCase):
         yama = mock.patch.dict(os.environ, {"CLAUDE_CODE_SESSION_ID": "", "YH_KOS_SURUCU": ""})
         yama.start()
         self.addCleanup(yama.stop)
+        # kanca testleri arka planda gerçek `claude` başlatmasın (token harcar)
+        limit = mock.patch("yolharitasi.kanca._limit_tazele_baslat")
+        limit.start()
+        self.addCleanup(limit.stop)
 
     def tearDown(self) -> None:
         shutil.rmtree(self._gecici, ignore_errors=True)

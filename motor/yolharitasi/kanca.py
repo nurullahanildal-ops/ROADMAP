@@ -41,7 +41,8 @@ def _limit_tazele_baslat(ayar: Any, girdi: dict[str, Any]) -> None:
     import subprocess
 
     giris = Path(__file__).resolve().parent.parent.parent / "yh.py"
-    bayrak = getattr(subprocess, "CREATE_NO_WINDOW", 0) | getattr(subprocess, "DETACHED_PROCESS", 0)
+    # yalnız CREATE_NO_WINDOW: DETACHED_PROCESS eklenirse yok sayılır ve claude pencere açar
+    bayrak = getattr(subprocess, "CREATE_NO_WINDOW", 0)
     with contextlib.suppress(OSError):
         subprocess.Popen(  # noqa: S603
             [sys.executable, str(giris), "kos", "limit"],
