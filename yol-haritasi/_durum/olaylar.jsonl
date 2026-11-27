@@ -2280,3 +2280,8 @@
 {"zaman": "2026-11-28T01:22:53+03:00", "olay": "basla", "id": "mot-hrt-13g", "zorla": null, "oturum": null}
 {"zaman": "2026-11-28T01:25:00+03:00", "olay": "bitti", "id": "mot-hrt-13g", "kanit": "harita/kokpit.js altSerit: 7 gün mini çubuk (biten/açılan/ret) + toplam, limitHalka SVG halkaları (5 saat/hafta, yeşil/sarı/kırmızı, sıfırlanma title, bayat); harita.html CSS; tests/test_harita_yerlesim.py test_alt_serit_13g; 727 test OK, ruff+mypy temiz", "tur": ["test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
 {"zaman": "2026-11-28T01:25:03+03:00", "olay": "kos_kaydet", "id": "mot-hrt-13g", "sonuc": "tamam", "ozet": "durum: bitti", "arac": 11, "token": 363930}
+{"zaman": "2026-11-28T01:25:04+03:00", "olay": "kos_commit", "id": "mot-hrt-13g", "sha": "4e62706", "dosya": 14}
+{"zaman": "2026-11-28T01:25:04+03:00", "olay": "kos_sur_tur", "id": "mot-hrt-13g", "sonuc": "TAMAM"}
+{"zaman": "2026-11-28T01:25:04+03:00", "olay": "basla", "id": "mot-hrt-13h", "zorla": null, "oturum": null}
+{"zaman": "2026-11-28T01:27:15+03:00", "olay": "bitti", "id": "mot-hrt-13h", "kanit": "eklenti extension.js eylemKomutu (Sürdür: terminalde claude \"/yh X\" yazılır, Enter kişide; İncele: git log --stat main..yh/gece-*; regex doğrulama) + panel mesajı eylem; harita.html .eylem tıklaması postMessage; Onayla/Reddet 3e cevap yolunda zaten bağlı; tests/test_harita_eylem.py 3 test; 730 test OK, ruff+mypy temiz", "tur": ["test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-28T01:27:19+03:00", "olay": "kos_kaydet", "id": "mot-hrt-13h", "sonuc": "tamam", "ozet": "durum: bitti", "arac": 12, "token": 369114}

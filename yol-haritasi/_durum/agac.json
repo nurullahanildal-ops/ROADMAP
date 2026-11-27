@@ -464,9 +464,9 @@
  "sunum": {
   "proje": {
    "ad": "yol-haritasi",
-   "biten": 274,
+   "biten": 275,
    "toplam": 289,
-   "yuzde": 94
+   "yuzde": 95
   },
   "simdi": {
    "kod": "YAY-HER-1d",
@@ -3134,9 +3134,9 @@
       "kod": "MOT-HRT",
       "ad": "Harita 5 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol",
       "not": "Harita 5 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol.md",
-      "biten": 7,
+      "biten": 8,
       "toplam": 9,
-      "yuzde": 77,
+      "yuzde": 88,
       "simdi": false,
       "maddeler": [
        {
@@ -3150,9 +3150,9 @@
         "kilometre": "",
         "bagimli": [],
         "simdi": false,
-        "biten": 7,
+        "biten": 8,
         "toplam": 9,
-        "yuzde": 77,
+        "yuzde": 88,
         "alt": [
          {
           "kod": "MOT-HRT-13a",
@@ -3284,16 +3284,16 @@
           "numara": "13h",
           "baslik": "Durum çubuğu satırı ve düğme eylemleri: Sürdür, Onayla / Reddet, İncele eklentide yh komutuna bağlanır",
           "sade": "Paneldeki düğmeler gerçekten iş yaptırır.",
-          "durum": "bekliyor",
+          "durum": "bitti",
           "havuz": false,
           "kilometre": "",
           "bagimli": [
            "MOT-HRT-13d"
           ],
           "simdi": false,
-          "biten": 0,
+          "biten": 1,
           "toplam": 1,
-          "yuzde": 0,
+          "yuzde": 100,
           "alt": []
          },
          {
@@ -6265,9 +6265,9 @@
       ]
      }
     ],
-    "biten": 274,
+    "biten": 275,
     "toplam": 289,
-    "yuzde": 94,
+    "yuzde": 95,
     "simdi": true
    }
   ]

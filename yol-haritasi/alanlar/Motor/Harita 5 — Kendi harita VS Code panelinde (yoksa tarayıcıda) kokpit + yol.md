@@ -44,10 +44,11 @@ kod: MOT-HRT
     - sade:: Altta son hafta, kararlar ve gece koşusunun özeti durur.
     - efor:: sonnet-medium
     - kanit:: harita/kokpit.js altSerit: 7 gün mini çubuk (biten/açılan/ret) + toplam, limitHalka SVG halkaları (5 saat/hafta, yeşil/sarı/kırmızı, sıfırlanma title, bayat); harita.html CSS; tests/test_harita_yerlesim.py test_alt_serit_13g; 727 test OK, ruff+mypy temiz
-  - [ ] **13h** Durum çubuğu satırı ve düğme eylemleri: Sürdür, Onayla / Reddet, İncele eklentide yh komutuna bağlanır [id:: mot-hrt-13h] [dependsOn:: mot-hrt-13d] ^mot-hrt-13h
+  - [x] **13h** Durum çubuğu satırı ve düğme eylemleri: Sürdür, Onayla / Reddet, İncele eklentide yh komutuna bağlanır [id:: mot-hrt-13h] [dependsOn:: mot-hrt-13d] ^mot-hrt-13h
     - kaynak:: [[F-0015 Harita paneli görseldeki pano düzeninde üst şerit, altı kart]]
     - sade:: Paneldeki düğmeler gerçekten iş yaptırır.
     - efor:: sonnet-medium
+    - kanit:: eklenti extension.js eylemKomutu (Sürdür: terminalde claude "/yh X" yazılır, Enter kişide; İncele: git log --stat main..yh/gece-*; regex doğrulama) + panel mesajı eylem; harita.html .eylem tıklaması postMessage; Onayla/Reddet 3e cevap yolunda zaten bağlı; tests/test_harita_eylem.py 3 test; 730 test OK, ruff+mypy temiz
   - [ ] **13i** Kokpit testi her bölüm ve boş durum; ekran görüntüsü kişinin gözüne [id:: mot-hrt-13i] [dependsOn:: mot-hrt-13h, mot-hrt-13c, mot-hrt-13e, mot-hrt-13f, mot-hrt-13g] ^mot-hrt-13i
     - kaynak:: [[F-0015 Harita paneli görseldeki pano düzeninde üst şerit, altı kart]]
     - sade:: Pano testle denenir, son bakışı kişi yapar.

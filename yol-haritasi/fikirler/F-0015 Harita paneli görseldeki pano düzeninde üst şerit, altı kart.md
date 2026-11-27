@@ -8,7 +8,7 @@ boyut: L
 merdiven: 1
 dogrulandi: evet
 maddeler: mot-hrt-13, mot-hrt-13a, mot-hrt-13b, mot-hrt-13c, mot-hrt-13d, mot-hrt-13e, mot-hrt-13f, mot-hrt-13g, mot-hrt-13h, mot-hrt-13i
-ilerleme: 7/10
+ilerleme: 8/10
 ---
 # F-0015 Harita paneli görseldeki pano düzeninde: üst şerit, altı kart, sağ ayrıntı, alt şerit; metro kalır
 

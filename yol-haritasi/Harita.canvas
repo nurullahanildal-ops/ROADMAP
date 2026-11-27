@@ -7,7 +7,7 @@
    "y": 0,
    "width": 400,
    "height": 120,
-   "text": "# yol-haritasi\n███████████████████░ %94\n274 / 289 iş bitti"
+   "text": "# yol-haritasi\n███████████████████░ %95\n275 / 289 iş bitti"
   },
   {
    "id": "buradasin",
@@ -35,7 +35,7 @@
    "y": 200,
    "width": 320,
    "height": 90,
-   "text": "## Diğer\n█████████░ %94 (274/289)",
+   "text": "## Diğer\n██████████ %95 (275/289)",
    "color": "5"
   },
   {
@@ -175,7 +175,7 @@
    "y": 1776,
    "width": 320,
    "height": 118,
-   "text": "**Harita 5 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol**\n████████░░ %77 (7/9)\nHarita paneli tek bakışta her şeyi gösteren panoya döner.",
+   "text": "**Harita 5 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol**\n█████████░ %88 (8/9)\nHarita paneli tek bakışta her şeyi gösteren panoya döner.",
    "color": "3"
   },
   {

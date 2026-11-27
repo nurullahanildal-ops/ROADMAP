@@ -86,6 +86,22 @@ function isteKomutu(kok, c) {
   return ["-3.12", "-m", "yolharitasi", "--kok", kok, "iste", c.tur, hedef];
 }
 
+// Kokpit düğmeleri (MOT-HRT-13h): Sürdür ve İncele terminalde açılır. Sürdür komutu yazılır ama kişi Enter'a basar;
+// İncele yalnız okuma yapan git komutudur. Komut metni doğrulanır; kabuk karakteri geçmez.
+function eylemKomutu(c) {
+  if (!c) return null;
+  const komut = String(c.komut || "").trim();
+  if (c.ad === "surdur") {
+    if (!/^\/yh(?: [A-Za-z0-9._-]+)?$/.test(komut)) return null;
+    return { metin: 'claude "' + komut + '"', calistir: false };
+  }
+  if (c.ad === "incele") {
+    if (!/^yh\/gece-[A-Za-z0-9._-]+$/.test(komut)) return null;
+    return { metin: "git log --stat main.." + komut, calistir: true };
+  }
+  return null;
+}
+
 function bugunTarih(d) {
   const p = (n) => String(n).padStart(2, "0");
   return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
@@ -284,6 +300,15 @@ function activate(context, vscode, calistir) {
         });
         return;
       }
+      if (m && m.eylem) {
+        const e = eylemKomutu(m.eylem);
+        if (!e) return;
+        if (!vscode.window.createTerminal) return;
+        const t = vscode.window.createTerminal({ name: "yh", cwd: k });
+        t.show();
+        t.sendText(e.metin, e.calistir);
+        return;
+      }
       if (m && m.iste) {
         const args = isteKomutu(k, m.iste);
         if (!args) return;
@@ -337,4 +362,4 @@ function activate(context, vscode, calistir) {
 
 function deactivate() {}
 
-module.exports = { kenarSayfa, kacis, anlik, sonBakisFark, bildirimMetni, activate, deactivate, sayfa, csp, nonceUret, canliKod, bul, durumMetni, cevapKomutu, isteKomutu, bugunTarih };
+module.exports = { kenarSayfa, kacis, anlik, sonBakisFark, bildirimMetni, activate, deactivate, sayfa, csp, nonceUret, canliKod, bul, durumMetni, cevapKomutu, isteKomutu, eylemKomutu, bugunTarih };
