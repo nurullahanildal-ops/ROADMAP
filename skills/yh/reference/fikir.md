@@ -23,6 +23,9 @@ yazımı `ExitPlanMode` onayından sonra yapılır. Onay yoksa harita ve fikir k
 Çok işli not: bağımsız her iş ayrı fikir kartı ya da var olan maddeye ek olur (`benzer` karar verir). Bölme kişiye tek soru
 (`böl` önerilen / `tek fikir`); iş başına soru açılmaz. Onaydan sonra her iş kendi merdivenini yürür.
 
+Son soru turu (merdivenden sonra): bulgular seçenek olur: `kullan` / `uyarla` / `kendimiz`, her biri bulgudan tek satır gerekçeli,
+önerilen önde. En çok 4 soru, en çok 3 seçenek; süzgeç `--konu fikir`; tek yönlü kararda soru açılmaz. Cevap onaydan sonra `yh karar`.
+
 Soru turu (merdivenden önce): notta olmayan amaç / kabul / boyut / alan için en çok 4 soru; her biri
 `yh sor --kisiye "…" --konu fikir` süzgecinden geçer (madde gerekmez, hiçbir madde `[?]` olmaz). CEVAP / OTONOM sorulmaz; SOR gelenler
 tek turda sorulur, cevap (onaydan sonra) `yh karar "<soru>" --cevap "…" --konu fikir`.

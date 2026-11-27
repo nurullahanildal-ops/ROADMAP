@@ -23,8 +23,12 @@ Plan mode'da (salt okuma):
    `yh sor --kisiye "<soru>" --secenek a --secenek b --oneri a --konu fikir` (madde yoksa `--dugum` verme; süzgeç yalnız olay günlüğüne yazar).
    - CEVAP / OTONOM: sorma, o cevabı kullan.
    - SOR gelenleri tek turda AskUserQuestion ile sor. Cevaplar plana yazılır; `yh karar` henüz çalışmaz.
+4b. **Son soru turu (araştırmadan sonra):** merdiven bitince bulgular seçenek olur; en çok 4 soru, her biri en çok 3 seçenek:
+   `kullan` (hazır depo / platform olduğu gibi), `uyarla` (parça alma, lisans + indirme onayı), `kendimiz` (en küçük yeni yapı).
+   Her seçeneğe bulgudan tek satır gerekçe (depo, lisans, boyut etkisi); önerilen önde. Aynı süzgeç (`--konu fikir`); CEVAP / OTONOM sorulmaz.
+   Karar tek yönlüyse (tek depo, tek yol) soru açılmaz. 4. adımdaki soruyla aynısı tekrar sorulmaz.
 5. Planı `ExitPlanMode` ile sun: başlık, amaç, kabul, boyut, alan, durulan basamak, depo kararları, yapı taslağı (dallar ve
-   maddeler), soru cevapları. Onay yoksa hiçbir şey yazılmaz.
+   maddeler), soru cevapları (iki tur). Onay yoksa hiçbir şey yazılmaz.
 
 Onaydan sonra (yazım):
 6. Her cevap: `yh karar "<soru>" --cevap "<cevap>" --konu fikir`.

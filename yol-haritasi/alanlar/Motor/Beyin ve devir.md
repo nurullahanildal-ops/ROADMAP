@@ -64,8 +64,9 @@ Amaç: sorgulama beyni, devir kartı, dosya yeri ve fikir hattı (§8–§10, §
   - [x] **4c** Yapı taslağı zorunlu: alan › madde › alt madde; fikir dogrula alt maddesiz taslağı reddeder (test) [id:: mot-bey-4c] ^mot-bey-4c
     - kaynak:: [[F-0007 Fikir süreci plan mode'da araştır, sor, dallara bö]]
     - kanit:: test: 380 test OK (yeni test_alt_maddesiz_taslak_reddedilir); ruff + mypy temiz
-  - [ ] **4d** Araştırmadan sonra son soru turu: bulgular seçenek olur (kullan / uyarla / kendimiz), en çok 4 soru [id:: mot-bey-4d] ^mot-bey-4d
+  - [x] **4d** Araştırmadan sonra son soru turu: bulgular seçenek olur (kullan / uyarla / kendimiz), en çok 4 soru [id:: mot-bey-4d] ^mot-bey-4d
     - kaynak:: [[F-0007 Fikir süreci plan mode'da araştır, sor, dallara bö]]
+    - kanit:: test: 381 test OK (yeni test_yh_fikir_son_soru_turu); ruff + mypy temiz; yh-fikir.md 4b, reference/fikir.md, TASARIM §21.1 son soru turu
   - [ ] **4e** Görünürlük: yh sor fikirler yerleştiği maddeleri ve ilerlemeyi (k/n bitti) basar; /yh-fikir sonu da (test) [id:: mot-bey-4e] ^mot-bey-4e
     - kaynak:: [[F-0007 Fikir süreci plan mode'da araştır, sor, dallara bö]]
 - [ ] **5** test_devir.test_kendi_haritasi kırmızı: MOT-GOR-2g kanıtı 'kanıt test|commit|ölçüm|kişi' biçiminde değil (gerçek olay günlüğü) [id:: mot-bey-5] ^mot-bey-5

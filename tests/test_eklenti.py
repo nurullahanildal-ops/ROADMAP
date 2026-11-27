@@ -226,6 +226,16 @@ class EklentiDosyalariTesti(unittest.TestCase):
         self.assertIn("Çok işli not", (KOK / "skills" / "yh" / "reference" / "fikir.md").read_text(encoding="utf-8"))
         self.assertIn("Çok işli not", (KOK / "docs" / "TASARIM.md").read_text(encoding="utf-8"))
 
+    def test_yh_fikir_son_soru_turu(self) -> None:
+        komut = (KOK / "commands" / "yh-fikir.md").read_text(encoding="utf-8")
+        self.assertIn("Son soru turu", komut)
+        for secenek in ("`kullan`", "`uyarla`", "`kendimiz`"):
+            self.assertIn(secenek, komut)
+        self.assertIn("en çok 4 soru", komut)
+        self.assertLess(komut.index("Son soru turu"), komut.index("ExitPlanMode` ile sun"), "plandan önce")
+        self.assertIn("Son soru turu", (KOK / "skills" / "yh" / "reference" / "fikir.md").read_text(encoding="utf-8"))
+        self.assertIn("Son soru turu", (KOK / "docs" / "TASARIM.md").read_text(encoding="utf-8"))
+
     def test_kur_kullanici_yh_kos_koyar_var_olana_dokunmaz(self) -> None:
         import tempfile
 

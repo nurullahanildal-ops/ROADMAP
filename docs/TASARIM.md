@@ -700,6 +700,9 @@ geliştir" istekleri de girer.
 - **Yerleştir (`yh fikir yerlestir`):** sorgulama beyni haritadaki yerini bulur ve maddeleri ekler; sıra yeniden kurulur (§21.6).
 - **Çok işli not:** bağımsız her iş ayrı fikir ya da `benzer`in bulduğu var olan maddeye ek olur. Bölme kişiye tek soru (öneri: böl);
   iş başına soru açılmaz. Her iş kendi merdivenini, doğrulamasını ve yerleşimini yürür.
+- **Son soru turu:** araştırma bitince bulgular seçenek olur: `kullan` / `uyarla` / `kendimiz`, her biri bulgudan tek satır gerekçeli,
+  önerilen önde. En çok 4 soru, her biri en çok 3 seçenek; tek yönlü kararda soru açılmaz. İlk tur (merdivenden önce) eksik amaç / kabul /
+  boyut / alan içindir; ikinci tur yol seçimi içindir.
 - **Plan mode (`/yh-fikir`):** komut plan mode'a girer. Benzer araması, merdiven ve soru turu salt okunur; kart, karar ve yerleştirme
   yazımı `ExitPlanMode` onayından sonra olur. Onay gelmezse harita ve fikir kartı değişmez; plan kişiye görünür.
 
