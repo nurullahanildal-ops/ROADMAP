@@ -1,6 +1,7 @@
 """`yh sorgula` komut yüzeyi (MOT-SRG-1a, F-0009, TASARIM §27).
 
-Eylemler: tara (motor taraması, MOT-SRG-1b), paket (≤ 4 KB anlam paketi + ajan istemi), bulgu (ajan çıktısını süz ve kaydet),
+Eylemler: tara (motor taraması, MOT-SRG-1b), yarim (yarım proje modu, MOT-SRG-1d),
+paket (≤ 4 KB anlam paketi + ajan istemi), bulgu (ajan çıktısını süz ve kaydet),
 uygula (düzeltme, MOT-SRG-1e), durum (kayıt özeti). Kayıt: `_durum/sorgu.json`.
 """
 
@@ -13,7 +14,7 @@ from . import sorgu_paket
 from .ayar import Ayar
 from .harita import Harita
 
-EYLEMLER = ("tara", "paket", "bulgu", "uygula", "durum")
+EYLEMLER = ("tara", "yarim", "paket", "bulgu", "uygula", "durum")
 ENGELLI = {"uygula": "MOT-SRG-1e"}  # henüz yazılmamış eylemler → hangi madde
 
 
@@ -71,6 +72,10 @@ def calistir(ayar: Ayar, h: Harita, eylem: str, *, ajan: bool = False, girdi: st
         from . import sorgu_tara
 
         return sorgu_tara.calistir(ayar, h)[1]
+    if eylem == "yarim":
+        from . import sorgu_yarim
+
+        return sorgu_yarim.calistir(ayar)
     if eylem == "paket":
         return paket_metni(ayar, h, ajan)
     if eylem == "bulgu":

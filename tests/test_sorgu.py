@@ -17,7 +17,7 @@ class SorguYuzeyi(unittest.TestCase):
         self.assertIn("## 27.", (kok / "docs" / "TASARIM.md").read_text(encoding="utf-8"))
 
     def test_eylemler(self) -> None:
-        self.assertEqual(sorgu.EYLEMLER, ("tara", "paket", "bulgu", "uygula", "durum"))
+        self.assertEqual(sorgu.EYLEMLER, ("tara", "yarim", "paket", "bulgu", "uygula", "durum"))
 
     def test_kayit_gidis_donus(self) -> None:
         with tempfile.TemporaryDirectory() as t:

@@ -1435,3 +1435,12 @@
 {"zaman": "2026-11-27T18:00:55+03:00", "olay": "sorgu", "eylem": "tara", "toplam": 12, "tasan": 0, "sayim": {"A": 0, "B": 0, "C": 0, "D": 12, "E": 0, "F": 0, "G": 0, "H": 0, "I": 0}}
 {"zaman": "2026-11-27T18:02:03+03:00", "olay": "bitti", "id": "mot-srg-1b", "kanit": "sorgu_tara.py: 9 geçiş A–I, önem sıralı, en çok 50 bulgu + taşan, _durum/sorgu.json (ajan bulguları korunur) + sorgu olayı; yh sorgula tara bağlı; tests/test_sorgu_tara.py 10/10; tam takım 465 OK; ruff+mypy temiz; gerçek depoda 12 bulgu", "tur": ["test"], "dogrulama": 0, "komutlar": null}
 {"zaman": "2026-11-27T18:02:07+03:00", "olay": "kos_kaydet", "id": "mot-srg-1b", "sonuc": "tamam", "ozet": "durum: bitti", "arac": 31, "token": 1433566}
+{"zaman": "2026-11-27T18:02:07+03:00", "olay": "kos_commit", "id": "mot-srg-1b", "sha": "5b40fe8", "dosya": 17}
+{"zaman": "2026-11-27T18:02:07+03:00", "olay": "kos_sur_tur", "id": "mot-srg-1b", "sonuc": "TAMAM"}
+{"zaman": "2026-11-27T18:02:07+03:00", "olay": "basla", "id": "mot-srg-1d", "zorla": null}
+{"zaman": "2026-11-27T18:02:15+03:00", "olay": "karar", "karar": "K-0070", "id": "mot-gor-5f", "kaynak": "kisi", "kapsam": "madde"}
+{"zaman": "2026-11-27T18:02:15+03:00", "olay": "sorun_kapandi", "sorun": "S-0022", "id": "mot-gor-5f", "not_": "karar K-0070", "ders": null}
+{"zaman": "2026-11-27T18:02:15+03:00", "olay": "cevap", "id": "mot-gor-5f", "karar": "K-0070", "ayni": null}
+{"zaman": "2026-11-27T18:02:15+03:00", "olay": "yeniden_kucuk", "id": "mot-gor-5f", "islem": "ayarla:onay", "deger": "kişi 2026-11-27", "neden": "kişi sohbette onayladı"}
+{"zaman": "2026-11-27T18:05:35+03:00", "olay": "bitti", "id": "mot-srg-1d", "kanit": "sorgu_yarim.py: 'yh sorgula yarim' 2d ağacından (yarim_agac olayı) sonra mimari+backend+yapı sorularını çalıştırır, bulgular mercek yarim, kanıtsız düşer, yeniden koşu yarım bulguları yeniler, ağaç yoksa çalışmaz; tests/test_sorgu_yarim.py 4/4; tam takım 469 OK; ruff+mypy temiz", "tur": ["test"], "dogrulama": 0, "komutlar": null}
+{"zaman": "2026-11-27T18:05:47+03:00", "olay": "kos_kaydet", "id": "mot-srg-1d", "sonuc": "tamam", "ozet": "`yh sorgula yarim` eklendi. MOT-SRG-1d kapandı. Ruff, mypy ve tam takım (469 test) temiz. Kapanış kanıtını ruff düzeltmesinden önce yazdım; sonradan ruff'ı yeni", "arac": 21, "token": 807622}

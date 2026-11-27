@@ -18,7 +18,7 @@
    "y": 180,
    "duzey": 1,
    "kod": "",
-   "renk": "6"
+   "renk": "3"
   },
   {
    "id": "k0a0",
@@ -88,7 +88,7 @@
    "y": 360,
    "duzey": 2,
    "kod": "",
-   "renk": "6"
+   "renk": "3"
   },
   {
    "id": "k0a7",
@@ -338,9 +338,9 @@
  "sunum": {
   "proje": {
    "ad": "yol-haritasi",
-   "biten": 192,
+   "biten": 193,
    "toplam": 214,
-   "yuzde": 89
+   "yuzde": 90
   },
   "simdi": {
    "kod": "YAY-HER-1d",
@@ -2131,7 +2131,7 @@
           "numara": "5f",
           "baslik": "Görsel deneme: bu depoda iki harita üretilir, kişiye gösterilir; kişi nerede olduğumuzu ve ne kadar kaldığını haritadan söyleyebiliyorsa onay",
           "sade": "",
-          "durum": "karar",
+          "durum": "bekliyor",
           "havuz": false,
           "kilometre": "",
           "bagimli": [
@@ -3365,9 +3365,9 @@
       "kod": "MOT-SRG",
       "ad": "Sorgu",
       "not": "Sorgu.md",
-      "biten": 3,
+      "biten": 4,
       "toplam": 8,
-      "yuzde": 37,
+      "yuzde": 50,
       "simdi": false,
       "maddeler": [
        {
@@ -3381,9 +3381,9 @@
         "kilometre": "",
         "bagimli": [],
         "simdi": false,
-        "biten": 3,
+        "biten": 4,
         "toplam": 8,
-        "yuzde": 37,
+        "yuzde": 50,
         "alt": [
          {
           "kod": "MOT-SRG-1a",
@@ -3439,14 +3439,14 @@
           "numara": "1d",
           "baslik": "Yarım proje modu: 2d sonrası sorgu MOT-BAS-10'un 3 sorusunu çalıştırır; 2e ondan sonra",
           "sade": "",
-          "durum": "bekliyor",
+          "durum": "bitti",
           "havuz": false,
           "kilometre": "",
           "bagimli": [],
           "simdi": false,
-          "biten": 0,
+          "biten": 1,
           "toplam": 1,
-          "yuzde": 0,
+          "yuzde": 100,
           "alt": []
          },
          {
@@ -4520,9 +4520,9 @@
       ]
      }
     ],
-    "biten": 192,
+    "biten": 193,
     "toplam": 214,
-    "yuzde": 89,
+    "yuzde": 90,
     "simdi": true
    }
   ]

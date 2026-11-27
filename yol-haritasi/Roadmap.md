@@ -3,18 +3,16 @@
 Kod üretir; asıl kaynak alan notları. Kişinin notu bloğun dışına.
 
 <!-- yh:roadmap -->
-**%89 bitti** (192 / 214) · bitiş ~1 gün
+**%90 bitti** (193 / 214) · bitiş ~1 gün
 
 ▶ **Şimdi:** [[Herkese açık sürüm#^yay-her-1d|YAY-HER-1d Gizlilik denetimi: yayın paketinde proje adı, kişisel yol, e-posta, kullanıcı adı yok; denetim testi yayından önce çalışır]] · Yayın › Herkese açık sürüm › 1 › 1d
 **Sıradaki:** 2. [[Herkese açık sürüm#^yay-her-1e|YAY-HER-1e]] · 3. [[Herkese açık sürüm#^yay-her-1g|YAY-HER-1g]] · 4. [[Herkese açık sürüm#^yay-her-1h|YAY-HER-1h]]
-**Bekleyen sorular (1):** [[Bilgi katmanı ve görünüm 3#^mot-gor-5f|MOT-GOR-5f]]
-**Açık sorunlar (1):** [[S-0022 MOT-GOR-5f kişi onayı bekliyor (kapı kişi (onay));|S-0022]]
-**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (201 bitti kaydı, 14 gün)
+**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (202 bitti kaydı, 14 gün)
 
 ```mermaid
 flowchart TD
   P["yol-haritasi"]
-  P --> K0["Motor %94"]
+  P --> K0["Motor %95"]
   P --> K1["Eklenti %73"]
   P --> K2["Yayın %62"]
 ```
@@ -55,13 +53,13 @@ flowchart TD
   - ~~[[Bilgi katmanı ve görünüm#^mot-gor-3|3 yh-agac eklentisine kalıcı node sınaması: sahte obsidian + sahte DOM, tests altında; node yoksa atlanır]]~~
 - -- **[[Bilgi katmanı ve görünüm 2|Bilgi katmanı ve görünüm (2. parça)]]**
   - ~~[[Bilgi katmanı ve görünüm 2#^mot-gor-4|4 yh-yapilanlar: koşularda yapılanların sade dilde raporu (F-0011)]]~~
-  - -- [[Bilgi katmanı ve görünüm 2#^mot-gor-5|5 Sunum haritası: yh-agac eklentisi genişler + sade Harita.canvas, aynı veriden (K-0067); nerede olduğumuz ve ne kadar kaldığı renk, çizgi, işaretle okunur (F-0011)]] · sıra —
+  - -- [[Bilgi katmanı ve görünüm 2#^mot-gor-5|5 Sunum haritası: yh-agac eklentisi genişler + sade Harita.canvas, aynı veriden (K-0067); nerede olduğumuz ve ne kadar kaldığı renk, çizgi, işaretle okunur (F-0011)]] · sıra 7
     - ~~[[Bilgi katmanı ve görünüm 2#^mot-gor-5a|5a Sade satır: maddeye kalıcı sade:: alanı (tek satır, en çok 90 karakter, madde kodu / dosya yolu / fonksiyon adı yok); yh ekle --sade; fikir yerleştirme karttan alır; yh sade eksik listesi ve yh sade yaz; dogrula biçim denetimi (test)]]~~
     - ~~[[Bilgi katmanı ve görünüm 2#^mot-gor-5b|5b Ana dallar: projeye göre işlevsel kategoriler (örnek arayüz / işleyiş / veri / kurulum); alan → ana dal eşlemesi ayarda; ajan önerir, kişi bir kez onaylar; eşlemesiz yeni alan dogrula uyarısı (test)]]~~
     - ~~[[Bilgi katmanı ve görünüm 2#^mot-gor-5c|5c Sunum verisi: eklentinin okuduğu _durum/agac.json genişler: ana dal › alan › madde, durum, ilerleme, kilometre durağı, sade satır, bağımlılık, şu anki madde; uret ile yenilenir, eski alanlar korunur (test)]]~~
     - ~~[[Bilgi katmanı ve görünüm 2#^mot-gor-5d|5d yh-agac eklentisi sunum görünümü (Harita.html yazılmaz, K-0067): soldan sağa yol (geçilen durak yeşil, Buradasın işareti, ilerisi gri), ana dal şeritleri, her madde; ana dala tıkla diğerleri hayalet (saydam), alt dala tıkla yalnız maddeleri; renk anahtarı, genel ve dal yüzdesi, sade satır üstte, kod yalnız üzerine gelince; var olan sürükleme, not açma, canlı vurgu korunur; obsidian:// adresiyle açılır (test: tests/js node sınaması)]]~~
     - ~~[[Bilgi katmanı ve görünüm 2#^mot-gor-5e|5e Harita.canvas sade özet: not kutuları yerine sade metin kutuları, yol düzeni, durum renkleri, ilerleme çubuğu, Buradasın işareti, renk anahtarı, bağımlılık okları; tek sıraya 5000 px yayılma yok (test: genişlik / yükseklik oranı)]]~~
-    - ❓ [[Bilgi katmanı ve görünüm 3#^mot-gor-5f|5f Görsel deneme: bu depoda iki harita üretilir, kişiye gösterilir; kişi nerede olduğumuzu ve ne kadar kaldığını haritadan söyleyebiliyorsa onay]]
+    - ★ [[Bilgi katmanı ve görünüm 3#^mot-gor-5f|5f Görsel deneme: bu depoda iki harita üretilir, kişiye gösterilir; kişi nerede olduğumuzu ve ne kadar kaldığını haritadan söyleyebiliyorsa onay]] · sıra 7
 - ~~[[Bilgi katmanı ve görünüm 3|Bilgi katmanı ve görünüm (3. parça)]]~~
 - ~~[[Plan yürütücü|Plan yürütücü (1. parça)]]~~
 - ~~[[Plan yürütücü 2|Plan yürütücü (2. parça)]]~~
@@ -70,11 +68,11 @@ flowchart TD
 - ~~[[Plan yürütücü 5|Plan yürütücü (5. parça)]]~~
 - ~~[[Sinir ağı|Sinir ağı]]~~
 - -- **[[Sorgu|Sorgu]]**
-  - -- [[Sorgu#^mot-srg-1|1 yh-sorgula: yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala; mekanik düzelt, anlamı kişiye sor (F-0009)]] · sıra 7
+  - -- [[Sorgu#^mot-srg-1|1 yh-sorgula: yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala; mekanik düzelt, anlamı kişiye sor (F-0009)]] · sıra 8
     - ~~[[Sorgu#^mot-srg-1a|1a Komut yüzeyi: yh sorgula tara|paket|bulgu|uygula|durum, commands/yh-sorgula.md, reference/sorgula.md, TASARIM §27]]~~
     - ~~[[Sorgu#^mot-srg-1b|1b Motor taraması: A–I geçişleri, önem, en çok 50 bulgu, _durum/sorgu.json + sorgu olayı (test)]]~~
     - ~~[[Sorgu#^mot-srg-1c|1c Anlam paketi + mercekler: yük taşıyan seçim ≤ 4 KB; amaç uyumu, ön-ölüm, varsayım saldırısı; alt ajan; kanıtsız bulgu düşer]]~~
-    - ★ [[Sorgu#^mot-srg-1d|1d Yarım proje modu: 2d sonrası sorgu MOT-BAS-10'un 3 sorusunu çalıştırır; 2e ondan sonra]] · sıra 7
+    - ~~[[Sorgu#^mot-srg-1d|1d Yarım proje modu: 2d sonrası sorgu MOT-BAS-10'un 3 sorusunu çalıştırır; 2e ondan sonra]]~~
     - ★ [[Sorgu#^mot-srg-1e|1e Düzeltme: mekanik yama; anlam en çok 5 soru (Etki × Belirsizlik, önerili); yerine:: karar; bulundu:: madde; kisi:: karar (test)]] · sıra 8
     - ★ [[Sorgu#^mot-srg-1f|1f Tetikleme: hat sorgu aşaması + kapanış engeli; eşik / kilometre açılış önerisi (kanca); KRİTİK bulguda kos DUR (test)]] · sıra 9
     - ★ [[Sorgu#^mot-srg-1g|1g Skill algısı: SKILL.md kural + açıklama, niyet_bul sorgu niyeti (test)]] · sıra 10

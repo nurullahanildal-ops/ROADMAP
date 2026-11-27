@@ -18,8 +18,9 @@ Amaç: Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala: motor ta
   - [x] **1c** Anlam paketi + mercekler: yük taşıyan seçim ≤ 4 KB; amaç uyumu, ön-ölüm, varsayım saldırısı; alt ajan; kanıtsız bulgu düşer [id:: mot-srg-1c] ^mot-srg-1c
     - kaynak:: [[F-0009 yh-sorgula yanlış kararı kod yazılmadan yakala]]
     - kanit:: sorgu_paket.py: yuk_tasiyan 8, paket<=4096 bayt, 3 mercek, ajan_istemi, kanıtsız bulgu düşer, sıfırda 1 kez yeniden bak; tests/test_sorgu_paket.py 7/7; ruff+mypy temiz; tam takımda tek hata test_devir.test_kendi_haritasi, değişiklikten önce de var
-  - [ ] **1d** Yarım proje modu: 2d sonrası sorgu MOT-BAS-10'un 3 sorusunu çalıştırır; 2e ondan sonra [id:: mot-srg-1d] ^mot-srg-1d
+  - [x] **1d** Yarım proje modu: 2d sonrası sorgu MOT-BAS-10'un 3 sorusunu çalıştırır; 2e ondan sonra [id:: mot-srg-1d] ^mot-srg-1d
     - kaynak:: [[F-0009 yh-sorgula yanlış kararı kod yazılmadan yakala]]
+    - kanit:: sorgu_yarim.py: 'yh sorgula yarim' 2d ağacından (yarim_agac olayı) sonra mimari+backend+yapı sorularını çalıştırır, bulgular mercek yarim, kanıtsız düşer, yeniden koşu yarım bulguları yeniler, ağaç yoksa çalışmaz; tests/test_sorgu_yarim.py 4/4; tam takım 469 OK; ruff+mypy temiz
   - [ ] **1e** Düzeltme: mekanik yama; anlam en çok 5 soru (Etki × Belirsizlik, önerili); yerine:: karar; bulundu:: madde; kisi:: karar (test) [id:: mot-srg-1e] ^mot-srg-1e
     - kaynak:: [[F-0009 yh-sorgula yanlış kararı kod yazılmadan yakala]]
   - [ ] **1f** Tetikleme: hat sorgu aşaması + kapanış engeli; eşik / kilometre açılış önerisi (kanca); KRİTİK bulguda kos DUR (test) [id:: mot-srg-1f] ^mot-srg-1f

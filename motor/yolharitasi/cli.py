@@ -279,7 +279,7 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("--grupla", type=int, default=1, help="sonraki: eş maddeleri tek pakette topla (en çok N; 1 = tek)")
     k.add_argument("--zorla", action="store_true", help="devret: önceki sürücü bitti kaydı olmasa da başlat")
     k = alt.add_parser("sorgula", help="yanlış kararı kod yazılmadan yakala (§27)")
-    k.add_argument("eylem", choices=("tara", "paket", "bulgu", "uygula", "durum"), nargs="?", default="durum")
+    k.add_argument("eylem", choices=("tara", "yarim", "paket", "bulgu", "uygula", "durum"), nargs="?", default="durum")
     k.add_argument("--ajan", action="store_true", help="paket: alt ajan istemi olarak ver")
     k.add_argument("--dosya", default="", help="bulgu: ajan çıktısı dosyası (yoksa stdin)")
     k.add_argument("--ikinci", default="", help="bulgu: ikinci tur çıktı dosyası")
