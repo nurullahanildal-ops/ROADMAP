@@ -464,9 +464,9 @@
  "sunum": {
   "proje": {
    "ad": "yol-haritasi",
-   "biten": 268,
+   "biten": 269,
    "toplam": 289,
-   "yuzde": 92
+   "yuzde": 93
   },
   "simdi": {
    "kod": "YAY-HER-1d",
@@ -4804,9 +4804,9 @@
       "kod": "MOT-KOS",
       "ad": "Plan yürütücü 7 — Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek",
       "not": "Plan yürütücü 7 — Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek.md",
-      "biten": 2,
+      "biten": 3,
       "toplam": 6,
-      "yuzde": 33,
+      "yuzde": 50,
       "simdi": false,
       "maddeler": [
        {
@@ -4820,9 +4820,9 @@
         "kilometre": "",
         "bagimli": [],
         "simdi": false,
-        "biten": 2,
+        "biten": 3,
         "toplam": 6,
-        "yuzde": 33,
+        "yuzde": 50,
         "alt": [
          {
           "kod": "MOT-KOS-37a",
@@ -4865,16 +4865,16 @@
           "numara": "37c",
           "baslik": "Paket isteğin bağlamını taşır (sorun metni, ret nedeni, ders); madde kapanınca istek çözüldü ve sorun kapanır",
           "sade": "Claude sorunu tüm bağlamıyla görür ve kapatınca istek çözülür.",
-          "durum": "bekliyor",
+          "durum": "bitti",
           "havuz": false,
           "kilometre": "",
           "bagimli": [
            "MOT-KOS-37b"
           ],
           "simdi": false,
-          "biten": 0,
+          "biten": 1,
           "toplam": 1,
-          "yuzde": 0,
+          "yuzde": 100,
           "alt": []
          },
          {
@@ -6265,9 +6265,9 @@
       ]
      }
     ],
-    "biten": 268,
+    "biten": 269,
     "toplam": 289,
-    "yuzde": 92,
+    "yuzde": 93,
     "simdi": true
    }
   ]

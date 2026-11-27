@@ -8,8 +8,13 @@ import json
 import re
 from dataclasses import asdict, dataclass
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 from .ayar import Ayar
+
+if TYPE_CHECKING:
+    from .bicim import Madde
+    from .harita import Harita
 
 DIZIN = "istekler"
 TURLER = ("sorun", "soru", "hata")
@@ -120,11 +125,14 @@ def uygula(ayar: Ayar) -> list[str]:
         if i.durum != "kuyrukta":
             continue
         h = Harita.yukle(ayar)
+        hedef_sorun = h.sorunlar.get(i.hedef.strip().upper())
         hedef_madde = h.maddeler.get(i.hedef.strip().lower())
+        if hedef_madde is None and hedef_sorun is not None:
+            hedef_madde = h.maddeler.get(hedef_sorun.madde)  # sorunun bağlı olduğu madde
         try:
             alan = hedef_madde.alan.kod if hedef_madde is not None else h.alan_bul(i.hedef).kod
         except YhHata:
-            olay.yaz(ayar.durum_dizini, "istek_atla", id=i.id, neden="hedef madde ya da alan değil")
+            olay.yaz(ayar.durum_dizini, "istek_atla", id=i.id, neden="hedef madde, sorun ya da alan değil")
             continue
         baslik = f"İstek {i.id}: {i.tur} {i.hedef} için çözüm üret"
         alanlar = {
@@ -133,7 +141,52 @@ def uygula(ayar: Ayar) -> list[str]:
             "sade": f"Panelden gelen {i.tur} isteği çözülür.",
         }
         kimlik = islem.ekle(ayar, alan, baslik, bulundu=hedef_madde.id if hedef_madde is not None else None, alanlar=alanlar)
+        if hedef_sorun is not None and hedef_sorun.durum == "acik" and not hedef_sorun.cozum:
+            islem._on_ayarla(hedef_sorun.yol, "cozum", kimlik)  # madde bitince sorun kendiliğinden kapanır
         durum_ata(ayar, i.id, "yapılıyor", madde=kimlik)
         olay.yaz(ayar.durum_dizini, "istek_madde", id=i.id, madde=kimlik)
         acilan.append(kimlik)
     return acilan
+
+
+def _istek_maddesi(ayar: Ayar, m_kod: str) -> Istek | None:
+    kod = m_kod.strip().lower()
+    for i in liste(ayar):
+        if i.madde.strip().lower() == kod and i.durum != "çözüldü":
+            return i
+    return None
+
+
+def baglam(ayar: Ayar, h: Harita, m: Madde) -> list[str]:
+    """Paket bağlamı (MOT-KOS-37c): madde bir istekten doğduysa isteğin türü, hedefi, metni; hedef sorunsa sorun metni;
+    hedef maddeyse son ret nedeni ve taslak ders. Alt ajan keşif okuması yapmasın."""
+    from . import olay
+
+    i = _istek_maddesi(ayar, m.id)
+    if i is None:
+        return []
+    sonuc = [f"istek {i.id}: {i.tur} {i.hedef}" + (f" — {i.metin[:200]}" if i.metin else "")]
+    sorun = h.sorunlar.get(i.hedef.strip().upper())
+    hedef_id = sorun.madde if sorun is not None else i.hedef.strip().lower()
+    if sorun is not None:
+        sonuc.append(f"istek sorun {sorun.id} [{sorun.tur}]: {sorun.baslik[:200]}")
+        satirlar = sorun.yol.read_text(encoding="utf-8").splitlines()
+        govde = [x.strip() for x in satirlar if x.strip() and not x.startswith(("---", "#"))]
+        ozet = " ".join(x for x in govde if ":" not in x.split(" ", 1)[0])[:300]
+        if ozet:
+            sonuc.append(f"istek sorun metni: {ozet}")
+    if hedef_id in h.maddeler:
+        for o in reversed(olay.oku(ayar.durum_dizini)):
+            if o.get("olay") == "bitti_reddi" and str(o.get("id", "")).lower() == hedef_id:
+                sonuc.append(f"istek ret nedeni ({hedef_id}): {str(o.get('neden', ''))[:200]}")
+                break
+    return sonuc
+
+
+def madde_bitti(ayar: Ayar, m_kod: str, kanit: str) -> list[str]:
+    """`yh bitti` sonrası (MOT-KOS-37c): maddeden doğan açık istek çözüldü olur, kanıt maddenin kanıtıdır."""
+    i = _istek_maddesi(ayar, m_kod)
+    if i is None:
+        return []
+    durum_ata(ayar, i.id, "çözüldü", kanit=kanit.strip() or f"madde {m_kod} bitti")
+    return [i.id]

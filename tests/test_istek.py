@@ -115,6 +115,44 @@ class IstekTesti(KasaTesti):
         self.assertEqual(istek.liste(self.ayar)[0].durum, "kuyrukta")
         self.assertIn("istek_atla", [o.get("olay") for o in olay.oku(self.ayar.durum_dizini)])
 
+    def test_paket_istek_baglamini_tasir(self) -> None:
+        istek.ekle(self.ayar, "hata", "BE-SES-1", "ret: kanıt dosyası yok")
+        (kod,) = istek.uygula(self.ayar)
+        h = self.harita()
+        paket = kos.paket(self.ayar, h, h.madde(kod))
+        self.assertIn("istek I-0001: hata BE-SES-1 — ret: kanıt dosyası yok", paket)
+
+    def test_paket_son_ret_nedenini_tasir(self) -> None:
+        olay.yaz(self.ayar.durum_dizini, "bitti_reddi", id="be-ses-1", neden="kanıt dosyası yok")
+        istek.ekle(self.ayar, "hata", "BE-SES-1")
+        (kod,) = istek.uygula(self.ayar)
+        h = self.harita()
+        self.assertIn("istek ret nedeni (be-ses-1): kanıt dosyası yok", kos.paket(self.ayar, h, h.madde(kod)))
+
+    def test_istek_olmayan_madde_baglam_eklemez(self) -> None:
+        h = self.harita()
+        self.assertEqual(istek.baglam(self.ayar, h, h.madde("be-ses-1")), [])
+
+    def test_madde_bitince_istek_cozuldu_olur(self) -> None:
+        from yolharitasi import islem
+
+        istek.ekle(self.ayar, "hata", "BE-SES-1")
+        (kod,) = istek.uygula(self.ayar)
+        sonuc = islem.bitti(self.ayar, kod, "test 1/1")
+        i = istek.liste(self.ayar)[0]
+        self.assertEqual((i.durum, i.kanit), ("çözüldü", "test 1/1"))
+        self.assertEqual(sonuc["istek"], ["I-0001"])
+
+    def test_sorun_istegi_maddeyle_sorunu_kapatir(self) -> None:
+        from yolharitasi import islem
+
+        sid, *_ = islem.sorun(self.ayar, "be-ses-2", "kopuyor", "engel").values()
+        istek.ekle(self.ayar, "sorun", str(sid))
+        (kod,) = istek.uygula(self.ayar)
+        sonuc = islem.bitti(self.ayar, kod, "test 1/1")
+        self.assertEqual(sonuc.get("kapanan_sorun"), [str(sid)])
+        self.assertEqual(istek.liste(self.ayar)[0].durum, "çözüldü")
+
     def test_kos_istek_uygula_hata_surucuyu_dusurmez(self) -> None:
         with mock.patch.object(istek, "uygula", side_effect=RuntimeError("x")):
             kos._istek_uygula(self.ayar)

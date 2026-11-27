@@ -20,7 +20,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, cast
 
-from . import kalip
+from . import istek, kalip
 from .ayar import Ayar
 from .bicim import BITMIS, Madde
 from .devir import KADEMELER, baglam_oku, efor_sec
@@ -512,6 +512,7 @@ def paket(ayar: Ayar, h: Harita, m: Madde, oturum: str = "") -> str:
             f'`yh ders doldur {ad} --sebep "…" --cozum "…"`; bilmiyorsan dokunma, taslak işaretli kalır'
         )
     st += [f"bağlam {x}" for x in baglam(ayar, h, m)]
+    st += istek.baglam(ayar, h, m)
     tarif = ayar.ham.get("tarif", {})
     if tarif:
         st.append("komutlar: " + " · ".join(f"{k}: {v}" for k, v in tarif.items()))
@@ -1720,7 +1721,7 @@ def _kuyruk_uygula(ayar: Ayar) -> None:
 
 def _istek_uygula(ayar: Ayar) -> None:
     """İstekleri madde yapar; hata sürücüyü durdurmaz (olaya yazılır)."""
-    from . import istek, olay
+    from . import olay
 
     try:
         istek.uygula(ayar)

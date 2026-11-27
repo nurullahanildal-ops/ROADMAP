@@ -10,7 +10,7 @@ from datetime import date
 from pathlib import Path
 from typing import Any
 
-from . import kalip, olay, sahiplik
+from . import adlandir, kalip, olay, sahiplik
 from . import kanit as kanit_mod
 from .ayar import Ayar
 from .bicim import BITMIS, Madde, Not, alan_yaz, bagimli_ekle, kutu_degistir, madde_satiri, not_ayristir, not_yaz
@@ -183,6 +183,11 @@ def bitti(ayar: Ayar, kimlik: str, kanit: str) -> dict[str, Any]:
         )
         kapanan = _ustleri_kapat(ayar, m.id)
         sorun_sonuc = _cozum_bitti(ayar, m.id)
+        from . import istek
+
+        cozulen = istek.madde_bitti(ayar, m.id, kanit)  # MOT-KOS-37c: maddeden doğan istek çözüldü olur
+        if cozulen:
+            sorun_sonuc["istek"] = cozulen
         return {"id": m.kod, "tur": turler, "dogrulama": len(komutlar), "ust": kapanan, **sorun_sonuc}
 
 
@@ -286,11 +291,14 @@ def _devam_notu(h: Harita, kaynak: Not, gerek: int) -> Not:
     for x in kardes:
         if x is not kaynak and _bayt(x.satirlar) + gerek <= DEVAM_SINIRI:
             return x
-    kok_ad = re.sub(r" \d+$", "", kaynak.yol.stem)
+    hat, _, _ = adlandir.ayir(kaynak.yol.stem)
+    amac = adlandir.amac_oku(kaynak.satirlar) or next(
+        (adlandir.amac_oku(x.satirlar) for x in kardes if adlandir.amac_oku(x.satirlar)), ""
+    )
     sira = 2
-    while (kaynak.yol.parent / f"{kok_ad} {sira}.md").exists():
+    while any(adlandir.ayir(p.stem)[:2] == (hat, sira) for p in kaynak.yol.parent.glob("*.md")):
         sira += 1
-    yol = kaynak.yol.parent / f"{kok_ad} {sira}.md"
+    yol = kaynak.yol.parent / f"{adlandir.alan_adi(hat, sira, amac)}.md"
     on = kaynak.satirlar[: kaynak.govde_basi] or ["---", "tur: alan", f"kod: {kaynak.kod}", "---"]
     baslik = re.sub(r"\s*\(\d+\. parça\)$", "", kaynak.baslik)
     not_yaz(yol, [*on, f"# {baslik} ({sira}. parça)", ""])
@@ -383,7 +391,7 @@ def alan_ac(ayar: Ayar, kod: str, baslik: str, kategori: str, kilometre: str = "
         if kat is None:
             raise YhHata(f"kategori yok: {kategori}")
         kat_not = kategori_not_adi(kat.ad)
-        dosya_adi = GECERSIZ_AD.sub("", baslik).strip()
+        dosya_adi = adlandir.alan_adi(GECERSIZ_AD.sub("", baslik).strip(), 1, amac)
         yol = ayar.harita / "alanlar" / kat_not / f"{dosya_adi}.md"
         if yol.exists():
             raise YhHata(f"not var: {yol}")

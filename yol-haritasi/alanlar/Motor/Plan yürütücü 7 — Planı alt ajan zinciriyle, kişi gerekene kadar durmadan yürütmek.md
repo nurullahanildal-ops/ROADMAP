@@ -54,10 +54,11 @@ kod: MOT-KOS
     - sade:: Çalışan koşu isteği sıradaki iş olarak alır.
     - efor:: sonnet-medium
     - kanit:: test 696/696; dosya: motor/yolharitasi/istek.py
-  - [ ] **37c** Paket isteğin bağlamını taşır (sorun metni, ret nedeni, ders); madde kapanınca istek çözüldü ve sorun kapanır [id:: mot-kos-37c] [dependsOn:: mot-kos-37b] ^mot-kos-37c
+  - [x] **37c** Paket isteğin bağlamını taşır (sorun metni, ret nedeni, ders); madde kapanınca istek çözüldü ve sorun kapanır [id:: mot-kos-37c] [dependsOn:: mot-kos-37b] ^mot-kos-37c
     - kaynak:: [[F-0018 Claude'a sor düğmeleri sorun, soru ve hata satırından çözüm üret]]
     - sade:: Claude sorunu tüm bağlamıyla görür ve kapatınca istek çözülür.
     - efor:: sonnet-medium
+    - kanit:: test 715/715 (tests/test_istek.py +5: paket istek bağlamı, ret nedeni, madde bitince istek çözüldü, sorun isteği sorunu kapatır); ruff + mypy temiz; dosya: motor/yolharitasi/istek.py
   - [ ] **37d** Soru isteği: öneri seçeneklerini zenginleştirir, cevabı kişi verir [id:: mot-kos-37d] [dependsOn:: mot-kos-37a] ^mot-kos-37d
     - kaynak:: [[F-0018 Claude'a sor düğmeleri sorun, soru ve hata satırından çözüm üret]]
     - sade:: Soru için Claude öneri hazırlar, karar kişide kalır.
