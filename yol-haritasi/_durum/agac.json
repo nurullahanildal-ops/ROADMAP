@@ -1,0 +1,170 @@
+{
+ "dugumler": [
+  {
+   "id": "roadmap",
+   "ad": "Roadmap",
+   "not": "yol-haritasi/Roadmap.md",
+   "x": 1425,
+   "y": 0,
+   "duzey": 0,
+   "kod": "",
+   "renk": ""
+  },
+  {
+   "id": "k0",
+   "ad": "Motor",
+   "not": "yol-haritasi/kategoriler/Motor.md",
+   "x": 750,
+   "y": 180,
+   "duzey": 1,
+   "kod": "",
+   "renk": "3"
+  },
+  {
+   "id": "k0a0",
+   "ad": "Başlangıç hattı",
+   "not": "yol-haritasi/alanlar/Motor/Başlangıç hattı.md",
+   "x": 0,
+   "y": 360,
+   "duzey": 2,
+   "kod": "",
+   "renk": "3"
+  },
+  {
+   "id": "k0a1",
+   "ad": "Beyin ve devir",
+   "not": "yol-haritasi/alanlar/Motor/Beyin ve devir.md",
+   "x": 300,
+   "y": 360,
+   "duzey": 2,
+   "kod": "",
+   "renk": "3"
+  },
+  {
+   "id": "k0a2",
+   "ad": "Bilgi katmanı ve görünüm",
+   "not": "yol-haritasi/alanlar/Motor/Bilgi katmanı ve görünüm.md",
+   "x": 600,
+   "y": 360,
+   "duzey": 2,
+   "kod": "",
+   "renk": "3"
+  },
+  {
+   "id": "k0a3",
+   "ad": "Plan yürütücü",
+   "not": "yol-haritasi/alanlar/Motor/Plan yürütücü.md",
+   "x": 900,
+   "y": 360,
+   "duzey": 2,
+   "kod": "",
+   "renk": "3"
+  },
+  {
+   "id": "k0a4",
+   "ad": "Sorgu",
+   "not": "yol-haritasi/alanlar/Motor/Sorgu.md",
+   "x": 1200,
+   "y": 360,
+   "duzey": 2,
+   "kod": "",
+   "renk": "3"
+  },
+  {
+   "id": "k0a5",
+   "ad": "Çekirdek",
+   "not": "yol-haritasi/alanlar/Motor/Çekirdek.md",
+   "x": 1500,
+   "y": 360,
+   "duzey": 2,
+   "kod": "",
+   "renk": "3"
+  },
+  {
+   "id": "k1",
+   "ad": "Eklenti",
+   "not": "yol-haritasi/kategoriler/Eklenti.md",
+   "x": 1800,
+   "y": 180,
+   "duzey": 1,
+   "kod": "",
+   "renk": "3"
+  },
+  {
+   "id": "k1a0",
+   "ad": "Eklenti ve kurulum",
+   "not": "yol-haritasi/alanlar/Eklenti/Eklenti ve kurulum.md",
+   "x": 1800,
+   "y": 360,
+   "duzey": 2,
+   "kod": "",
+   "renk": "3"
+  },
+  {
+   "id": "k2",
+   "ad": "Yayın",
+   "not": "yol-haritasi/kategoriler/Yayın.md",
+   "x": 2100,
+   "y": 180,
+   "duzey": 1,
+   "kod": "",
+   "renk": "5"
+  },
+  {
+   "id": "k2a0",
+   "ad": "Herkese açık sürüm",
+   "not": "yol-haritasi/alanlar/Yayın/Herkese açık sürüm.md",
+   "x": 2100,
+   "y": 360,
+   "duzey": 2,
+   "kod": "",
+   "renk": "5"
+  }
+ ],
+ "cizgiler": [
+  {
+   "ust": "roadmap",
+   "alt": "k0"
+  },
+  {
+   "ust": "roadmap",
+   "alt": "k1"
+  },
+  {
+   "ust": "roadmap",
+   "alt": "k2"
+  },
+  {
+   "ust": "k0",
+   "alt": "k0a0"
+  },
+  {
+   "ust": "k0",
+   "alt": "k0a1"
+  },
+  {
+   "ust": "k0",
+   "alt": "k0a2"
+  },
+  {
+   "ust": "k0",
+   "alt": "k0a3"
+  },
+  {
+   "ust": "k0",
+   "alt": "k0a4"
+  },
+  {
+   "ust": "k0",
+   "alt": "k0a5"
+  },
+  {
+   "ust": "k1",
+   "alt": "k1a0"
+  },
+  {
+   "ust": "k2",
+   "alt": "k2a0"
+  }
+ ]
+}

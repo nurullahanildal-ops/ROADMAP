@@ -54,10 +54,11 @@ Amaç: projeyi baştan sona görmek (§11, §23.1; Y3).
     - boyut:: M
     - dosyalar:: eklenti/yh-agac/main.js
     - kanit:: main.js: sürükleme (4px eşik, çizgiler peşinden), tıkla not aç, hover komşu vurgu, Düzenle düğmesi ağaç yerleşimine döner. node --check temiz; 262 test OK, ruff+mypy temiz. Obsidian'da görsel doğrulama YAPILMADI: kişinin gözü bekliyor.
-  - [ ] **2e** Kasaya kurulum: yh-kur eklentiyi projenin Obsidian kasasına koyar, var olan dosyaya dokunmaz; kurulum kişiye sorulur [id:: mot-gor-2e] ^mot-gor-2e
+  - [x] **2e** Kasaya kurulum: yh-kur eklentiyi projenin Obsidian kasasına koyar, var olan dosyaya dokunmaz; kurulum kişiye sorulur [id:: mot-gor-2e] ^mot-gor-2e
     - kabul:: kur eklenti klasörünü .obsidian/plugins/yh-agac altına kopyalar; ikinci kurulum boş; testli
     - boyut:: S
     - dosyalar:: motor/yolharitasi/kurulum.py,skills/yh-kur/SKILL.md,tests/test_eklenti.py
+    - kanit:: test 9/9 (tests.test_eklenti, yeni test_eklenti_kasaya_kurulur_ikinci_bos); ruff, mypy temiz
   - [ ] **2f** Deneme: kişi grafiği bu depoda ve ikinci projenin kasasında açıp dener [id:: mot-gor-2f] [dependsOn:: mot-gor-2a, mot-gor-2b, mot-gor-2c, mot-gor-2d, mot-gor-2e, mot-gor-2g] ^mot-gor-2f
     - kabul:: kişi: grafik bu depoda ve bir örnek projede açıldı, sürükleme ve tıklama çalıştı
     - boyut:: S
@@ -65,10 +66,11 @@ Amaç: projeyi baştan sona görmek (§11, §23.1; Y3).
     - soru:: MOT-GOR-2f kişi onayı bekliyor (kapı: kişi (el)); verilirse maddeye `onay:: kisi` yazılır
     - sorun:: S-0001
     - karar:: K-0027
-  - [ ] **2g** Canlı vurgu: eklenti _durum/kos_canli.json'u izler; çalışan düğüm yanıp söner, biten yeşile döner [id:: mot-gor-2g] [dependsOn:: mot-gor-2c, mot-kos-21a] ^mot-gor-2g
+  - [x] **2g** Canlı vurgu: eklenti _durum/kos_canli.json'u izler; çalışan düğüm yanıp söner, biten yeşile döner [id:: mot-gor-2g] [dependsOn:: mot-gor-2c, mot-kos-21a] ^mot-gor-2g
     - kabul:: kos çalışırken sürdüğü madde grafikte vurgulu; bitince renk değişir; dosya yoksa vurgu yok (kişinin gözü + test)
     - boyut:: S
     - dosyalar:: eklenti/yh-agac/main.js
     - kaynak:: [[K-0041 yh-kos çalışırken ne olduğu nereden görünsün]]
+    - kanit:: eklenti/yh-agac/main.js: kos_canli.json izlenir (raw/modify/delete + 5sn yoklama), çalışan düğüm yanıp söner, madde kalkınca yeşil, dosya yok/bozuk/bayat vurgu yok; node harness TAMAM (eşleşme, bitiş, bozuk, bayat, dosya yok); 263 test OK, ruff+mypy temiz; gerçek Obsidian'da göz kontrolü kişide
 - [ ] **3** yh-agac eklentisine kalıcı node sınaması: sahte obsidian + sahte DOM, tests altında; node yoksa atlanır [id:: mot-gor-3] ^mot-gor-3
   - bulundu:: mot-gor-2c

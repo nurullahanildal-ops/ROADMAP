@@ -5,6 +5,9 @@
  *     "cizgiler": [ { "kimden", "kime", "etiket" } ] }
  *   renk: canvas önayarı "1".."6", "#rrggbb" ya da boş; alt: alt madde sayısı (düğüm boyu); not: kasaya göre not yolu.
  * Düğüm x,y = canvas kutusunun sol üstü (genişlik 260, yükseklik 60); merkez buradan çıkarılır.
+ *
+ * Canlı vurgu (MOT-GOR-2g): aynı klasördeki kos_canli.json izlenir ({ madde: { id, kod }, guncelleme }).
+ * Sürdüğü madde yanıp söner; madde dosyadan kalkınca (kaydet) düğüm yeşile döner. Dosya yok / bozuk / bayat: vurgu yok.
  */
 const { Plugin, ItemView } = require("obsidian");
 
@@ -12,6 +15,25 @@ const GORUNUM = "yh-agac-gorunum";
 const VARSAYILAN_YOL = "yol-haritasi/_durum/agac.json";
 const SVG = "http://www.w3.org/2000/svg";
 const KUTU_G = 260, KUTU_Y = 60;
+const CANLI_DOSYA = "kos_canli.json";
+const CANLI_BAYAT_SN = 3600; // son güncellemeden bu yana geçtiyse dosya güvenilmez (kos oturum_sn ile aynı varsayılan)
+const STIL_ID = "yh-agac-canli-stil";
+const STIL = `
+.yh-agac-dugum.yh-agac-canli { stroke: var(--interactive-accent); stroke-width: 4; animation: yh-agac-yanip 1s ease-in-out infinite; }
+.yh-agac-dugum.yh-agac-bitti { fill: var(--color-green); stroke: var(--color-green); stroke-width: 3; }
+@keyframes yh-agac-yanip { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+`;
+
+// Canlı dosya metninden sürdürülen maddeyi çıkar: { id, kod } (küçük harf) ya da null.
+function canliMadde(metin, simdi) {
+  let v;
+  try { v = JSON.parse(metin); } catch (e) { return null; }
+  if (!v || typeof v !== "object" || !v.madde || typeof v.madde !== "object") return null;
+  const g = Number(v.guncelleme);
+  if (g && simdi / 1000 - g > CANLI_BAYAT_SN) return null;
+  const id = String(v.madde.id || "").toLowerCase(), kod = String(v.madde.kod || "").toLowerCase();
+  return id || kod ? { id, kod } : null;
+}
 
 function el(ad, nitelik, ust) {
   const e = document.createElementNS(SVG, ad);
@@ -26,6 +48,8 @@ class AgacGorunumu extends ItemView {
     this.eklenti = eklenti;
     this.donus = { x: 0, y: 0, k: 1 };
     this.veri = null;
+    this.canli = null;   // şu an sürdürülen madde { id, kod }
+    this.bitenler = new Set(); // bu oturumda biten (yeşile dönen) düğüm kimlikleri
   }
   getViewType() { return GORUNUM; }
   getDisplayText() { return "Soy ağacı"; }
@@ -143,6 +167,40 @@ class AgacGorunumu extends ItemView {
     }
   }
 
+  // Düğüm canlı maddeye karşılık geliyor mu (kimlik ya da kod, büyük/küçük harf fark etmez).
+  canliMi(d, c) {
+    if (!c) return false;
+    return (c.id && String(d.id).toLowerCase() === c.id) || (c.kod && String(d.kod || "").toLowerCase() === c.kod);
+  }
+
+  // Canlı durumu al: önceki madde gitmişse (ya da değişmişse) o düğüm biter. Çizimi yeniden kurmadan sınıfları günceller.
+  canliGuncelle(yeni) {
+    const eski = this.canli;
+    const ayni = eski && yeni && eski.id === yeni.id && eski.kod === yeni.kod;
+    if (eski && !ayni) {
+      for (const x of this.dugumGrubu || []) if (this.canliMi(x.d, eski)) this.bitenler.add(x.d.id);
+    }
+    if (yeni) for (const x of this.dugumGrubu || []) if (this.canliMi(x.d, yeni)) this.bitenler.delete(x.d.id);
+    this.canli = yeni;
+    this.canliBoya();
+  }
+
+  canliBoya() {
+    for (const x of this.dugumGrubu || []) {
+      x.d._c.classList.toggle("yh-agac-canli", this.canliMi(x.d, this.canli));
+      x.d._c.classList.toggle("yh-agac-bitti", this.bitenler.has(x.d.id));
+    }
+  }
+
+  async canliYukle() {
+    const yol = this.eklenti.canliYolu;
+    let c = null;
+    try {
+      if (await this.app.vault.adapter.exists(yol)) c = canliMadde(await this.app.vault.adapter.read(yol), Date.now());
+    } catch (e) { c = null; }
+    this.canliGuncelle(c);
+  }
+
   uygula() {
     const d = this.donus;
     this.katman.setAttribute("transform", `translate(${d.x} ${d.y}) scale(${d.k})`);
@@ -156,7 +214,9 @@ class AgacGorunumu extends ItemView {
     } catch (e) { metin = null; }
     if (metin === null) return this.bos(`Dosya yok: ${yol}. Önce 'yh uret' çalıştır.`);
     try { this.veri = JSON.parse(metin); } catch (e) { return this.bos(`Dosya okunamadı (bozuk JSON): ${yol}`); }
+    this.bitenler.clear(); // yeni ağaç: gerçek renkler zaten güncel
     this.ciz(!this.cizildi);
+    await this.canliYukle();
   }
 
   bos(mesaj) {
@@ -238,6 +298,7 @@ class AgacGorunumu extends ItemView {
 
 module.exports = class YhAgac extends Plugin {
   get agacYolu() { return (this.ayar && this.ayar.yol) || VARSAYILAN_YOL; }
+  get canliYolu() { const i = this.agacYolu.lastIndexOf("/"); return (i < 0 ? "" : this.agacYolu.slice(0, i + 1)) + CANLI_DOSYA; }
 
   async onload() {
     this.ayar = (await this.loadData()) || {};
@@ -245,9 +306,28 @@ module.exports = class YhAgac extends Plugin {
     this.addRibbonIcon("git-fork", "Soy ağacı", () => this.ac());
     this.addCommand({ id: "ac", name: "Soy ağacını aç", callback: () => this.ac() });
     // json kasada indekslenmez: ham olay + değişiklik olayı, ikisi de.
-    const yenile = (yol) => { if (yol === this.agacYolu) this.hepsiniYenile(); };
+    const yenile = (yol) => {
+      if (yol === this.agacYolu) this.hepsiniYenile();
+      else if (yol === this.canliYolu) this.canliYenile();
+    };
     this.registerEvent(this.app.vault.on("raw", yenile));
     this.registerEvent(this.app.vault.on("modify", (f) => yenile(f.path)));
+    this.registerEvent(this.app.vault.on("delete", (f) => yenile(f.path)));
+    // Silinme olayı her platformda gelmeyebilir; bayatlık da zamanla oluşur: yedek yoklama.
+    this.registerInterval(window.setInterval(() => this.canliYenile(), 5000));
+    const st = document.createElement("style");
+    st.id = STIL_ID;
+    st.textContent = STIL;
+    document.head.appendChild(st);
+  }
+
+  canliYenile() {
+    clearTimeout(this._canliZaman);
+    this._canliZaman = setTimeout(() => {
+      for (const leaf of this.app.workspace.getLeavesOfType(GORUNUM)) {
+        if (leaf.view && leaf.view.canliYukle) leaf.view.canliYukle();
+      }
+    }, 100);
   }
 
   hepsiniYenile() {
@@ -268,5 +348,10 @@ module.exports = class YhAgac extends Plugin {
     this.app.workspace.revealLeaf(leaf);
   }
 
-  onunload() { clearTimeout(this._zamanlayici); }
+  onunload() {
+    clearTimeout(this._zamanlayici);
+    clearTimeout(this._canliZaman);
+    const st = document.getElementById(STIL_ID);
+    if (st) st.remove();
+  }
 };
