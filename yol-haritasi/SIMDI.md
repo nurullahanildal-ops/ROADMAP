@@ -1,7 +1,7 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %88 (189 / 214 yaprak) · güncellendi 2026-11-27T17:52:48+03:00
+yol-haritasi · %88 (190 / 214 yaprak) · güncellendi 2026-11-27T17:55:14+03:00
 
 ▶ **[[Herkese açık sürüm#^yay-her-1d|YAY-HER-1d]]** Gizlilik denetimi: yayın paketinde proje adı, kişisel yol, e-posta, kullanıcı adı yok; denetim testi yayından önce çalışır · sırada
   Yayın › Herkese açık sürüm › 1 › 1d
@@ -14,10 +14,10 @@ yol-haritasi · %88 (189 / 214 yaprak) · güncellendi 2026-11-27T17:52:48+03:00
 4. [[Herkese açık sürüm#^yay-her-1h|YAY-HER-1h]] CI: GitHub Actions unittest + ruff + mypy, Windows ve Ubuntu
 5. [[Herkese açık sürüm#^yay-her-1i|YAY-HER-1i]] Kaldırma ve güncelleme: kur_kullanici.py --kaldir; sürüm yükselince biçim göçü yolu
 6. [[Herkese açık sürüm#^yay-her-1k|YAY-HER-1k]] CHANGELOG ve sürüm düzeni (0.1.0 → etiketler)
-7. [[Plan yürütücü 4#^mot-kos-25|MOT-KOS-25]] kos paketi proje kökünü taşımıyor: alt ajan orkestratör deposunda başlar, yh --kok ve çalışma dizini pakete girmeli
-8. [[Sorgu#^mot-srg-1a|MOT-SRG-1a]] Komut yüzeyi: yh sorgula tara|paket|bulgu|uygula|durum, commands/yh-sorgula.md, reference/sorgula.md, TASARIM §27
-9. [[Sorgu#^mot-srg-1b|MOT-SRG-1b]] Motor taraması: A–I geçişleri, önem, en çok 50 bulgu, _durum/sorgu.json + sorgu olayı (test)
-10. [[Sorgu#^mot-srg-1d|MOT-SRG-1d]] Yarım proje modu: 2d sonrası sorgu MOT-BAS-10'un 3 sorusunu çalıştırır; 2e ondan sonra
+7. [[Sorgu#^mot-srg-1a|MOT-SRG-1a]] Komut yüzeyi: yh sorgula tara|paket|bulgu|uygula|durum, commands/yh-sorgula.md, reference/sorgula.md, TASARIM §27
+8. [[Sorgu#^mot-srg-1b|MOT-SRG-1b]] Motor taraması: A–I geçişleri, önem, en çok 50 bulgu, _durum/sorgu.json + sorgu olayı (test)
+9. [[Sorgu#^mot-srg-1d|MOT-SRG-1d]] Yarım proje modu: 2d sonrası sorgu MOT-BAS-10'un 3 sorusunu çalıştırır; 2e ondan sonra
+10. [[Sorgu#^mot-srg-1e|MOT-SRG-1e]] Düzeltme: mekanik yama; anlam en çok 5 soru (Etki × Belirsizlik, önerili); yerine:: karar; bulundu:: madde; kisi:: karar (test)
 
 ## Kişi kararı bekliyor
 
@@ -33,4 +33,4 @@ yol-haritasi · %88 (189 / 214 yaprak) · güncellendi 2026-11-27T17:52:48+03:00
 
 - [[S-0022 MOT-GOR-5f kişi onayı bekliyor (kapı kişi (onay));]] (karar)
 
-Biten / iptal yaprak: 194
+Biten / iptal yaprak: 195

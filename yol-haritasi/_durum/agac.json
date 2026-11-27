@@ -138,7 +138,7 @@
    "y": 360,
    "duzey": 2,
    "kod": "",
-   "renk": "3"
+   "renk": "4"
   },
   {
    "id": "k0a12",
@@ -338,7 +338,7 @@
  "sunum": {
   "proje": {
    "ad": "yol-haritasi",
-   "biten": 189,
+   "biten": 190,
    "toplam": 214,
    "yuzde": 88
   },
@@ -2960,9 +2960,9 @@
       "kod": "MOT-KOS",
       "ad": "Plan yürütücü 4",
       "not": "Plan yürütücü 4.md",
-      "biten": 7,
+      "biten": 8,
       "toplam": 8,
-      "yuzde": 87,
+      "yuzde": 100,
       "simdi": false,
       "maddeler": [
        {
@@ -3102,14 +3102,14 @@
         "numara": "25",
         "baslik": "kos paketi proje kökünü taşımıyor: alt ajan orkestratör deposunda başlar, yh --kok ve çalışma dizini pakete girmeli",
         "sade": "",
-        "durum": "bekliyor",
+        "durum": "bitti",
         "havuz": false,
         "kilometre": "",
         "bagimli": [],
         "simdi": false,
-        "biten": 0,
+        "biten": 1,
         "toplam": 1,
-        "yuzde": 0,
+        "yuzde": 100,
         "alt": []
        }
       ]
@@ -4520,7 +4520,7 @@
       ]
      }
     ],
-    "biten": 189,
+    "biten": 190,
     "toplam": 214,
     "yuzde": 88,
     "simdi": true

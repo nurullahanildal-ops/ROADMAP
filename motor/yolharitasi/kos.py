@@ -474,6 +474,11 @@ def bol_paketi(ayar: Ayar, h: Harita, m: Madde, neden: str, oturum: str = "") ->
     return "\n".join(st)
 
 
+def kok_satiri(ayar: Ayar) -> str:
+    """MOT-KOS-25: alt ajan orkestratör deposunda başlar; proje kökü ve `yh --kok` pakete girer."""
+    return f"kök: {ayar.kok} · tüm komutlar bu dizinde (cd); yh = py -3.12 -m yolharitasi --kok {ayar.kok}"
+
+
 def paket(ayar: Ayar, h: Harita, m: Madde, oturum: str = "") -> str:
     from .katman import dersler
     from .sira import dosyalar
@@ -486,6 +491,7 @@ def paket(ayar: Ayar, h: Harita, m: Madde, oturum: str = "") -> str:
         yurut_satiri(model, efor, oturum, kucuk_mu(ayar, m)),
         f"görev: {m.baslik}",
         f"yer: {h.yol_adi(m)} · not: {m.alan.yol.relative_to(ayar.kok).as_posix()}#^{m.blok or m.id}",
+        kok_satiri(ayar),
     ]
     if amac := next((s for s in m.alan.satirlar[: m.alan.govde_basi + 3] if s.startswith("Amaç")), ""):
         st.append(amac[:200])

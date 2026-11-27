@@ -48,6 +48,7 @@ Amaç: Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar dur
 - [x] **24** Küçük madde (tahmini 1–3 araç) zincire gitmesin: paket yürüt: bu sohbet seçer; MOT-KOS-1h ölçümü sabit zincir maliyeti 6–11 KB [id:: mot-kos-24] ^mot-kos-24
   - bulundu:: mot-kos-1h
   - kanit:: kos.kucuk_mu (arac:: N ≤ 3 ya da son ölçüm) → yürüt: bu sohbet, model fark etmez; test_kos yeni test, 450 test OK, ruff + mypy temiz
-- [ ] **25** kos paketi proje kökünü taşımıyor: alt ajan orkestratör deposunda başlar, yh --kok ve çalışma dizini pakete girmeli [id:: mot-kos-25] ^mot-kos-25
+- [x] **25** kos paketi proje kökünü taşımıyor: alt ajan orkestratör deposunda başlar, yh --kok ve çalışma dizini pakete girmeli [id:: mot-kos-25] ^mot-kos-25
   - boyut:: S
   - bulundu:: mot-kos-1i
+  - kanit:: kos.paket kök: satırı ekledi (kok_satiri: proje kökü + yh --kok); test_paket_proje_kokunu_tasir; 451 test OK, ruff+mypy temiz

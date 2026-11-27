@@ -1144,6 +1144,13 @@ class KosTesti(KasaTesti):
         self.assertIn("kapanış: yh bitti", kos.paket(self.ayar, h, h.madde(kimlik)), "kapanış satırı kesilmez")
         self.assertIn("bağlam fikir:", kos.paket(self.ayar, h, h.madde(kimlik)))
 
+    def test_paket_proje_kokunu_tasir(self) -> None:
+        kimlik = islem.ekle(self.ayar, "BE-KOS", "Kök taşı", alanlar={"kabul": "kök satırı var"})
+        h = self.harita()
+        p = kos.paket(self.ayar, h, h.madde(kimlik))
+        self.assertIn(f"kök: {self.ayar.kok}", p)
+        self.assertIn(f"--kok {self.ayar.kok}", p)
+
     def test_buyuk_madde_once_bolunur(self) -> None:
         from yolharitasi import olay
 
