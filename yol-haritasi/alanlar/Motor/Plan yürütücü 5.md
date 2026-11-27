@@ -5,6 +5,8 @@ kod: MOT-KOS
 ---
 # Plan yürütücü (5. parça)
 
+Amaç: Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek.
+
 - [x] **26** kos kaydet yazma sınırı motorun kendi önbelleğini (.yolharitasi/onbellek/*.json) alt ajan yazması sayıyor; kapanmış maddeye TEKRAR (opus) veriyor [id:: mot-kos-26] ^mot-kos-26
   - boyut:: S
   - bulundu:: mot-kos-1i
@@ -52,10 +54,11 @@ kod: MOT-KOS
   - kaynak:: [[F-0014 Sürücü yazma kuyruğu sohbet beklemez, commit yalnı]]
   - sade:: Gece işi sürerken de sohbetten yazılabilir, yazılar karışmaz
   - efor:: sonnet-medium
-  - [ ] **32a** İşçi yazı kaydı ve commit sınırı: sürücü ortamında yazma kancası işçinin yollarını kaydeder; madde commit'i yalnız bunları alır; kayıt yoksa fark yöntemi (test) [id:: mot-kos-32a] ^mot-kos-32a
+  - [x] **32a** İşçi yazı kaydı ve commit sınırı: sürücü ortamında yazma kancası işçinin yollarını kaydeder; madde commit'i yalnız bunları alır; kayıt yoksa fark yöntemi (test) [id:: mot-kos-32a] ^mot-kos-32a
     - kaynak:: [[F-0014 Sürücü yazma kuyruğu sohbet beklemez, commit yalnı]]
     - sade:: Gece işinin kaydı yalnız o işin dosyalarını içerir
     - efor:: sonnet-medium
+    - kanit:: test 1/1 tests.test_kos.test_sur_commit_yalniz_isci_yazi_kaydi: kanca yazma YH_KOS_SURUCU'da yolu kos_yazi.json'a kaydeder, madde_commit yalniz kayit∩fark, dis dosya girmez, kayit yoksa fark yontemi; tum 633 test, ruff, mypy temiz
   - [ ] **32b** Yazma kuyruğu: sürücü canlıyken yh yazıları kuyruğa girer; madde arasında ve bitişte sırayla uygulanır; olay yazılır (test) [id:: mot-kos-32b] ^mot-kos-32b
     - kaynak:: [[F-0014 Sürücü yazma kuyruğu sohbet beklemez, commit yalnı]]
     - sade:: Gece işi sürerken verilen kararlar sıraya girer, sonra uygulanır

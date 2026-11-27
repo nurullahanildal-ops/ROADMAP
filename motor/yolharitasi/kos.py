@@ -1406,6 +1406,52 @@ def madde_degisenleri(ayar: Ayar, kimlik: str) -> list[str]:
     return sorted(y for y in yollar if not any(d in f"/{y}" for d in DENETIM_DISI))
 
 
+YAZI_KAYDI = "kos_yazi.json"
+
+
+def yazi_kaydet(ayar: Ayar, kimlik: str, yol: str) -> None:
+    """MOT-KOS-32a (F-0014): işçinin yazma kancası dokunduğu yolu (kök-göreli, / ayraçlı) maddenin kaydına ekler."""
+    dosya = ayar.durum_dizini / YAZI_KAYDI
+    try:
+        v = json.loads(dosya.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        v = {}
+    if not isinstance(v, dict):
+        v = {}
+    liste = v.setdefault(kimlik, [])
+    if yol not in liste:
+        liste.append(yol)
+    with contextlib.suppress(OSError):
+        dosya.write_text(json.dumps(v, ensure_ascii=False, indent=0) + "\n", encoding="utf-8", newline="\n")
+
+
+def yazi_kaydi(ayar: Ayar, kimlik: str, sil: bool = False) -> list[str] | None:
+    """Maddenin işçi yazı kaydı; kayıt yoksa None (fark yöntemi sürer). `sil`: kaydı kaldırır."""
+    dosya = ayar.durum_dizini / YAZI_KAYDI
+    try:
+        v = json.loads(dosya.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    if not isinstance(v, dict) or kimlik not in v:
+        return None
+    liste = [str(y) for y in v[kimlik]] if isinstance(v[kimlik], list) else []
+    if sil:
+        del v[kimlik]
+        with contextlib.suppress(OSError):
+            dosya.write_text(json.dumps(v, ensure_ascii=False, indent=0) + "\n", encoding="utf-8", newline="\n")
+    return liste or None
+
+
+def commit_yollari(ayar: Ayar, kimlik: str, degisen: list[str], sil: bool = False) -> list[str]:
+    """Madde commit'ine girecek yollar: işçi yazı kaydı varsa yalnız kaydın ve farkın kesişimi (aynı aralıkta başka sohbetin
+    yazdığı dosya girmez); kayıt yoksa bugünkü fark yöntemi."""
+    kayit = yazi_kaydi(ayar, kimlik, sil)
+    if kayit is None:
+        return degisen
+    kume = set(kayit)
+    return [y for y in degisen if y in kume]
+
+
 def madde_commit(ayar: Ayar, m: Madde, yollar: list[str]) -> str | None:
     """Gece dalında maddenin tek commit'i: yalnız madde sırasında değişen yollar (önceden var olan başka değişiklik
     girmez; aynı dosyada önceden değişiklik varsa dosya bütün girer). Push yok. Dönüş kısa sha ya da None."""
@@ -1599,7 +1645,8 @@ def _sur(
             )
             _devir_karti(ayar)
             break
-        degisen = madde_degisenleri(ayar, m.id) if dal else []  # kaydet TAMAM'da tabanı siler: önce al
+        # kaydet tabanı siler: önce al
+        degisen = commit_yollari(ayar, m.id, madde_degisenleri(ayar, m.id), sil=True) if dal else []
         k = kaydet(ayar, m.id, _ozet(cikti) if rc == 0 else f"claude çıkış {rc}: {_ozet(cikti)}", kullanim_ayikla(cikti))
         if dal and k.startswith("TAMAM"):
             madde_commit(ayar, Harita.yukle(ayar).madde(m.id), degisen)

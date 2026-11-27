@@ -8,7 +8,7 @@ boyut: M
 merdiven: 1
 dogrulandi: evet
 maddeler: mot-kos-32, mot-kos-32a, mot-kos-32b, mot-kos-32c, mot-kos-32d
-ilerleme: 0/5
+ilerleme: 1/5
 ---
 # F-0014 Sürücü yazma kuyruğu: sohbet beklemez, commit yalnız maddenin dosyaları
 

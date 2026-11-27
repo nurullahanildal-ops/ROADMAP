@@ -1870,3 +1870,11 @@
 {"zaman": "2026-11-27T23:39:17+03:00", "olay": "bitti", "id": "mot-bey-6e", "kanit": "test: 632 test OK (yeni tests/test_kalip_tara.py 5 test); ruff ve mypy temiz. kalip.tekrarlar -> haritaveri sorunlar['tekrarlar']; kalip.gecmis_tara + yh ders tara (kuru koşu, --yaz ile açar); gerçek günlükte kuru koşu 0 kalıp", "tur": ["test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
 {"zaman": "2026-11-27T23:39:17+03:00", "olay": "otomatik_bitti", "id": "mot-bey-6"}
 {"zaman": "2026-11-27T23:39:24+03:00", "olay": "kos_kaydet", "id": "mot-bey-6e", "sonuc": "tamam", "ozet": "durum: bitti — `yh ders tara` (kuru koşu, `--yaz` taslak açar) ve haritadaki `sorunlar.tekrarlar` eklendi. 632 test, ruff ve mypy temiz. Gerçek günlükte kuru ko", "arac": 12, "token": 408906}
+{"zaman": "2026-11-27T23:39:24+03:00", "olay": "kos_commit", "id": "mot-bey-6e", "sha": "d326315", "dosya": 15}
+{"zaman": "2026-11-27T23:39:24+03:00", "olay": "kos_sur_tur", "id": "mot-bey-6e", "sonuc": "TAMAM"}
+{"zaman": "2026-11-27T23:39:24+03:00", "olay": "kos_sur_bitti", "neden": "motor kodu değişti: sürücü yeni süreçte yeniden başlıyor"}
+{"zaman": "2026-11-27T23:39:24+03:00", "olay": "kos_devret", "pid": 61980, "azami": 75}
+{"zaman": "2026-11-27T23:39:24+03:00", "olay": "kos_sur_basla"}
+{"zaman": "2026-11-27T23:39:24+03:00", "olay": "basla", "id": "mot-kos-32a", "zorla": null, "oturum": null}
+{"zaman": "2026-11-27T23:42:06+03:00", "olay": "bitti", "id": "mot-kos-32a", "kanit": "test 1/1 tests.test_kos.test_sur_commit_yalniz_isci_yazi_kaydi: kanca yazma YH_KOS_SURUCU'da yolu kos_yazi.json'a kaydeder, madde_commit yalniz kayit∩fark, dis dosya girmez, kayit yoksa fark yontemi; tum 633 test, ruff, mypy temiz", "tur": ["test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-27T23:42:10+03:00", "olay": "kos_kaydet", "id": "mot-kos-32a", "sonuc": "tamam", "ozet": "durum: bitti", "arac": 15, "token": 536856}

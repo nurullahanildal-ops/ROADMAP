@@ -1010,6 +1010,36 @@ class KosTesti(KasaTesti):
         kos.sur(self.ayar, calistir=sahte)
         self.assertEqual(self._git("rev-parse", "--abbrev-ref", "HEAD"), dal, "gece dalındaysa yeni dal açılmaz")
 
+    def test_sur_commit_yalniz_isci_yazi_kaydi(self) -> None:
+        """MOT-KOS-32a (F-0014): sürücü ortamında yazma kancası işçinin yolunu kaydeder; madde commit'i yalnız onu alır,
+        aynı aralıkta dışarıdan yazılan dosya girmez. Kayıt yoksa fark yöntemi (commit_yollari)."""
+        from yolharitasi import kanca
+
+        self._git("init", "-q", "-b", "main")
+        self._git("config", "user.email", "t@t")
+        self._git("config", "user.name", "t")
+        self._git("add", "-A")
+        self._git("commit", "-q", "-m", "ilk")
+
+        def sahte(ayar, istem, model, efor):  # type: ignore[no-untyped-def]
+            kimlik = self.bir if f"PAKET {self.kod(self.bir)}" in istem else self.iki
+            (ayar.kok / "isci.txt").write_text("iş\n", encoding="utf-8")
+            (ayar.kok / "dis.txt").write_text("başka sohbet\n", encoding="utf-8")
+            girdi = {"cwd": str(ayar.kok), "tool_input": {"file_path": str(ayar.kok / "isci.txt")}}
+            with mock.patch.dict(os.environ, {"YH_KOS_SURUCU": "1"}):
+                self.assertIsNone(kanca.yazma(girdi))
+            islem.bitti(ayar, kimlik, "test 1/1")
+            return 0, "durum: bitti"
+
+        kos.sur(self.ayar, calistir=sahte, azami=1, saat=lambda: 1_790_000_000.0)
+        ilk = self._git("show", "--name-only", "--format=", "HEAD").splitlines()
+        self.assertEqual(ilk, ["isci.txt"], ilk)
+        self.assertIn("dis.txt", self._git("status", "--porcelain"))
+        self.assertIsNone(kos.yazi_kaydi(self.ayar, self.bir), "commit sonrası kayıt silinir")
+        self.assertEqual(kos.commit_yollari(self.ayar, self.bir, ["a", "b"]), ["a", "b"], "kayıt yok: fark yöntemi")
+        kos.yazi_kaydet(self.ayar, self.bir, "a")
+        self.assertEqual(kos.commit_yollari(self.ayar, self.bir, ["a", "b"]), ["a"])
+
     def _akis(self, tokenli: bool = True) -> str:
         satir = [
             {"type": "system", "subtype": "init"},

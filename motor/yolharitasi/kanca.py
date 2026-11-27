@@ -231,6 +231,28 @@ def _kok_disi(girdi: dict[str, Any], kok: Path) -> bool:
     return False
 
 
+def _isci_yazi_kaydet(girdi: dict[str, Any], kok: Path) -> None:
+    """MOT-KOS-32a (F-0014): sürücü ortamında işçinin yazdığı yol, canlı maddenin kaydına eklenir (kök içindeyse)."""
+    from . import kos
+
+    ti = girdi.get("tool_input")
+    ham = (ti.get("file_path") or ti.get("notebook_path") or ti.get("path")) if isinstance(ti, dict) else None
+    if not ham or not isinstance(ham, str):
+        return
+    try:
+        ayar = yukle(kok)
+        m = kos.canli_oku(ayar).get("madde")
+        if not isinstance(m, dict) or not m.get("id"):
+            return
+        yol = Path(ham)
+        if not yol.is_absolute():
+            yol = Path(str(girdi.get("cwd") or Path.cwd())) / yol
+        goreli = yol.resolve().relative_to(ayar.kok.resolve()).as_posix()
+        kos.yazi_kaydet(ayar, str(m["id"]), goreli)
+    except Exception:  # noqa: BLE001 — kayıt başarısızsa fark yöntemi sürer
+        return
+
+
 def yazma(girdi: dict[str, Any]) -> dict[str, Any] | None:
     """PreToolUse (Edit / Write / NotebookEdit), MOT-KOS-31: zincir başka yerde sürerken bu sohbet aynı ağaca yazmasın
     (sürücünün maddesi yazma sınırına takılır, iki hesap aynı işi yapar). Yaşayan sürücü varsa ya da kaydedilmemiş taze
@@ -238,7 +260,12 @@ def yazma(girdi: dict[str, Any]) -> dict[str, Any] | None:
     from . import kos
 
     kok = _kok(girdi)
-    if kok is None or os.environ.get("YH_KOS_SURUCU") or _kok_disi(girdi, kok):
+    if kok is None:
+        return None
+    if os.environ.get("YH_KOS_SURUCU"):
+        _isci_yazi_kaydet(girdi, kok)
+        return None
+    if _kok_disi(girdi, kok):
         return None
     ayar = yukle(kok)
     v = kos.canli_oku(ayar)

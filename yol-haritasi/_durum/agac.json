@@ -436,14 +436,14 @@
  "sunum": {
   "proje": {
    "ad": "yol-haritasi",
-   "biten": 242,
+   "biten": 243,
    "toplam": 258,
-   "yuzde": 93
+   "yuzde": 94
   },
   "simdi": {
-   "kod": "MOT-KOS-32a",
-   "baslik": "İşçi yazı kaydı ve commit sınırı: sürücü ortamında yazma kancası işçinin yollarını kaydeder; madde commit'i yalnız bunları alır; kayıt yoksa fark yöntemi (test)",
-   "sade": "Gece işinin kaydı yalnız o işin dosyalarını içerir",
+   "kod": "MOT-KOS-32b",
+   "baslik": "Yazma kuyruğu: sürücü canlıyken yh yazıları kuyruğa girer; madde arasında ve bitişte sırayla uygulanır; olay yazılır (test)",
+   "sade": "Gece işi sürerken verilen kararlar sıraya girer, sonra uygulanır",
    "kilometre": ""
   },
   "kilometreler": [],
@@ -4013,9 +4013,9 @@
       "kod": "MOT-KOS",
       "ad": "Plan yürütücü 5",
       "not": "Plan yürütücü 5.md",
-      "biten": 8,
+      "biten": 9,
       "toplam": 12,
-      "yuzde": 66,
+      "yuzde": 75,
       "simdi": true,
       "maddeler": [
        {
@@ -4157,9 +4157,9 @@
         "kilometre": "",
         "bagimli": [],
         "simdi": true,
-        "biten": 0,
+        "biten": 1,
         "toplam": 4,
-        "yuzde": 0,
+        "yuzde": 25,
         "alt": [
          {
           "kod": "MOT-KOS-32a",
@@ -4167,14 +4167,14 @@
           "numara": "32a",
           "baslik": "İşçi yazı kaydı ve commit sınırı: sürücü ortamında yazma kancası işçinin yollarını kaydeder; madde commit'i yalnız bunları alır; kayıt yoksa fark yöntemi (test)",
           "sade": "Gece işinin kaydı yalnız o işin dosyalarını içerir",
-          "durum": "bekliyor",
+          "durum": "bitti",
           "havuz": false,
           "kilometre": "",
           "bagimli": [],
-          "simdi": true,
-          "biten": 0,
+          "simdi": false,
+          "biten": 1,
           "toplam": 1,
-          "yuzde": 0,
+          "yuzde": 100,
           "alt": []
          },
          {
@@ -4187,7 +4187,7 @@
           "havuz": false,
           "kilometre": "",
           "bagimli": [],
-          "simdi": false,
+          "simdi": true,
           "biten": 0,
           "toplam": 1,
           "yuzde": 0,
@@ -5585,9 +5585,9 @@
       ]
      }
     ],
-    "biten": 242,
+    "biten": 243,
     "toplam": 258,
-    "yuzde": 93,
+    "yuzde": 94,
     "simdi": true
    }
   ]
