@@ -38,7 +38,10 @@ function kaldik(p) {
   } else g += "<p>Henüz kapanan iş yok.</p>";
   if (s) g += "<p>" + (s.yapiliyor ? "Şimdi yapılıyor: " : "Şimdi: ") + kod(s) + "</p>";
   var d = p.son_devir;
-  if (d && d.yaz) g += '<p class="sade">Devir: <code>' + esc(d.yaz) + "</code></p>";
+  if (d && d.bayat) {
+    if (d.surdur) g += '<p class="sade">Sürdür: <code>/yh ' + esc(d.surdur) + "</code></p>";
+    if (d.zaman) g += '<p class="sade soluk">Eski devir kartı: ' + esc(String(d.zaman).slice(0, 10)) + "</p>";
+  } else if (d && d.yaz) g += '<p class="sade">Devir: <code>' + esc(d.yaz) + "</code></p>";
   var c = p.commitlenmemis;
   if (c && c.sayi) g += '<p class="sade">Commit\'lenmemiş: ' + esc(c.sayi) + " dosya" +
     (c.sahipsiz && c.sahipsiz.length ? ", sahipsiz " + esc(c.sahipsiz.length) : "") + "</p>";
@@ -218,6 +221,98 @@ function yolHtml(veri, suz) {
   return '<div class="yol">' + html + "</div>";
 }
 
+// Metro (MOT-HRT-6): ana dal başlık, yan dal = hat ("N. parça" birleşik), üst madde = istasyon. Kod varsayılan gizli (.k).
+var MIKON = { "x": ["x", "✓", "bitti"], "/": ["s", "◐", "yapılıyor"], "?": ["q", "?", "soru bekliyor"], "!": ["u", "!", "engelli"],
+  " ": ["b", "○", "sırada"], "-": ["i", "–", "iptal"] };
+var MRENK = ["#2bd576", "#3fa9ff", "#ffb020", "#c86bff", "#ff5d73", "#2ee6d6", "#ff8a3d", "#9ccc65", "#7c8cff", "#f06292", "#4dd0e1", "#ffca28"];
+
+function mdur(k) { return MIKON[k] || MIKON[" "]; }
+
+// Hat adı: "Harita (3. parça)" -> "Harita".
+function hatAdi(alan) { return String(alan || "").replace(/\s*\(\d+\.\s*parça\)\s*$/, ""); }
+
+// Sade etiket yoksa başlık temizlenir: baştaki kod ("MOT3a "), "(F-0012 ...)" / "(K-0003)" ve sondaki "(test ...)" atılır.
+function temizBaslik(b) {
+  return String(b == null ? "" : b).replace(/^[A-Z]{1,3}\d+[a-z]?\s+/, "").replace(/\s*\((?:F|K)-\d{4}[^)]*\)/g, "")
+    .replace(/\s*\(test[^)]*\)\s*$/, "").trim();
+}
+
+function etiket(m) {
+  var s = String(m.sade || "").trim();
+  return s ? { ad: s, sade: true } : { ad: temizBaslik(m.baslik), sade: false };
+}
+
+function metroHtml(veri, suz) {
+  var v = veri || {}, liste = v.yol || [], burada = ((v.pano || {}).simdi || {}).kod;
+  if (!liste.length) return '<div class="metro"><p>Yol verisi yok.</p></div>';
+  var suzuk = suzgecVar(suz);
+  if (suzuk) {
+    var bykod = {}, goster = {};
+    liste.forEach(function (m) { bykod[m.kod] = m; });
+    liste.forEach(function (m) {
+      if (!eslesir(m, suz)) return;
+      for (var x = m, n = 0; x && n < 50; x = bykod[x.ust], n++) goster[x.kod] = true;
+    });
+    if (!Object.keys(goster).length) return '<div class="metro"><p>Eşleşen madde yok.</p></div>';
+    liste = liste.filter(function (m) { return goster[m.kod]; });
+  }
+  var analar = [], hatlar = {}, hatSira = {};
+  liste.forEach(function (m) {
+    var ana = m.ana || "Genel", yan = hatAdi(m.alan), a = hatlar[ana];
+    if (!a) { a = hatlar[ana] = []; analar.push(ana); hatSira[ana] = {}; }
+    var h = hatSira[ana][yan];
+    if (!h) { h = hatSira[ana][yan] = { ad: yan, maddeler: [] }; a.push(h); }
+    h.maddeler.push(m);
+  });
+  var ri = 0, html = "";
+  analar.forEach(function (ana) {
+    html += "<h2>" + esc(ana) + "</h2>";
+    hatlar[ana].forEach(function (h) {
+      var renk = MRENK[ri++ % MRENK.length], kodlar = {}, ustler = {};
+      h.maddeler.forEach(function (m) { kodlar[m.kod] = true; });
+      h.maddeler.forEach(function (m) { if (m.ust && kodlar[m.ust]) ustler[m.ust] = true; });
+      var yaprak = h.maddeler.filter(function (m) { return !ustler[m.kod] && m.durum !== "-"; });
+      var biten = yaprak.filter(function (m) { return m.durum === "x"; }).length;
+      var yuzde = yaprak.length ? Math.round(100 * biten / yaprak.length) : 0;
+      var ist = h.maddeler.filter(function (m) { return !m.ust || !kodlar[m.ust]; });
+      var icinde = h.maddeler.some(function (m) { return m.kod === burada; });
+      var tam = yaprak.length > 0 && biten === yaprak.length;
+      html += '<details class="hat' + (tam ? " biten" : "") + '" style="--renk:' + renk + '"' + (tam && !icinde && !suzuk ? "" : " open") + ">" +
+        '<summary><span class="ad" style="background:' + renk + '">' + esc(h.ad) + '</span><span class="ilerleme"><i style="width:' + yuzde +
+        "%;background:" + renk + '"></i></span><span class="sayi">' + biten + " / " + yaprak.length + " iş · %" + yuzde + (tam ? " · tamamlandı" : "") +
+        '</span></summary><div class="ray">' + ist.map(function (m) {
+          var d = mdur(m.durum), e = etiket(m), alt = h.maddeler.filter(function (c) { return c.ust === m.kod; });
+          var bit = alt.filter(function (c) { return c.durum === "x"; }).length;
+          var bur = h.maddeler.some(function (c) { return c.kod === burada && (c.kod === m.kod || c.ust === m.kod); });
+          return '<div class="ist" data-kod="' + esc(m.kod) + '">' + (bur ? '<span class="burada">Buradasın</span>' : "") +
+            '<span class="dur ' + d[0] + '">' + d[1] + '</span><span class="etiket' + (e.sade ? "" : " tureme") + '" title="' + esc(m.baslik) + '">' +
+            esc(e.ad) + '</span><span class="alt">' + (alt.length ? bit + " / " + alt.length + " adım" : d[2]) +
+            ' <span class="k">' + esc(m.kod) + "</span></span></div>";
+        }).join("") + "</div></details>";
+    });
+  });
+  return '<div class="metro">' + html + '<p class="not">İtalik yazılar: düz Türkçe açıklama yok, teknik başlık temizlenerek gösterildi.</p></div>';
+}
+
+// Metro çekmecesi: istasyonun alt adımları düz Türkçe; kod yalnız .k içinde (varsayılan gizli).
+function metroCekmeceHtml(veri, kodu) {
+  var v = veri || {}, liste = v.yol || [], m = liste.filter(function (x) { return x.kod === kodu; })[0];
+  if (!m) return "";
+  var d = mdur(m.durum), e = etiket(m), a = (v.ayrinti || {})[kodu] || {};
+  var g = '<button type="button" class="kapat" title="Kapat">×</button><div class="yol">' + esc(m.ana || "") + " › " + esc(hatAdi(m.alan)) + "</div><h3>" + esc(e.ad) +
+    '</h3><div class="yol"><i class="ik ' + d[0] + '">' + d[1] + "</i> " + d[2] + ' <span class="k">' + esc(m.kod) + "</span></div>";
+  if (a.kabul) g += "<p><b>Ne bekleniyor:</b> " + esc(a.kabul) + "</p>";
+  var alt = [];
+  (function topla(k) {
+    liste.forEach(function (c) { if (c.ust === k) { alt.push(c); topla(c.kod); } });
+  })(kodu);
+  g += "<ul>" + alt.map(function (c) {
+    var y = mdur(c.durum), t = etiket(c);
+    return '<li><i class="ik ' + y[0] + '">' + y[1] + '</i><div><div class="' + (t.sade ? "" : "tureme") + '">' + esc(t.ad) + '</div><span class="k">' + esc(c.kod) + "</span></div></li>";
+  }).join("") + (alt.length ? "" : '<li class="yol">Alt adımı yok.</li>') + "</ul>";
+  return '<aside class="cekmece">' + g + "</aside>";
+}
+
 // Ayrıntı çekmecesi: bir maddenin kabul, kanıt, bağımlılık, bağlı karar / sorun / ders bilgisi.
 function cekmeceHtml(veri, kodu) {
   var v = veri || {}, m = (v.yol || []).filter(function (x) { return x.kod === kodu; })[0];
@@ -238,11 +333,13 @@ function cekmeceHtml(veri, kodu) {
   return '<aside class="cekmece">' + g + '<button type="button" class="kapat">Kapat</button></aside>';
 }
 
-if (typeof module !== "undefined") module.exports = { sonBakisHtml: sonBakisHtml, suzgecHtml: suzgecHtml, kokpitHtml: kokpitHtml, yolHtml: yolHtml, cekmeceHtml: cekmeceHtml, esc: esc };
+if (typeof module !== "undefined") module.exports = { sonBakisHtml: sonBakisHtml, suzgecHtml: suzgecHtml, kokpitHtml: kokpitHtml, yolHtml: yolHtml, metroHtml: metroHtml, metroCekmeceHtml: metroCekmeceHtml, cekmeceHtml: cekmeceHtml, esc: esc };
 if (typeof window !== "undefined") {
   window.kokpitHtml = kokpitHtml;
   window.sonBakisHtml = sonBakisHtml;
   window.yolHtml = yolHtml;
+  window.metroHtml = metroHtml;
+  window.metroCekmeceHtml = metroCekmeceHtml;
   window.suzgecHtml = suzgecHtml;
   window.cekmeceHtml = cekmeceHtml;
 }

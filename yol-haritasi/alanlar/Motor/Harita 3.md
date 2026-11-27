@@ -15,13 +15,14 @@ kod: MOT-HRT
   - sade:: Kokpitteki Devir satırı eski kalmasın, şu anki sürdürme komutunu göstersin
   - bulundu:: mot-hrt-4a
   - kanit:: test 583/583
-- [ ] **6** Metro görünümü: yol şeritlerinin yerine metro haritası, istasyonlarda kod değil düz Türkçe açıklama [id:: mot-hrt-6] ^mot-hrt-6
-  - kabul:: yol_listesi her maddeye sade ve ana dal ekler; her yan dal bir hat ('N. parça' birleşik), istasyon = üst madde; durum renk + işaret (✓ ◐ ? ! ○); Buradasın iğnesi; biten hat katlı; tıklayınca çekmecede alt adımlar düz Türkçe; etiket sade, yoksa temizlenmiş başlık italik; 'Kodları göster' anahtarı, kod varsayılan gizli; örnek çalışan sayfa: C:/Users/USER/AppData/Local/Temp/claude/6d682fdf6c42ab59/f9c5cb20-4d9d-4a50-a721-77c0c8e4a945/scratchpad/metro (uret.py, sablon.html); node testi
+- [x] **6** Metro görünümü: yol şeritlerinin yerine metro haritası, istasyonlarda kod değil düz Türkçe açıklama [id:: mot-hrt-6] ^mot-hrt-6
+  - kabul:: Hedef VS Code eklentisi (webview); tarayıcı yalnız yedek. yol_listesi her maddeye sade ve ana dal ekler; her yan dal bir hat ('N. parça' birleşik), istasyon = üst madde; durum renk + işaret (✓ ◐ ? ! ○); Buradasın iğnesi; biten hat katlı; tıklayınca çekmecede alt adımlar düz Türkçe, notu VS Code'da açma (3b mesajı); etiket sade, yoksa temizlenmiş başlık italik; 'Kodları göster' anahtarı, kod varsayılan gizli; renkler VS Code tema değişkenlerinden (açık/koyu/yüksek karşıtlık), dar panelde hat alt satıra kırılır; örnek sayfa: C:/Users/USER/AppData/Local/Temp/claude/6d682fdf6c42ab59/f9c5cb20-4d9d-4a50-a721-77c0c8e4a945/scratchpad/metro (uret.py, sablon.html; sabit lacivert renkleri tema değişkenine çevir); node testi
   - boyut:: M
   - efor:: sonnet-medium
   - oncelik:: P0
   - dosyalar:: motor/yolharitasi/haritaveri.py, harita/kokpit.js, harita/harita.html, tests/test_harita_metro.py
   - sade:: Harita metro gibi çizilir; her durakta o işin ne için yapıldığı Türkçe yazar
+  - kanit:: yol_listesi sade+ana; kokpit.js metroHtml/metroCekmeceHtml; harita.html metro+Kodları göster; tests/test_harita_metro.py 8 test; tam suite 609 OK, ruff+mypy temiz
 - [ ] **7** Her madde düz Türkçe açıklamayla kaydedilir: yh ekle sade ister, dogrula eksik açıklamayı uyarır [id:: mot-hrt-7] ^mot-hrt-7
   - kabul:: yh ekle --sade yoksa reddeder ve nasıl yazılacağını söyler; plan yazan akışlar (fikir, plan, kos BÖL paketi şablonu) her yeni maddeye --sade verir; yh dogrula sade eksik madde sayısını uyarır; gece commit mesajı ve devir kartında önce düz açıklama, sonra kod; test
   - boyut:: M
@@ -34,3 +35,23 @@ kod: MOT-HRT
   - efor:: sonnet-medium
   - oncelik:: P1
   - sade:: Var olan bütün işlere kod bilmeyenin anlayacağı açıklama yazılır
+- [ ] **9** Etkinlik çubuğunda yh simgesi: kenar panelinde kısa kokpit, tıklayınca tam metro haritası [id:: mot-hrt-9] ^mot-hrt-9
+  - kabul:: package.json viewsContainers.activitybar + views (webview view); kenar görünümü: yüzde, şu anki iş (düz Türkçe), senden beklenen sayısı, sıradaki 3 iş; 'Haritayı aç' düğmesi tam paneli açar; tema uyumlu; sahte vscode ile node testi
+  - boyut:: M
+  - efor:: sonnet-medium
+  - oncelik:: P1
+  - dosyalar:: eklenti/yh-harita/extension.js, eklenti/yh-harita/package.json, eklenti/yh-harita/yh.svg, tests/test_harita_kenar.py
+  - sade:: VS Code'un sol çubuğunda yh simgesi olur; tıklayınca projenin durumu kısaca görünür
+- [ ] **10** Dosya adları Türkçe açıklamalı: alan, karar ve fikir notları işin amacıyla adlandırılır, bağlantılar bozulmaz [id:: mot-hrt-10] [dependsOn:: mot-hrt-8] ^mot-hrt-10
+  - kabul:: alan notu adı '<hat adı> — <amaç cümlesi>' (parça notunda '<hat> <n> — <amaç>'), karar ve fikir notu adı düz Türkçe, kod (MOT-KOS-4 gibi) ad içinde yok, kesme kelime sınırında, sonda yarım parantez ya da noktalama yok, Windows yol sınırı içinde; yeniden adlandırma yh komutuyla: [[bağlantılar]], ^çapa yolları, agac.json, Harita.canvas, paket 'not:' satırları güncellenir; yh dogrula kırık bağlantı 0; mevcut notlar tek seferde taşınır (git mv ile geçmiş korunur); test
+  - boyut:: M
+  - efor:: sonnet-medium
+  - oncelik:: P1
+  - sade:: Not dosyalarının adından ne için yazıldığı anlaşılır; kod bilmeyen de bulur
+- [ ] **11** Webview eklenti kuralları: CSP ve nonce, tema değişkenleri, durum saklama, dar panel [id:: mot-hrt-11] ^mot-hrt-11
+  - kabul:: webview HTML'i Content-Security-Policy (default-src 'none'; betik yalnız nonce; stil cspSource) taşır, yerel dosyalar asWebviewUri + localResourceRoots; renk ve yazı tipi --vscode-* değişkenleriyle (tarayıcı yedeğinde aynı değişkenlere geri dönüş değeri); body.vscode-light / vscode-dark / vscode-high-contrast doğru görünür; açık hatlar, Kodları göster, kaydırma vscode.setState ile saklanır; 400 px genişlikte yatay taşma yok; sahte vscode ile node testi
+  - boyut:: M
+  - efor:: sonnet-medium
+  - oncelik:: P0
+  - dosyalar:: eklenti/yh-harita/extension.js, eklenti/yh-harita/package.json, harita/harita.html, harita/kokpit.js, tests/test_harita_webview.py
+  - sade:: Harita VS Code içinde güvenli çalışır, temaya uyar, açılınca yerini hatırlar

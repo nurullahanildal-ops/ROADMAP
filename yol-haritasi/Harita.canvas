@@ -7,7 +7,7 @@
    "y": 0,
    "width": 400,
    "height": 120,
-   "text": "# yol-haritasi\n██████████████████░░ %92\n231 / 250 iş bitti"
+   "text": "# yol-haritasi\n██████████████████░░ %91\n232 / 253 iş bitti"
   },
   {
    "id": "buradasin",
@@ -16,7 +16,7 @@
    "y": 0,
    "width": 400,
    "height": 120,
-   "text": "**Buradasın**\nHarita metro gibi çizilir; her durakta o işin ne için yapıldığı Türkçe yazar",
+   "text": "**Buradasın**\nYeni her işin yanına kod bilmeyenin anlayacağı bir cümle yazılması zorunlu olur",
    "color": "5"
   },
   {
@@ -35,7 +35,7 @@
    "y": 200,
    "width": 320,
    "height": 90,
-   "text": "## Diğer\n█████████░ %92 (231/250)",
+   "text": "## Diğer\n█████████░ %91 (232/253)",
    "color": "5"
   },
   {
@@ -155,7 +155,7 @@
    "y": 1604,
    "width": 320,
    "height": 118,
-   "text": "**Harita 3**\n░░░░░░░░░░ %0 (0/3)\nHarita metro gibi çizilir; her durakta o işin ne için yapıl…",
+   "text": "**Harita 3**\n██░░░░░░░░ %16 (1/6)\nYeni her işin yanına kod bilmeyenin anlayacağı bir cümle ya…",
    "color": "5"
   },
   {

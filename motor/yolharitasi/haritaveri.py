@@ -10,19 +10,25 @@ from __future__ import annotations
 import contextlib
 import json
 import os
+import re
 from pathlib import Path
 from typing import Any
 
 from . import beyin, cizim, git, olay
 from .ayar import Ayar
 from .bicim import BITMIS, Madde
+from .bilgi import kararlar as bilgi_kararlar
 from .gorunum import sayilar
 from .harita import Harita
-from .sira import acar, bekleme_nedeni, imlec, sirala
+from .sira import acar, bekleme_nedeni, havuzda, imlec, sirala
 
 VERI_BICIMI = 1
 DOSYA = "harita.json"
 SIRADAKI = 5
+REDDEDILEN_EN_COK = 20
+GUN_EN_COK = 30  # zaman çizelgesinde en son kaç gün
+AYRINTI_METIN = 400  # kabul / kanıt metni en çok bu uzunlukta
+KOD_DESEN = re.compile(r"[a-zçğıöşü]+-[a-zçğıöşü]+-\d+[a-z]*")
 DEGISEN_EN_COK = 20  # dosya listesi kısılır; sayı tam kalır
 
 
@@ -62,8 +68,13 @@ def _kaldik(h: Harita, m: Madde | None, son: dict[str, Any] | None, otomatik: bo
     }
 
 
-def _son_devir(ayar: Ayar, olaylar: list[dict[str, Any]]) -> dict[str, Any] | None:
-    """Son devir kartı: `_durum/devir.md`'nin kod bloğu (çerçeve çizgileri hariç) + son `devir` olayı."""
+def _son_devir(
+    ayar: Ayar, olaylar: list[dict[str, Any]], h: Harita | None = None, otomatik: bool = False
+) -> dict[str, Any] | None:
+    """Son devir kartı: `_durum/devir.md`'nin kod bloğu (çerçeve çizgileri hariç) + son `devir` olayı.
+
+    `bayat` (MOT-HRT-5d): devirden sonra bir iş bitti, ya da Yaz satırındaki madde kapandı. Bayatsa `surdur` şimdiki
+    ya da sıradaki maddenin kodudur; kokpit eski komutu göstermez."""
     kart: list[str] = []
     with contextlib.suppress(OSError):
         satirlar = (ayar.durum_dizini / "devir.md").read_text(encoding="utf-8").splitlines()
@@ -75,12 +86,26 @@ def _son_devir(ayar: Ayar, olaylar: list[dict[str, Any]]) -> dict[str, Any] | No
     if not kart and k is None:
         return None
     yaz = next((s.split(None, 1)[1] for s in kart if s.startswith("Yaz ") and len(s.split(None, 1)) > 1), "")
+    zaman = k.get("zaman") if k else None
+    bayat = False
+    if h is not None:
+        sira = max((i for i, x in enumerate(olaylar) if x.get("olay") == "devir"), default=-1)
+        bayat = sira >= 0 and any(x.get("olay") == "bitti" for x in olaylar[sira + 1 :])  # günlük sırası = zaman sırası
+        kimlik = re.search(r"/yh\s+(\S+)", yaz)
+        if kimlik and not bayat:
+            hedef = next((m for m in h.maddeler.values() if m.kod.lower() == kimlik.group(1).lower()), None)
+            bayat = hedef is not None and beyin.kapandi_mi(h, hedef)
+    surdur = None
+    if bayat and h is not None and (sm := imlec(h, otomatik)):
+        surdur = sm.kod
     return {
-        "zaman": k.get("zaman") if k else None,
+        "zaman": zaman,
         "siradaki": k.get("siradaki") if k else None,
         "sohbet": k.get("sohbet") if k else None,
         "yaz": yaz,
         "kart": kart,
+        "bayat": bayat,
+        "surdur": surdur,
     }
 
 
@@ -114,6 +139,40 @@ def _kisiden(h: Harita, otomatik: bool) -> dict[str, Any]:
     return {"sayi": len(kapilar) + len(sorular), "kapilar": kapilar, "sorular": sorular}
 
 
+def _oneri(ayar: Ayar, h: Harita, gunluk: float) -> dict[str, Any] | None:
+    """Kilometre taşı yoksa (MOT-HRT-1f): en çok işi olan 2–3 kategoriden durak önerir; fikir kartı varsa son durak
+    "Fikirler" olur. Her durağın bitiş tahmini kendi oturum yükü / günlük hızdır. Yan etkisiz; kişiye bir kez sorulur
+    (soru yalnız kilometre taşı yokken verilir)."""
+    from .cizim import BOYUT_OTURUM
+    from .fikir import kartlar
+
+    if h.kilometre_bilgi():
+        return None
+    yuk: dict[str, list[int]] = {}
+    for m in h.maddeler.values():
+        if m.yaprak and m.kutu not in BITMIS and m.kutu != "-" and not havuzda(h, m):
+            ad = h.kategori_adi(m.alan)
+            y = yuk.setdefault(ad, [0, 0])
+            y[0] += 1
+            y[1] += BOYUT_OTURUM.get(m.deger("boyut") or "S", 1)
+    fikirler = [k for k in kartlar(ayar) if k.durum in ("taslak", "arastiriliyor", "kanitli")]
+    sirali = sorted(yuk.items(), key=lambda x: (-x[1][0], x[0]))[: 3 if not fikirler else 2]
+    duraklar: list[dict[str, Any]] = [{"ad": ad, "madde": n, "oturum": o} for ad, (n, o) in sirali]
+    if fikirler:
+        duraklar.append({"ad": "Fikirler", "madde": len(fikirler), "oturum": len(fikirler) * BOYUT_OTURUM["M"]})
+    if not duraklar:
+        return None
+    toplam = 0
+    for d in duraklar:
+        toplam += d["oturum"]
+        d["bitis_gun"] = round(toplam / gunluk, 1) if gunluk else 0.0
+    return {
+        "duraklar": duraklar,
+        "soru": "Bu duraklar kilometre taşı olsun mu? " + " → ".join(d["ad"] for d in duraklar),
+        "secenek": ["evet", "hayır", "değiştir"],
+    }
+
+
 def _bitis(ayar: Ayar, h: Harita) -> dict[str, Any]:
     s = sayilar(h)
     t = cizim.tahmin(ayar, h)
@@ -135,7 +194,141 @@ def _bitis(ayar: Ayar, h: Harita) -> dict[str, Any]:
         },
         "kilometre": {"ad": acik[0], "biten": acik[1], "toplam": acik[2]} if acik else None,
         "kilometreler": [{"ad": a, "biten": b, "toplam": n} for a, b, n in kms],
+        "kilometre_onerisi": _oneri(ayar, h, t.gunluk),
     }
+
+
+def _kod(h: Harita, mid: str) -> dict[str, Any]:
+    m = h.maddeler.get(mid.lower()) if mid else None
+    if m is None:
+        return {"id": mid or "", "kod": (mid or "").upper(), "baslik": "", "durum": None}
+    return {"id": m.id, "kod": m.kod, "baslik": m.baslik, "durum": h.etkin(m)}
+
+
+def _ders(yol: Path) -> dict[str, Any] | None:
+    try:
+        satirlar = yol.read_text(encoding="utf-8").splitlines()
+    except OSError:
+        return None
+    bolum: dict[str, list[str]] = {}
+    tarih, anahtar = "", ""
+    for s in satirlar:
+        if s.startswith("## "):
+            anahtar = s[3:].strip().lower()
+            bolum[anahtar] = []
+        elif s.startswith("- Tarih:"):
+            tarih = s.split(":", 1)[1].strip()
+        elif anahtar:
+            bolum[anahtar].append(s)
+
+    def al(k: str) -> str:
+        return " ".join(x.strip() for x in bolum.get(k, []) if x.strip())
+
+    baslik = next((s[2:].strip() for s in satirlar if s.startswith("# ")), yol.stem)
+    return {
+        "ad": yol.stem,
+        "baslik": baslik,
+        "tarih": tarih,
+        "belirti": al("belirti"),
+        "sebep": al("sebep"),
+        "cozum": al("çözüm"),
+    }
+
+
+def sorunlar(ayar: Ayar, h: Harita, olaylar: list[dict[str, Any]]) -> dict[str, Any]:
+    """Sorunlar ve yolda çıkan hatalar (MOT-HRT-1b): açık / kapanan sorunlar ve engelledikleri maddeler, dersler
+    (belirti, sebep, çözüm), reddedilen kanıtlar. Yan etkisiz."""
+    acik: list[dict[str, Any]] = []
+    kapanan: list[dict[str, Any]] = []
+    for sid, sn in sorted(h.sorunlar.items()):
+        kayit = {
+            "id": sid,
+            "baslik": sn.baslik,
+            "tur": sn.tur,
+            "durum": sn.durum,
+            "madde": _kod(h, sn.madde),
+            "cozum": _kod(h, sn.cozum) if sn.cozum else None,
+        }
+        (acik if sn.durum == "acik" else kapanan).append(kayit)
+    engellenen = {x["madde"]["kod"] for x in acik if x["madde"]["durum"] not in ("x", "-")}
+    dersler: list[dict[str, Any]] = []
+    kok = ayar.baglayici("hafiza")
+    if kok is not None and kok.is_dir():
+        for y in kok.glob("*.md"):
+            if y.name != "00_INDEX.md" and (d := _ders(y)):
+                dersler.append(d)
+    dersler.sort(key=lambda d: (d["tarih"], d["ad"]), reverse=True)
+    red = [x for x in olaylar if x.get("olay") == "bitti_reddi"]
+    reddedilen = [
+        {"zaman": x.get("zaman"), "madde": _kod(h, str(x.get("id") or "")), "neden": x.get("neden") or ""}
+        for x in reversed(red[-REDDEDILEN_EN_COK:])
+    ]
+    return {
+        "acik": acik,
+        "kapanan": kapanan,
+        "engellenen": sorted(engellenen),
+        "dersler": dersler,
+        "ders_sayi": len(dersler),
+        "reddedilen": reddedilen,
+        "reddedilen_sayi": len(red),
+    }
+
+
+def karar_listesi(ayar: Ayar, h: Harita) -> list[dict[str, Any]]:
+    """Kararlar (soru, cevap, bağlı madde), yeniden eskiye. Yan etkisiz."""
+    sonuc = []
+    for k in bilgi_kararlar(ayar):
+        bagli = k.dugum.strip()
+        sonuc.append(
+            {
+                "id": k.id,
+                "soru": k.soru,
+                "cevap": k.cevap,
+                "kapsam": k.kapsam,
+                "konu": k.konu,
+                "kaynak": k.kaynak,
+                "tarih": k.tarih,
+                "madde": _kod(h, bagli) if bagli else None,
+            }
+        )
+    sonuc.sort(key=lambda x: (x["tarih"], x["id"]), reverse=True)
+    return sonuc
+
+
+def zaman_cizelgesi(h: Harita, olaylar: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Olay günlüğünden günlere göre biten / açılan / reddedilen / iptal maddeler; en yeni gün başta. Yan etkisiz."""
+    alan = {"bitti": "biten", "otomatik_bitti": "biten", "ekle": "acilan", "bitti_reddi": "reddedilen", "iptal": "iptal"}
+    gunler: dict[str, dict[str, list[dict[str, Any]]]] = {}
+    for x in olaylar:
+        a = alan.get(str(x.get("olay")))
+        z = str(x.get("zaman") or "")[:10]
+        if not a or not z or not x.get("id"):
+            continue
+        g = gunler.setdefault(z, {"biten": [], "acilan": [], "reddedilen": [], "iptal": []})
+        kayit = _kod(h, str(x["id"]))
+        if a in ("reddedilen", "iptal"):
+            kayit = {**kayit, "neden": str(x.get("neden") or "")}
+        if all(e["kod"] != kayit["kod"] for e in g[a]):
+            g[a].append(kayit)
+    return [{"gun": d, **gunler[d]} for d in sorted(gunler, reverse=True)[:GUN_EN_COK]]
+
+
+def _saglik(olaylar: list[dict[str, Any]]) -> dict[str, Any]:
+    """Son başarılı test / lint / tip: `yh bitti` doğrulama kaydından (Tarif ile aynı eşleme); yan etkisiz."""
+    from .katman import EYLEM_ESLEME
+    from .metin import sade
+
+    sonuc: dict[str, Any] = {}
+    for k in olaylar:
+        if k.get("olay") != "bitti":
+            continue
+        for komut in k.get("komutlar") or []:
+            ad = next((e for d, e in EYLEM_ESLEME if re.search(d, sade(komut))), "dogrulama")
+            if ad not in ("test", "lint", "tip"):
+                continue
+            sayi = next((x.get("sayi") for x in k.get("sonuclar") or [] if x.get("komut") == komut), None)
+            sonuc[ad] = {"komut": komut, "son": str(k.get("zaman", "")), "sayi": sayi}
+    return sonuc
 
 
 def pano(ayar: Ayar, h: Harita, otomatik: bool = False) -> dict[str, Any]:
@@ -147,7 +340,7 @@ def pano(ayar: Ayar, h: Harita, otomatik: bool = False) -> dict[str, Any]:
     return {
         "kaldigimiz_yer": _kaldik(h, son_m, son, otomatik),
         "simdi": {**_madde(h, m), "yapiliyor": m.kutu == "/"} if m else None,
-        "son_devir": _son_devir(ayar, olaylar),
+        "son_devir": _son_devir(ayar, olaylar, h, otomatik),
         "commitlenmemis": _commitlenmemis(ayar, h, degisen, sahibi),
         "siradaki": [_madde(h, x) for x in sirala(h, otomatik) if x.kutu != "/"][:SIRADAKI],
         "kisiden": _kisiden(h, otomatik),
@@ -155,8 +348,81 @@ def pano(ayar: Ayar, h: Harita, otomatik: bool = False) -> dict[str, Any]:
     }
 
 
+def ayrinti(ayar: Ayar, h: Harita, kararlar: list[dict[str, Any]], dersler: list[dict[str, Any]]) -> dict[str, Any]:
+    """Madde başına ayrıntı (MOT-HRT-1d): kabul, kanıt, bağımlılık, bağlı karar / sorun / ders. Boş alan yazılmaz
+    (veri küçük kalır); hiçbir şey olmayan madde listede yer almaz. Yan etkisiz."""
+    kar: dict[str, list[str]] = {}
+    for k in kararlar:
+        if k["madde"]:
+            kar.setdefault(k["madde"]["id"], []).append(k["id"])
+    sor: dict[str, list[str]] = {}
+    for sid, sn in sorted(h.sorunlar.items()):
+        sor.setdefault(sn.madde.lower(), []).append(sid)
+    der: dict[str, list[str]] = {}
+    for d in dersler:
+        metin = " ".join(str(d.get(a) or "") for a in ("baslik", "belirti", "sebep", "cozum")).lower()
+        for mid in set(KOD_DESEN.findall(metin)):
+            if mid in h.maddeler:
+                der.setdefault(mid, []).append(d["ad"])
+    sonuc: dict[str, Any] = {}
+    for mid, m in h.maddeler.items():
+        a: dict[str, Any] = {}
+        for ad in ("kabul", "kanit", "onay"):
+            if v := m.deger(ad):
+                a[ad] = v[:AYRINTI_METIN]
+        if m.bagimli:
+            a["bagimli"] = list(m.bagimli)
+        for ad, kaynak in (("kararlar", kar), ("sorunlar", sor), ("dersler", der)):
+            if kaynak.get(mid):
+                a[ad] = kaynak[mid]
+        if a:
+            sonuc[m.kod] = a
+    return sonuc
+
+
 def veri(ayar: Ayar, h: Harita, otomatik: bool = False) -> dict[str, Any]:
-    return {"bicim": VERI_BICIMI, "proje": ayar.ad, "uretildi": olay.simdi(), "pano": pano(ayar, h, otomatik)}
+    # Harita bu çağrıda değişmez: kilometre bilgisi (her sıra / kapı sorgusunda baştan hesaplanır) bir kez hesaplanır.
+    bilgi = h.kilometre_bilgi()
+    h.kilometre_bilgi = lambda: bilgi  # type: ignore[method-assign]
+    try:
+        return _veri(ayar, h, otomatik)
+    finally:
+        del h.kilometre_bilgi
+
+
+def yol_listesi(h: Harita) -> list[dict[str, Any]]:
+    """Yol çizimi (MOT-HRT-2b, 6): dosya sırasıyla düz madde listesi; `ust` üst maddenin kodu (yoksa boş),
+    `alan` yan dal, `ana` ana dal, `sade` düz etiket. Ağaç tarafta kurulur; veri küçük kalır."""
+    return [
+        {
+            "kod": m.kod,
+            "baslik": m.baslik,
+            "durum": h.etkin(m),
+            "ust": m.ust.kod if m.ust else "",
+            "alan": m.alan.baslik,
+            "ana": h.kategori_adi(m.alan),  # metro: ana dal (MOT-HRT-6)
+            "sade": (m.deger("sade") or "").strip(),  # düz Türkçe etiket; boşsa tarafta başlık temizlenir
+        }
+        for m in h.maddeler.values()
+    ]
+
+
+def _veri(ayar: Ayar, h: Harita, otomatik: bool) -> dict[str, Any]:
+    olaylar = olay.oku(ayar.durum_dizini)
+    sor = sorunlar(ayar, h, olaylar)
+    kar = karar_listesi(ayar, h)
+    return {
+        "bicim": VERI_BICIMI,
+        "proje": ayar.ad,
+        "uretildi": olay.simdi(),
+        "pano": pano(ayar, h, otomatik),
+        "yol": yol_listesi(h),
+        "saglik": _saglik(olaylar),
+        "sorunlar": sor,
+        "kararlar": kar,
+        "zaman": zaman_cizelgesi(h, olaylar),
+        "ayrinti": ayrinti(ayar, h, kar, sor["dersler"]),
+    }
 
 
 def yaz(ayar: Ayar, h: Harita, otomatik: bool = False) -> Path | None:

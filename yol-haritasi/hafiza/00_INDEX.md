@@ -18,3 +18,6 @@
 - [[Başka projede kos paket kökü ve önbellek yazımı]] — Alt ajan orkestratör deposunda başlar; kos kaydet her maddeye 'yazma sınırı aşıl
 - [[Yeni .claudeagents tipi açık oturumda yüklenmez]] — Agent subagent_type yh-isci: Agent type 'yh-isci' not found (dosya yazıldıktan h
 - [[İptal maddesi kaldığımız yerde açık iş sanıldı]] — Oturum açılışı 'Son iş: X — KAPANMADI, Sıradaki adım: X' dedi; X [-] iptaldi
+- [[Sorgu motoru yanlış kanıt ve sahte yerine üretiyordu]] — sorgula tara kanıt satırı maddenin bir üstünü gösteriyor; E geçişi 'VS Code' ve 
+- [[Testler gerçek tarayıcı açıyordu]] — Test koşusu sırasında Edge'de file:///…/Temp/yh-örnek-*/proje kökü/yol-haritasi/
+- [[Harita tasarımı tarayıcıya göre yapıldı, hedef VS Code eklen]] — Metro örneği sabit lacivert renk, satır içi betik ve geniş ekranla tasarlandı; k
