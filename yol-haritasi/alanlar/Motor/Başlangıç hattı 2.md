@@ -53,8 +53,9 @@ Amaç: Fikirden soy ağacına: kod yazılmadan önceki her adım sırayla sorula
 - [x] **8** amac_sorgusu soru + cevabı birleştirir: benzer kartı Amaç ve tasarım istemi okunaksız; yalnız cevaplar, ilki amaç [id:: mot-bas-8] ^mot-bas-8
   - bulundu:: mot-bas-1j
   - kanit:: test 322/322 (unittest discover; yeni test_amac_sorgusu_yalniz_cevaplar_ilki_amac); ruff + mypy temiz; dosya: motor/yolharitasi/hat.py
-- [ ] **9** bitti [ ] iken yalnız plan kapısını denetler: kisi:: (karar / el) maddesi onaysız kapanır; kapı türüne göre karar [id:: mot-bas-9] ^mot-bas-9
+- [x] **9** bitti [ ] iken yalnız plan kapısını denetler: kisi:: (karar / el) maddesi onaysız kapanır; kapı türüne göre karar [id:: mot-bas-9] ^mot-bas-9
   - bulundu:: mot-bas-1j
+  - kanit:: test 323/323 (unittest discover; yeni test_islem.test_kisi_kapisi_ture_gore_bitti); ruff + mypy temiz; dosya: motor/yolharitasi/islem.py
 - [ ] **13** git.commitlenmemis Türkçe yolu sekizli kaçışla döndürüyor (core.quotePath): yarim / sahipsiz yanlış yol görür [id:: mot-bas-13] ^mot-bas-13
   - dosyalar:: motor/yolharitasi/git.py
   - bulundu:: mot-bas-2a

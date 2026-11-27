@@ -95,6 +95,23 @@ def basla(ayar: Ayar, kimlik: str | None = None, otomatik: bool = False, zorla: 
         return _yukle(ayar).madde(m.id)
 
 
+def kisi_kapisi(m: Madde, turler: list[str]) -> str | None:
+    """`kisi::` maddesi bitti'de türüne göre denetlenir (MOT-BAS-9); `[ ]` da `[/]` da (zorla başlatılmış olabilir).
+
+    - `karar` / `onay` / `§8`: kişinin kararı ya da onayı kayıtlı olmalı (`onay::`); kanıt metni tek başına yetmez.
+    - `el`: işi kişinin eli yapar; `onay::` ya da kişinin beyanı (`kişi: …` kanıtı) yeter, ajanın test / dosya kanıtı yetmez.
+    """
+    kisi = str(m.deger("kisi") or "")
+    if not kisi or onayli(m):
+        return None
+    ayarla = f'kişi onaylayınca yh ayarla {m.kod} onay "kişi <tarih>" --neden "…"'
+    if kisi == "el":
+        if "kişi" in turler:
+            return None
+        return f'kişi:: el, işi kişi yapar; kanıt kişiden gelir (--kanit "kişi: …") ya da {ayarla}'
+    return f"kişi:: {kisi} onaysız kapanmaz (onay:: yok); {ayarla}"
+
+
 def bitti(ayar: Ayar, kimlik: str, kanit: str) -> dict[str, Any]:
     with olay.Kilit(ayar.durum_dizini):
         h = _yukle(ayar)
@@ -123,6 +140,10 @@ def bitti(ayar: Ayar, kimlik: str, kanit: str) -> dict[str, Any]:
         except YhHata as e:
             _olay(ayar, "bitti_reddi", id=m.id, neden=str(e))
             raise
+        kisi_red = kisi_kapisi(m, turler)
+        if kisi_red:
+            _olay(ayar, "bitti_reddi", id=m.id, neden=kisi_red)
+            raise YhHata(f"{m.kod} kapatılamaz: {kisi_red}")
         komutlar = list(m.alanlar.get("dogrulama", []))
         kat = h.not_kategori_kodu(m.alan)
         if kat in ayar.bitti_komut:

@@ -599,6 +599,7 @@ def onay(ayar: Ayar, dugum: str) -> str:
         say[s] += 1
         satirlar.append(f"{x.kod} {s}" + (f" · {x.ipucu}" if s == "at" and x.ipucu else ""))
     ozet = ", ".join(f"{n} {s}" for s, n in say.items())
+    islem._alan(ayar, km.id, "onay", f"kişi {kid} {date.today().isoformat()}")
     islem.bitti(ayar, km.id, f"kişi: {kid} · {ozet}" + ("" if secim else " (hiçbiri: dokunulmadı)"))
     olay.yaz(ayar.durum_dizini, "yarim_ayikla_onay", dugum=dm.id, karar=kid, **say)
     return "\n".join([f"{km.kod} kapandı ({kid}): {ozet}", *(f"- {s}" for s in satirlar[:30]), f"Sıradaki: {SONRAKI}"])

@@ -61,6 +61,32 @@ class BaslaBittiTesti(KasaTesti):
         with self.assertRaisesRegex(YhHata, "üst madde"):
             islem.bitti(self.ayar, "ui-ajn-2", "test 1/1")
 
+    def test_kisi_kapisi_ture_gore_bitti(self) -> None:
+        """MOT-BAS-9: `kisi::` maddesi onaysız kapanmaz; `[ ]` da `[/]` da; el kişinin beyanıyla, karar onayla."""
+        with self.assertRaisesRegex(YhHata, "kişi:: el"):
+            islem.bitti(self.ayar, "be-ses-5", "test 3/3")
+        self.assertEqual(self.harita().madde("be-ses-5").kutu, " ")
+        self.assertEqual(olay.oku(self.ayar.durum_dizini)[-1]["olay"], "bitti_reddi")
+        islem.bitti(self.ayar, "be-ses-5", "kişi: kabloyu taktım")
+        self.assertEqual(self.harita().madde("be-ses-5").kutu, "x")
+        yol = "alanlar/UI-UX/Ajanlar ekranı.md"
+        satir = "- [ ] **2b** Ayrıntıda geçmiş listesi [id:: ui-ajn-2b] ^ui-ajn-2b"
+        for tur in ("karar", "§8", "onay"):
+            with self.subTest(tur=tur):
+                self.not_yaz(yol, self.not_metni(yol).replace(satir, f"{satir}\n    - kisi:: {tur}"))
+                for kanit in ("test 5/5", "kişi: oldu"):
+                    with self.assertRaisesRegex(YhHata, f"kişi:: {tur} onaysız"):
+                        islem.bitti(self.ayar, "ui-ajn-2b", kanit)
+                self.not_yaz(yol, self.not_metni(yol).replace(f"\n    - kisi:: {tur}", ""))
+        self.not_yaz(yol, self.not_metni(yol).replace(satir, f"{satir}\n    - kisi:: karar"))
+        islem.basla(self.ayar, "ui-ajn-2b", zorla=True)
+        with self.assertRaisesRegex(YhHata, "onaysız"):
+            islem.bitti(self.ayar, "ui-ajn-2b", "test 5/5")
+        self.assertEqual(self.harita().madde("ui-ajn-2b").kutu, "/")
+        islem._alan(self.ayar, "ui-ajn-2b", "onay", "kişi K-0001 2026-11-27")
+        islem.bitti(self.ayar, "ui-ajn-2b", "test 5/5")
+        self.assertEqual(self.harita().madde("ui-ajn-2b").kutu, "x")
+
     @unittest.skipIf(shutil.which("git") is None, "git yok")
     def test_commit_kaniti_git_ile_dogrulanir(self) -> None:
         def git(*a: str) -> str:

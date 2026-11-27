@@ -3,12 +3,12 @@
 Kod üretir; asıl kaynak alan notları. Kişinin notu bloğun dışına.
 
 <!-- yh:roadmap -->
-**%67 bitti** (123 / 181) · bitiş ~1 gün
+**%68 bitti** (124 / 182) · bitiş ~1 gün
 
 ▶ **Şimdi:** [[Herkese açık sürüm#^yay-her-1d|YAY-HER-1d Gizlilik denetimi: yayın paketinde proje adı, kişisel yol, e-posta, kullanıcı adı yok; denetim testi yayından önce çalışır]] · Yayın › Herkese açık sürüm › 1 › 1d
 **Sıradaki:** 2. [[Herkese açık sürüm#^yay-her-1e|YAY-HER-1e]] · 3. [[Herkese açık sürüm#^yay-her-1g|YAY-HER-1g]] · 4. [[Herkese açık sürüm#^yay-her-1h|YAY-HER-1h]]
 **Bekleyen sorular (2):** [[Çekirdek#^mot-cek-3|MOT-CEK-3]] · [[Çekirdek#^mot-cek-8|MOT-CEK-8]]
-**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (132 bitti kaydı, 14 gün)
+**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (133 bitti kaydı, 14 gün)
 
 ```mermaid
 flowchart TD
@@ -45,15 +45,17 @@ flowchart TD
   - ~~[[Başlangıç hattı 2#^mot-bas-6|6 hat skill: tek ortak sözcük (text, notes) ilgisiz skill'leri 0.33 ile eşler; İngilizce dur sözcüğü ve en az 2 kök eşiği]]~~
   - ~~[[Başlangıç hattı 2#^mot-bas-7|7 hat alan notu yeni projede hemen 8 KB sınırını aşar (dogrula uyarısı); hat maddeleri ayrı nota ya da kısa alanlar]]~~
   - ~~[[Başlangıç hattı 2#^mot-bas-8|8 amac_sorgusu soru + cevabı birleştirir: benzer kartı Amaç ve tasarım istemi okunaksız; yalnız cevaplar, ilki amaç]]~~
-  - ★ [[Başlangıç hattı 2#^mot-bas-9|9 bitti [ ] iken yalnız plan kapısını denetler: kisi:: (karar / el) maddesi onaysız kapanır; kapı türüne göre karar]] · sıra 7
-  - ★ [[Başlangıç hattı 2#^mot-bas-13|13 git.commitlenmemis Türkçe yolu sekizli kaçışla döndürüyor (core.quotePath): yarim / sahipsiz yanlış yol görür]] · sıra 8
-  - ★ [[Başlangıç hattı 2#^mot-bas-14|14 Sapma: JOURNAL / günlük olay satırları istek sayılmasın (quest3_kask'ta 64 yanlış 'iz yok')]] · sıra 9
-  - ★ [[Başlangıç hattı 2#^mot-bas-15|15 Kurulum şablonu 3B / donanım projesine uysun: kategoriler yazılım (UI / Backend), src dalı UI-SRC'ye düşüyor]] · sıra 10
-  - ★ [[Başlangıç hattı 2#^mot-bas-16|16 Ağaç: tek büyük src/ dalı (175 dosya) alt klasörlerine (ironman/, k16/, k17/ sürüm dalları) bölünsün]] · sıra 11
+  - ~~[[Başlangıç hattı 2#^mot-bas-9|9 bitti [ ] iken yalnız plan kapısını denetler: kisi:: (karar / el) maddesi onaysız kapanır; kapı türüne göre karar]]~~
+  - ★ [[Başlangıç hattı 2#^mot-bas-13|13 git.commitlenmemis Türkçe yolu sekizli kaçışla döndürüyor (core.quotePath): yarim / sahipsiz yanlış yol görür]] · sıra 7
+  - ★ [[Başlangıç hattı 2#^mot-bas-14|14 Sapma: JOURNAL / günlük olay satırları istek sayılmasın (quest3_kask'ta 64 yanlış 'iz yok')]] · sıra 8
+  - ★ [[Başlangıç hattı 2#^mot-bas-15|15 Kurulum şablonu 3B / donanım projesine uysun: kategoriler yazılım (UI / Backend), src dalı UI-SRC'ye düşüyor]] · sıra 9
+  - ★ [[Başlangıç hattı 2#^mot-bas-16|16 Ağaç: tek büyük src/ dalı (175 dosya) alt klasörlerine (ironman/, k16/, k17/ sürüm dalları) bölünsün]] · sıra 10
 - -- **[[Başlangıç hattı 3|Başlangıç hattı (3. parça)]]**
   - ~~[[Başlangıç hattı 3#^mot-bas-10|10 Yarım projede mimari denetim: amaç ↔ mimari, backend, dosya yapısı; düzeltme maddeye, büyük değişiklik kişiye (F-0006)]]~~
-  - ★ [[Başlangıç hattı 3#^mot-bas-11|11 Birden çok açık hat: aşama komutları (dallar / maddeler / kapanis) ilk açık hattı seçer; iki kısa hat aynı anda açıkken hat seçimi (--hat <ID>)]] · sıra 12
-  - ★ [[Başlangıç hattı 3#^mot-bas-12|12 yh kapsam: ice:: yarim:… / denetim:… anahtarlı maddeler [[ice]] kaynağı olmadığı için 'kaynakta yok (kapandı)' sayılıyor; kaynagi_kapanan yalnız [[ice]] birim anahtarlarına baksın]] · sıra 13
+  - ★ [[Başlangıç hattı 3#^mot-bas-11|11 Birden çok açık hat: aşama komutları (dallar / maddeler / kapanis) ilk açık hattı seçer; iki kısa hat aynı anda açıkken hat seçimi (--hat <ID>)]] · sıra 11
+  - ★ [[Başlangıç hattı 3#^mot-bas-12|12 yh kapsam: ice:: yarim:… / denetim:… anahtarlı maddeler [[ice]] kaynağı olmadığı için 'kaynakta yok (kapandı)' sayılıyor; kaynagi_kapanan yalnız [[ice]] birim anahtarlarına baksın]] · sıra 12
+- **[[Başlangıç hattı 4|Başlangıç hattı (4. parça)]]**
+  - ★ [[Başlangıç hattı 4#^mot-bas-17|17 bitti [ ] iken korunan yol kapısı denetlenmez: dosyalar:: korunan yoldaki madde onaysız kapanır]] · sıra 13
 - -- **[[Beyin ve devir|Beyin ve devir]]**
   - ~~[[Beyin ve devir#^mot-bey-1|1 Y2 Beyin + devir + dosya + fikir hattı]]~~
   - ~~[[Beyin ve devir#^mot-bey-2|2 Ürün hafızası: dersler depo içinde, BEYİN isteğe bağlı (F-0002)]]~~

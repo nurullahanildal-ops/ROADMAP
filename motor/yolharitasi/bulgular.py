@@ -386,6 +386,7 @@ def onay(ayar: Ayar, dugum: str) -> str:
             islem._alan(ayar, m.id, "onay", f"kişi {kid} {bugun}")
         else:
             islem.iptal(ayar, m.id, f"kişi {kid}: büyük değişiklik sıraya girmedi")
+    islem._alan(ayar, km.id, "onay", f"kişi {kid} {bugun}")
     islem.bitti(ayar, km.id, f"kişi: {kid} · {len(secilen)} onay, {len(liste) - len(secilen)} iptal")
     olay.yaz(ayar.durum_dizini, "yarim_bulgular_onay", dugum=dm.id, karar=kid, onay=len(secilen), iptal=len(liste) - len(secilen))
     onaylar = ", ".join(sorted(secilen)) or "—"

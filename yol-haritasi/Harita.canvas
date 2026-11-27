@@ -3,7 +3,7 @@
   {
    "id": "roadmap",
    "type": "file",
-   "x": 2700,
+   "x": 2925,
    "y": 0,
    "width": 260,
    "height": 60,
@@ -12,7 +12,7 @@
   {
    "id": "k0",
    "type": "file",
-   "x": 1500,
+   "x": 1650,
    "y": 180,
    "width": 260,
    "height": 60,
@@ -56,8 +56,7 @@
    "y": 360,
    "width": 260,
    "height": 60,
-   "file": "yol-haritasi/alanlar/Motor/Beyin ve devir.md",
-   "color": "3"
+   "file": "yol-haritasi/alanlar/Motor/Başlangıç hattı 4.md"
   },
   {
    "id": "k0a4",
@@ -66,7 +65,7 @@
    "y": 360,
    "width": 260,
    "height": 60,
-   "file": "yol-haritasi/alanlar/Motor/Bilgi katmanı ve görünüm.md",
+   "file": "yol-haritasi/alanlar/Motor/Beyin ve devir.md",
    "color": "3"
   },
   {
@@ -76,7 +75,7 @@
    "y": 360,
    "width": 260,
    "height": 60,
-   "file": "yol-haritasi/alanlar/Motor/Plan yürütücü.md",
+   "file": "yol-haritasi/alanlar/Motor/Bilgi katmanı ve görünüm.md",
    "color": "3"
   },
   {
@@ -86,7 +85,7 @@
    "y": 360,
    "width": 260,
    "height": 60,
-   "file": "yol-haritasi/alanlar/Motor/Plan yürütücü 2.md",
+   "file": "yol-haritasi/alanlar/Motor/Plan yürütücü.md",
    "color": "3"
   },
   {
@@ -96,7 +95,7 @@
    "y": 360,
    "width": 260,
    "height": 60,
-   "file": "yol-haritasi/alanlar/Motor/Plan yürütücü 3.md",
+   "file": "yol-haritasi/alanlar/Motor/Plan yürütücü 2.md",
    "color": "3"
   },
   {
@@ -106,8 +105,8 @@
    "y": 360,
    "width": 260,
    "height": 60,
-   "file": "yol-haritasi/alanlar/Motor/Plan yürütücü 4.md",
-   "color": "4"
+   "file": "yol-haritasi/alanlar/Motor/Plan yürütücü 3.md",
+   "color": "3"
   },
   {
    "id": "k0a9",
@@ -116,13 +115,23 @@
    "y": 360,
    "width": 260,
    "height": 60,
-   "file": "yol-haritasi/alanlar/Motor/Sorgu.md",
-   "color": "3"
+   "file": "yol-haritasi/alanlar/Motor/Plan yürütücü 4.md",
+   "color": "4"
   },
   {
    "id": "k0a10",
    "type": "file",
    "x": 3000,
+   "y": 360,
+   "width": 260,
+   "height": 60,
+   "file": "yol-haritasi/alanlar/Motor/Sorgu.md",
+   "color": "3"
+  },
+  {
+   "id": "k0a11",
+   "type": "file",
+   "x": 3300,
    "y": 360,
    "width": 260,
    "height": 60,
@@ -132,7 +141,7 @@
   {
    "id": "k1",
    "type": "file",
-   "x": 3300,
+   "x": 3600,
    "y": 180,
    "width": 260,
    "height": 60,
@@ -142,7 +151,7 @@
   {
    "id": "k1a0",
    "type": "file",
-   "x": 3300,
+   "x": 3600,
    "y": 360,
    "width": 260,
    "height": 60,
@@ -152,7 +161,7 @@
   {
    "id": "k2",
    "type": "file",
-   "x": 3900,
+   "x": 4200,
    "y": 180,
    "width": 260,
    "height": 60,
@@ -162,7 +171,7 @@
   {
    "id": "k2a0",
    "type": "file",
-   "x": 3600,
+   "x": 3900,
    "y": 360,
    "width": 260,
    "height": 60,
@@ -172,7 +181,7 @@
   {
    "id": "k2a1",
    "type": "file",
-   "x": 3900,
+   "x": 4200,
    "y": 360,
    "width": 260,
    "height": 60,
@@ -182,7 +191,7 @@
   {
    "id": "k2a2",
    "type": "file",
-   "x": 4200,
+   "x": 4500,
    "y": 360,
    "width": 260,
    "height": 60,
@@ -290,6 +299,13 @@
    "toSide": "top"
   },
   {
+   "id": "e-k0-k0a11",
+   "fromNode": "k0",
+   "fromSide": "bottom",
+   "toNode": "k0a11",
+   "toSide": "top"
+  },
+  {
    "id": "e-k1-k1a0",
    "fromNode": "k1",
    "fromSide": "bottom",
@@ -318,19 +334,19 @@
    "toSide": "top"
   },
   {
-   "id": "b-k0a0-k0a3",
+   "id": "b-k0a0-k0a1",
    "fromNode": "k0a0",
    "fromSide": "right",
-   "toNode": "k0a3",
+   "toNode": "k0a1",
    "toSide": "left",
    "label": "bekler",
    "color": "#888888"
   },
   {
-   "id": "b-k0a0-k0a1",
+   "id": "b-k0a0-k0a4",
    "fromNode": "k0a0",
    "fromSide": "right",
-   "toNode": "k0a1",
+   "toNode": "k0a4",
    "toSide": "left",
    "label": "bekler",
    "color": "#888888"
@@ -354,17 +370,8 @@
    "color": "#888888"
   },
   {
-   "id": "b-k0a2-k0a9",
+   "id": "b-k0a2-k0a10",
    "fromNode": "k0a2",
-   "fromSide": "right",
-   "toNode": "k0a9",
-   "toSide": "left",
-   "label": "bekler",
-   "color": "#888888"
-  },
-  {
-   "id": "b-k0a3-k0a10",
-   "fromNode": "k0a3",
    "fromSide": "right",
    "toNode": "k0a10",
    "toSide": "left",
@@ -372,28 +379,37 @@
    "color": "#888888"
   },
   {
-   "id": "b-k0a4-k0a3",
+   "id": "b-k0a4-k0a11",
    "fromNode": "k0a4",
    "fromSide": "right",
-   "toNode": "k0a3",
+   "toNode": "k0a11",
    "toSide": "left",
    "label": "bekler",
    "color": "#888888"
   },
   {
-   "id": "b-k0a4-k0a7",
-   "fromNode": "k0a4",
-   "fromSide": "right",
-   "toNode": "k0a7",
-   "toSide": "left",
-   "label": "bekler",
-   "color": "#888888"
-  },
-  {
-   "id": "b-k1a0-k0a4",
-   "fromNode": "k1a0",
+   "id": "b-k0a5-k0a4",
+   "fromNode": "k0a5",
    "fromSide": "right",
    "toNode": "k0a4",
+   "toSide": "left",
+   "label": "bekler",
+   "color": "#888888"
+  },
+  {
+   "id": "b-k0a5-k0a8",
+   "fromNode": "k0a5",
+   "fromSide": "right",
+   "toNode": "k0a8",
+   "toSide": "left",
+   "label": "bekler",
+   "color": "#888888"
+  },
+  {
+   "id": "b-k1a0-k0a5",
+   "fromNode": "k1a0",
+   "fromSide": "right",
+   "toNode": "k0a5",
    "toSide": "left",
    "label": "bekler",
    "color": "#888888"
