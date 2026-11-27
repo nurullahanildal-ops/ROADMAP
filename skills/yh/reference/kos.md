@@ -74,6 +74,8 @@ kalmaz (her oturum taze). `TEKRAR`da model / efor `kaydet` çıktısındaki değ
   (taban → kaydet), mesajda madde adı + kanıt. Madde öncesi kirli dosya girmez; aynı dosyada önceden değişiklik varsa dosya
   bütün girer. Push yok. Rapor dal adını ve commit listesini verir; kişi sabah inceleyip birleştirir. Kapatma:
   `[kos] gece_dali = false`. Ana dalda commit yine kişiye sorulur.
+- Telefon bildirimi (MOT-KOS-20e): `[kos] ntfy_konu = "…"` yazılırsa `kos sur` durunca ve soru açılınca konuya kısa ileti gider
+  (`ntfy_sunucu` varsayılan https://ntfy.sh). Konu yoksa sessiz; ağ hatası sürücüyü bozmaz. Konuyu yazmak ağ onayıdır. Test: `bildir=` sahte gönderici.
 - Sınır: `kos sur` gerçek claude çağırır (ağ + maliyet); kişi başlatır.
 
 ## context-mode kancası ve alt ajan istemi (MOT-KOS-28)

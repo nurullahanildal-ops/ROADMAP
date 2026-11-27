@@ -1272,6 +1272,48 @@ def sur(ayar: Ayar, *args: Any, **kw: Any) -> str:
             return _sur(ayar, *args, **kw)
 
 
+def ntfy_konu(ayar: Ayar) -> str:
+    """`[kos] ntfy_konu`: boşsa telefon bildirimi kapalı (ağ yalnız kişi konuyu yazınca açılır, MOT-KOS-20e)."""
+    return str(ayar.ham.get("kos", {}).get("ntfy_konu", "") or "").strip()
+
+
+def ntfy_gonder(ayar: Ayar, baslik: str, metin: str) -> bool:
+    """Konuya kısa ileti gönderir (`[kos] ntfy_sunucu`, varsayılan https://ntfy.sh). Konu yoksa sessiz, hata sessiz."""
+    konu = ntfy_konu(ayar)
+    if not konu:
+        return False
+    sunucu = str(ayar.ham.get("kos", {}).get("ntfy_sunucu", "https://ntfy.sh")).rstrip("/")
+    try:
+        import urllib.parse
+        import urllib.request
+
+        if urllib.parse.urlparse(sunucu).scheme not in ("http", "https"):
+            return False
+        istek = urllib.request.Request(  # noqa: S310
+            f"{sunucu}/{urllib.parse.quote(konu)}",
+            data=metin.encode("utf-8"),
+            headers={"Title": baslik.encode("utf-8").decode("latin-1", "ignore") or "yh"},
+            method="POST",
+        )
+        with urllib.request.urlopen(istek, timeout=10):  # noqa: S310
+            pass
+        return True
+    except Exception:  # noqa: BLE001
+        return False
+
+
+def _bildir(ayar: Ayar, gonder: Callable[[str, str], object] | None, baslik: str, metin: str) -> None:
+    """Bildirimi gönderir; konu yoksa (gerçek gönderici) sessiz, hata sürücüyü bozmaz. `gonder` testte sahte."""
+    try:
+        if gonder is not None:
+            if ntfy_konu(ayar):
+                gonder(baslik, metin[:200])
+        else:
+            ntfy_gonder(ayar, baslik, metin[:200])
+    except Exception:  # noqa: BLE001
+        pass
+
+
 _ES_CONTINUOUS = 0x80000000
 _ES_SYSTEM_REQUIRED = 0x00000001
 
@@ -1334,6 +1376,7 @@ def _sur(
     dal_ac: bool = True,
     iz: Callable[[], str] = kod_izi,
     baslat: Callable[[list[str], Path], int] | None = None,
+    bildir: Callable[[str, str], object] | None = None,
 ) -> str:
     """Gece sürücüsü: sonraki -> claude -p -> kaydet döngüsü. Dönüş `DUR <neden>`; neden olaya da yazılır.
     `dal_ac`: iş gece dalında yürür, her TAMAM madde tek commit (MOT-KOS-13, K-0036); push yok."""
@@ -1396,6 +1439,7 @@ def _sur(
             tekrar[m.id] = (tm.group(1), tm.group(2))
         if k.startswith("DUR"):
             if Harita.yukle(ayar).madde(m.id).kutu == "?":
+                _bildir(ayar, bildir, "yh: soru açıldı", f"{m.kod}: {k[:150]}")
                 continue  # soru: madde [?] kalır, zincir başka hazır maddeyle sürer (MOT-KOS-19)
             sonuc = k
             break
@@ -1406,6 +1450,7 @@ def _sur(
     olay.yaz(ayar.durum_dizini, "kos_sur_bitti", neden=sonuc)
     canli_bitir(ayar)
     rapor_yaz(ayar, baslangic, sonuc)
+    _bildir(ayar, bildir, "yh: kos sur durdu", sonuc)
     return sonuc
 
 

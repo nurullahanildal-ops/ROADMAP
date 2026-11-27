@@ -512,6 +512,42 @@ class KosTesti(KasaTesti):
             raise RuntimeError("tur patladı")
         self.assertEqual(bayraklar, [0x80000001, 0x80000000], "hatada da bırakılır")
 
+    def test_bildirim_konu_yoksa_sessiz_varsa_durunca_gider(self) -> None:
+        ayar = self.ayar
+        gelen: list[tuple[str, str]] = []
+        kos.sur(ayar, calistir=lambda *a: (0, "durum: kapanmadı"), azami=1, bildir=lambda b, m: gelen.append((b, m)))
+        self.assertEqual(gelen, [], "ntfy_konu yok: sessiz")
+        self.assertFalse(kos.ntfy_gonder(ayar, "b", "m"), "konu yok: ağa çıkılmaz")
+        ayar.ham.setdefault("kos", {})["ntfy_konu"] = "yh-deneme"
+        kos.sur(ayar, calistir=lambda *a: (0, "durum: kapanmadı"), azami=1, bildir=lambda b, m: gelen.append((b, m)))
+        self.assertEqual(len(gelen), 1, gelen)
+        self.assertIn("durdu", gelen[0][0])
+        self.assertTrue(gelen[0][1].startswith("DUR"), gelen)
+
+    def test_bildirim_gonderici_hatasi_surucuyu_bozmaz(self) -> None:
+        ayar = self.ayar
+        ayar.ham.setdefault("kos", {})["ntfy_konu"] = "yh-deneme"
+
+        def patlak(b: str, m: str) -> None:
+            raise OSError("ağ yok")
+
+        d = kos.sur(ayar, calistir=lambda *a: (0, "durum: kapanmadı"), azami=1, bildir=patlak)
+        self.assertTrue(d.startswith("DUR"), d)
+
+    def test_bildirim_soru_acilinca_gider(self) -> None:
+        from yolharitasi.suzgec import suz
+
+        ayar = self.ayar
+        ayar.ham.setdefault("kos", {})["ntfy_konu"] = "yh-deneme"
+        gelen: list[tuple[str, str]] = []
+
+        def soran(_a: object, istem: str, model: str, efor: str) -> tuple[int, str]:
+            suz(self.ayar, "Çıktı biçimi ne olsun?", self.kod(self.bir), ["json", "metin"], "json", geri_donussuz=True)
+            return 0, "durum: soru"
+
+        kos.sur(ayar, calistir=soran, azami=1, dal_ac=False, bildir=lambda b, m: gelen.append((b, m)))
+        self.assertTrue(any("soru" in b for b, _ in gelen), gelen)
+
     def test_sur_uyku_engelini_sarar(self) -> None:
         bayraklar: list[int] = []
         def sahte(b: int) -> int:

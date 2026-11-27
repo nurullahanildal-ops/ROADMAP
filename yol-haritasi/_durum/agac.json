@@ -338,7 +338,7 @@
  "sunum": {
   "proje": {
    "ad": "yol-haritasi",
-   "biten": 180,
+   "biten": 181,
    "toplam": 214,
    "yuzde": 84
   },
@@ -2652,9 +2652,9 @@
       "kod": "MOT-KOS",
       "ad": "Plan yürütücü 3",
       "not": "Plan yürütücü 3.md",
-      "biten": 7,
+      "biten": 8,
       "toplam": 15,
-      "yuzde": 46,
+      "yuzde": 53,
       "simdi": false,
       "maddeler": [
        {
@@ -2668,9 +2668,9 @@
         "kilometre": "",
         "bagimli": [],
         "simdi": false,
-        "biten": 4,
+        "biten": 5,
         "toplam": 7,
-        "yuzde": 57,
+        "yuzde": 71,
         "alt": [
          {
           "kod": "MOT-KOS-20a",
@@ -2742,14 +2742,14 @@
           "numara": "20e",
           "baslik": "Telefon bildirimi: kos sur durunca ve soru açılınca ntfy konusuna kısa ileti; konu [kos] ntfy_konu, yoksa sessiz; ağ kişi onayıyla (test: sahte gönderici)",
           "sade": "",
-          "durum": "bekliyor",
+          "durum": "bitti",
           "havuz": false,
           "kilometre": "",
           "bagimli": [],
           "simdi": false,
-          "biten": 0,
+          "biten": 1,
           "toplam": 1,
-          "yuzde": 0,
+          "yuzde": 100,
           "alt": []
          },
          {
@@ -4520,7 +4520,7 @@
       ]
      }
     ],
-    "biten": 180,
+    "biten": 181,
     "toplam": 214,
     "yuzde": 84,
     "simdi": true

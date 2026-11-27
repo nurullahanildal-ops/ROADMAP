@@ -21,8 +21,9 @@ Amaç: Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar dur
   - [x] **20d** Uyku engeli: kos sur çalışırken Windows sistem uykusu SetThreadExecutionState ile engellenir, bitince bırakılır (test: sahte çağrı) [id:: mot-kos-20d] ^mot-kos-20d
     - kaynak:: [[F-0005 Kesintisiz kos bağlam devri sağlam, sürücü kendini]]
     - kanit:: kos.uyku_engeli: SetThreadExecutionState(CONTINUOUS|SYSTEM_REQUIRED) sur başında, finally'de bırakılır; 2 yeni test (sahte çağrı, hatada bırakma); 439 test OK, ruff+mypy temiz
-  - [ ] **20e** Telefon bildirimi: kos sur durunca ve soru açılınca ntfy konusuna kısa ileti; konu [kos] ntfy_konu, yoksa sessiz; ağ kişi onayıyla (test: sahte gönderici) [id:: mot-kos-20e] ^mot-kos-20e
+  - [x] **20e** Telefon bildirimi: kos sur durunca ve soru açılınca ntfy konusuna kısa ileti; konu [kos] ntfy_konu, yoksa sessiz; ağ kişi onayıyla (test: sahte gönderici) [id:: mot-kos-20e] ^mot-kos-20e
     - kaynak:: [[F-0005 Kesintisiz kos bağlam devri sağlam, sürücü kendini]]
+    - kanit:: kos.py ntfy_konu/ntfy_gonder/_bildir + sur(bildir=); 3 yeni test (sessiz/durunca/soru/hata), 442 test OK, ruff+mypy temiz; gerçek ağ çağrısı yapılmadı
   - [ ] **20f** Hazır madde kalmayınca rapor + dur (K-0033): gece_raporu ilk satırı bekleyen soru sayısı ve ilk soru (test) [id:: mot-kos-20f] ^mot-kos-20f
     - kaynak:: [[F-0005 Kesintisiz kos bağlam devri sağlam, sürücü kendini]]
   - [ ] **20g** Kurulum eski komutu bildirir: kur_kullanici.py kurulu commands/yh*.md depodakinden farklıysa listeler, üstüne yazmaz (test) [id:: mot-kos-20g] ^mot-kos-20g
