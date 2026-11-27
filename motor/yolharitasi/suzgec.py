@@ -68,6 +68,23 @@ def onceki_karar(ayar: Ayar, h: Harita, soru: str, dugum: str = "", konu: str = 
     return en[1]
 
 
+def _soru_denetle(secenekler: list[str], oneri: str) -> None:
+    """Kişiye giden her soru en az 2 seçenek ve bir öneri taşır (MOT-KOS-35b)."""
+    if len(secenekler) < 2:
+        raise YhHata("kişi sorusu en az 2 seçenek taşır: --secenek ... --secenek ... (önerilen önde)")
+    if not oneri:
+        raise YhHata("kişi sorusu öneri taşır: --oneri <seçeneklerden biri>")
+
+
+def tamamla(secenekler: list[str], oneri: str = "") -> tuple[list[str], str]:
+    """Hattın kendi soruları için: seçenek 2'ye, öneri doluya tamamlanır (kişi kendi cevabını yazabilir)."""
+    sec = [s for s in secenekler if s]
+    for ek in ("Kendi cevabımı yazarım", "Şimdilik atla"):
+        if len(sec) < 2 and ek not in sec:
+            sec.append(ek)
+    return sec, (oneri if oneri in sec else sec[0])
+
+
 def suz(
     ayar: Ayar,
     soru: str,
@@ -115,6 +132,7 @@ def suz(
                 olay.yaz(ayar.durum_dizini, "operator_karari", id=kimlik or None, karar=kk.id, tur=tur)
                 return Sonuc("OTONOM", secim, kaynak=kk.id)
         if m is None and konu == "fikir":
+            _soru_denetle(secenekler, oneri)
             # /yh-fikir: henüz madde yok; soru aynı turda kişiye sorulur, cevap `yh karar … --konu fikir` olur
             olay.yaz(ayar.durum_dizini, "soru", id=None, neden="fikir: maddesiz, aynı turda")
             return Sonuc("SOR", soru.strip(), secenekler=secenekler, oneri=oneri)
@@ -122,6 +140,7 @@ def suz(
             raise YhHata("kişiye sorulacak soru bir maddeye bağlanmalı: --dugum <ID> (fikir sorusu: --konu fikir)")
         if m.kutu == "x":
             raise YhHata(f"{m.kod} bitmiş; soru için yeni madde ya da sorun açın")
+        _soru_denetle(secenekler, oneri)
         satirlar = m.alan.satirlar
         kutu_degistir(satirlar, m, "?")
         not_yaz(m.alan.yol, satirlar)
