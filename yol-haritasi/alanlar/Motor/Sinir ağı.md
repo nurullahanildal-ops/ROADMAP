@@ -10,9 +10,10 @@ Amaç: Bir iş bitince bütün notlar ve durum dosyaları senkron; madde, sorun,
 - [ ] **1** Sinir ağı: bir iş bitince bütün notlar ve durum dosyaları senkron, notlar çift yönlü bağlı (F-0010) [id:: mot-ag-1] ^mot-ag-1
   - kaynak:: [[F-0010 Sinir ağı komutlar arası senkron ve notlar arası ç]]
   - oncelik:: P1
-  - [ ] **1a** Yayılım: ag.py bağ tablosu (olay → tüketici), ag.yay her yazma komutundan sonra; DEGISTIREN ve yerimi çağrıları tabloya; tüketici hatası uyarı (test) [id:: mot-ag-1a] ^mot-ag-1a
+  - [x] **1a** Yayılım: ag.py bağ tablosu (olay → tüketici), ag.yay her yazma komutundan sonra; DEGISTIREN ve yerimi çağrıları tabloya; tüketici hatası uyarı (test) [id:: mot-ag-1a] ^mot-ag-1a
     - kaynak:: [[F-0010 Sinir ağı komutlar arası senkron ve notlar arası ç]]
     - oncelik:: P1
+    - kanit:: test: tests/test_ag.py 5 test OK, tüm süit 337 OK; ruff + mypy temiz
   - [ ] **1b** Wikilink alanlar: sorun / karar / bulundu / kaynak değerleri [[…]]; ayrıştırıcı iki biçimi okur; yh yeniden bagla dönüştürür (test) [id:: mot-ag-1b] ^mot-ag-1b
     - kaynak:: [[F-0010 Sinir ağı komutlar arası senkron ve notlar arası ç]]
     - oncelik:: P1

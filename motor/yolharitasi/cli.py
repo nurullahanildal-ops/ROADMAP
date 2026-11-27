@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
-from . import __version__, gorunum, islem, kurulum, yerimi
+from . import __version__, ag, gorunum, islem, kurulum
 from .ayar import Ayar, yukle
 from .dogrula import dogrula
 from .harita import Harita
@@ -344,8 +344,6 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
         print(yeniden.uygula(ayar, a.not_adi))
     elif a.komut == "devir":
         print(devir.kart(ayar, a.baglam, a.model, yaz=not a.yazma))
-        if not a.yazma:
-            yerimi.guncelle(ayar)
     elif a.komut == "yer":
         print(dosya.motor(ayar).yer(a.katman, a.id, a.ek))
     elif a.komut == "yayinla":
@@ -640,29 +638,6 @@ def _fikir(a: argparse.Namespace, ayar: Ayar, fikir: Any) -> int:
     return 0
 
 
-DEGISTIREN = frozenset(
-    {
-        "alan",
-        "ice",
-        "yarim",
-        "ayarla",
-        "basla",
-        "bitti",
-        "iptal",
-        "ekle",
-        "sorun",
-        "kapat",
-        "cevap",
-        "bagla",
-        "oncelik",
-        "yeniden",
-        "uygula",
-        "fikir",
-        "sor",
-    }
-)
-
-
 def calistir(argv: list[str]) -> int:
     a = _ayristirici().parse_args(argv)
     if a.komut == "kanca":
@@ -697,11 +672,9 @@ def calistir(argv: list[str]) -> int:
     ayar = _ayar(a)
     kod = _calistir(a, ayar)
     salt = a.komut == "yarim" and not (a.uygula or a.sor or a.onay)  # yarim göster kipi haritaya yazmaz
-    if a.komut in DEGISTIREN and not salt and ayar.ham.get("gorunum", {}).get("otomatik", True):
-        try:
-            gorunum.uret(ayar)  # Roadmap her durum değişikliğinde yenilenir (§11.1)
-        except YhHata as e:
-            print(f"uyarı: görünüm üretilemedi: {e}", file=sys.stderr)
+    salt = salt or (a.komut == "devir" and a.yazma)  # devir --yazma dosya yazmaz
+    for u in ag.yay(ayar, a.komut, salt=salt):
+        print(u, file=sys.stderr)
     return kod
 
 
@@ -832,19 +805,16 @@ def _calistir(a: argparse.Namespace, ayar: Ayar) -> int:
     elif a.komut == "basla":
         m = islem.basla(ayar, a.id, _otomatik(a), a.zorla)
         print(f"[/] {m.kod} {m.baslik}")
-        yerimi.guncelle(ayar)
     elif a.komut == "bitti":
         r = islem.bitti(ayar, a.id, a.kanit)
         ek = f" · üst: {', '.join(r['ust'])}" if r["ust"] else ""
         ek += f" · sorun kapandı: {', '.join(r['kapanan_sorun'])}" if r.get("kapanan_sorun") else ""
         print(f"[x] {r['id']} · kanıt: {', '.join(r['tur'])} · doğrulama {r['dogrulama']}{ek}")
-        yerimi.guncelle(ayar)
         for u in r.get("uyari", []):
             print(f"uyarı: {u}")
     elif a.komut == "iptal":
         m = islem.iptal(ayar, a.id, a.neden)
         print(f"[-] {m.kod}")
-        yerimi.guncelle(ayar)
     elif a.komut == "ekle":
         alanlar = {x: getattr(a, x) for x in ("kabul", "boyut", "efor", "oncelik", "kisi", "dosyalar", "dogrulama", "kaynak")}
         bag = [b for b in a.bagimli.split(",") if b.strip()]
