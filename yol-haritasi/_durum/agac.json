@@ -138,7 +138,7 @@
    "y": 360,
    "duzey": 2,
    "kod": "",
-   "renk": "3"
+   "renk": "5"
   },
   {
    "id": "k0a12",
@@ -208,7 +208,7 @@
    "y": 360,
    "duzey": 2,
    "kod": "",
-   "renk": "5"
+   "renk": "4"
   },
   {
    "id": "k0a19",
@@ -422,14 +422,14 @@
  "sunum": {
   "proje": {
    "ad": "yol-haritasi",
-   "biten": 236,
+   "biten": 237,
    "toplam": 257,
-   "yuzde": 91
+   "yuzde": 92
   },
   "simdi": {
-   "kod": "MOT-KOS-33",
-   "baslik": "Yazma kancası proje dışına yazmayı da reddediyor (geçici klasör)",
-   "sade": "Gece sürücüsü çalışırken bile projenin dışındaki geçici dosyalara yazılabilmeli",
+   "kod": "MOT-HRT-8a",
+   "baslik": "Plan yürütücü ve sinir ağı maddelerine düz açıklama (MOT-KOS, MOT-AG; ~62 madde)",
+   "sade": "Plan yürütücü ve sinir ağı işlerinin her birine kod bilmeyenin anlayacağı açıklama yazılır",
    "kilometre": ""
   },
   "kilometreler": [],
@@ -2888,7 +2888,7 @@
       "biten": 4,
       "toplam": 9,
       "yuzde": 44,
-      "simdi": false,
+      "simdi": true,
       "maddeler": [
        {
         "kod": "MOT-HRT-6",
@@ -2932,7 +2932,7 @@
         "havuz": false,
         "kilometre": "",
         "bagimli": [],
-        "simdi": false,
+        "simdi": true,
         "biten": 0,
         "toplam": 4,
         "yuzde": 0,
@@ -2947,7 +2947,7 @@
           "havuz": false,
           "kilometre": "",
           "bagimli": [],
-          "simdi": false,
+          "simdi": true,
           "biten": 0,
           "toplam": 1,
           "yuzde": 0,
@@ -4221,10 +4221,10 @@
       "kod": "MOT-KOS",
       "ad": "Plan yürütücü 6",
       "not": "Plan yürütücü 6.md",
-      "biten": 0,
+      "biten": 1,
       "toplam": 1,
-      "yuzde": 0,
-      "simdi": true,
+      "yuzde": 100,
+      "simdi": false,
       "maddeler": [
        {
         "kod": "MOT-KOS-33",
@@ -4232,14 +4232,14 @@
         "numara": "33",
         "baslik": "Yazma kancası proje dışına yazmayı da reddediyor (geçici klasör)",
         "sade": "Gece sürücüsü çalışırken bile projenin dışındaki geçici dosyalara yazılabilmeli",
-        "durum": "bekliyor",
+        "durum": "bitti",
         "havuz": false,
         "kilometre": "",
         "bagimli": [],
-        "simdi": true,
-        "biten": 0,
+        "simdi": false,
+        "biten": 1,
         "toplam": 1,
-        "yuzde": 0,
+        "yuzde": 100,
         "alt": []
        }
       ]
@@ -5544,9 +5544,9 @@
       ]
      }
     ],
-    "biten": 236,
+    "biten": 237,
     "toplam": 257,
-    "yuzde": 91,
+    "yuzde": 92,
     "simdi": true
    }
   ]

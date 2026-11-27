@@ -782,6 +782,22 @@ class KosTesti(KasaTesti):
         self.assertIsNone(kanca.yazma({**girdi, "session_id": "aaaa1111-oturum"}), "zinciri yürüten sohbet geçer")
         self.assertIsNone(kanca.yazma({"cwd": str(self.ev)}), "yh projesi değil: geçer")
 
+    def test_yazma_kancasi_kok_disi_gecer(self) -> None:
+        """MOT-KOS-33: yalnız proje kökü altındaki yol reddedilir; kök dışı (geçici klasör) geçer."""
+        from yolharitasi import kanca
+
+        kos.canli_surucu(self.ayar, 999999)
+        with mock.patch.object(kos, "yasiyor", return_value=True):
+            temel = {"cwd": str(self.kok), "session_id": "bbbb2222-oturum", "tool_name": "Write"}
+            ic = {**temel, "tool_input": {"file_path": str(self.kok / "a" / "x.md")}}
+            r = kanca.yazma(ic)
+            assert r is not None
+            self.assertEqual(r["hookSpecificOutput"]["permissionDecision"], "deny", "kök içi ret")
+            goreli = {**temel, "tool_input": {"file_path": "a/x.md"}}
+            self.assertIsNotNone(kanca.yazma(goreli), "göreli yol kök içi: ret")
+            dis = {**temel, "tool_input": {"file_path": str(self.ev / "gecici.txt")}}
+            self.assertIsNone(kanca.yazma(dis), "kök dışı geçer")
+
     def test_canli_bayatlik(self) -> None:
         self.assertIsNone(kos.canli_bayat(self.ayar), "dosya yok: bayat değil")
         kos.sonraki(self.ayar, saat=lambda: 1000.0)

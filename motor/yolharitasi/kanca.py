@@ -209,6 +209,28 @@ def bitis(girdi: dict[str, Any]) -> dict[str, Any] | None:
     return {"systemMessage": "yh: " + " · ".join(uyari)}
 
 
+def _kok_disi(girdi: dict[str, Any], kok: Path) -> bool:
+    """MOT-KOS-33: yazılan yol proje kökünün DIŞINDAYSA doğru (geçici klasör, scratchpad). Yol yoksa ya da çözülemezse
+    yanlış: eski, sıkı davranış sürer."""
+    ti = girdi.get("tool_input")
+    if not isinstance(ti, dict):
+        return False
+    ham = ti.get("file_path") or ti.get("notebook_path") or ti.get("path")
+    if not ham or not isinstance(ham, str):
+        return False
+    try:
+        yol = Path(ham)
+        if not yol.is_absolute():
+            yol = Path(str(girdi.get("cwd") or Path.cwd())) / yol
+        yol = yol.resolve()
+        yol.relative_to(kok.resolve())
+    except ValueError:
+        return True
+    except OSError:
+        return False
+    return False
+
+
 def yazma(girdi: dict[str, Any]) -> dict[str, Any] | None:
     """PreToolUse (Edit / Write / NotebookEdit), MOT-KOS-31: zincir başka yerde sürerken bu sohbet aynı ağaca yazmasın
     (sürücünün maddesi yazma sınırına takılır, iki hesap aynı işi yapar). Yaşayan sürücü varsa ya da kaydedilmemiş taze
@@ -216,7 +238,7 @@ def yazma(girdi: dict[str, Any]) -> dict[str, Any] | None:
     from . import kos
 
     kok = _kok(girdi)
-    if kok is None or os.environ.get("YH_KOS_SURUCU"):
+    if kok is None or os.environ.get("YH_KOS_SURUCU") or _kok_disi(girdi, kok):
         return None
     ayar = yukle(kok)
     v = kos.canli_oku(ayar)

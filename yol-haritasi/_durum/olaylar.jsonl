@@ -1810,3 +1810,8 @@
 {"zaman": "2026-11-27T23:17:18+03:00", "olay": "basla", "id": "mot-hrt-9", "zorla": null, "oturum": null}
 {"zaman": "2026-11-27T23:19:41+03:00", "olay": "bitti", "id": "mot-hrt-9", "kanit": "test: 624 test OK (tests/test_harita_kenar.py: package.json activitybar+views, sahte vscode ile kenar görünümü yüzde/şu anki iş/senden beklenen/sıradaki 3/Haritayı aç/CSP/tema); ruff temiz", "tur": ["test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
 {"zaman": "2026-11-27T23:19:45+03:00", "olay": "kos_kaydet", "id": "mot-hrt-9", "sonuc": "tamam", "ozet": "durum: bitti", "arac": 15, "token": 348549}
+{"zaman": "2026-11-27T23:19:45+03:00", "olay": "kos_commit", "id": "mot-hrt-9", "sha": "1f79f0c", "dosya": 14}
+{"zaman": "2026-11-27T23:19:45+03:00", "olay": "kos_sur_tur", "id": "mot-hrt-9", "sonuc": "TAMAM"}
+{"zaman": "2026-11-27T23:19:45+03:00", "olay": "basla", "id": "mot-kos-33", "zorla": null, "oturum": null}
+{"zaman": "2026-11-27T23:20:21+03:00", "olay": "bitti", "id": "mot-kos-33", "kanit": "test: tests.test_kos 70/70 OK (yeni test_yazma_kancasi_kok_disi_gecer: kök içi + göreli ret, kök dışı geçer); ruff, mypy temiz; motor/yolharitasi/kanca.py _kok_disi", "tur": ["test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-27T23:20:25+03:00", "olay": "kos_kaydet", "id": "mot-kos-33", "sonuc": "tamam", "ozet": "durum: bitti", "arac": 8, "token": 203833}

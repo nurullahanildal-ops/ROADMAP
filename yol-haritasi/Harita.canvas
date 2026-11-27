@@ -7,7 +7,7 @@
    "y": 0,
    "width": 400,
    "height": 120,
-   "text": "# yol-haritasi\n██████████████████░░ %91\n236 / 257 iş bitti"
+   "text": "# yol-haritasi\n██████████████████░░ %92\n237 / 257 iş bitti"
   },
   {
    "id": "buradasin",
@@ -16,7 +16,7 @@
    "y": 0,
    "width": 400,
    "height": 120,
-   "text": "**Buradasın**\nGece sürücüsü çalışırken bile projenin dışındaki geçici dosyalara yazılabilmeli",
+   "text": "**Buradasın**\nPlan yürütücü ve sinir ağı işlerinin her birine kod bilmeyenin anlayacağı açıklama yazılır",
    "color": "5"
   },
   {
@@ -35,7 +35,7 @@
    "y": 200,
    "width": 320,
    "height": 90,
-   "text": "## Diğer\n█████████░ %91 (236/257)",
+   "text": "## Diğer\n█████████░ %92 (237/257)",
    "color": "5"
   },
   {
@@ -156,7 +156,7 @@
    "width": 320,
    "height": 118,
    "text": "**Harita 3**\n████░░░░░░ %44 (4/9)\nVar olan bütün işlere kod bilmeyenin anlayacağı açıklama ya…",
-   "color": "3"
+   "color": "5"
   },
   {
    "id": "d0a12",
@@ -224,15 +224,15 @@
    "x": 0,
    "y": 2440,
    "width": 320,
-   "height": 118,
-   "text": "**Plan yürütücü 6**\n░░░░░░░░░░ %0 (0/1)\nGece sürücüsü çalışırken bile projenin dışındaki geçici dos…",
-   "color": "5"
+   "height": 92,
+   "text": "**Plan yürütücü 6**\n██████████ %100 (1/1)",
+   "color": "4"
   },
   {
    "id": "d0a19",
    "type": "text",
    "x": 0,
-   "y": 2578,
+   "y": 2552,
    "width": 320,
    "height": 92,
    "text": "**Sinir ağı**\n██████████ %100 (7/7)",
@@ -242,7 +242,7 @@
    "id": "d0a20",
    "type": "text",
    "x": 0,
-   "y": 2690,
+   "y": 2664,
    "width": 320,
    "height": 92,
    "text": "**Sorgu**\n██████████ %100 (8/8)",
@@ -252,7 +252,7 @@
    "id": "d0a21",
    "type": "text",
    "x": 0,
-   "y": 2802,
+   "y": 2776,
    "width": 320,
    "height": 92,
    "text": "**Çekirdek**\n██████████ %100 (11/11)",
@@ -262,7 +262,7 @@
    "id": "d0a22",
    "type": "text",
    "x": 0,
-   "y": 2914,
+   "y": 2888,
    "width": 320,
    "height": 92,
    "text": "**Eklenti ve kurulum**\n██████████ %100 (15/15)",
@@ -272,7 +272,7 @@
    "id": "d0a23",
    "type": "text",
    "x": 0,
-   "y": 3026,
+   "y": 3000,
    "width": 320,
    "height": 118,
    "text": "**Herkese açık sürüm**\n██░░░░░░░░ %18 (2/11)\nY9 Herkese açık sürüm (README TR / EN, lisans) + ikinci pro…",
@@ -282,7 +282,7 @@
    "id": "d0a24",
    "type": "text",
    "x": 0,
-   "y": 3164,
+   "y": 3138,
    "width": 320,
    "height": 92,
    "text": "**Herkese açık sürüm 2**\n██████████ %100 (9/9)",
@@ -292,7 +292,7 @@
    "id": "d0a25",
    "type": "text",
    "x": 0,
-   "y": 3276,
+   "y": 3250,
    "width": 320,
    "height": 92,
    "text": "**Herkese açık sürüm 3**\n██████████ %100 (4/4)",
@@ -483,10 +483,10 @@
    "toSide": "top"
   },
   {
-   "id": "e-buradasin-d0a18",
+   "id": "e-buradasin-d0a12",
    "fromNode": "buradasin",
    "fromSide": "bottom",
-   "toNode": "d0a18",
+   "toNode": "d0a12",
    "toSide": "top",
    "color": "5"
   },
