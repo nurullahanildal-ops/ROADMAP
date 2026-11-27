@@ -1,4 +1,4 @@
-"""Eklenti kancası başlatıcısı: `py -3.12 hooks/yh_kanca.py baslangic|bitis` (stdin: Claude Code kanca JSON'u)."""
+"""Eklenti kancası başlatıcısı: `py -3.12 hooks/yh_kanca.py baslangic|bitis|yazma` (stdin: Claude Code kanca JSON'u)."""
 
 import sys
 from pathlib import Path

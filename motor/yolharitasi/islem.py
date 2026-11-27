@@ -14,6 +14,7 @@ from . import kanit as kanit_mod
 from . import olay
 from .ayar import Ayar
 from .bicim import BITMIS, Madde, Not, alan_yaz, bagimli_ekle, kutu_degistir, madde_satiri, not_ayristir, not_yaz
+from .devir import efor_tablo
 from .harita import Harita, Sorun
 from .hata import YhHata
 from .sira import bekleme_nedeni, imlec, korunan_kapisi, onayli, plan_kapisi
@@ -324,6 +325,8 @@ def ekle(
         yeni = [madde_satiri(girinti, numara, baslik, kimlik, bag)]
         alt = girinti + ("\t" if "\t" in girinti else "  ")
         ek = dict(alanlar or {})
+        if not ek.get("efor"):  # Claude yazmadıysa tablo yedeği (MOT-KOS-16)
+            ek["efor"] = efor_tablo(ayar, f"{baslik} {n.baslik} {h.kategori_adi(n)}").kademe
         if bulundu:
             ek["bulundu"] = h.madde(bulundu).id
         for ad, deger in ek.items():
@@ -372,6 +375,22 @@ def alan_ac(ayar: Ayar, kod: str, baslik: str, kategori: str, kilometre: str = "
         not_yaz(yol, on)
         _olay(ayar, "alan", kod=kod, yol=str(yol.relative_to(ayar.harita)).replace("\\", "/"))
         return yol
+
+
+def kilometre_adi(ayar: Ayar, ad: str) -> str:
+    """`yh ekle --kilometre` (MOT-BAS-21): `kilometre/<ad>.md` notunun adı. Tam ad ya da tekil önek ('M1' → 'M1 Çekirdek');
+    not yoksa ya da önek birden çok nota uyuyorsa hata (yanlış taşa bağlanmasın)."""
+    a = ad.strip().removeprefix("[[").removesuffix("]]").strip()
+    kd = ayar.harita / "kilometre"
+    adlar = sorted(p.stem for p in kd.glob("*.md")) if kd.is_dir() else []
+    if a in adlar:
+        return a
+    uyan = [s for s in adlar if s.lower().startswith(a.lower() + " ") or s.lower() == a.lower()]
+    if len(uyan) == 1:
+        return uyan[0]
+    if not uyan:
+        raise YhHata(f"kilometre taşı yok: {a} (var: {', '.join(adlar) or 'hiç'}; yh kilometre ile aç)")
+    raise YhHata(f"kilometre adı belirsiz: {a} ({', '.join(uyan)})")
 
 
 def kilometre_ac(ayar: Ayar, ad: str, hedef: str, bitti_tanimi: str, sira: int | None = None, kapi: str = "") -> Path:

@@ -85,7 +85,7 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("--onay", action="store_true")
     k.add_argument("--yeniden", action="store_true", help="taban varken yeniden al (kişi isteyince / kilometre taşında)")
     k = alt.add_parser("kanca", help="Claude Code kancası (stdin JSON)")
-    k.add_argument("olay", choices=("baslangic", "bitis"))
+    k.add_argument("olay", choices=("baslangic", "bitis", "yazma"))
     k = alt.add_parser("ice", help="içe aktarma: [[ice]] kaynaklarındaki eksik birimleri maddeye çevir")
     k.add_argument("--kuru", action="store_true", help="yalnız say, yazma")
     k = alt.add_parser("kapsam", help="kaynakta olup maddesi olmayan birimler (boş olmalı)")
@@ -162,6 +162,7 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("--bulundu")
     for alan in ("kabul", "boyut", "efor", "oncelik", "kisi", "dosyalar", "dogrulama", "kaynak", "sade"):
         k.add_argument(f"--{alan}", default="")
+    k.add_argument("--kilometre", default="", help="kilometre taşı notu (kilometre/<ad>.md; 'M1' gibi tekil önek yeter)")
 
     k = alt.add_parser("anadal", help="ana dallar (işlevsel kategoriler): goster | oner | sor | onayla")
     k.add_argument("eylem", choices=("goster", "oner", "sor", "onayla"), nargs="?", default="goster")
@@ -275,6 +276,7 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("--baslatma", action="store_true", help="sonraki: maddeyi [/] yapma (yalnız bak)")
     k.add_argument("--gozetimsiz", action="store_true", help="sonraki: kişi kapılı maddeyi [?]'ye alıp atla (kişi yok)")
     k.add_argument("--oturum", default="", help="sonraki / yurut: bu sohbetin modeli (opus | sonnet | haiku)")
+    k.add_argument("--grupla", type=int, default=1, help="sonraki: eş maddeleri tek pakette topla (en çok N; 1 = tek)")
     k.add_argument("--zorla", action="store_true", help="devret: önceki sürücü bitti kaydı olmasa da başlat")
     k = alt.add_parser("hat", help="başlangıç hattı: aşamalar + kod kapısı (F-0001)")
     eylemler = ["kur", "durum", "skill", "benzer", "indirme", "dallar", "kararlar", "test", "hesap", "risk", "maddeler"]
@@ -414,7 +416,11 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
         from . import kos
 
         if a.eylem == "sonraki":
-            print(kos.sonraki(ayar, baslat=not a.baslatma, gozetimsiz=a.gozetimsiz, oturum=a.oturum))
+            print(
+                kos.sonraki(
+                    ayar, baslat=not a.baslatma, gozetimsiz=a.gozetimsiz, oturum=a.oturum, grupla=a.grupla, zorla=a.zorla
+                )
+            )
         elif a.eylem == "limit":
             import time
 
@@ -864,6 +870,8 @@ def _calistir(a: argparse.Namespace, ayar: Ayar) -> int:
     elif a.komut == "ekle":
         ad_listesi = ("kabul", "boyut", "efor", "oncelik", "kisi", "dosyalar", "dogrulama", "kaynak", "sade")
         alanlar = {x: getattr(a, x) for x in ad_listesi}
+        if a.kilometre:
+            alanlar["kilometre"] = f"[[{islem.kilometre_adi(ayar, a.kilometre)}]]"
         bag = [b for b in a.bagimli.split(",") if b.strip()]
         kimlik = islem.ekle(ayar, None if a.alan == "-" else a.alan, a.baslik, a.ust, bag, a.bulundu, alanlar)
         h = Harita.yukle(ayar)

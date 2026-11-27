@@ -101,6 +101,8 @@ def dogrula(ayar: Ayar, h: Harita | None = None) -> list[Bulgu]:
                 uyari(my, f"oncelik:: P0–P3 olmalı ({p})")
             if (bo := m.deger("boyut")) and bo not in ("S", "M", "L"):
                 uyari(my, f"boyut:: S | M | L olmalı ({bo})")
+            if m.yaprak and m.kutu in " /" and not m.deger("efor") and not n.on_str("efor"):
+                uyari(my, f"efor:: yok: {m.kod} (madde eklerken zorluğu değerlendirip yaz; tablo yalnız yedek)")
             if (sd := m.deger("sade")) and (neden := sadesatir.ihlal(sd)):
                 uyari(my, f"sade:: kurala uymuyor ({neden}): {m.kod}")
             if m.yaprak and m.kutu == "x" and not m.deger("kanit"):

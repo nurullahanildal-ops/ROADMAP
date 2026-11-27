@@ -41,6 +41,17 @@ def _ayar_devir(ayar: Ayar) -> dict[str, Any]:
     return dict(ayar.ham.get("devir", {}))
 
 
+def efor_tablo(ayar: Ayar, ham: str) -> Efor:
+    """Anahtar sözcük tablosu (YEDEK, MOT-KOS-16): asıl karar madde eklerken Claude'un yazdığı `efor::`."""
+    metin = sade(ham)
+    e = Efor(str(ayar.efor.get("varsayilan", "sonnet-medium")), "varsayılan")
+    for kademe in reversed(KADEMELER):
+        for anahtar in ayar.efor.get(kademe, []) or []:
+            if sade(str(anahtar)).replace("-", " ") in metin.replace("-", " "):
+                return Efor(kademe, str(anahtar).replace("-", " "))
+    return e
+
+
 def efor_sec(ayar: Ayar, h: Harita, m: Madde) -> Efor:
     """Maddenin `efor` → alanın → kategorinin `[efor.kategori]` ayarı → şablondaki kural tablosu (§9)."""
     kat = h.not_kategori_kodu(m.alan)
@@ -52,15 +63,7 @@ def efor_sec(ayar: Ayar, h: Harita, m: Madde) -> Efor:
     elif kat in kat_ayar:
         e = Efor(str(kat_ayar[kat]), f"kategori {kat}")
     else:
-        metin = sade(" ".join([m.baslik, m.alan.baslik, h.kategori_adi(m.alan), m.deger("kisi") or ""]))
-        e = Efor(str(ayar.efor.get("varsayilan", "sonnet-medium")), "varsayılan")
-        for kademe in reversed(KADEMELER):
-            for anahtar in ayar.efor.get(kademe, []) or []:
-                if sade(str(anahtar)).replace("-", " ") in metin.replace("-", " "):
-                    e = Efor(kademe, str(anahtar).replace("-", " "))
-                    break
-            if e.neden != "varsayılan":
-                break
+        e = efor_tablo(ayar, " ".join([m.baslik, m.alan.baslik, h.kategori_adi(m.alan), m.deger("kisi") or ""]))
     if e.kademe not in KADEMELER:
         e = Efor("sonnet-medium", f"bilinmeyen efor {e.kademe}")
     sira = KADEMELER.index(e.kademe)
@@ -109,9 +112,18 @@ def tahmin(h: Harita, olaylar: list[dict[str, Any]], kalan: int) -> str:
 
 def transcript_yolu(ayar: Ayar, oturum: str) -> Path | None:
     """Claude Code oturum kaydı: `<CLAUDE_CONFIG_DIR | ~/.claude>/projects/<kök, harf-rakam dışı '-'>/<oturum>.jsonl`."""
-    taban = Path(os.environ.get("CLAUDE_CONFIG_DIR") or Path.home() / ".claude") / "projects"
-    yol = taban / re.sub(r"[^A-Za-z0-9]", "-", str(ayar.kok)) / f"{oturum}.jsonl"
-    return yol if yol.is_file() else None
+    ana = Path(os.environ.get("CLAUDE_CONFIG_DIR") or Path.home() / ".claude") / "projects"
+    yol = ana / re.sub(r"[^A-Za-z0-9]", "-", str(ayar.kok)) / f"{oturum}.jsonl"
+    if yol.is_file():
+        return yol
+    # Oturum başka bir kökte açılmış olabilir (örnek proje, alt klasör) ya da öteki hesabın dizininde: kimliğe göre ara.
+    for taban in dict.fromkeys([ana, *sorted(Path.home().glob(".claude*/projects"))]):
+        try:
+            for y in taban.glob(f"*/{oturum}.jsonl"):
+                return y
+        except OSError:
+            continue
+    return None
 
 
 def baglam_token(yol: Path, kuyruk: int = 2_000_000) -> int | None:

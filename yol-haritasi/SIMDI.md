@@ -1,10 +1,10 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %76 (162 / 211 yaprak) · güncellendi 2026-11-27T16:00:23+03:00
+yol-haritasi · %83 (178 / 214 yaprak) · güncellendi 2026-11-27T17:26:00+03:00
 
-▶ **[[Plan yürütücü#^mot-kos-4|MOT-KOS-4]]** yh-isci alt ajan tipi: sözleşme sistem isteminde, Agent istemi yalnız paket (~600 bayt) · yapılıyor
-  Motor › Plan yürütücü (1. parça) › 4
+▶ **[[Herkese açık sürüm#^yay-her-1d|YAY-HER-1d]]** Gizlilik denetimi: yayın paketinde proje adı, kişisel yol, e-posta, kullanıcı adı yok; denetim testi yayından önce çalışır · sırada
+  Yayın › Herkese açık sürüm › 1 › 1d
 
 ## Sırada
 
@@ -14,16 +14,23 @@ yol-haritasi · %76 (162 / 211 yaprak) · güncellendi 2026-11-27T16:00:23+03:00
 4. [[Herkese açık sürüm#^yay-her-1h|YAY-HER-1h]] CI: GitHub Actions unittest + ruff + mypy, Windows ve Ubuntu
 5. [[Herkese açık sürüm#^yay-her-1i|YAY-HER-1i]] Kaldırma ve güncelleme: kur_kullanici.py --kaldir; sürüm yükselince biçim göçü yolu
 6. [[Herkese açık sürüm#^yay-her-1k|YAY-HER-1k]] CHANGELOG ve sürüm düzeni (0.1.0 → etiketler)
-7. [[Plan yürütücü#^mot-kos-4|MOT-KOS-4]] yh-isci alt ajan tipi: sözleşme sistem isteminde, Agent istemi yalnız paket (~600 bayt)
-8. [[Plan yürütücü#^mot-kos-5|MOT-KOS-5]] Orkestratör hafif modelde: /yh-kos komutu sonnet ile koşar, işi alt ajanlar yapar
-9. [[Plan yürütücü#^mot-kos-6|MOT-KOS-6]] Alt ajan çıkışı tek satır; kanıt motorda (yh bitti), kaydet özeti kısalır
-10. [[Plan yürütücü#^mot-kos-7|MOT-KOS-7]] Küçük maddeleri grupla: aynı alan + aynı model/efor + küçük boyut 2-3 madde tek alt ajana
+7. [[Plan yürütücü 3#^mot-kos-20b|MOT-KOS-20b]] Sürücü kendini tazeler: tur sonunda motor kodu değiştiyse kos sur yeni süreçte yeniden başlar, eski kodla sürmez (test)
+8. [[Plan yürütücü 3#^mot-kos-20d|MOT-KOS-20d]] Uyku engeli: kos sur çalışırken Windows sistem uykusu SetThreadExecutionState ile engellenir, bitince bırakılır (test: sahte çağrı)
+9. [[Plan yürütücü 3#^mot-kos-20e|MOT-KOS-20e]] Telefon bildirimi: kos sur durunca ve soru açılınca ntfy konusuna kısa ileti; konu [kos] ntfy_konu, yoksa sessiz; ağ kişi onayıyla (test: sahte gönderici)
+10. [[Plan yürütücü 3#^mot-kos-20f|MOT-KOS-20f]] Hazır madde kalmayınca rapor + dur (K-0033): gece_raporu ilk satırı bekleyen soru sayısı ve ilk soru (test)
+
+## Kişi kararı bekliyor
+
+- [[Bilgi katmanı ve görünüm 3#^mot-gor-5f|MOT-GOR-5f]] MOT-GOR-5f kişi onayı bekliyor (kapı: kişi (onay)); verilirse maddeye `onay:: kisi` yazılır
 
 ## Kişi onayı bekliyor (kapı)
 
 - [[Bilgi katmanı ve görünüm#^mot-gor-2f|MOT-GOR-2f]] Deneme: kişi grafiği bu depoda ve ikinci projenin kasasında açıp dener · kapı: kişi (el)
-- [[Bilgi katmanı ve görünüm 3#^mot-gor-5f|MOT-GOR-5f]] Görsel deneme: bu depoda iki harita üretilir, kişiye gösterilir; kişi nerede olduğumuzu ve ne kadar kaldığını haritadan söyleyebiliyorsa onay · kapı: kişi (onay)
 - [[Herkese açık sürüm#^yay-her-1a|YAY-HER-1a]] Ayrı GitHub reposu: claude-vscode kullanıcı düzeyi genel kurulum (proje bağımsız); önce özel, ikinci projede deneme, sonra açık (K-0007) · kapı: kişi (karar)
 - [[Herkese açık sürüm#^yay-her-1l|YAY-HER-1l]] Kilometre taşları: v0.1 özel yetenek reposu (ikinci projede deneme), v1.0 açık sürüm; maddeler bağlanır, Bitiş tahmini taşlara göre · kapı: kişi (karar)
 
-Biten / iptal yaprak: 167
+## Açık sorunlar
+
+- [[S-0022 MOT-GOR-5f kişi onayı bekliyor (kapı kişi (onay));]] (karar)
+
+Biten / iptal yaprak: 183

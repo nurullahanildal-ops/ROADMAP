@@ -31,6 +31,28 @@ class KosTesti(KasaTesti):
     def kod(self, kimlik: str) -> str:
         return str(self.harita().madde(kimlik).kod)
 
+    def test_grupla_kucuk_esleri_tek_pakette_verir(self) -> None:
+        a = islem.ekle(self.ayar, "BE-KOS", "Grup A", alanlar={"dosyalar": "a1.py"})
+        b = islem.ekle(self.ayar, "BE-KOS", "Grup B", alanlar={"dosyalar": "b1.py"})
+        c = islem.ekle(self.ayar, "BE-KOS", "Grup C", alanlar={"dosyalar": "a1.py"})  # dosya çakışır: girmez
+        islem.bitti(self.ayar, self.bir, "test 1/1")
+        islem.bitti(self.ayar, self.iki, "test 1/1")
+        p = kos.sonraki(self.ayar, grupla=3)
+        self.assertTrue(p.startswith("GRUP"), p)
+        self.assertEqual(p.count("PAKET "), 2, p)
+        self.assertIn(self.kod(a), p)
+        self.assertIn(self.kod(b), p)
+        self.assertEqual(self.harita().madde(b).kutu, " ", "tek [/] kuralı: eş başlatılmaz")
+        islem.bitti(self.ayar, b, "test 1/1")
+        self.assertEqual(self.harita().madde(b).kutu, "x")
+        self.assertEqual(self.harita().madde(c).kutu, " ")
+        for x in (a, b):  # biri öbürünün dosyasına yazsa da ihlal sayılmaz
+            self.assertEqual(kos.yazma_ihlali(self.ayar, self.harita().madde(x)), [])
+
+    def test_grupla_es_yoksa_tek_paket(self) -> None:
+        p = kos.sonraki(self.ayar, grupla=3)
+        self.assertTrue(p.startswith(f"PAKET {self.kod(self.bir)}"), p)
+
     def test_sonraki_paket_baslatir_kapilar_durdurur(self) -> None:
         p = kos.sonraki(self.ayar)
         self.assertTrue(p.startswith(f"PAKET {self.kod(self.bir)}"), p)
@@ -145,6 +167,16 @@ class KosTesti(KasaTesti):
             t = kos.kaydet(self.ayar, kim, "durum: bitti")
         self.assertNotIn("yazma sınırı", t)
         self.assertFalse(kos.yazma_ihlali(self.ayar, self.harita().madde(kim)))
+
+    def test_yazma_siniri_motor_onbellegini_saymaz(self) -> None:
+        from unittest import mock
+
+        kim = islem.ekle(self.ayar, "BE-KOS", "Onbellekli", alanlar={"dosyalar": "a.py"})
+        with mock.patch.object(kos, "_anlik", return_value={"a.py": "h"}):
+            kos.taban_al(self.ayar, kim)
+        simdi = {"a.py": "h", ".yolharitasi/onbellek/profil.json": "?x", "b.py": "?y"}
+        with mock.patch.object(kos, "_anlik", return_value=simdi):
+            self.assertEqual(kos.yazma_ihlali(self.ayar, self.harita().madde(kim)), ["b.py"])
 
     def test_sonraki_taban_alir_tamamda_siler(self) -> None:
         from unittest import mock
@@ -485,7 +517,8 @@ class KosTesti(KasaTesti):
 
     def test_canli_surucu_pid_arac_madde_temizlenince_kalir(self) -> None:
         kos.canli_surucu(self.ayar, 4242, lambda: 10.0)
-        kos.sonraki(self.ayar, saat=lambda: 11.0)
+        with mock.patch.object(kos.os, "getpid", return_value=4242):  # sürücü süreci kendi kaydını engel saymaz
+            kos.sonraki(self.ayar, saat=lambda: 11.0)
         kos.canli_yer(self.ayar, "sürücü", lambda: 12.0)
         kos.canli_arac(self.ayar, "Bash", lambda: 13.0)
         v = kos.canli_oku(self.ayar)
@@ -497,6 +530,64 @@ class KosTesti(KasaTesti):
         self.assertEqual(v["surucu"]["pid"], 4242, "sürücü bölümü kaydetten sonra da kalır")
         kos.canli_bitir(self.ayar)
         self.assertEqual(kos.canli_oku(self.ayar), {})
+
+    def test_tek_zincir_kilidi(self) -> None:
+        """MOT-KOS-30: yaşayan başka sürücü ya da başka hesabın taze maddesi varken sonraki DUR; bayat kayıt engellemez."""
+        kos.canli_surucu(self.ayar, 999999, lambda: 100.0)
+        with mock.patch.object(kos, "yasiyor", return_value=True):
+            p = kos.sonraki(self.ayar, saat=lambda: 101.0)
+        self.assertTrue(p.startswith("DUR zincir gece sürücüsünde (pid 999999"), p)
+        self.assertEqual(self.harita().madde(self.bir).kutu, " ", "madde başlatılmadı")
+        with mock.patch.object(kos, "yasiyor", return_value=False):
+            self.assertIn("PAKET", kos.sonraki(self.ayar, saat=lambda: 102.0), "ölü sürücü engellemez")
+        kos.canli_bitir(self.ayar)
+        with mock.patch.dict(os.environ, {"CLAUDE_CONFIG_DIR": str(Path.home() / ".claude-hesap-ikinci")}):
+            kos.sonraki(self.ayar, saat=lambda: 200.0)
+        self.assertEqual(kos.canli_oku(self.ayar)["madde"]["hesap"], ".claude-ikinci")
+        with mock.patch.dict(os.environ, {}, clear=False):
+            os.environ.pop("CLAUDE_CONFIG_DIR", None)
+            p = kos.sonraki(self.ayar, saat=lambda: 201.0)
+            self.assertIn("başka hesabın sohbetinde sürüyor (.claude-ikinci)", p)
+            sn = int(self.ayar.ham.get("kos", {}).get("oturum_sn", 3600))
+            self.assertIn("PAKET", kos.sonraki(self.ayar, saat=lambda: 200.0 + sn + 1), "bayat kayıt engellemez")
+
+    def test_ayni_hesapta_ikinci_sohbet_kilitli(self) -> None:
+        """MOT-KOS-31: aynı hesapta başka oturumun taze maddesi varken sonraki DUR; --zorla devralır."""
+        with mock.patch.dict(os.environ, {"CLAUDE_CODE_SESSION_ID": "aaaa1111-oturum"}):
+            kos.sonraki(self.ayar, saat=lambda: 100.0)
+            self.assertIn("PAKET", kos.sonraki(self.ayar, saat=lambda: 101.0), "aynı oturum sürer")
+        self.assertEqual(kos.canli_oku(self.ayar)["madde"]["oturum"], "aaaa1111-oturum")
+        with mock.patch.dict(os.environ, {"CLAUDE_CODE_SESSION_ID": "bbbb2222-oturum"}):
+            p = kos.sonraki(self.ayar, saat=lambda: 102.0)
+            self.assertIn("başka sohbette sürüyor (oturum aaaa1111)", p)
+            self.assertIn("--zorla", p)
+            self.assertIn("PAKET", kos.sonraki(self.ayar, saat=lambda: 103.0, zorla=True))
+        self.assertEqual(kos.canli_oku(self.ayar)["madde"]["oturum"], "bbbb2222-oturum", "zorla devralır")
+
+    def test_yazma_kancasi(self) -> None:
+        """MOT-KOS-31: PreToolUse yazma kancası; yaşayan sürücü ya da başka oturumun maddesi varken reddeder."""
+        from yolharitasi import kanca
+
+        girdi = {"cwd": str(self.kok), "session_id": "bbbb2222-oturum", "tool_name": "Edit"}
+        self.assertIsNone(kanca.yazma(girdi), "kayıt yok: geçer")
+        kos.canli_surucu(self.ayar, 999999)
+        with mock.patch.object(kos, "yasiyor", return_value=True):
+            r = kanca.yazma(girdi)
+            assert r is not None
+            self.assertEqual(r["hookSpecificOutput"]["permissionDecision"], "deny")
+            self.assertIn("gece sürücüsü çalışıyor (pid 999999", r["hookSpecificOutput"]["permissionDecisionReason"])
+            with mock.patch.dict(os.environ, {"YH_KOS_SURUCU": "1"}):
+                self.assertIsNone(kanca.yazma(girdi), "sürücünün alt oturumu geçer")
+        with mock.patch.object(kos, "yasiyor", return_value=False):
+            self.assertIsNone(kanca.yazma(girdi), "ölü sürücü engellemez")
+        kos.canli_bitir(self.ayar)
+        with mock.patch.dict(os.environ, {"CLAUDE_CODE_SESSION_ID": "aaaa1111-oturum"}):
+            kos.sonraki(self.ayar)
+        r = kanca.yazma(girdi)
+        assert r is not None
+        self.assertIn("başka sohbette sürüyor", r["hookSpecificOutput"]["permissionDecisionReason"])
+        self.assertIsNone(kanca.yazma({**girdi, "session_id": "aaaa1111-oturum"}), "zinciri yürüten sohbet geçer")
+        self.assertIsNone(kanca.yazma({"cwd": str(self.ev)}), "yh projesi değil: geçer")
 
     def test_canli_bayatlik(self) -> None:
         self.assertIsNone(kos.canli_bayat(self.ayar), "dosya yok: bayat değil")
@@ -877,6 +968,35 @@ class KosTesti(KasaTesti):
         self.assertEqual(kos.denemeler(self.ayar, self.bir), 0)
         self.assertEqual(self.harita().madde(a).alanlar.get("kabul"), ["a ölçülür"], "alt madde kabul taşır")
         self.assertEqual(self.harita().madde(a).alanlar.get("dosyalar"), ["a.py"])
+
+    def test_transkript_baska_koktaki_oturumda_da_bulunur(self) -> None:
+        import os
+        import tempfile
+        from pathlib import Path
+        from unittest import mock
+
+        from yolharitasi import devir
+
+        with tempfile.TemporaryDirectory() as d:
+            yol = Path(d) / "projects" / "c--baska-kok" / "abc123.jsonl"
+            yol.parent.mkdir(parents=True)
+            yol.write_text("{}", encoding="utf-8")
+            with mock.patch.dict(os.environ, {"CLAUDE_CONFIG_DIR": d}):
+                self.assertEqual(devir.transcript_yolu(self.ayar, "abc123"), yol)
+                self.assertIsNone(devir.transcript_yolu(self.ayar, "yok-oturum-xyz"))
+
+
+class KosGrupBayragiTesti(unittest.TestCase):
+    def test_grupla_varsayilan_1_ve_kos_sonrakiye_gecer(self) -> None:
+        from yolharitasi import cli
+
+        p = cli._ayristirici()
+        self.assertEqual(p.parse_args(["kos", "sonraki"]).grupla, 1)
+        a = p.parse_args(["kos", "sonraki", "--grupla", "3"])
+        self.assertEqual(a.grupla, 3)
+        with mock.patch.object(kos, "sonraki", return_value="x") as m, mock.patch("builtins.print"):
+            cli._calistir(a, mock.sentinel.ayar)
+        self.assertEqual(m.call_args.kwargs["grupla"], 3)
 
 
 if __name__ == "__main__":

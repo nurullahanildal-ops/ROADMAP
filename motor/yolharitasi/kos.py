@@ -27,6 +27,7 @@ from .harita import Harita
 
 PAKET_SINIRI = 4096
 BAGLAM_SINIRI = 1400
+OZET_SINIRI = 160  # `kaydet` özeti: kanıt motorda (`yh bitti`), alt ajan çıkışı tek satır
 DENEME_SINIRI = 2
 ARAC_SINIRI = 25  # 23a ölçümünde bu kadar araç çağrısını aşan madde türü bölünür (MOT-KOS-23e)
 
@@ -433,7 +434,7 @@ def paket(ayar: Ayar, h: Harita, m: Madde, oturum: str = "") -> str:
 
 
 TABAN_DOSYASI = "kos_taban.json"
-DENETIM_DISI = (".obsidian/", ".vscode/", "__pycache__/", ".git/", "kos_canli.json")
+DENETIM_DISI = (".obsidian/", ".vscode/", "__pycache__/", ".git/", ".yolharitasi/", "kos_canli.json")
 
 
 def _anlik(ayar: Ayar) -> dict[str, str] | None:
@@ -544,6 +545,8 @@ def canli_madde(ayar: Ayar, m: Madde, model: str, efor: str, yer: str, saat: Cal
         "model": model,
         "efor": efor,
         "yer": yer,
+        "hesap": hesap_etiketi(),
+        "oturum": os.environ.get("CLAUDE_CODE_SESSION_ID", ""),
         "baslangic": onceki.get("baslangic", simdi) if ayni and isinstance(onceki, dict) else simdi,
     }
     _canli_kaydet(ayar, v, simdi)
@@ -565,8 +568,35 @@ def canli_temizle(ayar: Ayar, saat: Callable[[], float] = time.time) -> None:
 def canli_surucu(ayar: Ayar, pid: int, saat: Callable[[], float] = time.time) -> None:
     v = canli_oku(ayar)
     simdi = saat()
-    v["surucu"] = {"pid": pid, "baslangic": simdi}
+    v["surucu"] = {"pid": pid, "baslangic": simdi, "hesap": hesap_etiketi()}
     _canli_kaydet(ayar, v, simdi)
+
+
+def baska_zincir(ayar: Ayar, saat: Callable[[], float] = time.time, canli: Callable[[int], bool] | None = None) -> str | None:
+    """MOT-KOS-30: projede tek zincir. İki hesap (ya da sohbet + gece sürücüsü) aynı maddeyi yapmasın: yaşayan sürücü bu
+    süreç değilse, ya da kaydedilmemiş taze madde başka hesabın sohbetindeyse neden metni. Bayat kayıt (ölü pid, eski
+    güncelleme) engellemez."""
+    v = canli_oku(ayar)
+    if not v or canli_bayat(ayar, saat, canli):
+        return None
+    s = v.get("surucu")
+    if isinstance(s, dict):
+        try:
+            pid = int(s.get("pid") or 0)
+        except (TypeError, ValueError):
+            pid = 0
+        if pid and pid != os.getpid():
+            return f"zincir gece sürücüsünde (pid {pid}, hesap {s.get('hesap') or '?'}): yh kos durum"
+        return None
+    m = v.get("madde")
+    if not isinstance(m, dict):
+        return None
+    if m.get("hesap") and m.get("hesap") != hesap_etiketi():
+        return f"{m.get('kod')} başka hesabın sohbetinde sürüyor ({m.get('hesap')}): orada kaydet ya da bayatlamasını bekle"
+    sid = os.environ.get("CLAUDE_CODE_SESSION_ID", "")
+    if m.get("oturum") and sid and m.get("oturum") != sid:  # aynı hesapta ikinci sohbet
+        return f"{m.get('kod')} başka sohbette sürüyor (oturum {str(m.get('oturum'))[:8]}): orada kaydet ya da bekle"
+    return None
 
 
 def canli_yer(ayar: Ayar, yer: str, saat: Callable[[], float] = time.time) -> None:
@@ -629,6 +659,12 @@ def yazma_ihlali(ayar: Ayar, m: Madde) -> list[str]:
     from .sira import dosyalar
 
     izinli = [d.rstrip("/") for d in dosyalar(m)]
+    grup = canli_oku(ayar).get("grup")
+    if isinstance(grup, list) and m.id in grup:  # tek ajan birlikte yürütülen maddelerin hepsine yazar
+        h = Harita.yukle(ayar)
+        for g in grup:
+            if g != m.id and g in h.maddeler:
+                izinli += [d.rstrip("/") for d in dosyalar(h.madde(g))]
     taban = _taban_oku(ayar).get(m.id)
     simdi = _anlik(ayar)
     if taban is None or simdi is None or not izinli:
@@ -694,12 +730,18 @@ def sonraki(
     saat: Callable[[], float] = time.time,
     baglam_denetle: bool = True,
     oturum: str = "",
+    grupla: int = 1,
+    zorla: bool = False,
 ) -> str:
     """Sıradaki maddenin paketi ya da `DUR <neden>`. `baslat` ise madde `[/]` olur. `gozetimsiz`: kişi / onay gereken hazır
-    maddeler `[?]`'ye alınıp atlanır, zincir başka hazır maddeyle sürer; DUR yalnız hazır madde kalmayınca."""
+    maddeler `[?]`'ye alınıp atlanır, zincir başka hazır maddeyle sürer; DUR yalnız hazır madde kalmayınca.
+    `grupla` > 1: aynı alan + aynı kademe + küçük (boyut S / boş) + ayrık dosyalı hazır maddeler tek pakette (en çok
+    GRUP_SINIRI); uygun eş yoksa çıktı tek paketle aynıdır."""
     from . import islem
     from .sira import bekleme_nedeni, imlec, kapi
 
+    if not zorla and (baska := baska_zincir(ayar, saat)):
+        return _dur(baska + " · sahibi kapandıysa: yh kos sonraki --zorla")
     if dolu := limit_doldu(ayar, saat()):
         return limit_dur_metni(ayar, dolu)
     bag = baglam_oku(ayar) if baglam_denetle else None  # sürücü: her madde yeni oturum, ana sohbetin bağlamı ilgisiz
@@ -736,7 +778,55 @@ def sonraki(
     e = efor_sec(ayar, h, m)
     model, efor = model_efor(e.kademe)
     canli_madde(ayar, m, model, efor, "bu sohbet" if oturum and oturum.lower() == model else "alt ajan", saat)
-    return paket(ayar, h, m, oturum)
+    es = grup_esleri(ayar, h, m, min(grupla, GRUP_SINIRI) - 1) if grupla > 1 else []
+    _canli_grup(ayar, [m.id, *[x.id for x in es]], saat)
+    if not es:
+        return paket(ayar, h, m, oturum)
+    paketler = [paket(ayar, h, m, oturum)]
+    for x in es:
+        taban_al(ayar, x.id)
+        h = Harita.yukle(ayar)
+        paketler.append(paket(ayar, h, h.madde(x.id), oturum))
+    kodlar = ", ".join([str(m.kod), *[str(x.kod) for x in es]])
+    ust = f"GRUP {len(paketler)} paket: {kodlar} · tek alt ajan, sırayla; her biri ayrı `yh bitti` + `yh kos kaydet <ID>`"
+    return ust + "\n\n" + "\n---\n".join(paketler)
+
+
+GRUP_SINIRI = 3
+
+
+def _canli_grup(ayar: Ayar, kimlikler: list[str], saat: Callable[[], float] = time.time) -> None:
+    """Birlikte yürüyen maddeler: biri kapanırken öbürünün dosyaları yazma sınırı ihlali sayılmaz."""
+    v = canli_oku(ayar)
+    if kimlikler[1:] or v.get("grup"):
+        v["grup"] = kimlikler if kimlikler[1:] else []
+        _canli_kaydet(ayar, v, saat())
+
+
+def grup_esleri(ayar: Ayar, h: Harita, m: Madde, en_cok: int) -> list[Madde]:
+    """`m` ile tek ajana verilebilecek küçük maddeler: aynı alan, aynı kademe, boyut S / boş, ayrık `dosyalar`."""
+    from .sira import bekleme_nedeni, dosyalar, kapi, sirala
+
+    def kucuk(x: Madde) -> bool:
+        return x.deger("boyut") in (None, "", "S") and bool(dosyalar(x))
+
+    if en_cok < 1 or not kucuk(m) or bol_nedeni(ayar, m):
+        return []
+    kademe = efor_sec(ayar, h, m).kademe
+    kullanilan = set(dosyalar(m))
+    es: list[Madde] = []
+    for x in sirala(h, otomatik=True):
+        if len(es) >= en_cok:
+            break
+        if x.id == m.id or x.alan is not m.alan or not x.yaprak or x.kutu != " " or not kucuk(x):
+            continue
+        if kapi(h, x, otomatik=True) or bekleme_nedeni(h, x, otomatik=True) or denemeler(ayar, x.id) or bol_nedeni(ayar, x):
+            continue
+        if efor_sec(ayar, h, x).kademe != kademe or kullanilan & set(dosyalar(x)):
+            continue
+        kullanilan |= set(dosyalar(x))
+        es.append(x)
+    return es
 
 
 OLCULEMEDI = "ölçülemedi"
@@ -880,7 +970,7 @@ def kaydet(ayar: Ayar, kimlik: str, ozet: str = "", kullanim: dict[str, int] | N
     bolme = _bolme_sonucu(ayar, h, m, ozet, olcum)
     if bolme:
         return bolme
-    ozet = " ".join(ozet.split())[:400]
+    ozet = " ".join(ozet.split())[:OZET_SINIRI]
     durum = h.etkin(m)
     ihlal = yazma_ihlali(ayar, m) if durum in ("x", "/", " ") else []
     if not ihlal and durum in ("x", "-"):
@@ -889,7 +979,7 @@ def kaydet(ayar: Ayar, kimlik: str, ozet: str = "", kullanim: dict[str, int] | N
             _taban_yaz(ayar, v)
     if ihlal:
         dis = ", ".join(ihlal[:8]) + (f" (+{len(ihlal) - 8})" if len(ihlal) > 8 else "")
-        ozet = f"yazma sınırı aşıldı, maddenin dosyaları dışında: {dis}. {ozet}".strip()[:400]
+        ozet = f"yazma sınırı aşıldı, maddenin dosyaları dışında: {dis}. {ozet}".strip()[:OZET_SINIRI * 2]
         olay.yaz(ayar.durum_dizini, "kos_deneme", id=m.id, ozet=ozet, **olcum)
         n = denemeler(ayar, m.id)
         if n < DENEME_SINIRI:
@@ -954,7 +1044,8 @@ SOZLESME = (
     '- Yeni iş: `yh ekle <alan> "başlık" --bulundu <ID>`.\n'
     "- Okuma: fikir / alan notu cat edilmez (`yh goster`); önce `grep -n`, sonra en çok 60 satır `sed`; "
     "300 satırdan büyük dosya bütün okunmaz; test çıktısı `-q | tail -20`.\n"
-    "- Çıkış en çok 5 satır: `durum: bitti | kapanmadı | soru`, değişen dosyalar, kanıt, bulunan iş / engel."
+    "- Çıkış TEK satır: `durum: bitti | kapanmadı | soru` + gerekiyorsa en çok 100 karakter neden / engel. "
+    "Kanıt `yh bitti`de, dosyalar yazma sınırı denetiminde: çıkışa yazılmaz."
 )
 
 
@@ -1099,7 +1190,7 @@ def _sonuc_metni(cikti: str) -> str:
 
 def _ozet(cikti: str) -> str:
     satir = [s.strip() for s in _sonuc_metni(cikti).splitlines() if s.strip()]
-    return " | ".join(satir[-5:])
+    return satir[-1] if satir else ""
 
 
 GECE_DALI = "yh/gece-"

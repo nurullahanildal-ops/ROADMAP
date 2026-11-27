@@ -119,11 +119,45 @@ def bitis(girdi: dict[str, Any]) -> dict[str, Any] | None:
     return {"systemMessage": "yh: " + " · ".join(uyari)}
 
 
+def yazma(girdi: dict[str, Any]) -> dict[str, Any] | None:
+    """PreToolUse (Edit / Write / NotebookEdit), MOT-KOS-31: zincir başka yerde sürerken bu sohbet aynı ağaca yazmasın
+    (sürücünün maddesi yazma sınırına takılır, iki hesap aynı işi yapar). Yaşayan sürücü varsa ya da kaydedilmemiş taze
+    madde başka oturumdaysa yazma reddedilir. Sürücünün kendi alt oturumu (`YH_KOS_SURUCU`) ve zinciri yürüten sohbet geçer."""
+    from . import kos
+
+    kok = _kok(girdi)
+    if kok is None or os.environ.get("YH_KOS_SURUCU"):
+        return None
+    ayar = yukle(kok)
+    v = kos.canli_oku(ayar)
+    if not v or kos.canli_bayat(ayar):
+        return None
+    neden = ""
+    s = v.get("surucu")
+    m = v.get("madde")
+    oturum = str(girdi.get("session_id") or os.environ.get("CLAUDE_CODE_SESSION_ID", ""))
+    if isinstance(s, dict):
+        neden = f"gece sürücüsü çalışıyor (pid {s.get('pid')}, hesap {s.get('hesap') or '?'})"
+    elif isinstance(m, dict) and m.get("oturum") and oturum and m.get("oturum") != oturum:
+        neden = f"{m.get('kod')} başka sohbette sürüyor (hesap {m.get('hesap') or '?'}, oturum {str(m.get('oturum'))[:8]})"
+    if not neden:
+        return None
+    return {
+        "hookSpecificOutput": {
+            "hookEventName": "PreToolUse",
+            "permissionDecision": "deny",
+            "permissionDecisionReason": f"yh: {neden}; aynı ağaca yazılırsa o madde yazma sınırına takılır. Bitmesini bekle "
+            "ya da zinciri durdur (yh kos durum).",
+        }
+    }
+
+
 def main(argv: list[str]) -> int:
     olay_adi = argv[0] if argv else ""
     try:
         girdi = _girdi()
-        cikti = baslangic(girdi) if olay_adi == "baslangic" else bitis(girdi) if olay_adi == "bitis" else None
+        islev = {"baslangic": baslangic, "bitis": bitis, "yazma": yazma}.get(olay_adi)
+        cikti = islev(girdi) if islev else None
     except Exception:  # noqa: BLE001 — kanca oturumu asla bozmaz
         return 0
     if cikti:

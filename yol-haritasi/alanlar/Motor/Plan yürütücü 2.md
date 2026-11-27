@@ -52,9 +52,10 @@ Amaç: Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar dur
   - dosyalar:: motor/yolharitasi/kos.py, motor/yolharitasi/cli.py, commands/yh.md, commands/yh-kos.md, commands/yh-agir.md, skills/yh/SKILL.md, skills/yh/reference/kos.md, skills/yh/reference/devir.md, kur_kullanici.py, tests/test_kos.py, tests/test_eklenti.py
   - oncelik:: P0
   - kanit:: test 181/181 (test_kos.test_yurut_ayni_model_sohbette_farkli_model_alt_ajan, test_eklenti: yh-agir yok); dosya: commands/yh.md, commands/yh-kos.md, skills/yh/SKILL.md
-- [ ] **16** Model kararı Claude'da: madde eklenirken (yh ekle, hat maddeler, fikir yerlestir) Claude zorluğu değerlendirip efor:: yazar; anahtar sözcük tablosu yalnız yedek [id:: mot-kos-16] ^mot-kos-16
+- [x] **16** Model kararı Claude'da: madde eklenirken (yh ekle, hat maddeler, fikir yerlestir) Claude zorluğu değerlendirip efor:: yazar; anahtar sözcük tablosu yalnız yedek [id:: mot-kos-16] ^mot-kos-16
   - kabul:: efor:: yazılmamış yeni maddede dogrula uyarı verir; SKILL kuralı efor yazmayı ister (test)
   - boyut:: M
+  - kanit:: dogrula efor:: yok uyarısı (dogrula.py:104), yh ekle yedek efor yazar, SKILL kuralı; test_dogrula.test_efor_yok_uyarir_ekle_yazar + test_eklenti; 435 test OK, ruff+mypy temiz
 - [x] **17** Bağlam dolunca devret: /yh-kos kendi kendine /clear yapamaz; bağlam eşiğinde ya da DUR bağlamda kalan zinciri arka planda yh kos sur'a (her madde yeni claude -p oturumu) devreder, kişi izni ayarda [id:: mot-kos-17] ^mot-kos-17
   - kabul:: bağlam ≥ eşik: yh kos sonraki DEVRET verir; yh kos devret gece sürücüsünü ayrı süreçte (sohbetten bağımsız) başlatır, günlük + rapor yolu yazar; /yh-kos DEVRET'te devret çalıştırıp kısa rapor verir (test)
   - boyut:: M

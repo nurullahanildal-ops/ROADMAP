@@ -18,7 +18,7 @@
    "y": 180,
    "duzey": 1,
    "kod": "",
-   "renk": "5"
+   "renk": "6"
   },
   {
    "id": "k0a0",
@@ -58,7 +58,7 @@
    "y": 360,
    "duzey": 2,
    "kod": "",
-   "renk": "3"
+   "renk": "4"
   },
   {
    "id": "k0a4",
@@ -88,7 +88,7 @@
    "y": 360,
    "duzey": 2,
    "kod": "",
-   "renk": "3"
+   "renk": "6"
   },
   {
    "id": "k0a7",
@@ -108,7 +108,7 @@
    "y": 360,
    "duzey": 2,
    "kod": "",
-   "renk": "5"
+   "renk": "4"
   },
   {
    "id": "k0a9",
@@ -118,7 +118,7 @@
    "y": 360,
    "duzey": 2,
    "kod": "",
-   "renk": "3"
+   "renk": "4"
   },
   {
    "id": "k0a10",
@@ -148,7 +148,7 @@
    "y": 360,
    "duzey": 2,
    "kod": "",
-   "renk": ""
+   "renk": "4"
   },
   {
    "id": "k0a13",
@@ -208,7 +208,7 @@
    "y": 180,
    "duzey": 1,
    "kod": "",
-   "renk": "3"
+   "renk": "5"
   },
   {
    "id": "k2a0",
@@ -218,7 +218,7 @@
    "y": 360,
    "duzey": 2,
    "kod": "",
-   "renk": "3"
+   "renk": "5"
   },
   {
    "id": "k2a1",
@@ -338,13 +338,13 @@
  "sunum": {
   "proje": {
    "ad": "yol-haritasi",
-   "biten": 162,
-   "toplam": 211,
-   "yuzde": 76
+   "biten": 178,
+   "toplam": 214,
+   "yuzde": 83
   },
   "simdi": {
-   "kod": "MOT-KOS-4",
-   "baslik": "yh-isci alt ajan tipi: sözleşme sistem isteminde, Agent istemi yalnız paket (~600 bayt)",
+   "kod": "YAY-HER-1d",
+   "baslik": "Gizlilik denetimi: yayın paketinde proje adı, kişisel yol, e-posta, kullanıcı adı yok; denetim testi yayından önce çalışır",
    "sade": "",
    "kilometre": ""
   },
@@ -1140,9 +1140,9 @@
       "kod": "MOT-BAS",
       "ad": "Başlangıç hattı 4",
       "not": "Başlangıç hattı 4.md",
-      "biten": 2,
+      "biten": 5,
       "toplam": 5,
-      "yuzde": 40,
+      "yuzde": 100,
       "simdi": false,
       "maddeler": [
        {
@@ -1183,14 +1183,14 @@
         "numara": "19",
         "baslik": "Kanıt biçimi: hat.md önerdiği 'skill: kurulu <ad>, aday yok' kanıtı yh bitti'de tanınmıyor",
         "sade": "",
-        "durum": "bekliyor",
+        "durum": "bitti",
         "havuz": false,
         "kilometre": "",
         "bagimli": [],
         "simdi": false,
-        "biten": 0,
+        "biten": 1,
         "toplam": 1,
-        "yuzde": 0,
+        "yuzde": 100,
         "alt": []
        },
        {
@@ -1199,14 +1199,14 @@
         "numara": "20",
         "baslik": "benzer aşaması [arastirma] ag = kapali iken kapanamıyor: L boyut 5 depo + GitHub doğrulaması ister; iç taramayla kapanış yolu",
         "sade": "",
-        "durum": "bekliyor",
+        "durum": "bitti",
         "havuz": false,
         "kilometre": "",
         "bagimli": [],
         "simdi": false,
-        "biten": 0,
+        "biten": 1,
         "toplam": 1,
-        "yuzde": 0,
+        "yuzde": 100,
         "alt": []
        },
        {
@@ -1215,14 +1215,14 @@
         "numara": "21",
         "baslik": "maddeler aşaması kilometre taşına bağlamıyor: yh ekle --kilometre yok, plan sonunda M1/M2 0/0 görünüyor",
         "sade": "",
-        "durum": "bekliyor",
+        "durum": "bitti",
         "havuz": false,
         "kilometre": "",
         "bagimli": [],
         "simdi": false,
-        "biten": 0,
+        "biten": 1,
         "toplam": 1,
-        "yuzde": 0,
+        "yuzde": 100,
         "alt": []
        }
       ]
@@ -2131,7 +2131,7 @@
           "numara": "5f",
           "baslik": "Görsel deneme: bu depoda iki harita üretilir, kişiye gösterilir; kişi nerede olduğumuzu ve ne kadar kaldığını haritadan söyleyebiliyorsa onay",
           "sade": "",
-          "durum": "bekliyor",
+          "durum": "karar",
           "havuz": false,
           "kilometre": "",
           "bagimli": [
@@ -2179,10 +2179,10 @@
       "kod": "MOT-KOS",
       "ad": "Plan yürütücü",
       "not": "Plan yürütücü.md",
-      "biten": 10,
+      "biten": 16,
       "toplam": 16,
-      "yuzde": 62,
-      "simdi": true,
+      "yuzde": 100,
+      "simdi": false,
       "maddeler": [
        {
         "kod": "MOT-KOS-1",
@@ -2383,14 +2383,14 @@
         "numara": "4",
         "baslik": "yh-isci alt ajan tipi: sözleşme sistem isteminde, Agent istemi yalnız paket (~600 bayt)",
         "sade": "",
-        "durum": "yapiliyor",
+        "durum": "bitti",
         "havuz": false,
         "kilometre": "",
         "bagimli": [],
-        "simdi": true,
-        "biten": 0,
+        "simdi": false,
+        "biten": 1,
         "toplam": 1,
-        "yuzde": 0,
+        "yuzde": 100,
         "alt": []
        },
        {
@@ -2399,14 +2399,14 @@
         "numara": "5",
         "baslik": "Orkestratör hafif modelde: /yh-kos komutu sonnet ile koşar, işi alt ajanlar yapar",
         "sade": "",
-        "durum": "bekliyor",
+        "durum": "bitti",
         "havuz": false,
         "kilometre": "",
         "bagimli": [],
         "simdi": false,
-        "biten": 0,
+        "biten": 1,
         "toplam": 1,
-        "yuzde": 0,
+        "yuzde": 100,
         "alt": []
        },
        {
@@ -2415,14 +2415,14 @@
         "numara": "6",
         "baslik": "Alt ajan çıkışı tek satır; kanıt motorda (yh bitti), kaydet özeti kısalır",
         "sade": "",
-        "durum": "bekliyor",
+        "durum": "bitti",
         "havuz": false,
         "kilometre": "",
         "bagimli": [],
         "simdi": false,
-        "biten": 0,
+        "biten": 1,
         "toplam": 1,
-        "yuzde": 0,
+        "yuzde": 100,
         "alt": []
        },
        {
@@ -2431,14 +2431,14 @@
         "numara": "7",
         "baslik": "Küçük maddeleri grupla: aynı alan + aynı model/efor + küçük boyut 2-3 madde tek alt ajana",
         "sade": "",
-        "durum": "bekliyor",
+        "durum": "bitti",
         "havuz": false,
         "kilometre": "",
         "bagimli": [],
         "simdi": false,
-        "biten": 0,
+        "biten": 1,
         "toplam": 1,
-        "yuzde": 0,
+        "yuzde": 100,
         "alt": []
        },
        {
@@ -2447,14 +2447,14 @@
         "numara": "8",
         "baslik": "Kişi yokken onay: context-mode Agent istemini değiştiriyor, auto mod ilk çağrıyı onaylamıyor. Yerel eklenti yaması ([ctx:atla]) eklenti güncellemesinde kaybolur; yh saglik denetlesin",
         "sade": "",
-        "durum": "bekliyor",
+        "durum": "bitti",
         "havuz": false,
         "kilometre": "",
         "bagimli": [],
         "simdi": false,
-        "biten": 0,
+        "biten": 1,
         "toplam": 1,
-        "yuzde": 0,
+        "yuzde": 100,
         "alt": []
        },
        {
@@ -2463,14 +2463,14 @@
         "numara": "9",
         "baslik": "Bağlam ölçümü abartılı: Stop kancası transcript JSONL baytını (meta + kanca yükü dahil) bağlam sayıyor; ince orkestratör %86 görünüp erken DUR alıyor",
         "sade": "",
-        "durum": "bekliyor",
+        "durum": "bitti",
         "havuz": false,
         "kilometre": "",
         "bagimli": [],
         "simdi": false,
-        "biten": 0,
+        "biten": 1,
         "toplam": 1,
-        "yuzde": 0,
+        "yuzde": 100,
         "alt": []
        }
       ]
@@ -2479,9 +2479,9 @@
       "kod": "MOT-KOS",
       "ad": "Plan yürütücü 2",
       "not": "Plan yürütücü 2.md",
-      "biten": 9,
+      "biten": 10,
       "toplam": 10,
-      "yuzde": 90,
+      "yuzde": 100,
       "simdi": false,
       "maddeler": [
        {
@@ -2588,14 +2588,14 @@
         "numara": "16",
         "baslik": "Model kararı Claude'da: madde eklenirken (yh ekle, hat maddeler, fikir yerlestir) Claude zorluğu değerlendirip efor:: yazar; anahtar sözcük tablosu yalnız yedek",
         "sade": "",
-        "durum": "bekliyor",
+        "durum": "bitti",
         "havuz": false,
         "kilometre": "",
         "bagimli": [],
         "simdi": false,
-        "biten": 0,
+        "biten": 1,
         "toplam": 1,
-        "yuzde": 0,
+        "yuzde": 100,
         "alt": []
        },
        {
@@ -3118,9 +3118,9 @@
       "kod": "MOT-KOS",
       "ad": "Plan yürütücü 5",
       "not": "Plan yürütücü 5.md",
-      "biten": 0,
-      "toplam": 3,
-      "yuzde": 0,
+      "biten": 6,
+      "toplam": 6,
+      "yuzde": 100,
       "simdi": false,
       "maddeler": [
        {
@@ -3129,14 +3129,14 @@
         "numara": "26",
         "baslik": "kos kaydet yazma sınırı motorun kendi önbelleğini (.yolharitasi/onbellek/*.json) alt ajan yazması sayıyor; kapanmış maddeye TEKRAR (opus) veriyor",
         "sade": "",
-        "durum": "bekliyor",
+        "durum": "bitti",
         "havuz": false,
         "kilometre": "",
         "bagimli": [],
         "simdi": false,
-        "biten": 0,
+        "biten": 1,
         "toplam": 1,
-        "yuzde": 0,
+        "yuzde": 100,
         "alt": []
        },
        {
@@ -3145,14 +3145,14 @@
         "numara": "27",
         "baslik": "kos durum zincirde bağlamı ve madde ölçümünü okuyamıyor ('bağlam bilinmiyor', 'ölçülemedi'): %70 eşiği fiilen çalışmıyor",
         "sade": "",
-        "durum": "bekliyor",
+        "durum": "bitti",
         "havuz": false,
         "kilometre": "",
         "bagimli": [],
         "simdi": false,
-        "biten": 0,
+        "biten": 1,
         "toplam": 1,
-        "yuzde": 0,
+        "yuzde": 100,
         "alt": []
        },
        {
@@ -3161,14 +3161,62 @@
         "numara": "28",
         "baslik": "context-mode kancası alt ajan istemini değiştiriyor: blok isteme önceden konunca ilk çağrı geçiyor ama ana sohbete madde başına ~4 KB ekleniyor; reference/kos.md'ye yaz ya da kancayı alt ajanda kapat",
         "sade": "",
-        "durum": "bekliyor",
+        "durum": "bitti",
         "havuz": false,
         "kilometre": "",
         "bagimli": [],
         "simdi": false,
-        "biten": 0,
+        "biten": 1,
         "toplam": 1,
-        "yuzde": 0,
+        "yuzde": 100,
+        "alt": []
+       },
+       {
+        "kod": "MOT-KOS-29",
+        "id": "mot-kos-29",
+        "numara": "29",
+        "baslik": "kos sonraki --grupla N CLI bayrağı (cli.py) + kos.md ve yh-kos.md GRUP akış metni",
+        "sade": "",
+        "durum": "bitti",
+        "havuz": false,
+        "kilometre": "",
+        "bagimli": [],
+        "simdi": false,
+        "biten": 1,
+        "toplam": 1,
+        "yuzde": 100,
+        "alt": []
+       },
+       {
+        "kod": "MOT-KOS-30",
+        "id": "mot-kos-30",
+        "numara": "30",
+        "baslik": "Tek zincir kilidi: sürücü ya da başka hesap zinciri sürerken kos sonraki DUR verir (iki hesap aynı işi yapmasın)",
+        "sade": "",
+        "durum": "bitti",
+        "havuz": false,
+        "kilometre": "",
+        "bagimli": [],
+        "simdi": false,
+        "biten": 1,
+        "toplam": 1,
+        "yuzde": 100,
+        "alt": []
+       },
+       {
+        "kod": "MOT-KOS-31",
+        "id": "mot-kos-31",
+        "numara": "31",
+        "baslik": "Aynı hesapta ikinci sohbet kilidi (oturum kimliği) + yazma kancası: zincir başka yerde sürerken Edit/Write reddedilir",
+        "sade": "",
+        "durum": "bitti",
+        "havuz": false,
+        "kilometre": "",
+        "bagimli": [],
+        "simdi": false,
+        "biten": 1,
+        "toplam": 1,
+        "yuzde": 100,
         "alt": []
        }
       ]
@@ -3973,7 +4021,7 @@
       "biten": 2,
       "toplam": 11,
       "yuzde": 18,
-      "simdi": false,
+      "simdi": true,
       "maddeler": [
        {
         "kod": "YAY-HER-1",
@@ -3987,7 +4035,7 @@
         "bagimli": [
          "MOT-BAS-1"
         ],
-        "simdi": false,
+        "simdi": true,
         "biten": 2,
         "toplam": 11,
         "yuzde": 18,
@@ -4050,7 +4098,7 @@
           "havuz": false,
           "kilometre": "",
           "bagimli": [],
-          "simdi": false,
+          "simdi": true,
           "biten": 0,
           "toplam": 1,
           "yuzde": 0,
@@ -4472,9 +4520,9 @@
       ]
      }
     ],
-    "biten": 162,
-    "toplam": 211,
-    "yuzde": 76,
+    "biten": 178,
+    "toplam": 214,
+    "yuzde": 83,
     "simdi": true
    }
   ]

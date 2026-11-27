@@ -12,6 +12,7 @@ from tests.ornek import KasaTesti
 from yolharitasi import bilgi, gorunum, kurulum
 from yolharitasi.ayar import yukle
 from yolharitasi.dogrula import dogrula
+from yolharitasi.harita import Harita
 
 KOK = Path(__file__).resolve().parent.parent
 
@@ -62,6 +63,27 @@ class DogrulaTesti(KasaTesti):
         )
         kisi = [b.mesaj for b in dogrula(self.ayar) if b.mesaj.startswith("kisi::")]
         self.assertEqual(kisi, ["kisi:: karar | el | onay | §8 olmalı (ben)"])
+
+    def test_efor_yok_uyarir_ekle_yazar(self) -> None:
+        # MOT-KOS-16: efor:: yazılmamış açık yaprak uyarılır; `yh ekle` Claude yazmazsa tablo yedeğini yazar.
+        from yolharitasi import islem
+
+        self.not_yaz(
+            "alanlar/UI-UX/Efor.md",
+            "---\ntur: alan\nkod: UI-EFR\nkategori: \"[[UI-UX]]\"\n---\n# Efor\n\n"
+            "- [ ] **1** a [id:: ui-efr-1] ^ui-efr-1\n"
+            "- [ ] **2** b [id:: ui-efr-2] ^ui-efr-2\n"
+            "  - efor:: opus-high\n",
+        )
+        efor = [b.mesaj for b in dogrula(self.ayar) if b.mesaj.startswith("efor::") and "ui-efr" in b.mesaj.lower()]
+        self.assertEqual(len(efor), 1)
+        self.assertIn("ui-efr-1", efor[0].lower())
+        kimlik = islem.ekle(self.ayar, "UI-EFR", "yeni iş")
+        verilen = islem.ekle(self.ayar, "UI-EFR", "zor iş", alanlar={"efor": "opus-xhigh"})
+        h = Harita.yukle(self.ayar)
+        self.assertEqual(h.madde(verilen).deger("efor"), "opus-xhigh")
+        self.assertTrue(h.madde(kimlik).deger("efor"))
+        self.assertFalse([b for b in dogrula(self.ayar) if b.mesaj.startswith("efor::") and kimlik in b.mesaj.lower()])
 
     def test_bicim_surumu(self) -> None:
         yol = self.kok / ".yolharitasi.toml"

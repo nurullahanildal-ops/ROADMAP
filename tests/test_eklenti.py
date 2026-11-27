@@ -108,6 +108,21 @@ class SaglikTesti(KasaTesti):
         self.assertIn("Önce B, sonra A.", bolum)
         self.assertNotIn("bitti.", bolum, "yalnız bağlı bölüm")
 
+    def test_ctx_yamasi_denetimi(self) -> None:
+        ev = Path(tempfile.mkdtemp(prefix="yh-ev-"))
+        self.addCleanup(shutil.rmtree, ev, True)
+        self.assertEqual(saglik.ctx_yamasi(ev), [], "eklenti yoksa uyarı yok")
+        r = ev / ".claude" / "plugins" / "cache" / "context-mode" / "context-mode" / "1.0.1" / "hooks" / "core" / "routing.mjs"
+        r.parent.mkdir(parents=True)
+        r.write_text("if (x) return updated;", encoding="utf-8")
+        u = saglik.ctx_yamasi(ev)
+        self.assertEqual(len(u), 1)
+        self.assertIn("context-mode yaması yok (1.0.1", u[0])
+        r.write_text('if (prompt.includes("[ctx:atla]")) return null;', encoding="utf-8")
+        self.assertEqual(saglik.ctx_yamasi(ev), [])
+        with mock.patch.object(saglik, "ctx_yamasi", return_value=["context-mode yaması yok (deneme)"]):
+            self.assertIn("context-mode yaması yok (deneme)", saglik.saglik(self.ayar))
+
     def test_cift_kural_ve_uyarla(self) -> None:
         cmd = self.kok / "CLAUDE.md"
         cmd.write_text("# Proje\n\n## 1. Kaynak\n\nx\n\n## 2d. SONRAKİ ADIM kartı\n\ny\n", encoding="utf-8", newline="\n")
@@ -177,6 +192,21 @@ class KancaTesti(KasaTesti):
         v = json.loads((self.ayar.durum_dizini / "baglam.json").read_text(encoding="utf-8"))
         self.assertEqual((v["yuzde"], v["oturum"]), (50, "o2"))
 
+    def test_bitis_buyuk_transcript_kucuk_usage(self) -> None:
+        """MOT-KOS-9: JSONL baytı değil son ana-zincir assistant usage'ı sayılır; sidechain atlanır."""
+        konusma = self.kok / "konusma.jsonl"
+        kucuk = {"input_tokens": 10, "cache_read_input_tokens": 19_990, "output_tokens": 0}
+        yan = {"input_tokens": 190_000, "output_tokens": 0}
+        satirlar = [
+            json.dumps({"type": "user", "message": "x" * 1_500_000}),
+            json.dumps({"type": "assistant", "message": {"usage": kucuk}}),
+            json.dumps({"type": "assistant", "isSidechain": True, "message": {"usage": yan}}),
+        ]
+        konusma.write_text("\n".join(satirlar) + "\n", encoding="utf-8")
+        self.calistir("bitis", {"cwd": str(self.kok), "transcript_path": str(konusma), "session_id": "o3"})
+        v = json.loads((self.ayar.durum_dizini / "baglam.json").read_text(encoding="utf-8"))
+        self.assertEqual(v["yuzde"], 10, "bayt tahmini olsa %100 çıkardı")
+
 
 class EtkiNiyetiTesti(KasaTesti):
     def test_etki_maddeyi_bulur(self) -> None:
@@ -209,6 +239,7 @@ class EklentiDosyalariTesti(unittest.TestCase):
             self.assertRegex(metin, r"^---\nname: [a-z-]+\ndescription: .+\n---\n")
         skill = (KOK / "skills" / "yh" / "SKILL.md").read_text(encoding="utf-8")
         self.assertLessEqual(len(skill.encode("utf-8")), 6 * 1024, "SKILL.md kısa kalır; ayrıntı reference/")
+        self.assertIn("efor:: <model>-<efor>", skill, "SKILL kuralı: madde eklerken efor yaz (MOT-KOS-16)")
         for ad in ("bicim", "siralama", "beyin", "devir", "dosya", "fikir"):
             self.assertTrue((KOK / "skills" / "yh" / "reference" / f"{ad}.md").is_file())
         for niyet in beyin.NIYETLER:

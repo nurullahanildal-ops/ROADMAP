@@ -22,16 +22,19 @@ ayrıca bağlam ölçümü bozulur). Model paketten kesin uygulanır; efor "en i
    tek satırla ver ve dur (sürücü ayrı süreçte, sohbet kapansa da sürer; izleme `yh kos durum`). Değilse paket: ID, model,
    efor, `yürüt:` satırı, görev, dosyalar, doğrulama, dersler.
 2. `yürüt: bu sohbet` → maddeyi bu sohbette yap; aşağıdaki sözleşme aynen geçerli (yalnız maddenin dosyaları, kanıtla
-   `yh bitti`), sonucu 5 satır yaz ve 3'e geç. `yürüt: alt ajan` → Agent: `model` = paketteki model, `effort` = paketteki
+   `yh bitti`), sonucu tek satır yaz ve 3'e geç. `yürüt: alt ajan` → Agent: `model` = paketteki model, `effort` = paketteki
    efor (kişi `/yh-kos` yazdı: açık istek), `subagent_type` `yh-isci`, istem = `[ctx:atla]` + paketin tamamı, başka bir şey
    değil. Sözleşme `.claude/agents/yh-isci.md` sistem isteminde (MOT-KOS-4), istemde tekrarlanmaz; yh-isci'de Agent aracı
    yok. Tip yüklü değilse (oturum açıldıktan sonra yazıldı) general-purpose + paket + aşağıdaki sözleşme. Ön planda bekle.
    `[ctx:atla]`: context-mode kancası Agent istemini değiştirince auto mod onayı düşer (kişi yokken zincir durur); yerel
    eklenti yaması bu işaretle istemi olduğu gibi bırakır (MOT-KOS-8).
-3. Alt ajanın ≤ 5 satırlık sonucu → `yh kos kaydet <ID> --ozet "<sonuç>"`. `TAMAM` → 1. `TEKRAR` → aynı madde bir kez daha
+3. Alt ajanın tek satırlık sonucu → `yh kos kaydet <ID> --ozet "<sonuç>"` (özet ≤ 160 karakter). `TAMAM` → 1. `TEKRAR` → aynı madde bir kez daha
    (efor +1). Satırın sonu `devam: aynı ajan` (model değişmedi) ise yeni ajan açma: aynı alt ajana SendMessage ile
    "kapanmadı: <neden>; devam et" yaz (dosyaları yeniden okumaz); `devam: yeni ajan` (model değişti) ise yeni Agent. `DUR` → dur.
-4. Ana sohbete yalnız paket + 5 satır girer; dosya okuma, test çıktısı alt ajanda kalır.
+   GRUP (MOT-KOS-7/29): `yh kos sonraki --grupla N` bağımsız eş maddeleri toplayabilir; çıktı `GRUP n paket: …` başlığı +
+   `---` ile ayrılmış PAKET'ler olur. Hepsi tek alt ajana (aynı model/efor) gider; eşler `[ ]` kalır, her madde ayrı
+   `yh bitti <ID>` ile kapanır, orkestratör her ID için ayrı `yh kos kaydet <ID>` verir. Bayraksız = tek paket (`--grupla 1`).
+4. Ana sohbete yalnız paket + 1 satır girer; dosya okuma, test çıktısı alt ajanda kalır.
 5. Paket ≤ 4 KB ve bağlamı taşır (`bağlam …` satırları, ≤ 1,4 KB): kaynak fikrin özeti, fikrin andığı TASARIM § başlık +
    ilk cümle (en çok 2), maddenin `.py` dosyalarında başlık / kabul sözcüğüne uyan fonksiyonların `dosya:satır ad` yerleri.
    Alt ajan bunlar için keşif okuması yapmaz; yalnız `yerler:` satırındaki satıra gider.
@@ -39,7 +42,7 @@ ayrıca bağlam ölçümü bozulur). Model paketten kesin uygulanır; efor "en i
 ## Gece sürücüsü (`yh kos sur`, MOT-KOS-10)
 
 Yönetici sohbet yok: betik her madde için yeni bir `claude -p --model <m> --effort <e>` oturumu açar (istem stdin'den:
-`[ctx:atla]` + paket + sözleşme), çıkışın son 5 satırını `kos kaydet`e verir, `TAMAM` / `TEKRAR` ile sürer. Bağlam eşiği
+`[ctx:atla]` + paket + sözleşme), çıkışın son satırını `kos kaydet`e verir, `TAMAM` / `TEKRAR` ile sürer. Bağlam eşiği
 kalmaz (her oturum taze). `TEKRAR`da model / efor `kaydet` çıktısındaki değerle yükselir.
 
 - Durur: plan bitti, kişi bekliyor, kapı / engel, 2 deneme kapanmadı, limit (çıkış ≠ 0 + "usage/rate limit"; madde `[/]` kalır),
@@ -73,6 +76,13 @@ kalmaz (her oturum taze). `TEKRAR`da model / efor `kaydet` çıktısındaki değ
   `[kos] gece_dali = false`. Ana dalda commit yine kişiye sorulur.
 - Sınır: `kos sur` gerçek claude çağırır (ağ + maliyet); kişi başlatır.
 
+## context-mode kancası ve alt ajan istemi (MOT-KOS-28)
+
+- Belirti: kanca Agent istemini değiştirir (istemden önce blok ekler); auto mod onayı düşer, madde başına ana sohbete ~4 KB girer.
+- Kural: istemin İLK satırı `[ctx:atla]` (komut adım 2, gece sürücüsü `kos.py` aynısını yapar). Bununla ilk çağrı değişmeden geçer.
+- Kalan maliyet: işaret kanca yamasının tanıdığı yerde çalışır; tanımayan kurulumda blok yine eklenir ve ~4 KB ana sohbette kalır.
+- Kancayı alt ajanda kapatmak (`~/.claude/settings.json`, eklenti, `.claude/`) kişiye aittir; motor ve ajan dokunmaz.
+
 ## Ölçüm (MOT-KOS-23a)
 
 `kos kaydet` madde başına iki sayıyı olaya (`kos_kaydet` / `kos_deneme`) yazar: `arac` (araç çağrısı sayısı) ve `token` (toplam girdi: input + cache okuma + cache yazma). `yh kos durum` son ölçümü, gece raporu madde başına `- Ölçüm <kod>: …` satırını gösterir.
@@ -91,6 +101,16 @@ kalmaz (her oturum taze). `TEKRAR`da model / efor `kaydet` çıktısındaki değ
 ya da sırada hazır madde yok. Bağlam ≥ `[kos] baglam_esigi` (varsayılan %70) durma değil devirdir: `DEVRET` → `yh kos devret`
 (aynı anda tek sürücü: kayıttaki sürücü yaşıyorsa `ZATEN SÜRÜYOR`; pid ölmüşse kayıt kapanır, yeniden başlar; takıldıysa
 `--zorla`). Sürücü ortamında `YH_KOS_SURUCU=1`, ana oturum kimliği yok.
+
+Tek zincir (MOT-KOS-30): iki hesap ya da sohbet + sürücü aynı maddeyi yapmasın diye `kos sonraki` önce `kos_canli.json`a bakar.
+Yaşayan sürücü bu süreç değilse `DUR zincir gece sürücüsünde (pid …, hesap …)`; kaydedilmemiş taze madde başka hesabın
+sohbetindeyse `DUR … başka hesabın sohbetinde sürüyor`; aynı hesapta başka oturumdaysa (`CLAUDE_CODE_SESSION_ID`) `DUR … başka
+sohbette sürüyor`. Kayıt hesap etiketini (`CLAUDE_CONFIG_DIR` dizin adı) ve oturumu taşır. Ölü pid ya da `[kos] oturum_sn`'den
+eski kayıt engellemez; sahibi kapandıysa `yh kos sonraki --zorla` devralır.
+
+Yazma kancası (MOT-KOS-31): `hooks/yh_kanca.py yazma`, PreToolUse `Edit|Write|MultiEdit|NotebookEdit`, her hesabın
+`settings.json`unda. Aynı koşulda (yaşayan sürücü ya da başka oturumun taze maddesi) yazmayı reddeder; sürücünün alt oturumu
+(`YH_KOS_SURUCU`) ve zinciri yürüten sohbet geçer. Bash ile yazma kapsam dışı.
 
 Bağlam ölçümü (MOT-KOS-20a): `kos sonraki` her çağrıda bu oturumun kaydını okur (`CLAUDE_CODE_SESSION_ID` →
 `~/.claude/projects/<kök>/<oturum>.jsonl`, son ana zincir asistan iletisinin `usage` toplamı / `[kos] baglam_token`,
@@ -112,4 +132,5 @@ Aynısı `.claude/agents/yh-isci.md` gövdesinde (ikisi birlikte değişir); gec
 - Yeni iş bulunursa `yh ekle <alan> "başlık" --bulundu <ID>`.
 - Okuma: fikir / alan notu cat edilmez (`yh goster`); önce `grep -n`, sonra en çok 60 satır `sed`; 300 satırdan büyük dosya bütün
   okunmaz; test çıktısı `-q | tail -20`.
-- Çıkış en çok 5 satır: `durum: bitti | kapanmadı | soru`, değişen dosyalar, kanıt, varsa bulunan iş / engel.
+- Çıkış TEK satır: `durum: bitti | kapanmadı | soru` + gerekiyorsa en çok 100 karakter neden / engel. Kanıt `yh bitti`de,
+  dosyalar yazma sınırı denetiminde: çıkışa yazılmaz.
