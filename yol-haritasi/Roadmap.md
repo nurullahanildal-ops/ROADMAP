@@ -3,17 +3,17 @@
 Kod üretir; asıl kaynak alan notları. Kişinin notu bloğun dışına.
 
 <!-- yh:roadmap -->
-**%94 bitti** (244 / 258) · bitiş ~1 gün
+**%92 bitti** (246 / 267) · bitiş ~1 gün
 
-▶ **Şimdi:** [[Plan yürütücü 5#^mot-kos-32c|MOT-KOS-32c Sohbet kancası: fikir ve karar yolları engellenmez, kuyruğa alınır ve kişiye söylenir; kod dosyasında engel sürer (test)]] · Motor › Plan yürütücü (5. parça) › 32 › 32c
-**Sıradaki:** 2. [[Plan yürütücü 5#^mot-kos-32d|MOT-KOS-32d]]
+▶ **Şimdi:** [[Plan yürütücü 6#^mot-kos-34b|MOT-KOS-34b Ön cevap süzgece yazılır; sırası gelince süzgeç CEVAP verir, madde beklemeye düşmez]] · Motor › Plan yürütücü (6. parça) › 34 › 34b
+**Sıradaki:** 1. [[Plan yürütücü 5#^mot-kos-32d|MOT-KOS-32d]] · 3. [[Plan yürütücü 6#^mot-kos-34c|MOT-KOS-34c]] · 4. [[Plan yürütücü 6#^mot-kos-35a|MOT-KOS-35a]]
 **Bekleyen sorular (2):** [[Harita 2#^mot-hrt-5c|MOT-HRT-5c]] · [[Harita 4#^mot-hrt-8d|MOT-HRT-8d]]
-**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (253 bitti kaydı, 14 gün)
+**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (255 bitti kaydı, 14 gün)
 
 ```mermaid
 flowchart TD
   P["yol-haritasi"]
-  P --> K0["Motor %97"]
+  P --> K0["Motor %94"]
   P --> K1["Eklenti %100"]
   P --> K2["Yayın %62"]
 ```
@@ -80,9 +80,21 @@ flowchart TD
   - -- [[Plan yürütücü 5#^mot-kos-32|32 Sürücü yazma kuyruğu: sohbet beklemez, commit yalnız maddenin dosyaları (F-0014)]] · sıra 1
     - ~~[[Plan yürütücü 5#^mot-kos-32a|32a İşçi yazı kaydı ve commit sınırı: sürücü ortamında yazma kancası işçinin yollarını kaydeder; madde commit'i yalnız bunları alır; kayıt yoksa fark yöntemi (test)]]~~
     - ~~[[Plan yürütücü 5#^mot-kos-32b|32b Yazma kuyruğu: sürücü canlıyken yh yazıları kuyruğa girer; madde arasında ve bitişte sırayla uygulanır; olay yazılır (test)]]~~
-    - ▶ **[[Plan yürütücü 5#^mot-kos-32c|32c Sohbet kancası: fikir ve karar yolları engellenmez, kuyruğa alınır ve kişiye söylenir; kod dosyasında engel sürer (test)]]** · sıra 1
-    - ★ [[Plan yürütücü 5#^mot-kos-32d|32d Harita ve çakışma: pano sürücünün yerini ve kuyruk sayısını gösterir; uygulanamayan yazı sorun olur (test)]] · sıra 2
-- ~~[[Plan yürütücü 6|Plan yürütücü (6. parça)]]~~
+    - ~~[[Plan yürütücü 5#^mot-kos-32c|32c Sohbet kancası: fikir ve karar yolları engellenmez, kuyruğa alınır ve kişiye söylenir; kod dosyasında engel sürer (test)]]~~
+    - ★ [[Plan yürütücü 5#^mot-kos-32d|32d Harita ve çakışma: pano sürücünün yerini ve kuyruk sayısını gösterir; uygulanamayan yazı sorun olur (test)]] · sıra 1
+- -- **[[Plan yürütücü 6|Plan yürütücü (6. parça)]]**
+  - ~~[[Plan yürütücü 6#^mot-kos-33|33 Yazma kancası proje dışına yazmayı da reddediyor (geçici klasör)]]~~
+  - -- [[Plan yürütücü 6#^mot-kos-34|34 Önceden cevaplama: sıradaki işlerin kişi kapıları panelde sırası gelmeden cevaplanır]] · sıra 2
+    - ~~[[Plan yürütücü 6#^mot-kos-34a|34a Panel Sorular sıradaki işlerin kişi kapılarını ve olası sorularını öneri cevaplı listeler]]~~
+    - ▶ **[[Plan yürütücü 6#^mot-kos-34b|34b Ön cevap süzgece yazılır; sırası gelince süzgeç CEVAP verir, madde beklemeye düşmez]]** · sıra 2
+    - ★ [[Plan yürütücü 6#^mot-kos-34c|34c Cevaptan sonra madde değiştiyse ön cevap bayat sayılır, yeniden sorulur]] · sıra 3
+  - ★ [[Plan yürütücü 6#^mot-kos-35|35 Soruda atla, sür, cevapla geri ekle]] · sıra 4
+    - ★ [[Plan yürütücü 6#^mot-kos-35a|35a Sohbet koşusu soruda ve kişi kapısında durmaz; askiya_al yalnız yürüyen maddeyi korur]] · sıra 4
+    - ★ [[Plan yürütücü 6#^mot-kos-35b|35b Kişi sorusu en az 2 seçenek ve öneri taşır (işçi sorusu, kapı sorusu)]] · sıra 5
+    - ★ [[Plan yürütücü 6#^mot-kos-35c|35c Panel Sorular her sorunun altında atlanan bağlı maddeleri gösterir]] · sıra 6
+    - ★ [[Plan yürütücü 6#^mot-kos-35d|35d Cevaplanan madde ve bağlıları sıranın önüne girer]] · sıra 7
+    - ★ [[Plan yürütücü 6#^mot-kos-35e|35e Hazır iş bitince sürücü ve sohbet koşusu durur; DUR metni bekleyen soru ve atlanan madde sayısını verir]] · sıra 8
+    - ★ [[Plan yürütücü 6#^mot-kos-35f|35f Uçtan uca test: soru, atla, başka madde biter, cevap, öne girer, bağlı açılır]] · sıra 9
 - ~~[[Sinir ağı|Sinir ağı]]~~
 - ~~[[Sorgu|Sorgu]]~~
 - ~~[[Çekirdek|Çekirdek]]~~

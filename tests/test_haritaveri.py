@@ -88,6 +88,20 @@ class PanoTesti(KasaTesti):
         self.assertIn("düğme her ajanda", soru[0]["soru"])
         self.assertEqual(ki["sayi"], len(ki["kapilar"]) + 1)
 
+    def test_kisiden_onden_sirasi_gelmemis_kapi(self) -> None:
+        """MOT-KOS-34a: bağımlılığı bitmemiş kişi kapılı iş `onden`de öneri cevapla durur; hazır kapı `kapilar`da kalır."""
+        alanlar = {"kisi": "el", "oneri": "onay"}
+        islem.ekle(self.ayar, "BE-SES", "Kişi onayı isteyen sonraki iş", bagimli=["be-ses-2"], alanlar=alanlar)
+        ki = haritaveri.pano(self.ayar, self.harita())["kisiden"]
+        onden = {x["kod"]: x for x in ki["onden"]}
+        yeni = next(x for k, x in onden.items() if "Kişi onayı" in x["baslik"])
+        self.assertIn("kişi (el)", yeni["neden"])
+        self.assertIn("bekliyor: BE-SES-2", yeni["bekleme"])
+        self.assertEqual((yeni["secenek"], yeni["oneri"]), (["onay", "ret"], "onay"))
+        self.assertTrue(yeni["soru"])
+        self.assertNotIn("BE-SES-5", onden, "hazır kapı zaten `kapilar`da")
+        self.assertNotIn(yeni["kod"], {x["kod"] for x in ki["kapilar"]})
+
     def test_son_devir_karti(self) -> None:
         self.assertIsNone(haritaveri.pano(self.ayar, self.harita())["son_devir"])
         devir.kart(self.ayar, baglam=10, calisma=self.kok)

@@ -1889,3 +1889,48 @@
 {"zaman": "2026-11-27T23:43:27+03:00", "olay": "soru", "id": null, "neden": "fikir: maddesiz, aynı turda"}
 {"zaman": "2026-11-27T23:46:23+03:00", "olay": "bitti", "id": "mot-kos-32b", "kanit": "test 641/641 (yeni tests/test_kos_kuyruk.py 7 test: kuyruğa alma, sıralı uygulama, olay, hatalı yazı, madde arası+bitiş); ruff ve mypy temiz", "tur": ["test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
 {"zaman": "2026-11-27T23:46:26+03:00", "olay": "kos_kaydet", "id": "mot-kos-32b", "sonuc": "tamam", "ozet": "durum: bitti", "arac": 19, "token": 760304}
+{"zaman": "2026-11-27T23:46:27+03:00", "olay": "kos_commit", "id": "mot-kos-32b", "sha": "4b27296", "dosya": 15}
+{"zaman": "2026-11-27T23:46:27+03:00", "olay": "kos_sur_tur", "id": "mot-kos-32b", "sonuc": "TAMAM"}
+{"zaman": "2026-11-27T23:46:27+03:00", "olay": "kos_sur_bitti", "neden": "motor kodu değişti: sürücü yeni süreçte yeniden başlıyor"}
+{"zaman": "2026-11-27T23:46:27+03:00", "olay": "kos_devret", "pid": 12912, "azami": 73}
+{"zaman": "2026-11-27T23:46:27+03:00", "olay": "kos_sur_basla"}
+{"zaman": "2026-11-27T23:46:27+03:00", "olay": "basla", "id": "mot-kos-32c", "zorla": null, "oturum": null}
+{"zaman": "2026-11-27T23:47:44+03:00", "olay": "kos_kuyruk_ekle", "dosya": "001795812464968-0000.json", "komut": "karar"}
+{"zaman": "2026-11-27T23:47:51+03:00", "olay": "kos_kuyruk_ekle", "dosya": "001795812471290-0001.json", "komut": "karar"}
+{"zaman": "2026-11-27T23:47:51+03:00", "olay": "kos_kuyruk_ekle", "dosya": "001795812471422-0002.json", "komut": "karar"}
+{"zaman": "2026-11-27T23:48:37+03:00", "olay": "kos_kuyruk_ekle", "dosya": "yol-haritasi/fikirler/F-0016 Soruları önceden cevapla sıradaki işlerin kişi kap.md", "komut": "yazi"}
+{"zaman": "2026-11-27T23:48:41+03:00", "olay": "kos_kuyruk_ekle", "dosya": "yol-haritasi/fikirler/F-0016 Soruları önceden cevapla sıradaki işlerin kişi kap.md", "komut": "yazi"}
+{"zaman": "2026-11-27T23:48:44+03:00", "olay": "kos_kuyruk_ekle", "dosya": "001795812524201-0003.json", "komut": "fikir"}
+{"zaman": "2026-11-27T23:48:48+03:00", "olay": "kos_kuyruk_ekle", "dosya": "001795812528417-0004.json", "komut": "fikir"}
+{"zaman": "2026-11-27T23:48:52+03:00", "olay": "devir", "model": "sonnet", "sohbet": "YENİ", "siradaki": "mot-kos-32c"}
+{"zaman": "2026-11-27T23:48:59+03:00", "olay": "bitti", "id": "mot-kos-32c", "kanit": "test 642/642 (yeni test_kos_kuyruk.test_sohbet_kancasi_fikir_karar_gecer_kod_engellenir: sürücü canlıyken fikir/karar yolu engellenmez, kos_kuyruk_ekle olayı + systemMessage; kod ve alan notu deny sürer); ruff ve mypy temiz", "tur": ["test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-27T23:49:02+03:00", "olay": "kos_kaydet", "id": "mot-kos-32c", "sonuc": "tamam", "ozet": "durum: bitti", "arac": 18, "token": 536615}
+{"zaman": "2026-11-27T23:49:02+03:00", "olay": "kos_commit", "id": "mot-kos-32c", "sha": "3691a40", "dosya": 2}
+{"zaman": "2026-11-27T23:49:02+03:00", "olay": "kos_sur_tur", "id": "mot-kos-32c", "sonuc": "TAMAM"}
+{"zaman": "2026-11-27T23:49:02+03:00", "olay": "karar", "karar": "K-0086", "id": null, "kaynak": "kisi", "kapsam": "proje"}
+{"zaman": "2026-11-27T23:49:02+03:00", "olay": "kos_kuyruk_uygula", "dosya": "001795812464968-0000.json", "komut": "karar"}
+{"zaman": "2026-11-27T23:49:02+03:00", "olay": "karar", "karar": "K-0087", "id": null, "kaynak": "kisi", "kapsam": "proje"}
+{"zaman": "2026-11-27T23:49:02+03:00", "olay": "kos_kuyruk_uygula", "dosya": "001795812471290-0001.json", "komut": "karar"}
+{"zaman": "2026-11-27T23:49:02+03:00", "olay": "karar", "karar": "K-0088", "id": null, "kaynak": "kisi", "kapsam": "proje"}
+{"zaman": "2026-11-27T23:49:02+03:00", "olay": "kos_kuyruk_uygula", "dosya": "001795812471422-0002.json", "komut": "karar"}
+{"zaman": "2026-11-27T23:49:02+03:00", "olay": "fikir_dogrula", "fikir": "F-0016", "durum": "kanitli", "eksik": 0, "dogrulanmadi": false}
+{"zaman": "2026-11-27T23:49:03+03:00", "olay": "kos_kuyruk_uygula", "dosya": "001795812524201-0003.json", "komut": "fikir"}
+{"zaman": "2026-11-27T23:49:03+03:00", "olay": "ekle", "id": "mot-kos-34", "ust": null, "bulundu": null}
+{"zaman": "2026-11-27T23:49:03+03:00", "olay": "ekle", "id": "mot-kos-34a", "ust": "mot-kos-34", "bulundu": null}
+{"zaman": "2026-11-27T23:49:03+03:00", "olay": "ekle", "id": "mot-kos-34b", "ust": "mot-kos-34", "bulundu": null}
+{"zaman": "2026-11-27T23:49:03+03:00", "olay": "ekle", "id": "mot-kos-34c", "ust": "mot-kos-34", "bulundu": null}
+{"zaman": "2026-11-27T23:49:03+03:00", "olay": "ekle", "id": "mot-kos-35", "ust": null, "bulundu": null}
+{"zaman": "2026-11-27T23:49:03+03:00", "olay": "ekle", "id": "mot-kos-35a", "ust": "mot-kos-35", "bulundu": null}
+{"zaman": "2026-11-27T23:49:03+03:00", "olay": "ekle", "id": "mot-kos-35b", "ust": "mot-kos-35", "bulundu": null}
+{"zaman": "2026-11-27T23:49:03+03:00", "olay": "ekle", "id": "mot-kos-35c", "ust": "mot-kos-35", "bulundu": null}
+{"zaman": "2026-11-27T23:49:03+03:00", "olay": "ekle", "id": "mot-kos-35d", "ust": "mot-kos-35", "bulundu": null}
+{"zaman": "2026-11-27T23:49:03+03:00", "olay": "ekle", "id": "mot-kos-35e", "ust": "mot-kos-35", "bulundu": null}
+{"zaman": "2026-11-27T23:49:03+03:00", "olay": "ekle", "id": "mot-kos-35f", "ust": "mot-kos-35", "bulundu": null}
+{"zaman": "2026-11-27T23:49:03+03:00", "olay": "fikir_yerlesti", "fikir": "F-0016", "alan": "MOT-KOS", "maddeler": ["MOT-KOS-34", "MOT-KOS-34a", "MOT-KOS-34b", "MOT-KOS-34c", "MOT-KOS-35", "MOT-KOS-35a", "MOT-KOS-35b", "MOT-KOS-35c", "MOT-KOS-35d", "MOT-KOS-35e", "MOT-KOS-35f"]}
+{"zaman": "2026-11-27T23:49:04+03:00", "olay": "kos_kuyruk_uygula", "dosya": "001795812528417-0004.json", "komut": "fikir"}
+{"zaman": "2026-11-27T23:49:04+03:00", "olay": "kos_sur_bitti", "neden": "motor kodu değişti: sürücü yeni süreçte yeniden başlıyor"}
+{"zaman": "2026-11-27T23:49:04+03:00", "olay": "kos_devret", "pid": 57080, "azami": 72}
+{"zaman": "2026-11-27T23:49:04+03:00", "olay": "kos_sur_basla"}
+{"zaman": "2026-11-27T23:49:04+03:00", "olay": "basla", "id": "mot-kos-34a", "zorla": null, "oturum": null}
+{"zaman": "2026-11-27T23:51:29+03:00", "olay": "bitti", "id": "mot-kos-34a", "kanit": "test: 644/644 OK (yeni test_kisiden_onden_sirasi_gelmemis_kapi, test_onden_kapi_dugmesi); ruff, mypy temiz; motor/yolharitasi/haritaveri.py _onden, harita/kokpit.js Önceden satırı", "tur": ["test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-27T23:51:32+03:00", "olay": "kos_kaydet", "id": "mot-kos-34a", "sonuc": "tamam", "ozet": "durum: bitti", "arac": 17, "token": 566877}

@@ -74,6 +74,10 @@ function beklenen(p) {
     o.push(esc(q.soru) + ((q.secenek || []).length ? " [" + q.secenek.map(esc).join(" / ") + "]" : "") +
       (q.oneri ? " · öneri: " + esc(q.oneri) : "") + cevapSatiri("soru", q.kod, q.secenek));
   });
+  (k.onden || []).forEach(function (m) {
+    o.push("Önceden: " + kod(m) + ' <span class="sade">(' + esc(m.neden) + "; " + esc(m.bekleme) + ")</span> " + esc(m.soru) +
+      (m.oneri ? " · öneri: " + esc(m.oneri) : "") + cevapSatiri("kapi", m.kod, []));
+  });
   return kutu("beklenen", "Senden beklenen (" + (k.sayi || 0) + ")", o.length ? liste(o) : "<p>Senden beklenen yok.</p>");
 }
 

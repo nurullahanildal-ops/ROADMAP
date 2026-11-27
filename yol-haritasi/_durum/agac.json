@@ -198,7 +198,7 @@
    "y": 360,
    "duzey": 2,
    "kod": "",
-   "renk": "5"
+   "renk": "3"
   },
   {
    "id": "k0a18",
@@ -208,7 +208,7 @@
    "y": 360,
    "duzey": 2,
    "kod": "",
-   "renk": "4"
+   "renk": "5"
   },
   {
    "id": "k0a19",
@@ -436,14 +436,14 @@
  "sunum": {
   "proje": {
    "ad": "yol-haritasi",
-   "biten": 244,
-   "toplam": 258,
-   "yuzde": 94
+   "biten": 246,
+   "toplam": 267,
+   "yuzde": 92
   },
   "simdi": {
-   "kod": "MOT-KOS-32c",
-   "baslik": "Sohbet kancası: fikir ve karar yolları engellenmez, kuyruğa alınır ve kişiye söylenir; kod dosyasında engel sürer (test)",
-   "sade": "Kişi beklemez, yazısının sıraya alındığını görür",
+   "kod": "MOT-KOS-34b",
+   "baslik": "Ön cevap süzgece yazılır; sırası gelince süzgeç CEVAP verir, madde beklemeye düşmez",
+   "sade": "Önceden verilen cevap sırası gelince kullanılır.",
    "kilometre": ""
   },
   "kilometreler": [],
@@ -4013,10 +4013,10 @@
       "kod": "MOT-KOS",
       "ad": "Plan yürütücü 5",
       "not": "Plan yürütücü 5.md",
-      "biten": 10,
+      "biten": 11,
       "toplam": 12,
-      "yuzde": 83,
-      "simdi": true,
+      "yuzde": 91,
+      "simdi": false,
       "maddeler": [
        {
         "kod": "MOT-KOS-26",
@@ -4156,10 +4156,10 @@
         "havuz": false,
         "kilometre": "",
         "bagimli": [],
-        "simdi": true,
-        "biten": 2,
+        "simdi": false,
+        "biten": 3,
         "toplam": 4,
-        "yuzde": 50,
+        "yuzde": 75,
         "alt": [
          {
           "kod": "MOT-KOS-32a",
@@ -4199,14 +4199,14 @@
           "numara": "32c",
           "baslik": "Sohbet kancası: fikir ve karar yolları engellenmez, kuyruğa alınır ve kişiye söylenir; kod dosyasında engel sürer (test)",
           "sade": "Kişi beklemez, yazısının sıraya alındığını görür",
-          "durum": "bekliyor",
+          "durum": "bitti",
           "havuz": false,
           "kilometre": "",
           "bagimli": [],
-          "simdi": true,
-          "biten": 0,
+          "simdi": false,
+          "biten": 1,
           "toplam": 1,
-          "yuzde": 0,
+          "yuzde": 100,
           "alt": []
          },
          {
@@ -4235,10 +4235,10 @@
       "kod": "MOT-KOS",
       "ad": "Plan yürütücü 6",
       "not": "Plan yürütücü 6.md",
-      "biten": 1,
-      "toplam": 1,
-      "yuzde": 100,
-      "simdi": false,
+      "biten": 2,
+      "toplam": 10,
+      "yuzde": 20,
+      "simdi": true,
       "maddeler": [
        {
         "kod": "MOT-KOS-33",
@@ -4255,6 +4255,184 @@
         "toplam": 1,
         "yuzde": 100,
         "alt": []
+       },
+       {
+        "kod": "MOT-KOS-34",
+        "id": "mot-kos-34",
+        "numara": "34",
+        "baslik": "Önceden cevaplama: sıradaki işlerin kişi kapıları panelde sırası gelmeden cevaplanır",
+        "sade": "",
+        "durum": "bekliyor",
+        "havuz": false,
+        "kilometre": "",
+        "bagimli": [],
+        "simdi": true,
+        "biten": 1,
+        "toplam": 3,
+        "yuzde": 33,
+        "alt": [
+         {
+          "kod": "MOT-KOS-34a",
+          "id": "mot-kos-34a",
+          "numara": "34a",
+          "baslik": "Panel Sorular sıradaki işlerin kişi kapılarını ve olası sorularını öneri cevaplı listeler",
+          "sade": "Sırası gelmemiş işlerin soruları da panelde görünür.",
+          "durum": "bitti",
+          "havuz": false,
+          "kilometre": "",
+          "bagimli": [],
+          "simdi": false,
+          "biten": 1,
+          "toplam": 1,
+          "yuzde": 100,
+          "alt": []
+         },
+         {
+          "kod": "MOT-KOS-34b",
+          "id": "mot-kos-34b",
+          "numara": "34b",
+          "baslik": "Ön cevap süzgece yazılır; sırası gelince süzgeç CEVAP verir, madde beklemeye düşmez",
+          "sade": "Önceden verilen cevap sırası gelince kullanılır.",
+          "durum": "bekliyor",
+          "havuz": false,
+          "kilometre": "",
+          "bagimli": [],
+          "simdi": true,
+          "biten": 0,
+          "toplam": 1,
+          "yuzde": 0,
+          "alt": []
+         },
+         {
+          "kod": "MOT-KOS-34c",
+          "id": "mot-kos-34c",
+          "numara": "34c",
+          "baslik": "Cevaptan sonra madde değiştiyse ön cevap bayat sayılır, yeniden sorulur",
+          "sade": "Madde değişirse eski cevap yeniden sorulur.",
+          "durum": "bekliyor",
+          "havuz": false,
+          "kilometre": "",
+          "bagimli": [],
+          "simdi": false,
+          "biten": 0,
+          "toplam": 1,
+          "yuzde": 0,
+          "alt": []
+         }
+        ]
+       },
+       {
+        "kod": "MOT-KOS-35",
+        "id": "mot-kos-35",
+        "numara": "35",
+        "baslik": "Soruda atla, sür, cevapla geri ekle",
+        "sade": "",
+        "durum": "bekliyor",
+        "havuz": false,
+        "kilometre": "",
+        "bagimli": [],
+        "simdi": false,
+        "biten": 0,
+        "toplam": 6,
+        "yuzde": 0,
+        "alt": [
+         {
+          "kod": "MOT-KOS-35a",
+          "id": "mot-kos-35a",
+          "numara": "35a",
+          "baslik": "Sohbet koşusu soruda ve kişi kapısında durmaz; askiya_al yalnız yürüyen maddeyi korur",
+          "sade": "Koşu soru gelince durmaz, başka işe geçer.",
+          "durum": "bekliyor",
+          "havuz": false,
+          "kilometre": "",
+          "bagimli": [],
+          "simdi": false,
+          "biten": 0,
+          "toplam": 1,
+          "yuzde": 0,
+          "alt": []
+         },
+         {
+          "kod": "MOT-KOS-35b",
+          "id": "mot-kos-35b",
+          "numara": "35b",
+          "baslik": "Kişi sorusu en az 2 seçenek ve öneri taşır (işçi sorusu, kapı sorusu)",
+          "sade": "Her soru panelde önerilen cevapla durur.",
+          "durum": "bekliyor",
+          "havuz": false,
+          "kilometre": "",
+          "bagimli": [],
+          "simdi": false,
+          "biten": 0,
+          "toplam": 1,
+          "yuzde": 0,
+          "alt": []
+         },
+         {
+          "kod": "MOT-KOS-35c",
+          "id": "mot-kos-35c",
+          "numara": "35c",
+          "baslik": "Panel Sorular her sorunun altında atlanan bağlı maddeleri gösterir",
+          "sade": "Panel hangi işlerin bu soruyu beklediğini gösterir.",
+          "durum": "bekliyor",
+          "havuz": false,
+          "kilometre": "",
+          "bagimli": [],
+          "simdi": false,
+          "biten": 0,
+          "toplam": 1,
+          "yuzde": 0,
+          "alt": []
+         },
+         {
+          "kod": "MOT-KOS-35d",
+          "id": "mot-kos-35d",
+          "numara": "35d",
+          "baslik": "Cevaplanan madde ve bağlıları sıranın önüne girer",
+          "sade": "Cevaplanan iş sıranın başına geçer.",
+          "durum": "bekliyor",
+          "havuz": false,
+          "kilometre": "",
+          "bagimli": [],
+          "simdi": false,
+          "biten": 0,
+          "toplam": 1,
+          "yuzde": 0,
+          "alt": []
+         },
+         {
+          "kod": "MOT-KOS-35e",
+          "id": "mot-kos-35e",
+          "numara": "35e",
+          "baslik": "Hazır iş bitince sürücü ve sohbet koşusu durur; DUR metni bekleyen soru ve atlanan madde sayısını verir",
+          "sade": "İş kalmayınca koşu durur ve kaç sorunun beklediğini söyler.",
+          "durum": "bekliyor",
+          "havuz": false,
+          "kilometre": "",
+          "bagimli": [],
+          "simdi": false,
+          "biten": 0,
+          "toplam": 1,
+          "yuzde": 0,
+          "alt": []
+         },
+         {
+          "kod": "MOT-KOS-35f",
+          "id": "mot-kos-35f",
+          "numara": "35f",
+          "baslik": "Uçtan uca test: soru, atla, başka madde biter, cevap, öne girer, bağlı açılır",
+          "sade": "Bütün döngü tek testte denenir.",
+          "durum": "bekliyor",
+          "havuz": false,
+          "kilometre": "",
+          "bagimli": [],
+          "simdi": false,
+          "biten": 0,
+          "toplam": 1,
+          "yuzde": 0,
+          "alt": []
+         }
+        ]
        }
       ]
      },
@@ -5585,9 +5763,9 @@
       ]
      }
     ],
-    "biten": 244,
-    "toplam": 258,
-    "yuzde": 94,
+    "biten": 246,
+    "toplam": 267,
+    "yuzde": 92,
     "simdi": true
    }
   ]

@@ -20,11 +20,12 @@ from .bicim import BITMIS, Madde
 from .bilgi import kararlar as bilgi_kararlar
 from .gorunum import sayilar
 from .harita import Harita
-from .sira import acar, bekleme_nedeni, havuzda, imlec, sirala
+from .sira import acar, bekleme_nedeni, havuzda, imlec, kapi, sirala
 
 VERI_BICIMI = 1
 DOSYA = "harita.json"
 SIRADAKI = 5
+ONDEN_EN_COK = 10  # sırası gelmemiş işlerden en çok kaç kişi kapısı panelde önceden sorulur
 REDDEDILEN_EN_COK = 20
 GUN_EN_COK = 30  # zaman çizelgesinde en son kaç gün
 AYRINTI_METIN = 400  # kabul / kanıt metni en çok bu uzunlukta
@@ -136,7 +137,41 @@ def _kisiden(h: Harita, otomatik: bool) -> dict[str, Any]:
                 "acar": acar(h, m, ters),
             }
         )
-    return {"sayi": len(kapilar) + len(sorular), "kapilar": kapilar, "sorular": sorular}
+    return {
+        "sayi": len(kapilar) + len(sorular),
+        "kapilar": kapilar,
+        "sorular": sorular,
+        "onden": _onden(h, otomatik, ters),
+    }
+
+
+def _onden(h: Harita, otomatik: bool, ters: dict[str, list[str]]) -> list[dict[str, Any]]:
+    """Sırası gelmemiş işlerin kişi kapıları (MOT-KOS-34a): madde bağımlılık ya da üst `[?]` yüzünden bekliyor ve ayrıca
+    kişi / korunan yol kapısı var. Kişi sırası gelmeden görür, öneri cevapla yanıtlar. Yan etkisiz."""
+    sonuc = []
+    for m in h.maddeler.values():
+        if not (m.yaprak and m.kutu in " /"):
+            continue
+        k = kapi(h, m, otomatik)
+        bekleme = bekleme_nedeni(h, m, otomatik, kapilar=False)
+        if not k or not k.startswith(("kapı: kişi", "kapı: korunan")) or not bekleme:
+            continue  # kapı yok, ya da kapıdan başka engel yok (o zaman `kapilar` listesinde)
+        if not bekleme.startswith(("bekliyor", "üstü")):
+            continue
+        secenek = list(m.alanlar.get("secenek", [])) or ["onay", "ret"]
+        sonuc.append(
+            {
+                **_madde(h, m),
+                "neden": k,
+                "bekleme": bekleme,
+                "soru": m.deger("soru") or f"{m.kod} sırası gelince {k.removeprefix('kapı: ')} gerekecek; şimdi onaylansın mı?",
+                "secenek": secenek,
+                "oneri": m.deger("oneri") or secenek[0],
+                "acar": acar(h, m, ters),
+            }
+        )
+    sonuc.sort(key=lambda x: (-x["acar"], x["kod"]))
+    return sonuc[:ONDEN_EN_COK]
 
 
 def _oneri(ayar: Ayar, h: Harita, gunluk: float) -> dict[str, Any] | None:
