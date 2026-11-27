@@ -1,0 +1,63 @@
+{
+  "name": "yh-harita",
+  "displayName": "yh Harita",
+  "version": "0.1.0",
+  "publisher": "yh",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "main": "./extension.js",
+  "activationEvents": [
+    "onCommand:yh.haritayiAc",
+    "workspaceContains:yol-haritasi/_durum/harita.json"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "yh.haritayiAc",
+        "title": "yh: Haritayı aç"
+      }
+    ],
+    "walkthroughs": [
+      {
+        "id": "yh.baslarken",
+        "title": "yh ile başla",
+        "description": "Dört adımda yol haritası: kur, anlat, aç, sür.",
+        "steps": [
+          {
+            "id": "yh.kur",
+            "title": "yh eklentisini kur",
+            "description": "Eklentiyi kişi onayıyla VS Code'a kur.",
+            "media": {
+              "markdown": "media/kur.md"
+            }
+          },
+          {
+            "id": "yh.anlat",
+            "title": "Projeni anlat",
+            "description": "/yh ile projeni kısaca anlat; yh haritayı çıkarır.",
+            "media": {
+              "markdown": "media/anlat.md"
+            }
+          },
+          {
+            "id": "yh.ac",
+            "title": "Haritayı aç",
+            "description": "Paleti aç: yh: Haritayı aç.",
+            "media": {
+              "markdown": "media/ac.md"
+            }
+          },
+          {
+            "id": "yh.sur",
+            "title": "/yh ile sür",
+            "description": "Sıradaki işi /yh <ID> ile yaptır.",
+            "media": {
+              "markdown": "media/sur.md"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

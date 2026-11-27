@@ -8,7 +8,7 @@ boyut: XL
 merdiven: 2
 dogrulandi: evet
 maddeler: mot-hrt-1, mot-hrt-1a, mot-hrt-1b, mot-hrt-1c, mot-hrt-1d, mot-hrt-2, mot-hrt-2a, mot-hrt-2b, mot-hrt-2c, mot-hrt-2d, mot-hrt-3, mot-hrt-3a, mot-hrt-3b, mot-hrt-3c, mot-hrt-3d, mot-hrt-4, mot-hrt-4a, mot-hrt-4b, mot-hrt-4c, mot-hrt-5, mot-hrt-5a, mot-hrt-5b, mot-hrt-5c, mot-hrt-1e, mot-hrt-1f, mot-hrt-3e, mot-hrt-3f
-ilerleme: 21/27
+ilerleme: 23/27
 ---
 # F-0012 Kendi harita: VS Code panelinde kokpit + yol, yeni kişi yönlendirilir
 

@@ -118,7 +118,7 @@
    "y": 360,
    "duzey": 2,
    "kod": "",
-   "renk": "5"
+   "renk": "4"
   },
   {
    "id": "k0a10",
@@ -128,7 +128,7 @@
    "y": 360,
    "duzey": 2,
    "kod": "",
-   "renk": ""
+   "renk": "5"
   },
   {
    "id": "k0a11",
@@ -380,14 +380,14 @@
  "sunum": {
   "proje": {
    "ad": "yol-haritasi",
-   "biten": 222,
+   "biten": 223,
    "toplam": 245,
-   "yuzde": 90
+   "yuzde": 91
   },
   "simdi": {
-   "kod": "MOT-HRT-4b",
-   "baslik": "VS Code Başlarken adımları: kur, projeni anlat, haritayı aç, /yh ile sür (test: bildirim dosyası)",
-   "sade": "VS Code'un başlangıç sayfasında yh'nin kullanım adımları görünür",
+   "kod": "MOT-HRT-5b",
+   "baslik": "Uçtan uca: boş örnek projede kurulum, karşılama, harita; madde bitince panel ve yedek yenilenir; dogrula temiz (test)",
+   "sade": "Sıfırdan kurulumdan ilk biten işe kadar bütün akış sınanır",
    "kilometre": ""
   },
   "kilometreler": [],
@@ -2347,10 +2347,10 @@
       "kod": "MOT-HRT",
       "ad": "Harita",
       "not": "Harita.md",
-      "biten": 18,
+      "biten": 19,
       "toplam": 19,
-      "yuzde": 94,
-      "simdi": true,
+      "yuzde": 100,
+      "simdi": false,
       "maddeler": [
        {
         "kod": "MOT-HRT-1",
@@ -2673,14 +2673,14 @@
         "numara": "4",
         "baslik": "İlk kurulum yönlendirmesi (K-0073)",
         "sade": "yh'yi bilmeden kuran kişi ilk açılışta adım adım yönlendirilir",
-        "durum": "bekliyor",
+        "durum": "bitti",
         "havuz": false,
         "kilometre": "",
         "bagimli": [],
-        "simdi": true,
-        "biten": 2,
+        "simdi": false,
+        "biten": 3,
         "toplam": 3,
-        "yuzde": 66,
+        "yuzde": 100,
         "alt": [
          {
           "kod": "MOT-HRT-4b",
@@ -2688,16 +2688,16 @@
           "numara": "4b",
           "baslik": "VS Code Başlarken adımları: kur, projeni anlat, haritayı aç, /yh ile sür (test: bildirim dosyası)",
           "sade": "VS Code'un başlangıç sayfasında yh'nin kullanım adımları görünür",
-          "durum": "bekliyor",
+          "durum": "bitti",
           "havuz": false,
           "kilometre": "",
           "bagimli": [
            "MOT-HRT-3"
           ],
-          "simdi": true,
-          "biten": 0,
+          "simdi": false,
+          "biten": 1,
           "toplam": 1,
-          "yuzde": 0,
+          "yuzde": 100,
           "alt": []
          },
          {
@@ -2747,7 +2747,7 @@
       "biten": 0,
       "toplam": 3,
       "yuzde": 0,
-      "simdi": false,
+      "simdi": true,
       "maddeler": [
        {
         "kod": "MOT-HRT-5",
@@ -2759,7 +2759,7 @@
         "havuz": false,
         "kilometre": "",
         "bagimli": [],
-        "simdi": false,
+        "simdi": true,
         "biten": 0,
         "toplam": 3,
         "yuzde": 0,
@@ -2795,7 +2795,7 @@
            "MOT-HRT-3",
            "MOT-HRT-4"
           ],
-          "simdi": false,
+          "simdi": true,
           "biten": 0,
           "toplam": 1,
           "yuzde": 0,
@@ -5252,9 +5252,9 @@
       ]
      }
     ],
-    "biten": 222,
+    "biten": 223,
     "toplam": 245,
-    "yuzde": 90,
+    "yuzde": 91,
     "simdi": true
    }
   ]

@@ -1,14 +1,14 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %90 (222 / 245 yaprak) · güncellendi 2026-11-27T22:28:30+03:00
+yol-haritasi · %91 (223 / 245 yaprak) · güncellendi 2026-11-27T22:30:22+03:00
 
-▶ **[[Harita#^mot-hrt-4b|MOT-HRT-4b]]** VS Code Başlarken adımları: kur, projeni anlat, haritayı aç, /yh ile sür (test: bildirim dosyası) · sırada
-  Motor › Harita › 4 › 4b
+▶ **[[Harita 2#^mot-hrt-5b|MOT-HRT-5b]]** Uçtan uca: boş örnek projede kurulum, karşılama, harita; madde bitince panel ve yedek yenilenir; dogrula temiz (test) · sırada
+  Motor › Harita (2. parça) › 5 › 5b
 
 ## Sırada
 
-1. [[Harita#^mot-hrt-4b|MOT-HRT-4b]] VS Code Başlarken adımları: kur, projeni anlat, haritayı aç, /yh ile sür (test: bildirim dosyası)
+1. [[Harita 2#^mot-hrt-5b|MOT-HRT-5b]] Uçtan uca: boş örnek projede kurulum, karşılama, harita; madde bitince panel ve yedek yenilenir; dogrula temiz (test)
 2. [[Harita 2#^mot-hrt-5a|MOT-HRT-5a]] Obsidian isteğe bağlı: yh-agac ve Harita.canvas varsayılan kurulumdan çıkar, yeni özellik almaz; TASARIM §11 yeniden; K-0067 yerine K-0071 (test: kurulum listesi)
 3. [[Başlangıç hattı 4#^mot-bas-22|MOT-BAS-22]] Çekirdek ölçüt: yarım projede ilk oturum doğru sıradaki işi buluyor mu, kaç token harcıyor (test)
 4. [[Beyin ve devir 2#^mot-bey-6a|MOT-BEY-6a]] Kalıp ve sayaç: ret ve sorun nedenleri kalıba indirgenir (sayı, kimlik, yol atılır); 3. tekrarda taslak ders ve olay (test)
@@ -19,4 +19,4 @@ yol-haritasi · %90 (222 / 245 yaprak) · güncellendi 2026-11-27T22:28:30+03:00
 9. [[Plan yürütücü 5#^mot-kos-32a|MOT-KOS-32a]] İşçi yazı kaydı ve commit sınırı: sürücü ortamında yazma kancası işçinin yollarını kaydeder; madde commit'i yalnız bunları alır; kayıt yoksa fark yöntemi (test)
 10. [[Plan yürütücü 5#^mot-kos-32b|MOT-KOS-32b]] Yazma kuyruğu: sürücü canlıyken yh yazıları kuyruğa girer; madde arasında ve bitişte sırayla uygulanır; olay yazılır (test)
 
-Biten / iptal yaprak: 228
+Biten / iptal yaprak: 229
