@@ -10,3 +10,8 @@ dugum: yay-her-1a
 
 - Soru: YAY-HER-1a kişi onayı bekliyor (kapı: kişi (karar)); verilirse maddeye `onay:: kisi` yazılır
 - Cevap: onay: ayrı repo, önce özel, ikinci projede deneme, sonra açık; repo açma ve push kişide
+
+<!-- yh:baglar -->
+## Bağlar (yh üretti)
+- Maddeler: [[Herkese açık sürüm#^yay-her-1a|YAY-HER-1a]]
+<!-- /yh:baglar -->

@@ -10,3 +10,8 @@ dugum: mot-gor-2f
 
 - Soru: MOT-GOR-2f kişi onayı bekliyor (kapı: kişi (el)); verilirse maddeye `onay:: kisi` yazılır
 - Cevap: grafik (2a-2e) bitince kişi dener; kabul bu depo + bir örnek proje
+
+<!-- yh:baglar -->
+## Bağlar (yh üretti)
+- Maddeler: [[Bilgi katmanı ve görünüm#^mot-gor-2f|MOT-GOR-2f]]
+<!-- /yh:baglar -->

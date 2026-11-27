@@ -78,3 +78,8 @@ alan: MOT-KOS
 ## Etki
 
 Kişi yokken zincir yanlış devirde, eski kodda, ölü kayıtta ya da uykuda durmaz; durduğunda kişi haberdar olur. Tek bekleme nedeni kişi kararı kalır.
+
+<!-- yh:baglar -->
+## Bağlar (yh üretti)
+- Maddeler: [[Plan yürütücü 3#^mot-kos-20a|MOT-KOS-20a]], [[Plan yürütücü 3#^mot-kos-20b|MOT-KOS-20b]], [[Plan yürütücü 3#^mot-kos-20c|MOT-KOS-20c]], [[Plan yürütücü 3#^mot-kos-20d|MOT-KOS-20d]], [[Plan yürütücü 3#^mot-kos-20e|MOT-KOS-20e]], [[Plan yürütücü 3#^mot-kos-20f|MOT-KOS-20f]], [[Plan yürütücü 3#^mot-kos-20g|MOT-KOS-20g]], [[Plan yürütücü 3#^mot-kos-20|MOT-KOS-20]]
+<!-- /yh:baglar -->

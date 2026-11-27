@@ -9,5 +9,10 @@ kapanis: 2026-11-26
 ---
 # S-0003 MOT-KOS-13 kişi onayı bekliyor (kapı: kişi (§8)); verilirse maddeye `onay:: kisi` yazılır
 
-- Madde: [[Plan yürütücü#^mot-kos-13|MOT-KOS-13]]
+- Madde: [[Plan yürütücü 2#^mot-kos-13|MOT-KOS-13]]
 - Belirti: gözetimsiz koşu kapı: kişi (§8) nedeniyle atladı
+
+<!-- yh:baglar -->
+## Bağlar (yh üretti)
+- Maddeler: [[Plan yürütücü 2#^mot-kos-13|MOT-KOS-13]]
+<!-- /yh:baglar -->

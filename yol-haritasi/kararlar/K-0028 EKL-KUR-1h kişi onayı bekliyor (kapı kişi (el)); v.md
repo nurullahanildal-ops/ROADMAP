@@ -10,3 +10,8 @@ dugum: ekl-kur-1h
 
 - Soru: EKL-KUR-1h kişi onayı bekliyor (kapı: kişi (el)); verilirse maddeye `onay:: kisi` yazılır
 - Cevap: evet: iki gerçek oturumda /yh ile madde kapandı
+
+<!-- yh:baglar -->
+## Bağlar (yh üretti)
+- Maddeler: [[Eklenti ve kurulum#^ekl-kur-1h|EKL-KUR-1h]]
+<!-- /yh:baglar -->

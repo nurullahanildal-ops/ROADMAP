@@ -11,3 +11,8 @@ kapanis: 2026-11-26
 
 - Madde: [[Plan yürütücü#^mot-kos-4|MOT-KOS-4]]
 - Belirti: gözetimsiz koşu kapı: korunan yol (.claude/agents/yh-isci.md) nedeniyle atladı
+
+<!-- yh:baglar -->
+## Bağlar (yh üretti)
+- Maddeler: [[Plan yürütücü#^mot-kos-4|MOT-KOS-4]]
+<!-- /yh:baglar -->

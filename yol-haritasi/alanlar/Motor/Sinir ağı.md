@@ -18,9 +18,10 @@ Amaç: Bir iş bitince bütün notlar ve durum dosyaları senkron; madde, sorun,
     - kaynak:: [[F-0010 Sinir ağı komutlar arası senkron ve notlar arası ç]]
     - oncelik:: P1
     - kanit:: test 341/341
-  - [ ] **1c** Geri bağ bloğu: sorun, karar, ders, fikir notlarında yh:baglar bloğu, iki yönlü; gövdeye dokunmaz (test) [id:: mot-ag-1c] ^mot-ag-1c
+  - [x] **1c** Geri bağ bloğu: sorun, karar, ders, fikir notlarında yh:baglar bloğu, iki yönlü; gövdeye dokunmaz (test) [id:: mot-ag-1c] ^mot-ag-1c
     - kaynak:: [[F-0010 Sinir ağı komutlar arası senkron ve notlar arası ç]]
     - oncelik:: P1
+    - kanit:: test 345/345; ruff, mypy temiz; tests/test_geribag.py 4 test
   - [ ] **1d** Kapanış zinciri: bitti → sorun, üst, fikir ilerlemesi, kilometre, karar uygulandı, bulundu kaynağı; aynı soru tek cevapla kapanır (test) [id:: mot-ag-1d] ^mot-ag-1d
     - kaynak:: [[F-0010 Sinir ağı komutlar arası senkron ve notlar arası ç]]
     - oncelik:: P1

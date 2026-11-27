@@ -71,3 +71,8 @@ alan: MOT-BEY
 
 - `commands/yh-fikir.md` ve `~/.claude/commands/yh-fikir.md` (kurulum) değişir; kurulum eski komutu bildirir (MOT-KOS-20g).
 - `/yh <not>` ile gelen ek notlar aynı plan içinde kalır.
+
+<!-- yh:baglar -->
+## Bağlar (yh üretti)
+- Maddeler: [[Beyin ve devir#^mot-bey-4a|MOT-BEY-4a]], [[Beyin ve devir#^mot-bey-4b|MOT-BEY-4b]], [[Beyin ve devir#^mot-bey-4c|MOT-BEY-4c]], [[Beyin ve devir#^mot-bey-4d|MOT-BEY-4d]], [[Beyin ve devir#^mot-bey-4e|MOT-BEY-4e]], [[Beyin ve devir#^mot-bey-4|MOT-BEY-4]]
+<!-- /yh:baglar -->

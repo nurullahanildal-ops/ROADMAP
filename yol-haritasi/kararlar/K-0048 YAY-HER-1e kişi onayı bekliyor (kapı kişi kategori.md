@@ -10,3 +10,8 @@ dugum: yay-her-1e
 
 - Soru: YAY-HER-1e kişi onayı bekliyor (kapı: kişi kategorisi); verilirse maddeye `onay:: kisi` yazılır
 - Cevap: onay
+
+<!-- yh:baglar -->
+## Bağlar (yh üretti)
+- Maddeler: [[Herkese açık sürüm#^yay-her-1e|YAY-HER-1e]]
+<!-- /yh:baglar -->

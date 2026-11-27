@@ -69,3 +69,8 @@ alan: MOT-KOS
 
 - MOT-GOR-2'ye canlı vurgu alt maddesi eklenir (2g), 1a'ya bağlı.
 - `~/.claude/settings.json` kişi onayıyla değişir (proje dışı yazım, kişiye sorulur).
+
+<!-- yh:baglar -->
+## Bağlar (yh üretti)
+- Maddeler: [[Plan yürütücü 3#^mot-kos-21a|MOT-KOS-21a]], [[Plan yürütücü 3#^mot-kos-21b|MOT-KOS-21b]], [[Plan yürütücü 3#^mot-kos-21c|MOT-KOS-21c]], [[Plan yürütücü 3#^mot-kos-21d|MOT-KOS-21d]], [[Plan yürütücü 3#^mot-kos-21|MOT-KOS-21]]
+<!-- /yh:baglar -->

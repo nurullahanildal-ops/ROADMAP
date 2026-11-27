@@ -88,3 +88,8 @@ alan: MOT-BEY
 - MOT-BEY'e madde 2; MOT-BAS-1b buna bağlanır (K-0011: sıradaki işten önce).
 - `yh-kur` (EKL-KUR) davranışı değişir: kurulumda yeni klasör.
 - İkinci projeye yazım yok; ikinci proje kendi `hafiza/`'sını ileride yh-kur ile alır (proje deposuna yazma kişiye sorulur).
+
+<!-- yh:baglar -->
+## Bağlar (yh üretti)
+- Maddeler: [[Beyin ve devir#^mot-bey-2a|MOT-BEY-2a]], [[Beyin ve devir#^mot-bey-2b|MOT-BEY-2b]], [[Beyin ve devir#^mot-bey-2c|MOT-BEY-2c]], [[Beyin ve devir#^mot-bey-2d|MOT-BEY-2d]], [[Beyin ve devir#^mot-bey-2e|MOT-BEY-2e]], [[Beyin ve devir#^mot-bey-2|MOT-BEY-2]]
+<!-- /yh:baglar -->

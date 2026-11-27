@@ -10,3 +10,8 @@ dugum: yay-her-1l
 
 - Soru: YAY-HER-1l kişi onayı bekliyor (kapı: kişi (karar)); verilirse maddeye `onay:: kisi` yazılır
 - Cevap: onay: v0.1 özel yetenek reposu, v1.0 açık sürüm
+
+<!-- yh:baglar -->
+## Bağlar (yh üretti)
+- Maddeler: [[Herkese açık sürüm#^yay-her-1l|YAY-HER-1l]]
+<!-- /yh:baglar -->

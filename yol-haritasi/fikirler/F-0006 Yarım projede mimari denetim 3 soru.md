@@ -76,3 +76,8 @@ alan: MOT-BAS
 - MOT-BAS-2 sırası değişir: 2d → mimari denetim → 2e.
 - `skills/yh/reference/hat.md`, `docs/TASARIM.md` §22 yarım proje bölümü güncellenir.
 - `yh-kur` yarım projede kurulum sonrası bu aşamayı önerir.
+
+<!-- yh:baglar -->
+## Bağlar (yh üretti)
+- Maddeler: [[Başlangıç hattı 3#^mot-bas-10a|MOT-BAS-10a]], [[Başlangıç hattı 3#^mot-bas-10b|MOT-BAS-10b]], [[Başlangıç hattı 3#^mot-bas-10c|MOT-BAS-10c]], [[Başlangıç hattı 3#^mot-bas-10d|MOT-BAS-10d]], [[Başlangıç hattı 3#^mot-bas-10e|MOT-BAS-10e]], [[Başlangıç hattı 3#^mot-bas-10|MOT-BAS-10]]
+<!-- /yh:baglar -->

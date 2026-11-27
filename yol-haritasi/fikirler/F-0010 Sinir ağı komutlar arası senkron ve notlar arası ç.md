@@ -78,3 +78,8 @@ alan: MOT-AG
 - Yeni alan MOT-AG (Motor › Sinir ağı).
 - `cli.py` (DEGISTIREN kalkar, `ag.yay`), `islem.py` (bitti zinciri), `harita.py` ayrıştırıcı (wikilink değer), `kos.py` (son_cikis), `dogrula.py`, `bilgi.py` (karar notu), `fikir.py` (ilerleme), `yeniden.py` (bagla); `docs/TASARIM.md` §23.2 ve yeni §28.
 - MOT-CEK-8 MOT-CEK-3'ün yinelenen sorusu; 1d bu durumu kod düzeyinde önler.
+
+<!-- yh:baglar -->
+## Bağlar (yh üretti)
+- Maddeler: [[Sinir ağı#^mot-ag-1a|MOT-AG-1a]], [[Sinir ağı#^mot-ag-1b|MOT-AG-1b]], [[Sinir ağı#^mot-ag-1c|MOT-AG-1c]], [[Sinir ağı#^mot-ag-1d|MOT-AG-1d]], [[Sinir ağı#^mot-ag-1e|MOT-AG-1e]], [[Sinir ağı#^mot-ag-1f|MOT-AG-1f]], [[Sinir ağı#^mot-ag-1g|MOT-AG-1g]], [[Sinir ağı#^mot-ag-1|MOT-AG-1]]
+<!-- /yh:baglar -->

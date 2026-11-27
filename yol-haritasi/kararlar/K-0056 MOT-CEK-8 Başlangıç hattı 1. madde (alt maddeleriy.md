@@ -10,3 +10,8 @@ dugum: mot-cek-8
 
 - Soru: MOT-CEK-8: Başlangıç hattı 1. madde (alt maddeleriyle 10 KB) bölünemiyor. A) 1a–1p'yi 'yh yeniden tasi' ile ayrı alana taşı (üst bağı kopar). B) Sınır istisnası tanı (10 KB kalsın). Hangisi?
 - Cevap: B) sınır istisnası: bölünemeyen tek üst maddeli alan notu 10 KB kalır, 8 KB uyarısı verilmez (MOT-CEK-3 ile aynı karar)
+
+<!-- yh:baglar -->
+## Bağlar (yh üretti)
+- Maddeler: [[Çekirdek#^mot-cek-8|MOT-CEK-8]]
+<!-- /yh:baglar -->

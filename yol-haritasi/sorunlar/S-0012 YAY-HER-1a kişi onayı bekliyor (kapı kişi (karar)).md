@@ -11,3 +11,8 @@ kapanis: 2026-11-27
 
 - Madde: [[Herkese açık sürüm#^yay-her-1a|YAY-HER-1a]]
 - Belirti: gözetimsiz koşu kapı: kişi (karar) nedeniyle atladı
+
+<!-- yh:baglar -->
+## Bağlar (yh üretti)
+- Maddeler: [[Herkese açık sürüm#^yay-her-1a|YAY-HER-1a]]
+<!-- /yh:baglar -->

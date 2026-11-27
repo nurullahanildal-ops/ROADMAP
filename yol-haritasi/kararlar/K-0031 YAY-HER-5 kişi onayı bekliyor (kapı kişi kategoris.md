@@ -10,3 +10,8 @@ dugum: yay-her-5
 
 - Soru: YAY-HER-5 kişi onayı bekliyor (kapı: kişi kategorisi); verilirse maddeye `onay:: kisi` yazılır
 - Cevap: Onay: kasadaki proje adları genel ada çevrilir, bekçi testi kasayı da tarar.
+
+<!-- yh:baglar -->
+## Bağlar (yh üretti)
+- Maddeler: [[Herkese açık sürüm 3#^yay-her-5|YAY-HER-5]]
+<!-- /yh:baglar -->

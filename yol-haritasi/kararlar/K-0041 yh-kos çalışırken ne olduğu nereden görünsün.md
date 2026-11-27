@@ -10,3 +10,8 @@ konu: fikir
 
 - Soru: yh-kos çalışırken ne olduğu nereden görünsün?
 - Cevap: Claude Code durum satırı + soy ağacında canlı vurgu
+
+<!-- yh:baglar -->
+## Bağlar (yh üretti)
+- Maddeler: [[Bilgi katmanı ve görünüm#^mot-gor-2g|MOT-GOR-2g]]
+<!-- /yh:baglar -->

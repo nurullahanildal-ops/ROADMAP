@@ -10,3 +10,8 @@ dugum: yay-her-2g
 
 - Soru: YAY-HER-2g kişi onayı bekliyor (kapı: kişi kategorisi); verilirse maddeye `onay:: kisi` yazılır
 - Cevap: onay: kişi YAY-HER-2'yi bitir dedi; CLAUDE.md düzenlendi
+
+<!-- yh:baglar -->
+## Bağlar (yh üretti)
+- Maddeler: [[Herkese açık sürüm 2#^yay-her-2g|YAY-HER-2g]]
+<!-- /yh:baglar -->

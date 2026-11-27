@@ -11,3 +11,8 @@ kapanis: 2026-11-26
 
 - Madde: [[Eklenti ve kurulum#^ekl-kur-1h|EKL-KUR-1h]]
 - Belirti: gözetimsiz koşu kapı: kişi (el) nedeniyle atladı
+
+<!-- yh:baglar -->
+## Bağlar (yh üretti)
+- Maddeler: [[Eklenti ve kurulum#^ekl-kur-1h|EKL-KUR-1h]]
+<!-- /yh:baglar -->

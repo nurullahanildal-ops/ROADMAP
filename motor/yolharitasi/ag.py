@@ -9,11 +9,12 @@ from __future__ import annotations
 from collections.abc import Callable
 from typing import Any
 
-from . import gorunum, yerimi
+from . import geribag, gorunum, yerimi
 from .ayar import Ayar
 
 GORUNUM = "gorunum"
 YERIMI = "yerimi"
+GERIBAG = "geribag"
 
 # Olay → tüketici adları (sıralı). Yeni bağ buraya bir satır.
 OLAYLAR: dict[str, tuple[str, ...]] = {
@@ -22,18 +23,20 @@ OLAYLAR: dict[str, tuple[str, ...]] = {
     "yarim": (GORUNUM,),
     "ayarla": (GORUNUM,),
     "basla": (GORUNUM, YERIMI),
-    "bitti": (GORUNUM, YERIMI),
+    "bitti": (GORUNUM, YERIMI, GERIBAG),
     "iptal": (GORUNUM, YERIMI),
-    "ekle": (GORUNUM,),
-    "sorun": (GORUNUM,),
-    "kapat": (GORUNUM,),
-    "cevap": (GORUNUM,),
-    "bagla": (GORUNUM,),
+    "ekle": (GORUNUM, GERIBAG),
+    "sorun": (GORUNUM, GERIBAG),
+    "kapat": (GORUNUM, GERIBAG),
+    "cevap": (GORUNUM, GERIBAG),
+    "bagla": (GORUNUM, GERIBAG),
     "oncelik": (GORUNUM,),
-    "yeniden": (GORUNUM,),
-    "uygula": (GORUNUM,),
-    "fikir": (GORUNUM,),
-    "sor": (GORUNUM,),
+    "yeniden": (GORUNUM, GERIBAG),
+    "uygula": (GORUNUM, GERIBAG),
+    "fikir": (GORUNUM, GERIBAG),
+    "sor": (GORUNUM, GERIBAG),
+    "karar": (GERIBAG,),
+    "ders": (GERIBAG,),
     "devir": (YERIMI,),
 }
 
@@ -49,6 +52,7 @@ def _gorunum(ayar: Ayar) -> Any:
 TUKETICILER: dict[str, Callable[[Ayar], Any]] = {
     GORUNUM: _gorunum,
     YERIMI: yerimi.guncelle,
+    GERIBAG: geribag.guncelle,
 }
 
 

@@ -11,3 +11,8 @@ dugum: mot-kos-1h
 - Soru: Kullanıcı düzeyine kurulum: kur_kullanici.py çalıştırılsın mı (/yh-kos komutu + reference/kos.md eklenir; ~/.claude altındaki eski yh kopyaları güncellenmez)?
 - Cevap: kur + eski kopyaları yenile
 - Seçenekler: kur + eski kopyaları yenile | kur | kurma
+
+<!-- yh:baglar -->
+## Bağlar (yh üretti)
+- Maddeler: [[Plan yürütücü#^mot-kos-1h|MOT-KOS-1h]]
+<!-- /yh:baglar -->

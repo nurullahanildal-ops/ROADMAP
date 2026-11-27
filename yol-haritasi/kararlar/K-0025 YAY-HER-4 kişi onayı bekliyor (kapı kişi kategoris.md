@@ -10,3 +10,8 @@ dugum: yay-her-4
 
 - Soru: YAY-HER-4 kişi onayı bekliyor (kapı: kişi kategorisi); verilirse maddeye `onay:: kisi` yazılır
 - Cevap: ikinci proje deposuna taşı: bağlayıcı ikinci projeye gider, ikinci projenin .yolharitasi.toml'u onu gösterir; burada yalnız genel dosya-adaptörü örneği kalır (ikinci proje geçmez)
+
+<!-- yh:baglar -->
+## Bağlar (yh üretti)
+- Maddeler: [[Herkese açık sürüm 3#^yay-her-4|YAY-HER-4]]
+<!-- /yh:baglar -->

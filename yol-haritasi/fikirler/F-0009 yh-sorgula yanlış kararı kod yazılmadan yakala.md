@@ -84,3 +84,8 @@ alan: MOT-SRG
 - MOT-BAS-10 sorgu altyapısına bağlanır (MOT-SRG-1c); MOT-BAS-2 sırası: 2d → sorgu (MOT-BAS-10) → 2e.
 - `sablonlar/yazilim/sablon.toml` aşama listesi: `duzen` → `sorgu` → `kapanis`; `yh hat kapanis` engeline sorgu eklenir.
 - `kanca.baslangic`, `kos.sonraki`, `beyin.niyet_bul`, `skills/yh/SKILL.md`, yeni `commands/yh-sorgula.md` ve `skills/yh/reference/sorgula.md`; `docs/TASARIM.md` §27.
+
+<!-- yh:baglar -->
+## Bağlar (yh üretti)
+- Maddeler: [[Sorgu#^mot-srg-1a|MOT-SRG-1a]], [[Sorgu#^mot-srg-1b|MOT-SRG-1b]], [[Sorgu#^mot-srg-1c|MOT-SRG-1c]], [[Sorgu#^mot-srg-1d|MOT-SRG-1d]], [[Sorgu#^mot-srg-1e|MOT-SRG-1e]], [[Sorgu#^mot-srg-1f|MOT-SRG-1f]], [[Sorgu#^mot-srg-1g|MOT-SRG-1g]], [[Sorgu#^mot-srg-1h|MOT-SRG-1h]], [[Sorgu#^mot-srg-1|MOT-SRG-1]]
+<!-- /yh:baglar -->

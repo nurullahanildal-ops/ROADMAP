@@ -105,3 +105,8 @@ alan: MOT-BAS
   1m hesap / maliyet / gizli bilgi / lisans, 1n risk + deneme (spike), 1o plan kapanışı (kod kapısını açar), 1p sonradan gelen ana dal.
 - Fazlı plan promptu: motorda yalnız dosya tabanlı `ayir` bağdaştırıcısı var; sohbetteki fazlı promptu ayıran otomasyon yok
   (MOT-BAS-3, kişi kararı bekliyor).
+
+<!-- yh:baglar -->
+## Bağlar (yh üretti)
+- Maddeler: [[Başlangıç hattı 2#^mot-bas-2|MOT-BAS-2]], [[Başlangıç hattı#^mot-bas-1a|MOT-BAS-1a]], [[Başlangıç hattı#^mot-bas-1b|MOT-BAS-1b]], [[Başlangıç hattı#^mot-bas-1c|MOT-BAS-1c]], [[Başlangıç hattı#^mot-bas-1d|MOT-BAS-1d]], [[Başlangıç hattı#^mot-bas-1e|MOT-BAS-1e]], [[Başlangıç hattı#^mot-bas-1f|MOT-BAS-1f]], [[Başlangıç hattı#^mot-bas-1g|MOT-BAS-1g]], [[Başlangıç hattı#^mot-bas-1h|MOT-BAS-1h]], [[Başlangıç hattı#^mot-bas-1i|MOT-BAS-1i]], [[Başlangıç hattı#^mot-bas-1j|MOT-BAS-1j]], [[Başlangıç hattı#^mot-bas-1|MOT-BAS-1]], [[Herkese açık sürüm#^yay-her-1a|YAY-HER-1a]]
+<!-- /yh:baglar -->

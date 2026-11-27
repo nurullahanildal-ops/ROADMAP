@@ -11,3 +11,8 @@ kapanis: 2026-11-26
 
 - Madde: [[Bilgi katmanı ve görünüm#^mot-gor-2f|MOT-GOR-2f]]
 - Belirti: gözetimsiz koşu kapı: kişi (el) nedeniyle atladı
+
+<!-- yh:baglar -->
+## Bağlar (yh üretti)
+- Maddeler: [[Bilgi katmanı ve görünüm#^mot-gor-2f|MOT-GOR-2f]]
+<!-- /yh:baglar -->

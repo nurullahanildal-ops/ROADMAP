@@ -94,3 +94,8 @@ alan: YAY-HER
 - YAY-HER-1c ve 1d sürer; 2h bekçi testi 1c'ye bağlı.
 - YAY-HER-1 `dependsOn: pil-vz-1` 2d ile kalkar.
 - öteki proje deposuna yazma olur (2b, 2d): K-0019 kararı izin; commit ve push yine kişinin.
+
+<!-- yh:baglar -->
+## Bağlar (yh üretti)
+- Maddeler: [[Herkese açık sürüm 2#^yay-her-2a|YAY-HER-2a]], [[Herkese açık sürüm 2#^yay-her-2b|YAY-HER-2b]], [[Herkese açık sürüm 2#^yay-her-2c|YAY-HER-2c]], [[Herkese açık sürüm 2#^yay-her-2d|YAY-HER-2d]], [[Herkese açık sürüm 2#^yay-her-2e|YAY-HER-2e]], [[Herkese açık sürüm 2#^yay-her-2f|YAY-HER-2f]], [[Herkese açık sürüm 2#^yay-her-2g|YAY-HER-2g]], [[Herkese açık sürüm 2#^yay-her-2h|YAY-HER-2h]], [[Herkese açık sürüm 2#^yay-her-2|YAY-HER-2]], [[Herkese açık sürüm 3#^yay-her-3|YAY-HER-3]]
+<!-- /yh:baglar -->

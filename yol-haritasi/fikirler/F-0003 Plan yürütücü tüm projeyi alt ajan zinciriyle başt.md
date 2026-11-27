@@ -97,3 +97,8 @@ alan: MOT-KOS
 - TASARIM'a yeni bölüm (yürütücü, alt ajan sözleşmesi) 1d ile birlikte yazılır; §9'daki "model seçimini otomatikleştirmek" notu buraya bağlanır.
 - Alt ajan commit / push yapmaz; commit ve push kuralı (depo CLAUDE.md, §8) değişmez.
 - Kişiye düşen: 1a deneyinin sonucu zinciri belirler; 1i gözetim.
+
+<!-- yh:baglar -->
+## Bağlar (yh üretti)
+- Maddeler: [[Plan yürütücü#^mot-kos-1a|MOT-KOS-1a]], [[Plan yürütücü#^mot-kos-1b|MOT-KOS-1b]], [[Plan yürütücü#^mot-kos-1c|MOT-KOS-1c]], [[Plan yürütücü#^mot-kos-1d|MOT-KOS-1d]], [[Plan yürütücü#^mot-kos-1e|MOT-KOS-1e]], [[Plan yürütücü#^mot-kos-1f|MOT-KOS-1f]], [[Plan yürütücü#^mot-kos-1g|MOT-KOS-1g]], [[Plan yürütücü#^mot-kos-1h|MOT-KOS-1h]], [[Plan yürütücü#^mot-kos-1i|MOT-KOS-1i]], [[Plan yürütücü#^mot-kos-1|MOT-KOS-1]]
+<!-- /yh:baglar -->

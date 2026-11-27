@@ -11,3 +11,8 @@ dugum: mot-bey-2e
 - Soru: Depo CLAUDE.md'ye hafıza kuralı satırı eklensin mi: 'Hafıza: dersler yol-haritasi/hafiza/ (yh ders ekle); BEYİN yalnız okunur, yazılmaz (K-0012). Hata çözülünce ya da yöntem oturunca ders yazılır.'
 - Cevap: ekle
 - Seçenekler: ekle | ekleme
+
+<!-- yh:baglar -->
+## Bağlar (yh üretti)
+- Maddeler: [[Beyin ve devir#^mot-bey-2e|MOT-BEY-2e]]
+<!-- /yh:baglar -->

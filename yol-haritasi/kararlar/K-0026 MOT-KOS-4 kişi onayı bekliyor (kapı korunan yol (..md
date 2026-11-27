@@ -10,3 +10,8 @@ dugum: mot-kos-4
 
 - Soru: MOT-KOS-4 kişi onayı bekliyor (kapı: korunan yol (.claude/agents/yh-isci.md)); verilirse maddeye `onay:: kisi` yazılır
 - Cevap: onay: kişi .claude/agents/yh-isci.md oluşturulmasını onayladı
+
+<!-- yh:baglar -->
+## Bağlar (yh üretti)
+- Maddeler: [[Plan yürütücü#^mot-kos-4|MOT-KOS-4]]
+<!-- /yh:baglar -->

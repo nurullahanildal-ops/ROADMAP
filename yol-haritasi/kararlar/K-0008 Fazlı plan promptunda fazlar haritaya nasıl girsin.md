@@ -11,3 +11,8 @@ dugum: mot-bas-3
 - Soru: Fazlı plan promptunda fazlar haritaya nasıl girsin?
 - Cevap: faz = kilometre taşı, işler dallara
 - Seçenekler: faz = kilometre taşı, işler dallara | her faz ayrı alan | ayrı faz dosyası
+
+<!-- yh:baglar -->
+## Bağlar (yh üretti)
+- Maddeler: [[Başlangıç hattı 2#^mot-bas-3|MOT-BAS-3]]
+<!-- /yh:baglar -->
