@@ -1,14 +1,14 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %92 (237 / 257 yaprak) · güncellendi 2026-11-27T23:20:21+03:00
+yol-haritasi · %92 (238 / 257 yaprak) · güncellendi 2026-11-27T23:21:36+03:00
 
-▶ **[[Harita 4#^mot-hrt-8a|MOT-HRT-8a]]** Plan yürütücü ve sinir ağı maddelerine düz açıklama (MOT-KOS, MOT-AG; ~62 madde) · sırada
-  Motor › Harita (4. parça) › 8 › 8a
+▶ **[[Harita 4#^mot-hrt-8b|MOT-HRT-8b]]** Başlangıç hattı, sorgu ve çekirdek maddelerine düz açıklama (MOT-BAS, MOT-SRG, MOT-CEK; ~66 madde) · sırada
+  Motor › Harita (4. parça) › 8 › 8b
 
 ## Sırada
 
-1. [[Harita 4#^mot-hrt-8a|MOT-HRT-8a]] Plan yürütücü ve sinir ağı maddelerine düz açıklama (MOT-KOS, MOT-AG; ~62 madde)
+1. [[Harita 4#^mot-hrt-8b|MOT-HRT-8b]] Başlangıç hattı, sorgu ve çekirdek maddelerine düz açıklama (MOT-BAS, MOT-SRG, MOT-CEK; ~66 madde)
 2. [[Beyin ve devir 2#^mot-bey-6e|MOT-BEY-6e]] Harita verisi ve geçmiş: tekrar eden kalıplar harita verisine girer; günlükteki 36 ret bir kez taranır, kuru koşu kişiye (test)
 3. [[Plan yürütücü 5#^mot-kos-32a|MOT-KOS-32a]] İşçi yazı kaydı ve commit sınırı: sürücü ortamında yazma kancası işçinin yollarını kaydeder; madde commit'i yalnız bunları alır; kayıt yoksa fark yöntemi (test)
 4. [[Plan yürütücü 5#^mot-kos-32b|MOT-KOS-32b]] Yazma kuyruğu: sürücü canlıyken yh yazıları kuyruğa girer; madde arasında ve bitişte sırayla uygulanır; olay yazılır (test)
@@ -19,4 +19,4 @@ yol-haritasi · %92 (237 / 257 yaprak) · güncellendi 2026-11-27T23:20:21+03:00
 
 - [[Harita 2#^mot-hrt-5c|MOT-HRT-5c]] Haritayı aç (yol-haritasi/_durum/Harita.html). Nerede kaldığımızı, sıradaki işi, senden beklenen şeyi, açık sorunları ve hataları buradan söyleyebiliyor musun? Onay mı, hangi kısım eksik?
 
-Biten / iptal yaprak: 243
+Biten / iptal yaprak: 244
