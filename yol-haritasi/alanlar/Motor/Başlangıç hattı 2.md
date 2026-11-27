@@ -41,10 +41,12 @@ Amaç: Fikirden soy ağacına: kod yazılmadan önceki her adım sırayla sorula
 - [x] **4** hat kur: kapanış aşamasındaki kisi:: onay yh dogrula uyarısı verir (karar | el | §8 bekler) [id:: mot-bas-4] ^mot-bas-4
   - bulundu:: mot-bas-1e
   - kanit:: dogrula.py + islem.py kisi:: kümesi onay içeriyor (48a4939); yeni test tests/test_dogrula.py::test_kisi_degerleri onay/karar/el/§8 uyarısız, bilinmeyen değer uyarılı; 317 test OK, ruff + mypy temiz
-- [ ] **5** indirme aşaması erken kapanır: ilk kayıt kaydedilince başka kayıt yoksa aşama biter, sonra ekle reddedilir (kararlar gibi toplu kapanış) [id:: mot-bas-5] ^mot-bas-5
+- [x] **5** indirme aşaması erken kapanır: ilk kayıt kaydedilince başka kayıt yoksa aşama biter, sonra ekle reddedilir (kararlar gibi toplu kapanış) [id:: mot-bas-5] ^mot-bas-5
   - bulundu:: mot-bas-1f
-- [ ] **6** hat skill: tek ortak sözcük (text, notes) ilgisiz skill'leri 0.33 ile eşler; İngilizce dur sözcüğü ve en az 2 kök eşiği [id:: mot-bas-6] ^mot-bas-6
+  - kanit:: test 318/318 (unittest discover; yeni test_indirme_ilk_kayit_asamayi_erken_kapatmaz); ruff + mypy temiz; dosya: motor/yolharitasi/hat.py
+- [x] **6** hat skill: tek ortak sözcük (text, notes) ilgisiz skill'leri 0.33 ile eşler; İngilizce dur sözcüğü ve en az 2 kök eşiği [id:: mot-bas-6] ^mot-bas-6
   - bulundu:: mot-bas-1j
+  - kanit:: test 319/319 (test_hat.test_skill_puani_esik); ruff + mypy temiz; dosya: motor/yolharitasi/hat.py
 - [ ] **7** hat alan notu yeni projede hemen 8 KB sınırını aşar (dogrula uyarısı); hat maddeleri ayrı nota ya da kısa alanlar [id:: mot-bas-7] ^mot-bas-7
   - bulundu:: mot-bas-1j
 - [ ] **8** amac_sorgusu soru + cevabı birleştirir: benzer kartı Amaç ve tasarım istemi okunaksız; yalnız cevaplar, ilki amaç [id:: mot-bas-8] ^mot-bas-8

@@ -23,7 +23,7 @@ from .bicim import BITMIS
 from .harita import Harita
 from .hata import YhHata
 from .islem import ekle
-from .metin import kapsama, kisa_ad
+from .metin import DUR_EN, kisa_ad, kokler
 from .sira import baslangic_plani, dal_listesi, plan_dallari, plansiz_dallar
 
 DAL_KISA = ("dallar", "maddeler", "kapanis")
@@ -213,13 +213,28 @@ def amac_sorgusu(ayar: Ayar) -> str:
     return " ".join(f"{k.soru} {k.cevap}" for k in kararlar(ayar) if k.konu == "amac").strip()
 
 
+SKILL_EN_AZ_KOK = 2
+
+
+def skill_puani(sorgu: str, metin: str) -> float:
+    """Sorgu köklerinin skill metninde geçen oranı; İngilizce dolgu sözcükleri sayılmaz ve en az
+    `SKILL_EN_AZ_KOK` ortak kök gerekir (sorgu tek kökse bir kök yeter). Tek ortak sözcük (text, notes) eşleşme değildir."""
+    ks = kokler(sorgu, ek_dur=DUR_EN)
+    if not ks:
+        return 0.0
+    ortak = len(ks & kokler(metin, ek_dur=DUR_EN))
+    if ortak < min(SKILL_EN_AZ_KOK, len(ks)):
+        return 0.0
+    return ortak / len(ks)
+
+
 def skill_tara(ayar: Ayar, sorgu: str = "", koklar: list[Path] | None = None, sinir: int = 8) -> str:
     sorgu = sorgu.strip() or amac_sorgusu(ayar)
     if not sorgu:
         raise YhHata('skill: sorgu yok (--sorgu "…" ya da önce amaç kararı: yh karar … konu amac)')
     skiller = kurulu_skiller(koklar if koklar is not None else skill_kokleri(ayar))
     for s in skiller:
-        s.puan = kapsama(sorgu, f"{s.ad} {s.ad.replace('-', ' ')} {s.aciklama}")
+        s.puan = skill_puani(sorgu, f"{s.ad} {s.ad.replace('-', ' ')} {s.aciklama}")
     adaylar = sorted((s for s in skiller if s.puan > 0), key=lambda s: (-s.puan, s.ad))[:sinir]
     satirlar = [f"sorgu: {sorgu[:120]}", f"kurulu: {len(skiller)} skill, eşleşen {len(adaylar)}"]
     for s in adaylar:
@@ -365,8 +380,9 @@ def indirme_listesi(ayar: Ayar) -> str:
         elif not c.deger("karar"):
             ne = f'onay sorusu yok: yh sor --kisiye "…" --dugum {c.kod} --tur indirme --geri-donussuz'
         elif not _onayli(ayar, c):
-            karar = str(c.deger("karar"))
-            ne = f'kişi istemedi ({karar}): yh iptal {c.kod} --neden "kişi: indirilmesin {karar}"'
+            ne = f"kişi istemedi ({c.deger('karar')}): yh hat indirme kapat ile iptal edilir"
+        elif c.deger("olcum"):
+            ne = "kaydedildi: yh hat indirme kapat ile kapanır"
         elif tur == "paket":
             ne = f'onaylı: paket yöneticisiyle kur, sonra yh hat indirme kaydet {c.kod} --kanit "ölçüm: <ad> <sürüm> kurulu"'
         else:
@@ -376,9 +392,18 @@ def indirme_listesi(ayar: Ayar) -> str:
         satirlar.append(f"  [{isaret}] {c.kod} {tur}: {c.deger('adres')} · {ne}")
     if any(c.deger("indir") in ("depo", "dosya") for c in liste):
         satirlar.append("indirilen kod çalıştırılmaz ve kurulmaz; Python ile okunacaksa -I (TASARIM §10)")
-    if all(h.etkin(c) in BITMIS for c in liste):
-        satirlar.append("liste tamam: aşama kendiliğinden kapandı ya da yh hat durum ile bak")
+    if not _indirme_bekleyen(ayar, h, liste):
+        satirlar.append("liste hazır: yh hat indirme kapat (aşama tek seferde kapanır; sonra ekle reddedilir)")
     return "\n".join(satirlar)
+
+
+def _indirme_bekleyen(ayar: Ayar, h: Harita, liste: list[Any]) -> list[str]:
+    """Kapanışı bekleten kayıtlar: kişi cevabı yok ya da onaylı ama ölçülmemiş."""
+    return [
+        str(c.kod)
+        for c in liste
+        if h.etkin(c) not in BITMIS and (c.kutu == "?" or not c.deger("karar") or (_onayli(ayar, c) and not c.deger("olcum")))
+    ]
 
 
 def _olc(yol: Path) -> tuple[str, int, int]:
@@ -406,10 +431,9 @@ def _olc(yol: Path) -> tuple[str, int, int]:
 
 
 def indirme_kaydet(ayar: Ayar, kimlik: str, yol: str = "", kanit: str = "") -> str:
-    """Onaylı indirmeyi ölçer (sha256, bayt) ve kanıtla kapatır. Dosya `yh yer indirme <ID>` altında olmalı."""
-    from . import dosya, olay
-    from .bicim import alan_yaz, not_yaz
-    from .islem import bitti
+    """Onaylı indirmeyi ölçer (sha256, bayt), `yer::` `ozet::` `olcum::` yazar; kapatmaz (`yh hat indirme kapat`). Dosya
+    `yh yer indirme <ID>` altında olmalı."""
+    from . import dosya
 
     h = Harita.yukle(ayar)
     m = h.madde(kimlik)
@@ -418,11 +442,12 @@ def indirme_kaydet(ayar: Ayar, kimlik: str, yol: str = "", kanit: str = "") -> s
         raise YhHata(f"{m.kod} indirme listesinde değil (yh hat indirme)")
     if not _onayli(ayar, m):
         raise YhHata(f'{m.kod} kişi onayı yok: önce soru + yh cevap {m.kod} "indir"')
+    if h.etkin(m) in BITMIS:
+        raise YhHata(f"{m.kod} zaten kapalı [{h.etkin(m)}]")
     if not yol:
         if tur != "paket" or not kanit.strip():
             raise YhHata("kaydet: --yol <dosya | klasör> (paket için --kanit da olur)")
-        bitti(ayar, m.id, kanit)
-        return f"{m.kod} kaydedildi: {kanit.strip()}"
+        return _indirme_yaz(ayar, m, (("olcum", kanit.strip()),), kanit.strip())
     yer = dosya.motor(ayar).yer("indirme", str(m.kod)).resolve()
     p = Path(yol).resolve()
     if not p.exists():
@@ -430,14 +455,43 @@ def indirme_kaydet(ayar: Ayar, kimlik: str, yol: str = "", kanit: str = "") -> s
     if p != yer and yer not in p.parents:
         raise YhHata(f"indirilen yer dışında: {p}\n  yeri: {yer} (yh yer indirme {m.kod})")
     ozet, bayt, adet = _olc(p)
+    kanit_metni = f"ölçüm: sha256 {ozet} · {bayt} bayt · {adet} dosya · onay {m.deger('karar')}"
+    return _indirme_yaz(ayar, m, (("yer", str(p)), ("ozet", ozet), ("olcum", kanit_metni)), kanit_metni)
+
+
+def _indirme_yaz(ayar: Ayar, m: Any, alanlar: tuple[tuple[str, str], ...], kanit_metni: str) -> str:
+    """Ölçümü maddeye yazar, kapatmaz: ilk kayıt aşamayı erken bitirmesin (kapanış toplu, `yh hat indirme kapat`)."""
+    from . import olay
+    from .bicim import alan_yaz, not_yaz
+
     with olay.Kilit(ayar.durum_dizini):
-        for ad, deger in (("yer", str(p)), ("ozet", ozet)):
+        for ad, deger in alanlar:
             mm = Harita.yukle(ayar).madde(m.id)
             alan_yaz(mm.alan.satirlar, mm, ad, deger)
             not_yaz(mm.alan.yol, mm.alan.satirlar)
-    kanit_metni = f"ölçüm: sha256 {ozet} · {bayt} bayt · {adet} dosya · onay {m.deger('karar')}"
-    bitti(ayar, m.id, kanit_metni)
-    return f"{m.kod} kaydedildi: {kanit_metni}"
+    return f"{m.kod} kaydedildi: {kanit_metni}; liste bitince yh hat indirme kapat"
+
+
+def indirme_kapat(ayar: Ayar) -> str:
+    """Kaydedilenleri ölçüm kanıtıyla kapatır, kişinin istemediklerini iptal eder. Cevapsız ya da ölçülmemiş kayıt varsa
+    hiçbirine dokunmaz (aşama tek seferde kapanır, kararlar gibi)."""
+    from .islem import bitti, iptal
+
+    h = Harita.yukle(ayar)
+    asama = _indirme_asamasi(h)
+    liste = [c for c in asama.cocuklar if c.deger("indir")]
+    if not liste:
+        raise YhHata(f'liste boş: indirme gerekmiyorsa yh bitti {asama.kod} --kanit "kişi: indirme gerekmez"')
+    bekleyen = _indirme_bekleyen(ayar, h, liste)
+    if bekleyen:
+        raise YhHata(f"bekleyen kayıt: {', '.join(bekleyen)} (yh hat indirme)")
+    acik = [c for c in liste if h.etkin(c) not in BITMIS]
+    for c in acik:
+        if _onayli(ayar, c):
+            bitti(ayar, c.id, str(c.deger("olcum")))
+        else:
+            iptal(ayar, c.id, f"kişi: indirilmesin {c.deger('karar')}")
+    return f"{len(acik)} kayıt kapandı; aşama kapandı (yh hat durum)"
 
 
 # --- dallar aşaması (MOT-BAS-1e): şablon önerisi + Claude'un eklediği dallar, tek turda kişi onayı, alan notları ---------

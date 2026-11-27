@@ -8,16 +8,24 @@ _CEVIR = str.maketrans("ıİğĞüÜşŞöÖçÇâÂîÎûÛ", "iigguussooccaaii
 _DUR = frozenset(
     "ve ile bir bu şu o da de mi mı mu mü ne için gibi daha çok en ya veya ama ki olarak olan yalnız her hiç".split()  # noqa: SIM905
 )
+# İngilizce dolgu sözcükleri (skill açıklamaları çoğunlukla İngilizce): yalnız isteyen çağıran kullanır.
+_EN = (
+    "the and for with from into onto this that these those are was were has have had not but you your our its any all "
+    "can will may should would could use uses used using when what which who how why where also via such than then "
+    "them they their there here about over under more most other some each only just like make makes skill skills "
+    "claude user users ask asks asked"
+)
+DUR_EN = frozenset(_EN.split())
 
 
 def sade(metin: str) -> str:
     return metin.translate(_CEVIR).casefold()
 
 
-def kokler(metin: str, uzunluk: int = 5) -> set[str]:
-    """3+ harfli sözcüklerin ilk `uzunluk` harfi (kaba Türkçe kök)."""
+def kokler(metin: str, uzunluk: int = 5, ek_dur: frozenset[str] = frozenset()) -> set[str]:
+    """3+ harfli sözcüklerin ilk `uzunluk` harfi (kaba Türkçe kök); `ek_dur` ek dur sözcükleri (ör. `DUR_EN`)."""
     sozcukler = re.findall(r"[a-z0-9]+", sade(metin))
-    dur = {sade(d) for d in _DUR}
+    dur = {sade(d) for d in _DUR | ek_dur}
     return {s[:uzunluk] for s in sozcukler if len(s) >= 3 and s not in dur}
 
 

@@ -182,6 +182,19 @@ class KilometreTesti(KasaTesti):
         with self.assertRaisesRegex(YhHata, "sorgu yok"):
             hat.skill_tara(self.ayar, "", koklar)
 
+    def test_skill_puani_esik(self) -> None:
+        # MOT-BAS-6: tek ortak sözcük (text, notes) ilgisiz skill'i eşlemez; İngilizce dolgu sözcüğü sayılmaz
+        sorgu = "obsidian notes ile proje haritası, text kartları"
+        self.assertEqual(hat.skill_puani(sorgu, "pptx Create slides with speaker notes for the user"), 0.0)
+        self.assertEqual(hat.skill_puani(sorgu, "docx Edit text documents"), 0.0, "tek kök yetmez")
+        self.assertGreater(hat.skill_puani(sorgu, "obsidian Work with Obsidian notes and canvas"), 0.0)
+        self.assertEqual(hat.skill_puani("use the skill when", "use the skill when asked"), 0.0, "yalnız dolgu")
+        self.assertEqual(hat.skill_puani("pdf", "pdf PDF reading"), 1.0, "tek kökli sorguda bir kök yeter")
+        ev = self.kok / "ev"
+        self.skill_yaz(ev / "skills", "pptx", "---\nname: pptx\ndescription: Create slides with speaker notes\n---\n")
+        cikti = hat.skill_tara(self.ayar, sorgu, [ev / "skills"])
+        self.assertIn("eşleşen 0", cikti)
+
     def test_benzer_fikir_karti(self) -> None:
         from yolharitasi import bilgi, fikir
 
@@ -235,7 +248,7 @@ class KilometreTesti(KasaTesti):
         yer = dosya.motor(self.ayar).yer("indirme", model)
         self.assertEqual(yer, self.kok / "veri" / "10-projeler" / self.ayar.kod.lower() / "indirilen" / model)
         self.assertIn(f"buraya indir {yer}", liste)
-        self.assertIn(f"yh iptal {red}", liste, "istenmeyen iptal edilir")
+        self.assertIn("kapat ile iptal edilir", liste, "istenmeyen toplu kapanışta iptal edilir")
         disari = self.kok / "disari.zip"
         disari.write_bytes(b"x")
         with self.assertRaisesRegex(YhHata, "yer dışında"):
@@ -246,16 +259,48 @@ class KilometreTesti(KasaTesti):
         cikti = hat.indirme_kaydet(self.ayar, model, str(yer))
         self.assertIn("53 bayt · 2 dosya", cikti)
         m = self.harita().madde(model)
-        self.assertEqual(m.kutu, "x")
+        self.assertNotIn(m.kutu, ("x", "-"), "kaydet kapatmaz; kapanış toplu")
         self.assertEqual(len(str(m.deger("ozet"))), 64)
+        with self.assertRaisesRegex(YhHata, f"bekleyen kayıt: {paket}"):
+            hat.indirme_kapat(self.ayar)
+        self.assertNotIn(self.harita().madde(model).kutu, ("x", "-"), "bekleyen varsa hiçbirine dokunulmaz")
         with self.assertRaisesRegex(YhHata, "paket için --kanit"):
             hat.indirme_kaydet(self.ayar, paket)
         hat.indirme_kaydet(self.ayar, paket, kanit="ölçüm: numpy 2.1.0 kurulu")
-        islem.iptal(self.ayar, red, "kişi: indirilmesin")
-        self.assertIn(self.harita().etkin(self.harita().madde(asama.id)), ("x", "-"), "liste bitince aşama kapanır")
+        self.assertIn("liste hazır", hat.indirme_listesi(self.ayar))
+        self.assertIn("3 kayıt kapandı", hat.indirme_kapat(self.ayar))
+        h = self.harita()
+        self.assertEqual([h.madde(k).kutu for k in (model, paket, red)], ["x", "x", "-"])
+        self.assertIn("sha256", str(h.madde(model).deger("kanit")))
+        self.assertIn(h.etkin(h.madde(asama.id)), ("x", "-"), "toplu kapanışla aşama kapanır")
         from yolharitasi.dogrula import dogrula
 
         self.assertEqual([b for b in dogrula(self.ayar) if "bilinmeyen alan" in str(b)], [])
+
+    def test_indirme_ilk_kayit_asamayi_erken_kapatmaz(self) -> None:
+        from yolharitasi import suzgec
+
+        islem.alan_ac(self.ayar, "BE-HAT", "Başlangıç", "BE")
+        ids = hat.kur(self.ayar, "BE-HAT")
+        asama = ids[4]
+        with self.assertRaisesRegex(YhHata, "liste boş"):
+            hat.indirme_kapat(self.ayar)
+        ilk = hat.indirme_ekle(self.ayar, "numpy", "paket", "numpy==2.1")
+        suzgec.cevap(self.ayar, ilk, "indir")
+        hat.indirme_kaydet(self.ayar, ilk, kanit="ölçüm: numpy 2.1.0 kurulu")
+        h = self.harita()
+        self.assertNotIn(h.etkin(h.madde(asama)), ("x", "-"), "tek kayıt kaydedilince aşama açık kalır")
+        ikinci = hat.indirme_ekle(self.ayar, "Vosk modeli", "model", "https://ornek/vosk-tr.zip")
+        self.assertEqual(self.harita().madde(ikinci).ust.id, asama, "sonradan eklenen aynı aşamaya")
+        suzgec.cevap(self.ayar, ikinci, "indirilmesin")
+        hat.indirme_kapat(self.ayar)
+        h = self.harita()
+        self.assertEqual([h.madde(k).kutu for k in (ilk, ikinci)], ["x", "-"])
+        self.assertIn(h.etkin(h.madde(asama)), ("x", "-"))
+        with self.assertRaisesRegex(YhHata, "açık `indirme` aşaması yok"):
+            hat.indirme_ekle(self.ayar, "pandas", "paket", "pandas==2.2")
+        with self.assertRaisesRegex(YhHata, "zaten kapalı"):
+            hat.indirme_kaydet(self.ayar, ilk, kanit="ölçüm: yeniden")
 
     def test_dallar_sablon_onay_alan_notlari(self) -> None:
         from yolharitasi import suzgec
