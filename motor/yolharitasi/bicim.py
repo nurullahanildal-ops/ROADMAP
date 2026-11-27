@@ -154,6 +154,11 @@ class Not:
                 return s[2:].strip()
         return self.yol.stem
 
+    @property
+    def bolunemez(self) -> bool:
+        """Tek kök maddeli not: ağaç bozulmadan bölünmez, 8 KB uyarısı verilmez (K-0055)."""
+        return sum(1 for m in self.maddeler if m.girinti == 0) <= 1
+
     def on_str(self, ad: str) -> str:
         v = self.on.get(ad, "")
         return v if isinstance(v, str) else ", ".join(v)

@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: kisi
 tarih: 2026-11-27
 dugum: mot-cek-3
+uygulandi: 2026-11-27
 ---
 # K-0055 Başlangıç hattı 1. madde (1a–1p alt maddeleriyle) tek başına 10 KB; ağaç bozulmadan 8 KB altına inmiyor. Plan yürütücü bölündü (7 KB + 3 parça), kimlikler korundu (197, kayıp yok). Nasıl sürelim?
 

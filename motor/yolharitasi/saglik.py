@@ -97,6 +97,34 @@ def cift_kural(ayar: Ayar, claude_md: Path | None = None) -> list[str]:
     return sonuc
 
 
+CTX_ISARET = "[ctx:atla]"
+
+
+def ctx_yamasi(ev: Path | None = None) -> list[str]:
+    """context-mode eklentisi kuruluysa Agent kancası `[ctx:atla]` işaretini tanıyor mu (MOT-KOS-8).
+
+    Yama eklenti güncellemesinde kaybolur; kayıpta auto mod alt ajan çağrısını onaylamaz, kişi yokken zincir durur.
+    Eklenti yoksa uyarı yok. Her sürümün en yenisine bakılır.
+    """
+    ev = ev or Path.home()
+    sonuc = []
+    for taban in sorted(ev.glob(".claude*/plugins/cache/context-mode/context-mode")):
+        surumler = sorted((d for d in taban.iterdir() if d.is_dir()), key=lambda d: d.stat().st_mtime)
+        if not surumler:
+            continue
+        yol = surumler[-1] / "hooks" / "core" / "routing.mjs"
+        try:
+            var = CTX_ISARET in yol.read_text(encoding="utf-8")
+        except OSError:
+            continue
+        if not var:
+            sonuc.append(
+                f"context-mode yaması yok ({surumler[-1].name}, {yol}): Agent istemine `{CTX_ISARET}` tanıyan satır "
+                "eklenmeli; yoksa kişi yokken auto mod alt ajan onayı düşer (ders: context-mode Agent istemini değiştirir)"
+            )
+    return sonuc
+
+
 def saglik(ayar: Ayar, cift: bool = False) -> list[str]:
     h = Harita.yukle(ayar)
     olaylar = olay.oku(ayar.durum_dizini)
@@ -114,7 +142,7 @@ def saglik(ayar: Ayar, cift: bool = False) -> list[str]:
         if m.yaprak and m.kutu == "x" and not m.deger("kanit"):
             st.append(f"kanıtsız [x]: {m.kod}")
     for n in h.notlar:
-        if n.bayt > NOT_SINIRI:
+        if n.bayt > NOT_SINIRI and not n.bolunemez:
             st.append(f"8 KB üstü alan: {n.yol.name} ({n.bayt // 1024} KB) — bölünmeli")
     kayan, kirik = kaynak_kaymasi(ayar, h)
     st += [f"kaynak kayması (yeniden doğrula): {x}" for x in kayan]
@@ -139,6 +167,7 @@ def saglik(ayar: Ayar, cift: bool = False) -> list[str]:
         for m in h.maddeler.values():
             if m.kutu == "x" and any(p.strip() in degisen for v in m.alanlar.get("dosyalar", []) for p in v.split(",")):
                 st.append(f"etki: biten {m.kod} dosyası son commit'te değişti — yeniden doğrula")
+    st += ctx_yamasi()
     if cift:
         st += cift_kural(ayar)
     if not ayar.salt_okuma:

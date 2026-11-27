@@ -1476,3 +1476,14 @@
 {"zaman": "2026-11-27T18:25:18+03:00", "olay": "bitti", "id": "mot-gor-5f", "kanit": "kişi: onay K-0070 (2026-11-27); dosya: yol-haritasi/Harita.canvas (24 metin kutusu, 35 ok, oran 0.48, Buradasın tek MOT-GOR-5f, %92 197/214); dosya: yol-haritasi/_durum/agac.json (yh-agac sunum aynı: %92 197/214, simdi MOT-GOR-5f); test 484/484, node agac_sinama 15/15, ruff+mypy temiz", "tur": ["dosya", "kişi", "test"], "dogrulama": 0, "komutlar": null}
 {"zaman": "2026-11-27T18:25:18+03:00", "olay": "otomatik_bitti", "id": "mot-gor-5"}
 {"zaman": "2026-11-27T18:25:25+03:00", "olay": "kos_kaydet", "id": "mot-gor-5f", "sonuc": "tamam", "ozet": "durum: bitti", "arac": 15, "token": 386481}
+{"zaman": "2026-11-27T18:25:25+03:00", "olay": "kos_commit", "id": "mot-gor-5f", "sha": "d3fdd5e", "dosya": 11}
+{"zaman": "2026-11-27T18:25:25+03:00", "olay": "kos_sur_tur", "id": "mot-gor-5f", "sonuc": "TAMAM"}
+{"zaman": "2026-11-27T18:25:25+03:00", "olay": "basla", "id": "mot-cek-3", "zorla": null}
+{"zaman": "2026-11-27T18:27:39+03:00", "olay": "karar", "karar": "K-0071", "id": null, "kaynak": "kisi", "kapsam": "proje"}
+{"zaman": "2026-11-27T18:27:39+03:00", "olay": "karar", "karar": "K-0072", "id": null, "kaynak": "kisi", "kapsam": "proje"}
+{"zaman": "2026-11-27T18:27:39+03:00", "olay": "karar", "karar": "K-0073", "id": null, "kaynak": "kisi", "kapsam": "proje"}
+{"zaman": "2026-11-27T18:27:39+03:00", "olay": "karar", "karar": "K-0074", "id": null, "kaynak": "kisi", "kapsam": "proje"}
+{"zaman": "2026-11-27T18:27:45+03:00", "olay": "fikir", "fikir": "F-0012", "kaynak": "kisi"}
+{"zaman": "2026-11-27T18:27:56+03:00", "olay": "bitti_reddi", "id": "mot-cek-3", "neden": "kanıt tanınmadı: commit SHA, `test N/N`, `ölçüm ... sayı`, `dosya: yol`, `fikir: F-NNNN` ya da `kişi: ...` gerekir"}
+{"zaman": "2026-11-27T18:28:00+03:00", "olay": "bitti", "id": "mot-cek-3", "kanit": "test 485/485 OK, ruff+mypy temiz; kimlik 194=194; Plan yürütücü.md 9108→8015 B (mot-kos-8,9 → 5. parça); Başlangıç hattı.md K-0055 istisnası / dosya: motor/yolharitasi/bicim.py, motor/yolharitasi/dogrula.py, motor/yolharitasi/saglik.py, tests/test_dogrula.py", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null}
+{"zaman": "2026-11-27T18:28:03+03:00", "olay": "kos_kaydet", "id": "mot-cek-3", "sonuc": "tamam", "ozet": "durum: bitti. Kalan 8 KB uyarıları başka notlarda: Başlangıç hattı 2, Plan yürütücü 3, Bilgi katmanı 2.", "arac": 29, "token": 859726}

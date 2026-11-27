@@ -50,6 +50,17 @@ class DogrulaTesti(KasaTesti):
         ):
             self.assertIn(parca, h)
 
+    def test_buyuk_not_siniri_tek_kok_istisnasi(self) -> None:
+        """K-0055: 8 KB üstü not, tek kök maddeliyse uyarı yok; iki kök maddeliyse var."""
+        baslik = '---\ntur: alan\nkod: UI-BYK\nkategori: "[[UI-UX]]"\n---\n# Büyük\n\n'
+        dolgu = "".join(f"  - not:: {'x' * 80} {i}\n" for i in range(110))
+        tek = baslik + "- [ ] **1** kök [id:: ui-byk-1] ^ui-byk-1\n" + dolgu
+        self.not_yaz("alanlar/UI-UX/Büyük.md", tek)
+        self.assertEqual([u for u in dogrula(self.ayar) if "8 KB" in str(u)], [])
+        iki = tek + "- [ ] **2** ikinci kök [id:: ui-byk-2] ^ui-byk-2\n"
+        self.not_yaz("alanlar/UI-UX/Büyük.md", iki)
+        self.assertTrue([u for u in dogrula(self.ayar) if "8 KB" in str(u)])
+
     def test_kisi_degerleri(self) -> None:
         # Hat kapanışı `kisi:: onay` yazar (hat.py); dogrula bunu uyarısız geçmeli (MOT-BAS-4).
         self.not_yaz(

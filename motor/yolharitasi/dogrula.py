@@ -66,7 +66,7 @@ def dogrula(ayar: Ayar, h: Harita | None = None) -> list[Bulgu]:
             uyari(yer, "ön bilgide `kategori` yok")
         elif kat not in h.kategori_notlari:
             uyari(yer, f"kategori notu yok: {kat}")
-        if n.bayt > NOT_SINIRI:
+        if n.bayt > NOT_SINIRI and not n.bolunemez:
             uyari(yer, f"alan notu {n.bayt // 1024} KB > 8 KB: bölünmeli")
         if n.crlf:
             uyari(yer, "CRLF satır sonu (LF olmalı)")

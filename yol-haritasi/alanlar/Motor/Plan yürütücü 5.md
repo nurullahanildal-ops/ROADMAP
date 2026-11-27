@@ -31,3 +31,12 @@ kod: MOT-KOS
   - efor:: sonnet-medium
   - bulundu:: mot-kos-30
   - kanit:: test 422/422 OK (test_dogrula hariç: sürücünün yarım MOT-KOS-16 işi, satır 73 sözdizimi); yeni test_ayni_hesapta_ikinci_sohbet_kilitli + test_yazma_kancasi; ölçüm: canlı kanca 1 deny (yaşayan pid), kayıt yokken 0 çıktı; ruff+mypy temiz; dosya: motor/yolharitasi/kanca.py
+- [x] **8** Kişi yokken onay: context-mode Agent istemini değiştiriyor, auto mod ilk çağrıyı onaylamıyor. Yerel eklenti yaması ([ctx:atla]) eklenti güncellemesinde kaybolur; yh saglik denetlesin [id:: mot-kos-8] ^mot-kos-8
+  - kabul:: saglik yamanın yokluğunu uyarı olarak bildirir; testli
+  - dosyalar:: motor/yolharitasi/saglik.py
+  - kanit:: saglik.ctx_yamasi(): context-mode routing.mjs'te [ctx:atla] yoksa uyarı; eklenti yoksa sessiz; saglik()e bağlı. test_eklenti.test_ctx_yamasi_denetimi; test 430/430, ruff+mypy temiz
+- [x] **9** Bağlam ölçümü abartılı: Stop kancası transcript JSONL baytını (meta + kanca yükü dahil) bağlam sayıyor; ince orkestratör %86 görünüp erken DUR alıyor [id:: mot-kos-9] ^mot-kos-9
+  - kabul:: ölçüm son assistant iletisinin usage (input + cache) tokenından; testli
+  - dosyalar:: motor/yolharitasi/katman.py,motor/yolharitasi/kanca.py
+  - bulundu:: [[Başlangıç hattı#^mot-bas-1m|MOT-BAS-1m]]
+  - kanit:: test 2/2 tests.test_eklenti+test_kanca: bağlam son assistant usage'tan, 1.5MB transcript %10; ruff+mypy temiz

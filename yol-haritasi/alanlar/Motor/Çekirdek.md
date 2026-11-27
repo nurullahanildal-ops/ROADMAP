@@ -19,7 +19,7 @@ Amaç: motorun çekirdeği (TASARIM §16 Y1).
   - kanit:: test: tests.test_islem.test_gecersiz_alan_degeri_reddedilir_nota_yazilmaz + test_komut_yolu_gecersiz_degeri_yazmaz (yh ekle --oncelik yuksek, yh ayarla boyut XL / kisi ben çıkış 2 + doğru biçim iletisi; yh oncelik yuksek argparse reddi; not değişmez); cli ayarla da islem.alanlari_denetle'den geçer; tam takım 265 test OK (4 koşudan 1'inde tanımlanamayan 1 error, tekrarı temiz), ruff ve mypy temiz
   - sorun:: [[S-0020 yh kos yazma sınırı aşıldı (motoryolharitasidogrul]]
   - bulunan:: 2/2
-- [ ] **3** Alan notlarını böl: Başlangıç hattı (12 KB) ve Plan yürütücü (10 KB) ≤ 8 KB; kimlikler ve bağlar korunur [id:: mot-cek-3] ^mot-cek-3
+- [x] **3** Alan notlarını böl: Başlangıç hattı (12 KB) ve Plan yürütücü (10 KB) ≤ 8 KB; kimlikler ve bağlar korunur [id:: mot-cek-3] ^mot-cek-3
   - kabul:: yh dogrula 0 uyarı; kimlik sayısı aynı
   - boyut:: S
   - soru:: Başlangıç hattı 1. madde (1a–1p alt maddeleriyle) tek başına 10 KB; ağaç bozulmadan 8 KB altına inmiyor. Plan yürütücü bölündü (7 KB + 3 parça), kimlikler korundu (197, kayıp yok). Nasıl sürelim?
@@ -29,6 +29,7 @@ Amaç: motorun çekirdeği (TASARIM §16 Y1).
   - oneri:: sınır istisnası: tek üst maddeli (bölünemez) alan notunda dogrula 8 KB uyarısı vermez (dogrula.py + saglik.py)
   - karar:: [[K-0055 Başlangıç hattı 1. madde (1a–1p alt maddeleriyle)]]
   - bulunan:: 1/2
+  - kanit:: test 485/485 OK, ruff+mypy temiz; kimlik 194=194; Plan yürütücü.md 9108→8015 B (mot-kos-8,9 → 5. parça); Başlangıç hattı.md K-0055 istisnası / dosya: motor/yolharitasi/bicim.py, motor/yolharitasi/dogrula.py, motor/yolharitasi/saglik.py, tests/test_dogrula.py
 - [x] **4** test_devir.test_kendi_haritasi düşüyor: gerçek harita 'Biten' satırı 'kanıt (test|commit|ölçüm|kişi)' yerine 'kanıt eklenti/…' (dosya kanıtı) gösteriyor [id:: mot-cek-4] ^mot-cek-4
   - boyut:: S
   - bulundu:: [[Çekirdek#^mot-cek-2|MOT-CEK-2]]
