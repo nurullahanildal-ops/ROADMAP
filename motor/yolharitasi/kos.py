@@ -1057,7 +1057,27 @@ def kaydet(ayar: Ayar, kimlik: str, ozet: str = "", kullanim: dict[str, int] | N
     return _dur(f"{m.kod}: {n} deneme kapanmadı, sorun açıldı (yh sorunlar)")
 
 
-def durum_metni(ayar: Ayar) -> str:
+def canli_metni(ayar: Ayar, saat: Callable[[], float] = time.time, canli: Callable[[int], bool] | None = None) -> str:
+    """`kos_canli.json`dan (durum satırıyla AYNI dosya) sürücü canlı mı, şu anki madde, süre; kayıt yoksa boş."""
+    v = canli_oku(ayar)
+    if not v:
+        return ""
+    neden = canli_bayat(ayar, saat, canli)
+    if neden:
+        return f"sürücü durdu ({neden})" if isinstance(v.get("surucu"), dict) else f"canlı kayıt bayat ({neden})"
+    s = v.get("surucu")
+    m = v.get("madde")
+    durum = "sürücü canlı" if isinstance(s, dict) else "canlı kayıt"
+    if not isinstance(m, dict):
+        return durum + " · madde arası"
+    try:
+        sure = _sure(saat() - float(m.get("baslangic") or saat()))
+    except (TypeError, ValueError):
+        sure = "?"
+    return f"{durum} · madde {m.get('kod') or m.get('id')} · {sure}"
+
+
+def durum_metni(ayar: Ayar, saat: Callable[[], float] = time.time, canli: Callable[[int], bool] | None = None) -> str:
     from .sira import imlec
 
     h = Harita.yukle(ayar)
@@ -1066,6 +1086,7 @@ def durum_metni(ayar: Ayar) -> str:
     return (
         f"kos · bağlam {'%' + str(bag) if bag is not None else 'bilinmiyor'} (eşik %{esik(ayar)}) · "
         f"bekleyen soru {_bekleyen_soru(h)} · sıradaki {m.kod if m else '-'}"
+        + (f" · {cm}" if (cm := canli_metni(ayar, saat, canli)) else "")
         + (f" · son çıkış: {son_cikis(ayar)}" if son_cikis(ayar) else "")
         + (
             f" · son ölçüm {h.maddeler[so[0]].kod if so[0] in h.maddeler else so[0]}: {olcum_metni(so[1])}"

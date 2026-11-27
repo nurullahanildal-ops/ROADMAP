@@ -30,7 +30,7 @@ Amaç: Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar dur
   - [x] **20g** Kurulum eski komutu bildirir: kur_kullanici.py kurulu commands/yh*.md depodakinden farklıysa listeler, üstüne yazmaz (test) [id:: mot-kos-20g] ^mot-kos-20g
     - kaynak:: [[F-0005 Kesintisiz kos bağlam devri sağlam, sürücü kendini]]
     - kanit:: kur_kullanici.kur eski commands/yh*.md'yi listeler, ezmez; test_kur_kullanici_eski_komutu_bildirir_ezmez; 443 test OK, ruff+mypy temiz
-- [ ] **21** Kos canlı durum: durum satırında hangi madde, kim yürütüyor, sürücü canlı mı (F-0008) [id:: mot-kos-21] ^mot-kos-21
+- [x] **21** Kos canlı durum: durum satırında hangi madde, kim yürütüyor, sürücü canlı mı (F-0008) [id:: mot-kos-21] ^mot-kos-21
   - kaynak:: [[F-0008 Kos canlı durum durum satırında ne çalışıyor]]
   - [x] **21a** Canlı durum dosyası _durum/kos_canli.json: kos sonraki yazar (madde, model, yürütme yeri, başlangıç), kaydet temizler, sur pid ve son aracı yazar; bayatlık denetimi (test) [id:: mot-kos-21a] ^mot-kos-21a
     - kaynak:: [[F-0008 Kos canlı durum durum satırında ne çalışıyor]]
@@ -41,8 +41,9 @@ Amaç: Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar dur
   - [x] **21c** Kurulum: kur_kullanici.py statusLine ayarını kişiye sorarak ekler, var olanın üstüne yazmaz (test) [id:: mot-kos-21c] ^mot-kos-21c
     - kaynak:: [[F-0008 Kos canlı durum durum satırında ne çalışıyor]]
     - kanit:: kur_kullanici.kur(sor=...) statusLine'ı yalnız onayla ekler, var olana dokunmaz; yeni test geçti, 445 test OK, ruff+mypy temiz
-  - [ ] **21d** yh kos durum aynı dosyayı kullanır: sürücü canlı mı, şu anki madde, süre (test) [id:: mot-kos-21d] ^mot-kos-21d
+  - [x] **21d** yh kos durum aynı dosyayı kullanır: sürücü canlı mı, şu anki madde, süre (test) [id:: mot-kos-21d] ^mot-kos-21d
     - kaynak:: [[F-0008 Kos canlı durum durum satırında ne çalışıyor]]
+    - kanit:: kos.canli_metni: durum_metni kos_canli.json'u durum_satiriyla aynı okur (sürücü canlı/durdu, madde, süre); test_durum_metni_canli_dosyayi_kullanir; 446 test OK, ruff+mypy temiz
 - [ ] **22** Çok hesap: limit.json her hesabı ayrı tutar, biri dolunca kos öbür hesapla sürer [id:: mot-kos-22] ^mot-kos-22
   - kabul:: iki hesap (~/.claude, ~/.claude-ikinci) ayrı görünür; biri %99'a gelince kos öbürüyle sürer; ikisi doluysa en erken sıfırlanana kadar bekler; testli
   - [x] **22a** limit.json hesap başına: kayıt claude'a verilen CLAUDE_CONFIG_DIR'e bağlı (yoksa ~/.claude); etiket dizin adı, e-posta yazılmaz; eski düz biçim okunur, varsayılan hesaba taşınır [id:: mot-kos-22a] ^mot-kos-22a

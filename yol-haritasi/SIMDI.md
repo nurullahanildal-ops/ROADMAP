@@ -1,7 +1,7 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %86 (185 / 214 yaprak) · güncellendi 2026-11-27T17:41:26+03:00
+yol-haritasi · %86 (186 / 214 yaprak) · güncellendi 2026-11-27T17:42:58+03:00
 
 ▶ **[[Herkese açık sürüm#^yay-her-1d|YAY-HER-1d]]** Gizlilik denetimi: yayın paketinde proje adı, kişisel yol, e-posta, kullanıcı adı yok; denetim testi yayından önce çalışır · sırada
   Yayın › Herkese açık sürüm › 1 › 1d
@@ -14,10 +14,10 @@ yol-haritasi · %86 (185 / 214 yaprak) · güncellendi 2026-11-27T17:41:26+03:00
 4. [[Herkese açık sürüm#^yay-her-1h|YAY-HER-1h]] CI: GitHub Actions unittest + ruff + mypy, Windows ve Ubuntu
 5. [[Herkese açık sürüm#^yay-her-1i|YAY-HER-1i]] Kaldırma ve güncelleme: kur_kullanici.py --kaldir; sürüm yükselince biçim göçü yolu
 6. [[Herkese açık sürüm#^yay-her-1k|YAY-HER-1k]] CHANGELOG ve sürüm düzeni (0.1.0 → etiketler)
-7. [[Plan yürütücü 3#^mot-kos-21d|MOT-KOS-21d]] yh kos durum aynı dosyayı kullanır: sürücü canlı mı, şu anki madde, süre (test)
-8. [[Plan yürütücü 3#^mot-kos-22c|MOT-KOS-22c]] Otomatik hesap geçişi: seçili hesap limit_esigi'ne gelince dolmamış öbür hesaba geçer (olay kos_hesap_gecis); hepsi doluysa en erken resetsAt'e kadar bekler
-9. [[Plan yürütücü 3#^mot-kos-22d|MOT-KOS-22d]] Görünür limit: kos durum, devir kartı ve gece raporu her hesabın 5 saat / hafta yüzdesini ve sıfırlanma saatini hesap etiketiyle yazar
-10. [[Plan yürütücü 4#^mot-kos-24|MOT-KOS-24]] Küçük madde (tahmini 1–3 araç) zincire gitmesin: paket yürüt: bu sohbet seçer; MOT-KOS-1h ölçümü sabit zincir maliyeti 6–11 KB
+7. [[Plan yürütücü 3#^mot-kos-22c|MOT-KOS-22c]] Otomatik hesap geçişi: seçili hesap limit_esigi'ne gelince dolmamış öbür hesaba geçer (olay kos_hesap_gecis); hepsi doluysa en erken resetsAt'e kadar bekler
+8. [[Plan yürütücü 3#^mot-kos-22d|MOT-KOS-22d]] Görünür limit: kos durum, devir kartı ve gece raporu her hesabın 5 saat / hafta yüzdesini ve sıfırlanma saatini hesap etiketiyle yazar
+9. [[Plan yürütücü 4#^mot-kos-24|MOT-KOS-24]] Küçük madde (tahmini 1–3 araç) zincire gitmesin: paket yürüt: bu sohbet seçer; MOT-KOS-1h ölçümü sabit zincir maliyeti 6–11 KB
+10. [[Plan yürütücü 4#^mot-kos-25|MOT-KOS-25]] kos paketi proje kökünü taşımıyor: alt ajan orkestratör deposunda başlar, yh --kok ve çalışma dizini pakete girmeli
 
 ## Kişi kararı bekliyor
 
@@ -33,4 +33,4 @@ yol-haritasi · %86 (185 / 214 yaprak) · güncellendi 2026-11-27T17:41:26+03:00
 
 - [[S-0022 MOT-GOR-5f kişi onayı bekliyor (kapı kişi (onay));]] (karar)
 
-Biten / iptal yaprak: 190
+Biten / iptal yaprak: 191

@@ -338,7 +338,7 @@
  "sunum": {
   "proje": {
    "ad": "yol-haritasi",
-   "biten": 185,
+   "biten": 186,
    "toplam": 214,
    "yuzde": 86
   },
@@ -2652,9 +2652,9 @@
       "kod": "MOT-KOS",
       "ad": "Plan yürütücü 3",
       "not": "Plan yürütücü 3.md",
-      "biten": 12,
+      "biten": 13,
       "toplam": 15,
-      "yuzde": 80,
+      "yuzde": 86,
       "simdi": false,
       "maddeler": [
        {
@@ -2792,14 +2792,14 @@
         "numara": "21",
         "baslik": "Kos canlı durum: durum satırında hangi madde, kim yürütüyor, sürücü canlı mı (F-0008)",
         "sade": "",
-        "durum": "bekliyor",
+        "durum": "bitti",
         "havuz": false,
         "kilometre": "",
         "bagimli": [],
         "simdi": false,
-        "biten": 3,
+        "biten": 4,
         "toplam": 4,
-        "yuzde": 75,
+        "yuzde": 100,
         "alt": [
          {
           "kod": "MOT-KOS-21a",
@@ -2855,14 +2855,14 @@
           "numara": "21d",
           "baslik": "yh kos durum aynı dosyayı kullanır: sürücü canlı mı, şu anki madde, süre (test)",
           "sade": "",
-          "durum": "bekliyor",
+          "durum": "bitti",
           "havuz": false,
           "kilometre": "",
           "bagimli": [],
           "simdi": false,
-          "biten": 0,
+          "biten": 1,
           "toplam": 1,
-          "yuzde": 0,
+          "yuzde": 100,
           "alt": []
          }
         ]
@@ -4520,7 +4520,7 @@
       ]
      }
     ],
-    "biten": 185,
+    "biten": 186,
     "toplam": 214,
     "yuzde": 86,
     "simdi": true

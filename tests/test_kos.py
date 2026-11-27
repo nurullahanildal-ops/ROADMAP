@@ -713,6 +713,17 @@ class KosTesti(KasaTesti):
         self.assertTrue(olu.startswith("kos ✖ durdu"), olu)
         self.assertIn("777", olu)
 
+    def test_durum_metni_canli_dosyayi_kullanir(self) -> None:
+        self.assertNotIn("sürücü", kos.durum_metni(self.ayar, saat=lambda: 1000.0))
+        kos.sonraki(self.ayar, saat=lambda: 1000.0)
+        kos.canli_surucu(self.ayar, 777, lambda: 1000.0)
+        t = kos.durum_metni(self.ayar, saat=lambda: 1120.0, canli=lambda p: True)
+        self.assertIn("sürücü canlı · madde ", t)
+        self.assertIn("2 dk", t)
+        olu = kos.durum_metni(self.ayar, saat=lambda: 1120.0, canli=lambda p: False)
+        self.assertIn("sürücü durdu", olu)
+        self.assertIn("777", olu)
+
     def test_canli_arac_satirdan_ayiklanir(self) -> None:
         icerik = [{"type": "text", "text": "x"}, {"type": "tool_use", "name": "Read"}, {"type": "tool_use", "name": "Edit"}]
         sat = json.dumps({"type": "assistant", "message": {"content": icerik}})
