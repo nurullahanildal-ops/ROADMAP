@@ -2246,3 +2246,11 @@
 {"zaman": "2026-11-28T01:11:26+03:00", "olay": "basla", "id": "mot-kos-37c", "zorla": null, "oturum": null}
 {"zaman": "2026-11-28T01:13:50+03:00", "olay": "bitti", "id": "mot-kos-37c", "kanit": "test 715/715 (tests/test_istek.py +5: paket istek bağlamı, ret nedeni, madde bitince istek çözüldü, sorun isteği sorunu kapatır); ruff + mypy temiz; dosya: motor/yolharitasi/istek.py", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
 {"zaman": "2026-11-28T01:13:54+03:00", "olay": "kos_kaydet", "id": "mot-kos-37c", "sonuc": "tamam", "ozet": "durum: bitti", "arac": 17, "token": 639183}
+{"zaman": "2026-11-28T01:13:55+03:00", "olay": "kos_commit", "id": "mot-kos-37c", "sha": "58aefaf", "dosya": 15}
+{"zaman": "2026-11-28T01:13:55+03:00", "olay": "kos_sur_tur", "id": "mot-kos-37c", "sonuc": "TAMAM"}
+{"zaman": "2026-11-28T01:13:55+03:00", "olay": "kos_sur_bitti", "neden": "motor kodu değişti: sürücü yeni süreçte yeniden başlıyor"}
+{"zaman": "2026-11-28T01:13:55+03:00", "olay": "kos_devret", "pid": 41000, "azami": 50, "kip": "gece"}
+{"zaman": "2026-11-28T01:13:55+03:00", "olay": "kos_sur_basla", "kip": "gece"}
+{"zaman": "2026-11-28T01:13:55+03:00", "olay": "basla", "id": "mot-kos-37d", "zorla": null, "oturum": null}
+{"zaman": "2026-11-28T01:15:49+03:00", "olay": "bitti", "id": "mot-kos-37d", "kanit": "motor/yolharitasi/istek.py: soru isteği zenginleştirme maddesi + _soru_baglami; tests/test_istek.py yeni test; 716 test OK, ruff ve mypy temiz", "tur": ["test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-28T01:15:53+03:00", "olay": "kos_kaydet", "id": "mot-kos-37d", "sonuc": "tamam", "ozet": "durum: bitti", "arac": 11, "token": 313651}

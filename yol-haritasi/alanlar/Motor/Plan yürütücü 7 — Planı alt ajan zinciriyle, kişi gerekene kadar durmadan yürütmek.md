@@ -59,10 +59,11 @@ kod: MOT-KOS
     - sade:: Claude sorunu tüm bağlamıyla görür ve kapatınca istek çözülür.
     - efor:: sonnet-medium
     - kanit:: test 715/715 (tests/test_istek.py +5: paket istek bağlamı, ret nedeni, madde bitince istek çözüldü, sorun isteği sorunu kapatır); ruff + mypy temiz; dosya: motor/yolharitasi/istek.py
-  - [ ] **37d** Soru isteği: öneri seçeneklerini zenginleştirir, cevabı kişi verir [id:: mot-kos-37d] [dependsOn:: mot-kos-37a] ^mot-kos-37d
+  - [x] **37d** Soru isteği: öneri seçeneklerini zenginleştirir, cevabı kişi verir [id:: mot-kos-37d] [dependsOn:: mot-kos-37a] ^mot-kos-37d
     - kaynak:: [[F-0018 Claude'a sor düğmeleri sorun, soru ve hata satırından çözüm üret]]
     - sade:: Soru için Claude öneri hazırlar, karar kişide kalır.
     - efor:: sonnet-medium
+    - kanit:: motor/yolharitasi/istek.py: soru isteği zenginleştirme maddesi + _soru_baglami; tests/test_istek.py yeni test; 716 test OK, ruff ve mypy temiz
   - [ ] **37e** Panel düğmeleri: sorunlar, sorular, yolda çıkan hatalar satırında; eklenti yh iste çağırır; istek durumu satırda [id:: mot-kos-37e] [dependsOn:: mot-kos-37a, mot-hrt-13e] ^mot-kos-37e
     - kaynak:: [[F-0018 Claude'a sor düğmeleri sorun, soru ve hata satırından çözüm üret]]
     - sade:: Panelde her satırda düğme ve isteğin durumu görünür.

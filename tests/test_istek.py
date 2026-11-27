@@ -122,6 +122,18 @@ class IstekTesti(KasaTesti):
         paket = kos.paket(self.ayar, h, h.madde(kod))
         self.assertIn("istek I-0001: hata BE-SES-1 — ret: kanıt dosyası yok", paket)
 
+    def test_soru_istegi_secenek_zenginlestirme_maddesi_olur_soruyu_kapatmaz(self) -> None:
+        istek.ekle(self.ayar, "soru", "guv-ony-1")
+        (kod,) = istek.uygula(self.ayar)
+        h = self.harita()
+        m = h.madde(kod)
+        self.assertIn("öneri seçeneklerini zenginleştir", m.baslik)
+        self.assertEqual(m.deger("sade"), "Soru için Claude öneri hazırlar, karar kişide kalır.")
+        paket = kos.paket(self.ayar, h, m)
+        self.assertIn("istek soru kuralı", paket)
+        self.assertIn("cevabı kişi verir", paket)
+        self.assertEqual(h.madde("guv-ony-1").kutu, " ")  # soru maddesi açık kalır
+
     def test_paket_son_ret_nedenini_tasir(self) -> None:
         olay.yaz(self.ayar.durum_dizini, "bitti_reddi", id="be-ses-1", neden="kanıt dosyası yok")
         istek.ekle(self.ayar, "hata", "BE-SES-1")

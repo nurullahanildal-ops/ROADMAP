@@ -134,12 +134,13 @@ def uygula(ayar: Ayar) -> list[str]:
         except YhHata:
             olay.yaz(ayar.durum_dizini, "istek_atla", id=i.id, neden="hedef madde, sorun ya da alan değil")
             continue
-        baslik = f"İstek {i.id}: {i.tur} {i.hedef} için çözüm üret"
-        alanlar = {
-            "oncelik": "P0",
-            "kaynak": f"istek {i.id}",
-            "sade": f"Panelden gelen {i.tur} isteği çözülür.",
-        }
+        if i.tur == "soru":
+            baslik = f"İstek {i.id}: soru {i.hedef} için öneri seçeneklerini zenginleştir (cevabı kişi verir)"
+            sade = "Soru için Claude öneri hazırlar, karar kişide kalır."
+        else:
+            baslik = f"İstek {i.id}: {i.tur} {i.hedef} için çözüm üret"
+            sade = f"Panelden gelen {i.tur} isteği çözülür."
+        alanlar = {"oncelik": "P0", "kaynak": f"istek {i.id}", "sade": sade}
         kimlik = islem.ekle(ayar, alan, baslik, bulundu=hedef_madde.id if hedef_madde is not None else None, alanlar=alanlar)
         if hedef_sorun is not None and hedef_sorun.durum == "acik" and not hedef_sorun.cozum:
             islem._on_ayarla(hedef_sorun.yol, "cozum", kimlik)  # madde bitince sorun kendiliğinden kapanır
@@ -155,6 +156,23 @@ def _istek_maddesi(ayar: Ayar, m_kod: str) -> Istek | None:
         if i.madde.strip().lower() == kod and i.durum != "çözüldü":
             return i
     return None
+
+
+def _soru_baglami(h: Harita, hedef: str) -> list[str]:
+    """Soru isteği (MOT-KOS-37d): soru, mevcut seçenekler ve öneri pakette; iş seçenekleri zenginleştirmek.
+    Cevap kişide kalır: soru kapatılmaz, `yh cevap` yazılmaz."""
+    q = h.maddeler.get(hedef)
+    if q is None:
+        return []
+    sonuc = [f"istek soru {q.kod} [{q.kutu}]: {q.baslik[:200]}"]
+    for ad in ("secenek", "oneri"):
+        for v in q.alanlar.get(ad, []):
+            sonuc.append(f"istek soru {ad}: {v[:200]}")
+    sonuc.append(
+        f"istek soru kuralı: seçenekleri gerekçe + sonuçla zenginleştir (2-3 seçenek, öneri ilkte): "
+        f'`yh ayarla {q.kod} secenek "…" --neden "istek"`; soruyu kapatma, cevabı kişi verir'
+    )
+    return sonuc
 
 
 def baglam(ayar: Ayar, h: Harita, m: Madde) -> list[str]:
@@ -175,6 +193,8 @@ def baglam(ayar: Ayar, h: Harita, m: Madde) -> list[str]:
         ozet = " ".join(x for x in govde if ":" not in x.split(" ", 1)[0])[:300]
         if ozet:
             sonuc.append(f"istek sorun metni: {ozet}")
+    if i.tur == "soru":
+        sonuc += _soru_baglami(h, i.hedef.strip().lower())
     if hedef_id in h.maddeler:
         for o in reversed(olay.oku(ayar.durum_dizini)):
             if o.get("olay") == "bitti_reddi" and str(o.get("id", "")).lower() == hedef_id:
