@@ -20,6 +20,9 @@ ya da kişisel bilgi koyma. Sonra `yh fikir dogrula F-NNNN` (depolar GitHub'dan 
 Plan mode (`/yh-fikir`): benzer araması, merdiven ve soru turu plan mode'da salt okunur yürür; kart, karar ve yerleştirme
 yazımı `ExitPlanMode` onayından sonra yapılır. Onay yoksa harita ve fikir kartı değişmez.
 
+Çok işli not: bağımsız her iş ayrı fikir kartı ya da var olan maddeye ek olur (`benzer` karar verir). Bölme kişiye tek soru
+(`böl` önerilen / `tek fikir`); iş başına soru açılmaz. Onaydan sonra her iş kendi merdivenini yürür.
+
 Soru turu (merdivenden önce): notta olmayan amaç / kabul / boyut / alan için en çok 4 soru; her biri
 `yh sor --kisiye "…" --konu fikir` süzgecinden geçer (madde gerekmez, hiçbir madde `[?]` olmaz). CEVAP / OTONOM sorulmaz; SOR gelenler
 tek turda sorulur, cevap (onaydan sonra) `yh karar "<soru>" --cevap "…" --konu fikir`.

@@ -8,17 +8,20 @@ efor: sonnet-medium
 
 - [?] **4** yh-yapilanlar: koşularda yapılanların sade dilde raporu (F-0011) [id:: mot-gor-4] ^mot-gor-4
   - kaynak:: [[F-0011 yh-yapilanlar koşularda yapılanların sade dilde ra]]
-  - soru:: Sade açıklama satırı ne zaman yazılsın?
+  - soru:: Tıklayınca dal seçme ve hayalet görünüm Obsidian Canvas'ta yapılamaz; harita hangi biçimde olsun?
   - secenek:: Kilometre taşı + alan + açık işler; bitenler tek özet kutusu
   - secenek:: Her madde
   - secenek:: Yalnız kilometre taşları ve alanlar
-  - oneri:: Madde eklenirken yazılır, eksikler yh-yapilanlar'da toplu dolar; kalıcı
+  - oneri:: Etkileşimli Harita.html (tarayıcıda açılır) + Harita.canvas sade özet
   - secenek:: Soldan sağa yol: kilometre taşları durak, Buradasın işareti
   - secenek:: Ortada proje, çevresinde alanlar (zihin haritası)
   - secenek:: Yukarıdan aşağı sade ağaç
   - secenek:: Madde eklenirken yazılır, eksikler yh-yapilanlar'da toplu dolar; kalıcı
   - secenek:: Yalnız yh-yapilanlar çalışınca
   - secenek:: Yalnız madde kapanırken
+  - secenek:: Etkileşimli Harita.html (tarayıcıda açılır) + Harita.canvas sade özet
+  - secenek:: Yalnız Canvas: her ana dal ayrı canvas, tıklayınca o açılır, hayalet yok
+  - secenek:: Yalnız Harita.html
   - [ ] **4a** Koşu sınırı: kos sur başlarken kos_sur_basla olayı; son koşu aralığı = son başla..bitti ya da şimdiye; sohbet içi kos için ardışık kos_kaydet bloğu; eski günlükte önceki kos_sur_bitti'den sonrası (test) [id:: mot-gor-4a] ^mot-gor-4a
     - kaynak:: [[F-0011 yh-yapilanlar koşularda yapılanların sade dilde ra]]
   - [ ] **4b** yh yapilanlar [--tum] toplayıcı: biten maddeler + amaç zinciri (madde › üst › alan › kilometre amacı), kanıt özeti, sorunlar, kararlar, iptal / askı, kapanmayanlar, ilerleme; amaca göre gruplu (test) [id:: mot-gor-4b] ^mot-gor-4b

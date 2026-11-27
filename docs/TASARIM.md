@@ -698,6 +698,8 @@ geliştir" istekleri de girer.
 - **Araştır:** merdiven (§21.2). Claude yapar; motor kartın alanlarını ve sorgu kaydını tutar.
 - **Doğrula (`yh fikir dogrula`):** kanıt kartı tamam mı (§21.3). Değilse fikir `arastiriliyor`da kalır.
 - **Yerleştir (`yh fikir yerlestir`):** sorgulama beyni haritadaki yerini bulur ve maddeleri ekler; sıra yeniden kurulur (§21.6).
+- **Çok işli not:** bağımsız her iş ayrı fikir ya da `benzer`in bulduğu var olan maddeye ek olur. Bölme kişiye tek soru (öneri: böl);
+  iş başına soru açılmaz. Her iş kendi merdivenini, doğrulamasını ve yerleşimini yürür.
 - **Plan mode (`/yh-fikir`):** komut plan mode'a girer. Benzer araması, merdiven ve soru turu salt okunur; kart, karar ve yerleştirme
   yazımı `ExitPlanMode` onayından sonra olur. Onay gelmezse harita ve fikir kartı değişmez; plan kişiye görünür.
 

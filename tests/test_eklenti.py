@@ -218,6 +218,14 @@ class EklentiDosyalariTesti(unittest.TestCase):
         self.assertTrue((KOK / "commands" / "yh.md").is_file())
         self.assertIn("--konu fikir", (KOK / "commands" / "yh-fikir.md").read_text(encoding="utf-8"))
 
+    def test_yh_fikir_cok_isli_not_boler(self) -> None:
+        komut = (KOK / "commands" / "yh-fikir.md").read_text(encoding="utf-8")
+        self.assertIn("Çok işli not", komut)
+        self.assertIn("tek soru", komut)
+        self.assertIn("var olan maddeye ek", komut)
+        self.assertIn("Çok işli not", (KOK / "skills" / "yh" / "reference" / "fikir.md").read_text(encoding="utf-8"))
+        self.assertIn("Çok işli not", (KOK / "docs" / "TASARIM.md").read_text(encoding="utf-8"))
+
     def test_kur_kullanici_yh_kos_koyar_var_olana_dokunmaz(self) -> None:
         import tempfile
 

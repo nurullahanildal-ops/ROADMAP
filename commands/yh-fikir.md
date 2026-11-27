@@ -12,6 +12,9 @@ Yazım onaydan sonra (`ExitPlanMode`) başlar.
 
 Plan mode'da (salt okuma):
 1. Notu ayrıştır: kısa başlık, amaç, kabul, boyut, alan. Bu sohbette önceki yh çıktısına bağlı mı bak.
+1b. **Çok işli not:** not birden çok bağımsız iş içeriyorsa (ayrı amaç / kabul) bölünür: her iş ayrı fikir ya da var olan maddeye ek
+   (`yh sor benzer` sonucuna göre). Bölme planda gösterilir; kişiye tek soru: "N işe bölelim mi?" (önerilen: böl; seçenekler: böl / tek fikir).
+   İş başına ayrı soru açılmaz. Onaydan sonra her iş için 7. adım ayrı yürür.
 2. `yh sor benzer "<not>"`: aynı iş haritada varsa yeni fikir açma; `/yh <not>` gibi o maddeye ek say ve bunu planda yaz.
 3. Merdiven (`reference/fikir.md`) yalnız okuyarak yürür: iç tarama, kod araması, hazır depo README / API. `yh fikir` kartı
    açılmaz; bulgu planda tutulur. Durulan basamak ve depo kararları (kullan / uyarla / ilham / reddet) plana yazılır.
