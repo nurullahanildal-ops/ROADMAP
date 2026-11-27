@@ -23,11 +23,12 @@ kod: MOT-KOS
   - sade:: Kişi dönünce yokken ne yapıldığını görür.
   - efor:: sonnet-medium
   - kanit:: kos.sen_yokken + kanca.istek: sürücü durunca ilk istekte bir kez özet (biten/soru/kapanmayan/çıkış); tests/test_kanca.py SenYokkenOzetiTesti 2 test; tam takım 703 OK, ruff + mypy temiz
-- [ ] **36e** Komutlar: /yh-kos sürücüyü başlatır (durum kalır), yeni /yh-gece; kurulum ikisini kurar [id:: mot-kos-36e] [dependsOn:: mot-kos-36a] ^mot-kos-36e
+- [x] **36e** Komutlar: /yh-kos sürücüyü başlatır (durum kalır), yeni /yh-gece; kurulum ikisini kurar [id:: mot-kos-36e] [dependsOn:: mot-kos-36a] ^mot-kos-36e
   - ust:: mot-kos-36
   - kaynak:: [[F-0017 Kişi yokken kendi kendine ilerleyen koşu yh-kos sürücüyü başlatır]]
   - sade:: İki komutla gündüz ve gece koşusu başlar.
   - efor:: sonnet-medium
+  - kanit:: test 703/703; dosya: commands/yh-gece.md; dosya: commands/yh-kos.md
 - [ ] **36f** Bekçi: yh kos bekci ölü gece sürücüsünü yeniden başlatır; plan bitince ya da hazır iş yokken başlatmaz [id:: mot-kos-36f] [dependsOn:: mot-kos-36a] ^mot-kos-36f
   - ust:: mot-kos-36
   - kaynak:: [[F-0017 Kişi yokken kendi kendine ilerleyen koşu yh-kos sürücüyü başlatır]]

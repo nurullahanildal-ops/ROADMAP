@@ -309,7 +309,8 @@ class EklentiDosyalariTesti(unittest.TestCase):
             yazilan = kur_kullanici.kur(KOK, cl)
             self.assertEqual((cl / "commands" / "yh.md").read_text(encoding="utf-8"), "eski", "var olana dokunmaz")
             self.assertIn(cl / "commands" / "yh-kos.md", yazilan)
-            self.assertIn("yh kos sonraki", (cl / "commands" / "yh-kos.md").read_text(encoding="utf-8"))
+            self.assertIn("yh kos devret --kip kos", (cl / "commands" / "yh-kos.md").read_text(encoding="utf-8"))
+            self.assertIn("yh kos devret --kip gece", (cl / "commands" / "yh-gece.md").read_text(encoding="utf-8"))
             self.assertTrue((cl / "skills" / "yh" / "reference" / "kos.md").is_file())
             self.assertEqual(kur_kullanici.kur(KOK, cl), [], "ikinci kurulum bir şey yazmaz")
             hooks = json.loads((cl / "settings.json").read_text(encoding="utf-8"))["hooks"]

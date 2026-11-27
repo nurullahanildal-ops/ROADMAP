@@ -464,7 +464,7 @@
  "sunum": {
   "proje": {
    "ad": "yol-haritasi",
-   "biten": 266,
+   "biten": 267,
    "toplam": 289,
    "yuzde": 92
   },
@@ -4455,9 +4455,9 @@
       "kod": "MOT-KOS",
       "ad": "Plan yürütücü 6 — Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek",
       "not": "Plan yürütücü 6 — Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek.md",
-      "biten": 12,
+      "biten": 13,
       "toplam": 17,
-      "yuzde": 70,
+      "yuzde": 76,
       "simdi": false,
       "maddeler": [
        {
@@ -4665,9 +4665,9 @@
         "kilometre": "",
         "bagimli": [],
         "simdi": false,
-        "biten": 4,
+        "biten": 5,
         "toplam": 7,
-        "yuzde": 57,
+        "yuzde": 71,
         "alt": [
          {
           "kod": "MOT-KOS-36a",
@@ -4745,16 +4745,16 @@
           "numara": "36e",
           "baslik": "Komutlar: /yh-kos sürücüyü başlatır (durum kalır), yeni /yh-gece; kurulum ikisini kurar",
           "sade": "İki komutla gündüz ve gece koşusu başlar.",
-          "durum": "bekliyor",
+          "durum": "bitti",
           "havuz": false,
           "kilometre": "",
           "bagimli": [
            "MOT-KOS-36a"
           ],
           "simdi": false,
-          "biten": 0,
+          "biten": 1,
           "toplam": 1,
-          "yuzde": 0,
+          "yuzde": 100,
           "alt": []
          },
          {
@@ -6265,7 +6265,7 @@
       ]
      }
     ],
-    "biten": 266,
+    "biten": 267,
     "toplam": 289,
     "yuzde": 92,
     "simdi": true

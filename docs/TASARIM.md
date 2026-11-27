@@ -1172,7 +1172,7 @@ Kod yazılmadan önce yapılacak her şey sırayla, Claude'un sorularıyla kurul
   yok ya da bağlam ≥ `[kos] baglam_esigi` (varsayılan %70, `baglam.json`). Durunca sorular tek turda, sonra devir kartı.
 - **Deney (MOT-KOS-1a):** Agent `model` alt ajanda uygulanıyor (haiku, sonnet doğrulandı); `effort` içeriden görünmüyor, en iyi
   çaba sayılır; iç içe ajan kanca + auto mod yüzünden güvenilmez: zincir tek düzey. Ayrıntı ve alt ajan sözleşmesi
-  `skills/yh/reference/kos.md`; komut `commands/yh-kos.md`. §9'daki "model seçimini otomatikleştirmek" notu bununla karşılanır.
+  `skills/yh/reference/kos.md`; komut `commands/yh-kos.md` (gündüz sürücü) ve `commands/yh-gece.md` (gece sürücü). §9'daki "model seçimini otomatikleştirmek" notu bununla karşılanır.
 - **Ölçüm (MOT-KOS-1h, 2026-11-27):** ana sohbet baytı / madde, elle kart ↔ zincir. Zincir ana sohbeti madde başına ortanca
   ≈ 11,8 kat az bayt alır (toplam); küçük maddede fark kaybolur.
   - Yöntem: Claude Code oturum dökümleri (`~/.claude/projects/<proje>/*.jsonl` + `<oturum>/subagents/agent-*.jsonl`). Sayılan: kullanıcı

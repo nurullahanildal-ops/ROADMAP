@@ -8,7 +8,7 @@ boyut: M
 merdiven: 1
 dogrulandi: evet
 maddeler: mot-kos-36, mot-kos-36a, mot-kos-36b, mot-kos-36c, mot-kos-36d, mot-kos-36e, mot-kos-36f, mot-kos-36g
-ilerleme: 4/8
+ilerleme: 5/8
 ---
 # F-0017 Kişi yokken kendi kendine ilerleyen koşu: yh-kos sürücüyü başlatır ve kişi dönünce durur, yh-gece gece koşusu
 
