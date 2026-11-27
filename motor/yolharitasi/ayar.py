@@ -21,6 +21,15 @@ class Kategori:
     ad: str
 
 
+@dataclass(frozen=True)
+class AnaDal:
+    """Projeye göre işlevsel kategori (arayüz / işleyiş / veri / kurulum…) ve ona bağlı alan kodları (MOT-GOR-5b)."""
+
+    kod: str
+    ad: str
+    alanlar: tuple[str, ...]
+
+
 @dataclass
 class Ayar:
     kok: Path
@@ -40,6 +49,7 @@ class Ayar:
     bitti_komut: dict[str, str]
     zaman_asimi: int
     efor: dict[str, Any] = field(default_factory=dict)
+    ana_dallar: list[AnaDal] = field(default_factory=list)
     ham: dict[str, Any] = field(default_factory=dict)
     salt_okuma: bool = False  # okuma komutları durum / önbellek / imleç yazmaz (başka proje, YH_SALT_OKUMA)
 
@@ -54,6 +64,13 @@ class Ayar:
             return None
         p = Path(str(ham)).expanduser()
         return p if p.is_absolute() else self.kok / p
+
+    def ana_dal(self, alan_kod: str) -> AnaDal | None:
+        """Alan kodunun (örn. MOT-GOR) ana dalı; eşleme yoksa None."""
+        for d in self.ana_dallar:
+            if alan_kod.upper() in d.alanlar:
+                return d
+        return None
 
     def kategori_sirasi(self, kod: str) -> int:
         for i, k in enumerate(self.kategoriler):
@@ -145,6 +162,16 @@ def yukle(kok: Path | None = None) -> Ayar:
     kat_ham = ham.get("kategori") or sablon.get("kategori", [])
     kategoriler = [Kategori(str(k["kod"]), str(k["ad"])) for k in kat_ham]
 
+    ana_dallar = [
+        AnaDal(
+            str(d["kod"]).upper(),
+            str(d.get("ad", d["kod"])),
+            tuple(str(a).upper() for a in d.get("alanlar", [])),
+        )
+        for d in ham.get("ana_dal", [])
+        if d.get("kod")
+    ]
+
     korunan = _liste(kurallar, "korunan_yollar")
     korunan_hata: str | None = None
     kaynak = kurallar.get("korunan_yollar_kaynagi")
@@ -173,6 +200,7 @@ def yukle(kok: Path | None = None) -> Ayar:
         bitti_komut={str(k): str(v) for k, v in dict(bitti.get("komut", {})).items()},
         zaman_asimi=int(bitti.get("zaman_asimi", 900)),
         efor=dict(ham.get("efor", sablon.get("efor", {}))),
+        ana_dallar=ana_dallar,
         ham=ham,
         salt_okuma=_salt_okuma(kok),
     )

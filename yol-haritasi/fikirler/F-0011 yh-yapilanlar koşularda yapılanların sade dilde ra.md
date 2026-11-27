@@ -22,17 +22,17 @@ Kod bilmeyen biri de yh koşularıyla ne yapıldığını ve maddelerin hangi am
 - Koşu sınırı belli: `kos sur` başlarken `kos_sur_basla` olayı yazılır; son koşu = son başla..bitti (sürüyorsa şimdiye kadar); sohbet içi kos için ardışık `kos_kaydet` bloğu; eski günlükte başla yoksa önceki `kos_sur_bitti`'den sonrası (test).
 - Obsidian notu: `yol-haritasi/rapor/Yapılanlar.md` ve `Tüm yapılanlar.md`; olgu bölümü kodun sahip olduğu blokta yenilenir, ajanın yazdığı sade anlatım bloğu ayrı ve korunur; terminal özeti en çok 10 satır (test).
 - Komutlar `commands/yh-yapilanlar.md` ve `commands/yh-tumyapilanlar.md`: motoru çalıştırır, ajan her maddeyi üç soruyla sade dile çevirir (ne yapıldı / neden / kişiye ne kazandırdı); madde kodu, dosya yolu, fonksiyon adı sade bölümde geçmez, gerekli terim `Sözlük.md`'den açıklanır (test: sade bölüm denetimi).
-- Komut çalışınca `Harita.html` tarayıcıda kendiliğinden açılır; `--acma` ile kapanır; açılamazsa yol yazılır, komut düşmez (test). K-0066 (K-0061'in yerine).
+- Komut çalışınca yh-agac haritası Obsidian'da kendiliğinden açılır (eklentinin `obsidian://` adresi); `--acma` ile kapanır; açılamazsa adres yazılır, komut düşmez (test). K-0067 (K-0061 ve K-0066'nın yerine).
 - Her maddenin kalıcı tek satırlık sade açıklaması var (`sade::`); madde eklenirken yazılır, eskilerin eksiği bir kez toplu dolar; rapor ve harita bunu okur, yeniden token harcanmaz (test). K-0064.
 - Ana dallar projeye göre işlevsel kategorilerdir (arayüz / işleyiş / veri gibi); alan → ana dal eşlemesini ajan önerir, kişi bir kez onaylar (test). K-0062.
-- `Harita.html`: soldan sağa yol (geçilen durak yeşil, Buradasın, ilerisi gri), ana dal şeritleri, her madde görünür; ana dala tıklayınca diğerleri hayalet, alt dala tıklayınca yalnız onun maddeleri; renk anahtarı ve yüzdeler; ağsız tek dosya (test). K-0062, K-0063, K-0065.
+- yh-agac eklentisi sunum görünümü (Harita.html yazılmaz): soldan sağa yol (geçilen durak yeşil, Buradasın, ilerisi gri), ana dal şeritleri, her madde görünür; ana dala tıklayınca diğerleri hayalet, alt dala tıklayınca yalnız onun maddeleri; renk anahtarı ve yüzdeler; var olan sürükleme, not açma, canlı vurgu korunur (test). K-0062, K-0063, K-0067.
 - `Harita.canvas` aynı veriden sade özet: metin kutuları, durum renkleri, ilerleme çubuğu, Buradasın, bağımlılık okları; tek sıraya yayılmaz (test).
 - Görsel deneme: kişi iki haritaya bakıp nerede olduğumuzu ve ne kadar kaldığını söyleyebiliyor (kişi onayı).
 - Uçtan uca: örnek kasada bir koşu sonrası iki komut çalışır, iki not güncel, `yh dogrula` temiz (test).
 
 ## Boyut gerekçesi
 
-L (önce M; sunum haritası eki büyüttü). Rapor kısmı M: veri (olay günlüğü, harita, kilometre amaçları, sözlük) ve rapor kalıbı (gece raporu, madde raporu) hazır; yeni olan bir toplayıcı, bir koşu sınırı olayı, iki not ve iki komut dosyası. Yeni veri modeli yok. Ek: sade satır alanı, ana dal eşlemesi, ortak sunum verisi ve iki çizici (HTML + Canvas); var olan soy ağacı yerleşimi (`cizim.py`) yeniden düzenlenir.
+L (önce M; sunum haritası eki büyüttü). Rapor kısmı M: veri (olay günlüğü, harita, kilometre amaçları, sözlük) ve rapor kalıbı (gece raporu, madde raporu) hazır; yeni olan bir toplayıcı, bir koşu sınırı olayı, iki not ve iki komut dosyası. Yeni veri modeli yok. Ek: sade satır alanı, ana dal eşlemesi, eklentinin okuduğu konum dosyasının genişlemesi, eklentiye sunum görünümü ve Canvas çizicisi; var olan soy ağacı yerleşimi (`cizim.py`) yeniden düzenlenir.
 
 ## İç tarama
 
@@ -42,7 +42,8 @@ L (önce M; sunum haritası eki büyüttü). Rapor kısmı M: veri (olay günlü
 - `katman.sozluk_oku` / `Sözlük.md`: terimlerin sade karşılığı; ajan sadeleştirirken bunu kullanır.
 - `kilometre/` notları ve fikir kartlarının `Amaç` bölümü: "hangi amaçla" sorusunun kaynağı.
 - `cizim.py` soy ağacı: 22 not kutusu tek sırada (5100 × 360 px); kutu notun teknik içeriğini gösterir, ilerleme ve şu anki yer görünmez. Kişi "dağınık" buldu.
-- `_durum/agac.json`: düğüm yerleşimi hazır; sunum verisi bundan türer.
+- `_durum/agac.json`: düğüm yerleşimi hazır; sunum verisi bunun genişlemesi olur.
+- `eklenti/yh-agac` (MOT-GOR-2): kendi Obsidian eklentimiz; tıklanır, sürüklenir düğümler, komşu vurgusu, çalışan işin canlı vurgusu; node sınaması `tests/js/agac_sinama.js`. Etkileşimli harita bunun üstüne kurulur (merdiven 1).
 - `kur_kullanici.py` `commands/yh*.md` dosyalarını glob ile kurar; yeni komut dosyaları ek kurulum işi istemez.
 
 ## Dış tarama
@@ -58,11 +59,11 @@ Merdiven 1'de durdu: veri ve rapor kalıbı projede var; dış tarama gerekmez.
 
 ## Seçilen yol
 
-Var olan gece raporu ve olay günlüğü üstüne ince bir toplayıcı (`yh yapilanlar [--tum]`). Motor yalnız olgu toplar (K-0058); sade dili komut dosyası üzerinden ajan yazar. Çıktı Obsidian notu + kısa terminal özeti (K-0057). İki kapsam iki komut (K-0059). Alan MOT-GOR (K-0060). Harita: Canvas tıklama ve saydamlık yapamadığından etkileşim motorun ürettiği tek dosya `Harita.html`'de; Canvas sade özet olarak kalır (K-0065). Sade satır kalıcı alan, bir kez yazılır (K-0064).
+Var olan gece raporu ve olay günlüğü üstüne ince bir toplayıcı (`yh yapilanlar [--tum]`). Motor yalnız olgu toplar (K-0058); sade dili komut dosyası üzerinden ajan yazar. Çıktı Obsidian notu + kısa terminal özeti (K-0057). İki kapsam iki komut (K-0059). Alan MOT-GOR (K-0060). Harita: Canvas tıklama ve saydamlık yapamadığından etkileşim var olan yh-agac eklentisine eklenir (K-0067; önce seçilen Harita.html, eklenti fark edilince bırakıldı, K-0065); Canvas sade özet olarak kalır. Sade satır kalıcı alan, bir kez yazılır (K-0064).
 
 ## Neden hazırı değil
 
-Commit tabanlı değişiklik günlüğü araçları commit iletisini özetler; yh'nin amaç zincirini (madde › alan › kilometre taşı) ve sorun / karar bağlarını bilmez. Projedeki gece raporu da tek koşuyu teknik dille verir. Obsidian'ın grafik görünümü ve Canvas tıklamayla dal seçme / hayalet görünüm sunmuyor.
+Commit tabanlı değişiklik günlüğü araçları commit iletisini özetler; yh'nin amaç zincirini (madde › alan › kilometre taşı) ve sorun / karar bağlarını bilmez. Projedeki gece raporu da tek koşuyu teknik dille verir. Obsidian'ın grafik görünümü ve Canvas tıklamayla dal seçme / hayalet görünüm sunmuyor; kendi eklentimiz bu yüzden genişler.
 
 ## Lisans
 
@@ -77,13 +78,13 @@ alan: MOT-GOR
   - 1b yh yapilanlar [--tum] toplayıcı: biten maddeler + amaç zinciri (madde › üst › alan › kilometre amacı), kanıt özeti, sorunlar, kararlar, iptal / askı, kapanmayanlar, ilerleme; amaca göre gruplu (test)
   - 1c Obsidian notu rapor/Yapılanlar.md ve Tüm yapılanlar.md: olgu bloğu kodun, sade anlatım bloğu ajanın ve korunur; terminal özeti en çok 10 satır (test)
   - 1d Komut dosyaları yh-yapilanlar.md ve yh-tumyapilanlar.md: ne yapıldı / neden / ne kazandırdı; sade bölümde madde kodu, dosya yolu, fonksiyon adı yok, terim Sözlük.md'den (test: sade bölüm denetimi)
-  - 1f Harita otomatik açılsın: iki komut sonunda Harita.html tarayıcıda açılır; --acma ile kapanır (test)
+  - 1f Harita otomatik açılsın: iki komut sonunda yh-agac haritası Obsidian'da açılır; --acma ile kapanır (test)
   - 1e Uçtan uca: örnek kasada koşu sonrası iki komut, iki not güncel, dogrula temiz (test)
-- 2 Sunum haritası: etkileşimli Harita.html + sade Harita.canvas, aynı veriden (F-0011)
+- 2 Sunum haritası: yh-agac eklentisi genişler + sade Harita.canvas, aynı veriden (F-0011)
   - 2a Sade satır: kalıcı sade:: alanı, ekle --sade, eksik listesi, dogrula denetimi (test)
   - 2b Ana dallar: projeye göre işlevsel kategoriler, alan eşlemesi, kişi bir kez onaylar (test)
-  - 2c Sunum verisi _durum/sunum.json (test)
-  - 2d Harita.html: yol, şeritler, tıkla / hayalet / içe in, renk anahtarı (test)
+  - 2c Sunum verisi: _durum/agac.json genişler (test)
+  - 2d yh-agac sunum görünümü: yol, şeritler, tıkla / hayalet / içe in, renk anahtarı (test)
   - 2e Harita.canvas sade özet (test)
   - 2f Görsel deneme: kişi onayı
 

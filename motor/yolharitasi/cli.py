@@ -158,6 +158,10 @@ def _ayristirici() -> argparse.ArgumentParser:
     for alan in ("kabul", "boyut", "efor", "oncelik", "kisi", "dosyalar", "dogrulama", "kaynak", "sade"):
         k.add_argument(f"--{alan}", default="")
 
+    k = alt.add_parser("anadal", help="ana dallar (işlevsel kategoriler): goster | oner | sor | onayla")
+    k.add_argument("eylem", choices=("goster", "oner", "sor", "onayla"), nargs="?", default="goster")
+    k.add_argument("--dugum", default="")
+
     k = alt.add_parser("sade", help="sade satır (sade::): eksik listesi | yaz <ID> \"metin\"")
     k.add_argument("eylem", choices=("eksik", "yaz"))
     k.add_argument("id", nargs="?", default="")
@@ -846,6 +850,19 @@ def _calistir(a: argparse.Namespace, ayar: Ayar) -> int:
         m = h.madde(kimlik)
         neden = bekleme_nedeni(h, m)
         print(f"+ {m.kod} {m.baslik}" + (f" · {neden}" if neden else " · hazır"))
+    elif a.komut == "anadal":
+        from . import anadal
+
+        h = Harita.yukle(ayar)
+        if a.eylem == "sor":
+            print(anadal.sor(ayar, h, a.dugum))
+        elif a.eylem == "onayla":
+            print(f"ana dal yazıldı: {anadal.metin(anadal.onayla(ayar, h))}")
+        else:
+            dallar = ayar.ana_dallar if a.eylem == "goster" else anadal.oner(ayar, h)
+            print(f"ana dal: {len(dallar)} · eşlemesiz alan {len(anadal.eksik(ayar, h))}")
+            for dal in dallar:
+                print(f"  {dal.kod} {dal.ad}: {', '.join(dal.alanlar)}")
     elif a.komut == "sade":
         from . import sadesatir
 

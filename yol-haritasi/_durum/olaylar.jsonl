@@ -1211,3 +1211,15 @@
 {"zaman": "2026-11-27T14:07:50+03:00", "olay": "basla", "id": "mot-gor-5a", "zorla": null}
 {"zaman": "2026-11-27T14:11:44+03:00", "olay": "bitti", "id": "mot-gor-5a", "kanit": "test: 390 test OK (tests/test_sadesatir.py 7 yeni: kural, yaz/oku, ekle --sade, dogrula uyarısı, eksik listesi, cli, fikir karttan) · ruff temiz · mypy temiz", "tur": ["test"], "dogrulama": 0, "komutlar": null}
 {"zaman": "2026-11-27T14:11:50+03:00", "olay": "kos_kaydet", "id": "mot-gor-5a", "sonuc": "tamam", "ozet": "- `yh ekle --sade`, `yh sade eksik` (iptal edilmemiş, taşınmamış yapraklar) ve `yh sade yaz <ID> \"metin\"` çalışıyor. | - `yh dogrula` kurala uymayan `sade::` için uyarı veriyor. | - Fikir kartının taslak satırında ` | sade: metin` varsa yerleşen maddeye o yazılıyor. Kurala uymayan metin yazılmıyor, madde sade olmadan yerleşiyor. | - Kart biçimindeki ` | sade:` ekini ben seçtim. Başka bir biçim ist", "arac": 28, "token": 1253343}
+{"zaman": "2026-11-27T14:11:50+03:00", "olay": "kos_commit", "id": "mot-gor-5a", "sha": "a82ac7c", "dosya": 15}
+{"zaman": "2026-11-27T14:11:50+03:00", "olay": "kos_sur_tur", "id": "mot-gor-5a", "sonuc": "TAMAM"}
+{"zaman": "2026-11-27T14:11:50+03:00", "olay": "basla", "id": "mot-gor-5b", "zorla": null}
+{"zaman": "2026-11-27T14:12:09+03:00", "olay": "karar", "karar": "K-0067", "id": null, "kaynak": "kisi", "kapsam": "proje"}
+{"zaman": "2026-11-27T14:12:09+03:00", "olay": "karar", "karar": "K-0068", "id": "mot-gor-4", "kaynak": "kisi", "kapsam": "madde"}
+{"zaman": "2026-11-27T14:12:09+03:00", "olay": "cevap", "id": "mot-gor-4", "karar": "K-0068", "ayni": null}
+{"zaman": "2026-11-27T14:12:33+03:00", "olay": "yeniden_kucuk", "id": "mot-gor-5d", "islem": "ayarla:dosyalar", "deger": "eklenti/yh-agac/main.js,tests/js/agac_sinama.js", "neden": "K-0067: harita yh-agac eklentisinde"}
+{"zaman": "2026-11-27T14:12:34+03:00", "olay": "yeniden_kucuk", "id": "mot-gor-5d", "islem": "bagla", "deger": "mot-gor-2", "neden": "yh-agac eklentisinin üstüne kurulur"}
+{"zaman": "2026-11-27T14:12:55+03:00", "olay": "fikir_dogrula", "fikir": "F-0011", "durum": "kanitli", "eksik": 0, "dogrulanmadi": false}
+{"zaman": "2026-11-27T14:12:58+03:00", "olay": "devir", "model": "sonnet", "sohbet": "YENİ", "siradaki": "mot-gor-5b"}
+{"zaman": "2026-11-27T14:14:09+03:00", "olay": "bitti", "id": "mot-gor-5b", "kanit": "test: 396 test OK (tests/test_anadal.py 6 yeni: eşleme okunur, eksik / fazla alan uyarısı, öneri+onay yazımı, tek soru, cli) · ruff temiz · mypy temiz", "tur": ["test"], "dogrulama": 0, "komutlar": null}
+{"zaman": "2026-11-27T14:14:14+03:00", "olay": "kos_kaydet", "id": "mot-gor-5b", "sonuc": "tamam", "ozet": "durum: bitti | dosyalar: `motor/yolharitasi/anadal.py` (yeni), `ayar.py`, `dogrula.py`, `cli.py`, `tests/test_anadal.py` (yeni) | kanıt: test 396 OK (6 yeni), ruff ve mypy temiz. `yh bitti MOT-GOR-5b` kapattı. | yeni özellik: `.yolharitasi.toml` içinde `[[ana_dal]]` eşlemesi okunur. `yh anadal goster|oner|sor|onayla` komutları geldi. `sor` tek soruyla kişiye sorar. Ayarda eşleme varsa `dogrula` eş", "arac": 16, "token": 591032}

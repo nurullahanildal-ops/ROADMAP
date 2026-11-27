@@ -140,6 +140,13 @@ def dogrula(ayar: Ayar, h: Harita | None = None) -> list[Bulgu]:
             uyari(yer, f"durum acik | kapali olmalı ({sr.durum})")
         if sr.cozum and sr.cozum not in h.maddeler:
             hata(yer, f"çözüm maddesi yok: {sr.cozum}")
+    if ayar.ana_dallar:  # eşleme kurulduysa yeni alan eşlemesiz kalmasın (MOT-GOR-5b)
+        from . import anadal
+
+        for k in anadal.eksik(ayar, h):
+            uyari(".yolharitasi.toml", f"alan ana dala bağlı değil: {k} (yh anadal oner)")
+        for dk, ak in anadal.fazla(ayar, h):
+            uyari(".yolharitasi.toml", f"ana dal {dk}: haritada olmayan alan {ak}")
     from . import geribag
 
     for tur, yer, mesaj in geribag.denetle(ayar, h):
