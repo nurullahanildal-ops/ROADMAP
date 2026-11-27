@@ -71,6 +71,36 @@ class KesifTesti(unittest.TestCase):
         self.assertIn("3 dolaylı etkilenen", e)
         self.assertIn("paket/arayuz.py", e)
 
+    def test_kod_haritasi_src_duzeni(self) -> None:
+        """PYTHONPATH kökü altındaki paket (`motor/yolharitasi`, `src/`) adıyla içe aktarma çözülür (EKL-KUR-4)."""
+
+        def yaz(g: str, metin: str = "") -> None:
+            (self.proje / g).parent.mkdir(parents=True, exist_ok=True)
+            (self.proje / g).write_text(metin, encoding="utf-8")
+
+        yaz("motor/yh/__init__.py")
+        yaz("motor/yh/ayar.py", "A = 1\n")
+        yaz("motor/yh/alt/__init__.py")
+        yaz("motor/yh/alt/is_.py", "from yh.ayar import A\nfrom ..ayar import A as B\n")
+        yaz("motor/yh/cli.py", "from yh import ayar\nimport yh.alt.is_\nfrom yh.alt import is_\nimport json\n")
+        yaz("tests/__init__.py")
+        yaz("tests/test_cli.py", "from yh.cli import main\nfrom yh import ayar\nimport yh\n")
+        yaz("src/ad/alani/mod.py", "M = 1\n")  # __init__.py'siz ad alanı paketi: son ek eşleşmesi
+        yaz("src/kul.py", "from alani.mod import M\n")
+        yaz("iki/a/ortak/__init__.py")
+        yaz("iki/a/ortak/x.py")
+        yaz("iki/b/ortak/__init__.py")
+        yaz("iki/b/ortak/x.py")
+        yaz("iki/kul.py", "from ortak import x\nimport ortak.x\n")  # iki kökte aynı ad: belirsiz, kenar yok
+        yaz("betik/json.py")  # paketsiz gevşek betik std adını çalmaz
+        m = kesif.kod_haritasi(kesif.gecici_ayar(self.proje), zorla=True)["moduller"]
+        self.assertEqual(m["motor/yh/cli.py"]["import"], ["motor/yh/alt/is_.py", "motor/yh/ayar.py"])
+        self.assertEqual(m["motor/yh/alt/is_.py"]["import"], ["motor/yh/ayar.py"])
+        self.assertEqual(m["tests/test_cli.py"]["import"], ["motor/yh/__init__.py", "motor/yh/ayar.py", "motor/yh/cli.py"])
+        self.assertEqual(m["src/kul.py"]["import"], ["src/ad/alani/mod.py"])
+        self.assertEqual(m["iki/kul.py"]["import"], [])
+        self.assertEqual(m["paket/ses.py"]["import"], ["paket/cekirdek.py"], "kökten tam ad bozulmadı")
+
     def test_taban_onay_ister(self) -> None:
         with self.assertRaises(PermissionError):
             kesif.taban(kesif.gecici_ayar(self.proje), onay=False)

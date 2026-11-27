@@ -78,6 +78,36 @@ def _py_modul(kok: Path, p: Path) -> str:
     return ".".join(parca)
 
 
+def _py_ad_haritasi(kok: Path, dosyalar: list[Path]) -> dict[str, str]:
+    """İçe aktarma adı → dosya. Sıra: kökten tam ad; paket kökünden ad (src düzeni, PYTHONPATH kökü:
+    `motor/yolharitasi/cli.py` ← `yolharitasi.cli`); tek eşleşen son ek (en az iki parça, `__init__.py`'siz ad alanı).
+
+    Paket kökü: dosyanın üstünde `__init__.py` taşıyan klasör zincirinin bittiği yer. Birden çok dosyaya düşen ad
+    belirsizdir, kenar kurulmaz. Gevşek betik (paketsiz) yalnız tam adla eşleşir: `json` gibi std adları çalınmaz.
+    """
+    tam: dict[str, str] = {}
+    ikincil: dict[str, set[str]] = {}
+    for p in dosyalar:
+        if p.suffix != ".py":
+            continue
+        g = p.relative_to(kok).as_posix()
+        ad = _py_modul(kok, p)
+        tam.setdefault(ad, g)
+        parca = ad.split(".")
+        d = p.parent
+        while d != kok and (d / "__init__.py").is_file():
+            d = d.parent
+        paketli = d != p.parent or p.name == "__init__.py"
+        derinlik = len(p.parent.relative_to(d).parts) + (0 if p.name == "__init__.py" else 1) if paketli else 0
+        for i in range(1, len(parca)):
+            son = parca[i:]
+            if len(son) >= 2 or (paketli and len(son) == derinlik):
+                ikincil.setdefault(".".join(son), set()).add(g)
+    sonuc = {a: next(iter(v)) for a, v in ikincil.items() if len(v) == 1 and a not in tam}
+    sonuc.update(tam)
+    return sonuc
+
+
 def _py_importlar(metin: str) -> list[tuple[str, int]]:
     try:
         with warnings.catch_warnings():
@@ -111,7 +141,7 @@ def kod_haritasi(ayar: Ayar, zorla: bool = False) -> dict[str, Any]:
     yol = onbellek_dizini(ayar) / "kod-haritasi.json"
     eski = {} if zorla else _oku_json(yol).get("dosyalar", {})
     dosyalar = kod_dosyalari(kok)
-    py_modul = {_py_modul(kok, p): p.relative_to(kok).as_posix() for p in dosyalar if p.suffix == ".py"}
+    py_modul = _py_ad_haritasi(kok, dosyalar)
     yeni: dict[str, Any] = {}
     yenilenen = 0
     for p in dosyalar:

@@ -3,17 +3,17 @@
 Kod üretir; asıl kaynak alan notları. Kişinin notu bloğun dışına.
 
 <!-- yh:roadmap -->
-**%94 bitti** (203 / 214) · bitiş ~1 gün
+**%95 bitti** (204 / 214) · bitiş ~1 gün
 
 ▶ **Şimdi:** [[Herkese açık sürüm#^yay-her-1d|YAY-HER-1d Gizlilik denetimi: yayın paketinde proje adı, kişisel yol, e-posta, kullanıcı adı yok; denetim testi yayından önce çalışır]] · Yayın › Herkese açık sürüm › 1 › 1d
 **Sıradaki:** 2. [[Herkese açık sürüm#^yay-her-1e|YAY-HER-1e]] · 3. [[Herkese açık sürüm#^yay-her-1g|YAY-HER-1g]] · 4. [[Herkese açık sürüm#^yay-her-1h|YAY-HER-1h]]
-**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (212 bitti kaydı, 14 gün)
+**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (213 bitti kaydı, 14 gün)
 
 ```mermaid
 flowchart TD
   P["yol-haritasi"]
   P --> K0["Motor %99"]
-  P --> K1["Eklenti %93"]
+  P --> K1["Eklenti %100"]
   P --> K2["Yayın %62"]
 ```
 
@@ -62,13 +62,9 @@ flowchart TD
 - ~~[[Sorgu|Sorgu]]~~
 - ~~[[Çekirdek|Çekirdek]]~~
 
-### Eklenti
+### ~~Eklenti~~
 
-- -- **[[Eklenti ve kurulum|Eklenti ve kurulum]]**
-  - ~~[[Eklenti ve kurulum#^ekl-kur-1|1 Y4 Eklenti + /yh + yh-kur + keşif]]~~
-  - ~~[[Eklenti ve kurulum#^ekl-kur-2|2 Y8 Kademe 2–3 sürücüler (VS Code döngüsü, gece operatörü) + ikinci projenin DEV → fikir hattı]]~~ (iptal)
-  - ~~[[Eklenti ve kurulum#^ekl-kur-3|3 Çok proje / çok oturum: hangi kaldığımız yer (yer imi, seçim kuralı, ipucu, oturum başına [/], tam komut)]]~~
-  - ★ [[Eklenti ve kurulum#^ekl-kur-4|4 Kod haritası src düzeni: PYTHONPATH kökü altındaki paketlerin içe aktarmaları çözülmüyor (motor/yolharitasi ← tests kenarı yok); son ek eşleşmesi]] · sıra 7
+- ~~[[Eklenti ve kurulum|Eklenti ve kurulum]]~~
 
 ### Yayın
 

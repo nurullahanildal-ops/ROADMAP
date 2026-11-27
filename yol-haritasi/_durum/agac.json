@@ -188,7 +188,7 @@
    "y": 180,
    "duzey": 1,
    "kod": "",
-   "renk": "3"
+   "renk": "4"
   },
   {
    "id": "k1a0",
@@ -198,7 +198,7 @@
    "y": 360,
    "duzey": 2,
    "kod": "",
-   "renk": "3"
+   "renk": "4"
   },
   {
    "id": "k2",
@@ -338,9 +338,9 @@
  "sunum": {
   "proje": {
    "ad": "yol-haritasi",
-   "biten": 203,
+   "biten": 204,
    "toplam": 214,
-   "yuzde": 94
+   "yuzde": 95
   },
   "simdi": {
    "kod": "YAY-HER-1d",
@@ -3708,9 +3708,9 @@
       "kod": "EKL-KUR",
       "ad": "Eklenti ve kurulum",
       "not": "Eklenti ve kurulum.md",
-      "biten": 14,
+      "biten": 15,
       "toplam": 15,
-      "yuzde": 93,
+      "yuzde": 100,
       "simdi": false,
       "maddeler": [
        {
@@ -4002,14 +4002,14 @@
         "numara": "4",
         "baslik": "Kod haritası src düzeni: PYTHONPATH kökü altındaki paketlerin içe aktarmaları çözülmüyor (motor/yolharitasi ← tests kenarı yok); son ek eşleşmesi",
         "sade": "",
-        "durum": "bekliyor",
+        "durum": "bitti",
         "havuz": false,
         "kilometre": "",
         "bagimli": [],
         "simdi": false,
-        "biten": 0,
+        "biten": 1,
         "toplam": 1,
-        "yuzde": 0,
+        "yuzde": 100,
         "alt": []
        }
       ]
@@ -4520,9 +4520,9 @@
       ]
      }
     ],
-    "biten": 203,
+    "biten": 204,
     "toplam": 214,
-    "yuzde": 94,
+    "yuzde": 95,
     "simdi": true
    }
   ]

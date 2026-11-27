@@ -7,7 +7,7 @@
    "y": 0,
    "width": 400,
    "height": 120,
-   "text": "# yol-haritasi\n███████████████████░ %94\n203 / 214 iş bitti"
+   "text": "# yol-haritasi\n███████████████████░ %95\n204 / 214 iş bitti"
   },
   {
    "id": "buradasin",
@@ -35,7 +35,7 @@
    "y": 200,
    "width": 320,
    "height": 90,
-   "text": "## Diğer\n█████████░ %94 (203/214)",
+   "text": "## Diğer\n██████████ %95 (204/214)",
    "color": "5"
   },
   {
@@ -204,15 +204,15 @@
    "x": 0,
    "y": 2138,
    "width": 320,
-   "height": 118,
-   "text": "**Eklenti ve kurulum**\n█████████░ %93 (14/15)\nKod haritası src düzeni: PYTHONPATH kökü altındaki paketler…",
-   "color": "3"
+   "height": 92,
+   "text": "**Eklenti ve kurulum**\n██████████ %100 (15/15)",
+   "color": "4"
   },
   {
    "id": "d0a17",
    "type": "text",
    "x": 0,
-   "y": 2276,
+   "y": 2250,
    "width": 320,
    "height": 118,
    "text": "**Herkese açık sürüm**\n██░░░░░░░░ %18 (2/11)\nY9 Herkese açık sürüm (README TR / EN, lisans) + quest3_kas…",
@@ -222,7 +222,7 @@
    "id": "d0a18",
    "type": "text",
    "x": 0,
-   "y": 2414,
+   "y": 2388,
    "width": 320,
    "height": 92,
    "text": "**Herkese açık sürüm 2**\n██████████ %100 (9/9)",
@@ -232,7 +232,7 @@
    "id": "d0a19",
    "type": "text",
    "x": 0,
-   "y": 2526,
+   "y": 2500,
    "width": 320,
    "height": 92,
    "text": "**Herkese açık sürüm 3**\n██████████ %100 (4/4)",
