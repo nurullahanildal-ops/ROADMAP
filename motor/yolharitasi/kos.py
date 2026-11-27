@@ -1851,6 +1851,46 @@ def _hesap_gec(ayar: Ayar, kimden: str, kime: str, dizin: Path, limit: str) -> N
     _devir_karti(ayar)
 
 
+def sen_yokken(ayar: Ayar) -> str | None:
+    """MOT-KOS-36d: sürücü durduktan sonra kişinin ilk isteğinde bir kez kısa özet: biten, açılan soru, kapanmayan.
+    Canlı sürücü varken, yeniden başlayan çıkışta (kod değişti / ölü sürücü) ve aynı bitiş ikinci kez: None."""
+    from . import olay
+
+    if (v := canli_oku(ayar).get("surucu")) and isinstance(v, dict) and not canli_bayat(ayar):
+        return None
+    kayit = olay.oku(ayar.durum_dizini)
+    son = next((i for i in range(len(kayit) - 1, -1, -1) if kayit[i].get("olay") == "kos_sur_bitti"), None)
+    if son is None:
+        return None
+    neden = str(kayit[son].get("neden", ""))
+    zaman = str(kayit[son].get("zaman", ""))
+    isaret = ayar.durum_dizini / "sen_yokken_gorulen"
+    if neden.startswith(("motor kodu değişti", "ölü sürücü")):
+        return None
+    with contextlib.suppress(OSError):
+        if isaret.is_file() and isaret.read_text(encoding="utf-8").strip() == zaman:
+            return None
+    bas = next((i for i in range(son - 1, -1, -1) if kayit[i].get("olay") == "kos_sur_basla"), 0)
+    dilim = kayit[bas:son]
+    h = Harita.yukle(ayar)
+
+    def kod(k: object) -> str:
+        return h.maddeler[str(k)].kod if str(k) in h.maddeler else str(k)
+
+    biten = [kod(k["id"]) for k in dilim if k.get("olay") == "kos_sur_tur" and k.get("sonuc") == "TAMAM"]
+    sorular = sorted({kod(k["id"]) for k in dilim if k.get("olay") == "kos_sur_tur" and k.get("sonuc") == "DUR"
+                      and str(k.get("id")) in h.maddeler and h.maddeler[str(k["id"])].kutu == "?"})
+    kapanmayan = sorted({kod(k["id"]) for k in dilim if k.get("olay") == "kos_deneme"} - set(biten) - set(sorular))
+    with contextlib.suppress(OSError):
+        isaret.write_text(zaman, encoding="utf-8", newline="\n")
+    return (
+        f"Sen yokken: {len(biten)} madde bitti" + (f" ({', '.join(biten[:5])}{' …' if len(biten) > 5 else ''})" if biten else "")
+        + f" · {len(sorular)} soru açıldı" + (f" ({', '.join(sorular[:5])})" if sorular else "")
+        + f" · kapanmayan: {', '.join(kapanmayan[:5]) or '-'}"
+        + f" · çıkış: {neden[:100] or '-'}"
+    )
+
+
 def rapor_yolu(ayar: Ayar) -> Path:
     return ayar.durum_dizini / "gece_raporu.md"
 

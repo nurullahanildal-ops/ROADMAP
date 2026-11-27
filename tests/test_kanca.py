@@ -89,3 +89,43 @@ class IstekKancasiTesti(KasaTesti):
         with mock.patch.object(sys, "stdin", girdi), mock.patch.object(sys, "stdout", cikti):
             self.assertEqual(kanca.main(["istek"]), 0)
         self.assertTrue(kos.dur_isareti(self.ayar).exists())
+
+
+class SenYokkenOzetiTesti(KasaTesti):
+    """MOT-KOS-36d: sürücü durunca kişinin ilk isteğinde bir kez kısa özet."""
+
+    def setUp(self) -> None:
+        super().setUp()
+        ev = tempfile.TemporaryDirectory()
+        self.addCleanup(ev.cleanup)
+        yama = mock.patch.dict(os.environ, {"CLAUDE_CONFIG_DIR": ev.name})
+        yama.start()
+        self.addCleanup(yama.stop)
+        os.environ.pop("YH_KOS_SURUCU", None)
+
+    def girdi(self) -> dict[str, object]:
+        return {"cwd": str(self.kok), "prompt": "döndüm"}
+
+    def kosu(self, neden: str = "DUR plan bitti") -> None:
+        from yolharitasi import olay
+
+        d = self.ayar.durum_dizini
+        olay.yaz(d, "kos_sur_basla", kip="gece")
+        olay.yaz(d, "kos_deneme", id="yok-1")
+        olay.yaz(d, "kos_sur_bitti", neden=neden)
+
+    def test_ozet_bir_kez_gelir(self) -> None:
+        self.kosu()
+        cikti = kanca.istek(self.girdi())
+        self.assertIsNotNone(cikti)
+        self.assertIn("Sen yokken: 0 madde bitti", json.dumps(cikti, ensure_ascii=False))
+        self.assertIn("kapanmayan: yok-1", json.dumps(cikti, ensure_ascii=False))
+        self.assertIsNone(kanca.istek(self.girdi()), "ikinci istekte tekrar yok")
+
+    def test_kosu_yoksa_yeniden_baslayan_cikis_ve_canli_surucu_sessiz(self) -> None:
+        self.assertIsNone(kanca.istek(self.girdi()))
+        self.kosu("motor kodu değişti: sürücü yeni süreçte yeniden başlıyor")
+        self.assertIsNone(kanca.istek(self.girdi()))
+        self.kosu()
+        kos.canli_surucu(self.ayar, os.getpid(), kip="gece")
+        self.assertIsNone(kanca.istek(self.girdi()))

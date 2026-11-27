@@ -355,6 +355,13 @@ def istek(girdi: dict[str, Any]) -> dict[str, Any] | None:
     v = kos.canli_oku(ayar)
     s = v.get("surucu")
     if not isinstance(s, dict) or s.get("kip") != "kos" or kos.canli_bayat(ayar):
+        if isinstance(s, dict) and not kos.canli_bayat(ayar):
+            return None  # canlı gece sürücüsü: özet sürücü bitince
+        with contextlib.suppress(Exception):  # MOT-KOS-36d: sürücü durmuş, kişinin ilk isteğinde bir kez özet
+            if ozet := kos.sen_yokken(ayar):
+                return {"systemMessage": f"yh: {ozet}", "hookSpecificOutput": {
+                    "hookEventName": "UserPromptSubmit",
+                    "additionalContext": f"[yh] Yanıtına şu özetle başla (tek satır, düz Türkçe): {ozet}"}}
         return None
     kos.dur_iste(ayar)
     return {"hookSpecificOutput": {
