@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: kisi
 tarih: 2026-11-28
 dugum: yay-her-1n-2
+uygulandi: 2026-11-29
 ---
 # K-0137 YAY-HER-1n-2 Tanıtım belgelerindeki boş repo adresi yeri gerçek adresle doldurulur: bu alandaki işler senin onayınla yürür. Koşu bu işi şimdi yapsın mı; onaylıyor musun? (verilirse maddeye `onay:: kisi` yazılır); onaylıyor musun?
 

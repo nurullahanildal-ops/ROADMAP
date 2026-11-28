@@ -2,16 +2,17 @@
 
 ```
 SONRAKİ ADIM ─────────────────────────────────────────────────
-Proje   yol-haritasi · %84 (353 / 416) · bitiş ~1 hafta (olası 1–1)
-Biten   Koşu bir işe başlamadan önce o işin daha önce yapılıp yapılmadığına bakar. (MOT-KOS-50d) · kanıt test 18/18 tests/test_koruma.py (eski bitti olayı, commit me (+2)
-Sırada  Çözülen her sorundan ders kalsın ve aynı hata bir daha olmasın.
-        (MOT-KOS-46 Ders döngüsü: çözüm maddesi taslak dersi doldurur, ders bağlanmadan en · Motor › Plan yürütücü (9. parça) › 46)
-        neden: yarım iş
-Sohbet  YENİ · bağlam %100 dolu
-Model   Sonnet 5.5 · medium · madde efor
+Proje   yol-haritasi · %77 (354 / 459) · v1.0 %25 · bitiş ~1 hafta (olası 1–1)
+Biten   yok (bu oturumda kapanan madde yok)
+Sırada  Tanıtım belgelerindeki boş repo adresi yeri gerçek adresle doldurulur.
+        (YAY-HER-1n-2 README ve README.en içindeki <repo-url> gerçek adresle değiştirilir · Yayın › Herkese açık sürüm (4. parça) › 1 › 1n › 1n-2)
+        neden: 1 işin önünü açıyor, bağımlılığı bitti
+Sohbet  YENİ · bağlam %73 dolu
+Model   Opus 5.5 · high · madde efor; +1: önceki deneme sorunla bitti
 Senden  1 iş elinizi bekliyor (ilk: YAY-HER-1m Tarayıcıyla paylaşım: harita bitince Claude, Claud)
-Limit   .claude · 5 saat %31 (sıfırlanma 02:10) · hafta %17 (sıfırlanma 05.12 07:00)
-Limit   .claude-ikinci · 5 saat %17 (sıfırlandı) · hafta %98 (sıfırlanma 30.11 03:00)
-Yaz     /yh MOT-KOS-46
+Limit   .claude · 5 saat %5 (sıfırlanma 01:50) · hafta %99 (sıfırlanma 02.12 01:00)
+Limit   .claude-ikinci · 5 saat %0 (sıfırlanma 01:50) · hafta %98 (sıfırlanma 30.11 03:00)
+Eklenen F-0035 → MOT-HRT-37, MOT-HRT-37a, MOT-HRT-37b, MOT-HRT-37c, MOT-HRT-37d
+Yaz     /yh YAY-HER-1n-2
 ──────────────────────────────────────────────────────────────
 ```

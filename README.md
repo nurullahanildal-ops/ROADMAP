@@ -54,16 +54,16 @@ Gerekli: Python 3.11+ (yalnız standart kitaplık, ek paket yok), git, Claude Co
 
 Eklenti olarak (Claude Code):
 
-    /plugin marketplace add <repo-url>
+    /plugin marketplace add https://github.com/nurullahanildal-ops/ROADMAP
     /plugin install yh@yol-haritasi
 
 Kullanıcı düzeyi kurulum (VS Code eklentisi dahil; tek komut, proje bağımsız; repo `~/.yol-haritasi` klasörüne iner):
 
     # Linux / macOS
-    git clone <repo-url> "$HOME/.yol-haritasi" && python3 "$HOME/.yol-haritasi/kur.py"
+    git clone https://github.com/nurullahanildal-ops/ROADMAP "$HOME/.yol-haritasi" && python3 "$HOME/.yol-haritasi/kur.py"
 
     # Windows (PowerShell)
-    git clone <repo-url> "$HOME/.yol-haritasi"; py -3 "$HOME/.yol-haritasi/kur.py"
+    git clone https://github.com/nurullahanildal-ops/ROADMAP "$HOME/.yol-haritasi"; py -3 "$HOME/.yol-haritasi/kur.py"
 
 Güncelleme: aynı `kur.py` komutuna `--guncelle` ekle. Kurulum var olan dosyanın üstüne sormadan yazmaz.
 Biçim yükseldiyse kurulum söyler: her projede `yh goc` (bakar), sonra `yh goc --uygula`.

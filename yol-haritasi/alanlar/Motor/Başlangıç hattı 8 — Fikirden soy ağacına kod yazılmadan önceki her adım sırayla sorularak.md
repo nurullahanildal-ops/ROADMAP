@@ -1,0 +1,69 @@
+---
+tur: alan
+kategori: "[[Motor]]"
+kod: MOT-BAS
+efor: opus-high
+---
+# Başlangıç hattı (8. parça)
+
+- [ ] **40c** Onaylı bölüm dal maddelerine kaynak olur; yh hat maddeler bundan beslenir [id:: mot-bas-40c] ^mot-bas-40c
+  - ust:: mot-bas-40
+  - kaynak:: [[F-0031 Faktör planları mimari, teknoloji, backend, UI UX düzeni ayrı plan]]
+  - sade:: İş yapılırken planın yalnız ilgili bölümü okunur, boşa okuma olmaz.
+  - efor:: opus-high
+- [ ] **41** Yarım projede [id:: mot-bas-41] [dependsOn:: mot-cek-15] ^mot-bas-41
+  - kaynak:: [[F-0031 Faktör planları mimari, teknoloji, backend, UI UX düzeni ayrı plan]]
+  - sade:: Yarım projede var olan mimari ve kod düzeni plana yazılır.
+  - efor:: sonnet-medium
+  - [ ] **41a** Mimari, backend ve yapı bulguları plan taslağına (var olan, öneri, değişim maliyeti) [id:: mot-bas-41a] ^mot-bas-41a
+    - kaynak:: [[F-0031 Faktör planları mimari, teknoloji, backend, UI UX düzeni ayrı plan]]
+    - sade:: Yarım projede bulunanlar, öneri ve değiştirme maliyetiyle plana girer.
+    - efor:: opus-high
+  - [ ] **41b** Boşluk analizine planlar aşaması [id:: mot-bas-41b] ^mot-bas-41b
+    - kaynak:: [[F-0031 Faktör planları mimari, teknoloji, backend, UI UX düzeni ayrı plan]]
+    - sade:: Eksik adım denetimi plan aşamasını da tanır.
+    - efor:: opus-high
+- [ ] **42** Testler ve belge [id:: mot-bas-42] [dependsOn:: mot-cek-15] ^mot-bas-42
+  - kaynak:: [[F-0031 Faktör planları mimari, teknoloji, backend, UI UX düzeni ayrı plan]]
+  - sade:: Faktör planları testle denetlenir ve tasarım belgesine yazılır.
+  - efor:: sonnet-medium
+  - [ ] **42a** Testler ve TASARIM bölümü [id:: mot-bas-42a] ^mot-bas-42a
+    - kaynak:: [[F-0031 Faktör planları mimari, teknoloji, backend, UI UX düzeni ayrı plan]]
+    - sade:: Planların testleri yazılır, nasıl çalıştığı belgeye eklenir.
+    - efor:: opus-high
+- [ ] **43** Üretim [id:: mot-bas-43] ^mot-bas-43
+  - kaynak:: [[F-0032 Brandkit oluşturucu token, tema, kontrast]]
+  - sade:: Projenin renk, yazı ve tema dili tek yerden üretilir.
+  - efor:: sonnet-medium
+  - [ ] **43a** Yön seçimi: hat kararlar istem genişler, amaçtan 3 yön, tek soru [id:: mot-bas-43a] ^mot-bas-43a
+    - kaynak:: [[F-0032 Brandkit oluşturucu token, tema, kontrast]]
+    - sade:: Amaçtan üç tasarım yönü önerilir, kişi tek soruda birini seçer.
+    - efor:: sonnet-medium
+  - [ ] **43b** tokens.json + theme.css + BRAND.md; OKLCH merdiveni; stdlib [id:: mot-bas-43b] ^mot-bas-43b
+    - kaynak:: [[F-0032 Brandkit oluşturucu token, tema, kontrast]]
+    - sade:: Seçilen yön renk, yazı ve tema dosyalarına ve marka notuna yazılır.
+    - efor:: opus-high
+  - [ ] **43c** WCAG kontrast kapısı: metin ve arka plan çifti en az 4.5 [id:: mot-bas-43c] ^mot-bas-43c
+    - kaynak:: [[F-0032 Brandkit oluşturucu token, tema, kontrast]]
+    - sade:: Okunması zor renk çifti varsa tasarım dili yazılmaz.
+    - efor:: opus-high
+  - [ ] **43d** Kurulu brandkit ya da ui-ux-pro-max skill'e devir + yh doğrulaması [id:: mot-bas-43d] ^mot-bas-43d
+    - kaynak:: [[F-0032 Brandkit oluşturucu token, tema, kontrast]]
+    - sade:: Kurulu tasarım aracı varsa üretimi o yapar, sonucu yh denetler.
+    - efor:: sonnet-medium
+- [ ] **44** Sürekli güncelleme [id:: mot-bas-44] ^mot-bas-44
+  - kaynak:: [[F-0032 Brandkit oluşturucu token, tema, kontrast]]
+  - sade:: Tasarım dili değişince etkilenen arayüz işleri görünür.
+  - efor:: sonnet-medium
+  - [ ] **44a** Sürüm + brandkit bağı: tasarım ayarında yol ve sürüm, maddelerde brandkit alanı [id:: mot-bas-44a] ^mot-bas-44a
+    - kaynak:: [[F-0032 Brandkit oluşturucu token, tema, kontrast]]
+    - sade:: Tasarım dilinin sürümü tutulur, arayüz işleri ona bağlanır.
+    - efor:: sonnet-medium
+  - [ ] **44b** Sürüm değişince brandkit bağlı UI maddelerine gözden geçir maddesi [id:: mot-bas-44b] ^mot-bas-44b
+    - kaynak:: [[F-0032 Brandkit oluşturucu token, tema, kontrast]]
+    - sade:: Sürüm değişince bağlı arayüz işleri için gözden geçirme işi açılır.
+    - efor:: sonnet-medium
+  - [ ] **44c** UI/UX faktör planına bağ; bilinen kontrast değerleriyle testler [id:: mot-bas-44c] [dependsOn:: mot-bas-40c] ^mot-bas-44c
+    - kaynak:: [[F-0032 Brandkit oluşturucu token, tema, kontrast]]
+    - sade:: Tasarım dili arayüz planına bağlanır; testler yazılır.
+    - efor:: sonnet-medium

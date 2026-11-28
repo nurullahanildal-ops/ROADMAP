@@ -26,3 +26,66 @@ efor: opus-high
   - kaynak:: [[F-0027 Dağınık projeyi kayıpsız toplama dal, dağılmış kod, ölü kod]]
   - sade:: Kurulum ve yarım proje akışındaki yeni adımlar testle denetlenir.
   - efor:: sonnet-medium
+- [ ] **37a** Sorun türü guvenlik + ciddiyet (kritik, yüksek, orta, düşük); kritik engel + P0, öteki kayıt [id:: mot-bas-37a] ^mot-bas-37a
+  - ust:: mot-bas-37
+  - kaynak:: [[F-0030 Güvenlik baştan sona kurulumda tara, yolda kaydet]]
+  - sade:: Açık ciddiyetiyle kaydedilir; kritik olan işi durdurur ve öne geçer.
+  - efor:: opus-high
+- [ ] **37b** yh guvenlik liste: açık, düzeldi, doğrulandı [id:: mot-bas-37b] ^mot-bas-37b
+  - ust:: mot-bas-37
+  - kaynak:: [[F-0030 Güvenlik baştan sona kurulumda tara, yolda kaydet]]
+  - sade:: Kayıtlı açıklar durumlarıyla tek listede görülür.
+  - efor:: opus-high
+- [ ] **37c** Kos işçi paketi ve skill kuralı: yolda görülen açık kaydedilir [id:: mot-bas-37c] ^mot-bas-37c
+  - ust:: mot-bas-37
+  - kaynak:: [[F-0030 Güvenlik baştan sona kurulumda tara, yolda kaydet]]
+  - sade:: Çalışırken açık gören ajan onu hemen kaydeder.
+  - efor:: opus-high
+- [ ] **38** Kurulumda tarama [id:: mot-bas-38] ^mot-bas-38
+  - kaynak:: [[F-0030 Güvenlik baştan sona kurulumda tara, yolda kaydet]]
+  - sade:: Kurulumda proje güvenlik açısından taranır.
+  - efor:: sonnet-medium
+  - [ ] **38a** Hat guvenlik aşaması (şablonda aşama, testten sonra) + yh guvenlik tara [id:: mot-bas-38a] ^mot-bas-38a
+    - kaynak:: [[F-0030 Güvenlik baştan sona kurulumda tara, yolda kaydet]]
+    - sade:: Başlangıç hattına test adımından sonra güvenlik taraması eklenir.
+    - efor:: opus-high
+  - [ ] **38b** gitleaks / osv-scanner kuruluysa çalışır, çıktı bulguya döner; kurulum kişiye [id:: mot-bas-38b] ^mot-bas-38b
+    - kaynak:: [[F-0030 Güvenlik baştan sona kurulumda tara, yolda kaydet]]
+    - sade:: Hazır tarama araçları kuruluysa kullanılır; kurmak kişiye sorulur.
+    - efor:: opus-high
+  - [ ] **38c** Yarım proje zincirine tarama adımı [id:: mot-bas-38c] ^mot-bas-38c
+    - kaynak:: [[F-0030 Güvenlik baştan sona kurulumda tara, yolda kaydet]]
+    - sade:: Yarım projede de güvenlik taraması sıradaki adım olur.
+    - efor:: opus-high
+- [ ] **39** Sonda genel denetim [id:: mot-bas-39] ^mot-bas-39
+  - kaynak:: [[F-0030 Güvenlik baştan sona kurulumda tara, yolda kaydet]]
+  - sade:: Proje sonunda bütün açıklar genel denetimle doğrulanır.
+  - efor:: sonnet-medium
+  - [ ] **39a** Son evre maddesi şablondan; kapsam sorusu her zaman kişiye (kayıtlı açıklar + tam denetim, yalnız kayıtlılar, atla) [id:: mot-bas-39a] [dependsOn:: mot-cek-14b] ^mot-bas-39a
+    - kaynak:: [[F-0030 Güvenlik baştan sona kurulumda tara, yolda kaydet]]
+    - sade:: Son denetimin kapsamı başlamadan önce her zaman kişiye sorulur.
+    - efor:: opus-high
+  - [ ] **39b** Skill kurulu mu bak; değilse kurulum onayı (proje ya da global) [id:: mot-bas-39b] ^mot-bas-39b
+    - kaynak:: [[F-0030 Güvenlik baştan sona kurulumda tara, yolda kaydet]]
+    - sade:: Denetim aracı kurulu değilse kurmak için kişiden onay alınır.
+    - efor:: opus-high
+  - [ ] **39c** yh guvenlik paket: kayıtlı açıklar + kapsam + repo dışı çıktı dizini istemi, yalnız kişinin kendi kodu [id:: mot-bas-39c] ^mot-bas-39c
+    - kaynak:: [[F-0030 Güvenlik baştan sona kurulumda tara, yolda kaydet]]
+    - sade:: Denetime kayıtlı açıklar ve kapsam tek istemde verilir.
+    - efor:: opus-high
+  - [ ] **39d** yh guvenlik al: findings.json eşle, yeni sorun aç, kanıtla kapat; örnek findings.json ile testler [id:: mot-bas-39d] ^mot-bas-39d
+    - kaynak:: [[F-0030 Güvenlik baştan sona kurulumda tara, yolda kaydet]]
+    - sade:: Denetim sonucu okunur; yeni açık kaydedilir, eskiler eşlenir.
+    - efor:: opus-high
+- [ ] **40** Faktör planı çatısı [id:: mot-bas-40] [dependsOn:: mot-cek-15] ^mot-bas-40
+  - kaynak:: [[F-0031 Faktör planları mimari, teknoloji, backend, UI UX düzeni ayrı plan]]
+  - sade:: Mimari, teknoloji, backend ve arayüz düzeni için ayrı plan kurulur.
+  - efor:: sonnet-medium
+  - [ ] **40a** Şablonda faktör tablosu (mimari, teknoloji, backend, uiux) + bölüm başlıkları [id:: mot-bas-40a] ^mot-bas-40a
+    - kaynak:: [[F-0031 Faktör planları mimari, teknoloji, backend, UI UX düzeni ayrı plan]]
+    - sade:: Her plan aynı bölümlerle başlar: bağlam, seçenekler, karar, yapı, riskler.
+    - efor:: opus-high
+  - [ ] **40b** yh hat planlar komutları: planlar klasöründe dosya, tek tur onay, imza [id:: mot-bas-40b] ^mot-bas-40b
+    - kaynak:: [[F-0031 Faktör planları mimari, teknoloji, backend, UI UX düzeni ayrı plan]]
+    - sade:: Plan taslağı yazılır, kişi tek soruda onaylar, onay imzayla kaydedilir.
+    - efor:: opus-high

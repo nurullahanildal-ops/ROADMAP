@@ -57,17 +57,17 @@ Requires: Python 3.11+ (standard library only, no extra packages), git, Claude C
 
 As a plugin (Claude Code):
 
-    /plugin marketplace add <repo-url>
+    /plugin marketplace add https://github.com/nurullahanildal-ops/ROADMAP
     /plugin install yh@yol-haritasi
 
 User-level install (works for the VS Code extension too; one command, project independent; the repo goes to
 `~/.yol-haritasi`):
 
     # Linux / macOS
-    git clone <repo-url> "$HOME/.yol-haritasi" && python3 "$HOME/.yol-haritasi/kur.py"
+    git clone https://github.com/nurullahanildal-ops/ROADMAP "$HOME/.yol-haritasi" && python3 "$HOME/.yol-haritasi/kur.py"
 
     # Windows (PowerShell)
-    git clone <repo-url> "$HOME/.yol-haritasi"; py -3 "$HOME/.yol-haritasi/kur.py"
+    git clone https://github.com/nurullahanildal-ops/ROADMAP "$HOME/.yol-haritasi"; py -3 "$HOME/.yol-haritasi/kur.py"
 
 Update: add `--guncelle` to the same `kur.py` command. The installer never overwrites an existing file without asking.
 If the format version went up, the installer says so: in each project run `yh goc` (check), then `yh goc --uygula`.

@@ -45,7 +45,7 @@ kaynak: "[[00 Proje Tanıtımı]]"
     - secenek:: sfenoi38-cell/ROADMAP
     - oneri:: nurullahanildal-ops/ROADMAP (gh'de etkin hesap)
     - kanit:: test 51/51 (test_eklenti, test_gizlilik, test_readme, test_surum OK); dosya: .claude-plugin/plugin.json (author url, homepage, repository = https://github.com/nurullahanildal-ops/ROADMAP, K-0125); dosya: .claude-plugin/marketplace.json (owner Varez + url); json.load ikisi geçerli; gizlilik.denetle .claude-plugin bulgusu 0
-  - [ ] **1n-2** README ve README.en içindeki <repo-url> gerçek adresle değiştirilir [id:: yay-her-1n-2] [dependsOn:: yay-her-1n-1] ^yay-her-1n-2
+  - [x] **1n-2** README ve README.en içindeki <repo-url> gerçek adresle değiştirilir [id:: yay-her-1n-2] [dependsOn:: yay-her-1n-1] ^yay-her-1n-2
     - kabul:: README.md ve README.en.md içinde <repo-url> geçmez; kurulum komutları plugin.json'daki adresle aynı
     - boyut:: S
     - efor:: sonnet-medium
@@ -59,6 +59,7 @@ kaynak: "[[00 Proje Tanıtımı]]"
     - oneri:: Evet, yap: README.md ve README.en.md içinde <repo-url> geçmez
     - karar:: K-0137
     - onay:: kişi 2026-11-28: Evet, yap: README.md ve README.en.md içinde <repo-url> geçmez (panelden, 2026-11-28) (K-0137)
+    - kanit:: dosya: README.md; dosya: README.en.md; <repo-url> 0 geçiş (grep -c), 6 satır plugin.json repository adresi (https://github.com/nurullahanildal-ops/ROADMAP); 991 testten 989 geçti, 2 hata HEAD'de de kırık (yh kos onceki-test, K-0124 dosya adı), ruff temiz
   - [ ] **1n-3** Gizlilik taraması doldurulan ad ve adresle 0 bulgu verir [id:: yay-her-1n-3] [dependsOn:: yay-her-1n-2] ^yay-her-1n-3
     - kabul:: yh gizlilik 0 bulgu; gerekiyorsa gizlilik.py istisnası gerçek ad/adrese göre güncel ve testi var; unittest, ruff, mypy temiz
     - boyut:: S

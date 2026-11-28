@@ -69,3 +69,7 @@ efor: opus-high
     - kaynak:: [[F-0027 Dağınık projeyi kayıpsız toplama dal, dağılmış kod, ölü kod]]
     - sade:: Dal aracı denenir; sorusuz çalışıp çalışmadığı ve geri alma kanıtlanır.
     - efor:: opus-high
+- [ ] **37** Güvenlik kaydı [id:: mot-bas-37] ^mot-bas-37
+  - kaynak:: [[F-0030 Güvenlik baştan sona kurulumda tara, yolda kaydet]]
+  - sade:: Görülen güvenlik açıkları haritaya kaydedilir, kaybolmaz.
+  - efor:: opus-high

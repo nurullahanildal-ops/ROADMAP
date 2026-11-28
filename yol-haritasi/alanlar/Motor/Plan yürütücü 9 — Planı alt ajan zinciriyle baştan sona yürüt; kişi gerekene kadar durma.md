@@ -51,3 +51,19 @@ kod: MOT-KOS
   - sade:: Biten her işin dosyaları kendiliğinden kaydedilir; kaydedilmemiş iş birikmez.
   - dosyalar:: motor/yolharitasi/islem.py, motor/yolharitasi/cli.py, motor/yolharitasi/kos.py, tests/test_kos.py
   - kanit:: test 18/18 tests/test_koruma.py (elle bitti yalnız maddenin dosyaları, gizli ve sahipsiz girmez, ayar kapalıyken yok; gündüz koşusu yh kos: commit); test_kos gece commit testleri geçiyor; canlı: MOT-KOS-50b kapanışında oto commit 7f32f97 (31 dosya); dosya: motor/yolharitasi/islem.py
+- [ ] **52** Canlı madde ara kaydı: yeni oturum sohbeti okumadan sürer, madde bitince silinir [id:: mot-kos-52] ^mot-kos-52
+  - kaynak:: [[F-0033 Canlı madde ara kaydı yeni oturum ya da hesap sohbeti okumadan sürer]]
+  - efor:: sonnet-medium
+  - oncelik:: P0
+  - [ ] **52a** Motor: yh ara KOD "yapılan" [--sirada], _durum/ara/<id>.md madde başına, boyut sınırı; bitti ve TAMAM kaydet siler (test) [id:: mot-kos-52a] ^mot-kos-52a
+    - kaynak:: [[F-0033 Canlı madde ara kaydı yeni oturum ya da hesap sohbeti okumadan sürer]]
+    - efor:: sonnet-medium
+    - oncelik:: P0
+  - [ ] **52b** Mekanik doldurma: Stop kancası ve sürücü değişen dosya, son test satırı, son adımları kayda yazar; model token harcamaz (test) [id:: mot-kos-52b] ^mot-kos-52b
+    - kaynak:: [[F-0033 Canlı madde ara kaydı yeni oturum ya da hesap sohbeti okumadan sürer]]
+    - efor:: sonnet-medium
+    - oncelik:: P0
+  - [ ] **52c** Paket ve sözleşme: paket ara kayıt satırlarını taşır; reference/kos.md ve işçi istemi anlamlı adımda yh ara der (test) [id:: mot-kos-52c] ^mot-kos-52c
+    - kaynak:: [[F-0033 Canlı madde ara kaydı yeni oturum ya da hesap sohbeti okumadan sürer]]
+    - efor:: sonnet-medium
+    - oncelik:: P0

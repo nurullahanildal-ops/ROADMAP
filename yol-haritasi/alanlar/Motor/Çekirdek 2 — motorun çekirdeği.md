@@ -20,3 +20,51 @@ kod: MOT-CEK
   - efor:: sonnet-medium
   - bulundu:: mot-cek-12
   - kanit:: test 803/803 OK; ruff temiz; mypy temiz (66 dosya); MOT-CEK-12 ret nedeni 791/794 yeniden üretilmedi, tam takım geçiyor
+- [ ] **14** Son evre kapısı [id:: mot-cek-14] ^mot-cek-14
+  - kaynak:: [[F-0028 Son iş kapısı yayın gibi son işler proje bitmeden sıraya girmez]]
+  - sade:: Yayın gibi son işler proje bitmeden sıraya girmez.
+  - efor:: sonnet-medium
+  - [ ] **14a** Evre ayarı: kategori tablosunda evre, alan ön bilgisi evre, madde evre alanı; geçersiz değeri yh dogrula uyarır [id:: mot-cek-14a] ^mot-cek-14a
+    - kaynak:: [[F-0028 Son iş kapısı yayın gibi son işler proje bitmeden sıraya girmez]]
+    - sade:: Her işin hangi evrede olduğu ayardan okunur; yanlış değer uyarılır.
+    - efor:: sonnet-medium
+  - [ ] **14b** sira.son_kapisi, plan_kapisi içinde: son evre maddesi son dışı açık yaprak varken bekler; onay kişi ve evre_acildi olayı geçirir [id:: mot-cek-14b] ^mot-cek-14b
+    - kaynak:: [[F-0028 Son iş kapısı yayın gibi son işler proje bitmeden sıraya girmez]]
+    - sade:: Başka açık iş varken son evre işi bekler; kişi açarsa sıraya girer.
+    - efor:: sonnet-medium
+  - [ ] **14c** yh evre ac / kapat EVRE + neden_bekliyor ve devir kartı metni [id:: mot-cek-14c] ^mot-cek-14c
+    - kaynak:: [[F-0028 Son iş kapısı yayın gibi son işler proje bitmeden sıraya girmez]]
+    - sade:: Kişi son evreyi tek komutla açar; neden beklediği Türkçe yazılır.
+    - efor:: sonnet-medium
+  - [ ] **14d** Bu depoda Yayın kategorisi evre = son; Roadmap ve panoda son evre etiketi [id:: mot-cek-14d] ^mot-cek-14d
+    - kaynak:: [[F-0028 Son iş kapısı yayın gibi son işler proje bitmeden sıraya girmez]]
+    - sade:: Bu projede yayın işleri son evre sayılır ve panoda öyle görünür.
+    - efor:: sonnet-medium
+  - [ ] **14e** Testler: kapı, açma yolları, proje bitince kendiliğinden girme [id:: mot-cek-14e] ^mot-cek-14e
+    - kaynak:: [[F-0028 Son iş kapısı yayın gibi son işler proje bitmeden sıraya girmez]]
+    - sade:: Kapının, açma yollarının ve kendiliğinden açılmanın testleri yazılır.
+    - efor:: sonnet-medium
+- [ ] **15** Evre sırası [id:: mot-cek-15] [dependsOn:: mot-cek-14] ^mot-cek-15
+  - kaynak:: [[F-0029 Ana dal evreleri temel → çekirdek → yüzey (sürekli) → son]]
+  - sade:: Ana dallar temelden sona doğru mantıklı sırayla yürür.
+  - efor:: sonnet-medium
+  - [ ] **15a** Evre değerleri ve surekli bayrağı; ayar okuma, yh dogrula [id:: mot-cek-15a] ^mot-cek-15a
+    - kaynak:: [[F-0029 Ana dal evreleri temel → çekirdek → yüzey (sürekli) → son]]
+    - sade:: Dört evre ve sürekli büyüyen dal bilgisi ayardan okunur, denetlenir.
+    - efor:: sonnet-medium
+  - [ ] **15b** sira.anahtar içine evre sırası: P0 / P1 ve öne alınanlardan sonra, kritik yoldan önce; evresiz = çekirdek [id:: mot-cek-15b] ^mot-cek-15b
+    - kaynak:: [[F-0029 Ana dal evreleri temel → çekirdek → yüzey (sürekli) → son]]
+    - sade:: Sıradaki iş seçilirken işin evresi de hesaba katılır.
+    - efor:: sonnet-medium
+  - [ ] **15c** sablonlar/yazilim/sablon.toml: kategori evreleri + evre_profil tablosu (mobil, web, cli, kütüphane, oyun) [id:: mot-cek-15c] ^mot-cek-15c
+    - kaynak:: [[F-0029 Ana dal evreleri temel → çekirdek → yüzey (sürekli) → son]]
+    - sade:: Proje türüne göre hazır evre düzeni şablonla gelir.
+    - efor:: sonnet-medium
+  - [ ] **15d** yh hat dallar ekle --sablon ve dallar sor evreyi taşır; dallar uygula ayara yazar [id:: mot-cek-15d] ^mot-cek-15d
+    - kaynak:: [[F-0029 Ana dal evreleri temel → çekirdek → yüzey (sürekli) → son]]
+    - sade:: Ana dal önerisi evresiyle gelir, kişi tek seferde onaylar.
+    - efor:: sonnet-medium
+  - [ ] **15e** yh yarim sira katman içinde evre kullanır; testler [id:: mot-cek-15e] ^mot-cek-15e
+    - kaynak:: [[F-0029 Ana dal evreleri temel → çekirdek → yüzey (sürekli) → son]]
+    - sade:: Yarım projede de sıra evreye göre kurulur; testler yazılır.
+    - efor:: sonnet-medium
