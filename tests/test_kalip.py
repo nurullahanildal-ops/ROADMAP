@@ -144,25 +144,28 @@ class TaslakTesti(KasaTesti):
         self.assertNotIn("Dosyalı", paket)
 
 
-if __name__ == "__main__":
-    unittest.main()
-
 
 class DersDongusuTesti(TaslakTesti):
-    def uc_sorun(self) -> list[str]:
+    def uc_sorun(self) -> list[dict[str, str]]:
         self.hafiza_ac()
         islem.basla(self.ayar, "be-ses-2")
-        return [islem.sorun(self.ayar, "be-ses-2", f"WebSocket kopuyor {i}", "engel", cozum="yeni")["id"] for i in range(3)]
+        return [islem.sorun(self.ayar, "be-ses-2", f"WebSocket kopuyor {i}", "engel", cozum="yeni") for i in range(3)]
 
     def test_dolmamis_taslakla_engel_kapanmaz(self) -> None:
-        ids = self.uc_sorun()
+        sonuc = self.uc_sorun()
+        islem.bitti(self.ayar, sonuc[0]["cozum"], "test 3/3")
         with self.assertRaises(YhHata) as e:
-            islem.kapat(self.ayar, ids[0])
+            islem.kapat(self.ayar, sonuc[0]["sorun"])
         self.assertIn("taslak ders dolmadan", str(e.exception))
 
-    def test_doldurunca_ders_kendiliginden_baglanir(self) -> None:
-        ids = self.uc_sorun()
+    def test_doldurunca_ders_baglanir_ve_tekrar_onerisi_gelir(self) -> None:
+        sonuc = self.uc_sorun()
+        islem.bitti(self.ayar, sonuc[0]["cozum"], "test 3/3")
         kalip.doldur(self.ayar, self.taslaklar()[0]["ders"], "Bağlantı zaman aşımı.", "Yeniden bağlan.")
-        _, uyari = islem.kapat_uyarili(self.ayar, ids[0])
+        _, uyari = islem.kapat_uyarili(self.ayar, sonuc[0]["sorun"])
         self.assertFalse(any("ders yazılmadan" in u for u in uyari))
         self.assertTrue(any("tekrarladı" in u and "paket kuralına" in u for u in uyari))
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -271,11 +271,13 @@ def doldur(ayar: Ayar, ad: str, sebep: str, cozum: str) -> str:
 
 
 def sorun_dersi(ayar: Ayar, tur: str, baslik: str, sinif: str = "") -> tuple[str | None, bool]:
-    """Sorunun kalıbına açılmış ders: (ders adı ya da None, hâlâ taslak mı). Hafıza yoksa ya da taslak açılmadıysa (None, False)."""
+    """Sorunun kalıbına açılmış ders: (ders adı ya da None, hâlâ taslak mı). Hafıza ya da taslak yoksa (None, False)."""
     a = anahtar("sorun", {"neden": baslik, "tur": tur, "sinif": sinif})
     if a is None:
         return None, False
-    ad = next((k.get("ders") for k in olay.oku(ayar.durum_dizini) if k.get("olay") == TASLAK_OLAY and k.get("kalip") == a), None)
+    ad = next(
+        (k.get("ders") for k in olay.oku(ayar.durum_dizini) if k.get("olay") == TASLAK_OLAY and k.get("kalip") == a), None
+    )
     if not ad:
         return None, False
     return str(ad), str(ad) in dict(bekleyenler(ayar))
@@ -290,5 +292,9 @@ def tekrar_onerisi(ayar: Ayar, tur: str, baslik: str, sinif: str = "") -> str | 
     sade = a.split("|", 1)[1] if a else ""
     return (
         f"'{sade}' {bilgi['sayi']} kez tekrarladı: ders yetmiyor; "
-        + ("kapı önerisi olarak ekle (kişiye sorulacak onay turu)" if sinif == "kapi" else "paket kuralına ekle (skills/yh/reference/kos.md) ya da kapı öner")
+        + (
+            "kapı önerisi olarak ekle (kişiye sorulacak onay turu)"
+            if sinif == "kapi"
+            else "paket kuralına ekle (skills/yh/reference/kos.md) ya da kapı öner"
+        )
     )
