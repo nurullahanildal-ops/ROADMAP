@@ -89,6 +89,7 @@ Amaç: Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar dur
   - kanit:: test 424/424 (yeni: test_grupla_* 2); ruff + mypy temiz; dosya: motor/yolharitasi/kos.py
   - bulunan:: 1/1
   - sade:: Aynı türden küçük işler birleştirilip tek alt ajana verilir.
-- [ ] **51** Çözüm: Kurtarılan hâlde 4 test kırık (kayıp hâlde de vardı): test_kalip DersDongusu 2 hata (MOT-KOS-46 bitmemiş kodu, ruff 2 E501 kalip.py); test_bekci + test_kasa_temiz yazar adı K-0124 dosya adında (YAY-HER-1n) [id:: mot-kos-51] ^mot-kos-51
+- [x] **51** Çözüm: Kurtarılan hâlde 4 test kırık (kayıp hâlde de vardı): test_kalip DersDongusu 2 hata (MOT-KOS-46 bitmemiş kodu, ruff 2 E501 kalip.py); test_bekci + test_kasa_temiz yazar adı K-0124 dosya adında (YAY-HER-1n) [id:: mot-kos-51] ^mot-kos-51
   - oncelik:: P0
   - sorun:: S-0038
+  - kanit:: test: tam takım 1001 testte 2 hata vardı (K-0124 dosya adı); dosya yeniden adlandırıldı, test_kalip+test_bekci+test_kasa_temiz 26/26 OK; ruff temiz; mypy bu makinede çalışmadı (Uygulama Denetimi)

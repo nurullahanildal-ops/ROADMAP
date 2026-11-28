@@ -18,7 +18,7 @@ kod: MOT-KOS
   - oncelik:: P2
   - dosyalar:: motor/yolharitasi/beyin.py, motor/yolharitasi/cli.py, motor/yolharitasi/haritaveri.py
   - sade:: Sorun mekanizmasının iyileştiği sayıyla görünsün.
-- [!] **50a** Kurtarma: kayıp 22:24 hâli ve 22:25 sonrası üç yollu birleştirildi, yedek ref'ler, tek commit [id:: mot-kos-50a] [dependsOn:: mot-kos-51] ^mot-kos-50a
+- [ ] **50a** Kurtarma: kayıp 22:24 hâli ve 22:25 sonrası üç yollu birleştirildi, yedek ref'ler, tek commit [id:: mot-kos-50a] [dependsOn:: mot-kos-51] ^mot-kos-50a
   - ust:: mot-kos-50
   - kabul:: Durdur kodu, MOT-KOS-40…45, F-0022/23/24 maddeleri ve olaylar geri; yh dogrula 0 hata; commit
   - efor:: opus-high
