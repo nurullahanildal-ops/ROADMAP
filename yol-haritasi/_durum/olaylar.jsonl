@@ -2861,3 +2861,7 @@
 {"zaman": "2026-11-28T17:41:41+03:00", "olay": "bitti", "id": "mot-hrt-28d", "kanit": "test 900/900 · ruff temiz · mypy temiz · test_harita_ekran 1600x1000 ve 1280x800: yatay kaydırma 0, taşan kart 0, metro ilk ekranda · ekran: yol-haritasi/_durum/ekran/", "tur": ["test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
 {"zaman": "2026-11-28T17:41:41+03:00", "olay": "otomatik_bitti", "id": "mot-hrt-28"}
 {"zaman": "2026-11-28T17:41:53+03:00", "olay": "ders", "ders": "Panelde tıklanan soru listeden düşmüyor, seçenekler birikiyo"}
+{"zaman": "2026-11-28T17:51:22+03:00", "olay": "ekle", "id": "mot-hrt-28e", "ust": "mot-hrt-28", "bulundu": null}
+{"zaman": "2026-11-28T17:51:22+03:00", "olay": "yeniden_acildi", "id": "mot-hrt-28", "neden": "yeni alt madde mot-hrt-28e"}
+{"zaman": "2026-11-28T17:51:22+03:00", "olay": "bitti", "id": "mot-hrt-28e", "kanit": "test 901/901 · ruff temiz · mypy temiz · tests/test_harita_kenar.py test_kenar_canli_ajan + test_kenar_gorunumu", "tur": ["test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-28T17:51:22+03:00", "olay": "otomatik_bitti", "id": "mot-hrt-28"}

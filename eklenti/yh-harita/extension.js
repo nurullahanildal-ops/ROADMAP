@@ -379,7 +379,25 @@ function kacis(t) {
   return String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 
-function kenarSayfa(veri, ayar) {
+// Kenar kokpitinin canlı bölümü (MOT-HRT-28e): çalışan ajanın işi, süresi, adım sayısı, son 5 adımı; koşu durunca son çıkış.
+function sureMetni(sn) {
+  sn = Math.max(0, Math.floor(Number(sn) || 0));
+  const d = Math.floor(sn / 60);
+  return d >= 60 ? Math.floor(d / 60) + " sa " + (d % 60) + " dk" : d ? d + " dk " + (sn % 60) + " sn" : sn + " sn";
+}
+function kenarCanli(c, su, simdi) {
+  if (c && c.canli) {
+    const bilgi = [c.model ? "ajan " + c.model : "", c.baslangic ? sureMetni(simdi - c.baslangic) : "", (c.adim || 0) + " adım"].filter(Boolean).join(" · ");
+    const ad = (c.adimlar || []).slice(-5).reverse().map((a) => "<li><code>" + kacis(a.saat) + "</code> <b>" + kacis(a.arac) + "</b>" + (a.ayrinti ? " " + kacis(a.ayrinti) : "") + "</li>").join("");
+    return '<div class="canli"><span class="nabiz"></span><b>' + kacis(c.kod) + "</b> " + kacis(c.baslik || "") + '</div><div class="sade">' + kacis(bilgi) + "</div>" +
+      (ad ? '<ol class="adim">' + ad + "</ol>" : '<div class="sade">Adım bekleniyor…</div>');
+  }
+  const sc = (su && su.son_cikis) || null;
+  const neden = sc ? String(sc.neden || "").replace(/^DUR\s+/, "") : "";
+  return "<div>Koşu çalışmıyor</div>" + (neden ? '<div class="sade">Son çıkış' + (sc.zaman ? " " + kacis(String(sc.zaman).slice(11, 16)) : "") + ": " + kacis(neden) + "</div>" : "");
+}
+
+function kenarSayfa(veri, ayar, canli) {
   const p = (veri && veri.pano) || {};
   const y = Number(p.bitis && p.bitis.yuzde != null ? p.bitis.yuzde : 0) || 0;
   const simdi = p.simdi || {};
@@ -397,8 +415,11 @@ function kenarSayfa(veri, ayar) {
     "h4{margin:12px 0 4px;color:var(--vscode-descriptionForeground);font-weight:600}ul{padding-left:16px;margin:0}li{margin:2px 0}" +
     "button{width:100%;margin-top:12px;padding:6px;border:0;cursor:pointer;color:var(--vscode-button-foreground);background:var(--vscode-button-background)}" +
     "button:hover{background:var(--vscode-button-hoverBackground)}" +
+    ".sade{opacity:.75;font-size:.92em}.canli{display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}.adim{padding-left:18px;margin:4px 0 0;font-size:.92em}" +
+    ".nabiz{width:8px;height:8px;border-radius:50%;background:var(--vscode-testing-iconPassed,#2bd576);display:inline-block;animation:n 1.4s infinite}@keyframes n{50%{opacity:.25}}" +
     "</style></head><body>" +
     "<div><b>%" + y + '</b> tamam</div><div class="iz"><div class="cubuk" style="width:' + y + '%"></div></div>' +
+    "<h4>Çalışan ajan</h4>" + kenarCanli(canli, p.surucu, Date.now() / 1000) +
     "<h4>Şu anki iş</h4><div>" + (kacis(sade) || "Şu an iş yok") + "</div>" +
     "<h4>Senden beklenen</h4><div>" + (bekle ? bekle + " iş seni bekliyor" : "Seni bekleyen yok") + "</div>" +
     "<h4>Sıradaki 3 iş</h4><ul>" + li + "</ul>" +
@@ -578,7 +599,9 @@ function activate(context, vscode, calistir) {
     let gorunum = null;
     const kenarYaz = () => {
       if (!gorunum) return;
-      gorunum.webview.html = kenarSayfa(jsonOku(path.join(kok(), ...DURUM, "harita.json")) || {}, { nonce: nonceUret(), cspSource: gorunum.webview.cspSource || "" });
+      const k = kok();
+      gorunum.webview.html = kenarSayfa(jsonOku(path.join(k, ...DURUM, "harita.json")) || {}, { nonce: nonceUret(), cspSource: gorunum.webview.cspSource || "" },
+        canliDurum(k, Date.now() / 1000));
     };
     context.subscriptions.push(vscode.window.registerWebviewViewProvider("yh.kenar", {
       resolveWebviewView(g) {
@@ -593,9 +616,11 @@ function activate(context, vscode, calistir) {
     }));
     const k0 = kok();
     if (k0 && vscode.workspace.createFileSystemWatcher) {
-      const w = vscode.workspace.createFileSystemWatcher(new vscode.RelativePattern(k0, DURUM.join("/") + "/harita.json"));
-      w.onDidChange(kenarYaz); w.onDidCreate(kenarYaz);
-      context.subscriptions.push(w);
+      ["harita.json", "kos_canli.json", "CANLI.md"].forEach((ad) => { // MOT-HRT-28e: ajan adımında kenar kokpit de yenilenir
+        const w = vscode.workspace.createFileSystemWatcher(new vscode.RelativePattern(k0, DURUM.join("/") + "/" + ad));
+        w.onDidChange(kenarYaz); w.onDidCreate(kenarYaz); w.onDidDelete(kenarYaz);
+        context.subscriptions.push(w);
+      });
     }
   }
   context.subscriptions.push(vscode.commands.registerCommand("yh.haritayiAc", ac));
@@ -603,4 +628,4 @@ function activate(context, vscode, calistir) {
 
 function deactivate() {}
 
-module.exports = { canliDurum, pidYasiyor, beyinIndeks, notAra, okuyucuYolu, notYolu, notSadelestir, notOku, KAYNAK, MOTOR, ozet, eskiMi, yenileKomutu, kenarSayfa, kacis, anlik, sonBakisFark, bildirimMetni, activate, deactivate, sayfa, csp, nonceUret, canliKod, bul, durumMetni, cevapKomutu, isteKomutu, eylemKomutu, bugunTarih, pyBaslat };
+module.exports = { kenarCanli, canliDurum, pidYasiyor, beyinIndeks, notAra, okuyucuYolu, notYolu, notSadelestir, notOku, KAYNAK, MOTOR, ozet, eskiMi, yenileKomutu, kenarSayfa, kacis, anlik, sonBakisFark, bildirimMetni, activate, deactivate, sayfa, csp, nonceUret, canliKod, bul, durumMetni, cevapKomutu, isteKomutu, eylemKomutu, bugunTarih, pyBaslat };

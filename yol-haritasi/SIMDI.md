@@ -1,7 +1,7 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %92 (329 / 354 yaprak) · güncellendi 2026-11-28T17:41:41+03:00
+yol-haritasi · %92 (330 / 355 yaprak) · güncellendi 2026-11-28T17:51:23+03:00
 
 ▶ **[[Herkese açık sürüm 4 — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-11|YAY-HER-11]]** İstek I-0003: sorun S-0032 için çözüm üret · sırada
   Yayın › Herkese açık sürüm (4. parça) › 11
@@ -29,4 +29,4 @@ yol-haritasi · %92 (329 / 354 yaprak) · güncellendi 2026-11-28T17:41:41+03:00
 - [[S-0032 yh kos 2 deneme kapanmadı]] (engel)
 - [[S-0034 yh kos 2 deneme kapanmadı]] (engel)
 
-Biten / iptal yaprak: 335
+Biten / iptal yaprak: 336

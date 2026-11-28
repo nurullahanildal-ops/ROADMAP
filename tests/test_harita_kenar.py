@@ -67,6 +67,21 @@ class Kenar(unittest.TestCase):
         self.assertIn("var(--vscode-foreground)", h)
         self.assertIn("Content-Security-Policy", h)
         self.assertEqual(o["yurutulen"], ["yh.haritayiAc"])
+        self.assertIn("Çalışan ajan", h)
+        self.assertIn("Koşu çalışmıyor", h)
+
+    def test_kenar_canli_ajan(self):
+        """MOT-HRT-28e: kenar kokpitte çalışan ajanın işi, süresi, adımları; durunca son çıkış."""
+        kod = ("const e=require(process.argv[1]);const c={canli:true,kod:'A-1',baslik:'İş <x>',model:'opus',baslangic:100,adim:4,"
+               "adimlar:[{saat:'10:00:01',arac:'Read',ayrinti:''},{saat:'10:00:09',arac:'Bash',ayrinti:'testler'}]};"
+               "process.stdout.write(e.kenarCanli(c,{},190)+'|'+e.kenarCanli(null,{son_cikis:{zaman:'2026-11-28T17:08:52',neden:'DUR plan bitti'}},0))")
+        r = subprocess.run([NODE, "-e", kod, str(EKL / "extension.js")], capture_output=True, text=True, encoding="utf-8", timeout=60)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        canli, durdu = r.stdout.split("|")
+        self.assertIn("<b>A-1</b> İş &lt;x&gt;", canli)
+        self.assertIn("ajan opus · 1 dk 30 sn · 4 adım", canli)
+        self.assertLess(canli.index("Bash"), canli.index("Read"), "en yeni adım üstte")
+        self.assertIn("Son çıkış 17:08: plan bitti", durdu)
 
 
 if __name__ == "__main__":
