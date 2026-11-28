@@ -1,7 +1,7 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %84 (352 / 416 yaprak) · güncellendi 2026-11-28T23:20:00+03:00
+yol-haritasi · %84 (353 / 416 yaprak) · güncellendi 2026-11-28T23:20:02+03:00
 
 ▶ **[[Plan yürütücü 9 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-46|MOT-KOS-46]]** Ders döngüsü: çözüm maddesi taslak dersi doldurur, ders bağlanmadan engel kapanmaz; tekrar eden sınıf paket kuralı ya da kapı önerisine döner · yapılıyor
   Motor › Plan yürütücü (9. parça) › 46
@@ -27,4 +27,4 @@ yol-haritasi · %84 (352 / 416 yaprak) · güncellendi 2026-11-28T23:20:00+03:00
 
 - [[S-0038 Kurtarılan hâlde 4 test kırık (kayıp hâlde de vard]] (engel)
 
-Biten / iptal yaprak: 358
+Biten / iptal yaprak: 359
