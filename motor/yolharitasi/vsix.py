@@ -19,6 +19,8 @@ _TIP = (
     '<Default Extension=".json" ContentType="application/json"/>'
     '<Default Extension=".js" ContentType="application/javascript"/>'
     '<Default Extension=".md" ContentType="text/markdown"/>'
+    '<Default Extension=".html" ContentType="text/html"/>'
+    '<Default Extension=".svg" ContentType="image/svg+xml"/>'
     '<Default Extension=".vsixmanifest" ContentType="text/xml"/></Types>\n'
 )
 
@@ -59,6 +61,14 @@ def uret(hedef_dizin: Path, kaynak: Path = KAYNAK) -> Path:
         ekle("extension.vsixmanifest", _bildirim(p).encode("utf-8"))
         for f in sorted(x for x in kaynak.rglob("*") if x.is_file()):
             ekle("extension/" + f.relative_to(kaynak).as_posix(), f.read_bytes())
+        # MOT-HRT-14: kurulu eklenti depo dışında (~/.vscode/extensions) durur; sayfa dosyaları pakete girer, motor yolu yazılır
+        depo = kaynak.resolve().parent.parent
+        harita = depo / "harita"
+        if harita.is_dir():
+            for f in sorted(x for x in harita.rglob("*") if x.is_file()):
+                ekle("extension/harita/" + f.relative_to(harita).as_posix(), f.read_bytes())
+        if (depo / "motor").is_dir():
+            ekle("extension/kaynak.json", json.dumps({"motor": (depo / "motor").as_posix()}).encode("utf-8"))
     return yol
 
 

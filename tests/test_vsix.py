@@ -1,4 +1,6 @@
 import json
+import shutil
+import subprocess
 import tempfile
 import unittest
 import zipfile
@@ -21,6 +23,39 @@ class VsixTest(unittest.TestCase):
                 self.assertIn("extension/package.json", ad)
                 self.assertIn("extension/extension.js", ad)
                 self.assertEqual(json.loads(z.read("extension/package.json"))["name"], "yh-harita")
+
+    def test_paket_sayfa_dosyalarini_ve_motor_yolunu_tasir(self):
+        """MOT-HRT-14: kurulu eklenti depo dışında; harita.html / kokpit.js pakette, motor yolu kaynak.json'da."""
+        with tempfile.TemporaryDirectory() as t, zipfile.ZipFile(vsix.uret(Path(t))) as z:
+            ad = z.namelist()
+            self.assertIn("extension/harita/harita.html", ad)
+            self.assertIn("extension/harita/kokpit.js", ad)
+            motor = json.loads(z.read("extension/kaynak.json"))["motor"]
+            self.assertTrue((Path(motor) / "yolharitasi" / "vsix.py").is_file(), motor)
+            self.assertIn('Extension=".html"', z.read("[Content_Types].xml").decode("utf-8"))
+
+    @unittest.skipUnless(shutil.which("node"), "node yok")
+    def test_kurulu_duzende_sayfa_acilir(self):
+        """Paketi ~/.vscode/extensions benzeri bir yere açınca eklenti sayfayı ve motoru kendi içinden bulur."""
+        with tempfile.TemporaryDirectory() as t:
+            yer = Path(t) / ".vscode" / "extensions" / "yh.yh-harita-0.1.0"
+            with zipfile.ZipFile(vsix.uret(Path(t) / "paket")) as z:
+                for ad in z.namelist():
+                    if ad.startswith("extension/"):
+                        hedef = yer / ad[len("extension/"):]
+                        hedef.parent.mkdir(parents=True, exist_ok=True)
+                        hedef.write_bytes(z.read(ad))
+            betik = (
+                "const e = require(process.argv[1]);"
+                "process.stdout.write(JSON.stringify({kaynak: e.KAYNAK, motor: e.MOTOR, uzun: e.sayfa({}).length}));"
+            )
+            r = subprocess.run(["node", "-e", betik, str(yer / "extension.js")], capture_output=True, text=True,
+                               encoding="utf-8", timeout=60, check=False)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            v = json.loads(r.stdout)
+            self.assertEqual(Path(v["kaynak"]), yer / "harita")
+            self.assertTrue((Path(v["motor"]) / "yolharitasi").is_dir(), v["motor"])
+            self.assertGreater(v["uzun"], 1000)
 
     def test_kur_onaysiz_calistirmaz(self):
         cagri = []

@@ -7,7 +7,7 @@
    "y": 0,
    "width": 400,
    "height": 120,
-   "text": "# yol-haritasi\n████████████████████ %99\n293 / 295 iş bitti"
+   "text": "# yol-haritasi\n████████████████████ %99\n294 / 296 iş bitti"
   },
   {
    "id": "anahtar",
@@ -44,7 +44,7 @@
    "y": 370,
    "width": 320,
    "height": 90,
-   "text": "## Diğer\n██████████ %99 (293/295)"
+   "text": "## Diğer\n██████████ %99 (294/296)"
   },
   {
    "id": "d0a0",
@@ -193,7 +193,7 @@
    "y": 2058,
    "width": 320,
    "height": 92,
-   "text": "**Plan yürütücü — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma**\n██████████ %100 (14/14)",
+   "text": "**Harita 6 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol**\n██████████ %100 (1/1)",
    "color": "4"
   },
   {
@@ -203,7 +203,7 @@
    "y": 2170,
    "width": 320,
    "height": 92,
-   "text": "**Plan yürütücü 2 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma**\n██████████ %100 (10/10)",
+   "text": "**Plan yürütücü — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma**\n██████████ %100 (14/14)",
    "color": "4"
   },
   {
@@ -213,7 +213,7 @@
    "y": 2282,
    "width": 320,
    "height": 92,
-   "text": "**Plan yürütücü 3 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma**\n██████████ %100 (15/15)",
+   "text": "**Plan yürütücü 2 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma**\n██████████ %100 (10/10)",
    "color": "4"
   },
   {
@@ -223,7 +223,7 @@
    "y": 2394,
    "width": 320,
    "height": 92,
-   "text": "**Plan yürütücü 4 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma**\n██████████ %100 (8/8)",
+   "text": "**Plan yürütücü 3 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma**\n██████████ %100 (15/15)",
    "color": "4"
   },
   {
@@ -233,7 +233,7 @@
    "y": 2506,
    "width": 320,
    "height": 92,
-   "text": "**Plan yürütücü 5 — Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek**\n██████████ %100 (12/12)",
+   "text": "**Plan yürütücü 4 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma**\n██████████ %100 (8/8)",
    "color": "4"
   },
   {
@@ -243,7 +243,7 @@
    "y": 2618,
    "width": 320,
    "height": 92,
-   "text": "**Plan yürütücü 6 — Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek**\n██████████ %100 (17/17)",
+   "text": "**Plan yürütücü 5 — Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek**\n██████████ %100 (12/12)",
    "color": "4"
   },
   {
@@ -253,7 +253,7 @@
    "y": 2730,
    "width": 320,
    "height": 92,
-   "text": "**Plan yürütücü 7 — Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek**\n██████████ %100 (6/6)",
+   "text": "**Plan yürütücü 6 — Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek**\n██████████ %100 (17/17)",
    "color": "4"
   },
   {
@@ -263,7 +263,7 @@
    "y": 2842,
    "width": 320,
    "height": 92,
-   "text": "**Plan yürütücü 8 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma**\n██████████ %100 (1/1)",
+   "text": "**Plan yürütücü 7 — Planı alt ajan zinciriyle, kişi gerekene kadar durmadan yürütmek**\n██████████ %100 (6/6)",
    "color": "4"
   },
   {
@@ -273,7 +273,7 @@
    "y": 2954,
    "width": 320,
    "height": 92,
-   "text": "**Sinir ağı — Bir iş bitince bütün notlar ve durum dosyaları senkron; madde**\n██████████ %100 (7/7)",
+   "text": "**Plan yürütücü 8 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma**\n██████████ %100 (1/1)",
    "color": "4"
   },
   {
@@ -283,7 +283,7 @@
    "y": 3066,
    "width": 320,
    "height": 92,
-   "text": "**Sorgu — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor**\n██████████ %100 (8/8)",
+   "text": "**Sinir ağı — Bir iş bitince bütün notlar ve durum dosyaları senkron; madde**\n██████████ %100 (7/7)",
    "color": "4"
   },
   {
@@ -293,7 +293,7 @@
    "y": 3178,
    "width": 320,
    "height": 92,
-   "text": "**Çekirdek — motorun çekirdeği**\n██████████ %100 (11/11)",
+   "text": "**Sorgu — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor**\n██████████ %100 (8/8)",
    "color": "4"
   },
   {
@@ -303,7 +303,7 @@
    "y": 3290,
    "width": 320,
    "height": 92,
-   "text": "**Çekirdek 2 — motorun çekirdeği**\n██████████ %100 (1/1)",
+   "text": "**Çekirdek — motorun çekirdeği**\n██████████ %100 (11/11)",
    "color": "4"
   },
   {
@@ -313,7 +313,7 @@
    "y": 3402,
    "width": 320,
    "height": 92,
-   "text": "**Eklenti ve kurulum — Claude Code eklentisi, yh, kancalar, projeme kur**\n██████████ %100 (15/15)",
+   "text": "**Çekirdek 2 — motorun çekirdeği**\n██████████ %100 (1/1)",
    "color": "4"
   },
   {
@@ -323,7 +323,7 @@
    "y": 3514,
    "width": 320,
    "height": 92,
-   "text": "**Eklenti ve kurulum 2 — Claude Code eklentisi ve komutlar kolayca kurulur, güncel kalır**\n██████████ %100 (1/1)",
+   "text": "**Eklenti ve kurulum — Claude Code eklentisi, yh, kancalar, projeme kur**\n██████████ %100 (15/15)",
    "color": "4"
   },
   {
@@ -332,19 +332,19 @@
    "x": 0,
    "y": 3626,
    "width": 320,
-   "height": 118,
-   "text": "**Herkese açık sürüm — başka biri yh'yi kurup kendi projesinde yol bulabilsin**\n████████░░ %84 (11/13)\nY9 Herkese açık sürüm (README TR / EN, lisans) + ikinci pro…",
-   "color": "6"
+   "height": 92,
+   "text": "**Eklenti ve kurulum 2 — Claude Code eklentisi ve komutlar kolayca kurulur, güncel kalır**\n██████████ %100 (1/1)",
+   "color": "4"
   },
   {
    "id": "d0a29",
    "type": "text",
    "x": 0,
-   "y": 3764,
+   "y": 3738,
    "width": 320,
-   "height": 92,
-   "text": "**Herkese açık sürüm 2 — başka biri yh'yi kurup kendi projesinde yol bulabilsin**\n██████████ %100 (9/9)",
-   "color": "4"
+   "height": 118,
+   "text": "**Herkese açık sürüm — başka biri yh'yi kurup kendi projesinde yol bulabilsin**\n████████░░ %84 (11/13)\nY9 Herkese açık sürüm (README TR / EN, lisans) + ikinci pro…",
+   "color": "6"
   },
   {
    "id": "d0a30",
@@ -353,7 +353,7 @@
    "y": 3876,
    "width": 320,
    "height": 92,
-   "text": "**Herkese açık sürüm 3 — başka biri yh'yi kurup kendi projesinde yol bulabilsin**\n██████████ %100 (6/6)",
+   "text": "**Herkese açık sürüm 2 — başka biri yh'yi kurup kendi projesinde yol bulabilsin**\n██████████ %100 (9/9)",
    "color": "4"
   },
   {
@@ -361,6 +361,16 @@
    "type": "text",
    "x": 0,
    "y": 3988,
+   "width": 320,
+   "height": 92,
+   "text": "**Herkese açık sürüm 3 — başka biri yh'yi kurup kendi projesinde yol bulabilsin**\n██████████ %100 (6/6)",
+   "color": "4"
+  },
+  {
+   "id": "d0a32",
+   "type": "text",
+   "x": 0,
+   "y": 4100,
    "width": 320,
    "height": 92,
    "text": "**Herkese açık sürüm 4 — başka biri yh'yi kurup kendi projesinde yol bulabilsin**\n░░░░░░░░░░ %0 (0/0)"
@@ -599,6 +609,13 @@
    "toSide": "top"
   },
   {
+   "id": "e-d0a31-d0a32",
+   "fromNode": "d0a31",
+   "fromSide": "bottom",
+   "toNode": "d0a32",
+   "toSide": "top"
+  },
+  {
    "id": "b-d0a0-d0a4",
    "fromNode": "d0a0",
    "fromSide": "right",
@@ -635,19 +652,19 @@
    "color": "#888888"
   },
   {
-   "id": "b-d0a2-d0a23",
+   "id": "b-d0a2-d0a24",
    "fromNode": "d0a2",
    "fromSide": "right",
-   "toNode": "d0a23",
+   "toNode": "d0a24",
    "toSide": "left",
    "label": "bekler",
    "color": "#888888"
   },
   {
-   "id": "b-d0a4-d0a24",
+   "id": "b-d0a4-d0a25",
    "fromNode": "d0a4",
    "fromSide": "right",
-   "toNode": "d0a24",
+   "toNode": "d0a25",
    "toSide": "left",
    "label": "bekler",
    "color": "#888888"
@@ -671,10 +688,10 @@
    "color": "#888888"
   },
   {
-   "id": "b-d0a6-d0a16",
+   "id": "b-d0a6-d0a17",
    "fromNode": "d0a6",
    "fromSide": "right",
-   "toNode": "d0a16",
+   "toNode": "d0a17",
    "toSide": "left",
    "label": "bekler",
    "color": "#888888"
@@ -698,8 +715,8 @@
    "color": "#888888"
   },
   {
-   "id": "b-d0a18-d0a9",
-   "fromNode": "d0a18",
+   "id": "b-d0a19-d0a9",
+   "fromNode": "d0a19",
    "fromSide": "right",
    "toNode": "d0a9",
    "toSide": "left",
@@ -707,17 +724,17 @@
    "color": "#888888"
   },
   {
-   "id": "b-d0a20-d0a19",
-   "fromNode": "d0a20",
+   "id": "b-d0a21-d0a20",
+   "fromNode": "d0a21",
    "fromSide": "right",
-   "toNode": "d0a19",
+   "toNode": "d0a20",
    "toSide": "left",
    "label": "bekler",
    "color": "#888888"
   },
   {
-   "id": "b-d0a20-d0a13",
-   "fromNode": "d0a20",
+   "id": "b-d0a21-d0a13",
+   "fromNode": "d0a21",
    "fromSide": "right",
    "toNode": "d0a13",
    "toSide": "left",
@@ -725,8 +742,8 @@
    "color": "#888888"
   },
   {
-   "id": "b-d0a26-d0a6",
-   "fromNode": "d0a26",
+   "id": "b-d0a27-d0a6",
+   "fromNode": "d0a27",
    "fromSide": "right",
    "toNode": "d0a6",
    "toSide": "left",
@@ -734,8 +751,8 @@
    "color": "#888888"
   },
   {
-   "id": "b-d0a28-d0a0",
-   "fromNode": "d0a28",
+   "id": "b-d0a29-d0a0",
+   "fromNode": "d0a29",
    "fromSide": "right",
    "toNode": "d0a0",
    "toSide": "left",
@@ -743,8 +760,8 @@
    "color": "#888888"
   },
   {
-   "id": "b-d0a28-d0a10",
-   "fromNode": "d0a28",
+   "id": "b-d0a29-d0a10",
+   "fromNode": "d0a29",
    "fromSide": "right",
    "toNode": "d0a10",
    "toSide": "left",
@@ -752,19 +769,10 @@
    "color": "#888888"
   },
   {
-   "id": "b-d0a28-d0a30",
-   "fromNode": "d0a28",
-   "fromSide": "right",
-   "toNode": "d0a30",
-   "toSide": "left",
-   "label": "bekler",
-   "color": "#888888"
-  },
-  {
-   "id": "b-d0a29-d0a28",
+   "id": "b-d0a29-d0a31",
    "fromNode": "d0a29",
    "fromSide": "right",
-   "toNode": "d0a28",
+   "toNode": "d0a31",
    "toSide": "left",
    "label": "bekler",
    "color": "#888888"
@@ -774,6 +782,15 @@
    "fromNode": "d0a30",
    "fromSide": "right",
    "toNode": "d0a29",
+   "toSide": "left",
+   "label": "bekler",
+   "color": "#888888"
+  },
+  {
+   "id": "b-d0a31-d0a30",
+   "fromNode": "d0a31",
+   "fromSide": "right",
+   "toNode": "d0a30",
    "toSide": "left",
    "label": "bekler",
    "color": "#888888"

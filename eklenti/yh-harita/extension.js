@@ -5,11 +5,21 @@ const fs = require("fs");
 const path = require("path");
 
 const DURUM = ["yol-haritasi", "_durum"];
-const KAYNAK = path.join(__dirname, "..", "..", "harita");
 
 function jsonOku(yol) {
   try { return JSON.parse(fs.readFileSync(yol, "utf8")); } catch (e) { return null; }
 }
+
+// MOT-HRT-14: kurulu eklenti (~/.vscode/extensions/…) sayfa dosyalarını kendi içinde, motor yolunu kaynak.json'da taşır;
+// depodan çalışınca (geliştirme, sınama) iki üst klasördeki harita/ ve motor/ kullanılır.
+function ilkVar(adaylar) {
+  const a = adaylar.filter(Boolean);
+  return a.find((p) => fs.existsSync(p)) || a[a.length - 1];
+}
+const DEPO = path.join(__dirname, "..", "..");
+const BILGI = jsonOku(path.join(__dirname, "kaynak.json")) || {};
+const KAYNAK = ilkVar([path.join(__dirname, "harita"), path.join(DEPO, "harita")]);
+const MOTOR = ilkVar([path.join(DEPO, "motor"), BILGI.motor, path.join(require("os").homedir(), ".yol-haritasi", "motor")]);
 
 function canliKod(kok, simdi) { // simdi: saniye (epoch); 10 dk güncellenmeyen kayıt bayat
 
@@ -108,7 +118,7 @@ function bugunTarih(d) {
 }
 
 function yhCalistir(kok, args, cb) {
-  const env = Object.assign({}, process.env, { PYTHONPATH: path.join(__dirname, "..", "..", "motor"), PYTHONIOENCODING: "utf-8" });
+  const env = Object.assign({}, process.env, { PYTHONPATH: MOTOR, PYTHONIOENCODING: "utf-8" });
   require("child_process").execFile("py", args, { cwd: kok, env, encoding: "utf8", timeout: 60000 }, (err, out, errout) => cb(err, out, errout));
 }
 
@@ -362,4 +372,4 @@ function activate(context, vscode, calistir) {
 
 function deactivate() {}
 
-module.exports = { kenarSayfa, kacis, anlik, sonBakisFark, bildirimMetni, activate, deactivate, sayfa, csp, nonceUret, canliKod, bul, durumMetni, cevapKomutu, isteKomutu, eylemKomutu, bugunTarih };
+module.exports = { KAYNAK, MOTOR, kenarSayfa, kacis, anlik, sonBakisFark, bildirimMetni, activate, deactivate, sayfa, csp, nonceUret, canliKod, bul, durumMetni, cevapKomutu, isteKomutu, eylemKomutu, bugunTarih };

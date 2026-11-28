@@ -79,6 +79,7 @@ Amaç: Kendi harita: VS Code panelinde (yoksa tarayıcıda) kokpit + yol; nerede
     - sade:: Eklenti tek komutla kurulur ve kaldırılır, kurmadan önce sorulur
     - efor:: sonnet-medium
     - kanit:: test 4/4 tests/test_vsix.py (vsix zip içeriği + aynı bayt, kur onaysız çalışmaz, kur/kaldır komutu); tüm set 564 OK; ruff+mypy temiz; yh kur --vsix → _durum/vsix/yh-harita-0.1.0.vsix, --onay yoksa kişiye sorar; dosya: motor/yolharitasi/vsix.py, cli.py
+    - bulunan:: 1/1
 - [x] **4** İlk kurulum yönlendirmesi (K-0073) [id:: mot-hrt-4] ^mot-hrt-4
   - kaynak:: [[F-0012 Kendi harita VS Code panelinde kokpit + yol, yeni kişi yönlendirilir]]
   - sade:: yh'yi bilmeden kuran kişi ilk açılışta adım adım yönlendirilir
