@@ -6,11 +6,13 @@ model: sonnet
 
 `yh` skill'ini ve `skills/yh/reference/kos.md`'yi izle. Girdi: `$ARGUMENTS`.
 
-- `durum` ise yalnız `yh kos durum` çalıştır, çıktısını ver, dur.
+- `durum` ise yalnız `yh kos durum` çalıştır, çıktısını ver, dur. `biten KOD: …` satırları son koşuda biten her maddenin
+  kısa açıklamasıdır; olduğu gibi madde madde ver.
 - Boşsa sürücüyü başlat: `yh kos devret --kip kos`. Kip `kos`: gece dalı yok, limitte durur, kişi yazınca (UserPromptSubmit
   kancası) eldeki madde biter ve koşu durur. Sürücü ayrı süreçtedir; her madde yeni `claude -p` oturumu, bu sohbet kapansa da sürer.
 - Çıktı `DEVREDİLDİ …` ya da `ZATEN SÜRÜYOR …` satırı: olduğu gibi tek satır ver. İzleme: `/yh-kos durum`. Maddeleri bu sohbette
   yürütme, paket okuma, alt ajan açma yok.
-- `DUR …` ya da hata gelirse bekleyen soruları tek turda ver (`yh sor bekleyen_sorular`), sonra `yh devir` çıktısı olduğu gibi.
+- `DUR …` ya da hata gelirse önce `yh kos durum`daki `biten` satırlarını (madde başına tek kısa açıklama), sonra
+  bekleyen soruları tek turda ver (`yh sor bekleyen_sorular`), sonra `yh devir` çıktısı olduğu gibi.
 
 Commit, push, kurulum, ağ yok (CLAUDE.md §8). Kişisiz gece koşusu için `/yh-gece`.

@@ -415,6 +415,49 @@ class KosTesti(KasaTesti):
         self.assertTrue(dur.startswith("DUR") and "1 soru bekliyor" in dur, dur)
         self.assertEqual(kos.askiya_al(self.ayar), [], "ikinci kez sorulmaz")
 
+    def test_aciklama_isci_satirindan(self) -> None:
+        """MOT-KOS-38: `durum: bitti · …` satırından düz açıklama; yalnız `durum: bitti` boş."""
+        self.assertEqual(kos.aciklama("durum: bitti · Testler artık takılmıyor"), "Testler artık takılmıyor")
+        self.assertEqual(kos.aciklama("durum: bitti — kurulum Linux'ta da çalışır"), "kurulum Linux'ta da çalışır")
+        self.assertEqual(kos.aciklama("durum: bitti"), "")
+
+    def test_biten_maddeler_aciklamayla_durumda_ve_raporda(self) -> None:
+        """MOT-KOS-38: biten her madde `yh kos durum`da ve gece raporunda `KOD: açıklama` satırıyla görünür."""
+
+        def sahte(ayar, istem, model, efor):  # type: ignore[no-untyped-def]
+            kimlik = self.bir if f"PAKET {self.kod(self.bir)}" in istem else self.iki
+            islem.bitti(ayar, kimlik, "test 1/1")
+            return 0, "durum: bitti · Birinci iş bitti, çıktı artık doğru" if kimlik == self.bir else "durum: bitti"
+
+        self.assertIn("Bitince açıklama", kos.SOZLESME)
+        kos.sur(self.ayar, calistir=sahte)
+        r = kos.rapor_yolu(self.ayar).read_text(encoding="utf-8")
+        self.assertIn(f"  - {self.kod(self.bir)}: Birinci iş bitti, çıktı artık doğru", r)
+        self.assertIn(f"  - {self.kod(self.iki)}: İkinci iş", r, "açıklama yoksa başlık")
+        d = kos.durum_metni(self.ayar)
+        self.assertIn(f"biten {self.kod(self.bir)}: Birinci iş bitti, çıktı artık doğru", d)
+
+    def test_bitti_canli_kaydi_kapandi_isaretler(self) -> None:
+        """MOT-KOS-38: `kos kaydet` denmeden `yh bitti` ile kapanan madde başka sohbeti engellemez; ölçüm başlangıcı kalır."""
+        with mock.patch.dict(os.environ, {"CLAUDE_CODE_SESSION_ID": "aaaa1111-oturum"}):
+            kos.sonraki(self.ayar)
+        bas = kos.canli_oku(self.ayar)["madde"]["baslangic"]
+        with mock.patch.dict(os.environ, {"CLAUDE_CODE_SESSION_ID": "bbbb2222-oturum"}):
+            self.assertIn("başka sohbette sürüyor", kos.baska_zincir(self.ayar) or "")
+            islem.bitti(self.ayar, self.bir, "test 1/1")
+            self.assertIsNone(kos.baska_zincir(self.ayar), "kapanan madde engellemez")
+        m = kos.canli_oku(self.ayar)["madde"]
+        self.assertTrue(m["kapandi"])
+        self.assertEqual(m["baslangic"], bas)
+        self.assertTrue(kos.kaydet(self.ayar, self.bir, "durum: bitti").startswith("TAMAM"))
+        self.assertEqual(kos.canli_oku(self.ayar), {}, "kaydet kaydı temizler")
+
+    def test_aciklama_kurali_belgelerde(self) -> None:
+        kok = Path(kos.__file__).resolve().parents[2]
+        for yol in ("skills/yh/reference/kos.md", ".claude/agents/yh-isci.md"):
+            metin = re.sub(r"\s+", " ", (kok / yol).read_text(encoding="utf-8"))
+            self.assertIn("Bitince açıklama: `durum: bitti · <ne yapıldı, ne kazandırdı>`", metin, yol)
+
     def test_sur_gece_raporu(self) -> None:
         def sahte(ayar, istem, model, efor):  # type: ignore[no-untyped-def]
             kimlik = self.bir if f"PAKET {self.kod(self.bir)}" in istem else self.iki

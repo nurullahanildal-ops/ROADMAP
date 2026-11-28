@@ -301,7 +301,7 @@ def yazma(girdi: dict[str, Any]) -> dict[str, Any] | None:
     oturum = str(girdi.get("session_id") or os.environ.get("CLAUDE_CODE_SESSION_ID", ""))
     if isinstance(s, dict):
         neden = f"gece sürücüsü çalışıyor (pid {s.get('pid')}, hesap {s.get('hesap') or '?'})"
-    elif isinstance(m, dict) and m.get("oturum") and oturum and m.get("oturum") != oturum:
+    elif isinstance(m, dict) and not m.get("kapandi") and m.get("oturum") and oturum and m.get("oturum") != oturum:
         neden = f"{m.get('kod')} başka sohbette sürüyor (hesap {m.get('hesap') or '?'}, oturum {str(m.get('oturum'))[:8]})"
     if not neden:
         return None

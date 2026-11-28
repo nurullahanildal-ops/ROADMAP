@@ -676,6 +676,17 @@ def canli_temizle(ayar: Ayar, saat: Callable[[], float] = time.time) -> None:
             canli_yolu(ayar).unlink()
 
 
+def canli_madde_kapandi(ayar: Ayar, kimlik: str) -> None:
+    """`yh bitti`: kayıttaki madde buysa `kapandi` işareti. `kos kaydet` denmeden kapanan madde (sohbet içi) başka
+    oturumların yazmasını `[kos] oturum_sn` boyunca engellemesin (MOT-KOS-38). Kayıt silinmez: `kaydet` ölçümü
+    `baslangic`ı okur, sonra kaydı kendisi temizler."""
+    v = canli_oku(ayar)
+    m = v.get("madde")
+    if isinstance(m, dict) and m.get("id") == kimlik:
+        m["kapandi"] = True
+        _canli_kaydet(ayar, v, float(v.get("guncelleme") or time.time()))  # type: ignore[arg-type]
+
+
 def canli_surucu(ayar: Ayar, pid: int, saat: Callable[[], float] = time.time, kip: str = "gece") -> None:
     v = canli_oku(ayar)
     simdi = saat()
@@ -700,7 +711,7 @@ def baska_zincir(ayar: Ayar, saat: Callable[[], float] = time.time, canli: Calla
             return f"zincir gece sürücüsünde (pid {pid}, hesap {s.get('hesap') or '?'}): yh kos durum"
         return None
     m = v.get("madde")
-    if not isinstance(m, dict):
+    if not isinstance(m, dict) or m.get("kapandi"):
         return None
     if m.get("hesap") and m.get("hesap") != hesap_etiketi():
         return f"{m.get('kod')} başka hesabın sohbetinde sürüyor ({m.get('hesap')}): orada kaydet ya da bayatlamasını bekle"
@@ -1201,6 +1212,27 @@ def canli_metni(ayar: Ayar, saat: Callable[[], float] = time.time, canli: Callab
     return f"{durum} · madde {m.get('kod') or m.get('id')} · {sure}"
 
 
+ACIKLAMA_BASI = re.compile(r"^\s*durum:\s*bitti\s*[·:;,—–-]*\s*", re.I)
+
+
+def aciklama(ozet: str) -> str:
+    """İşçinin `durum: bitti · <açıklama>` satırından açıklama (MOT-KOS-38); yalnız `durum: bitti` ise boş."""
+    return ACIKLAMA_BASI.sub("", ozet or "", count=1).strip()
+
+
+def biten_aciklamalari(h: Harita, kayit: list[dict[str, Any]]) -> list[str]:
+    """Kayıt dilimindeki her TAMAM madde için `KOD: açıklama` (açıklama yoksa maddenin `sade`i, o da yoksa başlığı)."""
+    st: list[str] = []
+    for k in kayit:
+        if k.get("olay") != "kos_kaydet" or k.get("sonuc") != "tamam":
+            continue
+        m = h.maddeler.get(str(k.get("id")))
+        kod = m.kod if m else str(k.get("id"))
+        metin = aciklama(str(k.get("ozet") or "")) or (m and (m.deger("sade") or m.baslik)) or "-"
+        st.append(f"{kod}: {' '.join(str(metin).split())[:OZET_SINIRI]}")
+    return st
+
+
 def durum_metni(ayar: Ayar, saat: Callable[[], float] = time.time, canli: Callable[[int], bool] | None = None) -> str:
     from .sira import imlec
 
@@ -1218,7 +1250,11 @@ def durum_metni(ayar: Ayar, saat: Callable[[], float] = time.time, canli: Callab
             else ""
         )
     )
-    return "\n".join([ana,*(f"limit {x}" for x in limit_satirlari(ayar, saat()))])
+    from . import olay
+    from .yapilanlar import aralik
+
+    biten = biten_aciklamalari(h, aralik(olay.oku(ayar.durum_dizini), tum=False))
+    return "\n".join([ana, *(f"limit {x}" for x in limit_satirlari(ayar, saat())), *(f"biten {b}" for b in biten[-10:])])
 
 
 LIMIT_DESENI = re.compile(r"usage limit|rate limit|limit reached|limit_reached|too many requests", re.I)
@@ -1232,7 +1268,9 @@ SOZLESME = (
     "- Okuma: fikir / alan notu cat edilmez (`yh goster`); önce `grep -n`, sonra en çok 60 satır `sed`; "
     "300 satırdan büyük dosya bütün okunmaz; test çıktısı `-q | tail -20`.\n"
     "- Çıkış TEK satır: `durum: bitti | kapanmadı | soru` + gerekiyorsa en çok 100 karakter neden / engel. "
-    "Kanıt `yh bitti`de, dosyalar yazma sınırı denetiminde: çıkışa yazılmaz."
+    "Kanıt `yh bitti`de, dosyalar yazma sınırı denetiminde: çıkışa yazılmaz.\n"
+    "- Bitince açıklama: `durum: bitti · <ne yapıldı, ne kazandırdı>`; düz Türkçe, kod bilmeyen anlar, en çok 140 karakter, "
+    "madde kodu / dosya yolu / fonksiyon adı yok."
 )
 
 
@@ -1994,6 +2032,7 @@ def rapor_yaz(ayar: Ayar, baslangic: int, sonuc: str) -> str:
         "",
         f"- Çıkış: {sonuc}",
         f"- Biten ({len(biten)}): {', '.join(biten) or '-'}",
+        *(f"  - {b}" for b in biten_aciklamalari(h, kayit)),
         f"- Kapanmayan: {', '.join(kapanmayan) or '-'}",
         f"- Kişi için askıya alınan: {', '.join(askida) or '-'}",
         *(f"- Limit {x}" for x in limit_satirlari(ayar, time.time())),

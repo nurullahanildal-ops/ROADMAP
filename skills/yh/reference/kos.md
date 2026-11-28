@@ -22,7 +22,9 @@ ayrıca bağlam ölçümü bozulur). Model paketten kesin uygulanır; efor "en i
    tek satırla ver ve dur (sürücü ayrı süreçte, sohbet kapansa da sürer; izleme `yh kos durum`). Değilse paket: ID, model,
    efor, `yürüt:` satırı, görev, dosyalar, doğrulama, dersler.
 2. `yürüt: bu sohbet` → maddeyi bu sohbette yap; aşağıdaki sözleşme aynen geçerli (yalnız maddenin dosyaları, kanıtla
-   `yh bitti`), sonucu tek satır yaz ve 3'e geç. `yürüt: alt ajan` → Agent: `model` = paketteki model, `effort` = paketteki
+   `yh bitti`), sonucu tek satır yaz (`<KOD> bitti: <ne yapıldı, ne kazandırdı>`, sözleşmedeki açıklama kuralı;
+   kişi her biten madde için bunu görür) ve 3'e geç; `kaydet --ozet` aynı açıklamayı `durum: bitti · …` biçiminde alır.
+   `yürüt: alt ajan` → Agent: `model` = paketteki model, `effort` = paketteki
    efor (kişi `/yh-kos` yazdı: açık istek), `subagent_type` `yh-isci`, istem = `[ctx:atla]` + paketin tamamı, başka bir şey
    değil. Sözleşme `.claude/agents/yh-isci.md` sistem isteminde (MOT-KOS-4), istemde tekrarlanmaz; yh-isci'de Agent aracı
    yok. Tip yüklü değilse (oturum açıldıktan sonra yazıldı) general-purpose + paket + aşağıdaki sözleşme. Ön planda bekle.
@@ -140,3 +142,5 @@ Aynısı `.claude/agents/yh-isci.md` gövdesinde (ikisi birlikte değişir); gec
   okunmaz; test çıktısı `-q | tail -20`.
 - Çıkış TEK satır: `durum: bitti | kapanmadı | soru` + gerekiyorsa en çok 100 karakter neden / engel. Kanıt `yh bitti`de,
   dosyalar yazma sınırı denetiminde: çıkışa yazılmaz.
+- Bitince açıklama: `durum: bitti · <ne yapıldı, ne kazandırdı>`; düz Türkçe, kod bilmeyen anlar, en çok 140
+  karakter, madde kodu / dosya yolu / fonksiyon adı yok. `yh kos durum` ve gece raporu bunu madde başına gösterir.

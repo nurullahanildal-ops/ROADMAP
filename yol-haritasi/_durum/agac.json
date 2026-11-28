@@ -4,7 +4,7 @@
    "id": "roadmap",
    "ad": "Roadmap",
    "not": "yol-haritasi/Roadmap.md",
-   "x": 6075,
+   "x": 6300,
    "y": 0,
    "duzey": 0,
    "kod": "",
@@ -14,7 +14,7 @@
    "id": "k0",
    "ad": "Motor",
    "not": "yol-haritasi/kategoriler/Motor.md",
-   "x": 3600,
+   "x": 3750,
    "y": 180,
    "duzey": 1,
    "kod": "",
@@ -232,8 +232,8 @@
   },
   {
    "id": "k0a21",
-   "ad": "Sinir ağı — Bir iş bitince bütün notlar ve durum dosyaları senkron; madde",
-   "not": "yol-haritasi/alanlar/Motor/Sinir ağı — Bir iş bitince bütün notlar ve durum dosyaları senkron; madde.md",
+   "ad": "Plan yürütücü 8 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma",
+   "not": "yol-haritasi/alanlar/Motor/Plan yürütücü 8 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma.md",
    "x": 6300,
    "y": 360,
    "duzey": 2,
@@ -242,8 +242,8 @@
   },
   {
    "id": "k0a22",
-   "ad": "Sorgu — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor",
-   "not": "yol-haritasi/alanlar/Motor/Sorgu — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor.md",
+   "ad": "Sinir ağı — Bir iş bitince bütün notlar ve durum dosyaları senkron; madde",
+   "not": "yol-haritasi/alanlar/Motor/Sinir ağı — Bir iş bitince bütün notlar ve durum dosyaları senkron; madde.md",
    "x": 6600,
    "y": 360,
    "duzey": 2,
@@ -252,8 +252,8 @@
   },
   {
    "id": "k0a23",
-   "ad": "Çekirdek — motorun çekirdeği",
-   "not": "yol-haritasi/alanlar/Motor/Çekirdek — motorun çekirdeği.md",
+   "ad": "Sorgu — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor",
+   "not": "yol-haritasi/alanlar/Motor/Sorgu — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor.md",
    "x": 6900,
    "y": 360,
    "duzey": 2,
@@ -262,9 +262,19 @@
   },
   {
    "id": "k0a24",
+   "ad": "Çekirdek — motorun çekirdeği",
+   "not": "yol-haritasi/alanlar/Motor/Çekirdek — motorun çekirdeği.md",
+   "x": 7200,
+   "y": 360,
+   "duzey": 2,
+   "kod": "",
+   "renk": "4"
+  },
+  {
+   "id": "k0a25",
    "ad": "Çekirdek 2 — motorun çekirdeği",
    "not": "yol-haritasi/alanlar/Motor/Çekirdek 2 — motorun çekirdeği.md",
-   "x": 7200,
+   "x": 7500,
    "y": 360,
    "duzey": 2,
    "kod": "",
@@ -274,7 +284,7 @@
    "id": "k1",
    "ad": "Eklenti",
    "not": "yol-haritasi/kategoriler/Eklenti.md",
-   "x": 7650,
+   "x": 7950,
    "y": 180,
    "duzey": 1,
    "kod": "",
@@ -284,7 +294,7 @@
    "id": "k1a0",
    "ad": "Eklenti ve kurulum — Claude Code eklentisi, yh, kancalar, projeme kur",
    "not": "yol-haritasi/alanlar/Eklenti/Eklenti ve kurulum — Claude Code eklentisi, yh, kancalar, projeme kur.md",
-   "x": 7500,
+   "x": 7800,
    "y": 360,
    "duzey": 2,
    "kod": "",
@@ -294,7 +304,7 @@
    "id": "k1a1",
    "ad": "Eklenti ve kurulum 2 — Claude Code eklentisi ve komutlar kolayca kurulur, güncel kalır",
    "not": "yol-haritasi/alanlar/Eklenti/Eklenti ve kurulum 2 — Claude Code eklentisi ve komutlar kolayca kurulur, güncel kalır.md",
-   "x": 7800,
+   "x": 8100,
    "y": 360,
    "duzey": 2,
    "kod": "",
@@ -304,7 +314,7 @@
    "id": "k2",
    "ad": "Yayın",
    "not": "yol-haritasi/kategoriler/Yayın.md",
-   "x": 8550,
+   "x": 8850,
    "y": 180,
    "duzey": 1,
    "kod": "",
@@ -314,7 +324,7 @@
    "id": "k2a0",
    "ad": "Herkese açık sürüm — başka biri yh'yi kurup kendi projesinde yol bulabilsin",
    "not": "yol-haritasi/alanlar/Yayın/Herkese açık sürüm — başka biri yh'yi kurup kendi projesinde yol bulabilsin.md",
-   "x": 8100,
+   "x": 8400,
    "y": 360,
    "duzey": 2,
    "kod": "",
@@ -324,7 +334,7 @@
    "id": "k2a1",
    "ad": "Herkese açık sürüm 2 — başka biri yh'yi kurup kendi projesinde yol bulabilsin",
    "not": "yol-haritasi/alanlar/Yayın/Herkese açık sürüm 2 — başka biri yh'yi kurup kendi projesinde yol bulabilsin.md",
-   "x": 8400,
+   "x": 8700,
    "y": 360,
    "duzey": 2,
    "kod": "",
@@ -334,7 +344,7 @@
    "id": "k2a2",
    "ad": "Herkese açık sürüm 3 — başka biri yh'yi kurup kendi projesinde yol bulabilsin",
    "not": "yol-haritasi/alanlar/Yayın/Herkese açık sürüm 3 — başka biri yh'yi kurup kendi projesinde yol bulabilsin.md",
-   "x": 8700,
+   "x": 9000,
    "y": 360,
    "duzey": 2,
    "kod": "",
@@ -344,7 +354,7 @@
    "id": "k2a3",
    "ad": "Herkese açık sürüm 4 — başka biri yh'yi kurup kendi projesinde yol bulabilsin",
    "not": "yol-haritasi/alanlar/Yayın/Herkese açık sürüm 4 — başka biri yh'yi kurup kendi projesinde yol bulabilsin.md",
-   "x": 9000,
+   "x": 9300,
    "y": 360,
    "duzey": 2,
    "kod": "",
@@ -465,6 +475,10 @@
    "alt": "k0a24"
   },
   {
+   "ust": "k0",
+   "alt": "k0a25"
+  },
+  {
    "ust": "k1",
    "alt": "k1a0"
   },
@@ -492,8 +506,8 @@
  "sunum": {
   "proje": {
    "ad": "yol-haritasi",
-   "biten": 292,
-   "toplam": 294,
+   "biten": 293,
+   "toplam": 295,
    "yuzde": 99
   },
   "simdi": null,
@@ -4977,6 +4991,33 @@
       ]
      },
      {
+      "kod": "MOT-KOS",
+      "ad": "Plan yürütücü 8 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma",
+      "not": "Plan yürütücü 8 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma.md",
+      "biten": 1,
+      "toplam": 1,
+      "yuzde": 100,
+      "simdi": false,
+      "maddeler": [
+       {
+        "kod": "MOT-KOS-38",
+        "id": "mot-kos-38",
+        "numara": "38",
+        "baslik": "yh-kos: biten her maddeye kısa düz açıklama (işçi çıkışı, kos durum, gece raporu)",
+        "sade": "Koşuda biten her iş için ne yapıldığı ve ne kazandırdığı tek kısa cümleyle gösterilir",
+        "durum": "bitti",
+        "havuz": false,
+        "kilometre": "",
+        "bagimli": [],
+        "simdi": false,
+        "biten": 1,
+        "toplam": 1,
+        "yuzde": 100,
+        "alt": []
+       }
+      ]
+     },
+     {
       "kod": "MOT-AG",
       "ad": "Sinir ağı — Bir iş bitince bütün notlar ve durum dosyaları senkron; madde",
       "not": "Sinir ağı — Bir iş bitince bütün notlar ve durum dosyaları senkron; madde.md",
@@ -6404,8 +6445,8 @@
       "maddeler": []
      }
     ],
-    "biten": 292,
-    "toplam": 294,
+    "biten": 293,
+    "toplam": 295,
     "yuzde": 99,
     "simdi": false
    }

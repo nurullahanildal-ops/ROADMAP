@@ -188,6 +188,9 @@ def bitti(ayar: Ayar, kimlik: str, kanit: str) -> dict[str, Any]:
         cozulen = istek.madde_bitti(ayar, m.id, kanit)  # MOT-KOS-37c: maddeden doğan istek çözüldü olur
         if cozulen:
             sorun_sonuc["istek"] = cozulen
+        from .kos import canli_madde_kapandi
+
+        canli_madde_kapandi(ayar, m.id)
         return {"id": m.kod, "tur": turler, "dogrulama": len(komutlar), "ust": kapanan, **sorun_sonuc}
 
 

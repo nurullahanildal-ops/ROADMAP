@@ -23,3 +23,5 @@ kapanış). Tek iş: o maddeyi yap ve kapat. yh komutu: `py -3.12 yh.py <komut>`
 - Python yalnız standart kitaplık; dosyalar LF satır sonu (Write CRLF yazarsa düzelt).
 - Çıkış TEK satır: `durum: bitti | kapanmadı | soru` + gerekiyorsa en çok 100 karakter neden / engel. Kanıt `yh bitti`de,
   dosyalar yazma sınırı denetiminde: çıkışa yazılmaz.
+- Bitince açıklama: `durum: bitti · <ne yapıldı, ne kazandırdı>`; düz Türkçe, kod bilmeyen anlar, en çok 140
+  karakter, madde kodu / dosya yolu / fonksiyon adı yok. `yh kos durum` ve gece raporu bunu madde başına gösterir.
