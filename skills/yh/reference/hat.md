@@ -211,6 +211,55 @@ imleç önermez, `yh hat durum` `yeni dal, planı yok (kodu bekler): UI-AYR` yaz
 - Red: kod başladıktan sonra dalsız hat (`kod başladı`), planda olan dala hat (`dal zaten planda`: maddeyi doğrudan ekle).
 - Yalnız dal hatları kapandıysa (yarım proje) ya da kapanan hattın planı kayıtlı değilse kapı uygulanmaz.
 
+## Yarım hat sırası (MOT-BAS-24)
+
+Tek kaynak motor `yarim.SIRA`; yh-kur skill'i ve bu bölüm aynı sırada, test eşler. Taban ağaçtan sonra (alan düğümü ister).
+
+| Sıra | Madde | Komut |
+|---|---|---|
+| 1 | MOT-BAS-2a | `yh kur --kesif --yarim <yol>` |
+| 2 | MOT-BAS-2b | `yh yarim amac --sor --tur --dugum <ID>` |
+| 3 | MOT-BAS-2d | `yh yarim agac --uygula` |
+| 4 | MOT-BAS-2c | `yh yarim taban --tur --uygula --dugum <ID>` |
+| 5 | MOT-BAS-10a | `yh yarim mimari` |
+| 6 | MOT-BAS-10b | `yh yarim backend` |
+| 7 | MOT-BAS-10c | `yh yarim yapi` |
+| 8 | MOT-BAS-10d | `yh yarim bulgular --uygula --tur --dugum <ID>` |
+| 9 | MOT-SRG-1b | `yh sorgula tara --tur` |
+| 10 | MOT-SRG-1c | `yh sorgula paket --ajan --tur` |
+| 11 | MOT-BAS-26d | `yh sorgula bulgu --tur` |
+| 12 | MOT-SRG-1e | `yh sorgula uygula --tur --dugum <ID>` |
+| 13 | MOT-BAS-2e | `yh yarim bosluk --sor --tur --dugum <ID>` |
+| 14 | MOT-BAS-2f | `yh yarim ayikla --uygula --tur --dugum <ID>` |
+| 15 | MOT-BAS-2g | `yh yarim sira --uygula --dugum <ID>` |
+| 16 | MOT-BAS-26c | `yh yarim tur --dugum <ID>` |
+| 17 | MOT-BAS-2h | `yh hat durum` |
+
+## Sorgu kendiliğinden (MOT-BAS-26d)
+
+Mimari bulgulardan sonra sorgu zincirin dört adımıdır; kişi `/yh-sorgula` yazmaz. Her adım `--tur` ile çalışır, çıktısı
+`_durum/yarim.json`a yazılır.
+
+- **Tara:** motor taraması + yarım proje modu (mimari, backend, yapı soruları) `_durum/sorgu.json`a.
+- **Paket:** ajan istemi `_durum/sorgu_paket.md`; Claude istemi yanıtlar, JSON çıktıyı `_durum/sorgu_ajan.md`ye yazar.
+- **Bulgu:** `_durum/sorgu_ajan.md` süzülür; kanıtsız bulgu düşer.
+- **Uygula:** mekanik yama hemen; anlam soruları (en çok 5) tek onay turuna ertelenir. Turda cevap `öneri | koru | atla |
+  <cümle>`; `hayır` koru sayılır.
+- **Kapı:** yarım hatta açık KRİTİK sorgu bulgusu varken kod kapısı kapalı (hat dışı madde başlamaz).
+
+## Tek onay turu (MOT-BAS-26c)
+
+Zincirde kişili adımlar `--tur` ile çalışır: soru maddeye `[?]` olarak düşmez, `_durum/yarim.json` içinde `onaylar` altına
+ertelenir; kişisiz adımlar sürer. Ertelenenler: amaç, taban komutları (onaysız çalışmaz), mimari bulgular, sorgu anlam bulguları, boşluk, ayıklama,
+araç önerileri. Ertelenen her konu hattın onay turu maddesine `bekleyen:: N` yazar; tur bitmeden kod kapısı kapalı (hat dışı
+madde başlamaz, hat adımları sürer).
+
+- **Tek soru:** `yh yarim tur` bütün konuları numaralı tek soruda sorar (madde `[?]`). Konu yoksa tur maddesi kapanır.
+- **Cevap:** `yh cevap <ID> "hepsi"` önerileri seçer; `"hepsi; 2: hayır"` birini değiştirir; `"1: <cümle>; 3: hiçbiri"`
+  yalnız onları uygular, öteki sonraki turda yeniden sorulur; `"bekle"` hiçbirini uygulamaz, kapı kapalı kalır.
+- **Uygulama:** her konu kendi yoluyla: karar notu, bulgu / ayıklama onayı, taban bir kez çalışır. Zincir kaydı güncellenir
+  (onay bekleme işareti düşer); konu kalmazsa tur maddesi kişi kanıtıyla kapanır, zincir kod kapısı adımından sürer.
+
 ## Önce bak, dokunma (MOT-BAS-2a)
 
 Yarım projede ilk adım: `yh kur --kesif --yarim <yol>`. Keşif özetine (≤ 3 KB) yarım iş bölümü (≤ 2 KB) eklenir; projeye yazmaz,

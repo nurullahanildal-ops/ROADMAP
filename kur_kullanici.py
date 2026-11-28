@@ -331,6 +331,39 @@ def _guncelle_sor(soru: str) -> bool:
     return True if soru.startswith(("Eski:", "Depoda yok:")) else _sor(soru)
 
 
+def vsix_yenile(
+    depo: Path = DEPO,
+    sor: Callable[[str], bool] = _sor,
+    ev: Path | None = None,
+    calis: Callable[[list[str]], int] | None = None,
+    code: str = "",
+) -> str | None:
+    """--guncelle (MOT-HRT-18): kurulu VS Code paneli depodan eskiyse sorup .vsix'i yeniden kurar; kurulu değilse sessiz."""
+    ev = ev or Path.home()
+    kurulu = sorted((ev / ".vscode" / "extensions").glob("yh.yh-harita-*"))
+    if not kurulu:
+        return None
+    import sys
+
+    sys.path.insert(0, str(depo / "motor"))
+    from yolharitasi import vsix
+
+    try:
+        bilgi = json.loads((kurulu[-1] / "kaynak.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        bilgi = {}
+    kaynak = depo / "eklenti" / "yh-harita"
+    if bilgi.get("ozet") == vsix.ozet(kaynak):
+        return None
+    if not sor("Eski: VS Code yh harita paneli depodan eski; .vsix yeniden kurulsun mu?"):
+        return "VS Code yh harita paneli eski (yh kur --vsix --onay ile yenilenir)"
+    import tempfile
+
+    with tempfile.TemporaryDirectory() as t:
+        yol = vsix.uret(Path(t), kaynak)
+        return vsix.kur(yol, True, calis or vsix._calistir, code) + " (VS Code penceresini yeniden yükle)"
+
+
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="kur_kullanici.py", description="yh'yi kullanıcı düzeyine (~/.claude) kur.")
     g = p.add_mutually_exclusive_group()
@@ -345,6 +378,13 @@ def main(argv: list[str] | None = None) -> int:
         print(f"kaldırıldı: {len(kaldir())} dosya")
         return 0
     kur(sor=_guncelle_sor if a.guncelle else _sor)
+    if a.guncelle:
+        try:
+            ileti = vsix_yenile(sor=_sor)
+        except Exception as e:  # vsix yenilemesi kurulumu bozmasın
+            ileti = f"vsix yenilenemedi: {e}"
+        if ileti:
+            print(ileti)
     return 0
 
 

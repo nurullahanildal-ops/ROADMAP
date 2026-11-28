@@ -1,0 +1,415 @@
+"""Tek onay turu (MOT-BAS-26c): yarım hatta kişi gereken bütün onaylar tek soru turunda.
+
+Zincirde (`yh yarim <eylem> --tur`, `yh sorgula uygula --tur`) kişi sorusu maddeye `[?]` olarak düşmez, ertelenir: amaç,
+taban komutları, mimari bulgular, sorgu anlam bulguları (MOT-BAS-26d), boşluk, ayıklama (ve araç önerileri, MOT-BAS-26e)
+`_durum/yarim.json` içinde `onaylar` altına yazılır; kişisiz adımlar sürer. Taban komutları da onaysız çalışmaz,
+ertelenir. Ertelenen her konu hattın onay turu maddesine (`asama:: mot-bas-26c`) `bekleyen::` sayısı yazar: tur bitmeden
+kod kapısı kapalıdır (`sira.kod_kapisi`): hat dışı maddeler bekler, hat adımları sürer.
+
+`yh yarim tur` konuların hepsini numaralı tek soruda kişiye sorar (madde `[?]`). Cevap (`yh cevap <ID> "hepsi"` ya da
+`"hepsi; 2: hayır"`, `"1: <cümle>; 3: hiçbiri"`) gelince her konu kendi yoluyla uygulanır (karar notu, bulgu / ayıklama
+onayı, taban bir kez çalışır), zincir kaydı güncellenir; kalan konu yoksa tur maddesi kişi kanıtıyla kapanır ve zincir kod
+kapısı adımından sürer. Cevapsız kalan konu bir sonraki `yh yarim tur`da yeniden sorulur.
+"""
+
+from __future__ import annotations
+
+import contextlib
+import hashlib
+import re
+from collections.abc import Iterator
+from contextvars import ContextVar
+from dataclasses import dataclass, field
+from typing import Any
+
+from . import olay, zincir
+from .ayar import Ayar
+from .bicim import BITMIS
+from .harita import Harita
+from .hata import YhHata
+from .metin import sade
+
+ASAMA = "mot-bas-26c"
+ISARET = "onay-turu"  # ertelenen sorunun yaprak maddesine yazılan kisi:: değeri (kos almasın)
+KONU_ADI = {
+    "amac": "amaç",
+    "taban": "taban komutları",
+    "bulgular": "mimari bulgular",
+    "sorgu": "sorgu bulguları",
+    "bosluk": "boşluk",
+    "ayikla": "ayıklama",
+    "arac": "araç önerileri",
+}
+SECENEKLER = ["hepsi", "hepsi; <no>: <cevap>", "bekle"]
+HEPSI = frozenset({"hepsi", "tamam", "evet", "onay", "onayla", "olur", "tumu", "tamami"})
+NUMARA_RE = re.compile(r"^\s*(\d+)\s*[:=)]\s*(.+?)\s*$")
+
+
+@dataclass
+class Toplama:
+    konu: str
+    ertelenen: list[str] = field(default_factory=list)
+
+
+_ETKIN: ContextVar[Toplama | None] = ContextVar("onaytur_etkin", default=None)
+
+
+@contextlib.contextmanager
+def toplama(konu: str) -> Iterator[Toplama]:
+    """Bu blokta `suz` kişi sorusunu maddeye yazmaz, onay turuna erteler."""
+    t = Toplama(konu)
+    jeton = _ETKIN.set(t)
+    try:
+        yield t
+    finally:
+        _ETKIN.reset(jeton)
+
+
+def etkin() -> Toplama | None:
+    return _ETKIN.get()
+
+
+def _anahtar(konu: str, hedef: str, soru: str) -> str:
+    return f"{konu}:{hedef or '-'}:{hashlib.sha1(soru.encode('utf-8')).hexdigest()[:8]}"
+
+
+def _kayitlar(ayar: Ayar) -> dict[str, Any]:
+    return dict(zincir.oku(ayar).get("onaylar") or {})
+
+
+def _kaydet(ayar: Ayar, onaylar: dict[str, Any]) -> None:
+    v = zincir.oku(ayar)
+    v["onaylar"] = onaylar
+    zincir.yaz(ayar, v)
+
+
+def ertele(
+    ayar: Ayar,
+    konu: str,
+    soru: str,
+    secenekler: list[str],
+    oneri: str,
+    hedef: str = "",
+    suz_konu: str = "",
+    dugum: str = "",
+) -> str:
+    """Kişi sorusunu onay turuna yazar (haritaya dokunmaz: `suz` kilidi içinden çağrılır). Anahtarı döndürür."""
+    if konu not in KONU_ADI:
+        raise YhHata(f"bilinmeyen onay konusu: {konu}")
+    soru = " ".join(soru.split())
+    a = _anahtar(konu, hedef, soru)
+    onaylar = _kayitlar(ayar)
+    eski = onaylar.get(a, {})
+    if eski.get("durum") == "cevaplandi":
+        return a
+    onaylar[a] = {
+        "konu": konu,
+        "adim": zincir.adim_kodu(konu),
+        "soru": soru,
+        "secenekler": list(secenekler),
+        "oneri": oneri,
+        "hedef": hedef,
+        "suz_konu": suz_konu,
+        "dugum": dugum or eski.get("dugum", ""),
+        "durum": "bekliyor",
+        "zaman": olay.simdi(),
+    }
+    _kaydet(ayar, onaylar)
+    t = etkin()
+    if t is not None:
+        t.ertelenen.append(a)
+    return a
+
+
+def bekleyenler(ayar: Ayar) -> list[tuple[str, dict[str, Any]]]:
+    """Cevabı uygulanmamış konular (bekliyor + soruldu), yazılış sırasıyla."""
+    return [(a, k) for a, k in _kayitlar(ayar).items() if k.get("durum") in ("bekliyor", "soruldu")]
+
+
+def onayli(ayar: Ayar, konu: str) -> bool:
+    """Konunun en az bir kaydı kişi onayıyla uygulandı mı (ör. taban komutları çalışsın)."""
+    return any(k.get("konu") == konu and k.get("durum") == "cevaplandi" and k.get("onay") for k in _kayitlar(ayar).values())
+
+
+def tur_maddesi(h: Harita, kurulum: str) -> Any:
+    ust = h.madde(kurulum)
+    return next((c for c in ust.cocuklar if c.deger("hat") == "yarim" and c.deger("asama") == ASAMA), None)
+
+
+_ONBELLEK = "_onaytur_bekleyen"
+
+
+def bekleyen_tur(h: Harita) -> Any:
+    """Kod kapısını kapalı tutan onay turu maddesi: bitmemiş ve kişide ([?]) ya da ertelenmiş onay taşıyor; yoksa None.
+    Sıralama her maddede sorar: sonuç yüklenmiş harita başına bir kez hesaplanır (harita yazımdan sonra yeniden yüklenir)."""
+    if _ONBELLEK in vars(h):
+        return vars(h)[_ONBELLEK]
+    bulunan = None
+    for m in h.maddeler.values():
+        if m.deger("asama") != ASAMA or m.deger("hat") != "yarim" or h.etkin(m) in BITMIS:
+            continue
+        if m.kutu == "?" or str(m.deger("bekleyen") or "").strip() not in ("", "0"):
+            bulunan = m
+            break
+    vars(h)[_ONBELLEK] = bulunan
+    return bulunan
+
+
+def _tur_kur(ayar: Ayar, kurulum: str) -> Any:
+    from .yarim import hat_maddeleri
+
+    h = Harita.yukle(ayar)
+    tm = tur_maddesi(h, kurulum)
+    if tm is None:
+        hat_maddeleri(ayar, kurulum)
+        h = Harita.yukle(ayar)
+        tm = tur_maddesi(h, kurulum)
+    if tm is None:
+        raise YhHata(f"{kurulum}: onay turu maddesi açılamadı")
+    return tm
+
+
+def isaretle(ayar: Ayar, kurulum: str) -> int:
+    """Ertelenen konular haritaya: kuruluma bağlanır, yaprak hedefe `kisi:: onay-turu`, tur maddesine `bekleyen:: N`."""
+    from . import islem
+
+    h = Harita.yukle(ayar)
+    kid = h.madde(kurulum).id
+    onaylar = _kayitlar(ayar)
+    for k in onaylar.values():  # düğüm kimliğe çevrilir (kod / kimlik karışmasın)
+        if k.get("durum") in ("bekliyor", "soruldu"):
+            d = h.maddeler.get(str(k.get("dugum") or "").lower())
+            k["dugum"] = d.id if d is not None else kid
+    _kaydet(ayar, onaylar)
+    for _, k in bekleyenler(ayar):
+        m = h.maddeler.get(str(k.get("hedef") or ""))
+        if m is not None and m.yaprak and not m.deger("kisi") and h.etkin(m) not in BITMIS:
+            islem._alan(ayar, m.id, "kisi", ISARET)
+    tm = _tur_kur(ayar, kid)
+    n = sum(1 for _, k in bekleyenler(ayar) if k.get("dugum") == kid)
+    if Harita.yukle(ayar).madde(tm.id).kutu not in BITMIS:
+        islem._alan(ayar, tm.id, "bekleyen", str(n))
+    return n
+
+
+def numarala(sira: list[tuple[str, dict[str, Any]]]) -> list[int]:
+    """Aynı süzgeç konusundaki sorular (ör. amaç adımı ve boşluktaki amaç) tek numarada: kişi bir kez cevaplar."""
+    gruplar: dict[str, int] = {}
+    for a, k in sira:
+        gruplar.setdefault(str(k.get("suz_konu") or "") or a, len(gruplar) + 1)
+    return [gruplar[str(k.get("suz_konu") or "") or a] for a, k in sira]
+
+
+def _metin(sira: list[tuple[str, dict[str, Any]]]) -> str:
+    nolar = numarala(sira)
+    st = [
+        f"Tek onay turu: {max(nolar)} konu. Hepsi önerildiği gibi: \"hepsi\"; birini değiştirmek: \"hepsi; 2: <cevap>\";"
+        ' yalnız bazıları: "1: <cevap>; 3: <cevap>" (öteki sonra yeniden sorulur); bekletmek: "bekle".'
+    ]
+    goruldu: set[int] = set()
+    for i, (_, k) in zip(nolar, sira, strict=True):
+        if i in goruldu:
+            continue
+        goruldu.add(i)
+        oneri = k.get("oneri") or (k.get("secenekler") or [""])[0]
+        st.append(f"{i}. {KONU_ADI[k['konu']]}: {k['soru']}" + (f" (öneri: {oneri})" if oneri else ""))
+    return " | ".join(st)
+
+
+def sor(ayar: Ayar, kurulum: str) -> str:
+    """Bekleyen konuların hepsi tek soruda: tur maddesi `[?]`. Konu yoksa tur maddesi kapanır (kanıt: zincir kaydı)."""
+    from . import islem
+    from .bulgular import _alanlari_sil
+    from .suzgec import suz
+
+    h = Harita.yukle(ayar)
+    kid = h.madde(kurulum).id
+    tm = _tur_kur(ayar, kid)
+    if tm.kutu == "?":
+        return f"{tm.kod} [?] onay turu zaten kişide bekliyor (yh sor bekleyen_sorular)"
+    if h.etkin(tm) in BITMIS:
+        return f"{tm.kod} onay turu kapalı; yeni konu için tur maddesi yeniden açılmalı"
+    if any(k.get("durum") == "soruldu" and k.get("tur") == tm.id for _, k in bekleyenler(ayar)) and tm.deger("karar"):
+        return cevapla(ayar, tm.id)
+    sira = [(a, k) for a, k in bekleyenler(ayar) if k.get("dugum") in ("", kid)]
+    if not sira:
+        v = zincir.oku(ayar)
+        zincir.yaz(ayar, v)  # kanıt dosyası var olsun
+        yol = (ayar.durum_dizini / zincir.DOSYA).relative_to(ayar.kok).as_posix()
+        islem._alan(ayar, tm.id, "bekleyen", "0")
+        try:
+            islem.bitti(ayar, tm.id, f"dosya: {yol} · kişi onayı bekleyen konu yok")
+        except YhHata as e:
+            return f"{tm.kod} onay turu: bekleyen kişi onayı yok; madde önceki adımlar bitince kapanır ({e})"
+        return f"{tm.kod} onay turu: bekleyen kişi onayı yok; kapandı, zincir kod kapısından sürer"
+    _alanlari_sil(ayar, tm.id, {"soru", "secenek", "oneri", "karar"})
+    jeton = _ETKIN.set(None)  # tur sorusunun kendisi ertelenmez
+    try:
+        suz(ayar, _metin(sira), tm.kod, list(SECENEKLER), SECENEKLER[0], tur="plan", konu="onay_turu", geri_donussuz=True)
+    finally:
+        _ETKIN.reset(jeton)
+    onaylar = _kayitlar(ayar)
+    nolar = numarala(sira)
+    for i, (a, _) in zip(nolar, sira, strict=True):
+        onaylar[a].update({"durum": "soruldu", "tur": tm.id, "no": i})
+    _kaydet(ayar, onaylar)
+    islem._alan(ayar, tm.id, "bekleyen", str(max(nolar)))
+    olay.yaz(ayar.durum_dizini, "onay_turu", id=tm.id, konu=max(nolar))
+    adlar = ", ".join(dict.fromkeys(KONU_ADI[k["konu"]] for _, k in sira))
+    return f'{tm.kod} [?] tek onay turu kişiye: {max(nolar)} konu ({adlar}) · cevap: yh cevap {tm.kod} "hepsi"'
+
+
+def ayristir(cevap: str, sayi: int) -> dict[int, str]:
+    """Tur cevabı → konu no → cevap. "hepsi" önerileri seçer ("" değer); "<no>: <cevap>" onu değiştirir."""
+    secim: dict[int, str] = {}
+    parcalar = [p for p in re.split(r"[;\n]+", cevap) if p.strip()]
+    hepsi = False
+    for p in parcalar:
+        n = NUMARA_RE.match(p)
+        if n:
+            no = int(n[1])
+            if not 1 <= no <= sayi:
+                raise YhHata(f"onay turu cevabında {no}. konu yok (1..{sayi})")
+            secim[no] = n[2]
+        elif sade(p).split()[:1] and sade(p).split()[0].strip(".,!") in HEPSI:
+            hepsi = True
+        else:
+            raise YhHata(f'onay turu cevabı anlaşılmadı: "{p.strip()}" (hepsi | hepsi; 2: <cevap> | 1: <cevap>; 3: <cevap>)')
+    if hepsi:
+        for no in range(1, sayi + 1):
+            secim.setdefault(no, "")
+    return secim
+
+
+def _uygula_konu(ayar: Ayar, k: dict[str, Any], cevap: str, kid: str) -> str:
+    from .bicim import alan_yaz, not_yaz
+    from .bilgi import karar_yaz
+    from .bulgular import _alanlari_sil
+    from .suzgec import _onay_mi
+
+    konu = k["konu"]
+    if konu == "taban":
+        if not _onay_mi(cevap):
+            k["onay"] = False
+            return f"taban komutları çalışmadı (kişi {kid}: {cevap})"
+        from . import taban
+
+        k["onay"] = True
+        v = taban.al(ayar, True)
+        yazildi = taban.sorunlar_yaz(ayar, v, k["dugum"]) if k.get("dugum") else None
+        return taban.metin(ayar, v, yazildi)
+    if konu == "sorgu":
+        return _sorgu_cevapla(ayar, str(k.get("hedef") or ""), cevap)
+    hedef = str(k.get("hedef") or "")
+    h = Harita.yukle(ayar)
+    m = h.maddeler.get(hedef)
+    if m is None:
+        raise YhHata(f"{KONU_ADI[konu]}: sorunun maddesi yok ({hedef})")
+    kk = karar_yaz(ayar, k["soru"], cevap, "madde", m.id, str(k.get("suz_konu") or ""), "kisi", k.get("secenekler") or [])
+    if m.deger("kisi") == ISARET:
+        _alanlari_sil(ayar, m.id, {"kisi"})
+    with olay.Kilit(ayar.durum_dizini):
+        mm = Harita.yukle(ayar).madde(m.id)
+        alan_yaz(mm.alan.satirlar, mm, "karar", kk.id)
+        not_yaz(mm.alan.yol, mm.alan.satirlar)
+    k["onay"] = _onay_mi(cevap)
+    dugum = str(k.get("dugum") or "")
+    if konu == "bulgular" and dugum:
+        from . import bulgular
+
+        return bulgular.onay(ayar, dugum)
+    if konu == "ayikla" and dugum:
+        from . import ayikla
+
+        return ayikla.onay(ayar, dugum)
+    return f"{KONU_ADI[konu]}: {cevap} ({kk.id})"
+
+
+def _sorgu_cevapla(ayar: Ayar, no: str, cevap: str) -> str:
+    """Sorgu anlam bulgusu (MOT-BAS-26d): cevap `yh sorgula uygula --cevap` yoluyla karar olur, bulgu kapanır."""
+    from . import sorgu, sorgu_uygula
+
+    if cevap.strip().lower() in ("hayır", "hayir", "hiçbiri", "hicbiri"):
+        cevap = "koru"  # karar yazılır, düzeltme maddesi açılmaz
+    veri = sorgu.oku(ayar)
+    bul = veri.setdefault("bulgular", [])
+    if not any(sorgu_uygula.bulgu_no(b) == no and b.get("durum") is not None for b in bul):
+        sonuc = sorgu_uygula.cevapla(ayar, Harita.yukle(ayar), bul, no, cevap)
+    else:
+        sonuc = f"{no}: zaten cevaplı"
+    veri["sorular"] = [s for s in veri.get("sorular", []) if s.get("no") != no]
+    sorgu.yaz(ayar, veri)
+    return f"sorgu {sonuc}"
+
+
+def cevapla(ayar: Ayar, tur: str) -> str:
+    """Tur maddesinin cevabını konulara dağıtır; kalan yoksa tur maddesi kapanır, zincir kod kapısından sürer."""
+    from . import islem
+    from .bilgi import kararlar_bul
+
+    h = Harita.yukle(ayar)
+    tm = h.madde(tur)
+    kid = str(tm.deger("karar") or "")
+    if not kid:
+        raise YhHata(f"{tm.kod}: onay turu cevabı yok (yh cevap {tm.kod} \"hepsi\")")
+    metin = kararlar_bul(ayar, kid).cevap
+    onaylar = _kayitlar(ayar)
+    sira = sorted(
+        ((a, k) for a, k in onaylar.items() if k.get("durum") == "soruldu" and k.get("tur") == tm.id), key=lambda x: x[1]["no"]
+    )
+    secim = ayristir(metin, max((int(k["no"]) for _, k in sira), default=0))
+    islem._alan(ayar, tm.id, "bekleyen", "0")  # uygularken kod kapısı karar maddelerini kapatabilsin
+    ozet: dict[str, list[str]] = {}
+    toplam = len({int(k["no"]) for _, k in sira})
+    kalanlar: set[int] = set()
+    hatalar: list[str] = []
+    for _, k in sira:
+        no = int(k["no"])
+        if no not in secim:
+            k["durum"] = "bekliyor"
+            kalanlar.add(no)
+            continue
+        cevap = secim[no] or k.get("oneri") or (k.get("secenekler") or [""])[0]
+        if not cevap:
+            k["durum"] = "bekliyor"
+            kalanlar.add(no)
+            hatalar.append(f"{no}. öneri yok, cevap yazın")
+            continue
+        try:
+            sonuc = _uygula_konu(ayar, k, cevap, kid)
+        except YhHata as e:
+            k["durum"] = "bekliyor"
+            kalanlar.add(no)
+            hatalar.append(f"{no}. {e}")
+            continue
+        k.update({"durum": "cevaplandi", "cevap": cevap, "karar": kid})
+        if k.get("adim"):
+            ozet.setdefault(k["adim"], []).append(sonuc.strip().splitlines()[0] if sonuc.strip() else cevap)
+    _kaydet(ayar, onaylar)
+    for adim, satirlar in ozet.items():
+        if not any(x.get("adim") == adim and x.get("durum") != "cevaplandi" for x in onaylar.values()):
+            zincir.kaydet(ayar, adim, f"onay turu {kid}", "\n".join(satirlar))
+    kalan = len(kalanlar)
+    olay.yaz(ayar.durum_dizini, "onay_turu_cevap", id=tm.id, karar=kid, uygulanan=toplam - kalan, kalan=kalan)
+    if kalan:
+        islem._alan(ayar, tm.id, "bekleyen", str(kalan))
+        ek = f" · {'; '.join(hatalar)}" if hatalar else ""
+        return f"{tm.kod} onay turu: {toplam - kalan} konu uygulandı, {kalan} kaldı (yeniden: yh yarim tur){ek}"
+    try:
+        islem.bitti(ayar, tm.id, f"kişi: {kid} · onay turu {toplam} konu uygulandı")
+    except YhHata as e:  # önceki hat adımı açık: konular uygulandı, kapı açık; tur maddesi sırası gelince kapanır
+        return f"{tm.kod} onay turu: {toplam} konu uygulandı, kod kapısı açık; madde sonra kapanır ({e})"
+    return f"{tm.kod} onay turu kapandı ({kid}): {toplam} konu uygulandı · zincir kod kapısından sürer"
+
+
+def taban_adimi(ayar: Ayar, yeniden: bool, uygula_: bool, dugum: str | None, alan: str | None) -> str:
+    """Zincirde taban: komutlar kişi onayı olmadan çalışmaz; onay yoksa onay turuna ertelenir, zincir sürer."""
+    from . import taban
+
+    v = taban.oku(ayar)
+    komut = taban.komutlar(ayar)
+    if (v.get("sonuc") and not yeniden) or onayli(ayar, "taban") or not komut:
+        return taban.calistir(ayar, True, yeniden, uygula_, dugum, alan)
+    liste = " · ".join(f"{ad}: {k}" for ad, k in komut.items())
+    ertele(ayar, "taban", f"Taban komutları projede bir kez çalışsın mı? {liste}", ["evet", "hayır"], "evet", dugum=dugum or "")
+    return f"taban: {len(komut)} komut kişi onayına ertelendi (çalışmadı); onay turunda sorulur, öteki adımlar sürer"

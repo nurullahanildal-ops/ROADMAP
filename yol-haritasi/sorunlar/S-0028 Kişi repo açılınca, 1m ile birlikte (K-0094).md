@@ -3,8 +3,9 @@ tur: sorun
 id: S-0028
 madde: yay-her-1n
 sorun_turu: karar
-durum: acik
+durum: kapali
 tarih: 2026-11-28
+kapanis: 2026-11-28
 ---
 # S-0028 Kişi: repo açılınca, 1m ile birlikte (K-0094)
 

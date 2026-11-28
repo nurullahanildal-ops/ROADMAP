@@ -53,18 +53,44 @@ def oncelik(ayar: Ayar, kimlik: str, deger: str, neden: str) -> None:
 
 AYARLANABILIR = frozenset(
     {"kabul", "boyut", "efor", "oncelik", "dosyalar", "dogrulama", "kaynak", "not", "kisi", "onay", "kilometre"}
+    | {"secenek", "oneri"}
 )
 
 
+def secenek_ayristir(deger: str) -> list[str]:
+    """`A | B | C` → 2-3 seçenek (öneri ilkte); az / çok ya da yinelenen seçenek hatadır."""
+    sec = [x.strip() for x in deger.split("|") if x.strip()]
+    if not 2 <= len(sec) <= 3:
+        raise YhHata('secenek: 2-3 seçenek, " | " ile ayrılmış, öneri ilkte')
+    if len({x.casefold() for x in sec}) != len(sec):
+        raise YhHata("secenek: aynı seçenek iki kez")
+    return sec
+
+
 def ayarla(ayar: Ayar, kimlik: str, ad: str, deger: str, neden: str) -> None:
-    """Küçük: madde alanını yazar (tek değerli alan değişir); `kisi` / `onay` kişi kararıdır, günlükte nedeniyle görünür."""
+    """Küçük: madde alanını yazar (tek değerli alan değişir); `kisi` / `onay` kişi kararıdır, günlükte nedeniyle görünür.
+    `secenek "A | B | C"` soru seçeneklerinin hepsini değiştirir, `oneri` ilk seçenek olur."""
     if ad not in AYARLANABILIR:
         raise YhHata(f"alan {' | '.join(sorted(AYARLANABILIR))}")
     if not neden.strip():
         raise YhHata("--neden gerekli (günlüğe yazılır)")
+    sec = secenek_ayristir(deger) if ad == "secenek" else []
     with olay.Kilit(ayar.durum_dizini):
         m = Harita.yukle(ayar).madde(kimlik)
-        alan_yaz(m.alan.satirlar, m, ad, deger)
+        if sec:
+            for i in sorted(m.alan_satirlari, reverse=True):
+                a = ALAN_SATIRI_RE.match(m.alan.satirlar[i])
+                if a and a["ad"].lower() == "secenek":
+                    del m.alan.satirlar[i]
+            not_yaz(m.alan.yol, m.alan.satirlar)
+            for x in sec:
+                m = Harita.yukle(ayar).madde(kimlik)
+                alan_yaz(m.alan.satirlar, m, "secenek", x, coklu=True)
+                not_yaz(m.alan.yol, m.alan.satirlar)
+            m = Harita.yukle(ayar).madde(kimlik)
+            alan_yaz(m.alan.satirlar, m, "oneri", sec[0])
+        else:
+            alan_yaz(m.alan.satirlar, m, ad, deger)
         not_yaz(m.alan.yol, m.alan.satirlar)
         olay.yaz(ayar.durum_dizini, "yeniden_kucuk", id=m.id, islem=f"ayarla:{ad}", deger=deger, neden=neden.strip())
 

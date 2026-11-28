@@ -1,8 +1,7 @@
-"""Sunum verisi (MOT-GOR-5c): `_durum/agac.json` içindeki `sunum` anahtarı.
+"""Sunum verisi (MOT-GOR-5c): soy ağacı canvas'ı ve devir kartı için ilerleme verisi.
 
 ana dal > alan > madde, durum, ilerleme, kilometre durağı, sade satır, bağımlılık, şu anki madde.
 Yüzde kuralı devir kartıyla aynı: yaprak, iptal değil, havuzda değil; biten = `[x]`.
-Eski anahtarlar (`dugumler`, `cizgiler`) cizim.agac_json'da olduğu gibi kalır; bu yalnız ekler.
 """
 
 from __future__ import annotations

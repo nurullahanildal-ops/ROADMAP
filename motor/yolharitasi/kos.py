@@ -545,7 +545,9 @@ def paket(ayar: Ayar, h: Harita, m: Madde, oturum: str = "") -> str:
 
 
 TABAN_DOSYASI = "kos_taban.json"
-DENETIM_DISI = (".obsidian/", ".vscode/", "__pycache__/", ".git/", ".yolharitasi/", "kos_canli.json")
+ADIM_NOTU = "CANLI.md"  # Obsidian'da açık durur: yürüyen maddenin adımları (kod yazar, model okumaz: token yok)
+ADIM_SINIRI = 60  # not küçük kalsın: son N adım
+DENETIM_DISI = (".obsidian/", ".vscode/", "__pycache__/", ".git/", ".yolharitasi/", "kos_canli.json", ADIM_NOTU)
 
 
 def _anlik(ayar: Ayar) -> dict[str, str] | None:
@@ -650,6 +652,8 @@ def canli_madde(ayar: Ayar, m: Madde, model: str, efor: str, yer: str, saat: Cal
     onceki = v.get("madde")
     simdi = saat()
     ayni = isinstance(onceki, dict) and onceki.get("id") == m.id
+    if not ayni:
+        _adim_notu_ac(ayar, m, model, yer, simdi)
     v["madde"] = {
         "id": m.id,
         "kod": m.kod,
@@ -659,8 +663,43 @@ def canli_madde(ayar: Ayar, m: Madde, model: str, efor: str, yer: str, saat: Cal
         "hesap": hesap_etiketi(),
         "oturum": os.environ.get("CLAUDE_CODE_SESSION_ID", ""),
         "baslangic": onceki.get("baslangic", simdi) if ayni and isinstance(onceki, dict) else simdi,
+        "adim": int(onceki.get("adim") or 0) if ayni and isinstance(onceki, dict) else 0,
     }
     _canli_kaydet(ayar, v, simdi)
+
+
+def adim_notu_yolu(ayar: Ayar) -> Path:
+    return ayar.durum_dizini / ADIM_NOTU
+
+
+_ADIM_BASI = "## Adımlar\n\n"
+
+
+def _saat(t: float) -> str:
+    return time.strftime("%H:%M:%S", time.localtime(t))
+
+
+def _adim_notu_ac(ayar: Ayar, m: Madde, model: str, yer: str, simdi: float) -> None:
+    """Yeni madde: not baştan yazılır (yalnız o madde)."""
+    bas = f"# Şimdi yürüyen: {m.kod}\n\n{m.baslik}\n\n{yer} · {model} · başladı {_saat(simdi)}\n\n{_ADIM_BASI}"
+    with contextlib.suppress(OSError):
+        adim_notu_yolu(ayar).write_text(bas, encoding="utf-8", newline="\n")
+
+
+def _adim_notu_ekle(ayar: Ayar, satir: str) -> None:
+    """Nota bir adım satırı; son `ADIM_SINIRI` adım kalır (başlık korunur)."""
+    yol = adim_notu_yolu(ayar)
+    try:
+        eski = yol.read_text(encoding="utf-8")
+    except OSError:
+        return  # madde başlamadan adım yok
+    bas, ayrac, govde = eski.partition(_ADIM_BASI)
+    satirlar = [s for s in govde.splitlines() if s.strip()] + [satir]
+    satirlar = [s for s in satirlar if not s.startswith("- … ")]
+    if len(satirlar) > ADIM_SINIRI:
+        satirlar = ["- … eski adımlar atıldı", *satirlar[-ADIM_SINIRI:]]
+    with contextlib.suppress(OSError):
+        yol.write_text(bas + (ayrac or _ADIM_BASI) + "\n".join(satirlar) + "\n", encoding="utf-8", newline="\n")
 
 
 def canli_temizle(ayar: Ayar, saat: Callable[[], float] = time.time) -> None:
@@ -728,12 +767,16 @@ def canli_yer(ayar: Ayar, yer: str, saat: Callable[[], float] = time.time) -> No
         _canli_kaydet(ayar, v, saat())
 
 
-def canli_arac(ayar: Ayar, arac: str, saat: Callable[[], float] = time.time) -> None:
-    """Sürücü: alt oturumun son aracı + zamanı (stream-json `tool_use`)."""
+def canli_arac(ayar: Ayar, arac: str, saat: Callable[[], float] = time.time, ayrinti: str = "") -> None:
+    """Sürücü: alt oturumun son aracı + zamanı (stream-json `tool_use`); maddenin adım sayısı artar, adım notuna satır."""
     v = canli_oku(ayar)
     simdi = saat()
     s = v.get("surucu")
-    v["surucu"] = {**(s if isinstance(s, dict) else {"pid": os.getpid()}), "arac": arac, "arac_zaman": simdi}
+    v["surucu"] = {**(s if isinstance(s, dict) else {"pid": os.getpid()}), "arac": arac, "arac_zaman": simdi, "ayrinti": ayrinti}
+    m = v.get("madde")
+    if isinstance(m, dict) and not m.get("kapandi"):
+        m["adim"] = int(m.get("adim") or 0) + 1
+        _adim_notu_ekle(ayar, f"- {_saat(simdi)} **{arac}**" + (f" · {ayrinti}" if ayrinti else ""))
     _canli_kaydet(ayar, v, simdi)
 
 
@@ -858,7 +901,7 @@ def askiya_al(ayar: Ayar) -> list[str]:
     madde yeniden sorulmaz. Dönüş: askıya alınan kodlar."""
     from . import islem
     from .sira import bekleme_nedeni, kapi
-    from .suzgec import KAPI_SORUSU
+    from .suzgec import eksik_doldur, kapi_sorusu, soru_alanlari_yaz
 
     h = Harita.yukle(ayar)
     adaylar = []  # yürüyen `[/]` madde aday olamaz (kutu " " şart): askıya yalnız o korunur, öbürleri alınır
@@ -871,14 +914,11 @@ def askiya_al(ayar: Ayar) -> list[str]:
     kodlar = []
     for kimlik, neden in adaylar:
         m = Harita.yukle(ayar).madde(kimlik)
-        islem.sorun(
-            ayar,
-            kimlik,
-            f"{m.kod} kişi onayı bekliyor ({neden}); {KAPI_SORUSU}",
-            "karar",
-            belirti=f"gözetimsiz koşu {neden} nedeniyle atladı",
-        )
+        soru, secenek, oneri = kapi_sorusu(m, neden)
+        islem.sorun(ayar, kimlik, soru, "karar", belirti=f"gözetimsiz koşu {neden} nedeniyle atladı")
+        soru_alanlari_yaz(ayar, kimlik, "", secenek, oneri)
         kodlar.append(m.kod)
+    eksik_doldur(ayar)
     if kodlar:
         from . import olay
 
@@ -1263,7 +1303,9 @@ SOZLESME = (
     "- Giriş: paket. Bütün planı okuma; gerekirse yalnız `yh goster <ID>` / `yh kaynak <ID>`.\n"
     '- İş: maddeyi yap, testini yaz / çalıştır, kanıtla kapat: `yh bitti <ID> --kanit "…"`. Kanıt uydurulmaz.\n'
     "- Yasak: commit, push, ağ, paket kurulumu, korunan yollar, maddenin dosyaları dışına yazma, başka ajan başlatma, "
-    "kişiye soru (gerekirse `yh sor --kisiye … --dugum <ID>` ve dur).\n"
+    'kişiye soru (gerekirse `yh sor --kisiye "<soru>" --dugum <ID> --secenek "<A>" --secenek "<B>" [--secenek "<C>"] '
+    '--oneri "<A>"` ve dur; seçenekler bu sorunun gerçek cevapları, kalıp "Şimdi yap / Bekle" değil; kişi kendi '
+    "cevabını ayrıca yazabilir).\n"
     '- Yeni iş: `yh ekle <alan> "başlık" --bulundu <ID> --sade "<düz cümle>"`.\n'
     "- Okuma: fikir / alan notu cat edilmez (`yh goster`); önce `grep -n`, sonra en çok 60 satır `sed`; "
     "300 satırdan büyük dosya bütün okunmaz; test çıktısı `-q | tail -20`.\n"
@@ -1375,8 +1417,8 @@ def claude_calistir(ayar: Ayar, istem: str, model: str, efor: str) -> tuple[int,
     assert p.stdout is not None
     for satir in p.stdout:  # canlı: her araç çağrısı kos_canli.json'a
         satirlar.append(satir)
-        if arac := _satir_araci(satir):
-            canli_arac(ayar, arac)
+        for arac, ayrinti in _satir_adimlari(satir):
+            canli_arac(ayar, arac, ayrinti=ayrinti)
     p.stdout.close()
     rc = p.wait()
     sayac.cancel()
@@ -1387,18 +1429,41 @@ def claude_calistir(ayar: Ayar, istem: str, model: str, efor: str) -> tuple[int,
 
 def _satir_araci(satir: str) -> str | None:
     """stream-json `assistant` olayındaki son `tool_use` adı; başka satır None."""
+    adimlar = _satir_adimlari(satir)
+    return adimlar[-1][0] if adimlar else None
+
+
+def _arac_ayrintisi(girdi: object) -> str:
+    """Aracın ne yaptığı, tek kısa parça: Bash açıklaması, dosya adı, arama deseni ya da komutun başı (≤ 80)."""
+    if not isinstance(girdi, dict):
+        return ""
+    for anahtar in ("description", "file_path", "pattern", "path", "command", "prompt"):
+        d = girdi.get(anahtar)
+        if isinstance(d, str) and d.strip():
+            d = d.strip().splitlines()[0]
+            if anahtar in ("file_path", "path"):
+                d = d.replace("\\", "/").rsplit("/", 1)[-1] or d
+            return d if len(d) <= 80 else d[:79] + "…"
+    return ""
+
+
+def _satir_adimlari(satir: str) -> list[tuple[str, str]]:
+    """stream-json `assistant` olayındaki her `tool_use`: (ad, kısa ayrıntı); başka satır boş liste."""
     t = satir.strip()
     if not t.startswith("{") or '"tool_use"' not in t:
-        return None
+        return []
     try:
         o = json.loads(t)
     except ValueError:
-        return None
+        return []
     icerik = o.get("message", {}).get("content") if isinstance(o, dict) and o.get("type") == "assistant" else None
     if not isinstance(icerik, list):
-        return None
-    adlar = [str(c.get("name")) for c in icerik if isinstance(c, dict) and c.get("type") == "tool_use" and c.get("name")]
-    return adlar[-1] if adlar else None
+        return []
+    return [
+        (str(c["name"]), _arac_ayrintisi(c.get("input")))
+        for c in icerik
+        if isinstance(c, dict) and c.get("type") == "tool_use" and c.get("name")
+    ]
 
 
 def _sonuc_metni(cikti: str) -> str:

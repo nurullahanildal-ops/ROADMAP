@@ -1,0 +1,100 @@
+---
+tur: alan
+kategori: "[[Motor]]"
+kod: MOT-HRT
+---
+# Harita (7. parça)
+
+- [x] **15c** Panelden cevap uçtan uca: düğme, eklenti, yh cevap / ayarla, madde sıraya döner, panel yenilenir; hata kişiye görünür [id:: mot-hrt-15c] [dependsOn:: mot-hrt-16b] ^mot-hrt-15c
+  - ust:: mot-hrt-15
+  - kabul:: sahte vscode ile node testi: seçenek düğmesi ve serbest cevap doğru yh komutunu çalıştırır, madde [?] dan [ ] olur, karar notu yazılır, hata mesajı panele döner; kişinin VS Code'da son denemesi
+  - boyut:: S
+  - efor:: sonnet-medium
+  - oncelik:: P0
+  - dosyalar:: eklenti/yh-harita/extension.js, tests/test_harita_cevap.py
+  - sade:: Haritadaki cevap gerçekten işler ve iş sıraya döner
+  - kanit:: test 9/9 tests/test_harita_cevap.py (sahte vscode: düğme ve serbest cevap yh cevap/ayarla komutu, [?]->[ ], karar notu, hata ve başarı panele döner, başarıda panel yenilenir); test 814/814 tüm takım; ruff, mypy temiz; dosya: tests/test_harita_cevap.py; dosya: eklenti/yh-harita/extension.js; VS Code'da elle son deneme kişide
+- [x] **16c** Görsel tema maket renkleri: koyu tema, kart başlık simgeleri, durum renkleri; VS Code teması değişkenleriyle, açık temada da okunur [id:: mot-hrt-16c] [dependsOn:: mot-hrt-15c] ^mot-hrt-16c
+  - ust:: mot-hrt-16
+  - kabul:: maket: yol-haritasi/maket/pano-1.png, pano-2.png (3B ada resmi hariç); koyu tema varsayılan VS Code koyu temada; simgeler satır içi SVG (dış kaynak yok, CSP); açık tema kontrastı yeterli; test
+  - boyut:: S
+  - efor:: sonnet-medium
+  - oncelik:: P0
+  - dosyalar:: harita/harita.html, harita/kokpit.js, tests/test_harita_kokpit.py
+  - sade:: Harita maketteki renk ve görünüme kavuşur
+  - kanit:: test 816/816; dosya: harita/harita.html, harita/kokpit.js, tests/test_harita_kokpit.py; ruff temiz; durum renkleri --yh-ok/uyar/soru/hata VS Code değişkenli (koyu+açık yedek), 9 kart simgesi satır içi SVG; ekran görüntüsü karşılaştırması yapılmadı
+- [x] **16d** Kart içerikleri temiz: gece raporu ham markdown yerine özet satırı, kararlar kısa (kod + soru + durum rozeti), hatalar sayı + ilk 3 + Detaylar, sorunlar kısa [id:: mot-hrt-16d] [dependsOn:: mot-hrt-16c] ^mot-hrt-16d
+  - ust:: mot-hrt-16
+  - kabul:: maket: yol-haritasi/maket/pano-1.png, pano-2.png (3B ada resmi hariç); gece raporunda '#' ve '- ' ham satır yok ('Bu gece: N bitti · N kapanmadı · N soru', dal, commit); karar satırı ≤ 60 karakter + Kabul / Beklemede rozeti; hiçbir kart iç kaydırmasız taşmaz; test
+  - boyut:: S
+  - efor:: sonnet-medium
+  - oncelik:: P0
+  - dosyalar:: harita/kokpit.js, motor/yolharitasi/haritaveri.py, tests/test_harita_kokpit.py
+  - sade:: Kartlar kısa ve okunur özet gösterir
+  - kanit:: test 818/818; ruff, mypy temiz; dosya: harita/kokpit.js, motor/yolharitasi/haritaveri.py, tests/test_harita_kokpit.py
+- [x] **15d** Sohbette Claude'un sorduğu sorular haritaya düşer; haritadan gelen cevap sonraki istemde Claude'a iletilir [id:: mot-hrt-15d] [dependsOn:: mot-hrt-16d] ^mot-hrt-15d
+  - ust:: mot-hrt-15
+  - kabul:: yh skill kuralı: Claude kişiye karar sorusu sorunca yh sor --kisiye (seçenek + öneri) ile kaydeder; haritadan cevaplanınca UserPromptSubmit / SessionStart kancası 'haritadan cevap: …' bağlamı verir, bir kez; test
+  - boyut:: M
+  - efor:: sonnet-medium
+  - oncelik:: P0
+  - dosyalar:: skills/yh/SKILL.md, hooks/yh_kanca.py, motor/yolharitasi/kanca.py, tests/test_kanca_cevap.py
+  - sade:: Sohbette sorulan soruyu haritadan cevaplayınca Claude cevabı görür
+  - kanit:: test 824/824; ruff, mypy temiz; tests/test_kanca_cevap.py 6 test; dosya: motor/yolharitasi/kanca.py, skills/yh/SKILL.md
+- [x] **16e** Ekran görüntüsü denetimi: tarayıcıyla 1600x1000 ve 1280x800 görüntü, kart taşma ve metro ilk ekranda ölçümü [id:: mot-hrt-16e] [dependsOn:: mot-hrt-15d] ^mot-hrt-16e
+  - ust:: mot-hrt-16
+  - kabul:: playwright varsa görüntü _durum/ekran/ altına; ölçüm: altı kart aynı satırda ve eşit yükseklikte, metro ilk ekranda görünür, yatay kaydırma yok; playwright yoksa test atlanır; görüntüler kişiye gösterilir
+  - boyut:: S
+  - efor:: sonnet-medium
+  - oncelik:: P0
+  - dosyalar:: tests/test_harita_ekran.py
+  - sade:: Yeni harita ekranda ölçülerek denenir
+  - kanit:: test 1/1 tests/test_harita_ekran.py; görüntü yol-haritasi/_durum/ekran/harita_1600x1000.png ve harita_1280x800.png; ölçüm: 1600 altı kart aynı satır, eşit yükseklik, kart taşma 0, yatay kaydırma 0, metro ilk ekranda (1600x1000 ve 1280x800)
+- [ ] **16f** Kişinin son bakışı: yeni haritayı VS Code'da açıp bir soruyu haritadan cevaplar [id:: mot-hrt-16f] [dependsOn:: mot-hrt-16e] ^mot-hrt-16f
+  - ust:: mot-hrt-16
+  - kabul:: kişi panelde maket düzenini onaylar ve bir soruyu haritadan cevaplar
+  - boyut:: S
+  - efor:: sonnet-medium
+  - kisi:: onay
+  - sade:: Son bakışı kişi yapar ve haritadan bir soruyu kendisi cevaplar
+  - soru:: Son bakış: VS Code'da harita panelini aç (ya da yol-haritasi/_durum/Harita.html). Düzen maketle uyuşuyor mu? Haritadan bak ve yaz: sıradaki iş ne, kaç soru bekliyor?
+  - sorun:: S-0031
+  - secenek:: Şimdi yap
+  - secenek:: Bekle, sonra sor
+  - secenek:: Hayır, iptal
+  - oneri:: Düzen tamam, cevabı yazdım
+  - karar:: K-0114
+  - onay:: kişi 2026-11-28: Şimdi yap (panelden, 2026-11-28) (K-0110)
+  - secenek:: Düzen tamam, cevabı yazdım
+  - secenek:: Düzende sorun var
+- [ ] **19** Not okuyucu panel içinde: not gövdesi, bağ gezintisi, geri bağlantı (F-0019) [id:: mot-hrt-19] ^mot-hrt-19
+  - kaynak:: [[F-0019 Obsidian rahatlığı harita paneline; Obsidian kalkar]]
+  - efor:: sonnet-medium
+  - [x] **19a** Eklenti not isteği: yol doğrulama (yalnız yol-haritasi/ ve ek kasalar), ön bilgi atılır, alanlar sadeleşir; kokpit.js küçük md çizici; node sınaması (test) [id:: mot-hrt-19a] ^mot-hrt-19a
+    - kaynak:: [[F-0019 Obsidian rahatlığı harita paneline; Obsidian kalkar]]
+    - efor:: sonnet-medium
+    - kanit:: test 833/833; tests/test_eklenti_not.py 4 test; ruff ve mypy temiz; extension.js notYolu/notSadelestir/notOku, kokpit.js mdCiz
+  - [ ] **19b** Bağ çözümü: [[ad]], [[ad#bölüm]], [[ad|takma]] dosya adıyla; tıklayınca panelde açılır; Geri / İleri; çözülmeyen soluk (test) [id:: mot-hrt-19b] [dependsOn:: mot-hrt-19a] ^mot-hrt-19b
+    - kaynak:: [[F-0019 Obsidian rahatlığı harita paneline; Obsidian kalkar]]
+    - efor:: sonnet-medium
+  - [ ] **19c** Geri bağlantılar: bu nota bağlanan notlar; önbellek, dosya değişince düşer (test) [id:: mot-hrt-19c] [dependsOn:: mot-hrt-19a] ^mot-hrt-19c
+    - kaynak:: [[F-0019 Obsidian rahatlığı harita paneline; Obsidian kalkar]]
+    - efor:: sonnet-medium
+  - [x] **19d** Okuyucuda Editörde aç düğmesi; madde ayrıntısındaki karar / sorun / ders okuyucuda açılır (test) [id:: mot-hrt-19d] [dependsOn:: mot-hrt-19a] ^mot-hrt-19d
+    - kaynak:: [[F-0019 Obsidian rahatlığı harita paneline; Obsidian kalkar]]
+    - efor:: sonnet-medium
+    - kanit:: test 838/838; tests/test_eklenti_okuyucu.py 5 test; ruff ve mypy temiz; kokpit.js okuyucuHtml + oku, harita.html okuyucu paneli, extension.js okuyucuYolu/editorde
+- [x] **20** Notlarda arama panelde [id:: mot-hrt-20] ^mot-hrt-20
+  - kaynak:: [[F-0019 Obsidian rahatlığı harita paneline; Obsidian kalkar]]
+  - efor:: sonnet-medium
+  - [x] **20a** Arama kutusu not adı ve gövdede de arar, en çok 50 sonuç, okuyucuda açılır (test) [id:: mot-hrt-20a] [dependsOn:: mot-hrt-19a] ^mot-hrt-20a
+    - kaynak:: [[F-0019 Obsidian rahatlığı harita paneline; Obsidian kalkar]]
+    - efor:: sonnet-medium
+    - kanit:: test 842/842; tests/test_eklenti_ara.py 4 test; ruff ve mypy temiz; dosya: eklenti/yh-harita/extension.js, harita/kokpit.js, harita/harita.html
+- [x] **21** Canlı adımlar panelde [id:: mot-hrt-21] ^mot-hrt-21
+  - kaynak:: [[F-0019 Obsidian rahatlığı harita paneline; Obsidian kalkar]]
+  - efor:: sonnet-medium
+  - [x] **21a** Hapa tıklayınca CANLI.md son adımlar çekmecesi; dosya izlenir, canlı yenilenir (test) [id:: mot-hrt-21a] [dependsOn:: mot-hrt-19a] ^mot-hrt-21a
+    - kaynak:: [[F-0019 Obsidian rahatlığı harita paneline; Obsidian kalkar]]
+    - efor:: sonnet-medium
+    - kanit:: test 844/844 yeşil; ruff temiz; tests/test_harita_canlimd.py: hap tıklaması CANLI.md okur, izleyici tetiklenince yeni içerik gelir

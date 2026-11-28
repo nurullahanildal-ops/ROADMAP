@@ -21,6 +21,36 @@ const BILGI = jsonOku(path.join(__dirname, "kaynak.json")) || {};
 const KAYNAK = ilkVar([path.join(__dirname, "harita"), path.join(DEPO, "harita")]);
 const MOTOR = ilkVar([path.join(DEPO, "motor"), BILGI.motor, path.join(require("os").homedir(), ".yol-haritasi", "motor")]);
 
+// MOT-HRT-18: kurulu eklenti depodaki panel dosyalarından eskiyse söyler. Özet vsix.py'deki ozet() ile aynı:
+// "e/" eklenti + "h/" harita dosyaları, yola göre sıralı, sha256(yol \0 bayt \0).
+function dosyalar(dir, onek, cikti) {
+  let l = [];
+  try { l = fs.readdirSync(dir, { withFileTypes: true }); } catch (e) { return cikti; }
+  l.forEach((d) => {
+    const y = path.join(dir, d.name);
+    if (d.isDirectory()) dosyalar(y, onek + d.name + "/", cikti);
+    else if (d.isFile()) cikti.push([onek + d.name, y]);
+  });
+  return cikti;
+}
+function ozet(eklentiDizin, haritaDizin) {
+  const h = require("crypto").createHash("sha256");
+  const tum = dosyalar(eklentiDizin, "e/", []).concat(dosyalar(haritaDizin, "h/", []));
+  tum.sort((x, y) => (x[0] < y[0] ? -1 : x[0] > y[0] ? 1 : 0));
+  tum.forEach(([ad, f]) => { h.update(Buffer.from(ad, "utf8")); h.update(Buffer.from([0])); h.update(fs.readFileSync(f)); h.update(Buffer.from([0])); });
+  return h.digest("hex");
+}
+// Kurulu pakette kaynak.json'da ozet + depo vardır; depodaki özet farklıysa "eski". Depoya erişilemezse sessiz (null).
+function eskiMi(bilgi) {
+  if (!bilgi || !bilgi.ozet || !bilgi.depo) return null;
+  const e = path.join(bilgi.depo, "eklenti", "yh-harita");
+  if (!fs.existsSync(path.join(e, "package.json"))) return null;
+  try { return ozet(e, path.join(bilgi.depo, "harita")) !== bilgi.ozet; } catch (x) { return null; }
+}
+function yenileKomutu(depo) {
+  return ["-3.12", "-m", "yolharitasi", "--kok", depo, "kur", "--vsix", "--onay"];
+}
+
 function canliKod(kok, simdi) { // simdi: saniye (epoch); 10 dk güncellenmeyen kayıt bayat
 
   const c = jsonOku(path.join(kok, ...DURUM, "kos_canli.json"));
@@ -28,6 +58,45 @@ function canliKod(kok, simdi) { // simdi: saniye (epoch); 10 dk güncellenmeyen 
   const t = Number(c.guncelleme);
   if (t && simdi - t > 600) return "";
   return c.madde.kod || "";
+}
+
+// Canlı ajan (MOT-HRT-28c): kos_canli.json + CANLI.md -> kokpit bandı. harita.json yalnız durum değişince yenilenir;
+// ajanın adımları buradan gelir. Sürücü pid'i yaşamıyorsa, madde kapandıysa ya da kayıt bayatsa canlı değil.
+function pidYasiyor(pid) {
+  if (!pid) return false;
+  try { process.kill(pid, 0); return true; } catch (e) { return e.code === "EPERM"; }
+}
+const ADIM_RE = /^- (\d\d:\d\d:\d\d) \*\*([^*]+)\*\*(?: · (.*))?$/;
+function canliDurum(kok, simdi, yasiyor) {
+  yasiyor = yasiyor || pidYasiyor;
+  const c = jsonOku(path.join(kok, ...DURUM, "kos_canli.json")) || {};
+  const s = c.surucu && typeof c.surucu === "object" ? c.surucu : null;
+  const m = c.madde && typeof c.madde === "object" ? c.madde : null;
+  const t = Number(c.guncelleme) || 0;
+  const surucu = !!(s && yasiyor(Number(s.pid)));
+  const taze = t && simdi - t <= (s ? 3600 : 600); // sohbet içi madde (sürücüsüz) 10 dk sessizse bayat
+  const canli = !!(m && !m.kapandi && taze && (s ? surucu : true));
+  let md = "";
+  try { md = fs.readFileSync(path.join(kok, ...DURUM, "CANLI.md"), "utf8"); } catch (e) { md = ""; }
+  const sat = md.split(/\r?\n/);
+  const bas = /^# Şimdi yürüyen: (\S+)/.exec(sat[0] || "");
+  const adimlar = [];
+  sat.forEach((l) => { const x = ADIM_RE.exec(l); if (x) adimlar.push({ saat: x[1], arac: x[2], ayrinti: x[3] || "" }); });
+  return {
+    canli,
+    surucu,
+    kip: (s && s.kip) || "",
+    kod: (m && m.kod) || (bas ? bas[1] : ""),
+    baslik: bas ? (sat[2] || "").trim() : "",
+    model: (m && m.model) || "",
+    efor: (m && m.efor) || "",
+    yer: (m && m.yer) || "",
+    baslangic: (m && Number(m.baslangic)) || 0,
+    adim: m && m.adim != null ? Number(m.adim) || 0 : adimlar.length,
+    son: s && s.arac ? s.arac + (s.ayrinti ? " · " + s.ayrinti : "") : "",
+    adimlar: adimlar.slice(-8),
+    guncelleme: t,
+  };
 }
 
 function mdler(dir, cikti) {
@@ -38,6 +107,96 @@ function mdler(dir, cikti) {
     if (d.isDirectory()) { if (d.name !== "_durum") mdler(y, cikti); } else if (d.name.endsWith(".md")) cikti.push(y);
   });
   return cikti;
+}
+
+// Not isteği (MOT-HRT-19a): panel yol ister, eklenti yalnız <kök>/yol-haritasi/ ve ek kasalar içindeki .md'yi okur.
+// Yol doğrulama: göreli ya da mutlak; gerçek yol (symlink çözülür) izinli kökün içinde değilse null.
+function notYolu(kok, istek, ekKasalar) {
+  const r = String(istek || "");
+  if (!r || r.indexOf("\0") >= 0 || !/\.md$/i.test(r)) return null;
+  const kokler = [path.join(kok, "yol-haritasi")].concat((ekKasalar || []).map(String).filter(Boolean));
+  const gercek = (x) => { try { return fs.realpathSync(x); } catch (e) { return null; } };
+  // Göreli yol sırayla her kökte denenir (BEYİN notundaki [[bağ]] ek kasada çözülsün).
+  let hedef = null;
+  if (path.isAbsolute(r)) hedef = gercek(r);
+  else for (const k of kokler) { hedef = gercek(path.join(k, r)); if (hedef) break; }
+  if (!hedef) return null;
+  for (const k of kokler) {
+    const g = gercek(k);
+    if (!g) continue;
+    const rel = path.relative(g, hedef);
+    if (rel && !rel.startsWith("..") && !path.isAbsolute(rel)) return hedef;
+  }
+  return null;
+}
+
+// Ön bilgi (--- ... ---) atılır; satır sonundaki ^kod çapası ve "anahtar:: değer" alanları sadeleşir
+// (id/dependsOn/efor gibi makine alanları düşer, kalanı "anahtar: değer" olur).
+const MAKINE_ALAN = /^(id|dependsOn|efor|onay|kaynak|oneri|secenek|tur|durum|sira)$/i;
+function notSadelestir(metin) {
+  let t = String(metin).replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n");
+  t = t.replace(/^---\n[\s\S]*?\n---[ \t]*(\n|$)/, "");
+  const cikti = [];
+  t.split("\n").forEach((s) => {
+    s = s.replace(/\s*\^[A-Za-z0-9-]+\s*$/, "").replace(/\s*\[(?:id|dependsOn)::[^\]]*\]/g, "");
+    const m = /^(\s*(?:[-*]\s+)?)([^\s:\[\]]+):: ?(.*)$/.exec(s);
+    if (m) {
+      if (MAKINE_ALAN.test(m[2])) return;
+      s = m[1] + m[2] + ": " + m[3];
+    }
+    cikti.push(s);
+  });
+  return cikti.join("\n").replace(/\n{3,}/g, "\n\n").trim();
+}
+
+function notOku(kok, istek, ekKasalar) {
+  const y = notYolu(kok, istek, ekKasalar);
+  if (!y) return { ok: false, hata: "yol izinli değil" };
+  let ham;
+  try { ham = fs.readFileSync(y, "utf8"); } catch (e) { return { ok: false, hata: "okunamadı" }; }
+  return { ok: true, yol: y, ad: path.basename(y, ".md"), md: notSadelestir(ham) };
+}
+
+// Not araması (MOT-HRT-20a): not adında ve gövdede arar (büyük/küçük harf yok sayılır); ad eşleşmesi önce; en çok 50 sonuç.
+const ARA_SINIR = 50;
+function notAra(kok, q, ekKasalar) {
+  const a = String(q || "").trim().toLowerCase();
+  if (a.length < 2) return { q: a, sonuc: [], kesildi: false };
+  const kokler = [path.join(kok, "yol-haritasi")].concat((ekKasalar || []).map(String).filter(Boolean));
+  const adli = [], govdeli = [];
+  const gorulen = new Set();
+  for (const k of kokler) {
+    for (const f of mdler(k, [])) {
+      const y = notYolu(kok, f, ekKasalar);
+      if (!y || gorulen.has(y)) continue;
+      gorulen.add(y);
+      const ad = path.basename(y, ".md");
+      if (ad.toLowerCase().indexOf(a) >= 0) { adli.push({ yol: y, ad: ad, ek: "" }); continue; }
+      let ham;
+      try { if (fs.statSync(y).size > 2000000) continue; ham = fs.readFileSync(y, "utf8"); } catch (e) { continue; }
+      const i = ham.toLowerCase().indexOf(a);
+      if (i >= 0) govdeli.push({ yol: y, ad: ad, ek: ham.slice(Math.max(0, i - 30), i + a.length + 50).replace(/\s+/g, " ").trim() });
+    }
+  }
+  const hepsi = adli.concat(govdeli);
+  return { q: a, sonuc: hepsi.slice(0, ARA_SINIR), kesildi: hepsi.length > ARA_SINIR };
+}
+
+// BEYİN sekmesi (MOT-HRT-22b): ek kasalardan birinde 00_INDEX.md varsa onun yolu; yoksa null. Yalnız okuma.
+function beyinIndeks(kok, ekKasalar) {
+  for (const k of (ekKasalar || []).map(String).filter(Boolean)) {
+    const y = notYolu(kok, path.join(k, "00_INDEX.md"), ekKasalar);
+    if (y) return y;
+  }
+  return null;
+}
+
+// Okuyucu isteği (MOT-HRT-19d): {tur, ref} karar / sorun / ders / madde notunu bulur; {yol} doğrudan not yolu. Hepsi notYolu denetiminden geçer.
+function okuyucuYolu(kok, istek, ekKasalar) {
+  const i = istek || {};
+  if (i.yol) return notYolu(kok, i.yol, ekKasalar);
+  const b = bul(kok, i.tur, i.ref);
+  return b ? notYolu(kok, b.yol, ekKasalar) : null;
 }
 
 // Not yolu ve satır (0 tabanlı): madde ^kod çapasında, sorun / karar K-/S- ile başlayan dosyada, ders başlığı dosya adında.
@@ -117,9 +276,19 @@ function bugunTarih(d) {
   return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
 }
 
-function yhCalistir(kok, args, cb) {
+// Python başlatıcısı platforma göre (MOT-HRT-17): Windows'ta "py -3", Linux / Mac'te "python3".
+// Komut kurucular sürüm bayrağını ("-3.12") başa koyar; burada başlatıcıya göre çevrilir.
+function pyBaslat(platform, args) {
+  const a = Array.isArray(args) ? args.slice() : [];
+  if (a.length && /^-3(\.\d+)?$/.test(a[0])) a.shift();
+  if (platform === "win32") return { komut: "py", args: ["-3"].concat(a) };
+  return { komut: "python3", args: a };
+}
+
+function yhCalistir(kok, args, cb, platform) {
   const env = Object.assign({}, process.env, { PYTHONPATH: MOTOR, PYTHONIOENCODING: "utf-8" });
-  require("child_process").execFile("py", args, { cwd: kok, env, encoding: "utf8", timeout: 60000 }, (err, out, errout) => cb(err, out, errout));
+  const b = pyBaslat(platform || process.platform, args);
+  require("child_process").execFile(b.komut, b.args, { cwd: kok, env, encoding: "utf8", timeout: 60000 }, (err, out, errout) => cb(err, out, errout));
 }
 
 function nonceUret() {
@@ -248,13 +417,24 @@ function activate(context, vscode, calistir) {
     const f = vscode.workspace.workspaceFolders;
     return f && f.length ? f[0].uri.fsPath : "";
   };
+  const canliGonder = () => { // CANLI.md son adımlar (MOT-HRT-21a): çekmece okur, dosya değişince yenilenir
+    if (!panel) return;
+    const k = kok();
+    let sonuc;
+    try { sonuc = { ok: true, ad: "Son adımlar (CANLI.md)", yol: path.join(DURUM.join("/"), "CANLI.md"), md: fs.readFileSync(path.join(k, ...DURUM, "CANLI.md"), "utf8") }; }
+    catch (e) { sonuc = { ok: false, hata: "CANLI.md yok (koşu çalışmıyor)" }; }
+    panel.webview.postMessage({ canlimd: sonuc, canlidurum: canliDurum(k, Date.now() / 1000) });
+  };
+  const ekKasalarOku = () => (vscode.workspace.getConfiguration && vscode.workspace.getConfiguration("yh").get("ekKasalar")) || [];
   const gonder = () => {
     if (!panel) return;
     const k = kok();
     panel.webview.postMessage({
       veri: jsonOku(path.join(k, ...DURUM, "harita.json")) || {},
       canli: canliKod(k, Date.now() / 1000),
+      canlidurum: canliDurum(k, Date.now() / 1000),
       sonbak: sonbak,
+      beyin: !!beyinIndeks(k, ekKasalarOku()),
     });
   };
   let koşuBasi = null;
@@ -290,6 +470,15 @@ function activate(context, vscode, calistir) {
     const k = kok();
     if (!k) { vscode.window.showWarningMessage("yh: açık klasör yok"); return; }
     if (panel) { panel.reveal(); gonder(); return; }
+    if (eskiMi(BILGI) && vscode.window.showWarningMessage) {
+      Promise.resolve(vscode.window.showWarningMessage("yh: kurulu harita paneli depodakinden eski.", "Yenile")).then((sec) => {
+        if (sec !== "Yenile") return;
+        calistir(BILGI.depo, yenileKomutu(BILGI.depo), (err, out, errout) => {
+          if (err) vscode.window.showWarningMessage("yh: yenilenemedi: " + String(errout || err.message).trim().slice(0, 200));
+          else if (vscode.window.showInformationMessage) vscode.window.showInformationMessage("yh: panel yenilendi; VS Code penceresini yeniden yükle.");
+        });
+      });
+    }
     const secenek = { enableScripts: true };
     if (vscode.Uri && vscode.Uri.file) secenek.localResourceRoots = [vscode.Uri.file(KAYNAK)];
     panel = vscode.window.createWebviewPanel("yhHarita", "yh Harita", vscode.ViewColumn.Beside, secenek);
@@ -305,8 +494,15 @@ function activate(context, vscode, calistir) {
         const args = cevapKomutu(k, m.cevap, bugunTarih(new Date()));
         if (!args) return;
         calistir(k, args, (err, out, errout) => {
-          if (err) vscode.window.showWarningMessage("yh: cevap yazılamadı: " + String(errout || err.message).slice(0, 200));
-          else { if (vscode.window.showInformationMessage) vscode.window.showInformationMessage("yh: cevap yazıldı: " + m.cevap.kod); gonder(); }
+          if (err) {
+            const hata = String(errout || err.message).trim().slice(0, 200);
+            vscode.window.showWarningMessage("yh: cevap yazılamadı: " + hata);
+            if (panel) panel.webview.postMessage({ cevapsonuc: { kod: m.cevap.kod, ok: false, hata: hata } });
+          } else {
+            if (vscode.window.showInformationMessage) vscode.window.showInformationMessage("yh: cevap yazıldı: " + m.cevap.kod);
+            if (panel) panel.webview.postMessage({ cevapsonuc: { kod: m.cevap.kod, ok: true } });
+            gonder();
+          }
         });
         return;
       }
@@ -328,6 +524,38 @@ function activate(context, vscode, calistir) {
         });
         return;
       }
+      if (m && m.canlimd) { canliGonder(); return; }
+      if (m && m.beyin) {
+        const ek = ekKasalarOku();
+        const y = beyinIndeks(k, ek);
+        if (panel) panel.webview.postMessage({ notsonuc: y ? notOku(k, y, ek) : { ok: false, hata: "BEYİN kasası ayarlı değil" } });
+        return;
+      }
+      if (m && m.okuyucu) {
+        const ek = (vscode.workspace.getConfiguration && vscode.workspace.getConfiguration("yh").get("ekKasalar")) || [];
+        const y = okuyucuYolu(k, m.okuyucu, ek);
+        const sonuc = y ? notOku(k, y, ek) : { ok: false, hata: "not bulunamadı" };
+        if (panel) panel.webview.postMessage({ notsonuc: sonuc });
+        return;
+      }
+      if (m && m.ara) {
+        const ek = (vscode.workspace.getConfiguration && vscode.workspace.getConfiguration("yh").get("ekKasalar")) || [];
+        if (panel) panel.webview.postMessage({ arasonuc: notAra(k, m.ara.q, ek) });
+        return;
+      }
+      if (m && m.editorde) {
+        const ek = (vscode.workspace.getConfiguration && vscode.workspace.getConfiguration("yh").get("ekKasalar")) || [];
+        const y = notYolu(k, m.editorde.yol, ek);
+        if (!y) { vscode.window.showWarningMessage("yh: not açılamadı"); return; }
+        vscode.workspace.openTextDocument(vscode.Uri.file(y)).then((doc) => vscode.window.showTextDocument(doc));
+        return;
+      }
+      if (m && m.not) {
+        const ek = (vscode.workspace.getConfiguration && vscode.workspace.getConfiguration("yh").get("ekKasalar")) || [];
+        const sonuc = notOku(k, m.not.yol, ek);
+        if (panel) panel.webview.postMessage({ notsonuc: Object.assign({ istek: String(m.not.yol || "") }, sonuc) });
+        return;
+      }
       const a = m && m.ac;
       if (!a) return;
       const b = bul(k, a.tur, a.ref);
@@ -335,9 +563,12 @@ function activate(context, vscode, calistir) {
       vscode.workspace.openTextDocument(vscode.Uri.file(b.yol)).then((doc) =>
         vscode.window.showTextDocument(doc, { selection: new vscode.Range(b.satir, 0, b.satir, 0) }));
     });
-    const izleyiciler = ["harita.json", "kos_canli.json"].map((ad) => {
+    // kos_canli.json her ajan adımında değişir: tüm veri değil yalnız canlı bant gider (yazılan cevap silinmesin)
+    const canliHafif = () => { if (panel) panel.webview.postMessage({ canli: canliKod(k, Date.now() / 1000), canlidurum: canliDurum(k, Date.now() / 1000) }); };
+    const izleyiciler = ["harita.json", "kos_canli.json", "CANLI.md"].map((ad) => {
       const w = vscode.workspace.createFileSystemWatcher(new vscode.RelativePattern(k, DURUM.join("/") + "/" + ad));
-      w.onDidChange(gonder); w.onDidCreate(gonder); w.onDidDelete(gonder);
+      const f = ad === "CANLI.md" ? canliGonder : ad === "kos_canli.json" ? canliHafif : gonder;
+      w.onDidChange(f); w.onDidCreate(f); w.onDidDelete(f);
       return w;
     });
     panel.onDidDispose(() => { izleyiciler.forEach((w) => w.dispose()); panel = null; sonbak = null; });
@@ -372,4 +603,4 @@ function activate(context, vscode, calistir) {
 
 function deactivate() {}
 
-module.exports = { KAYNAK, MOTOR, kenarSayfa, kacis, anlik, sonBakisFark, bildirimMetni, activate, deactivate, sayfa, csp, nonceUret, canliKod, bul, durumMetni, cevapKomutu, isteKomutu, eylemKomutu, bugunTarih };
+module.exports = { canliDurum, pidYasiyor, beyinIndeks, notAra, okuyucuYolu, notYolu, notSadelestir, notOku, KAYNAK, MOTOR, ozet, eskiMi, yenileKomutu, kenarSayfa, kacis, anlik, sonBakisFark, bildirimMetni, activate, deactivate, sayfa, csp, nonceUret, canliKod, bul, durumMetni, cevapKomutu, isteKomutu, eylemKomutu, bugunTarih, pyBaslat };

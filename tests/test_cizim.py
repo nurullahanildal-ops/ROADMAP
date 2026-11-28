@@ -1,11 +1,9 @@
 from __future__ import annotations
 
-import json
 import unittest
-from unittest import mock
 
 from tests.ornek import KasaTesti
-from yolharitasi import beyin, cizim, devir, gorunum, islem, katman
+from yolharitasi import beyin, cizim, devir, gorunum, islem, katman, sunum
 from yolharitasi.cizim import GEN, Kutu, yerlesim
 from yolharitasi.sira import havuzda, tam_sira
 
@@ -92,7 +90,7 @@ class CanvasTesti(KasaTesti):
     def test_harita_canvas(self) -> None:
         islem.basla(self.ayar, "be-ses-2")
         gorunum.uret(self.ayar)
-        c = cizim.canvas(self.ayar, self.harita())  # soy ağacı (agac.json ile aynı yerleşim)
+        c = cizim.canvas(self.ayar, self.harita())
         dugum = {n["id"]: n for n in c["nodes"]}
         self.assertEqual(dugum["roadmap"]["file"], "yol-haritasi/Roadmap.md")
         ses = next(n for n in c["nodes"] if n.get("file", "").endswith("Ses yolu.md"))
@@ -101,22 +99,19 @@ class CanvasTesti(KasaTesti):
         kat = [n for n in c["nodes"] if n["id"].startswith("k") and "a" not in n["id"][1:]]
         self.assertTrue(all(k["y"] > dugum["roadmap"]["y"] for k in kat))
 
-    def test_varsayilan_uretimde_canvas_yok_istenirse_var(self) -> None:
-        """K-0071: Obsidian isteğe bağlı. Kurulum listesi: varsayılan üretim Harita.canvas yazmaz, ayar açınca yazar."""
+    def test_canvas_uretilmez_eski_dosya_silinir(self) -> None:
+        """MOT-HRT-23b: Harita.canvas üretimi kalktı; ayar açık olsa da yazılmaz, eski dosya silinir."""
         canvas = self.kok / "yol-haritasi" / "Harita.canvas"
+        canvas.write_text("{}", encoding="utf-8")
+        self.obsidian_ac()
         yollar = gorunum.uret(self.ayar)
         self.assertFalse(canvas.exists())
         self.assertNotIn(canvas, yollar)
         self.assertTrue((self.kok / "yol-haritasi" / "Roadmap.md").is_file(), "md görünümler kalır")
-        self.obsidian_ac()
-        self.assertIn(canvas, gorunum.uret(self.ayar))
-        self.assertTrue(canvas.is_file())
 
     def test_sade_canvas(self) -> None:
         islem.basla(self.ayar, "be-ses-2")
-        self.obsidian_ac()
-        gorunum.uret(self.ayar)
-        c = json.loads((self.kok / "yol-haritasi" / "Harita.canvas").read_text(encoding="utf-8"))
+        c = cizim.sade_canvas(self.ayar, self.harita())
         self.assertTrue(all(n["type"] == "text" for n in c["nodes"]), "not kutusu yok, sade metin kutusu")
         self.assertEqual(sum(1 for n in c["nodes"] if "Buradasın" in n["text"]), 1)
         ids = {n["id"] for n in c["nodes"]}
@@ -139,35 +134,11 @@ class CanvasTesti(KasaTesti):
         self.assertLessEqual(gen / yuk, 3.0)
         self.assertEqual(sum(1 for n in s["nodes"] if "Buradasın" in n["text"]), 1 if cizim.imlec(h) else 0)
 
-    def test_agac_json_canvas_ile_ayni_yerlesim(self) -> None:
+    def test_sunum_verisi(self) -> None:
         islem.basla(self.ayar, "be-ses-2")
         gorunum.uret(self.ayar)
-        c = cizim.canvas(self.ayar, self.harita())  # soy ağacı (agac.json ile aynı yerleşim)
-        a = json.loads((self.ayar.durum_dizini / "agac.json").read_text(encoding="utf-8"))
-        kanvas = {n["id"]: n for n in c["nodes"]}
-        dugum = {d["id"]: d for d in a["dugumler"]}
-        self.assertEqual(set(dugum), set(kanvas))
-        for kimlik, d in dugum.items():
-            self.assertEqual((d["x"], d["y"]), (kanvas[kimlik]["x"], kanvas[kimlik]["y"]))
-            self.assertEqual(d["renk"], kanvas[kimlik].get("color", ""))
-        self.assertEqual(dugum["roadmap"]["duzey"], 0)
-        ses = next(d for d in a["dugumler"] if d["not"].endswith("Ses yolu.md"))
-        self.assertEqual((ses["ad"], ses["duzey"], ses["renk"]), ("Ses yolu", 2, "5"))
-        self.assertIn({"ust": "roadmap", "alt": "k0"}, a["cizgiler"])
-        self.assertTrue(all(d["duzey"] == 0 or d["y"] > dugum["roadmap"]["y"] for d in a["dugumler"]))
-
-    def test_agac_json_sunum_verisi(self) -> None:
-        islem.basla(self.ayar, "be-ses-2")
-        gorunum.uret(self.ayar)
-        a = json.loads((self.ayar.durum_dizini / "agac.json").read_text(encoding="utf-8"))
-        # eski eklenti alanları korunur
-        self.assertIn("dugumler", a)
-        self.assertIn("cizgiler", a)
-        for d in a["dugumler"]:
-            for alan in ("id", "ad", "not", "x", "y", "duzey", "kod", "renk"):
-                self.assertIn(alan, d)
-        s = a["sunum"]
         h = self.harita()
+        s = sunum.sunum(self.ayar, h)
         # yüzde devir kartıyla aynı sayım
         yap = [m for m in h.maddeler.values() if m.yaprak and m.kutu != "-" and not havuzda(h, m)]
         biten = sum(1 for m in yap if m.kutu == "x")
@@ -235,29 +206,10 @@ class DigerGorunumTesti(KasaTesti):
         self.assertNotIn("section M1", b, "biten taşın çubuğu kalmaz")
         self.assertNotRegex(b.split("section M2 Ekran")[1].split("section Kilometre")[0], r"after", "önceki taş bitti")
 
-    def test_obsidian_url(self) -> None:
-        u = cizim.obsidian_url(self.ayar)
-        self.assertTrue(u.startswith("obsidian://open?vault=proje%20k%C3%B6k%C3%BC&file="))
-        self.assertTrue(u.endswith("yol-haritasi/Roadmap"))
-
-    def test_agac_ac(self) -> None:
-        with mock.patch.object(cizim, "obsidian_ac") as ac:
-            m = cizim.agac_ac(self.ayar)
-        ac.assert_called_once()
-        self.assertTrue(ac.call_args[0][0].startswith("obsidian://yh-agac?vault="))
-        self.assertIn("harita açıldı", m)
-
-    def test_agac_ac_acma(self) -> None:
-        with mock.patch.object(cizim, "obsidian_ac") as ac:
-            m = cizim.agac_ac(self.ayar, acma=True, dal="UI")
-        ac.assert_not_called()
-        self.assertIn("&dal=UI", m)
-
-    def test_agac_ac_hata_dusurmez(self) -> None:
-        with mock.patch.object(cizim, "obsidian_ac", side_effect=OSError("yok")):
-            m = cizim.agac_ac(self.ayar)
-        self.assertIn("açılamadı", m)
-        self.assertIn("obsidian://yh-agac", m)
+    def test_obsidian_acici_kalkti(self) -> None:
+        """MOT-HRT-23c: obsidian_url ve obsidian_ac kalktı."""
+        self.assertFalse(hasattr(cizim, "obsidian_url"))
+        self.assertFalse(hasattr(cizim, "obsidian_ac"))
 
 
 class KatmanTesti(KasaTesti):

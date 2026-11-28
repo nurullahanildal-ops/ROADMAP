@@ -425,22 +425,6 @@ class EklentiDosyalariTesti(unittest.TestCase):
         with mock.patch.object(kur_kullanici, "kurulu_uyarisi", return_value=None):
             self.assertEqual(saglik.kurulu_kopya(), [])
 
-    def test_eklenti_kasaya_kurulur_ikinci_bos(self) -> None:
-        from yolharitasi import kurulum
-
-        with tempfile.TemporaryDirectory() as d:
-            kasa = Path(d)
-            hedef = kasa / ".obsidian" / "plugins" / "yh-agac"
-            hedef.mkdir(parents=True)
-            (hedef / "main.js").write_text("eski", encoding="utf-8")
-            yazilan = kurulum.eklenti_kur(kasa)
-            self.assertEqual((hedef / "main.js").read_text(encoding="utf-8"), "eski", "var olana dokunmaz")
-            self.assertEqual({p.name for p in yazilan}, {"manifest.json", "styles.css"})
-            self.assertTrue((hedef / "manifest.json").is_file())
-            self.assertEqual(kurulum.eklenti_kur(kasa), [], "ikinci kurulum boş")
-        with tempfile.TemporaryDirectory() as d:
-            self.assertEqual(len(kurulum.eklenti_kur(Path(d))), 3)
-
     def test_skill_komutlari_cli_da_var(self) -> None:
         from yolharitasi.cli import _ayristirici
 

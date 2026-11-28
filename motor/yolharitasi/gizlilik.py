@@ -8,6 +8,12 @@ Paket = otomasyon dosyaları (`PAKET`); kasa (`yol-haritasi/`) ve tasarım belge
   projelerin adları, `~/.yolharitasi/gizlilik.txt` (kişinin elle eklediği terimler, satır başına bir tane);
 - terim listesi dosyada durmaz: bu modül ve testi de pakettedir, adları kendisi taşımaz.
 
+Açık kimlik istisnası (YAY-HER-1n): kişinin eklenti bilgisine bilerek yazdığı görünen ad ve adresler
+(`.claude-plugin/plugin.json` `author` / `homepage` / `repository`, `marketplace.json` `owner`) yayımlanmış sayılır.
+Bir terim yalnız bu metinlerin içinde geçiyorsa bulgu değildir; aynı terim başka yerde ya da daha uzun bir adın parçası
+olarak geçerse yine bulgudur. E-posta adresi istisna almaz. Yazar adı istisnası: kişinin "görünen yazar adı" sorusuna
+verdiği karar cevabı da açık kimliktir (`yazar_kararlari`); bekçi testleri aynı kuralı `serbest_mi` ile uygular.
+
 Test (`tests/test_gizlilik.py`) gerçek pakette 0 bulgu ister; yayından önce test takımıyla birlikte çalışır. Elle: `yh gizlilik`.
 """
 
@@ -151,7 +157,118 @@ def _ev_adi() -> str:
     return Path.home().name
 
 
-def satir_denetle(satir: str, terim: set[str], ev_adi: str) -> list[tuple[str, str]]:
+def _json_oku(p: Path) -> dict[str, object]:
+    try:
+        v = json.loads(p.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    return v if isinstance(v, dict) else {}
+
+
+def _kimlik_metinleri(v: object) -> list[str]:
+    """`author` / `owner` gibi alanlardan ad ve adres (dize ya da `{name, url}`); e-posta alınmaz."""
+    if isinstance(v, str):
+        return [v]
+    if isinstance(v, dict):
+        return [str(v[k]) for k in ("name", "url") if isinstance(v.get(k), str)]
+    return []
+
+
+def _adres_bicimleri(adres: str) -> set[str]:
+    """Adresin README'de geçebilecek biçimleri: tam, şemasız, `.git`siz ve `sahip/repo` kısa yolu."""
+    a = adres.strip().rstrip("/")
+    b = {a}
+    if a.endswith(".git"):
+        a = a[:-4]
+        b.add(a)
+    semasiz = re.sub(r"^[a-z][a-z0-9+.-]*://", "", a, flags=re.I)
+    b.add(semasiz)
+    parca = semasiz.split("/")
+    if len(parca) >= 3 and "." in parca[0]:
+        b.add("/".join(parca[1:3]))
+    return b
+
+
+YAZAR_SORUSU = re.compile(r"yazar\s+ad", re.I)
+_KARAR_ALAN = re.compile(r"^- (Soru|Cevap): (.*)$", re.M)
+_PANEL_EKI = re.compile(r"\s*\((?:panelden|sohbetten)[^)]*\)\s*$")
+_RET = re.compile(r"^(?:ret|hay[ıi]r|bekle|olmaz|şimdilik değil|simdilik degil)\b", re.I)
+
+
+def _kasa(kok: Path) -> Path:
+    try:
+        from .ayar import yukle
+
+        return yukle(kok).harita
+    except Exception:  # ayar yok / bozuk: varsayılan kasa adı
+        return kok / "yol-haritasi"
+
+
+def yazar_kararlari(kok: Path) -> set[str]:
+    """Yazar adı istisnası: kişinin "görünen yazar adı ne olsun?" sorusuna verdiği cevap (kişi kaynaklı karar notu)
+    açık kimliktir. Cevap metni olduğu gibi alınır (panel eki atılır); ret / bekle cevabı istisna değildir. Ad yalnız bu
+    metnin içinde geçiyorsa bulgu sayılmaz, başka yerde geçerse yine bulgudur."""
+    sonuc: set[str] = set()
+    d = _kasa(kok) / "kararlar"
+    if not d.is_dir():
+        return sonuc
+    for y in sorted(d.glob("K-*.md")):
+        try:
+            metin = y.read_text(encoding="utf-8")
+        except OSError:
+            continue
+        if not re.search(r"^kaynak:\s*kisi\s*$", metin, re.M):
+            continue
+        alan = dict(_KARAR_ALAN.findall(metin))
+        cevap = _PANEL_EKI.sub("", alan.get("Cevap", "")).strip()
+        if YAZAR_SORUSU.search(alan.get("Soru", "")) and cevap and not _RET.match(cevap):
+            sonuc.add(cevap)
+    return sonuc
+
+
+def kamu_kimligi(kok: Path) -> set[str]:
+    """Kişinin bilerek yayımladığı görünen ad ve adresler (küçük harf, `EN_KISA`dan uzun): eklenti bilgisi ve yazar adı
+    kararı (`yazar_kararlari`)."""
+    eklenti = _json_oku(kok / ".claude-plugin" / "plugin.json")
+    pazar = _json_oku(kok / ".claude-plugin" / "marketplace.json")
+    eklentiler = pazar.get("plugins")
+    girdiler = [eklenti, *[p for p in eklentiler if isinstance(p, dict)]] if isinstance(eklentiler, list) else [eklenti]
+    metin: list[str] = _kimlik_metinleri(pazar.get("owner"))
+    adres: list[str] = []
+    for g in girdiler:
+        metin += _kimlik_metinleri(g.get("author"))
+        for ad in ("homepage", "repository"):
+            d = g.get(ad)
+            d = d.get("url") if isinstance(d, dict) else d
+            if isinstance(d, str):
+                adres.append(d)
+    sonuc: set[str] = set(metin) | yazar_kararlari(kok)
+    for a in adres + [m for m in metin if "://" in m]:
+        sonuc |= _adres_bicimleri(a)
+    return {x.strip().lower() for x in sonuc if len(x.strip()) >= EN_KISA}
+
+
+def _kamuda(kucuk: str, bas: int, son: int, kamu: set[str]) -> bool:
+    """`kucuk[bas:son]` bir açık kimlik metninin tamamen içinde mi."""
+    for k in kamu:
+        i = kucuk.find(k, max(0, son - len(k)))  # bu noktadan önce başlayan k, [bas, son)'u örtemez
+        if 0 <= i <= bas:
+            return True
+    return False
+
+
+def serbest_mi(metin: str, terim: str, kamu: set[str]) -> bool:
+    """`terim` metinde ya hiç geçmiyor ya da her geçişi bir açık kimlik metninin içinde (bekçi testleri için)."""
+    kucuk, t = metin.lower(), terim.lower()
+    i = kucuk.find(t)
+    while i >= 0:
+        if not _kamuda(kucuk, i, i + len(t), kamu):
+            return False
+        i = kucuk.find(t, i + 1)
+    return True
+
+
+def satir_denetle(satir: str, terim: set[str], ev_adi: str, kamu: set[str] | None = None) -> list[tuple[str, str]]:
     bulunan: list[tuple[str, str]] = []
     for m in EPOSTA.finditer(satir):
         adres = m.group(0).lower()
@@ -164,7 +281,10 @@ def satir_denetle(satir: str, terim: set[str], ev_adi: str) -> list[tuple[str, s
             bulunan.append(("ev yolu", m.group(0)))
     kucuk = satir.lower()
     for x in sorted(terim):
-        if x in kucuk:
+        i = kucuk.find(x)
+        while i >= 0 and kamu and _kamuda(kucuk, i, i + len(x), kamu):
+            i = kucuk.find(x, i + 1)
+        if i >= 0:
             bulunan.append(("terim", x))
     if len(ev_adi) >= 2 and re.search(rf"[\\/]{re.escape(ev_adi)}[\\/]", satir):
         bulunan.append(("ev yolu", ev_adi))
@@ -174,6 +294,7 @@ def satir_denetle(satir: str, terim: set[str], ev_adi: str) -> list[tuple[str, s
 def denetle(kok: Path, ek: tuple[str, ...] = ()) -> list[Bulgu]:
     """Paketteki her metin dosyasını satır satır tarar; bulgu yoksa boş liste."""
     terim = terimler(kok, ek)
+    kamu = kamu_kimligi(kok)
     ev_adi = _ev_adi()
     bulgular: list[Bulgu] = []
     for ad in paket_dosyalari(kok):
@@ -186,6 +307,6 @@ def denetle(kok: Path, ek: tuple[str, ...] = ()) -> list[Bulgu]:
         if any(x in ad.lower() for x in terim):
             bulgular.append(Bulgu(ad, 0, "dosya adı", ad))
         for i, satir in enumerate(ham.decode("utf-8", errors="replace").splitlines(), 1):
-            for tur, parca in satir_denetle(satir, terim, ev_adi):
+            for tur, parca in satir_denetle(satir, terim, ev_adi, kamu):
                 bulgular.append(Bulgu(ad, i, tur, parca))
     return bulgular

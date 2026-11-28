@@ -127,33 +127,57 @@ def _atlanan(h: Harita, m: Madde, ters: dict[str, list[str]]) -> dict[str, Any]:
     """Bu soru cevaplanmadan atlanan bağlı maddeler (MOT-KOS-35c): önü bu maddeye bağlı, bitmemiş olanlar."""
     liste = acilanlar(h, m, ters)
     return {
-        "atlanan": [{"kod": x.kod, "baslik": x.baslik} for x in liste[:ATLANAN_EN_COK]],
+        "atlanan": [{"kod": x.kod, "baslik": x.baslik, "sade": x.deger("sade") or ""} for x in liste[:ATLANAN_EN_COK]],
         "atlanan_sayi": len(liste),
     }
 
 
-def _kisiden(h: Harita, otomatik: bool) -> dict[str, Any]:
+def _son_cevaplar(ayar: Ayar) -> dict[str, Any]:
+    """Madde başına kişinin en son kararı (dugum -> Karar). Karar klasörü okunamazsa boş."""
+    son: dict[str, Any] = {}
+    try:
+        liste = bilgi_kararlar(ayar)
+    except (OSError, ValueError):
+        return son
+    for k in liste:
+        if k.kaynak == "kisi" and k.dugum and (k.dugum not in son or k.id > son[k.dugum].id):
+            son[k.dugum] = k
+    return son
+
+
+def _kisiden(h: Harita, otomatik: bool, ayar: Ayar | None = None) -> dict[str, Any]:
+    """Senden beklenen (MOT-HRT-28a): kişinin cevabını bekleyen kapı ve sorular. Aynı soruya kişi zaten cevap verdiyse
+    ("Bekle", "Hayır" gibi maddeyi açmayan cevap; madde `[?]` kalır) soru `cevaplanan` listesine geçer, sayıya girmez:
+    panelde tıklanan soru listeden düşer. Kişi cevabı değiştirmek isterse aynı soru orada açılır."""
+    from .metin import sade
+
     ters = h.ters_bagimli()
     kapilar = []
     for m in h.maddeler.values():
         if m.yaprak and m.kutu in " /" and (n := bekleme_nedeni(h, m, otomatik)) and n.startswith("kapı"):
             kapilar.append({**_madde(h, m), "neden": n})
-    sorular = []
+    son = _son_cevaplar(ayar) if ayar is not None else {}
+    sorular, cevaplanan = [], []
     for m in sorted((x for x in h.maddeler.values() if x.kutu == "?"), key=lambda x: -acar(h, x, ters)):
-        sorular.append(
-            {
-                **_madde(h, m),
-                "soru": m.deger("soru") or m.baslik,
-                "secenek": list(m.alanlar.get("secenek", [])),
-                "oneri": m.deger("oneri") or "",
-                "acar": acar(h, m, ters),
-                **_atlanan(h, m, ters),
-            }
-        )
+        soru = m.deger("soru") or m.baslik
+        q = {
+            **_madde(h, m),
+            "soru": soru,
+            "secenek": list(m.alanlar.get("secenek", [])),
+            "oneri": m.deger("oneri") or "",
+            "acar": acar(h, m, ters),
+            **_atlanan(h, m, ters),
+        }
+        k = son.get(m.id)
+        if k is not None and sade(k.soru) == sade(soru):
+            cevaplanan.append({**q, "cevap": k.cevap, "karar": k.id, "tarih": k.tarih})
+        else:
+            sorular.append(q)
     return {
         "sayi": len(kapilar) + len(sorular),
         "kapilar": kapilar,
         "sorular": sorular,
+        "cevaplanan": cevaplanan,
         "onden": _onden(h, otomatik, ters),
     }
 
@@ -400,22 +424,38 @@ def pano(ayar: Ayar, h: Harita, otomatik: bool = False) -> dict[str, Any]:
         "son_devir": _son_devir(ayar, olaylar, h, otomatik),
         "commitlenmemis": _commitlenmemis(ayar, h, degisen, sahibi),
         "siradaki": [_madde(h, x) for x in sirala(h, otomatik) if x.kutu != "/"][:SIRADAKI],
-        "kisiden": _kisiden(h, otomatik),
+        "kisiden": _kisiden(h, otomatik, ayar),
         "bitis": _bitis(ayar, h),
-        "surucu": _surucu(ayar),
+        "surucu": _surucu(ayar, olaylar),
     }
 
 
-def _surucu(ayar: Ayar) -> dict[str, Any]:
+def _son_cikis(olaylar: list[dict[str, Any]] | None) -> dict[str, str] | None:
+    """Son koşunun çıkışı (MOT-HRT-28c): kokpit canlı bandı koşu durunca neden durduğunu yazar."""
+    for o in reversed(olaylar or []):
+        if o.get("olay") == "kos_sur_bitti":
+            return {"zaman": str(o.get("zaman", "")), "neden": str(o.get("neden", ""))}
+    return None
+
+
+def _surucu(ayar: Ayar, olaylar: list[dict[str, Any]] | None = None) -> dict[str, Any]:
     """Gece sürücüsü (MOT-KOS-32d): canlı mı, hangi maddede, kuyrukta kaç yazı bekliyor / uygulanamadı. Yan etkisiz."""
     from . import kos, kuyruk  # geç içe aktarma: kos ağır
 
     v = kos.canli_oku(ayar)
     m = v.get("madde")
     canli = isinstance(v.get("surucu"), dict) and kos.canli_bayat(ayar) is None
+    su = v.get("surucu")
+    son = ""
+    if canli and isinstance(su, dict) and su.get("arac"):
+        son = str(su["arac"]) + (f" {su['ayrinti']}" if su.get("ayrinti") else "")
     return {
         "canli": canli,
+        "kip": str(su.get("kip", "")) if canli and isinstance(su, dict) else "",
+        "son_cikis": _son_cikis(olaylar),
         "madde": str(m.get("kod", "")) if canli and isinstance(m, dict) else "",
+        "adim": int(m.get("adim") or 0) if canli and isinstance(m, dict) else 0,
+        "son": son,
         **kuyruk.sayilar(ayar),
     }
 
@@ -502,7 +542,6 @@ RENK_ADLARI = (
 )
 YEDI_GUN = 7
 SON_KARAR = 5
-RAPOR_SATIR = 8
 
 
 def _renkler(h: Harita, canli: str) -> list[dict[str, Any]]:
@@ -542,7 +581,7 @@ def serit(ayar: Ayar, h: Harita, surucu: dict[str, Any]) -> dict[str, Any]:
         "dal": git.dal(ayar.kok),
         "dallar": _dallar(h),
         "renkler": _renkler(h, surucu.get("madde") or ""),
-        "surucu": {"canli": surucu["canli"], "madde": surucu["madde"]},
+        "surucu": {k: surucu.get(k) for k in ("canli", "madde", "adim", "son")},
     }
 
 
@@ -558,6 +597,26 @@ def yedi_gun(zaman: list[dict[str, Any]], bugun: date | None = None) -> list[dic
     return sonuc
 
 
+def _gece_ozeti(satirlar: list[str], dal: str, commit: int | None) -> list[str]:
+    """Ham rapor satırlarından iki düz satır: sayılar + dal / commit. Başlık (#) ve madde (- ) satırı sızmaz."""
+
+    def say(ad: str) -> int:
+        for x in satirlar:
+            m = re.match(rf"^- {ad}(?: \((\d+)\))?:\s*(.*)$", x)
+            if m:
+                if m.group(1):
+                    return int(m.group(1))
+                return len([y for y in m.group(2).split(",") if y.strip() and y.strip() != "-"])
+        return 0
+
+    soru = next((int(m.group(1)) for x in satirlar if (m := re.match(r"^Bekleyen soru:\s*(\d+)", x))), 0)
+    ilk = f"Bu gece: {say('Biten')} bitti · {say('Kapanmayan')} kapanmadı · {soru} soru"
+    ikinci = f"Dal: {dal}" if dal else ""
+    if commit:
+        ikinci += (" · " if ikinci else "") + f"{commit} commit"
+    return [ilk] + ([ikinci] if ikinci else [])
+
+
 def _gece_raporu(ayar: Ayar) -> dict[str, Any]:
     from . import kos  # geç içe aktarma: kos ağır
 
@@ -567,7 +626,9 @@ def _gece_raporu(ayar: Ayar) -> dict[str, Any]:
         zaman = datetime.fromtimestamp(yol.stat().st_mtime).astimezone().isoformat(timespec="seconds")
     except OSError:
         return {"var": False, "zaman": "", "ozet": []}
-    return {"var": True, "zaman": zaman, "ozet": satirlar[:RAPOR_SATIR]}
+    sayi = git._git(ayar.kok, "rev-list", "--count", "main..HEAD")
+    commit = int(sayi.strip()) if sayi and sayi.strip().isdigit() else None
+    return {"var": True, "zaman": zaman, "ozet": _gece_ozeti(satirlar, git.dal(ayar.kok), commit)}
 
 
 def _limit_halkalari(ayar: Ayar, simdi: float) -> list[dict[str, Any]]:
@@ -599,7 +660,11 @@ def alt_serit(ayar: Ayar, kararlar: list[dict[str, Any]], zaman: list[dict[str, 
     """Alt şerit: 7 günlük özet, son kararlar, gece raporu özeti, iki hesabın limit halkaları."""
     return {
         "yedi_gun": yedi_gun(zaman),
-        "son_kararlar": [{k: x[k] for k in ("id", "soru", "cevap", "tarih")} for x in kararlar[:SON_KARAR]],
+        "son_kararlar": [
+            {**{k: x[k] for k in ("id", "soru", "cevap", "tarih")}, "durum": "Kabul" if str(x["cevap"]).strip() else "Beklemede",
+             "madde": (x.get("madde") or {}).get("kod", "")}
+            for x in kararlar[:SON_KARAR]
+        ],
         "gece_raporu": _gece_raporu(ayar),
         "limitler": _limit_halkalari(ayar, time.time()),
     }

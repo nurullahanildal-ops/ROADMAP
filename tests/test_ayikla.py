@@ -282,7 +282,7 @@ class BorcTesti(KasaTesti):
         self.assertIn("# Yarım iş ayıklama (MOT-BAS-2f)", c)
         self.assertIn("borç / eski bağımlılık:", c)
         self.assertEqual(self.harita().sorunlar, {}, "göster kipi yazmaz")
-        self.assertNotEqual(kos("yarim", "ayikla", "--uygula")[0], 0, "--dugum gerekli")
+        self.assertEqual(kos("yarim", "ayikla", "--uygula")[0], 0, "--dugum yoksa kurulum maddesi")
         kod, c = kos("sorun", "be-ses-2", "--baslik", "elle borç", "--tur", "borc", "--cozum", "yeni")
         self.assertEqual(kod, 0)
         self.assertIn("(P2)", c)

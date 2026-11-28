@@ -56,7 +56,7 @@ def kesisir(a: str, b: str) -> bool:
 
 
 def hat_ustleri(h: Harita) -> list[Any]:
-    return [m for m in h.maddeler.values() if m.deger("hat")]
+    return [m for m in h.maddeler.values() if m.deger("hat") and m.deger("hat") != "yarim"]  # yarim: MOT-BAS-26b adım maddeleri
 
 
 def hat_ustu(h: Harita) -> Any:
@@ -1126,12 +1126,12 @@ def maddeler_listesi(ayar: Ayar) -> str:
     return "\n".join(satirlar)
 
 
-def _gorunum_yenile(ayar: Ayar) -> str:
-    """Görünümleri üretir (maddeler aşaması başladıysa Harita.canvas alt dal seviyesini taşır); canvas'ın Obsidian adresi."""
-    from . import cizim, gorunum
+def _gorunum_yenile(ayar: Ayar) -> Path:
+    """Görünümleri üretir (maddeler aşaması başladıysa alt dal seviyesini taşır); kokpit sayfası (Harita.html) yolu."""
+    from . import gorunum, harita_sayfa
 
     gorunum.uret(ayar)
-    return cizim.obsidian_url(ayar, ayar.harita / "Harita.canvas")
+    return harita_sayfa.yaz(ayar, Harita.yukle(ayar))
 
 
 def maddeler_sor(ayar: Ayar) -> str:
@@ -1170,14 +1170,14 @@ def maddeler_sor(ayar: Ayar) -> str:
         mm = Harita.yukle(ayar).madde(c.id)
         alan_yaz(mm.alan.satirlar, mm, "imza", _imza(n))
         not_yaz(mm.alan.yol, mm.alan.satirlar)
-    url = _gorunum_yenile(ayar)
+    url = _gorunum_yenile(ayar).resolve().as_uri()
     alt_s, madde_s = _sayim(n)
     return f"{c.kod} [?] onay sorusu kişiye: {kod} {alt_s} alt dal, {madde_s} madde · soy ağacı: {url}"
 
 
 def maddeler_kapat(ayar: Ayar, ac: bool = True) -> str:
-    """Sıradaki dal onaylıysa kanıtla kapatır; son dal kapanınca aşama kendiliğinden biter, Obsidian'da Harita.canvas açılır."""
-    from . import cizim
+    """Sıradaki dal onaylıysa kanıtla kapatır; son dal kapanınca aşama kendiliğinden biter, Harita.html açılır."""
+    from . import harita_sayfa
     from .islem import bitti
 
     h = Harita.yukle(ayar)
@@ -1190,14 +1190,15 @@ def maddeler_kapat(ayar: Ayar, ac: bool = True) -> str:
         raise YhHata(f"{c.deger('altdal')} onaylı değil ({durum}): yh hat maddeler")
     alt, madde = _sayim(_dal_notu(h, str(c.deger("altdal"))))
     bitti(ayar, c.id, f"kişi: onay {kid} · {c.deger('altdal')} {alt} alt dal, {madde} madde")
-    url = _gorunum_yenile(ayar)
+    sayfa = _gorunum_yenile(ayar)
+    url = sayfa.resolve().as_uri()
     h = Harita.yukle(ayar)
     sonraki = _siradaki_dal(h, h.madde(asama.id))
     if sonraki is not None:
         return f"{c.kod} kapandı; sıradaki dal {sonraki.deger('altdal')} ({sonraki.kod}): yh hat maddeler · soy ağacı: {url}"
     if ac:
-        cizim.obsidian_ac(url)
-    return f"{c.kod} kapandı; bütün dallar onaylı, aşama kapandı · Obsidian{'' if ac else ' (açılmadı)'}: {url}"
+        harita_sayfa.ac(sayfa, harita_sayfa.ACICI)
+    return f"{c.kod} kapandı; bütün dallar onaylı, aşama kapandı · harita{'' if ac else ' (açılmadı)'}: {url}"
 
 
 # --- düzen aşaması (MOT-BAS-1h): klasör iskeleti + CLAUDE.md taslağı, tek onayla yazılır (§12) ------------------------

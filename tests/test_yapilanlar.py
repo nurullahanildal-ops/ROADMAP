@@ -7,7 +7,7 @@ import unittest
 from unittest import mock
 
 from tests.ornek import KasaTesti
-from yolharitasi import cizim, olay, yapilanlar
+from yolharitasi import olay, yapilanlar
 from yolharitasi.cli import main
 
 
@@ -73,36 +73,10 @@ class YapilanlarTesti(KasaTesti):
             kod = main(["--kok", str(self.kok), "yapilanlar", *argv])
         return kod, o.getvalue(), e.getvalue()
 
-    def test_harita_acilir(self) -> None:
-        """MOT-GOR-4f: iki kapsamda da komut sonunda yh-agac haritası açılır."""
-        for argv in ((), ("--tum",)):
-            with mock.patch.object(cizim, "obsidian_ac") as ac:
-                kod, cikti, _ = self._cli(*argv)
-            self.assertEqual(kod, 0)
-            ac.assert_called_once()
-            self.assertTrue(ac.call_args[0][0].startswith("obsidian://yh-agac?vault="))
-            self.assertIn("harita açıldı: obsidian://yh-agac", cikti)
-
-    def test_acma_acmaz(self) -> None:
-        with mock.patch.object(cizim, "obsidian_ac") as ac:
-            kod, cikti, _ = self._cli("--acma")
-        self.assertEqual(kod, 0)
-        ac.assert_not_called()
-        self.assertIn("harita: obsidian://yh-agac", cikti)
-
-    def test_acma_hatasi_komutu_dusurmez(self) -> None:
-        with mock.patch.object(cizim, "obsidian_ac", side_effect=OSError("obsidian yok")):
-            kod, cikti, _ = self._cli("--tum")
-        self.assertEqual(kod, 0)
-        self.assertIn("harita açılamadı", cikti)
-        self.assertIn("obsidian://yh-agac", cikti)
-
     def test_json_temiz_kalir(self) -> None:
-        with mock.patch.object(cizim, "obsidian_ac"):
-            kod, cikti, hata = self._cli("--json")
+        kod, cikti, hata = self._cli("--json")
         self.assertEqual(kod, 0)
         json.loads(cikti)
-        self.assertIn("harita açıldı", hata)
 
     def test_not_olgu_yenilenir_sade_korunur(self) -> None:
         """MOT-GOR-4c: olgu bloğu koddan yenilenir; ajanın sade bloğu ve dış metin korunur."""
@@ -133,8 +107,7 @@ class YapilanlarTesti(KasaTesti):
         olay.yaz(d, "kos_sur_basla")
         for m in ("ui-ajn-1a", "ui-ajn-1b", "be-ses-1", "be-ses-2"):
             olay.yaz(d, "bitti", id=m, kanit="k")
-        with mock.patch.object(cizim, "obsidian_ac"):
-            kod, cikti, _ = self._cli("--tum")
+        kod, cikti, _ = self._cli("--tum")
         self.assertEqual(kod, 0)
         yapilanlar_satir = cikti.split("harita")[0].strip().splitlines()
         self.assertLessEqual(len(yapilanlar_satir), 10)

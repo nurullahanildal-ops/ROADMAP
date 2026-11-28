@@ -152,12 +152,15 @@ class KuyrukTesti(KasaTesti):
         def sur() -> dict:  # type: ignore[type-arg]
             return haritaveri.pano(self.ayar, self.harita())["surucu"]  # type: ignore[no-any-return]
 
-        self.assertEqual(sur(), {"canli": False, "madde": "", "bekleyen": 0, "hatali": 0})
+        self.assertEqual(sur(), {
+            "canli": False, "kip": "", "son_cikis": None, "madde": "", "adim": 0, "son": "", "bekleyen": 0, "hatali": 0})
         self.canli()
         m = self.harita().madde("be-ses-2")
         kos.canli_madde(self.ayar, m, "sonnet", "medium", "Yer")
         kuyruk.ekle(self.ayar, ["ekle", "UI-AJN", "Bir"], saat=lambda: 1.0)
-        self.assertEqual(sur(), {"canli": True, "madde": "BE-SES-2", "bekleyen": 1, "hatali": 0})
+        self.assertEqual(sur(), {
+            "canli": True, "kip": "gece", "son_cikis": None, "madde": "BE-SES-2", "adim": 0, "son": "", "bekleyen": 1,
+            "hatali": 0})
 
     def test_uygulanamayan_yazi_yuruyen_maddeye_sorun_olur(self) -> None:
         self.canli()

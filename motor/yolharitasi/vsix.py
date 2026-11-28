@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import shutil
 import subprocess
@@ -43,6 +44,23 @@ def kimlik(kaynak: Path = KAYNAK) -> str:
     return f"{p['publisher']}.{p['name']}"
 
 
+def _dosyalar(kaynak: Path) -> list[tuple[str, Path]]:
+    """Pakete giren kaynak dosyaları (paket içi yol, dosya); extension.js'teki ozet() ile aynı sıra."""
+    cikti = [("e/" + f.relative_to(kaynak).as_posix(), f) for f in kaynak.rglob("*") if f.is_file()]
+    harita = kaynak.resolve().parent.parent / "harita"
+    if harita.is_dir():
+        cikti += [("h/" + f.relative_to(harita).as_posix(), f) for f in harita.rglob("*") if f.is_file()]
+    return sorted(cikti, key=lambda x: x[0])
+
+
+def ozet(kaynak: Path = KAYNAK) -> str:
+    """Panel dosyalarının sha256 özeti (MOT-HRT-18): vsix içine yazılır, panel depoyla karşılaştırır."""
+    h = hashlib.sha256()
+    for ad, f in _dosyalar(kaynak):
+        h.update(ad.encode("utf-8") + b"\0" + f.read_bytes() + b"\0")
+    return h.hexdigest()
+
+
 def uret(hedef_dizin: Path, kaynak: Path = KAYNAK) -> Path:
     """`<ad>-<sürüm>.vsix` üretir; aynı girdiden aynı bayt (sabit zaman damgası)."""
     pj = kaynak / "package.json"
@@ -68,7 +86,8 @@ def uret(hedef_dizin: Path, kaynak: Path = KAYNAK) -> Path:
             for f in sorted(x for x in harita.rglob("*") if x.is_file()):
                 ekle("extension/harita/" + f.relative_to(harita).as_posix(), f.read_bytes())
         if (depo / "motor").is_dir():
-            ekle("extension/kaynak.json", json.dumps({"motor": (depo / "motor").as_posix()}).encode("utf-8"))
+            bilgi = {"motor": (depo / "motor").as_posix(), "depo": depo.as_posix(), "ozet": ozet(kaynak)}
+            ekle("extension/kaynak.json", json.dumps(bilgi).encode("utf-8"))
     return yol
 
 

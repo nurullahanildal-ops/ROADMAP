@@ -36,6 +36,18 @@ VERI = {
 }
 
 
+def yerlesim(veri: object) -> str:
+    kod = (
+        "const {yerlesimHtml}=require(process.argv[1]);"
+        "process.stdout.write(yerlesimHtml(JSON.parse(require('fs').readFileSync(0,'utf8'))))"
+    )
+    r = subprocess.run(
+        [NODE or "node", "-e", kod, str(JS)], input=json.dumps(veri), capture_output=True, encoding="utf-8"
+    )
+    assert r.returncode == 0, r.stderr
+    return r.stdout
+
+
 def calistir(veri: object) -> str:
     kod = (
         "const {kokpitHtml}=require(process.argv[1]);"
@@ -55,6 +67,17 @@ class KokpitTest(unittest.TestCase):
         self.assertEqual(h.count('<section class="kutu'), 6)
         for parca in ("Nerede kaldık", "KAPANMADI", "A-3", "Olur mu?", "S-1", "A-9", "Ret", "Ders: D", "%40", "●", "~1 hafta"):
             self.assertIn(parca, h)
+
+    def test_baslik_simgeleri_satir_ici_svg(self) -> None:
+        h = calistir(VERI)
+        self.assertGreaterEqual(h.count('<svg class="bs bs-'), 6)
+        self.assertNotIn("http", h.split("<svg", 1)[1].split("</svg>", 1)[0])
+        self.assertNotIn("<img", h)
+
+    def test_tema_degiskenleri_html(self) -> None:
+        html = (KOK / "harita" / "harita.html").read_text(encoding="utf-8")
+        for parca in ("--yh-ok:var(--vscode-", "--yh-hata:var(--vscode-", "body[data-tema=acik]{--yh-ok", ".bs-hatalar"):
+            self.assertIn(parca, html)
 
     def test_bitis_halkasi_ve_noktalar(self) -> None:
         v = json.loads(json.dumps(VERI))
@@ -87,6 +110,52 @@ class KokpitTest(unittest.TestCase):
         self.assertNotIn("A-5", h.split("Sırada")[1].split("</section>")[0])
         v["serit"] = {"dal": "main"}
         self.assertNotIn("İncele", calistir(v))
+
+    def test_beklenen_madde_adi_degil_aciklama(self) -> None:
+        v = json.loads(json.dumps(VERI))
+        v["pano"]["kisiden"] = {
+            "sayi": 3,
+            "kapilar": [{"kod": "MOT-HRT-9", "baslik": "Uzun teknik başlık", "sade": "Paneli sen onayla", "neden": "n"}],
+            "sorular": [
+                {"kod": "MOT-SRG-4", "baslik": "MOT3a Başlık soru (K-0001)", "soru": "MOT3a Başlık soru (K-0001)"},
+                {"kod": "MOT-SRG-5", "baslik": "b", "soru": "Hangisi olsun?", "sade": "x",
+                 "atlanan": [{"kod": "A-7", "baslik": "Ad", "sade": "Bağlı iş açıklaması"}]},
+            ],
+        }
+        b = calistir(v).split("Senden beklenen")[1].split("</section>")[0]
+        self.assertIn(">Paneli sen onayla</a>", b)
+        self.assertNotIn("Uzun teknik başlık", b)
+        self.assertNotIn(">MOT-HRT-9<", b)
+        self.assertIn('title="MOT-HRT-9 notunu aç"', b)
+        self.assertIn("Başlık soru", b)
+        self.assertNotIn("K-0001", b)
+        self.assertIn("Hangisi olsun?", b)
+        self.assertIn("Bağlı iş açıklaması", b)
+        self.assertNotIn("A-7 Ad", b)
+
+    def test_kart_icerikleri_temiz(self) -> None:
+        v = json.loads(json.dumps(VERI))
+        v["alt_serit"] = {
+            "son_kararlar": [
+                {"id": "K-1", "soru": "x" * 90, "cevap": "evet", "durum": "Kabul"},
+                {"id": "K-2", "soru": "kısa soru", "cevap": "", "durum": "Beklemede"},
+            ],
+            "gece_raporu": {"var": True, "ozet": ["Bu gece: 9 bitti · 0 kapanmadı · 0 soru", "Dal: yh/gece · 9 commit"]},
+        }
+        v["sorunlar"]["reddedilen"] = [{"madde": {"kod": f"R-{i}"}, "neden": "n"} for i in range(5)]
+        v["sorunlar"]["reddedilen_sayi"] = 38
+        v["sorunlar"]["ders_sayi"] = 19
+        h = yerlesim(v)
+        self.assertIn("Bu gece: 9 bitti", h)
+        self.assertNotIn("<li># ", h)
+        self.assertNotIn("<li>- ", h)
+        self.assertIn('rozet kabul">Kabul', h)
+        self.assertIn('rozet beklemede">Beklemede', h)
+        self.assertIn("> " + "x" * 59 + "…", h)
+        hata = h.split("Yolda çıkan hatalar")[1].split("</section>")[0]
+        self.assertIn("ret 38 · ders 19", hata)
+        self.assertIn("R-2", hata)
+        self.assertNotIn("R-3", hata)
 
     def test_kacis(self) -> None:
         h = calistir(VERI)

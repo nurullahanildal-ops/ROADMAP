@@ -8,7 +8,7 @@ doğru soruyu sorar. Dosyaları düzenler, projenin ana haritasını gösterir; 
 Projeyle ilgili araştırma yaparak fikri geliştirir.
 
 Claude Code için bir skill ve motor. Yeni sohbette `/yh` yaz; Claude kaldığın yeri söyler, sıradaki işi alır, kanıtla kapatır
-ve sonunda ne yapacağını yazan SONRAKİ ADIM kartını verir. Harita Obsidian notlarında durur; durumu motor tutar, Claude notları
+ve sonunda ne yapacağını yazan SONRAKİ ADIM kartını verir. Harita düz md notlarında durur; durumu motor tutar, Claude notları
 ayrıştırmaz.
 
 ## Ne işe yarar
@@ -22,7 +22,7 @@ ayrıştırmaz.
   okunur.
 - **Kaldığın yer:** oturum açılınca son iş, sıradaki iş ve yarım iş kendiliğinden gelir.
 - **Roadmap notu:** projenin içindekiler sayfası. Biten üstü çizili, yarım `--`, yeni ★, şimdi ▶. Ayrıca soy ağacı
-  (`Harita.canvas`) ve bitiş tahmini (`Bitiş`).
+  (harita panelinde) ve bitiş tahmini (`Bitiş`).
 - **Kanıtsız bitti yok:** madde commit, test ya da ölçümle kapanır; doğrulama geçmezse sorun açılır.
 - **Toplu soru:** kişiye soru seçenekli ve önerili gelir, bir kez cevaplanır, bir daha sorulmaz.
 - **Fikir hattı:** "şunu ekleyelim" dersin; fikir araştırılır (projede var mı, hazır açık kaynak var mı), kanıtıyla haritada
@@ -35,7 +35,7 @@ ayrıştırmaz.
 | `/yh` | Kaldığın yerden sür (boş = devam) |
 | `/yh <ID>` | O maddeyi başlat |
 | `/yh sorular` | Bekleyen soruları tek turda sor |
-| `/yh pano` | İlerleme + Obsidian'da Roadmap |
+| `/yh pano` | İlerleme + harita paneli |
 | `/yh <not>` | Önceki çıktıya ek not |
 | `/yh-fikir <not>` | Yeni fikir: soru turu, araştırma, haritaya yerleştirme |
 | `/yh-kos` | Gündüz koşusu: alt ajan zinciri, sen yazınca durur |
@@ -50,7 +50,7 @@ Sık kullanılan motor komutları: `yh sor kaldigimiz_yer` · `yh sira` · `yh b
 
 ## Kurulum
 
-Gerekli: Python 3.11+ (yalnız standart kitaplık, ek paket yok), git, Claude Code. Obsidian görünüm için, isteğe bağlı.
+Gerekli: Python 3.11+ (yalnız standart kitaplık, ek paket yok), git, Claude Code. Harita için VS Code (yoksa tarayıcı).
 
 Eklenti olarak (Claude Code):
 

@@ -7,7 +7,7 @@ kaynak: "[[00 Proje Tanıtımı]]"
 ---
 # Herkese açık sürüm (4. parça)
 
-- [?] **1n** Repo açılınca plugin.json repository / homepage / author, marketplace owner ve README <repo-url> doldurulur; görünen ad için gizlilik istisnası [id:: yay-her-1n] ^yay-her-1n
+- [!] **1n** Repo açılınca plugin.json repository / homepage / author, marketplace owner ve README <repo-url> doldurulur; görünen ad için gizlilik istisnası [id:: yay-her-1n] ^yay-her-1n
   - ust:: yay-her-1
   - kabul:: plugin.json ve marketplace.json alanları gerçek repo adresiyle dolu; README'de <repo-url> yok; yh gizlilik 0 bulgu
   - boyut:: S
@@ -16,9 +16,64 @@ kaynak: "[[00 Proje Tanıtımı]]"
   - dosyalar:: .claude-plugin/plugin.json, .claude-plugin/marketplace.json, README.md, README.en.md, motor/yolharitasi/gizlilik.py
   - sade:: Repo açılınca eklenti bilgisine repo adresi ve yazar adı yazılır.
   - bulundu:: yay-her-1g
-  - soru:: Kişi: repo açılınca, 1m ile birlikte (K-0094)
+  - soru:: YAY-HER-1n: repo henüz açılmadı (git remote yok), gerçek adres olmadan eklenti bilgisi ve README doldurulamaz. Gizlilik istisnası hazır (yazar adı ve repo adresi artık bulgu sayılmaz). Repo adresi (github.com/<hesap>/<repo>) ve görünen yazar adı ne olsun?
   - sorun:: S-0024
   - kilometre:: [[v1.0 Açık sürüm]]
-  - karar:: K-0094
+  - karar:: K-0118
   - onay:: kişi 2026-11-28: bekle: repo açılınca, 1m ile birlikte (K-0094)
   - sorun:: S-0028
+  - secenek:: Şimdi yap
+  - secenek:: Bekle, sonra sor
+  - secenek:: Hayır, iptal
+  - oneri:: Bekle: 1m'de repo açılınca adresi oradan al
+  - secenek:: Bekle: 1m'de repo açılınca adresi oradan al
+  - secenek:: Adres ve ad şunlar: <yaz>
+  - secenek:: İptal
+  - sorun:: S-0034
+  - [ ] **1n-1** Eklenti bilgisine gerçek repo adresi ve yazar adı yazılır [id:: yay-her-1n-1] ^yay-her-1n-1
+    - kabul:: plugin.json repository/homepage/author ve marketplace.json owner gerçek repo adresiyle dolu; JSON geçerli; ilgili testler geçer
+    - boyut:: S
+    - efor:: sonnet-medium
+    - dosyalar:: .claude-plugin/plugin.json,.claude-plugin/marketplace.json
+    - sade:: Eklentinin kimlik bilgisine repo adresi ve yazar adı yazılır.
+  - [ ] **1n-2** README ve README.en içindeki <repo-url> gerçek adresle değiştirilir [id:: yay-her-1n-2] [dependsOn:: yay-her-1n-1] ^yay-her-1n-2
+    - kabul:: README.md ve README.en.md içinde <repo-url> geçmez; kurulum komutları plugin.json'daki adresle aynı
+    - boyut:: S
+    - efor:: sonnet-medium
+    - dosyalar:: README.md,README.en.md
+    - sade:: Tanıtım belgelerindeki boş repo adresi yeri gerçek adresle doldurulur.
+  - [ ] **1n-3** Gizlilik taraması doldurulan ad ve adresle 0 bulgu verir [id:: yay-her-1n-3] [dependsOn:: yay-her-1n-2] ^yay-her-1n-3
+    - kabul:: yh gizlilik 0 bulgu; gerekiyorsa gizlilik.py istisnası gerçek ad/adrese göre güncel ve testi var; unittest, ruff, mypy temiz
+    - boyut:: S
+    - efor:: sonnet-medium
+    - dosyalar:: motor/yolharitasi/gizlilik.py,tests/test_gizlilik.py
+    - sade:: Yazılan ad ve adres gizlilik denetimine takılmıyor mu, bakılır.
+- [x] **10** İstek I-0002: soru YAY-HER-1m için öneri seçeneklerini zenginleştir (cevabı kişi verir) [id:: yay-her-10] ^yay-her-10
+  - oncelik:: P0
+  - kaynak:: istek I-0002
+  - sade:: Soru için Claude öneri hazırlar, karar kişide kalır.
+  - efor:: sonnet-medium
+  - bulundu:: yay-her-1m
+  - soru:: YAY-HER-10 İstek I-0002: soru YAY-HER-1m için öneri seçeneklerini zenginleştir (cevabı kişi verir): kişi kategorisi gerekiyor; onaylıyor musun? (verilirse maddeye `onay:: kisi` yazılır); onaylıyor musun?
+  - sorun:: S-0030
+  - secenek:: Şimdi yap
+  - secenek:: Bekle, sonra sor
+  - secenek:: Hayır, iptal
+  - oneri:: Şimdi yap
+  - karar:: K-0113
+  - onay:: kişi 2026-11-28: Şimdi yap (panelden, 2026-11-28) (K-0113)
+  - kanit:: test 859/859 (tam takım OK, ruff + mypy temiz); dosya: motor/yolharitasi/yeniden.py (ayarla secenek "A | B | C" çok değerli); dosya: tests/test_istek.py; YAY-HER-1m 3 seçenek gerekçe + sonuçla yazıldı, soru açık, cevap kişide
+- [ ] **11** İstek I-0003: sorun S-0032 için çözüm üret [id:: yay-her-11] ^yay-her-11
+  - oncelik:: P0
+  - kaynak:: istek I-0003
+  - sade:: Panelden gelen sorun isteği çözülür.
+  - efor:: sonnet-medium
+  - bulundu:: yay-her-1m
+  - soru:: YAY-HER-11 İstek I-0003: sorun S-0032 için çözüm üret: kişi kategorisi gerekiyor; onaylıyor musun? (verilirse maddeye `onay:: kisi` yazılır); onaylıyor musun?
+  - sorun:: S-0033
+  - secenek:: Şimdi yap
+  - secenek:: Bekle, sonra sor
+  - secenek:: Hayır, iptal
+  - oneri:: Şimdi yap
+  - karar:: K-0119
+  - onay:: kişi 2026-11-28: Şimdi yap (panelden, 2026-11-28) (K-0119)

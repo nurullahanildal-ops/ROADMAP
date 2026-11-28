@@ -9,21 +9,30 @@ body[data-tema=acik]{--yh-fg:#222;--yh-bg:#fff;--yh-pan:#fff;--yh-link:#0b62c4}
 body.vscode-light{color-scheme:light}body.vscode-dark{color-scheme:dark}
 body.vscode-high-contrast,body.vscode-high-contrast-light{--yh-kenar:var(--vscode-contrastBorder,currentColor)}
 body.vscode-high-contrast .cubuk,body.vscode-high-contrast-light .cubuk{border:1px solid var(--yh-kenar)}
+/* MOT-HRT-16c: durum renkleri + kart simgeleri; VS Code değişkenleri, yoksa koyu/açık yedek */
+body{--yh-ok:var(--vscode-testing-iconPassed,#2e7d32);--yh-uyar:var(--vscode-editorWarning-foreground,#b36b00);--yh-soru:var(--vscode-textLink-foreground,#0b62c4);--yh-hata:var(--vscode-errorForeground,#c62828);--yh-kart:var(--vscode-editorWidget-background,#f5f5f5)}
+@media(prefers-color-scheme:dark){body:not([data-tema=acik]){--yh-ok:var(--vscode-testing-iconPassed,#2bd576);--yh-uyar:var(--vscode-editorWarning-foreground,#ffb020);--yh-soru:var(--vscode-textLink-foreground,#3fa9ff);--yh-hata:var(--vscode-errorForeground,#ff5d73);--yh-kart:var(--vscode-editorWidget-background,#252a33)}}
+body[data-tema=koyu]{--yh-ok:#2bd576;--yh-uyar:#ffb020;--yh-soru:#3fa9ff;--yh-hata:#ff5d73;--yh-kart:#252a33}
+body[data-tema=acik]{--yh-ok:#2e7d32;--yh-uyar:#8a5200;--yh-soru:#0b62c4;--yh-hata:#c62828;--yh-kart:#f5f5f5}
+.kutu,.basla{background:var(--yh-kart)}.kutu h3{display:flex;align-items:center;gap:8px}
+.bs{flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.bs-kaldik,.bs-sorunlar,.bs-bitis{color:var(--yh-ok)}.bs-sirada,.bs-gun{color:var(--yh-soru)}.bs-beklenen,.bs-karar{color:var(--yh-soru)}.bs-hatalar{color:var(--yh-uyar)}.bs-gece{color:var(--yh-soru)}
 a{color:var(--yh-link)}button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,.ist:focus-visible{outline:1px solid var(--vscode-focusBorder,#0b62c4);outline-offset:2px}
 pre,code,img,svg,table{max-width:100%}pre{white-space:pre-wrap}
 .suzgec{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
-.d-x{color:#3a8}.d-\/{color:#e90}.d-\?{color:#59f}.d-\!{color:#e44}
+.d-x{color:var(--yh-ok)}.d-\/{color:var(--yh-uyar)}.d-\?{color:var(--yh-soru)}.d-\!{color:var(--yh-hata)}
 .kokpit{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:10px}
 .kutu{border:1px solid var(--yh-kenar);border-radius:6px;padding:8px 12px}
 .basla{grid-column:1/-1;border:2px solid var(--vscode-focusBorder,#4a90d9);border-radius:6px;padding:8px 12px}.basla h3{margin:0 0 6px;font-size:14px}
 .kutu h3{margin:0 0 6px;font-size:14px}.kutu ul{margin:0;padding-left:18px}
-.sonbak{border-left:3px solid #3a8;padding:4px 10px;margin:0 0 8px}.sade{opacity:.7}.soluk{opacity:.45}.cubuk{height:8px;background:#8884;border-radius:4px}.cubuk i{display:block;height:8px;background:#3a8;border-radius:4px}
+.sonbak{border-left:3px solid var(--yh-ok);padding:4px 10px;margin:0 0 8px}.sade{opacity:.7}.cevap.oneri{outline:2px solid #3a8;font-weight:600}.soruNav{margin-bottom:4px}.soruSecenek{margin:6px 0}.soruKart[hidden]{display:none}.soluk{opacity:.45}.cubuk{height:8px;background:#8884;border-radius:4px}.cubuk i{display:block;height:8px;background:#3a8;border-radius:4px}
 .yol{margin-top:14px}.serit{border:1px solid var(--yh-kenar);border-radius:6px;padding:6px 12px;margin-bottom:8px}.serit.biten{opacity:.75}
 .serit summary{cursor:pointer;font-weight:600}.serit .cubuk{display:inline-block;width:120px;margin-left:8px;vertical-align:middle}
 .serit ul{margin:4px 0;padding-left:18px;list-style:none}.mad{all:unset;cursor:pointer}.mad:hover{text-decoration:underline}
 .mad.calisiyor{animation:yan 1s steps(2) infinite;font-weight:700}@keyframes yan{50%{opacity:.35}}
 .burada{background:#fc3;color:#000;border-radius:4px;padding:0 6px;font-size:12px}
 .cekmece{position:fixed;top:0;right:0;width:min(420px,90vw);height:100%;overflow:auto;box-sizing:border-box;padding:12px 16px;background:var(--yh-pan);color:var(--yh-fg);border-left:1px solid var(--yh-kenar);box-shadow:-4px 0 12px #0003}
+.mod{margin:0 0 6px;text-align:right}.mod button{cursor:pointer}.mhat{overflow-x:auto;padding:4px 0}.hist{cursor:pointer}.hist:hover .hat-ad{text-decoration:underline}.hist:focus-visible{outline:1px solid var(--vscode-focusBorder,#0b62c4)}
 .metro h2{font-size:13px;letter-spacing:.12em;text-transform:uppercase;opacity:.7;margin:22px 0 8px}
 details.hat{border:1px solid var(--yh-kenar);border-radius:10px;margin:0 0 10px;overflow:hidden}details.hat.biten{opacity:.75}
 details.hat>summary{list-style:none;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:8px 14px;cursor:pointer}details.hat>summary::-webkit-details-marker{display:none}
@@ -37,21 +46,54 @@ details.hat>summary{list-style:none;display:flex;flex-wrap:wrap;gap:8px 12px;ali
 .k{font-family:Consolas,monospace;font-size:11px;opacity:.6;display:none}body.kodlu .k{display:inline}
 .ist .burada{position:absolute;top:-28px;z-index:2;font-weight:700;padding:2px 9px}.ist:hover .etiket{text-decoration:underline}
 .ik{display:inline-flex;width:18px;height:18px;border-radius:50%;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex:none;font-style:normal}
-.ik.x{background:#2bd576;color:#06210f}.ik.s{border:2px solid #ffb020;color:#ffb020}.ik.b{border:2px solid #5a6780}.ik.q{background:#3fa9ff;color:#04182b}.ik.u{background:#ff5d73;color:#2b050b}.ik.i{border:2px dashed #5a6780;opacity:.6}
+.ik.x{background:var(--yh-ok);color:#06210f}.ik.s{border:2px solid var(--yh-uyar);color:var(--yh-uyar)}.ik.b{border:2px solid #5a6780}.ik.q{background:var(--yh-soru);color:#04182b}.ik.u{background:var(--yh-hata);color:#2b050b}.ik.i{border:2px dashed #5a6780;opacity:.6}
 .cekmece li{display:flex;gap:10px;align-items:flex-start;padding:6px 0;list-style:none}.cekmece ul{padding:0}.tikli{padding:0;margin:4px 0}.tikli li{list-style:none;padding:2px 0}.vsac{display:inline-block;border:1px solid var(--yh-kenar);border-radius:4px;padding:2px 8px;text-decoration:none}.cekmece .kapat{float:right;font-size:18px}
 .kodsec{font-size:13px;cursor:pointer}.kokpit>*,.suzgec>*{min-width:0;max-width:100%}
-.sekmeler{display:flex;gap:6px;margin:0 0 10px}.sekmeler button{all:unset;cursor:pointer;padding:4px 14px;border:1px solid var(--yh-kenar);border-radius:999px}.sekmeler button[aria-selected=true]{background:var(--yh-link);color:var(--yh-bg)}
 .ust{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:0 0 10px;padding:6px 12px;border:1px solid var(--yh-kenar);border-radius:6px}.renkler{display:flex;flex-wrap:wrap;gap:4px 12px}.renk i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;background:#8886}
-.r-tamam i{background:#2bd576}.r-devam i{background:#e90}.r-yarim i{background:#ffb020}.r-sirada i{background:#5a6780}.r-soru i{background:#3fa9ff}.r-engelli i{background:#ff5d73}
-.hap{border-radius:999px;padding:1px 10px;font-size:12px;border:1px solid var(--yh-kenar)}.hap.canli{background:#2bd576;color:#06210f}
-.yerlesim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,280px);gap:10px;align-items:start}.kartlar{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:10px}.ayrinti{border:1px solid var(--yh-kenar);border-radius:6px;padding:8px 12px;position:sticky;top:8px}
-.alt-serit{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:10px;margin-top:10px}.alt-serit ul{margin:0;padding-left:18px}
+.r-tamam i{background:var(--yh-ok)}.r-devam i{background:var(--yh-uyar)}.r-yarim i{background:var(--yh-uyar)}.r-sirada i{background:#5a6780}.r-soru i{background:var(--yh-soru)}.r-engelli i{background:var(--yh-hata)}
+.hap.canlihap{cursor:pointer}.hap{border-radius:999px;padding:1px 10px;font-size:12px;border:1px solid var(--yh-kenar)}.hap.canli{background:#2bd576;color:#06210f}
+.kartlar{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;align-items:stretch;margin-bottom:10px}
+.kartlar .kutu{height:240px;overflow:auto;display:flex;flex-direction:column;box-sizing:border-box}.kartlar .kutu>*{flex:none}.kartlar .basla{height:auto}
+.rozet{display:inline-block;padding:0 8px;border-radius:10px;font-size:11px;border:1px solid var(--yh-kenar)}.rozet.kabul{color:#3fb950;border-color:#3fb950}.rozet.beklemede{color:#d29922;border-color:#d29922}.karar-satir{list-style:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.detaylar{all:unset;cursor:pointer;position:sticky;bottom:0;margin-top:auto;padding-top:6px;background:var(--yh-bg);color:var(--yh-link);font-size:12px;text-align:right}.detaylar:hover{text-decoration:underline}
+.sonbak{margin:0 0 10px}.sonbak:empty{display:none}
+.orta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:10px;align-items:start}.metro-kolon{min-width:0;max-height:70vh;overflow:auto}.metro-kolon .metro h2:first-child{margin-top:0}
+.ayrinti{border:1px solid var(--yh-kenar);border-radius:6px;padding:8px 12px;position:sticky;top:8px;max-height:70vh;overflow:auto}
+.alt-serit h4{margin:8px 0 4px;font-size:13px}
+.alt-serit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}.alt-serit ul{margin:0;padding-left:18px}
 .alt-serit ul.yedi{display:flex;gap:6px;list-style:none;padding:0;align-items:flex-end}.gun{display:flex;flex-direction:column;align-items:center;font-size:11px}.cubuk{display:flex;gap:1px;align-items:flex-end;height:44px;width:22px}.cubuk i{flex:1;min-height:1px;display:block}.c-biten{background:#3a8}.c-acilan{background:#58c}.c-ret{background:#c55}
-.alt-serit ul.limitler{list-style:none;padding:0}.hesap{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.lh{display:inline-flex;flex-direction:column;align-items:center;font-size:11px}.lh svg{width:44px;height:44px}.lh circle{fill:none;stroke-width:5}.lh-iz{stroke:#8884}.lh-dolu{stroke-linecap:round}.lh.yesil .lh-dolu{stroke:#3a8}.lh.sari .lh-dolu{stroke:#d90}.lh.kirmizi .lh-dolu{stroke:#c55}.lh-yazi{fill:var(--yh-fg);font-size:12px;font-weight:700}.bayat{opacity:.6}
-@media(max-width:700px){.yerlesim{grid-template-columns:1fr}.ayrinti{position:static}}
+.alt-serit ul.limitler{list-style:none;padding:0}.hesap{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.lh{display:inline-flex;flex-direction:column;align-items:center;font-size:11px}.lh svg{width:44px;height:44px}.lh circle{fill:none;stroke-width:5}.lh-iz{stroke:#8884}.lh-dolu{stroke-linecap:round}.lh.yesil .lh-dolu{stroke:var(--yh-ok)}.lh.sari .lh-dolu{stroke:var(--yh-uyar)}.lh.kirmizi .lh-dolu{stroke:var(--yh-hata)}.lh-yazi{fill:var(--yh-fg);font-size:12px;font-weight:700}.bayat{opacity:.6}
+@media(max-width:1280px){.kartlar{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){.orta,.alt-serit{grid-template-columns:1fr}.ayrinti{position:static}}
+@media(max-width:600px){.kartlar{grid-template-columns:1fr}}
 @media(max-width:480px){.metro .ilerleme{width:100%}.serit .cubuk{width:80px}.cekmece{width:100vw}}
-.bitis-ust{display:flex;gap:12px;align-items:center}.halka{width:84px;height:84px;flex:none}.halka circle{fill:none;stroke-width:9}.halka-iz{stroke:#8884}.halka-dolu{stroke:#3a8;stroke-linecap:round}.halka-yazi{fill:var(--yh-fg);font-size:20px;font-weight:700}.noktalar{list-style:none;margin:6px 0 0;padding:0}.nokta.tam .kk{color:#3a8}.nokta.yolda .kk{color:#d90}.nokta.bos{opacity:.7}
-</style></head><body><div id="sonbak"></div><label class="kodsec"><input type="checkbox" class="kodsec"> Kodları göster</label><div class="sekmeler" role="tablist"><button type="button" role="tab" class="sekme" data-sekme="pano" aria-selected="true">Pano</button><button type="button" role="tab" class="sekme" data-sekme="metro" aria-selected="false">Metro</button></div><div id="kok">Veri yok.</div><div id="metro" hidden><div id="suzgec"></div><div id="yol"></div></div><div id="cekmece"></div>
+.bitis-ust{display:flex;gap:12px;align-items:center}.halka{width:84px;height:84px;flex:none}.halka circle{fill:none;stroke-width:9}.halka-iz{stroke:#8884}.halka-dolu{stroke:var(--yh-ok);stroke-linecap:round}.halka-yazi{fill:var(--yh-fg);font-size:20px;font-weight:700}.noktalar{list-style:none;margin:6px 0 0;padding:0}.nokta.tam .kk{color:var(--yh-ok)}.nokta.yolda .kk{color:var(--yh-uyar)}.nokta.bos{opacity:.7}
+/* MOT-HRT-28: kart gövdesi kendi içinde kayar; Senden beklenen geniş; Claude tarzı soru kartı; canlı bant */
+.kartlar{grid-template-columns:repeat(6,minmax(0,1fr))}.kartlar .kutu.beklenen{grid-column:span 2}
+.kartlar .kutu,.alt-serit .kutu.hatalar{overflow:hidden;height:270px}.kutu>.kgovde,.kartlar .kutu>.kgovde{flex:1 1 auto;min-height:0;overflow:auto}.alt-serit .kutu.hatalar{display:flex;flex-direction:column}
+.detaylar{position:static;flex:none;background:none;border-top:1px solid var(--yh-kenar);padding-top:4px;margin-top:4px}
+.alt-serit{grid-template-columns:repeat(4,minmax(0,1fr))}
+.soruMetin{font-weight:600;margin:2px 0 6px;line-height:1.35}.soruIs{font-size:12px;margin-bottom:6px}
+.secenekler{list-style:none;margin:0;padding:0!important;display:flex;flex-direction:column;gap:5px}
+.secenekler li{list-style:none}.secenek{all:unset;box-sizing:border-box;width:100%;display:flex;gap:8px;align-items:flex-start;cursor:pointer;padding:6px 8px;border:1px solid var(--yh-kenar);border-radius:6px;line-height:1.3}
+.secenek:hover,.secenek:focus-visible{border-color:var(--yh-soru);background:color-mix(in srgb,var(--yh-soru) 10%,transparent)}
+.secenek.oneri{border-color:var(--yh-ok)}.secenek.gidiyor{opacity:.6;border-style:dashed}.secenek:disabled{cursor:default;opacity:.55}
+.harf{flex:none;width:20px;height:20px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;border:1px solid var(--yh-kenar)}
+.secenek.oneri .harf{background:var(--yh-ok);color:#06210f;border-color:var(--yh-ok)}.ym{flex:1}.etk{flex:none;font-size:11px;font-weight:700;color:var(--yh-ok)}
+.diger{display:flex;gap:8px;align-items:center;padding:4px 8px;border:1px dashed var(--yh-kenar);border-radius:6px}.diger .serbest{flex:1;min-width:0}
+.cevapsatir{margin-top:6px}.cevaplanan{margin-top:8px}.cevaplanan summary{cursor:pointer}.cevaplanan li{margin:4px 0}.cevaplanan .soruKart{margin:6px 0 0 8px}
+.canlibant{border:1px solid var(--yh-kenar);border-radius:6px;padding:8px 12px;margin:0 0 10px;background:var(--yh-kart)}.canlibant.calisiyor{border-color:var(--yh-ok);border-width:2px}
+.cb-ust{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.cb-bilgi{font-size:12px;margin:3px 0 4px}
+.nabiz{width:10px;height:10px;border-radius:50%;background:var(--yh-ok);flex:none;animation:nabiz 1.4s ease-in-out infinite}.nabiz.sonuk{background:#8888;animation:none}
+@keyframes nabiz{50%{opacity:.25}}@media(prefers-reduced-motion:reduce){.nabiz{animation:none}}
+.cb-adim{margin:0;padding-left:18px;font-size:12.5px;columns:2;column-gap:24px}.cb-adim li{break-inside:avoid}.cb-adim li.yeni{font-weight:600}.cb-adim .saat{font-family:Consolas,monospace;opacity:.7}
+@media(max-width:1280px){.kartlar{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:1100px){.kartlar{grid-template-columns:repeat(4,minmax(0,1fr))}.kartlar .kutu.beklenen{grid-column:span 2;grid-row:span 2;height:auto}}
+@media(max-width:1280px){.alt-serit{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.alt-serit{grid-template-columns:1fr}.cb-adim{columns:1}}
+@media(max-width:600px){.kartlar{grid-template-columns:1fr}.kartlar .kutu.beklenen{grid-column:auto}}
+.okuyucu{position:fixed;top:0;left:0;width:min(560px,95vw);height:100%;overflow:auto;box-sizing:border-box;padding:12px 16px;background:var(--yh-pan);color:var(--yh-yazi);z-index:20;box-shadow:2px 0 8px rgba(0,0,0,.3)}.okuyucu header{display:flex;gap:8px;align-items:center}.okuyucu h3{flex:1;margin:0}.nbag{cursor:pointer}.arasonuc{position:fixed;top:48px;right:8px;width:min(420px,90vw);max-height:60vh;overflow:auto;box-sizing:border-box;padding:8px 12px;background:var(--yh-pan);color:var(--yh-yazi);z-index:15;box-shadow:0 2px 8px rgba(0,0,0,.3)}.arasonuc ul{margin:0;padding-left:18px}
+</style></head><body><div id="kok">Veri yok.</div><div id="cekmece"></div><div id="arasonuc"></div><div id="okuyucu"></div>
 <script src="kokpit.js"></script>
 <script>
 // Veri: gömülü <script id="veri" type="application/json"> varsa o, yoksa harita.json okunur.
@@ -59,7 +101,7 @@ details.hat>summary{list-style:none;display:flex;flex-wrap:wrap;gap:8px 12px;ali
   var g = document.getElementById("veri");
   var son = null;
   var vs = typeof acquireVsCodeApi === "function" ? acquireVsCodeApi() : null;
-  var suz = { q: "", durum: "", dal: "" }, odak = false;
+  var suz = { q: "", durum: "", dal: "" }, odak = false, araZaman = null;
   // Durum saklama (MOT-HRT-11): açık hatlar, Kodları göster, kaydırma; panel gizlenip açılınca vscode.setState ile döner.
   var ds = (vs && vs.getState && vs.getState()) || {};
   ds.acik = ds.acik || {};
@@ -76,7 +118,7 @@ details.hat>summary{list-style:none;display:flex;flex-wrap:wrap;gap:8px 12px;ali
   }
   var kaydirIlk = true;
   function durumUygula() {
-    kodUygula(); hatUygula(); sekmeUygula();
+    kodUygula(); hatUygula();
     if (kaydirIlk) { kaydirIlk = false; if (ds.kaydir) window.scrollTo(0, ds.kaydir); }
   }
   document.addEventListener("toggle", function (e) {
@@ -88,23 +130,66 @@ details.hat>summary{list-style:none;display:flex;flex-wrap:wrap;gap:8px 12px;ali
     clearTimeout(kaydirZ);
     kaydirZ = setTimeout(function () { ds.kaydir = window.scrollY || 0; sakla(); }, 150);
   });
-  function sekmeUygula() {
-    var m = ds.sekme === "metro";
-    var k = document.getElementById("kok"), me = document.getElementById("metro"); if (k) k.hidden = m; if (me) me.hidden = !m;
-    Array.prototype.forEach.call(document.querySelectorAll(".sekme"), function (b) { b.setAttribute("aria-selected", String(b.getAttribute("data-sekme") === (m ? "metro" : "pano"))); });
+  var sonbakOz;
+  function sonbakUygula() { var e = document.getElementById("sonbak"); if (e && sonbakOz !== undefined) e.innerHTML = window.sonBakisHtml(sonbakOz); }
+  function yolCiz() {
+    var e = document.getElementById("yol"); if (!e) return;
+    var klasik = !!ds.klasik;
+    e.innerHTML = '<div class="mod"><button type="button" class="modsec" data-klasik="' + (klasik ? "0" : "1") + '">' + (klasik ? "Hat görünümü" : "Klasik liste") + "</button></div>" +
+      (klasik || !window.metroHatHtml ? window.metroHtml(son, suz) : window.metroHatHtml(son, suz));
+    isaretle();
   }
-  function yolCiz() { document.getElementById("yol").innerHTML = window.metroHtml(son, suz); isaretle(); }
+  var canliD = null; // eklentinin canliDurum'u (MOT-HRT-28c): ajan adımları harita.json'u beklemeden gelir
+  function bantCiz() {
+    var e = document.getElementById("canlibant");
+    if (e && window.canliBantHtml) e.innerHTML = window.canliBantHtml(canliD, ((son || {}).pano || {}).surucu, Date.now() / 1000);
+  }
+  if (typeof setInterval === "function") setInterval(function () { if (canliD && canliD.canli) bantCiz(); }, 5000); // süre sayacı
+  // Yeniden çizimde kişinin yazdığı cevap ve açık soru kaybolmasın (MOT-HRT-28a)
+  function yaziAl() {
+    var y = { serbest: {}, acik: null };
+    Array.prototype.forEach.call(document.querySelectorAll(".sorular .soruKart"), function (k) { if (!k.hidden) y.acik = k.getAttribute("data-kod"); });
+    Array.prototype.forEach.call(document.querySelectorAll("input.serbest"), function (x) {
+      if (x.value) y.serbest[x.getAttribute("data-kod")] = x.value;
+    });
+    return y;
+  }
+  function yaziKoy(y) {
+    if (y.acik) {
+      var kl = document.querySelectorAll(".sorular .soruKart"), bulundu = false;
+      Array.prototype.forEach.call(kl, function (k) { if (k.getAttribute("data-kod") === y.acik) bulundu = true; });
+      if (bulundu) Array.prototype.forEach.call(kl, function (k) { k.hidden = k.getAttribute("data-kod") !== y.acik; });
+    }
+    Array.prototype.forEach.call(document.querySelectorAll("input.serbest"), function (x) { var s = y.serbest[x.getAttribute("data-kod")]; if (s) x.value = s; });
+  }
   function ciz(v) {
-    var y0 = window.scrollY || 0;
+    var y0 = window.scrollY || 0, yz = yaziAl();
     son = v;
-    document.getElementById("suzgec").innerHTML = window.suzgecHtml(v, suz);
-    document.getElementById("kok").innerHTML = window.yerlesimHtml(v, suz);
+    document.getElementById("kok").innerHTML = window.yerlesimHtml(v, suz, canliD);
+    yaziKoy(yz);
+    sonbakUygula();
     yolCiz();
     isaretle();
     durumUygula();
     if (!kaydirIlk && y0) window.scrollTo(0, y0);
   }
-  var canliKod = "";
+  // Cevap gidince kart hemen düşer (veri yenilenmesini beklemez); başlıktaki sayı azalır, sıradaki soru açılır.
+  function kartDusur(kod) {
+    var kart = null;
+    Array.prototype.forEach.call(document.querySelectorAll(".sorular .soruKart"), function (k) { if (k.getAttribute("data-kod") === kod) kart = k; });
+    if (!kart) return;
+    var kap = kart.parentNode, gorunur = !kart.hidden;
+    kart.remove();
+    var kl = kap.querySelectorAll(".soruKart");
+    Array.prototype.forEach.call(kl, function (k, j) {
+      k.setAttribute("data-i", j);
+      var no = k.querySelector(".soruNo"); if (no) no.textContent = (j + 1) + "/" + kl.length;
+      if (gorunur) k.hidden = j !== 0;
+    });
+    var h = document.querySelector(".kutu.beklenen h3");
+    if (h) h.lastChild.textContent = h.lastChild.textContent.replace(/\((\d+)\)/, function (_, n) { return "(" + Math.max(0, Number(n) - 1) + ")"; });
+  }
+  var canliKod = "", canliAcik = false;
   function isaretle() {
     Array.prototype.forEach.call(document.querySelectorAll(".mad"), function (b) {
       b.classList.toggle("calisiyor", !!canliKod && b.getAttribute("data-kod") === canliKod);
@@ -113,33 +198,88 @@ details.hat>summary{list-style:none;display:flex;flex-wrap:wrap;gap:8px 12px;ali
   // VS Code paneli: {veri, canli} iletisi gelir (veri yenilenir, çalışan madde vurgulanır).
   window.addEventListener("message", function (e) {
     var d = e.data || {};
+    if (d.cevapsonuc) { // eklenti sonucu: başarılıysa kart düşer; hatada düğmeler geri açılır, hata yazılır
+      var cs = d.cevapsonuc;
+      Array.prototype.forEach.call(document.querySelectorAll(".cevapdurum"), function (x) {
+        if (x.getAttribute("data-kod") === cs.kod) x.textContent = cs.ok ? "cevap yazıldı" : "hata: " + (cs.hata || "");
+      });
+      Array.prototype.forEach.call(document.querySelectorAll('button.cevap[data-kod="' + String(cs.kod).replace(/"/g, "") + '"]'), function (b) { b.disabled = false; b.classList.remove("gidiyor"); });
+      if (cs.ok) kartDusur(cs.kod);
+      return;
+    }
+    if (d.canlidurum !== undefined) { canliD = d.canlidurum; bantCiz(); }
+    if (d.arasonuc) { document.getElementById("arasonuc").innerHTML = window.araSonucHtml(d.arasonuc); return; }
+    if (d.canlimd) { if (canliAcik) document.getElementById("okuyucu").innerHTML = window.okuyucuHtml(d.canlimd); return; } // CANLI.md izlenir: çekmece açıksa canlı yenilenir
+    if (d.notsonuc) { canliAcik = false; document.getElementById("okuyucu").innerHTML = window.okuyucuHtml(d.notsonuc); return; }
+    if (d.beyin !== undefined) window.beyinVarYap(d.beyin);
     if (d.canli !== undefined) canliKod = d.canli || "";
-    if (d.sonbak !== undefined) document.getElementById("sonbak").innerHTML = window.sonBakisHtml(d.sonbak);
+    if (d.sonbak !== undefined) { sonbakOz = d.sonbak; sonbakUygula(); }
     if (d.veri) ciz(d.veri); else isaretle();
   });
   document.addEventListener("input", function (e) {
     var t = e.target;
     if (!t.classList) return;
-    if (t.classList.contains("f-q")) suz.q = t.value;
+    if (t.classList.contains("f-q")) {
+      suz.q = t.value;
+      clearTimeout(araZaman);
+      araZaman = setTimeout(function () {
+        if (suz.q.trim().length < 2) document.getElementById("arasonuc").innerHTML = "";
+        else if (vs) vs.postMessage({ ara: { q: suz.q } });
+      }, 250);
+    }
     else if (t.classList.contains("f-durum")) suz.durum = t.value;
     else if (t.classList.contains("f-dal")) suz.dal = t.value;
     else return;
     yolCiz();
-    if (t.tagName === "SELECT" && son) { document.getElementById("suzgec").innerHTML = window.suzgecHtml(son, suz); document.getElementById("kok").innerHTML = window.yerlesimHtml(son, suz); durumUygula(); }
+    if (t.tagName === "SELECT" && son) { document.getElementById("kok").innerHTML = window.yerlesimHtml(son, suz, canliD); sonbakUygula(); yolCiz(); durumUygula(); }
   });
   document.addEventListener("click", function (e) {
     var t = e.target, c = document.getElementById("cekmece");
     if (!t.classList) return;
+    if (t.closest && t.closest(".beyin")) { canliAcik = false; if (vs) vs.postMessage({ beyin: true }); return; } // BEYİN: 00_INDEX.md okuyucuda
+    var chap = t.closest ? t.closest(".canlihap") : null;
+    if (chap) { canliAcik = true; if (vs) vs.postMessage({ canlimd: true }); return; } // Hap: CANLI.md son adımlar çekmecesi
+    var asec = t.closest ? t.closest(".arasec") : null;
+    if (asec) { e.preventDefault(); if (vs) vs.postMessage({ okuyucu: { yol: asec.getAttribute("data-yol") } }); return; }
+    var ok = t.closest ? t.closest(".oku, .nbag") : null;
+    if (ok) { // Okuyucuda aç: karar / sorun / ders ya da [[bağ]] panel içinde okunur
+      e.preventDefault();
+      if (vs) vs.postMessage(ok.classList.contains("nbag") ? { okuyucu: { yol: ok.getAttribute("data-not") + ".md" } } : { okuyucu: { tur: ok.getAttribute("data-tur"), ref: ok.getAttribute("data-ref") } });
+      return;
+    }
+    var ed = t.closest ? t.closest(".editorde") : null;
+    if (ed) { if (vs) vs.postMessage({ editorde: { yol: ed.getAttribute("data-yol") } }); return; }
+    if (t.classList.contains("okkapat")) { canliAcik = false; document.getElementById("okuyucu").innerHTML = ""; return; }
     var a = t.closest ? t.closest(".ac") : null;
     if (a) { // Tıkla aç: VS Code paneli notu ilgili satırda açar
       e.preventDefault();
       if (vs) vs.postMessage({ ac: { tur: a.getAttribute("data-tur"), ref: a.getAttribute("data-ref") } });
       return;
     }
-    if (t.classList.contains("cevap")) { // Kapı / soru cevabı: söz kutusuyla birlikte yh'ye gider
-      var kutu = t.parentNode.querySelector ? t.parentNode.querySelector(".soz") : null;
-      if (vs) vs.postMessage({ cevap: { tur: t.getAttribute("data-tur"), kod: t.getAttribute("data-kod"),
-        yanit: t.getAttribute("data-yanit"), soz: kutu ? kutu.value : "" } });
+    if (t.classList.contains("soruGez")) { // Soru gezinmesi: 1/N
+      var kart = t.closest(".soruKart"), kap = kart && kart.parentNode, kl = kap ? kap.querySelectorAll(".soruKart") : [];
+      var ni = (Number(kart.getAttribute("data-i")) + Number(t.getAttribute("data-yon")) + kl.length) % kl.length;
+      Array.prototype.forEach.call(kl, function (x, j) { x.hidden = j !== ni; });
+      return;
+    }
+    var yc = t.closest ? t.closest(".yenidenCevap") : null;
+    if (yc) { // Cevapladıkların: aynı soru açılır, kişi cevabı değiştirir
+      var li = yc.closest("li"), sk0 = li && li.querySelector(".soruKart");
+      if (sk0) { sk0.hidden = !sk0.hidden; yc.textContent = sk0.hidden ? "Cevabı değiştir" : "Vazgeç"; }
+      return;
+    }
+    var cv = t.closest ? t.closest("button.cevap") : null;
+    if (cv) { // Kapı / soru cevabı: düğme hemen "gidiyor" olur, sonuç gelince kart düşer (MOT-HRT-28a)
+      var sk = cv.closest(".soruKart"), yanit = cv.getAttribute("data-yanit"), soz = "", kd = cv.getAttribute("data-kod");
+      var yer = sk || cv.closest("li") || cv.parentNode, dsp = yer.querySelector(".cevapdurum");
+      if (sk && cv.classList.contains("gonder")) { var sb = sk.querySelector(".serbest"); yanit = sb ? sb.value.trim() : ""; }
+      if (!sk) { var kutu = yer.querySelector(".soz"); soz = kutu ? kutu.value : ""; }
+      if (!yanit) { if (dsp) dsp.textContent = "hata: cevap boş"; return; }
+      Array.prototype.forEach.call(yer.querySelectorAll("button.cevap"), function (b) { b.disabled = true; });
+      cv.classList.add("gidiyor");
+      if (dsp) dsp.textContent = "gönderiliyor…";
+      if (vs) vs.postMessage({ cevap: { tur: cv.getAttribute("data-tur"), kod: kd, yanit: yanit, soz: soz } });
+      else if (dsp) dsp.textContent = "yalnız VS Code panelinde cevaplanır";
       return;
     }
     if (t.classList.contains("eylem")) { // Sürdür / İncele: eklenti terminalde açar
@@ -150,13 +290,21 @@ details.hat>summary{list-style:none;display:flex;flex-wrap:wrap;gap:8px 12px;ali
       if (vs) vs.postMessage({ iste: { tur: t.getAttribute("data-tur"), hedef: t.getAttribute("data-hedef") } });
       return;
     }
-    if (t.classList.contains("sekme")) { ds.sekme = t.getAttribute("data-sekme"); sekmeUygula(); sakla(); return; }
+    if (t.classList.contains("detaylar")) { // Kart ayrıntısı: kartın tam içeriği sağ ayrıntı panelinde açılır
+      var kt = t.closest ? t.closest(".kutu") : null, ayp = document.getElementById("ayrinti");
+      if (kt && ayp) { var kl = kt.cloneNode(true), dd = kl.querySelector(".detaylar"); if (dd) dd.remove(); ayp.innerHTML = kl.innerHTML; }
+      return;
+    }
+    var ms = t.closest ? t.closest(".modsec") : null;
+    if (ms) { ds.klasik = ms.getAttribute("data-klasik") === "1"; sakla(); yolCiz(); durumUygula(); return; }
+    var hs = t.closest ? t.closest(".hist") : null;
+    if (hs) { var ay2 = document.getElementById("ayrinti"), hh = window.hatCekmeceHtml(son, hs.getAttribute("data-ana"), hs.getAttribute("data-hat")); if (ay2) ay2.innerHTML = hh.replace("cekmece", "ayr-ic"); else c.innerHTML = hh; return; }
     var ist = t.closest ? t.closest(".ist") : null;
-    if (ist) c.innerHTML = window.metroCekmeceHtml(son, ist.getAttribute("data-kod"));
+    if (ist) { var ay1 = document.getElementById("ayrinti"), mh = window.metroCekmeceHtml(son, ist.getAttribute("data-kod")); if (ay1) ay1.innerHTML = mh.replace("cekmece", "ayr-ic"); else c.innerHTML = mh; }
     else if (t.classList.contains("kodsec")) { if (t.tagName !== "INPUT") return; ds.kod = !!t.checked; kodUygula(); sakla(); }
     else if (t.classList.contains("mad")) {
       var ay = document.getElementById("ayrinti"), kd = t.getAttribute("data-kod");
-      if (ay && ds.sekme !== "metro") ay.innerHTML = window.cekmeceHtml(son, kd).replace("cekmece","ayr-ic"); else c.innerHTML = window.cekmeceHtml(son, kd);
+      if (ay) ay.innerHTML = window.cekmeceHtml(son, kd).replace("cekmece","ayr-ic"); else c.innerHTML = window.cekmeceHtml(son, kd);
     }
     else if (t.classList.contains("tema")) {
       var b = document.body, k = b.getAttribute("data-tema");

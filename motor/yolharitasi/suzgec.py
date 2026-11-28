@@ -8,7 +8,7 @@ from typing import Any
 
 from . import olay
 from .ayar import Ayar
-from .bicim import alan_yaz, kutu_degistir, not_yaz
+from .bicim import alan_sil, alan_yaz, kutu_degistir, not_yaz
 from .bilgi import Karar, karar_yaz, kararlar
 from .harita import Harita
 from .hata import YhHata
@@ -68,12 +68,90 @@ def onceki_karar(ayar: Ayar, h: Harita, soru: str, dugum: str = "", konu: str = 
     return en[1]
 
 
+KALIP_SECENEK = ["Şimdi yap", "Bekle, sonra sor", "Hayır, iptal"]
+
+
 def _soru_denetle(secenekler: list[str], oneri: str) -> None:
-    """Kişiye giden her soru en az 2 seçenek ve bir öneri taşır (MOT-KOS-35b)."""
+    """Kişiye giden her soru en az 2 örnek cevap ve bir öneri taşır (MOT-KOS-35b); soru cümlesini kapı sorusu / göç kurar."""
     if len(secenekler) < 2:
         raise YhHata("kişi sorusu en az 2 seçenek taşır: --secenek ... --secenek ... (önerilen önde)")
     if not oneri:
         raise YhHata("kişi sorusu öneri taşır: --oneri <seçeneklerden biri>")
+    if all(x in KALIP_SECENEK for x in secenekler):
+        raise YhHata(
+            "seçenekler soruya özgü olmalı (MOT-HRT-28b): 'Şimdi yap / Bekle, sonra sor / Hayır, iptal' kalıbı değil, "
+            "bu sorunun gerçek cevapları; önerilen önde"
+        )
+
+
+def _kisa(t: str, n: int) -> str:
+    t = " ".join(str(t).split()).rstrip(" .;:")
+    return t if len(t) <= n else t[: n - 1].rstrip() + "…"
+
+
+def kapi_sorusu(m: Any, neden: str) -> tuple[str, list[str], str]:
+    """Kişi / korunan yol / kişi kategorisi kapısı sorusu (MOT-HRT-15a, MOT-HRT-28b): soru ve seçenekler maddenin
+    kendisinden kurulur (konu, kabul, kapı nedeni); kalıp "Şimdi yap / Bekle / İptal" değil. Onay olmayan seçenekler
+    "Bekle" / "Hayır" ile başlar: `_onay_mi` onları ret sayar, kapı açılmaz."""
+    ne = neden.removeprefix("kapı: ")
+    konu = _kisa(m.deger("sade") or m.baslik, 90)
+    kabul = _kisa(str(m.deger("kabul") or "").split(";")[0], 70)
+    if ne.startswith("kişi ("):
+        kim = ne[len("kişi (") :].rstrip(")")
+        acik, bekle = f"bu iş senin onayını istiyor ({kim})", f"Bekle: önce {_kisa(kim, 50)} işini ben yapayım"
+    elif ne.startswith("korunan yol"):
+        dosya = ne[ne.find("(") + 1 :].rstrip(")") if "(" in ne else "korunan dosya"
+        acik, bekle = f"bu iş korunan dosyaya dokunuyor ({dosya})", f"Bekle: {_kisa(dosya, 40)} için önce planı göster"
+    elif ne == "kişi kategorisi":
+        acik, bekle = "bu alandaki işler senin onayınla yürür", "Bekle: önce öbür işler bitsin, sonra sor"
+    else:
+        acik, bekle = f"{ne} gerekiyor", "Bekle: sırası gelince yeniden sor"
+    evet = f"Evet, yap: {kabul or _kisa(konu, 60)}"
+    hayir = f"Hayır: {_kisa(konu, 50)} yapılmasın"
+    soru = f"{m.kod} {konu}: {acik}. Koşu bu işi şimdi yapsın mı; onaylıyor musun? ({KAPI_SORUSU})"
+    return soru, [evet, bekle, hayir], evet
+
+
+def eksik_doldur(ayar: Ayar) -> list[str]:
+    """Göç: seçeneksiz / önerisiz açık `[?]` sorulara kalıp seçenek + öneri yazar, soru cümlesine `?` ekler. Kodları döndürür."""
+    kodlar = []
+    for m0 in list(Harita.yukle(ayar).maddeler.values()):
+        if m0.kutu != "?":
+            continue
+        sec = m0.alanlar.get("secenek", [])
+        soru = str(m0.deger("soru") or "")
+        if len(sec) >= 2 and m0.deger("oneri") and (not soru or soru.rstrip().endswith("?")):
+            continue
+        yaz: list[tuple[str, str, bool]] = []
+        if soru and not soru.rstrip().endswith("?"):
+            yaz.append(("soru", f"{soru.rstrip(' .')}; onaylıyor musun?", False))
+        if len(sec) < 2:
+            yaz += [("secenek", x, True) for x in KALIP_SECENEK if x not in sec]
+        if not m0.deger("oneri"):
+            yaz.append(("oneri", sec[0] if sec else KALIP_SECENEK[0], False))
+        for ad, deger, coklu in yaz:
+            mm = Harita.yukle(ayar).madde(m0.id)
+            alan_yaz(mm.alan.satirlar, mm, ad, deger, coklu)
+            not_yaz(mm.alan.yol, mm.alan.satirlar)
+        kodlar.append(m0.kod)
+    return kodlar
+
+
+def soru_alanlari_yaz(ayar: Ayar, kimlik: str, soru: str, secenekler: list[str], oneri: str) -> None:
+    """Maddeye yeni soru: önce eski `secenek::` / `oneri::` satırları silinir (MOT-HRT-28a). Eskiden ekleniyordu: kapı
+    sorusunun kalıp seçenekleri ajanın sonraki sorusunun önünde kalıyor, panelde altı karışık cevap çıkıyordu."""
+    for ad in ("secenek", "oneri"):
+        mm = Harita.yukle(ayar).madde(kimlik)
+        if alan_sil(mm.alan.satirlar, mm, ad):
+            not_yaz(mm.alan.yol, mm.alan.satirlar)
+    for ad, deger, coklu in [
+        *([("soru", soru, False)] if soru else []),
+        *(("secenek", s, True) for s in secenekler),
+        *([("oneri", oneri, False)] if oneri else []),
+    ]:
+        mm = Harita.yukle(ayar).madde(kimlik)
+        alan_yaz(mm.alan.satirlar, mm, ad, deger, coklu)
+        not_yaz(mm.alan.yol, mm.alan.satirlar)
 
 
 def tamamla(secenekler: list[str], oneri: str = "") -> tuple[list[str], str]:
@@ -131,6 +209,17 @@ def suz(
                 )
                 olay.yaz(ayar.durum_dizini, "operator_karari", id=kimlik or None, karar=kk.id, tur=tur)
                 return Sonuc("OTONOM", secim, kaynak=kk.id)
+        from . import onaytur
+
+        toplanan = onaytur.etkin()
+        if m is not None and toplanan is not None:
+            # yarım hat zinciri (MOT-BAS-26c): soru maddeye [?] düşmez, tek onay turuna ertelenir; zincir sürer
+            if m.kutu == "x":
+                raise YhHata(f"{m.kod} bitmiş; soru için yeni madde ya da sorun açın")
+            _soru_denetle(secenekler, oneri)
+            onaytur.ertele(ayar, toplanan.konu, soru, secenekler, oneri, m.id, konu)
+            olay.yaz(ayar.durum_dizini, "soru", id=m.id, neden="onay turuna ertelendi")
+            return Sonuc("SOR", soru.strip(), kaynak="onay turu", secenekler=secenekler, oneri=oneri)
         if m is None and konu == "fikir":
             _soru_denetle(secenekler, oneri)
             # /yh-fikir: henüz madde yok; soru aynı turda kişiye sorulur, cevap `yh karar … --konu fikir` olur
@@ -144,14 +233,7 @@ def suz(
         satirlar = m.alan.satirlar
         kutu_degistir(satirlar, m, "?")
         not_yaz(m.alan.yol, satirlar)
-        for ad, deger, coklu in [
-            ("soru", soru.strip(), False),
-            *(("secenek", s, True) for s in secenekler),
-            *([("oneri", oneri, False)] if oneri else []),
-        ]:
-            mm = Harita.yukle(ayar).madde(m.id)
-            alan_yaz(mm.alan.satirlar, mm, ad, deger, coklu)
-            not_yaz(mm.alan.yol, mm.alan.satirlar)
+        soru_alanlari_yaz(ayar, m.id, soru.strip(), secenekler, oneri)
         olay.yaz(ayar.durum_dizini, "soru", id=m.id, neden=f"her_zaman_sor: {zorunlu}" if zorunlu else "kapsam dışı")
         return Sonuc("SOR", soru.strip(), secenekler=secenekler, oneri=oneri)
 
@@ -189,7 +271,12 @@ def cevap(ayar: Ayar, kimlik: str, cevap_metni: str, kapsam: str = "madde", konu
         olay.yaz(ayar.durum_dizini, "cevap", id=m.id, karar=k.id, ayni=ayni or None)
         kodlar = [Harita.yukle(ayar).madde(i).kod for i in ayni]
     kapi_cevabi_uygula(ayar, {m.id, *ayni})
-    return {"karar": k.id, "madde": m.kod, "kapanan_sorun": kapanan, "ayni_soru": kodlar}
+    sonuc: dict[str, Any] = {"karar": k.id, "madde": m.kod, "kapanan_sorun": kapanan, "ayni_soru": kodlar}
+    from . import onaytur
+
+    if m.deger("hat") == "yarim" and m.deger("asama") == onaytur.ASAMA:
+        sonuc["onay_turu"] = onaytur.cevapla(ayar, m.id)  # tek onay turu: cevap konulara dağılır, zincir sürer
+    return sonuc
 
 
 # Koşunun kişi kapısı sorusunun eki (kos.askiya_al); bu ekli soruya onay cevabı maddeye `onay::` yazar

@@ -48,7 +48,7 @@ class Yerlesim(unittest.TestCase):
         h = self.html()
         parcalar = (
             'class="f-durum"', 'class="f-dal"', "Soru bekleyen", "Motor (1/4)",
-            'class="tema"', "Gece sürücüsü: Canlı", "yh/gece")
+            'class="tema"', "Koşu: Canlı", "yh/gece")
         for parca in parcalar:
             self.assertIn(parca, h)
 
@@ -74,11 +74,24 @@ class Yerlesim(unittest.TestCase):
     def test_metin_kacirilir(self) -> None:
         self.assertNotIn("<b>?", self.html())
 
-    def test_sayfada_iki_sekme(self) -> None:
+    def test_sayfada_sekme_yok(self) -> None:
         s = (KOK / "harita" / "harita.html").read_text(encoding="utf-8")
-        self.assertIn('data-sekme="pano"', s)
-        self.assertIn('data-sekme="metro"', s)
-        self.assertIn("yerlesimHtml(v, suz)", s)
+        self.assertNotIn("data-sekme", s)
+        self.assertNotIn('role="tab"', s)
+        self.assertIn("yerlesimHtml(v, suz, canliD)", s)
+        self.assertIn("repeat(6,minmax(0,1fr))", s)
+        self.assertIn("@media(max-width:1280px){.kartlar{grid-template-columns:repeat(3", s)
+
+    def test_16a_tek_sayfa_bolgeleri(self) -> None:
+        h = self.html()
+        parcalar = (
+            'class="ust"', 'id="sonbak"', 'class="kartlar"', 'class="orta"',
+            'id="yol"', 'id="ayrinti"', 'class="alt-serit"')
+        sira = [h.index(x) for x in parcalar]
+        self.assertEqual(sira, sorted(sira))
+        self.assertEqual(h.count("Detaylar →"), 6)
+        for ad in ("7 günlük özet", "Kararlar", "Gece raporu ve limitler"):
+            self.assertIn(ad, h)
 
 
 if __name__ == "__main__":

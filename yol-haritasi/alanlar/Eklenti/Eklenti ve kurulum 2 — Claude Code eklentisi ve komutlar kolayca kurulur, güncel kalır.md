@@ -17,3 +17,25 @@ Amaç: Claude Code eklentisi ve komutlar kolayca kurulur, güncel kalır.
   - kaynak:: [[K-0085 Eksik yh komutları kurulsun, yh-agir silinsin]]
   - sade:: Kurulumdan sonra silinen komut menüde kalmaz, yeni komut hemen görünür
   - kanit:: test 627/627; dosya: kur_kullanici.py
+- [ ] **6** Araç envanteri: proje, kullanıcı ve eklenti skill / komut / kanca / MCP / eklenti listesi, salt okuma (yh arac) [id:: ekl-kur-6] ^ekl-kur-6
+  - kaynak:: [[F-0020 Araç denetimi projede gereksiz skill kanca MCP eklentiyi ölç]]
+  - efor:: sonnet-medium
+  - [ ] **6a** Ölçüm: son 30 gün oturum kaydından kanca başına bayt, MCP sunucusu başına çağrı, skill çağrısı; token tahmini (test) [id:: ekl-kur-6a] ^ekl-kur-6a
+    - kaynak:: [[F-0020 Araç denetimi projede gereksiz skill kanca MCP eklentiyi ölç]]
+    - efor:: sonnet-medium
+  - [ ] **6b** Uygunluk: amaç kararı ve proje yapısıyla eşleştirme; kullanılmayan ve uzak = kapat adayı, belirsiz = koru (test) [id:: ekl-kur-6b] ^ekl-kur-6b
+    - kaynak:: [[F-0020 Araç denetimi projede gereksiz skill kanca MCP eklentiyi ölç]]
+    - efor:: sonnet-medium
+  - [ ] **6c** Ekleme önerisi: yh hat skill adayları ve yapıya uygun skill / MCP; ağ izinliyse arama; kurulum kişiye (test) [id:: ekl-kur-6c] ^ekl-kur-6c
+    - kaynak:: [[F-0020 Araç denetimi projede gereksiz skill kanca MCP eklentiyi ölç]]
+    - efor:: sonnet-medium
+  - [x] **6d** Uygula: tek soru turu, onayla proje .claude/settings.json'a yazar, yedek ve geri alma; kullanıcı düzeyi yalnız öneri (test) [id:: ekl-kur-6d] ^ekl-kur-6d
+    - kaynak:: [[F-0020 Araç denetimi projede gereksiz skill kanca MCP eklentiyi ölç]]
+    - efor:: sonnet-medium
+    - kanit:: test 854/854; dosya: motor/yolharitasi/arac_uygula.py, tests/test_arac_uygula.py
+  - [ ] **6e** Bağlantı: yarım zincirde sorgudan sonra, yeni projede skill aşaması araç aşamasına genişler, saglik hatırlatır (test) [id:: ekl-kur-6e] ^ekl-kur-6e
+    - kaynak:: [[F-0020 Araç denetimi projede gereksiz skill kanca MCP eklentiyi ölç]]
+    - efor:: sonnet-medium
+  - [ ] **6f** Uçtan uca: örnek kasada sahte kayıtlarla ölçüm, öneri, yazım ve geri alma (test) [id:: ekl-kur-6f] ^ekl-kur-6f
+    - kaynak:: [[F-0020 Araç denetimi projede gereksiz skill kanca MCP eklentiyi ölç]]
+    - efor:: sonnet-medium

@@ -170,7 +170,8 @@ def _soru_baglami(h: Harita, hedef: str) -> list[str]:
             sonuc.append(f"istek soru {ad}: {v[:200]}")
     sonuc.append(
         f"istek soru kuralı: seçenekleri gerekçe + sonuçla zenginleştir (2-3 seçenek, öneri ilkte): "
-        f'`yh ayarla {q.kod} secenek "…" --neden "istek"`; soruyu kapatma, cevabı kişi verir'
+        f'`yh ayarla {q.kod} secenek "önerilen — gerekçe; sonuç | diğer — … | …" --neden "istek"` (hepsini değiştirir, '
+        f"öneri ilk seçenek olur); soruyu kapatma, cevabı kişi verir"
     )
     return sonuc
 

@@ -36,3 +36,9 @@ Amaç: Sorgulama beyni, devir kartı ve dosya yeri düzeni.
     - sade:: Haritada tekrar eden hatalar sayısıyla görünür, eski hatalar da taranır
     - efor:: sonnet-medium
     - kanit:: test: 632 test OK (yeni tests/test_kalip_tara.py 5 test); ruff ve mypy temiz. kalip.tekrarlar -> haritaveri sorunlar['tekrarlar']; kalip.gecmis_tara + yh ders tara (kuru koşu, --yaz ile açar); gerçek günlükte kuru koşu 0 kalıp
+- [ ] **7** Süzgeç yanlış CEVAP: ilgisiz karar eşleşmesi (komut haritası yeri sorusuna K-0020 döndü) [id:: mot-bey-7] ^mot-bey-7
+  - kabul:: yh sor --kisiye 'Komut haritası haritada nerede dursun?' K-0020'yi cevap saymaz; eşleşme eşiği konu ve anahtar sözcükle sıkılaşır, örnek test
+  - boyut:: S
+  - efor:: sonnet-medium
+  - kaynak:: [[K-0107 Not 3 bağımsız işe bölünsün mü yarım hat zinciri, araç denetimi]]
+  - sade:: Soru süzgeci ilgisiz eski kararı cevap diye vermez.

@@ -334,6 +334,13 @@ Claude kişiye soru sormadan önce soruyu süzgece verir:
 - **SOR:** `her_zaman_sor` listesindeyse, kapsam dışındaysa ya da geri dönüşü zorsa soru listeye girer:
   - biçim: tek cümle soru, neyi beklettiği, en çok 3 seçenek (önerilen önde, gerekçesiyle);
   - madde `[?]` olur, iş başka maddeyle sürer.
+  - seçenekler bu sorunun gerçek cevaplarıdır; "Şimdi yap / Bekle / İptal" kalıbı reddedilir. Yeni soru maddenin eski
+    seçeneklerini siler. Kapı sorusu (kişi / korunan yol / kişi kategorisi) seçeneklerini maddenin konusu, kabulü ve kapı
+    nedeninden kurar; onay olmayan seçenek "Bekle" / "Hayır" ile başlar (MOT-HRT-28b).
+- **Panelden cevap:** harita panelinde soru Claude sohbetindeki gibi gelir: soru, altında A / B / C seçenek (önerilen önde,
+  etiketli), en altta "Diğer" (kişi kendi cevabını yazar). Tıklanan soru hemen listeden düşer. Maddeyi açmayan cevap ("Bekle",
+  "Hayır") karar olur, madde `[?]` kalır ama soru "Senden beklenen" sayısından çıkar, "Cevapladıkların" listesine geçer; oradan
+  cevap değiştirilebilir. Aynı maddeye yeni soru gelince yeniden sayılır (MOT-HRT-28a).
 - **Soru turu:** bekleyen sorular alana göre gruplanır ve tek seferde sorulur. Oturum başında ya da kişi "benden ne bekliyorsun?"
   deyince gelir.
 - **Karar hafızası:** her cevap `kararlar/K-NNNN.md` olur; içinde soru, cevap, tarih ve kapsam (madde / alan / proje / bütün
@@ -453,7 +460,7 @@ Biten alanlar arşive indiğinde (§23.4) Roadmap'ta tek çizili satır olarak k
 ### 11.2 "Nerede kaldık?"
 
 1. `yh sor kaldigimiz_yer` çalışır (§8.2) ve cevabı sohbete yazar.
-2. Obsidian `Roadmap` notunu açar: `obsidian://open?vault=<kasa>&file=yol-haritasi/Roadmap` (Windows'ta `start ""`).
+2. Harita panelini (yoksa `Harita.html`) açar.
 3. ▶ işaretli satır kaldığımız yerdir.
 
 Aynı şey otomatik olarak da olur:
@@ -463,46 +470,34 @@ Aynı şey otomatik olarak da olur:
 
 ### 11.3 Soy ağacı görünümü
 
-> **K-0071 (2026-11-27):** Ana harita VS Code eklentisi (yedek: `Harita.html`). Obsidian isteğe bağlıdır: notlar md kalır;
-> `yh-agac` eklentisi ve `Harita.canvas` varsayılan kurulumdan çıkar, yeni özellik almaz. `Harita.canvas` yalnız `.yolharitasi.toml`
-> içinde `[gorunum] obsidian = true` ise ya da dosya zaten varsa üretilir; `yh kur --eklenti` yalnız kişi isterse (`--onay`) çalışır.
-> K-0067'nin yerine geçer. Aşağıdaki canvas anlatımı isteyen kişi içindir.
+> **F-0019 (2026-11-28):** Obsidian kalktı; K-0071'in "Obsidian isteğe bağlı" kısmının yerine geçer. Ana harita VS Code paneli
+> (yedek: tarayıcıda `Harita.html`). Not okuma, `[[bağ]]` gezintisi, geri bağlantı, not araması, canlı adımlar ve BEYİN'in salt
+> okuma görünümü panelde durur. `yh-agac` eklentisi, `Harita.canvas` ve `obsidian://` açma depodan silinir. Notlar düz md
+> kalır; Obsidian'da açmak isteyen kişi kasayı kendi açar, motor buna dokunmaz.
+>
+> **Kokpit canlı bandı (MOT-HRT-28c):** kokpitin en üstünde çalışan ajanın işi, modeli, süresi, adım sayısı ve son altı adımı
+> durur; eklenti `kos_canli.json` ve `CANLI.md` değişince yalnız bandı yeniler (yazılan cevap silinmez). Koşu durunca son çıkış
+> nedeni görünür.
 
-Obsidian'ın yerleşik grafik görünümü serbest yerleşimlidir; ağacı yukarıdan aşağı dizemez. Bu yüzden soy ağacı üç yoldan çizilir:
+Soy ağacı harita panelinde çizilir: en üstte Roadmap, altında kategoriler, alanlar, istenirse maddeler; kardeşler yan yana, üst
+kutu çocuklarının ortasında. Kutu rengi durumu gösterir: yeşil bitti, sarı yarım, mavi şimdi, mor karar, kırmızı engelli. Her kutu
+ilgili notu panelde açar. Roadmap notunun başında ayrıca küçük bir Mermaid `flowchart TD` ağacı (yalnız kategoriler ve kilometre
+taşları) durur.
 
-1. **`Harita.canvas` (yerleşik, önerilen):**
-   - Kod her kutunun yerini hesaplayıp yazar: en üstte Roadmap, altında kategoriler, onların altında alanlar; istenirse bir
-     seviye daha, maddeler.
-   - Yerleşim soy ağacı gibi yukarıdan aşağıdır; kardeşler yan yana, üst kutu çocuklarının ortasında durur.
-   - Kutu rengi durumu gösterir: yeşil bitti, sarı yarım, mavi şimdi, mor karar, kırmızı engelli.
-   - Her kutu ilgili nota bağlantıdır.
-   - Alanlar arası bağımlılıklar ince oklarla çizilir.
-2. **Roadmap notunun başında küçük bir ağaç:** Mermaid `flowchart TD` ile yalnız kategoriler ve kilometre taşları. Yerleşiktir, eklenti
-   gerekmez.
-3. **İsteğe bağlı eklenti (kurulum kişinin):** [Juggl](https://community.obsidian.md/plugins/neo4j-graph-view) hiyerarşik (dagre)
-   yerleşim sunuyor; [Tree Graph View](https://community.obsidian.md/plugins/tree-graph-view) notları ağaç biçiminde diziyor. Motor
-   bunlara bağımlı değildir.
-
-Yerleşik grafik görünümü yine durur: kategori başına renk grubu, sorunlar kırmızı (§11.4).
-
-**Bitiş (`Bitiş.md`):** Obsidian'ın yerleşik Mermaid `gantt` çizimi. Bugünden son kilometre taşına kadar kalan alanlar, tahmini süre
-ve bağımlılık sırasıyla çizilir.
+**Bitiş (`Bitiş.md`):** Mermaid `gantt` çizimi. Bugünden son kilometre taşına kadar kalan alanlar, tahmini süre ve bağımlılık
+sırasıyla çizilir.
 - **Tahmin:** `boyut` S / M / L = 1 / 2 / 4 oturum varsayılır; olay günlüğündeki gerçek hızla düzeltilir. İlk haftalarda güven
   düşüktür ve bu dosyada açıkça yazar.
 
-**Tasks sorguları** (eklenti kuruluysa canlı):
-- hazır işler: `not done` + `is not blocked`;
-- engelliler;
-- kişi bekleyenler.
+**Hazır işler / engelliler / kişi bekleyenler** panelde ve `yh sira` çıktısında görünür.
 
 ### 11.4 Diğer görünümler ve üretilen dosyalar
 
-- **Grafik görünümü:** kategori başına renk grubu, sorunlar kırmızı.
-- **Yerel grafik:** `SIMDI.md` açıkken sıradaki maddenin komşuları görünür.
+- **Panel:** kategori başına renk, sorunlar kırmızı; seçili maddenin komşuları (bağ ve geri bağlantı) yan çekmecede.
 
 **Üretilen dosyalar yalnız şunlar:**
 - `Roadmap.md` (pano + içindekiler);
-- `SIMDI.md`, `Bitiş.md`, `Harita.canvas` (soy ağacı; yalnız Obsidian istenirse, K-0071);
+- `SIMDI.md`, `Bitiş.md`;
 - `00 Proje Tanıtımı.md`;
 - `_durum/devir.md`;
 - `_durum/harita.json` (F-0012 harita verisi: pano; `yh uret` yeniler, okuma kipinde yazılmaz, git dışı).
@@ -1154,6 +1149,17 @@ Kod yazılmadan önce yapılacak her şey sırayla, Claude'un sorularıyla kurul
   öncelikleri yalnız bellekte uygulayıp olacak `sıra N`'yi gösterir. Hat maddeleri, kişi bekleyen, havuz, `[?!-]` altı, düğüm
   katmana girmez. Kişinin yazdığı öncelik ezilmez (çelişki "dokunulmadı" listelenir); yazım `yh ayarla` gibi günlüğe nedenle
   (`yeniden_kucuk`), özet `yarim_sira` olayı. Ağaca dökülmüş dal yoksa yeni dal katmanı yok, `--uygula` reddeder.
+  **Tek onay turu** (MOT-BAS-26c): zincirde kişili adımlar (`amac`, `taban`, `bulgular`, sorgu, `bosluk`, `ayikla`) `--tur` ile
+  çalışır: süzgeç soruyu maddeye `[?]` yazmaz, `_durum/yarim.json` `onaylar` altına erteler; taban komutları onaysız çalışmaz.
+  Kişisiz adımlar sürer. Ertelenen konu hattın onay turu maddesine (`asama:: mot-bas-26c`, kod kapısı adımından önce)
+  `bekleyen:: N` yazar; tur bitmeden `sira.kod_kapisi` hat dışı maddeyi bekletir. `yh yarim tur` konuların hepsini numaralı
+  tek soruda sorar (aynı süzgeç konusu tek numara). Cevap `hepsi` | `hepsi; 2: <cevap>` | `1: <cevap>; …` | `bekle`; her konu
+  kendi yoluyla uygulanır (karar notu, bulgu / ayıklama `onay`, taban bir kez), zincir kaydında onay bekleme işareti düşer,
+  kalan yoksa tur maddesi kişi kanıtıyla kapanır; kalan konu sonraki turda yeniden sorulur.
+  **Sorgu kendiliğinden** (MOT-BAS-26d): mimari bulgulardan (10d) sonra zincirde dört sorgu adımı: `yh sorgula tara --tur`
+  (motor taraması + yarım modu), `paket --ajan --tur` (istem `_durum/sorgu_paket.md`), `bulgu --tur` (Claude'un JSON çıktısı
+  `_durum/sorgu_ajan.md`; kanıtsız düşer), `uygula --tur` (mekanik yama; anlam soruları onay turuna `sorgu` konusu olarak).
+  Kişi `/yh-sorgula` yazmaz. Yarım hatlı projede açık KRİTİK sorgu bulgusu kod kapısını kapalı tutar (`sira.yarim_kritik`).
 - **Faz = kilometre taşı** (K-0008): faz zaman ekseni, dal konu ekseni. `yh kilometre "<ad>" --hedef … --bitti … --sira N --kapi
   sirali|serbest` not açar; madde (ya da üstü) `kilometre::` taşır, yoksa alanınki geçerlidir. Sıralı kilometrenin maddesi, daha küçük
   sıralı kilometre bitmeden başlamaz (`sira.faz_kapisi`).

@@ -8,6 +8,7 @@ import unittest
 from pathlib import Path
 
 from tests.canli import gecici_mi
+from yolharitasi import gizlilik
 
 KOK = Path(__file__).resolve().parent.parent
 YASAK = "va" + "rez"  # bu dosyanın kendisi bekçiye takılmasın
@@ -43,12 +44,13 @@ class BekciTesti(unittest.TestCase):
             self.assertNotIn(YASAK, str(p.relative_to(KOK)).lower(), f"yol: {p.relative_to(KOK)}")
 
     def test_icerikte_yok(self) -> None:
+        kamu = gizlilik.kamu_kimligi(KOK)  # yazar adı istisnası: kişinin bilerek seçtiği görünen ad (karar / eklenti bilgisi)
         for p in _dosyalar():
             try:
-                metin = p.read_text(encoding="utf-8", errors="replace").lower()
+                metin = p.read_text(encoding="utf-8", errors="replace")
             except FileNotFoundError:
                 continue  # taramadan sonra silindi (MOT-CEK-7)
-            self.assertNotIn(YASAK, metin, f"içerik: {p.relative_to(KOK)}")
+            self.assertTrue(gizlilik.serbest_mi(metin, YASAK, kamu), f"içerik: {p.relative_to(KOK)}")
 
 
 if __name__ == "__main__":

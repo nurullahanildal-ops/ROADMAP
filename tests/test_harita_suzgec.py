@@ -88,7 +88,7 @@ class SuzgecTest(unittest.TestCase):
         self.assertNotIn("bitti", m)
 
     def test_tema_css_ve_kablolama(self) -> None:
-        for p in ("data-tema", "prefers-color-scheme:dark", "suzgecHtml", 'id="suzgec"'):
+        for p in ("data-tema", "prefers-color-scheme:dark", "yerlesimHtml"):
             self.assertIn(p, HTML)
 
 

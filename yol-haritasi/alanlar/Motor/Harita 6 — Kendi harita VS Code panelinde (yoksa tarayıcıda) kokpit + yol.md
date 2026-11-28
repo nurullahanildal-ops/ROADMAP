@@ -13,3 +13,60 @@ kod: MOT-HRT
   - sade:: Kurulan harita paneli dosya bulamayıp hata veriyordu; artık gerekenleri yanında taşır
   - bulundu:: mot-hrt-3d
   - kanit:: test 800 koştu: 799 OK, 1 zaman testi (test_2000_madde 2,34 sn > 2 sn) yük altında; tek başına 2/2 OK; yeni tests/test_vsix.py 2 test (paket harita + kaynak.json, kurulu düzende node ile sayfa açılır); ruff temiz; mypy temiz / ölçüm: kurulu eklentide harita/harita.html ve kaynak.json var / dosya: eklenti/yh-harita/extension.js, motor/yolharitasi/vsix.py
+- [x] **15** Sorular haritadan cevaplanır: her soru örnek cevaplarla, cevap Claude'a döner [id:: mot-hrt-15] ^mot-hrt-15
+  - efor:: sonnet-medium
+  - oncelik:: P0
+  - sade:: Claude'un sorduğu her soru haritada örnek cevaplarla durur ve oradan cevaplanır
+  - [x] **15a** Her kişi sorusu soru cümlesi + en az 2 örnek cevap + öneri taşır; kapı soruları kalıp seçenek alır; eski sorular göçle doldurulur [id:: mot-hrt-15a] ^mot-hrt-15a
+    - kabul:: yh sor --kisiye seçeneksiz / önerisiz reddeder; kisi:: / §8 / korunan yol / kişi kategorisi kapısı soru açarken kalıp seçenek (Şimdi yap / Bekle, sonra sor / Hayır, iptal) + öneri ve '... onaylıyor musun?' soru cümlesi yazar; askiya_al da aynı; açık [?] sorular göçle doldurulur (YAY-HER-1m, 1n); test
+    - boyut:: M
+    - efor:: sonnet-medium
+    - oncelik:: P0
+    - dosyalar:: motor/yolharitasi/kos.py, motor/yolharitasi/suzgec.py, motor/yolharitasi/cli.py, motor/yolharitasi/haritaveri.py, tests/test_soru_secenek.py
+    - sade:: Her soru haritada seçilebilir örnek cevaplarla gelir
+    - kanit:: test 803/803 (test_soru_secenek 3 yeni), ruff+mypy temiz; suzgec.kapi_sorusu/eksik_doldur, kos.askiya_al kalıp seçenek+öneri+'onaylıyor musun?'; göç gerçek [?] sorulara uygulandı
+  - [x] **15b** Senden beklenen kartı: soru tek tek (1/N gezinme), örnek cevaplar düğme (öneri vurgulu), kendi cevabın kutusu + Gönder, Öneri iste [id:: mot-hrt-15b] [dependsOn:: mot-hrt-16a] ^mot-hrt-15b
+    - kabul:: maket: yol-haritasi/maket/pano-1.png, pano-2.png (3B ada resmi hariç); her soru için seçenek düğmeleri + serbest cevap + Gönder; kapı sorusu Onayla / Reddet + söz; gönderince satırda 'gönderildi / hata: …' durumu; test
+    - boyut:: S
+    - efor:: sonnet-medium
+    - oncelik:: P0
+    - dosyalar:: harita/kokpit.js, harita/harita.html, tests/test_harita_cevap.py
+    - sade:: Soru kartında örnek cevaplar düğme olarak durur, tek tıkla cevaplanır
+    - kanit:: test 808/808, ruff temiz; harita/kokpit.js soruKarti (1/N gezinme, öneri vurgulu düğme, kendi cevap kutusu+Gönder, Öneri iste), harita.html durum satırı, test_harita_cevap.py
+    - bulunan:: 0/2
+- [ ] **16** Tek sayfa pano: maket düzeni, metro ortada, sekme yok [id:: mot-hrt-16] ^mot-hrt-16
+  - efor:: sonnet-medium
+  - oncelik:: P0
+  - sade:: Harita tek sayfada bütün kartları ve metro hattını maketteki düzende gösterir
+  - [x] **16a** Yerleşim iskeleti tek sayfa: üst şerit, son bakış bandı, altı kart tek satır, ortada metro + sağ ayrıntı, alt şerit; sekmeler kalkar [id:: mot-hrt-16a] [dependsOn:: mot-hrt-15a] ^mot-hrt-16a
+    - kabul:: maket: yol-haritasi/maket/pano-1.png, pano-2.png (3B ada resmi hariç); sekme yok; altı kart eşit yükseklikte tek satır (taşan içerik kart içinde kayar, 'Detaylar →'); orta satır metro (geniş) + ayrıntı paneli; alt satır 7 günlük özet, kararlar, gece raporu + limitler; 1280 px altında kartlar 3+3; test
+    - boyut:: M
+    - efor:: sonnet-medium
+    - oncelik:: P0
+    - dosyalar:: harita/harita.html, harita/kokpit.js, tests/test_harita_kokpit.py
+    - sade:: Harita sekmesiz tek sayfaya geçer, kartlar düzgün dizilir
+    - kanit:: test 804/804, ruff temiz, mypy temiz; harita.html sekmesiz tek sayfa, 6 kart tek satır (1280 altı 3+3), orta metro+ayrıntı, alt 3 kutu; dosya: harita/harita.html, harita/kokpit.js, tests/test_harita_yerlesim.py
+  - [x] **16b** Metro hattı maket gibi: alanlar soldan sağa tek hatta istasyon (ad + %), duruma göre renk, Buradasın; istasyona tıklayınca maddeleri ayrıntıda; Klasik liste aynı bölümde düğmeyle [id:: mot-hrt-16b] [dependsOn:: mot-hrt-15b] ^mot-hrt-16b
+    - kabul:: maket: yol-haritasi/maket/pano-1.png, pano-2.png (3B ada resmi hariç); istasyonlar bağlı tek hat (SVG), biten yeşil, devam sarı, soru mavi, engel kırmızı, yapılacak gri; Buradasın rozeti yürüyen / sıradaki alanda; tıklayınca sağ panelde alanın maddeleri; Klasik düğmesi bugünkü şerit görünümü; test
+    - boyut:: M
+    - efor:: sonnet-medium
+    - oncelik:: P0
+    - dosyalar:: harita/kokpit.js, harita/harita.html, motor/yolharitasi/haritaveri.py, tests/test_harita_metro.py
+    - sade:: Yol haritası maketteki gibi alanları birbirine bağlayan tek hat olur
+    - kanit:: test 813/813 yeşil, ruff+mypy temiz; tests/test_harita_metro.py: 5 yeni test; harita/kokpit.js metroHatHtml+hatCekmeceHtml, harita/harita.html Klasik düğmesi; maket yol-haritasi/maket/pano-1.png
+- [x] **17** Panel Python çağrısı çok platform: py -3.12 yerine kurulumun başlatıcısı (Windows py -3, Linux / Mac python3) [id:: mot-hrt-17] ^mot-hrt-17
+  - kabul:: extension.js komutu platforma göre seçer; test sahte platformla iki yol
+  - boyut:: S
+  - efor:: sonnet-medium
+  - oncelik:: P1
+  - dosyalar:: eklenti/yh-harita/extension.js, tests/test_harita_cevap.py, tests/test_harita_iste.py
+  - sade:: Panel düğmeleri Linux ve Mac'te de çalışır
+  - kanit:: test 17/17 test_harita_cevap+test_harita_iste; ruff temiz; dosya: eklenti/yh-harita/extension.js, tests/test_harita_cevap.py
+- [x] **18** Kurulu eklenti güncel kalır: depodaki panel dosyası değişince kurulum yenilenir ya da panel 'eski' uyarısı ve tek tık yenile gösterir [id:: mot-hrt-18] ^mot-hrt-18
+  - kabul:: vsix içine kaynak özeti yazılır; panel açılınca depo özetiyle karşılaştırır, farklıysa uyarı + Yenile (yh kur --vsix --onay); kur_kullanici --guncelle vsix'i de yeniler (onaylı); test
+  - boyut:: S
+  - efor:: sonnet-medium
+  - oncelik:: P1
+  - dosyalar:: eklenti/yh-harita/extension.js, motor/yolharitasi/vsix.py, kur_kullanici.py, tests/test_vsix.py
+  - sade:: Harita paneli depoyla güncel kalır, eskiyse kendisi söyler
+  - kanit:: test 829/829 geçti; ruff ve mypy temiz; dosya: motor/yolharitasi/vsix.py, eklenti/yh-harita/extension.js, kur_kullanici.py, tests/test_vsix.py

@@ -1,9 +1,0 @@
-{
-  "id": "yh-agac",
-  "name": "Soy ağacı",
-  "version": "0.1.0",
-  "minAppVersion": "1.4.0",
-  "description": "Yol haritasını yukarıdan aşağı soy ağacı olarak çizer. _durum/agac.json dosyasını okur; bağımlılıksız.",
-  "author": "yol-haritasi",
-  "isDesktopOnly": false
-}

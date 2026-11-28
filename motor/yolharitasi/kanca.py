@@ -120,6 +120,14 @@ def _karsilama(ayar: Any, h: Any, s: dict[str, int], girdi: dict[str, Any], acic
 
 
 def baslangic(girdi: dict[str, Any]) -> dict[str, Any] | None:
+    ana = _baslangic(girdi)
+    cevap = None
+    with contextlib.suppress(Exception):
+        cevap = _cevap_baglami(girdi, "SessionStart")
+    return _birlestir(ana, cevap)
+
+
+def _baslangic(girdi: dict[str, Any]) -> dict[str, Any] | None:
     from .beyin import kaldigimiz_yer
     from .gorunum import sayilar
     from .harita import Harita
@@ -341,7 +349,7 @@ def kapanis(girdi: dict[str, Any]) -> dict[str, Any] | None:
     return None
 
 
-def istek(girdi: dict[str, Any]) -> dict[str, Any] | None:
+def _istek_kos(girdi: dict[str, Any]) -> dict[str, Any] | None:
     """UserPromptSubmit (MOT-KOS-36c): kos kipinde canlı sürücü varken kişi yazarsa dur isteği yazılır (eldeki madde biter,
     koşu durur). Sürücünün kendi alt oturumu (`YH_KOS_SURUCU`), gece kipi, ölü / bayat sürücü ve boş istem dokunmaz."""
     from . import kos
@@ -368,6 +376,82 @@ def istek(girdi: dict[str, Any]) -> dict[str, Any] | None:
         "hookEventName": "UserPromptSubmit",
         "additionalContext": "[yh] koşu sürücüsü çalışıyordu: dur isteği yazıldı, eldeki madde bitince durur.",
     }}
+
+
+CEVAP_ILETILDI = "cevap_iletildi.json"
+CEVAP_YASI_GUN = 3
+CEVAP_EN_COK = 5
+
+
+def _haritadan_cevap(ayar: Any, girdi: dict[str, Any]) -> str | None:
+    """MOT-HRT-15d: haritadan (ya da `yh cevap` ile) verilmiş, Claude'a henüz iletilmemiş kişi cevapları; her cevap bir kez.
+    Sürücünün alt oturumu almaz (cevap kişinin sohbetine gider). Okunamazsa sessiz."""
+    if os.environ.get("YH_KOS_SURUCU"):
+        return None
+    from datetime import datetime, timedelta
+
+    from . import bilgi, olay
+
+    yol = ayar.durum_dizini / CEVAP_ILETILDI
+    try:
+        v = json.loads(yol.read_text(encoding="utf-8")) if yol.is_file() else []
+        iletildi = {str(x) for x in v} if isinstance(v, list) else set()
+    except (OSError, ValueError):
+        iletildi = set()
+    sinir = datetime.now().astimezone() - timedelta(days=CEVAP_YASI_GUN)
+    bekleyen: list[str] = []
+    for o in olay.oku(ayar.durum_dizini):
+        kid = str(o.get("karar") or "")
+        if o.get("olay") != "cevap" or not kid or kid in iletildi or kid in bekleyen:
+            continue
+        try:
+            if datetime.fromisoformat(str(o.get("zaman"))) < sinir:
+                iletildi.add(kid)  # eski cevap sohbete artık düşmez
+                continue
+        except ValueError:
+            continue
+        bekleyen.append(kid)
+    if not bekleyen:
+        return None
+    satirlar = []
+    for kid in bekleyen[-CEVAP_EN_COK:]:
+        with contextlib.suppress(Exception):
+            k = bilgi.kararlar_bul(ayar, kid)
+            satirlar.append(f"haritadan cevap: {k.soru.strip()[:200]} -> {k.cevap.strip()[:300]} ({k.id})")
+    iletildi.update(bekleyen)
+    try:
+        yol.parent.mkdir(parents=True, exist_ok=True)
+        yol.write_text(json.dumps(sorted(iletildi), ensure_ascii=False), encoding="utf-8", newline="\n")
+    except OSError:
+        return None  # işaret yazılamazsa her istemde tekrar etmesin
+    return "\n".join(satirlar) or None
+
+
+def _cevap_baglami(girdi: dict[str, Any], olay_adi: str) -> dict[str, Any] | None:
+    kok = _kok(girdi)
+    if kok is None:
+        return None
+    metin = _haritadan_cevap(yukle(kok), girdi)
+    if not metin:
+        return None
+    ek = f"[yh] Kişi soruna haritadan cevap verdi:\n{metin}"
+    return {"hookSpecificOutput": {"hookEventName": olay_adi, "additionalContext": ek}}
+
+
+def _birlestir(a: dict[str, Any] | None, b: dict[str, Any] | None) -> dict[str, Any] | None:
+    if not a or not b:
+        return a or b
+    ha, hb = a.get("hookSpecificOutput", {}), b.get("hookSpecificOutput", {})
+    ek = "\n".join(x for x in (ha.get("additionalContext"), hb.get("additionalContext")) if x)
+    return {**a, "hookSpecificOutput": {**ha, "additionalContext": ek}}
+
+
+def istek(girdi: dict[str, Any]) -> dict[str, Any] | None:
+    cevap = None
+    with contextlib.suppress(Exception):
+        if str(girdi.get("prompt") or "").strip():
+            cevap = _cevap_baglami(girdi, "UserPromptSubmit")
+    return _birlestir(_istek_kos(girdi), cevap)
 
 
 def main(argv: list[str]) -> int:

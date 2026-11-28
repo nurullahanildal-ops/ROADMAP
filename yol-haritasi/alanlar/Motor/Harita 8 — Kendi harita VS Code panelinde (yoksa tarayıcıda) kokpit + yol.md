@@ -1,0 +1,77 @@
+---
+tur: alan
+kategori: "[[Motor]]"
+kod: MOT-HRT
+---
+# Harita (8. parça)
+
+- [x] **22** BEYİN salt okuma panelde [id:: mot-hrt-22] ^mot-hrt-22
+  - kaynak:: [[F-0019 Obsidian rahatlığı harita paneline; Obsidian kalkar]]
+  - efor:: sonnet-medium
+  - [x] **22a** yh.ekKasalar VS Code kullanıcı ayarı; depoya yol girmez; boşsa sekme yok (test) [id:: mot-hrt-22a] ^mot-hrt-22a
+    - kaynak:: [[F-0019 Obsidian rahatlığı harita paneline; Obsidian kalkar]]
+    - efor:: sonnet-medium
+    - kanit:: test: tests/test_eklenti_beyin.py 3/3 (ayar array, default [], depoda mutlak yol yok, boş ek kasada BEYİN düğmesi yok); ruff temiz
+  - [x] **22b** BEYİN sekmesi: 00_INDEX.md açılır, arama ve bağ orada da; yazma yok (test) [id:: mot-hrt-22b] [dependsOn:: mot-hrt-19a] ^mot-hrt-22b
+    - kaynak:: [[F-0019 Obsidian rahatlığı harita paneline; Obsidian kalkar]]
+    - efor:: sonnet-medium
+    - kanit:: test: 846/846 tests.test_eklenti_beyin; dosya: eklenti/yh-harita/extension.js
+- [x] **23** Obsidian izlerini sil [id:: mot-hrt-23] ^mot-hrt-23
+  - kaynak:: [[F-0019 Obsidian rahatlığı harita paneline; Obsidian kalkar]]
+  - efor:: sonnet-medium
+  - [x] **23a** yh-agac eklentisi, agac_sinama.js, kurulum --eklenti ve EKLENTI_HEDEF, obsidian://yh-agac silinir; agac.json başka okuyan yoksa o da (test) [id:: mot-hrt-23a] ^mot-hrt-23a
+    - kaynak:: [[F-0019 Obsidian rahatlığı harita paneline; Obsidian kalkar]]
+    - efor:: sonnet-medium
+    - kanit:: test 838/838 (ruff, mypy temiz); yh-agac, agac_sinama.js, kur --eklenti, obsidian://yh-agac açma, agac.json silindi
+  - [x] **23b** Harita.canvas üretimi ve dosyası kalkar; hat.py son dalda paneli ya da Harita.html'i açar (test) [id:: mot-hrt-23b] ^mot-hrt-23b
+    - kaynak:: [[F-0019 Obsidian rahatlığı harita paneline; Obsidian kalkar]]
+    - efor:: sonnet-medium
+    - kanit:: test 838/838 · ruff temiz · mypy temiz · dosya: motor/yolharitasi/cizim.py, motor/yolharitasi/hat.py
+  - [x] **23c** yh ac paneli ya da Harita.html'i açar; obsidian_url ve obsidian_ac kalkar (test) [id:: mot-hrt-23c] ^mot-hrt-23c
+    - kaynak:: [[F-0019 Obsidian rahatlığı harita paneline; Obsidian kalkar]]
+    - efor:: sonnet-medium
+    - kanit:: test 838/838; ruff, mypy temiz; cizim.obsidian_url/obsidian_ac silindi, yh ac Harita.html açar (test_harita_uctan_uca)
+  - [x] **23d** Belgeler: TASARIM §11.3–11.4, README, skills/yh, CHANGELOG; K-0071 yerine Obsidian kaldırıldı kararı [id:: mot-hrt-23d] ^mot-hrt-23d
+    - kaynak:: [[F-0019 Obsidian rahatlığı harita paneline; Obsidian kalkar]]
+    - efor:: sonnet-low
+    - kanit:: dosya: docs/TASARIM.md §11.2–11.4, README.md, skills/yh/SKILL.md, CHANGELOG.md; karar K-0101 (K-0071 Obsidian kısmının yerine)
+- [ ] **24** Uçtan uca Obsidian'sız [id:: mot-hrt-24] ^mot-hrt-24
+  - kaynak:: [[F-0019 Obsidian rahatlığı harita paneline; Obsidian kalkar]]
+  - efor:: sonnet-medium
+  - [ ] **24a** Obsidian kapalıyken kabul yolu panelden yürür; kurulu eklenti yenilenir (kişinin gözü) [id:: mot-hrt-24a] [dependsOn:: mot-hrt-19d, mot-hrt-20a, mot-hrt-21a, mot-hrt-22b, mot-hrt-23d] ^mot-hrt-24a
+    - kaynak:: [[F-0019 Obsidian rahatlığı harita paneline; Obsidian kalkar]]
+    - efor:: sonnet-medium
+- [ ] **25** Sorgu düzeltmesi: Motor MOT-HRT-15b için 'amaca bağlanmıyor' diyor. Bu yanıltıcı: soru kartı amaçt [id:: mot-hrt-25] ^mot-hrt-25
+  - efor:: sonnet-medium
+  - bulundu:: mot-hrt-15b
+- [ ] **26** Eklenti cevap sonucunu panele geri yollasın (cevapsonuc: gönderildi / hata) [id:: mot-hrt-26] ^mot-hrt-26
+  - efor:: sonnet-medium
+  - sade:: Cevap gidince kartta 'gönderildi' ya da hata yazısı görünsün
+  - bulundu:: mot-hrt-15b
+- [ ] **27** Komut haritası tek kaynak: komut ön bilgisi ve akış tarifleri motor verisinde, haritaveri komutlar alanı (test) [id:: mot-hrt-27] ^mot-hrt-27
+  - kaynak:: [[F-0021 Komut haritası komutlar ne yapar ve hangi sırayla verilir]]
+  - efor:: sonnet-medium
+  - [ ] **27a** Panelde Komutlar sekmesi: komut, ne yapar, ne zaman; tarifler adım adım, sıradaki komut vurgulu, kopyala düğmesi (test) [id:: mot-hrt-27a] ^mot-hrt-27a
+    - kaynak:: [[F-0021 Komut haritası komutlar ne yapar ve hangi sırayla verilir]]
+    - efor:: sonnet-medium
+  - [ ] **27b** Komut sadeleşmesi: yh-kos gece ve yh-yapilanlar tum; eski adlar takma ad, kurulu kopyalar güncel (test) [id:: mot-hrt-27b] ^mot-hrt-27b
+    - kaynak:: [[F-0021 Komut haritası komutlar ne yapar ve hangi sırayla verilir]]
+    - efor:: sonnet-medium
+  - [ ] **27c** Buradan başla kartı, README ve TASARIM komut tablosu aynı kaynaktan; her komut haritada (test) [id:: mot-hrt-27c] ^mot-hrt-27c
+    - kaynak:: [[F-0021 Komut haritası komutlar ne yapar ve hangi sırayla verilir]]
+    - efor:: sonnet-medium
+- [x] **28** Panelde soru cevabı ve canlı ajan: kişinin 2026-11-28 bildirdiği üç kusur [id:: mot-hrt-28] ^mot-hrt-28
+  - efor:: opus-high
+  - sade:: Cevap listeden düşer, seçenekler soruya özgü, çalışan ajan kokpitte görünür
+  - [x] **28a** Cevaplanan soru Senden beklenen'den düşer; Bekle / Hayır cevabı Cevapladıkların listesine geçer, değiştirilebilir (test) [id:: mot-hrt-28a] ^mot-hrt-28a
+    - efor:: sonnet-medium
+    - sade:: Tıklanan soru hemen listeden düşer, cevabı sonra değiştirilebilir
+    - kanit:: test 900/900 · ruff temiz · mypy temiz · tests/test_harita_cevap_akisi.py CevapListedenDuserTesti 2/2 + SoruKartiTesti cevaplanan · tarayıcıda tıklama: kart düşer, sayı 2→1, Cevabı değiştir açılır
+  - [x] **28b** Seçenekler soruya özgü: yeni soru eski seçenekleri siler, kalıp seçenek reddedilir, kapı sorusu maddeden kurulur; panelde A / B / C + Önerilen + Diğer (test) [id:: mot-hrt-28b] ^mot-hrt-28b
+    - efor:: sonnet-medium
+    - sade:: Sorular Claude'daki gibi soruya özgü cevaplarla gelir
+    - kanit:: test 900/900 · ruff temiz · mypy temiz · SoruyaOzguSecenekTesti 2/2, test_soru_secenek maddeye özgü kapı sorusu, SoruKartiTesti A/B/C + Önerilen + Diğer
+  - [x] **28c** Kokpit canlı bandı: çalışan ajanın işi, süresi, adımları; koşu durunca son çıkış; yeniden çizimde yazılan cevap korunur (test) [id:: mot-hrt-28c] ^mot-hrt-28c
+    - efor:: sonnet-medium
+    - sade:: Çalışan ajanın her adımı kokpitin en üstünde canlı görünür
+    - kanit:: test 900/900 · ruff temiz · mypy temiz · CanliDurumTesti 3/3 + SonCikisTesti · tarayıcıda canlı ileti sonrası yazılan cevap korunur

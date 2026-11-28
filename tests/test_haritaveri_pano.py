@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import unittest
 from datetime import date
 
 from tests.ornek import KasaTesti
@@ -38,3 +39,15 @@ class PanoAlanlariTesti(KasaTesti):
         self.assertEqual(haritaveri.durum_cubugu(p)["metin"], "%88 · ABC-1 · 2 soru")
         p = {"bitis": {"yuzde": 5}, "surucu": {"madde": ""}, "kisiden": {"sayi": 0}}
         self.assertEqual(haritaveri.durum_cubugu(p)["metin"], "%5")
+
+
+class GeceOzetiTest(unittest.TestCase):
+    def test_ham_markdown_sizmaz(self) -> None:
+        ham = [
+            "Bekleyen soru: 3 · ilk: X", "# Gece raporu", "- Çıkış: DUR",
+            "- Biten (2): A-1, A-2", "- A-1: açıklama", "- Kapanmayan: A-3",
+        ]
+        o = haritaveri._gece_ozeti(ham, "yh/gece", 9)
+        self.assertEqual(o, ["Bu gece: 2 bitti · 1 kapanmadı · 3 soru", "Dal: yh/gece · 9 commit"])
+        self.assertFalse(any(x.startswith(("#", "- ")) for x in o))
+

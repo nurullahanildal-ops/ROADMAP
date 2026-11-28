@@ -234,9 +234,11 @@ class AmacKisiTesti(KasaTesti):
         self.assertIn("sorulmaz", self.calistir("yarim", "amac", "--sor", "--dugum", "ui-ajn-2"))
         self.assertEqual(mimari.amac(self.ayar)[0], "Sesle çalışan, ajanları yöneten masaüstü asistanı")
 
-    def test_sor_dugumsuz_hata(self) -> None:
-        with contextlib.redirect_stderr(io.StringIO()):
-            self.assertNotEqual(main(["--kok", str(self.kok), "yarim", "amac", "--sor"]), 0)
+    def test_sor_dugumsuz_kurulum_maddesine_baglanir(self) -> None:
+        """MOT-BAS-25: --dugum yoksa 'Yarım proje kurulumu' maddesi kullanılır."""
+        with contextlib.redirect_stderr(io.StringIO()), contextlib.redirect_stdout(io.StringIO()):
+            main(["--kok", str(self.kok), "yarim", "amac", "--sor"])
+        self.assertTrue([m for m in self.harita().maddeler.values() if m.baslik == "Yarım proje kurulumu"])
 
 
 if __name__ == "__main__":

@@ -40,7 +40,7 @@ cmds["yh.haritayiAc"]();
 const ilk = mesaj.length;
 fs.writeFileSync(path.join(kok, "yol-haritasi", "_durum", "kos_canli.json"),
   JSON.stringify({ madde: { kod: "B-2" }, guncelleme: Date.now() / 1000 }));
-izle.forEach((w) => w.c.forEach((f) => f()));
+izle.filter((w) => !w.p.pattern.endsWith("CANLI.md")).forEach((w) => w.c.forEach((f) => f()));
 console.log(JSON.stringify({
   komut: Object.keys(cmds), izleyici: izle.map((w) => w.p.pattern), html: html.length > 500,
   gomulu: html.includes('id="veri"') && html.includes("kokpitHtml"),
@@ -68,7 +68,7 @@ class PanelTest(unittest.TestCase):
             self.assertEqual(p.returncode, 0, p.stderr)
             o = json.loads(p.stdout)
         self.assertEqual(o["komut"], ["yh.haritayiAc"])
-        self.assertEqual(len(o["izleyici"]), 2)
+        self.assertEqual(len(o["izleyici"]), 3)  # + CANLI.md (MOT-HRT-21a)
         self.assertTrue(o["html"] and o["gomulu"])
         self.assertEqual(o["ilk"]["canli"], "")  # bayat kayıt vurgulanmaz
         self.assertEqual(o["ilk"]["veri"]["pano"], {"x": 1})

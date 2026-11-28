@@ -57,10 +57,10 @@ class TamBos(unittest.TestCase):
             h = js("yerlesimHtml", veri)
             for sinif in ('class="ust"', 'class="kartlar"', 'id="ayrinti"', 'class="alt-serit"'):
                 self.assertIn(sinif, h)
-            self.assertEqual(h.count('<section class="kutu'), 6 + 4)  # altı kart + dört alt şerit kutusu
+            self.assertEqual(h.count('<section class="kutu'), 6 + 3)  # altı kart + üç alt şerit kutusu
             self.assertIn("Bir maddeye tıkla", h)
             self.assertIn("Gece raporu yok", h)
-            self.assertIn("Gece sürücüsü: Durdu", h)
+            self.assertIn("Koşu: Durdu", h)
             self.assertNotIn("undefined", h)
             self.assertNotIn("NaN", h)
             self.assertNotIn("[object", h)
@@ -95,8 +95,8 @@ class TamDolu(unittest.TestCase):
     def test_dolu_yerlesim_her_bolum(self) -> None:
         h = js("yerlesimHtml", DOLU)
         for parca in (
-            "yh/gece", "Motor (1/4)", "Gece sürücüsü: Durdu",
-            "%90", '7 günde 2 biten, 1 açılan, 1 reddedilen', "K-1 s", "bitti 3",
+            "yh/gece", "Motor (1/4)", "Koşu: Durdu",
+            "%90", '7 günde 2 biten, 1 açılan, 1 reddedilen', "<b>K-1</b> s", "bitti 3", "rozet kabul",
             'class="lh kirmizi"', 'class="lh sari"', 'class="lh yesil"', "(bayat)", "sıfırlanma", "<b>ikinci</b>",
         ):
             self.assertIn(parca, h)

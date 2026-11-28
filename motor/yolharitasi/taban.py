@@ -223,6 +223,9 @@ def metin(ayar: Ayar, v: dict[str, Any] | None, yazildi: dict[str, Any] | None =
         st += [f"- {x}" for x in yazildi["satirlar"]]
     elif kirik and any(not v["sonuc"][a].get("sorun") for a in kirik):
         st.append("Kırmızılar sorun olsun: `--uygula --dugum <ID>`.")
+    from .yarim import sonraki_adim  # döngüsel içe aktarmayı önler
+
+    st.append(f"Sıradaki: {sonraki_adim('MOT-BAS-2c')}")
     return "\n".join(st)
 
 

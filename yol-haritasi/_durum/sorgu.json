@@ -53,27 +53,195 @@
       "oneri": "Yayın alanına ölçülebilir bir bitiş ölçütü yaz (ör. temiz bir makinede yh-kur ile başka bir projeye kurulum ve testler yeşil). Tek commit yerine eski commit'leri yeni repoda eşleyen bir tablo bırak ya da commit'leri temizlenmiş geçmişle taşı.",
       "durum": "karar",
       "karar": "K-0080"
+    },
+    {
+      "mercek": "varsayim",
+      "onem": "YÜKSEK",
+      "ozet": "K-0071'in 'Obsidian token tasarrufu için gerekli değil, bilgiyi motor çekiyor' öncülü doğrulanmamış. Kararın kendisi de deneme ya da ölçüm izi taşımıyor. Amaçtaki token tasarrufu iddiası bu öncüle dayanıyor.",
+      "kanit": "yol-haritasi/kararlar/K-0071 Obsidian token tasarrufu için gerekli değil (bilgiyi motor çekiyor).md:1",
+      "oneri": "En ucuz test: aynı yarım projede aynı soruyu iki kez sorun, bir kez yalnız motor çıktısıyla, bir kez Obsidian notları da okunarak. Token sayısını ve cevabın doğruluğunu kararın altına kanıt olarak yazın.",
+      "durum": "karar",
+      "karar": "K-0097"
+    },
+    {
+      "mercek": "varsayim",
+      "onem": "ORTA",
+      "ozet": "K-0071 ana haritayı VS Code eklentisine koyuyor. Bu, kişinin VS Code kullandığını varsayıyor. Oysa amaçtaki kişi genel biri ve Yayın alanı herkese açık sürümü hedefliyor. Başlıktaki '(yoksa tarayıcıda)' yedeği var ama yedeğin ana yol kadar çalıştığına dair kanıt yok.",
+      "kanit": "yol-haritasi/alanlar/Motor/Harita 6 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol.md:28",
+      "oneri": "En ucuz test: VS Code'suz temiz bir makinede, yalnız tarayıcı yedeğiyle kurulumdan 'sıradaki iş'e kadar bir tur koşun. Eksik kalanları madde olarak yazın.",
+      "durum": "karar",
+      "karar": "K-0098"
+    },
+    {
+      "mercek": "amac",
+      "onem": "DÜŞÜK",
+      "ozet": "Motor MOT-HRT-15b için 'amaca bağlanmıyor' diyor. Bu yanıltıcı: soru kartı amaçtaki 'doğru soruyu sorar' cümlesine doğrudan hizmet ediyor. Eksik olan amaç bağı değil, kaynak:: alanı. Motor eksik metaveriyi amaçtan sapma gibi gösteriyor.",
+      "kanit": "yol-haritasi/alanlar/Motor/Harita 6 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol.md:28",
+      "oneri": "15b'ye amaçtaki ilgili cümleyi gösteren kaynak:: ekleyin. Motor iletisini 'kaynak:: yok' diye değiştirin; 'amaca bağlanmıyor' demesin.",
+      "durum": "karar",
+      "karar": "K-0099",
+      "madde": "mot-hrt-25"
+    },
+    {
+      "gecis": "I",
+      "onem": "ORTA",
+      "ozet": "K-0071 proje çapında ama deneme / ölçüm izi yok",
+      "kanit": "yol-haritasi/kararlar/K-0071 Obsidian token tasarrufu için gerekli değil (bilgiyi motor çekiyor).md:1",
+      "mercek": "motor"
+    },
+    {
+      "gecis": "D",
+      "onem": "DÜŞÜK",
+      "ozet": "MOT-HRT-16f amaca bağlanmıyor (kaynak:: yok)",
+      "kanit": "yol-haritasi/alanlar/Motor/Harita 7 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol.md:53",
+      "mercek": "motor"
+    },
+    {
+      "gecis": "D",
+      "onem": "DÜŞÜK",
+      "ozet": "MOT-HRT-25 amaca bağlanmıyor (kaynak:: yok)",
+      "kanit": "yol-haritasi/alanlar/Motor/Harita 8 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol.md:42",
+      "mercek": "motor"
+    },
+    {
+      "gecis": "D",
+      "onem": "DÜŞÜK",
+      "ozet": "MOT-HRT-26 amaca bağlanmıyor (kaynak:: yok)",
+      "kanit": "yol-haritasi/alanlar/Motor/Harita 8 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol.md:45",
+      "mercek": "motor"
+    },
+    {
+      "gecis": "D",
+      "onem": "DÜŞÜK",
+      "ozet": "MOT-SRG-2 amaca bağlanmıyor (kaynak:: yok)",
+      "kanit": "yol-haritasi/alanlar/Motor/Sorgu — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor.md:45",
+      "mercek": "motor"
+    },
+    {
+      "gecis": "D",
+      "onem": "DÜŞÜK",
+      "ozet": "MOT-SRG-3 amaca bağlanmıyor (kaynak:: yok)",
+      "kanit": "yol-haritasi/alanlar/Motor/Sorgu — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor.md:51",
+      "mercek": "motor"
+    },
+    {
+      "mercek": "amac",
+      "onem": "KRİTİK",
+      "ozet": "Yarım proje koşusunu baştan sona tek komutla başlatan akış yok. `yh yarim` bir eylem istiyor, hepsini sırayla çalıştıran seçenek yok. Kos sürücüsü bu hattı süremiyor: adımlar haritada madde değil, kos.md ile kos.py'de 'yarim' geçmiyor. Kişi 10'dan fazla komutu elle doğru sırayla çalıştırmak zorunda.",
+      "kanit": "motor/yolharitasi/cli.py:110",
+      "oneri": "`yh kur` yarım projede (ya da `yh yarim hepsi`) hattı haritaya `hat:: yarim` maddeleri olarak yazsın: agac → amac --sor → mimari → backend → yapi → bulgular → taban → bosluk → ayikla → sira. Kişisiz adımları kos sürsün; kişi onayları tek soru turunda toplansın.",
+      "durum": "karar",
+      "karar": "K-0102"
+    },
+    {
+      "mercek": "amac",
+      "onem": "YÜKSEK",
+      "ozet": "yh-kur skill'i yarım hattı eksik anlatıyor: agac, amac --sor, mimari/backend/yapi ve bulgular adımları yok; 6. adım 'ağaç ve denetimden sonra' diyerek bunlara gönderme yapıyor.",
+      "kanit": "skills/yh-kur/SKILL.md:33",
+      "oneri": "Skill'e motorun kendi sırasını (yarim.py SONRAKI zinciri) tam yaz; TASARIM §22.4'ü hat.md'ye bağla.",
+      "durum": "karar",
+      "karar": "K-0105"
+    },
+    {
+      "mercek": "on-olum",
+      "onem": "YÜKSEK",
+      "ozet": "Taban, boşluk, ayıklama, sıra, backend, yapı, bulgular adımları `--dugum <ID>` istiyor; kurulum bu düğümü açmıyor, hangi maddenin düğüm olacağını belge söylemiyor.",
+      "kanit": "skills/yh-kur/SKILL.md:24",
+      "oneri": "Kurulum yarım projede tek 'Yarım proje kurulumu' düğüm maddesi açsın; `--dugum` verilmezse bu kullanılsın.",
+      "durum": "karar",
+      "karar": "K-0103"
+    },
+    {
+      "mercek": "varsayim",
+      "onem": "YÜKSEK",
+      "ozet": "MOT-BAS-2i 'gerçek ikinci projede baştan sona dener' diyor, kanıtı yapay test: sahte STATE, zincirin yalnız amac/agac/bosluk/sira kısmı. Taban, ayıklama, mimari, backend, yapı, bulgular uçtan uca sınanmamış.",
+      "kanit": "tests/test_yarim_uctan_uca.py:20",
+      "oneri": "Gerçek yarım projede zinciri baştan sona bir kez çalıştır; komut, soru, jeton, takılma kaydet. 2i 'sade' cümlesini kanıta uydur.",
+      "durum": "karar",
+      "karar": "K-0104",
+      "madde": "mot-bas-23"
+    },
+    {
+      "mercek": "on-olum",
+      "onem": "ORTA",
+      "ozet": "Sıra belge ile motor arasında tutarsız: hat.md tabanı (2c) ağaçtan (2d) önce anlatıyor; taban sorunları ağaç yoksa varsayılan alana düşüyor; mimari denetim bölümü (10) sıradan (2g) sonra yazılmış.",
+      "kanit": "motor/yolharitasi/taban.py:176",
+      "oneri": "Tek kanonik sıra tablosu yaz, hat.md bölümlerini o sıraya diz, tabanı ağaçtan sonraya al.",
+      "durum": "karar",
+      "karar": "K-0106"
+    },
+    {
+      "mercek": "amac",
+      "onem": "ORTA",
+      "ozet": "Aynı mimari denetime iki giriş: `yh sorgula yarim` ve `yh yarim mimari/backend/yapi`. mimari.py 'Sıradaki' satırı backend ve yapı'yı atlayıp bulgulara gönderiyor.",
+      "kanit": "skills/yh/reference/sorgula.md:8",
+      "oneri": "Tek giriş bırak, öteki takma ad olsun; mimari.py:156 'Sıradaki'yi backend'e çevir."
+    },
+    {
+      "mercek": "amac",
+      "onem": "ORTA",
+      "ozet": "TASARIM kos'taki sorgu durmasını (MOT-SRG-1f) 'henüz yok' gösteriyor; kos.py uyguluyor, sorgula.md 'var' diyor.",
+      "kanit": "docs/TASARIM.md:1192",
+      "oneri": "Satırı 'var' yap, kos.py:965 kaynak göster."
+    },
+    {
+      "mercek": "amac",
+      "onem": "DÜŞÜK",
+      "ozet": "Komutlar ikiz: /yh-kos ile /yh-gece yalnız --kip farklı; /yh-yapilanlar ile /yh-tumyapilanlar yalnız --tum. Kurulumun kendi komutu yok.",
+      "kanit": "commands/yh-gece.md:10",
+      "oneri": "`/yh-kos [gece|durum]`, `/yh-yapilanlar [tum]` birleştir; `/yh-kur` ekle, yarım proje görünce hattı başlatsın."
     }
   ],
   "motor": {
-    "zaman": "2026-11-27T23:06:03+03:00",
-    "toplam": 0,
+    "zaman": "2026-11-28T14:00:36+03:00",
+    "toplam": 6,
     "tasan": 0,
     "sayim": {
       "A": 0,
       "B": 0,
       "C": 0,
-      "D": 0,
+      "D": 5,
       "E": 0,
       "F": 0,
       "G": 0,
       "H": 0,
-      "I": 0
+      "I": 1
     }
   },
   "taban": {
-    "bitmis": 232,
+    "bitmis": 315,
     "kilometre": []
   },
-  "sorular": []
+  "sorular": [
+    {
+      "no": "S-e3c88c",
+      "soru": "Aynı mimari denetime iki giriş: `yh sorgula yarim` ve `yh yarim mimari/backend/yapi`. mimari.py 'Sıradaki' satırı backend ve yapı'yı atlayıp bulgulara gönderiyor. — ne yapılsın?",
+      "oneri": "Tek giriş bırak, öteki takma ad olsun; mimari.py:156 'Sıradaki'yi backend'e çevir.",
+      "puan": 6
+    },
+    {
+      "no": "S-ec5e8d",
+      "soru": "TASARIM kos'taki sorgu durmasını (MOT-SRG-1f) 'henüz yok' gösteriyor; kos.py uyguluyor, sorgula.md 'var' diyor. — ne yapılsın?",
+      "oneri": "Satırı 'var' yap, kos.py:965 kaynak göster.",
+      "puan": 6
+    },
+    {
+      "no": "S-309ee0",
+      "soru": "Komutlar ikiz: /yh-kos ile /yh-gece yalnız --kip farklı; /yh-yapilanlar ile /yh-tumyapilanlar yalnız --tum. Kurulumun kendi komutu yok. — ne yapılsın?",
+      "oneri": "`/yh-kos [gece|durum]`, `/yh-yapilanlar [tum]` birleştir; `/yh-kur` ekle, yarım proje görünce hattı başlatsın.",
+      "puan": 3
+    },
+    {
+      "no": "S-06aab2",
+      "soru": "K-0071 proje çapında ama deneme / ölçüm izi yok — ne yapılsın?",
+      "oneri": "Kararı küçük bir denemeyle sına",
+      "puan": 2
+    },
+    {
+      "no": "S-3608ca",
+      "soru": "MOT-HRT-26 amaca bağlanmıyor (kaynak:: yok) — ne yapılsın?",
+      "oneri": "Maddeyi amaca bağla (kaynak::) ya da iptal et",
+      "puan": 1
+    }
+  ]
 }

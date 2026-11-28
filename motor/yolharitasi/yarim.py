@@ -34,8 +34,43 @@ DIL_ESIGI = 0.1  # dosyaların %10'undan azı olan dil karar sayılmaz
 BOL_ESIGI = 40  # bundan çok kod dosyalı dal alt klasörlerine bölünür (MOT-BAS-16)
 BOL_EN_AZ = 3  # alt klasör en az bu kadar kod dosyasıyla ayrı dal olur; azı üst dalda kalır
 BOL_DERINLIK = 3  # iç içe bölme sınırı
-# F-0006: ağaca dökmeden (2d) sonra önce mimari denetim (MOT-BAS-10), boşluk analizi (MOT-BAS-2e) denetimden sonra.
-SONRAKI = "mimari denetim, 3 soru (yh yarim mimari → backend → yapi → bulgular; MOT-BAS-10), sonra boşluk analizi (MOT-BAS-2e)"
+# Yarım hat kanonik sırası (MOT-BAS-24): tek kaynak. yh-kur SKILL.md ve hat.md bölümleri bu sırada; test eşler (K-0105, K-0106).
+# F-0006: taban ağaçtan sonra (alan düğümü ister); mimari denetim (10) ve boşluk (2e) ağaçtan, ayıklama boşluktan sonra.
+# MOT-BAS-26c: kişili adımlar `--tur` ile sorusunu erteler; onay turu kod kapısından önce hepsini tek soruda sorar.
+SIRA: tuple[tuple[str, str, str], ...] = (
+    ("MOT-BAS-2a", "yh kur --kesif --yarim <yol>", "keşif"),
+    ("MOT-BAS-2b", "yh yarim amac --sor --tur --dugum <ID>", "amaç"),
+    ("MOT-BAS-2d", "yh yarim agac --uygula", "ağaç"),
+    ("MOT-BAS-2c", "yh yarim taban --tur --uygula --dugum <ID>", "taban"),
+    ("MOT-BAS-10a", "yh yarim mimari", "mimari"),
+    ("MOT-BAS-10b", "yh yarim backend", "backend"),
+    ("MOT-BAS-10c", "yh yarim yapi", "yapı"),
+    ("MOT-BAS-10d", "yh yarim bulgular --uygula --tur --dugum <ID>", "bulgular"),
+    # MOT-BAS-26d: sorgu kendiliğinden; tara (motor + yarım modu), paket (ajan istemi), bulgu (ajan çıktısı), uygula
+    # (mekanik yama; anlam soruları onay turuna). Kişi /yh-sorgula yazmaz.
+    ("MOT-SRG-1b", "yh sorgula tara --tur", "sorgu tarama"),
+    ("MOT-SRG-1c", "yh sorgula paket --ajan --tur", "sorgu paketi"),
+    ("MOT-BAS-26d", "yh sorgula bulgu --tur", "sorgu bulguları"),
+    ("MOT-SRG-1e", "yh sorgula uygula --tur --dugum <ID>", "sorgu düzeltmesi"),
+    ("MOT-BAS-2e", "yh yarim bosluk --sor --tur --dugum <ID>", "boşluk"),
+    ("MOT-BAS-2f", "yh yarim ayikla --uygula --tur --dugum <ID>", "ayıklama"),
+    ("MOT-BAS-2g", "yh yarim sira --uygula --dugum <ID>", "yeni sıra"),
+    ("MOT-BAS-26c", "yh yarim tur --dugum <ID>", "onay turu"),
+    ("MOT-BAS-2h", "yh hat durum", "kod kapısı"),
+)
+
+
+def sonraki_adim(kod: str) -> str:
+    """`kod` adımından sonraki adım: "<ad> (<kod>): <komut>"; son adımdan sonrası boş."""
+    kodlar = [k for k, _, _ in SIRA]
+    i = kodlar.index(kod)
+    if i + 1 >= len(SIRA):
+        return ""
+    k, komut, ad = SIRA[i + 1]
+    return f"{ad} ({k}): {komut}"
+
+
+SONRAKI = sonraki_adim("MOT-BAS-2d")
 ALTYAPI = {
     "react": "React",
     "next": "Next.js",
@@ -566,3 +601,69 @@ def uygula(ayar: Ayar, t: Taslak | None = None) -> dict[str, Any]:
             karar += 1
         olay.yaz(ayar.durum_dizini, "yarim_agac", dal=len(t.dallar), yeni_alan=yeni_alan, madde=madde, karar=karar)
         return {"yeni_alan": yeni_alan, "madde": madde, "karar": karar, "karar_durum": karar_durum}
+
+
+KURULUM_ANAHTAR = "yarim:kurulum"
+KURULUM_BASLIK = "Yarım proje kurulumu"
+
+
+def kurulum_dugumu(ayar: Ayar) -> str:
+    """Yarım proje kurulumunun tek düğüm maddesi (`ice:: yarim:kurulum`): yoksa açar, varsa kodunu verir.
+    Taban / boşluk / ayıklama / sıra / backend / yapı / bulgular `--dugum` verilmezse buna bağlanır."""
+    from . import islem
+
+    h = Harita.yukle(ayar)
+    for m in h.maddeler.values():
+        if KURULUM_ANAHTAR in m.alanlar.get("ice", []):
+            return m.kod
+    alan = next((n for n in h.notlar if n.kod), None)
+    if alan is None:
+        raise YhHata("kurulum maddesi için alan yok: önce yh yarim agac --uygula")
+    kod = islem.ekle(
+        ayar,
+        alan.kod,
+        KURULUM_BASLIK,
+        alanlar={"ice": KURULUM_ANAHTAR, "sade": "Yarım projede kişi madde numarası uydurmaz; adımlar bu tek maddeye bağlanır."},
+    )
+    hat_maddeleri(ayar, kod)
+    return Harita.yukle(ayar).madde(kod).kod
+
+
+def hat_maddeleri(ayar: Ayar, kurulum: str) -> list[str]:
+    """MOT-BAS-26b: kurulum maddesinin altına SIRA'daki her adım için `hat:: yarim` maddesi açar (kanonik sıra, ardışık
+    `dependsOn`). Var olan adım (`asama::`) atlanır; yeni kodlar döner. Kişisiz adımın kabulü `Claude: <komut>`."""
+    from . import islem
+
+    h = Harita.yukle(ayar)
+    ust = h.madde(kurulum)
+    var = {c.deger("asama"): c for c in ust.cocuklar if c.deger("hat") == "yarim"}
+    onceki: str | None = None
+    yeni: list[str] = []
+    for kod, komut, ad in SIRA:
+        anahtar = kod.lower()
+        if anahtar in var:
+            m = var[anahtar]
+            if onceki in yeni and m.kutu not in "x-":  # sonradan eklenen adım (ör. onay turu) var olanın önüne girer
+                oid = Harita.yukle(ayar).madde(onceki).id
+                if oid not in m.bagimli:
+                    islem._bagimli(ayar, m.id, oid)
+            onceki = m.kod
+            continue
+        komut = komut.replace("<ID>", ust.kod)
+        onceki = islem.ekle(
+            ayar,
+            None,
+            f"Yarım hat: {ad}",
+            ust=ust.kod,
+            bagimli=[onceki] if onceki else None,
+            alanlar={
+                "hat": "yarim",
+                "asama": anahtar,
+                "kabul": f"Claude: {komut}",
+                "boyut": "S",
+                "sade": f"Yarım proje adımı: {ad}; Claude çalıştırır, sonucu harita tutar.",
+            },
+        )
+        yeni.append(onceki)
+    return yeni
+

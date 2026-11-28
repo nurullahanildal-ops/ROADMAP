@@ -13,7 +13,7 @@ from typing import Any
 from . import adlandir, kalip, olay, sahiplik
 from . import kanit as kanit_mod
 from .ayar import Ayar
-from .bicim import BITMIS, Madde, Not, alan_yaz, bagimli_ekle, kutu_degistir, madde_satiri, not_ayristir, not_yaz
+from .bicim import BITMIS, Madde, Not, alan_sil, alan_yaz, bagimli_ekle, kutu_degistir, madde_satiri, not_ayristir, not_yaz
 from .devir import efor_tablo
 from .harita import Harita, Sorun
 from .hata import YhHata
@@ -47,6 +47,14 @@ def _alan(ayar: Ayar, kimlik: str, ad: str, deger: str, coklu: bool = False) -> 
     m = h.madde(kimlik)
     alan_yaz(m.alan.satirlar, m, ad, deger, coklu)
     not_yaz(m.alan.yol, m.alan.satirlar)
+
+
+def _alan_temizle(ayar: Ayar, kimlik: str, *adlar: str) -> None:
+    """Yeni soru eski seçenekleri taşımasın (MOT-HRT-28a)."""
+    for ad in adlar:
+        m = _yukle(ayar).madde(kimlik)
+        if alan_sil(m.alan.satirlar, m, ad):
+            not_yaz(m.alan.yol, m.alan.satirlar)
 
 
 def _bagimli(ayar: Ayar, kimlik: str, yeni: str) -> None:
@@ -533,6 +541,7 @@ def sorun(
                 _alan(ayar, m.id, "bekle", bekle or baslik)
         elif tur == "karar":
             _kutu(ayar, m.id, "?")
+            _alan_temizle(ayar, m.id, "secenek", "oneri")
             _alan(ayar, m.id, "soru", baslik)
             _alan(ayar, m.id, "sorun", sid, coklu=True)
 

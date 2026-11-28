@@ -27,15 +27,29 @@ Komut: `python3 <bu skill'in iki üst klasörü>/yh.py …` (Windows: `py -3`)
    Plan yürütücü: `/yh-kos` kullanıcı düzeyinde varsa (`kur_kullanici.py`) projeye bir şey yazılmaz. Proje bazlı istenirse
    (kişi onayı; `.claude/` korunan yol) depodaki `commands/yh-kos.md` projenin `.claude/commands/` klasörüne kopyalanır; var olan
    dosyaya dokunulmaz.
-   Ağaç görünümü eklentisi (Obsidian isteğe bağlı, K-0071; varsayılan kurulumda yok, yeni özellik almaz): `yh kur --eklenti` ne yazılacağını gösterir; kişi onaylarsa `yh kur --eklenti --onay`
-   `eklenti/yh-agac` dosyalarını `<kasa>/.obsidian/plugins/yh-agac/` altına kopyalar. Var olan dosyaya dokunmaz, ikinci
-   kurulum boştur; eklentiyi Obsidian'da açmak kişinin işidir.
 4. **Yarım proje:** açık dallar ve commit'lenmemiş işler `[/]` maddelere bağlanır; ilk kart kaldığımız yerden başlar.
-5. **Taban:** `yh yarim taban` çalışacak komutları gösterir; kişi onaylarsa `yh yarim taban --onay --uygula --dugum <ID>`
-   build + test + lint + tip bir kez çalışır, kırmızılar ilk sorun kayıtları olur (MOT-BAS-2c). Yeniden: `--yeniden`.
-6. **Boşluk:** ağaç ve denetimden sonra `yh yarim bosluk` hat aşamalarını var olanla karşılaştırır; yalnız kişi gereken
-   eksikler `yh yarim bosluk --sor --dugum <ID>` ile tek turda sorulur, çelişkide varsayılan mevcut (MOT-BAS-2e).
-7. **Ayıklama:** `yh yarim ayikla` açık dal / commit'lenmemiş iş / TODO / yarım madde için bitir · dondur · at önerir;
-   `--uygula --dugum <ID>` borçları sorun yapar (bloklamaz) ve listeyi tek soruda sorar, `--onay` cevabı uygular (MOT-BAS-2f).
-8. **Yeni sıra:** `yh yarim sira` önce kırık (P0), sonra en çok iş açan yarım (P1), en son yeni dal (P3) sırasını gösterir;
-   `--uygula --dugum <ID>` yalnız önceliksiz maddeye yazar, kişinin önceliğine dokunmaz (MOT-BAS-2g).
+5. **Yarım hat sırası** (tek kaynak: motor `yarim.SIRA`; test eşler, MOT-BAS-24). Her adım öncekinin çıktısını ister, sırayı atlama:
+   1. **Keşif** `yh kur --kesif --yarim <yol>` (MOT-BAS-2a, salt okuma).
+   2. **Amaç** `yh yarim amac --sor --tur --dugum <ID>`: amaç adayı; kişi doğrulaması onay turuna ertelenir (MOT-BAS-2b).
+   3. **Ağaç** `yh yarim agac --uygula`: koddan alan ve madde (MOT-BAS-2d).
+   4. **Taban** `yh yarim taban --tur --uygula --dugum <ID>`: ağaçtan sonra, çünkü alan düğümü ister; build + test + lint +
+      tip kişi onayından (onay turu) sonra bir kez çalışır, kırmızılar ilk sorun kayıtları olur; yeniden: `--yeniden` (MOT-BAS-2c).
+   5. **Mimari** `yh yarim mimari`: amaç ↔ mimari, `--fikir` kart (MOT-BAS-10a).
+   6. **Backend** `yh yarim backend` (MOT-BAS-10b).
+   7. **Yapı** `yh yarim yapi`: dosya yapısı (MOT-BAS-10c).
+   8. **Bulgular** `yh yarim bulgular --uygula --tur --dugum <ID>`: denetim bulguları haritaya (MOT-BAS-10d).
+   9. **Sorgu tarama** `yh sorgula tara --tur`: motor taraması + yarım modu, kişi `/yh-sorgula` yazmaz (MOT-SRG-1b).
+   10. **Sorgu paketi** `yh sorgula paket --ajan --tur`: ajan istemi `_durum/sorgu_paket.md` (MOT-SRG-1c).
+   11. **Sorgu bulguları** `yh sorgula bulgu --tur`: istemi yanıtla, JSON çıktıyı `_durum/sorgu_ajan.md`ye yaz; kanıtsız
+       bulgu düşer (MOT-BAS-26d).
+   12. **Sorgu düzeltmesi** `yh sorgula uygula --tur --dugum <ID>`: mekanik yama; anlam soruları onay turuna, açık KRİTİK
+       varken kod kapısı kapalı (MOT-SRG-1e).
+   13. **Boşluk** `yh yarim bosluk --sor --tur --dugum <ID>`: hat aşamalarını var olanla karşılaştırır; yalnız kişi gereken
+       eksikler sorulur, çelişkide varsayılan mevcut (MOT-BAS-2e).
+   14. **Ayıklama** `yh yarim ayikla --uygula --tur --dugum <ID>`: açık dal / commit'lenmemiş iş / TODO / yarım madde için
+       bitir · dondur · at önerir, borçlar sorun olur, liste onay turunda sorulur (MOT-BAS-2f).
+   15. **Yeni sıra** `yh yarim sira --uygula --dugum <ID>`: önce kırık (P0), sonra en çok iş açan yarım (P1), en son yeni dal (P3);
+       kişinin önceliğine dokunmaz (MOT-BAS-2g).
+   16. **Onay turu** `yh yarim tur --dugum <ID>`: `--tur` ile ertelenen kişi onaylarının hepsi (amaç, taban komutları, bulgular,
+       sorgu, boşluk, ayıklama, araç) tek soruda; cevapsızken kod kapısı kapalı, cevap gelince zincir sürer (MOT-BAS-26c).
+   17. **Kod kapısı** `yh hat durum`: dal başına kod kapısı (MOT-BAS-2h).

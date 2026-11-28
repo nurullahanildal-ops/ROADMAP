@@ -440,14 +440,12 @@ class KilometreTesti(KasaTesti):
         self.assertEqual(h.etkin(tas), "-", "geçilen konu iptal")
         self.assertEqual([b for b in dogrula(self.ayar) if "bilinmeyen alan" in str(b)], [])
 
-    def test_maddeler_dal_sirayla_onay_canvas_obsidian(self) -> None:
-        import json
+    def test_maddeler_dal_sirayla_onay_harita_sayfasi(self) -> None:
         from unittest import mock
 
-        from yolharitasi import cizim, gorunum, suzgec
+        from yolharitasi import cizim, gorunum, harita_sayfa, suzgec
         from yolharitasi.dogrula import dogrula
 
-        self.obsidian_ac()  # K-0071: canvas isteğe bağlı
         islem.alan_ac(self.ayar, "BE-HAT", "Başlangıç", "BE")
         ids = hat.kur(self.ayar, "BE-HAT")
         asama = self.harita().madde(ids[10])
@@ -480,7 +478,7 @@ class KilometreTesti(KasaTesti):
         with self.assertRaisesRegex(YhHata, r"onaylı değil \(yok\)"):
             hat.maddeler_kapat(self.ayar, ac=False)
         cikti = hat.maddeler_sor(self.ayar)
-        self.assertIn("obsidian://open?vault=", cikti)
+        self.assertIn("file:///", cikti)
         self.assertEqual(self.harita().madde(ui.id).kutu, "?", "dal ağacı tek soruda kişiye")
         with self.assertRaisesRegex(YhHata, "zaten kişide"):
             hat.maddeler_sor(self.ayar)
@@ -494,15 +492,15 @@ class KilometreTesti(KasaTesti):
         self.assertIn("sıradaki dal BE-CEK", cikti)
         self.assertIn("kişi: onay K-", str(self.harita().madde(ui.id).deger("kanit")))
         self.assertIn("1 alt dal, 2 madde", str(self.harita().madde(ui.id).deger("kanit")))
-        gorunum.uret(self.ayar)  # her durum değişikliğindeki üretim: alt dal seviyesi kalır
-        metin = json.dumps(json.loads((self.ayar.harita / "Harita.canvas").read_text(encoding="utf-8")), ensure_ascii=False)
-        self.assertIn("Renk paleti", metin, "soy ağacında alt dal kutusu")
+        gorunum.uret(self.ayar)  # her durum değişikliğindeki üretim
+        self.assertFalse((self.ayar.harita / "Harita.canvas").exists(), "canvas üretilmez")
+        self.assertIn("Renk paleti", (self.ayar.durum_dizini / "Harita.html").read_text(encoding="utf-8"), "sayfada alt dal")
         hat.maddeler_sor(self.ayar)
         suzgec.cevap(self.ayar, be.id, "onayla")
-        with mock.patch.object(cizim, "obsidian_ac") as ac:
+        with mock.patch.object(harita_sayfa, "ACICI") as ac, mock.patch.dict("os.environ", {"YH_TARAYICI": "1"}):
             cikti = hat.maddeler_kapat(self.ayar)
         ac.assert_called_once()
-        self.assertIn("Harita.canvas", ac.call_args.args[0])
+        self.assertIn("Harita.html", ac.call_args.args[0])
         self.assertIn("aşama kapandı", cikti)
         self.assertEqual(self.harita().etkin(self.harita().madde(asama.id)), "x", "son dal kapanınca aşama biter")
         self.assertEqual([b for b in dogrula(self.ayar) if "bilinmeyen alan" in str(b)], [])

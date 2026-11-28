@@ -8,8 +8,25 @@ function esc(s) {
   });
 }
 
+// Kart başlık simgeleri: satır içi SVG (dış kaynak yok, CSP), renk CSS değişkenlerinden.
+var SIMGE = {
+  kaldik: '<circle cx="8" cy="8" r="6.5"/><path d="M5 8.2l2 2 4-4.4"/>',
+  sirada: '<path d="M2.5 4h1M2.5 8h1M2.5 12h1M6 4h8M6 8h8M6 12h8"/>',
+  beklenen: '<circle cx="8" cy="8" r="6.5"/><path d="M6.2 6.2a1.9 1.9 0 1 1 2.7 1.7c-.6.3-.9.7-.9 1.3M8 11.6v.1"/>',
+  sorunlar: '<circle cx="8" cy="8" r="6.5"/><path d="M5 8.2l2 2 4-4.4"/>',
+  hatalar: '<path d="M8 2L1.8 13h12.4z"/><path d="M8 6.5v3M8 11.4v.1"/>',
+  bitis: '<path d="M3 14V2.5M3 3h9l-2 2.7 2 2.7H3"/>',
+  gun: '<path d="M2.5 13.5v-5M6.5 13.5v-9M10.5 13.5v-6M14 13.5H1.5"/>',
+  karar: '<circle cx="4" cy="3.5" r="1.6"/><circle cx="4" cy="12.5" r="1.6"/><circle cx="12" cy="6.5" r="1.6"/><path d="M4 5.1v5.8M12 8.1c0 2.4-3 2.2-8 3"/>',
+  gece: '<path d="M13 9.5A5.5 5.5 0 0 1 6.5 3 5.5 5.5 0 1 0 13 9.5z"/>'
+};
+
+function simge(ad) {
+  return SIMGE[ad] ? '<svg class="bs bs-' + ad + '" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">' + SIMGE[ad] + "</svg>" : "";
+}
+
 function kutu(sinif, baslik, govde) {
-  return '<section class="kutu ' + sinif + '"><h3>' + esc(baslik) + "</h3>" + govde + "</section>";
+  return '<section class="kutu ' + sinif + '"><h3>' + simge(sinif) + esc(baslik) + "</h3>" + govde + "</section>";
 }
 
 function liste(ogeler) {
@@ -23,6 +40,12 @@ function ac(tur, ref, ic, ad) {
 
 function kod(m) {
   return ac("madde", m.kod, '<b class="kod">' + esc(m.kod) + "</b>") + " " + esc(m.baslik);
+}
+
+// Senden beklenen: madde adı yerine kısa açıklama (sade, yoksa temiz başlık); kod yalnız ipucunda, tık notu açar.
+function aciklama(m) {
+  return '<a href="#" class="ac" data-tur="madde" data-ref="' + esc(m.kod) + '" title="' + esc(m.kod) + ' notunu aç">' +
+    esc(etiket(m).ad) + "</a>";
 }
 
 function kodDuz(m) {
@@ -100,40 +123,125 @@ function atlananSatiri(q) {
   if (!a.length) return "";
   var n = q.atlanan_sayi || a.length;
   return ' <div class="atlanan sade">Atlanan bağlı işler (' + n + "): " +
-    a.map(function (x) { return esc(x.kod) + " " + esc(x.baslik); }).join(" · ") + (n > a.length ? " …" : "") + "</div>";
+    a.map(function (x) { return esc(etiket(x).ad); }).join(" · ") + (n > a.length ? " …" : "") + "</div>";
+}
+
+// Soru metni panelde sade (MOT-HRT-28b): baştaki madde kodu ve kapı işaret eki ("verilirse maddeye `onay:: kisi` yazılır") düşer.
+function soruTemiz(q) {
+  var s = String((q && (q.soru || q.baslik)) || ""), k = String((q && q.kod) || "");
+  s = s.replace(/\s*\(verilirse maddeye `onay:: kisi` yazılır\)\s*;?\s*(onaylıyor musun\?)?/g, "");
+  for (var n = 0; n < 2 && k; n++) {
+    if (s.indexOf(k + ": ") === 0) s = s.slice(k.length + 2);
+    else if (s.indexOf(k + " ") === 0) s = s.slice(k.length + 1);
+  }
+  return s.trim();
+}
+
+// Karardaki cevap: "(panelden, 2026-11-28)" eki düşer.
+function cevapTemiz(c) { return String(c || "").replace(/\s*\(panelden, [0-9-]+\)\s*$/, "").replace(/^ret: ret$/, "Reddedildi"); }
+
+var HARF = "ABCDEFGH";
+
+// Soru kartı (MOT-HRT-15b, MOT-HRT-28b): Claude sohbetindeki gibi. Soru, altında bu soruya özgü seçenekler A / B / C
+// (önerilen önde, "Önerilen" etiketli), en altta "Diğer": kişi kendi cevabını yazar. Sorular tek tek (1/N gezinme).
+function soruKarti(v, q, i, n, gizli) {
+  var kd = esc(q.kod), is = etiket(q).ad, metin = q.soru && q.soru !== q.baslik ? soruTemiz(q) : is;
+  var sec = (q.secenek || []).slice(), on = String(q.oneri || "").toLowerCase();
+  sec.sort(function (a, b) { return (String(b).toLowerCase() === on) - (String(a).toLowerCase() === on); });
+  var d = sec.map(function (s, j) {
+    var oneri = on && String(s).toLowerCase() === on;
+    return '<li><button type="button" class="cevap secenek' + (oneri ? " oneri" : "") + '" data-tur="soru" data-kod="' + kd + '" data-yanit="' + esc(s) + '">' +
+      '<span class="harf">' + HARF.charAt(j) + '</span><span class="ym">' + esc(s) + "</span>" + (oneri ? '<span class="etk">Önerilen</span>' : "") + "</button></li>";
+  });
+  var g = '<div class="soruKart" data-kod="' + kd + '" data-i="' + i + '"' + (i || gizli ? " hidden" : "") + ">";
+  if (n > 1) g += '<div class="soruNav sade"><button type="button" class="soruGez" data-yon="-1" aria-label="Önceki soru">‹</button> <span class="soruNo">' +
+    (i + 1) + "/" + n + '</span> <button type="button" class="soruGez" data-yon="1" aria-label="Sonraki soru">›</button></div>';
+  g += '<div class="soruMetin">' + esc(metin || is) + "</div>";
+  if (is && metin.toLowerCase().indexOf(is.toLowerCase().slice(0, 30)) < 0) g += '<div class="soruIs sade">İş: ' + aciklama(q) + "</div>";
+  g += '<ol class="secenekler">' + d.join("") +
+    '<li class="diger"><span class="harf">' + HARF.charAt(d.length) + '</span><input type="text" class="serbest" data-kod="' + kd +
+    '" placeholder="Diğer: kendi cevabını yaz" aria-label="Kendi cevabın"><button type="button" class="cevap gonder" data-tur="soru" data-kod="' + kd + '" data-yanit="">Gönder</button></li></ol>';
+  g += '<div class="cevapsatir">' + istekSatiri(v, "soru", q.kod) + ' <span class="cevapdurum sade" data-kod="' + kd + '"></span></div>' + atlananSatiri(q) + "</div>";
+  return g;
+}
+
+// Cevapladıkların (MOT-HRT-28a): kişi cevap verdi ama cevap maddeyi açmadı ("Bekle", "Hayır"); sayıya girmez, liste
+// kapalı durur. "Cevabı değiştir" aynı soruyu açar.
+function cevaplananHtml(v, l) {
+  if (!l || !l.length) return "";
+  return '<details class="cevaplanan"><summary class="sade">Cevapladıkların, iş bekliyor (' + l.length + ")</summary><ul>" + l.map(function (q) {
+    return '<li><div>' + aciklama(q) + ' <span class="sade">→ ' + esc(cevapTemiz(q.cevap)) + "</span> " +
+      '<button type="button" class="yenidenCevap" data-kod="' + esc(q.kod) + '">Cevabı değiştir</button></div>' + soruKarti(v, q, 0, 1, true) + "</li>";
+  }).join("") + "</ul></details>";
 }
 
 function beklenen(p, v) {
   var k = p.kisiden || { sayi: 0, kapilar: [], sorular: [] }, o = [];
-  (k.kapilar || []).forEach(function (m) { o.push(kod(m) + ' <span class="sade">(' + esc(m.neden) + ")</span>" + cevapSatiri("kapi", m.kod, [])); });
-  (k.sorular || []).forEach(function (q) {
-    o.push(esc(q.soru) + ((q.secenek || []).length ? " [" + q.secenek.map(esc).join(" / ") + "]" : "") +
-      (q.oneri ? " · öneri: " + esc(q.oneri) : "") + cevapSatiri("soru", q.kod, q.secenek) + istekSatiri(v, "soru", q.kod) + atlananSatiri(q));
+  (k.kapilar || []).forEach(function (m) {
+    o.push(aciklama(m) + ' <span class="sade">(' + esc(m.neden) + ")</span>" + cevapSatiri("kapi", m.kod, []) + ' <span class="cevapdurum sade" data-kod="' + esc(m.kod) + '"></span>');
   });
+  var N = (k.sorular || []).length, g = "";
+  if (N) g += '<div class="sorular">' + k.sorular.map(function (q, i) { return soruKarti(v, q, i, N); }).join("") + "</div>";
   (k.onden || []).forEach(function (m) {
-    o.push("Önceden: " + kod(m) + ' <span class="sade">(' + esc(m.neden) + "; " + esc(m.bekleme) + ")</span> " + esc(m.soru) +
-      (m.oneri ? " · öneri: " + esc(m.oneri) : "") + cevapSatiri("onden", m.kod, []) + atlananSatiri(m));
+    o.push("Önceden: " + aciklama(m) + ' <span class="sade">(' + esc(m.neden) + "; " + esc(m.bekleme) + ")</span> " + esc(soruTemiz(m)) +
+      (m.oneri ? " · öneri: " + esc(m.oneri) : "") + cevapSatiri("onden", m.kod, []) + ' <span class="cevapdurum sade" data-kod="' + esc(m.kod) + '"></span>' + atlananSatiri(m));
   });
-  return kutu("beklenen", "Senden beklenen (" + (k.sayi || 0) + ")", o.length ? liste(o) : "<p>Senden beklenen yok.</p>");
+  if (o.length) g += liste(o);
+  g += cevaplananHtml(v, k.cevaplanan);
+  return kutu("beklenen", "Senden beklenen (" + (k.sayi || 0) + ")", N || o.length ? g : "<p>Senden beklenen yok.</p>" + g);
+}
+
+// Canlı bant (MOT-HRT-28c): kokpitin en üstünde, çalışan ajanın işi, süresi, adım sayısı ve son adımları; eklenti her
+// adımda yeniler. Koşu durunca neden durduğu (son çıkış) görünür. c: eklentinin canliDurum'u; yoksa panodaki sürücü.
+function sure(sn) {
+  sn = Math.max(0, Math.floor(Number(sn) || 0));
+  var d = Math.floor(sn / 60), s = sn % 60;
+  return d >= 60 ? Math.floor(d / 60) + " sa " + (d % 60) + " dk" : d ? d + " dk " + s + " sn" : s + " sn";
+}
+
+function canliBantHtml(c, su, simdi) {
+  su = su || {};
+  c = c || { canli: !!su.canli, kod: su.madde || "", adim: su.adim || 0, son: su.son || "", kip: su.kip || "", adimlar: [] };
+  var kip = (c.kip || su.kip) === "gece" ? "Gece koşusu" : "Koşu";
+  if (c.canli) {
+    var bilgi = [c.model ? "ajan: " + esc(c.model) + (c.efor ? " · " + esc(c.efor) : "") : "", c.baslangic && simdi ? "süre: " + sure(simdi - c.baslangic) : "",
+      (c.adim || 0) + " adım", c.son ? "son: " + esc(c.son) : ""].filter(Boolean).join(" · ");
+    var ad = (c.adimlar || []).slice(-6).reverse().map(function (a, i) {
+      return '<li class="' + (i ? "" : "yeni") + '"><span class="saat">' + esc(a.saat) + "</span> <b>" + esc(a.arac) + "</b>" + (a.ayrinti ? " " + esc(a.ayrinti) : "") + "</li>";
+    }).join("");
+    return '<section class="canlibant calisiyor" aria-live="polite"><div class="cb-ust"><span class="nabiz" aria-hidden="true"></span><b>' + kip + " çalışıyor:</b> " +
+      ac("madde", c.kod, '<b class="kod">' + esc(c.kod) + "</b>") + " " + esc(c.baslik || "") + '</div><div class="cb-bilgi sade">' + bilgi + "</div>" +
+      (ad ? '<ol class="cb-adim">' + ad + "</ol>" : '<p class="sade">Adım bekleniyor…</p>') + "</section>";
+  }
+  var sc = su.son_cikis || null, neden = sc ? String(sc.neden || "").replace(/^DUR\s+/, "") : "";
+  var saat = sc && sc.zaman ? String(sc.zaman).slice(11, 16) : "";
+  return '<section class="canlibant durdu"><div class="cb-ust"><span class="nabiz sonuk" aria-hidden="true"></span><b>' + kip + " çalışmıyor</b>" +
+    (neden ? ' <span class="sade">· son çıkış' + (saat ? " " + esc(saat) : "") + ": " + esc(neden) + "</span>" : "") +
+    (c.kod ? ' <span class="sade">· son iş ' + esc(c.kod) + (c.adimlar && c.adimlar.length ? ", " + c.adimlar.length + "+ adım" : "") + "</span>" : "") +
+    ' <span class="sade">· başlatmak için <code>/yh-kos</code></span></div></section>';
 }
 
 function sorunlar(v) {
   var s = v.sorunlar || {}, acik = s.acik || [];
-  var o = acik.map(function (x) { return ac("sorun", x.id, "<b>" + esc(x.id) + "</b>") + " " + esc(x.baslik) + istekSatiri(v, "sorun", x.id); });
+  var o = acik.map(function (x) { return ac("sorun", x.id, "<b>" + esc(x.id) + "</b>") + " " + esc(String(x.baslik || "").length > 70 ? String(x.baslik).slice(0, 69) + "…" : x.baslik) + istekSatiri(v, "sorun", x.id); });
   var g = o.length ? liste(o) : "<p>Açık sorun yok.</p>";
   if ((s.engellenen || []).length) g += "<p>Engellenen: " + s.engellenen.map(esc).join(", ") + "</p>";
   return kutu("sorunlar", "Sorunlar (" + acik.length + ")", g);
 }
 
 function hatalar(v) {
-  var s = v.sorunlar || {}, o = [];
-  (s.reddedilen || []).slice(0, 5).forEach(function (r) {
-    o.push("Ret " + kod(r.madde) + ' <span class="sade">' + esc(String(r.neden || "").slice(0, 120)) + "</span>" + istekSatiri(v, "hata", r.madde && r.madde.kod));
+  var s = v.sorunlar || {}, o = [], hepsi = [];
+  var rl = s.reddedilen || [], dl = s.dersler || [];
+  var ret = s.reddedilen_sayi || rl.length, ders = s.ders_sayi || dl.length;
+  rl.forEach(function (r) {
+    hepsi.push("Ret " + kod(r.madde) + ' <span class="sade">' + esc(String(r.neden || "").slice(0, 60)) + "</span>" + istekSatiri(v, "hata", r.madde && r.madde.kod));
   });
-  (s.dersler || []).slice(0, 3).forEach(function (d) {
-    o.push(ac("ders", d.baslik, "Ders: " + esc(d.baslik)) + (d.cozum ? ' <span class="sade">→ ' + esc(String(d.cozum).slice(0, 120)) + "</span>" : ""));
+  dl.forEach(function (d) {
+    hepsi.push(ac("ders", d.baslik, "Ders: " + esc(String(d.baslik).slice(0, 60))) + (d.cozum ? ' <span class="sade">→ ' + esc(String(d.cozum).slice(0, 60)) + "</span>" : ""));
   });
-  var bas = "Yolda çıkan hatalar (ret " + (s.reddedilen_sayi || 0) + ", ders " + (s.ders_sayi || 0) + ")";
+  if (hepsi.length) o.push("<b>ret " + ret + " · ders " + ders + "</b>");
+  hepsi.slice(0, 3).forEach(function (x) { o.push(x); });
+  var bas = "Yolda çıkan hatalar (ret " + ret + ", ders " + ders + ")";
   return kutu("hatalar", bas, o.length ? liste(o) : "<p>Yolda çıkan hata yok.</p>");
 }
 
@@ -184,12 +292,85 @@ function basla(v) {
     liste(k.map(function (x) { return "<code>" + x[0] + "</code> " + esc(x[1]); })) + "</section>";
 }
 
+// Okuyucuda aç (MOT-HRT-19d): karar / sorun / ders notu panel içinde okunur; VS Code'a atlamaz.
+function oku(tur, ref, ic) {
+  return '<a href="#" class="oku" data-tur="' + esc(tur) + '" data-ref="' + esc(ref) + '" title="Okuyucuda aç">' + ic + "</a>";
+}
+
+// Okuyucu paneli: eklentiden gelen {ok, yol, ad, md} sonucunu çizer; "Editörde aç" düğmesi notu VS Code'da açar.
+function okuyucuHtml(sonuc) {
+  var r = sonuc || {};
+  if (!r.ok) return '<aside class="okuyucu"><p class="sade">Not açılamadı: ' + esc(r.hata || "bilinmeyen hata") + '</p><button type="button" class="okkapat">Kapat</button></aside>';
+  return '<aside class="okuyucu"><header><h3>' + esc(r.ad || "") + '</h3>' +
+    '<button type="button" class="editorde" data-yol="' + esc(r.yol || "") + '">Editörde aç</button>' +
+    '<button type="button" class="okkapat">Kapat</button></header><div class="okgovde">' + mdCiz(r.md) + "</div></aside>";
+}
+
+// Not arama sonuçları (MOT-HRT-20a): {q, sonuc:[{yol, ad, ek}], kesildi}; tıklayınca okuyucuda açılır.
+function araSonucHtml(r) {
+  var x = r || {}, l = x.sonuc || [];
+  if (!x.q) return "";
+  if (!l.length) return '<div class="arasonuc sade">Notlarda bulunamadı: ' + esc(x.q) + "</div>";
+  return '<div class="arasonuc"><p class="sade">' + l.length + (x.kesildi ? "+" : "") + " not" + (x.kesildi ? " (ilk " + l.length + ")" : "") + "</p><ul>" +
+    l.map(function (n) {
+      return '<li><a href="#" class="arasec" data-yol="' + esc(n.yol || "") + '">' + esc(n.ad || "") + "</a>" + (n.ek ? ' <span class="sade">' + esc(n.ek) + "</span>" : "") + "</li>";
+    }).join("") + "</ul></div>";
+}
+
+// Küçük markdown çizici (MOT-HRT-19a): başlık, madde imi, onay kutusu, kalın, eğik, kod, [[bağ]]. Önce kaçış, sonra biçim; ham HTML geçmez.
+function mdSatir(t) {
+  var s = esc(t);
+  s = s.replace(/`([^`]+)`/g, "<code>$1</code>");
+  s = s.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, function (_, ad, takma) {
+    var hedef = ad.split("#")[0];
+    return '<a class="nbag" href="#" data-not="' + hedef + '">' + (takma || ad) + "</a>";
+  });
+  s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+  s = s.replace(/(^|[^*])\*([^*\s][^*]*)\*/g, "$1<em>$2</em>");
+  return s;
+}
+
+function mdCiz(md) {
+  var satirlar = String(md == null ? "" : md).split(/\r?\n/), cikti = [], liste = false, kod = false, par = [];
+  function parBit() { if (par.length) { cikti.push("<p>" + par.join(" ") + "</p>"); par = []; } }
+  function listeBit() { if (liste) { cikti.push("</ul>"); liste = false; } }
+  satirlar.forEach(function (ham) {
+    if (/^\s*```/.test(ham)) {
+      parBit(); listeBit();
+      cikti.push(kod ? "</pre>" : "<pre>"); kod = !kod; return;
+    }
+    if (kod) { cikti.push(esc(ham) + "\n"); return; }
+    var m;
+    if (!ham.trim()) { parBit(); listeBit(); return; }
+    if ((m = /^(#{1,6})\s+(.*)$/.exec(ham))) {
+      parBit(); listeBit();
+      cikti.push("<h" + m[1].length + ">" + mdSatir(m[2]) + "</h" + m[1].length + ">"); return;
+    }
+    if ((m = /^(\s*)[-*]\s+(?:\[([ xX])\]\s+)?(.*)$/.exec(ham))) {
+      parBit();
+      if (!liste) { cikti.push("<ul>"); liste = true; }
+      var kutuIm = m[2] === undefined ? "" : (m[2] === " " ? "☐ " : "☑ ");
+      cikti.push('<li style="margin-left:' + Math.min(m[1].length, 12) * 4 + 'px">' + kutuIm + mdSatir(m[3]) + "</li>");
+      return;
+    }
+    listeBit();
+    par.push(mdSatir(ham.trim()));
+  });
+  parBit(); listeBit();
+  if (kod) cikti.push("</pre>");
+  return cikti.join("");
+}
+
 function kokpitHtml(veri) {
   var v = veri || {}, p = v.pano || {};
   return '<div class="kokpit">' + basla(v) + [kaldik(p, v), sirada(p), beklenen(p, v), sorunlar(v), hatalar(v), bitis(p)].join("") + "</div>";
 }
 
-// Yerleşim (MOT-HRT-13b): üst şerit, altı kart ızgarası, sağ ayrıntı, alt şerit. Metro görünümü ayrı sekmede kalır.
+// Yerleşim (MOT-HRT-16a): tek sayfa; üst şerit, son bakış bandı, altı kart tek satır, ortada metro + sağ ayrıntı, alt şerit (sekme yok).
+// BEYİN düğmesi (MOT-HRT-22b): ek kasa ayarlıysa görünür; panel iletisinden {beyin:true} gelince açılır.
+var BEYIN_VAR = false;
+function beyinVarYap(x) { BEYIN_VAR = !!x; }
+
 function ustSerit(v, z) {
   var s = v.serit || {}, c = v.durum_cubugu || {}, su = s.surucu || {}, f = z || {};
   var dal = '<span class="dal" title="Git dalı">' + esc(s.dal || "") + "</span>";
@@ -204,10 +385,12 @@ function ustSerit(v, z) {
   var renk = (s.renkler || []).map(function (r) {
     return '<span class="renk r-' + esc(r.kod) + '"><i></i>' + esc(r.ad) + " <b>" + r.sayi + "</b></span>";
   }).join("");
-  var hap = '<span class="hap ' + (su.canli ? "canli" : "durdu") + '" title="Gece sürücüsü">Gece sürücüsü: ' + (su.canli ? "Canlı" : "Durdu") + (su.madde ? " · " + esc(su.madde) : "") + "</span>";
-  return '<header class="ust">' + dal + sec("f-durum", "Durum", "Tüm durumlar", f.durum || "", durumlar) +
+  var hap = '<span class="hap canlihap ' + (su.canli ? "canli" : "durdu") + '" role="button" tabindex="0" title="' + esc(su.son ? "Son adım: " + su.son + " · tıkla: son adımlar" : "Koşu · tıkla: son adımlar") + '">' + (su.kip === "gece" ? "Gece koşusu: " : "Koşu: ") + (su.canli ? "Canlı" : "Durdu") + (su.madde ? " · " + esc(su.madde) : "") + (su.adim ? " · " + su.adim + " adım" : "") + "</span>";
+  var ara = '<input type="search" class="f-q" placeholder="Ara: kimlik, başlık ya da not" aria-label="Ara" value="' + esc(f.q || "") + '">';
+  var kodsec = '<label class="kodsec"><input type="checkbox" class="kodsec"> Kodları göster</label>';
+  return '<header class="ust">' + dal + ara + sec("f-durum", "Durum", "Tüm durumlar", f.durum || "", durumlar) +
     sec("f-dal", "Dal", "Tüm dallar", f.dal || "", dallar) +
-    '<span class="renkler" aria-label="Renk anahtarı">' + renk + '</span><button type="button" class="tema" title="Açık / koyu tema">Tema</button>' + hap +
+    '<span class="renkler" aria-label="Renk anahtarı">' + renk + '</span><button type="button" class="tema" title="Açık / koyu tema">Tema</button>' + kodsec + (BEYIN_VAR ? '<button type="button" class="beyin" title="BEYİN: 00_INDEX.md (salt okuma)">BEYİN</button>' : "") + hap +
     (c.metin ? '<span class="sade">' + esc(c.metin) + "</span>" : "") + "</header>";
 }
 
@@ -240,25 +423,39 @@ function altSerit(v) {
   }).join("");
   var topla = function (ad) { return gunler.reduce(function (t, g) { return t + (g[ad] || 0); }, 0); };
   var ozet = gunler.length ? '<p class="sade">7 günde ' + topla("biten") + " biten, " + topla("acilan") + " açılan, " + topla("reddedilen") + " reddedilen</p>" : "";
-  var kar = (a.son_kararlar || []).map(function (k) { return "<li>" + esc(k.id) + " " + esc(k.soru) + " → " + esc(k.cevap) + "</li>"; }).
-    join("");
+  var gor = {}, kl = (a.son_kararlar || []).filter(function (k) { // aynı soruya art arda cevap tek satır (en yenisi)
+    var s = String(k.soru || ""); if (gor[s]) { gor[s].n++; return false; } gor[s] = k; k.n = 1; return true;
+  });
+  var kar = kl.map(function (k) {
+    var soru = String(k.soru || ""), kisa = soru.length > 60 ? soru.slice(0, 59) + "…" : soru;
+    var durum = k.durum || (k.cevap ? "Kabul" : "Beklemede"), rozet = durum === "Kabul" ? "kabul" : "beklemede";
+    return '<li class="karar-satir" title="' + esc(soru) + '"><b>' + esc(k.id) + "</b> " + esc(kisa) + (k.n > 1 ? ' <span class="sade">×' + k.n + "</span>" : "") + ' <span class="rozet ' + rozet + '">' + esc(durum) + "</span></li>";
+  }).join("");
   var r = a.gece_raporu || {};
   var gece = r.var ? (r.ozet || []).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") : '<li class="sade">Gece raporu yok.</li>';
   var lim = (a.limitler || []).map(function (l) {
     var hl = [l.bes_saat ? limitHalka("5 saat", l.bes_saat) : "", l.hafta ? limitHalka("hafta", l.hafta) : ""].join("");
     return '<li class="hesap"><b>' + esc(l.hesap) + "</b>" + hl + (l.bayat ? ' <span class="bayat">(bayat)</span>' : "") + "</li>";
   }).join("");
-  function b(ad, ic, sinif, son) {
-    return '<section class="kutu"><h3>' + ad + "</h3><ul" + (sinif ? ' class="' + sinif + '"' : "") + ">" + (ic || '<li class="sade">Yok.</li>') + "</ul>" + (son || "") + "</section>";
+  function b(ad, ic, sinif, son, sim) {
+    return '<section class="kutu"><h3>' + simge(sim) + ad + "</h3><ul" + (sinif ? ' class="' + sinif + '"' : "") + ">" + (ic || '<li class="sade">Yok.</li>') + "</ul>" + (son || "") + "</section>";
   }
-  return '<footer class="alt-serit">' + b("Son 7 gün", gun, "yedi", ozet) + b("Son kararlar", kar) + b("Gece raporu", gece) + b("Limitler", lim, "limitler") + "</footer>";
+  var geceLim = '<section class="kutu"><h3>' + simge("gece") + 'Gece raporu ve limitler</h3><ul>' + gece + '</ul><h4>Limitler</h4><ul class="limitler">' +
+    (lim || '<li class="sade">Yok.</li>') + "</ul></section>";
+  return '<footer class="alt-serit">' + kartSar(hatalar(v)) + b("7 günlük özet", gun, "yedi", ozet, "gun") + b("Kararlar", kar, "", "", "karar") + geceLim + "</footer>";
 }
 
-function yerlesimHtml(veri, z) {
+// Kart: başlık sabit, gövde kendi içinde kayar, "Detaylar" altta sabit (içerik kart dışına sızmaz).
+function kartSar(k) {
+  return k.replace(/<\/h3>/, '</h3><div class="kgovde">').replace(/<\/section>$/, '</div><button type="button" class="detaylar">Detaylar →</button></section>');
+}
+
+function yerlesimHtml(veri, z, canli) {
   var v = veri || {}, p = v.pano || {};
-  var kartlar = [kaldik(p, v), sirada(p), beklenen(p, v), sorunlar(v), hatalar(v), bitis(p)].join("");
-  return ustSerit(v, z) + '<div class="yerlesim"><main class="kartlar">' + basla(v) + kartlar +
-    '</main><aside class="ayrinti" id="ayrinti"><p class="sade">Bir maddeye tıkla: ayrıntısı burada açılır.</p></aside></div>' + altSerit(v);
+  var kartlar = [beklenen(p, v), kaldik(p, v), sirada(p), sorunlar(v), bitis(p)].map(kartSar).join("");
+  var simdi = Date.now() / 1000;
+  return ustSerit(v, z) + '<div id="canlibant">' + canliBantHtml(canli, p.surucu, simdi) + '</div><div id="sonbak"></div><div class="kartlar">' + basla(v) + kartlar + '</div>' +
+    '<div class="orta"><div class="metro-kolon" id="yol"></div><aside class="ayrinti" id="ayrinti"><p class="sade">Bir maddeye tıkla: ayrıntısı burada açılır.</p></aside></div>' + altSerit(v);
 }
 
 // Yol (MOT-HRT-2b): alan başına bir dal şeridi; ilerleme, Buradasın, biten dallar katlı.
@@ -303,7 +500,7 @@ function suzgecHtml(veri, z) {
   var anahtar = Object.keys(DURUMAD).map(function (k) {
     return '<span class="d-' + (k === " " ? "bos" : esc(k)) + '">' + DURUM[k] + " " + esc(DURUMAD[k]) + "</span>";
   }).join(" ");
-  return '<div class="suzgec"><input type="search" class="f-q" placeholder="Ara: kimlik ya da başlık" value="' + esc(s.q || "") + '">' +
+  return '<div class="suzgec"><input type="search" class="f-q" placeholder="Ara: kimlik, başlık ya da not" value="' + esc(s.q || "") + '">' +
     sec("f-durum", s.durum, durumlar) + sec("f-dal", s.dal, alanlar.map(function (a) { return [a, a]; })) +
     '<button type="button" class="tema">Tema</button><span class="anahtar sade">Renk anahtarı: ' + anahtar +
     ' <span class="burada">Buradasın</span></span></div>';
@@ -420,6 +617,75 @@ function metroHtml(veri, suz) {
   return '<div class="metro">' + html + '<p class="not">İtalik yazılar: düz Türkçe açıklama yok, teknik başlık temizlenerek gösterildi.</p></div>';
 }
 
+// Hat görünümü (MOT-HRT-16b): alanlar soldan sağa tek hatta istasyon (ad + %), renk alanın durumundan, Buradasın rozeti; tıklayınca alan maddeleri sağ panelde.
+function alanlar(liste) {
+  var sira = [], tab = {};
+  liste.forEach(function (m) {
+    var ad = hatAdi(m.alan), a = (m.ana || "Genel") + "|" + ad;
+    if (!tab[a]) { tab[a] = { ad: ad, ana: m.ana || "Genel", maddeler: [] }; sira.push(tab[a]); }
+    tab[a].maddeler.push(m);
+  });
+  sira.forEach(function (h) {
+    var kodlar = {}, ustler = {};
+    h.maddeler.forEach(function (m) { kodlar[m.kod] = true; });
+    h.maddeler.forEach(function (m) { if (m.ust && kodlar[m.ust]) ustler[m.ust] = true; });
+    var yaprak = h.maddeler.filter(function (m) { return !ustler[m.kod] && m.durum !== "-"; });
+    var say = function (d) { return yaprak.filter(function (m) { return m.durum === d; }).length; };
+    h.biten = say("x"); h.toplam = yaprak.length;
+    h.yuzde = h.toplam ? Math.round(100 * h.biten / h.toplam) : 0;
+    h.tam = h.toplam > 0 && h.biten === h.toplam;
+    // Durum önceliği: engel > soru > bitti > devam > yapılacak
+    h.durum = say("!") ? "u" : say("?") ? "q" : h.tam ? "x" : (say("/") || h.biten) ? "s" : "b";
+  });
+  return sira;
+}
+var HATRENK = { x: "#2bd576", s: "#ffb020", q: "#3fa9ff", u: "#ff5d73", b: "#8a94a8" };
+var HATAD = { x: "Bitti", s: "Devam ediyor", q: "Soru bekliyor", u: "Engelli", b: "Yapılacak" };
+
+function metroHatHtml(veri, suz) {
+  var v = veri || {}, liste = v.yol || [], burada = ((v.pano || {}).simdi || {}).kod;
+  if (!liste.length) return '<div class="mhat"><p>Yol verisi yok.</p></div>';
+  if (suzgecVar(suz)) liste = liste.filter(function (m) { return eslesir(m, suz); });
+  if (!liste.length) return '<div class="mhat"><p>Eşleşen madde yok.</p></div>';
+  var hl = alanlar(liste), bi = -1;
+  hl.forEach(function (h, i) { if (bi < 0 && h.maddeler.some(function (m) { return m.kod === burada; })) bi = i; });
+  if (bi < 0) hl.forEach(function (h, i) { if (bi < 0 && !h.tam) bi = i; });
+  var W = 150, X0 = 75, Y = 60, gen = X0 * 2 + (hl.length - 1) * W, g = "";
+  hl.forEach(function (h, i) {
+    if (!i) return;
+    var x = X0 + i * W;
+    g += '<line class="hat-kol" x1="' + (x - W) + '" y1="' + Y + '" x2="' + x + '" y2="' + Y + '" stroke="' + (hl[i - 1].tam ? HATRENK.x : HATRENK.b) + '" stroke-width="8"/>';
+  });
+  hl.forEach(function (h, i) {
+    var x = X0 + i * W, r = HATRENK[h.durum], ad = h.ad.length > 18 ? h.ad.slice(0, 17) + "…" : h.ad;
+    var isaret = h.durum === "x" ? "✓" : h.durum === "q" ? "?" : h.durum === "u" ? "!" : "";
+    g += '<g class="hist durum-' + h.durum + '" data-ana="' + esc(h.ana) + '" data-hat="' + esc(h.ad) + '" tabindex="0" role="button">' +
+      "<title>" + esc(h.ad) + " · " + HATAD[h.durum] + " · %" + h.yuzde + "</title>" +
+      (i === bi ? '<g class="burada-rozet"><rect x="' + (x - 40) + '" y="0" width="80" height="22" rx="11" fill="#ffb020"/><text x="' + x + '" y="16" text-anchor="middle" font-size="12" font-weight="700" fill="#1a1200">Buradasın</text><path d="M' + (x - 6) + " 22 L" + (x + 6) + " 22 L" + x + ' 30 Z" fill="#ffb020"/></g>' : "") +
+      '<circle cx="' + x + '" cy="' + Y + '" r="17" fill="' + r + '" stroke="#0b0f16" stroke-width="4"/>' +
+      '<text x="' + x + '" y="' + (Y + 5) + '" text-anchor="middle" font-size="14" font-weight="800" fill="#0b0f16">' + isaret + "</text>" +
+      '<text class="hat-ad" x="' + x + '" y="' + (Y + 40) + '" text-anchor="middle" font-size="13" font-weight="650" fill="currentColor">' + esc(ad) + "</text>" +
+      '<text class="hat-yuzde" x="' + x + '" y="' + (Y + 57) + '" text-anchor="middle" font-size="12" fill="' + r + '">%' + h.yuzde + "</text></g>";
+  });
+  var yuk = Y + 70;
+  return '<div class="mhat"><svg class="hat-svg" width="' + gen + '" height="' + yuk + '" viewBox="0 0 ' + gen + " " + yuk + '" role="img" aria-label="Yol hattı">' + g + "</svg></div>";
+}
+
+// Hat istasyonu ayrıntısı: alanın üst maddeleri (sağ panel).
+function hatCekmeceHtml(veri, ana, ad) {
+  var liste = (veri || {}).yol || [];
+  var h = alanlar(liste).filter(function (x) { return x.ana === ana && x.ad === ad; })[0];
+  if (!h) return "";
+  var kodlar = {};
+  h.maddeler.forEach(function (m) { kodlar[m.kod] = true; });
+  var ust = h.maddeler.filter(function (m) { return !m.ust || !kodlar[m.ust]; });
+  return '<aside class="cekmece"><button type="button" class="kapat" title="Kapat">×</button><div class="yol">' + esc(ana) + "</div><h3>" + esc(ad) + "</h3>" +
+    '<div class="yol">' + HATAD[h.durum] + " · " + h.biten + " / " + h.toplam + " iş · %" + h.yuzde + "</div><ul>" + ust.map(function (m) {
+      var d = mdur(m), e = etiket(m);
+      return '<li><i class="ik ' + d[0] + '" title="' + esc(d[2]) + '">' + d[1] + '</i><div><div class="' + (e.sade ? "" : "tureme") + '">' + esc(e.ad) + '</div><span class="yol">' + esc(d[2]) + ' </span><span class="k">' + esc(m.kod) + "</span></div></li>";
+    }).join("") + "</ul></aside>";
+}
+
 // Metro çekmecesi: istasyonun alt adımları düz Türkçe; kod yalnız .k içinde (varsayılan gizli).
 function metroCekmeceHtml(veri, kodu) {
   var v = veri || {}, liste = v.yol || [], m = liste.filter(function (x) { return x.kod === kodu; })[0];
@@ -461,20 +727,25 @@ function cekmeceHtml(veri, kodu) {
   });
   var gec = [["kararlar", "Karar"], ["sorunlar", "Sorun"], ["dersler", "Ders"]].filter(function (x) { return a[x[0]] && a[x[0]].length; });
   if (gec.length) g += '<div class="gecmis"><b>Karar / ders / geçmiş:</b><ul>' + gec.map(function (x) {
-    return "<li>" + x[1] + ": " + a[x[0]].map(function (r) { return ac(TUR[x[0]], r, esc(r)); }).join(", ") + "</li>";
+    return "<li>" + x[1] + ": " + a[x[0]].map(function (r) { return oku(TUR[x[0]], r, esc(r)); }).join(", ") + "</li>";
   }).join("") + "</ul></div>";
   g += '<p>' + ac("madde", m.kod, "VS Code'da aç").replace('class="ac"', 'class="ac vsac"') + "</p>";
   if (!Object.keys(a).length) g += '<p class="sade">Ek ayrıntı yok.</p>';
   return '<aside class="cekmece">' + g + '<button type="button" class="kapat">Kapat</button></aside>';
 }
 
-if (typeof module !== "undefined") module.exports = { yerlesimHtml: yerlesimHtml, sonBakisHtml: sonBakisHtml, suzgecHtml: suzgecHtml, kokpitHtml: kokpitHtml, yolHtml: yolHtml, metroHtml: metroHtml, metroCekmeceHtml: metroCekmeceHtml, cekmeceHtml: cekmeceHtml, esc: esc };
+if (typeof module !== "undefined") module.exports = { canliBantHtml: canliBantHtml, soruTemiz: soruTemiz, cevaplananHtml: cevaplananHtml, beyinVarYap: beyinVarYap, ustSerit: ustSerit, mdCiz: mdCiz, araSonucHtml: araSonucHtml, okuyucuHtml: okuyucuHtml, yerlesimHtml: yerlesimHtml, sonBakisHtml: sonBakisHtml, suzgecHtml: suzgecHtml, kokpitHtml: kokpitHtml, yolHtml: yolHtml, metroHtml: metroHtml, metroHatHtml: metroHatHtml, hatCekmeceHtml: hatCekmeceHtml, metroCekmeceHtml: metroCekmeceHtml, cekmeceHtml: cekmeceHtml, esc: esc };
 if (typeof window !== "undefined") {
+  window.araSonucHtml = araSonucHtml;
+  window.canliBantHtml = canliBantHtml;
+  window.beyinVarYap = beyinVarYap;
   window.kokpitHtml = kokpitHtml;
   window.yerlesimHtml = yerlesimHtml;
   window.sonBakisHtml = sonBakisHtml;
   window.yolHtml = yolHtml;
   window.metroHtml = metroHtml;
+  window.metroHatHtml = metroHatHtml;
+  window.hatCekmeceHtml = hatCekmeceHtml;
   window.metroCekmeceHtml = metroCekmeceHtml;
   window.suzgecHtml = suzgecHtml;
   window.cekmeceHtml = cekmeceHtml;

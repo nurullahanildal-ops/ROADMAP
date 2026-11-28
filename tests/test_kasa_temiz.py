@@ -8,7 +8,7 @@ from pathlib import Path
 
 from tests.canli import jsonl_oku
 from yolharitasi import ayar as ayar_mod
-from yolharitasi import olay
+from yolharitasi import gizlilik, olay
 
 KOK = Path(__file__).resolve().parent.parent
 KASA = KOK / "yol-haritasi"
@@ -25,9 +25,10 @@ def _dosyalar() -> list[Path]:
 
 class KasaTemizTesti(unittest.TestCase):
     def test_ad_yok(self) -> None:
+        kamu = gizlilik.kamu_kimligi(KOK)  # yazar adı istisnası (gizlilik.yazar_kararlari)
         for p in _dosyalar():
             self.assertNotIn(YASAK, p.name.lower(), f"dosya adı: {p.name}")
-            self.assertNotIn(YASAK, p.read_text(encoding="utf-8").lower(), f"içerik: {p.name}")
+            self.assertTrue(gizlilik.serbest_mi(p.read_text(encoding="utf-8"), YASAK, kamu), f"içerik: {p.name}")
 
     def test_olay_gunlugu_okunur(self) -> None:
         # Tek anlık görüntü: koşu sırasında başka yh süreci satır ekleyebilir (MOT-CEK-7).

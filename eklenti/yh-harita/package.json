@@ -13,6 +13,17 @@
     "onView:yh.kenar"
   ],
   "contributes": {
+    "configuration": {
+      "title": "yh",
+      "properties": {
+        "yh.ekKasalar": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": [],
+          "description": "Not okuyucunun yol-haritasi/ dışında okuyabileceği ek Obsidian kasası klasörleri (mutlak yol)."
+        }
+      }
+    },
     "viewsContainers": {
       "activitybar": [
         {

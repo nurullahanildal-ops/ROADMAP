@@ -383,6 +383,15 @@ def alan_yaz(satirlar: list[str], m: Madde, ad: str, deger: str, coklu: bool = F
     satirlar.insert(konum, f"{_alt_girinti(m)}- {ad}:: {deger}")
 
 
+def alan_sil(satirlar: list[str], m: Madde, ad: str) -> int:
+    """Maddenin `- ad:: …` satırlarını siler (yeni soru eski seçenekleri taşımasın). Silinen satır sayısı.
+    Satır numaraları kayar: çağıran sonra haritayı yeniden yükler."""
+    sil = [i for i in m.alan_satirlari if (a := ALAN_SATIRI_RE.match(satirlar[i])) and a["ad"].lower() == ad]
+    for i in reversed(sil):
+        del satirlar[i]
+    return len(sil)
+
+
 def bagimli_ekle(satirlar: list[str], m: Madde, yeni: str) -> None:
     s = satirlar[m.satir]
     mb = BAGIMLI_RE.search(s)

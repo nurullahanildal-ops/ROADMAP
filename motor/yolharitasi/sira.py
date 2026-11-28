@@ -121,6 +121,22 @@ def baslangic_plani(h: Harita) -> list[str]:
     return plan
 
 
+_KRITIK = "_sira_yarim_kritik"
+
+
+def yarim_kritik(h: Harita) -> str:
+    """Yarım hatlı projede açık KRİTİK sorgu bulgusu metni; yoksa boş. Harita başına bir kez okunur (sıralama her maddede
+    sorar)."""
+    if _KRITIK not in vars(h):
+        metin = ""
+        if any(x.deger("hat") == "yarim" for x in h.maddeler.values()):
+            from .sorgu import kritik_metni
+
+            metin = kritik_metni(h.ayar)
+        vars(h)[_KRITIK] = metin
+    return str(vars(h)[_KRITIK])
+
+
 def kod_kapisi(h: Harita, m: Madde) -> str | None:
     """Başlangıç hattı (hat.py): `kapi:: kod` bitmeden hat dışındaki madde başlamaz.
 
@@ -132,6 +148,13 @@ def kod_kapisi(h: Harita, m: Madde) -> str | None:
     """
     if any(x.deger("hat") or x.deger("asama") for x in [m, *h.atalar(m)]):
         return None
+    from .onaytur import bekleyen_tur
+
+    tur = bekleyen_tur(h)  # yarım hat (MOT-BAS-26c): cevapsız onay turu kod kapısını kapalı tutar
+    if tur is not None:
+        return f"kod kapısı: onay turu cevapsız ({tur.kod})"
+    if kritik := yarim_kritik(h):  # yarım hat (MOT-BAS-26d): açık KRİTİK sorgu bulgusu üstüne kod yazılmaz
+        return f"kod kapısı: {kritik}"
     for k in h.maddeler.values():
         if k.deger("kapi") != "kod" or h.etkin(k) in BITMIS:
             continue

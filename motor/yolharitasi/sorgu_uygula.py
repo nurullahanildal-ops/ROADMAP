@@ -135,7 +135,17 @@ def cevapla(ayar: Ayar, h: Harita, bulgular: list[dict[str, Any]], no: str, ceva
     return satir
 
 
-def calistir(ayar: Ayar, h: Harita, cevaplar: list[str] | None = None) -> str:
+def ertele(ayar: Ayar, soru_listesi: list[dict[str, Any]], dugum: str) -> int:
+    """Yarım hat (MOT-BAS-26d): anlam soruları kişiye ayrı ayrı değil, tek onay turuna yazılır. Ertelenen sayı."""
+    from . import onaytur
+
+    for s in soru_listesi:
+        onaytur.ertele(ayar, "sorgu", f"{s['no']} {s['soru']}", ["öneri", "koru", "atla"], s["oneri"], s["no"], dugum=dugum)
+    return len(soru_listesi)
+
+
+def calistir(ayar: Ayar, h: Harita, cevaplar: list[str] | None = None, tur: str | None = None) -> str:
+    """`tur` (kurulum düğümü) verilirse anlam soruları tek onay turuna ertelenir (MOT-BAS-26d)."""
     veri = sorgu.oku(ayar)
     bul: list[dict[str, Any]] = veri.setdefault("bulgular", [])
     satir: list[str] = []
@@ -157,7 +167,11 @@ def calistir(ayar: Ayar, h: Harita, cevaplar: list[str] | None = None) -> str:
     veri["sorular"] = sorular(bul)
     sorgu.yaz(ayar, veri)
     olay.yaz(ayar.durum_dizini, "sorgu", eylem="uygula", yama=yamali, cevap=len(cevaplar or []), soru=len(veri["sorular"]))
-    if veri["sorular"]:
+    if veri["sorular"] and tur:
+        n = ertele(ayar, veri["sorular"], tur)
+        satir.append(f"anlam soruları: {n} soru tek onay turuna ertelendi (yh yarim tur); kod kapısı tur bitene kadar kapalı")
+        satir += [f"  {s['no']} [{s['puan']}] {s['soru']} · önerili: {s['oneri']}" for s in veri["sorular"]]
+    elif veri["sorular"]:
         satir.append(f"anlam soruları (en çok {EN_COK_SORU}, Etki × Belirsizlik):")
         for s in veri["sorular"]:
             satir.append(f"  {s['no']} [{s['puan']}] {s['soru']}\n    önerili: {s['oneri']}")

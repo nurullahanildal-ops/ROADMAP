@@ -3,13 +3,8 @@
 
 from __future__ import annotations
 
-import json
 import math
-import os
 import re
-import sys
-import urllib.parse
-import webbrowser
 from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta
 from pathlib import Path
@@ -619,28 +614,6 @@ def sade_canvas(ayar: Ayar, h: Harita, maddeler: bool = False) -> dict[str, Any]
     return {"nodes": nodes, "edges": edges}
 
 
-def agac_json(ayar: Ayar, h: Harita, maddeler: bool = False) -> dict[str, Any]:
-    """`_durum/agac.json`: her düğümün soy ağacındaki yeri (canvas ile aynı yerleşim)."""
-    kutular, _ = _kutular(ayar, h, maddeler)
-    dugumler = [
-        {
-            "id": k.id,
-            "ad": Path(k.deger).stem if k.tur == "file" else k.deger,
-            "not": k.deger if k.tur == "file" else "",
-            "x": round(k.x),
-            "y": round(k.y),
-            "duzey": k.duzey,
-            "kod": k.kod,
-            "renk": k.renk,
-        }
-        for k in kutular
-    ]
-    cizgiler = [{"ust": k.id, "alt": c.id} for k in kutular for c in k.cocuklar]
-    from .sunum import sunum
-
-    return {"dugumler": dugumler, "cizgiler": cizgiler, "sunum": sunum(ayar, h)}
-
-
 # --- tanıtım ---
 
 
@@ -669,53 +642,7 @@ def tanitim_md(ayar: Ayar, h: Harita) -> list[str]:
     return st
 
 
-# --- Obsidian ---
-
-
-def obsidian_url(ayar: Ayar, not_yolu: Path | None = None) -> str:
-    hedef = not_yolu or ayar.harita / "Roadmap.md"
-    try:
-        dosya = hedef.relative_to(ayar.kasa).as_posix()
-    except ValueError:
-        dosya = hedef.name
-    dosya = dosya.removesuffix(".md")
-    kasa = str(ayar.ham.get("proje", {}).get("kasa_adi", "")) or ayar.kasa.resolve().name
-    return f"obsidian://open?vault={urllib.parse.quote(kasa)}&file={urllib.parse.quote(dosya)}"
-
-
-def obsidian_ac(url: str) -> None:
-    if sys.platform == "win32":
-        getattr(os, "startfile")(url)  # noqa: B009 — obsidian:// şeması; yalnız Windows
-    else:
-        webbrowser.open(url)
-
-
-def agac_url(ayar: Ayar, dal: str = "") -> str:
-    """yh-agac eklentisinin obsidian://yh-agac adresi (K-0067); dal verilirse o ana dal seçili."""
-    kasa = str(ayar.ham.get("proje", {}).get("kasa_adi", "")) or ayar.kasa.resolve().name
-    url = f"obsidian://yh-agac?vault={urllib.parse.quote(kasa)}"
-    return url + (f"&dal={urllib.parse.quote(dal)}" if dal else "")
-
-
-def agac_ac(ayar: Ayar, acma: bool = False, dal: str = "") -> str:
-    """yh-yapilanlar / yh-tumyapilanlar sonunda çağrılır: haritayı açar, bir satır döner. `acma` ise yalnız adres;
-    açma hatası komutu düşürmez, adres yazılır (K-0067, MOT-GOR-4f)."""
-    url = agac_url(ayar, dal)
-    if acma:
-        return f"harita: {url}"
-    try:
-        obsidian_ac(url)
-    except Exception as e:  # noqa: BLE001 — açma hiçbir koşulda komutu düşürmez
-        return f"harita açılamadı ({type(e).__name__}); elle aç: {url}"
-    return f"harita açıldı: {url}"
-
-
 # --- hepsi ---
-
-
-def obsidian_istendi(ayar: Ayar) -> bool:
-    """Obsidian parçaları (Harita.canvas) isteğe bağlıdır (K-0071): `[gorunum] obsidian = true` ya da canvas zaten var."""
-    return bool(ayar.ham.get("gorunum", {}).get("obsidian")) or (ayar.harita / "Harita.canvas").is_file()
 
 
 def uret(ayar: Ayar, h: Harita, maddeler: bool = False) -> list[Path]:
@@ -731,16 +658,7 @@ def uret(ayar: Ayar, h: Harita, maddeler: bool = False) -> list[Path]:
     b = ayar.harita / "Bitiş.md"
     not_yaz(b, bitis_md(ayar, h))
     yollar.append(b)
-    c = ayar.harita / "Harita.canvas"
-    if obsidian_istendi(ayar):  # K-0071: Obsidian isteğe bağlı; Harita.canvas varsayılan üretimde yok
-        c.write_text(json.dumps(sade_canvas(ayar, h, maddeler), ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
-        yollar.append(c)
-    a = ayar.durum_dizini / "agac.json"
-    a.parent.mkdir(parents=True, exist_ok=True)
-    a.write_text(
-        json.dumps(agac_json(ayar, h, maddeler), ensure_ascii=False, indent=1) + chr(10), encoding="utf-8", newline=chr(10)
-    )
-    yollar.append(a)
+    (ayar.harita / "Harita.canvas").unlink(missing_ok=True)  # MOT-HRT-23b: canvas kalktı; eski dosya silinir
     t = ayar.harita / "00 Proje Tanıtımı.md"
     not_yaz(t, tanitim_md(ayar, h))
     yollar.append(t)

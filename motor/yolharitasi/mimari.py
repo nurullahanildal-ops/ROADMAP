@@ -164,6 +164,9 @@ def metin(o: Ozet) -> str:
             " · öneri: <tek yol, neden>`",
             f"3. yh fikir dogrula {k.id}; kanıtlı olunca yh yarim mimari öneriyi gösterir",
         ]
+    from .yarim import sonraki_adim  # döngüsel içe aktarmayı önler
+
+    st.append(f"Sıradaki (denetim 2/3): {sonraki_adim('MOT-BAS-10a')}")
     return "\n".join(st)[:3072]
 
 

@@ -110,6 +110,36 @@ def bulgu_kaydet(ayar: Ayar, ajan_ciktisi: str, ikinci_tur: str | None = None) -
     return "\n".join(satir)
 
 
+PAKET_DOSYA = "sorgu_paket.md"  # zincirde paket adımının istemi (MOT-BAS-26d)
+AJAN_DOSYA = "sorgu_ajan.md"  # zincirde bulgu adımının okuduğu ajan çıktısı
+
+
+def _durum_yolu(ayar: Ayar, ad: str) -> str:
+    return (ayar.durum_dizini / ad).relative_to(ayar.kok).as_posix()
+
+
+def zincir_paketi(ayar: Ayar, h: Harita) -> str:
+    """Zincirde paket adımı: ajan istemi `_durum/sorgu_paket.md`; bulgu adımı çıktıyı `_durum/sorgu_ajan.md`den okur."""
+    metin = paket_metni(ayar, h, True)
+    ayar.durum_dizini.mkdir(parents=True, exist_ok=True)
+    (ayar.durum_dizini / PAKET_DOSYA).write_text(metin + "\n", encoding="utf-8", newline="\n")
+    yol, cikti = _durum_yolu(ayar, PAKET_DOSYA), _durum_yolu(ayar, AJAN_DOSYA)
+    return f"sorgu paketi: {yol} · istemi yanıtla, JSON çıktıyı {cikti} dosyasına yaz, sonra: yh sorgula bulgu --tur\n\n{metin}"
+
+
+def zincir_bulgusu(ayar: Ayar, ikinci: str | None = None) -> str:
+    """Zincirde bulgu adımı: `_durum/sorgu_ajan.md` ajan çıktısını süzüp kaydeder."""
+    dosya = ayar.durum_dizini / AJAN_DOSYA
+    if not dosya.is_file():
+        from .hata import YhHata
+
+        raise YhHata(
+            f"sorgula bulgu --tur: {_durum_yolu(ayar, AJAN_DOSYA)} yok; önce {_durum_yolu(ayar, PAKET_DOSYA)} istemini yanıtla,"
+            " JSON çıktıyı oraya yaz (bulgu yoksa [])"
+        )
+    return bulgu_kaydet(ayar, dosya.read_text(encoding="utf-8"), ikinci)
+
+
 def calistir(
     ayar: Ayar,
     h: Harita,
@@ -119,13 +149,19 @@ def calistir(
     girdi: str = "",
     ikinci: str | None = None,
     cevaplar: list[str] | None = None,
+    tur: str | None = None,
 ) -> str:
+    """`tur` (yarım hat kurulum düğümü, MOT-BAS-26d): zincir kipi. tara yarım modunu da çalıştırır, paket istemi dosyaya
+    yazar, bulgu dosyadan okur, uygula anlam sorularını tek onay turuna erteler."""
     if eylem in ENGELLI:
         return f"sorgula {eylem}: henüz yok ({ENGELLI[eylem]})"
     if eylem == "tara":
-        from . import sorgu_tara
+        from . import sorgu_tara, sorgu_yarim
 
-        return sorgu_tara.calistir(ayar, h)[1]
+        metin = sorgu_tara.calistir(ayar, h)[1]
+        if tur and sorgu_yarim.agac_var(ayar):
+            metin += "\n" + sorgu_yarim.calistir(ayar)
+        return metin
     if eylem == "yarim":
         from . import sorgu_yarim
 
@@ -133,9 +169,9 @@ def calistir(
     if eylem == "uygula":
         from . import sorgu_uygula
 
-        return sorgu_uygula.calistir(ayar, h, cevaplar)
+        return sorgu_uygula.calistir(ayar, h, cevaplar, tur)
     if eylem == "paket":
-        return paket_metni(ayar, h, ajan)
+        return zincir_paketi(ayar, h) if tur else paket_metni(ayar, h, ajan)
     if eylem == "bulgu":
-        return bulgu_kaydet(ayar, girdi, ikinci)
+        return zincir_bulgusu(ayar, ikinci) if tur and not girdi else bulgu_kaydet(ayar, girdi, ikinci)
     return durum(ayar)

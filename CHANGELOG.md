@@ -18,6 +18,18 @@ sürüm numarası: [Semantic Versioning](https://semver.org/).
 
 ## [Yayımlanmamış]
 
+### Eklendi
+
+- Yarım hatta tek onay turu (MOT-BAS-26c): kişili adımlar `--tur` ile sorusunu erteler, `yh yarim tur` amaç, taban
+  komutları, bulgular, boşluk ve ayıklama onaylarını tek soruda sorar; cevapsızken kod kapısı kapalı, cevap gelince zincir sürer.
+- Yarım hatta sorgu kendiliğinden (MOT-BAS-26d): mimari bulgulardan sonra `yh sorgula tara | paket | bulgu | uygula --tur`
+  zincir adımı; anlam soruları tek onay turuna girer, açık KRİTİK sorgu bulgusu varken kod kapısı kapalı.
+
+### Kaldırıldı
+
+- Obsidian parçaları (`yh-agac` eklentisi, `Harita.canvas`, `obsidian://` açma); not okuma, bağ gezintisi, arama ve canlı adımlar
+  harita paneline taşındı (F-0019). Notlar düz md kalır.
+
 ## [0.1.0] — yayımlanmadı (ilk sürüm, etiket `v0.1.0` bekliyor)
 
 Biçim: `BICIM = 1`.

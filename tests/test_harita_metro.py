@@ -86,6 +86,53 @@ class MetroTest(unittest.TestCase):
         self.assertNotIn("Yayın sade", js("metroHtml", VERI, {"dal": "Dal A"}))
         self.assertIn("Yol verisi yok", js("metroHtml", {}))
 
+    def test_hat_tek_cizgi_istasyon_ad_yuzde_renk(self) -> None:
+        veri = dict(VERI, yol=VERI["yol"] + [
+            m("D-1", "engelli iş", "!", "", "Dal D"),
+            m("E-1", "bekleyen", " ", "", "Dal E"),
+        ])
+        h = js("metroHatHtml", veri)
+        self.assertEqual(h.count("<svg"), 1)
+        self.assertEqual(h.count('class="hist '), 5)  # Dal A, Harita (birleşik), Yayın, Dal D, Dal E
+        self.assertEqual(h.count('class="hat-kol"'), 4)  # istasyonlar arası bağ
+        for sinif in ("durum-x", "durum-s", "durum-q", "durum-u", "durum-b"):
+            self.assertIn(sinif, h)
+        self.assertIn("#2bd576", h)  # biten yeşil
+        self.assertIn("#ffb020", h)  # devam sarı
+        self.assertIn("#3fa9ff", h)  # soru mavi
+        self.assertIn("#ff5d73", h)  # engel kırmızı
+        self.assertIn("%100", h)
+        self.assertIn("%33", h)  # Harita: 3 yaprak (B-1a, B-1b, B-2), 1 bitti
+        self.assertIn("Dal A", h)
+
+    def test_hat_buradasin_yuruyen_ve_siradaki(self) -> None:
+        h = js("metroHatHtml", VERI)
+        self.assertEqual(h.count("Buradasın"), 1)
+        # B-1b Harita alanında: rozet Harita istasyonunun üstünde (x = 75 + 1*150 = 225)
+        self.assertIn('<rect x="185" y="0"', h)
+        veri = dict(VERI, pano={})  # yürüyen yok: ilk bitmemiş alan (Harita)
+        h2 = js("metroHatHtml", veri)
+        self.assertEqual(h2.count("Buradasın"), 1)
+        self.assertIn('<rect x="185" y="0"', h2)
+
+    def test_hat_cekmece_alan_maddeleri(self) -> None:
+        c = js("hatCekmeceHtml", VERI, "Motor", "Harita")
+        for p in ("ikinci parça işi", "Devam ediyor", "Sürüyor"):
+            self.assertIn(p, c)
+        self.assertNotIn("Yayın sade", c)
+        self.assertEqual(js("hatCekmeceHtml", VERI, "Motor", "yok"), "")
+
+    def test_hat_bos_ve_suzgec(self) -> None:
+        self.assertIn("Yol verisi yok", js("metroHatHtml", {}))
+        self.assertIn("Eşleşen madde yok", js("metroHatHtml", VERI, {"q": "zzz"}))
+
+    def test_klasik_dugmesi_ve_tiklama_baglantisi(self) -> None:
+        s = (KOK / "harita" / "harita.html").read_text(encoding="utf-8")
+        self.assertIn("Klasik liste", s)
+        self.assertIn("metroHatHtml", s)
+        self.assertIn("hatCekmeceHtml", s)
+        self.assertIn(".hist", s)
+
     def test_yol_listesi_sade_ve_ana(self) -> None:
         from yolharitasi.ayar import yukle
         from yolharitasi.harita import Harita

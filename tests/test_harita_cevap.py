@@ -51,7 +51,22 @@ class DugmeTest(unittest.TestCase):
             {"kod": "A-2", "baslik": "b", "soru": "Hangisi?", "secenek": ["a", "b"], "oneri": "a",
              "atlanan": [{"kod": "A-3", "baslik": "Üç"}, {"kod": "A-4", "baslik": "Dört"}], "atlanan_sayi": 7}]}}}
         h = node("const {kokpitHtml}=require(process.argv[1]);process.stdout.write(kokpitHtml(JSON.parse(require('fs').readFileSync(0,'utf8'))))", str(JS), girdi=json.dumps(v))
-        self.assertIn("Atlanan bağlı işler (7): A-3 Üç · A-4 Dört …", h)
+        self.assertIn("Atlanan bağlı işler (7): Üç · Dört …", h)
+
+    def test_soru_karti_tek_tek_ve_serbest_cevap(self) -> None:
+        v = {"pano": {"kisiden": {"sayi": 2, "kapilar": [], "onden": [], "sorular": [
+            {"kod": "A-2", "baslik": "b", "soru": "Hangisi?", "secenek": ["a", "b"], "oneri": "b"},
+            {"kod": "A-5", "baslik": "c", "soru": "İkinci?", "secenek": [], "oneri": ""}]}}}
+        h = node("const {kokpitHtml}=require(process.argv[1]);process.stdout.write(kokpitHtml(JSON.parse(require('fs').readFileSync(0,'utf8'))))", str(JS), girdi=json.dumps(v))
+        self.assertIn("1/2", h)
+        self.assertIn('data-i="1" hidden', h)  # yalnız ilk soru görünür
+        self.assertIn('class="cevap secenek oneri" data-tur="soru" data-kod="A-2" data-yanit="b"', h)  # öneri vurgulu, önde
+        self.assertNotIn('class="cevap secenek oneri" data-tur="soru" data-kod="A-2" data-yanit="a"', h)
+        self.assertLess(h.index('data-yanit="b"'), h.index('data-yanit="a"'))
+        self.assertIn('class="serbest" data-kod="A-5"', h)
+        self.assertIn('class="cevap gonder" data-tur="soru" data-kod="A-5"', h)
+        self.assertIn('class="iste" data-tur="soru" data-hedef="A-5"', h)  # Öneri iste
+        self.assertIn('class="cevapdurum', h)
 
     def test_komutlar(self) -> None:
         a = komut({"tur": "kapi", "kod": "A-1", "yanit": "onay", "soz": "olur, yap"}, "C:/x")
@@ -62,6 +77,8 @@ class DugmeTest(unittest.TestCase):
         c = komut({"tur": "soru", "kod": "A-2", "yanit": "b", "soz": ""})
         self.assertEqual(c[5:], ["cevap", "A-2", "b (panelden, 2026-11-27)"])
         self.assertIsNone(json.loads(node("const e=require(process.argv[1]);process.stdout.write(JSON.stringify(e.cevapKomutu('K',{tur:'x'},'d')))", str(EXT))))
+        s = komut({"tur": "soru", "kod": "A-5", "yanit": "kendi yolum", "soz": ""})  # serbest cevap: Gönder, metin yanit'ta
+        self.assertEqual(s[5:], ["cevap", "A-5", "kendi yolum (panelden, 2026-11-27)"])
 
     def test_panel_mesaji_yh_cagirir(self) -> None:
         betik = r"""
@@ -76,6 +93,33 @@ console.log(JSON.stringify(cagri));"""
         o = json.loads(node(betik, str(EXT)))
         self.assertEqual(len(o), 1)
         self.assertIn("ayarla", o[0])
+
+
+    def test_python_baslatici_platforma_gore(self) -> None:
+        betik = ("const e=require(process.argv[1]);const a=['-3.12','-m','yolharitasi'];"
+                 "process.stdout.write(JSON.stringify([e.pyBaslat('win32',a),e.pyBaslat('linux',a),e.pyBaslat('darwin',a)]))")
+        w, lx, d = json.loads(node(betik, str(EXT)))
+        self.assertEqual(w, {"komut": "py", "args": ["-3", "-m", "yolharitasi"]})
+        self.assertEqual(lx, {"komut": "python3", "args": ["-m", "yolharitasi"]})
+        self.assertEqual(d, lx)
+
+    def test_hata_ve_basari_panele_doner(self) -> None:
+        betik = r"""
+const ext=require(process.argv[1]);let tut=null;const gelen=[],uyari=[];let say=0;
+const vscode={workspace:{workspaceFolders:[{uri:{fsPath:"K"}}],createFileSystemWatcher:()=>({onDidChange(){},onDidCreate(){},onDidDelete(){},dispose(){}})},
+RelativePattern:function(){},ViewColumn:{Beside:2},
+window:{showWarningMessage(m){uyari.push(m);},createWebviewPanel:()=>({reveal(){},onDidDispose(){},webview:{set html(v){},postMessage(m){gelen.push(m);},onDidReceiveMessage:(f)=>{tut=f;}}})},
+commands:{registerCommand:(a,f)=>{vscode.ac=f;}}};
+ext.activate({subscriptions:[]},vscode,(k,args,cb)=>{say++;if(say===1)cb(new Error("x"),"","yh: kod yok");else cb(null,"","");});
+vscode.ac();
+tut({cevap:{tur:"soru",kod:"A-2",yanit:"b",soz:""}});
+tut({cevap:{tur:"soru",kod:"A-3",yanit:"a",soz:""}});
+console.log(JSON.stringify({sonuc:gelen.filter(g=>g.cevapsonuc).map(g=>g.cevapsonuc),uyari:uyari,yenile:gelen.filter(g=>"veri" in g).length-1}));"""
+        o = json.loads(node(betik, str(EXT)))
+        self.assertEqual(o["sonuc"][0], {"kod": "A-2", "ok": False, "hata": "yh: kod yok"})
+        self.assertEqual(o["sonuc"][1], {"kod": "A-3", "ok": True})
+        self.assertEqual(len(o["uyari"]), 1)
+        self.assertEqual(o["yenile"], 1)  # yalnız başarıdan sonra panel yenilenir
 
 
 class UctanUcaTest(KasaTesti):
@@ -101,7 +145,7 @@ class UctanUcaTest(KasaTesti):
         soru = next(m for m in h.maddeler.values() if m.kutu == "?")
         a = komut({"tur": "soru", "kod": soru.kod, "yanit": "evet", "soz": "her ajanda"}, str(self.kok))
         self._yh(a)
-        self.assertNotEqual(self.harita().madde(soru.id).kutu, "?")
+        self.assertEqual(self.harita().madde(soru.id).kutu, " ")  # [?] -> [ ]: madde sıraya döner
         kd = list((self.kok / "yol-haritasi" / "kararlar").glob("K-*.md"))
         self.assertTrue(any("her ajanda (panelden, " in d.read_text(encoding="utf-8") for d in kd))
 

@@ -183,7 +183,7 @@ def baglantilari_guncelle(ayar: Ayar, harita: dict[str, str]) -> int:
 
 
 def _yol_metinleri(ayar: Ayar, hepsi: list[Tasima]) -> None:
-    """Görünüm dosyalarındaki (agac.json, canvas) yol metinleri: yenilenemiyorsa doğrudan çevir."""
+    """Görünüm dosyalarındaki (canvas) yol metinleri: yenilenemiyorsa doğrudan çevir."""
     kok = ayar.kok.resolve()
     harita = ayar.harita.resolve()
     ciftler = []
@@ -194,7 +194,7 @@ def _yol_metinleri(ayar: Ayar, hepsi: list[Tasima]) -> None:
             except ValueError:
                 continue
             ciftler.append((e.as_posix(), y.as_posix()))
-    for ad in ("_durum/agac.json", "Harita.canvas"):
+    for ad in ("Harita.canvas",):
         p = ayar.harita / ad
         if not p.is_file():
             continue

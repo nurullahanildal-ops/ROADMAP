@@ -21,7 +21,7 @@ Komut: `python3 <bu skill'in iki üst klasörü>/yh.py <komut>` (Windows: `py -3
    kapanmaz; sorunu `yh sorun` ile aç.
 6. İş sırasında bulunan yeni iş: `yh ekle <alan> "başlık" --bulundu <ID> --sade "<kod bilmeyenin anlayacağı tek cümle>"` (`--sade` zorunlu; yoksa ret, `yh dogrula` eksik sayısını uyarır). Madde eklerken (`yh ekle`, `hat maddeler`, `fikir yerlestir`) zorluğu sen değerlendir, `efor:: <model>-<efor>` yaz (K-0024); anahtar sözcük tablosu yalnız yedek, `efor::` yoksa `yh dogrula` uyarır. Engel: `yh sorun <ID> --baslik … --tur engel --cozum yeni`.
 7. Kişiye soru sormadan önce süzgeç: `yh sor --kisiye "<soru>" --dugum <ID> --secenek a --secenek b --oneri a [--tur <etiket>]`.
-   CEVAP / OTONOM gelirse sorma; SOR gelirse madde `[?]` olur, iş başka maddeyle sürer. Sorular toplu sorulur (`yh sor bekleyen_sorular`).
+   CEVAP / OTONOM gelirse sorma; SOR gelirse madde `[?]` olur, iş başka maddeyle sürer. Sorular toplu sorulur (`yh sor bekleyen_sorular`). Sohbette kişiye karar sorusu soracaksan düz metinle sorma: önce `yh sor --kisiye` ile kaydet (soru haritaya düşer, kişi örnek cevaplardan seçer). Kişi haritadan cevaplarsa kanca sonraki istemde `haritadan cevap: …` bağlamı verir (bir kez); onu kişinin cevabı say, aynı soruyu yeniden sorma.
 8. Kişinin cevabı: `yh cevap <ID> "<cevap>" [--kapsam alan|proje|hepsi]`. Aynı soru bir daha sorulmaz.
 9. Yeni fikir (`/yh-fikir <not>`): eksikler için soru turu (süzgeç `--konu fikir`) → `yh fikir "başlık"` → araştır (merdiven: reference/fikir.md) → `yh fikir dogrula F-NNNN` → `yh fikir yerlestir F-NNNN`.
 10. Kod yazmadan önce karar ya da belgeden şüphe varsa (`yanlış karar`, `yanıltıcı belge`, `çelişen karar`): `yh sorgula tara`; ayrıntı `reference/sorgula.md`. Cevapsız KRİTİK bulgu varken kapanış / kos durur.
@@ -39,6 +39,6 @@ CLAUDE.md'deki kurallar (§8 onay, push, gizli dosya, korunan yollar) geçerlidi
 
 `simdi` · `sira` · `goster <ID>` · `basla [ID]` · `bitti <ID> --kanit` · `iptal <ID> --neden` · `ekle` · `sorun` · `kapat <S-ID>` ·
 `cevap` · `bagla` · `oncelik` · `yeniden` / `uygula` · `hat kur|durum|skill|benzer|indirme` (başlangıç hattı, kod kapısı) · `kos sonraki|kaydet|durum|sur|devret|yurut` (plan yürütücü, `/yh-kos`, `reference/kos.md`) · `kilometre` · `faz ayir|uygula` (fazlı prompt, `reference/hat.md`) · `devir` · `yer <katman> <ID>` · `yayinla` · `plan` · `karar` · `rapor` ·
-`anlik` · `fikir …` · `uret` · `ac` (Obsidian Roadmap) · `katman` · `saglik [--cift]` · `dogrula`
+`anlik` · `fikir …` · `uret` · `ac` (harita paneli) · `katman` · `saglik [--cift]` · `dogrula`
 
 Ayrıntı yalnız gerekince: `reference/bicim.md` (madde biçimi), `siralama.md`, `beyin.md`, `devir.md`, `dosya.md`, `fikir.md`, `hat.md`, `kos.md`, `sorgula.md`.

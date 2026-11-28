@@ -1,0 +1,140 @@
+"""Yarım hat zincir kaydı (MOT-BAS-26a): her adım girdi, çıktı ve özetini `_durum/yarim.json`a yazar, sonraki oradan okur.
+
+Kayıt `{"adimlar": {kod: {girdi, cikti, ozet, imza, zaman, bayat}}}`. Bir adım DEĞİŞEN çıktıyla yeniden yazılırsa (imza
+farklı) kanonik sırada ondan sonraki kayıtlı adımlar `bayat` olur; `siradaki` ilk eksik ya da bayat adımı verir, yani
+bayat adım yeniden sıraya girer. Amaç değişince mimari, boşluk ve yeni sıra da böyle bayatlar.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import time
+from pathlib import Path
+from typing import Any
+
+from .ayar import Ayar
+
+DOSYA = "yarim.json"
+OZET_SINIR = 400
+ESLEME = {  # `yh yarim <eylem>` -> SIRA kodu (agac: eylem verilmezse)
+    "amac": "MOT-BAS-2b",
+    "agac": "MOT-BAS-2d",
+    "taban": "MOT-BAS-2c",
+    "mimari": "MOT-BAS-10a",
+    "backend": "MOT-BAS-10b",
+    "yapi": "MOT-BAS-10c",
+    "bulgular": "MOT-BAS-10d",
+    "bosluk": "MOT-BAS-2e",
+    "ayikla": "MOT-BAS-2f",
+    "sira": "MOT-BAS-2g",
+    "tur": "MOT-BAS-26c",
+}
+SORGU = {  # `yh sorgula <eylem> --tur` -> SIRA kodu (MOT-BAS-26d)
+    "tara": "MOT-SRG-1b",
+    "paket": "MOT-SRG-1c",
+    "bulgu": "MOT-BAS-26d",
+    "uygula": "MOT-SRG-1e",
+}
+KONU_ADIM = {"sorgu": SORGU["uygula"]}  # onay turu konusu -> cevabı uygulanınca yeniden yazılan adım
+
+
+def adim_kodu(konu: str) -> str:
+    """Onay konusunun zincir adımı (yarım eylemi ya da sorgu)."""
+    return ESLEME.get(konu) or KONU_ADIM.get(konu, "")
+
+
+def _yol(ayar: Ayar) -> Path:
+    return ayar.durum_dizini / DOSYA
+
+
+def oku(ayar: Ayar) -> dict[str, Any]:
+    """Kayıt sözlüğü; dosya yok ya da bozuksa boş kayıt."""
+    try:
+        v = json.loads(_yol(ayar).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {"adimlar": {}}
+    if not isinstance(v, dict) or not isinstance(v.get("adimlar"), dict):
+        return {"adimlar": {}}
+    return v
+
+
+def _kodlar() -> list[str]:
+    from .yarim import SIRA
+
+    return [k for k, _, _ in SIRA]
+
+
+def _imza(cikti: str) -> str:
+    return hashlib.sha1(cikti.encode("utf-8")).hexdigest()[:12]
+
+
+def yaz(ayar: Ayar, v: dict[str, Any]) -> None:
+    """Kaydı bütün yazar (geçici dosya + yer değiştirme)."""
+    p = _yol(ayar)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    gecici = p.with_suffix(".tmp")
+    gecici.write_text(json.dumps(v, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+    gecici.replace(p)
+
+
+def kaydet(ayar: Ayar, kod: str, girdi: str, cikti: str, ozet: str = "", bekliyor: bool = False) -> list[str]:
+    """Adımı yazar. Çıktı öncekinden farklıysa sonraki kayıtlı adımlar bayatlar; bayatlayanların kodlarını döndürür.
+    `bekliyor`: adımın kişi sorusu onay turuna ertelendi (MOT-BAS-26c); cevap uygulanınca yeniden yazılır, işaret düşer."""
+    kodlar = _kodlar()
+    if kod not in kodlar:
+        raise ValueError(f"bilinmeyen yarım adım: {kod}")
+    v = oku(ayar)
+    adimlar: dict[str, Any] = v["adimlar"]
+    onceki = adimlar.get(kod)
+    imza = _imza(cikti)
+    degisti = onceki is not None and onceki.get("imza") != imza
+    bayatlayan: list[str] = []
+    if degisti:
+        for k in kodlar[kodlar.index(kod) + 1 :]:
+            if k in adimlar and not adimlar[k].get("bayat"):
+                adimlar[k]["bayat"] = True
+                bayatlayan.append(k)
+    adimlar[kod] = {
+        "girdi": girdi,
+        "cikti": cikti[-OZET_SINIR * 4 :],
+        "ozet": (ozet or cikti.strip().splitlines()[0] if cikti.strip() else ozet)[:OZET_SINIR],
+        "imza": imza,
+        "zaman": int(time.time()),
+        "bayat": False,
+        **({"onay": "bekliyor"} if bekliyor else {}),
+    }
+    yaz(ayar, v)
+    return bayatlayan
+
+
+def onceki(ayar: Ayar, kod: str) -> dict[str, Any] | None:
+    """`kod` adımından hemen önce kaydı olan, bayat olmayan adımın kaydı (sonraki adım girdisi); yoksa None."""
+    kodlar = _kodlar()
+    adimlar = oku(ayar)["adimlar"]
+    for k in reversed(kodlar[: kodlar.index(kod)]):
+        a = adimlar.get(k)
+        if a and not a.get("bayat"):
+            return {"kod": k, **a}
+    return None
+
+
+def siradaki(ayar: Ayar) -> str | None:
+    """Kanonik sırada ilk eksik ya da bayat adımın kodu; hepsi tamsa None."""
+    adimlar = oku(ayar)["adimlar"]
+    for k in _kodlar():
+        a = adimlar.get(k)
+        if a is None or a.get("bayat"):
+            return k
+    return None
+
+
+def onay_bekleyenler(ayar: Ayar) -> list[str]:
+    """Kişi sorusu onay turunda bekleyen adımlar (kanonik sırada)."""
+    adimlar = oku(ayar)["adimlar"]
+    return [k for k in _kodlar() if adimlar.get(k, {}).get("onay") == "bekliyor"]
+
+
+def bayatlar(ayar: Ayar) -> list[str]:
+    adimlar = oku(ayar)["adimlar"]
+    return [k for k in _kodlar() if adimlar.get(k, {}).get("bayat")]

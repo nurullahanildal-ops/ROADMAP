@@ -25,7 +25,6 @@ class SurumTesti(unittest.TestCase):
         surumler = {
             "pyproject.toml": pyproject["project"]["version"],
             ".claude-plugin/plugin.json": _json_surum(".claude-plugin/plugin.json"),
-            "eklenti/yh-agac/manifest.json": _json_surum("eklenti/yh-agac/manifest.json"),
             "eklenti/yh-harita/package.json": _json_surum("eklenti/yh-harita/package.json"),
         }
         self.assertEqual({ad: s for ad, s in surumler.items() if s != __version__}, {})

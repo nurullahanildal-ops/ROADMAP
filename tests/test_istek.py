@@ -134,6 +134,20 @@ class IstekTesti(KasaTesti):
         self.assertIn("cevabı kişi verir", paket)
         self.assertEqual(h.madde("guv-ony-1").kutu, " ")  # soru maddesi açık kalır
 
+    def test_ayarla_secenek_hepsini_degistirir_oneri_ilk_olur(self) -> None:
+        kod, _ = self.yh("ayarla", "guv-ony-1", "secenek", "Bekle — gerekçe; sonuç | Şimdi yap — risk", "--neden", "istek")
+        self.assertEqual(kod, 0)
+        m = self.harita().madde("guv-ony-1")
+        self.assertEqual(m.alanlar.get("secenek"), ["Bekle — gerekçe; sonuç", "Şimdi yap — risk"])
+        self.assertEqual(m.deger("oneri"), "Bekle — gerekçe; sonuç")
+        self.yh("ayarla", "guv-ony-1", "secenek", "A | B | C", "--neden", "istek")
+        self.assertEqual(self.harita().madde("guv-ony-1").alanlar.get("secenek"), ["A", "B", "C"])
+        for kotu in ("tek", "A | B | C | D", "A | a"):
+            kod, cikti = self.yh("ayarla", "guv-ony-1", "secenek", kotu, "--neden", "istek")
+            self.assertNotEqual(kod, 0)
+            self.assertIn("secenek", cikti)
+        self.assertEqual(self.harita().madde("guv-ony-1").alanlar.get("secenek"), ["A", "B", "C"])
+
     def test_paket_son_ret_nedenini_tasir(self) -> None:
         olay.yaz(self.ayar.durum_dizini, "bitti_reddi", id="be-ses-1", neden="kanıt dosyası yok")
         istek.ekle(self.ayar, "hata", "BE-SES-1")

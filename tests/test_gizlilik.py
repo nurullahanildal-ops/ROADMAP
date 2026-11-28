@@ -121,6 +121,63 @@ class SahteDepoTesti(unittest.TestCase):
         self.yaz("motor/a.py", "AD = 'depo'\n")
         self.assertEqual(gizlilik.denetle(self.kok), [])
 
+    def acik_kimlik(self, ad: str = "Zorbalak Dener", **ek: object) -> None:
+        adres = "https://github.com/zorbalak/depo"
+        yazar: dict[str, object] = {"name": ad, "url": "https://github.com/zorbalak", **ek}
+        eklenti = {"name": "yh", "author": yazar, "homepage": adres, "repository": adres}
+        self.yaz(".claude-plugin/plugin.json", json.dumps(eklenti) + "\n")
+        pazar = {"name": "depo", "owner": {"name": ad}, "plugins": [{"name": "yh", "source": "./"}]}
+        self.yaz(".claude-plugin/marketplace.json", json.dumps(pazar) + "\n")
+
+    def test_acik_kimlik_istisnasi(self) -> None:
+        self.acik_kimlik()
+        self.yaz(
+            "README.md",
+            "    /plugin marketplace add zorbalak/depo\n    git clone https://github.com/zorbalak/depo.git x\n"
+            "Ana sayfa: github.com/zorbalak/depo\n",
+        )
+        self.yaz("LICENSE", "Copyright (c) 2026 Zorbalak Dener\n")
+        self.assertEqual(gizlilik.denetle(self.kok), [])
+        kamu = gizlilik.kamu_kimligi(self.kok)
+        for x in ("zorbalak dener", "https://github.com/zorbalak/depo", "github.com/zorbalak/depo", "zorbalak/depo"):
+            self.assertIn(x, kamu)
+
+    def test_acik_kimlik_disinda_yine_bulgu(self) -> None:
+        self.acik_kimlik(email=GIT_EPOSTA)
+        self.yaz("motor/a.py", "# zorbalak notu; mavibalina_kask\n")
+        t = self.turler()
+        self.assertEqual(t["motor/a.py"], {"terim"})
+        self.assertEqual(t[".claude-plugin/plugin.json"], {"e-posta", "terim"})  # e-posta istisna almaz
+
+    def test_kisa_gorunen_ad_uzun_adi_ortmez(self) -> None:
+        self.acik_kimlik(ad="Zorbalak")
+        self.yaz("LICENSE", "Copyright (c) 2026 Zorbalak\n")
+        self.yaz("README.md", "Yazan: Zorbalak Dener\n")
+        t = self.turler()
+        self.assertNotIn("LICENSE", t)
+        self.assertEqual(t["README.md"], {"terim"})
+
+    def karar(self, no: int, soru: str, cevap: str, kaynak: str = "kisi") -> None:
+        govde = "---\ntur: karar\nid: K-{no:04d}\nkaynak: {kaynak}\n---\n# K-{no:04d} {soru}\n- Soru: {soru}\n- Cevap: {cevap}\n"
+        self.yaz(f"yol-haritasi/kararlar/K-{no:04d} x.md", govde.format(no=no, kaynak=kaynak, soru=soru, cevap=cevap))
+
+    def test_yazar_adi_karari_istisna(self) -> None:
+        """Kişinin "görünen yazar adı" sorusuna cevabı açık kimlik; ret, başka soru ya da başka kaynak değil."""
+        self.karar(1, "Repo adresi ve görünen yazar adı ne olsun?", "Zorbalak olsun (panelden, 2026-11-28)")
+        self.karar(2, "Görünen yazar adı ne olsun?", "Bekle, sonra sor (panelden, 2026-11-28)")
+        self.karar(3, "Renk ne olsun?", "Mavibalina olsun")
+        self.karar(4, "Görünen yazar adı?", "Kertenkele olsun", kaynak="operator")
+        self.assertEqual(gizlilik.yazar_kararlari(self.kok), {"Zorbalak olsun"})
+        kamu = gizlilik.kamu_kimligi(self.kok)
+        self.assertIn("zorbalak olsun", kamu)
+        self.assertTrue(gizlilik.serbest_mi('"cevap": "Zorbalak olsun (panelden, 2026-11-28)"', "zorbalak", kamu))
+        self.assertFalse(gizlilik.serbest_mi("Zorbalak olsun; ayrıca zorbalak_kask", "zorbalak", kamu), "istisna dışı geçiş")
+        self.assertTrue(gizlilik.serbest_mi("hiç geçmiyor", "zorbalak", kamu))
+
+    def test_bozuk_eklenti_bilgisi_istisnasiz(self) -> None:
+        self.yaz(".claude-plugin/plugin.json", "{bozuk\n")
+        self.assertEqual(gizlilik.kamu_kimligi(self.kok), set())
+
     def test_cli_bulgu_varsa_1(self) -> None:
         self.yaz("motor/a.py", f"x = '{EPOSTA}'\n")
         cikti = io.StringIO()

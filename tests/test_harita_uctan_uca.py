@@ -70,6 +70,7 @@ class UctanUcaTesti(unittest.TestCase):
         self.assertEqual([m["durum"] for m in veri["yol"]], [" "])
         self.assertIn("BE-ORN-1", (durum / "Harita.html").read_text(encoding="utf-8"))
         self.assertIn("file:///", _yh(self.kok, "harita", "--yalniz-adres"))
+        self.assertIn("file:///", _yh(self.kok, "ac", "--yalniz-adres"), "MOT-HRT-23c: yh ac sayfayı açar, Obsidian değil")
         # 5) madde bitince panel verisi de yedek sayfa da kendiliğinden yenilenir
         _yh(self.kok, "basla", "BE-ORN-1")
         _yh(self.kok, "bitti", "BE-ORN-1", "--kanit", "kişi: elle denendi")

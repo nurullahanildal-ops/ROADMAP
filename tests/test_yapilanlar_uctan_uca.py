@@ -5,10 +5,9 @@ from __future__ import annotations
 import contextlib
 import io
 import unittest
-from unittest import mock
 
 from tests.ornek import KasaTesti
-from yolharitasi import cizim, olay, yapilanlar
+from yolharitasi import olay, yapilanlar
 from yolharitasi.cli import main
 from yolharitasi.dogrula import dogrula
 
@@ -16,11 +15,7 @@ from yolharitasi.dogrula import dogrula
 class YapilanlarUcTanUcaTesti(KasaTesti):
     def _cli(self, *argv: str) -> tuple[int, str]:
         o = io.StringIO()
-        with (
-            mock.patch.object(cizim, "obsidian_ac"),
-            contextlib.redirect_stdout(o),
-            contextlib.redirect_stderr(io.StringIO()),
-        ):
+        with contextlib.redirect_stdout(o), contextlib.redirect_stderr(io.StringIO()):
             kod = main(["--kok", str(self.kok), "yapilanlar", *argv])
         return kod, o.getvalue()
 

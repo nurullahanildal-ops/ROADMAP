@@ -884,6 +884,35 @@ class KosTesti(KasaTesti):
         self.assertIn("sürücü durdu", olu)
         self.assertIn("777", olu)
 
+    def test_adim_notu_madde_adimlarini_yazar_sinirli_kalir(self) -> None:
+        kos.canli_surucu(self.ayar, 4242, lambda: 10.0)
+        with mock.patch.object(kos.os, "getpid", return_value=4242):
+            kos.sonraki(self.ayar, saat=lambda: 11.0)
+        kos.canli_arac(self.ayar, "Read", lambda: 12.0, ayrinti="kos.py")
+        kos.canli_arac(self.ayar, "Bash", lambda: 13.0, ayrinti="Testleri koş")
+        v = kos.canli_oku(self.ayar)
+        self.assertEqual((v["madde"]["adim"], v["surucu"]["ayrinti"]), (2, "Testleri koş"))
+        not_ = kos.adim_notu_yolu(self.ayar).read_text(encoding="utf-8")
+        self.assertIn("# Şimdi yürüyen: " + v["madde"]["kod"], not_)
+        self.assertIn("**Read** · kos.py", not_)
+        self.assertLess(not_.index("**Read**"), not_.index("**Bash**"))
+        for i in range(kos.ADIM_SINIRI + 5):
+            kos.canli_arac(self.ayar, "Grep", lambda: 14.0, ayrinti=f"d{i}")
+        satir = [s for s in kos.adim_notu_yolu(self.ayar).read_text(encoding="utf-8").splitlines() if s.startswith("- ")]
+        self.assertEqual(len(satir), kos.ADIM_SINIRI + 1, "son N adım + atıldı işareti")
+        self.assertTrue(satir[0].startswith("- … "))
+        self.assertIn(f"d{kos.ADIM_SINIRI + 4}", satir[-1])
+
+    def test_arac_ayrintisi_kisa_parca(self) -> None:
+        self.assertEqual(kos._arac_ayrintisi({"command": "ls -la", "description": "Dosyaları listele"}), "Dosyaları listele")
+        self.assertEqual(kos._arac_ayrintisi({"file_path": r"C:\a\b\kos.py"}), "kos.py")
+        self.assertEqual(kos._arac_ayrintisi({"pattern": "def x"}), "def x")
+        self.assertEqual(len(kos._arac_ayrintisi({"command": "x" * 200})), 80)
+        self.assertEqual(kos._arac_ayrintisi(None), "")
+        cagri = {"type": "tool_use", "name": "Read", "input": {"file_path": "/a/b.md"}}
+        sat = json.dumps({"type": "assistant", "message": {"content": [cagri]}})
+        self.assertEqual(kos._satir_adimlari(sat), [("Read", "b.md")])
+
     def test_canli_arac_satirdan_ayiklanir(self) -> None:
         icerik = [{"type": "text", "text": "x"}, {"type": "tool_use", "name": "Read"}, {"type": "tool_use", "name": "Edit"}]
         sat = json.dumps({"type": "assistant", "message": {"content": icerik}})
