@@ -1182,6 +1182,11 @@ Kod yazılmadan önce yapılacak her şey sırayla, Claude'un sorularıyla kurul
   `TEKRAR` (efor +1), ikincisinde engel sorunu (`[!]`) + `DUR`. `[?]` açıldıysa `DUR`.
 - **Durma:** kişi alanı, korunan yol, kişi kategorisi, plan / kod / dal kapısı, bekleyen soru, iki başarısız deneme, hazır madde
   yok ya da bağlam ≥ `[kos] baglam_esigi` (varsayılan %70, `baglam.json`). Durunca sorular tek turda, sonra devir kartı.
+- **Koruma ve oto commit (MOT-KOS-50, 2026-11-28 kaybı; K-0139–K-0141):** paylaşılan ağaçta işçinin `git stash` / dosyalı
+  `checkout` / `restore` / `reset --hard` / `clean -f` çağrısı kancada reddedilir (elle sohbet de); işçiden önce ağaca dokunmayan
+  koruma noktası (`git stash create` → `refs/yh-koruma/*`), işçi sırasında stash ya da HEAD izi değişirse `DUR git ihlali`.
+  Biten her madde (koşu ve elle) kendi dosyaları + harita kasasıyla açık dala commit'lenir; push yok, `[commit] oto = false`
+  kapatır. Paket "önceki iz"i (eski bitti olayı, commit'te kod, kodda kod adı) taşır: yapılmış iş yeniden yazılmaz.
 - **Deney (MOT-KOS-1a):** Agent `model` alt ajanda uygulanıyor (haiku, sonnet doğrulandı); `effort` içeriden görünmüyor, en iyi
   çaba sayılır; iç içe ajan kanca + auto mod yüzünden güvenilmez: zincir tek düzey. Ayrıntı ve alt ajan sözleşmesi
   `skills/yh/reference/kos.md`; komut `commands/yh-kos.md` (gündüz sürücü) ve `commands/yh-gece.md` (gece sürücü). §9'daki "model seçimini otomatikleştirmek" notu bununla karşılanır.

@@ -13,4 +13,4 @@ model: sonnet
   yürütme, paket okuma, alt ajan açma yok.
 - Hata gelirse tek satır ver, `yh devir` çıktısını ekle.
 
-Commit, push, kurulum, ağ yok (CLAUDE.md §8). Sabah: `yh kos durum`, gece raporu `yol-haritasi/_durum/gece_raporu.md`.
+Push, kurulum, ağ yok (CLAUDE.md §8); her biten madde gece dalında commit'lenir, yıkıcı git komutu kancada reddedilir (K-0141). Sabah: `yh kos durum`, gece raporu `yol-haritasi/_durum/gece_raporu.md`.

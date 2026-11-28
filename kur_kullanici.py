@@ -215,6 +215,13 @@ def kur(
             if any(str(h.get("command", "")).endswith(hedef) for g in liste for h in g.get("hooks", [])):
                 continue
             liste.append({"hooks": [{"type": "command", "command": komut, "timeout": 20}]})
+        # MOT-KOS-50b (K-0141): paylaşılan ağacı geri alan git komutu (stash, checkout --, restore, reset --hard) reddedilir
+        for olay, arg, eslesme in (("PreToolUse", "git", "Bash|PowerShell"),):
+            hedef = f'"{depo.as_posix()}/hooks/yh_kanca.py" {arg}'
+            liste = hooks.setdefault(olay, [])
+            if any(str(h.get("command", "")).endswith(hedef) for g in liste for h in g.get("hooks", [])):
+                continue
+            liste.append({"matcher": eslesme, "hooks": [{"type": "command", "command": f"{py} {hedef}", "timeout": 20}]})
         if "statusLine" in d:
             print("statusLine var, dokunulmadı (yh durum satırı için elle: yh durum-satiri komutunu çağır)")
         elif sor is not None and sor("Claude Code durum satırına yh kos canlı durumu eklensin mi? (statusLine)"):

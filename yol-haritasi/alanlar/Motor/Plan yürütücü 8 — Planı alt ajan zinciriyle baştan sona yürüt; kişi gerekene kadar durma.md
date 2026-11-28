@@ -106,9 +106,9 @@ kod: MOT-KOS
   - kisi:: karar
   - sade:: Koşu sırasında kaydedilmemiş iki buçuk saatlik iş eski hâle dönerek silindi; kurtarılmalı.
   - bulundu:: mot-kos-48
-  - soru:: MOT-KOS-50 kurtarma bitince kurtarılan hâl hemen commit'lensin mi?
-  - secenek:: Evet, tek commit
-  - secenek:: Hayır, sonra karar veririm
-  - oneri:: Evet, tek commit
-  - karar:: K-0136
+  - soru:: Yıkıcı git komutu koruması (stash, checkout --, restore, reset --hard, clean) yalnız koşu işçilerine mi, bu sohbet gibi elle sohbetlere de mi uygulansın?
+  - karar:: K-0138
   - onay:: kişi 2026-11-28 panelden: onay
+  - secenek:: Hepsine: kullanıcı ayarına kanca eklenir
+  - secenek:: Yalnız koşu işçilerine
+  - oneri:: Hepsine: kullanıcı ayarına kanca eklenir

@@ -76,7 +76,18 @@ kalmaz (her oturum taze). `TEKRAR`da model / efor `kaydet` çıktısındaki değ
   zaten gece dalındaysa orada kalır; ad doluysa `-2` …). Her TAMAM madde tek commit: yalnız madde sırasında değişen yollar
   (taban → kaydet), mesajda madde adı + kanıt. Madde öncesi kirli dosya girmez; aynı dosyada önceden değişiklik varsa dosya
   bütün girer. Push yok. Rapor dal adını ve commit listesini verir; kişi sabah inceleyip birleştirir. Kapatma:
-  `[kos] gece_dali = false`. Ana dalda commit yine kişiye sorulur.
+  `[kos] gece_dali = false`.
+- Oto commit (MOT-KOS-50e, K-0139, K-0140): gündüz koşusunda da her TAMAM madde açık dala tek commit (`yh kos:`; gece
+  `yh gece:`); elle `yh bitti` de maddenin dosyalarını commit'ler (`yh elle:`; dosya: oturumun yazı kaydı + `dosyalar::`).
+  Harita kasası da girer; sahipsiz ve gizli dosya (`.env`, `credentials`, `*.pem`, `settings.local.json`) girmez, hatırlatılır.
+  Push yok. Kapatma: `[commit] oto = false`.
+- Koruma (MOT-KOS-50b, K-0141): `git` kancası (PreToolUse Bash / PowerShell) yh projesinde `git stash` (list / show / create
+  dışında), dosyalı `checkout`, `restore` (yalnız `--staged` serbest), `reset --hard`, `clean -f`, `switch --discard-changes`
+  komutlarını reddeder. Önceden var olan test hatası için `yh kos onceki-test` (HEAD geçici worktree'de). Sürücü her işçiden
+  önce `git stash create` ile ağaca dokunmadan koruma noktası alır (`refs/yh-koruma/<zaman>`, son 20); işçi sırasında stash
+  sayısı değişir ya da HEAD oynarsa `DUR git ihlali` der, madde `[/]` kalır, nokta adı söylenir.
+- Önceki iz (MOT-KOS-50d): paket, motorun bulduğu izi taşır (eski `bitti` olayı, commit mesajında kod, kasa dışı kodda kod
+  adı); iz varsa işçi önce doğrular, yapılmış işi yeniden yazmaz.
 - Telefon bildirimi (MOT-KOS-20e): `[kos] ntfy_konu = "…"` yazılırsa `kos sur` durunca ve soru açılınca konuya kısa ileti gider
   (`ntfy_sunucu` varsayılan https://ntfy.sh). Konu yoksa sessiz; ağ hatası sürücüyü bozmaz. Konuyu yazmak ağ onayıdır. Test: `bildir=` sahte gönderici.
 - Sınır: `kos sur` gerçek claude çağırır (ağ + maliyet); kişi başlatır.
@@ -162,6 +173,8 @@ Aynısı `.claude/agents/yh-isci.md` gövdesinde (ikisi birlikte değişir); gec
   `yh bitti <ID> --kanit "test N/N … / ölçüm … / dosya: …"`. Kanıt uydurulmaz; kapanmıyorsa kapatma, nedenini yaz.
 - Yasak: commit, push, ağ, paket kurulumu, korunan yollar (`CLAUDE.md`, `.claude/`), maddenin dosyaları dışına yazma
   (yeni test dosyası serbest), başka ajan başlatma, kişiye soru (soru gerekiyorsa `yh sor --kisiye … --dugum <ID>` ve dur).
+- Git: `git stash`, `git checkout -- …`, `git restore`, `git reset --hard`, `git clean -f` yasak (ağaç paylaşılır; kanca
+  reddeder). Önceden var olan hata: `yh kos onceki-test`. Pakette `önceki iz` varsa önce doğrula, yapılmışsa yeniden yazma.
 - Yeni iş bulunursa `yh ekle <alan> "başlık" --bulundu <ID> --sade "<düz cümle>"`.
 - Okuma: fikir / alan notu cat edilmez (`yh goster`); önce `grep -n`, sonra en çok 60 satır `sed`; 300 satırdan büyük dosya bütün
   okunmaz; test çıktısı `-q | tail -20`.

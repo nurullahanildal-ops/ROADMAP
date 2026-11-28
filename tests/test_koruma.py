@@ -1,0 +1,246 @@
+"""MOT-KOS-50b/d/e: yıkıcı git koruması, koruma noktası, önceki test, önceki iz, oto commit (K-0139–K-0141)."""
+
+from __future__ import annotations
+
+import json
+import os
+import shutil
+import subprocess
+import sys
+import unittest
+from pathlib import Path
+from unittest import mock
+
+from tests.ornek import KasaTesti
+from yolharitasi import islem, kanca, koruma, kos, olay
+
+
+def git(kok: Path, *a: str) -> str:
+    r = subprocess.run(["git", *a], cwd=kok, capture_output=True, check=True)
+    return r.stdout.decode("utf-8", errors="replace").strip()
+
+
+def depo_kur(kok: Path) -> None:
+    git(kok, "init", "-q", "-b", "main")
+    git(kok, "config", "user.name", "yh test")
+    git(kok, "config", "user.email", "test@example.com")
+    git(kok, "config", "commit.gpgsign", "false")
+    git(kok, "add", "-A")
+    git(kok, "commit", "-q", "-m", "ilk")
+
+
+class YikiciGitTesti(unittest.TestCase):
+    def test_kaybi_yapan_komutlar_reddedilir(self) -> None:
+        for k in (
+            'export PYTHONPATH=motor && py -m unittest -q; git stash -q && py -m unittest; git stash pop',
+            "git stash pop",
+            "git checkout stash@{0} -- . && git reset -q",
+            "git checkout -- motor/kos.py",
+            "git checkout HEAD motor/kos.py",
+            "git restore motor/kos.py",
+            "git reset --hard HEAD",
+            "git clean -fd",
+            "git -C /c/Projeler/x stash",
+            "cd /c/x; git stash; py -3 a.py",
+            "git switch --discard-changes main",
+        ):
+            self.assertIsNotNone(koruma.yikici_git(k), k)
+
+    def test_zararsiz_komutlar_gecer(self) -> None:
+        for k in (
+            "git stash list | head -3",
+            "git stash show -p stash@{0}",
+            "git status --short && git diff --stat",
+            "git log --oneline -5",
+            "git checkout -b yeni-dal",
+            "git restore --staged motor/kos.py",
+            'git commit -m "git stash ve git checkout -- . yasak"',
+            "git commit -q -F - <<'EOF'\nişçi `git checkout stash@{0} -- .` ile yazdı\nEOF\ngit log -1",
+            "git reset -q",
+            'grep -n "git stash" motor/kos.py',
+            "echo 'git reset --hard'",
+            "git clean -n",
+        ):
+            self.assertIsNone(koruma.yikici_git(k), k)
+
+    def test_red_nedeni_guvenli_yolu_soyler(self) -> None:
+        neden = koruma.red_nedeni("git stash -q")
+        self.assertIsNotNone(neden)
+        self.assertIn("yh kos onceki-test", str(neden))
+
+
+class KorumaKancaTesti(KasaTesti):
+    def test_projede_bash_stash_reddedilir(self) -> None:
+        c = kanca.git({"tool_name": "Bash", "tool_input": {"command": "git stash -q"}, "cwd": str(self.kok)})
+        self.assertIsNotNone(c)
+        assert c is not None
+        self.assertEqual(c["hookSpecificOutput"]["permissionDecision"], "deny")
+        self.assertTrue(any(k.get("olay") == "git_red" for k in olay.oku(self.ayar.durum_dizini)))
+
+    def test_okuma_ve_proje_disi_gecer(self) -> None:
+        self.assertIsNone(kanca.git({"tool_name": "Bash", "tool_input": {"command": "git status"}, "cwd": str(self.kok)}))
+        dis = self._gecici / "dis"
+        dis.mkdir()
+        self.assertIsNone(kanca.git({"tool_name": "Bash", "tool_input": {"command": "git stash"}, "cwd": str(dis)}))
+        self.assertIsNone(kanca.git({"tool_name": "Edit", "tool_input": {"command": "git stash"}, "cwd": str(self.kok)}))
+
+
+class GitDepoTesti(KasaTesti):
+    def setUp(self) -> None:
+        super().setUp()
+        shutil.rmtree(self.ayar.harita / "alanlar")
+        islem.alan_ac(self.ayar, "BE-KOS", "Yürütücü", "BE")
+        depo_kur(self.kok)
+
+
+class NoktaVeIzTesti(GitDepoTesti):
+    def izli(self) -> Path:
+        a = self.kok / "a.txt"
+        a.write_text("ilk\n", encoding="utf-8")
+        git(self.kok, "add", "a.txt")
+        git(self.kok, "commit", "-q", "-m", "a")
+        return a
+
+    def test_nokta_agaca_dokunmaz_ve_ad_verir(self) -> None:
+        a = self.izli()
+        a.write_text("yarım iş\n", encoding="utf-8")
+        ref = koruma.nokta(self.ayar, "deneme", 1_700_000_000)
+        self.assertIsNotNone(ref)
+        self.assertEqual(a.read_text(encoding="utf-8"), "yarım iş\n", "çalışma ağacı aynı")
+        self.assertEqual(git(self.kok, "stash", "list"), "", "stash listesine girmez")
+        self.assertIn("a.txt", git(self.kok, "show", "--name-only", "--format=", str(ref)))
+
+    def test_temiz_agacta_nokta_yok(self) -> None:
+        self.assertIsNone(koruma.nokta(self.ayar, "temiz"))
+
+    def test_nokta_siniri(self) -> None:
+        a = self.izli()
+        for i in range(koruma.NOKTA_SINIRI + 3):
+            a.write_text(f"{i}\n", encoding="utf-8")
+            koruma.nokta(self.ayar, f"n{i}", 1_700_000_000 + i)
+        self.assertEqual(len(git(self.kok, "for-each-ref", koruma.KORUMA_REF).splitlines()), koruma.NOKTA_SINIRI)
+
+    def test_stash_izi_yakalanir(self) -> None:
+        once = koruma.git_durumu(self.ayar)
+        self.izli().write_text("x\n", encoding="utf-8")
+        git(self.kok, "stash", "-u", "-q")
+        self.assertIn("stash", str(koruma.ihlal_izi(self.ayar, once)))
+
+    def test_onceki_test_headi_dener_agaca_dokunmaz(self) -> None:
+        (self.kok / "a.txt").write_text("iyi\n", encoding="utf-8")
+        git(self.kok, "add", "a.txt")
+        git(self.kok, "commit", "-q", "-m", "iyi")
+        (self.kok / "a.txt").write_text("bozuk\n", encoding="utf-8")
+        komut = f'"{sys.executable}" -c "import sys; sys.exit(open(\'a.txt\').read() != \'iyi\\n\')"'
+        rc, _ = koruma.onceki_test(self.ayar, komut)
+        self.assertEqual(rc, 0, "HEAD'de geçer")
+        self.assertEqual((self.kok / "a.txt").read_text(encoding="utf-8"), "bozuk\n")
+        self.assertEqual(git(self.kok, "stash", "list"), "")
+        self.assertEqual(len(git(self.kok, "worktree", "list").splitlines()), 1, "geçici worktree kaldırıldı")
+
+
+class OncekiIzTesti(GitDepoTesti):
+    def test_izsiz_maddede_satir_yok(self) -> None:
+        kimlik = islem.ekle(self.ayar, "BE-KOS", "Yepyeni iş")
+        m = self.harita().madde(kimlik)
+        self.assertEqual(koruma.onceki_iz(self.ayar, m), [])
+
+    def test_eski_bitti_commit_ve_kod_izi(self) -> None:
+        kimlik = islem.ekle(self.ayar, "BE-KOS", "Kaybolan iş")
+        m = self.harita().madde(kimlik)
+        olay.yaz(self.ayar.durum_dizini, "bitti", id=kimlik, kanit="test 3/3")
+        (self.kok / "src").mkdir(exist_ok=True)
+        (self.kok / "src" / "is.py").write_text(f"# {m.kod}: yapıldı\n", encoding="utf-8")
+        git(self.kok, "add", "-A")
+        git(self.kok, "commit", "-q", "-m", f"yh gece: {m.kod} kaybolan iş")
+        iz = koruma.onceki_iz(self.ayar, m)
+        metin = "\n".join(iz)
+        self.assertIn("bitti kaydı var", metin)
+        self.assertIn("önceki iz: commit", metin)
+        self.assertIn("src/is.py:1", metin)
+        self.assertIn("önce doğrula", metin)
+        self.assertIn("önceki iz", kos.paket(self.ayar, self.harita(), m))
+
+    def test_kod_on_eki_baska_maddeyi_tutmaz(self) -> None:
+        kimlik = islem.ekle(self.ayar, "BE-KOS", "Kısa kodlu iş")
+        m = self.harita().madde(kimlik)
+        (self.kok / "b.py").write_text(f"# {m.kod}0 başka iş\n", encoding="utf-8")
+        git(self.kok, "add", "-A")
+        git(self.kok, "commit", "-q", "-m", f"yh: {m.kod}0 başka")
+        self.assertEqual(koruma.onceki_iz(self.ayar, m), [])
+
+
+class OtoCommitTesti(GitDepoTesti):
+    def test_elle_bitti_yalniz_maddenin_dosyalarini_commitler(self) -> None:
+        kimlik = islem.ekle(self.ayar, "BE-KOS", "Kodlu iş", alanlar={"dosyalar": "src/"})
+        git(self.kok, "add", "-A")
+        git(self.kok, "commit", "-q", "-m", "madde")
+        (self.kok / "src").mkdir(exist_ok=True)
+        (self.kok / "src" / "a.py").write_text("x = 1\n", encoding="utf-8")
+        (self.kok / "src" / ".env").write_text("GIZLI=1\n", encoding="utf-8")
+        (self.kok / "baska.py").write_text("y = 2\n", encoding="utf-8")
+        r = islem.bitti(self.ayar, kimlik, "test 1/1")
+        c = r["commit"]
+        self.assertTrue(c and c["sha"])
+        giren = git(self.kok, "-c", "core.quotePath=false", "show", "--name-only", "--format=", "HEAD").splitlines()
+        self.assertIn("src/a.py", giren)
+        self.assertNotIn("src/.env", giren, "gizli dosya girmez")
+        self.assertNotIn("baska.py", giren, "sahipsiz dosya girmez")
+        self.assertTrue(any(y.endswith(".md") for y in giren), "harita kasası da girer")
+        self.assertFalse(any(y.endswith(".kilit") for y in giren), "kilit dosyası girmez")
+        self.assertIn("yh elle:", git(self.kok, "log", "-1", "--format=%s"))
+        self.assertGreaterEqual(c["kalan"], 2)
+
+    def test_ayar_kapaliyken_commit_yok(self) -> None:
+        t = self.kok / ".yolharitasi.toml"
+        t.write_text(t.read_text(encoding="utf-8") + "\n[commit]\noto = false\n", encoding="utf-8", newline="\n")
+        kimlik = islem.ekle(self.ayar, "BE-KOS", "Kapalı iş")
+        once = git(self.kok, "rev-parse", "HEAD")
+        r = islem.bitti(self.ayar, kimlik, "test 1/1")
+        self.assertIsNone(r["commit"])
+        self.assertEqual(git(self.kok, "rev-parse", "HEAD"), once)
+
+
+class SurucuKorumaTesti(GitDepoTesti):
+    def test_gunduz_kosusu_biten_maddeyi_commitler(self) -> None:
+        kimlik = islem.ekle(self.ayar, "BE-KOS", "Koşu işi", alanlar={"dosyalar": "src/kos.py"})
+        git(self.kok, "add", "-A")
+        git(self.kok, "commit", "-q", "-m", "madde")
+
+        def sahte(ayar, istem, model, efor):  # type: ignore[no-untyped-def]
+            (self.kok / "src").mkdir(exist_ok=True)
+            (self.kok / "src" / "kos.py").write_text("z = 3\n", encoding="utf-8")
+            with mock.patch.dict(os.environ, {"YH_KOS_SURUCU": "1"}):  # işçi ortamı: commit'i sürücü atar
+                islem.bitti(ayar, kimlik, "test 1/1")
+            return 0, "durum: bitti"
+
+        kos.sur(self.ayar, calistir=sahte, azami=1, kip="kos")
+        self.assertIn("yh kos:", git(self.kok, "log", "-1", "--format=%s"))
+        self.assertIn("src/kos.py", git(self.kok, "show", "--name-only", "--format=", "HEAD"))
+        self.assertTrue(git(self.kok, "for-each-ref", koruma.KORUMA_REF), "işçiden önce koruma noktası")
+
+    def test_isci_stash_yaparsa_surucu_durur(self) -> None:
+        kimlik = islem.ekle(self.ayar, "BE-KOS", "Stashçı iş")
+        git(self.kok, "add", "-A")
+        git(self.kok, "commit", "-q", "-m", "madde")
+
+        def sahte(ayar, istem, model, efor):  # type: ignore[no-untyped-def]
+            git(self.kok, "stash", "-q")
+            return 0, "durum: kapanmadı"
+
+        son = kos.sur(self.ayar, calistir=sahte, azami=1, kip="kos")
+        self.assertIn("git ihlali", son)
+        self.assertIn("refs/yh-koruma/", son)
+        self.assertTrue(any(k.get("olay") == "kos_git_ihlal" for k in olay.oku(self.ayar.durum_dizini)))
+        self.assertNotEqual(self.harita().madde(kimlik).kutu, "x")
+
+
+class KurulumKancaTesti(unittest.TestCase):
+    def test_eklenti_kancalari_git_korumasini_tasir(self) -> None:
+        d = json.loads((Path(__file__).resolve().parents[1] / "hooks" / "hooks.json").read_text(encoding="utf-8"))
+        komutlar = [h["command"] for g in d["hooks"].get("PreToolUse", []) for h in g["hooks"] if "Bash" in g.get("matcher", "")]
+        self.assertTrue(any(k.endswith(" git") for k in komutlar))
+
+
+if __name__ == "__main__":
+    unittest.main()

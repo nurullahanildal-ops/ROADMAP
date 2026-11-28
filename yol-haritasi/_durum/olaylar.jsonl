@@ -3178,3 +3178,27 @@
 {"zaman": "2026-11-28T22:53:11+03:00", "olay": "yeniden_kucuk", "id": "yay-her-1n-2", "islem": "ayarla:onay", "deger": "kişi 2026-11-28: Evet, yap: README.md ve README.en.md içinde <repo-url> geçmez (panelden, 2026-11-28) (K-0137)", "neden": "kapı cevabı K-0137"}
 {"zaman": "2026-11-28T22:53:11+03:00", "olay": "kapi_onay", "id": "yay-her-1n-2", "karar": "K-0137"}
 {"zaman": "2026-11-28T22:53:17+03:00", "olay": "yeniden_kucuk", "id": "mot-kos-50", "islem": "ayarla:onay", "deger": "kişi 2026-11-28 panelden: onay", "neden": "panelden onay: onay"}
+{"zaman": "2026-11-28T22:54:58+03:00", "olay": "ekle", "id": "mot-kos-50a", "ust": "mot-kos-50", "bulundu": null}
+{"zaman": "2026-11-28T22:54:59+03:00", "olay": "ekle", "id": "mot-kos-50b", "ust": "mot-kos-50", "bulundu": null}
+{"zaman": "2026-11-28T22:54:59+03:00", "olay": "ekle", "id": "mot-kos-50c", "ust": "mot-kos-50", "bulundu": null}
+{"zaman": "2026-11-28T22:55:05+03:00", "olay": "bitti_reddi", "id": "mot-kos-50a", "neden": "testler geçmemiş: 969/973"}
+{"zaman": "2026-11-28T22:55:20+03:00", "olay": "ekle", "id": "mot-kos-51", "sorun": "S-0038"}
+{"zaman": "2026-11-28T22:55:20+03:00", "olay": "sorun", "sorun": "S-0038", "id": "mot-kos-50a", "tur": "engel", "cozum_id": "mot-kos-51", "neden": "Kurtarılan hâlde 4 test kırık (kayıp hâlde de vardı): test_kalip DersDongusu 2 hata (MOT-KOS-46 bitmemiş kodu, ruff 2 E501 kalip.py); test_bekci + test_kasa_temiz yazar adı K-0124 dosya adında (YAY-HER-1n)", "sinif": null}
+{"zaman": "2026-11-28T22:55:38+03:00", "olay": "ders", "ders": "Paylaşılan çalışma ağacında git stash ile önceki hâle bakmak"}
+{"zaman": "2026-11-28T22:55:48+03:00", "olay": "devir", "model": "sonnet", "sohbet": "YENİ", "siradaki": "mot-kos-46"}
+{"zaman": "2026-11-28T22:57:56+03:00", "olay": "soru", "id": "mot-kos-50", "neden": "her_zaman_sor: commit"}
+{"zaman": "2026-11-28T22:57:57+03:00", "olay": "soru", "id": "mot-kos-50", "neden": "her_zaman_sor: commit"}
+{"zaman": "2026-11-28T22:57:58+03:00", "olay": "soru", "id": "mot-kos-50", "neden": "kapsam dışı"}
+{"zaman": "2026-11-28T22:58:26+03:00", "olay": "karar", "karar": "K-0138", "id": "mot-kos-50", "kaynak": "kisi", "kapsam": "madde"}
+{"zaman": "2026-11-28T22:58:26+03:00", "olay": "cevap", "id": "mot-kos-50", "karar": "K-0138", "ayni": null}
+{"zaman": "2026-11-28T22:58:34+03:00", "olay": "yeniden_kucuk", "id": "mot-kos-50c", "islem": "ayarla:onay", "deger": "kişi 2026-11-28 panelden: onay", "neden": "panelden onay: onay"}
+{"zaman": "2026-11-28T22:59:15+03:00", "olay": "karar", "karar": "K-0139", "id": "mot-kos-50", "kaynak": "kisi", "kapsam": "proje"}
+{"zaman": "2026-11-28T22:59:15+03:00", "olay": "karar", "karar": "K-0140", "id": "mot-kos-50", "kaynak": "kisi", "kapsam": "proje"}
+{"zaman": "2026-11-28T22:59:16+03:00", "olay": "karar", "karar": "K-0141", "id": "mot-kos-50", "kaynak": "kisi", "kapsam": "proje"}
+{"zaman": "2026-11-28T22:59:30+03:00", "olay": "ekle", "id": "mot-kos-50d", "ust": "mot-kos-50", "bulundu": null}
+{"zaman": "2026-11-28T22:59:31+03:00", "olay": "ekle", "id": "mot-kos-50e", "ust": "mot-kos-50", "bulundu": null}
+{"zaman": "2026-11-28T23:15:16+03:00", "olay": "git_red", "komut": "git stash -q && py -m unittest", "surucu": false}
+{"zaman": "2026-11-28T23:15:49+03:00", "olay": "git_red", "komut": "git clean -n -f -- yok_boyle_bir_yol_xyz", "surucu": false}
+{"zaman": "2026-11-28T23:19:35+03:00", "olay": "yeniden_kucuk", "id": "mot-kos-50b", "islem": "ayarla:dosyalar", "deger": "motor/yolharitasi/koruma.py, motor/yolharitasi/kanca.py, hooks/hooks.json, kur_kullanici.py, tests/test_koruma.py, tests/test_baslatici.py, tests/test_eklenti.py, skills/yh/reference/kos.md, commands/yh-kos.md, commands/yh-gece.md, docs/TASARIM.md", "neden": "oto commit dosya listesi"}
+{"zaman": "2026-11-28T23:19:36+03:00", "olay": "yeniden_kucuk", "id": "mot-kos-50e", "islem": "ayarla:dosyalar", "deger": "motor/yolharitasi/islem.py, motor/yolharitasi/cli.py, motor/yolharitasi/kos.py, tests/test_kos.py", "neden": "oto commit dosya listesi"}
+{"zaman": "2026-11-28T23:19:50+03:00", "olay": "bitti", "id": "mot-kos-50b", "kanit": "test 18/18 tests/test_koruma.py; tüm takımda yalnız S-0038'deki 4 önceden kırık test düşüyor (991 test); ruff temiz (kalip.py önceden); kanca canlı: bu oturumda git clean -f reddedildi; mypy çalışmadı (Uygulama Denetimi); dosya: motor/yolharitasi/koruma.py", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}

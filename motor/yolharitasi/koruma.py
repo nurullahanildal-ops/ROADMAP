@@ -1,0 +1,317 @@
+"""Çalışma ağacı koruması, önceki iz ve oto commit (MOT-KOS-50b/d/e; K-0139, K-0140, K-0141).
+
+2026-11-28'de iki işçi "test önceden de kırık mı" diye `git stash` yaptı; geri açma bozulunca biri `git checkout stash@{0}
+-- .` ile eski hâli bütün dosyaların üstüne yazdı ve başka oturumların commit'lenmemiş işi silindi. Bu modül:
+
+- `yikici_git(komut)`: kabuk komutunda paylaşılan ağacı geri alan / silen git çağrısı (kanca reddeder; tırnak ve heredoc
+  içindeki metin taranmaz).
+- `nokta(ayar, neden)`: `git stash create` ile ağaca dokunmadan anlık commit, `refs/yh-koruma/<zaman>` adıyla (son 20).
+- `git_durumu` / `ihlal_izi`: işçiden önce / sonra stash sayısı ve HEAD reflog'u; yıkıcı git izi varsa nedeni.
+- `onceki_test(ayar)`: önceden var olan test hatası için HEAD'i geçici worktree'de dener (stash yerine).
+- `onceki_iz(ayar, m)`: madde daha önce yapılmış mı (eski bitti olayı, commit mesajında kod, kodda kod adı); okuma yok.
+- `oto_commit(ayar, m, yollar, onek)`: maddenin dosyaları + harita kasası tek commit; gizli dosya girmez; push yok.
+"""
+
+from __future__ import annotations
+
+import os
+import re
+import shutil
+import subprocess
+import tempfile
+import time
+from pathlib import Path
+from typing import Any
+
+from .ayar import Ayar
+from .harita import Madde
+
+KORUMA_REF = "refs/yh-koruma/"
+NOKTA_SINIRI = 20
+GIZLI_RE = re.compile(
+    r"(?i)(^|/)(\.env($|\.)|.*credentials.*|.*secret.*|.*\.pem$|.*\.key$|id_rsa.*|settings\.local\.json$|\.npmrc$|\.pypirc$)"
+)
+_SIMGE_RE = re.compile(r"\"(?:\\.|[^\"\\])*\"|'[^']*'|&&|\|\||[;|&\n]|[^\s;|&\"']+")
+_AYRAC = {"&&", "||", ";", "|", "&", "\n"}
+_HEREDOC_RE = re.compile(r"<<-?\s*(['\"]?)(\w+)\1[^\n]*\n.*?\n\s*\2\b", re.S)
+GUVENLI_YOL = (
+    "önceden var olan test hatası için `yh kos onceki-test` (HEAD'i geçici kopyada dener, ağaca dokunmaz); kendi "
+    "değişikliğini geri almak için dosyayı düzenle; gerçekten gerekiyorsa kişi terminalde kendisi çalıştırır"
+)
+
+
+def _git(kok: Path, *a: str, zaman: int = 60) -> tuple[int, str]:
+    try:
+        r = subprocess.run(["git", *a], cwd=kok, capture_output=True, timeout=zaman)
+    except (OSError, subprocess.SubprocessError) as e:
+        return 1, str(e)
+    return r.returncode, (r.stdout or r.stderr).decode("utf-8", errors="replace").strip()
+
+
+def _komutlar(komut: str) -> list[list[str]]:
+    """Kabuk metnini komutlara böler; tırnaklı simge tek parça kalır, heredoc gövdesi atılır."""
+    metin = _HEREDOC_RE.sub("\n", komut)
+    sonuc: list[list[str]] = [[]]
+    for s in _SIMGE_RE.findall(metin):
+        if s in _AYRAC:
+            sonuc.append([])
+        else:
+            sonuc[-1].append(s)
+    return [k for k in sonuc if k]
+
+
+def _ad(simge: str) -> str:
+    return simge.lstrip("$(`").rstrip(")`")
+
+
+def yikici_git(komut: str) -> str | None:
+    """Paylaşılan çalışma ağacındaki başka işi geri alabilecek / silebilecek git çağrısının kısa adı; yoksa None."""
+    for k in _komutlar(komut):
+        for i, s in enumerate(k):
+            if s.startswith(('"', "'")) or _ad(s).replace("\\", "/").rsplit("/", 1)[-1] not in ("git", "git.exe"):
+                continue
+            j = i + 1
+            while j < len(k) and _ad(k[j]).startswith("-"):  # -C yol, -c ad=değer, --no-pager, --git-dir=…
+                j += 2 if _ad(k[j]) in ("-C", "-c") else 1
+            if j >= len(k):
+                continue
+            alt, arg = _ad(k[j]), [_ad(x).strip("\"'") for x in k[j + 1 :]]
+            if alt == "stash" and (not arg or arg[0] not in ("list", "show", "create")):
+                return "git stash" + (f" {arg[0]}" if arg else "")
+            if alt == "checkout":
+                yolsuz = [x for x in arg if not x.startswith("-")]
+                if {"-b", "-B", "--orphan"} & set(arg):
+                    continue  # yeni dal açmak dosyaya yazmaz
+                if "--" in arg or "." in yolsuz or len(yolsuz) >= 2 or {"-f", "--force", "-p", "--patch"} & set(arg):
+                    return "git checkout (dosya üstüne yazma)"
+            if alt == "restore" and not (set(arg) & {"--staged", "-S"} and not set(arg) & {"--worktree", "-W"}):
+                return "git restore"
+            if alt == "reset" and set(arg) & {"--hard", "--merge", "--keep"}:
+                return "git reset " + next(x for x in arg if x in ("--hard", "--merge", "--keep"))
+            if alt == "clean" and any(x == "--force" or (re.fullmatch(r"-[a-zA-Z]*f[a-zA-Z]*", x)) for x in arg):
+                return "git clean -f"
+            if alt == "switch" and set(arg) & {"--discard-changes", "-f", "--force"}:
+                return "git switch --discard-changes"
+    return None
+
+
+def red_nedeni(komut: str) -> str | None:
+    ad = yikici_git(komut)
+    if ad is None:
+        return None
+    return (
+        f"yh koruma: `{ad}` paylaşılan çalışma ağacında başka oturumların kaydedilmemiş işini geri alabilir ya da "
+        f"silebilir (2026-11-28 kaybı, K-0141). Yerine: {GUVENLI_YOL}."
+    )
+
+
+def nokta(ayar: Ayar, neden: str, saat: float | None = None) -> str | None:
+    """Ağaca dokunmadan anlık kayıt (`git stash create`), `refs/yh-koruma/<zaman>`; temiz ağaçta None. Son 20 tutulur."""
+    from . import olay
+
+    rc, sha = _git(ayar.kok, "stash", "create", f"yh koruma: {neden}"[:200])
+    if rc != 0 or not re.fullmatch(r"[0-9a-f]{40}", sha):
+        return None
+    ad = KORUMA_REF + time.strftime("%Y%m%d-%H%M%S", time.localtime(saat or time.time()))
+    if _git(ayar.kok, "update-ref", "-m", neden[:200], ad, sha)[0] != 0:
+        return None
+    rc, liste = _git(ayar.kok, "for-each-ref", "--format=%(refname)", "--sort=refname", KORUMA_REF)
+    eski = liste.splitlines()[:-NOKTA_SINIRI] if rc == 0 else []
+    for r in eski:
+        _git(ayar.kok, "update-ref", "-d", r)
+    olay.yaz(ayar.durum_dizini, "koruma_nokta", ref=ad, sha=sha[:10], neden=neden[:120])
+    return ad
+
+
+def git_durumu(ayar: Ayar) -> dict[str, Any]:
+    rc, s = _git(ayar.kok, "stash", "list", "--format=%H")
+    rc2, r = _git(ayar.kok, "reflog", "-n", "1", "--format=%H %gd")
+    return {"stash": len(s.splitlines()) if rc == 0 else -1, "reflog": r if rc2 == 0 else ""}
+
+
+def ihlal_izi(ayar: Ayar, once: dict[str, Any]) -> str | None:
+    """İşçi sırasında stash sayısı değişti ya da HEAD hareket etti (checkout / reset / commit): kısa neden."""
+    sonra = git_durumu(ayar)
+    if once.get("stash", -1) >= 0 and sonra["stash"] >= 0 and sonra["stash"] != once["stash"]:
+        return f"stash sayısı {once['stash']} → {sonra['stash']}"
+    if once.get("reflog") and sonra["reflog"] and sonra["reflog"] != once["reflog"]:
+        rc, s = _git(ayar.kok, "reflog", "-n", "5", "--format=%gs")
+        return f"HEAD hareket etti: {s.splitlines()[0][:80] if rc == 0 and s else '?'}"
+    return None
+
+
+def _test_komutu(ayar: Ayar) -> str:
+    b = ayar.ham.get("bitti", {})
+    t = ayar.ham.get("tarif", {})
+    for v in (b.get("test"), t.get("test"), t.get("testler")):
+        if isinstance(v, str) and v.strip():
+            return v
+    return "py -3.12 -m unittest discover -s tests -t ." if os.name == "nt" else "python3 -m unittest discover -s tests -t ."
+
+
+def onceki_test(ayar: Ayar, komut: str = "", zaman: int = 900) -> tuple[int, str]:
+    """HEAD'i geçici worktree'de test eder: önceden var olan hata görünür, çalışma ağacına ve stash'e dokunulmaz."""
+    komut = komut or _test_komutu(ayar)
+    gecici = Path(tempfile.mkdtemp(prefix="yh-onceki-"))
+    hedef = gecici / "agac"
+    rc, cikti = _git(ayar.kok, "worktree", "add", "--detach", str(hedef), "HEAD", zaman=120)
+    if rc != 0:
+        shutil.rmtree(gecici, ignore_errors=True)
+        return 1, f"worktree açılamadı: {cikti[:300]}"
+    try:
+        ortam = dict(os.environ)
+        kok = str(ayar.kok)
+        if ortam.get("PYTHONPATH"):  # canlı ağacı değil HEAD kopyasını içe aktarsın
+            ortam["PYTHONPATH"] = ortam["PYTHONPATH"].replace(kok, str(hedef)).replace(kok.replace("\\", "/"), str(hedef))
+        elif (hedef / "motor").is_dir():
+            ortam["PYTHONPATH"] = str(hedef / "motor")
+        try:
+            r = subprocess.run(komut, cwd=hedef, shell=True, capture_output=True, timeout=zaman, env=ortam)
+            sonuc = (r.stdout + r.stderr).decode("utf-8", errors="replace")
+            durum = r.returncode
+        except subprocess.TimeoutExpired:
+            durum, sonuc = 1, f"zaman aşımı ({zaman} sn)"
+    finally:
+        _git(ayar.kok, "worktree", "remove", "--force", str(hedef), zaman=120)
+        shutil.rmtree(gecici, ignore_errors=True)
+    hatalar = [s for s in sonuc.splitlines() if re.match(r"^(FAIL|ERROR):|^FAILED|^Ran \d+|^OK", s)]
+    return durum, "\n".join(hatalar[-30:]) or sonuc[-1500:]
+
+
+def _kod_re(kod: str) -> re.Pattern[str]:
+    return re.compile(rf"(?<![\w-]){re.escape(kod)}(?![\w-])", re.I)
+
+
+def onceki_iz(ayar: Ayar, m: Madde, olaylar: list[dict[str, Any]] | None = None) -> list[str]:
+    """Madde daha önce yapılmış mı: eski `bitti` olayı, commit mesajında kod, kasa dışı kodda kod adı. En çok 3 satır."""
+    from . import olay
+
+    if m.kutu == "x":
+        return []
+    st: list[str] = []
+    olaylar = olay.oku(ayar.durum_dizini) if olaylar is None else olaylar
+    eski = [k for k in olaylar if k.get("olay") == "bitti" and k.get("id") == m.id]
+    if eski:
+        k = eski[-1]
+        zaman = str(k.get("zaman", ""))[:16].replace("T", " ")
+        st.append(f"önceki iz: {zaman} bitti kaydı var (kanıt: {str(k.get('kanit', ''))[:90]})")
+    desen = _kod_re(m.kod)
+    rc, log = _git(ayar.kok, "log", "--all", "-i", f"--grep={m.kod}", "--format=%h %s", "-n", "6")
+    satir = [s for s in log.splitlines() if desen.search(s)] if rc == 0 else []
+    if commitler := [s for s in satir if not s.split(" ", 1)[-1].startswith("yh koruma")][:2]:
+        st.append("önceki iz: commit " + " · ".join(c[:80] for c in commitler))
+    kasa = _kasa(ayar)
+    arg = ["grep", "-n", "-I", "-i", "-F", "-e", m.kod, "--", "."]
+    if kasa and kasa != "./":
+        arg.append(f":(exclude){kasa}**")
+    rc, bul = _git(ayar.kok, *arg)
+    yerler = [s.split(":", 2) for s in bul.splitlines() if desen.search(s)] if rc == 0 else []
+    if yerler:
+        ek = f" (+{len(yerler) - 3})" if len(yerler) > 3 else ""
+        st.append("önceki iz: kodda " + ", ".join(f"{y[0]}:{y[1]}" for y in yerler[:3] if len(y) >= 2) + ek)
+    if st:
+        st.append(
+            "önce doğrula: iz varsa işi yeniden yazma; en çok 3 dosya oku, kabul / doğrulama testini çalıştır; geçiyorsa "
+            "kanıtla `yh bitti`, eksikse yalnız eksiği yap"
+        )
+    return st
+
+
+def gizli_mi(yol: str) -> bool:
+    return bool(GIZLI_RE.search(yol.replace("\\", "/")))
+
+
+def _disarida(yol: str) -> bool:
+    """Commit'e girmeyen motor artıkları: kilit, canlı durum, editör / önbellek klasörleri."""
+    from .kos import DENETIM_DISI
+
+    y = "/" + yol.replace("\\", "/")
+    return y.endswith("/.kilit") or any(d in y for d in DENETIM_DISI)
+
+
+def acik_mi(ayar: Ayar) -> bool:
+    """`[commit] oto` (varsayılan açık, K-0139)."""
+    return bool(ayar.ham.get("commit", {}).get("oto", True))
+
+
+def degisenler(ayar: Ayar) -> list[str]:
+    from .git import commitlenmemis
+
+    return commitlenmemis(ayar.kok)
+
+
+def _kasa(ayar: Ayar) -> str:
+    """Harita klasörü, kökten göreli ve `/` ile biten; kök dışındaysa boş."""
+    try:
+        return ayar.harita.relative_to(ayar.kok).as_posix().rstrip("/") + "/"
+    except ValueError:
+        return ""
+
+
+def kasa_yollari(ayar: Ayar, degisen: list[str]) -> list[str]:
+    kasa = _kasa(ayar)
+    return [y for y in degisen if y.startswith(kasa)] if kasa and kasa != "./" else []
+
+
+def oto_commit(ayar: Ayar, m: Madde, yollar: list[str], onek: str = "yh") -> str | None:
+    """Maddenin yolları tek commit (açık dala, K-0140): `git add` + `commit --only`; gizli dosya ayıklanır. Push yok.
+    Dönüş kısa sha ya da None (yol yok / hata: olay yazılır)."""
+    from . import olay
+
+    temiz = sorted({y for y in yollar if y and not gizli_mi(y) and not _disarida(y)})
+    ayiklanan = sorted({y for y in yollar if y and gizli_mi(y)})
+    if ayiklanan:
+        olay.yaz(ayar.durum_dizini, "oto_commit_gizli", id=m.id, dosya=ayiklanan[:10])
+    if not temiz:
+        return None
+    sade = f"{m.deger('sade')}\n\n" if m.deger("sade") else ""
+    mesaj = (
+        f"{onek}: {m.kod} {m.baslik}"[:120]
+        + f"\n\n{sade}kanıt: {str(m.deger('kanit') or '-')[:400]}\n\nCo-Authored-By: Claude <noreply@anthropic.com>\n"
+    )
+    rc, hata = _git(ayar.kok, "add", "-A", "--", *temiz)
+    if rc == 0:
+        rc, hata = _git(ayar.kok, "commit", "--no-edit", "--no-verify", "-m", mesaj, "--only", "--", *temiz)
+    if rc != 0:
+        olay.yaz(ayar.durum_dizini, "kos_commit_hata", id=m.id, hata=hata[:300])
+        return None
+    sha = _git(ayar.kok, "rev-parse", "--short", "HEAD")[1]
+    olay.yaz(ayar.durum_dizini, "kos_commit", id=m.id, sha=sha, dosya=len(temiz), onek=onek)
+    return sha
+
+
+def elle_commit(ayar: Ayar, m: Madde) -> dict[str, Any] | None:
+    """Elle `yh bitti` sonrası (K-0139): oturumun yazı kaydı ∪ `dosyalar::` eşleşen değişenler ∪ kasa değişiklikleri.
+    Git deposu değilse None (sessiz)."""
+    from . import kos
+    from .sira import dosyalar
+
+    if _git(ayar.kok, "rev-parse", "--is-inside-work-tree")[0] != 0:
+        return None
+    degisen = degisenler(ayar)
+    kume = {y for y in degisen if not _disarida(y)}
+    kayit = set(kos.yazi_kaydi(ayar, m.id, sil=True) or [])
+    izinli = [d.rstrip("/") for d in dosyalar(m)]
+    kod = {y for y in kume if not gizli_mi(y) and (y in kayit or any(y == d or y.startswith(d + "/") for d in izinli))}
+    yollar = sorted(kod | {y for y in kasa_yollari(ayar, degisen) if y in kume})
+    sha = oto_commit(ayar, m, yollar, "yh elle") if yollar else None
+    kalan = len(kume - set(yollar))  # sahipsiz + gizli: commit'e girmedi, hatırlatılır
+    return {"sha": sha, "dosya": len(yollar), "kod": len(kod), "kalan": kalan}
+
+
+def oturum_maddesi(ayar: Ayar, oturum: str) -> str | None:
+    """Bu oturumun açık maddesi: son `basla` / `devral` olayı bu oturumunsa ve sonra `bitti` / `iptal` gelmediyse."""
+    from . import olay
+
+    if not oturum:
+        return None
+    kapanan: set[str] = set()
+    for k in reversed(olay.oku(ayar.durum_dizini)):
+        ad, kim = k.get("olay"), str(k.get("id") or "")
+        if ad in ("bitti", "iptal"):
+            kapanan.add(kim)
+        elif ad in ("basla", "devral") and kim and kim not in kapanan:
+            if str(k.get("oturum") or "") == oturum:
+                return kim
+            kapanan.add(kim)  # başka oturumun maddesi
+    return None

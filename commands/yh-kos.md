@@ -15,4 +15,4 @@ model: sonnet
 - `DUR …` ya da hata gelirse önce `yh kos durum`daki `biten` satırlarını (madde başına tek kısa açıklama), sonra
   bekleyen soruları tek turda ver (`yh sor bekleyen_sorular`), sonra `yh devir` çıktısı olduğu gibi.
 
-Commit, push, kurulum, ağ yok (CLAUDE.md §8). Kişisiz gece koşusu için `/yh-gece`.
+Push, kurulum, ağ yok (CLAUDE.md §8); biten her madde kendiliğinden commit'lenir (K-0139), yıkıcı git komutu kancada reddedilir (K-0141). Kişisiz gece koşusu için `/yh-gece`.

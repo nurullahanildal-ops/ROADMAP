@@ -43,6 +43,18 @@
           }
         ]
       }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "py -3 \"${CLAUDE_PLUGIN_ROOT}/hooks/yh_kanca.py\" git || python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/yh_kanca.py\" git",
+            "timeout": 20
+          }
+        ]
+      }
     ]
   }
 }

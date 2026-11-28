@@ -261,6 +261,54 @@ def _isci_yazi_kaydet(girdi: dict[str, Any], kok: Path) -> None:
         return
 
 
+def _elle_yazi_kaydet(girdi: dict[str, Any], kok: Path) -> None:
+    """MOT-KOS-50e (K-0139): elle oturumun açık maddesine yazdığı yol kaydedilir; `yh bitti` oto commit'i dosyayı buradan
+    seçer (başka oturumun dosyası girmez)."""
+    from . import koruma, kos
+
+    ti = girdi.get("tool_input")
+    ham = (ti.get("file_path") or ti.get("notebook_path") or ti.get("path")) if isinstance(ti, dict) else None
+    if not ham or not isinstance(ham, str):
+        return
+    try:
+        ayar = yukle(kok)
+        kimlik = koruma.oturum_maddesi(ayar, str(girdi.get("session_id") or os.environ.get("CLAUDE_CODE_SESSION_ID", "")))
+        if not kimlik:
+            return
+        yol = Path(ham)
+        if not yol.is_absolute():
+            yol = Path(str(girdi.get("cwd") or Path.cwd())) / yol
+        kos.yazi_kaydet(ayar, kimlik, yol.resolve().relative_to(ayar.kok.resolve()).as_posix())
+    except Exception:  # noqa: BLE001 — kayıt başarısızsa oto commit dosyalar:: alanına düşer
+        return
+
+
+def git(girdi: dict[str, Any]) -> dict[str, Any] | None:
+    """PreToolUse (Bash / PowerShell), MOT-KOS-50b (K-0141): yh projesinde paylaşılan çalışma ağacını geri alan ya da
+    silen git komutu (stash, checkout --, restore, reset --hard, clean -f) reddedilir; güvenli yol söylenir."""
+    from . import koruma
+
+    if girdi.get("tool_name") not in (None, "Bash", "PowerShell"):
+        return None
+    kok = _kok(girdi)
+    ti = girdi.get("tool_input")
+    komut = ti.get("command") if isinstance(ti, dict) else None
+    if kok is None or not isinstance(komut, str):
+        return None
+    neden = koruma.red_nedeni(komut)
+    if not neden:
+        return None
+    try:
+        from . import olay
+
+        olay.yaz(yukle(kok).durum_dizini, "git_red", komut=komut[:200], surucu=bool(os.environ.get("YH_KOS_SURUCU")))
+    except Exception:  # noqa: BLE001 — olay yazılamasa da red geçerli
+        pass
+    return {
+        "hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny", "permissionDecisionReason": neden}
+    }
+
+
 def _bilgi_yolu(girdi: dict[str, Any], ayar: Any) -> str | None:
     """MOT-KOS-32c: yazılan yol fikir ya da karar klasörünün altındaysa kökten göreli yolu, değilse None."""
     from . import bilgi
@@ -299,6 +347,7 @@ def yazma(girdi: dict[str, Any]) -> dict[str, Any] | None:
         return None
     if _kok_disi(girdi, kok):
         return None
+    _elle_yazi_kaydet(girdi, kok)
     ayar = yukle(kok)
     v = kos.canli_oku(ayar)
     if not v or kos.canli_bayat(ayar):
@@ -458,7 +507,14 @@ def main(argv: list[str]) -> int:
     olay_adi = argv[0] if argv else ""
     try:
         girdi = _girdi()
-        islev = {"baslangic": baslangic, "bitis": bitis, "yazma": yazma, "kapanis": kapanis, "istek": istek}.get(olay_adi)
+        islev = {
+            "baslangic": baslangic,
+            "bitis": bitis,
+            "yazma": yazma,
+            "git": git,
+            "kapanis": kapanis,
+            "istek": istek,
+        }.get(olay_adi)
         cikti = islev(girdi) if islev else None
     except Exception:  # noqa: BLE001 — kanca oturumu asla bozmaz
         return 0

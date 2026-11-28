@@ -35,7 +35,7 @@ class BaslaticiSecimiTesti(unittest.TestCase):
 
     def test_hooks_json_iki_platform(self) -> None:
         komutlar = _kanca_komutlari()
-        self.assertEqual(set(komutlar), {"SessionStart", "Stop", "UserPromptSubmit", "SessionEnd"})
+        self.assertEqual(set(komutlar), {"SessionStart", "Stop", "UserPromptSubmit", "SessionEnd", "PreToolUse"})
         for olay, komut in komutlar.items():
             self.assertNotIn("3.12", komut, olay)
             ilk, yedek = komut.split(" || ")
