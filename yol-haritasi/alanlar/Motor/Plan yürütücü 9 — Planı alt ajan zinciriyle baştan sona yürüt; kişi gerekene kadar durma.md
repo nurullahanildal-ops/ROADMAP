@@ -37,11 +37,12 @@ kod: MOT-KOS
   - kisi:: karar
   - sade:: Kurtarma yedekleri iş bitince kişinin onayıyla temizlenir.
   - onay:: kişi 2026-11-28 panelden: onay
-- [ ] **50d** Önceki iz: işçi maddeyi almadan motor ucuzca bakar (eski bitti olayı, commit mesajında kod, kodda kod adı); iz varsa paket önce doğrula der, yeniden yazdırmaz [id:: mot-kos-50d] ^mot-kos-50d
+- [x] **50d** Önceki iz: işçi maddeyi almadan motor ucuzca bakar (eski bitti olayı, commit mesajında kod, kodda kod adı); iz varsa paket önce doğrula der, yeniden yazdırmaz [id:: mot-kos-50d] ^mot-kos-50d
   - ust:: mot-kos-50
   - kabul:: izli maddede paket Önceki iz satırı ve doğrula-önce talimatı taşır, izsizde taşımaz; ek okuma yok, motor git ve olay günlüğünden bulur (test)
   - efor:: opus-high
   - sade:: Koşu bir işe başlamadan önce o işin daha önce yapılıp yapılmadığına bakar.
+  - kanit:: test 18/18 tests/test_koruma.py (eski bitti olayı, commit mesajı ve kodda kod adı izi; MOT-X-1 izi MOT-X-10'u tutmaz; paket önceki iz satırını taşır); commit 7f32f97; dosya: motor/yolharitasi/koruma.py
 - [x] **50e** Oto commit: her biten maddede (koşu ve elle) maddenin dosyaları açık dala commit; sahipsiz girmez; push yok; ayarla kapatılır [id:: mot-kos-50e] ^mot-kos-50e
   - ust:: mot-kos-50
   - kabul:: geçici depoda koşu ve elle bitti maddenin dosyalarını commit eder, başka dosya girmez; gizli dosya girmez; ayar kapalıyken commit yok (test)
