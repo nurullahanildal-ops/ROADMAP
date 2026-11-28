@@ -303,7 +303,9 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("--cikti", default="", help="ayir: taslağın yazılacağı dosya (yoksa ekrana)")
     k.add_argument("--kuru", action="store_true", help="uygula: yazmadan özet")
     k = alt.add_parser("kos", help="plan yürütücü: iş paketi / sonuç kaydı (F-0003)")
-    k.add_argument("eylem", choices=("sonraki", "kaydet", "durum", "sur", "devret", "yurut", "limit", "dur", "bekci"))
+    k.add_argument(
+        "eylem", choices=("sonraki", "kaydet", "durum", "sur", "devret", "yurut", "limit", "dur", "bekci", "onceki-test")
+    )
     k.add_argument("id", nargs="?", default="")
     k.add_argument("--azami", type=int, default=100, help="sur: en çok kaç madde")
     k.add_argument("--kip", choices=("kos", "gece"), default="gece", help="sur / devret: kos (dal yok) | gece (dal, bekler)")
@@ -537,6 +539,12 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
     elif a.komut == "kos":
         from . import kos
 
+        if a.eylem == "onceki-test":  # MOT-KOS-50b: stash yerine HEAD'i geçici worktree'de dene
+            from . import koruma
+
+            rc, metin = koruma.onceki_test(ayar)
+            print(("önceden de kırık (HEAD):\n" if rc else "HEAD'de testler geçiyor:\n") + metin)
+            return 0
         if a.eylem == "sonraki":
             print(
                 kos.sonraki(
@@ -1157,6 +1165,10 @@ def _calistir(a: argparse.Namespace, ayar: Ayar) -> int:
         ek = f" · üst: {', '.join(r['ust'])}" if r["ust"] else ""
         ek += f" · sorun kapandı: {', '.join(r['kapanan_sorun'])}" if r.get("kapanan_sorun") else ""
         print(f"[x] {r['id']} · kanıt: {', '.join(r['tur'])} · doğrulama {r['dogrulama']}{ek}")
+        if c := r.get("commit"):  # MOT-KOS-50e: oto commit (push yok)
+            kalan = f" · commit'lenmemiş kalan {c['kalan']} dosya (yh sor sahipsiz)" if c.get("kalan") else ""
+            yok = f"oto commit yok: dosya bulunamadı{kalan}"
+            print(f"oto commit {c['sha']}: {c['dosya']} dosya{kalan}" if c.get("sha") else yok)
         for u in r.get("uyari", []):
             print(f"uyarı: {u}")
     elif a.komut == "iptal":

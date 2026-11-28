@@ -1114,7 +1114,8 @@ class KosTesti(KasaTesti):
 
         kos.sur(self.ayar, calistir=sahte, azami=1, saat=lambda: 1_790_000_000.0)
         ilk = self._git("show", "--name-only", "--format=", "HEAD").splitlines()
-        self.assertEqual(ilk, ["isci.txt"], ilk)
+        kod = [y for y in ilk if not y.lstrip('"').startswith("yol-haritasi/")]  # MOT-KOS-50e: harita kasası da girer
+        self.assertEqual(kod, ["isci.txt"], ilk)
         self.assertIn("dis.txt", self._git("status", "--porcelain"))
         self.assertIsNone(kos.yazi_kaydi(self.ayar, self.bir), "commit sonrası kayıt silinir")
         self.assertEqual(kos.commit_yollari(self.ayar, self.bir, ["a", "b"]), ["a", "b"], "kayıt yok: fark yöntemi")

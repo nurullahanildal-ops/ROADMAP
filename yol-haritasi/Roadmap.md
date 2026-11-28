@@ -3,19 +3,19 @@
 Kod üretir; asıl kaynak alan notları. Kişinin notu bloğun dışına.
 
 <!-- yh:roadmap -->
-**%84 bitti** (350 / 416) · v1.0 %25 · bitiş ~1 gün
+**%84 bitti** (351 / 416) · v1.0 %25 · bitiş ~1 gün
 
 **Kilometre taşları:** ~~v0.1 Özel yetenek reposu~~ · v1.0 Açık sürüm %25
 
 ▶ **Şimdi:** [[Plan yürütücü 9 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-46|MOT-KOS-46 Ders döngüsü: çözüm maddesi taslak dersi doldurur, ders bağlanmadan engel kapanmaz; tekrar eden sınıf paket kuralı ya da kapı önerisine döner]] · Motor › Plan yürütücü (9. parça) › 46
 **Sıradaki:** 1. [[Herkese açık sürüm 4 — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-1n-2|YAY-HER-1n-2]] · 2. [[Herkese açık sürüm — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-1m|YAY-HER-1m]] · 3. [[Herkese açık sürüm 4 — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-1n-3|YAY-HER-1n-3]]
 **Açık sorunlar (1):** [[S-0038 Kurtarılan hâlde 4 test kırık (kayıp hâlde de vard|S-0038]]
-**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (359 bitti kaydı, 14 gün)
+**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (360 bitti kaydı, 14 gün)
 
 ```mermaid
 flowchart TD
   P["yol-haritasi"]
-  P --> K0["Motor %83"]
+  P --> K0["Motor %84"]
   P --> K1["Eklenti %77"]
   P --> K2["Yayın %90"]
   M0(["v0.1 Özel yetenek reposu ✓"])
@@ -162,20 +162,20 @@ flowchart TD
   - ★ [[Plan yürütücü 8 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-49|49 Kokpitte koşu sonu paneli]] · sıra 6
     - ★ [[Plan yürütücü 8 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-49a|49a Pano verisine koşu sonu alanı ve kokpitte Koşu sonu paneli; satır tıkı notu açar]] · sıra 6
     - ★ [[Plan yürütücü 8 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-49b|49b Testler: rapor bölümleri, durum çıktısı, panel aynı satırları gösterir]] · sıra 13
-  - ★ [[Plan yürütücü 8 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-50|50 Kayıp: 22:25'te çalışma ağacı 19:45 stash hâline döndü; 19:45–22:25 commit'lenmemiş iş (Durdur düğmesi kodu, MOT-KOS-41…45, F-0022/23/24 maddeleri, olaylar) silindi; kurtarma ve önleme]] · sıra 55
+  - -- [[Plan yürütücü 8 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-50|50 Kayıp: 22:25'te çalışma ağacı 19:45 stash hâline döndü; 19:45–22:25 commit'lenmemiş iş (Durdur düğmesi kodu, MOT-KOS-41…45, F-0022/23/24 maddeleri, olaylar) silindi; kurtarma ve önleme]] · sıra 55
     - ⛔ [[Plan yürütücü 9 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-50a|50a Kurtarma: kayıp 22:24 hâli ve 22:25 sonrası üç yollu birleştirildi, yedek ref'ler, tek commit]] · sıra — · S-0038
-    - ★ [[Plan yürütücü 9 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-50b|50b Önleme: işçi oturumunda git stash, checkout --, restore, reset --hard, clean reddedilir; önceden var olan test hatası için geçici worktree]] · sıra 55
-    - ★ [[Plan yürütücü 9 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-50c|50c Kalan stash@{0} (19:45) ve yedek ref'lerin akıbeti: MOT-BAS-28/29 kodu taşınınca temizlenir]] · sıra 56
-    - ★ [[Plan yürütücü 9 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-50d|50d Önceki iz: işçi maddeyi almadan motor ucuzca bakar (eski bitti olayı, commit mesajında kod, kodda kod adı); iz varsa paket önce doğrula der, yeniden yazdırmaz]] · sıra 57
-    - ★ [[Plan yürütücü 9 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-50e|50e Oto commit: her biten maddede (koşu ve elle) maddenin dosyaları açık dala commit; sahipsiz girmez; push yok; ayarla kapatılır]] · sıra 58
+    - ~~[[Plan yürütücü 9 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-50b|50b Önleme: işçi oturumunda git stash, checkout --, restore, reset --hard, clean reddedilir; önceden var olan test hatası için geçici worktree]]~~
+    - ★ [[Plan yürütücü 9 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-50c|50c Kalan stash@{0} (19:45) ve yedek ref'lerin akıbeti: MOT-BAS-28/29 kodu taşınınca temizlenir]] · sıra 55
+    - ★ [[Plan yürütücü 9 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-50d|50d Önceki iz: işçi maddeyi almadan motor ucuzca bakar (eski bitti olayı, commit mesajında kod, kodda kod adı); iz varsa paket önce doğrula der, yeniden yazdırmaz]] · sıra 56
+    - ★ [[Plan yürütücü 9 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-50e|50e Oto commit: her biten maddede (koşu ve elle) maddenin dosyaları açık dala commit; sahipsiz girmez; push yok; ayarla kapatılır]] · sıra 57
 - -- **[[Plan yürütücü 9 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma|Plan yürütücü (9. parça)]]**
   - ▶ **[[Plan yürütücü 9 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-46|46 Ders döngüsü: çözüm maddesi taslak dersi doldurur, ders bağlanmadan engel kapanmaz; tekrar eden sınıf paket kuralı ya da kapı önerisine döner]]** · sıra 4
   - ★ [[Plan yürütücü 9 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-47|47 yh sorunlar --ozet: tür ve sınıf dağılımı, açık kalma süresi, yanlış alarm ve dersli kapanış oranı; panelde şerit]] · sıra 14
 - ~~[[Sinir ağı — Bir iş bitince bütün notlar ve durum dosyaları senkron; madde|Sinir ağı]]~~
 - -- **[[Sorgu — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor|Sorgu]]**
   - ~~[[Sorgu — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-1|1 yh-sorgula: yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala; mekanik düzelt, anlamı kişiye sor (F-0009)]]~~
-  - ★ [[Sorgu — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-2|2 Sorgu paketi bayat bulgu taşımasın: kanıt dosyası artık yoksa eski kayıt pakete girmez (ya da yeni yola bağlanır)]] · sıra 59
-  - ★ [[Sorgu — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-3|3 Sorgu cevabından açılan karar adı bozulmasın: özetteki K-xxxx / madde kimliği silinip 'in '…' gibi kırık ad çıkmasın]] · sıra 60
+  - ★ [[Sorgu — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-2|2 Sorgu paketi bayat bulgu taşımasın: kanıt dosyası artık yoksa eski kayıt pakete girmez (ya da yeni yola bağlanır)]] · sıra 58
+  - ★ [[Sorgu — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-3|3 Sorgu cevabından açılan karar adı bozulmasın: özetteki K-xxxx / madde kimliği silinip 'in '…' gibi kırık ad çıkmasın]] · sıra 59
 - ~~[[Çekirdek — motorun çekirdeği|Çekirdek]]~~
 - ~~[[Çekirdek 2 — motorun çekirdeği|Çekirdek (2. parça)]]~~
 
@@ -184,13 +184,13 @@ flowchart TD
 - ~~[[Eklenti ve kurulum — Claude Code eklentisi, yh, kancalar, projeme kur|Eklenti ve kurulum]]~~
 - -- **[[Eklenti ve kurulum 2 — Claude Code eklentisi ve komutlar kolayca kurulur, güncel kalır|Eklenti ve kurulum (2. parça)]]**
   - ~~[[Eklenti ve kurulum 2 — Claude Code eklentisi ve komutlar kolayca kurulur, güncel kalır#^ekl-kur-5|5 Kurulum güncel tutar: depoda olmayan komut ve skill kaldırılır, eski sürüm sorularak güncellenir]]~~
-  - -- [[Eklenti ve kurulum 2 — Claude Code eklentisi ve komutlar kolayca kurulur, güncel kalır#^ekl-kur-6|6 Araç envanteri: proje, kullanıcı ve eklenti skill / komut / kanca / MCP / eklenti listesi, salt okuma (yh arac)]] · sıra 61
-    - ★ [[Eklenti ve kurulum 2 — Claude Code eklentisi ve komutlar kolayca kurulur, güncel kalır#^ekl-kur-6a|6a Ölçüm: son 30 gün oturum kaydından kanca başına bayt, MCP sunucusu başına çağrı, skill çağrısı; token tahmini (test)]] · sıra 61
-    - ★ [[Eklenti ve kurulum 2 — Claude Code eklentisi ve komutlar kolayca kurulur, güncel kalır#^ekl-kur-6b|6b Uygunluk: amaç kararı ve proje yapısıyla eşleştirme; kullanılmayan ve uzak = kapat adayı, belirsiz = koru (test)]] · sıra 62
-    - ★ [[Eklenti ve kurulum 2 — Claude Code eklentisi ve komutlar kolayca kurulur, güncel kalır#^ekl-kur-6c|6c Ekleme önerisi: yh hat skill adayları ve yapıya uygun skill / MCP; ağ izinliyse arama; kurulum kişiye (test)]] · sıra 63
+  - -- [[Eklenti ve kurulum 2 — Claude Code eklentisi ve komutlar kolayca kurulur, güncel kalır#^ekl-kur-6|6 Araç envanteri: proje, kullanıcı ve eklenti skill / komut / kanca / MCP / eklenti listesi, salt okuma (yh arac)]] · sıra 60
+    - ★ [[Eklenti ve kurulum 2 — Claude Code eklentisi ve komutlar kolayca kurulur, güncel kalır#^ekl-kur-6a|6a Ölçüm: son 30 gün oturum kaydından kanca başına bayt, MCP sunucusu başına çağrı, skill çağrısı; token tahmini (test)]] · sıra 60
+    - ★ [[Eklenti ve kurulum 2 — Claude Code eklentisi ve komutlar kolayca kurulur, güncel kalır#^ekl-kur-6b|6b Uygunluk: amaç kararı ve proje yapısıyla eşleştirme; kullanılmayan ve uzak = kapat adayı, belirsiz = koru (test)]] · sıra 61
+    - ★ [[Eklenti ve kurulum 2 — Claude Code eklentisi ve komutlar kolayca kurulur, güncel kalır#^ekl-kur-6c|6c Ekleme önerisi: yh hat skill adayları ve yapıya uygun skill / MCP; ağ izinliyse arama; kurulum kişiye (test)]] · sıra 62
     - ~~[[Eklenti ve kurulum 2 — Claude Code eklentisi ve komutlar kolayca kurulur, güncel kalır#^ekl-kur-6d|6d Uygula: tek soru turu, onayla proje .claude/settings.json'a yazar, yedek ve geri alma; kullanıcı düzeyi yalnız öneri (test)]]~~
-    - ★ [[Eklenti ve kurulum 2 — Claude Code eklentisi ve komutlar kolayca kurulur, güncel kalır#^ekl-kur-6e|6e Bağlantı: yarım zincirde sorgudan sonra, yeni projede skill aşaması araç aşamasına genişler, saglik hatırlatır (test)]] · sıra 64
-    - ★ [[Eklenti ve kurulum 2 — Claude Code eklentisi ve komutlar kolayca kurulur, güncel kalır#^ekl-kur-6f|6f Uçtan uca: örnek kasada sahte kayıtlarla ölçüm, öneri, yazım ve geri alma (test)]] · sıra 65
+    - ★ [[Eklenti ve kurulum 2 — Claude Code eklentisi ve komutlar kolayca kurulur, güncel kalır#^ekl-kur-6e|6e Bağlantı: yarım zincirde sorgudan sonra, yeni projede skill aşaması araç aşamasına genişler, saglik hatırlatır (test)]] · sıra 63
+    - ★ [[Eklenti ve kurulum 2 — Claude Code eklentisi ve komutlar kolayca kurulur, güncel kalır#^ekl-kur-6f|6f Uçtan uca: örnek kasada sahte kayıtlarla ölçüm, öneri, yazım ve geri alma (test)]] · sıra 64
 
 ### Yayın
 

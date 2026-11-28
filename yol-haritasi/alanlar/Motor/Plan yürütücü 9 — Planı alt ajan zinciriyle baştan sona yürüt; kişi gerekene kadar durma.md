@@ -42,9 +42,10 @@ kod: MOT-KOS
   - kabul:: izli maddede paket Önceki iz satırı ve doğrula-önce talimatı taşır, izsizde taşımaz; ek okuma yok, motor git ve olay günlüğünden bulur (test)
   - efor:: opus-high
   - sade:: Koşu bir işe başlamadan önce o işin daha önce yapılıp yapılmadığına bakar.
-- [ ] **50e** Oto commit: her biten maddede (koşu ve elle) maddenin dosyaları açık dala commit; sahipsiz girmez; push yok; ayarla kapatılır [id:: mot-kos-50e] ^mot-kos-50e
+- [x] **50e** Oto commit: her biten maddede (koşu ve elle) maddenin dosyaları açık dala commit; sahipsiz girmez; push yok; ayarla kapatılır [id:: mot-kos-50e] ^mot-kos-50e
   - ust:: mot-kos-50
   - kabul:: geçici depoda koşu ve elle bitti maddenin dosyalarını commit eder, başka dosya girmez; gizli dosya girmez; ayar kapalıyken commit yok (test)
   - efor:: opus-high
   - sade:: Biten her işin dosyaları kendiliğinden kaydedilir; kaydedilmemiş iş birikmez.
   - dosyalar:: motor/yolharitasi/islem.py, motor/yolharitasi/cli.py, motor/yolharitasi/kos.py, tests/test_kos.py
+  - kanit:: test 18/18 tests/test_koruma.py (elle bitti yalnız maddenin dosyaları, gizli ve sahipsiz girmez, ayar kapalıyken yok; gündüz koşusu yh kos: commit); test_kos gece commit testleri geçiyor; canlı: MOT-KOS-50b kapanışında oto commit 7f32f97 (31 dosya); dosya: motor/yolharitasi/islem.py

@@ -199,7 +199,22 @@ def bitti(ayar: Ayar, kimlik: str, kanit: str) -> dict[str, Any]:
         from .kos import canli_madde_kapandi
 
         canli_madde_kapandi(ayar, m.id)
-        return {"id": m.kod, "tur": turler, "dogrulama": len(komutlar), "ust": kapanan, **sorun_sonuc}
+        commit = _elle_commit(ayar, m.id)
+        return {"id": m.kod, "tur": turler, "dogrulama": len(komutlar), "ust": kapanan, "commit": commit, **sorun_sonuc}
+
+
+def _elle_commit(ayar: Ayar, kimlik: str) -> dict[str, Any] | None:
+    """MOT-KOS-50e (K-0139): elle kapanan madde kendi dosyalarıyla commit'lenir; sürücünün işçisinde sürücü commit'ler."""
+    import os
+
+    from . import koruma
+
+    if os.environ.get("YH_KOS_SURUCU") or not koruma.acik_mi(ayar):
+        return None
+    try:
+        return koruma.elle_commit(ayar, _yukle(ayar).madde(kimlik))
+    except (OSError, YhHata):
+        return None
 
 
 def iptal(ayar: Ayar, kimlik: str, neden: str) -> Madde:

@@ -618,6 +618,9 @@ def paket(ayar: Ayar, h: Harita, m: Madde, oturum: str = "") -> str:
         f"yer: {h.yol_adi(m)} · not: {m.alan.yol.relative_to(ayar.kok).as_posix()}#^{m.blok or m.id}",
         kok_satiri(ayar),
     ]
+    from . import koruma
+
+    st += [x[:200] for x in koruma.onceki_iz(ayar, m)]
     if amac := next((s for s in m.alan.satirlar[: m.alan.govde_basi + 3] if s.startswith("Amaç")), ""):
         st.append(amac[:200])
     for ad in ("kabul", "dosyalar", "dogrulama", "kaynak", "plan", "not", "boyut"):
@@ -1561,6 +1564,9 @@ SOZLESME = (
     'kişiye soru (gerekirse `yh sor --kisiye "<soru>" --dugum <ID> --secenek "<A>" --secenek "<B>" [--secenek "<C>"] '
     '--oneri "<A>"` ve dur; seçenekler bu sorunun gerçek cevapları, kalıp "Şimdi yap / Bekle" değil; kişi kendi '
     "cevabını ayrıca yazabilir).\n"
+    "- Git: `git stash` (list / show dışında), `git checkout -- …`, `git restore`, `git reset --hard`, `git clean -f` "
+    "yasak: ağaç paylaşılır, başka işi siler (K-0141). Önceden var olan test hatası için `yh kos onceki-test`.\n"
+    "- Önceki iz: pakette `önceki iz` varsa önce doğrula; iş zaten yapılmışsa yeniden yazma, testle kanıtla kapat.\n"
     '- Yeni iş: `yh ekle <alan> "başlık" --bulundu <ID> --sade "<düz cümle>"`.\n'
     "- Okuma: fikir / alan notu cat edilmez (`yh goster`); önce `grep -n`, sonra en çok 60 satır `sed`; "
     "300 satırdan büyük dosya bütün okunmaz; test çıktısı `-q | tail -20`.\n"
@@ -1835,27 +1841,12 @@ def commit_yollari(ayar: Ayar, kimlik: str, degisen: list[str], sil: bool = Fals
     return [y for y in degisen if y in kume]
 
 
-def madde_commit(ayar: Ayar, m: Madde, yollar: list[str]) -> str | None:
-    """Gece dalında maddenin tek commit'i: yalnız madde sırasında değişen yollar (önceden var olan başka değişiklik
-    girmez; aynı dosyada önceden değişiklik varsa dosya bütün girer). Push yok. Dönüş kısa sha ya da None."""
-    from . import olay
+def madde_commit(ayar: Ayar, m: Madde, yollar: list[str], onek: str = "yh gece") -> str | None:
+    """Sürücünün madde commit'i (MOT-KOS-13, MOT-KOS-50e): madde sırasında değişen yollar + harita kasası; gizli dosya
+    girmez, push yok. Gündüz koşusunda da çalışır (K-0139), açık dala (K-0140). Dönüş kısa sha ya da None."""
+    from . import koruma
 
-    if not yollar:
-        return None
-    sade = f"{m.deger('sade')}\n\n" if m.deger("sade") else ""
-    mesaj = (
-        f"yh gece: {m.kod} {m.baslik}"[:120]
-        + f"\n\n{sade}kanıt: {str(m.deger('kanit') or '-')[:400]}\n\nCo-Authored-By: Claude <noreply@anthropic.com>\n"
-    )
-    rc, hata = _git(ayar, "add", "-A", "--", *yollar)
-    if rc == 0:
-        rc, hata = _git(ayar, "commit", "--no-edit", "-m", mesaj, "--only", "--", *yollar)
-    if rc != 0:
-        olay.yaz(ayar.durum_dizini, "kos_commit_hata", id=m.id, hata=hata[:300])
-        return None
-    sha = _git(ayar, "rev-parse", "--short", "HEAD")[1]
-    olay.yaz(ayar.durum_dizini, "kos_commit", id=m.id, sha=sha, dosya=len(yollar))
-    return sha
+    return koruma.oto_commit(ayar, m, yollar, onek)
 
 
 def sur(ayar: Ayar, *args: Any, **kw: Any) -> str:
@@ -2048,7 +2039,19 @@ def _sur(
             break
         model, efor = tekrar.get(m.id, (model, efor))
         canli_yer(ayar, "sürücü", saat)
-        rc, cikti = calistir(ayar, f"[ctx:atla]\n{p}\n\n{SOZLESME}", model, efor)
+        from . import koruma
+
+        git_once = koruma.git_durumu(ayar)
+        koruma_ref = koruma.nokta(ayar, f"{m.kod} öncesi", saat())  # ağaca dokunmaz; kayıpta dönüş noktası
+        with _ortam_gecici("YH_KOS_SURUCU", "1"):  # işçinin `yh bitti`si elle commit atmasın: commit'i sürücü atar
+            rc, cikti = calistir(ayar, f"[ctx:atla]\n{p}\n\n{SOZLESME}", model, efor)
+        if ihlal := koruma.ihlal_izi(ayar, git_once):  # MOT-KOS-50b: kanca kaçırırsa da dur, kayıt yapma
+            olay.yaz(ayar.durum_dizini, "kos_git_ihlal", id=m.id, iz=ihlal, ref=koruma_ref)
+            sonuc = _dur(
+                f"git ihlali: {m.kod} işçisi sırasında {ihlal}; madde [/] kalır, çalışma ağacının önceki hâli "
+                f"{koruma_ref or 'yok (ağaç temizdi)'} adıyla duruyor; geri dönüş kişiye sorulur"
+            )
+            break
         limit_yaz(ayar, limit_ayikla(cikti), saat())
         dolu = limit_doldu(ayar, saat())
         if rc != 0 and (dolu or LIMIT_DESENI.search(cikti)):
@@ -2071,10 +2074,12 @@ def _sur(
             _devir_karti(ayar)
             break
         # kaydet tabanı siler: önce al
-        degisen = commit_yollari(ayar, m.id, madde_degisenleri(ayar, m.id), sil=True) if dal else []
+        oto = bool(dal) or koruma.acik_mi(ayar)  # MOT-KOS-50e: gündüz koşusu da commit'ler (K-0139)
+        degisen = commit_yollari(ayar, m.id, madde_degisenleri(ayar, m.id), sil=True) if oto else []
         k = kaydet(ayar, m.id, _ozet(cikti) if rc == 0 else f"claude çıkış {rc}: {_ozet(cikti)}", kullanim_ayikla(cikti))
-        if dal and k.startswith("TAMAM"):
-            madde_commit(ayar, Harita.yukle(ayar).madde(m.id), degisen)
+        if oto and k.startswith("TAMAM"):
+            yollar = sorted(set(degisen) | set(koruma.kasa_yollari(ayar, koruma.degisenler(ayar))))
+            madde_commit(ayar, Harita.yukle(ayar).madde(m.id), yollar, "yh gece" if gece else "yh kos")
         olay.yaz(ayar.durum_dizini, "kos_sur_tur", id=m.id, sonuc=k.split(None, 1)[0])
         _kuyruk_uygula(ayar)  # madde arası: sohbetten gelen yazılar sırayla (MOT-KOS-32b)
         _istek_uygula(ayar)  # madde arası: panel istekleri ilgili alanda madde olur (MOT-KOS-37b)
