@@ -17,7 +17,7 @@ from typing import Any
 
 from . import olay
 from .ayar import Ayar
-from .bicim import BITMIS, Madde, Not, link_adi, not_yaz
+from .bicim import BITMIS, Madde, Not, not_yaz
 from .harita import Harita
 from .katman import blok_yaz
 from .sira import havuzda, imlec, tam_sira
@@ -223,30 +223,48 @@ def _temiz(metin: str) -> str:
 
 
 def bitis_md(ayar: Ayar, h: Harita) -> list[str]:
+    """Bitiş görünümü (§4): kalan iş taşlara göre. Bir çubuk = (alan, kilometre taşı) parçası; taş maddeden okunur
+    (`h.kilometre`: madde, üstü, yoksa alan), alanı iki taşa bölünen iş iki çubuk olur. Sıralı taşın çubukları daha
+    küçük sıralı taşın çubuklarından sonra başlar (faz kapısı, K-0008)."""
     t = tahmin(ayar, h)
-    alanlar: list[tuple[Not, float]] = []
+    bilgi = h.kilometre_bilgi()
+    km_sira = {ad: i for i, ad in enumerate(bilgi)}
+    # parça: (alan, taş, gün); taşı olan önce (taş sırasıyla), taşsız en sonda
+    parcalar: list[tuple[Not, str, float]] = []
     for n in h.notlar:
-        acik = [m for m in n.maddeler if m.yaprak and m.kutu not in BITMIS]
-        if acik:
-            oturum = sum(BOYUT_OTURUM.get(m.deger("boyut") or "S", 1) for m in acik)
-            alanlar.append((n, oturum / t.gunluk if t.gunluk else 1.0))
-    bag: dict[int, set[int]] = {id(n): set() for n, _ in alanlar}
-    for n, _ in alanlar:
+        oturum: dict[str, int] = {}
         for m in n.maddeler:
+            if m.yaprak and m.kutu not in BITMIS:
+                km = h.kilometre(m)
+                oturum[km] = oturum.get(km, 0) + BOYUT_OTURUM.get(m.deger("boyut") or "S", 1)
+        for km, o in oturum.items():
+            parcalar.append((n, km, o / t.gunluk if t.gunluk else 1.0))
+    parcalar.sort(key=lambda p: km_sira.get(p[1], len(km_sira)) if p[1] else len(km_sira) + 1)
+    yer = {(id(n), km): i for i, (n, km, _) in enumerate(parcalar)}
+    bag: dict[int, set[int]] = {i: set() for i in range(len(parcalar))}
+    for i, (n, km, _) in enumerate(parcalar):
+        for m in n.maddeler:
+            if h.kilometre(m) != km and (id(n), h.kilometre(m)) in yer:
+                continue  # bu maddenin bağı kendi taşının çubuğuna
             for d in m.bagimli:
                 dm = h.maddeler.get(d)
-                if dm is not None and dm.alan is not n and id(dm.alan) in bag and h.etkin(dm) not in BITMIS:
-                    bag[id(n)].add(id(dm.alan))
-    # bağımlılık sırası (Kahn); döngüde kalanlar not sırasıyla eklenir, geriye bakan bağ çizilmez
-    kalan = list(alanlar)
-    sirali: list[tuple[Not, float]] = []
+                if dm is None or dm.alan is n or h.etkin(dm) in BITMIS:
+                    continue
+                hedef = yer.get((id(dm.alan), h.kilometre(dm)))
+                bag[i] |= {hedef} if hedef is not None else {j for (a, _), j in yer.items() if a == id(dm.alan)}
+        s, kapi = bilgi.get(km, (None, "")) if km else (None, "")
+        if s is not None and kapi == "sirali":
+            bag[i] |= {j for j, (_, k2, _) in enumerate(parcalar) if k2 and (s2 := bilgi[k2][0]) is not None and s2 < s}
+    # bağımlılık sırası (Kahn) taş sırası içinde; döngüde kalanlar liste sırasıyla eklenir, geriye bakan bağ çizilmez
+    kalan = list(range(len(parcalar)))
+    sirali: list[int] = []
     while kalan:
-        hazir = [x for x in kalan if not (bag[id(x[0])] & {id(k[0]) for k in kalan})] or kalan[:1]
+        hazir = [x for x in kalan if not (bag[x] & set(kalan))] or kalan[:1]
+        hazir.sort(key=lambda x: (km_sira.get(parcalar[x][1], len(km_sira)) if parcalar[x][1] else len(km_sira) + 1, x))
         sirali.append(hazir[0])
         kalan.remove(hazir[0])
-    alanlar = sirali
-    kimlik = {id(n): f"a{i}" for i, (n, _) in enumerate(alanlar)}
-    sira_no = {id(n): i for i, (n, _) in enumerate(alanlar)}
+    sirali.sort(key=lambda x: km_sira.get(parcalar[x][1], len(km_sira)) if parcalar[x][1] else len(km_sira) + 1)
+    sira_no = {x: i for i, x in enumerate(sirali)}
     st = [
         "# Bitiş",
         "",
@@ -254,21 +272,35 @@ def bitis_md(ayar: Ayar, h: Harita) -> list[str]:
         f" (en iyi ~{_hafta(t.en_iyi)}, kötü ~{_hafta(t.kotu)}).",
         f"Güven: {t.guven}. Varsayım: boyut S / M / L = 1 / 2 / 4 oturum.",
         "",
+    ]
+    kms = [k for k in kilometreler(ayar, h) if k[2]]
+    if kms:
+        st.append("**Kilometre taşları:**")
+        for ad, biten, toplam in kms:
+            gun = sum(g for _, k, g in parcalar if k == ad)
+            ks, kk = bilgi.get(ad, (None, ""))
+            ek = f"sıra {ks}" + (", sıralı" if kk == "sirali" else "") if ks is not None else ""
+            durum = "bitti" if biten == toplam else f"kalan ~{_hafta(gun)}"
+            ad_yaz = f"~~{ad}~~" if biten == toplam else ad
+            st.append(f"- {ad_yaz}: {biten} / {toplam} madde · {durum}" + (f" ({ek})" if ek else ""))
+        st.append("")
+    st += [
         "```mermaid",
         "gantt",
         "  title Bitiş tahmini",
         "  dateFormat YYYY-MM-DD",
         "  axisFormat %d.%m",
     ]
-    bolum: dict[str, list[tuple[Not, float]]] = {}
-    for n, gun in alanlar:
-        bolum.setdefault(link_adi(n.on_str("kilometre")) or "Kilometre taşı yok", []).append((n, gun))
-    for ad, liste in bolum.items():
-        st.append(f"  section {_temiz(ad)}")
-        for n, gun in liste:
-            once = [kimlik[b] for b in bag[id(n)] if sira_no[b] < sira_no[id(n)]]
-            bas = f"after {' '.join(once)}" if once else date.today().isoformat()
-            st.append(f"  {_temiz(n.baslik)} :{kimlik[id(n)]}, {bas}, {max(1, math.ceil(gun))}d")
+    bolum_son = None
+    for x in sirali:
+        n, km, gun = parcalar[x]
+        ad = km or "Kilometre taşı yok"
+        if ad != bolum_son:
+            st.append(f"  section {_temiz(ad)}")
+            bolum_son = ad
+        once = sorted(sira_no[b] for b in bag[x] if sira_no[b] < sira_no[x])
+        bas = f"after {' '.join(f'a{o}' for o in once)}" if once else date.today().isoformat()
+        st.append(f"  {_temiz(n.baslik)} :a{sira_no[x]}, {bas}, {max(1, math.ceil(gun))}d")
     st.append("```")
     return st
 

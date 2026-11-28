@@ -209,6 +209,32 @@ class DigerGorunumTesti(KasaTesti):
         t = (self.kok / "yol-haritasi" / "00 Proje Tanıtımı.md").read_bytes()
         self.assertLessEqual(len(t), 3072)
 
+    def test_bitis_taslara_gore(self) -> None:
+        """YAY-HER-1l: çubuk = (alan, taş); taş maddeden okunur, bir alan iki taşa bölünür; sıralı taş öncekinden sonra."""
+        from yolharitasi import yeniden
+
+        islem.kilometre_ac(self.ayar, "M1 Ses hazır", "ses", "test", sira=1, kapi="sirali")
+        islem.kilometre_ac(self.ayar, "M2 Ekran", "ekran", "kişi", sira=2, kapi="sirali")
+        yeniden.ayarla(self.ayar, "be-ses-2", "kilometre", "[[M1 Ses hazır]]", "faz 1")
+        yeniden.ayarla(self.ayar, "be-ses-3", "kilometre", "[[M2 Ekran]]", "faz 2")
+        yeniden.ayarla(self.ayar, "ui-ajn-2", "kilometre", "[[M2 Ekran]]", "faz 2")
+        b = "\n".join(cizim.bitis_md(self.ayar, self.harita()))
+        bolumler = [s.strip() for s in b.splitlines() if s.strip().startswith("section ")]
+        self.assertEqual(bolumler, ["section M1 Ses hazır", "section M2 Ekran", "section Kilometre taşı yok"])
+        m1 = b.split("section M1 Ses hazır")[1].split("section M2 Ekran")[0]
+        m2 = b.split("section M2 Ekran")[1].split("section Kilometre taşı yok")[0]
+        self.assertRegex(m1, r"Ses yolu :a0, \d{4}-\d\d-\d\d, 1d")
+        self.assertRegex(m2, r"Ses yolu :a[12], after a0,", "aynı alan ikinci taşta ayrı çubuk, faz kapısıyla sonra")
+        self.assertRegex(m2, r"Ajanlar ekranı :a[12], after a0,")
+        self.assertIn("- M1 Ses hazır: 0 / 1 madde · kalan ~1 gün (sıra 1, sıralı)", b)
+        self.assertIn("- M2 Ekran: 0 / 3 madde", b)
+        islem.basla(self.ayar, "be-ses-2")
+        islem.bitti(self.ayar, "be-ses-2", "test 1/1")
+        b = "\n".join(cizim.bitis_md(self.ayar, self.harita()))
+        self.assertIn("- ~~M1 Ses hazır~~: 1 / 1 madde · bitti", b)
+        self.assertNotIn("section M1", b, "biten taşın çubuğu kalmaz")
+        self.assertNotRegex(b.split("section M2 Ekran")[1].split("section Kilometre")[0], r"after", "önceki taş bitti")
+
     def test_obsidian_url(self) -> None:
         u = cizim.obsidian_url(self.ayar)
         self.assertTrue(u.startswith("obsidian://open?vault=proje%20k%C3%B6k%C3%BC&file="))
