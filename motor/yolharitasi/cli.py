@@ -293,6 +293,10 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("--yakala", default="")
     k = alt.add_parser("ag", help="sinir ağı: durum (bağ denetimi, ≤ 1 KB) | yay (geri bağ bloklarını yenile)")
     k.add_argument("eylem", choices=("durum", "yay"))
+    k = alt.add_parser("ara", help="canlı madde ara kaydı: yapılan (+ sıradaki adım); madde bitince silinir (MOT-KOS-52a)")
+    k.add_argument("id")
+    k.add_argument("yapilan")
+    k.add_argument("--sirada", default="", help="sıradaki adım")
     k = alt.add_parser("rapor", help="madde raporu")
     k.add_argument("id")
     k = alt.add_parser("anlik", help="anlık görüntü (ne_degisti için)")
@@ -500,6 +504,10 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
             print(f"geri bağ: {geribag.guncelle(ayar)} not değişti")
         else:
             print(geribag.durum_metni(ayar))
+    elif a.komut == "ara":
+        from . import ara
+
+        print(ara.yaz(ayar, a.id, a.yapilan, a.sirada))
     elif a.komut == "rapor":
         print(bilgi.rapor_ac(ayar, a.id))
     elif a.komut == "anlik":

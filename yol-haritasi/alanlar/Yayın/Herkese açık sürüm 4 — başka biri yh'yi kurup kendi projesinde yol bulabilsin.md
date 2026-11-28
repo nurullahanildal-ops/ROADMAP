@@ -60,12 +60,18 @@ kaynak: "[[00 Proje Tanıtımı]]"
     - karar:: K-0137
     - onay:: kişi 2026-11-28: Evet, yap: README.md ve README.en.md içinde <repo-url> geçmez (panelden, 2026-11-28) (K-0137)
     - kanit:: dosya: README.md; dosya: README.en.md; <repo-url> 0 geçiş (grep -c), 6 satır plugin.json repository adresi (https://github.com/nurullahanildal-ops/ROADMAP); 991 testten 989 geçti, 2 hata HEAD'de de kırık (yh kos onceki-test, K-0124 dosya adı), ruff temiz
-  - [ ] **1n-3** Gizlilik taraması doldurulan ad ve adresle 0 bulgu verir [id:: yay-her-1n-3] [dependsOn:: yay-her-1n-2] ^yay-her-1n-3
+  - [?] **1n-3** Gizlilik taraması doldurulan ad ve adresle 0 bulgu verir [id:: yay-her-1n-3] [dependsOn:: yay-her-1n-2] ^yay-her-1n-3
     - kabul:: yh gizlilik 0 bulgu; gerekiyorsa gizlilik.py istisnası gerçek ad/adrese göre güncel ve testi var; unittest, ruff, mypy temiz
     - boyut:: S
     - efor:: sonnet-medium
     - dosyalar:: motor/yolharitasi/gizlilik.py,tests/test_gizlilik.py
     - sade:: Yazılan ad ve adres gizlilik denetimine takılmıyor mu, bakılır.
+    - soru:: YAY-HER-1n-3 Yazılan ad ve adres gizlilik denetimine takılmıyor mu, bakılır: bu alandaki işler senin onayınla yürür. Koşu bu işi şimdi yapsın mı; onaylıyor musun? (verilirse maddeye `onay:: kisi` yazılır); onaylıyor musun?
+    - sorun:: S-0039
+    - secenek:: Evet, yap: yh gizlilik 0 bulgu
+    - secenek:: Bekle: önce öbür işler bitsin, sonra sor
+    - secenek:: Hayır: Yazılan ad ve adres gizlilik denetimine takılmıyo… yapılmasın
+    - oneri:: Evet, yap: yh gizlilik 0 bulgu
 - [x] **10** İstek I-0002: soru YAY-HER-1m için öneri seçeneklerini zenginleştir (cevabı kişi verir) [id:: yay-her-10] ^yay-her-10
   - oncelik:: P0
   - kaynak:: istek I-0002

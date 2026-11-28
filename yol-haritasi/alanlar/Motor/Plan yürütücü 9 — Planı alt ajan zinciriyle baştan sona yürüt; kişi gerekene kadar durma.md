@@ -55,10 +55,11 @@ kod: MOT-KOS
   - kaynak:: [[F-0033 Canlı madde ara kaydı yeni oturum ya da hesap sohbeti okumadan sürer]]
   - efor:: sonnet-medium
   - oncelik:: P0
-  - [ ] **52a** Motor: yh ara KOD "yapılan" [--sirada], _durum/ara/<id>.md madde başına, boyut sınırı; bitti ve TAMAM kaydet siler (test) [id:: mot-kos-52a] ^mot-kos-52a
+  - [x] **52a** Motor: yh ara KOD "yapılan" [--sirada], _durum/ara/<id>.md madde başına, boyut sınırı; bitti ve TAMAM kaydet siler (test) [id:: mot-kos-52a] ^mot-kos-52a
     - kaynak:: [[F-0033 Canlı madde ara kaydı yeni oturum ya da hesap sohbeti okumadan sürer]]
     - efor:: sonnet-medium
     - oncelik:: P0
+    - kanit:: test 7/7 tests/test_ara.py (madde başına kayıt, tek sırada satırı, boyut sınırı, bitti ve kos kaydet TAMAM siler, döndü tutar); ruff temiz; dosya: motor/yolharitasi/ara.py
   - [ ] **52b** Mekanik doldurma: Stop kancası ve sürücü değişen dosya, son test satırı, son adımları kayda yazar; model token harcamaz (test) [id:: mot-kos-52b] ^mot-kos-52b
     - kaynak:: [[F-0033 Canlı madde ara kaydı yeni oturum ya da hesap sohbeti okumadan sürer]]
     - efor:: sonnet-medium

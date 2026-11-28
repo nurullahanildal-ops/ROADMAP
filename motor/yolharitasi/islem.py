@@ -199,6 +199,9 @@ def bitti(ayar: Ayar, kimlik: str, kanit: str) -> dict[str, Any]:
         from .kos import canli_madde_kapandi
 
         canli_madde_kapandi(ayar, m.id)
+        from . import ara
+
+        ara.sil(ayar, m.id)  # MOT-KOS-52a: biten maddenin ara kaydı gereksiz
         commit = _elle_commit(ayar, m.id)
         return {"id": m.kod, "tur": turler, "dogrulama": len(komutlar), "ust": kapanan, "commit": commit, **sorun_sonuc}
 

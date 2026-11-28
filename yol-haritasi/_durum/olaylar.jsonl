@@ -3365,3 +3365,15 @@
 {"zaman": "2026-11-29T02:26:10+03:00", "olay": "bitti_reddi", "id": "yay-her-1n-2", "neden": "testler geçmemiş: 989/991"}
 {"zaman": "2026-11-29T02:26:23+03:00", "olay": "bitti", "id": "yay-her-1n-2", "kanit": "dosya: README.md; dosya: README.en.md; <repo-url> 0 geçiş (grep -c), 6 satır plugin.json repository adresi (https://github.com/nurullahanildal-ops/ROADMAP); 991 testten 989 geçti, 2 hata HEAD'de de kırık (yh kos onceki-test, K-0124 dosya adı), ruff temiz", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
 {"zaman": "2026-11-29T02:26:30+03:00", "olay": "kos_kaydet", "id": "yay-her-1n-2", "sonuc": "tamam", "ozet": "durum: bitti · Kurulum belgelerindeki boş depo adresi gerçek adresle dolduruldu; artık komut kopyalayan kurabilir. 2 test hatası işten önce de vardı.", "arac": 12, "token": 303907}
+{"zaman": "2026-11-29T02:26:30+03:00", "olay": "kos_commit", "id": "yay-her-1n-2", "sha": "0d24047", "dosya": 38, "onek": "yh kos"}
+{"zaman": "2026-11-29T02:26:30+03:00", "olay": "kos_sur_tur", "id": "yay-her-1n-2", "sonuc": "TAMAM"}
+{"zaman": "2026-11-29T02:26:30+03:00", "olay": "kos_sur_bitti", "neden": "DUR dur isteği (kişi döndü)"}
+{"zaman": "2026-11-29T02:26:32+03:00", "olay": "sorgu", "eylem": "tara", "toplam": 14, "tasan": 0, "sayim": {"A": 0, "B": 0, "C": 0, "D": 11, "E": 0, "F": 0, "G": 0, "H": 0, "I": 3}}
+{"zaman": "2026-11-29T02:33:56+03:00", "olay": "kos_devret", "pid": 52548, "azami": 100, "kip": "gece"}
+{"zaman": "2026-11-29T02:33:56+03:00", "olay": "kos_sur_basla", "kip": "gece"}
+{"zaman": "2026-11-29T02:33:56+03:00", "olay": "sorun", "sorun": "S-0039", "id": "yay-her-1n-3", "tur": "karar", "cozum_id": null, "neden": "YAY-HER-1n-3 Yazılan ad ve adres gizlilik denetimine takılmıyor mu, bakılır: bu alandaki işler senin onayınla yürür. Koşu bu işi şimdi yapsın mı; onaylıyor musun? (verilirse maddeye `onay:: kisi` yazılır)", "sinif": null}
+{"zaman": "2026-11-29T02:33:57+03:00", "olay": "kos_askiya", "maddeler": "YAY-HER-1n-3"}
+{"zaman": "2026-11-29T02:33:57+03:00", "olay": "basla", "id": "mot-kos-52a", "zorla": null, "oturum": null}
+{"zaman": "2026-11-29T02:33:57+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261129-023357", "sha": "574bb3df1e", "neden": "MOT-KOS-52a öncesi"}
+{"zaman": "2026-11-29T02:39:07+03:00", "olay": "bitti", "id": "mot-kos-52a", "kanit": "test 7/7 tests/test_ara.py (madde başına kayıt, tek sırada satırı, boyut sınırı, bitti ve kos kaydet TAMAM siler, döndü tutar); ruff temiz; dosya: motor/yolharitasi/ara.py", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-29T02:39:10+03:00", "olay": "kos_kaydet", "id": "mot-kos-52a", "sonuc": "tamam", "ozet": "durum: bitti · Bir işin ilerleme notu artık kendi küçük dosyasında duruyor. İş bitince not kendiliğinden siliniyor.", "arac": 15, "token": 467629}

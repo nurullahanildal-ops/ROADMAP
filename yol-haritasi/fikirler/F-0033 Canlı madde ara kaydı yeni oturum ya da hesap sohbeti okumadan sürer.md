@@ -8,7 +8,7 @@ boyut: M
 merdiven: 1
 dogrulandi: evet
 maddeler: mot-kos-52, mot-kos-52a, mot-kos-52b, mot-kos-52c
-ilerleme: 0/4
+ilerleme: 1/4
 ---
 # F-0033 Canlı madde ara kaydı: yeni oturum ya da hesap sohbeti okumadan sürer, madde bitince silinir
 

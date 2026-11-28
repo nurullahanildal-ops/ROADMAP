@@ -1458,6 +1458,10 @@ def kaydet(ayar: Ayar, kimlik: str, ozet: str = "", kullanim: dict[str, int] | N
         if m.kutu != "!":
             islem.sorun(ayar, m.id, f"yh kos: yazma sınırı aşıldı ({dis})", "engel", belirti=ozet)
         return _dur(f"{m.kod}: yazma sınırı aşıldı ({dis}), sorun açıldı (yh sorunlar)")
+    if durum in ("x", "-"):
+        from . import ara
+
+        ara.sil(ayar, m.id)  # MOT-KOS-52a: TAMAM kayıtta ara kayıt silinir (döndü / duraklat tutar)
     if durum == "x":
         olay.yaz(ayar.durum_dizini, "kos_kaydet", id=m.id, sonuc="tamam", ozet=ozet or None, **olcum)
         return f"TAMAM {m.kod} · kanıt: {str(m.deger('kanit') or '-')[:160]}"

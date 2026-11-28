@@ -83,48 +83,6 @@
       "madde": "mot-hrt-25"
     },
     {
-      "gecis": "I",
-      "onem": "ORTA",
-      "ozet": "K-0071 proje çapında ama deneme / ölçüm izi yok",
-      "kanit": "yol-haritasi/kararlar/K-0071 Obsidian token tasarrufu için gerekli değil (bilgiyi motor çekiyor).md:1",
-      "mercek": "motor"
-    },
-    {
-      "gecis": "D",
-      "onem": "DÜŞÜK",
-      "ozet": "MOT-HRT-16f amaca bağlanmıyor (kaynak:: yok)",
-      "kanit": "yol-haritasi/alanlar/Motor/Harita 7 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol.md:53",
-      "mercek": "motor"
-    },
-    {
-      "gecis": "D",
-      "onem": "DÜŞÜK",
-      "ozet": "MOT-HRT-25 amaca bağlanmıyor (kaynak:: yok)",
-      "kanit": "yol-haritasi/alanlar/Motor/Harita 8 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol.md:42",
-      "mercek": "motor"
-    },
-    {
-      "gecis": "D",
-      "onem": "DÜŞÜK",
-      "ozet": "MOT-HRT-26 amaca bağlanmıyor (kaynak:: yok)",
-      "kanit": "yol-haritasi/alanlar/Motor/Harita 8 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol.md:45",
-      "mercek": "motor"
-    },
-    {
-      "gecis": "D",
-      "onem": "DÜŞÜK",
-      "ozet": "MOT-SRG-2 amaca bağlanmıyor (kaynak:: yok)",
-      "kanit": "yol-haritasi/alanlar/Motor/Sorgu — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor.md:45",
-      "mercek": "motor"
-    },
-    {
-      "gecis": "D",
-      "onem": "DÜŞÜK",
-      "ozet": "MOT-SRG-3 amaca bağlanmıyor (kaynak:: yok)",
-      "kanit": "yol-haritasi/alanlar/Motor/Sorgu — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor.md:51",
-      "mercek": "motor"
-    },
-    {
       "mercek": "amac",
       "onem": "KRİTİK",
       "ozet": "Yarım proje koşusunu baştan sona tek komutla başlatan akış yok. `yh yarim` bir eylem istiyor, hepsini sırayla çalıştıran seçenek yok. Kos sürücüsü bu hattı süremiyor: adımlar haritada madde değil, kos.md ile kos.py'de 'yarim' geçmiyor. Kişi 10'dan fazla komutu elle doğru sırayla çalıştırmak zorunda.",
@@ -190,27 +148,127 @@
       "ozet": "Komutlar ikiz: /yh-kos ile /yh-gece yalnız --kip farklı; /yh-yapilanlar ile /yh-tumyapilanlar yalnız --tum. Kurulumun kendi komutu yok.",
       "kanit": "commands/yh-gece.md:10",
       "oneri": "`/yh-kos [gece|durum]`, `/yh-yapilanlar [tum]` birleştir; `/yh-kur` ekle, yarım proje görünce hattı başlatsın."
+    },
+    {
+      "gecis": "I",
+      "onem": "ORTA",
+      "ozet": "K-0020 proje çapında ama deneme / ölçüm izi yok",
+      "kanit": "yol-haritasi/kararlar/K-0020 Bu deponun kendi haritası nerede dursun.md:1",
+      "mercek": "motor"
+    },
+    {
+      "gecis": "I",
+      "onem": "ORTA",
+      "ozet": "K-0071 proje çapında ama deneme / ölçüm izi yok",
+      "kanit": "yol-haritasi/kararlar/K-0071 Obsidian token tasarrufu için gerekli değil (bilgiyi motor çekiyor).md:1",
+      "mercek": "motor"
+    },
+    {
+      "gecis": "I",
+      "onem": "ORTA",
+      "ozet": "K-0102 proje çapında ama deneme / ölçüm izi yok",
+      "kanit": "yol-haritasi/kararlar/K-0102 Yarım proje koşusunu baştan sona tek komutla başlatan akış yok.md:1",
+      "mercek": "motor"
+    },
+    {
+      "gecis": "D",
+      "onem": "DÜŞÜK",
+      "ozet": "MOT-BAS-28 amaca bağlanmıyor (kaynak:: yok)",
+      "kanit": "yol-haritasi/alanlar/Motor/Başlangıç hattı 5 — Fikirden soy ağacına kadar planı sırayla sorarak kurmak.md:54",
+      "mercek": "motor"
+    },
+    {
+      "gecis": "D",
+      "onem": "DÜŞÜK",
+      "ozet": "MOT-BAS-29 amaca bağlanmıyor (kaynak:: yok)",
+      "kanit": "yol-haritasi/alanlar/Motor/Başlangıç hattı 5 — Fikirden soy ağacına kadar planı sırayla sorarak kurmak.md:59",
+      "mercek": "motor"
+    },
+    {
+      "gecis": "D",
+      "onem": "DÜŞÜK",
+      "ozet": "MOT-HRT-25 amaca bağlanmıyor (kaynak:: yok)",
+      "kanit": "yol-haritasi/alanlar/Motor/Harita 8 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol.md:44",
+      "mercek": "motor"
+    },
+    {
+      "gecis": "D",
+      "onem": "DÜŞÜK",
+      "ozet": "MOT-HRT-26 amaca bağlanmıyor (kaynak:: yok)",
+      "kanit": "yol-haritasi/alanlar/Motor/Harita 8 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol.md:47",
+      "mercek": "motor"
+    },
+    {
+      "gecis": "D",
+      "onem": "DÜŞÜK",
+      "ozet": "MOT-KOS-40 amaca bağlanmıyor (kaynak:: yok)",
+      "kanit": "yol-haritasi/alanlar/Motor/Plan yürütücü 8 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma.md:21",
+      "mercek": "motor"
+    },
+    {
+      "gecis": "D",
+      "onem": "DÜŞÜK",
+      "ozet": "MOT-KOS-47 amaca bağlanmıyor (kaynak:: yok)",
+      "kanit": "yol-haritasi/alanlar/Motor/Plan yürütücü 9 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma.md:15",
+      "mercek": "motor"
+    },
+    {
+      "gecis": "D",
+      "onem": "DÜŞÜK",
+      "ozet": "MOT-KOS-50a amaca bağlanmıyor (kaynak:: yok)",
+      "kanit": "yol-haritasi/alanlar/Motor/Plan yürütücü 9 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma.md:21",
+      "mercek": "motor"
+    },
+    {
+      "gecis": "D",
+      "onem": "DÜŞÜK",
+      "ozet": "MOT-KOS-50c amaca bağlanmıyor (kaynak:: yok)",
+      "kanit": "yol-haritasi/alanlar/Motor/Plan yürütücü 9 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma.md:34",
+      "mercek": "motor"
+    },
+    {
+      "gecis": "D",
+      "onem": "DÜŞÜK",
+      "ozet": "MOT-KOS-51 amaca bağlanmıyor (kaynak:: yok)",
+      "kanit": "yol-haritasi/alanlar/Motor/Plan yürütücü — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma.md:92",
+      "mercek": "motor"
+    },
+    {
+      "gecis": "D",
+      "onem": "DÜŞÜK",
+      "ozet": "MOT-SRG-2 amaca bağlanmıyor (kaynak:: yok)",
+      "kanit": "yol-haritasi/alanlar/Motor/Sorgu — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor.md:45",
+      "mercek": "motor"
+    },
+    {
+      "gecis": "D",
+      "onem": "DÜŞÜK",
+      "ozet": "MOT-SRG-3 amaca bağlanmıyor (kaynak:: yok)",
+      "kanit": "yol-haritasi/alanlar/Motor/Sorgu — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor.md:51",
+      "mercek": "motor"
     }
   ],
   "motor": {
-    "zaman": "2026-11-28T14:00:36+03:00",
-    "toplam": 6,
+    "zaman": "2026-11-29T02:26:32+03:00",
+    "toplam": 14,
     "tasan": 0,
     "sayim": {
       "A": 0,
       "B": 0,
       "C": 0,
-      "D": 5,
+      "D": 11,
       "E": 0,
       "F": 0,
       "G": 0,
       "H": 0,
-      "I": 1
+      "I": 3
     }
   },
   "taban": {
-    "bitmis": 315,
-    "kilometre": []
+    "bitmis": 355,
+    "kilometre": [
+      "v0.1 Özel yetenek reposu"
+    ]
   },
   "sorular": [
     {
