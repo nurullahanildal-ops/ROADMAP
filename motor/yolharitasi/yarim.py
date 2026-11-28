@@ -52,6 +52,7 @@ SIRA: tuple[tuple[str, str, str], ...] = (
     ("MOT-SRG-1c", "yh sorgula paket --ajan --tur", "sorgu paketi"),
     ("MOT-BAS-26d", "yh sorgula bulgu --tur", "sorgu bulguları"),
     ("MOT-SRG-1e", "yh sorgula uygula --tur --dugum <ID>", "sorgu düzeltmesi"),
+    ("MOT-BAS-26e", "yh arac denetle --tur --dugum <ID>", "araç denetimi"),
     ("MOT-BAS-2e", "yh yarim bosluk --sor --tur --dugum <ID>", "boşluk"),
     ("MOT-BAS-2f", "yh yarim ayikla --uygula --tur --dugum <ID>", "ayıklama"),
     ("MOT-BAS-2g", "yh yarim sira --uygula --dugum <ID>", "yeni sıra"),

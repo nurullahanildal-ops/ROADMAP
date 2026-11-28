@@ -1,14 +1,15 @@
 """Yarım hat zincir kaydı (MOT-BAS-26a): her adım girdi, çıktı ve özetini `_durum/yarim.json`a yazar, sonraki oradan okur.
 
-Kayıt `{"adimlar": {kod: {girdi, cikti, ozet, imza, zaman, bayat}}}`. Bir adım DEĞİŞEN çıktıyla yeniden yazılırsa (imza
-farklı) kanonik sırada ondan sonraki kayıtlı adımlar `bayat` olur; `siradaki` ilk eksik ya da bayat adımı verir, yani
-bayat adım yeniden sıraya girer. Amaç değişince mimari, boşluk ve yeni sıra da böyle bayatlar.
+Kayıt `{"adimlar": {kod: {girdi, cikti, ozet, imza, zaman, basla, oturum, bayat}}}`. Bir adım DEĞİŞEN çıktıyla yeniden
+yazılırsa (imza farklı) kanonik sırada ondan sonraki kayıtlı adımlar `bayat` olur; `siradaki` ilk eksik ya da bayat adımı
+verir, yani bayat adım yeniden sıraya girer. Amaç değişince mimari, boşluk ve yeni sıra da böyle bayatlar.
 """
 
 from __future__ import annotations
 
 import hashlib
 import json
+import os
 import time
 from pathlib import Path
 from typing import Any
@@ -16,6 +17,7 @@ from typing import Any
 from .ayar import Ayar
 
 DOSYA = "yarim.json"
+SURE_BASI = time.time()  # bu komutun başlangıcı: adımın token penceresi buradan açılır (MOT-BAS-26f)
 OZET_SINIR = 400
 ESLEME = {  # `yh yarim <eylem>` -> SIRA kodu (agac: eylem verilmezse)
     "amac": "MOT-BAS-2b",
@@ -36,7 +38,7 @@ SORGU = {  # `yh sorgula <eylem> --tur` -> SIRA kodu (MOT-BAS-26d)
     "bulgu": "MOT-BAS-26d",
     "uygula": "MOT-SRG-1e",
 }
-KONU_ADIM = {"sorgu": SORGU["uygula"]}  # onay turu konusu -> cevabı uygulanınca yeniden yazılan adım
+KONU_ADIM = {"sorgu": SORGU["uygula"], "arac": "MOT-BAS-26e"}  # onay turu konusu -> cevabı uygulanınca yeniden yazılan adım
 
 
 def adim_kodu(konu: str) -> str:
@@ -78,9 +80,12 @@ def yaz(ayar: Ayar, v: dict[str, Any]) -> None:
     gecici.replace(p)
 
 
-def kaydet(ayar: Ayar, kod: str, girdi: str, cikti: str, ozet: str = "", bekliyor: bool = False) -> list[str]:
+def kaydet(
+    ayar: Ayar, kod: str, girdi: str, cikti: str, ozet: str = "", bekliyor: bool = False, basla: float | None = None
+) -> list[str]:
     """Adımı yazar. Çıktı öncekinden farklıysa sonraki kayıtlı adımlar bayatlar; bayatlayanların kodlarını döndürür.
-    `bekliyor`: adımın kişi sorusu onay turuna ertelendi (MOT-BAS-26c); cevap uygulanınca yeniden yazılır, işaret düşer."""
+    `bekliyor`: adımın kişi sorusu onay turuna ertelendi (MOT-BAS-26c); cevap uygulanınca yeniden yazılır, işaret düşer.
+    `basla` (yoksa komutun başlangıcı) ve Claude Code oturumu da yazılır: bitiş kartı harcanan tokenı buradan ölçer."""
     kodlar = _kodlar()
     if kod not in kodlar:
         raise ValueError(f"bilinmeyen yarım adım: {kod}")
@@ -101,6 +106,8 @@ def kaydet(ayar: Ayar, kod: str, girdi: str, cikti: str, ozet: str = "", bekliyo
         "ozet": (ozet or cikti.strip().splitlines()[0] if cikti.strip() else ozet)[:OZET_SINIR],
         "imza": imza,
         "zaman": int(time.time()),
+        "basla": int(SURE_BASI if basla is None else basla),
+        **({"oturum": sid} if (sid := os.environ.get("CLAUDE_CODE_SESSION_ID", "")) else {}),
         "bayat": False,
         **({"onay": "bekliyor"} if bekliyor else {}),
     }

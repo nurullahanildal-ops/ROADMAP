@@ -27,3 +27,96 @@ kod: MOT-HRT
     - efor:: sonnet-medium
     - sade:: Kokpit panelleri taşınır, boyutlanır, gizlenip yeniden açılır
     - kanit:: test 909/909 · ruff temiz · mypy temiz · tests/test_harita_metro_panel.py PanelTesti 3/3 + TarayiciTesti (gizle / aç, sürükle, boyut, yeniden yüklemede düzen kalır, yatay kaydırma 0)
+- [x] **30** Canlı Buradasın: metro haritada koşunun maddesi [id:: mot-hrt-30] ^mot-hrt-30
+  - kaynak:: [[F-0023 Canlı Buradasın metro haritada koşunun maddesi]]
+  - efor:: sonnet-medium
+  - [x] **30a** kokpit.js: tek buradaKod(v, canliD) yardımcısı; canlıysa canlı madde, değilse pano.simdi; metro, yol, hat aynı kaynağı kullanır (kokpit testi) [id:: mot-hrt-30a] ^mot-hrt-30a
+    - kaynak:: [[F-0023 Canlı Buradasın metro haritada koşunun maddesi]]
+    - efor:: sonnet-medium
+    - kanit:: test 933/933 OK (py -3.12 unittest discover); ruff temiz; yeni BuradaKaynakTest: buradaKod + yol/metro/hat/ağaç canlı madde
+  - [x] **30b** harita.html: canlidurum gelince görünüm yeniden çizilir, seçim korunur; metro varsayılan açılışı canlı dala iner (kokpit testi) [id:: mot-hrt-30b] ^mot-hrt-30b
+    - kaynak:: [[F-0023 Canlı Buradasın metro haritada koşunun maddesi]]
+    - efor:: sonnet-medium
+    - kanit:: test 934/934 (1 süre-sınırı oynaklığı test_2000_madde, tek başına geçer); ruff temiz; BuradaKaynakTest.test_metro_varsayilan_canli_dala_iner yeni; harita.html canlidurum buradaKod değişince yolCiz
+- [x] **31** Canlı koşu kartında Durdur düğmesi [id:: mot-hrt-31] ^mot-hrt-31
+  - kaynak:: [[F-0024 Canlı koşu kartında Durdur düğmesi]]
+  - efor:: sonnet-medium
+  - [x] **31a** Motor: yh kos dur --kisi gece kipinde de durdurur; sürücü işarete yalnız madde arasında bakar, eldeki madde kesilmez (test) [id:: mot-hrt-31a] ^mot-hrt-31a
+    - kaynak:: [[F-0024 Canlı koşu kartında Durdur düğmesi]]
+    - efor:: sonnet-medium
+    - kanit:: test 937/937; ruff temiz; dosya: tests/test_kos_dur_gece_uctan_uca.py
+  - [x] **31b** Eklenti ve kokpit: canlı bantta Durdur düğmesi, Durduruluyor durumu, mesaj kos dur --kisi çalıştırır (kokpit testi) [id:: mot-hrt-31b] ^mot-hrt-31b
+    - kaynak:: [[F-0024 Canlı koşu kartında Durdur düğmesi]]
+    - efor:: sonnet-medium
+    - kanit:: test 942/942 (ilk koşuda 1 oynak hata, ikinci koşu temiz); ruff temiz; dosya: tests/test_harita_durdur.py
+- [x] **19b-1** Bağ çözücü: [[ad]], [[ad#bölüm]], [[ad|takma]] dosya adıyla yola çözülür; çözülmeyen işaretlenir (test) [id:: mot-hrt-19b-1] ^mot-hrt-19b-1
+  - ust:: mot-hrt-19b
+  - kabul:: extension.js bağ çözücü üç biçimi dosya adından not yoluna çözer, bölüm ve takma adı ayırır, bulunamayanı çözülmedi diye döner; node sınaması geçer
+  - boyut:: S
+  - efor:: sonnet-medium
+  - dosyalar:: eklenti/yh-harita/extension.js,tests/test_eklenti_bag.py
+  - sade:: Nottaki çift köşeli bağın hangi dosyaya gittiğini bulan parça.
+  - kanit:: test 5/5 tests.test_eklenti_bag tests.test_eklenti_not; node --check temiz; dosya: eklenti/yh-harita/extension.js, tests/test_eklenti_bag.py
+- [x] **19b-2** Okuyucuda bağ çizimi: tıklayınca panelde açılır, bölüme kayar, çözülmeyen soluk (test) [id:: mot-hrt-19b-2] [dependsOn:: mot-hrt-19b-1] ^mot-hrt-19b-2
+  - ust:: mot-hrt-19b
+  - kabul:: kokpit.js mdCiz bağı tıklanır öğe yapar; tıklayınca not isteği gider; #bölüm başlığa kayar; çözülmeyen bağ soluk sınıfı alır; test geçer
+  - boyut:: S
+  - efor:: sonnet-medium
+  - dosyalar:: harita/kokpit.js,tests/test_harita_bag_cizim.py
+  - sade:: Notta bağa tıklayınca ilgili not panelde açılır; bulunamayan bağ soluk görünür.
+  - kanit:: test 40/40 (test_harita_bag_cizim 6 yeni + okuyucu/kokpit); dosya: harita/kokpit.js, tests/test_harita_bag_cizim.py
+- [ ] **19b-3** Okuyucu Geri / İleri: gezinti geçmişi, düğmeler, uçlarda kapalı (test) [id:: mot-hrt-19b-3] [dependsOn:: mot-hrt-19b-2] ^mot-hrt-19b-3
+  - ust:: mot-hrt-19b
+  - kabul:: okuyucuda gezinti yığını; bağla açınca ileri yığını silinir; Geri / İleri düğmesi uçta devre dışı; test geçer
+  - boyut:: S
+  - efor:: sonnet-medium
+  - dosyalar:: harita/kokpit.js,harita/harita.html
+  - sade:: Okuyucuda önceki ve sonraki nota dönen Geri ve İleri düğmeleri.
+- [ ] **33** Motor komutları: commit, birleştir, push, depo aç [id:: mot-hrt-33] ^mot-hrt-33
+  - kaynak:: [[F-0026 Kokpitte Commit et, Ana dala birleştir, Push et]]
+  - sade:: Kaydetme, birleştirme ve gönderme işleri yh komutu olur.
+  - efor:: sonnet-medium
+  - [ ] **33a** Commit önerisi: madde başına grup ve mesaj, sahipsiz grup, gizli dosya engeli; salt okuma [id:: mot-hrt-33a] ^mot-hrt-33a
+    - kaynak:: [[F-0026 Kokpitte Commit et, Ana dala birleştir, Push et]]
+    - sade:: Neyin hangi işle kaydedileceği önce gösterilir; gizli dosya listeye girmez.
+    - efor:: sonnet-medium
+  - [ ] **33b** Commit uygula: madde başına commit, sahipsiz dosya yalnız kişi derse [id:: mot-hrt-33b] ^mot-hrt-33b
+    - kaynak:: [[F-0026 Kokpitte Commit et, Ana dala birleştir, Push et]]
+    - sade:: Onaylanınca her iş kendi kaydı olur; hiçbir işe ait olmayan dosya sorulur.
+    - efor:: opus-high
+  - [ ] **33c** Birleştir: çakışmayı dokunmadan sına, arşiv etiketi, ana dala birleştir; çakışmada geri al ve anlat [id:: mot-hrt-33c] ^mot-hrt-33c
+    - kaynak:: [[F-0026 Kokpitte Commit et, Ana dala birleştir, Push et]]
+    - sade:: Gece dalı ana dala katılır; çakışma olursa hiçbir şey bozulmadan geri alınır.
+    - efor:: opus-high
+  - [ ] **33d** Push: uzak depo ve önde commit sayısı; birleşmemiş gece dalında kapalı; force yok [id:: mot-hrt-33d] ^mot-hrt-33d
+    - kaynak:: [[F-0026 Kokpitte Commit et, Ana dala birleştir, Push et]]
+    - sade:: Ana dal uzak depoya gönderilir; zorla gönderme hiç yapılmaz.
+    - efor:: opus-high
+  - [ ] **33e** Özel depo aç: gh ile gizli depo ve uzak bağlantı; gh yoksa Türkçe adımlar [id:: mot-hrt-33e] ^mot-hrt-33e
+    - kaynak:: [[F-0026 Kokpitte Commit et, Ana dala birleştir, Push et]]
+    - sade:: Uzak depo yoksa tek tıkla GitHub'da gizli depo açılır.
+    - efor:: opus-high
+- [ ] **34** Eklenti ve kokpit düğmeleri [id:: mot-hrt-34] ^mot-hrt-34
+  - kaynak:: [[F-0026 Kokpitte Commit et, Ana dala birleştir, Push et]]
+  - sade:: Kokpitte dört düğme olur, her biri önce onay penceresi açar.
+  - efor:: sonnet-medium
+  - [ ] **34a** Kokpit koşu sonu panelinde dört düğme; kapalıysa nedeni yazılı [id:: mot-hrt-34a] [dependsOn:: mot-kos-49a] ^mot-hrt-34a
+    - kaynak:: [[F-0026 Kokpitte Commit et, Ana dala birleştir, Push et]]
+    - sade:: Düğme basılamıyorsa nedeni Türkçe yazar.
+    - efor:: sonnet-medium
+  - [ ] **34b** Eklentide dört yeni mesaj, onay penceresi ve argüman doğrulama [id:: mot-hrt-34b] ^mot-hrt-34b
+    - kaynak:: [[F-0026 Kokpitte Commit et, Ana dala birleştir, Push et]]
+    - sade:: Düğmeye basınca ne olacağı sorulur, onaysız hiçbir şey yapılmaz.
+    - efor:: opus-high
+  - [ ] **34c** Testler: geçici depo ve yerel uzak depo, eklenti komut kurucuları, kokpit [id:: mot-hrt-34c] ^mot-hrt-34c
+    - kaynak:: [[F-0026 Kokpitte Commit et, Ana dala birleştir, Push et]]
+    - sade:: Dört işlem geçici depoda uçtan uca denenir.
+    - efor:: sonnet-medium
+- [ ] **35** Belge: kişi düğmesi kişinin onayıdır [id:: mot-hrt-35] ^mot-hrt-35
+  - kaynak:: [[F-0026 Kokpitte Commit et, Ana dala birleştir, Push et]]
+  - sade:: Düğmenin kişi onayı sayıldığı belgelere yazılır.
+  - efor:: sonnet-low
+  - [ ] **35a** Tasarım belgesi onay ve koşu bölümleri ile koşu başvurusu notu [id:: mot-hrt-35a] ^mot-hrt-35a
+    - kaynak:: [[F-0026 Kokpitte Commit et, Ana dala birleştir, Push et]]
+    - sade:: Kokpit düğmesinin kişinin onayı sayıldığı ve sınırları belgeye yazılır.
+    - efor:: sonnet-low

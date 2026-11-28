@@ -157,7 +157,7 @@ details.hat>summary{list-style:none;display:flex;flex-wrap:wrap;gap:8px 12px;ali
     var e = document.getElementById("yol"); if (!e) return;
     var klasik = !!ds.klasik;
     e.innerHTML = '<div class="mod"><button type="button" class="modsec" data-klasik="' + (klasik ? "0" : "1") + '">' + (klasik ? "Metro görünümü" : "Klasik liste") + "</button></div>" +
-      (klasik || !window.metroAgacHtml ? window.metroHtml(son, suz) : window.metroAgacHtml(son, suz, ds.metro, { disari: ayrintiGorunur() }));
+      (klasik || !window.metroAgacHtml ? window.metroHtml(son, suz, canliD) : window.metroAgacHtml(son, suz, ds.metro, { disari: ayrintiGorunur() }, canliD));
     var md = (ds.metro || {}).madde, ay = document.getElementById("ayrinti");
     if (!klasik && md && ayrintiGorunur() && ay && window.maddeAciklamaHtml) ay.innerHTML = window.maddeAciklamaHtml(son, md);
     isaretle();
@@ -316,7 +316,10 @@ details.hat>summary{list-style:none;display:flex;flex-wrap:wrap;gap:8px 12px;ali
       if (cs.ok) kartDusur(cs.kod);
       return;
     }
-    if (d.canlidurum !== undefined) { canliD = d.canlidurum; bantCiz(); }
+    if (d.canlidurum !== undefined) { // canlı madde değişince metro/yol yeniden çizilir (Buradasın taşınır); ds.metro seçimi korunur
+      var eskiB = window.buradaKod ? window.buradaKod(son || {}, canliD) : ""; canliD = d.canlidurum; bantCiz();
+      if (son && window.buradaKod && window.buradaKod(son, canliD) !== eskiB) yolCiz();
+    }
     if (d.arasonuc) { document.getElementById("arasonuc").innerHTML = window.araSonucHtml(d.arasonuc); return; }
     if (d.canlimd) { if (canliAcik) document.getElementById("okuyucu").innerHTML = window.okuyucuHtml(d.canlimd); return; } // CANLI.md izlenir: çekmece açıksa canlı yenilenir
     if (d.notsonuc) { canliAcik = false; document.getElementById("okuyucu").innerHTML = window.okuyucuHtml(d.notsonuc); return; }
@@ -410,6 +413,11 @@ details.hat>summary{list-style:none;display:flex;flex-wrap:wrap;gap:8px 12px;ali
       if (dsp) dsp.textContent = "gönderiliyor…";
       if (vs) vs.postMessage({ cevap: { tur: cv.getAttribute("data-tur"), kod: kd, yanit: yanit, soz: soz } });
       else if (dsp) dsp.textContent = "yalnız VS Code panelinde cevaplanır";
+      return;
+    }
+    if (t.classList.contains("durdur")) { // canlı bant: eldeki madde bitince koşu durur (MOT-HRT-31b)
+      t.disabled = true; t.textContent = "Durduruluyor…";
+      if (vs) vs.postMessage({ dur: true });
       return;
     }
     if (t.classList.contains("eylem")) { // Sürdür / İncele: eklenti terminalde açar

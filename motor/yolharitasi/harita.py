@@ -21,6 +21,7 @@ class Sorun:
     etiket: str
     cozum: str
     baslik: str
+    sinif: str = ""
 
 
 def not_sirasi(yol: Path) -> tuple[str, str, int]:
@@ -74,6 +75,7 @@ class Harita:
                     etiket=sn.on_str("etiket"),
                     cozum=sn.on_str("cozum").lower(),
                     baslik=sn.baslik.removeprefix(sid).strip(),
+                    sinif=sn.on_str("sinif"),
                 )
         return h
 

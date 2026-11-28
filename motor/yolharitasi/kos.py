@@ -455,15 +455,20 @@ def bol_nedeni(ayar: Ayar, m: Madde) -> str | None:
     if not m.yaprak or m.kutu not in (" ", "/"):
         return None
     neden = "boyut L" if m.deger("boyut") == "L" else None
+    bolundu = teshis = False  # teşhis "büyük" (MOT-KOS-43) önceki bölme denemesine rağmen bir bölme daha açar
     for k in olay.oku(ayar.durum_dizini):
         if k.get("id") != m.id:
             continue
         if k.get("olay") == "kos_bol":
-            return None
+            bolundu = True
+        elif k.get("olay") == "kos_teshis" and k.get("sinif") == "buyuk":
+            bolundu, teshis = False, True
         a = k.get("arac")
         if neden is None and k.get("olay") in ("kos_kaydet", "kos_deneme") and isinstance(a, int) and a > ARAC_SINIRI:
             neden = f"önceki ölçüm {a} araç çağrısı > {ARAC_SINIRI}"
-    return neden
+    if bolundu:
+        return None
+    return "teşhis: büyük" if teshis else neden
 
 
 def bol_paketi(ayar: Ayar, h: Harita, m: Madde, neden: str, oturum: str = "") -> str:
@@ -488,6 +493,103 @@ def bol_paketi(ayar: Ayar, h: Harita, m: Madde, neden: str, oturum: str = "") ->
         " kaydı sürücü ya da yönetici yapar; ana madde alt maddelerle kapanır)",
     ]
     return "\n".join(st)
+
+
+TESHIS_SINIFLARI = {"kapi": "kapı", "bagimlilik": "bağımlılık", "buyuk": "büyük", "dis": "dış", "hata": "hata"}
+_TR_ASCII = str.maketrans("ıİğĞüÜşŞöÖçÇ", "iigguussoocc")
+_TESHIS_DESENI = re.compile(r"(?:teşhis|teshis|TEŞHİS|TEŞHIS|Teşhis)\s*:\s*(.+)", re.IGNORECASE)
+
+
+def _deneme_ozetleri(ayar: Ayar, kimlik: str) -> list[str]:
+    """Son sorun kapanışından beri `kos_deneme` özetleri (teşhis paketi + sorun belirtisi)."""
+    from . import olay
+
+    ozet: list[str] = []
+    for k in olay.oku(ayar.durum_dizini):
+        if k.get("id") != kimlik:
+            continue
+        if k.get("olay") == "sorun_kapandi":
+            ozet = []
+        elif k.get("olay") == "kos_deneme":
+            ozet.append(" ".join(str(k.get("ozet") or "-").split())[:200])
+    return ozet
+
+
+def teshis_durumu(ayar: Ayar, kimlik: str) -> tuple[str, bool]:
+    """Teşhis turu durumu (MOT-KOS-43): "" (bu sorun döngüsünde verilmedi), `bekliyor` (paket verildi, sonuç yok),
+    `yapildi`. İkinci değer: son kayıt teşhis sonucu mu (işçi + sürücü çift kaydı yeniden işlenmez)."""
+    from . import olay
+
+    durum, son = "", False
+    for k in olay.oku(ayar.durum_dizini):
+        if k.get("id") != kimlik:
+            continue
+        o = k.get("olay")
+        if o == "sorun_kapandi":
+            durum, son = "", False
+        elif o == "kos_teshis_paket":
+            durum, son = "bekliyor", False
+        elif o == "kos_teshis":
+            durum, son = "yapildi", True
+        elif o in ("kos_kaydet", "kos_deneme", "kos_bol", "basla"):
+            son = False
+    return durum, son
+
+
+def teshis_ayikla(metin: str) -> dict[str, str] | None:
+    """İşçinin teşhis satırı: `teşhis: <sınıf> · neden: … [· bagla: <ID>] [· bekle: …] [· soru: … · secenek: A | B ·
+    oneri: A]`. Sınıf tanınmazsa None."""
+    bul = _TESHIS_DESENI.search(metin)
+    if not bul:
+        return None
+    parca = [x.strip() for x in re.split(r"\s+·\s+|\s+\|\|\s+", bul.group(1)) if x.strip()]
+    if not parca:
+        return None
+    sinif = parca[0].translate(_TR_ASCII).lower().strip(" .`'\"")
+    sinif = "kapi" if sinif in ("kisi", "kapi") else sinif
+    if sinif not in TESHIS_SINIFLARI:
+        return None
+    t = {"sinif": sinif}
+    for x in parca[1:]:
+        ad, _, deger = x.partition(":")
+        ad = ad.strip().translate(_TR_ASCII).lower()
+        if deger.strip() and ad in ("neden", "bagla", "bekle", "soru", "secenek", "oneri"):
+            t[ad] = deger.strip().strip("`")
+    t.setdefault("neden", "")
+    return t
+
+
+def teshis_paketi(ayar: Ayar, h: Harita, m: Madde, oturum: str = "") -> str:
+    """Teşhis paketi (MOT-KOS-43): iki deneme kapanmadı; alt ajan kod yazmaz, nedeni bulur, tek satır sınıf döner."""
+    model, efor, _ = _tekrar_kademe(ayar, h, m)
+    n = denemeler(ayar, m.id)
+    st = [
+        f"PAKET {m.kod}",
+        f"model: {model} · efor: {efor} (teşhis: {n} deneme kapanmadı)",
+        yurut_satiri(model, efor, oturum),
+        f"görev: TEŞHİS {m.kod} ({m.baslik[:160]}). Maddeyi YAPMA, kod / dosya yazma; yalnız neden kapanmadığını bul.",
+        f"yer: {h.yol_adi(m)} · not: {m.alan.yol.relative_to(ayar.kok).as_posix()}#^{m.blok or m.id}",
+        kok_satiri(ayar),
+    ]
+    for ad in ("kabul", "dosyalar", "dogrulama", "boyut"):
+        for v in m.alanlar.get(ad, []):
+            st.append(f"{ad}: {v}")
+    st += [f"deneme {i}: {o}" for i, o in enumerate(_deneme_ozetleri(ayar, m.id), 1)]
+    tarif = ayar.ham.get("tarif", {})
+    if tarif:
+        st.append("komutlar: " + " · ".join(f"{k}: {v}" for k, v in tarif.items()))
+    st += [
+        "okuma: yh goster <ID>, maddenin dosyaları (grep -n, sed), test çıktısı (-q | tail -20); yazma yok",
+        "sınıflar: kapı = kişinin onayı / kararı / eli gerekir (kişi yalnız bu sınıfta sorulur) · bağımlılık = önce başka"
+        " açık madde bitmeli (bagla: <ID>) · büyük = tek oturuma sığmıyor, bölünmeli · dış = dışarıdan bir şey bekleniyor"
+        " (ağ, araç, hesap, başka depo; bekle: <ne>) · hata = kodda / testte hata ya da eksik; ayrı çözüm maddesi gerekir",
+        "kapanış: sözleşmenin `durum:` satırı yerine TEK satır `teşhis: <kapı|bağımlılık|büyük|dış|hata> · neden: <düz cümle>"
+        " [· bagla: <ID>] [· bekle: <ne>] [· soru: <kişiye soru> · secenek: <A> | <B> · oneri: <A>]`; yh bitti / yh kos"
+        " kaydet / yh sor / yh ekle YOK: kaydı sürücü ya da yönetici yapar, sınıfın işlemini motor",
+    ]
+    metin = "\n".join(st)
+    b = metin.encode("utf-8")
+    return metin if len(b) <= PAKET_SINIRI else b[: PAKET_SINIRI - 4].decode("utf-8", errors="ignore") + " …"
 
 
 def _baslatici() -> str:
@@ -977,7 +1079,17 @@ def sonraki(
     if neden:
         return _dur(f"{m.kod}: {neden}")
     if denemeler(ayar, m.id) >= DENEME_SINIRI:
-        return _dur(f"{m.kod}: {DENEME_SINIRI} deneme kapanmadı (yh sorunlar)")
+        tdurum, _ = teshis_durumu(ayar, m.id)
+        if tdurum == "yapildi":
+            return _dur(f"{m.kod}: {DENEME_SINIRI} deneme kapanmadı (yh sorunlar)")
+        if not tdurum:  # MOT-KOS-43: DUR yerine teşhis turu; aynı paketin yinelenmesi yeni olay yazmaz
+            from . import olay
+
+            olay.yaz(ayar.durum_dizini, "kos_teshis_paket", id=m.id)
+            _teshis_tabani_al(ayar, m.id)
+        model, efor, _ = _tekrar_kademe(ayar, h, m)
+        canli_madde(ayar, m, model, efor, "bu sohbet" if oturum and oturum.lower() == model else "alt ajan", saat)
+        return teshis_paketi(ayar, h, m, oturum)
     if nedeni := bol_nedeni(ayar, m):  # büyük yaprak önce bölünür; alt ajan yalnız alt madde yazar
         from . import olay
 
@@ -1181,9 +1293,128 @@ def _bolme_sonucu(ayar: Ayar, h: Harita, m: Madde, ozet: str, olcum: dict[str, o
     return f"BÖLÜNDÜ {m.kod} · alt maddeler: {cocuklar or '-'}"
 
 
+def _teshis_anahtari(kimlik: str) -> str:
+    return f"{kimlik}#teshis"
+
+
+def _teshis_tabani_al(ayar: Ayar, kimlik: str) -> None:
+    """Teşhis turunun kendi tabanı: tur boyunca değişen dosya = işçi yazdı (teşhis kod yazmaz)."""
+    a = _anlik(ayar)
+    if a is None:
+        return
+    v = _taban_oku(ayar)
+    v[_teshis_anahtari(kimlik)] = a
+    _taban_yaz(ayar, v)
+
+
+def _teshis_degisenleri(ayar: Ayar, kimlik: str) -> list[str]:
+    """Teşhis tabanından beri değişen dosyalar (harita klasörü ve editör / durum dosyaları hariç); taban silinir."""
+    v = _taban_oku(ayar)
+    taban = v.pop(_teshis_anahtari(kimlik), None)
+    if taban is None:
+        return []
+    _taban_yaz(ayar, v)
+    simdi = _anlik(ayar)
+    if simdi is None:
+        return []
+    harita = _harita_goreli(ayar)
+    return [
+        yol
+        for yol, oz in sorted(simdi.items())
+        if taban.get(yol) != oz and not yol.startswith(harita) and not any(s in f"/{yol}" for s in DENETIM_DISI)
+    ]
+
+
+def _bagla_hedefi(h: Harita, m: Madde, deger: str) -> Madde | None:
+    """Teşhisin `bagla:` maddesi: var, açık, maddenin kendisi / soyu değil, döngü kurmaz. Uygun değilse None."""
+    kimlik = deger.split()[0].strip("`.,;") if deger.split() else ""
+    d = h.maddeler.get(kimlik.lower())
+    if d is None or d is m or h.etkin(d) in BITMIS or d in h.atalar(m) or m in h.atalar(d):
+        return None
+    kenar = h.kenarlar()
+    gorulen, yigin = {d.id}, [d.id]
+    while yigin:
+        x = yigin.pop()
+        if x == m.id:
+            return None
+        for y in kenar.get(x, []):
+            if y not in gorulen:
+                gorulen.add(y)
+                yigin.append(y)
+    return d
+
+
+def _teshis_sonucu(ayar: Ayar, h: Harita, m: Madde, ozet: str, olcum: dict[str, object]) -> str:
+    """Teşhis turunun sonucu (MOT-KOS-43): sınıf sorun kaydına yazılır, işlem motorca: kapı = kişiye soru ([?]),
+    bağımlılık = bagla (çözüm o madde), büyük = bölmeye alınır, dış = dış bekleme, hata = P0 çözüm maddesi. Tanınmazsa
+    ya da işçi dosya yazdıysa eski yol: engel sorunu + DUR."""
+    from . import islem, olay
+    from .suzgec import kapi_sorusu, soru_alanlari_yaz
+
+    degisen = _teshis_degisenleri(ayar, m.id)
+    v = _taban_oku(ayar)
+    if v.pop(m.id, None) is not None:  # sonraki deneme taze tabanla başlar (çözüm maddesi araya girer)
+        _taban_yaz(ayar, v)
+    tek = " ".join(ozet.split())
+    t = teshis_ayikla(tek)
+    n = denemeler(ayar, m.id)
+    gecmis = " | ".join(_deneme_ozetleri(ayar, m.id))[:300]
+
+    def yaz(sinif: str | None, sonuc: str, **ek: object) -> None:
+        olay.yaz(ayar.durum_dizini, "kos_teshis", id=m.id, sinif=sinif, sonuc=sonuc, ozet=tek[:300] or None, **ek, **olcum)
+
+    engel = f"teşhis turu dosya yazdı ({', '.join(degisen[:5])})" if degisen else "" if t else "teşhis satırı tanınmadı"
+    if engel:
+        if m.kutu != "!":
+            islem.sorun(
+                ayar, m.id, f"yh kos: {n} deneme kapanmadı", "engel", belirti=f"{engel}. {tek[:200]} · denemeler: {gecmis}"
+            )
+        yaz(None, engel)
+        return _dur(f"{m.kod}: {n} deneme kapanmadı, {engel}; sorun açıldı (yh sorunlar)")
+    assert t is not None
+    sinif, neden = t["sinif"], t["neden"] or "neden yazılmadı"
+    hedef = _bagla_hedefi(h, m, t.get("bagla", "")) if sinif == "bagimlilik" else None
+    not_ = ""
+    if (sinif == "bagimlilik" and hedef is None) or (sinif == "buyuk" and not m.yaprak):
+        not_ = " (bağlanacak uygun açık madde yok)" if sinif == "bagimlilik" else " (yaprak değil)"
+        sinif = "hata"  # işlem kurulamadı: çözüm maddesi her durumda bir yol açar
+    ad = TESHIS_SINIFLARI[sinif]
+    baslik = f"yh kos teşhis ({ad}): {neden}"[:120]
+    belirti = f"teşhis: {ad}{not_} · {neden} · denemeler: {gecmis}"[:600]
+    if sinif == "kapi":
+        varsayilan, secenek, oneri = kapi_sorusu(m, f"kapı: kişi ({neden[:60]})")
+        soru = t.get("soru") or varsayilan
+        if t.get("secenek"):
+            secenek = [x.strip() for x in t["secenek"].split("|") if x.strip()][:3] or secenek
+            oneri = t.get("oneri") or secenek[0]
+        r = islem.sorun(ayar, m.id, soru, "karar", belirti=belirti, sinif=sinif)
+        soru_alanlari_yaz(ayar, m.id, "", secenek, oneri)
+        yaz(sinif, "kisi", sorun=r["sorun"])
+        return _dur(f"kişi: {m.kod} teşhis: kapı · {neden[:80]} (yh sor bekleyen_sorular)")
+    if sinif == "bagimlilik":
+        assert hedef is not None
+        r = islem.sorun(ayar, m.id, baslik, "engel", cozum=hedef.id, belirti=belirti, sinif=sinif)
+        yaz(sinif, "bagla", sorun=r["sorun"], bagla=hedef.id)
+        return f"TEŞHİS {m.kod} bağımlılık: önce {hedef.kod} (sorun {r['sorun']}) · zincir sürer"
+    if sinif == "buyuk":
+        r = islem.sorun(ayar, m.id, baslik, "engel", belirti=belirti, sinif=sinif)
+        islem.kapat(ayar, r["sorun"], not_="teşhis: büyük, madde bölmeye alındı")
+        yaz(sinif, "bol", sorun=r["sorun"])
+        return f"TEŞHİS {m.kod} büyük: bölmeye alındı (sorun {r['sorun']}) · sonraki paket bölme"
+    if sinif == "dis":
+        bekle = t.get("bekle") or neden
+        r = islem.sorun(ayar, m.id, baslik, "dis", belirti=belirti, bekle=bekle[:120], sinif=sinif)
+        yaz(sinif, "dis", sorun=r["sorun"])
+        return f"TEŞHİS {m.kod} dış: bekliyor ({bekle[:80]}) · sorun {r['sorun']} · zincir sürer"
+    r = islem.sorun(ayar, m.id, baslik, "engel", cozum="yeni", belirti=belirti, sinif="hata")
+    yaz("hata", "cozum", sorun=r["sorun"], cozum=r.get("cozum"))
+    return f"TEŞHİS {m.kod} hata: çözüm maddesi {r.get('cozum')} (P0, sorun {r['sorun']}){not_} · zincir sürer"
+
+
 def kaydet(ayar: Ayar, kimlik: str, ozet: str = "", kullanim: dict[str, int] | None = None) -> str:
-    """Alt ajanın işini doğrular: madde kanıtla kapandıysa TAMAM. Değilse deneme sayılır; ikinci başarısızlıkta engel sorunu
-    açılır (efor sonraki denemede +1, `devir.efor_sec`) ve DUR. Soru açıldıysa ([?]) DUR."""
+    """Alt ajanın işini doğrular: madde kanıtla kapandıysa TAMAM. Değilse deneme sayılır (efor sonraki denemede +1,
+    `devir.efor_sec`); ikinci başarısızlıkta TEŞHİS: sonraki paket teşhis turu, sonucu `_teshis_sonucu` işler (MOT-KOS-43).
+    Teşhis bu sorun döngüsünde yapıldıysa engel sorunu açılır ve DUR. Soru açıldıysa ([?]) DUR."""
     from . import islem, olay
 
     h = Harita.yukle(ayar)
@@ -1197,6 +1428,15 @@ def kaydet(ayar: Ayar, kimlik: str, ozet: str = "", kullanim: dict[str, int] | N
     bolme = _bolme_sonucu(ayar, h, m, ozet, olcum)
     if bolme:
         return bolme
+    tdurum, tson = teshis_durumu(ayar, m.id)
+    if tson and h.etkin(m) not in BITMIS:  # aynı teşhis turunun ikinci kaydı (işçi + sürücü): yeniden işlenmez
+        return f"TEŞHİS {m.kod}: zaten kaydedildi (yh sorunlar)"
+    if tdurum == "bekliyor":
+        if h.etkin(m) not in BITMIS and m.kutu != "?":
+            return _teshis_sonucu(ayar, h, m, ozet, olcum)
+        v = _taban_oku(ayar)  # işçi teşhis yerine kapattı / soru açtı: teşhis tabanı artık gereksiz
+        if v.pop(_teshis_anahtari(m.id), None) is not None:
+            _taban_yaz(ayar, v)
     ozet = " ".join(ozet.split())[:OZET_SINIRI]
     durum = h.etkin(m)
     ihlal = yazma_ihlali(ayar, m) if durum in ("x", "/", " ") else []
@@ -1232,6 +1472,8 @@ def kaydet(ayar: Ayar, kimlik: str, ozet: str = "", kullanim: dict[str, int] | N
     if n < DENEME_SINIRI:
         model, efor, devam = _tekrar_kademe(ayar, h, m)
         return f"TEKRAR {m.kod} ({n}. deneme kapanmadı) · model: {model} · efor: {efor} · devam: {devam}"
+    if not tdurum and m.kutu != "!":  # MOT-KOS-43: DUR yerine teşhis turu (işçi kod yazmaz, nedeni sınıflar)
+        return f"TEŞHİS {m.kod}: {n} deneme kapanmadı · sonraki paket teşhis (kod yazılmaz; sınıfa göre işlem motorca)"
     if m.kutu != "!":
         islem.sorun(
             ayar,
@@ -1305,7 +1547,9 @@ def durum_metni(ayar: Ayar, saat: Callable[[], float] = time.time, canli: Callab
     from .yapilanlar import aralik
 
     biten = biten_aciklamalari(h, aralik(olay.oku(ayar.durum_dizini), tum=False))
-    return "\n".join([ana, *(f"limit {x}" for x in limit_satirlari(ayar, saat())), *(f"biten {b}" for b in biten[-10:])])
+    cs = istek.cozumsuz_satiri(h)
+    limitler = [f"limit {x}" for x in limit_satirlari(ayar, saat())]
+    return "\n".join([ana, *limitler, *([f"sorun {cs}"] if cs else []), *(f"biten {b}" for b in biten[-10:])])
 
 
 LIMIT_DESENI = re.compile(r"usage limit|rate limit|limit reached|limit_reached|too many requests", re.I)
@@ -1728,12 +1972,23 @@ def dur_isareti(ayar: Ayar) -> Path:
     return ayar.durum_dizini / "kos_dur_istegi"
 
 
-def dur_iste(ayar: Ayar) -> str:
-    """`yh kos dur`: işaret yazar; sürücü madde arasında görür, eldeki maddeyi bitirip durur (MOT-KOS-36b)."""
+def dur_iste(ayar: Ayar, kisi: bool = False) -> str:
+    """`yh kos dur`: işaret yazar; sürücü madde arasında görür, eldeki maddeyi bitirip durur (MOT-KOS-36b).
+    `kisi` (`--kisi`, MOT-HRT-31a): işaret "kisi" yazar, gece kipi de madde arasında durur; eldeki madde kesilmez."""
     isaret = dur_isareti(ayar)
     isaret.parent.mkdir(parents=True, exist_ok=True)
-    isaret.write_text("dur", encoding="utf-8")
+    isaret.write_text("kisi" if kisi else "dur", encoding="utf-8")
+    if kisi:
+        return "dur isteği yazıldı (kişi): koşu gece kipinde de eldeki maddeyi bitirip durur"
     return "dur isteği yazıldı: koşu eldeki maddeyi bitirip durur (gece kipi yok sayar)"
+
+
+def _kisi_isareti(isaret: Path) -> bool:
+    """İşaret `--kisi` ile mi yazıldı (gece kipini de durdurur)."""
+    try:
+        return isaret.read_text(encoding="utf-8").strip() == "kisi"
+    except OSError:
+        return False
 
 
 def _sur(
@@ -1752,7 +2007,7 @@ def _sur(
     """Gece sürücüsü: sonraki -> claude -p -> kaydet döngüsü. Dönüş `DUR <neden>`; neden olaya da yazılır.
     `dal_ac`: iş gece dalında yürür, her TAMAM madde tek commit (MOT-KOS-13, K-0036); push yok.
     `kip` (MOT-KOS-36a): `gece` = gece dalı, limitte bekler, dur isteğini yok sayar; `kos` = dal yok, limitte durur,
-    dur isteğinde eldeki maddeyi bitirip durur. İkisi de rapor yazar."""
+    dur isteğinde eldeki maddeyi bitirip durur; `dur --kisi` gece kipini de madde arasında durdurur. İkisi de rapor yazar."""
     from . import olay
 
     if kip not in KIPLER:
@@ -1773,7 +2028,7 @@ def _sur(
     canli_surucu(ayar, os.getpid(), saat, kip)
     ilk_iz = iz()
     for tur in range(azami):
-        if not gece and isaret.exists():  # madde arası: eldeki bitti, yenisi başlamaz
+        if isaret.exists() and (not gece or _kisi_isareti(isaret)):  # madde arası: eldeki bitti, yenisi başlamaz
             sonuc = _dur("dur isteği (kişi döndü)")
             break
         p = sonraki(ayar, gozetimsiz=True, saat=saat, baglam_denetle=False)

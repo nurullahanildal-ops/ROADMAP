@@ -7,7 +7,7 @@ kaynak: "[[00 Proje Tanıtımı]]"
 ---
 # Herkese açık sürüm (4. parça)
 
-- [!] **1n** Repo açılınca plugin.json repository / homepage / author, marketplace owner ve README <repo-url> doldurulur; görünen ad için gizlilik istisnası [id:: yay-her-1n] ^yay-her-1n
+- [ ] **1n** Repo açılınca plugin.json repository / homepage / author, marketplace owner ve README <repo-url> doldurulur; görünen ad için gizlilik istisnası [id:: yay-her-1n] ^yay-her-1n
   - ust:: yay-her-1
   - kabul:: plugin.json ve marketplace.json alanları gerçek repo adresiyle dolu; README'de <repo-url> yok; yh gizlilik 0 bulgu
   - boyut:: S
@@ -30,18 +30,35 @@ kaynak: "[[00 Proje Tanıtımı]]"
   - secenek:: Adres ve ad şunlar: <yaz>
   - secenek:: İptal
   - sorun:: S-0034
-  - [ ] **1n-1** Eklenti bilgisine gerçek repo adresi ve yazar adı yazılır [id:: yay-her-1n-1] ^yay-her-1n-1
+  - [x] **1n-1** Eklenti bilgisine gerçek repo adresi ve yazar adı yazılır [id:: yay-her-1n-1] ^yay-her-1n-1
     - kabul:: plugin.json repository/homepage/author ve marketplace.json owner gerçek repo adresiyle dolu; JSON geçerli; ilgili testler geçer
     - boyut:: S
     - efor:: sonnet-medium
     - dosyalar:: .claude-plugin/plugin.json,.claude-plugin/marketplace.json
     - sade:: Eklentinin kimlik bilgisine repo adresi ve yazar adı yazılır.
+    - soru:: Repo adı ROADMAP olacak. Hangi GitHub hesabında açılsın? (gh'de üç hesap var; açma işi ağ gerektirir, alt ajan yapamaz, ana oturum ya da sen açarsın); onaylıyor musun?
+    - sorun:: S-0036
+    - karar:: K-0125
+    - onay:: kişi 2026-11-28: Evet, yap: plugin.json repository/homepage/author ve marketplace.json owner gerç… (panelden, 2026-11-28) (K-0123)
+    - secenek:: nurullahanildal-ops/ROADMAP (gh'de etkin hesap)
+    - secenek:: bukalemunboyatr-bit/ROADMAP
+    - secenek:: sfenoi38-cell/ROADMAP
+    - oneri:: nurullahanildal-ops/ROADMAP (gh'de etkin hesap)
+    - kanit:: test 51/51 (test_eklenti, test_gizlilik, test_readme, test_surum OK); dosya: .claude-plugin/plugin.json (author url, homepage, repository = https://github.com/nurullahanildal-ops/ROADMAP, K-0125); dosya: .claude-plugin/marketplace.json (owner Varez + url); json.load ikisi geçerli; gizlilik.denetle .claude-plugin bulgusu 0
   - [ ] **1n-2** README ve README.en içindeki <repo-url> gerçek adresle değiştirilir [id:: yay-her-1n-2] [dependsOn:: yay-her-1n-1] ^yay-her-1n-2
     - kabul:: README.md ve README.en.md içinde <repo-url> geçmez; kurulum komutları plugin.json'daki adresle aynı
     - boyut:: S
     - efor:: sonnet-medium
     - dosyalar:: README.md,README.en.md
     - sade:: Tanıtım belgelerindeki boş repo adresi yeri gerçek adresle doldurulur.
+    - soru:: YAY-HER-1n-2 Tanıtım belgelerindeki boş repo adresi yeri gerçek adresle doldurulur: bu alandaki işler senin onayınla yürür. Koşu bu işi şimdi yapsın mı; onaylıyor musun? (verilirse maddeye `onay:: kisi` yazılır); onaylıyor musun?
+    - sorun:: S-0037
+    - secenek:: Evet, yap: README.md ve README.en.md içinde <repo-url> geçmez
+    - secenek:: Bekle: önce öbür işler bitsin, sonra sor
+    - secenek:: Hayır: Tanıtım belgelerindeki boş repo adresi yeri gerçe… yapılmasın
+    - oneri:: Evet, yap: README.md ve README.en.md içinde <repo-url> geçmez
+    - karar:: K-0137
+    - onay:: kişi 2026-11-28: Evet, yap: README.md ve README.en.md içinde <repo-url> geçmez (panelden, 2026-11-28) (K-0137)
   - [ ] **1n-3** Gizlilik taraması doldurulan ad ve adresle 0 bulgu verir [id:: yay-her-1n-3] [dependsOn:: yay-her-1n-2] ^yay-her-1n-3
     - kabul:: yh gizlilik 0 bulgu; gerekiyorsa gizlilik.py istisnası gerçek ad/adrese göre güncel ve testi var; unittest, ruff, mypy temiz
     - boyut:: S
@@ -63,7 +80,7 @@ kaynak: "[[00 Proje Tanıtımı]]"
   - karar:: K-0113
   - onay:: kişi 2026-11-28: Şimdi yap (panelden, 2026-11-28) (K-0113)
   - kanit:: test 859/859 (tam takım OK, ruff + mypy temiz); dosya: motor/yolharitasi/yeniden.py (ayarla secenek "A | B | C" çok değerli); dosya: tests/test_istek.py; YAY-HER-1m 3 seçenek gerekçe + sonuçla yazıldı, soru açık, cevap kişide
-- [ ] **11** İstek I-0003: sorun S-0032 için çözüm üret [id:: yay-her-11] ^yay-her-11
+- [x] **11** İstek I-0003: sorun S-0032 için çözüm üret [id:: yay-her-11] ^yay-her-11
   - oncelik:: P0
   - kaynak:: istek I-0003
   - sade:: Panelden gelen sorun isteği çözülür.
@@ -77,3 +94,4 @@ kaynak: "[[00 Proje Tanıtımı]]"
   - oneri:: Şimdi yap
   - karar:: K-0119
   - onay:: kişi 2026-11-28: Şimdi yap (panelden, 2026-11-28) (K-0119)
+  - kanit:: test 6/6 tests/test_elle_oturum.py; tam takım 929 testte 13 hata yalnız izsiz test_bitis/test_arac_zincir (başka yarım iş, kaydet(basla=) yok); ruff temiz; mypy 71 dosya temiz; gerçek harita: YAY-HER-1m kapı: kişi (elle oturum), YAY-HER-1n bekle onayı artık kapı; dosya: motor/yolharitasi/sira.py, motor/yolharitasi/suzgec.py, motor/yolharitasi/yeniden.py, motor/yolharitasi/bicim.py, tests/test_elle_oturum.py, skills/yh/reference/kos.md; commit yok

@@ -12,10 +12,15 @@ from .bicim import alan_sil, alan_yaz, kutu_degistir, not_yaz
 from .bilgi import Karar, karar_yaz, kararlar
 from .harita import Harita
 from .hata import YhHata
-from .metin import benzerlik, sade
+from .metin import benzerlik, kokler, sade
 
 BENZERLIK_ESIGI = 0.5
 ONDEN_KONU = "onden"
+# Soru kalıbı sözcükleri: eşleşmede konu sayılmaz (MOT-BEY-7); "nerede dursun" her karara benzemesin.
+SORU_GENEL = frozenset(
+    kokler("nerede dursun nasıl neden hangi olsun olmalı yapalım yapılsın gerek kendi şimdi sonra var yok mu")
+)
+ORTAK_KONU_EN_AZ = 2
 
 
 @dataclass
@@ -48,6 +53,10 @@ def _kapsar(h: Harita, k: Karar, dugum: str) -> bool:
     return a is not None and b is not None and a.alan is b.alan
 
 
+def _ortak_konu(a: str, b: str) -> int:
+    return len((kokler(a) - SORU_GENEL) & (kokler(b) - SORU_GENEL))
+
+
 def onceki_karar(ayar: Ayar, h: Harita, soru: str, dugum: str = "", konu: str = "") -> Karar | None:
     en: tuple[float, Karar | None] = (0.0, None)
     for k in kararlar(ayar):
@@ -63,6 +72,8 @@ def onceki_karar(ayar: Ayar, h: Harita, soru: str, dugum: str = "", konu: str = 
         # "fikir" konu değil kategori: her fikir sorusu aynı konuya düşmesin, yalnız soru benzerliği
         ayni_konu = konu and konu != "fikir" and k.konu and sade(konu) == sade(k.konu)
         puan = 1.0 if ayni_konu else benzerlik(soru, k.soru)
+        if not ayni_konu and _ortak_konu(soru, k.soru) < ORTAK_KONU_EN_AZ:
+            continue  # tek ortak konu sözcüğü (ör. "harita") ilgi sayılmaz
         if puan >= BENZERLIK_ESIGI and puan > en[0]:
             en = (puan, k)
     return en[1]
@@ -351,8 +362,9 @@ def onden_yaz(ayar: Ayar, kimlik: str, cevap_metni: str) -> dict[str, Any]:
 
 
 def _onay_mi(cevap_metni: str) -> bool:
-    c = sade(cevap_metni)
-    return not c.startswith(("ret", "hayir", "olmaz", "bekle", "simdilik degil"))
+    from .sira import onay_cevabi_mi
+
+    return onay_cevabi_mi(cevap_metni)
 
 
 def onden_uygula(ayar: Ayar) -> list[str]:

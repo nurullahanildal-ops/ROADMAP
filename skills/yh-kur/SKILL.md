@@ -44,12 +44,14 @@ Komut: `python3 <bu skill'in iki üst klasörü>/yh.py …` (Windows: `py -3`)
        bulgu düşer (MOT-BAS-26d).
    12. **Sorgu düzeltmesi** `yh sorgula uygula --tur --dugum <ID>`: mekanik yama; anlam soruları onay turuna, açık KRİTİK
        varken kod kapısı kapalı (MOT-SRG-1e).
-   13. **Boşluk** `yh yarim bosluk --sor --tur --dugum <ID>`: hat aşamalarını var olanla karşılaştırır; yalnız kişi gereken
+   13. **Araç denetimi** `yh arac denetle --tur --dugum <ID>`: projenin araçları (eklenti, MCP) kendi yazısında anılıyor mu; kapat /
+       koru / ekle önerisi, kapatma onay turunda sorulur, onaysız ayara yazılmaz (MOT-BAS-26e).
+   14. **Boşluk** `yh yarim bosluk --sor --tur --dugum <ID>`: hat aşamalarını var olanla karşılaştırır; yalnız kişi gereken
        eksikler sorulur, çelişkide varsayılan mevcut (MOT-BAS-2e).
-   14. **Ayıklama** `yh yarim ayikla --uygula --tur --dugum <ID>`: açık dal / commit'lenmemiş iş / TODO / yarım madde için
+   15. **Ayıklama** `yh yarim ayikla --uygula --tur --dugum <ID>`: açık dal / commit'lenmemiş iş / TODO / yarım madde için
        bitir · dondur · at önerir, borçlar sorun olur, liste onay turunda sorulur (MOT-BAS-2f).
-   15. **Yeni sıra** `yh yarim sira --uygula --dugum <ID>`: önce kırık (P0), sonra en çok iş açan yarım (P1), en son yeni dal (P3);
+   16. **Yeni sıra** `yh yarim sira --uygula --dugum <ID>`: önce kırık (P0), sonra en çok iş açan yarım (P1), en son yeni dal (P3);
        kişinin önceliğine dokunmaz (MOT-BAS-2g).
-   16. **Onay turu** `yh yarim tur --dugum <ID>`: `--tur` ile ertelenen kişi onaylarının hepsi (amaç, taban komutları, bulgular,
+   17. **Onay turu** `yh yarim tur --dugum <ID>`: `--tur` ile ertelenen kişi onaylarının hepsi (amaç, taban komutları, bulgular,
        sorgu, boşluk, ayıklama, araç) tek soruda; cevapsızken kod kapısı kapalı, cevap gelince zincir sürer (MOT-BAS-26c).
-   17. **Kod kapısı** `yh hat durum`: dal başına kod kapısı (MOT-BAS-2h).
+   18. **Kod kapısı** `yh hat durum`: dal başına kod kapısı (MOT-BAS-2h).

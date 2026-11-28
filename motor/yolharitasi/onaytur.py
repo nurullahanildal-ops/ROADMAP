@@ -300,6 +300,10 @@ def _uygula_konu(ayar: Ayar, k: dict[str, Any], cevap: str, kid: str) -> str:
         return taban.metin(ayar, v, yazildi)
     if konu == "sorgu":
         return _sorgu_cevapla(ayar, str(k.get("hedef") or ""), cevap)
+    if konu == "arac":
+        from . import arac
+
+        return arac.cevapla(ayar, str(k.get("hedef") or ""), cevap)
     hedef = str(k.get("hedef") or "")
     h = Harita.yukle(ayar)
     m = h.maddeler.get(hedef)

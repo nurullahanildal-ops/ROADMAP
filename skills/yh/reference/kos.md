@@ -32,7 +32,8 @@ ayrıca bağlam ölçümü bozulur). Model paketten kesin uygulanır; efor "en i
    eklenti yaması bu işaretle istemi olduğu gibi bırakır (MOT-KOS-8).
 3. Alt ajanın tek satırlık sonucu → `yh kos kaydet <ID> --ozet "<sonuç>"` (özet ≤ 160 karakter). `TAMAM` → 1. `TEKRAR` → aynı madde bir kez daha
    (efor +1). Satırın sonu `devam: aynı ajan` (model değişmedi) ise yeni ajan açma: aynı alt ajana SendMessage ile
-   "kapanmadı: <neden>; devam et" yaz (dosyaları yeniden okumaz); `devam: yeni ajan` (model değişti) ise yeni Agent. `DUR` → dur.
+   "kapanmadı: <neden>; devam et" yaz (dosyaları yeniden okumaz); `devam: yeni ajan` (model değişti) ise yeni Agent. `TEŞHİS` → 1
+   (sonraki paket teşhis turu; bkz. Teşhis turu). `DUR` → dur.
    GRUP (MOT-KOS-7/29): `yh kos sonraki --grupla N` bağımsız eş maddeleri toplayabilir; çıktı `GRUP n paket: …` başlığı +
    `---` ile ayrılmış PAKET'ler olur. Hepsi tek alt ajana (aynı model/efor) gider; eşler `[ ]` kalır, her madde ayrı
    `yh bitti <ID>` ile kapanır, orkestratör her ID için ayrı `yh kos kaydet <ID>` verir. Bayraksız = tek paket (`--grupla 1`).
@@ -44,10 +45,10 @@ ayrıca bağlam ölçümü bozulur). Model paketten kesin uygulanır; efor "en i
 ## Gece sürücüsü (`yh kos sur`, MOT-KOS-10)
 
 Yönetici sohbet yok: betik her madde için yeni bir `claude -p --model <m> --effort <e>` oturumu açar (istem stdin'den:
-`[ctx:atla]` + paket + sözleşme), çıkışın son satırını `kos kaydet`e verir, `TAMAM` / `TEKRAR` ile sürer. Bağlam eşiği
+`[ctx:atla]` + paket + sözleşme), çıkışın son satırını `kos kaydet`e verir, `TAMAM` / `TEKRAR` / `TEŞHİS` ile sürer. Bağlam eşiği
 kalmaz (her oturum taze). `TEKRAR`da model / efor `kaydet` çıktısındaki değerle yükselir.
 
-- Durur: plan bitti, kişi bekliyor, kapı / engel, 2 deneme kapanmadı, limit (çıkış ≠ 0 + "usage/rate limit"; madde `[/]` kalır),
+- Durur: plan bitti, kişi bekliyor, kapı / engel, teşhis sonrası da kapanmayan ya da teşhisi tanınmayan madde, limit (çıkış ≠ 0 + "usage/rate limit"; madde `[/]` kalır),
   `--azami` tur. Neden son satırda `DUR …` ve olaya yazılır; `yh kos durum` "son çıkış" olarak gösterir.
 - Kullanım limiti (MOT-KOS-12): sürücü `claude -p --output-format stream-json --verbose` çalıştırır, `rate_limit_event`
   satırlarından `five_hour` / `seven_day` (`utilization`, `resetsAt`) okur, `_durum/limit.json`a yazar. `kos sonraki`, biri
@@ -101,10 +102,32 @@ kalmaz (her oturum taze). `TEKRAR`da model / efor `kaydet` çıktısındaki değ
 sürücü ya da yönetici sohbet verir (MOT-KOS-42: işçi + sürücü çift kaydı sahte "2 deneme kapanmadı" sorunu açıyordu; aynı bölme
 turunun ikinci kaydı artık yeniden yazılmaz, deneme sayılmaz). `kaydet`: alt madde varsa `BÖLÜNDÜ` (alt maddeler sürer), yoksa `BÖLÜNMEDİ` (deneme sayılmaz, sonraki paket maddenin kendisi). Gözetimsiz sürücü (`kos sur`) aynı paketi kullanır; `BÖLÜNDÜ` / `BÖLÜNMEDİ` zinciri durdurmaz.
 
+## Teşhis turu (MOT-KOS-43)
+
+İkinci başarısız denemede `kaydet` DUR değil `TEŞHİS <kod>` döner, sorun açmaz. Sonraki `kos sonraki` aynı madde için `görev: TEŞHİS …`
+paketi verir (`kos_teshis_paket` olayı; deneme özetleri, kabul, dosyalar; model / efor TEKRAR kademesi). İşçi maddeyi yapmaz,
+dosya yazmaz, `yh bitti` / `kos kaydet` / `yh sor` / `yh ekle` çağırmaz; tek satır döner:
+`teşhis: <kapı|bağımlılık|büyük|dış|hata> · neden: <düz cümle> [· bagla: <ID>] [· bekle: <ne>] [· soru: … · secenek: A | B · oneri: A]`.
+Yönetici bu satırı olduğu gibi `kos kaydet <ID> --ozet`e verir (160 sınırı teşhis satırına uygulanmaz). Motor sınıfı sorun kaydına
+(`sinif:` + olay) yazar ve işlemi kendisi yapar:
+
+- kapı: maddeye kişi sorusu (`[?]`, karar sorunu; soru / seçenek yoksa kapı sorusu kalıbı). Kişi yalnız bu sınıfta sorulur;
+  `DUR kişi: …` döner, sürücü başka hazır maddeyle sürer.
+- bağımlılık: `bagla:` maddesi engel sorununun çözümü olur (bağımlılık + P0). Madde yoksa, bitmişse ya da döngü kurarsa hata.
+- büyük: sorun yazılıp hemen kapanır (deneme sayacı sıfır), sonraki paket `görev: BÖL` (önceki bölme denemesi olsa da).
+- dış: `dis` sorunu, `bekle::` = `bekle:` (yoksa neden).
+- hata: engel sorunu + P0 `Çözüm: …` maddesi, madde ona bağlanır; çözüm bitince sorun kapanır, madde taze denemeyle başlar.
+
+Teşhis turunda dosya değiştiyse (tur tabanı `<id>#teshis`) ya da satır tanınmazsa eski yol: engel sorunu + DUR. Aynı turun ikinci
+kaydı `zaten kaydedildi` döner. Teşhis her sorun döngüsünde bir kez verilir; aynı döngüde iki deneme daha kapanmazsa (örn. büyük teşhisinden sonra
+bölünmeyen madde) engel sorunu + DUR.
+
 ## Durma
 
-`kisi::`, §8 onayı, korunan yol, kişi kategorisi, plan / dal / kod kapısı, süzgeçten SOR (`[?]`), ikinci başarısız deneme,
-ya da sırada hazır madde yok. Bağlam ≥ `[kos] baglam_esigi` (varsayılan %70) durma değil devirdir: `DEVRET` → `yh kos devret`
+`kisi::`, §8 onayı, korunan yol, kişi kategorisi, plan / dal / kod kapısı, süzgeçten SOR (`[?]`), teşhisi tanınmayan ya da teşhis sonrası yine kapanmayan madde,
+ya da sırada hazır madde yok. `onay::` cevabı ret / bekle / şimdilik değil / iptal ile başlıyorsa onay sayılmaz. `oturum:: elle` ya da onay
+cevabında "ayrı oturum / açık izin / gece yapılmaz" olan madde onaylı olsa da kos'a girmez (`kapı: kişi (elle oturum)`);
+kişinin açık izin verdiği sohbette yapılır (yayın, ağ, geri alınmaz iş; S-0032). Bağlam ≥ `[kos] baglam_esigi` (varsayılan %70) durma değil devirdir: `DEVRET` → `yh kos devret`
 (aynı anda tek sürücü: kayıttaki sürücü yaşıyorsa `ZATEN SÜRÜYOR`; pid ölmüşse kayıt kapanır, yeniden başlar; takıldıysa
 `--zorla`). Sürücü ortamında `YH_KOS_SURUCU=1`, ana oturum kimliği yok.
 

@@ -206,11 +206,13 @@ function canliBantHtml(c, su, simdi) {
   if (c.canli) {
     var bilgi = [c.model ? "ajan: " + esc(c.model) + (c.efor ? " · " + esc(c.efor) : "") : "", c.baslangic && simdi ? "süre: " + sure(simdi - c.baslangic) : "",
       (c.adim || 0) + " adım", c.son ? "son: " + esc(c.son) : ""].filter(Boolean).join(" · ");
+    var dur = !c.surucu ? "" : c.durIstegi ? '<span class="durduruluyor sade">Durduruluyor… eldeki madde bitince duracak</span>'
+      : '<button type="button" class="durdur" title="Eldeki madde bitince koşuyu durdurur; yarıda kesmez">Durdur</button>';
     var ad = (c.adimlar || []).slice(-6).reverse().map(function (a, i) {
       return '<li class="' + (i ? "" : "yeni") + '"><span class="saat">' + esc(a.saat) + "</span> <b>" + esc(a.arac) + "</b>" + (a.ayrinti ? " " + esc(a.ayrinti) : "") + "</li>";
     }).join("");
     return '<section class="canlibant calisiyor" aria-live="polite"><div class="cb-ust"><span class="nabiz" aria-hidden="true"></span><b>' + kip + " çalışıyor:</b> " +
-      ac("madde", c.kod, '<b class="kod">' + esc(c.kod) + "</b>") + " " + esc(c.baslik || "") + '</div><div class="cb-bilgi sade">' + bilgi + "</div>" +
+      ac("madde", c.kod, '<b class="kod">' + esc(c.kod) + "</b>") + " " + esc(c.baslik || "") + " " + dur + '</div><div class="cb-bilgi sade">' + bilgi + "</div>" +
       (ad ? '<ol class="cb-adim">' + ad + "</ol>" : '<p class="sade">Adım bekleniyor…</p>') + "</section>";
   }
   var sc = su.son_cikis || null, neden = sc ? String(sc.neden || "").replace(/^DUR\s+/, "") : "";
@@ -303,7 +305,7 @@ function okuyucuHtml(sonuc) {
   if (!r.ok) return '<aside class="okuyucu"><p class="sade">Not açılamadı: ' + esc(r.hata || "bilinmeyen hata") + '</p><button type="button" class="okkapat">Kapat</button></aside>';
   return '<aside class="okuyucu"><header><h3>' + esc(r.ad || "") + '</h3>' +
     '<button type="button" class="editorde" data-yol="' + esc(r.yol || "") + '">Editörde aç</button>' +
-    '<button type="button" class="okkapat">Kapat</button></header><div class="okgovde">' + mdCiz(r.md) + "</div></aside>";
+    '<button type="button" class="okkapat">Kapat</button></header><div class="okgovde">' + mdCiz(r.md, r.cozum) + "</div></aside>";
 }
 
 // Not arama sonuçları (MOT-HRT-20a): {q, sonuc:[{yol, ad, ek}], kesildi}; tıklayınca okuyucuda açılır.
@@ -318,19 +320,33 @@ function araSonucHtml(r) {
 }
 
 // Küçük markdown çizici (MOT-HRT-19a): başlık, madde imi, onay kutusu, kalın, eğik, kod, [[bağ]]. Önce kaçış, sonra biçim; ham HTML geçmez.
-function mdSatir(t) {
+function bagSlug(t) {
+  return String(t == null ? "" : t).toLowerCase().replace(/[^a-z0-9çğıöşü]+/g, "-").replace(/^-+|-+$/g, "");
+}
+
+// cozum: yok sayılırsa bağlar çözülmüş sayılır; dizi (bilinen not adları) ya da {ad: bool} verilirse bulunmayan bağ "yok" (soluk) sınıfı alır.
+function bagVarMi(ad, cozum) {
+  if (!cozum) return true;
+  var k = String(ad).toLowerCase();
+  if (Array.isArray(cozum)) return cozum.some(function (x) { return String(x).toLowerCase() === k; });
+  return Object.keys(cozum).some(function (x) { return x.toLowerCase() === k && cozum[x]; });
+}
+
+function mdSatir(t, cozum) {
   var s = esc(t);
   s = s.replace(/`([^`]+)`/g, "<code>$1</code>");
   s = s.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, function (_, ad, takma) {
-    var hedef = ad.split("#")[0];
-    return '<a class="nbag" href="#" data-not="' + hedef + '">' + (takma || ad) + "</a>";
+    var parca = ad.split("#"), hedef = parca[0], bolum = parca.length > 1 ? parca.slice(1).join("#") : "";
+    var yok = !bagVarMi(hedef, cozum);
+    return '<a class="nbag' + (yok ? " yok" : "") + '" href="#" role="link" tabindex="0"' + (bolum ? ' data-bolum="' + bagSlug(bolum) + '"' : "") +
+      (yok ? ' title="Not bulunamadı"' : "") + ' data-not="' + hedef + '">' + (takma || ad) + "</a>";
   });
   s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
   s = s.replace(/(^|[^*])\*([^*\s][^*]*)\*/g, "$1<em>$2</em>");
   return s;
 }
 
-function mdCiz(md) {
+function mdCiz(md, cozum) {
   var satirlar = String(md == null ? "" : md).split(/\r?\n/), cikti = [], liste = false, kod = false, par = [];
   function parBit() { if (par.length) { cikti.push("<p>" + par.join(" ") + "</p>"); par = []; } }
   function listeBit() { if (liste) { cikti.push("</ul>"); liste = false; } }
@@ -344,17 +360,17 @@ function mdCiz(md) {
     if (!ham.trim()) { parBit(); listeBit(); return; }
     if ((m = /^(#{1,6})\s+(.*)$/.exec(ham))) {
       parBit(); listeBit();
-      cikti.push("<h" + m[1].length + ">" + mdSatir(m[2]) + "</h" + m[1].length + ">"); return;
+      cikti.push('<span id="b-' + bagSlug(m[2].replace(/\[\[|\]\]|[`*]/g, "")) + '"></span><h' + m[1].length + ">" + mdSatir(m[2], cozum) + "</h" + m[1].length + ">"); return;
     }
     if ((m = /^(\s*)[-*]\s+(?:\[([ xX])\]\s+)?(.*)$/.exec(ham))) {
       parBit();
       if (!liste) { cikti.push("<ul>"); liste = true; }
       var kutuIm = m[2] === undefined ? "" : (m[2] === " " ? "☐ " : "☑ ");
-      cikti.push('<li style="margin-left:' + Math.min(m[1].length, 12) * 4 + 'px">' + kutuIm + mdSatir(m[3]) + "</li>");
+      cikti.push('<li style="margin-left:' + Math.min(m[1].length, 12) * 4 + 'px">' + kutuIm + mdSatir(m[3], cozum) + "</li>");
       return;
     }
     listeBit();
-    par.push(mdSatir(ham.trim()));
+    par.push(mdSatir(ham.trim(), cozum));
   });
   parBit(); listeBit();
   if (kod) cikti.push("</pre>");
@@ -538,8 +554,14 @@ function suzgecHtml(veri, z) {
     ' <span class="burada">Buradasın</span></span></div>';
 }
 
-function yolHtml(veri, suz) {
-  var v = veri || {}, liste = v.yol || [], burada = ((v.pano || {}).simdi || {}).kod;
+// Buradasın kodu tek kaynaktan (MOT-HRT-30a): koşu canlıysa canlı madde, değilse panodaki şimdi. canliD: eklentinin canliDurum'u.
+function buradaKod(v, canliD) {
+  if (canliD && canliD.canli && canliD.kod) return canliD.kod;
+  return (((v || {}).pano || {}).simdi || {}).kod;
+}
+
+function yolHtml(veri, suz, canliD) {
+  var v = veri || {}, liste = v.yol || [], burada = buradaKod(v, canliD);
   if (!liste.length) return '<div class="yol"><p>Yol verisi yok.</p></div>';
   var suzuk = suzgecVar(suz), goster = {};
   if (suzuk) {
@@ -597,8 +619,8 @@ function etiket(m) {
   return s ? { ad: s, sade: true } : { ad: temizBaslik(m.baslik), sade: false };
 }
 
-function metroHtml(veri, suz) {
-  var v = veri || {}, liste = v.yol || [], burada = ((v.pano || {}).simdi || {}).kod;
+function metroHtml(veri, suz, canliD) {
+  var v = veri || {}, liste = v.yol || [], burada = buradaKod(v, canliD);
   if (!liste.length) return '<div class="metro"><p>Yol verisi yok.</p></div>';
   var suzuk = suzgecVar(suz);
   if (suzuk) {
@@ -674,8 +696,8 @@ function alanlar(liste) {
 var HATRENK = { x: "#2bd576", s: "#ffb020", q: "#3fa9ff", u: "#ff5d73", b: "#8a94a8" };
 var HATAD = { x: "Bitti", s: "Devam ediyor", q: "Soru bekliyor", u: "Engelli", b: "Yapılacak" };
 
-function metroHatHtml(veri, suz) {
-  var v = veri || {}, liste = v.yol || [], burada = ((v.pano || {}).simdi || {}).kod;
+function metroHatHtml(veri, suz, canliD) {
+  var v = veri || {}, liste = v.yol || [], burada = buradaKod(v, canliD);
   if (!liste.length) return '<div class="mhat"><p>Yol verisi yok.</p></div>';
   if (suzgecVar(suz)) liste = liste.filter(function (m) { return eslesir(m, suz); });
   if (!liste.length) return '<div class="mhat"><p>Eşleşen madde yok.</p></div>';
@@ -735,8 +757,8 @@ function mSatir(baslik, renk, ic) {
   return '<div class="msatir"><div class="msatir-bas sade">' + baslik + '</div><div class="mray"><div class="mray-ic" style="--renk:' + renk + '">' + ic + "</div></div></div>";
 }
 
-function metroAgacHtml(veri, suz, sec, se) {
-  var v = veri || {}, liste = v.yol || [], burada = ((v.pano || {}).simdi || {}).kod;
+function metroAgacHtml(veri, suz, sec, se, canliD) {
+  var v = veri || {}, liste = v.yol || [], burada = buradaKod(v, canliD);
   if (!liste.length) return '<div class="magac"><p>Yol verisi yok.</p></div>';
   if (suzgecVar(suz)) liste = liste.filter(function (m) { return eslesir(m, suz); });
   if (!liste.length) return '<div class="magac"><p>Eşleşen madde yok.</p></div>';
@@ -866,12 +888,44 @@ function cekmeceHtml(veri, kodu) {
   return '<aside class="cekmece">' + g + '<button type="button" class="kapat">Kapat</button></aside>';
 }
 
-if (typeof module !== "undefined") module.exports = { PANELLER: PANELLER, panelGenislik: panelGenislik, metroAgacHtml: metroAgacHtml, maddeAciklamaHtml: maddeAciklamaHtml, canliBantHtml: canliBantHtml, soruTemiz: soruTemiz, cevaplananHtml: cevaplananHtml, beyinVarYap: beyinVarYap, ustSerit: ustSerit, mdCiz: mdCiz, araSonucHtml: araSonucHtml, okuyucuHtml: okuyucuHtml, yerlesimHtml: yerlesimHtml, sonBakisHtml: sonBakisHtml, suzgecHtml: suzgecHtml, kokpitHtml: kokpitHtml, yolHtml: yolHtml, metroHtml: metroHtml, metroHatHtml: metroHatHtml, hatCekmeceHtml: hatCekmeceHtml, metroCekmeceHtml: metroCekmeceHtml, cekmeceHtml: cekmeceHtml, esc: esc };
+// Bölüme kay (MOT-HRT-19b-2): [[not#bölüm]] tıklanınca not açılınca ilgili başlığa kayar; aynı not içi [[#bölüm]] yerinde kayar.
+function bolumeKay(kok, bolum) {
+  if (!kok || !bolum || !kok.querySelector) return false;
+  var h = kok.querySelector('[id="b-' + bolum + '"]');
+  if (!h) return false;
+  if (h.scrollIntoView) h.scrollIntoView({ block: "start" });
+  return true;
+}
+if (typeof document !== "undefined" && document.addEventListener) {
+  var bekleyenBolum = "";
+  document.addEventListener("click", function (e) {
+    var a = e.target && e.target.closest ? e.target.closest(".nbag") : null;
+    if (!a) return;
+    var bolum = a.getAttribute("data-bolum") || "";
+    if (!a.getAttribute("data-not")) { // aynı not içi bağ
+      e.preventDefault(); e.stopPropagation();
+      bolumeKay(document.getElementById("okuyucu"), bolum);
+      return;
+    }
+    bekleyenBolum = bolum;
+  }, true);
+  document.addEventListener("DOMContentLoaded", function () {
+    var ok = document.getElementById("okuyucu");
+    if (!ok || typeof MutationObserver === "undefined") return;
+    new MutationObserver(function () {
+      if (bekleyenBolum && bolumeKay(ok, bekleyenBolum)) bekleyenBolum = "";
+      else if (bekleyenBolum && ok.querySelector(".okuyucu")) { bekleyenBolum = ""; }
+    }).observe(ok, { childList: true, subtree: true });
+  });
+}
+
+if (typeof module !== "undefined") module.exports = { buradaKod: buradaKod, PANELLER: PANELLER, panelGenislik: panelGenislik, metroAgacHtml: metroAgacHtml, maddeAciklamaHtml: maddeAciklamaHtml, canliBantHtml: canliBantHtml, soruTemiz: soruTemiz, cevaplananHtml: cevaplananHtml, beyinVarYap: beyinVarYap, ustSerit: ustSerit, mdCiz: mdCiz, bagSlug: bagSlug, bolumeKay: bolumeKay, araSonucHtml: araSonucHtml, okuyucuHtml: okuyucuHtml, yerlesimHtml: yerlesimHtml, sonBakisHtml: sonBakisHtml, suzgecHtml: suzgecHtml, kokpitHtml: kokpitHtml, yolHtml: yolHtml, metroHtml: metroHtml, metroHatHtml: metroHatHtml, hatCekmeceHtml: hatCekmeceHtml, metroCekmeceHtml: metroCekmeceHtml, cekmeceHtml: cekmeceHtml, esc: esc };
 if (typeof window !== "undefined") {
   window.araSonucHtml = araSonucHtml;
   window.canliBantHtml = canliBantHtml;
   window.metroAgacHtml = metroAgacHtml;
   window.maddeAciklamaHtml = maddeAciklamaHtml;
+  window.buradaKod = buradaKod;
   window.PANELLER = PANELLER;
   window.panelGenislik = panelGenislik;
   window.beyinVarYap = beyinVarYap;

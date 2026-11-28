@@ -229,11 +229,12 @@ Tek kaynak motor `yarim.SIRA`; yh-kur skill'i ve bu bölüm aynı sırada, test 
 | 10 | MOT-SRG-1c | `yh sorgula paket --ajan --tur` |
 | 11 | MOT-BAS-26d | `yh sorgula bulgu --tur` |
 | 12 | MOT-SRG-1e | `yh sorgula uygula --tur --dugum <ID>` |
-| 13 | MOT-BAS-2e | `yh yarim bosluk --sor --tur --dugum <ID>` |
-| 14 | MOT-BAS-2f | `yh yarim ayikla --uygula --tur --dugum <ID>` |
-| 15 | MOT-BAS-2g | `yh yarim sira --uygula --dugum <ID>` |
-| 16 | MOT-BAS-26c | `yh yarim tur --dugum <ID>` |
-| 17 | MOT-BAS-2h | `yh hat durum` |
+| 13 | MOT-BAS-26e | `yh arac denetle --tur --dugum <ID>` |
+| 14 | MOT-BAS-2e | `yh yarim bosluk --sor --tur --dugum <ID>` |
+| 15 | MOT-BAS-2f | `yh yarim ayikla --uygula --tur --dugum <ID>` |
+| 16 | MOT-BAS-2g | `yh yarim sira --uygula --dugum <ID>` |
+| 17 | MOT-BAS-26c | `yh yarim tur --dugum <ID>` |
+| 18 | MOT-BAS-2h | `yh hat durum` |
 
 ## Sorgu kendiliğinden (MOT-BAS-26d)
 
@@ -259,6 +260,16 @@ madde başlamaz, hat adımları sürer).
   yalnız onları uygular, öteki sonraki turda yeniden sorulur; `"bekle"` hiçbirini uygulamaz, kapı kapalı kalır.
 - **Uygulama:** her konu kendi yoluyla: karar notu, bulgu / ayıklama onayı, taban bir kez çalışır. Zincir kaydı güncellenir
   (onay bekleme işareti düşer); konu kalmazsa tur maddesi kişi kanıtıyla kapanır, zincir kod kapısı adımından sürer.
+
+## Bitiş kartı (MOT-BAS-26f)
+
+Zincir bitti = yeni sıra adımı kayıtlı, bayat adım yok, bekleyen onay yok. O an zincir adımı yazan komut (`yh yarim`,
+`yh sorgula`, `yh arac`, `yh cevap`) bir kez tek kart basar; `yh yarim bitis` istendiğinde gösterir, bitmediyse engeli söyler.
+
+- **Kart:** `yh devir` biçiminde (8 karakter etiket), ≤ 2 KB, `_durum/bitis.md` + `bitis_karti` olayı. Satırlar: Proje, Amaç,
+  Mimari, Karar, Sıra, Araç, Token, Yaz.
+- **Token:** ölçümden. Her adım `basla` ve Claude Code oturumunu kaydeder; ilk adımın başı ile son adım arasında oturum
+  kayıtlarının (ana + alt ajan) asistan iletileri kimlikle tekilleştirilip toplanır. Kayıt yoksa "ölçülemedi"; sayı uydurulmaz.
 
 ## Önce bak, dokunma (MOT-BAS-2a)
 

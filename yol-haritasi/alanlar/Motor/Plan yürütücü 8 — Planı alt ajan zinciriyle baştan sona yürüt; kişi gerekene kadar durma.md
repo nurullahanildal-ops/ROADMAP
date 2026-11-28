@@ -18,3 +18,97 @@ kod: MOT-KOS
   - efor:: sonnet-medium
   - sade:: Koşu sürerken alt ajanın ne yaptığı Obsidian notunda adım adım görünür; ek token yok.
   - kanit:: test 806/806 OK (test_kos.test_adim_notu_madde_adimlarini_yazar_sinirli_kalir, test_arac_ayrintisi_kisa_parca, test_kos_kuyruk pano); ruff, mypy temiz; kos.py canli_arac+_satir_adimlari+CANLI.md, haritaveri._surucu adim/son, kokpit.js hap
+- [ ] **40** kos, kişi maddesinin son cevabı olumsuzsa (Düzende sorun var) eski Şimdi yap onayıyla maddeyi yeniden almasın [id:: mot-kos-40] ^mot-kos-40
+  - efor:: sonnet-medium
+  - sade:: Kişi sorun var dediyse koşu o işi tekrar tekrar almasın, önce sorunu sorsun
+  - bulundu:: mot-hrt-16f
+- [ ] **41** İkinci ajan: canlı koşu sürerken kişinin verdiği iş [id:: mot-kos-41] ^mot-kos-41
+  - kaynak:: [[F-0022 İkinci ajan canlı koşu sürerken kişinin verdiği iş]]
+  - efor:: sonnet-medium
+  - [ ] **41a** yh ikinci KOD [--onay]: canlı maddeye karşı çakışma raporu (aynı madde, üst/alt, alan, dosya, dependsOn); red, UYARI ya da onaylıysa bu oturumda basla (test) [id:: mot-kos-41a] ^mot-kos-41a
+    - kaynak:: [[F-0022 İkinci ajan canlı koşu sürerken kişinin verdiği iş]]
+    - efor:: sonnet-medium
+  - [ ] **41b** Kos kancası: /yh-ikinci istemi ve ikinci işin sahibi oturumun istemleri dur isteği yazmaz (test) [id:: mot-kos-41b] ^mot-kos-41b
+    - kaynak:: [[F-0022 İkinci ajan canlı koşu sürerken kişinin verdiği iş]]
+    - efor:: sonnet-medium
+  - [ ] **41c** Canlı koşu sürerken ikinci sohbette ID'siz basla / sonraki reddi; sürücü sec ikinci işi ve çakışanı geçer (test) [id:: mot-kos-41c] ^mot-kos-41c
+    - kaynak:: [[F-0022 İkinci ajan canlı koşu sürerken kişinin verdiği iş]]
+    - efor:: sonnet-medium
+  - [ ] **41d** /yh-ikinci komutu, reference/kos.md ve TASARIM ilgili bölüm [id:: mot-kos-41d] ^mot-kos-41d
+    - kaynak:: [[F-0022 İkinci ajan canlı koşu sürerken kişinin verdiği iş]]
+    - efor:: sonnet-medium
+  - [ ] **41e** Metro haritada seçili madde için Ajan başlat düğmesi: denetim, red / uyarı panelde, terminale claude "/yh-ikinci KOD" (kokpit testi) [id:: mot-kos-41e] ^mot-kos-41e
+    - kaynak:: [[F-0022 İkinci ajan canlı koşu sürerken kişinin verdiği iş]]
+    - efor:: sonnet-medium
+- [x] **42** Bölme sonrası çift kaydet sahte '2 deneme kapanmadı' sorunu açıyor: bolundu sonrası kaydet deneme sayılmaz, kaydı yalnız sürücü yapar [id:: mot-kos-42] ^mot-kos-42
+  - kabul:: bolundu sonrası (yeni basla yok) ikinci kaydet deneme yazmaz, sorun açmaz; bölme paketi işçiye kaydet dedirtmez; gerileme testi; S-0034 ve S-0035 yanlış alarm notuyla kapanır
+  - boyut:: S
+  - efor:: sonnet-medium
+  - oncelik:: P0
+  - dosyalar:: motor/yolharitasi/kos.py, skills/yh/reference/kos.md, tests/test_kos.py
+  - sade:: Bölünen maddeye boşuna 'kapanmadı' sorunu açılmasın.
+  - kanit:: test 6/6 tests/test_kos.py -k bol; tam takım 946 testte 1 hata yalnız süre testi test_2000_madde (tek başına geçer); ruff temiz; mypy koşmadı (Uygulama Denetimi uvx mypy'yi engelledi); dosya: motor/yolharitasi/kos.py, skills/yh/reference/kos.md, tests/test_kos.py; commit yok
+- [x] **43** Teşhis turu: 2. başarısızlıkta DUR yerine teşhis paketi; neden sınıfı (kapı, bağımlılık, büyük, dış, hata) ve sınıfa göre bagla / bol / dis / çözüm maddesi [id:: mot-kos-43] [dependsOn:: mot-kos-42] ^mot-kos-43
+  - kabul:: 2. başarısızlıkta teşhis paketi verilir, işçi kod yazmaz; sınıf sorun kaydına yazılır; sınıfa göre işlem motorca; kişi yalnız teşhis kişi derse; test
+  - boyut:: M
+  - efor:: opus-high
+  - oncelik:: P1
+  - dosyalar:: motor/yolharitasi/kos.py, motor/yolharitasi/islem.py, skills/yh/reference/kos.md, tests/test_kos.py
+  - sade:: Takılan iş durmadan önce nedeni bulunsun ve çözüm yolu kendiliğinden açılsın.
+  - kanit:: test 955/955 (test_kos 89/89: teşhis paketi, 5 sınıf işlemi, kapı sorusu, dosya yazma reddi, çift kayıt, sur zinciri) · ruff check temiz · mypy temiz (71 dosya)
+- [x] **44** Her engelin çözüm yolu: çözümsüz açık sorun durum ve devirde görünür; çözüm üret paketi deneme özetleri, değişen dosyalar, test satırı, benzer kapalı sorun dersleriyle zenginleşir [id:: mot-kos-44] [dependsOn:: mot-kos-43] ^mot-kos-44
+  - boyut:: M
+  - efor:: sonnet-medium
+  - oncelik:: P2
+  - dosyalar:: motor/yolharitasi/istek.py, motor/yolharitasi/devir.py, motor/yolharitasi/kos.py, tests/test_istek.py
+  - sade:: Hiçbir sorun çözüm yolu olmadan beklemesin; çözen işçi ne olduğunu baştan bilsin.
+  - kanit:: test tests.test_istek 20/20 (2 yeni); tüm paket 964 test, 2 başarısız (test_bekci, test_kasa_temiz: K-0124 dosya adı 'Varez', bu işten bağımsız); ruff temiz
+- [x] **45** Sorun gürültüsü: kapı onay soruları sorun sayısına girmez (ayrı tür ya da yalnız [?]); kalıp anahtarı teşhis sınıfını taşır [id:: mot-kos-45] [dependsOn:: mot-kos-43] ^mot-kos-45
+  - boyut:: S
+  - efor:: sonnet-medium
+  - oncelik:: P2
+  - dosyalar:: motor/yolharitasi/islem.py, motor/yolharitasi/kos.py, motor/yolharitasi/kalip.py
+  - sade:: Sorun sayısı yalnız gerçek sorunları göstersin.
+  - kanit:: test 964/964 geçti dışında 2 eski hata (test_bekci, test_kasa_temiz); ruff temiz; motor/yolharitasi/kalip.py
+- [ ] **48** Koşu sonu özeti tek kaynak [id:: mot-kos-48] ^mot-kos-48
+  - kaynak:: [[F-0025 Koşu sonu hatırlatma commit'lenmemiş değişiklik ve yolda çıkanlar]]
+  - sade:: Koşu bitince kaydedilmemiş değişiklik ve yolda çıkanlar tek yerde toplanır.
+  - efor:: sonnet-medium
+  - [ ] **48a** Özet verisi: commit'lenmemiş dosyalar madde başına ve sahipsiz; koşuda açılan sorun, ret, commit hatası, soru [id:: mot-kos-48a] ^mot-kos-48a
+    - kaynak:: [[F-0025 Koşu sonu hatırlatma commit'lenmemiş değişiklik ve yolda çıkanlar]]
+    - sade:: Hangi dosyanın hangi işe ait olduğu ve yolda ne çıktığı Türkçe cümleyle hazırlanır.
+    - efor:: sonnet-medium
+  - [ ] **48b** Gece raporuna iki bölüm: Commit'lenmemiş değişiklikler ve Yolda çıkanlar, her birinde ne yapmalı satırı [id:: mot-kos-48b] ^mot-kos-48b
+    - kaynak:: [[F-0025 Koşu sonu hatırlatma commit'lenmemiş değişiklik ve yolda çıkanlar]]
+    - sade:: Koşu raporunda kaydedilmemiş işler ve sorunlar ne yapılacağıyla birlikte yazılır.
+    - efor:: sonnet-medium
+  - [ ] **48c** Durum çıktısı, gündüz ve gece komut sonu ve devir kartı bu bölümleri verir [id:: mot-kos-48c] ^mot-kos-48c
+    - kaynak:: [[F-0025 Koşu sonu hatırlatma commit'lenmemiş değişiklik ve yolda çıkanlar]]
+    - sade:: Koşu durunca sohbette de aynı hatırlatma görünür.
+    - efor:: sonnet-medium
+- [ ] **49** Kokpitte koşu sonu paneli [id:: mot-kos-49] ^mot-kos-49
+  - kaynak:: [[F-0025 Koşu sonu hatırlatma commit'lenmemiş değişiklik ve yolda çıkanlar]]
+  - sade:: Kokpitte koşu bitince neyin kaydedilmediğini gösteren panel olur.
+  - efor:: sonnet-medium
+  - [ ] **49a** Pano verisine koşu sonu alanı ve kokpitte Koşu sonu paneli; satır tıkı notu açar [id:: mot-kos-49a] ^mot-kos-49a
+    - kaynak:: [[F-0025 Koşu sonu hatırlatma commit'lenmemiş değişiklik ve yolda çıkanlar]]
+    - sade:: Panelde her satır Türkçe; tıklayınca ilgili iş açılır.
+    - efor:: sonnet-medium
+  - [ ] **49b** Testler: rapor bölümleri, durum çıktısı, panel aynı satırları gösterir [id:: mot-kos-49b] ^mot-kos-49b
+    - kaynak:: [[F-0025 Koşu sonu hatırlatma commit'lenmemiş değişiklik ve yolda çıkanlar]]
+    - sade:: Rapor, sohbet ve panelin aynı şeyi gösterdiği testle denetlenir.
+    - efor:: sonnet-medium
+- [ ] **50** Kayıp: 22:25'te çalışma ağacı 19:45 stash hâline döndü; 19:45–22:25 commit'lenmemiş iş (Durdur düğmesi kodu, MOT-KOS-41…45, F-0022/23/24 maddeleri, olaylar) silindi; kurtarma ve önleme [id:: mot-kos-50] ^mot-kos-50
+  - kabul:: kişi kurtarma yolunu seçer (oturum dökümü / dosya yedeği / yeniden yap); kaybolan maddeler ve kod geri gelir ya da bilerek bırakılır; işçinin geri yükleme yolu başka işin değişikliğine dokunamaz (test)
+  - boyut:: L
+  - efor:: opus-high
+  - oncelik:: P0
+  - kisi:: karar
+  - sade:: Koşu sırasında kaydedilmemiş iki buçuk saatlik iş eski hâle dönerek silindi; kurtarılmalı.
+  - bulundu:: mot-kos-48
+  - soru:: MOT-KOS-50 kurtarma bitince kurtarılan hâl hemen commit'lensin mi?
+  - secenek:: Evet, tek commit
+  - secenek:: Hayır, sonra karar veririm
+  - oneri:: Evet, tek commit
+  - karar:: K-0136
+  - onay:: kişi 2026-11-28 panelden: onay

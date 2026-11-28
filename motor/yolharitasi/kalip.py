@@ -40,7 +40,7 @@ def indirge(metin: str) -> str:
 
 
 def anahtar(olay_ad: str, kayit: dict[str, Any]) -> str | None:
-    """Kayıttan kalıp anahtarı: `ret|<kalıp>` ya da `sorun-<tür>|<kalıp>`. Nedeni olmayan kayıt None."""
+    """Kayıttan kalıp anahtarı: `ret|<kalıp>` ya da `sorun-<tür>[-<sınıf>]|<kalıp>`. Nedeni olmayan kayıt None."""
     neden = str(kayit.get("neden") or "")
     if not neden.strip():
         return None
@@ -50,7 +50,10 @@ def anahtar(olay_ad: str, kayit: dict[str, Any]) -> str | None:
     if olay_ad == "bitti_reddi":
         return f"ret|{kalip}"
     if olay_ad == "sorun":
-        return f"sorun-{kayit.get('tur') or 'genel'}|{kalip}"
+        sinif = str(kayit.get("sinif") or "")
+        if sinif == "kapi":
+            return None  # kapı onay sorusu hata değil, kişiye soru: tekrar sayacına girmez (MOT-KOS-45)
+        return f"sorun-{kayit.get('tur') or 'genel'}{'-' + sinif if sinif else ''}|{kalip}"
     return None
 
 
@@ -265,3 +268,27 @@ def doldur(ayar: Ayar, ad: str, sebep: str, cozum: str) -> str:
         not_yaz(indeks, yeni)
     olay.yaz(ayar.durum_dizini, "ders_doldu", ders=ad)
     return ad
+
+
+def sorun_dersi(ayar: Ayar, tur: str, baslik: str, sinif: str = "") -> tuple[str | None, bool]:
+    """Sorunun kalıbına açılmış ders: (ders adı ya da None, hâlâ taslak mı). Hafıza yoksa ya da taslak açılmadıysa (None, False)."""
+    a = anahtar("sorun", {"neden": baslik, "tur": tur, "sinif": sinif})
+    if a is None:
+        return None, False
+    ad = next((k.get("ders") for k in olay.oku(ayar.durum_dizini) if k.get("olay") == TASLAK_OLAY and k.get("kalip") == a), None)
+    if not ad:
+        return None, False
+    return str(ad), str(ad) in dict(bekleyenler(ayar))
+
+
+def tekrar_onerisi(ayar: Ayar, tur: str, baslik: str, sinif: str = "") -> str | None:
+    """Kalıp ESIK'e ulaştıysa dersin ötesinde kalıcı çözüm önerisi: kapı sınıfı kapı önerisine, gerisi paket kuralına döner."""
+    a = anahtar("sorun", {"neden": baslik, "tur": tur, "sinif": sinif})
+    bilgi = None if a is None else say(olay.oku(ayar.durum_dizini)).get(a)
+    if bilgi is None or bilgi["sayi"] < ESIK:
+        return None
+    sade = a.split("|", 1)[1] if a else ""
+    return (
+        f"'{sade}' {bilgi['sayi']} kez tekrarladı: ders yetmiyor; "
+        + ("kapı önerisi olarak ekle (kişiye sorulacak onay turu)" if sinif == "kapi" else "paket kuralına ekle (skills/yh/reference/kos.md) ya da kapı öner")
+    )

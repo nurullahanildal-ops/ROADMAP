@@ -96,6 +96,7 @@ function canliDurum(kok, simdi, yasiyor) {
     son: s && s.arac ? s.arac + (s.ayrinti ? " · " + s.ayrinti : "") : "",
     adimlar: adimlar.slice(-8),
     guncelleme: t,
+    durIstegi: fs.existsSync(path.join(kok, ...DURUM, "kos_dur_istegi")), // Durdur basıldı, madde bitince durur (MOT-HRT-31b)
   };
 }
 
@@ -128,6 +129,35 @@ function notYolu(kok, istek, ekKasalar) {
     if (rel && !rel.startsWith("..") && !path.isAbsolute(rel)) return hedef;
   }
   return null;
+}
+
+// Bağ çözücü (MOT-HRT-19b-1): [[ad]], [[ad#bölüm]], [[ad|takma]] (köşeli parantezli ya da çıplak) dosya adıyla not yoluna çözülür.
+// Dönüş: {ad, bolum, takma, yol, cozuldu}; bulunamayan {cozuldu:false, yol:null}. Yol notYolu denetiminden geçer.
+function bagCoz(kok, bag, ekKasalar) {
+  let h = String(bag == null ? "" : bag).trim().replace(/^\[\[/, "").replace(/\]\]$/, "");
+  let takma = "", bolum = "";
+  const b = h.indexOf("|");
+  if (b >= 0) { takma = h.slice(b + 1).trim(); h = h.slice(0, b); }
+  const d = h.indexOf("#");
+  if (d >= 0) { bolum = h.slice(d + 1).trim(); h = h.slice(0, d); }
+  const ad = h.trim().replace(/\.md$/i, "");
+  const sonuc = { ad: ad, bolum: bolum, takma: takma, yol: null, cozuldu: false };
+  if (!ad) return sonuc;
+  const kokler = [path.join(kok, "yol-haritasi")].concat((ekKasalar || []).map(String).filter(Boolean));
+  const norm = (x) => x.replace(/\\/g, "/").toLowerCase();
+  const hedef = norm(ad);
+  let en = null;
+  for (const k of kokler) {
+    for (const f of mdler(k, [])) {
+      const y = notYolu(kok, f, ekKasalar);
+      if (!y) continue;
+      const tam = norm(y.replace(/\.md$/i, ""));
+      if (tam === hedef || tam.endsWith("/" + hedef)) { en = y; break; }
+    }
+    if (en) break;
+  }
+  if (en) { sonuc.yol = en; sonuc.cozuldu = true; }
+  return sonuc;
 }
 
 // Ön bilgi (--- ... ---) atılır; satır sonundaki ^kod çapası ve "anahtar:: değer" alanları sadeleşir
@@ -245,6 +275,11 @@ function cevapKomutu(kok, c, bugun) {
   if (c.tur === "onden") return [...taban, "cevap", c.kod, "--onden", (ret ? "ret: " : "") + kayit];
   if (c.tur === "soru") return [...taban, "cevap", c.kod, (ret ? "ret: " : "") + kayit];
   return null;
+}
+
+// Canlı bantta Durdur (MOT-HRT-31b): `yh kos dur --kisi`; eldeki madde bitince durur, gece kipi de durur.
+function durKomutu(kok) {
+  return ["-3.12", "-m", "yolharitasi", "--kok", kok, "kos", "dur", "--kisi"];
 }
 
 // Claude'a sor (MOT-KOS-37e): düğme `yh iste <tür> <hedef>` çağırır; tür ve hedef doğrulanır.
@@ -541,6 +576,14 @@ function activate(context, vscode, calistir) {
         t.sendText(e.metin, e.calistir);
         return;
       }
+      if (m && m.dur) {
+        calistir(k, durKomutu(k), (err, out, errout) => {
+          if (err) vscode.window.showWarningMessage("yh: durdurma isteği yazılamadı: " + String(errout || err.message).slice(0, 200));
+          else if (vscode.window.showInformationMessage) vscode.window.showInformationMessage("yh: " + String(out).trim().slice(0, 120));
+          canliHafif();
+        });
+        return;
+      }
       if (m && m.iste) {
         const args = isteKomutu(k, m.iste);
         if (!args) return;
@@ -633,4 +676,4 @@ function activate(context, vscode, calistir) {
 
 function deactivate() {}
 
-module.exports = { kenarCanli, canliDurum, pidYasiyor, beyinIndeks, notAra, okuyucuYolu, notYolu, notSadelestir, notOku, KAYNAK, MOTOR, ozet, eskiMi, yenileKomutu, kenarSayfa, kacis, anlik, sonBakisFark, bildirimMetni, activate, deactivate, sayfa, csp, nonceUret, canliKod, bul, durumMetni, cevapKomutu, isteKomutu, eylemKomutu, bugunTarih, pyBaslat };
+module.exports = { bagCoz, kenarCanli, canliDurum, pidYasiyor, beyinIndeks, notAra, okuyucuYolu, notYolu, notSadelestir, notOku, KAYNAK, MOTOR, ozet, eskiMi, yenileKomutu, kenarSayfa, kacis, anlik, sonBakisFark, bildirimMetni, activate, deactivate, sayfa, csp, nonceUret, canliKod, bul, durumMetni, cevapKomutu, durKomutu, isteKomutu, eylemKomutu, bugunTarih, pyBaslat };

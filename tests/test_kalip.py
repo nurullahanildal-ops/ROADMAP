@@ -23,6 +23,8 @@ class IndirgeTesti(unittest.TestCase):
         self.assertEqual(kalip.anahtar("bitti_reddi", {"neden": "x 5"}), "ret|x")
         self.assertEqual(kalip.anahtar("sorun", {"neden": "x 5", "tur": "engel"}), "sorun-engel|x")
         self.assertIsNone(kalip.anahtar("sorun", {"tur": "engel"}))
+        self.assertEqual(kalip.anahtar("sorun", {"neden": "x", "tur": "engel", "sinif": "hata"}), "sorun-engel-hata|x")
+        self.assertIsNone(kalip.anahtar("sorun", {"neden": "x", "tur": "karar", "sinif": "kapi"}))
         self.assertIsNone(kalip.anahtar("bitti", {"neden": "x"}))
 
     def test_say(self) -> None:
@@ -144,3 +146,23 @@ class TaslakTesti(KasaTesti):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class DersDongusuTesti(TaslakTesti):
+    def uc_sorun(self) -> list[str]:
+        self.hafiza_ac()
+        islem.basla(self.ayar, "be-ses-2")
+        return [islem.sorun(self.ayar, "be-ses-2", f"WebSocket kopuyor {i}", "engel", cozum="yeni")["id"] for i in range(3)]
+
+    def test_dolmamis_taslakla_engel_kapanmaz(self) -> None:
+        ids = self.uc_sorun()
+        with self.assertRaises(YhHata) as e:
+            islem.kapat(self.ayar, ids[0])
+        self.assertIn("taslak ders dolmadan", str(e.exception))
+
+    def test_doldurunca_ders_kendiliginden_baglanir(self) -> None:
+        ids = self.uc_sorun()
+        kalip.doldur(self.ayar, self.taslaklar()[0]["ders"], "Bağlantı zaman aşımı.", "Yeniden bağlan.")
+        _, uyari = islem.kapat_uyarili(self.ayar, ids[0])
+        self.assertFalse(any("ders yazılmadan" in u for u in uyari))
+        self.assertTrue(any("tekrarladı" in u and "paket kuralına" in u for u in uyari))

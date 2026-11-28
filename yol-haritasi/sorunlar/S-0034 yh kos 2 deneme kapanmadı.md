@@ -3,8 +3,9 @@ tur: sorun
 id: S-0034
 madde: yay-her-1n
 sorun_turu: engel
-durum: acik
+durum: kapali
 tarih: 2026-11-28
+kapanis: 2026-11-28
 ---
 # S-0034 yh kos: 2 deneme kapanmadı
 

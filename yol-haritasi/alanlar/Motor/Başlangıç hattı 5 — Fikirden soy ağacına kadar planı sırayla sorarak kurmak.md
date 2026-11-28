@@ -30,17 +30,42 @@ efor: opus-high
   - kaynak:: [[K-0102 Yarım proje koşusunu baştan sona tek komutla başlatan akış yok]]
   - sade:: Kurulumdan sonra kararlar kendiliğinden sorgulanır; ayrıca komut yazılmaz.
   - kanit:: test 888/888 (unittest discover; tests/test_sorgu_zincir.py 6/6: sorgu kaydı kişi komutu olmadan, anlam soruları tek onay turunda, açık KRİTİK kod kapısını kapatır) · ruff temiz · mypy temiz · dosya: tests/test_sorgu_zincir.py
-- [ ] **26e** Araç denetimi adımı: zincirde sorgudan sonra çalışır, önerileri tek onay turuna verir [id:: mot-bas-26e] [dependsOn:: ekl-kur-6d] ^mot-bas-26e
+- [x] **26e** Araç denetimi adımı: zincirde sorgudan sonra çalışır, önerileri tek onay turuna verir [id:: mot-bas-26e] [dependsOn:: ekl-kur-6d] ^mot-bas-26e
   - ust:: mot-bas-26
   - kabul:: yarım zincirde sorgudan sonra araç denetimi çalışır; kapat / koru / ekle önerileri tek onay turunda (test)
   - boyut:: S
   - efor:: sonnet-medium
   - kaynak:: [[K-0102 Yarım proje koşusunu baştan sona tek komutla başlatan akış yok]]
   - sade:: Yarım projede gereksiz araçlar zincirin içinde bulunur ve sorulur.
-- [ ] **26f** Bitiş kartı: amaç, mimari bulgular, kararlar, yeni sıra, araç değişiklikleri ve harcanan token tek kartta [id:: mot-bas-26f] ^mot-bas-26f
+  - kanit:: test: tests.test_arac_zincir 5/5 geçti; tüm takım 929 testten 920 geçti, 9 hata tests/test_bitis.py (başka iş, bitis.py CLI'ı yok); ruff temiz
+- [x] **26f** Bitiş kartı: amaç, mimari bulgular, kararlar, yeni sıra, araç değişiklikleri ve harcanan token tek kartta [id:: mot-bas-26f] ^mot-bas-26f
   - ust:: mot-bas-26
   - kabul:: zincir bitince ≤ 2 KB tek kart, yh devir ile aynı biçim; harcanan token ölçümden (test)
   - boyut:: S
   - efor:: opus-high
   - kaynak:: [[K-0102 Yarım proje koşusunu baştan sona tek komutla başlatan akış yok]]
   - sade:: Yarım proje analizi bitince kişi tek kartta neyin bulunduğunu ve sırada ne olduğunu görür.
+  - kanit:: test 9/9 tests/test_bitis.py (kart devir biçimi, ≤2 KB, token oturum kaydından ölçülür, kayıt yoksa ölçülemedi); tam paket test 929/929 OK; ruff temiz; mypy 71 dosya temiz; dosya: motor/yolharitasi/bitis.py
+- [x] **27** Yarım hat zinciri bitiş kartına varmıyor: test komutu olmayan projede taban adımı hep bayat kalıyor [id:: mot-bas-27] ^mot-bas-27
+  - efor:: sonnet-medium
+  - sade:: Test komutu olmayan yarım projede zincir bitmiyor, bitiş kartı çıkmıyor.
+  - bulundu:: mot-bas-23
+  - kanit:: test 931/931 OK; test 2/2 tests/test_taban_komutsuz.py (komutsuz projede taban taze, yeniden yazılınca bayat kalmaz); hata yeniden üretilemedi, kod değişmedi; ruff temiz; dosya: tests/test_taban_komutsuz.py
+- [ ] **28** Sapma: yarim mimari / backend / yapi düz çalışınca zincire yazılmıyor, bitiş kartı 'Eksik' diyor; skill komutları kayıt yazmıyor (quest3_kask denemesi) [id:: mot-bas-28] ^mot-bas-28
+  - not:: 19:43 kaybında kodu gitti; kod refs/yh-kurtarma/kayip-1943 içinde duruyor, taşı ya da yeniden yap (MOT-KOS-50)
+  - efor:: opus-high
+  - sade:: Üç mimari denetim adımı zincire kaydolmuyor, bitiş kartı eksik görünüyor.
+  - bulundu:: mot-bas-23
+- [ ] **29** Sapma: ağaç adımı aynı başlıklı kardeş maddeler üretiyor; sorgu taraması 17 yinelenen, 5 soruyu onay turuna yığıyor (quest3_kask denemesi) [id:: mot-bas-29] ^mot-bas-29
+  - not:: 19:43 kaybında kodu gitti; kod refs/yh-kurtarma/kayip-1943 içinde duruyor, taşı ya da yeniden yap (MOT-KOS-50)
+  - efor:: sonnet-medium
+  - sade:: Ağaç aynı işi birkaç kez açıp kişiye gereksiz soru sordurtuyor.
+  - bulundu:: mot-bas-23
+- [ ] **30** Deney ve araçlar [id:: mot-bas-30] ^mot-bas-30
+  - kaynak:: [[F-0027 Dağınık projeyi kayıpsız toplama dal, dağılmış kod, ölü kod]]
+  - sade:: Dal aracı denenir, gereken araçların kurulu olup olmadığı bakılır.
+  - efor:: sonnet-medium
+  - [ ] **30a** Dal aracı geçici depoda deney: etkileşimsiz kullanım, uzak depo yokken davranış, birleştirme ve geri alma [id:: mot-bas-30a] ^mot-bas-30a
+    - kaynak:: [[F-0027 Dağınık projeyi kayıpsız toplama dal, dağılmış kod, ölü kod]]
+    - sade:: Dal aracı denenir; sorusuz çalışıp çalışmadığı ve geri alma kanıtlanır.
+    - efor:: opus-high

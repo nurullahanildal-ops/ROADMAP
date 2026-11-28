@@ -144,5 +144,45 @@ class TamDolu(unittest.TestCase):
             self.assertIn("<aside", js("cekmeceHtml", veri, json.dumps(kod)))
 
 
+class BuradaKaynakTest(unittest.TestCase):
+    """MOT-HRT-30a: Buradasın kodu tek yardımcıdan; canlıysa canlı madde, değilse pano.simdi (yol, metro, hat, ağaç)."""
+
+    VERI: dict[str, Any] = {
+        "pano": {"simdi": {"kod": "A-1"}},
+        "yol": [
+            {"kod": "A-1", "baslik": "birinci", "alan": "Motor", "ana": "Motor", "durum": "yapiliyor", "ust": ""},
+            {"kod": "A-2", "baslik": "ikinci", "alan": "Arayüz", "ana": "Arayüz", "durum": "hazir", "ust": ""},
+        ],
+    }
+
+    def test_yardimci(self) -> None:
+        self.assertEqual(js("buradaKod", self.VERI, "null"), "A-1")
+        self.assertEqual(js("buradaKod", self.VERI, json.dumps({"canli": False, "kod": "A-2"})), "A-1")
+        self.assertEqual(js("buradaKod", self.VERI, json.dumps({"canli": True, "kod": "A-2"})), "A-2")
+        self.assertEqual(js("buradaKod", self.VERI, json.dumps({"canli": True, "kod": ""})), "A-1")
+
+    def test_dort_gorunum_ayni_kaynak(self) -> None:
+        for fonk in ("yolHtml", "metroHtml", "metroHatHtml", "metroAgacHtml"):
+            ara = ["null"] if fonk != "metroAgacHtml" else ["null", "null", "null"]
+            pano = js(fonk, self.VERI, *ara, "null")
+            canli = js(fonk, self.VERI, *ara, json.dumps({"canli": True, "kod": "A-2"}))
+            self.assertIn("Buradasın", pano, fonk)
+            self.assertIn("Buradasın", canli, fonk)
+            self.assertNotEqual(pano, canli, fonk)
+
+    def test_metro_varsayilan_canli_dala_iner(self) -> None:
+        """MOT-HRT-30b: seçim yokken açılış canlı maddenin dalı; seçim varsa korunur; harita.html canlidurumda yeniden çizer."""
+        canli = json.dumps({"canli": True, "kod": "A-2"})
+        pano = js("metroAgacHtml", self.VERI, "null", "null", "null", "null")
+        acik = js("metroAgacHtml", self.VERI, "null", "null", "null", canli)
+        self.assertIn("Motor › alt dallar", pano)
+        self.assertIn("Arayüz › alt dallar", acik)
+        sec = json.dumps({"ana": "Motor", "alan": "", "madde": ""})
+        korunan = js("metroAgacHtml", self.VERI, "null", sec, "null", canli)
+        self.assertIn("Motor › alt dallar", korunan)
+        html = (Path(__file__).resolve().parent.parent / "harita" / "harita.html").read_text(encoding="utf-8")
+        self.assertRegex(html, r"canlidurum !== undefined\) \{[\s\S]{0,500}buradaKod[\s\S]{0,300}yolCiz\(\)")
+
+
 if __name__ == "__main__":
     unittest.main()

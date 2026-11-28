@@ -179,6 +179,34 @@ class IstekTesti(KasaTesti):
         self.assertEqual(sonuc.get("kapanan_sorun"), [str(sid)])
         self.assertEqual(istek.liste(self.ayar)[0].durum, "çözüldü")
 
+    def test_cozumsuz_sorun_durum_ve_devirde_gorunur(self) -> None:
+        from yolharitasi import devir, islem
+        from yolharitasi.harita import Harita
+
+        sid, *_ = islem.sorun(self.ayar, "be-ses-2", "kopuyor", "engel").values()
+        h = Harita.yukle(self.ayar)
+        satir = istek.cozumsuz_satiri(h)
+        if not [s for s in istek.cozumsuz(h) if s.id == str(sid)]:
+            self.skipTest("sorun açılırken çözüm maddesi bağlandı")
+        self.assertIn(str(sid), satir)
+        self.assertIn(f"sorun {satir}", kos.durum_metni(self.ayar))
+        self.assertIn(f"Sorun   {satir}", devir.kart(self.ayar, baglam=0, yaz=False))
+
+    def test_cozum_uret_paketi_zenginlesir(self) -> None:
+        from yolharitasi import islem
+        from yolharitasi.harita import Harita
+
+        sid, *_ = islem.sorun(self.ayar, "be-ses-2", "kopuyor", "engel").values()
+        h = Harita.yukle(self.ayar)
+        mid = h.sorunlar[str(sid)].madde
+        olay.yaz(self.ayar.durum_dizini, "kos_deneme", id=mid, ozet="ilk deneme kapanmadı: test kırmızı")
+        istek.ekle(self.ayar, "sorun", str(sid))
+        (kod,) = istek.uygula(self.ayar)
+        h = Harita.yukle(self.ayar)
+        satirlar = istek.baglam(self.ayar, h, h.maddeler[kod.lower()])
+        metin = " | ".join(satirlar)
+        self.assertIn("istek deneme 1: ilk deneme kapanmadı: test kırmızı", metin)
+
     def test_kos_istek_uygula_hata_surucuyu_dusurmez(self) -> None:
         with mock.patch.object(istek, "uygula", side_effect=RuntimeError("x")):
             kos._istek_uygula(self.ayar)

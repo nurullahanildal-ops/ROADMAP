@@ -105,11 +105,12 @@ def _ayristirici() -> argparse.ArgumentParser:
         " · bosluk = başlangıç hattı aşamaları ↔ var olan, yalnız eksikleri sor (MOT-BAS-2e)"
         " · ayikla = yarım işe bitir / dondur / at önerisi tek turda, borç sorun olur (MOT-BAS-2f)"
         " · sira = yeni sıra: önce kırık, sonra en çok iş açan yarım, en son yeni dal (MOT-BAS-2g)"
-        " · tur = ertelenen kişi onaylarının hepsi tek soruda; cevap gelince zincir sürer (MOT-BAS-26c)",
+        " · tur = ertelenen kişi onaylarının hepsi tek soruda; cevap gelince zincir sürer (MOT-BAS-26c)"
+        " · bitis = zincir bittiyse tek bitiş kartı: amaç, mimari, kararlar, yeni sıra, araç, harcanan token (MOT-BAS-26f)",
     )
     k.add_argument(
         "eylem",
-        choices=("agac", "mimari", "backend", "yapi", "bulgular", "amac", "taban", "bosluk", "ayikla", "sira", "tur"),
+        choices=("agac", "mimari", "backend", "yapi", "bulgular", "amac", "taban", "bosluk", "ayikla", "sira", "tur", "bitis"),
     )
     k.add_argument(
         "--uygula",
@@ -306,6 +307,7 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("id", nargs="?", default="")
     k.add_argument("--azami", type=int, default=100, help="sur: en çok kaç madde")
     k.add_argument("--kip", choices=("kos", "gece"), default="gece", help="sur / devret: kos (dal yok) | gece (dal, bekler)")
+    k.add_argument("--kisi", action="store_true", help="dur: gece kipini de durdur (madde arası, eldeki kesilmez)")
     k.add_argument("--ozet", default="", help="kaydet: alt ajanın ≤ 5 satırlık sonucu")
     k.add_argument("--baslatma", action="store_true", help="sonraki: maddeyi [/] yapma (yalnız bak)")
     k.add_argument("--gozetimsiz", action="store_true", help="sonraki: kişi kapılı maddeyi [?]'ye alıp atla (kişi yok)")
@@ -323,6 +325,14 @@ def _ayristirici() -> argparse.ArgumentParser:
         action="store_true",
         help="yarım hat zinciri (MOT-BAS-26d): adım _durum/yarim.json'a yazılır; tara yarım modunu da çalıştırır, paket"
         " istemi _durum/sorgu_paket.md, bulgu _durum/sorgu_ajan.md okur, uygula anlam sorularını tek onay turuna erteler",
+    )
+    k.add_argument("--dugum", default="", help="--tur: onay turunun kurulum maddesi (yoksa yarım kurulum maddesi)")
+    k = alt.add_parser("arac", help="projenin araç denetimi: kapat / koru / ekle önerisi (MOT-BAS-26e)")
+    k.add_argument("eylem", choices=("denetle",), nargs="?", default="denetle")
+    k.add_argument(
+        "--tur",
+        action="store_true",
+        help="yarım hat zinciri: öneri tek onay turuna ertelenir, adım zincir kaydına yazılır",
     )
     k.add_argument("--dugum", default="", help="--tur: onay turunun kurulum maddesi (yoksa yarım kurulum maddesi)")
     alt.add_parser("durum-satiri", help="statusLine için tek satır: kos canlı durumu ya da yüzde + sıradaki (F-0008)")
@@ -508,6 +518,8 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
             oz = faz.uygula(ayar, Path(a.dosya), a.kuru)
             kms = oz["kilometre"]
             print(f"{'kuru: ' if a.kuru else ''}{len(kms)} kilometre, {oz['madde']} madde · {', '.join(kms)}")
+    elif a.komut == "arac":
+        return _arac_denetle(a, ayar)
     elif a.komut == "sorgula":
         if a.tur:
             return _sorgula_zincir(a, ayar)
@@ -537,7 +549,7 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
             for et, v in kos.limit_tazele(ayar, time.time()).items():
                 print(et, " · ".join(f"{kos.LIMIT_ADI[k]} %{d['utilization']:.0f}" for k, d in v.items()))
         elif a.eylem == "dur":
-            print(kos.dur_iste(ayar))
+            print(kos.dur_iste(ayar, kisi=a.kisi))
         elif a.eylem == "bekci":
             print(kos.bekci(ayar, azami=a.azami))
         elif a.eylem == "devret":
@@ -868,6 +880,8 @@ def calistir(argv: list[str]) -> int:
     kod = _calistir(a, ayar)
     # yarim göster kipi haritaya yazmaz
     salt = a.komut == "yarim" and not (a.uygula or a.sor or a.onay or a.tur or a.eylem == "tur")
+    if a.komut in ("yarim", "sorgula", "arac", "cevap") and not salt and not (a.komut == "yarim" and a.eylem == "bitis"):
+        _bitis_bak(ayar)  # zincir bu komutla bittiyse bitiş kartı (MOT-BAS-26f)
     salt = salt or (a.komut == "devir" and a.yazma)  # devir --yazma dosya yazmaz
     for u in ag.yay(ayar, a.komut, salt=salt):
         print(u, file=sys.stderr)
@@ -896,6 +910,8 @@ def _yarim_kayitli(a: argparse.Namespace, ayar: Ayar) -> int:
     from . import onaytur, zincir
 
     eylem = a.eylem
+    if eylem == "bitis":
+        return _yarim_bitis(ayar)
     a.komut = "yarim_"
     ikiz = _Ikiz(sys.stdout)
     # --tur (MOT-BAS-26c): kişi soruları maddeye düşmez, tek onay turuna ertelenir; kişisiz adımlar sürer
@@ -917,6 +933,45 @@ def _yarim_kayitli(a: argparse.Namespace, ayar: Ayar) -> int:
         for b in zincir.kaydet(ayar, adim, girdi, cikti, bekliyor=ertelendi):
             print(f"zincir: {b} bayat, yeniden sıraya girdi", file=sys.stderr)
     return kod
+
+
+def _yarim_bitis(ayar: Ayar) -> int:
+    """`yh yarim bitis` (MOT-BAS-26f): zincir bittiyse bitiş kartını yazar ve gösterir; bitmediyse engeli söyler."""
+    from . import bitis, zincir
+
+    metin = bitis.kart(ayar)
+    if metin is None:
+        print(f"zincir bitmedi: {bitis.engel(zincir.oku(ayar))}")
+        return 1
+    print(metin)
+    return 0
+
+
+def _bitis_bak(ayar: Ayar) -> None:
+    """Zincir adımı yazan komuttan sonra: zincir bu komutla bittiyse bitiş kartı bir kez kendiliğinden çıkar."""
+    from . import bitis
+
+    if metin := bitis.kendiliginden(ayar):
+        print(metin)
+
+
+def _arac_denetle(a: argparse.Namespace, ayar: Ayar) -> int:
+    """`yh arac denetle [--tur]` (MOT-BAS-26e): öneriler yazılmaz, kapatma önerisi kişi onayına (tek onay turu) ertelenir."""
+    from . import arac, onaytur, yarim, zincir
+
+    if not a.tur:
+        print(arac.metin(arac.tara(ayar)) or "araç denetimi: öneri yok")
+        return 0
+    dugum = a.dugum or yarim.kurulum_dugumu(ayar)
+    with onaytur.toplama("arac") as top:
+        cikti = arac.denetle(ayar, dugum)
+    print(cikti)
+    if top.ertelenen:
+        n = onaytur.isaretle(ayar, dugum)
+        print(f"onay turu: {n} konu kişi onayı bekliyor; kod kapısı kapalı, kişisiz adımlar sürer (yh yarim tur)")
+    for b in zincir.kaydet(ayar, "MOT-BAS-26e", f"arac denetle dugum={dugum} tur", cikti, bekliyor=bool(top.ertelenen)):
+        print(f"zincir: {b} bayat, yeniden sıraya girdi", file=sys.stderr)
+    return 0
 
 
 def _sorgula_zincir(a: argparse.Namespace, ayar: Ayar) -> int:

@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: kisi
 tarih: 2026-11-28
 dugum: yay-her-11
+uygulandi: 2026-11-28
 ---
 # K-0119 YAY-HER-11 İstek I-0003: sorun S-0032 için çözüm üret: kişi kategorisi gerekiyor; onaylıyor musun? (verilirse maddeye `onay:: kisi` yazılır); onaylıyor musun?
 

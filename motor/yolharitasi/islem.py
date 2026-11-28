@@ -500,7 +500,10 @@ def sorun(
     belirti: str = "",
     kanit: str = "",
     bekle: str = "",
+    sinif: str = "",
 ) -> dict[str, Any]:
+    """Sorun kaydı (§7). `sinif`: kos teşhis turunun neden sınıfı (MOT-KOS-43: kapi, bagimlilik, buyuk, dis, hata);
+    kayda `sinif:` olarak, olaya `sinif` alanı olarak yazılır."""
     if tur not in SORUN_TURLERI:
         raise YhHata(f"--tur {'|'.join(SORUN_TURLERI)}")
     if cozum == "fikir":
@@ -526,6 +529,8 @@ def sorun(
         ]
         if etiket:
             satirlar.append(f"etiket: {etiket}")
+        if sinif:
+            satirlar.append(f"sinif: {sinif}")
         satirlar += ["---", f"# {sid} {baslik}", "", f"- Madde: [[{m.alan.yol.stem}#^{m.blok or m.id}|{m.kod}]]"]
         satirlar.append(f"- Belirti: {belirti or baslik}")
         if kanit:
@@ -560,7 +565,7 @@ def sorun(
             _on_ayarla(yol, "cozum", cozum_id)
             sonuc["cozum"] = _yukle(ayar).madde(cozum_id).kod
             sonuc["oncelik"] = oncelik
-        _olay(ayar, "sorun", sorun=sid, id=m.id, tur=tur, cozum_id=cozum_id, neden=baslik)
+        _olay(ayar, "sorun", sorun=sid, id=m.id, tur=tur, cozum_id=cozum_id, neden=baslik, sinif=sinif or None)
         return sonuc
 
 
@@ -616,6 +621,16 @@ def _sorun_kapat(ayar: Ayar, h: Harita, s: Sorun, not_: str, ders: str) -> list[
                 f"{s.id}: aynı etiketli ({s.etiket}) önceki sorun var ({', '.join(ayni)}); ders notu yazılmadan "
                 f"kapanmaz: yh kapat {s.id} --ders <not yolu>"
             )
+    taslak, bekliyor = kalip.sorun_dersi(ayar, s.tur, s.baslik, s.sinif)
+    if taslak and bekliyor and not ders and s.tur == "engel":
+        raise YhHata(
+            f"{s.id}: taslak ders dolmadan engel kapanmaz ({taslak}); sebep ve çözümü biliyorsan: "
+            f'yh ders doldur {taslak} --sebep "…" --cozum "…"'
+        )
+    if taslak and not bekliyor and not ders:
+        hafiza = ayar.baglayici("hafiza")
+        if hafiza is not None and (hafiza / f"{taslak}.md").is_file():
+            ders = str(hafiza / f"{taslak}.md")  # çözüm dersi doldurduysa kapanış kendiliğinden bağlar
     if ders and not Path(ders).expanduser().exists() and not (ayar.kok / ders).exists():
         raise YhHata(f"ders notu yok: {ders}")
     _on_ayarla(s.yol, "durum", "kapali")
@@ -632,7 +647,11 @@ def _sorun_kapat(ayar: Ayar, h: Harita, s: Sorun, not_: str, ders: str) -> list[
         if not acik_baska:
             _kutu(ayar, m.id, " ")
     _olay(ayar, "sorun_kapandi", sorun=s.id, id=s.madde, not_=not_ or None, ders=ders or None)
-    return _ders_uyarilari(h, s, ders)
+    uyarilar = _ders_uyarilari(h, s, ders)
+    oneri = kalip.tekrar_onerisi(ayar, s.tur, s.baslik, s.sinif)
+    if oneri:
+        uyarilar.append(f"{s.id}: {oneri}")
+    return uyarilar
 
 
 def kapat(ayar: Ayar, sorun_id: str, not_: str = "", ders: str = "") -> str:

@@ -53,7 +53,7 @@ def oncelik(ayar: Ayar, kimlik: str, deger: str, neden: str) -> None:
 
 AYARLANABILIR = frozenset(
     {"kabul", "boyut", "efor", "oncelik", "dosyalar", "dogrulama", "kaynak", "not", "kisi", "onay", "kilometre"}
-    | {"secenek", "oneri"}
+    | {"secenek", "oneri", "oturum"}
 )
 
 

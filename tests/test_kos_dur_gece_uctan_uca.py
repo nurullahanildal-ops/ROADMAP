@@ -116,3 +116,29 @@ class KosDurGeceUctanUcaTesti(KasaTesti):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class KosDurKisiGeceTesti(KosDurGeceUctanUcaTesti):
+    """MOT-HRT-31a: `dur --kisi` gece kipinde de durdurur, eldeki madde kesilmez."""
+
+    def test_kisi_isareti_gece_kipini_madde_arasinda_durdurur(self) -> None:
+        cagrilar: list[str] = []
+
+        def sahte(ayar, istem, model, efor):  # type: ignore[no-untyped-def]
+            cagrilar.append(istem)
+            kimlik = next(i for i in self.isler if f"PAKET {self.harita().madde(i).kod}" in istem)
+            kos.dur_iste(ayar, kisi=True)  # madde sürerken istek gelir
+            islem.bitti(ayar, kimlik, "test 1/1")
+            return 0, "durum: bitti"
+
+        son = kos.sur(self.ayar, calistir=sahte, azami=4, dal_ac=False, kip="gece")
+        self.assertEqual(len(cagrilar), 1)
+        self.assertIn("dur isteği (kişi döndü)", son)
+        self.assertEqual([self.kutu(i) for i in range(4)], ["x", " ", " ", " "], "eldeki madde bitti, kesilmedi")
+        self.assertFalse(kos.dur_isareti(self.ayar).exists())
+
+    def test_duz_dur_gece_kipinde_yine_yok_sayilir(self) -> None:
+        self.assertIn("kişi", kos.dur_iste(self.ayar, kisi=True))
+        self.assertEqual(kos.dur_isareti(self.ayar).read_text(encoding="utf-8"), "kisi")
+        kos.dur_iste(self.ayar)
+        self.assertEqual(kos.dur_isareti(self.ayar).read_text(encoding="utf-8"), "dur")

@@ -78,8 +78,14 @@ class KosTesti(KasaTesti):
         self.assertIn("model: opus · efor: high", t, "tekrar efor +1")
         self.assertTrue(t.endswith("devam: yeni ajan"), "model değişti: yeni ajan")
         self.assertIn("deneme: 2.", kos.sonraki(self.ayar))
-        d = kos.kaydet(self.ayar, self.bir, "durum: yine kapanmadı")
-        self.assertTrue(d.startswith("DUR") and "sorun açıldı" in d, d)
+        t2 = kos.kaydet(self.ayar, self.bir, "durum: yine kapanmadı")
+        self.assertTrue(t2.startswith("TEŞHİS"), "2. başarısızlıkta DUR yerine teşhis turu: " + t2)
+        self.assertEqual([s for s in self.harita().sorunlar.values() if s.madde == self.bir], [], "teşhisten önce sorun açılmaz")
+        p = kos.sonraki(self.ayar)
+        self.assertIn(f"görev: TEŞHİS {self.kod(self.bir)}", p)
+        self.assertIn("deneme 2: durum: yine kapanmadı", p, "teşhis paketi deneme özetlerini taşır")
+        d = kos.kaydet(self.ayar, self.bir, "durum: kapanmadı")  # teşhis satırı yok: eski yol
+        self.assertTrue(d.startswith("DUR") and "teşhis satırı tanınmadı" in d and "sorun açıldı" in d, d)
         self.assertEqual(self.harita().madde(self.bir).kutu, "!")
         self.assertTrue(kos.sonraki(self.ayar).startswith("DUR"), "engelli madde ve bağımlısı yürümez")
         from yolharitasi import olay
@@ -483,8 +489,9 @@ class KosTesti(KasaTesti):
             return 0, "durum: kapanmadı"
 
         son = kos.sur(self.ayar, calistir=sahte)
-        self.assertEqual(modeller, ["sonnet", "opus"])
+        self.assertEqual(modeller, ["sonnet", "opus", "opus"], "2 deneme + teşhis turu")
         self.assertIn("deneme kapanmadı", son)
+        self.assertIn("teşhis satırı tanınmadı", son)
 
     def test_sur_limit_durur_madde_acik_kalir(self) -> None:
         son = kos.sur(self.ayar, calistir=lambda *a: (1, "Claude usage limit reached"))
@@ -1031,7 +1038,7 @@ class KosTesti(KasaTesti):
                 else:
                     os.environ["YH_CLAUDE"] = eski
             satir = gunluk.read_text(encoding="utf-8").splitlines()
-            self.assertEqual(len(satir), 2, satir)
+            self.assertEqual(len(satir), 3, satir)  # 2 deneme + teşhis turu (MOT-KOS-43)
             self.assertTrue(
                 satir[0].startswith(
                     "-p --output-format stream-json --verbose --model sonnet --effort medium --permission-mode auto "
@@ -1315,6 +1322,144 @@ class KosTesti(KasaTesti):
         self.assertEqual(kos.denemeler(self.ayar, self.bir), 0)
         self.assertEqual(self.harita().madde(a).alanlar.get("kabul"), ["a ölçülür"], "alt madde kabul taşır")
         self.assertEqual(self.harita().madde(a).alanlar.get("dosyalar"), ["a.py"])
+
+    def _teshise_kadar(self) -> str:
+        """İki deneme kapanmaz; dönüş: teşhis paketi."""
+        kos.sonraki(self.ayar)
+        kos.kaydet(self.ayar, self.bir, "durum: kapanmadı · test kırık")
+        kos.sonraki(self.ayar)
+        self.assertTrue(kos.kaydet(self.ayar, self.bir, "durum: kapanmadı · yine kırık").startswith("TEŞHİS"))
+        p = kos.sonraki(self.ayar)
+        self.assertTrue(p.startswith(f"PAKET {self.kod(self.bir)}"), p)
+        self.assertIn("Maddeyi YAPMA, kod / dosya yazma", p)
+        self.assertIn("sınıflar: kapı", p)
+        self.assertLessEqual(len(p.encode("utf-8")), kos.PAKET_SINIRI)
+        self.assertEqual(kos.sonraki(self.ayar), p, "kaydetmeden yinelenen sonraki aynı teşhis paketini verir")
+        from yolharitasi import olay
+
+        sayi = sum(1 for k in olay.oku(self.ayar.durum_dizini) if k.get("olay") == "kos_teshis_paket")
+        self.assertEqual(sayi, 1)
+        return p
+
+    def _sorun(self) -> tuple[str, str]:
+        """Tek açık sorunun (kimlik, not metni)."""
+        acik = [s for s in self.harita().sorunlar.values() if s.durum == "acik" and s.madde == self.bir]
+        self.assertEqual(len(acik), 1, acik)
+        return acik[0].id, acik[0].yol.read_text(encoding="utf-8")
+
+    def test_teshis_ayikla(self) -> None:
+        t = kos.teshis_ayikla("TEŞHİS: Bağımlılık · neden: önce şema gerek · bagla: BE-KOS-9")
+        self.assertEqual(t, {"sinif": "bagimlilik", "neden": "önce şema gerek", "bagla": "BE-KOS-9"})
+        t = kos.teshis_ayikla("x\nteşhis: kapı · neden: onay · soru: Yayınlansın mı? · secenek: Evet | Bekle · oneri: Evet")
+        beklenen = ("kapi", "Yayınlansın mı?", "Evet | Bekle", "Evet")
+        self.assertEqual(t and (t["sinif"], t["soru"], t["secenek"], t["oneri"]), beklenen)
+        self.assertEqual((kos.teshis_ayikla("teshis: dış · neden: ağ") or {}).get("sinif"), "dis")
+        self.assertIsNone(kos.teshis_ayikla("teşhis: bilinmez · neden: x"))
+        self.assertIsNone(kos.teshis_ayikla("durum: kapanmadı"))
+
+    def test_teshis_hata_cozum_maddesi_acar_zincir_surer(self) -> None:
+        self._teshise_kadar()
+        k = kos.kaydet(self.ayar, self.bir, "teşhis: hata · neden: ayrıştırıcı boş satırda çöküyor")
+        self.assertTrue(k.startswith("TEŞHİS") and "çözüm maddesi" in k, k)
+        sid, metin = self._sorun()
+        self.assertIn("sinif: hata", metin, "sınıf sorun kaydına yazılır")
+        self.assertIn("ayrıştırıcı boş satırda çöküyor", metin)
+        h = self.harita()
+        self.assertEqual(h.madde(self.bir).kutu, "!")
+        cozum = h.sorunlar[sid].cozum
+        self.assertTrue(cozum and h.madde(cozum).deger("oncelik") == "P0", cozum)
+        self.assertIn(cozum, h.kenarlar().get(self.bir, []), "madde çözüm maddesine bağlanır")
+        p = kos.sonraki(self.ayar)
+        self.assertTrue(p.startswith(f"PAKET {h.madde(cozum).kod}"), "zincir çözüm maddesiyle sürer: " + p)
+        k2 = kos.kaydet(self.ayar, self.bir, "teşhis: hata · neden: tekrar")
+        self.assertIn("zaten kaydedildi", k2, "çift kayıt ikinci sorun açmaz")
+        self.assertEqual(sum(s.madde == self.bir for s in self.harita().sorunlar.values()), 1)
+        islem.bitti(self.ayar, cozum, "test 1/1")
+        self.assertEqual(kos.denemeler(self.ayar, self.bir), 0, "çözüm bitince madde taze denemeyle başlar")
+        self.assertEqual(kos.teshis_durumu(self.ayar, self.bir), ("", False))
+        self.assertTrue(kos.sonraki(self.ayar).startswith(f"PAKET {self.kod(self.bir)}"))
+
+    def test_teshis_bagimlilik_bagla(self) -> None:
+        on = islem.ekle(self.ayar, "BE-KOS", "Şema önce")
+        self._teshise_kadar()
+        k = kos.kaydet(self.ayar, self.bir, f"teşhis: bağımlılık · neden: şema yok · bagla: {self.kod(on)}")
+        self.assertIn(f"önce {self.kod(on)}", k)
+        sid, metin = self._sorun()
+        self.assertIn("sinif: bagimlilik", metin)
+        h = self.harita()
+        self.assertEqual(h.sorunlar[sid].cozum, on)
+        self.assertIn(on, h.kenarlar().get(self.bir, []))
+        self.assertTrue(kos.sonraki(self.ayar).startswith(f"PAKET {self.kod(on)}"))
+
+    def test_teshis_bagimlilik_hedefsizse_cozum_maddesi(self) -> None:
+        self._teshise_kadar()
+        k = kos.kaydet(self.ayar, self.bir, f"teşhis: bağımlılık · neden: döngü · bagla: {self.kod(self.iki)}")
+        self.assertIn("çözüm maddesi", k, "kendine bağlı maddeye bağlanmak döngü: çözüm maddesine düşer")
+        self.assertIn("sinif: hata", self._sorun()[1])
+
+    def test_teshis_buyuk_bolmeye_alir(self) -> None:
+        self._teshise_kadar()
+        k = kos.kaydet(self.ayar, self.bir, "teşhis: büyük · neden: üç ayrı modül tek oturuma sığmıyor")
+        self.assertIn("bölmeye alındı", k)
+        s = [x for x in self.harita().sorunlar.values() if x.madde == self.bir]
+        self.assertEqual([(x.durum, x.tur) for x in s], [("kapali", "engel")], "kayıt var, madde bekletilmez")
+        self.assertIn("sinif: buyuk", s[0].yol.read_text(encoding="utf-8"))
+        self.assertEqual(kos.denemeler(self.ayar, self.bir), 0)
+        self.assertEqual(kos.bol_nedeni(self.ayar, self.harita().madde(self.bir)), "teşhis: büyük")
+        p = kos.sonraki(self.ayar)
+        self.assertIn(f"görev: BÖL {self.kod(self.bir)}", p)
+        self.assertIn("bölme: teşhis: büyük", p)
+
+    def test_teshis_dis_bekler(self) -> None:
+        self._teshise_kadar()
+        k = kos.kaydet(self.ayar, self.bir, "teşhis: dış · neden: API anahtarı yok · bekle: hesap anahtarı")
+        self.assertIn("dış: bekliyor (hesap anahtarı)", k)
+        sid, metin = self._sorun()
+        self.assertIn("sinif: dis", metin)
+        m = self.harita().madde(self.bir)
+        self.assertEqual((m.kutu, m.deger("bekle")), ("!", "hesap anahtarı"))
+        self.assertEqual(self.harita().sorunlar[sid].tur, "dis")
+
+    def test_teshis_kapi_yalniz_o_zaman_kisiye_sorar(self) -> None:
+        self._teshise_kadar()
+        satir = "teşhis: kapı · neden: yayın onayı · soru: Paket yayınlansın mı? · secenek: Evet, yayınla | Bekle · oneri: Bekle"
+        k = kos.kaydet(self.ayar, self.bir, satir)
+        self.assertTrue(k.startswith("DUR kişi:"), k)
+        m = self.harita().madde(self.bir)
+        self.assertEqual(m.kutu, "?")
+        self.assertEqual(m.deger("soru"), "Paket yayınlansın mı?")
+        self.assertEqual(m.alanlar.get("secenek"), ["Evet, yayınla", "Bekle"])
+        self.assertEqual(m.deger("oneri"), "Bekle")
+        self.assertIn("sinif: kapi", self._sorun()[1])
+
+    def test_teshis_turunda_dosya_yazilirsa_kabul_edilmez(self) -> None:
+        with mock.patch.object(kos, "_anlik", return_value={"a.py": "h1"}):
+            self._teshise_kadar()
+        with mock.patch.object(kos, "_anlik", return_value={"a.py": "h2"}):
+            k = kos.kaydet(self.ayar, self.bir, "teşhis: hata · neden: x")
+        self.assertTrue(k.startswith("DUR") and "teşhis turu dosya yazdı (a.py)" in k, k)
+        self.assertNotIn("sinif:", self._sorun()[1])
+        taban = json.loads((self.ayar.durum_dizini / kos.TABAN_DOSYASI).read_text(encoding="utf-8"))
+        self.assertNotIn(f"{self.bir}#teshis", taban)
+
+    def test_sur_teshis_sonrasi_zincir_surer(self) -> None:
+        istemler: list[str] = []
+
+        def sahte(ayar, istem, model, efor):  # type: ignore[no-untyped-def]
+            istemler.append(istem)
+            if "görev: TEŞHİS" in istem:
+                return 0, "teşhis: hata · neden: test verisi eksik"
+            if "Çözüm:" in istem:
+                kod = re.search(r"PAKET (\S+)", istem)
+                assert kod
+                islem.bitti(ayar, kod.group(1), "test 1/1")
+                return 0, "durum: bitti"
+            return 0, "durum: kapanmadı"
+
+        son = kos.sur(self.ayar, calistir=sahte, azami=5)
+        self.assertEqual(sum("görev: TEŞHİS" in i for i in istemler), 1, son)
+        self.assertTrue(any("Çözüm:" in i for i in istemler), "zincir teşhisten sonra çözüm maddesiyle sürdü")
+        self.assertNotIn("teşhis satırı tanınmadı", son)
 
     def test_bolme_cift_kaydi_deneme_ve_sorun_acmaz(self) -> None:
         """MOT-KOS-42: işçi + sürücü aynı bölme turunu iki kez kaydeder; önceki deneme varken sahte 2. deneme / sorun açılmaz."""

@@ -280,6 +280,10 @@ def kart(ayar: Ayar, baglam: int | None = None, model: str = "", yaz: bool = Tru
         if el:
             senden.append(f"{len(el)} iş elinizi bekliyor (ilk: {el[0].kod} {el[0].baslik[:50]})")
         satirlar.append(f"Senden  {'; '.join(senden) if senden else 'hiçbir şey'}")
+        from . import istek
+
+        if cs := istek.cozumsuz_satiri(h):
+            satirlar.append(f"Sorun   {cs}")
         gecis = [k for k in oturum if k.get("olay") == "kos_hesap_gecis"]
         if gecis:
             g = gecis[-1]

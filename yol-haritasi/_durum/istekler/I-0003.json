@@ -2,9 +2,9 @@
  "id": "I-0003",
  "tur": "sorun",
  "hedef": "S-0032",
- "durum": "yapılıyor",
+ "durum": "çözüldü",
  "metin": "",
  "zaman": "2026-11-28T17:05:08+03:00",
  "madde": "yay-her-11",
- "kanit": ""
+ "kanit": "test 6/6 tests/test_elle_oturum.py; tam takım 935 testte 13 hata yalnız izsiz test_bitis/test_arac_zincir (başka yarım iş, kaydet(basla=) yok); ruff temiz; mypy 71 dosya temiz; gerçek harita: YAY-HER-1m kapı: kişi (elle oturum), YAY-HER-1n bekle onayı artık kapı; dosya: motor/yolharitasi/sira.py, motor/yolharitasi/suzgec.py, motor/yolharitasi/yeniden.py, motor/yolharitasi/bicim.py, tests/test_elle_oturum.py, skills/yh/reference/kos.md; commit yok"
 }

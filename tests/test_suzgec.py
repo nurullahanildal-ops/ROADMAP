@@ -93,6 +93,14 @@ class SuzgecTesti(KasaTesti):
         self.assertEqual(k.kaynak, "operator")
         self.assertIn("operator_karari", [x["olay"] for x in olay.oku(self.ayar.durum_dizini)])
 
+    def test_tek_ortak_sozcuk_cevap_sayilmaz(self) -> None:
+        """MOT-BEY-7: "nerede dursun" kalıbı + tek ortak konu sözcüğü ("harita") eski kararı cevap yapmaz."""
+        bilgi.karar_yaz(self.ayar, "Bu deponun kendi haritası nerede dursun?", "repoda kalır", "proje")
+        r = suzgec.suz(self.ayar, "Komut haritası haritada nerede dursun?", "be-ses-2", ["a", "b"], "a")
+        self.assertEqual(r.karar, "SOR")
+        bilgi.karar_yaz(self.ayar, "Liste kaç gün tutulsun?", "7 gün", "proje")
+        self.assertEqual(suzgec.suz(self.ayar, "Liste kaç gün tutulsun?", "ui-ajn-1b").karar, "CEVAP")
+
     def test_her_zaman_sor_onceki_karari_ezer(self) -> None:
         self.ayar_ekle('otonom_kapsam = ["sira"]\nher_zaman_sor = ["push"]')
         bilgi.karar_yaz(self.ayar, "Dalı push edeyim mi?", "evet", "proje")

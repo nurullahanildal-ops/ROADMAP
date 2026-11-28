@@ -3,17 +3,50 @@
 from __future__ import annotations
 
 import fnmatch
+import re
 
 from . import olay
 from .bicim import BITMIS, Madde
 from .harita import Harita
+from .metin import sade
 
 ONCELIK_ELLE = {"P2": 0, None: 1, "P3": 2}
 
 
+_RET_ONEK = ("ret", "hayir", "olmaz", "bekle", "simdilik degil", "iptal")
+_ELLE_IZ = ("ayri oturum", "acik izin", "gece yapilmaz")
+_ONAY_ONEK = re.compile(r"^\s*kisi\s+\d{4}-\d{2}-\d{2}(?:\s+panelden)?\s*:?\s*")
+
+
+def onay_cevabi_mi(cevap: str) -> bool:
+    """Kişi cevabı kapıyı açar mı: ret / hayır / olmaz / bekle / şimdilik değil / iptal ile başlayan cevap açmaz."""
+    return not sade(cevap).strip().startswith(_RET_ONEK)
+
+
+def elle_oturum_mu(metin: str) -> bool:
+    """Cevap "ayrı oturumda açık izinle" gibi işi gözetimsiz sürücüden (kos) dışarıda tutuyor mu (S-0032)."""
+    s = sade(metin)
+    return any(iz in s for iz in _ELLE_IZ)
+
+
+def _onay_cevabi(v: str) -> str:
+    return _ONAY_ONEK.sub("", sade(v), count=1)
+
+
 def onayli(m: Madde) -> bool:
+    """`onay::` dolu ve cevabı onay. `kişi <tarih>: bekle …` ya da `ret …` onay sayılmaz (kos kişi maddesini almasın)."""
     v = m.deger("onay")
-    return bool(v) and v != "havuz"
+    if not v or v == "havuz":
+        return False
+    return onay_cevabi_mi(_onay_cevabi(v))
+
+
+def elle_oturum(m: Madde) -> bool:
+    """Madde yalnız kişinin açık izin verdiği etkileşimli oturumda yapılır: `oturum:: elle` ya da onay cevabı
+    "ayrı oturum / açık izin" diyor. Gözetimsiz sürücü onay olsa da almaz (S-0032)."""
+    if sade(m.deger("oturum") or "").strip() == "elle":
+        return True
+    return elle_oturum_mu(m.deger("onay") or "")
 
 
 def havuzda(h: Harita, m: Madde) -> bool:
@@ -40,6 +73,8 @@ def korunan_mu(yol: str, korunan: list[str]) -> bool:
 
 def kapi(h: Harita, m: Madde, otomatik: bool = False) -> str | None:
     """Güvenlik kapıları: kişi alanı, korunan yol, kişi kategorisi (otomatik sürücüde)."""
+    if otomatik and elle_oturum(m):
+        return "kapı: kişi (elle oturum)"
     if onayli(m):
         return None
     kisi = m.deger("kisi")

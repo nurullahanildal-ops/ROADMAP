@@ -14,7 +14,7 @@ from .ayar import Ayar
 
 if TYPE_CHECKING:
     from .bicim import Madde
-    from .harita import Harita
+    from .harita import Harita, Sorun
 
 DIZIN = "istekler"
 TURLER = ("sorun", "soru", "hata")
@@ -176,6 +176,59 @@ def _soru_baglami(h: Harita, hedef: str) -> list[str]:
     return sonuc
 
 
+def cozumsuz(h: Harita) -> list[Sorun]:
+    """MOT-KOS-44: açık ve çözüm maddesi olmayan sorunlar (kimlik sırasıyla)."""
+    return [s for _, s in sorted(h.sorunlar.items()) if s.durum == "acik" and not s.cozum]
+
+
+def cozumsuz_satiri(h: Harita) -> str:
+    """Durum ve devir kartı için tek satır; çözümsüz sorun yoksa boş."""
+    c = cozumsuz(h)
+    if not c:
+        return ""
+    ilk = ", ".join(s.id for s in c[:3]) + (f" (+{len(c) - 3})" if len(c) > 3 else "")
+    return f"{len(c)} çözümsüz sorun: {ilk} · çözüm üret: yh iste sorun {c[0].id}"
+
+
+def _kelimeler(metin: str) -> set[str]:
+    return {k for k in re.findall(r"\w+", metin.casefold()) if len(k) > 3}
+
+
+def _sorun_zengin(ayar: Ayar, h: Harita, sorun: Sorun) -> list[str]:
+    """MOT-KOS-44: çözüm üret paketine sorunun engellediği maddenin deneme özetleri, değişen dosyaları, test satırı ve
+    benzer kapalı sorunların dersleri. Alt ajan keşif okuması yapmasın."""
+    from . import kos
+    from .katman import dersler
+    from .sira import dosyalar
+
+    sonuc: list[str] = []
+    mad = h.maddeler.get(sorun.madde)
+    if mad is not None:
+        for n, o in enumerate(kos._deneme_ozetleri(ayar, mad.id)[-3:], 1):
+            sonuc.append(f"istek deneme {n}: {o[:200]}")
+        degisen = kos.madde_degisenleri(ayar, mad.id)
+        if degisen:
+            fazla = f" (+{len(degisen) - 8})" if len(degisen) > 8 else ""
+            sonuc.append("istek değişen dosyalar: " + ", ".join(degisen[:8]) + fazla)
+        sonuc += [f"istek ders: {d}" for d in dersler(ayar, dosyalar(mad))]
+    test = ayar.ham.get("tarif", {}).get("test")
+    if test:
+        sonuc.append(f"istek test satırı: {test}")
+    anahtar = _kelimeler(sorun.baslik)
+    benzer = [
+        s
+        for s in h.sorunlar.values()
+        if s.id != sorun.id and s.durum != "acik" and (s.tur == sorun.tur or anahtar & _kelimeler(s.baslik))
+    ]
+    benzer.sort(key=lambda s: (-len(anahtar & _kelimeler(s.baslik)), s.id))
+    for s in benzer[:3]:
+        govde = " ".join(
+            x.strip() for x in s.yol.read_text(encoding="utf-8").splitlines() if x.strip() and not x.startswith(("---", "#"))
+        )
+        sonuc.append(f"istek benzer kapalı sorun {s.id}: {s.baslik[:100]} — {govde[:200]}")
+    return sonuc
+
+
 def baglam(ayar: Ayar, h: Harita, m: Madde) -> list[str]:
     """Paket bağlamı (MOT-KOS-37c): madde bir istekten doğduysa isteğin türü, hedefi, metni; hedef sorunsa sorun metni;
     hedef maddeyse son ret nedeni ve taslak ders. Alt ajan keşif okuması yapmasın."""
@@ -194,6 +247,7 @@ def baglam(ayar: Ayar, h: Harita, m: Madde) -> list[str]:
         ozet = " ".join(x for x in govde if ":" not in x.split(" ", 1)[0])[:300]
         if ozet:
             sonuc.append(f"istek sorun metni: {ozet}")
+        sonuc += _sorun_zengin(ayar, h, sorun)
     if i.tur == "soru":
         sonuc += _soru_baglami(h, i.hedef.strip().lower())
     if hedef_id in h.maddeler:

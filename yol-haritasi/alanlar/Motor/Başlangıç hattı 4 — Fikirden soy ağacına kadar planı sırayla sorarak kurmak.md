@@ -38,9 +38,11 @@ Amaç: Fikirden soy ağacına kadar planı sırayla sorarak kurmak; plan bitince
   - kaynak:: [[K-0076 Proje 6 ay sonra battıysa en olası sebep şu emek arayüz kabuğuna gitti]]
   - sade:: yh'nin yarım bir projede doğru işi bulup bulmadığı ve bunun kaça mal olduğu ölçülür
   - kanit:: test 586/586 OK (yeni tests/test_ilk_oturum_olcut.py: ilk oturum sıradaki BE-SES-2 olaya, girdi token'ı ilk_oturum_olcum olayına ve gece raporuna 'İlk oturum' satırı), ruff+mypy temiz; dosyalar: motor/yolharitasi/kanca.py, kos.py
-- [ ] **23** Sorgu düzeltmesi: MOT-BAS-2i 'gerçek ikinci projede baştan sona dener' diyor, kanıtı yapay test: s [id:: mot-bas-23] [dependsOn:: mot-bas-26] ^mot-bas-23
+- [x] **23** Sorgu düzeltmesi: MOT-BAS-2i 'gerçek ikinci projede baştan sona dener' diyor, kanıtı yapay test: s [id:: mot-bas-23] [dependsOn:: mot-bas-26] ^mot-bas-23
   - efor:: sonnet-medium
   - bulundu:: mot-bas-2i
+  - kanit:: ölçüm quest3_kask kopyası (scratchpad, projeye yazılmadı): yarim agac/amac/bosluk/mimari/backend/yapi/bulgular/ayikla/sira --uygula --tur hepsi çıkış 0, 599-2126 karakter; taban: test komutu yok, yazılmadı; tur tek soru (2 konu) + cevap; bitis iki kez 'bayat adım (2d, 2e, 2c)' ile bitmedi; 2i sade cümlesi kanıta uydu; yeni sorun MOT-BAS-27; commit yok
+  - bulunan:: 1/1
 - [x] **24** Yarım hat kanonik sıra tablosu: motor zincirinden tek tablo; yh-kur ve hat.md o sıraya, taban ağaçtan sonra [id:: mot-bas-24] ^mot-bas-24
   - kabul:: yarim.py SONRAKI zincirinden tek sıra tablosu; skills/yh-kur/SKILL.md ve hat.md bölümleri bu sırada; taban ağaçtan sonra; mimari.py 'Sıradaki' backend'e; test: belgedeki sıra == motor zinciri (K-0105, K-0106)
   - boyut:: M
@@ -55,7 +57,7 @@ Amaç: Fikirden soy ağacına kadar planı sırayla sorarak kurmak; plan bitince
   - kaynak:: [[K-0103 Taban, boşluk, ayıklama, sıra, backend, yapı]]
   - sade:: Yarım projede kişi madde numarası uydurmaz; adımlar tek kurulum maddesine bağlanır.
   - kanit:: test: tests/test_yarim_kurulum_dugumu.py 3/3; tam takım koştu; ruff + mypy temiz; dosya: motor/yolharitasi/yarim.py, motor/yolharitasi/cli.py
-- [ ] **26** Yarım hat tek giriş: kurulum yarım projeyi görünce hattı haritaya yazar, kos sürer, onaylar tek turda [id:: mot-bas-26] [dependsOn:: mot-bas-24, mot-bas-25] ^mot-bas-26
+- [x] **26** Yarım hat tek giriş: kurulum yarım projeyi görünce hattı haritaya yazar, kos sürer, onaylar tek turda [id:: mot-bas-26] [dependsOn:: mot-bas-24, mot-bas-25] ^mot-bas-26
   - kabul:: yarım projede /yh-kur sonrası hat adımları hat:: yarim maddeleri olarak haritada; yh kos sonraki ilk kişisiz yarım adımı verir; kişi gereken onaylar (amaç, taban komutları, bulgular, ayıklama) tek soru turunda; sorgula yarım hatta kendiliğinden çalışır, kişi ayrıca /yh-sorgula yazmaz (test: örnek yarım projede elle komut yok)
   - boyut:: L
   - efor:: sonnet-medium

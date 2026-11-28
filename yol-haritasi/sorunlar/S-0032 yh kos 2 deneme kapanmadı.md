@@ -3,9 +3,10 @@ tur: sorun
 id: S-0032
 madde: yay-her-1m
 sorun_turu: engel
-durum: acik
+durum: kapali
 tarih: 2026-11-28
 cozum: yay-her-11
+kapanis: 2026-11-28
 ---
 # S-0032 yh kos: 2 deneme kapanmadı
 

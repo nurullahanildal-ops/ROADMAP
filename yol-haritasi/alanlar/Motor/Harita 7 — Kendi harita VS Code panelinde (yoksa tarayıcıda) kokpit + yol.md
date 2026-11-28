@@ -50,23 +50,23 @@ kod: MOT-HRT
   - dosyalar:: tests/test_harita_ekran.py
   - sade:: Yeni harita ekranda ölçülerek denenir
   - kanit:: test 1/1 tests/test_harita_ekran.py; görüntü yol-haritasi/_durum/ekran/harita_1600x1000.png ve harita_1280x800.png; ölçüm: 1600 altı kart aynı satır, eşit yükseklik, kart taşma 0, yatay kaydırma 0, metro ilk ekranda (1600x1000 ve 1280x800)
-- [ ] **16f** Kişinin son bakışı: yeni haritayı VS Code'da açıp bir soruyu haritadan cevaplar [id:: mot-hrt-16f] [dependsOn:: mot-hrt-16e] ^mot-hrt-16f
+- [x] **16f** Kişinin son bakışı: yeni haritayı VS Code'da açıp bir soruyu haritadan cevaplar [id:: mot-hrt-16f] [dependsOn:: mot-hrt-16e] ^mot-hrt-16f
   - ust:: mot-hrt-16
   - kabul:: kişi panelde maket düzenini onaylar ve bir soruyu haritadan cevaplar
   - boyut:: S
   - efor:: sonnet-medium
   - kisi:: onay
   - sade:: Son bakışı kişi yapar ve haritadan bir soruyu kendisi cevaplar
-  - soru:: Son bakış: VS Code'da harita panelini aç (ya da yol-haritasi/_durum/Harita.html). Düzen maketle uyuşuyor mu? Haritadan bak ve yaz: sıradaki iş ne, kaç soru bekliyor?
+  - soru:: Son bakışta 'Düzende sorun var' demiştin. Sonra panel değişti (metro ağacı, sürüklenen paneller). Paneli yeniden aç: düzen şimdi tamam mı? Tamamsa haritadan yaz: sıradaki iş ne, kaç soru bekliyor? Değilse neyin bozuk olduğunu yaz; onaylıyor musun?
   - sorun:: S-0031
-  - secenek:: Şimdi yap
-  - secenek:: Bekle, sonra sor
-  - secenek:: Hayır, iptal
-  - oneri:: Düzen tamam, cevabı yazdım
-  - karar:: K-0114
+  - karar:: K-0122
   - onay:: kişi 2026-11-28: Şimdi yap (panelden, 2026-11-28) (K-0110)
-  - secenek:: Düzen tamam, cevabı yazdım
-  - secenek:: Düzende sorun var
+  - secenek:: Düzen tamam, sıradaki işi ve soru sayısını yazdım
+  - secenek:: Düzen hâlâ bozuk, neyin bozuk olduğunu yazdım
+  - secenek:: Maket eskidi, yeni metro düzeni esas; cevabı yazdım
+  - oneri:: Düzen tamam, sıradaki işi ve soru sayısını yazdım
+  - bulunan:: 0/1
+  - kanit:: kişi: K-0122 (panelden, 2026-11-28 20:18) yeni metro düzenini onayladı — 'Düzen tamam, sıradaki işi ve soru sayısını yazdım'; önceki K-0114 'Düzende sorun var' cevabından sonra panel değişmişti; kod değişmedi, test çalıştırılmadı
 - [ ] **19** Not okuyucu panel içinde: not gövdesi, bağ gezintisi, geri bağlantı (F-0019) [id:: mot-hrt-19] ^mot-hrt-19
   - kaynak:: [[F-0019 Obsidian rahatlığı harita paneline; Obsidian kalkar]]
   - efor:: sonnet-medium
@@ -77,6 +77,7 @@ kod: MOT-HRT
   - [ ] **19b** Bağ çözümü: [[ad]], [[ad#bölüm]], [[ad|takma]] dosya adıyla; tıklayınca panelde açılır; Geri / İleri; çözülmeyen soluk (test) [id:: mot-hrt-19b] [dependsOn:: mot-hrt-19a] ^mot-hrt-19b
     - kaynak:: [[F-0019 Obsidian rahatlığı harita paneline; Obsidian kalkar]]
     - efor:: sonnet-medium
+    - sorun:: S-0035
   - [ ] **19c** Geri bağlantılar: bu nota bağlanan notlar; önbellek, dosya değişince düşer (test) [id:: mot-hrt-19c] [dependsOn:: mot-hrt-19a] ^mot-hrt-19c
     - kaynak:: [[F-0019 Obsidian rahatlığı harita paneline; Obsidian kalkar]]
     - efor:: sonnet-medium

@@ -1,20 +1,18 @@
-Bekleyen soru: 1 · ilk: YAY-HER-11: YAY-HER-11 İstek I-0003: sorun S-0032 için çözüm üret: kişi kategorisi gerekiyor; onaylıyor musun? (verilirse maddeye `onay:: kisi` yazılır); onaylıyor musun?
+Bekleyen soru: 1 · ilk: MOT-HRT-16f: Son bakışta 'Düzende sorun var' dedin; o günden beri metro ağacı ve sürüklenir paneller geldi. Paneli yeniden aç: düzen şimdi tamam mı? Tamamsa haritadan yaz: sıradaki iş ne, kaç soru bekliyor? Sorun sürüyorsa neyin yanlış olduğunu yaz; onaylıyor musun?
 
 # Gece raporu
 
-- Çıkış: DUR YAY-HER-1n: 2 deneme kapanmadı, sorun açıldı (yh sorunlar)
+- Çıkış: DUR aynı anda tek [/]: bu oturumda MOT-KOS-46 yapılıyor (önce bitti / sorun) · sahibi kapandıysa: yh kos sonraki --zorla
 - Biten (0): -
-- Kapanmayan: YAY-HER-1n
-- Kişi için askıya alınan: YAY-HER-11
-- Limit .claude · 5 saat %27 (sıfırlanma 21:10) · hafta %4 (sıfırlanma 05.12 07:00)
-- Limit .claude-ikinci · 5 saat %17 (sıfırlanma 20:10) · hafta %98 (sıfırlanma 30.11 03:00)
-- Ölçüm YAY-HER-1n: ölçülemedi
-- Ölçüm YAY-HER-1n: 5 araç çağrısı · 122369 girdi token'ı
+- Kapanmayan: -
+- Kişi için askıya alınan: -
+- Limit .claude · 5 saat %31 (sıfırlanma 02:10) · hafta %17 (sıfırlanma 05.12 07:00)
+- Limit .claude-ikinci · 5 saat %17 (sıfırlandı) · hafta %98 (sıfırlanma 30.11 03:00)
 - İlk oturum: sıradaki MOT-HRT-6 · 189241 girdi token'ı
 
 ## Sabah: kişiye sorular (tek tur)
 
 1 soru (1 alan)
-## Herkese açık sürüm (4. parça)
-- YAY-HER-11: YAY-HER-11 İstek I-0003: sorun S-0032 için çözüm üret: kişi kategorisi gerekiyor; onaylıyor musun? (verilirse maddeye `onay:: kisi` yazılır); onaylıyor musun?
-  seçenek: Şimdi yap (öneri) | Bekle, sonra sor | Hayır, iptal
+## Harita (7. parça)
+- MOT-HRT-16f: Son bakışta 'Düzende sorun var' dedin; o günden beri metro ağacı ve sürüklenir paneller geldi. Paneli yeniden aç: düzen şimdi tamam mı? Tamamsa haritadan yaz: sıradaki iş ne, kaç soru bekliyor? Sorun sürüyorsa neyin yanlış olduğunu yaz; onaylıyor musun?
+  seçenek: Düzen tamam, cevabı yazdım (öneri) | Düzen hâlâ sorunlu, sorunu yazdım | Panel açılmıyor

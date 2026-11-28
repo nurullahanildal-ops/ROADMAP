@@ -73,9 +73,9 @@ class SorguZinciriTesti(KasaTesti):
         kodlar = [k for k, _, _ in yarim.SIRA]
         i = kodlar.index("MOT-BAS-10d")
         self.assertEqual(kodlar[i + 1 : i + 5], SORGU_ADIMLARI)
-        self.assertEqual(kodlar[i + 5], "MOT-BAS-2e")
+        self.assertEqual(kodlar[i + 5 : i + 7], ["MOT-BAS-26e", "MOT-BAS-2e"])  # araç denetimi (26e) sorgudan hemen sonra
         self.assertEqual(list(zincir.SORGU.values()), SORGU_ADIMLARI)
-        for onceki, kod in zip(["MOT-BAS-10d", *SORGU_ADIMLARI], [*SORGU_ADIMLARI, "MOT-BAS-2e"], strict=True):
+        for onceki, kod in zip(["MOT-BAS-10d", *SORGU_ADIMLARI], [*SORGU_ADIMLARI, "MOT-BAS-26e"], strict=True):
             self.assertIn(self.adim(onceki).id, self.adim(kod).bagimli, f"{kod} {onceki}'ye bağlı")
         self.assertEqual(self.adim("MOT-SRG-1e").deger("kabul"), f"Claude: yh sorgula uygula --tur --dugum {self.kurulum}")
 

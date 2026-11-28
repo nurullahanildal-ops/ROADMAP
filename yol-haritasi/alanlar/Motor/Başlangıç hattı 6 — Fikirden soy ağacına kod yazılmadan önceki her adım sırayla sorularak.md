@@ -1,0 +1,85 @@
+---
+tur: alan
+kategori: "[[Motor]]"
+kod: MOT-BAS
+efor: opus-high
+---
+# Başlangıç hattı (6. parça)
+
+- [ ] **30b** Araç denetimi: dal aracı, uvx, npx var mı; yoksa Türkçe kurulum adımı, kurmaz sorar [id:: mot-bas-30b] ^mot-bas-30b
+  - ust:: mot-bas-30
+  - kaynak:: [[F-0027 Dağınık projeyi kayıpsız toplama dal, dağılmış kod, ölü kod]]
+  - sade:: Eksik araç varsa nasıl kurulacağı Türkçe söylenir, sorulmadan kurulmaz.
+  - efor:: sonnet-medium
+- [ ] **31** Envanter, salt okuma [id:: mot-bas-31] ^mot-bas-31
+  - kaynak:: [[F-0027 Dağınık projeyi kayıpsız toplama dal, dağılmış kod, ölü kod]]
+  - sade:: Projede dağınık ne varsa dokunmadan listelenir.
+  - efor:: sonnet-medium
+  - [ ] **31a** Dallar, stash, worktree, commit'siz iş: önde ve geride, birleşmiş mi, yaş, dosyalar [id:: mot-bas-31a] ^mot-bas-31a
+    - kaynak:: [[F-0027 Dağınık projeyi kayıpsız toplama dal, dağılmış kod, ölü kod]]
+    - sade:: Her dalın ne kadar iş taşıdığı ve ana dala katılıp katılmadığı bulunur.
+    - efor:: opus-high
+  - [ ] **31b** Kopya ve yedek klasörler: ad deseni ve dosya karması ile ana kodda olmayan ya da farklı dosyalar [id:: mot-bas-31b] ^mot-bas-31b
+    - kaynak:: [[F-0027 Dağınık projeyi kayıpsız toplama dal, dağılmış kod, ölü kod]]
+    - sade:: Eski ve yedek klasörlerde kalmış farklı dosyalar bulunur.
+    - efor:: sonnet-medium
+  - [ ] **31c** Ölü kod: Python için vulture, JS ve TS için knip; özet haritaya [id:: mot-bas-31c] ^mot-bas-31c
+    - kaynak:: [[F-0027 Dağınık projeyi kayıpsız toplama dal, dağılmış kod, ölü kod]]
+    - sade:: Hiç kullanılmayan kod ve dosyalar bulunur.
+    - efor:: sonnet-medium
+  - [ ] **31d** Kopya kod: jscpd ile kopyala yapıştır kümeleri [id:: mot-bas-31d] ^mot-bas-31d
+    - kaynak:: [[F-0027 Dağınık projeyi kayıpsız toplama dal, dağılmış kod, ölü kod]]
+    - sade:: Projede çoğalmış aynı kod parçaları bulunur.
+    - efor:: sonnet-medium
+- [ ] **32** Kayıpsızlık güvencesi [id:: mot-bas-32] ^mot-bas-32
+  - kaynak:: [[F-0027 Dağınık projeyi kayıpsız toplama dal, dağılmış kod, ölü kod]]
+  - sade:: Hiçbir şey silinmeden önce geri getirilebilir yedeği alınır.
+  - efor:: sonnet-medium
+  - [ ] **32a** Yıkıcı adımdan önce arşiv etiketleri ve bir kez tüm geçmişin bundle yedeği [id:: mot-bas-32a] ^mot-bas-32a
+    - kaynak:: [[F-0027 Dağınık projeyi kayıpsız toplama dal, dağılmış kod, ölü kod]]
+    - sade:: Her dalın ve rafın ucu etiketlenir, bütün geçmiş tek dosyaya yedeklenir.
+    - efor:: opus-high
+  - [ ] **32b** Topla doğrula: her eski uç commit etiketle erişilebilir mi, değilse dur [id:: mot-bas-32b] ^mot-bas-32b
+    - kaynak:: [[F-0027 Dağınık projeyi kayıpsız toplama dal, dağılmış kod, ölü kod]]
+    - sade:: Toplamadan sonra kayıp olmadığı denetlenir.
+    - efor:: opus-high
+  - [ ] **32c** Topla geri: etiketten dönüş, dal aracının geri alması varsa o [id:: mot-bas-32c] ^mot-bas-32c
+    - kaynak:: [[F-0027 Dağınık projeyi kayıpsız toplama dal, dağılmış kod, ölü kod]]
+    - sade:: İstenirse tek komutla eski hâle dönülür.
+    - efor:: opus-high
+- [ ] **33** Öneri ve tek soru [id:: mot-bas-33] ^mot-bas-33
+  - kaynak:: [[F-0027 Dağınık projeyi kayıpsız toplama dal, dağılmış kod, ölü kod]]
+  - sade:: Her bulgu için ne yapılacağı önerilir, kişiye tek seferde sorulur.
+  - efor:: sonnet-medium
+  - [ ] **33a** Kalem başına öneri: birleştir, taşı, arşivle ve sil, dondur, kişiye; ölü ve kopya kod madde olur [id:: mot-bas-33a] ^mot-bas-33a
+    - kaynak:: [[F-0027 Dağınık projeyi kayıpsız toplama dal, dağılmış kod, ölü kod]]
+    - sade:: Dal birleşir, taşınır ya da arşivlenir; ölü kod iş olarak haritaya düşer.
+    - efor:: sonnet-medium
+- [ ] **34** Uygula [id:: mot-bas-34] [dependsOn:: mot-hrt-33c] ^mot-bas-34
+  - kaynak:: [[F-0027 Dağınık projeyi kayıpsız toplama dal, dağılmış kod, ölü kod]]
+  - sade:: Onaylanan toplama adım adım yapılır, her adımdan sonra testler koşar.
+  - efor:: sonnet-medium
+  - [ ] **34a** Onaylı kalemler sırayla, her adımdan sonra taban testleri; kırmızıda adım geri alınır, sorun açılır [id:: mot-bas-34a] ^mot-bas-34a
+    - kaynak:: [[F-0027 Dağınık projeyi kayıpsız toplama dal, dağılmış kod, ölü kod]]
+    - sade:: Bir adım testi bozarsa o adım geri alınır ve sorun kaydedilir.
+    - efor:: opus-high
+  - [ ] **34b** Ölü kod silme grup başına tek commit, mesajda geri alma yolu; testler yeşilse [id:: mot-bas-34b] ^mot-bas-34b
+    - kaynak:: [[F-0027 Dağınık projeyi kayıpsız toplama dal, dağılmış kod, ölü kod]]
+    - sade:: Ölü kod silinir ama her silme tek komutla geri alınabilir.
+    - efor:: sonnet-medium
+- [ ] **35** Görünüm ve belge [id:: mot-bas-35] ^mot-bas-35
+  - kaynak:: [[F-0027 Dağınık projeyi kayıpsız toplama dal, dağılmış kod, ölü kod]]
+  - sade:: Kokpitte toplama paneli ve tasarım belgesinde yeni bölüm olur.
+  - efor:: sonnet-low
+  - [ ] **35a** Kokpit toplama paneli: envanter sayıları, öneriler, onay düğmeleri [id:: mot-bas-35a] ^mot-bas-35a
+    - kaynak:: [[F-0027 Dağınık projeyi kayıpsız toplama dal, dağılmış kod, ölü kod]]
+    - sade:: Kokpitte neyin dağınık olduğu ve öneriler görünür, oradan onaylanır.
+    - efor:: opus-high
+  - [ ] **35b** Tasarım belgesine Toplama bölümü ve başvuru notu [id:: mot-bas-35b] ^mot-bas-35b
+    - kaynak:: [[F-0027 Dağınık projeyi kayıpsız toplama dal, dağılmış kod, ölü kod]]
+    - sade:: Toplamanın nasıl çalıştığı belgeye yazılır.
+    - efor:: opus-high
+- [ ] **36** Kurulum ve yarım proje akışına bağlama [id:: mot-bas-36] [dependsOn:: mot-kos-49, mot-hrt-34, mot-bas-35] ^mot-bas-36
+  - kaynak:: [[F-0027 Dağınık projeyi kayıpsız toplama dal, dağılmış kod, ölü kod]]
+  - sade:: Bu üç yenilik projeye kurulumda ve yarım projede kendiliğinden çalışır.
+  - efor:: sonnet-medium
