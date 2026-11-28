@@ -306,6 +306,38 @@ function eylemKomutu(c) {
   return null;
 }
 
+// Hesap seçici (MOT-HRT-36c): dizin adı -> etiket (motorun kos._etiket'iyle aynı; kişi adı etikete girmez).
+function hesapEtiketi(dizin) {
+  const ad = path.basename(String(dizin || "").replace(/[\/]+$/, ""));
+  return ad.indexOf("-") >= 0 ? ".claude-" + ad.slice(ad.lastIndexOf("-") + 1) : ad || ".claude";
+}
+
+// Hesap dizinleri: ayar (yh.hesaplar) doluysa o; yoksa ev dizinindeki .claude ve .claude-* (içinde .credentials.json olanlar).
+function hesapListe(ev, ek) {
+  let adaylar = Array.isArray(ek) ? ek.map(String).filter(Boolean) : [];
+  if (!adaylar.length) {
+    try {
+      adaylar = fs.readdirSync(ev).filter((a) => a === ".claude" || a.startsWith(".claude-")).map((a) => path.join(ev, a));
+    } catch (e) { adaylar = []; }
+  }
+  return adaylar.filter((d) => { try { return fs.statSync(path.join(d, ".credentials.json")).isFile(); } catch (e) { return false; } })
+    .map((d) => ({ etiket: hesapEtiketi(d), dizin: d }));
+}
+
+// Hesap geçişi: kod ve hesap etiketi doğrulanır; ana hesap (.claude) için CLAUDE_CONFIG_DIR ayarlanmaz (boş = varsayılan).
+// Dönüş: { ara: yh argümanları, env, metin } ya da null. Kişi Enter'a basar (calistir: false).
+function hesapKomutu(kok, c, liste, ev) {
+  if (!c || !/^[A-Za-z0-9._-]+$/.test(String(c.kod || ""))) return null;
+  const h = (liste || []).find((x) => x.etiket === c.ad);
+  if (!h) return null;
+  const varsayilan = path.resolve(h.dizin) === path.resolve(path.join(ev || "", ".claude"));
+  return {
+    ara: ["-3.12", "-m", "yolharitasi", "--kok", kok, "ara", c.kod, "hesap geçişi: " + h.etiket + " hesabına geçildi", "--sirada", "/yh " + c.kod + " ile sür"],
+    env: varsayilan ? { CLAUDE_CONFIG_DIR: null } : { CLAUDE_CONFIG_DIR: h.dizin },
+    metin: 'claude "/yh ' + c.kod + '"',
+  };
+}
+
 function bugunTarih(d) {
   const p = (n) => String(n).padStart(2, "0");
   return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
@@ -576,6 +608,19 @@ function activate(context, vscode, calistir) {
         t.sendText(e.metin, e.calistir);
         return;
       }
+      if (m && m.hesap) {
+        const ek = vscode.workspace.getConfiguration ? vscode.workspace.getConfiguration("yh").get("hesaplar") : [];
+        const ev = require("os").homedir();
+        const hk = hesapKomutu(k, m.hesap, hesapListe(ev, ek), ev);
+        if (!hk || !vscode.window.createTerminal) return;
+        calistir(k, hk.ara, () => { // ara kayıt yazılamasa da terminal açılır; kayıt yardımcıdır
+          const env = Object.assign({}, hk.env);
+          const t = vscode.window.createTerminal({ name: "yh " + m.hesap.ad, cwd: k, env });
+          t.show();
+          t.sendText(hk.metin, false);
+        });
+        return;
+      }
       if (m && m.dur) {
         calistir(k, durKomutu(k), (err, out, errout) => {
           if (err) vscode.window.showWarningMessage("yh: durdurma isteği yazılamadı: " + String(errout || err.message).slice(0, 200));
@@ -676,4 +721,4 @@ function activate(context, vscode, calistir) {
 
 function deactivate() {}
 
-module.exports = { bagCoz, kenarCanli, canliDurum, pidYasiyor, beyinIndeks, notAra, okuyucuYolu, notYolu, notSadelestir, notOku, KAYNAK, MOTOR, ozet, eskiMi, yenileKomutu, kenarSayfa, kacis, anlik, sonBakisFark, bildirimMetni, activate, deactivate, sayfa, csp, nonceUret, canliKod, bul, durumMetni, cevapKomutu, durKomutu, isteKomutu, eylemKomutu, bugunTarih, pyBaslat };
+module.exports = { bagCoz, kenarCanli, canliDurum, pidYasiyor, beyinIndeks, notAra, okuyucuYolu, notYolu, notSadelestir, notOku, KAYNAK, MOTOR, ozet, eskiMi, yenileKomutu, kenarSayfa, kacis, anlik, sonBakisFark, bildirimMetni, activate, deactivate, sayfa, csp, nonceUret, canliKod, bul, durumMetni, cevapKomutu, durKomutu, isteKomutu, eylemKomutu, bugunTarih, pyBaslat, hesapEtiketi, hesapListe, hesapKomutu };

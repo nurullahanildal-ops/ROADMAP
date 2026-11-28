@@ -424,6 +424,10 @@ details.hat>summary{list-style:none;display:flex;flex-wrap:wrap;gap:8px 12px;ali
       if (vs) vs.postMessage({ eylem: { ad: t.getAttribute("data-eylem"), komut: t.getAttribute("data-komut") } });
       return;
     }
+    if (t.classList.contains("hesapgec")) { // hesap seçici: eklenti ara kayıt yazar, o hesapla yeni terminal açar (MOT-HRT-36c)
+      if (vs) vs.postMessage({ hesap: { ad: t.getAttribute("data-hesap"), kod: t.getAttribute("data-kod") } });
+      return;
+    }
     if (t.classList.contains("iste")) { // Claude'a sor: yh iste <tür> <hedef>
       if (vs) vs.postMessage({ iste: { tur: t.getAttribute("data-tur"), hedef: t.getAttribute("data-hedef") } });
       return;

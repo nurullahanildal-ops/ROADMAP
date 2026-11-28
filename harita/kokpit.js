@@ -56,6 +56,10 @@ function eylem(ad, komut, etiket) {
   return '<button type="button" class="eylem" data-eylem="' + esc(ad) + '" data-komut="' + esc(komut) + '">' + esc(etiket) + "</button>";
 }
 
+function hesapGec(ad, kod, etiket) {
+  return '<button type="button" class="hesapgec" data-hesap="' + esc(ad) + '" data-kod="' + esc(kod) + '">' + esc(etiket) + "</button>";
+}
+
 function kaldik(p, v) {
   var k = p.kaldigimiz_yer, s = p.simdi, g = "";
   if (k) {
@@ -78,6 +82,8 @@ function kaldik(p, v) {
   if (u && u.hatali) g += '<p class="sade">Uygulanamayan yazı: ' + esc(u.hatali) + " (sorun açıldı)</p>";
   var sd = (d && d.surdur) || (s && s.kod) || (k && k.siradaki) || "";
   if (k || s || d) g += "<p>" + eylem("surdur", "/yh" + (sd ? " " + sd : ""), "Sürdür") + "</p>";
+  var hl = (((v || {}).alt_serit || {}).limitler || []).filter(function (l) { return l && l.hesap; });
+  if (hl.length > 1 && (k || s || d)) g += '<p class="sade">Hesapla sür: ' + hl.map(function (l) { return hesapGec(l.hesap, sd, l.hesap); }).join(" ") + "</p>";
   var dal = ((v || {}).serit || {}).dal || "";
   if (String(dal).indexOf("yh/gece-") === 0) g += '<p class="sade">Gece dalı: <code>' + esc(dal) + "</code> " + eylem("incele", dal, "İncele") + "</p>";
   return kutu("kaldik", "Nerede kaldık", g);

@@ -16,6 +16,12 @@
     "configuration": {
       "title": "yh",
       "properties": {
+        "yh.hesaplar": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": [],
+          "description": "Hesap seçicide çıkacak Claude config dizinleri (mutlak yol). Boşsa ev dizinindeki .claude ve .claude-* (içinde .credentials.json olanlar)."
+        },
         "yh.ekKasalar": {
           "type": "array",
           "items": { "type": "string" },

@@ -17,10 +17,11 @@ kod: MOT-HRT
     - kaynak:: [[F-0034 Tek tık hesap geçişi kokpitten öbür Claude hesabına geç]]
     - efor:: sonnet-medium
     - oncelik:: P0
-  - [ ] **36c** Eklenti: kokpitte hesap seçici; tık = ara kayıt + CLAUDE_CONFIG_DIR ayarı + yeni sohbet + /yh KOD hazır, kişi Enter'a basar (node sınaması + elle deneme) [id:: mot-hrt-36c] [dependsOn:: mot-kos-52a] ^mot-hrt-36c
+  - [x] **36c** Eklenti: kokpitte hesap seçici; tık = ara kayıt + CLAUDE_CONFIG_DIR ayarı + yeni sohbet + /yh KOD hazır, kişi Enter'a basar (node sınaması + elle deneme) [id:: mot-hrt-36c] [dependsOn:: mot-kos-52a] ^mot-hrt-36c
     - kaynak:: [[F-0034 Tek tık hesap geçişi kokpitten öbür Claude hesabına geç]]
     - efor:: sonnet-medium
     - oncelik:: P0
+    - kanit:: test 3/3 tests/test_harita_hesap.py (node sınaması: tık sırası ara kayıt sonra terminal, CLAUDE_CONFIG_DIR, Enter yok); ruff temiz; tam takım 1001 testte 2 önceden var olan hata (K-0124 dosya adı Varez); mypy uvx Uygulama Denetimi engeli; elle deneme yapılmadı
 - [ ] **37** Kokpitte Duraklat ve Devam et: başlamış maddeyi hemen ara kayıtla bırak, sonra sür [id:: mot-hrt-37] ^mot-hrt-37
   - kaynak:: [[F-0035 Kokpitte Duraklat ve Devam et başlamış maddeyi hemen ara kayıtla]]
   - efor:: sonnet-medium

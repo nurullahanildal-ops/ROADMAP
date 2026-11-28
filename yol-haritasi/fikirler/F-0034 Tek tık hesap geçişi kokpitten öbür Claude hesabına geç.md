@@ -8,7 +8,7 @@ boyut: M
 merdiven: 2
 dogrulandi: evet
 maddeler: mot-hrt-36, mot-hrt-36a, mot-hrt-36b, mot-hrt-36c
-ilerleme: 0/4
+ilerleme: 1/4
 ---
 # F-0034 Tek tık hesap geçişi: kokpitten öbür Claude hesabına geç, iş ara kayıttan sürer
 

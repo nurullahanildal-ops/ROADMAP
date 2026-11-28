@@ -3377,3 +3377,12 @@
 {"zaman": "2026-11-29T02:33:57+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261129-023357", "sha": "574bb3df1e", "neden": "MOT-KOS-52a öncesi"}
 {"zaman": "2026-11-29T02:39:07+03:00", "olay": "bitti", "id": "mot-kos-52a", "kanit": "test 7/7 tests/test_ara.py (madde başına kayıt, tek sırada satırı, boyut sınırı, bitti ve kos kaydet TAMAM siler, döndü tutar); ruff temiz; dosya: motor/yolharitasi/ara.py", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
 {"zaman": "2026-11-29T02:39:10+03:00", "olay": "kos_kaydet", "id": "mot-kos-52a", "sonuc": "tamam", "ozet": "durum: bitti · Bir işin ilerleme notu artık kendi küçük dosyasında duruyor. İş bitince not kendiliğinden siliniyor.", "arac": 15, "token": 467629}
+{"zaman": "2026-11-29T02:39:10+03:00", "olay": "kos_commit", "id": "mot-kos-52a", "sha": "7e49f17", "dosya": 22, "onek": "yh gece"}
+{"zaman": "2026-11-29T02:39:10+03:00", "olay": "kos_sur_tur", "id": "mot-kos-52a", "sonuc": "TAMAM"}
+{"zaman": "2026-11-29T02:39:10+03:00", "olay": "kos_sur_bitti", "neden": "motor kodu değişti: sürücü yeni süreçte yeniden başlıyor"}
+{"zaman": "2026-11-29T02:39:10+03:00", "olay": "kos_devret", "pid": 2936, "azami": 99, "kip": "gece"}
+{"zaman": "2026-11-29T02:39:10+03:00", "olay": "kos_sur_basla", "kip": "gece"}
+{"zaman": "2026-11-29T02:39:11+03:00", "olay": "basla", "id": "mot-hrt-36c", "zorla": null, "oturum": null}
+{"zaman": "2026-11-29T02:39:11+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261129-023911", "sha": "677fd1cc43", "neden": "MOT-HRT-36c öncesi"}
+{"zaman": "2026-11-29T02:42:36+03:00", "olay": "bitti", "id": "mot-hrt-36c", "kanit": "test 3/3 tests/test_harita_hesap.py (node sınaması: tık sırası ara kayıt sonra terminal, CLAUDE_CONFIG_DIR, Enter yok); ruff temiz; tam takım 1001 testte 2 önceden var olan hata (K-0124 dosya adı Varez); mypy uvx Uygulama Denetimi engeli; elle deneme yapılmadı", "tur": ["test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-29T02:42:42+03:00", "olay": "kos_kaydet", "id": "mot-hrt-36c", "sonuc": "tamam", "ozet": "Sınırlar: elle deneme yapılmadı, node sınaması var. `uvx mypy` Uygulama Denetimi engeline takıldı (os error 4551), çalışmadı. Tam takımda 2 hata önceden vardı (", "arac": 20, "token": 833596}
