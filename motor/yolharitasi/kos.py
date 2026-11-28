@@ -484,7 +484,8 @@ def bol_paketi(ayar: Ayar, h: Harita, m: Madde, neden: str, oturum: str = "") ->
         f'komut: yh ekle - "<alt başlık>" --ust {m.kod} --kabul "<ölçülür kabul>" --dosyalar "<yol,yol>" --boyut S|M'
         ' --sade "<kod bilmeyenin anlayacağı tek cümle>"'
         " (alt maddelerin kabul / dosyaları ana maddeninkini örter)",
-        f"kapanış: yh kos kaydet {m.kod} --ozet 'bölündü: <alt kodlar>' (yh bitti DEĞİL; ana madde alt maddelerle kapanır)",
+        "kapanış: alt maddeler yazılınca dur; tek satır 'bölündü: <alt kodlar>' dön (yh bitti ve yh kos kaydet DEĞİL:"
+        " kaydı sürücü ya da yönetici yapar; ana madde alt maddelerle kapanır)",
     ]
     return "\n".join(st)
 
@@ -1149,14 +1150,24 @@ def _bolme_sonucu(ayar: Ayar, h: Harita, m: Madde, ozet: str, olcum: dict[str, o
     from . import olay
 
     bekleyen = False
+    onceki = ""  # son bölme sonucu (bolundu / bolunmedi), arada başla ya da başka kayıt yoksa
     for k in olay.oku(ayar.durum_dizini):
         if k.get("id") != m.id:
             continue
         if k.get("olay") == "kos_bol":
-            bekleyen = True
-        elif k.get("olay") in ("kos_kaydet", "kos_deneme"):
-            bekleyen = False
-    if not bekleyen or h.etkin(m) in BITMIS:
+            bekleyen, onceki = True, ""
+        elif k.get("olay") == "kos_kaydet" and k.get("sonuc") in ("bolundu", "bolunmedi"):
+            bekleyen, onceki = False, str(k.get("sonuc"))
+        elif k.get("olay") in ("kos_kaydet", "kos_deneme", "basla"):
+            bekleyen, onceki = False, ""
+    if h.etkin(m) in BITMIS:
+        return None
+    if onceki:  # aynı bölme turunun ikinci kaydı (işçi + sürücü): yeniden yazılmaz, deneme sayılmaz (MOT-KOS-42)
+        if onceki == "bolunmedi":
+            return f"BÖLÜNMEDİ {m.kod}: zaten kaydedildi; sonraki paket maddenin kendisi"
+        cocuklar = ", ".join(c.kod for c in h.maddeler.values() if c.ust is m)
+        return f"BÖLÜNDÜ {m.kod} · alt maddeler: {cocuklar or '-'} (zaten kaydedildi)"
+    if not bekleyen:
         return None
     ozet = " ".join(ozet.split())[:400]
     v = _taban_oku(ayar)

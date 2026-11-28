@@ -97,7 +97,9 @@ kalmaz (her oturum taze). `TEKRAR`da model / efor `kaydet` çıktısındaki değ
 
 ## Büyük madde önce bölünür (MOT-KOS-23e)
 
-`kos sonraki`, yaprak madde `boyut:: L` ise ya da önceki ölçümünde (`kos_kaydet` / `kos_deneme`) `arac` > 25 ise önce `görev: BÖL …` paketi verir (madde başlatılmaz, `kos_bol` olayı yazılır; bir madde bir kez bölünmeye çalışılır). Alt ajan kod yazmaz: `yh ekle - "<başlık>" --ust <ID> --kabul … --dosyalar … --boyut S|M --sade "<düz cümle>"` ile 2-4 alt madde yazar (kabul + dosyalar taşır, ≤ 20 çağrılık) ve `yh kos kaydet <ID> --ozet "bölündü: …"` der. `kaydet`: alt madde varsa `BÖLÜNDÜ` (alt maddeler sürer), yoksa `BÖLÜNMEDİ` (deneme sayılmaz, sonraki paket maddenin kendisi). Gözetimsiz sürücü (`kos sur`) aynı paketi kullanır; `BÖLÜNDÜ` / `BÖLÜNMEDİ` zinciri durdurmaz.
+`kos sonraki`, yaprak madde `boyut:: L` ise ya da önceki ölçümünde (`kos_kaydet` / `kos_deneme`) `arac` > 25 ise önce `görev: BÖL …` paketi verir (madde başlatılmaz, `kos_bol` olayı yazılır; bir madde bir kez bölünmeye çalışılır). Alt ajan kod yazmaz: `yh ekle - "<başlık>" --ust <ID> --kabul … --dosyalar … --boyut S|M --sade "<düz cümle>"` ile 2-4 alt madde yazar (kabul + dosyalar taşır, ≤ 20 çağrılık) ve tek satır `bölündü: …` döner; `kos kaydet`i işçi değil
+sürücü ya da yönetici sohbet verir (MOT-KOS-42: işçi + sürücü çift kaydı sahte "2 deneme kapanmadı" sorunu açıyordu; aynı bölme
+turunun ikinci kaydı artık yeniden yazılmaz, deneme sayılmaz). `kaydet`: alt madde varsa `BÖLÜNDÜ` (alt maddeler sürer), yoksa `BÖLÜNMEDİ` (deneme sayılmaz, sonraki paket maddenin kendisi). Gözetimsiz sürücü (`kos sur`) aynı paketi kullanır; `BÖLÜNDÜ` / `BÖLÜNMEDİ` zinciri durdurmaz.
 
 ## Durma
 

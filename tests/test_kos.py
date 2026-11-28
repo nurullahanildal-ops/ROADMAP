@@ -1316,6 +1316,42 @@ class KosTesti(KasaTesti):
         self.assertEqual(self.harita().madde(a).alanlar.get("kabul"), ["a ölçülür"], "alt madde kabul taşır")
         self.assertEqual(self.harita().madde(a).alanlar.get("dosyalar"), ["a.py"])
 
+    def test_bolme_cift_kaydi_deneme_ve_sorun_acmaz(self) -> None:
+        """MOT-KOS-42: işçi + sürücü aynı bölme turunu iki kez kaydeder; önceki deneme varken sahte 2. deneme / sorun açılmaz."""
+        from yolharitasi import olay
+
+        olay.yaz(self.ayar.durum_dizini, "kos_deneme", id=self.bir, ozet="ilk deneme kapanmadı", arac=29)
+        olay.yaz(self.ayar.durum_dizini, "kos_bol", id=self.bir, neden="29 araç")
+        a = islem.ekle(self.ayar, "BE-KOS", "Alt a", ust=self.bir)
+        islem.ekle(self.ayar, "BE-KOS", "Alt b", ust=self.bir, bagimli=[a])
+        k1 = kos.kaydet(self.ayar, self.bir, "bölündü: a, b", {"arac": 3, "token": 10})
+        k2 = kos.kaydet(self.ayar, self.bir, "durum: bitti · bölündü", {"arac": 4, "token": 10})
+        self.assertTrue(k1.startswith("BÖLÜNDÜ"), k1)
+        self.assertTrue(k2.startswith("BÖLÜNDÜ"), k2)
+        self.assertEqual(kos.denemeler(self.ayar, self.bir), 1, "ikinci kayıt deneme sayılmaz")
+        self.assertEqual(self.harita().sorunlar, {}, "sahte '2 deneme kapanmadı' sorunu yok")
+        self.assertNotEqual(self.harita().madde(self.bir).kutu, "!")
+        sayi = sum(1 for k in olay.oku(self.ayar.durum_dizini) if k.get("olay") == "kos_kaydet" and k.get("sonuc") == "bolundu")
+        self.assertEqual(sayi, 1, "bölme sonucu bir kez yazılır")
+
+    def test_bolunmedi_cift_kaydi_deneme_saymaz_basladiktan_sonra_sayar(self) -> None:
+        from yolharitasi import olay
+
+        olay.yaz(self.ayar.durum_dizini, "kos_bol", id=self.bir, neden="boyut L")
+        self.assertTrue(kos.kaydet(self.ayar, self.bir, "x", {"arac": 2, "token": 1}).startswith("BÖLÜNMEDİ"))
+        self.assertTrue(kos.kaydet(self.ayar, self.bir, "x", {"arac": 2, "token": 1}).startswith("BÖLÜNMEDİ"))
+        self.assertEqual(kos.denemeler(self.ayar, self.bir), 0)
+        islem.basla(self.ayar, self.bir)
+        k = kos.kaydet(self.ayar, self.bir, "kapanmadı", {"arac": 2, "token": 1})
+        self.assertTrue(k.startswith("TEKRAR"), k)
+        self.assertEqual(kos.denemeler(self.ayar, self.bir), 1, "maddenin kendi denemesi normal sayılır")
+
+    def test_bolme_paketi_iscive_kaydet_dedirtmez(self) -> None:
+        h = self.harita()
+        p = kos.bol_paketi(self.ayar, h, h.madde(self.bir), "boyut L")
+        self.assertIn("BÖL", p)
+        self.assertNotIn("yh kos kaydet", p.replace("yh kos kaydet DEĞİL", ""))
+
     def test_transkript_baska_koktaki_oturumda_da_bulunur(self) -> None:
         import os
         import tempfile
