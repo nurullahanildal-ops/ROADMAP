@@ -454,6 +454,7 @@ function activate(context, vscode, calistir) {
       veri: jsonOku(path.join(k, ...DURUM, "harita.json")) || {},
       canli: canliKod(k, Date.now() / 1000),
       canlidurum: canliDurum(k, Date.now() / 1000),
+      duzen: durum && durum.get ? durum.get("yh.duzen") || null : null, // panel düzeni (MOT-HRT-29b)
       sonbak: sonbak,
       beyin: !!beyinIndeks(k, ekKasalarOku()),
     });
@@ -511,6 +512,10 @@ function activate(context, vscode, calistir) {
     if (wv.asWebviewUri && vscode.Uri && vscode.Uri.file) ayar.kokpitUri = String(wv.asWebviewUri(vscode.Uri.file(path.join(KAYNAK, "kokpit.js"))));
     wv.html = sayfa(jsonOku(path.join(k, ...DURUM, "harita.json")) || {}, ayar);
     if (panel.webview.onDidReceiveMessage) panel.webview.onDidReceiveMessage((m) => {
+      if (m && m.duzen !== undefined) { // panel düzeni çalışma alanında saklanır: pencere kapanınca da kalır (MOT-HRT-29b)
+        if (durum && durum.update && (m.duzen === null || typeof m.duzen === "object")) durum.update("yh.duzen", m.duzen);
+        return;
+      }
       if (m && m.cevap) {
         const args = cevapKomutu(k, m.cevap, bugunTarih(new Date()));
         if (!args) return;

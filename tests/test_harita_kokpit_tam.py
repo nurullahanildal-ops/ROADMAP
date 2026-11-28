@@ -10,7 +10,7 @@ KOK = Path(__file__).resolve().parent.parent
 JS = KOK / "harita" / "kokpit.js"
 NODE = shutil.which("node")
 
-BOS_ALAN = ("kutu", "ust", "kartlar", "ayrinti", "alt-serit")
+BOS_ALAN = ("kutu", "ust", "pano", "ayrinti", "panel")
 
 
 def js(fonk: str, veri: object, *args: str) -> str:
@@ -55,9 +55,9 @@ class TamBos(unittest.TestCase):
     def test_bos_yerlesim_dort_bolge_ve_alti_kart(self) -> None:
         for veri in ({}, {"pano": {}, "serit": {}, "alt_serit": {}}):
             h = js("yerlesimHtml", veri)
-            for sinif in ('class="ust"', 'class="kartlar"', 'id="ayrinti"', 'class="alt-serit"'):
+            for sinif in ('class="ust"', 'id="pano"', 'id="ayrinti"', 'id="yol"', 'id="canlibant"'):
                 self.assertIn(sinif, h)
-            self.assertEqual(h.count('<section class="kutu'), 6 + 3)  # altı kart + üç alt şerit kutusu
+            self.assertEqual(h.count('<section class="kutu panel'), 12)  # MOT-HRT-29b: her bölüm bir panel
             self.assertIn("Bir maddeye tıkla", h)
             self.assertIn("Gece raporu yok", h)
             self.assertIn("Koşu: Durdu", h)
@@ -66,7 +66,7 @@ class TamBos(unittest.TestCase):
             self.assertNotIn("[object", h)
 
     def test_bos_alt_serit_yok_yazar(self) -> None:
-        h = js("yerlesimHtml", {}).split('class="alt-serit"')[1]
+        h = js("yerlesimHtml", {}).split('data-panel="hatalar" style')[1]
         self.assertEqual(h.count("Yok."), 3)  # son 7 gün, son kararlar, limitler
         self.assertNotIn("7 günde", h)
 
@@ -131,8 +131,10 @@ class TamDolu(unittest.TestCase):
             self.skipTest("harita.json yok")
         veri = json.loads(y.read_text(encoding="utf-8"))
         h = js("yerlesimHtml", veri)
-        for sinif in ('class="ust"', 'class="kartlar"', 'id="ayrinti"', 'class="alt-serit"'):
+        for sinif in ('class="ust"', 'id="pano"', 'id="ayrinti"', 'id="yol"'):
             self.assertIn(sinif, h)
+        for fonk in ("metroAgacHtml",):
+            self.assertIn("m-ana", js(fonk, veri))
         for kotu in ("undefined", "NaN", "[object"):
             self.assertNotIn(kotu, h)
         for fonk in ("yolHtml", "metroHtml", "suzgecHtml"):

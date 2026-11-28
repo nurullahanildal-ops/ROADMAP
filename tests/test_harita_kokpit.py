@@ -152,7 +152,7 @@ class KokpitTest(unittest.TestCase):
         self.assertIn('rozet kabul">Kabul', h)
         self.assertIn('rozet beklemede">Beklemede', h)
         self.assertIn("> " + "x" * 59 + "…", h)
-        hata = h.split("Yolda çıkan hatalar")[1].split("</section>")[0]
+        hata = h.split("Yolda çıkan hatalar (")[1].split("</section>")[0]
         self.assertIn("ret 38 · ders 19", hata)
         self.assertIn("R-2", hata)
         self.assertNotIn("R-3", hata)

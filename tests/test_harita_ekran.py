@@ -17,7 +17,9 @@ EKRAN = KOK / "yol-haritasi" / "_durum" / "ekran"
 BOYUTLAR = ((1600, 1000), (1280, 800))
 
 OLCUM = """() => {
-  const k = [...document.querySelectorAll('.kartlar > .kutu')].map(e => e.getBoundingClientRect());
+  const kart = ['beklenen', 'kaldik', 'sirada', 'sorunlar', 'bitis']
+    .map(id => document.querySelector('.pano > .panel[data-panel="' + id + '"]'));
+  const k = kart.map(e => e.getBoundingClientRect());
   const m = document.querySelector('#yol');
   const mr = m ? m.getBoundingClientRect() : null;
   const de = document.documentElement;
@@ -25,7 +27,7 @@ OLCUM = """() => {
     kartSayisi: k.length,
     ustler: k.map(r => Math.round(r.top)),
     yukseklikler: k.map(r => Math.round(r.height)),
-    taşan: [...document.querySelectorAll('.kartlar > .kutu')].filter(e => e.scrollWidth > e.clientWidth + 1).length,
+    taşan: [...document.querySelectorAll('.pano > .panel')].filter(e => e.scrollWidth > e.clientWidth + 1).length,
     metroUst: mr ? Math.round(mr.top) : null,
     pencereY: window.innerHeight,
     yatay: de.scrollWidth - de.clientWidth,
@@ -51,7 +53,7 @@ class EkranTesti(unittest.TestCase):
                     for g, y in BOYUTLAR:
                         s = tarayici.new_page(viewport={"width": g, "height": y})
                         s.goto(sayfa_yolu.as_uri())
-                        s.wait_for_selector(".kartlar")
+                        s.wait_for_selector(".pano")
                         o = s.evaluate(OLCUM)
                         s.screenshot(path=str(EKRAN / f"harita_{g}x{y}.png"))
                         s.close()

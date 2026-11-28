@@ -2865,3 +2865,9 @@
 {"zaman": "2026-11-28T17:51:22+03:00", "olay": "yeniden_acildi", "id": "mot-hrt-28", "neden": "yeni alt madde mot-hrt-28e"}
 {"zaman": "2026-11-28T17:51:22+03:00", "olay": "bitti", "id": "mot-hrt-28e", "kanit": "test 901/901 · ruff temiz · mypy temiz · tests/test_harita_kenar.py test_kenar_canli_ajan + test_kenar_gorunumu", "tur": ["test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
 {"zaman": "2026-11-28T17:51:22+03:00", "olay": "otomatik_bitti", "id": "mot-hrt-28"}
+{"zaman": "2026-11-28T18:46:38+03:00", "olay": "ekle", "id": "mot-hrt-29", "ust": null, "bulundu": null}
+{"zaman": "2026-11-28T18:46:46+03:00", "olay": "ekle", "id": "mot-hrt-29a", "ust": "mot-hrt-29", "bulundu": null}
+{"zaman": "2026-11-28T18:46:47+03:00", "olay": "ekle", "id": "mot-hrt-29b", "ust": "mot-hrt-29", "bulundu": null}
+{"zaman": "2026-11-28T18:46:48+03:00", "olay": "bitti", "id": "mot-hrt-29a", "kanit": "test 909/909 · ruff temiz · mypy temiz · tests/test_harita_metro_panel.py MetroAgacTesti 4/4 + TarayiciTesti (Playwright: dal, alt dal, madde, alt adım, kapat)", "tur": ["test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-28T18:46:49+03:00", "olay": "bitti", "id": "mot-hrt-29b", "kanit": "test 909/909 · ruff temiz · mypy temiz · tests/test_harita_metro_panel.py PanelTesti 3/3 + TarayiciTesti (gizle / aç, sürükle, boyut, yeniden yüklemede düzen kalır, yatay kaydırma 0)", "tur": ["test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-28T18:46:49+03:00", "olay": "otomatik_bitti", "id": "mot-hrt-29"}

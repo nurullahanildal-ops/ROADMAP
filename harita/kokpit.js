@@ -390,7 +390,7 @@ function ustSerit(v, z) {
   var kodsec = '<label class="kodsec"><input type="checkbox" class="kodsec"> Kodları göster</label>';
   return '<header class="ust">' + dal + ara + sec("f-durum", "Durum", "Tüm durumlar", f.durum || "", durumlar) +
     sec("f-dal", "Dal", "Tüm dallar", f.dal || "", dallar) +
-    '<span class="renkler" aria-label="Renk anahtarı">' + renk + '</span><button type="button" class="tema" title="Açık / koyu tema">Tema</button>' + kodsec + (BEYIN_VAR ? '<button type="button" class="beyin" title="BEYİN: 00_INDEX.md (salt okuma)">BEYİN</button>' : "") + hap +
+    '<span class="renkler" aria-label="Renk anahtarı">' + renk + '</span><button type="button" class="tema" title="Açık / koyu tema">Tema</button>' + panelMenuHtml() + kodsec + (BEYIN_VAR ? '<button type="button" class="beyin" title="BEYİN: 00_INDEX.md (salt okuma)">BEYİN</button>' : "") + hap +
     (c.metin ? '<span class="sade">' + esc(c.metin) + "</span>" : "") + "</header>";
 }
 
@@ -442,7 +442,7 @@ function altSerit(v) {
   }
   var geceLim = '<section class="kutu"><h3>' + simge("gece") + 'Gece raporu ve limitler</h3><ul>' + gece + '</ul><h4>Limitler</h4><ul class="limitler">' +
     (lim || '<li class="sade">Yok.</li>') + "</ul></section>";
-  return '<footer class="alt-serit">' + kartSar(hatalar(v)) + b("7 günlük özet", gun, "yedi", ozet, "gun") + b("Kararlar", kar, "", "", "karar") + geceLim + "</footer>";
+  return [["hatalar", kartSar(hatalar(v))], ["gun", b("7 günlük özet", gun, "yedi", ozet, "gun")], ["kararlar", b("Kararlar", kar, "", "", "karar")], ["gece", geceLim]];
 }
 
 // Kart: başlık sabit, gövde kendi içinde kayar, "Detaylar" altta sabit (içerik kart dışına sızmaz).
@@ -450,12 +450,44 @@ function kartSar(k) {
   return k.replace(/<\/h3>/, '</h3><div class="kgovde">').replace(/<\/section>$/, '</div><button type="button" class="detaylar">Detaylar →</button></section>');
 }
 
+// Paneller (MOT-HRT-29b): her bölüm bir panel. Başlıktan basılı tutup sürüklenir (yer değişir), sağ alt köşeden
+// boyutlanır, × ile gizlenir; "Paneller" menüsünden geri açılır. Varsayılan genişlik satırın yüzdesi.
+var PANELLER = [["canli", "Canlı koşu", 100], ["beklenen", "Senden beklenen", 33.34], ["kaldik", "Nerede kaldık", 16.66],
+  ["sirada", "Sırada", 16.66], ["sorunlar", "Sorunlar", 16.66], ["bitis", "Bitiş", 16.66], ["yol", "Yol haritası", 75],
+  ["ayrinti", "Ayrıntı", 25], ["hatalar", "Yolda çıkan hatalar", 25], ["gun", "7 günlük özet", 25], ["kararlar", "Kararlar", 25],
+  ["gece", "Gece raporu ve limitler", 25]];
+var PANEL_ARA = 10; // panel arası boşluk (px); CSS .pano gap ile aynı
+
+// Yüzde genişlik boşluk payıyla: bir satırdaki yüzdeler toplamı 100 ise satır tam dolar.
+function panelGenislik(p) { var y = Number(p) || 100; return "calc(" + y + "% - " + PANEL_ARA + "px + " + (PANEL_ARA * y / 100).toFixed(2) + "px)"; }
+
+function panelYap(id, html) {
+  var gen = 100;
+  PANELLER.forEach(function (x) { if (x[0] === id) gen = x[2]; });
+  return html.replace(/^<section class="kutu([^"]*)"/, '<section class="kutu panel p-' + id + '$1" data-panel="' + id + '" style="width:' + panelGenislik(gen) + '"')
+    .replace(/<h3>/, '<h3 class="ph" draggable="true" title="Basılı tut, sürükle: yerini değiştir">')
+    .replace(/<\/h3>/, '<button type="button" class="pgizle" data-panel="' + id + '" title="Paneli gizle" aria-label="Paneli gizle">×</button></h3>');
+}
+
+function panelMenuHtml() {
+  return '<span class="panelsec"><button type="button" class="panelmenu-ac" aria-haspopup="true" title="Panelleri göster / gizle">Paneller</button>' +
+    '<div class="panelmenu" hidden>' + PANELLER.map(function (x) {
+      return '<label><input type="checkbox" class="panelgoster" data-panel="' + x[0] + '" checked> ' + esc(x[1]) + "</label>";
+    }).join("") + '<button type="button" class="duzen-sifirla">Düzeni sıfırla</button></div></span>';
+}
+
 function yerlesimHtml(veri, z, canli) {
   var v = veri || {}, p = v.pano || {};
-  var kartlar = [beklenen(p, v), kaldik(p, v), sirada(p), sorunlar(v), bitis(p)].map(kartSar).join("");
   var simdi = Date.now() / 1000;
-  return ustSerit(v, z) + '<div id="canlibant">' + canliBantHtml(canli, p.surucu, simdi) + '</div><div id="sonbak"></div><div class="kartlar">' + basla(v) + kartlar + '</div>' +
-    '<div class="orta"><div class="metro-kolon" id="yol"></div><aside class="ayrinti" id="ayrinti"><p class="sade">Bir maddeye tıkla: ayrıntısı burada açılır.</p></aside></div>' + altSerit(v);
+  var paneller = [
+    ["canli", '<section class="kutu"><h3>Canlı koşu</h3><div id="canlibant">' + canliBantHtml(canli, p.surucu, simdi) + "</div></section>"],
+    ["beklenen", kartSar(beklenen(p, v))], ["kaldik", kartSar(kaldik(p, v))], ["sirada", kartSar(sirada(p))],
+    ["sorunlar", kartSar(sorunlar(v))], ["bitis", kartSar(bitis(p))],
+    ["yol", '<section class="kutu"><h3>Yol haritası</h3><div class="kgovde metro-kolon" id="yol"></div></section>'],
+    ["ayrinti", '<section class="kutu"><h3>Ayrıntı</h3><div class="kgovde ayrinti" id="ayrinti"><p class="sade">Bir maddeye tıkla: ayrıntısı burada açılır.</p></div></section>']
+  ].concat(altSerit(v));
+  return ustSerit(v, z) + '<div id="sonbak"></div>' + basla(v) + '<div class="pano" id="pano">' +
+    paneller.map(function (x) { return panelYap(x[0], x[1]); }).join("") + "</div>";
 }
 
 // Yol (MOT-HRT-2b): alan başına bir dal şeridi; ilerleme, Buradasın, biten dallar katlı.
@@ -671,6 +703,106 @@ function metroHatHtml(veri, suz) {
   return '<div class="mhat"><svg class="hat-svg" width="' + gen + '" height="' + yuk + '" viewBox="0 0 ' + gen + " " + yuk + '" role="img" aria-label="Yol hattı">' + g + "</svg></div>";
 }
 
+// Metro ağacı (MOT-HRT-29a): ana dallar tek hatta; ana dala tıklayınca altında o dalın alt dalları, alt dala tıklayınca
+// maddeleri açılır. Her satır yatay kayar. Maddeye tıklayınca açıklaması altta açılır. sec = {ana, alan, madde}:
+// undefined = varsayılan (Buradasın'ın dalı), "" = kapalı. Seçili istasyon vurgulu; aynısına yeniden tıklamak kapatır.
+var DURRENK = { x: HATRENK.x, s: HATRENK.s, y: HATRENK.s, q: HATRENK.q, u: HATRENK.u, b: HATRENK.b, i: HATRENK.b };
+var DURISARET = { x: "✓", q: "?", u: "!", s: "", b: "" };
+
+function anaDallar(liste) {
+  var sira = [], tab = {};
+  alanlar(liste).forEach(function (h) {
+    var a = tab[h.ana];
+    if (!a) { a = tab[h.ana] = { ad: h.ana, alanlar: [], biten: 0, toplam: 0 }; sira.push(a); }
+    a.alanlar.push(h); a.biten += h.biten; a.toplam += h.toplam;
+  });
+  sira.forEach(function (a) {
+    var d = a.alanlar.map(function (h) { return h.durum; });
+    a.yuzde = a.toplam ? Math.round(100 * a.biten / a.toplam) : 0;
+    a.tam = a.toplam > 0 && a.biten === a.toplam;
+    a.durum = d.indexOf("u") >= 0 ? "u" : d.indexOf("q") >= 0 ? "q" : a.tam ? "x" : (d.indexOf("s") >= 0 || a.biten) ? "s" : "b";
+  });
+  return sira;
+}
+
+function mIstasyon(sinif, veri, renk, isaret, ad, alt, secili, burada, baslik) {
+  return '<button type="button" class="mist ' + sinif + (secili ? " secili" : "") + '" ' + veri + ' style="--renk:' + renk + '"' +
+    (baslik ? ' title="' + esc(baslik) + '"' : "") + ">" + (burada ? '<span class="burada">Buradasın</span>' : "") +
+    '<span class="mnok">' + isaret + '</span><span class="mist-ad">' + esc(ad) + '</span><span class="malt">' + alt + "</span></button>";
+}
+
+function mSatir(baslik, renk, ic) {
+  return '<div class="msatir"><div class="msatir-bas sade">' + baslik + '</div><div class="mray"><div class="mray-ic" style="--renk:' + renk + '">' + ic + "</div></div></div>";
+}
+
+function metroAgacHtml(veri, suz, sec, se) {
+  var v = veri || {}, liste = v.yol || [], burada = ((v.pano || {}).simdi || {}).kod;
+  if (!liste.length) return '<div class="magac"><p>Yol verisi yok.</p></div>';
+  if (suzgecVar(suz)) liste = liste.filter(function (m) { return eslesir(m, suz); });
+  if (!liste.length) return '<div class="magac"><p>Eşleşen madde yok.</p></div>';
+  sec = sec || {};
+  var anas = anaDallar(liste), bm = liste.filter(function (m) { return m.kod === burada; })[0];
+  var bAna = bm ? bm.ana || "Genel" : "", bAlan = bm ? hatAdi(bm.alan) : "";
+  var ana = sec.ana !== undefined ? sec.ana : bAna;
+  var A = anas.filter(function (a) { return a.ad === ana; })[0];
+  var alan = A ? (sec.alan !== undefined ? sec.alan : (ana === bAna ? bAlan : "")) : "";
+  var H = A ? A.alanlar.filter(function (h) { return h.ad === alan; })[0] : null;
+  var g = mSatir("Ana dallar", HATRENK.b, anas.map(function (a) {
+    return mIstasyon("m-ana", 'data-ana="' + esc(a.ad) + '"', HATRENK[a.durum], DURISARET[a.durum], a.ad,
+      "%" + a.yuzde + " · " + a.biten + "/" + a.toplam, a.ad === ana, a.ad === bAna, a.ad + " · " + HATAD[a.durum] + " · tıkla: alt dallar");
+  }).join(""));
+  if (A) g += mSatir(esc(A.ad) + " › alt dallar (" + A.alanlar.length + ")", HATRENK[A.durum], A.alanlar.map(function (h) {
+    return mIstasyon("m-alan", 'data-alan="' + esc(h.ad) + '"', HATRENK[h.durum], DURISARET[h.durum], h.ad,
+      "%" + h.yuzde + " · " + h.biten + "/" + h.toplam, h.ad === alan, A.ad === bAna && h.ad === bAlan, h.ad + " · " + HATAD[h.durum] + " · tıkla: maddeler");
+  }).join(""));
+  if (H) {
+    var kodlar = {};
+    H.maddeler.forEach(function (m) { kodlar[m.kod] = true; });
+    var ust = H.maddeler.filter(function (m) { return !m.ust || !kodlar[m.ust]; });
+    g += mSatir(esc(A.ad) + " › " + esc(H.ad) + " › maddeler (" + ust.length + ")", HATRENK[H.durum], ust.map(function (m) {
+      var d = mdur(m), e = etiket(m), alt = H.maddeler.filter(function (c) { return c.ust === m.kod; });
+      var bit = alt.filter(function (c) { return c.durum === "x"; }).length;
+      var bur = m.kod === burada || alt.some(function (c) { return c.kod === burada; });
+      return mIstasyon("m-mad" + (e.sade ? "" : " tureme"), 'data-kod="' + esc(m.kod) + '"', DURRENK[d[0]] || HATRENK.b, d[1], e.ad,
+        esc(alt.length ? bit + "/" + alt.length + " adım" : d[2]) + ' <span class="k">' + esc(m.kod) + "</span>", m.kod === sec.madde, bur, m.baslik);
+    }).join(""));
+  }
+  if (sec.madde && !(se && se.disari)) g += maddeAciklamaHtml(v, sec.madde); // disari: açıklama Ayrıntı panelinde
+  return '<div class="magac">' + g + "</div>";
+}
+
+// Madde açıklaması (metro ağacının altında): ne olduğu, ne beklendiği, kanıt, alt adımlar (tıklanır), bağlı kayıtlar.
+function maddeAciklamaHtml(v, kodu) {
+  var liste = v.yol || [], m = liste.filter(function (x) { return x.kod === kodu; })[0];
+  if (!m) return "";
+  var d = mdur(m), e = etiket(m), a = (v.ayrinti || {})[kodu] || {};
+  var g = '<div class="maciklama" data-kod="' + esc(kodu) + '"><button type="button" class="m-kapat" title="Kapat" aria-label="Açıklamayı kapat">×</button>' +
+    '<div class="sade">' + esc(m.ana || "") + " › " + esc(hatAdi(m.alan)) + (m.ust ? " › " + esc(m.ust) : "") + "</div>" +
+    "<h4>" + esc(e.ad) + "</h4>" + '<div><i class="ik ' + d[0] + '">' + d[1] + "</i> " + esc(d[2]) + ' <span class="k">' + esc(m.kod) + "</span></div>";
+  if (e.sade && m.baslik && m.baslik !== e.ad) g += '<p class="sade">Teknik başlık: ' + esc(m.baslik) + "</p>";
+  if (a.kabul) {
+    var bitti = m.durum === "x";
+    g += '<div class="kabul"><b>Ne bekleniyor:</b><ul class="tikli">' + String(a.kabul).split(/\s*;\s*/).filter(Boolean).map(function (o) {
+      return '<li><input type="checkbox" disabled' + (bitti ? " checked" : "") + "> " + esc(o) + "</li>";
+    }).join("") + "</ul></div>";
+  }
+  if (a.kanit) g += "<p><b>Kanıt:</b> " + esc(a.kanit) + "</p>";
+  if (a.onay) g += "<p><b>Onay:</b> " + esc(a.onay) + "</p>";
+  var alt = liste.filter(function (c) { return c.ust === kodu; });
+  if (alt.length) g += "<div><b>Alt adımlar (" + alt.filter(function (c) { return c.durum === "x"; }).length + "/" + alt.length + "):</b><ul class=\"malt-liste\">" +
+    alt.map(function (c) {
+      var y = mdur(c), t = etiket(c);
+      return '<li><i class="ik ' + y[0] + '" title="' + esc(y[2]) + '">' + y[1] + '</i> <a href="#" class="m-alt" data-kod="' + esc(c.kod) + '">' + esc(t.ad) + '</a> <span class="k">' + esc(c.kod) + "</span></li>";
+    }).join("") + "</ul></div>";
+  var TUR = { kararlar: "karar", sorunlar: "sorun", dersler: "ders" }, bag = [];
+  [["kararlar", "Karar"], ["sorunlar", "Sorun"], ["dersler", "Ders"]].forEach(function (x) {
+    if (a[x[0]] && a[x[0]].length) bag.push(x[1] + ": " + a[x[0]].map(function (r) { return oku(TUR[x[0]], r, esc(r)); }).join(", "));
+  });
+  if (bag.length) g += '<p class="sade">' + bag.join(" · ") + "</p>";
+  g += "<p>" + ac("madde", m.kod, "VS Code'da aç").replace('class="ac"', 'class="ac vsac"') + "</p></div>";
+  return g;
+}
+
 // Hat istasyonu ayrıntısı: alanın üst maddeleri (sağ panel).
 function hatCekmeceHtml(veri, ana, ad) {
   var liste = (veri || {}).yol || [];
@@ -734,10 +866,14 @@ function cekmeceHtml(veri, kodu) {
   return '<aside class="cekmece">' + g + '<button type="button" class="kapat">Kapat</button></aside>';
 }
 
-if (typeof module !== "undefined") module.exports = { canliBantHtml: canliBantHtml, soruTemiz: soruTemiz, cevaplananHtml: cevaplananHtml, beyinVarYap: beyinVarYap, ustSerit: ustSerit, mdCiz: mdCiz, araSonucHtml: araSonucHtml, okuyucuHtml: okuyucuHtml, yerlesimHtml: yerlesimHtml, sonBakisHtml: sonBakisHtml, suzgecHtml: suzgecHtml, kokpitHtml: kokpitHtml, yolHtml: yolHtml, metroHtml: metroHtml, metroHatHtml: metroHatHtml, hatCekmeceHtml: hatCekmeceHtml, metroCekmeceHtml: metroCekmeceHtml, cekmeceHtml: cekmeceHtml, esc: esc };
+if (typeof module !== "undefined") module.exports = { PANELLER: PANELLER, panelGenislik: panelGenislik, metroAgacHtml: metroAgacHtml, maddeAciklamaHtml: maddeAciklamaHtml, canliBantHtml: canliBantHtml, soruTemiz: soruTemiz, cevaplananHtml: cevaplananHtml, beyinVarYap: beyinVarYap, ustSerit: ustSerit, mdCiz: mdCiz, araSonucHtml: araSonucHtml, okuyucuHtml: okuyucuHtml, yerlesimHtml: yerlesimHtml, sonBakisHtml: sonBakisHtml, suzgecHtml: suzgecHtml, kokpitHtml: kokpitHtml, yolHtml: yolHtml, metroHtml: metroHtml, metroHatHtml: metroHatHtml, hatCekmeceHtml: hatCekmeceHtml, metroCekmeceHtml: metroCekmeceHtml, cekmeceHtml: cekmeceHtml, esc: esc };
 if (typeof window !== "undefined") {
   window.araSonucHtml = araSonucHtml;
   window.canliBantHtml = canliBantHtml;
+  window.metroAgacHtml = metroAgacHtml;
+  window.maddeAciklamaHtml = maddeAciklamaHtml;
+  window.PANELLER = PANELLER;
+  window.panelGenislik = panelGenislik;
   window.beyinVarYap = beyinVarYap;
   window.kokpitHtml = kokpitHtml;
   window.yerlesimHtml = yerlesimHtml;

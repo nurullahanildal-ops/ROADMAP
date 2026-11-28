@@ -41,7 +41,7 @@ class Yerlesim(unittest.TestCase):
 
     def test_dort_bolge(self) -> None:
         h = self.html()
-        for parca in ('class="ust"', 'class="kartlar"', 'id="ayrinti"', 'class="alt-serit"', "Tamamlanan", "Canlı", "MOT-1"):
+        for parca in ('class="ust"', 'id="pano"', 'id="ayrinti"', 'data-panel="gece"', "Tamamlanan", "Canlı", "MOT-1"):
             self.assertIn(parca, h)
 
     def test_ust_serit_13c(self) -> None:
@@ -79,14 +79,14 @@ class Yerlesim(unittest.TestCase):
         self.assertNotIn("data-sekme", s)
         self.assertNotIn('role="tab"', s)
         self.assertIn("yerlesimHtml(v, suz, canliD)", s)
-        self.assertIn("repeat(6,minmax(0,1fr))", s)
-        self.assertIn("@media(max-width:1280px){.kartlar{grid-template-columns:repeat(3", s)
+        self.assertIn(".pano{display:flex;flex-wrap:wrap", s)  # MOT-HRT-29b: paneller akışta, yüzde genişlik
+        self.assertIn("@media(max-width:900px){.pano>.panel{width:100%!important}}", s)
 
     def test_16a_tek_sayfa_bolgeleri(self) -> None:
         h = self.html()
         parcalar = (
-            'class="ust"', 'id="sonbak"', 'class="kartlar"', 'class="orta"',
-            'id="yol"', 'id="ayrinti"', 'class="alt-serit"')
+            'class="ust"', 'id="sonbak"', 'id="pano"', 'data-panel="canli" style', 'data-panel="beklenen" style',
+            'id="yol"', 'id="ayrinti"', 'data-panel="hatalar" style', 'data-panel="gece" style')
         sira = [h.index(x) for x in parcalar]
         self.assertEqual(sira, sorted(sira))
         self.assertEqual(h.count("Detaylar →"), 6)

@@ -15,3 +15,15 @@ kod: MOT-HRT
   - efor:: sonnet-medium
   - sade:: Soldaki kokpit panelinde de çalışan ajanın adımları canlı görünür
   - kanit:: test 901/901 · ruff temiz · mypy temiz · tests/test_harita_kenar.py test_kenar_canli_ajan + test_kenar_gorunumu
+
+- [x] **29** Metro ağacı ve sürüklenir paneller: kişinin 2026-11-28 isteği [id:: mot-hrt-29] ^mot-hrt-29
+  - efor:: opus-high
+  - sade:: Yol haritası daldan maddeye açılır, paneller taşınır, boyutlanır, gizlenir
+  - [x] **29a** Metro ağacı: ana dala tıklayınca alt dallar, alt dala tıklayınca maddeler yatay kayan satırda; maddeye tıklayınca açıklama Ayrıntı panelinde (test) [id:: mot-hrt-29a] ^mot-hrt-29a
+    - efor:: sonnet-medium
+    - sade:: Daldan alt dala, oradan maddeye tıklayarak inilir, madde açıklaması yanda açılır
+    - kanit:: test 909/909 · ruff temiz · mypy temiz · tests/test_harita_metro_panel.py MetroAgacTesti 4/4 + TarayiciTesti (Playwright: dal, alt dal, madde, alt adım, kapat)
+  - [x] **29b** Paneller: başlıktan sürükle ile yer değiştir, köşeden boyutla, × ile gizle, Paneller menüsünden aç / sıfırla; düzen çalışma alanında saklanır (test) [id:: mot-hrt-29b] ^mot-hrt-29b
+    - efor:: sonnet-medium
+    - sade:: Kokpit panelleri taşınır, boyutlanır, gizlenip yeniden açılır
+    - kanit:: test 909/909 · ruff temiz · mypy temiz · tests/test_harita_metro_panel.py PanelTesti 3/3 + TarayiciTesti (gizle / aç, sürükle, boyut, yeniden yüklemede düzen kalır, yatay kaydırma 0)

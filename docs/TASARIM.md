@@ -478,6 +478,12 @@ Aynı şey otomatik olarak da olur:
 > **Kokpit canlı bandı (MOT-HRT-28c):** kokpitin en üstünde çalışan ajanın işi, modeli, süresi, adım sayısı ve son altı adımı
 > durur; eklenti `kos_canli.json` ve `CANLI.md` değişince yalnız bandı yeniler (yazılan cevap silinmez). Koşu durunca son çıkış
 > nedeni görünür.
+>
+> **Metro ağacı ve paneller (MOT-HRT-29):** yol haritası kademeli açılır: ana dallar tek hatta; ana dala tıklayınca altında alt
+> dalları, alt dala tıklayınca maddeleri çıkar; her satır yatay kayar, aynı istasyona yeniden tıklamak kapatır. Maddeye
+> tıklayınca açıklaması (ne bekleniyor, kanıt, alt adımlar, bağlı kayıtlar) Ayrıntı panelinde, o gizliyse metro'nun altında
+> açılır. Kokpitin her bölümü bir paneldir: başlığından basılı tutup sürüklenir, sağ alt köşesinden boyutlanır, × ile gizlenir,
+> "Paneller" menüsünden geri açılır ya da düzen sıfırlanır. Düzen VS Code çalışma alanında saklanır (tarayıcıda yerel depo).
 
 Soy ağacı harita panelinde çizilir: en üstte Roadmap, altında kategoriler, alanlar, istenirse maddeler; kardeşler yan yana, üst
 kutu çocuklarının ortasında. Kutu rengi durumu gösterir: yeşil bitti, sarı yarım, mavi şimdi, mor karar, kırmızı engelli. Her kutu

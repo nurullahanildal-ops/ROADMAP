@@ -129,9 +129,9 @@ class MetroTest(unittest.TestCase):
     def test_klasik_dugmesi_ve_tiklama_baglantisi(self) -> None:
         s = (KOK / "harita" / "harita.html").read_text(encoding="utf-8")
         self.assertIn("Klasik liste", s)
-        self.assertIn("metroHatHtml", s)
-        self.assertIn("hatCekmeceHtml", s)
-        self.assertIn(".hist", s)
+        self.assertIn("metroAgacHtml", s)  # MOT-HRT-29a: ana dal > alt dal > madde > açıklama
+        self.assertIn(".mist", s)
+        self.assertIn("maddeAciklamaHtml", s)
 
     def test_yol_listesi_sade_ve_ana(self) -> None:
         from yolharitasi.ayar import yukle
