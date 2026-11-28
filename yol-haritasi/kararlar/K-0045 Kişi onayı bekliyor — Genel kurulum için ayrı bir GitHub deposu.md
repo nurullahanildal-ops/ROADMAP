@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: kisi
 tarih: 2026-11-27
 dugum: yay-her-1a
+uygulandi: 2026-11-28
 ---
 # K-0045 YAY-HER-1a kişi onayı bekliyor (kapı: kişi (karar)); verilirse maddeye `onay:: kisi` yazılır
 

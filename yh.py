@@ -1,4 +1,4 @@
-"""`yh` başlatıcısı: `py -3.12 <depo>/yh.py <komut>` = `python -m yolharitasi <komut>` (PYTHONPATH gerekmez)."""
+"""`yh` başlatıcısı: `python3 <depo>/yh.py <komut>` (Windows `py -3`) = `python -m yolharitasi <komut>` (PYTHONPATH gerekmez)."""
 
 import sys
 from pathlib import Path

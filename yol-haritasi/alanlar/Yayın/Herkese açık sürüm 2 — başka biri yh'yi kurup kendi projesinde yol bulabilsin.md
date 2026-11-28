@@ -2,6 +2,7 @@
 tur: alan
 kategori: "[[Yayın]]"
 kod: YAY-HER
+kilometre: "[[v0.1 Özel yetenek reposu]]"
 kaynak: "[[00 Proje Tanıtımı]]"
 ---
 # Herkese açık sürüm (2. parça)

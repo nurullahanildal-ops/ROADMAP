@@ -70,9 +70,17 @@ User-level install (works for the VS Code extension too; one command, project in
     git clone <repo-url> "$HOME/.yol-haritasi"; py -3 "$HOME/.yol-haritasi/kur.py"
 
 Update: add `--guncelle` to the same `kur.py` command. The installer never overwrites an existing file without asking.
+If the format version went up, the installer says so: in each project run `yh goc` (check), then `yh goc --uygula`.
+
+Uninstall: `python3 "$HOME/.yol-haritasi/kur_kullanici.py" --kaldir` (Windows `py -3`). Only what the installer added
+is removed (record `~/.claude/yh-kurulum.json`); `~/.claude` returns to its pre-install state. Then delete `~/.yol-haritasi`.
 
 First step: open Claude Code in your project and type "projeme kur" (unfinished project) or start with `/yh-fikir <idea>`
 (new project).
+
+## Releases
+
+Changes and versioning: [CHANGELOG.md](CHANGELOG.md) (Turkish). Releases are tagged `vX.Y.Z`.
 
 ## License
 

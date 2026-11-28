@@ -5,7 +5,7 @@ description: Yol haritası (yh). Projede `.yolharitasi.toml` varsa sıradaki iş
 
 # yh — yol haritası
 
-Komut: `py -3.12 <bu skill'in iki üst klasörü>/yh.py <komut>` (aşağıda kısaca `yh`). Cevabı kod bulur; notları sen ayrıştırma.
+Komut: `python3 <bu skill'in iki üst klasörü>/yh.py <komut>` (Windows: `py -3`) (aşağıda kısaca `yh`). Cevabı kod bulur; notları sen ayrıştırma.
 
 ## Kurallar
 

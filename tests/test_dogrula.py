@@ -214,7 +214,7 @@ class CliTesti(KasaTesti):
 
 
 class KendiHaritasiTesti(unittest.TestCase):
-    """Motorun kendi haritası (C:\\Projeler\\yol-haritasi\\yol-haritasi) `yh dogrula` temiz olmalı."""
+    """Motorun kendi haritası (depo kökünde `yol-haritasi/`) `yh dogrula` temiz olmalı."""
 
     def test_kendi_haritasi_temiz(self) -> None:
         if not (KOK / ".yolharitasi.toml").is_file():

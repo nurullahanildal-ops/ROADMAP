@@ -22,7 +22,11 @@
 - [[Testler gerçek tarayıcı açıyordu]] — Test koşusu sırasında Edge'de file:///…/Temp/yh-örnek-*/proje kökü/yol-haritasi/
 - [[Harita tasarımı tarayıcıya göre yapıldı, hedef VS Code eklen]] — Metro örneği sabit lacivert renk, satır içi betik ve geniş ekranla tasarlandı; k
 - [[Tekrar eden ret kanıt tanınmadı commit sha, `test nn`, `ölçü]] — TASLAK: 24 kez: kanıt tanınmadı: commit sha, `test n/n`, `ölçüm ... sayı`, `dosya: yol`,
-- [[Tekrar eden ret kanıt dosyası yok]] — TASLAK: 10 kez: kanıt dosyası yok (ilk 2026-11-26, son 2026-11-27). Örnek maddeler: ekl-
-- [[Tekrar eden ret commit bulunamadı (c )]] — TASLAK: 3 kez: commit bulunamadı (c:\ ) (ilk 2026-11-27, son 2026-11-28). Örnek maddeler
+- [[Tekrar eden ret kanıt dosyası yok]] — 10 kez: kanıt dosyası yok (ilk 2026-11-26, son 2026-11-27). Örnek maddeler: ekl-
+- [[Tekrar eden ret commit bulunamadı (c )]] — 3 kez: commit bulunamadı (c:\ ) (ilk 2026-11-27, son 2026-11-28). Örnek maddeler
 - [[Kapı sorusuna onay cevabı kapıyı açmıyordu]] — Koşu 'hazır madde yok (kapı arkasında)' diyerek duruyor; kişi kapı sorularını on
 - [[Koşu commit'i yeni dosyayı atlayabiliyor; temiz klonda motor]] — harita_sayfa.py ve 12 test dosyası hiç commit'lenmemişti; HEAD cli/gorunum/kanca
+- [[Testler yalnız yerel Python sürümünde koşunca alt sürüm kırı]] — py -3.11 ile test_amac ERROR: rmtree() got an unexpected keyword argument 'onexc
+- [[Tekrar eden ret testler geçmemiş]] — TASLAK: 3 kez: testler geçmemiş (ilk 2026-11-27, son 2026-11-28). Örnek maddeler: mot-ko
+- [[Açık stdin denemesi communicate ile yapılmaz]] — input bekleyen test, stdin=PIPE ile çalıştırınca geçti; terminalde takılıyordu
+- [[Alt süreç çıktısı testte stdout None geliyor]] — capture_output + text ile çalışan test bir kabukta geçiyor, ötekinde r.stdout No

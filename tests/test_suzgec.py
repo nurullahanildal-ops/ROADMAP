@@ -132,6 +132,22 @@ class SuzgecTesti(KasaTesti):
         self.assertFalse(m.deger("onay"))
         self.assertTrue(kapi(self.harita(), m, otomatik=True).startswith("kapı: kişi"))
 
+    def test_bekle_hayir_cevabi_maddeyi_acmaz(self) -> None:
+        """MOT-CEK-12: 'bekle' / 'hayır' / 'şimdilik değil' karar yazar ama madde [?] kalır, karar sorunu açık kalır."""
+        from yolharitasi import islem
+
+        for i, c in enumerate(["bekle: 7 kapansın", "Hayır", "şimdilik değil"]):
+            with self.subTest(c):
+                kod = ["be-ses-2", "ui-ajn-2b", "ui-ajn-1b"][i]
+                suzgec.suz(self.ayar, f"Soru {i}?", kod, ["a", "b"], "a")
+                islem.sorun(self.ayar, kod, f"engel {i}", "karar")
+                r = suzgec.cevap(self.ayar, kod, c)
+                self.assertTrue(r["karar"])
+                self.assertEqual(r["kapanan_sorun"], [])
+                self.assertEqual(self.harita().madde(kod).kutu, "?")
+                mid = self.harita().madde(kod).id
+                self.assertTrue(any(s.durum == "acik" and s.madde == mid for s in self.harita().sorunlar.values()))
+
     def test_takili_kapi_cevabi_onarilir(self) -> None:
         """Eski cevap yolu yalnız `karar::` yazmıştı: koşu başlarken onaylı kapı cevabı maddeye `onay::` olarak işlenir."""
         from yolharitasi import bicim

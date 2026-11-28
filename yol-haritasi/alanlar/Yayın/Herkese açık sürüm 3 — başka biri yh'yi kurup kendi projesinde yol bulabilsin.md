@@ -2,6 +2,7 @@
 tur: alan
 kategori: "[[Yayın]]"
 kod: YAY-HER
+kilometre: "[[v0.1 Özel yetenek reposu]]"
 kaynak: "[[00 Proje Tanıtımı]]"
 ---
 # Herkese açık sürüm (3. parça)
@@ -51,3 +52,25 @@ Amaç: başka biri yh'yi kurup kendi projesinde yol bulabilsin; herkese açık s
   - onay:: kisi
   - kanit:: test 191/191 OK (test_kasa_temiz 3/3); kasada yasak ad eşleşmesi 0; K-0031 cevabı zaten nötr (YAY-HER-5 sırasında temizlenmiş), dosya değişmedi
   - sade:: Kasa denetiminin yasak ad yüzünden kırılması giderilir.
+- [x] **7** Kalan py -3.12 yerleri: kur.py, commands/yh-yapilanlar.md ve yh-tumyapilanlar.md, yh.py / yh_kanca.py belge satırı, kos paket satırı (yh = …) çok platform başlatıcıya geçer [id:: yay-her-7] ^yay-her-7
+  - efor:: sonnet-low
+  - sade:: Kalan kurulum ve komut metinleri de Linux ve Mac'te çalışacak başlatıcıya geçer.
+  - bulundu:: yay-her-1e
+  - soru:: YAY-HER-7 kişi onayı bekliyor (kapı: kişi kategorisi); verilirse maddeye `onay:: kisi` yazılır
+  - sorun:: S-0023
+  - karar:: K-0092
+  - onay:: kişi 2026-11-28: onay: yap (K-0092)
+  - kanit:: test 793/793 OK (1 atlandı) stdin açık; ruff + mypy temiz; 6 dosyada py -3.12 kalmadı; kos paket satırı kur_kullanici.baslatici ile aynı (yeni test); commit yok (kişiye sorulacak)
+- [x] **8** Tam test takımı stdin açıkken kur_kullanici statusLine sorusunda (input) bekler; testler input'u kapatmalı [id:: yay-her-8] ^yay-her-8
+  - kabul:: py -3.12 -m unittest discover stdin açıkken (terminal) beklemeden biter
+  - boyut:: S
+  - efor:: sonnet-medium
+  - dosyalar:: tests/test_kaldir.py, kur_kullanici.py
+  - sade:: Testler kişiye soru sormadan, girdi beklemeden biter.
+  - kilometre:: [[v0.1 Özel yetenek reposu]]
+  - bulundu:: yay-her-1l
+  - soru:: YAY-HER-8 kişi onayı bekliyor (kapı: kişi kategorisi); verilirse maddeye `onay:: kisi` yazılır
+  - sorun:: S-0026
+  - karar:: K-0091
+  - onay:: kişi 2026-11-28: onay: yap (K-0091)
+  - kanit:: test 792/792 OK (1 atlandı) stdin açık boruyla 109 sn; eski test aynı koşulda 20 sn sonra bekliyordu; ruff + mypy temiz; commit yok (kişiye sorulacak)

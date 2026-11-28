@@ -5,7 +5,7 @@ description: Yol haritası motorunu (yh) başka bir projeye kurmak için. Kişi 
 
 # yh-kur — "projeme kur"
 
-Komut: `py -3.12 <bu skill'in iki üst klasörü>/yh.py …`
+Komut: `python3 <bu skill'in iki üst klasörü>/yh.py …` (Windows: `py -3`)
 
 1. **Keşif (salt okuma):** `yh kur --kesif <proje yolu>`. Projeye hiçbir dosya yazılmaz, proje kodu / testleri çalışmaz, ağ yok;
    önbellek `~/.yolharitasi/onbellek/<proje>/`. Bu tek istisnada projenin CLAUDE.md / AGENTS.md kurallarını bir kez oku.

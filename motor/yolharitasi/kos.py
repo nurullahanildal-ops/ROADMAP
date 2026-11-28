@@ -489,9 +489,16 @@ def bol_paketi(ayar: Ayar, h: Harita, m: Madde, neden: str, oturum: str = "") ->
     return "\n".join(st)
 
 
+def _baslatici() -> str:
+    """Python başlatıcısı: Windows'ta `py -3` (yoksa `python`), Linux / macOS'ta `python3` (kur_kullanici.baslatici ile aynı)."""
+    if os.name != "nt":
+        return "python3"
+    return "py -3" if shutil.which("py") else "python"
+
+
 def kok_satiri(ayar: Ayar) -> str:
     """MOT-KOS-25: alt ajan orkestratör deposunda başlar; proje kökü ve `yh --kok` pakete girer."""
-    return f"kök: {ayar.kok} · tüm komutlar bu dizinde (cd); yh = py -3.12 -m yolharitasi --kok {ayar.kok}"
+    return f"kök: {ayar.kok} · tüm komutlar bu dizinde (cd); yh = {_baslatici()} -m yolharitasi --kok {ayar.kok}"
 
 
 def paket(ayar: Ayar, h: Harita, m: Madde, oturum: str = "") -> str:

@@ -5,7 +5,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "py -3.12 \"${CLAUDE_PLUGIN_ROOT}/hooks/yh_kanca.py\" baslangic",
+            "command": "py -3 \"${CLAUDE_PLUGIN_ROOT}/hooks/yh_kanca.py\" baslangic || python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/yh_kanca.py\" baslangic",
             "timeout": 20
           }
         ]
@@ -16,7 +16,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "py -3.12 \"${CLAUDE_PLUGIN_ROOT}/hooks/yh_kanca.py\" bitis",
+            "command": "py -3 \"${CLAUDE_PLUGIN_ROOT}/hooks/yh_kanca.py\" bitis || python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/yh_kanca.py\" bitis",
             "timeout": 20
           }
         ]
@@ -27,7 +27,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "py -3.12 \"${CLAUDE_PLUGIN_ROOT}/hooks/yh_kanca.py\" istek",
+            "command": "py -3 \"${CLAUDE_PLUGIN_ROOT}/hooks/yh_kanca.py\" istek || python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/yh_kanca.py\" istek",
             "timeout": 20
           }
         ]
@@ -38,7 +38,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "py -3.12 \"${CLAUDE_PLUGIN_ROOT}/hooks/yh_kanca.py\" kapanis",
+            "command": "py -3 \"${CLAUDE_PLUGIN_ROOT}/hooks/yh_kanca.py\" kapanis || python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/yh_kanca.py\" kapanis",
             "timeout": 20
           }
         ]

@@ -6,12 +6,12 @@ klonladığı geçici klasör silinse de kurulum bozulmaz. Var olan dosyanın ü
 
 Tek komut (repo açıldıktan sonra; <url> repo adresi):
 
-    git clone <url> "$HOME/.yol-haritasi" && py -3.12 "$HOME/.yol-haritasi/kur.py"
+    git clone <url> "$HOME/.yol-haritasi" && python3 "$HOME/.yol-haritasi/kur.py"
 
-(Windows PowerShell 5'te `&&` yerine `;`.)
+(Windows PowerShell: `;` ile ayır, `py -3` kullan.)
 
-ya da bir klondan: `py -3.12 kur.py` (kaynak: klonun origin adresi; sabit yere klonlar).
-Güncelleme: `py -3.12 "$HOME/.yol-haritasi/kur.py" --guncelle` (eski dosyalar sorularak yenilenir).
+ya da bir klondan: `python3 kur.py` (Windows `py -3 kur.py`) (kaynak: klonun origin adresi; sabit yere klonlar).
+Güncelleme: `python3 "$HOME/.yol-haritasi/kur.py" --guncelle` (Windows `py -3`) (eski dosyalar sorularak yenilenir).
 """
 
 from __future__ import annotations

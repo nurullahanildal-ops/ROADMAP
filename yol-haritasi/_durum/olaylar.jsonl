@@ -2322,3 +2322,133 @@
 {"zaman": "2026-11-28T01:39:03+03:00", "olay": "kos_commit", "id": "mot-kos-37f", "sha": "597b6e5", "dosya": 12}
 {"zaman": "2026-11-28T01:39:03+03:00", "olay": "kos_sur_tur", "id": "mot-kos-37f", "sonuc": "TAMAM"}
 {"zaman": "2026-11-28T01:39:03+03:00", "olay": "kos_sur_bitti", "neden": "DUR sırada hazır madde yok (9 açık yaprak kapı / bekleme arkasında)"}
+{"zaman": "2026-11-28T01:48:49+03:00", "olay": "ders", "ders": "Kapı sorusuna onay cevabı kapıyı açmıyordu"}
+{"zaman": "2026-11-28T01:48:50+03:00", "olay": "ders", "ders": "Koşu commit'i yeni dosyayı atlayabiliyor; temiz klonda motor"}
+{"zaman": "2026-11-28T01:49:17+03:00", "olay": "kos_devret", "pid": 33932, "azami": 42, "kip": "gece"}
+{"zaman": "2026-11-28T01:49:17+03:00", "olay": "kos_sur_basla", "kip": "gece"}
+{"zaman": "2026-11-28T01:49:17+03:00", "olay": "yeniden_kucuk", "id": "yay-her-1a", "islem": "ayarla:onay", "deger": "kişi 2026-11-27: onay: ayrı repo, önce özel, ikinci projede deneme, sonra açık; repo açma ve push kişide (K-0045)", "neden": "kapı cevabı K-0045"}
+{"zaman": "2026-11-28T01:49:17+03:00", "olay": "kapi_onay", "id": "yay-her-1a", "karar": "K-0045"}
+{"zaman": "2026-11-28T01:49:17+03:00", "olay": "yeniden_kucuk", "id": "yay-her-1l", "islem": "ayarla:onay", "deger": "kişi 2026-11-27: onay: v0.1 özel yetenek reposu, v1.0 açık sürüm (K-0046)", "neden": "kapı cevabı K-0046"}
+{"zaman": "2026-11-28T01:49:17+03:00", "olay": "kapi_onay", "id": "yay-her-1l", "karar": "K-0046"}
+{"zaman": "2026-11-28T01:49:17+03:00", "olay": "yeniden_kucuk", "id": "yay-her-1d", "islem": "ayarla:onay", "deger": "kişi 2026-11-27: onay (K-0047)", "neden": "kapı cevabı K-0047"}
+{"zaman": "2026-11-28T01:49:17+03:00", "olay": "kapi_onay", "id": "yay-her-1d", "karar": "K-0047"}
+{"zaman": "2026-11-28T01:49:17+03:00", "olay": "yeniden_kucuk", "id": "yay-her-1e", "islem": "ayarla:onay", "deger": "kişi 2026-11-27: onay (K-0048)", "neden": "kapı cevabı K-0048"}
+{"zaman": "2026-11-28T01:49:17+03:00", "olay": "kapi_onay", "id": "yay-her-1e", "karar": "K-0048"}
+{"zaman": "2026-11-28T01:49:17+03:00", "olay": "yeniden_kucuk", "id": "yay-her-1g", "islem": "ayarla:onay", "deger": "kişi 2026-11-27: onay (K-0049)", "neden": "kapı cevabı K-0049"}
+{"zaman": "2026-11-28T01:49:17+03:00", "olay": "kapi_onay", "id": "yay-her-1g", "karar": "K-0049"}
+{"zaman": "2026-11-28T01:49:17+03:00", "olay": "yeniden_kucuk", "id": "yay-her-1h", "islem": "ayarla:onay", "deger": "kişi 2026-11-27: onay (K-0050)", "neden": "kapı cevabı K-0050"}
+{"zaman": "2026-11-28T01:49:17+03:00", "olay": "kapi_onay", "id": "yay-her-1h", "karar": "K-0050"}
+{"zaman": "2026-11-28T01:49:17+03:00", "olay": "yeniden_kucuk", "id": "yay-her-1i", "islem": "ayarla:onay", "deger": "kişi 2026-11-27: onay (K-0051)", "neden": "kapı cevabı K-0051"}
+{"zaman": "2026-11-28T01:49:17+03:00", "olay": "kapi_onay", "id": "yay-her-1i", "karar": "K-0051"}
+{"zaman": "2026-11-28T01:49:17+03:00", "olay": "yeniden_kucuk", "id": "yay-her-1k", "islem": "ayarla:onay", "deger": "kişi 2026-11-27: onay (K-0052)", "neden": "kapı cevabı K-0052"}
+{"zaman": "2026-11-28T01:49:17+03:00", "olay": "kapi_onay", "id": "yay-her-1k", "karar": "K-0052"}
+{"zaman": "2026-11-28T01:49:17+03:00", "olay": "basla", "id": "yay-her-1a", "zorla": null, "oturum": null}
+{"zaman": "2026-11-28T01:53:29+03:00", "olay": "bitti", "id": "yay-her-1a", "kanit": "kur.py: repodan tek komut kurulum (git clone <url> $HOME/.yol-haritasi && py -3.12 .../kur.py): sabit yere klonlar ya da yerinde kurar, --guncelle git pull --ff-only, dolu/klon olmayan hedefe dokunmaz, sonra kur_kullanici.py; tests/test_kur.py 6/6 (yerel klon, geçici ev, ağ yok); tüm test 752 OK, ruff + mypy temiz; docs/YAYIN-METNI.md kurulum satırı. Repo açma + push kişide (yapılmadı)", "tur": ["test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-28T01:53:35+03:00", "olay": "kos_kaydet", "id": "yay-her-1a", "sonuc": "tamam", "ozet": "durum: bitti — repo açılıp push edilmesi kişide; `kur.py` ve testleri commit'lenmedi.", "arac": 16, "token": 573414}
+{"zaman": "2026-11-28T01:53:35+03:00", "olay": "kos_commit", "id": "yay-her-1a", "sha": "a04a1c5", "dosya": 2}
+{"zaman": "2026-11-28T01:53:35+03:00", "olay": "kos_sur_tur", "id": "yay-her-1a", "sonuc": "TAMAM"}
+{"zaman": "2026-11-28T01:53:35+03:00", "olay": "basla", "id": "yay-her-1d", "zorla": null, "oturum": null}
+{"zaman": "2026-11-28T02:03:01+03:00", "olay": "bitti", "id": "yay-her-1d", "kanit": "motor/yolharitasi/gizlilik.py + yh gizlilik: paket (PAKET listesi; kasa ve TASARIM dışarıda, 211 dosya) e-posta, ev yolu, makineden okunan terimler (git user.name/email, ev dizini, proje klasör kökü, yer imlerindeki diğer projeler, ~/.yolharitasi/gizlilik.txt) ile taranır; terim listesi dosyada durmaz. İlk tarama 4 gerçek bulgu (3 test docstring ikinci proje adı, 1 kişisel yol) temizlendi; yh gizlilik: 0 bulgu. tests/test_gizlilik.py 9/9 (test_gercek_paket_temiz yayın kapısı: takımla çalışır); tüm test 761 OK, ruff + mypy temiz", "tur": ["test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-28T02:03:13+03:00", "olay": "kos_kaydet", "id": "yay-her-1d", "sonuc": "tamam", "ozet": "`ruff format --check`, `cli.py`'de benim eklemediğim eski satırlarda biçim farkı gösteriyor; dokunmadım. Commit yapılmadı.", "arac": 52, "token": 2069196}
+{"zaman": "2026-11-28T02:03:13+03:00", "olay": "kos_commit", "id": "yay-her-1d", "sha": "b4c00ef", "dosya": 3}
+{"zaman": "2026-11-28T02:03:13+03:00", "olay": "kos_sur_tur", "id": "yay-her-1d", "sonuc": "TAMAM"}
+{"zaman": "2026-11-28T02:03:13+03:00", "olay": "kos_sur_bitti", "neden": "motor kodu değişti: sürücü yeni süreçte yeniden başlıyor"}
+{"zaman": "2026-11-28T02:03:13+03:00", "olay": "kos_devret", "pid": 39860, "azami": 40, "kip": "gece"}
+{"zaman": "2026-11-28T02:03:13+03:00", "olay": "kos_sur_basla", "kip": "gece"}
+{"zaman": "2026-11-28T02:03:14+03:00", "olay": "basla", "id": "yay-her-1e", "zorla": null, "oturum": null}
+{"zaman": "2026-11-28T02:08:26+03:00", "olay": "ekle", "id": "yay-her-7", "ust": null, "bulundu": "YAY-HER-1e"}
+{"zaman": "2026-11-28T02:08:33+03:00", "olay": "bitti", "id": "yay-her-1e", "kanit": "hooks.json: 'py -3 … || python3 …' (4 kanca); kur_kullanici.baslatici(): Windows py -3 (yoksa python), Linux/macOS python3; kancalar eski py -3.12 kurulumunu çift eklemez; SKILL.md yer tutucusu python3 + Windows notu, uyarla tam değiştirir. tests/test_baslatici.py 6/6: py'siz POSIX sh (Git sh + python3 shim) kanca python3'e düşer, stdin ulaşır, 'python3 yh.py --help' 0. Tüm test 767 OK, ruff temiz, mypy temiz. Gerçek Ubuntu CI koşusu yapılmadı (bu makinede Linux yok): YAY-HER-1h'de doğrulanacak. Kalan py -3.12 yerleri YAY-HER-7.", "tur": ["test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-28T02:08:40+03:00", "olay": "kos_kaydet", "id": "yay-her-1e", "sonuc": "tamam", "ozet": "durum: bitti · Ubuntu CI'da hiç çalıştırılmadı (Linux yok, YAY-HER-1h'de); yerelde py'siz sh benzetimi 6/6", "arac": 33, "token": 1362716}
+{"zaman": "2026-11-28T02:08:40+03:00", "olay": "kos_commit", "id": "yay-her-1e", "sha": "b718fa0", "dosya": 1}
+{"zaman": "2026-11-28T02:08:40+03:00", "olay": "kos_sur_tur", "id": "yay-her-1e", "sonuc": "TAMAM"}
+{"zaman": "2026-11-28T02:08:41+03:00", "olay": "sorun", "sorun": "S-0023", "id": "yay-her-7", "tur": "karar", "cozum_id": null, "neden": "YAY-HER-7 kişi onayı bekliyor (kapı: kişi kategorisi); verilirse maddeye `onay:: kisi` yazılır"}
+{"zaman": "2026-11-28T02:08:41+03:00", "olay": "kos_askiya", "maddeler": "YAY-HER-7"}
+{"zaman": "2026-11-28T02:08:41+03:00", "olay": "basla", "id": "yay-her-1g", "zorla": null, "oturum": null}
+{"zaman": "2026-11-28T02:11:03+03:00", "olay": "ekle", "id": "yay-her-1n", "ust": "yay-her-1", "bulundu": "YAY-HER-1g"}
+{"zaman": "2026-11-28T02:17:02+03:00", "olay": "bitti", "id": "yay-her-1g", "kanit": "README.md (TR) + README.en.md (EN): ne işe yarar, kısa yollar (commands/ 7 komut + yh-kur), çok platform kurulum (python3 / py -3, plugin marketplace, --guncelle), MIT lisans; YAYIN-METNI.md README kopyası yerine kökteki README'yi gösterir. tests/test_readme.py 6/6 (iki dil aynı komut kümesi = commands/, motor komutları gerçek alt komut, py -3.12 yok, plugin install adı plugin.json/marketplace.json ile uyumlu); test_urun_amaci README.md'ye bağlandı. Tüm test 773 OK, ruff + mypy temiz, yh gizlilik 0 bulgu, dogrula 0 hata. Yarım: plugin.json repository/homepage/author + marketplace owner ve README <repo-url> repo adresi + görünen ad gerektirir (repo açma kişide, K-0045): YAY-HER-1n'e ayrıldı.", "tur": ["test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-28T02:17:14+03:00", "olay": "kos_kaydet", "id": "yay-her-1g", "sonuc": "tamam", "ozet": "Commit yapılmadı.", "arac": 33, "token": 1191130}
+{"zaman": "2026-11-28T02:17:14+03:00", "olay": "kos_commit", "id": "yay-her-1g", "sha": "6855dee", "dosya": 4}
+{"zaman": "2026-11-28T02:17:14+03:00", "olay": "kos_sur_tur", "id": "yay-her-1g", "sonuc": "TAMAM"}
+{"zaman": "2026-11-28T02:17:14+03:00", "olay": "sorun", "sorun": "S-0024", "id": "yay-her-1n", "tur": "karar", "cozum_id": null, "neden": "YAY-HER-1n kişi onayı bekliyor (kapı: kişi (karar)); verilirse maddeye `onay:: kisi` yazılır"}
+{"zaman": "2026-11-28T02:17:14+03:00", "olay": "kos_askiya", "maddeler": "YAY-HER-1n"}
+{"zaman": "2026-11-28T02:17:14+03:00", "olay": "basla", "id": "yay-her-1h", "zorla": null, "oturum": null}
+{"zaman": "2026-11-28T02:25:41+03:00", "olay": "ders", "ders": "Testler yalnız yerel Python sürümünde koşunca alt sürüm kırı"}
+{"zaman": "2026-11-28T02:25:48+03:00", "olay": "bitti", "id": "yay-her-1h", "kanit": ".github/workflows/ci.yml: push / pull_request / elle; matris windows-latest + ubuntu-latest × Python 3.11 + 3.12, fail-fast kapalı; adımlar python -m unittest discover -s tests -t . · pip ruff mypy · ruff check . · mypy motor. Yerel benzetim (PYTHONPATH yok, boş genel git ayarı, CI=true): 3.11 773 test OK; 3.12 773 OK; ruff temiz; mypy 65 dosya temiz. Bulunan 3.11 kırığı düzeltildi: test_amac rmtree(onexc) 3.12+ yerine chmod + rmtree; test_haritaveri_ayrinti 2 s süre sınırı CI=true iken 6 s (3.11'de 2.49 s ölçüldü). Yarım: iş akışı GitHub'da hiç koşmadı (push yok, ağ yok), Ubuntu'da hiç denenmedi (Linux yok); YAML yalnız elle gözden geçirildi, actionlint koşulmadı.", "tur": ["test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-28T02:25:53+03:00", "olay": "kos_kaydet", "id": "yay-her-1h", "sonuc": "tamam", "ozet": "durum: bitti · ci.yml yazıldı. GitHub'da ve Ubuntu'da hiç koşmadı. 3.11'de iki test kırığı düzeltildi.", "arac": 30, "token": 1122858}
+{"zaman": "2026-11-28T02:25:54+03:00", "olay": "kos_commit", "id": "yay-her-1h", "sha": "1bb3e62", "dosya": 2}
+{"zaman": "2026-11-28T02:25:54+03:00", "olay": "kos_sur_tur", "id": "yay-her-1h", "sonuc": "TAMAM"}
+{"zaman": "2026-11-28T02:25:54+03:00", "olay": "basla", "id": "yay-her-1i", "zorla": null, "oturum": null}
+{"zaman": "2026-11-28T02:35:29+03:00", "olay": "bitti_reddi", "id": "yay-her-1i", "neden": "kanıt tanınmadı: commit SHA, `test N/N`, `ölçüm ... sayı`, `dosya: yol`, `fikir: F-NNNN` ya da `kişi: ...` gerekir"}
+{"zaman": "2026-11-28T02:35:34+03:00", "olay": "bitti", "id": "yay-her-1i", "kanit": "test 14/14 (tests/test_kaldir.py: kur sonra kaldır ~/.claude bayt bayt aynı, boş ve dolu klasör, güncelle sonrası kaldır, CLI --kaldir --evet, yh goc 0->1); tam takım test 787/787; ruff ve mypy temiz; dosya: kur_kullanici.py; dosya: motor/yolharitasi/goc.py", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-28T02:43:24+03:00", "olay": "kos_kaydet", "id": "yay-her-1i", "sonuc": "tamam", "ozet": "durum: bitti — test 787/787, ruff ve mypy temiz; README TR/EN'e kaldırma satırı yazıldı (madde dosyaları dışında)", "arac": 35, "token": 67547}
+{"zaman": "2026-11-28T02:43:24+03:00", "olay": "kos_commit", "id": "yay-her-1i", "sha": "ab1674f", "dosya": 3}
+{"zaman": "2026-11-28T02:43:24+03:00", "olay": "kos_sur_tur", "id": "yay-her-1i", "sonuc": "TAMAM"}
+{"zaman": "2026-11-28T02:43:24+03:00", "olay": "kos_sur_bitti", "neden": "motor kodu değişti: sürücü yeni süreçte yeniden başlıyor"}
+{"zaman": "2026-11-28T02:43:24+03:00", "olay": "kos_devret", "pid": 32696, "azami": 36, "kip": "gece"}
+{"zaman": "2026-11-28T02:43:24+03:00", "olay": "kos_sur_basla", "kip": "gece"}
+{"zaman": "2026-11-28T02:43:24+03:00", "olay": "basla", "id": "yay-her-1k", "zorla": null, "oturum": null}
+{"zaman": "2026-11-28T02:46:09+03:00", "olay": "ders_doldu", "ders": "Tekrar eden ret commit bulunamadı (c )"}
+{"zaman": "2026-11-28T02:46:09+03:00", "olay": "bitti", "id": "yay-her-1k", "kanit": "dosya: CHANGELOG.md (sürüm düzeni + 0.1.0 + Yayımlanmamış); dosya: tests/test_surum.py (5 dosyada sürüm eşit, CHANGELOG başlığı, BICIM satırı); README TR/EN Sürümler bölümü; test 791/791 OK, ruff + mypy temiz; etiket v0.1.0 kişide", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-28T02:46:19+03:00", "olay": "kos_kaydet", "id": "yay-her-1k", "sonuc": "tamam", "ozet": "- **Taslak ders dolduruldu.** Tekrar eden \"commit bulunamadı\" reddinin sebebi: kanıta hex görünümlü dizgi giriyor, motor da bunu bu depoda commit sanıp arıyor. ", "arac": 14, "token": 378344}
+{"zaman": "2026-11-28T02:46:20+03:00", "olay": "kos_commit", "id": "yay-her-1k", "sha": "5d79bd4", "dosya": 2}
+{"zaman": "2026-11-28T02:46:20+03:00", "olay": "kos_sur_tur", "id": "yay-her-1k", "sonuc": "TAMAM"}
+{"zaman": "2026-11-28T02:46:20+03:00", "olay": "basla", "id": "yay-her-1l", "zorla": null, "oturum": null}
+{"zaman": "2026-11-28T02:48:37+03:00", "olay": "kilometre", "kilometre": "v0.1 Özel yetenek reposu", "sira": 1, "kapi": "sirali"}
+{"zaman": "2026-11-28T02:48:37+03:00", "olay": "kilometre", "kilometre": "v1.0 Açık sürüm", "sira": 2, "kapi": "sirali"}
+{"zaman": "2026-11-28T02:48:50+03:00", "olay": "yeniden_kucuk", "id": "yay-her-1m", "islem": "ayarla:kilometre", "deger": "[[v1.0 Açık sürüm]]", "neden": "K-0046: depo herkese açılınca biter, v1.0 taşı"}
+{"zaman": "2026-11-28T02:48:58+03:00", "olay": "yeniden_kucuk", "id": "yay-her-1n", "islem": "ayarla:kilometre", "deger": "[[v1.0 Açık sürüm]]", "neden": "K-0046: repo adresi ve görünen ad açık sürümde yazılır, v1.0 taşı"}
+{"zaman": "2026-11-28T03:20:27+03:00", "olay": "ekle", "id": "yay-her-8", "ust": null, "bulundu": "YAY-HER-1l"}
+{"zaman": "2026-11-28T03:20:33+03:00", "olay": "bitti_reddi", "id": "yay-her-1l", "neden": "kanıt dosyası yok: yol-haritasi/kilometre/v0.1"}
+{"zaman": "2026-11-28T03:20:39+03:00", "olay": "bitti", "id": "yay-her-1l", "kanit": "dosya: yol-haritasi/kilometre (v0.1 Özel yetenek reposu sıra 1 sıralı; v1.0 Açık sürüm sıra 2 sıralı; K-0046); Yayın alanları 1-4 kilometre v0.1, 1m ve 1n kilometre:: v1.0 (yh ayarla); dosya: motor/yolharitasi/cizim.py bitis_md çubuk = (alan, taş), taş maddeden, sıralı taş faz kapısıyla sonra, taş başına kalan satırı; dosya: tests/test_cizim.py test_bitis_taslara_gore; Bitiş.md v0.1 22/24, v1.0 0/2; test 792/792; ruff ve mypy temiz", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-28T03:20:45+03:00", "olay": "ders_doldu", "ders": "Tekrar eden ret kanıt dosyası yok"}
+{"zaman": "2026-11-28T03:20:53+03:00", "olay": "kos_kaydet", "id": "yay-her-1l", "sonuc": "tamam", "ozet": "Commit yapılmadı.", "arac": 43, "token": 2306096}
+{"zaman": "2026-11-28T03:20:53+03:00", "olay": "kos_commit", "id": "yay-her-1l", "sha": "4d11ce1", "dosya": 2}
+{"zaman": "2026-11-28T03:20:53+03:00", "olay": "kos_sur_tur", "id": "yay-her-1l", "sonuc": "TAMAM"}
+{"zaman": "2026-11-28T03:20:53+03:00", "olay": "kos_sur_bitti", "neden": "motor kodu değişti: sürücü yeni süreçte yeniden başlıyor"}
+{"zaman": "2026-11-28T03:20:53+03:00", "olay": "kos_devret", "pid": 49500, "azami": 34, "kip": "gece"}
+{"zaman": "2026-11-28T03:20:53+03:00", "olay": "kos_sur_basla", "kip": "gece"}
+{"zaman": "2026-11-28T03:20:54+03:00", "olay": "sorun", "sorun": "S-0025", "id": "yay-her-1m", "tur": "karar", "cozum_id": null, "neden": "YAY-HER-1m kişi onayı bekliyor (kapı: kişi (§8)); verilirse maddeye `onay:: kisi` yazılır"}
+{"zaman": "2026-11-28T03:20:54+03:00", "olay": "sorun", "sorun": "S-0026", "id": "yay-her-8", "tur": "karar", "cozum_id": null, "neden": "YAY-HER-8 kişi onayı bekliyor (kapı: kişi kategorisi); verilirse maddeye `onay:: kisi` yazılır"}
+{"zaman": "2026-11-28T03:20:54+03:00", "olay": "kos_askiya", "maddeler": "YAY-HER-1m, YAY-HER-8"}
+{"zaman": "2026-11-28T03:20:54+03:00", "olay": "kos_sur_bitti", "neden": "DUR kişi: 4 soru bekliyor · 0 madde atlandı (yh sor bekleyen_sorular)"}
+{"zaman": "2026-11-28T10:15:27+03:00", "olay": "karar", "karar": "K-0091", "id": "yay-her-8", "kaynak": "kisi", "kapsam": "madde"}
+{"zaman": "2026-11-28T10:15:27+03:00", "olay": "sorun_kapandi", "sorun": "S-0026", "id": "yay-her-8", "not_": "karar K-0091", "ders": null}
+{"zaman": "2026-11-28T10:15:27+03:00", "olay": "cevap", "id": "yay-her-8", "karar": "K-0091", "ayni": null}
+{"zaman": "2026-11-28T10:15:27+03:00", "olay": "yeniden_kucuk", "id": "yay-her-8", "islem": "ayarla:onay", "deger": "kişi 2026-11-28: onay: yap (K-0091)", "neden": "kapı cevabı K-0091"}
+{"zaman": "2026-11-28T10:15:27+03:00", "olay": "kapi_onay", "id": "yay-her-8", "karar": "K-0091"}
+{"zaman": "2026-11-28T10:15:28+03:00", "olay": "karar", "karar": "K-0092", "id": "yay-her-7", "kaynak": "kisi", "kapsam": "madde"}
+{"zaman": "2026-11-28T10:15:28+03:00", "olay": "sorun_kapandi", "sorun": "S-0023", "id": "yay-her-7", "not_": "karar K-0092", "ders": null}
+{"zaman": "2026-11-28T10:15:28+03:00", "olay": "cevap", "id": "yay-her-7", "karar": "K-0092", "ayni": null}
+{"zaman": "2026-11-28T10:15:28+03:00", "olay": "yeniden_kucuk", "id": "yay-her-7", "islem": "ayarla:onay", "deger": "kişi 2026-11-28: onay: yap (K-0092)", "neden": "kapı cevabı K-0092"}
+{"zaman": "2026-11-28T10:15:28+03:00", "olay": "kapi_onay", "id": "yay-her-7", "karar": "K-0092"}
+{"zaman": "2026-11-28T10:15:29+03:00", "olay": "karar", "karar": "K-0093", "id": "yay-her-1m", "kaynak": "kisi", "kapsam": "madde"}
+{"zaman": "2026-11-28T10:15:29+03:00", "olay": "sorun_kapandi", "sorun": "S-0025", "id": "yay-her-1m", "not_": "karar K-0093", "ders": null}
+{"zaman": "2026-11-28T10:15:29+03:00", "olay": "cevap", "id": "yay-her-1m", "karar": "K-0093", "ayni": null}
+{"zaman": "2026-11-28T10:15:29+03:00", "olay": "yeniden_kucuk", "id": "yay-her-1m", "islem": "ayarla:onay", "deger": "kişi 2026-11-28: bekle: 7 ve 8 kapansın, yayın ayrı oturumda açık izinle (K-0093)", "neden": "kapı cevabı K-0093"}
+{"zaman": "2026-11-28T10:15:29+03:00", "olay": "kapi_onay", "id": "yay-her-1m", "karar": "K-0093"}
+{"zaman": "2026-11-28T10:15:30+03:00", "olay": "karar", "karar": "K-0094", "id": "yay-her-1n", "kaynak": "kisi", "kapsam": "madde"}
+{"zaman": "2026-11-28T10:15:30+03:00", "olay": "sorun_kapandi", "sorun": "S-0024", "id": "yay-her-1n", "not_": "karar K-0094", "ders": null}
+{"zaman": "2026-11-28T10:15:30+03:00", "olay": "cevap", "id": "yay-her-1n", "karar": "K-0094", "ayni": null}
+{"zaman": "2026-11-28T10:15:30+03:00", "olay": "yeniden_kucuk", "id": "yay-her-1n", "islem": "ayarla:onay", "deger": "kişi 2026-11-28: bekle: repo açılınca, 1m ile birlikte (K-0094)", "neden": "kapı cevabı K-0094"}
+{"zaman": "2026-11-28T10:15:30+03:00", "olay": "kapi_onay", "id": "yay-her-1n", "karar": "K-0094"}
+{"zaman": "2026-11-28T10:15:43+03:00", "olay": "sorun", "sorun": "S-0027", "id": "yay-her-1m", "tur": "karar", "cozum_id": null, "neden": "Kişi: yayın ayrı oturumda açık izinle (K-0093)"}
+{"zaman": "2026-11-28T10:15:43+03:00", "olay": "sorun", "sorun": "S-0028", "id": "yay-her-1n", "tur": "karar", "cozum_id": null, "neden": "Kişi: repo açılınca, 1m ile birlikte (K-0094)"}
+{"zaman": "2026-11-28T10:16:05+03:00", "olay": "ekle", "id": "mot-cek-12", "ust": null, "bulundu": "YAY-HER-1m"}
+{"zaman": "2026-11-28T10:16:09+03:00", "olay": "basla", "id": "yay-her-8", "zorla": null, "oturum": "0d497ac9-4718-45c0-87d1-8465f16aff95"}
+{"zaman": "2026-11-28T10:21:09+03:00", "olay": "bitti_reddi", "id": "yay-her-8", "neden": "testler geçmemiş: 791/792"}
+{"zaman": "2026-11-28T10:21:09+03:00", "olay": "kalip_taslak", "kalip": "ret|testler geçmemiş", "sayi": 3, "ders": "Tekrar eden ret testler geçmemiş", "maddeler": ["mot-kos-22a", "mot-cek-2", "yay-her-8"]}
+{"zaman": "2026-11-28T10:21:14+03:00", "olay": "bitti", "id": "yay-her-8", "kanit": "test 792/792 OK (1 atlandı) stdin açık boruyla 109 sn; eski test aynı koşulda 20 sn sonra bekliyordu; ruff + mypy temiz; commit yok (kişiye sorulacak)", "tur": ["test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-28T10:21:18+03:00", "olay": "basla", "id": "yay-her-7", "zorla": null, "oturum": "0d497ac9-4718-45c0-87d1-8465f16aff95"}
+{"zaman": "2026-11-28T10:21:50+03:00", "olay": "ders", "ders": "Açık stdin denemesi communicate ile yapılmaz"}
+{"zaman": "2026-11-28T10:25:39+03:00", "olay": "bitti_reddi", "id": "yay-her-7", "neden": "testler geçmemiş: 789/792"}
+{"zaman": "2026-11-28T10:28:31+03:00", "olay": "bitti", "id": "yay-her-7", "kanit": "test 793/793 OK (1 atlandı) stdin açık; ruff + mypy temiz; 6 dosyada py -3.12 kalmadı; kos paket satırı kur_kullanici.baslatici ile aynı (yeni test); commit yok (kişiye sorulacak)", "tur": ["test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-28T10:28:41+03:00", "olay": "basla", "id": "mot-cek-12", "zorla": null, "oturum": "0d497ac9-4718-45c0-87d1-8465f16aff95"}
+{"zaman": "2026-11-28T10:31:12+03:00", "olay": "bitti_reddi", "id": "mot-cek-12", "neden": "testler geçmemiş: 791/794"}
+{"zaman": "2026-11-28T10:33:23+03:00", "olay": "bitti", "id": "mot-cek-12", "kanit": "test 794/794 OK (1 atlandı) stdin açık; test_suzgec 18/18 yeni regresyon testi; ruff + mypy temiz; commit yok (kişiye sorulacak)", "tur": ["test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-28T10:33:24+03:00", "olay": "ekle", "id": "yay-her-9", "sorun": "S-0029"}
+{"zaman": "2026-11-28T10:33:24+03:00", "olay": "sorun", "sorun": "S-0029", "id": "yay-her-8", "tur": "hata", "cozum_id": "yay-her-9", "neden": "test_kur 3 testi alt ajan kabuğunda stdout None ile kırılıyor (PowerShell'de 6/6)"}
+{"zaman": "2026-11-28T10:35:55+03:00", "olay": "basla", "id": "yay-her-9", "zorla": null, "oturum": "0d497ac9-4718-45c0-87d1-8465f16aff95"}
+{"zaman": "2026-11-28T10:35:55+03:00", "olay": "bitti", "id": "yay-her-9", "kanit": "test 794/794 OK (1 atlandı) Git Bash'te, önce 3 hata; test_kur 6/6; sebep PYTHONIOENCODING yalnız PowerShell'de; commit yok (kişiye sorulacak)", "tur": ["test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-28T10:35:55+03:00", "olay": "sorun_kapandi", "sorun": "S-0029", "id": "yay-her-8", "not_": "çözüm maddesi bitti: yay-her-9", "ders": null}
+{"zaman": "2026-11-28T10:36:02+03:00", "olay": "ders", "ders": "Alt süreç çıktısı testte stdout None geliyor"}
+{"zaman": "2026-11-28T10:36:08+03:00", "olay": "devir", "model": "sonnet", "sohbet": "YENİ", "siradaki": null}

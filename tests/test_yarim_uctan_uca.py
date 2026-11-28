@@ -1,6 +1,6 @@
 """Uçtan uca yarım proje (MOT-BAS-2i): büyük çalışma alanının alt klasöründe, hiç commit'lenmemiş 3B / donanım projesi.
 
-İkinci projenin (quest3_kask) biçimi: depo kökü başka projelerle dolu, proje klasörünün kendi commit'i yok, kişinin
+Örnek 3B projenin biçimi: depo kökü başka projelerle dolu, proje klasörünün kendi commit'i yok, kişinin
 defteri STATE.md (`## Amaç`, `## Kesinleşmiş kararlar`, `## SIRADAKİ ADIM`) + JOURNAL.md. Hat 2a..2h sırayla koşar; kabul:
 sorulan soru yeni projeden az, ilk devir kaldığımız yerden.
 """

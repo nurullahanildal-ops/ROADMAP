@@ -66,8 +66,16 @@ Kullanıcı düzeyi kurulum (VS Code eklentisi dahil; tek komut, proje bağıms�
     git clone <repo-url> "$HOME/.yol-haritasi"; py -3 "$HOME/.yol-haritasi/kur.py"
 
 Güncelleme: aynı `kur.py` komutuna `--guncelle` ekle. Kurulum var olan dosyanın üstüne sormadan yazmaz.
+Biçim yükseldiyse kurulum söyler: her projede `yh goc` (bakar), sonra `yh goc --uygula`.
+
+Kaldırma: `python3 "$HOME/.yol-haritasi/kur_kullanici.py" --kaldir` (Windows `py -3`). Yalnız kurulumun eklediği
+silinir (kayıt `~/.claude/yh-kurulum.json`); `~/.claude` kurulum öncesine döner. Sonra `~/.yol-haritasi` elle silinir.
 
 İlk adım: projende Claude Code'u aç, "projeme kur" yaz (yarım proje) ya da `/yh-fikir <fikrin>` ile başla (yeni proje).
+
+## Sürümler
+
+Değişiklikler ve sürüm düzeni: [CHANGELOG.md](CHANGELOG.md). Sürümler `vX.Y.Z` etiketiyle çıkar.
 
 ## Lisans
 

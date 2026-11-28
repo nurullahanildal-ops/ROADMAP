@@ -1,6 +1,6 @@
 """Yarım proje ağacı: büyük dal alt klasörlerine bölünür (MOT-BAS-16).
 
-İkinci projenin (quest3_kask) biçimi: tek `src/` altında 173 kod dosyası; doğrudan betikler + sürüm / bölüm klasörleri
+Örnek 3B projenin biçimi: tek `src/` altında 173 kod dosyası; doğrudan betikler + sürüm / bölüm klasörleri
 (`ironman/`, `k16/`, `k17/`). Tek dal olarak ağaca dökülünce yarım iş ve geçmiş tek yığına düşüyordu.
 """
 

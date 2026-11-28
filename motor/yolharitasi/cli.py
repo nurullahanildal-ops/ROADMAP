@@ -94,6 +94,8 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("--kuru", action="store_true", help="yalnız say, yazma")
     k = alt.add_parser("kapsam", help="kaynakta olup maddesi olmayan birimler (boş olmalı)")
     alt.add_parser("gizlilik", help="yayın paketinde kişisel bilgi denetimi: e-posta, ev yolu, ad (YAY-HER-1d)")
+    k = alt.add_parser("goc", help="biçim göçü: eski biçimli .yolharitasi.toml motorun biçimine (§14)")
+    k.add_argument("--uygula", action="store_true", help="yaz (yoksa yalnız söyler)")
     k = alt.add_parser(
         "yarim",
         help="yarım proje hattı: agac = var olanı ağaca dök (MOT-BAS-2d) · mimari = amaç ↔ mimari özeti (MOT-BAS-10a)"
@@ -414,7 +416,7 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
     elif a.komut == "cevap":
         rc = suzgec.cevap(ayar, a.id, a.cevap, a.kapsam, a.konu)
         print(
-            f"{rc['karar']} · {rc['madde']} açıldı"
+            f"{rc['karar']} · {rc['madde']} " + ("açıldı" if rc.get("acildi", True) else "karar yazıldı, madde [?] kaldı")
             + (f" · sorun kapandı: {', '.join(rc['kapanan_sorun'])}" if rc["kapanan_sorun"] else "")
         )
     elif a.komut == "bagla":
@@ -829,6 +831,19 @@ def calistir(argv: list[str]) -> int:
     if a.komut == "init":
         olusan = kurulum.init(Path(a.kok or "."), a.ad, a.kod, a.sablon, a.kasa, a.harita)
         print(f"init: {len(olusan)} yeni" + "".join(f"\n  {p}" for p in olusan))
+        return 0
+    if a.komut == "goc":
+        from .ayar import kok_bul
+        from .goc import goc
+
+        kok = Path(a.kok) if a.kok else kok_bul(Path.cwd())
+        eski, yeni, yazildi = goc(kok, a.uygula)
+        if eski == yeni:
+            print(f"goc: biçim {yeni}, güncel")
+        elif yazildi:
+            print(f"goc: biçim {eski} -> {yeni} yazıldı")
+        else:
+            print(f"goc: biçim {eski} -> {yeni} gerekiyor (yazmak için: yh goc --uygula)")
         return 0
     if a.komut == "gizlilik":
         from . import gizlilik

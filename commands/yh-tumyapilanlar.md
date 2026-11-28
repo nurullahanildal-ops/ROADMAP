@@ -17,5 +17,5 @@ argument-hint: "[boş]"
    - Dosya yolu yok (`motor/…`, `*.py`, `*.md`, eğik çizgili yol).
    - Fonksiyon / komut adı yok (`topla()`, `yh bitti` gibi).
    - Terim `Sözlük.md`'deki tanımla kullanılır; sözlükte olmayan teknik terim yerine düz söz yazılır.
-5. Yazdıktan sonra denetle: `py -3.12 yh.py yapilanlar --tum --denetle`. İhlalleri düzeltip temiz çıkana kadar yinele.
+5. Yazdıktan sonra denetle: `python3 yh.py yapilanlar --tum --denetle`. İhlalleri düzeltip temiz çıkana kadar yinele.
 6. Kişiye en çok 5 satır özet ver ve notun yolunu söyle.

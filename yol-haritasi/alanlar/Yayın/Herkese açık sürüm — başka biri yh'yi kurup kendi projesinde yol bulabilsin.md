@@ -2,6 +2,7 @@
 tur: alan
 kategori: "[[Yayın]]"
 kod: YAY-HER
+kilometre: "[[v0.1 Özel yetenek reposu]]"
 kaynak: "[[00 Proje Tanıtımı]]"
 ---
 # Herkese açık sürüm
@@ -11,7 +12,7 @@ Amaç: başka biri yh'yi kurup kendi projesinde yol bulabilsin; herkese açık s
 - [ ] **1** Y9 Herkese açık sürüm (README TR / EN, lisans) + ikinci projede "projeme kur" ile [id:: yay-her-1] [dependsOn:: mot-bas-1, mot-hrt-5] ^yay-her-1
   - kisi:: karar
   - kabul:: kurulum planı onaydan önce dosya yazmadı; yh kapsam boş; push kişinin
-  - [ ] **1a** Ayrı GitHub reposu: claude-vscode kullanıcı düzeyi genel kurulum (proje bağımsız); önce özel, ikinci projede deneme, sonra açık (K-0007) [id:: yay-her-1a] ^yay-her-1a
+  - [x] **1a** Ayrı GitHub reposu: claude-vscode kullanıcı düzeyi genel kurulum (proje bağımsız); önce özel, ikinci projede deneme, sonra açık (K-0007) [id:: yay-her-1a] ^yay-her-1a
     - kabul:: kur_kullanici.py yerine repodan tek komut kurulum; repo açma ve push kişinin
     - kisi:: karar
     - kaynak:: [[F-0001 Başlangıç hattı fikirden soy ağacına, plan bitince kod]]
@@ -19,6 +20,8 @@ Amaç: başka biri yh'yi kurup kendi projesinde yol bulabilsin; herkese açık s
     - sorun:: [[S-0012 YAY-HER-1a kişi onayı bekliyor (kapı kişi (karar))]]
     - karar:: [[K-0045 Kişi onayı bekliyor — Genel kurulum için ayrı bir GitHub deposu]]
     - sade:: Genel kurulum için ayrı bir GitHub deposu açılır, önce özel kalır.
+    - onay:: kişi 2026-11-27: onay: ayrı repo, önce özel, ikinci projede deneme, sonra açık; repo açma ve push kişide (K-0045)
+    - kanit:: kur.py: repodan tek komut kurulum (git clone <url> $HOME/.yol-haritasi && py -3.12 .../kur.py): sabit yere klonlar ya da yerinde kurar, --guncelle git pull --ff-only, dolu/klon olmayan hedefe dokunmaz, sonra kur_kullanici.py; tests/test_kur.py 6/6 (yerel klon, geçici ev, ağ yok); tüm test 752 OK, ruff + mypy temiz; docs/YAYIN-METNI.md kurulum satırı. Repo açma + push kişide (yapılmadı)
   - [-] **1b** Yayın paketi ayrı repo: yalnız otomasyonlar (motor, skills, commands, hooks, sablonlar, tests, README); yol-haritasi/ kasası, pilot dalı ve ikinci projeye ait her şey dışarıda [id:: yay-her-1b] ^yay-her-1b
     - kabul:: paket listesi tek dosyada; paketi kuran kişiye ikinci proje bilgisi gitmez (kişi 2026-11-26)
     - boyut:: M
@@ -28,14 +31,16 @@ Amaç: başka biri yh'yi kurup kendi projesinde yol bulabilsin; herkese açık s
     - boyut:: M
     - dosyalar:: motor/yolharitasi/dosya.py, motor/yolharitasi/saglik.py, baglayicilar/
     - iptal:: F-0004 ile YAY-HER-2'ye taşındı (kişi: ikinci proje şimdi tamamen çıkar)
-  - [ ] **1d** Gizlilik denetimi: yayın paketinde proje adı, kişisel yol, e-posta, kullanıcı adı yok; denetim testi yayından önce çalışır [id:: yay-her-1d] ^yay-her-1d
+  - [x] **1d** Gizlilik denetimi: yayın paketinde proje adı, kişisel yol, e-posta, kullanıcı adı yok; denetim testi yayından önce çalışır [id:: yay-her-1d] ^yay-her-1d
     - kabul:: denetim testi pakette 0 bulgu
     - boyut:: S
     - soru:: YAY-HER-1d kişi onayı bekliyor (kapı: kişi kategorisi); verilirse maddeye `onay:: kisi` yazılır
     - sorun:: [[S-0013 YAY-HER-1d kişi onayı bekliyor (kapı kişi kategori]]
     - karar:: [[K-0047 Kişi onayı bekliyor — Yayından önce kişisel bilgi sızıp sızmadığı]]
     - sade:: Yayından önce kişisel bilgi sızıp sızmadığı otomatik denetlenir.
-  - [ ] **1e** Çok platform başlatıcı: py -3.12 yerine py / python3 seçimi (hooks.json, kur_kullanici.py, SKILL.md); Linux ve macOS'ta çalışır [id:: yay-her-1e] ^yay-her-1e
+    - onay:: kişi 2026-11-27: onay (K-0047)
+    - kanit:: motor/yolharitasi/gizlilik.py + yh gizlilik: paket (PAKET listesi; kasa ve TASARIM dışarıda, 211 dosya) e-posta, ev yolu, makineden okunan terimler (git user.name/email, ev dizini, proje klasör kökü, yer imlerindeki diğer projeler, ~/.yolharitasi/gizlilik.txt) ile taranır; terim listesi dosyada durmaz. İlk tarama 4 gerçek bulgu (3 test docstring ikinci proje adı, 1 kişisel yol) temizlendi; yh gizlilik: 0 bulgu. tests/test_gizlilik.py 9/9 (test_gercek_paket_temiz yayın kapısı: takımla çalışır); tüm test 761 OK, ruff + mypy temiz
+  - [x] **1e** Çok platform başlatıcı: py -3.12 yerine py / python3 seçimi (hooks.json, kur_kullanici.py, SKILL.md); Linux ve macOS'ta çalışır [id:: yay-her-1e] ^yay-her-1e
     - kabul:: Ubuntu'da kanca ve yh komutu çalışır (CI)
     - boyut:: M
     - dosyalar:: hooks/hooks.json, kur_kullanici.py, skills/yh/SKILL.md, skills/yh-kur/SKILL.md
@@ -43,50 +48,76 @@ Amaç: başka biri yh'yi kurup kendi projesinde yol bulabilsin; herkese açık s
     - sorun:: [[S-0014 YAY-HER-1e kişi onayı bekliyor (kapı kişi kategori]]
     - karar:: [[K-0048 Kişi onayı bekliyor — Başlatıcı, Linux ve Mac'te de çalışacak]]
     - sade:: Başlatıcı, Linux ve Mac'te de çalışacak biçimde seçilir.
+    - onay:: kişi 2026-11-27: onay (K-0048)
+    - kanit:: hooks.json: 'py -3 … || python3 …' (4 kanca); kur_kullanici.baslatici(): Windows py -3 (yoksa python), Linux/macOS python3; kancalar eski py -3.12 kurulumunu çift eklemez; SKILL.md yer tutucusu python3 + Windows notu, uyarla tam değiştirir. tests/test_baslatici.py 6/6: py'siz POSIX sh (Git sh + python3 shim) kanca python3'e düşer, stdin ulaşır, 'python3 yh.py --help' 0. Tüm test 767 OK, ruff temiz, mypy temiz. Gerçek Ubuntu CI koşusu yapılmadı (bu makinede Linux yok): YAY-HER-1h'de doğrulanacak. Kalan py -3.12 yerleri YAY-HER-7.
+    - bulunan:: 1/1
   - [x] **1f** Lisans: LICENSE dosyası + plugin.json license (öneri MIT) [id:: yay-her-1f] ^yay-her-1f
     - boyut:: S
     - kisi:: karar
     - kanit:: kişi: MIT (K-0021); LICENSE + plugin.json license MIT
     - sade:: Yayına açık kullanım izni veren lisans eklenir.
-  - [ ] **1g** README TR / EN: ne işe yarar, kısa yollar, kurulum; plugin.json repository / homepage / author, marketplace owner (taslak docs/YAYIN-METNI.md) [id:: yay-her-1g] ^yay-her-1g
+  - [x] **1g** README TR / EN: ne işe yarar, kısa yollar, kurulum; plugin.json repository / homepage / author, marketplace owner (taslak docs/YAYIN-METNI.md) [id:: yay-her-1g] ^yay-her-1g
     - boyut:: M
     - soru:: YAY-HER-1g kişi onayı bekliyor (kapı: kişi kategorisi); verilirse maddeye `onay:: kisi` yazılır
     - sorun:: [[S-0015 YAY-HER-1g kişi onayı bekliyor (kapı kişi kategori]]
     - karar:: [[K-0049 Kişi onayı bekliyor — Türkçe ve İngilizce tanıtım yazısı]]
     - sade:: Türkçe ve İngilizce tanıtım yazısı, ne işe yaradığını ve kurulumu anlatır.
-  - [ ] **1h** CI: GitHub Actions unittest + ruff + mypy, Windows ve Ubuntu [id:: yay-her-1h] ^yay-her-1h
+    - onay:: kişi 2026-11-27: onay (K-0049)
+    - kanit:: README.md (TR) + README.en.md (EN): ne işe yarar, kısa yollar (commands/ 7 komut + yh-kur), çok platform kurulum (python3 / py -3, plugin marketplace, --guncelle), MIT lisans; YAYIN-METNI.md README kopyası yerine kökteki README'yi gösterir. tests/test_readme.py 6/6 (iki dil aynı komut kümesi = commands/, motor komutları gerçek alt komut, py -3.12 yok, plugin install adı plugin.json/marketplace.json ile uyumlu); test_urun_amaci README.md'ye bağlandı. Tüm test 773 OK, ruff + mypy temiz, yh gizlilik 0 bulgu, dogrula 0 hata. Yarım: plugin.json repository/homepage/author + marketplace owner ve README <repo-url> repo adresi + görünen ad gerektirir (repo açma kişide, K-0045): YAY-HER-1n'e ayrıldı.
+    - bulunan:: 0/1
+  - [x] **1h** CI: GitHub Actions unittest + ruff + mypy, Windows ve Ubuntu [id:: yay-her-1h] ^yay-her-1h
     - boyut:: S
     - soru:: YAY-HER-1h kişi onayı bekliyor (kapı: kişi kategorisi); verilirse maddeye `onay:: kisi` yazılır
     - sorun:: [[S-0016 YAY-HER-1h kişi onayı bekliyor (kapı kişi kategori]]
     - karar:: [[K-0050 Kişi onayı bekliyor — Her değişiklikte testler Windows ve Ubuntu'da]]
     - sade:: Her değişiklikte testler Windows ve Ubuntu'da kendiliğinden çalışır.
-  - [ ] **1i** Kaldırma ve güncelleme: kur_kullanici.py --kaldir; sürüm yükselince biçim göçü yolu [id:: yay-her-1i] ^yay-her-1i
+    - onay:: kişi 2026-11-27: onay (K-0050)
+    - kanit:: .github/workflows/ci.yml: push / pull_request / elle; matris windows-latest + ubuntu-latest × Python 3.11 + 3.12, fail-fast kapalı; adımlar python -m unittest discover -s tests -t . · pip ruff mypy · ruff check . · mypy motor. Yerel benzetim (PYTHONPATH yok, boş genel git ayarı, CI=true): 3.11 773 test OK; 3.12 773 OK; ruff temiz; mypy 65 dosya temiz. Bulunan 3.11 kırığı düzeltildi: test_amac rmtree(onexc) 3.12+ yerine chmod + rmtree; test_haritaveri_ayrinti 2 s süre sınırı CI=true iken 6 s (3.11'de 2.49 s ölçüldü). Yarım: iş akışı GitHub'da hiç koşmadı (push yok, ağ yok), Ubuntu'da hiç denenmedi (Linux yok); YAML yalnız elle gözden geçirildi, actionlint koşulmadı.
+  - [x] **1i** Kaldırma ve güncelleme: kur_kullanici.py --kaldir; sürüm yükselince biçim göçü yolu [id:: yay-her-1i] ^yay-her-1i
     - kabul:: kur sonra kaldır: kullanıcı klasörü kurulum öncesiyle aynı (test)
     - boyut:: M
     - soru:: YAY-HER-1i kişi onayı bekliyor (kapı: kişi kategorisi); verilirse maddeye `onay:: kisi` yazılır
     - sorun:: [[S-0017 YAY-HER-1i kişi onayı bekliyor (kapı kişi kategori]]
     - karar:: [[K-0051 Kişi onayı bekliyor — Kaldırma ve güncelleme yolu hazırlanır]]
     - sade:: Kaldırma ve güncelleme yolu hazırlanır, eski kayıtlar yeni sürüme taşınır.
+    - onay:: kişi 2026-11-27: onay (K-0051)
+    - kanit:: test 14/14 (tests/test_kaldir.py: kur sonra kaldır ~/.claude bayt bayt aynı, boş ve dolu klasör, güncelle sonrası kaldır, CLI --kaldir --evet, yh goc 0->1); tam takım test 787/787; ruff ve mypy temiz; dosya: kur_kullanici.py; dosya: motor/yolharitasi/goc.py
   - [x] **1j** Dil: İngilizce motor çıktısı v1'de var mı yoksa kapsam dışı mı [id:: yay-her-1j] ^yay-her-1j
     - boyut:: S
     - kisi:: karar
     - kanit:: kişi: İngilizce motor çıktısı kapsam dışı (K-0022)
     - sade:: İngilizce çıktının ilk sürümde olup olmayacağına karar verilir.
-  - [ ] **1k** CHANGELOG ve sürüm düzeni (0.1.0 → etiketler) [id:: yay-her-1k] ^yay-her-1k
+  - [x] **1k** CHANGELOG ve sürüm düzeni (0.1.0 → etiketler) [id:: yay-her-1k] ^yay-her-1k
     - boyut:: S
     - soru:: YAY-HER-1k kişi onayı bekliyor (kapı: kişi kategorisi); verilirse maddeye `onay:: kisi` yazılır
     - sorun:: [[S-0018 YAY-HER-1k kişi onayı bekliyor (kapı kişi kategori]]
     - karar:: [[K-0052 Kişi onayı bekliyor — Sürüm değişiklikleri tek notta toplanır]]
     - sade:: Sürüm değişiklikleri tek notta toplanır, sürüm numaraları düzene girer.
-  - [ ] **1l** Kilometre taşları: v0.1 özel yetenek reposu (ikinci projede deneme), v1.0 açık sürüm; maddeler bağlanır, Bitiş tahmini taşlara göre [id:: yay-her-1l] ^yay-her-1l
+    - onay:: kişi 2026-11-27: onay (K-0052)
+    - kanit:: dosya: CHANGELOG.md (sürüm düzeni + 0.1.0 + Yayımlanmamış); dosya: tests/test_surum.py (5 dosyada sürüm eşit, CHANGELOG başlığı, BICIM satırı); README TR/EN Sürümler bölümü; test 791/791 OK, ruff + mypy temiz; etiket v0.1.0 kişide
+  - [x] **1l** Kilometre taşları: v0.1 özel yetenek reposu (ikinci projede deneme), v1.0 açık sürüm; maddeler bağlanır, Bitiş tahmini taşlara göre [id:: yay-her-1l] ^yay-her-1l
     - boyut:: S
     - kisi:: karar
     - soru:: YAY-HER-1l kişi onayı bekliyor (kapı: kişi (karar)); verilirse maddeye `onay:: kisi` yazılır
     - sorun:: [[S-0019 YAY-HER-1l kişi onayı bekliyor (kapı kişi (karar))]]
     - karar:: [[K-0046 Kişi onayı bekliyor — Yayın aşamaları işlere bağlanır]]
     - sade:: Yayın aşamaları işlere bağlanır, bitiş tahmini aşamalara göre çıkar.
-  - [ ] **1m** Tarayıcıyla paylaşım: harita bitince Claude, Claude in Chrome ile GitHub'da yetenek reposunu açar; About, topics, README docs/YAYIN-METNI.md'den; şimdilik bekler (kişi izni 2026-11-26, başlarken son kez söylenir) [id:: yay-her-1m] [dependsOn:: yay-her-1a, yay-her-1b, yay-her-1c, yay-her-1d, yay-her-1e, yay-her-1f, yay-her-1g, yay-her-1h, yay-her-1i, yay-her-1j, yay-her-1k, yay-her-1l, yay-her-3] ^yay-her-1m
+    - onay:: kişi 2026-11-27: onay: v0.1 özel yetenek reposu, v1.0 açık sürüm (K-0046)
+    - kanit:: dosya: yol-haritasi/kilometre (v0.1 Özel yetenek reposu sıra 1 sıralı; v1.0 Açık sürüm sıra 2 sıralı; K-0046); Yayın alanları 1-4 kilometre v0.1, 1m ve 1n kilometre:: v1.0 (yh ayarla); dosya: motor/yolharitasi/cizim.py bitis_md çubuk = (alan, taş), taş maddeden, sıralı taş faz kapısıyla sonra, taş başına kalan satırı; dosya: tests/test_cizim.py test_bitis_taslara_gore; Bitiş.md v0.1 22/24, v1.0 0/2; test 792/792; ruff ve mypy temiz
+    - bulunan:: 1/1
+  - [?] **1m** Tarayıcıyla paylaşım: harita bitince Claude, Claude in Chrome ile GitHub'da yetenek reposunu açar; About, topics, README docs/YAYIN-METNI.md'den; şimdilik bekler (kişi izni 2026-11-26, başlarken son kez söylenir) [id:: yay-her-1m] [dependsOn:: yay-her-1a, yay-her-1b, yay-her-1c, yay-her-1d, yay-her-1e, yay-her-1f, yay-her-1g, yay-her-1h, yay-her-1i, yay-her-1j, yay-her-1k, yay-her-1l, yay-her-3] ^yay-her-1m
     - kabul:: repo açık, About + topics yazılı, ikinci proje bilgisi yok (gizlilik denetimi 0)
     - boyut:: M
     - kisi:: §8
     - sade:: Harita bitince Claude, GitHub sayfasını kişinin izniyle tarayıcıda açar.
+    - kilometre:: [[v1.0 Açık sürüm]]
+    - soru:: Kişi: yayın ayrı oturumda açık izinle (K-0093)
+    - sorun:: S-0025
+    - karar:: K-0093
+    - onay:: kişi 2026-11-28: bekle: 7 ve 8 kapansın, yayın ayrı oturumda açık izinle (K-0093)
+    - sorun:: S-0027
+    - bulunan:: 1/1
+- [x] **9** Çözüm: test_kur 3 testi alt ajan kabuğunda stdout None ile kırılıyor (PowerShell'de 6/6) [id:: yay-her-9] ^yay-her-9
+  - oncelik:: P0
+  - sorun:: S-0029
+  - kanit:: test 794/794 OK (1 atlandı) Git Bash'te, önce 3 hata; test_kur 6/6; sebep PYTHONIOENCODING yalnız PowerShell'de; commit yok (kişiye sorulacak)

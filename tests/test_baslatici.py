@@ -27,6 +27,12 @@ class BaslaticiSecimiTesti(unittest.TestCase):
         self.assertEqual(kur_kullanici.baslatici(windows=True, py_var=False), "python", "Windows'ta python3 seçilmez")
         self.assertNotIn("3.12", kur_kullanici.YH)
 
+    def test_kos_paket_satiri_kurulumla_ayni_baslaticiyi_verir(self) -> None:
+        from yolharitasi import kos
+
+        self.assertEqual(kos._baslatici(), kur_kullanici.baslatici(), "YAY-HER-7: paket satırı da sürüm sabitlemez")
+        self.assertNotIn("3.12", kos._baslatici())
+
     def test_hooks_json_iki_platform(self) -> None:
         komutlar = _kanca_komutlari()
         self.assertEqual(set(komutlar), {"SessionStart", "Stop", "UserPromptSubmit", "SessionEnd"})

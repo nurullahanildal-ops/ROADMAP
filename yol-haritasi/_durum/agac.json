@@ -4,7 +4,7 @@
    "id": "roadmap",
    "ad": "Roadmap",
    "not": "yol-haritasi/Roadmap.md",
-   "x": 5775,
+   "x": 6075,
    "y": 0,
    "duzey": 0,
    "kod": "",
@@ -14,7 +14,7 @@
    "id": "k0",
    "ad": "Motor",
    "not": "yol-haritasi/kategoriler/Motor.md",
-   "x": 3450,
+   "x": 3600,
    "y": 180,
    "duzey": 1,
    "kod": "",
@@ -261,10 +261,20 @@
    "renk": "4"
   },
   {
+   "id": "k0a24",
+   "ad": "Çekirdek 2 — motorun çekirdeği",
+   "not": "yol-haritasi/alanlar/Motor/Çekirdek 2 — motorun çekirdeği.md",
+   "x": 7200,
+   "y": 360,
+   "duzey": 2,
+   "kod": "",
+   "renk": "4"
+  },
+  {
    "id": "k1",
    "ad": "Eklenti",
    "not": "yol-haritasi/kategoriler/Eklenti.md",
-   "x": 7350,
+   "x": 7650,
    "y": 180,
    "duzey": 1,
    "kod": "",
@@ -274,7 +284,7 @@
    "id": "k1a0",
    "ad": "Eklenti ve kurulum — Claude Code eklentisi, yh, kancalar, projeme kur",
    "not": "yol-haritasi/alanlar/Eklenti/Eklenti ve kurulum — Claude Code eklentisi, yh, kancalar, projeme kur.md",
-   "x": 7200,
+   "x": 7500,
    "y": 360,
    "duzey": 2,
    "kod": "",
@@ -284,7 +294,7 @@
    "id": "k1a1",
    "ad": "Eklenti ve kurulum 2 — Claude Code eklentisi ve komutlar kolayca kurulur, güncel kalır",
    "not": "yol-haritasi/alanlar/Eklenti/Eklenti ve kurulum 2 — Claude Code eklentisi ve komutlar kolayca kurulur, güncel kalır.md",
-   "x": 7500,
+   "x": 7800,
    "y": 360,
    "duzey": 2,
    "kod": "",
@@ -294,27 +304,27 @@
    "id": "k2",
    "ad": "Yayın",
    "not": "yol-haritasi/kategoriler/Yayın.md",
-   "x": 8100,
+   "x": 8550,
    "y": 180,
    "duzey": 1,
    "kod": "",
-   "renk": "5"
+   "renk": "6"
   },
   {
    "id": "k2a0",
    "ad": "Herkese açık sürüm — başka biri yh'yi kurup kendi projesinde yol bulabilsin",
    "not": "yol-haritasi/alanlar/Yayın/Herkese açık sürüm — başka biri yh'yi kurup kendi projesinde yol bulabilsin.md",
-   "x": 7800,
+   "x": 8100,
    "y": 360,
    "duzey": 2,
    "kod": "",
-   "renk": "5"
+   "renk": "6"
   },
   {
    "id": "k2a1",
    "ad": "Herkese açık sürüm 2 — başka biri yh'yi kurup kendi projesinde yol bulabilsin",
    "not": "yol-haritasi/alanlar/Yayın/Herkese açık sürüm 2 — başka biri yh'yi kurup kendi projesinde yol bulabilsin.md",
-   "x": 8100,
+   "x": 8400,
    "y": 360,
    "duzey": 2,
    "kod": "",
@@ -324,11 +334,21 @@
    "id": "k2a2",
    "ad": "Herkese açık sürüm 3 — başka biri yh'yi kurup kendi projesinde yol bulabilsin",
    "not": "yol-haritasi/alanlar/Yayın/Herkese açık sürüm 3 — başka biri yh'yi kurup kendi projesinde yol bulabilsin.md",
-   "x": 8400,
+   "x": 8700,
    "y": 360,
    "duzey": 2,
    "kod": "",
    "renk": "4"
+  },
+  {
+   "id": "k2a3",
+   "ad": "Herkese açık sürüm 4 — başka biri yh'yi kurup kendi projesinde yol bulabilsin",
+   "not": "yol-haritasi/alanlar/Yayın/Herkese açık sürüm 4 — başka biri yh'yi kurup kendi projesinde yol bulabilsin.md",
+   "x": 9000,
+   "y": 360,
+   "duzey": 2,
+   "kod": "",
+   "renk": ""
   }
  ],
  "cizgiler": [
@@ -441,6 +461,10 @@
    "alt": "k0a23"
   },
   {
+   "ust": "k0",
+   "alt": "k0a24"
+  },
+  {
    "ust": "k1",
    "alt": "k1a0"
   },
@@ -459,22 +483,36 @@
   {
    "ust": "k2",
    "alt": "k2a2"
+  },
+  {
+   "ust": "k2",
+   "alt": "k2a3"
   }
  ],
  "sunum": {
   "proje": {
    "ad": "yol-haritasi",
-   "biten": 280,
-   "toplam": 289,
-   "yuzde": 96
+   "biten": 292,
+   "toplam": 294,
+   "yuzde": 99
   },
-  "simdi": {
-   "kod": "YAY-HER-1d",
-   "baslik": "Gizlilik denetimi: yayın paketinde proje adı, kişisel yol, e-posta, kullanıcı adı yok; denetim testi yayından önce çalışır",
-   "sade": "Yayından önce kişisel bilgi sızıp sızmadığı otomatik denetlenir.",
-   "kilometre": ""
-  },
-  "kilometreler": [],
+  "simdi": null,
+  "kilometreler": [
+   {
+    "ad": "v0.1 Özel yetenek reposu",
+    "biten": 26,
+    "toplam": 26,
+    "yuzde": 100,
+    "durum": "gecildi"
+   },
+   {
+    "ad": "v1.0 Açık sürüm",
+    "biten": 0,
+    "toplam": 2,
+    "yuzde": 0,
+    "durum": "ileri"
+   }
+  ],
   "anadallar": [
    {
     "kod": "DIGER",
@@ -5422,6 +5460,33 @@
       ]
      },
      {
+      "kod": "MOT-CEK",
+      "ad": "Çekirdek 2 — motorun çekirdeği",
+      "not": "Çekirdek 2 — motorun çekirdeği.md",
+      "biten": 1,
+      "toplam": 1,
+      "yuzde": 100,
+      "simdi": false,
+      "maddeler": [
+       {
+        "kod": "MOT-CEK-12",
+        "id": "mot-cek-12",
+        "numara": "12",
+        "baslik": "yh cevap: 'bekle' / 'hayır' cevabı maddeyi açmasın; [?] kalsın ya da engel sorunu açsın",
+        "sade": "Kişi 'bekle' dediğinde iş yanlışlıkla sıraya girmesin.",
+        "durum": "bitti",
+        "havuz": false,
+        "kilometre": "",
+        "bagimli": [],
+        "simdi": false,
+        "biten": 1,
+        "toplam": 1,
+        "yuzde": 100,
+        "alt": []
+       }
+      ]
+     },
+     {
       "kod": "EKL-KUR",
       "ad": "Eklenti ve kurulum — Claude Code eklentisi, yh, kancalar, projeme kur",
       "not": "Eklenti ve kurulum — Claude Code eklentisi, yh, kancalar, projeme kur.md",
@@ -5762,10 +5827,10 @@
       "kod": "YAY-HER",
       "ad": "Herkese açık sürüm — başka biri yh'yi kurup kendi projesinde yol bulabilsin",
       "not": "Herkese açık sürüm — başka biri yh'yi kurup kendi projesinde yol bulabilsin.md",
-      "biten": 2,
-      "toplam": 11,
-      "yuzde": 18,
-      "simdi": true,
+      "biten": 11,
+      "toplam": 13,
+      "yuzde": 84,
+      "simdi": false,
       "maddeler": [
        {
         "kod": "YAY-HER-1",
@@ -5775,15 +5840,15 @@
         "sade": "",
         "durum": "bekliyor",
         "havuz": false,
-        "kilometre": "",
+        "kilometre": "v0.1 Özel yetenek reposu",
         "bagimli": [
          "MOT-BAS-1",
          "MOT-HRT-5"
         ],
-        "simdi": true,
-        "biten": 2,
-        "toplam": 11,
-        "yuzde": 18,
+        "simdi": false,
+        "biten": 10,
+        "toplam": 12,
+        "yuzde": 83,
         "alt": [
          {
           "kod": "YAY-HER-1a",
@@ -5791,14 +5856,14 @@
           "numara": "1a",
           "baslik": "Ayrı GitHub reposu: claude-vscode kullanıcı düzeyi genel kurulum (proje bağımsız); önce özel, ikinci projede deneme, sonra açık (K-0007)",
           "sade": "Genel kurulum için ayrı bir GitHub deposu açılır, önce özel kalır.",
-          "durum": "bekliyor",
+          "durum": "bitti",
           "havuz": false,
-          "kilometre": "",
+          "kilometre": "v0.1 Özel yetenek reposu",
           "bagimli": [],
           "simdi": false,
-          "biten": 0,
+          "biten": 1,
           "toplam": 1,
-          "yuzde": 0,
+          "yuzde": 100,
           "alt": []
          },
          {
@@ -5809,7 +5874,7 @@
           "sade": "",
           "durum": "iptal",
           "havuz": false,
-          "kilometre": "",
+          "kilometre": "v0.1 Özel yetenek reposu",
           "bagimli": [],
           "simdi": false,
           "biten": 0,
@@ -5825,7 +5890,7 @@
           "sade": "",
           "durum": "iptal",
           "havuz": false,
-          "kilometre": "",
+          "kilometre": "v0.1 Özel yetenek reposu",
           "bagimli": [],
           "simdi": false,
           "biten": 0,
@@ -5839,14 +5904,14 @@
           "numara": "1d",
           "baslik": "Gizlilik denetimi: yayın paketinde proje adı, kişisel yol, e-posta, kullanıcı adı yok; denetim testi yayından önce çalışır",
           "sade": "Yayından önce kişisel bilgi sızıp sızmadığı otomatik denetlenir.",
-          "durum": "bekliyor",
+          "durum": "bitti",
           "havuz": false,
-          "kilometre": "",
+          "kilometre": "v0.1 Özel yetenek reposu",
           "bagimli": [],
-          "simdi": true,
-          "biten": 0,
+          "simdi": false,
+          "biten": 1,
           "toplam": 1,
-          "yuzde": 0,
+          "yuzde": 100,
           "alt": []
          },
          {
@@ -5855,14 +5920,14 @@
           "numara": "1e",
           "baslik": "Çok platform başlatıcı: py -3.12 yerine py / python3 seçimi (hooks.json, kur_kullanici.py, SKILL.md); Linux ve macOS'ta çalışır",
           "sade": "Başlatıcı, Linux ve Mac'te de çalışacak biçimde seçilir.",
-          "durum": "bekliyor",
+          "durum": "bitti",
           "havuz": false,
-          "kilometre": "",
+          "kilometre": "v0.1 Özel yetenek reposu",
           "bagimli": [],
           "simdi": false,
-          "biten": 0,
+          "biten": 1,
           "toplam": 1,
-          "yuzde": 0,
+          "yuzde": 100,
           "alt": []
          },
          {
@@ -5873,7 +5938,7 @@
           "sade": "Yayına açık kullanım izni veren lisans eklenir.",
           "durum": "bitti",
           "havuz": false,
-          "kilometre": "",
+          "kilometre": "v0.1 Özel yetenek reposu",
           "bagimli": [],
           "simdi": false,
           "biten": 1,
@@ -5887,14 +5952,14 @@
           "numara": "1g",
           "baslik": "README TR / EN: ne işe yarar, kısa yollar, kurulum; plugin.json repository / homepage / author, marketplace owner (taslak docs/YAYIN-METNI.md)",
           "sade": "Türkçe ve İngilizce tanıtım yazısı, ne işe yaradığını ve kurulumu anlatır.",
-          "durum": "bekliyor",
+          "durum": "bitti",
           "havuz": false,
-          "kilometre": "",
+          "kilometre": "v0.1 Özel yetenek reposu",
           "bagimli": [],
           "simdi": false,
-          "biten": 0,
+          "biten": 1,
           "toplam": 1,
-          "yuzde": 0,
+          "yuzde": 100,
           "alt": []
          },
          {
@@ -5903,14 +5968,14 @@
           "numara": "1h",
           "baslik": "CI: GitHub Actions unittest + ruff + mypy, Windows ve Ubuntu",
           "sade": "Her değişiklikte testler Windows ve Ubuntu'da kendiliğinden çalışır.",
-          "durum": "bekliyor",
+          "durum": "bitti",
           "havuz": false,
-          "kilometre": "",
+          "kilometre": "v0.1 Özel yetenek reposu",
           "bagimli": [],
           "simdi": false,
-          "biten": 0,
+          "biten": 1,
           "toplam": 1,
-          "yuzde": 0,
+          "yuzde": 100,
           "alt": []
          },
          {
@@ -5919,14 +5984,14 @@
           "numara": "1i",
           "baslik": "Kaldırma ve güncelleme: kur_kullanici.py --kaldir; sürüm yükselince biçim göçü yolu",
           "sade": "Kaldırma ve güncelleme yolu hazırlanır, eski kayıtlar yeni sürüme taşınır.",
-          "durum": "bekliyor",
+          "durum": "bitti",
           "havuz": false,
-          "kilometre": "",
+          "kilometre": "v0.1 Özel yetenek reposu",
           "bagimli": [],
           "simdi": false,
-          "biten": 0,
+          "biten": 1,
           "toplam": 1,
-          "yuzde": 0,
+          "yuzde": 100,
           "alt": []
          },
          {
@@ -5937,7 +6002,7 @@
           "sade": "İngilizce çıktının ilk sürümde olup olmayacağına karar verilir.",
           "durum": "bitti",
           "havuz": false,
-          "kilometre": "",
+          "kilometre": "v0.1 Özel yetenek reposu",
           "bagimli": [],
           "simdi": false,
           "biten": 1,
@@ -5951,14 +6016,14 @@
           "numara": "1k",
           "baslik": "CHANGELOG ve sürüm düzeni (0.1.0 → etiketler)",
           "sade": "Sürüm değişiklikleri tek notta toplanır, sürüm numaraları düzene girer.",
-          "durum": "bekliyor",
+          "durum": "bitti",
           "havuz": false,
-          "kilometre": "",
+          "kilometre": "v0.1 Özel yetenek reposu",
           "bagimli": [],
           "simdi": false,
-          "biten": 0,
+          "biten": 1,
           "toplam": 1,
-          "yuzde": 0,
+          "yuzde": 100,
           "alt": []
          },
          {
@@ -5967,14 +6032,14 @@
           "numara": "1l",
           "baslik": "Kilometre taşları: v0.1 özel yetenek reposu (ikinci projede deneme), v1.0 açık sürüm; maddeler bağlanır, Bitiş tahmini taşlara göre",
           "sade": "Yayın aşamaları işlere bağlanır, bitiş tahmini aşamalara göre çıkar.",
-          "durum": "bekliyor",
+          "durum": "bitti",
           "havuz": false,
-          "kilometre": "",
+          "kilometre": "v0.1 Özel yetenek reposu",
           "bagimli": [],
           "simdi": false,
-          "biten": 0,
+          "biten": 1,
           "toplam": 1,
-          "yuzde": 0,
+          "yuzde": 100,
           "alt": []
          },
          {
@@ -5983,9 +6048,9 @@
           "numara": "1m",
           "baslik": "Tarayıcıyla paylaşım: harita bitince Claude, Claude in Chrome ile GitHub'da yetenek reposunu açar; About, topics, README docs/YAYIN-METNI.md'den; şimdilik bekler (kişi izni 2026-11-26, başlarken son kez söylenir)",
           "sade": "Harita bitince Claude, GitHub sayfasını kişinin izniyle tarayıcıda açar.",
-          "durum": "bekliyor",
+          "durum": "karar",
           "havuz": false,
-          "kilometre": "",
+          "kilometre": "v1.0 Açık sürüm",
           "bagimli": [
            "YAY-HER-1a",
            "YAY-HER-1b",
@@ -6006,8 +6071,40 @@
           "toplam": 1,
           "yuzde": 0,
           "alt": []
+         },
+         {
+          "kod": "YAY-HER-1n",
+          "id": "yay-her-1n",
+          "numara": "1n",
+          "baslik": "Repo açılınca plugin.json repository / homepage / author, marketplace owner ve README <repo-url> doldurulur; görünen ad için gizlilik istisnası",
+          "sade": "Repo açılınca eklenti bilgisine repo adresi ve yazar adı yazılır.",
+          "durum": "karar",
+          "havuz": false,
+          "kilometre": "v1.0 Açık sürüm",
+          "bagimli": [],
+          "simdi": false,
+          "biten": 0,
+          "toplam": 1,
+          "yuzde": 0,
+          "alt": []
          }
         ]
+       },
+       {
+        "kod": "YAY-HER-9",
+        "id": "yay-her-9",
+        "numara": "9",
+        "baslik": "Çözüm: test_kur 3 testi alt ajan kabuğunda stdout None ile kırılıyor (PowerShell'de 6/6)",
+        "sade": "",
+        "durum": "bitti",
+        "havuz": false,
+        "kilometre": "v0.1 Özel yetenek reposu",
+        "bagimli": [],
+        "simdi": false,
+        "biten": 1,
+        "toplam": 1,
+        "yuzde": 100,
+        "alt": []
        }
       ]
      },
@@ -6028,7 +6125,7 @@
         "sade": "",
         "durum": "bitti",
         "havuz": false,
-        "kilometre": "",
+        "kilometre": "v0.1 Özel yetenek reposu",
         "bagimli": [],
         "simdi": false,
         "biten": 9,
@@ -6043,7 +6140,7 @@
           "sade": "Ürünün amacı, kişinin cümleleriyle tanıtım belgelerine yazılır.",
           "durum": "bitti",
           "havuz": false,
-          "kilometre": "",
+          "kilometre": "v0.1 Özel yetenek reposu",
           "bagimli": [],
           "simdi": false,
           "biten": 1,
@@ -6059,7 +6156,7 @@
           "sade": "Başka projeye ait deneme belgesi kendi projesine taşınır.",
           "durum": "bitti",
           "havuz": false,
-          "kilometre": "",
+          "kilometre": "v0.1 Özel yetenek reposu",
           "bagimli": [],
           "simdi": false,
           "biten": 1,
@@ -6075,7 +6172,7 @@
           "sade": "Tasarım belgesinden başka projeye özgü anlatım çıkarılıp genel yazılır.",
           "durum": "bitti",
           "havuz": false,
-          "kilometre": "",
+          "kilometre": "v0.1 Özel yetenek reposu",
           "bagimli": [],
           "simdi": false,
           "biten": 1,
@@ -6091,7 +6188,7 @@
           "sade": "Başka projeye ait deneme dalı haritadan kaldırılır.",
           "durum": "bitti",
           "havuz": false,
-          "kilometre": "",
+          "kilometre": "v0.1 Özel yetenek reposu",
           "bagimli": [],
           "simdi": false,
           "biten": 1,
@@ -6107,7 +6204,7 @@
           "sade": "Notlardaki başka proje adları genel ada çevrilir, kayıtlar okunmaya devam eder.",
           "durum": "bitti",
           "havuz": false,
-          "kilometre": "",
+          "kilometre": "v0.1 Özel yetenek reposu",
           "bagimli": [],
           "simdi": false,
           "biten": 1,
@@ -6123,7 +6220,7 @@
           "sade": "Testlerdeki özel adlar genel adlara çevrilir, ayar dosyası temizlenir.",
           "durum": "bitti",
           "havuz": false,
-          "kilometre": "",
+          "kilometre": "v0.1 Özel yetenek reposu",
           "bagimli": [],
           "simdi": false,
           "biten": 1,
@@ -6139,7 +6236,7 @@
           "sade": "Proje kural belgesinden özel satır kaldırılıp amaç cümlesi eklenir.",
           "durum": "bitti",
           "havuz": false,
-          "kilometre": "",
+          "kilometre": "v0.1 Özel yetenek reposu",
           "bagimli": [],
           "simdi": false,
           "biten": 1,
@@ -6155,7 +6252,7 @@
           "sade": "Yayın paketinde başka proje adı kalmadığını bir test sürekli denetler.",
           "durum": "bitti",
           "havuz": false,
-          "kilometre": "",
+          "kilometre": "v0.1 Özel yetenek reposu",
           "bagimli": [
            "YAY-HER-1c",
            "YAY-HER-2i"
@@ -6174,7 +6271,7 @@
           "sade": "Başka projeye özgü kod ana motordan çıkarılıp o projeye taşınır.",
           "durum": "bitti",
           "havuz": false,
-          "kilometre": "",
+          "kilometre": "v0.1 Özel yetenek reposu",
           "bagimli": [],
           "simdi": false,
           "biten": 1,
@@ -6190,8 +6287,8 @@
       "kod": "YAY-HER",
       "ad": "Herkese açık sürüm 3 — başka biri yh'yi kurup kendi projesinde yol bulabilsin",
       "not": "Herkese açık sürüm 3 — başka biri yh'yi kurup kendi projesinde yol bulabilsin.md",
-      "biten": 4,
-      "toplam": 4,
+      "biten": 6,
+      "toplam": 6,
       "yuzde": 100,
       "simdi": false,
       "maddeler": [
@@ -6203,7 +6300,7 @@
         "sade": "Her şey bitince depo temiz tek kayıtla yeniden başlatılır.",
         "durum": "bitti",
         "havuz": false,
-        "kilometre": "",
+        "kilometre": "v0.1 Özel yetenek reposu",
         "bagimli": [
          "YAY-HER-2",
          "YAY-HER-5"
@@ -6222,7 +6319,7 @@
         "sade": "Bağlayıcı klasör ve ayardaki eski motor adı genel adla değiştirilir.",
         "durum": "bitti",
         "havuz": false,
-        "kilometre": "",
+        "kilometre": "v0.1 Özel yetenek reposu",
         "bagimli": [],
         "simdi": false,
         "biten": 1,
@@ -6238,7 +6335,7 @@
         "sade": "Notlarda kalan başka proje adları genel ada çevrilir, test kasayı da bakar.",
         "durum": "bitti",
         "havuz": false,
-        "kilometre": "",
+        "kilometre": "v0.1 Özel yetenek reposu",
         "bagimli": [],
         "simdi": false,
         "biten": 1,
@@ -6254,7 +6351,39 @@
         "sade": "Kasa denetiminin yasak ad yüzünden kırılması giderilir.",
         "durum": "bitti",
         "havuz": false,
-        "kilometre": "",
+        "kilometre": "v0.1 Özel yetenek reposu",
+        "bagimli": [],
+        "simdi": false,
+        "biten": 1,
+        "toplam": 1,
+        "yuzde": 100,
+        "alt": []
+       },
+       {
+        "kod": "YAY-HER-7",
+        "id": "yay-her-7",
+        "numara": "7",
+        "baslik": "Kalan py -3.12 yerleri: kur.py, commands/yh-yapilanlar.md ve yh-tumyapilanlar.md, yh.py / yh_kanca.py belge satırı, kos paket satırı (yh = …) çok platform başlatıcıya geçer",
+        "sade": "Kalan kurulum ve komut metinleri de Linux ve Mac'te çalışacak başlatıcıya geçer.",
+        "durum": "bitti",
+        "havuz": false,
+        "kilometre": "v0.1 Özel yetenek reposu",
+        "bagimli": [],
+        "simdi": false,
+        "biten": 1,
+        "toplam": 1,
+        "yuzde": 100,
+        "alt": []
+       },
+       {
+        "kod": "YAY-HER-8",
+        "id": "yay-her-8",
+        "numara": "8",
+        "baslik": "Tam test takımı stdin açıkken kur_kullanici statusLine sorusunda (input) bekler; testler input'u kapatmalı",
+        "sade": "Testler kişiye soru sormadan, girdi beklemeden biter.",
+        "durum": "bitti",
+        "havuz": false,
+        "kilometre": "v0.1 Özel yetenek reposu",
         "bagimli": [],
         "simdi": false,
         "biten": 1,
@@ -6263,12 +6392,22 @@
         "alt": []
        }
       ]
+     },
+     {
+      "kod": "YAY-HER",
+      "ad": "Herkese açık sürüm 4 — başka biri yh'yi kurup kendi projesinde yol bulabilsin",
+      "not": "Herkese açık sürüm 4 — başka biri yh'yi kurup kendi projesinde yol bulabilsin.md",
+      "biten": 0,
+      "toplam": 0,
+      "yuzde": 0,
+      "simdi": false,
+      "maddeler": []
      }
     ],
-    "biten": 280,
-    "toplam": 289,
-    "yuzde": 96,
-    "simdi": true
+    "biten": 292,
+    "toplam": 294,
+    "yuzde": 99,
+    "simdi": false
    }
   ]
  }

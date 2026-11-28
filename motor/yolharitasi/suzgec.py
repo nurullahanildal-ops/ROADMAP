@@ -171,6 +171,10 @@ def cevap(ayar: Ayar, kimlik: str, cevap_metni: str, kapsam: str = "madde", konu
         # aynı soru başka maddelerde de bekliyorsa tek cevapla hepsi kapanır (MOT-AG-1d)
         ayni = [x.id for x in h.maddeler.values() if x.kutu == "?" and x.id != m.id and (x.deger("soru") or x.baslik) == soru]
         kapanan: list[str] = []
+        if not _onay_mi(cevap_metni):
+            # bekle / hayır / ret: karar kaydı yazılır, madde [?] kalır, açık engel sorunu kapanmaz (MOT-CEK-12)
+            olay.yaz(ayar.durum_dizini, "cevap", id=m.id, karar=k.id, ret=True)
+            return {"karar": k.id, "madde": m.kod, "kapanan_sorun": [], "ayni_soru": [], "acildi": False}
         for mid in [m.id, *ayni]:
             mm = Harita.yukle(ayar).madde(mid)
             alan_yaz(mm.alan.satirlar, mm, "karar", k.id)
@@ -261,7 +265,7 @@ def onden_yaz(ayar: Ayar, kimlik: str, cevap_metni: str) -> dict[str, Any]:
 
 def _onay_mi(cevap_metni: str) -> bool:
     c = sade(cevap_metni)
-    return not c.startswith(("ret", "hayir", "olmaz"))
+    return not c.startswith(("ret", "hayir", "olmaz", "bekle", "simdilik degil"))
 
 
 def onden_uygula(ayar: Ayar) -> list[str]:

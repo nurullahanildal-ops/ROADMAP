@@ -9,6 +9,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 import kur_kullanici
 
@@ -95,7 +96,12 @@ class KaldirTesti(unittest.TestCase):
         kayit = json.loads((self.cl / kur_kullanici.KAYIT).read_text(encoding="utf-8"))
         kayit["surum"], kayit["bicim"] = "0.0.1", 0
         (self.cl / kur_kullanici.KAYIT).write_text(json.dumps(kayit), encoding="utf-8")
-        kur_kullanici.kur(KOK, self.cl, sor=kur_kullanici._guncelle_sor, py="python3")
+        sorulan: list[str] = []
+        # _guncelle_sor durum satırını kişiye input ile sorar; test stdin beklemesin (YAY-HER-8): "hayır" döner
+        with mock.patch("builtins.input", side_effect=lambda s: sorulan.append(s) or ""):
+            kur_kullanici.kur(KOK, self.cl, sor=kur_kullanici._guncelle_sor, py="python3")
+        self.assertEqual(len(sorulan), 1, "eski dosya sorulmaz, yalnız durum satırı sorulur")
+        self.assertIn("statusLine", sorulan[0])
         self.assertEqual(eski.read_text(encoding="utf-8"), kur_kullanici.beklenen(KOK, "python3")["commands/yh.md"])
         kayit = json.loads((self.cl / kur_kullanici.KAYIT).read_text(encoding="utf-8"))
         self.assertEqual((kayit["surum"], kayit["bicim"]), kur_kullanici.surum_bicim(KOK))

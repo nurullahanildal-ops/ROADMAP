@@ -27,7 +27,8 @@ class KurTesti(unittest.TestCase):
         self.tmp = Path(tempfile.mkdtemp())
         self.ev = self.tmp / "ev"
         self.ev.mkdir()
-        self.env = {**os.environ, "HOME": str(self.ev), "USERPROFILE": str(self.ev)}
+        # PYTHONIOENCODING: çocuk çıktısı utf-8 okunur; yoksa Windows'ta cp1254 basar, stdout None olur (YAY-HER-9)
+        self.env = {**os.environ, "HOME": str(self.ev), "USERPROFILE": str(self.ev), "PYTHONIOENCODING": "utf-8"}
         # kaynak: depo HEAD'inin yerel klonu + çalışan kur.py (commit'lenmemiş olabilir)
         self.kaynak = self.tmp / "kaynak"
         subprocess.run(["git", "clone", "-q", str(KOK), str(self.kaynak)], check=True, capture_output=True)

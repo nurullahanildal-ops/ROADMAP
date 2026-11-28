@@ -1,21 +1,22 @@
-Bekleyen soru: 0
+Bekleyen soru: 4 · ilk: YAY-HER-1m: YAY-HER-1m kişi onayı bekliyor (kapı: kişi (§8)); verilirse maddeye `onay:: kisi` yazılır
 
 # Gece raporu
 
-- Çıkış: DUR sırada hazır madde yok (9 açık yaprak kapı / bekleme arkasında)
-- Biten (3): MOT-KOS-35f, MOT-KOS-36g, MOT-KOS-37f
+- Çıkış: DUR kişi: 4 soru bekliyor · 0 madde atlandı (yh sor bekleyen_sorular)
+- Biten (0): -
 - Kapanmayan: -
-- Kişi için askıya alınan: -
-- Limit .claude · 5 saat %66 (sıfırlanma 04:30) · hafta %83 (sıfırlanma 30.11 03:00)
+- Kişi için askıya alınan: YAY-HER-1m, YAY-HER-8
+- Limit .claude · 5 saat %96 (sıfırlanma 04:30) · hafta %87 (sıfırlanma 30.11 03:00)
 - Limit .claude-ikinci · 5 saat %62 (sıfırlanma 04:30) · hafta %82 (sıfırlanma 30.11 03:00)
-- Ölçüm MOT-KOS-35f: 10 araç çağrısı · 296950 girdi token'ı
-- Ölçüm MOT-KOS-36g: 16 araç çağrısı · 536220 girdi token'ı
-- Ölçüm MOT-KOS-37f: 9 araç çağrısı · 290039 girdi token'ı
 - İlk oturum: sıradaki MOT-HRT-6 · 189241 girdi token'ı
-- Commit: 06a92e1 MOT-KOS-35f
-- Commit: 40f0ced MOT-KOS-36g
-- Commit: 597b6e5 MOT-KOS-37f
 
 ## Sabah: kişiye sorular (tek tur)
 
-Bekleyen soru yok.
+4 soru (3 alan)
+## Herkese açık sürüm
+- YAY-HER-1m: YAY-HER-1m kişi onayı bekliyor (kapı: kişi (§8)); verilirse maddeye `onay:: kisi` yazılır
+## Herkese açık sürüm (3. parça)
+- YAY-HER-7: YAY-HER-7 kişi onayı bekliyor (kapı: kişi kategorisi); verilirse maddeye `onay:: kisi` yazılır
+- YAY-HER-8: YAY-HER-8 kişi onayı bekliyor (kapı: kişi kategorisi); verilirse maddeye `onay:: kisi` yazılır
+## Herkese açık sürüm (4. parça)
+- YAY-HER-1n: YAY-HER-1n kişi onayı bekliyor (kapı: kişi (karar)); verilirse maddeye `onay:: kisi` yazılır

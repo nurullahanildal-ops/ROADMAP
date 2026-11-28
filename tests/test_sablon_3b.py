@@ -1,6 +1,6 @@
 """3B / donanım şablonu (MOT-BAS-15): kurulum klasörden şablon seçer, `src` dalı yazılım kategorisine (UI) düşmez.
 
-İkinci projenin (quest3_kask) biçimi: `src/` altında çoğu Blender / trimesh betiği, birkaç `.scad`; model dosyaları başka
+Örnek 3B projenin biçimi: `src/` altında çoğu Blender / trimesh betiği, birkaç `.scad`; model dosyaları başka
 klasörde. Şablon kuralı (`[ice_kategori]`) yalnız projede tablo yoksa geçer.
 """
 
