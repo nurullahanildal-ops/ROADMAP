@@ -300,8 +300,11 @@ def _ayristirici() -> argparse.ArgumentParser:
     k = alt.add_parser("birlestir", help="gece dalını ana dala birleştir: oneri (dokunmadan sınar) | uygula (MOT-HRT-33c)")
     k.add_argument("eylem", nargs="?", choices=["oneri", "uygula"], default="oneri")
     k.add_argument("--dal", default="", help="birleştirilecek dal (yoksa gece dalı)")
-    k = alt.add_parser("commit", help="commit önerisi: madde başına grup, sahipsiz, gizli engel; salt okuma (MOT-HRT-33a)")
-    k.add_argument("eylem", nargs="?", choices=["oneri"], default="oneri")
+    k = alt.add_parser("commit", help="commit: oneri (salt okuma, MOT-HRT-33a) | uygula (madde başına commit, MOT-HRT-33b)")
+    k.add_argument("eylem", nargs="?", choices=["oneri", "uygula"], default="oneri")
+    k.add_argument(
+        "--sahipsiz", nargs="*", default=None, metavar="YOL", help="uygula: sahipsizleri de commit'le (YOL: yalnız onlar)"
+    )
     k = alt.add_parser("duraklat", help="başlamış maddeyi hemen duraklat: işaret yazar, KOD yoksa canlı madde (MOT-HRT-37a)")
     k.add_argument("id", nargs="?", default="")
     k = alt.add_parser("toplama", help="toplama kalemine kişi kararı: onay | ret KALEM [--soz] (MOT-BAS-35a)")
@@ -536,7 +539,16 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
     elif a.komut == "commit":
         from . import gonder
 
-        print(gonder.metin(gonder.oner(ayar, Harita.yukle(ayar))))
+        if a.eylem == "uygula":
+            sec: bool | list[str] = False if a.sahipsiz is None else (a.sahipsiz or True)
+            u = gonder.uygula(ayar, Harita.yukle(ayar), sec)
+            if u.hata:
+                raise YhHata(gonder.uygula_metni(u))
+            print(gonder.uygula_metni(u))
+        else:
+            if a.sahipsiz is not None:
+                raise YhHata("--sahipsiz yalnız `yh commit uygula` ile")
+            print(gonder.metin(gonder.oner(ayar, Harita.yukle(ayar))))
     elif a.komut == "birlestir":
         from . import birlestir
 

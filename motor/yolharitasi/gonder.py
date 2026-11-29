@@ -3,6 +3,10 @@
 Commit'lenmemiş yollar maddelere `dosyalar::` ile bağlanır; her madde bir grup, iletisi oto commit ile aynı biçimde.
 Hiçbir maddeye bağlanmayan yollar "sahipsiz" gruptur (yalnız kişi derse commit'lenir, 33b). Gizli dosya (ad ya da içerik
 gizlilik denetimine takılan) hiçbir gruba girmez; engel olarak nedeniyle listelenir. Harita kasasındaki notlar ayrı grup.
+
+MOT-HRT-33b: `uygula` öneriyi yeniden kurar ve her grubu kendi commit'i yapar (`add -A` + `commit --only`: kişinin başka
+indeks girdisine dokunmaz; ad değişiminde eski yolun silinişi aynı commit'e girer). Sahipsizler yalnız kişi `--sahipsiz`
+derse commit'lenir. Koşu sürerken ya da yarım birleştirmede kapalı. Push yok.
 """
 
 from __future__ import annotations
@@ -145,4 +149,149 @@ def metin(o: Oneri) -> str:
         s += [f"    {y} ({n})" for y, n in o.gizli[:8]]
     n = sum(len(g.yollar) for g in o.gruplar) + (len(o.kasa.yollar) if o.kasa else 0)
     s.append(f"Toplam {len(o.gruplar) + (1 if o.kasa else 0)} commit, {n} dosya. Uygula: yh commit uygula")
+    return "\n".join(s)
+
+
+# --- MOT-HRT-33b: uygula ---------------------------------------------------------------------------------------------
+
+SAHIPSIZ_MESAJ = "yh: sahipsiz dosyalar (kişi onayıyla)\n\nHiçbir işe bağlı olmayan dosyalar, kişi istediği için kaydedildi.\n\n"
+SAHIPSIZ_MESAJ += "Co-Authored-By: Claude <noreply@anthropic.com>\n"
+
+
+@dataclass
+class Uygulama:
+    yapilan: list[tuple[str, str, int]] = field(default_factory=list)  # (ad, kısa sha, dosya sayısı)
+    hata: list[tuple[str, str]] = field(default_factory=list)  # (ad, neden)
+    sahipsiz_kalan: list[str] = field(default_factory=list)
+    gizli: list[tuple[str, str]] = field(default_factory=list)
+
+
+def _g(ayar: Ayar, *a: str, girdi: str | None = None) -> tuple[int, str]:
+    """Git çağrısı; yollar `--literal-pathspecs` ile birebir (köşeli ayraç, yıldız desen sayılmaz)."""
+    import subprocess
+
+    try:
+        r = subprocess.run(
+            ["git", "--literal-pathspecs", "-c", "core.quotepath=off", *a],
+            cwd=ayar.kok,
+            input=girdi,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            timeout=120,
+        )
+    except (OSError, subprocess.SubprocessError) as e:
+        return 1, str(e)
+    return r.returncode, (r.stdout if r.returncode == 0 else (r.stderr or r.stdout)).strip()
+
+
+def _ad_degisimleri(ayar: Ayar) -> dict[str, str]:
+    """İndekste ad değişimi: yeni yol -> eski yol. Eski yolun silinişi yeni yolla aynı commit'e girer."""
+    rc, c = _g(ayar, "diff", "--cached", "--name-status", "-z", "-M", "--relative")
+    if rc != 0 or not c:
+        return {}
+    p = c.split("\0")
+    sonuc: dict[str, str] = {}
+    i = 0
+    while i < len(p) and p[i]:
+        tur = p[i][:1]
+        if tur in ("R", "C"):  # `R100\0eski\0yeni`
+            if tur == "R" and i + 2 < len(p):
+                sonuc[p[i + 2]] = p[i + 1]
+            i += 3
+        else:  # `M\0yol`
+            i += 2
+    return sonuc
+
+
+def _kapali_neden(ayar: Ayar) -> str:
+    import shutil
+
+    from . import kos
+
+    if shutil.which("git") is None:
+        return "git bulunamadı"
+    if _g(ayar, "rev-parse", "--is-inside-work-tree")[0] != 0:
+        return "bu klasör git deposu değil"
+    if z := kos.baska_zincir(ayar):
+        return f"koşu sürüyor, bitince dene ({z})"
+    rc, gd = _g(ayar, "rev-parse", "--git-path", "MERGE_HEAD")
+    if rc == 0 and (ayar.kok / gd).exists():
+        return "yarım kalmış bir birleştirme var: önce onu bitir ya da `git merge --abort`"
+    return ""
+
+
+def _commit(ayar: Ayar, yollar: list[str], mesaj: str, eski: dict[str, str]) -> tuple[str, str]:
+    """Yalnız bu yollar tek commit (`add -A` + `commit --only`); başka indeks girdisine dokunmaz. (kısa sha, hata)."""
+    tum = sorted(set(yollar) | {eski[y] for y in yollar if y in eski})  # eski yol indekste zaten silinmiş: add'e girmez
+    on = ("--pathspec-from-file=-", "--pathspec-file-nul")
+    rc, e = _g(ayar, "add", "-A", *on, girdi="\0".join(sorted(set(yollar))) + "\0")
+    if rc == 0:
+        rc, e = _g(ayar, "commit", "--no-edit", "-q", "-m", mesaj, "--only", *on, girdi="\0".join(tum) + "\0")
+    if rc != 0:
+        return "", e[:300] or "git commit başarısız"
+    return _g(ayar, "rev-parse", "--short", "HEAD")[1], ""
+
+
+def uygula(ayar: Ayar, h: Harita, sahipsiz: bool | list[str] = False) -> Uygulama:
+    """Kişinin onayıyla öneriyi uygular: her madde grubu kendi commit'i, harita notları ayrı commit. Sahipsiz yollar
+    yalnız `sahipsiz` True (hepsi) ya da yol listesi (yalnız bunlar) verilirse tek commit olur. Gizli dosya hiç girmez.
+    Push yok. Kapalı neden varsa hiçbir şey yazılmaz (YhHata)."""
+    from . import olay
+    from .hata import YhHata
+
+    if neden := _kapali_neden(ayar):
+        raise YhHata(f"Commit kapalı: {neden}")
+    o = oner(ayar, h)
+    secilen: list[str] = []
+    if sahipsiz is True:
+        secilen = list(o.sahipsiz)
+    elif isinstance(sahipsiz, list) and sahipsiz:
+        istenen = [y.replace("\\", "/").removeprefix("./") for y in sahipsiz]
+        disari = [y for y in istenen if y not in o.sahipsiz]
+        if disari:
+            raise YhHata(
+                "Commit yapılmadı: şu yollar sahipsiz listesinde yok (bir işe bağlı, gizli ya da değişmemiş): "
+                + ", ".join(disari[:8])
+            )
+        secilen = sorted(set(istenen))
+    u = Uygulama(sahipsiz_kalan=[y for y in o.sahipsiz if y not in secilen], gizli=list(o.gizli))
+    if o.gizli:
+        olay.yaz(ayar.durum_dizini, "commit_gizli", dosya=[y for y, _ in o.gizli][:10])
+    eski = _ad_degisimleri(ayar)
+    isler: list[tuple[str, list[str], str]] = [(g.kod, g.yollar, g.mesaj) for g in o.gruplar]
+    if o.kasa:
+        isler.append(("harita notları", o.kasa.yollar, o.kasa.mesaj))
+    if secilen:
+        isler.append(("sahipsiz", secilen, SAHIPSIZ_MESAJ))
+    for ad, yollar, mesaj in isler:
+        temiz = [y for y in yollar if not koruma.gizli_mi(y)]
+        if not temiz:
+            continue
+        sha, hata = _commit(ayar, temiz, mesaj, eski)
+        if hata:
+            u.hata.append((ad, hata))
+            olay.yaz(ayar.durum_dizini, "kisi_commit_hata", ad=ad, hata=hata)
+        else:
+            u.yapilan.append((ad, sha, len(temiz)))
+            olay.yaz(ayar.durum_dizini, "kisi_commit", ad=ad, sha=sha, dosya=len(temiz))
+    return u
+
+
+def uygula_metni(u: Uygulama) -> str:
+    if not (u.yapilan or u.hata or u.sahipsiz_kalan or u.gizli):
+        return "Commit'lenecek bir şey yok: değişiklik görünmüyor."
+    s = [f"Commit edildi: {len(u.yapilan)} commit." if u.yapilan else "Hiçbir commit atılmadı."]
+    s += [f"- {ad}: {sha}, {n} dosya" for ad, sha, n in u.yapilan]
+    if u.hata:
+        s.append(f"YAPILAMADI: {len(u.hata)} grup")
+        s += [f"- {ad}: {neden}" for ad, neden in u.hata]
+    if u.sahipsiz_kalan:
+        s.append(f"Sahipsiz {len(u.sahipsiz_kalan)} dosya commit'lenmedi (hiçbir işe bağlı değil):")
+        s += _liste(u.sahipsiz_kalan)
+        s.append("  Bunları da kaydetmek için: yh commit uygula --sahipsiz  (yalnız bazıları: --sahipsiz YOL …)")
+    if u.gizli:
+        s.append(f"Gizli {len(u.gizli)} dosya commit'e girmedi: " + ", ".join(y for y, _ in u.gizli[:8]))
+    s.append("Push yapılmadı.")
     return "\n".join(s)

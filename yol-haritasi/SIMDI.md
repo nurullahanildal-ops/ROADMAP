@@ -1,7 +1,7 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %84 (390 / 462 yaprak) · güncellendi 2026-11-29T15:44:44+03:00
+yol-haritasi · %84 (391 / 462 yaprak) · güncellendi 2026-11-29T15:54:50+03:00
 
 ▶ **[[Herkese açık sürüm — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-1m|YAY-HER-1m]]** Tarayıcıyla paylaşım: harita bitince Claude, Claude in Chrome ile GitHub'da yetenek reposunu açar; About, topics, README docs/YAYIN-METNI.md'den; şimdilik bekler (kişi izni 2026-11-26, başlarken son kez söylenir) · sırada
   Yayın › Herkese açık sürüm › 1 › 1m
@@ -9,15 +9,15 @@ yol-haritasi · %84 (390 / 462 yaprak) · güncellendi 2026-11-29T15:44:44+03:00
 ## Sırada
 
 1. [[Herkese açık sürüm — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-1m|YAY-HER-1m]] Tarayıcıyla paylaşım: harita bitince Claude, Claude in Chrome ile GitHub'da yetenek reposunu açar; About, topics, README docs/YAYIN-METNI.md'den; şimdilik bekler (kişi izni 2026-11-26, başlarken son kez söylenir)
-2. [[Harita 9 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-33b|MOT-HRT-33b]] Commit uygula: madde başına commit, sahipsiz dosya yalnız kişi derse
-3. [[Harita 9 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-33d|MOT-HRT-33d]] Push: uzak depo ve önde commit sayısı; birleşmemiş gece dalında kapalı; force yok
-4. [[Harita 9 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-33e|MOT-HRT-33e]] Özel depo aç: gh ile gizli depo ve uzak bağlantı; gh yoksa Türkçe adımlar
-5. [[Plan yürütücü 9 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-47|MOT-KOS-47]] yh sorunlar --ozet: tür ve sınıf dağılımı, açık kalma süresi, yanlış alarm ve dersli kapanış oranı; panelde şerit
-6. [[Harita 9 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-19b-3|MOT-HRT-19b-3]] Okuyucu Geri / İleri: gezinti geçmişi, düğmeler, uçlarda kapalı (test)
-7. [[Harita 9 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-35a|MOT-HRT-35a]] Tasarım belgesi onay ve koşu bölümleri ile koşu başvurusu notu
-8. [[Başlangıç hattı 5 — Fikirden soy ağacına kadar planı sırayla sorarak kurmak#^mot-bas-28|MOT-BAS-28]] Sapma: yarim mimari / backend / yapi düz çalışınca zincire yazılmıyor, bitiş kartı 'Eksik' diyor; skill komutları kayıt yazmıyor (quest3_kask denemesi)
-9. [[Başlangıç hattı 5 — Fikirden soy ağacına kadar planı sırayla sorarak kurmak#^mot-bas-29|MOT-BAS-29]] Sapma: ağaç adımı aynı başlıklı kardeş maddeler üretiyor; sorgu taraması 17 yinelenen, 5 soruyu onay turuna yığıyor (quest3_kask denemesi)
-10. [[Başlangıç hattı 5 — Fikirden soy ağacına kadar planı sırayla sorarak kurmak#^mot-bas-30a|MOT-BAS-30a]] Dal aracı geçici depoda deney: etkileşimsiz kullanım, uzak depo yokken davranış, birleştirme ve geri alma
+2. [[Harita 9 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-33d|MOT-HRT-33d]] Push: uzak depo ve önde commit sayısı; birleşmemiş gece dalında kapalı; force yok
+3. [[Harita 9 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-33e|MOT-HRT-33e]] Özel depo aç: gh ile gizli depo ve uzak bağlantı; gh yoksa Türkçe adımlar
+4. [[Plan yürütücü 9 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-47|MOT-KOS-47]] yh sorunlar --ozet: tür ve sınıf dağılımı, açık kalma süresi, yanlış alarm ve dersli kapanış oranı; panelde şerit
+5. [[Harita 9 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-19b-3|MOT-HRT-19b-3]] Okuyucu Geri / İleri: gezinti geçmişi, düğmeler, uçlarda kapalı (test)
+6. [[Harita 9 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-35a|MOT-HRT-35a]] Tasarım belgesi onay ve koşu bölümleri ile koşu başvurusu notu
+7. [[Başlangıç hattı 5 — Fikirden soy ağacına kadar planı sırayla sorarak kurmak#^mot-bas-28|MOT-BAS-28]] Sapma: yarim mimari / backend / yapi düz çalışınca zincire yazılmıyor, bitiş kartı 'Eksik' diyor; skill komutları kayıt yazmıyor (quest3_kask denemesi)
+8. [[Başlangıç hattı 5 — Fikirden soy ağacına kadar planı sırayla sorarak kurmak#^mot-bas-29|MOT-BAS-29]] Sapma: ağaç adımı aynı başlıklı kardeş maddeler üretiyor; sorgu taraması 17 yinelenen, 5 soruyu onay turuna yığıyor (quest3_kask denemesi)
+9. [[Başlangıç hattı 5 — Fikirden soy ağacına kadar planı sırayla sorarak kurmak#^mot-bas-30a|MOT-BAS-30a]] Dal aracı geçici depoda deney: etkileşimsiz kullanım, uzak depo yokken davranış, birleştirme ve geri alma
+10. [[Başlangıç hattı 6 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-30b|MOT-BAS-30b]] Araç denetimi: dal aracı, uvx, npx var mı; yoksa Türkçe kurulum adımı, kurmaz sorar
 
 ## Engelli
 
@@ -27,4 +27,4 @@ yol-haritasi · %84 (390 / 462 yaprak) · güncellendi 2026-11-29T15:44:44+03:00
 
 - [[S-0040 yh kos 2 deneme kapanmadı]] (engel)
 
-Biten / iptal yaprak: 396
+Biten / iptal yaprak: 397

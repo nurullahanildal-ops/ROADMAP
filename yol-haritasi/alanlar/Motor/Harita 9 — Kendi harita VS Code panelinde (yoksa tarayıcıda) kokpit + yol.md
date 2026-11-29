@@ -81,10 +81,11 @@ kod: MOT-HRT
     - sade:: Neyin hangi işle kaydedileceği önce gösterilir; gizli dosya listeye girmez.
     - efor:: sonnet-medium
     - kanit:: test 4/4 yeni test_gonder (madde grubu + iletisi, sahipsiz, gizli ad ve içerik engeli, salt okuma depo değişmez, kasa ayrı grup, boş, komut çıktısı); tam takım 1124 koşuldu, 2 hata önceden var (test_bekci, test_kasa_temiz); ruff + mypy temiz; dosya: motor/yolharitasi/gonder.py, motor/yolharitasi/koruma.py, motor/yolharitasi/cli.py, tests/test_gonder.py
-  - [ ] **33b** Commit uygula: madde başına commit, sahipsiz dosya yalnız kişi derse [id:: mot-hrt-33b] ^mot-hrt-33b
+  - [x] **33b** Commit uygula: madde başına commit, sahipsiz dosya yalnız kişi derse [id:: mot-hrt-33b] ^mot-hrt-33b
     - kaynak:: [[F-0026 Kokpitte Commit et, Ana dala birleştir, Push et]]
     - sade:: Onaylanınca her iş kendi kaydı olur; hiçbir işe ait olmayan dosya sorulur.
     - efor:: opus-high
+    - kanit:: test 15/15 test_gonder (7 yeni UygulaTesti: madde başına commit + harita notları ayrı, köşeli ayraçlı yol birebir, sahipsiz yalnız --sahipsiz / --sahipsiz YOL, gizli hiç girmez, sahipsiz dışı yol reddi yazmaz, kişinin indeks girdisi yerinde + ad değişimi tek commit, koşu sürerken kapalı, git hatası raporlanır diğerleri sürer); tam takım 1135 koşuldu, 2 hata önceden var (test_bekci, test_kasa_temiz); ruff + mypy temiz; dosya: motor/yolharitasi/gonder.py, motor/yolharitasi/cli.py, tests/test_gonder.py
   - [x] **33c** Birleştir: çakışmayı dokunmadan sına, arşiv etiketi, ana dala birleştir; çakışmada geri al ve anlat [id:: mot-hrt-33c] ^mot-hrt-33c
     - kaynak:: [[F-0026 Kokpitte Commit et, Ana dala birleştir, Push et]]
     - sade:: Gece dalı ana dala katılır; çakışma olursa hiçbir şey bozulmadan geri alınır.
