@@ -85,9 +85,10 @@ efor: opus-high
   - kaynak:: K-0156
   - sade:: Kurulumdan hemen sonra adımlar düğüm sormadan çalışır.
   - kanit:: test: tests/test_yarim_kurulum_dugumu.py 4/4 geçti (taban --tur --uygula --dugum'suz, kurulum tek kök düğüm)
-- [ ] **48** yh-kur belgesindeki yarım hat adımları motorun gerçek zinciriyle birebir; belge ile eylem listesi eşleşmesini test denetler [id:: mot-bas-48] [dependsOn:: mot-bas-46] ^mot-bas-48
+- [x] **48** yh-kur belgesindeki yarım hat adımları motorun gerçek zinciriyle birebir; belge ile eylem listesi eşleşmesini test denetler [id:: mot-bas-48] [dependsOn:: mot-bas-46] ^mot-bas-48
   - kabul:: belge adımları = motor zinciri (test)
   - efor:: sonnet-medium
   - oncelik:: P1
   - kaynak:: K-0157
   - sade:: Kurulum belgesi gerçek adımları eksiksiz anlatır.
+  - kanit:: test: tests/test_yarim_sira.py 6/6 (yeni: test_yh_kur_komutlari, test_sira_komutlari_gercek_komut), tests.test_yarim_hepsi+test_yarim_sira 13/13; ruff temiz; tam takım 2 dk zaman aşımı, koşmadı

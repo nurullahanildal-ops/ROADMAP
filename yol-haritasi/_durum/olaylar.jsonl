@@ -4014,3 +4014,9 @@
 {"zaman": "2026-11-29T19:52:05+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261129-195205", "sha": "30578e72fd", "neden": "MOT-BAS-47 öncesi"}
 {"zaman": "2026-11-29T19:52:31+03:00", "olay": "bitti", "id": "mot-bas-47", "kanit": "test: tests/test_yarim_kurulum_dugumu.py 4/4 geçti (taban --tur --uygula --dugum'suz, kurulum tek kök düğüm)", "tur": ["test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
 {"zaman": "2026-11-29T19:52:36+03:00", "olay": "kos_kaydet", "id": "mot-bas-47", "sonuc": "tamam", "ozet": "durum: bitti · Kurulumdan sonra adımlar düğüm numarası sormadan çalışıyor; kurulum ilk adımı kendisi açıyor, bunu yeni bir deneme gösteriyor.", "arac": 9, "token": 265854}
+{"zaman": "2026-11-29T19:52:36+03:00", "olay": "kos_commit", "id": "mot-bas-47", "sha": "42d151e", "dosya": 9, "onek": "yh kos"}
+{"zaman": "2026-11-29T19:52:36+03:00", "olay": "kos_sur_tur", "id": "mot-bas-47", "sonuc": "TAMAM"}
+{"zaman": "2026-11-29T19:52:38+03:00", "olay": "basla", "id": "mot-bas-48", "zorla": null, "oturum": null}
+{"zaman": "2026-11-29T19:52:38+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261129-195238", "sha": "5b02eed261", "neden": "MOT-BAS-48 öncesi"}
+{"zaman": "2026-11-29T19:55:42+03:00", "olay": "bitti", "id": "mot-bas-48", "kanit": "test: tests/test_yarim_sira.py 6/6 (yeni: test_yh_kur_komutlari, test_sira_komutlari_gercek_komut), tests.test_yarim_hepsi+test_yarim_sira 13/13; ruff temiz; tam takım 2 dk zaman aşımı, koşmadı", "tur": ["test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-29T19:55:47+03:00", "olay": "kos_kaydet", "id": "mot-bas-48", "sonuc": "tamam", "ozet": "Tam test takımı 2 dakikalık zaman aşımına takıldı, bitirmedi. Yalnız ilgili iki test dosyası (13 test) ve ruff koştu. Mypy çalıştırmadım.", "arac": 19, "token": 520643}

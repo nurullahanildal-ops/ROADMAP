@@ -4,7 +4,7 @@ import re
 import unittest
 from pathlib import Path
 
-from yolharitasi import yarim
+from yolharitasi import cli, yarim, yarim_hepsi
 
 KOK = Path(__file__).resolve().parent.parent
 KOD = re.compile(r"MOT-(?:BAS|SRG)-\d+[a-z]?")
@@ -24,6 +24,21 @@ class YarimSiraTest(unittest.TestCase):
         s = (KOK / "skills/yh-kur/SKILL.md").read_text(encoding="utf-8")
         blok = s[s.index("1. **Keşif**") :]
         self.assertEqual(_kodlar(blok), [k for k, _, _ in yarim.SIRA])
+
+    def test_yh_kur_komutlari(self) -> None:
+        """Belgedeki her adımın komutu motordaki komutla aynı ve sırası aynı (MOT-BAS-48)."""
+        s = (KOK / "skills/yh-kur/SKILL.md").read_text(encoding="utf-8")
+        blok = s[s.index("1. **Keşif**") :]
+        belge = re.findall(r"^\s*\d+\. \*\*[^*]+\*\* `([^`]+)`", blok, re.M)
+        self.assertEqual(belge, [komut for _, komut, _ in yarim.SIRA])
+
+    def test_sira_komutlari_gercek_komut(self) -> None:
+        """Motorun koşacağı her adım gerçek ayrıştırıcıdan geçer: belgedeki komut çalışmayan komut olamaz."""
+        ayristirici = cli._ayristirici()
+        for _, komut, ad in yarim.SIRA:
+            with self.subTest(adim=ad):
+                a = ayristirici.parse_args(yarim_hepsi.argv(komut, "X-1", "C:/p"))
+                self.assertTrue(a.komut)
 
     def test_hat_md_sirasi(self) -> None:
         s = (KOK / "skills/yh/reference/hat.md").read_text(encoding="utf-8")
