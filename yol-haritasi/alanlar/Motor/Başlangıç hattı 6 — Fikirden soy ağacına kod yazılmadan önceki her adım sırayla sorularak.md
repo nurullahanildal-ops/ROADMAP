@@ -68,10 +68,11 @@ efor: opus-high
   - kaynak:: [[F-0027 Dağınık projeyi kayıpsız toplama dal, dağılmış kod, ölü kod]]
   - sade:: Onaylanan toplama adım adım yapılır, her adımdan sonra testler koşar.
   - efor:: sonnet-medium
-  - [ ] **34a** Onaylı kalemler sırayla, her adımdan sonra taban testleri; kırmızıda adım geri alınır, sorun açılır [id:: mot-bas-34a] ^mot-bas-34a
+  - [x] **34a** Onaylı kalemler sırayla, her adımdan sonra taban testleri; kırmızıda adım geri alınır, sorun açılır [id:: mot-bas-34a] ^mot-bas-34a
     - kaynak:: [[F-0027 Dağınık projeyi kayıpsız toplama dal, dağılmış kod, ölü kod]]
     - sade:: Bir adım testi bozarsa o adım geri alınır ve sorun kaydedilir.
     - efor:: opus-high
+    - kanit:: test 8/8 tests/test_toplama_uygula.py (dağınık depo: commit'siz iş dala, stash izlenmeyen dahil dala, dal birleşir yeşil, testi kıran birleştirme geri + sorun, birleşmiş dal silinir, yedek klasör dosyası özgün yere + klasör arşive; commit'siz taşıma kırmızıda index ve izlenmeyen eski hâl; yedek klasör kırmızıda geri; çatışma iptal + sorun; dene/onay/düğüm kapısı; ikinci koşu yinelemez); tam takım 1247 test, 2 hata önceden var (test_bekci, test_kasa_temiz: K-0124 dosya adı); ruff temiz; mypy 91 dosya temiz; dosya: motor/yolharitasi/toplama_uygula.py; komut yh toplama-uygula
   - [ ] **34b** Ölü kod silme grup başına tek commit, mesajda geri alma yolu; testler yeşilse [id:: mot-bas-34b] ^mot-bas-34b
     - kaynak:: [[F-0027 Dağınık projeyi kayıpsız toplama dal, dağılmış kod, ölü kod]]
     - sade:: Ölü kod silinir ama her silme tek komutla geri alınabilir.

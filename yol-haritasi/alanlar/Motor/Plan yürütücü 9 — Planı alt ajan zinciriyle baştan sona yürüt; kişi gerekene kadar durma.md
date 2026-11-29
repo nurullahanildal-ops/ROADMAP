@@ -41,11 +41,12 @@ kod: MOT-KOS
   - kisi:: karar
   - sade:: Kurtarma yedekleri iş bitince kişinin onayıyla temizlenir.
   - onay:: kişi 2026-11-28 panelden: onay
-  - soru:: stash@{0} (yarim.py, zincir.py, suzgec.py, sira.py kodu içeriyor) ve 4 yedek ref hâlâ duruyor; Başlangıç hattı 28 ve 29 açık, kod HEAD'e taşınmadı. Silinsin mi?
-  - secenek:: Kalsın: 28/29 bitene kadar dokunma
-  - secenek:: Sil: stash ve refs/yh-kurtarma kalkar, kod kaybolabilir
-  - oneri:: Kalsın: 28/29 bitene kadar dokunma
-  - karar:: K-0150
+  - soru:: MOT-BAS-28/29 kodu (yarim, suzgec, zincir, onaytur, sira ve testleri) şimdiki ağaçta var; stash@{0} ve 4 yedek ref (kayip-1943, kayip-2224, oncesi, sonuc) artık gereksiz görünüyor. Silinsin mi?
+  - karar:: K-0153
+  - secenek:: Kalsın, elle bakarım
+  - secenek:: Hepsini sil (stash + refs/yh-kurtarma)
+  - secenek:: Yalnız stash silinsin, refler kalsın
+  - oneri:: Kalsın, elle bakarım
 - [x] **50d** Önceki iz: işçi maddeyi almadan motor ucuzca bakar (eski bitti olayı, commit mesajında kod, kodda kod adı); iz varsa paket önce doğrula der, yeniden yazdırmaz [id:: mot-kos-50d] ^mot-kos-50d
   - ust:: mot-kos-50
   - kabul:: izli maddede paket Önceki iz satırı ve doğrula-önce talimatı taşır, izsizde taşımaz; ek okuma yok, motor git ve olay günlüğünden bulur (test)

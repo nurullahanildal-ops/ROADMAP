@@ -173,20 +173,6 @@
     {
       "gecis": "D",
       "onem": "DÜŞÜK",
-      "ozet": "MOT-BAS-28 amaca bağlanmıyor (kaynak:: yok)",
-      "kanit": "yol-haritasi/alanlar/Motor/Başlangıç hattı 5 — Fikirden soy ağacına kadar planı sırayla sorarak kurmak.md:54",
-      "mercek": "motor"
-    },
-    {
-      "gecis": "D",
-      "onem": "DÜŞÜK",
-      "ozet": "MOT-BAS-29 amaca bağlanmıyor (kaynak:: yok)",
-      "kanit": "yol-haritasi/alanlar/Motor/Başlangıç hattı 5 — Fikirden soy ağacına kadar planı sırayla sorarak kurmak.md:59",
-      "mercek": "motor"
-    },
-    {
-      "gecis": "D",
-      "onem": "DÜŞÜK",
       "ozet": "MOT-HRT-25 amaca bağlanmıyor (kaynak:: yok)",
       "kanit": "yol-haritasi/alanlar/Motor/Harita 8 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol.md:44",
       "mercek": "motor"
@@ -201,6 +187,20 @@
     {
       "gecis": "D",
       "onem": "DÜŞÜK",
+      "ozet": "MOT-KOS-54 amaca bağlanmıyor (kaynak:: yok)",
+      "kanit": "yol-haritasi/alanlar/Motor/Plan yürütücü 10 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma.md:13",
+      "mercek": "motor"
+    },
+    {
+      "gecis": "D",
+      "onem": "DÜŞÜK",
+      "ozet": "MOT-KOS-55 amaca bağlanmıyor (kaynak:: yok)",
+      "kanit": "yol-haritasi/alanlar/Motor/Plan yürütücü 10 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma.md:17",
+      "mercek": "motor"
+    },
+    {
+      "gecis": "D",
+      "onem": "DÜŞÜK",
       "ozet": "MOT-KOS-40 amaca bağlanmıyor (kaynak:: yok)",
       "kanit": "yol-haritasi/alanlar/Motor/Plan yürütücü 8 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma.md:21",
       "mercek": "motor"
@@ -208,29 +208,8 @@
     {
       "gecis": "D",
       "onem": "DÜŞÜK",
-      "ozet": "MOT-KOS-47 amaca bağlanmıyor (kaynak:: yok)",
-      "kanit": "yol-haritasi/alanlar/Motor/Plan yürütücü 9 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma.md:15",
-      "mercek": "motor"
-    },
-    {
-      "gecis": "D",
-      "onem": "DÜŞÜK",
-      "ozet": "MOT-KOS-50a amaca bağlanmıyor (kaynak:: yok)",
-      "kanit": "yol-haritasi/alanlar/Motor/Plan yürütücü 9 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma.md:21",
-      "mercek": "motor"
-    },
-    {
-      "gecis": "D",
-      "onem": "DÜŞÜK",
       "ozet": "MOT-KOS-50c amaca bağlanmıyor (kaynak:: yok)",
-      "kanit": "yol-haritasi/alanlar/Motor/Plan yürütücü 9 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma.md:34",
-      "mercek": "motor"
-    },
-    {
-      "gecis": "D",
-      "onem": "DÜŞÜK",
-      "ozet": "MOT-KOS-51 amaca bağlanmıyor (kaynak:: yok)",
-      "kanit": "yol-haritasi/alanlar/Motor/Plan yürütücü — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma.md:92",
+      "kanit": "yol-haritasi/alanlar/Motor/Plan yürütücü 9 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma.md:37",
       "mercek": "motor"
     },
     {
@@ -246,17 +225,52 @@
       "ozet": "MOT-SRG-3 amaca bağlanmıyor (kaynak:: yok)",
       "kanit": "yol-haritasi/alanlar/Motor/Sorgu — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor.md:51",
       "mercek": "motor"
+    },
+    {
+      "mercek": "on-olum",
+      "onem": "KRİTİK",
+      "ozet": "Amacın yarısı yarım projede kaybolan kişiye yol göstermek, ama yarım proje hattını baştan sona tek komutla süren bir akış yok. Kişi `yh yarim` için eylemleri tek tek seçmek zorunda. Kos sürücüsü de bu hattı sürmüyor. 6 ay sonra battıysa en olası sebep bu: temel kullanım senaryosu elle zincirleme gerektiriyor, gece koşusu da ona hizmet etmiyor.",
+      "kanit": "motor/yolharitasi/cli.py:110",
+      "oneri": "`yh yarim` için tüm adımları sırayla çalıştıran bir seçenek ekle (örn. --hepsi). Adım sırası belgedeki zincirle aynı olsun. Kos sürücüsüne bu hattı bir madde türü olarak bağla. Önce tek bir gerçek yarım projede elle sür ve nerede takıldığını yaz."
+    },
+    {
+      "mercek": "varsayim",
+      "onem": "YÜKSEK",
+      "ozet": "MOT-BAS-2i 'gerçek ikinci projede baştan sona dener' diyor. Kanıt ise sahte STATE kullanan yapay bir test ve zincirin yalnız amac/agac/bosluk/sira kısmını kapsıyor. Taban, ayıklama, mimari, backend, yapı ve bulgular denenmemiş. Belge, var olmayan bir doğrulamayı varmış gibi gösteriyor.",
+      "kanit": "tests/test_yarim_uctan_uca.py:20",
+      "oneri": "En ucuz test şu: zinciri gerçek bir yarım projede baştan sona bir kez koştur ve çıktıyı kanıt olarak sakla. O zamana kadar maddenin metnini 'yapay testte kısmi zincir' diye düzelt. Testi, zincirin tüm adımlarını kapsayacak şekilde genişlet."
+    },
+    {
+      "mercek": "amac",
+      "onem": "YÜKSEK",
+      "ozet": "Token tasarrufu açıkça amaç olarak yazılı, ama hiçbir yerde ölçülmüyor. K-0071, 'Obsidian gerekli değil, bilgiyi motor çekiyor' öncülüne dayanıyor. Bu öncül ne denenmiş ne ölçülmüş. Ölçülmeyen bir amaç üzerine arayüz kararları veriliyor.",
+      "kanit": "yol-haritasi/kararlar/K-0071 Obsidian token tasarrufu için gerekli değil (bilgiyi motor çekiyor).md:1",
+      "oneri": "En ucuz test şu: büyük bir yarım projede aynı soruyu ('nerede kaldık / sıradaki iş') hem motorsuz hem motorla sor. Okunan token sayısını karşılaştır ve sonucu karara ekle. Ölçüm olmadan K-0071'i 'doğrulanmamış' diye işaretle."
+    },
+    {
+      "mercek": "varsayim",
+      "onem": "YÜKSEK",
+      "ozet": "yh-kur skill'i yarım hattı eksik anlatıyor. agac, amac --sor, mimari/backend/yapi ve bulgular adımları yok. 6. adım 'ağaç ve denetimden sonra' diyerek anlatılmayan adımlara gönderme yapıyor. Belge, kişiye ve ajana tam bir zincir varmış gibi görünüyor.",
+      "kanit": "skills/yh-kur/SKILL.md:33",
+      "oneri": "SKILL.md'deki adım listesini motorun gerçek zinciriyle birebir eşle. Belgedeki adımların CLI eylemleriyle aynı olduğunu bir testle denetle."
+    },
+    {
+      "mercek": "varsayim",
+      "onem": "YÜKSEK",
+      "ozet": "Taban, boşluk, ayıklama, sıra, backend, yapı ve bulgular adımları `--dugum <ID>` istiyor. Kurulum bu düğümü açmıyor, hangi maddenin düğüm olacağını da belge söylemiyor. 'Kurulumdan sonra adımlar çalışır' varsayımı doğrulanmamış. Kişi ilk adımda takılır. Bu, K-0006'daki 'yarım projede eksik dalları sorar' kararının da uygulanamaması demek.",
+      "kanit": "skills/yh-kur/SKILL.md:24",
+      "oneri": "Kurulum varsayılan bir kök düğüm açsın ve ID'sini yazsın, ya da --dugum verilmediğinde kök düğüm kullanılsın. En ucuz test: temiz bir dizinde yalnız belgeyi izleyerek kurulum yap ve taban adımını çalıştır."
     }
   ],
   "motor": {
-    "zaman": "2026-11-29T02:26:32+03:00",
-    "toplam": 14,
+    "zaman": "2026-11-29T19:01:38+03:00",
+    "toplam": 11,
     "tasan": 0,
     "sayim": {
       "A": 0,
       "B": 0,
       "C": 0,
-      "D": 11,
+      "D": 8,
       "E": 0,
       "F": 0,
       "G": 0,
@@ -265,7 +279,7 @@
     }
   },
   "taban": {
-    "bitmis": 355,
+    "bitmis": 408,
     "kilometre": [
       "v0.1 Özel yetenek reposu"
     ]

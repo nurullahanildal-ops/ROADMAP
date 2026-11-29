@@ -71,12 +71,12 @@ efor: opus-high
     - kaynak:: [[F-0027 Dağınık projeyi kayıpsız toplama dal, dağılmış kod, ölü kod]]
     - sade:: Dal aracı denenir; sorusuz çalışıp çalışmadığı ve geri alma kanıtlanır.
     - efor:: opus-high
-    - soru:: Dal aracı git-town bu makinede kurulu değil; deney için kurulsun mu? Kurulum ağdan indirme ister (ör. winget install git-town.git-town); onaylıyor musun?
-    - secenek:: git-town'ı kur (winget), deney sürsün
+    - soru:: git-town onaylandı (K-0151) ama otomatik kurulum izin denetimine takıldı, iki deneme boşa gitti. Nasıl sürelim?
+    - karar:: K-0152
+    - secenek:: Ben elle kurarım: winget install git-town.git-town, sonra deney sürsün
     - secenek:: git-town'ı bırak; dal işini yh düz git ile yapsın (K-0130 değişir)
     - secenek:: Deneyi ertele; araç denetimi yalnız kurulum adımı versin
-    - oneri:: git-town'ı kur (winget), deney sürsün
-    - karar:: K-0151
+    - oneri:: Ben elle kurarım: winget install git-town.git-town, sonra deney sürsün
 - [ ] **37** Güvenlik kaydı [id:: mot-bas-37] ^mot-bas-37
   - kaynak:: [[F-0030 Güvenlik baştan sona kurulumda tara, yolda kaydet]]
   - sade:: Görülen güvenlik açıkları haritaya kaydedilir, kaybolmaz.
