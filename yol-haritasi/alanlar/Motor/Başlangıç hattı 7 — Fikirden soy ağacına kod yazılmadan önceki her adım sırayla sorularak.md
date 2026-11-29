@@ -18,11 +18,12 @@ efor: opus-high
   - sade:: Kurulum planı dal, kaydedilmemiş iş ve uzak depo durumunu gösterir.
   - efor:: sonnet-medium
   - kanit:: test 6/6 tests/test_kur_git.py (temiz depo yalnız uzak sorusu, kaydedilmemiş+dal+stash düğmeleri öneri seçeneklerden, uzak önde push sorusu ağsız, eksik araç sorusu kurmaz git yoksa kur önerir, keşifte Git satırı + düğmeler projeye yazmaz ≤3 KB, depo değilse boş) · etkilenen 20/20 (kur_git, sablon_3b, yarim_uctan_uca) · tam takım 1351 testten 1347 geçti, 4 kırmızı önceden var (36a kanıtıyla aynı: test_ad_yok, test_dosya_adinda_yok, webview test_durum_* ikisi) · ruff + mypy temiz · dosya: motor/yolharitasi/kur_git.py
-- [ ] **36c** Kurulum sonrası ve ilk koşu sonunda koşu sonu özeti bir kez gösterilir [id:: mot-bas-36c] ^mot-bas-36c
+- [x] **36c** Kurulum sonrası ve ilk koşu sonunda koşu sonu özeti bir kez gösterilir [id:: mot-bas-36c] ^mot-bas-36c
   - ust:: mot-bas-36
   - kaynak:: [[F-0027 Dağınık projeyi kayıpsız toplama dal, dağılmış kod, ölü kod]]
   - sade:: Kurulumdan hemen sonra kaydedilmemiş iş varsa Türkçe hatırlatılır.
   - efor:: sonnet-medium
+  - kanit:: test 5/5 tests/test_kur_ozet.py (özet bir kez, boş özet de işaretlenir, ilk_kosu_mu yeniden başlamayı saymaz, SessionStart ilk koşu sonu systemMessage'da bir kez bağlam 3 satır kalır, init sonrası commit'lenmemiş iş bir kez) · tam takım 1356 testten 1351 geçti, 4 kırmızı önceden var (test_ad_yok, test_dosya_adinda_yok, webview test_durum_* ikisi), test_2000_madde yük altında süre, tek başına 1/1 geçti · ruff + mypy temiz · dosya: motor/yolharitasi/kur_git.py
 - [ ] **36d** Testler ve belge: yarım hat sıra eşlemesi, keşif git satırı, kurulum akışı [id:: mot-bas-36d] ^mot-bas-36d
   - ust:: mot-bas-36
   - kaynak:: [[F-0027 Dağınık projeyi kayıpsız toplama dal, dağılmış kod, ölü kod]]

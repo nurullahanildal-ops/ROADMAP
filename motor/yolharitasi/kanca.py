@@ -158,6 +158,11 @@ def _baslangic(girdi: dict[str, Any]) -> dict[str, Any] | None:
     )
     metin = "\n".join(x for x in satirlar if x)[:600]
     tanitim = _karsilama(ayar, h, s, girdi)
+    from . import kur_git
+
+    ilk = kur_git.sonu_ozeti_bir_kez(ayar, "ilk_kosu") if kur_git.ilk_kosu_mu(ayar) else []  # MOT-BAS-36c
+    if ilk:  # ilk koşu sonu özeti kişiye görünür; bağlam 3 satır kalır
+        tanitim = [*(tanitim or [f"yh: {metin.splitlines()[0][:200]}"]), *ilk]
     # tanıtım kişiye görünen systemMessage'a gider; bağlam (additionalContext) 3 satırlık imleç olarak kalır
     return {
         "systemMessage": "\n".join(tanitim) if tanitim else f"yh: {metin.splitlines()[0][:200]}",

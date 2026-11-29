@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import contextlib
 import os
 import sys
 from pathlib import Path
@@ -16,7 +17,7 @@ from .hata import YhHata
 from .metin import benzerlik
 from .sira import bekleme_nedeni, sirala
 
-_DUGUMLU = ("backend", "yapi", "bulgular", "amac", "taban", "bosluk", "ayikla", "sira", "tur")
+_DUGUMLU = ("backend", "yapi", "bulgular", "amac", "taban", "bosluk", "topla", "ayikla", "sira", "tur")
 
 
 def _ayar(a: argparse.Namespace) -> Ayar:
@@ -103,6 +104,7 @@ def _ayristirici() -> argparse.ArgumentParser:
         " · amac = amacı geri çıkar + istenen ↔ yapılmış sapma listesi (MOT-BAS-2b)"
         " · taban = build + test kişi onayıyla bir kez, kırmızılar ilk sorun kayıtları (MOT-BAS-2c)"
         " · bosluk = başlangıç hattı aşamaları ↔ var olan, yalnız eksikleri sor (MOT-BAS-2e)"
+        " · topla = dağınık işi toplama: dal / stash / commit'siz iş / kopya klasör envanteri, öneri, tek soru (MOT-BAS-36a)"
         " · ayikla = yarım işe bitir / dondur / at önerisi tek turda, borç sorun olur (MOT-BAS-2f)"
         " · sira = yeni sıra: önce kırık, sonra en çok iş açan yarım, en son yeni dal (MOT-BAS-2g)"
         " · tur = ertelenen kişi onaylarının hepsi tek soruda; cevap gelince zincir sürer (MOT-BAS-26c)"
@@ -112,7 +114,9 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument(
         "eylem",
         nargs="?",
-        choices=("agac", "mimari", "backend", "yapi", "bulgular", "amac", "taban", "bosluk", "ayikla", "sira", "tur", "bitis"),
+        choices=(
+            "agac", "mimari", "backend", "yapi", "bulgular", "amac", "taban", "bosluk", "topla", "ayikla", "sira", "tur", "bitis"
+        ),
     )
     k.add_argument(
         "--hepsi",
@@ -295,6 +299,7 @@ def _ayristirici() -> argparse.ArgumentParser:
     k = alt.add_parser("ikinci", help="ikinci ajan: canlı koşuya karşı çakışma denetimi (--denetle; kokpit Ajan başlat düğmesi)")
     k.add_argument("id")
     k.add_argument("--denetle", action="store_true", help="yalnız denetim: red / uyarı yazar, başlatmaz")
+    k.add_argument("--onay", action="store_true", help="UYARI'yı (aynı alan / ortak dosya / bağımlılık) kişi onayladı: başlat")
     k.add_argument("--json", action="store_true")
     k = alt.add_parser("ders", help="projenin hafızasına ders yaz (BEYİN'e yazılmaz, K-0012)")
     k.add_argument("eylem", choices=("ekle", "doldur", "bekleyen", "tara"))
@@ -576,6 +581,10 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
 
         from . import ikinci as ikinci_denetim
 
+        if not a.denetle:  # MOT-KOS-41a: denetim + bu oturumda başlat
+            cikis, yazi, denetim = ikinci_denetim.baslat(ayar, a.id, onay=a.onay)
+            print(_json.dumps({**denetim, "cikis": cikis}, ensure_ascii=False) if a.json else yazi)
+            return cikis
         denetim = ikinci_denetim.denetle(Harita.yukle(ayar), a.id)
         print(_json.dumps(denetim, ensure_ascii=False) if a.json else ikinci_denetim.metin(denetim))
         return 1 if denetim["red"] else 0
@@ -1107,6 +1116,11 @@ def calistir(argv: list[str]) -> int:
     if a.komut == "init":
         olusan = kurulum.init(Path(a.kok or "."), a.ad, a.kod, a.sablon, a.kasa, a.harita)
         print(f"init: {len(olusan)} yeni" + "".join(f"\n  {p}" for p in olusan))
+        from . import kur_git
+
+        with contextlib.suppress(YhHata, OSError):  # MOT-BAS-36c: kurulum sonrası özet bir kez; kurulumu bozmaz
+            if st := kur_git.sonu_ozeti_bir_kez(yukle(Path(a.kok or ".")), "kurulum"):
+                print("\n".join(st))
         return 0
     if a.komut == "goc":
         from .ayar import kok_bul
@@ -1328,6 +1342,11 @@ def _calistir(a: argparse.Namespace, ayar: Ayar) -> int:
             from . import bulgular as denetim_bulgulari
 
             print(denetim_bulgulari.calistir(ayar, a.dugum, a.alan, a.uygula, a.sor, a.onay, a.oneri))
+            return 0
+        if a.eylem == "topla":
+            from . import yarim_topla
+
+            print(yarim_topla.calistir(ayar, a.dugum, a.uygula, a.sor, a.onay))
             return 0
         if a.eylem == "ayikla":
             from . import ayikla
