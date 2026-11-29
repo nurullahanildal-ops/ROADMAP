@@ -26,10 +26,11 @@ efor: opus-high
     - sade:: Eski ve yedek klasörlerde kalmış farklı dosyalar bulunur.
     - efor:: sonnet-medium
     - kanit:: test 12/12 tests/test_toplama_kopya.py; tam takım 1187 test, 2 hata önceden var (test_kasa_temiz: K-0124 adında Varez); ruff, mypy temiz; dosya: motor/yolharitasi/toplama_kopya.py
-  - [ ] **31c** Ölü kod: Python için vulture, JS ve TS için knip; özet haritaya [id:: mot-bas-31c] ^mot-bas-31c
+  - [x] **31c** Ölü kod: Python için vulture, JS ve TS için knip; özet haritaya [id:: mot-bas-31c] ^mot-bas-31c
     - kaynak:: [[F-0027 Dağınık projeyi kayıpsız toplama dal, dağılmış kod, ölü kod]]
     - sade:: Hiç kullanılmayan kod ve dosyalar bulunur.
     - efor:: sonnet-medium
+    - kanit:: test 12/12 tests/test_toplama_olu.py; tam takım 1199 test, 2 hata önceden var (test_kasa_temiz, test_bekci: K-0124 adında Varez); ruff, mypy temiz; dosya: motor/yolharitasi/toplama_olu.py
   - [ ] **31d** Kopya kod: jscpd ile kopyala yapıştır kümeleri [id:: mot-bas-31d] ^mot-bas-31d
     - kaynak:: [[F-0027 Dağınık projeyi kayıpsız toplama dal, dağılmış kod, ölü kod]]
     - sade:: Projede çoğalmış aynı kod parçaları bulunur.

@@ -3837,3 +3837,12 @@
 {"zaman": "2026-11-29T17:24:33+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261129-172433", "sha": "8b9d007e6d", "neden": "MOT-BAS-31b öncesi"}
 {"zaman": "2026-11-29T17:34:19+03:00", "olay": "bitti", "id": "mot-bas-31b", "kanit": "test 12/12 tests/test_toplama_kopya.py; tam takım 1187 test, 2 hata önceden var (test_kasa_temiz: K-0124 adında Varez); ruff, mypy temiz; dosya: motor/yolharitasi/toplama_kopya.py", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
 {"zaman": "2026-11-29T17:34:33+03:00", "olay": "kos_kaydet", "id": "mot-bas-31b", "sonuc": "tamam", "ozet": "- **Kapanış:** `yh bitti` maddeyi `[x]` yaptı.", "arac": 21, "token": 914310}
+{"zaman": "2026-11-29T17:34:34+03:00", "olay": "kos_commit", "id": "mot-bas-31b", "sha": "6d7f199", "dosya": 11, "onek": "yh kos"}
+{"zaman": "2026-11-29T17:34:34+03:00", "olay": "kos_sur_tur", "id": "mot-bas-31b", "sonuc": "TAMAM"}
+{"zaman": "2026-11-29T17:34:35+03:00", "olay": "kos_sur_bitti", "neden": "motor kodu değişti: sürücü yeni süreçte yeniden başlıyor"}
+{"zaman": "2026-11-29T17:34:35+03:00", "olay": "kos_devret", "pid": 62616, "azami": 82, "kip": "kos"}
+{"zaman": "2026-11-29T17:34:35+03:00", "olay": "kos_sur_basla", "kip": "kos"}
+{"zaman": "2026-11-29T17:34:35+03:00", "olay": "basla", "id": "mot-bas-31c", "zorla": null, "oturum": null}
+{"zaman": "2026-11-29T17:34:36+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261129-173436", "sha": "2f7c30dfa2", "neden": "MOT-BAS-31c öncesi"}
+{"zaman": "2026-11-29T17:42:17+03:00", "olay": "bitti", "id": "mot-bas-31c", "kanit": "test 12/12 tests/test_toplama_olu.py; tam takım 1199 test, 2 hata önceden var (test_kasa_temiz, test_bekci: K-0124 adında Varez); ruff, mypy temiz; dosya: motor/yolharitasi/toplama_olu.py", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-29T17:42:24+03:00", "olay": "kos_kaydet", "id": "mot-bas-31c", "sonuc": "tamam", "ozet": "Yeni dosyalar `toplama_olu.py` ve `tests/test_toplama_olu.py`. `cli.py`'ye `toplama-olu` komutu eklendi. Commit atmadım.", "arac": 21, "token": 835920}
