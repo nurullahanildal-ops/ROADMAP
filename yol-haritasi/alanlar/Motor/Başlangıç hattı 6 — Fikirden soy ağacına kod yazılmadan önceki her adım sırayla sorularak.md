@@ -92,7 +92,7 @@ efor: opus-high
     - sade:: Toplamanın nasıl çalıştığı belgeye yazılır.
     - efor:: opus-high
     - kanit:: test 3/3 tests/test_toplama_belge.py · tam takım 1094 test, 2 kırık (test_bekci, test_kasa_temiz); ikisi de HEAD'de kırık (yh kos onceki-test) · ruff temiz · mypy temiz · dosya: docs/TASARIM.md §28 + §22.4 başvuru, dosya: skills/yh/reference/topla.md, SKILL.md başvuru listesi
-- [ ] **36** Kurulum ve yarım proje akışına bağlama [id:: mot-bas-36] [dependsOn:: mot-kos-49, mot-hrt-34, mot-bas-35] ^mot-bas-36
+- [x] **36** Kurulum ve yarım proje akışına bağlama [id:: mot-bas-36] [dependsOn:: mot-kos-49, mot-hrt-34, mot-bas-35] ^mot-bas-36
   - kaynak:: [[F-0027 Dağınık projeyi kayıpsız toplama dal, dağılmış kod, ölü kod]]
   - sade:: Bu üç yenilik projeye kurulumda ve yarım projede kendiliğinden çalışır.
   - efor:: sonnet-medium

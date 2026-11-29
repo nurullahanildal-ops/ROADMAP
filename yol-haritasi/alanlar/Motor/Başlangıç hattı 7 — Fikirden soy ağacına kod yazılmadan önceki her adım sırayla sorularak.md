@@ -24,11 +24,12 @@ efor: opus-high
   - sade:: Kurulumdan hemen sonra kaydedilmemiş iş varsa Türkçe hatırlatılır.
   - efor:: sonnet-medium
   - kanit:: test 5/5 tests/test_kur_ozet.py (özet bir kez, boş özet de işaretlenir, ilk_kosu_mu yeniden başlamayı saymaz, SessionStart ilk koşu sonu systemMessage'da bir kez bağlam 3 satır kalır, init sonrası commit'lenmemiş iş bir kez) · tam takım 1356 testten 1351 geçti, 4 kırmızı önceden var (test_ad_yok, test_dosya_adinda_yok, webview test_durum_* ikisi), test_2000_madde yük altında süre, tek başına 1/1 geçti · ruff + mypy temiz · dosya: motor/yolharitasi/kur_git.py
-- [ ] **36d** Testler ve belge: yarım hat sıra eşlemesi, keşif git satırı, kurulum akışı [id:: mot-bas-36d] ^mot-bas-36d
+- [x] **36d** Testler ve belge: yarım hat sıra eşlemesi, keşif git satırı, kurulum akışı [id:: mot-bas-36d] ^mot-bas-36d
   - ust:: mot-bas-36
   - kaynak:: [[F-0027 Dağınık projeyi kayıpsız toplama dal, dağılmış kod, ölü kod]]
   - sade:: Kurulum ve yarım proje akışındaki yeni adımlar testle denetlenir.
   - efor:: sonnet-medium
+  - kanit:: test 4/4 tests/test_bas36_belge.py (sıra: toplama boşluk ile ayıklama arasında, hat.md tablo + toplama bölümü, yh-kur Toplama/Git satırı/düğmeler/36c, TASARIM §22 güncel ve 'henüz yok' kalktı) · etkilenen 34/34 (yarim_sira, kur_git, kur_ozet, yarim_topla, readme) · dosya: docs/TASARIM.md §22.2-22.4 + §28 madde 7; skills/yh-kur/SKILL.md · ruff + mypy temiz · tam takım 1360 testte 4 kırmızı önceden var (test_ad_yok, test_dosya_adinda_yok, webview test_durum_* ikisi)
 - [ ] **37a** Sorun türü guvenlik + ciddiyet (kritik, yüksek, orta, düşük); kritik engel + P0, öteki kayıt [id:: mot-bas-37a] ^mot-bas-37a
   - ust:: mot-bas-37
   - kaynak:: [[F-0030 Güvenlik baştan sona kurulumda tara, yolda kaydet]]
