@@ -36,11 +36,12 @@ efor: opus-high
   - sade:: Açık ciddiyetiyle kaydedilir; kritik olan işi durdurur ve öne geçer.
   - efor:: opus-high
   - kanit:: test 7/7 tests/test_sorun_guvenlik.py (kritik: madde [!] + çözüm P0 + bağlı + imleç çözüme, çözüm bitince madde açılır; yuksek/orta/dusuk yalnız kayıt: madde, sıra, madde sayısı değişmez; --cozum ile P1/P3 bağsız; biten maddede kritik [x] kalır; kritik açıkken başka sorun kapanınca madde [!] kalır; ciddiyetsiz/bilinmeyen/yanlış tür reddi; CLI --ciddiyet) · etkilenen 36/36 (sorun, sorun_ders_uyari, haritaveri_sorun, ayikla) · tam takım 1367 testte 4 kırmızı önceden var (test_ad_yok, test_dosya_adinda_yok, webview test_durum_* ikisi) · ruff + mypy temiz · dosya: motor/yolharitasi/islem.py, harita.py, cli.py; docs/TASARIM.md §7
-- [ ] **37b** yh guvenlik liste: açık, düzeldi, doğrulandı [id:: mot-bas-37b] ^mot-bas-37b
+- [x] **37b** yh guvenlik liste: açık, düzeldi, doğrulandı [id:: mot-bas-37b] ^mot-bas-37b
   - ust:: mot-bas-37
   - kaynak:: [[F-0030 Güvenlik baştan sona kurulumda tara, yolda kaydet]]
   - sade:: Kayıtlı açıklar durumlarıyla tek listede görülür.
   - efor:: opus-high
+  - kanit:: test 4/4 tests/test_guvenlik_liste.py (açık / düzeldi / doğrulandı grupları, kritik önce sıra, yalnız guvenlik türü, boş grup yazılmaz, --durum süzgeci + çürütüldü, açık kayıtta denetim: notu, yanlış durum reddi, boş liste, CLI) · ilgili 11/11 (sorun_guvenlik dahil) · tam takım 1372 testte 4 kırmızı önceden var (yh kos onceki-test HEAD'de aynı 4: test_ad_yok, test_dosya_adinda_yok, webview test_durum_* ikisi) · ruff + mypy temiz · dosya: motor/yolharitasi/guvenlik.py, harita.py, cli.py; docs/TASARIM.md §7
 - [ ] **37c** Kos işçi paketi ve skill kuralı: yolda görülen açık kaydedilir [id:: mot-bas-37c] ^mot-bas-37c
   - ust:: mot-bas-37
   - kaynak:: [[F-0030 Güvenlik baştan sona kurulumda tara, yolda kaydet]]
