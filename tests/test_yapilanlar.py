@@ -155,12 +155,29 @@ class SadeDenetimTesti(KasaTesti):
         from pathlib import Path
 
         kok = Path(__file__).resolve().parent.parent
-        for ad, bayrak in (("yh-yapilanlar.md", "--denetle"), ("yh-tumyapilanlar.md", "--tum --denetle")):
+        for ad, bayrak in (
+            ("yh-yapilanlar.md", "--denetle"),
+            ("yh-yapilanlar.md", "--tum --denetle"),
+            ("yh-tumyapilanlar.md", "--tum --denetle"),
+        ):
             m = (kok / "commands" / ad).read_text(encoding="utf-8")
             self.assertTrue(m.startswith("---\ndescription:"))
             self.assertIn(bayrak, m)
             for ifade in ("ne yapıldı", "neden", "kazandırdı", "Sözlük.md", "madde kodu", "dosya yolu", "Fonksiyon"):
                 self.assertIn(ifade.lower(), m.lower(), (ad, ifade))
+
+    def test_komut_sadelesmesi(self) -> None:
+        """MOT-HRT-27b: gece ve tum asıl komutun argümanı; eski adlar takma ad olarak yeni adı gösterir."""
+        from pathlib import Path
+
+        kok = Path(__file__).resolve().parent.parent / "commands"
+        kos = (kok / "yh-kos.md").read_text(encoding="utf-8")
+        self.assertIn("--kip gece", kos)
+        self.assertIn("gece", kos.split("argument-hint:")[1].splitlines()[0])
+        yap = (kok / "yh-yapilanlar.md").read_text(encoding="utf-8")
+        self.assertIn("tum", yap.split("argument-hint:")[1].splitlines()[0])
+        for eski, yeni in (("yh-gece.md", "/yh-kos gece"), ("yh-tumyapilanlar.md", "/yh-yapilanlar tum")):
+            self.assertIn(yeni, (kok / eski).read_text(encoding="utf-8"), eski)
 
 
 if __name__ == "__main__":

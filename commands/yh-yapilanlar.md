@@ -1,7 +1,10 @@
 ---
-description: Yol haritası — son koşuda yapılanları sade dilde anlat: ne yapıldı, neden, ne kazandırdı
-argument-hint: "[boş]"
+description: Yol haritası — yapılanları sade dilde anlat: ne yapıldı, neden, ne kazandırdı (boş = son koşu, tum = başından beri)
+argument-hint: "[boş = son koşu | tum]"
 ---
+
+Girdi: `$ARGUMENTS`. `tum` ise başından beri yapılanların tamamı: `yh yapilanlar --tum`, not `rapor/Tüm yapılanlar.md`, `--tum --denetle`;
+büyük notu `grep -n` ve en çok 60 satırlık parçalarla oku, büyük amaçları bir paragrafta topla. Boşsa son koşu.
 
 `yh` skill'ini izle. Amaç: kod bilmeyen biri de son koşuda ne yapıldığını ve maddelerin hangi amaçla ilerlediğini anlasın.
 

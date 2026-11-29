@@ -64,10 +64,11 @@ kod: MOT-HRT
     - efor:: sonnet-medium
     - oncelik:: P2
     - kanit:: test 6/6 tests/test_komutlar_sekmesi.py + tests/test_harita_yerlesim.py 7/7; ruff temiz; mypy temiz; dosya: motor/yolharitasi/komutlar.py, harita/kokpit.js, harita/harita.html; tam takım 1283 testte 2 önceden var olan hata (test_bekci, test_kasa_temiz: K-0124 dosya adında Varez)
-  - [ ] **27b** Komut sadeleşmesi: yh-kos gece ve yh-yapilanlar tum; eski adlar takma ad, kurulu kopyalar güncel (test) [id:: mot-hrt-27b] ^mot-hrt-27b
+  - [x] **27b** Komut sadeleşmesi: yh-kos gece ve yh-yapilanlar tum; eski adlar takma ad, kurulu kopyalar güncel (test) [id:: mot-hrt-27b] ^mot-hrt-27b
     - kaynak:: [[F-0021 Komut haritası komutlar ne yapar ve hangi sırayla verilir]]
     - efor:: sonnet-medium
     - oncelik:: P2
+    - kanit:: test 48/48 (test_yapilanlar, test_komutlar_sekmesi, test_eklenti) + test_readme, test_kanca; ruff temiz; dosya: commands/yh-kos.md, commands/yh-yapilanlar.md, commands/yh-gece.md, commands/yh-tumyapilanlar.md, tests/test_yapilanlar.py
   - [ ] **27c** Buradan başla kartı, README ve TASARIM komut tablosu aynı kaynaktan; her komut haritada (test) [id:: mot-hrt-27c] ^mot-hrt-27c
     - kaynak:: [[F-0021 Komut haritası komutlar ne yapar ve hangi sırayla verilir]]
     - efor:: sonnet-medium

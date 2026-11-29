@@ -4093,3 +4093,12 @@
 {"zaman": "2026-11-29T20:43:24+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261129-204324", "sha": "4a26345b4d", "neden": "MOT-HRT-27a öncesi"}
 {"zaman": "2026-11-29T20:58:14+03:00", "olay": "bitti", "id": "mot-hrt-27a", "kanit": "test 6/6 tests/test_komutlar_sekmesi.py + tests/test_harita_yerlesim.py 7/7; ruff temiz; mypy temiz; dosya: motor/yolharitasi/komutlar.py, harita/kokpit.js, harita/harita.html; tam takım 1283 testte 2 önceden var olan hata (test_bekci, test_kasa_temiz: K-0124 dosya adında Varez)", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
 {"zaman": "2026-11-29T20:58:27+03:00", "olay": "kos_kaydet", "id": "mot-hrt-27a", "sonuc": "tamam", "ozet": "durum: bitti · Panelde \"Komutlar\" sekmesi geldi: her komut ne yapar, ne zaman kullanılır görünür; tariflerde sıradaki adım vurgulu, kopyala düğmesi var.", "arac": 29, "token": 1525120}
+{"zaman": "2026-11-29T20:58:27+03:00", "olay": "kos_commit", "id": "mot-hrt-27a", "sha": "87ed99d", "dosya": 18, "onek": "yh kos"}
+{"zaman": "2026-11-29T20:58:27+03:00", "olay": "kos_sur_tur", "id": "mot-hrt-27a", "sonuc": "TAMAM"}
+{"zaman": "2026-11-29T20:58:28+03:00", "olay": "kos_sur_bitti", "neden": "motor kodu değişti: sürücü yeni süreçte yeniden başlıyor"}
+{"zaman": "2026-11-29T20:58:28+03:00", "olay": "kos_devret", "pid": 62532, "azami": 84, "kip": "kos"}
+{"zaman": "2026-11-29T20:58:28+03:00", "olay": "kos_sur_basla", "kip": "kos"}
+{"zaman": "2026-11-29T20:58:29+03:00", "olay": "basla", "id": "mot-hrt-27b", "zorla": null, "oturum": null}
+{"zaman": "2026-11-29T20:58:29+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261129-205829", "sha": "7a86220089", "neden": "MOT-HRT-27b öncesi"}
+{"zaman": "2026-11-29T21:01:39+03:00", "olay": "bitti", "id": "mot-hrt-27b", "kanit": "test 48/48 (test_yapilanlar, test_komutlar_sekmesi, test_eklenti) + test_readme, test_kanca; ruff temiz; dosya: commands/yh-kos.md, commands/yh-yapilanlar.md, commands/yh-gece.md, commands/yh-tumyapilanlar.md, tests/test_yapilanlar.py", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-29T21:08:19+03:00", "olay": "kos_kaydet", "id": "mot-hrt-27b", "sonuc": "tamam", "ozet": "Madde zaten kapalı. K-0124 dosyasının adını sen mi değiştirirsin, yoksa ayrı iş olarak `yh ekle` ile mi açayım?", "arac": 21, "token": 124235}
