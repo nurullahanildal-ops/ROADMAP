@@ -4020,3 +4020,10 @@
 {"zaman": "2026-11-29T19:52:38+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261129-195238", "sha": "5b02eed261", "neden": "MOT-BAS-48 öncesi"}
 {"zaman": "2026-11-29T19:55:42+03:00", "olay": "bitti", "id": "mot-bas-48", "kanit": "test: tests/test_yarim_sira.py 6/6 (yeni: test_yh_kur_komutlari, test_sira_komutlari_gercek_komut), tests.test_yarim_hepsi+test_yarim_sira 13/13; ruff temiz; tam takım 2 dk zaman aşımı, koşmadı", "tur": ["test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
 {"zaman": "2026-11-29T19:55:47+03:00", "olay": "kos_kaydet", "id": "mot-bas-48", "sonuc": "tamam", "ozet": "Tam test takımı 2 dakikalık zaman aşımına takıldı, bitirmedi. Yalnız ilgili iki test dosyası (13 test) ve ruff koştu. Mypy çalıştırmadım.", "arac": 19, "token": 520643}
+{"zaman": "2026-11-29T19:55:47+03:00", "olay": "kos_commit", "id": "mot-bas-48", "sha": "5ee7e35", "dosya": 10, "onek": "yh kos"}
+{"zaman": "2026-11-29T19:55:47+03:00", "olay": "kos_sur_tur", "id": "mot-bas-48", "sonuc": "TAMAM"}
+{"zaman": "2026-11-29T19:55:49+03:00", "olay": "basla", "id": "mot-kos-56", "zorla": null, "oturum": null}
+{"zaman": "2026-11-29T19:55:50+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261129-195550", "sha": "1c05a87600", "neden": "MOT-KOS-56 öncesi"}
+{"zaman": "2026-11-29T19:56:15+03:00", "olay": "bitti_reddi", "id": "mot-kos-56", "neden": "kanıt dosyası yok: yol-haritasi/kararlar/K-0071"}
+{"zaman": "2026-11-29T19:56:18+03:00", "olay": "bitti", "id": "mot-kos-56", "kanit": "ölçüm: motorlu 2444 bayt ≈611 token; motorsuz grep 19630 bayt ≈4900 token, tam okuma 375621 bayt ≈94000 token; fark 8-150 kat, karar K-0071 notuna yazıldı", "tur": ["ölçüm"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-29T19:56:21+03:00", "olay": "kos_kaydet", "id": "mot-kos-56", "sonuc": "tamam", "ozet": "durum: bitti · Motorun \"sıradaki iş\" cevabı, notları elle taramaktan 8 ila 150 kat daha az okuma harcıyor; sonuç karar notuna yazıldı.", "arac": 8, "token": 217682}

@@ -19,9 +19,10 @@ kod: MOT-KOS
   - sade:: Sorun sağlığı sayıları panelde şerit olarak görünsün.
   - bulundu:: mot-kos-47
   - oncelik:: P2
-- [ ] **56** Token ölçümü: büyük yarım projede 'nerede kaldık / sıradaki iş' motorlu ve motorsuz; okunan token karşılaştırılır, sonuç K-0071'e yazılır; o güne dek K-0071 doğrulanmamış [id:: mot-kos-56] ^mot-kos-56
+- [x] **56** Token ölçümü: büyük yarım projede 'nerede kaldık / sıradaki iş' motorlu ve motorsuz; okunan token karşılaştırılır, sonuç K-0071'e yazılır; o güne dek K-0071 doğrulanmamış [id:: mot-kos-56] ^mot-kos-56
   - kabul:: iki ölçüm sayısı ve fark karar notunda
   - efor:: sonnet-medium
   - oncelik:: P1
   - kaynak:: K-0155
   - sade:: Token tasarrufu sayıyla ölçülür.
+  - kanit:: ölçüm: motorlu 2444 bayt ≈611 token; motorsuz grep 19630 bayt ≈4900 token, tam okuma 375621 bayt ≈94000 token; fark 8-150 kat, karar K-0071 notuna yazıldı
