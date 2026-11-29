@@ -45,10 +45,11 @@ efor: opus-high
     - sade:: Her dalın ve rafın ucu etiketlenir, bütün geçmiş tek dosyaya yedeklenir.
     - efor:: opus-high
     - kanit:: test 7/7 tests/test_toplama_guvence.py (dağınık depo: 3 dal, 2 stash biri reflog'da, ayrık worktree, commit'siz iş; yıkım + gc sonrası bundle'dan her uç geri); tam takım 1219 test, 2 hata önceden var (test_kasa_temiz, test_bekci: K-0124 adında Varez); ruff, mypy temiz; dosya: motor/yolharitasi/toplama_guvence.py
-  - [ ] **32b** Topla doğrula: her eski uç commit etiketle erişilebilir mi, değilse dur [id:: mot-bas-32b] ^mot-bas-32b
+  - [x] **32b** Topla doğrula: her eski uç commit etiketle erişilebilir mi, değilse dur [id:: mot-bas-32b] ^mot-bas-32b
     - kaynak:: [[F-0027 Dağınık projeyi kayıpsız toplama dal, dağılmış kod, ölü kod]]
     - sade:: Toplamadan sonra kayıp olmadığı denetlenir.
     - efor:: opus-high
+    - kanit:: test 5/5 tests/test_toplama_dogrula.py (toplamadan sonra kayıp 0; etiket silinip nesne budanınca dur + bundle'dan geri yolu gerçekten getirir; kaymış/silinmiş etiket dur; okuma kipi yazmaz) · dosya: motor/yolharitasi/toplama_dogrula.py · CLI yh toplama-dogrula kayıpta çıkış 1 · tam paket 1222/1224, kalan 2 hata (test_bekci, test_kasa_temiz: K-0124 dosya adı) HEAD'de de var (yh kos onceki-test) · ruff, mypy temiz
   - [ ] **32c** Topla geri: etiketten dönüş, dal aracının geri alması varsa o [id:: mot-bas-32c] ^mot-bas-32c
     - kaynak:: [[F-0027 Dağınık projeyi kayıpsız toplama dal, dağılmış kod, ölü kod]]
     - sade:: İstenirse tek komutla eski hâle dönülür.
