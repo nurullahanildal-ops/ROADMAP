@@ -320,6 +320,24 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("kalem")
     k.add_argument("--soz", default="", help="kişinin sözü")
     alt.add_parser("toplama-arac", help="toplama araç denetimi: git-town, uvx, npx var mı; kurmaz (MOT-BAS-30b)")
+    k = alt.add_parser(
+        "toplama-envanter", help="git envanteri: dal, stash, worktree, commit'siz iş; salt okuma, toplama.json (MOT-BAS-31a)"
+    )
+    k.add_argument("--json", action="store_true", help="envanteri JSON bas")
+    k.add_argument("--yazma", action="store_true", help="yalnız göster, _durum/toplama.json'a yazma")
+    k = alt.add_parser(
+        "toplama-kopya", help="kopya / yedek klasörler: ad deseni + dosya karması, ana kodda yok / farklı dosyalar (MOT-BAS-31b)"
+    )
+    k.add_argument("--json", action="store_true", help="envanteri JSON bas")
+    k.add_argument("--yazma", action="store_true", help="yalnız göster, _durum/toplama.json'a yazma")
+    k = alt.add_parser("toplama-olu", help="ölü kod: Python vulture, JS / TS knip; araç yoksa kurulum adımı (MOT-BAS-31c)")
+    k.add_argument("--json", action="store_true", help="envanteri JSON bas")
+    k.add_argument("--yazma", action="store_true", help="yalnız göster, _durum/toplama.json'a yazma")
+    k = alt.add_parser(
+        "toplama-kopyakod", help="kopya kod: jscpd ile kopyala yapıştır kümeleri; araç yoksa kurulum adımı (MOT-BAS-31d)"
+    )
+    k.add_argument("--json", action="store_true", help="envanteri JSON bas")
+    k.add_argument("--yazma", action="store_true", help="yalnız göster, _durum/toplama.json'a yazma")
     k = alt.add_parser("evre", help="son evre kapısını kişi açar ya da kapatır: ac | kapat [EVRE] (MOT-CEK-14c)")
     k.add_argument("eylem", choices=["ac", "kapat"])
     k.add_argument("evre", nargs="?", default="son")
@@ -546,6 +564,46 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
         from . import toplama_arac
 
         print(toplama_arac.metin(toplama_arac.denetle()))
+    elif a.komut == "toplama-envanter":
+        import json
+
+        from . import olay, toplama_git
+
+        env = toplama_git.envanter(ayar)
+        print(json.dumps(env, ensure_ascii=False, indent=1) if a.json else toplama_git.metin(env))
+        if not a.yazma and not ayar.salt_okuma:
+            toplama_git.yaz(ayar, env, olay.simdi())
+            _istek_panel_yenile(ayar, a)
+    elif a.komut == "toplama-kopya":
+        import json
+
+        from . import olay, toplama_kopya
+
+        env = toplama_kopya.envanter(ayar)
+        print(json.dumps(env, ensure_ascii=False, indent=1) if a.json else toplama_kopya.metin(env))
+        if not a.yazma and not ayar.salt_okuma:
+            toplama_kopya.yaz(ayar, env, olay.simdi())
+            _istek_panel_yenile(ayar, a)
+    elif a.komut == "toplama-olu":
+        import json
+
+        from . import olay, toplama_olu
+
+        env = toplama_olu.envanter(ayar)
+        print(json.dumps(env, ensure_ascii=False, indent=1) if a.json else toplama_olu.metin(env))
+        if not a.yazma and not ayar.salt_okuma:
+            toplama_olu.yaz(ayar, env, olay.simdi())
+            _istek_panel_yenile(ayar, a)
+    elif a.komut == "toplama-kopyakod":
+        import json
+
+        from . import olay, toplama_kopyakod
+
+        env = toplama_kopyakod.envanter(ayar)
+        print(json.dumps(env, ensure_ascii=False, indent=1) if a.json else toplama_kopyakod.metin(env))
+        if not a.yazma and not ayar.salt_okuma:
+            toplama_kopyakod.yaz(ayar, env, olay.simdi())
+            _istek_panel_yenile(ayar, a)
     elif a.komut == "toplama":
         from . import toplama
 

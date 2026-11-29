@@ -7,6 +7,9 @@ kayıpsızlık kanıtı, tek soru, haritaya bağlama ve geri almayı ekler.
 | komut | iş | durum |
 |---|---|---|
 | `yh toplama onay\|ret <KALEM> [--soz "…"]` | kokpit panelindeki kalem kararını `_durum/toplama_onay.json`'a yazar, `toplama_karar` olayı; uygulamaz | var (35a) |
+| `yh toplama-envanter [--json] [--yazma]` | git envanteri, salt okuma: dal (ana dala göre önde / geride, birleşmiş, içeriği ana dalda: squash / rebase / cherry-pick, uzağa göre önde / geride, yalnız uzakta, hiçbir dalda olmayan ayrık HEAD), stash (dal, taban ana dalda mı, izlenmeyen dahil dosyalar), worktree (dal, commit'siz dosya, kilitli, budanabilir), commit'siz iş (hazırlanmış / değişmiş / izlenmeyen); yaş ve dosyalar. `toplama.json`'un git türlerini baştan yazar, öteki türler ve onaylar kalır; `--yazma` yalnız gösterir | var (31a) |
+| `yh toplama-kopya [--json] [--yazma]` | kopya / yedek klasörler, salt okuma: adı desene uyan klasör (yedek, backup, old, eski, kopya, `(1)`, `_v2`, tarih sonekli...) bulunur; her dosyası ana kodla karmayla karşılaştırılır: aynı, farklı (aynı yol, başka içerik), ana kodda yok. `toplama.json`'da yalnız `kopya_klasor` türünü baştan yazar, öteki türler ve onaylar kalır; `--yazma` yalnız gösterir | var (31b) |
+| `yh toplama-kopyakod [--json] [--yazma]` | kopya kod, salt okuma: `npx jscpd` ile kopyala yapıştır kümeleri (en az 8 satır, 70 simge); rapor proje dışında geçici klasöre yazılır; aynı parça tek küme, kalem = küme (`kk.…`). `toplama.json`'da yalnız `kopya_kod` türünü baştan yazar; `npx` yoksa çalışmaz, Türkçe kurulum adımı verir, kurmaz | var (31d) |
 | `yh topla tara` | araç denetimi + envanter, salt okuma; `_durum/toplama.json` yazar | yok (30b, 31) |
 | `yh topla uygula` | arşiv etiketi + bundle, onaylı kalemler sırayla, her adımda taban testi; kırmızıda adım geri, sorun açılır | yok (32a, 34) |
 | `yh topla dogrula` | her eski uç commit etiketle erişilebilir mi; değilse dur | yok (32b) |

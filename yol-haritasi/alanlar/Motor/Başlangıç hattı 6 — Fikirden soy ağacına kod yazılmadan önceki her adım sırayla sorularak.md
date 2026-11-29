@@ -12,7 +12,7 @@ efor: opus-high
   - sade:: Eksik araç varsa nasıl kurulacağı Türkçe söylenir, sorulmadan kurulmaz.
   - efor:: sonnet-medium
   - kanit:: test 4/4 tests.test_toplama_arac; ruff temiz; mypy temiz; dosya: motor/yolharitasi/toplama_arac.py
-- [ ] **31** Envanter, salt okuma [id:: mot-bas-31] ^mot-bas-31
+- [x] **31** Envanter, salt okuma [id:: mot-bas-31] ^mot-bas-31
   - kaynak:: [[F-0027 Dağınık projeyi kayıpsız toplama dal, dağılmış kod, ölü kod]]
   - sade:: Projede dağınık ne varsa dokunmadan listelenir.
   - efor:: sonnet-medium
@@ -31,10 +31,11 @@ efor: opus-high
     - sade:: Hiç kullanılmayan kod ve dosyalar bulunur.
     - efor:: sonnet-medium
     - kanit:: test 12/12 tests/test_toplama_olu.py; tam takım 1199 test, 2 hata önceden var (test_kasa_temiz, test_bekci: K-0124 adında Varez); ruff, mypy temiz; dosya: motor/yolharitasi/toplama_olu.py
-  - [ ] **31d** Kopya kod: jscpd ile kopyala yapıştır kümeleri [id:: mot-bas-31d] ^mot-bas-31d
+  - [x] **31d** Kopya kod: jscpd ile kopyala yapıştır kümeleri [id:: mot-bas-31d] ^mot-bas-31d
     - kaynak:: [[F-0027 Dağınık projeyi kayıpsız toplama dal, dağılmış kod, ölü kod]]
     - sade:: Projede çoğalmış aynı kod parçaları bulunur.
     - efor:: sonnet-medium
+    - kanit:: test 13/13 tests/test_toplama_kopyakod.py; tam takım 1212 test, 2 hata önceden var (test_kasa_temiz, test_bekci: K-0124 adında Varez); ruff, mypy temiz; dosya: motor/yolharitasi/toplama_kopyakod.py
 - [ ] **32** Kayıpsızlık güvencesi [id:: mot-bas-32] ^mot-bas-32
   - kaynak:: [[F-0027 Dağınık projeyi kayıpsız toplama dal, dağılmış kod, ölü kod]]
   - sade:: Hiçbir şey silinmeden önce geri getirilebilir yedeği alınır.

@@ -3846,3 +3846,13 @@
 {"zaman": "2026-11-29T17:34:36+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261129-173436", "sha": "2f7c30dfa2", "neden": "MOT-BAS-31c öncesi"}
 {"zaman": "2026-11-29T17:42:17+03:00", "olay": "bitti", "id": "mot-bas-31c", "kanit": "test 12/12 tests/test_toplama_olu.py; tam takım 1199 test, 2 hata önceden var (test_kasa_temiz, test_bekci: K-0124 adında Varez); ruff, mypy temiz; dosya: motor/yolharitasi/toplama_olu.py", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
 {"zaman": "2026-11-29T17:42:24+03:00", "olay": "kos_kaydet", "id": "mot-bas-31c", "sonuc": "tamam", "ozet": "Yeni dosyalar `toplama_olu.py` ve `tests/test_toplama_olu.py`. `cli.py`'ye `toplama-olu` komutu eklendi. Commit atmadım.", "arac": 21, "token": 835920}
+{"zaman": "2026-11-29T17:42:24+03:00", "olay": "kos_commit", "id": "mot-bas-31c", "sha": "c22b212", "dosya": 11, "onek": "yh kos"}
+{"zaman": "2026-11-29T17:42:24+03:00", "olay": "kos_sur_tur", "id": "mot-bas-31c", "sonuc": "TAMAM"}
+{"zaman": "2026-11-29T17:42:25+03:00", "olay": "kos_sur_bitti", "neden": "motor kodu değişti: sürücü yeni süreçte yeniden başlıyor"}
+{"zaman": "2026-11-29T17:42:25+03:00", "olay": "kos_devret", "pid": 9812, "azami": 81, "kip": "kos"}
+{"zaman": "2026-11-29T17:42:26+03:00", "olay": "kos_sur_basla", "kip": "kos"}
+{"zaman": "2026-11-29T17:42:26+03:00", "olay": "basla", "id": "mot-bas-31d", "zorla": null, "oturum": null}
+{"zaman": "2026-11-29T17:42:27+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261129-174226", "sha": "4cf8e4a9f3", "neden": "MOT-BAS-31d öncesi"}
+{"zaman": "2026-11-29T17:50:28+03:00", "olay": "bitti", "id": "mot-bas-31d", "kanit": "test 13/13 tests/test_toplama_kopyakod.py; tam takım 1212 test, 2 hata önceden var (test_kasa_temiz, test_bekci: K-0124 adında Varez); ruff, mypy temiz; dosya: motor/yolharitasi/toplama_kopyakod.py", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-29T17:50:28+03:00", "olay": "otomatik_bitti", "id": "mot-bas-31"}
+{"zaman": "2026-11-29T17:50:34+03:00", "olay": "kos_kaydet", "id": "mot-bas-31d", "sonuc": "tamam", "ozet": "durum: bitti · Projede çoğalmış kopya kod parçaları artık jscpd ile kümelenip bulunuyor. Araç yoksa kurulum adımı söylenir, kurmaz.", "arac": 30, "token": 1100351}

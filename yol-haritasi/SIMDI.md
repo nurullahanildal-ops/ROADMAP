@@ -1,7 +1,7 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %86 (403 / 464 yaprak) · güncellendi 2026-11-29T17:42:17+03:00
+yol-haritasi · %87 (404 / 464 yaprak) · güncellendi 2026-11-29T17:50:28+03:00
 
 ▶ **[[Herkese açık sürüm — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-1m|YAY-HER-1m]]** Tarayıcıyla paylaşım: harita bitince Claude, Claude in Chrome ile GitHub'da yetenek reposunu açar; About, topics, README docs/YAYIN-METNI.md'den; şimdilik bekler (kişi izni 2026-11-26, başlarken son kez söylenir) · sırada
   Yayın › Herkese açık sürüm › 1 › 1m
@@ -9,15 +9,15 @@ yol-haritasi · %86 (403 / 464 yaprak) · güncellendi 2026-11-29T17:42:17+03:00
 ## Sırada
 
 1. [[Herkese açık sürüm — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-1m|YAY-HER-1m]] Tarayıcıyla paylaşım: harita bitince Claude, Claude in Chrome ile GitHub'da yetenek reposunu açar; About, topics, README docs/YAYIN-METNI.md'den; şimdilik bekler (kişi izni 2026-11-26, başlarken son kez söylenir)
-2. [[Başlangıç hattı 6 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-31d|MOT-BAS-31d]] Kopya kod: jscpd ile kopyala yapıştır kümeleri
-3. [[Başlangıç hattı 6 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-32a|MOT-BAS-32a]] Yıkıcı adımdan önce arşiv etiketleri ve bir kez tüm geçmişin bundle yedeği
-4. [[Başlangıç hattı 6 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-32b|MOT-BAS-32b]] Topla doğrula: her eski uç commit etiketle erişilebilir mi, değilse dur
-5. [[Başlangıç hattı 6 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-32c|MOT-BAS-32c]] Topla geri: etiketten dönüş, dal aracının geri alması varsa o
-6. [[Başlangıç hattı 6 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-33a|MOT-BAS-33a]] Kalem başına öneri: birleştir, taşı, arşivle ve sil, dondur, kişiye; ölü ve kopya kod madde olur
-7. [[Başlangıç hattı 6 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-34a|MOT-BAS-34a]] Onaylı kalemler sırayla, her adımdan sonra taban testleri; kırmızıda adım geri alınır, sorun açılır
-8. [[Başlangıç hattı 6 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-34b|MOT-BAS-34b]] Ölü kod silme grup başına tek commit, mesajda geri alma yolu; testler yeşilse
-9. [[Başlangıç hattı 7 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-37a|MOT-BAS-37a]] Sorun türü guvenlik + ciddiyet (kritik, yüksek, orta, düşük); kritik engel + P0, öteki kayıt
-10. [[Başlangıç hattı 7 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-37b|MOT-BAS-37b]] yh guvenlik liste: açık, düzeldi, doğrulandı
+2. [[Başlangıç hattı 6 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-32a|MOT-BAS-32a]] Yıkıcı adımdan önce arşiv etiketleri ve bir kez tüm geçmişin bundle yedeği
+3. [[Başlangıç hattı 6 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-32b|MOT-BAS-32b]] Topla doğrula: her eski uç commit etiketle erişilebilir mi, değilse dur
+4. [[Başlangıç hattı 6 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-32c|MOT-BAS-32c]] Topla geri: etiketten dönüş, dal aracının geri alması varsa o
+5. [[Başlangıç hattı 6 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-33a|MOT-BAS-33a]] Kalem başına öneri: birleştir, taşı, arşivle ve sil, dondur, kişiye; ölü ve kopya kod madde olur
+6. [[Başlangıç hattı 6 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-34a|MOT-BAS-34a]] Onaylı kalemler sırayla, her adımdan sonra taban testleri; kırmızıda adım geri alınır, sorun açılır
+7. [[Başlangıç hattı 6 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-34b|MOT-BAS-34b]] Ölü kod silme grup başına tek commit, mesajda geri alma yolu; testler yeşilse
+8. [[Başlangıç hattı 7 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-37a|MOT-BAS-37a]] Sorun türü guvenlik + ciddiyet (kritik, yüksek, orta, düşük); kritik engel + P0, öteki kayıt
+9. [[Başlangıç hattı 7 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-37b|MOT-BAS-37b]] yh guvenlik liste: açık, düzeldi, doğrulandı
+10. [[Başlangıç hattı 7 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-37c|MOT-BAS-37c]] Kos işçi paketi ve skill kuralı: yolda görülen açık kaydedilir
 
 ## Kişi kararı bekliyor
 
@@ -32,4 +32,4 @@ yol-haritasi · %86 (403 / 464 yaprak) · güncellendi 2026-11-29T17:42:17+03:00
 
 - [[S-0040 yh kos 2 deneme kapanmadı]] (engel)
 
-Biten / iptal yaprak: 409
+Biten / iptal yaprak: 410
