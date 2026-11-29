@@ -301,6 +301,8 @@ table.komutlar{border-collapse:collapse;width:100%}table.komutlar th,table.komut
     if (h) h.lastChild.textContent = h.lastChild.textContent.replace(/\((\d+)\)/, function (_, n) { return "(" + Math.max(0, Number(n) - 1) + ")"; });
   }
   var canliKod = "", canliAcik = false;
+  var gez = window.gezintiYeni();
+  function okuCiz(r) { document.getElementById("okuyucu").innerHTML = window.okuyucuHtml(r, r && r.ok ? gez : null); }
   function isaretle() {
     Array.prototype.forEach.call(document.querySelectorAll(".mad"), function (b) {
       b.classList.toggle("calisiyor", !!canliKod && b.getAttribute("data-kod") === canliKod);
@@ -331,7 +333,7 @@ table.komutlar{border-collapse:collapse;width:100%}table.komutlar th,table.komut
     }
     if (d.arasonuc) { document.getElementById("arasonuc").innerHTML = window.araSonucHtml(d.arasonuc); return; }
     if (d.canlimd) { if (canliAcik) document.getElementById("okuyucu").innerHTML = window.okuyucuHtml(d.canlimd); return; } // CANLI.md izlenir: çekmece açıksa canlı yenilenir
-    if (d.notsonuc) { canliAcik = false; document.getElementById("okuyucu").innerHTML = window.okuyucuHtml(d.notsonuc); return; }
+    if (d.notsonuc) { canliAcik = false; if (d.notsonuc.ok) gez = window.gezintiBagla(gez, d.notsonuc); okuCiz(d.notsonuc); return; }
     if (d.duzen !== undefined && !duzenGeldi) { duzenGeldi = true; if (d.duzen) ds.duzen = d.duzen; duzenUygula(); }
     if (d.beyin !== undefined) window.beyinVarYap(d.beyin);
     if (d.canli !== undefined) canliKod = d.canli || "";
@@ -407,7 +409,9 @@ table.komutlar{border-collapse:collapse;width:100%}table.komutlar th,table.komut
     }
     var ed = t.closest ? t.closest(".editorde") : null;
     if (ed) { if (vs) vs.postMessage({ editorde: { yol: ed.getAttribute("data-yol") } }); return; }
-    if (t.classList.contains("okkapat")) { canliAcik = false; document.getElementById("okuyucu").innerHTML = ""; return; }
+    var ogb = t.closest ? t.closest(".okgeri, .okileri") : null;
+    if (ogb) { if (ogb.disabled) return; gez = ogb.classList.contains("okgeri") ? window.gezintiGeri(gez) : window.gezintiIleri(gez); okuCiz(window.gezintiSonuc(gez)); return; }
+    if (t.classList.contains("okkapat")) { canliAcik = false; gez = window.gezintiYeni(); document.getElementById("okuyucu").innerHTML = ""; return; }
     var a = t.closest ? t.closest(".ac") : null;
     if (a) { // Tıkla aç: VS Code paneli notu ilgili satırda açar
       e.preventDefault();

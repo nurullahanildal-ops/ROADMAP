@@ -4109,3 +4109,13 @@
 {"zaman": "2026-11-29T21:22:51+03:00", "olay": "bitti", "id": "mot-hrt-27c", "kanit": "test 1288 çalıştı, 3 hata önceden var (test_bekci, test_kasa_temiz: K-0124 dosya adında Varez; test_haritaveri_ayrinti süre 2,08 sn); yeni tests/test_komut_tek_kaynak.py 4/4 geçti; ruff temiz; mypy temiz; dosya: motor/yolharitasi/komutlar.py", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
 {"zaman": "2026-11-29T21:22:51+03:00", "olay": "otomatik_bitti", "id": "mot-hrt-27"}
 {"zaman": "2026-11-29T21:23:03+03:00", "olay": "kos_kaydet", "id": "mot-hrt-27c", "sonuc": "tamam", "ozet": "`yh kos onceki-test` sırasında takım yeniden koştu ve bu sefer 6 hata ile 40 hata (error) verdi. Nedenini bakmadım; ağaç paylaşıldığı için eşzamanlı koşu olabil", "arac": 24, "token": 823413}
+{"zaman": "2026-11-29T21:23:03+03:00", "olay": "kos_commit", "id": "mot-hrt-27c", "sha": "16d7058", "dosya": 11, "onek": "yh kos"}
+{"zaman": "2026-11-29T21:23:03+03:00", "olay": "kos_sur_tur", "id": "mot-hrt-27c", "sonuc": "TAMAM"}
+{"zaman": "2026-11-29T21:23:04+03:00", "olay": "kos_sur_bitti", "neden": "motor kodu değişti: sürücü yeni süreçte yeniden başlıyor"}
+{"zaman": "2026-11-29T21:23:04+03:00", "olay": "kos_devret", "pid": 57240, "azami": 82, "kip": "kos"}
+{"zaman": "2026-11-29T21:23:05+03:00", "olay": "kos_sur_basla", "kip": "kos"}
+{"zaman": "2026-11-29T21:23:05+03:00", "olay": "basla", "id": "mot-hrt-19b-3", "zorla": null, "oturum": null}
+{"zaman": "2026-11-29T21:23:06+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261129-212306", "sha": "93d9205639", "neden": "MOT-HRT-19b-3 öncesi"}
+{"zaman": "2026-11-29T21:23:42+03:00", "olay": "bitti", "id": "mot-hrt-19b-3", "kanit": "test 36/36; dosya: tests/test_okuyucu_gezinti.py; dosya: harita/kokpit.js; dosya: harita/harita.html", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-29T21:23:42+03:00", "olay": "otomatik_bitti", "id": "mot-hrt-19b"}
+{"zaman": "2026-11-29T21:23:47+03:00", "olay": "kos_kaydet", "id": "mot-hrt-19b-3", "sonuc": "tamam", "ozet": "durum: bitti · Okuyucuda artık Geri ve İleri düğmesi var. Yeni nota geçince ileri geçmişi silinir. Düğme geçmişin ucunda kapalı kalır.", "arac": 7, "token": 195656}

@@ -74,7 +74,7 @@ kod: MOT-HRT
     - kaynak:: [[F-0019 Obsidian rahatlığı harita paneline; Obsidian kalkar]]
     - efor:: sonnet-medium
     - kanit:: test 833/833; tests/test_eklenti_not.py 4 test; ruff ve mypy temiz; extension.js notYolu/notSadelestir/notOku, kokpit.js mdCiz
-  - [ ] **19b** Bağ çözümü: [[ad]], [[ad#bölüm]], [[ad|takma]] dosya adıyla; tıklayınca panelde açılır; Geri / İleri; çözülmeyen soluk (test) [id:: mot-hrt-19b] [dependsOn:: mot-hrt-19a] ^mot-hrt-19b
+  - [x] **19b** Bağ çözümü: [[ad]], [[ad#bölüm]], [[ad|takma]] dosya adıyla; tıklayınca panelde açılır; Geri / İleri; çözülmeyen soluk (test) [id:: mot-hrt-19b] [dependsOn:: mot-hrt-19a] ^mot-hrt-19b
     - kaynak:: [[F-0019 Obsidian rahatlığı harita paneline; Obsidian kalkar]]
     - efor:: sonnet-medium
     - sorun:: S-0035

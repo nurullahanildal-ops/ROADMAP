@@ -65,7 +65,7 @@ kod: MOT-HRT
   - dosyalar:: harita/kokpit.js,tests/test_harita_bag_cizim.py
   - sade:: Notta bağa tıklayınca ilgili not panelde açılır; bulunamayan bağ soluk görünür.
   - kanit:: test 40/40 (test_harita_bag_cizim 6 yeni + okuyucu/kokpit); dosya: harita/kokpit.js, tests/test_harita_bag_cizim.py
-- [ ] **19b-3** Okuyucu Geri / İleri: gezinti geçmişi, düğmeler, uçlarda kapalı (test) [id:: mot-hrt-19b-3] [dependsOn:: mot-hrt-19b-2] ^mot-hrt-19b-3
+- [x] **19b-3** Okuyucu Geri / İleri: gezinti geçmişi, düğmeler, uçlarda kapalı (test) [id:: mot-hrt-19b-3] [dependsOn:: mot-hrt-19b-2] ^mot-hrt-19b-3
   - ust:: mot-hrt-19b
   - kabul:: okuyucuda gezinti yığını; bağla açınca ileri yığını silinir; Geri / İleri düğmesi uçta devre dışı; test geçer
   - boyut:: S
@@ -73,6 +73,7 @@ kod: MOT-HRT
   - dosyalar:: harita/kokpit.js,harita/harita.html
   - sade:: Okuyucuda önceki ve sonraki nota dönen Geri ve İleri düğmeleri.
   - oncelik:: P2
+  - kanit:: test 36/36; dosya: tests/test_okuyucu_gezinti.py; dosya: harita/kokpit.js; dosya: harita/harita.html
 - [x] **33** Motor komutları: commit, birleştir, push, depo aç [id:: mot-hrt-33] ^mot-hrt-33
   - kaynak:: [[F-0026 Kokpitte Commit et, Ana dala birleştir, Push et]]
   - sade:: Kaydetme, birleştirme ve gönderme işleri yh komutu olur.

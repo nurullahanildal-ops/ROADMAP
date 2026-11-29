@@ -353,7 +353,9 @@ function basla(v) {
   if (biten > 3) return "";
   var s = p.simdi || ((p.siradaki || [])[0]);
   var ilk = s ? "<p>İlk adım: " + kod(s) + "</p>" : "<p>İlk adım: haritaya ilk işi ekle.</p>";
-  var k = [["/yh", "kaldığın yerden sürer, sıradaki adımı söyler"], ["/yh-kur", "bu projeye yh kurar"],
+  var kb = ((v.komutlar || {}).basla || []);
+  var k = kb.length ? kb.map(function (x) { return [esc(x.komut), x.ne]; }) :
+    [["/yh", "kaldığın yerden sürer, sıradaki adımı söyler"], ["/yh-kur", "bu projeye yh kurar"],
     ["yh ekle", "haritaya iş ekler"], ["yh goster &lt;ID&gt;", "bir işin ayrıntısını gösterir"]];
   return '<section class="basla"><h3>Buradan başla</h3>' + ilk +
     liste(k.map(function (x) { return "<code>" + x[0] + "</code> " + esc(x[1]); })) + "</section>";
@@ -365,10 +367,27 @@ function oku(tur, ref, ic) {
 }
 
 // Okuyucu paneli: eklentiden gelen {ok, yol, ad, md} sonucunu çizer; "Editörde aç" düğmesi notu VS Code'da açar.
-function okuyucuHtml(sonuc) {
+// Gezinti geçmişi (MOT-HRT-19b-3): {yigin:[sonuc], i}; yeni not açınca ileri yığını silinir, Geri / İleri uçta kapalı.
+function gezintiYeni() { return { yigin: [], i: -1 }; }
+function gezintiBagla(g, sonuc) {
+  var yigin = (g.yigin || []).slice(0, g.i + 1);
+  var son = yigin[yigin.length - 1];
+  if (son && sonuc && son.yol && son.yol === sonuc.yol) { yigin[yigin.length - 1] = sonuc; return { yigin: yigin, i: yigin.length - 1 }; }
+  yigin.push(sonuc);
+  return { yigin: yigin, i: yigin.length - 1 };
+}
+function gezintiGeriVar(g) { return !!g && g.i > 0; }
+function gezintiIleriVar(g) { return !!g && g.i >= 0 && g.i < g.yigin.length - 1; }
+function gezintiGeri(g) { return gezintiGeriVar(g) ? { yigin: g.yigin, i: g.i - 1 } : g; }
+function gezintiIleri(g) { return gezintiIleriVar(g) ? { yigin: g.yigin, i: g.i + 1 } : g; }
+function gezintiSonuc(g) { return g && g.i >= 0 ? g.yigin[g.i] : null; }
+
+function okuyucuHtml(sonuc, gez) {
   var r = sonuc || {};
+  var gd = gez ? '<button type="button" class="okgeri"' + (gezintiGeriVar(gez) ? "" : " disabled") + ' title="Geri">←</button>' +
+    '<button type="button" class="okileri"' + (gezintiIleriVar(gez) ? "" : " disabled") + ' title="İleri">→</button>' : "";
   if (!r.ok) return '<aside class="okuyucu"><p class="sade">Not açılamadı: ' + esc(r.hata || "bilinmeyen hata") + '</p><button type="button" class="okkapat">Kapat</button></aside>';
-  return '<aside class="okuyucu"><header><h3>' + esc(r.ad || "") + '</h3>' +
+  return '<aside class="okuyucu"><header>' + gd + '<h3>' + esc(r.ad || "") + '</h3>' +
     '<button type="button" class="editorde" data-yol="' + esc(r.yol || "") + '">Editörde aç</button>' +
     '<button type="button" class="okkapat">Kapat</button></header><div class="okgovde">' + mdCiz(r.md, r.cozum) + "</div></aside>";
 }
@@ -1014,7 +1033,7 @@ if (typeof document !== "undefined" && document.addEventListener) {
   });
 }
 
-if (typeof module !== "undefined") module.exports = { komutlarHtml: komutlarHtml, sekmeYap: sekmeYap, yerlesimHtml: yerlesimHtml, buradaKod: buradaKod, PANELLER: PANELLER, panelGenislik: panelGenislik, metroAgacHtml: metroAgacHtml, maddeAciklamaHtml: maddeAciklamaHtml, canliBantHtml: canliBantHtml, soruTemiz: soruTemiz, cevaplananHtml: cevaplananHtml, beyinVarYap: beyinVarYap, ustSerit: ustSerit, mdCiz: mdCiz, bagSlug: bagSlug, bolumeKay: bolumeKay, araSonucHtml: araSonucHtml, okuyucuHtml: okuyucuHtml, yerlesimHtml: yerlesimHtml, sonBakisHtml: sonBakisHtml, suzgecHtml: suzgecHtml, kokpitHtml: kokpitHtml, yolHtml: yolHtml, metroHtml: metroHtml, metroHatHtml: metroHatHtml, hatCekmeceHtml: hatCekmeceHtml, metroCekmeceHtml: metroCekmeceHtml, cekmeceHtml: cekmeceHtml, toplamaPanel: toplamaPanel, esc: esc };
+if (typeof module !== "undefined") module.exports = { gezintiYeni: gezintiYeni, gezintiBagla: gezintiBagla, gezintiGeri: gezintiGeri, gezintiIleri: gezintiIleri, gezintiSonuc: gezintiSonuc, komutlarHtml: komutlarHtml, sekmeYap: sekmeYap, yerlesimHtml: yerlesimHtml, buradaKod: buradaKod, PANELLER: PANELLER, panelGenislik: panelGenislik, metroAgacHtml: metroAgacHtml, maddeAciklamaHtml: maddeAciklamaHtml, canliBantHtml: canliBantHtml, soruTemiz: soruTemiz, cevaplananHtml: cevaplananHtml, beyinVarYap: beyinVarYap, ustSerit: ustSerit, mdCiz: mdCiz, bagSlug: bagSlug, bolumeKay: bolumeKay, araSonucHtml: araSonucHtml, okuyucuHtml: okuyucuHtml, yerlesimHtml: yerlesimHtml, sonBakisHtml: sonBakisHtml, suzgecHtml: suzgecHtml, kokpitHtml: kokpitHtml, yolHtml: yolHtml, metroHtml: metroHtml, metroHatHtml: metroHatHtml, hatCekmeceHtml: hatCekmeceHtml, metroCekmeceHtml: metroCekmeceHtml, cekmeceHtml: cekmeceHtml, toplamaPanel: toplamaPanel, esc: esc };
 if (typeof window !== "undefined") {
   window.araSonucHtml = araSonucHtml;
   window.canliBantHtml = canliBantHtml;
