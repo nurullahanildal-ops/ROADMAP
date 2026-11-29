@@ -3856,3 +3856,12 @@
 {"zaman": "2026-11-29T17:50:28+03:00", "olay": "bitti", "id": "mot-bas-31d", "kanit": "test 13/13 tests/test_toplama_kopyakod.py; tam takım 1212 test, 2 hata önceden var (test_kasa_temiz, test_bekci: K-0124 adında Varez); ruff, mypy temiz; dosya: motor/yolharitasi/toplama_kopyakod.py", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
 {"zaman": "2026-11-29T17:50:28+03:00", "olay": "otomatik_bitti", "id": "mot-bas-31"}
 {"zaman": "2026-11-29T17:50:34+03:00", "olay": "kos_kaydet", "id": "mot-bas-31d", "sonuc": "tamam", "ozet": "durum: bitti · Projede çoğalmış kopya kod parçaları artık jscpd ile kümelenip bulunuyor. Araç yoksa kurulum adımı söylenir, kurmaz.", "arac": 30, "token": 1100351}
+{"zaman": "2026-11-29T17:50:35+03:00", "olay": "kos_commit", "id": "mot-bas-31d", "sha": "089434d", "dosya": 14, "onek": "yh kos"}
+{"zaman": "2026-11-29T17:50:35+03:00", "olay": "kos_sur_tur", "id": "mot-bas-31d", "sonuc": "TAMAM"}
+{"zaman": "2026-11-29T17:50:36+03:00", "olay": "kos_sur_bitti", "neden": "motor kodu değişti: sürücü yeni süreçte yeniden başlıyor"}
+{"zaman": "2026-11-29T17:50:36+03:00", "olay": "kos_devret", "pid": 44836, "azami": 80, "kip": "kos"}
+{"zaman": "2026-11-29T17:50:36+03:00", "olay": "kos_sur_basla", "kip": "kos"}
+{"zaman": "2026-11-29T17:50:36+03:00", "olay": "basla", "id": "mot-bas-32a", "zorla": null, "oturum": null}
+{"zaman": "2026-11-29T17:50:37+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261129-175037", "sha": "3d6b9a0572", "neden": "MOT-BAS-32a öncesi"}
+{"zaman": "2026-11-29T18:01:26+03:00", "olay": "bitti", "id": "mot-bas-32a", "kanit": "test 7/7 tests/test_toplama_guvence.py (dağınık depo: 3 dal, 2 stash biri reflog'da, ayrık worktree, commit'siz iş; yıkım + gc sonrası bundle'dan her uç geri); tam takım 1219 test, 2 hata önceden var (test_kasa_temiz, test_bekci: K-0124 adında Varez); ruff, mypy temiz; dosya: motor/yolharitasi/toplama_guvence.py", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-29T18:01:33+03:00", "olay": "kos_kaydet", "id": "mot-bas-32a", "sonuc": "tamam", "ozet": "durum: bitti · Toplama silme yapmadan önce her dala, rafa ve kaydedilmemiş işe etiket koyuyor ve bütün geçmişi tek dosyaya yedekliyor; testte her şey geri geldi", "arac": 19, "token": 853103}

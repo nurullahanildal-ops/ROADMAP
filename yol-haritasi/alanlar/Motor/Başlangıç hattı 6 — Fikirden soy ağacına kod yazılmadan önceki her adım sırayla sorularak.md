@@ -40,10 +40,11 @@ efor: opus-high
   - kaynak:: [[F-0027 Dağınık projeyi kayıpsız toplama dal, dağılmış kod, ölü kod]]
   - sade:: Hiçbir şey silinmeden önce geri getirilebilir yedeği alınır.
   - efor:: sonnet-medium
-  - [ ] **32a** Yıkıcı adımdan önce arşiv etiketleri ve bir kez tüm geçmişin bundle yedeği [id:: mot-bas-32a] ^mot-bas-32a
+  - [x] **32a** Yıkıcı adımdan önce arşiv etiketleri ve bir kez tüm geçmişin bundle yedeği [id:: mot-bas-32a] ^mot-bas-32a
     - kaynak:: [[F-0027 Dağınık projeyi kayıpsız toplama dal, dağılmış kod, ölü kod]]
     - sade:: Her dalın ve rafın ucu etiketlenir, bütün geçmiş tek dosyaya yedeklenir.
     - efor:: opus-high
+    - kanit:: test 7/7 tests/test_toplama_guvence.py (dağınık depo: 3 dal, 2 stash biri reflog'da, ayrık worktree, commit'siz iş; yıkım + gc sonrası bundle'dan her uç geri); tam takım 1219 test, 2 hata önceden var (test_kasa_temiz, test_bekci: K-0124 adında Varez); ruff, mypy temiz; dosya: motor/yolharitasi/toplama_guvence.py
   - [ ] **32b** Topla doğrula: her eski uç commit etiketle erişilebilir mi, değilse dur [id:: mot-bas-32b] ^mot-bas-32b
     - kaynak:: [[F-0027 Dağınık projeyi kayıpsız toplama dal, dağılmış kod, ölü kod]]
     - sade:: Toplamadan sonra kayıp olmadığı denetlenir.
