@@ -16,10 +16,11 @@ efor: opus-high
   - kaynak:: [[F-0027 Dağınık projeyi kayıpsız toplama dal, dağılmış kod, ölü kod]]
   - sade:: Projede dağınık ne varsa dokunmadan listelenir.
   - efor:: sonnet-medium
-  - [ ] **31a** Dallar, stash, worktree, commit'siz iş: önde ve geride, birleşmiş mi, yaş, dosyalar [id:: mot-bas-31a] ^mot-bas-31a
+  - [x] **31a** Dallar, stash, worktree, commit'siz iş: önde ve geride, birleşmiş mi, yaş, dosyalar [id:: mot-bas-31a] ^mot-bas-31a
     - kaynak:: [[F-0027 Dağınık projeyi kayıpsız toplama dal, dağılmış kod, ölü kod]]
     - sade:: Her dalın ne kadar iş taşıdığı ve ana dala katılıp katılmadığı bulunur.
     - efor:: opus-high
+    - kanit:: test 9/9 (tests/test_toplama_git.py: birleşmiş, squash, cherry-pick, benzersiz dal; uzak izleyici, yalnız uzak dal, ayrık HEAD; stash izlenmeyen dahil; worktree commit'siz; commit'siz hazır/değişik/izsiz; salt okuma ref/nesne/status değişmez; kalem no kararlı, onay yeniden taramada kalır) · dosya: motor/yolharitasi/toplama_git.py · ruff temiz, mypy 83 dosya temiz · tam takım 1175 testte 2 hata (test_bekci, test_kasa_temiz: K-0124 dosya adı) önceki-test tabanında da var
   - [ ] **31b** Kopya ve yedek klasörler: ad deseni ve dosya karması ile ana kodda olmayan ya da farklı dosyalar [id:: mot-bas-31b] ^mot-bas-31b
     - kaynak:: [[F-0027 Dağınık projeyi kayıpsız toplama dal, dağılmış kod, ölü kod]]
     - sade:: Eski ve yedek klasörlerde kalmış farklı dosyalar bulunur.
