@@ -43,6 +43,7 @@ The commands and notes are in Turkish.
 | `/yh-fikir <note>` | New idea: questions, research, placement on the map |
 | `/yh-kos` | Day run: subagent chain, stops when you type |
 | `/yh-gece` | Night run: waits at limits, leaves a morning report |
+| `/yh-ikinci` | Second agent: runs the item you pick while a run is live, with a conflict check |
 | `/yh-sorgula` | Catch wrong decisions and misleading docs before code is written |
 | `/yh-yapilanlar` | What the last run did, in plain words |
 | `/yh-tumyapilanlar` | Everything done since the start |

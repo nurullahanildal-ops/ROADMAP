@@ -23,7 +23,7 @@ kod: MOT-KOS
   - sade:: Kişi sorun var dediyse koşu o işi tekrar tekrar almasın, önce sorunu sorsun
   - bulundu:: mot-hrt-16f
   - kanit:: test 21/21 tests.test_suzgec (yeni: test_son_cevap_olumsuzsa_eski_onay_gecmez, test_olumsuz_cevap_tanima); tam koşu 1317 test, 5 hata önceden var (kos onceki-test HEAD: bekci, webview x2, kasa_temiz; test_2000_madde tek başına OK, yük altında süre); ruff temiz, mypy temiz; dosya: motor/yolharitasi/suzgec.py
-- [ ] **41** İkinci ajan: canlı koşu sürerken kişinin verdiği iş [id:: mot-kos-41] ^mot-kos-41
+- [x] **41** İkinci ajan: canlı koşu sürerken kişinin verdiği iş [id:: mot-kos-41] ^mot-kos-41
   - kaynak:: [[F-0022 İkinci ajan canlı koşu sürerken kişinin verdiği iş]]
   - efor:: sonnet-medium
   - [x] **41a** yh ikinci KOD [--onay]: canlı maddeye karşı çakışma raporu (aynı madde, üst/alt, alan, dosya, dependsOn); red, UYARI ya da onaylıysa bu oturumda basla (test) [id:: mot-kos-41a] ^mot-kos-41a
@@ -38,9 +38,10 @@ kod: MOT-KOS
     - kaynak:: [[F-0022 İkinci ajan canlı koşu sürerken kişinin verdiği iş]]
     - efor:: sonnet-medium
     - kanit:: test 19/19 tests.test_ikinci_dugme (CanliKosuTesti 7 yeni: canlı sürücüde ID'siz basla red, ID'li serbest, sürücü alt oturumu serbest, kos sonraki ikinci sohbette DUR (sürücü ve sohbet koşusu), sürücü sec ikinci işi ve aynı alanda çakışanı geçer); tam takım 1330: 5 hata önceden var (bekci, webview x2, kasa_temiz HEAD'de de; test_2000_madde süre 2.22>2.0 yük); ruff temiz, mypy 97 dosya temiz; dosya: motor/yolharitasi/islem.py
-  - [ ] **41d** /yh-ikinci komutu, reference/kos.md ve TASARIM ilgili bölüm [id:: mot-kos-41d] ^mot-kos-41d
+  - [x] **41d** /yh-ikinci komutu, reference/kos.md ve TASARIM ilgili bölüm [id:: mot-kos-41d] ^mot-kos-41d
     - kaynak:: [[F-0022 İkinci ajan canlı koşu sürerken kişinin verdiği iş]]
     - efor:: sonnet-medium
+    - kanit:: test 13/13 tests.test_ikinci_komut + test_komut_tek_kaynak + test_readme (3 yeni: komut akışı, komut haritası, kos.md/TASARIM bölümü); tam takım 1333 testte 6 hata: 5'i önceden var (yh kos onceki-test: bekci, webview x2, kasa_temiz) + test_2000_madde yük altında süre, tek başına OK; ruff temiz; mypy 97 dosya temiz; dosya: commands/yh-ikinci.md
   - [x] **41e** Metro haritada seçili madde için Ajan başlat düğmesi: denetim, red / uyarı panelde, terminale claude "/yh-ikinci KOD" (kokpit testi) [id:: mot-kos-41e] ^mot-kos-41e
     - kaynak:: [[F-0022 İkinci ajan canlı koşu sürerken kişinin verdiği iş]]
     - efor:: sonnet-medium

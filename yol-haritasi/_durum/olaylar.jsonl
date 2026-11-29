@@ -4244,3 +4244,13 @@
 {"zaman": "2026-11-29T23:54:57+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261129-235457", "sha": "911a95747a", "neden": "MOT-KOS-41c öncesi"}
 {"zaman": "2026-11-30T00:16:30+03:00", "olay": "bitti", "id": "mot-kos-41c", "kanit": "test 19/19 tests.test_ikinci_dugme (CanliKosuTesti 7 yeni: canlı sürücüde ID'siz basla red, ID'li serbest, sürücü alt oturumu serbest, kos sonraki ikinci sohbette DUR (sürücü ve sohbet koşusu), sürücü sec ikinci işi ve aynı alanda çakışanı geçer); tam takım 1330: 5 hata önceden var (bekci, webview x2, kasa_temiz HEAD'de de; test_2000_madde süre 2.22>2.0 yük); ruff temiz, mypy 97 dosya temiz; dosya: motor/yolharitasi/islem.py", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
 {"zaman": "2026-11-30T00:16:38+03:00", "olay": "kos_kaydet", "id": "mot-kos-41c", "sonuc": "tamam", "ozet": "Yeni 7 testle birlikte bu dosyadaki 19 testin hepsi geçti. Ruff ve mypy temiz çıktı. Tam takım 1330 testte 5 hata verdi. Bunların 4'ü değişiklik yapılmamış sürü", "arac": 26, "token": 1153704}
+{"zaman": "2026-11-30T00:16:39+03:00", "olay": "kos_commit", "id": "mot-kos-41c", "sha": "ece2b9b", "dosya": 11, "onek": "yh kos"}
+{"zaman": "2026-11-30T00:16:39+03:00", "olay": "kos_sur_tur", "id": "mot-kos-41c", "sonuc": "TAMAM"}
+{"zaman": "2026-11-30T00:16:40+03:00", "olay": "kos_sur_bitti", "neden": "motor kodu değişti: sürücü yeni süreçte yeniden başlıyor"}
+{"zaman": "2026-11-30T00:16:41+03:00", "olay": "kos_devret", "pid": 5752, "azami": 92, "kip": "kos"}
+{"zaman": "2026-11-30T00:16:41+03:00", "olay": "kos_sur_basla", "kip": "kos"}
+{"zaman": "2026-11-30T00:16:42+03:00", "olay": "basla", "id": "mot-kos-41d", "zorla": null, "oturum": null, "cakisma_onayli": null}
+{"zaman": "2026-11-30T00:16:42+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261130-001642", "sha": "392ec1e547", "neden": "MOT-KOS-41d öncesi"}
+{"zaman": "2026-11-30T00:34:42+03:00", "olay": "bitti", "id": "mot-kos-41d", "kanit": "test 13/13 tests.test_ikinci_komut + test_komut_tek_kaynak + test_readme (3 yeni: komut akışı, komut haritası, kos.md/TASARIM bölümü); tam takım 1333 testte 6 hata: 5'i önceden var (yh kos onceki-test: bekci, webview x2, kasa_temiz) + test_2000_madde yük altında süre, tek başına OK; ruff temiz; mypy 97 dosya temiz; dosya: commands/yh-ikinci.md", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-30T00:34:42+03:00", "olay": "otomatik_bitti", "id": "mot-kos-41"}
+{"zaman": "2026-11-30T00:34:51+03:00", "olay": "kos_kaydet", "id": "mot-kos-41d", "sonuc": "tamam", "ozet": "durum: bitti · Koşu sürerken seçtiğin işi ikinci sohbette yaptıran komut yazıldı; çakışmayı önceden söyler, koşuyu durdurmaz.", "arac": 25, "token": 1068915}
