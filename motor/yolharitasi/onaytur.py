@@ -1,7 +1,8 @@
 """Tek onay turu (MOT-BAS-26c): yarım hatta kişi gereken bütün onaylar tek soru turunda.
 
 Zincirde (`yh yarim <eylem> --tur`, `yh sorgula uygula --tur`) kişi sorusu maddeye `[?]` olarak düşmez, ertelenir: amaç,
-taban komutları, mimari bulgular, sorgu anlam bulguları (MOT-BAS-26d), boşluk, ayıklama (ve araç önerileri, MOT-BAS-26e)
+taban komutları, mimari bulgular, sorgu anlam bulguları (MOT-BAS-26d), boşluk, toplama (MOT-BAS-36a), ayıklama (ve araç
+önerileri, MOT-BAS-26e)
 `_durum/yarim.json` içinde `onaylar` altına yazılır; kişisiz adımlar sürer. Taban komutları da onaysız çalışmaz,
 ertelenir. Ertelenen her konu hattın onay turu maddesine (`asama:: mot-bas-26c`) `bekleyen::` sayısı yazar: tur bitmeden
 kod kapısı kapalıdır (`sira.kod_kapisi`): hat dışı maddeler bekler, hat adımları sürer.
@@ -38,6 +39,7 @@ KONU_ADI = {
     "sorgu": "sorgu bulguları",
     "bosluk": "boşluk",
     "ayikla": "ayıklama",
+    "topla": "toplama",
     "arac": "araç önerileri",
 }
 SECENEKLER = ["hepsi", "hepsi; <no>: <cevap>", "bekle"]
@@ -353,6 +355,10 @@ def _uygula_konu(ayar: Ayar, k: dict[str, Any], cevap: str, kid: str) -> str:
         from . import ayikla
 
         return ayikla.onay(ayar, dugum)
+    if konu == "topla" and dugum:  # MOT-BAS-36a: kalem kararları yazılır, onaylılar uygulanır
+        from . import yarim_topla
+
+        return yarim_topla.onay(ayar, dugum)
     return f"{KONU_ADI[konu]}: {cevap} ({kk.id})"
 
 

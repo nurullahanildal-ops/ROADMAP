@@ -2,7 +2,8 @@
 
 Girdi haritadır: MOT-BAS-2d'nin yazdığı yarım yapraklar (`ice:: yarim:gitdal:` · `yarim:degisen:` · `yarim:todo:`) ve açık
 `[/]` maddeler (düğüm ve ataları dışında). Her birine git'ten yaş ve durum bakılır, gerekçeli öneri çıkar:
-- açık git dalı: dal yok ya da birleşmiş → at; son commit ≤ 30 gün → bitir; ≤ 180 gün → dondur; daha eski → at;
+- açık git dalı: dal yok ya da birleşmiş → at; son commit ≤ 30 gün → bitir; ≤ 180 gün → dondur; daha eski → at; toplama
+  envanterindeki dal burada sorulmaz, toplamaya devredilir (MOT-BAS-36a, `yarim_topla`);
 - commit'lenmemiş iş: dosyalar temizlenmiş → at; son değişiklik ≤ 30 gün → bitir; daha eski → dondur (kişinin işi atılmaz);
 - TODO / FIXME: kodda yok → at; FIXME / XXX ≤ 365 gün bitir, daha eski dondur; TODO ≤ 90 gün bitir, ≤ 365 dondur, daha eski at;
 - yarım madde: son olay ≤ 14 gün → bitir, daha eski → dondur.
@@ -234,6 +235,9 @@ def isler(ayar: Ayar, h: Harita, dugum: str | None = None) -> list[Is]:
         haric = {dm.id, *(a.id for a in h.atalar(dm))}
     kirli = set(commitlenmemis(ayar.kok))
     olaylar = olay.oku(ayar.durum_dizini)
+    from .yarim_topla import devredilen_dallar
+
+    devir = devredilen_dallar(ayar)  # MOT-BAS-36a: toplama envanterindeki dal toplamada sorulur, burada değil
     sonuc = []
     for m in sorted(h.maddeler.values(), key=lambda x: x.kod):
         ice = str(m.deger("ice") or "")
@@ -247,7 +251,9 @@ def isler(ayar: Ayar, h: Harita, dugum: str | None = None) -> list[Is]:
         ):
             continue
         if ice.startswith("yarim:gitdal:"):
-            sonuc.append(_dal(ayar, m, ice.removeprefix("yarim:gitdal:")))
+            ad = ice.removeprefix("yarim:gitdal:")
+            if ad not in devir and not str(m.deger("not") or "").startswith("toplama:"):
+                sonuc.append(_dal(ayar, m, ad))
         elif ice.startswith("yarim:degisen:"):
             sonuc.append(_degisen(ayar, m, kirli))
         elif ice.startswith("yarim:todo:"):

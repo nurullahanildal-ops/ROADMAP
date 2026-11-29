@@ -28,6 +28,7 @@ ESLEME = {  # `yh yarim <eylem>` -> SIRA kodu (agac: eylem verilmezse)
     "yapi": "MOT-BAS-10c",
     "bulgular": "MOT-BAS-10d",
     "bosluk": "MOT-BAS-2e",
+    "topla": "MOT-BAS-36a",
     "ayikla": "MOT-BAS-2f",
     "sira": "MOT-BAS-2g",
     "tur": "MOT-BAS-26c",

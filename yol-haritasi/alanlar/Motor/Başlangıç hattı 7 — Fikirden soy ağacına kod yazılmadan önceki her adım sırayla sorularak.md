@@ -6,11 +6,12 @@ efor: opus-high
 ---
 # Başlangıç hattı (7. parça)
 
-- [ ] **36a** Yarım hat sırasına toplama envanteri ve toplama adımı; ayıklama dal kalemlerini devreder [id:: mot-bas-36a] [dependsOn:: mot-bas-46] ^mot-bas-36a
+- [x] **36a** Yarım hat sırasına toplama envanteri ve toplama adımı; ayıklama dal kalemlerini devreder [id:: mot-bas-36a] [dependsOn:: mot-bas-46] ^mot-bas-36a
   - ust:: mot-bas-36
   - kaynak:: [[F-0027 Dağınık projeyi kayıpsız toplama dal, dağılmış kod, ölü kod]]
   - sade:: Yarım projede toplama sıradaki adım olur; aynı dal iki kez sorulmaz.
   - efor:: opus-high
+  - kanit:: test 7/7 tests/test_yarim_topla.py (sıra: toplama ayıklamadan hemen önce, envanter + tek soru git'e dokunmaz, ayıklama toplamanın gördüğü dalı sormaz, cevap kararları yazar + onaylıları uygular, onay turuna ertelenir, git deposu değilse boş geçer) · etkilenen 38/38 (onaytur, ayikla, yarim_sira, yarim_topla) · tam takım 1345 testten 1341 geçti, 4 kırmızı önceden var (kos onceki-test HEAD'de de: test_ad_yok, test_dosya_adinda_yok, webview test_durum_* ikisi) · ruff + mypy temiz · dosya: motor/yolharitasi/yarim_topla.py
 - [ ] **36b** Keşfe git durumu satırı ve kurulum planına düğmeler ve araç kurulum sorusu [id:: mot-bas-36b] ^mot-bas-36b
   - ust:: mot-bas-36
   - kaynak:: [[F-0027 Dağınık projeyi kayıpsız toplama dal, dağılmış kod, ölü kod]]
