@@ -1,10 +1,10 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %82 (379 / 461 yaprak) · güncellendi 2026-11-29T12:50:23+03:00
+yol-haritasi · %82 (379 / 462 yaprak) · güncellendi 2026-11-29T13:10:05+03:00
 
-▶ **[[Herkese açık sürüm — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-1m|YAY-HER-1m]]** Tarayıcıyla paylaşım: harita bitince Claude, Claude in Chrome ile GitHub'da yetenek reposunu açar; About, topics, README docs/YAYIN-METNI.md'den; şimdilik bekler (kişi izni 2026-11-26, başlarken son kez söylenir) · sırada
-  Yayın › Herkese açık sürüm › 1 › 1m
+▶ **[[Harita 10 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-38|MOT-HRT-38]]** Harita yenilenmiyor: koşu tur sonunda ve bitişte görünümü üretir; canlı bantta Yenile düğmesi; yalnız bakış canlı kayıt yazmaz · yapılıyor
+  Motor › Harita (10. parça) › 38
 
 ## Sırada
 

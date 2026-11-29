@@ -108,7 +108,7 @@ Amaç: başka biri yh'yi kurup kendi projesinde yol bulabilsin; herkese açık s
   - [ ] **1m** Tarayıcıyla paylaşım: harita bitince Claude, Claude in Chrome ile GitHub'da yetenek reposunu açar; About, topics, README docs/YAYIN-METNI.md'den; şimdilik bekler (kişi izni 2026-11-26, başlarken son kez söylenir) [id:: yay-her-1m] [dependsOn:: yay-her-1a, yay-her-1b, yay-her-1c, yay-her-1d, yay-her-1e, yay-her-1f, yay-her-1g, yay-her-1h, yay-her-1i, yay-her-1j, yay-her-1k, yay-her-1l, yay-her-3] ^yay-her-1m
     - kabul:: repo açık, About + topics yazılı, ikinci proje bilgisi yok (gizlilik denetimi 0)
     - boyut:: M
-    - kisi:: §8
+    - kisi:: onay
     - sade:: Harita bitince Claude, GitHub sayfasını kişinin izniyle tarayıcıda açar.
     - kilometre:: [[v1.0 Açık sürüm]]
     - soru:: Kişi: yayın ayrı oturumda açık izinle (K-0093); onaylıyor musun?
@@ -123,6 +123,7 @@ Amaç: başka biri yh'yi kurup kendi projesinde yol bulabilsin; herkese açık s
     - secenek:: Hayır, iptal — tarayıcı adımı düşer; GitHub sayfasını sen elle düzenlersin, bu madde iptal olur, v1.0 elle kapanır
     - sorun:: S-0032
     - oturum:: elle
+    - oncelik:: P3
 - [x] **9** Çözüm: test_kur 3 testi alt ajan kabuğunda stdout None ile kırılıyor (PowerShell'de 6/6) [id:: yay-her-9] ^yay-her-9
   - oncelik:: P0
   - sorun:: S-0029

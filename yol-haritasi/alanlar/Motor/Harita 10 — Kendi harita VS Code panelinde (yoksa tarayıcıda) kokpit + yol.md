@@ -48,3 +48,10 @@ kod: MOT-HRT
     - efor:: sonnet-medium
     - oncelik:: P0
     - kanit:: test 1028/1028 (tests/test_harita_duraklat.py 6 yeni: Duraklat düğmesi, Duraklatıldı durumu, Devam et, hesap seçerek devam, eklenti mesajları), ruff temiz; mypy Uygulama Denetimi engelli
+- [x] **38** Harita yenilenmiyor: koşu tur sonunda ve bitişte görünümü üretir; canlı bantta Yenile düğmesi; yalnız bakış canlı kayıt yazmaz [id:: mot-hrt-38] ^mot-hrt-38
+  - kabul:: kos tur sonu ve kos_sur_bitti sonrası gorunum.uret; canlı bandın üç hâlinde madde ardında Yenile; panelde yh uret + son veri, tarayıcıda yeniden yükleme; sonraki(baslat=False) kos_canli.json yazmaz
+  - efor:: sonnet-medium
+  - dogrulama:: py -3.12 -m unittest tests.test_harita_yenile tests.test_kos
+  - kaynak:: kişi 2026-11-29
+  - sade:: Harita koşu sırasında güncel kalır, istenince tek tıkla yenilenir
+  - kanit:: test_harita_yenile 6/6 + test_kos geçti (113 test); tam takım 1076, 2 hata önceden var (K-0124 dosya adı gizlilik); ruff, mypy temiz; kök neden: koşu 12:59 commit, harita.json 12:50 kalmıştı
