@@ -3617,3 +3617,12 @@
 {"zaman": "2026-11-29T13:11:03+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261129-131103", "sha": "7bda58bca0", "neden": "MOT-KOS-48a öncesi"}
 {"zaman": "2026-11-29T13:19:03+03:00", "olay": "bitti", "id": "mot-kos-48a", "kanit": "test 3/3; dosya: motor/yolharitasi/kos.py, tests/test_kos_sonu_ozeti.py; ruff ve mypy temiz; tüm takımda 1080 testten 2 başarısız (K-0124 dosya adındaki ad, önceden var)", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
 {"zaman": "2026-11-29T13:19:11+03:00", "olay": "kos_kaydet", "id": "mot-kos-48a", "sonuc": "tamam", "ozet": "Tüm takımda 1080 testten 2'si başarısız: `test_bekci.test_dosya_adinda_yok` ve `test_kasa_temiz.test_ad_yok`. İkisi de `K-0124 Yazar adı Varez olarak yazıldı.md", "arac": 23, "token": 951181}
+{"zaman": "2026-11-29T13:19:11+03:00", "olay": "kos_commit", "id": "mot-kos-48a", "sha": "16b4e13", "dosya": 14, "onek": "yh kos"}
+{"zaman": "2026-11-29T13:19:11+03:00", "olay": "kos_sur_tur", "id": "mot-kos-48a", "sonuc": "TAMAM"}
+{"zaman": "2026-11-29T13:19:12+03:00", "olay": "kos_sur_bitti", "neden": "motor kodu değişti: sürücü yeni süreçte yeniden başlıyor"}
+{"zaman": "2026-11-29T13:19:12+03:00", "olay": "kos_devret", "pid": 30424, "azami": 99, "kip": "kos"}
+{"zaman": "2026-11-29T13:19:12+03:00", "olay": "kos_sur_basla", "kip": "kos"}
+{"zaman": "2026-11-29T13:19:13+03:00", "olay": "basla", "id": "mot-kos-48b", "zorla": null, "oturum": null}
+{"zaman": "2026-11-29T13:19:13+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261129-131913", "sha": "21229318e7", "neden": "MOT-KOS-48b öncesi"}
+{"zaman": "2026-11-29T13:26:53+03:00", "olay": "bitti", "id": "mot-kos-48b", "kanit": "test 98/98 (tests/test_kos_sonu_ozeti.py, test_kos.py, test_ilk_oturum_olcut.py); ruff temiz; mypy temiz; dosya: motor/yolharitasi/kos.py, tests/test_kos_sonu_ozeti.py", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-29T13:27:15+03:00", "olay": "kos_kaydet", "id": "mot-kos-48b", "sonuc": "tamam", "ozet": "Madde zaten kapalı. İstersen `test_gizlilik` kırığına ayrı bakarım.", "arac": 10, "token": 60110}

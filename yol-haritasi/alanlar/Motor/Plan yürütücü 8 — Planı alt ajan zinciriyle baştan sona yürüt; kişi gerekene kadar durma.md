@@ -80,10 +80,11 @@ kod: MOT-KOS
     - sade:: Hangi dosyanın hangi işe ait olduğu ve yolda ne çıktığı Türkçe cümleyle hazırlanır.
     - efor:: sonnet-medium
     - kanit:: test 3/3; dosya: motor/yolharitasi/kos.py, tests/test_kos_sonu_ozeti.py; ruff ve mypy temiz; tüm takımda 1080 testten 2 başarısız (K-0124 dosya adındaki ad, önceden var)
-  - [ ] **48b** Gece raporuna iki bölüm: Commit'lenmemiş değişiklikler ve Yolda çıkanlar, her birinde ne yapmalı satırı [id:: mot-kos-48b] ^mot-kos-48b
+  - [x] **48b** Gece raporuna iki bölüm: Commit'lenmemiş değişiklikler ve Yolda çıkanlar, her birinde ne yapmalı satırı [id:: mot-kos-48b] ^mot-kos-48b
     - kaynak:: [[F-0025 Koşu sonu hatırlatma commit'lenmemiş değişiklik ve yolda çıkanlar]]
     - sade:: Koşu raporunda kaydedilmemiş işler ve sorunlar ne yapılacağıyla birlikte yazılır.
     - efor:: sonnet-medium
+    - kanit:: test 98/98 (tests/test_kos_sonu_ozeti.py, test_kos.py, test_ilk_oturum_olcut.py); ruff temiz; mypy temiz; dosya: motor/yolharitasi/kos.py, tests/test_kos_sonu_ozeti.py
   - [ ] **48c** Durum çıktısı, gündüz ve gece komut sonu ve devir kartı bu bölümleri verir [id:: mot-kos-48c] ^mot-kos-48c
     - kaynak:: [[F-0025 Koşu sonu hatırlatma commit'lenmemiş değişiklik ve yolda çıkanlar]]
     - sade:: Koşu durunca sohbette de aynı hatırlatma görünür.

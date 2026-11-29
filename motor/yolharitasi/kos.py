@@ -2521,6 +2521,19 @@ def rapor_yaz(ayar: Ayar, baslangic: int, sonuc: str) -> str:
     askida = [str(k.get("maddeler")) for k in kayit if k.get("olay") == "kos_askiya"]
     sorular = [m for m in h.maddeler.values() if m.kutu == "?"]
     ilk = f" · ilk: {sorular[0].kod}: {sorular[0].deger('soru') or sorular[0].baslik}" if sorular else ""
+    ozet = sonu_ozeti(ayar, kayit, h)
+
+    def bolum(baslik: str, turler: tuple[str, ...]) -> list[str]:
+        sat = [s for s in ozet["satirlar"] if s["tur"] in turler]
+        if not sat:
+            return []
+        return [
+            "",
+            f"## {baslik}",
+            "",
+            *(f"- {s['metin']} Ne yapmalı: {s['ne_yapmali']}" + (f" ({s['kod']})" if s["kod"] else "") for s in sat),
+        ]
+
     st = [
         f"Bekleyen soru: {len(sorular)}{ilk}",
         "",
@@ -2541,6 +2554,8 @@ def rapor_yaz(ayar: Ayar, baslangic: int, sonuc: str) -> str:
         *_ilk_oturum_satiri(olay.oku(ayar.durum_dizini), kod),
         *(f"- Commit: {k.get('sha')} {kod(str(k['id']))}" for k in kayit if k.get("olay") == "kos_commit"),
         *(f"- Commit atılamadı: {kod(str(k['id']))}: {k.get('hata')}" for k in kayit if k.get("olay") == "kos_commit_hata"),
+        *bolum("Commit'lenmemiş değişiklikler", ("commit",)),
+        *bolum("Yolda çıkanlar", ("sorun", "ret", "commit_hata", "soru")),
         "",
         "## Sabah: kişiye sorular (tek tur)",
         "",
