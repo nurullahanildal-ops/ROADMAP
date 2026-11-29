@@ -3697,3 +3697,24 @@
 {"zaman": "2026-11-29T15:17:00+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261129-151700", "sha": "68de2cae97", "neden": "MOT-HRT-34b öncesi"}
 {"zaman": "2026-11-29T15:27:48+03:00", "olay": "bitti", "id": "mot-hrt-34b", "kanit": "test 8/8 yeni test_harita_kosislem (beyaz liste, öneri->onay penceresi->uygula, vazgeçte yazma yok, öneri hatasında pencere yok, sürücü canlıyken ret); tam takım 1120 koşuldu, 2 hata önceden var (test_bekci, test_kasa_temiz); ruff + mypy temiz; dosya: eklenti/yh-harita/extension.js, harita/harita.html, tests/test_harita_kosislem.py; not: commit/push/depo motor komutları 33a/b/d/e'de, onlarsız öneri hatası gösterilir", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
 {"zaman": "2026-11-29T15:27:55+03:00", "olay": "kos_kaydet", "id": "mot-hrt-34b", "sonuc": "tamam", "ozet": "durum: bitti · Kokpitte dört düğmeye basınca önce ne olacağı gösteriliyor, kişi onaylamadan hiçbir şey yapılmıyor; koşu sürerken düğmeler reddediyor.", "arac": 24, "token": 890111}
+{"zaman": "2026-11-29T15:27:55+03:00", "olay": "kos_commit", "id": "mot-hrt-34b", "sha": "f271cd1", "dosya": 13, "onek": "yh kos"}
+{"zaman": "2026-11-29T15:27:55+03:00", "olay": "kos_sur_tur", "id": "mot-hrt-34b", "sonuc": "TAMAM"}
+{"zaman": "2026-11-29T15:27:57+03:00", "olay": "kos_sur_bitti", "neden": "DUR dur isteği (kişi döndü)"}
+{"zaman": "2026-11-29T15:32:45+03:00", "olay": "kos_devret", "pid": 25176, "azami": 100, "kip": "kos"}
+{"zaman": "2026-11-29T15:32:45+03:00", "olay": "kos_sur_basla", "kip": "kos"}
+{"zaman": "2026-11-29T15:32:46+03:00", "olay": "basla", "id": "mot-hrt-34c", "zorla": null, "oturum": null}
+{"zaman": "2026-11-29T15:32:46+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261129-153246", "sha": "7679aa4237", "neden": "MOT-HRT-34c öncesi"}
+{"zaman": "2026-11-29T15:33:13+03:00", "olay": "kos_deneme", "id": "mot-hrt-34c", "ozet": "Ara kaydı bıraktım. Sıradaki adım: 33a, 33b, 33d ve 33e bitince geçici depo ile yerel uzak depo testini yazmak.", "arac": 8, "token": 202695}
+{"zaman": "2026-11-29T15:33:13+03:00", "olay": "kos_sur_tur", "id": "mot-hrt-34c", "sonuc": "TEKRAR"}
+{"zaman": "2026-11-29T15:33:15+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261129-153315", "sha": "c51af9ac3c", "neden": "MOT-HRT-34c öncesi"}
+{"zaman": "2026-11-29T15:34:09+03:00", "olay": "yeniden_kucuk", "id": "mot-hrt-34c", "islem": "bagla", "deger": "mot-hrt-33a", "neden": "uçtan uca test bu komutu ister; komut yok"}
+{"zaman": "2026-11-29T15:34:10+03:00", "olay": "yeniden_kucuk", "id": "mot-hrt-34c", "islem": "bagla", "deger": "mot-hrt-33b", "neden": "uçtan uca test bu komutu ister; komut yok"}
+{"zaman": "2026-11-29T15:34:11+03:00", "olay": "yeniden_kucuk", "id": "mot-hrt-34c", "islem": "bagla", "deger": "mot-hrt-33d", "neden": "uçtan uca test bu komutu ister; komut yok"}
+{"zaman": "2026-11-29T15:34:12+03:00", "olay": "yeniden_kucuk", "id": "mot-hrt-34c", "islem": "bagla", "deger": "mot-hrt-33e", "neden": "uçtan uca test bu komutu ister; komut yok"}
+{"zaman": "2026-11-29T15:34:24+03:00", "olay": "kos_deneme", "id": "mot-hrt-34c", "ozet": "durum: kapanmadı · Bu iş dört işin bitmesini bekliyor: commit önerisi, commit, push ve depo açma. Bu yüzden ona bağlandı, koşu onu artık tekrar seçmez.", "arac": 10, "token": 246223}
+{"zaman": "2026-11-29T15:34:24+03:00", "olay": "kos_sur_tur", "id": "mot-hrt-34c", "sonuc": "TEŞHİS"}
+{"zaman": "2026-11-29T15:34:26+03:00", "olay": "kos_geri_birakildi", "id": "mot-hrt-34c", "neden": "bekliyor: MOT-HRT-33a"}
+{"zaman": "2026-11-29T15:34:26+03:00", "olay": "basla", "id": "mot-hrt-33a", "zorla": null, "oturum": null}
+{"zaman": "2026-11-29T15:34:26+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261129-153426", "sha": "3797f271fe", "neden": "MOT-HRT-33a öncesi"}
+{"zaman": "2026-11-29T15:44:44+03:00", "olay": "bitti", "id": "mot-hrt-33a", "kanit": "test 4/4 yeni test_gonder (madde grubu + iletisi, sahipsiz, gizli ad ve içerik engeli, salt okuma depo değişmez, kasa ayrı grup, boş, komut çıktısı); tam takım 1124 koşuldu, 2 hata önceden var (test_bekci, test_kasa_temiz); ruff + mypy temiz; dosya: motor/yolharitasi/gonder.py, motor/yolharitasi/koruma.py, motor/yolharitasi/cli.py, tests/test_gonder.py", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-29T15:44:51+03:00", "olay": "kos_kaydet", "id": "mot-hrt-33a", "sonuc": "tamam", "ozet": "Dosyalar: yeni `motor/yolharitasi/gonder.py`, `cli.py` (yeni `commit` komutu), `koruma.py` (commit iletisi ortak `madde_mesaji`ye çıkarıldı, oto commit aynı ile", "arac": 32, "token": 1657943}

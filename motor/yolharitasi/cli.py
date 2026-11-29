@@ -297,6 +297,11 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("id")
     k.add_argument("yapilan")
     k.add_argument("--sirada", default="", help="sıradaki adım")
+    k = alt.add_parser("birlestir", help="gece dalını ana dala birleştir: oneri (dokunmadan sınar) | uygula (MOT-HRT-33c)")
+    k.add_argument("eylem", nargs="?", choices=["oneri", "uygula"], default="oneri")
+    k.add_argument("--dal", default="", help="birleştirilecek dal (yoksa gece dalı)")
+    k = alt.add_parser("commit", help="commit önerisi: madde başına grup, sahipsiz, gizli engel; salt okuma (MOT-HRT-33a)")
+    k.add_argument("eylem", nargs="?", choices=["oneri"], default="oneri")
     k = alt.add_parser("duraklat", help="başlamış maddeyi hemen duraklat: işaret yazar, KOD yoksa canlı madde (MOT-HRT-37a)")
     k.add_argument("id", nargs="?", default="")
     k = alt.add_parser("toplama", help="toplama kalemine kişi kararı: onay | ret KALEM [--soz] (MOT-BAS-35a)")
@@ -528,6 +533,17 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
 
         print(toplama.karar_yaz(ayar, a.kalem, a.karar, a.soz))
         _istek_panel_yenile(ayar, a)
+    elif a.komut == "commit":
+        from . import gonder
+
+        print(gonder.metin(gonder.oner(ayar, Harita.yukle(ayar))))
+    elif a.komut == "birlestir":
+        from . import birlestir
+
+        if a.eylem == "uygula":
+            print(birlestir.uygula(ayar, a.dal))
+        else:
+            print(birlestir.metin(birlestir.sina(ayar, a.dal)))
     elif a.komut in ("duraklat", "devam"):
         from . import duraklat
 

@@ -253,6 +253,15 @@ def kasa_yollari(ayar: Ayar, degisen: list[str]) -> list[str]:
     return [y for y in degisen if y.startswith(kasa)] if kasa and kasa != "./" else []
 
 
+def madde_mesaji(m: Madde, onek: str = "yh") -> str:
+    """Madde commit iletisi: başlık, sade cümle, kanıt (oto commit ve commit önerisi ortak)."""
+    sade = f"{m.deger('sade')}\n\n" if m.deger("sade") else ""
+    return (
+        f"{onek}: {m.kod} {m.baslik}"[:120]
+        + f"\n\n{sade}kanıt: {str(m.deger('kanit') or '-')[:400]}\n\nCo-Authored-By: Claude <noreply@anthropic.com>\n"
+    )
+
+
 def oto_commit(ayar: Ayar, m: Madde, yollar: list[str], onek: str = "yh") -> str | None:
     """Maddenin yolları tek commit (açık dala, K-0140): `git add` + `commit --only`; gizli dosya ayıklanır. Push yok.
     Dönüş kısa sha ya da None (yol yok / hata: olay yazılır)."""
@@ -264,11 +273,7 @@ def oto_commit(ayar: Ayar, m: Madde, yollar: list[str], onek: str = "yh") -> str
         olay.yaz(ayar.durum_dizini, "oto_commit_gizli", id=m.id, dosya=ayiklanan[:10])
     if not temiz:
         return None
-    sade = f"{m.deger('sade')}\n\n" if m.deger("sade") else ""
-    mesaj = (
-        f"{onek}: {m.kod} {m.baslik}"[:120]
-        + f"\n\n{sade}kanıt: {str(m.deger('kanit') or '-')[:400]}\n\nCo-Authored-By: Claude <noreply@anthropic.com>\n"
-    )
+    mesaj = madde_mesaji(m, onek)
     rc, hata = _git(ayar.kok, "add", "-A", "--", *temiz)
     if rc == 0:
         rc, hata = _git(ayar.kok, "commit", "--no-edit", "--no-verify", "-m", mesaj, "--only", "--", *temiz)

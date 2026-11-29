@@ -76,10 +76,11 @@ kod: MOT-HRT
   - kaynak:: [[F-0026 Kokpitte Commit et, Ana dala birleştir, Push et]]
   - sade:: Kaydetme, birleştirme ve gönderme işleri yh komutu olur.
   - efor:: sonnet-medium
-  - [ ] **33a** Commit önerisi: madde başına grup ve mesaj, sahipsiz grup, gizli dosya engeli; salt okuma [id:: mot-hrt-33a] ^mot-hrt-33a
+  - [x] **33a** Commit önerisi: madde başına grup ve mesaj, sahipsiz grup, gizli dosya engeli; salt okuma [id:: mot-hrt-33a] ^mot-hrt-33a
     - kaynak:: [[F-0026 Kokpitte Commit et, Ana dala birleştir, Push et]]
     - sade:: Neyin hangi işle kaydedileceği önce gösterilir; gizli dosya listeye girmez.
     - efor:: sonnet-medium
+    - kanit:: test 4/4 yeni test_gonder (madde grubu + iletisi, sahipsiz, gizli ad ve içerik engeli, salt okuma depo değişmez, kasa ayrı grup, boş, komut çıktısı); tam takım 1124 koşuldu, 2 hata önceden var (test_bekci, test_kasa_temiz); ruff + mypy temiz; dosya: motor/yolharitasi/gonder.py, motor/yolharitasi/koruma.py, motor/yolharitasi/cli.py, tests/test_gonder.py
   - [ ] **33b** Commit uygula: madde başına commit, sahipsiz dosya yalnız kişi derse [id:: mot-hrt-33b] ^mot-hrt-33b
     - kaynak:: [[F-0026 Kokpitte Commit et, Ana dala birleştir, Push et]]
     - sade:: Onaylanınca her iş kendi kaydı olur; hiçbir işe ait olmayan dosya sorulur.
@@ -111,7 +112,7 @@ kod: MOT-HRT
     - sade:: Düğmeye basınca ne olacağı sorulur, onaysız hiçbir şey yapılmaz.
     - efor:: opus-high
     - kanit:: test 8/8 yeni test_harita_kosislem (beyaz liste, öneri->onay penceresi->uygula, vazgeçte yazma yok, öneri hatasında pencere yok, sürücü canlıyken ret); tam takım 1120 koşuldu, 2 hata önceden var (test_bekci, test_kasa_temiz); ruff + mypy temiz; dosya: eklenti/yh-harita/extension.js, harita/harita.html, tests/test_harita_kosislem.py; not: commit/push/depo motor komutları 33a/b/d/e'de, onlarsız öneri hatası gösterilir
-  - [ ] **34c** Testler: geçici depo ve yerel uzak depo, eklenti komut kurucuları, kokpit [id:: mot-hrt-34c] ^mot-hrt-34c
+  - [ ] **34c** Testler: geçici depo ve yerel uzak depo, eklenti komut kurucuları, kokpit [id:: mot-hrt-34c] [dependsOn:: mot-hrt-33a, mot-hrt-33b, mot-hrt-33d, mot-hrt-33e] ^mot-hrt-34c
     - kaynak:: [[F-0026 Kokpitte Commit et, Ana dala birleştir, Push et]]
     - sade:: Dört işlem geçici depoda uçtan uca denenir.
     - efor:: sonnet-medium
