@@ -873,6 +873,7 @@ commit'lenmemiş iş / STATE-JOURNAL defterlerini ekler ve ilk anlık görüntü
 - Açık dallar ve commit'lenmemiş işler `[/]` maddelere bağlanır.
 - Biten işler tek satır, açık işler yaprak düzeyinde girer.
 - İlk `devir` kartı "kaldığımız yer"den başlar, sıfırdan değil.
+- Dallara, stash'e, yedek klasörlere dağılmış iş kayıpsız toplanır: §28 (yarım hat sırasına bağlanması MOT-BAS-36, henüz yok).
 
 ### 22.5 Eklenti dosyaları
 
@@ -1223,3 +1224,40 @@ Kod yazılmadan önce yapılacak her şey sırayla, Claude'un sorularıyla kurul
   (`_durum/sorgu.json` `sorular`). Bulgu no `S-<6 hane>` kararlıdır. Karar kişinindir: `--cevap` olmadan karar yazılmaz; cevap `kisi` kaynaklı karar
   olur (eski karar anılırsa `yerine K-…`), `koru` / `atla` dışında düzeltme maddesi `bulundu::` bağıyla açılır.
 - **Tetikleme / yarım proje modu:** MOT-SRG-1d (var), 1f (henüz yok).
+
+## 28. Toplama: dağınık projeyi kayıpsız tek ana dala toplamak (F-0027, K-0129–K-0134)
+
+- **Amaç:** yarım projede dallara, stash'e, worktree'ye, commit'lenmemiş işe ve yedek klasörlere dağılmış işi kayıpsız tek ana
+  dala toplamak; ölü ve kopya kodu kişi onayıyla temizlemek. Ayrıntı ve komutlar `skills/yh/reference/topla.md`.
+- **Hazırı kullan, yh sarar (seçilen yol):** dal işi git-town (K-0130), ölü kod vulture (Python) + knip (JS/TS) (K-0131), kopya
+  kod jscpd (K-0132). Araçlar kişinin makinesinde ayrı program; depoya kod girmez. Kurulum ve ilk `uvx` / `npx` indirmesi kişiye
+  sorulur (CLAUDE.md sınırı). yh'nin eklediği katman: envanter, kayıpsızlık kanıtı, Türkçe tek soru, haritaya bağlama, adım adım
+  uygulama + taban testi, geri alma. Kokpitteki "Ana dala birleştir" düğmesi düz `git merge --no-ff` kalır (K-0130).
+- **Akış (yedi adım, sıra değişmez):**
+  1. Araç denetimi: dal aracı, `uvx`, `npx` var mı; yoksa Türkçe kurulum adımı, kurmaz sorar (MOT-BAS-30a deney, 30b).
+  2. Envanter, salt okuma: dal / stash / worktree / commit'siz iş (önde-geride, birleşmiş mi, squash-birleşmiş mi, yaş, dosyalar);
+     kopya ve yedek klasörler (ad deseni + dosya karması: ana kodda olmayan ya da farklı dosya); ölü kod; kopya kod (MOT-BAS-31).
+  3. Kayıpsızlık güvencesi: yıkıcı ilk adımdan önce her dal ve stash ucuna arşiv etiketi, bir kez tüm geçmişin `git bundle`
+     yedeği (MOT-BAS-32a). Silme yalnız bundan sonra ve kişi onayıyla (K-0129).
+  4. Öneri ve tek soru: kalem başına `birlestir` · `tasi` · `arsivle_sil` · `dondur` · `kisiye`; ölü ve kopya kod madde olarak
+     haritaya düşer; sorular tek turda (MOT-BAS-33a).
+  5. Uygula: onaylı kalemler sırayla; her adımdan sonra taban testleri (`taban.py`); kırmızıda o adım geri alınır, sorun açılır.
+     Ölü kod silme grup başına tek commit, mesajda geri alma yolu (MOT-BAS-34).
+  6. Doğrula: her eski uç commit etiketle erişilebilir mi; değilse dur (MOT-BAS-32b). Geri: etiketten dönüş, dal aracının geri
+     alması varsa o (MOT-BAS-32c).
+  7. Bağlama: yarım hat sırasına (`yarim.SIRA`) envanter ve toplama adımı; `ayikla.py` dal kalemlerini devreder, aynı dal iki kez
+     sorulmaz; keşif ve kurulum planı git durumunu gösterir (MOT-BAS-36, K-0134).
+- **Veri sözleşmesi (MOT-BAS-35a, var):** envanter ve öneri adımları `_durum/toplama.json` yazar:
+  `{"uretildi", "envanter": {tür: sayı}, "kalemler": [{"id", "tur", "ad", "ozet", "oneri", "neden"}]}`. Türler: `dal`, `stash`,
+  `worktree`, `commitsiz`, `kopya_klasor`, `olu_kod`, `kopya_kod`; bilinmeyen tür kaybolmaz, panelde sona eklenir. Kalem no
+  `[A-Za-z0-9._-]{1,64}`; uymayan kalem düşer. Kişinin kararı ayrı dosyada (`_durum/toplama_onay.json`: `{kalem: {karar, oneri,
+  soz, zaman, kim}}`): envanter yeniden üretilince onay kaybolmaz.
+- **Kokpit paneli (MOT-BAS-35a, var):** `toplama.json` yoksa görünmez. Sıfırdan büyük tür sayıları, kalem başına öneri + neden,
+  Onayla / Reddet; düğme `yh toplama onay|ret <KALEM> [--soz]` çağırır (eklenti). Karar yalnız kayıttır, `toplama_karar` olayı
+  yazılır; okuma kipinde yazılmaz. Kod hiçbir şeyi silmez; uygulayan adım (5) onaylı kalemleri bu dosyadan okur.
+- **Kabul (F-0027):** geçici dağınık depo (birleşmiş, squash-birleşmiş ve benzersiz üç dal, bir stash, bir yedek klasör, bir ölü
+  fonksiyon, bir kopya blok): `yh topla tara` hepsini bulur; `yh topla uygula` sonrası tek `main`, taban testleri yeşil;
+  `yh topla dogrula` kayıp 0; `yh topla geri` eski hâle döner. Testle.
+- **Durum (2026-11-29):** var olan yalnız 35a (veri sözleşmesi okuyucusu, panel, `yh toplama` kararı). `yh topla tara|uygula|
+  dogrula|geri`, araç denetimi, envanter, arşiv etiketi + bundle ve bağlama henüz yok (MOT-BAS-30a–34b, 36). Bu bölüm o maddeler
+  bitince güncellenir.

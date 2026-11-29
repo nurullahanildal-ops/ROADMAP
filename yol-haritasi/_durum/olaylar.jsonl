@@ -3654,3 +3654,13 @@
 {"zaman": "2026-11-29T14:38:02+03:00", "olay": "bitti_reddi", "id": "mot-bas-35a", "neden": "testler geçmemiş: 1088/1091"}
 {"zaman": "2026-11-29T14:38:23+03:00", "olay": "bitti", "id": "mot-bas-35a", "kanit": "test 7/7 tests/test_toplama_panel.py · tam takım 1091 test, 2 kırık; ikisi de HEAD'de kırık (yh kos onceki-test, ad taraması K-0124) · ruff temiz · mypy temiz · dosya: motor/yolharitasi/toplama.py", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
 {"zaman": "2026-11-29T14:38:37+03:00", "olay": "kos_kaydet", "id": "mot-bas-35a", "sonuc": "tamam", "ozet": "- **Kapanış:** `yh bitti` ilk denemede kanıtı reddetti, çünkü tam takım sonucunu \"geçen/toplam\" biçiminde yazmıştım ve bu biçim yalnız hepsi geçince kabul edili", "arac": 43, "token": 2343083}
+{"zaman": "2026-11-29T14:38:37+03:00", "olay": "kos_commit", "id": "mot-bas-35a", "sha": "befbe6c", "dosya": 17, "onek": "yh kos"}
+{"zaman": "2026-11-29T14:38:37+03:00", "olay": "kos_sur_tur", "id": "mot-bas-35a", "sonuc": "TAMAM"}
+{"zaman": "2026-11-29T14:38:39+03:00", "olay": "kos_sur_bitti", "neden": "motor kodu değişti: sürücü yeni süreçte yeniden başlıyor"}
+{"zaman": "2026-11-29T14:38:39+03:00", "olay": "kos_devret", "pid": 1620, "azami": 99, "kip": "kos"}
+{"zaman": "2026-11-29T14:38:39+03:00", "olay": "kos_sur_basla", "kip": "kos"}
+{"zaman": "2026-11-29T14:38:39+03:00", "olay": "basla", "id": "mot-bas-35b", "zorla": null, "oturum": null}
+{"zaman": "2026-11-29T14:38:40+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261129-143840", "sha": "9194521e16", "neden": "MOT-BAS-35b öncesi"}
+{"zaman": "2026-11-29T14:46:07+03:00", "olay": "bitti", "id": "mot-bas-35b", "kanit": "test 3/3 tests/test_toplama_belge.py · tam takım 1094 test, 2 kırık (test_bekci, test_kasa_temiz); ikisi de HEAD'de kırık (yh kos onceki-test) · ruff temiz · mypy temiz · dosya: docs/TASARIM.md §28 + §22.4 başvuru, dosya: skills/yh/reference/topla.md, SKILL.md başvuru listesi", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-29T14:46:08+03:00", "olay": "otomatik_bitti", "id": "mot-bas-35"}
+{"zaman": "2026-11-29T14:46:14+03:00", "olay": "kos_kaydet", "id": "mot-bas-35b", "sonuc": "tamam", "ozet": "durum: bitti · Toplamanın nasıl çalıştığını, hangi kısmının hazır, hangisinin henüz yapılmadığını tasarım belgesine ve kısa başvuru notuna yazdım.", "arac": 28, "token": 1067622}
