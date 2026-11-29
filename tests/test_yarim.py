@@ -9,6 +9,7 @@ import unittest
 from tests.ornek import KasaTesti
 from yolharitasi import bilgi, suzgec, yarim
 from yolharitasi.dogrula import dogrula
+from yolharitasi.metin import sade
 
 
 @unittest.skipIf(shutil.which("git") is None, "git yok")
@@ -50,6 +51,17 @@ class AgacTesti(KasaTesti):
 
     def dal(self, t: yarim.Taslak, yol: str) -> yarim.Dal:
         return next(d for d in t.dallar if d.yol == yol)
+
+    def test_ayni_baslikli_kardes_acilmaz(self) -> None:
+        """MOT-BAS-29: iki dosyada aynı TODO ve iki dalda aynı 'Commit'lenmemiş iş' başlığı ayrışır."""
+        self.yaz("web/b.js", "// TODO: ortak is\n")
+        self.yaz("web/c.js", "// TODO: ortak is\n")
+        self.yaz("motor/d.py", "# TODO: ortak is\n")
+        self.yaz("web/e.js", "export const e = 1;\n")
+        t = yarim.taslak(self.ayar)
+        basliklar = [sade(y.baslik) for d in t.dallar for y in d.yapraklar if y.kutu != "x"]
+        self.assertEqual(len(basliklar), len(set(basliklar)), "açık yaprak başlıkları tekil")
+        self.assertTrue(any(b.startswith("todo: ortak is") for b in basliklar))
 
     def test_taslak_dallar_biten_acik_karar(self) -> None:
         t = yarim.taslak(self.ayar)

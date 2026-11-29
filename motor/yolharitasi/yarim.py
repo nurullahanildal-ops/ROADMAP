@@ -465,7 +465,33 @@ def taslak(ayar: Ayar) -> Taslak:
         d.yapraklar += _todo_yapraklari(ayar, dagilim.get(d.yol, []))
     _kodlari_ver(h, dallar)
     _tek_yarim(h, dallar)
+    _baslik_ayir(h, dallar)
     return Taslak(dallar, koddan_kararlar(ayar))
+
+
+def _baslik_ayir(h: Harita, dallar: list[Dal]) -> None:
+    """MOT-BAS-29: aynı başlıklı kardeş madde açılmaz (sorgu taraması F). Başlık taslakta ya da haritadaki açık maddede
+    zaten varsa dal yolu / dosya, sonra kaynak satırı eklenir; tekil başlığa dokunulmaz."""
+    var = {y for m in h.maddeler.values() for y in m.alanlar.get("ice", [])}
+    sayac: dict[str, int] = {}
+    for m in h.maddeler.values():
+        if m.kutu not in "x-" and not (var & set(m.alanlar.get("ice", []))):
+            sayac[sade(m.baslik)] = sayac.get(sade(m.baslik), 0) + 1
+    hepsi = [(d, y) for d in dallar for y in d.yapraklar if y.anahtar not in var]
+    for _, y in hepsi:
+        sayac[sade(y.baslik)] = sayac.get(sade(y.baslik), 0) + 1
+    def dosya_ya_da_dal(d: Dal, y: Yaprak) -> str:
+        return y.alanlar.get("dosyalar", "") if y.anahtar.startswith("yarim:todo:") else d.yol
+
+    def kaynak(d: Dal, y: Yaprak) -> str:
+        return y.alanlar.get("kaynak", "")
+
+    for ek in (dosya_ya_da_dal, kaynak):
+        for d, y in hepsi:
+            if sayac[sade(y.baslik)] > 1 and (son := ek(d, y)):
+                sayac[sade(y.baslik)] -= 1
+                y.baslik = f"{y.baslik} [{son}]"
+                sayac[sade(y.baslik)] = sayac.get(sade(y.baslik), 0) + 1
 
 
 def _tek_yarim(h: Harita, dallar: list[Dal]) -> None:

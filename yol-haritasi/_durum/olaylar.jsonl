@@ -3796,3 +3796,12 @@
 {"zaman": "2026-11-29T17:03:49+03:00", "olay": "bitti_reddi", "id": "mot-bas-28", "neden": "testler geçmemiş: 1159/1161"}
 {"zaman": "2026-11-29T17:04:01+03:00", "olay": "bitti", "id": "mot-bas-28", "kanit": "test 6/6 tests.test_mimari (yeni test_duz_mimari_backend_yapi_zincire_yazar: düz mimari/backend/yapi zincire yazar, bitiş kartı Eksik demez); tam takım 1161 testte 2 fail (test_bekci, test_kasa_temiz: K-0124 dosya adı) HEAD'de de var (yh kos onceki-test); ruff temiz, mypy temiz; dosya: motor/yolharitasi/zincir.py", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
 {"zaman": "2026-11-29T17:04:08+03:00", "olay": "kos_kaydet", "id": "mot-bas-28", "sonuc": "tamam", "ozet": "Kaybolan kodu kurtarma kaydından geri aldım. Yeni test geçiyor (6/6). Kod denetimi (ruff) ve tip denetimi (mypy) temiz. Tüm testlerde 2 hata kaldı, ikisi de bu ", "arac": 18, "token": 551980}
+{"zaman": "2026-11-29T17:04:09+03:00", "olay": "kos_commit", "id": "mot-bas-28", "sha": "d9f92cc", "dosya": 13, "onek": "yh kos"}
+{"zaman": "2026-11-29T17:04:09+03:00", "olay": "kos_sur_tur", "id": "mot-bas-28", "sonuc": "TAMAM"}
+{"zaman": "2026-11-29T17:04:10+03:00", "olay": "kos_sur_bitti", "neden": "motor kodu değişti: sürücü yeni süreçte yeniden başlıyor"}
+{"zaman": "2026-11-29T17:04:10+03:00", "olay": "kos_devret", "pid": 11180, "azami": 87, "kip": "kos"}
+{"zaman": "2026-11-29T17:04:10+03:00", "olay": "kos_sur_basla", "kip": "kos"}
+{"zaman": "2026-11-29T17:04:11+03:00", "olay": "basla", "id": "mot-bas-29", "zorla": null, "oturum": null}
+{"zaman": "2026-11-29T17:04:11+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261129-170411", "sha": "d9aff16ae3", "neden": "MOT-BAS-29 öncesi"}
+{"zaman": "2026-11-29T17:04:51+03:00", "olay": "bitti", "id": "mot-bas-29", "kanit": "test: tests.test_yarim + tests.test_sorgu_tara 15/15 OK (test_ayni_baslikli_kardes_acilmaz dahil); ruff temiz; yarim.py: _baslik_ayir HEAD'de", "tur": ["test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-29T17:04:56+03:00", "olay": "kos_kaydet", "id": "mot-bas-29", "sonuc": "tamam", "ozet": "durum: bitti · Ağaç adımı artık aynı başlıklı kardeş madde açmıyor. Başlıklar dosya ya da dal adıyla ayrışıyor, bu yüzden aynı soru onay turuna yığılmıyor.", "arac": 12, "token": 287701}
