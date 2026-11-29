@@ -14,3 +14,7 @@ kod: MOT-KOS
   - efor:: sonnet-medium
   - sade:: Yazar adı karar dosyasının adına geçince iki koruma testi kırılıyor.
   - bulundu:: yay-her-1n-3
+- [ ] **55** Panel: sorun özet şeridini çiz (veri sorunlar.ozet hazır; harita/kokpit.js) [id:: mot-kos-55] ^mot-kos-55
+  - efor:: sonnet-medium
+  - sade:: Sorun sağlığı sayıları panelde şerit olarak görünsün.
+  - bulundu:: mot-kos-47

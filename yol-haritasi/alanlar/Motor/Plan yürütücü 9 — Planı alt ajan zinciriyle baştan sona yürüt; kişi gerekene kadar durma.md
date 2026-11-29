@@ -12,18 +12,21 @@ kod: MOT-KOS
   - dosyalar:: motor/yolharitasi/islem.py, motor/yolharitasi/kalip.py, motor/yolharitasi/bilgi.py
   - sade:: Çözülen her sorundan ders kalsın ve aynı hata bir daha olmasın.
   - kanit:: test 2/2 tests/test_kalip_ders.py; dosya: tests/test_kalip_ders.py; ruff temiz
-- [ ] **47** yh sorunlar --ozet: tür ve sınıf dağılımı, açık kalma süresi, yanlış alarm ve dersli kapanış oranı; panelde şerit [id:: mot-kos-47] ^mot-kos-47
+- [x] **47** yh sorunlar --ozet: tür ve sınıf dağılımı, açık kalma süresi, yanlış alarm ve dersli kapanış oranı; panelde şerit [id:: mot-kos-47] ^mot-kos-47
   - boyut:: S
   - efor:: sonnet-medium
   - oncelik:: P2
   - dosyalar:: motor/yolharitasi/beyin.py, motor/yolharitasi/cli.py, motor/yolharitasi/haritaveri.py
   - sade:: Sorun mekanizmasının iyileştiği sayıyla görünsün.
-- [ ] **50a** Kurtarma: kayıp 22:24 hâli ve 22:25 sonrası üç yollu birleştirildi, yedek ref'ler, tek commit [id:: mot-kos-50a] [dependsOn:: mot-kos-51] ^mot-kos-50a
+  - kanit:: test 3/3 tests/test_haritaveri_sorun.py (SorunOzetiTesti); tam takım 1160 testte 2 hata (test_bekci, test_kasa_temiz, K-0124, önceden var); ruff temiz, mypy 81 dosya temiz; yh sorunlar --ozet çalıştı; veri sorunlar.ozet panel verisinde; şerit çizimi kokpit.js ister (madde dışı), ek madde açıldı; dosya: motor/yolharitasi/beyin.py; dosya: motor/yolharitasi/cli.py; dosya: motor/yolharitasi/haritaveri.py
+  - bulunan:: 0/1
+- [x] **50a** Kurtarma: kayıp 22:24 hâli ve 22:25 sonrası üç yollu birleştirildi, yedek ref'ler, tek commit [id:: mot-kos-50a] [dependsOn:: mot-kos-51] ^mot-kos-50a
   - ust:: mot-kos-50
   - kabul:: Durdur kodu, MOT-KOS-40…45, F-0022/23/24 maddeleri ve olaylar geri; yh dogrula 0 hata; commit
   - efor:: opus-high
   - sade:: Silinen iki buçuk saatlik iş geri getirildi ve kaydedildi.
   - sorun:: S-0038
+  - kanit:: commit f944ed2 kurtarma ana dalda (HEAD atası), yedekler refs/yh-kurtarma oncesi, kayip-2224, kayip-1943, sonuc; test 9/9 Durdur testleri (test_harita_durdur, test_kos_dur_gece_uctan_uca); ölçüm 223 olay 19:49–22:25 arası olay günlüğünde; MOT-KOS-40…45 maddeleri ve F-0022, F-0023, F-0024 fikir kartları yh goster ile var; yh dogrula 0 hata; tam takım 1160 testin 2 hatası (K-0124 dosya adında yazar adı) yh kos onceki-test ile HEAD'de de kırık; dosya: yol-haritasi/_durum/olaylar.jsonl
 - [x] **50b** Önleme: işçi oturumunda git stash, checkout --, restore, reset --hard, clean reddedilir; önceden var olan test hatası için geçici worktree [id:: mot-kos-50b] ^mot-kos-50b
   - ust:: mot-kos-50
   - kabul:: geçici depoda işçi kancası bu komutları reddeder, git okuma komutları geçer; paket Yasak satırında yazılı; önceden var olan hata denetimi stash'siz (test)
