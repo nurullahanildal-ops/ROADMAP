@@ -8,7 +8,7 @@ boyut: L
 merdiven: 2
 dogrulandi: evet
 maddeler: mot-hrt-19, mot-hrt-19a, mot-hrt-19b, mot-hrt-19c, mot-hrt-19d, mot-hrt-20, mot-hrt-20a, mot-hrt-21, mot-hrt-21a, mot-hrt-22, mot-hrt-22a, mot-hrt-22b, mot-hrt-23, mot-hrt-23a, mot-hrt-23b, mot-hrt-23c, mot-hrt-23d, mot-hrt-24, mot-hrt-24a
-ilerleme: 14/19
+ilerleme: 16/19
 ---
 # F-0019 Obsidian rahatlığı harita paneline; Obsidian kalkar
 

@@ -35,13 +35,19 @@ kod: MOT-HRT
     - kaynak:: [[F-0019 Obsidian rahatlığı harita paneline; Obsidian kalkar]]
     - efor:: sonnet-low
     - kanit:: dosya: docs/TASARIM.md §11.2–11.4, README.md, skills/yh/SKILL.md, CHANGELOG.md; karar K-0101 (K-0071 Obsidian kısmının yerine)
-- [ ] **24** Uçtan uca Obsidian'sız [id:: mot-hrt-24] ^mot-hrt-24
+- [x] **24** Uçtan uca Obsidian'sız [id:: mot-hrt-24] ^mot-hrt-24
   - kaynak:: [[F-0019 Obsidian rahatlığı harita paneline; Obsidian kalkar]]
   - efor:: sonnet-medium
-  - [ ] **24a** Obsidian kapalıyken kabul yolu panelden yürür; kurulu eklenti yenilenir (kişinin gözü) [id:: mot-hrt-24a] [dependsOn:: mot-hrt-19d, mot-hrt-20a, mot-hrt-21a, mot-hrt-22b, mot-hrt-23d] ^mot-hrt-24a
+  - [x] **24a** Obsidian kapalıyken kabul yolu panelden yürür; kurulu eklenti yenilenir (kişinin gözü) [id:: mot-hrt-24a] [dependsOn:: mot-hrt-19d, mot-hrt-20a, mot-hrt-21a, mot-hrt-22b, mot-hrt-23d] ^mot-hrt-24a
     - kaynak:: [[F-0019 Obsidian rahatlığı harita paneline; Obsidian kalkar]]
     - efor:: sonnet-medium
     - oncelik:: P2
+    - soru:: Obsidian kapalıyken VS Code'da yh panelini aç (kurulu eklenti kaynakla aynı, 44 eklenti testi geçti). Bir not okuyup bir kabul adımını panelden yürütebiliyor musun?
+    - secenek:: Evet, panelden yürüdü
+    - secenek:: Hayır, takıldı (nerede takıldığını yaz)
+    - oneri:: Evet, panelden yürüdü
+    - karar:: K-0160
+    - kanit:: kişi: K-0160 Evet, panelden yürüdü (Obsidian kapalı, not okuma + kabul adımı panelden); ölçüm kurulu eklenti özeti kaynakla eşleşen dosya sayısı 1 (kaynak.json); test 9/9 test_vsix; tam takımdaki 3 hata önceden var (K-0124 dosya adı, 2000 madde zaman aşımı)
 - [ ] **25** Sorgu düzeltmesi: Motor MOT-HRT-15b için 'amaca bağlanmıyor' diyor. Bu yanıltıcı: soru kartı amaçt [id:: mot-hrt-25] ^mot-hrt-25
   - efor:: sonnet-medium
   - bulundu:: mot-hrt-15b

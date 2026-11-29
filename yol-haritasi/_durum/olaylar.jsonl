@@ -4070,3 +4070,20 @@
 {"zaman": "2026-11-29T20:23:06+03:00", "olay": "bitti", "id": "ekl-kur-6f", "kanit": "test 1277 çalıştı, 2 hata önceden var (dosya adı K-0124 Varez); yeni test 2/2, ruff temiz; dosya: tests/test_arac_uctan_uca.py", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
 {"zaman": "2026-11-29T20:23:06+03:00", "olay": "otomatik_bitti", "id": "ekl-kur-6"}
 {"zaman": "2026-11-29T20:23:09+03:00", "olay": "kos_kaydet", "id": "ekl-kur-6f", "sonuc": "tamam", "ozet": "durum: bitti · Sahte oturum kayıtlarıyla ölçüm, kapatma önerisi, yazım ve geri alma baştan sona denendi; ayar eski hâline dönüyor.", "arac": 16, "token": 616816}
+{"zaman": "2026-11-29T20:23:09+03:00", "olay": "kos_commit", "id": "ekl-kur-6f", "sha": "7a3744a", "dosya": 12, "onek": "yh kos"}
+{"zaman": "2026-11-29T20:23:09+03:00", "olay": "kos_sur_tur", "id": "ekl-kur-6f", "sonuc": "TAMAM"}
+{"zaman": "2026-11-29T20:23:11+03:00", "olay": "basla", "id": "mot-hrt-24a", "zorla": null, "oturum": null}
+{"zaman": "2026-11-29T20:23:12+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261129-202312", "sha": "d9cfb3cc45", "neden": "MOT-HRT-24a öncesi"}
+{"zaman": "2026-11-29T20:25:44+03:00", "olay": "soru", "id": "mot-hrt-24a", "neden": "kapsam dışı"}
+{"zaman": "2026-11-29T20:26:13+03:00", "olay": "karar", "karar": "K-0160", "id": "mot-hrt-24a", "kaynak": "kisi", "kapsam": "madde"}
+{"zaman": "2026-11-29T20:26:13+03:00", "olay": "cevap", "id": "mot-hrt-24a", "karar": "K-0160", "ayni": null}
+{"zaman": "2026-11-29T20:27:59+03:00", "olay": "kos_deneme", "id": "mot-hrt-24a", "ozet": "durum: soru · kişinin gözü gerekiyor. Eklenti testleri geçti ama tam pakette 2 hata var, nedeni bakılmadı.", "arac": 12, "token": 55168}
+{"zaman": "2026-11-29T20:27:59+03:00", "olay": "kos_sur_tur", "id": "mot-hrt-24a", "sonuc": "TEKRAR"}
+{"zaman": "2026-11-29T20:28:01+03:00", "olay": "basla", "id": "mot-hrt-24a", "zorla": null, "oturum": null}
+{"zaman": "2026-11-29T20:28:01+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261129-202801", "sha": "2473552726", "neden": "MOT-HRT-24a öncesi"}
+{"zaman": "2026-11-29T20:42:35+03:00", "olay": "bitti_reddi", "id": "mot-hrt-24a", "neden": "commit bulunamadı (C:\\Projeler\\yol-haritasi): 54dd5404d7e91649"}
+{"zaman": "2026-11-29T20:42:41+03:00", "olay": "bitti_reddi", "id": "mot-hrt-24a", "neden": "kanıt dosyası yok: yol-haritasi/kararlar/K-0160"}
+{"zaman": "2026-11-29T20:42:48+03:00", "olay": "bitti", "id": "mot-hrt-24a", "kanit": "kişi: K-0160 Evet, panelden yürüdü (Obsidian kapalı, not okuma + kabul adımı panelden); ölçüm kurulu eklenti özeti kaynakla eşleşen dosya sayısı 1 (kaynak.json); test 9/9 test_vsix; tam takımdaki 3 hata önceden var (K-0124 dosya adı, 2000 madde zaman aşımı)", "tur": ["kişi", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-29T20:42:48+03:00", "olay": "otomatik_bitti", "id": "mot-hrt-24"}
+{"zaman": "2026-11-29T20:43:13+03:00", "olay": "ders", "ders": "Kanıtta boşluklu dosya yolu kesilir"}
+{"zaman": "2026-11-29T20:43:22+03:00", "olay": "kos_kaydet", "id": "mot-hrt-24a", "sonuc": "tamam", "ozet": "- **Tam test takımı:** 3 hata önceden vardı, bu maddeyle ilgisiz. Biri eski bir commit'ten kalan K-0124 dosya adı, biri tek başına çalışınca geçen 2000 madde za", "arac": 19, "token": 538239}
