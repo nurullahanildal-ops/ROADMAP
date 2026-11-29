@@ -67,7 +67,7 @@ efor: opus-high
   - kaynak:: [[F-0027 Dağınık projeyi kayıpsız toplama dal, dağılmış kod, ölü kod]]
   - sade:: Dal aracı denenir, gereken araçların kurulu olup olmadığı bakılır.
   - efor:: sonnet-medium
-  - [?] **30a** Dal aracı geçici depoda deney: etkileşimsiz kullanım, uzak depo yokken davranış, birleştirme ve geri alma [id:: mot-bas-30a] ^mot-bas-30a
+  - [ ] **30a** Dal aracı geçici depoda deney: etkileşimsiz kullanım, uzak depo yokken davranış, birleştirme ve geri alma [id:: mot-bas-30a] ^mot-bas-30a
     - kaynak:: [[F-0027 Dağınık projeyi kayıpsız toplama dal, dağılmış kod, ölü kod]]
     - sade:: Dal aracı denenir; sorusuz çalışıp çalışmadığı ve geri alma kanıtlanır.
     - efor:: opus-high
@@ -76,6 +76,7 @@ efor: opus-high
     - secenek:: git-town'ı bırak; dal işini yh düz git ile yapsın (K-0130 değişir)
     - secenek:: Deneyi ertele; araç denetimi yalnız kurulum adımı versin
     - oneri:: git-town'ı kur (winget), deney sürsün
+    - karar:: K-0151
 - [ ] **37** Güvenlik kaydı [id:: mot-bas-37] ^mot-bas-37
   - kaynak:: [[F-0030 Güvenlik baştan sona kurulumda tara, yolda kaydet]]
   - sade:: Görülen güvenlik açıkları haritaya kaydedilir, kaybolmaz.

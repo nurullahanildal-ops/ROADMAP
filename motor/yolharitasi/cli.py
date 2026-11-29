@@ -338,6 +338,28 @@ def _ayristirici() -> argparse.ArgumentParser:
     )
     k.add_argument("--json", action="store_true", help="envanteri JSON bas")
     k.add_argument("--yazma", action="store_true", help="yalnız göster, _durum/toplama.json'a yazma")
+    k = alt.add_parser(
+        "toplama-oneri",
+        help="kalem başına öneri; --madde ALAN ölü ve kopya kodu madde açar (MOT-BAS-33a)",
+    )
+    k.add_argument("--json", action="store_true", help="sonucu JSON bas")
+    k.add_argument("--madde", metavar="ALAN", help="ölü ve kopya kod kalemlerini bu alanda madde olarak aç")
+    k = alt.add_parser(
+        "toplama-guvence", help="yıkıcı adımdan önce: her uca arşiv etiketi + tüm geçmişin tek bundle yedeği (MOT-BAS-32a)"
+    )
+    k.add_argument("--json", action="store_true", help="kaydı JSON bas")
+    k.add_argument("--dene", action="store_true", help="yalnız etiketlenecek uçları göster, hiçbir şey yazma")
+    k.add_argument("--hedef", type=Path, help="bundle klasörü (varsayılan: .git/yh-arsiv)")
+    k = alt.add_parser(
+        "toplama-dogrula", help="toplamadan sonra: her eski uç arşiv etiketiyle erişilebilir mi; değilse dur (MOT-BAS-32b)"
+    )
+    k.add_argument("--json", action="store_true", help="sonucu JSON bas")
+    k = alt.add_parser(
+        "toplama-geri", help="toplamayı geri al: dal, uzak, stash, commit'siz işi arşiv etiketinden eski hâline (MOT-BAS-32c)"
+    )
+    k.add_argument("--json", action="store_true", help="sonucu JSON bas")
+    k.add_argument("--dene", action="store_true", help="yalnız planı göster, hiçbir şey değiştirme")
+    k.add_argument("--dal-araci", action="store_true", help="önce dal aracının geri almasını çalıştır (git town undo)")
     k = alt.add_parser("evre", help="son evre kapısını kişi açar ya da kapatır: ac | kapat [EVRE] (MOT-CEK-14c)")
     k.add_argument("eylem", choices=["ac", "kapat"])
     k.add_argument("evre", nargs="?", default="son")
@@ -604,6 +626,42 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
         if not a.yazma and not ayar.salt_okuma:
             toplama_kopyakod.yaz(ayar, env, olay.simdi())
             _istek_panel_yenile(ayar, a)
+    elif a.komut == "toplama-oneri":
+        import json
+
+        from . import toplama_oneri
+
+        sonuc = toplama_oneri.oner(ayar)
+        print(json.dumps(sonuc, ensure_ascii=False, indent=1) if a.json else toplama_oneri.metin(sonuc))
+        if a.madde:
+            for kalem, kod in toplama_oneri.maddeler(ayar, a.madde):
+                print(f"madde açıldı: {kod} ({kalem})")
+        _istek_panel_yenile(ayar, a)
+    elif a.komut == "toplama-guvence":
+        import json
+
+        from . import toplama_guvence
+
+        sonuc = toplama_guvence.guvence(ayar, hedef=a.hedef, dene=a.dene)
+        print(json.dumps(sonuc, ensure_ascii=False, indent=1) if a.json else toplama_guvence.metin(sonuc))
+    elif a.komut == "toplama-dogrula":
+        import json
+
+        from . import toplama_dogrula
+
+        sonuc = toplama_dogrula.dogrula(ayar)
+        print(json.dumps(sonuc, ensure_ascii=False, indent=1) if a.json else toplama_dogrula.metin(sonuc))
+        if sonuc["kayip"]:
+            return 1
+    elif a.komut == "toplama-geri":
+        import json
+
+        from . import toplama_geri
+
+        sonuc = toplama_geri.geri(ayar, dene=a.dene, dal_araci=a.dal_araci)
+        print(json.dumps(sonuc, ensure_ascii=False, indent=1) if a.json else toplama_geri.metin(sonuc))
+        if sonuc["atlandi"]:
+            return 1
     elif a.komut == "toplama":
         from . import toplama
 

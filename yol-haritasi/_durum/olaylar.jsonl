@@ -3884,3 +3884,17 @@
 {"zaman": "2026-11-29T18:33:22+03:00", "olay": "bitti", "id": "mot-bas-32c", "kanit": "test 6/6 tests/test_toplama_geri.py (toplama sonrası tek komutla dallar, stash sırası, HEAD, index, commit'siz iş eski hâle; ikinci çağrı değişiklik yapmaz; dene yazmaz; bundle'dan getirir; ezecekse atlar, çıkış 1; git-town yoksa kurulum); dosya: motor/yolharitasi/toplama_geri.py; tüm takım 1230 test, 2 hata önceden kırık HEAD (test_bekci, test_kasa_temiz: K-0124 dosya adı); ruff + mypy temiz", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
 {"zaman": "2026-11-29T18:33:22+03:00", "olay": "otomatik_bitti", "id": "mot-bas-32"}
 {"zaman": "2026-11-29T18:33:32+03:00", "olay": "kos_kaydet", "id": "mot-bas-32c", "sonuc": "tamam", "ozet": "- Tasarım belgesine ve komut başvuru notuna eklendi. Commit atılmadı.", "arac": 23, "token": 1190121}
+{"zaman": "2026-11-29T18:33:33+03:00", "olay": "kos_commit", "id": "mot-bas-32c", "sha": "f718cfe", "dosya": 12, "onek": "yh kos"}
+{"zaman": "2026-11-29T18:33:33+03:00", "olay": "kos_sur_tur", "id": "mot-bas-32c", "sonuc": "TAMAM"}
+{"zaman": "2026-11-29T18:33:34+03:00", "olay": "kos_sur_bitti", "neden": "motor kodu değişti: sürücü yeni süreçte yeniden başlıyor"}
+{"zaman": "2026-11-29T18:33:34+03:00", "olay": "kos_devret", "pid": 25052, "azami": 77, "kip": "kos"}
+{"zaman": "2026-11-29T18:33:34+03:00", "olay": "kos_sur_basla", "kip": "kos"}
+{"zaman": "2026-11-29T18:33:34+03:00", "olay": "basla", "id": "mot-bas-33a", "zorla": null, "oturum": null}
+{"zaman": "2026-11-29T18:33:35+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261129-183335", "sha": "5dde2b6ada", "neden": "MOT-BAS-33a öncesi"}
+{"zaman": "2026-11-29T18:41:50+03:00", "olay": "karar", "karar": "K-0150", "id": "mot-kos-50c", "kaynak": "kisi", "kapsam": "madde"}
+{"zaman": "2026-11-29T18:41:50+03:00", "olay": "cevap", "id": "mot-kos-50c", "karar": "K-0150", "ayni": null}
+{"zaman": "2026-11-29T18:42:02+03:00", "olay": "karar", "karar": "K-0151", "id": "mot-bas-30a", "kaynak": "kisi", "kapsam": "madde"}
+{"zaman": "2026-11-29T18:42:02+03:00", "olay": "cevap", "id": "mot-bas-30a", "karar": "K-0151", "ayni": null}
+{"zaman": "2026-11-29T18:42:49+03:00", "olay": "bitti", "id": "mot-bas-33a", "kanit": "test 9/9 tests/test_toplama_oneri.py; ruff temiz; mypy temiz; motor/yolharitasi/toplama_oneri.py; komut yh toplama-oneri [--madde ALAN]; tam takımda yalnız önceden var 2 hata (K-0124 dosya adı: test_bekci, test_kasa_temiz)", "tur": ["test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-29T18:42:49+03:00", "olay": "otomatik_bitti", "id": "mot-bas-33"}
+{"zaman": "2026-11-29T18:42:54+03:00", "olay": "kos_kaydet", "id": "mot-bas-33a", "sonuc": "tamam", "ozet": "durum: bitti · Her dal, stash ve yedek klasör için öneri ve nedeni çıkıyor. Ölü ve kopya kod da haritaya madde olarak açılıyor.", "arac": 28, "token": 1234132}

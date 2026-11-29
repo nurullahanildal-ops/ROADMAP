@@ -55,14 +55,15 @@ efor: opus-high
     - sade:: İstenirse tek komutla eski hâle dönülür.
     - efor:: opus-high
     - kanit:: test 6/6 tests/test_toplama_geri.py (toplama sonrası tek komutla dallar, stash sırası, HEAD, index, commit'siz iş eski hâle; ikinci çağrı değişiklik yapmaz; dene yazmaz; bundle'dan getirir; ezecekse atlar, çıkış 1; git-town yoksa kurulum); dosya: motor/yolharitasi/toplama_geri.py; tüm takım 1230 test, 2 hata önceden kırık HEAD (test_bekci, test_kasa_temiz: K-0124 dosya adı); ruff + mypy temiz
-- [ ] **33** Öneri ve tek soru [id:: mot-bas-33] ^mot-bas-33
+- [x] **33** Öneri ve tek soru [id:: mot-bas-33] ^mot-bas-33
   - kaynak:: [[F-0027 Dağınık projeyi kayıpsız toplama dal, dağılmış kod, ölü kod]]
   - sade:: Her bulgu için ne yapılacağı önerilir, kişiye tek seferde sorulur.
   - efor:: sonnet-medium
-  - [ ] **33a** Kalem başına öneri: birleştir, taşı, arşivle ve sil, dondur, kişiye; ölü ve kopya kod madde olur [id:: mot-bas-33a] ^mot-bas-33a
+  - [x] **33a** Kalem başına öneri: birleştir, taşı, arşivle ve sil, dondur, kişiye; ölü ve kopya kod madde olur [id:: mot-bas-33a] ^mot-bas-33a
     - kaynak:: [[F-0027 Dağınık projeyi kayıpsız toplama dal, dağılmış kod, ölü kod]]
     - sade:: Dal birleşir, taşınır ya da arşivlenir; ölü kod iş olarak haritaya düşer.
     - efor:: sonnet-medium
+    - kanit:: test 9/9 tests/test_toplama_oneri.py; ruff temiz; mypy temiz; motor/yolharitasi/toplama_oneri.py; komut yh toplama-oneri [--madde ALAN]; tam takımda yalnız önceden var 2 hata (K-0124 dosya adı: test_bekci, test_kasa_temiz)
 - [ ] **34** Uygula [id:: mot-bas-34] [dependsOn:: mot-hrt-33c] ^mot-bas-34
   - kaynak:: [[F-0027 Dağınık projeyi kayıpsız toplama dal, dağılmış kod, ölü kod]]
   - sade:: Onaylanan toplama adım adım yapılır, her adımdan sonra testler koşar.
