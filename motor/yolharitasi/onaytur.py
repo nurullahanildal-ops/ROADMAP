@@ -132,8 +132,10 @@ def onayli(ayar: Ayar, konu: str) -> bool:
 
 
 def tur_maddesi(h: Harita, kurulum: str) -> Any:
+    """Kurulumun onay turu maddesi: açık olan (sonraki tur) önce, yoksa ilki."""
     ust = h.madde(kurulum)
-    return next((c for c in ust.cocuklar if c.deger("hat") == "yarim" and c.deger("asama") == ASAMA), None)
+    turlar = [c for c in ust.cocuklar if c.deger("hat") == "yarim" and c.deger("asama") == ASAMA]
+    return next((c for c in turlar if h.etkin(c) not in BITMIS), turlar[0] if turlar else None)
 
 
 _ONBELLEK = "_onaytur_bekleyen"
@@ -166,6 +168,26 @@ def _tur_kur(ayar: Ayar, kurulum: str) -> Any:
         tm = tur_maddesi(h, kurulum)
     if tm is None:
         raise YhHata(f"{kurulum}: onay turu maddesi açılamadı")
+    kid = h.madde(kurulum).id
+    if h.etkin(tm) in BITMIS and any(k.get("dugum") in ("", kid) for _, k in bekleyenler(ayar)):
+        # MOT-BAS-46: cevaptan sonra yeniden koşan adım yeni konu erteledi; kapanan tur geçmişte kalır, sonraki tur açılır
+        from . import islem
+
+        n = sum(1 for c in h.madde(kurulum).cocuklar if c.deger("hat") == "yarim" and c.deger("asama") == ASAMA) + 1
+        kod = islem.ekle(
+            ayar,
+            None,
+            f"Yarım hat: onay turu ({n}. tur)",
+            ust=kurulum,
+            alanlar={
+                "hat": "yarim",
+                "asama": ASAMA,
+                "kabul": f"Claude: yh yarim tur --dugum {h.madde(kurulum).kod}",
+                "boyut": "S",
+                "sade": "Önceki turdan sonra çıkan kişi onayları tek soruda sorulur.",
+            },
+        )
+        tm = Harita.yukle(ayar).madde(kod)
     return tm
 
 
@@ -180,6 +202,8 @@ def isaretle(ayar: Ayar, kurulum: str) -> int:
         if k.get("durum") in ("bekliyor", "soruldu"):
             d = h.maddeler.get(str(k.get("dugum") or "").lower())
             k["dugum"] = d.id if d is not None else kid
+            if not k.get("hedef"):  # düğümsüz ertelenen (ağaçtan önceki amaç, MOT-BAS-46): cevap kurulum maddesine yazılır
+                k["hedef"] = kid
     _kaydet(ayar, onaylar)
     for _, k in bekleyenler(ayar):
         m = h.maddeler.get(str(k.get("hedef") or ""))
@@ -224,11 +248,14 @@ def sor(ayar: Ayar, kurulum: str) -> str:
 
     h = Harita.yukle(ayar)
     kid = h.madde(kurulum).id
+    if any(not k.get("hedef") or not k.get("dugum") for _, k in bekleyenler(ayar)):
+        isaretle(ayar, kid)  # ağaçtan önce düğümsüz ertelenen konu (MOT-BAS-46) kuruluma bağlanır, cevabı yazılabilir
+        h = Harita.yukle(ayar)
     tm = _tur_kur(ayar, kid)
     if tm.kutu == "?":
         return f"{tm.kod} [?] onay turu zaten kişide bekliyor (yh sor bekleyen_sorular)"
     if h.etkin(tm) in BITMIS:
-        return f"{tm.kod} onay turu kapalı; yeni konu için tur maddesi yeniden açılmalı"
+        return f"{tm.kod} onay turu kapalı: bekleyen kişi onayı yok (yeni konu gelirse sonraki tur açılır)"
     if any(k.get("durum") == "soruldu" and k.get("tur") == tm.id for _, k in bekleyenler(ayar)) and tm.deger("karar"):
         return cevapla(ayar, tm.id)
     sira = [(a, k) for a, k in bekleyenler(ayar) if k.get("dugum") in ("", kid)]

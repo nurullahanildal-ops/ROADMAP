@@ -41,6 +41,7 @@ kod: MOT-HRT
   - [ ] **24a** Obsidian kapalıyken kabul yolu panelden yürür; kurulu eklenti yenilenir (kişinin gözü) [id:: mot-hrt-24a] [dependsOn:: mot-hrt-19d, mot-hrt-20a, mot-hrt-21a, mot-hrt-22b, mot-hrt-23d] ^mot-hrt-24a
     - kaynak:: [[F-0019 Obsidian rahatlığı harita paneline; Obsidian kalkar]]
     - efor:: sonnet-medium
+    - oncelik:: P2
 - [ ] **25** Sorgu düzeltmesi: Motor MOT-HRT-15b için 'amaca bağlanmıyor' diyor. Bu yanıltıcı: soru kartı amaçt [id:: mot-hrt-25] ^mot-hrt-25
   - efor:: sonnet-medium
   - bulundu:: mot-hrt-15b
@@ -51,15 +52,19 @@ kod: MOT-HRT
 - [ ] **27** Komut haritası tek kaynak: komut ön bilgisi ve akış tarifleri motor verisinde, haritaveri komutlar alanı (test) [id:: mot-hrt-27] ^mot-hrt-27
   - kaynak:: [[F-0021 Komut haritası komutlar ne yapar ve hangi sırayla verilir]]
   - efor:: sonnet-medium
+  - oncelik:: P2
   - [ ] **27a** Panelde Komutlar sekmesi: komut, ne yapar, ne zaman; tarifler adım adım, sıradaki komut vurgulu, kopyala düğmesi (test) [id:: mot-hrt-27a] ^mot-hrt-27a
     - kaynak:: [[F-0021 Komut haritası komutlar ne yapar ve hangi sırayla verilir]]
     - efor:: sonnet-medium
+    - oncelik:: P2
   - [ ] **27b** Komut sadeleşmesi: yh-kos gece ve yh-yapilanlar tum; eski adlar takma ad, kurulu kopyalar güncel (test) [id:: mot-hrt-27b] ^mot-hrt-27b
     - kaynak:: [[F-0021 Komut haritası komutlar ne yapar ve hangi sırayla verilir]]
     - efor:: sonnet-medium
+    - oncelik:: P2
   - [ ] **27c** Buradan başla kartı, README ve TASARIM komut tablosu aynı kaynaktan; her komut haritada (test) [id:: mot-hrt-27c] ^mot-hrt-27c
     - kaynak:: [[F-0021 Komut haritası komutlar ne yapar ve hangi sırayla verilir]]
     - efor:: sonnet-medium
+    - oncelik:: P2
 - [x] **28** Panelde soru cevabı ve canlı ajan: kişinin 2026-11-28 bildirdiği üç kusur [id:: mot-hrt-28] ^mot-hrt-28
   - efor:: opus-high
   - sade:: Cevap listeden düşer, seçenekler soruya özgü, çalışan ajan kokpitte görünür

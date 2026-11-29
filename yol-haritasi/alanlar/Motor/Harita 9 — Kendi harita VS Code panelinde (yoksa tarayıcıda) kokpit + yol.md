@@ -72,6 +72,7 @@ kod: MOT-HRT
   - efor:: sonnet-medium
   - dosyalar:: harita/kokpit.js,harita/harita.html
   - sade:: Okuyucuda önceki ve sonraki nota dönen Geri ve İleri düğmeleri.
+  - oncelik:: P2
 - [x] **33** Motor komutları: commit, birleştir, push, depo aç [id:: mot-hrt-33] ^mot-hrt-33
   - kaynak:: [[F-0026 Kokpitte Commit et, Ana dala birleştir, Push et]]
   - sade:: Kaydetme, birleştirme ve gönderme işleri yh komutu olur.

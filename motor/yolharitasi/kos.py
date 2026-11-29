@@ -619,7 +619,13 @@ def paket(ayar: Ayar, h: Harita, m: Madde, oturum: str = "") -> str:
         kok_satiri(ayar),
     ]
     from . import koruma
+    from .yarim import KURULUM_ANAHTAR
 
+    if m.deger("hat") == "yarim" or KURULUM_ANAHTAR in m.alanlar.get("ice", []):  # MOT-BAS-46: kos yarım hattı böyle sürer
+        st.append(
+            "yarım hat: yh yarim --hepsi · kayıtlı adımı atlar, biten adımın maddesini kapatır; takılınca adımı ve nedeni yazar"
+            " (onay turu kişideyse çıkış: durum: soru)"
+        )
     st += [x[:200] for x in koruma.onceki_iz(ayar, m)]
     from . import ara as _ara
 

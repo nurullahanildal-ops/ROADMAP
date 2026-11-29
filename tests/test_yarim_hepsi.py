@@ -1,0 +1,176 @@
+"""MOT-BAS-46: `yh yarim --hepsi` yarım hattın adımlarını `yarim.SIRA` sırasıyla tek komutla koşar; takılınca adımı ve nedeni
+yazar; kayıtlı adımı atlar; biten adımın `hat:: yarim` maddesini kapatır; kos paketi bu yolu gösterir."""
+
+from __future__ import annotations
+
+import contextlib
+import io
+import os
+import shutil
+import subprocess
+import unittest
+from pathlib import Path
+from unittest import mock
+
+from tests.ornek import KasaTesti
+from yolharitasi import kos, kurulum, onaytur, yarim, yarim_hepsi, zincir
+from yolharitasi.ayar import yukle
+from yolharitasi.cli import main
+from yolharitasi.harita import Harita
+from yolharitasi.hata import YhHata
+
+KODLAR = [k for k, _, _ in yarim.SIRA]
+
+
+class ArgvTesti(unittest.TestCase):
+    def test_yer_tutucular(self) -> None:
+        self.assertEqual(
+            yarim_hepsi.argv("yh yarim taban --tur --uygula --dugum <ID>", "BE-SES-3", "C:/p q"),
+            ["yarim", "taban", "--tur", "--uygula", "--dugum", "BE-SES-3"],
+        )
+        self.assertEqual(yarim_hepsi.argv("yh kur --kesif --yarim <yol>", "", "C:/p q"), ["kur", "--kesif", "--yarim", "C:/p q"])
+        self.assertEqual(
+            yarim_hepsi.argv("yh yarim amac --sor --tur --dugum <ID>", "", "x"),
+            ["yarim", "amac", "--sor", "--tur"],
+            "düğüm yoksa --dugum çifti düşer",
+        )
+
+
+class SahteKosuTesti(KasaTesti):
+    """Gerçek komutlar yerine sahte koşucu: sıra, takılma, atlama, kayıt denetimi."""
+
+    def setUp(self) -> None:
+        super().setUp()
+        self.dugum = yarim.kurulum_dugumu(self.ayar)
+        self.kosulan: list[list[str]] = []
+
+    def kosucu(self, bozuk: str = "", kayitsiz: str = "") -> yarim_hepsi.Calistir:
+        komutlar = {tuple(yarim_hepsi.argv(c, self.dugum, str(self.ayar.kok))): k for k, c, _ in yarim.SIRA}
+
+        def kos_(arg: list[str]) -> int:
+            self.kosulan.append(arg)
+            kod = komutlar[tuple(arg)]
+            if kod == bozuk:
+                raise YhHata(f"{kod} bozuk: dosya yok")
+            print(f"çıktı {kod}")
+            if kod not in yarim_hepsi.KAYITSIZ and kod != kayitsiz:
+                zincir.kaydet(self.ayar, kod, " ".join(arg), f"çıktı {kod}")
+            return 0
+
+        return kos_
+
+    def test_hepsi_sirayla_kosar_ve_maddeleri_kapatir(self) -> None:
+        s = yarim_hepsi.yurut(self.ayar, self.kosucu())
+        self.assertIsNone(s.takilan)
+        self.assertEqual([a.kod for a in s.adimlar], KODLAR, "belgedeki sıra")
+        self.assertTrue(all(a.durum == "tamam" for a in s.adimlar))
+        self.assertEqual(len(self.kosulan), len(KODLAR))
+        h = Harita.yukle(self.ayar)
+        acik = [c.kod for c in h.madde(self.dugum).cocuklar if c.deger("hat") == "yarim" and c.kutu != "x"]
+        self.assertEqual(acik, [], "biten adımın maddesi kapandı")
+        self.assertIn("hat bitti", yarim_hepsi.metin(s))
+
+    def test_takilinca_adimi_ve_nedeni_yazar_sonra_kaldigi_yerden(self) -> None:
+        s = yarim_hepsi.yurut(self.ayar, self.kosucu(bozuk="MOT-BAS-10b"))
+        assert s.takilan is not None
+        self.assertEqual((s.takilan.kod, s.takilan.durum), ("MOT-BAS-10b", "takıldı"))
+        self.assertEqual([a.kod for a in s.adimlar], KODLAR[: KODLAR.index("MOT-BAS-10b") + 1], "takılınca durur")
+        m = yarim_hepsi.metin(s)
+        self.assertIn("takıldı: backend (MOT-BAS-10b): MOT-BAS-10b bozuk: dosya yok", m)
+        self.assertEqual(m.count("dosya yok"), 1, "neden bir kez")
+        self.kosulan.clear()
+        s = yarim_hepsi.yurut(self.ayar, self.kosucu())
+        self.assertIsNone(s.takilan)
+        atlanan = [a.kod for a in s.adimlar if a.durum == "atlandı"]
+        self.assertEqual(atlanan, [k for k in KODLAR[: KODLAR.index("MOT-BAS-10b")] if k not in yarim_hepsi.KAYITSIZ])
+        self.assertEqual(self.kosulan[1][:2], ["yarim", "backend"], "keşiften sonra ilk koşan takılan adım")
+
+    def test_kayit_yazilmazsa_takilir(self) -> None:
+        s = yarim_hepsi.yurut(self.ayar, self.kosucu(kayitsiz="MOT-BAS-10a"))
+        assert s.takilan is not None
+        self.assertEqual(s.takilan.kod, "MOT-BAS-10a")
+        self.assertIn("zincir kaydı yazılmadı", s.takilan.not_)
+
+    def test_onay_turu_kiside_iken_durur(self) -> None:
+        onaytur.ertele(self.ayar, "amac", "Amaç bu mu?", ["evet"], "evet", "", "amac")
+        s = yarim_hepsi.yurut(self.ayar, self.kosucu())
+        assert s.takilan is not None
+        self.assertEqual(s.takilan.kod, "MOT-BAS-26c")
+        self.assertIn("kişi onayı bekliyor (1 konu)", s.takilan.not_)
+        self.assertIn("yh cevap", s.sonra)
+
+    def test_kos_paketi_yolu_gosterir(self) -> None:
+        h = Harita.yukle(self.ayar)
+        adim = next(c for c in h.madde(self.dugum).cocuklar if c.deger("hat") == "yarim")
+        self.assertIn("yarım hat: yh yarim --hepsi", kos.paket(self.ayar, h, adim))
+        baska = next(m for m in h.maddeler.values() if m.yaprak and not m.deger("hat") and not m.alanlar.get("ice"))
+        self.assertNotIn("yh yarim --hepsi", kos.paket(self.ayar, h, baska))
+
+
+@unittest.skipIf(shutil.which("git") is None, "git yok")
+class GercekKomutTesti(unittest.TestCase):
+    """Gerçek komutlarla, yeni kurulmuş (alanı olmayan) yarım projede: amaç ağaçtan önce düğümsüz ertelenir, ajan çıktısı
+    gereken sorgu bulgusunda takılır; çıktı verilince onay turunda durur, cevapla biter."""
+
+    def setUp(self) -> None:
+        import tempfile
+
+        self.d = Path(tempfile.mkdtemp(prefix="yh-hepsi-"))
+        self.addCleanup(shutil.rmtree, self.d, True)
+        self.kok = self.d / "proje"
+        (self.kok / "src").mkdir(parents=True)
+        (self.kok / "README.md").write_text("# Sayaç\n\nKomut satırında gün sayan küçük araç.\n", encoding="utf-8")
+        (self.kok / "src" / "sayac.py").write_text("# TODO: hafta sonu say\nX = 1\n", encoding="utf-8")
+        (self.kok / "src" / "araclar.py").write_text("Y = 2\n", encoding="utf-8")
+        g = ["git", "-c", "user.name=t", "-c", "user.email=t@t"]
+        subprocess.run([*g, "init", "-q", "-b", "main"], cwd=self.kok, check=True)
+        subprocess.run([*g, "add", "."], cwd=self.kok, check=True)
+        subprocess.run([*g, "commit", "-q", "-m", "sayaç: ilk"], cwd=self.kok, check=True)
+        kurulum.init(self.kok, "Sayaç", "SAY")
+        ev = self.d / "ev"
+        for ad, deger in {"USERPROFILE": str(ev), "HOME": str(ev), "CLAUDE_CODE_SESSION_ID": "", "YH_KOS_SURUCU": ""}.items():
+            y = mock.patch.dict(os.environ, {ad: deger})
+            y.start()
+            self.addCleanup(y.stop)
+
+    def cli(self, *arg: str) -> tuple[int, str]:
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(io.StringIO()):
+            kod = main(["--kok", str(self.kok), *arg])
+        return kod, out.getvalue()
+
+    def test_tek_komut_hattin_sonuna(self) -> None:
+        ayar = yukle(self.kok)
+        self.assertFalse([n for n in Harita.yukle(ayar).notlar if n.kod], "yeni kurulum: alan yok")
+        kod, cikti = self.cli("yarim", "--hepsi")
+        self.assertEqual(kod, 1, cikti)
+        self.assertIn("amaç (MOT-BAS-2b): tamam · onay turuna ertelendi", cikti, "ağaçtan önce düğümsüz")
+        self.assertIn("takıldı: sorgu bulguları (MOT-BAS-26d)", cikti)
+        self.assertIn("sorgu_ajan.md yok", cikti)
+        bekleyen = onaytur.bekleyenler(ayar)
+        amac = [k for _, k in bekleyen if k["konu"] == "amac"]
+        self.assertTrue(amac and amac[0]["hedef"], "ağaçtan sonra amaç sorusu kuruluma bağlandı")
+
+        (ayar.durum_dizini / "sorgu_ajan.md").write_text("[]\n", encoding="utf-8")
+        kod, cikti = self.cli("yarim", "--hepsi")
+        self.assertEqual(kod, 1, cikti)
+        self.assertIn("ağaç (MOT-BAS-2d): atlandı · kayıtlı", cikti)
+        self.assertIn("takıldı: onay turu (MOT-BAS-26c): kişi onayı bekliyor", cikti)
+
+        for _ in range(3):  # cevap sonrası yeniden koşan adımlar yeni konu açabilir: sonraki tur
+            tur = onaytur.tur_maddesi(Harita.yukle(ayar), yarim.kurulum_dugumu(ayar))
+            if tur.kutu != "?":
+                break
+            self.assertEqual(self.cli("cevap", tur.kod, "hepsi")[0], 0)
+            kod, cikti = self.cli("yarim", "--hepsi")
+            if kod == 0:
+                break
+        self.assertEqual(kod, 0, cikti)
+        self.assertIn("hat bitti", cikti)
+        self.assertIn(f"{len(yarim.SIRA)}/{len(yarim.SIRA)} adım", cikti)
+        self.assertEqual(zincir.bayatlar(ayar), [])
+        self.assertEqual(onaytur.bekleyenler(ayar), [])
+
+
+if __name__ == "__main__":
+    unittest.main()

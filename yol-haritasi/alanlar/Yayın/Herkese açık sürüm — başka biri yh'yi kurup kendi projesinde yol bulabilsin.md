@@ -114,7 +114,7 @@ Amaç: başka biri yh'yi kurup kendi projesinde yol bulabilsin; herkese açık s
     - soru:: Kişi: yayın ayrı oturumda açık izinle (K-0093); onaylıyor musun?
     - sorun:: S-0025
     - karar:: K-0111
-    - onay:: kişi 2026-11-28 panelden: onay
+    - onay:: kişi 2026-11-29 panelden: onay
     - sorun:: S-0027
     - bulunan:: 3/3
     - oneri:: Ayrı oturumda yap — 7 ve 8 kapandı, koşulun tamam; yeni oturumda açık izin verince Claude tarayıcıda repoyu açar, About/topics/README YAYIN-METNI'nden yazılır. Yayın geri alınmaz, gece yapılmaz

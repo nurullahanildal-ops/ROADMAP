@@ -231,35 +231,46 @@
       "onem": "KRİTİK",
       "ozet": "Amacın yarısı yarım projede kaybolan kişiye yol göstermek, ama yarım proje hattını baştan sona tek komutla süren bir akış yok. Kişi `yh yarim` için eylemleri tek tek seçmek zorunda. Kos sürücüsü de bu hattı sürmüyor. 6 ay sonra battıysa en olası sebep bu: temel kullanım senaryosu elle zincirleme gerektiriyor, gece koşusu da ona hizmet etmiyor.",
       "kanit": "motor/yolharitasi/cli.py:110",
-      "oneri": "`yh yarim` için tüm adımları sırayla çalıştıran bir seçenek ekle (örn. --hepsi). Adım sırası belgedeki zincirle aynı olsun. Kos sürücüsüne bu hattı bir madde türü olarak bağla. Önce tek bir gerçek yarım projede elle sür ve nerede takıldığını yaz."
+      "oneri": "`yh yarim` için tüm adımları sırayla çalıştıran bir seçenek ekle (örn. --hepsi). Adım sırası belgedeki zincirle aynı olsun. Kos sürücüsüne bu hattı bir madde türü olarak bağla. Önce tek bir gerçek yarım projede elle sür ve nerede takıldığını yaz.",
+      "durum": "karar",
+      "karar": "K-0154"
     },
     {
       "mercek": "varsayim",
       "onem": "YÜKSEK",
       "ozet": "MOT-BAS-2i 'gerçek ikinci projede baştan sona dener' diyor. Kanıt ise sahte STATE kullanan yapay bir test ve zincirin yalnız amac/agac/bosluk/sira kısmını kapsıyor. Taban, ayıklama, mimari, backend, yapı ve bulgular denenmemiş. Belge, var olmayan bir doğrulamayı varmış gibi gösteriyor.",
       "kanit": "tests/test_yarim_uctan_uca.py:20",
-      "oneri": "En ucuz test şu: zinciri gerçek bir yarım projede baştan sona bir kez koştur ve çıktıyı kanıt olarak sakla. O zamana kadar maddenin metnini 'yapay testte kısmi zincir' diye düzelt. Testi, zincirin tüm adımlarını kapsayacak şekilde genişlet."
+      "oneri": "En ucuz test şu: zinciri gerçek bir yarım projede baştan sona bir kez koştur ve çıktıyı kanıt olarak sakla. O zamana kadar maddenin metnini 'yapay testte kısmi zincir' diye düzelt. Testi, zincirin tüm adımlarını kapsayacak şekilde genişlet.",
+      "durum": "karar",
+      "karar": "K-0158",
+      "madde": "mot-bas-45"
     },
     {
       "mercek": "amac",
       "onem": "YÜKSEK",
       "ozet": "Token tasarrufu açıkça amaç olarak yazılı, ama hiçbir yerde ölçülmüyor. K-0071, 'Obsidian gerekli değil, bilgiyi motor çekiyor' öncülüne dayanıyor. Bu öncül ne denenmiş ne ölçülmüş. Ölçülmeyen bir amaç üzerine arayüz kararları veriliyor.",
       "kanit": "yol-haritasi/kararlar/K-0071 Obsidian token tasarrufu için gerekli değil (bilgiyi motor çekiyor).md:1",
-      "oneri": "En ucuz test şu: büyük bir yarım projede aynı soruyu ('nerede kaldık / sıradaki iş') hem motorsuz hem motorla sor. Okunan token sayısını karşılaştır ve sonucu karara ekle. Ölçüm olmadan K-0071'i 'doğrulanmamış' diye işaretle."
+      "oneri": "En ucuz test şu: büyük bir yarım projede aynı soruyu ('nerede kaldık / sıradaki iş') hem motorsuz hem motorla sor. Okunan token sayısını karşılaştır ve sonucu karara ekle. Ölçüm olmadan K-0071'i 'doğrulanmamış' diye işaretle.",
+      "durum": "karar",
+      "karar": "K-0155"
     },
     {
       "mercek": "varsayim",
       "onem": "YÜKSEK",
       "ozet": "yh-kur skill'i yarım hattı eksik anlatıyor. agac, amac --sor, mimari/backend/yapi ve bulgular adımları yok. 6. adım 'ağaç ve denetimden sonra' diyerek anlatılmayan adımlara gönderme yapıyor. Belge, kişiye ve ajana tam bir zincir varmış gibi görünüyor.",
       "kanit": "skills/yh-kur/SKILL.md:33",
-      "oneri": "SKILL.md'deki adım listesini motorun gerçek zinciriyle birebir eşle. Belgedeki adımların CLI eylemleriyle aynı olduğunu bir testle denetle."
+      "oneri": "SKILL.md'deki adım listesini motorun gerçek zinciriyle birebir eşle. Belgedeki adımların CLI eylemleriyle aynı olduğunu bir testle denetle.",
+      "durum": "karar",
+      "karar": "K-0157"
     },
     {
       "mercek": "varsayim",
       "onem": "YÜKSEK",
       "ozet": "Taban, boşluk, ayıklama, sıra, backend, yapı ve bulgular adımları `--dugum <ID>` istiyor. Kurulum bu düğümü açmıyor, hangi maddenin düğüm olacağını da belge söylemiyor. 'Kurulumdan sonra adımlar çalışır' varsayımı doğrulanmamış. Kişi ilk adımda takılır. Bu, K-0006'daki 'yarım projede eksik dalları sorar' kararının da uygulanamaması demek.",
       "kanit": "skills/yh-kur/SKILL.md:24",
-      "oneri": "Kurulum varsayılan bir kök düğüm açsın ve ID'sini yazsın, ya da --dugum verilmediğinde kök düğüm kullanılsın. En ucuz test: temiz bir dizinde yalnız belgeyi izleyerek kurulum yap ve taban adımını çalıştır."
+      "oneri": "Kurulum varsayılan bir kök düğüm açsın ve ID'sini yazsın, ya da --dugum verilmediğinde kök düğüm kullanılsın. En ucuz test: temiz bir dizinde yalnız belgeyi izleyerek kurulum yap ve taban adımını çalıştır.",
+      "durum": "karar",
+      "karar": "K-0156"
     }
   ],
   "motor": {
@@ -310,10 +321,10 @@
       "puan": 2
     },
     {
-      "no": "S-3608ca",
-      "soru": "MOT-HRT-26 amaca bağlanmıyor (kaynak:: yok) — ne yapılsın?",
-      "oneri": "Maddeyi amaca bağla (kaynak::) ya da iptal et",
-      "puan": 1
+      "no": "S-8187f0",
+      "soru": "K-0102 proje çapında ama deneme / ölçüm izi yok — ne yapılsın?",
+      "oneri": "Kararı küçük bir denemeyle sına",
+      "puan": 2
     }
   ]
 }

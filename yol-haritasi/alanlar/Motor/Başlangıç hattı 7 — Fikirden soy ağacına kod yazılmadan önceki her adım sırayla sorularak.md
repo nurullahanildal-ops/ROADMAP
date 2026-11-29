@@ -6,7 +6,7 @@ efor: opus-high
 ---
 # Başlangıç hattı (7. parça)
 
-- [ ] **36a** Yarım hat sırasına toplama envanteri ve toplama adımı; ayıklama dal kalemlerini devreder [id:: mot-bas-36a] ^mot-bas-36a
+- [ ] **36a** Yarım hat sırasına toplama envanteri ve toplama adımı; ayıklama dal kalemlerini devreder [id:: mot-bas-36a] [dependsOn:: mot-bas-46] ^mot-bas-36a
   - ust:: mot-bas-36
   - kaynak:: [[F-0027 Dağınık projeyi kayıpsız toplama dal, dağılmış kod, ölü kod]]
   - sade:: Yarım projede toplama sıradaki adım olur; aynı dal iki kez sorulmaz.
@@ -53,7 +53,7 @@ efor: opus-high
     - kaynak:: [[F-0030 Güvenlik baştan sona kurulumda tara, yolda kaydet]]
     - sade:: Hazır tarama araçları kuruluysa kullanılır; kurmak kişiye sorulur.
     - efor:: opus-high
-  - [ ] **38c** Yarım proje zincirine tarama adımı [id:: mot-bas-38c] ^mot-bas-38c
+  - [ ] **38c** Yarım proje zincirine tarama adımı [id:: mot-bas-38c] [dependsOn:: mot-bas-46] ^mot-bas-38c
     - kaynak:: [[F-0030 Güvenlik baştan sona kurulumda tara, yolda kaydet]]
     - sade:: Yarım projede de güvenlik taraması sıradaki adım olur.
     - efor:: opus-high
@@ -65,7 +65,7 @@ efor: opus-high
     - kaynak:: [[F-0030 Güvenlik baştan sona kurulumda tara, yolda kaydet]]
     - sade:: Son denetimin kapsamı başlamadan önce her zaman kişiye sorulur.
     - efor:: opus-high
-  - [ ] **39b** Skill kurulu mu bak; değilse kurulum onayı (proje ya da global) [id:: mot-bas-39b] ^mot-bas-39b
+  - [ ] **39b** Skill kurulu mu bak; değilse kurulum onayı (proje ya da global) [id:: mot-bas-39b] [dependsOn:: ekl-kur-6] ^mot-bas-39b
     - kaynak:: [[F-0030 Güvenlik baştan sona kurulumda tara, yolda kaydet]]
     - sade:: Denetim aracı kurulu değilse kurmak için kişiden onay alınır.
     - efor:: opus-high

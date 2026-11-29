@@ -20,7 +20,7 @@ efor: opus-high
     - kaynak:: [[F-0031 Faktör planları mimari, teknoloji, backend, UI UX düzeni ayrı plan]]
     - sade:: Yarım projede bulunanlar, öneri ve değiştirme maliyetiyle plana girer.
     - efor:: opus-high
-  - [ ] **41b** Boşluk analizine planlar aşaması [id:: mot-bas-41b] ^mot-bas-41b
+  - [ ] **41b** Boşluk analizine planlar aşaması [id:: mot-bas-41b] [dependsOn:: mot-bas-46] ^mot-bas-41b
     - kaynak:: [[F-0031 Faktör planları mimari, teknoloji, backend, UI UX düzeni ayrı plan]]
     - sade:: Eksik adım denetimi plan aşamasını da tanır.
     - efor:: opus-high
@@ -48,7 +48,7 @@ efor: opus-high
     - kaynak:: [[F-0032 Brandkit oluşturucu token, tema, kontrast]]
     - sade:: Okunması zor renk çifti varsa tasarım dili yazılmaz.
     - efor:: opus-high
-  - [ ] **43d** Kurulu brandkit ya da ui-ux-pro-max skill'e devir + yh doğrulaması [id:: mot-bas-43d] ^mot-bas-43d
+  - [ ] **43d** Kurulu brandkit ya da ui-ux-pro-max skill'e devir + yh doğrulaması [id:: mot-bas-43d] [dependsOn:: ekl-kur-6] ^mot-bas-43d
     - kaynak:: [[F-0032 Brandkit oluşturucu token, tema, kontrast]]
     - sade:: Kurulu tasarım aracı varsa üretimi o yapar, sonucu yh denetler.
     - efor:: sonnet-medium
@@ -68,3 +68,25 @@ efor: opus-high
     - kaynak:: [[F-0032 Brandkit oluşturucu token, tema, kontrast]]
     - sade:: Tasarım dili arayüz planına bağlanır; testler yazılır.
     - efor:: sonnet-medium
+- [ ] **45** Sorgu düzeltmesi: MOT-BAS-2i 'gerçek ikinci projede baştan sona dener' diyor. Kanıt ise sahte STAT [id:: mot-bas-45] ^mot-bas-45
+  - efor:: sonnet-medium
+  - bulundu:: mot-bas-2i
+- [x] **46** yh yarim --hepsi: yarım hattın tüm adımlarını belgedeki sırayla tek komutla yürüt; kos bu hattı madde olarak sürer; önce gerçek bir yarım projede elle denenir [id:: mot-bas-46] ^mot-bas-46
+  - kabul:: tek komut tüm adımları sırayla koşar, takılınca adımı ve nedeni yazar (test); bir gerçek yarım projede deneme notu
+  - efor:: opus-high
+  - oncelik:: P0
+  - kaynak:: K-0154
+  - sade:: Yarım proje tek komutla baştan sona yürür.
+  - kanit:: test 7/7 tests/test_yarim_hepsi.py (tek komut sırayla, takılınca adım+neden, kaldığı yerden, gerçek komutlarla taze projede sonuna kadar) · tam takımda 1254 testten 1252 geçti, 2 kırmızı önceden var (kos onceki-test HEAD'de de kırmızı: test_ad_yok, test_dosya_adinda_yok; K-0124 dosya adı) · ruff + mypy temiz · dosya: motor/yolharitasi/yarim_hepsi.py · deneme notu: dosya: docs/TASARIM.md (Tek komut paragrafı): gerçek yarım proje kopyasında 3 koşu + 2 cevapla 18 adımın hepsi, bulunan 2 açık düzeltildi
+- [ ] **47** --dugum verilmezse kök düğüm kullanılır; kurulum kök düğümü açıp ID'sini yazar [id:: mot-bas-47] ^mot-bas-47
+  - kabul:: temiz dizinde yalnız belgeyle kurulum + taban adımı --dugum'suz çalışır (test)
+  - efor:: sonnet-medium
+  - oncelik:: P1
+  - kaynak:: K-0156
+  - sade:: Kurulumdan hemen sonra adımlar düğüm sormadan çalışır.
+- [ ] **48** yh-kur belgesindeki yarım hat adımları motorun gerçek zinciriyle birebir; belge ile eylem listesi eşleşmesini test denetler [id:: mot-bas-48] [dependsOn:: mot-bas-46] ^mot-bas-48
+  - kabul:: belge adımları = motor zinciri (test)
+  - efor:: sonnet-medium
+  - oncelik:: P1
+  - kaynak:: K-0157
+  - sade:: Kurulum belgesi gerçek adımları eksiksiz anlatır.

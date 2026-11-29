@@ -231,6 +231,12 @@ def suz(
             onaytur.ertele(ayar, toplanan.konu, soru, secenekler, oneri, m.id, konu)
             olay.yaz(ayar.durum_dizini, "soru", id=m.id, neden="onay turuna ertelendi")
             return Sonuc("SOR", soru.strip(), kaynak="onay turu", secenekler=secenekler, oneri=oneri)
+        if m is None and toplanan is not None and not dugum:
+            # MOT-BAS-46: amaç adımı ağaçtan önce, düğüm henüz yok; soru proje düzeyinde ertelenir, `isaretle` kuruluma bağlar
+            _soru_denetle(secenekler, oneri)
+            onaytur.ertele(ayar, toplanan.konu, soru, secenekler, oneri, "", konu)
+            olay.yaz(ayar.durum_dizini, "soru", id=None, neden="onay turuna ertelendi (düğümsüz)")
+            return Sonuc("SOR", soru.strip(), kaynak="onay turu", secenekler=secenekler, oneri=oneri)
         if m is None and konu == "fikir":
             _soru_denetle(secenekler, oneri)
             # /yh-fikir: henüz madde yok; soru aynı turda kişiye sorulur, cevap `yh karar … --konu fikir` olur

@@ -40,6 +40,7 @@ kod: MOT-KOS
   - [ ] **41e** Metro haritada seçili madde için Ajan başlat düğmesi: denetim, red / uyarı panelde, terminale claude "/yh-ikinci KOD" (kokpit testi) [id:: mot-kos-41e] ^mot-kos-41e
     - kaynak:: [[F-0022 İkinci ajan canlı koşu sürerken kişinin verdiği iş]]
     - efor:: sonnet-medium
+    - oncelik:: P2
 - [x] **42** Bölme sonrası çift kaydet sahte '2 deneme kapanmadı' sorunu açıyor: bolundu sonrası kaydet deneme sayılmaz, kaydı yalnız sürücü yapar [id:: mot-kos-42] ^mot-kos-42
   - kabul:: bolundu sonrası (yeni basla yok) ikinci kaydet deneme yazmaz, sorun açmaz; bölme paketi işçiye kaydet dedirtmez; gerileme testi; S-0034 ve S-0035 yanlış alarm notuyla kapanır
   - boyut:: S

@@ -106,11 +106,18 @@ def _ayristirici() -> argparse.ArgumentParser:
         " · ayikla = yarım işe bitir / dondur / at önerisi tek turda, borç sorun olur (MOT-BAS-2f)"
         " · sira = yeni sıra: önce kırık, sonra en çok iş açan yarım, en son yeni dal (MOT-BAS-2g)"
         " · tur = ertelenen kişi onaylarının hepsi tek soruda; cevap gelince zincir sürer (MOT-BAS-26c)"
-        " · bitis = zincir bittiyse tek bitiş kartı: amaç, mimari, kararlar, yeni sıra, araç, harcanan token (MOT-BAS-26f)",
+        " · bitis = zincir bittiyse tek bitiş kartı: amaç, mimari, kararlar, yeni sıra, araç, harcanan token (MOT-BAS-26f)"
+        " · --hepsi = bütün adımlar belgedeki sırayla tek komutla; takılınca adımı ve nedeni yazar (MOT-BAS-46)",
     )
     k.add_argument(
         "eylem",
+        nargs="?",
         choices=("agac", "mimari", "backend", "yapi", "bulgular", "amac", "taban", "bosluk", "ayikla", "sira", "tur", "bitis"),
+    )
+    k.add_argument(
+        "--hepsi",
+        action="store_true",
+        help="hattın bütün adımları sırayla; kayıtlı adım atlanır, takılınca durur (MOT-BAS-46)",
     )
     k.add_argument(
         "--uygula",
@@ -360,6 +367,14 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("--json", action="store_true", help="sonucu JSON bas")
     k.add_argument("--dene", action="store_true", help="yalnız planı göster, hiçbir şey değiştirme")
     k.add_argument("--dal-araci", action="store_true", help="önce dal aracının geri almasını çalıştır (git town undo)")
+    k = alt.add_parser(
+        "toplama-uygula",
+        help="onaylı kalemler sırayla; her adımdan sonra taban testi, kırmızıda adım geri + sorun (MOT-BAS-34a)",
+    )
+    k.add_argument("--json", action="store_true", help="sonucu JSON bas")
+    k.add_argument("--dene", action="store_true", help="yalnız sırayı göster, hiçbir şey değiştirme")
+    k.add_argument("--onay", action="store_true", help="kişi onayı: git durumu değişir, proje testleri koşar")
+    k.add_argument("--dugum", metavar="ID", help="kırmızıda sorunun açılacağı düğüm")
     k = alt.add_parser("evre", help="son evre kapısını kişi açar ya da kapatır: ac | kapat [EVRE] (MOT-CEK-14c)")
     k.add_argument("eylem", choices=["ac", "kapat"])
     k.add_argument("evre", nargs="?", default="son")
@@ -661,6 +676,19 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
         sonuc = toplama_geri.geri(ayar, dene=a.dene, dal_araci=a.dal_araci)
         print(json.dumps(sonuc, ensure_ascii=False, indent=1) if a.json else toplama_geri.metin(sonuc))
         if sonuc["atlandi"]:
+            return 1
+    elif a.komut == "toplama-uygula":
+        import json
+
+        from . import toplama_uygula
+
+        try:
+            sonuc = toplama_uygula.uygula(ayar, onay=a.onay, dugum=a.dugum, dene=a.dene)
+        except PermissionError as e:
+            print(f"yh: {e}", file=sys.stderr)
+            return 2
+        print(json.dumps(sonuc, ensure_ascii=False, indent=1, default=str) if a.json else toplama_uygula.metin(sonuc))
+        if sonuc["durdu"] or any(x["durum"] in ("geri_alindi", "atlandi") for x in sonuc["adimlar"]):
             return 1
     elif a.komut == "toplama":
         from . import toplama
@@ -1098,8 +1126,9 @@ def calistir(argv: list[str]) -> int:
         return 0
     kod = _calistir(a, ayar)
     # yarim göster kipi haritaya yazmaz
-    salt = a.komut == "yarim" and not (a.uygula or a.sor or a.onay or a.tur or a.eylem == "tur")
-    if a.komut in ("yarim", "sorgula", "arac", "cevap") and not salt and not (a.komut == "yarim" and a.eylem == "bitis"):
+    salt = a.komut == "yarim" and not (a.uygula or a.sor or a.onay or a.tur or a.eylem == "tur" or a.hepsi)
+    bitissiz = a.komut == "yarim" and (a.eylem == "bitis" or a.hepsi)  # --hepsi kartı kendi çıktısında verir
+    if a.komut in ("yarim", "sorgula", "arac", "cevap") and not salt and not bitissiz:
         _bitis_bak(ayar)  # zincir bu komutla bittiyse bitiş kartı (MOT-BAS-26f)
     salt = salt or (a.komut == "devir" and a.yazma)  # devir --yazma dosya yazmaz
     for u in ag.yay(ayar, a.komut, salt=salt):
@@ -1129,6 +1158,12 @@ def _yarim_kayitli(a: argparse.Namespace, ayar: Ayar) -> int:
     from . import onaytur, zincir
 
     eylem = a.eylem
+    if a.hepsi:
+        if eylem:
+            raise YhHata("yh yarim --hepsi eylemsiz çalışır (adımları kendisi sırayla koşar)")
+        return _yarim_hepsi(ayar)
+    if not eylem:
+        raise YhHata("yh yarim <eylem> ya da yh yarim --hepsi")
     if eylem == "bitis":
         return _yarim_bitis(ayar)
     a.komut = "yarim_"
@@ -1153,6 +1188,15 @@ def _yarim_kayitli(a: argparse.Namespace, ayar: Ayar) -> int:
         for b in zincir.kaydet(ayar, adim, girdi, cikti, bekliyor=ertelendi):
             print(f"zincir: {b} bayat, yeniden sıraya girdi", file=sys.stderr)
     return kod
+
+
+def _yarim_hepsi(ayar: Ayar) -> int:
+    """`yh yarim --hepsi` (MOT-BAS-46): hattın adımları sırayla, her biri kendi komutuyla; takılınca adım ve neden."""
+    from . import bitis, yarim_hepsi
+
+    s = yarim_hepsi.yurut(ayar, lambda arg: calistir(["--kok", str(ayar.kok), *arg]))
+    print(yarim_hepsi.metin(s, bitis.kart(ayar, yaz=False) if s.takilan is None else None))
+    return 0 if s.takilan is None else 1
 
 
 def _yarim_bitis(ayar: Ayar) -> int:
@@ -1252,7 +1296,12 @@ def _calistir(a: argparse.Namespace, ayar: Ayar) -> int:
 
         yazan = a.uygula or a.sor or a.onay or a.tur or a.eylem in ("bulgular", "ayikla", "tur")
         if not a.dugum and a.eylem in _DUGUMLU and yazan:
-            a.dugum = yarim.kurulum_dugumu(ayar)  # MOT-BAS-25: kişi madde kodu uydurmaz
+            try:
+                a.dugum = yarim.kurulum_dugumu(ayar)  # MOT-BAS-25: kişi madde kodu uydurmaz
+            except YhHata:
+                if not (a.eylem == "amac" and a.tur):
+                    raise
+                # MOT-BAS-46: amaç ağaçtan önce, alan yok; soru düğümsüz onay turuna ertelenir, sonraki adım bağlar
         if a.eylem == "backend":
             from . import backend
 
@@ -1301,9 +1350,9 @@ def _calistir(a: argparse.Namespace, ayar: Ayar) -> int:
 
             cikan = amac.cikar(ayar.kok, ayar)
             if a.sor:
-                if not a.dugum:
+                if not a.dugum and not a.tur:
                     raise YhHata("yh yarim amac --sor: --dugum <ID> ver (soru bir maddeye bağlanır)")
-                print(amac.sor(ayar, cikan, a.dugum))
+                print(amac.sor(ayar, cikan, a.dugum or ""))
                 return 0
             print(amac.metin(cikan, a.dugum or ""))
             return 0
@@ -1318,7 +1367,11 @@ def _calistir(a: argparse.Namespace, ayar: Ayar) -> int:
         agac = yarim.taslak(ayar)
         print(yarim.metin(agac, yarim.uygula(ayar, agac) if a.uygula else None))
         if a.uygula:
-            yarim.kurulum_dugumu(ayar)  # kurulum tek düğüm maddesini açar (MOT-BAS-25)
+            dugum = yarim.kurulum_dugumu(ayar)  # kurulum tek düğüm maddesini açar (MOT-BAS-25)
+            from . import onaytur
+
+            if any(not k.get("dugum") for _, k in onaytur.bekleyenler(ayar)):
+                onaytur.isaretle(ayar, dugum)  # ağaçtan önce düğümsüz ertelenen amaç kuruluma bağlanır (MOT-BAS-46)
         return 0
     if a.komut in ("saglik", "uyarla", "taban", "kaynak", "yapilanlar"):
         return _y4(a, ayar)

@@ -1167,6 +1167,13 @@ Kod yazılmadan önce yapılacak her şey sırayla, Claude'un sorularıyla kurul
   (motor taraması + yarım modu), `paket --ajan --tur` (istem `_durum/sorgu_paket.md`), `bulgu --tur` (Claude'un JSON çıktısı
   `_durum/sorgu_ajan.md`; kanıtsız düşer), `uygula --tur` (mekanik yama; anlam soruları onay turuna `sorgu` konusu olarak).
   Kişi `/yh-sorgula` yazmaz. Yarım hatlı projede açık KRİTİK sorgu bulgusu kod kapısını kapalı tutar (`sira.yarim_kritik`).
+  **Tek komut** (MOT-BAS-46, K-0154): `yh yarim --hepsi` adımları `yarim.SIRA` sırasıyla, her birini kendi komutuyla koşar
+  (`yarim_hepsi.py`). Kayıtlı ve bayat olmayan adım atlanır; yeniden koşunca kalan yerden sürer. Takılınca durur, adımı ve
+  nedeni yazar (çıkış 1): komut hatası, yazılmayan zincir kaydı, ajan çıktısı bekleyen sorgu bulgusu, kişide bekleyen onay turu.
+  Biten adımın `hat:: yarim` maddesi kanıtla kapanır; kos o maddelerin paketine bu komutu yazar. Ağaçtan önce düğüm yoksa amaç
+  sorusu düğümsüz ertelenir, ağaç kurulumu açınca ona bağlanır. Cevaptan sonra yeniden koşan adım yeni konu ertelerse kapanan
+  turun yanına sonraki tur maddesi açılır. Gerçek yarım projede (kopya; belge + betik, test komutu yok) üç koşu ve iki cevapla
+  hat 18/18 bitti; bu iki açık o denemede çıktı.
 - **Faz = kilometre taşı** (K-0008): faz zaman ekseni, dal konu ekseni. `yh kilometre "<ad>" --hedef … --bitti … --sira N --kapi
   sirali|serbest` not açar; madde (ya da üstü) `kilometre::` taşır, yoksa alanınki geçerlidir. Sıralı kilometrenin maddesi, daha küçük
   sıralı kilometre bitmeden başlamaz (`sira.faz_kapisi`).
@@ -1238,13 +1245,18 @@ Kod yazılmadan önce yapılacak her şey sırayla, Claude'un sorularıyla kurul
   2. Envanter, salt okuma: dal / stash / worktree / commit'siz iş (önde-geride, birleşmiş mi, squash-birleşmiş mi, yaş, dosyalar);
      kopya ve yedek klasörler (ad deseni + dosya karması: ana kodda olmayan ya da farklı dosya); ölü kod; kopya kod (MOT-BAS-31).
   3. Kayıpsızlık güvencesi: yıkıcı ilk adımdan önce her dal ve stash ucuna arşiv etiketi, bir kez tüm geçmişin `git bundle`
-     yedeği (MOT-BAS-32a). Silme yalnız bundan sonra ve kişi onayıyla (K-0129).
-  4. Öneri ve tek soru: kalem başına `birlestir` · `tasi` · `arsivle_sil` · `dondur` · `kisiye`; ölü ve kopya kod madde olarak
+     yedeği (MOT-BAS-32a, var: `yh toplama-guvence`). Silme yalnız bundan sonra ve kişi onayıyla (K-0129).
+  4. Öneri ve tek soru (öneri kısmı var: `yh toplama-oneri [--madde ALAN]`, `toplama_oneri.py`, kural tabanlı): kalem başına `birlestir` · `tasi` · `arsivle_sil` · `dondur` · `kisiye`; ölü ve kopya kod madde olarak
      haritaya düşer; sorular tek turda (MOT-BAS-33a).
   5. Uygula: onaylı kalemler sırayla; her adımdan sonra taban testleri (`taban.py`); kırmızıda o adım geri alınır, sorun açılır.
+     Var (34a): `yh toplama-uygula --onay --dugum ID`, `toplama_uygula.py`. Sıra: taşımalar, birleştirmeler, silmeler, yedek
+     klasör, dondur. Taban başta o anki hâlde; ana ağaç değişen adımdan sonra yeniden, tabana göre yeni kırmızı = adım kırmızı.
+     Harita ve önbellek dizini kirli sayılmaz (yh oraya yazar). Geri tutmazsa koşu durur.
      Ölü kod silme grup başına tek commit, mesajda geri alma yolu (MOT-BAS-34).
-  6. Doğrula: her eski uç commit etiketle erişilebilir mi; değilse dur (MOT-BAS-32b). Geri: etiketten dönüş, dal aracının geri
-     alması varsa o (MOT-BAS-32c).
+  6. Doğrula: her eski uç commit etiketle erişilebilir mi; değilse dur (MOT-BAS-32b, var: `yh toplama-dogrula`).
+     Geri: etiketten dönüş, dal aracının geri alması varsa o (MOT-BAS-32c, var: `yh toplama-geri [--dene] [--dal-araci]`):
+     dal / uzak ref eski commit'e, açık dal `reset --keep` ile; eksik stash `stash store` ile eski sırada; commit'siz iş temiz
+     worktree'de görüntüden. Etiket yoksa nesne, nesne yoksa bundle. Sonradan açılan dal silinmez; ezecekse adım atlanır (çıkış 1).
   7. Bağlama: yarım hat sırasına (`yarim.SIRA`) envanter ve toplama adımı; `ayikla.py` dal kalemlerini devreder, aynı dal iki kez
      sorulmaz; keşif ve kurulum planı git durumunu gösterir (MOT-BAS-36, K-0134).
 - **Veri sözleşmesi (MOT-BAS-35a, var):** envanter ve öneri adımları `_durum/toplama.json` yazar:
@@ -1258,6 +1270,7 @@ Kod yazılmadan önce yapılacak her şey sırayla, Claude'un sorularıyla kurul
 - **Kabul (F-0027):** geçici dağınık depo (birleşmiş, squash-birleşmiş ve benzersiz üç dal, bir stash, bir yedek klasör, bir ölü
   fonksiyon, bir kopya blok): `yh topla tara` hepsini bulur; `yh topla uygula` sonrası tek `main`, taban testleri yeşil;
   `yh topla dogrula` kayıp 0; `yh topla geri` eski hâle döner. Testle.
-- **Durum (2026-11-29):** var olan yalnız 35a (veri sözleşmesi okuyucusu, panel, `yh toplama` kararı). `yh topla tara|uygula|
-  dogrula|geri`, araç denetimi, envanter, arşiv etiketi + bundle ve bağlama henüz yok (MOT-BAS-30a–34b, 36). Bu bölüm o maddeler
-  bitince güncellenir.
+- **Durum (2026-11-29):** var olan 35a (veri sözleşmesi okuyucusu, panel, `yh toplama` kararı), 30b (`yh toplama-arac`) ve
+  31a (git envanteri: `yh toplama-envanter`, `toplama_git.py`; kalem no dal adından kararlı, onay yeniden taramada kalır).
+  `yh topla tara|uygula|dogrula|geri`, kopya klasör / ölü / kopya kod envanteri, arşiv etiketi + bundle ve bağlama henüz yok
+  (MOT-BAS-30a, 31b–34b, 36). Bu bölüm o maddeler bitince güncellenir.

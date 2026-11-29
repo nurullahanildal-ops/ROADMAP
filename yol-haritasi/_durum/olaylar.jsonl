@@ -3928,3 +3928,71 @@
 {"zaman": "2026-11-29T19:09:17+03:00", "olay": "ders", "ders": "Windows'ta git stdin'e metin kipiyle yol verilince git yolu"}
 {"zaman": "2026-11-29T19:09:27+03:00", "olay": "bitti", "id": "mot-bas-34a", "kanit": "test 8/8 tests/test_toplama_uygula.py (dağınık depo: commit'siz iş dala, stash izlenmeyen dahil dala, dal birleşir yeşil, testi kıran birleştirme geri + sorun, birleşmiş dal silinir, yedek klasör dosyası özgün yere + klasör arşive; commit'siz taşıma kırmızıda index ve izlenmeyen eski hâl; yedek klasör kırmızıda geri; çatışma iptal + sorun; dene/onay/düğüm kapısı; ikinci koşu yinelemez); tam takım 1247 test, 2 hata önceden var (test_bekci, test_kasa_temiz: K-0124 dosya adı); ruff temiz; mypy 91 dosya temiz; dosya: motor/yolharitasi/toplama_uygula.py; komut yh toplama-uygula", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
 {"zaman": "2026-11-29T19:09:44+03:00", "olay": "kos_kaydet", "id": "mot-bas-34a", "sonuc": "tamam", "ozet": "durum: bitti · Onaylanan toplama adımları sırayla uygulanıyor; testi bozan adım geri alınıp sorun olarak kaydediliyor, iş kaybolmuyor.", "arac": 60, "token": 5943946}
+{"zaman": "2026-11-29T19:09:45+03:00", "olay": "kos_commit", "id": "mot-bas-34a", "sha": "0845957", "dosya": 24, "onek": "yh kos"}
+{"zaman": "2026-11-29T19:09:45+03:00", "olay": "kos_sur_tur", "id": "mot-bas-34a", "sonuc": "TAMAM"}
+{"zaman": "2026-11-29T19:09:46+03:00", "olay": "kos_sur_bitti", "neden": "motor kodu değişti: sürücü yeni süreçte yeniden başlıyor"}
+{"zaman": "2026-11-29T19:09:46+03:00", "olay": "kos_devret", "pid": 20820, "azami": 72, "kip": "kos"}
+{"zaman": "2026-11-29T19:09:46+03:00", "olay": "kos_sur_basla", "kip": "kos"}
+{"zaman": "2026-11-29T19:09:46+03:00", "olay": "kos_sur_bitti", "neden": "DUR sorgu: 1 KRİTİK sorgu bulgusu açık (S-a08745): yh sorgula uygula"}
+{"zaman": "2026-11-29T19:10:27+03:00", "olay": "sorgu", "eylem": "uygula", "yama": 0, "cevap": 0, "soru": 5}
+{"zaman": "2026-11-29T19:13:57+03:00", "olay": "karar", "karar": "K-0154", "id": null, "kaynak": "kisi", "kapsam": "proje"}
+{"zaman": "2026-11-29T19:13:57+03:00", "olay": "sorgu", "eylem": "uygula", "yama": 0, "cevap": 1, "soru": 5}
+{"zaman": "2026-11-29T19:13:57+03:00", "olay": "karar", "karar": "K-0155", "id": null, "kaynak": "kisi", "kapsam": "proje"}
+{"zaman": "2026-11-29T19:13:57+03:00", "olay": "sorgu", "eylem": "uygula", "yama": 0, "cevap": 1, "soru": 5}
+{"zaman": "2026-11-29T19:13:57+03:00", "olay": "karar", "karar": "K-0156", "id": null, "kaynak": "kisi", "kapsam": "proje"}
+{"zaman": "2026-11-29T19:13:57+03:00", "olay": "sorgu", "eylem": "uygula", "yama": 0, "cevap": 1, "soru": 5}
+{"zaman": "2026-11-29T19:13:58+03:00", "olay": "karar", "karar": "K-0157", "id": null, "kaynak": "kisi", "kapsam": "proje"}
+{"zaman": "2026-11-29T19:13:58+03:00", "olay": "sorgu", "eylem": "uygula", "yama": 0, "cevap": 1, "soru": 5}
+{"zaman": "2026-11-29T19:13:58+03:00", "olay": "karar", "karar": "K-0158", "id": "MOT-BAS-2i", "kaynak": "kisi", "kapsam": "madde"}
+{"zaman": "2026-11-29T19:13:58+03:00", "olay": "ekle", "id": "mot-bas-45", "ust": null, "bulundu": "mot-bas-2i"}
+{"zaman": "2026-11-29T19:13:58+03:00", "olay": "sorgu", "eylem": "uygula", "yama": 0, "cevap": 1, "soru": 5}
+{"zaman": "2026-11-29T19:14:23+03:00", "olay": "ekle", "id": "mot-bas-46", "ust": null, "bulundu": null}
+{"zaman": "2026-11-29T19:14:35+03:00", "olay": "ekle", "id": "mot-bas-47", "ust": null, "bulundu": null}
+{"zaman": "2026-11-29T19:14:37+03:00", "olay": "ekle", "id": "mot-bas-48", "ust": null, "bulundu": null}
+{"zaman": "2026-11-29T19:14:38+03:00", "olay": "ekle", "id": "mot-kos-56", "ust": null, "bulundu": null}
+{"zaman": "2026-11-29T19:14:47+03:00", "olay": "duraklat", "madde": "MOT-KOS-50c", "canli": false}
+{"zaman": "2026-11-29T19:14:47+03:00", "olay": "duraklat", "madde": "YAY-HER-1m", "canli": false}
+{"zaman": "2026-11-29T19:15:22+03:00", "olay": "devam", "madde": "MOT-KOS-50c", "canli": false, "ara_satir": 0}
+{"zaman": "2026-11-29T19:15:22+03:00", "olay": "devam", "madde": "YAY-HER-1m", "canli": false, "ara_satir": 0}
+{"zaman": "2026-11-29T19:16:15+03:00", "olay": "yeniden_kucuk", "id": "mot-bas-36a", "islem": "bagla", "deger": "mot-bas-46", "neden": "sorgu 2026-11-29: yarım hatta adım eklemeden önce tek komut akışı (K-0154)"}
+{"zaman": "2026-11-29T19:16:16+03:00", "olay": "yeniden_kucuk", "id": "mot-bas-38c", "islem": "bagla", "deger": "mot-bas-46", "neden": "sorgu 2026-11-29: yarım hatta adım eklemeden önce tek komut akışı (K-0154)"}
+{"zaman": "2026-11-29T19:16:18+03:00", "olay": "yeniden_kucuk", "id": "mot-bas-41b", "islem": "bagla", "deger": "mot-bas-46", "neden": "sorgu 2026-11-29: yarım hatta adım eklemeden önce tek komut akışı (K-0154)"}
+{"zaman": "2026-11-29T19:16:19+03:00", "olay": "yeniden_kucuk", "id": "ekl-kur-6e", "islem": "bagla", "deger": "mot-bas-46", "neden": "sorgu 2026-11-29: yarım hatta adım eklemeden önce tek komut akışı (K-0154)"}
+{"zaman": "2026-11-29T19:16:21+03:00", "olay": "yeniden_kucuk", "id": "mot-bas-39b", "islem": "bagla", "deger": "ekl-kur-6", "neden": "sorgu 2026-11-29: skill denetimi üç yerde; önce ortak araç dökümü (ekl-kur-6)"}
+{"zaman": "2026-11-29T19:16:23+03:00", "olay": "yeniden_kucuk", "id": "mot-bas-43d", "islem": "bagla", "deger": "ekl-kur-6", "neden": "sorgu 2026-11-29: skill denetimi üç yerde; önce ortak araç dökümü (ekl-kur-6)"}
+{"zaman": "2026-11-29T19:16:24+03:00", "olay": "yeniden_kucuk", "id": "mot-hrt-19b-3", "islem": "oncelik", "deger": "P2", "neden": "sorgu 2026-11-29: panel işi çekirdek akıştan (MOT-BAS-46) sonra"}
+{"zaman": "2026-11-29T19:16:26+03:00", "olay": "yeniden_kucuk", "id": "mot-hrt-24a", "islem": "oncelik", "deger": "P2", "neden": "sorgu 2026-11-29: panel işi çekirdek akıştan (MOT-BAS-46) sonra"}
+{"zaman": "2026-11-29T19:16:27+03:00", "olay": "yeniden_kucuk", "id": "mot-hrt-27", "islem": "oncelik", "deger": "P2", "neden": "sorgu 2026-11-29: panel işi çekirdek akıştan (MOT-BAS-46) sonra"}
+{"zaman": "2026-11-29T19:16:28+03:00", "olay": "yeniden_kucuk", "id": "mot-hrt-27a", "islem": "oncelik", "deger": "P2", "neden": "sorgu 2026-11-29: panel işi çekirdek akıştan (MOT-BAS-46) sonra"}
+{"zaman": "2026-11-29T19:16:30+03:00", "olay": "yeniden_kucuk", "id": "mot-hrt-27b", "islem": "oncelik", "deger": "P2", "neden": "sorgu 2026-11-29: panel işi çekirdek akıştan (MOT-BAS-46) sonra"}
+{"zaman": "2026-11-29T19:16:31+03:00", "olay": "yeniden_kucuk", "id": "mot-hrt-27c", "islem": "oncelik", "deger": "P2", "neden": "sorgu 2026-11-29: panel işi çekirdek akıştan (MOT-BAS-46) sonra"}
+{"zaman": "2026-11-29T19:16:33+03:00", "olay": "yeniden_kucuk", "id": "mot-kos-41e", "islem": "oncelik", "deger": "P2", "neden": "sorgu 2026-11-29: panel işi çekirdek akıştan (MOT-BAS-46) sonra"}
+{"zaman": "2026-11-29T19:16:34+03:00", "olay": "yeniden_kucuk", "id": "mot-kos-55", "islem": "oncelik", "deger": "P2", "neden": "sorgu 2026-11-29: panel işi çekirdek akıştan (MOT-BAS-46) sonra"}
+{"zaman": "2026-11-29T19:16:45+03:00", "olay": "saglik", "uyari": 30}
+{"zaman": "2026-11-29T19:19:22+03:00", "olay": "yeniden_kucuk", "id": "mot-bas-30a", "islem": "ayarla:onay", "deger": "kişi 2026-11-29 panelden: onay", "neden": "panelden onay: onay"}
+{"zaman": "2026-11-29T19:19:33+03:00", "olay": "yeniden_kucuk", "id": "mot-kos-50c", "islem": "ayarla:onay", "deger": "kişi 2026-11-29 panelden: onay", "neden": "panelden onay: onay"}
+{"zaman": "2026-11-29T19:19:40+03:00", "olay": "yeniden_kucuk", "id": "yay-her-1m", "islem": "ayarla:onay", "deger": "kişi 2026-11-29 panelden: onay", "neden": "panelden onay: onay"}
+{"zaman": "2026-11-29T19:20:02+03:00", "olay": "kos_devret", "pid": 15652, "azami": 100, "kip": "kos"}
+{"zaman": "2026-11-29T19:20:03+03:00", "olay": "kos_sur_basla", "kip": "kos"}
+{"zaman": "2026-11-29T19:20:03+03:00", "olay": "basla", "id": "mot-bas-30a", "zorla": null, "oturum": null}
+{"zaman": "2026-11-29T19:20:04+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261129-192004", "sha": "9dd3432861", "neden": "MOT-BAS-30a öncesi"}
+{"zaman": "2026-11-29T19:20:48+03:00", "olay": "kos_deneme", "id": "mot-bas-30a", "ozet": "durum: kapanmadı · git-town hâlâ kurulu değil. Kurulumu sen elle yapacaktın (K-0152) ama yapılmamış. `winget install git-town.git-town` çalışınca deney sürer.", "arac": 6, "token": 155031}
+{"zaman": "2026-11-29T19:20:48+03:00", "olay": "kos_sur_tur", "id": "mot-bas-30a", "sonuc": "TEŞHİS"}
+{"zaman": "2026-11-29T19:20:50+03:00", "olay": "kos_teshis_paket", "id": "mot-bas-30a"}
+{"zaman": "2026-11-29T19:20:50+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261129-192050", "sha": "1b0686992f", "neden": "MOT-BAS-30a öncesi"}
+{"zaman": "2026-11-29T19:21:55+03:00", "olay": "sorun", "sorun": "S-0042", "id": "mot-bas-30a", "tur": "dis", "cozum_id": null, "neden": "yh kos teşhis (dış): git-town bu makinede hâlâ kurulu değil, o yüzden deney başlayamıyor. `git town`, `where` ve WinGet ", "sinif": "dis"}
+{"zaman": "2026-11-29T19:21:55+03:00", "olay": "kos_teshis", "id": "mot-bas-30a", "sinif": "dis", "sonuc": "dis", "ozet": "teşhis: dış · neden: git-town bu makinede hâlâ kurulu değil, o yüzden deney başlayamıyor. `git town`, `where` ve WinGet paket listesi boş döndü. K-0152'de kurulumu kişinin elle yapacağına karar verildi ama kurulum yapılmadı. Karar zaten verildiği için yeniden kişiye sormak aynı soruyu tekrarlar; mot", "sorun": "S-0042", "arac": 6, "token": 160134}
+{"zaman": "2026-11-29T19:21:55+03:00", "olay": "kos_sur_tur", "id": "mot-bas-30a", "sonuc": "TEŞHİS"}
+{"zaman": "2026-11-29T19:21:57+03:00", "olay": "basla", "id": "mot-kos-50c", "zorla": null, "oturum": null}
+{"zaman": "2026-11-29T19:21:58+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261129-192157", "sha": "669ea253fd", "neden": "MOT-KOS-50c öncesi"}
+{"zaman": "2026-11-29T19:22:11+03:00", "olay": "soru", "id": "mot-kos-50c", "neden": "her_zaman_sor: commit"}
+{"zaman": "2026-11-29T19:22:16+03:00", "olay": "kos_kaydet", "id": "mot-kos-50c", "sonuc": "soru", "ozet": "durum: soru · stash ve 4 yedek ref silinsin mi, kişi onayı bekleniyor (öneri: hepsi kalsın)", "arac": 4, "token": 82329}
+{"zaman": "2026-11-29T19:22:16+03:00", "olay": "kos_sur_tur", "id": "mot-kos-50c", "sonuc": "DUR"}
+{"zaman": "2026-11-29T19:22:18+03:00", "olay": "basla", "id": "mot-bas-46", "zorla": null, "oturum": null}
+{"zaman": "2026-11-29T19:22:18+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261129-192218", "sha": "b9f03d90c4", "neden": "MOT-BAS-46 öncesi"}
+{"zaman": "2026-11-29T19:36:18+03:00", "olay": "karar", "karar": "K-0159", "id": "mot-kos-50c", "kaynak": "kisi", "kapsam": "madde"}
+{"zaman": "2026-11-29T19:36:18+03:00", "olay": "cevap", "id": "mot-kos-50c", "karar": "K-0159", "ayni": null}
+{"zaman": "2026-11-29T19:46:26+03:00", "olay": "ders", "ders": "Yarım hat zinciri elle değil tek komutla denenmeli"}
+{"zaman": "2026-11-29T19:51:12+03:00", "olay": "bitti_reddi", "id": "mot-bas-46", "neden": "testler geçmemiş: 1252/1254"}
+{"zaman": "2026-11-29T19:51:27+03:00", "olay": "bitti", "id": "mot-bas-46", "kanit": "test 7/7 tests/test_yarim_hepsi.py (tek komut sırayla, takılınca adım+neden, kaldığı yerden, gerçek komutlarla taze projede sonuna kadar) · tam takımda 1254 testten 1252 geçti, 2 kırmızı önceden var (kos onceki-test HEAD'de de kırmızı: test_ad_yok, test_dosya_adinda_yok; K-0124 dosya adı) · ruff + mypy temiz · dosya: motor/yolharitasi/yarim_hepsi.py · deneme notu: dosya: docs/TASARIM.md (Tek komut paragrafı): gerçek yarım proje kopyasında 3 koşu + 2 cevapla 18 adımın hepsi, bulunan 2 açık düzeltildi", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-29T19:51:35+03:00", "olay": "kos_kaydet", "id": "mot-bas-46", "sonuc": "tamam", "ozet": "durum: bitti · Yarım proje artık tek komutla baştan sona yürüyor; takıldığı yerde adımı ve nedenini söylüyor. Gerçek projede denendi, bulunan iki açık kapatıldı", "arac": 84, "token": 7546050}

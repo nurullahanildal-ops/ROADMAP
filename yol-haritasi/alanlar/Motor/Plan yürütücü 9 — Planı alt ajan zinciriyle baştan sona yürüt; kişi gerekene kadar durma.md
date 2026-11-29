@@ -40,13 +40,13 @@ kod: MOT-KOS
   - efor:: sonnet-medium
   - kisi:: karar
   - sade:: Kurtarma yedekleri iş bitince kişinin onayıyla temizlenir.
-  - onay:: kişi 2026-11-28 panelden: onay
-  - soru:: MOT-BAS-28/29 kodu (yarim, suzgec, zincir, onaytur, sira ve testleri) şimdiki ağaçta var; stash@{0} ve 4 yedek ref (kayip-1943, kayip-2224, oncesi, sonuc) artık gereksiz görünüyor. Silinsin mi?
-  - karar:: K-0153
-  - secenek:: Kalsın, elle bakarım
-  - secenek:: Hepsini sil (stash + refs/yh-kurtarma)
-  - secenek:: Yalnız stash silinsin, refler kalsın
-  - oneri:: Kalsın, elle bakarım
+  - onay:: kişi 2026-11-29 panelden: onay
+  - soru:: MOT-BAS-28 ve 29 kodu commit'lendi (d9f92cc, abc9f17). Kalan stash@{0} (19:45) ile 4 yedek ref (refs/yh-kurtarma/kayip-1943, kayip-2224, oncesi, sonuc) silinsin mi?
+  - karar:: K-0159
+  - secenek:: Hepsi kalsın
+  - secenek:: Hepsini sil (stash + 4 ref)
+  - secenek:: Yalnız stash'i sil, ref'ler kalsın
+  - oneri:: Hepsi kalsın
 - [x] **50d** Önceki iz: işçi maddeyi almadan motor ucuzca bakar (eski bitti olayı, commit mesajında kod, kodda kod adı); iz varsa paket önce doğrula der, yeniden yazdırmaz [id:: mot-kos-50d] ^mot-kos-50d
   - ust:: mot-kos-50
   - kabul:: izli maddede paket Önceki iz satırı ve doğrula-önce talimatı taşır, izsizde taşımaz; ek okuma yok, motor git ve olay günlüğünden bulur (test)
