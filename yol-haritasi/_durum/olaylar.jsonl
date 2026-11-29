@@ -4188,3 +4188,26 @@
 {"zaman": "2026-11-29T22:30:58+03:00", "olay": "bitti", "id": "mot-hrt-40", "kanit": "test 6/6 tests.test_kanit_dosya (yeni test_kesmeli_karar_oneki: dosya: yol-haritasi/kararlar/K-0160 artık tanınır); ölçüm gerçek K-0160 kanıtı 3 biçimde 3 geçti; dosya: tests/test_kanit_dosya.py; tam takım 5 hata, önceki takım 9 hata + 42 error (onceki-test), yeni değil", "tur": ["dosya", "test", "ölçüm"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
 {"zaman": "2026-11-29T22:30:58+03:00", "olay": "istek_durum", "id": "I-0006", "durum": "çözüldü"}
 {"zaman": "2026-11-29T22:31:04+03:00", "olay": "kos_kaydet", "id": "mot-hrt-40", "sonuc": "tamam", "ozet": "durum: bitti · Karar notuna verilen kanıt artık reddedilmiyor. Bunu gösteren bir test eklendi. Eski kırık testler bu işten önce de kırıktı.", "arac": 9, "token": 208440}
+{"zaman": "2026-11-29T22:31:04+03:00", "olay": "kos_commit", "id": "mot-hrt-40", "sha": "4277a3e", "dosya": 16, "onek": "yh kos"}
+{"zaman": "2026-11-29T22:31:04+03:00", "olay": "kos_sur_tur", "id": "mot-hrt-40", "sonuc": "TAMAM"}
+{"zaman": "2026-11-29T22:31:05+03:00", "olay": "kos_sur_bitti", "neden": "DUR dur isteği (kişi döndü)"}
+{"zaman": "2026-11-29T22:44:35+03:00", "olay": "kos_devret", "pid": 9696, "azami": 100, "kip": "kos"}
+{"zaman": "2026-11-29T22:44:35+03:00", "olay": "kos_sur_basla", "kip": "kos"}
+{"zaman": "2026-11-29T22:44:36+03:00", "olay": "basla", "id": "mot-bas-49", "zorla": null, "oturum": null}
+{"zaman": "2026-11-29T22:44:36+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261129-224436", "sha": "29531f806f", "neden": "MOT-BAS-49 öncesi"}
+{"zaman": "2026-11-29T22:44:51+03:00", "olay": "kos_deneme", "id": "mot-bas-49", "ozet": "durum: kapanmadı · git-town hâlâ kurulu değil. K-0161'de elle kuracağını söylemiştin ama kurulum yapılmamış. `winget install git-town.git-town` çalıştırman gere", "arac": 4, "token": 102425}
+{"zaman": "2026-11-29T22:44:51+03:00", "olay": "kos_sur_tur", "id": "mot-bas-49", "sonuc": "TEKRAR"}
+{"zaman": "2026-11-29T22:44:53+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261129-224452", "sha": "e0ada95630", "neden": "MOT-BAS-49 öncesi"}
+{"zaman": "2026-11-29T22:45:50+03:00", "olay": "ekle", "id": "mot-bas-50", "ust": null, "bulundu": "MOT-BAS-49"}
+{"zaman": "2026-11-29T22:45:56+03:00", "olay": "kos_deneme", "id": "mot-bas-49", "ozet": "durum: kapanmadı · git-town hâlâ kurulu değil, kurulumu yalnız sen yapabilirsin: `winget install git-town.git-town`. Yeni madde MOT-BAS-50 açıldı, kurulum gibi ", "arac": 10, "token": 274503}
+{"zaman": "2026-11-29T22:45:56+03:00", "olay": "kos_sur_tur", "id": "mot-bas-49", "sonuc": "TEŞHİS"}
+{"zaman": "2026-11-29T22:45:58+03:00", "olay": "kos_teshis_paket", "id": "mot-bas-49"}
+{"zaman": "2026-11-29T22:45:58+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261129-224558", "sha": "a64e1606d9", "neden": "MOT-BAS-49 öncesi"}
+{"zaman": "2026-11-29T22:46:18+03:00", "olay": "sorun", "sorun": "S-0043", "id": "mot-bas-49", "tur": "dis", "cozum_id": null, "neden": "yh kos teşhis (dış): git-town hâlâ kurulu değil (git town, where ve winget listesi boş); kişi elle kuracağını söyledi (K", "sinif": "dis"}
+{"zaman": "2026-11-29T22:46:18+03:00", "olay": "kos_teshis", "id": "mot-bas-49", "sinif": "dis", "sonuc": "dis", "ozet": "teşhis: dış · neden: git-town hâlâ kurulu değil (git town, where ve winget listesi boş); kişi elle kuracağını söyledi (K-0161) ama kurmadı, ajan da kuramaz. Kurulum olmadan deney başlamıyor, aynı soruyu yeniden sormak da döngüye sokar. Döngünün kökü ayrıca MOT-BAS-50'de · bekle: kişinin `winget inst", "sorun": "S-0043", "arac": 2, "token": 58928}
+{"zaman": "2026-11-29T22:46:18+03:00", "olay": "kos_sur_tur", "id": "mot-bas-49", "sonuc": "TEŞHİS"}
+{"zaman": "2026-11-29T22:46:20+03:00", "olay": "basla", "id": "mot-kos-49b", "zorla": null, "oturum": null}
+{"zaman": "2026-11-29T22:46:20+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261129-224620", "sha": "fc1072eed7", "neden": "MOT-KOS-49b öncesi"}
+{"zaman": "2026-11-29T22:56:11+03:00", "olay": "bitti", "id": "mot-kos-49b", "kanit": "test 13/13 (tests/test_kos_sonu_ozeti.py; UcYerAyniSatirTesti.test_rapor_durum_panel_ayni_satirlar: rapor, durum, panel aynı satırlar); tüm takım 1315 testten 4 başarısız, hepsi önceden var (yh kos onceki-test: test_bekci, test_harita_webview x2, test_kasa_temiz); ruff temiz; mypy temiz; dosya: tests/test_kos_sonu_ozeti.py", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-29T22:56:11+03:00", "olay": "otomatik_bitti", "id": "mot-kos-49"}
+{"zaman": "2026-11-29T22:56:19+03:00", "olay": "kos_kaydet", "id": "mot-kos-49b", "sonuc": "tamam", "ozet": "durum: bitti · Raporda, sohbetteki durum çıktısında ve panelde koşu sonunda aynı satırların çıktığı artık bir testle denetleniyor. 13 testin hepsi geçti. Tüm ta", "arac": 7, "token": 191874}

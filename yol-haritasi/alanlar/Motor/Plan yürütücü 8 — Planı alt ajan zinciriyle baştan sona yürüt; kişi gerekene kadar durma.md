@@ -92,7 +92,7 @@ kod: MOT-KOS
     - sade:: Koşu durunca sohbette de aynı hatırlatma görünür.
     - efor:: sonnet-medium
     - kanit:: test 107/107 (tests/test_kos_sonu_ozeti.py +2, test_kos.py, test_devir.py); tüm takım 1084 testten 2 başarısız (önceden var: K-0124 dosya adındaki ad); ruff temiz; mypy temiz; dosya: motor/yolharitasi/kos.py, motor/yolharitasi/devir.py, motor/yolharitasi/cli.py, tests/test_kos_sonu_ozeti.py
-- [ ] **49** Kokpitte koşu sonu paneli [id:: mot-kos-49] ^mot-kos-49
+- [x] **49** Kokpitte koşu sonu paneli [id:: mot-kos-49] ^mot-kos-49
   - kaynak:: [[F-0025 Koşu sonu hatırlatma commit'lenmemiş değişiklik ve yolda çıkanlar]]
   - sade:: Kokpitte koşu bitince neyin kaydedilmediğini gösteren panel olur.
   - efor:: sonnet-medium
@@ -101,12 +101,13 @@ kod: MOT-KOS
     - sade:: Panelde her satır Türkçe; tıklayınca ilgili iş açılır.
     - efor:: sonnet-medium
     - kanit:: test 1067/1067 geçti; ruff temiz; dosya: motor/yolharitasi/haritaveri.py, harita/kokpit.js, harita/harita.html
-  - [ ] **49b** Testler: rapor bölümleri, durum çıktısı, panel aynı satırları gösterir [id:: mot-kos-49b] [dependsOn:: mot-kos-48a, mot-kos-48b, mot-kos-48c] ^mot-kos-49b
+  - [x] **49b** Testler: rapor bölümleri, durum çıktısı, panel aynı satırları gösterir [id:: mot-kos-49b] [dependsOn:: mot-kos-48a, mot-kos-48b, mot-kos-48c] ^mot-kos-49b
     - kaynak:: [[F-0025 Koşu sonu hatırlatma commit'lenmemiş değişiklik ve yolda çıkanlar]]
     - sade:: Rapor, sohbet ve panelin aynı şeyi gösterdiği testle denetlenir.
     - efor:: sonnet-medium
     - bulunan:: 2/2
     - sorun:: S-0040
+    - kanit:: test 13/13 (tests/test_kos_sonu_ozeti.py; UcYerAyniSatirTesti.test_rapor_durum_panel_ayni_satirlar: rapor, durum, panel aynı satırlar); tüm takım 1315 testten 4 başarısız, hepsi önceden var (yh kos onceki-test: test_bekci, test_harita_webview x2, test_kasa_temiz); ruff temiz; mypy temiz; dosya: tests/test_kos_sonu_ozeti.py
 - [x] **50** Kayıp: 22:25'te çalışma ağacı 19:45 stash hâline döndü; 19:45–22:25 commit'lenmemiş iş (Durdur düğmesi kodu, MOT-KOS-41…45, F-0022/23/24 maddeleri, olaylar) silindi; kurtarma ve önleme [id:: mot-kos-50] ^mot-kos-50
   - kabul:: kişi kurtarma yolunu seçer (oturum dökümü / dosya yedeği / yeniden yap); kaybolan maddeler ve kod geri gelir ya da bilerek bırakılır; işçinin geri yükleme yolu başka işin değişikliğine dokunamaz (test)
   - boyut:: L

@@ -2,30 +2,26 @@ Bekleyen soru: 0
 
 # Gece raporu
 
-- Çıkış: DUR sorgu: 1 KRİTİK sorgu bulgusu açık (S-a08745): yh sorgula uygula
-- Biten (0): -
+- Çıkış: DUR dur isteği (kişi döndü)
+- Biten (1): MOT-HRT-40
+  - MOT-HRT-40: Karar notuna verilen kanıt artık reddedilmiyor. Bunu gösteren bir test eklendi. Eski kırık testler bu işten önce de kırıktı.
 - Kapanmayan: -
 - Kişi için askıya alınan: -
-- Limit .claude · 5 saat %43 (sıfırlanma 21:20) · hafta %42 (sıfırlanma 05.12 07:00)
-- Limit .claude-ikinci · 5 saat %0 (sıfırlandı) · hafta %98 (sıfırlanma 30.11 03:00)
+- Limit .claude · 5 saat %10 (sıfırlanma 02:20) · hafta %47 (sıfırlanma 05.12 07:00)
+- Limit .claude-ikinci · 5 saat %0 (sıfırlanma 01:50) · hafta %98 (sıfırlanma 30.11 03:00)
+- Ölçüm MOT-BAS-49: 3 araç çağrısı · 80926 girdi token'ı
+- Ölçüm MOT-HRT-40: 9 araç çağrısı · 208440 girdi token'ı
 - İlk oturum: sıradaki MOT-HRT-6 · 189241 girdi token'ı
+- Commit: 4277a3e MOT-HRT-40
 
 ## Commit'lenmemiş değişiklikler
 
-- Kişi 'bekle' dediğinde iş yanlışlıkla sıraya girmesin.: 1 dosya commit'lenmemiş. Ne yapmalı: Bakıp commit'le ya da geri al. (MOT-CEK-12)
-- Madde eklerken yanlış değeri yazmadan reddeder ve doğrusunu söyler.: 1 dosya commit'lenmemiş. Ne yapmalı: Bakıp commit'le ya da geri al. (MOT-CEK-2)
-- Haritada işin durumu işaretle değil kelimeyle yazar: tamamlanan, devam eden, yar: 1 dosya commit'lenmemiş. Ne yapmalı: Bakıp commit'le ya da geri al. (MOT-HRT-12)
-- Her soru haritada seçilebilir örnek cevaplarla gelir: 2 dosya commit'lenmemiş. Ne yapmalı: Bakıp commit'le ya da geri al. (MOT-HRT-15a)
+- Kurulum, haritayı kişinin not kasasına koyar, var olana dokunmaz.: 1 dosya commit'lenmemiş. Ne yapmalı: Bakıp commit'le ya da geri al. (MOT-GOR-2e)
 - Sohbette sorulan soruyu haritadan cevaplayınca Claude cevabı görür: 1 dosya commit'lenmemiş. Ne yapmalı: Bakıp commit'le ya da geri al. (MOT-HRT-15d)
-- Yol haritası maketteki gibi alanları birbirine bağlayan tek hat olur: 1 dosya commit'lenmemiş. Ne yapmalı: Bakıp commit'le ya da geri al. (MOT-HRT-16b)
-- Kartlar kısa ve okunur özet gösterir: 1 dosya commit'lenmemiş. Ne yapmalı: Bakıp commit'le ya da geri al. (MOT-HRT-16d)
-- Kokpitteki Devir satırı eski kalmasın, şu anki sürdürme komutunu göstersin: 1 dosya commit'lenmemiş. Ne yapmalı: Bakıp commit'le ya da geri al. (MOT-HRT-5d)
-- Harita metro gibi çizilir; her durakta o işin ne için yapıldığı Türkçe yazar: 1 dosya commit'lenmemiş. Ne yapmalı: Bakıp commit'le ya da geri al. (MOT-HRT-6)
-- Gece sürücüsü her iş için yeni bir oturum açıp sonucu kaydeder, sıradakine geçer: 1 dosya commit'lenmemiş. Ne yapmalı: Bakıp commit'le ya da geri al. (MOT-KOS-10)
 - Kullanım limiti dolmaya yaklaşınca yeni iş başlamaz, limit sıfırlanınca devam ed: 1 dosya commit'lenmemiş. Ne yapmalı: Bakıp commit'le ya da geri al. (MOT-KOS-12)
 - Alt ajan yalnız kendi işinin dosyalarına yazdı mı, kayıt sırasında denetlenir.: 1 dosya commit'lenmemiş. Ne yapmalı: Bakıp commit'le ya da geri al. (MOT-KOS-14)
-- İşin zorluğuna göre uygun model otomatik seçilir ve alt ajana verilir.: 3 dosya commit'lenmemiş. Ne yapmalı: Bakıp commit'le ya da geri al. (MOT-KOS-15)
-- Sohbet dolunca kalan zincir arka planda kendi oturumlarıyla devam eder.: 2 dosya commit'lenmemiş. Ne yapmalı: Bakıp commit'le ya da geri al. (MOT-KOS-17)
+- İşin zorluğuna göre uygun model otomatik seçilir ve alt ajana verilir.: 2 dosya commit'lenmemiş. Ne yapmalı: Bakıp commit'le ya da geri al. (MOT-KOS-15)
+- Sohbet dolunca kalan zincir arka planda kendi oturumlarıyla devam eder.: 1 dosya commit'lenmemiş. Ne yapmalı: Bakıp commit'le ya da geri al. (MOT-KOS-17)
 - Arka plan sürücüsü ana sohbetin doluluğuna bakmaz, her iş temiz oturumda koşar.: 1 dosya commit'lenmemiş. Ne yapmalı: Bakıp commit'le ya da geri al. (MOT-KOS-18)
 - Soru açılan iş bekler, zincir başka hazır işle sürer, yalnız iş bitince durur.: 1 dosya commit'lenmemiş. Ne yapmalı: Bakıp commit'le ya da geri al. (MOT-KOS-19)
 - Her işin kaç adım attığı ve ne kadar veri okuduğu ölçülüp gösterilir.: 1 dosya commit'lenmemiş. Ne yapmalı: Bakıp commit'le ya da geri al. (MOT-KOS-23a)
@@ -39,13 +35,19 @@ Bekleyen soru: 0
 - Bölünen maddeye boşuna 'kapanmadı' sorunu açılmasın.: 1 dosya commit'lenmemiş. Ne yapmalı: Bakıp commit'le ya da geri al. (MOT-KOS-42)
 - Takılan iş durmadan önce nedeni bulunsun ve çözüm yolu kendiliğinden açılsın.: 1 dosya commit'lenmemiş. Ne yapmalı: Bakıp commit'le ya da geri al. (MOT-KOS-43)
 - Hiçbir sorun çözüm yolu olmadan beklemesin; çözen işçi ne olduğunu baştan bilsin: 1 dosya commit'lenmemiş. Ne yapmalı: Bakıp commit'le ya da geri al. (MOT-KOS-44)
-- Sorun mekanizmasının iyileştiği sayıyla görünsün.: 3 dosya commit'lenmemiş. Ne yapmalı: Bakıp commit'le ya da geri al. (MOT-KOS-47)
+- Sorun mekanizmasının iyileştiği sayıyla görünsün.: 1 dosya commit'lenmemiş. Ne yapmalı: Bakıp commit'le ya da geri al. (MOT-KOS-47)
 - Koşu işçisi başka işleri silebilecek git komutlarını artık çalıştıramaz.: 1 dosya commit'lenmemiş. Ne yapmalı: Bakıp commit'le ya da geri al. (MOT-KOS-50b)
-- Biten her işin dosyaları kendiliğinden kaydedilir; kaydedilmemiş iş birikmez.: 2 dosya commit'lenmemiş. Ne yapmalı: Bakıp commit'le ya da geri al. (MOT-KOS-50e)
-- Başlatıcı, Linux ve Mac'te de çalışacak biçimde seçilir.: 1 dosya commit'lenmemiş. Ne yapmalı: Bakıp commit'le ya da geri al. (YAY-HER-1e)
+- Biten her işin dosyaları kendiliğinden kaydedilir; kaydedilmemiş iş birikmez.: 1 dosya commit'lenmemiş. Ne yapmalı: Bakıp commit'le ya da geri al. (MOT-KOS-50e)
+- Başlatıcı, Linux ve Mac'te de çalışacak biçimde seçilir.: 2 dosya commit'lenmemiş. Ne yapmalı: Bakıp commit'le ya da geri al. (YAY-HER-1e)
+- Repo açılınca eklenti bilgisine repo adresi ve yazar adı yazılır.: 1 dosya commit'lenmemiş. Ne yapmalı: Bakıp commit'le ya da geri al. (YAY-HER-1n)
+- Tanıtım belgelerindeki boş repo adresi yeri gerçek adresle doldurulur.: 1 dosya commit'lenmemiş. Ne yapmalı: Bakıp commit'le ya da geri al. (YAY-HER-1n-2)
 - Başka projeye ait deneme dalı haritadan kaldırılır.: 4 dosya commit'lenmemiş. Ne yapmalı: Bakıp commit'le ya da geri al. (YAY-HER-2d)
-- Başka projeye özgü kod ana motordan çıkarılıp o projeye taşınır.: 8 dosya commit'lenmemiş. Ne yapmalı: Bakıp commit'le ya da geri al. (YAY-HER-2i)
+- Başka projeye özgü kod ana motordan çıkarılıp o projeye taşınır.: 4 dosya commit'lenmemiş. Ne yapmalı: Bakıp commit'le ya da geri al. (YAY-HER-2i)
 - Hiçbir işe bağlı olmayan 2 dosya commit'lenmemiş. Ne yapmalı: Hangi işe ait olduğuna bak.
+
+## Yolda çıkanlar
+
+- Panelden gelen sorun isteği çözülür.: kişiden cevap bekleniyor. Ne yapmalı: Soruyu cevapla. (MOT-BAS-49)
 
 ## Sabah: kişiye sorular (tek tur)
 
