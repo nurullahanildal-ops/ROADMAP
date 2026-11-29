@@ -1082,6 +1082,19 @@ def sonraki(
             return _dur(f"kişi: {soru} soru bekliyor · {atlanan} madde atlandı (yh sor bekleyen_sorular)")
         return _dur("plan bitti" if not acik else f"sırada hazır madde yok ({acik} açık yaprak kapı / bekleme arkasında)")
     neden = kapi(h, m, otomatik=True) or bekleme_nedeni(h, m, otomatik=True)
+    if neden and baslat and m.kutu == "/" and neden.startswith("bekliyor:"):
+        # Bağımlılığı açıkken [/] kalmış madde sırayı kilitler (aynı alan tek [/]); geri bırak, yeniden seç.
+        from . import olay
+
+        islem._kutu(ayar, m.id, " ")
+        olay.yaz(ayar.durum_dizini, "kos_geri_birakildi", id=m.id, neden=neden)
+        h = Harita.yukle(ayar)
+        m, oturum_engeli = sahiplik.sec(ayar, h, otomatik=True, devral=zorla)
+        if oturum_engeli:
+            return _dur(oturum_engeli + " · sahibi kapandıysa: yh kos sonraki --zorla")
+        if m is None:
+            return _dur("sırada hazır madde yok")
+        neden = kapi(h, m, otomatik=True) or bekleme_nedeni(h, m, otomatik=True)
     if neden:
         return _dur(f"{m.kod}: {neden}")
     if denemeler(ayar, m.id) >= DENEME_SINIRI:
@@ -1094,7 +1107,8 @@ def sonraki(
             olay.yaz(ayar.durum_dizini, "kos_teshis_paket", id=m.id)
             _teshis_tabani_al(ayar, m.id)
         model, efor, _ = _tekrar_kademe(ayar, h, m)
-        canli_madde(ayar, m, model, efor, "bu sohbet" if oturum and oturum.lower() == model else "alt ajan", saat)
+        if baslat:  # yalnız bakış (bekçi, --baslatma) canlı kayıt yazmaz: panel sahte "çalışıyor" göstermez
+            canli_madde(ayar, m, model, efor, "bu sohbet" if oturum and oturum.lower() == model else "alt ajan", saat)
         return teshis_paketi(ayar, h, m, oturum)
     if nedeni := bol_nedeni(ayar, m):  # büyük yaprak önce bölünür; alt ajan yalnız alt madde yazar
         from . import olay
@@ -1102,7 +1116,8 @@ def sonraki(
         olay.yaz(ayar.durum_dizini, "kos_bol", id=m.id, neden=nedeni)
         taban_al(ayar, m.id)
         model, efor = model_efor(efor_sec(ayar, h, m).kademe)
-        canli_madde(ayar, m, model, efor, "bu sohbet" if oturum and oturum.lower() == model else "alt ajan", saat)
+        if baslat:  # yalnız bakış (bekçi, --baslatma) canlı kayıt yazmaz: panel sahte "çalışıyor" göstermez
+            canli_madde(ayar, m, model, efor, "bu sohbet" if oturum and oturum.lower() == model else "alt ajan", saat)
         return bol_paketi(ayar, h, m, nedeni, oturum)
     if baslat and (m.kutu == " " or sahiplik.devralinacak(ayar, h, m) is not None):
         m = islem.basla(ayar, m.id, otomatik=True, devral=zorla)
@@ -1112,9 +1127,10 @@ def sonraki(
     e = efor_sec(ayar, h, m)
     model, efor = model_efor(e.kademe)
     yer = "bu sohbet" if oturum and (kucuk_mu(ayar, m) or oturum.lower() == model) else "alt ajan"
-    canli_madde(ayar, m, model, efor, yer, saat)
     es = grup_esleri(ayar, h, m, min(grupla, GRUP_SINIRI) - 1) if grupla > 1 else []
-    _canli_grup(ayar, [m.id, *[x.id for x in es]], saat)
+    if baslat:  # yalnız bakış canlı kayıt yazmaz (MOT-HRT-38)
+        canli_madde(ayar, m, model, efor, yer, saat)
+        _canli_grup(ayar, [m.id, *[x.id for x in es]], saat)
     if not es:
         return paket(ayar, h, m, oturum)
     paketler = [paket(ayar, h, m, oturum)]
@@ -1905,6 +1921,20 @@ def madde_commit(ayar: Ayar, m: Madde, yollar: list[str], onek: str = "yh gece")
     return koruma.oto_commit(ayar, m, yollar, onek)
 
 
+def gorunum_yenile(ayar: Ayar) -> None:
+    """Harita görünümlerini yeniden üretir (MOT-HRT-38). Koşu madde bitince commit'ler ve durur; bunlar durum değişikliği
+    olmadığından `ag` tüketicisi çalışmaz, harita eski kalırdı. Üretim hatası koşuyu durdurmaz."""
+    from . import gorunum
+
+    try:
+        gorunum.uret(ayar)
+    except Exception as e:  # noqa: BLE001 - görünüm hatası sürücüyü düşürmemeli
+        with contextlib.suppress(Exception):
+            from . import olay
+
+            olay.yaz(ayar.durum_dizini, "gorunum_hata", hata=str(e)[:300])
+
+
 def sur(ayar: Ayar, *args: Any, **kw: Any) -> str:
     """Gece sürücüsü (`_sur`); `[kos] hesaplar` varsa limit kaydı da seçili hesabın etiketiyle tutulsun diye
     `CLAUDE_CONFIG_DIR` süreç boyunca o hesaba ayarlanır."""
@@ -2142,6 +2172,7 @@ def _sur(
             yollar = sorted(set(degisen) | set(koruma.kasa_yollari(ayar, koruma.degisenler(ayar))))
             madde_commit(ayar, Harita.yukle(ayar).madde(m.id), yollar, "yh gece" if gece else "yh kos")
         olay.yaz(ayar.durum_dizini, "kos_sur_tur", id=m.id, sonuc=k.split(None, 1)[0])
+        gorunum_yenile(ayar)  # MOT-HRT-38: madde bitince harita commit ve sıradaki işle güncel
         _kuyruk_uygula(ayar)  # madde arası: sohbetten gelen yazılar sırayla (MOT-KOS-32b)
         _istek_uygula(ayar)  # madde arası: panel istekleri ilgili alanda madde olur (MOT-KOS-37b)
         if tm := re.search(r"model: (\w+) · efor: (\w+)", k):
@@ -2160,6 +2191,7 @@ def _sur(
     canli_bitir(ayar)
     with contextlib.suppress(OSError):
         isaret.unlink()
+    gorunum_yenile(ayar)  # MOT-HRT-38: koşu durunca kokpit "çalışmıyor" ve son çıkışı gösterir
     _kuyruk_uygula(ayar)  # bitişte kalanlar (canlı dosya kalktı: yeni yazılar doğrudan gider)
     rapor_yaz(ayar, baslangic, sonuc)
     _bildir(ayar, bildir, "yh: kos sur durdu", sonuc)
@@ -2404,6 +2436,73 @@ def _ilk_oturum_satiri(kayit: list[dict[str, Any]], kod: Callable[[str], str]) -
     olc = next((k for k in reversed(kayit) if k.get("olay") == "ilk_oturum_olcum" and k.get("oturum") == ilk.get("oturum")), None)
     sira = kod(str(ilk["id"])) if ilk.get("id") else "-"
     return [f"- İlk oturum: sıradaki {sira} · " + (f"{olc['token']} girdi token'ı" if olc else OLCULEMEDI)]
+
+
+def sonu_ozeti(ayar: Ayar, kayit: list[dict[str, Any]] | None = None, h: Harita | None = None) -> dict[str, Any]:
+    """Koşu sonu özeti verisi (MOT-KOS-48a, F-0025): rapor, durum çıktısı ve devir kartı aynı veriyi okur. Yan etkisiz.
+    `commit`: git'in commit'lenmemiş dosyaları madde başına (`maddeler`) ve sahipsiz (`sahipsiz`); `yolda`: koşuda açılan
+    sorun, ret, commit hatası, soru. `kayit` verilmezse son koşunun (`kos_sur_basla`'dan beri) olayları. Her satır Türkçe
+    tek cümle: `metin` + `ne_yapmali` + (varsa) `kod`."""
+    from . import beyin, git, olay
+
+    h = h or Harita.yukle(ayar)
+    if kayit is None:
+        tum = olay.oku(ayar.durum_dizini)
+        bas = next((i for i in range(len(tum) - 1, -1, -1) if tum[i].get("olay") == "kos_sur_basla"), 0)
+        kayit = tum[bas:]
+
+    def kod(k: object) -> str | None:
+        m = h.maddeler.get(str(k or "").lower()) or h.maddeler.get(str(k or ""))
+        return m.kod if m else None
+
+    def ad(k: object) -> str:
+        m = h.maddeler.get(str(k or "").lower()) or h.maddeler.get(str(k or ""))
+        return (m.deger("sade") or m.baslik)[:80] if m else "bir iş"
+
+    degisen = [y for y in git.commitlenmemis(ayar.kok) if not any(d in f"/{y}" for d in DENETIM_DISI)]
+    _m, _son, sahibi = beyin.son_is(h, olay.oku(ayar.durum_dizini), degisen)
+    harita_on = ayar.harita.name.rstrip("/") + "/"
+    madde_dosya: dict[str, list[str]] = {}
+    for kim, desenler in sahibi.items():
+        for y in degisen:
+            if any(y == p or y.startswith(p.rstrip("/") + "/") for p in desenler):
+                madde_dosya.setdefault(kim, []).append(y)
+    for kim in {str(k.get("id")) for k in kayit if k.get("id")}:
+        kay = yazi_kaydi(ayar, kim)
+        for y in kay or []:
+            if y in degisen and y not in madde_dosya.setdefault(kim, []):
+                madde_dosya[kim].append(y)
+    sahipli = {y for v in madde_dosya.values() for y in v}
+    sahipsiz = [y for y in degisen if y not in sahipli and not y.startswith(harita_on)]  # harita klasörü not işi
+    maddeler = {kod(i) or i: sorted(v) for i, v in madde_dosya.items() if v}
+    satirlar: list[dict[str, Any]] = []
+
+    def ekle(tur: str, metin: str, ne: str, k: str | None = None) -> None:
+        satirlar.append({"tur": tur, "metin": metin, "ne_yapmali": ne, "kod": k})
+
+    for kim, v in sorted(madde_dosya.items()):
+        if v:
+            ekle("commit", f"{ad(kim)}: {len(v)} dosya commit'lenmemiş.", "Bakıp commit'le ya da geri al.", kod(kim))
+    if sahipsiz:
+        ekle("commit", f"Hiçbir işe bağlı olmayan {len(sahipsiz)} dosya commit'lenmemiş.", "Hangi işe ait olduğuna bak.")
+    gorulen: set[str] = set()
+    for k in kayit:
+        o, kid = k.get("olay"), k.get("id")
+        if o == "sorun":
+            ekle("sorun", f"Koşuda sorun açıldı: {str(k.get('neden') or '')[:80]}", "Sorunu çöz ya da kapat.", kod(kid))
+        elif o == "bitti_reddi":
+            neden = str(k.get("neden") or "")[:60]
+            ekle("ret", f"{ad(kid)}: kanıt reddedildi ({neden}).", "Kanıtı düzeltip yeniden kapat.", kod(kid))
+        elif o == "kos_commit_hata":
+            ekle("commit_hata", f"{ad(kid)}: commit atılamadı ({str(k.get('hata') or '')[:60]}).", "Elle commit'le.", kod(kid))
+        elif o == "kos_kaydet" and k.get("sonuc") == "soru" and str(kid) not in gorulen:
+            gorulen.add(str(kid))
+            ekle("soru", f"{ad(kid)}: kişiden cevap bekleniyor.", "Soruyu cevapla.", kod(kid))
+    return {
+        "commit": {"sayi": len(degisen), "maddeler": maddeler, "sahipsiz": sahipsiz},
+        "yolda": [s for s in satirlar if s["tur"] != "commit"],
+        "satirlar": satirlar,
+    }
 
 
 def rapor_yaz(ayar: Ayar, baslangic: int, sonuc: str) -> str:

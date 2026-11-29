@@ -38,3 +38,4 @@
 - [[Tekrar eden sorun yh kos deneme kapanmadı]] — 3 kez: yh kos: deneme kapanmadı (ilk 2026-11-28, son 2026-11-28). Örnek maddeler
 - [[Bölme turu iki kez kaydedilince sahte 2 deneme sorunu açılıy]] — Bölme BÖLÜNDÜ dedikten saniyeler sonra aynı madde için kos_deneme ve 'yh kos: 2 
 - [[Paylaşılan çalışma ağacında git stash ile önceki hâle bakmak]] — Koşudan sonra haritada biten maddeler, kod ve olay kayıtları yok; çalışma ağacı 
+- [[Harita koşuda eski kalıyor]] — Koşu maddeyi commit'leyip durdu; panel eski sırayı ve 'çalışıyor' gösterdi

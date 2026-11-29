@@ -3609,3 +3609,11 @@
 {"zaman": "2026-11-29T13:09:59+03:00", "olay": "ekle", "id": "mot-hrt-38", "ust": null, "bulundu": null}
 {"zaman": "2026-11-29T13:10:05+03:00", "olay": "basla", "id": "mot-hrt-38", "zorla": null, "oturum": "6fc46f32-62ac-4d96-9495-3b3b912e0685"}
 {"zaman": "2026-11-29T13:10:35+03:00", "olay": "bitti", "id": "mot-hrt-38", "kanit": "test_harita_yenile 6/6 + test_kos geçti (113 test); tam takım 1076, 2 hata önceden var (K-0124 dosya adı gizlilik); ruff, mypy temiz; kök neden: koşu 12:59 commit, harita.json 12:50 kalmıştı", "tur": ["test"], "dogrulama": 1, "komutlar": ["py -3.12 -m unittest tests.test_harita_yenile tests.test_kos"], "sonuclar": [{"komut": "py -3.12 -m unittest tests.test_harita_yenile tests.test_kos", "sayi": 97}]}
+{"zaman": "2026-11-29T13:10:35+03:00", "olay": "kos_commit", "id": "mot-hrt-38", "sha": "b4dddbe", "dosya": 12, "onek": "yh elle"}
+{"zaman": "2026-11-29T13:10:46+03:00", "olay": "ders", "ders": "Harita koşuda eski kalıyor"}
+{"zaman": "2026-11-29T13:11:02+03:00", "olay": "kos_devret", "pid": 10804, "azami": 100, "kip": "kos"}
+{"zaman": "2026-11-29T13:11:02+03:00", "olay": "kos_sur_basla", "kip": "kos"}
+{"zaman": "2026-11-29T13:11:03+03:00", "olay": "basla", "id": "mot-kos-48a", "zorla": null, "oturum": null}
+{"zaman": "2026-11-29T13:11:03+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261129-131103", "sha": "7bda58bca0", "neden": "MOT-KOS-48a öncesi"}
+{"zaman": "2026-11-29T13:19:03+03:00", "olay": "bitti", "id": "mot-kos-48a", "kanit": "test 3/3; dosya: motor/yolharitasi/kos.py, tests/test_kos_sonu_ozeti.py; ruff ve mypy temiz; tüm takımda 1080 testten 2 başarısız (K-0124 dosya adındaki ad, önceden var)", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-29T13:19:11+03:00", "olay": "kos_kaydet", "id": "mot-kos-48a", "sonuc": "tamam", "ozet": "Tüm takımda 1080 testten 2'si başarısız: `test_bekci.test_dosya_adinda_yok` ve `test_kasa_temiz.test_ad_yok`. İkisi de `K-0124 Yazar adı Varez olarak yazıldı.md", "arac": 23, "token": 951181}

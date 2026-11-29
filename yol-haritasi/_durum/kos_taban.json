@@ -643,21 +643,5 @@
 "tests/test_son_evre_yollari.py": "?8b6fded358d9752b48bfafe1705fda201b688363",
 "tests/test_son_kapisi.py": "?e6f519a25e53ce1d90f931a50c3d7a3f4d0ac9b8",
 "tests/test_surucu_duraklat.py": "?c047d548509461b607fb05debe184ca8034ca356"
-},
-"mot-kos-48a": {
-"eklenti/yh-harita/extension.js": "9896ff1423f92704ebbfe5d99eb319bdfbddb8fb",
-"harita/harita.html": "82bf71f5604e00c96d6b21e955a7339d4f8684d5",
-"harita/kokpit.js": "91c16b84228a102c24bee5f4d54f0f350315f5b0",
-"motor/yolharitasi/kos.py": "02961ff1ee09c66b7a62351255acf59bc9d6ebed",
-"tests/test_kos.py": "c5914baa86165937cd3d29cf4d60c873936c1e70",
-"yol-haritasi/SIMDI.md": "ac8103865db6c152a93968ac95689922fb290314",
-"yol-haritasi/_durum/Harita.html": "18c9a1a573fac5a2c78d5365fb9c16ca65caf5dc",
-"yol-haritasi/_durum/ekran/harita_1280x800.png": "926c0c7bb61d14455b6bc5e09967995e12f66b18",
-"yol-haritasi/_durum/ekran/harita_1600x1000.png": "771a4f0c21e25645412d30e37699746d1a183036",
-"yol-haritasi/_durum/gece_raporu.md": "8a04fc192abec9b991282a42f5a1a3d0e1888cf7",
-"yol-haritasi/_durum/kos_dur_istegi": "-",
-"yol-haritasi/_durum/olaylar.jsonl": "a1b1ec4e1109dce2a93651f7d2afc822220542d7",
-"yol-haritasi/alanlar/Yayın/Herkese açık sürüm — başka biri yh'yi kurup kendi projesinde yol bulabilsin.md": "53c52e4e718e8df3bd985ac1e452c4660e0b226b",
-"tests/test_harita_yenile.py": "?43befc7bf7313ecfccc0181cccb7132409b50133"
 }
 }
