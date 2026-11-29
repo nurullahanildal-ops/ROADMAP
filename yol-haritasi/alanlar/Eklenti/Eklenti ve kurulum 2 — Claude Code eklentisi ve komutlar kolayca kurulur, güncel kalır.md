@@ -17,7 +17,7 @@ Amaç: Claude Code eklentisi ve komutlar kolayca kurulur, güncel kalır.
   - kaynak:: [[K-0085 Eksik yh komutları kurulsun, yh-agir silinsin]]
   - sade:: Kurulumdan sonra silinen komut menüde kalmaz, yeni komut hemen görünür
   - kanit:: test 627/627; dosya: kur_kullanici.py
-- [ ] **6** Araç envanteri: proje, kullanıcı ve eklenti skill / komut / kanca / MCP / eklenti listesi, salt okuma (yh arac) [id:: ekl-kur-6] ^ekl-kur-6
+- [x] **6** Araç envanteri: proje, kullanıcı ve eklenti skill / komut / kanca / MCP / eklenti listesi, salt okuma (yh arac) [id:: ekl-kur-6] ^ekl-kur-6
   - kaynak:: [[F-0020 Araç denetimi projede gereksiz skill kanca MCP eklentiyi ölç]]
   - efor:: sonnet-medium
   - [x] **6a** Ölçüm: son 30 gün oturum kaydından kanca başına bayt, MCP sunucusu başına çağrı, skill çağrısı; token tahmini (test) [id:: ekl-kur-6a] ^ekl-kur-6a
@@ -40,6 +40,7 @@ Amaç: Claude Code eklentisi ve komutlar kolayca kurulur, güncel kalır.
     - kaynak:: [[F-0020 Araç denetimi projede gereksiz skill kanca MCP eklentiyi ölç]]
     - efor:: sonnet-medium
     - kanit:: test 1275 çalıştı, 2 hata önceden var (test_kasa_temiz, K-0124 dosya adı Varez); dosya: motor/yolharitasi/hat.py, motor/yolharitasi/saglik.py, tests/test_arac_zincir.py
-  - [ ] **6f** Uçtan uca: örnek kasada sahte kayıtlarla ölçüm, öneri, yazım ve geri alma (test) [id:: ekl-kur-6f] ^ekl-kur-6f
+  - [x] **6f** Uçtan uca: örnek kasada sahte kayıtlarla ölçüm, öneri, yazım ve geri alma (test) [id:: ekl-kur-6f] ^ekl-kur-6f
     - kaynak:: [[F-0020 Araç denetimi projede gereksiz skill kanca MCP eklentiyi ölç]]
     - efor:: sonnet-medium
+    - kanit:: test 1277 çalıştı, 2 hata önceden var (dosya adı K-0124 Varez); yeni test 2/2, ruff temiz; dosya: tests/test_arac_uctan_uca.py
