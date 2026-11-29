@@ -91,10 +91,11 @@ kod: MOT-HRT
     - sade:: Gece dalı ana dala katılır; çakışma olursa hiçbir şey bozulmadan geri alınır.
     - efor:: opus-high
     - kanit:: test 8/8 (test_birlestir: dokunmadan sınama, arşiv etiketi, --no-ff birleşme, çakışmada değişmez, geri alma, kapalı nedenler, cli); ruff + mypy temiz; tam takımdaki 2 hata önceden var (onceki-test); dosya: motor/yolharitasi/birlestir.py, tests/test_birlestir.py, motor/yolharitasi/cli.py
-  - [ ] **33d** Push: uzak depo ve önde commit sayısı; birleşmemiş gece dalında kapalı; force yok [id:: mot-hrt-33d] ^mot-hrt-33d
+  - [x] **33d** Push: uzak depo ve önde commit sayısı; birleşmemiş gece dalında kapalı; force yok [id:: mot-hrt-33d] ^mot-hrt-33d
     - kaynak:: [[F-0026 Kokpitte Commit et, Ana dala birleştir, Push et]]
     - sade:: Ana dal uzak depoya gönderilir; zorla gönderme hiç yapılmaz.
     - efor:: opus-high
+    - kanit:: test 15/15 (tests.test_push 9 + test_kosu_dugmeleri 6); tam takım 1144 test, 2 hata HEAD'de de kırık (yh kos onceki-test: test_bekci, test_kasa_temiz); ruff temiz; mypy temiz 80 dosya; dosya: motor/yolharitasi/push.py
   - [ ] **33e** Özel depo aç: gh ile gizli depo ve uzak bağlantı; gh yoksa Türkçe adımlar [id:: mot-hrt-33e] ^mot-hrt-33e
     - kaynak:: [[F-0026 Kokpitte Commit et, Ana dala birleştir, Push et]]
     - sade:: Uzak depo yoksa tek tıkla GitHub'da gizli depo açılır.
