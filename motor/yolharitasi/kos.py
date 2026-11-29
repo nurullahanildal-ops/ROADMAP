@@ -1065,8 +1065,10 @@ def sonraki(
     bag = baglam_oku(ayar) if baglam_denetle else None  # sürücü: her madde yeni oturum, ana sohbetin bağlamı ilgisiz
     if bag is not None and bag >= esik(ayar):
         return f"DEVRET bağlam %{bag} ≥ %{esik(ayar)}: yh kos devret (gece sürücüsü ayrı süreçte, her madde yeni oturum)"
-    askiya_al(ayar)  # MOT-KOS-35a: sohbet koşusu da kişi kapısında durmaz; `gozetimsiz` yalnız eski imza
     from . import suzgec
+
+    suzgec.olumsuz_cevap_uygula(ayar)  # MOT-KOS-40: son kişi cevabı olumsuzsa eski onayla alınmaz, yeniden sorulur
+    askiya_al(ayar)  # MOT-KOS-35a: sohbet koşusu da kişi kapısında durmaz; `gozetimsiz` yalnız eski imza
 
     suzgec.onden_uygula(ayar)  # MOT-KOS-34b: ön cevaplı kişi kapıları süzgeçten CEVAP alır, madde beklemeye düşmez
     suzgec.kapi_cevabi_uygula(ayar)  # cevaplanmış kapı sorusu: onay cevabı `onay::` olur (eski takılı cevaplar da)
@@ -1620,6 +1622,10 @@ SOZLESME = (
     "- Ara kayıt: pakette `ara kayıt` satırı varsa o işi yeniden yapma, `sırada:` adımından sür. Her anlamlı adımdan sonra "
     '`yh ara <KOD> "<yapılan>" --sirada "<sıradaki>"` de (dosya + test sonucu kısaca).\n'
     '- Yeni iş: `yh ekle <alan> "başlık" --bulundu <ID> --sade "<düz cümle>"`.\n'
+    "- Güvenlik açığı (MOT-BAS-37c): yolda görülen açık, maddeyle ilgisiz olsa da, geçilmez, hemen kaydedilir: "
+    '`yh sorun <ID> --tur guvenlik --ciddiyet kritik|yuksek|orta|dusuk --baslik "…" --belirti "<yer: nasıl>"`. '
+    "Gizli değer (anahtar, parola) kayda yazılmaz. Öteki ciddiyetler yalnız kayıt, iş sürer; `kritik` maddeyi "
+    "durdurur: kapatma, `durum: kapanmadı` + açığın adı.\n"
     "- Okuma: fikir / alan notu cat edilmez (`yh goster`); önce `grep -n`, sonra en çok 60 satır `sed`; "
     "300 satırdan büyük dosya bütün okunmaz; test çıktısı `-q | tail -20`.\n"
     "- Çıkış TEK satır: `durum: bitti | kapanmadı | soru` + gerekiyorsa en çok 100 karakter neden / engel. "

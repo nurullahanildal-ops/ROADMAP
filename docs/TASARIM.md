@@ -238,6 +238,28 @@ yalnız sahibi kapanınca (`SessionEnd` kancası `oturum_kapandi` yazdı ya da `
 
 Türevleri: `/yh <ID>` (belli bir maddeyi seç), `/yh sorular` (soru turu), `/yh pano` (durum özeti).
 
+Slash komutları (`commands/*.md` ön bilgisinden üretilir; README ile aynı tablo, `komutlar.md_tablo()`):
+
+<!-- komut-tablosu:basla -->
+| Komut | Ne yapar |
+|---|---|
+| `/yh-fikir` | Yeni fikir: soru turu, araştırma, haritaya yerleştirme |
+| `/yh-gece` | Gece koşusu: limitte bekler, sabaha rapor bırakır |
+| `/yh-ikinci` | İkinci ajan: koşu sürerken seçtiğin madde, çakışma denetimiyle |
+| `/yh-kos` | Gündüz koşusu: alt ajan zinciri, sen yazınca durur |
+| `/yh-sorgula` | Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala |
+| `/yh-tumyapilanlar` | Başından beri yapılanların tamamı |
+| `/yh-yapilanlar` | Son koşuda yapılanlar, sade dille |
+| `/yh` | Kaldığın yerden sür (boş = devam) |
+| `/yh <ID>` | O maddeyi başlat |
+| `/yh sorular` | Bekleyen soruları tek turda sor |
+| `/yh pano` | İlerleme + harita paneli |
+| `/yh <not>` | Önceki çıktıya ek not |
+| "projeme kur" | `yh-kur` skill'i: keşif + kurulum planı |
+<!-- komut-tablosu:son -->
+
+Motor alt komutları:
+
 | Komut | Ne yapar |
 |---|---|
 | `sor <niyet / metin>` | sorgulama beyni (§8) |
@@ -255,7 +277,7 @@ Türevleri: `/yh <ID>` (belli bir maddeyi seç), `/yh sorular` (soru turu), `/yh
 
 ## 7. Sorun ve yeniden planlama
 
-`yh sorun <ID> --baslik "…" --tur engel|hata|karar|dis|borc [--cozum yeni|fikir|<ID>] [--kategori X]`
+`yh sorun <ID> --baslik "…" --tur engel|hata|karar|dis|borc|guvenlik [--ciddiyet kritik|yuksek|orta|dusuk] [--cozum yeni|fikir|<ID>] [--kategori X]`
 
 `--cozum fikir`: çözüm yeni bir yetenek gerektiriyorsa fikir hattından geçer (§21). "Hazırı yazma" kuralı sorunlarda da geçerlidir;
 P0 önceliği korunur.
@@ -271,6 +293,16 @@ P0 önceliği korunur.
 - `dis`: donanım, şarj, Uygulama Denetimi gibi dış koşul. Madde `bekle::` alanıyla `[!]` olur.
 - `borc`: eski bağımlılık, teknik borç (MOT-BAS-2f). Madde değişmez (engellemez); çözüm maddesi P2, madde ona bağlanmaz;
   çözüm bitince sorun kapanır.
+- `guvenlik`: güvenlik açığı (MOT-BAS-37a, F-0030); `--ciddiyet` zorunlu, kayda `ciddiyet:` yazılır. `kritik` engel gibi
+  davranır: madde `[!]`, çözüm maddesi kendiliğinden açılır, P0, madde ona bağlanır (biten maddede `hata` gibi madde `[x]`
+  kalır). `yuksek`, `orta`, `dusuk` yalnız kayıttır: madde ve sıra değişmez; `--cozum` verilirse çözüm P1 / P2 / P3 olur,
+  madde bağlanmaz. `yh guvenlik liste [--durum acik|duzeldi|dogrulandi|curutuldu]` (MOT-BAS-37b) kayıtlı açıkları tek
+  listede, durumlara göre gruplu ve ciddiyet sırasıyla (kritik önce) gösterir. Durum kayıttan türer: `acik`; kapanmış ve
+  eşlemesiz `duzeldi`; kapanmış ve `dogrulama: dogrulandi` ise `dogrulandi`, `dogrulama: curutuldu` ise `curutuldu`.
+  `dogrulama:` alanını genel denetim eşlemesi yazar (`yh guvenlik al`); açık kayıtta eşleme satıra `denetim:` diye eklenir.
+  Yolda kayıt (MOT-BAS-37c): kos işçi sözleşmesi (`kos.SOZLESME`, `reference/kos.md`) ve skill kuralı, iş sırasında görülen
+  açığı (maddeyle ilgisiz olsa da) o anki madde üstüne `yh sorun <ID> --tur guvenlik --ciddiyet …` ile hemen kaydettirir;
+  gizli değer kayda yazılmaz; `kritik` işçiyi durdurur (`durum: kapanmadı`).
 
 Aynı etiketli ikinci sorun ders notu yazılmadan kapanmaz (`yh ders ekle`, projenin `hafiza/` klasörüne; BEYİN'e yazılmaz, K-0012;
 aynı hataya ikinci kez düşme).
@@ -834,6 +866,9 @@ Kod yapar, jeton harcamaz. Çıktısı ≤ 3 KB'lık bir özettir. Keşif aynı 
 için dizinler kurulum onayına kadar kullanıcının klasöründe durur (`~/.yolharitasi/onbellek/<proje>/`); `yh init` ile projeye geçer.
 Testleri keşif çalıştırmaz; taban, kurulum planındaki onaylı bir adımdır. Yarım projede `--yarim` son commit / açık dal /
 commit'lenmemiş iş / STATE-JOURNAL defterlerini ekler ve ilk anlık görüntüyü önbelleğe alır (§22.4; MOT-BAS-2a).
+Git deposunda keşif bir **Git** satırı (dal, kaydedilmemiş iş, stash, uzak depo, önde / geride) ve **Kurulum düğmeleri**
+(kaydedilmemiş iş, dağınık dal, uzak depo / push, eksik araç kurulumu) yazar; düğmeler öneridir, keşif projeye yazmaz, ağ
+kullanmaz, araç kurmaz. Depo değilse satır çıkmaz (MOT-BAS-36b).
 
 - **Kimlik:** diller, çatılar (manifest dosyaları), boyut, iki seviye klasör haritası, giriş noktaları.
 - **Durum:**
@@ -865,7 +900,11 @@ commit'lenmemiş iş / STATE-JOURNAL defterlerini ekler ve ilk anlık görüntü
 5. **Ayar taslağı:** `.yolharitasi.toml`, korunan yollar, bitti tanımı (bulunan test / lint komutlarından), `[arastirma] ag`.
 6. **Kural uyarlaması:** CLAUDE.md / AGENTS.md farkı (§12) ve çift kural taraması.
 7. **Kurulum adımları:** her biri geri alınabilir ve ayrı onaylı; geri alma yolu yazılı.
-8. **Kişiye sorular:** en çok 5 tane, seçenekli ve önerili.
+8. **Kişiye sorular:** en çok 5 tane, seçenekli ve önerili. Keşfin Git satırı ve kurulum düğmeleri bu sorulara girer; commit,
+   push ve araç kurulumu yalnız kişinin seçtiği düğmeyle, ayrı onayla yapılır (MOT-BAS-36b).
+
+`yh init`ten hemen sonra ve ilk koşunun sonunda koşu sonu özeti (kaydedilmemiş iş, açık sorular) bir kez gösterilir; her an
+`_durum/olaylar.jsonl`a işaretlenir, ikinci kez çıkmaz. Motor değişince sürücünün yeniden başlaması ilk koşu sayılmaz (MOT-BAS-36c).
 
 ### 22.4 Yarım proje
 
@@ -873,7 +912,8 @@ commit'lenmemiş iş / STATE-JOURNAL defterlerini ekler ve ilk anlık görüntü
 - Açık dallar ve commit'lenmemiş işler `[/]` maddelere bağlanır.
 - Biten işler tek satır, açık işler yaprak düzeyinde girer.
 - İlk `devir` kartı "kaldığımız yer"den başlar, sıfırdan değil.
-- Dallara, stash'e, yedek klasörlere dağılmış iş kayıpsız toplanır: §28 (yarım hat sırasına bağlanması MOT-BAS-36, henüz yok).
+- Dallara, stash'e, yedek klasörlere dağılmış iş kayıpsız toplanır: §28. Yarım hat sırasında toplama adımı boşluk analizinden
+  sonra, ayıklamadan önce gelir (`yh yarim topla`); toplamanın gördüğü dal ayıklamada yeniden sorulmaz (MOT-BAS-36a).
 
 ### 22.5 Eklenti dosyaları
 
@@ -1195,9 +1235,13 @@ Kod yazılmadan önce yapılacak her şey sırayla, Claude'un sorularıyla kurul
   koruma noktası (`git stash create` → `refs/yh-koruma/*`), işçi sırasında stash ya da HEAD izi değişirse `DUR git ihlali`.
   Biten her madde (koşu ve elle) kendi dosyaları + harita kasasıyla açık dala commit'lenir; push yok, `[commit] oto = false`
   kapatır. Paket "önceki iz"i (eski bitti olayı, commit'te kod, kodda kod adı) taşır: yapılmış iş yeniden yazılmaz.
+- **İkinci ajan (F-0022, MOT-KOS-41):** canlı koşu sürerken kişi `/yh-ikinci KOD` ile seçtiği maddeyi ikinci sohbette
+  yaptırır; koşu durmaz. `yh ikinci KOD` denetler: aynı madde / üst / alt RED, aynı alan / ortak dosya / bağımlılık UYARI
+  (`--onay` gerekir); geçerse madde o oturumda `[/]`. ID'siz `basla` / `kos sonraki` canlı koşuda reddedilir; istek kancası ikinci
+  işin istemlerinde dur yazmaz; sürücü ikinci işi ve çakışanı geçer. Kokpit "Ajan başlat" aynı denetimle komutu terminale yazar.
 - **Deney (MOT-KOS-1a):** Agent `model` alt ajanda uygulanıyor (haiku, sonnet doğrulandı); `effort` içeriden görünmüyor, en iyi
   çaba sayılır; iç içe ajan kanca + auto mod yüzünden güvenilmez: zincir tek düzey. Ayrıntı ve alt ajan sözleşmesi
-  `skills/yh/reference/kos.md`; komut `commands/yh-kos.md` (gündüz sürücü) ve `commands/yh-gece.md` (gece sürücü). §9'daki "model seçimini otomatikleştirmek" notu bununla karşılanır.
+  `skills/yh/reference/kos.md`; komut `commands/yh-kos.md` (gündüz sürücü) ve `commands/yh-gece.md` (gece sürücü); ikinci ajan `commands/yh-ikinci.md`. §9'daki "model seçimini otomatikleştirmek" notu bununla karşılanır.
 - **Ölçüm (MOT-KOS-1h, 2026-11-27):** ana sohbet baytı / madde, elle kart ↔ zincir. Zincir ana sohbeti madde başına ortanca
   ≈ 11,8 kat az bayt alır (toplam); küçük maddede fark kaybolur.
   - Yöntem: Claude Code oturum dökümleri (`~/.claude/projects/<proje>/*.jsonl` + `<oturum>/subagents/agent-*.jsonl`). Sayılan: kullanıcı
@@ -1258,7 +1302,7 @@ Kod yazılmadan önce yapılacak her şey sırayla, Claude'un sorularıyla kurul
      dal / uzak ref eski commit'e, açık dal `reset --keep` ile; eksik stash `stash store` ile eski sırada; commit'siz iş temiz
      worktree'de görüntüden. Etiket yoksa nesne, nesne yoksa bundle. Sonradan açılan dal silinmez; ezecekse adım atlanır (çıkış 1).
   7. Bağlama: yarım hat sırasına (`yarim.SIRA`) envanter ve toplama adımı; `ayikla.py` dal kalemlerini devreder, aynı dal iki kez
-     sorulmaz; keşif ve kurulum planı git durumunu gösterir (MOT-BAS-36, K-0134).
+     sorulmaz; keşif ve kurulum planı git durumunu gösterir (MOT-BAS-36, K-0134; var: 36a sıra, 36b Git satırı, 36c özet).
 - **Veri sözleşmesi (MOT-BAS-35a, var):** envanter ve öneri adımları `_durum/toplama.json` yazar:
   `{"uretildi", "envanter": {tür: sayı}, "kalemler": [{"id", "tur", "ad", "ozet", "oneri", "neden"}]}`. Türler: `dal`, `stash`,
   `worktree`, `commitsiz`, `kopya_klasor`, `olu_kod`, `kopya_kod`; bilinmeyen tür kaybolmaz, panelde sona eklenir. Kalem no

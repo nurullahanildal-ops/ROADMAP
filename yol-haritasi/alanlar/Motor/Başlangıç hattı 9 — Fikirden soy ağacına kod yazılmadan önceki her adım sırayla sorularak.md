@@ -34,3 +34,7 @@ efor: opus-high
   - bulundu:: mot-bas-49
   - sorun:: S-0044
   - bekle:: kişinin `winget install git-town.git-town` kurulumu
+- [ ] **52** yh-isci ajan gövdesine güvenlik açığı kayıt satırı (korunan yol, elle) [id:: mot-bas-52] ^mot-bas-52
+  - efor:: opus-high
+  - sade:: Gündüz işçisinin kendi talimatına da yolda görülen açığı kaydetme kuralı eklenir.
+  - bulundu:: mot-bas-37c

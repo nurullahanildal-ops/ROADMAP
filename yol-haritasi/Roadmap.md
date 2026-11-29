@@ -3,14 +3,14 @@
 Kod üretir; asıl kaynak alan notları. Kişinin notu bloğun dışına.
 
 <!-- yh:roadmap -->
-**%93 bitti** (443 / 475) · v1.0 %75 · bitiş ~1 gün
+**%93 bitti** (444 / 476) · v1.0 %75 · bitiş ~1 gün
 
 **Kilometre taşları:** ~~v0.1 Özel yetenek reposu~~ · v1.0 Açık sürüm %75
 
-▶ **Şimdi:** [[Başlangıç hattı 7 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-37c|MOT-BAS-37c Kos işçi paketi ve skill kuralı: yolda görülen açık kaydedilir]] · Motor › Başlangıç hattı (7. parça) › 37 › 37c
-**Sıradaki:** 2. [[Başlangıç hattı 7 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-38a|MOT-BAS-38a]] · 3. [[Başlangıç hattı 7 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-38b|MOT-BAS-38b]] · 4. [[Başlangıç hattı 7 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-38c|MOT-BAS-38c]]
+▶ **Şimdi:** [[Başlangıç hattı 7 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-38a|MOT-BAS-38a Hat guvenlik aşaması (şablonda aşama, testten sonra) + yh guvenlik tara]] · Motor › Başlangıç hattı (7. parça) › 38 › 38a
+**Sıradaki:** 2. [[Başlangıç hattı 7 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-38b|MOT-BAS-38b]] · 3. [[Başlangıç hattı 7 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-38c|MOT-BAS-38c]] · 4. [[Başlangıç hattı 7 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-39a|MOT-BAS-39a]]
 **Açık sorunlar (3):** [[S-0042 yh kos teşhis (dış) git-town bu makinede hâlâ kuru|S-0042]] · [[S-0043 yh kos teşhis (dış) git-town hâlâ kurulu değil (gi|S-0043]] · [[S-0044 yh kos teşhis (dış) Bu madde ancak git-town kurulu|S-0044]]
-**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (452 bitti kaydı, 14 gün)
+**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (453 bitti kaydı, 14 gün)
 
 ```mermaid
 flowchart TD
@@ -52,41 +52,38 @@ flowchart TD
   - -- [[Başlangıç hattı 5 — Fikirden soy ağacına kadar planı sırayla sorarak kurmak#^mot-bas-30|30 Deney ve araçlar]] · sıra —
     - ⛔ [[Başlangıç hattı 5 — Fikirden soy ağacına kadar planı sırayla sorarak kurmak#^mot-bas-30a|30a Dal aracı geçici depoda deney: etkileşimsiz kullanım, uzak depo yokken davranış, birleştirme ve geri alma]] · sıra — · S-0042
     - ~~[[Başlangıç hattı 6 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-30b|30b Araç denetimi: dal aracı, uvx, npx var mı; yoksa Türkçe kurulum adımı, kurmaz sorar]]~~
-  - -- [[Başlangıç hattı 5 — Fikirden soy ağacına kadar planı sırayla sorarak kurmak#^mot-bas-37|37 Güvenlik kaydı]] · sıra 1
-    - ~~[[Başlangıç hattı 7 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-37a|37a Sorun türü guvenlik + ciddiyet (kritik, yüksek, orta, düşük); kritik engel + P0, öteki kayıt]]~~
-    - ~~[[Başlangıç hattı 7 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-37b|37b yh guvenlik liste: açık, düzeldi, doğrulandı]]~~
-    - ▶ **[[Başlangıç hattı 7 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-37c|37c Kos işçi paketi ve skill kuralı: yolda görülen açık kaydedilir]]** · sıra 1
+  - ~~[[Başlangıç hattı 5 — Fikirden soy ağacına kadar planı sırayla sorarak kurmak#^mot-bas-37|37 Güvenlik kaydı]]~~
 - ~~[[Başlangıç hattı 6 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak|Başlangıç hattı (6. parça)]]~~
 - -- **[[Başlangıç hattı 7 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak|Başlangıç hattı (7. parça)]]**
-  - ★ [[Başlangıç hattı 7 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-38|38 Kurulumda tarama]] · sıra 2
-    - ★ [[Başlangıç hattı 7 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-38a|38a Hat guvenlik aşaması (şablonda aşama, testten sonra) + yh guvenlik tara]] · sıra 2
-    - ★ [[Başlangıç hattı 7 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-38b|38b gitleaks / osv-scanner kuruluysa çalışır, çıktı bulguya döner; kurulum kişiye]] · sıra 3
-    - ★ [[Başlangıç hattı 7 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-38c|38c Yarım proje zincirine tarama adımı]] · sıra 4
-  - ★ [[Başlangıç hattı 7 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-39|39 Sonda genel denetim]] · sıra 5
-    - ★ [[Başlangıç hattı 7 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-39a|39a Son evre maddesi şablondan; kapsam sorusu her zaman kişiye (kayıtlı açıklar + tam denetim, yalnız kayıtlılar, atla)]] · sıra 5
-    - ★ [[Başlangıç hattı 7 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-39b|39b Skill kurulu mu bak; değilse kurulum onayı (proje ya da global)]] · sıra 6
-    - ★ [[Başlangıç hattı 7 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-39c|39c yh guvenlik paket: kayıtlı açıklar + kapsam + repo dışı çıktı dizini istemi, yalnız kişinin kendi kodu]] · sıra 7
-    - ★ [[Başlangıç hattı 7 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-39d|39d yh guvenlik al: findings.json eşle, yeni sorun aç, kanıtla kapat; örnek findings.json ile testler]] · sıra 8
-  - -- [[Başlangıç hattı 7 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-40|40 Faktör planı çatısı]] · sıra 9
-    - ★ [[Başlangıç hattı 7 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-40a|40a Şablonda faktör tablosu (mimari, teknoloji, backend, uiux) + bölüm başlıkları]] · sıra 9
-    - ★ [[Başlangıç hattı 7 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-40b|40b yh hat planlar komutları: planlar klasöründe dosya, tek tur onay, imza]] · sıra 10
+  - ★ [[Başlangıç hattı 7 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-38|38 Kurulumda tarama]] · sıra 1
+    - ▶ **[[Başlangıç hattı 7 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-38a|38a Hat guvenlik aşaması (şablonda aşama, testten sonra) + yh guvenlik tara]]** · sıra 1
+    - ★ [[Başlangıç hattı 7 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-38b|38b gitleaks / osv-scanner kuruluysa çalışır, çıktı bulguya döner; kurulum kişiye]] · sıra 2
+    - ★ [[Başlangıç hattı 7 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-38c|38c Yarım proje zincirine tarama adımı]] · sıra 3
+  - ★ [[Başlangıç hattı 7 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-39|39 Sonda genel denetim]] · sıra 4
+    - ★ [[Başlangıç hattı 7 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-39a|39a Son evre maddesi şablondan; kapsam sorusu her zaman kişiye (kayıtlı açıklar + tam denetim, yalnız kayıtlılar, atla)]] · sıra 4
+    - ★ [[Başlangıç hattı 7 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-39b|39b Skill kurulu mu bak; değilse kurulum onayı (proje ya da global)]] · sıra 5
+    - ★ [[Başlangıç hattı 7 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-39c|39c yh guvenlik paket: kayıtlı açıklar + kapsam + repo dışı çıktı dizini istemi, yalnız kişinin kendi kodu]] · sıra 6
+    - ★ [[Başlangıç hattı 7 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-39d|39d yh guvenlik al: findings.json eşle, yeni sorun aç, kanıtla kapat; örnek findings.json ile testler]] · sıra 7
+  - -- [[Başlangıç hattı 7 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-40|40 Faktör planı çatısı]] · sıra 8
+    - ★ [[Başlangıç hattı 7 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-40a|40a Şablonda faktör tablosu (mimari, teknoloji, backend, uiux) + bölüm başlıkları]] · sıra 8
+    - ★ [[Başlangıç hattı 7 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-40b|40b yh hat planlar komutları: planlar klasöründe dosya, tek tur onay, imza]] · sıra 9
     - ~~[[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-40c|40c Onaylı bölüm dal maddelerine kaynak olur; yh hat maddeler bundan beslenir]]~~
 - -- **[[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak|Başlangıç hattı (8. parça)]]**
-  - ★ [[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-41|41 Yarım projede]] · sıra 11
-    - ★ [[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-41a|41a Mimari, backend ve yapı bulguları plan taslağına (var olan, öneri, değişim maliyeti)]] · sıra 11
-    - ★ [[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-41b|41b Boşluk analizine planlar aşaması]] · sıra 12
-  - ★ [[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-42|42 Testler ve belge]] · sıra 13
-    - ★ [[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-42a|42a Testler ve TASARIM bölümü]] · sıra 13
-  - ★ [[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-43|43 Üretim]] · sıra 14
-    - ★ [[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-43a|43a Yön seçimi: hat kararlar istem genişler, amaçtan 3 yön, tek soru]] · sıra 14
-    - ★ [[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-43b|43b tokens.json + theme.css + BRAND.md; OKLCH merdiveni; stdlib]] · sıra 15
-    - ★ [[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-43c|43c WCAG kontrast kapısı: metin ve arka plan çifti en az 4.5]] · sıra 16
-    - ★ [[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-43d|43d Kurulu brandkit ya da ui-ux-pro-max skill'e devir + yh doğrulaması]] · sıra 17
-  - ★ [[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-44|44 Sürekli güncelleme]] · sıra 18
-    - ★ [[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-44a|44a Sürüm + brandkit bağı: tasarım ayarında yol ve sürüm, maddelerde brandkit alanı]] · sıra 18
-    - ★ [[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-44b|44b Sürüm değişince brandkit bağlı UI maddelerine gözden geçir maddesi]] · sıra 19
-    - ★ [[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-44c|44c UI/UX faktör planına bağ; bilinen kontrast değerleriyle testler]] · sıra 20
-  - ★ [[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-45|45 Sorgu düzeltmesi: MOT-BAS-2i 'gerçek ikinci projede baştan sona dener' diyor. Kanıt ise sahte STAT]] · sıra 21
+  - ★ [[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-41|41 Yarım projede]] · sıra 10
+    - ★ [[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-41a|41a Mimari, backend ve yapı bulguları plan taslağına (var olan, öneri, değişim maliyeti)]] · sıra 10
+    - ★ [[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-41b|41b Boşluk analizine planlar aşaması]] · sıra 11
+  - ★ [[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-42|42 Testler ve belge]] · sıra 12
+    - ★ [[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-42a|42a Testler ve TASARIM bölümü]] · sıra 12
+  - ★ [[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-43|43 Üretim]] · sıra 13
+    - ★ [[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-43a|43a Yön seçimi: hat kararlar istem genişler, amaçtan 3 yön, tek soru]] · sıra 13
+    - ★ [[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-43b|43b tokens.json + theme.css + BRAND.md; OKLCH merdiveni; stdlib]] · sıra 14
+    - ★ [[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-43c|43c WCAG kontrast kapısı: metin ve arka plan çifti en az 4.5]] · sıra 15
+    - ★ [[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-43d|43d Kurulu brandkit ya da ui-ux-pro-max skill'e devir + yh doğrulaması]] · sıra 16
+  - ★ [[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-44|44 Sürekli güncelleme]] · sıra 17
+    - ★ [[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-44a|44a Sürüm + brandkit bağı: tasarım ayarında yol ve sürüm, maddelerde brandkit alanı]] · sıra 17
+    - ★ [[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-44b|44b Sürüm değişince brandkit bağlı UI maddelerine gözden geçir maddesi]] · sıra 18
+    - ★ [[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-44c|44c UI/UX faktör planına bağ; bilinen kontrast değerleriyle testler]] · sıra 19
+  - ★ [[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-45|45 Sorgu düzeltmesi: MOT-BAS-2i 'gerçek ikinci projede baştan sona dener' diyor. Kanıt ise sahte STAT]] · sıra 20
   - ~~[[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-46|46 yh yarim --hepsi: yarım hattın tüm adımlarını belgedeki sırayla tek komutla yürüt; kos bu hattı madde olarak sürer; önce gerçek bir yarım projede elle denenir]]~~
   - ~~[[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-47|47 --dugum verilmezse kök düğüm kullanılır; kurulum kök düğümü açıp ID'sini yazar]]~~
   - ~~[[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-48|48 yh-kur belgesindeki yarım hat adımları motorun gerçek zinciriyle birebir; belge ile eylem listesi eşleşmesini test denetler]]~~
@@ -94,6 +91,7 @@ flowchart TD
   - ⛔ [[Başlangıç hattı 9 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-49|49 İstek I-0005: sorun S-0042 için çözüm üret]] · sıra — · S-0043
   - ~~[[Başlangıç hattı 9 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-50|50 Dış sorun için gelen panel isteği ajana çözüm maddesi açmasın; dış engel kalkana dek bekletsin (istek.uygula dis türünü ayırsın)]]~~
   - ⛔ [[Başlangıç hattı 9 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-51|51 İstek I-0008: sorun S-0043 için çözüm üret]] · sıra — · S-0044
+  - ★ [[Başlangıç hattı 9 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-52|52 yh-isci ajan gövdesine güvenlik açığı kayıt satırı (korunan yol, elle)]] · sıra 21
 - ~~[[Beyin ve devir — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı|Beyin ve devir]]~~
 - ~~[[Beyin ve devir 2 — Sorgulama beyni, devir kartı ve dosya yeri düzeni|Beyin ve devir (2. parça)]]~~
 - ~~[[Bilgi katmanı ve görünüm — projeyi baştan sona görmek|Bilgi katmanı ve görünüm]]~~

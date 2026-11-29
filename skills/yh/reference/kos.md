@@ -169,6 +169,20 @@ biten ilk maddenin `kaydet`inden sonraki `sonraki` `DEVRET` verir (madde yarıda
 bekleyen sorular tek turda (`yh sor bekleyen_sorular`), sonra `yh devir` kartı olduğu gibi. Kişi cevaplayınca `/yh-kos` kaldığı
 yerden sürer.
 
+## İkinci ajan (`/yh-ikinci`, F-0022, MOT-KOS-41)
+
+Canlı koşu sürerken kişi seçtiği maddeyi ikinci sohbette yaptırır; koşu durmaz.
+
+- `yh ikinci KOD [--onay]`: canlı `[/]` işlere karşı denetim. RED (çıkış 1): madde yok / bitmiş, canlı işin kendisi, üstü ya da
+  altı. UYARI (çıkış 2): aynı alan, ortak dosya, bağımlılık (`dependsOn`); `--onay` olmadan başlamaz. Temiz ya da onaylıysa
+  madde bu oturumda `[/]` olur (çıkış 0); onaylı alan / dosya çakışması `basla` engeline takılmaz. `--denetle [--json]` yalnız rapor.
+- İkinci sohbet kendiliğinden iş almaz: canlı koşu sürerken ID'siz `yh basla` / `yh kos sonraki` reddedilir, bu yolu gösterir.
+- İstek kancası `/yh-ikinci …` istemini ve `[/]` işi olan oturumun (ikinci işin sahibi) istemlerini dur isteği saymaz.
+- Sürücü `sahiplik.sec` ile ikinci işi ve onunla çakışan maddeyi geçer.
+- Kokpit: metro haritada seçili maddede "Ajan başlat" önce `--denetle --json` çağırır; red / uyarı panelde, değilse terminale
+  `claude "/yh-ikinci KOD"` yazılır (uyarıda onay kutusu `--onay` ekler), kişi Enter'a basar.
+- Akış (`commands/yh-ikinci.md`): `yh ikinci` → `yh kos yurut KOD --oturum <model>` (bu sohbet ya da alt ajan) → `yh bitti KOD --kanit`.
+
 ## Alt ajan sözleşmesi
 
 Aynısı `.claude/agents/yh-isci.md` gövdesinde (ikisi birlikte değişir); gece sürücüsü `kos.SOZLESME`yi kullanır.
@@ -181,6 +195,10 @@ Aynısı `.claude/agents/yh-isci.md` gövdesinde (ikisi birlikte değişir); gec
 - Git: `git stash`, `git checkout -- …`, `git restore`, `git reset --hard`, `git clean -f` yasak (ağaç paylaşılır; kanca
   reddeder). Önceden var olan hata: `yh kos onceki-test`. Pakette `önceki iz` varsa önce doğrula, yapılmışsa yeniden yazma.
 - Yeni iş bulunursa `yh ekle <alan> "başlık" --bulundu <ID> --sade "<düz cümle>"`.
+- Güvenlik açığı (MOT-BAS-37c): yolda görülen açık, maddeyle ilgisiz olsa da, geçilmez, hemen kaydedilir:
+  `yh sorun <ID> --tur guvenlik --ciddiyet kritik|yuksek|orta|dusuk --baslik "…" --belirti "<yer: nasıl>"`. Gizli değer
+  (anahtar, parola) kayda yazılmaz. Öteki ciddiyetler yalnız kayıt, iş sürer; `kritik` maddeyi durdurur: kapatma,
+  `durum: kapanmadı` + açığın adı.
 - Okuma: fikir / alan notu cat edilmez (`yh goster`); önce `grep -n`, sonra en çok 60 satır `sed`; 300 satırdan büyük dosya bütün
   okunmaz; test çıktısı `-q | tail -20`.
 - Çıkış TEK satır: `durum: bitti | kapanmadı | soru` + gerekiyorsa en çok 100 karakter neden / engel. Kanıt `yh bitti`de,
