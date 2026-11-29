@@ -72,7 +72,7 @@ kod: MOT-HRT
   - efor:: sonnet-medium
   - dosyalar:: harita/kokpit.js,harita/harita.html
   - sade:: Okuyucuda önceki ve sonraki nota dönen Geri ve İleri düğmeleri.
-- [ ] **33** Motor komutları: commit, birleştir, push, depo aç [id:: mot-hrt-33] ^mot-hrt-33
+- [x] **33** Motor komutları: commit, birleştir, push, depo aç [id:: mot-hrt-33] ^mot-hrt-33
   - kaynak:: [[F-0026 Kokpitte Commit et, Ana dala birleştir, Push et]]
   - sade:: Kaydetme, birleştirme ve gönderme işleri yh komutu olur.
   - efor:: sonnet-medium
@@ -96,10 +96,11 @@ kod: MOT-HRT
     - sade:: Ana dal uzak depoya gönderilir; zorla gönderme hiç yapılmaz.
     - efor:: opus-high
     - kanit:: test 15/15 (tests.test_push 9 + test_kosu_dugmeleri 6); tam takım 1144 test, 2 hata HEAD'de de kırık (yh kos onceki-test: test_bekci, test_kasa_temiz); ruff temiz; mypy temiz 80 dosya; dosya: motor/yolharitasi/push.py
-  - [ ] **33e** Özel depo aç: gh ile gizli depo ve uzak bağlantı; gh yoksa Türkçe adımlar [id:: mot-hrt-33e] ^mot-hrt-33e
+  - [x] **33e** Özel depo aç: gh ile gizli depo ve uzak bağlantı; gh yoksa Türkçe adımlar [id:: mot-hrt-33e] ^mot-hrt-33e
     - kaynak:: [[F-0026 Kokpitte Commit et, Ana dala birleştir, Push et]]
     - sade:: Uzak depo yoksa tek tıkla GitHub'da gizli depo açılır.
     - efor:: opus-high
+    - kanit:: test 11/11 (tests.test_depo); tam takım 1155 test, 2 hata HEAD'de de kırık (test_bekci, test_kasa_temiz: K-0124 dosya adı); ruff temiz; mypy temiz 81 dosya; dosya: motor/yolharitasi/depo.py
 - [ ] **34** Eklenti ve kokpit düğmeleri [id:: mot-hrt-34] ^mot-hrt-34
   - kaynak:: [[F-0026 Kokpitte Commit et, Ana dala birleştir, Push et]]
   - sade:: Kokpitte dört düğme olur, her biri önce onay penceresi açar.

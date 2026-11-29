@@ -1,7 +1,7 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %84 (392 / 462 yaprak) · güncellendi 2026-11-29T16:06:40+03:00
+yol-haritasi · %85 (393 / 462 yaprak) · güncellendi 2026-11-29T16:18:33+03:00
 
 ▶ **[[Herkese açık sürüm — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-1m|YAY-HER-1m]]** Tarayıcıyla paylaşım: harita bitince Claude, Claude in Chrome ile GitHub'da yetenek reposunu açar; About, topics, README docs/YAYIN-METNI.md'den; şimdilik bekler (kişi izni 2026-11-26, başlarken son kez söylenir) · sırada
   Yayın › Herkese açık sürüm › 1 › 1m
@@ -9,7 +9,7 @@ yol-haritasi · %84 (392 / 462 yaprak) · güncellendi 2026-11-29T16:06:40+03:00
 ## Sırada
 
 1. [[Herkese açık sürüm — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-1m|YAY-HER-1m]] Tarayıcıyla paylaşım: harita bitince Claude, Claude in Chrome ile GitHub'da yetenek reposunu açar; About, topics, README docs/YAYIN-METNI.md'den; şimdilik bekler (kişi izni 2026-11-26, başlarken son kez söylenir)
-2. [[Harita 9 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-33e|MOT-HRT-33e]] Özel depo aç: gh ile gizli depo ve uzak bağlantı; gh yoksa Türkçe adımlar
+2. [[Harita 9 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-34c|MOT-HRT-34c]] Testler: geçici depo ve yerel uzak depo, eklenti komut kurucuları, kokpit
 3. [[Plan yürütücü 9 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-47|MOT-KOS-47]] yh sorunlar --ozet: tür ve sınıf dağılımı, açık kalma süresi, yanlış alarm ve dersli kapanış oranı; panelde şerit
 4. [[Harita 9 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-19b-3|MOT-HRT-19b-3]] Okuyucu Geri / İleri: gezinti geçmişi, düğmeler, uçlarda kapalı (test)
 5. [[Harita 9 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-35a|MOT-HRT-35a]] Tasarım belgesi onay ve koşu bölümleri ile koşu başvurusu notu
@@ -27,4 +27,4 @@ yol-haritasi · %84 (392 / 462 yaprak) · güncellendi 2026-11-29T16:06:40+03:00
 
 - [[S-0040 yh kos 2 deneme kapanmadı]] (engel)
 
-Biten / iptal yaprak: 398
+Biten / iptal yaprak: 399

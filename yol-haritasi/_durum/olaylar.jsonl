@@ -3736,3 +3736,13 @@
 {"zaman": "2026-11-29T15:54:59+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261129-155459", "sha": "48902228fb", "neden": "MOT-HRT-33d öncesi"}
 {"zaman": "2026-11-29T16:06:40+03:00", "olay": "bitti", "id": "mot-hrt-33d", "kanit": "test 15/15 (tests.test_push 9 + test_kosu_dugmeleri 6); tam takım 1144 test, 2 hata HEAD'de de kırık (yh kos onceki-test: test_bekci, test_kasa_temiz); ruff temiz; mypy temiz 80 dosya; dosya: motor/yolharitasi/push.py", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
 {"zaman": "2026-11-29T16:06:49+03:00", "olay": "kos_kaydet", "id": "mot-hrt-33d", "sonuc": "tamam", "ozet": "durum: bitti · Ana dal artık kokpitten uzak depoya gönderilebiliyor: kaç commit önde olduğu görünüyor, gece dalı birleşmemişse düğme kapalı, zorla gönderme hiç ", "arac": 19, "token": 755144}
+{"zaman": "2026-11-29T16:06:49+03:00", "olay": "kos_commit", "id": "mot-hrt-33d", "sha": "4accef6", "dosya": 12, "onek": "yh kos"}
+{"zaman": "2026-11-29T16:06:49+03:00", "olay": "kos_sur_tur", "id": "mot-hrt-33d", "sonuc": "TAMAM"}
+{"zaman": "2026-11-29T16:06:50+03:00", "olay": "kos_sur_bitti", "neden": "motor kodu değişti: sürücü yeni süreçte yeniden başlıyor"}
+{"zaman": "2026-11-29T16:06:50+03:00", "olay": "kos_devret", "pid": 61480, "azami": 95, "kip": "kos"}
+{"zaman": "2026-11-29T16:06:50+03:00", "olay": "kos_sur_basla", "kip": "kos"}
+{"zaman": "2026-11-29T16:06:51+03:00", "olay": "basla", "id": "mot-hrt-33e", "zorla": null, "oturum": null}
+{"zaman": "2026-11-29T16:06:51+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261129-160651", "sha": "a2c1864073", "neden": "MOT-HRT-33e öncesi"}
+{"zaman": "2026-11-29T16:18:33+03:00", "olay": "bitti", "id": "mot-hrt-33e", "kanit": "test 11/11 (tests.test_depo); tam takım 1155 test, 2 hata HEAD'de de kırık (test_bekci, test_kasa_temiz: K-0124 dosya adı); ruff temiz; mypy temiz 81 dosya; dosya: motor/yolharitasi/depo.py", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-29T16:18:33+03:00", "olay": "otomatik_bitti", "id": "mot-hrt-33"}
+{"zaman": "2026-11-29T16:18:43+03:00", "olay": "kos_kaydet", "id": "mot-hrt-33e", "sonuc": "tamam", "ozet": "- Commit yapılmadı.", "arac": 23, "token": 859466}
