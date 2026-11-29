@@ -27,3 +27,17 @@ kod: MOT-KOS
   - kaynak:: K-0155
   - sade:: Token tasarrufu sayıyla ölçülür.
   - kanit:: ölçüm: motorlu 2444 bayt ≈611 token; motorsuz grep 19630 bayt ≈4900 token, tam okuma 375621 bayt ≈94000 token; fark 8-150 kat, karar K-0071 notuna yazıldı
+  - bulunan:: 0/1
+- [x] **57** İstek I-0004: sorun S-0040 için çözüm üret [id:: mot-kos-57] ^mot-kos-57
+  - oncelik:: P0
+  - kaynak:: istek I-0004
+  - sade:: Panelden gelen sorun isteği çözülür.
+  - efor:: sonnet-medium
+  - bulundu:: mot-kos-49b
+  - kanit:: test 1309 koşuldu, yalnız önceden var olan 4 hata (bekci, webview x2, kasa_temiz; kos onceki-test listesinde); yeni test_rapor_durum_panel_ayni_satirlar geçti; ruff temiz; mypy temiz; dosya: motor/yolharitasi/haritaveri.py, tests/test_kos_sonu_ozeti.py — panel koşu sonu satırları artık kos.sonu_ozeti'nden; 49b'nin testi yazıldı
+- [ ] **58** İstek I-0007: hata MOT-KOS-56 için çözüm üret [id:: mot-kos-58] ^mot-kos-58
+  - oncelik:: P0
+  - kaynak:: istek I-0007
+  - sade:: Panelden gelen hata isteği çözülür.
+  - efor:: sonnet-medium
+  - bulundu:: mot-kos-56

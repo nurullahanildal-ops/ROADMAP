@@ -2,9 +2,9 @@
  "id": "I-0004",
  "tur": "sorun",
  "hedef": "S-0040",
- "durum": "kuyrukta",
+ "durum": "çözüldü",
  "metin": "",
  "zaman": "2026-11-29T21:47:49+03:00",
- "madde": "",
- "kanit": ""
+ "madde": "mot-kos-57",
+ "kanit": "test 1309 koşuldu, yalnız önceden var olan 4 hata (bekci, webview x2, kasa_temiz; kos onceki-test listesinde); yeni test_rapor_durum_panel_ayni_satirlar geçti; ruff temiz; mypy temiz; dosya: motor/yolharitasi/haritaveri.py, tests/test_kos_sonu_ozeti.py — panel koşu sonu satırları artık kos.sonu_ozeti'nden; 49b'nin testi yazıldı"
 }

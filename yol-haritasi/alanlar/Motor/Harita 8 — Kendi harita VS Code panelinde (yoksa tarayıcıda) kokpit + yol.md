@@ -48,6 +48,7 @@ kod: MOT-HRT
     - oneri:: Evet, panelden yürüdü
     - karar:: K-0160
     - kanit:: kişi: K-0160 Evet, panelden yürüdü (Obsidian kapalı, not okuma + kabul adımı panelden); ölçüm kurulu eklenti özeti kaynakla eşleşen dosya sayısı 1 (kaynak.json); test 9/9 test_vsix; tam takımdaki 3 hata önceden var (K-0124 dosya adı, 2000 madde zaman aşımı)
+    - bulunan:: 0/1
 - [ ] **25** Sorgu düzeltmesi: Motor MOT-HRT-15b için 'amaca bağlanmıyor' diyor. Bu yanıltıcı: soru kartı amaçt [id:: mot-hrt-25] ^mot-hrt-25
   - efor:: sonnet-medium
   - bulundu:: mot-hrt-15b

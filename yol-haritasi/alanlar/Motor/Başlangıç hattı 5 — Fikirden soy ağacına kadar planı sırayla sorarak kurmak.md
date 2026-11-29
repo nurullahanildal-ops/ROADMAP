@@ -81,6 +81,7 @@ efor: opus-high
     - onay:: kişi 2026-11-29 panelden: onay
     - sorun:: S-0042
     - bekle:: git-town kurulumu (kişi `winget install git-town.git-town` çalıştırsın; `git town --version` çıktı verince deney sürer)
+    - bulunan:: 0/1
 - [ ] **37** Güvenlik kaydı [id:: mot-bas-37] ^mot-bas-37
   - kaynak:: [[F-0030 Güvenlik baştan sona kurulumda tara, yolda kaydet]]
   - sade:: Görülen güvenlik açıkları haritaya kaydedilir, kaybolmaz.

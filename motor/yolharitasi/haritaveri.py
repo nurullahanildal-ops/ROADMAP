@@ -453,32 +453,22 @@ def kosu_dugmeleri(ayar: Ayar, c: dict[str, Any], canli: bool) -> list[dict[str,
             d("depo", "Özel depo aç", depo)]
 
 
-def kosu_sonu(h: Harita, c: dict[str, Any], olaylar: list[dict[str, Any]], kisiden: dict[str, Any]) -> dict[str, Any]:
-    """Koşu sonu özeti (MOT-KOS-49a): commit'lenmemiş değişiklik madde başına ve sahipsiz, açık sorunlar, son retler ve
-    kişiyi bekleyen sorular; her satır düz Türkçe tek cümle, `kod` doluysa tık o işin notunu açar. Yan etkisiz."""
-    satirlar: list[dict[str, Any]] = []
+def kosu_sonu(h: Harita, ozet: dict[str, Any], kisiden: dict[str, Any]) -> dict[str, Any]:
+    """Koşu sonu paneli (MOT-KOS-49a, MOT-KOS-57): önce `kos.sonu_ozeti` satırları aynen (rapor ve durum çıktısıyla aynı
+    satırlar), sonra yalnız panelin eklediği kalıcı satırlar: haritadaki açık sorunlar ve kişiyi bekleyen sorular. Her satır
+    düz Türkçe tek cümle, `kod` doluysa tık o işin notunu açar. Yan etkisiz."""
+    satirlar: list[dict[str, Any]] = [dict(s) for s in ozet.get("satirlar") or []]
 
     def ekle(tur: str, metin: str, ne: str, kod: str | None = None) -> None:
         satirlar.append({"tur": tur, "metin": metin, "ne_yapmali": ne, "kod": kod})
 
-    for kod, yollar in sorted((c.get("sahipli") or {}).items()):
-        if yollar:
-            m = h.maddeler.get(kod.lower())
-            ad = (m.deger("sade") or m.baslik) if m else kod
-            ekle("commit", f"{ad}: {len(yollar)} dosya commit'lenmemiş.", "Bakıp commit'le ya da geri al.", kod)
-    if c.get("sahipsiz"):
-        ekle("commit", f"Hiçbir işe bağlı olmayan {c['sahipsiz']} dosya commit'lenmemiş.", "Hangi işe ait olduğuna bak.")
     for _sid, sn in sorted(h.sorunlar.items()):
         if sn.durum == "acik":
             m = h.maddeler.get(sn.madde.lower()) if sn.madde else None
-            ekle("sorun", f"Açık sorun: {sn.baslik}", "Sorunu çöz ya da kapat.", m.kod if m else None)
-    for x in reversed([x for x in olaylar if x.get("olay") == "bitti_reddi"][-3:]):
-        m = h.maddeler.get(str(x.get("id") or "").lower())
-        neden = str(x.get("neden") or "")[:80]
-        ekle("ret", f"Kanıt reddedildi: {neden}", "Kanıtı düzeltip yeniden kapat.", m.kod if m else None)
+            ekle("acik_sorun", f"Açık sorun: {sn.baslik}", "Sorunu çöz ya da kapat.", m.kod if m else None)
     for q in kisiden.get("sorular") or []:
         soru = str(q.get("soru") or q.get("baslik") or "")[:80]
-        ekle("soru", f"Cevabını bekleyen soru: {soru}", "Panelde cevapla.", q.get("kod"))
+        ekle("bekleyen_soru", f"Cevabını bekleyen soru: {soru}", "Panelde cevapla.", q.get("kod"))
     return {"sayi": len(satirlar), "satirlar": satirlar, "dugmeler": []}
 
 
@@ -491,7 +481,9 @@ def pano(ayar: Ayar, h: Harita, otomatik: bool = False) -> dict[str, Any]:
     cm = _commitlenmemis(ayar, h, degisen, sahibi)
     ki = _kisiden(h, otomatik, ayar)
     su = _surucu(ayar, olaylar)
-    ks = kosu_sonu(h, cm, olaylar, ki)
+    from . import kos  # döngüsel içe aktarmayı önler
+
+    ks = kosu_sonu(h, kos.sonu_ozeti(ayar, h=h), ki)
     ks["dugmeler"] = kosu_dugmeleri(ayar, cm, bool(su.get("canli")))
     return {
         "kaldigimiz_yer": _kaldik(h, son_m, son, otomatik),

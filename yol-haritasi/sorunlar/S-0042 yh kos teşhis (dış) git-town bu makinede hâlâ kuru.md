@@ -6,6 +6,7 @@ sorun_turu: dis
 durum: acik
 tarih: 2026-11-29
 sinif: dis
+cozum: mot-bas-49
 ---
 # S-0042 yh kos teşhis (dış): git-town bu makinede hâlâ kurulu değil, o yüzden deney başlayamıyor. `git town`, `where` ve WinGet 
 

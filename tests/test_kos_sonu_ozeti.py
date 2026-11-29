@@ -63,3 +63,49 @@ class SonuOzetiTesti(KasaTesti):
             metin = kos.rapor_yaz(self.ayar, 0, "bitti")
         self.assertNotIn("## Yolda çıkanlar", metin)
         self.assertNotIn("## Commit'lenmemiş değişiklikler", metin)
+
+
+class SonuBolumleriTesti(KasaTesti):
+    def test_durum_ve_devir_ayni_satirlari_verir(self) -> None:
+        from yolharitasi import devir
+
+        with mock.patch("yolharitasi.git.commitlenmemis", return_value=["zz/q.py"]):
+            durum = kos.durum_metni(self.ayar)
+            kart = devir.kart(self.ayar, yaz=False)
+        self.assertIn("## Commit'lenmemiş değişiklikler", durum)
+        self.assertIn("Hiçbir işe bağlı olmayan 1 dosya commit'lenmemiş.", durum)
+        self.assertIn("Commit  Hiçbir işe bağlı olmayan 1 dosya commit'lenmemiş.", kart)
+
+    def test_bolum_bos_ozette_yok(self) -> None:
+        self.assertEqual(kos.sonu_bolumleri({"satirlar": []}), [])
+
+
+class UcYerAyniSatirTesti(SonuOzetiTesti):
+    """MOT-KOS-49b / MOT-KOS-57: rapor bölümleri, durum çıktısı ve panel aynı koşu sonu satırlarını gösterir."""
+
+    def test_rapor_durum_panel_ayni_satirlar(self) -> None:
+        from yolharitasi import haritaveri
+        from yolharitasi.harita import Harita
+
+        k = [
+            {"olay": "kos_sur_basla"},
+            {"olay": "sorun", "id": self.bir, "neden": "test kırık"},
+            {"olay": "bitti_reddi", "id": self.bir, "neden": "kanıt yok"},
+        ]
+        with (
+            mock.patch("yolharitasi.git.commitlenmemis", return_value=["a/x.py", "b/y.py"]),
+            mock.patch("yolharitasi.olay.oku", return_value=k),
+        ):
+            ozet = kos.sonu_ozeti(self.ayar)
+            beklenen = [ln for ln in kos.sonu_bolumleri(ozet) if ln.startswith("- ")]
+            rapor = kos.rapor_yaz(self.ayar, 0, "bitti")
+            durum = kos.durum_metni(self.ayar)
+            panel = haritaveri.pano(self.ayar, Harita.yukle(self.ayar))["kosu_sonu"]
+        self.assertEqual(len(beklenen), 4)  # 2 commit + sorun + ret
+        for ln in beklenen:
+            self.assertIn(ln, rapor)
+            self.assertIn(ln, durum)
+        ortak = panel["satirlar"][: len(ozet["satirlar"])]
+        self.assertEqual(ortak, ozet["satirlar"])
+        self.assertEqual(panel["sayi"], len(panel["satirlar"]))
+        self.assertTrue(all(s["tur"] in ("acik_sorun", "bekleyen_soru") for s in panel["satirlar"][len(ortak) :]))

@@ -3,8 +3,11 @@ tur: sorun
 id: S-0040
 madde: mot-kos-49b
 sorun_turu: engel
-durum: acik
+durum: kapali
 tarih: 2026-11-29
+cozum: mot-kos-57
+kapanis: 2026-11-29
+ders: C:\Projeler\yol-haritasi\yol-haritasi\hafiza\Tekrar eden sorun yh kos deneme kapanmadı.md
 ---
 # S-0040 yh kos: 2 deneme kapanmadı
 

@@ -55,3 +55,9 @@ kod: MOT-HRT
   - kaynak:: kişi 2026-11-29
   - sade:: Harita koşu sırasında güncel kalır, istenince tek tıkla yenilenir
   - kanit:: test_harita_yenile 6/6 + test_kos geçti (113 test); tam takım 1076, 2 hata önceden var (K-0124 dosya adı gizlilik); ruff, mypy temiz; kök neden: koşu 12:59 commit, harita.json 12:50 kalmıştı
+- [ ] **40** İstek I-0006: hata MOT-HRT-24a için çözüm üret [id:: mot-hrt-40] ^mot-hrt-40
+  - oncelik:: P0
+  - kaynak:: istek I-0006
+  - sade:: Panelden gelen hata isteği çözülür.
+  - efor:: sonnet-medium
+  - bulundu:: mot-hrt-24a
