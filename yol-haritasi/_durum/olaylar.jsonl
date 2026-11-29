@@ -3828,3 +3828,12 @@
 {"zaman": "2026-11-29T17:12:26+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261129-171226", "sha": "c2eaf48495", "neden": "MOT-BAS-31a öncesi"}
 {"zaman": "2026-11-29T17:24:19+03:00", "olay": "bitti", "id": "mot-bas-31a", "kanit": "test 9/9 (tests/test_toplama_git.py: birleşmiş, squash, cherry-pick, benzersiz dal; uzak izleyici, yalnız uzak dal, ayrık HEAD; stash izlenmeyen dahil; worktree commit'siz; commit'siz hazır/değişik/izsiz; salt okuma ref/nesne/status değişmez; kalem no kararlı, onay yeniden taramada kalır) · dosya: motor/yolharitasi/toplama_git.py · ruff temiz, mypy 83 dosya temiz · tam takım 1175 testte 2 hata (test_bekci, test_kasa_temiz: K-0124 dosya adı) önceki-test tabanında da var", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
 {"zaman": "2026-11-29T17:24:30+03:00", "olay": "kos_kaydet", "id": "mot-bas-31a", "sonuc": "tamam", "ozet": "- Commit atmadım.", "arac": 30, "token": 1571491}
+{"zaman": "2026-11-29T17:24:31+03:00", "olay": "kos_commit", "id": "mot-bas-31a", "sha": "00db6e8", "dosya": 12, "onek": "yh kos"}
+{"zaman": "2026-11-29T17:24:31+03:00", "olay": "kos_sur_tur", "id": "mot-bas-31a", "sonuc": "TAMAM"}
+{"zaman": "2026-11-29T17:24:32+03:00", "olay": "kos_sur_bitti", "neden": "motor kodu değişti: sürücü yeni süreçte yeniden başlıyor"}
+{"zaman": "2026-11-29T17:24:32+03:00", "olay": "kos_devret", "pid": 31024, "azami": 83, "kip": "kos"}
+{"zaman": "2026-11-29T17:24:32+03:00", "olay": "kos_sur_basla", "kip": "kos"}
+{"zaman": "2026-11-29T17:24:32+03:00", "olay": "basla", "id": "mot-bas-31b", "zorla": null, "oturum": null}
+{"zaman": "2026-11-29T17:24:33+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261129-172433", "sha": "8b9d007e6d", "neden": "MOT-BAS-31b öncesi"}
+{"zaman": "2026-11-29T17:34:19+03:00", "olay": "bitti", "id": "mot-bas-31b", "kanit": "test 12/12 tests/test_toplama_kopya.py; tam takım 1187 test, 2 hata önceden var (test_kasa_temiz: K-0124 adında Varez); ruff, mypy temiz; dosya: motor/yolharitasi/toplama_kopya.py", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-29T17:34:33+03:00", "olay": "kos_kaydet", "id": "mot-bas-31b", "sonuc": "tamam", "ozet": "- **Kapanış:** `yh bitti` maddeyi `[x]` yaptı.", "arac": 21, "token": 914310}
