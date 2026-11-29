@@ -4308,3 +4308,28 @@
 {"zaman": "2026-11-30T01:49:23+03:00", "olay": "istek_ekle", "id": "I-0008", "tur": "sorun", "hedef": "S-0043"}
 {"zaman": "2026-11-30T01:55:45+03:00", "olay": "bitti", "id": "mot-bas-37a", "kanit": "test 7/7 tests/test_sorun_guvenlik.py (kritik: madde [!] + çözüm P0 + bağlı + imleç çözüme, çözüm bitince madde açılır; yuksek/orta/dusuk yalnız kayıt: madde, sıra, madde sayısı değişmez; --cozum ile P1/P3 bağsız; biten maddede kritik [x] kalır; kritik açıkken başka sorun kapanınca madde [!] kalır; ciddiyetsiz/bilinmeyen/yanlış tür reddi; CLI --ciddiyet) · etkilenen 36/36 (sorun, sorun_ders_uyari, haritaveri_sorun, ayikla) · tam takım 1367 testte 4 kırmızı önceden var (test_ad_yok, test_dosya_adinda_yok, webview test_durum_* ikisi) · ruff + mypy temiz · dosya: motor/yolharitasi/islem.py, harita.py, cli.py; docs/TASARIM.md §7", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
 {"zaman": "2026-11-30T01:55:53+03:00", "olay": "kos_kaydet", "id": "mot-bas-37a", "sonuc": "tamam", "ozet": "- Commit yapılmadı.", "arac": 35, "token": 1414597}
+{"zaman": "2026-11-30T01:55:53+03:00", "olay": "kos_commit", "id": "mot-bas-37a", "sha": "6138b6f", "dosya": 13, "onek": "yh kos"}
+{"zaman": "2026-11-30T01:55:53+03:00", "olay": "kos_sur_tur", "id": "mot-bas-37a", "sonuc": "TAMAM"}
+{"zaman": "2026-11-30T01:55:54+03:00", "olay": "ekle", "id": "mot-bas-51", "ust": null, "bulundu": "mot-bas-49"}
+{"zaman": "2026-11-30T01:55:54+03:00", "olay": "istek_durum", "id": "I-0008", "durum": "yapılıyor"}
+{"zaman": "2026-11-30T01:55:54+03:00", "olay": "istek_madde", "id": "I-0008", "madde": "mot-bas-51"}
+{"zaman": "2026-11-30T01:55:54+03:00", "olay": "kos_sur_bitti", "neden": "motor kodu değişti: sürücü yeni süreçte yeniden başlıyor"}
+{"zaman": "2026-11-30T01:55:54+03:00", "olay": "kos_devret", "pid": 14464, "azami": 85, "kip": "kos"}
+{"zaman": "2026-11-30T01:55:54+03:00", "olay": "kos_sur_basla", "kip": "kos"}
+{"zaman": "2026-11-30T01:55:55+03:00", "olay": "basla", "id": "mot-bas-51", "zorla": null, "oturum": null, "cakisma_onayli": null}
+{"zaman": "2026-11-30T01:55:55+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261130-015555", "sha": "4c587ad036", "neden": "MOT-BAS-51 öncesi"}
+{"zaman": "2026-11-30T01:56:09+03:00", "olay": "kos_deneme", "id": "mot-bas-51", "ozet": "durum: kapanmadı · git-town hâlâ kurulu değil; MOT-BAS-49'daki soruya senin cevabın gerekiyor. Döngüyü durdurma işi MOT-BAS-50'de.", "arac": 3, "token": 83732}
+{"zaman": "2026-11-30T01:56:09+03:00", "olay": "kos_sur_tur", "id": "mot-bas-51", "sonuc": "TEKRAR"}
+{"zaman": "2026-11-30T01:56:11+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261130-015611", "sha": "ca0aecdc1d", "neden": "MOT-BAS-51 öncesi"}
+{"zaman": "2026-11-30T01:56:34+03:00", "olay": "kos_deneme", "id": "mot-bas-51", "ozet": "durum: kapanmadı · git-town hâlâ kurulu değil; önce kişi git-town'ı kurmalı ya da MOT-BAS-49 sorusunu cevaplamalı", "arac": 3, "token": 87965}
+{"zaman": "2026-11-30T01:56:34+03:00", "olay": "kos_sur_tur", "id": "mot-bas-51", "sonuc": "TEŞHİS"}
+{"zaman": "2026-11-30T01:56:36+03:00", "olay": "kos_teshis_paket", "id": "mot-bas-51"}
+{"zaman": "2026-11-30T01:56:36+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261130-015636", "sha": "ff029b4a6c", "neden": "MOT-BAS-51 öncesi"}
+{"zaman": "2026-11-30T01:56:58+03:00", "olay": "sorun", "sorun": "S-0044", "id": "mot-bas-51", "tur": "dis", "cozum_id": null, "neden": "yh kos teşhis (dış): Bu madde ancak git-town kurulunca kapanır. Şu an kurulu değil: `git town` ve `where` boş dönüyor. S", "sinif": "dis", "ciddiyet": null}
+{"zaman": "2026-11-30T01:56:58+03:00", "olay": "kos_teshis", "id": "mot-bas-51", "sinif": "dis", "sonuc": "dis", "ozet": "teşhis: dış · neden: Bu madde ancak git-town kurulunca kapanır. Şu an kurulu değil: `git town` ve `where` boş dönüyor. Soru zaten cevaplandı (K-0161: \"elle kuruyorum\"), ama kurulum yapılmadı. Kodla çözülecek bir şey yok, ajan da kuramaz. Aynı paneli yeniden açan döngüyü durdurma işi MOT-BAS-50'de · ", "sorun": "S-0044", "arac": 3, "token": 83693}
+{"zaman": "2026-11-30T01:56:58+03:00", "olay": "kos_sur_tur", "id": "mot-bas-51", "sonuc": "TEŞHİS"}
+{"zaman": "2026-11-30T01:57:00+03:00", "olay": "basla", "id": "mot-bas-50", "zorla": null, "oturum": null, "cakisma_onayli": null}
+{"zaman": "2026-11-30T01:57:00+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261130-015700", "sha": "38475ba80b", "neden": "MOT-BAS-50 öncesi"}
+{"zaman": "2026-11-30T02:12:19+03:00", "olay": "bitti_reddi", "id": "mot-bas-50", "neden": "testler geçmemiş: 1364/1368"}
+{"zaman": "2026-11-30T02:12:28+03:00", "olay": "bitti", "id": "mot-bas-50", "kanit": "test 22/22 (test_istek + test_istek_uctan_uca; yeni test_dis_sorun_istegi_madde_acmaz_engel_kalkana_dek_bekler); tam koşuda 4 hata önceden var, yh kos onceki-test HEAD'de de aynı (test_bekci, test_harita_webview iki, test_kasa_temiz); ruff temiz, mypy temiz; dosya: motor/yolharitasi/istek.py", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-30T02:12:33+03:00", "olay": "kos_kaydet", "id": "mot-bas-50", "sonuc": "tamam", "ozet": "durum: bitti · Kurulum gibi kişinin yapması gereken dış engellerde ajan artık boşuna çözüm işi açmıyor; engel kalkınca istek kendiliğinden kapanıyor.", "arac": 18, "token": 509589}

@@ -6,6 +6,7 @@ sorun_turu: dis
 durum: acik
 tarih: 2026-11-29
 sinif: dis
+cozum: mot-bas-51
 ---
 # S-0043 yh kos teşhis (dış): git-town hâlâ kurulu değil (git town, where ve winget listesi boş); kişi elle kuracağını söyledi (K
 

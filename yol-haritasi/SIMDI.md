@@ -1,7 +1,7 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %93 (441 / 474 yaprak) · güncellendi 2026-11-30T01:55:45+03:00
+yol-haritasi · %93 (442 / 475 yaprak) · güncellendi 2026-11-30T02:12:28+03:00
 
 ▶ **[[Başlangıç hattı 7 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-37b|MOT-BAS-37b]]** yh guvenlik liste: açık, düzeldi, doğrulandı · sırada
   Motor › Başlangıç hattı (7. parça) › 37 › 37b
@@ -23,10 +23,12 @@ yol-haritasi · %93 (441 / 474 yaprak) · güncellendi 2026-11-30T01:55:45+03:00
 
 - [[Başlangıç hattı 5 — Fikirden soy ağacına kadar planı sırayla sorarak kurmak#^mot-bas-30a|MOT-BAS-30a]] Dal aracı geçici depoda deney: etkileşimsiz kullanım, uzak depo yokken davranış, birleştirme ve geri alma · S-0042
 - [[Başlangıç hattı 9 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-49|MOT-BAS-49]] İstek I-0005: sorun S-0042 için çözüm üret · S-0043
+- [[Başlangıç hattı 9 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-51|MOT-BAS-51]] İstek I-0008: sorun S-0043 için çözüm üret · S-0044
 
 ## Açık sorunlar
 
 - [[S-0042 yh kos teşhis (dış) git-town bu makinede hâlâ kuru]] (dis)
 - [[S-0043 yh kos teşhis (dış) git-town hâlâ kurulu değil (gi]] (dis)
+- [[S-0044 yh kos teşhis (dış) Bu madde ancak git-town kurulu]] (dis)
 
-Biten / iptal yaprak: 447
+Biten / iptal yaprak: 448

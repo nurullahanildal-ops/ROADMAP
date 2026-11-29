@@ -20,8 +20,17 @@ efor: opus-high
   - karar:: K-0161
   - sorun:: S-0043
   - bekle:: kişinin `winget install git-town.git-town` kurulumu
-  - bulunan:: 0/1
-- [ ] **50** Dış sorun için gelen panel isteği ajana çözüm maddesi açmasın; dış engel kalkana dek bekletsin (istek.uygula dis türünü ayırsın) [id:: mot-bas-50] ^mot-bas-50
+  - bulunan:: 1/2
+- [x] **50** Dış sorun için gelen panel isteği ajana çözüm maddesi açmasın; dış engel kalkana dek bekletsin (istek.uygula dis türünü ayırsın) [id:: mot-bas-50] ^mot-bas-50
   - efor:: sonnet-medium
   - sade:: Kurulum gibi kişinin yapacağı işler için ajan boşuna tekrar tekrar denemesin.
   - bulundu:: mot-bas-49
+  - kanit:: test 22/22 (test_istek + test_istek_uctan_uca; yeni test_dis_sorun_istegi_madde_acmaz_engel_kalkana_dek_bekler); tam koşuda 4 hata önceden var, yh kos onceki-test HEAD'de de aynı (test_bekci, test_harita_webview iki, test_kasa_temiz); ruff temiz, mypy temiz; dosya: motor/yolharitasi/istek.py
+- [!] **51** İstek I-0008: sorun S-0043 için çözüm üret [id:: mot-bas-51] ^mot-bas-51
+  - oncelik:: P0
+  - kaynak:: istek I-0008
+  - sade:: Panelden gelen sorun isteği çözülür.
+  - efor:: sonnet-medium
+  - bulundu:: mot-bas-49
+  - sorun:: S-0044
+  - bekle:: kişinin `winget install git-town.git-town` kurulumu

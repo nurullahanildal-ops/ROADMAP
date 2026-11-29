@@ -179,6 +179,23 @@ class IstekTesti(KasaTesti):
         self.assertEqual(sonuc.get("kapanan_sorun"), [str(sid)])
         self.assertEqual(istek.liste(self.ayar)[0].durum, "çözüldü")
 
+    def test_dis_sorun_istegi_madde_acmaz_engel_kalkana_dek_bekler(self) -> None:
+        from yolharitasi import islem
+        from yolharitasi.harita import Harita
+
+        sid = str(islem.sorun(self.ayar, "be-ses-2", "araç kurulu değil", "dis", bekle="kişi kurar")["sorun"])
+        istek.ekle(self.ayar, "sorun", sid)
+        once = set(Harita.yukle(self.ayar).maddeler)
+        self.assertEqual(istek.uygula(self.ayar), [])
+        self.assertEqual(istek.uygula(self.ayar), [])  # tekrar çağrı da madde açmaz
+        self.assertEqual(set(Harita.yukle(self.ayar).maddeler), once)
+        self.assertEqual(istek.liste(self.ayar)[0].durum, "kuyrukta")
+        islem.kapat(self.ayar, sid, "kişi kurdu")
+        self.assertEqual(istek.uygula(self.ayar), [])
+        i = istek.liste(self.ayar)[0]
+        self.assertEqual(i.durum, "çözüldü")
+        self.assertIn(sid, i.kanit)
+
     def test_cozumsuz_sorun_durum_ve_devirde_gorunur(self) -> None:
         from yolharitasi import devir, islem
         from yolharitasi.harita import Harita

@@ -127,6 +127,12 @@ def uygula(ayar: Ayar) -> list[str]:
         h = Harita.yukle(ayar)
         hedef_sorun = h.sorunlar.get(i.hedef.strip().upper())
         hedef_madde = h.maddeler.get(i.hedef.strip().lower())
+        if hedef_sorun is not None and hedef_sorun.tur == "dis":
+            # MOT-BAS-50: dış engeli (kurulum, hesap, kişinin işi) ajan çözemez; madde açılmaz, döngü olmaz.
+            # Sorun açıkken istek kuyrukta bekler; kişi engeli kaldırıp sorunu kapatınca istek çözüldü olur.
+            if hedef_sorun.durum != "acik":
+                durum_ata(ayar, i.id, "çözüldü", kanit=f"dış engel kalktı: {hedef_sorun.id} kapandı")
+            continue
         if hedef_madde is None and hedef_sorun is not None:
             hedef_madde = h.maddeler.get(hedef_sorun.madde)  # sorunun bağlı olduğu madde
         try:
