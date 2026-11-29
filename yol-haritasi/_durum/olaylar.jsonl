@@ -3664,3 +3664,9 @@
 {"zaman": "2026-11-29T14:46:07+03:00", "olay": "bitti", "id": "mot-bas-35b", "kanit": "test 3/3 tests/test_toplama_belge.py · tam takım 1094 test, 2 kırık (test_bekci, test_kasa_temiz); ikisi de HEAD'de kırık (yh kos onceki-test) · ruff temiz · mypy temiz · dosya: docs/TASARIM.md §28 + §22.4 başvuru, dosya: skills/yh/reference/topla.md, SKILL.md başvuru listesi", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
 {"zaman": "2026-11-29T14:46:08+03:00", "olay": "otomatik_bitti", "id": "mot-bas-35"}
 {"zaman": "2026-11-29T14:46:14+03:00", "olay": "kos_kaydet", "id": "mot-bas-35b", "sonuc": "tamam", "ozet": "durum: bitti · Toplamanın nasıl çalıştığını, hangi kısmının hazır, hangisinin henüz yapılmadığını tasarım belgesine ve kısa başvuru notuna yazdım.", "arac": 28, "token": 1067622}
+{"zaman": "2026-11-29T14:46:15+03:00", "olay": "kos_commit", "id": "mot-bas-35b", "sha": "eb4c5b3", "dosya": 13, "onek": "yh kos"}
+{"zaman": "2026-11-29T14:46:15+03:00", "olay": "kos_sur_tur", "id": "mot-bas-35b", "sonuc": "TAMAM"}
+{"zaman": "2026-11-29T14:46:16+03:00", "olay": "basla", "id": "mot-bas-40c", "zorla": null, "oturum": null}
+{"zaman": "2026-11-29T14:46:17+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261129-144617", "sha": "f2fc772864", "neden": "MOT-BAS-40c öncesi"}
+{"zaman": "2026-11-29T14:57:39+03:00", "olay": "bitti", "id": "mot-bas-40c", "kanit": "test 4/4 tests/test_faktor.py · tüm test 1098: 1096 geçti, 2 önceki hata (K-0124 dosya adında yasak sözcük, f944ed2) · ruff temiz · mypy temiz · dosya: motor/yolharitasi/faktor.py", "tur": ["commit", "dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-29T14:57:46+03:00", "olay": "kos_kaydet", "id": "mot-bas-40c", "sonuc": "tamam", "ozet": "durum: bitti · Onaylı plan bölümleri artık işlere kendiliğinden bağlanıyor; bir işe başlarken planın tamamı değil, yalnız o işle ilgili bölüm okunuyor.", "arac": 36, "token": 220046}

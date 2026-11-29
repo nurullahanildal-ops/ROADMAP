@@ -6,11 +6,12 @@ efor: opus-high
 ---
 # Başlangıç hattı (8. parça)
 
-- [ ] **40c** Onaylı bölüm dal maddelerine kaynak olur; yh hat maddeler bundan beslenir [id:: mot-bas-40c] ^mot-bas-40c
+- [x] **40c** Onaylı bölüm dal maddelerine kaynak olur; yh hat maddeler bundan beslenir [id:: mot-bas-40c] ^mot-bas-40c
   - ust:: mot-bas-40
   - kaynak:: [[F-0031 Faktör planları mimari, teknoloji, backend, UI UX düzeni ayrı plan]]
   - sade:: İş yapılırken planın yalnız ilgili bölümü okunur, boşa okuma olmaz.
   - efor:: opus-high
+  - kanit:: test 4/4 tests/test_faktor.py · tüm test 1098: 1096 geçti, 2 önceki hata (K-0124 dosya adında yasak sözcük, f944ed2) · ruff temiz · mypy temiz · dosya: motor/yolharitasi/faktor.py
 - [ ] **41** Yarım projede [id:: mot-bas-41] [dependsOn:: mot-cek-15] ^mot-bas-41
   - kaynak:: [[F-0031 Faktör planları mimari, teknoloji, backend, UI UX düzeni ayrı plan]]
   - sade:: Yarım projede var olan mimari ve kod düzeni plana yazılır.

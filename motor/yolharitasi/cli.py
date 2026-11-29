@@ -299,6 +299,10 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("--sirada", default="", help="sıradaki adım")
     k = alt.add_parser("duraklat", help="başlamış maddeyi hemen duraklat: işaret yazar, KOD yoksa canlı madde (MOT-HRT-37a)")
     k.add_argument("id", nargs="?", default="")
+    k = alt.add_parser("toplama", help="toplama kalemine kişi kararı: onay | ret KALEM [--soz] (MOT-BAS-35a)")
+    k.add_argument("karar", choices=["onay", "ret"])
+    k.add_argument("kalem")
+    k.add_argument("--soz", default="", help="kişinin sözü")
     k = alt.add_parser("evre", help="son evre kapısını kişi açar ya da kapatır: ac | kapat [EVRE] (MOT-CEK-14c)")
     k.add_argument("eylem", choices=["ac", "kapat"])
     k.add_argument("evre", nargs="?", default="son")
@@ -519,6 +523,11 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
         from . import evre
 
         print(evre.degistir(ayar, a.eylem, a.evre))
+    elif a.komut == "toplama":
+        from . import toplama
+
+        print(toplama.karar_yaz(ayar, a.kalem, a.karar, a.soz))
+        _istek_panel_yenile(ayar, a)
     elif a.komut in ("duraklat", "devam"):
         from . import duraklat
 
@@ -684,6 +693,7 @@ def kaynak_bolumu(ayar: Ayar, kimlik: str) -> str:
     """`kaynak:: [[belge#bölüm]]` → yalnız o bölümün satırları (≤ 4 KB)."""
     import re
 
+    from . import faktor
     from .katman import belge_dizini
 
     m = Harita.yukle(ayar).madde(kimlik)
@@ -694,6 +704,16 @@ def kaynak_bolumu(ayar: Ayar, kimlik: str) -> str:
             ad, _, bolum = bag.split("|")[0].partition("#")
             belge = next((g for g in dizin if Path(g).stem == ad), None)
             if belge is None:
+                fb, fd = faktor.bul(ayar, ad, bolum)  # MOT-BAS-40c: faktör planının yalnız o bölümü
+                if fd != "yok":
+                    if fb is None:
+                        parcalar.append(f"[{bag}] planda bölüm yok (yh kaynak bölüm adıyla eşler)")
+                        continue
+                    uyari = "" if fd == "onayli" else f" · plan onaysız ({fd}): karar değil, taslak"
+                    yer = faktor.plan_yolu(ayar, fb.faktor).relative_to(ayar.kok).as_posix()
+                    satirlar = faktor.plan_yolu(ayar, fb.faktor).read_text(encoding="utf-8").split("\n")
+                    parcalar.append(f"--- {yer}:{fb.bas}-{fb.son}{uyari}\n" + "\n".join(satirlar[fb.bas - 1 : fb.son]))
+                    continue
                 parcalar.append(f"[{bag}] belge dizininde yok")
                 continue
             satirlar = (ayar.kok / belge).read_text(encoding="utf-8").split("\n")
