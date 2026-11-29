@@ -101,7 +101,7 @@ kod: MOT-HRT
     - sade:: Uzak depo yoksa tek tıkla GitHub'da gizli depo açılır.
     - efor:: opus-high
     - kanit:: test 11/11 (tests.test_depo); tam takım 1155 test, 2 hata HEAD'de de kırık (test_bekci, test_kasa_temiz: K-0124 dosya adı); ruff temiz; mypy temiz 81 dosya; dosya: motor/yolharitasi/depo.py
-- [ ] **34** Eklenti ve kokpit düğmeleri [id:: mot-hrt-34] ^mot-hrt-34
+- [x] **34** Eklenti ve kokpit düğmeleri [id:: mot-hrt-34] ^mot-hrt-34
   - kaynak:: [[F-0026 Kokpitte Commit et, Ana dala birleştir, Push et]]
   - sade:: Kokpitte dört düğme olur, her biri önce onay penceresi açar.
   - efor:: sonnet-medium
@@ -115,11 +115,12 @@ kod: MOT-HRT
     - sade:: Düğmeye basınca ne olacağı sorulur, onaysız hiçbir şey yapılmaz.
     - efor:: opus-high
     - kanit:: test 8/8 yeni test_harita_kosislem (beyaz liste, öneri->onay penceresi->uygula, vazgeçte yazma yok, öneri hatasında pencere yok, sürücü canlıyken ret); tam takım 1120 koşuldu, 2 hata önceden var (test_bekci, test_kasa_temiz); ruff + mypy temiz; dosya: eklenti/yh-harita/extension.js, harita/harita.html, tests/test_harita_kosislem.py; not: commit/push/depo motor komutları 33a/b/d/e'de, onlarsız öneri hatası gösterilir
-  - [ ] **34c** Testler: geçici depo ve yerel uzak depo, eklenti komut kurucuları, kokpit [id:: mot-hrt-34c] [dependsOn:: mot-hrt-33a, mot-hrt-33b, mot-hrt-33d, mot-hrt-33e, mot-hrt-39] ^mot-hrt-34c
+  - [x] **34c** Testler: geçici depo ve yerel uzak depo, eklenti komut kurucuları, kokpit [id:: mot-hrt-34c] [dependsOn:: mot-hrt-33a, mot-hrt-33b, mot-hrt-33d, mot-hrt-33e, mot-hrt-39] ^mot-hrt-34c
     - kaynak:: [[F-0026 Kokpitte Commit et, Ana dala birleştir, Push et]]
     - sade:: Dört işlem geçici depoda uçtan uca denenir.
     - efor:: sonnet-medium
     - sorun:: S-0041
+    - kanit:: commit a331a78 · test 51/51 (test_gonder_uctan_uca: geçici depo + yerel çıplak uzak depoda commit/birleştir/özel depo/push; test_harita_kosislem eklenti kurucuları; test_kosu_dugmeleri kokpit; test_push, test_depo, test_gonder) · ruff temiz, mypy 81 dosya temiz · tam takım 1157 testte 2 hata (test_bekci, test_kasa_temiz: K-0124 dosya adı) önceki-test tabanında da var
 - [ ] **35** Belge: kişi düğmesi kişinin onayıdır [id:: mot-hrt-35] ^mot-hrt-35
   - kaynak:: [[F-0026 Kokpitte Commit et, Ana dala birleştir, Push et]]
   - sade:: Düğmenin kişi onayı sayıldığı belgelere yazılır.
