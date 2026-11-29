@@ -1,7 +1,7 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %82 (377 / 459 yaprak) · güncellendi 2026-11-29T10:58:55+03:00
+yol-haritasi · %81 (377 / 460 yaprak) · güncellendi 2026-11-29T12:34:34+03:00
 
 ▶ **[[Plan yürütücü 8 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-49b|MOT-KOS-49b]]** Testler: rapor bölümleri, durum çıktısı, panel aynı satırları gösterir · yapılıyor
   Motor › Plan yürütücü (8. parça) › 49 › 49b

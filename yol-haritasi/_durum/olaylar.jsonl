@@ -3581,3 +3581,12 @@
 {"zaman": "2026-11-29T10:58:55+03:00", "olay": "yeniden_kucuk", "id": "yay-her-1n-3", "islem": "ayarla:onay", "deger": "kişi 2026-11-29: Evet, yap: yh gizlilik 0 bulgu (panelden, 2026-11-29) (K-0149)", "neden": "kapı cevabı K-0149"}
 {"zaman": "2026-11-29T10:58:55+03:00", "olay": "kapi_onay", "id": "yay-her-1n-3", "karar": "K-0149"}
 {"zaman": "2026-11-29T11:59:52+03:00", "olay": "git_red", "komut": "git restore --staged --worktree -- \"yol-haritasi/kararlar/K-0124 Yazar adı Varez olarak yazıldı.md\" && git add -A && git ls-files --eol -c -m 2>/dev/null | grep -c \"w/crlf\"; git diff --cached --name-o", "surucu": false}
+{"zaman": "2026-11-29T12:07:18+03:00", "olay": "kos_devret", "pid": 45752, "azami": 100, "kip": "kos"}
+{"zaman": "2026-11-29T12:07:18+03:00", "olay": "kos_sur_basla", "kip": "kos"}
+{"zaman": "2026-11-29T12:07:18+03:00", "olay": "kos_sur_bitti", "neden": "DUR MOT-KOS-49b: bekliyor: MOT-KOS-48a"}
+{"zaman": "2026-11-29T12:26:37+03:00", "olay": "kos_devret", "pid": 58276, "azami": 100, "kip": "kos"}
+{"zaman": "2026-11-29T12:26:37+03:00", "olay": "kos_sur_basla", "kip": "kos"}
+{"zaman": "2026-11-29T12:26:38+03:00", "olay": "kos_sur_bitti", "neden": "DUR MOT-KOS-49b: bekliyor: MOT-KOS-48a"}
+{"zaman": "2026-11-29T12:31:26+03:00", "olay": "git_red", "komut": "git stash push motor/yolharitasi/kos.py -q; $env:PYTHONPATH=\"motor\"; py -3.12 -m unittest tests.test_kos.KosTesti.test_bagimliligi_acik_yarim_madde_geri_birakilir 2>&1 | Select-String \"FAIL|OK|Error\" ", "surucu": false}
+{"zaman": "2026-11-29T12:34:34+03:00", "olay": "ekle", "id": "mot-kos-53", "ust": null, "bulundu": "MOT-KOS-49b"}
+{"zaman": "2026-11-29T12:34:39+03:00", "olay": "bitti", "id": "mot-kos-53", "kanit": "test: test_kos 90/90; tam takım 1068, 2 kırık önceden var (K-0124 dosya adında kişi adı: test_bekci, test_kasa_temiz); yeni test düzeltmesiz DUR verir; ruff + mypy temiz; commit yok", "tur": ["test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}

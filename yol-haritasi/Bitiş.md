@@ -25,6 +25,7 @@ gantt
   Plan yürütücü (8. parça) :a8, 2026-11-29, 1d
   Başlangıç hattı (6. parça) :a9, after a7 a8, 1d
   Plan yürütücü (9. parça) :a10, 2026-11-29, 1d
-  Sorgu :a11, 2026-11-29, 1d
-  Eklenti ve kurulum (2. parça) :a12, 2026-11-29, 1d
+  Plan yürütücü (10. parça) :a11, 2026-11-29, 1d
+  Sorgu :a12, 2026-11-29, 1d
+  Eklenti ve kurulum (2. parça) :a13, 2026-11-29, 1d
 ```
