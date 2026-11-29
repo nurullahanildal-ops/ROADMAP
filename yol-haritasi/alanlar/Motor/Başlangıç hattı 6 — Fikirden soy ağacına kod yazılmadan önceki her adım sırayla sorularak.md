@@ -36,7 +36,7 @@ efor: opus-high
     - sade:: Projede çoğalmış aynı kod parçaları bulunur.
     - efor:: sonnet-medium
     - kanit:: test 13/13 tests/test_toplama_kopyakod.py; tam takım 1212 test, 2 hata önceden var (test_kasa_temiz, test_bekci: K-0124 adında Varez); ruff, mypy temiz; dosya: motor/yolharitasi/toplama_kopyakod.py
-- [ ] **32** Kayıpsızlık güvencesi [id:: mot-bas-32] ^mot-bas-32
+- [x] **32** Kayıpsızlık güvencesi [id:: mot-bas-32] ^mot-bas-32
   - kaynak:: [[F-0027 Dağınık projeyi kayıpsız toplama dal, dağılmış kod, ölü kod]]
   - sade:: Hiçbir şey silinmeden önce geri getirilebilir yedeği alınır.
   - efor:: sonnet-medium
@@ -50,10 +50,11 @@ efor: opus-high
     - sade:: Toplamadan sonra kayıp olmadığı denetlenir.
     - efor:: opus-high
     - kanit:: test 5/5 tests/test_toplama_dogrula.py (toplamadan sonra kayıp 0; etiket silinip nesne budanınca dur + bundle'dan geri yolu gerçekten getirir; kaymış/silinmiş etiket dur; okuma kipi yazmaz) · dosya: motor/yolharitasi/toplama_dogrula.py · CLI yh toplama-dogrula kayıpta çıkış 1 · tam paket 1222/1224, kalan 2 hata (test_bekci, test_kasa_temiz: K-0124 dosya adı) HEAD'de de var (yh kos onceki-test) · ruff, mypy temiz
-  - [ ] **32c** Topla geri: etiketten dönüş, dal aracının geri alması varsa o [id:: mot-bas-32c] ^mot-bas-32c
+  - [x] **32c** Topla geri: etiketten dönüş, dal aracının geri alması varsa o [id:: mot-bas-32c] ^mot-bas-32c
     - kaynak:: [[F-0027 Dağınık projeyi kayıpsız toplama dal, dağılmış kod, ölü kod]]
     - sade:: İstenirse tek komutla eski hâle dönülür.
     - efor:: opus-high
+    - kanit:: test 6/6 tests/test_toplama_geri.py (toplama sonrası tek komutla dallar, stash sırası, HEAD, index, commit'siz iş eski hâle; ikinci çağrı değişiklik yapmaz; dene yazmaz; bundle'dan getirir; ezecekse atlar, çıkış 1; git-town yoksa kurulum); dosya: motor/yolharitasi/toplama_geri.py; tüm takım 1230 test, 2 hata önceden kırık HEAD (test_bekci, test_kasa_temiz: K-0124 dosya adı); ruff + mypy temiz
 - [ ] **33** Öneri ve tek soru [id:: mot-bas-33] ^mot-bas-33
   - kaynak:: [[F-0027 Dağınık projeyi kayıpsız toplama dal, dağılmış kod, ölü kod]]
   - sade:: Her bulgu için ne yapılacağı önerilir, kişiye tek seferde sorulur.
