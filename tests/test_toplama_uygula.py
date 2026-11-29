@@ -14,7 +14,7 @@ from pathlib import Path
 from unittest import mock
 
 from tests.ornek import KasaTesti
-from yolharitasi import cli, toplama, toplama_git, toplama_kopya, toplama_oneri, toplama_uygula
+from yolharitasi import cli, toplama, toplama_git, toplama_kopya, toplama_olu, toplama_olusil, toplama_oneri, toplama_uygula
 from yolharitasi.hata import YhHata
 
 PY = sys.executable.replace("\\", "/")
@@ -262,6 +262,102 @@ class UygulaTesti(KasaTesti):
         with contextlib.redirect_stderr(err):
             rc = cli.main(["--kok", str(self.kok), "toplama-uygula", "--dugum", "be-ses-2"])
         self.assertEqual(rc, 2)
+
+    def olu_onayla(self, bulgular: list[dict]) -> str:
+        """Ölü kod envanteri (sahte araç çıktısı) + öneri; yalnız ölü kod kalemi onaylanır. Kalem no döner."""
+        toplama_olu.yaz(self.ayar, {"bulgular": bulgular, "araclar": []}, "t")
+        toplama_oneri.oner(self.ayar)
+        kid = next(k["id"] for k in toplama.panel(self.ayar)["kalemler"] if k["tur"] == "olu_kod")
+        toplama.karar_yaz(self.ayar, kid, "onay")
+        return str(kid)
+
+    def test_olu_kod_tek_commit_mesajda_geri_yolu_revert_geri_getirir(self) -> None:
+        """MOT-BAS-34b: dosya başına tek commit; silinebilen gider, değişken kişide kalır; mesajdaki yolla geri alınır."""
+        ozgun = (
+            "import os, sys\nimport json\n\nX = 1\n\n\n@staticmethod\ndef eski():\n    return 1\n\n\n"
+            "def kullan():\n    return sys.argv\n"
+        )
+        self.yaz("src/b.py", ozgun)
+        self.g("add", "src/b.py")
+        self.g("commit", "-q", "-m", "b")
+        once = self.g("rev-parse", "HEAD")
+        b = {"dosya": "src/b.py", "guven": 90, "arac": "vulture"}
+        kid = self.olu_onayla([
+            b | {"satir": 1, "tur": "kullanılmayan içe aktarma", "ad": "os"},
+            b | {"satir": 2, "tur": "kullanılmayan içe aktarma", "ad": "json"},
+            b | {"satir": 4, "tur": "kullanılmayan değişken", "ad": "X"},
+            b | {"satir": 8, "tur": "kullanılmayan işlev", "ad": "eski"},
+        ])
+        self.assertEqual([s["kalem"] for s in toplama_uygula.plan(self.ayar) if s["durum"] == "sirada"], [kid])
+        sonuc = toplama_uygula.uygula(self.ayar, onay=True, dugum="be-ses-2")
+        a = self.adim(sonuc, kid)
+        self.assertEqual((a["durum"], a["test"]), ("yapildi", "yesil"), a["neden"])
+        self.assertEqual(self.g("rev-list", "--count", f"{once}..HEAD"), "1", "grup başına tek commit")
+        govde = (self.kok / "src" / "b.py").read_text(encoding="utf-8")
+        self.assertEqual(govde, "import sys\n\nX = 1\n\n\n\n\ndef kullan():\n    return sys.argv\n")
+        mesaj = self.g("log", "-1", "--format=%B")
+        self.assertIn(f"yh-olu: {kid}", mesaj)
+        self.assertIn("git revert", mesaj)
+        self.assertIn("kullanılmayan değişken X", mesaj, "dokunulmayan bulgu mesajda")
+        sha = self.g("rev-parse", "HEAD")
+        self.assertEqual(a["geri_yolu"], f"git revert {sha}")
+        self.assertEqual(self.g("log", "-1", "--format=%H", f"--grep=yh-olu: {kid}"), sha, "mesajdaki iz commit'i bulur")
+        self.g("revert", "--no-edit", sha)
+        self.assertEqual((self.kok / "src" / "b.py").read_text(encoding="utf-8"), ozgun)
+
+    def test_olu_kod_kirmizida_commit_geri_alinir(self) -> None:
+        self.yaz("eski.js", "module.exports = 1\n")
+        self.yaz("zorunlu.txt", "eski.js\n")
+        self.g("add", "eski.js", "zorunlu.txt")
+        self.g("commit", "-q", "-m", "js")
+        once = self.g("rev-parse", "HEAD")
+        kid = self.olu_onayla(
+            [{"dosya": "eski.js", "satir": 0, "tur": "kullanılmayan dosya", "ad": "eski.js", "guven": 100, "arac": "knip"}]
+        )
+        sonuc = toplama_uygula.uygula(self.ayar, onay=True, dugum="be-ses-2")
+        a = self.adim(sonuc, kid)
+        self.assertEqual(a["durum"], "geri_alindi")
+        self.assertEqual(sonuc["durdu"], "")
+        self.assertEqual(self.g("rev-parse", "HEAD"), once, "kırmızıda commit kalmaz")
+        self.assertTrue((self.kok / "eski.js").is_file())
+        self.assertEqual(len(self.sorunlar()), 1)
+
+    def test_olu_kod_silinemeyen_atlanir(self) -> None:
+        self.yaz("src/c.py", "X = 1\n")
+        self.g("add", "src/c.py")
+        self.g("commit", "-q", "-m", "c")
+        once = self.g("rev-parse", "HEAD")
+        kid = self.olu_onayla(
+            [{"dosya": "src/c.py", "satir": 1, "tur": "kullanılmayan değişken", "ad": "X", "guven": 60, "arac": "vulture"}]
+        )
+        a = self.adim(toplama_uygula.uygula(self.ayar, onay=True, dugum="be-ses-2"), kid)
+        self.assertEqual(a["durum"], "atlandi")
+        self.assertIn("kişiye", a["neden"])
+        self.assertEqual(self.g("rev-parse", "HEAD"), once)
+
+
+class PySilTesti(unittest.TestCase):
+    def test_yontem_dekorator_kismi_ice_aktarma(self) -> None:
+        k = (
+            "from a import b, c as d\n\n\nclass K:\n    @property\n    def x(self):\n        return 1\n\n"
+            "    def y(self):\n        return d\n"
+        )
+        y = [
+            {"satir": 1, "tur": "kullanılmayan içe aktarma", "ad": "b"},
+            {"satir": 6, "tur": "kullanılmayan özellik", "ad": "x"},
+            {"satir": 6, "tur": "kullanılmayan yöntem", "ad": "x"},
+        ]
+        metin, silinen, kalan = toplama_olusil.py_sil(k, y)
+        self.assertEqual(metin, "from a import c as d\n\n\nclass K:\n\n    def y(self):\n        return d\n")
+        self.assertEqual(len(silinen), 2)
+        self.assertEqual(kalan, ["kullanılmayan özellik x"])
+
+    def test_ic_ice_tanim_ve_bozuk_kaynak(self) -> None:
+        k = "class K:\n    def m(self):\n        pass\n\n\nZ = 2\n"
+        y = [{"satir": 1, "tur": "kullanılmayan sınıf", "ad": "K"}, {"satir": 2, "tur": "kullanılmayan yöntem", "ad": "m"}]
+        self.assertEqual(toplama_olusil.py_sil(k, y)[0], "\n\nZ = 2\n")
+        self.assertEqual(toplama_olusil.py_sil("def (:\n", y)[1], [])
+
 
 
 if __name__ == "__main__":

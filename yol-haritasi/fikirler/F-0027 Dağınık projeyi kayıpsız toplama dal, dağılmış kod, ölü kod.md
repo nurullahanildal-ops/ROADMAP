@@ -8,7 +8,7 @@ boyut: XL
 merdiven: 3
 dogrulandi: evet
 maddeler: mot-bas-30, mot-bas-30a, mot-bas-30b, mot-bas-31, mot-bas-31a, mot-bas-31b, mot-bas-31c, mot-bas-31d, mot-bas-32, mot-bas-32a, mot-bas-32b, mot-bas-32c, mot-bas-33, mot-bas-33a, mot-bas-34, mot-bas-34a, mot-bas-34b, mot-bas-35, mot-bas-35a, mot-bas-35b, mot-bas-36, mot-bas-36a, mot-bas-36b, mot-bas-36c, mot-bas-36d
-ilerleme: 16/25
+ilerleme: 18/25
 ---
 # F-0027 Dağınık projeyi kayıpsız toplama: dal, dağılmış kod, ölü kod
 

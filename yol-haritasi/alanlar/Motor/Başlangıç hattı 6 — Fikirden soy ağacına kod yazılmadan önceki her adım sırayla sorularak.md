@@ -64,7 +64,7 @@ efor: opus-high
     - sade:: Dal birleşir, taşınır ya da arşivlenir; ölü kod iş olarak haritaya düşer.
     - efor:: sonnet-medium
     - kanit:: test 9/9 tests/test_toplama_oneri.py; ruff temiz; mypy temiz; motor/yolharitasi/toplama_oneri.py; komut yh toplama-oneri [--madde ALAN]; tam takımda yalnız önceden var 2 hata (K-0124 dosya adı: test_bekci, test_kasa_temiz)
-- [ ] **34** Uygula [id:: mot-bas-34] [dependsOn:: mot-hrt-33c] ^mot-bas-34
+- [x] **34** Uygula [id:: mot-bas-34] [dependsOn:: mot-hrt-33c] ^mot-bas-34
   - kaynak:: [[F-0027 Dağınık projeyi kayıpsız toplama dal, dağılmış kod, ölü kod]]
   - sade:: Onaylanan toplama adım adım yapılır, her adımdan sonra testler koşar.
   - efor:: sonnet-medium
@@ -73,10 +73,11 @@ efor: opus-high
     - sade:: Bir adım testi bozarsa o adım geri alınır ve sorun kaydedilir.
     - efor:: opus-high
     - kanit:: test 8/8 tests/test_toplama_uygula.py (dağınık depo: commit'siz iş dala, stash izlenmeyen dahil dala, dal birleşir yeşil, testi kıran birleştirme geri + sorun, birleşmiş dal silinir, yedek klasör dosyası özgün yere + klasör arşive; commit'siz taşıma kırmızıda index ve izlenmeyen eski hâl; yedek klasör kırmızıda geri; çatışma iptal + sorun; dene/onay/düğüm kapısı; ikinci koşu yinelemez); tam takım 1247 test, 2 hata önceden var (test_bekci, test_kasa_temiz: K-0124 dosya adı); ruff temiz; mypy 91 dosya temiz; dosya: motor/yolharitasi/toplama_uygula.py; komut yh toplama-uygula
-  - [ ] **34b** Ölü kod silme grup başına tek commit, mesajda geri alma yolu; testler yeşilse [id:: mot-bas-34b] ^mot-bas-34b
+  - [x] **34b** Ölü kod silme grup başına tek commit, mesajda geri alma yolu; testler yeşilse [id:: mot-bas-34b] ^mot-bas-34b
     - kaynak:: [[F-0027 Dağınık projeyi kayıpsız toplama dal, dağılmış kod, ölü kod]]
     - sade:: Ölü kod silinir ama her silme tek komutla geri alınabilir.
     - efor:: sonnet-medium
+    - kanit:: test 13/13 tests.test_toplama_uygula (ölü kod: tek commit, mesajda yh-olu izi + git revert, kırmızıda reset --keep, silinemeyen atlanır); dosya: motor/yolharitasi/toplama_olusil.py; ruff + mypy temiz; tam takım 1338 testte 4 hata, aynısı HEAD'de var (yh kos onceki-test)
 - [x] **35** Görünüm ve belge [id:: mot-bas-35] ^mot-bas-35
   - kaynak:: [[F-0027 Dağınık projeyi kayıpsız toplama dal, dağılmış kod, ölü kod]]
   - sade:: Kokpitte toplama paneli ve tasarım belgesinde yeni bölüm olur.

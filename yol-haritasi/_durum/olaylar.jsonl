@@ -4254,3 +4254,13 @@
 {"zaman": "2026-11-30T00:34:42+03:00", "olay": "bitti", "id": "mot-kos-41d", "kanit": "test 13/13 tests.test_ikinci_komut + test_komut_tek_kaynak + test_readme (3 yeni: komut akışı, komut haritası, kos.md/TASARIM bölümü); tam takım 1333 testte 6 hata: 5'i önceden var (yh kos onceki-test: bekci, webview x2, kasa_temiz) + test_2000_madde yük altında süre, tek başına OK; ruff temiz; mypy 97 dosya temiz; dosya: commands/yh-ikinci.md", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
 {"zaman": "2026-11-30T00:34:42+03:00", "olay": "otomatik_bitti", "id": "mot-kos-41"}
 {"zaman": "2026-11-30T00:34:51+03:00", "olay": "kos_kaydet", "id": "mot-kos-41d", "sonuc": "tamam", "ozet": "durum: bitti · Koşu sürerken seçtiğin işi ikinci sohbette yaptıran komut yazıldı; çakışmayı önceden söyler, koşuyu durdurmaz.", "arac": 25, "token": 1068915}
+{"zaman": "2026-11-30T00:34:51+03:00", "olay": "kos_commit", "id": "mot-kos-41d", "sha": "1297d36", "dosya": 12, "onek": "yh kos"}
+{"zaman": "2026-11-30T00:34:51+03:00", "olay": "kos_sur_tur", "id": "mot-kos-41d", "sonuc": "TAMAM"}
+{"zaman": "2026-11-30T00:34:52+03:00", "olay": "kos_sur_bitti", "neden": "motor kodu değişti: sürücü yeni süreçte yeniden başlıyor"}
+{"zaman": "2026-11-30T00:34:52+03:00", "olay": "kos_devret", "pid": 13436, "azami": 91, "kip": "kos"}
+{"zaman": "2026-11-30T00:34:52+03:00", "olay": "kos_sur_basla", "kip": "kos"}
+{"zaman": "2026-11-30T00:34:53+03:00", "olay": "basla", "id": "mot-bas-34b", "zorla": null, "oturum": null, "cakisma_onayli": null}
+{"zaman": "2026-11-30T00:34:54+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261130-003453", "sha": "0ef6d213c9", "neden": "MOT-BAS-34b öncesi"}
+{"zaman": "2026-11-30T00:49:59+03:00", "olay": "bitti", "id": "mot-bas-34b", "kanit": "test 13/13 tests.test_toplama_uygula (ölü kod: tek commit, mesajda yh-olu izi + git revert, kırmızıda reset --keep, silinemeyen atlanır); dosya: motor/yolharitasi/toplama_olusil.py; ruff + mypy temiz; tam takım 1338 testte 4 hata, aynısı HEAD'de var (yh kos onceki-test)", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-30T00:49:59+03:00", "olay": "otomatik_bitti", "id": "mot-bas-34"}
+{"zaman": "2026-11-30T00:50:07+03:00", "olay": "kos_kaydet", "id": "mot-bas-34b", "sonuc": "tamam", "ozet": "Yeni kod `motor/yolharitasi/toplama_olusil.py` dosyasında; uygulama sırasının sonuna bu dosyadan bağlandı.", "arac": 32, "token": 1539843}
