@@ -8,7 +8,7 @@ boyut: L
 merdiven: 3
 dogrulandi: evet
 maddeler: mot-hrt-33, mot-hrt-33a, mot-hrt-33b, mot-hrt-33c, mot-hrt-33d, mot-hrt-33e, mot-hrt-34, mot-hrt-34a, mot-hrt-34b, mot-hrt-34c, mot-hrt-35, mot-hrt-35a
-ilerleme: 0/12
+ilerleme: 1/12
 ---
 # F-0026 Kokpitte Commit et, Ana dala birleştir, Push et, Özel depo aç düğmeleri
 

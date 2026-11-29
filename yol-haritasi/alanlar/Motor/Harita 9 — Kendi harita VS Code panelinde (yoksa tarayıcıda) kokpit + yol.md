@@ -84,10 +84,11 @@ kod: MOT-HRT
     - kaynak:: [[F-0026 Kokpitte Commit et, Ana dala birleştir, Push et]]
     - sade:: Onaylanınca her iş kendi kaydı olur; hiçbir işe ait olmayan dosya sorulur.
     - efor:: opus-high
-  - [ ] **33c** Birleştir: çakışmayı dokunmadan sına, arşiv etiketi, ana dala birleştir; çakışmada geri al ve anlat [id:: mot-hrt-33c] ^mot-hrt-33c
+  - [x] **33c** Birleştir: çakışmayı dokunmadan sına, arşiv etiketi, ana dala birleştir; çakışmada geri al ve anlat [id:: mot-hrt-33c] ^mot-hrt-33c
     - kaynak:: [[F-0026 Kokpitte Commit et, Ana dala birleştir, Push et]]
     - sade:: Gece dalı ana dala katılır; çakışma olursa hiçbir şey bozulmadan geri alınır.
     - efor:: opus-high
+    - kanit:: test 8/8 (test_birlestir: dokunmadan sınama, arşiv etiketi, --no-ff birleşme, çakışmada değişmez, geri alma, kapalı nedenler, cli); ruff + mypy temiz; tam takımdaki 2 hata önceden var (onceki-test); dosya: motor/yolharitasi/birlestir.py, tests/test_birlestir.py, motor/yolharitasi/cli.py
   - [ ] **33d** Push: uzak depo ve önde commit sayısı; birleşmemiş gece dalında kapalı; force yok [id:: mot-hrt-33d] ^mot-hrt-33d
     - kaynak:: [[F-0026 Kokpitte Commit et, Ana dala birleştir, Push et]]
     - sade:: Ana dal uzak depoya gönderilir; zorla gönderme hiç yapılmaz.
