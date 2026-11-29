@@ -4217,3 +4217,12 @@
 {"zaman": "2026-11-29T22:56:23+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261129-225623", "sha": "b12ffa0a4f", "neden": "MOT-KOS-40 öncesi"}
 {"zaman": "2026-11-29T23:15:21+03:00", "olay": "bitti", "id": "mot-kos-40", "kanit": "test 23/23 tests.test_suzgec (yeni: test_son_cevap_olumsuzsa_eski_onay_gecmez, test_olumsuz_cevap_tanima); tam koşu 1317 test, 5 hata önceden var (kos onceki-test HEAD: bekci, webview x2, kasa_temiz; test_2000_madde tek başına OK, yük altında süre); ruff temiz, mypy temiz; dosya: motor/yolharitasi/suzgec.py", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
 {"zaman": "2026-11-29T23:15:42+03:00", "olay": "kos_kaydet", "id": "mot-kos-40", "sonuc": "tamam", "ozet": "- **Kanıt düzeltmesi:** madde kanıtına önce yanlışlıkla \"23/23\" yazdım. Harita notundaki satırı 21/21 olarak düzelttim; olay günlüğündeki eski kayıtta hâlâ 23 y", "arac": 29, "token": 1426732}
+{"zaman": "2026-11-29T23:15:42+03:00", "olay": "kos_commit", "id": "mot-kos-40", "sha": "7c38d91", "dosya": 11, "onek": "yh kos"}
+{"zaman": "2026-11-29T23:15:42+03:00", "olay": "kos_sur_tur", "id": "mot-kos-40", "sonuc": "TAMAM"}
+{"zaman": "2026-11-29T23:15:43+03:00", "olay": "kos_sur_bitti", "neden": "motor kodu değişti: sürücü yeni süreçte yeniden başlıyor"}
+{"zaman": "2026-11-29T23:15:43+03:00", "olay": "kos_devret", "pid": 26016, "azami": 95, "kip": "kos"}
+{"zaman": "2026-11-29T23:15:43+03:00", "olay": "kos_sur_basla", "kip": "kos"}
+{"zaman": "2026-11-29T23:15:44+03:00", "olay": "basla", "id": "mot-kos-41a", "zorla": null, "oturum": null}
+{"zaman": "2026-11-29T23:15:44+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261129-231544", "sha": "8971985e7e", "neden": "MOT-KOS-41a öncesi"}
+{"zaman": "2026-11-29T23:34:54+03:00", "olay": "bitti", "id": "mot-kos-41a", "kanit": "test 12/12 tests.test_ikinci_dugme (BaslatTesti 4 yeni: temiz başlar, red 1, onaysız UYARI 2 başlatmaz, --onay ile [/]); tam takım 1321: 4 hata önceden var (yh kos onceki-test HEAD'de de: bekci, webview x2, kasa_temiz), test_2000_madde tek başına OK; ruff temiz, mypy 97 dosya temiz; dosya: motor/yolharitasi/ikinci.py", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-29T23:35:01+03:00", "olay": "kos_kaydet", "id": "mot-kos-41a", "sonuc": "tamam", "ozet": "Kendi yeni testlerim geçiyor. Tam test takımında 5 test hata verdi. 4'ü değişiklikten önceki hâlde de hata veriyor, diğeri tek başına çalıştırınca geçti.", "arac": 23, "token": 833053}

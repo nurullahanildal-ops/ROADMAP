@@ -26,9 +26,10 @@ kod: MOT-KOS
 - [ ] **41** İkinci ajan: canlı koşu sürerken kişinin verdiği iş [id:: mot-kos-41] ^mot-kos-41
   - kaynak:: [[F-0022 İkinci ajan canlı koşu sürerken kişinin verdiği iş]]
   - efor:: sonnet-medium
-  - [ ] **41a** yh ikinci KOD [--onay]: canlı maddeye karşı çakışma raporu (aynı madde, üst/alt, alan, dosya, dependsOn); red, UYARI ya da onaylıysa bu oturumda basla (test) [id:: mot-kos-41a] ^mot-kos-41a
+  - [x] **41a** yh ikinci KOD [--onay]: canlı maddeye karşı çakışma raporu (aynı madde, üst/alt, alan, dosya, dependsOn); red, UYARI ya da onaylıysa bu oturumda basla (test) [id:: mot-kos-41a] ^mot-kos-41a
     - kaynak:: [[F-0022 İkinci ajan canlı koşu sürerken kişinin verdiği iş]]
     - efor:: sonnet-medium
+    - kanit:: test 12/12 tests.test_ikinci_dugme (BaslatTesti 4 yeni: temiz başlar, red 1, onaysız UYARI 2 başlatmaz, --onay ile [/]); tam takım 1321: 4 hata önceden var (yh kos onceki-test HEAD'de de: bekci, webview x2, kasa_temiz), test_2000_madde tek başına OK; ruff temiz, mypy 97 dosya temiz; dosya: motor/yolharitasi/ikinci.py
   - [ ] **41b** Kos kancası: /yh-ikinci istemi ve ikinci işin sahibi oturumun istemleri dur isteği yazmaz (test) [id:: mot-kos-41b] ^mot-kos-41b
     - kaynak:: [[F-0022 İkinci ajan canlı koşu sürerken kişinin verdiği iş]]
     - efor:: sonnet-medium

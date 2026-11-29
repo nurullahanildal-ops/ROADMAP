@@ -3,10 +3,12 @@
 
 from __future__ import annotations
 
+import io
 import json
 import shutil
 import subprocess
 import unittest
+from contextlib import redirect_stdout
 from pathlib import Path
 
 from tests.ornek import KasaTesti
@@ -50,6 +52,47 @@ class DenetimTesti(KasaTesti):
         r = ikinci.denetle(self.harita(), yeni)
         self.assertEqual(r["red"], [])
         self.assertTrue(any("ortak dosya" in u for u in r["uyari"]), r)
+
+
+class BaslatTesti(KasaTesti):
+    """MOT-KOS-41a: `yh ikinci KOD [--onay]`: red 1, onaysız UYARI 2 (başlatmaz), temiz / onaylı 0 ve bu oturumda [/]."""
+
+    def test_temiz_baslar(self) -> None:
+        cikis, yazi, _ = ikinci.baslat(self.ayar, "guv-ony-1", oturum="B")
+        self.assertEqual(cikis, 0, yazi)
+        self.assertEqual(self.harita().madde("guv-ony-1").kutu, "/")
+
+    def test_red_baslatmaz(self) -> None:
+        islem.basla(self.ayar, "ui-ajn-2b", oturum="A")
+        cikis, yazi, _ = ikinci.baslat(self.ayar, "ui-ajn-2", onay=True, oturum="B")
+        self.assertEqual(cikis, 1)
+        self.assertTrue(yazi.startswith("RED"), yazi)
+        self.assertEqual(self.harita().madde("ui-ajn-2").kutu, " ")
+
+    def test_uyari_onaysiz_durur_onayla_baslar(self) -> None:
+        yeni = islem.ekle(self.ayar, "UI-AJN", "Kart sırası kaydedilir")
+        islem.basla(self.ayar, "ui-ajn-2b", oturum="A")
+        cikis, yazi, _ = ikinci.baslat(self.ayar, yeni, oturum="B")
+        self.assertEqual(cikis, 2)
+        self.assertIn("aynı alan", yazi)
+        self.assertIn("--onay", yazi)
+        self.assertEqual(self.harita().madde(yeni).kutu, " ")
+        cikis, yazi, _ = ikinci.baslat(self.ayar, yeni, onay=True, oturum="B")
+        self.assertEqual(cikis, 0, yazi)
+        self.assertIn("onaylı uyarı", yazi)
+        self.assertEqual(self.harita().madde(yeni).kutu, "/")
+        self.assertEqual(self.harita().madde("ui-ajn-2b").kutu, "/", "canlı iş yerinde kalır")
+
+    def test_cli_cikis_kodlari(self) -> None:
+        from yolharitasi import cli
+
+        yeni = islem.ekle(self.ayar, "UI-AJN", "Kart sırası kaydedilir")
+        islem.basla(self.ayar, "ui-ajn-2b", oturum="A")
+        kok = ["--kok", str(self.kok)]
+        with redirect_stdout(io.StringIO()):
+            self.assertEqual(cli.main([*kok, "ikinci", yeni, "--denetle"]), 0)
+            self.assertEqual(cli.main([*kok, "ikinci", yeni]), 2)
+            self.assertEqual(cli.main([*kok, "ikinci", "ui-ajn-2"]), 1)
 
 
 @unittest.skipUnless(NODE, "node yok")
