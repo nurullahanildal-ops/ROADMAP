@@ -585,6 +585,7 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
             print(kos.bekci(ayar, azami=a.azami))
         elif a.eylem == "devret":
             print(kos.devret(ayar, azami=a.azami, zorla=a.zorla, kip=a.kip))
+            print("\n".join(kos.sonu_bolumleri(kos.sonu_ozeti(ayar))).strip())  # MOT-KOS-48c
         elif a.eylem == "yurut":
             if not a.id or not a.oturum:
                 raise YhHata("kos yurut <ID> --oturum <model>")

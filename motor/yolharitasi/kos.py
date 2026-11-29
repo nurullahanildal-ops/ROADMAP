@@ -1595,7 +1595,8 @@ def durum_metni(ayar: Ayar, saat: Callable[[], float] = time.time, canli: Callab
     biten = biten_aciklamalari(h, aralik(olay.oku(ayar.durum_dizini), tum=False))
     cs = istek.cozumsuz_satiri(h)
     limitler = [f"limit {x}" for x in limit_satirlari(ayar, saat())]
-    return "\n".join([ana, *limitler, *([f"sorun {cs}"] if cs else []), *(f"biten {b}" for b in biten[-10:])])
+    sonu = sonu_bolumleri(sonu_ozeti(ayar, h=h))  # MOT-KOS-48c
+    return "\n".join([ana, *limitler, *([f"sorun {cs}"] if cs else []), *(f"biten {b}" for b in biten[-10:]), *sonu])
 
 
 LIMIT_DESENI = re.compile(r"usage limit|rate limit|limit reached|limit_reached|too many requests", re.I)
@@ -2505,6 +2506,23 @@ def sonu_ozeti(ayar: Ayar, kayit: list[dict[str, Any]] | None = None, h: Harita 
     }
 
 
+def sonu_bolumleri(ozet: dict[str, Any]) -> list[str]:
+    """Koşu sonu özetinin iki bölümü (MOT-KOS-48c): rapor, durum çıktısı ve komut sonu aynı satırları basar."""
+    cikti: list[str] = []
+    bolumler = (
+        ("Commit'lenmemiş değişiklikler", ("commit",)),
+        ("Yolda çıkanlar", ("sorun", "ret", "commit_hata", "soru")),
+    )
+    for baslik, turler in bolumler:
+        sat = [s for s in ozet["satirlar"] if s["tur"] in turler]
+        if sat:
+            cikti += ["", f"## {baslik}", ""]
+            for s in sat:
+                kod = f" ({s['kod']})" if s["kod"] else ""
+                cikti.append(f"- {s['metin']} Ne yapmalı: {s['ne_yapmali']}{kod}")
+    return cikti
+
+
 def rapor_yaz(ayar: Ayar, baslangic: int, sonuc: str) -> str:
     """Gece raporu: bu koşuda biten / askıya alınan / kapanmayan maddeler + sabah soruları (tek tur)."""
     from . import olay
@@ -2522,17 +2540,6 @@ def rapor_yaz(ayar: Ayar, baslangic: int, sonuc: str) -> str:
     sorular = [m for m in h.maddeler.values() if m.kutu == "?"]
     ilk = f" · ilk: {sorular[0].kod}: {sorular[0].deger('soru') or sorular[0].baslik}" if sorular else ""
     ozet = sonu_ozeti(ayar, kayit, h)
-
-    def bolum(baslik: str, turler: tuple[str, ...]) -> list[str]:
-        sat = [s for s in ozet["satirlar"] if s["tur"] in turler]
-        if not sat:
-            return []
-        return [
-            "",
-            f"## {baslik}",
-            "",
-            *(f"- {s['metin']} Ne yapmalı: {s['ne_yapmali']}" + (f" ({s['kod']})" if s["kod"] else "") for s in sat),
-        ]
 
     st = [
         f"Bekleyen soru: {len(sorular)}{ilk}",
@@ -2554,8 +2561,7 @@ def rapor_yaz(ayar: Ayar, baslangic: int, sonuc: str) -> str:
         *_ilk_oturum_satiri(olay.oku(ayar.durum_dizini), kod),
         *(f"- Commit: {k.get('sha')} {kod(str(k['id']))}" for k in kayit if k.get("olay") == "kos_commit"),
         *(f"- Commit atılamadı: {kod(str(k['id']))}: {k.get('hata')}" for k in kayit if k.get("olay") == "kos_commit_hata"),
-        *bolum("Commit'lenmemiş değişiklikler", ("commit",)),
-        *bolum("Yolda çıkanlar", ("sorun", "ret", "commit_hata", "soru")),
+        *sonu_bolumleri(ozet),
         "",
         "## Sabah: kişiye sorular (tek tur)",
         "",

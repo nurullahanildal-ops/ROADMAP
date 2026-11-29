@@ -8,7 +8,7 @@ boyut: M
 merdiven: 1
 dogrulandi: evet
 maddeler: mot-kos-48, mot-kos-48a, mot-kos-48b, mot-kos-48c, mot-kos-49, mot-kos-49a, mot-kos-49b
-ilerleme: 3/7
+ilerleme: 5/7
 ---
 # F-0025 Koşu sonu hatırlatma: commit'lenmemiş değişiklik ve yolda çıkanlar Türkçe
 

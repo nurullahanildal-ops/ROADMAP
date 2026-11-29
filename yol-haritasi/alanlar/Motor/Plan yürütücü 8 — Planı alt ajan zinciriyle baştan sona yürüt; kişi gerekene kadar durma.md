@@ -70,7 +70,7 @@ kod: MOT-KOS
   - dosyalar:: motor/yolharitasi/islem.py, motor/yolharitasi/kos.py, motor/yolharitasi/kalip.py
   - sade:: Sorun sayısı yalnız gerçek sorunları göstersin.
   - kanit:: test 964/964 geçti dışında 2 eski hata (test_bekci, test_kasa_temiz); ruff temiz; motor/yolharitasi/kalip.py
-- [ ] **48** Koşu sonu özeti tek kaynak [id:: mot-kos-48] ^mot-kos-48
+- [x] **48** Koşu sonu özeti tek kaynak [id:: mot-kos-48] ^mot-kos-48
   - kaynak:: [[F-0025 Koşu sonu hatırlatma commit'lenmemiş değişiklik ve yolda çıkanlar]]
   - sade:: Koşu bitince kaydedilmemiş değişiklik ve yolda çıkanlar tek yerde toplanır.
   - efor:: sonnet-medium
@@ -85,10 +85,11 @@ kod: MOT-KOS
     - sade:: Koşu raporunda kaydedilmemiş işler ve sorunlar ne yapılacağıyla birlikte yazılır.
     - efor:: sonnet-medium
     - kanit:: test 98/98 (tests/test_kos_sonu_ozeti.py, test_kos.py, test_ilk_oturum_olcut.py); ruff temiz; mypy temiz; dosya: motor/yolharitasi/kos.py, tests/test_kos_sonu_ozeti.py
-  - [ ] **48c** Durum çıktısı, gündüz ve gece komut sonu ve devir kartı bu bölümleri verir [id:: mot-kos-48c] ^mot-kos-48c
+  - [x] **48c** Durum çıktısı, gündüz ve gece komut sonu ve devir kartı bu bölümleri verir [id:: mot-kos-48c] ^mot-kos-48c
     - kaynak:: [[F-0025 Koşu sonu hatırlatma commit'lenmemiş değişiklik ve yolda çıkanlar]]
     - sade:: Koşu durunca sohbette de aynı hatırlatma görünür.
     - efor:: sonnet-medium
+    - kanit:: test 107/107 (tests/test_kos_sonu_ozeti.py +2, test_kos.py, test_devir.py); tüm takım 1084 testten 2 başarısız (önceden var: K-0124 dosya adındaki ad); ruff temiz; mypy temiz; dosya: motor/yolharitasi/kos.py, motor/yolharitasi/devir.py, motor/yolharitasi/cli.py, tests/test_kos_sonu_ozeti.py
 - [ ] **49** Kokpitte koşu sonu paneli [id:: mot-kos-49] ^mot-kos-49
   - kaynak:: [[F-0025 Koşu sonu hatırlatma commit'lenmemiş değişiklik ve yolda çıkanlar]]
   - sade:: Kokpitte koşu bitince neyin kaydedilmediğini gösteren panel olur.
