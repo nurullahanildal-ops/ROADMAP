@@ -7,7 +7,7 @@ kaynak: "[[00 Proje Tanıtımı]]"
 ---
 # Herkese açık sürüm (4. parça)
 
-- [ ] **1n** Repo açılınca plugin.json repository / homepage / author, marketplace owner ve README <repo-url> doldurulur; görünen ad için gizlilik istisnası [id:: yay-her-1n] ^yay-her-1n
+- [x] **1n** Repo açılınca plugin.json repository / homepage / author, marketplace owner ve README <repo-url> doldurulur; görünen ad için gizlilik istisnası [id:: yay-her-1n] ^yay-her-1n
   - ust:: yay-her-1
   - kabul:: plugin.json ve marketplace.json alanları gerçek repo adresiyle dolu; README'de <repo-url> yok; yh gizlilik 0 bulgu
   - boyut:: S
@@ -60,7 +60,7 @@ kaynak: "[[00 Proje Tanıtımı]]"
     - karar:: K-0137
     - onay:: kişi 2026-11-28: Evet, yap: README.md ve README.en.md içinde <repo-url> geçmez (panelden, 2026-11-28) (K-0137)
     - kanit:: dosya: README.md; dosya: README.en.md; <repo-url> 0 geçiş (grep -c), 6 satır plugin.json repository adresi (https://github.com/nurullahanildal-ops/ROADMAP); 991 testten 989 geçti, 2 hata HEAD'de de kırık (yh kos onceki-test, K-0124 dosya adı), ruff temiz
-  - [ ] **1n-3** Gizlilik taraması doldurulan ad ve adresle 0 bulgu verir [id:: yay-her-1n-3] [dependsOn:: yay-her-1n-2] ^yay-her-1n-3
+  - [x] **1n-3** Gizlilik taraması doldurulan ad ve adresle 0 bulgu verir [id:: yay-her-1n-3] [dependsOn:: yay-her-1n-2] ^yay-her-1n-3
     - kabul:: yh gizlilik 0 bulgu; gerekiyorsa gizlilik.py istisnası gerçek ad/adrese göre güncel ve testi var; unittest, ruff, mypy temiz
     - boyut:: S
     - efor:: sonnet-medium
@@ -74,6 +74,8 @@ kaynak: "[[00 Proje Tanıtımı]]"
     - oneri:: Evet, yap: yh gizlilik 0 bulgu
     - karar:: K-0149
     - onay:: kişi 2026-11-29: Evet, yap: yh gizlilik 0 bulgu (panelden, 2026-11-29) (K-0149)
+    - kanit:: test tests.test_gizlilik 16/16 (2 yeni: test_doldurulan_gercek_bicim_bulgusuz, test_gercek_kimlik_paketle_uyumlu); yh gizlilik 0 bulgu; ruff temiz; mypy 75 dosya temiz; gizlilik.py değişmedi (istisna gerçek ad/adresi zaten kapsıyor); tam takım 1070 testte 2 kırık önceden var (HEAD'de 3: test_bekci/test_kasa_temiz dosya adı K-0124, yh kos onceki-test), MOT-KOS-54 açıldı; dosya: tests/test_gizlilik.py
+    - bulunan:: 0/1
 - [x] **10** İstek I-0002: soru YAY-HER-1m için öneri seçeneklerini zenginleştir (cevabı kişi verir) [id:: yay-her-10] ^yay-her-10
   - oncelik:: P0
   - kaynak:: istek I-0002

@@ -3590,3 +3590,14 @@
 {"zaman": "2026-11-29T12:31:26+03:00", "olay": "git_red", "komut": "git stash push motor/yolharitasi/kos.py -q; $env:PYTHONPATH=\"motor\"; py -3.12 -m unittest tests.test_kos.KosTesti.test_bagimliligi_acik_yarim_madde_geri_birakilir 2>&1 | Select-String \"FAIL|OK|Error\" ", "surucu": false}
 {"zaman": "2026-11-29T12:34:34+03:00", "olay": "ekle", "id": "mot-kos-53", "ust": null, "bulundu": "MOT-KOS-49b"}
 {"zaman": "2026-11-29T12:34:39+03:00", "olay": "bitti", "id": "mot-kos-53", "kanit": "test: test_kos 90/90; tam takım 1068, 2 kırık önceden var (K-0124 dosya adında kişi adı: test_bekci, test_kasa_temiz); yeni test düzeltmesiz DUR verir; ruff + mypy temiz; commit yok", "tur": ["test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-29T12:34:39+03:00", "olay": "kos_commit", "id": "mot-kos-53", "sha": "d6ef384", "dosya": 12, "onek": "yh elle"}
+{"zaman": "2026-11-29T12:34:43+03:00", "olay": "devir", "model": "sonnet", "sohbet": "YENİ", "siradaki": "mot-kos-49b"}
+{"zaman": "2026-11-29T12:37:19+03:00", "olay": "kos_devret", "pid": 53284, "azami": 100, "kip": "kos"}
+{"zaman": "2026-11-29T12:37:19+03:00", "olay": "kos_sur_basla", "kip": "kos"}
+{"zaman": "2026-11-29T12:37:20+03:00", "olay": "kos_geri_birakildi", "id": "mot-kos-49b", "neden": "bekliyor: MOT-KOS-48a"}
+{"zaman": "2026-11-29T12:37:20+03:00", "olay": "basla", "id": "yay-her-1n-3", "zorla": null, "oturum": null}
+{"zaman": "2026-11-29T12:37:20+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261129-123720", "sha": "cd99ca1ddc", "neden": "YAY-HER-1n-3 öncesi"}
+{"zaman": "2026-11-29T12:50:16+03:00", "olay": "ekle", "id": "mot-kos-54", "ust": null, "bulundu": "YAY-HER-1n-3"}
+{"zaman": "2026-11-29T12:50:23+03:00", "olay": "bitti", "id": "yay-her-1n-3", "kanit": "test tests.test_gizlilik 16/16 (2 yeni: test_doldurulan_gercek_bicim_bulgusuz, test_gercek_kimlik_paketle_uyumlu); yh gizlilik 0 bulgu; ruff temiz; mypy 75 dosya temiz; gizlilik.py değişmedi (istisna gerçek ad/adresi zaten kapsıyor); tam takım 1070 testte 2 kırık önceden var (HEAD'de 3: test_bekci/test_kasa_temiz dosya adı K-0124, yh kos onceki-test), MOT-KOS-54 açıldı; dosya: tests/test_gizlilik.py", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-29T12:50:23+03:00", "olay": "otomatik_bitti", "id": "yay-her-1n"}
+{"zaman": "2026-11-29T12:59:49+03:00", "olay": "kos_kaydet", "id": "yay-her-1n-3", "sonuc": "tamam", "ozet": "durum: bitti · Bekleme döngüsü bozuktu, süre sınırında durduruldu; sonucu zaten okumuştum, iş etkilenmedi, yeniden başlatmadım.", "arac": 23, "token": 39553}

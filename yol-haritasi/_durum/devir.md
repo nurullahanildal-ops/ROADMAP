@@ -2,17 +2,16 @@
 
 ```
 SONRAKİ ADIM ─────────────────────────────────────────────────
-Proje   yol-haritasi · %77 (354 / 459) · v1.0 %25 · bitiş ~1 hafta (olası 1–1)
-Biten   yok (bu oturumda kapanan madde yok)
-Sırada  Tanıtım belgelerindeki boş repo adresi yeri gerçek adresle doldurulur.
-        (YAY-HER-1n-2 README ve README.en içindeki <repo-url> gerçek adresle değiştirilir · Yayın › Herkese açık sürüm (4. parça) › 1 › 1n › 1n-2)
+Proje   yol-haritasi · %82 (378 / 460) · bitiş ~1 hafta (olası 1–1)
+Biten   Erken başlamış ama önündeki iş bitmemiş madde koşuyu durdurmaz, geri sıraya konur. (MOT-KOS-53) · kanıt test: test_kos 90/90; tam takım 1068, 2 kırık önceden var (K (+23)
+Sırada  Rapor, sohbet ve panelin aynı şeyi gösterdiği testle denetlenir.
+        (MOT-KOS-49b Testler: rapor bölümleri, durum çıktısı, panel aynı satırları gösterir · Motor › Plan yürütücü (8. parça) › 49 › 49b)
         neden: 1 işin önünü açıyor, bağımlılığı bitti
-Sohbet  YENİ · bağlam %73 dolu
-Model   Opus 5.5 · high · madde efor; +1: önceki deneme sorunla bitti
+Sohbet  YENİ · sıradaki başka alanda, model değişiyor
+Model   Sonnet 5.5 · medium · madde efor
 Senden  1 iş elinizi bekliyor (ilk: YAY-HER-1m Tarayıcıyla paylaşım: harita bitince Claude, Claud)
-Limit   .claude · 5 saat %5 (sıfırlanma 01:50) · hafta %99 (sıfırlanma 02.12 01:00)
-Limit   .claude-ikinci · 5 saat %0 (sıfırlanma 01:50) · hafta %98 (sıfırlanma 30.11 03:00)
-Eklenen F-0035 → MOT-HRT-37, MOT-HRT-37a, MOT-HRT-37b, MOT-HRT-37c, MOT-HRT-37d
-Yaz     /yh YAY-HER-1n-2
+Limit   .claude · 5 saat %3 (sıfırlanma 16:20) · hafta %30 (sıfırlanma 05.12 07:00)
+Limit   .claude-ikinci · 5 saat %0 (sıfırlanma 17:00) · hafta %98 (sıfırlanma 30.11 03:00)
+Yaz     /yh MOT-KOS-49b
 ──────────────────────────────────────────────────────────────
 ```

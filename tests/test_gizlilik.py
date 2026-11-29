@@ -142,6 +142,40 @@ class SahteDepoTesti(unittest.TestCase):
         for x in ("zorbalak dener", "https://github.com/zorbalak/depo", "github.com/zorbalak/depo", "zorbalak/depo"):
             self.assertIn(x, kamu)
 
+    def test_doldurulan_gercek_bicim_bulgusuz(self) -> None:
+        """YAY-HER-1n-3: doldurulan kimliğin gerçek biçimi (git adı büyük harf, sahip tireli, repo büyük harf, sahip
+        adresi owner.url'de) README kurulum satırlarıyla 0 bulgu verir; açık kimlik dışı gizli proje adı yine bulgudur."""
+        self.git("config", "user.name", "ZORBALAK")
+        sahip, adres = "https://github.com/zorbalak-ops", "https://github.com/zorbalak-ops/DEPO"
+        yazar = {"name": "Zorbalak", "url": sahip}
+        eklenti = {"name": "yh", "author": yazar, "homepage": adres, "repository": adres}
+        self.yaz(".claude-plugin/plugin.json", json.dumps(eklenti, indent=2) + "\n")
+        pazar = {"name": "depo", "owner": yazar, "plugins": [{"name": "yh", "source": "./"}]}
+        self.yaz(".claude-plugin/marketplace.json", json.dumps(pazar, indent=2) + "\n")
+        self.yaz(
+            "README.md",
+            f"    /plugin marketplace add {adres}\n"
+            f'    git clone {adres} "$HOME/.yh" && python3 "$HOME/.yh/kur.py"\n'
+            "Kısa yol: zorbalak-ops/DEPO · Yazan: Zorbalak\n",
+        )
+        self.assertEqual([b.metin() for b in gizlilik.denetle(self.kok)], [])
+        kamu = gizlilik.kamu_kimligi(self.kok)
+        for x in ("zorbalak", sahip, adres.lower(), "zorbalak-ops/depo", "github.com/zorbalak-ops"):
+            self.assertIn(x, kamu)
+        self.yaz("motor/a.py", "# mavibalina_kask notu\n")
+        self.assertEqual(self.turler(), {"motor/a.py": {"terim"}})
+
+    def test_gercek_kimlik_paketle_uyumlu(self) -> None:
+        """Gerçek paketteki doldurulan adres README'de geçer ve açık kimlikte: istisna gerçek ad/adrese göre güncel."""
+        eklenti = json.loads((KOK / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
+        kamu = gizlilik.kamu_kimligi(KOK)
+        adres = eklenti["repository"]
+        self.assertNotIn("<repo-url>", adres)
+        self.assertIn(adres.lower(), kamu)
+        self.assertIn(eklenti["author"]["name"].lower(), kamu)
+        for belge in ("README.md", "README.en.md"):
+            self.assertIn(adres, (KOK / belge).read_text(encoding="utf-8"), belge)
+
     def test_acik_kimlik_disinda_yine_bulgu(self) -> None:
         self.acik_kimlik(email=GIT_EPOSTA)
         self.yaz("motor/a.py", "# zorbalak notu; mavibalina_kask\n")

@@ -64,7 +64,7 @@ Amaç: başka biri yh'yi kurup kendi projesinde yol bulabilsin; herkese açık s
     - sade:: Türkçe ve İngilizce tanıtım yazısı, ne işe yaradığını ve kurulumu anlatır.
     - onay:: kişi 2026-11-27: onay (K-0049)
     - kanit:: README.md (TR) + README.en.md (EN): ne işe yarar, kısa yollar (commands/ 7 komut + yh-kur), çok platform kurulum (python3 / py -3, plugin marketplace, --guncelle), MIT lisans; YAYIN-METNI.md README kopyası yerine kökteki README'yi gösterir. tests/test_readme.py 6/6 (iki dil aynı komut kümesi = commands/, motor komutları gerçek alt komut, py -3.12 yok, plugin install adı plugin.json/marketplace.json ile uyumlu); test_urun_amaci README.md'ye bağlandı. Tüm test 773 OK, ruff + mypy temiz, yh gizlilik 0 bulgu, dogrula 0 hata. Yarım: plugin.json repository/homepage/author + marketplace owner ve README <repo-url> repo adresi + görünen ad gerektirir (repo açma kişide, K-0045): YAY-HER-1n'e ayrıldı.
-    - bulunan:: 0/1
+    - bulunan:: 1/1
   - [x] **1h** CI: GitHub Actions unittest + ruff + mypy, Windows ve Ubuntu [id:: yay-her-1h] ^yay-her-1h
     - boyut:: S
     - soru:: YAY-HER-1h kişi onayı bekliyor (kapı: kişi kategorisi); verilirse maddeye `onay:: kisi` yazılır

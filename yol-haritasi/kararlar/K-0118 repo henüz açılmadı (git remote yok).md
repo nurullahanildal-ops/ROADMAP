@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: kisi
 tarih: 2026-11-28
 dugum: yay-her-1n
+uygulandi: 2026-11-29
 ---
 # K-0118 YAY-HER-1n: repo henüz açılmadı (git remote yok), gerçek adres olmadan eklenti bilgisi ve README doldurulamaz. Gizlilik istisnası hazır (yazar adı ve repo adresi artık bulgu sayılmaz). Repo adresi (github.com/<hesap>/<repo>) ve görünen yazar adı ne olsun?
 
