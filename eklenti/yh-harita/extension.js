@@ -286,12 +286,45 @@ function cevapKomutu(kok, c, bugun) {
   }
   if (c.tur === "onden") return [...taban, "cevap", c.kod, "--onden", (ret ? "ret: " : "") + kayit];
   if (c.tur === "soru") return [...taban, "cevap", c.kod, (ret ? "ret: " : "") + kayit];
+  if (c.tur === "toplama") { // Toplama paneli (MOT-BAS-35a): kalem kararı yalnız kaydedilir, uygulamaz
+    if (!/^[A-Za-z0-9._-]{1,64}$/.test(String(c.kod))) return null;
+    return [...taban, "toplama", ret ? "ret" : "onay", c.kod, "--soz", soz];
+  }
   return null;
 }
 
 // Canlı bantta Durdur (MOT-HRT-31b): `yh kos dur --kisi`; eldeki madde bitince durur, gece kipi de durur.
 function durKomutu(kok) {
   return ["-3.12", "-m", "yolharitasi", "--kok", kok, "kos", "dur", "--kisi"];
+}
+
+// Yenile (MOT-HRT-38): `yh uret`; harita.json yeniden yazılır, panel son hâli çizer.
+function yenileUretKomutu(kok) {
+  return ["-3.12", "-m", "yolharitasi", "--kok", kok, "uret"];
+}
+
+// Koşu sonu dört düğme (MOT-HRT-34b, F-0026): commit | birlestir | push | depo. Ad ve aşama beyaz listeden geçer;
+// kokpitten gelen başka hiçbir alan komuta girmez. Öneri salt okur; uygula yalnız kişi onay penceresinde "Onayla" derse.
+const KOS_ISLEM = {
+  commit: { etiket: "Commit et", soru: "Değişiklikler madde başına commit'lensin mi?", oneri: true },
+  birlestir: { etiket: "Ana dala birleştir", soru: "Gece dalı ana dala birleştirilsin mi?", oneri: true },
+  push: { etiket: "Push et", soru: "Ana dal uzak depoya gönderilsin mi? (zorla gönderme yok)", oneri: true },
+  depo: { etiket: "Özel depo aç", soru: "GitHub'da gizli depo açılıp uzak bağlantı kurulsun mu?", oneri: false },
+};
+
+function kosIslemKomutu(kok, ad, asama) {
+  const i = Object.prototype.hasOwnProperty.call(KOS_ISLEM, String(ad)) ? KOS_ISLEM[ad] : null;
+  if (!i || !kok || (asama !== "oneri" && asama !== "uygula")) return null;
+  const taban = ["-3.12", "-m", "yolharitasi", "--kok", kok];
+  if (ad === "depo") return asama === "uygula" ? [...taban, "depo", "ac"] : null;
+  return [...taban, ad, asama];
+}
+
+// Onay penceresi metni: başlık soru, ayrıntı önerinin çıktısı (uzunsa kırpılır).
+function kosIslemOnay(ad, oneriCikti) {
+  const i = KOS_ISLEM[ad];
+  const ayr = String(oneriCikti || "").trim();
+  return { metin: i.soru, ayrinti: ayr.length > 1500 ? ayr.slice(0, 1500) + "\n…" : ayr, dugme: i.etiket };
 }
 
 // Duraklat ve Devam et (MOT-HRT-37d): `yh duraklat KOD` / `yh devam KOD`; kod doğrulanır.
@@ -653,6 +686,47 @@ function activate(context, vscode, calistir) {
         else terminalAc();
         return;
       }
+      if (m && m.yenile) {
+        calistir(k, yenileUretKomutu(k), (err, out, errout) => {
+          if (err) vscode.window.showWarningMessage("yh: harita yenilenemedi: " + String(errout || err.message).trim().slice(0, 200));
+          gonder(); canliHafif(); // hata olsa da disktekinin son hâli çizilir, düğme geri gelir
+        });
+        return;
+      }
+      if (m && m.kosislem) { // Koşu sonu düğmesi (MOT-HRT-34b): öneri -> onay penceresi -> uygula; onaysız hiçbir şey yazılmaz
+        const ad = String(m.kosislem.ad || "");
+        const bitir = (ok, metin) => { if (panel) panel.webview.postMessage({ kosislemsonuc: { ad, ok, metin } }); gonder(); };
+        if (!Object.prototype.hasOwnProperty.call(KOS_ISLEM, ad)) return; // beyaz liste dışı ad (ör. "constructor") yok sayılır
+        if (canliDurum(k, Date.now() / 1000).surucu) {
+          vscode.window.showWarningMessage("yh: koşu sürüyor; " + KOS_ISLEM[ad].etiket + " koşu bitince yapılır.");
+          bitir(false, "Koşu sürüyor, bitince dene.");
+          return;
+        }
+        const sor = (oneriCikti) => {
+          const o = kosIslemOnay(ad, oneriCikti);
+          const p = vscode.window.showWarningMessage(o.metin, { modal: true, detail: o.ayrinti }, o.dugme);
+          Promise.resolve(p).then((secim) => {
+            if (secim !== o.dugme) { bitir(false, "Vazgeçildi; hiçbir şey yapılmadı."); return; }
+            calistir(k, kosIslemKomutu(k, ad, "uygula"), (err, out, errout) => {
+              const s = String(err ? errout || err.message : out).trim().slice(0, 300);
+              if (err) vscode.window.showWarningMessage("yh: " + o.dugme + " olmadı: " + s);
+              else if (vscode.window.showInformationMessage) vscode.window.showInformationMessage("yh: " + s.slice(0, 200));
+              bitir(!err, s);
+            });
+          }, () => bitir(false, "Onay penceresi açılamadı."));
+        };
+        if (!KOS_ISLEM[ad].oneri) { sor(""); return; }
+        calistir(k, kosIslemKomutu(k, ad, "oneri"), (err, out, errout) => {
+          if (err) { // öneri alınamadıysa pencere açılmaz: neyin yapılacağı görülmeden onay istenmez
+            const s = String(errout || err.message).trim().slice(0, 200);
+            vscode.window.showWarningMessage("yh: " + KOS_ISLEM[ad].etiket + " önerisi alınamadı: " + s);
+            bitir(false, s);
+            return;
+          }
+          sor(out);
+        });
+        return;
+      }
       if (m && m.dur) {
         calistir(k, durKomutu(k), (err, out, errout) => {
           if (err) vscode.window.showWarningMessage("yh: durdurma isteği yazılamadı: " + String(errout || err.message).slice(0, 200));
@@ -753,4 +827,4 @@ function activate(context, vscode, calistir) {
 
 function deactivate() {}
 
-module.exports = { bagCoz, kenarCanli, canliDurum, pidYasiyor, beyinIndeks, notAra, okuyucuYolu, notYolu, notSadelestir, notOku, KAYNAK, MOTOR, ozet, eskiMi, yenileKomutu, kenarSayfa, kacis, anlik, sonBakisFark, bildirimMetni, activate, deactivate, sayfa, csp, nonceUret, canliKod, bul, durumMetni, cevapKomutu, durKomutu, duraklatKomutu, duraklatilanlar, isteKomutu, eylemKomutu, bugunTarih, pyBaslat, hesapEtiketi, hesapListe, hesapKomutu };
+module.exports = { bagCoz, kenarCanli, canliDurum, pidYasiyor, beyinIndeks, notAra, okuyucuYolu, notYolu, notSadelestir, notOku, KAYNAK, MOTOR, ozet, eskiMi, yenileKomutu, kenarSayfa, kacis, anlik, sonBakisFark, bildirimMetni, activate, deactivate, sayfa, csp, nonceUret, canliKod, bul, durumMetni, cevapKomutu, durKomutu, yenileUretKomutu, KOS_ISLEM, kosIslemKomutu, kosIslemOnay, duraklatKomutu, duraklatilanlar, isteKomutu, eylemKomutu, bugunTarih, pyBaslat, hesapEtiketi, hesapListe, hesapKomutu };

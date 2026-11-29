@@ -316,6 +316,13 @@ details.hat>summary{list-style:none;display:flex;flex-wrap:wrap;gap:8px 12px;ali
       if (cs.ok) kartDusur(cs.kod);
       return;
     }
+    if (d.kosislemsonuc) { // koşu sonu düğmesi sonucu: düğme geri açılır, sonuç kısa yazılır; veri iletisi düğmeleri yeniden çizer
+      var ks = d.kosislemsonuc;
+      Array.prototype.forEach.call(document.querySelectorAll('button.kosdugme[data-islem="' + String(ks.ad).replace(/"/g, "") + '"]'), function (b) {
+        b.disabled = false; b.classList.remove("gidiyor"); b.title = String(ks.metin || "");
+      });
+      return;
+    }
     if (d.canlidurum !== undefined) { // canlı madde değişince metro/yol yeniden çizilir (Buradasın taşınır); ds.metro seçimi korunur
       var eskiB = window.buradaKod ? window.buradaKod(son || {}, canliD) : ""; canliD = d.canlidurum; bantCiz();
       if (son && window.buradaKod && window.buradaKod(son, canliD) !== eskiB) yolCiz();
@@ -413,6 +420,18 @@ details.hat>summary{list-style:none;display:flex;flex-wrap:wrap;gap:8px 12px;ali
       if (dsp) dsp.textContent = "gönderiliyor…";
       if (vs) vs.postMessage({ cevap: { tur: cv.getAttribute("data-tur"), kod: kd, yanit: yanit, soz: soz } });
       else if (dsp) dsp.textContent = "yalnız VS Code panelinde cevaplanır";
+      return;
+    }
+    if (t.classList.contains("yenile")) { // canlı bant: harita yeniden üretilir, son hâl çizilir (MOT-HRT-38)
+      t.disabled = true; t.textContent = "Yenileniyor…";
+      if (vs) vs.postMessage({ yenile: true }); else location.reload();
+      return;
+    }
+    if (t.classList.contains("kosdugme")) { // Koşu sonu düğmesi: eklenti önce ne olacağını gösterir, onay penceresi açar (MOT-HRT-34b)
+      if (t.disabled) return;
+      t.disabled = true; t.classList.add("gidiyor");
+      if (vs) vs.postMessage({ kosislem: { ad: t.getAttribute("data-islem") } });
+      else { t.disabled = false; t.classList.remove("gidiyor"); t.title = "yalnız VS Code panelinde çalışır"; }
       return;
     }
     if (t.classList.contains("durdur")) { // canlı bant: eldeki madde bitince koşu durur (MOT-HRT-31b)

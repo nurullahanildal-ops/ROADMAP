@@ -106,10 +106,11 @@ kod: MOT-HRT
     - sade:: Düğme basılamıyorsa nedeni Türkçe yazar.
     - efor:: sonnet-medium
     - kanit:: test 1112 koşuldu, 2 hata önceden var (test_bekci, test_kasa_temiz: K-0124 dosya adı); yeni test_kosu_dugmeleri 6/6; ruff + mypy temiz; dosya: motor/yolharitasi/haritaveri.py, harita/kokpit.js, tests/test_kosu_dugmeleri.py
-  - [ ] **34b** Eklentide dört yeni mesaj, onay penceresi ve argüman doğrulama [id:: mot-hrt-34b] ^mot-hrt-34b
+  - [x] **34b** Eklentide dört yeni mesaj, onay penceresi ve argüman doğrulama [id:: mot-hrt-34b] ^mot-hrt-34b
     - kaynak:: [[F-0026 Kokpitte Commit et, Ana dala birleştir, Push et]]
     - sade:: Düğmeye basınca ne olacağı sorulur, onaysız hiçbir şey yapılmaz.
     - efor:: opus-high
+    - kanit:: test 8/8 yeni test_harita_kosislem (beyaz liste, öneri->onay penceresi->uygula, vazgeçte yazma yok, öneri hatasında pencere yok, sürücü canlıyken ret); tam takım 1120 koşuldu, 2 hata önceden var (test_bekci, test_kasa_temiz); ruff + mypy temiz; dosya: eklenti/yh-harita/extension.js, harita/harita.html, tests/test_harita_kosislem.py; not: commit/push/depo motor komutları 33a/b/d/e'de, onlarsız öneri hatası gösterilir
   - [ ] **34c** Testler: geçici depo ve yerel uzak depo, eklenti komut kurucuları, kokpit [id:: mot-hrt-34c] ^mot-hrt-34c
     - kaynak:: [[F-0026 Kokpitte Commit et, Ana dala birleştir, Push et]]
     - sade:: Dört işlem geçici depoda uçtan uca denenir.
