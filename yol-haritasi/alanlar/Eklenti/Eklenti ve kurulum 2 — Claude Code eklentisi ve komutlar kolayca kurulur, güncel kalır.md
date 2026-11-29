@@ -28,9 +28,10 @@ Amaç: Claude Code eklentisi ve komutlar kolayca kurulur, güncel kalır.
     - kaynak:: [[F-0020 Araç denetimi projede gereksiz skill kanca MCP eklentiyi ölç]]
     - efor:: sonnet-medium
     - kanit:: test 5/5 tests/test_uygunluk.py; ruff, mypy temiz; dosya: motor/yolharitasi/uygunluk.py, tests/test_uygunluk.py
-  - [ ] **6c** Ekleme önerisi: yh hat skill adayları ve yapıya uygun skill / MCP; ağ izinliyse arama; kurulum kişiye (test) [id:: ekl-kur-6c] ^ekl-kur-6c
+  - [x] **6c** Ekleme önerisi: yh hat skill adayları ve yapıya uygun skill / MCP; ağ izinliyse arama; kurulum kişiye (test) [id:: ekl-kur-6c] ^ekl-kur-6c
     - kaynak:: [[F-0020 Araç denetimi projede gereksiz skill kanca MCP eklentiyi ölç]]
     - efor:: sonnet-medium
+    - kanit:: test 7/7 tests/test_oneri.py; ruff, mypy temiz; dosya: motor/yolharitasi/oneri.py, tests/test_oneri.py
   - [x] **6d** Uygula: tek soru turu, onayla proje .claude/settings.json'a yazar, yedek ve geri alma; kullanıcı düzeyi yalnız öneri (test) [id:: ekl-kur-6d] ^ekl-kur-6d
     - kaynak:: [[F-0020 Araç denetimi projede gereksiz skill kanca MCP eklentiyi ölç]]
     - efor:: sonnet-medium

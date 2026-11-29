@@ -4042,3 +4042,12 @@
 {"zaman": "2026-11-29T19:57:44+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261129-195744", "sha": "9e42efec6a", "neden": "EKL-KUR-6b öncesi"}
 {"zaman": "2026-11-29T20:11:40+03:00", "olay": "bitti", "id": "ekl-kur-6b", "kanit": "test 5/5 tests/test_uygunluk.py; ruff, mypy temiz; dosya: motor/yolharitasi/uygunluk.py, tests/test_uygunluk.py", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
 {"zaman": "2026-11-29T20:11:51+03:00", "olay": "kos_kaydet", "id": "ekl-kur-6b", "sonuc": "tamam", "ozet": "Yeni testler 5/5, ruff ve mypy temiz. Tam takımda 2 test kırmızı: `test_bekci` ve `test_kasa_temiz`, ikisi de `kararlar/K-0124` dosya adındaki \"Varez\"a takılıyo", "arac": 15, "token": 460003}
+{"zaman": "2026-11-29T20:11:51+03:00", "olay": "kos_commit", "id": "ekl-kur-6b", "sha": "8f021c0", "dosya": 15, "onek": "yh kos"}
+{"zaman": "2026-11-29T20:11:51+03:00", "olay": "kos_sur_tur", "id": "ekl-kur-6b", "sonuc": "TAMAM"}
+{"zaman": "2026-11-29T20:11:52+03:00", "olay": "kos_sur_bitti", "neden": "motor kodu değişti: sürücü yeni süreçte yeniden başlıyor"}
+{"zaman": "2026-11-29T20:11:52+03:00", "olay": "kos_devret", "pid": 58760, "azami": 90, "kip": "kos"}
+{"zaman": "2026-11-29T20:11:52+03:00", "olay": "kos_sur_basla", "kip": "kos"}
+{"zaman": "2026-11-29T20:11:53+03:00", "olay": "basla", "id": "ekl-kur-6c", "zorla": null, "oturum": null}
+{"zaman": "2026-11-29T20:11:53+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261129-201153", "sha": "15d7a440e4", "neden": "EKL-KUR-6c öncesi"}
+{"zaman": "2026-11-29T20:12:39+03:00", "olay": "bitti", "id": "ekl-kur-6c", "kanit": "test 7/7 tests/test_oneri.py; ruff, mypy temiz; dosya: motor/yolharitasi/oneri.py, tests/test_oneri.py", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-29T20:12:42+03:00", "olay": "kos_kaydet", "id": "ekl-kur-6c", "sonuc": "tamam", "ozet": "durum: bitti · Projenin yapısına uyan eksik araçları ve hattın karşılıksız adımlarını önerir. Hiçbirini kurmaz, ağ izni ayarına uyar, kurulum kişide kalır.", "arac": 8, "token": 254324}
