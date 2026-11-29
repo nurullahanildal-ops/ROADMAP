@@ -4033,3 +4033,12 @@
 {"zaman": "2026-11-29T19:56:24+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261129-195624", "sha": "3f9d1348f0", "neden": "EKL-KUR-6a öncesi"}
 {"zaman": "2026-11-29T19:57:38+03:00", "olay": "bitti", "id": "ekl-kur-6a", "kanit": "test 4/4 tests/test_olcum.py; ölçüm 471 oturum sayıldı; dosya: motor/yolharitasi/olcum.py", "tur": ["dosya", "test", "ölçüm"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
 {"zaman": "2026-11-29T19:57:41+03:00", "olay": "kos_kaydet", "id": "ekl-kur-6a", "sonuc": "tamam", "ozet": "durum: bitti · Son 30 günün oturum kayıtlarından hangi kancanın ne kadar bağlam yediği, hangi MCP ve skill'in kaç kez kullanıldığı ölçülüyor; token tahmini de v", "arac": 14, "token": 436959}
+{"zaman": "2026-11-29T19:57:41+03:00", "olay": "kos_commit", "id": "ekl-kur-6a", "sha": "a4f4a31", "dosya": 10, "onek": "yh kos"}
+{"zaman": "2026-11-29T19:57:41+03:00", "olay": "kos_sur_tur", "id": "ekl-kur-6a", "sonuc": "TAMAM"}
+{"zaman": "2026-11-29T19:57:43+03:00", "olay": "kos_sur_bitti", "neden": "motor kodu değişti: sürücü yeni süreçte yeniden başlıyor"}
+{"zaman": "2026-11-29T19:57:43+03:00", "olay": "kos_devret", "pid": 63596, "azami": 91, "kip": "kos"}
+{"zaman": "2026-11-29T19:57:43+03:00", "olay": "kos_sur_basla", "kip": "kos"}
+{"zaman": "2026-11-29T19:57:44+03:00", "olay": "basla", "id": "ekl-kur-6b", "zorla": null, "oturum": null}
+{"zaman": "2026-11-29T19:57:44+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261129-195744", "sha": "9e42efec6a", "neden": "EKL-KUR-6b öncesi"}
+{"zaman": "2026-11-29T20:11:40+03:00", "olay": "bitti", "id": "ekl-kur-6b", "kanit": "test 5/5 tests/test_uygunluk.py; ruff, mypy temiz; dosya: motor/yolharitasi/uygunluk.py, tests/test_uygunluk.py", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-29T20:11:51+03:00", "olay": "kos_kaydet", "id": "ekl-kur-6b", "sonuc": "tamam", "ozet": "Yeni testler 5/5, ruff ve mypy temiz. Tam takımda 2 test kırmızı: `test_bekci` ve `test_kasa_temiz`, ikisi de `kararlar/K-0124` dosya adındaki \"Varez\"a takılıyo", "arac": 15, "token": 460003}
