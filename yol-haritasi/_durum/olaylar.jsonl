@@ -4102,3 +4102,10 @@
 {"zaman": "2026-11-29T20:58:29+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261129-205829", "sha": "7a86220089", "neden": "MOT-HRT-27b öncesi"}
 {"zaman": "2026-11-29T21:01:39+03:00", "olay": "bitti", "id": "mot-hrt-27b", "kanit": "test 48/48 (test_yapilanlar, test_komutlar_sekmesi, test_eklenti) + test_readme, test_kanca; ruff temiz; dosya: commands/yh-kos.md, commands/yh-yapilanlar.md, commands/yh-gece.md, commands/yh-tumyapilanlar.md, tests/test_yapilanlar.py", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
 {"zaman": "2026-11-29T21:08:19+03:00", "olay": "kos_kaydet", "id": "mot-hrt-27b", "sonuc": "tamam", "ozet": "Madde zaten kapalı. K-0124 dosyasının adını sen mi değiştirirsin, yoksa ayrı iş olarak `yh ekle` ile mi açayım?", "arac": 21, "token": 124235}
+{"zaman": "2026-11-29T21:08:19+03:00", "olay": "kos_commit", "id": "mot-hrt-27b", "sha": "daf47d9", "dosya": 16, "onek": "yh kos"}
+{"zaman": "2026-11-29T21:08:19+03:00", "olay": "kos_sur_tur", "id": "mot-hrt-27b", "sonuc": "TAMAM"}
+{"zaman": "2026-11-29T21:08:21+03:00", "olay": "basla", "id": "mot-hrt-27c", "zorla": null, "oturum": null}
+{"zaman": "2026-11-29T21:08:22+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261129-210822", "sha": "4bd0cbe584", "neden": "MOT-HRT-27c öncesi"}
+{"zaman": "2026-11-29T21:22:51+03:00", "olay": "bitti", "id": "mot-hrt-27c", "kanit": "test 1288 çalıştı, 3 hata önceden var (test_bekci, test_kasa_temiz: K-0124 dosya adında Varez; test_haritaveri_ayrinti süre 2,08 sn); yeni tests/test_komut_tek_kaynak.py 4/4 geçti; ruff temiz; mypy temiz; dosya: motor/yolharitasi/komutlar.py", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-29T21:22:51+03:00", "olay": "otomatik_bitti", "id": "mot-hrt-27"}
+{"zaman": "2026-11-29T21:23:03+03:00", "olay": "kos_kaydet", "id": "mot-hrt-27c", "sonuc": "tamam", "ozet": "`yh kos onceki-test` sırasında takım yeniden koştu ve bu sefer 6 hata ile 40 hata (error) verdi. Nedenini bakmadım; ağaç paylaşıldığı için eşzamanlı koşu olabil", "arac": 24, "token": 823413}

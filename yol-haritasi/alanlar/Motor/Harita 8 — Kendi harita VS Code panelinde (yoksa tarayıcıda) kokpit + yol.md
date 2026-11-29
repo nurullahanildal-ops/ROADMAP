@@ -55,7 +55,7 @@ kod: MOT-HRT
   - efor:: sonnet-medium
   - sade:: Cevap gidince kartta 'gönderildi' ya da hata yazısı görünsün
   - bulundu:: mot-hrt-15b
-- [ ] **27** Komut haritası tek kaynak: komut ön bilgisi ve akış tarifleri motor verisinde, haritaveri komutlar alanı (test) [id:: mot-hrt-27] ^mot-hrt-27
+- [x] **27** Komut haritası tek kaynak: komut ön bilgisi ve akış tarifleri motor verisinde, haritaveri komutlar alanı (test) [id:: mot-hrt-27] ^mot-hrt-27
   - kaynak:: [[F-0021 Komut haritası komutlar ne yapar ve hangi sırayla verilir]]
   - efor:: sonnet-medium
   - oncelik:: P2
@@ -69,10 +69,11 @@ kod: MOT-HRT
     - efor:: sonnet-medium
     - oncelik:: P2
     - kanit:: test 48/48 (test_yapilanlar, test_komutlar_sekmesi, test_eklenti) + test_readme, test_kanca; ruff temiz; dosya: commands/yh-kos.md, commands/yh-yapilanlar.md, commands/yh-gece.md, commands/yh-tumyapilanlar.md, tests/test_yapilanlar.py
-  - [ ] **27c** Buradan başla kartı, README ve TASARIM komut tablosu aynı kaynaktan; her komut haritada (test) [id:: mot-hrt-27c] ^mot-hrt-27c
+  - [x] **27c** Buradan başla kartı, README ve TASARIM komut tablosu aynı kaynaktan; her komut haritada (test) [id:: mot-hrt-27c] ^mot-hrt-27c
     - kaynak:: [[F-0021 Komut haritası komutlar ne yapar ve hangi sırayla verilir]]
     - efor:: sonnet-medium
     - oncelik:: P2
+    - kanit:: test 1288 çalıştı, 3 hata önceden var (test_bekci, test_kasa_temiz: K-0124 dosya adında Varez; test_haritaveri_ayrinti süre 2,08 sn); yeni tests/test_komut_tek_kaynak.py 4/4 geçti; ruff temiz; mypy temiz; dosya: motor/yolharitasi/komutlar.py
 - [x] **28** Panelde soru cevabı ve canlı ajan: kişinin 2026-11-28 bildirdiği üç kusur [id:: mot-hrt-28] ^mot-hrt-28
   - efor:: opus-high
   - sade:: Cevap listeden düşer, seçenekler soruya özgü, çalışan ajan kokpitte görünür

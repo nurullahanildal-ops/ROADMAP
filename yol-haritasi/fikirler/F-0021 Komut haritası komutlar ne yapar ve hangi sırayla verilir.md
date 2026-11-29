@@ -8,7 +8,8 @@ boyut: M
 merdiven: 1
 dogrulandi: evet
 maddeler: mot-hrt-27, mot-hrt-27a, mot-hrt-27b, mot-hrt-27c
-ilerleme: 2/4
+ilerleme: 4/4
+uygulandi: 2026-11-29
 ---
 # F-0021 Komut haritası: komutlar ne yapar ve hangi sırayla verilir, panelde görünür
 

@@ -57,6 +57,51 @@ TARIFLER: list[tuple[str, str, list[tuple[str, str]]]] = [
     ]),
 ]
 
+# Kısa yol tablosu (README, TASARIM §6) ve "Buradan başla" kartı: aynı kaynak, elle ikinci kopya yok.
+KISA: dict[str, str] = {
+    "yh": "Kaldığın yerden sür (boş = devam)",
+    "yh-fikir": "Yeni fikir: soru turu, araştırma, haritaya yerleştirme",
+    "yh-kos": "Gündüz koşusu: alt ajan zinciri, sen yazınca durur",
+    "yh-gece": "Gece koşusu: limitte bekler, sabaha rapor bırakır",
+    "yh-sorgula": "Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala",
+    "yh-yapilanlar": "Son koşuda yapılanlar, sade dille",
+    "yh-tumyapilanlar": "Başından beri yapılanların tamamı",
+}
+TUREV: list[tuple[str, str]] = [
+    ("/yh <ID>", "O maddeyi başlat"),
+    ("/yh sorular", "Bekleyen soruları tek turda sor"),
+    ("/yh pano", "İlerleme + harita paneli"),
+    ("/yh <not>", "Önceki çıktıya ek not"),
+]
+EK_SATIR: list[tuple[str, str]] = [("\"projeme kur\"", "`yh-kur` skill'i: keşif + kurulum planı")]
+BASLA: list[tuple[str, str]] = [
+    ("/yh", "kaldığın yerden sürer, sıradaki adımı söyler"),
+    ("/yh-kur", "bu projeye yh kurar"),
+    ("yh ekle", "haritaya iş ekler"),
+    ("yh goster <ID>", "bir işin ayrıntısını gösterir"),
+]
+IS_BAS, IS_SON = "<!-- komut-tablosu:basla -->", "<!-- komut-tablosu:son -->"
+
+
+def kisa_satirlar(kaynak: Path = KAYNAK) -> list[tuple[str, str]]:
+    """Kısa yol satırları: komut dosyaları (ön bilgi sırası: ad) + türevler + ek satırlar."""
+    satir: list[tuple[str, str]] = []
+    for k in komut_listesi(kaynak):
+        ad = k["ad"]
+        satir.append((ad, KISA.get(ad.lstrip("/"), k["ne"])))
+        if ad == "/yh":
+            satir += TUREV
+    return satir + EK_SATIR
+
+
+def md_tablo(kaynak: Path = KAYNAK) -> str:
+    """README ve TASARIM'a girecek Markdown tablosu (işaretler arası)."""
+    sat = ["| Komut | Ne yapar |", "|---|---|"]
+    for c, n in kisa_satirlar(kaynak):
+        hucre = c if c.startswith('"') else "`" + c + "`"
+        sat.append("| " + hucre + " | " + n + " |")
+    return "\n".join(sat)
+
 
 def _on_bilgi(yol: Path) -> dict[str, str]:
     metin = yol.read_text(encoding="utf-8")
@@ -93,6 +138,7 @@ def siradaki(anahtar: str, kurulu: bool, soru: int, canli: bool) -> int:
 def komutlar(kurulu: bool = True, soru: int = 0, canli: bool = False, kaynak: Path = KAYNAK) -> dict[str, Any]:
     return {
         "liste": komut_listesi(kaynak),
+        "basla": [{"komut": c, "ne": n} for c, n in BASLA],
         "tarifler": [
             {"anahtar": k, "ad": ad, "siradaki": siradaki(k, kurulu, soru, canli),
              "adimlar": [{"komut": c, "ne": n} for c, n in adimlar]}
