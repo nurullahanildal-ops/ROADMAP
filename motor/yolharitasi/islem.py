@@ -20,8 +20,25 @@ from .harita import Harita, Sorun
 from .hata import YhHata
 from .sira import bekleme_nedeni, korunan_kapisi, onayli, plan_kapisi
 
-SORUN_TURLERI = ("engel", "hata", "karar", "dis", "borc")
+SORUN_TURLERI = ("engel", "hata", "karar", "dis", "borc", "guvenlik")
 BORC_ONCELIK = "P2"  # borç (eski bağımlılık, teknik borç) bloklamaz: çözüm sıraya normal öncelikle girer (MOT-BAS-2f)
+# Güvenlik açığı ciddiyeti (MOT-BAS-37a, F-0030): kritik engel + P0; ötekiler yalnız kayıt, çözüm istenirse bu öncelikle.
+CIDDIYETLER = ("kritik", "yuksek", "orta", "dusuk")
+CIDDIYET_ONCELIK = {"kritik": "P0", "yuksek": "P1", "orta": "P2", "dusuk": "P3"}
+ENGELLEYEN_TURLER = ("engel", "dis", "karar")
+
+
+def ciddiyet_oku(deger: str) -> str:
+    """`yüksek` / `Düşük` / `KRİTİK` -> `yuksek` / `dusuk` / `kritik`; tanınmazsa YhHata."""
+    d = deger.strip().translate(str.maketrans("İIıüÜşŞöÖçÇğĞ", "iiiuussoocCgg")).lower()
+    if d not in CIDDIYETLER:
+        raise YhHata(f"--ciddiyet {'|'.join(CIDDIYETLER)}")
+    return d
+
+
+def engelleyen(s: Sorun) -> bool:
+    """Açıkken maddeyi `[!]` / `[?]` tutan sorun: engel, dış, karar ve kritik güvenlik açığı."""
+    return s.tur in ENGELLEYEN_TURLER or (s.tur == "guvenlik" and s.ciddiyet == "kritik")
 HARFLER = "abcdefghijklmnopqrstuvwxyz"
 GECERSIZ_AD = re.compile(r'[\\/:*?"<>|#^\[\]]')
 
@@ -526,11 +543,22 @@ def sorun(
     kanit: str = "",
     bekle: str = "",
     sinif: str = "",
+    ciddiyet: str = "",
 ) -> dict[str, Any]:
     """Sorun kaydı (§7). `sinif`: kos teşhis turunun neden sınıfı (MOT-KOS-43: kapi, bagimlilik, buyuk, dis, hata);
-    kayda `sinif:` olarak, olaya `sinif` alanı olarak yazılır."""
+    kayda `sinif:` olarak, olaya `sinif` alanı olarak yazılır. `guvenlik` türü `ciddiyet` ister (MOT-BAS-37a): kritik açık
+    engel gibi davranır (madde `[!]`, çözüm P0, madde ona bağlanır; biten maddede `hata` gibi madde `[x]` kalır), ötekiler
+    yalnız kayıttır; `--cozum` verilirse çözüm ciddiyete göre P1 / P2 / P3 olur, madde bağlanmaz."""
     if tur not in SORUN_TURLERI:
         raise YhHata(f"--tur {'|'.join(SORUN_TURLERI)}")
+    if tur == "guvenlik":
+        if not ciddiyet:
+            raise YhHata(f"--tur guvenlik --ciddiyet {'|'.join(CIDDIYETLER)} ister")
+        ciddiyet = ciddiyet_oku(ciddiyet)
+        if ciddiyet == "kritik" and cozum is None:
+            cozum = "yeni"
+    elif ciddiyet:
+        raise YhHata("--ciddiyet yalnız --tur guvenlik ile")
     if cozum == "fikir":
         raise YhHata("--cozum fikir: fikir hattı Y2'de gelir; şimdilik --cozum yeni")
     if tur == "hata" and cozum is None:
@@ -556,6 +584,8 @@ def sorun(
             satirlar.append(f"etiket: {etiket}")
         if sinif:
             satirlar.append(f"sinif: {sinif}")
+        if ciddiyet:
+            satirlar.append(f"ciddiyet: {ciddiyet}")
         satirlar += ["---", f"# {sid} {baslik}", "", f"- Madde: [[{m.alan.yol.stem}#^{m.blok or m.id}|{m.kod}]]"]
         satirlar.append(f"- Belirti: {belirti or baslik}")
         if kanit:
@@ -564,6 +594,13 @@ def sorun(
         sonuc: dict[str, Any] = {"sorun": sid, "madde": m.kod, "yol": str(yol)}
 
         cozum_id: str | None = None
+        bagla = tur not in ("hata", "borc", "guvenlik")
+        if tur == "guvenlik":
+            sonuc["ciddiyet"] = ciddiyet
+            if ciddiyet == "kritik" and h.etkin(m) != "x":
+                _kutu(ayar, m.id, "!")
+                _alan(ayar, m.id, "sorun", sid, coklu=True)
+                bagla = True
         if tur in ("engel", "dis"):
             _kutu(ayar, m.id, "!")
             _alan(ayar, m.id, "sorun", sid, coklu=True)
@@ -576,7 +613,7 @@ def sorun(
             _alan(ayar, m.id, "sorun", sid, coklu=True)
 
         if cozum and tur != "karar":
-            oncelik = BORC_ONCELIK if tur == "borc" else "P0"
+            oncelik = BORC_ONCELIK if tur == "borc" else CIDDIYET_ONCELIK[ciddiyet] if tur == "guvenlik" else "P0"
             if cozum == "yeni":
                 hedef_alan = alan or m.alan.kod
                 cozum_id = _ekle_kilitsiz(ayar, hedef_alan, f"Çözüm: {baslik}", {"oncelik": oncelik, "sorun": sid})
@@ -585,12 +622,15 @@ def sorun(
                 cozum_id = cm.id
                 _alan(ayar, cozum_id, "oncelik", oncelik)
                 _alan(ayar, cozum_id, "sorun", sid, coklu=True)
-            if tur not in ("hata", "borc"):
+            if bagla:
                 _bagimli(ayar, m.id, cozum_id)
             _on_ayarla(yol, "cozum", cozum_id)
             sonuc["cozum"] = _yukle(ayar).madde(cozum_id).kod
             sonuc["oncelik"] = oncelik
-        _olay(ayar, "sorun", sorun=sid, id=m.id, tur=tur, cozum_id=cozum_id, neden=baslik, sinif=sinif or None)
+        _olay(
+            ayar, "sorun", sorun=sid, id=m.id, tur=tur, cozum_id=cozum_id, neden=baslik, sinif=sinif or None,
+            ciddiyet=ciddiyet or None,
+        )
         return sonuc
 
 
@@ -667,7 +707,7 @@ def _sorun_kapat(ayar: Ayar, h: Harita, s: Sorun, not_: str, ders: str) -> list[
         acik_baska = [
             x
             for x in h.sorunlar.values()
-            if x is not s and x.durum == "acik" and x.madde == m.id and x.tur in ("engel", "dis", "karar")
+            if x is not s and x.durum == "acik" and x.madde == m.id and engelleyen(x)
         ]
         if not acik_baska:
             _kutu(ayar, m.id, " ")

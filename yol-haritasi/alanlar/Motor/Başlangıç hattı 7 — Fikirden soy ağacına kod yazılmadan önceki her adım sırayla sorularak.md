@@ -30,11 +30,12 @@ efor: opus-high
   - sade:: Kurulum ve yarım proje akışındaki yeni adımlar testle denetlenir.
   - efor:: sonnet-medium
   - kanit:: test 4/4 tests/test_bas36_belge.py (sıra: toplama boşluk ile ayıklama arasında, hat.md tablo + toplama bölümü, yh-kur Toplama/Git satırı/düğmeler/36c, TASARIM §22 güncel ve 'henüz yok' kalktı) · etkilenen 34/34 (yarim_sira, kur_git, kur_ozet, yarim_topla, readme) · dosya: docs/TASARIM.md §22.2-22.4 + §28 madde 7; skills/yh-kur/SKILL.md · ruff + mypy temiz · tam takım 1360 testte 4 kırmızı önceden var (test_ad_yok, test_dosya_adinda_yok, webview test_durum_* ikisi)
-- [ ] **37a** Sorun türü guvenlik + ciddiyet (kritik, yüksek, orta, düşük); kritik engel + P0, öteki kayıt [id:: mot-bas-37a] ^mot-bas-37a
+- [x] **37a** Sorun türü guvenlik + ciddiyet (kritik, yüksek, orta, düşük); kritik engel + P0, öteki kayıt [id:: mot-bas-37a] ^mot-bas-37a
   - ust:: mot-bas-37
   - kaynak:: [[F-0030 Güvenlik baştan sona kurulumda tara, yolda kaydet]]
   - sade:: Açık ciddiyetiyle kaydedilir; kritik olan işi durdurur ve öne geçer.
   - efor:: opus-high
+  - kanit:: test 7/7 tests/test_sorun_guvenlik.py (kritik: madde [!] + çözüm P0 + bağlı + imleç çözüme, çözüm bitince madde açılır; yuksek/orta/dusuk yalnız kayıt: madde, sıra, madde sayısı değişmez; --cozum ile P1/P3 bağsız; biten maddede kritik [x] kalır; kritik açıkken başka sorun kapanınca madde [!] kalır; ciddiyetsiz/bilinmeyen/yanlış tür reddi; CLI --ciddiyet) · etkilenen 36/36 (sorun, sorun_ders_uyari, haritaveri_sorun, ayikla) · tam takım 1367 testte 4 kırmızı önceden var (test_ad_yok, test_dosya_adinda_yok, webview test_durum_* ikisi) · ruff + mypy temiz · dosya: motor/yolharitasi/islem.py, harita.py, cli.py; docs/TASARIM.md §7
 - [ ] **37b** yh guvenlik liste: açık, düzeldi, doğrulandı [id:: mot-bas-37b] ^mot-bas-37b
   - ust:: mot-bas-37
   - kaynak:: [[F-0030 Güvenlik baştan sona kurulumda tara, yolda kaydet]]
