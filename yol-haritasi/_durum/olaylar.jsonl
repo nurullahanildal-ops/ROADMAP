@@ -3679,3 +3679,12 @@
 {"zaman": "2026-11-29T14:57:49+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261129-145749", "sha": "b5dd4a6d2d", "neden": "MOT-HRT-33c öncesi"}
 {"zaman": "2026-11-29T15:10:00+03:00", "olay": "bitti", "id": "mot-hrt-33c", "kanit": "test 8/8 (test_birlestir: dokunmadan sınama, arşiv etiketi, --no-ff birleşme, çakışmada değişmez, geri alma, kapalı nedenler, cli); ruff + mypy temiz; tam takımdaki 2 hata önceden var (onceki-test); dosya: motor/yolharitasi/birlestir.py, tests/test_birlestir.py, motor/yolharitasi/cli.py", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
 {"zaman": "2026-11-29T15:10:07+03:00", "olay": "kos_kaydet", "id": "mot-hrt-33c", "sonuc": "tamam", "ozet": "durum: bitti · Gece dalı artık tek komutla ana dala katılıyor; önce dokunmadan sınanıyor, çakışırsa hiçbir şey değişmiyor, eski uç etiketle saklanıyor.", "arac": 28, "token": 1344956}
+{"zaman": "2026-11-29T15:10:08+03:00", "olay": "kos_commit", "id": "mot-hrt-33c", "sha": "72b586c", "dosya": 13, "onek": "yh kos"}
+{"zaman": "2026-11-29T15:10:08+03:00", "olay": "kos_sur_tur", "id": "mot-hrt-33c", "sonuc": "TAMAM"}
+{"zaman": "2026-11-29T15:10:09+03:00", "olay": "kos_sur_bitti", "neden": "motor kodu değişti: sürücü yeni süreçte yeniden başlıyor"}
+{"zaman": "2026-11-29T15:10:09+03:00", "olay": "kos_devret", "pid": 2656, "azami": 96, "kip": "kos"}
+{"zaman": "2026-11-29T15:10:09+03:00", "olay": "kos_sur_basla", "kip": "kos"}
+{"zaman": "2026-11-29T15:10:10+03:00", "olay": "basla", "id": "mot-hrt-34a", "zorla": null, "oturum": null}
+{"zaman": "2026-11-29T15:10:10+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261129-151010", "sha": "08576ed018", "neden": "MOT-HRT-34a öncesi"}
+{"zaman": "2026-11-29T15:16:50+03:00", "olay": "bitti", "id": "mot-hrt-34a", "kanit": "test 1112 koşuldu, 2 hata önceden var (test_bekci, test_kasa_temiz: K-0124 dosya adı); yeni test_kosu_dugmeleri 6/6; ruff + mypy temiz; dosya: motor/yolharitasi/haritaveri.py, harita/kokpit.js, tests/test_kosu_dugmeleri.py", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-29T15:16:57+03:00", "olay": "kos_kaydet", "id": "mot-hrt-34a", "sonuc": "tamam", "ozet": "- Düğmeler henüz basınca iş yapmıyor. Onay penceresi ve komut çağrısı 34b'nin işi.", "arac": 18, "token": 723439}

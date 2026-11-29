@@ -17,7 +17,7 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
-from . import beyin, cizim, git, kalip, olay
+from . import beyin, cizim, git, kalip, olay, toplama
 from .ayar import Ayar
 from .bicim import BITMIS, Madde
 from .bilgi import kararlar as bilgi_kararlar
@@ -413,6 +413,51 @@ def _saglik(olaylar: list[dict[str, Any]]) -> dict[str, Any]:
     return sonuc
 
 
+def kosu_dugmeleri(ayar: Ayar, c: dict[str, Any], canli: bool) -> list[dict[str, Any]]:
+    """Koşu sonu dört düğme (MOT-HRT-34a, F-0026): her biri {ad, etiket, acik, neden}; kapalıysa neden düz Türkçe.
+    Salt okur: git'e yazmaz, ağa çıkmaz. Basış işi MOT-HRT-34b'de (eklenti onay penceresi)."""
+    from . import birlestir
+
+    def g(*a: str) -> tuple[int, str]:
+        rc, cikti, _ = birlestir._g(ayar, *a)
+        return rc, cikti
+
+    def d(ad: str, etiket: str, neden: str = "") -> dict[str, Any]:
+        return {"ad": ad, "etiket": etiket, "acik": not neden, "neden": neden}
+
+    if g("rev-parse", "--git-dir")[0] != 0:
+        n = "Bu klasör git deposu değil."
+        return [d("commit", "Commit et", n), d("birlestir", "Ana dala birleştir", n),
+                d("push", "Push et", n), d("depo", "Özel depo aç", n)]
+    kos_n = "Koşu sürüyor, bitince dene." if canli else ""
+    sayi = int(c.get("sayi") or 0)
+    commit = kos_n or ("" if sayi else "Commit'lenecek değişiklik yok.")
+    bd = birlestir.sina(ayar)
+    if bd.neden:
+        bn = bd.neden[:1].upper() + bd.neden[1:] + ("" if bd.neden.endswith(".") else ".")
+    elif bd.cakisma:
+        bn = f"Çakışma var ({len(bd.cakisma)} dosya): birleştirilemez, önce çöz."
+    else:
+        bn = ""
+    rc, uzaklar = g("remote")
+    uzak = uzaklar.split()[0] if rc == 0 and uzaklar.split() else ""
+    if canli:
+        pn = kos_n
+    elif not uzak:
+        pn = "Uzak depo yok: önce Özel depo aç."
+    elif birlestir.birlesmemis(ayar):
+        pn = "Gece dalı ana dala birleşmedi: önce Ana dala birleştir."
+    else:
+        pn = ""
+        ana = birlestir.ana_dal(ayar)
+        rc2, onde = g("rev-list", "--count", f"{uzak}/{ana}..{ana}") if ana else (1, "")
+        if rc2 == 0 and onde == "0":
+            pn = "Gönderilecek commit yok."
+    depo = kos_n or (f"Uzak depo zaten var ({uzak})." if uzak else "")
+    return [d("commit", "Commit et", commit), d("birlestir", "Ana dala birleştir", kos_n or bn), d("push", "Push et", pn),
+            d("depo", "Özel depo aç", depo)]
+
+
 def kosu_sonu(h: Harita, c: dict[str, Any], olaylar: list[dict[str, Any]], kisiden: dict[str, Any]) -> dict[str, Any]:
     """Koşu sonu özeti (MOT-KOS-49a): commit'lenmemiş değişiklik madde başına ve sahipsiz, açık sorunlar, son retler ve
     kişiyi bekleyen sorular; her satır düz Türkçe tek cümle, `kod` doluysa tık o işin notunu açar. Yan etkisiz."""
@@ -439,7 +484,7 @@ def kosu_sonu(h: Harita, c: dict[str, Any], olaylar: list[dict[str, Any]], kisid
     for q in kisiden.get("sorular") or []:
         soru = str(q.get("soru") or q.get("baslik") or "")[:80]
         ekle("soru", f"Cevabını bekleyen soru: {soru}", "Panelde cevapla.", q.get("kod"))
-    return {"sayi": len(satirlar), "satirlar": satirlar}
+    return {"sayi": len(satirlar), "satirlar": satirlar, "dugmeler": []}
 
 
 def pano(ayar: Ayar, h: Harita, otomatik: bool = False) -> dict[str, Any]:
@@ -450,16 +495,19 @@ def pano(ayar: Ayar, h: Harita, otomatik: bool = False) -> dict[str, Any]:
     m = imlec(h, otomatik)
     cm = _commitlenmemis(ayar, h, degisen, sahibi)
     ki = _kisiden(h, otomatik, ayar)
+    su = _surucu(ayar, olaylar)
+    ks = kosu_sonu(h, cm, olaylar, ki)
+    ks["dugmeler"] = kosu_dugmeleri(ayar, cm, bool(su.get("canli")))
     return {
         "kaldigimiz_yer": _kaldik(h, son_m, son, otomatik),
         "simdi": {**_madde(h, m), "yapiliyor": m.kutu == "/"} if m else None,
         "son_devir": _son_devir(ayar, olaylar, h, otomatik),
         "commitlenmemis": cm,
-        "kosu_sonu": kosu_sonu(h, cm, olaylar, ki),
+        "kosu_sonu": ks,
         "siradaki": [_madde(h, x) for x in sirala(h, otomatik) if x.kutu != "/"][:SIRADAKI],
         "kisiden": ki,
         "bitis": _bitis(ayar, h),
-        "surucu": _surucu(ayar, olaylar),
+        "surucu": su,
     }
 
 
@@ -781,6 +829,7 @@ def _veri(ayar: Ayar, h: Harita, otomatik: bool) -> dict[str, Any]:
         "saglik": _saglik(olaylar),
         "sorunlar": sor,
         "istekler": istekler(ayar),
+        "toplama": toplama.panel(ayar),
         "kararlar": kar,
         "zaman": zaman,
         "ayrinti": ayrinti(ayar, h, kar, sor["dersler"]),

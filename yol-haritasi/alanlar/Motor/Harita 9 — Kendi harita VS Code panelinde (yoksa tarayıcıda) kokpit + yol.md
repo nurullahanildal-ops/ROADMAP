@@ -101,10 +101,11 @@ kod: MOT-HRT
   - kaynak:: [[F-0026 Kokpitte Commit et, Ana dala birleştir, Push et]]
   - sade:: Kokpitte dört düğme olur, her biri önce onay penceresi açar.
   - efor:: sonnet-medium
-  - [ ] **34a** Kokpit koşu sonu panelinde dört düğme; kapalıysa nedeni yazılı [id:: mot-hrt-34a] [dependsOn:: mot-kos-49a] ^mot-hrt-34a
+  - [x] **34a** Kokpit koşu sonu panelinde dört düğme; kapalıysa nedeni yazılı [id:: mot-hrt-34a] [dependsOn:: mot-kos-49a] ^mot-hrt-34a
     - kaynak:: [[F-0026 Kokpitte Commit et, Ana dala birleştir, Push et]]
     - sade:: Düğme basılamıyorsa nedeni Türkçe yazar.
     - efor:: sonnet-medium
+    - kanit:: test 1112 koşuldu, 2 hata önceden var (test_bekci, test_kasa_temiz: K-0124 dosya adı); yeni test_kosu_dugmeleri 6/6; ruff + mypy temiz; dosya: motor/yolharitasi/haritaveri.py, harita/kokpit.js, tests/test_kosu_dugmeleri.py
   - [ ] **34b** Eklentide dört yeni mesaj, onay penceresi ve argüman doğrulama [id:: mot-hrt-34b] ^mot-hrt-34b
     - kaynak:: [[F-0026 Kokpitte Commit et, Ana dala birleştir, Push et]]
     - sade:: Düğmeye basınca ne olacağı sorulur, onaysız hiçbir şey yapılmaz.

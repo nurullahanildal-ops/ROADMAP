@@ -15,6 +15,7 @@ var SIMGE = {
   beklenen: '<circle cx="8" cy="8" r="6.5"/><path d="M6.2 6.2a1.9 1.9 0 1 1 2.7 1.7c-.6.3-.9.7-.9 1.3M8 11.6v.1"/>',
   sorunlar: '<circle cx="8" cy="8" r="6.5"/><path d="M5 8.2l2 2 4-4.4"/>',
   kosusonu: '<path d="M3 2v12M3 3h9l-2 3 2 3H3"/>',
+  toplama: '<path d="M2 4.5h12M2 8h12M2 11.5h7"/><path d="M11 10l1.5 1.5L15 9"/>',
   hatalar: '<path d="M8 2L1.8 13h12.4z"/><path d="M8 6.5v3M8 11.4v.1"/>',
   bitis: '<path d="M3 14V2.5M3 3h9l-2 2.7 2 2.7H3"/>',
   gun: '<path d="M2.5 13.5v-5M6.5 13.5v-9M10.5 13.5v-6M14 13.5H1.5"/>',
@@ -215,11 +216,14 @@ function devamHesaplari(v) {
   return h;
 }
 
+// Yenile (MOT-HRT-38): haritayı diskten yeniden üretip son hâli çizer; VS Code dışında sayfayı yeniden yükler.
+var YENILE = ' <button type="button" class="yenile" title="Haritayı yeniden üretir ve son hâli gösterir">Yenile</button>';
+
 function duraklatBantHtml(kod, kip, v) {
   var hs = devamHesaplari(v);
   var gec = hs.length > 1 ? '<p class="sade">Hesapla devam et: ' + hs.map(function (h) { return hesapGec(h, kod, h, true); }).join(" ") + "</p>" : "";
   return '<section class="canlibant duraklatildi"><div class="cb-ust"><span class="nabiz sonuk" aria-hidden="true"></span><b>' + kip + " duraklatıldı:</b> " +
-    ac("madde", kod, '<b class="kod">' + esc(kod) + "</b>") + ' <button type="button" class="devam" data-kod="' + esc(kod) + '" title="Duraklatmayı kaldırır; ara kayıttan sürer">Devam et</button></div>' +
+    ac("madde", kod, '<b class="kod">' + esc(kod) + "</b>") + ' <button type="button" class="devam" data-kod="' + esc(kod) + '" title="Duraklatmayı kaldırır; ara kayıttan sürer">Devam et</button>' + YENILE + "</div>" +
     '<div class="cb-bilgi sade">İlerleme ara kayda yazıldı; başka iş yapılmıyor. Devam edince kaldığı yerden sürer.</div>' + gec + "</section>";
 }
 
@@ -239,7 +243,7 @@ function canliBantHtml(c, su, simdi, v) {
     }).join("");
     var dkl = c.kod ? '<button type="button" class="duraklat" data-kod="' + esc(c.kod) + '" title="Maddeyi hemen ara kayıtla bırakır; Devam et ile sürer">Duraklat</button>' : "";
     return '<section class="canlibant calisiyor" aria-live="polite"><div class="cb-ust"><span class="nabiz" aria-hidden="true"></span><b>' + kip + " çalışıyor:</b> " +
-      ac("madde", c.kod, '<b class="kod">' + esc(c.kod) + "</b>") + " " + esc(c.baslik || "") + " " + dkl + " " + dur + '</div><div class="cb-bilgi sade">' + bilgi + "</div>" +
+      ac("madde", c.kod, '<b class="kod">' + esc(c.kod) + "</b>") + " " + esc(c.baslik || "") + YENILE + " " + dkl + " " + dur + '</div><div class="cb-bilgi sade">' + bilgi + "</div>" +
       (ad ? '<ol class="cb-adim">' + ad + "</ol>" : '<p class="sade">Adım bekleniyor…</p>') + "</section>";
   }
   var sc = su.son_cikis || null, neden = sc ? String(sc.neden || "").replace(/^DUR\s+/, "") : "";
@@ -247,7 +251,7 @@ function canliBantHtml(c, su, simdi, v) {
   return '<section class="canlibant durdu"><div class="cb-ust"><span class="nabiz sonuk" aria-hidden="true"></span><b>' + kip + " çalışmıyor</b>" +
     (neden ? ' <span class="sade">· son çıkış' + (saat ? " " + esc(saat) : "") + ": " + esc(neden) + "</span>" : "") +
     (c.kod ? ' <span class="sade">· son iş ' + esc(c.kod) + (c.adimlar && c.adimlar.length ? ", " + c.adimlar.length + "+ adım" : "") + "</span>" : "") +
-    ' <span class="sade">· başlatmak için <code>/yh-kos</code></span></div></section>';
+    ' <span class="sade">· başlatmak için <code>/yh-kos</code></span>' + YENILE + "</div></section>";
 }
 
 function sorunlar(v) {
@@ -256,6 +260,26 @@ function sorunlar(v) {
   var g = o.length ? liste(o) : "<p>Açık sorun yok.</p>";
   if ((s.engellenen || []).length) g += "<p>Engellenen: " + s.engellenen.map(esc).join(", ") + "</p>";
   return kutu("sorunlar", "Sorunlar (" + acik.length + ")", g);
+}
+
+// Toplama paneli (MOT-BAS-35a, F-0027): envanter sayıları, kalem başına öneri, Onayla / Reddet (yh toplama). Envanter yoksa görünmez.
+function toplamaPanel(v) {
+  var t = v.toplama;
+  if (!t) return "";
+  var say = (t.sayilar || []).filter(function (s) { return s.sayi > 0; }).map(function (s) {
+    return '<span class="tsayi" data-tur="' + esc(s.tur) + '">' + esc(s.ad) + " <b>" + Number(s.sayi) + "</b></span>";
+  });
+  var g = '<p class="tsayilar">' + (say.length ? say.join(" · ") : "Dağınık iş bulunmadı.") + "</p>";
+  var o = (t.kalemler || []).map(function (k) {
+    var ust = "<b>" + esc(k.ad) + '</b> <span class="sade">' + esc(k.tur) + (k.ozet ? " · " + esc(k.ozet) : "") + "</span>" +
+      '<div>Öneri: <b class="toneri">' + esc(k.oneri_ad || k.oneri) + "</b>" + (k.neden ? ' <span class="sade">' + esc(k.neden) + "</span>" : "") + "</div>";
+    if (k.karar) return ust + '<div class="tkarar sade" data-karar="' + esc(k.karar) + '">' + (k.karar === "onay" ? "Onaylandı" : "Reddedildi") +
+      (k.soz ? ": " + esc(k.soz) : "") + "</div>";
+    return ust + cevapSatiri("toplama", k.id, []) + ' <span class="cevapdurum sade" data-kod="' + esc(k.id) + '"></span>';
+  });
+  if (o.length) g += liste(o);
+  var ozet = (t.kalemler || []).length ? " · " + t.bekleyen + " onay bekliyor" : "";
+  return kutu("toplama", "Toplama (" + Number(t.toplam || 0) + ozet + ")", g);
 }
 
 function hatalar(v) {
@@ -281,7 +305,11 @@ function kosuSonu(p) {
     var m = s.kod ? ac("madde", s.kod, esc(s.metin)) : esc(s.metin);
     return m + ' <span class="sade">' + esc(s.ne_yapmali) + "</span>";
   });
-  return kutu("kosusonu", "Koşu sonu (" + (k.sayi || 0) + ")", o.length ? liste(o) : "<p>Koşu sonunda kalan iş yok.</p>");
+  var dg = (k.dugmeler || []).map(function (d) {
+    return '<div class="kdugme"><button type="button" class="kosdugme" data-islem="' + esc(d.ad) + '"' + (d.acik ? "" : " disabled") + ">" + esc(d.etiket) + "</button>" +
+      (d.acik ? "" : ' <span class="sade kneden">' + esc(d.neden) + "</span>") + "</div>";
+  }).join("");
+  return kutu("kosusonu", "Koşu sonu (" + (k.sayi || 0) + ")", (dg ? '<div class="kdugmeler">' + dg + "</div>" : "") + (o.length ? liste(o) : "<p>Koşu sonunda kalan iş yok.</p>"));
 }
 
 function bitis(p) {
@@ -416,7 +444,7 @@ function mdCiz(md, cozum) {
 
 function kokpitHtml(veri) {
   var v = veri || {}, p = v.pano || {};
-  return '<div class="kokpit">' + basla(v) + [kaldik(p, v), sirada(p), beklenen(p, v), sorunlar(v), kosuSonu(p), hatalar(v), bitis(p)].join("") + "</div>";
+  return '<div class="kokpit">' + basla(v) + [kaldik(p, v), sirada(p), beklenen(p, v), sorunlar(v), toplamaPanel(v), kosuSonu(p), hatalar(v), bitis(p)].join("") + "</div>";
 }
 
 // Yerleşim (MOT-HRT-16a): tek sayfa; üst şerit, son bakış bandı, altı kart tek satır, ortada metro + sağ ayrıntı, alt şerit (sekme yok).
@@ -507,7 +535,7 @@ function kartSar(k) {
 // Paneller (MOT-HRT-29b): her bölüm bir panel. Başlıktan basılı tutup sürüklenir (yer değişir), sağ alt köşeden
 // boyutlanır, × ile gizlenir; "Paneller" menüsünden geri açılır. Varsayılan genişlik satırın yüzdesi.
 var PANELLER = [["canli", "Canlı koşu", 100], ["beklenen", "Senden beklenen", 25], ["kaldik", "Nerede kaldık", 15],
-  ["sirada", "Sırada", 15], ["sorunlar", "Sorunlar", 15], ["kosusonu", "Koşu sonu", 15], ["bitis", "Bitiş", 15], ["yol", "Yol haritası", 75],
+  ["sirada", "Sırada", 15], ["sorunlar", "Sorunlar", 15], ["toplama", "Toplama", 25], ["kosusonu", "Koşu sonu", 15], ["bitis", "Bitiş", 15], ["yol", "Yol haritası", 75],
   ["ayrinti", "Ayrıntı", 25], ["hatalar", "Yolda çıkan hatalar", 25], ["gun", "7 günlük özet", 25], ["kararlar", "Kararlar", 25],
   ["gece", "Gece raporu ve limitler", 25]];
 var PANEL_ARA = 10; // panel arası boşluk (px); CSS .pano gap ile aynı
@@ -536,10 +564,11 @@ function yerlesimHtml(veri, z, canli) {
   var paneller = [
     ["canli", '<section class="kutu"><h3>Canlı koşu</h3><div id="canlibant">' + canliBantHtml(canli, p.surucu, simdi, v) + "</div></section>"],
     ["beklenen", kartSar(beklenen(p, v))], ["kaldik", kartSar(kaldik(p, v))], ["sirada", kartSar(sirada(p))],
-    ["sorunlar", kartSar(sorunlar(v))], ["kosusonu", kartSar(kosuSonu(p))], ["bitis", kartSar(bitis(p))],
+    ["sorunlar", kartSar(sorunlar(v))]].concat(v.toplama ? [["toplama", kartSar(toplamaPanel(v))]] : []).concat([
+    ["kosusonu", kartSar(kosuSonu(p))], ["bitis", kartSar(bitis(p))],
     ["yol", '<section class="kutu"><h3>Yol haritası</h3><div class="kgovde metro-kolon" id="yol"></div></section>'],
     ["ayrinti", '<section class="kutu"><h3>Ayrıntı</h3><div class="kgovde ayrinti" id="ayrinti"><p class="sade">Bir maddeye tıkla: ayrıntısı burada açılır.</p></div></section>']
-  ].concat(altSerit(v));
+  ]).concat(altSerit(v));
   return ustSerit(v, z) + '<div id="sonbak"></div>' + basla(v) + '<div class="pano" id="pano">' +
     paneller.map(function (x) { return panelYap(x[0], x[1]); }).join("") + "</div>";
 }
@@ -957,7 +986,7 @@ if (typeof document !== "undefined" && document.addEventListener) {
   });
 }
 
-if (typeof module !== "undefined") module.exports = { buradaKod: buradaKod, PANELLER: PANELLER, panelGenislik: panelGenislik, metroAgacHtml: metroAgacHtml, maddeAciklamaHtml: maddeAciklamaHtml, canliBantHtml: canliBantHtml, soruTemiz: soruTemiz, cevaplananHtml: cevaplananHtml, beyinVarYap: beyinVarYap, ustSerit: ustSerit, mdCiz: mdCiz, bagSlug: bagSlug, bolumeKay: bolumeKay, araSonucHtml: araSonucHtml, okuyucuHtml: okuyucuHtml, yerlesimHtml: yerlesimHtml, sonBakisHtml: sonBakisHtml, suzgecHtml: suzgecHtml, kokpitHtml: kokpitHtml, yolHtml: yolHtml, metroHtml: metroHtml, metroHatHtml: metroHatHtml, hatCekmeceHtml: hatCekmeceHtml, metroCekmeceHtml: metroCekmeceHtml, cekmeceHtml: cekmeceHtml, esc: esc };
+if (typeof module !== "undefined") module.exports = { buradaKod: buradaKod, PANELLER: PANELLER, panelGenislik: panelGenislik, metroAgacHtml: metroAgacHtml, maddeAciklamaHtml: maddeAciklamaHtml, canliBantHtml: canliBantHtml, soruTemiz: soruTemiz, cevaplananHtml: cevaplananHtml, beyinVarYap: beyinVarYap, ustSerit: ustSerit, mdCiz: mdCiz, bagSlug: bagSlug, bolumeKay: bolumeKay, araSonucHtml: araSonucHtml, okuyucuHtml: okuyucuHtml, yerlesimHtml: yerlesimHtml, sonBakisHtml: sonBakisHtml, suzgecHtml: suzgecHtml, kokpitHtml: kokpitHtml, yolHtml: yolHtml, metroHtml: metroHtml, metroHatHtml: metroHatHtml, hatCekmeceHtml: hatCekmeceHtml, metroCekmeceHtml: metroCekmeceHtml, cekmeceHtml: cekmeceHtml, toplamaPanel: toplamaPanel, esc: esc };
 if (typeof window !== "undefined") {
   window.araSonucHtml = araSonucHtml;
   window.canliBantHtml = canliBantHtml;
