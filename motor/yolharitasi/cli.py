@@ -319,6 +319,7 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("karar", choices=["onay", "ret"])
     k.add_argument("kalem")
     k.add_argument("--soz", default="", help="kişinin sözü")
+    alt.add_parser("toplama-arac", help="toplama araç denetimi: git-town, uvx, npx var mı; kurmaz (MOT-BAS-30b)")
     k = alt.add_parser("evre", help="son evre kapısını kişi açar ya da kapatır: ac | kapat [EVRE] (MOT-CEK-14c)")
     k.add_argument("eylem", choices=["ac", "kapat"])
     k.add_argument("evre", nargs="?", default="son")
@@ -541,6 +542,10 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
         from . import evre
 
         print(evre.degistir(ayar, a.eylem, a.evre))
+    elif a.komut == "toplama-arac":
+        from . import toplama_arac
+
+        print(toplama_arac.metin(toplama_arac.denetle()))
     elif a.komut == "toplama":
         from . import toplama
 

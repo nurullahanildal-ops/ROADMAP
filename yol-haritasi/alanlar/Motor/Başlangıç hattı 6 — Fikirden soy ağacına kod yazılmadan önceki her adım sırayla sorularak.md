@@ -6,11 +6,12 @@ efor: opus-high
 ---
 # Başlangıç hattı (6. parça)
 
-- [ ] **30b** Araç denetimi: dal aracı, uvx, npx var mı; yoksa Türkçe kurulum adımı, kurmaz sorar [id:: mot-bas-30b] ^mot-bas-30b
+- [x] **30b** Araç denetimi: dal aracı, uvx, npx var mı; yoksa Türkçe kurulum adımı, kurmaz sorar [id:: mot-bas-30b] ^mot-bas-30b
   - ust:: mot-bas-30
   - kaynak:: [[F-0027 Dağınık projeyi kayıpsız toplama dal, dağılmış kod, ölü kod]]
   - sade:: Eksik araç varsa nasıl kurulacağı Türkçe söylenir, sorulmadan kurulmaz.
   - efor:: sonnet-medium
+  - kanit:: test 4/4 tests.test_toplama_arac; ruff temiz; mypy temiz; dosya: motor/yolharitasi/toplama_arac.py
 - [ ] **31** Envanter, salt okuma [id:: mot-bas-31] ^mot-bas-31
   - kaynak:: [[F-0027 Dağınık projeyi kayıpsız toplama dal, dağılmış kod, ölü kod]]
   - sade:: Projede dağınık ne varsa dokunmadan listelenir.

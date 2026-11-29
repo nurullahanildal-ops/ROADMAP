@@ -3805,3 +3805,17 @@
 {"zaman": "2026-11-29T17:04:11+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261129-170411", "sha": "d9aff16ae3", "neden": "MOT-BAS-29 öncesi"}
 {"zaman": "2026-11-29T17:04:51+03:00", "olay": "bitti", "id": "mot-bas-29", "kanit": "test: tests.test_yarim + tests.test_sorgu_tara 15/15 OK (test_ayni_baslikli_kardes_acilmaz dahil); ruff temiz; yarim.py: _baslik_ayir HEAD'de", "tur": ["test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
 {"zaman": "2026-11-29T17:04:56+03:00", "olay": "kos_kaydet", "id": "mot-bas-29", "sonuc": "tamam", "ozet": "durum: bitti · Ağaç adımı artık aynı başlıklı kardeş madde açmıyor. Başlıklar dosya ya da dal adıyla ayrışıyor, bu yüzden aynı soru onay turuna yığılmıyor.", "arac": 12, "token": 287701}
+{"zaman": "2026-11-29T17:04:56+03:00", "olay": "kos_commit", "id": "mot-bas-29", "sha": "abc9f17", "dosya": 11, "onek": "yh kos"}
+{"zaman": "2026-11-29T17:04:56+03:00", "olay": "kos_sur_tur", "id": "mot-bas-29", "sonuc": "TAMAM"}
+{"zaman": "2026-11-29T17:04:57+03:00", "olay": "kos_sur_bitti", "neden": "motor kodu değişti: sürücü yeni süreçte yeniden başlıyor"}
+{"zaman": "2026-11-29T17:04:57+03:00", "olay": "kos_devret", "pid": 54312, "azami": 86, "kip": "kos"}
+{"zaman": "2026-11-29T17:04:58+03:00", "olay": "kos_sur_basla", "kip": "kos"}
+{"zaman": "2026-11-29T17:04:58+03:00", "olay": "basla", "id": "mot-bas-30a", "zorla": null, "oturum": null}
+{"zaman": "2026-11-29T17:04:59+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261129-170458", "sha": "8b2e8819ea", "neden": "MOT-BAS-30a öncesi"}
+{"zaman": "2026-11-29T17:05:34+03:00", "olay": "soru", "id": "mot-bas-30a", "neden": "her_zaman_sor: kurulum"}
+{"zaman": "2026-11-29T17:05:48+03:00", "olay": "kos_kaydet", "id": "mot-bas-30a", "sonuc": "soru", "ozet": "durum: soru · Deneyi başlatamadım, çünkü git-town bu makinede yok. Kurulumu sana sordum; önerim winget ile kurmak, sonra deney devam eder.", "arac": 6, "token": 166829}
+{"zaman": "2026-11-29T17:05:48+03:00", "olay": "kos_sur_tur", "id": "mot-bas-30a", "sonuc": "DUR"}
+{"zaman": "2026-11-29T17:05:50+03:00", "olay": "basla", "id": "mot-bas-30b", "zorla": null, "oturum": null}
+{"zaman": "2026-11-29T17:05:50+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261129-170550", "sha": "eafa032252", "neden": "MOT-BAS-30b öncesi"}
+{"zaman": "2026-11-29T17:12:17+03:00", "olay": "bitti", "id": "mot-bas-30b", "kanit": "test 4/4 tests.test_toplama_arac; ruff temiz; mypy temiz; dosya: motor/yolharitasi/toplama_arac.py", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-29T17:12:24+03:00", "olay": "kos_kaydet", "id": "mot-bas-30b", "sonuc": "tamam", "ozet": "Tam test takımında iki hata var: `test_bekci.test_dosya_adinda_yok` ve `test_kasa_temiz.test_ad_yok`. İkisi de \"K-0124 Yazar adı Varez olarak yazıldı.md\" dosya ", "arac": 13, "token": 327386}
