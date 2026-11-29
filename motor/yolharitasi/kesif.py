@@ -19,6 +19,7 @@ from .ayar import AYAR_ADI, Ayar
 from .git import _git as git_
 from .git import onek
 from .katman import ATLA, GIZLI_DESEN, _dosyalar, _oku_json, _yaz_json, karma, onbellek_dizini, profil, sablon_oner
+from .kur_git import kesif_satirlari
 
 KOD_UZANTI = (".py", ".ts", ".tsx", ".js", ".mjs")
 JS_IMPORT = re.compile(r"""(?:import\s[^'"]*?from\s*|import\s*\(|require\s*\()\s*['"](\.{1,2}/[^'"]+)['"]""")
@@ -277,6 +278,7 @@ def kesif(kok: Path) -> str:
         st.append(f"**Durum:** bu klasörde commit yok, hepsi commit'lenmemiş ({len(degisen)}){alt}")
     else:
         st.append("**Durum:** git yok ya da commit yok")
+    st += kesif_satirlari(kok)  # git durumu + kurulum düğmeleri (MOT-BAS-36b)
     st.append(
         f"**Komutlar:** {', '.join(f'{a}: `{k}`' for a, k in p['komutlar'].items()) or '—'}"
         + (" · CI var" if (kok / ".github" / "workflows").is_dir() else "")

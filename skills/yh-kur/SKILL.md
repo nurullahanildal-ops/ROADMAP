@@ -20,7 +20,9 @@ Komut: `python3 <bu skill'in iki üst klasörü>/yh.py …` (Windows: `py -3`)
    5. `.yolharitasi.toml` taslağı, korunan yollar, bitti tanımı (bulunan test / lint komutları), `[arastirma] ag`;
    6. CLAUDE.md farkı (`yh uyarla`) ve çift kural taraması (`yh saglik --cift`);
    7. adımlar: her biri geri alınabilir, ayrı onaylı, geri alma yolu yazılı;
-   8. en çok 5 soru, seçenekli ve önerili.
+   8. en çok 5 soru, seçenekli ve önerili. Keşfin **Git** satırı (dal, kaydedilmemiş iş, stash, uzak depo, önde / geride) ve
+      **Kurulum düğmeleri** (kaydedilmemiş iş, dağınık dal, uzak depo / push, eksik araç kurulumu) bu sorulara girer; commit,
+      push ve araç kurulumu yalnız kişinin seçtiği düğmeyle, ayrı onayla yapılır (MOT-BAS-36b).
 3. **Onaydan sonra:** `yh init` (`--sablon` verilmezse klasörden seçer) → içe aktarma → `yh kapsam` boş → `yh anlik kurulum` → `yh uret` → `yh devir`. `yh init`
    `<harita>/hafiza/` (ders klasörü, `00_INDEX.md`) açar ve ayara `[baglayicilar] hafiza` yazar; var olan klasöre dokunmaz,
    var olan ayara yalnız eksik satırı ekler (planın 7. maddesinde bu adım ayrıca yazılır).
@@ -29,6 +31,8 @@ Komut: `python3 <bu skill'in iki üst klasörü>/yh.py …` (Windows: `py -3`)
    dosyaya dokunulmaz.
 4. **Yarım proje:** açık dallar ve commit'lenmemiş işler `[/]` maddelere bağlanır; ilk kart kaldığımız yerden başlar.
 5. **Yarım hat sırası** (tek kaynak: motor `yarim.SIRA`; test eşler, MOT-BAS-24). Her adım öncekinin çıktısını ister, sırayı atlama:
+   Tek komut: `yh yarim --hepsi` bu adımları sırayla koşar, kayıtlı adımı atlar, takılınca adımı ve nedeni yazar; nedeni gider
+   (ajan çıktısı, `yh cevap`), aynı komutu yeniden çalıştır (MOT-BAS-46).
    1. **Keşif** `yh kur --kesif --yarim <yol>` (MOT-BAS-2a, salt okuma).
    2. **Amaç** `yh yarim amac --sor --tur --dugum <ID>`: amaç adayı; kişi doğrulaması onay turuna ertelenir (MOT-BAS-2b).
    3. **Ağaç** `yh yarim agac --uygula`: koddan alan ve madde (MOT-BAS-2d).
@@ -48,10 +52,13 @@ Komut: `python3 <bu skill'in iki üst klasörü>/yh.py …` (Windows: `py -3`)
        koru / ekle önerisi, kapatma onay turunda sorulur, onaysız ayara yazılmaz (MOT-BAS-26e).
    14. **Boşluk** `yh yarim bosluk --sor --tur --dugum <ID>`: hat aşamalarını var olanla karşılaştırır; yalnız kişi gereken
        eksikler sorulur, çelişkide varsayılan mevcut (MOT-BAS-2e).
-   15. **Ayıklama** `yh yarim ayikla --uygula --tur --dugum <ID>`: açık dal / commit'lenmemiş iş / TODO / yarım madde için
-       bitir · dondur · at önerir, borçlar sorun olur, liste onay turunda sorulur (MOT-BAS-2f).
-   16. **Yeni sıra** `yh yarim sira --uygula --dugum <ID>`: önce kırık (P0), sonra en çok iş açan yarım (P1), en son yeni dal (P3);
+   15. **Toplama** `yh yarim topla --uygula --tur --dugum <ID>`: dal, stash, worktree, commit'siz iş ve kopya klasör envanteri,
+       kalem başına öneri; liste onay turunda sorulur, onaylanan kalem arşiv etiketiyle güvenceye alınıp uygulanır. Ölü / kopya
+       kod taraması kişi isteğiyle (MOT-BAS-36a).
+   16. **Ayıklama** `yh yarim ayikla --uygula --tur --dugum <ID>`: açık dal / commit'lenmemiş iş / TODO / yarım madde için
+       bitir · dondur · at önerir (toplamanın gördüğü dal sorulmaz), borçlar sorun olur, liste onay turunda sorulur (MOT-BAS-2f).
+   17. **Yeni sıra** `yh yarim sira --uygula --dugum <ID>`: önce kırık (P0), sonra en çok iş açan yarım (P1), en son yeni dal (P3);
        kişinin önceliğine dokunmaz (MOT-BAS-2g).
-   17. **Onay turu** `yh yarim tur --dugum <ID>`: `--tur` ile ertelenen kişi onaylarının hepsi (amaç, taban komutları, bulgular,
-       sorgu, boşluk, ayıklama, araç) tek soruda; cevapsızken kod kapısı kapalı, cevap gelince zincir sürer (MOT-BAS-26c).
-   18. **Kod kapısı** `yh hat durum`: dal başına kod kapısı (MOT-BAS-2h).
+   18. **Onay turu** `yh yarim tur --dugum <ID>`: `--tur` ile ertelenen kişi onaylarının hepsi (amaç, taban komutları, bulgular,
+       sorgu, boşluk, toplama, ayıklama, araç) tek soruda; cevapsızken kod kapısı kapalı, cevap gelince zincir sürer (MOT-BAS-26c).
+   19. **Kod kapısı** `yh hat durum`: dal başına kod kapısı (MOT-BAS-2h).
