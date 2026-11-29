@@ -5,6 +5,7 @@ Her işlem kilit altında haritayı yeniden okur, yalnız ilgili satırları de�
 
 from __future__ import annotations
 
+import os
 import re
 from datetime import date
 from pathlib import Path
@@ -90,11 +91,17 @@ def basla(
     zorla: bool = False,
     oturum: str | None = None,
     devral: bool = False,
+    cakisma_onayli: bool = False,
 ) -> Madde:
     """Maddeyi bu oturumun `[/]` işi yapar (EKL-KUR-3d): oturum başına tek `[/]`; başka oturumla aynı alan / dosya
     çakışırsa red; başka oturumun `[/]` maddesi yalnız sahibi kapanınca devralınır (`devral` olayı). `devral`: kişi sahibin
     kapandığını söylüyor (kanca kaçtı, oturum asılı): canlı görünse de devralınır."""
     sid = sahiplik.kimlik() if oturum is None else oturum
+    if kimlik is None and not os.environ.get("YH_KOS_SURUCU"):
+        from . import kos
+
+        if canli := kos.baska_zincir(ayar):  # MOT-KOS-41c: ID'siz başlatma canlı koşunun sırasını kapar
+            raise YhHata(f"canlı koşu sürüyor ({canli}): ID'siz basla sürücünün sırasını alır; seçtiğin iş için: yh ikinci KOD")
     with olay.Kilit(ayar.durum_dizini):
         h = _yukle(ayar)
         if kimlik is None:
@@ -106,7 +113,7 @@ def basla(
             m = h.madde(kimlik)
         if m.kutu == "/" and (not m.yaprak or sahiplik.devralinacak(ayar, h, m, sid) is None):
             return m
-        engel = sahiplik.engel(ayar, h, m, sid, devral=devral)
+        engel = sahiplik.engel(ayar, h, m, sid, devral=devral, cakisma_onayli=cakisma_onayli)
         if engel:
             raise YhHata(engel)
         if m.kutu == "/":
@@ -117,7 +124,7 @@ def basla(
             raise YhHata(f"{m.kod} başlatılamaz: {neden}")
         kutu_degistir(m.alan.satirlar, m, "/")
         not_yaz(m.alan.yol, m.alan.satirlar)
-        _olay(ayar, "basla", id=m.id, zorla=zorla or None, oturum=sid or None)
+        _olay(ayar, "basla", id=m.id, zorla=zorla or None, oturum=sid or None, cakisma_onayli=cakisma_onayli or None)
         return _yukle(ayar).madde(m.id)
 
 
