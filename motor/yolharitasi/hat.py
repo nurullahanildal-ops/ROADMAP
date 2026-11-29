@@ -23,6 +23,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+from . import faktor
 from .ayar import Ayar, sablon_oku
 from .bicim import BITMIS, link_adi
 from .harita import Harita
@@ -297,6 +298,14 @@ def skill_tara(ayar: Ayar, sorgu: str = "", koklar: list[Path] | None = None, si
         'kurma kişiye sorulur: yh sor --kisiye "Şu skill kurulsun mu: <ad>?"'
         + (f" --dugum {dugum}" if dugum else "")
         + " --secenek kur --secenek kurma --oneri kur"
+    )
+    # EKL-KUR-6e: skill aşaması araç aşamasına genişler (kanca / MCP / eklenti); kapatma önerisi kişi onayına gider
+    from . import arac
+
+    r = arac.tara(ayar)
+    satirlar.append(
+        f"araç aşaması: {len(r['kapat'])} kapat, {len(r['koru'])} koru, {len(r['ekle'])} ekle önerisi"
+        " (kanca / MCP / eklenti; yh arac denetle, kapatma kişi onayında)"
     )
     # MOT-BAS-19: eksik aday yoksa kapanış ölçüm kanıtıyla (kişi beyanı uydurulmaz); kanit.denetle bunu tanır
     kullan = ", ".join(s.ad for s in adaylar[:5]) or "yok"
@@ -1184,6 +1193,13 @@ def maddeler_listesi(ayar: Ayar) -> str:
         f'  alt dal: yh ekle {kod} "<alt dal>" [--kilometre <taş>]  ·  madde: yh ekle {kod} "<madde>" --ust <alt dal ID>'
         " [--dependsOn <önceki>]"
     )
+    if plan := faktor.ozet_satiri(ayar):  # MOT-BAS-40c: onaylı faktör planı bölümleri madde kaynağı olur
+        kaynaksiz = sum(1 for m in _canli(_dal_notu(h, kod)) if not m.deger("kaynak"))
+        satirlar.append(plan)
+        satirlar.append(
+            f'  kaynak: yh ekle … --kaynak "[[planlar/<faktör>#<bölüm>]]" · kaynaksız {kaynaksiz} madde, sor adımı en uygun'
+            " onaylı bölüme bağlar"
+        )
     # MOT-BAS-21: alt dal taşa bağlanmazsa plan sonunda kilometre ilerlemesi 0/0 kalır (madde taşı üstünden alır)
     dal = _dal_notu(h, kod)
     if (ayar.harita / "kilometre").is_dir() and dal is not None and not link_adi(dal.on_str("kilometre")):
@@ -1218,14 +1234,20 @@ def maddeler_sor(ayar: Ayar) -> str:
     alt = [m for m in _canli(n) if m.ust is None]
     if not alt:
         raise YhHata(f'{kod} dalında alt dal yok: yh ekle {kod} "<alt dal>", maddeler --ust ile')
+    with olay.Kilit(ayar.durum_dizini):  # MOT-BAS-40c: kaynaksız maddeler onaylı plan bölümüne bağlanır (soru öncesi)
+        bagli = faktor.bagla(ayar, n, _canli(n))
+    if bagli:
+        n = _dal_notu(Harita.yukle(ayar), kod)
+        alt = [m for m in _canli(n) if m.ust is None]
     parcalar = []
     for m in alt:
         cocuk = [x for x in m.cocuklar if x.kutu != "-"]
         ic = f" ({'; '.join(f'{x.numara} {kisa_ad(x.baslik, 40)}' for x in cocuk)})" if cocuk else ""
         parcalar.append(f"{m.numara} {kisa_ad(m.baslik, 50)}{ic}")
+    kaynak = f" · plan kaynağı: {len(bagli)} madde ({', '.join(sorted({b for _, b in bagli}))})" if bagli else ""
     suz(
         ayar,
-        f"{kod} alt dalları ve maddeleri şunlar olsun mu: " + " · ".join(parcalar) + "?",
+        f"{kod} alt dalları ve maddeleri şunlar olsun mu: " + " · ".join(parcalar) + kaynak + "?",
         str(c.kod),
         ["onayla", "değiştir"],
         "onayla",

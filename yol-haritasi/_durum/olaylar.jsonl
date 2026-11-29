@@ -4051,3 +4051,12 @@
 {"zaman": "2026-11-29T20:11:53+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261129-201153", "sha": "15d7a440e4", "neden": "EKL-KUR-6c öncesi"}
 {"zaman": "2026-11-29T20:12:39+03:00", "olay": "bitti", "id": "ekl-kur-6c", "kanit": "test 7/7 tests/test_oneri.py; ruff, mypy temiz; dosya: motor/yolharitasi/oneri.py, tests/test_oneri.py", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
 {"zaman": "2026-11-29T20:12:42+03:00", "olay": "kos_kaydet", "id": "ekl-kur-6c", "sonuc": "tamam", "ozet": "durum: bitti · Projenin yapısına uyan eksik araçları ve hattın karşılıksız adımlarını önerir. Hiçbirini kurmaz, ağ izni ayarına uyar, kurulum kişide kalır.", "arac": 8, "token": 254324}
+{"zaman": "2026-11-29T20:12:42+03:00", "olay": "kos_commit", "id": "ekl-kur-6c", "sha": "9ee2d57", "dosya": 12, "onek": "yh kos"}
+{"zaman": "2026-11-29T20:12:42+03:00", "olay": "kos_sur_tur", "id": "ekl-kur-6c", "sonuc": "TAMAM"}
+{"zaman": "2026-11-29T20:12:43+03:00", "olay": "kos_sur_bitti", "neden": "motor kodu değişti: sürücü yeni süreçte yeniden başlıyor"}
+{"zaman": "2026-11-29T20:12:43+03:00", "olay": "kos_devret", "pid": 29464, "azami": 89, "kip": "kos"}
+{"zaman": "2026-11-29T20:12:44+03:00", "olay": "kos_sur_basla", "kip": "kos"}
+{"zaman": "2026-11-29T20:12:44+03:00", "olay": "basla", "id": "ekl-kur-6e", "zorla": null, "oturum": null}
+{"zaman": "2026-11-29T20:12:45+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261129-201245", "sha": "8c547c3681", "neden": "EKL-KUR-6e öncesi"}
+{"zaman": "2026-11-29T20:17:51+03:00", "olay": "bitti", "id": "ekl-kur-6e", "kanit": "test 1275 çalıştı, 2 hata önceden var (test_kasa_temiz, K-0124 dosya adı Varez); dosya: motor/yolharitasi/hat.py, motor/yolharitasi/saglik.py, tests/test_arac_zincir.py", "tur": ["dosya"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-29T20:17:55+03:00", "olay": "kos_kaydet", "id": "ekl-kur-6e", "sonuc": "tamam", "ozet": "durum: bitti · Yeni projede skill aşaması artık araç durumunu da gösteriyor. Sağlık denetimi, gereksiz araç bağlam yiyorsa hatırlatıyor.", "arac": 17, "token": 562506}

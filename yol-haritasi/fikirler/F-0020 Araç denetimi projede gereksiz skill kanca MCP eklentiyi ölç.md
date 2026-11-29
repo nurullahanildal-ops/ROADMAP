@@ -8,7 +8,7 @@ boyut: L
 merdiven: 5
 dogrulandi: evet
 maddeler: ekl-kur-6, ekl-kur-6a, ekl-kur-6b, ekl-kur-6c, ekl-kur-6d, ekl-kur-6e, ekl-kur-6f
-ilerleme: 4/7
+ilerleme: 5/7
 ---
 # F-0020 Araç denetimi: projede gereksiz skill / kanca / MCP / eklentiyi ölç, kapatmayı ve gerekeni eklemeyi öner
 

@@ -37,6 +37,20 @@ class AracZinciriTesti(KasaTesti):
         self.assertEqual(kodlar.index("MOT-BAS-26e"), kodlar.index("MOT-SRG-1e") + 1)
         self.assertEqual(zincir.adim_kodu("arac"), "MOT-BAS-26e")
 
+    def test_skill_asamasi_arac_asamasina_genisler(self) -> None:
+        from yolharitasi import hat
+
+        cikti = hat.skill_tara(self.ayar, "blender eklentisi", [self.kok / "yok"])
+        self.assertIn("araç aşaması: 1 kapat", cikti)
+        self.assertIn("yh arac denetle", cikti)
+
+    def test_saglik_arac_hatirlatir(self) -> None:
+        from yolharitasi import saglik
+
+        self.assertTrue(any(x.startswith("araç denetimi: 1 kapatma adayı") for x in saglik.saglik(self.ayar)))
+        arac_uygula.ayar_yolu(self.kok).write_text("{}", encoding="utf-8")
+        self.assertFalse(any(x.startswith("araç denetimi") for x in saglik.saglik(self.ayar)))
+
     def test_tarama_kapat_koru_ekle(self) -> None:
         r = arac.tara(self.ayar)
         self.assertEqual([a.ad for a in r["kapat"]], ["gereksiz@y"])

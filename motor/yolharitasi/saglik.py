@@ -183,6 +183,10 @@ def saglik(ayar: Ayar, cift: bool = False) -> list[str]:
         for m in h.maddeler.values():
             if m.kutu == "x" and any(p.strip() in degisen for v in m.alanlar.get("dosyalar", []) for p in v.split(",")):
                 st.append(f"etki: biten {m.kod} dosyası son commit'te değişti — yeniden doğrula")
+    from . import arac  # EKL-KUR-6e: projede yazısında anılmayan skill / kanca / MCP varsa hatırlat (yazmaz)
+
+    if kapat := arac.tara(ayar)["kapat"]:
+        st.append(f"araç denetimi: {len(kapat)} kapatma adayı bağlam yiyor (yh arac denetle)")
     st += ctx_yamasi()
     st += kurulu_kopya()
     if cift:
