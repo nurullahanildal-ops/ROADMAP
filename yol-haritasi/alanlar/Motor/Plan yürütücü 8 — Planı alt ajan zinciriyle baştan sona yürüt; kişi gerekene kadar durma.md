@@ -18,10 +18,11 @@ kod: MOT-KOS
   - efor:: sonnet-medium
   - sade:: Koşu sürerken alt ajanın ne yaptığı Obsidian notunda adım adım görünür; ek token yok.
   - kanit:: test 806/806 OK (test_kos.test_adim_notu_madde_adimlarini_yazar_sinirli_kalir, test_arac_ayrintisi_kisa_parca, test_kos_kuyruk pano); ruff, mypy temiz; kos.py canli_arac+_satir_adimlari+CANLI.md, haritaveri._surucu adim/son, kokpit.js hap
-- [ ] **40** kos, kişi maddesinin son cevabı olumsuzsa (Düzende sorun var) eski Şimdi yap onayıyla maddeyi yeniden almasın [id:: mot-kos-40] ^mot-kos-40
+- [x] **40** kos, kişi maddesinin son cevabı olumsuzsa (Düzende sorun var) eski Şimdi yap onayıyla maddeyi yeniden almasın [id:: mot-kos-40] ^mot-kos-40
   - efor:: sonnet-medium
   - sade:: Kişi sorun var dediyse koşu o işi tekrar tekrar almasın, önce sorunu sorsun
   - bulundu:: mot-hrt-16f
+  - kanit:: test 21/21 tests.test_suzgec (yeni: test_son_cevap_olumsuzsa_eski_onay_gecmez, test_olumsuz_cevap_tanima); tam koşu 1317 test, 5 hata önceden var (kos onceki-test HEAD: bekci, webview x2, kasa_temiz; test_2000_madde tek başına OK, yük altında süre); ruff temiz, mypy temiz; dosya: motor/yolharitasi/suzgec.py
 - [ ] **41** İkinci ajan: canlı koşu sürerken kişinin verdiği iş [id:: mot-kos-41] ^mot-kos-41
   - kaynak:: [[F-0022 İkinci ajan canlı koşu sürerken kişinin verdiği iş]]
   - efor:: sonnet-medium

@@ -3,19 +3,19 @@
 Kod üretir; asıl kaynak alan notları. Kişinin notu bloğun dışına.
 
 <!-- yh:roadmap -->
-**%90 bitti** (430 / 474) · v1.0 %75 · bitiş ~1 gün
+**%90 bitti** (431 / 474) · v1.0 %75 · bitiş ~1 gün
 
 **Kilometre taşları:** ~~v0.1 Özel yetenek reposu~~ · v1.0 Açık sürüm %75
 
-▶ **Şimdi:** [[Plan yürütücü 8 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-40|MOT-KOS-40 kos, kişi maddesinin son cevabı olumsuzsa (Düzende sorun var) eski Şimdi yap onayıyla maddeyi yeniden almasın]] · Motor › Plan yürütücü (8. parça) › 40
+▶ **Şimdi:** [[Plan yürütücü 8 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-41a|MOT-KOS-41a yh ikinci KOD [--onay]: canlı maddeye karşı çakışma raporu (aynı madde, üst/alt, alan, dosya, dependsOn); red, UYARI ya da onaylıysa bu oturumda basla (test)]] · Motor › Plan yürütücü (8. parça) › 41 › 41a
 **Sıradaki:** 1. [[Başlangıç hattı 6 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-34b|MOT-BAS-34b]] · 2. [[Başlangıç hattı 7 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-36a|MOT-BAS-36a]] · 3. [[Başlangıç hattı 7 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-36b|MOT-BAS-36b]]
 **Açık sorunlar (2):** [[S-0042 yh kos teşhis (dış) git-town bu makinede hâlâ kuru|S-0042]] · [[S-0043 yh kos teşhis (dış) git-town hâlâ kurulu değil (gi|S-0043]]
-**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (439 bitti kaydı, 14 gün)
+**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (440 bitti kaydı, 14 gün)
 
 ```mermaid
 flowchart TD
   P["yol-haritasi"]
-  P --> K0["Motor %89"]
+  P --> K0["Motor %90"]
   P --> K1["Eklenti %100"]
   P --> K2["Yayın · son evre %96"]
   M0(["v0.1 Özel yetenek reposu ✓"])
@@ -151,12 +151,12 @@ flowchart TD
 - -- **[[Plan yürütücü 8 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma|Plan yürütücü (8. parça)]]**
   - ~~[[Plan yürütücü 8 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-38|38 yh-kos: biten her maddeye kısa düz açıklama (işçi çıkışı, kos durum, gece raporu)]]~~
   - ~~[[Plan yürütücü 8 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-39|39 Canlı adım notu: sürücü alt ajanın her aracını _durum/CANLI.md'ye yazar (Obsidian), panel hapı adım sayısı + son adım]]~~
-  - ▶ **[[Plan yürütücü 8 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-40|40 kos, kişi maddesinin son cevabı olumsuzsa (Düzende sorun var) eski Şimdi yap onayıyla maddeyi yeniden almasın]]** · sıra 34
-  - -- [[Plan yürütücü 8 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-41|41 İkinci ajan: canlı koşu sürerken kişinin verdiği iş]] · sıra 35
-    - ★ [[Plan yürütücü 8 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-41a|41a yh ikinci KOD [--onay]: canlı maddeye karşı çakışma raporu (aynı madde, üst/alt, alan, dosya, dependsOn); red, UYARI ya da onaylıysa bu oturumda basla (test)]] · sıra 35
-    - ★ [[Plan yürütücü 8 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-41b|41b Kos kancası: /yh-ikinci istemi ve ikinci işin sahibi oturumun istemleri dur isteği yazmaz (test)]] · sıra 36
-    - ★ [[Plan yürütücü 8 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-41c|41c Canlı koşu sürerken ikinci sohbette ID'siz basla / sonraki reddi; sürücü sec ikinci işi ve çakışanı geçer (test)]] · sıra 37
-    - ★ [[Plan yürütücü 8 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-41d|41d /yh-ikinci komutu, reference/kos.md ve TASARIM ilgili bölüm]] · sıra 38
+  - ~~[[Plan yürütücü 8 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-40|40 kos, kişi maddesinin son cevabı olumsuzsa (Düzende sorun var) eski Şimdi yap onayıyla maddeyi yeniden almasın]]~~
+  - -- [[Plan yürütücü 8 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-41|41 İkinci ajan: canlı koşu sürerken kişinin verdiği iş]] · sıra 34
+    - ▶ **[[Plan yürütücü 8 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-41a|41a yh ikinci KOD [--onay]: canlı maddeye karşı çakışma raporu (aynı madde, üst/alt, alan, dosya, dependsOn); red, UYARI ya da onaylıysa bu oturumda basla (test)]]** · sıra 34
+    - ★ [[Plan yürütücü 8 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-41b|41b Kos kancası: /yh-ikinci istemi ve ikinci işin sahibi oturumun istemleri dur isteği yazmaz (test)]] · sıra 35
+    - ★ [[Plan yürütücü 8 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-41c|41c Canlı koşu sürerken ikinci sohbette ID'siz basla / sonraki reddi; sürücü sec ikinci işi ve çakışanı geçer (test)]] · sıra 36
+    - ★ [[Plan yürütücü 8 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-41d|41d /yh-ikinci komutu, reference/kos.md ve TASARIM ilgili bölüm]] · sıra 37
     - ~~[[Plan yürütücü 8 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-41e|41e Metro haritada seçili madde için Ajan başlat düğmesi: denetim, red / uyarı panelde, terminale claude "/yh-ikinci KOD" (kokpit testi)]]~~
   - ~~[[Plan yürütücü 8 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-42|42 Bölme sonrası çift kaydet sahte '2 deneme kapanmadı' sorunu açıyor: bolundu sonrası kaydet deneme sayılmaz, kaydı yalnız sürücü yapar]]~~
   - ~~[[Plan yürütücü 8 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-43|43 Teşhis turu: 2. başarısızlıkta DUR yerine teşhis paketi; neden sınıfı (kapı, bağımlılık, büyük, dış, hata) ve sınıfa göre bagla / bol / dis / çözüm maddesi]]~~
@@ -168,7 +168,7 @@ flowchart TD
 - ~~[[Plan yürütücü 9 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma|Plan yürütücü (9. parça)]]~~
 - -- **[[Plan yürütücü 10 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma|Plan yürütücü (10. parça)]]**
   - ~~[[Plan yürütücü 10 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-53|53 Sürücü: bağımlılığı açık [/] madde sırayı kilitlemez, geri bırakılır]]~~
-  - ★ [[Plan yürütücü 10 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-54|54 Karar notu dosya adına görünen yazar adı girmesin; bekçi dosya adı testleri açık kimlik istisnasını tanısın]] · sıra 39
+  - ★ [[Plan yürütücü 10 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-54|54 Karar notu dosya adına görünen yazar adı girmesin; bekçi dosya adı testleri açık kimlik istisnasını tanısın]] · sıra 38
   - ~~[[Plan yürütücü 10 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-55|55 Panel: sorun özet şeridini çiz (veri sorunlar.ozet hazır; harita/kokpit.js)]]~~
   - ~~[[Plan yürütücü 10 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-56|56 Token ölçümü: büyük yarım projede 'nerede kaldık / sıradaki iş' motorlu ve motorsuz; okunan token karşılaştırılır, sonuç K-0071'e yazılır; o güne dek K-0071 doğrulanmamış]]~~
   - ~~[[Plan yürütücü 10 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-57|57 İstek I-0004: sorun S-0040 için çözüm üret]]~~
@@ -176,8 +176,8 @@ flowchart TD
 - ~~[[Sinir ağı — Bir iş bitince bütün notlar ve durum dosyaları senkron; madde|Sinir ağı]]~~
 - -- **[[Sorgu — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor|Sorgu]]**
   - ~~[[Sorgu — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-1|1 yh-sorgula: yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala; mekanik düzelt, anlamı kişiye sor (F-0009)]]~~
-  - ★ [[Sorgu — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-2|2 Sorgu paketi bayat bulgu taşımasın: kanıt dosyası artık yoksa eski kayıt pakete girmez (ya da yeni yola bağlanır)]] · sıra 40
-  - ★ [[Sorgu — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-3|3 Sorgu cevabından açılan karar adı bozulmasın: özetteki K-xxxx / madde kimliği silinip 'in '…' gibi kırık ad çıkmasın]] · sıra 41
+  - ★ [[Sorgu — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-2|2 Sorgu paketi bayat bulgu taşımasın: kanıt dosyası artık yoksa eski kayıt pakete girmez (ya da yeni yola bağlanır)]] · sıra 39
+  - ★ [[Sorgu — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-3|3 Sorgu cevabından açılan karar adı bozulmasın: özetteki K-xxxx / madde kimliği silinip 'in '…' gibi kırık ad çıkmasın]] · sıra 40
 - ~~[[Çekirdek — motorun çekirdeği|Çekirdek]]~~
 - ~~[[Çekirdek 2 — motorun çekirdeği|Çekirdek (2. parça)]]~~
 
@@ -189,7 +189,7 @@ flowchart TD
 ### Yayın (son evre)
 
 - -- **[[Herkese açık sürüm — başka biri yh'yi kurup kendi projesinde yol bulabilsin|Herkese açık sürüm]]**
-  - -- [[Herkese açık sürüm — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-1|1 Y9 Herkese açık sürüm (README TR / EN, lisans) + ikinci projede "projeme kur" ile]] · sıra 42
+  - -- [[Herkese açık sürüm — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-1|1 Y9 Herkese açık sürüm (README TR / EN, lisans) + ikinci projede "projeme kur" ile]] · sıra 41
     - ~~[[Herkese açık sürüm — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-1a|1a Ayrı GitHub reposu: claude-vscode kullanıcı düzeyi genel kurulum (proje bağımsız); önce özel, ikinci projede deneme, sonra açık (K-0007)]]~~
     - ~~[[Herkese açık sürüm — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-1b|1b Yayın paketi ayrı repo: yalnız otomasyonlar (motor, skills, commands, hooks, sablonlar, tests, README); yol-haritasi/ kasası, pilot dalı ve ikinci projeye ait her şey dışarıda]]~~ (iptal)
     - ~~[[Herkese açık sürüm — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-1c|1c ikinci proje adaptörünü motordan çıkar: dosya.py ikinci proje adaptörü ve saglik.py PROJE_TASINACAK yerel bağlayıcıya (yayına girmez); motor genel kalır]]~~ (iptal)
@@ -202,7 +202,7 @@ flowchart TD
     - ~~[[Herkese açık sürüm — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-1j|1j Dil: İngilizce motor çıktısı v1'de var mı yoksa kapsam dışı mı]]~~
     - ~~[[Herkese açık sürüm — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-1k|1k CHANGELOG ve sürüm düzeni (0.1.0 → etiketler)]]~~
     - ~~[[Herkese açık sürüm — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-1l|1l Kilometre taşları: v0.1 özel yetenek reposu (ikinci projede deneme), v1.0 açık sürüm; maddeler bağlanır, Bitiş tahmini taşlara göre]]~~
-    - ★ [[Herkese açık sürüm — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-1m|1m Tarayıcıyla paylaşım: harita bitince Claude, Claude in Chrome ile GitHub'da yetenek reposunu açar; About, topics, README docs/YAYIN-METNI.md'den; şimdilik bekler (kişi izni 2026-11-26, başlarken son kez söylenir)]] · sıra 42
+    - ★ [[Herkese açık sürüm — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-1m|1m Tarayıcıyla paylaşım: harita bitince Claude, Claude in Chrome ile GitHub'da yetenek reposunu açar; About, topics, README docs/YAYIN-METNI.md'den; şimdilik bekler (kişi izni 2026-11-26, başlarken son kez söylenir)]] · sıra 41
     - ~~[[Herkese açık sürüm 4 — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-1n|1n Repo açılınca plugin.json repository / homepage / author, marketplace owner ve README <repo-url> doldurulur; görünen ad için gizlilik istisnası]]~~
   - ~~[[Herkese açık sürüm — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-9|9 Çözüm: test_kur 3 testi alt ajan kabuğunda stdout None ile kırılıyor (PowerShell'de 6/6)]]~~
 - ~~[[Herkese açık sürüm 2 — başka biri yh'yi kurup kendi projesinde yol bulabilsin|Herkese açık sürüm (2. parça)]]~~

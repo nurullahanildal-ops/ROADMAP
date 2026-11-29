@@ -65,7 +65,7 @@ kod: MOT-HRT
   - secenek:: Düzen hâlâ bozuk, neyin bozuk olduğunu yazdım
   - secenek:: Maket eskidi, yeni metro düzeni esas; cevabı yazdım
   - oneri:: Düzen tamam, sıradaki işi ve soru sayısını yazdım
-  - bulunan:: 0/1
+  - bulunan:: 1/1
   - kanit:: kişi: K-0122 (panelden, 2026-11-28 20:18) yeni metro düzenini onayladı — 'Düzen tamam, sıradaki işi ve soru sayısını yazdım'; önceki K-0114 'Düzende sorun var' cevabından sonra panel değişmişti; kod değişmedi, test çalıştırılmadı
 - [ ] **19** Not okuyucu panel içinde: not gövdesi, bağ gezintisi, geri bağlantı (F-0019) [id:: mot-hrt-19] ^mot-hrt-19
   - kaynak:: [[F-0019 Obsidian rahatlığı harita paneline; Obsidian kalkar]]

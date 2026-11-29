@@ -170,6 +170,41 @@ class SuzgecTesti(KasaTesti):
         self.assertIsNone(kapi(self.harita(), self.harita().madde("be-ses-2"), otomatik=True))
         self.assertEqual(suzgec.kapi_cevabi_uygula(self.ayar), [], "ikinci kez yazmaz")
 
+    def test_son_cevap_olumsuzsa_eski_onay_gecmez(self) -> None:
+        """MOT-KOS-40: "Şimdi yap" onayından sonra kişi "Düzende sorun var" dedi: onay geri çekilir, madde [?] olur,
+        eski kapı cevabı yeniden uygulanmaz; olumsuzdan sonra gelen onay yine kapıyı açar."""
+        yeniden.ayarla(self.ayar, "be-ses-2", "kisi", "el", "test")
+        soru = f"BE-SES-2 yapılsın mı? ({suzgec.KAPI_SORUSU})"
+        k1 = bilgi.karar_yaz(self.ayar, soru, "Şimdi yap (panelden)", "madde", "be-ses-2")
+        self.assertEqual(suzgec.kapi_cevabi_uygula(self.ayar), ["BE-SES-2"])
+        self.assertIsNone(kapi(self.harita(), self.harita().madde("be-ses-2"), otomatik=True))
+        k2 = bilgi.karar_yaz(self.ayar, "Düzen tamam mı?", "Düzende sorun var (panelden)", "madde", "be-ses-2")
+        self.assertGreater(k2.id, k1.id)
+        self.assertEqual(suzgec.olumsuz_cevap_uygula(self.ayar), ["BE-SES-2"])
+        m = self.harita().madde("be-ses-2")
+        self.assertEqual(m.kutu, "?")
+        self.assertTrue(str(m.deger("onay")).startswith("ret"))
+        self.assertIn("Düzende sorun var", str(m.deger("soru")))
+        self.assertTrue(kapi(self.harita(), m, otomatik=True).startswith("kapı: kişi"))
+        self.assertEqual(suzgec.kapi_cevabi_uygula(self.ayar), [], "eski Şimdi yap yeniden yazılmaz")
+        self.assertEqual(suzgec.olumsuz_cevap_uygula(self.ayar), [], "ikinci kez yazmaz")
+        # kişi sonra yeniden onay verirse kapı açılır
+        bilgi.karar_yaz(self.ayar, f"Düzeldi mi? ({suzgec.KAPI_SORUSU})", "Evet, sorun giderildi; yap", "madde", "be-ses-2")
+        from yolharitasi import islem
+
+        islem._kutu(self.ayar, self.harita().madde("be-ses-2").id, " ")  # cevap yolu kutuyu açar; burada elle
+        self.assertEqual(suzgec.kapi_cevabi_uygula(self.ayar), ["BE-SES-2"])
+        self.assertEqual(suzgec.olumsuz_cevap_uygula(self.ayar), [])
+        self.assertIsNone(kapi(self.harita(), self.harita().madde("be-ses-2"), otomatik=True))
+
+    def test_olumsuz_cevap_tanima(self) -> None:
+        from yolharitasi.sira import onay_cevabi_mi
+
+        for c in ("Düzende sorun var", "Düzen hâlâ bozuk, yazdım", "Hayır, iptal", "Bekle, sonra sor"):
+            self.assertFalse(onay_cevabi_mi(c), c)
+        for c in ("Şimdi yap", "Düzen tamam, sıradaki işi yazdım", "Evet, yap: bozuk paneli onar", "onay"):
+            self.assertTrue(onay_cevabi_mi(c), c)
+
     def test_soru_en_az_iki_secenek_ve_oneri_ister(self) -> None:
         """MOT-KOS-35b: seçeneksiz / tek seçenekli / önerisiz kişi sorusu reddedilir, madde [?] olmaz."""
         with self.assertRaisesRegex(YhHata, "en az 2 seçenek"):
