@@ -342,6 +342,23 @@ function isteKomutu(kok, c) {
   return ["-3.12", "-m", "yolharitasi", "--kok", kok, "iste", c.tur, hedef];
 }
 
+// Ajan başlat (MOT-KOS-41e): düğme önce `yh ikinci KOD --denetle --json` çağırır; red yoksa terminale
+// `claude "/yh-ikinci KOD"` yazılır (kişi Enter'a basar); uyarı varsa yalnız kişi onay kutusunu işaretlediyse `--onay` eklenir.
+const IKINCI_KOD = /^[A-Za-z0-9][A-Za-z0-9._-]*$/;
+function ikinciDenetimKomutu(kok, c) {
+  if (!c || !IKINCI_KOD.test(String(c.kod || ""))) return null;
+  return ["-3.12", "-m", "yolharitasi", "--kok", kok, "ikinci", String(c.kod), "--denetle", "--json"];
+}
+function ikinciKarar(c, cikti) {
+  let r = null;
+  try { r = JSON.parse(String(cikti || "").trim().split(/\r?\n/).pop()); } catch (e) { r = null; }
+  if (!r || !Array.isArray(r.red) || !Array.isArray(r.uyari)) return { ok: false, red: ["denetim okunamadı"], uyari: [] };
+  if (r.red.length) return { ok: false, red: r.red, uyari: r.uyari };
+  if (r.uyari.length && !(c && c.onay)) return { ok: false, red: [], uyari: r.uyari, onayGerek: true };
+  const kod = String(c.kod);
+  return { ok: true, red: [], uyari: r.uyari, metin: 'claude "/yh-ikinci ' + kod + (r.uyari.length ? " --onay" : "") + '"' };
+}
+
 // Kokpit düğmeleri (MOT-HRT-13h): Sürdür ve İncele terminalde açılır. Sürdür komutu yazılır ama kişi Enter'a basar;
 // İncele yalnız okuma yapan git komutudur. Komut metni doğrulanır; kabuk karakteri geçmez.
 function eylemKomutu(c) {
@@ -651,6 +668,22 @@ function activate(context, vscode, calistir) {
         });
         return;
       }
+      if (m && m.ikinci) { // Ajan başlat: denetim -> red / uyarı panelde; red değilse terminale komut (Enter kişide)
+        const dk = ikinciDenetimKomutu(k, m.ikinci);
+        const kod = String((m.ikinci && m.ikinci.kod) || "");
+        const don = (o) => { if (panel) panel.webview.postMessage({ ikincisonuc: Object.assign({ kod }, o) }); };
+        if (!dk) { don({ ok: false, red: ["geçersiz madde kodu"], uyari: [] }); return; }
+        calistir(k, dk, (err, out) => { // red'de çıkış kodu 1: çıktı yine okunur
+          const q = ikinciKarar(m.ikinci, out);
+          if (q.ok && vscode.window.createTerminal) {
+            const t = vscode.window.createTerminal({ name: "yh ikinci", cwd: k });
+            t.show();
+            t.sendText(q.metin, false);
+          }
+          don(q);
+        });
+        return;
+      }
       if (m && m.eylem) {
         const e = eylemKomutu(m.eylem);
         if (!e) return;
@@ -827,4 +860,4 @@ function activate(context, vscode, calistir) {
 
 function deactivate() {}
 
-module.exports = { bagCoz, kenarCanli, canliDurum, pidYasiyor, beyinIndeks, notAra, okuyucuYolu, notYolu, notSadelestir, notOku, KAYNAK, MOTOR, ozet, eskiMi, yenileKomutu, kenarSayfa, kacis, anlik, sonBakisFark, bildirimMetni, activate, deactivate, sayfa, csp, nonceUret, canliKod, bul, durumMetni, cevapKomutu, durKomutu, yenileUretKomutu, KOS_ISLEM, kosIslemKomutu, kosIslemOnay, duraklatKomutu, duraklatilanlar, isteKomutu, eylemKomutu, bugunTarih, pyBaslat, hesapEtiketi, hesapListe, hesapKomutu };
+module.exports = { bagCoz, kenarCanli, canliDurum, pidYasiyor, beyinIndeks, notAra, okuyucuYolu, notYolu, notSadelestir, notOku, KAYNAK, MOTOR, ozet, eskiMi, yenileKomutu, kenarSayfa, kacis, anlik, sonBakisFark, bildirimMetni, activate, deactivate, sayfa, csp, nonceUret, canliKod, bul, durumMetni, cevapKomutu, durKomutu, yenileUretKomutu, KOS_ISLEM, kosIslemKomutu, kosIslemOnay, duraklatKomutu, duraklatilanlar, isteKomutu, eylemKomutu, ikinciDenetimKomutu, ikinciKarar, bugunTarih, pyBaslat, hesapEtiketi, hesapListe, hesapKomutu };

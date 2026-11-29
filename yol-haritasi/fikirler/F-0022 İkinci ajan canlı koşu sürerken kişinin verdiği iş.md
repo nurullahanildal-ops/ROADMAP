@@ -8,7 +8,7 @@ boyut: M
 merdiven: 1
 dogrulandi: evet
 maddeler: mot-kos-41, mot-kos-41a, mot-kos-41b, mot-kos-41c, mot-kos-41d, mot-kos-41e
-ilerleme: 0/6
+ilerleme: 1/6
 ---
 # F-0022 İkinci ajan: canlı koşu sürerken kişinin verdiği iş
 

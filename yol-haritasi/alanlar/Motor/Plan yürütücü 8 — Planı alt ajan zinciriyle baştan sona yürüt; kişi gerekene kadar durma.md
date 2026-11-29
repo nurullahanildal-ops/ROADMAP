@@ -37,10 +37,11 @@ kod: MOT-KOS
   - [ ] **41d** /yh-ikinci komutu, reference/kos.md ve TASARIM ilgili bölüm [id:: mot-kos-41d] ^mot-kos-41d
     - kaynak:: [[F-0022 İkinci ajan canlı koşu sürerken kişinin verdiği iş]]
     - efor:: sonnet-medium
-  - [ ] **41e** Metro haritada seçili madde için Ajan başlat düğmesi: denetim, red / uyarı panelde, terminale claude "/yh-ikinci KOD" (kokpit testi) [id:: mot-kos-41e] ^mot-kos-41e
+  - [x] **41e** Metro haritada seçili madde için Ajan başlat düğmesi: denetim, red / uyarı panelde, terminale claude "/yh-ikinci KOD" (kokpit testi) [id:: mot-kos-41e] ^mot-kos-41e
     - kaynak:: [[F-0022 İkinci ajan canlı koşu sürerken kişinin verdiği iş]]
     - efor:: sonnet-medium
     - oncelik:: P2
+    - kanit:: test 8/8 tests/test_ikinci_dugme.py; ruff + mypy temiz; dosya: motor/yolharitasi/ikinci.py, eklenti/yh-harita/extension.js, harita/kokpit.js, harita/harita.html
 - [x] **42** Bölme sonrası çift kaydet sahte '2 deneme kapanmadı' sorunu açıyor: bolundu sonrası kaydet deneme sayılmaz, kaydı yalnız sürücü yapar [id:: mot-kos-42] ^mot-kos-42
   - kabul:: bolundu sonrası (yeni basla yok) ikinci kaydet deneme yazmaz, sorun açmaz; bölme paketi işçiye kaydet dedirtmez; gerileme testi; S-0034 ve S-0035 yanlış alarm notuyla kapanır
   - boyut:: S

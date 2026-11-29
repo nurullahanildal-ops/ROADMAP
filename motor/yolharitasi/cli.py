@@ -292,6 +292,10 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("--yeni", default="", help="durum: kuyrukta | yapılıyor | çözüldü")
     k.add_argument("--kanit", default="")
     k.add_argument("--madde", default="")
+    k = alt.add_parser("ikinci", help="ikinci ajan: canlı koşuya karşı çakışma denetimi (--denetle; kokpit Ajan başlat düğmesi)")
+    k.add_argument("id")
+    k.add_argument("--denetle", action="store_true", help="yalnız denetim: red / uyarı yazar, başlatmaz")
+    k.add_argument("--json", action="store_true")
     k = alt.add_parser("ders", help="projenin hafızasına ders yaz (BEYİN'e yazılmaz, K-0012)")
     k.add_argument("eylem", choices=("ekle", "doldur", "bekleyen", "tara"))
     k.add_argument("--yaz", action="store_true", help="tara: taslakları gerçekten aç (varsayılan kuru koşu)")
@@ -567,6 +571,14 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
                 print(f"{k.id} ({k.tarih}, {k.kaynak}) {k.soru} → {k.cevap}")
     elif a.komut == "iste":
         return _iste(a, ayar)
+    elif a.komut == "ikinci":
+        import json as _json
+
+        from . import ikinci as ikinci_denetim
+
+        denetim = ikinci_denetim.denetle(Harita.yukle(ayar), a.id)
+        print(_json.dumps(denetim, ensure_ascii=False) if a.json else ikinci_denetim.metin(denetim))
+        return 1 if denetim["red"] else 0
     elif a.komut == "ders":
         if a.eylem == "bekleyen":
             for ad, belirti in kalip.bekleyenler(ayar):

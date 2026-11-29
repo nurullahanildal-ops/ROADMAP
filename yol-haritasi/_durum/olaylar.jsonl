@@ -4119,3 +4119,9 @@
 {"zaman": "2026-11-29T21:23:42+03:00", "olay": "bitti", "id": "mot-hrt-19b-3", "kanit": "test 36/36; dosya: tests/test_okuyucu_gezinti.py; dosya: harita/kokpit.js; dosya: harita/harita.html", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
 {"zaman": "2026-11-29T21:23:42+03:00", "olay": "otomatik_bitti", "id": "mot-hrt-19b"}
 {"zaman": "2026-11-29T21:23:47+03:00", "olay": "kos_kaydet", "id": "mot-hrt-19b-3", "sonuc": "tamam", "ozet": "durum: bitti · Okuyucuda artık Geri ve İleri düğmesi var. Yeni nota geçince ileri geçmişi silinir. Düğme geçmişin ucunda kapalı kalır.", "arac": 7, "token": 195656}
+{"zaman": "2026-11-29T21:23:47+03:00", "olay": "kos_commit", "id": "mot-hrt-19b-3", "sha": "ca47a89", "dosya": 13, "onek": "yh kos"}
+{"zaman": "2026-11-29T21:23:47+03:00", "olay": "kos_sur_tur", "id": "mot-hrt-19b-3", "sonuc": "TAMAM"}
+{"zaman": "2026-11-29T21:23:49+03:00", "olay": "basla", "id": "mot-kos-41e", "zorla": null, "oturum": null}
+{"zaman": "2026-11-29T21:23:50+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261129-212350", "sha": "980b55d73a", "neden": "MOT-KOS-41e öncesi"}
+{"zaman": "2026-11-29T21:41:37+03:00", "olay": "bitti", "id": "mot-kos-41e", "kanit": "test 8/8 tests/test_ikinci_dugme.py; ruff + mypy temiz; dosya: motor/yolharitasi/ikinci.py, eklenti/yh-harita/extension.js, harita/kokpit.js, harita/harita.html", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-29T21:41:44+03:00", "olay": "kos_kaydet", "id": "mot-kos-41e", "sonuc": "tamam", "ozet": "Tam test paketinde 4 hata görünüyor: `test_bekci`, `test_harita_webview` (2 test) ve `test_kasa_temiz`. `yh kos onceki-test` ile HEAD'de de aynı hataların olduğ", "arac": 42, "token": 2304864}

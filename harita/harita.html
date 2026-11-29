@@ -320,6 +320,17 @@ table.komutlar{border-collapse:collapse;width:100%}table.komutlar th,table.komut
       if (cs.ok) kartDusur(cs.kod);
       return;
     }
+    if (d.ikincisonuc) { // Ajan başlat sonucu: red / uyarı panelde; tamamsa terminale komut yazıldı
+      var is = d.ikincisonuc, kd = String(is.kod).replace(/"/g, "");
+      Array.prototype.forEach.call(document.querySelectorAll('button.ikincibaslat[data-kod="' + kd + '"]'), function (b) {
+        b.disabled = false;
+        var p = b.closest ? b.closest(".ikinci") : null; if (!p) return;
+        var on = p.querySelector(".ikincionay"), du = p.querySelector(".ikincidurum");
+        if (on) on.hidden = !is.onayGerek;
+        if (du) du.textContent = is.ok ? "Terminale yazıldı: Enter'a bas." : (is.red.length ? "Red: " + is.red.join("; ") : "Uyarı: " + is.uyari.join("; ") + (is.onayGerek ? " — kutuyu işaretleyip yine bas." : ""));
+      });
+      return;
+    }
     if (d.kosislemsonuc) { // koşu sonu düğmesi sonucu: düğme geri açılır, sonuç kısa yazılır; veri iletisi düğmeleri yeniden çizer
       var ks = d.kosislemsonuc;
       Array.prototype.forEach.call(document.querySelectorAll('button.kosdugme[data-islem="' + String(ks.ad).replace(/"/g, "") + '"]'), function (b) {
@@ -469,6 +480,12 @@ table.komutlar{border-collapse:collapse;width:100%}table.komutlar th,table.komut
     if (t.classList.contains("devam")) { // Duraklatıldı: aynı hesapla devam, işaret kalkar
       t.disabled = true; t.textContent = "Devam ediliyor…";
       if (vs) vs.postMessage({ devam: { kod: t.getAttribute("data-kod") } });
+      return;
+    }
+    if (t.classList.contains("ikincibaslat")) { // Ajan başlat: eklenti önce denetler; sonuç ikincisonuc iletisiyle döner
+      var ip = t.closest ? t.closest(".ikinci") : null, ik = ip ? ip.querySelector(".ikincionaykutu") : null;
+      t.disabled = true;
+      if (vs) vs.postMessage({ ikinci: { kod: t.getAttribute("data-kod"), onay: !!(ik && ik.checked) } });
       return;
     }
     if (t.classList.contains("eylem")) { // Sürdür / İncele: eklenti terminalde açar
