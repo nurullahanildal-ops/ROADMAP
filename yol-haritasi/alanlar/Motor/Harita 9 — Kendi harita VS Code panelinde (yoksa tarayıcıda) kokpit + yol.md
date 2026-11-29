@@ -115,10 +115,11 @@ kod: MOT-HRT
     - sade:: Düğmeye basınca ne olacağı sorulur, onaysız hiçbir şey yapılmaz.
     - efor:: opus-high
     - kanit:: test 8/8 yeni test_harita_kosislem (beyaz liste, öneri->onay penceresi->uygula, vazgeçte yazma yok, öneri hatasında pencere yok, sürücü canlıyken ret); tam takım 1120 koşuldu, 2 hata önceden var (test_bekci, test_kasa_temiz); ruff + mypy temiz; dosya: eklenti/yh-harita/extension.js, harita/harita.html, tests/test_harita_kosislem.py; not: commit/push/depo motor komutları 33a/b/d/e'de, onlarsız öneri hatası gösterilir
-  - [ ] **34c** Testler: geçici depo ve yerel uzak depo, eklenti komut kurucuları, kokpit [id:: mot-hrt-34c] [dependsOn:: mot-hrt-33a, mot-hrt-33b, mot-hrt-33d, mot-hrt-33e] ^mot-hrt-34c
+  - [ ] **34c** Testler: geçici depo ve yerel uzak depo, eklenti komut kurucuları, kokpit [id:: mot-hrt-34c] [dependsOn:: mot-hrt-33a, mot-hrt-33b, mot-hrt-33d, mot-hrt-33e, mot-hrt-39] ^mot-hrt-34c
     - kaynak:: [[F-0026 Kokpitte Commit et, Ana dala birleştir, Push et]]
     - sade:: Dört işlem geçici depoda uçtan uca denenir.
     - efor:: sonnet-medium
+    - sorun:: S-0041
 - [ ] **35** Belge: kişi düğmesi kişinin onayıdır [id:: mot-hrt-35] ^mot-hrt-35
   - kaynak:: [[F-0026 Kokpitte Commit et, Ana dala birleştir, Push et]]
   - sade:: Düğmenin kişi onayı sayıldığı belgelere yazılır.

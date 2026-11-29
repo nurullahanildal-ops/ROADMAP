@@ -3746,3 +3746,19 @@
 {"zaman": "2026-11-29T16:18:33+03:00", "olay": "bitti", "id": "mot-hrt-33e", "kanit": "test 11/11 (tests.test_depo); tam takım 1155 test, 2 hata HEAD'de de kırık (test_bekci, test_kasa_temiz: K-0124 dosya adı); ruff temiz; mypy temiz 81 dosya; dosya: motor/yolharitasi/depo.py", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
 {"zaman": "2026-11-29T16:18:33+03:00", "olay": "otomatik_bitti", "id": "mot-hrt-33"}
 {"zaman": "2026-11-29T16:18:43+03:00", "olay": "kos_kaydet", "id": "mot-hrt-33e", "sonuc": "tamam", "ozet": "- Commit yapılmadı.", "arac": 23, "token": 859466}
+{"zaman": "2026-11-29T16:18:43+03:00", "olay": "kos_commit", "id": "mot-hrt-33e", "sha": "9f70473", "dosya": 12, "onek": "yh kos"}
+{"zaman": "2026-11-29T16:18:43+03:00", "olay": "kos_sur_tur", "id": "mot-hrt-33e", "sonuc": "TAMAM"}
+{"zaman": "2026-11-29T16:18:44+03:00", "olay": "kos_sur_bitti", "neden": "motor kodu değişti: sürücü yeni süreçte yeniden başlıyor"}
+{"zaman": "2026-11-29T16:18:44+03:00", "olay": "kos_devret", "pid": 18136, "azami": 94, "kip": "kos"}
+{"zaman": "2026-11-29T16:18:44+03:00", "olay": "kos_sur_basla", "kip": "kos"}
+{"zaman": "2026-11-29T16:18:45+03:00", "olay": "kos_teshis_paket", "id": "mot-hrt-34c"}
+{"zaman": "2026-11-29T16:18:45+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261129-161845", "sha": "e3d3f4b93c", "neden": "MOT-HRT-34c öncesi"}
+{"zaman": "2026-11-29T16:25:21+03:00", "olay": "ekle", "id": "mot-hrt-39", "sorun": "S-0041"}
+{"zaman": "2026-11-29T16:25:21+03:00", "olay": "sorun", "sorun": "S-0041", "id": "mot-hrt-34c", "tur": "engel", "cozum_id": "mot-hrt-39", "neden": "yh kos teşhis (hata): İş, beklediği dört işin (33a, 33b, 33d, 33e) bitmesini bekledi; dördü de artık kapalı, madde \"hazı", "sinif": "hata"}
+{"zaman": "2026-11-29T16:25:21+03:00", "olay": "kos_teshis", "id": "mot-hrt-34c", "sinif": "hata", "sonuc": "cozum", "ozet": "teşhis: bağımlılık · neden: İş, beklediği dört işin (33a, 33b, 33d, 33e) bitmesini bekledi; dördü de artık kapalı, madde \"hazır\" ve tek oturumluk. Geçici depo, yerel uzak depo, düğmeler ve eklenti komut testleri zaten var; eksik tek şey dört işlemi aynı geçici depoda sırayla deneyen uçtan uca test. ", "sorun": "S-0041", "cozum": "MOT-HRT-39", "arac": 8, "token": 221839}
+{"zaman": "2026-11-29T16:25:21+03:00", "olay": "kos_sur_tur", "id": "mot-hrt-34c", "sonuc": "TEŞHİS"}
+{"zaman": "2026-11-29T16:25:23+03:00", "olay": "basla", "id": "mot-hrt-39", "zorla": null, "oturum": null}
+{"zaman": "2026-11-29T16:25:23+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261129-162523", "sha": "29797e7b62", "neden": "MOT-HRT-39 öncesi"}
+{"zaman": "2026-11-29T16:29:11+03:00", "olay": "bitti", "id": "mot-hrt-39", "kanit": "test 2/2 yeni test_gonder_uctan_uca (geçici depo + yerel çıplak uzak: commit, birleştir, özel depo aç, push sırayla; gizli dosya uzağa gitmez; birleşmeden push kapalı); tam takım 1157 koşuldu, 2 hata önceden var (test_bekci, test_kasa_temiz K-0124); ruff + mypy temiz; dosya: tests/test_gonder_uctan_uca.py", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-29T16:29:11+03:00", "olay": "sorun_kapandi", "sorun": "S-0041", "id": "mot-hrt-34c", "not_": "çözüm maddesi bitti: mot-hrt-39", "ders": null}
+{"zaman": "2026-11-29T16:29:16+03:00", "olay": "kos_kaydet", "id": "mot-hrt-39", "sonuc": "tamam", "ozet": "durum: bitti · Dört gönderme işlemi artık geçici depoda baştan sona sırayla deneniyor; gizli dosya uzağa gitmiyor, birleşmeden gönderme kapalı kalıyor.", "arac": 16, "token": 592316}

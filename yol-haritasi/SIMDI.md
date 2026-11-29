@@ -1,7 +1,7 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %85 (393 / 462 yaprak) · güncellendi 2026-11-29T16:18:33+03:00
+yol-haritasi · %85 (394 / 463 yaprak) · güncellendi 2026-11-29T16:29:11+03:00
 
 ▶ **[[Herkese açık sürüm — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-1m|YAY-HER-1m]]** Tarayıcıyla paylaşım: harita bitince Claude, Claude in Chrome ile GitHub'da yetenek reposunu açar; About, topics, README docs/YAYIN-METNI.md'den; şimdilik bekler (kişi izni 2026-11-26, başlarken son kez söylenir) · sırada
   Yayın › Herkese açık sürüm › 1 › 1m
@@ -27,4 +27,4 @@ yol-haritasi · %85 (393 / 462 yaprak) · güncellendi 2026-11-29T16:18:33+03:00
 
 - [[S-0040 yh kos 2 deneme kapanmadı]] (engel)
 
-Biten / iptal yaprak: 399
+Biten / iptal yaprak: 400

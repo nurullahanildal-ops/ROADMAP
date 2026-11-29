@@ -575,23 +575,5 @@
 "yol-haritasi/maket/pano-2.png": "?788f46a5ccff0e22d9edf4fc87d48c96bd9b0bfa",
 "yol-haritasi/sorunlar/S-0030 YAY-HER-10 İstek I-0002 soru YAY-HER-1m için öneri.md": "?12d0d4eb3bd912fc4a960ce0c77fa0fb5645754b",
 "yol-haritasi/sorunlar/S-0031 MOT-HRT-16f Kişinin son bakışı yeni haritayı VS Co.md": "?499668d562c54ddf5f624879daefaf16fb64b0c1"
-},
-"mot-hrt-34c": {
-"motor/yolharitasi/cli.py": "35a642a42931336427a63b00aa2ad24ba1708287",
-"motor/yolharitasi/devir.py": "100abfd8868b8fc397b5e6be537e93637787a69a",
-"motor/yolharitasi/hat.py": "661b778fc963c7245041a5a2bec3d95ea3f5d109",
-"skills/yh/SKILL.md": "fce467b0c00dd193387f3cd75e9fa67f1194bcc2",
-"tests/test_kos.py": "6f288ad9f731eb5a2d5fba6717c5be0a92f829b2",
-"tests/test_kos_sonu_ozeti.py": "c56f477e30ce1fa16dfad9a33492d0bf1a676a78",
-"yol-haritasi/SIMDI.md": "b2d6c375573d9c7d8aac1fd65025a7440cd197a6",
-"yol-haritasi/_durum/Harita.html": "9ca6892ce21af33c8f42ff06b24115f0081f9f3c",
-"yol-haritasi/_durum/gece_raporu.md": "fd47bcc9a9703edad4c4f4add4f5dc9efec4751e",
-"yol-haritasi/_durum/kos_dur_istegi": "-",
-"yol-haritasi/_durum/limit.json": "9b8a09aa14c5e08cd8dbc37e0edb42b16fc9b3ca",
-"yol-haritasi/_durum/olaylar.jsonl": "67cfce0bca90c390c90f98dfeb8705fe62fc7ec4",
-"yol-haritasi/_durum/sen_yokken_gorulen": "a18f4b600a6a255585f66ece5c63059b06d1766d",
-"yol-haritasi/alanlar/Motor/Harita 9 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol.md": "4404b4c5116dee51ac5fc3bec5220e778e4e82c6",
-"tests/test_harita_yenile.py": "?43befc7bf7313ecfccc0181cccb7132409b50133",
-"yol-haritasi/rapor/Yapılanlar.md": "?f2116d7d143764b3a9a501ec6c6efb220ba0f4d7"
 }
 }

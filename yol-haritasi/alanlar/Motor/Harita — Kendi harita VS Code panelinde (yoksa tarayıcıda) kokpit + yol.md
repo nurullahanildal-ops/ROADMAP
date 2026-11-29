@@ -89,3 +89,7 @@ Amaç: Kendi harita: VS Code panelinde (yoksa tarayıcıda) kokpit + yol; nerede
     - sade:: VS Code'un başlangıç sayfasında yh'nin kullanım adımları görünür
     - efor:: sonnet-medium
     - kanit:: package.json contributes.walkthroughs 4 adım (kur, anlat, aç, sür) + media/*.md; vsix.py .md içerik tipi; tests/test_harita_baslarken.py 3 test; tam takım 580 OK, ruff+mypy temiz
+- [x] **39** Çözüm: yh kos teşhis (hata): İş, beklediği dört işin (33a, 33b, 33d, 33e) bitmesini bekledi; dördü de artık kapalı, madde "hazı [id:: mot-hrt-39] ^mot-hrt-39
+  - oncelik:: P0
+  - sorun:: S-0041
+  - kanit:: test 2/2 yeni test_gonder_uctan_uca (geçici depo + yerel çıplak uzak: commit, birleştir, özel depo aç, push sırayla; gizli dosya uzağa gitmez; birleşmeden push kapalı); tam takım 1157 koşuldu, 2 hata önceden var (test_bekci, test_kasa_temiz K-0124); ruff + mypy temiz; dosya: tests/test_gonder_uctan_uca.py
