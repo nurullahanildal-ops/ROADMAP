@@ -173,7 +173,8 @@ def roadmap_md(ayar: Ayar, h: Harita) -> list[str]:
         if not kat_yap:
             continue
         b = sum(1 for m in kat_yap if m.kutu == "x")
-        st.append(f'  P --> K{len(kat_kodlar)}["{_temiz(k.ad)} %{100 * b // len(kat_yap)}"]')
+        etiket = " · son evre" if k.evre == "son" else ""
+        st.append(f'  P --> K{len(kat_kodlar)}["{_temiz(k.ad)}{etiket} %{100 * b // len(kat_yap)}"]')
         kat_kodlar.append(k.kod)
     for i, (a, b, n) in enumerate(kms):
         st.append(f'  M{i}(["{_temiz(a)}{" ✓" if n and b == n else ""}"])')
@@ -187,7 +188,8 @@ def roadmap_md(ayar: Ayar, h: Harita) -> list[str]:
             continue
         kat_yap = [y for n in notlar for m in n.maddeler if m.ust is None for y in _yapraklar(m)]
         kat_bitti = bool(kat_yap) and all(h.etkin(m) in BITMIS for m in kat_yap)
-        st += [f"### {'~~' + k.ad + '~~' if kat_bitti else k.ad}", ""]
+        baslik = k.ad + (" (son evre)" if k.evre == "son" else "")
+        st += [f"### {'~~' + baslik + '~~' if kat_bitti else baslik}", ""]
         for alan_not in notlar:
             ustler = [m for m in alan_not.maddeler if m.ust is None]
             alan_bitti = bool(ustler) and all(h.etkin(m) in BITMIS for m in ustler)

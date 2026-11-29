@@ -57,7 +57,7 @@ class TamBos(unittest.TestCase):
             h = js("yerlesimHtml", veri)
             for sinif in ('class="ust"', 'id="pano"', 'id="ayrinti"', 'id="yol"', 'id="canlibant"'):
                 self.assertIn(sinif, h)
-            self.assertEqual(h.count('<section class="kutu panel'), 12)  # MOT-HRT-29b: her bölüm bir panel
+            self.assertEqual(h.count('<section class="kutu panel'), 13)  # MOT-HRT-29b: her bölüm bir panel
             self.assertIn("Bir maddeye tıkla", h)
             self.assertIn("Gece raporu yok", h)
             self.assertIn("Koşu: Durdu", h)

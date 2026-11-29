@@ -8,7 +8,8 @@ boyut: M
 merdiven: 5
 dogrulandi: evet
 maddeler: mot-cek-15, mot-cek-15a, mot-cek-15b, mot-cek-15c, mot-cek-15d, mot-cek-15e
-ilerleme: 0/6
+ilerleme: 6/6
+uygulandi: 2026-11-29
 ---
 # F-0029 Ana dal evreleri: temel → çekirdek → yüzey (sürekli) → son
 

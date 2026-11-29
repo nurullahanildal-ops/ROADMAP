@@ -91,11 +91,12 @@ kod: MOT-KOS
   - kaynak:: [[F-0025 Koşu sonu hatırlatma commit'lenmemiş değişiklik ve yolda çıkanlar]]
   - sade:: Kokpitte koşu bitince neyin kaydedilmediğini gösteren panel olur.
   - efor:: sonnet-medium
-  - [ ] **49a** Pano verisine koşu sonu alanı ve kokpitte Koşu sonu paneli; satır tıkı notu açar [id:: mot-kos-49a] ^mot-kos-49a
+  - [x] **49a** Pano verisine koşu sonu alanı ve kokpitte Koşu sonu paneli; satır tıkı notu açar [id:: mot-kos-49a] ^mot-kos-49a
     - kaynak:: [[F-0025 Koşu sonu hatırlatma commit'lenmemiş değişiklik ve yolda çıkanlar]]
     - sade:: Panelde her satır Türkçe; tıklayınca ilgili iş açılır.
     - efor:: sonnet-medium
-  - [ ] **49b** Testler: rapor bölümleri, durum çıktısı, panel aynı satırları gösterir [id:: mot-kos-49b] ^mot-kos-49b
+    - kanit:: test 1067/1067 geçti; ruff temiz; dosya: motor/yolharitasi/haritaveri.py, harita/kokpit.js, harita/harita.html
+  - [/] **49b** Testler: rapor bölümleri, durum çıktısı, panel aynı satırları gösterir [id:: mot-kos-49b] [dependsOn:: mot-kos-48a, mot-kos-48b, mot-kos-48c] ^mot-kos-49b
     - kaynak:: [[F-0025 Koşu sonu hatırlatma commit'lenmemiş değişiklik ve yolda çıkanlar]]
     - sade:: Rapor, sohbet ve panelin aynı şeyi gösterdiği testle denetlenir.
     - efor:: sonnet-medium

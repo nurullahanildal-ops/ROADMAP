@@ -81,3 +81,42 @@ class AraTesti(KasaTesti):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class MekanikTesti(KasaTesti):
+    def test_test_satiri_ve_dosya_modelsiz_yazilir(self) -> None:
+        cikti = "...\nRan 12 tests in 0.5s\n\nOK\n"
+        self.assertEqual(ara.son_test_satiri(cikti), "Ran 12 tests in 0.5s OK")
+        self.assertEqual(ara.son_test_satiri("hiç yok"), "")
+        ara.mekanik(self.ayar, "X-1", "X-1", ["a.py", "b.py"], "Ran 3 tests in 0.1s OK")
+        ara.mekanik(self.ayar, "X-1", "X-1", ["a.py", "b.py"], "Ran 3 tests in 0.1s OK")  # tekrar: eklenmez
+        satir = ara.oku(self.ayar, "X-1")
+        self.assertEqual(len(satir), 1)
+        self.assertIn("değişen: a.py, b.py", satir[0])
+        self.assertIn("test: Ran 3 tests", satir[0])
+        self.assertIsNone(ara.mekanik(self.ayar, "X-2", "X-2", []))
+
+    def test_iz_dosyasindan_son_test(self) -> None:
+        import json
+
+        with tempfile.TemporaryDirectory() as d:
+            iz = Path(d) / "iz.jsonl"
+            iz.write_text(
+                json.dumps({"m": [{"text": "Ran 1 test in 0.1s\n\nFAILED (failures=1)"}]}) + "\n"
+                + json.dumps({"m": "Ran 5 tests in 1.0s\n\nOK"}) + "\n",
+                encoding="utf-8",
+            )
+            self.assertEqual(ara.son_test_izden(iz), "Ran 5 tests in 1.0s OK")
+
+
+class PaketAraTesti(AraTesti):
+    def test_paket_ara_kayit_ve_sozlesme(self) -> None:
+        from yolharitasi.harita import Harita
+
+        ara.ekle(self.ayar, self.bir, self.bir, "a.py yazıldı", "testi çalıştır")
+        h = Harita.yukle(self.ayar)
+        paket = kos.paket(self.ayar, h, h.madde(self.bir))
+        self.assertIn("ara kayıt: - ", paket)
+        self.assertIn("a.py yazıldı", paket)
+        self.assertIn("sırada: testi çalıştır", paket)
+        self.assertIn("yh ara <KOD>", kos.SOZLESME)

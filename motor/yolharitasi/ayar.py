@@ -19,6 +19,8 @@ SABLON_KOKU = Path(__file__).resolve().parent.parent.parent / "sablonlar"
 class Kategori:
     kod: str
     ad: str
+    evre: str = ""
+    surekli: bool = False  # yeni iş almaya devam eden dal (arayüz gibi); son kapısını yalnız açık P0 / P1 ile tutar (F-0029)
 
 
 @dataclass(frozen=True)
@@ -28,6 +30,8 @@ class AnaDal:
     kod: str
     ad: str
     alanlar: tuple[str, ...]
+    evre: str = ""
+    surekli: bool = False
 
 
 @dataclass
@@ -160,13 +164,17 @@ def yukle(kok: Path | None = None) -> Ayar:
     bitti = ham.get("bitti", {})
 
     kat_ham = ham.get("kategori") or sablon.get("kategori", [])
-    kategoriler = [Kategori(str(k["kod"]), str(k["ad"])) for k in kat_ham]
+    kategoriler = [
+        Kategori(str(k["kod"]), str(k["ad"]), str(k.get("evre", "")).strip(), bool(k.get("surekli", False))) for k in kat_ham
+    ]
 
     ana_dallar = [
         AnaDal(
             str(d["kod"]).upper(),
             str(d.get("ad", d["kod"])),
             tuple(str(a).upper() for a in d.get("alanlar", [])),
+            str(d.get("evre", "")).strip(),
+            bool(d.get("surekli", False)),
         )
         for d in ham.get("ana_dal", [])
         if d.get("kod")

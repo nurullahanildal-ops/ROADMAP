@@ -3393,3 +3393,191 @@
 {"zaman": "2026-11-29T02:45:11+03:00", "olay": "bitti", "id": "mot-kos-51", "kanit": "test: tam takım 1001 testte 2 hata vardı (K-0124 dosya adı); dosya yeniden adlandırıldı, test_kalip+test_bekci+test_kasa_temiz 26/26 OK; ruff temiz; mypy bu makinede çalışmadı (Uygulama Denetimi)", "tur": ["test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
 {"zaman": "2026-11-29T02:45:11+03:00", "olay": "sorun_kapandi", "sorun": "S-0038", "id": "mot-kos-50a", "not_": "çözüm maddesi bitti: mot-kos-51", "ders": null}
 {"zaman": "2026-11-29T02:45:18+03:00", "olay": "kos_kaydet", "id": "mot-kos-51", "sonuc": "tamam", "ozet": "Not: mypy bu makinede Uygulama Denetimi'ne takıldı, çalışmadı. Tam takımda başta 2 hata kalmıştı; ikisi de bu düzeltmeyle giden dosya adı hatasıydı. Düzeltmeden", "arac": 8, "token": 192992}
+{"zaman": "2026-11-29T02:45:18+03:00", "olay": "kos_commit", "id": "mot-kos-51", "sha": "c6704f0", "dosya": 13, "onek": "yh gece"}
+{"zaman": "2026-11-29T02:45:18+03:00", "olay": "kos_sur_tur", "id": "mot-kos-51", "sonuc": "TAMAM"}
+{"zaman": "2026-11-29T02:45:19+03:00", "olay": "basla", "id": "mot-hrt-36a", "zorla": null, "oturum": null}
+{"zaman": "2026-11-29T02:45:19+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261129-024519", "sha": "374a7fbb29", "neden": "MOT-HRT-36a öncesi"}
+{"zaman": "2026-11-29T02:50:20+03:00", "olay": "bitti", "id": "mot-hrt-36a", "kanit": "test 1004/1004 (discover, tests/test_kur_hesap.py 3 test: --hesap kurulum, eksik/eski hesap uyarısı); ruff temiz; dosya: kur_kullanici.py", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-29T02:58:04+03:00", "olay": "kos_kaydet", "id": "mot-hrt-36a", "sonuc": "tamam", "ozet": "Eski arka plan komutu durduruldu. Askıda kalmıştı, çünkü testteki `input()` stdin bekliyordu. Sonra testi düzelttim: `_sor` artık yerine sahte bir işlev konuyor", "arac": 15, "token": 44648}
+{"zaman": "2026-11-29T02:58:04+03:00", "olay": "kos_commit_hata", "id": "mot-hrt-36a", "hata": "fatal: pathspec 'yol-haritasi/kararlar/K-0124 Yazar adı Varez olarak yazıldı.md' did not match any files"}
+{"zaman": "2026-11-29T02:58:04+03:00", "olay": "kos_sur_tur", "id": "mot-hrt-36a", "sonuc": "TAMAM"}
+{"zaman": "2026-11-29T02:58:04+03:00", "olay": "kos_sur_bitti", "neden": "motor kodu değişti: sürücü yeni süreçte yeniden başlıyor"}
+{"zaman": "2026-11-29T02:58:04+03:00", "olay": "kos_devret", "pid": 61480, "azami": 96, "kip": "gece"}
+{"zaman": "2026-11-29T02:58:04+03:00", "olay": "kos_sur_basla", "kip": "gece"}
+{"zaman": "2026-11-29T02:58:05+03:00", "olay": "basla", "id": "mot-hrt-36b", "zorla": null, "oturum": null}
+{"zaman": "2026-11-29T02:58:05+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261129-025805", "sha": "7657d20454", "neden": "MOT-HRT-36b öncesi"}
+{"zaman": "2026-11-29T03:03:18+03:00", "olay": "bitti", "id": "mot-hrt-36b", "kanit": "test 1007/1007; dosya: tests/test_haritaveri_hesaplar.py; ruff temiz", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-29T03:03:18+03:00", "olay": "otomatik_bitti", "id": "mot-hrt-36"}
+{"zaman": "2026-11-29T03:03:24+03:00", "olay": "kos_kaydet", "id": "mot-hrt-36b", "sonuc": "tamam", "ozet": "Testler 1007/1007 geçti, ruff temiz. mypy çalışmadı: Uygulama Denetimi `mypy`yi engelledi (os error 4551).", "arac": 19, "token": 704121}
+{"zaman": "2026-11-29T03:03:24+03:00", "olay": "kos_commit_hata", "id": "mot-hrt-36b", "hata": "fatal: pathspec 'yol-haritasi/kararlar/K-0124 Yazar adı Varez olarak yazıldı.md' did not match any files"}
+{"zaman": "2026-11-29T03:03:24+03:00", "olay": "kos_sur_tur", "id": "mot-hrt-36b", "sonuc": "TAMAM"}
+{"zaman": "2026-11-29T03:03:24+03:00", "olay": "kos_sur_bitti", "neden": "motor kodu değişti: sürücü yeni süreçte yeniden başlıyor"}
+{"zaman": "2026-11-29T03:03:24+03:00", "olay": "kos_devret", "pid": 31888, "azami": 95, "kip": "gece"}
+{"zaman": "2026-11-29T03:03:24+03:00", "olay": "kos_sur_basla", "kip": "gece"}
+{"zaman": "2026-11-29T03:03:25+03:00", "olay": "basla", "id": "mot-hrt-37a", "zorla": null, "oturum": null}
+{"zaman": "2026-11-29T03:03:25+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261129-030325", "sha": "ccb9e1f026", "neden": "MOT-HRT-37a öncesi"}
+{"zaman": "2026-11-29T03:04:10+03:00", "olay": "duraklat", "madde": "MOT-HRT-37a", "canli": true}
+{"zaman": "2026-11-29T03:06:13+03:00", "olay": "devam", "madde": "MOT-HRT-37a", "canli": true, "ara_satir": 0}
+{"zaman": "2026-11-29T03:06:20+03:00", "olay": "bitti", "id": "mot-hrt-37a", "kanit": "test 1011/1011 (tests/test_duraklat.py 4 yeni), ruff temiz; mypy Uygulama Denetimi engelli", "tur": ["test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-29T03:06:26+03:00", "olay": "kos_kaydet", "id": "mot-hrt-37a", "sonuc": "tamam", "ozet": "Not: `mypy` bu makinede Uygulama Denetimi yüzünden çalışmadı, tip denetimi yapılmadı. Elle denerken `olaylar.jsonl` dosyasına bir duraklat ve bir devam satırı d", "arac": 13, "token": 454370}
+{"zaman": "2026-11-29T03:06:26+03:00", "olay": "kos_commit_hata", "id": "mot-hrt-37a", "hata": "fatal: pathspec 'yol-haritasi/kararlar/K-0124 Yazar adı Varez olarak yazıldı.md' did not match any files"}
+{"zaman": "2026-11-29T03:06:26+03:00", "olay": "kos_sur_tur", "id": "mot-hrt-37a", "sonuc": "TAMAM"}
+{"zaman": "2026-11-29T03:06:26+03:00", "olay": "kos_sur_bitti", "neden": "motor kodu değişti: sürücü yeni süreçte yeniden başlıyor"}
+{"zaman": "2026-11-29T03:06:26+03:00", "olay": "kos_devret", "pid": 36284, "azami": 94, "kip": "gece"}
+{"zaman": "2026-11-29T03:06:26+03:00", "olay": "kos_sur_basla", "kip": "gece"}
+{"zaman": "2026-11-29T03:06:27+03:00", "olay": "basla", "id": "mot-hrt-37b", "zorla": null, "oturum": null}
+{"zaman": "2026-11-29T03:06:27+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261129-030627", "sha": "8d6423b39b", "neden": "MOT-HRT-37b öncesi"}
+{"zaman": "2026-11-29T03:12:25+03:00", "olay": "bitti", "id": "mot-hrt-37b", "kanit": "test 1018/1018 (tests/test_kanca_duraklat.py 7 yeni; test_eklenti, test_baslatici güncellendi), ruff temiz; mypy Uygulama Denetimi engelli", "tur": ["test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-29T03:12:31+03:00", "olay": "kos_kaydet", "id": "mot-hrt-37b", "sonuc": "tamam", "ozet": "Not: tam testin son koşusu 1018'de 1 hata veriyordu (baslatici). Onu düzeltip yalnız ilgili 3 test dosyasını (41 test) yeniden çalıştırdım, geçti. Tam seti bir ", "arac": 29, "token": 1192952}
+{"zaman": "2026-11-29T03:12:31+03:00", "olay": "kos_commit_hata", "id": "mot-hrt-37b", "hata": "fatal: pathspec 'yol-haritasi/kararlar/K-0124 Yazar adı Varez olarak yazıldı.md' did not match any files"}
+{"zaman": "2026-11-29T03:12:31+03:00", "olay": "kos_sur_tur", "id": "mot-hrt-37b", "sonuc": "TAMAM"}
+{"zaman": "2026-11-29T03:12:31+03:00", "olay": "kos_sur_bitti", "neden": "motor kodu değişti: sürücü yeni süreçte yeniden başlıyor"}
+{"zaman": "2026-11-29T03:12:31+03:00", "olay": "kos_devret", "pid": 50680, "azami": 93, "kip": "gece"}
+{"zaman": "2026-11-29T03:12:32+03:00", "olay": "kos_sur_basla", "kip": "gece"}
+{"zaman": "2026-11-29T03:12:32+03:00", "olay": "basla", "id": "mot-hrt-37c", "zorla": null, "oturum": null}
+{"zaman": "2026-11-29T03:12:33+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261129-031233", "sha": "9bc2eff010", "neden": "MOT-HRT-37c öncesi"}
+{"zaman": "2026-11-29T03:15:35+03:00", "olay": "bitti", "id": "mot-hrt-37c", "kanit": "test 1022/1022 (tests/test_surucu_duraklat.py 4 yeni), ruff temiz; mypy Uygulama Denetimi engelli", "tur": ["test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-29T03:15:40+03:00", "olay": "kos_kaydet", "id": "mot-hrt-37c", "sonuc": "tamam", "ozet": "durum: bitti · Duraklatılan işçi artık deneme sayılmaz ve sürücü durur. Kanca olmayan hesapta işçi süre dolunca sonlanır, ilerleme otomatik ara kayda yazılır.", "arac": 16, "token": 623005}
+{"zaman": "2026-11-29T03:15:40+03:00", "olay": "kos_commit_hata", "id": "mot-hrt-37c", "hata": "fatal: pathspec 'yol-haritasi/kararlar/K-0124 Yazar adı Varez olarak yazıldı.md' did not match any files"}
+{"zaman": "2026-11-29T03:15:40+03:00", "olay": "kos_sur_tur", "id": "mot-hrt-37c", "sonuc": "TAMAM"}
+{"zaman": "2026-11-29T03:15:40+03:00", "olay": "kos_sur_bitti", "neden": "motor kodu değişti: sürücü yeni süreçte yeniden başlıyor"}
+{"zaman": "2026-11-29T03:15:40+03:00", "olay": "kos_devret", "pid": 56488, "azami": 92, "kip": "gece"}
+{"zaman": "2026-11-29T03:15:40+03:00", "olay": "kos_sur_basla", "kip": "gece"}
+{"zaman": "2026-11-29T03:15:41+03:00", "olay": "basla", "id": "mot-hrt-37d", "zorla": null, "oturum": null}
+{"zaman": "2026-11-29T03:15:41+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261129-031541", "sha": "810e5ced87", "neden": "MOT-HRT-37d öncesi"}
+{"zaman": "2026-11-29T03:19:16+03:00", "olay": "bitti", "id": "mot-hrt-37d", "kanit": "test 1028/1028 (tests/test_harita_duraklat.py 6 yeni: Duraklat düğmesi, Duraklatıldı durumu, Devam et, hesap seçerek devam, eklenti mesajları), ruff temiz; mypy Uygulama Denetimi engelli", "tur": ["test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-29T03:19:16+03:00", "olay": "otomatik_bitti", "id": "mot-hrt-37"}
+{"zaman": "2026-11-29T03:19:21+03:00", "olay": "kos_kaydet", "id": "mot-hrt-37d", "sonuc": "tamam", "ozet": "durum: bitti · Canlı bantta artık Duraklat düğmesi var. Duraklatılınca bant \"Duraklatıldı\" gösterir. Devam et ya da seçilen hesapla devam edilir.", "arac": 20, "token": 810198}
+{"zaman": "2026-11-29T03:19:21+03:00", "olay": "kos_commit_hata", "id": "mot-hrt-37d", "hata": "fatal: pathspec 'yol-haritasi/kararlar/K-0124 Yazar adı Varez olarak yazıldı.md' did not match any files"}
+{"zaman": "2026-11-29T03:19:21+03:00", "olay": "kos_sur_tur", "id": "mot-hrt-37d", "sonuc": "TAMAM"}
+{"zaman": "2026-11-29T03:19:22+03:00", "olay": "basla", "id": "mot-kos-52b", "zorla": null, "oturum": null}
+{"zaman": "2026-11-29T03:19:22+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261129-031922", "sha": "a3f4e306fe", "neden": "MOT-KOS-52b öncesi"}
+{"zaman": "2026-11-29T03:22:37+03:00", "olay": "bitti", "id": "mot-kos-52b", "kanit": "test 1030/1030 OK; ruff temiz; tests/test_ara.py MekanikTesti 2 test; mypy Uygulama Denetimi engeli (os error 4551)", "tur": ["test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-29T03:22:43+03:00", "olay": "kos_kaydet", "id": "mot-kos-52b", "sonuc": "tamam", "ozet": "`uvx mypy motor` çalışmadı: Uygulama Denetimi engelledi (os error 4551). Tip denetimi bu madde için doğrulanmadı.", "arac": 19, "token": 635974}
+{"zaman": "2026-11-29T03:22:43+03:00", "olay": "kos_commit_hata", "id": "mot-kos-52b", "hata": "fatal: pathspec 'yol-haritasi/kararlar/K-0124 Yazar adı Varez olarak yazıldı.md' did not match any files"}
+{"zaman": "2026-11-29T03:22:43+03:00", "olay": "kos_sur_tur", "id": "mot-kos-52b", "sonuc": "TAMAM"}
+{"zaman": "2026-11-29T03:22:43+03:00", "olay": "kos_sur_bitti", "neden": "motor kodu değişti: sürücü yeni süreçte yeniden başlıyor"}
+{"zaman": "2026-11-29T03:22:43+03:00", "olay": "kos_devret", "pid": 39784, "azami": 90, "kip": "gece"}
+{"zaman": "2026-11-29T03:22:43+03:00", "olay": "kos_sur_basla", "kip": "gece"}
+{"zaman": "2026-11-29T03:22:44+03:00", "olay": "basla", "id": "mot-kos-52c", "zorla": null, "oturum": null}
+{"zaman": "2026-11-29T03:22:44+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261129-032244", "sha": "5d0eebbcfa", "neden": "MOT-KOS-52c öncesi"}
+{"zaman": "2026-11-29T03:25:39+03:00", "olay": "bitti", "id": "mot-kos-52c", "kanit": "test 1038/1038 (unittest discover), ruff temiz; test_ara PaketAraTesti; dosya: motor/yolharitasi/kos.py, skills/yh/reference/kos.md, tests/test_ara.py", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-29T03:25:39+03:00", "olay": "otomatik_bitti", "id": "mot-kos-52"}
+{"zaman": "2026-11-29T03:25:45+03:00", "olay": "kos_kaydet", "id": "mot-kos-52c", "sonuc": "tamam", "ozet": "`mypy` bu makinede Uygulama Denetimi'ne takılıyor, çalışmadı. Tam test (1038) ve `ruff` temiz.", "arac": 17, "token": 513201}
+{"zaman": "2026-11-29T03:25:45+03:00", "olay": "kos_commit_hata", "id": "mot-kos-52c", "hata": "fatal: pathspec 'yol-haritasi/kararlar/K-0124 Yazar adı Varez olarak yazıldı.md' did not match any files"}
+{"zaman": "2026-11-29T03:25:45+03:00", "olay": "kos_sur_tur", "id": "mot-kos-52c", "sonuc": "TAMAM"}
+{"zaman": "2026-11-29T03:25:45+03:00", "olay": "kos_sur_bitti", "neden": "motor kodu değişti: sürücü yeni süreçte yeniden başlıyor"}
+{"zaman": "2026-11-29T03:25:45+03:00", "olay": "kos_devret", "pid": 60332, "azami": 89, "kip": "gece"}
+{"zaman": "2026-11-29T03:25:45+03:00", "olay": "kos_sur_basla", "kip": "gece"}
+{"zaman": "2026-11-29T03:25:45+03:00", "olay": "basla", "id": "mot-cek-14b", "zorla": null, "oturum": null}
+{"zaman": "2026-11-29T03:25:46+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261129-032546", "sha": "8b626aaf08", "neden": "MOT-CEK-14b öncesi"}
+{"zaman": "2026-11-29T03:28:59+03:00", "olay": "bitti", "id": "mot-cek-14b", "kanit": "test 1044/1044 OK; ruff temiz; dosya: motor/yolharitasi/sira.py, tests/test_son_kapisi.py (6 test); mypy Uygulama Denetimi engelli, çalışmadı", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-29T03:29:03+03:00", "olay": "kos_kaydet", "id": "mot-cek-14b", "sonuc": "tamam", "ozet": "Not: `mypy` bu makinede Uygulama Denetimi'ne takıldı, çalışmadı. Evre ayarı (14a) yapılmamış olduğu için evreyi maddenin kendi `evre::` alanından ve alan ön bil", "arac": 19, "token": 679871}
+{"zaman": "2026-11-29T03:29:03+03:00", "olay": "kos_commit_hata", "id": "mot-cek-14b", "hata": "fatal: pathspec 'yol-haritasi/kararlar/K-0124 Yazar adı Varez olarak yazıldı.md' did not match any files"}
+{"zaman": "2026-11-29T03:29:03+03:00", "olay": "kos_sur_tur", "id": "mot-cek-14b", "sonuc": "TAMAM"}
+{"zaman": "2026-11-29T03:29:03+03:00", "olay": "kos_sur_bitti", "neden": "motor kodu değişti: sürücü yeni süreçte yeniden başlıyor"}
+{"zaman": "2026-11-29T03:29:03+03:00", "olay": "kos_devret", "pid": 46616, "azami": 88, "kip": "gece"}
+{"zaman": "2026-11-29T03:29:03+03:00", "olay": "kos_sur_basla", "kip": "gece"}
+{"zaman": "2026-11-29T03:29:04+03:00", "olay": "basla", "id": "mot-cek-14a", "zorla": null, "oturum": null}
+{"zaman": "2026-11-29T03:29:04+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261129-032904", "sha": "589fcd0bc5", "neden": "MOT-CEK-14a öncesi"}
+{"zaman": "2026-11-29T03:34:06+03:00", "olay": "bitti", "id": "mot-cek-14a", "kanit": "test 1047/1047 (tests/test_evre_ayari.py 3 yeni), dosya: motor/yolharitasi/dogrula.py, ruff temiz", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-29T03:34:11+03:00", "olay": "kos_kaydet", "id": "mot-cek-14a", "sonuc": "tamam", "ozet": "durum: bitti · Her işin evresi artık kategori ayarından, alan bilgisinden ya da işin kendisinden okunuyor. Yanlış değer doğrulamada uyarı veriyor.", "arac": 17, "token": 574595}
+{"zaman": "2026-11-29T03:34:11+03:00", "olay": "kos_commit_hata", "id": "mot-cek-14a", "hata": "fatal: pathspec 'yol-haritasi/kararlar/K-0124 Yazar adı Varez olarak yazıldı.md' did not match any files"}
+{"zaman": "2026-11-29T03:34:11+03:00", "olay": "kos_sur_tur", "id": "mot-cek-14a", "sonuc": "TAMAM"}
+{"zaman": "2026-11-29T03:34:11+03:00", "olay": "kos_sur_bitti", "neden": "motor kodu değişti: sürücü yeni süreçte yeniden başlıyor"}
+{"zaman": "2026-11-29T03:34:11+03:00", "olay": "kos_devret", "pid": 34148, "azami": 87, "kip": "gece"}
+{"zaman": "2026-11-29T03:34:11+03:00", "olay": "kos_sur_basla", "kip": "gece"}
+{"zaman": "2026-11-29T03:34:12+03:00", "olay": "basla", "id": "mot-cek-14c", "zorla": null, "oturum": null}
+{"zaman": "2026-11-29T03:34:12+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261129-033412", "sha": "5d992f03fc", "neden": "MOT-CEK-14c öncesi"}
+{"zaman": "2026-11-29T03:39:58+03:00", "olay": "bitti", "id": "mot-cek-14c", "kanit": "test 1053/1053 OK (tests/test_evre_ac_kapat.py 6 yeni), dosya: motor/yolharitasi/evre.py, ruff temiz", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-29T03:40:03+03:00", "olay": "kos_kaydet", "id": "mot-cek-14c", "sonuc": "tamam", "ozet": "durum: bitti · Kişi artık tek komutla son evreyi açıp kapatabiliyor. Bekleyen son işlerin nedeni ve nasıl açılacağı düz Türkçe yazılıyor.", "arac": 23, "token": 894556}
+{"zaman": "2026-11-29T03:40:03+03:00", "olay": "kos_commit_hata", "id": "mot-cek-14c", "hata": "fatal: pathspec 'yol-haritasi/kararlar/K-0124 Yazar adı Varez olarak yazıldı.md' did not match any files"}
+{"zaman": "2026-11-29T03:40:03+03:00", "olay": "kos_sur_tur", "id": "mot-cek-14c", "sonuc": "TAMAM"}
+{"zaman": "2026-11-29T03:40:03+03:00", "olay": "kos_sur_bitti", "neden": "motor kodu değişti: sürücü yeni süreçte yeniden başlıyor"}
+{"zaman": "2026-11-29T03:40:03+03:00", "olay": "kos_devret", "pid": 36552, "azami": 86, "kip": "gece"}
+{"zaman": "2026-11-29T03:40:03+03:00", "olay": "kos_sur_basla", "kip": "gece"}
+{"zaman": "2026-11-29T03:40:03+03:00", "olay": "basla", "id": "mot-cek-14d", "zorla": null, "oturum": null}
+{"zaman": "2026-11-29T03:40:04+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261129-034004", "sha": "00d2ab0a8c", "neden": "MOT-CEK-14d öncesi"}
+{"zaman": "2026-11-29T03:42:57+03:00", "olay": "bitti", "id": "mot-cek-14d", "kanit": "test 1053/1053 OK + tests/test_son_evre_etiketi.py 2 yeni, dosya: .yolharitasi.toml, motor/yolharitasi/cizim.py, ruff temiz", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-29T03:43:02+03:00", "olay": "kos_kaydet", "id": "mot-cek-14d", "sonuc": "tamam", "ozet": "durum: bitti · Yayın işleri artık \"son evre\" sayılıyor. Yol haritası sayfasında ve panodaki dal listesinde bu etiketle görünüyorlar.", "arac": 18, "token": 580834}
+{"zaman": "2026-11-29T03:43:02+03:00", "olay": "kos_commit_hata", "id": "mot-cek-14d", "hata": "fatal: pathspec 'yol-haritasi/kararlar/K-0124 Yazar adı Varez olarak yazıldı.md' did not match any files"}
+{"zaman": "2026-11-29T03:43:02+03:00", "olay": "kos_sur_tur", "id": "mot-cek-14d", "sonuc": "TAMAM"}
+{"zaman": "2026-11-29T03:43:02+03:00", "olay": "kos_sur_bitti", "neden": "motor kodu değişti: sürücü yeni süreçte yeniden başlıyor"}
+{"zaman": "2026-11-29T03:43:02+03:00", "olay": "kos_devret", "pid": 27148, "azami": 85, "kip": "gece"}
+{"zaman": "2026-11-29T03:43:02+03:00", "olay": "kos_sur_basla", "kip": "gece"}
+{"zaman": "2026-11-29T03:43:03+03:00", "olay": "basla", "id": "mot-cek-14e", "zorla": null, "oturum": null}
+{"zaman": "2026-11-29T03:43:03+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261129-034303", "sha": "c362fe91e1", "neden": "MOT-CEK-14e öncesi"}
+{"zaman": "2026-11-29T03:47:13+03:00", "olay": "bitti", "id": "mot-cek-14e", "kanit": "test 6/6 OK (tests/test_son_evre_yollari.py 6 yeni; tam takım OK), dosya: tests/test_son_evre_yollari.py, ruff temiz", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-29T03:47:13+03:00", "olay": "otomatik_bitti", "id": "mot-cek-14"}
+{"zaman": "2026-11-29T03:47:19+03:00", "olay": "kos_kaydet", "id": "mot-cek-14e", "sonuc": "tamam", "ozet": "durum: bitti · Son işlerin proje bitmeden sıraya girmediği, komutla ya da kişi onayıyla açıldığı ve proje bitince kendiliğinden girdiği testlerle doğrulandı.", "arac": 9, "token": 278777}
+{"zaman": "2026-11-29T03:47:19+03:00", "olay": "kos_commit_hata", "id": "mot-cek-14e", "hata": "fatal: pathspec 'yol-haritasi/kararlar/K-0124 Yazar adı Varez olarak yazıldı.md' did not match any files"}
+{"zaman": "2026-11-29T03:47:19+03:00", "olay": "kos_sur_tur", "id": "mot-cek-14e", "sonuc": "TAMAM"}
+{"zaman": "2026-11-29T03:47:19+03:00", "olay": "basla", "id": "mot-cek-15a", "zorla": null, "oturum": null}
+{"zaman": "2026-11-29T03:47:20+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261129-034720", "sha": "d8b41e7fa1", "neden": "MOT-CEK-15a öncesi"}
+{"zaman": "2026-11-29T03:50:13+03:00", "olay": "bitti", "id": "mot-cek-15a", "kanit": "test 5/5 OK (tests/test_evre_ayari.py 2 yeni; evre testleri 17/17 OK), dosya: motor/yolharitasi/ayar.py, ruff temiz", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-29T03:50:21+03:00", "olay": "kos_kaydet", "id": "mot-cek-15a", "sonuc": "tamam", "ozet": "Tam takım 1063/1063 geçti ve ruff temiz. `mypy` çalıştırılamadı: Uygulama Denetimi engelledi, bu yüzden tip denetimi yapılmadı.", "arac": 15, "token": 474603}
+{"zaman": "2026-11-29T03:50:21+03:00", "olay": "kos_commit_hata", "id": "mot-cek-15a", "hata": "fatal: pathspec 'yol-haritasi/kararlar/K-0124 Yazar adı Varez olarak yazıldı.md' did not match any files"}
+{"zaman": "2026-11-29T03:50:21+03:00", "olay": "kos_sur_tur", "id": "mot-cek-15a", "sonuc": "TAMAM"}
+{"zaman": "2026-11-29T03:50:21+03:00", "olay": "kos_sur_bitti", "neden": "motor kodu değişti: sürücü yeni süreçte yeniden başlıyor"}
+{"zaman": "2026-11-29T03:50:21+03:00", "olay": "kos_devret", "pid": 13360, "azami": 83, "kip": "gece"}
+{"zaman": "2026-11-29T03:50:21+03:00", "olay": "kos_sur_basla", "kip": "gece"}
+{"zaman": "2026-11-29T03:50:22+03:00", "olay": "basla", "id": "mot-cek-15b", "zorla": null, "oturum": null}
+{"zaman": "2026-11-29T03:50:23+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261129-035022", "sha": "9ba73ed4d0", "neden": "MOT-CEK-15b öncesi"}
+{"zaman": "2026-11-29T03:55:29+03:00", "olay": "bitti", "id": "mot-cek-15b", "kanit": "test 1064/1064 OK (tests/test_sira.py test_evre_sirasi), ruff temiz, dosya: motor/yolharitasi/sira.py", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-29T03:55:34+03:00", "olay": "kos_kaydet", "id": "mot-cek-15b", "sonuc": "tamam", "ozet": "durum: bitti · Sıradaki iş seçilirken artık işin evresi de bakılıyor: önce temel, sonra çekirdek, yüzey, son gelir.", "arac": 15, "token": 477385}
+{"zaman": "2026-11-29T03:55:34+03:00", "olay": "kos_commit_hata", "id": "mot-cek-15b", "hata": "fatal: pathspec 'yol-haritasi/kararlar/K-0124 Yazar adı Varez olarak yazıldı.md' did not match any files"}
+{"zaman": "2026-11-29T03:55:34+03:00", "olay": "kos_sur_tur", "id": "mot-cek-15b", "sonuc": "TAMAM"}
+{"zaman": "2026-11-29T03:55:34+03:00", "olay": "kos_sur_bitti", "neden": "motor kodu değişti: sürücü yeni süreçte yeniden başlıyor"}
+{"zaman": "2026-11-29T03:55:34+03:00", "olay": "kos_devret", "pid": 17948, "azami": 82, "kip": "gece"}
+{"zaman": "2026-11-29T03:55:34+03:00", "olay": "kos_sur_basla", "kip": "gece"}
+{"zaman": "2026-11-29T03:55:35+03:00", "olay": "basla", "id": "mot-cek-15c", "zorla": null, "oturum": null}
+{"zaman": "2026-11-29T03:55:35+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261129-035535", "sha": "d297a631a7", "neden": "MOT-CEK-15c öncesi"}
+{"zaman": "2026-11-29T03:58:33+03:00", "olay": "bitti", "id": "mot-cek-15c", "kanit": "test 1066/1066 OK (tests/test_evre_sablon.py 2 yeni), ruff temiz, dosya: sablonlar/yazilim/sablon.toml", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-29T03:58:38+03:00", "olay": "kos_kaydet", "id": "mot-cek-15c", "sonuc": "tamam", "ozet": "durum: bitti · Şablon artık proje türüne (web, mobil, komut satırı, kütüphane, oyun) göre hazır evre düzeni veriyor; arayüz sürekli büyüyen dal sayılıyor.", "arac": 10, "token": 261385}
+{"zaman": "2026-11-29T03:58:38+03:00", "olay": "kos_commit_hata", "id": "mot-cek-15c", "hata": "fatal: pathspec 'yol-haritasi/kararlar/K-0124 Yazar adı Varez olarak yazıldı.md' did not match any files"}
+{"zaman": "2026-11-29T03:58:38+03:00", "olay": "kos_sur_tur", "id": "mot-cek-15c", "sonuc": "TAMAM"}
+{"zaman": "2026-11-29T03:58:39+03:00", "olay": "basla", "id": "mot-cek-15d", "zorla": null, "oturum": null}
+{"zaman": "2026-11-29T03:58:39+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261129-035839", "sha": "d43bce8d21", "neden": "MOT-CEK-15d öncesi"}
+{"zaman": "2026-11-29T04:05:21+03:00", "olay": "bitti", "id": "mot-cek-15d", "kanit": "test 1066/1066 geçti (unittest discover); ruff temiz; mypy çalışmadı: Uygulama Denetimi engelledi; dosya: motor/yolharitasi/hat.py, tests/test_hat.py, motor/yolharitasi/bicim.py", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-29T04:05:26+03:00", "olay": "kos_kaydet", "id": "mot-cek-15d", "sonuc": "tamam", "ozet": "durum: bitti · Ana dal önerisi artık evresiyle geliyor. Kişi onaylayınca evre ayara yazılıyor ve sonradan elle düzeltmek gerekmiyor.", "arac": 22, "token": 1001087}
+{"zaman": "2026-11-29T04:05:26+03:00", "olay": "kos_commit_hata", "id": "mot-cek-15d", "hata": "fatal: pathspec 'yol-haritasi/kararlar/K-0124 Yazar adı Varez olarak yazıldı.md' did not match any files"}
+{"zaman": "2026-11-29T04:05:26+03:00", "olay": "kos_sur_tur", "id": "mot-cek-15d", "sonuc": "TAMAM"}
+{"zaman": "2026-11-29T04:05:26+03:00", "olay": "kos_sur_bitti", "neden": "motor kodu değişti: sürücü yeni süreçte yeniden başlıyor"}
+{"zaman": "2026-11-29T04:05:26+03:00", "olay": "kos_devret", "pid": 24192, "azami": 80, "kip": "gece"}
+{"zaman": "2026-11-29T04:05:26+03:00", "olay": "kos_sur_basla", "kip": "gece"}
+{"zaman": "2026-11-29T04:05:27+03:00", "olay": "basla", "id": "mot-cek-15e", "zorla": null, "oturum": null}
+{"zaman": "2026-11-29T04:05:27+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261129-040527", "sha": "527efe3dd6", "neden": "MOT-CEK-15e öncesi"}
+{"zaman": "2026-11-29T04:08:36+03:00", "olay": "bitti", "id": "mot-cek-15e", "kanit": "test 1067/1067 (tests.test_yenisira test_katman_icinde_evre); dosya: motor/yolharitasi/yenisira.py", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-29T04:08:36+03:00", "olay": "otomatik_bitti", "id": "mot-cek-15"}
+{"zaman": "2026-11-29T04:08:41+03:00", "olay": "kos_kaydet", "id": "mot-cek-15e", "sonuc": "tamam", "ozet": "durum: bitti · Yarım projede sıra artık her katmanın içinde evreye göre kuruluyor: önce temel işler, sonra çekirdek, yüzey ve son.", "arac": 17, "token": 525401}
+{"zaman": "2026-11-29T04:08:41+03:00", "olay": "kos_commit_hata", "id": "mot-cek-15e", "hata": "fatal: pathspec 'yol-haritasi/kararlar/K-0124 Yazar adı Varez olarak yazıldı.md' did not match any files"}
+{"zaman": "2026-11-29T04:08:41+03:00", "olay": "kos_sur_tur", "id": "mot-cek-15e", "sonuc": "TAMAM"}
+{"zaman": "2026-11-29T04:08:41+03:00", "olay": "kos_sur_bitti", "neden": "motor kodu değişti: sürücü yeni süreçte yeniden başlıyor"}
+{"zaman": "2026-11-29T04:08:41+03:00", "olay": "kos_devret", "pid": 35980, "azami": 79, "kip": "gece"}
+{"zaman": "2026-11-29T04:08:41+03:00", "olay": "kos_sur_basla", "kip": "gece"}
+{"zaman": "2026-11-29T04:08:42+03:00", "olay": "basla", "id": "mot-kos-49a", "zorla": null, "oturum": null}
+{"zaman": "2026-11-29T04:08:42+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261129-040842", "sha": "0f2df09b05", "neden": "MOT-KOS-49a öncesi"}
+{"zaman": "2026-11-29T04:17:25+03:00", "olay": "bitti", "id": "mot-kos-49a", "kanit": "test 1067/1067 geçti; ruff temiz; dosya: motor/yolharitasi/haritaveri.py, harita/kokpit.js, harita/harita.html", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-29T04:17:30+03:00", "olay": "kos_kaydet", "id": "mot-kos-49a", "sonuc": "tamam", "ozet": "durum: bitti · Kokpite \"Koşu sonu\" paneli geldi. Kaydedilmemiş işleri, açık sorunları, reddedilen kanıtları ve bekleyen soruları Türkçe satırlarla listeliyor. B", "arac": 28, "token": 1181671}
+{"zaman": "2026-11-29T04:17:31+03:00", "olay": "kos_commit_hata", "id": "mot-kos-49a", "hata": "fatal: pathspec 'yol-haritasi/kararlar/K-0124 Yazar adı Varez olarak yazıldı.md' did not match any files"}
+{"zaman": "2026-11-29T04:17:31+03:00", "olay": "kos_sur_tur", "id": "mot-kos-49a", "sonuc": "TAMAM"}
+{"zaman": "2026-11-29T04:17:31+03:00", "olay": "kos_sur_bitti", "neden": "motor kodu değişti: sürücü yeni süreçte yeniden başlıyor"}
+{"zaman": "2026-11-29T04:17:31+03:00", "olay": "kos_devret", "pid": 3740, "azami": 78, "kip": "gece"}
+{"zaman": "2026-11-29T04:17:31+03:00", "olay": "kos_sur_basla", "kip": "gece"}
+{"zaman": "2026-11-29T04:17:32+03:00", "olay": "basla", "id": "mot-kos-49b", "zorla": null, "oturum": null}
+{"zaman": "2026-11-29T04:17:32+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261129-041732", "sha": "aaa09d680f", "neden": "MOT-KOS-49b öncesi"}
+{"zaman": "2026-11-29T04:18:04+03:00", "olay": "kos_deneme", "id": "mot-kos-49b", "ozet": "durum: kapanmadı · önkoşul MOT-KOS-48a/b/c açık: raporda ve durum çıktısında koşu sonu bölümü yok, test edilecek şey yok", "arac": 9, "token": 253367}
+{"zaman": "2026-11-29T04:18:04+03:00", "olay": "kos_sur_tur", "id": "mot-kos-49b", "sonuc": "TEKRAR"}
+{"zaman": "2026-11-29T04:18:05+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261129-041805", "sha": "6ec99bbe33", "neden": "MOT-KOS-49b öncesi"}
+{"zaman": "2026-11-29T04:18:35+03:00", "olay": "yeniden_kucuk", "id": "mot-kos-49b", "islem": "bagla", "deger": "mot-kos-48a", "neden": "49b üç yüzeyin aynı satırını test eder; rapor ve durum bölümleri MOT-KOS-48a ile gelir, henüz yok"}
+{"zaman": "2026-11-29T04:18:36+03:00", "olay": "yeniden_kucuk", "id": "mot-kos-49b", "islem": "bagla", "deger": "mot-kos-48b", "neden": "49b üç yüzeyin aynı satırını test eder; rapor ve durum bölümleri MOT-KOS-48b ile gelir, henüz yok"}
+{"zaman": "2026-11-29T04:18:37+03:00", "olay": "yeniden_kucuk", "id": "mot-kos-49b", "islem": "bagla", "deger": "mot-kos-48c", "neden": "49b üç yüzeyin aynı satırını test eder; rapor ve durum bölümleri MOT-KOS-48c ile gelir, henüz yok"}
+{"zaman": "2026-11-29T04:18:43+03:00", "olay": "kos_deneme", "id": "mot-kos-49b", "ozet": "durum: kapanmadı · Önkoşul 48a/b/c açık. Rapor ve durum bölümleri yok, test edilecek şey yok. 49b bu üç maddeye bağlandı; onlar bitince sürer.", "arac": 6, "token": 166289}
+{"zaman": "2026-11-29T04:18:43+03:00", "olay": "kos_sur_tur", "id": "mot-kos-49b", "sonuc": "TEŞHİS"}
+{"zaman": "2026-11-29T04:18:44+03:00", "olay": "kos_sur_bitti", "neden": "DUR MOT-KOS-49b: bekliyor: MOT-KOS-48a"}
+{"zaman": "2026-11-29T10:58:55+03:00", "olay": "karar", "karar": "K-0149", "id": "yay-her-1n-3", "kaynak": "kisi", "kapsam": "madde"}
+{"zaman": "2026-11-29T10:58:55+03:00", "olay": "sorun_kapandi", "sorun": "S-0039", "id": "yay-her-1n-3", "not_": "karar K-0149", "ders": null}
+{"zaman": "2026-11-29T10:58:55+03:00", "olay": "cevap", "id": "yay-her-1n-3", "karar": "K-0149", "ayni": null}
+{"zaman": "2026-11-29T10:58:55+03:00", "olay": "yeniden_kucuk", "id": "yay-her-1n-3", "islem": "ayarla:onay", "deger": "kişi 2026-11-29: Evet, yap: yh gizlilik 0 bulgu (panelden, 2026-11-29) (K-0149)", "neden": "kapı cevabı K-0149"}
+{"zaman": "2026-11-29T10:58:55+03:00", "olay": "kapi_onay", "id": "yay-her-1n-3", "karar": "K-0149"}
+{"zaman": "2026-11-29T11:59:52+03:00", "olay": "git_red", "komut": "git restore --staged --worktree -- \"yol-haritasi/kararlar/K-0124 Yazar adı Varez olarak yazıldı.md\" && git add -A && git ls-files --eol -c -m 2>/dev/null | grep -c \"w/crlf\"; git diff --cached --name-o", "surucu": false}

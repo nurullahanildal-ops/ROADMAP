@@ -16,7 +16,7 @@ body[data-tema=koyu]{--yh-ok:#2bd576;--yh-uyar:#ffb020;--yh-soru:#3fa9ff;--yh-ha
 body[data-tema=acik]{--yh-ok:#2e7d32;--yh-uyar:#8a5200;--yh-soru:#0b62c4;--yh-hata:#c62828;--yh-kart:#f5f5f5}
 .kutu,.basla{background:var(--yh-kart)}.kutu h3{display:flex;align-items:center;gap:8px}
 .bs{flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.bs-kaldik,.bs-sorunlar,.bs-bitis{color:var(--yh-ok)}.bs-sirada,.bs-gun{color:var(--yh-soru)}.bs-beklenen,.bs-karar{color:var(--yh-soru)}.bs-hatalar{color:var(--yh-uyar)}.bs-gece{color:var(--yh-soru)}
+.bs-kaldik,.bs-sorunlar,.bs-bitis{color:var(--yh-ok)}.bs-sirada,.bs-gun{color:var(--yh-soru)}.bs-beklenen,.bs-karar{color:var(--yh-soru)}.bs-kosusonu,.bs-hatalar{color:var(--yh-uyar)}.bs-gece{color:var(--yh-soru)}
 a{color:var(--yh-link)}button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,.ist:focus-visible{outline:1px solid var(--vscode-focusBorder,#0b62c4);outline-offset:2px}
 pre,code,img,svg,table{max-width:100%}pre{white-space:pre-wrap}
 .suzgec{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
@@ -96,7 +96,7 @@ details.hat>summary{list-style:none;display:flex;flex-wrap:wrap;gap:8px 12px;ali
 .pano{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start}
 .pano>.panel{flex:none;box-sizing:border-box;resize:both;overflow:hidden;display:flex;flex-direction:column;min-width:160px;min-height:80px;max-width:100%}
 .pano>.panel[hidden]{display:none}.pano>.panel.suruklenen{opacity:.45;outline:2px dashed var(--yh-soru)}
-.p-beklenen,.p-kaldik,.p-sirada,.p-sorunlar,.p-bitis,.p-hatalar,.p-gun,.p-kararlar,.p-gece{height:270px}.p-yol{height:520px}.p-ayrinti{height:520px}
+.p-beklenen,.p-kaldik,.p-sirada,.p-sorunlar,.p-kosusonu,.p-bitis,.p-hatalar,.p-gun,.p-kararlar,.p-gece{height:270px}.p-yol{height:520px}.p-ayrinti{height:520px}
 .pano>.panel>.kgovde{flex:1 1 auto;min-height:0;overflow:auto}.p-canli #canlibant .canlibant{margin:0;border:0;padding:0;background:none}
 .ph{cursor:grab;user-select:none}.ph:active{cursor:grabbing}.ph .pgizle{margin-left:auto;all:unset;cursor:pointer;padding:0 6px;font-size:16px;line-height:1;opacity:.6}.ph .pgizle:hover{opacity:1}
 .panelsec{position:relative}.panelmenu{position:absolute;z-index:30;top:100%;right:0;margin-top:4px;min-width:220px;padding:8px 10px;background:var(--yh-pan);border:1px solid var(--yh-kenar);border-radius:6px;box-shadow:0 4px 12px #0004;display:flex;flex-direction:column;gap:4px}.panelmenu[hidden]{display:none}.panelmenu label{cursor:pointer;white-space:nowrap}.duzen-sifirla{margin-top:6px}
@@ -251,9 +251,9 @@ details.hat>summary{list-style:none;display:flex;flex-wrap:wrap;gap:8px 12px;ali
   var canliD = null; // eklentinin canliDurum'u (MOT-HRT-28c): ajan adımları harita.json'u beklemeden gelir
   function bantCiz() {
     var e = document.getElementById("canlibant");
-    if (e && window.canliBantHtml) e.innerHTML = window.canliBantHtml(canliD, ((son || {}).pano || {}).surucu, Date.now() / 1000);
+    if (e && window.canliBantHtml) e.innerHTML = window.canliBantHtml(canliD, ((son || {}).pano || {}).surucu, Date.now() / 1000, son);
   }
-  if (typeof setInterval === "function") setInterval(function () { if (canliD && canliD.canli) bantCiz(); }, 5000); // süre sayacı
+  if (typeof setInterval === "function") setInterval(function () { if (canliD && canliD.canli && !(canliD.duraklatilan || []).length) bantCiz(); }, 5000); // süre sayacı
   // Yeniden çizimde kişinin yazdığı cevap ve açık soru kaybolmasın (MOT-HRT-28a)
   function yaziAl() {
     var y = { serbest: {}, acik: null };
@@ -420,12 +420,22 @@ details.hat>summary{list-style:none;display:flex;flex-wrap:wrap;gap:8px 12px;ali
       if (vs) vs.postMessage({ dur: true });
       return;
     }
+    if (t.classList.contains("duraklat")) { // canlı bant: madde hemen duraklatılır, ara kayıt yazılır (MOT-HRT-37d)
+      t.disabled = true; t.textContent = "Duraklatılıyor…";
+      if (vs) vs.postMessage({ duraklat: { kod: t.getAttribute("data-kod") } });
+      return;
+    }
+    if (t.classList.contains("devam")) { // Duraklatıldı: aynı hesapla devam, işaret kalkar
+      t.disabled = true; t.textContent = "Devam ediliyor…";
+      if (vs) vs.postMessage({ devam: { kod: t.getAttribute("data-kod") } });
+      return;
+    }
     if (t.classList.contains("eylem")) { // Sürdür / İncele: eklenti terminalde açar
       if (vs) vs.postMessage({ eylem: { ad: t.getAttribute("data-eylem"), komut: t.getAttribute("data-komut") } });
       return;
     }
     if (t.classList.contains("hesapgec")) { // hesap seçici: eklenti ara kayıt yazar, o hesapla yeni terminal açar (MOT-HRT-36c)
-      if (vs) vs.postMessage({ hesap: { ad: t.getAttribute("data-hesap"), kod: t.getAttribute("data-kod") } });
+      if (vs) vs.postMessage({ hesap: { ad: t.getAttribute("data-hesap"), kod: t.getAttribute("data-kod"), devam: t.getAttribute("data-devam") === "1" } });
       return;
     }
     if (t.classList.contains("iste")) { // Claude'a sor: yh iste <tür> <hedef>

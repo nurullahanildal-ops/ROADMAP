@@ -16,22 +16,28 @@ ice_varsayilan_kategori = "BE"
 [[kategori]]
 kod = "UI"
 ad = "UI / UX"
+evre = "yuzey"
+surekli = true
 
 [[kategori]]
 kod = "BE"
 ad = "Backend / Çekirdek"
+evre = "cekirdek"
 
 [[kategori]]
 kod = "VER"
 ad = "Veri"
+evre = "temel"
 
 [[kategori]]
 kod = "ALT"
 ad = "Altyapı"
+evre = "temel"
 
 [[kategori]]
 kod = "TST"
 ad = "Test / ölçüm"
+evre = "cekirdek"
 
 [[kategori]]
 kod = "GUV"
@@ -181,6 +187,50 @@ komut = "cargo clippy -- -D warnings"
 dil = "rust"
 ad = "bicim"
 komut = "cargo fmt --check"
+
+# Evre profilleri (F-0029, `yh hat dallar`): proje türüne göre kategori → evre. Üstteki [[kategori]] evreleri varsayılan; profil
+# yalnız ayrılan kategoriyi yazar, yazılmayan varsayılanda kalır. `surekli` = yeni iş almaya devam eden dal (son kapısını yalnız
+# açık P0 / P1 tutar). Evreler: temel → cekirdek → yuzey → son. Projenin .yolharitasi.toml [evre_profil] tablosu yerine geçer.
+[evre_profil.web]
+surekli = ["UI"]
+[evre_profil.web.evre]
+VER = "temel"
+ALT = "temel"
+BE = "cekirdek"
+UI = "yuzey"
+
+[evre_profil.mobil]
+surekli = ["UI"]
+[evre_profil.mobil.evre]
+ALT = "temel"
+VER = "temel"
+BE = "cekirdek"
+UI = "yuzey"
+TST = "cekirdek"
+
+[evre_profil.cli]
+surekli = []
+[evre_profil.cli.evre]
+ALT = "temel"
+BE = "cekirdek"
+UI = "yuzey"
+TST = "cekirdek"
+
+[evre_profil."kütüphane"]
+surekli = []
+[evre_profil."kütüphane".evre]
+ALT = "temel"
+BE = "cekirdek"
+TST = "cekirdek"
+UI = "yuzey"
+
+[evre_profil.oyun]
+surekli = ["UI"]
+[evre_profil.oyun.evre]
+ALT = "temel"
+VER = "temel"
+BE = "cekirdek"
+UI = "yuzey"
 
 # Ana dal önerileri (başlangıç hattı `dallar` aşaması, `yh hat dallar ekle --sablon`). Claude projeye göre ekler / çıkarır;
 # kişi tek turda onaylar, onaylı her dal bir alan notu olur. Kategori projede yoksa yeni kategori önerilir (adı yukarıdan).

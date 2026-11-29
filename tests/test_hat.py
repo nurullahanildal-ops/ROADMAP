@@ -335,6 +335,7 @@ class KilometreTesti(KasaTesti):
 
     def test_dallar_sablon_onay_alan_notlari(self) -> None:
         from yolharitasi import suzgec
+        from yolharitasi.ayar import yukle
         from yolharitasi.dogrula import dogrula
 
         islem.alan_ac(self.ayar, "BE-HAT", "Başlangıç", "BE")
@@ -343,7 +344,9 @@ class KilometreTesti(KasaTesti):
         self.assertEqual(asama.deger("asama"), "dallar")
         bos = hat.dal_listesi_metni(self.ayar)
         self.assertIn("liste boş", bos)
-        self.assertIn("ALT-DIL Altyapı ve dil (yeni kategori Altyapı)", bos, "kategori yoksa adı şablondan")
+        self.assertIn("ALT-DIL Altyapı ve dil", bos)
+        self.assertIn("(yeni kategori Altyapı)", bos, "kategori yoksa adı şablondan")
+        self.assertIn("UI-BRK UI-UX ve Brandkit [yuzey, sürekli]", bos, "öneri evresiyle gelir")
         with self.assertRaisesRegex(YhHata, "dal önerisi yok"):
             hat.dal_sor(self.ayar)
         self.assertEqual(hat.dal_sablondan(self.ayar), [f"{asama.kod}-{n}" for n in range(1, 5)])
@@ -360,6 +363,8 @@ class KilometreTesti(KasaTesti):
         hat.dal_sor(self.ayar)
         self.assertEqual(self.harita().madde(asama.id).kutu, "?", "liste tek soruda kişiye")
         self.assertIn("onay: bekliyor", hat.dal_listesi_metni(self.ayar))
+        ui = next(c for c in self.harita().madde(asama.id).cocuklar if c.deger("anadal") == "UI-BRK")
+        self.assertEqual(ui.deger("evre"), "yuzey")
         suzgec.cevap(self.ayar, asama.id, "TST-OLC çıkar")
         self.assertIn("onay: red", hat.dal_listesi_metni(self.ayar))
         tst = next(c for c in self.harita().madde(asama.id).cocuklar if c.deger("anadal") == "TST-OLC")
@@ -374,6 +379,8 @@ class KilometreTesti(KasaTesti):
         self.assertIn("4 alan (UI-BRK, BE-CEK, ALT-DIL, DON-ELK)", cikti)
         self.assertEqual([k.kod for k in self.ayar.kategoriler], ["UI", "BE", "GUV", "ALT", "DON"])
         self.assertTrue((self.ayar.harita / "kategoriler" / "Donanım.md").is_file())
+        evre = {k.kod: k.evre for k in yukle(self.ayar.kok).kategoriler}
+        self.assertEqual((evre["UI"], evre["BE"], evre["ALT"]), ("yuzey", "cekirdek", "temel"), "uygula evreyi yazar")
         h = self.harita()
         self.assertEqual({n.kod for n in h.notlar if n.kod} >= {"UI-BRK", "BE-CEK", "ALT-DIL", "DON-ELK"}, True)
         elk = next(n for n in h.notlar if n.kod == "DON-ELK")

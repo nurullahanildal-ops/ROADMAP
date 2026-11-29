@@ -64,7 +64,7 @@ def calistir(veri: object) -> str:
 class KokpitTest(unittest.TestCase):
     def test_alti_kutu_ve_icerik(self) -> None:
         h = calistir(VERI)
-        self.assertEqual(h.count('<section class="kutu'), 6)
+        self.assertEqual(h.count('<section class="kutu'), 7)
         for parca in ("Nerede kaldık", "KAPANMADI", "A-3", "Olur mu?", "S-1", "A-9", "Ret", "Ders: D", "%40", "●", "~1 hafta"):
             self.assertIn(parca, h)
 
@@ -164,7 +164,7 @@ class KokpitTest(unittest.TestCase):
 
     def test_bos_veri_cokmez(self) -> None:
         h = calistir({})
-        self.assertEqual(h.count('<section class="kutu'), 6)
+        self.assertEqual(h.count('<section class="kutu'), 7)
         self.assertIn("Senden beklenen yok", h)
         self.assertIn("Açık sorun yok", h)
 
@@ -173,7 +173,7 @@ class KokpitTest(unittest.TestCase):
             h = calistir(veri)
             for parca in ("Buradan başla", "/yh-kur", "yh ekle", "yh goster", "İlk adım"):
                 self.assertIn(parca, h)
-            self.assertEqual(h.count('<section class="kutu'), 6)
+            self.assertEqual(h.count('<section class="kutu'), 7)
         self.assertIn("A-1", calistir({"pano": {"siradaki": [{"kod": "A-1", "baslik": "ilk"}]}}))
 
     def test_buradan_basla_olgun_haritada_yok(self) -> None:
@@ -184,7 +184,7 @@ class KokpitTest(unittest.TestCase):
         if not y.is_file():
             self.skipTest("harita.json yok")
         h = calistir(json.loads(y.read_text(encoding="utf-8")))
-        self.assertEqual(h.count('<section class="kutu'), 6)
+        self.assertEqual(h.count('<section class="kutu'), 7)
 
 
 if __name__ == "__main__":

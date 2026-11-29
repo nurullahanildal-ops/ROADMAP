@@ -102,6 +102,20 @@ class YeniSiraTesti(KasaTesti):
         self.assertEqual(yarimlar[0], "be-mot-3")  # en çok iş açan yarım önce (be-mot-6 onu bekliyor)
         self.assertEqual(liste[0].id, "be-mot-7")
 
+    def test_katman_icinde_evre(self) -> None:
+        """Aynı katmanda temel evre, çok iş açan çekirdek yarımdan önce gelir; katmanlar arası sıra bozulmaz."""
+        m = self.not_metni(YOL).replace(
+            "- [ ] **4** Bitir denen madde [id:: be-mot-4] ^be-mot-4\n",
+            "- [ ] **4** Bitir denen madde [id:: be-mot-4] ^be-mot-4\n  - evre:: temel\n",
+        )
+        self.not_yaz(YOL, m)
+        liste = yenisira.siniflar(self.harita(), "guv-ony-1")
+        yarimlar = [s.id for s in liste if s.katman == "yarim"]
+        self.assertEqual(yarimlar[0], "be-mot-4")
+        self.assertEqual(yarimlar[1], "be-mot-3")
+        katman = [s.katman for s in liste]
+        self.assertEqual(katman, sorted(katman, key=yenisira.KATMANLAR.index))
+
     def test_goster_yazmaz(self) -> None:
         once = self.not_metni(YOL), self.not_metni("alanlar/Backend-Çekirdek/Ses yolu.md")
         kod, cikti = self.cli("yarim", "sira", "--dugum", "guv-ony-1")

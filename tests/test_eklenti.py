@@ -315,11 +315,14 @@ class EklentiDosyalariTesti(unittest.TestCase):
             self.assertEqual(kur_kullanici.kur(KOK, cl), [], "ikinci kurulum bir şey yazmaz")
             hooks = json.loads((cl / "settings.json").read_text(encoding="utf-8"))["hooks"]
             sayi = {k: len(v) for k, v in hooks.items()}
-            beklenen = {"SessionStart": 1, "Stop": 1, "SessionEnd": 1, "UserPromptSubmit": 1, "PreToolUse": 1}
-            self.assertEqual(sayi, beklenen, "kanca bir kez (PreToolUse: git koruması, MOT-KOS-50b)")
+            beklenen = {"SessionStart": 1, "Stop": 1, "SessionEnd": 1, "UserPromptSubmit": 1, "PreToolUse": 2, "PostToolUse": 1}
+            self.assertEqual(sayi, beklenen, "kanca bir kez (PreToolUse: git MOT-KOS-50b + duraklat MOT-HRT-37b)")
             git_kanca = hooks["PreToolUse"][0]
             self.assertEqual(git_kanca["matcher"], "Bash|PowerShell")
             self.assertTrue(git_kanca["hooks"][0]["command"].endswith(" git"))
+            self.assertEqual(hooks["PreToolUse"][1]["matcher"], "*")
+            self.assertTrue(hooks["PreToolUse"][1]["hooks"][0]["command"].endswith(" duraklat"))
+            self.assertTrue(hooks["PostToolUse"][0]["hooks"][0]["command"].endswith(" duraklat_sonra"))
 
     def test_kur_kullanici_durum_satiri_sorar_var_olani_ezmez(self) -> None:
         import tempfile

@@ -21,6 +21,7 @@ BITMIS = frozenset("x-")
 BILINEN_ALANLAR = frozenset(
     {
         "kabul",
+        "evre",
         "boyut",
         "efor",
         "kisi",
@@ -56,6 +57,7 @@ BILINEN_ALANLAR = frozenset(
         "ozet",
         "olcum",
         "anadal",
+        "surekli",
         "amac",
         "yenikat",
         "dallar",

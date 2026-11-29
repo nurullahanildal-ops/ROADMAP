@@ -621,6 +621,9 @@ def paket(ayar: Ayar, h: Harita, m: Madde, oturum: str = "") -> str:
     from . import koruma
 
     st += [x[:200] for x in koruma.onceki_iz(ayar, m)]
+    from . import ara as _ara
+
+    st += [f"ara kayıt: {x[:200]}" for x in _ara.oku(ayar, m.id)[-12:]]  # MOT-KOS-52c: yeni oturum kaldığı yerden sürer
     if amac := next((s for s in m.alan.satirlar[: m.alan.govde_basi + 3] if s.startswith("Amaç")), ""):
         st.append(amac[:200])
     for ad in ("kabul", "dosyalar", "dogrulama", "kaynak", "plan", "not", "boyut"):
@@ -1442,6 +1445,11 @@ def kaydet(ayar: Ayar, kimlik: str, ozet: str = "", kullanim: dict[str, int] | N
             _taban_yaz(ayar, v)
     ozet = " ".join(ozet.split())[:OZET_SINIRI]
     durum = h.etkin(m)
+    if durum not in ("x", "-"):
+        from . import ara
+
+        with contextlib.suppress(Exception):  # MOT-KOS-52b: sürücü değişen dosyaları ara kayda mekanik yazar
+            ara.mekanik(ayar, m.id, m.kod, yazi_kaydi(ayar, m.id) or [])
     ihlal = yazma_ihlali(ayar, m) if durum in ("x", "/", " ") else []
     if not ihlal and durum in ("x", "-"):
         v = _taban_oku(ayar)
@@ -1533,6 +1541,21 @@ def biten_aciklamalari(h: Harita, kayit: list[dict[str, Any]]) -> list[str]:
     return st
 
 
+def kurulum_uyarilari(ayar: Ayar) -> list[str]:
+    """MOT-HRT-36a: yh kurulumu eksik / eski hesaplar (`[kos] hesaplar`, yoksa girişli tüm `~/.claude*`). Kurulum yoksa boş."""
+    depo = Path(__file__).resolve().parents[2]
+    if not (depo / "kur_kullanici.py").is_file():
+        return []
+    uygun, _ = hesap_dizinleri(ayar)
+    sys.path.insert(0, str(depo))
+    try:
+        import kur_kullanici
+
+        return kur_kullanici.hesap_uyarilari(depo, uygun or None)
+    finally:
+        sys.path.remove(str(depo))
+
+
 def durum_metni(ayar: Ayar, saat: Callable[[], float] = time.time, canli: Callable[[int], bool] | None = None) -> str:
     from .sira import imlec
 
@@ -1571,6 +1594,8 @@ SOZLESME = (
     "- Git: `git stash` (list / show dışında), `git checkout -- …`, `git restore`, `git reset --hard`, `git clean -f` "
     "yasak: ağaç paylaşılır, başka işi siler (K-0141). Önceden var olan test hatası için `yh kos onceki-test`.\n"
     "- Önceki iz: pakette `önceki iz` varsa önce doğrula; iş zaten yapılmışsa yeniden yazma, testle kanıtla kapat.\n"
+    "- Ara kayıt: pakette `ara kayıt` satırı varsa o işi yeniden yapma, `sırada:` adımından sür. Her anlamlı adımdan sonra "
+    '`yh ara <KOD> "<yapılan>" --sirada "<sıradaki>"` de (dosya + test sonucu kısaca).\n'
     '- Yeni iş: `yh ekle <alan> "başlık" --bulundu <ID> --sade "<düz cümle>"`.\n'
     "- Okuma: fikir / alan notu cat edilmez (`yh goster`); önce `grep -n`, sonra en çok 60 satır `sed`; "
     "300 satırdan büyük dosya bütün okunmaz; test çıktısı `-q | tail -20`.\n"
@@ -1635,6 +1660,30 @@ def hafif_bayraklari(ayar: Ayar) -> list[str]:
     return ["--strict-mcp-config", "--disable-slash-commands", "--tools", HAFIF_ARACLAR]
 
 
+def duraklat_bekcisi(ayar: Ayar, p: Any, bitti: Any, aralik: float = 1.0, saat: Callable[[], float] = time.time) -> bool:
+    """MOT-HRT-37c: canlı maddeye duraklat işareti konunca `[kos] duraklat_sn` (varsayılan 60) beklenir. Kanca (37b) işçiyi
+    kendi durdurur; kancasız hesapta süre dolunca işçi sonlanır ve ara kayda mekanik satır yazılır. Sonlandırdıysa True."""
+    from . import duraklat
+
+    sure = float(ayar.ham.get("kos", {}).get("duraklat_sn", 60))
+    gorulen: float | None = None
+    while not bitti.wait(aralik):
+        m = canli_oku(ayar).get("madde")
+        kimlik = str(m.get("id")) if isinstance(m, dict) and m.get("id") else ""
+        if not kimlik or not duraklat.duraklatildi_mi(ayar, kimlik):
+            gorulen = None
+            continue
+        if gorulen is None:
+            gorulen = saat()
+        if saat() - gorulen < sure:
+            continue
+        duraklat.mekanik_ara(ayar, kimlik, str(m.get("kod") or kimlik) if isinstance(m, dict) else kimlik, gorulen)
+        with contextlib.suppress(OSError):
+            p.kill()
+        return True
+    return False
+
+
 def claude_calistir(ayar: Ayar, istem: str, model: str, efor: str) -> tuple[int, str]:
     """Yeni bir `claude -p` oturumu: istem stdin'den, model ve efor paketten. `[kos] hesaplar` varsa seçili hesabın
     `CLAUDE_CONFIG_DIR`iyle başlar. `[kos] hafif` (varsayılan true) hafif bayrakları ekler."""
@@ -1678,6 +1727,8 @@ def claude_calistir(ayar: Ayar, istem: str, model: str, efor: str) -> tuple[int,
     sayac = threading.Timer(sn, kes)
     sayac.start()
     threading.Thread(target=girdi, daemon=True).start()
+    bitti = threading.Event()
+    threading.Thread(target=duraklat_bekcisi, args=(ayar, p, bitti), daemon=True).start()  # MOT-HRT-37c
     satirlar: list[str] = []
     assert p.stdout is not None
     for satir in p.stdout:  # canlı: her araç çağrısı kos_canli.json'a
@@ -1686,6 +1737,7 @@ def claude_calistir(ayar: Ayar, istem: str, model: str, efor: str) -> tuple[int,
             canli_arac(ayar, arac, ayrinti=ayrinti)
     p.stdout.close()
     rc = p.wait()
+    bitti.set()
     sayac.cancel()
     if asildi.is_set():
         return 124, f"zaman aşımı ({sn} sn)"
@@ -2043,7 +2095,7 @@ def _sur(
             break
         model, efor = tekrar.get(m.id, (model, efor))
         canli_yer(ayar, "sürücü", saat)
-        from . import koruma
+        from . import duraklat, koruma
 
         git_once = koruma.git_durumu(ayar)
         koruma_ref = koruma.nokta(ayar, f"{m.kod} öncesi", saat())  # ağaca dokunmaz; kayıpta dönüş noktası
@@ -2076,6 +2128,11 @@ def _sur(
                 else _dur(f"limit: {m.kod} oturumu limite takıldı, madde [/] kalır (sonra yh kos sur)")
             )
             _devir_karti(ayar)
+            break
+        if duraklat.duraklatildi_mi(ayar, m.id):  # MOT-HRT-37c: duraklatılan işçi deneme sayılmaz, kayıt yapılmaz, sürücü durur
+            canli_temizle(ayar)
+            olay.yaz(ayar.durum_dizini, "kos_duraklat", id=m.id, madde=m.kod)
+            sonuc = _dur(f"duraklatıldı: {m.kod} (madde [/] kalır; yh devam {m.kod})")
             break
         # kaydet tabanı siler: önce al
         oto = bool(dal) or koruma.acik_mi(ayar)  # MOT-KOS-50e: gündüz koşusu da commit'ler (K-0139)

@@ -8,6 +8,7 @@ from __future__ import annotations
 import contextlib
 import json
 import os
+import re
 import sys
 from pathlib import Path
 from typing import Any
@@ -204,6 +205,11 @@ def bitis(girdi: dict[str, Any]) -> dict[str, Any] | None:
             _ilk_oturum_olc(ayar, oturum, token)
     uyari = []
     if yapilan is not None:
+        with contextlib.suppress(Exception):  # MOT-KOS-52b: model token harcamadan ara kayda değişen dosya + son test
+            from . import ara, kos
+
+            test = ara.son_test_izden(Path(str(yol))) if bayt else ""
+            ara.mekanik(ayar, yapilan.id, yapilan.kod, kos.yazi_kaydi(ayar, yapilan.id) or [], test)
         uyari.append(f"{yapilan.kod} hâlâ [/]: bitti ise `yh bitti {yapilan.kod} --kanit …`")
     if yuzde is not None and yuzde >= int(ayar.ham.get("devir", {}).get("baglam_esigi", 50)):
         uyari.append(f"bağlam ~%{yuzde}: `yh devir` kartı YENİ sohbet önerir")
@@ -382,6 +388,57 @@ def yazma(girdi: dict[str, Any]) -> dict[str, Any] | None:
     }
 
 
+_ARA_KOMUT = re.compile(
+    r"^\s*(?:(?:py|python3?)(?:\s+-3(?:\.\d+)?)?\s+-m\s+yolharitasi|yh)\s+(?:--kok\s+\S+\s+)?(?P<fiil>ara|devam|duraklat)(?:\s|$)"
+)
+
+
+def _ara_fiil(girdi: dict[str, Any]) -> str:
+    """Bash / PowerShell komutu tek bir `yh ara|devam|duraklat …` ise fiil, değilse boş (zincir, boru, komut değiştirme yok)."""
+    if girdi.get("tool_name") not in ("Bash", "PowerShell"):
+        return ""
+    ti = girdi.get("tool_input")
+    komut = ti.get("command") if isinstance(ti, dict) else None
+    eslesme = _ARA_KOMUT.match(komut) if isinstance(komut, str) else None
+    if eslesme is None or not isinstance(komut, str):
+        return ""
+    acik = re.sub(r"\"[^\"]*\"|'[^']*'", "", komut)
+    return "" if re.search(r"[;&|`\n\r<>]|\$\(", acik) else eslesme.group("fiil")
+
+
+def duraklat(girdi: dict[str, Any]) -> dict[str, Any] | None:
+    """PreToolUse (tüm araçlar, alt ajan dahil), MOT-HRT-37b (F-0035): duraklatılmış madde varken `yh ara` / `yh devam`
+    dışındaki her araç reddedilir; ilerleme ara kayda yazılsın, sonra işçi dursun."""
+    from . import duraklat as dur
+
+    kok = _kok(girdi)
+    if kok is None:
+        return None
+    ayar = yukle(kok)
+    if not dur.duraklatildi_mi(ayar) or _ara_fiil(girdi):
+        return None
+    return {
+        "hookSpecificOutput": {
+            "hookEventName": "PreToolUse",
+            "permissionDecision": "deny",
+            "permissionDecisionReason": "yh: madde duraklatıldı. Başka araç çalışmaz; yalnız ilerlemeyi yaz: "
+            'yh ara KOD "yapılan" [--sirada "sıradaki"]. Sonra dur.',
+        }
+    }
+
+
+def duraklat_sonra(girdi: dict[str, Any]) -> dict[str, Any] | None:
+    """PostToolUse (Bash / PowerShell), MOT-HRT-37b: duraklatılmışken `yh ara` kaydı yazıldı; oturum durur (continue: false)."""
+    from . import duraklat as dur
+
+    kok = _kok(girdi)
+    if kok is None or not dur.duraklatildi_mi(yukle(kok)):
+        return None
+    if _ara_fiil(girdi) != "ara":
+        return None
+    return {"continue": False, "stopReason": "yh: ara kayıt yazıldı, madde duraklatıldı. Devam için yh devam KOD."}
+
+
 def kapanis(girdi: dict[str, Any]) -> dict[str, Any] | None:
     """SessionEnd (EKL-KUR-3d): bu oturumun `[/]` işi varsa `oturum_kapandi` yazılır; o iş artık başka oturumca devralınır."""
     from . import olay, sahiplik
@@ -512,6 +569,8 @@ def main(argv: list[str]) -> int:
             "bitis": bitis,
             "yazma": yazma,
             "git": git,
+            "duraklat": duraklat,
+            "duraklat_sonra": duraklat_sonra,
             "kapanis": kapanis,
             "istek": istek,
         }.get(olay_adi)

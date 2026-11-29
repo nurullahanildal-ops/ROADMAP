@@ -89,7 +89,7 @@ class PanelTesti(unittest.TestCase):
                 self.assertIn(f'data-panel="{id_}" style="width:calc(', h)
                 self.assertIn(f'class="pgizle" data-panel="{id_}"', h)
                 self.assertIn(f'class="panelgoster" data-panel="{id_}" checked', h)
-        self.assertEqual(h.count('<h3 class="ph" draggable="true"'), 12)
+        self.assertEqual(h.count('<h3 class="ph" draggable="true"'), 13)
         self.assertIn("Düzeni sıfırla", h)
 
     def test_genislik_satiri_doldurur(self) -> None:

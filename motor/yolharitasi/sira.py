@@ -5,7 +5,7 @@ from __future__ import annotations
 import fnmatch
 import re
 
-from . import olay
+from . import evre, olay
 from .bicim import BITMIS, Madde
 from .harita import Harita
 from .metin import sade
@@ -97,8 +97,62 @@ def korunan_kapisi(h: Harita, m: Madde) -> str | None:
 
 
 def plan_kapisi(h: Harita, m: Madde) -> str | None:
-    """Plan kapıları: başlangıç hattının kod kapısı, sonra faz (kilometre taşı) kapısı."""
-    return kod_kapisi(h, m) or faz_kapisi(h, m)
+    """Plan kapıları: başlangıç hattının kod kapısı, faz (kilometre taşı) kapısı, son evre kapısı."""
+    return kod_kapisi(h, m) or faz_kapisi(h, m) or son_kapisi(h, m)
+
+
+def evre_degeri(h: Harita, m: Madde) -> str:
+    """Maddenin evresi: kendi ya da üstlerinin `evre::` alanı, yoksa alan ön bilgisindeki `evre`; boş = ana evre."""
+    for x in [m, *h.atalar(m)]:
+        v = sade(str(x.deger("evre") or "")).strip()
+        if v:
+            return v
+    on = sade(m.alan.on_str("evre")).strip()
+    if on:
+        return on
+    kod = h.not_kategori_kodu(m.alan)
+    return next((k.evre for k in h.ayar.kategoriler if k.kod == kod), "")
+
+
+EVRE_SIRASI = {"temel": 0, "cekirdek": 1, "ana": 1, "yuzey": 2, "son": 3}
+
+
+def evre_sirasi(h: Harita, m: Madde) -> int:
+    """Evre sırası: temel 0, çekirdek (evresiz de) 1, yüzey 2, son 3."""
+    return EVRE_SIRASI.get(evre_degeri(h, m), 1)
+
+
+def son_kapisi(h: Harita, m: Madde) -> str | None:
+    """Son evre kapısı (F-0028): `evre:: son` maddesi, son dışı açık yaprak varken sıraya girmez. Kişi `onay::` verirse ya da
+    son `evre_acildi` olayı (evre `son`, `yh evre ac`) açıksa kapı açılır; `yh evre kapat` onu geri kapatır."""
+    if evre_degeri(h, m) != "son" or onayli(m):
+        return None
+    if evre.acik_mi(olay.oku(h.ayar.durum_dizini), "son"):
+        return None
+    acik = [
+        x
+        for x in h.maddeler.values()
+        if x.yaprak and x.kutu not in ("-", "x") and not havuzda(h, x) and evre_degeri(h, x) != "son"
+    ]
+    return f"son evre: proje bitmedi ({len(acik)} açık)" if acik else None
+
+
+def son_evre_bekleyenler(h: Harita) -> list[Madde]:
+    """Yalnız son evre kapısı yüzünden bekleyen açık yapraklar (başka engeli olmayanlar)."""
+    return [
+        x
+        for x in h.maddeler.values()
+        if x.yaprak
+        and x.kutu in " /"
+        and evre_degeri(h, x) == "son"
+        and son_kapisi(h, x)
+        and bekleme_nedeni(h, x, kapilar=False) is None
+    ]
+
+
+def son_evre_aciklama(neden: str) -> str:
+    """Kapı kısa nedenini kişiye düz Türkçe anlatır (`neden_bekliyor`, devir kartı)."""
+    return f"{neden}. Son evre işleri proje bitince ya da kişi `yh evre ac son` deyince sıraya girer"
 
 
 def faz_kapisi(h: Harita, m: Madde) -> str | None:
@@ -307,12 +361,13 @@ def sirala(h: Harita, otomatik: bool = False) -> list[Madde]:
     not_sirasi = {id(n): i for i, n in enumerate(h.notlar)}
     once = one_alinanlar(h)
 
-    def anahtar(m: Madde) -> tuple[int, int, int, int, int, int, int]:
+    def anahtar(m: Madde) -> tuple[int, ...]:
         p = m.deger("oncelik")
         ust = 0 if p == "P0" else 1 if p == "P1" else 2
         return (
             once.get(m.id, 2),
             ust,
+            evre_sirasi(h, m),
             -acar(h, m, ters),
             ONCELIK_ELLE.get(p, 1),
             0 if alan is not None and str(m.alan.yol) == alan else 1,
@@ -345,10 +400,19 @@ def tam_sira(h: Harita) -> dict[str, int]:
 
     once = one_alinanlar(h)
 
-    def anahtar(m: Madde) -> tuple[int, int, int, int, int, int, int]:
+    def anahtar(m: Madde) -> tuple[int, ...]:
         p = m.deger("oncelik")
         ust = 0 if m.kutu == "/" else 1 if p == "P0" else 2 if p == "P1" else 3
-        return (once.get(m.id, 2), ust, -acar(h, m, ters), ONCELIK_ELLE.get(p, 1), not_sirasi.get(id(m.alan), 0), m.satir, 0)
+        return (
+            once.get(m.id, 2),
+            ust,
+            evre_sirasi(h, m),
+            -acar(h, m, ters),
+            ONCELIK_ELLE.get(p, 1),
+            not_sirasi.get(id(m.alan), 0),
+            m.satir,
+            0,
+        )
 
     def hazir(m: Madde) -> bool:
         if m.cocuklar or m.kutu not in " /" or m.id in bitmis or h.dongude(m.id) or havuzda(h, m) or kapi(h, m):

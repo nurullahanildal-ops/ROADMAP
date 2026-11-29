@@ -30,7 +30,7 @@ class PanoTesti(KasaTesti):
         self.assertEqual((v["bicim"], v["proje"]), (haritaveri.VERI_BICIMI, "Örnek"))
         self.assertEqual(
             set(v["pano"]),
-            {"kaldigimiz_yer", "simdi", "son_devir", "commitlenmemis", "siradaki", "kisiden", "bitis", "surucu"},
+            {"kaldigimiz_yer", "simdi", "son_devir", "commitlenmemis", "kosu_sonu", "siradaki", "kisiden", "bitis", "surucu"},
         )
         self.assertFalse(list(hedef.parent.glob("*.tmp")), "geçici dosya kalmaz")
         self.assertNotIn(b"\r\n", hedef.read_bytes())

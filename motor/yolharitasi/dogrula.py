@@ -12,6 +12,8 @@ from .harita import Harita
 
 ALAN_KOD_RE = re.compile(r"^[A-Z0-9ÇĞİÖŞÜ]+(-[A-Z0-9ÇĞİÖŞÜ]+)+$")
 NOT_SINIRI = 8 * 1024
+EVRELER = ("temel", "cekirdek", "yuzey", "son", "ana")  # `ana` eski ad = çekirdek
+EVRE_METNI = "temel | cekirdek | yuzey | son"
 
 
 @dataclass(frozen=True)
@@ -51,6 +53,18 @@ def dogrula(ayar: Ayar, h: Harita | None = None) -> list[Bulgu]:
         hata(str(ayar.harita), "harita klasörü yok (yh init)")
         return b
 
+    for kt in ayar.kategoriler:
+        if kt.evre and kt.evre not in EVRELER:
+            uyari(".yolharitasi.toml", f"kategori {kt.kod}: geçersiz evre {kt.evre} ({EVRE_METNI})")
+        if kt.surekli and kt.evre == "son":
+            uyari(".yolharitasi.toml", f"kategori {kt.kod}: son evre sürekli olamaz (son zaten proje bitince girer)")
+
+    for dal in ayar.ana_dallar:
+        if dal.evre and dal.evre not in EVRELER:
+            uyari(".yolharitasi.toml", f"ana dal {dal.kod}: geçersiz evre {dal.evre} ({EVRE_METNI})")
+        if dal.surekli and dal.evre == "son":
+            uyari(".yolharitasi.toml", f"ana dal {dal.kod}: son evre sürekli olamaz")
+
     sade_eksik = 0
     for n in h.notlar:
         yer = str(n.yol.relative_to(ayar.harita)).replace("\\", "/")
@@ -67,6 +81,8 @@ def dogrula(ayar: Ayar, h: Harita | None = None) -> list[Bulgu]:
             uyari(yer, "ön bilgide `kategori` yok")
         elif kat not in h.kategori_notlari:
             uyari(yer, f"kategori notu yok: {kat}")
+        if n.on_str("evre") and n.on_str("evre") not in EVRELER:
+            uyari(yer, f"ön bilgide geçersiz evre: {n.on_str('evre')} ({EVRE_METNI})")
         if n.bayt > NOT_SINIRI and not n.bolunemez:
             uyari(yer, f"alan notu {n.bayt // 1024} KB > 8 KB: bölünmeli")
         if n.crlf:
@@ -76,6 +92,9 @@ def dogrula(ayar: Ayar, h: Harita | None = None) -> list[Bulgu]:
 
         for m in n.maddeler:
             my = f"{yer}:{m.satir + 1}"
+            ev = (m.deger("evre") or "").strip()
+            if ev and ev not in EVRELER:
+                uyari(my, f"geçersiz evre:: {ev} ({EVRE_METNI})")
             if m.kutu not in KUTULAR:
                 hata(my, f"bilinmeyen kutucuk [{m.kutu}]")
             if not m.id_satirda:

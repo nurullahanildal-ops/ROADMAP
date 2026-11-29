@@ -24,7 +24,7 @@ from pathlib import Path
 from typing import Any
 
 from .ayar import Ayar
-from .harita import Madde
+from .bicim import Madde
 
 KORUMA_REF = "refs/yh-koruma/"
 NOKTA_SINIRI = 20

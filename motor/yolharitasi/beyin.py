@@ -18,7 +18,7 @@ from .dosya import motor as dosya_motoru
 from .harita import Harita
 from .hata import YhHata
 from .metin import benzerlik, kapsama, sade
-from .sira import acar, bekleme_nedeni, havuzda, imlec
+from .sira import acar, bekleme_nedeni, havuzda, imlec, son_evre_aciklama
 
 NIYETLER = (
     "nedir",
@@ -217,6 +217,8 @@ def neden_bekliyor(ayar: Ayar, h: Harita, arg: str) -> str:
         raise YhHata("hangi madde? (kimlik ya da başlıktan sözcükler)")
     st = [f"{m.kod} [{m.kutu}] {m.baslik}"]
     neden = bekleme_nedeni(h, m)
+    if neden and neden.startswith("son evre:"):
+        neden = son_evre_aciklama(neden)
     st.append(f"- {neden}" if neden else "- beklemiyor: hazır")
     zincir, x = [], m
     for _ in range(10):

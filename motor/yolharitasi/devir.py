@@ -16,7 +16,7 @@ from .bicim import BITMIS, Madde, not_yaz
 from .dogrula import dogrula
 from .harita import Harita
 from .metin import sade
-from .sira import acar, bekleme_nedeni, havuzda, imlec
+from .sira import acar, bekleme_nedeni, havuzda, imlec, son_evre_bekleyenler
 
 CIZGI = "─" * 62
 KADEMELER = ["sonnet-low", "sonnet-medium", "opus-high", "opus-xhigh"]
@@ -225,6 +225,10 @@ def kart(ayar: Ayar, baglam: int | None = None, model: str = "", yaz: bool = Tru
         yeni_nedenler: list[str] = []
         if m is None:
             satirlar.append("Sırada  hazır madde yok (yh sor bekleyen_sorular)")
+            if son_bekleyen := son_evre_bekleyenler(h):
+                satirlar.append(
+                    f"        son evre bekliyor: {len(son_bekleyen)} iş, proje bitince girer · şimdi açmak için: yh evre ac son"
+                )
             ef = Efor("sonnet-low", "sırada iş yok")
         else:
             if sd := m.deger("sade"):

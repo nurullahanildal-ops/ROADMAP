@@ -557,6 +557,7 @@ def indirme_kapat(ayar: Ayar) -> str:
 # --- dallar aşaması (MOT-BAS-1e): şablon önerisi + Claude'un eklediği dallar, tek turda kişi onayı, alan notları ---------
 
 ONAY_DAL = ONAY_SOZLERI | {"onayla", "onaylandı", "olur"}
+EVRE_ADLARI = ("temel", "cekirdek", "yuzey", "son")
 DAL_KODU = re.compile(r"[A-Z0-9ÇĞİÖŞÜ]+(-[A-Z0-9ÇĞİÖŞÜ]+)+")
 
 
@@ -565,6 +566,22 @@ def _dallar_asamasi(h: Harita) -> Any:
     if m is None:
         raise YhHata("açık `dallar` aşaması yok (yh hat durum)")
     return m
+
+
+def dal_evresi(ayar: Ayar, kat: str) -> tuple[str, bool]:
+    """Kategorinin evresi, sürekli mi: `[proje] profil` adlı evre profili önde, yoksa kategorinin (ya da şablonun) evresi."""
+    ad = str(ayar.ham.get("proje", {}).get("profil", "")).strip()
+    prof = (ayar.ham.get("evre_profil") or sablon_oku(ayar.sablon).get("evre_profil") or {}).get(ad) if ad else None
+    k = next((x for x in ayar.kategoriler if x.kod == kat), None)
+    if prof and kat in prof.get("evre", {}):
+        return str(prof["evre"][kat]), kat in [str(x) for x in prof.get("surekli", [])]
+    if prof and k is not None:
+        return k.evre, kat in [str(x) for x in prof.get("surekli", [])]
+    if k is not None and k.evre:
+        return k.evre, k.surekli
+    # projede yoksa şablonun
+    sk: dict[str, Any] = next((x for x in sablon_oku(ayar.sablon).get("kategori", []) if x.get("kod") == kat), {})
+    return str(sk.get("evre", "")), bool(sk.get("surekli", False))
 
 
 def dal_onerileri(ayar: Ayar) -> list[dict[str, str]]:
@@ -578,7 +595,10 @@ def dal_onerileri(ayar: Ayar) -> list[dict[str, str]]:
         kod = str(d["kod"]).upper()
         kat = kod.split("-")[0]
         yenikat = "" if kat in var else str(d.get("kategori_ad") or sab_kat.get(kat, ""))
-        sonuc.append({"kod": kod, "ad": str(d["ad"]), "amac": str(d.get("amac", "")), "yenikat": yenikat})
+        evre, surekli = dal_evresi(ayar, kat)
+        evre = str(d.get("evre") or evre)
+        sonuc.append({"kod": kod, "ad": str(d["ad"]), "amac": str(d.get("amac", "")), "yenikat": yenikat, "evre": evre,
+                      "surekli": "1" if (surekli or d.get("surekli")) else ""})
     return sonuc
 
 
@@ -595,7 +615,9 @@ def _hat_siniri(asama: Any) -> list[str]:
     return hat_dallari(asama.ust) if asama.ust is not None else []
 
 
-def dal_ekle(ayar: Ayar, ad: str, kod: str, amac: str = "", kategori_ad: str = "") -> str:
+def dal_ekle(
+    ayar: Ayar, ad: str, kod: str, amac: str = "", kategori_ad: str = "", evre: str = "", surekli: bool | None = None
+) -> str:
     """Ana dal önerisi: aşamanın çocuğu (`anadal:: KAT-ALAN`). Kategori projede yoksa `kategori_ad` ile yeni kategori önerilir."""
     kod = kod.strip().upper()
     if not DAL_KODU.fullmatch(kod):
@@ -617,6 +639,14 @@ def dal_ekle(ayar: Ayar, ad: str, kod: str, amac: str = "", kategori_ad: str = "
         if not kategori_ad.strip():
             raise YhHata(f'kategori yok: {kat} (yeni kategori için --kategori-ad "<ad>")')
         alanlar["yenikat"] = kategori_ad.strip()
+    ev, sur = dal_evresi(ayar, kat)
+    ev = evre.strip() or ev
+    if ev not in ("", *EVRE_ADLARI):
+        raise YhHata(f"geçersiz evre: {ev} (geçerli: {', '.join(EVRE_ADLARI)})")
+    if ev:
+        alanlar["evre"] = ev
+    if (sur if surekli is None else surekli) and ev != "son":
+        alanlar["surekli"] = "evet"
     kimlik = ekle(ayar, None, f"Dal: {kod} {ad.strip()}", ust=asama.id, alanlar=alanlar)
     return str(Harita.yukle(ayar).madde(kimlik).kod)
 
@@ -627,7 +657,11 @@ def dal_sablondan(ayar: Ayar) -> list[str]:
     asama = _dallar_asamasi(h)
     var = set(_dal_kodlari(h, asama).split(",")) | {n.kod.upper() for n in h.notlar if n.kod}
     oneriler = _sinirda(dal_onerileri(ayar), _hat_siniri(asama))
-    return [dal_ekle(ayar, d["ad"], d["kod"], d["amac"], d["yenikat"]) for d in oneriler if d["kod"] not in var]
+    return [
+        dal_ekle(ayar, d["ad"], d["kod"], d["amac"], d["yenikat"], d["evre"], bool(d["surekli"]))
+        for d in oneriler
+        if d["kod"] not in var
+    ]
 
 
 def _sinirda(oneriler: list[dict[str, str]], sinir: list[str]) -> list[dict[str, str]]:
@@ -641,7 +675,8 @@ def _dal_adi(c: Any) -> str:
 def _dal_satiri(c: Any) -> str:
     kod = str(c.deger("anadal"))
     ek = f" (yeni kategori {kod.split('-')[0]} {c.deger('yenikat')})" if c.deger("yenikat") else ""
-    return f"{kod} {_dal_adi(c)}{ek}"
+    ev = f" [{c.deger('evre')}{', sürekli' if c.deger('surekli') else ''}]" if c.deger("evre") else ""
+    return f"{kod} {_dal_adi(c)}{ev}{ek}"
 
 
 def dal_sor(ayar: Ayar) -> str:
@@ -710,7 +745,8 @@ def dal_listesi_metni(ayar: Ayar) -> str:
         satirlar.append("liste boş. Şablon önerileri (yh hat dallar ekle --sablon):")
         for d in _sinirda(dal_onerileri(ayar), sinir):
             yeni = f" (yeni kategori {d['yenikat']})" if d["yenikat"] else ""
-            satirlar.append(f"  {d['kod']} {d['ad']}{yeni} · {d['amac']}")
+            ev = f" [{d['evre']}{', sürekli' if d['surekli'] else ''}]" if d["evre"] else ""
+            satirlar.append(f"  {d['kod']} {d['ad']}{ev}{yeni} · {d['amac']}")
         satirlar.append('projeye göre ekle: yh hat dallar ekle "<ad>" --kod KAT-ALAN --amac "…" [--kategori-ad "<ad>"]')
         return "\n".join(satirlar)
     for c in liste:
@@ -740,6 +776,33 @@ def _kategori_ekle(ayar: Ayar, kod: str, ad: str) -> None:
         not_yaz(kat_not, ["---", "tur: kategori", f"kod: {kod}", "---", f"# {ad}", ""])
 
 
+def _kategori_evre_yaz(ayar: Ayar, kod: str, evre: str, surekli: bool) -> None:
+    """Kategori bloğunun `evre` / `surekli` satırını yazar (liste projede yoksa önce şablonunki kopyalanır)."""
+    from .ayar import AYAR_ADI
+    from .bicim import not_yaz
+
+    yol = ayar.kok / AYAR_ADI
+    satirlar = yol.read_text(encoding="utf-8").splitlines()
+    if not ayar.ham.get("kategori"):
+        while satirlar and not satirlar[-1].strip():
+            satirlar.pop()
+        for k in ayar.kategoriler:
+            satirlar += ["", "[[kategori]]", f'kod = "{k.kod}"', f'ad = "{k.ad}"']
+    bas = next(
+        (i for i, x in enumerate(satirlar) if i and x.strip() == f'kod = "{kod}"' and satirlar[i - 1].strip() == "[[kategori]]"),
+        None,
+    )
+    if bas is None:
+        return
+    son = bas + 1
+    while son < len(satirlar) and satirlar[son].strip() and not satirlar[son].startswith("["):
+        son += 1
+    blok = [x for x in satirlar[bas:son] if not re.match(r"\s*(evre|surekli)\s*=", x)]
+    blok += [f'evre = "{evre}"', *(["surekli = true"] if surekli else [])]
+    satirlar[bas:son] = blok
+    not_yaz(yol, satirlar)
+
+
 def dal_uygula(ayar: Ayar) -> str:
     """Onaylı listeden alan notlarını açar (yeni kategori önce ayara yazılır); her öneri kanıtla kapanır, aşama kendiliğinden."""
     from .ayar import yukle
@@ -758,6 +821,9 @@ def dal_uygula(ayar: Ayar) -> str:
             if not c.deger("yenikat"):
                 raise YhHata(f"{c.kod}: kategori yok {kat} ve yeni kategori adı yok")
             _kategori_ekle(ayar, kat, str(c.deger("yenikat")))
+            ayar = yukle(ayar.kok)
+        if c.deger("evre"):
+            _kategori_evre_yaz(ayar, kat, str(c.deger("evre")), bool(c.deger("surekli")))
             ayar = yukle(ayar.kok)
         var = next((n for n in Harita.yukle(ayar).notlar if (n.kod or "").upper() == kod), None)
         if var is not None:

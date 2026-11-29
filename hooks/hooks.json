@@ -46,11 +46,33 @@
     ],
     "PreToolUse": [
       {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "py -3 \"${CLAUDE_PLUGIN_ROOT}/hooks/yh_kanca.py\" duraklat || python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/yh_kanca.py\" duraklat",
+            "timeout": 20
+          }
+        ]
+      },
+      {
         "matcher": "Bash|PowerShell",
         "hooks": [
           {
             "type": "command",
             "command": "py -3 \"${CLAUDE_PLUGIN_ROOT}/hooks/yh_kanca.py\" git || python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/yh_kanca.py\" git",
+            "timeout": 20
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "py -3 \"${CLAUDE_PLUGIN_ROOT}/hooks/yh_kanca.py\" duraklat_sonra || python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/yh_kanca.py\" duraklat_sonra",
             "timeout": 20
           }
         ]

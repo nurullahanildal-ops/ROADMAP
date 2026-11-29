@@ -28,6 +28,7 @@ ad = "Eklenti"
 [[kategori]]
 kod = "YAY"
 ad = "Yayın"
+evre = "son"
 
 [surucu]
 kademe = 1

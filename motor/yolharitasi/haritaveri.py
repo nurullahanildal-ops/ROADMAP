@@ -11,6 +11,7 @@ import contextlib
 import json
 import os
 import re
+import sys
 import time
 from datetime import date, datetime, timedelta
 from pathlib import Path
@@ -412,19 +413,51 @@ def _saglik(olaylar: list[dict[str, Any]]) -> dict[str, Any]:
     return sonuc
 
 
+def kosu_sonu(h: Harita, c: dict[str, Any], olaylar: list[dict[str, Any]], kisiden: dict[str, Any]) -> dict[str, Any]:
+    """Koşu sonu özeti (MOT-KOS-49a): commit'lenmemiş değişiklik madde başına ve sahipsiz, açık sorunlar, son retler ve
+    kişiyi bekleyen sorular; her satır düz Türkçe tek cümle, `kod` doluysa tık o işin notunu açar. Yan etkisiz."""
+    satirlar: list[dict[str, Any]] = []
+
+    def ekle(tur: str, metin: str, ne: str, kod: str | None = None) -> None:
+        satirlar.append({"tur": tur, "metin": metin, "ne_yapmali": ne, "kod": kod})
+
+    for kod, yollar in sorted((c.get("sahipli") or {}).items()):
+        if yollar:
+            m = h.maddeler.get(kod.lower())
+            ad = (m.deger("sade") or m.baslik) if m else kod
+            ekle("commit", f"{ad}: {len(yollar)} dosya commit'lenmemiş.", "Bakıp commit'le ya da geri al.", kod)
+    if c.get("sahipsiz"):
+        ekle("commit", f"Hiçbir işe bağlı olmayan {c['sahipsiz']} dosya commit'lenmemiş.", "Hangi işe ait olduğuna bak.")
+    for _sid, sn in sorted(h.sorunlar.items()):
+        if sn.durum == "acik":
+            m = h.maddeler.get(sn.madde.lower()) if sn.madde else None
+            ekle("sorun", f"Açık sorun: {sn.baslik}", "Sorunu çöz ya da kapat.", m.kod if m else None)
+    for x in reversed([x for x in olaylar if x.get("olay") == "bitti_reddi"][-3:]):
+        m = h.maddeler.get(str(x.get("id") or "").lower())
+        neden = str(x.get("neden") or "")[:80]
+        ekle("ret", f"Kanıt reddedildi: {neden}", "Kanıtı düzeltip yeniden kapat.", m.kod if m else None)
+    for q in kisiden.get("sorular") or []:
+        soru = str(q.get("soru") or q.get("baslik") or "")[:80]
+        ekle("soru", f"Cevabını bekleyen soru: {soru}", "Panelde cevapla.", q.get("kod"))
+    return {"sayi": len(satirlar), "satirlar": satirlar}
+
+
 def pano(ayar: Ayar, h: Harita, otomatik: bool = False) -> dict[str, Any]:
     """Panonun bütün verisi; dosyaya, imlece, olay günlüğüne dokunmaz."""
     olaylar = olay.oku(ayar.durum_dizini)
     degisen = git.commitlenmemis(ayar.kok)
     son_m, son, sahibi = beyin.son_is(h, olaylar, degisen)
     m = imlec(h, otomatik)
+    cm = _commitlenmemis(ayar, h, degisen, sahibi)
+    ki = _kisiden(h, otomatik, ayar)
     return {
         "kaldigimiz_yer": _kaldik(h, son_m, son, otomatik),
         "simdi": {**_madde(h, m), "yapiliyor": m.kutu == "/"} if m else None,
         "son_devir": _son_devir(ayar, olaylar, h, otomatik),
-        "commitlenmemis": _commitlenmemis(ayar, h, degisen, sahibi),
+        "commitlenmemis": cm,
+        "kosu_sonu": kosu_sonu(h, cm, olaylar, ki),
         "siradaki": [_madde(h, x) for x in sirala(h, otomatik) if x.kutu != "/"][:SIRADAKI],
-        "kisiden": _kisiden(h, otomatik, ayar),
+        "kisiden": ki,
         "bitis": _bitis(ayar, h),
         "surucu": _surucu(ayar, olaylar),
     }
@@ -572,7 +605,8 @@ def _dallar(h: Harita) -> list[dict[str, Any]]:
         d = sonuc.setdefault(h.kategori_adi(m.alan), {"toplam": 0, "biten": 0})
         d["toplam"] += 1
         d["biten"] += m.kutu == "x"
-    return [{"ad": ad, **d} for ad, d in sonuc.items()]
+    evre = {k.ad: k.evre for k in h.ayar.kategoriler if k.evre}
+    return [{"ad": ad, **d, **({"evre": evre[ad]} if ad in evre else {})} for ad, d in sonuc.items()]
 
 
 def serit(ayar: Ayar, h: Harita, surucu: dict[str, Any]) -> dict[str, Any]:
@@ -656,8 +690,54 @@ def _limit_halkalari(ayar: Ayar, simdi: float) -> list[dict[str, Any]]:
     return sonuc
 
 
+def _kurulum_uyarilari(ayar: Ayar) -> list[str]:
+    from . import kos
+
+    try:
+        return kos.kurulum_uyarilari(ayar)
+    except Exception:  # kokpit kurulum denetimi yüzünden açılmaz olmasın
+        return []
+
+
+def _hesaplar(ayar: Ayar, limitler: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """MOT-HRT-36b: hesap başına etiket, 5 saat / hafta (yüzde + sıfırlanma), bayatlık, kurulu mu, şu anki mi.
+    Kaynak: `[kos] hesaplar` dizinleri + limit kaydındaki hesaplar. Hata kokpiti düşürmez."""
+    from . import kos
+
+    try:
+        uygun, _ = kos.hesap_dizinleri(ayar)
+        simdiki = kos.hesap_etiketi()
+        depo = Path(__file__).resolve().parents[2]
+        kurulum = (depo / "kur_kullanici.py").is_file()
+        dizin = {kos._etiket(d.name): d for d in uygun}
+        sonuc: list[dict[str, Any]] = []
+        for etiket in dict.fromkeys([*dizin, *(str(x["hesap"]) for x in limitler)]):
+            lim = next((x for x in limitler if x["hesap"] == etiket), {})
+            kayit: dict[str, Any] = {
+                "etiket": etiket,
+                "bes_saat": lim.get("bes_saat"),
+                "hafta": lim.get("hafta"),
+                "bayat": bool(lim.get("bayat", True)),
+                "kurulu": None,
+                "simdiki": etiket == simdiki,
+            }
+            if etiket in dizin and kurulum:
+                sys.path.insert(0, str(depo))
+                try:
+                    import kur_kullanici
+
+                    kayit["kurulu"] = not kur_kullanici.hesap_uyarilari(depo, [dizin[etiket]])
+                finally:
+                    sys.path.remove(str(depo))
+            sonuc.append(kayit)
+        return sonuc
+    except Exception:
+        return []
+
+
 def alt_serit(ayar: Ayar, kararlar: list[dict[str, Any]], zaman: list[dict[str, Any]]) -> dict[str, Any]:
     """Alt şerit: 7 günlük özet, son kararlar, gece raporu özeti, iki hesabın limit halkaları."""
+    limitler = _limit_halkalari(ayar, time.time())
     return {
         "yedi_gun": yedi_gun(zaman),
         "son_kararlar": [
@@ -666,7 +746,9 @@ def alt_serit(ayar: Ayar, kararlar: list[dict[str, Any]], zaman: list[dict[str, 
             for x in kararlar[:SON_KARAR]
         ],
         "gece_raporu": _gece_raporu(ayar),
-        "limitler": _limit_halkalari(ayar, time.time()),
+        "limitler": limitler,
+        "hesaplar": _hesaplar(ayar, limitler),
+        "kurulum_uyarilari": _kurulum_uyarilari(ayar),
     }
 
 

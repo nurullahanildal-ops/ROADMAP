@@ -86,6 +86,11 @@ kalmaz (her oturum taze). `TEKRAR`da model / efor `kaydet` çıktısındaki değ
   komutlarını reddeder. Önceden var olan test hatası için `yh kos onceki-test` (HEAD geçici worktree'de). Sürücü her işçiden
   önce `git stash create` ile ağaca dokunmadan koruma noktası alır (`refs/yh-koruma/<zaman>`, son 20); işçi sırasında stash
   sayısı değişir ya da HEAD oynarsa `DUR git ihlali` der, madde `[/]` kalır, nokta adı söylenir.
+- Duraklat kancası (MOT-HRT-37b, F-0035): `duraklat` (PreToolUse, tüm araçlar, alt ajan dahil) duraklatılmış madde varken
+  tek `yh ara|devam|duraklat …` komutu dışındaki her aracı reddeder (zincir, boru, `$(…)` geçmez). `duraklat_sonra`
+  (PostToolUse Bash / PowerShell) `yh ara` yazılınca `continue:false` döner, oturum durur. `yh devam KOD` işareti kaldırır.
+- Ara kayıt (MOT-KOS-52c, F-0033): paket `ara kayıt:` satırlarını (son 12) taşır; işçi sözleşmesi anlamlı adımda
+  `yh ara KOD "yapılan" --sirada "…"` der. Yeni oturum ya da hesap kayıttan, sohbeti okumadan sürer.
 - Önceki iz (MOT-KOS-50d): paket, motorun bulduğu izi taşır (eski `bitti` olayı, commit mesajında kod, kasa dışı kodda kod
   adı); iz varsa işçi önce doğrular, yapılmış işi yeniden yazmaz.
 - Telefon bildirimi (MOT-KOS-20e): `[kos] ntfy_konu = "…"` yazılırsa `kos sur` durunca ve soru açılınca konuya kısa ileti gider

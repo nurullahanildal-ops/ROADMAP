@@ -17,6 +17,7 @@ from .harita import Harita
 SATIR_SINIRI = 12  # kayıtta en çok bu kadar ilerleme satırı
 SATIR_UZUNLUGU = 240  # tek satır en çok bu kadar karakter
 _SIRADA = "sırada:"
+_AYRAC = chr(10)
 
 
 def ara_dizini(ayar: Ayar) -> Path:
@@ -59,6 +60,72 @@ def ekle(ayar: Ayar, kimlik: str, kod: str, yapilan: str, sirada: str = "") -> P
     yol.parent.mkdir(parents=True, exist_ok=True)
     yol.write_text(f"# Ara kayıt: {kod}\n" + "\n".join(satirlar) + "\n", encoding="utf-8", newline="\n")
     return yol
+
+
+def mekanik(ayar: Ayar, kimlik: str, kod: str, dosyalar: list[str], test: str = "") -> Path | None:
+    """MOT-KOS-52b: model token harcamadan kayda değişen dosya + son test satırı yazılır. Aynı içerik arka arkaya
+    tekrarlanmaz; yazılacak bir şey yoksa None."""
+    parca = []
+    if dosyalar:
+        ek = f" (+{len(dosyalar) - 5})" if len(dosyalar) > 5 else ""
+        parca.append("değişen: " + ", ".join(dosyalar[:5]) + ek)
+    if test.strip():
+        parca.append("test: " + test.strip())
+    if not parca:
+        return None
+    metin = _tek("[otomatik] " + " · ".join(parca))
+    son = [s for s in oku(ayar, kimlik) if not s.startswith(_SIRADA)]
+    if son and son[-1].split(" ", 2)[-1] == metin:
+        return ara_yolu(ayar, kimlik)
+    return ekle(ayar, kimlik, kod, metin)
+
+
+_TEST_SATIRI = re.compile(r"^(?:Ran \d+ tests? in [\d.]+s|OK(?: \(.*\))?|FAILED \(.*\)|\d+ passed.*|All checks passed!)\s*$")
+
+
+def son_test_satiri(metin: str) -> str:
+    """Çıktı metninde en son test özeti (`Ran N tests … OK/FAILED`); yoksa boş."""
+    bulunan: list[str] = []
+    for s in metin.splitlines():
+        s = s.strip()
+        if _TEST_SATIRI.match(s):
+            bulunan.append(s)
+    for i in range(len(bulunan) - 1, -1, -1):
+        if bulunan[i].startswith(("OK", "FAILED")):
+            onceki = bulunan[i - 1] if i > 0 and bulunan[i - 1].startswith("Ran ") else ""
+            return f"{onceki} {bulunan[i]}".strip()
+    return bulunan[-1] if bulunan else ""
+
+
+def son_test_izden(yol: Path, bayt: int = 200_000) -> str:
+    """Oturum izinin (jsonl) son `bayt` baytından en son test özeti."""
+    import json
+
+    try:
+        with yol.open("rb") as f:
+            f.seek(0, 2)
+            f.seek(max(0, f.tell() - bayt))
+            ham = f.read().decode("utf-8", "replace")
+    except OSError:
+        return ""
+    parcalar: list[str] = []
+    for satir in ham.splitlines():
+        try:
+            o = json.loads(satir)
+        except ValueError:
+            continue
+        parcalar.append(_metinler(o))
+    return son_test_satiri(_AYRAC.join(parcalar))
+
+
+def _metinler(o: object) -> str:
+    if isinstance(o, str):
+        return o
+    if isinstance(o, list):
+        return _AYRAC.join(_metinler(x) for x in o)
+    if isinstance(o, dict):
+        return _AYRAC.join(_metinler(v) for v in o.values())
+    return ""
 
 
 def sil(ayar: Ayar, kimlik: str) -> bool:

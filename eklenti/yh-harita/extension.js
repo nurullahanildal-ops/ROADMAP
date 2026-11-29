@@ -67,6 +67,17 @@ function pidYasiyor(pid) {
   try { process.kill(pid, 0); return true; } catch (e) { return e.code === "EPERM"; }
 }
 const ADIM_RE = /^- (\d\d:\d\d:\d\d) \*\*([^*]+)\*\*(?: · (.*))?$/;
+function duraklatilanlar(kok) {
+  let l = [];
+  try { l = fs.readdirSync(path.join(kok, ...DURUM, "duraklat")).filter((f) => f.endsWith(".json")).sort(); } catch (e) { return []; }
+  const sonuc = [];
+  l.forEach((f) => {
+    const v = jsonOku(path.join(kok, ...DURUM, "duraklat", f));
+    if (v && v.kod) sonuc.push({ id: String(v.id || ""), kod: String(v.kod) });
+  });
+  return sonuc;
+}
+
 function canliDurum(kok, simdi, yasiyor) {
   yasiyor = yasiyor || pidYasiyor;
   const c = jsonOku(path.join(kok, ...DURUM, "kos_canli.json")) || {};
@@ -97,6 +108,7 @@ function canliDurum(kok, simdi, yasiyor) {
     adimlar: adimlar.slice(-8),
     guncelleme: t,
     durIstegi: fs.existsSync(path.join(kok, ...DURUM, "kos_dur_istegi")), // Durdur basıldı, madde bitince durur (MOT-HRT-31b)
+    duraklatilan: duraklatilanlar(kok), // Duraklat basıldı: _durum/duraklat/<id>.json (MOT-HRT-37d)
   };
 }
 
@@ -280,6 +292,13 @@ function cevapKomutu(kok, c, bugun) {
 // Canlı bantta Durdur (MOT-HRT-31b): `yh kos dur --kisi`; eldeki madde bitince durur, gece kipi de durur.
 function durKomutu(kok) {
   return ["-3.12", "-m", "yolharitasi", "--kok", kok, "kos", "dur", "--kisi"];
+}
+
+// Duraklat ve Devam et (MOT-HRT-37d): `yh duraklat KOD` / `yh devam KOD`; kod doğrulanır.
+function duraklatKomutu(kok, c, devam) {
+  const kod = String((c && c.kod) || "");
+  if (!/^[A-Za-z0-9._-]+$/.test(kod)) return null;
+  return ["-3.12", "-m", "yolharitasi", "--kok", kok, devam ? "devam" : "duraklat", kod];
 }
 
 // Claude'a sor (MOT-KOS-37e): düğme `yh iste <tür> <hedef>` çağırır; tür ve hedef doğrulanır.
@@ -608,17 +627,30 @@ function activate(context, vscode, calistir) {
         t.sendText(e.metin, e.calistir);
         return;
       }
+      if (m && (m.duraklat || m.devam) && !m.hesap) {
+        const dk = duraklatKomutu(k, m.duraklat || m.devam, !!m.devam);
+        if (!dk) return;
+        calistir(k, dk, (err, out, errout) => {
+          if (err) vscode.window.showWarningMessage("yh: " + (m.devam ? "devam" : "duraklatma") + " yazılamadı: " + String(errout || err.message).slice(0, 200));
+          else if (vscode.window.showInformationMessage) vscode.window.showInformationMessage("yh: " + String(out).trim().slice(0, 120));
+          canliHafif();
+        });
+        return;
+      }
       if (m && m.hesap) {
         const ek = vscode.workspace.getConfiguration ? vscode.workspace.getConfiguration("yh").get("hesaplar") : [];
         const ev = require("os").homedir();
         const hk = hesapKomutu(k, m.hesap, hesapListe(ev, ek), ev);
         if (!hk || !vscode.window.createTerminal) return;
-        calistir(k, hk.ara, () => { // ara kayıt yazılamasa da terminal açılır; kayıt yardımcıdır
+        const terminalAc = () => calistir(k, hk.ara, () => { // ara kayıt yazılamasa da terminal açılır; kayıt yardımcıdır
           const env = Object.assign({}, hk.env);
           const t = vscode.window.createTerminal({ name: "yh " + m.hesap.ad, cwd: k, env });
           t.show();
           t.sendText(hk.metin, false);
         });
+        const dv = m.hesap.devam ? duraklatKomutu(k, m.hesap, true) : null; // Duraklatıldı bandından: önce işaret kalkar (MOT-HRT-37d)
+        if (dv) calistir(k, dv, () => { terminalAc(); canliHafif(); });
+        else terminalAc();
         return;
       }
       if (m && m.dur) {
@@ -721,4 +753,4 @@ function activate(context, vscode, calistir) {
 
 function deactivate() {}
 
-module.exports = { bagCoz, kenarCanli, canliDurum, pidYasiyor, beyinIndeks, notAra, okuyucuYolu, notYolu, notSadelestir, notOku, KAYNAK, MOTOR, ozet, eskiMi, yenileKomutu, kenarSayfa, kacis, anlik, sonBakisFark, bildirimMetni, activate, deactivate, sayfa, csp, nonceUret, canliKod, bul, durumMetni, cevapKomutu, durKomutu, isteKomutu, eylemKomutu, bugunTarih, pyBaslat, hesapEtiketi, hesapListe, hesapKomutu };
+module.exports = { bagCoz, kenarCanli, canliDurum, pidYasiyor, beyinIndeks, notAra, okuyucuYolu, notYolu, notSadelestir, notOku, KAYNAK, MOTOR, ozet, eskiMi, yenileKomutu, kenarSayfa, kacis, anlik, sonBakisFark, bildirimMetni, activate, deactivate, sayfa, csp, nonceUret, canliKod, bul, durumMetni, cevapKomutu, durKomutu, duraklatKomutu, duraklatilanlar, isteKomutu, eylemKomutu, bugunTarih, pyBaslat, hesapEtiketi, hesapListe, hesapKomutu };

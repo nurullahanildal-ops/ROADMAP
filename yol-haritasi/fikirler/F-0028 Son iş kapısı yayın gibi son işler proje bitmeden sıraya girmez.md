@@ -8,7 +8,8 @@ boyut: M
 merdiven: 5
 dogrulandi: evet
 maddeler: mot-cek-14, mot-cek-14a, mot-cek-14b, mot-cek-14c, mot-cek-14d, mot-cek-14e
-ilerleme: 0/6
+ilerleme: 6/6
+uygulandi: 2026-11-29
 ---
 # F-0028 Son iş kapısı: yayın gibi son işler proje bitmeden sıraya girmez
 

@@ -297,6 +297,13 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("id")
     k.add_argument("yapilan")
     k.add_argument("--sirada", default="", help="sıradaki adım")
+    k = alt.add_parser("duraklat", help="başlamış maddeyi hemen duraklat: işaret yazar, KOD yoksa canlı madde (MOT-HRT-37a)")
+    k.add_argument("id", nargs="?", default="")
+    k = alt.add_parser("evre", help="son evre kapısını kişi açar ya da kapatır: ac | kapat [EVRE] (MOT-CEK-14c)")
+    k.add_argument("eylem", choices=["ac", "kapat"])
+    k.add_argument("evre", nargs="?", default="son")
+    k = alt.add_parser("devam", help="duraklatılmış maddeyi sürdür: işareti kaldırır (MOT-HRT-37a)")
+    k.add_argument("id", nargs="?", default="")
     k = alt.add_parser("rapor", help="madde raporu")
     k.add_argument("id")
     k = alt.add_parser("anlik", help="anlık görüntü (ne_degisti için)")
@@ -508,6 +515,14 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
         from . import ara
 
         print(ara.yaz(ayar, a.id, a.yapilan, a.sirada))
+    elif a.komut == "evre":
+        from . import evre
+
+        print(evre.degistir(ayar, a.eylem, a.evre))
+    elif a.komut in ("duraklat", "devam"):
+        from . import duraklat
+
+        print((duraklat.duraklat if a.komut == "duraklat" else duraklat.devam)(ayar, a.id))
     elif a.komut == "rapor":
         print(bilgi.rapor_ac(ayar, a.id))
     elif a.komut == "anlik":
@@ -550,8 +565,8 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
         if a.eylem == "onceki-test":  # MOT-KOS-50b: stash yerine HEAD'i geçici worktree'de dene
             from . import koruma
 
-            rc, metin = koruma.onceki_test(ayar)
-            print(("önceden de kırık (HEAD):\n" if rc else "HEAD'de testler geçiyor:\n") + metin)
+            tr, metin = koruma.onceki_test(ayar)
+            print(("önceden de kırık (HEAD):\n" if tr else "HEAD'de testler geçiyor:\n") + metin)
             return 0
         if a.eylem == "sonraki":
             print(

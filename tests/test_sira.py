@@ -72,6 +72,22 @@ class SiraTesti(KasaTesti):
         s = [x for x in self.kimlikler() if x.startswith("ui-lst")]
         self.assertEqual(s, ["ui-lst-3", "ui-lst-2", "ui-lst-1"])
 
+    def test_evre_sirasi(self) -> None:
+        self.not_yaz(
+            "alanlar/UI-UX/Evre.md",
+            '---\ntur: alan\nkod: UI-EVR\nkategori: "[[UI-UX]]"\n---\n# Evre\n\n'
+            "- [ ] **1** yüzey [id:: ui-evr-1] ^ui-evr-1\n"
+            "  - evre:: yuzey\n"
+            "- [ ] **2** evresiz [id:: ui-evr-2] ^ui-evr-2\n"
+            "- [ ] **3** temel [id:: ui-evr-3] ^ui-evr-3\n"
+            "  - evre:: temel\n"
+            "- [ ] **4** önemli yüzey [id:: ui-evr-4] ^ui-evr-4\n"
+            "  - evre:: yuzey\n"
+            "  - oncelik:: P0\n",
+        )
+        s = [x for x in self.kimlikler() if x.startswith("ui-evr")]
+        self.assertEqual(s, ["ui-evr-4", "ui-evr-3", "ui-evr-2", "ui-evr-1"])
+
     def test_kisi_kategorisi_otomatikte_secilmez(self) -> None:
         self.assertIn("guv-ony-1", self.kimlikler(otomatik=False))
         self.assertNotIn("guv-ony-1", self.kimlikler(otomatik=True))

@@ -129,6 +129,30 @@ def kurulu_uyarisi(depo: Path = DEPO, cl: Path | None = None) -> str | None:
     )
 
 
+def hesap_uyarilari(depo: Path = DEPO, hesaplar: list[Path] | None = None) -> list[str]:
+    """MOT-HRT-36a: her hesapta (`CLAUDE_CONFIG_DIR`) yh komutu, skill ve kancalar kurulu mu; eksik / eski hesap için satır.
+    `hesaplar` boşsa girişli tüm `~/.claude*` hesapları. Hiçbir şey yazmaz."""
+    if hesaplar is None:
+        hesaplar = sorted(p.parent for p in Path.home().glob(".claude*/.credentials.json"))
+    sonuc: list[str] = []
+    for cl in hesaplar:
+        if not (cl / "commands" / "yh.md").is_file() and not (cl / "skills" / "yh").is_dir():
+            sonuc.append(f"hesapta yh kurulu değil ({cl}): {baslatici()} {depo.as_posix()}/kur_kullanici.py --hesap {cl}")
+            continue
+        eksik, eski, _ = durum(depo, cl)
+        ayar = cl / "settings.json"
+        try:
+            kancasiz = KANCA not in ayar.read_text(encoding="utf-8")
+        except OSError:
+            kancasiz = True
+        if eksik or eski or kancasiz:
+            sonuc.append(
+                f"hesapta yh eksik / eski ({cl}): {len(eksik)} eksik, {len(eski)} eski" + (", kanca yok" if kancasiz else "")
+                + f" ({baslatici()} {depo.as_posix()}/kur_kullanici.py --hesap {cl} --guncelle)"
+            )
+    return sonuc
+
+
 def _yeni_kayit(cl: Path) -> dict[str, Any]:
     """İlk kurulumdan önceki hâl. Kayıtsız eski bir kurulum varsa `onceki_kurulum`: kaldırma o zaman tam yapılır."""
     ayar = cl / "settings.json"
@@ -216,7 +240,11 @@ def kur(
                 continue
             liste.append({"hooks": [{"type": "command", "command": komut, "timeout": 20}]})
         # MOT-KOS-50b (K-0141): paylaşılan ağacı geri alan git komutu (stash, checkout --, restore, reset --hard) reddedilir
-        for olay, arg, eslesme in (("PreToolUse", "git", "Bash|PowerShell"),):
+        for olay, arg, eslesme in (
+            ("PreToolUse", "git", "Bash|PowerShell"),
+            ("PreToolUse", "duraklat", "*"),  # MOT-HRT-37b: duraklatılmış madde varken yh ara dışı reddedilir
+            ("PostToolUse", "duraklat_sonra", "Bash|PowerShell"),
+        ):
             hedef = f'"{depo.as_posix()}/hooks/yh_kanca.py" {arg}'
             liste = hooks.setdefault(olay, [])
             if any(str(h.get("command", "")).endswith(hedef) for g in liste for h in g.get("hooks", [])):
@@ -376,6 +404,9 @@ def main(argv: list[str] | None = None) -> int:
     g = p.add_mutually_exclusive_group()
     g.add_argument("--kaldir", action="store_true", help="yh'yi kaldır: kullanıcı klasörü kurulum öncesine döner")
     g.add_argument("--guncelle", action="store_true", help="eski dosyaları sormadan yenile, depoda olmayanları sil")
+    p.add_argument(
+        "--hesap", action="append", default=[], metavar="DIZIN", help="bu Claude hesap dizinine kur (birden çok verilebilir)"
+    )
     p.add_argument("--evet", action="store_true", help="--kaldir için onay sorma")
     a = p.parse_args(argv)
     if a.kaldir:
@@ -383,6 +414,12 @@ def main(argv: list[str] | None = None) -> int:
             print("kaldırılmadı")
             return 1
         print(f"kaldırıldı: {len(kaldir())} dosya")
+        return 0
+    if a.hesap:
+        for d in a.hesap:
+            hd = Path(d).expanduser()
+            print(f"hesap: {hd}")
+            kur(cl=hd, sor=_guncelle_sor if a.guncelle else _sor)
         return 0
     kur(sor=_guncelle_sor if a.guncelle else _sor)
     if a.guncelle:

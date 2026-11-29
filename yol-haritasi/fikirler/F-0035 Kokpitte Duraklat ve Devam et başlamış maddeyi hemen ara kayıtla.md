@@ -8,7 +8,8 @@ boyut: M
 merdiven: 2
 dogrulandi: evet
 maddeler: mot-hrt-37, mot-hrt-37a, mot-hrt-37b, mot-hrt-37c, mot-hrt-37d
-ilerleme: 0/5
+ilerleme: 5/5
+uygulandi: 2026-11-29
 ---
 # F-0035 Kokpitte Duraklat ve Devam et: başlamış maddeyi hemen ara kayıtla bırak, sonra sür
 

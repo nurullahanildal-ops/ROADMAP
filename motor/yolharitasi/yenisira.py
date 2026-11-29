@@ -63,7 +63,7 @@ def yarim_dali_var(h: Harita) -> bool:
 
 
 def siniflar(h: Harita, dugum: str | None = None) -> list[Satir]:
-    """Açık yaprakların katmanı, motorun iş sırasıyla (katman → önü açılan iş → not sırası)."""
+    """Açık yaprakların katmanı, motorun iş sırasıyla (katman → evre → önü açılan iş → not sırası)."""
     haric: set[str] = set()
     if dugum:
         dm = h.madde(dugum)
@@ -95,7 +95,9 @@ def siniflar(h: Harita, dugum: str | None = None) -> list[Satir]:
     satir = {m.id: (not_sirasi.get(str(m.alan.yol), 0), m.satir) for m in h.maddeler.values()}
     kaldik = {m.id for m in h.maddeler.values() if any(v.startswith("yarim:kaldik:") for v in m.alanlar.get("ice", []))}
     # kişinin defterindeki "sıradaki adım" yarım katmanın başında: ilk devir kaldığımız yerden (§22.4)
-    sonuc.sort(key=lambda s: (KATMANLAR.index(s.katman), s.id not in kaldik, -s.acar, *satir[s.id]))
+    # katman içinde evre (F-0029): temel → çekirdek (evresiz de) → yüzey → son; sonra kaldığımız yer, kritik yol
+    evre = {m.id: sira.evre_sirasi(h, m) for m in h.maddeler.values()}
+    sonuc.sort(key=lambda s: (KATMANLAR.index(s.katman), evre[s.id], s.id not in kaldik, -s.acar, *satir[s.id]))
     return sonuc
 
 
