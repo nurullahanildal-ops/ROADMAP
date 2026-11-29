@@ -42,7 +42,7 @@ Amaç: Fikirden soy ağacına kadar planı sırayla sorarak kurmak; plan bitince
   - efor:: sonnet-medium
   - bulundu:: mot-bas-2i
   - kanit:: ölçüm quest3_kask kopyası (scratchpad, projeye yazılmadı): yarim agac/amac/bosluk/mimari/backend/yapi/bulgular/ayikla/sira --uygula --tur hepsi çıkış 0, 599-2126 karakter; taban: test komutu yok, yazılmadı; tur tek soru (2 konu) + cevap; bitis iki kez 'bayat adım (2d, 2e, 2c)' ile bitmedi; 2i sade cümlesi kanıta uydu; yeni sorun MOT-BAS-27; commit yok
-  - bulunan:: 1/3
+  - bulunan:: 2/3
 - [x] **24** Yarım hat kanonik sıra tablosu: motor zincirinden tek tablo; yh-kur ve hat.md o sıraya, taban ağaçtan sonra [id:: mot-bas-24] ^mot-bas-24
   - kabul:: yarim.py SONRAKI zincirinden tek sıra tablosu; skills/yh-kur/SKILL.md ve hat.md bölümleri bu sırada; taban ağaçtan sonra; mimari.py 'Sıradaki' backend'e; test: belgedeki sıra == motor zinciri (K-0105, K-0106)
   - boyut:: M

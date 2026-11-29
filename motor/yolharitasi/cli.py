@@ -192,6 +192,9 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("metin", nargs="?", default="")
     k.add_argument("--n", type=int, default=30)
 
+    k = alt.add_parser("sorunlar", help="sorunlar: açık liste ya da --ozet (tür/sınıf, süre, yanlış alarm, dersli kapanış)")
+    k.add_argument("--ozet", action="store_true")
+
     k = alt.add_parser("sorun", help="sorun aç (§7)")
     k.add_argument("id")
     k.add_argument("--baslik", required=True)
@@ -300,6 +303,11 @@ def _ayristirici() -> argparse.ArgumentParser:
     k = alt.add_parser("birlestir", help="gece dalını ana dala birleştir: oneri (dokunmadan sınar) | uygula (MOT-HRT-33c)")
     k.add_argument("eylem", nargs="?", choices=["oneri", "uygula"], default="oneri")
     k.add_argument("--dal", default="", help="birleştirilecek dal (yoksa gece dalı)")
+    k = alt.add_parser("push", help="ana dalı uzak depoya gönder: oneri (salt okur) | uygula; force yok (MOT-HRT-33d)")
+    k.add_argument("eylem", nargs="?", choices=["oneri", "uygula"], default="oneri")
+    k = alt.add_parser("depo", help="GitHub'da gizli depo + uzak: oneri (salt okur) | ac; gh yoksa adımlar (MOT-HRT-33e)")
+    k.add_argument("eylem", nargs="?", choices=["oneri", "ac"], default="oneri")
+    k.add_argument("--ad", default="", help="depo adı (ya da SAHİP/ad); yoksa klasör adı")
     k = alt.add_parser("commit", help="commit: oneri (salt okuma, MOT-HRT-33a) | uygula (madde başına commit, MOT-HRT-33b)")
     k.add_argument("eylem", nargs="?", choices=["oneri", "uygula"], default="oneri")
     k.add_argument(
@@ -457,6 +465,8 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
                 if a.metin and a.metin[0] == "kaldigimiz_yer"
                 else beyin.sor(ayar, " ".join(a.metin))
             )
+    elif a.komut == "sorunlar":
+        print(beyin.sorunlar(ayar, Harita.yukle(ayar), "--ozet" if a.ozet else ""))
     elif a.komut == "cevap" and a.onden:
         ro = suzgec.onden_yaz(ayar, a.id, a.cevap)
         print(f"{ro['karar']} · {ro['madde']} ön cevap yazıldı")
@@ -549,6 +559,14 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
             if a.sahipsiz is not None:
                 raise YhHata("--sahipsiz yalnız `yh commit uygula` ile")
             print(gonder.metin(gonder.oner(ayar, Harita.yukle(ayar))))
+    elif a.komut == "push":
+        from . import push
+
+        print(push.uygula(ayar) if a.eylem == "uygula" else push.metin(push.sina(ayar)))
+    elif a.komut == "depo":
+        from . import depo
+
+        print(depo.uygula(ayar, a.ad) if a.eylem == "ac" else depo.metin(depo.sina(ayar, a.ad)))
     elif a.komut == "birlestir":
         from . import birlestir
 
@@ -1006,7 +1024,8 @@ def _yarim_kayitli(a: argparse.Namespace, ayar: Ayar) -> int:
         n = onaytur.isaretle(ayar, a.dugum)
         print(f"onay turu: {n} konu kişi onayı bekliyor; kod kapısı kapalı, kişisiz adımlar sürer (yh yarim tur)")
     adim = zincir.ESLEME.get(eylem)
-    if adim and (a.uygula or a.sor or a.onay or a.tur):
+    # MOT-BAS-28: hatta bayraksız yazılan adım (mimari / backend / yapı) düz çalışınca da kaydolur; hata çıktısı kaydolmaz
+    if adim and (a.uygula or a.sor or a.onay or a.tur or (kod == 0 and zincir.duz_adim(eylem))):
         cikti = "".join(ikiz.parca)
         girdi = f"yarim {eylem} dugum={a.dugum or '-'}" + (" uygula" if a.uygula else "") + (" sor" if a.sor else "")
         girdi += " tur" if a.tur else ""

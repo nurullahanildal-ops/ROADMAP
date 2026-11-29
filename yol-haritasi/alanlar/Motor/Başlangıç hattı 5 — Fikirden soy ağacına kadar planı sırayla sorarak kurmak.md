@@ -51,11 +51,12 @@ efor: opus-high
   - sade:: Test komutu olmayan yarım projede zincir bitmiyor, bitiş kartı çıkmıyor.
   - bulundu:: mot-bas-23
   - kanit:: test 931/931 OK; test 2/2 tests/test_taban_komutsuz.py (komutsuz projede taban taze, yeniden yazılınca bayat kalmaz); hata yeniden üretilemedi, kod değişmedi; ruff temiz; dosya: tests/test_taban_komutsuz.py
-- [ ] **28** Sapma: yarim mimari / backend / yapi düz çalışınca zincire yazılmıyor, bitiş kartı 'Eksik' diyor; skill komutları kayıt yazmıyor (quest3_kask denemesi) [id:: mot-bas-28] ^mot-bas-28
+- [x] **28** Sapma: yarim mimari / backend / yapi düz çalışınca zincire yazılmıyor, bitiş kartı 'Eksik' diyor; skill komutları kayıt yazmıyor (quest3_kask denemesi) [id:: mot-bas-28] ^mot-bas-28
   - not:: 19:43 kaybında kodu gitti; kod refs/yh-kurtarma/kayip-1943 içinde duruyor, taşı ya da yeniden yap (MOT-KOS-50)
   - efor:: opus-high
   - sade:: Üç mimari denetim adımı zincire kaydolmuyor, bitiş kartı eksik görünüyor.
   - bulundu:: mot-bas-23
+  - kanit:: test 6/6 tests.test_mimari (yeni test_duz_mimari_backend_yapi_zincire_yazar: düz mimari/backend/yapi zincire yazar, bitiş kartı Eksik demez); tam takım 1161 testte 2 fail (test_bekci, test_kasa_temiz: K-0124 dosya adı) HEAD'de de var (yh kos onceki-test); ruff temiz, mypy temiz; dosya: motor/yolharitasi/zincir.py
 - [ ] **29** Sapma: ağaç adımı aynı başlıklı kardeş maddeler üretiyor; sorgu taraması 17 yinelenen, 5 soruyu onay turuna yığıyor (quest3_kask denemesi) [id:: mot-bas-29] ^mot-bas-29
   - not:: 19:43 kaybında kodu gitti; kod refs/yh-kurtarma/kayip-1943 içinde duruyor, taşı ya da yeniden yap (MOT-KOS-50)
   - efor:: sonnet-medium

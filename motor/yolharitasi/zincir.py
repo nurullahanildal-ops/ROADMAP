@@ -46,6 +46,15 @@ def adim_kodu(konu: str) -> str:
     return ESLEME.get(konu) or KONU_ADIM.get(konu, "")
 
 
+def duz_adim(eylem: str) -> bool:
+    """Hat komutu bayraksız (`yh yarim <eylem>`) olan adım: düz çalışınca da kaydolur (MOT-BAS-28: mimari, backend, yapı).
+    Yoksa skill'deki komut kayıt yazmaz, bitiş kartı bu adımları 'Eksik' sayar."""
+    from .yarim import SIRA
+
+    kod = ESLEME.get(eylem)
+    return any(k == kod and komut.strip() == f"yh yarim {eylem}" for k, komut, _ in SIRA)
+
+
 def _yol(ayar: Ayar) -> Path:
     return ayar.durum_dizini / DOSYA
 

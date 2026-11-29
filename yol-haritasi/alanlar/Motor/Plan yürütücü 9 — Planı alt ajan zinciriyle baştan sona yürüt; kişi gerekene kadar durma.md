@@ -34,13 +34,17 @@ kod: MOT-KOS
   - sade:: Koşu işçisi başka işleri silebilecek git komutlarını artık çalıştıramaz.
   - dosyalar:: motor/yolharitasi/koruma.py, motor/yolharitasi/kanca.py, hooks/hooks.json, kur_kullanici.py, tests/test_koruma.py, tests/test_baslatici.py, tests/test_eklenti.py, skills/yh/reference/kos.md, commands/yh-kos.md, commands/yh-gece.md, docs/TASARIM.md
   - kanit:: test 18/18 tests/test_koruma.py; tüm takımda yalnız S-0038'deki 4 önceden kırık test düşüyor (991 test); ruff temiz (kalip.py önceden); kanca canlı: bu oturumda git clean -f reddedildi; mypy çalışmadı (Uygulama Denetimi); dosya: motor/yolharitasi/koruma.py
-- [ ] **50c** Kalan stash@{0} (19:45) ve yedek ref'lerin akıbeti: MOT-BAS-28/29 kodu taşınınca temizlenir [id:: mot-kos-50c] ^mot-kos-50c
+- [?] **50c** Kalan stash@{0} (19:45) ve yedek ref'lerin akıbeti: MOT-BAS-28/29 kodu taşınınca temizlenir [id:: mot-kos-50c] ^mot-kos-50c
   - ust:: mot-kos-50
   - kabul:: kişi onayıyla stash ve refs/yh-kurtarma silinir ya da kalır
   - efor:: sonnet-medium
   - kisi:: karar
   - sade:: Kurtarma yedekleri iş bitince kişinin onayıyla temizlenir.
   - onay:: kişi 2026-11-28 panelden: onay
+  - soru:: stash@{0} (yarim.py, zincir.py, suzgec.py, sira.py kodu içeriyor) ve 4 yedek ref hâlâ duruyor; Başlangıç hattı 28 ve 29 açık, kod HEAD'e taşınmadı. Silinsin mi?
+  - secenek:: Kalsın: 28/29 bitene kadar dokunma
+  - secenek:: Sil: stash ve refs/yh-kurtarma kalkar, kod kaybolabilir
+  - oneri:: Kalsın: 28/29 bitene kadar dokunma
 - [x] **50d** Önceki iz: işçi maddeyi almadan motor ucuzca bakar (eski bitti olayı, commit mesajında kod, kodda kod adı); iz varsa paket önce doğrula der, yeniden yazdırmaz [id:: mot-kos-50d] ^mot-kos-50d
   - ust:: mot-kos-50
   - kabul:: izli maddede paket Önceki iz satırı ve doğrula-önce talimatı taşır, izsizde taşımaz; ek okuma yok, motor git ve olay günlüğünden bulur (test)
