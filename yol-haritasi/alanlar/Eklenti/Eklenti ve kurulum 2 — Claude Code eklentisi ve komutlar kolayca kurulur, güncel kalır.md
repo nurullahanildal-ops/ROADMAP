@@ -20,9 +20,10 @@ Amaç: Claude Code eklentisi ve komutlar kolayca kurulur, güncel kalır.
 - [ ] **6** Araç envanteri: proje, kullanıcı ve eklenti skill / komut / kanca / MCP / eklenti listesi, salt okuma (yh arac) [id:: ekl-kur-6] ^ekl-kur-6
   - kaynak:: [[F-0020 Araç denetimi projede gereksiz skill kanca MCP eklentiyi ölç]]
   - efor:: sonnet-medium
-  - [ ] **6a** Ölçüm: son 30 gün oturum kaydından kanca başına bayt, MCP sunucusu başına çağrı, skill çağrısı; token tahmini (test) [id:: ekl-kur-6a] ^ekl-kur-6a
+  - [x] **6a** Ölçüm: son 30 gün oturum kaydından kanca başına bayt, MCP sunucusu başına çağrı, skill çağrısı; token tahmini (test) [id:: ekl-kur-6a] ^ekl-kur-6a
     - kaynak:: [[F-0020 Araç denetimi projede gereksiz skill kanca MCP eklentiyi ölç]]
     - efor:: sonnet-medium
+    - kanit:: test 4/4 tests/test_olcum.py; ölçüm 471 oturum sayıldı; dosya: motor/yolharitasi/olcum.py
   - [ ] **6b** Uygunluk: amaç kararı ve proje yapısıyla eşleştirme; kullanılmayan ve uzak = kapat adayı, belirsiz = koru (test) [id:: ekl-kur-6b] ^ekl-kur-6b
     - kaynak:: [[F-0020 Araç denetimi projede gereksiz skill kanca MCP eklentiyi ölç]]
     - efor:: sonnet-medium
