@@ -12,3 +12,9 @@ efor: opus-high
   - sade:: Panelden gelen sorun isteği çözülür.
   - efor:: sonnet-medium
   - bulundu:: mot-bas-30a
+  - soru:: git-town hâlâ kurulu değil (winget listesi boş). Onay verdin ama kurulum yapılmadı; ajan kuramaz. Nasıl sürelim?
+  - secenek:: Şimdi elle kuruyorum: winget install git-town.git-town; bitince deney sürsün
+  - secenek:: git-town'ı bırak; dal işini yh düz git ile yapsın (K-0130 değişir)
+  - secenek:: Deneyi ertele; kurulum yapılana dek kos bu işi atlasın
+  - oneri:: Şimdi elle kuruyorum: winget install git-town.git-town; bitince deney sürsün
+  - karar:: K-0161

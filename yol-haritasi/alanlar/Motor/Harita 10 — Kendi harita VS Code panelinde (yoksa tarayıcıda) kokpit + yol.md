@@ -55,9 +55,10 @@ kod: MOT-HRT
   - kaynak:: kişi 2026-11-29
   - sade:: Harita koşu sırasında güncel kalır, istenince tek tıkla yenilenir
   - kanit:: test_harita_yenile 6/6 + test_kos geçti (113 test); tam takım 1076, 2 hata önceden var (K-0124 dosya adı gizlilik); ruff, mypy temiz; kök neden: koşu 12:59 commit, harita.json 12:50 kalmıştı
-- [ ] **40** İstek I-0006: hata MOT-HRT-24a için çözüm üret [id:: mot-hrt-40] ^mot-hrt-40
+- [x] **40** İstek I-0006: hata MOT-HRT-24a için çözüm üret [id:: mot-hrt-40] ^mot-hrt-40
   - oncelik:: P0
   - kaynak:: istek I-0006
   - sade:: Panelden gelen hata isteği çözülür.
   - efor:: sonnet-medium
   - bulundu:: mot-hrt-24a
+  - kanit:: test 6/6 tests.test_kanit_dosya (yeni test_kesmeli_karar_oneki: dosya: yol-haritasi/kararlar/K-0160 artık tanınır); ölçüm gerçek K-0160 kanıtı 3 biçimde 3 geçti; dosya: tests/test_kanit_dosya.py; tam takım 5 hata, önceki takım 9 hata + 42 error (onceki-test), yeni değil
