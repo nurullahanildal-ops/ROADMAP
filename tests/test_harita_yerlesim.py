@@ -74,10 +74,12 @@ class Yerlesim(unittest.TestCase):
     def test_metin_kacirilir(self) -> None:
         self.assertNotIn("<b>?", self.html())
 
-    def test_sayfada_sekme_yok(self) -> None:
+    def test_sayfada_tek_sekme_komutlar(self) -> None:
+        """Pano tek sayfa kalır; yalnız Pano / Komutlar sekmesi (MOT-HRT-27a) vardır, başka sekme yok."""
         s = (KOK / "harita" / "harita.html").read_text(encoding="utf-8")
-        self.assertNotIn("data-sekme", s)
-        self.assertNotIn('role="tab"', s)
+        k = (KOK / "harita" / "kokpit.js").read_text(encoding="utf-8")
+        self.assertIn('[["pano", "Pano"], ["komutlar", "Komutlar"]]', k)
+        self.assertEqual(k.count('role="tab"'), 1)
         self.assertIn("yerlesimHtml(v, suz, canliD)", s)
         self.assertIn(".pano{display:flex;flex-wrap:wrap", s)  # MOT-HRT-29b: paneller akışta, yüzde genişlik
         self.assertIn("@media(max-width:900px){.pano>.panel{width:100%!important}}", s)

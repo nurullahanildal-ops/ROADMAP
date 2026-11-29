@@ -93,6 +93,8 @@ details.hat>summary{list-style:none;display:flex;flex-wrap:wrap;gap:8px 12px;ali
 @media(max-width:900px){.alt-serit{grid-template-columns:1fr}.cb-adim{columns:1}}
 @media(max-width:600px){.kartlar{grid-template-columns:1fr}.kartlar .kutu.beklenen{grid-column:auto}}
 /* MOT-HRT-29: paneller (sürükle, boyutla, gizle) ve metro ağacı (ana dal > alt dal > madde > açıklama) */
+.sekmeler{display:flex;gap:6px;margin:0 0 10px}.sekme{cursor:pointer;border:1px solid var(--yh-kenar);border-radius:999px;padding:2px 14px;background:none;color:inherit}.sekme[aria-selected=true]{background:var(--yh-kart);font-weight:700}.sekmegovde[hidden],#panoSekme[hidden]{display:none}
+table.komutlar{border-collapse:collapse;width:100%}table.komutlar th,table.komutlar td{border-bottom:1px solid var(--yh-kenar);padding:4px 8px;text-align:left;vertical-align:top}.tarif ol{margin:0;padding-left:22px}.adim{padding:3px 6px;border-radius:6px}.adim.siradaki{outline:2px solid var(--yh-soru);font-weight:600}.kopyala{cursor:pointer}
 .pano{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start}
 .pano>.panel{flex:none;box-sizing:border-box;resize:both;overflow:hidden;display:flex;flex-direction:column;min-width:160px;min-height:80px;max-width:100%}
 .pano>.panel[hidden]{display:none}.pano>.panel.suruklenen{opacity:.45;outline:2px dashed var(--yh-soru)}
@@ -357,6 +359,22 @@ details.hat>summary{list-style:none;display:flex;flex-wrap:wrap;gap:8px 12px;ali
     var t = e.target, c = document.getElementById("cekmece");
     if (!t.classList) return;
     var menu = document.querySelector(".panelmenu");
+    var sek = t.closest ? t.closest(".sekme") : null;
+    if (sek) {
+      window.sekmeYap(sek.getAttribute("data-sekme"));
+      var kom = sek.getAttribute("data-sekme") === "komutlar";
+      document.getElementById("komutlar").hidden = !kom; document.getElementById("panoSekme").hidden = kom;
+      Array.prototype.forEach.call(document.querySelectorAll(".sekme"), function (b) { b.setAttribute("aria-selected", String(b === sek)); });
+      return;
+    }
+    var kop = t.closest ? t.closest(".kopyala") : null;
+    if (kop) {
+      var met = kop.getAttribute("data-metin") || "";
+      var tamam = function () { kop.textContent = "Kopyalandı"; setTimeout(function () { kop.textContent = "Kopyala"; }, 1500); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(met).then(tamam, function () { kop.textContent = "Kopyalanamadı"; });
+      else kop.textContent = "Kopyalanamadı";
+      return;
+    }
     if (t.closest && t.closest(".panelmenu-ac")) { if (menu) menu.hidden = !menu.hidden; return; }
     if (t.closest && t.closest(".panelmenu")) {
       if (t.classList.contains("duzen-sifirla")) { ds.duzen = {}; duzenUygula(); duzenKaydet(); }

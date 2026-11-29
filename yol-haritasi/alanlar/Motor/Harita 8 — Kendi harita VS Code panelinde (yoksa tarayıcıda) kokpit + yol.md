@@ -59,10 +59,11 @@ kod: MOT-HRT
   - kaynak:: [[F-0021 Komut haritası komutlar ne yapar ve hangi sırayla verilir]]
   - efor:: sonnet-medium
   - oncelik:: P2
-  - [ ] **27a** Panelde Komutlar sekmesi: komut, ne yapar, ne zaman; tarifler adım adım, sıradaki komut vurgulu, kopyala düğmesi (test) [id:: mot-hrt-27a] ^mot-hrt-27a
+  - [x] **27a** Panelde Komutlar sekmesi: komut, ne yapar, ne zaman; tarifler adım adım, sıradaki komut vurgulu, kopyala düğmesi (test) [id:: mot-hrt-27a] ^mot-hrt-27a
     - kaynak:: [[F-0021 Komut haritası komutlar ne yapar ve hangi sırayla verilir]]
     - efor:: sonnet-medium
     - oncelik:: P2
+    - kanit:: test 6/6 tests/test_komutlar_sekmesi.py + tests/test_harita_yerlesim.py 7/7; ruff temiz; mypy temiz; dosya: motor/yolharitasi/komutlar.py, harita/kokpit.js, harita/harita.html; tam takım 1283 testte 2 önceden var olan hata (test_bekci, test_kasa_temiz: K-0124 dosya adında Varez)
   - [ ] **27b** Komut sadeleşmesi: yh-kos gece ve yh-yapilanlar tum; eski adlar takma ad, kurulu kopyalar güncel (test) [id:: mot-hrt-27b] ^mot-hrt-27b
     - kaynak:: [[F-0021 Komut haritası komutlar ne yapar ve hangi sırayla verilir]]
     - efor:: sonnet-medium

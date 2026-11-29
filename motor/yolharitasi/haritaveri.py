@@ -17,7 +17,7 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
-from . import beyin, cizim, git, kalip, olay, toplama
+from . import beyin, cizim, git, kalip, komutlar, olay, toplama
 from .ayar import Ayar
 from .bicim import BITMIS, Madde
 from .bilgi import kararlar as bilgi_kararlar
@@ -346,6 +346,7 @@ def sorunlar(ayar: Ayar, h: Harita, olaylar: list[dict[str, Any]]) -> dict[str, 
         "reddedilen": reddedilen,
         "reddedilen_sayi": len(red),
         "tekrarlar": kalip.tekrarlar(olaylar),
+        "ozet": beyin.sorun_ozeti(h, olaylar),
     }
 
 
@@ -439,20 +440,14 @@ def kosu_dugmeleri(ayar: Ayar, c: dict[str, Any], canli: bool) -> list[dict[str,
         bn = f"Çakışma var ({len(bd.cakisma)} dosya): birleştirilemez, önce çöz."
     else:
         bn = ""
-    rc, uzaklar = g("remote")
-    uzak = uzaklar.split()[0] if rc == 0 and uzaklar.split() else ""
+    from . import push
+
+    uzak = push.uzak_sec(ayar)
     if canli:
         pn = kos_n
-    elif not uzak:
-        pn = "Uzak depo yok: önce Özel depo aç."
-    elif birlestir.birlesmemis(ayar):
-        pn = "Gece dalı ana dala birleşmedi: önce Ana dala birleştir."
-    else:
-        pn = ""
-        ana = birlestir.ana_dal(ayar)
-        rc2, onde = g("rev-list", "--count", f"{uzak}/{ana}..{ana}") if ana else (1, "")
-        if rc2 == 0 and onde == "0":
-            pn = "Gönderilecek commit yok."
+    else:  # MOT-HRT-33d: aynı kapı `yh push` ile; neden tek yerde
+        pd = push.sina(ayar)
+        pn = pd.neden[:1].upper() + pd.neden[1:] + ("" if not pd.neden or pd.neden.endswith(".") else ".")
     depo = kos_n or (f"Uzak depo zaten var ({uzak})." if uzak else "")
     return [d("commit", "Commit et", commit), d("birlestir", "Ana dala birleştir", kos_n or bn), d("push", "Push et", pn),
             d("depo", "Özel depo aç", depo)]
@@ -833,6 +828,7 @@ def _veri(ayar: Ayar, h: Harita, otomatik: bool) -> dict[str, Any]:
         "kararlar": kar,
         "zaman": zaman,
         "ayrinti": ayrinti(ayar, h, kar, sor["dersler"]),
+        "komutlar": komutlar.komutlar(bool(h.maddeler), int(p["kisiden"].get("sayi") or 0), bool(p["surucu"].get("canli"))),
     }
 
 

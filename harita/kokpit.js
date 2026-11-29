@@ -447,7 +447,7 @@ function kokpitHtml(veri) {
   return '<div class="kokpit">' + basla(v) + [kaldik(p, v), sirada(p), beklenen(p, v), sorunlar(v), toplamaPanel(v), kosuSonu(p), hatalar(v), bitis(p)].join("") + "</div>";
 }
 
-// Yerleşim (MOT-HRT-16a): tek sayfa; üst şerit, son bakış bandı, altı kart tek satır, ortada metro + sağ ayrıntı, alt şerit (sekme yok).
+// Yerleşim (MOT-HRT-16a; MOT-HRT-27a: Pano / Komutlar sekmesi): tek sayfa; üst şerit, son bakış bandı, altı kart tek satır, ortada metro + sağ ayrıntı, alt şerit (sekme yok).
 // BEYİN düğmesi (MOT-HRT-22b): ek kasa ayarlıysa görünür; panel iletisinden {beyin:true} gelince açılır.
 var BEYIN_VAR = false;
 function beyinVarYap(x) { BEYIN_VAR = !!x; }
@@ -558,6 +558,29 @@ function panelMenuHtml() {
     }).join("") + '<button type="button" class="duzen-sifirla">Düzeni sıfırla</button></div></span>';
 }
 
+// Komutlar sekmesi (MOT-HRT-27a): komut, ne yapar, ne zaman; tarifler adım adım, sıradaki adım vurgulu, kopyala düğmesi.
+var SEKME = "pano";
+function sekmeYap(ad) { SEKME = ad === "komutlar" ? "komutlar" : "pano"; }
+function kopyaDugme(metin) {
+  return '<button type="button" class="kopyala" data-metin="' + esc(metin) + '" title="Komutu panoya kopyala">Kopyala</button>';
+}
+function komutlarHtml(veri) {
+  var k = (veri && veri.komutlar) || {}, liste = k.liste || [], tarifler = k.tarifler || [];
+  var tablo = '<table class="komutlar"><thead><tr><th>Komut</th><th>Ne yapar</th><th>Ne zaman</th><th></th></tr></thead><tbody>' +
+    liste.map(function (c) {
+      return "<tr><td><code>" + esc(c.ad) + "</code>" + (c.arguman ? ' <span class="sade">' + esc(c.arguman) + "</span>" : "") + "</td><td>" +
+        esc(c.ne) + "</td><td>" + esc(c.zaman) + "</td><td>" + kopyaDugme(c.ad) + "</td></tr>";
+    }).join("") + "</tbody></table>";
+  var tarif = tarifler.map(function (t) {
+    return '<section class="kutu tarif"><h3>' + esc(t.ad) + "</h3><ol>" + (t.adimlar || []).map(function (a, i) {
+      var sira = i === t.siradaki;
+      return '<li class="adim' + (sira ? " siradaki" : "") + '"' + (sira ? ' aria-current="step"' : "") + "><code>" + esc(a.komut) + "</code> " +
+        esc(a.ne) + (sira ? ' <span class="burada">sıradaki</span>' : "") + " " + kopyaDugme(a.komut) + "</li>";
+    }).join("") + "</ol></section>";
+  }).join("");
+  return '<div class="komutsekme"><section class="kutu"><h3>Komutlar</h3>' + tablo + "</section><h3>Tarifler</h3>" + tarif + "</div>";
+}
+
 function yerlesimHtml(veri, z, canli) {
   var v = veri || {}, p = v.pano || {};
   var simdi = Date.now() / 1000;
@@ -569,8 +592,13 @@ function yerlesimHtml(veri, z, canli) {
     ["yol", '<section class="kutu"><h3>Yol haritası</h3><div class="kgovde metro-kolon" id="yol"></div></section>'],
     ["ayrinti", '<section class="kutu"><h3>Ayrıntı</h3><div class="kgovde ayrinti" id="ayrinti"><p class="sade">Bir maddeye tıkla: ayrıntısı burada açılır.</p></div></section>']
   ]).concat(altSerit(v));
-  return ustSerit(v, z) + '<div id="sonbak"></div>' + basla(v) + '<div class="pano" id="pano">' +
-    paneller.map(function (x) { return panelYap(x[0], x[1]); }).join("") + "</div>";
+  var sk = SEKME === "komutlar";
+  var sekmeler = '<nav class="sekmeler" role="tablist">' + [["pano", "Pano"], ["komutlar", "Komutlar"]].map(function (x) {
+    return '<button type="button" role="tab" class="sekme" data-sekme="' + x[0] + '" aria-selected="' + (SEKME === x[0]) + '">' + x[1] + "</button>";
+  }).join("") + "</nav>";
+  return ustSerit(v, z) + sekmeler + '<div id="komutlar" class="sekmegovde"' + (sk ? "" : " hidden") + ">" + komutlarHtml(v) + "</div>" +
+    '<div id="panoSekme"' + (sk ? " hidden" : "") + '><div id="sonbak"></div>' + basla(v) + '<div class="pano" id="pano">' +
+    paneller.map(function (x) { return panelYap(x[0], x[1]); }).join("") + "</div></div>";
 }
 
 // Yol (MOT-HRT-2b): alan başına bir dal şeridi; ilerleme, Buradasın, biten dallar katlı.
@@ -986,7 +1014,7 @@ if (typeof document !== "undefined" && document.addEventListener) {
   });
 }
 
-if (typeof module !== "undefined") module.exports = { buradaKod: buradaKod, PANELLER: PANELLER, panelGenislik: panelGenislik, metroAgacHtml: metroAgacHtml, maddeAciklamaHtml: maddeAciklamaHtml, canliBantHtml: canliBantHtml, soruTemiz: soruTemiz, cevaplananHtml: cevaplananHtml, beyinVarYap: beyinVarYap, ustSerit: ustSerit, mdCiz: mdCiz, bagSlug: bagSlug, bolumeKay: bolumeKay, araSonucHtml: araSonucHtml, okuyucuHtml: okuyucuHtml, yerlesimHtml: yerlesimHtml, sonBakisHtml: sonBakisHtml, suzgecHtml: suzgecHtml, kokpitHtml: kokpitHtml, yolHtml: yolHtml, metroHtml: metroHtml, metroHatHtml: metroHatHtml, hatCekmeceHtml: hatCekmeceHtml, metroCekmeceHtml: metroCekmeceHtml, cekmeceHtml: cekmeceHtml, toplamaPanel: toplamaPanel, esc: esc };
+if (typeof module !== "undefined") module.exports = { komutlarHtml: komutlarHtml, sekmeYap: sekmeYap, yerlesimHtml: yerlesimHtml, buradaKod: buradaKod, PANELLER: PANELLER, panelGenislik: panelGenislik, metroAgacHtml: metroAgacHtml, maddeAciklamaHtml: maddeAciklamaHtml, canliBantHtml: canliBantHtml, soruTemiz: soruTemiz, cevaplananHtml: cevaplananHtml, beyinVarYap: beyinVarYap, ustSerit: ustSerit, mdCiz: mdCiz, bagSlug: bagSlug, bolumeKay: bolumeKay, araSonucHtml: araSonucHtml, okuyucuHtml: okuyucuHtml, yerlesimHtml: yerlesimHtml, sonBakisHtml: sonBakisHtml, suzgecHtml: suzgecHtml, kokpitHtml: kokpitHtml, yolHtml: yolHtml, metroHtml: metroHtml, metroHatHtml: metroHatHtml, hatCekmeceHtml: hatCekmeceHtml, metroCekmeceHtml: metroCekmeceHtml, cekmeceHtml: cekmeceHtml, toplamaPanel: toplamaPanel, esc: esc };
 if (typeof window !== "undefined") {
   window.araSonucHtml = araSonucHtml;
   window.canliBantHtml = canliBantHtml;
@@ -998,6 +1026,7 @@ if (typeof window !== "undefined") {
   window.beyinVarYap = beyinVarYap;
   window.kokpitHtml = kokpitHtml;
   window.yerlesimHtml = yerlesimHtml;
+  window.sekmeYap = sekmeYap;
   window.sonBakisHtml = sonBakisHtml;
   window.yolHtml = yolHtml;
   window.metroHtml = metroHtml;
