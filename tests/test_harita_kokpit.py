@@ -186,6 +186,21 @@ class KokpitTest(unittest.TestCase):
         h = calistir(json.loads(y.read_text(encoding="utf-8")))
         self.assertEqual(h.count('<section class="kutu'), 7)
 
+    def test_sorun_ozet_seridi(self) -> None:
+        """MOT-KOS-55: sorunlar.ozet varsa şerit çizilir; yoksa ya da toplam 0 ise çizilmez."""
+        o = {"toplam": 5, "acik": 2, "kapanan": 3, "tur": {"engel": 2, "hata": 3}, "sinif": {"X<": 1},
+             "kapanma_saat": 3.5, "en_uzun_acik_saat": 72, "yanlis_alarm": 1, "yanlis_alarm_yuzde": 33,
+             "dersli": 2, "dersli_yuzde": 67}
+        v = json.loads(json.dumps(VERI))
+        self.assertNotIn("ozet-serit", calistir(v))
+        v["sorunlar"]["ozet"] = o
+        h = calistir(v)
+        for parca in ("5 sorun · 2 açık · 3 kapalı", "engel 2, hata 3", "X&lt; 1", "ort. kapanma 3.5 sa",
+                      "en uzun açık 3.0 gün", "yanlış alarm 1 (%33)", "dersli kapanış 2 (%67)"):
+            self.assertIn(parca, h)
+        v["sorunlar"]["ozet"] = {"toplam": 0}
+        self.assertNotIn("ozet-serit", calistir(v))
+
 
 if __name__ == "__main__":
     unittest.main()

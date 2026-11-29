@@ -4125,3 +4125,16 @@
 {"zaman": "2026-11-29T21:23:50+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261129-212350", "sha": "980b55d73a", "neden": "MOT-KOS-41e öncesi"}
 {"zaman": "2026-11-29T21:41:37+03:00", "olay": "bitti", "id": "mot-kos-41e", "kanit": "test 8/8 tests/test_ikinci_dugme.py; ruff + mypy temiz; dosya: motor/yolharitasi/ikinci.py, eklenti/yh-harita/extension.js, harita/kokpit.js, harita/harita.html", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
 {"zaman": "2026-11-29T21:41:44+03:00", "olay": "kos_kaydet", "id": "mot-kos-41e", "sonuc": "tamam", "ozet": "Tam test paketinde 4 hata görünüyor: `test_bekci`, `test_harita_webview` (2 test) ve `test_kasa_temiz`. `yh kos onceki-test` ile HEAD'de de aynı hataların olduğ", "arac": 42, "token": 2304864}
+{"zaman": "2026-11-29T21:41:45+03:00", "olay": "kos_commit", "id": "mot-kos-41e", "sha": "517e568", "dosya": 17, "onek": "yh kos"}
+{"zaman": "2026-11-29T21:41:45+03:00", "olay": "kos_sur_tur", "id": "mot-kos-41e", "sonuc": "TAMAM"}
+{"zaman": "2026-11-29T21:41:46+03:00", "olay": "kos_sur_bitti", "neden": "motor kodu değişti: sürücü yeni süreçte yeniden başlıyor"}
+{"zaman": "2026-11-29T21:41:46+03:00", "olay": "kos_devret", "pid": 38236, "azami": 80, "kip": "kos"}
+{"zaman": "2026-11-29T21:41:46+03:00", "olay": "kos_sur_basla", "kip": "kos"}
+{"zaman": "2026-11-29T21:41:46+03:00", "olay": "basla", "id": "mot-kos-55", "zorla": null, "oturum": null}
+{"zaman": "2026-11-29T21:41:47+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261129-214147", "sha": "5f010d2324", "neden": "MOT-KOS-55 öncesi"}
+{"zaman": "2026-11-29T21:44:25+03:00", "olay": "bitti", "id": "mot-kos-55", "kanit": "test 13/13 tests.test_harita_kokpit (yeni test_sorun_ozet_seridi); dosya: harita/kokpit.js; dosya: tests/test_harita_kokpit.py", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-29T21:47:49+03:00", "olay": "istek_ekle", "id": "I-0004", "tur": "sorun", "hedef": "S-0040"}
+{"zaman": "2026-11-29T21:47:53+03:00", "olay": "istek_ekle", "id": "I-0005", "tur": "sorun", "hedef": "S-0042"}
+{"zaman": "2026-11-29T21:47:55+03:00", "olay": "istek_ekle", "id": "I-0006", "tur": "hata", "hedef": "MOT-HRT-24a"}
+{"zaman": "2026-11-29T21:47:57+03:00", "olay": "istek_ekle", "id": "I-0007", "tur": "hata", "hedef": "MOT-KOS-56"}
+{"zaman": "2026-11-29T21:51:31+03:00", "olay": "kos_kaydet", "id": "mot-kos-55", "sonuc": "tamam", "ozet": "Bu hatalar önceden vardı. `yh kos onceki-test` ile kayda geçirmedim. Webview hatası için yeni iş açmadım, istersen açarım.", "arac": 18, "token": 142318}

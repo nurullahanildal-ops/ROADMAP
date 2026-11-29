@@ -254,10 +254,23 @@ function canliBantHtml(c, su, simdi, v) {
     ' <span class="sade">· başlatmak için <code>/yh-kos</code></span>' + YENILE + "</div></section>";
 }
 
+// Sorun özet şeridi (MOT-KOS-55): veri sorunlar.ozet; `yh sorunlar --ozet` ile aynı sayılar. Kayıt yoksa şerit yok.
+function ozetSeridi(o) {
+  if (!o || !o.toplam) return "";
+  var yz = function (x) { return x == null ? "-" : "%" + x; };
+  var sa = function (x) { return x == null ? "-" : (x < 48 ? x + " sa" : (x / 24).toFixed(1) + " gün"); };
+  var dag = function (d) { var a = Object.keys(d || {}).map(function (k) { return esc(k) + " " + d[k]; }); return a.length ? a.join(", ") : "-"; };
+  return '<div class="sade ozet-serit">' + o.toplam + " sorun · " + o.acik + " açık · " + o.kapanan + " kapalı" +
+    " · tür: " + dag(o.tur) + " · sınıf: " + dag(o.sinif) +
+    " · ort. kapanma " + sa(o.kapanma_saat) + " · en uzun açık " + sa(o.en_uzun_acik_saat) +
+    " · yanlış alarm " + o.yanlis_alarm + " (" + yz(o.yanlis_alarm_yuzde) + ")" +
+    " · dersli kapanış " + o.dersli + " (" + yz(o.dersli_yuzde) + ")</div>";
+}
+
 function sorunlar(v) {
   var s = v.sorunlar || {}, acik = s.acik || [];
   var o = acik.map(function (x) { return ac("sorun", x.id, "<b>" + esc(x.id) + "</b>") + " " + esc(String(x.baslik || "").length > 70 ? String(x.baslik).slice(0, 69) + "…" : x.baslik) + istekSatiri(v, "sorun", x.id); });
-  var g = o.length ? liste(o) : "<p>Açık sorun yok.</p>";
+  var g = ozetSeridi(s.ozet) + (o.length ? liste(o) : "<p>Açık sorun yok.</p>");
   if ((s.engellenen || []).length) g += "<p>Engellenen: " + s.engellenen.map(esc).join(", ") + "</p>";
   return kutu("sorunlar", "Sorunlar (" + acik.length + ")", g);
 }

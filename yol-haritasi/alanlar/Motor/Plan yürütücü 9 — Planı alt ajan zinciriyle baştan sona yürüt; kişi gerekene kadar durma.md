@@ -19,7 +19,7 @@ kod: MOT-KOS
   - dosyalar:: motor/yolharitasi/beyin.py, motor/yolharitasi/cli.py, motor/yolharitasi/haritaveri.py
   - sade:: Sorun mekanizmasının iyileştiği sayıyla görünsün.
   - kanit:: test 3/3 tests/test_haritaveri_sorun.py (SorunOzetiTesti); tam takım 1160 testte 2 hata (test_bekci, test_kasa_temiz, K-0124, önceden var); ruff temiz, mypy 81 dosya temiz; yh sorunlar --ozet çalıştı; veri sorunlar.ozet panel verisinde; şerit çizimi kokpit.js ister (madde dışı), ek madde açıldı; dosya: motor/yolharitasi/beyin.py; dosya: motor/yolharitasi/cli.py; dosya: motor/yolharitasi/haritaveri.py
-  - bulunan:: 0/1
+  - bulunan:: 1/1
 - [x] **50a** Kurtarma: kayıp 22:24 hâli ve 22:25 sonrası üç yollu birleştirildi, yedek ref'ler, tek commit [id:: mot-kos-50a] [dependsOn:: mot-kos-51] ^mot-kos-50a
   - ust:: mot-kos-50
   - kabul:: Durdur kodu, MOT-KOS-40…45, F-0022/23/24 maddeleri ve olaylar geri; yh dogrula 0 hata; commit

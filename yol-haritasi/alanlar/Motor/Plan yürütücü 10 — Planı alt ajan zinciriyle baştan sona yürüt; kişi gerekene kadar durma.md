@@ -14,11 +14,12 @@ kod: MOT-KOS
   - efor:: sonnet-medium
   - sade:: Yazar adı karar dosyasının adına geçince iki koruma testi kırılıyor.
   - bulundu:: yay-her-1n-3
-- [ ] **55** Panel: sorun özet şeridini çiz (veri sorunlar.ozet hazır; harita/kokpit.js) [id:: mot-kos-55] ^mot-kos-55
+- [x] **55** Panel: sorun özet şeridini çiz (veri sorunlar.ozet hazır; harita/kokpit.js) [id:: mot-kos-55] ^mot-kos-55
   - efor:: sonnet-medium
   - sade:: Sorun sağlığı sayıları panelde şerit olarak görünsün.
   - bulundu:: mot-kos-47
   - oncelik:: P2
+  - kanit:: test 13/13 tests.test_harita_kokpit (yeni test_sorun_ozet_seridi); dosya: harita/kokpit.js; dosya: tests/test_harita_kokpit.py
 - [x] **56** Token ölçümü: büyük yarım projede 'nerede kaldık / sıradaki iş' motorlu ve motorsuz; okunan token karşılaştırılır, sonuç K-0071'e yazılır; o güne dek K-0071 doğrulanmamış [id:: mot-kos-56] ^mot-kos-56
   - kabul:: iki ölçüm sayısı ve fark karar notunda
   - efor:: sonnet-medium

@@ -117,6 +117,12 @@ def evre_degeri(h: Harita, m: Madde) -> str:
 EVRE_SIRASI = {"temel": 0, "cekirdek": 1, "ana": 1, "yuzey": 2, "son": 3}
 
 
+def son_evre_sonda(h: Harita, m: Madde) -> int:
+    """Son evre (yayın gibi) maddesi onaylı ya da kişi cevaplı olsa da sıranın en sonunda durur: 1, öteki 0. Kişi cevabı,
+    öncelik ve kritik yol bunun ardından gelir (kişi isteği 2026-11-29: yayın harita bitince)."""
+    return 1 if evre_degeri(h, m) == "son" else 0
+
+
 def evre_sirasi(h: Harita, m: Madde) -> int:
     """Evre sırası: temel 0, çekirdek (evresiz de) 1, yüzey 2, son 3."""
     return EVRE_SIRASI.get(evre_degeri(h, m), 1)
@@ -365,6 +371,7 @@ def sirala(h: Harita, otomatik: bool = False) -> list[Madde]:
         p = m.deger("oncelik")
         ust = 0 if p == "P0" else 1 if p == "P1" else 2
         return (
+            son_evre_sonda(h, m),
             once.get(m.id, 2),
             ust,
             evre_sirasi(h, m),
@@ -404,6 +411,7 @@ def tam_sira(h: Harita) -> dict[str, int]:
         p = m.deger("oncelik")
         ust = 0 if m.kutu == "/" else 1 if p == "P0" else 2 if p == "P1" else 3
         return (
+            son_evre_sonda(h, m),
             once.get(m.id, 2),
             ust,
             evre_sirasi(h, m),
