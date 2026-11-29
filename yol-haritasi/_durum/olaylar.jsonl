@@ -4008,3 +4008,9 @@
 {"zaman": "2026-11-29T19:51:58+03:00", "olay": "bitti", "id": "mot-kos-50c", "kanit": "kişi: Hepsi kalsın (panelden, 2026-11-29, K-0159); stash@{0} ve 4 refs/yh-kurtarma ref'i duruyor", "tur": ["kişi"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
 {"zaman": "2026-11-29T19:51:58+03:00", "olay": "otomatik_bitti", "id": "mot-kos-50"}
 {"zaman": "2026-11-29T19:52:03+03:00", "olay": "kos_kaydet", "id": "mot-kos-50c", "sonuc": "tamam", "ozet": "durum: bitti · Kişi eski saklanan iş ve yedek kayıtların hepsinin kalmasını istedi; hiçbiri silinmedi, madde kapandı.", "arac": 4, "token": 96119}
+{"zaman": "2026-11-29T19:52:03+03:00", "olay": "kos_commit", "id": "mot-kos-50c", "sha": "d4fbef6", "dosya": 11, "onek": "yh kos"}
+{"zaman": "2026-11-29T19:52:03+03:00", "olay": "kos_sur_tur", "id": "mot-kos-50c", "sonuc": "TAMAM"}
+{"zaman": "2026-11-29T19:52:05+03:00", "olay": "basla", "id": "mot-bas-47", "zorla": null, "oturum": null}
+{"zaman": "2026-11-29T19:52:05+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261129-195205", "sha": "30578e72fd", "neden": "MOT-BAS-47 öncesi"}
+{"zaman": "2026-11-29T19:52:31+03:00", "olay": "bitti", "id": "mot-bas-47", "kanit": "test: tests/test_yarim_kurulum_dugumu.py 4/4 geçti (taban --tur --uygula --dugum'suz, kurulum tek kök düğüm)", "tur": ["test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-29T19:52:36+03:00", "olay": "kos_kaydet", "id": "mot-bas-47", "sonuc": "tamam", "ozet": "durum: bitti · Kurulumdan sonra adımlar düğüm numarası sormadan çalışıyor; kurulum ilk adımı kendisi açıyor, bunu yeni bir deneme gösteriyor.", "arac": 9, "token": 265854}
