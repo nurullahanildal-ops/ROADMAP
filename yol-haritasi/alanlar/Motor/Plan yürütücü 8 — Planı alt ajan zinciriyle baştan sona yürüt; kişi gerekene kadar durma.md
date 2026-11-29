@@ -99,11 +99,12 @@ kod: MOT-KOS
     - sade:: Panelde her satır Türkçe; tıklayınca ilgili iş açılır.
     - efor:: sonnet-medium
     - kanit:: test 1067/1067 geçti; ruff temiz; dosya: motor/yolharitasi/haritaveri.py, harita/kokpit.js, harita/harita.html
-  - [ ] **49b** Testler: rapor bölümleri, durum çıktısı, panel aynı satırları gösterir [id:: mot-kos-49b] [dependsOn:: mot-kos-48a, mot-kos-48b, mot-kos-48c] ^mot-kos-49b
+  - [!] **49b** Testler: rapor bölümleri, durum çıktısı, panel aynı satırları gösterir [id:: mot-kos-49b] [dependsOn:: mot-kos-48a, mot-kos-48b, mot-kos-48c] ^mot-kos-49b
     - kaynak:: [[F-0025 Koşu sonu hatırlatma commit'lenmemiş değişiklik ve yolda çıkanlar]]
     - sade:: Rapor, sohbet ve panelin aynı şeyi gösterdiği testle denetlenir.
     - efor:: sonnet-medium
     - bulunan:: 1/1
+    - sorun:: S-0040
 - [ ] **50** Kayıp: 22:25'te çalışma ağacı 19:45 stash hâline döndü; 19:45–22:25 commit'lenmemiş iş (Durdur düğmesi kodu, MOT-KOS-41…45, F-0022/23/24 maddeleri, olaylar) silindi; kurtarma ve önleme [id:: mot-kos-50] ^mot-kos-50
   - kabul:: kişi kurtarma yolunu seçer (oturum dökümü / dosya yedeği / yeniden yap); kaybolan maddeler ve kod geri gelir ya da bilerek bırakılır; işçinin geri yükleme yolu başka işin değişikliğine dokunamaz (test)
   - boyut:: L

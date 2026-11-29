@@ -71,10 +71,11 @@ efor: opus-high
   - kaynak:: [[F-0027 Dağınık projeyi kayıpsız toplama dal, dağılmış kod, ölü kod]]
   - sade:: Kokpitte toplama paneli ve tasarım belgesinde yeni bölüm olur.
   - efor:: sonnet-low
-  - [ ] **35a** Kokpit toplama paneli: envanter sayıları, öneriler, onay düğmeleri [id:: mot-bas-35a] ^mot-bas-35a
+  - [x] **35a** Kokpit toplama paneli: envanter sayıları, öneriler, onay düğmeleri [id:: mot-bas-35a] ^mot-bas-35a
     - kaynak:: [[F-0027 Dağınık projeyi kayıpsız toplama dal, dağılmış kod, ölü kod]]
     - sade:: Kokpitte neyin dağınık olduğu ve öneriler görünür, oradan onaylanır.
     - efor:: opus-high
+    - kanit:: test 7/7 tests/test_toplama_panel.py · tam takım 1091 test, 2 kırık; ikisi de HEAD'de kırık (yh kos onceki-test, ad taraması K-0124) · ruff temiz · mypy temiz · dosya: motor/yolharitasi/toplama.py
   - [ ] **35b** Tasarım belgesine Toplama bölümü ve başvuru notu [id:: mot-bas-35b] ^mot-bas-35b
     - kaynak:: [[F-0027 Dağınık projeyi kayıpsız toplama dal, dağılmış kod, ölü kod]]
     - sade:: Toplamanın nasıl çalıştığı belgeye yazılır.
