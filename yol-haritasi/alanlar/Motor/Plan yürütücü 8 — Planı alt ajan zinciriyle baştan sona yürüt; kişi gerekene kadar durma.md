@@ -30,9 +30,10 @@ kod: MOT-KOS
     - kaynak:: [[F-0022 İkinci ajan canlı koşu sürerken kişinin verdiği iş]]
     - efor:: sonnet-medium
     - kanit:: test 12/12 tests.test_ikinci_dugme (BaslatTesti 4 yeni: temiz başlar, red 1, onaysız UYARI 2 başlatmaz, --onay ile [/]); tam takım 1321: 4 hata önceden var (yh kos onceki-test HEAD'de de: bekci, webview x2, kasa_temiz), test_2000_madde tek başına OK; ruff temiz, mypy 97 dosya temiz; dosya: motor/yolharitasi/ikinci.py
-  - [ ] **41b** Kos kancası: /yh-ikinci istemi ve ikinci işin sahibi oturumun istemleri dur isteği yazmaz (test) [id:: mot-kos-41b] ^mot-kos-41b
+  - [x] **41b** Kos kancası: /yh-ikinci istemi ve ikinci işin sahibi oturumun istemleri dur isteği yazmaz (test) [id:: mot-kos-41b] ^mot-kos-41b
     - kaynak:: [[F-0022 İkinci ajan canlı koşu sürerken kişinin verdiği iş]]
     - efor:: sonnet-medium
+    - kanit:: test 11/11 tests.test_kanca (2 yeni: /yh-ikinci istemi ve [/] sahibi oturum dur isteği yazmaz); dosya: motor/yolharitasi/kanca.py; tam paket 1323 test, 5 kanca dışı eski hata (K-0124 dosya adı, webview, süre ölçümü); ruff, mypy temiz
   - [ ] **41c** Canlı koşu sürerken ikinci sohbette ID'siz basla / sonraki reddi; sürücü sec ikinci işi ve çakışanı geçer (test) [id:: mot-kos-41c] ^mot-kos-41c
     - kaynak:: [[F-0022 İkinci ajan canlı koşu sürerken kişinin verdiği iş]]
     - efor:: sonnet-medium

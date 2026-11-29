@@ -455,9 +455,27 @@ def kapanis(girdi: dict[str, Any]) -> dict[str, Any] | None:
     return None
 
 
+def _ikinci_istem(ayar: Any, girdi: dict[str, Any]) -> bool:
+    """MOT-KOS-41b: ikinci ajan istemi koşuyu durdurmaz: `/yh-ikinci …` istemi ya da `[/]` işi olan oturumun (ikinci
+    işin sahibi; sürücünün maddeleri oturumsuz başlar) istemleri. Okunamazsa False (eski davranış: dur)."""
+    if str(girdi.get("prompt") or "").lstrip().startswith("/yh-ikinci"):
+        return True
+    sid = str(girdi.get("session_id") or os.environ.get("CLAUDE_CODE_SESSION_ID", ""))
+    if not sid:
+        return False
+    from . import sahiplik
+    from .harita import Harita
+
+    try:
+        return sahiplik.benim(ayar, Harita.yukle(ayar), sid) is not None
+    except Exception:
+        return False
+
+
 def _istek_kos(girdi: dict[str, Any]) -> dict[str, Any] | None:
     """UserPromptSubmit (MOT-KOS-36c): kos kipinde canlı sürücü varken kişi yazarsa dur isteği yazılır (eldeki madde biter,
-    koşu durur). Sürücünün kendi alt oturumu (`YH_KOS_SURUCU`), gece kipi, ölü / bayat sürücü ve boş istem dokunmaz."""
+    koşu durur). Sürücünün kendi alt oturumu (`YH_KOS_SURUCU`), gece kipi, ölü / bayat sürücü, boş istem ve ikinci
+    ajan istemi (MOT-KOS-41b) dokunmaz."""
     from . import kos
 
     if os.environ.get("YH_KOS_SURUCU") or not str(girdi.get("prompt") or "").strip():
@@ -476,6 +494,8 @@ def _istek_kos(girdi: dict[str, Any]) -> dict[str, Any] | None:
                 return {"systemMessage": f"yh: {ozet}", "hookSpecificOutput": {
                     "hookEventName": "UserPromptSubmit",
                     "additionalContext": f"[yh] Yanıtına şu özetle başla (tek satır, düz Türkçe): {ozet}"}}
+        return None
+    if _ikinci_istem(ayar, girdi):
         return None
     kos.dur_iste(ayar)
     return {"hookSpecificOutput": {

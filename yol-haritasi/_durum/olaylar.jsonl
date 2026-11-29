@@ -4226,3 +4226,12 @@
 {"zaman": "2026-11-29T23:15:44+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261129-231544", "sha": "8971985e7e", "neden": "MOT-KOS-41a öncesi"}
 {"zaman": "2026-11-29T23:34:54+03:00", "olay": "bitti", "id": "mot-kos-41a", "kanit": "test 12/12 tests.test_ikinci_dugme (BaslatTesti 4 yeni: temiz başlar, red 1, onaysız UYARI 2 başlatmaz, --onay ile [/]); tam takım 1321: 4 hata önceden var (yh kos onceki-test HEAD'de de: bekci, webview x2, kasa_temiz), test_2000_madde tek başına OK; ruff temiz, mypy 97 dosya temiz; dosya: motor/yolharitasi/ikinci.py", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
 {"zaman": "2026-11-29T23:35:01+03:00", "olay": "kos_kaydet", "id": "mot-kos-41a", "sonuc": "tamam", "ozet": "Kendi yeni testlerim geçiyor. Tam test takımında 5 test hata verdi. 4'ü değişiklikten önceki hâlde de hata veriyor, diğeri tek başına çalıştırınca geçti.", "arac": 23, "token": 833053}
+{"zaman": "2026-11-29T23:35:01+03:00", "olay": "kos_commit", "id": "mot-kos-41a", "sha": "a76a921", "dosya": 11, "onek": "yh kos"}
+{"zaman": "2026-11-29T23:35:01+03:00", "olay": "kos_sur_tur", "id": "mot-kos-41a", "sonuc": "TAMAM"}
+{"zaman": "2026-11-29T23:35:03+03:00", "olay": "kos_sur_bitti", "neden": "motor kodu değişti: sürücü yeni süreçte yeniden başlıyor"}
+{"zaman": "2026-11-29T23:35:03+03:00", "olay": "kos_devret", "pid": 25164, "azami": 94, "kip": "kos"}
+{"zaman": "2026-11-29T23:35:03+03:00", "olay": "kos_sur_basla", "kip": "kos"}
+{"zaman": "2026-11-29T23:35:05+03:00", "olay": "basla", "id": "mot-kos-41b", "zorla": null, "oturum": null, "cakisma_onayli": null}
+{"zaman": "2026-11-29T23:35:05+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261129-233505", "sha": "6f67702479", "neden": "MOT-KOS-41b öncesi"}
+{"zaman": "2026-11-29T23:54:44+03:00", "olay": "bitti", "id": "mot-kos-41b", "kanit": "test 11/11 tests.test_kanca (2 yeni: /yh-ikinci istemi ve [/] sahibi oturum dur isteği yazmaz); dosya: motor/yolharitasi/kanca.py; tam paket 1323 test, 5 kanca dışı eski hata (K-0124 dosya adı, webview, süre ölçümü); ruff, mypy temiz", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-29T23:54:53+03:00", "olay": "kos_kaydet", "id": "mot-kos-41b", "sonuc": "tamam", "ozet": "Kanca testleri 11/11 geçti. Ruff ve mypy temiz. Tam test paketinde 5 hata var ama hiçbiri bu değişiklikten değil. Biri, `K-0124` karar dosyasının adında yazar a", "arac": 18, "token": 578481}
