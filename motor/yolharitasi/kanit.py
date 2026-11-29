@@ -16,7 +16,8 @@ TEST_ORAN_RE = re.compile(r"(?i)\btest\w*\b\D{0,15}?(\d+)\s*/\s*(\d+)|(\d+)\s*/\
 TEST_SAYI_RE = re.compile(r"(?i)\b(\d+)\s+test\w*\b.{0,20}?\b(geçti|gecti|ok|passed|temiz)\b|ran (\d+) tests?.{0,40}?\bok\b")
 OLCUM_RE = re.compile(r"(?i)(ölçüm|olcum|ölçüldü)\D{0,30}\d")
 KISI_RE = re.compile(r"(?i)^\s*(kişi|kisi)\s*[:(]")
-DOSYA_RE = re.compile(r"(?i)\bdosya:\s*(\S+)")
+DOSYA_RE = re.compile(r"(?i)\bdosya:\s*(?:`([^`]+)`|\"([^\"]+)\"|(\S+))")
+DOSYA_SON_RE = re.compile(r"[;·\n]")
 FIKIR_RE = re.compile(r"(?i)\bfikir:\s*(F-\d+)")
 FIKIR_KANITLI = ("kanitli", "yerlesti")
 
@@ -40,6 +41,26 @@ def dis_depo(kok: Path, ad: str) -> Path | None:
     """`repo@sha` içindeki depo: bu deponun kardeş dizini (yalnız okunur). Yoksa ya da git deposu değilse None."""
     yol = kok.parent / ad
     return yol if (yol / ".git").exists() else None
+
+
+def dosya_bul(kok: Path, ilk: str, devam: str) -> Path | None:
+    """Tırnaksız `dosya:` yolu. Adda boşluk olabilir (karar notları): ilk sözcük yoksa sonraki sözcükler eklenerek en uzun
+    var olan yol aranır (`;` / `·` / satır sonuna dek). O da yoksa kimlik öneki kabul edilir: `kararlar/K-0071` klasörde
+    `K-0071 …` ya da `K-0071.…` diye başlayan tek dosyaya çözülür."""
+    sozcukler = [ilk, *DOSYA_SON_RE.split(devam, maxsplit=1)[0].split()]
+    for n in range(len(sozcukler), 0, -1):
+        aday = " ".join(sozcukler[:n])
+        for yol in (aday, aday.rstrip(";,.)")):
+            if yol and (kok / yol).exists():
+                return kok / yol
+    yol = ilk.rstrip(";,.)")
+    ust = (kok / yol).parent
+    ad = Path(yol).name
+    if ad and ust.is_dir():
+        uyan = [c for c in ust.iterdir() if c.name.startswith((f"{ad} ", f"{ad}."))]
+        if len(uyan) == 1:
+            return uyan[0]
+    return None
 
 
 def denetle(kanit: str, kok: Path, fikir_durumu: Callable[[str], str] | None = None) -> list[str]:
@@ -75,9 +96,12 @@ def denetle(kanit: str, kok: Path, fikir_durumu: Callable[[str], str] | None = N
     if OLCUM_RE.search(k):
         turler.append("ölçüm")
     for m in DOSYA_RE.finditer(k):
-        yol = m.group(1).rstrip(";,.)")
-        if not (kok / yol).exists():
-            raise YhHata(f"kanıt dosyası yok: {yol}")
+        if m.group(1) or m.group(2):
+            yol = (m.group(1) or m.group(2)).strip()
+            if not (kok / yol).exists():
+                raise YhHata(f"kanıt dosyası yok: {yol}")
+        elif dosya_bul(kok, m.group(3), k[m.end(3) :]) is None:
+            raise YhHata(f"kanıt dosyası yok: {m.group(3).rstrip(';,.)')}")
         turler.append("dosya")
     if fikir_durumu is not None:
         for m in FIKIR_RE.finditer(k):

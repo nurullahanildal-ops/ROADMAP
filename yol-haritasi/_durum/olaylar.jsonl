@@ -4161,3 +4161,13 @@
 {"zaman": "2026-11-29T22:05:30+03:00", "olay": "sorun_kapandi", "sorun": "S-0040", "id": "mot-kos-49b", "not_": "çözüm maddesi bitti: mot-kos-57", "ders": "C:\\Projeler\\yol-haritasi\\yol-haritasi\\hafiza\\Tekrar eden sorun yh kos deneme kapanmadı.md"}
 {"zaman": "2026-11-29T22:05:30+03:00", "olay": "istek_durum", "id": "I-0004", "durum": "çözüldü"}
 {"zaman": "2026-11-29T22:05:37+03:00", "olay": "kos_kaydet", "id": "mot-kos-57", "sonuc": "tamam", "ozet": "- Kapatırken uyarı çıktı: \"kos deneme kapanmadı\" sorunu 4 kez tekrarladı. Ders yazmak bunu önlemiyor; paket kuralına bir kural ya da bir kapı eklenmesi öneriliy", "arac": 16, "token": 545120}
+{"zaman": "2026-11-29T22:05:37+03:00", "olay": "kos_commit", "id": "mot-kos-57", "sha": "2f81413", "dosya": 24, "onek": "yh kos"}
+{"zaman": "2026-11-29T22:05:37+03:00", "olay": "kos_sur_tur", "id": "mot-kos-57", "sonuc": "TAMAM"}
+{"zaman": "2026-11-29T22:05:38+03:00", "olay": "kos_sur_bitti", "neden": "motor kodu değişti: sürücü yeni süreçte yeniden başlıyor"}
+{"zaman": "2026-11-29T22:05:38+03:00", "olay": "kos_devret", "pid": 29172, "azami": 78, "kip": "kos"}
+{"zaman": "2026-11-29T22:05:38+03:00", "olay": "kos_sur_basla", "kip": "kos"}
+{"zaman": "2026-11-29T22:05:39+03:00", "olay": "basla", "id": "mot-kos-58", "zorla": null, "oturum": null}
+{"zaman": "2026-11-29T22:05:40+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261129-220539", "sha": "2f6f2e201a", "neden": "MOT-KOS-58 öncesi"}
+{"zaman": "2026-11-29T22:19:54+03:00", "olay": "bitti", "id": "mot-kos-58", "kanit": "test 5/5 (tests.test_kanit_dosya); dosya: tests/test_kanit_dosya.py; kanıt denetimi boşluklu yol, tırnaklı yol ve kimlik öneki (kararlar/K-0071) kabul ediyor; MOT-KOS-56 kanıtı artık geçer; ruff temiz, mypy 97 dosya temiz; tam takımdaki kırmızılar ilgisiz (K-0124 dosya adı, webview, zamanlama)", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-29T22:19:54+03:00", "olay": "istek_durum", "id": "I-0007", "durum": "çözüldü"}
+{"zaman": "2026-11-29T22:20:01+03:00", "olay": "kos_kaydet", "id": "mot-kos-58", "sonuc": "tamam", "ozet": "durum: bitti · Kanıttaki dosya yolu artık boşluklu adlarda, tırnak içinde ya da yalnız karar numarasıyla yazılsa da bulunuyor. Ölçüm karar notunda zaten yazılıy", "arac": 14, "token": 373217}
