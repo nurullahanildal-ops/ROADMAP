@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: kisi
 tarih: 2026-11-29
 dugum: mot-kos-50c
+uygulandi: 2026-11-29
 ---
 # K-0159 MOT-BAS-28 ve 29 kodu commit'lendi (d9f92cc, abc9f17). Kalan stash@{0} (19:45) ile 4 yedek ref (refs/yh-kurtarma/kayip-1943, kayip-2224, oncesi, sonuc) silinsin mi?
 

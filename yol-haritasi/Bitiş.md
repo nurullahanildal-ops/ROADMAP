@@ -1,7 +1,7 @@
 # Bitiş
 
 Bugünden son kilometre taşına kalan alanlar. Olası ~1 gün (en iyi ~1 gün, kötü ~1 gün).
-Güven: orta (419 bitti kaydı, 14 gün). Varsayım: boyut S / M / L = 1 / 2 / 4 oturum.
+Güven: orta (420 bitti kaydı, 14 gün). Varsayım: boyut S / M / L = 1 / 2 / 4 oturum.
 
 **Kilometre taşları:**
 - ~~v0.1 Özel yetenek reposu~~: 28 / 28 madde · bitti (sıra 1, sıralı)
@@ -21,10 +21,9 @@ gantt
   Harita (9. parça) :a4, 2026-11-29, 1d
   Plan yürütücü (8. parça) :a5, 2026-11-29, 1d
   Başlangıç hattı (6. parça) :a6, after a5, 1d
-  Plan yürütücü (9. parça) :a7, 2026-11-29, 1d
-  Plan yürütücü (10. parça) :a8, 2026-11-29, 1d
-  Sorgu :a9, 2026-11-29, 1d
-  Eklenti ve kurulum (2. parça) :a10, 2026-11-29, 1d
-  Başlangıç hattı (7. parça) :a11, after a10, 1d
-  Başlangıç hattı (8. parça) :a12, after a10, 1d
+  Plan yürütücü (10. parça) :a7, 2026-11-29, 1d
+  Sorgu :a8, 2026-11-29, 1d
+  Eklenti ve kurulum (2. parça) :a9, 2026-11-29, 1d
+  Başlangıç hattı (7. parça) :a10, after a9, 1d
+  Başlangıç hattı (8. parça) :a11, after a9, 1d
 ```

@@ -3996,3 +3996,15 @@
 {"zaman": "2026-11-29T19:51:12+03:00", "olay": "bitti_reddi", "id": "mot-bas-46", "neden": "testler geçmemiş: 1252/1254"}
 {"zaman": "2026-11-29T19:51:27+03:00", "olay": "bitti", "id": "mot-bas-46", "kanit": "test 7/7 tests/test_yarim_hepsi.py (tek komut sırayla, takılınca adım+neden, kaldığı yerden, gerçek komutlarla taze projede sonuna kadar) · tam takımda 1254 testten 1252 geçti, 2 kırmızı önceden var (kos onceki-test HEAD'de de kırmızı: test_ad_yok, test_dosya_adinda_yok; K-0124 dosya adı) · ruff + mypy temiz · dosya: motor/yolharitasi/yarim_hepsi.py · deneme notu: dosya: docs/TASARIM.md (Tek komut paragrafı): gerçek yarım proje kopyasında 3 koşu + 2 cevapla 18 adımın hepsi, bulunan 2 açık düzeltildi", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
 {"zaman": "2026-11-29T19:51:35+03:00", "olay": "kos_kaydet", "id": "mot-bas-46", "sonuc": "tamam", "ozet": "durum: bitti · Yarım proje artık tek komutla baştan sona yürüyor; takıldığı yerde adımı ve nedenini söylüyor. Gerçek projede denendi, bulunan iki açık kapatıldı", "arac": 84, "token": 7546050}
+{"zaman": "2026-11-29T19:51:35+03:00", "olay": "kos_commit", "id": "mot-bas-46", "sha": "901af96", "dosya": 41, "onek": "yh kos"}
+{"zaman": "2026-11-29T19:51:35+03:00", "olay": "kos_sur_tur", "id": "mot-bas-46", "sonuc": "TAMAM"}
+{"zaman": "2026-11-29T19:51:37+03:00", "olay": "kos_sur_bitti", "neden": "motor kodu değişti: sürücü yeni süreçte yeniden başlıyor"}
+{"zaman": "2026-11-29T19:51:37+03:00", "olay": "kos_devret", "pid": 42072, "azami": 96, "kip": "kos"}
+{"zaman": "2026-11-29T19:51:37+03:00", "olay": "kos_sur_basla", "kip": "kos"}
+{"zaman": "2026-11-29T19:51:38+03:00", "olay": "basla", "id": "mot-kos-50c", "zorla": null, "oturum": null}
+{"zaman": "2026-11-29T19:51:38+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261129-195138", "sha": "5599b05f08", "neden": "MOT-KOS-50c öncesi"}
+{"zaman": "2026-11-29T19:51:45+03:00", "olay": "suzgec", "sonuc": "CEVAP", "id": "mot-kos-50c", "karar": "K-0159"}
+{"zaman": "2026-11-29T19:51:53+03:00", "olay": "bitti_reddi", "id": "mot-kos-50c", "neden": "kanıt tanınmadı: commit SHA, `test N/N`, `ölçüm ... sayı`, `dosya: yol`, `fikir: F-NNNN` ya da `kişi: ...` gerekir"}
+{"zaman": "2026-11-29T19:51:58+03:00", "olay": "bitti", "id": "mot-kos-50c", "kanit": "kişi: Hepsi kalsın (panelden, 2026-11-29, K-0159); stash@{0} ve 4 refs/yh-kurtarma ref'i duruyor", "tur": ["kişi"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-29T19:51:58+03:00", "olay": "otomatik_bitti", "id": "mot-kos-50"}
+{"zaman": "2026-11-29T19:52:03+03:00", "olay": "kos_kaydet", "id": "mot-kos-50c", "sonuc": "tamam", "ozet": "durum: bitti · Kişi eski saklanan iş ve yedek kayıtların hepsinin kalmasını istedi; hiçbiri silinmedi, madde kapandı.", "arac": 4, "token": 96119}

@@ -75,7 +75,7 @@ kod: MOT-KOS
   - kaynak:: [[F-0025 Koşu sonu hatırlatma commit'lenmemiş değişiklik ve yolda çıkanlar]]
   - sade:: Koşu bitince kaydedilmemiş değişiklik ve yolda çıkanlar tek yerde toplanır.
   - efor:: sonnet-medium
-  - bulunan:: 0/1
+  - bulunan:: 1/1
   - [x] **48a** Özet verisi: commit'lenmemiş dosyalar madde başına ve sahipsiz; koşuda açılan sorun, ret, commit hatası, soru [id:: mot-kos-48a] ^mot-kos-48a
     - kaynak:: [[F-0025 Koşu sonu hatırlatma commit'lenmemiş değişiklik ve yolda çıkanlar]]
     - sade:: Hangi dosyanın hangi işe ait olduğu ve yolda ne çıktığı Türkçe cümleyle hazırlanır.
@@ -106,7 +106,7 @@ kod: MOT-KOS
     - efor:: sonnet-medium
     - bulunan:: 1/1
     - sorun:: S-0040
-- [ ] **50** Kayıp: 22:25'te çalışma ağacı 19:45 stash hâline döndü; 19:45–22:25 commit'lenmemiş iş (Durdur düğmesi kodu, MOT-KOS-41…45, F-0022/23/24 maddeleri, olaylar) silindi; kurtarma ve önleme [id:: mot-kos-50] ^mot-kos-50
+- [x] **50** Kayıp: 22:25'te çalışma ağacı 19:45 stash hâline döndü; 19:45–22:25 commit'lenmemiş iş (Durdur düğmesi kodu, MOT-KOS-41…45, F-0022/23/24 maddeleri, olaylar) silindi; kurtarma ve önleme [id:: mot-kos-50] ^mot-kos-50
   - kabul:: kişi kurtarma yolunu seçer (oturum dökümü / dosya yedeği / yeniden yap); kaybolan maddeler ve kod geri gelir ya da bilerek bırakılır; işçinin geri yükleme yolu başka işin değişikliğine dokunamaz (test)
   - boyut:: L
   - efor:: opus-high

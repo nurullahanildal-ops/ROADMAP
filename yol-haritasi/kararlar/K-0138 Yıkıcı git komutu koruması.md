@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: kisi
 tarih: 2026-11-28
 dugum: mot-kos-50
+uygulandi: 2026-11-29
 ---
 # K-0138 Yıkıcı git komutu koruması (stash, checkout --, restore, reset --hard, clean) yalnız koşu işçilerine mi, bu sohbet gibi elle sohbetlere de mi uygulansın?
 
