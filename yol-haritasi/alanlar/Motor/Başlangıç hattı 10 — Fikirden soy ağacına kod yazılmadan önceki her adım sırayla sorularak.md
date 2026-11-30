@@ -38,7 +38,7 @@ efor: opus-high
   - sade:: Yeni projede tek komut ilk adımda kalıyor, ne yapılacağını söylemiyor.
   - bulundu:: yay-her-12
   - kanit:: test: tests.test_yarim_hepsi + test_cli_esleme 18/18 OK (yeni KurulmamisKokTesti); ruff temiz; dosya: motor/yolharitasi/cli.py, tests/test_yarim_hepsi.py
-- [?] **68** Sorgu paketi yük taşıyan seçim olarak yh'nin kendi hat maddelerini veriyor, projenin kararlarını değil [id:: mot-bas-68] ^mot-bas-68
+- [ ] **68** Sorgu paketi yük taşıyan seçim olarak yh'nin kendi hat maddelerini veriyor, projenin kararlarını değil [id:: mot-bas-68] ^mot-bas-68
   - kabul:: yarım hatta paket hat:: yarim maddelerini almaz; projede bulunan ADR / karar belgeleri girer; test
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/sorgu_tara.py
@@ -48,14 +48,16 @@ efor: opus-high
   - secenek:: Evet: dosyalar:: listesine sorgu_paket.py eklensin, bağlantı yazılsın
   - secenek:: Hayır: bağlantı ayrı maddeye açılsın, bu madde yardımcılarla kapansın
   - oneri:: Evet: dosyalar:: listesine sorgu_paket.py eklensin, bağlantı yazılsın
+  - karar:: K-0192
 - [x] **69** Onay turu: durma satırı 13 konu, soru 12 konu diyor [id:: mot-bas-69] ^mot-bas-69
   - kabul:: birleşen konu iki yerde aynı sayılır; test
   - efor:: sonnet-medium
   - sade:: Kişiye bekleyen soru sayısı iki yerde farklı görünüyor.
   - bulundu:: yay-her-12
   - kanit:: test 17/17 tests/test_onaytur.py; dosya: motor/yolharitasi/onaytur.py
-- [ ] **70** Ajan sorgu bulgusu motor bulgusuyla aynıysa onay turunda iki ayrı konu oluyor [id:: mot-bas-70] ^mot-bas-70
+- [x] **70** Ajan sorgu bulgusu motor bulgusuyla aynıysa onay turunda iki ayrı konu oluyor [id:: mot-bas-70] ^mot-bas-70
   - kabul:: aynı dosya:satır ve aynı konu tek soru olur; test
   - efor:: sonnet-medium
   - sade:: Aynı sorun kişiye iki kez soruluyor.
   - bulundu:: yay-her-12
+  - kanit:: dosya: motor/yolharitasi/sorgu_uygula.py · test: tests/test_sorgu_ayni_konu.py 3 test · ilgili sorgu testleri 21/21 · ruff ve mypy temiz · tam takım 1646 testten 1 hata (test_hooks_json_iki_platform, PreCompact, önceden var)

@@ -32,6 +32,7 @@ ONERI = {
     "F": "Yinelenen maddeyi birleştir",
     "H": "Bağı kaldır ya da kilometreyi düzelt",
     "I": "Kararı küçük bir denemeyle sına",
+    "J": "TASARIM ağacını / Durum satırını gerçek dizine göre düzelt",
 }
 _MADDE = re.compile(r"\b([A-Z]{2,5}-[A-Z]{2,5}-\d+[a-z]?)\b")
 _KARAR = re.compile(r"\b(K-\d+)\b")
@@ -116,10 +117,42 @@ def yamala(ayar: Ayar, h: Harita, b: dict[str, Any]) -> bool:
     return True
 
 
+_SATIRLI = re.compile(r":\d+$")
+_KELIME = re.compile(r"\w+", re.UNICODE)
+KONU_ESIK = 0.5  # özet kelime örtüşmesi (Jaccard): ajan ile motor aynı yeri farklı cümleyle yazar
+
+
+def _kelimeler(ozet: str) -> set[str]:
+    return {k for k in _KELIME.findall(ozet.lower()) if k}
+
+
+def ayni_konu(a: dict[str, Any], b: dict[str, Any]) -> bool:
+    """Aynı dosya:satır + aynı anılan kimlikler + özet kelimeleri büyük ölçüde örtüşüyorsa aynı konu (MOT-BAS-70):
+    ajan ile motor aynı yeri bulduysa kişiye tek soru. Satırsız kanıt (genel dosya / karar) birleşmez."""
+    ka = str(a.get("kanit", "")).replace("\\", "/").strip()
+    kb = str(b.get("kanit", "")).replace("\\", "/").strip()
+    if ka != kb or not _SATIRLI.search(ka):
+        return False
+    oa, ob = str(a.get("ozet", "")), str(b.get("ozet", ""))
+    if set(_MADDE.findall(oa)) | set(_KARAR.findall(oa)) != set(_MADDE.findall(ob)) | set(_KARAR.findall(ob)):
+        return False
+    wa, wb = _kelimeler(oa), _kelimeler(ob)
+    return bool(wa | wb) and len(wa & wb) / len(wa | wb) >= KONU_ESIK
+
+
+def _ayni_konu(bulgular: list[dict[str, Any]], b: dict[str, Any]) -> list[dict[str, Any]]:
+    return [x for x in bulgular if x is not b and ayni_konu(x, b)]
+
+
 def sorular(bulgular: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """Açık anlam bulgularından en çok 5 soru: puan (Etki × Belirsizlik) azalan, sonra no."""
+    """Açık anlam bulgularından en çok 5 soru: puan (Etki × Belirsizlik) azalan, sonra no. Aynı konu tek soru."""
     adaylar = [b for b in bulgular if b.get("durum") is None and not mekanik_mi(b)]
     adaylar.sort(key=lambda b: (-puan(b), bulgu_no(b)))
+    tekil: list[dict[str, Any]] = []
+    for b in adaylar:
+        if not any(ayni_konu(b, t) for t in tekil):
+            tekil.append(b)
+    adaylar = tekil
     sonuc = []
     for b in adaylar[:EN_COK_SORU]:
         oneri = str(b.get("oneri") or ONERI.get(str(b.get("gecis")), "Düzelt, sonra yeniden tara"))
@@ -175,6 +208,9 @@ def cevapla(ayar: Ayar, h: Harita, bulgular: list[dict[str, Any]], no: str, ceva
         raise YhHata(f"{no}: cevap boş")
     if cevap.lower() in ATLA:
         b["durum"] = "atlandi"
+        for x in _ayni_konu(bulgular, b):
+            if x.get("durum") is None:
+                x["durum"] = "atlandi"
         return f"{no}: atlandı"
     ozet = str(b.get("ozet", ""))
     if cevap.lower() == "öneri":
@@ -188,6 +224,10 @@ def cevapla(ayar: Ayar, h: Harita, bulgular: list[dict[str, Any]], no: str, ceva
     k = bilgi.karar_yaz(ayar, f"{karar_sorusu(ozet)}?", metin, kapsam=kapsam, dugum=dugum, konu="sorgu", kaynak="kisi")
     b["durum"] = "karar"
     b["karar"] = k.id
+    for x in _ayni_konu(bulgular, b):  # aynı konunun öteki bulgusu aynı kararla kapanır, yeniden sorulmaz
+        if x.get("durum") is None:
+            x["durum"] = "karar"
+            x["karar"] = k.id
     satir = f"{no}: {k.id}"
     if koru:
         return satir
