@@ -103,6 +103,37 @@ def _dugum(ozet: str, h: Harita) -> str:
     return ""
 
 
+# kimlik + kesme ekli ("K-0071'in", "MOT-SRG-2'ye") ya da çıplak; ad üretici kimliği siler, ek ortada kalırdı (MOT-SRG-3)
+_KIMLIK_EK = re.compile(r"\b(K-\d+|[A-Za-z]{2,5}-[A-Za-z]{2,5}-\d+[a-z]?)(?:['’]([a-zçğıöşü]+))?(?![\w-])(?=(\s+\w+)?)")
+_EK = (
+    (("in", "ın", "un", "ün", "nin", "nın", "nun", "nün"), "nın", "nin"),
+    (("den", "dan", "ten", "tan"), "ndan", "nden"),
+    (("de", "da", "te", "ta"), "nda", "nde"),
+    (("e", "a", "ye", "ya"), "na", "ne"),
+    (("i", "ı", "u", "ü", "yi", "yı", "yu", "yü"), "nı", "ni"),
+    (("le", "la", "yle", "yla"), "yla", "yle"),
+)
+
+
+def _kimlik_cumlesi(m: re.Match[str]) -> str:
+    kod, ek, sonraki = m[1], m[2], m[3] or ""
+    karar = kod.upper().startswith("K-")
+    if not ek and sonraki.strip().lower().startswith(("karar", "madde")):
+        return m[0]  # "K-0071 kararındaki": zaten düzgün
+    ad = "kararı" if karar else "maddesi"
+    if ek:
+        for ekler, kalin, ince in _EK:
+            if ek in ekler:
+                ad += kalin if karar else ince
+                break
+    return f"{kod} {ad}"
+
+
+def karar_sorusu(ozet: str) -> str:
+    """Karar sorusu: kimliğe ek kelime koy ("K-0071'in" -> "K-0071 kararının"); ad kimliği silince cümle düzgün kalır."""
+    return _KIMLIK_EK.sub(_kimlik_cumlesi, ozet)
+
+
 def cevapla(ayar: Ayar, h: Harita, bulgular: list[dict[str, Any]], no: str, cevap: str) -> str:
     """Kişi cevabı: karar yaz (kaynak kisi), gerekirse `bulundu::` bağlı madde aç; bulguyu kapat. Tek satır sonuç."""
     b = next((x for x in bulgular if bulgu_no(x) == no and x.get("durum") is None), None)
@@ -123,7 +154,7 @@ def cevapla(ayar: Ayar, h: Harita, bulgular: list[dict[str, Any]], no: str, ceva
     eski = None if koru else _KARAR.match(ozet)
     metin = f"{cevap} (yerine {eski[1]})" if eski else cevap
     kapsam = "madde" if dugum else "proje"
-    k = bilgi.karar_yaz(ayar, f"{ozet}?", metin, kapsam=kapsam, dugum=dugum, konu="sorgu", kaynak="kisi")
+    k = bilgi.karar_yaz(ayar, f"{karar_sorusu(ozet)}?", metin, kapsam=kapsam, dugum=dugum, konu="sorgu", kaynak="kisi")
     b["durum"] = "karar"
     b["karar"] = k.id
     satir = f"{no}: {k.id}"

@@ -88,6 +88,20 @@ class SorguUygulaTesti(KasaTesti):
         self.assertEqual(len(k), 2)
         self.assertFalse([x.cevap for x in k if "yerine" in x.cevap])  # bağlamda anılan karar eskimiş sayılmaz
 
+    def test_karar_adi_kirik_ek_birakmaz(self) -> None:
+        b = {"gecis": "A", "onem": "ORTA", "ozet": "K-0071'in cevabı belgeyle çelişiyor", "kanit": "a:1", "mercek": "amac"}
+        sorgu.yaz(self.ayar, {"bulgular": [b]})
+        sorgu.calistir(self.ayar, self.harita(), "uygula", cevaplar=[f"{sorgu_uygula.bulgu_no(b)}=belgeyi düzelt"])
+        k = bilgi.kararlar(self.ayar)[0]
+        self.assertNotIn("'in", k.yol.stem)
+        self.assertIn("kararının cevabı belgeyle çelişiyor", k.yol.stem)
+        self.assertIn("K-0071", k.yol.read_text(encoding="utf-8"))  # kimlik içerikte korunur
+
+    def test_karar_sorusu_ekleri(self) -> None:
+        self.assertEqual(sorgu_uygula.karar_sorusu("MOT-SRG-2'ye bağlı"), "MOT-SRG-2 maddesine bağlı")
+        self.assertEqual(sorgu_uygula.karar_sorusu("K-0003'ten dönüldü"), "K-0003 kararından dönüldü")
+        self.assertEqual(sorgu_uygula.karar_sorusu("Harita K-0071 kararındaki"), "Harita K-0071 kararındaki")
+
     def test_yanlis_no(self) -> None:
         sorgu.yaz(self.ayar, {"bulgular": [{"gecis": "D", "onem": "DÜŞÜK", "ozet": "x", "kanit": "a:1"}]})
         with self.assertRaises(YhHata):
