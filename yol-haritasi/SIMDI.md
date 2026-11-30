@@ -1,14 +1,14 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %97 (530 / 542 yaprak) · güncellendi 2026-11-30T21:24:17+03:00
+yol-haritasi · %97 (531 / 543 yaprak) · güncellendi 2026-11-30T21:25:39+03:00
 
-▶ **[[Başlangıç hattı 10 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-68|MOT-BAS-68]]** Sorgu paketi yük taşıyan seçim olarak yh'nin kendi hat maddelerini veriyor, projenin kararlarını değil · sırada
-  Motor › Başlangıç hattı (10. parça) › 68
+▶ **[[Başlangıç hattı 11 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-68b|MOT-BAS-68b]]** Sorgu başvuru belgesi: yük taşıyan seçimde ADR kuralı ve yarım hat ayrımı yazılsın · sırada
+  Motor › Başlangıç hattı (11. parça) › 68 › 68b
 
 ## Sırada
 
-1. [[Başlangıç hattı 10 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-68|MOT-BAS-68]] Sorgu paketi yük taşıyan seçim olarak yh'nin kendi hat maddelerini veriyor, projenin kararlarını değil
+1. [[Başlangıç hattı 11 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-68b|MOT-BAS-68b]] Sorgu başvuru belgesi: yük taşıyan seçimde ADR kuralı ve yarım hat ayrımı yazılsın
 2. [[Verim ve güvence 3 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-6b|MOT-VRM-6b]] İnce Claude Code adaptörü: oturum başlat, kullanım ayıkla, kayıt yeri, kanca girdisi (R-16)
 3. [[Verim ve güvence 3 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-8a|MOT-VRM-8a]] Yarım hat bitişinde taban yeniden alınsın; önce / sonra kıyası (R-09)
 4. [[Verim ve güvence 3 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-9b|MOT-VRM-9b]] JS @ts-check ve JSDoc: kokpit.js ve extension.js (R-13, K-0176)
@@ -29,4 +29,4 @@ yol-haritasi · %97 (530 / 542 yaprak) · güncellendi 2026-11-30T21:24:17+03:00
 - [[S-0043 yh kos teşhis (dış) git-town hâlâ kurulu değil (gi]] (dis)
 - [[S-0044 yh kos teşhis (dış) Bu madde ancak git-town kurulu]] (dis)
 
-Biten / iptal yaprak: 537
+Biten / iptal yaprak: 538

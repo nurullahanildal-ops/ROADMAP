@@ -49,6 +49,13 @@ efor: opus-high
   - secenek:: Hayır: bağlantı ayrı maddeye açılsın, bu madde yardımcılarla kapansın
   - oneri:: Evet: dosyalar:: listesine sorgu_paket.py eklensin, bağlantı yazılsın
   - karar:: K-0192
+  - [x] **68a** Yük taşıyan seçim: yarım hat adımları ele, projenin ADR / karar belgeleri girsin (bağlantı) [id:: mot-bas-68a] ^mot-bas-68a
+    - kabul:: yarım hatta yuk_tasiyan hat:: yarim maddelerini vermez; projede adr/ klasörü varsa ADR'ler çıkar; test_sorgu_paket yeni testlerle yeşil
+    - boyut:: S
+    - efor:: sonnet-low
+    - dosyalar:: motor/yolharitasi/sorgu_paket.py,tests/test_sorgu_paket.py
+    - sade:: Denetçiye yh'nin iş adımları yerine projenin kendi karar belgeleri gösterilir.
+    - kanit:: test 14/14 yeşil, ruff temiz, dosya: motor/yolharitasi/sorgu_paket.py
 - [x] **69** Onay turu: durma satırı 13 konu, soru 12 konu diyor [id:: mot-bas-69] ^mot-bas-69
   - kabul:: birleşen konu iki yerde aynı sayılır; test
   - efor:: sonnet-medium

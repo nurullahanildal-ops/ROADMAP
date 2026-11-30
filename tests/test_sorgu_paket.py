@@ -24,6 +24,22 @@ class SorguPaketTesti(KasaTesti):
         self.assertTrue({c.id, e.id} <= ids, ids)
         self.assertFalse({a.id, b.id, d.id} & ids, ids)
 
+    def test_yarim_hat_maddesi_yuk_tasiyan_degil(self) -> None:
+        from yolharitasi import sorgu_tara
+
+        yuk = sorgu_paket.yuk_tasiyan(self.ayar, self.harita(), sayi=500)
+        h = self.harita()
+        for a in yuk:
+            if a["tur"] == "madde":
+                self.assertFalse(sorgu_tara.hat_yarim(h.maddeler[a["id"]], h) if a["id"] in h.maddeler else False)
+
+    def test_adr_yuk_tasiyan_olarak_cikar(self) -> None:
+        yol = self.kok / "docs/adr/0001-db.md"
+        yol.parent.mkdir(parents=True, exist_ok=True)
+        yol.write_text("# SQLite seç\n\nStatus: Accepted\n", encoding="utf-8", newline="\n")
+        yuk = sorgu_paket.yuk_tasiyan(self.ayar, self.harita(), sayi=500)
+        self.assertTrue(any(a["tur"] == "adr" and a["id"] == "docs/adr/0001-db.md" for a in yuk), yuk)
+
     def test_paket_dort_kb_sinirinda(self) -> None:
         kanit = "yol-haritasi/alanlar/Backend-Çekirdek/Ses yolu.md:1"
         bulgular = [{"id": f"B{i}", "onem": "ORTA", "ozet": "çok uzun özet " * 40, "kanit": kanit} for i in range(60)]
