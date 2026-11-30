@@ -46,9 +46,10 @@ Amaç: Sorgulama beyni, devir kartı ve dosya yeri düzeni.
 - [ ] **8** Fikir merdiveni derlenmiş liste kaynaklarını kullansın [id:: mot-bey-8] ^mot-bey-8
   - kaynak:: [[F-0036 Fikir merdiveni derlenmiş liste kaynaklarını kullansın]]
   - efor:: sonnet-medium
-  - [ ] **8a** fikir.md 3. basamak awesome + public-apis, 5. basamak build-your-own-x; dış tarama notunda liste kaynağı (belge) [id:: mot-bey-8a] ^mot-bey-8a
+  - [x] **8a** fikir.md 3. basamak awesome + public-apis, 5. basamak build-your-own-x; dış tarama notunda liste kaynağı (belge) [id:: mot-bey-8a] ^mot-bey-8a
     - kaynak:: [[F-0036 Fikir merdiveni derlenmiş liste kaynaklarını kullansın]]
     - efor:: sonnet-low
+    - kanit:: dosya: skills/yh/reference/fikir.md; test 13/13 tests.test_fikir + belge testleri
   - [ ] **8b** Liste kaynaklı aday da `yh fikir dogrula` ile GitHub'dan doğrulanır (test) [id:: mot-bey-8b] ^mot-bey-8b
     - kaynak:: [[F-0036 Fikir merdiveni derlenmiş liste kaynaklarını kullansın]]
     - efor:: sonnet-medium

@@ -58,7 +58,7 @@ Amaç: 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20: test çalı
     - sade:: İki çalışma yolu aynı işlerde karşılaştırılır; sonuç ölçülünce söylenir.
     - kanit:: test 195/195 (kos*, cli, komut, eklenti; yeni tests/test_kos_olcum_ozet.py 3 test) · ruff temiz · mypy 109 dosya temiz · ölçüm: yh kos olcum gerçek günlükte 387 eski olay, token medyanı 509589 (Q1-Q3 260224-941154) · dosya: docs/TASARIM.md (§26.1 protokol; pahalı A/B koşusu başlatılmadı, kişi onayı bekler)
     - bulunan:: 1/1
-  - [ ] **2d** Madde başına token tavanı (K-0179: ölçümden sonra) [id:: mot-vrm-2d] [dependsOn:: mot-vrm-2c] ^mot-vrm-2d
+  - [?] **2d** Madde başına token tavanı (K-0179: ölçümden sonra) [id:: mot-vrm-2d] [dependsOn:: mot-vrm-2c] ^mot-vrm-2d
     - kabul:: eşik değeri ve eylemi (uyar / teşhis / dur) kişi kararıyla; ölçüm verisi olmadan uygulanmaz
     - boyut:: S
     - efor:: sonnet-medium
@@ -66,14 +66,14 @@ Amaç: 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20: test çalı
     - kisi:: karar
     - dosyalar:: motor/yolharitasi/kos.py
     - sade:: Çok pahalı işler erken yakalanır; eşik ölçümden sonra kişiyle konur.
-    - soru:: MOT-VRM-2d Çok pahalı işler erken yakalanır; eşik ölçümden sonra kişiyle konur: bu iş senin onayını istiyor (karar). Koşu bu işi şimdi yapsın mı; onaylıyor musun? (verilirse maddeye `onay:: kisi` yazılır); onaylıyor musun?
+    - soru:: Madde başına token tavanı ne olsun? Ölçüm (389 kayıt, toplam token): medyan 0,51 M, %90 1,5 M, %95 2,5 M, en çok 9,7 M. Başarıyla biten 336 maddenin 29'u 2 M'yi geçti; 'dur' bunları keserdi; onaylıyor musun?
     - sorun:: S-0049
-    - secenek:: Evet, yap: eşik değeri ve eylemi (uyar / teşhis / dur) kişi kararıyla
-    - secenek:: Bekle: önce karar işini ben yapayım
-    - secenek:: Hayır: Çok pahalı işler erken yakalanır; eşik ölçümden s… yapılmasın
-    - oneri:: Evet, yap: eşik değeri ve eylemi (uyar / teşhis / dur) kişi kararıyla
     - karar:: K-0184
     - onay:: kişi 2026-11-30: Evet, yap: eşik değeri ve eylemi (uyar / teşhis / dur) kişi kararıyla (panelden, 2026-11-30) (K-0184)
+    - secenek:: 2,5 M'de uyar, durdurma yok
+    - secenek:: 1,5 M'de uyar, 3 M'de teşhis (neden pahalı raporu), durdurma yok
+    - secenek:: 2,5 M'de uyar, 5 M'de dur
+    - oneri:: 2,5 M'de uyar, durdurma yok
 - [x] **3** Aşama 2 — gereksiz başlangıç bağlamını azaltma (R-03, R-04) [id:: mot-vrm-3] [dependsOn:: mot-vrm-1, mot-vrm-2a] ^mot-vrm-3
   - kabul:: normal /yh-kos kullanımında kos.md yüklenmiyor; DUR / hata dalı doğru referansı yüklüyor; hat aşama bölümü tek başına veriliyor; görev akışı ve testler korunuyor; yüzde iddiası benchmarktan önce yok
   - boyut:: M

@@ -4841,3 +4841,14 @@
 {"zaman": "2026-11-30T16:16:21+03:00", "olay": "ekle", "id": "mot-bey-8a", "ust": "mot-bey-8", "bulundu": null}
 {"zaman": "2026-11-30T16:16:21+03:00", "olay": "ekle", "id": "mot-bey-8b", "ust": "mot-bey-8", "bulundu": null}
 {"zaman": "2026-11-30T16:16:21+03:00", "olay": "fikir_yerlesti", "fikir": "F-0036", "alan": "MOT-BEY", "maddeler": ["MOT-BEY-8", "MOT-BEY-8a", "MOT-BEY-8b"]}
+{"zaman": "2026-11-30T16:16:39+03:00", "olay": "kos_devret", "pid": 22696, "azami": 100, "kip": "kos"}
+{"zaman": "2026-11-30T16:16:39+03:00", "olay": "kos_sur_basla", "kip": "kos"}
+{"zaman": "2026-11-30T16:16:40+03:00", "olay": "basla", "id": "mot-vrm-2d", "zorla": null, "oturum": null, "cakisma_onayli": null}
+{"zaman": "2026-11-30T16:16:41+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261130-161641", "sha": "fd7f47107f", "neden": "MOT-VRM-2d öncesi"}
+{"zaman": "2026-11-30T16:17:07+03:00", "olay": "soru", "id": "mot-vrm-2d", "neden": "kapsam dışı"}
+{"zaman": "2026-11-30T16:17:15+03:00", "olay": "kos_kaydet", "id": "mot-vrm-2d", "sonuc": "soru", "ozet": "Cevabın gelene kadar koda dokunmadım, madde de açık duruyor.", "arac": 6, "token": 167291, "girdi": 14, "cache_okuma": 146966, "cache_yazma": 20311, "cikti": 2613, "model": "claude-haiku-5-5,claude-opus-5-5", "kademe": "opus-high", "deneme": 1, "isabet": {"onerilen": 1, "okunan": 2, "ortak": 0, "eksik": 2, "okunmayan": 1, "eksik_ornek": ["docs/TASARIM.md", "yol-haritasi/_durum/olaylar.jsonl"]}, "sure": 34}
+{"zaman": "2026-11-30T16:17:15+03:00", "olay": "kos_sur_tur", "id": "mot-vrm-2d", "sonuc": "DUR"}
+{"zaman": "2026-11-30T16:17:17+03:00", "olay": "basla", "id": "mot-bey-8a", "zorla": null, "oturum": null, "cakisma_onayli": null}
+{"zaman": "2026-11-30T16:17:17+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261130-161717", "sha": "8078c69549", "neden": "MOT-BEY-8a öncesi"}
+{"zaman": "2026-11-30T16:19:44+03:00", "olay": "bitti", "id": "mot-bey-8a", "kanit": "dosya: skills/yh/reference/fikir.md; test 13/13 tests.test_fikir + belge testleri", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-30T16:22:59+03:00", "olay": "kos_kaydet", "id": "mot-bey-8a", "sonuc": "tamam", "ozet": "MOT-BEY-8a kapalı. Yeni iş yok.", "arac": 8, "token": 26255, "girdi": 2, "cache_okuma": 24211, "cache_yazma": 2042, "cikti": 121, "model": "claude-haiku-5-5,claude-sonnet-5-5", "kademe": "sonnet-low", "deneme": 1, "isabet": {"onerilen": 0, "okunan": 1, "ortak": 0, "eksik": 1, "okunmayan": 0, "eksik_ornek": ["skills/yh/reference/fikir.md"]}, "sure": 342}
