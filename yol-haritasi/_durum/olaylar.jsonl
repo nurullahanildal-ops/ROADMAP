@@ -4711,3 +4711,51 @@
 {"zaman": "2026-11-30T13:35:28+03:00", "olay": "iptal", "id": "yay-her-14", "neden": "yanlış alan: son evrede kapanamaz; iş MOT-SRG'ye taşındı"}
 {"zaman": "2026-11-30T13:35:30+03:00", "olay": "ekle", "id": "mot-srg-9", "ust": null, "bulundu": null}
 {"zaman": "2026-11-30T13:35:32+03:00", "olay": "bitti", "id": "mot-srg-9", "kanit": "test 1517/1517 OK; ruff temiz; mypy (uvx --python 3.12) temiz; test_bekci 4/4 (test_obur_proje_adi_yok: depo dışı ~/.yolharitasi/gizlilik.txt + yer imleri, geçici test kasaları sayılmaz); git grep -i ad 0 eşleşme; dosya: motor/yolharitasi/gizlilik.py", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-30T13:35:32+03:00", "olay": "kos_commit", "id": "mot-srg-9", "sha": "b15e938", "dosya": 18, "onek": "yh elle"}
+{"zaman": "2026-11-30T13:35:40+03:00", "olay": "devir", "model": "opus", "sohbet": "YENİ", "siradaki": "yay-her-1m"}
+{"zaman": "2026-11-30T13:35:44+03:00", "olay": "devir", "model": "opus", "sohbet": "YENİ", "siradaki": "yay-her-1m"}
+{"zaman": "2026-11-30T14:29:47+03:00", "olay": "karar", "karar": "K-0174", "id": null, "kaynak": "kisi", "kapsam": "proje"}
+{"zaman": "2026-11-30T14:30:00+03:00", "olay": "karar", "karar": "K-0175", "id": null, "kaynak": "kisi", "kapsam": "proje"}
+{"zaman": "2026-11-30T14:30:01+03:00", "olay": "karar", "karar": "K-0176", "id": null, "kaynak": "kisi", "kapsam": "proje"}
+{"zaman": "2026-11-30T14:30:01+03:00", "olay": "karar", "karar": "K-0177", "id": null, "kaynak": "kisi", "kapsam": "proje"}
+{"zaman": "2026-11-30T14:30:01+03:00", "olay": "karar", "karar": "K-0178", "id": null, "kaynak": "kisi", "kapsam": "proje"}
+{"zaman": "2026-11-30T14:30:01+03:00", "olay": "karar", "karar": "K-0179", "id": null, "kaynak": "kisi", "kapsam": "proje"}
+{"zaman": "2026-11-30T14:30:01+03:00", "olay": "karar", "karar": "K-0180", "id": null, "kaynak": "kisi", "kapsam": "proje"}
+{"zaman": "2026-11-30T14:30:02+03:00", "olay": "karar", "karar": "K-0181", "id": null, "kaynak": "kisi", "kapsam": "proje"}
+{"zaman": "2026-11-30T14:30:09+03:00", "olay": "alan", "kod": "MOT-VRM", "yol": "alanlar/Motor/Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test.md"}
+{"zaman": "2026-11-30T14:30:58+03:00", "olay": "ekle", "id": "mot-vrm-1", "ust": null, "bulundu": null}
+{"zaman": "2026-11-30T14:31:08+03:00", "olay": "ekle", "id": "mot-vrm-1a", "ust": "mot-vrm-1", "bulundu": null}
+{"zaman": "2026-11-30T14:31:10+03:00", "olay": "ekle", "id": "mot-vrm-1b", "ust": "mot-vrm-1", "bulundu": null}
+{"zaman": "2026-11-30T14:31:21+03:00", "olay": "yeniden_kucuk", "id": "mot-vrm-1b", "islem": "ayarla:dosyalar", "deger": "tests/test_calisma_agaci.py", "neden": "tests/ öneki oto-commit'e başka oturumun kirli test dosyalarını sokardı; dosyalar yalnız yeni test, gerçek düzeltilen dosyalar bulununca eklenir"}
+{"zaman": "2026-11-30T14:32:21+03:00", "olay": "ekle", "id": "mot-vrm-2", "ust": null, "bulundu": null}
+{"zaman": "2026-11-30T14:32:22+03:00", "olay": "ekle", "id": "mot-vrm-2a", "ust": "mot-vrm-2", "bulundu": null}
+{"zaman": "2026-11-30T14:32:24+03:00", "olay": "ekle", "id": "mot-vrm-2b", "ust": "mot-vrm-2", "bulundu": null}
+{"zaman": "2026-11-30T14:32:26+03:00", "olay": "ekle", "id": "mot-vrm-2c", "ust": "mot-vrm-2", "bulundu": null}
+{"zaman": "2026-11-30T14:32:27+03:00", "olay": "ekle", "id": "mot-vrm-2d", "ust": "mot-vrm-2", "bulundu": null}
+{"zaman": "2026-11-30T14:32:46+03:00", "olay": "ekle", "id": "mot-vrm-3", "ust": null, "bulundu": null}
+{"zaman": "2026-11-30T14:32:48+03:00", "olay": "ekle", "id": "mot-vrm-3a", "ust": "mot-vrm-3", "bulundu": null}
+{"zaman": "2026-11-30T14:32:49+03:00", "olay": "ekle", "id": "mot-vrm-3b", "ust": "mot-vrm-3", "bulundu": null}
+{"zaman": "2026-11-30T14:32:51+03:00", "olay": "ekle", "id": "mot-vrm-4", "ust": null, "bulundu": null}
+{"zaman": "2026-11-30T14:32:53+03:00", "olay": "ekle", "id": "mot-vrm-4a", "ust": "mot-vrm-4", "bulundu": null}
+{"zaman": "2026-11-30T14:32:54+03:00", "olay": "ekle", "id": "mot-vrm-4b", "ust": "mot-vrm-4", "bulundu": null}
+{"zaman": "2026-11-30T14:32:56+03:00", "olay": "ekle", "id": "mot-vrm-4c", "ust": "mot-vrm-4", "bulundu": null}
+{"zaman": "2026-11-30T14:33:15+03:00", "olay": "ekle", "id": "mot-vrm-5", "ust": null, "bulundu": null}
+{"zaman": "2026-11-30T14:33:16+03:00", "olay": "ekle", "id": "mot-vrm-5a", "ust": "mot-vrm-5", "bulundu": null}
+{"zaman": "2026-11-30T14:33:18+03:00", "olay": "ekle", "id": "mot-vrm-5b", "ust": "mot-vrm-5", "bulundu": null}
+{"zaman": "2026-11-30T14:33:20+03:00", "olay": "ekle", "id": "mot-vrm-5c", "ust": "mot-vrm-5", "bulundu": null}
+{"zaman": "2026-11-30T14:33:21+03:00", "olay": "ekle", "id": "mot-vrm-6", "ust": null, "bulundu": null}
+{"zaman": "2026-11-30T14:33:23+03:00", "olay": "ekle", "id": "mot-vrm-6a", "ust": "mot-vrm-6", "bulundu": null}
+{"zaman": "2026-11-30T14:33:25+03:00", "olay": "ekle", "id": "mot-vrm-6b", "ust": "mot-vrm-6", "bulundu": null}
+{"zaman": "2026-11-30T14:33:47+03:00", "olay": "ekle", "id": "mot-vrm-7", "ust": null, "bulundu": null}
+{"zaman": "2026-11-30T14:33:49+03:00", "olay": "ekle", "id": "mot-vrm-7a", "ust": "mot-vrm-7", "bulundu": null}
+{"zaman": "2026-11-30T14:33:51+03:00", "olay": "ekle", "id": "mot-vrm-7b", "ust": "mot-vrm-7", "bulundu": null}
+{"zaman": "2026-11-30T14:33:52+03:00", "olay": "ekle", "id": "mot-vrm-8", "ust": null, "bulundu": null}
+{"zaman": "2026-11-30T14:33:54+03:00", "olay": "ekle", "id": "mot-vrm-8a", "ust": "mot-vrm-8", "bulundu": null}
+{"zaman": "2026-11-30T14:33:55+03:00", "olay": "ekle", "id": "mot-vrm-9", "ust": null, "bulundu": null}
+{"zaman": "2026-11-30T14:33:57+03:00", "olay": "ekle", "id": "mot-vrm-9a", "ust": "mot-vrm-9", "bulundu": null}
+{"zaman": "2026-11-30T14:33:59+03:00", "olay": "ekle", "id": "mot-vrm-9b", "ust": "mot-vrm-9", "bulundu": null}
+{"zaman": "2026-11-30T14:34:00+03:00", "olay": "ekle", "id": "mot-vrm-9c", "ust": "mot-vrm-9", "bulundu": null}
+{"zaman": "2026-11-30T14:34:02+03:00", "olay": "ekle", "id": "mot-vrm-9d", "ust": "mot-vrm-9", "bulundu": null}
+{"zaman": "2026-11-30T14:34:14+03:00", "olay": "basla", "id": "mot-vrm-1a", "zorla": null, "oturum": "52c353fa-ba80-44ed-bf82-03cda71d8189", "cakisma_onayli": null}
+{"zaman": "2026-11-30T14:35:16+03:00", "olay": "bitti_reddi", "id": "mot-vrm-1a", "neden": "commit bulunamadı (C:\\Projeler\\yol-haritasi): 9f15d78a, 5cbac95a"}
+{"zaman": "2026-11-30T14:35:22+03:00", "olay": "bitti", "id": "mot-vrm-1a", "kanit": "test 4/4 (tests.test_harita_ekran) · ölçüm: 2 referans PNG sha256 karması test öncesi ve sonrası eşit, git status ekran/ temiz · dosya: tests/test_harita_ekran.py", "tur": ["dosya", "test", "ölçüm"], "dogrulama": 0, "komutlar": null, "sonuclar": null}

@@ -1,0 +1,76 @@
+---
+tur: alan
+kategori: "[[Motor]]"
+kod: MOT-VRM
+efor: sonnet-medium
+---
+# Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı (3. parça)
+
+- [ ] **6b** İnce Claude Code adaptörü: oturum başlat, kullanım ayıkla, kayıt yeri, kanca girdisi (R-16) [id:: mot-vrm-6b] [dependsOn:: mot-vrm-6a] ^mot-vrm-6b
+  - ust:: mot-vrm-6
+  - kabul:: önce bağımlılık envanteri (yh plan); dört işlev tek modülde; claude -p akışı, hesap geçişi, ölçüm aynı; yeni bağımlılık yok; ikinci sağlayıcı yok; eski ayar okunur; tam takım yeşil
+  - boyut:: L
+  - efor:: opus-high
+  - dosyalar:: motor/yolharitasi/saglayici.py, motor/yolharitasi/kos.py, motor/yolharitasi/devir.py, motor/yolharitasi/kanca.py, tests/test_saglayici.py
+  - sade:: Claude'a bağlı dört iş tek dosyada toplanır; başka yer ona sorar.
+- [ ] **7** Aşama 6 — ders hafızası ve proje kimliği (K-0178; R-15, R-20) [id:: mot-vrm-7] [dependsOn:: mot-vrm-1] ^mot-vrm-7
+  - kabul:: iki proje aynı veri alanını kullanamıyor; eski hafızalar erişilebilir; ders kapsamları ayrı; otomatik genel terfi yok; BEYİN salt okunur
+  - boyut:: M
+  - efor:: opus-high
+  - oncelik:: P2
+  - kaynak:: [[K-0178 Denetim K5 derslerin kapsam etiketi nasıl olsun]]
+  - sade:: Dersler kapsamına göre ayrılır; iki proje aynı veri klasörünü paylaşmaz.
+  - [ ] **7a** Ders kapsamı: proje / süreç / genel-aday; otomatik terfi yok (R-15) [id:: mot-vrm-7a] ^mot-vrm-7a
+    - kabul:: ders notunda kapsam alanı; etiketsiz eski ders 'belirsiz' sayılır, kaybolmaz, ayrı raporlanır; genel-aday onayı karar sistemine bağlı; BEYİN'e yazım yok; kimlik ve geçmiş korunur; eskime için basit öneri; testli
+    - boyut:: M
+    - efor:: opus-high
+    - dosyalar:: motor/yolharitasi/kalip.py, motor/yolharitasi/katman.py, tests/test_ders_kapsam.py
+    - sade:: Her ders kime ait olduğunu söyler; genele taşımak kişinin onayıdır.
+  - [ ] **7b** Proje veri klasörü kimliği çakışmasın; eski veri erişilebilir kalsın (R-20) [id:: mot-vrm-7b] ^mot-vrm-7b
+    - kabul:: kimlik yol + yapılandırma kimliğinden çakışmaya dayanıklı; eski <kod> klasörü okunur; taşıma gerekirse önce eşleme tablosu ve kişi onayı, silme yok; testli
+    - boyut:: M
+    - efor:: opus-high
+    - dosyalar:: motor/yolharitasi/dosya.py, tests/test_dosya_kimlik.py
+    - sade:: Aynı kısa kodu taşıyan iki proje birbirinin dosya kaydını görmez.
+- [ ] **8** Aşama 7 — yarım hattında yeniden denetim (R-09) [id:: mot-vrm-8] [dependsOn:: mot-vrm-1] ^mot-vrm-8
+  - kabul:: yarım hat yeniden denetim yapıyor; önce / sonra kıyası var; kapanmayan bulgular açık kalıyor; kanıtsız bitiş yok; gerekçesiz wont-fix yok
+  - boyut:: M
+  - efor:: opus-high
+  - oncelik:: P2
+  - sade:: Yarım proje işi bitince başlangıçla son durum kanıtla karşılaştırılır.
+  - [ ] **8a** Yarım hat bitişinde taban yeniden alınsın; önce / sonra kıyası (R-09) [id:: mot-vrm-8a] ^mot-vrm-8a
+    - kabul:: bitiş kartı öncesi taban yeniden (kişi onaylı) alınır; bulgular kapanan / açık / yeni diye ayrılır; test sonucu ve değişen dosyalar karşılaştırılır; gerekçesiz wont-fix reddedilir; testli
+    - boyut:: M
+    - efor:: opus-high
+    - dosyalar:: motor/yolharitasi/bitis.py, motor/yolharitasi/taban.py, tests/test_yeniden_denetim.py
+    - sade:: Başta bulunan eksiklerin gerçekten giderildiği sonda yeniden bakılarak gösterilir.
+- [ ] **9** Aşama 8 — kalite ve bakım (R-12, R-13, R-14, R-19) [id:: mot-vrm-9] [dependsOn:: mot-vrm-1] ^mot-vrm-9
+  - kabul:: yeni lint kuralları raporlanabiliyor; JS denetimi çalışıyor; olay günlüğü geriye uyumlu; CLI davranışları değişmemiş
+  - boyut:: L
+  - efor:: sonnet-medium
+  - oncelik:: P3
+  - sade:: Kod denetimleri genişler; günlük büyürken bozulmaz; komut davranışı aynı kalır.
+  - [ ] **9a** Ruff C901, BLE, RUF100 önce rapor kipinde (R-12) [id:: mot-vrm-9a] ^mot-vrm-9a
+    - kabul:: kurallar ayrı komutla rapor verir; varsayılan ruff check yeşil kalır; yeni kodda uygulama yolu belgeli; eski kod otomatik düzeltilmez
+    - boyut:: S
+    - efor:: sonnet-medium
+    - dosyalar:: pyproject.toml
+    - sade:: Fazla karmaşık işlev ve sessiz yutulan hata raporlanır; eski kod zorla değişmez.
+  - [ ] **9b** JS @ts-check ve JSDoc: kokpit.js ve extension.js (R-13, K-0176) [id:: mot-vrm-9b] ^mot-vrm-9b
+    - kabul:: iki dosyada // @ts-check; gerekli JSDoc tipleri; davranış, CSP ve kaçış aynı; npm bağımlılığı yok; node testleri yeşil
+    - boyut:: M
+    - efor:: sonnet-medium
+    - dosyalar:: harita/kokpit.js, eklenti/yh-harita/extension.js
+    - sade:: Panel kodunun tip hataları bağımlılık eklemeden editörde yakalanır.
+  - [ ] **9c** Olay günlüğü arşiv / özet: geriye uyumlu (R-14) [id:: mot-vrm-9c] ^mot-vrm-9c
+    - kabul:: arşiv tekrar çalıştırılabilir ve güvenli; kimlik ve sıra korunur; olay.oku eski + arşiv kayıtları aynı sonucu verir; silme yok; testli
+    - boyut:: M
+    - efor:: opus-high
+    - dosyalar:: motor/yolharitasi/olay.py, tests/test_olay_arsiv.py
+    - sade:: Olay kaydı büyüdükçe yavaşlamaz; eski olay kaybolmaz.
+  - [ ] **9d** CLI dağıtıcısı: komut → işlev eşlemesi, davranış değişmeden küçük bölme (R-19) [id:: mot-vrm-9d] ^mot-vrm-9d
+    - kabul:: önce komut → işlev eşlemesi çıkar; bölme küçük, testli, geri alınabilir; bütün CLI testleri aynı; yardım çıktısı aynı
+    - boyut:: M
+    - efor:: opus-high
+    - dosyalar:: motor/yolharitasi/cli.py, tests/test_cli_esleme.py
+    - sade:: Komut çalıştırma kodu küçük parçalara ayrılır; komutların yaptığı değişmez.
