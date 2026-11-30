@@ -19,13 +19,14 @@ efor: sonnet-medium
     - kanca.py:60 `_karsilandi_yolu` (`CLAUDE_CONFIG_DIR` | `~/.claude`) → 6b-2
     - olcum.py:`kayit_dizinleri` (kendi proje adı + `~/.claude*/projects`) → `saglayici.kayit_tabanlari` / `proje_adi`
     - hat.py:283 skill yerleri (`~/.claude/skills`, `plugins/cache`), saglik.py:111 `plugins/cache/context-mode`, bosluk.py / arac_uygula.py / gizlilik.py proje içi `.claude/` (proje dosyası, sağlayıcı ayarı değil)
-- [ ] **6b-2** Kanca girdisi sağlayıcıdan: Claude kanca JSON'u okuma, alt oturum ayırma, karşılandı dosyası yeri [id:: mot-vrm-6b-2] [dependsOn:: mot-vrm-6b-1] ^mot-vrm-6b-2
+- [x] **6b-2** Kanca girdisi sağlayıcıdan: Claude kanca JSON'u okuma, alt oturum ayırma, karşılandı dosyası yeri [id:: mot-vrm-6b-2] [dependsOn:: mot-vrm-6b-1] ^mot-vrm-6b-2
   - ust:: mot-vrm-6b
   - kabul:: kanca.py Claude kanca girdisini ve -p alt oturum ayrımını saglayici.py üzerinden okur; yh-karsilandi.json yeri aynı; kanca davranışı değişmez; testli
   - boyut:: S
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/saglayici.py,motor/yolharitasi/kanca.py,tests/test_saglayici.py
   - sade:: Claude'un sohbet başında gönderdiği bilgiyi okuma işi de aynı tek yere taşınır.
+  - kanit:: test 16/16 test_saglayici+test_kanca, 27/27 kanca testleri; ruff temiz; mypy temiz; dosya: motor/yolharitasi/saglayici.py, motor/yolharitasi/kanca.py, tests/test_saglayici.py
 - [ ] **6b-3** Kullanım ayıklama sağlayıcıdan: stream-json ölçümü ve hesap limiti okuma [id:: mot-vrm-6b-3] [dependsOn:: mot-vrm-6b-2] ^mot-vrm-6b-3
   - ust:: mot-vrm-6b
   - kabul:: claude -p stream-json çıktısından madde ölçümü ve limit okuma saglayici.py'de; kos.py çağırır; ölçüm ve limit kaydı biçimi aynı; testli

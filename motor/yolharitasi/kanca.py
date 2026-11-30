@@ -13,16 +13,12 @@ import sys
 from pathlib import Path
 from typing import Any
 
+from . import saglayici
 from .ayar import AYAR_ADI, yukle
 
 
 def _girdi() -> dict[str, Any]:
-    try:
-        ham = sys.stdin.buffer.read().decode("utf-8", errors="replace")
-        v = json.loads(ham) if ham.strip() else {}
-        return v if isinstance(v, dict) else {}
-    except (OSError, ValueError):
-        return {}
+    return saglayici.kanca_girdisi_oku()
 
 
 def _kok(girdi: dict[str, Any]) -> Path | None:
@@ -57,7 +53,7 @@ def _limit_tazele_baslat(ayar: Any, girdi: dict[str, Any]) -> None:
 
 
 def _karsilandi_yolu() -> Path:
-    return Path(os.environ.get("CLAUDE_CONFIG_DIR") or Path.home() / ".claude") / "yh-karsilandi.json"
+    return saglayici.karsilandi_yolu()
 
 
 def _bir_kez(anahtar: str) -> bool:
@@ -105,7 +101,7 @@ def _karsilama(ayar: Any, h: Any, s: dict[str, int], girdi: dict[str, Any], acic
         from .sira import imlec
 
         i = imlec(h)
-        olay.yaz(ayar.durum_dizini, "ilk_oturum", oturum=str(girdi.get("session_id", "")),
+        olay.yaz(ayar.durum_dizini, "ilk_oturum", oturum=saglayici.oturum_kimligi(girdi, False),
                  id=i.id if i else None, yarim=not yeni)
     with contextlib.suppress(Exception):
         from . import harita_sayfa
@@ -189,7 +185,7 @@ def bitis(girdi: dict[str, Any]) -> dict[str, Any] | None:
     from .katman import maliyet_yaz
 
     kok = _kok(girdi)
-    if kok is None or os.environ.get("YH_KOS_SURUCU"):
+    if kok is None or saglayici.alt_oturum_mu():
         return None  # sürücünün `claude -p` alt oturumu: ana sohbetin bağlam kaydına karışmaz (MOT-KOS-20a)
     ayar = yukle(kok)
     bayt = 0
@@ -200,12 +196,12 @@ def bitis(girdi: dict[str, Any]) -> dict[str, Any] | None:
     from . import sahiplik
 
     # EKL-KUR-3d: bu oturumun ya da sahibi bilinmeyen (terminal) [/] işi; başka oturumunki değil
-    yapilan = sahiplik.benim(ayar, h, str(girdi.get("session_id", ""))) or sahiplik.benim(ayar, h, "")
+    yapilan = sahiplik.benim(ayar, h, saglayici.oturum_kimligi(girdi, False)) or sahiplik.benim(ayar, h, "")
     kul = baglam_kullanim(Path(str(yol))) if bayt else None
     token = kul[0] if kul else None
     # R-05: pencere ayarda ya da ayardaki model tahmininde yoksa yüzde bilinmiyor; bayttan kaba tahmin yazılmaz
     yuzde, kaynak = baglam_olcumu(ayar, kul[0], kul[1]) if kul else (None, "bilinmiyor")
-    oturum = str(girdi.get("session_id", ""))
+    oturum = saglayici.oturum_kimligi(girdi, False)
     if bayt:
         # maliyet.jsonl'de yalnız bayt okunur (maliyet_ozet); None verilse bayttan yüzde uydururdu
         maliyet_yaz(ayar, bayt, oturum, yapilan.id if yapilan else "", yuzde=yuzde if yuzde is not None else 0)
@@ -288,7 +284,7 @@ def _elle_yazi_kaydet(girdi: dict[str, Any], kok: Path) -> None:
         return
     try:
         ayar = yukle(kok)
-        kimlik = koruma.oturum_maddesi(ayar, str(girdi.get("session_id") or os.environ.get("CLAUDE_CODE_SESSION_ID", "")))
+        kimlik = koruma.oturum_maddesi(ayar, saglayici.oturum_kimligi(girdi))
         if not kimlik:
             return
         yol = Path(ham)
@@ -371,7 +367,7 @@ def yazma(girdi: dict[str, Any]) -> dict[str, Any] | None:
     neden = ""
     s = v.get("surucu")
     m = v.get("madde")
-    oturum = str(girdi.get("session_id") or os.environ.get("CLAUDE_CODE_SESSION_ID", ""))
+    oturum = saglayici.oturum_kimligi(girdi)
     if isinstance(s, dict):
         neden = f"gece sürücüsü çalışıyor (pid {s.get('pid')}, hesap {s.get('hesap') or '?'})"
     elif isinstance(m, dict) and not m.get("kapandi") and m.get("oturum") and oturum and m.get("oturum") != oturum:
@@ -424,7 +420,7 @@ def _duraklatilan_isci_mi(ayar: Any, girdi: dict[str, Any]) -> bool:
 
     if os.environ.get("YH_KOS_SURUCU") == "1":
         return True
-    sid = str(girdi.get("session_id") or os.environ.get("CLAUDE_CODE_SESSION_ID", ""))
+    sid = saglayici.oturum_kimligi(girdi)
     kimlik = koruma.oturum_maddesi(ayar, sid) if sid else None
     return bool(kimlik) and dur.duraklatildi_mi(ayar, kimlik or "")
 
@@ -470,7 +466,7 @@ def kapanis(girdi: dict[str, Any]) -> dict[str, Any] | None:
     from .harita import Harita
 
     kok = _kok(girdi)
-    sid = str(girdi.get("session_id") or os.environ.get("CLAUDE_CODE_SESSION_ID", ""))
+    sid = saglayici.oturum_kimligi(girdi)
     if kok is None or not sid:
         return None
     ayar = yukle(kok)
@@ -495,7 +491,7 @@ def sikistirma(girdi: dict[str, Any]) -> dict[str, Any] | None:
     if kok is None:
         return None
     ayar = yukle(kok)
-    sid = str(girdi.get("session_id") or os.environ.get("CLAUDE_CODE_SESSION_ID", ""))
+    sid = saglayici.oturum_kimligi(girdi)
     h = Harita.yukle(ayar)
     m = sahiplik.benim(ayar, h, sid) or sahiplik.benim(ayar, h, "")
     tetik = girdi.get("trigger") if girdi.get("trigger") in TETIKLER else None
@@ -516,7 +512,7 @@ def _ikinci_istem(ayar: Any, girdi: dict[str, Any]) -> bool:
     işin sahibi; sürücünün maddeleri oturumsuz başlar) istemleri. Okunamazsa False (eski davranış: dur)."""
     if str(girdi.get("prompt") or "").lstrip().startswith("/yh-ikinci"):
         return True
-    sid = str(girdi.get("session_id") or os.environ.get("CLAUDE_CODE_SESSION_ID", ""))
+    sid = saglayici.oturum_kimligi(girdi)
     if not sid:
         return False
     from . import sahiplik

@@ -1,14 +1,14 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %97 (533 / 546 yaprak) · güncellendi 2026-12-01T02:00:30+03:00
+yol-haritasi · %97 (534 / 546 yaprak) · güncellendi 2026-12-01T02:04:29+03:00
 
-▶ **[[Verim ve güvence 5 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-6b-2|MOT-VRM-6b-2]]** Kanca girdisi sağlayıcıdan: Claude kanca JSON'u okuma, alt oturum ayırma, karşılandı dosyası yeri · sırada
-  Motor › Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı (5. parça) › 6 › 6b › 6b-2
+▶ **[[Verim ve güvence 5 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-6b-3|MOT-VRM-6b-3]]** Kullanım ayıklama sağlayıcıdan: stream-json ölçümü ve hesap limiti okuma · sırada
+  Motor › Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı (5. parça) › 6 › 6b › 6b-3
 
 ## Sırada
 
-1. [[Verim ve güvence 5 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-6b-2|MOT-VRM-6b-2]] Kanca girdisi sağlayıcıdan: Claude kanca JSON'u okuma, alt oturum ayırma, karşılandı dosyası yeri
+1. [[Verim ve güvence 5 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-6b-3|MOT-VRM-6b-3]] Kullanım ayıklama sağlayıcıdan: stream-json ölçümü ve hesap limiti okuma
 2. [[Verim ve güvence 3 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-8a|MOT-VRM-8a]] Yarım hat bitişinde taban yeniden alınsın; önce / sonra kıyası (R-09)
 3. [[Verim ve güvence 3 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-9b|MOT-VRM-9b]] JS @ts-check ve JSDoc: kokpit.js ve extension.js (R-13, K-0176)
 4. [[Verim ve güvence 4 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-6c|MOT-VRM-6c]] Koşucu tekrar kademesi ve madde efor denetimi ayardaki kademeleri kullansın; TASARIM §9 ayar anahtarları yazılsın (K-0175)
@@ -28,4 +28,4 @@ yol-haritasi · %97 (533 / 546 yaprak) · güncellendi 2026-12-01T02:00:30+03:00
 - [[S-0043 yh kos teşhis (dış) git-town hâlâ kurulu değil (gi]] (dis)
 - [[S-0044 yh kos teşhis (dış) Bu madde ancak git-town kurulu]] (dis)
 
-Biten / iptal yaprak: 540
+Biten / iptal yaprak: 541
