@@ -152,3 +152,39 @@ class BitisKartiTesti(KasaTesti):
         a = zincir.oku(self.ayar)["adimlar"]["MOT-BAS-2b"]
         self.assertEqual(a["oturum"], self.sid)
         self.assertEqual(a["basla"], int(self.bas))
+
+    def test_mimari_ve_sira_baslik_degil_ozet(self) -> None:
+        """MOT-BAS-53: gerçek adım çıktısı `# …` başlıkla açılır; kartta başlık değil ilk içerik satırı görünür."""
+        from yolharitasi import bulgular, yenisira
+
+        k = lambda kod, oz: zincir.kaydet(self.ayar, kod, kod, oz, basla=self.bas)  # noqa: E731
+        k("MOT-BAS-2b", "amaç: x")
+        k("MOT-BAS-10d", bulgular.metin([{"tur": "büyük", "kaynak": "mimari", "baslik": "dal böl", "neden": "", "var": False}]))
+        k("MOT-BAS-26e", "araç: yok")
+        k("MOT-BAS-2g", "# Yeni sıra (MOT-BAS-2g)\n\n**Açık iş:** 3 (kırık 1 · yarım 2) · kural: önce kırık\n- [kırık] A-1 x")
+        metin = bitis.kart(self.ayar)
+        assert metin is not None
+        mimari = next(s for s in metin.splitlines() if s.startswith("Mimari"))
+        sira = next(s for s in metin.splitlines() if s.startswith("Sıra"))
+        self.assertNotIn("#", mimari + sira)
+        self.assertIn("Bulgular: 0 küçük, 1 büyük", mimari)
+        self.assertIn("Açık iş: 3 (kırık 1 · yarım 2)", sira)
+        self.assertTrue(yenisira.metin([], mock.MagicMock()).startswith("# Yeni sıra"))  # başlıklı çıktı varsayımı
+
+    def test_eski_kayit_basliktan_ciktiya_duser(self) -> None:
+        """Düzeltmeden önce yazılmış kayıt: özet `# …` başlık; kart çıktıdan ilk içerik satırını alır (kırpık baş atlanır)."""
+        self.zincir_bitir()
+        v = zincir.oku(self.ayar)
+        v["adimlar"]["MOT-BAS-2g"].update(ozet="# Yeni sıra (MOT-BAS-2g)", cikti="# Yeni sıra (MOT-BAS-2g)\n\n**Açık iş:** 5")
+        v["adimlar"]["MOT-BAS-10d"].update(ozet="# Mimari denetim", cikti="ım satır\n**Bulgular:** 2 küçük" + "x" * 1600)
+        zincir.yaz(self.ayar, v)
+        metin = bitis.kart(self.ayar)
+        assert metin is not None
+        self.assertIn("Sıra    Açık iş: 5", metin)
+        self.assertIn("Mimari  Bulgular: 2 küçük", metin)
+
+    def test_ozet_cikar(self) -> None:
+        self.assertEqual(zincir.ozet_cikar("# Başlık\n\n**A:** b  c\nd"), "A: b c")
+        self.assertEqual(zincir.ozet_cikar("# Yalnız başlık\n"), "Yalnız başlık")
+        self.assertEqual(zincir.ozet_cikar("yarım\nikinci", kirpik=True), "ikinci")
+        self.assertEqual(zincir.ozet_cikar(""), "")

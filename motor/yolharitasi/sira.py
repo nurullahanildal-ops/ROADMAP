@@ -18,9 +18,18 @@ _ELLE_IZ = ("ayri oturum", "acik izin", "gece yapilmaz")
 _ONAY_ONEK = re.compile(r"^\s*kisi\s+\d{4}-\d{2}-\d{2}(?:\s+panelden)?\s*:?\s*")
 
 
+# Olumsuz sonuç bildiren cevap (MOT-KOS-40): "Düzende sorun var", "hâlâ bozuk" onay değildir
+_OLUMSUZ_IZ = ("sorun var", "bozuk", "olmadi", "calismiyor")
+_OLUMLU_ONEK = ("evet", "simdi yap", "tamam", "onay")
+
+
 def onay_cevabi_mi(cevap: str) -> bool:
-    """Kişi cevabı kapıyı açar mı: ret / hayır / olmaz / bekle / şimdilik değil / iptal ile başlayan cevap açmaz."""
-    return not sade(cevap).strip().startswith(_RET_ONEK)
+    """Kişi cevabı kapıyı açar mı: ret / hayır / olmaz / bekle / şimdilik değil / iptal ile başlayan cevap açmaz;
+    "sorun var / bozuk / olmadı / çalışmıyor" diyen cevap da açmaz (evet / şimdi yap / tamam ile başlamıyorsa)."""
+    s = sade(cevap).strip()
+    if s.startswith(_RET_ONEK):
+        return False
+    return s.startswith(_OLUMLU_ONEK) or not any(iz in s for iz in _OLUMSUZ_IZ)
 
 
 def elle_oturum_mu(metin: str) -> bool:

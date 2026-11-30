@@ -3,15 +3,14 @@
 Kod üretir; asıl kaynak alan notları. Kişinin notu bloğun dışına.
 
 <!-- yh:roadmap -->
-**%95 bitti** (501 / 522) · v0.1 %93 · bitiş ~1 gün
+**%96 bitti** (502 / 522) · v0.1 %93 · bitiş ~1 gün
 
 **Kilometre taşları:** v0.1 Özel yetenek reposu %93 · v1.0 Açık sürüm %75
 
-▶ **Şimdi:** [[Verim ve güvence 2 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-5a|MOT-VRM-5a TASARIM.md üst durum satırı ve §3 ağacı gerçeğe uysun (K-0180)]] · Motor › Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı (2. parça) › 5 › 5a
+▶ **Şimdi:** [[Verim ve güvence 2 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-4a|MOT-VRM-4a Pencere bilinmiyorsa yüzde uydurulmasın; pencere ayardan ya da güvenilir kaynaktan (R-05)]] · Motor › Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı (2. parça) › 4 › 4a
 **Sıradaki:** 2. [[Verim ve güvence 2 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-4c|MOT-VRM-4c]] · 3. [[Verim ve güvence 2 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-5b|MOT-VRM-5b]] · 4. [[Verim ve güvence 3 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-7a|MOT-VRM-7a]]
-**Bekleyen sorular (1):** [[Verim ve güvence 2 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-4a|MOT-VRM-4a]]
 **Açık sorunlar (7):** [[S-0042 yh kos teşhis (dış) git-town bu makinede hâlâ kuru|S-0042]] · [[S-0043 yh kos teşhis (dış) git-town hâlâ kurulu değil (gi|S-0043]] · [[S-0044 yh kos teşhis (dış) Bu madde ancak git-town kurulu|S-0044]] · [[S-0045 Dokunulacak dosyada başka oturumun commit'siz deği|S-0045]] · [[S-0046 Dokunulacak dosyada başka oturumun commit'siz deği|S-0046]] · [[S-0047 Dokunulacak dosyada başka oturumun commit'siz deği|S-0047]] · [[S-0048 Dokunulacak dosyada başka oturumun commit'siz deği|S-0048]]
-**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (510 bitti kaydı, 14 gün)
+**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (511 bitti kaydı, 14 gün)
 
 ```mermaid
 flowchart TD
@@ -109,12 +108,12 @@ flowchart TD
     - ★ [[Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-2d|2d Madde başına token tavanı (K-0179: ölçümden sonra)]] · sıra —
   - ~~[[Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-3|3 Aşama 2 — gereksiz başlangıç bağlamını azaltma (R-03, R-04)]]~~
 - -- **[[Verim ve güvence 2 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test|Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı (2. parça)]]**
-  - -- [[Verim ve güvence 2 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-4|4 Aşama 3 — bağlam penceresi ve mekanik oturum kaydı (R-05, R-06, R-11)]] · sıra 2
-    - ❓ [[Verim ve güvence 2 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-4a|4a Pencere bilinmiyorsa yüzde uydurulmasın; pencere ayardan ya da güvenilir kaynaktan (R-05)]]
+  - -- [[Verim ve güvence 2 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-4|4 Aşama 3 — bağlam penceresi ve mekanik oturum kaydı (R-05, R-06, R-11)]] · sıra 1
+    - ▶ **[[Verim ve güvence 2 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-4a|4a Pencere bilinmiyorsa yüzde uydurulmasın; pencere ayardan ya da güvenilir kaynaktan (R-05)]]** · sıra 1
     - ~~[[Verim ve güvence 2 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-4b|4b PreCompact kancası: model çağırmadan mekanik ara kayıt (R-06)]]~~
     - ★ [[Verim ve güvence 2 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-4c|4c Yazma kancası kurulumda önerilsin; kişi onayıyla (R-11)]] · sıra 2
-  - -- [[Verim ve güvence 2 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-5|5 Aşama 4 — belge ve kod tutarlılığı (K-0177, K-0180; R-07, R-18)]] · sıra 1
-    - ▶ **[[Verim ve güvence 2 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-5a|5a TASARIM.md üst durum satırı ve §3 ağacı gerçeğe uysun (K-0180)]]** · sıra 1
+  - -- [[Verim ve güvence 2 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-5|5 Aşama 4 — belge ve kod tutarlılığı (K-0177, K-0180; R-07, R-18)]] · sıra 3
+    - ~~[[Verim ve güvence 2 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-5a|5a TASARIM.md üst durum satırı ve §3 ağacı gerçeğe uysun (K-0180)]]~~
     - ★ [[Verim ve güvence 2 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-5b|5b Sorgula J geçişi: TASARIM §3 ağacı ve durum satırı ↔ gerçek dizin (R-07)]] · sıra 3
     - ⛔ [[Verim ve güvence 2 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-5c|5c Devir kartı canlı durumla çelişmesin (R-18)]] · sıra — · S-0045
   - ★ [[Verim ve güvence 2 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-6|6 Aşama 5 — Claude adaptör sınırı ve model kademeleri (K-0174, K-0175; R-16)]] · sıra —

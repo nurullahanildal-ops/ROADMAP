@@ -86,7 +86,8 @@ def paket(ayar: Ayar, h: Harita, bulgular: list[dict[str, Any]] | None = None) -
     amac = _kes(ham_amac, 700)
     yuk = yuk_tasiyan(ayar, h)
     sira = {o: i for i, o in enumerate(ONEMLER)}
-    bul = sorted(bulgular or [], key=lambda b: sira.get(str(b.get("onem")), 9))
+    guncel = [b for b in bulgular or [] if kanit_dosyasi_var(ayar, str(b.get("kanit", "")))]  # bayat bulgu düşer
+    bul = sorted(guncel, key=lambda b: sira.get(str(b.get("onem")), 9))
     merceker = "\n".join(f"- {ad}: {m}" for ad, m in MERCEKLER.items())
 
     def kur(n_yuk: int, n_bul: int, kesim: int) -> str:
@@ -164,6 +165,21 @@ def kanit_gecerli(ayar: Ayar, kanit: str) -> bool:
     except (OSError, UnicodeDecodeError):
         return False
     return 1 <= satir <= n
+
+
+def kanit_dosyasi_var(ayar: Ayar, kanit: str) -> bool:
+    """Bayat bulgu süzgeci (MOT-SRG-2): kanıt `dosya[:satır]` kasa içinde hâlâ var mı? Dosya silinmiş / taşınmışsa False."""
+    yazi = kanit.strip()
+    e = _KANIT.match(yazi)
+    yol_yazi = (e["yol"] if e else yazi).strip()
+    if not yol_yazi:
+        return False
+    yol = (ayar.kok / yol_yazi).resolve()
+    try:
+        yol.relative_to(ayar.kok.resolve())
+    except ValueError:
+        return False
+    return yol.is_file()
 
 
 def suz(ayar: Ayar, ham: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], list[tuple[dict[str, Any], str]]]:

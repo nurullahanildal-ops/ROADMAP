@@ -53,6 +53,8 @@ SIRA: tuple[tuple[str, str, str], ...] = (
     ("MOT-BAS-26d", "yh sorgula bulgu --tur", "sorgu bulguları"),
     ("MOT-SRG-1e", "yh sorgula uygula --tur --dugum <ID>", "sorgu düzeltmesi"),
     ("MOT-BAS-26e", "yh arac denetle --tur --dugum <ID>", "araç denetimi"),
+    # MOT-BAS-38c: güvenlik taraması kişisiz; açıklar adım maddesine, kritik açık varken kayıt yok (--hepsi burada durur)
+    ("MOT-BAS-38c", "yh guvenlik tara --tur --dugum <ID>", "güvenlik taraması"),
     ("MOT-BAS-2e", "yh yarim bosluk --sor --tur --dugum <ID>", "boşluk"),
     # MOT-BAS-36a: dağınık işi toplama ayıklamadan önce; ayıklama toplamanın gördüğü dalı sormaz (aynı dal iki kez sorulmaz)
     ("MOT-BAS-36a", "yh yarim topla --uygula --tur --dugum <ID>", "toplama"),

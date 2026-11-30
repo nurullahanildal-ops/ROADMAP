@@ -82,6 +82,26 @@ class IstekKancasiTesti(KasaTesti):
             self.assertIsNone(kanca.istek(self.girdi()))
         self.assertFalse(kos.dur_isareti(self.ayar).exists())
 
+    def test_yh_ikinci_istemi_dur_istegi_yazmaz(self) -> None:
+        """MOT-KOS-41b: `/yh-ikinci KOD` istemi canlı kos sürücüsünü durdurmaz."""
+        kos.canli_surucu(self.ayar, os.getpid(), kip="kos")
+        self.assertIsNone(kanca.istek(self.girdi("/yh-ikinci BE-SES-2")))
+        self.assertFalse(kos.dur_isareti(self.ayar).exists())
+
+    def test_ikinci_isin_sahibi_oturum_dur_istegi_yazmaz(self) -> None:
+        """MOT-KOS-41b: `[/]` işi olan (ikinci iş sahibi) oturumun istemleri durdurmaz; işsiz başka oturum durdurur."""
+        from yolharitasi import islem
+
+        kos.canli_surucu(self.ayar, os.getpid(), kip="kos")
+        islem.basla(self.ayar, "be-ses-2", oturum="ikinci-oturum")
+        self.assertIsNone(kanca.istek({**self.girdi(), "session_id": "ikinci-oturum"}))
+        self.assertFalse(kos.dur_isareti(self.ayar).exists())
+        with mock.patch.dict(os.environ, {"CLAUDE_CODE_SESSION_ID": "ikinci-oturum"}):
+            self.assertIsNone(kanca.istek(self.girdi()))
+        self.assertFalse(kos.dur_isareti(self.ayar).exists())
+        self.assertIsNotNone(kanca.istek({**self.girdi(), "session_id": "kisi-oturumu"}))
+        self.assertTrue(kos.dur_isareti(self.ayar).exists())
+
     def test_main_istek_sessiz_cikar(self) -> None:
         kos.canli_surucu(self.ayar, os.getpid(), kip="kos")
         girdi = io.TextIOWrapper(io.BytesIO(json.dumps(self.girdi()).encode()))

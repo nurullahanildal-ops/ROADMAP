@@ -18,6 +18,10 @@ kapanış). Tek iş: o maddeyi yap ve kapat. yh komutu: `py -3.12 yh.py <komut>`
 - Yasak: commit, push, ağ, paket kurulumu, korunan yollar (`CLAUDE.md`, `.claude/`), başka ajan başlatma, kişiye soru (soru
   gerekiyorsa `yh sor --kisiye "<soru>" --dugum <ID> --secenek a --secenek b --oneri a` ve dur).
 - Yeni iş bulunursa `yh ekle <alan> "başlık" --bulundu <ID> --sade "<düz cümle>"`.
+- Güvenlik açığı (MOT-BAS-37c): yolda görülen açık, maddeyle ilgisiz olsa da, geçilmez, hemen kaydedilir:
+  `yh sorun <ID> --tur guvenlik --ciddiyet kritik|yuksek|orta|dusuk --baslik "…" --belirti "<yer: nasıl>"`.
+  Gizli değer (anahtar, parola) kayda yazılmaz. Öteki ciddiyetler yalnız kayıt, iş sürer; `kritik` maddeyi
+  durdurur: kapatma, `durum: kapanmadı` + açığın adı.
 - Okuma: fikir / alan notu cat edilmez (`yh goster`); önce `grep -n`, sonra en çok 60 satır `sed`; 300 satırdan büyük dosya
   bütün okunmaz; test çıktısı `-q | tail -20`.
 - Python yalnız standart kitaplık; dosyalar LF satır sonu (Write CRLF yazarsa düzelt).

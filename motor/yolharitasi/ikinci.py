@@ -2,6 +2,8 @@
 
 Red: madde yok / bitmiş, canlı işin kendisi, üst ya da alt maddesi. UYARI: aynı alan, ortak dosya, bağımlılık.
 Kokpit "Ajan başlat" düğmesi `yh ikinci KOD --denetle --json` çağırır; red yoksa terminale `claude "/yh-ikinci KOD"` yazar.
+`yh ikinci KOD [--onay]` (MOT-KOS-41a): denetim; red varsa çıkış 1, UYARI var ve `--onay` yoksa çıkış 2 (başlatmaz);
+temizse ya da onaylıysa madde bu oturumda `[/]` olur (onaylı alan / dosya çakışması `basla` engeline takılmaz).
 """
 
 from __future__ import annotations
@@ -9,6 +11,7 @@ from __future__ import annotations
 from typing import Any
 
 from . import sahiplik
+from .ayar import Ayar
 from .bicim import BITMIS, Madde
 from .harita import Harita
 from .sira import dosyalar
@@ -62,3 +65,17 @@ def metin(r: dict[str, Any]) -> str:
     if r["uyari"]:
         return "UYARI (--onay gerekir): " + "; ".join(r["uyari"])
     return f"{r['kod']}: çakışma yok"
+
+
+def baslat(ayar: Ayar, kod: str, onay: bool = False, oturum: str | None = None) -> tuple[int, str, dict[str, Any]]:
+    """Denetle; red: 1, onaysız UYARI: 2, yoksa bu oturumda başlat: 0. `(çıkış, metin, denetim)`."""
+    from . import islem
+
+    r = denetle(Harita.yukle(ayar), kod)
+    if r["red"]:
+        return 1, metin(r), r
+    if r["uyari"] and not onay:
+        return 2, metin(r) + f"; onaylıysan: yh ikinci {r['kod']} --onay", r
+    m = islem.basla(ayar, r["kod"], oturum=oturum, cakisma_onayli=bool(r["uyari"]))
+    ek = f" (onaylı uyarı: {'; '.join(r['uyari'])})" if r["uyari"] else ""
+    return 0, f"[/] {m.kod} {m.baslik}{ek}", r

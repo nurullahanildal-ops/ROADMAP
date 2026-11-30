@@ -78,7 +78,7 @@ class FaktorTesti(KasaTesti):
     def test_hat_maddeler_onayli_bolumden_beslenir(self) -> None:
         islem.alan_ac(self.ayar, "BE-HAT", "Başlangıç", "BE")
         ids = hat.kur(self.ayar, "BE-HAT")
-        asama = self.harita().madde(ids[10])
+        asama = self.harita().madde(ids[12])  # 12: maddeler (MOT-BAS-38a guvenlik, 40b planlar)
         dal = self.harita().madde(ids[5])
         hat.dal_ekle(self.ayar, "Çekirdek", "BE-CEK")
         hat.dal_sor(self.ayar)

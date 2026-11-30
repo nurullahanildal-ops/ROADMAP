@@ -4798,3 +4798,7 @@
 {"zaman": "2026-11-30T15:24:47+03:00", "olay": "kos_commit", "id": "mot-vrm-4b", "sha": "31806af", "dosya": 17, "onek": "yh elle"}
 {"zaman": "2026-11-30T15:25:06+03:00", "olay": "basla", "id": "mot-vrm-5a", "zorla": null, "oturum": "52c353fa-ba80-44ed-bf82-03cda71d8189", "cakisma_onayli": null}
 {"zaman": "2026-11-30T15:29:16+03:00", "olay": "bitti", "id": "mot-vrm-5a", "kanit": "test 190/190 (TASARIM okuyan modüller + test_eklenti) · ölçüm: §3 ağacındaki her yol diskte var (sablonlar 2, reference 10 dosya, 7 kanca olayı); 'Kod yok' satırı kaldırıldı, durum haritaya bırakıldı · dosya: docs/TASARIM.md", "tur": ["dosya", "test", "ölçüm"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-30T15:29:16+03:00", "olay": "kos_commit", "id": "mot-vrm-5a", "sha": "56196d4", "dosya": 8, "onek": "yh elle"}
+{"zaman": "2026-11-30T15:29:21+03:00", "olay": "devir", "model": "sonnet", "sohbet": "YENİ", "siradaki": "mot-vrm-4c"}
+{"zaman": "2026-11-30T15:33:35+03:00", "olay": "karar", "karar": "K-0182", "id": "mot-vrm-4a", "kaynak": "kisi", "kapsam": "madde"}
+{"zaman": "2026-11-30T15:33:35+03:00", "olay": "cevap", "id": "mot-vrm-4a", "karar": "K-0182", "ayni": null}

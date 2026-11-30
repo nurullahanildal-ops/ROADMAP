@@ -30,20 +30,23 @@ ayrıştırmaz.
 
 ## Kısa yollar
 
+<!-- komut-tablosu:basla -->
 | Komut | Ne yapar |
 |---|---|
+| `/yh-fikir` | Yeni fikir: soru turu, araştırma, haritaya yerleştirme |
+| `/yh-gece` | Gece koşusu: limitte bekler, sabaha rapor bırakır |
+| `/yh-ikinci` | İkinci ajan: koşu sürerken seçtiğin madde, çakışma denetimiyle |
+| `/yh-kos` | Gündüz koşusu: alt ajan zinciri, sen yazınca durur |
+| `/yh-sorgula` | Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala |
+| `/yh-tumyapilanlar` | Başından beri yapılanların tamamı |
+| `/yh-yapilanlar` | Son koşuda yapılanlar, sade dille |
 | `/yh` | Kaldığın yerden sür (boş = devam) |
 | `/yh <ID>` | O maddeyi başlat |
 | `/yh sorular` | Bekleyen soruları tek turda sor |
 | `/yh pano` | İlerleme + harita paneli |
 | `/yh <not>` | Önceki çıktıya ek not |
-| `/yh-fikir <not>` | Yeni fikir: soru turu, araştırma, haritaya yerleştirme |
-| `/yh-kos` | Gündüz koşusu: alt ajan zinciri, sen yazınca durur |
-| `/yh-gece` | Gece koşusu: limitte bekler, sabaha rapor bırakır |
-| `/yh-sorgula` | Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala |
-| `/yh-yapilanlar` | Son koşuda yapılanlar, sade dille |
-| `/yh-tumyapilanlar` | Başından beri yapılanların tamamı |
 | "projeme kur" | `yh-kur` skill'i: keşif + kurulum planı |
+<!-- komut-tablosu:son -->
 
 Sık kullanılan motor komutları: `yh sor kaldigimiz_yer` · `yh sira` · `yh basla` · `yh bitti <ID> --kanit "…"` · `yh ekle` ·
 `yh sorun` · `yh devir` · `yh hat durum` · `yh kos durum` · `yh dogrula` · `yh saglik` · `yh gizlilik`

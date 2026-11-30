@@ -114,9 +114,11 @@ def engel(
     oturum: str | None = None,
     saat: Callable[[], float] = time.time,
     devral: bool = False,
+    cakisma_onayli: bool = False,
 ) -> str | None:
     """`m` bu oturumda `[/]` olamazsa neden metni; olabilirse None (`m` zaten bu oturumunsa da None). `devral`: kişi
-    "sahibi kapandı" diyor (`--devral` / `kos --zorla`): `m`'nin sahibi canlı görünse de devralınır."""
+    "sahibi kapandı" diyor (`--devral` / `kos --zorla`): `m`'nin sahibi canlı görünse de devralınır. `cakisma_onayli`:
+    kişi canlı işle alan / dosya çakışmasını onayladı (`yh ikinci KOD --onay`, MOT-KOS-41a); oturum başına tek `[/]` kalır."""
     sid = kimlik() if oturum is None else oturum
     olaylar = olay.oku(ayar.durum_dizini)
     s = sahipler(olaylar)
@@ -129,7 +131,7 @@ def engel(
         sahip = s.get(x.id, "")
         if sahip == sid:
             return f"aynı anda tek [/]: bu oturumda {x.kod} yapılıyor (önce bitti / sorun)"
-        neden = cakisma(m, x)
+        neden = None if cakisma_onayli else cakisma(m, x)
         if neden:
             if kapanmis(ayar, sahip, olaylar, saat):
                 return f"{m.kod} başlatılamaz: {x.kod} ile {neden}; {x.kod} sahibi kapanmış, önce onu devral (yh basla {x.kod})"

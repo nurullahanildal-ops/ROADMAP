@@ -402,7 +402,16 @@ function okuyucuHtml(sonuc, gez) {
   if (!r.ok) return '<aside class="okuyucu"><p class="sade">Not açılamadı: ' + esc(r.hata || "bilinmeyen hata") + '</p><button type="button" class="okkapat">Kapat</button></aside>';
   return '<aside class="okuyucu"><header>' + gd + '<h3>' + esc(r.ad || "") + '</h3>' +
     '<button type="button" class="editorde" data-yol="' + esc(r.yol || "") + '">Editörde aç</button>' +
-    '<button type="button" class="okkapat">Kapat</button></header><div class="okgovde">' + mdCiz(r.md, r.cozum) + "</div></aside>";
+    '<button type="button" class="okkapat">Kapat</button></header><div class="okgovde">' + mdCiz(r.md, r.cozum) + "</div>" + geriHtml(r.geri) + "</aside>";
+}
+
+// Geri bağlantılar (MOT-HRT-19c): bu nota bağlanan notlar; tıklayınca okuyucuda açılır.
+function geriHtml(geri) {
+  if (!Array.isArray(geri)) return "";
+  if (!geri.length) return '<section class="geribag"><h4>Geri bağlantılar</h4><p class="sade">Bu nota bağlanan not yok.</p></section>';
+  return '<section class="geribag"><h4>Geri bağlantılar (' + geri.length + ")</h4><ul>" + geri.map(function (n) {
+    return '<li><a href="#" class="arasec" data-yol="' + esc(n.yol || "") + '">' + esc(n.ad || "") + "</a></li>";
+  }).join("") + "</ul></section>";
 }
 
 // Not arama sonuçları (MOT-HRT-20a): {q, sonuc:[{yol, ad, ek}], kesildi}; tıklayınca okuyucuda açılır.
@@ -1048,7 +1057,7 @@ if (typeof document !== "undefined" && document.addEventListener) {
   });
 }
 
-if (typeof module !== "undefined") module.exports = { gezintiYeni: gezintiYeni, gezintiBagla: gezintiBagla, gezintiGeri: gezintiGeri, gezintiIleri: gezintiIleri, gezintiSonuc: gezintiSonuc, komutlarHtml: komutlarHtml, sekmeYap: sekmeYap, yerlesimHtml: yerlesimHtml, buradaKod: buradaKod, PANELLER: PANELLER, panelGenislik: panelGenislik, metroAgacHtml: metroAgacHtml, maddeAciklamaHtml: maddeAciklamaHtml, canliBantHtml: canliBantHtml, soruTemiz: soruTemiz, cevaplananHtml: cevaplananHtml, beyinVarYap: beyinVarYap, ustSerit: ustSerit, mdCiz: mdCiz, bagSlug: bagSlug, bolumeKay: bolumeKay, araSonucHtml: araSonucHtml, okuyucuHtml: okuyucuHtml, yerlesimHtml: yerlesimHtml, sonBakisHtml: sonBakisHtml, suzgecHtml: suzgecHtml, kokpitHtml: kokpitHtml, yolHtml: yolHtml, metroHtml: metroHtml, metroHatHtml: metroHatHtml, hatCekmeceHtml: hatCekmeceHtml, metroCekmeceHtml: metroCekmeceHtml, cekmeceHtml: cekmeceHtml, toplamaPanel: toplamaPanel, esc: esc };
+if (typeof module !== "undefined") module.exports = { gezintiYeni: gezintiYeni, gezintiBagla: gezintiBagla, gezintiGeri: gezintiGeri, gezintiIleri: gezintiIleri, gezintiSonuc: gezintiSonuc, komutlarHtml: komutlarHtml, sekmeYap: sekmeYap, yerlesimHtml: yerlesimHtml, buradaKod: buradaKod, PANELLER: PANELLER, panelGenislik: panelGenislik, metroAgacHtml: metroAgacHtml, maddeAciklamaHtml: maddeAciklamaHtml, canliBantHtml: canliBantHtml, soruTemiz: soruTemiz, cevaplananHtml: cevaplananHtml, beyinVarYap: beyinVarYap, ustSerit: ustSerit, mdCiz: mdCiz, bagSlug: bagSlug, bolumeKay: bolumeKay, araSonucHtml: araSonucHtml, okuyucuHtml: okuyucuHtml, geriHtml: geriHtml, yerlesimHtml: yerlesimHtml, sonBakisHtml: sonBakisHtml, suzgecHtml: suzgecHtml, kokpitHtml: kokpitHtml, yolHtml: yolHtml, metroHtml: metroHtml, metroHatHtml: metroHatHtml, hatCekmeceHtml: hatCekmeceHtml, metroCekmeceHtml: metroCekmeceHtml, cekmeceHtml: cekmeceHtml, toplamaPanel: toplamaPanel, esc: esc };
 if (typeof window !== "undefined") {
   window.araSonucHtml = araSonucHtml;
   window.canliBantHtml = canliBantHtml;

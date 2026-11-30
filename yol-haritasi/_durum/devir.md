@@ -2,16 +2,16 @@
 
 ```
 SONRAKİ ADIM ─────────────────────────────────────────────────
-Proje   yol-haritasi · %98 (492 / 498) · v1.0 %75 · bitiş ~1 hafta (olası 1–1)
-Biten   yok (bu oturumda kapanan madde yok)
-Sırada  Harita bitince Claude, GitHub sayfasını kişinin izniyle tarayıcıda açar.
-        (YAY-HER-1m Tarayıcıyla paylaşım: harita bitince Claude, Claude in Chrome ile GitH · Yayın › Herkese açık sürüm › 1 › 1m)
-        neden: bağımlılığı bitti, numara sırası
-Sohbet  YENİ · bağlam %100 dolu
-Model   Opus 5.5 · high · varsayılan; +1: önceki deneme sorunla bitti
-Senden  hiçbir şey
+Proje   yol-haritasi · %96 (502 / 522) · bitiş ~1 hafta (olası 1–1)
+Biten   Tasarım belgesinin başı ve klasör ağacı bugünkü kodu doğru anlatır. (MOT-VRM-5a) · kanıt test 190/190 (TASARIM okuyan modüller + test_eklenti) · ölçü (+9)
+Sırada  Başka makinede de aynı sohbet çakışma koruması kurulur, kişi isterse.
+        (MOT-VRM-4c Yazma kancası kurulumda önerilsin; kişi onayıyla (R-11) · Motor › Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı (2. parça) › 4 › 4c)
+        neden: numara sırası
+Sohbet  YENİ · bağlam %100 dolu, sorunun çözümü başka alanda, model değişiyor
+Model   Sonnet 5.5 · medium · madde efor
+Senden  1 soru (ilk: MOT-VRM-4a Başka oturumdan kalan commit'siz değişiklikler devir.py (sta)
 Sorun   1 çözümsüz sorun: S-0044 · çözüm üret: yh iste sorun S-0044
-Limit   .claude · 5 saat %45 (sıfırlanma 17:20) · hafta %67 (sıfırlanma 05.12 07:00)
+Limit   .claude · 5 saat %0 (sıfırlanma 18:20) · hafta %0 (sıfırlanma 07.12 03:00)
 Limit   .claude-ikinci · 5 saat %0 (sıfırlanma 18:20) · hafta %0 (sıfırlanma 07.12 03:00)
 Commit  Komut boş verilince devam eder, not verilince ona göre davranır.: 1 dosya commit'lenmemiş. Bakıp commit'le ya da geri al.
 Commit  Madde eklerken yanlış değeri yazmadan reddeder ve doğrusunu söyler.: 1 dosya commit'lenmemiş. Bakıp commit'le ya da geri al.
@@ -51,12 +51,23 @@ Commit  Çözülen her sorundan ders kalsın ve aynı hata bir daha olmasın.: 1
 Commit  Sorun mekanizmasının iyileştiği sayıyla görünsün.: 1 dosya commit'lenmemiş. Bakıp commit'le ya da geri al.
 Commit  Biten her işin dosyaları kendiliğinden kaydedilir; kaydedilmemiş iş birikmez.: 2 dosya commit'lenmemiş. Bakıp commit'le ya da geri al.
 Commit  Denetçiye silinmiş dosyalara dayanan eski bulgular gitmesin.: 1 dosya commit'lenmemiş. Bakıp commit'le ya da geri al.
+Commit  Sohbetin ne kadar dolu olduğu bilinmiyorsa bilinmiyor denir.: 1 dosya commit'lenmemiş. Bakıp commit'le ya da geri al.
+Commit  Kayıtlı devir kartı eskiyse bunu söyler ya da yeniden üretilir.: 1 dosya commit'lenmemiş. Bakıp commit'le ya da geri al.
+Commit  Hangi işte hangi modelin çalışacağı ayardan değiştirilebilir.: 1 dosya commit'lenmemiş. Bakıp commit'le ya da geri al.
+Commit  Claude'a bağlı dört iş tek dosyada toplanır; başka yer ona sorar.: 1 dosya commit'lenmemiş. Bakıp commit'le ya da geri al.
+Commit  Başta bulunan eksiklerin gerçekten giderildiği sonda yeniden bakılarak gösterili: 1 dosya commit'lenmemiş. Bakıp commit'le ya da geri al.
+Commit  Panel kodunun tip hataları bağımlılık eklemeden editörde yakalanır.: 1 dosya commit'lenmemiş. Bakıp commit'le ya da geri al.
 Commit  Repo açılınca eklenti bilgisine repo adresi ve yazar adı yazılır.: 1 dosya commit'lenmemiş. Bakıp commit'le ya da geri al.
 Commit  Tanıtım belgelerindeki boş repo adresi yeri gerçek adresle doldurulur.: 1 dosya commit'lenmemiş. Bakıp commit'le ya da geri al.
-Commit  Başka projeye ait deneme dalı haritadan kaldırılır.: 6 dosya commit'lenmemiş. Bakıp commit'le ya da geri al.
+Commit  Başka projeye ait deneme dalı haritadan kaldırılır.: 5 dosya commit'lenmemiş. Bakıp commit'le ya da geri al.
 Commit  Başka projeye özgü kod ana motordan çıkarılıp o projeye taşınır.: 9 dosya commit'lenmemiş. Bakıp commit'le ya da geri al.
-Commit  Hiçbir işe bağlı olmayan 12 dosya commit'lenmemiş. Hangi işe ait olduğuna bak.
+Commit  Hiçbir işe bağlı olmayan 11 dosya commit'lenmemiş. Hangi işe ait olduğuna bak.
 Yolda   Sorgu düzeltmesi: MOT-BAS-2i gerçek ikinci projede uçtan uca deneme olarak [x] i: kanıt reddedildi (kanıt dosyası yok: yol-haritasi/alanlar/Motor/Başlangıç). Kanıtı düzeltip yeniden kapat.
-Yaz     /yh YAY-HER-1m
+Yolda   Harita ekran görüntüsü testi depodaki referans resimleri artık değiştirmez.: kanıt reddedildi (commit bulunamadı (C:\Projeler\yol-haritasi): 9f15d78a, 5cba). Kanıtı düzeltip yeniden kapat.
+Yolda   Koşuda sorun açıldı: Dokunulacak dosyada başka oturumun commit'siz değişikliği var Sorunu çöz ya da kapat.
+Yolda   Koşuda sorun açıldı: Dokunulacak dosyada başka oturumun commit'siz değişikliği var Sorunu çöz ya da kapat.
+Yolda   Koşuda sorun açıldı: Dokunulacak dosyada başka oturumun commit'siz değişikliği var Sorunu çöz ya da kapat.
+Yolda   Koşuda sorun açıldı: Dokunulacak dosyada başka oturumun commit'siz değişikliği var Sorunu çöz ya da kapat.
+Yaz     /yh sorular
 ──────────────────────────────────────────────────────────────
 ```

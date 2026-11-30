@@ -65,3 +65,40 @@ class SorunPanoTesti(KasaTesti):
         gorunum.uret(self.ayar)
         v = json.loads(haritaveri.yol(self.ayar).read_text(encoding="utf-8"))
         self.assertIn("sorunlar", v)
+
+
+class SorunOzetiTesti(KasaTesti):
+    def test_bos_ozet(self) -> None:
+        from yolharitasi import beyin
+
+        o = beyin.sorun_ozeti(self.harita(), [])
+        self.assertEqual((o["toplam"], o["kapanan"], o["dersli_yuzde"], o["yanlis_alarm_yuzde"]), (0, 0, None, None))
+        self.assertEqual(beyin.ozet_metni(o), "Sorun kaydı yok.")
+
+    def test_dagilim_sure_yanlis_alarm_ve_ders(self) -> None:
+        from datetime import datetime
+
+        from yolharitasi import beyin
+
+        islem.sorun(self.ayar, "be-ses-2", "Ses kesiliyor", "engel", cozum="yeni", sinif="hata")
+        islem.sorun(self.ayar, "be-ses-2", "Gürültü", "dis", sinif="dis")
+        olaylar = [
+            {"zaman": "2026-11-29T10:00:00+03:00", "olay": "sorun", "sorun": "S-0001"},
+            {"zaman": "2026-11-29T12:00:00+03:00", "olay": "sorun_kapandi", "sorun": "S-0001", "ders": "x.md"},
+            {"zaman": "2026-11-29T10:00:00+03:00", "olay": "sorun", "sorun": "S-0002"},
+        ]
+        h = self.harita()
+        h.sorunlar["S-0001"].durum = "kapali"
+        o = beyin.sorun_ozeti(h, olaylar, datetime.fromisoformat("2026-11-29T16:00:00+03:00"))
+        self.assertEqual(o["tur"], {"dis": 1, "engel": 1})
+        self.assertEqual(o["sinif"], {"dis": 1, "hata": 1})
+        self.assertEqual((o["toplam"], o["acik"], o["kapanan"]), (2, 1, 1))
+        self.assertEqual((o["kapanma_saat"], o["en_uzun_acik_saat"]), (2.0, 6.0))
+        self.assertEqual((o["dersli"], o["dersli_yuzde"]), (1, 100))
+        self.assertEqual((o["yanlis_alarm"], o["yanlis_alarm_yuzde"]), (0, 0))
+        self.assertIn("dersli kapanış 1 (%100)", beyin.ozet_metni(o))
+
+    def test_veride_ozet_var(self) -> None:
+        islem.sorun(self.ayar, "be-ses-2", "Ses kesiliyor", "engel", cozum="yeni")
+        v = haritaveri.veri(self.ayar, self.harita())
+        self.assertEqual(v["sorunlar"]["ozet"]["toplam"], 1)

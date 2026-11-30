@@ -20,7 +20,7 @@ efor: sonnet-medium
   - efor:: opus-high
   - oncelik:: P2
   - sade:: Bağlam doluluğu uydurulmaz; sıkıştırmadan önce iş durumu kendiliğinden kaydedilir.
-  - [?] **4a** Pencere bilinmiyorsa yüzde uydurulmasın; pencere ayardan ya da güvenilir kaynaktan (R-05) [id:: mot-vrm-4a] ^mot-vrm-4a
+  - [ ] **4a** Pencere bilinmiyorsa yüzde uydurulmasın; pencere ayardan ya da güvenilir kaynaktan (R-05) [id:: mot-vrm-4a] ^mot-vrm-4a
     - kabul:: 200 bin sessiz varsayılmaz; pencere ayarı ya da güvenilir model bilgisi yoksa yüzde 'bilinmiyor'; YENİ sohbet önerisi bilinmeyen yüzdeye dayanmaz; model bazlı değerler ayarda ve tahmin diye işaretli; testli
     - boyut:: M
     - efor:: opus-high
@@ -35,6 +35,7 @@ efor: sonnet-medium
     - sorun:: S-0046
     - sorun:: S-0047
     - sorun:: S-0048
+    - karar:: K-0182
   - [x] **4b** PreCompact kancası: model çağırmadan mekanik ara kayıt (R-06) [id:: mot-vrm-4b] ^mot-vrm-4b
     - kabul:: hooks.json PreCompact kaydı; ara.mekanik yeniden kullanılır; model / API çağrısı yok; aynı satır iki kez yazılmaz; bozuk girdide sessiz çıkış; Stop ile çakışmaz; payload alanları belgeye dayanır, uydurulmaz; testli
     - boyut:: M

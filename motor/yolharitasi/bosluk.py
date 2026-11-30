@@ -325,6 +325,48 @@ def _guvenlik(a: Asama, ayar: Ayar, kar: dict[str, Karar], h: Harita) -> None:
     a.ajan = "yh guvenlik tara --dugum <ID>; kritik açık kalmayınca yh bitti"
 
 
+def _planlar(a: Asama, ayar: Ayar, kar: dict[str, Karar], h: Harita) -> None:
+    """Faktör planları (F-0031, MOT-BAS-40b/41b): taslağı Claude yazar, onayı `yh hat planlar sor` tek turda alır; burada
+    kişiye sorulmaz. Faktör tamam: plan dosyası onaylı (imza gövdeyi tutar) ya da haritada `gec::` ile geçilmiş. Hepsi tamamsa
+    var; hiç plan ve geçilen yoksa eksik; arası kısmen. Onaydan sonra değişen plan (degisti) tamam sayılmaz."""
+    from . import faktor
+
+    kodlar = faktor.kodlar(ayar)
+    if not kodlar:
+        a.durum = "sonra"
+        a.kanit.append("faktör tablosu boş")
+        return
+    gecilen = {
+        str(m.deger("faktor")): str(m.deger("gec")) for m in h.maddeler.values() if m.deger("faktor") and m.deger("gec")
+    }
+    durumlar = {f: faktor.durum(ayar, f) for f in kodlar}
+    iz, eksik = [], []
+    for f in kodlar:
+        d = durumlar[f]
+        if d == "onayli":
+            iz.append(f"{f} (onaylı)")
+        elif f in gecilen:
+            iz.append(f"{f} (geçildi: {_kisa(gecilen[f], 40)})")
+        else:
+            eksik.append(f"{f} ({d})")
+    if iz:
+        a.kanit.append(", ".join(iz))
+    if not eksik:
+        a.durum = "var"
+        return
+    a.kanit.append(f"eksik: {', '.join(eksik)}")
+    baslamis = bool(iz) or any(d != "yok" for d in durumlar.values())
+    a.durum = "kısmen" if baslamis else "eksik"
+    adim = []
+    if any(d == "yok" for f, d in durumlar.items() if f not in gecilen):
+        adim.append("yh hat planlar ekle --sablon; yh hat planlar taslak (yarım projede: yh hat planlar yarim)")
+    if any(d == "taslak" for f, d in durumlar.items() if f not in gecilen):
+        adim.append("taslağı doldur; yh hat planlar sor (tek tur onay)")
+    if any(d == "degisti" for f, d in durumlar.items() if f not in gecilen):
+        adim.append("onaydan sonra değişen plan: yh hat planlar sor (yeniden onay)")
+    a.ajan = " · ".join(adim) + "; sonra yh hat planlar uygula"
+
+
 def _kapanis(a: Asama, ayar: Ayar, kar: dict[str, Karar], h: Harita) -> None:
     a.durum = "sonra"
     a.kanit.append("dal başına kod kapısı (2h); önce ayıklama (2f) ve yeni sıra (2g)")
@@ -337,6 +379,7 @@ DENETIM = {
     "indirme": _indirme,
     "dallar": _dallar,
     "kararlar": _kararlar,
+    "planlar": _planlar,
     "test": _test,
     "guvenlik": _guvenlik,
     "hesap": _hesap,

@@ -8,7 +8,7 @@ kaynağı `docs/TASARIM.md`; tamamı okunmaz, işin gerektirdiği bölüm (§) o
 - **Dil:** belgeler ve kullanıcıya görünen metin Türkçe, düz ve kısa.
 - **Python:** yalnız standart kitaplık, 3.11+. Çalıştırma: `py -3.12 -m yolharitasi …` (`motor/` PYTHONPATH'te). Venv yok: bu
   makinede yeni venv `python.exe` Uygulama Denetimi'ne takılıyor.
-- **Test:** `py -3.12 -m unittest discover -s tests -t .`; `uvx ruff check .` ve `uvx mypy motor` temiz olmalı.
+- **Test:** `py -3.12 -m unittest discover -s tests -t .`; `uvx ruff check .` ve `uvx --python 3.12 mypy motor` temiz olmalı (düz `uvx mypy` Uygulama Denetimi'ne takılır).
 - **Satır sonu:** LF (`.gitattributes`). Write aracı CRLF yazabilir; kontrol et.
 - **Sınır:** commit ve push kişiye sorulur. Paket ya da eklenti kurulumu, ağdan indirme ve başka proje deposuna yazma da kişiye
   sorulur. Kişinin Obsidian notlarının gövdesine kod dokunmaz.

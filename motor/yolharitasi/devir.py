@@ -295,6 +295,8 @@ def kart(ayar: Ayar, baglam: int | None = None, model: str = "", yaz: bool = Tru
         from . import kos
 
         satirlar.extend(f"Limit   {x}" for x in kos.limit_satirlari(ayar, datetime.now().timestamp()))
+        for s_ in kos.sonu_ozeti(ayar, h=h)["satirlar"]:  # MOT-KOS-48c: koşu sonu hatırlatması
+            satirlar.append(f"{'Commit' if s_['tur'] == 'commit' else 'Yolda':<8}{s_['metin']} {s_['ne_yapmali']}")
         eklenen = [k for k in oturum if k.get("olay") == "fikir_yerlesti"]
         if eklenen:
             e = eklenen[-1]

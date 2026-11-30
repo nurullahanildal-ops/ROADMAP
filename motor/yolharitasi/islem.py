@@ -142,7 +142,11 @@ def basla(
         kutu_degistir(m.alan.satirlar, m, "/")
         not_yaz(m.alan.yol, m.alan.satirlar)
         _olay(ayar, "basla", id=m.id, zorla=zorla or None, oturum=sid or None, cakisma_onayli=cakisma_onayli or None)
-        return _yukle(ayar).madde(m.id)
+    if m.deger("sonmadde"):
+        from . import sonmadde
+
+        sonmadde.baslarken(ayar, m.id)  # MOT-BAS-39a: son evre maddesinin sorusu başlarken her zaman kişiye
+    return _yukle(ayar).madde(m.id)
 
 
 def kisi_kapisi(m: Madde, turler: list[str]) -> str | None:

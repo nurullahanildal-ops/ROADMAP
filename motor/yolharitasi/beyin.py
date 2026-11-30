@@ -272,7 +272,85 @@ def ne_bitti(ayar: Ayar, h: Harita, arg: str) -> str:
     return _sinirla(f"{aralik}: {len(st)} kayıt\n" + "\n".join(st[-15:]) if st else f"{aralik}: kayıt yok")
 
 
+def sorun_ozeti(h: Harita, olaylar: list[dict[str, Any]], simdi: datetime | None = None) -> dict[str, Any]:
+    """Sorun mekanizmasının sağlığı (MOT-KOS-47). Yan etkisiz.
+
+    tur / sinif: tüm sorunların dağılımı. Açık kalma süresi: olay günlüğündeki `sorun` ve `sorun_kapandi` zamanından
+    (kapananlar için ortalama, açıklar için en uzun, saat). Yanlış alarm: çözüm maddesi olmadan kapanan, karar olmayan
+    sorun (kendiliğinden geçti ya da gereksiz açıldı). Dersli kapanış: kapanan sorunlardan dersi bağlı olanın oranı (%)."""
+    simdi = simdi or datetime.now().astimezone()
+    acildi: dict[str, datetime] = {}
+    kapandi: dict[str, datetime] = {}
+    dersli: set[str] = set()
+    for k in olaylar:
+        sid = str(k.get("sorun") or "")
+        try:
+            z = datetime.fromisoformat(str(k.get("zaman")))
+        except ValueError:
+            continue
+        if z.tzinfo is None:
+            z = z.astimezone()
+        if k.get("olay") == "sorun" and sid:
+            acildi.setdefault(sid, z)
+        elif k.get("olay") == "sorun_kapandi" and sid:
+            kapandi[sid] = z
+            if k.get("ders"):
+                dersli.add(sid)
+    tur: dict[str, int] = {}
+    sinif: dict[str, int] = {}
+    kapanan = [s for s in h.sorunlar.values() if s.durum != "acik"]
+    for s in h.sorunlar.values():
+        tur[s.tur or "?"] = tur.get(s.tur or "?", 0) + 1
+        if s.sinif:
+            sinif[s.sinif] = sinif.get(s.sinif, 0) + 1
+    sureler = [(kapandi[s.id] - acildi[s.id]).total_seconds() / 3600 for s in kapanan if s.id in kapandi and s.id in acildi]
+    acik_sure = [
+        (simdi - acildi[s.id]).total_seconds() / 3600 for s in h.sorunlar.values() if s.durum == "acik" and s.id in acildi
+    ]
+    adaylar = [s for s in kapanan if s.tur != "karar"]  # karar zaten çözüm maddesi taşımaz
+    yanlis = [s for s in adaylar if not s.cozum]
+    dersli_say = sum(1 for s in kapanan if s.id in dersli)
+    return {
+        "toplam": len(h.sorunlar),
+        "acik": len(h.sorunlar) - len(kapanan),
+        "kapanan": len(kapanan),
+        "tur": dict(sorted(tur.items())),
+        "sinif": dict(sorted(sinif.items())),
+        "kapanma_saat": round(sum(sureler) / len(sureler), 1) if sureler else None,
+        "en_uzun_acik_saat": round(max(acik_sure), 1) if acik_sure else None,
+        "yanlis_alarm": len(yanlis),
+        "yanlis_alarm_yuzde": round(100 * len(yanlis) / len(adaylar)) if adaylar else None,
+        "dersli": dersli_say,
+        "dersli_yuzde": round(100 * dersli_say / len(kapanan)) if kapanan else None,
+    }
+
+
+def ozet_metni(o: dict[str, Any]) -> str:
+    """`yh sorunlar --ozet` düz metni (panel şeridiyle aynı sayılar)."""
+    if not o["toplam"]:
+        return "Sorun kaydı yok."
+
+    def yuzde(x: int | None) -> str:
+        return "-" if x is None else f"%{x}"
+
+    def saat(x: float | None) -> str:
+        return "-" if x is None else (f"{x:g} sa" if x < 48 else f"{x / 24:.1f} gün")
+
+    return "\n".join(
+        [
+            f"{o['toplam']} sorun · {o['acik']} açık · {o['kapanan']} kapalı",
+            "tür: " + (", ".join(f"{k} {v}" for k, v in o["tur"].items()) or "-"),
+            "sınıf: " + (", ".join(f"{k} {v}" for k, v in o["sinif"].items()) or "-"),
+            f"ortalama kapanma {saat(o['kapanma_saat'])} · en uzun açık {saat(o['en_uzun_acik_saat'])}",
+            f"yanlış alarm {o['yanlis_alarm']} ({yuzde(o['yanlis_alarm_yuzde'])}, çözüm maddesiz kapanan engel/hata) · "
+            f"dersli kapanış {o['dersli']} ({yuzde(o['dersli_yuzde'])})",
+        ]
+    )
+
+
 def sorunlar(ayar: Ayar, h: Harita, arg: str) -> str:
+    if "--ozet" in arg or arg.strip() == "ozet":
+        return ozet_metni(sorun_ozeti(h, olay.oku(ayar.durum_dizini)))
     acik = [s for s in h.sorunlar.values() if s.durum == "acik"]
     if not acik:
         return "Açık sorun yok."

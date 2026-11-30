@@ -95,3 +95,113 @@ class GonderTesti(KasaTesti):
         self.assertIn("ENGELLENDİ", s)
         self.assertIn(".env", s)
         self.assertEqual(self.g("log", "--oneline").count("\n"), 0, "commit atılmadı")
+
+
+class UygulaTesti(GonderTesti):
+    """MOT-HRT-33b: kişinin onayıyla madde başına commit; sahipsiz yalnız kişi derse; gizli hiç girmez."""
+
+    def _komut(self, *a: str) -> tuple[int, str, str]:
+        out, err = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            rc = main(["--kok", str(self.kok), "commit", *a])
+        return rc, out.getvalue(), err.getvalue()
+
+    def _dosyalar(self, ref: str) -> list[str]:
+        return sorted(self.g("-c", "core.quotepath=off", "show", "--no-renames", "--name-only", "--format=", ref).splitlines())
+
+    def test_madde_basina_commit_sahipsiz_ve_gizli_kalir(self) -> None:
+        self.bagla("ses/")
+        self.yaz("çekirdek/ses.py", "x = 1\n")
+        self.yaz("ses/a [1].txt", "a\n")  # köşeli ayraç desen sayılmaz
+        self.yaz("serbest.txt", "kimsenin\n")
+        self.yaz(".env", "ANAHTAR=1\n")
+        self.yaz("yol-haritasi/yeni not.md", "n\n")
+        once = int(self.g("rev-list", "--count", "HEAD"))
+        rc, s, _ = self._komut("uygula")
+        self.assertEqual(rc, 0, s)
+        log = self.g("log", "--format=%s", f"-{int(self.g('rev-list', '--count', 'HEAD')) - once}").splitlines()
+        madde = [x for x in log if x.startswith("yh: BE-SES-3 ")]
+        self.assertEqual(len(madde), 1, log)
+        self.assertIn("yh: harita notları", log)
+        self.assertEqual(len(log), 2, "sahipsiz commit yok")
+        sha = self.g("log", "--format=%H", "--grep=^yh: BE-SES-3 ", "-n", "1")
+        self.assertEqual(self._dosyalar(sha), ["ses/a [1].txt", "çekirdek/ses.py"])
+        self.assertIn("Co-Authored-By", self.g("log", "-1", "--format=%B", sha))
+        kalan = self.g("status", "--porcelain", "-uall")
+        self.assertIn("serbest.txt", kalan)
+        self.assertIn(".env", kalan)
+        self.assertNotIn("ses.py", kalan)
+        self.assertIn("Sahipsiz 1 dosya", s)
+        self.assertIn("--sahipsiz", s)
+        self.assertIn("Push yapılmadı", s)
+
+    def test_sahipsiz_yalniz_kisi_derse(self) -> None:
+        self.yaz("serbest.txt", "a\n")
+        self.yaz("baska.txt", "b\n")
+        self.yaz(".env", "S=1\n")
+        rc, s, _ = self._komut("uygula", "--sahipsiz", "serbest.txt")
+        self.assertEqual(rc, 0, s)
+        self.assertEqual(self.g("log", "-1", "--format=%s"), "yh: sahipsiz dosyalar (kişi onayıyla)")
+        self.assertEqual(self._dosyalar("HEAD"), ["serbest.txt"])
+        rc, s, _ = self._komut("uygula", "--sahipsiz")
+        self.assertEqual(rc, 0, s)
+        self.assertEqual(self._dosyalar("HEAD"), ["baska.txt"])
+        self.assertIn(".env", self.g("status", "--porcelain", "-uall"), "gizli dosya --sahipsiz ile de girmez")
+
+    def test_sahipsiz_disi_yol_reddedilir_hicbir_sey_yazilmaz(self) -> None:
+        self.yaz("serbest.txt", "a\n")
+        self.yaz(".env", "S=1\n")
+        bas = self.g("rev-parse", "HEAD")
+        for yol in (".env", "cekirdek/ilk.txt", "yok.txt"):
+            rc, _, e = self._komut("uygula", "--sahipsiz", yol)
+            self.assertEqual(rc, 2)
+            self.assertIn("sahipsiz listesinde yok", e)
+        self.assertEqual(self.g("rev-parse", "HEAD"), bas)
+        self.assertEqual(self.g("diff", "--cached", "--name-only"), "", "indeks değişmedi")
+
+    def test_baska_indeks_girdisine_dokunmaz_ad_degisimi_tam(self) -> None:
+        self.bagla("ses/")
+        self.yaz("ses/eski.txt", "e\n")
+        self.yaz("serbest.txt", "s\n")
+        self.g("add", "-A")
+        self.g("commit", "-q", "-m", "hazırlık")
+        self.g("mv", "ses/eski.txt", "ses/yeni.txt")
+        self.yaz("serbest.txt", "s2\n")
+        self.g("add", "serbest.txt")  # kişinin kendi indeks girdisi: commit'e girmemeli
+        rc, s, _ = self._komut("uygula")
+        self.assertEqual(rc, 0, s)
+        self.assertEqual(self._dosyalar("HEAD"), ["ses/eski.txt", "ses/yeni.txt"], "ad değişimi tek commit")
+        self.assertEqual(self.g("diff", "--cached", "--name-only"), "serbest.txt", "kişinin indeksi yerinde")
+
+    def test_kapali_nedende_yazmaz(self) -> None:
+        self.bagla("ses/")
+        self.yaz("ses/a.txt", "a\n")
+        bas = self.g("rev-parse", "HEAD")
+        with mock.patch("yolharitasi.kos.baska_zincir", return_value="gece sürücüsü"):
+            rc, _, e = self._komut("uygula")
+        self.assertEqual(rc, 2)
+        self.assertIn("koşu sürüyor", e)
+        self.assertEqual(self.g("rev-parse", "HEAD"), bas)
+
+    def test_bos_ve_oneride_sahipsiz_bayragi_yok(self) -> None:
+        rc, s, _ = self._komut("uygula")
+        self.assertEqual(rc, 0)
+        self.assertIn("yok", s)
+        rc, _, e = self._komut("oneri", "--sahipsiz")
+        self.assertEqual(rc, 2)
+
+    def test_git_hatasi_raporlanir_digerleri_surer(self) -> None:
+        self.bagla("ses/")
+        self.yaz("ses/a.txt", "a\n")
+        self.yaz("yol-haritasi/yeni not.md", "n\n")
+        gercek = gonder._commit
+
+        def sahte(ayar, yollar, mesaj, eski):  # type: ignore[no-untyped-def]
+            return ("", "kanca reddetti") if mesaj.startswith("yh: BE-SES-3") else gercek(ayar, yollar, mesaj, eski)
+
+        with mock.patch("yolharitasi.gonder._commit", side_effect=sahte):
+            rc, _, e = self._komut("uygula")
+        self.assertEqual(rc, 2)
+        self.assertIn("YAPILAMADI", e)
+        self.assertIn("kanca reddetti", e)
+        self.assertEqual(self.g("log", "-1", "--format=%s"), "yh: harita notları")

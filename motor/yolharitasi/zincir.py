@@ -90,6 +90,17 @@ def yaz(ayar: Ayar, v: dict[str, Any]) -> None:
     gecici.replace(p)
 
 
+def ozet_cikar(cikti: str, kirpik: bool = False) -> str:
+    """Çıktının ilk içerik satırı: markdown başlığı (`# …`) ve boş satır atlanır, `**` işareti düşer (MOT-BAS-53).
+    İçerik satırı yoksa başlık metni (`#` olmadan). `kirpik`: çıktının başı kırpılmış, ilk (yarım) satır atlanır."""
+    satirlar = cikti.strip().splitlines()[1 if kirpik else 0 :]
+    temiz = [" ".join(x.replace("**", "").split()) for x in satirlar]
+    icerik = [x for x in temiz if x and not x.startswith("#")]
+    if icerik:
+        return icerik[0]
+    return next((x.lstrip("#").strip() for x in temiz if x.lstrip("#").strip()), "")
+
+
 def kaydet(
     ayar: Ayar, kod: str, girdi: str, cikti: str, ozet: str = "", bekliyor: bool = False, basla: float | None = None
 ) -> list[str]:
@@ -113,7 +124,7 @@ def kaydet(
     adimlar[kod] = {
         "girdi": girdi,
         "cikti": cikti[-OZET_SINIR * 4 :],
-        "ozet": (ozet or cikti.strip().splitlines()[0] if cikti.strip() else ozet)[:OZET_SINIR],
+        "ozet": (ozet or ozet_cikar(cikti))[:OZET_SINIR],
         "imza": imza,
         "zaman": int(time.time()),
         "basla": int(SURE_BASI if basla is None else basla),

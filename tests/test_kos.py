@@ -71,6 +71,16 @@ class KosTesti(KasaTesti):
         self.assertTrue(dur.startswith("DUR"), dur)
         self.assertNotIn("plan bitti", dur, "kişi kapısındaki iş açık kalır")
 
+    def test_bagimliligi_acik_yarim_madde_geri_birakilir(self) -> None:
+        from yolharitasi import olay, sahiplik
+
+        islem._kutu(self.ayar, self.iki, "/")  # bağımlılığı (bir) açıkken başlamış: eski koşu artığı
+        olay.yaz(self.ayar.durum_dizini, "basla", id=self.iki, oturum=sahiplik.kimlik())
+        p = kos.sonraki(self.ayar)
+        self.assertTrue(p.startswith(f"PAKET {self.kod(self.bir)}"), p)
+        self.assertEqual(self.harita().madde(self.iki).kutu, " ")
+        self.assertEqual(self.harita().madde(self.bir).kutu, "/")
+
     def test_kaydet_deneme_tekrar_sonra_sorun(self) -> None:
         kos.sonraki(self.ayar)
         t = kos.kaydet(self.ayar, self.bir, "durum: kapanmadı, test kırık")
@@ -442,6 +452,11 @@ class KosTesti(KasaTesti):
         self.assertIn(f"  - {self.kod(self.iki)}: İkinci iş", r, "açıklama yoksa başlık")
         d = kos.durum_metni(self.ayar)
         self.assertIn(f"biten {self.kod(self.bir)}: Birinci iş bitti, çıktı artık doğru", d)
+
+    def test_yalniz_bakis_canli_kayit_yazmaz(self) -> None:
+        """MOT-HRT-38: bekçi ve --baslatma sonraki(baslat=False) çağırır; panel sahte "çalışıyor" göstermesin."""
+        self.assertTrue(kos.sonraki(self.ayar, baslat=False).startswith("PAKET"))
+        self.assertEqual(kos.canli_oku(self.ayar), {})
 
     def test_bitti_canli_kaydi_kapandi_isaretler(self) -> None:
         """MOT-KOS-38: `kos kaydet` denmeden `yh bitti` ile kapanan madde başka sohbeti engellemez; ölçüm başlangıcı kalır."""

@@ -125,3 +125,33 @@ def dugme_satirlari(dg: list[dict[str, Any]]) -> list[str]:
 def kesif_satirlari(kok: Path, bul: Callable[[str], str | None] = shutil.which) -> list[str]:
     d = git_durumu(kok)
     return [git_satiri(d), *dugme_satirlari(dugmeler(d, toplama_arac.denetle(bul)))]
+
+
+OZET_OLAYI = "kosu_sonu_bir_kez"
+
+
+def sonu_ozeti_bir_kez(ayar: Any, an: str) -> list[str]:
+    """Koşu sonu özeti bir kez (MOT-BAS-36c): `an` = "kurulum" (yh init sonrası) ya da "ilk_kosu" (ilk koşu sonu).
+    Aynı an için ikinci çağrı boş döner; özet `kos.sonu_ozeti` + `kos.sonu_bolumleri` ile aynı satırlar. Boş özette
+    bile an işaretlenir (gösterilecek bir şey yoktu, yine bir kez). Satır yoksa liste boş."""
+    from . import kos, olay
+
+    if any(k.get("olay") == OZET_OLAYI and k.get("an") == an for k in olay.oku(ayar.durum_dizini)):
+        return []
+    satirlar = kos.sonu_bolumleri(kos.sonu_ozeti(ayar))
+    olay.yaz(ayar.durum_dizini, OZET_OLAYI, an=an, satir=sum(1 for s in satirlar if s.startswith("- ")))
+    if not satirlar:
+        return []
+    bas = "Kurulum sonrası özet" if an == "kurulum" else "İlk koşu sonu özeti"
+    return [f"# {bas} (bir kez gösterilir)", *satirlar]
+
+
+def ilk_kosu_mu(ayar: Any) -> bool:
+    """İlk koşu bitti ve ikincisi bitmedi mi? `kos_sur_bitti` sayılır; motor değişince yeniden başlama sayılmaz."""
+    from . import olay
+
+    biten = [
+        k for k in olay.oku(ayar.durum_dizini)
+        if k.get("olay") == "kos_sur_bitti" and not str(k.get("neden") or "").startswith("motor kodu değişti")
+    ]
+    return len(biten) == 1

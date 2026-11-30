@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import re
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -316,10 +317,11 @@ def kapi_cevabi_uygula(ayar: Ayar, kimlikler: set[str] | None = None) -> list[st
         if k.dugum not in son or k.id > son[k.dugum].id:
             son[k.dugum] = k
     uygulanan: list[str] = []
+    olumsuz = son_olumsuz_kararlar(ayar)
     for kimlik, k in son.items():
         h = Harita.yukle(ayar)
         m = h.maddeler.get(kimlik)
-        if m is None or m.kutu not in " /" or onayli(m) or not _onay_mi(k.cevap):
+        if m is None or m.kutu not in " /" or onayli(m) or not _onay_mi(k.cevap) or _sonra_olumsuz(olumsuz, kimlik, k):
             continue
         neden = kapi(h, m, otomatik=True)
         if not neden or not neden.startswith(("kapı: kişi", "kapı: korunan")):
@@ -386,15 +388,78 @@ def onden_uygula(ayar: Ayar) -> list[str]:
     if not son:
         return []
     uygulanan: list[str] = []
+    olumsuz = son_olumsuz_kararlar(ayar)
     for kimlik, k in son.items():
         h = Harita.yukle(ayar)
         m = h.maddeler.get(kimlik)
-        if m is None or m.kutu not in " /" or onayli(m) or not _onay_mi(k.cevap) or onden_bayat(k, m):
+        if (
+            m is None
+            or m.kutu not in " /"
+            or onayli(m)
+            or not _onay_mi(k.cevap)
+            or onden_bayat(k, m)
+            or _sonra_olumsuz(olumsuz, kimlik, k)
+        ):
             continue
         neden = kapi(h, m, otomatik=True)
         if not neden or not neden.startswith(("kapı: kişi", "kapı: korunan")):
             continue
         ayarla(ayar, m.id, "onay", f"kişi {k.tarih} önceden: {k.cevap} ({k.id})", f"süzgeç CEVAP: ön cevap {k.id}")
         olay.yaz(ayar.durum_dizini, "suzgec", sonuc="CEVAP", id=m.id, karar=k.id)
+        uygulanan.append(m.kod)
+    return uygulanan
+
+
+def _karar_no(kid: str) -> int:
+    m = re.search(r"K-(\d+)", kid or "")
+    return int(m.group(1)) if m else -1
+
+
+def son_olumsuz_kararlar(ayar: Ayar) -> dict[str, Karar]:
+    """Maddenin kişiden gelen SON cevabı olumsuzsa o karar (madde kimliği → karar). Olumlu son cevaplı madde yoktur."""
+    son: dict[str, Karar] = {}
+    for k in kararlar(ayar):
+        if k.kaynak != "kisi" or k.kapsam != "madde" or not k.dugum or not k.cevap.strip():
+            continue
+        if k.dugum not in son or _karar_no(k.id) > _karar_no(son[k.dugum].id):
+            son[k.dugum] = k
+    return {d: k for d, k in son.items() if not _onay_mi(k.cevap)}
+
+
+def _sonra_olumsuz(olumsuz: dict[str, Karar], kimlik: str, k: Karar) -> bool:
+    """Bu onay cevabından sonra kişi olumsuz cevap verdiyse eski onay uygulanmaz (MOT-KOS-40)."""
+    o = olumsuz.get(kimlik)
+    return o is not None and _karar_no(o.id) > _karar_no(k.id)
+
+
+def olumsuz_cevap_uygula(ayar: Ayar) -> list[str]:
+    """MOT-KOS-40: maddede eski onay (ör. "Şimdi yap") var ama kişinin sonraki cevabı olumsuz ("Düzende sorun var"):
+    onay geri çekilir (`onay:: ret …`), madde yeniden sorulur (`[?]`, soru olumsuz cevabı anar). Koşu maddeyi eski
+    onayla yeniden almaz. Uygulanan madde kodlarını döndürür."""
+    from . import islem
+    from .sira import onayli
+    from .yeniden import ayarla
+
+    olumsuz = son_olumsuz_kararlar(ayar)
+    if not olumsuz:
+        return []
+    uygulanan: list[str] = []
+    for kimlik, k in olumsuz.items():
+        m = Harita.yukle(ayar).maddeler.get(kimlik)
+        if m is None or m.kutu not in " /" or not onayli(m):
+            continue
+        onay_kaynak = _karar_no(str(m.deger("onay") or ""))
+        if onay_kaynak >= _karar_no(k.id):  # onay olumsuz cevaptan sonra verildi: geçerli
+            continue
+        ayarla(ayar, m.id, "onay", f"ret: kişi {k.tarih}: {k.cevap} ({k.id})", f"son cevap olumsuz {k.id}: eski onay geçmez")
+        konu = _kisa(m.deger("sade") or m.baslik, 90)
+        soru = (
+            f"{m.kod} {konu}: son cevabın '{_kisa(k.cevap, 60)}' oldu, eski onay geçersiz. Sorun ne; düzeldiyse koşu bu"
+            f" işi şimdi yapsın mı? ({KAPI_SORUSU})"
+        )
+        islem.sorun(ayar, m.id, soru, "karar", belirti=f"son kişi cevabı olumsuz ({k.id}); koşu eski onayla almadı")
+        evet = f"Evet, sorun giderildi; yap: {_kisa(konu, 50)}"
+        soru_alanlari_yaz(ayar, m.id, "", [evet, "Bekle: sorunu yazdım, önce o çözülsün", "Hayır: bu iş yapılmasın"], evet)
+        olay.yaz(ayar.durum_dizini, "kos_olumsuz_cevap", id=m.id, karar=k.id)
         uygulanan.append(m.kod)
     return uygulanan

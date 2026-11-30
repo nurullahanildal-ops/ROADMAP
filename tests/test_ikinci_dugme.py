@@ -5,14 +5,17 @@ from __future__ import annotations
 
 import io
 import json
+import os
 import shutil
 import subprocess
 import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
+from unittest import mock
 
 from tests.ornek import KasaTesti
-from yolharitasi import ikinci, islem
+from yolharitasi import ikinci, islem, kos, sahiplik
+from yolharitasi.hata import YhHata
 
 KOK = Path(__file__).resolve().parent.parent
 EXT = KOK / "eklenti" / "yh-harita" / "extension.js"
@@ -93,6 +96,62 @@ class BaslatTesti(KasaTesti):
             self.assertEqual(cli.main([*kok, "ikinci", yeni, "--denetle"]), 0)
             self.assertEqual(cli.main([*kok, "ikinci", yeni]), 2)
             self.assertEqual(cli.main([*kok, "ikinci", "ui-ajn-2"]), 1)
+
+
+class CanliKosuTesti(KasaTesti):
+    """MOT-KOS-41c: canlı koşu sürerken ikinci sohbette ID'siz basla / kos sonraki reddedilir; sürücünün seçimi ikinci
+    işi ve onunla çakışanı geçer."""
+
+    def test_idsiz_basla_reddedilir_idli_baslar(self) -> None:
+        kos.canli_surucu(self.ayar, os.getppid(), kip="kos")  # yaşayan başka süreç: sürücü
+        with mock.patch.dict(os.environ, {"YH_KOS_SURUCU": ""}):
+            with self.assertRaises(YhHata) as hata:
+                islem.basla(self.ayar, oturum="B")
+            self.assertIn("yh ikinci", str(hata.exception))
+            self.assertEqual(self.harita().madde("be-ses-2").kutu, " ", "sıradaki iş sürücüye kalır")
+            self.assertEqual(islem.basla(self.ayar, "ui-ajn-2b", oturum="B").kutu, "/", "ID'li başlatma serbest")
+
+    def test_surucunun_alt_oturumu_idsiz_baslar(self) -> None:
+        kos.canli_surucu(self.ayar, os.getppid(), kip="kos")
+        with mock.patch.dict(os.environ, {"YH_KOS_SURUCU": "1"}):
+            self.assertEqual(islem.basla(self.ayar, oturum="S").kod, "BE-SES-2")
+
+    def test_idsiz_basla_canli_kosu_yokken_serbest(self) -> None:
+        with mock.patch.dict(os.environ, {"YH_KOS_SURUCU": ""}):
+            self.assertEqual(islem.basla(self.ayar, oturum="B").kod, "BE-SES-2")
+
+    def test_kos_sonraki_ikinci_sohbette_reddedilir(self) -> None:
+        kos.canli_surucu(self.ayar, os.getppid(), kip="kos")
+        p = kos.sonraki(self.ayar, baglam_denetle=False)
+        self.assertTrue(p.startswith("DUR"), p)
+        self.assertIn("sürücü", p)
+        self.assertEqual(self.harita().madde("be-ses-2").kutu, " ")
+
+    def test_kos_sonraki_sohbet_kosusunda_ikinci_sohbet_reddedilir(self) -> None:
+        with mock.patch.dict(os.environ, {"CLAUDE_CODE_SESSION_ID": "aaaa1111-oturum"}):
+            self.assertTrue(kos.sonraki(self.ayar, baglam_denetle=False).startswith("PAKET"))
+        with mock.patch.dict(os.environ, {"CLAUDE_CODE_SESSION_ID": "bbbb2222-oturum", "YH_KOS_SURUCU": ""}):
+            p = kos.sonraki(self.ayar, baglam_denetle=False)
+            self.assertTrue(p.startswith("DUR") and "başka sohbette" in p, p)
+            with self.assertRaises(YhHata):
+                islem.basla(self.ayar)
+
+    def test_surucu_ikinci_isi_gecer(self) -> None:
+        cikis, yazi, _ = ikinci.baslat(self.ayar, "be-ses-2", oturum="B")
+        self.assertEqual(cikis, 0, yazi)
+        m, neden = sahiplik.sec(self.ayar, self.harita(), otomatik=True, oturum="S")
+        self.assertEqual((m.kod if m else None, neden), ("UI-AJN-2b", None))
+
+    def test_surucu_ikinci_isle_cakisani_gecer(self) -> None:
+        """İkinci iş BE-SES alanında: sürücü aynı alandaki sıradaki maddeyi (alan çakışması) de almaz."""
+        yeni = islem.ekle(self.ayar, "BE-SES", "Ses kaydı sıkıştırılır")
+        cikis, yazi, _ = ikinci.baslat(self.ayar, yeni, oturum="B")
+        self.assertEqual(cikis, 0, yazi)
+        m, neden = sahiplik.sec(self.ayar, self.harita(), otomatik=True, oturum="S")
+        self.assertEqual((m.kod if m else None, neden), ("UI-AJN-2b", None), "BE-SES-2 aynı alanda: geçilir")
+        p = kos.sonraki(self.ayar, baglam_denetle=False)
+        self.assertIn("UI-AJN-2b", p.splitlines()[0])
+        self.assertEqual(self.harita().madde("be-ses-2").kutu, " ")
 
 
 @unittest.skipUnless(NODE, "node yok")

@@ -22,6 +22,8 @@ class Sorun:
     cozum: str
     baslik: str
     sinif: str = ""
+    ciddiyet: str = ""  # yalnız `guvenlik` türünde: kritik | yuksek | orta | dusuk (MOT-BAS-37a)
+    dogrulama: str = ""  # genel denetim eşlemesi: dogrulandi | curutuldu (MOT-BAS-37b; yazan `yh guvenlik al`)
 
 
 def not_sirasi(yol: Path) -> tuple[str, str, int]:
@@ -76,6 +78,8 @@ class Harita:
                     cozum=sn.on_str("cozum").lower(),
                     baslik=sn.baslik.removeprefix(sid).strip(),
                     sinif=sn.on_str("sinif"),
+                    ciddiyet=sn.on_str("ciddiyet"),
+                    dogrulama=sn.on_str("dogrulama"),
                 )
         return h
 

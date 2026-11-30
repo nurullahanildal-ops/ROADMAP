@@ -58,8 +58,15 @@ def engel(v: dict[str, Any]) -> str:
 
 
 def _ozet(adimlar: dict[str, Any], kodlar: tuple[str, ...]) -> str:
+    """Adımın özeti; eski kayıtta özet yalnız başlıksa (`# Yeni sıra …`) çıktıdan ilk içerik satırı (MOT-BAS-53)."""
     for k in kodlar:
-        if (a := adimlar.get(k)) and (o := " ".join(str(a.get("ozet") or "").split())):
+        if not (a := adimlar.get(k)):
+            continue
+        o = " ".join(str(a.get("ozet") or "").split())
+        if o.startswith("#") or not o:
+            cikti = str(a.get("cikti") or "")
+            o = zincir.ozet_cikar(cikti, kirpik=len(cikti) >= zincir.OZET_SINIR * 4) or o.lstrip("#").strip()
+        if o:
             return o
     return "kayıt yok"
 
