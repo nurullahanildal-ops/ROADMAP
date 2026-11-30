@@ -16,12 +16,13 @@ kod: MOT-SRG
   - sade:: Bir kez cevaplanan sorgu sorusu her taramada yeniden karşına çıkmaz.
   - bulundu:: mot-bas-46
   - kanit:: test 1517/1517 OK; ruff temiz; mypy (uvx --python 3.12) temiz; test_sorgu_kalici BulguNo 3/3 + cevaplı bulgu yeniden taramada cevaplı kalır + ajan aynı bulguyu iki kez eklemez; eski kimlik (S-e78f56) onay turundan bulundu; dosya: motor/yolharitasi/sorgu_uygula.py
-- [ ] **6** Motorun açtığı maddeye kaynak yok denmesin [id:: mot-srg-6] ^mot-srg-6
+- [x] **6** Motorun açtığı maddeye kaynak yok denmesin [id:: mot-srg-6] ^mot-srg-6
   - kabul:: hat:: taşıyan ya da bulundu:: zinciri kaynaklı maddeye varan madde D bulgusu olmaz (test)
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/sorgu_tara.py
   - sade:: Yolda bulunan iş, onu bulan işin amacını taşır; boşuna uyarı çıkmaz.
   - bulundu:: mot-bas-46
+  - kanit:: test 1517/1517 OK; ruff temiz; mypy (uvx --python 3.12) temiz; test_sorgu_kalici bulundu zinciri kaynaklı; bu depoda sorgula tara D geçişi 0 (önce 1: MOT-BAS-52); dosya: motor/yolharitasi/sorgu_tara.py
 - [ ] **7** Öneri cevabı madde kodu olmayan bulguda da madde açsın [id:: mot-srg-7] ^mot-srg-7
   - kabul:: karar ya da dosya bulgusuna öneri cevabı kanıttan bulunan alanda kaynak:: K-NNNN maddesi açar (test)
   - efor:: sonnet-medium
