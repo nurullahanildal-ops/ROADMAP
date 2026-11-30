@@ -5005,3 +5005,26 @@
 {"zaman": "2026-11-30T19:57:25+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261130-195725", "sha": "c68655f8e0", "neden": "MOT-VRM-14 öncesi"}
 {"zaman": "2026-11-30T19:57:44+03:00", "olay": "bitti", "id": "mot-vrm-14", "kanit": "dosya: yol-haritasi/kararlar/K-0179 Denetim K6 görev başına token tavanı ne olsun.md (K-0185 ile güncellendi notu eklendi, LF)", "tur": ["dosya"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
 {"zaman": "2026-11-30T19:57:49+03:00", "olay": "kos_kaydet", "id": "mot-vrm-14", "sonuc": "tamam", "ozet": "durum: bitti · Eski token tavanı kararına, yeni kararla güncellendiğini ve artık ertelenmiş olmadığını söyleyen bir not ekledim.", "arac": 8, "token": 168577, "girdi": 16, "cache_okuma": 151943, "cache_yazma": 16618, "cikti": 1585, "model": "claude-haiku-5-5,claude-sonnet-5-5", "kademe": "sonnet-medium", "deneme": 1, "isabet": {"onerilen": 0, "okunan": 0, "ortak": 0, "eksik": 0, "okunmayan": 0, "eksik_ornek": []}, "sure": 24}
+{"zaman": "2026-11-30T19:57:50+03:00", "olay": "kos_commit", "id": "mot-vrm-14", "sha": "40ad654", "dosya": 9, "onek": "yh kos"}
+{"zaman": "2026-11-30T19:57:50+03:00", "olay": "kos_sur_tur", "id": "mot-vrm-14", "sonuc": "TAMAM"}
+{"zaman": "2026-11-30T19:57:52+03:00", "olay": "basla", "id": "yay-her-12", "zorla": null, "oturum": null, "cakisma_onayli": null}
+{"zaman": "2026-11-30T19:57:52+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261130-195752", "sha": "a9bc4a39bd", "neden": "YAY-HER-12 öncesi"}
+{"zaman": "2026-11-30T20:00:25+03:00", "olay": "ekle", "id": "mot-bas-66", "ust": null, "bulundu": "YAY-HER-12"}
+{"zaman": "2026-11-30T20:00:32+03:00", "olay": "ekle", "id": "mot-bas-67", "ust": null, "bulundu": "YAY-HER-12"}
+{"zaman": "2026-11-30T20:00:33+03:00", "olay": "ekle", "id": "mot-bas-68", "ust": null, "bulundu": "YAY-HER-12"}
+{"zaman": "2026-11-30T20:00:34+03:00", "olay": "ekle", "id": "mot-bas-69", "ust": null, "bulundu": "YAY-HER-12"}
+{"zaman": "2026-11-30T20:00:35+03:00", "olay": "ekle", "id": "mot-bas-70", "ust": null, "bulundu": "YAY-HER-12"}
+{"zaman": "2026-11-30T20:00:46+03:00", "olay": "soru", "id": "yay-her-12", "neden": "kapsam dışı"}
+{"zaman": "2026-11-30T20:01:01+03:00", "olay": "kos_kaydet", "id": "yay-her-12", "sonuc": "soru", "ozet": "Soruyu iş maddesine açtım. Önerim \"hepsi\": bütün öneriler uygulanır. İstersen taban testini dışarıda bırakabilir ya da konuları tek tek cevaplayabilirsin. Cevab", "arac": 31, "token": 1160576, "girdi": 62, "cache_okuma": 1109284, "cache_yazma": 51230, "cikti": 14328, "model": "claude-haiku-5-5,claude-opus-5-5", "kademe": "opus-high", "deneme": 1, "isabet": {"onerilen": 0, "okunan": 3, "ortak": 0, "eksik": 3, "okunmayan": 0, "eksik_ornek": ["motor/yolharitasi/bak.py", "motor/yolharitasi/sorgu_tara.py", "skills/yh/reference/hat.md"]}, "sure": 190}
+{"zaman": "2026-11-30T20:01:01+03:00", "olay": "kos_sur_tur", "id": "yay-her-12", "sonuc": "DUR"}
+{"zaman": "2026-11-30T20:01:03+03:00", "olay": "basla", "id": "mot-bas-66", "zorla": null, "oturum": null, "cakisma_onayli": null}
+{"zaman": "2026-11-30T20:01:04+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261130-200104", "sha": "75fde251c5", "neden": "MOT-BAS-66 öncesi"}
+{"zaman": "2026-11-30T20:01:05+03:00", "olay": "karar", "karar": "K-0191", "id": "yay-her-12", "kaynak": "kisi", "kapsam": "madde"}
+{"zaman": "2026-11-30T20:01:05+03:00", "olay": "cevap", "id": "yay-her-12", "karar": "K-0191", "ayni": null}
+{"zaman": "2026-11-30T20:04:02+03:00", "olay": "bitti", "id": "mot-bas-66", "kanit": "test: tests.test_bak 4/4 OK (yeni test_ad_ortasinda_defter_sozcugu); ruff temiz; dosya: motor/yolharitasi/bak.py, tests/test_bak.py", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-30T20:04:17+03:00", "olay": "istek_ekle", "id": "I-0009", "tur": "sorun", "hedef": "S-0044"}
+{"zaman": "2026-11-30T20:04:24+03:00", "olay": "istek_ekle", "id": "I-0010", "tur": "sorun", "hedef": "S-0045"}
+{"zaman": "2026-11-30T20:04:25+03:00", "olay": "istek_ekle", "id": "I-0011", "tur": "sorun", "hedef": "S-0046"}
+{"zaman": "2026-11-30T20:04:27+03:00", "olay": "istek_ekle", "id": "I-0012", "tur": "sorun", "hedef": "S-0047"}
+{"zaman": "2026-11-30T20:04:31+03:00", "olay": "istek_ekle", "id": "I-0013", "tur": "sorun", "hedef": "S-0048"}
+{"zaman": "2026-11-30T20:13:25+03:00", "olay": "kos_kaydet", "id": "mot-bas-66", "sonuc": "tamam", "ozet": "`PreCompact` kancasını beklenen listeye eklemek ya da kancayı kaldırmak ayrı bir iş ve bu paketin dışında. Çözmem için `yh kos onceki-test` ile önceki test hata", "arac": 23, "token": 63743, "girdi": 4, "cache_okuma": 62508, "cache_yazma": 1231, "cikti": 513, "model": "claude-haiku-5-5,claude-sonnet-5-5", "kademe": "sonnet-low", "deneme": 1, "isabet": {"onerilen": 1, "okunan": 3, "ortak": 1, "eksik": 2, "okunmayan": 0, "eksik_ornek": ["README.md", "tests/test_bak.py"]}, "sure": 741}

@@ -25,3 +25,31 @@ efor: opus-high
   - efor:: sonnet-medium
   - bulundu:: mot-bas-2i
   - kanit:: kişi: K-0163 · dosya: yol-haritasi/alanlar/Motor/Başlangıç hattı 2 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak.md (2i başlığı daraltılmış, 'gerçek ikinci projede baştan sona' ifadesi 0 geçiyor) · ölçüm sorgula tara A-J 0 bulgu; MOT-BAS-23/45/54 ile aynı düzeltme, gerçek proje denemesi YAY-HER-12
+- [x] **66** Yarım hat: ad ortasında STATE / günlük / devam geçen defterler tanınmıyor [id:: mot-bas-66] ^mot-bas-66
+  - kabul:: WORK_STATE.md, v2_gunluk.md, V2_DEVAM.md defter sayılır; test
+  - efor:: sonnet-low
+  - dosyalar:: motor/yolharitasi/bak.py
+  - sade:: Kişinin kaldığı yeri yazdığı dosya adı başka sözle başlıyorsa yh onu görmüyor.
+  - bulundu:: yay-her-12
+  - kanit:: test: tests.test_bak 4/4 OK (yeni test_ad_ortasinda_defter_sozcugu); ruff temiz; dosya: motor/yolharitasi/bak.py, tests/test_bak.py
+- [ ] **67** yh yarim --hepsi kurulmamış projede tek satır hatayla duruyor [id:: mot-bas-67] ^mot-bas-67
+  - kabul:: kurulmamış kökte --hepsi keşfi yapar ve init komutunu söyler ya da kişiye sorar; test
+  - efor:: sonnet-medium
+  - sade:: Yeni projede tek komut ilk adımda kalıyor, ne yapılacağını söylemiyor.
+  - bulundu:: yay-her-12
+- [ ] **68** Sorgu paketi yük taşıyan seçim olarak yh'nin kendi hat maddelerini veriyor, projenin kararlarını değil [id:: mot-bas-68] ^mot-bas-68
+  - kabul:: yarım hatta paket hat:: yarim maddelerini almaz; projede bulunan ADR / karar belgeleri girer; test
+  - efor:: sonnet-medium
+  - dosyalar:: motor/yolharitasi/sorgu_tara.py
+  - sade:: Denetçiye projenin kendi kararları yerine yh'nin iş adımları gösteriliyor.
+  - bulundu:: yay-her-12
+- [ ] **69** Onay turu: durma satırı 13 konu, soru 12 konu diyor [id:: mot-bas-69] ^mot-bas-69
+  - kabul:: birleşen konu iki yerde aynı sayılır; test
+  - efor:: sonnet-medium
+  - sade:: Kişiye bekleyen soru sayısı iki yerde farklı görünüyor.
+  - bulundu:: yay-her-12
+- [ ] **70** Ajan sorgu bulgusu motor bulgusuyla aynıysa onay turunda iki ayrı konu oluyor [id:: mot-bas-70] ^mot-bas-70
+  - kabul:: aynı dosya:satır ve aynı konu tek soru olur; test
+  - efor:: sonnet-medium
+  - sade:: Aynı sorun kişiye iki kez soruluyor.
+  - bulundu:: yay-her-12

@@ -114,6 +114,14 @@ class BakTesti(unittest.TestCase):
         self.assertIn("**Commit'lenmemiş:** —", bolum)
         self.assertIn("STATE.md", bolum, "defterler git olmadan da bulunur")
 
+    def test_ad_ortasinda_defter_sozcugu(self) -> None:
+        d = self.d / "ortada"
+        d.mkdir()
+        for ad in ("WORK_STATE.md", "v2_gunluk.md", "V2_DEVAM.md", "release-notes.md", "readme.md"):
+            (d / ad).write_text("# x\n", encoding="utf-8")
+        adlar = {p.name for p in bak.defterler(d)}
+        self.assertEqual(adlar, {"WORK_STATE.md", "v2_gunluk.md", "V2_DEVAM.md"})
+
 
 if __name__ == "__main__":
     unittest.main()

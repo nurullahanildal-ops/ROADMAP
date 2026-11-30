@@ -13,14 +13,15 @@ kaynak: "[[00 Proje Tanıtımı]]"
   - kisi:: onay
   - kaynak:: K-0163
   - sade:: Yarım proje hattı bir kez gerçek bir projede baştan sona sınanır.
-  - soru:: Yarım hat denemesi hangi gerçek projenin kopyasında, sen başındayken yapılsın? Kopya geçici klasöre alınır, asıl projeye dokunulmaz; amaç sorularını sen cevaplarsın; onaylıyor musun?
+  - soru:: Yarım hat denemesi (Varez Modelleme Agent kopyası) 20 adımın 19'unu geçti, son adım tek onay turu: 12 konu (amaç cümlesi, taban testi, 5 sorgu bulgusu, 2 araç önerisi, boşluk, toplama, ayıklama). Kopyada nasıl cevaplayayım? Asıl projeye dokunulmaz; onaylıyor musun?
   - sorun:: S-0050
-  - karar:: K-0186
+  - karar:: K-0191
   - onay:: kişi 2026-11-30: Evet, yap: yol haritası bitince ikinci projenin kopyasında yh yarim --hepsi kişi… (panelden, 2026-11-30) (K-0183)
-  - secenek:: VarezIntercomApp (Eylül'den beri yarım, 26 kaydedilmemiş değişiklik)
-  - secenek:: Varez Modelleme Agent (10 kaydedilmemiş değişiklik)
-  - secenek:: Onur BukalemunColors (yakın tarihli, 1 değişiklik)
-  - oneri:: VarezIntercomApp (Eylül'den beri yarım, 26 kaydedilmemiş değişiklik)
+  - secenek:: Hepsi önerildiği gibi (hepsi)
+  - secenek:: Hepsi önerildiği gibi ama taban testi çalışmasın (hepsi; 2: hayır)
+  - secenek:: Konuları tek tek ben cevaplayacağım
+  - oneri:: Hepsi önerildiği gibi (hepsi)
+  - bulunan:: 1/5
 - [ ] **13** Token tasarrufu ikinci projede gerçek sayımla ölçülür [id:: yay-her-13] [dependsOn:: yay-her-12] ^yay-her-13
   - kabul:: ikinci projede 3 soru türü (nerede kaldık, dosya yeri, karar) motorlu ve motorsuz; oturumun gerçek girdi token sayısıyla; sonuç K-0071'e yazılır
   - efor:: sonnet-medium
