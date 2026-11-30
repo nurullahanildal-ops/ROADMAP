@@ -17,3 +17,10 @@ efor: opus-high
   - efor:: sonnet-medium
   - bulundu:: mot-bas-2i
   - kanit:: kişi: K-0173 · test tests/test_bekci.py 4/4 (test_obur_proje_adi_yok depo dışı listeyle); git grep -i ikinci proje adı 0 eşleşme; dosya: motor/yolharitasi/gizlilik.py
+- [x] **64** Sorgu düzeltmesi: K-0102 'yarım hattı tek komutla süren akış yok' bayat: yh yarim --hepsi var (MOT [id:: mot-bas-64] ^mot-bas-64
+  - efor:: sonnet-medium
+  - bulundu:: mot-bas-46
+  - kanit:: dosya: yol-haritasi/kararlar/K-0102 Yarım proje koşusunu baştan sona tek komutla başlatan akış yok.md · ölçüm sorgula tara A-J 0 bulgu, K-0102 anılmıyor
+- [ ] **65** Sorgu düzeltmesi: MOT-BAS-2i 'gerçek ikinci projede baştan sona dener' diyor, kanıt sahte STATE ku [id:: mot-bas-65] ^mot-bas-65
+  - efor:: sonnet-medium
+  - bulundu:: mot-bas-2i

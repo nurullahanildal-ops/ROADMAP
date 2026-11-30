@@ -34,3 +34,6 @@ efor: sonnet-medium
   - sade:: Arşiv hazır ama henüz kendiliğinden çalışmıyor; bir komuta bağlanmalı.
   - bulundu:: mot-vrm-9c
   - kanit:: test: tests/test_olay_arsiv.py 2 yeni test (arsivle_gerekirse eşik, oku_son canlı→arşiv); tam takım 1615 test, tek hata test_baslatici PreCompact (önceden var, bu işle ilgisiz); ruff temiz; mypy temiz; dosya: motor/yolharitasi/olay.py, cli.py, kos.py, guvenlik.py, koruma.py
+- [ ] **14** Sorgu düzeltmesi: K-0179 hâlâ 'sayısal eşik YOK (ERTELENDİ)' diyor; K-0185 bugün 2,5 M'de uyar, du [id:: mot-vrm-14] ^mot-vrm-14
+  - kaynak:: K-0189
+  - efor:: sonnet-medium

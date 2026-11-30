@@ -4955,3 +4955,40 @@
 {"zaman": "2026-11-30T18:58:50+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261130-185850", "sha": "d379485cf1", "neden": "MOT-VRM-13 öncesi"}
 {"zaman": "2026-11-30T19:10:51+03:00", "olay": "bitti", "id": "mot-vrm-13", "kanit": "test: tests/test_olay_arsiv.py 2 yeni test (arsivle_gerekirse eşik, oku_son canlı→arşiv); tam takım 1615 test, tek hata test_baslatici PreCompact (önceden var, bu işle ilgisiz); ruff temiz; mypy temiz; dosya: motor/yolharitasi/olay.py, cli.py, kos.py, guvenlik.py, koruma.py", "tur": ["dosya"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
 {"zaman": "2026-11-30T19:10:56+03:00", "olay": "kos_kaydet", "id": "mot-vrm-13", "sonuc": "tamam", "ozet": "durum: bitti · Günlük eşiği aşınca komut sonunda kendiliğinden arşive taşınır; sık okuyanlar önce canlı günlüğe bakar, hızlanır.", "arac": 14, "token": 481488, "girdi": 30, "cache_okuma": 448322, "cache_yazma": 33136, "cikti": 7306, "model": "claude-haiku-5-5,claude-sonnet-5-5", "kademe": "sonnet-medium", "deneme": 1, "isabet": {"onerilen": 0, "okunan": 9, "ortak": 0, "eksik": 9, "okunmayan": 0, "eksik_ornek": ["motor/yolharitasi/cli.py", "motor/yolharitasi/guvenlik.py", "motor/yolharitasi/istek.py", "motor/yolharitasi/kanca.py", "motor/yolharitasi/koruma.py"]}, "sure": 726}
+{"zaman": "2026-11-30T19:10:56+03:00", "olay": "kos_commit", "id": "mot-vrm-13", "sha": "0f92e81", "dosya": 15, "onek": "yh kos"}
+{"zaman": "2026-11-30T19:10:56+03:00", "olay": "kos_sur_tur", "id": "mot-vrm-13", "sonuc": "TAMAM"}
+{"zaman": "2026-11-30T19:10:57+03:00", "olay": "kos_sur_bitti", "neden": "motor kodu değişti: sürücü yeni süreçte yeniden başlıyor"}
+{"zaman": "2026-11-30T19:10:57+03:00", "olay": "kos_devret", "pid": 34508, "azami": 86, "kip": "kos"}
+{"zaman": "2026-11-30T19:10:57+03:00", "olay": "kos_sur_basla", "kip": "kos"}
+{"zaman": "2026-11-30T19:10:58+03:00", "olay": "basla", "id": "yay-her-12", "zorla": null, "oturum": null, "cakisma_onayli": null}
+{"zaman": "2026-11-30T19:10:58+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261130-191058", "sha": "8cdb04a3da", "neden": "YAY-HER-12 öncesi"}
+{"zaman": "2026-11-30T19:11:35+03:00", "olay": "soru", "id": "yay-her-12", "neden": "kapsam dışı"}
+{"zaman": "2026-11-30T19:11:43+03:00", "olay": "kos_kaydet", "id": "yay-her-12", "sonuc": "soru", "ozet": "durum: soru · deneme senin gözetimini istiyor: hangi projenin kopyasında yapılacağını sordum, önerim VarezIntercomApp", "arac": 9, "token": 245327, "girdi": 20, "cache_okuma": 222785, "cache_yazma": 22522, "cikti": 3424, "model": "claude-haiku-5-5,claude-opus-5-5", "kademe": "opus-high", "deneme": 1, "isabet": {"onerilen": 0, "okunan": 1, "ortak": 0, "eksik": 1, "okunmayan": 0, "eksik_ornek": ["yol-haritasi/_durum/olaylar.jsonl"]}, "sure": 45}
+{"zaman": "2026-11-30T19:11:43+03:00", "olay": "kos_sur_tur", "id": "yay-her-12", "sonuc": "DUR"}
+{"zaman": "2026-11-30T19:11:45+03:00", "olay": "kos_sur_bitti", "neden": "DUR kişi: 1 soru bekliyor · 1 madde atlandı (yh sor bekleyen_sorular)"}
+{"zaman": "2026-11-30T19:28:14+03:00", "olay": "karar", "karar": "K-0186", "id": "yay-her-12", "kaynak": "kisi", "kapsam": "madde"}
+{"zaman": "2026-11-30T19:28:14+03:00", "olay": "cevap", "id": "yay-her-12", "karar": "K-0186", "ayni": null}
+{"zaman": "2026-11-30T19:29:12+03:00", "olay": "sorgu", "eylem": "tara", "toplam": 2, "tasan": 0, "sayim": {"A": 0, "B": 0, "C": 0, "D": 2, "E": 0, "F": 0, "G": 0, "H": 0, "I": 0, "J": 0}}
+{"zaman": "2026-11-30T19:30:51+03:00", "olay": "sorgu", "eylem": "uygula", "yama": 0, "cevap": 0, "soru": 5}
+{"zaman": "2026-11-30T19:32:06+03:00", "olay": "karar", "karar": "K-0187", "id": "MOT-BAS-46", "kaynak": "kisi", "kapsam": "madde"}
+{"zaman": "2026-11-30T19:32:06+03:00", "olay": "ekle", "id": "mot-bas-64", "ust": null, "bulundu": "mot-bas-46"}
+{"zaman": "2026-11-30T19:32:06+03:00", "olay": "sorgu", "eylem": "uygula", "yama": 0, "cevap": 1, "soru": 5}
+{"zaman": "2026-11-30T19:32:06+03:00", "olay": "karar", "karar": "K-0188", "id": null, "kaynak": "kisi", "kapsam": "proje"}
+{"zaman": "2026-11-30T19:32:06+03:00", "olay": "sorgu", "eylem": "uygula", "yama": 0, "cevap": 1, "soru": 4}
+{"zaman": "2026-11-30T19:32:06+03:00", "olay": "karar", "karar": "K-0189", "id": null, "kaynak": "kisi", "kapsam": "proje"}
+{"zaman": "2026-11-30T19:32:06+03:00", "olay": "ekle", "id": "mot-vrm-14", "ust": null, "bulundu": null}
+{"zaman": "2026-11-30T19:32:06+03:00", "olay": "sorgu", "eylem": "uygula", "yama": 0, "cevap": 1, "soru": 3}
+{"zaman": "2026-11-30T19:32:06+03:00", "olay": "karar", "karar": "K-0190", "id": "MOT-BAS-2i", "kaynak": "kisi", "kapsam": "madde"}
+{"zaman": "2026-11-30T19:32:06+03:00", "olay": "ekle", "id": "mot-bas-65", "ust": null, "bulundu": "mot-bas-2i"}
+{"zaman": "2026-11-30T19:32:06+03:00", "olay": "sorgu", "eylem": "uygula", "yama": 0, "cevap": 1, "soru": 2}
+{"zaman": "2026-11-30T19:32:09+03:00", "olay": "devir", "model": "sonnet", "sohbet": "YENİ", "siradaki": "mot-bas-64"}
+{"zaman": "2026-11-30T19:40:35+03:00", "olay": "git_red", "komut": "PYTHONPATH=motor py -3.12 -m unittest discover -s tests -t . -k harita -k eklenti 2>&1 | grep -E \"^(FAIL|ERROR):|AssertionError|Error:\" | head -30; git stash -q && PYTHONPATH=motor py -3.12 -m unittes", "surucu": false}
+{"zaman": "2026-11-30T19:56:09+03:00", "olay": "kos_devret", "pid": 29832, "azami": 100, "kip": "kos"}
+{"zaman": "2026-11-30T19:56:10+03:00", "olay": "kos_sur_basla", "kip": "kos"}
+{"zaman": "2026-11-30T19:56:10+03:00", "olay": "basla", "id": "mot-bas-64", "zorla": null, "oturum": null, "cakisma_onayli": null}
+{"zaman": "2026-11-30T19:56:11+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261130-195611", "sha": "88b66bc7f5", "neden": "MOT-BAS-64 öncesi"}
+{"zaman": "2026-11-30T19:56:30+03:00", "olay": "sorgu", "eylem": "tara", "toplam": 2, "tasan": 0, "sayim": {"A": 0, "B": 0, "C": 0, "D": 2, "E": 0, "F": 0, "G": 0, "H": 0, "I": 0, "J": 0}}
+{"zaman": "2026-11-30T19:56:32+03:00", "olay": "sorgu", "eylem": "tara", "toplam": 2, "tasan": 0, "sayim": {"A": 0, "B": 0, "C": 0, "D": 2, "E": 0, "F": 0, "G": 0, "H": 0, "I": 0, "J": 0}}
+{"zaman": "2026-11-30T19:56:39+03:00", "olay": "bitti_reddi", "id": "mot-bas-64", "neden": "kanıt tanınmadı: commit SHA, `test N/N`, `ölçüm ... sayı`, `dosya: yol`, `fikir: F-NNNN` ya da `kişi: ...` gerekir"}
+{"zaman": "2026-11-30T19:56:42+03:00", "olay": "bitti", "id": "mot-bas-64", "kanit": "dosya: yol-haritasi/kararlar/K-0102 Yarım proje koşusunu baştan sona tek komutla başlatan akış yok.md · ölçüm sorgula tara A-J 0 bulgu, K-0102 anılmıyor", "tur": ["dosya", "ölçüm"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-30T19:56:50+03:00", "olay": "kos_kaydet", "id": "mot-bas-64", "sonuc": "tamam", "ozet": "- **KRİTİK bulgu:** K-0102'den gelen KRİTİK bulgu taramadan değil, LLM merceğinden çıkmıştı. Bu yüzden `sorgu_tara.py` içinde değiştirilecek bir şey çıkmadı.", "arac": 10, "token": 271449, "girdi": 22, "cache_okuma": 248147, "cache_yazma": 23280, "cikti": 2635, "model": "claude-haiku-5-5,claude-sonnet-5-5", "kademe": "sonnet-medium", "deneme": 1, "isabet": {"onerilen": 0, "okunan": 3, "ortak": 0, "eksik": 3, "okunmayan": 0, "eksik_ornek": ["motor/yolharitasi/sorgu_tara.py", "tests/test_sorgu_tara.py", "yol-haritasi/_durum/sorgu.json"]}, "sure": 40}

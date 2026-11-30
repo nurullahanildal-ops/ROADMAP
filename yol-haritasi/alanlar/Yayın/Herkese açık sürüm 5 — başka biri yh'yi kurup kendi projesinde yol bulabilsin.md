@@ -13,14 +13,14 @@ kaynak: "[[00 Proje Tanıtımı]]"
   - kisi:: onay
   - kaynak:: K-0163
   - sade:: Yarım proje hattı bir kez gerçek bir projede baştan sona sınanır.
-  - soru:: YAY-HER-12 Yarım proje hattı bir kez gerçek bir projede baştan sona sınanır: bu iş senin onayını istiyor (onay). Koşu bu işi şimdi yapsın mı; onaylıyor musun? (verilirse maddeye `onay:: kisi` yazılır); onaylıyor musun?
+  - soru:: Yarım hat denemesi hangi gerçek projenin kopyasında, sen başındayken yapılsın? Kopya geçici klasöre alınır, asıl projeye dokunulmaz; amaç sorularını sen cevaplarsın; onaylıyor musun?
   - sorun:: S-0050
-  - secenek:: Evet, yap: yol haritası bitince ikinci projenin kopyasında yh yarim --hepsi kişi…
-  - secenek:: Bekle: önce onay işini ben yapayım
-  - secenek:: Hayır: Yarım proje hattı bir kez gerçek bir projede başt… yapılmasın
-  - oneri:: Evet, yap: yol haritası bitince ikinci projenin kopyasında yh yarim --hepsi kişi…
-  - karar:: K-0183
+  - karar:: K-0186
   - onay:: kişi 2026-11-30: Evet, yap: yol haritası bitince ikinci projenin kopyasında yh yarim --hepsi kişi… (panelden, 2026-11-30) (K-0183)
+  - secenek:: VarezIntercomApp (Eylül'den beri yarım, 26 kaydedilmemiş değişiklik)
+  - secenek:: Varez Modelleme Agent (10 kaydedilmemiş değişiklik)
+  - secenek:: Onur BukalemunColors (yakın tarihli, 1 değişiklik)
+  - oneri:: VarezIntercomApp (Eylül'den beri yarım, 26 kaydedilmemiş değişiklik)
 - [ ] **13** Token tasarrufu ikinci projede gerçek sayımla ölçülür [id:: yay-her-13] [dependsOn:: yay-her-12] ^yay-her-13
   - kabul:: ikinci projede 3 soru türü (nerede kaldık, dosya yeri, karar) motorlu ve motorsuz; oturumun gerçek girdi token sayısıyla; sonuç K-0071'e yazılır
   - efor:: sonnet-medium

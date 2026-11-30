@@ -268,27 +268,94 @@
       "durum": "karar",
       "karar": "K-0173",
       "madde": "mot-bas-63"
+    },
+    {
+      "mercek": "varsayim",
+      "onem": "YÜKSEK",
+      "ozet": "K-0102 'yarım hattı tek komutla süren akış yok' bayat: yh yarim --hepsi var (MOT-BAS-46) ve yh-kur kurulumdan sonra onu başlatıyor (K-0172). Motor bu bayat karardan her taramada KRİTİK üretiyor.",
+      "kanit": "motor/yolharitasi/cli.py:113",
+      "oneri": "K-0102'ye K-0172 ile kapandı notu düş; tarama kapanmış kararı yük taşıyan seçim saymasın.",
+      "durum": "karar",
+      "karar": "K-0187",
+      "madde": "mot-bas-64"
+    },
+    {
+      "mercek": "amac",
+      "onem": "ORTA",
+      "ozet": "K-0179 hâlâ 'sayısal eşik YOK (ERTELENDİ)' diyor; K-0185 bugün 2,5 M'de uyar, durdurma yok kararını verdi.",
+      "kanit": "yol-haritasi/kararlar/K-0179 Denetim K6 görev başına token tavanı ne olsun.md:12",
+      "oneri": "K-0179'a K-0185 ile güncellendi notu.",
+      "durum": "karar",
+      "karar": "K-0189",
+      "madde": "mot-vrm-14"
+    },
+    {
+      "mercek": "varsayim",
+      "onem": "ORTA",
+      "ozet": "MOT-BAS-2i 'gerçek ikinci projede baştan sona dener' diyor, kanıt sahte STATE kullanan yapay test; gerçek deneme YAY-HER-12'de (K-0186 onaylı).",
+      "kanit": "tests/test_yarim_uctan_uca.py:20",
+      "oneri": "MOT-BAS-2i notuna kanıtın YAY-HER-12 ile tamamlanacağı bağı.",
+      "durum": "karar",
+      "karar": "K-0190",
+      "madde": "mot-bas-65"
+    },
+    {
+      "mercek": "varsayim",
+      "onem": "ORTA",
+      "ozet": "K-0071 'Obsidian token tasarrufu için gerekli değil' öncülü ölçüm izi taşımıyor.",
+      "kanit": "yol-haritasi/kararlar/K-0071 Obsidian token tasarrufu için gerekli değil (bilgiyi motor çekiyor).md:1",
+      "oneri": "En ucuz test: aynı soruya motor çekişi ile Obsidian notu okuma token'ını kos ölçümüyle karşılaştır; ya da kararı ölçümsüz olarak koru.",
+      "durum": "karar",
+      "karar": "K-0188"
+    },
+    {
+      "gecis": "D",
+      "onem": "DÜŞÜK",
+      "ozet": "MOT-VRM-8a kaynak:: yok (amaçtaki cümle yazılmamış)",
+      "kanit": "yol-haritasi/alanlar/Motor/Verim ve güvence 3 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test.md:43",
+      "mercek": "motor"
+    },
+    {
+      "gecis": "D",
+      "onem": "DÜŞÜK",
+      "ozet": "MOT-VRM-9b kaynak:: yok (amaçtaki cümle yazılmamış)",
+      "kanit": "yol-haritasi/alanlar/Motor/Verim ve güvence 3 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test.md:63",
+      "mercek": "motor"
     }
   ],
   "motor": {
-    "zaman": "2026-11-30T13:17:18+03:00",
-    "toplam": 0,
+    "zaman": "2026-11-30T19:56:32+03:00",
+    "toplam": 2,
     "tasan": 0,
     "sayim": {
       "A": 0,
       "B": 0,
       "C": 0,
-      "D": 0,
+      "D": 2,
       "E": 0,
       "F": 0,
       "G": 0,
       "H": 0,
-      "I": 0
+      "I": 0,
+      "J": 0
     }
   },
   "taban": {
-    "bitmis": 474,
+    "bitmis": 517,
     "kilometre": []
   },
-  "sorular": []
+  "sorular": [
+    {
+      "no": "S-2cc41f",
+      "soru": "MOT-VRM-9b kaynak:: yok (amaçtaki cümle yazılmamış) — ne yapılsın?",
+      "oneri": "Amaçtaki ilgili cümleyi kaynak:: olarak yaz ya da iptal et",
+      "puan": 1
+    },
+    {
+      "no": "S-6b6a75",
+      "soru": "MOT-VRM-8a kaynak:: yok (amaçtaki cümle yazılmamış) — ne yapılsın?",
+      "oneri": "Amaçtaki ilgili cümleyi kaynak:: olarak yaz ya da iptal et",
+      "puan": 1
+    }
+  ]
 }
