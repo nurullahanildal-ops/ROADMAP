@@ -1,15 +1,15 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %95 (496 / 521 yaprak) · güncellendi 2026-11-30T14:53:18+03:00
+yol-haritasi · %95 (497 / 522 yaprak) · güncellendi 2026-11-30T15:02:03+03:00
 
-▶ **[[Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-2c|MOT-VRM-2c]]** A/B benchmark protokolü ve ölçüm özeti; koşu kişi onaylı (R-02) · yapılıyor
-  Motor › Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı › 2 › 2c
+▶ **[[Verim ve güvence 4 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-10|MOT-VRM-10]]** Pencere testi geçici klasör silinirken dosya kilidine takılmasın · yapılıyor
+  Motor › Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı (4. parça) › 10
 
 ## Sırada
 
-1. [[Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-2c|MOT-VRM-2c]] A/B benchmark protokolü ve ölçüm özeti; koşu kişi onaylı (R-02)
-2. [[Verim ve güvence 2 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-6a|MOT-VRM-6a]] Model ve efor kademeleri ayardan okunsun; varsayılan aynı (K-0175)
+1. [[Verim ve güvence 2 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-6a|MOT-VRM-6a]] Model ve efor kademeleri ayardan okunsun; varsayılan aynı (K-0175)
+2. [[Verim ve güvence 4 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-10|MOT-VRM-10]] Pencere testi geçici klasör silinirken dosya kilidine takılmasın
 3. [[Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-3a|MOT-VRM-3a]] /yh-kos kendi kendine yetsin; kos.md yalnız DUR / hata dalında (R-03)
 4. [[Verim ve güvence 2 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-3b|MOT-VRM-3b]] yh hat durum yalnız ilgili aşamanın hat.md bölümünü versin (R-04)
 5. [[Verim ve güvence 2 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-4a|MOT-VRM-4a]] Pencere bilinmiyorsa yüzde uydurulmasın; pencere ayardan ya da güvenilir kaynaktan (R-05)
@@ -21,6 +21,7 @@ yol-haritasi · %95 (496 / 521 yaprak) · güncellendi 2026-11-30T14:53:18+03:00
 
 ## Kişi onayı bekliyor (kapı)
 
+- [[Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-2d|MOT-VRM-2d]] Madde başına token tavanı (K-0179: ölçümden sonra) · kapı: kişi (karar)
 - [[Herkese açık sürüm 5 — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-12|YAY-HER-12]] Gerçek ikinci projede yarım hat baştan sona denenir · kapı: kişi (onay)
 
 ## Engelli
@@ -35,4 +36,4 @@ yol-haritasi · %95 (496 / 521 yaprak) · güncellendi 2026-11-30T14:53:18+03:00
 - [[S-0043 yh kos teşhis (dış) git-town hâlâ kurulu değil (gi]] (dis)
 - [[S-0044 yh kos teşhis (dış) Bu madde ancak git-town kurulu]] (dis)
 
-Biten / iptal yaprak: 503
+Biten / iptal yaprak: 504

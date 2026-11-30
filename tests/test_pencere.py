@@ -21,7 +21,8 @@ GERCEK_TAZELE = kanca._limit_tazele_baslat  # KasaTesti bunu yamalar; burada as�
 class PencereTesti(unittest.TestCase):
     def test_surucunun_gizli_konsolu_var(self) -> None:
         """Konsol kod sayfası 0 = konsol yok = sürücünün her çocuğu yeni pencere açar."""
-        with tempfile.TemporaryDirectory() as d:
+        # MOT-VRM-10: sürücü süreci günlük tutamacını geç bırakabilir (tam takım yükünde); denetlenen temizlik değil
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
             gunluk = Path(d) / "g.log"
             pid = kos._surucu_baslat(["-c", "import ctypes; print(ctypes.windll.kernel32.GetConsoleCP())"], gunluk)
             son = time.monotonic() + 30

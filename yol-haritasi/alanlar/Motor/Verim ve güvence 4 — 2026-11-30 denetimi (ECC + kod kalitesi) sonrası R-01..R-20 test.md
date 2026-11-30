@@ -1,0 +1,17 @@
+---
+tur: alan
+kategori: "[[Motor]]"
+kod: MOT-VRM
+efor: sonnet-medium
+---
+# Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı (4. parça)
+
+- [x] **10** Pencere testi geçici klasör silinirken dosya kilidine takılmasın [id:: mot-vrm-10] ^mot-vrm-10
+  - kabul:: geçici klasör temizliği kilit hatasında testi kırmaz; konsol kod sayfası savı aynı; tek ve tam koşuda yeşil
+  - boyut:: S
+  - efor:: sonnet-medium
+  - oncelik:: P2
+  - dosyalar:: tests/test_pencere.py
+  - sade:: Tam test koşusunda bir test, yarış yüzünden ara sıra boşuna kırılmaz.
+  - bulundu:: mot-vrm-2c
+  - kanit:: test 1536/1536 tam takım (320 sn) · tests.test_pencere tek başına 3 kez yeşil · ölçüm: depo dosya karmaları tam takım öncesi = sonrası (değişen 0) · dosya: tests/test_pencere.py
