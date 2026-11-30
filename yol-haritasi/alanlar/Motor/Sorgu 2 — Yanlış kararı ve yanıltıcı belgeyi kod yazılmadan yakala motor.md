@@ -23,9 +23,10 @@ kod: MOT-SRG
   - sade:: Yolda bulunan iş, onu bulan işin amacını taşır; boşuna uyarı çıkmaz.
   - bulundu:: mot-bas-46
   - kanit:: test 1517/1517 OK; ruff temiz; mypy (uvx --python 3.12) temiz; test_sorgu_kalici bulundu zinciri kaynaklı; bu depoda sorgula tara D geçişi 0 (önce 1: MOT-BAS-52); dosya: motor/yolharitasi/sorgu_tara.py
-- [ ] **7** Öneri cevabı madde kodu olmayan bulguda da madde açsın [id:: mot-srg-7] ^mot-srg-7
+- [x] **7** Öneri cevabı madde kodu olmayan bulguda da madde açsın [id:: mot-srg-7] ^mot-srg-7
   - kabul:: karar ya da dosya bulgusuna öneri cevabı kanıttan bulunan alanda kaynak:: K-NNNN maddesi açar (test)
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/sorgu_uygula.py
   - sade:: Kişinin onayladığı düzeltme her zaman haritada iş olarak görünür.
   - bulundu:: mot-bas-46
+  - kanit:: test 1517/1517 OK; ruff temiz; mypy (uvx --python 3.12) temiz; test_sorgu_kalici kodsuz bulgu öneri cevabı BE-SES alanında kaynak:: K maddesi açar; dosya: motor/yolharitasi/sorgu_uygula.py

@@ -91,7 +91,7 @@ efor: opus-high
   - sade:: Yarım proje tek komutla baştan sona yürür.
   - kanit:: test 7/7 tests/test_yarim_hepsi.py (tek komut sırayla, takılınca adım+neden, kaldığı yerden, gerçek komutlarla taze projede sonuna kadar) · tam takımda 1254 testten 1252 geçti, 2 kırmızı önceden var (kos onceki-test HEAD'de de kırmızı: test_ad_yok, test_dosya_adinda_yok; K-0124 dosya adı) · ruff + mypy temiz · dosya: motor/yolharitasi/yarim_hepsi.py · deneme notu: dosya: docs/TASARIM.md (Tek komut paragrafı): gerçek yarım proje kopyasında 3 koşu + 2 cevapla 18 adımın hepsi, bulunan 2 açık düzeltildi
   - not:: elle deneme 2026-11-30, yapay dağınık proje: 11/20 ajan çıktısı bekledi, 19/20 onay turu döngüsü; toplama ayarı taşıdı, SQL açığı kaçtı; düzeltme MOT-BAS-58/59/60, tekrar testi tests/test_yarim_dagnik_uctan_uca.py; gerçek projede deneme YAY-HER-12
-  - bulunan:: 3/7
+  - bulunan:: 4/7
 - [x] **47** --dugum verilmezse kök düğüm kullanılır; kurulum kök düğümü açıp ID'sini yazar [id:: mot-bas-47] ^mot-bas-47
   - kabul:: temiz dizinde yalnız belgeyle kurulum + taban adımı --dugum'suz çalışır (test)
   - efor:: sonnet-medium
