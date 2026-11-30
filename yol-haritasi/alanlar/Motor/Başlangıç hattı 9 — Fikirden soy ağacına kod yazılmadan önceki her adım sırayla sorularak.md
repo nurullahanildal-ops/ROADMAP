@@ -72,12 +72,13 @@ efor: opus-high
   - sade:: Dağınık iş toplanırken yol haritasının ayar dosyası yan dala taşınıp kaybolmaz.
   - bulundu:: mot-bas-36a
   - kanit:: test 1517/1517 OK; ruff temiz; mypy (uvx --python 3.12) temiz; tests/test_yarim_dagnik_uctan_uca 1/1 (ayar dosyası her turdan sonra yerinde, yh-topla dalında yok); test_toplama_git commit'siz sayımı yh kaydını saymaz; dosya: motor/yolharitasi/katman.py
-- [ ] **59** Güvenlik taraması tırnaklı SQL birleştirmesini de yakalasın [id:: mot-bas-59] ^mot-bas-59
+- [x] **59** Güvenlik taraması tırnaklı SQL birleştirmesini de yakalasın [id:: mot-bas-59] ^mot-bas-59
   - kabul:: WHERE ad = '" + ad + "' ve LIKE '%" + q + "%' kalıpları bulunur, parametreli sorgu bulunmaz (test)
   - efor:: opus-high
   - dosyalar:: motor/yolharitasi/backend.py, tests/test_sorgu_kalici.py
   - sade:: En sık görülen SQL enjeksiyonu kalıbı artık güvenlik taramasından kaçmaz.
   - bulundu:: mot-bas-38c
+  - kanit:: test 1517/1517 OK; ruff temiz; mypy (uvx --python 3.12) temiz; tests/test_sorgu_kalici SqlTesti 2/2 (WHERE ad = '" + ad + "', LIKE '%" + q + "%', % ve f-dize; parametreli sorgu bulunmaz); uçtan uca testte güvenlik sorunu açıldı; dosya: motor/yolharitasi/backend.py
 - [ ] **60** Onay turunda liste değişince konu sonsuza dek beklemesin [id:: mot-bas-60] ^mot-bas-60
   - kabul:: ayıklama: kişinin gördüğü kaleme kararı uygulanır, yeni kalem yeniden sorulur; toplama / bulgular: güncel liste yeni konu olur (test)
   - efor:: sonnet-medium

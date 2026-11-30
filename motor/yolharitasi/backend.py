@@ -102,9 +102,19 @@ YAZAN = {"post", "put", "patch", "route", "api_route", "all"}
 
 SQL = r"\b(?:SELECT|INSERT|UPDATE|DELETE)\b[^\"'`\n]*\b(?:FROM|INTO|SET|WHERE)\b"
 SQL_DIZE = re.compile(SQL)
+
+
+def _sql_ici(q: str) -> str:
+    """`q` tırnaklı dizenin içindeki SQL: öteki tırnak (SQL literali, `WHERE ad = '…'`) dizeyi kapatmaz (MOT-BAS-59)."""
+    return rf"\b(?:SELECT|INSERT|UPDATE|DELETE)\b[^{q}\n]*\b(?:FROM|INTO|SET|WHERE)\b"
+
+
 SQL_BIRLESTIR = (
-    re.compile(r"\bf[\"'][^\"'\n]*" + SQL + r"[^\"'\n]*\{"),  # Python f-dizesi
-    re.compile(r"[\"'][^\"'\n]*" + SQL + r"[^\"'\n]*[\"']\s*(?:%\s*[\w(]|\+\s*\w|\.format\()"),  # % / + / .format
+    *(re.compile(rf"\bf{q}[^{q}\n]*" + _sql_ici(q) + rf"[^{q}\n]*\{{") for q in "\"'"),  # Python f-dizesi
+    *(  # % / + / .format: dize kendi tırnağıyla kapanır, sonra birleştirme
+        re.compile(rf"{q}[^{q}\n]*" + _sql_ici(q) + rf"[^{q}\n]*{q}\s*(?:%\s*[\w(]|\+\s*\w|\.format\()")
+        for q in "\"'"
+    ),
     re.compile(r"`[^`]*" + SQL + r"[^`]*\$\{"),  # JS şablon dizesi
 )
 
