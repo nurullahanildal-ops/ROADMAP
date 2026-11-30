@@ -57,6 +57,15 @@ class SorguTaraTesti(KasaTesti):
         self.assertEqual(len(e), 1, e)  # "VS Code" kısaltması ve "(test: …)" kabulü bulgu değil
         self.assertIn("BE-SES-8", e[0])
 
+    def test_kaynaksiz_D_amactan_sapma_demez(self) -> None:
+        # K-0099: eksik kaynak:: alanı metaveri eksiğidir; ileti "amaca bağlanmıyor" demez
+        self._ses_ekle("- [ ] **6** Soru kartı (test) [id:: be-ses-6] ^be-ses-6")
+        d = [b["ozet"] for b in sorgu_tara.tara(self.ayar, self.harita())["bulgular"] if b["gecis"] == "D"]
+        self.assertTrue(any("BE-SES-6" in o for o in d), d)
+        for o in d:
+            self.assertIn("kaynak:: yok", o)
+            self.assertNotIn("amaca bağlanmıyor", o)
+
     def test_olmayan_yol_B(self) -> None:
         bilgi.karar_yaz(self.ayar, "Giriş?", "`motor/yok_dosya.py` kullanılır")
         self.assertGreaterEqual(sorgu_tara.tara(self.ayar, self.harita())["sayim"]["B"], 1)

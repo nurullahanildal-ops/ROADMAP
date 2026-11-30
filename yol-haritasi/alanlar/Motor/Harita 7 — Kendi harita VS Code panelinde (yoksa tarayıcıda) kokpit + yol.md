@@ -82,6 +82,7 @@ kod: MOT-HRT
     - kaynak:: [[F-0019 Obsidian rahatlığı harita paneline; Obsidian kalkar]]
     - efor:: sonnet-medium
     - kanit:: test 3/3 tests/test_eklenti_geribag.py (geri bağ, önbellek mtime/boy değişince yeniden okur, silinen düşer, okuyucu çizer); ilgili eklenti testleri 19/19; ruff + mypy temiz; tam pakette 4 hata önceden: test_harita_webview gezintiYeni (19b), bekci/kasa_temiz K-0124 adı. dosya: eklenti/yh-harita/extension.js
+    - bulunan:: 0/1
   - [x] **19d** Okuyucuda Editörde aç düğmesi; madde ayrıntısındaki karar / sorun / ders okuyucuda açılır (test) [id:: mot-hrt-19d] [dependsOn:: mot-hrt-19a] ^mot-hrt-19d
     - kaynak:: [[F-0019 Obsidian rahatlığı harita paneline; Obsidian kalkar]]
     - efor:: sonnet-medium

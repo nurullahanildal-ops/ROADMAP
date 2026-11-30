@@ -4563,3 +4563,12 @@
 {"zaman": "2026-11-30T08:26:27+03:00", "olay": "otomatik_bitti", "id": "mot-hrt-19"}
 {"zaman": "2026-11-30T08:26:34+03:00", "olay": "ekle", "id": "mot-hrt-41", "ust": null, "bulundu": "MOT-HRT-19c"}
 {"zaman": "2026-11-30T08:26:39+03:00", "olay": "kos_kaydet", "id": "mot-hrt-19c", "sonuc": "tamam", "ozet": "durum: bitti · Not okuyucusunun altında artık o nota bağlantı veren notlar listeleniyor; listeden tıklanan not okuyucuda açılıyor. Notlar yalnız değişince yenid", "arac": 29, "token": 1146711}
+{"zaman": "2026-11-30T08:26:39+03:00", "olay": "kos_commit", "id": "mot-hrt-19c", "sha": "795e7da", "dosya": 13, "onek": "yh kos"}
+{"zaman": "2026-11-30T08:26:39+03:00", "olay": "kos_sur_tur", "id": "mot-hrt-19c", "sonuc": "TAMAM"}
+{"zaman": "2026-11-30T08:26:41+03:00", "olay": "basla", "id": "mot-hrt-25", "zorla": null, "oturum": null, "cakisma_onayli": null}
+{"zaman": "2026-11-30T08:26:42+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261130-082642", "sha": "9e1edda92f", "neden": "MOT-HRT-25 öncesi"}
+{"zaman": "2026-11-30T08:27:25+03:00", "olay": "yeniden_kucuk", "id": "mot-hrt-15b", "islem": "ayarla:kaynak", "deger": "[[00 Proje Tanıtımı]] (amaç: doğru soruyu sorar)", "neden": "K-0099: soru kartı amaçtaki 'doğru soruyu sorar' cümlesine hizmet ediyor"}
+{"zaman": "2026-11-30T08:37:37+03:00", "olay": "bitti_reddi", "id": "mot-hrt-25", "neden": "testler geçmemiş: 1488/1492"}
+{"zaman": "2026-11-30T08:44:17+03:00", "olay": "bitti_reddi", "id": "mot-hrt-25", "neden": "testler geçmemiş: 1488/1492"}
+{"zaman": "2026-11-30T08:44:26+03:00", "olay": "bitti", "id": "mot-hrt-25", "kanit": "test 22/22 test_sorgu_tara+test_sorgu_uygula (yeni test_kaynaksiz_D_amactan_sapma_demez); tam takımda 4 hata bu işten bağımsız: K-0124 dosya adı iki test, test_harita_webview iki test (kokpit.js başka işin değişikliği); ruff, mypy temiz; dosya: motor/yolharitasi/sorgu_tara.py D iletisi 'kaynak:: yok', sorgu_uygula.py öneri; K-0099 gereği MOT-HRT-15b kaynak:: eklendi", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-30T08:44:34+03:00", "olay": "kos_kaydet", "id": "mot-hrt-25", "sonuc": "tamam", "ozet": "Tam test takımında 4 hata var, bu işle ilgisizler: dosya adında kişi adı geçen iki eski hata ve başka bir işin değiştirdiği harita panelindeki iki test. Kapatma", "arac": 23, "token": 798099}

@@ -33,7 +33,8 @@ kod: MOT-HRT
     - dosyalar:: harita/kokpit.js, harita/harita.html, tests/test_harita_cevap.py
     - sade:: Soru kartında örnek cevaplar düğme olarak durur, tek tıkla cevaplanır
     - kanit:: test 808/808, ruff temiz; harita/kokpit.js soruKarti (1/N gezinme, öneri vurgulu düğme, kendi cevap kutusu+Gönder, Öneri iste), harita.html durum satırı, test_harita_cevap.py
-    - bulunan:: 0/2
+    - bulunan:: 1/2
+    - kaynak:: [[00 Proje Tanıtımı]] (amaç: doğru soruyu sorar)
 - [x] **16** Tek sayfa pano: maket düzeni, metro ortada, sekme yok [id:: mot-hrt-16] ^mot-hrt-16
   - efor:: sonnet-medium
   - oncelik:: P0

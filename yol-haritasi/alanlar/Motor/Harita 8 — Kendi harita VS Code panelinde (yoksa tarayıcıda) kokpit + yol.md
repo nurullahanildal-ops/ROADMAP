@@ -49,9 +49,10 @@ kod: MOT-HRT
     - karar:: K-0160
     - kanit:: kişi: K-0160 Evet, panelden yürüdü (Obsidian kapalı, not okuma + kabul adımı panelden); ölçüm kurulu eklenti özeti kaynakla eşleşen dosya sayısı 1 (kaynak.json); test 9/9 test_vsix; tam takımdaki 3 hata önceden var (K-0124 dosya adı, 2000 madde zaman aşımı)
     - bulunan:: 1/1
-- [ ] **25** Sorgu düzeltmesi: Motor MOT-HRT-15b için 'amaca bağlanmıyor' diyor. Bu yanıltıcı: soru kartı amaçt [id:: mot-hrt-25] ^mot-hrt-25
+- [x] **25** Sorgu düzeltmesi: Motor MOT-HRT-15b için 'amaca bağlanmıyor' diyor. Bu yanıltıcı: soru kartı amaçt [id:: mot-hrt-25] ^mot-hrt-25
   - efor:: sonnet-medium
   - bulundu:: mot-hrt-15b
+  - kanit:: test 22/22 test_sorgu_tara+test_sorgu_uygula (yeni test_kaynaksiz_D_amactan_sapma_demez); tam takımda 4 hata bu işten bağımsız: K-0124 dosya adı iki test, test_harita_webview iki test (kokpit.js başka işin değişikliği); ruff, mypy temiz; dosya: motor/yolharitasi/sorgu_tara.py D iletisi 'kaynak:: yok', sorgu_uygula.py öneri; K-0099 gereği MOT-HRT-15b kaynak:: eklendi
 - [ ] **26** Eklenti cevap sonucunu panele geri yollasın (cevapsonuc: gönderildi / hata) [id:: mot-hrt-26] ^mot-hrt-26
   - efor:: sonnet-medium
   - sade:: Cevap gidince kartta 'gönderildi' ya da hata yazısı görünsün

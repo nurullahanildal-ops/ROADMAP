@@ -27,7 +27,7 @@ ONERI = {
     "A": "Birini seç, öteki kararı yerine geçen kararla kapat",
     "B": "Kararı gerçek yola göre güncelle",
     "C": "CLAUDE.md'yi haritaya göre düzelt",
-    "D": "Maddeyi amaca bağla (kaynak::) ya da iptal et",
+    "D": "Amaçtaki ilgili cümleyi kaynak:: olarak yaz ya da iptal et",
     "E": "Kabulü ölçülebilir yaz: sayı ya da (test)",
     "F": "Yinelenen maddeyi birleştir",
     "H": "Bağı kaldır ya da kilometreyi düzelt",

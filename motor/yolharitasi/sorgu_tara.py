@@ -116,9 +116,12 @@ def _kaynakli(m: Madde, h: Harita) -> bool:
 
 
 def gecis_d(ayar: Ayar, h: Harita, kararlar: list[bilgi.Karar]) -> list[dict[str, Any]]:
-    """Açık yaprak madde: kendisinde, atalarında ve alan notunda kaynak (amaç bağı) yok."""
+    """Açık yaprak madde: kendisinde, atalarında ve alan notunda `kaynak::` alanı yok.
+
+    Eksik metaveridir, amaçtan sapma değil: ileti "amaca bağlanmıyor" demez (K-0099).
+    """
     return [
-        _b("D", "DÜŞÜK", f"{m.kod} amaca bağlanmıyor (kaynak:: yok)", _madde_kanit(ayar, m))
+        _b("D", "DÜŞÜK", f"{m.kod} kaynak:: yok (amaçtaki cümle yazılmamış)", _madde_kanit(ayar, m))
         for m in _acik_yaprak(h)
         if not _kaynakli(m, h)
     ]
