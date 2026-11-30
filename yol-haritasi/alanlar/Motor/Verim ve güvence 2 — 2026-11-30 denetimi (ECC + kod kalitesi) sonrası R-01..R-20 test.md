@@ -55,12 +55,13 @@ efor: sonnet-medium
   - oncelik:: P2
   - kaynak:: [[K-0180 Denetim K7 TASARIM.md 'Kod yok' ifadesi düzeltilsin]]
   - sade:: Tasarım belgesi kodla aynı şeyi söyler; fark çıkınca rapor edilir.
-  - [ ] **5a** TASARIM.md üst durum satırı ve §3 ağacı gerçeğe uysun (K-0180) [id:: mot-vrm-5a] ^mot-vrm-5a
+  - [x] **5a** TASARIM.md üst durum satırı ve §3 ağacı gerçeğe uysun (K-0180) [id:: mot-vrm-5a] ^mot-vrm-5a
     - kabul:: 'Kod yok' satırı gerçeği yazar; §3 ağacı var olan klasörleri ve kanca listesini doğru anlatır; yeni belge açılmaz; yalnız ilgili satırlar değişir
     - boyut:: S
     - efor:: sonnet-medium
     - dosyalar:: docs/TASARIM.md
     - sade:: Tasarım belgesinin başı ve klasör ağacı bugünkü kodu doğru anlatır.
+    - kanit:: test 190/190 (TASARIM okuyan modüller + test_eklenti) · ölçüm: §3 ağacındaki her yol diskte var (sablonlar 2, reference 10 dosya, 7 kanca olayı); 'Kod yok' satırı kaldırıldı, durum haritaya bırakıldı · dosya: docs/TASARIM.md
   - [ ] **5b** Sorgula J geçişi: TASARIM §3 ağacı ve durum satırı ↔ gerçek dizin (R-07) [id:: mot-vrm-5b] ^mot-vrm-5b
     - kabul:: J geçişi §3 kod bloğundaki yolları ve Durum satırını gerçekle karşılaştırır; yalnız rapor eder, belgeye ya da koda dokunmaz; yer tutucu / örnek yollar yanlış pozitif vermez; bulgu dosya:satır kanıtlı; testli
     - boyut:: M

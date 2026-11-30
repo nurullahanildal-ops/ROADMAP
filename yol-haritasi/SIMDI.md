@@ -1,23 +1,22 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %95 (500 / 522 yaprak) · güncellendi 2026-11-30T15:22:51+03:00
+yol-haritasi · %95 (501 / 522 yaprak) · güncellendi 2026-11-30T15:25:06+03:00
 
-▶ **[[Verim ve güvence 2 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-4b|MOT-VRM-4b]]** PreCompact kancası: model çağırmadan mekanik ara kayıt (R-06) · yapılıyor
-  Motor › Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı (2. parça) › 4 › 4b
+▶ **[[Verim ve güvence 2 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-5a|MOT-VRM-5a]]** TASARIM.md üst durum satırı ve §3 ağacı gerçeğe uysun (K-0180) · yapılıyor
+  Motor › Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı (2. parça) › 5 › 5a
 
 ## Sırada
 
-1. [[Verim ve güvence 2 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-4b|MOT-VRM-4b]] PreCompact kancası: model çağırmadan mekanik ara kayıt (R-06)
-2. [[Verim ve güvence 2 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-4c|MOT-VRM-4c]] Yazma kancası kurulumda önerilsin; kişi onayıyla (R-11)
-3. [[Verim ve güvence 2 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-5a|MOT-VRM-5a]] TASARIM.md üst durum satırı ve §3 ağacı gerçeğe uysun (K-0180)
-4. [[Verim ve güvence 2 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-5b|MOT-VRM-5b]] Sorgula J geçişi: TASARIM §3 ağacı ve durum satırı ↔ gerçek dizin (R-07)
-5. [[Verim ve güvence 3 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-7a|MOT-VRM-7a]] Ders kapsamı: proje / süreç / genel-aday; otomatik terfi yok (R-15)
-6. [[Verim ve güvence 3 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-7b|MOT-VRM-7b]] Proje veri klasörü kimliği çakışmasın; eski veri erişilebilir kalsın (R-20)
-7. [[Verim ve güvence 3 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-9a|MOT-VRM-9a]] Ruff C901, BLE, RUF100 önce rapor kipinde (R-12)
-8. [[Verim ve güvence 3 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-9c|MOT-VRM-9c]] Olay günlüğü arşiv / özet: geriye uyumlu (R-14)
-9. [[Verim ve güvence 3 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-9d|MOT-VRM-9d]] CLI dağıtıcısı: komut → işlev eşlemesi, davranış değişmeden küçük bölme (R-19)
-10. [[Herkese açık sürüm — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-1m|YAY-HER-1m]] Tarayıcıyla paylaşım: harita bitince Claude, Claude in Chrome ile GitHub'da yetenek reposunu açar; About, topics, README docs/YAYIN-METNI.md'den; şimdilik bekler (kişi izni 2026-11-26, başlarken son kez söylenir)
+1. [[Verim ve güvence 2 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-4c|MOT-VRM-4c]] Yazma kancası kurulumda önerilsin; kişi onayıyla (R-11)
+2. [[Verim ve güvence 2 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-5a|MOT-VRM-5a]] TASARIM.md üst durum satırı ve §3 ağacı gerçeğe uysun (K-0180)
+3. [[Verim ve güvence 2 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-5b|MOT-VRM-5b]] Sorgula J geçişi: TASARIM §3 ağacı ve durum satırı ↔ gerçek dizin (R-07)
+4. [[Verim ve güvence 3 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-7a|MOT-VRM-7a]] Ders kapsamı: proje / süreç / genel-aday; otomatik terfi yok (R-15)
+5. [[Verim ve güvence 3 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-7b|MOT-VRM-7b]] Proje veri klasörü kimliği çakışmasın; eski veri erişilebilir kalsın (R-20)
+6. [[Verim ve güvence 3 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-9a|MOT-VRM-9a]] Ruff C901, BLE, RUF100 önce rapor kipinde (R-12)
+7. [[Verim ve güvence 3 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-9c|MOT-VRM-9c]] Olay günlüğü arşiv / özet: geriye uyumlu (R-14)
+8. [[Verim ve güvence 3 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-9d|MOT-VRM-9d]] CLI dağıtıcısı: komut → işlev eşlemesi, davranış değişmeden küçük bölme (R-19)
+9. [[Herkese açık sürüm — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-1m|YAY-HER-1m]] Tarayıcıyla paylaşım: harita bitince Claude, Claude in Chrome ile GitHub'da yetenek reposunu açar; About, topics, README docs/YAYIN-METNI.md'den; şimdilik bekler (kişi izni 2026-11-26, başlarken son kez söylenir)
 
 ## Kişi kararı bekliyor
 
@@ -48,4 +47,4 @@ yol-haritasi · %95 (500 / 522 yaprak) · güncellendi 2026-11-30T15:22:51+03:00
 - [[S-0047 Dokunulacak dosyada başka oturumun commit'siz deği]] (engel)
 - [[S-0048 Dokunulacak dosyada başka oturumun commit'siz deği]] (engel)
 
-Biten / iptal yaprak: 507
+Biten / iptal yaprak: 508

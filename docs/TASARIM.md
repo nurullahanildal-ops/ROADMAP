@@ -1,6 +1,7 @@
 # yol-haritasi (`yh`) — tasarım v2
 
-- **Durum:** tasarım onaylı (kişi kararları 2026-11-26, §19). Kod yok; ilk adım Y1 (§16).
+- **Durum:** tasarım onaylı (kişi kararları 2026-11-26, §19); motor, skill, kancalar, VS Code eklentisi ve kokpit çalışıyor.
+  Güncel ilerleme ve sıradaki iş bu satırda tutulmaz: `yol-haritasi/` haritası (`yh simdi`) tek kaynaktır (K-0180).
 - **Tek kaynak:** bu dosya. Köken istek, pilot ölçümleri ve kurulum promptu pilot projenin kendi planındadır; bu depoda
   tutulmaz (K-0019).
 - **İlk pilot:** büyük, yarım bir yazılım projesi (Python + ses + arayüz). İkinci proje: 3B / donanım projesi.
@@ -79,16 +80,23 @@ C:\Projeler\yol-haritasi\
   docs/TASARIM.md                bu dosya
   CLAUDE.md                      depo kuralları
   motor/yolharitasi/             Python paketi (standart kitaplık); `python -m yolharitasi <komut>` = `yh`
-  sablonlar/yazilim|donanim-3b|arastirma|icerik/   kategori seti, bitti tanımı, madde şablonları, efor tablosu
-  skills/yh/SKILL.md             kısa: ne zaman, 10 kural, niyetler, komutlar (Y4)
-  skills/yh/reference/           bicim.md, siralama.md, beyin.md, devir.md, dosya.md, fikir.md (yalnız gerekince okunur)
+  sablonlar/yazilim|donanim-3b/  kategori seti, bitti tanımı, madde şablonları, efor tablosu
+  skills/yh/SKILL.md             kısa: ne zaman, 11 kural, niyetler, komutlar
+  skills/yh/reference/           bicim, siralama, beyin, devir, dosya, fikir, hat, kos, sorgula, topla (.md; yalnız gerekince,
+                                 hat.md bölüm bölüm: `yh hat bolum`)
   skills/yh-kur/SKILL.md         "projeme kur": keşif + kurulum planı (§22; yalnız kurulumda yüklenir)
   baglayicilar/                  hafiza (proje dersleri, depo içinde; `yh init` açar), isteğe bağlı: beyin (BEYİN, yalnız okunur),
                                  dosya-adaptörü (projeye özgü dosya motoru); isteğe bağlılar varsayılan kapalı
-  commands/yh.md                 /yh (Y4)
-  hooks/                         SessionStart: 3 satır imleç; Stop: kapatılmamış iş + bağlam tahmini (Y4)
-  .claude-plugin/plugin.json     eklenti tanımı (Y4)
-  tests/                         örnek kasa (Türkçe dosya adları)
+  commands/yh*.md                /yh ve koşu, fikir, sorgula, ikinci, yapılanlar komutları
+  hooks/                         SessionStart (3 satır imleç), Stop (kapatılmamış iş + bağlam), UserPromptSubmit, SessionEnd,
+                                 PreCompact (mekanik ara kayıt), PreToolUse / PostToolUse (duraklat, yıkıcı git reddi)
+  .claude-plugin/                plugin.json + marketplace.json (eklenti tanımı)
+  .claude/agents/yh-isci.md      plan yürütücü işçisi (korunan yol)
+  eklenti/yh-harita/             VS Code harita paneli (extension.js)
+  harita/                        kokpit sayfası (kokpit.js, harita.html)
+  yh.py · kur.py · kur_kullanici.py   motor başlatıcısı, proje kurulumu, hesap kurulumu
+  .github/workflows/ci.yml       Windows + Ubuntu, Python 3.11 / 3.12: test, çalışma ağacı temiz, ruff, mypy
+  tests/                         örnek kasa (Türkçe dosya adları); testler depoya yazmaz (K-0181)
   yol-haritasi/                  motorun KENDİ haritası (Y1'den itibaren; kendi yöntemiyle ilerler)
 ```
 
