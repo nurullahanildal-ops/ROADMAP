@@ -3,14 +3,14 @@
 Kod üretir; asıl kaynak alan notları. Kişinin notu bloğun dışına.
 
 <!-- yh:roadmap -->
-**%94 bitti** (452 / 476) · v1.0 %75 · bitiş ~1 gün
+**%95 bitti** (453 / 476) · v1.0 %75 · bitiş ~1 gün
 
 **Kilometre taşları:** ~~v0.1 Özel yetenek reposu~~ · v1.0 Açık sürüm %75
 
-▶ **Şimdi:** [[Başlangıç hattı 7 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-40b|MOT-BAS-40b yh hat planlar komutları: planlar klasöründe dosya, tek tur onay, imza]] · Motor › Başlangıç hattı (7. parça) › 40 › 40b
-**Sıradaki:** 2. [[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-41a|MOT-BAS-41a]] · 3. [[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-41b|MOT-BAS-41b]] · 4. [[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-42a|MOT-BAS-42a]]
+▶ **Şimdi:** [[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-41a|MOT-BAS-41a Mimari, backend ve yapı bulguları plan taslağına (var olan, öneri, değişim maliyeti)]] · Motor › Başlangıç hattı (8. parça) › 41 › 41a
+**Sıradaki:** 2. [[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-41b|MOT-BAS-41b]] · 3. [[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-42a|MOT-BAS-42a]] · 4. [[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-43a|MOT-BAS-43a]]
 **Açık sorunlar (3):** [[S-0042 yh kos teşhis (dış) git-town bu makinede hâlâ kuru|S-0042]] · [[S-0043 yh kos teşhis (dış) git-town hâlâ kurulu değil (gi|S-0043]] · [[S-0044 yh kos teşhis (dış) Bu madde ancak git-town kurulu|S-0044]]
-**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (461 bitti kaydı, 14 gün)
+**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (462 bitti kaydı, 14 gün)
 
 ```mermaid
 flowchart TD
@@ -54,29 +54,23 @@ flowchart TD
     - ~~[[Başlangıç hattı 6 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-30b|30b Araç denetimi: dal aracı, uvx, npx var mı; yoksa Türkçe kurulum adımı, kurmaz sorar]]~~
   - ~~[[Başlangıç hattı 5 — Fikirden soy ağacına kadar planı sırayla sorarak kurmak#^mot-bas-37|37 Güvenlik kaydı]]~~
 - ~~[[Başlangıç hattı 6 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak|Başlangıç hattı (6. parça)]]~~
-- -- **[[Başlangıç hattı 7 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak|Başlangıç hattı (7. parça)]]**
-  - ~~[[Başlangıç hattı 7 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-38|38 Kurulumda tarama]]~~
-  - ~~[[Başlangıç hattı 7 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-39|39 Sonda genel denetim]]~~
-  - -- [[Başlangıç hattı 7 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-40|40 Faktör planı çatısı]] · sıra 1
-    - ~~[[Başlangıç hattı 7 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-40a|40a Şablonda faktör tablosu (mimari, teknoloji, backend, uiux) + bölüm başlıkları]]~~
-    - ▶ **[[Başlangıç hattı 7 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-40b|40b yh hat planlar komutları: planlar klasöründe dosya, tek tur onay, imza]]** · sıra 1
-    - ~~[[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-40c|40c Onaylı bölüm dal maddelerine kaynak olur; yh hat maddeler bundan beslenir]]~~
+- ~~[[Başlangıç hattı 7 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak|Başlangıç hattı (7. parça)]]~~
 - -- **[[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak|Başlangıç hattı (8. parça)]]**
-  - ★ [[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-41|41 Yarım projede]] · sıra 2
-    - ★ [[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-41a|41a Mimari, backend ve yapı bulguları plan taslağına (var olan, öneri, değişim maliyeti)]] · sıra 2
-    - ★ [[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-41b|41b Boşluk analizine planlar aşaması]] · sıra 3
-  - ★ [[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-42|42 Testler ve belge]] · sıra 4
-    - ★ [[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-42a|42a Testler ve TASARIM bölümü]] · sıra 4
-  - ★ [[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-43|43 Üretim]] · sıra 5
-    - ★ [[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-43a|43a Yön seçimi: hat kararlar istem genişler, amaçtan 3 yön, tek soru]] · sıra 5
-    - ★ [[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-43b|43b tokens.json + theme.css + BRAND.md; OKLCH merdiveni; stdlib]] · sıra 6
-    - ★ [[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-43c|43c WCAG kontrast kapısı: metin ve arka plan çifti en az 4.5]] · sıra 7
-    - ★ [[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-43d|43d Kurulu brandkit ya da ui-ux-pro-max skill'e devir + yh doğrulaması]] · sıra 8
-  - ★ [[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-44|44 Sürekli güncelleme]] · sıra 9
-    - ★ [[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-44a|44a Sürüm + brandkit bağı: tasarım ayarında yol ve sürüm, maddelerde brandkit alanı]] · sıra 9
-    - ★ [[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-44b|44b Sürüm değişince brandkit bağlı UI maddelerine gözden geçir maddesi]] · sıra 10
-    - ★ [[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-44c|44c UI/UX faktör planına bağ; bilinen kontrast değerleriyle testler]] · sıra 11
-  - ★ [[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-45|45 Sorgu düzeltmesi: MOT-BAS-2i 'gerçek ikinci projede baştan sona dener' diyor. Kanıt ise sahte STAT]] · sıra 12
+  - ★ [[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-41|41 Yarım projede]] · sıra 1
+    - ▶ **[[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-41a|41a Mimari, backend ve yapı bulguları plan taslağına (var olan, öneri, değişim maliyeti)]]** · sıra 1
+    - ★ [[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-41b|41b Boşluk analizine planlar aşaması]] · sıra 2
+  - ★ [[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-42|42 Testler ve belge]] · sıra 3
+    - ★ [[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-42a|42a Testler ve TASARIM bölümü]] · sıra 3
+  - ★ [[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-43|43 Üretim]] · sıra 4
+    - ★ [[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-43a|43a Yön seçimi: hat kararlar istem genişler, amaçtan 3 yön, tek soru]] · sıra 4
+    - ★ [[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-43b|43b tokens.json + theme.css + BRAND.md; OKLCH merdiveni; stdlib]] · sıra 5
+    - ★ [[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-43c|43c WCAG kontrast kapısı: metin ve arka plan çifti en az 4.5]] · sıra 6
+    - ★ [[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-43d|43d Kurulu brandkit ya da ui-ux-pro-max skill'e devir + yh doğrulaması]] · sıra 7
+  - ★ [[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-44|44 Sürekli güncelleme]] · sıra 8
+    - ★ [[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-44a|44a Sürüm + brandkit bağı: tasarım ayarında yol ve sürüm, maddelerde brandkit alanı]] · sıra 8
+    - ★ [[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-44b|44b Sürüm değişince brandkit bağlı UI maddelerine gözden geçir maddesi]] · sıra 9
+    - ★ [[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-44c|44c UI/UX faktör planına bağ; bilinen kontrast değerleriyle testler]] · sıra 10
+  - ★ [[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-45|45 Sorgu düzeltmesi: MOT-BAS-2i 'gerçek ikinci projede baştan sona dener' diyor. Kanıt ise sahte STAT]] · sıra 11
   - ~~[[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-46|46 yh yarim --hepsi: yarım hattın tüm adımlarını belgedeki sırayla tek komutla yürüt; kos bu hattı madde olarak sürer; önce gerçek bir yarım projede elle denenir]]~~
   - ~~[[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-47|47 --dugum verilmezse kök düğüm kullanılır; kurulum kök düğümü açıp ID'sini yazar]]~~
   - ~~[[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-48|48 yh-kur belgesindeki yarım hat adımları motorun gerçek zinciriyle birebir; belge ile eylem listesi eşleşmesini test denetler]]~~
@@ -84,7 +78,7 @@ flowchart TD
   - ⛔ [[Başlangıç hattı 9 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-49|49 İstek I-0005: sorun S-0042 için çözüm üret]] · sıra — · S-0043
   - ~~[[Başlangıç hattı 9 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-50|50 Dış sorun için gelen panel isteği ajana çözüm maddesi açmasın; dış engel kalkana dek bekletsin (istek.uygula dis türünü ayırsın)]]~~
   - ⛔ [[Başlangıç hattı 9 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-51|51 İstek I-0008: sorun S-0043 için çözüm üret]] · sıra — · S-0044
-  - ★ [[Başlangıç hattı 9 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-52|52 yh-isci ajan gövdesine güvenlik açığı kayıt satırı (korunan yol, elle)]] · sıra 13
+  - ★ [[Başlangıç hattı 9 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-52|52 yh-isci ajan gövdesine güvenlik açığı kayıt satırı (korunan yol, elle)]] · sıra 12
 - ~~[[Beyin ve devir — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı|Beyin ve devir]]~~
 - ~~[[Beyin ve devir 2 — Sorgulama beyni, devir kartı ve dosya yeri düzeni|Beyin ve devir (2. parça)]]~~
 - ~~[[Bilgi katmanı ve görünüm — projeyi baştan sona görmek|Bilgi katmanı ve görünüm]]~~
@@ -97,10 +91,10 @@ flowchart TD
 - ~~[[Harita 5 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol|Harita (5. parça)]]~~
 - ~~[[Harita 6 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol|Harita (6. parça)]]~~
 - -- **[[Harita 7 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol|Harita (7. parça)]]**
-  - -- [[Harita 7 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-19|19 Not okuyucu panel içinde: not gövdesi, bağ gezintisi, geri bağlantı (F-0019)]] · sıra 14
+  - -- [[Harita 7 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-19|19 Not okuyucu panel içinde: not gövdesi, bağ gezintisi, geri bağlantı (F-0019)]] · sıra 13
     - ~~[[Harita 7 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-19a|19a Eklenti not isteği: yol doğrulama (yalnız yol-haritasi/ ve ek kasalar), ön bilgi atılır, alanlar sadeleşir; kokpit.js küçük md çizici; node sınaması (test)]]~~
     - ~~[[Harita 7 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-19b|19b Bağ çözümü: [[ad]], [[ad#bölüm]], [[ad|takma]] dosya adıyla; tıklayınca panelde açılır; Geri / İleri; çözülmeyen soluk (test)]]~~
-    - ★ [[Harita 7 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-19c|19c Geri bağlantılar: bu nota bağlanan notlar; önbellek, dosya değişince düşer (test)]] · sıra 14
+    - ★ [[Harita 7 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-19c|19c Geri bağlantılar: bu nota bağlanan notlar; önbellek, dosya değişince düşer (test)]] · sıra 13
     - ~~[[Harita 7 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-19d|19d Okuyucuda Editörde aç düğmesi; madde ayrıntısındaki karar / sorun / ders okuyucuda açılır (test)]]~~
   - ~~[[Harita 7 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-20|20 Notlarda arama panelde]]~~
   - ~~[[Harita 7 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-21|21 Canlı adımlar panelde]]~~
@@ -108,8 +102,8 @@ flowchart TD
   - ~~[[Harita 8 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-22|22 BEYİN salt okuma panelde]]~~
   - ~~[[Harita 8 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-23|23 Obsidian izlerini sil]]~~
   - ~~[[Harita 8 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-24|24 Uçtan uca Obsidian'sız]]~~
-  - ★ [[Harita 8 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-25|25 Sorgu düzeltmesi: Motor MOT-HRT-15b için 'amaca bağlanmıyor' diyor. Bu yanıltıcı: soru kartı amaçt]] · sıra 15
-  - ★ [[Harita 8 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-26|26 Eklenti cevap sonucunu panele geri yollasın (cevapsonuc: gönderildi / hata)]] · sıra 16
+  - ★ [[Harita 8 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-25|25 Sorgu düzeltmesi: Motor MOT-HRT-15b için 'amaca bağlanmıyor' diyor. Bu yanıltıcı: soru kartı amaçt]] · sıra 14
+  - ★ [[Harita 8 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-26|26 Eklenti cevap sonucunu panele geri yollasın (cevapsonuc: gönderildi / hata)]] · sıra 15
   - ~~[[Harita 8 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-27|27 Komut haritası tek kaynak: komut ön bilgisi ve akış tarifleri motor verisinde, haritaveri komutlar alanı (test)]]~~
   - ~~[[Harita 8 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-28|28 Panelde soru cevabı ve canlı ajan: kişinin 2026-11-28 bildirdiği üç kusur]]~~
 - -- **[[Harita 9 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol|Harita (9. parça)]]**
@@ -118,8 +112,8 @@ flowchart TD
   - ~~[[Harita 9 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-31|31 Canlı koşu kartında Durdur düğmesi]]~~
   - ~~[[Harita 9 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-33|33 Motor komutları: commit, birleştir, push, depo aç]]~~
   - ~~[[Harita 9 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-34|34 Eklenti ve kokpit düğmeleri]]~~
-  - [[Harita 9 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-35|35 Belge: kişi düğmesi kişinin onayıdır]] · sıra 17
-    - [[Harita 9 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-35a|35a Tasarım belgesi onay ve koşu bölümleri ile koşu başvurusu notu]] · sıra 17
+  - [[Harita 9 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-35|35 Belge: kişi düğmesi kişinin onayıdır]] · sıra 16
+    - [[Harita 9 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-35a|35a Tasarım belgesi onay ve koşu bölümleri ile koşu başvurusu notu]] · sıra 16
 - ~~[[Harita 10 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol|Harita (10. parça)]]~~
 - ~~[[Plan yürütücü — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma|Plan yürütücü (1. parça)]]~~
 - ~~[[Plan yürütücü 2 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma|Plan yürütücü (2. parça)]]~~
@@ -132,7 +126,7 @@ flowchart TD
 - ~~[[Plan yürütücü 9 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma|Plan yürütücü (9. parça)]]~~
 - -- **[[Plan yürütücü 10 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma|Plan yürütücü (10. parça)]]**
   - ~~[[Plan yürütücü 10 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-53|53 Sürücü: bağımlılığı açık [/] madde sırayı kilitlemez, geri bırakılır]]~~
-  - ★ [[Plan yürütücü 10 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-54|54 Karar notu dosya adına görünen yazar adı girmesin; bekçi dosya adı testleri açık kimlik istisnasını tanısın]] · sıra 18
+  - ★ [[Plan yürütücü 10 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-54|54 Karar notu dosya adına görünen yazar adı girmesin; bekçi dosya adı testleri açık kimlik istisnasını tanısın]] · sıra 17
   - ~~[[Plan yürütücü 10 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-55|55 Panel: sorun özet şeridini çiz (veri sorunlar.ozet hazır; harita/kokpit.js)]]~~
   - ~~[[Plan yürütücü 10 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-56|56 Token ölçümü: büyük yarım projede 'nerede kaldık / sıradaki iş' motorlu ve motorsuz; okunan token karşılaştırılır, sonuç K-0071'e yazılır; o güne dek K-0071 doğrulanmamış]]~~
   - ~~[[Plan yürütücü 10 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-57|57 İstek I-0004: sorun S-0040 için çözüm üret]]~~
@@ -140,8 +134,8 @@ flowchart TD
 - ~~[[Sinir ağı — Bir iş bitince bütün notlar ve durum dosyaları senkron; madde|Sinir ağı]]~~
 - -- **[[Sorgu — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor|Sorgu]]**
   - ~~[[Sorgu — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-1|1 yh-sorgula: yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala; mekanik düzelt, anlamı kişiye sor (F-0009)]]~~
-  - ★ [[Sorgu — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-2|2 Sorgu paketi bayat bulgu taşımasın: kanıt dosyası artık yoksa eski kayıt pakete girmez (ya da yeni yola bağlanır)]] · sıra 19
-  - ★ [[Sorgu — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-3|3 Sorgu cevabından açılan karar adı bozulmasın: özetteki K-xxxx / madde kimliği silinip 'in '…' gibi kırık ad çıkmasın]] · sıra 20
+  - ★ [[Sorgu — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-2|2 Sorgu paketi bayat bulgu taşımasın: kanıt dosyası artık yoksa eski kayıt pakete girmez (ya da yeni yola bağlanır)]] · sıra 18
+  - ★ [[Sorgu — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-3|3 Sorgu cevabından açılan karar adı bozulmasın: özetteki K-xxxx / madde kimliği silinip 'in '…' gibi kırık ad çıkmasın]] · sıra 19
 - ~~[[Çekirdek — motorun çekirdeği|Çekirdek]]~~
 - ~~[[Çekirdek 2 — motorun çekirdeği|Çekirdek (2. parça)]]~~
 
@@ -153,7 +147,7 @@ flowchart TD
 ### Yayın (son evre)
 
 - -- **[[Herkese açık sürüm — başka biri yh'yi kurup kendi projesinde yol bulabilsin|Herkese açık sürüm]]**
-  - -- [[Herkese açık sürüm — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-1|1 Y9 Herkese açık sürüm (README TR / EN, lisans) + ikinci projede "projeme kur" ile]] · sıra 21
+  - -- [[Herkese açık sürüm — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-1|1 Y9 Herkese açık sürüm (README TR / EN, lisans) + ikinci projede "projeme kur" ile]] · sıra 20
     - ~~[[Herkese açık sürüm — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-1a|1a Ayrı GitHub reposu: claude-vscode kullanıcı düzeyi genel kurulum (proje bağımsız); önce özel, ikinci projede deneme, sonra açık (K-0007)]]~~
     - ~~[[Herkese açık sürüm — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-1b|1b Yayın paketi ayrı repo: yalnız otomasyonlar (motor, skills, commands, hooks, sablonlar, tests, README); yol-haritasi/ kasası, pilot dalı ve ikinci projeye ait her şey dışarıda]]~~ (iptal)
     - ~~[[Herkese açık sürüm — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-1c|1c ikinci proje adaptörünü motordan çıkar: dosya.py ikinci proje adaptörü ve saglik.py PROJE_TASINACAK yerel bağlayıcıya (yayına girmez); motor genel kalır]]~~ (iptal)
@@ -166,7 +160,7 @@ flowchart TD
     - ~~[[Herkese açık sürüm — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-1j|1j Dil: İngilizce motor çıktısı v1'de var mı yoksa kapsam dışı mı]]~~
     - ~~[[Herkese açık sürüm — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-1k|1k CHANGELOG ve sürüm düzeni (0.1.0 → etiketler)]]~~
     - ~~[[Herkese açık sürüm — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-1l|1l Kilometre taşları: v0.1 özel yetenek reposu (ikinci projede deneme), v1.0 açık sürüm; maddeler bağlanır, Bitiş tahmini taşlara göre]]~~
-    - ★ [[Herkese açık sürüm — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-1m|1m Tarayıcıyla paylaşım: harita bitince Claude, Claude in Chrome ile GitHub'da yetenek reposunu açar; About, topics, README docs/YAYIN-METNI.md'den; şimdilik bekler (kişi izni 2026-11-26, başlarken son kez söylenir)]] · sıra 21
+    - ★ [[Herkese açık sürüm — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-1m|1m Tarayıcıyla paylaşım: harita bitince Claude, Claude in Chrome ile GitHub'da yetenek reposunu açar; About, topics, README docs/YAYIN-METNI.md'den; şimdilik bekler (kişi izni 2026-11-26, başlarken son kez söylenir)]] · sıra 20
     - ~~[[Herkese açık sürüm 4 — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-1n|1n Repo açılınca plugin.json repository / homepage / author, marketplace owner ve README <repo-url> doldurulur; görünen ad için gizlilik istisnası]]~~
   - ~~[[Herkese açık sürüm — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-9|9 Çözüm: test_kur 3 testi alt ajan kabuğunda stdout None ile kırılıyor (PowerShell'de 6/6)]]~~
 - ~~[[Herkese açık sürüm 2 — başka biri yh'yi kurup kendi projesinde yol bulabilsin|Herkese açık sürüm (2. parça)]]~~

@@ -91,7 +91,7 @@ def tanim(ayar: Ayar, kod: str) -> Tanim | None:
 
 
 def iskelet(ayar: Ayar, kod: str) -> str:
-    """Plan gövdesi taslağı: `# <başlık>`, sade açıklama, ortak bölüm başlıkları boş (ön bilgi ve imza 40b'de)."""
+    """Plan gövdesi taslağı: `# <başlık>`, sade açıklama, ortak bölüm başlıkları boş (ön bilgi `taslak_yaz`, imza `imza_yaz`)."""
     t = tanim(ayar, kod)
     if t is None:
         raise YhHata(f"faktör yok: {kod} (tablo: {', '.join(kodlar(ayar))})")
@@ -124,6 +124,45 @@ def govde_imzasi(metin: str) -> str:
 
 def plan_yolu(ayar: Ayar, faktor: str) -> Path:
     return klasor(ayar) / f"{faktor}.md"
+
+
+def taslak_yaz(ayar: Ayar, faktor: str, dugum: str = "") -> tuple[Path, bool]:
+    """`planlar/<faktör>.md` taslağı: ön bilgi (imzasız) + `iskelet`. Var olan dosyanın üstüne yazmaz. Dönüş: (yol, yazıldı)."""
+    from .bicim import not_yaz
+
+    yol = plan_yolu(ayar, faktor)
+    if yol.is_file():
+        return yol, False
+    govde = iskelet(ayar, faktor).split("\n")
+    while govde and not govde[-1].strip():
+        govde.pop()
+    not_yaz(yol, ["---", "tur: plan", f"faktor: {faktor}", *([f"dugum: {dugum}"] if dugum else []), "---", *govde])
+    return yol, True
+
+
+def imza_yaz(ayar: Ayar, faktor: str, karar: str) -> str:
+    """Kişi onayından sonra ön bilgiye `imza:` (gövde özeti) ve `onay:` (karar kimliği) yazar; gövdeye dokunmaz. Dönüş: imza."""
+    from .bicim import not_yaz
+
+    yol = plan_yolu(ayar, faktor)
+    if not yol.is_file():
+        raise YhHata(f"plan dosyası yok: {yol}")
+    metin = yol.read_text(encoding="utf-8")
+    imza = govde_imzasi(metin)
+    _, satirlar, son = _ayir(metin)
+    yeni = {"imza": imza, "onay": karar}
+    if son == 0:
+        ic, govde = ["tur: plan", f"faktor: {faktor}"], satirlar
+    else:
+        ic = [s for s in satirlar[1 : son - 1] if s.split(":", 1)[0].strip() not in yeni]
+        govde = satirlar[son:]
+    govde = list(govde)
+    while govde and not govde[-1].strip():
+        govde.pop()
+    not_yaz(yol, ["---", *ic, *(f"{k}: {v}" for k, v in yeni.items()), "---", *govde])
+    if govde_imzasi(yol.read_text(encoding="utf-8")) != imza:  # ön bilgi yazımı gövdeyi değiştirmemeli
+        raise YhHata(f"imza yazımı gövdeyi değiştirdi: {yol}")
+    return imza
 
 
 def durum(ayar: Ayar, faktor: str) -> str:

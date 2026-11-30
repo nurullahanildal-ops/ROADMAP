@@ -92,7 +92,7 @@ efor: opus-high
     - sade:: Denetim sonucu okunur; yeni açık kaydedilir, eskiler eşlenir.
     - efor:: opus-high
     - kanit:: test 8/8 tests/test_guvenlik_al.py (örnek findings.json: eşleme, yeni açık, gerileme, kritik durdurur, ölçüm kanıtıyla kapanış, CLI); dosya: motor/yolharitasi/guvenlik_al.py; ruff + mypy temiz; tam koşu 1431 test, 4 ilgisiz hata (K-0124 dosya adı, Harita.html gezintiYeni) maddenin dosyası değil
-- [ ] **40** Faktör planı çatısı [id:: mot-bas-40] [dependsOn:: mot-cek-15] ^mot-bas-40
+- [x] **40** Faktör planı çatısı [id:: mot-bas-40] [dependsOn:: mot-cek-15] ^mot-bas-40
   - kaynak:: [[F-0031 Faktör planları mimari, teknoloji, backend, UI UX düzeni ayrı plan]]
   - sade:: Mimari, teknoloji, backend ve arayüz düzeni için ayrı plan kurulur.
   - efor:: sonnet-medium
@@ -101,7 +101,8 @@ efor: opus-high
     - sade:: Her plan aynı bölümlerle başlar: bağlam, seçenekler, karar, yapı, riskler.
     - efor:: opus-high
     - kanit:: test 9/9 (tests.test_faktor_tablo + tests.test_faktor); dosya: sablonlar/yazilim/sablon.toml; dosya: sablonlar/donanim-3b/sablon.toml; dosya: motor/yolharitasi/faktor.py; ruff temiz, mypy temiz; tam koşu 1436 testte 4 kırık, hepsi HEAD'de de kırık (yh kos onceki-test: webview x2, kasa_temiz/bekci K-0124 dosya adı)
-  - [ ] **40b** yh hat planlar komutları: planlar klasöründe dosya, tek tur onay, imza [id:: mot-bas-40b] ^mot-bas-40b
+  - [x] **40b** yh hat planlar komutları: planlar klasöründe dosya, tek tur onay, imza [id:: mot-bas-40b] ^mot-bas-40b
     - kaynak:: [[F-0031 Faktör planları mimari, teknoloji, backend, UI UX düzeni ayrı plan]]
     - sade:: Plan taslağı yazılır, kişi tek soruda onaylar, onay imzayla kaydedilir.
     - efor:: opus-high
+    - kanit:: test 3/3 tests/test_hat_plan.py (planlar/ dosyası, tek tur onay, imza; red, değişti, hepsi geçildi, CLI); dosya: motor/yolharitasi/hat_plan.py; dosya: motor/yolharitasi/faktor.py (taslak_yaz, imza_yaz); dosya: sablonlar/yazilim/sablon.toml (kararlardan sonra planlar aşaması); dosya: motor/yolharitasi/bosluk.py (planlar tanıyıcı, kişiye sorulmaz); dosya: skills/yh/reference/hat.md; ruff + mypy temiz; tam koşu 1439 test, 4 ilgisiz hata (webview x2 HEAD'de de kırık, bekci/kasa_temiz K-0124 dosya adı)

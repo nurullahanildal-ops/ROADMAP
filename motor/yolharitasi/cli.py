@@ -207,12 +207,24 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("--ozet", action="store_true")
 
     k = alt.add_parser(
-        "guvenlik", help="güvenlik açıkları: liste (açık, düzeldi, doğrulandı; MOT-BAS-37b) · tara (kurulum taraması, 38a)"
+        "guvenlik",
+        help="güvenlik açıkları: liste (açık, düzeldi, doğrulandı; MOT-BAS-37b) · tara (kurulum taraması, 38a) · denetim"
+        " (son evre, 39a) · paket (denetim istemi, 39c) · al (findings.json eşle, 39d)",
     )
-    k.add_argument("eylem", choices=("liste", "tara"))
+    k.add_argument("eylem", choices=("liste", "tara", "denetim", "paket", "al"))
+    k.add_argument(
+        "alt", nargs="?", default="", help="denetim sor: kapsam sorusu kişiye (39a) · al <findings.json | dizin> (39d)"
+    )
+    k.add_argument("--alan", default="", help="denetim: madde yoksa açılacağı alan (yoksa başlangıç hattının alanı)")
     k.add_argument("--durum", default="", help="liste: yalnız bu durum: acik | duzeldi | dogrulandi | curutuldu")
-    k.add_argument("--dugum", default="", help="tara: açıkların bağlanacağı madde (yoksa hattın guvenlik aşaması)")
+    k.add_argument(
+        "--dugum", default="", help="tara / al: açıkların bağlanacağı madde (yoksa hattın guvenlik aşaması / denetim maddesi)"
+    )
     k.add_argument("--kuru", action="store_true", help="tara: yalnız göster, kaydetme")
+    k.add_argument("--cikti", default="", help="paket: repo dışı çıktı dizini (yoksa ~/security-audit-skill/<REPO>/run-N)")
+    k.add_argument(
+        "--tur", action="store_true", help="tara: yarım hat adımı (MOT-BAS-38c); zincir kaydı, kritik açıkta durur"
+    )
 
     k = alt.add_parser("sorun", help="sorun aç (§7)")
     k.add_argument("id")
@@ -446,7 +458,8 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("--dugum", default="", help="--tur: onay turunun kurulum maddesi (yoksa yarım kurulum maddesi)")
     alt.add_parser("durum-satiri", help="statusLine için tek satır: kos canlı durumu ya da yüzde + sıradaki (F-0008)")
     k = alt.add_parser("hat", help="başlangıç hattı: aşamalar + kod kapısı (F-0001)")
-    eylemler = ["kur", "durum", "skill", "benzer", "indirme", "dallar", "kararlar", "test", "hesap", "risk", "maddeler"]
+    eylemler = ["kur", "durum", "skill", "benzer", "indirme", "dallar", "kararlar", "planlar", "test", "hesap", "risk"]
+    eylemler += ["maddeler"]
     eylemler += ["guvenlik", "duzen", "sorgu", "kapanis"]
     k.add_argument("eylem", choices=eylemler)
     k.add_argument(
@@ -454,6 +467,7 @@ def _ayristirici() -> argparse.ArgumentParser:
         nargs="*",
         help='indirme: [ekle "<ad>" | kaydet <ID> | kapat] · dallar: [ekle "<ad>" | sor | uygula]'
         " · kararlar: [ekle <konu> | gec <konu> | kapat | istem] · maddeler: [ac | sor | kapat]"
+        " · planlar: [ekle <faktör> | ekle --sablon | taslak [<faktör>] | gec <faktör> --neden | sor | uygula]"
         ' · test: [ekle <ad> --komut | ekle --sablon | tanim "<madde>; …" | sor | uygula]'
         ' · hesap: [ekle "<ad>" --tur --maliyet [--gizli] | lisans <SPDX|kapali> | sor | uygula]'
         " · risk: [ekle <konu> --soru --olcut [--sure] | sonuc <ID> --karar --kanit | yok --neden | kapat]"
@@ -463,11 +477,11 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("--secenek", action="append", default=[], help="kararlar ekle: seçenek (2-3, önerilen önde)")
     k.add_argument("--oneri", default="", help="kararlar ekle: önerilen seçenek")
     k.add_argument("--gerekce", default="", help="kararlar ekle: önerinin gerekçesi")
-    k.add_argument("--neden", default="", help="kararlar gec: konunun bu projede gereksiz olma nedeni")
+    k.add_argument("--neden", default="", help="kararlar / planlar gec: konunun ya da faktörün bu projede gereksiz olma nedeni")
     k.add_argument("--kod", default="", help="dallar ekle: alan kodu KAT-ALAN · maddeler ac: dallar KAT-ALAN,…")
     k.add_argument("--amac", default="", help="dallar / duzen ekle: dalın ya da klasörün bir cümle amacı")
     k.add_argument("--kategori-ad", default="", help="dallar ekle: kategori projede yoksa yeni kategorinin adı")
-    k.add_argument("--sablon", action="store_true", help="dallar / test / duzen ekle: şablonun önerilerini ekle")
+    k.add_argument("--sablon", action="store_true", help="dallar / test / duzen / planlar ekle: şablonun önerilerini ekle")
     k.add_argument("--alan", default="", help="kur: hattın açılacağı alan · test sor: test iskeletinin alanı (KAT-ALAN)")
     k.add_argument("--komut", dest="test_komut", default="", help="test ekle: komut (ör. py -3.12 -m unittest discover -s tests)")
     k.add_argument("--sorgu", default="", help="skill: arama metni (yoksa amaç kararları)")
@@ -546,8 +560,32 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
     elif a.komut == "guvenlik":
         from . import guvenlik
 
-        if a.eylem == "tara":
+        if a.alt and a.eylem != "al" and not (a.eylem == "denetim" and a.alt == "sor"):
+            raise YhHata(f"guvenlik {a.eylem}: beklenmeyen değer {a.alt!r} (yalnız: denetim sor, al <findings.json>)")
+        if a.eylem == "al":
+            from . import guvenlik_al
+
+            print(guvenlik_al.al(ayar, a.alt, a.dugum))
+        elif a.eylem == "tara" and a.tur:
+            if a.kuru:
+                raise YhHata("guvenlik tara: --tur ile --kuru birlikte olmaz (zincir adımı kaydeder)")
+            metin, kritik = guvenlik.yarim_tara(ayar, a.dugum)
+            print(metin)
+            if kritik:
+                raise YhHata(
+                    f"kritik güvenlik açığı {len(kritik)} ({', '.join(kritik[:5])}): düzelt, yh kapat <S-…>, sonra "
+                    "yh yarim --hepsi; kritik açıkken adım kaydolmaz"
+                )
+        elif a.eylem == "tara":
             print(guvenlik.tara(ayar, a.dugum, a.kuru))
+        elif a.eylem == "paket":
+            from . import guvenlik_paket
+
+            print(guvenlik_paket.paket(ayar, a.cikti))
+        elif a.eylem == "denetim":
+            from . import sonmadde
+
+            print(sonmadde.sor(ayar) if a.alt == "sor" else sonmadde.denetim_durumu(ayar, a.alan))
         else:
             print(guvenlik.liste(Harita.yukle(ayar), a.durum))
     elif a.komut == "cevap" and a.onden:
@@ -862,6 +900,8 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
                 print(_hat_dallar(a, ayar, hat))
             elif a.eylem == "kararlar":
                 print(_hat_kararlar(a, ayar, hat))
+            elif a.eylem == "planlar":
+                print(_hat_planlar(a, ayar))
             elif a.eylem == "maddeler":
                 print(_hat_maddeler(a, ayar, hat))
             elif a.eylem == "duzen":
@@ -996,6 +1036,31 @@ def _hat_dallar(a: argparse.Namespace, ayar: Ayar, hat: Any) -> str:
     if eylem == "uygula" and not kalan:
         return str(hat.dal_uygula(ayar))
     raise YhHata('hat dallar [ekle --sablon | ekle "<ad>" --kod KAT-ALAN [--amac …] [--kategori-ad …] | sor | uygula]')
+
+
+def _hat_planlar(a: argparse.Namespace, ayar: Ayar) -> str:
+    """`yh hat planlar` (liste) · `ekle <faktör> | ekle --sablon` · `taslak [<faktör>]` · `gec <faktör> --neden` · `sor` ·
+    `uygula` (F-0031, MOT-BAS-40b)."""
+    from . import hat_plan
+
+    alt = list(a.alt)
+    if not alt:
+        return hat_plan.liste(ayar)
+    eylem, kalan = alt[0], alt[1:]
+    if eylem == "ekle" and a.sablon and not kalan:
+        kodlar = hat_plan.ekle_sablondan(ayar)
+        return f"{len(kodlar)} faktör eklendi: {', '.join(kodlar) or '-'}\n" + hat_plan.liste(ayar)
+    if eylem == "ekle" and len(kalan) == 1:
+        return f"{hat_plan.ekle_faktor(ayar, kalan[0])} eklendi (yh hat planlar taslak {kalan[0]})"
+    if eylem == "taslak" and len(kalan) <= 1:
+        return hat_plan.taslak(ayar, kalan[0] if kalan else "")
+    if eylem == "gec" and len(kalan) == 1:
+        return hat_plan.gec(ayar, kalan[0], a.neden)
+    if eylem == "sor" and not kalan:
+        return hat_plan.sor(ayar)
+    if eylem == "uygula" and not kalan:
+        return hat_plan.uygula(ayar)
+    raise YhHata("hat planlar [ekle <faktör> | ekle --sablon | taslak [<faktör>] | gec <faktör> --neden … | sor | uygula]")
 
 
 def _hat_kararlar(a: argparse.Namespace, ayar: Ayar, hat: Any) -> str:
