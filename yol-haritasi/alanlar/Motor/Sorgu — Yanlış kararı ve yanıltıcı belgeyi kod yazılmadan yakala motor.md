@@ -34,7 +34,7 @@ Amaç: Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala: motor ta
     - kaynak:: [[F-0009 yh-sorgula yanlış kararı kod yazılmadan yakala]]
     - kanit:: hat sorgu aşaması (sablon + hat.sorgu_listesi + bosluk._sorgu), kapanış engeli, kanca eşik/kilometre önerisi (sorgu.oneri), kos DUR KRİTİK; tests/test_sorgu_tetik.py 7/7; tam takım 484 OK; ruff+mypy temiz
     - sade:: Sorgu doğru zamanda kendiliğinden önerilir, ağır bulguda gece koşusu durur.
-    - bulunan:: 0/1
+    - bulunan:: 1/1
   - [x] **1g** Skill algısı: SKILL.md kural + açıklama, niyet_bul sorgu niyeti (test) [id:: mot-srg-1g] ^mot-srg-1g
     - kaynak:: [[F-0009 yh-sorgula yanlış kararı kod yazılmadan yakala]]
     - kanit:: test 485/485 OK; ruff + mypy temiz; niyet_bul sorgula niyeti (test_serbest_metin_eslemesi, test_sorgula_niyeti); SKILL.md kural 10 + açıklama + niyet listesi

@@ -53,9 +53,10 @@ efor: opus-high
 - [ ] **54** Sorgu düzeltmesi: MOT-BAS-2i gerçek ikinci projede uçtan uca deneme olarak [x] işaretli. Kanıtı is [id:: mot-bas-54] ^mot-bas-54
   - efor:: sonnet-medium
   - bulundu:: mot-bas-2i
-- [ ] **55** Sorgu düzeltmesi: İki KRİTİK motor bulgusu ve K-0102'nin başlığı ('tek komutla başlatan akış yok') [id:: mot-bas-55] ^mot-bas-55
+- [x] **55** Sorgu düzeltmesi: İki KRİTİK motor bulgusu ve K-0102'nin başlığı ('tek komutla başlatan akış yok') [id:: mot-bas-55] ^mot-bas-55
   - efor:: sonnet-medium
   - bulundu:: mot-bas-46
+  - kanit:: kişi: K-0164 · dosya: yol-haritasi/kararlar/K-0102 (Durum: çözüldü MOT-BAS-46 + deneme izi); iki KRİTİK bulgu cevaplı (sorgu.json), sorgula tara 0 bulgu; cevaplı bulgu yeniden taramada sorulmaz (MOT-SRG-5)
 - [ ] **56** Sorgu düzeltmesi: MOT-BAS-46 'önce gerçek bir yarım projede elle denenir' koşulunu taşıyor ama [x] [id:: mot-bas-56] ^mot-bas-56
   - efor:: sonnet-medium
   - bulundu:: mot-bas-46
