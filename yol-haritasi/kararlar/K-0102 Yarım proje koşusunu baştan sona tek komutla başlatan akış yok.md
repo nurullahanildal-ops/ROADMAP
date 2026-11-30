@@ -10,6 +10,11 @@ konu: sorgu
 
 - Soru: Yarım proje koşusunu baştan sona tek komutla başlatan akış yok. `yh yarim` bir eylem istiyor, hepsini sırayla çalıştıran seçenek yok. Kos sürücüsü bu hattı süremiyor: adımlar haritada madde değil, kos.md ile kos.py'de 'yarim' geçmiyor. Kişi 10'dan fazla komutu elle doğru sırayla çalıştırmak zorunda.?
 - Cevap: `yh kur` yarım projede (ya da `yh yarim hepsi`) hattı haritaya `hat:: yarim` maddeleri olarak yazsın: agac → amac --sor → mimari → backend → yapi → bulgular → taban → bosluk → ayikla → sira. Kişisiz adımları kos sürsün; kişi onayları tek soru turunda toplansın.
+- Durum: çözüldü (MOT-BAS-46: `yh yarim --hepsi`; K-0164).
+- Deneme: test `tests/test_yarim_hepsi.py` (gerçek komutlarla hattın sonuna) ve `tests/test_yarim_dagnik_uctan_uca.py`
+  (dal + commit'siz iş + SQL açığı olan proje); elle deneme 2026-11-30 yapay dağınık projede: onay turu döngüsü, ayar
+  dosyasının taşınması ve kaçan SQL açığı bulundu, MOT-BAS-58 / 59 / 60 ile düzeldi. Gerçek ikinci projede deneme: yol
+  haritası bitince (K-0163).
 
 <!-- yh:baglar -->
 ## Bağlar (yh üretti)

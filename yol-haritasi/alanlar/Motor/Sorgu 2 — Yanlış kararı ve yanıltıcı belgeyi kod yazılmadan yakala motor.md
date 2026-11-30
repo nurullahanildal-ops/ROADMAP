@@ -1,0 +1,28 @@
+---
+tur: alan
+kategori: "[[Motor]]"
+kod: MOT-SRG
+---
+# Sorgu (2. parça)
+
+- [ ] **4** Sorgu düzeltmesi: TASARIM kos'taki sorgu durmasını (MOT-SRG-1f) 'henüz yok' gösteriyor; kos.py uyg [id:: mot-srg-4] ^mot-srg-4
+  - efor:: sonnet-medium
+  - bulundu:: mot-srg-1f
+- [ ] **5** Cevaplanmış sorgu bulgusu yeniden taramada yeniden sorulmasın [id:: mot-srg-5] ^mot-srg-5
+  - kabul:: bulgu kimliğine ölçüm sayısı ve satır no girmez; tara / yarım / ajan kaydı cevabı korur (test)
+  - efor:: sonnet-medium
+  - dosyalar:: motor/yolharitasi/sorgu_uygula.py, motor/yolharitasi/sorgu_tara.py, motor/yolharitasi/sorgu_yarim.py, motor/yolharitasi/sorgu.py
+  - sade:: Bir kez cevaplanan sorgu sorusu her taramada yeniden karşına çıkmaz.
+  - bulundu:: mot-bas-46
+- [ ] **6** Motorun açtığı maddeye kaynak yok denmesin [id:: mot-srg-6] ^mot-srg-6
+  - kabul:: hat:: taşıyan ya da bulundu:: zinciri kaynaklı maddeye varan madde D bulgusu olmaz (test)
+  - efor:: sonnet-medium
+  - dosyalar:: motor/yolharitasi/sorgu_tara.py
+  - sade:: Yolda bulunan iş, onu bulan işin amacını taşır; boşuna uyarı çıkmaz.
+  - bulundu:: mot-bas-46
+- [ ] **7** Öneri cevabı madde kodu olmayan bulguda da madde açsın [id:: mot-srg-7] ^mot-srg-7
+  - kabul:: karar ya da dosya bulgusuna öneri cevabı kanıttan bulunan alanda kaynak:: K-NNNN maddesi açar (test)
+  - efor:: sonnet-medium
+  - dosyalar:: motor/yolharitasi/sorgu_uygula.py
+  - sade:: Kişinin onayladığı düzeltme her zaman haritada iş olarak görünür.
+  - bulundu:: mot-bas-46

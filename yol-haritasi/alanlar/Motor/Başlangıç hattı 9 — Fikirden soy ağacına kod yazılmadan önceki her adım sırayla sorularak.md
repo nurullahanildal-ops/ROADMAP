@@ -34,7 +34,7 @@ efor: opus-high
   - bulundu:: mot-bas-49
   - sorun:: S-0044
   - bekle:: kişinin `winget install git-town.git-town` kurulumu
-- [?] **52** yh-isci ajan gövdesine güvenlik açığı kayıt satırı (korunan yol, elle) [id:: mot-bas-52] ^mot-bas-52
+- [x] **52** yh-isci ajan gövdesine güvenlik açığı kayıt satırı (korunan yol, elle) [id:: mot-bas-52] ^mot-bas-52
   - efor:: opus-high
   - sade:: Gündüz işçisinin kendi talimatına da yolda görülen açığı kaydetme kuralı eklenir.
   - bulundu:: mot-bas-37c
@@ -43,8 +43,49 @@ efor: opus-high
   - secenek:: Ben elle eklerim
   - secenek:: Eklenmesin, madde kapansın
   - oneri:: Ana oturum eklesin (izin veriyorum)
+  - karar:: K-0162
+  - kanit:: kişi: K-0162 (ana oturum eklesin, izin) · dosya: .claude/agents/yh-isci.md (Güvenlik açığı satırı 'Yeni iş' satırının altında, kos sözleşmesiyle aynı metin, LF)
 - [x] **53** Bitiş kartında Mimari ve Sıra satırları yalnız başlık gösteriyor (# Mimari denetim…, # Yeni sıra…), özet yok [id:: mot-bas-53] ^mot-bas-53
   - efor:: opus-high
   - sade:: Bitiş kartı mimari ve yeni sıra için başlık değil kısa özet göstersin.
   - bulundu:: mot-bas-45
   - kanit:: test 18/18 (test_bitis + test_mimari; yeni: başlık değil özet, eski kayıt çıktıdan, ozet_cikar) · tam: 1488 test, 4 önceden var olan ilgisiz hata (bekci/kasa_temiz K-0124 adı, harita_webview gezintiYeni) · ruff temiz · mypy temiz · dosya: motor/yolharitasi/zincir.py · dosya: motor/yolharitasi/bitis.py
+- [ ] **54** Sorgu düzeltmesi: MOT-BAS-2i gerçek ikinci projede uçtan uca deneme olarak [x] işaretli. Kanıtı is [id:: mot-bas-54] ^mot-bas-54
+  - efor:: sonnet-medium
+  - bulundu:: mot-bas-2i
+- [ ] **55** Sorgu düzeltmesi: İki KRİTİK motor bulgusu ve K-0102'nin başlığı ('tek komutla başlatan akış yok') [id:: mot-bas-55] ^mot-bas-55
+  - efor:: sonnet-medium
+  - bulundu:: mot-bas-46
+- [ ] **56** Sorgu düzeltmesi: MOT-BAS-46 'önce gerçek bir yarım projede elle denenir' koşulunu taşıyor ama [x] [id:: mot-bas-56] ^mot-bas-56
+  - efor:: sonnet-medium
+  - bulundu:: mot-bas-46
+- [ ] **57** yh-kur: Amaç adımının düğümü belgede yazılsın [id:: mot-bas-57] ^mot-bas-57
+  - kabul:: yh-kur SKILL.md 5.2 Amaç adımı hangi düğüme yazdığını söyler (ağaçtan önce düğüm yoksa düğümsüz ertelenir, AMAC yarim_hepsi.py); SIRA ↔ SKILL eşleme testi geçer
+  - efor:: sonnet-low
+  - dosyalar:: skills/yh-kur/SKILL.md
+  - kaynak:: K-0166
+  - sade:: Kurulum belgesi, amaç sorusunun ağaç kurulmadan önce nereye yazıldığını açıkça söylesin.
+- [ ] **58** Toplama yh'nin kendi dosyalarını kişinin commit'siz işi saymasın [id:: mot-bas-58] ^mot-bas-58
+  - kabul:: .yolharitasi.toml, .yolharitasi/ ve harita toplamada sayılmaz, taşınmaz (test)
+  - efor:: sonnet-medium
+  - dosyalar:: motor/yolharitasi/katman.py, motor/yolharitasi/toplama_git.py, motor/yolharitasi/toplama_uygula.py, motor/yolharitasi/toplama_guvence.py
+  - sade:: Dağınık iş toplanırken yol haritasının ayar dosyası yan dala taşınıp kaybolmaz.
+  - bulundu:: mot-bas-36a
+- [ ] **59** Güvenlik taraması tırnaklı SQL birleştirmesini de yakalasın [id:: mot-bas-59] ^mot-bas-59
+  - kabul:: WHERE ad = '" + ad + "' ve LIKE '%" + q + "%' kalıpları bulunur, parametreli sorgu bulunmaz (test)
+  - efor:: opus-high
+  - dosyalar:: motor/yolharitasi/backend.py
+  - sade:: En sık görülen SQL enjeksiyonu kalıbı artık güvenlik taramasından kaçmaz.
+  - bulundu:: mot-bas-38c
+- [ ] **60** Onay turunda liste değişince konu sonsuza dek beklemesin [id:: mot-bas-60] ^mot-bas-60
+  - kabul:: ayıklama: kişinin gördüğü kaleme kararı uygulanır, yeni kalem yeniden sorulur; toplama / bulgular: güncel liste yeni konu olur (test)
+  - efor:: sonnet-medium
+  - dosyalar:: motor/yolharitasi/onaytur.py, motor/yolharitasi/ayikla.py
+  - sade:: Cevaptan sonra liste değişse de onay turu biter, aynı soru sonsuza dönmez.
+  - bulundu:: mot-bas-46
+- [ ] **61** Amaç sorusu onay turunda ikinci kez sorgu bulgusu olarak gelmesin [id:: mot-bas-61] ^mot-bas-61
+  - kabul:: amaç konusu turdaysa sorgu yarım taraması amaç işaretini bulgu yapmaz (test)
+  - efor:: sonnet-medium
+  - dosyalar:: motor/yolharitasi/sorgu_yarim.py
+  - sade:: Aynı turda amaç sorusu bir kez sorulur.
+  - bulundu:: mot-bas-46

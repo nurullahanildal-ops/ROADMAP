@@ -20,3 +20,12 @@ Soru: büyük yarım projede "nerede kaldık / sıradaki iş". Proje: bu depo (4
 - Motorsuz, gerçekçi (Roadmap + tüm alan notlarını okumak): 375 621 bayt ≈ **94 000 token**. Fark ≈ 150 kat.
 
 Sonuç: "bilgiyi motor çekiyor" öncülü bu soru için **doğrulandı**; Obsidian'a gerek yok. Sınır: tek proje, tek soru, bayt/4 tahmini; gerçek model token sayımı değil. Başka soru türleri ölçülmedi.
+
+Ek ölçüm (K-0170, 2026-11-30; aynı depo, bayt / 4 tahmini):
+
+- "Dosya nerede?" (`yh sor dosya_nerede onaytur`): motorlu 81 bayt ≈ **20 token**; motorsuz `git grep` 3 683 bayt ≈ 920; dosyaları
+  okuyarak 66 818 bayt ≈ 16 700. Fark 46–800 kat.
+- "Ne karar verildi?" (`yh sor ne_karar_verildi sorgu`): motorlu 1 029 bayt ≈ **257 token**; konuya süzülmüş karar notları
+  26 420 bayt ≈ 6 600; bütün kararlar 101 495 bayt ≈ 25 400. Fark 25–100 kat.
+
+Üç soru türünde de öncül tutuyor. Sınır sürüyor: tek proje, bayt / 4; gerçek model token sayımı ikinci projede yapılır (YAY-HER-13).

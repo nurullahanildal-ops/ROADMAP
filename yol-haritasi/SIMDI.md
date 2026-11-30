@@ -1,18 +1,27 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %98 (474 / 479 yaprak) · güncellendi 2026-11-30T09:45:22+03:00
+yol-haritasi · %95 (474 / 494 yaprak) · güncellendi 2026-11-30T13:19:53+03:00
 
-▶ **[[Herkese açık sürüm — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-1m|YAY-HER-1m]]** Tarayıcıyla paylaşım: harita bitince Claude, Claude in Chrome ile GitHub'da yetenek reposunu açar; About, topics, README docs/YAYIN-METNI.md'den; şimdilik bekler (kişi izni 2026-11-26, başlarken son kez söylenir) · sırada
-  Yayın › Herkese açık sürüm › 1 › 1m
+▶ **[[Başlangıç hattı 9 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-52|MOT-BAS-52]]** yh-isci ajan gövdesine güvenlik açığı kayıt satırı (korunan yol, elle) · sırada
+  Motor › Başlangıç hattı (9. parça) › 52
 
 ## Sırada
 
-1. [[Herkese açık sürüm — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-1m|YAY-HER-1m]] Tarayıcıyla paylaşım: harita bitince Claude, Claude in Chrome ile GitHub'da yetenek reposunu açar; About, topics, README docs/YAYIN-METNI.md'den; şimdilik bekler (kişi izni 2026-11-26, başlarken son kez söylenir)
+1. [[Başlangıç hattı 9 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-52|MOT-BAS-52]] yh-isci ajan gövdesine güvenlik açığı kayıt satırı (korunan yol, elle)
+2. [[Başlangıç hattı 10 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-62|MOT-BAS-62]] Yeni projede hat kur alanı kendisi bulsun ya da açsın
+3. [[Başlangıç hattı 9 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-54|MOT-BAS-54]] Sorgu düzeltmesi: MOT-BAS-2i gerçek ikinci projede uçtan uca deneme olarak [x] işaretli. Kanıtı is
+4. [[Başlangıç hattı 9 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-55|MOT-BAS-55]] Sorgu düzeltmesi: İki KRİTİK motor bulgusu ve K-0102'nin başlığı ('tek komutla başlatan akış yok')
+5. [[Başlangıç hattı 9 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-56|MOT-BAS-56]] Sorgu düzeltmesi: MOT-BAS-46 'önce gerçek bir yarım projede elle denenir' koşulunu taşıyor ama [x]
+6. [[Başlangıç hattı 9 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-57|MOT-BAS-57]] yh-kur: Amaç adımının düğümü belgede yazılsın
+7. [[Başlangıç hattı 9 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-58|MOT-BAS-58]] Toplama yh'nin kendi dosyalarını kişinin commit'siz işi saymasın
+8. [[Başlangıç hattı 9 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-59|MOT-BAS-59]] Güvenlik taraması tırnaklı SQL birleştirmesini de yakalasın
+9. [[Başlangıç hattı 9 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-60|MOT-BAS-60]] Onay turunda liste değişince konu sonsuza dek beklemesin
+10. [[Başlangıç hattı 9 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-61|MOT-BAS-61]] Amaç sorusu onay turunda ikinci kez sorgu bulgusu olarak gelmesin
 
-## Kişi kararı bekliyor
+## Kişi onayı bekliyor (kapı)
 
-- [[Başlangıç hattı 9 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-52|MOT-BAS-52]] İşçi ajan talimatı (.claude/agents/yh-isci.md) korunan yolda; işçi yazamaz. Güvenlik açığı kayıt satırı (kos sözleşmesindekiyle aynı metin, 'Yeni iş' satırının altına) hazır: scratchpad/yh-isci-guvenlik-satiri.md. Kim ekler?
+- [[Herkese açık sürüm 5 — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-12|YAY-HER-12]] Gerçek ikinci projede yarım hat baştan sona denenir · kapı: kişi (onay)
 
 ## Engelli
 
