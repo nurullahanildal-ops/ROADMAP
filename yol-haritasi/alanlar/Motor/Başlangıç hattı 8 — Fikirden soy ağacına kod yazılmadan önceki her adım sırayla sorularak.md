@@ -63,10 +63,11 @@ efor: opus-high
   - kaynak:: [[F-0032 Brandkit oluşturucu token, tema, kontrast]]
   - sade:: Tasarım dili değişince etkilenen arayüz işleri görünür.
   - efor:: sonnet-medium
-  - [ ] **44a** Sürüm + brandkit bağı: tasarım ayarında yol ve sürüm, maddelerde brandkit alanı [id:: mot-bas-44a] ^mot-bas-44a
+  - [x] **44a** Sürüm + brandkit bağı: tasarım ayarında yol ve sürüm, maddelerde brandkit alanı [id:: mot-bas-44a] ^mot-bas-44a
     - kaynak:: [[F-0032 Brandkit oluşturucu token, tema, kontrast]]
     - sade:: Tasarım dilinin sürümü tutulur, arayüz işleri ona bağlanır.
     - efor:: sonnet-medium
+    - kanit:: test 6/6 tests/test_brandkit_surum.py; test 25/25 brandkit+devir+surum; ruff temiz; mypy temiz (109 dosya); dosya: motor/yolharitasi/brandkit_surum.py; dosya: motor/yolharitasi/brandkit.py; dosya: motor/yolharitasi/brandkit_devir.py; dosya: motor/yolharitasi/cli.py (hat kararlar bagla); dosya: docs/TASARIM.md; tam koşu 1475, 5 kırmızı ilgisiz: bekci dosya adı, webview x2, kasa_temiz (önceden), test_kos sur_kapanmayan tek başına geçer
   - [ ] **44b** Sürüm değişince brandkit bağlı UI maddelerine gözden geçir maddesi [id:: mot-bas-44b] ^mot-bas-44b
     - kaynak:: [[F-0032 Brandkit oluşturucu token, tema, kontrast]]
     - sade:: Sürüm değişince bağlı arayüz işleri için gözden geçirme işi açılır.

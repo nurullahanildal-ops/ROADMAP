@@ -1103,7 +1103,18 @@ Kod yazılmadan önce yapılacak her şey sırayla, Claude'un sorularıyla kurul
   **Kontrast kapısı** (MOT-BAS-43c): yazmadan önce temanın metin / zemin çiftleri (metin, metin-soluk × zemin, yuzey;
   ana-ustu / ana; ikincil-ustu / ikincil; vurgu × zemin, yuzey) iki kipte WCAG 2.x oranıyla, yuvarlamadan ölçülür: en az
   4.5; odak halkası / zemin en az 3 (1.4.11). Tek çift altındaysa hiçbir dosya yazılmaz, hata çifti, oranı ve hex'leri
-  söyler. Açıklık her rolde sabit adımda olduğu için tabanın tonu ya da doygunluğu çifti nadiren düşürür. Gereksiz konu `gec --neden` (`gec::`). `yh hat kararlar kapat` bütün konular cevaplıyken
+  söyler. Açıklık her rolde sabit adımda olduğu için tabanın tonu ya da doygunluğu çifti nadiren düşürür. **Devir** (MOT-BAS-43d, `brandkit_devir.py`): kurulu tasarım skill'i (`ui-ux-pro-max`, `brandkit`; proje → kullanıcı →
+  eklenti önbelleği) varsa `yh hat kararlar devir [--yol]` ona istem verir (amaç, seçilen yön, çıktı sözleşmesi); skill
+  yoksa yh'nin kendi üreticisini gösterir. `yh hat kararlar dogrula [--yol]` çıktıyı denetler: üç dosya var ve dolu,
+  `tokens.json` geçerli JSON + DTCG token (`$value`) + renk tokeni (`$type` gruptan kalıtılır), `theme.css` koyu tema taşır ve
+  iki kipte metin / zemin çiftleri en az 4.5 (hex, rgb, hsl, çıplak HSL üçlüsü, oklch, `var()` zinciri çözülür; saydam
+  değer ölçülmez). Çiftler: yh adları tamsa `CIFTLER`; yoksa `X-foreground` / `on-X` → `X`, genel metin (`text`, `fg`,
+  `foreground`) → genel zeminler (`bg`, `background`, `surface`); palet basamağı (`-900`) rol sayılmaz. Bütün sorunlar tek
+  hatada söylenir. **Sürüm** (MOT-BAS-44a, `brandkit_surum.py`): üretim ya da doğrulama geçince `[tasarim] brandkit = "<yol>"`
+  + `surum = "<12 hane>"` yazılır; sürüm `tokens.json` (yh tarihi hariç, sıralı) + `theme.css` (imza yorumu hariç) SHA-256'sı,
+  `BRAND.md` girmez: yalnız tarih değişirse sürüm aynı kalır. `--yol` yoksa ayardaki yol kullanılır. `yh hat kararlar bagla
+  <ID>…` arayüz maddelerine `brandkit:: <sürüm>` yazar (tek değerli); 44b bu alanı yeni sürümle karşılaştırır. Gereksiz konu
+  `gec --neden` (`gec::`). `yh hat kararlar kapat` bütün konular cevaplıyken
   hepsini birlikte kapatır; eksik ya da cevapsız konu varsa hiçbirine dokunmaz (aşama erken bitmez).
 - **Planlar aşaması: faktör planları** (F-0031, MOT-BAS-40–42): mimari, teknoloji, backend ve UI/UX için ayrı, onaylı, bölüm
   bölüm okunan plan. Kararlar tek cümledir; plan onların nasıl yapılacağını yazar ve iş sırasında yalnız gereken bölümü okutur.

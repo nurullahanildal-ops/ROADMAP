@@ -1,23 +1,23 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %96 (460 / 476 yaprak) · güncellendi 2026-11-30T07:03:08+03:00
+yol-haritasi · %96 (461 / 476 yaprak) · güncellendi 2026-11-30T07:09:44+03:00
 
-▶ **[[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-44a|MOT-BAS-44a]]** Sürüm + brandkit bağı: tasarım ayarında yol ve sürüm, maddelerde brandkit alanı · sırada
-  Motor › Başlangıç hattı (8. parça) › 44 › 44a
+▶ **[[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-44b|MOT-BAS-44b]]** Sürüm değişince brandkit bağlı UI maddelerine gözden geçir maddesi · sırada
+  Motor › Başlangıç hattı (8. parça) › 44 › 44b
 
 ## Sırada
 
-1. [[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-44a|MOT-BAS-44a]] Sürüm + brandkit bağı: tasarım ayarında yol ve sürüm, maddelerde brandkit alanı
-2. [[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-44b|MOT-BAS-44b]] Sürüm değişince brandkit bağlı UI maddelerine gözden geçir maddesi
-3. [[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-44c|MOT-BAS-44c]] UI/UX faktör planına bağ; bilinen kontrast değerleriyle testler
-4. [[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-45|MOT-BAS-45]] Sorgu düzeltmesi: MOT-BAS-2i 'gerçek ikinci projede baştan sona dener' diyor. Kanıt ise sahte STAT
-5. [[Başlangıç hattı 9 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-52|MOT-BAS-52]] yh-isci ajan gövdesine güvenlik açığı kayıt satırı (korunan yol, elle)
-6. [[Harita 7 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-19c|MOT-HRT-19c]] Geri bağlantılar: bu nota bağlanan notlar; önbellek, dosya değişince düşer (test)
-7. [[Harita 8 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-25|MOT-HRT-25]] Sorgu düzeltmesi: Motor MOT-HRT-15b için 'amaca bağlanmıyor' diyor. Bu yanıltıcı: soru kartı amaçt
-8. [[Harita 8 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-26|MOT-HRT-26]] Eklenti cevap sonucunu panele geri yollasın (cevapsonuc: gönderildi / hata)
-9. [[Harita 9 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-35a|MOT-HRT-35a]] Tasarım belgesi onay ve koşu bölümleri ile koşu başvurusu notu
-10. [[Plan yürütücü 10 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-54|MOT-KOS-54]] Karar notu dosya adına görünen yazar adı girmesin; bekçi dosya adı testleri açık kimlik istisnasını tanısın
+1. [[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-44b|MOT-BAS-44b]] Sürüm değişince brandkit bağlı UI maddelerine gözden geçir maddesi
+2. [[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-44c|MOT-BAS-44c]] UI/UX faktör planına bağ; bilinen kontrast değerleriyle testler
+3. [[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-45|MOT-BAS-45]] Sorgu düzeltmesi: MOT-BAS-2i 'gerçek ikinci projede baştan sona dener' diyor. Kanıt ise sahte STAT
+4. [[Başlangıç hattı 9 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-52|MOT-BAS-52]] yh-isci ajan gövdesine güvenlik açığı kayıt satırı (korunan yol, elle)
+5. [[Harita 7 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-19c|MOT-HRT-19c]] Geri bağlantılar: bu nota bağlanan notlar; önbellek, dosya değişince düşer (test)
+6. [[Harita 8 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-25|MOT-HRT-25]] Sorgu düzeltmesi: Motor MOT-HRT-15b için 'amaca bağlanmıyor' diyor. Bu yanıltıcı: soru kartı amaçt
+7. [[Harita 8 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-26|MOT-HRT-26]] Eklenti cevap sonucunu panele geri yollasın (cevapsonuc: gönderildi / hata)
+8. [[Harita 9 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-35a|MOT-HRT-35a]] Tasarım belgesi onay ve koşu bölümleri ile koşu başvurusu notu
+9. [[Plan yürütücü 10 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-54|MOT-KOS-54]] Karar notu dosya adına görünen yazar adı girmesin; bekçi dosya adı testleri açık kimlik istisnasını tanısın
+10. [[Sorgu — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-2|MOT-SRG-2]] Sorgu paketi bayat bulgu taşımasın: kanıt dosyası artık yoksa eski kayıt pakete girmez (ya da yeni yola bağlanır)
 
 ## Engelli
 
@@ -31,4 +31,4 @@ yol-haritasi · %96 (460 / 476 yaprak) · güncellendi 2026-11-30T07:03:08+03:00
 - [[S-0043 yh kos teşhis (dış) git-town hâlâ kurulu değil (gi]] (dis)
 - [[S-0044 yh kos teşhis (dış) Bu madde ancak git-town kurulu]] (dis)
 
-Biten / iptal yaprak: 466
+Biten / iptal yaprak: 467
