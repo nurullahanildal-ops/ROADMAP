@@ -22,6 +22,7 @@ from typing import Any
 
 from .ayar import Ayar
 from .hata import YhHata
+from .katman import yh_yollari
 
 GIT_TURLER: tuple[str, ...] = ("dal", "stash", "worktree", "commitsiz")
 DOSYA_SINIRI = 50  # kalem başına saklanan dosya adı; sayı her zaman tam
@@ -213,10 +214,11 @@ def stashler(kok: Path, ana: str, simdi: datetime) -> list[dict[str, Any]]:
     return sonuc
 
 
-def _durum(kok: Path) -> dict[str, list[str]]:
-    """`status --porcelain -z`: hazırlanmış, değişmiş, izlenmeyen yollar (ad değişiminde yeni yol)."""
+def _durum(kok: Path, haric: tuple[str, ...] = ()) -> dict[str, list[str]]:
+    """`status --porcelain -z`: hazırlanmış, değişmiş, izlenmeyen yollar (ad değişiminde yeni yol); `haric` yollar dışarıda."""
     st: dict[str, list[str]] = {"hazir": [], "degisik": [], "izsiz": []}
-    parca = _cikti(kok, "status", "--porcelain", "-z", "-uall").split("\0")
+    spec = ("--", ".", *(f":(exclude){g}" for g in haric)) if haric else ()
+    parca = _cikti(kok, "status", "--porcelain", "-z", "-uall", *spec).split("\0")
     i = 0
     while i < len(parca):
         s = parca[i]
@@ -270,8 +272,8 @@ def worktreeler(kok: Path, ana: str, simdi: datetime) -> list[dict[str, Any]]:
     return sonuc
 
 
-def commitsiz(kok: Path) -> dict[str, Any]:
-    st = _durum(kok)
+def commitsiz(kok: Path, haric: tuple[str, ...] = ()) -> dict[str, Any]:
+    st = _durum(kok, haric)
     tum = sorted(set(st["hazir"]) | set(st["degisik"]) | set(st["izsiz"]))
     return {
         "hazir": len(st["hazir"]),
@@ -296,7 +298,7 @@ def envanter(ayar: Ayar, simdi: datetime | None = None) -> dict[str, Any]:
         "dal": dallar(kok, ana, simdi),
         "stash": stashler(kok, ana, simdi),
         "worktree": worktreeler(kok, ana, simdi),
-        "commitsiz": commitsiz(kok),
+        "commitsiz": commitsiz(kok, tuple(yh_yollari(ayar))),  # MOT-BAS-58: yh'nin kendi dosyaları kişinin işi değil
     }
 
 

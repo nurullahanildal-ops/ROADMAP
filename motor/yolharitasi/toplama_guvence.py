@@ -95,7 +95,8 @@ def _anlik(wt: Path, nesne_yaz: bool) -> dict[str, str] | None:
     if nesne_yaz:
         ust = ["-p", taban] if taban else []
         ic = _c(wt, "commit-tree", agaclar[0], *ust, "-m", "yh arşiv: commit'siz iş (index)", ortam=_KIMLIK)
-        sonuc["sha"] = _c(wt, "commit-tree", agaclar[1], *ust, "-p", ic, "-m", f"yh arşiv: commit'siz iş {wt}", ortam=_KIMLIK)
+        mesaj = f"yh arşiv: commit'siz iş ({wt.name})"  # tam yerel yol (kullanıcı adı) commit'e girmez
+        sonuc["sha"] = _c(wt, "commit-tree", agaclar[1], *ust, "-p", ic, "-m", mesaj, ortam=_KIMLIK)
     return sonuc
 
 

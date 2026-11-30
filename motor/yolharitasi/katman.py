@@ -57,6 +57,22 @@ def onbellek_dizini(ayar: Ayar) -> Path:
     return Path(str(d)).expanduser() if d else ayar.kok / ".yolharitasi" / "onbellek"
 
 
+def yh_yollari(ayar: Ayar) -> list[str]:
+    """Projede yh'nin kendi yazdığı yollar, köke göreli: harita, `.yolharitasi/` (önbellek), ayar dosyası (MOT-BAS-58).
+    Toplama bunları kişinin commit'siz işi saymaz, yan dala taşımaz: taşınırsa ana dalda ayar kalmaz, zincir kırılır."""
+    from .ayar import AYAR_ADI
+
+    sonuc: list[str] = []
+    for d in (ayar.harita, ayar.kok / ".yolharitasi", onbellek_dizini(ayar), ayar.kok / AYAR_ADI):
+        try:
+            g = d.resolve().relative_to(ayar.kok.resolve()).as_posix()
+        except ValueError:
+            continue
+        if g and g != "." and g not in sonuc:
+            sonuc.append(g)
+    return sonuc
+
+
 def _oku_json(yol: Path) -> dict[str, Any]:
     try:
         v = json.loads(yol.read_text(encoding="utf-8"))

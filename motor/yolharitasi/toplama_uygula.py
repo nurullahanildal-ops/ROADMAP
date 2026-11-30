@@ -8,7 +8,7 @@ kaleme geçilir. Geri alma tutmazsa koşu durur.
 
 Yalnız ref değiştiren adım (dal silme, stash'i dala alma, worktree'de commit) ana ağaca dokunmaz: test gerekmez.
 Haritanın kendi dizini (`ayar.harita`: notlar, `_durum/`) temizlik ve iz kıyasının dışındadır: yh koşarken oraya yazar.
-Ölü kod silme ayrı adımdır (MOT-BAS-34b); kopya kod ve `kisiye` önerisi kişide kalır.
+Ölü kod silme en sonda, dosya başına tek commit (MOT-BAS-34b, `toplama_olusil`); kopya kod ve `kisiye` önerisi kişide kalır.
 """
 
 from __future__ import annotations
@@ -25,7 +25,7 @@ from typing import Any
 from . import olay, taban, toplama, toplama_git, toplama_guvence
 from .ayar import Ayar
 from .hata import YhHata
-from .katman import onbellek_dizini
+from .katman import yh_yollari
 
 # Uygulama sırası: önce ağacı temizleyen taşımalar, sonra birleştirmeler, en son silmeler (silinen şey önce katılmış olsun).
 SIRA: tuple[tuple[str, str], ...] = (
@@ -39,8 +39,9 @@ SIRA: tuple[tuple[str, str], ...] = (
     ("worktree", "arsivle_sil"),
     ("kopya_klasor", "tasi"),
     ("kopya_klasor", "arsivle_sil"),
+    ("olu_kod", "arsivle_sil"),
 )
-BEKLEYEN_TUR = {"olu_kod": "ölü kod silme ayrı adımda: grup başına tek commit (MOT-BAS-34b)", "kopya_kod": "kopya kod kişide"}
+BEKLEYEN_TUR = {"kopya_kod": "kopya kod kişide"}
 ON_DAL = "yh-topla"
 _SIFIR = "0" * 40
 _KIMLIK = toplama_guvence._KIMLIK
@@ -96,14 +97,7 @@ def _kimlik(yer: Path) -> dict[str, str] | None:
 def _haric(ayar: Ayar, kopya: bool = True) -> list[str]:
     """Pathspec: harita ve yh önbelleği dizini dışarıda (yh koşarken oraya yazar; toplama onu taşımaz, kirli saymaz).
     `kopya` ise yedek klasör kalemleri de dışarıda: onları kendi kalemi toplar; commit'siz iş taşınırken süpürülmez."""
-    spec = ["."]
-    for d in (ayar.harita, onbellek_dizini(ayar)):
-        try:
-            g = d.resolve().relative_to(ayar.kok.resolve()).as_posix()
-        except ValueError:
-            continue
-        if g and g != ".":
-            spec.append(f":(exclude){g}")
+    spec = ["."] + [f":(exclude){g}" for g in yh_yollari(ayar)]  # MOT-BAS-58: ayar dosyası da yh'nin
     if kopya:
         veri = toplama._json(toplama.veri_yolu(ayar))
         for k in veri.get("kalemler") or [] if isinstance(veri, dict) else []:
@@ -443,6 +437,12 @@ def _kopya(ayar: Ayar, k: dict[str, Any], damga: str, tasi: bool) -> Adim:
     return _sonuc("yapildi", f"{ne}klasör arşive: {arsiv}", geri, f"klasör: {arsiv}" + (" · git revert HEAD" if commit else ""))
 
 
+def _olu_sil(ayar: Ayar, k: dict[str, Any], damga: str) -> Adim:
+    from . import toplama_olusil
+
+    return toplama_olusil.sil(ayar, k, damga)
+
+
 EYLEMLER: dict[tuple[str, str], Callable[[Ayar, dict[str, Any], str], Adim]] = {
     ("commitsiz", "tasi"): _commitsiz_tasi,
     ("worktree", "tasi"): _worktree_tasi,
@@ -454,6 +454,7 @@ EYLEMLER: dict[tuple[str, str], Callable[[Ayar, dict[str, Any], str], Adim]] = {
     ("worktree", "arsivle_sil"): _worktree_sil,
     ("kopya_klasor", "tasi"): lambda ay, k, d: _kopya(ay, k, d, True),
     ("kopya_klasor", "arsivle_sil"): lambda ay, k, d: _kopya(ay, k, d, False),
+    ("olu_kod", "arsivle_sil"): _olu_sil,
 }
 
 

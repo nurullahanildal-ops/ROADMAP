@@ -62,25 +62,26 @@ efor: opus-high
 - [ ] **57** yh-kur: Amaç adımının düğümü belgede yazılsın [id:: mot-bas-57] ^mot-bas-57
   - kabul:: yh-kur SKILL.md 5.2 Amaç adımı hangi düğüme yazdığını söyler (ağaçtan önce düğüm yoksa düğümsüz ertelenir, AMAC yarim_hepsi.py); SIRA ↔ SKILL eşleme testi geçer
   - efor:: sonnet-low
-  - dosyalar:: skills/yh-kur/SKILL.md
+  - dosyalar:: skills/yh-kur/SKILL.md, skills/yh/reference/sorgula.md
   - kaynak:: K-0166
   - sade:: Kurulum belgesi, amaç sorusunun ağaç kurulmadan önce nereye yazıldığını açıkça söylesin.
-- [ ] **58** Toplama yh'nin kendi dosyalarını kişinin commit'siz işi saymasın [id:: mot-bas-58] ^mot-bas-58
+- [x] **58** Toplama yh'nin kendi dosyalarını kişinin commit'siz işi saymasın [id:: mot-bas-58] ^mot-bas-58
   - kabul:: .yolharitasi.toml, .yolharitasi/ ve harita toplamada sayılmaz, taşınmaz (test)
   - efor:: sonnet-medium
-  - dosyalar:: motor/yolharitasi/katman.py, motor/yolharitasi/toplama_git.py, motor/yolharitasi/toplama_uygula.py, motor/yolharitasi/toplama_guvence.py
+  - dosyalar:: motor/yolharitasi/katman.py, motor/yolharitasi/toplama_git.py, motor/yolharitasi/toplama_uygula.py, motor/yolharitasi/toplama_guvence.py, tests/test_toplama_git.py, tests/test_yarim_dagnik_uctan_uca.py
   - sade:: Dağınık iş toplanırken yol haritasının ayar dosyası yan dala taşınıp kaybolmaz.
   - bulundu:: mot-bas-36a
+  - kanit:: test 1517/1517 OK; ruff temiz; mypy (uvx --python 3.12) temiz; tests/test_yarim_dagnik_uctan_uca 1/1 (ayar dosyası her turdan sonra yerinde, yh-topla dalında yok); test_toplama_git commit'siz sayımı yh kaydını saymaz; dosya: motor/yolharitasi/katman.py
 - [ ] **59** Güvenlik taraması tırnaklı SQL birleştirmesini de yakalasın [id:: mot-bas-59] ^mot-bas-59
   - kabul:: WHERE ad = '" + ad + "' ve LIKE '%" + q + "%' kalıpları bulunur, parametreli sorgu bulunmaz (test)
   - efor:: opus-high
-  - dosyalar:: motor/yolharitasi/backend.py
+  - dosyalar:: motor/yolharitasi/backend.py, tests/test_sorgu_kalici.py
   - sade:: En sık görülen SQL enjeksiyonu kalıbı artık güvenlik taramasından kaçmaz.
   - bulundu:: mot-bas-38c
 - [ ] **60** Onay turunda liste değişince konu sonsuza dek beklemesin [id:: mot-bas-60] ^mot-bas-60
   - kabul:: ayıklama: kişinin gördüğü kaleme kararı uygulanır, yeni kalem yeniden sorulur; toplama / bulgular: güncel liste yeni konu olur (test)
   - efor:: sonnet-medium
-  - dosyalar:: motor/yolharitasi/onaytur.py, motor/yolharitasi/ayikla.py
+  - dosyalar:: motor/yolharitasi/onaytur.py, motor/yolharitasi/ayikla.py, tests/test_ayikla.py, tests/test_onaytur.py
   - sade:: Cevaptan sonra liste değişse de onay turu biter, aynı soru sonsuza dönmez.
   - bulundu:: mot-bas-46
 - [ ] **61** Amaç sorusu onay turunda ikinci kez sorgu bulgusu olarak gelmesin [id:: mot-bas-61] ^mot-bas-61

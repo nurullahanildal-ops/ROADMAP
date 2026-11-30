@@ -8,10 +8,11 @@ kod: MOT-SRG
 - [ ] **4** Sorgu düzeltmesi: TASARIM kos'taki sorgu durmasını (MOT-SRG-1f) 'henüz yok' gösteriyor; kos.py uyg [id:: mot-srg-4] ^mot-srg-4
   - efor:: sonnet-medium
   - bulundu:: mot-srg-1f
+  - dosyalar:: docs/TASARIM.md
 - [ ] **5** Cevaplanmış sorgu bulgusu yeniden taramada yeniden sorulmasın [id:: mot-srg-5] ^mot-srg-5
   - kabul:: bulgu kimliğine ölçüm sayısı ve satır no girmez; tara / yarım / ajan kaydı cevabı korur (test)
   - efor:: sonnet-medium
-  - dosyalar:: motor/yolharitasi/sorgu_uygula.py, motor/yolharitasi/sorgu_tara.py, motor/yolharitasi/sorgu_yarim.py, motor/yolharitasi/sorgu.py
+  - dosyalar:: motor/yolharitasi/sorgu_uygula.py, motor/yolharitasi/sorgu_tara.py, motor/yolharitasi/sorgu_yarim.py, motor/yolharitasi/sorgu.py, motor/yolharitasi/onaytur.py
   - sade:: Bir kez cevaplanan sorgu sorusu her taramada yeniden karşına çıkmaz.
   - bulundu:: mot-bas-46
 - [ ] **6** Motorun açtığı maddeye kaynak yok denmesin [id:: mot-srg-6] ^mot-srg-6

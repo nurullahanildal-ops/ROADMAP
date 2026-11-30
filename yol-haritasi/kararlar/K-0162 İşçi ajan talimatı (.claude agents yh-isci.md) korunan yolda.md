@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: kisi
 tarih: 2026-11-30
 dugum: mot-bas-52
+uygulandi: 2026-11-30
 ---
 # K-0162 İşçi ajan talimatı (.claude/agents/yh-isci.md) korunan yolda; işçi yazamaz. Güvenlik açığı kayıt satırı (kos sözleşmesindekiyle aynı metin, 'Yeni iş' satırının altına) hazır: scratchpad/yh-isci-guvenlik-satiri.md. Kim ekler?
 

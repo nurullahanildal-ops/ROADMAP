@@ -184,8 +184,8 @@ class GitEnvanterTesti(KasaTesti):
         self.assertEqual(cli.main(["--kok", str(self.kok), "toplama-envanter"]), 0)
         p = toplama.panel(self.ayar)
         assert p is not None
-        say = {s["tur"]: s["sayi"] for s in p["sayilar"]}  # commitsiz 3 + izlenmeyen toplama.json
-        self.assertEqual((say["dal"], say["stash"], say["worktree"], say["commitsiz"], say["olu_kod"]), (5, 1, 1, 4, 2))
+        say = {s["tur"]: s["sayi"] for s in p["sayilar"]}  # commitsiz 3; toplama.json yh kaydı, sayılmaz (MOT-BAS-58)
+        self.assertEqual((say["dal"], say["stash"], say["worktree"], say["commitsiz"], say["olu_kod"]), (5, 1, 1, 3, 2))
         ids = [k["id"] for k in p["kalemler"]]
         self.assertIn("O-1", ids)
         self.assertNotIn("eski-dal", ids)  # git türleri baştan yazılır
