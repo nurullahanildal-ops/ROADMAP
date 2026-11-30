@@ -5145,3 +5145,20 @@
 {"zaman": "2026-11-30T21:25:33+03:00", "olay": "bitti_reddi", "id": "mot-bas-68a", "neden": "kanıt dosyası yok: motor/yolharitasi/sorgu_paket.py:52"}
 {"zaman": "2026-11-30T21:25:36+03:00", "olay": "bitti", "id": "mot-bas-68a", "kanit": "test 14/14 yeşil, ruff temiz, dosya: motor/yolharitasi/sorgu_paket.py", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
 {"zaman": "2026-11-30T21:25:40+03:00", "olay": "kos_kaydet", "id": "mot-bas-68a", "sonuc": "tamam", "ozet": "durum: bitti · Denetçiye artık yh'nin kendi iş adımları gösterilmez. Projenin kendi karar belgeleri (ADR) gösterilir. Testler yeşil.", "arac": 14, "token": 440370, "girdi": 26, "cache_okuma": 409353, "cache_yazma": 30991, "cikti": 4143, "model": "claude-haiku-5-5,claude-sonnet-5-5", "kademe": "sonnet-low", "deneme": 1, "isabet": {"onerilen": 2, "okunan": 4, "ortak": 2, "eksik": 2, "okunmayan": 0, "eksik_ornek": ["motor/yolharitasi/sorgu_tara.py", "tests/test_sorgu_tara_adr.py"]}, "sure": 46}
+{"zaman": "2026-11-30T21:25:40+03:00", "olay": "kos_commit", "id": "mot-bas-68a", "sha": "3af4ea0", "dosya": 10, "onek": "yh kos"}
+{"zaman": "2026-11-30T21:25:40+03:00", "olay": "kos_sur_tur", "id": "mot-bas-68a", "sonuc": "TAMAM"}
+{"zaman": "2026-11-30T21:25:42+03:00", "olay": "kos_sur_bitti", "neden": "motor kodu değişti: sürücü yeni süreçte yeniden başlıyor"}
+{"zaman": "2026-11-30T21:25:42+03:00", "olay": "kos_devret", "pid": 34336, "azami": 82, "kip": "kos"}
+{"zaman": "2026-11-30T21:25:42+03:00", "olay": "kos_sur_basla", "kip": "kos"}
+{"zaman": "2026-11-30T21:25:43+03:00", "olay": "basla", "id": "mot-bas-68b", "zorla": null, "oturum": null, "cakisma_onayli": null}
+{"zaman": "2026-11-30T21:25:43+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261130-212543", "sha": "ed24040fe8", "neden": "MOT-BAS-68b öncesi"}
+{"zaman": "2026-11-30T21:27:24+03:00", "olay": "duraklat", "madde": "MOT-BAS-68b", "canli": true}
+{"zaman": "2026-11-30T21:28:25+03:00", "olay": "kos_duraklat", "id": "mot-bas-68b", "madde": "MOT-BAS-68b"}
+{"zaman": "2026-11-30T21:28:25+03:00", "olay": "kos_sur_bitti", "neden": "DUR duraklatıldı: MOT-BAS-68b (madde [/] kalır; yh devam MOT-BAS-68b)"}
+{"zaman": "2026-11-30T21:43:33+03:00", "olay": "ders", "ders": "Durdur basılınca koşu yine sonraki maddeye geçti"}
+{"zaman": "2026-12-01T01:46:40+03:00", "olay": "kos_devret", "pid": 16696, "azami": 100, "kip": "kos"}
+{"zaman": "2026-12-01T01:46:41+03:00", "olay": "kos_sur_basla", "kip": "kos"}
+{"zaman": "2026-12-01T01:46:42+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261201-014642", "sha": "5f3e7245aa", "neden": "MOT-BAS-68b öncesi"}
+{"zaman": "2026-12-01T01:46:51+03:00", "olay": "bitti", "id": "mot-bas-68b", "kanit": "test: 11 tests OK (test_sorgu, test_hat_bolum, test_sorgu_tara_adr); dosya: skills/yh/reference/sorgula.md", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-12-01T01:46:51+03:00", "olay": "otomatik_bitti", "id": "mot-bas-68"}
+{"zaman": "2026-12-01T01:46:56+03:00", "olay": "kos_kaydet", "id": "mot-bas-68b", "sonuc": "tamam", "ozet": "durum: bitti · Sorgu belgesi artık projenin karar belgelerini önemli seçim sayıyor. Yarım proje adımlarını saymıyor.", "arac": 3, "token": 81127, "girdi": 8, "cache_okuma": 65437, "cache_yazma": 15682, "cikti": 646, "model": "claude-haiku-5-5,claude-sonnet-5-5", "kademe": "sonnet-low", "deneme": 1, "isabet": {"onerilen": 1, "okunan": 1, "ortak": 1, "eksik": 0, "okunmayan": 0, "eksik_ornek": []}, "sure": 15}

@@ -38,7 +38,7 @@ efor: opus-high
   - sade:: Yeni projede tek komut ilk adımda kalıyor, ne yapılacağını söylemiyor.
   - bulundu:: yay-her-12
   - kanit:: test: tests.test_yarim_hepsi + test_cli_esleme 18/18 OK (yeni KurulmamisKokTesti); ruff temiz; dosya: motor/yolharitasi/cli.py, tests/test_yarim_hepsi.py
-- [ ] **68** Sorgu paketi yük taşıyan seçim olarak yh'nin kendi hat maddelerini veriyor, projenin kararlarını değil [id:: mot-bas-68] ^mot-bas-68
+- [x] **68** Sorgu paketi yük taşıyan seçim olarak yh'nin kendi hat maddelerini veriyor, projenin kararlarını değil [id:: mot-bas-68] ^mot-bas-68
   - kabul:: yarım hatta paket hat:: yarim maddelerini almaz; projede bulunan ADR / karar belgeleri girer; test
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/sorgu_tara.py

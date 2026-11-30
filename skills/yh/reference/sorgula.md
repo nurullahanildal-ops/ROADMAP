@@ -4,7 +4,7 @@ Amaç: yanlış kararı, projeyi yanlış yönlendiren markdown'ı ve eksik soru
 
 | komut | iş | durum |
 |---|---|---|
-| `yh sorgula tara` | motor taraması, 9 geçiş (A–I), jeton harcamaz; A çelişen karar · B kod↔karar · C CLAUDE.md↔harita · D amaçsız madde · E test edilemez kabul · F yinelenen madde · G bayat bağ · H ters kilometre bağı · I denemesiz riskli karar; en çok 50 bulgu + taşan sayısı | var |
+| `yh sorgula tara` | motor taraması, 10 geçiş (A–J), jeton harcamaz; A çelişen karar · B kod↔karar · C CLAUDE.md↔harita · D amaçsız madde · E test edilemez kabul · F yinelenen madde · G bayat bağ · H ters kilometre bağı · I denemesiz riskli karar · J TASARIM §3 ağacı / Durum satırı↔gerçek dizin; en çok 50 bulgu + taşan sayısı | var |
 | `yh sorgula yarim` | takma ad (K-0168; ana giriş `yh yarim mimari` → `backend` → `yapi`): yarım proje modu (1d): `yh yarim agac --uygula` (2d) yapılmışsa MOT-BAS-10'un 3 sorusu: mimari (10a) · backend (10b) · dosya yapısı (10c); bulgular `mercek: yarim`, kanıtsız düşer; ağaç yoksa çalışmaz |
 | `yh sorgula paket [--ajan]` | ≤ 4 KB anlam paketi; `--ajan` ile alt ajan istemi | var |
 | `yh sorgula bulgu [--dosya f] [--ikinci f]` | ajan çıktısını süz, kaydet; sıfır bulguda bir kez `YENİDEN BAK` | var |
@@ -13,6 +13,7 @@ Amaç: yanlış kararı, projeyi yanlış yönlendiren markdown'ı ve eksik soru
 
 - Kayıt: `_durum/sorgu.json`. Önem: KRİTİK, YÜKSEK, ORTA, DÜŞÜK. Her bulgu `dosya:satır` kanıtı taşır; kanıtsız düşer.
 - Mercekler: amaç ↔ karar, ön-ölüm, yük taşıyan varsayım. Alt ajan salt okur, yazmaz, soru sormaz.
+- Yük taşıyan seçim: projenin ADR / karar belgeleri girer (`adr/`, `decisions/`, `kararlar/` klasörü ya da `adr-001.md`; proje çapında yh kararı kadar puan). Durumu superseded / deprecated / rejected olan belge girmez. `hat:: yarim` adımları (yh'nin kendi iş adımı, projenin kararı değil) girmez.
 - Plan mode: inceleme salt okuma; yazım onaydan sonra.
 
 ## Tetikleme (MOT-SRG-1f)

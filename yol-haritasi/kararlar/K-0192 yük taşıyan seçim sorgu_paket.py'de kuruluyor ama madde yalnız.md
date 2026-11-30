@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: kisi
 tarih: 2026-11-30
 dugum: mot-bas-68
+uygulandi: 2026-12-01
 ---
 # K-0192 MOT-BAS-68: yük taşıyan seçim sorgu_paket.py'de kuruluyor ama madde yalnız sorgu_tara.py'ye yazabiliyor. Yardımcılar hazır (hat_yarim, proje_kararlari, test 3/3). sorgu_paket.yuk_tasiyan'a bağlamak için o dosyaya yazayım mı?
 
