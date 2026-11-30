@@ -15,10 +15,11 @@ efor: sonnet-medium
   - sade:: Tam test koşusunda bir test, yarış yüzünden ara sıra boşuna kırılmaz.
   - bulundu:: mot-vrm-2c
   - kanit:: test 1536/1536 tam takım (320 sn) · tests.test_pencere tek başına 3 kez yeşil · ölçüm: depo dosya karmaları tam takım öncesi = sonrası (değişen 0) · dosya: tests/test_pencere.py
-- [ ] **12** TASARIM §26.1 token tavanı satırı K-0185'e uysun (2,5 M uyar, durdurma yok) [id:: mot-vrm-12] ^mot-vrm-12
+- [x] **12** TASARIM §26.1 token tavanı satırı K-0185'e uysun (2,5 M uyar, durdurma yok) [id:: mot-vrm-12] ^mot-vrm-12
   - efor:: sonnet-medium
   - sade:: Tasarım belgesi 'tavan yok' diyor; artık 2,5 M'de uyarı var, belge güncellensin.
   - bulundu:: mot-vrm-2d
+  - kanit:: dosya: docs/TASARIM.md §26.1 'Token tavanı yok (K-0179)' yerine 'uyarı, durdurma yok (K-0185)' 2,5 M, UYARI satırı, tavan alanı; kos.py TOKEN_TAVANI=2_500_000 ile uyumlu
 - [ ] **5d** J geçişini sorgula tara'ya bağla (GECISLER, test_sorgu_tara A–J, sorgu_uygula ONERI, reference/sorgula.md) [id:: mot-vrm-5d] ^mot-vrm-5d
   - ust:: mot-vrm-5
   - kabul:: yh sorgula tara J sayımını gösterir; test_sorgu_tara A–J; tam test yeşil (test)

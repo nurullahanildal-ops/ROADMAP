@@ -75,7 +75,7 @@ Amaç: 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20: test çalı
     - secenek:: 2,5 M'de uyar, 5 M'de dur
     - oneri:: 2,5 M'de uyar, durdurma yok
     - kanit:: test 5/5 tests/test_kos_tavan.py; ilgili 105/105 (test_kos, test_kos_olcum); tam takım 1566'da 1 hata (test_baslatici hooks PreCompact) HEAD'de de kırık (yh kos onceki-test); ruff temiz; mypy temiz; dosya: motor/yolharitasi/kos.py TOKEN_TAVANI=2_500_000, kaydet UYARI satırı + olay tavan alanı (K-0185)
-    - bulunan:: 0/1
+    - bulunan:: 1/1
 - [x] **3** Aşama 2 — gereksiz başlangıç bağlamını azaltma (R-03, R-04) [id:: mot-vrm-3] [dependsOn:: mot-vrm-1, mot-vrm-2a] ^mot-vrm-3
   - kabul:: normal /yh-kos kullanımında kos.md yüklenmiyor; DUR / hata dalı doğru referansı yüklüyor; hat aşama bölümü tek başına veriliyor; görev akışı ve testler korunuyor; yüzde iddiası benchmarktan önce yok
   - boyut:: M

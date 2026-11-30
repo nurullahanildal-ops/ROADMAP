@@ -1371,7 +1371,8 @@ yalnız `token` + `arac` taşır ve öyle okunur. Kaynak: `claude -p` stream-jso
 iletilerinin `usage`ı, ileti kimliğiyle tekil. `cache_creation` alt sözlüğü ve `output_tokens_details` döküm: ayrıca sayılmaz.
 Fiyat ve sağlayıcı fiyat tablosu motora girmez. Özet: `yh kos olcum` (kademe başına sayı, sonuç, medyan ve IQR).
 
-**Token tavanı yok (K-0179):** madde başına eşik ancak bu ölçümlerden sonra kişi kararıyla konur (MOT-VRM-2d).
+**Token tavanı: uyarı, durdurma yok (K-0185, MOT-VRM-2d):** bir madde denemesinin toplam token'ı (girdi + önbellek + çıktı) 2,5 M'yi
+aşarsa `yh kos kaydet` sonuna UYARI satırı yazar ve olaya `tavan` alanını koyar; deneme durdurulmaz. Eşik `TOKEN_TAVANI` (kos.py).
 
 **A/B kıyas protokolü** (bir değişikliğin token etkisi; koşu pahalıdır, kişi onayı olmadan başlamaz):
 
