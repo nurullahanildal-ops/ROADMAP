@@ -74,3 +74,11 @@ efor: sonnet-medium
   - dosyalar:: motor/yolharitasi/kos.py, motor/yolharitasi/islem.py, docs/TASARIM.md, tests/test_efor_kademe.py
   - sade:: Ayarda değiştirilen model sırası tekrar denemede ve yeni iş eklerken de geçerli olur.
   - bulundu:: mot-vrm-6a
+- [ ] **5e** Pano devir kartı bayat işaretini devir.tazelik'ten alsın [id:: mot-vrm-5e] [dependsOn:: mot-vrm-5c] ^mot-vrm-5e
+  - ust:: mot-vrm-5
+  - kabul:: haritaveri._son_devir bayat kararını devir.tazelik'ten alır (oran / sıradaki farkı); mevcut bitti / Yaz kapandı kuralı korunur; testli
+  - boyut:: S
+  - efor:: sonnet-medium
+  - dosyalar:: motor/yolharitasi/haritaveri.py, tests/test_haritaveri.py
+  - sade:: Haritadaki panodaki eski devir kartı canlı oranı ve sıradaki işi gösterir.
+  - bulundu:: mot-vrm-5c

@@ -11,7 +11,7 @@ from pathlib import Path
 from typing import Any
 
 from . import olay
-from .ayar import Ayar
+from .ayar import VARSAYILAN_KADEMELER, VARSAYILAN_MODEL_ADI, Ayar
 from .bicim import BITMIS, Madde, not_yaz
 from .dogrula import dogrula
 from .harita import Harita
@@ -19,8 +19,9 @@ from .metin import sade
 from .sira import acar, bekleme_nedeni, havuzda, imlec, son_evre_bekleyenler
 
 CIZGI = "─" * 62
-KADEMELER = ["sonnet-low", "sonnet-medium", "opus-high", "opus-xhigh"]
-MODEL_ADI = {"sonnet": "Sonnet 5.5", "opus": "Opus 5.5"}
+# Bugünkü (varsayılan) kademeler; asıl sıra ve adlar ayardan: `ayar.kademe` (K-0175, `[efor] kademeler / modeller`).
+KADEMELER = list(VARSAYILAN_KADEMELER)
+MODEL_ADI = dict(VARSAYILAN_MODEL_ADI)
 
 
 @dataclass
@@ -44,8 +45,8 @@ def _ayar_devir(ayar: Ayar) -> dict[str, Any]:
 def efor_tablo(ayar: Ayar, ham: str) -> Efor:
     """Anahtar sözcük tablosu (YEDEK, MOT-KOS-16): asıl karar madde eklerken Claude'un yazdığı `efor::`."""
     metin = sade(ham)
-    e = Efor(str(ayar.efor.get("varsayilan", "sonnet-medium")), "varsayılan")
-    for kademe in reversed(KADEMELER):
+    e = Efor(ayar.kademe.varsayilan, "varsayılan")
+    for kademe in reversed(ayar.kademe.sira):
         for anahtar in ayar.efor.get(kademe, []) or []:
             if sade(str(anahtar)).replace("-", " ") in metin.replace("-", " "):
                 return Efor(kademe, str(anahtar).replace("-", " "))
@@ -64,15 +65,14 @@ def efor_sec(ayar: Ayar, h: Harita, m: Madde) -> Efor:
         e = Efor(str(kat_ayar[kat]), f"kategori {kat}")
     else:
         e = efor_tablo(ayar, " ".join([m.baslik, m.alan.baslik, h.kategori_adi(m.alan), m.deger("kisi") or ""]))
-    if e.kademe not in KADEMELER:
-        e = Efor("sonnet-medium", f"bilinmeyen efor {e.kademe}")
-    sira = KADEMELER.index(e.kademe)
-    sorunlu = any(k.get("olay") == "sorun" and k.get("id") == m.id for k in olay.oku(ayar.durum_dizini))
-    if sorunlu and sira < len(KADEMELER) - 1:
-        sira += 1
-        e = Efor(KADEMELER[sira], e.neden + "; +1: önceki deneme sorunla bitti")
-    if m.deger("boyut") == "L" and sira < 2:
-        e = Efor("opus-high", e.neden + "; boyut L")
+    k = ayar.kademe
+    if e.kademe not in k.sira:
+        e = Efor(k.varsayilan, f"bilinmeyen efor {e.kademe}")
+    sorunlu = any(x.get("olay") == "sorun" and x.get("id") == m.id for x in olay.oku(ayar.durum_dizini))
+    if sorunlu and (ust := k.ust(e.kademe)) != e.kademe:
+        e = Efor(ust, e.neden + "; +1: önceki deneme sorunla bitti")
+    if m.deger("boyut") == "L" and k.sira.index(e.kademe) < k.sira.index(k.buyuk):
+        e = Efor(k.buyuk, e.neden + "; boyut L")
     return e
 
 
@@ -245,6 +245,98 @@ def kilometre_yuzde(h: Harita, ad: str) -> tuple[int, int]:
     return sum(1 for m in yap if m.kutu == "x"), len(yap)
 
 
+def oran(h: Harita) -> tuple[int, int, int]:
+    """Kartın `Proje` oranı: (yüzde, biten, toplam); havuz ve `[-]` dışı yapraklar."""
+    yap = [m for m in h.maddeler.values() if m.yaprak and m.kutu != "-" and not havuzda(h, m)]
+    biten = sum(1 for m in yap if m.kutu == "x")
+    return (100 * biten // len(yap) if yap else 0), biten, len(yap)
+
+
+_ORAN = re.compile(r"%(\d+) \((\d+) / (\d+)\)")
+
+
+@dataclass
+class Tazelik:
+    """Kayıtlı kart (`_durum/devir.md`) ile canlı durum farkı (R-18). Kart devir'in; okuyan yüzey yalnız bunu sorar."""
+
+    bayat: bool
+    nedenler: list[str]
+    kayitli_oran: str | None
+    canli_oran: str
+    kayitli_siradaki: str | None
+    canli_siradaki: str | None
+
+    def satir(self) -> str:
+        """Kartın içine konan işaret satırı; taze kartta boş."""
+        if not self.bayat:
+            return ""
+        return f"Bayat   kayıtlı kart eski: {'; '.join(self.nedenler)} · yenile: yh devir"
+
+
+def kayitli_satirlar(ayar: Ayar) -> list[str]:
+    """`_durum/devir.md`'nin kod bloğu satırları (çerçeve dahil); dosya yoksa boş."""
+    try:
+        satirlar = (ayar.durum_dizini / "devir.md").read_text(encoding="utf-8").splitlines()
+    except OSError:
+        return []
+    if "```" not in satirlar:
+        return []
+    bas = satirlar.index("```") + 1
+    son = next((i for i in range(bas, len(satirlar)) if satirlar[i] == "```"), len(satirlar))
+    return satirlar[bas:son]
+
+
+def _kayitli_siradaki(h: Harita, kart_: list[str]) -> str | None:
+    """Kartın `Sırada` bloğundaki madde kodu: ilk satırın ilk sözcüğü ya da sade kipte `(KOD …)` satırı."""
+    kodlar = {m.kod.lower(): m.kod for m in h.maddeler.values()}
+    blok: list[str] = []
+    for s in kart_:
+        if s.startswith("Sırada"):
+            blok = [s[len("Sırada") :]]
+        elif blok and s.startswith(" "):
+            blok.append(s)
+        elif blok:
+            break
+    for s in blok:
+        sozcuk = s.strip().lstrip("(").split(None, 1)
+        if sozcuk and (kod := kodlar.get(sozcuk[0].lower())):
+            return kod
+    return None
+
+
+def tazelik(ayar: Ayar, h: Harita | None = None) -> Tazelik | None:
+    """Kayıtlı kart canlı oran ya da sıradaki işle çelişiyor mu (R-18). Kayıtlı kart yoksa None. Dosyaya yazmaz."""
+    kart_ = kayitli_satirlar(ayar)
+    if not kart_:
+        return None
+    h = h or Harita.yukle(ayar)
+    yuzde, biten, toplam = oran(h)
+    canli_oran = f"%{yuzde} ({biten} / {toplam})"
+    proje = next((s for s in kart_ if s.startswith("Proje")), "")
+    bul = _ORAN.search(proje)
+    kayitli_oran = bul.group(0) if bul else None
+    sm = imlec(h)
+    canli_sira = sm.kod if sm else None
+    kayitli_sira = _kayitli_siradaki(h, kart_)
+    nedenler = []
+    if kayitli_oran != canli_oran:
+        nedenler.append(f"oran {kayitli_oran or '?'} → {canli_oran}")
+    if kayitli_sira != canli_sira:
+        nedenler.append(f"sıradaki {kayitli_sira or 'yok'} → {canli_sira or 'yok'}")
+    return Tazelik(bool(nedenler), nedenler, kayitli_oran, canli_oran, kayitli_sira, canli_sira)
+
+
+def kayitli_kart(ayar: Ayar, h: Harita | None = None) -> str:
+    """Kayıtlı kartı okuyan yüzeyler için: bayatsa son çizginin önüne `Bayat` satırı (canlı oran / sıradaki) eklenir.
+    Dosya değişmez; taze kart için `yh devir`."""
+    kart_ = kayitli_satirlar(ayar)
+    tz = tazelik(ayar, h) if kart_ else None
+    if tz is not None and tz.bayat:
+        yer = len(kart_) - 1 if kart_ and kart_[-1] == CIZGI else len(kart_)
+        kart_ = [*kart_[:yer], tz.satir(), *kart_[yer:]]
+    return "\n".join(kart_)
+
+
 def _icinde(yol: Path, kok: Path) -> bool:
     try:
         yol.resolve().relative_to(kok.resolve())
@@ -266,18 +358,16 @@ def kart(ayar: Ayar, baglam: int | None = None, model: str = "", yaz: bool = Tru
             baglam, kaynak = baglam_durumu(ayar)
         ayr = _ayar_devir(ayar)
         esik = int(ayr.get("baglam_esigi", 50))
-        adlar = {**MODEL_ADI, **dict(ayar.efor.get("modeller", {}) or {})}
+        adlar = ayar.kademe.adlar
         ters = h.ters_bagimli()
 
-        yap = [m for m in h.maddeler.values() if m.yaprak and m.kutu != "-" and not havuzda(h, m)]
-        biten_sayi = sum(1 for m in yap if m.kutu == "x")
-        yuzde = 100 * biten_sayi // len(yap) if yap else 0
-        proje = f"{ayar.ad} · %{yuzde} ({biten_sayi} / {len(yap)})"
+        yuzde, biten_sayi, toplam = oran(h)
+        proje = f"{ayar.ad} · %{yuzde} ({biten_sayi} / {toplam})"
         m = imlec(h)
         if m is not None and (km := h.kilometre(m)):
             b, t = kilometre_yuzde(h, km)
             proje += f" · {km.split(' ', 1)[0]} %{100 * b // t if t else 0}"
-        proje += " · " + tahmin(h, olaylar, len(yap) - biten_sayi)
+        proje += " · " + tahmin(h, olaylar, toplam - biten_sayi)
 
         bitenler = [k for k in oturum if k.get("olay") == "bitti" and k.get("id") in h.maddeler]
         if bitenler:
@@ -297,7 +387,7 @@ def kart(ayar: Ayar, baglam: int | None = None, model: str = "", yaz: bool = Tru
                 satirlar.append(
                     f"        son evre bekliyor: {len(son_bekleyen)} iş, proje bitince girer · şimdi açmak için: yh evre ac son"
                 )
-            ef = Efor("sonnet-low", "sırada iş yok")
+            ef = Efor(ayar.kademe.sira[0], "sırada iş yok")
         else:
             if sd := m.deger("sade"):
                 satirlar.append(f"Sırada  {sd}")

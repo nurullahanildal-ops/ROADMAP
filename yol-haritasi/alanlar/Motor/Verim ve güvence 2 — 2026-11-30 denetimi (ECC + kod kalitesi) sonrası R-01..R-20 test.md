@@ -74,14 +74,15 @@ efor: sonnet-medium
     - sade:: Belgede anlatılan klasör ya da dosya yoksa sorgu bunu kanıtıyla söyler.
     - kanit:: test 24/24 (test_sorgu_tara_j 11 + test_sorgu_tara 13); tam takım 1577 test, kalan 1 hata önceden var: test_baslatici PreCompact (hooks/ değişmedi) · ölçüm: gerçek docs/TASARIM.md §3'ten 21 yol ayrıştı, 0 yanlış pozitif · ruff temiz, mypy 109 dosya temiz · dosya: motor/yolharitasi/sorgu_tara.py, tests/test_sorgu_tara_j.py · tara()'ya bağlama ayrı madde MOT-VRM-5d (test_sorgu_tara A–I sabit, sınır dışı)
     - bulunan:: 1/1
-  - [ ] **5c** Devir kartı canlı durumla çelişmesin (R-18) [id:: mot-vrm-5c] [dependsOn:: mot-vrm-4a] ^mot-vrm-5c
+  - [x] **5c** Devir kartı canlı durumla çelişmesin (R-18) [id:: mot-vrm-5c] [dependsOn:: mot-vrm-4a] ^mot-vrm-5c
     - kabul:: _durum/devir.md ile canlı oran / sıradaki farklıysa okuyan yüzey canlıyı ya da 'bayat' işaretini gösterir; bilgi sahipliği değişmez; testli
     - boyut:: S
     - efor:: sonnet-medium
     - dosyalar:: motor/yolharitasi/devir.py, tests/test_devir_tazelik.py
     - sade:: Kayıtlı devir kartı eskiyse bunu söyler ya da yeniden üretilir.
     - sorun:: S-0045
-    - bulunan:: 1/1
+    - bulunan:: 1/2
+    - kanit:: test 6/6 tests/test_devir_tazelik.py; test_devir+tazelik 15/15; tam takım 1639: 1 FAIL test_hooks_json_iki_platform (dokunulmamış dosya, HEAD'de de düşüyor; MOT-VRM-6a kaydında da var); ruff temiz, mypy 109 dosya temiz; dosya: motor/yolharitasi/devir.py (oran, Tazelik, tazelik, kayitli_kart: devir.md ile canlı oran / sıradaki farkında 'Bayat' satırı, dosya değişmez); canlı depoda: oran %97 (517 / 531) → %97 (526 / 541), sıradaki MOT-BAS-64 → MOT-VRM-5c bayat gösterildi; pano bağlama MOT-VRM-5e açıldı. Not: devir.py'de MOT-VRM-6a'nın commit'e girmemiş kademe değişikliği duruyor (HEAD'de test_efor_kademe 2 FAIL), korundu
 - [ ] **6** Aşama 5 — Claude adaptör sınırı ve model kademeleri (K-0174, K-0175; R-16) [id:: mot-vrm-6] [dependsOn:: mot-vrm-1, mot-vrm-2a] ^mot-vrm-6
   - kabul:: Claude adaptörü gerçek akışı destekliyor; çekirdek adaptör sözleşmesiyle çalışıyor; görevler ve hesap geçişi çalışıyor; model ve efor ayarlanabiliyor; ikinci sağlayıcı yok
   - boyut:: L
