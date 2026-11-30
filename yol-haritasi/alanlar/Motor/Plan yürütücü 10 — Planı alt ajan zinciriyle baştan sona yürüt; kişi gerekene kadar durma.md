@@ -10,10 +10,11 @@ kod: MOT-KOS
   - sade:: Erken başlamış ama önündeki iş bitmemiş madde koşuyu durdurmaz, geri sıraya konur.
   - bulundu:: mot-kos-49b
   - kanit:: test: test_kos 90/90; tam takım 1068, 2 kırık önceden var (K-0124 dosya adında kişi adı: test_bekci, test_kasa_temiz); yeni test düzeltmesiz DUR verir; ruff + mypy temiz; commit yok
-- [ ] **54** Karar notu dosya adına görünen yazar adı girmesin; bekçi dosya adı testleri açık kimlik istisnasını tanısın [id:: mot-kos-54] ^mot-kos-54
+- [x] **54** Karar notu dosya adına görünen yazar adı girmesin; bekçi dosya adı testleri açık kimlik istisnasını tanısın [id:: mot-kos-54] ^mot-kos-54
   - efor:: sonnet-medium
   - sade:: Yazar adı karar dosyasının adına geçince iki koruma testi kırılıyor.
   - bulundu:: yay-her-1n-3
+  - kanit:: test 1497/1497 tam koşu OK; tests/test_karar_adi_kimlik 3/3 (yeni dosya adı istisna testi); dosya: tests/test_bekci.py ve tests/test_kasa_temiz.py dosya adı denetimi gizlilik.serbest_mi + kamu_kimligi; dosya adından ad atma MOT-HRT-42 c8313b0'da yapılmıştı; ruff + mypy temiz
 - [x] **55** Panel: sorun özet şeridini çiz (veri sorunlar.ozet hazır; harita/kokpit.js) [id:: mot-kos-55] ^mot-kos-55
   - efor:: sonnet-medium
   - sade:: Sorun sağlığı sayıları panelde şerit olarak görünsün.

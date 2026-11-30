@@ -6,7 +6,7 @@ import json
 import unittest
 
 from tests.ornek import KasaTesti
-from yolharitasi import bilgi
+from yolharitasi import bilgi, gizlilik
 
 AD = "Zeyno" + "kan"  # uydurma görünen ad
 
@@ -29,6 +29,14 @@ class KararAdiKimlikTesti(KasaTesti):
         k = bilgi.karar_yaz(self.ayar, f"{AD}lar paketi mi seçilsin?", "evet", "madde")
         yol = next(self.ayar.harita.joinpath("kararlar").glob(f"{k.id} *.md"))
         self.assertIn(f"{AD}lar", yol.name)
+
+    def test_dosya_adi_bekcisi_acik_kimligi_tanir(self) -> None:
+        # MOT-KOS-54: bekçi dosya adı testleri de içerik gibi açık kimlik istisnasını tanır.
+        kamu = gizlilik.kamu_kimligi(self.kok)
+        terim = AD[:4]
+        self.assertTrue(gizlilik.serbest_mi(f"belge {AD}.md", terim, kamu))
+        self.assertFalse(gizlilik.serbest_mi(f"belge {terim}x.md", terim, kamu))
+        self.assertFalse(gizlilik.serbest_mi(f"belge {AD}.md", terim, set()))
 
 
 if __name__ == "__main__":

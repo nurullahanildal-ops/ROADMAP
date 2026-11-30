@@ -40,8 +40,10 @@ class BekciTesti(unittest.TestCase):
             self.assertIn(beklenen, kasa)  # kasa da taranır (YAY-HER-5)
 
     def test_dosya_adinda_yok(self) -> None:
+        kamu = gizlilik.kamu_kimligi(KOK)  # içerikteki gibi: açık kimlik metninin içindeki geçiş serbest (MOT-KOS-54)
         for p in _dosyalar():
-            self.assertNotIn(YASAK, str(p.relative_to(KOK)).lower(), f"yol: {p.relative_to(KOK)}")
+            yol = p.relative_to(KOK).as_posix()
+            self.assertTrue(gizlilik.serbest_mi(yol, YASAK, kamu), f"yol: {yol}")
 
     def test_icerikte_yok(self) -> None:
         kamu = gizlilik.kamu_kimligi(KOK)  # yazar adı istisnası: kişinin bilerek seçtiği görünen ad (karar / eklenti bilgisi)

@@ -4601,3 +4601,12 @@
 {"zaman": "2026-11-30T09:13:51+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261130-091351", "sha": "83daa1e74c", "neden": "MOT-HRT-42 öncesi"}
 {"zaman": "2026-11-30T09:22:41+03:00", "olay": "bitti", "id": "mot-hrt-42", "kanit": "test 1496/1496 tam koşu OK (test_bekci, test_kasa_temiz artık geçiyor); yeni tests/test_karar_adi_kimlik 2/2; dosya: motor/yolharitasi/bilgi.py (karar dosya adından kamu kimliği atılır); ad taşıyan eski K-0124 ikizi silindi (adsız kopya aynı içerikle kalıyor); ruff + mypy temiz", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
 {"zaman": "2026-11-30T09:22:48+03:00", "olay": "kos_kaydet", "id": "mot-hrt-42", "sonuc": "tamam", "ozet": "Commit atılmadı, ruff ve mypy temiz.", "arac": 33, "token": 960707}
+{"zaman": "2026-11-30T09:22:48+03:00", "olay": "kos_commit", "id": "mot-hrt-42", "sha": "c8313b0", "dosya": 12, "onek": "yh kos"}
+{"zaman": "2026-11-30T09:22:48+03:00", "olay": "kos_sur_tur", "id": "mot-hrt-42", "sonuc": "TAMAM"}
+{"zaman": "2026-11-30T09:22:49+03:00", "olay": "kos_sur_bitti", "neden": "motor kodu değişti: sürücü yeni süreçte yeniden başlıyor"}
+{"zaman": "2026-11-30T09:22:49+03:00", "olay": "kos_devret", "pid": 2220, "azami": 51, "kip": "kos"}
+{"zaman": "2026-11-30T09:22:49+03:00", "olay": "kos_sur_basla", "kip": "kos"}
+{"zaman": "2026-11-30T09:22:50+03:00", "olay": "basla", "id": "mot-kos-54", "zorla": null, "oturum": null, "cakisma_onayli": null}
+{"zaman": "2026-11-30T09:22:50+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261130-092250", "sha": "a2c26504ef", "neden": "MOT-KOS-54 öncesi"}
+{"zaman": "2026-11-30T09:28:19+03:00", "olay": "bitti", "id": "mot-kos-54", "kanit": "test 1497/1497 tam koşu OK; tests/test_karar_adi_kimlik 3/3 (yeni dosya adı istisna testi); dosya: tests/test_bekci.py ve tests/test_kasa_temiz.py dosya adı denetimi gizlilik.serbest_mi + kamu_kimligi; dosya adından ad atma MOT-HRT-42 c8313b0'da yapılmıştı; ruff + mypy temiz", "tur": ["commit", "dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-30T09:28:24+03:00", "olay": "kos_kaydet", "id": "mot-kos-54", "sonuc": "tamam", "ozet": "durum: bitti · Karar dosyalarının adına artık yazar adı girmiyor, iki koruma testi de bilerek açıklanan adı dosya adında hata saymıyor. Tüm testler geçti.", "arac": 9, "token": 244425}

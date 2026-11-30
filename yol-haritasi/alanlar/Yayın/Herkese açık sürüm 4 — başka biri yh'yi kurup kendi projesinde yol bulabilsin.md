@@ -75,7 +75,7 @@ kaynak: "[[00 Proje Tanıtımı]]"
     - karar:: K-0149
     - onay:: kişi 2026-11-29: Evet, yap: yh gizlilik 0 bulgu (panelden, 2026-11-29) (K-0149)
     - kanit:: test tests.test_gizlilik 16/16 (2 yeni: test_doldurulan_gercek_bicim_bulgusuz, test_gercek_kimlik_paketle_uyumlu); yh gizlilik 0 bulgu; ruff temiz; mypy 75 dosya temiz; gizlilik.py değişmedi (istisna gerçek ad/adresi zaten kapsıyor); tam takım 1070 testte 2 kırık önceden var (HEAD'de 3: test_bekci/test_kasa_temiz dosya adı K-0124, yh kos onceki-test), MOT-KOS-54 açıldı; dosya: tests/test_gizlilik.py
-    - bulunan:: 0/1
+    - bulunan:: 1/1
 - [x] **10** İstek I-0002: soru YAY-HER-1m için öneri seçeneklerini zenginleştir (cevabı kişi verir) [id:: yay-her-10] ^yay-her-10
   - oncelik:: P0
   - kaynak:: istek I-0002

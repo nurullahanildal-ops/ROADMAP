@@ -27,7 +27,7 @@ class KasaTemizTesti(unittest.TestCase):
     def test_ad_yok(self) -> None:
         kamu = gizlilik.kamu_kimligi(KOK)  # yazar adı istisnası (gizlilik.yazar_kararlari)
         for p in _dosyalar():
-            self.assertNotIn(YASAK, p.name.lower(), f"dosya adı: {p.name}")
+            self.assertTrue(gizlilik.serbest_mi(p.name, YASAK, kamu), f"dosya adı: {p.name}")  # MOT-KOS-54
             self.assertTrue(gizlilik.serbest_mi(p.read_text(encoding="utf-8"), YASAK, kamu), f"içerik: {p.name}")
 
     def test_olay_gunlugu_okunur(self) -> None:
