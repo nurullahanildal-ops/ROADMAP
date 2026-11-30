@@ -50,9 +50,10 @@ efor: opus-high
   - sade:: Bitiş kartı mimari ve yeni sıra için başlık değil kısa özet göstersin.
   - bulundu:: mot-bas-45
   - kanit:: test 18/18 (test_bitis + test_mimari; yeni: başlık değil özet, eski kayıt çıktıdan, ozet_cikar) · tam: 1488 test, 4 önceden var olan ilgisiz hata (bekci/kasa_temiz K-0124 adı, harita_webview gezintiYeni) · ruff temiz · mypy temiz · dosya: motor/yolharitasi/zincir.py · dosya: motor/yolharitasi/bitis.py
-- [ ] **54** Sorgu düzeltmesi: MOT-BAS-2i gerçek ikinci projede uçtan uca deneme olarak [x] işaretli. Kanıtı is [id:: mot-bas-54] ^mot-bas-54
+- [x] **54** Sorgu düzeltmesi: MOT-BAS-2i gerçek ikinci projede uçtan uca deneme olarak [x] işaretli. Kanıtı is [id:: mot-bas-54] ^mot-bas-54
   - efor:: sonnet-medium
   - bulundu:: mot-bas-2i
+  - kanit:: kişi: K-0163 · dosya: yol-haritasi/alanlar/Motor/Başlangıç hattı 2 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak.md (2i başlığı daraltıldı); gerçek proje denemesi ayrı madde YAY-HER-12
 - [x] **55** Sorgu düzeltmesi: İki KRİTİK motor bulgusu ve K-0102'nin başlığı ('tek komutla başlatan akış yok') [id:: mot-bas-55] ^mot-bas-55
   - efor:: sonnet-medium
   - bulundu:: mot-bas-46
