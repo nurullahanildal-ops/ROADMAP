@@ -39,10 +39,11 @@ efor: opus-high
   - kaynak:: [[F-0032 Brandkit oluşturucu token, tema, kontrast]]
   - sade:: Projenin renk, yazı ve tema dili tek yerden üretilir.
   - efor:: sonnet-medium
-  - [ ] **43a** Yön seçimi: hat kararlar istem genişler, amaçtan 3 yön, tek soru [id:: mot-bas-43a] ^mot-bas-43a
+  - [x] **43a** Yön seçimi: hat kararlar istem genişler, amaçtan 3 yön, tek soru [id:: mot-bas-43a] ^mot-bas-43a
     - kaynak:: [[F-0032 Brandkit oluşturucu token, tema, kontrast]]
     - sade:: Amaçtan üç tasarım yönü önerilir, kişi tek soruda birini seçer.
     - efor:: sonnet-medium
+    - kanit:: test 35/35 (tests.test_hat; yeni: test_yon_secimi_amactan_uc_yon_tek_soru, test_yon_secimi_brandkit_varsa_uretilmez) · tüm takımda 4 hata, bu maddeyle ilgisiz (test_bekci + test_kasa_temiz: K-0124 dosya adında kişi adı; test_harita_webview: gezintiYeni yok) · ruff + mypy temiz · dosya: motor/yolharitasi/hat.py (tasarim_istemi YÖN satırları, yon_sec), motor/yolharitasi/cli.py (hat kararlar yon), docs/TASARIM.md, skills/yh/reference/hat.md
   - [ ] **43b** tokens.json + theme.css + BRAND.md; OKLCH merdiveni; stdlib [id:: mot-bas-43b] ^mot-bas-43b
     - kaynak:: [[F-0032 Brandkit oluşturucu token, tema, kontrast]]
     - sade:: Seçilen yön renk, yazı ve tema dosyalarına ve marka notuna yazılır.

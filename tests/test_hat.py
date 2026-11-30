@@ -125,7 +125,7 @@ class HatTesti(KasaTesti):
         be = self.hat_kur(dal="BE-SES")
         self.asamalari_bitir(be)
         self.assertEqual(islem.basla(self.ayar, "ui-ajn-2b").kutu, "/", "yarım projede hatsız dal yeni dal sayılmaz")
-        self.assertEqual(len(hat.kur(self.ayar, "BE-HAT", dal="UI")), 14, "bütün proje planı yok: tam hat")
+        self.assertEqual(len(hat.kur(self.ayar, "BE-HAT", dal="UI")), 16, "bütün proje planı yok: tam hat")
 
     def test_hat_yoksa_etkisiz(self) -> None:
         self.assertIn("kurulu değil", hat.durum(self.ayar))
@@ -447,6 +447,43 @@ class KilometreTesti(KasaTesti):
         self.assertEqual(h.etkin(tas), "-", "geçilen konu iptal")
         self.assertEqual([b for b in dogrula(self.ayar) if "bilinmeyen alan" in str(b)], [])
 
+    def test_yon_secimi_amactan_uc_yon_tek_soru(self) -> None:
+        from yolharitasi import bilgi
+        from yolharitasi.cli import main
+
+        islem.alan_ac(self.ayar, "BE-HAT", "Başlangıç", "BE")
+        hat.kur(self.ayar, "BE-HAT")
+        bilgi.karar_yaz(self.ayar, "Ürün ne işe yarar?", "Saha ekibi için sesli not defteri", "proje", konu="amac")
+        istem = hat.tasarim_istemi(self.ayar)
+        self.assertIn("Saha ekibi için sesli not defteri", istem, "istem amaçtan beslenir")
+        for n in (1, 2, 3):
+            self.assertIn(f"YÖN {n}:", istem, "her yön tek satır, seçenek olarak kopyalanır")
+        self.assertIn("yh hat kararlar yon", istem)
+        self.assertIn("hat kararlar yon", hat.kararlar_listesi(self.ayar))
+        with self.assertRaisesRegex(YhHata, "tam 3 ayrı"):
+            hat.yon_sec(self.ayar, ["Sakin — yumuşak", "Teknik — net"])
+        with self.assertRaisesRegex(YhHata, "tam 3 ayrı"):
+            hat.yon_sec(self.ayar, ["A — x", "a — x", "B — y"])
+        with self.assertRaisesRegex(YhHata, "öneri seçeneklerden"):
+            hat.yon_sec(self.ayar, ["A — x", "B — y", "C — z"], oneri="D")
+        yonler = ["YÖN 1: Saha — sağlam, büyük dokunma", "YÖN 2: Sakin — yumuşak", "YÖN 3: Oyunsu — canlı"]
+        cikti = hat.yon_sec(self.ayar, yonler, oneri="YÖN 2: Sakin — yumuşak")
+        self.assertIn("[?] kişiye: Tasarım dili hangi yönde olsun?", cikti, "tek soru kişiye gider")
+        self.assertIn("öneri Sakin — yumuşak", cikti, "YÖN öneki atılır, öneri seçilen")
+        kod = cikti.split()[0]
+        m = self.harita().madde(kod)
+        self.assertEqual((m.kutu, m.deger("konu")), ("?", "tasarim"))
+        with self.assertRaisesRegex(YhHata, "konu zaten açık: tasarim"):
+            hat.yon_sec(self.ayar, yonler)
+        self.assertEqual(main(["--kok", str(self.kok), "hat", "kararlar", "yon", "--secenek", "a"]), 2, "CLI eksik yön reddi")
+
+    def test_yon_secimi_brandkit_varsa_uretilmez(self) -> None:
+        islem.alan_ac(self.ayar, "BE-HAT", "Başlangıç", "BE")
+        hat.kur(self.ayar, "BE-HAT")
+        (self.kok / "brand").mkdir()
+        with self.assertRaisesRegex(YhHata, "brandkit izi var: brand"):
+            hat.yon_sec(self.ayar, ["A — x", "B — y", "C — z"])
+
     def test_maddeler_dal_sirayla_onay_harita_sayfasi(self) -> None:
         from unittest import mock
 
@@ -455,7 +492,7 @@ class KilometreTesti(KasaTesti):
 
         islem.alan_ac(self.ayar, "BE-HAT", "Başlangıç", "BE")
         ids = hat.kur(self.ayar, "BE-HAT")
-        asama = self.harita().madde(ids[10])
+        asama = self.harita().madde(ids[12])
         self.assertEqual(asama.deger("asama"), "maddeler")
         self.assertIn("Onaylı ana dallar: yok", hat.maddeler_listesi(self.ayar))
         with self.assertRaisesRegex(YhHata, "ana dal yok"):
