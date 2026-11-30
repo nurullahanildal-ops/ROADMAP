@@ -10,7 +10,7 @@ Amaç: Fikirden soy ağacına: kod yazılmadan önceki her adım sırayla sorula
 
 - [x] **1** Y8b Başlangıç hattı: fikirden soy ağacına, plan bitince kod (F-0001) [id:: mot-bas-1] ^mot-bas-1
   - kaynak:: [[F-0001 Başlangıç hattı fikirden soy ağacına, plan bitince kod]]
-  - bulunan:: 0/1
+  - bulunan:: 1/1
   - [x] **1a** Aşama durumu + kod kapısı: fikir → skill → benzer → indirme → ana dallar → kararlar → alt dallar / maddeler → dosya düzeni → kod; plan bitmeden kod maddesi başlamaz (test) [id:: mot-bas-1a] ^mot-bas-1a
     - kaynak:: [[F-0001 Başlangıç hattı fikirden soy ağacına, plan bitince kod]]
     - kanit:: test 121/121 (yeni tests/test_hat.py 4/4: zincir, plan bitmeden basla/bitti reddi, imleç yalnız hat, dal kapısı); ruff + mypy temiz; CLI kuru deneme geçici kopyada (hat kur 12 aşama); dosya: motor/yolharitasi/hat.py, sira.kod_kapisi, TASARIM §25

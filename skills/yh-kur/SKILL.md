@@ -26,15 +26,22 @@ Komut: `python3 <bu skill'in iki üst klasörü>/yh.py …` (Windows: `py -3`)
 3. **Onaydan sonra:** `yh init` (`--sablon` verilmezse klasörden seçer) → içe aktarma → `yh kapsam` boş → `yh anlik kurulum` → `yh uret` → `yh devir`. `yh init`
    `<harita>/hafiza/` (ders klasörü, `00_INDEX.md`) açar ve ayara `[baglayicilar] hafiza` yazar; var olan klasöre dokunmaz,
    var olan ayara yalnız eksik satırı ekler (planın 7. maddesinde bu adım ayrıca yazılır).
+   `yh init` sonunda (ve ilk koşu bitince) koşu sonu özeti bir kez çıkar: kaydedilmemiş iş varsa kişiye Türkçe hatırlat, commit
+   ancak onayla (MOT-BAS-36c).
    Plan yürütücü: `/yh-kos` kullanıcı düzeyinde varsa (`kur_kullanici.py`) projeye bir şey yazılmaz. Proje bazlı istenirse
    (kişi onayı; `.claude/` korunan yol) depodaki `commands/yh-kos.md` projenin `.claude/commands/` klasörüne kopyalanır; var olan
    dosyaya dokunulmaz.
 4. **Yarım proje:** açık dallar ve commit'lenmemiş işler `[/]` maddelere bağlanır; ilk kart kaldığımız yerden başlar.
+   Kurulum onaylanınca hat kendiliğinden başlar: `yh yarim --hepsi` (K-0172). Kişi adım komutu yazmaz, `/yh-sorgula`
+   gerekmez; sorgu paketi çıkınca istemi yanıtla, sorular tek onay turunda gelir (`yh sor bekleyen_sorular`), cevaptan
+   sonra aynı komut sürer. Hat bitince `/yh-kos` kişisiz maddeleri sürer.
 5. **Yarım hat sırası** (tek kaynak: motor `yarim.SIRA`; test eşler, MOT-BAS-24). Her adım öncekinin çıktısını ister, sırayı atlama:
    Tek komut: `yh yarim --hepsi` bu adımları sırayla koşar, kayıtlı adımı atlar, takılınca adımı ve nedeni yazar; nedeni gider
    (ajan çıktısı, `yh cevap`), aynı komutu yeniden çalıştır (MOT-BAS-46).
    1. **Keşif** `yh kur --kesif --yarim <yol>` (MOT-BAS-2a, salt okuma).
    2. **Amaç** `yh yarim amac --sor --tur --dugum <ID>`: amaç adayı; kişi doğrulaması onay turuna ertelenir (MOT-BAS-2b).
+      Ağaçtan önce düğüm yoktur: `--dugum` verilmez, soru düğümsüz ertelenir, ağaç adımı kurulum maddesine bağlar
+      (K-0154, K-0166). `--dugum` yalnız kurulum maddesi zaten varsa verilir (yeniden koşu).
    3. **Ağaç** `yh yarim agac --uygula`: koddan alan ve madde (MOT-BAS-2d).
    4. **Taban** `yh yarim taban --tur --uygula --dugum <ID>`: ağaçtan sonra, çünkü alan düğümü ister; build + test + lint +
       tip kişi onayından (onay turu) sonra bir kez çalışır, kırmızılar ilk sorun kayıtları olur; yeniden: `--yeniden` (MOT-BAS-2c).
@@ -50,15 +57,23 @@ Komut: `python3 <bu skill'in iki üst klasörü>/yh.py …` (Windows: `py -3`)
        varken kod kapısı kapalı (MOT-SRG-1e).
    13. **Araç denetimi** `yh arac denetle --tur --dugum <ID>`: projenin araçları (eklenti, MCP) kendi yazısında anılıyor mu; kapat /
        koru / ekle önerisi, kapatma onay turunda sorulur, onaysız ayara yazılmaz (MOT-BAS-26e).
-   14. **Boşluk** `yh yarim bosluk --sor --tur --dugum <ID>`: hat aşamalarını var olanla karşılaştırır; yalnız kişi gereken
+   14. **Güvenlik taraması** `yh guvenlik tara --tur --dugum <ID>`: kişisiz; gizli bilgi, git ve SQL açıkları (gitleaks /
+       osv-scanner kuruluysa onlar da) adım maddesine `guvenlik` sorunu olur. Kritik açık varken adım kaydolmaz, `--hepsi`
+       burada durur: düzelt, `yh kapat`, aynı komut (MOT-BAS-38c).
+   15. **Boşluk** `yh yarim bosluk --sor --tur --dugum <ID>`: hat aşamalarını var olanla karşılaştırır; yalnız kişi gereken
        eksikler sorulur, çelişkide varsayılan mevcut (MOT-BAS-2e).
-   15. **Toplama** `yh yarim topla --uygula --tur --dugum <ID>`: dal, stash, worktree, commit'siz iş ve kopya klasör envanteri,
+   16. **Toplama** `yh yarim topla --uygula --tur --dugum <ID>`: dal, stash, worktree, commit'siz iş ve kopya klasör envanteri,
        kalem başına öneri; liste onay turunda sorulur, onaylanan kalem arşiv etiketiyle güvenceye alınıp uygulanır. Ölü / kopya
        kod taraması kişi isteğiyle (MOT-BAS-36a).
-   16. **Ayıklama** `yh yarim ayikla --uygula --tur --dugum <ID>`: açık dal / commit'lenmemiş iş / TODO / yarım madde için
+   17. **Ayıklama** `yh yarim ayikla --uygula --tur --dugum <ID>`: açık dal / commit'lenmemiş iş / TODO / yarım madde için
        bitir · dondur · at önerir (toplamanın gördüğü dal sorulmaz), borçlar sorun olur, liste onay turunda sorulur (MOT-BAS-2f).
-   17. **Yeni sıra** `yh yarim sira --uygula --dugum <ID>`: önce kırık (P0), sonra en çok iş açan yarım (P1), en son yeni dal (P3);
+   18. **Yeni sıra** `yh yarim sira --uygula --dugum <ID>`: önce kırık (P0), sonra en çok iş açan yarım (P1), en son yeni dal (P3);
        kişinin önceliğine dokunmaz (MOT-BAS-2g).
-   18. **Onay turu** `yh yarim tur --dugum <ID>`: `--tur` ile ertelenen kişi onaylarının hepsi (amaç, taban komutları, bulgular,
+   19. **Onay turu** `yh yarim tur --dugum <ID>`: `--tur` ile ertelenen kişi onaylarının hepsi (amaç, taban komutları, bulgular,
        sorgu, boşluk, toplama, ayıklama, araç) tek soruda; cevapsızken kod kapısı kapalı, cevap gelince zincir sürer (MOT-BAS-26c).
-   19. **Kod kapısı** `yh hat durum`: dal başına kod kapısı (MOT-BAS-2h).
+   20. **Kod kapısı** `yh hat durum`: dal başına kod kapısı (MOT-BAS-2h).
+
+   Zincir bitince tek bitiş kartı çıkar (amaç, mimari, kararlar, yeni sıra, araç, harcanan token; `yh yarim bitis`). Onay
+   turunda bir liste (toplama, ayıklama, mimari bulgular) soru ile cevap arasında değişirse kişinin gördüğü kaleme kararı
+   uygulanır, yeni kalem bir sonraki turda sorulur. Toplama yh'nin kendi dosyalarını (`.yolharitasi.toml`, `.yolharitasi/`,
+   harita) commit'siz iş saymaz.

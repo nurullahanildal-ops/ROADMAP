@@ -59,12 +59,13 @@ efor: opus-high
 - [ ] **56** Sorgu düzeltmesi: MOT-BAS-46 'önce gerçek bir yarım projede elle denenir' koşulunu taşıyor ama [x] [id:: mot-bas-56] ^mot-bas-56
   - efor:: sonnet-medium
   - bulundu:: mot-bas-46
-- [ ] **57** yh-kur: Amaç adımının düğümü belgede yazılsın [id:: mot-bas-57] ^mot-bas-57
+- [x] **57** yh-kur: Amaç adımının düğümü belgede yazılsın [id:: mot-bas-57] ^mot-bas-57
   - kabul:: yh-kur SKILL.md 5.2 Amaç adımı hangi düğüme yazdığını söyler (ağaçtan önce düğüm yoksa düğümsüz ertelenir, AMAC yarim_hepsi.py); SIRA ↔ SKILL eşleme testi geçer
   - efor:: sonnet-low
   - dosyalar:: skills/yh-kur/SKILL.md, skills/yh/reference/sorgula.md
   - kaynak:: K-0166
   - sade:: Kurulum belgesi, amaç sorusunun ağaç kurulmadan önce nereye yazıldığını açıkça söylesin.
+  - kanit:: test 1517/1517 OK; ruff temiz; mypy (uvx --python 3.12) temiz; test_yarim_sira (SKILL sırası = yarim.SIRA, komutlar aynı) geçer; dosya: skills/yh-kur/SKILL.md (Amaç adımı ağaçtan önce düğümsüz ertelenir, bitiş kartı, kurulumdan sonra yh yarim --hepsi)
 - [x] **58** Toplama yh'nin kendi dosyalarını kişinin commit'siz işi saymasın [id:: mot-bas-58] ^mot-bas-58
   - kabul:: .yolharitasi.toml, .yolharitasi/ ve harita toplamada sayılmaz, taşınmaz (test)
   - efor:: sonnet-medium
