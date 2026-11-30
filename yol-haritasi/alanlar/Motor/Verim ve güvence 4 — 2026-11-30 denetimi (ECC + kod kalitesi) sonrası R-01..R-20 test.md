@@ -38,3 +38,28 @@ efor: sonnet-medium
   - kaynak:: K-0189
   - efor:: sonnet-medium
   - kanit:: dosya: yol-haritasi/kararlar/K-0179 Denetim K6 görev başına token tavanı ne olsun.md (K-0185 ile güncellendi notu eklendi, LF)
+- [x] **15** İstek I-0010: sorun S-0045 için çözüm üret [id:: mot-vrm-15] ^mot-vrm-15
+  - oncelik:: P0
+  - kaynak:: istek I-0010
+  - sade:: Panelden gelen sorun isteği çözülür.
+  - efor:: sonnet-medium
+  - bulundu:: mot-vrm-5c
+  - kanit:: S-0045 doğrulandı: git diff --cached boş, devir.py commit'li (a1b3adb), MOT-VRM-4a [x]; yh kapat S-0045 yapıldı
+- [ ] **16** İstek I-0011: sorun S-0046 için çözüm üret [id:: mot-vrm-16] ^mot-vrm-16
+  - oncelik:: P0
+  - kaynak:: istek I-0011
+  - sade:: Panelden gelen sorun isteği çözülür.
+  - efor:: sonnet-medium
+  - bulundu:: mot-vrm-6a
+- [ ] **17** İstek I-0012: sorun S-0047 için çözüm üret [id:: mot-vrm-17] ^mot-vrm-17
+  - oncelik:: P0
+  - kaynak:: istek I-0012
+  - sade:: Panelden gelen sorun isteği çözülür.
+  - efor:: sonnet-medium
+  - bulundu:: mot-vrm-8a
+- [ ] **18** İstek I-0013: sorun S-0048 için çözüm üret [id:: mot-vrm-18] ^mot-vrm-18
+  - oncelik:: P0
+  - kaynak:: istek I-0013
+  - sade:: Panelden gelen sorun isteği çözülür.
+  - efor:: sonnet-medium
+  - bulundu:: mot-vrm-9b

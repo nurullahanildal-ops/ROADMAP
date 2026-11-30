@@ -5028,3 +5028,26 @@
 {"zaman": "2026-11-30T20:04:27+03:00", "olay": "istek_ekle", "id": "I-0012", "tur": "sorun", "hedef": "S-0047"}
 {"zaman": "2026-11-30T20:04:31+03:00", "olay": "istek_ekle", "id": "I-0013", "tur": "sorun", "hedef": "S-0048"}
 {"zaman": "2026-11-30T20:13:25+03:00", "olay": "kos_kaydet", "id": "mot-bas-66", "sonuc": "tamam", "ozet": "`PreCompact` kancasını beklenen listeye eklemek ya da kancayı kaldırmak ayrı bir iş ve bu paketin dışında. Çözmem için `yh kos onceki-test` ile önceki test hata", "arac": 23, "token": 63743, "girdi": 4, "cache_okuma": 62508, "cache_yazma": 1231, "cikti": 513, "model": "claude-haiku-5-5,claude-sonnet-5-5", "kademe": "sonnet-low", "deneme": 1, "isabet": {"onerilen": 1, "okunan": 3, "ortak": 1, "eksik": 2, "okunmayan": 0, "eksik_ornek": ["README.md", "tests/test_bak.py"]}, "sure": 741}
+{"zaman": "2026-11-30T20:13:25+03:00", "olay": "kos_commit", "id": "mot-bas-66", "sha": "6f9b511", "dosya": 19, "onek": "yh kos"}
+{"zaman": "2026-11-30T20:13:25+03:00", "olay": "kos_sur_tur", "id": "mot-bas-66", "sonuc": "TAMAM"}
+{"zaman": "2026-11-30T20:13:26+03:00", "olay": "ekle", "id": "mot-vrm-15", "ust": null, "bulundu": "mot-vrm-5c"}
+{"zaman": "2026-11-30T20:13:26+03:00", "olay": "istek_durum", "id": "I-0010", "durum": "yapılıyor"}
+{"zaman": "2026-11-30T20:13:26+03:00", "olay": "istek_madde", "id": "I-0010", "madde": "mot-vrm-15"}
+{"zaman": "2026-11-30T20:13:26+03:00", "olay": "ekle", "id": "mot-vrm-16", "ust": null, "bulundu": "mot-vrm-6a"}
+{"zaman": "2026-11-30T20:13:26+03:00", "olay": "istek_durum", "id": "I-0011", "durum": "yapılıyor"}
+{"zaman": "2026-11-30T20:13:26+03:00", "olay": "istek_madde", "id": "I-0011", "madde": "mot-vrm-16"}
+{"zaman": "2026-11-30T20:13:26+03:00", "olay": "ekle", "id": "mot-vrm-17", "ust": null, "bulundu": "mot-vrm-8a"}
+{"zaman": "2026-11-30T20:13:26+03:00", "olay": "istek_durum", "id": "I-0012", "durum": "yapılıyor"}
+{"zaman": "2026-11-30T20:13:26+03:00", "olay": "istek_madde", "id": "I-0012", "madde": "mot-vrm-17"}
+{"zaman": "2026-11-30T20:13:26+03:00", "olay": "ekle", "id": "mot-vrm-18", "ust": null, "bulundu": "mot-vrm-9b"}
+{"zaman": "2026-11-30T20:13:26+03:00", "olay": "istek_durum", "id": "I-0013", "durum": "yapılıyor"}
+{"zaman": "2026-11-30T20:13:26+03:00", "olay": "istek_madde", "id": "I-0013", "madde": "mot-vrm-18"}
+{"zaman": "2026-11-30T20:13:26+03:00", "olay": "kos_sur_bitti", "neden": "motor kodu değişti: sürücü yeni süreçte yeniden başlıyor"}
+{"zaman": "2026-11-30T20:13:26+03:00", "olay": "kos_devret", "pid": 33544, "azami": 95, "kip": "kos"}
+{"zaman": "2026-11-30T20:13:27+03:00", "olay": "kos_sur_basla", "kip": "kos"}
+{"zaman": "2026-11-30T20:13:27+03:00", "olay": "basla", "id": "mot-vrm-15", "zorla": null, "oturum": null, "cakisma_onayli": null}
+{"zaman": "2026-11-30T20:13:28+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261130-201328", "sha": "6ad8d61336", "neden": "MOT-VRM-15 öncesi"}
+{"zaman": "2026-11-30T20:13:49+03:00", "olay": "sorun_kapandi", "sorun": "S-0045", "id": "mot-vrm-5c", "not_": "devir.py artık commit'li (a1b3adb), staged yabancı değişiklik yok; MOT-VRM-4a [x]. Engel kalktı.", "ders": "C:\\Projeler\\yol-haritasi\\yol-haritasi\\hafiza\\Tekrar eden sorun dokunulacak dosyada başka oturumun commit'.md"}
+{"zaman": "2026-11-30T20:13:50+03:00", "olay": "bitti", "id": "mot-vrm-15", "kanit": "S-0045 doğrulandı: git diff --cached boş, devir.py commit'li (a1b3adb), MOT-VRM-4a [x]; yh kapat S-0045 yapıldı", "tur": ["commit"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-30T20:13:50+03:00", "olay": "istek_durum", "id": "I-0010", "durum": "çözüldü"}
+{"zaman": "2026-11-30T20:13:56+03:00", "olay": "kos_kaydet", "id": "mot-vrm-15", "sonuc": "tamam", "ozet": "(S-0045 4. kez tekrarladı. Uyarı, `skills/yh/reference/kos.md`'ye paket kuralı eklemeyi ya da bir kapı önermeyi öneriyor. Dokunmadım.)", "arac": 8, "token": 180816, "girdi": 16, "cache_okuma": 162985, "cache_yazma": 17815, "cikti": 1800, "model": "claude-haiku-5-5,claude-sonnet-5-5", "kademe": "sonnet-medium", "deneme": 1, "isabet": {"onerilen": 0, "okunan": 5, "ortak": 0, "eksik": 5, "okunmayan": 0, "eksik_ornek": ["motor/yolharitasi/bitis.py", "motor/yolharitasi/devir.py", "motor/yolharitasi/yarim.py", "yol-haritasi/_durum/harita.json", "yol-haritasi/_durum/istekler/I-0010.json"]}, "sure": 28}

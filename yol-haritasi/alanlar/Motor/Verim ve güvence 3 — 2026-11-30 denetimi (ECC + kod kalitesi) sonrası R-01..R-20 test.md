@@ -47,6 +47,7 @@ efor: sonnet-medium
     - dosyalar:: motor/yolharitasi/bitis.py, motor/yolharitasi/taban.py, tests/test_yeniden_denetim.py
     - sade:: Başta bulunan eksiklerin gerçekten giderildiği sonda yeniden bakılarak gösterilir.
     - sorun:: S-0047
+    - bulunan:: 0/1
 - [ ] **9** Aşama 8 — kalite ve bakım (R-12, R-13, R-14, R-19) [id:: mot-vrm-9] [dependsOn:: mot-vrm-1] ^mot-vrm-9
   - kabul:: yeni lint kuralları raporlanabiliyor; JS denetimi çalışıyor; olay günlüğü geriye uyumlu; CLI davranışları değişmemiş
   - boyut:: L
@@ -67,6 +68,7 @@ efor: sonnet-medium
     - dosyalar:: harita/kokpit.js, eklenti/yh-harita/extension.js
     - sade:: Panel kodunun tip hataları bağımlılık eklemeden editörde yakalanır.
     - sorun:: S-0048
+    - bulunan:: 0/1
   - [x] **9c** Olay günlüğü arşiv / özet: geriye uyumlu (R-14) [id:: mot-vrm-9c] ^mot-vrm-9c
     - kabul:: arşiv tekrar çalıştırılabilir ve güvenli; kimlik ve sıra korunur; olay.oku eski + arşiv kayıtları aynı sonucu verir; silme yok; testli
     - boyut:: M
