@@ -1604,7 +1604,12 @@ def durum_metni(ayar: Ayar, saat: Callable[[], float] = time.time, canli: Callab
     cs = istek.cozumsuz_satiri(h)
     limitler = [f"limit {x}" for x in limit_satirlari(ayar, saat())]
     sonu = sonu_bolumleri(sonu_ozeti(ayar, h=h))  # MOT-KOS-48c
-    return "\n".join([ana, *limitler, *([f"sorun {cs}"] if cs else []), *(f"biten {b}" for b in biten[-10:]), *sonu])
+    try:  # F-0005: kurulu komut / skill depodakinden eskiyse koşu eski sözleşmeyle sürer; kişi görsün
+        kurulum = [f"kurulum {u}" for u in kurulum_uyarilari(ayar)]
+    except (OSError, ImportError):
+        kurulum = []
+    satirlar = [ana, *limitler, *kurulum, *([f"sorun {cs}"] if cs else []), *(f"biten {b}" for b in biten[-10:]), *sonu]
+    return "\n".join(satirlar)
 
 
 LIMIT_DESENI = re.compile(r"usage limit|rate limit|limit reached|limit_reached|too many requests", re.I)

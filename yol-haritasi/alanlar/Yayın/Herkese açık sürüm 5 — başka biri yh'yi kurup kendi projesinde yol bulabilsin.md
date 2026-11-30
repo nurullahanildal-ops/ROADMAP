@@ -18,3 +18,8 @@ kaynak: "[[00 Proje Tanıtımı]]"
   - efor:: sonnet-medium
   - kaynak:: K-0170
   - sade:: Token tasarrufu iddiası gerçek bir projede gerçek sayımla doğrulanır.
+- [ ] **14** Bekçi öteki projenin adını depo dışındaki listeden arasın [id:: yay-her-14] ^yay-her-14
+  - efor:: sonnet-medium
+  - dosyalar:: motor/yolharitasi/gizlilik.py, tests/test_bekci.py, tests/test_amac.py, tests/test_devir.py, tests/test_sablon_3b.py, tests/test_sorun.py, tests/test_sorun_guvenlik.py, tests/test_yarim_uctan_uca.py
+  - kaynak:: F-0004
+  - sade:: Başka projenin adı depoya sızarsa test hemen yakalar, ad depoya yazılmaz.

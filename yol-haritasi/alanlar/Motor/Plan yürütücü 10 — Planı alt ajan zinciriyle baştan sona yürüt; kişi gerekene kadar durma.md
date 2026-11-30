@@ -43,3 +43,9 @@ kod: MOT-KOS
   - efor:: sonnet-medium
   - bulundu:: mot-kos-56
   - kanit:: test 5/5 (tests.test_kanit_dosya); dosya: tests/test_kanit_dosya.py; kanıt denetimi boşluklu yol, tırnaklı yol ve kimlik öneki (kararlar/K-0071) kabul ediyor; MOT-KOS-56 kanıtı artık geçer; ruff temiz, mypy 97 dosya temiz; tam takımdaki kırmızılar ilgisiz (K-0124 dosya adı, webview, zamanlama)
+- [x] **59** Kurulu yh komutu eskiyse koşu durumu söylesin [id:: mot-kos-59] ^mot-kos-59
+  - efor:: sonnet-medium
+  - dosyalar:: motor/yolharitasi/kos.py
+  - kaynak:: F-0005
+  - sade:: Eski komutla koşu başlamadan önce kurulumun güncel olmadığı görünür.
+  - kanit:: test 1517/1517 OK; ruff temiz; mypy (uvx --python 3.12) temiz; ölçüm: yh kos durum 'kurulum hesapta yh eksik / eski (…): 1 eksik, 10 eski' satırını verdi, kur_kullanici --guncelle sonrası ana hesap satırı kalktı; dosya: motor/yolharitasi/kos.py
