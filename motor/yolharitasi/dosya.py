@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
 import shutil
 import sqlite3
@@ -30,7 +31,32 @@ class DosyaMotoru(Protocol):
     def ara(self, metin: str) -> list[dict[str, Any]]: ...
 
 
-def veri_koku(ayar: Ayar) -> Path:
+ISARET = ".yh-kimlik.json"
+KATALOG = "yh-katalog.sqlite"
+ESKI_OKUNUR = frozenset({"gecici", "arastirma", "is", "indirme"})
+
+
+def _ad(ayar: Ayar) -> str:
+    return (ayar.kod or ayar.ad).lower()
+
+
+def proje_kimligi(ayar: Ayar) -> str:
+    """Veri alanı kimliği (R-20): `<kod>-<özet>`; özet = proje yolu + ayardaki kod / ad. `[dosya] kimlik` verilirse o."""
+    acik = str(ayar.ham.get("dosya", {}).get("kimlik", "")).strip()
+    if acik:
+        if not re.fullmatch(r"\w[\w.-]*", acik) or ".." in acik:
+            raise YhHata("[dosya] kimlik yalnız harf, rakam, `.` ve `-` olur")
+        return acik
+    try:
+        yol = ayar.kok.resolve()
+    except OSError:
+        yol = ayar.kok
+    ozet = hashlib.sha256(f"{os.path.normcase(str(yol))}\n{ayar.kod}\n{ayar.ad}".encode()).hexdigest()[:10]
+    onek = re.sub(r"[^\w-]+", "-", _ad(ayar)).strip("-") or "proje"
+    return f"{onek}-{ozet}"
+
+
+def _acik_kok(ayar: Ayar) -> Path | None:
     d = ayar.ham.get("dosya", {})
     if d.get("kok"):
         p = Path(str(d["kok"]))
@@ -44,40 +70,142 @@ def veri_koku(ayar: Ayar) -> Path:
             raise YhHata(f"veri kökü kaynağı okunamadı: {kaynak}") from e
         if kok:
             return Path(kok)
-    return Path.home() / ".yolharitasi" / "veri" / (ayar.kod or ayar.ad)
+    return None
+
+
+def _veri_dizini() -> Path:
+    return Path.home() / ".yolharitasi" / "veri"
+
+
+def veri_koku(ayar: Ayar) -> Path:
+    """Ayarda kök yoksa her proje kendi klasörü: `~/.yolharitasi/veri/<kimlik>`; aynı kodlu iki proje çakışmaz (R-20)."""
+    return _acik_kok(ayar) or _veri_dizini() / proje_kimligi(ayar)
+
+
+def isaret_oku(klasor: Path) -> dict[str, Any]:
+    try:
+        veri = json.loads((klasor / ISARET).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    return veri if isinstance(veri, dict) else {}
+
+
+def _isaret_yaz(klasor: Path, ayar: Ayar, kimlik: str) -> None:
+    if (klasor / ISARET).is_file():
+        return
+    klasor.mkdir(parents=True, exist_ok=True)
+    veri = {"kimlik": kimlik, "kok": str(ayar.kok), "kod": ayar.kod, "ad": ayar.ad, "zaman": olay.simdi()}
+    (klasor / ISARET).write_text(json.dumps(veri, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+def eski_veri_koku(ayar: Ayar) -> Path | None:
+    """Kimlikten önceki `~/.yolharitasi/veri/<kod>`: yalnız okunur. Başka kimlik işaretlemişse bu projenin değil."""
+    if _acik_kok(ayar) is not None:
+        return None
+    eski = _veri_dizini() / (ayar.kod or ayar.ad)
+    if not eski.is_dir() or eski == veri_koku(ayar):
+        return None
+    sahip = isaret_oku(eski).get("kimlik")
+    return None if sahip and sahip != proje_kimligi(ayar) else eski
+
+
+def eslesme_tablosu(ayar: Ayar) -> list[dict[str, Any]]:
+    """Taşıma önerisi (eski → yeni): eski kod klasörü ve proje yolu değişmiş eski kimlik klasörleri. Yalnız okur."""
+    yeni = veri_koku(ayar)
+    adaylar: list[tuple[Path, str]] = []
+    eski = eski_veri_koku(ayar)
+    if eski is not None:
+        adaylar.append((eski, "eski kod klasörü"))
+    if _acik_kok(ayar) is None and _veri_dizini().is_dir():
+        for k in sorted(_veri_dizini().iterdir()):
+            i = isaret_oku(k)
+            if k == yeni or not i or i.get("kimlik") == proje_kimligi(ayar):
+                continue
+            if i.get("kod") == ayar.kod and i.get("ad") == ayar.ad and i.get("kok") != str(ayar.kok):
+                adaylar.append((k, f"proje yolu değişmiş: {i.get('kok')}"))
+    tablo = []
+    for k, neden in adaylar:
+        dosyalar = [p for p in k.rglob("*") if p.is_file() and p.name not in (ISARET, KATALOG)]
+        cakisan = sum(1 for p in dosyalar if (yeni / p.relative_to(k)).exists())
+        tablo.append({"eski": str(k), "yeni": str(yeni), "neden": neden, "dosya": len(dosyalar), "cakisan": cakisan})
+    return tablo
+
+
+def tasi(ayar: Ayar, onay: bool = False) -> list[dict[str, Any]]:
+    """Eşleme tablosundaki eski veriyi yeni yere KOPYALAR: silme yok, üstüne yazmaz. Kişi onayı şart."""
+    if not onay:
+        raise YhHata("taşıma kişiye sorulur: önce eşleme tablosu gösterilir, kişi onayıyla onay=True")
+    tablo = eslesme_tablosu(ayar)
+    for satir in tablo:
+        kaynak, hedef = Path(satir["eski"]), Path(satir["yeni"])
+        kopya = 0
+        for p in sorted(kaynak.rglob("*")):
+            h = hedef / p.relative_to(kaynak)
+            if not p.is_file() or p.name in (ISARET, KATALOG) or h.exists():  # eski katalog yerinde okunur
+                continue
+            h.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(p, h)
+            kopya += 1
+        satir["kopyalanan"] = kopya
+    if tablo:
+        olay.yaz(ayar.durum_dizini, "veri_tasima", satir=len(tablo), kopya=sum(s["kopyalanan"] for s in tablo))
+    return tablo
 
 
 class Yerlesik:
     def __init__(self, ayar: Ayar) -> None:
         self.ayar = ayar
+        self.kimlik = proje_kimligi(ayar)
         self.kok = veri_koku(ayar)
-        self.proje = (ayar.kod or ayar.ad).lower()
+        self.eski_kok = eski_veri_koku(ayar)
+        self.acik = _acik_kok(ayar) is not None
+        self.proje = _ad(ayar)
+        if self.acik:
+            # ortak kökte `10-projeler/<kod>` başka kimliğe aitse bu proje kendi kimlik klasörüne geçer (R-20)
+            sahip = isaret_oku(self.kok / "10-projeler" / self.proje).get("kimlik")
+            if sahip and sahip != self.kimlik:
+                self.proje = self.kimlik
+
+    def _isaretle(self) -> None:
+        _isaret_yaz(self.kok / "10-projeler" / self.proje if self.acik else self.kok, self.ayar, self.kimlik)
 
     def yer(self, katman: str, kimlik: str, ek: str = "") -> Path:
+        yol = self._yer(self.kok, katman, kimlik, ek)
+        if katman == "vendor":
+            return yol
+        self._isaretle()
+        if katman in ESKI_OKUNUR and self.eski_kok is not None and not yol.exists():
+            eski = self._yer(self.eski_kok, katman, kimlik, ek)
+            if eski.exists():
+                return eski  # eski veri yerinde okunur; taşıma yalnız kişi onayıyla (tasi)
+        return yol
+
+    def _yer(self, kok: Path, katman: str, kimlik: str, ek: str = "") -> Path:
         if katman not in KATMANLAR:
             raise YhHata(f"katman {' | '.join(KATMANLAR)}")
         k = kimlik.strip()
         if katman == "gecici":
-            return self.kok / "80-gecici" / k
+            return kok / "80-gecici" / k
         if katman == "arastirma":
-            yol = self.kok / "80-gecici" / k
+            yol = kok / "80-gecici" / k
             if ek:
                 if not re.fullmatch(r"\w[\w.-]*/\w[\w.-]*", ek) or ".." in ek:
                     raise YhHata("depo `sahip/ad` biçiminde olmalı")
                 yol = yol / "depolar" / ek.replace("/", "__")
             return yol
         if katman == "is":
-            return self.kok / "10-projeler" / self.proje / "is" / (ek or "claude") / k
+            return kok / "10-projeler" / self.proje / "is" / (ek or "claude") / k
         if katman == "indirme":
             # başlangıç hattının onaylı indirmeleri (MOT-BAS-1d): kalıcı, madde başına kendi boş klasörü
-            return self.kok / "10-projeler" / self.proje / "indirilen" / k
+            return kok / "10-projeler" / self.proje / "indirilen" / k
         if katman == "vendor":
             return self.ayar.kok / str(self.ayar.ham.get("dosya", {}).get("vendor", "vendor"))
-        return self.kok / "20-ciktilar" / (ek or "genel") / self.proje
+        return kok / "20-ciktilar" / (ek or "genel") / self.proje
 
     def _katalog(self) -> sqlite3.Connection:
         self.kok.mkdir(parents=True, exist_ok=True)
-        db = sqlite3.connect(self.kok / "yh-katalog.sqlite")
+        self._isaretle()
+        db = sqlite3.connect(self.kok / KATALOG)
         db.execute(
             "CREATE TABLE IF NOT EXISTS dosya (yol TEXT PRIMARY KEY, gorev TEXT, tur TEXT, katman TEXT, sha256 TEXT, zaman TEXT)"
         )
@@ -112,17 +240,25 @@ class Yerlesik:
         return hedef
 
     def ara(self, metin: str) -> list[dict[str, Any]]:
-        if not (self.kok / "yh-katalog.sqlite").is_file():
-            return []
-        db = self._katalog()
-        try:
-            q = f"%{metin}%"
-            satirlar = db.execute(
-                "SELECT yol, gorev, tur FROM dosya WHERE yol LIKE ? OR gorev LIKE ? ORDER BY zaman DESC LIMIT 20", (q, q)
-            ).fetchall()
-        finally:
-            db.close()
-        return [{"yol": y, "gorev": g, "tur": t} for y, g, t in satirlar]
+        sonuc: list[dict[str, Any]] = []
+        gorulen: set[str] = set()
+        for kok, eski in ((self.kok, False), (self.eski_kok, True)):
+            if kok is None or not (kok / KATALOG).is_file():
+                continue
+            # eski katalog salt okunur açılır: ona yazılmaz (R-20)
+            db = sqlite3.connect(f"{(kok / KATALOG).as_uri()}?mode=ro", uri=True) if eski else self._katalog()
+            try:
+                q = f"%{metin}%"
+                satirlar = db.execute(
+                    "SELECT yol, gorev, tur FROM dosya WHERE yol LIKE ? OR gorev LIKE ? ORDER BY zaman DESC LIMIT 20", (q, q)
+                ).fetchall()
+            finally:
+                db.close()
+            for y, g, t in satirlar:
+                if y not in gorulen:
+                    gorulen.add(y)
+                    sonuc.append({"yol": y, "gorev": g, "tur": t, **({"eski": True} if eski else {})})
+        return sonuc[:20]
 
 
 class KomutAdaptor(Yerlesik):

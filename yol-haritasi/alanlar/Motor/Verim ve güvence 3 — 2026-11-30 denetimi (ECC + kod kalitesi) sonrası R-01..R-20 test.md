@@ -13,7 +13,7 @@ efor: sonnet-medium
   - efor:: opus-high
   - dosyalar:: motor/yolharitasi/saglayici.py, motor/yolharitasi/kos.py, motor/yolharitasi/devir.py, motor/yolharitasi/kanca.py, tests/test_saglayici.py
   - sade:: Claude'a bağlı dört iş tek dosyada toplanır; başka yer ona sorar.
-- [ ] **7** Aşama 6 — ders hafızası ve proje kimliği (K-0178; R-15, R-20) [id:: mot-vrm-7] [dependsOn:: mot-vrm-1] ^mot-vrm-7
+- [x] **7** Aşama 6 — ders hafızası ve proje kimliği (K-0178; R-15, R-20) [id:: mot-vrm-7] [dependsOn:: mot-vrm-1] ^mot-vrm-7
   - kabul:: iki proje aynı veri alanını kullanamıyor; eski hafızalar erişilebilir; ders kapsamları ayrı; otomatik genel terfi yok; BEYİN salt okunur
   - boyut:: M
   - efor:: opus-high
@@ -27,12 +27,13 @@ efor: sonnet-medium
     - dosyalar:: motor/yolharitasi/kalip.py, motor/yolharitasi/katman.py, tests/test_ders_kapsam.py
     - sade:: Her ders kime ait olduğunu söyler; genele taşımak kişinin onayıdır.
     - kanit:: test 8/8 (test_ders_kapsam); tam koşuda tek kırmızı test_hooks_json_iki_platform önceden var, kos onceki-test ile kayıtlı; ruff ve mypy temiz; dosya: tests/test_ders_kapsam.py
-  - [ ] **7b** Proje veri klasörü kimliği çakışmasın; eski veri erişilebilir kalsın (R-20) [id:: mot-vrm-7b] ^mot-vrm-7b
+  - [x] **7b** Proje veri klasörü kimliği çakışmasın; eski veri erişilebilir kalsın (R-20) [id:: mot-vrm-7b] ^mot-vrm-7b
     - kabul:: kimlik yol + yapılandırma kimliğinden çakışmaya dayanıklı; eski <kod> klasörü okunur; taşıma gerekirse önce eşleme tablosu ve kişi onayı, silme yok; testli
     - boyut:: M
     - efor:: opus-high
     - dosyalar:: motor/yolharitasi/dosya.py, tests/test_dosya_kimlik.py
     - sade:: Aynı kısa kodu taşıyan iki proje birbirinin dosya kaydını görmez.
+    - kanit:: test 8/8 (test_dosya_kimlik); tam koşu 1593 testte tek kırmızı test_hooks_json_iki_platform önceden var (kos onceki-test ile kayıtlı); ruff ve mypy temiz; dosya: tests/test_dosya_kimlik.py
 - [ ] **8** Aşama 7 — yarım hattında yeniden denetim (R-09) [id:: mot-vrm-8] [dependsOn:: mot-vrm-1] ^mot-vrm-8
   - kabul:: yarım hat yeniden denetim yapıyor; önce / sonra kıyası var; kapanmayan bulgular açık kalıyor; kanıtsız bitiş yok; gerekçesiz wont-fix yok
   - boyut:: M
