@@ -81,6 +81,8 @@ kalmaz (her oturum taze). `TEKRAR`da model / efor `kaydet` çıktısındaki değ
   `yh gece:`); elle `yh bitti` de maddenin dosyalarını commit'ler (`yh elle:`; dosya: oturumun yazı kaydı + `dosyalar::`).
   Harita kasası da girer; sahipsiz ve gizli dosya (`.env`, `credentials`, `*.pem`, `settings.local.json`) girmez, hatırlatılır.
   Push yok. Kapatma: `[commit] oto = false`.
+- Kişi düğmesi (F-0026, TASARIM §29): koşu push etmez, ana dala birleştirmez, depo açmaz. Bunlar kokpit düğmesi + onay
+  penceresiyle kişinin işidir; düğme kişinin onayı sayılır. Sürücü canlıyken düğmeler ret.
 - Koruma (MOT-KOS-50b, K-0141): `git` kancası (PreToolUse Bash / PowerShell) yh projesinde `git stash` (list / show / create
   dışında), dosyalı `checkout`, `restore` (yalnız `--staged` serbest), `reset --hard`, `clean -f`, `switch --discard-changes`
   komutlarını reddeder. Önceden var olan test hatası için `yh kos onceki-test` (HEAD geçici worktree'de). Sürücü her işçiden

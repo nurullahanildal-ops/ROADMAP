@@ -1,19 +1,18 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %97 (468 / 478 yaprak) · güncellendi 2026-11-30T08:52:16+03:00
+yol-haritasi · %98 (469 / 478 yaprak) · güncellendi 2026-11-30T08:56:05+03:00
 
-▶ **[[Harita 9 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-35a|MOT-HRT-35a]]** Tasarım belgesi onay ve koşu bölümleri ile koşu başvurusu notu · sırada
-  Motor › Harita (9. parça) › 35 › 35a
+▶ **[[Harita 10 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-41|MOT-HRT-41]]** Webview testine gezintiYeni sahtesi: test_harita_webview iki testi 19b'den beri kırık · sırada
+  Motor › Harita (10. parça) › 41
 
 ## Sırada
 
-1. [[Harita 9 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-35a|MOT-HRT-35a]] Tasarım belgesi onay ve koşu bölümleri ile koşu başvurusu notu
-2. [[Harita 10 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-41|MOT-HRT-41]] Webview testine gezintiYeni sahtesi: test_harita_webview iki testi 19b'den beri kırık
-3. [[Plan yürütücü 10 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-54|MOT-KOS-54]] Karar notu dosya adına görünen yazar adı girmesin; bekçi dosya adı testleri açık kimlik istisnasını tanısın
-4. [[Sorgu — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-2|MOT-SRG-2]] Sorgu paketi bayat bulgu taşımasın: kanıt dosyası artık yoksa eski kayıt pakete girmez (ya da yeni yola bağlanır)
-5. [[Sorgu — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-3|MOT-SRG-3]] Sorgu cevabından açılan karar adı bozulmasın: özetteki K-xxxx / madde kimliği silinip 'in '…' gibi kırık ad çıkmasın
-6. [[Herkese açık sürüm — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-1m|YAY-HER-1m]] Tarayıcıyla paylaşım: harita bitince Claude, Claude in Chrome ile GitHub'da yetenek reposunu açar; About, topics, README docs/YAYIN-METNI.md'den; şimdilik bekler (kişi izni 2026-11-26, başlarken son kez söylenir)
+1. [[Harita 10 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-41|MOT-HRT-41]] Webview testine gezintiYeni sahtesi: test_harita_webview iki testi 19b'den beri kırık
+2. [[Plan yürütücü 10 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-54|MOT-KOS-54]] Karar notu dosya adına görünen yazar adı girmesin; bekçi dosya adı testleri açık kimlik istisnasını tanısın
+3. [[Sorgu — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-2|MOT-SRG-2]] Sorgu paketi bayat bulgu taşımasın: kanıt dosyası artık yoksa eski kayıt pakete girmez (ya da yeni yola bağlanır)
+4. [[Sorgu — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-3|MOT-SRG-3]] Sorgu cevabından açılan karar adı bozulmasın: özetteki K-xxxx / madde kimliği silinip 'in '…' gibi kırık ad çıkmasın
+5. [[Herkese açık sürüm — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-1m|YAY-HER-1m]] Tarayıcıyla paylaşım: harita bitince Claude, Claude in Chrome ile GitHub'da yetenek reposunu açar; About, topics, README docs/YAYIN-METNI.md'den; şimdilik bekler (kişi izni 2026-11-26, başlarken son kez söylenir)
 
 ## Kişi kararı bekliyor
 
@@ -31,4 +30,4 @@ yol-haritasi · %97 (468 / 478 yaprak) · güncellendi 2026-11-30T08:52:16+03:00
 - [[S-0043 yh kos teşhis (dış) git-town hâlâ kurulu değil (gi]] (dis)
 - [[S-0044 yh kos teşhis (dış) Bu madde ancak git-town kurulu]] (dis)
 
-Biten / iptal yaprak: 474
+Biten / iptal yaprak: 475

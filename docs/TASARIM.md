@@ -1115,7 +1115,10 @@ Kod yazılmadan önce yapılacak her şey sırayla, Claude'un sorularıyla kurul
   `BRAND.md` girmez: yalnız tarih değişirse sürüm aynı kalır. `--yol` yoksa ayardaki yol kullanılır. `yh hat kararlar bagla
   <ID>…` arayüz maddelerine `brandkit:: <sürüm>` yazar (tek değerli). **Gözden geçir** (MOT-BAS-44b): üretim ya da doğrulama
   sonunda `brandkit::` değeri yeni sürümden farklı her madde (iptal hariç) için aynı alana `Gözden geçir: <başlık>` maddesi
-  açılır (`bulundu::` eski madde, `brandkit_gozden:: <sürüm>`); aynı madde + sürüm için yinelenmez. Bakınca `bagla`. Gereksiz konu
+  açılır (`bulundu::` eski madde, `brandkit_gozden:: <sürüm>`); aynı madde + sürüm için yinelenmez. Bakınca `bagla`. **UI/UX
+  planına bağ** (MOT-BAS-44c): `yh hat maddeler` plan bağında `kaynak::` UI/UX planına bakan madde (yeni ya da elle bağlı,
+  gözden geçir hariç) `brandkit::` taşımıyorsa sürümü de alır; özet satırı `tasarım dili <sürüm> UI/UX maddelerine bağlanır`
+  der. Kontrast hesabı bilinen WCAG oranlarıyla (21, 4.54, 4.48, 7.00 …) sınanır. Gereksiz konu
   `gec --neden` (`gec::`). `yh hat kararlar kapat` bütün konular cevaplıyken
   hepsini birlikte kapatır; eksik ya da cevapsız konu varsa hiçbirine dokunmaz (aşama erken bitmez).
 - **Planlar aşaması: faktör planları** (F-0031, MOT-BAS-40–42): mimari, teknoloji, backend ve UI/UX için ayrı, onaylı, bölüm
@@ -1406,3 +1409,19 @@ Kod yazılmadan önce yapılacak her şey sırayla, Claude'un sorularıyla kurul
   31a (git envanteri: `yh toplama-envanter`, `toplama_git.py`; kalem no dal adından kararlı, onay yeniden taramada kalır).
   `yh topla tara|uygula|dogrula|geri`, kopya klasör / ölü / kopya kod envanteri, arşiv etiketi + bundle ve bağlama henüz yok
   (MOT-BAS-30a, 31b–34b, 36). Bu bölüm o maddeler bitince güncellenir.
+
+## 29. Kokpit git düğmeleri: düğme kişinin onayıdır (F-0026, K-0030, K-0045)
+
+- **Kural:** kokpitteki Commit et, Ana dala birleştir, Push et, Özel depo aç düğmeleri kişinin onayıdır. Eklenti önce `oneri`
+  çıktısını onay penceresinde gösterir; kişi "Evet" derse `uygula` / `ac` çalışır. Düğme + onay penceresi = K-0030 (ana dalda
+  commit kişide) ve K-0045 (push, depo açma kişide) için kişinin kendi kararı. Ajan bu komutların `uygula` / `ac` biçimini kendi
+  başına çalıştırmaz; koşu ve alt ajan için push ve depo açma yasak kalır.
+- **Komutlar:** `yh commit|birlestir|push oneri|uygula`, `yh depo oneri|ac`. `oneri` salt okur, ağaca yazmaz.
+- **Sınırlar:**
+  - Commit madde başına; sahipsiz dosya ayrıca sorulur; gizli dosya (`.env`, `credentials`, `*.pem`, `settings.local.json`)
+    girmez.
+  - Birleştirme düz `git merge --no-ff` (K-0130); gece dalının arşiv etiketi kalır.
+  - Push force yok (`--force`, `--force-with-lease`, `--mirror`, `--delete` yok). Birleşmemiş gece dalı, uzak depo yokken ya da
+    gönderilecek commit yokken Push kapalı, nedeni Türkçe yazılır. Uzak ileri sarılamazsa zorla gönderilmez.
+  - Depo yalnız gizli açılır (`gh repo create --private`); `gh` yoksa adımlar yazılır, kurulmaz.
+  - Sürücü canlıyken (koşu sürüyor) dört düğme de ret: ağaç paylaşılır.

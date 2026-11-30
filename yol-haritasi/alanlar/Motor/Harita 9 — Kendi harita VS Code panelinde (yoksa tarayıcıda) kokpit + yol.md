@@ -123,11 +123,12 @@ kod: MOT-HRT
     - efor:: sonnet-medium
     - sorun:: S-0041
     - kanit:: commit a331a78 · test 51/51 (test_gonder_uctan_uca: geçici depo + yerel çıplak uzak depoda commit/birleştir/özel depo/push; test_harita_kosislem eklenti kurucuları; test_kosu_dugmeleri kokpit; test_push, test_depo, test_gonder) · ruff temiz, mypy 81 dosya temiz · tam takım 1157 testte 2 hata (test_bekci, test_kasa_temiz: K-0124 dosya adı) önceki-test tabanında da var
-- [ ] **35** Belge: kişi düğmesi kişinin onayıdır [id:: mot-hrt-35] ^mot-hrt-35
+- [x] **35** Belge: kişi düğmesi kişinin onayıdır [id:: mot-hrt-35] ^mot-hrt-35
   - kaynak:: [[F-0026 Kokpitte Commit et, Ana dala birleştir, Push et]]
   - sade:: Düğmenin kişi onayı sayıldığı belgelere yazılır.
   - efor:: sonnet-low
-  - [ ] **35a** Tasarım belgesi onay ve koşu bölümleri ile koşu başvurusu notu [id:: mot-hrt-35a] ^mot-hrt-35a
+  - [x] **35a** Tasarım belgesi onay ve koşu bölümleri ile koşu başvurusu notu [id:: mot-hrt-35a] ^mot-hrt-35a
     - kaynak:: [[F-0026 Kokpitte Commit et, Ana dala birleştir, Push et]]
     - sade:: Kokpit düğmesinin kişinin onayı sayıldığı ve sınırları belgeye yazılır.
     - efor:: sonnet-low
+    - kanit:: dosya: docs/TASARIM.md (§29 kokpit git düğmeleri: düğme kişinin onayı, sınırlar) · dosya: skills/yh/reference/kos.md (Kişi düğmesi notu, satır 84)
