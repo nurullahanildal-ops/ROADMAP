@@ -89,7 +89,7 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("--onay", action="store_true")
     k.add_argument("--yeniden", action="store_true", help="taban varken yeniden al (kişi isteyince / kilometre taşında)")
     k = alt.add_parser("kanca", help="Claude Code kancası (stdin JSON)")
-    k.add_argument("olay", choices=("baslangic", "bitis", "yazma", "kapanis"))
+    k.add_argument("olay", choices=("baslangic", "bitis", "yazma", "kapanis", "sikistirma"))
     k = alt.add_parser("ice", help="içe aktarma: [[ice]] kaynaklarındaki eksik birimleri maddeye çevir")
     k.add_argument("--kuru", action="store_true", help="yalnız say, yazma")
     k = alt.add_parser("kapsam", help="kaynakta olup maddesi olmayan birimler (boş olmalı)")

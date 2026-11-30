@@ -20,18 +20,28 @@ efor: sonnet-medium
   - efor:: opus-high
   - oncelik:: P2
   - sade:: Bağlam doluluğu uydurulmaz; sıkıştırmadan önce iş durumu kendiliğinden kaydedilir.
-  - [ ] **4a** Pencere bilinmiyorsa yüzde uydurulmasın; pencere ayardan ya da güvenilir kaynaktan (R-05) [id:: mot-vrm-4a] ^mot-vrm-4a
+  - [?] **4a** Pencere bilinmiyorsa yüzde uydurulmasın; pencere ayardan ya da güvenilir kaynaktan (R-05) [id:: mot-vrm-4a] ^mot-vrm-4a
     - kabul:: 200 bin sessiz varsayılmaz; pencere ayarı ya da güvenilir model bilgisi yoksa yüzde 'bilinmiyor'; YENİ sohbet önerisi bilinmeyen yüzdeye dayanmaz; model bazlı değerler ayarda ve tahmin diye işaretli; testli
     - boyut:: M
     - efor:: opus-high
     - dosyalar:: motor/yolharitasi/devir.py, motor/yolharitasi/kanca.py, motor/yolharitasi/kos.py, tests/test_baglam_pencere.py
     - sade:: Sohbetin ne kadar dolu olduğu bilinmiyorsa bilinmiyor denir.
-  - [ ] **4b** PreCompact kancası: model çağırmadan mekanik ara kayıt (R-06) [id:: mot-vrm-4b] ^mot-vrm-4b
+    - soru:: Başka oturumdan kalan commit'siz değişiklikler devir.py (staged, MOT-KOS-48c), bitis.py, yarim.py, kokpit.js ve 11 sahipsiz dosyada duruyor. MOT-VRM-4a, 5c, 6a, 6b, 8a, 9b bu dosyalara dokunmadan yapılamaz; dokunursam oto-commit o değişiklikleri de alır. Ne yapılsın?
+    - secenek:: kişi bu değişikliklere bakıp commit'lesin ya da geri alsın, sonra bu maddeler sürsün
+    - secenek:: bu maddeler bekletilsin, öteki aşamalarla sürülsün
+    - oneri:: kişi bu değişikliklere bakıp commit'lesin ya da geri alsın, sonra bu maddeler sürsün
+    - oncelik:: P0
+    - sorun:: S-0045
+    - sorun:: S-0046
+    - sorun:: S-0047
+    - sorun:: S-0048
+  - [x] **4b** PreCompact kancası: model çağırmadan mekanik ara kayıt (R-06) [id:: mot-vrm-4b] ^mot-vrm-4b
     - kabul:: hooks.json PreCompact kaydı; ara.mekanik yeniden kullanılır; model / API çağrısı yok; aynı satır iki kez yazılmaz; bozuk girdide sessiz çıkış; Stop ile çakışmaz; payload alanları belgeye dayanır, uydurulmaz; testli
     - boyut:: M
     - efor:: opus-high
     - dosyalar:: hooks/hooks.json, motor/yolharitasi/kanca.py, tests/test_kanca_sikistirma.py
     - sade:: Sohbet sıkıştırılmadan hemen önce yürüyen işin durumu kendiliğinden yazılır.
+    - kanit:: test 147/147 (kanca*, eklenti*, kur*, ara, olcum, uygunluk, pencere, cli) + tests.test_kanca_sikistirma 5/5 · ruff temiz · mypy temiz · ölçüm: kanca subprocess.run / Popen çağırmıyor (testte mock ile 0 çağrı); payload yalnız session_id, transcript_path, cwd, trigger · dosya: hooks/hooks.json · dosya: motor/yolharitasi/kanca.py
   - [ ] **4c** Yazma kancası kurulumda önerilsin; kişi onayıyla (R-11) [id:: mot-vrm-4c] ^mot-vrm-4c
     - kabul:: hesap kurulumu yazma kancasını eksikse gösterir ve yalnız onayla yazar; çift kayıt oluşmaz; testli
     - boyut:: S
@@ -57,12 +67,13 @@ efor: sonnet-medium
     - efor:: opus-high
     - dosyalar:: motor/yolharitasi/sorgu_tara.py, tests/test_sorgu_tara_j.py
     - sade:: Belgede anlatılan klasör ya da dosya yoksa sorgu bunu kanıtıyla söyler.
-  - [ ] **5c** Devir kartı canlı durumla çelişmesin (R-18) [id:: mot-vrm-5c] ^mot-vrm-5c
+  - [!] **5c** Devir kartı canlı durumla çelişmesin (R-18) [id:: mot-vrm-5c] [dependsOn:: mot-vrm-4a] ^mot-vrm-5c
     - kabul:: _durum/devir.md ile canlı oran / sıradaki farklıysa okuyan yüzey canlıyı ya da 'bayat' işaretini gösterir; bilgi sahipliği değişmez; testli
     - boyut:: S
     - efor:: sonnet-medium
     - dosyalar:: motor/yolharitasi/devir.py, tests/test_devir_tazelik.py
     - sade:: Kayıtlı devir kartı eskiyse bunu söyler ya da yeniden üretilir.
+    - sorun:: S-0045
 - [ ] **6** Aşama 5 — Claude adaptör sınırı ve model kademeleri (K-0174, K-0175; R-16) [id:: mot-vrm-6] [dependsOn:: mot-vrm-1, mot-vrm-2a] ^mot-vrm-6
   - kabul:: Claude adaptörü gerçek akışı destekliyor; çekirdek adaptör sözleşmesiyle çalışıyor; görevler ve hesap geçişi çalışıyor; model ve efor ayarlanabiliyor; ikinci sağlayıcı yok
   - boyut:: L
@@ -70,9 +81,10 @@ efor: sonnet-medium
   - oncelik:: P2
   - kaynak:: [[K-0174 Denetim K1 sağlayıcı bağımsızlığı nasıl olsun]]
   - sade:: Motor Claude'a özgü ayrıntıyı tek yerden alır; model ve efor ayardan seçilir.
-  - [ ] **6a** Model ve efor kademeleri ayardan okunsun; varsayılan aynı (K-0175) [id:: mot-vrm-6a] ^mot-vrm-6a
+  - [!] **6a** Model ve efor kademeleri ayardan okunsun; varsayılan aynı (K-0175) [id:: mot-vrm-6a] [dependsOn:: mot-vrm-4a] ^mot-vrm-6a
     - kabul:: kademeler ve model görünen adları ayardan; ayar yoksa bugünkü değerler; tekrar denemede +1 kademe korunur; geçersiz ayar anlaşılır hata; testli
     - boyut:: M
     - efor:: opus-high
     - dosyalar:: motor/yolharitasi/devir.py, motor/yolharitasi/ayar.py, tests/test_efor_kademe.py
     - sade:: Hangi işte hangi modelin çalışacağı ayardan değiştirilebilir.
+    - sorun:: S-0046

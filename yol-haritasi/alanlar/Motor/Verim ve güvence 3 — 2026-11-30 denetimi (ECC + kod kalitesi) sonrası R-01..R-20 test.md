@@ -38,12 +38,13 @@ efor: sonnet-medium
   - efor:: opus-high
   - oncelik:: P2
   - sade:: Yarım proje işi bitince başlangıçla son durum kanıtla karşılaştırılır.
-  - [ ] **8a** Yarım hat bitişinde taban yeniden alınsın; önce / sonra kıyası (R-09) [id:: mot-vrm-8a] ^mot-vrm-8a
+  - [!] **8a** Yarım hat bitişinde taban yeniden alınsın; önce / sonra kıyası (R-09) [id:: mot-vrm-8a] [dependsOn:: mot-vrm-4a] ^mot-vrm-8a
     - kabul:: bitiş kartı öncesi taban yeniden (kişi onaylı) alınır; bulgular kapanan / açık / yeni diye ayrılır; test sonucu ve değişen dosyalar karşılaştırılır; gerekçesiz wont-fix reddedilir; testli
     - boyut:: M
     - efor:: opus-high
     - dosyalar:: motor/yolharitasi/bitis.py, motor/yolharitasi/taban.py, tests/test_yeniden_denetim.py
     - sade:: Başta bulunan eksiklerin gerçekten giderildiği sonda yeniden bakılarak gösterilir.
+    - sorun:: S-0047
 - [ ] **9** Aşama 8 — kalite ve bakım (R-12, R-13, R-14, R-19) [id:: mot-vrm-9] [dependsOn:: mot-vrm-1] ^mot-vrm-9
   - kabul:: yeni lint kuralları raporlanabiliyor; JS denetimi çalışıyor; olay günlüğü geriye uyumlu; CLI davranışları değişmemiş
   - boyut:: L
@@ -56,12 +57,13 @@ efor: sonnet-medium
     - efor:: sonnet-medium
     - dosyalar:: pyproject.toml
     - sade:: Fazla karmaşık işlev ve sessiz yutulan hata raporlanır; eski kod zorla değişmez.
-  - [ ] **9b** JS @ts-check ve JSDoc: kokpit.js ve extension.js (R-13, K-0176) [id:: mot-vrm-9b] ^mot-vrm-9b
+  - [!] **9b** JS @ts-check ve JSDoc: kokpit.js ve extension.js (R-13, K-0176) [id:: mot-vrm-9b] [dependsOn:: mot-vrm-4a] ^mot-vrm-9b
     - kabul:: iki dosyada // @ts-check; gerekli JSDoc tipleri; davranış, CSP ve kaçış aynı; npm bağımlılığı yok; node testleri yeşil
     - boyut:: M
     - efor:: sonnet-medium
     - dosyalar:: harita/kokpit.js, eklenti/yh-harita/extension.js
     - sade:: Panel kodunun tip hataları bağımlılık eklemeden editörde yakalanır.
+    - sorun:: S-0048
   - [ ] **9c** Olay günlüğü arşiv / özet: geriye uyumlu (R-14) [id:: mot-vrm-9c] ^mot-vrm-9c
     - kabul:: arşiv tekrar çalıştırılabilir ve güvenli; kimlik ve sıra korunur; olay.oku eski + arşiv kayıtları aynı sonucu verir; silme yok; testli
     - boyut:: M

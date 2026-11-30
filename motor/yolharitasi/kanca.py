@@ -460,6 +460,37 @@ def kapanis(girdi: dict[str, Any]) -> dict[str, Any] | None:
     return None
 
 
+TETIKLER = ("manual", "auto")
+
+
+def sikistirma(girdi: dict[str, Any]) -> dict[str, Any] | None:
+    """PreCompact (MOT-VRM-4b, R-06): sohbet sıkıştırılmadan önce yürüyen `[/]` işin ara kaydı model çağırmadan yazılır
+    (Stop'un mekanik adımıyla aynı: değişen dosyalar + kayıttaki son test satırı; aynı içerik ikinci kez yazılmaz) ve
+    `sikistirma` olayı düşer. Sıkıştırmayı hiçbir zaman engellemez; bozuk girdide sessiz çıkar. Yalnız `session_id`,
+    `transcript_path`, `cwd` ve varsa `trigger` okunur."""
+    from . import ara, kos, olay, sahiplik
+    from .harita import Harita
+
+    kok = _kok(girdi)
+    if kok is None:
+        return None
+    ayar = yukle(kok)
+    sid = str(girdi.get("session_id") or os.environ.get("CLAUDE_CODE_SESSION_ID", ""))
+    h = Harita.yukle(ayar)
+    m = sahiplik.benim(ayar, h, sid) or sahiplik.benim(ayar, h, "")
+    tetik = girdi.get("trigger") if girdi.get("trigger") in TETIKLER else None
+    olay.yaz(ayar.durum_dizini, "sikistirma", oturum=sid or None, id=m.id if m else None, tetik=tetik)
+    if m is None:
+        return None
+    yol = girdi.get("transcript_path")
+    test = ara.son_test_izden(Path(str(yol))) if yol and Path(str(yol)).is_file() else ""
+    once = len(ara.oku(ayar, m.id))
+    ara.mekanik(ayar, m.id, m.kod, kos.yazi_kaydi(ayar, m.id) or [], test)
+    if len(ara.oku(ayar, m.id)) == once:  # yazılacak yeni bir şey yoktu (aynı içerik tekrar yazılmaz)
+        return None
+    return {"systemMessage": f"yh: sıkıştırma öncesi {m.kod} ara kaydı yazıldı (model çağrısı yok)"}
+
+
 def _ikinci_istem(ayar: Any, girdi: dict[str, Any]) -> bool:
     """MOT-KOS-41b: ikinci ajan istemi koşuyu durdurmaz: `/yh-ikinci …` istemi ya da `[/]` işi olan oturumun (ikinci
     işin sahibi; sürücünün maddeleri oturumsuz başlar) istemleri. Okunamazsa False (eski davranış: dur)."""
@@ -598,6 +629,7 @@ def main(argv: list[str]) -> int:
             "duraklat_sonra": duraklat_sonra,
             "kapanis": kapanis,
             "istek": istek,
+            "sikistirma": sikistirma,
         }.get(olay_adi)
         cikti = islev(girdi) if islev else None
     except Exception:  # noqa: BLE001 — kanca oturumu asla bozmaz

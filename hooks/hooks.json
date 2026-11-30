@@ -44,6 +44,17 @@
         ]
       }
     ],
+    "PreCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "py -3 \"${CLAUDE_PLUGIN_ROOT}/hooks/yh_kanca.py\" sikistirma || python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/yh_kanca.py\" sikistirma",
+            "timeout": 20
+          }
+        ]
+      }
+    ],
     "PreToolUse": [
       {
         "matcher": "*",
