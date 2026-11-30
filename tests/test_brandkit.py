@@ -4,6 +4,7 @@ import contextlib
 import io
 import json
 import unittest
+from unittest import mock
 
 from tests.ornek import KasaTesti
 from yolharitasi import brandkit, hat, islem
@@ -49,6 +50,46 @@ class RenkTesti(unittest.TestCase):
         self.assertEqual(parlak, sorted(parlak, reverse=True), "hex de sırayla koyulaşır")
 
 
+class KontrastTesti(unittest.TestCase):
+    def test_wcag_bilinen_oranlar(self) -> None:
+        self.assertAlmostEqual(brandkit.kontrast("#000000", "#ffffff"), 21.0, places=6)
+        self.assertAlmostEqual(brandkit.kontrast("#fff", "#fff"), 1.0, places=6)
+        self.assertEqual(brandkit.kontrast("#2563eb", "#ffffff"), brandkit.kontrast("#ffffff", "#2563eb"), "sıra önemsiz")
+        # sınır: #767676 beyazda 4.54 geçer, #777777 4.48 kalır (yuvarlanmaz)
+        self.assertGreaterEqual(brandkit.kontrast("#767676", "#ffffff"), 4.5)
+        self.assertLess(brandkit.kontrast("#777777", "#ffffff"), 4.5)
+        for a, b in (("#2563eb", "#f8fafc"), ("#10b981", "#111827"), ("#f59e0b", "#000")):
+            self.assertAlmostEqual(brandkit.kontrast(a, b), _karsitlik(a, b), places=9, msg="bağımsız hesapla aynı")
+
+    def test_her_ton_kapidan_gecer(self) -> None:
+        # 36 ton × 2 doygunluk, roller anadan türer ya da hepsi verilir: merdiven adımları her tonda okunur kalır
+        import colorsys
+
+        for h in range(0, 360, 10):
+            for s in (0.5, 1.0):
+                hx = brandkit.hex_yaz(colorsys.hls_to_rgb(h / 360, 0.5, s))
+                ters = brandkit.hex_yaz(colorsys.hls_to_rgb(((h + 150) % 360) / 360, 0.5, s))
+                for renkler in ({"ana": hx}, dict.fromkeys(brandkit.ROLLER, hx) | {"vurgu": ters}):
+                    olcum = brandkit.kontrast_kapisi(brandkit.tokens(brandkit.Yon("x", renkler=renkler), "t"))
+                    self.assertEqual(len(olcum), 2 * len(brandkit.CIFTLER))
+                    self.assertTrue(all(c.gecti for c in olcum), hx)
+
+    def test_esik_alti_reddedilir(self) -> None:
+        tk = brandkit.tokens(brandkit.Yon("x", renkler={"ana": "#2563eb"}), "t")
+        tk["tema"]["acik"]["ana-ustu"]["$value"] = "{renk.ana.400}"  # ana 600 üstünde ana 400: okunmaz
+        olcum = brandkit.kontrast_denetle(tk)
+        kalan = [c for c in olcum if not c.gecti]
+        self.assertEqual([(c.kip, c.on, c.arka) for c in kalan], [("acik", "ana-ustu", "ana")])
+        self.assertLess(kalan[0].oran, 4.5)
+        with self.assertRaisesRegex(YhHata, r"acik ana-ustu / ana \d\.\d\d \(≥ 4\.5; #[0-9a-f]{6} / #[0-9a-f]{6}\)"):
+            brandkit.kontrast_kapisi(tk)
+        tk["tema"]["koyu"]["odak"]["$value"] = "{renk.yok.500}"
+        with self.assertRaisesRegex(YhHata, "tema rolü çözülemedi: koyu.odak"):
+            brandkit.kontrast_denetle(tk)
+        # odak halkası metin dışı öğe: eşik 3
+        self.assertEqual({e for o, _, e in brandkit.CIFTLER if o == "odak"}, {3.0})
+
+
 class BrandkitTesti(KasaTesti):
     def test_yon_kararindan_uc_dosya(self) -> None:
         from yolharitasi import bilgi
@@ -74,6 +115,7 @@ class BrandkitTesti(KasaTesti):
         self.assertEqual(kodu, 0, cikti.getvalue())
         self.assertIn("brandkit yazıldı: tasarim-dili/", cikti.getvalue())
         self.assertIn("anadan türedi: ikincil, yuzey, metin", cikti.getvalue())
+        self.assertIn(f"kontrast: {2 * len(brandkit.CIFTLER)} çift geçti (iki tema)", cikti.getvalue())
         d = self.kok / "tasarim-dili"
         for ad in ("tokens.json", "theme.css", "BRAND.md"):
             self.assertNotIn(b"\r", (d / ad).read_bytes(), f"{ad} LF")
@@ -93,7 +135,7 @@ class BrandkitTesti(KasaTesti):
         self.assertEqual(tk["kose"]["md"]["$value"], {"value": 12, "unit": "px"})
         self.assertEqual(tk["bosluk"]["4"]["$value"], {"value": 16, "unit": "px"})
 
-        # tema çiftleri okunur (asıl kapı ayrı işte; burada üretimin seçtiği adımlar sınanır)
+        # tema çiftleri okunur (kapıdan bağımsız hesapla çapraz denetim)
         def hx(kip: str, rol: str) -> str:
             r, ac, ko = brandkit.TEMA[rol]
             return str(tk["renk"][r][str(ac if kip == "acik" else ko)]["$value"]["hex"])
@@ -120,6 +162,7 @@ class BrandkitTesti(KasaTesti):
             "# Marka: Sakin",
             "## Yön ve ton",
             "## Renkler",
+            "## Kontrast",
             "## Yazı",
             "## Logo kullanımı",
             "## Yapılır",
@@ -129,6 +172,8 @@ class BrandkitTesti(KasaTesti):
         self.assertIn("yumuşak, güven veren", md)
         self.assertIn("| vurgu | #f59e0b |", md)
         self.assertIn("| yuzey | türedi |", md)
+        self.assertRegex(md, r"\| `--metin` / `--zemin` \| \d+\.\d\d \| \d+\.\d\d \| 4\.5 \|")
+        self.assertIn("| `--odak` / `--zemin` |", md)
 
         self.assertTrue(hat.brandkit_bul(self.ayar), "üretimden sonra brandkit izi görünür")
         # yh'nin ürettiği yenilenir; elle yazılmış dosyaya dokunulmaz
@@ -138,6 +183,21 @@ class BrandkitTesti(KasaTesti):
         with self.assertRaisesRegex(YhHata, "elle yazılmış dosya var, üstüne yazılmaz: BRAND.md"):
             brandkit.uret(self.ayar, "Sakin — yumuşak", {"ana": "#10b981"})
         self.assertEqual((d / "BRAND.md").read_text(encoding="utf-8"), "# kendi notum\n")
+
+    def test_kontrast_kapisi_yazdirmaz(self) -> None:
+        # metin-soluk açık temada 400'e kaydırılırsa (L 0.71) zemin ve yüzey üstünde 4.5 altına düşer: kapı durdurur
+        bozuk = dict(brandkit.TEMA, **{"metin-soluk": ("metin", 400, 300)})
+        beklenen = r"okunması zor renk çifti, tasarım dili yazılmadı: acik metin-soluk / zemin \d"
+        with mock.patch.object(brandkit, "TEMA", bozuk), self.assertRaisesRegex(YhHata, beklenen):
+            brandkit.uret(self.ayar, "A — x", {"ana": "#2563eb"})
+        self.assertFalse((self.kok / "tasarim-dili").exists(), "kapı geçmezse hiçbir dosya yazılmaz")
+        # ayrıca var olan yh dosyası da bozuk temayla yenilenmez
+        brandkit.uret(self.ayar, "A — x", {"ana": "#2563eb"}, tarih="2026-12-01")
+        css = self.kok / "tasarim-dili" / "theme.css"
+        once = css.read_bytes()
+        with mock.patch.object(brandkit, "TEMA", bozuk), self.assertRaises(YhHata):
+            brandkit.uret(self.ayar, "A — x", {"ana": "#2563eb"}, tarih="2026-12-02")
+        self.assertEqual(css.read_bytes(), once)
 
     def test_girdi_reddi(self) -> None:
         with self.assertRaisesRegex(YhHata, "ana renk gerekli"):

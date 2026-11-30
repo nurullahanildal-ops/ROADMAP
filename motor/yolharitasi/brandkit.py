@@ -2,7 +2,10 @@
 boşluk, köşe), `theme.css` (açık / koyu değişkenler), `BRAND.md` (ton, logo kullanımı, yapılır / yapılmaz). Yalnız stdlib.
 
 Renk: taban hex → OKLab → OKLCH (Björn Ottosson matrisleri). Merdiven tonu (H) sabit tutar, açıklığı (L) sabit hedeflere
-dizer, doygunluğu (C) uçlarda kısar ve sRGB gamına sığana dek ikiye bölerek indirir. Kontrast kapısı ayrı iş (MOT-BAS-43c).
+dizer, doygunluğu (C) uçlarda kısar ve sRGB gamına sığana dek ikiye bölerek indirir.
+
+Kontrast kapısı (MOT-BAS-43c): temanın her metin / zemin çifti iki kipte WCAG 2.x oranıyla ölçülür (göreli parlaklık,
+yuvarlamasız); metin en az 4.5 (1.4.3), odak halkası en az 3 (1.4.11). Tek çift altındaysa hiçbir dosya yazılmaz.
 """
 
 from __future__ import annotations
@@ -41,6 +44,21 @@ TEMA: dict[str, tuple[str, int, int]] = {
     "vurgu": ("vurgu", 700, 300),
     "odak": ("vurgu", 500, 400),
 }
+
+KONTRAST_METIN = 4.5  # WCAG 2.x 1.4.3 (AA, normal metin)
+KONTRAST_OGE = 3.0  # WCAG 2.x 1.4.11 (metin dışı arayüz öğesi: odak halkası)
+# (ön, arka, eşik): ön tema rolü arka tema rolünün üstünde okunur
+CIFTLER: tuple[tuple[str, str, float], ...] = (
+    ("metin", "zemin", KONTRAST_METIN),
+    ("metin", "yuzey", KONTRAST_METIN),
+    ("metin-soluk", "zemin", KONTRAST_METIN),
+    ("metin-soluk", "yuzey", KONTRAST_METIN),
+    ("ana-ustu", "ana", KONTRAST_METIN),
+    ("ikincil-ustu", "ikincil", KONTRAST_METIN),
+    ("vurgu", "zemin", KONTRAST_METIN),
+    ("vurgu", "yuzey", KONTRAST_METIN),
+    ("odak", "zemin", KONTRAST_OGE),
+)
 
 YAZI_ORANI = 1.25
 YAZI_BOYUT = ("xs", "sm", "md", "lg", "xl", "2xl", "3xl", "4xl")  # md = 1rem; altı -2, -1; üstü +1 … +5
@@ -151,6 +169,70 @@ def merdiven(L: float, C: float, H: float) -> list[Basamak]:
         ca = math.floor(gama_sigdir(la, C * DOYGUNLUK[adim], ha) * 1e4) / 1e4  # aşağı yuvarla: yazılan değer de gamda
         cikti.append(Basamak(adim, la, ca, ha, hex_yaz(oklch_srgb(la, ca, ha))))
     return cikti
+
+
+# --- kontrast kapısı --------------------------------------------------------------------------------------------------
+
+
+def parlaklik(hx: str) -> float:
+    """WCAG 2.x göreli parlaklık (sRGB doğrusal, Rec. 709 katsayıları)."""
+    r, g, b = (_dogrusal(c) for c in hex_oku(hx))
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+
+def kontrast(a: str, b: str) -> float:
+    """İki hex arasında WCAG kontrast oranı (1–21); sıra önemsiz, yuvarlanmaz."""
+    x, y = sorted((parlaklik(a), parlaklik(b)), reverse=True)
+    return (x + 0.05) / (y + 0.05)
+
+
+@dataclass(frozen=True)
+class Cift:
+    kip: str
+    on: str
+    arka: str
+    on_hex: str
+    arka_hex: str
+    oran: float
+    esik: float
+
+    @property
+    def gecti(self) -> bool:
+        return self.oran >= self.esik
+
+    def metin(self) -> str:
+        return f"{self.kip} {self.on} / {self.arka} {self.oran:.2f} (≥ {self.esik:g}; {self.on_hex} / {self.arka_hex})"
+
+
+def _tema_hex(tk: dict[str, Any], kip: str, ad: str) -> str:
+    try:
+        _, rol, adim = tk["tema"][kip][ad]["$value"].strip("{}").split(".")
+        return str(tk["renk"][rol][adim]["$value"]["hex"])
+    except (KeyError, ValueError):
+        raise YhHata(f"tema rolü çözülemedi: {kip}.{ad}") from None
+
+
+def kontrast_denetle(tk: dict[str, Any]) -> list[Cift]:
+    """Temanın her iki kipinde CIFTLER'i ölçer (theme.css'in yazdığı hex üzerinden)."""
+    cikti = []
+    for kip in ("acik", "koyu"):
+        for on, arka, esik in CIFTLER:
+            oh, ah = _tema_hex(tk, kip, on), _tema_hex(tk, kip, arka)
+            cikti.append(Cift(kip, on, arka, oh, ah, kontrast(oh, ah), esik))
+    return cikti
+
+
+def kontrast_kapisi(tk: dict[str, Any]) -> list[Cift]:
+    """Bütün çiftler geçerse ölçümü döndürür; tek çift eşik altındaysa YhHata (tasarım dili yazılmaz)."""
+    olcum = kontrast_denetle(tk)
+    kalan = [c for c in olcum if not c.gecti]
+    if kalan:
+        raise YhHata(
+            "okunması zor renk çifti, tasarım dili yazılmadı: "
+            + "; ".join(c.metin() for c in kalan)
+            + " · başka taban renk ver (--renk rol=#hex)"
+        )
+    return olcum
 
 
 # --- yön girdisi ------------------------------------------------------------------------------------------------------
@@ -389,6 +471,20 @@ def brand_md(tk: dict[str, Any]) -> str:
         satirlar.append(
             f"| {rol} | {grup['$description'].removeprefix('taban ')} | `oklch({L} {C} {H})` {b['hex']} | {acik} | {koyu} |"
         )
+    satirlar += [
+        "",
+        "## Kontrast",
+        "",
+        f"WCAG 2.x oranı; metin en az {KONTRAST_METIN:g}:1, odak halkası en az {KONTRAST_OGE:g}:1. Altında kalan çift olsaydı",
+        "bu dosyalar yazılmazdı.",
+        "",
+        "| ön / arka | açık | koyu | eşik |",
+        "|---|---|---|---|",
+    ]
+    olcum = {(c.kip, c.on, c.arka): c for c in kontrast_denetle(tk)}
+    for on, arka, esik in CIFTLER:
+        ac, ko = olcum[("acik", on, arka)], olcum[("koyu", on, arka)]
+        satirlar.append(f"| `--{on}` / `--{arka}` | {ac.oran:.2f} | {ko.oran:.2f} | {esik:g} |")
     aile = tk["yazi"]["aile"]
     satirlar += [
         "",
@@ -489,6 +585,7 @@ def uret(
     if dizin == ayar.harita.resolve() or dizin.is_relative_to(ayar.harita.resolve()):
         raise YhHata("hedef harita klasörünün içinde olamaz")
     tk = tokens(yon, tarih or date.today().isoformat())
+    olcum = kontrast_kapisi(tk)  # geçmezse burada durur: hiçbir dosya yazılmaz
     dosyalar = {
         "tokens.json": json.dumps(tk, ensure_ascii=False, indent=2) + "\n",
         "theme.css": theme_css(tk),
@@ -505,11 +602,13 @@ def uret(
     olay.yaz(ayar.durum_dizini, "brandkit", yon=yon.ad, yol=str(dizin.relative_to(ayar.kok.resolve())))
     goreli = dizin.relative_to(ayar.kok.resolve()).as_posix()
     turedi = [r for r in ROLLER if r not in yon.renkler]
+    en_dusuk = min((c for c in olcum if c.esik == KONTRAST_METIN), key=lambda c: c.oran)
     return "\n".join(
         [
             f"brandkit yazıldı: {goreli}/ (tokens.json, theme.css, BRAND.md) · yön {yon.ad}",
             f"  renk: {len(ROLLER)} rol × {len(ADIMLAR)} basamak OKLCH"
             + (f" · anadan türedi: {', '.join(turedi)}" if turedi else ""),
-            "  sıradaki: kontrast denetimi (metin / zemin ≥ 4.5), sonra [tasarim] brandkit ayarı",
+            f"  kontrast: {len(olcum)} çift geçti (iki tema) · en düşük metin çifti {en_dusuk.metin()}",
+            "  sıradaki: [tasarim] brandkit ayarı",
         ]
     )

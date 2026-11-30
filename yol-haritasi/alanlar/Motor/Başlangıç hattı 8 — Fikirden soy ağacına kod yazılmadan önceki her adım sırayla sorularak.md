@@ -49,10 +49,11 @@ efor: opus-high
     - sade:: Seçilen yön renk, yazı ve tema dosyalarına ve marka notuna yazılır.
     - efor:: opus-high
     - kanit:: test 4/4 tests/test_brandkit.py (bilinen OKLCH değeri #ff0000 = 0.628 0.2577 29.23, merdiven gamda, yön kararından üç dosya, elle yazılmışa dokunmaz, girdi reddi) · test_hat 35/35 · tüm test 1454: 1450 geçti, 4 önceki/ilgisiz hata (K-0124 dosya adı ×2 bekci+kasa_temiz, webview ×2) · ruff temiz · mypy temiz · dosya: motor/yolharitasi/brandkit.py, motor/yolharitasi/cli.py (hat kararlar brandkit), tests/test_brandkit.py, docs/TASARIM.md, skills/yh/reference/hat.md
-  - [ ] **43c** WCAG kontrast kapısı: metin ve arka plan çifti en az 4.5 [id:: mot-bas-43c] ^mot-bas-43c
+  - [x] **43c** WCAG kontrast kapısı: metin ve arka plan çifti en az 4.5 [id:: mot-bas-43c] ^mot-bas-43c
     - kaynak:: [[F-0032 Brandkit oluşturucu token, tema, kontrast]]
     - sade:: Okunması zor renk çifti varsa tasarım dili yazılmaz.
     - efor:: opus-high
+    - kanit:: test 8/8 tests.test_brandkit (kapı: 36 ton × 2 doygunluk × 2 rol seti geçer; bozuk tema reddedilir, dosya yazılmaz) · dosya: motor/yolharitasi/brandkit.py (parlaklik, kontrast, kontrast_kapisi; uret yazmadan önce kapı) · dosya: docs/TASARIM.md · ruff temiz, mypy 107 dosya temiz · tam süit 1458 test, 4 ilgisiz hata (test_ad_yok HEAD'de de var; webview başka işin harita.py değişikliği)
   - [ ] **43d** Kurulu brandkit ya da ui-ux-pro-max skill'e devir + yh doğrulaması [id:: mot-bas-43d] [dependsOn:: ekl-kur-6] ^mot-bas-43d
     - kaynak:: [[F-0032 Brandkit oluşturucu token, tema, kontrast]]
     - sade:: Kurulu tasarım aracı varsa üretimi o yapar, sonucu yh denetler.
