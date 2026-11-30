@@ -3,14 +3,15 @@
 Kod üretir; asıl kaynak alan notları. Kişinin notu bloğun dışına.
 
 <!-- yh:roadmap -->
-**%97 bitti** (528 / 542) · v0.1 %93 · bitiş ~1 gün
+**%97 bitti** (529 / 542) · v0.1 %93 · bitiş ~1 gün
 
 **Kilometre taşları:** v0.1 Özel yetenek reposu %93 · v1.0 Açık sürüm %75
 
-▶ **Şimdi:** [[Başlangıç hattı 10 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-68|MOT-BAS-68 Sorgu paketi yük taşıyan seçim olarak yh'nin kendi hat maddelerini veriyor, projenin kararlarını değil]] · Motor › Başlangıç hattı (10. parça) › 68
-**Sıradaki:** 2. [[Başlangıç hattı 10 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-69|MOT-BAS-69]] · 3. [[Başlangıç hattı 10 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-70|MOT-BAS-70]] · 4. [[Verim ve güvence 3 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-6b|MOT-VRM-6b]]
+▶ **Şimdi:** [[Başlangıç hattı 10 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-70|MOT-BAS-70 Ajan sorgu bulgusu motor bulgusuyla aynıysa onay turunda iki ayrı konu oluyor]] · Motor › Başlangıç hattı (10. parça) › 70
+**Sıradaki:** 2. [[Verim ve güvence 3 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-6b|MOT-VRM-6b]] · 3. [[Verim ve güvence 3 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-8a|MOT-VRM-8a]] · 4. [[Verim ve güvence 3 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-9b|MOT-VRM-9b]]
+**Bekleyen sorular (1):** [[Başlangıç hattı 10 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-68|MOT-BAS-68]]
 **Açık sorunlar (3):** [[S-0042 yh kos teşhis (dış) git-town bu makinede hâlâ kuru|S-0042]] · [[S-0043 yh kos teşhis (dış) git-town hâlâ kurulu değil (gi|S-0043]] · [[S-0044 yh kos teşhis (dış) Bu madde ancak git-town kurulu|S-0044]]
-**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (537 bitti kaydı, 14 gün)
+**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (538 bitti kaydı, 14 gün)
 
 ```mermaid
 flowchart TD
@@ -77,9 +78,9 @@ flowchart TD
   - ~~[[Başlangıç hattı 10 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-65|65 Sorgu düzeltmesi: MOT-BAS-2i 'gerçek ikinci projede baştan sona dener' diyor, kanıt sahte STATE ku]]~~
   - ~~[[Başlangıç hattı 10 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-66|66 Yarım hat: ad ortasında STATE / günlük / devam geçen defterler tanınmıyor]]~~
   - ~~[[Başlangıç hattı 10 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-67|67 yh yarim --hepsi kurulmamış projede tek satır hatayla duruyor]]~~
-  - ▶ **[[Başlangıç hattı 10 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-68|68 Sorgu paketi yük taşıyan seçim olarak yh'nin kendi hat maddelerini veriyor, projenin kararlarını değil]]** · sıra 1
-  - ★ [[Başlangıç hattı 10 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-69|69 Onay turu: durma satırı 13 konu, soru 12 konu diyor]] · sıra 2
-  - ★ [[Başlangıç hattı 10 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-70|70 Ajan sorgu bulgusu motor bulgusuyla aynıysa onay turunda iki ayrı konu oluyor]] · sıra 3
+  - ❓ [[Başlangıç hattı 10 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-68|68 Sorgu paketi yük taşıyan seçim olarak yh'nin kendi hat maddelerini veriyor, projenin kararlarını değil]]
+  - ~~[[Başlangıç hattı 10 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-69|69 Onay turu: durma satırı 13 konu, soru 12 konu diyor]]~~
+  - ▶ **[[Başlangıç hattı 10 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-70|70 Ajan sorgu bulgusu motor bulgusuyla aynıysa onay turunda iki ayrı konu oluyor]]** · sıra 1
 - ~~[[Beyin ve devir — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı|Beyin ve devir]]~~
 - ~~[[Beyin ve devir 2 — Sorgulama beyni, devir kartı ve dosya yeri düzeni|Beyin ve devir (2. parça)]]~~
 - ~~[[Bilgi katmanı ve görünüm — projeyi baştan sona görmek|Bilgi katmanı ve görünüm]]~~
@@ -111,23 +112,23 @@ flowchart TD
 - ~~[[Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test|Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı]]~~
 - -- **[[Verim ve güvence 2 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test|Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı (2. parça)]]**
   - ~~[[Verim ve güvence 2 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-4|4 Aşama 3 — bağlam penceresi ve mekanik oturum kaydı (R-05, R-06, R-11)]]~~
-  - -- [[Verim ve güvence 2 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-5|5 Aşama 4 — belge ve kod tutarlılığı (K-0177, K-0180; R-07, R-18)]] · sıra 8
+  - -- [[Verim ve güvence 2 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-5|5 Aşama 4 — belge ve kod tutarlılığı (K-0177, K-0180; R-07, R-18)]] · sıra 6
     - ~~[[Verim ve güvence 2 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-5a|5a TASARIM.md üst durum satırı ve §3 ağacı gerçeğe uysun (K-0180)]]~~
     - ~~[[Verim ve güvence 2 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-5b|5b Sorgula J geçişi: TASARIM §3 ağacı ve durum satırı ↔ gerçek dizin (R-07)]]~~
     - ~~[[Verim ve güvence 2 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-5c|5c Devir kartı canlı durumla çelişmesin (R-18)]]~~
     - ~~[[Verim ve güvence 4 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-5d|5d J geçişini sorgula tara'ya bağla (GECISLER, test_sorgu_tara A–J, sorgu_uygula ONERI, reference/sorgula.md)]]~~
-    - ★ [[Verim ve güvence 4 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-5e|5e Pano devir kartı bayat işaretini devir.tazelik'ten alsın]] · sıra 8
-  - -- [[Verim ve güvence 2 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-6|6 Aşama 5 — Claude adaptör sınırı ve model kademeleri (K-0174, K-0175; R-16)]] · sıra 4
+    - ★ [[Verim ve güvence 4 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-5e|5e Pano devir kartı bayat işaretini devir.tazelik'ten alsın]] · sıra 6
+  - -- [[Verim ve güvence 2 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-6|6 Aşama 5 — Claude adaptör sınırı ve model kademeleri (K-0174, K-0175; R-16)]] · sıra 2
     - ~~[[Verim ve güvence 2 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-6a|6a Model ve efor kademeleri ayardan okunsun; varsayılan aynı (K-0175)]]~~
-    - ★ [[Verim ve güvence 3 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-6b|6b İnce Claude Code adaptörü: oturum başlat, kullanım ayıkla, kayıt yeri, kanca girdisi (R-16)]] · sıra 4
-    - ★ [[Verim ve güvence 4 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-6c|6c Koşucu tekrar kademesi ve madde efor denetimi ayardaki kademeleri kullansın; TASARIM §9 ayar anahtarları yazılsın (K-0175)]] · sıra 7
+    - ★ [[Verim ve güvence 3 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-6b|6b İnce Claude Code adaptörü: oturum başlat, kullanım ayıkla, kayıt yeri, kanca girdisi (R-16)]] · sıra 2
+    - ★ [[Verim ve güvence 4 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-6c|6c Koşucu tekrar kademesi ve madde efor denetimi ayardaki kademeleri kullansın; TASARIM §9 ayar anahtarları yazılsın (K-0175)]] · sıra 5
 - -- **[[Verim ve güvence 3 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test|Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı (3. parça)]]**
   - ~~[[Verim ve güvence 3 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-7|7 Aşama 6 — ders hafızası ve proje kimliği (K-0178; R-15, R-20)]]~~
-  - ★ [[Verim ve güvence 3 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-8|8 Aşama 7 — yarım hattında yeniden denetim (R-09)]] · sıra 5
-    - ★ [[Verim ve güvence 3 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-8a|8a Yarım hat bitişinde taban yeniden alınsın; önce / sonra kıyası (R-09)]] · sıra 5
-  - -- [[Verim ve güvence 3 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-9|9 Aşama 8 — kalite ve bakım (R-12, R-13, R-14, R-19)]] · sıra 6
+  - ★ [[Verim ve güvence 3 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-8|8 Aşama 7 — yarım hattında yeniden denetim (R-09)]] · sıra 3
+    - ★ [[Verim ve güvence 3 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-8a|8a Yarım hat bitişinde taban yeniden alınsın; önce / sonra kıyası (R-09)]] · sıra 3
+  - -- [[Verim ve güvence 3 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-9|9 Aşama 8 — kalite ve bakım (R-12, R-13, R-14, R-19)]] · sıra 4
     - ~~[[Verim ve güvence 3 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-9a|9a Ruff C901, BLE, RUF100 önce rapor kipinde (R-12)]]~~
-    - ★ [[Verim ve güvence 3 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-9b|9b JS @ts-check ve JSDoc: kokpit.js ve extension.js (R-13, K-0176)]] · sıra 6
+    - ★ [[Verim ve güvence 3 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-9b|9b JS @ts-check ve JSDoc: kokpit.js ve extension.js (R-13, K-0176)]] · sıra 4
     - ~~[[Verim ve güvence 3 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-9c|9c Olay günlüğü arşiv / özet: geriye uyumlu (R-14)]]~~
     - ~~[[Verim ve güvence 3 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-9d|9d CLI dağıtıcısı: komut → işlev eşlemesi, davranış değişmeden küçük bölme (R-19)]]~~
   - ~~[[Verim ve güvence 3 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-11|11 kos.md bağlam penceresi satırı ve proje ayarına [kos.pencere_tahmin] örneği (R-05 sonrası)]]~~
@@ -143,7 +144,7 @@ flowchart TD
 ### Yayın (son evre)
 
 - -- **[[Herkese açık sürüm — başka biri yh'yi kurup kendi projesinde yol bulabilsin|Herkese açık sürüm]]**
-  - -- [[Herkese açık sürüm — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-1|1 Y9 Herkese açık sürüm (README TR / EN, lisans) + ikinci projede "projeme kur" ile]] · sıra 10
+  - -- [[Herkese açık sürüm — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-1|1 Y9 Herkese açık sürüm (README TR / EN, lisans) + ikinci projede "projeme kur" ile]] · sıra 8
     - ~~[[Herkese açık sürüm — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-1a|1a Ayrı GitHub reposu: claude-vscode kullanıcı düzeyi genel kurulum (proje bağımsız); önce özel, ikinci projede deneme, sonra açık (K-0007)]]~~
     - ~~[[Herkese açık sürüm — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-1b|1b Yayın paketi ayrı repo: yalnız otomasyonlar (motor, skills, commands, hooks, sablonlar, tests, README); yol-haritasi/ kasası, pilot dalı ve ikinci projeye ait her şey dışarıda]]~~ (iptal)
     - ~~[[Herkese açık sürüm — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-1c|1c ikinci proje adaptörünü motordan çıkar: dosya.py ikinci proje adaptörü ve saglik.py PROJE_TASINACAK yerel bağlayıcıya (yayına girmez); motor genel kalır]]~~ (iptal)
@@ -156,14 +157,14 @@ flowchart TD
     - ~~[[Herkese açık sürüm — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-1j|1j Dil: İngilizce motor çıktısı v1'de var mı yoksa kapsam dışı mı]]~~
     - ~~[[Herkese açık sürüm — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-1k|1k CHANGELOG ve sürüm düzeni (0.1.0 → etiketler)]]~~
     - ~~[[Herkese açık sürüm — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-1l|1l Kilometre taşları: v0.1 özel yetenek reposu (ikinci projede deneme), v1.0 açık sürüm; maddeler bağlanır, Bitiş tahmini taşlara göre]]~~
-    - ★ [[Herkese açık sürüm — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-1m|1m Tarayıcıyla paylaşım: harita bitince Claude, Claude in Chrome ile GitHub'da yetenek reposunu açar; About, topics, README docs/YAYIN-METNI.md'den; şimdilik bekler (kişi izni 2026-11-26, başlarken son kez söylenir)]] · sıra 10
+    - ★ [[Herkese açık sürüm — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-1m|1m Tarayıcıyla paylaşım: harita bitince Claude, Claude in Chrome ile GitHub'da yetenek reposunu açar; About, topics, README docs/YAYIN-METNI.md'den; şimdilik bekler (kişi izni 2026-11-26, başlarken son kez söylenir)]] · sıra 8
     - ~~[[Herkese açık sürüm 4 — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-1n|1n Repo açılınca plugin.json repository / homepage / author, marketplace owner ve README <repo-url> doldurulur; görünen ad için gizlilik istisnası]]~~
   - ~~[[Herkese açık sürüm — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-9|9 Çözüm: test_kur 3 testi alt ajan kabuğunda stdout None ile kırılıyor (PowerShell'de 6/6)]]~~
 - ~~[[Herkese açık sürüm 2 — başka biri yh'yi kurup kendi projesinde yol bulabilsin|Herkese açık sürüm (2. parça)]]~~
 - ~~[[Herkese açık sürüm 3 — başka biri yh'yi kurup kendi projesinde yol bulabilsin|Herkese açık sürüm (3. parça)]]~~
 - ~~[[Herkese açık sürüm 4 — başka biri yh'yi kurup kendi projesinde yol bulabilsin|Herkese açık sürüm (4. parça)]]~~
 - **[[Herkese açık sürüm 5 — başka biri yh'yi kurup kendi projesinde yol bulabilsin|Herkese açık sürüm (5. parça)]]**
-  - ★ [[Herkese açık sürüm 5 — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-12|12 Gerçek ikinci projede yarım hat baştan sona denenir]] · sıra 9
+  - ★ [[Herkese açık sürüm 5 — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-12|12 Gerçek ikinci projede yarım hat baştan sona denenir]] · sıra 7
   - ★ [[Herkese açık sürüm 5 — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-13|13 Token tasarrufu ikinci projede gerçek sayımla ölçülür]] · sıra —
   - ~~[[Herkese açık sürüm 5 — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-14|14 Bekçi öteki projenin adını depo dışındaki listeden arasın]]~~ (iptal)
 

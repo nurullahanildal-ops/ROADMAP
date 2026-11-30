@@ -175,9 +175,13 @@ class OnayTuruTesti(KasaTesti):
         kayit = [k for _, k in onaytur.bekleyenler(self.ayar)]
         amac = [k for k in kayit if k["suz_konu"] == "amac"]
         self.assertEqual(len(amac), 2)
+        beklenen = onaytur.konu_sayisi(onaytur.bekleyenler(self.ayar))
+        self.assertLess(beklenen, len(onaytur.bekleyenler(self.ayar)), "birleşen konu var")
+        self.assertEqual(self.tur().deger("bekleyen"), str(beklenen), "durma satırı: birleşen konu tek sayılır")
         self.yh("yarim", "tur")
         soru = str(self.tur().deger("soru"))
         self.assertEqual(soru.count(": Projenin amacı"), 1, soru)
+        self.assertIn(f"Tek onay turu: {self.tur().deger('bekleyen')} konu.", soru, "durma satırı ile soru aynı sayı")
         self.assertIn(f"Tek onay turu: {len(kayit) - 1} konu", soru)
         self.yh("cevap", self.tur().kod, "hepsi; 1: Ajan yönetim paneli")
         from yolharitasi.bilgi import kararlar

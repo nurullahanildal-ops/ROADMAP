@@ -212,7 +212,7 @@ def isaretle(ayar: Ayar, kurulum: str) -> int:
         if m is not None and m.yaprak and not m.deger("kisi") and h.etkin(m) not in BITMIS:
             islem._alan(ayar, m.id, "kisi", ISARET)
     tm = _tur_kur(ayar, kid)
-    n = sum(1 for _, k in bekleyenler(ayar) if k.get("dugum") == kid)
+    n = konu_sayisi([(a, k) for a, k in bekleyenler(ayar) if k.get("dugum") == kid])
     if Harita.yukle(ayar).madde(tm.id).kutu not in BITMIS:
         islem._alan(ayar, tm.id, "bekleyen", str(n))
     return n
@@ -224,6 +224,11 @@ def numarala(sira: list[tuple[str, dict[str, Any]]]) -> list[int]:
     for a, k in sira:
         gruplar.setdefault(str(k.get("suz_konu") or "") or a, len(gruplar) + 1)
     return [gruplar[str(k.get("suz_konu") or "") or a] for a, k in sira]
+
+
+def konu_sayisi(sira: list[tuple[str, dict[str, Any]]]) -> int:
+    """Kişinin göreceği konu sayısı: aynı süzgeç konusu tek sayılır (durma satırı ile soru metni aynı sayıyı verir)."""
+    return max(numarala(sira), default=0)
 
 
 def _metin(sira: list[tuple[str, dict[str, Any]]]) -> str:
@@ -384,7 +389,7 @@ def yeniden_sor(ayar: Ayar, konu: str, dugum: str, sor_: Callable[[], Any]) -> i
         izlenen = _YENIDEN.get()
         if izlenen is not None:  # tur cevabı uygulanırken: aynı anahtar (aynı soru metni) bellekteki kopyayla ezilmesin
             izlenen.extend(t.ertelenen)
-    return len(t.ertelenen)
+    return konu_sayisi([(a, k) for a, k in _kayitlar(ayar).items() if a in t.ertelenen])
 
 
 _YENIDEN: ContextVar[list[str] | None] = ContextVar("onaytur_yeniden", default=None)
