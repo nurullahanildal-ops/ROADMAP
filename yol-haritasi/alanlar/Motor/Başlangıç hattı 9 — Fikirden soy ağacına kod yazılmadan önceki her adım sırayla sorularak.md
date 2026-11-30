@@ -57,9 +57,10 @@ efor: opus-high
   - efor:: sonnet-medium
   - bulundu:: mot-bas-46
   - kanit:: kişi: K-0164 · dosya: yol-haritasi/kararlar/K-0102 (Durum: çözüldü MOT-BAS-46 + deneme izi); iki KRİTİK bulgu cevaplı (sorgu.json), sorgula tara 0 bulgu; cevaplı bulgu yeniden taramada sorulmaz (MOT-SRG-5)
-- [ ] **56** Sorgu düzeltmesi: MOT-BAS-46 'önce gerçek bir yarım projede elle denenir' koşulunu taşıyor ama [x] [id:: mot-bas-56] ^mot-bas-56
+- [x] **56** Sorgu düzeltmesi: MOT-BAS-46 'önce gerçek bir yarım projede elle denenir' koşulunu taşıyor ama [x] [id:: mot-bas-56] ^mot-bas-56
   - efor:: sonnet-medium
   - bulundu:: mot-bas-46
+  - kanit:: kişi: K-0165 · ölçüm: elle deneme 2026-11-30 yapay dağınık projede (MOT-BAS-46 not:: kaydı: 11/20 ajan çıktısı, 19/20 onay turu döngüsü, 3 hata → MOT-BAS-58/59/60); tekrar testi tests/test_yarim_dagnik_uctan_uca.py 1/1
 - [x] **57** yh-kur: Amaç adımının düğümü belgede yazılsın [id:: mot-bas-57] ^mot-bas-57
   - kabul:: yh-kur SKILL.md 5.2 Amaç adımı hangi düğüme yazdığını söyler (ağaçtan önce düğüm yoksa düğümsüz ertelenir, AMAC yarim_hepsi.py); SIRA ↔ SKILL eşleme testi geçer
   - efor:: sonnet-low
