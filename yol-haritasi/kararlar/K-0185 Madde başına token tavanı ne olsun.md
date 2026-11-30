@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: kisi
 tarih: 2026-11-30
 dugum: mot-vrm-2d
+uygulandi: 2026-11-30
 ---
 # K-0185 Madde başına token tavanı ne olsun? Ölçüm (389 kayıt, toplam token): medyan 0,51 M, %90 1,5 M, %95 2,5 M, en çok 9,7 M. Başarıyla biten 336 maddenin 29'u 2 M'yi geçti; 'dur' bunları keserdi; onaylıyor musun?
 

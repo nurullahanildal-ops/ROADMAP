@@ -29,7 +29,7 @@ Amaç: 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20: test çalı
     - dosyalar:: .github/workflows/ci.yml
     - sade:: Bütün testler koşunca projede hiçbir dosya değişmez; değiştiren test bulunup düzeltilir.
     - kanit:: test 1520/1520 tam takım (332 sn) · ölçüm: depo 785 dosya sha256 test öncesi = sonrası, değişen 0 yeni 0 silinen 0 · dosya: .github/workflows/ci.yml (CI adımı; push olmadığı için GitHub'da henüz koşmadı)
-- [ ] **2** Aşama 1 — ölçüm altyapısı ve token verisi (R-01, R-17, R-02; R-08 ertelendi) [id:: mot-vrm-2] [dependsOn:: mot-vrm-1] ^mot-vrm-2
+- [x] **2** Aşama 1 — ölçüm altyapısı ve token verisi (R-01, R-17, R-02; R-08 ertelendi) [id:: mot-vrm-2] [dependsOn:: mot-vrm-1] ^mot-vrm-2
   - kabul:: ölçüm alanları doğru ayrışıyor; eski kayıtlar bozulmuyor; token iki kez sayılmıyor; model ve efor kaydediliyor; paket isabeti ölçülebiliyor; benchmark protokolü hazır
   - boyut:: L
   - efor:: opus-high
@@ -58,7 +58,7 @@ Amaç: 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20: test çalı
     - sade:: İki çalışma yolu aynı işlerde karşılaştırılır; sonuç ölçülünce söylenir.
     - kanit:: test 195/195 (kos*, cli, komut, eklenti; yeni tests/test_kos_olcum_ozet.py 3 test) · ruff temiz · mypy 109 dosya temiz · ölçüm: yh kos olcum gerçek günlükte 387 eski olay, token medyanı 509589 (Q1-Q3 260224-941154) · dosya: docs/TASARIM.md (§26.1 protokol; pahalı A/B koşusu başlatılmadı, kişi onayı bekler)
     - bulunan:: 1/1
-  - [ ] **2d** Madde başına token tavanı (K-0179: ölçümden sonra) [id:: mot-vrm-2d] [dependsOn:: mot-vrm-2c] ^mot-vrm-2d
+  - [x] **2d** Madde başına token tavanı (K-0179: ölçümden sonra) [id:: mot-vrm-2d] [dependsOn:: mot-vrm-2c] ^mot-vrm-2d
     - kabul:: eşik değeri ve eylemi (uyar / teşhis / dur) kişi kararıyla; ölçüm verisi olmadan uygulanmaz
     - boyut:: S
     - efor:: sonnet-medium
@@ -74,6 +74,8 @@ Amaç: 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20: test çalı
     - secenek:: 1,5 M'de uyar, 3 M'de teşhis (neden pahalı raporu), durdurma yok
     - secenek:: 2,5 M'de uyar, 5 M'de dur
     - oneri:: 2,5 M'de uyar, durdurma yok
+    - kanit:: test 5/5 tests/test_kos_tavan.py; ilgili 105/105 (test_kos, test_kos_olcum); tam takım 1566'da 1 hata (test_baslatici hooks PreCompact) HEAD'de de kırık (yh kos onceki-test); ruff temiz; mypy temiz; dosya: motor/yolharitasi/kos.py TOKEN_TAVANI=2_500_000, kaydet UYARI satırı + olay tavan alanı (K-0185)
+    - bulunan:: 0/1
 - [x] **3** Aşama 2 — gereksiz başlangıç bağlamını azaltma (R-03, R-04) [id:: mot-vrm-3] [dependsOn:: mot-vrm-1, mot-vrm-2a] ^mot-vrm-3
   - kabul:: normal /yh-kos kullanımında kos.md yüklenmiyor; DUR / hata dalı doğru referansı yüklüyor; hat aşama bölümü tek başına veriliyor; görev akışı ve testler korunuyor; yüzde iddiası benchmarktan önce yok
   - boyut:: M

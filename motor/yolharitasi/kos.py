@@ -34,6 +34,7 @@ OZET_SINIRI = 160  # `kaydet` özeti: kanıt motorda (`yh bitti`), alt ajan çı
 DENEME_SINIRI = 2
 KUCUK_ARAC = 3  # tahmini ≤ 3 araçlık madde zincire gitmez, bu sohbette yapılır (MOT-KOS-24)
 ARAC_SINIRI = 25  # 23a ölçümünde bu kadar araç çağrısını aşan madde türü bölünür (MOT-KOS-23e)
+TOKEN_TAVANI = 2_500_000  # madde denemesi toplam token'ı (girdi + önbellek + çıktı) bunu aşarsa uyar, durdurmaz (K-0185)
 
 
 def esik(ayar: Ayar) -> int:
@@ -1598,11 +1599,29 @@ def _teshis_sonucu(ayar: Ayar, h: Harita, m: Madde, ozet: str, olcum: dict[str, 
     return f"TEŞHİS {m.kod} hata: çözüm maddesi {r.get('cozum')} (P0, sorun {r['sorun']}){not_} · zincir sürer"
 
 
+def toplam_token(olcum: dict[str, Any]) -> int | None:
+    """Denemenin toplam token'ı: `token` (girdi + önbellek okuma + yazma) + `cikti`; ölçülemediyse None."""
+    t = olcum.get("token")
+    if not isinstance(t, int):
+        return None
+    c = olcum.get("cikti")
+    return t + (c if isinstance(c, int) else 0)
+
+
 def kaydet(ayar: Ayar, kimlik: str, ozet: str = "", kullanim: dict[str, Any] | None = None) -> str:
+    """`_kaydet` sonucu; deneme toplam token'ı `TOKEN_TAVANI`nı aştıysa sonuna ayrı satır UYARI (MOT-VRM-2d, K-0185:
+    2,5 M'de uyar, durdurma yok). İlk satır ve `model: … · efor: …` biçimi değişmez: sürücü onu okur."""
+    tavan: list[str] = []
+    sonuc = _kaydet(ayar, kimlik, ozet, kullanim, tavan)
+    return sonuc + "".join(f"\n{u}" for u in tavan)
+
+
+def _kaydet(ayar: Ayar, kimlik: str, ozet: str, kullanim: dict[str, Any] | None, tavan: list[str]) -> str:
     """Alt ajanın işini doğrular: madde kanıtla kapandıysa TAMAM. Değilse deneme sayılır (efor sonraki denemede +1,
     `devir.efor_sec`); ikinci başarısızlıkta TEŞHİS: sonraki paket teşhis turu, sonucu `_teshis_sonucu` işler (MOT-KOS-43).
     Teşhis bu sorun döngüsünde yapıldıysa engel sorunu açılır ve DUR. Soru açıldıysa ([?]) DUR.
-    MOT-VRM-2a: olaya ölçümün yanında bu denemenin kademesi, sırası ve süresi (sn, canlı kayıttan) yazılır."""
+    MOT-VRM-2a: olaya ölçümün yanında bu denemenin kademesi, sırası ve süresi (sn, canlı kayıttan) yazılır.
+    MOT-VRM-2d: toplam token tavanı aştıysa olaya `tavan` alanı, `tavan` listesine uyarı satırı."""
     from . import islem, olay
 
     h = Harita.yukle(ayar)
@@ -1618,6 +1637,12 @@ def kaydet(ayar: Ayar, kimlik: str, ozet: str = "", kullanim: dict[str, Any] | N
         olcum["isabet"] = paket_isabeti(ayar, m, [str(x) for x in kullanim["okunan"]])
     if isinstance(bas, int | float):
         olcum["sure"] = max(0, round(time.time() - float(bas)))
+    if (toplam := toplam_token(olcum)) is not None and toplam > TOKEN_TAVANI:
+        olcum["tavan"] = TOKEN_TAVANI
+        tavan.append(
+            f"UYARI {m.kod}: bu deneme {f'{toplam / 1e6:.1f}'.replace('.', ',')} M token, tavan "
+            f"{f'{TOKEN_TAVANI / 1e6:.1f}'.replace('.', ',')} M (K-0185; durdurulmadı)"
+        )
     canli_temizle(ayar)
     bolme = _bolme_sonucu(ayar, h, m, ozet, olcum)
     if bolme:
