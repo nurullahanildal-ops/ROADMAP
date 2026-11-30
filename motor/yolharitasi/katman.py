@@ -412,12 +412,18 @@ YOL_RE = re.compile(r"[\w./\\-]+\.(?:py|ts|tsx|js|json|toml|md|ps1|cs|gd|cpp|h)\
 
 
 def ders_baglari(ayar: Ayar) -> dict[str, list[str]]:
-    """BEYİN / proje hafıza notlarındaki dosya yolları ve etiketler → not. Not karması değişmedikçe yeniden okunmaz."""
-    kokler = [p for p in (ayar.baglayici("beyin"), ayar.baglayici("hafiza")) if p]
+    """BEYİN / proje hafıza notlarındaki dosya yolları ve etiketler → not. Not karması değişmedikçe yeniden okunmaz.
+
+    Önbellekte her notun kapsamı da durur (MOT-VRM-7a): BEYİN notu `genel` (yalnız okunur), hafıza dersi ön bilgisindeki
+    `kapsam:` (etiketsiz eski ders `belirsiz`). Bakınız `ders_kapsamlari`.
+    """
+    from . import kalip
+
+    kokler = [(p, beyin) for p, beyin in ((ayar.baglayici("beyin"), True), (ayar.baglayici("hafiza"), False)) if p]
     yol = onbellek_dizini(ayar) / "ders-baglari.json"
     eski = _oku_json(yol).get("notlar", {})
     notlar: dict[str, Any] = {}
-    for kok in kokler:
+    for kok, beyin in kokler:
         if not kok.is_dir():
             continue
         for p in kok.rglob("*.md"):
@@ -425,13 +431,14 @@ def ders_baglari(ayar: Ayar) -> dict[str, list[str]]:
                 continue
             k = karma(p.read_bytes())
             g = str(p)
-            if g in eski and eski[g]["karma"] == k:
+            if g in eski and eski[g]["karma"] == k and "kapsam" in eski[g]:
                 notlar[g] = eski[g]
                 continue
             metin = p.read_text(encoding="utf-8", errors="replace")
             yollar = sorted({m.replace("\\", "/").lstrip("./") for m in YOL_RE.findall(metin)})
             etiket = sorted(set(re.findall(r"(?<![\w&])#([A-Za-zçğıöşü][\w-]+)", metin)))
-            notlar[g] = {"karma": k, "yollar": yollar[:50], "etiketler": etiket[:20]}
+            kapsam = kalip.GENEL if beyin else kalip.kapsam_ust(kalip.ust_bilgi(metin))
+            notlar[g] = {"karma": k, "yollar": yollar[:50], "etiketler": etiket[:20], "kapsam": kapsam}
     _yaz_json(yol, {"zaman": olay.simdi(), "notlar": notlar})
     ters: dict[str, list[str]] = {}
     for g, v in notlar.items():
@@ -440,6 +447,14 @@ def ders_baglari(ayar: Ayar) -> dict[str, list[str]]:
         for e in v["etiketler"]:
             ters.setdefault("#" + e, []).append(g)
     return ters
+
+
+def ders_kapsamlari(ayar: Ayar) -> dict[str, str]:
+    """Not yolu → kapsam (proje | süreç | genel-aday | genel | belirsiz); `ders_baglari` önbelleğinden. Yazma yok
+    (önbellek dışında); belirsiz ders listede kalır, düşmez."""
+    ders_baglari(ayar)
+    notlar = _oku_json(onbellek_dizini(ayar) / "ders-baglari.json").get("notlar", {})
+    return {g: str(v.get("kapsam", "belirsiz")) for g, v in notlar.items()}
 
 
 def dersler(ayar: Ayar, dosyalar: list[str], etiketler: list[str] | None = None, sinir: int = 3) -> list[str]:

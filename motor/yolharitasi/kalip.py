@@ -10,6 +10,7 @@ from __future__ import annotations
 import re
 from collections import defaultdict
 from datetime import date
+from pathlib import Path
 from typing import Any
 
 from . import olay
@@ -94,6 +95,7 @@ def _taslak_yaz(ayar: Ayar, a: str, bilgi: dict[str, Any]) -> str | None:
         "---",
         "taslak: evet",
         "etiket: surec",
+        "kapsam: süreç",
         f"kalip: {a}",
         "---",
         f"# {baslik}",
@@ -210,17 +212,17 @@ def bekleyenler(ayar: Ayar) -> list[tuple[str, str]]:
 
 
 def surec_dersleri(ayar: Ayar, sinir: int = 2) -> list[str]:
-    """Dosyaya bağlı olmayan süreç dersleri (`etiket: surec`, taslak değil): en yeni `sinir` ad. Her kos paketine girer."""
+    """Dosyaya bağlı olmayan süreç dersleri (kapsam `süreç` ya da eski `etiket: surec`, taslak değil): en yeni `sinir` ad.
+
+    Her kos paketine girer.
+    """
     kok = ayar.baglayici("hafiza")
     if kok is None or not kok.is_dir():
         return []
     bulunan: list[tuple[float, str]] = []
     for yol in kok.glob("*.md"):
-        satirlar = yol.read_text(encoding="utf-8").splitlines()
-        if not satirlar or satirlar[0].strip() != "---" or "---" not in satirlar[1:]:
-            continue
-        ust = [x.strip() for x in satirlar[1 : satirlar.index("---", 1)]]
-        if "etiket: surec" in ust and "taslak: evet" not in ust:
+        ust = ust_bilgi(yol.read_text(encoding="utf-8"))
+        if kapsam_ust(ust) == "süreç" and ust.get("taslak") != "evet":
             bulunan.append((yol.stat().st_mtime, yol.stem))
     return [ad for _, ad in sorted(bulunan, key=lambda x: (-x[0], x[1]))[:sinir]]
 
@@ -298,3 +300,196 @@ def tekrar_onerisi(ayar: Ayar, tur: str, baslik: str, sinif: str = "") -> str | 
             else "paket kuralına ekle (skills/yh/reference/kos.md) ya da kapı öner"
         )
     )
+
+
+# --- ders kapsamı (MOT-VRM-7a, K-0178, R-15) ---
+#
+# Ders notunun ön bilgisinde `kapsam:` alanı: proje | süreç | genel-aday (| genel, yalnız kişi kararıyla).
+# Etiketsiz eski ders `belirsiz` sayılır: kaybolmaz, yeniden sınıflanmaz, raporda ayrı durur. Otomatik terfi yok:
+# genel-aday ancak kişinin K- kararıyla (`kaynak: kisi`) `genel` olur. BEYİN'e hiçbir şey yazılmaz (K-0012).
+
+KAPSAMLAR = ("proje", "süreç", "genel-aday")
+GENEL = "genel"
+BELIRSIZ = "belirsiz"
+ESKIME_GUN = 180
+KAPSAM_OLAY = "ders_kapsam"
+_KAPSAM_ES = {
+    "proje": "proje",
+    "süreç": "süreç",
+    "surec": "süreç",
+    "genel-aday": "genel-aday",
+    "genel aday": "genel-aday",
+    "genel_aday": "genel-aday",
+    GENEL: GENEL,
+}
+_TARIH = re.compile(r"^- Tarih:\s*(\d{4}-\d{2}-\d{2})", re.MULTILINE)
+
+
+def ust_bilgi(metin: str) -> dict[str, str]:
+    """Notun `---` ön bilgisi: anahtar → değer. Ön bilgi yoksa ya da kapanmıyorsa boş."""
+    satirlar = metin.splitlines()
+    if not satirlar or satirlar[0].strip() != "---":
+        return {}
+    ust: dict[str, str] = {}
+    for s in satirlar[1:]:
+        if s.strip() == "---":
+            return ust
+        if ":" in s:
+            a, v = s.split(":", 1)
+            ust[a.strip()] = v.strip()
+    return {}
+
+
+def kapsam_ust(ust: dict[str, str]) -> str:
+    """Ön bilgiden kapsam. `kapsam:` yoksa eski `etiket: surec` süreç sayılır (var olan işaret); öteki her şey belirsiz.
+
+    Onaysız `kapsam: genel` genel geçmez, genel-aday sayılır (otomatik terfi yok).
+    """
+    ham = ust.get("kapsam", "").strip().lower()
+    if ham:
+        k = _KAPSAM_ES.get(ham, BELIRSIZ)
+        if k == GENEL and not ust.get("onay", "").strip():
+            return "genel-aday"
+        return k
+    if ust.get("etiket", "").strip().lower() in ("surec", "süreç"):
+        return "süreç"
+    return BELIRSIZ
+
+
+def _ders_yollari(ayar: Ayar) -> list[Path]:
+    kok = ayar.baglayici("hafiza")
+    if kok is None or not kok.is_dir():
+        return []
+    return sorted(p for p in kok.glob("*.md") if p.name != "00_INDEX.md")
+
+
+def _onay_gecerli(ayar: Ayar, karar: str) -> bool:
+    from .bilgi import kararlar  # geç içe aktarma: bilgi → harita zinciri kalip'i ağırlaştırmasın
+
+    return bool(karar.strip()) and any(k.id == karar.strip().upper() and k.kaynak == "kisi" for k in kararlar(ayar))
+
+
+def kapsam_raporu(ayar: Ayar) -> dict[str, Any]:
+    """Hafızadaki derslerin kapsam dökümü. Yan etkisiz.
+
+    dersler: kapsam → [ad] (proje, süreç, genel-aday, genel, belirsiz; beşi de her zaman var);
+    belirsiz: etiketsiz eski dersler (ayrı rapor); onay_bekleyen: genel-aday (kişi kararı bekler);
+    uyarilar: kişi kararına dayanmayan `genel` (genel-aday sayıldı).
+    """
+    dersler: dict[str, list[str]] = {k: [] for k in (*KAPSAMLAR, GENEL, BELIRSIZ)}
+    uyarilar: list[str] = []
+    for yol in _ders_yollari(ayar):
+        ust = ust_bilgi(yol.read_text(encoding="utf-8"))
+        k = kapsam_ust(ust)
+        if k == GENEL and not _onay_gecerli(ayar, ust.get("onay", "")):
+            uyarilar.append(f"{yol.stem}: genel onayı ({ust.get('onay')}) kişi kararı değil; genel-aday sayıldı")
+            k = "genel-aday"
+        dersler[k].append(yol.stem)
+    return {
+        "dersler": dersler,
+        "sayilar": {k: len(v) for k, v in dersler.items()},
+        "belirsiz": list(dersler[BELIRSIZ]),
+        "onay_bekleyen": list(dersler["genel-aday"]),
+        "uyarilar": uyarilar,
+    }
+
+
+def onay_sorusu(ad: str) -> str:
+    """Genel-aday ders için kişiye sorulacak karar komutu (onay karar sistemine bağlı; kendiliğinden terfi yok)."""
+    return (
+        f"yh sor --kisiye \"'{ad}' dersi genel kurala dönsün mü?\" "
+        '--secenek "Evet, genel kural olsun" --secenek "Hayır, bu projenin dersi kalsın" '
+        '--oneri "Hayır, bu projenin dersi kalsın"'
+    )
+
+
+def kapsam_metni(rapor: dict[str, Any]) -> list[str]:
+    """Rapor için kısa düz satırlar: sayılar, belirsizler ayrı, onay bekleyenler (soru komutuyla), uyarılar."""
+    s = rapor["sayilar"]
+    st = [" · ".join(f"{k} {s[k]}" for k in (*KAPSAMLAR, GENEL)) + f" · belirsiz {s[BELIRSIZ]}"]
+    if rapor["belirsiz"]:
+        st.append(f"belirsiz (etiketsiz eski ders; kaybolmaz, kanıtsız sınıflanmaz): {', '.join(rapor['belirsiz'])}")
+    st += [f"onay bekliyor: {ad} → {onay_sorusu(ad)}" for ad in rapor["onay_bekleyen"]]
+    st += [f"uyarı: {u}" for u in rapor["uyarilar"]]
+    return st
+
+
+def kapsam_ata(ayar: Ayar, ad: str, kapsam: str, gerekce: str, karar: str = "") -> str:
+    """Dersin kapsamını açıkça değiştirir; yalnız ön bilgiye dokunur (dosya adı, başlık, gövde korunur).
+
+    Gerekçe zorunlu (kanıtsız yeniden sınıflama yok). `genel` yalnız genel-aday dersten ve kişinin K- kararıyla
+    (`kaynak: kisi`). Eski değer `kapsam_gecmisi` alanına eklenir, `ders_kapsam` olayı yazılır. BEYİN'e yazmaz.
+    Dönüş: yeni kapsam.
+    """
+    yeni = _KAPSAM_ES.get(kapsam.strip().lower())
+    if yeni is None:
+        raise YhHata(f"kapsam: {' | '.join((*KAPSAMLAR, GENEL))} (verilen: {kapsam})")
+    if not gerekce.strip():
+        raise YhHata("kapsam değişikliği için gerekçe gerekli (kanıtsız yeniden sınıflama yok)")
+    kok = ayar.baglayici("hafiza")
+    yol = None if kok is None else kok / f"{ad}.md"
+    if yol is None or not yol.is_file() or yol.name == "00_INDEX.md":
+        raise YhHata(f"ders yok: {ad}")
+    metin = yol.read_text(encoding="utf-8")
+    ust = ust_bilgi(metin)
+    eski = kapsam_ust(ust)
+    if eski == GENEL and not _onay_gecerli(ayar, ust.get("onay", "")):
+        eski = "genel-aday"
+    if yeni == GENEL:
+        if eski != "genel-aday":
+            raise YhHata(f"genel kurala yalnız genel-aday ders döner (şu an: {eski}); önce genel-aday yap")
+        if not _onay_gecerli(ayar, karar):
+            raise YhHata("genel kurala dönüş kişinin kararını ister: `yh sor --kisiye …` ile sor, K- kimliğini ver")
+    if yeni == eski:
+        return eski
+    satirlar = metin.splitlines()
+    if ust:
+        son = next(i for i, s in enumerate(satirlar[1:], 1) if s.strip() == "---")
+        ust_satir, govde = satirlar[1:son], satirlar[son + 1 :]
+    else:
+        ust_satir, govde = [], satirlar
+    kayit = f"{date.today().isoformat()} {eski}>{yeni} ({gerekce.strip()[:80]})"
+    gecmis = ust.get("kapsam_gecmisi", "")
+    alanlar = {"kapsam": yeni, "kapsam_gecmisi": f"{gecmis}; {kayit}" if gecmis else kayit}
+    if yeni == GENEL:
+        alanlar["onay"] = karar.strip().upper()
+    yeni_ust: list[str] = []
+    for s in ust_satir:
+        a = s.split(":", 1)[0].strip() if ":" in s else ""
+        yeni_ust.append(f"{a}: {alanlar.pop(a)}" if a in alanlar else s)
+    yeni_ust += [f"{a}: {v}" for a, v in alanlar.items()]
+    not_yaz(yol, ["---", *yeni_ust, "---", *govde])
+    olay.yaz(
+        ayar.durum_dizini, KAPSAM_OLAY, ders=ad, eski=eski, yeni=yeni, karar=karar.strip().upper(), gerekce=gerekce.strip()
+    )
+    return yeni
+
+
+def eskime_onerileri(ayar: Ayar, bugun: date | None = None, gun: int = ESKIME_GUN) -> list[tuple[str, str]]:
+    """Basit eskime önerisi: tarihi de son anılması da (olay günlüğünde `ders` alanı) `gun` günden eski, taslak olmayan ders.
+
+    Yalnız öneri döner, hiçbir şey değiştirmez. Tarihi okunamayan ders atlanır. [(ad, öneri)], ada göre.
+    """
+    bugun = bugun or date.today()
+    anilma: dict[str, str] = {}
+    for k in olay.oku(ayar.durum_dizini):
+        d = str(k.get("ders") or "")
+        z = str(k.get("zaman") or "")[:10]
+        if d and z > anilma.get(d, ""):
+            anilma[d] = z
+    sonuc: list[tuple[str, str]] = []
+    for yol in _ders_yollari(ayar):
+        metin = yol.read_text(encoding="utf-8")
+        ust = ust_bilgi(metin)
+        if ust.get("taslak") == "evet":
+            continue
+        m = _TARIH.search(metin)
+        tarih = ust.get("tarih", "")[:10] or (m.group(1) if m else "")
+        son = max(tarih, anilma.get(yol.stem, ""))
+        try:
+            yas = (bugun - date.fromisoformat(son)).days
+        except ValueError:
+            continue
+        if yas >= gun:
+            sonuc.append((yol.stem, f"{yas} gündür anılmadı: hâlâ geçerli mi bak; değilse kapsamını daralt ya da kaldır"))
+    return sonuc

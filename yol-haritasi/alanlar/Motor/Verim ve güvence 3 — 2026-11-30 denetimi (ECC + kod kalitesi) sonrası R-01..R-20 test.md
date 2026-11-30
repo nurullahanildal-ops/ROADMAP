@@ -20,12 +20,13 @@ efor: sonnet-medium
   - oncelik:: P2
   - kaynak:: [[K-0178 Denetim K5 derslerin kapsam etiketi nasıl olsun]]
   - sade:: Dersler kapsamına göre ayrılır; iki proje aynı veri klasörünü paylaşmaz.
-  - [ ] **7a** Ders kapsamı: proje / süreç / genel-aday; otomatik terfi yok (R-15) [id:: mot-vrm-7a] ^mot-vrm-7a
+  - [x] **7a** Ders kapsamı: proje / süreç / genel-aday; otomatik terfi yok (R-15) [id:: mot-vrm-7a] ^mot-vrm-7a
     - kabul:: ders notunda kapsam alanı; etiketsiz eski ders 'belirsiz' sayılır, kaybolmaz, ayrı raporlanır; genel-aday onayı karar sistemine bağlı; BEYİN'e yazım yok; kimlik ve geçmiş korunur; eskime için basit öneri; testli
     - boyut:: M
     - efor:: opus-high
     - dosyalar:: motor/yolharitasi/kalip.py, motor/yolharitasi/katman.py, tests/test_ders_kapsam.py
     - sade:: Her ders kime ait olduğunu söyler; genele taşımak kişinin onayıdır.
+    - kanit:: test 8/8 (test_ders_kapsam); tam koşuda tek kırmızı test_hooks_json_iki_platform önceden var, kos onceki-test ile kayıtlı; ruff ve mypy temiz; dosya: tests/test_ders_kapsam.py
   - [ ] **7b** Proje veri klasörü kimliği çakışmasın; eski veri erişilebilir kalsın (R-20) [id:: mot-vrm-7b] ^mot-vrm-7b
     - kabul:: kimlik yol + yapılandırma kimliğinden çakışmaya dayanıklı; eski <kod> klasörü okunur; taşıma gerekirse önce eşleme tablosu ve kişi onayı, silme yok; testli
     - boyut:: M
