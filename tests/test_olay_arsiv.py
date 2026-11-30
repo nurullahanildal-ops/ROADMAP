@@ -136,6 +136,26 @@ class OlayArsivTest(unittest.TestCase):
             with olay.Kilit(self.d, ad=olay.ARSIV_KILIT) as k2:  # ayrı kilit: harita yazıcısı arşivi kilitlemez
                 self.assertEqual(k2.yol.name, olay.ARSIV_KILIT)
 
+    def test_arsivle_gerekirse_esik(self) -> None:
+        self._doldur(10)
+        self.assertIsNone(olay.arsivle_gerekirse(self.d, esik=10**9))
+        self.assertEqual(olay.parcalar(self.d), [])
+        self.assertIsNotNone(olay.arsivle_gerekirse(self.d, esik=10))
+        self.assertEqual(len(olay.parcalar(self.d)), 1)
+        self.assertIsNone(olay.arsivle_gerekirse(self.d / "yok", esik=10))  # günlük yok: sessiz
+
+    def test_oku_son_canlida_bulur_yoksa_arsive_iner(self) -> None:
+        self._doldur(5)
+        olay.yaz(self.d, "nadir", no=99)
+        olay.arsivle(self.d, esik=10)
+        self._doldur(2, bas=100)
+        # "nadir" yalnız arşivde; canlıda aranan bulunamayınca arşive bakılır
+        bul = lambda ks: next((k for k in reversed(ks) if k.get("olay") == "nadir"), None)  # noqa: E731
+        self.assertEqual(olay.oku_son(self.d, bul)["no"], 99)
+        # canlıda varsa arşive inilmez: canlı sonuç döner
+        son = lambda ks: next((k for k in reversed(ks) if k.get("olay") == "deneme"), None)  # noqa: E731
+        self.assertEqual(olay.oku_son(self.d, son)["no"], 101)
+
 
 if __name__ == "__main__":
     unittest.main()

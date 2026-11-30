@@ -29,7 +29,8 @@ efor: sonnet-medium
   - sade:: Belge ve dizin denetimi sorgu taramasıyla kendiliğinden çalışır.
   - bulundu:: mot-vrm-5b
   - kanit:: test 25/25 tests.test_sorgu_tara+test_sorgu_tara_j; ruff temiz; mypy temiz; tam test 1613 koşu, tek hata test_baslatici PreCompact (önceden var, hooks.json bu işin dışında)
-- [ ] **13** Olay arşivini bağla: yh komutu ya da kos sonunda eşik aşınca arsivle; sık okuyanlar arsiv=False [id:: mot-vrm-13] ^mot-vrm-13
+- [x] **13** Olay arşivini bağla: yh komutu ya da kos sonunda eşik aşınca arsivle; sık okuyanlar arsiv=False [id:: mot-vrm-13] ^mot-vrm-13
   - efor:: sonnet-medium
   - sade:: Arşiv hazır ama henüz kendiliğinden çalışmıyor; bir komuta bağlanmalı.
   - bulundu:: mot-vrm-9c
+  - kanit:: test: tests/test_olay_arsiv.py 2 yeni test (arsivle_gerekirse eşik, oku_son canlı→arşiv); tam takım 1615 test, tek hata test_baslatici PreCompact (önceden var, bu işle ilgisiz); ruff temiz; mypy temiz; dosya: motor/yolharitasi/olay.py, cli.py, kos.py, guvenlik.py, koruma.py

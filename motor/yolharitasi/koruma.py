@@ -310,13 +310,17 @@ def oturum_maddesi(ayar: Ayar, oturum: str) -> str | None:
 
     if not oturum:
         return None
-    kapanan: set[str] = set()
-    for k in reversed(olay.oku(ayar.durum_dizini)):
-        ad, kim = k.get("olay"), str(k.get("id") or "")
-        if ad in ("bitti", "iptal"):
-            kapanan.add(kim)
-        elif ad in ("basla", "devral") and kim and kim not in kapanan:
-            if str(k.get("oturum") or "") == oturum:
-                return kim
-            kapanan.add(kim)  # başka oturumun maddesi
-    return None
+
+    def bul(kayit: list[dict[str, Any]]) -> str | None:
+        kapanan: set[str] = set()
+        for k in reversed(kayit):
+            ad, kim = k.get("olay"), str(k.get("id") or "")
+            if ad in ("bitti", "iptal"):
+                kapanan.add(kim)
+            elif ad in ("basla", "devral") and kim and kim not in kapanan:
+                if str(k.get("oturum") or "") == oturum:
+                    return kim
+                kapanan.add(kim)  # başka oturumun maddesi
+        return None
+
+    return olay.oku_son(ayar.durum_dizini, bul)

@@ -1438,10 +1438,14 @@ def son_olcum(ayar: Ayar) -> tuple[str, dict[str, Any]] | None:
     """Son ölçülen (ya da ölçülemeyen) `kos_kaydet` / `kos_deneme` olayı: (madde kimliği, olay)."""
     from . import olay
 
-    for k in reversed(olay.oku(ayar.durum_dizini)):
-        if k.get("olay") in ("kos_kaydet", "kos_deneme") and ("arac" in k or "olcum" in k):
-            return str(k.get("id", "")), k
-    return None
+
+    def bul(kayit: list[dict[str, Any]]) -> tuple[str, dict[str, Any]] | None:
+        for k in reversed(kayit):
+            if k.get("olay") in ("kos_kaydet", "kos_deneme") and ("arac" in k or "olcum" in k):
+                return str(k.get("id", "")), k
+        return None
+
+    return olay.oku_son(ayar.durum_dizini, bul)
 
 
 def _bolme_sonucu(ayar: Ayar, h: Harita, m: Madde, ozet: str, olcum: dict[str, object]) -> str | None:

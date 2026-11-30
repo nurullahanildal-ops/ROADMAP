@@ -1,16 +1,15 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %97 (516 / 528 yaprak) · güncellendi 2026-11-30T18:58:41+03:00
+yol-haritasi · %97 (517 / 528 yaprak) · güncellendi 2026-11-30T19:10:51+03:00
 
-▶ **[[Verim ve güvence 4 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-13|MOT-VRM-13]]** Olay arşivini bağla: yh komutu ya da kos sonunda eşik aşınca arsivle; sık okuyanlar arsiv=False · sırada
-  Motor › Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı (4. parça) › 13
+▶ **[[Herkese açık sürüm 5 — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-12|YAY-HER-12]]** Gerçek ikinci projede yarım hat baştan sona denenir · sırada
+  Yayın › Herkese açık sürüm (5. parça) › 12
 
 ## Sırada
 
-1. [[Verim ve güvence 4 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-13|MOT-VRM-13]] Olay arşivini bağla: yh komutu ya da kos sonunda eşik aşınca arsivle; sık okuyanlar arsiv=False
-2. [[Herkese açık sürüm 5 — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-12|YAY-HER-12]] Gerçek ikinci projede yarım hat baştan sona denenir
-3. [[Herkese açık sürüm — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-1m|YAY-HER-1m]] Tarayıcıyla paylaşım: harita bitince Claude, Claude in Chrome ile GitHub'da yetenek reposunu açar; About, topics, README docs/YAYIN-METNI.md'den; şimdilik bekler (kişi izni 2026-11-26, başlarken son kez söylenir)
+1. [[Herkese açık sürüm 5 — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-12|YAY-HER-12]] Gerçek ikinci projede yarım hat baştan sona denenir
+2. [[Herkese açık sürüm — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-1m|YAY-HER-1m]] Tarayıcıyla paylaşım: harita bitince Claude, Claude in Chrome ile GitHub'da yetenek reposunu açar; About, topics, README docs/YAYIN-METNI.md'den; şimdilik bekler (kişi izni 2026-11-26, başlarken son kez söylenir)
 
 ## Engelli
 
@@ -32,4 +31,4 @@ yol-haritasi · %97 (516 / 528 yaprak) · güncellendi 2026-11-30T18:58:41+03:00
 - [[S-0047 Dokunulacak dosyada başka oturumun commit'siz deği]] (engel)
 - [[S-0048 Dokunulacak dosyada başka oturumun commit'siz deği]] (engel)
 
-Biten / iptal yaprak: 523
+Biten / iptal yaprak: 524

@@ -402,7 +402,9 @@ def yarim_tara(ayar: Ayar, dugum: str = "") -> tuple[str, list[str]]:
 
 def son_tarama(ayar: Ayar) -> dict[str, Any] | None:
     """Son `yh guvenlik tara` kaydı (olay günlüğü); hiç taranmadıysa None."""
-    return next((o for o in reversed(olay.oku(ayar.durum_dizini)) if o.get("olay") == TARA_OLAY), None)
+    return olay.oku_son(
+        ayar.durum_dizini, lambda ks: next((o for o in reversed(ks) if o.get("olay") == TARA_OLAY), None)
+    )
 
 
 def asama_durumu(ayar: Ayar) -> str:

@@ -74,7 +74,7 @@ efor: sonnet-medium
     - dosyalar:: motor/yolharitasi/olay.py, tests/test_olay_arsiv.py
     - sade:: Olay kaydı büyüdükçe yavaşlamaz; eski olay kaybolmaz.
     - kanit:: test 9/9 (tests/test_olay_arsiv.py); tam paket 1602 test, tek hata test_hooks_json_iki_platform HEAD'de de kırık (yh kos onceki-test); ruff temiz; mypy temiz 109 dosya; ölçüm: gerçek günlük kopyası 4915 olay arşiv sonrası oku aynı liste, canlı okuma 0.08 ms; dosya: motor/yolharitasi/olay.py
-    - bulunan:: 0/1
+    - bulunan:: 1/1
   - [x] **9d** CLI dağıtıcısı: komut → işlev eşlemesi, davranış değişmeden küçük bölme (R-19) [id:: mot-vrm-9d] ^mot-vrm-9d
     - kabul:: önce komut → işlev eşlemesi çıkar; bölme küçük, testli, geri alınabilir; bütün CLI testleri aynı; yardım çıktısı aynı
     - boyut:: M

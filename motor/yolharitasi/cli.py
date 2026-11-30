@@ -6,10 +6,11 @@ import argparse
 import contextlib
 import os
 import sys
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
-from . import __version__, ag, gorunum, islem, kalip, kurulum
+from . import __version__, ag, gorunum, islem, kalip, kurulum, olay
 from .ayar import Ayar, yukle
 from .dogrula import dogrula
 from .harita import Harita
@@ -1211,65 +1212,93 @@ def _fikir(a: argparse.Namespace, ayar: Ayar, fikir: Any) -> int:
     return 0
 
 
+def _kanca(a: argparse.Namespace) -> int:
+    from . import kanca
+
+    return kanca.main([a.olay])
+
+
+def _kur_vsix(a: argparse.Namespace) -> int:
+    from . import vsix
+
+    ayar = _ayar(a)
+    if a.vsix_kaldir:
+        print(vsix.kaldir(vsix.KAYNAK, a.onay))
+        return 0
+    yol = vsix.uret(ayar.durum_dizini / "vsix")
+    print(f"vsix: {yol}")
+    print(vsix.kur(yol, a.onay))
+    return 0
+
+
+def _kur(a: argparse.Namespace) -> int:
+    if a.vsix or a.vsix_kaldir:
+        return _kur_vsix(a)
+    if not a.kesif:
+        raise YhHata("yh kur: --kesif ver")
+    if a.yarim:
+        from . import bak
+
+        print(bak.bak(Path(a.yol)))
+        return 0
+    from . import kesif
+
+    print(kesif.kesif(Path(a.yol)))
+    return 0
+
+
+def _init(a: argparse.Namespace) -> int:
+    olusan = kurulum.init(Path(a.kok or "."), a.ad, a.kod, a.sablon, a.kasa, a.harita)
+    print(f"init: {len(olusan)} yeni" + "".join(f"\n  {p}" for p in olusan))
+    from . import kur_git
+
+    with contextlib.suppress(YhHata, OSError):  # MOT-BAS-36c: kurulum sonrası özet bir kez; kurulumu bozmaz
+        if st := kur_git.sonu_ozeti_bir_kez(yukle(Path(a.kok or ".")), "kurulum"):
+            print("\n".join(st))
+    return 0
+
+
+def _goc(a: argparse.Namespace) -> int:
+    from .ayar import kok_bul
+    from .goc import goc
+
+    kok = Path(a.kok) if a.kok else kok_bul(Path.cwd())
+    eski, yeni, yazildi = goc(kok, a.uygula)
+    if eski == yeni:
+        print(f"goc: biçim {yeni}, güncel")
+    elif yazildi:
+        print(f"goc: biçim {eski} -> {yeni} yazıldı")
+    else:
+        print(f"goc: biçim {eski} -> {yeni} gerekiyor (yazmak için: yh goc --uygula)")
+    return 0
+
+
+def _gizlilik(a: argparse.Namespace) -> int:
+    from . import gizlilik
+
+    bulgular = gizlilik.denetle(Path(a.kok or "."))
+    for g in bulgular[:60]:
+        print(f"- {g.metin()}")
+    print(f"gizlilik: {'0 bulgu' if not bulgular else str(len(bulgular)) + ' bulgu'}")
+    return 0 if not bulgular else 1
+
+
+# Komut → işlev eşlemesi, 1. kat (MOT-VRM-9d): bu komutlar proje ayarı yüklenmeden, kuyruğa girmeden çalışır.
+# Öteki komutlar ayarla `_calistir` (oradan `_y4` / `_y2` / hat / fikir) dalına gider; tam eşleme
+# tests/test_cli_esleme.py'de denetlenir.
+AYARSIZ_KOMUTLAR: dict[str, Callable[[argparse.Namespace], int]] = {
+    "kanca": _kanca,
+    "kur": _kur,
+    "init": _init,
+    "goc": _goc,
+    "gizlilik": _gizlilik,
+}
+
+
 def calistir(argv: list[str]) -> int:
     a = _ayristirici().parse_args(argv)
-    if a.komut == "kanca":
-        from . import kanca
-
-        return kanca.main([a.olay])
-    if a.komut == "kur" and (a.vsix or a.vsix_kaldir):
-        from . import vsix
-
-        ayar = _ayar(a)
-        if a.vsix_kaldir:
-            print(vsix.kaldir(vsix.KAYNAK, a.onay))
-            return 0
-        yol = vsix.uret(ayar.durum_dizini / "vsix")
-        print(f"vsix: {yol}")
-        print(vsix.kur(yol, a.onay))
-        return 0
-    if a.komut == "kur":
-        if not a.kesif:
-            raise YhHata("yh kur: --kesif ver")
-        if a.yarim:
-            from . import bak
-
-            print(bak.bak(Path(a.yol)))
-            return 0
-        from . import kesif
-
-        print(kesif.kesif(Path(a.yol)))
-        return 0
-    if a.komut == "init":
-        olusan = kurulum.init(Path(a.kok or "."), a.ad, a.kod, a.sablon, a.kasa, a.harita)
-        print(f"init: {len(olusan)} yeni" + "".join(f"\n  {p}" for p in olusan))
-        from . import kur_git
-
-        with contextlib.suppress(YhHata, OSError):  # MOT-BAS-36c: kurulum sonrası özet bir kez; kurulumu bozmaz
-            if st := kur_git.sonu_ozeti_bir_kez(yukle(Path(a.kok or ".")), "kurulum"):
-                print("\n".join(st))
-        return 0
-    if a.komut == "goc":
-        from .ayar import kok_bul
-        from .goc import goc
-
-        kok = Path(a.kok) if a.kok else kok_bul(Path.cwd())
-        eski, yeni, yazildi = goc(kok, a.uygula)
-        if eski == yeni:
-            print(f"goc: biçim {yeni}, güncel")
-        elif yazildi:
-            print(f"goc: biçim {eski} -> {yeni} yazıldı")
-        else:
-            print(f"goc: biçim {eski} -> {yeni} gerekiyor (yazmak için: yh goc --uygula)")
-        return 0
-    if a.komut == "gizlilik":
-        from . import gizlilik
-
-        bulgular = gizlilik.denetle(Path(a.kok or "."))
-        for g in bulgular[:60]:
-            print(f"- {g.metin()}")
-        print(f"gizlilik: {'0 bulgu' if not bulgular else str(len(bulgular)) + ' bulgu'}")
-        return 0 if not bulgular else 1
+    if (ayarsiz := AYARSIZ_KOMUTLAR.get(a.komut)) is not None:
+        return ayarsiz(a)
     ayar = _ayar(a)
     from . import kuyruk
 
@@ -1278,6 +1307,12 @@ def calistir(argv: list[str]) -> int:
         print("kuyruğa alındı, sürücü bitince uygulanır (yh kos durum)")
         return 0
     kod = _calistir(a, ayar)
+    _sonrasi(a, ayar)
+    return kod
+
+
+def _sonrasi(a: argparse.Namespace, ayar: Ayar) -> None:
+    """Komut bittikten sonra: zincir bitiş kartı ve ağ yayımı (davranış MOT-VRM-9d öncesiyle aynı)."""
     # yarim göster kipi haritaya yazmaz
     salt = a.komut == "yarim" and not (a.uygula or a.sor or a.onay or a.tur or a.eylem == "tur" or a.hepsi)
     bitissiz = a.komut == "yarim" and (a.eylem == "bitis" or a.hepsi)  # --hepsi kartı kendi çıktısında verir
@@ -1286,7 +1321,7 @@ def calistir(argv: list[str]) -> int:
     salt = salt or (a.komut == "devir" and a.yazma)  # devir --yazma dosya yazmaz
     for u in ag.yay(ayar, a.komut, salt=salt):
         print(u, file=sys.stderr)
-    return kod
+    olay.arsivle_gerekirse(ayar.durum_dizini)  # günlük eşiği aştıysa arşive taşır (MOT-VRM-13)
 
 
 class _Ikiz:
@@ -1416,32 +1451,37 @@ def _sorgula_zincir(a: argparse.Namespace, ayar: Ayar) -> int:
     return 0
 
 
+def _ice_kapsam_ayarla(a: argparse.Namespace, ayar: Ayar) -> int:
+    """ice / kapsam / ayarla: kaynaktan içe alma ve tek alan ayarı."""
+    from . import ice, yeniden
+
+    if a.komut == "ice":
+        r = ice.ice_aktar(ayar, a.kuru)
+        print(", ".join(f"{k} {v}" for k, v in r.items()))
+    elif a.komut == "kapsam":
+        eksik = ice.kapsam(ayar)
+        for birim in eksik[:40]:
+            print(f"- {birim.anahtar} · {birim.baslik[:80]}")
+        kapanan = ice.kaynagi_kapanan(ayar)
+        for kod, baslik in kapanan[:20]:
+            print(f"~ {kod} kaynakta yok (kapandı / değişti): {baslik[:70]}")
+        print(
+            f"kapsam: {'boş' if not eksik else str(len(eksik)) + ' birim maddesiz'}"
+            + (f" · {len(kapanan)} maddenin kaynağı kapandı" if kapanan else "")
+        )
+        return 0 if not eksik else 1
+    else:
+        islem.alanlari_denetle({a.alan: a.deger})
+        yeniden.ayarla(ayar, a.id, a.alan, a.deger, a.neden)
+        print(f"{a.id} {a.alan}:: {a.deger}")
+    return 0
+
+
 def _calistir(a: argparse.Namespace, ayar: Ayar) -> int:
     from . import katman
 
     if a.komut in ("ice", "kapsam", "ayarla"):
-        from . import ice, yeniden
-
-        if a.komut == "ice":
-            r = ice.ice_aktar(ayar, a.kuru)
-            print(", ".join(f"{k} {v}" for k, v in r.items()))
-        elif a.komut == "kapsam":
-            eksik = ice.kapsam(ayar)
-            for birim in eksik[:40]:
-                print(f"- {birim.anahtar} · {birim.baslik[:80]}")
-            kapanan = ice.kaynagi_kapanan(ayar)
-            for kod, baslik in kapanan[:20]:
-                print(f"~ {kod} kaynakta yok (kapandı / değişti): {baslik[:70]}")
-            print(
-                f"kapsam: {'boş' if not eksik else str(len(eksik)) + ' birim maddesiz'}"
-                + (f" · {len(kapanan)} maddenin kaynağı kapandı" if kapanan else "")
-            )
-            return 0 if not eksik else 1
-        else:
-            islem.alanlari_denetle({a.alan: a.deger})
-            yeniden.ayarla(ayar, a.id, a.alan, a.deger, a.neden)
-            print(f"{a.id} {a.alan}:: {a.deger}")
-        return 0
+        return _ice_kapsam_ayarla(a, ayar)
     if a.komut == "yarim":
         return _yarim_kayitli(a, ayar)
     if a.komut == "yarim_":
