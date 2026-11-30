@@ -19,3 +19,11 @@ efor: sonnet-medium
   - efor:: sonnet-medium
   - sade:: Tasarım belgesi 'tavan yok' diyor; artık 2,5 M'de uyarı var, belge güncellensin.
   - bulundu:: mot-vrm-2d
+- [ ] **5d** J geçişini sorgula tara'ya bağla (GECISLER, test_sorgu_tara A–J, sorgu_uygula ONERI, reference/sorgula.md) [id:: mot-vrm-5d] ^mot-vrm-5d
+  - ust:: mot-vrm-5
+  - kabul:: yh sorgula tara J sayımını gösterir; test_sorgu_tara A–J; tam test yeşil (test)
+  - boyut:: S
+  - efor:: sonnet-medium
+  - dosyalar:: motor/yolharitasi/sorgu_tara.py, motor/yolharitasi/sorgu_uygula.py, tests/test_sorgu_tara.py, skills/yh/reference/sorgula.md
+  - sade:: Belge ve dizin denetimi sorgu taramasıyla kendiliğinden çalışır.
+  - bulundu:: mot-vrm-5b

@@ -7,6 +7,7 @@ Her bulgu `{gecis, onem, ozet, kanit}`; kanıt `dosya:satır` (kök'e göreli). 
 
 from __future__ import annotations
 
+import os
 import re
 from pathlib import Path
 from typing import Any
@@ -215,7 +216,134 @@ def gecis_i(ayar: Ayar, h: Harita, kararlar: list[bilgi.Karar]) -> list[dict[str
     return sonuc
 
 
-GECIS_FONKSIYONLARI = (gecis_a, gecis_b, gecis_c, gecis_d, gecis_e, gecis_f, gecis_g, gecis_h, gecis_i)
+# J geçişi (MOT-VRM-5b, R-07): tasarım belgesinin §3 ağacı ve üst Durum satırı ↔ gerçek dizin. Yalnız okur, rapor eder.
+TASARIM = "docs/TASARIM.md"
+_BOLUM_3 = re.compile(r"^##\s+3\.")
+_AGAC_YOL = re.compile(r"(?P<yol>[^\s·]+(?:\s+·\s+[^\s·]+)*)(?:\s{2,}|$)")  # "a.py · b.py   açıklama"
+_YOL_GIBI = re.compile(r"[\w.\-*?|/]+")
+_YER_TUTUCU = ("<", ">", "{", "}", "…", "...", "\\", ":")
+_DURUM = re.compile(r"^-\s+\*\*Durum[^*]*\*\*")
+_DIZIN_YOL = re.compile(r"`((?:[\w.\-]+/)+)`")
+_KOD_YOK = re.compile(r"\b(?:henüz\s+)?kod\s+(?:yok|yazılmadı)\b|\byalnız\s+tasarım\b", re.IGNORECASE)
+_KOD_UZANTI = {".py", ".js", ".ts", ".go", ".rs", ".java", ".c", ".cpp", ".cs", ".kt", ".swift", ".rb", ".php"}
+_ATLA_DIZIN = {"node_modules", "__pycache__", "venv", "vendor", "tests", "test"}
+
+
+def _agac_blogu(satirlar: list[str]) -> list[tuple[int, str]]:
+    """§3 bölümündeki ilk dilsiz kod bloğu (```); (1 tabanlı satır no, satır). Dilli blok (```toml) örnektir, atlanır."""
+    bolum = False
+    blok: list[tuple[int, str]] | None = None
+    for no, satir in enumerate(satirlar, 1):
+        if satir.startswith("## "):
+            if bolum:
+                break
+            bolum = bool(_BOLUM_3.match(satir))
+            continue
+        if not bolum:
+            continue
+        if blok is None:
+            if satir.strip() == "```":
+                blok = []
+            continue
+        if satir.strip().startswith("```"):
+            return blok
+        blok.append((no, satir))
+    return []
+
+
+def _acilim(yol: str) -> list[str]:
+    """`a/b|c/` → [`a/b/`, `a/c/`]: kesim içi seçenekler açılır."""
+    sonuc = [""]
+    for parca in yol.split("/"):
+        sonuc = [s + p for s in sonuc for p in parca.split("|")]
+        sonuc = [s + "/" for s in sonuc]
+    return [s[:-1] for s in sonuc]  # son eklenen "/" yolun kendisinde yoktu
+
+
+def _var_mi(kok: Path, yol: str) -> bool:
+    ad = yol.rstrip("/")
+    if any(c in ad for c in "*?"):
+        return any(kok.glob(ad))
+    hedef = kok / ad
+    return hedef.is_dir() if yol.endswith("/") else hedef.exists()
+
+
+def agac_yollari(satirlar: list[str]) -> list[tuple[int, str]]:
+    """§3 ağacının ilk sütunundaki yollar (satır no, yol). Kök satırı (girintisiz), açıklama devamı (açıklama sütununa
+    girintili), yer tutucu (`<…>`, `{…}`, `…`, mutlak yol) ve yol olmayan sözcük alınmaz; alt girinti üst dizine eklenir."""
+    sonuc: list[tuple[int, str]] = []
+    ust: list[tuple[int, str]] = []  # (girinti, dizin)
+    aciklama_sutunu = -1
+    for no, satir in _agac_blogu(satirlar):
+        govde = satir.lstrip()
+        girinti = len(satir) - len(govde)
+        if not govde or girinti == 0:
+            continue
+        if aciklama_sutunu >= 0 and girinti >= aciklama_sutunu - 2:
+            continue  # önceki satırın açıklaması sürüyor
+        e = _AGAC_YOL.match(govde)
+        if e is None:
+            continue
+        aciklama_sutunu = girinti + e.end() if e.end() < len(govde) else -1
+        while ust and ust[-1][0] >= girinti:
+            ust.pop()
+        onek = ust[-1][1] if ust else ""
+        for parca in e["yol"].split("·"):
+            yol = parca.strip()
+            if any(t in yol for t in _YER_TUTUCU) or not _YOL_GIBI.fullmatch(yol) or ("/" not in yol and "." not in yol):
+                continue
+            sonuc += [(no, onek + y) for y in _acilim(yol)]
+        if e["yol"].endswith("/") and "·" not in e["yol"] and "|" not in e["yol"]:
+            ust.append((girinti, onek + e["yol"]))
+    return sonuc
+
+
+def _durum_satirlari(satirlar: list[str]) -> list[tuple[int, str]]:
+    """İlk `## ` başlığından önceki `- **Durum:**` maddesi ve girintili devam satırları."""
+    sonuc: list[tuple[int, str]] = []
+    for no, satir in enumerate(satirlar, 1):
+        if satir.startswith("## "):
+            break
+        if sonuc:
+            if satir.startswith((" ", "\t")) and satir.strip() and not satir.lstrip().startswith("- "):
+                sonuc.append((no, satir))
+                continue
+            break
+        if _DURUM.match(satir):
+            sonuc.append((no, satir))
+    return sonuc
+
+
+def _kod_var(kok: Path) -> bool:
+    """Kökte (gizli, bağımlılık ve test dizinleri dışında) en az bir kaynak kod dosyası var mı; ilkinde durur."""
+    for _dizin, altlar, dosyalar in os.walk(kok):
+        altlar[:] = [a for a in altlar if not a.startswith(".") and a not in _ATLA_DIZIN]
+        if any(Path(d).suffix in _KOD_UZANTI for d in dosyalar):
+            return True
+    return False
+
+
+def gecis_j(ayar: Ayar, h: Harita, kararlar: list[bilgi.Karar]) -> list[dict[str, Any]]:
+    """Tasarım belgesi §3 ağacında ya da Durum satırında anılan yol diskte yok; Durum 'kod yok' derken kod var."""
+    dosya = ayar.kok / TASARIM
+    if not dosya.is_file():
+        return []
+    satirlar = dosya.read_text(encoding="utf-8").splitlines()
+    sonuc = []
+    for no, yol in agac_yollari(satirlar):
+        if not _var_mi(ayar.kok, yol):
+            sonuc.append(_b("J", "ORTA", f"TASARIM §3 ağacı var olmayan yolu anıyor: {yol}", f"{TASARIM}:{no}"))
+    for no, satir in _durum_satirlari(satirlar):
+        for yol in _YOL.findall(satir) + _DIZIN_YOL.findall(satir):
+            if not any(c in yol for c in "*<>{}") and not _var_mi(ayar.kok, yol):
+                sonuc.append(_b("J", "ORTA", f"TASARIM Durum satırı var olmayan yolu anıyor: {yol}", f"{TASARIM}:{no}"))
+        e = _KOD_YOK.search(satir)
+        if e and _kod_var(ayar.kok):
+            sonuc.append(_b("J", "ORTA", f"TASARIM Durum satırı '{e.group(0)}' diyor ama kaynak kod var", f"{TASARIM}:{no}"))
+    return sonuc
+
+
+GECIS_FONKSIYONLARI =(gecis_a, gecis_b, gecis_c, gecis_d, gecis_e, gecis_f, gecis_g, gecis_h, gecis_i)
 
 
 def tara(ayar: Ayar, h: Harita) -> dict[str, Any]:

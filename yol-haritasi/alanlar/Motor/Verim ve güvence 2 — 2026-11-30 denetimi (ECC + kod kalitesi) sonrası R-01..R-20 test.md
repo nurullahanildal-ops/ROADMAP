@@ -66,12 +66,14 @@ efor: sonnet-medium
     - dosyalar:: docs/TASARIM.md
     - sade:: Tasarım belgesinin başı ve klasör ağacı bugünkü kodu doğru anlatır.
     - kanit:: test 190/190 (TASARIM okuyan modüller + test_eklenti) · ölçüm: §3 ağacındaki her yol diskte var (sablonlar 2, reference 10 dosya, 7 kanca olayı); 'Kod yok' satırı kaldırıldı, durum haritaya bırakıldı · dosya: docs/TASARIM.md
-  - [ ] **5b** Sorgula J geçişi: TASARIM §3 ağacı ve durum satırı ↔ gerçek dizin (R-07) [id:: mot-vrm-5b] ^mot-vrm-5b
+  - [x] **5b** Sorgula J geçişi: TASARIM §3 ağacı ve durum satırı ↔ gerçek dizin (R-07) [id:: mot-vrm-5b] ^mot-vrm-5b
     - kabul:: J geçişi §3 kod bloğundaki yolları ve Durum satırını gerçekle karşılaştırır; yalnız rapor eder, belgeye ya da koda dokunmaz; yer tutucu / örnek yollar yanlış pozitif vermez; bulgu dosya:satır kanıtlı; testli
     - boyut:: M
     - efor:: opus-high
     - dosyalar:: motor/yolharitasi/sorgu_tara.py, tests/test_sorgu_tara_j.py
     - sade:: Belgede anlatılan klasör ya da dosya yoksa sorgu bunu kanıtıyla söyler.
+    - kanit:: test 24/24 (test_sorgu_tara_j 11 + test_sorgu_tara 13); tam takım 1577 test, kalan 1 hata önceden var: test_baslatici PreCompact (hooks/ değişmedi) · ölçüm: gerçek docs/TASARIM.md §3'ten 21 yol ayrıştı, 0 yanlış pozitif · ruff temiz, mypy 109 dosya temiz · dosya: motor/yolharitasi/sorgu_tara.py, tests/test_sorgu_tara_j.py · tara()'ya bağlama ayrı madde MOT-VRM-5d (test_sorgu_tara A–I sabit, sınır dışı)
+    - bulunan:: 0/1
   - [!] **5c** Devir kartı canlı durumla çelişmesin (R-18) [id:: mot-vrm-5c] [dependsOn:: mot-vrm-4a] ^mot-vrm-5c
     - kabul:: _durum/devir.md ile canlı oran / sıradaki farklıysa okuyan yüzey canlıyı ya da 'bayat' işaretini gösterir; bilgi sahipliği değişmez; testli
     - boyut:: S
