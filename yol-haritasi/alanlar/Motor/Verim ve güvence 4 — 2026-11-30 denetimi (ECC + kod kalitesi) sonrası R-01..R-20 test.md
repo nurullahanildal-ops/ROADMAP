@@ -59,9 +59,10 @@ efor: sonnet-medium
   - efor:: sonnet-medium
   - bulundu:: mot-vrm-8a
   - kanit:: S-0047 doğrulandı: bitis.py, yarim.py, taban.py ve test dosyası temiz (git status boş), git diff --cached boş, bitis/yarim 3fb1c1b ile commit'li (K-0182), MOT-VRM-4a [x]; yh kapat S-0047 yapıldı
-- [ ] **18** İstek I-0013: sorun S-0048 için çözüm üret [id:: mot-vrm-18] ^mot-vrm-18
+- [x] **18** İstek I-0013: sorun S-0048 için çözüm üret [id:: mot-vrm-18] ^mot-vrm-18
   - oncelik:: P0
   - kaynak:: istek I-0013
   - sade:: Panelden gelen sorun isteği çözülür.
   - efor:: sonnet-medium
   - bulundu:: mot-vrm-9b
+  - kanit:: S-0048 doğrulandı: harita/kokpit.js ve eklenti/yh-harita/extension.js temiz (git status boş), git diff --cached boş, kokpit.js f8298f0 ile commit'li, MOT-VRM-4a [x]; yh kapat S-0048 yapıldı

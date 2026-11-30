@@ -61,14 +61,14 @@ efor: sonnet-medium
     - dosyalar:: pyproject.toml
     - sade:: Fazla karmaşık işlev ve sessiz yutulan hata raporlanır; eski kod zorla değişmez.
     - kanit:: dosya: pyproject.toml · ölçüm rapor kipi: C901 44, BLE001 9, RUF100 8 bulgu; ruff check . yeşil
-  - [!] **9b** JS @ts-check ve JSDoc: kokpit.js ve extension.js (R-13, K-0176) [id:: mot-vrm-9b] [dependsOn:: mot-vrm-4a] ^mot-vrm-9b
+  - [ ] **9b** JS @ts-check ve JSDoc: kokpit.js ve extension.js (R-13, K-0176) [id:: mot-vrm-9b] [dependsOn:: mot-vrm-4a] ^mot-vrm-9b
     - kabul:: iki dosyada // @ts-check; gerekli JSDoc tipleri; davranış, CSP ve kaçış aynı; npm bağımlılığı yok; node testleri yeşil
     - boyut:: M
     - efor:: sonnet-medium
     - dosyalar:: harita/kokpit.js, eklenti/yh-harita/extension.js
     - sade:: Panel kodunun tip hataları bağımlılık eklemeden editörde yakalanır.
     - sorun:: S-0048
-    - bulunan:: 0/1
+    - bulunan:: 1/1
   - [x] **9c** Olay günlüğü arşiv / özet: geriye uyumlu (R-14) [id:: mot-vrm-9c] ^mot-vrm-9c
     - kabul:: arşiv tekrar çalıştırılabilir ve güvenli; kimlik ve sıra korunur; olay.oku eski + arşiv kayıtları aynı sonucu verir; silme yok; testli
     - boyut:: M
