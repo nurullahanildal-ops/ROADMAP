@@ -26,14 +26,15 @@ efor: opus-high
     - sade:: Eksik adım denetimi plan aşamasını da tanır.
     - efor:: opus-high
     - kanit:: test 8/8 tests/test_bosluk.py (yeni: test_planlar_asamasi_eksik_kismen_var) · ilgili 25/25 (bosluk, hat_plan, faktor, faktor_yarim, faktor_tablo) · tüm test 1445: 1441 geçti, 4 önceki/ilgisiz hata (K-0124 dosya adı ×2 kasa_temiz+bekci, webview ×2 HEAD'de de düşer) · ruff temiz · mypy temiz · dosya: motor/yolharitasi/bosluk.py
-- [ ] **42** Testler ve belge [id:: mot-bas-42] [dependsOn:: mot-cek-15] ^mot-bas-42
+- [x] **42** Testler ve belge [id:: mot-bas-42] [dependsOn:: mot-cek-15] ^mot-bas-42
   - kaynak:: [[F-0031 Faktör planları mimari, teknoloji, backend, UI UX düzeni ayrı plan]]
   - sade:: Faktör planları testle denetlenir ve tasarım belgesine yazılır.
   - efor:: sonnet-medium
-  - [ ] **42a** Testler ve TASARIM bölümü [id:: mot-bas-42a] ^mot-bas-42a
+  - [x] **42a** Testler ve TASARIM bölümü [id:: mot-bas-42a] ^mot-bas-42a
     - kaynak:: [[F-0031 Faktör planları mimari, teknoloji, backend, UI UX düzeni ayrı plan]]
     - sade:: Planların testleri yazılır, nasıl çalıştığı belgeye eklenir.
     - efor:: opus-high
+    - kanit:: test 3/3 tests/test_faktor_akis.py (uçtan uca yeni + yarım proje, imza kenar durumları) · ilgili 44/44 (gizlilik, faktor_akis, faktor, faktor_tablo, faktor_yarim, hat_plan, bosluk) · tüm test 1448: 1443 geçti, 5 hata; biri bu testin e-posta benzeri dizesiydi (düzeltildi, gizlilik 16/16), 4 önceki/ilgisiz (K-0124 dosya adı ×2 bekci+kasa_temiz, webview ×2) · ruff temiz · mypy temiz · dosya: docs/TASARIM.md (§25 planlar aşaması)
 - [ ] **43** Üretim [id:: mot-bas-43] ^mot-bas-43
   - kaynak:: [[F-0032 Brandkit oluşturucu token, tema, kontrast]]
   - sade:: Projenin renk, yazı ve tema dili tek yerden üretilir.

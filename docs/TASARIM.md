@@ -1070,7 +1070,8 @@ sürüm, `quest3_kask`).
 Kod yazılmadan önce yapılacak her şey sırayla, Claude'un sorularıyla kurulur; plan bitince kod başlar.
 
 - **Aşamalar** şablondadır (`sablonlar/yazilim/sablon.toml` `[[asama]]`; proje kendi listesini `.yolharitasi.toml`'a yazabilir):
-  amac → skill → benzer → indirme → dallar → kararlar → test → guvenlik → hesap → risk → maddeler → duzen → sorgu → kapanis.
+  amac → skill → benzer → indirme → dallar → kararlar → planlar → test → guvenlik → hesap → risk → maddeler → duzen → sorgu →
+  kapanis.
 - **`yh hat kur --alan <KAT-ALAN> [--dal UI,BE]`** aşamaları bir üst madde altında zincir olarak açar (`hat::`, `asama::`). Son aşama
   `kapi:: kod` + `kisi:: onay` taşır; kişi onayı (`onay::`) ve kanıtla kapanır (`onay::` yoksa `bitti` reddedilir, `[ ]`
   ya da `--zorla` ile başlamış olsa da).
@@ -1093,6 +1094,31 @@ Kod yazılmadan önce yapılacak her şey sırayla, Claude'un sorularıyla kurul
   geçirir (aynı konuda önceki karar CEVAP; `yh cevap` konuyu karar notuna yazar). Brandkit izi yoksa `yh hat kararlar istem`
   amaçtan örnek tasarım dili istemi verir. Gereksiz konu `gec --neden` (`gec::`). `yh hat kararlar kapat` bütün konular cevaplıyken
   hepsini birlikte kapatır; eksik ya da cevapsız konu varsa hiçbirine dokunmaz (aşama erken bitmez).
+- **Planlar aşaması: faktör planları** (F-0031, MOT-BAS-40–42): mimari, teknoloji, backend ve UI/UX için ayrı, onaylı, bölüm
+  bölüm okunan plan. Kararlar tek cümledir; plan onların nasıl yapılacağını yazar ve iş sırasında yalnız gereken bölümü okutur.
+  - **Tablo** (40a): şablonun `[[faktor]]` (kod, baslik, sade) + ortak `faktor_bolum` başlıkları (Bağlam, Seçenekler, Karar, Yapı,
+    Riskler, Açık sorular); projenin `.yolharitasi.toml`'u aynı anahtarlarla bunların yerine geçer. Kod küçük ASCII olur (dosya
+    adı), tekrar ya da boş başlık hata verir.
+  - **Dosya ve onay** (40b): her plan `planlar/<faktör>.md` (bilgi katmanının `plan` klasörü). `yh hat planlar ekle --sablon |
+    <faktör>` maddeyi açar (`faktor::`), `gec <faktör> --neden` gereksiz faktörü geçer, `taslak` dosyayı boş bölümlerle yazar
+    (var olanın üstüne yazmaz). Claude bölümleri amaç, benzer kartı, kararlar ve dallardan doldurur. `sor` bütün planları tek
+    soruda kişiye sorar (her zaman: plan karardır; boş plan sorulmaz) ve aşamaya `imza::` yazar. `uygula` her plan dosyasının ön
+    bilgisine `imza:` (gövde özeti: ön bilgi, satır sonu ve boşluk sonu sayılmaz) + `onay: K-NNNN` yazar, maddeleri `kişi: onay ·
+    dosya:` kanıtıyla kapatır, geçilenleri iptal eder; hepsi geçildiyse onay gerekmez, aşama geçilir. Plan durumu: `yok` ·
+    `taslak` (imza yok) · `degisti` (gövde imzayı tutmuyor) · `onayli`. Onaydan sonra gövde değişirse hem aşama onayı hem plan
+    onayı düşer.
+  - **Kaynak** (40c): yalnız onaylı planın dolu bölümleri kaynak olur. `yh hat maddeler sor` kaynaksız dal maddesine en çok kök
+    paylaşan bölümü `kaynak:: [[planlar/<faktör>#<bölüm>]]` yazar (elle yazılan kaynağa dokunmaz; `Açık sorular` bağlanmaz:
+    cevapsız soru karar değil). `yh kaynak <ID>` yalnız o bölümü okur (bölüm adının başı yeter); plan onaysızsa `plan onaysız
+    (<durum>): karar değil, taslak` uyarısı verir. Kaynak yazımı maddeler onay imzasını bozmaz.
+  - **Yarım proje** (41a): `yh hat planlar yarim [mimari|backend]` `yh yarim mimari / backend / yapi` bulgularını (salt okuma,
+    gizli değer yazılmaz) plan taslağına yazar: var olan `Bağlam`'a, her bulgu tek satır `var olan · öneri · değişim maliyeti`
+    (düşük ≤ 2 dosya, orta ≤ 9, yüksek ≥ 10 ya da çekirdek klasör) `Seçenekler` / `Yapı` / `Riskler`'e. `Karar` boş kalır (kişinin);
+    dolu bölüme, onaylı ya da onaydan sonra değişmiş plana dokunulmaz. Boşluk analizi (41b) aşamayı tanır: madde yoksa
+    `ekle --sablon` (yarım projede `yarim`), onaysızsa `sor` önerir; kişiye kendisi sormaz.
+  - **Testler** (42a): `test_faktor_tablo`, `test_hat_plan`, `test_faktor`, `test_faktor_yarim`, `test_bosluk` parçaları;
+    `test_faktor_akis` uçtan uca (yeni proje: taslak → onay → dal maddesine kaynak → sonradan değişiklik; yarım proje: bulgu →
+    onay → onaylı plan korunur) ve imza kenar durumları.
 - **Test aşaması** (MOT-BAS-1l): `yh hat test ekle --sablon` komut önerilerini (projede bilinen `[tarif]` / profil önde, eksik ad
   şablonun `[[test_komut]]` listesinden `dil` kararına göre), `yh hat test ekle <ad> --komut …` projeye özgü komutu aşamanın altına
   açar (`tarif::`, `komut::`). Bitti tanımı ayarınki; projeye özgüyse `yh hat test tanim "<madde>; …"` (`tanim::`). Kanıt biçimi
