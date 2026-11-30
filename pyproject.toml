@@ -14,6 +14,15 @@ src = ["motor", "tests"]
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP", "SIM"]
 
+# Rapor kipi (R-12): varsayılan `ruff check .` bu kurallarla KIRILMAZ; ayrı komut:
+#   uvx ruff check . --extend-select C901,BLE,RUF100 --exit-zero --statistics
+# Yeni/dokunulan kodda uygulama: C901 eşiği aşılırsa işlevi böl; BLE001 için dar istisna
+# yakala, gerekiyorsa `# noqa: BLE001 — gerekçe`; RUF100 artık gereksiz noqa'yı gösterir, elle sil.
+# Eski kod toplu `--fix` ile düzeltilmez; dosyaya dokunulurken o dosyanın bulguları temizlenir.
+
+[tool.ruff.lint.mccabe]
+max-complexity = 12
+
 [tool.mypy]
 python_version = "3.11"
 strict = true

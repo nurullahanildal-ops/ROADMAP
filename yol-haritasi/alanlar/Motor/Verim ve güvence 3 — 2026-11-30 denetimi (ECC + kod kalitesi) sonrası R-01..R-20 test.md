@@ -53,12 +53,13 @@ efor: sonnet-medium
   - efor:: sonnet-medium
   - oncelik:: P3
   - sade:: Kod denetimleri genişler; günlük büyürken bozulmaz; komut davranışı aynı kalır.
-  - [ ] **9a** Ruff C901, BLE, RUF100 önce rapor kipinde (R-12) [id:: mot-vrm-9a] ^mot-vrm-9a
+  - [x] **9a** Ruff C901, BLE, RUF100 önce rapor kipinde (R-12) [id:: mot-vrm-9a] ^mot-vrm-9a
     - kabul:: kurallar ayrı komutla rapor verir; varsayılan ruff check yeşil kalır; yeni kodda uygulama yolu belgeli; eski kod otomatik düzeltilmez
     - boyut:: S
     - efor:: sonnet-medium
     - dosyalar:: pyproject.toml
     - sade:: Fazla karmaşık işlev ve sessiz yutulan hata raporlanır; eski kod zorla değişmez.
+    - kanit:: dosya: pyproject.toml · ölçüm rapor kipi: C901 44, BLE001 9, RUF100 8 bulgu; ruff check . yeşil
   - [!] **9b** JS @ts-check ve JSDoc: kokpit.js ve extension.js (R-13, K-0176) [id:: mot-vrm-9b] [dependsOn:: mot-vrm-4a] ^mot-vrm-9b
     - kabul:: iki dosyada // @ts-check; gerekli JSDoc tipleri; davranış, CSP ve kaçış aynı; npm bağımlılığı yok; node testleri yeşil
     - boyut:: M
