@@ -74,12 +74,14 @@ efor: sonnet-medium
     - dosyalar:: motor/yolharitasi/olay.py, tests/test_olay_arsiv.py
     - sade:: Olay kaydı büyüdükçe yavaşlamaz; eski olay kaybolmaz.
     - kanit:: test 9/9 (tests/test_olay_arsiv.py); tam paket 1602 test, tek hata test_hooks_json_iki_platform HEAD'de de kırık (yh kos onceki-test); ruff temiz; mypy temiz 109 dosya; ölçüm: gerçek günlük kopyası 4915 olay arşiv sonrası oku aynı liste, canlı okuma 0.08 ms; dosya: motor/yolharitasi/olay.py
-  - [ ] **9d** CLI dağıtıcısı: komut → işlev eşlemesi, davranış değişmeden küçük bölme (R-19) [id:: mot-vrm-9d] ^mot-vrm-9d
+    - bulunan:: 0/1
+  - [x] **9d** CLI dağıtıcısı: komut → işlev eşlemesi, davranış değişmeden küçük bölme (R-19) [id:: mot-vrm-9d] ^mot-vrm-9d
     - kabul:: önce komut → işlev eşlemesi çıkar; bölme küçük, testli, geri alınabilir; bütün CLI testleri aynı; yardım çıktısı aynı
     - boyut:: M
     - efor:: opus-high
     - dosyalar:: motor/yolharitasi/cli.py, tests/test_cli_esleme.py
     - sade:: Komut çalıştırma kodu küçük parçalara ayrılır; komutların yaptığı değişmez.
+    - kanit:: test 10/10 tests/test_cli_esleme.py (80 komutun hepsi bir dala bağlı, ayarsız komut ayar yüklemez, sonrası bir kez); tam takım 1611/1612, tek hata test_hooks_json_iki_platform bölmeden önce de vardı (onceki-test kayıtlı); yardım çıktısı 80 komut birebir aynı (önce/sonra cmp); ruff + mypy temiz; C901 calistir 17 -> eşik altı, _calistir 71 -> 67; dosya: motor/yolharitasi/cli.py
 - [ ] **11** kos.md bağlam penceresi satırı ve proje ayarına [kos.pencere_tahmin] örneği (R-05 sonrası) [id:: mot-vrm-11] ^mot-vrm-11
   - efor:: sonnet-medium
   - sade:: Belgede eski 200 bin varsayılanı duruyor; düzeltilsin, ayara model tahmini örneği girsin.
