@@ -3,9 +3,11 @@ tur: sorun
 id: S-0046
 madde: mot-vrm-6a
 sorun_turu: engel
-durum: acik
+durum: kapali
 tarih: 2026-11-30
 cozum: mot-vrm-4a
+kapanis: 2026-11-30
+ders: C:\Projeler\yol-haritasi\yol-haritasi\hafiza\Tekrar eden sorun dokunulacak dosyada başka oturumun commit'.md
 ---
 # S-0046 Dokunulacak dosyada başka oturumun commit'siz değişikliği var
 

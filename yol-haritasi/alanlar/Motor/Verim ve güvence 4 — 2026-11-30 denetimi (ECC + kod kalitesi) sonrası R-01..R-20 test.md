@@ -45,12 +45,13 @@ efor: sonnet-medium
   - efor:: sonnet-medium
   - bulundu:: mot-vrm-5c
   - kanit:: S-0045 doğrulandı: git diff --cached boş, devir.py commit'li (a1b3adb), MOT-VRM-4a [x]; yh kapat S-0045 yapıldı
-- [ ] **16** İstek I-0011: sorun S-0046 için çözüm üret [id:: mot-vrm-16] ^mot-vrm-16
+- [x] **16** İstek I-0011: sorun S-0046 için çözüm üret [id:: mot-vrm-16] ^mot-vrm-16
   - oncelik:: P0
   - kaynak:: istek I-0011
   - sade:: Panelden gelen sorun isteği çözülür.
   - efor:: sonnet-medium
   - bulundu:: mot-vrm-6a
+  - kanit:: S-0046 doğrulandı: devir.py commit'li (a1b3adb), git diff --cached boş, ayar.py ve test dosyası temiz, MOT-VRM-4a [x]; yh kapat S-0046 yapıldı
 - [ ] **17** İstek I-0012: sorun S-0047 için çözüm üret [id:: mot-vrm-17] ^mot-vrm-17
   - oncelik:: P0
   - kaynak:: istek I-0012

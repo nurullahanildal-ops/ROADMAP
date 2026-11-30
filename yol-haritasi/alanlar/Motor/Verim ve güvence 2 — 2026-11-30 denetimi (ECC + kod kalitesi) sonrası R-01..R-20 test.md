@@ -89,11 +89,11 @@ efor: sonnet-medium
   - oncelik:: P2
   - kaynak:: [[K-0174 Denetim K1 sağlayıcı bağımsızlığı nasıl olsun]]
   - sade:: Motor Claude'a özgü ayrıntıyı tek yerden alır; model ve efor ayardan seçilir.
-  - [!] **6a** Model ve efor kademeleri ayardan okunsun; varsayılan aynı (K-0175) [id:: mot-vrm-6a] [dependsOn:: mot-vrm-4a] ^mot-vrm-6a
+  - [ ] **6a** Model ve efor kademeleri ayardan okunsun; varsayılan aynı (K-0175) [id:: mot-vrm-6a] [dependsOn:: mot-vrm-4a] ^mot-vrm-6a
     - kabul:: kademeler ve model görünen adları ayardan; ayar yoksa bugünkü değerler; tekrar denemede +1 kademe korunur; geçersiz ayar anlaşılır hata; testli
     - boyut:: M
     - efor:: opus-high
     - dosyalar:: motor/yolharitasi/devir.py, motor/yolharitasi/ayar.py, tests/test_efor_kademe.py
     - sade:: Hangi işte hangi modelin çalışacağı ayardan değiştirilebilir.
     - sorun:: S-0046
-    - bulunan:: 0/1
+    - bulunan:: 1/1
