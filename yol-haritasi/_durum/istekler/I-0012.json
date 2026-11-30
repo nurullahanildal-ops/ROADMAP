@@ -2,9 +2,9 @@
  "id": "I-0012",
  "tur": "sorun",
  "hedef": "S-0047",
- "durum": "yapılıyor",
+ "durum": "çözüldü",
  "metin": "",
  "zaman": "2026-11-30T20:04:27+03:00",
  "madde": "mot-vrm-17",
- "kanit": ""
+ "kanit": "S-0047 doğrulandı: bitis.py, yarim.py, taban.py ve test dosyası temiz (git status boş), git diff --cached boş, bitis/yarim 3fb1c1b ile commit'li (K-0182), MOT-VRM-4a [x]; yh kapat S-0047 yapıldı"
 }

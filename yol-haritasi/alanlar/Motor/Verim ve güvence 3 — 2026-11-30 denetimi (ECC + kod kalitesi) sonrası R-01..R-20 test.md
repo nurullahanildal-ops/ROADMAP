@@ -40,14 +40,14 @@ efor: sonnet-medium
   - efor:: opus-high
   - oncelik:: P2
   - sade:: Yarım proje işi bitince başlangıçla son durum kanıtla karşılaştırılır.
-  - [!] **8a** Yarım hat bitişinde taban yeniden alınsın; önce / sonra kıyası (R-09) [id:: mot-vrm-8a] [dependsOn:: mot-vrm-4a] ^mot-vrm-8a
+  - [ ] **8a** Yarım hat bitişinde taban yeniden alınsın; önce / sonra kıyası (R-09) [id:: mot-vrm-8a] [dependsOn:: mot-vrm-4a] ^mot-vrm-8a
     - kabul:: bitiş kartı öncesi taban yeniden (kişi onaylı) alınır; bulgular kapanan / açık / yeni diye ayrılır; test sonucu ve değişen dosyalar karşılaştırılır; gerekçesiz wont-fix reddedilir; testli
     - boyut:: M
     - efor:: opus-high
     - dosyalar:: motor/yolharitasi/bitis.py, motor/yolharitasi/taban.py, tests/test_yeniden_denetim.py
     - sade:: Başta bulunan eksiklerin gerçekten giderildiği sonda yeniden bakılarak gösterilir.
     - sorun:: S-0047
-    - bulunan:: 0/1
+    - bulunan:: 1/1
 - [ ] **9** Aşama 8 — kalite ve bakım (R-12, R-13, R-14, R-19) [id:: mot-vrm-9] [dependsOn:: mot-vrm-1] ^mot-vrm-9
   - kabul:: yeni lint kuralları raporlanabiliyor; JS denetimi çalışıyor; olay günlüğü geriye uyumlu; CLI davranışları değişmemiş
   - boyut:: L
