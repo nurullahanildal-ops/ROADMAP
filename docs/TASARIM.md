@@ -3,7 +3,7 @@
 - **Durum:** tasarım onaylı (kişi kararları 2026-11-26, §19). Kod yok; ilk adım Y1 (§16).
 - **Tek kaynak:** bu dosya. Köken istek, pilot ölçümleri ve kurulum promptu pilot projenin kendi planındadır; bu depoda
   tutulmaz (K-0019).
-- **İlk pilot:** büyük, yarım bir yazılım projesi (Python + ses + arayüz). İkinci proje: `quest3_kask` (3B / donanım).
+- **İlk pilot:** büyük, yarım bir yazılım projesi (Python + ses + arayüz). İkinci proje: 3B / donanım projesi.
 
 ## 0. Amaç ve kullanım (kişi için)
 
@@ -194,7 +194,7 @@ Amaç: şirketin bütün ajanları tek ekranda, ne yaptıkları görünür.
   - `soru`, `sorun`, `dogrulama` (komut), `dosyalar` (paralel iş için);
   - `bulundu` (iş sırasında bulunduysa: hangi maddede), `onay:: havuz` (fikir; sıraya girmez).
 - **Kategoriler** şablondan gelir. Yazılım şablonu örneği (ilk pilottan, 17 tane); içe aktarma sonunda küçük kalanlar birleşir:
-  - UI / UX, XR / Quest 3, Ses, Backend / Çekirdek, Ajanlar ve Şirket, Beyin ve modeller, Hafıza ve öğrenme;
+  - UI / UX, XR / gözlük, Ses, Backend / Çekirdek, Ajanlar ve Şirket, Beyin ve modeller, Hafıza ve öğrenme;
   - Kendini geliştirme, Ayarlar ve cihazlar, Güvenlik ve onay, Atölye / 3B / tarama, Medya, Sosyal / PR;
   - Altyapı, Test / ölçüm, Yönetim ve kararlar, Dış departmanlar (yalnız bağlantı).
   
@@ -616,7 +616,7 @@ Kişinin kararı: "CLAUDE.md'de olması gerekenler kalır, skill gerektiğinde o
 **Çok proje (ikinci projeyle):**
 - proje kaydı `~/.yolharitasi/projeler.toml` ve `yh portfoy` (her projenin imleç satırı);
 - bütün projeler için tek soru listesi;
-- projeler arası bağımlılık (`quest3:XR-APK-2`, salt okunur);
+- projeler arası bağımlılık (`ikinci:ALAN-2`, salt okunur);
 - BEYİN kasasında portföy notu (`obsidian://` bağlantılarıyla).
 
 **Sonra:**
@@ -653,7 +653,7 @@ vermiyor. Bunlar yine yazılmak zorunda kalacağı için hazır araç benimsemek
 | **Y6** | pilot proje | CLAUDE.md ↔ skill uyarlaması (§12), açılışın yeniden ölçülmesi | §17 ölçütleri |
 | **Y7** | pilot proje | İlk 30 maddenin kişiyle gözden geçirilmesi, `anlik "onay"`; iki hafta kullanım ve §17 ölçümleri (içe aktarma v2.3'te Y5'e geçti) | kişi onayı; §17 ölçütleri |
 | **Y8** | — | Ayrı onayla: kademe 2–3 sürücüler; pilotun geliştirme istek kutusu → fikir hattı bağlantısı | — |
-| **Y9** | bu depo + `quest3_kask` | Herkese açık sürüm (§22.6: README TR / EN, "Claude için kurulum", lisans, bağlayıcılar varsayılan kapalı) + ikinci proje **"projeme kur" akışıyla** kurulur (akışın gerçek sınavı) | kurulum planı kişi onayından önce hiçbir dosya yazmadı; `yh kapsam` boş; push kişinin |
+| **Y9** | bu depo + ikinci proje | Herkese açık sürüm (§22.6: README TR / EN, "Claude için kurulum", lisans, bağlayıcılar varsayılan kapalı) + ikinci proje **"projeme kur" akışıyla** kurulur (akışın gerçek sınavı) | kurulum planı kişi onayından önce hiçbir dosya yazmadı; `yh kapsam` boş; push kişinin |
 
 Y1'den itibaren bu depo kendi yöntemiyle ilerler: her oturum sonunda motorun kendi haritasından `devir` kartı üretilir (Y2'ye kadar
 basit sürümü).
@@ -688,7 +688,7 @@ basit sürümü).
    - biten işler alan / madde düzeyinde tek satır;
    - dar pilot (Backend + Ses + UI mikrofon) → v2.3'te değişti: önce bu alanlar ayrıntılı, ardından her şey sıraya girer (kişi:
      "her şey bir sıralamaya konacak");
-   - ikinci proje `quest3_kask`;
+   - ikinci proje (3B / donanım);
    - madde biçimi Obsidian Tasks standardı;
    - pilotta projenin kendi dosya adaptörü.
 5. Kişiye ayrıca sorulacaklar (sırası gelince): eklenti kurulumu (Y4), Obsidian eklentileri (Tasks / Task Flow, isteğe bağlı),
@@ -1063,7 +1063,7 @@ Yalnız bu noktalarda durulur. Soru seçenekli ve önerili gelir:
 - `yh kapsam` boş: pilot projenin bütün açık işleri sırada.
 
 **Bu kuruluma girmeyenler:** Y7'deki iki haftalık kullanım ve ölçüm, Y8 (otomatik sürücüler, DEV bağlantısı), Y9 (herkese açık
-sürüm, `quest3_kask`).
+sürüm, ikinci proje).
 
 ## 25. Başlangıç hattı: plan bitince kod (F-0001, kişi isteği 2026-11-26)
 
@@ -1365,7 +1365,7 @@ Kod yazılmadan önce yapılacak her şey sırayla, Claude'un sorularıyla kurul
   Etki (KRİTİK 4 … DÜŞÜK 1) × Belirsizlik (motor 1, yarım 2, ajan 3; bulgu `belirsizlik` taşırsa o) puanıyla sıralanır, en çok 5 soru, önerili seçenekle
   (`_durum/sorgu.json` `sorular`). Bulgu no `S-<6 hane>` kararlıdır. Karar kişinindir: `--cevap` olmadan karar yazılmaz; cevap `kisi` kaynaklı karar
   olur (eski karar anılırsa `yerine K-…`), `koru` / `atla` dışında düzeltme maddesi `bulundu::` bağıyla açılır.
-- **Tetikleme / yarım proje modu:** MOT-SRG-1d (var), 1f (henüz yok).
+- **Tetikleme / yarım proje modu:** MOT-SRG-1d (var), 1f (var: açık KRİTİK bulgu `yh kos sonraki`yi `DUR sorgu` ile tutar, `kos.py` `sorgu.kritik_metni`; kapanış engeli `yh hat kapanis`).
 
 ## 28. Toplama: dağınık projeyi kayıpsız tek ana dala toplamak (F-0027, K-0129–K-0134)
 
@@ -1405,10 +1405,11 @@ Kod yazılmadan önce yapılacak her şey sırayla, Claude'un sorularıyla kurul
 - **Kabul (F-0027):** geçici dağınık depo (birleşmiş, squash-birleşmiş ve benzersiz üç dal, bir stash, bir yedek klasör, bir ölü
   fonksiyon, bir kopya blok): `yh topla tara` hepsini bulur; `yh topla uygula` sonrası tek `main`, taban testleri yeşil;
   `yh topla dogrula` kayıp 0; `yh topla geri` eski hâle döner. Testle.
-- **Durum (2026-11-29):** var olan 35a (veri sözleşmesi okuyucusu, panel, `yh toplama` kararı), 30b (`yh toplama-arac`) ve
-  31a (git envanteri: `yh toplama-envanter`, `toplama_git.py`; kalem no dal adından kararlı, onay yeniden taramada kalır).
-  `yh topla tara|uygula|dogrula|geri`, kopya klasör / ölü / kopya kod envanteri, arşiv etiketi + bundle ve bağlama henüz yok
-  (MOT-BAS-30a, 31b–34b, 36). Bu bölüm o maddeler bitince güncellenir.
+- **Durum (2026-11-30):** var: `yh toplama-envanter` (git envanteri), `toplama-kopya` / `toplama-olu` / `toplama-kopyakod`
+  (kopya klasör, ölü kod, kopya blok), `toplama-oneri`, `toplama-guvence` (arşiv etiketi + bundle), `toplama-uygula`,
+  `toplama-dogrula` (kayıp 0), `toplama-geri`; yarım hatta `yh yarim topla` (MOT-BAS-36a). Kabuldeki `yh topla …` adları
+  bu komutlardır. Toplama yh'nin kendi dosyalarını (`.yolharitasi.toml`, `.yolharitasi/`, harita) taşımaz (MOT-BAS-58).
+  Açık: MOT-BAS-30a (dal aracı geçici depoda deney).
 
 ## 29. Kokpit git düğmeleri: düğme kişinin onayıdır (F-0026, K-0030, K-0045)
 

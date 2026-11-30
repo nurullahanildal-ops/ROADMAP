@@ -5,10 +5,11 @@ kod: MOT-SRG
 ---
 # Sorgu (2. parça)
 
-- [ ] **4** Sorgu düzeltmesi: TASARIM kos'taki sorgu durmasını (MOT-SRG-1f) 'henüz yok' gösteriyor; kos.py uyg [id:: mot-srg-4] ^mot-srg-4
+- [x] **4** Sorgu düzeltmesi: TASARIM kos'taki sorgu durmasını (MOT-SRG-1f) 'henüz yok' gösteriyor; kos.py uyg [id:: mot-srg-4] ^mot-srg-4
   - efor:: sonnet-medium
   - bulundu:: mot-srg-1f
   - dosyalar:: docs/TASARIM.md
+  - kanit:: test 1517/1517 OK; ruff temiz; mypy (uvx --python 3.12) temiz; dosya: docs/TASARIM.md (1f var: kos.py sorgu.kritik_metni DUR sorgu, kapanış engeli; §28 toplama durumu güncel)
 - [x] **5** Cevaplanmış sorgu bulgusu yeniden taramada yeniden sorulmasın [id:: mot-srg-5] ^mot-srg-5
   - kabul:: bulgu kimliğine ölçüm sayısı ve satır no girmez; tara / yarım / ajan kaydı cevabı korur (test)
   - efor:: sonnet-medium
