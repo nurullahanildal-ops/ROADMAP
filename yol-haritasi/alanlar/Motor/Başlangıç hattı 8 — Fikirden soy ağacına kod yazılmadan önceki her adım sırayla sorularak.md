@@ -12,7 +12,7 @@ efor: opus-high
   - sade:: İş yapılırken planın yalnız ilgili bölümü okunur, boşa okuma olmaz.
   - efor:: opus-high
   - kanit:: test 4/4 tests/test_faktor.py · tüm test 1098: 1096 geçti, 2 önceki hata (K-0124 dosya adında yasak sözcük, f944ed2) · ruff temiz · mypy temiz · dosya: motor/yolharitasi/faktor.py
-- [ ] **41** Yarım projede [id:: mot-bas-41] [dependsOn:: mot-cek-15] ^mot-bas-41
+- [x] **41** Yarım projede [id:: mot-bas-41] [dependsOn:: mot-cek-15] ^mot-bas-41
   - kaynak:: [[F-0031 Faktör planları mimari, teknoloji, backend, UI UX düzeni ayrı plan]]
   - sade:: Yarım projede var olan mimari ve kod düzeni plana yazılır.
   - efor:: sonnet-medium
@@ -21,10 +21,11 @@ efor: opus-high
     - sade:: Yarım projede bulunanlar, öneri ve değiştirme maliyetiyle plana girer.
     - efor:: opus-high
     - kanit:: test 5/5 tests/test_faktor_yarim.py · tüm test 1444: 1439 geçti, 5 önceki/ilgisiz hata (K-0124 dosya adı ×2, webview ×2 HEAD'de de düşer, pencere tek başına geçer) · ruff temiz · mypy temiz · dosya: motor/yolharitasi/faktor_yarim.py
-  - [ ] **41b** Boşluk analizine planlar aşaması [id:: mot-bas-41b] [dependsOn:: mot-bas-46] ^mot-bas-41b
+  - [x] **41b** Boşluk analizine planlar aşaması [id:: mot-bas-41b] [dependsOn:: mot-bas-46] ^mot-bas-41b
     - kaynak:: [[F-0031 Faktör planları mimari, teknoloji, backend, UI UX düzeni ayrı plan]]
     - sade:: Eksik adım denetimi plan aşamasını da tanır.
     - efor:: opus-high
+    - kanit:: test 8/8 tests/test_bosluk.py (yeni: test_planlar_asamasi_eksik_kismen_var) · ilgili 25/25 (bosluk, hat_plan, faktor, faktor_yarim, faktor_tablo) · tüm test 1445: 1441 geçti, 4 önceki/ilgisiz hata (K-0124 dosya adı ×2 kasa_temiz+bekci, webview ×2 HEAD'de de düşer) · ruff temiz · mypy temiz · dosya: motor/yolharitasi/bosluk.py
 - [ ] **42** Testler ve belge [id:: mot-bas-42] [dependsOn:: mot-cek-15] ^mot-bas-42
   - kaynak:: [[F-0031 Faktör planları mimari, teknoloji, backend, UI UX düzeni ayrı plan]]
   - sade:: Faktör planları testle denetlenir ve tasarım belgesine yazılır.

@@ -7,7 +7,7 @@ import io
 import subprocess
 
 from tests.ornek import AYAR, KasaTesti
-from yolharitasi import bosluk
+from yolharitasi import bosluk, faktor, islem
 from yolharitasi.bilgi import karar_yaz
 from yolharitasi.cli import main
 from yolharitasi.dogrula import dogrula
@@ -48,7 +48,7 @@ class BoslukTesti(KasaTesti):
         kodlar = [a.kod for a in an.asamalar]
         self.assertEqual(kodlar[0], "amac")
         self.assertEqual(kodlar[-1], "kapanis", "şablonun bütün aşamaları sırayla")
-        self.assertEqual(len(kodlar), 13)
+        self.assertEqual(len(kodlar), 15)  # 40b planlar, 37 güvenlik
         self.assertTrue(all(a.durum in bosluk.DURUMLAR for a in an.asamalar))
         amac = self.asama(an, "amac")
         self.assertEqual(amac.durum, "kısmen")
@@ -162,3 +162,43 @@ class BoslukTesti(KasaTesti):
         self.assertEqual(kod, 0)
         self.assertEqual(once, durum())
         self.assertEqual(harita, {p: p.read_bytes() for p in (self.kok / "yol-haritasi").rglob("*.md")})
+
+    def plan_yaz(self, f: str, onayla: bool = True) -> None:
+        govde = f"# {f}\n\n## Karar\n\n{f} kararı.\n"
+        imza = f"imza: {faktor.govde_imzasi(govde)}\n" if onayla else ""
+        yol = faktor.plan_yolu(self.ayar, f)
+        yol.parent.mkdir(parents=True, exist_ok=True)
+        yol.write_text(f"---\ntur: plan\nfaktor: {f}\n{imza}---\n{govde}", encoding="utf-8", newline="\n")
+
+    def test_planlar_asamasi_eksik_kismen_var(self) -> None:
+        """MOT-BAS-41b: eksik adım denetimi plan aşamasını tanır; kişiye sorulmaz, onay `yh hat planlar sor`da."""
+        self.proje()
+        kodlar = faktor.kodlar(self.ayar)
+        self.assertEqual(kodlar, ("mimari", "teknoloji", "backend", "uiux"))
+        a = self.asama(bosluk.analiz(self.ayar), "planlar")
+        self.assertEqual((a.durum, a.soru), ("eksik", ""), "plan yok: eksik, soru değil Claude işi")
+        self.assertIn("yh hat planlar ekle --sablon", a.ajan)
+        self.assertIn("yh hat planlar yarim", a.ajan, "yarım projede bulgu dolumu önerilir")
+
+        self.plan_yaz("mimari", onayla=False)
+        a = self.asama(bosluk.analiz(self.ayar), "planlar")
+        self.assertEqual(a.durum, "kısmen")
+        self.assertIn("mimari (taslak)", " ".join(a.kanit))
+        self.assertIn("yh hat planlar sor", a.ajan)
+
+        for f in kodlar[:3]:
+            self.plan_yaz(f)
+        islem.ekle(self.ayar, "BE-SES", "Faktör planı: UI/UX (gerekmez)", alanlar={"faktor": "uiux", "gec": "arayüz yok"})
+        a = self.asama(bosluk.analiz(self.ayar), "planlar")
+        self.assertEqual(a.durum, "var", "onaylı + geçilen faktör: aşama tamam")
+        self.assertIn("uiux (geçildi: arayüz yok)", " ".join(a.kanit))
+        self.assertEqual(a.ajan, "")
+        self.assertNotIn("planlar", [x.kod for x in bosluk.analiz(self.ayar).sorulacak])
+
+        yol = faktor.plan_yolu(self.ayar, "backend")
+        metin = yol.read_text(encoding="utf-8").replace("kararı", "yeni kararı")
+        yol.write_text(metin, encoding="utf-8", newline="\n")
+        a = self.asama(bosluk.analiz(self.ayar), "planlar")
+        self.assertEqual(a.durum, "kısmen", "onaydan sonra değişen plan tamam sayılmaz")
+        self.assertIn("backend (degisti)", " ".join(a.kanit))
+        self.assertIn("yeniden onay", a.ajan)

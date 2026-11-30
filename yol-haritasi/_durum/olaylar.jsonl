@@ -4447,3 +4447,13 @@
 {"zaman": "2026-11-30T05:12:29+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261130-051229", "sha": "a26362f57e", "neden": "MOT-BAS-41a öncesi"}
 {"zaman": "2026-11-30T05:33:03+03:00", "olay": "bitti", "id": "mot-bas-41a", "kanit": "test 5/5 tests/test_faktor_yarim.py · tüm test 1444: 1439 geçti, 5 önceki/ilgisiz hata (K-0124 dosya adı ×2, webview ×2 HEAD'de de düşer, pencere tek başına geçer) · ruff temiz · mypy temiz · dosya: motor/yolharitasi/faktor_yarim.py", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
 {"zaman": "2026-11-30T05:33:10+03:00", "olay": "kos_kaydet", "id": "mot-bas-41a", "sonuc": "tamam", "ozet": "durum: bitti · Yarım projede mevcut mimari, backend ve klasör düzeni artık plan taslağına kendiliğinden yazılıyor; her bulgunun yanında öneri ve değiştirmenin m", "arac": 41, "token": 2493659}
+{"zaman": "2026-11-30T05:33:10+03:00", "olay": "kos_commit", "id": "mot-bas-41a", "sha": "c1ed296", "dosya": 13, "onek": "yh kos"}
+{"zaman": "2026-11-30T05:33:10+03:00", "olay": "kos_sur_tur", "id": "mot-bas-41a", "sonuc": "TAMAM"}
+{"zaman": "2026-11-30T05:33:11+03:00", "olay": "kos_sur_bitti", "neden": "motor kodu değişti: sürücü yeni süreçte yeniden başlıyor"}
+{"zaman": "2026-11-30T05:33:11+03:00", "olay": "kos_devret", "pid": 20940, "azami": 69, "kip": "kos"}
+{"zaman": "2026-11-30T05:33:11+03:00", "olay": "kos_sur_basla", "kip": "kos"}
+{"zaman": "2026-11-30T05:33:12+03:00", "olay": "basla", "id": "mot-bas-41b", "zorla": null, "oturum": null, "cakisma_onayli": null}
+{"zaman": "2026-11-30T05:33:12+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261130-053312", "sha": "eea44970a7", "neden": "MOT-BAS-41b öncesi"}
+{"zaman": "2026-11-30T05:51:37+03:00", "olay": "bitti", "id": "mot-bas-41b", "kanit": "test 8/8 tests/test_bosluk.py (yeni: test_planlar_asamasi_eksik_kismen_var) · ilgili 25/25 (bosluk, hat_plan, faktor, faktor_yarim, faktor_tablo) · tüm test 1445: 1441 geçti, 4 önceki/ilgisiz hata (K-0124 dosya adı ×2 kasa_temiz+bekci, webview ×2 HEAD'de de düşer) · ruff temiz · mypy temiz · dosya: motor/yolharitasi/bosluk.py", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-30T05:51:37+03:00", "olay": "otomatik_bitti", "id": "mot-bas-41"}
+{"zaman": "2026-11-30T05:51:48+03:00", "olay": "kos_kaydet", "id": "mot-bas-41b", "sonuc": "tamam", "ozet": "Plan dosyası onaylıysa ya da o faktör bu projede gereksiz diye geçildiyse tamam sayılır. Aşama kişiye soru sormuyor; onay yine planlar komutunda tek turda alını", "arac": 36, "token": 1564917}
