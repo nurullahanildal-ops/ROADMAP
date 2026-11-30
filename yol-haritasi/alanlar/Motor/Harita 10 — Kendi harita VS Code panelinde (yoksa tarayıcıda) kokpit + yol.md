@@ -62,7 +62,12 @@ kod: MOT-HRT
   - efor:: sonnet-medium
   - bulundu:: mot-hrt-24a
   - kanit:: test 6/6 tests.test_kanit_dosya (yeni test_kesmeli_karar_oneki: dosya: yol-haritasi/kararlar/K-0160 artık tanınır); ölçüm gerçek K-0160 kanıtı 3 biçimde 3 geçti; dosya: tests/test_kanit_dosya.py; tam takım 5 hata, önceki takım 9 hata + 42 error (onceki-test), yeni değil
-- [ ] **41** Webview testine gezintiYeni sahtesi: test_harita_webview iki testi 19b'den beri kırık [id:: mot-hrt-41] ^mot-hrt-41
+- [x] **41** Webview testine gezintiYeni sahtesi: test_harita_webview iki testi 19b'den beri kırık [id:: mot-hrt-41] ^mot-hrt-41
   - efor:: sonnet-medium
   - sade:: Harita sayfası testi okuyucu gezintisi gelince kırıldı; sahte işlev eklenmeli
   - bulundu:: mot-hrt-19c
+  - kanit:: test 6/6: tests.test_harita_webview OK (gezinti sahteleri eklendi); dosya: tests/test_harita_webview.py; tam koşu 1494 testte 2 ilgisiz hata (test_bekci, test_kasa_temiz: K-0124 dosya adı)
+- [ ] **42** Kasa temizlik testleri K-0124 karar dosya adındaki kişi adına takılıyor [id:: mot-hrt-42] ^mot-hrt-42
+  - efor:: sonnet-medium
+  - sade:: İki temizlik testi bir karar dosyasının adında kişi adı görüp kırılıyor
+  - bulundu:: mot-hrt-41

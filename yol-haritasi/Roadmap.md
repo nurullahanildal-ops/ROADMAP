@@ -3,15 +3,15 @@
 Kod üretir; asıl kaynak alan notları. Kişinin notu bloğun dışına.
 
 <!-- yh:roadmap -->
-**%98 bitti** (469 / 478) · v1.0 %75 · bitiş ~1 gün
+**%98 bitti** (470 / 479) · v1.0 %75 · bitiş ~1 gün
 
 **Kilometre taşları:** ~~v0.1 Özel yetenek reposu~~ · v1.0 Açık sürüm %75
 
-▶ **Şimdi:** [[Harita 10 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-41|MOT-HRT-41 Webview testine gezintiYeni sahtesi: test_harita_webview iki testi 19b'den beri kırık]] · Motor › Harita (10. parça) › 41
+▶ **Şimdi:** [[Harita 10 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-42|MOT-HRT-42 Kasa temizlik testleri K-0124 karar dosya adındaki kişi adına takılıyor]] · Motor › Harita (10. parça) › 42
 **Sıradaki:** 2. [[Plan yürütücü 10 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-54|MOT-KOS-54]] · 3. [[Sorgu — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-2|MOT-SRG-2]] · 4. [[Sorgu — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-3|MOT-SRG-3]]
 **Bekleyen sorular (1):** [[Başlangıç hattı 9 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-52|MOT-BAS-52]]
 **Açık sorunlar (3):** [[S-0042 yh kos teşhis (dış) git-town bu makinede hâlâ kuru|S-0042]] · [[S-0043 yh kos teşhis (dış) git-town hâlâ kurulu değil (gi|S-0043]] · [[S-0044 yh kos teşhis (dış) Bu madde ancak git-town kurulu|S-0044]]
-**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (478 bitti kaydı, 14 gün)
+**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (479 bitti kaydı, 14 gün)
 
 ```mermaid
 flowchart TD
@@ -82,7 +82,8 @@ flowchart TD
   - ~~[[Harita 10 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-37|37 Kokpitte Duraklat ve Devam et: başlamış maddeyi hemen ara kayıtla bırak, sonra sür]]~~
   - ~~[[Harita 10 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-38|38 Harita yenilenmiyor: koşu tur sonunda ve bitişte görünümü üretir; canlı bantta Yenile düğmesi; yalnız bakış canlı kayıt yazmaz]]~~
   - ~~[[Harita 10 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-40|40 İstek I-0006: hata MOT-HRT-24a için çözüm üret]]~~
-  - ▶ **[[Harita 10 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-41|41 Webview testine gezintiYeni sahtesi: test_harita_webview iki testi 19b'den beri kırık]]** · sıra 1
+  - ~~[[Harita 10 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-41|41 Webview testine gezintiYeni sahtesi: test_harita_webview iki testi 19b'den beri kırık]]~~
+  - ▶ **[[Harita 10 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-42|42 Kasa temizlik testleri K-0124 karar dosya adındaki kişi adına takılıyor]]** · sıra 1
 - ~~[[Plan yürütücü — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma|Plan yürütücü (1. parça)]]~~
 - ~~[[Plan yürütücü 2 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma|Plan yürütücü (2. parça)]]~~
 - ~~[[Plan yürütücü 3 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma|Plan yürütücü (3. parça)]]~~

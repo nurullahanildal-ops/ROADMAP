@@ -1,14 +1,14 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %98 (469 / 478 yaprak) · güncellendi 2026-11-30T08:56:05+03:00
+yol-haritasi · %98 (470 / 479 yaprak) · güncellendi 2026-11-30T09:13:43+03:00
 
-▶ **[[Harita 10 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-41|MOT-HRT-41]]** Webview testine gezintiYeni sahtesi: test_harita_webview iki testi 19b'den beri kırık · sırada
-  Motor › Harita (10. parça) › 41
+▶ **[[Harita 10 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-42|MOT-HRT-42]]** Kasa temizlik testleri K-0124 karar dosya adındaki kişi adına takılıyor · sırada
+  Motor › Harita (10. parça) › 42
 
 ## Sırada
 
-1. [[Harita 10 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-41|MOT-HRT-41]] Webview testine gezintiYeni sahtesi: test_harita_webview iki testi 19b'den beri kırık
+1. [[Harita 10 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-42|MOT-HRT-42]] Kasa temizlik testleri K-0124 karar dosya adındaki kişi adına takılıyor
 2. [[Plan yürütücü 10 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-54|MOT-KOS-54]] Karar notu dosya adına görünen yazar adı girmesin; bekçi dosya adı testleri açık kimlik istisnasını tanısın
 3. [[Sorgu — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-2|MOT-SRG-2]] Sorgu paketi bayat bulgu taşımasın: kanıt dosyası artık yoksa eski kayıt pakete girmez (ya da yeni yola bağlanır)
 4. [[Sorgu — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-3|MOT-SRG-3]] Sorgu cevabından açılan karar adı bozulmasın: özetteki K-xxxx / madde kimliği silinip 'in '…' gibi kırık ad çıkmasın
@@ -30,4 +30,4 @@ yol-haritasi · %98 (469 / 478 yaprak) · güncellendi 2026-11-30T08:56:05+03:00
 - [[S-0043 yh kos teşhis (dış) git-town hâlâ kurulu değil (gi]] (dis)
 - [[S-0044 yh kos teşhis (dış) Bu madde ancak git-town kurulu]] (dis)
 
-Biten / iptal yaprak: 475
+Biten / iptal yaprak: 476

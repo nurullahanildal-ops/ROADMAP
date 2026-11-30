@@ -4588,3 +4588,10 @@
 {"zaman": "2026-11-30T08:56:05+03:00", "olay": "bitti", "id": "mot-hrt-35a", "kanit": "dosya: docs/TASARIM.md (§29 kokpit git düğmeleri: düğme kişinin onayı, sınırlar) · dosya: skills/yh/reference/kos.md (Kişi düğmesi notu, satır 84)", "tur": ["dosya"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
 {"zaman": "2026-11-30T08:56:05+03:00", "olay": "otomatik_bitti", "id": "mot-hrt-35"}
 {"zaman": "2026-11-30T08:59:52+03:00", "olay": "kos_kaydet", "id": "mot-hrt-35a", "sonuc": "tamam", "ozet": "Hangi 4 testin başarısız olduğunu bulmak için tam takımı yeniden çalıştırmam gerekiyor; bu iki dakikayı aşıyor. Çalıştırayım mı?", "arac": 15, "token": 255998}
+{"zaman": "2026-11-30T08:59:53+03:00", "olay": "kos_commit", "id": "mot-hrt-35a", "sha": "d118252", "dosya": 13, "onek": "yh kos"}
+{"zaman": "2026-11-30T08:59:53+03:00", "olay": "kos_sur_tur", "id": "mot-hrt-35a", "sonuc": "TAMAM"}
+{"zaman": "2026-11-30T08:59:54+03:00", "olay": "basla", "id": "mot-hrt-41", "zorla": null, "oturum": null, "cakisma_onayli": null}
+{"zaman": "2026-11-30T08:59:55+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261130-085955", "sha": "0a3ac98ccb", "neden": "MOT-HRT-41 öncesi"}
+{"zaman": "2026-11-30T09:13:33+03:00", "olay": "bitti", "id": "mot-hrt-41", "kanit": "test 6/6: tests.test_harita_webview OK (gezinti sahteleri eklendi); dosya: tests/test_harita_webview.py; tam koşu 1494 testte 2 ilgisiz hata (test_bekci, test_kasa_temiz: K-0124 dosya adı)", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-30T09:13:43+03:00", "olay": "ekle", "id": "mot-hrt-42", "ust": null, "bulundu": "MOT-HRT-41"}
+{"zaman": "2026-11-30T09:13:49+03:00", "olay": "kos_kaydet", "id": "mot-hrt-41", "sonuc": "tamam", "ozet": "durum: bitti · Harita sayfası testindeki iki kırık düzeldi, harita sayfasının altı testi de geçiyor. Bu değişiklik yalnız test dosyasında; sayfa koduna dokunulm", "arac": 14, "token": 324763}

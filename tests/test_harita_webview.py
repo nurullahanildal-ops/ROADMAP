@@ -76,6 +76,7 @@ const ctx = {
     postMessage: (m) => kayit.post.push(m) }),
   matchMedia: () => ({ matches: false }), fetch: () => new Promise(() => {}),
   suzgecHtml: () => "", kokpitHtml: () => "", yerlesimHtml: () => "", metroHtml: () => "", sonBakisHtml: () => "", cekmeceHtml: () => "", metroCekmeceHtml: () => "",
+  gezintiYeni: () => ({ yigin: [], i: -1 }), gezintiBagla: (g) => g, gezintiGeri: (g) => g, gezintiIleri: (g) => g, gezintiSonuc: () => null,
 };
 ctx.window = Object.assign(ctx, { scrollY: 0, scrollTo: (x, y) => kayit.kaydir.push(y),
   addEventListener: (t, f) => { (dinleyici.win[t] = dinleyici.win[t] || []).push(f); } });
