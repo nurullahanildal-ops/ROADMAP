@@ -20,7 +20,7 @@ efor: sonnet-medium
   - sade:: Tasarım belgesi 'tavan yok' diyor; artık 2,5 M'de uyarı var, belge güncellensin.
   - bulundu:: mot-vrm-2d
   - kanit:: dosya: docs/TASARIM.md §26.1 'Token tavanı yok (K-0179)' yerine 'uyarı, durdurma yok (K-0185)' 2,5 M, UYARI satırı, tavan alanı; kos.py TOKEN_TAVANI=2_500_000 ile uyumlu
-- [ ] **5d** J geçişini sorgula tara'ya bağla (GECISLER, test_sorgu_tara A–J, sorgu_uygula ONERI, reference/sorgula.md) [id:: mot-vrm-5d] ^mot-vrm-5d
+- [x] **5d** J geçişini sorgula tara'ya bağla (GECISLER, test_sorgu_tara A–J, sorgu_uygula ONERI, reference/sorgula.md) [id:: mot-vrm-5d] ^mot-vrm-5d
   - ust:: mot-vrm-5
   - kabul:: yh sorgula tara J sayımını gösterir; test_sorgu_tara A–J; tam test yeşil (test)
   - boyut:: S
@@ -28,6 +28,7 @@ efor: sonnet-medium
   - dosyalar:: motor/yolharitasi/sorgu_tara.py, motor/yolharitasi/sorgu_uygula.py, tests/test_sorgu_tara.py, skills/yh/reference/sorgula.md
   - sade:: Belge ve dizin denetimi sorgu taramasıyla kendiliğinden çalışır.
   - bulundu:: mot-vrm-5b
+  - kanit:: test 25/25 tests.test_sorgu_tara+test_sorgu_tara_j; ruff temiz; mypy temiz; tam test 1613 koşu, tek hata test_baslatici PreCompact (önceden var, hooks.json bu işin dışında)
 - [ ] **13** Olay arşivini bağla: yh komutu ya da kos sonunda eşik aşınca arsivle; sık okuyanlar arsiv=False [id:: mot-vrm-13] ^mot-vrm-13
   - efor:: sonnet-medium
   - sade:: Arşiv hazır ama henüz kendiliğinden çalışmıyor; bir komuta bağlanmalı.

@@ -73,7 +73,7 @@ efor: sonnet-medium
     - dosyalar:: motor/yolharitasi/sorgu_tara.py, tests/test_sorgu_tara_j.py
     - sade:: Belgede anlatılan klasör ya da dosya yoksa sorgu bunu kanıtıyla söyler.
     - kanit:: test 24/24 (test_sorgu_tara_j 11 + test_sorgu_tara 13); tam takım 1577 test, kalan 1 hata önceden var: test_baslatici PreCompact (hooks/ değişmedi) · ölçüm: gerçek docs/TASARIM.md §3'ten 21 yol ayrıştı, 0 yanlış pozitif · ruff temiz, mypy 109 dosya temiz · dosya: motor/yolharitasi/sorgu_tara.py, tests/test_sorgu_tara_j.py · tara()'ya bağlama ayrı madde MOT-VRM-5d (test_sorgu_tara A–I sabit, sınır dışı)
-    - bulunan:: 0/1
+    - bulunan:: 1/1
   - [!] **5c** Devir kartı canlı durumla çelişmesin (R-18) [id:: mot-vrm-5c] [dependsOn:: mot-vrm-4a] ^mot-vrm-5c
     - kabul:: _durum/devir.md ile canlı oran / sıradaki farklıysa okuyan yüzey canlıyı ya da 'bayat' işaretini gösterir; bilgi sahipliği değişmez; testli
     - boyut:: S

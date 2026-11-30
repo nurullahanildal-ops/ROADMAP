@@ -8,13 +8,13 @@ from yolharitasi import bilgi, olay, sorgu, sorgu_tara
 
 
 class SorguTaraTesti(KasaTesti):
-    def test_dokuz_gecis(self) -> None:
-        self.assertEqual(list(sorgu_tara.GECISLER), list("ABCDEFGHI"))
-        self.assertEqual(len(sorgu_tara.GECIS_FONKSIYONLARI), 9)
+    def test_on_gecis(self) -> None:
+        self.assertEqual(list(sorgu_tara.GECISLER), list("ABCDEFGHIJ"))
+        self.assertEqual(len(sorgu_tara.GECIS_FONKSIYONLARI), 10)
 
     def test_tara_bulgu_biçimi_ve_kanit(self) -> None:
         s = sorgu_tara.tara(self.ayar, self.harita())
-        self.assertEqual(set(s["sayim"]), set("ABCDEFGHI"))
+        self.assertEqual(set(s["sayim"]), set("ABCDEFGHIJ"))
         for b in s["bulgular"]:
             self.assertIn(b["onem"], sorgu_tara.sorgu_paket.ONEMLER)
             self.assertTrue(sorgu_tara.sorgu_paket.kanit_gecerli(self.ayar, b["kanit"]), b)
@@ -102,6 +102,16 @@ class SorguTaraTesti(KasaTesti):
         sorgu_tara.calistir(self.ayar, self.harita())  # yeniden tarama motor bulgularını çoğaltmaz
         veri2 = json.loads((self.ayar.durum_dizini / "sorgu.json").read_text(encoding="utf-8"))
         self.assertEqual(len(veri["bulgular"]), len(veri2["bulgular"]))
+
+    def test_tasarim_J_tara_sayiminda(self) -> None:
+        dosya = self.kok / sorgu_tara.TASARIM
+        dosya.parent.mkdir(parents=True, exist_ok=True)
+        metin = "# T\n\n- **Durum:** `motor/yok_dosya_j.py` yazılacak\n\n## 1. Giriş\n"
+        dosya.write_text(metin, encoding="utf-8")
+        s = sorgu_tara.tara(self.ayar, self.harita())
+        self.assertGreaterEqual(s["sayim"]["J"], 1)
+        self.assertTrue(any(b["gecis"] == "J" for b in s["bulgular"]))
+        self.assertIn("J TASARIM ↔ gerçek dizin", sorgu_tara.calistir(self.ayar, self.harita())[1])
 
     def test_yuzey_tara(self) -> None:
         self.assertIn("sorgula tara:", sorgu.calistir(self.ayar, self.harita(), "tara"))
