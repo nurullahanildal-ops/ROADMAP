@@ -57,6 +57,7 @@ Amaç: 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20: test çalı
     - dosyalar:: docs/TASARIM.md, motor/yolharitasi/kos.py, motor/yolharitasi/cli.py, tests/test_kos_olcum_ozet.py
     - sade:: İki çalışma yolu aynı işlerde karşılaştırılır; sonuç ölçülünce söylenir.
     - kanit:: test 195/195 (kos*, cli, komut, eklenti; yeni tests/test_kos_olcum_ozet.py 3 test) · ruff temiz · mypy 109 dosya temiz · ölçüm: yh kos olcum gerçek günlükte 387 eski olay, token medyanı 509589 (Q1-Q3 260224-941154) · dosya: docs/TASARIM.md (§26.1 protokol; pahalı A/B koşusu başlatılmadı, kişi onayı bekler)
+    - bulunan:: 1/1
   - [ ] **2d** Madde başına token tavanı (K-0179: ölçümden sonra) [id:: mot-vrm-2d] [dependsOn:: mot-vrm-2c] ^mot-vrm-2d
     - kabul:: eşik değeri ve eylemi (uyar / teşhis / dur) kişi kararıyla; ölçüm verisi olmadan uygulanmaz
     - boyut:: S
@@ -71,9 +72,10 @@ Amaç: 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20: test çalı
   - efor:: sonnet-medium
   - oncelik:: P2
   - sade:: Sıradan bir komut için büyük talimat dosyaları yüklenmez.
-  - [ ] **3a** /yh-kos kendi kendine yetsin; kos.md yalnız DUR / hata dalında (R-03) [id:: mot-vrm-3a] ^mot-vrm-3a
+  - [x] **3a** /yh-kos kendi kendine yetsin; kos.md yalnız DUR / hata dalında (R-03) [id:: mot-vrm-3a] ^mot-vrm-3a
     - kabul:: varsayılan ve gece dalı yalnız devret komutu + çıktı kuralıyla çalışır; kos.md yalnız DUR / hata / ikinci ajan dalında anılır; test komut metninde koşulsuz kos.md okuma talimatı olmadığını denetler
     - boyut:: S
     - efor:: sonnet-medium
     - dosyalar:: commands/yh-kos.md, commands/yh-gece.md, tests/test_komut_yuku.py
     - sade:: Koşu komutu yalnız gereken talimatı taşır; büyük dosya ancak sorun çıkınca okunur.
+    - kanit:: test 30/30 (yeni tests/test_komut_yuku.py 3 test + test_eklenti) · ölçüm: /yh-kos ve /yh-gece varsayılan yolunda talimatla okunan reference 21204 bayt -> 0 (dosya boyutu; token etkisi benchmarkla doğrulanmadı); kurulum artık iki komuta yh yolunu ekliyor · dosya: commands/yh-kos.md · dosya: commands/yh-gece.md (kurulu ~/.claude kopyası kur_kullanici --guncelle ile kişi onayıyla yenilenir)

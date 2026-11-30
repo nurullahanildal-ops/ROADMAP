@@ -4,7 +4,8 @@ argument-hint: "[boş = gündüz | gece | durum]"
 model: sonnet
 ---
 
-`yh` skill'ini ve `skills/yh/reference/kos.md`'yi izle. Girdi: `$ARGUMENTS`.
+`yh` skill'ini izle. Girdi: `$ARGUMENTS`. Bu komut kendine yeter: `skills/yh/reference/kos.md` yalnız aşağıdaki DUR / hata
+dalında ve yalnız ilgili bölümü okunur (MOT-VRM-3a).
 
 - `durum` ise yalnız `yh kos durum` çalıştır, çıktısını ver, dur. `biten KOD: …` satırları son koşuda biten her maddenin
   kısa açıklamasıdır; olduğu gibi madde madde ver.
@@ -15,6 +16,7 @@ model: sonnet
 - Çıktı `DEVREDİLDİ …` ya da `ZATEN SÜRÜYOR …` satırı: olduğu gibi tek satır ver. İzleme: `/yh-kos durum`. Maddeleri bu sohbette
   yürütme, paket okuma, alt ajan açma yok.
 - `DUR …` ya da hata gelirse önce `yh kos durum`daki `biten` satırlarını (madde başına tek kısa açıklama), sonra
-  bekleyen soruları tek turda ver (`yh sor bekleyen_sorular`), sonra `yh devir` çıktısı olduğu gibi.
+  bekleyen soruları tek turda ver (`yh sor bekleyen_sorular`), sonra `yh devir` çıktısı olduğu gibi. Durma nedenini açmak
+  gerekiyorsa `reference/kos.md` içinde yalnız "Durma" bölümünü oku (`grep -n` ile bul), bütün dosyayı değil.
 
 Push, kurulum, ağ yok (CLAUDE.md §8); biten her madde kendiliğinden commit'lenir (K-0139), yıkıcı git komutu kancada reddedilir (K-0141). Kişisiz gece koşusu için `/yh-kos gece` (eski ad `/yh-gece` takma ad olarak çalışır).

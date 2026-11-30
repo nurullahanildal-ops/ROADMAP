@@ -4,7 +4,8 @@ argument-hint: "[boş = başlat | durum]"
 model: sonnet
 ---
 
-Eski ad; yeni ad `/yh-kos gece`. `yh` skill'ini ve `skills/yh/reference/kos.md`'yi izle. Girdi: `$ARGUMENTS`.
+Eski ad; yeni ad `/yh-kos gece`. `yh` skill'ini izle. Girdi: `$ARGUMENTS`. Bu komut kendine yeter; `skills/yh/reference/kos.md`
+yalnız hata dalında, yalnız "Durma" bölümü okunur (MOT-VRM-3a).
 
 - `durum` ise yalnız `yh kos durum` çalıştır, çıktısını ver, dur.
 - Boşsa `yh kos devret --kip gece` çalıştır; çıktıyı (`DEVREDİLDİ …` / `ZATEN SÜRÜYOR …`) tek satır ver. Maddeleri bu sohbette
