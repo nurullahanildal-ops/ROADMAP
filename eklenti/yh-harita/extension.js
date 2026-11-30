@@ -191,12 +191,57 @@ function notSadelestir(metin) {
   return cikti.join("\n").replace(/\n{3,}/g, "\n\n").trim();
 }
 
+// Geri bağlantılar (MOT-HRT-19c): hedef nota [[bağ]] veren notlar. Her dosyanın bağ listesi önbellekte tutulur;
+// dosyanın değişim zamanı ya da boyu değişince o dosya yeniden okunur, silinen dosya önbellekten düşer.
+function geriOnbellekYeni() { return { dosya: new Map(), okunan: 0 }; }
+const GERI_ONBELLEK = geriOnbellekYeni();
+function bagAdlari(ham) {
+  const l = new Set();
+  const re = /\[\[([^\[\]]+)\]\]/g;
+  let m;
+  while ((m = re.exec(ham))) {
+    const ad = m[1].split("|")[0].split("#")[0].trim().replace(/\.md$/i, "").replace(/\\/g, "/").toLowerCase();
+    if (ad) l.add(ad);
+  }
+  return Array.from(l);
+}
+function geriBaglar(kok, hedefYol, ekKasalar, onbellek) {
+  const ob = onbellek || GERI_ONBELLEK;
+  const hedef = notYolu(kok, hedefYol, ekKasalar);
+  if (!hedef) return [];
+  const tam = hedef.replace(/\\/g, "/").replace(/\.md$/i, "").toLowerCase();
+  const kokler = [path.join(kok, "yol-haritasi")].concat((ekKasalar || []).map(String).filter(Boolean));
+  const gorulen = new Set(), cikti = [];
+  for (const k of kokler) {
+    for (const f of mdler(k, [])) {
+      const y = notYolu(kok, f, ekKasalar);
+      if (!y || gorulen.has(y)) continue;
+      gorulen.add(y);
+      let st;
+      try { st = fs.statSync(y); } catch (e) { continue; }
+      let g = ob.dosya.get(y);
+      if (!g || g.mtime !== st.mtimeMs || g.boy !== st.size) {
+        let ham = "";
+        try { if (st.size <= 2000000) ham = fs.readFileSync(y, "utf8"); } catch (e) { ham = ""; }
+        g = { mtime: st.mtimeMs, boy: st.size, baglar: bagAdlari(ham) };
+        ob.dosya.set(y, g);
+        ob.okunan++;
+      }
+      if (y === hedef) continue;
+      if (g.baglar.some((a) => tam === a || tam.endsWith("/" + a))) cikti.push({ yol: y, ad: path.basename(y, ".md") });
+    }
+  }
+  for (const y of Array.from(ob.dosya.keys())) if (!gorulen.has(y)) ob.dosya.delete(y);
+  cikti.sort((a, b) => a.ad.localeCompare(b.ad, "tr"));
+  return cikti;
+}
+
 function notOku(kok, istek, ekKasalar) {
   const y = notYolu(kok, istek, ekKasalar);
   if (!y) return { ok: false, hata: "yol izinli değil" };
   let ham;
   try { ham = fs.readFileSync(y, "utf8"); } catch (e) { return { ok: false, hata: "okunamadı" }; }
-  return { ok: true, yol: y, ad: path.basename(y, ".md"), md: notSadelestir(ham) };
+  return { ok: true, yol: y, ad: path.basename(y, ".md"), md: notSadelestir(ham), geri: geriBaglar(kok, y, ekKasalar) };
 }
 
 // Not araması (MOT-HRT-20a): not adında ve gövdede arar (büyük/küçük harf yok sayılır); ad eşleşmesi önce; en çok 50 sonuç.
@@ -860,4 +905,4 @@ function activate(context, vscode, calistir) {
 
 function deactivate() {}
 
-module.exports = { bagCoz, kenarCanli, canliDurum, pidYasiyor, beyinIndeks, notAra, okuyucuYolu, notYolu, notSadelestir, notOku, KAYNAK, MOTOR, ozet, eskiMi, yenileKomutu, kenarSayfa, kacis, anlik, sonBakisFark, bildirimMetni, activate, deactivate, sayfa, csp, nonceUret, canliKod, bul, durumMetni, cevapKomutu, durKomutu, yenileUretKomutu, KOS_ISLEM, kosIslemKomutu, kosIslemOnay, duraklatKomutu, duraklatilanlar, isteKomutu, eylemKomutu, ikinciDenetimKomutu, ikinciKarar, bugunTarih, pyBaslat, hesapEtiketi, hesapListe, hesapKomutu };
+module.exports = { geriBaglar, geriOnbellekYeni, bagAdlari, bagCoz, kenarCanli, canliDurum, pidYasiyor, beyinIndeks, notAra, okuyucuYolu, notYolu, notSadelestir, notOku, KAYNAK, MOTOR, ozet, eskiMi, yenileKomutu, kenarSayfa, kacis, anlik, sonBakisFark, bildirimMetni, activate, deactivate, sayfa, csp, nonceUret, canliKod, bul, durumMetni, cevapKomutu, durKomutu, yenileUretKomutu, KOS_ISLEM, kosIslemKomutu, kosIslemOnay, duraklatKomutu, duraklatilanlar, isteKomutu, eylemKomutu, ikinciDenetimKomutu, ikinciKarar, bugunTarih, pyBaslat, hesapEtiketi, hesapListe, hesapKomutu };

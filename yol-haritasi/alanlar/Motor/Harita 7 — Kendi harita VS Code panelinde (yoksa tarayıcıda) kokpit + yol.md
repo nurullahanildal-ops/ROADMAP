@@ -67,7 +67,7 @@ kod: MOT-HRT
   - oneri:: Düzen tamam, sıradaki işi ve soru sayısını yazdım
   - bulunan:: 1/1
   - kanit:: kişi: K-0122 (panelden, 2026-11-28 20:18) yeni metro düzenini onayladı — 'Düzen tamam, sıradaki işi ve soru sayısını yazdım'; önceki K-0114 'Düzende sorun var' cevabından sonra panel değişmişti; kod değişmedi, test çalıştırılmadı
-- [ ] **19** Not okuyucu panel içinde: not gövdesi, bağ gezintisi, geri bağlantı (F-0019) [id:: mot-hrt-19] ^mot-hrt-19
+- [x] **19** Not okuyucu panel içinde: not gövdesi, bağ gezintisi, geri bağlantı (F-0019) [id:: mot-hrt-19] ^mot-hrt-19
   - kaynak:: [[F-0019 Obsidian rahatlığı harita paneline; Obsidian kalkar]]
   - efor:: sonnet-medium
   - [x] **19a** Eklenti not isteği: yol doğrulama (yalnız yol-haritasi/ ve ek kasalar), ön bilgi atılır, alanlar sadeleşir; kokpit.js küçük md çizici; node sınaması (test) [id:: mot-hrt-19a] ^mot-hrt-19a
@@ -78,9 +78,10 @@ kod: MOT-HRT
     - kaynak:: [[F-0019 Obsidian rahatlığı harita paneline; Obsidian kalkar]]
     - efor:: sonnet-medium
     - sorun:: S-0035
-  - [ ] **19c** Geri bağlantılar: bu nota bağlanan notlar; önbellek, dosya değişince düşer (test) [id:: mot-hrt-19c] [dependsOn:: mot-hrt-19a] ^mot-hrt-19c
+  - [x] **19c** Geri bağlantılar: bu nota bağlanan notlar; önbellek, dosya değişince düşer (test) [id:: mot-hrt-19c] [dependsOn:: mot-hrt-19a] ^mot-hrt-19c
     - kaynak:: [[F-0019 Obsidian rahatlığı harita paneline; Obsidian kalkar]]
     - efor:: sonnet-medium
+    - kanit:: test 3/3 tests/test_eklenti_geribag.py (geri bağ, önbellek mtime/boy değişince yeniden okur, silinen düşer, okuyucu çizer); ilgili eklenti testleri 19/19; ruff + mypy temiz; tam pakette 4 hata önceden: test_harita_webview gezintiYeni (19b), bekci/kasa_temiz K-0124 adı. dosya: eklenti/yh-harita/extension.js
   - [x] **19d** Okuyucuda Editörde aç düğmesi; madde ayrıntısındaki karar / sorun / ders okuyucuda açılır (test) [id:: mot-hrt-19d] [dependsOn:: mot-hrt-19a] ^mot-hrt-19d
     - kaynak:: [[F-0019 Obsidian rahatlığı harita paneline; Obsidian kalkar]]
     - efor:: sonnet-medium

@@ -4552,3 +4552,14 @@
 {"zaman": "2026-11-30T07:55:49+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261130-075549", "sha": "75141ad8ff", "neden": "MOT-BAS-53 öncesi"}
 {"zaman": "2026-11-30T08:11:12+03:00", "olay": "bitti", "id": "mot-bas-53", "kanit": "test 18/18 (test_bitis + test_mimari; yeni: başlık değil özet, eski kayıt çıktıdan, ozet_cikar) · tam: 1488 test, 4 önceden var olan ilgisiz hata (bekci/kasa_temiz K-0124 adı, harita_webview gezintiYeni) · ruff temiz · mypy temiz · dosya: motor/yolharitasi/zincir.py · dosya: motor/yolharitasi/bitis.py", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
 {"zaman": "2026-11-30T08:11:34+03:00", "olay": "kos_kaydet", "id": "mot-bas-53", "sonuc": "tamam", "ozet": "- **Kapanış:** Madde kanıtla kapandı. Commit atılmadı.", "arac": 22, "token": 814600}
+{"zaman": "2026-11-30T08:11:34+03:00", "olay": "kos_commit", "id": "mot-bas-53", "sha": "1f5a159", "dosya": 11, "onek": "yh kos"}
+{"zaman": "2026-11-30T08:11:34+03:00", "olay": "kos_sur_tur", "id": "mot-bas-53", "sonuc": "TAMAM"}
+{"zaman": "2026-11-30T08:11:35+03:00", "olay": "kos_sur_bitti", "neden": "motor kodu değişti: sürücü yeni süreçte yeniden başlıyor"}
+{"zaman": "2026-11-30T08:11:35+03:00", "olay": "kos_devret", "pid": 19696, "azami": 57, "kip": "kos"}
+{"zaman": "2026-11-30T08:11:35+03:00", "olay": "kos_sur_basla", "kip": "kos"}
+{"zaman": "2026-11-30T08:11:36+03:00", "olay": "basla", "id": "mot-hrt-19c", "zorla": null, "oturum": null, "cakisma_onayli": null}
+{"zaman": "2026-11-30T08:11:36+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261130-081136", "sha": "8b9bf64f88", "neden": "MOT-HRT-19c öncesi"}
+{"zaman": "2026-11-30T08:26:27+03:00", "olay": "bitti", "id": "mot-hrt-19c", "kanit": "test 3/3 tests/test_eklenti_geribag.py (geri bağ, önbellek mtime/boy değişince yeniden okur, silinen düşer, okuyucu çizer); ilgili eklenti testleri 19/19; ruff + mypy temiz; tam pakette 4 hata önceden: test_harita_webview gezintiYeni (19b), bekci/kasa_temiz K-0124 adı. dosya: eklenti/yh-harita/extension.js", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-30T08:26:27+03:00", "olay": "otomatik_bitti", "id": "mot-hrt-19"}
+{"zaman": "2026-11-30T08:26:34+03:00", "olay": "ekle", "id": "mot-hrt-41", "ust": null, "bulundu": "MOT-HRT-19c"}
+{"zaman": "2026-11-30T08:26:39+03:00", "olay": "kos_kaydet", "id": "mot-hrt-19c", "sonuc": "tamam", "ozet": "durum: bitti · Not okuyucusunun altında artık o nota bağlantı veren notlar listeleniyor; listeden tıklanan not okuyucuda açılıyor. Notlar yalnız değişince yenid", "arac": 29, "token": 1146711}

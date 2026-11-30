@@ -1,14 +1,14 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %97 (465 / 477 yaprak) · güncellendi 2026-11-30T08:11:12+03:00
+yol-haritasi · %97 (466 / 478 yaprak) · güncellendi 2026-11-30T08:26:34+03:00
 
-▶ **[[Harita 7 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-19c|MOT-HRT-19c]]** Geri bağlantılar: bu nota bağlanan notlar; önbellek, dosya değişince düşer (test) · sırada
-  Motor › Harita (7. parça) › 19 › 19c
+▶ **[[Harita 10 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-41|MOT-HRT-41]]** Webview testine gezintiYeni sahtesi: test_harita_webview iki testi 19b'den beri kırık · sırada
+  Motor › Harita (10. parça) › 41
 
 ## Sırada
 
-1. [[Harita 7 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-19c|MOT-HRT-19c]] Geri bağlantılar: bu nota bağlanan notlar; önbellek, dosya değişince düşer (test)
+1. [[Harita 10 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-41|MOT-HRT-41]] Webview testine gezintiYeni sahtesi: test_harita_webview iki testi 19b'den beri kırık
 2. [[Harita 8 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-25|MOT-HRT-25]] Sorgu düzeltmesi: Motor MOT-HRT-15b için 'amaca bağlanmıyor' diyor. Bu yanıltıcı: soru kartı amaçt
 3. [[Harita 8 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-26|MOT-HRT-26]] Eklenti cevap sonucunu panele geri yollasın (cevapsonuc: gönderildi / hata)
 4. [[Harita 9 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-35a|MOT-HRT-35a]] Tasarım belgesi onay ve koşu bölümleri ile koşu başvurusu notu
@@ -33,4 +33,4 @@ yol-haritasi · %97 (465 / 477 yaprak) · güncellendi 2026-11-30T08:11:12+03:00
 - [[S-0043 yh kos teşhis (dış) git-town hâlâ kurulu değil (gi]] (dis)
 - [[S-0044 yh kos teşhis (dış) Bu madde ancak git-town kurulu]] (dis)
 
-Biten / iptal yaprak: 471
+Biten / iptal yaprak: 472
