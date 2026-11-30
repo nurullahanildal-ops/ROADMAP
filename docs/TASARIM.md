@@ -1118,6 +1118,11 @@ Kod yazılmadan önce yapılacak her şey sırayla, Claude'un sorularıyla kurul
   yeniden başlarken sorulmaz. İlki `guvenlik-denetim`: kapsam kayıtlı N açık + tam denetim / yalnız kayıtlılar / atla.
   `yh guvenlik denetim [--alan KAT-ALAN]` durumu ve sıradaki adımı söyler (madde yoksa açar; atlandıysa kapanış kanıtı
   `kişi: atla K-…`); `yh guvenlik denetim sor` başlamış cevapsız maddeye soruyu sorar.
+  **Denetim aracı** (MOT-BAS-39b): tanımın `skill` alanı (şablonda `security-audit`, `kurulum` + `kurulum_global` komutu) kapsam
+  denetim isteyince proje `.claude/skills`, kullanıcı `~/.claude/skills` ve eklenti önbelleğinde aranır. Yoksa başlarken
+  kurulum sorusu her zaman kişiye gider: projeye kur / global kur / kurma (önceki karar ve otonom kapsam geçmez); kapsam kararı
+  önce `kapsam::` alanına taşınır, kurulum cevabı `karar::` olur. yh komutu çalıştırmaz (ağdan indirir): `yh guvenlik denetim`
+  seçilen komutu verir; kurulunca yer + yol ve sıradaki istem, "kurma"da kayıtlı açıklar araçsız doğrulanır.
 - **Hesap aşaması** (MOT-BAS-1m): hesaplar, maliyet, gizli bilgi, lisans; her zaman kişiye (§8). `yh hat hesap ekle "<ad>" --tur
   hesap|anahtar|barindirma|servis|alanadi --maliyet … [--gizli AD_1,AD_2]` aşamanın altına kalem açar (`hesap::`, `maliyet::`,
   `gizli::`); gizli bilgi yalnız ortam değişkeni adıyla yazılır (`AD=değer` reddedilir, `.env` okunmaz). `yh hat hesap lisans

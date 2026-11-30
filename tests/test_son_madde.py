@@ -77,6 +77,10 @@ class SonMaddeTesti(KasaTesti):
         self.assertIn("kişide", sonmadde.denetim_durumu(self.ayar))
         # kişi cevaplar: karar yazılır, madde açılır; yeniden başlarken bir daha sorulmaz
         suzgec.cevap(self.ayar, m.kod, "yalnız kayıtlılar")
+        # denetim aracı projede kurulu: kurulum sorusu (MOT-BAS-39b) çıkmaz
+        sk = self.kok / ".claude" / "skills" / "security-audit"
+        sk.mkdir(parents=True)
+        (sk / "SKILL.md").write_text("---\nname: security-audit\ndescription: denetim\n---\n", encoding="utf-8")
         sonuc = islem.basla(self.ayar, m.kod, zorla=True)
         self.assertEqual(sonuc.kutu, "/")
         durum = sonmadde.denetim_durumu(self.ayar)

@@ -77,10 +77,11 @@ efor: opus-high
     - sade:: Son denetimin kapsamı başlamadan önce her zaman kişiye sorulur.
     - efor:: opus-high
     - kanit:: test 8/8 tests/test_son_madde.py (şablonda guvenlik-denetim 3 kapsam öneri önde; hat kur alana evre:: son + sonmadde:: açar, kapı bekletir, yeniden açmaz; proje son_madde = [] açmaz; yh basla kapsam sorusunu her zaman kişiye sorar: önceki proje kararı + otonom kapsam geçmez, {acik} sayısı dolar, madde [?]; cevap karar:: yazar, yeniden başlarken sormaz; atla kapanış kanıtı önerir; başka madde sormaz; yh guvenlik denetim --alan açar + sor; CLI) · ilgili 61/61 (son_madde, guvenlik_tara, hat, son_kapisi, guvenlik_yarim) · tam takım 1403 testte 4 kırmızı önceden var (test_ad_yok, test_dosya_adinda_yok, webview test_durum_* ikisi) · ruff + mypy temiz · dosya: motor/yolharitasi/sonmadde.py, hat.py, islem.py, bicim.py, cli.py; sablonlar/yazilim/sablon.toml, sablonlar/donanim-3b/sablon.toml; docs/TASARIM.md §25
-  - [ ] **39b** Skill kurulu mu bak; değilse kurulum onayı (proje ya da global) [id:: mot-bas-39b] [dependsOn:: ekl-kur-6] ^mot-bas-39b
+  - [x] **39b** Skill kurulu mu bak; değilse kurulum onayı (proje ya da global) [id:: mot-bas-39b] [dependsOn:: ekl-kur-6] ^mot-bas-39b
     - kaynak:: [[F-0030 Güvenlik baştan sona kurulumda tara, yolda kaydet]]
     - sade:: Denetim aracı kurulu değilse kurmak için kişiden onay alınır.
     - efor:: opus-high
+    - kanit:: test 10/10 tests/test_son_skill.py (şablonda skill + proje/global komut; skill_yeri proje > kullanıcı > eklenti, ad ön bilgiden; kurulu değilse kurulum sorusu başlarken her zaman kişiye: önceki karar + otonom kapsam geçmez, kapsam kararı kapsam:: alanına taşınır; projeye kur proje komutunu verir, global -g komutunu, kurma araçsız doğrulama; kuruluysa ve atla'da sorulmaz; yh guvenlik denetim sor CLI kurulum sorar; skill varsa komut zorunlu) · test 8/8 tests/test_son_madde.py · tam takım 1413 testte 4 kırmızı önceden var (test_ad_yok, test_dosya_adinda_yok, webview test_durum_* ikisi) · ruff + mypy temiz · dosya: motor/yolharitasi/sonmadde.py, sablonlar/yazilim/sablon.toml, sablonlar/donanim-3b/sablon.toml, tests/test_son_skill.py, tests/test_son_madde.py, docs/TASARIM.md §25
   - [ ] **39c** yh guvenlik paket: kayıtlı açıklar + kapsam + repo dışı çıktı dizini istemi, yalnız kişinin kendi kodu [id:: mot-bas-39c] ^mot-bas-39c
     - kaynak:: [[F-0030 Güvenlik baştan sona kurulumda tara, yolda kaydet]]
     - sade:: Denetime kayıtlı açıklar ve kapsam tek istemde verilir.
