@@ -8,7 +8,7 @@ efor: sonnet-medium
 
 Amaç: 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20: test çalışma ağacını değiştirmesin, token ölçümü ayrışsın, gereksiz bağlam yükü azalsın, sağlayıcı sınırı incelsin; kararlar K-0174..K-0181.
 
-- [ ] **1** Aşama 0 — güvenli başlangıç ve test izolasyonu (R-10) [id:: mot-vrm-1] ^mot-vrm-1
+- [x] **1** Aşama 0 — güvenli başlangıç ve test izolasyonu (R-10) [id:: mot-vrm-1] ^mot-vrm-1
   - kabul:: testler izlenen görsellere ve izlenen dosyalara yazmıyor; geçici çıktı test alanında; tam takım sonrası git status değişmiyor; önceki kullanıcı değişiklikleri korunuyor
   - boyut:: M
   - efor:: sonnet-medium
@@ -22,12 +22,13 @@ Amaç: 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20: test çalı
     - dosyalar:: tests/test_harita_ekran.py
     - sade:: Harita ekran görüntüsü testi depodaki referans resimleri artık değiştirmez.
     - kanit:: test 4/4 (tests.test_harita_ekran) · ölçüm: 2 referans PNG sha256 karması test öncesi ve sonrası eşit, git status ekran/ temiz · dosya: tests/test_harita_ekran.py
-  - [ ] **1b** Tam takım sonrası çalışma ağacı değişmesin: depoya yazan testleri bul (R-10b) [id:: mot-vrm-1b] [dependsOn:: mot-vrm-1a] ^mot-vrm-1b
+  - [x] **1b** Tam takım sonrası çalışma ağacı değişmesin: depoya yazan testleri bul (R-10b) [id:: mot-vrm-1b] [dependsOn:: mot-vrm-1a] ^mot-vrm-1b
     - kabul:: tam takım öncesi/sonrası git status ve izlenen dosya karmaları aynı; depoya yazan her test geçici alana alınır ya da sorun açılır
     - boyut:: M
     - efor:: sonnet-medium
-    - dosyalar:: tests/test_calisma_agaci.py
+    - dosyalar:: .github/workflows/ci.yml
     - sade:: Bütün testler koşunca projede hiçbir dosya değişmez; değiştiren test bulunup düzeltilir.
+    - kanit:: test 1520/1520 tam takım (332 sn) · ölçüm: depo 785 dosya sha256 test öncesi = sonrası, değişen 0 yeni 0 silinen 0 · dosya: .github/workflows/ci.yml (CI adımı; push olmadığı için GitHub'da henüz koşmadı)
 - [ ] **2** Aşama 1 — ölçüm altyapısı ve token verisi (R-01, R-17, R-02; R-08 ertelendi) [id:: mot-vrm-2] [dependsOn:: mot-vrm-1] ^mot-vrm-2
   - kabul:: ölçüm alanları doğru ayrışıyor; eski kayıtlar bozulmuyor; token iki kez sayılmıyor; model ve efor kaydediliyor; paket isabeti ölçülebiliyor; benchmark protokolü hazır
   - boyut:: L

@@ -4759,3 +4759,8 @@
 {"zaman": "2026-11-30T14:34:14+03:00", "olay": "basla", "id": "mot-vrm-1a", "zorla": null, "oturum": "52c353fa-ba80-44ed-bf82-03cda71d8189", "cakisma_onayli": null}
 {"zaman": "2026-11-30T14:35:16+03:00", "olay": "bitti_reddi", "id": "mot-vrm-1a", "neden": "commit bulunamadı (C:\\Projeler\\yol-haritasi): 9f15d78a, 5cbac95a"}
 {"zaman": "2026-11-30T14:35:22+03:00", "olay": "bitti", "id": "mot-vrm-1a", "kanit": "test 4/4 (tests.test_harita_ekran) · ölçüm: 2 referans PNG sha256 karması test öncesi ve sonrası eşit, git status ekran/ temiz · dosya: tests/test_harita_ekran.py", "tur": ["dosya", "test", "ölçüm"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-30T14:35:22+03:00", "olay": "kos_commit", "id": "mot-vrm-1a", "sha": "bb982d7", "dosya": 18, "onek": "yh elle"}
+{"zaman": "2026-11-30T14:35:49+03:00", "olay": "basla", "id": "mot-vrm-1b", "zorla": null, "oturum": "52c353fa-ba80-44ed-bf82-03cda71d8189", "cakisma_onayli": null}
+{"zaman": "2026-11-30T14:41:55+03:00", "olay": "yeniden_kucuk", "id": "mot-vrm-1b", "islem": "ayarla:dosyalar", "deger": ".github/workflows/ci.yml", "neden": "tam takım taraması depoya yazan başka test bulmadı (785 dosya önce = sonra); kalıcı koruma CI adımı"}
+{"zaman": "2026-11-30T14:42:04+03:00", "olay": "bitti", "id": "mot-vrm-1b", "kanit": "test 1520/1520 tam takım (332 sn) · ölçüm: depo 785 dosya sha256 test öncesi = sonrası, değişen 0 yeni 0 silinen 0 · dosya: .github/workflows/ci.yml (CI adımı; push olmadığı için GitHub'da henüz koşmadı)", "tur": ["dosya", "test", "ölçüm"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-30T14:42:04+03:00", "olay": "otomatik_bitti", "id": "mot-vrm-1"}

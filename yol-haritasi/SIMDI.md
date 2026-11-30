@@ -1,14 +1,14 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %94 (492 / 521 yaprak) · güncellendi 2026-11-30T14:34:14+03:00
+yol-haritasi · %94 (493 / 521 yaprak) · güncellendi 2026-11-30T14:41:55+03:00
 
-▶ **[[Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-1a|MOT-VRM-1a]]** Ekran testi PNG'leri geçici dizine yazsın (R-10a) · yapılıyor
-  Motor › Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı › 1 › 1a
+▶ **[[Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-1b|MOT-VRM-1b]]** Tam takım sonrası çalışma ağacı değişmesin: depoya yazan testleri bul (R-10b) · yapılıyor
+  Motor › Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı › 1 › 1b
 
 ## Sırada
 
-1. [[Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-1a|MOT-VRM-1a]] Ekran testi PNG'leri geçici dizine yazsın (R-10a)
+1. [[Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-1b|MOT-VRM-1b]] Tam takım sonrası çalışma ağacı değişmesin: depoya yazan testleri bul (R-10b)
 2. [[Herkese açık sürüm — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-1m|YAY-HER-1m]] Tarayıcıyla paylaşım: harita bitince Claude, Claude in Chrome ile GitHub'da yetenek reposunu açar; About, topics, README docs/YAYIN-METNI.md'den; şimdilik bekler (kişi izni 2026-11-26, başlarken son kez söylenir)
 
 ## Kişi onayı bekliyor (kapı)
@@ -27,4 +27,4 @@ yol-haritasi · %94 (492 / 521 yaprak) · güncellendi 2026-11-30T14:34:14+03:00
 - [[S-0043 yh kos teşhis (dış) git-town hâlâ kurulu değil (gi]] (dis)
 - [[S-0044 yh kos teşhis (dış) Bu madde ancak git-town kurulu]] (dis)
 
-Biten / iptal yaprak: 499
+Biten / iptal yaprak: 500

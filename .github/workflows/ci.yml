@@ -44,6 +44,13 @@ jobs:
         shell: bash
         run: python -m unittest discover -s tests -t .
 
+      # MOT-VRM-1b (K-0181): testler depoya yazmaz; checkout temiz olduğundan her değişen / yeni dosya hatadır.
+      - name: Çalışma ağacı değişmedi
+        shell: bash
+        run: |
+          git status --porcelain
+          test -z "$(git status --porcelain)"
+
       - name: Lint ve tip araçları
         shell: bash
         run: python -m pip install --disable-pip-version-check ruff mypy
