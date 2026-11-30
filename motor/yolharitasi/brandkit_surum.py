@@ -5,6 +5,11 @@ yorumu hariç) SHA-256'nın ilk 12 hanesi. Aynı içerik aynı sürümü verir; 
 `.yolharitasi.toml` `[tasarim]` bölümüne `brandkit = "<yol>"` ve `surum = "<sürüm>"` yazılır (üretim ya da doğrulama geçince).
 Arayüz maddeleri `brandkit:: <sürüm>` alanıyla bu sürüme bağlanır: hangi tasarım diliyle yapıldıkları görünür (44b bunu
 karşılaştırıp gözden geçir maddesi açar).
+
+Gözden geçir (MOT-BAS-44b): üretim ya da doğrulama sonunda `brandkit::` değeri ayardaki sürümden farklı her madde için (iptal
+olanlar hariç) aynı alana `Gözden geçir: <başlık>` maddesi açılır; `bulundu::` eski maddeye, `brandkit_gozden::` yeni sürüme
+bakar. Aynı madde + sürüm için açık ya da kapalı bir gözden geçir maddesi varsa yenisi açılmaz. Bakıldıktan sonra eski madde
+`yh hat kararlar bagla <ID>` ile yeni sürüme bağlanır.
 """
 
 from __future__ import annotations
@@ -18,6 +23,8 @@ from .hata import YhHata
 
 SURUM_DOSYALARI = ("tokens.json", "theme.css")
 ALAN = "brandkit"
+GOZDEN = "brandkit_gozden"
+GOZDEN_SADE = "Tasarım dili değişti; bu arayüz işi yeni renk ve yazıyla yeniden bakılır."
 
 
 def surum_hesapla(dizin: Path) -> str:
@@ -75,9 +82,41 @@ def ayar_yaz(ayar: Ayar, dizin: Path) -> tuple[str, str]:
     return surum, eski
 
 
-def surum_satiri(surum: str, eski: str) -> str:
+def gozden_gecir(ayar: Ayar, surum: str) -> list[str]:
+    """Eski sürüme bağlı maddelere gözden geçir maddesi açar; açılanların kimlikleri. Varsa yinelemez."""
+    from . import islem, olay
+    from .harita import Harita
+
+    h = Harita.yukle(ayar)
+    var = {
+        ((m.deger("bulundu") or "").strip().lower(), (m.deger(GOZDEN) or "").strip())
+        for m in h.maddeler.values()
+        if m.deger(GOZDEN)
+    }
+    eskiler = [
+        m
+        for m in h.maddeler.values()
+        if (b := (m.deger(ALAN) or "").strip()) and b != surum and m.kutu != "-" and (m.id, surum) not in var
+    ]
+    acilan: list[str] = []
+    for m in eskiler:
+        baslik = f"Gözden geçir: {m.baslik} (tasarım dili {m.deger(ALAN)} → {surum})"
+        alanlar = {"sade": GOZDEN_SADE, GOZDEN: surum}
+        acilan.append(islem.ekle(ayar, m.alan.kod, baslik, bulundu=m.id, alanlar=alanlar).split()[0])
+    if acilan:
+        olay.yaz(ayar.durum_dizini, "brandkit_gozden", surum=surum, madde=",".join(m.id for m in eskiler))
+    return acilan
+
+
+def surum_satiri(surum: str, eski: str, acilan: list[str] | None = None) -> str:
+    if acilan:
+        return (
+            f"  sürüm: {eski or '?'} → {surum} · eski sürüme bağlı {len(acilan)} arayüz maddesi için gözden geçir açıldı: "
+            + ", ".join(acilan)
+            + " (bakınca: yh hat kararlar bagla <ID>)"
+        )
     if eski and eski != surum:
-        return f"  sürüm: {eski} → {surum} ([tasarim] güncellendi) · bağlı arayüz maddeleri eski sürümde kalır"
+        return f"  sürüm: {eski} → {surum} ([tasarim] güncellendi) · eski sürüme bağlı arayüz maddesi yok"
     if eski == surum:
         return f"  sürüm: {surum} (değişmedi)"
     return f"  sürüm: {surum} ([tasarim] brandkit + surum yazıldı) · arayüz maddelerini bağla: yh hat kararlar bagla <ID>…"

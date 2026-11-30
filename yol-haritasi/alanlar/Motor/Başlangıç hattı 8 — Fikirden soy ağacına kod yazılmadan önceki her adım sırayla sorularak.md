@@ -68,10 +68,11 @@ efor: opus-high
     - sade:: Tasarım dilinin sürümü tutulur, arayüz işleri ona bağlanır.
     - efor:: sonnet-medium
     - kanit:: test 6/6 tests/test_brandkit_surum.py; test 25/25 brandkit+devir+surum; ruff temiz; mypy temiz (109 dosya); dosya: motor/yolharitasi/brandkit_surum.py; dosya: motor/yolharitasi/brandkit.py; dosya: motor/yolharitasi/brandkit_devir.py; dosya: motor/yolharitasi/cli.py (hat kararlar bagla); dosya: docs/TASARIM.md; tam koşu 1475, 5 kırmızı ilgisiz: bekci dosya adı, webview x2, kasa_temiz (önceden), test_kos sur_kapanmayan tek başına geçer
-  - [ ] **44b** Sürüm değişince brandkit bağlı UI maddelerine gözden geçir maddesi [id:: mot-bas-44b] ^mot-bas-44b
+  - [x] **44b** Sürüm değişince brandkit bağlı UI maddelerine gözden geçir maddesi [id:: mot-bas-44b] ^mot-bas-44b
     - kaynak:: [[F-0032 Brandkit oluşturucu token, tema, kontrast]]
     - sade:: Sürüm değişince bağlı arayüz işleri için gözden geçirme işi açılır.
     - efor:: sonnet-medium
+    - kanit:: test 8/8 (tests.test_brandkit_gozden + test_brandkit_surum); dosya: motor/yolharitasi/brandkit_surum.py; dosya: tests/test_brandkit_gozden.py; ruff temiz, mypy 109 dosya temiz; tam takım 1477 test, 4 ilgisiz hata (test_bekci/test_kasa_temiz yazar adı dosyası, test_harita_webview gezintiYeni)
   - [ ] **44c** UI/UX faktör planına bağ; bilinen kontrast değerleriyle testler [id:: mot-bas-44c] [dependsOn:: mot-bas-40c] ^mot-bas-44c
     - kaynak:: [[F-0032 Brandkit oluşturucu token, tema, kontrast]]
     - sade:: Tasarım dili arayüz planına bağlanır; testler yazılır.

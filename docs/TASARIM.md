@@ -1113,7 +1113,9 @@ Kod yazılmadan önce yapılacak her şey sırayla, Claude'un sorularıyla kurul
   hatada söylenir. **Sürüm** (MOT-BAS-44a, `brandkit_surum.py`): üretim ya da doğrulama geçince `[tasarim] brandkit = "<yol>"`
   + `surum = "<12 hane>"` yazılır; sürüm `tokens.json` (yh tarihi hariç, sıralı) + `theme.css` (imza yorumu hariç) SHA-256'sı,
   `BRAND.md` girmez: yalnız tarih değişirse sürüm aynı kalır. `--yol` yoksa ayardaki yol kullanılır. `yh hat kararlar bagla
-  <ID>…` arayüz maddelerine `brandkit:: <sürüm>` yazar (tek değerli); 44b bu alanı yeni sürümle karşılaştırır. Gereksiz konu
+  <ID>…` arayüz maddelerine `brandkit:: <sürüm>` yazar (tek değerli). **Gözden geçir** (MOT-BAS-44b): üretim ya da doğrulama
+  sonunda `brandkit::` değeri yeni sürümden farklı her madde (iptal hariç) için aynı alana `Gözden geçir: <başlık>` maddesi
+  açılır (`bulundu::` eski madde, `brandkit_gozden:: <sürüm>`); aynı madde + sürüm için yinelenmez. Bakınca `bagla`. Gereksiz konu
   `gec --neden` (`gec::`). `yh hat kararlar kapat` bütün konular cevaplıyken
   hepsini birlikte kapatır; eksik ya da cevapsız konu varsa hiçbirine dokunmaz (aşama erken bitmez).
 - **Planlar aşaması: faktör planları** (F-0031, MOT-BAS-40–42): mimari, teknoloji, backend ve UI/UX için ayrı, onaylı, bölüm

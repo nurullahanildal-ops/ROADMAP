@@ -578,7 +578,9 @@ def uret(
         if not 0 <= sayi <= 64:
             raise YhHata(f"ölçü 0–64 px dışında: {ad}={deger}")
         setattr(yon, ad, sayi)
-    dizin = Path(hedef) if hedef else Path(VARSAYILAN_DIZIN)
+    from .brandkit_surum import ayar_yaz, ayarli, gozden_gecir, surum_satiri
+
+    dizin = Path(hedef or ayarli(ayar)[0] or VARSAYILAN_DIZIN)
     dizin = (dizin if dizin.is_absolute() else ayar.kok / dizin).resolve()
     if not dizin.is_relative_to(ayar.kok.resolve()):
         raise YhHata(f"hedef proje dışında: {dizin}")
@@ -600,6 +602,7 @@ def uret(
     from . import olay
 
     olay.yaz(ayar.durum_dizini, "brandkit", yon=yon.ad, yol=str(dizin.relative_to(ayar.kok.resolve())))
+    surum, eski = ayar_yaz(ayar, dizin)
     goreli = dizin.relative_to(ayar.kok.resolve()).as_posix()
     turedi = [r for r in ROLLER if r not in yon.renkler]
     en_dusuk = min((c for c in olcum if c.esik == KONTRAST_METIN), key=lambda c: c.oran)
@@ -609,6 +612,6 @@ def uret(
             f"  renk: {len(ROLLER)} rol × {len(ADIMLAR)} basamak OKLCH"
             + (f" · anadan türedi: {', '.join(turedi)}" if turedi else ""),
             f"  kontrast: {len(olcum)} çift geçti (iki tema) · en düşük metin çifti {en_dusuk.metin()}",
-            "  sıradaki: [tasarim] brandkit ayarı",
+            surum_satiri(surum, eski, gozden_gecir(ayar, surum)),
         ]
     )

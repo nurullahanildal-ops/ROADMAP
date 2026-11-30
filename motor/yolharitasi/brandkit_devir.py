@@ -232,7 +232,9 @@ def dtcg_say(agac: Any, tur: str = "") -> tuple[int, int]:
 
 def dogrula(ayar: Ayar, hedef: str = "") -> str:
     """Devredilen (ya da elle yazılmış) tasarım dilini denetler. Sorun varsa hepsini tek YhHata'da söyler."""
-    dizin = Path(hedef) if hedef else Path(VARSAYILAN_DIZIN)
+    from .brandkit_surum import ayar_yaz, ayarli, gozden_gecir, surum_satiri
+
+    dizin = Path(hedef or ayarli(ayar)[0] or VARSAYILAN_DIZIN)
     dizin = (dizin if dizin.is_absolute() else ayar.kok / dizin).resolve()
     if not dizin.is_dir():
         raise YhHata(f"tasarım dili klasörü yok: {dizin} (--yol ver)")
@@ -272,12 +274,13 @@ def dogrula(ayar: Ayar, hedef: str = "") -> str:
     from . import olay
 
     olay.yaz(ayar.durum_dizini, "brandkit_dogrula", yol=goreli, cift=len(olcum), token=token)
+    surum, eski = ayar_yaz(ayar, dizin)
     en_dusuk = min((c for c in olcum if c.esik == KONTRAST_METIN), key=lambda c: c.oran)
     return "\n".join(
         [
             f"tasarım dili geçti: {goreli}/ ({', '.join(DOSYALAR)})",
             f"  tokens.json: {token} DTCG token, {renk} renk",
             f"  kontrast: {len(olcum)} çift geçti (iki tema) · en düşük metin çifti {en_dusuk.metin()}",
-            "  sıradaki: [tasarim] brandkit ayarı",
+            surum_satiri(surum, eski, gozden_gecir(ayar, surum)),
         ]
     )
