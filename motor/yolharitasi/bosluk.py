@@ -316,6 +316,15 @@ def _sorgu(a: Asama, ayar: Ayar, kar: dict[str, Karar], h: Harita) -> None:
     a.ajan = "yh sorgula tara; yh sorgula uygula; KRİTİK kalmayınca yh bitti"
 
 
+def _guvenlik(a: Asama, ayar: Ayar, kar: dict[str, Karar], h: Harita) -> None:
+    """Güvenlik aşaması motor işi (MOT-BAS-38a): kişiye sorulmaz; tarama kaydı varsa kısmen, yoksa ajan komutu."""
+    from . import guvenlik
+
+    if (son := guvenlik.son_tarama(ayar)) is not None:
+        a.durum, a.kanit = "kısmen", [f"son tarama {son.get('acik', 0)} açık, kritik {son.get('kritik', 0)}"]
+    a.ajan = "yh guvenlik tara --dugum <ID>; kritik açık kalmayınca yh bitti"
+
+
 def _kapanis(a: Asama, ayar: Ayar, kar: dict[str, Karar], h: Harita) -> None:
     a.durum = "sonra"
     a.kanit.append("dal başına kod kapısı (2h); önce ayıklama (2f) ve yeni sıra (2g)")
@@ -329,6 +338,7 @@ DENETIM = {
     "dallar": _dallar,
     "kararlar": _kararlar,
     "test": _test,
+    "guvenlik": _guvenlik,
     "hesap": _hesap,
     "risk": _risk,
     "maddeler": _maddeler,

@@ -206,6 +206,14 @@ def _ayristirici() -> argparse.ArgumentParser:
     k = alt.add_parser("sorunlar", help="sorunlar: açık liste ya da --ozet (tür/sınıf, süre, yanlış alarm, dersli kapanış)")
     k.add_argument("--ozet", action="store_true")
 
+    k = alt.add_parser(
+        "guvenlik", help="güvenlik açıkları: liste (açık, düzeldi, doğrulandı; MOT-BAS-37b) · tara (kurulum taraması, 38a)"
+    )
+    k.add_argument("eylem", choices=("liste", "tara"))
+    k.add_argument("--durum", default="", help="liste: yalnız bu durum: acik | duzeldi | dogrulandi | curutuldu")
+    k.add_argument("--dugum", default="", help="tara: açıkların bağlanacağı madde (yoksa hattın guvenlik aşaması)")
+    k.add_argument("--kuru", action="store_true", help="tara: yalnız göster, kaydetme")
+
     k = alt.add_parser("sorun", help="sorun aç (§7)")
     k.add_argument("id")
     k.add_argument("--baslik", required=True)
@@ -216,6 +224,9 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("--belirti", default="")
     k.add_argument("--kanit", default="")
     k.add_argument("--bekle", default="")
+    k.add_argument(
+        "--ciddiyet", default="", help="--tur guvenlik ile: kritik (engel + P0) | yuksek | orta | dusuk (yalnız kayıt)"
+    )
 
     k = alt.add_parser("kapat", help="sorunu kapat, maddeyi geri aç")
     k.add_argument("sorun")
@@ -436,7 +447,7 @@ def _ayristirici() -> argparse.ArgumentParser:
     alt.add_parser("durum-satiri", help="statusLine için tek satır: kos canlı durumu ya da yüzde + sıradaki (F-0008)")
     k = alt.add_parser("hat", help="başlangıç hattı: aşamalar + kod kapısı (F-0001)")
     eylemler = ["kur", "durum", "skill", "benzer", "indirme", "dallar", "kararlar", "test", "hesap", "risk", "maddeler"]
-    eylemler += ["duzen", "sorgu", "kapanis"]
+    eylemler += ["guvenlik", "duzen", "sorgu", "kapanis"]
     k.add_argument("eylem", choices=eylemler)
     k.add_argument(
         "alt",
@@ -532,6 +543,13 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
             )
     elif a.komut == "sorunlar":
         print(beyin.sorunlar(ayar, Harita.yukle(ayar), "--ozet" if a.ozet else ""))
+    elif a.komut == "guvenlik":
+        from . import guvenlik
+
+        if a.eylem == "tara":
+            print(guvenlik.tara(ayar, a.dugum, a.kuru))
+        else:
+            print(guvenlik.liste(Harita.yukle(ayar), a.durum))
     elif a.komut == "cevap" and a.onden:
         ro = suzgec.onden_yaz(ayar, a.id, a.cevap)
         print(f"{ro['karar']} · {ro['madde']} ön cevap yazıldı")
@@ -856,6 +874,10 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
                 print(_hat_risk(a, ayar, hat))
             elif a.eylem == "sorgu":
                 print(hat.sorgu_listesi(ayar))
+            elif a.eylem == "guvenlik":
+                from . import guvenlik
+
+                print(guvenlik.asama_durumu(ayar))
             elif a.eylem == "kapanis":
                 print(_hat_kapanis(a, ayar, hat))
             else:
@@ -1516,8 +1538,15 @@ def _calistir(a: argparse.Namespace, ayar: Ayar) -> int:
             for m in liste[: a.n]:
                 print(f"  {m.kod} {m.baslik[:70]}")
     elif a.komut == "sorun":
-        r = islem.sorun(ayar, a.id, a.baslik, a.tur, a.cozum, a.alan, a.etiket, a.belirti, a.kanit, a.bekle)
-        print(f"{r['sorun']} · {r['madde']}" + (f" · çözüm {r['cozum']} ({r.get('oncelik', 'P0')})" if r.get("cozum") else ""))
+        r = islem.sorun(
+            ayar, a.id, a.baslik, a.tur, a.cozum, a.alan, a.etiket, a.belirti, a.kanit, a.bekle, ciddiyet=a.ciddiyet
+        )
+        print(
+            f"{r['sorun']} · {r['madde']}"
+            + (f" · ciddiyet {r['ciddiyet']}" if r.get("ciddiyet") else "")
+            + (f" · çözüm {r['cozum']} ({r.get('oncelik', 'P0')})" if r.get("cozum") else "")
+            + (" · yalnız kayıt" if r.get("ciddiyet") and not r.get("cozum") else "")
+        )
     elif a.komut == "kapat":
         kapanan_id, kapanis_uyarilari = islem.kapat_uyarili(ayar, a.sorun, a.not_, a.ders)
         print(f"kapandı: {kapanan_id}")

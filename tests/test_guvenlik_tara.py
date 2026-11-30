@@ -1,0 +1,128 @@
+"""MOT-BAS-38a: başlangıç hattında `guvenlik` aşaması (testten sonra) + `yh guvenlik tara`."""
+
+from __future__ import annotations
+
+import contextlib
+import io
+import subprocess
+
+from tests.ornek import KasaTesti
+from yolharitasi import bosluk, cli, guvenlik, hat, islem, kanit
+from yolharitasi.hata import YhHata
+
+# Sahte gizli değerler parça parça kurulur: bu test dosyası taranınca kendisi bulgu vermesin.
+AWS = "AKIA" + "Q7ZP" * 4
+PAROLA = "h7Kq" + "Zp2Lw9xR"
+
+
+class GuvenlikTaraTesti(KasaTesti):
+    def yaz(self, goreli: str, metin: str) -> None:
+        y = self.kok / goreli
+        y.parent.mkdir(parents=True, exist_ok=True)
+        y.write_text(metin, encoding="utf-8", newline="\n")
+
+    def git(self, *a: str) -> None:
+        subprocess.run(
+            ["git", "-c", "user.name=t", "-c", "user.email=t@t", *a], cwd=self.kok, capture_output=True, check=True
+        )
+
+    def hat_kur(self) -> str:
+        islem.alan_ac(self.ayar, "BE-HAT", "Başlangıç", "BE")
+        hat.kur(self.ayar, "BE-HAT")
+        m = hat._asama(self.harita(), "guvenlik")
+        self.assertIsNotNone(m)
+        return str(m.id)
+
+    def acikli_proje(self) -> None:
+        self.yaz("app/ayar.py", f'AWS_ID = "{AWS}"\nDB_PASSWORD = "{PAROLA}"\n')
+        self.yaz("app/vt.py", 'def al(uid):\n    return f"SELECT * FROM users WHERE id = {uid}"\n')
+        self.yaz(".env", f"SECRET_KEY={PAROLA}\n")
+
+    def test_sablonda_guvenlik_testten_hemen_sonra(self) -> None:
+        kodlar = [k for k, _ in hat.asamalar(self.ayar)]
+        self.assertEqual(kodlar[kodlar.index("test") + 1], "guvenlik")
+        self.assertNotIn("guvenlik", [k for k, _ in hat.asamalar(self.ayar, sonradan=True)], "kısa hatta yok")
+
+    def test_tara_aciklari_ciddiyetle_kaydeder_kritik_asamayi_durdurur(self) -> None:
+        aid = self.hat_kur()
+        self.acikli_proje()
+        cikti = guvenlik.tara(self.ayar)
+        h = self.harita()
+        ciddiyet = {s.baslik: s.ciddiyet for s in h.sorunlar.values() if s.tur == "guvenlik"}
+        self.assertEqual(ciddiyet["Kodda gizli bilgi: AWS erişim anahtarı (1 yer)"], "kritik", ciddiyet)
+        self.assertEqual(ciddiyet["Kodda gizli bilgi: parola / anahtar ataması (1 yer)"], "yuksek", "atama sezgisel")
+        self.assertEqual(ciddiyet["SQL sorgusu dize birleştirmeyle kuruluyor (1 yer): enjeksiyon riski"], "yuksek")
+        self.assertEqual(ciddiyet["Gizli dosya .gitignore'da değil (1)"], "orta")
+        self.assertEqual(len(ciddiyet), 4, ciddiyet)
+        self.assertTrue(all(s.madde == aid for s in h.sorunlar.values()), "açıklar aşamaya bağlı")
+        self.assertEqual(h.etkin(h.madde(aid)), "!", "kritik açık aşamayı durdurur")
+        self.assertIn("kritik açık", cikti)
+        self.assertIn("aşama kapanmaz", cikti)
+        metin = "\n".join(s.yol.read_text(encoding="utf-8") for s in h.sorunlar.values())
+        self.assertNotIn(AWS, metin, "gizli değer kayda yazılmaz")
+        self.assertNotIn(PAROLA, metin)
+        self.assertNotIn(PAROLA, cikti)
+        self.assertIn("app/ayar.py:1", metin, "yer: dosya:satır")
+
+    def test_yeniden_tarama_kayit_cogaltmaz_kapanan_geri_gelirse_yeni_kayit(self) -> None:
+        self.hat_kur()
+        self.yaz("app/vt.py", 'def al(uid):\n    return f"SELECT * FROM users WHERE id = {uid}"\n')
+        guvenlik.tara(self.ayar)
+        self.assertEqual(len(self.harita().sorunlar), 1)
+        ikinci = guvenlik.tara(self.ayar)
+        self.assertEqual(len(self.harita().sorunlar), 1, "açık kayıt yeniden yazılmaz")
+        self.assertIn("zaten kayıtlı", ikinci)
+        islem.kapat(self.ayar, "S-0001", "düzeldi")
+        guvenlik.tara(self.ayar)
+        self.assertEqual(len(self.harita().sorunlar), 2, "kapanmış açık geri geldi: gerileme, yeni kayıt")
+
+    def test_temiz_projede_asama_kapanis_kaniti_onerir(self) -> None:
+        aid = self.hat_kur()
+        self.yaz("app/main.py", "print('merhaba')\n")
+        self.assertIn("taranmadı", guvenlik.asama_durumu(self.ayar))
+        cikti = guvenlik.tara(self.ayar)
+        self.assertEqual(self.harita().sorunlar, {})
+        kod = self.harita().madde(aid).kod
+        self.assertIn(f'aşama kapanabilir: yh bitti {kod} --kanit "ölçüm: guvenlik tara 0 açık, kritik açık 0"', cikti)
+        self.assertIn("aşama kapanabilir", guvenlik.asama_durumu(self.ayar))
+        self.assertIn("ölçüm", kanit.denetle("ölçüm: guvenlik tara 0 açık, kritik açık 0", self.kok), "kanıt tanınır")
+
+    def test_git_te_gizli_dosya_kritik(self) -> None:
+        self.git("init", "-q")
+        self.yaz(".env", f"SECRET_KEY={PAROLA}\n")
+        self.git("add", ".env")
+        self.git("commit", "-q", "-m", "ilk")
+        dm = sorted(self.harita().maddeler)[0]
+        guvenlik.tara(self.ayar, dugum=dm)
+        s = [s for s in self.harita().sorunlar.values() if s.baslik.startswith("Gizli dosya git'te")]
+        self.assertEqual([x.ciddiyet for x in s], ["kritik"])
+
+    def test_kuru_kaydetmez_dugumsuz_kayit_reddi(self) -> None:
+        self.acikli_proje()
+        with self.assertRaises(YhHata):
+            guvenlik.tara(self.ayar)  # açık hat yok, düğüm yok
+        cikti = guvenlik.tara(self.ayar, kuru=True)
+        self.assertIn("kuru: kayıt yok", cikti)
+        self.assertIn("[kritik]", cikti)
+        self.assertEqual(self.harita().sorunlar, {})
+
+    def test_cli_ve_bosluk(self) -> None:
+        self.hat_kur()
+        self.yaz("app/vt.py", 'def al(uid):\n    return f"SELECT * FROM users WHERE id = {uid}"\n')
+        a = next(x for x in bosluk.analiz(self.ayar).asamalar if x.kod == "guvenlik")
+        self.assertEqual((a.durum, a.soru), ("eksik", ""), "motor işi: kişiye sorulmaz")
+        self.assertIn("yh guvenlik tara", a.ajan)
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            cli.main(["--kok", str(self.kok), "guvenlik", "tara"])
+            cli.main(["--kok", str(self.kok), "hat", "guvenlik"])
+        self.assertIn("Güvenlik taraması: 1 açık (yuksek 1)", out.getvalue())
+        self.assertIn("aşama kapanabilir", out.getvalue())
+        a = next(x for x in bosluk.analiz(self.ayar).asamalar if x.kod == "guvenlik")
+        self.assertEqual(a.durum, "kısmen")
+
+
+if __name__ == "__main__":
+    import unittest
+
+    unittest.main()
