@@ -79,12 +79,13 @@ efor: opus-high
   - sade:: En sık görülen SQL enjeksiyonu kalıbı artık güvenlik taramasından kaçmaz.
   - bulundu:: mot-bas-38c
   - kanit:: test 1517/1517 OK; ruff temiz; mypy (uvx --python 3.12) temiz; tests/test_sorgu_kalici SqlTesti 2/2 (WHERE ad = '" + ad + "', LIKE '%" + q + "%', % ve f-dize; parametreli sorgu bulunmaz); uçtan uca testte güvenlik sorunu açıldı; dosya: motor/yolharitasi/backend.py
-- [ ] **60** Onay turunda liste değişince konu sonsuza dek beklemesin [id:: mot-bas-60] ^mot-bas-60
+- [x] **60** Onay turunda liste değişince konu sonsuza dek beklemesin [id:: mot-bas-60] ^mot-bas-60
   - kabul:: ayıklama: kişinin gördüğü kaleme kararı uygulanır, yeni kalem yeniden sorulur; toplama / bulgular: güncel liste yeni konu olur (test)
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/onaytur.py, motor/yolharitasi/ayikla.py, tests/test_ayikla.py, tests/test_onaytur.py
   - sade:: Cevaptan sonra liste değişse de onay turu biter, aynı soru sonsuza dönmez.
   - bulundu:: mot-bas-46
+  - kanit:: test 1517/1517 OK; ruff temiz; mypy (uvx --python 3.12) temiz; test_ayikla 11/11 (gördüğü kaleme karar uygulanır, yeni kalem yeniden sorulur, eski kayıt hata); test_onaytur liste değişince yeniden sorulur, ikinci cevapta biter; uçtan uca dağınık proje ≤ 3 turda hat sonu; dosya: motor/yolharitasi/onaytur.py
 - [ ] **61** Amaç sorusu onay turunda ikinci kez sorgu bulgusu olarak gelmesin [id:: mot-bas-61] ^mot-bas-61
   - kabul:: amaç konusu turdaysa sorgu yarım taraması amaç işaretini bulgu yapmaz (test)
   - efor:: sonnet-medium

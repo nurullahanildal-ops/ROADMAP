@@ -220,6 +220,36 @@ class OnayTuruTesti(KasaTesti):
         self.assertEqual(h.madde(km.id).kutu, "x")
         self.assertEqual(zincir.onay_bekleyenler(self.ayar), [])
 
+    def test_liste_degisince_yeniden_sorulur_tur_doner_degil(self) -> None:
+        """MOT-BAS-60: bulgu listesi soru ile cevap arasında değişti: eski konu kapanır, güncel liste yeni konu olur;
+        eskiden konu 'bekliyor' kalır, her cevapta aynı hata döner, tur hiç bitmezdi."""
+        for g, metin in {
+            "cekirdek/__init__.py": "",
+            "cekirdek/ortak.py": "X = 1\n" * 900,
+            "cekirdek/is.py": "from api import uc\nfrom cekirdek import ortak\n",
+            "api/__init__.py": "",
+            "api/uc.py": "from cekirdek import ortak\n",
+            **{f"modul{i}.py": "x = 1\n" for i in range(5)},
+        }.items():
+            y = self.kok / g
+            y.parent.mkdir(parents=True, exist_ok=True)
+            y.write_text(metin, encoding="utf-8", newline="\n")
+        from yolharitasi import bulgular
+
+        self.yh("yarim", "bulgular", "--uygula", "--tur")
+        self.yh("yarim", "tur")
+        km = bulgular.karar_maddesi(self.harita(), self.kurulum)
+        islem._alan(self.ayar, km.id, "imza", "bayat0000000")  # liste soru ile cevap arasında değişti
+        cikti = self.yh("cevap", self.tur().kod, "hepsi")
+        self.assertIn("yeniden soruluyor", cikti)
+        bekleyen = onaytur.bekleyenler(self.ayar)
+        self.assertEqual([k["konu"] for _, k in bekleyen], ["bulgular"], "güncel liste yeni konu")
+        self.assertTrue(all(k["dugum"] for _, k in bekleyen), "yeni konu kuruluma bağlı")
+        self.yh("yarim", "tur")
+        self.yh("cevap", self.tur().kod, "hepsi")
+        self.assertEqual(onaytur.bekleyenler(self.ayar), [], "ikinci cevapta biter")
+        self.assertEqual(self.harita().madde(km.id).kutu, "x")
+
     def test_konu_yoksa_tur_kapanir(self) -> None:
         self.onceki_adimlari_kapat()
         cikti = self.yh("yarim", "tur")

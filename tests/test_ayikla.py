@@ -146,21 +146,45 @@ class AyiklaTesti(KasaTesti):
         islem.kapat(self.ayar, dondurma.id)
         self.assertEqual(self.harita().madde(tz.id).kutu, " ", "dondurulan iş sorun kapanınca açılır")
 
-    def test_liste_degisti_ve_hicbiri(self) -> None:
+    def test_liste_degisti_kisinin_gordugu_uygulanir(self) -> None:
+        """MOT-BAS-60: öneri soru ile cevap arasında değişti (FIXME silindi: dondur → at): kişinin gördüğü kaleme kişinin
+        kararı uygulanır; eskiden 'liste değişti' hatası konuyu sonsuza dek bekletirdi."""
         ayikla.sor(self.ayar, "be-ses-2")
         km = ayikla.karar_maddesi(self.harita(), "be-ses-2")
         suzgec.cevap(self.ayar, km.id, "hiçbiri")
-        self.yaz("motor/ana.py", "# TODO: eski fikir\nX = 1\n# TODO: yeni iş\n")  # FIXME silindi: öneri dondur → at
-        with self.assertRaisesRegex(YhHata, "liste sorulduktan sonra değişti"):
-            ayikla.onay(self.ayar, "be-ses-2")
-        self.assertIn("[?]", ayikla.sor(self.ayar, "be-ses-2"), "yeniden sorulur")
-        km = ayikla.karar_maddesi(self.harita(), "be-ses-2")
-        self.assertIsNone(km.deger("karar"), "eski cevap silinir")
-        suzgec.cevap(self.ayar, km.id, "Hiçbiri")
+        self.yaz("motor/ana.py", "# TODO: eski fikir\nX = 1\n# TODO: yeni iş\n")
         self.assertIn("0 bitir, 0 dondur, 0 at", ayikla.onay(self.ayar, "be-ses-2"))
         h = self.harita()
         self.assertEqual(ayikla.isler(self.ayar, h, "be-ses-2"), [], "hiçbiri: olduğu gibi kalır, yeniden sorulmaz")
         self.assertFalse(any(m.kutu == "-" for m in h.maddeler.values() if str(m.deger("ice") or "").startswith("yarim:")))
+
+    def test_sonradan_cikan_is_yeniden_sorulur(self) -> None:
+        ayikla.sor(self.ayar, "be-ses-2")
+        km = ayikla.karar_maddesi(self.harita(), "be-ses-2")
+        gorulen = set(ayikla.gosterilen_oku(km))
+        suzgec.cevap(self.ayar, km.id, "öneri")
+        self.yaz("motor/yeni.py", "Y = 2\n")  # soru sonrası çıkan commit'lenmemiş iş
+        yeni = islem.ekle(
+            self.ayar, "BE-SES", "Commit'lenmemiş iş: yeni", alanlar={"ice": "yarim:degisen:yeni", "dosyalar": "motor/yeni.py"}
+        )
+        m = ayikla.onay(self.ayar, "be-ses-2")
+        self.assertIn("[?]", m, "kişinin görmediği iş yeniden sorulur, karar uydurulmaz")
+        h = self.harita()
+        km2 = ayikla.karar_maddesi(h, "be-ses-2")
+        self.assertIsNotNone(km2)
+        self.assertEqual(set(ayikla.gosterilen_oku(km2)), {h.madde(yeni).id})
+        self.assertFalse(gorulen & set(ayikla.gosterilen_oku(km2)))
+
+    def test_eski_kayit_gosterilensiz_hata_verir(self) -> None:
+        from yolharitasi.bulgular import _alanlari_sil
+
+        ayikla.sor(self.ayar, "be-ses-2")
+        km = ayikla.karar_maddesi(self.harita(), "be-ses-2")
+        suzgec.cevap(self.ayar, km.id, "hiçbiri")
+        _alanlari_sil(self.ayar, km.id, {"gosterilen"})
+        self.yaz("motor/ana.py", "# TODO: eski fikir\nX = 1\n")
+        with self.assertRaisesRegex(YhHata, "liste sorulduktan sonra değişti"):
+            ayikla.onay(self.ayar, "be-ses-2")
 
 
 class SecimTesti(unittest.TestCase):

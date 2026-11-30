@@ -69,7 +69,7 @@ efor: opus-high
     - sade:: Yarım projede de güvenlik taraması sıradaki adım olur.
     - efor:: opus-high
     - kanit:: test 7/7 tests/test_guvenlik_yarim.py (sırada araç denetiminden sonra boşluktan önce, adım maddesi açılır, temiz projede zincir kaydı + açık adım maddesine, yeniden taramada imza aynı / sonrası bayatlamaz, kritik açıkta kayıt yok + madde [!] + çözüm bitince sürer, --hepsi bu adımda durur, --tur --kuru reddi) · tam takımda 1395 testten 1391 geçti, 4 kırmızı benimle ilgisiz: test_ad_yok + test_dosya_adinda_yok önceden var (K-0124), test_harita_webview 2 test window.gezintiYeni motor'da tanımsız (başka iş) · ruff + mypy temiz · dosya: motor/yolharitasi/guvenlik.py · dosya: tests/test_guvenlik_yarim.py
-    - bulunan:: 0/1
+    - bulunan:: 1/1
 - [x] **39** Sonda genel denetim [id:: mot-bas-39] ^mot-bas-39
   - kaynak:: [[F-0030 Güvenlik baştan sona kurulumda tara, yolda kaydet]]
   - sade:: Proje sonunda bütün açıklar genel denetimle doğrulanır.

@@ -25,7 +25,7 @@ import re
 import time
 import tomllib
 from collections.abc import Callable
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import date, datetime
 from typing import Any
 
@@ -464,6 +464,16 @@ def imza(liste: list[Is]) -> str:
     return hashlib.sha256("\n".join(f"{x.id}\t{x.baslik}\t{x.oneri}" for x in liste).encode("utf-8")).hexdigest()[:12]
 
 
+def gosterilen_yaz(liste: list[Is]) -> str:
+    """Kişiye gösterilen liste (`gosterilen::`): kimlik=öneri; liste sonradan değişirse kişinin gördüğü öneri uygulanır."""
+    return " ".join(f"{x.id}={x.oneri}" for x in liste)
+
+
+def gosterilen_oku(m: Any) -> dict[str, str]:
+    v = str(m.deger("gosterilen") or "")
+    return {a: b for a, _, b in (p.partition("=") for p in v.split()) if a and b in SECIMLER}
+
+
 def karar_maddesi(h: Harita, dugum: str) -> Any:
     did = h.madde(dugum).id
     acik = [
@@ -521,6 +531,7 @@ def sor(ayar: Ayar, dugum: str) -> str:
     with olay.Kilit(ayar.durum_dizini):
         mm = Harita.yukle(ayar).madde(km.id)
         alan_yaz(mm.alan.satirlar, mm, "imza", im)
+        alan_yaz(mm.alan.satirlar, mm, "gosterilen", gosterilen_yaz(liste))
         not_yaz(mm.alan.yol, mm.alan.satirlar)
     say = ", ".join(f"{s} {n}" for s in SECIMLER if (n := sum(x.oneri == s for x in liste)))
     return f"{km.kod} [?] tek soru kişiye: {len(liste)} yarım iş ({say})"
@@ -560,8 +571,11 @@ def secimler(liste: list[Is], cevap: str) -> dict[str, str]:
     raise YhHata("cevap anlaşılmadı: öneri | hiçbiri | hepsi bitir|dondur|at | <KOD> at, <KOD> dondur")
 
 
-def onay(ayar: Ayar, dugum: str) -> str:
-    """Kişinin cevabını uygular: bitir → not, dondur → dis sorunu ([!] + bekle::), at → iptal; karar maddesi kapanır."""
+def onay(ayar: Ayar, dugum: str, tur: bool = False) -> str:
+    """Kişinin cevabını uygular: bitir → not, dondur → dis sorunu ([!] + bekle::), at → iptal; karar maddesi kapanır.
+
+    Liste sorulduktan sonra değiştiyse (MOT-BAS-60; ör. aynı turda toplama commit'siz işi dala aldı) kişinin gördüğü
+    kalemlere kişinin gördüğü öneriyle karar uygulanır; sonradan çıkan kalemler yeniden sorulur (`tur`: onay turuna)."""
     from . import islem
     from .bilgi import kararlar_bul
 
@@ -576,9 +590,14 @@ def onay(ayar: Ayar, dugum: str) -> str:
     if not kid:
         raise YhHata(f"{km.kod}: cevap yok; önce yh yarim ayikla --sor --dugum {dm.kod}")
     liste = isler(ayar, h, dm.id)
+    yeni: list[Is] = []
     if imza(liste) != str(km.deger("imza") or ""):
-        raise YhHata(f"liste sorulduktan sonra değişti: yh yarim ayikla --sor --dugum {dm.kod} (yeniden)")
-    secim = secimler(liste, kararlar_bul(ayar, str(kid)).cevap)
+        gor = gosterilen_oku(km)
+        if not gor:  # eski kayıt: gösterilen liste bilinmiyor
+            raise YhHata(f"liste sorulduktan sonra değişti: yh yarim ayikla --sor --dugum {dm.kod} (yeniden)")
+        yeni = [x for x in liste if x.id not in gor]
+        liste = [replace(x, oneri=gor[x.id]) for x in liste if x.id in gor]
+    secim = secimler(liste, kararlar_bul(ayar, str(kid)).cevap) if liste else {}
     bugun = date.today().isoformat()
     say = dict.fromkeys(SECIMLER, 0)
     satirlar = []
@@ -607,8 +626,18 @@ def onay(ayar: Ayar, dugum: str) -> str:
     ozet = ", ".join(f"{n} {s}" for s, n in say.items())
     islem._alan(ayar, km.id, "onay", f"kişi {kid} {date.today().isoformat()}")
     islem.bitti(ayar, km.id, f"kişi: {kid} · {ozet}" + ("" if secim else " (hiçbiri: dokunulmadı)"))
-    olay.yaz(ayar.durum_dizini, "yarim_ayikla_onay", dugum=dm.id, karar=kid, **say)
-    return "\n".join([f"{km.kod} kapandı ({kid}): {ozet}", *(f"- {s}" for s in satirlar[:30]), f"Sıradaki: {SONRAKI}"])
+    olay.yaz(ayar.durum_dizini, "yarim_ayikla_onay", dugum=dm.id, karar=kid, yeni=len(yeni), **say)
+    st = [f"{km.kod} kapandı ({kid}): {ozet}", *(f"- {s}" for s in satirlar[:30])]
+    if yeni:  # sorulduktan sonra çıkan kalemler kişiye yeniden: kişinin görmediği işe karar uydurulmaz
+        if tur:
+            from . import onaytur
+
+            n = onaytur.yeniden_sor(ayar, "ayikla", dm.id, lambda: sor(ayar, dm.id))
+            st.append(f"sorulduktan sonra çıkan {len(yeni)} iş onay turunda yeniden soruluyor ({n} konu)")
+        else:
+            st.append(sor(ayar, dm.id))
+    st.append(f"Sıradaki: {SONRAKI}")
+    return "\n".join(st)
 
 
 # --- gösterim / CLI ---

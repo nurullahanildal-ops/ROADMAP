@@ -18,7 +18,7 @@ from __future__ import annotations
 import contextlib
 import hashlib
 import re
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from contextvars import ContextVar
 from dataclasses import dataclass, field
 from typing import Any
@@ -347,19 +347,47 @@ def _uygula_konu(ayar: Ayar, k: dict[str, Any], cevap: str, kid: str) -> str:
         not_yaz(mm.alan.yol, mm.alan.satirlar)
     k["onay"] = _onay_mi(cevap)
     dugum = str(k.get("dugum") or "")
-    if konu == "bulgular" and dugum:
-        from . import bulgular
-
-        return bulgular.onay(ayar, dugum)
-    if konu == "ayikla" and dugum:
-        from . import ayikla
-
-        return ayikla.onay(ayar, dugum)
-    if konu == "topla" and dugum:  # MOT-BAS-36a: kalem kararları yazılır, onaylılar uygulanır
-        from . import yarim_topla
-
-        return yarim_topla.onay(ayar, dugum)
+    if konu in LISTELI and dugum:  # MOT-BAS-36a: toplama kalem kararları yazılır, onaylılar uygulanır
+        mod = _listeli_modul(konu)
+        try:
+            return str(mod.onay(ayar, dugum, tur=True) if konu == "ayikla" else mod.onay(ayar, dugum))
+        except YhHata as e:
+            if DEGISTI not in str(e):
+                raise
+            # MOT-BAS-60: liste soru ile cevap arasında değişti (ör. aynı turda toplama git'i değiştirdi); eski soru
+            # kapanır, güncel liste yeni konu olarak turda sorulur. Eskiden konu bekliyor kalır, tur hiç bitmezdi.
+            n = yeniden_sor(ayar, konu, dugum, lambda: mod.sor(ayar, dugum))
+            return f"{KONU_ADI[konu]}: liste sorulduktan sonra değişti; güncel liste yeniden soruldu ({n} konu)"
     return f"{KONU_ADI[konu]}: {cevap} ({kk.id})"
+
+
+LISTELI = ("bulgular", "ayikla", "topla")  # cevabı liste imzasına bağlı konular
+DEGISTI = "sorulduktan sonra değişti"
+
+
+def _listeli_modul(konu: str) -> Any:
+    from . import ayikla, bulgular, yarim_topla
+
+    return {"bulgular": bulgular, "ayikla": ayikla, "topla": yarim_topla}[konu]
+
+
+def yeniden_sor(ayar: Ayar, konu: str, dugum: str, sor_: Callable[[], Any]) -> int:
+    """Konunun sorusu onay turuna yeniden ertelenir (tur içinden): yeni kayıtlar düğüme bağlanır. Ertelenen sayı."""
+    with toplama(konu) as t:
+        sor_()
+    if t.ertelenen:
+        onaylar = _kayitlar(ayar)
+        for a in t.ertelenen:
+            if a in onaylar:
+                onaylar[a]["dugum"] = dugum
+        _kaydet(ayar, onaylar)
+        izlenen = _YENIDEN.get()
+        if izlenen is not None:  # tur cevabı uygulanırken: aynı anahtar (aynı soru metni) bellekteki kopyayla ezilmesin
+            izlenen.extend(t.ertelenen)
+    return len(t.ertelenen)
+
+
+_YENIDEN: ContextVar[list[str] | None] = ContextVar("onaytur_yeniden", default=None)
 
 
 def _sorgu_cevapla(ayar: Ayar, no: str, cevap: str) -> str:
@@ -370,7 +398,7 @@ def _sorgu_cevapla(ayar: Ayar, no: str, cevap: str) -> str:
         cevap = "koru"  # karar yazılır, düzeltme maddesi açılmaz
     veri = sorgu.oku(ayar)
     bul = veri.setdefault("bulgular", [])
-    if not any(sorgu_uygula.bulgu_no(b) == no and b.get("durum") is not None for b in bul):
+    if not any(sorgu_uygula.no_esit(b, no) and b.get("durum") is not None for b in bul):
         sonuc = sorgu_uygula.cevapla(ayar, Harita.yukle(ayar), bul, no, cevap)
     else:
         sonuc = f"{no}: zaten cevaplı"
@@ -400,6 +428,49 @@ def cevapla(ayar: Ayar, tur: str) -> str:
     toplam = len({int(k["no"]) for _, k in sira})
     kalanlar: set[int] = set()
     hatalar: list[str] = []
+    izlenen: list[str] = []
+    jeton = _YENIDEN.set(izlenen)
+    try:
+        _konulari_uygula(ayar, sira, secim, kid, ozet, kalanlar, hatalar)
+    finally:
+        _YENIDEN.reset(jeton)
+    # MOT-BAS-60: uygularken yeniden sorulan konular (liste değişti) dosyaya yazıldı; bellekteki kopya onları silmesin
+    taze = _kayitlar(ayar)
+    yeni = [a for a in taze if a not in onaylar or a in izlenen]
+    for a in yeni:
+        onaylar[a] = taze[a]
+    _kaydet(ayar, onaylar)
+    yeniden = [a for a in dict.fromkeys(yeni) if onaylar[a].get("durum") == "bekliyor"]
+    for d in dict.fromkeys(str(onaylar[a].get("dugum") or "") for a in yeniden):
+        if d:
+            isaretle(ayar, d)  # yeni konu kuruluma bağlanır, yaprağına kisi:: onay-turu
+    for adim, satirlar in ozet.items():
+        if not any(x.get("adim") == adim and x.get("durum") != "cevaplandi" for x in onaylar.values()):
+            zincir.kaydet(ayar, adim, f"onay turu {kid}", "\n".join(satirlar))
+    uygulanan = toplam - len(kalanlar) - sum(1 for a in yeniden if a in {x for x, _ in sira})
+    kalan = len(kalanlar) + len(yeniden)
+    olay.yaz(ayar.durum_dizini, "onay_turu_cevap", id=tm.id, karar=kid, uygulanan=uygulanan, kalan=kalan)
+    if kalan:
+        islem._alan(ayar, tm.id, "bekleyen", str(kalan))
+        ek = f" · {'; '.join(hatalar)}" if hatalar else ""
+        ek += f" · {len(yeniden)} konu liste değiştiği için yeniden soruluyor" if yeniden else ""
+        return f"{tm.kod} onay turu: {uygulanan} konu uygulandı, {kalan} kaldı (yeniden: yh yarim tur){ek}"
+    try:
+        islem.bitti(ayar, tm.id, f"kişi: {kid} · onay turu {toplam} konu uygulandı")
+    except YhHata as e:  # önceki hat adımı açık: konular uygulandı, kapı açık; tur maddesi sırası gelince kapanır
+        return f"{tm.kod} onay turu: {toplam} konu uygulandı, kod kapısı açık; madde sonra kapanır ({e})"
+    return f"{tm.kod} onay turu kapandı ({kid}): {toplam} konu uygulandı · zincir kod kapısından sürer"
+
+
+def _konulari_uygula(
+    ayar: Ayar,
+    sira: list[tuple[str, dict[str, Any]]],
+    secim: dict[int, str],
+    kid: str,
+    ozet: dict[str, list[str]],
+    kalanlar: set[int],
+    hatalar: list[str],
+) -> None:
     for _, k in sira:
         no = int(k["no"])
         if no not in secim:
@@ -422,21 +493,6 @@ def cevapla(ayar: Ayar, tur: str) -> str:
         k.update({"durum": "cevaplandi", "cevap": cevap, "karar": kid})
         if k.get("adim"):
             ozet.setdefault(k["adim"], []).append(sonuc.strip().splitlines()[0] if sonuc.strip() else cevap)
-    _kaydet(ayar, onaylar)
-    for adim, satirlar in ozet.items():
-        if not any(x.get("adim") == adim and x.get("durum") != "cevaplandi" for x in onaylar.values()):
-            zincir.kaydet(ayar, adim, f"onay turu {kid}", "\n".join(satirlar))
-    kalan = len(kalanlar)
-    olay.yaz(ayar.durum_dizini, "onay_turu_cevap", id=tm.id, karar=kid, uygulanan=toplam - kalan, kalan=kalan)
-    if kalan:
-        islem._alan(ayar, tm.id, "bekleyen", str(kalan))
-        ek = f" · {'; '.join(hatalar)}" if hatalar else ""
-        return f"{tm.kod} onay turu: {toplam - kalan} konu uygulandı, {kalan} kaldı (yeniden: yh yarim tur){ek}"
-    try:
-        islem.bitti(ayar, tm.id, f"kişi: {kid} · onay turu {toplam} konu uygulandı")
-    except YhHata as e:  # önceki hat adımı açık: konular uygulandı, kapı açık; tur maddesi sırası gelince kapanır
-        return f"{tm.kod} onay turu: {toplam} konu uygulandı, kod kapısı açık; madde sonra kapanır ({e})"
-    return f"{tm.kod} onay turu kapandı ({kid}): {toplam} konu uygulandı · zincir kod kapısından sürer"
 
 
 def taban_adimi(ayar: Ayar, yeniden: bool, uygula_: bool, dugum: str | None, alan: str | None) -> str:
