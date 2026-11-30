@@ -5185,3 +5185,28 @@
 {"zaman": "2026-12-01T02:01:48+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261201-020148", "sha": "7e8896e553", "neden": "MOT-VRM-6b-2 öncesi"}
 {"zaman": "2026-12-01T02:04:26+03:00", "olay": "bitti", "id": "mot-vrm-6b-2", "kanit": "test 16/16 test_saglayici+test_kanca, 27/27 kanca testleri; ruff temiz; mypy temiz; dosya: motor/yolharitasi/saglayici.py, motor/yolharitasi/kanca.py, tests/test_saglayici.py", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
 {"zaman": "2026-12-01T02:13:46+03:00", "olay": "kos_kaydet", "id": "mot-vrm-6b-2", "sonuc": "tamam", "ozet": "İstersen kırmızı testleri tek tek çalıştırıp hangilerinin bu işten bağımsız olduğunu doğrularım.", "arac": 17, "token": 101057, "girdi": 6, "cache_okuma": 99267, "cache_yazma": 1784, "cikti": 895, "model": "claude-haiku-5-5,claude-sonnet-5-5", "kademe": "sonnet-medium", "deneme": 1, "isabet": {"onerilen": 3, "okunan": 4, "ortak": 3, "eksik": 1, "okunmayan": 0, "eksik_ornek": ["tests/test_eklenti.py"]}, "sure": 718}
+{"zaman": "2026-12-01T02:13:47+03:00", "olay": "kos_commit", "id": "mot-vrm-6b-2", "sha": "dd44089", "dosya": 14, "onek": "yh kos"}
+{"zaman": "2026-12-01T02:13:47+03:00", "olay": "kos_sur_tur", "id": "mot-vrm-6b-2", "sonuc": "TAMAM"}
+{"zaman": "2026-12-01T02:13:48+03:00", "olay": "kos_sur_bitti", "neden": "motor kodu değişti: sürücü yeni süreçte yeniden başlıyor"}
+{"zaman": "2026-12-01T02:13:48+03:00", "olay": "kos_devret", "pid": 29016, "azami": 99, "kip": "kos"}
+{"zaman": "2026-12-01T02:13:48+03:00", "olay": "kos_sur_basla", "kip": "kos"}
+{"zaman": "2026-12-01T02:13:49+03:00", "olay": "basla", "id": "mot-vrm-6b-3", "zorla": null, "oturum": null, "cakisma_onayli": null}
+{"zaman": "2026-12-01T02:13:49+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261201-021349", "sha": "9b947b63fa", "neden": "MOT-VRM-6b-3 öncesi"}
+{"zaman": "2026-12-01T02:28:31+03:00", "olay": "bitti_reddi", "id": "mot-vrm-6b-3", "neden": "testler geçmemiş: 1669/1670"}
+{"zaman": "2026-12-01T02:34:23+03:00", "olay": "bitti_reddi", "id": "mot-vrm-6b-3", "neden": "testler geçmemiş: 1669/1670"}
+{"zaman": "2026-12-01T02:34:37+03:00", "olay": "kos_deneme", "id": "mot-vrm-6b-3", "sonuc": "kapanmadi", "ozet": "Sonra `yh bitti MOT-VRM-6b-3` yeniden çalıştırılır. Commit atılmadı.", "arac": 28, "token": 1244165, "girdi": 52, "cache_okuma": 1193268, "cache_yazma": 50845, "cikti": 10691, "model": "claude-haiku-5-5,claude-sonnet-5-5", "kademe": "sonnet-medium", "deneme": 1, "isabet": {"onerilen": 3, "okunan": 5, "ortak": 3, "eksik": 2, "okunmayan": 0, "eksik_ornek": ["hooks/hooks.json", "tests/test_baslatici.py"]}, "sure": 1248}
+{"zaman": "2026-12-01T02:34:37+03:00", "olay": "kos_sur_tur", "id": "mot-vrm-6b-3", "sonuc": "TEKRAR"}
+{"zaman": "2026-12-01T02:34:38+03:00", "olay": "kos_sur_bitti", "neden": "motor kodu değişti: sürücü yeni süreçte yeniden başlıyor"}
+{"zaman": "2026-12-01T02:34:38+03:00", "olay": "kos_devret", "pid": 3908, "azami": 98, "kip": "kos"}
+{"zaman": "2026-12-01T02:34:38+03:00", "olay": "kos_sur_basla", "kip": "kos"}
+{"zaman": "2026-12-01T02:34:39+03:00", "olay": "kos_bol", "id": "mot-vrm-6b-3", "neden": "önceki ölçüm 28 araç çağrısı > 25"}
+{"zaman": "2026-12-01T02:34:40+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261201-023439", "sha": "f6400d560b", "neden": "MOT-VRM-6b-3 öncesi"}
+{"zaman": "2026-12-01T02:34:54+03:00", "olay": "ekle", "id": "mot-vrm-6b-3a", "ust": "mot-vrm-6b-3", "bulundu": null}
+{"zaman": "2026-12-01T02:35:01+03:00", "olay": "ekle", "id": "mot-vrm-6b-3b", "ust": "mot-vrm-6b-3", "bulundu": null}
+{"zaman": "2026-12-01T02:35:02+03:00", "olay": "ekle", "id": "mot-vrm-6b-3c", "ust": "mot-vrm-6b-3", "bulundu": null}
+{"zaman": "2026-12-01T02:35:06+03:00", "olay": "kos_kaydet", "id": "mot-vrm-6b-3", "sonuc": "bolundu", "ozet": "bölündü: MOT-VRM-6b-3a, MOT-VRM-6b-3b, MOT-VRM-6b-3c", "arac": 5, "token": 135078, "girdi": 12, "cache_okuma": 117354, "cache_yazma": 17712, "cikti": 2011, "model": "claude-haiku-5-5,claude-sonnet-5-5", "kademe": "opus-high", "deneme": 2, "isabet": {"onerilen": 3, "okunan": 3, "ortak": 3, "eksik": 0, "okunmayan": 0, "eksik_ornek": []}, "sure": 27}
+{"zaman": "2026-12-01T02:35:06+03:00", "olay": "kos_sur_tur", "id": "mot-vrm-6b-3", "sonuc": "BÖLÜNDÜ"}
+{"zaman": "2026-12-01T02:35:08+03:00", "olay": "basla", "id": "mot-vrm-6b-3a", "zorla": null, "oturum": null, "cakisma_onayli": null}
+{"zaman": "2026-12-01T02:35:09+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261201-023509", "sha": "98d0663b7e", "neden": "MOT-VRM-6b-3a öncesi"}
+{"zaman": "2026-12-01T02:37:25+03:00", "olay": "bitti", "id": "mot-vrm-6b-3a", "kanit": "test 8/8 tests.test_saglayici (AyiklamaTest yeşil), ruff temiz, mypy 110 dosya temiz; dosya: motor/yolharitasi/saglayici.py, tests/test_saglayici.py; kos.py kullanim_ayikla+limit_ayikla'yı saglayici'dan içe alıyor", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-12-01T02:52:43+03:00", "olay": "kos_kaydet", "id": "mot-vrm-6b-3a", "sonuc": "tamam", "ozet": "İsterseniz diğer oturum bitince tam takımı çıktıyı dosyaya alarak bir kez daha koşarım. Sonra kırık listesini tek tek çıkarır, kaydı düzeltirim. Maddenin kendi ", "arac": 12, "token": 54919, "girdi": 4, "cache_okuma": 53504, "cache_yazma": 1411, "cikti": 899, "model": "claude-haiku-5-5,claude-sonnet-5-5", "kademe": "sonnet-medium", "deneme": 1, "isabet": {"onerilen": 2, "okunan": 4, "ortak": 2, "eksik": 2, "okunmayan": 0, "eksik_ornek": ["motor/yolharitasi/kos.py", "tests/test_baslatici.py"]}, "sure": 1055}
