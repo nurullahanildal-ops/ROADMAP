@@ -174,3 +174,25 @@ class GercekKomutTesti(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class KurulmamisKokTesti(unittest.TestCase):
+    """MOT-BAS-67: ayarsız kökte `--hepsi` tek satır hata vermez; keşif yapar, `yh init` komutunu söyler, projeye yazmaz."""
+
+    def test_kesif_ve_init_komutu(self) -> None:
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as d, tempfile.TemporaryDirectory() as ev:
+            (Path(d) / "a.py").write_text("x = 1\n", encoding="utf-8")
+            out, err = io.StringIO(), io.StringIO()
+            with (
+                mock.patch.dict(os.environ, {"USERPROFILE": ev, "HOME": ev}),
+                contextlib.redirect_stdout(out),
+                contextlib.redirect_stderr(err),
+            ):
+                kod = main(["--kok", d, "yarim", "--hepsi"])
+            self.assertEqual(kod, 1)
+            self.assertEqual(err.getvalue(), "")
+            self.assertIn("kurulmamış", out.getvalue())
+            self.assertIn("init --sablon", out.getvalue())
+            self.assertEqual(sorted(p.name for p in Path(d).iterdir()), ["a.py"])

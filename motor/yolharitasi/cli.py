@@ -11,7 +11,7 @@ from pathlib import Path
 from typing import Any
 
 from . import __version__, ag, gorunum, islem, kalip, kurulum, olay
-from .ayar import Ayar, yukle
+from .ayar import Ayar, kok_bul, yukle
 from .dogrula import dogrula
 from .harita import Harita
 from .hata import YhHata
@@ -1295,10 +1295,36 @@ AYARSIZ_KOMUTLAR: dict[str, Callable[[argparse.Namespace], int]] = {
 }
 
 
+def _kurulmamis_kok(a: argparse.Namespace) -> Path | None:
+    """`.yolharitasi.toml` bulunamıyorsa bakılacak klasör; kuruluysa None (MOT-BAS-67)."""
+    ortam = os.environ.get("YH_KOK")
+    kok = Path(a.kok) if a.kok else Path(ortam) if ortam else Path.cwd()
+    try:
+        kok_bul(kok)
+    except YhHata:
+        return kok
+    return None
+
+
+def _yarim_hepsi_kurulmamis(kok: Path) -> int:
+    """Kurulmamış projede `yh yarim --hepsi`: tek satır hata yerine keşif + `yh init` komutu (MOT-BAS-67)."""
+    from . import bak
+
+    print(f"{kok}: yol haritası kurulmamış (.yolharitasi.toml yok). Önce keşif (projeye yazılmaz):")
+    print()
+    print(bak.bak(kok))
+    print()
+    print(f'Sıradaki adım: kurulum. Şablon önerisi yukarıda; komut: yh --kok "{kok}" init --sablon <öneri>')
+    print("Kurulumu kişi onaylar; `yh init` proje klasörüne dosya yazar.")
+    return 1
+
+
 def calistir(argv: list[str]) -> int:
     a = _ayristirici().parse_args(argv)
     if (ayarsiz := AYARSIZ_KOMUTLAR.get(a.komut)) is not None:
         return ayarsiz(a)
+    if a.komut == "yarim" and a.hepsi and (kurulmamis := _kurulmamis_kok(a)) is not None:
+        return _yarim_hepsi_kurulmamis(kurulmamis)
     ayar = _ayar(a)
     from . import kuyruk
 

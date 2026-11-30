@@ -32,11 +32,12 @@ efor: opus-high
   - sade:: Kişinin kaldığı yeri yazdığı dosya adı başka sözle başlıyorsa yh onu görmüyor.
   - bulundu:: yay-her-12
   - kanit:: test: tests.test_bak 4/4 OK (yeni test_ad_ortasinda_defter_sozcugu); ruff temiz; dosya: motor/yolharitasi/bak.py, tests/test_bak.py
-- [ ] **67** yh yarim --hepsi kurulmamış projede tek satır hatayla duruyor [id:: mot-bas-67] ^mot-bas-67
+- [x] **67** yh yarim --hepsi kurulmamış projede tek satır hatayla duruyor [id:: mot-bas-67] ^mot-bas-67
   - kabul:: kurulmamış kökte --hepsi keşfi yapar ve init komutunu söyler ya da kişiye sorar; test
   - efor:: sonnet-medium
   - sade:: Yeni projede tek komut ilk adımda kalıyor, ne yapılacağını söylemiyor.
   - bulundu:: yay-her-12
+  - kanit:: test: tests.test_yarim_hepsi + test_cli_esleme 18/18 OK (yeni KurulmamisKokTesti); ruff temiz; dosya: motor/yolharitasi/cli.py, tests/test_yarim_hepsi.py
 - [ ] **68** Sorgu paketi yük taşıyan seçim olarak yh'nin kendi hat maddelerini veriyor, projenin kararlarını değil [id:: mot-bas-68] ^mot-bas-68
   - kabul:: yarım hatta paket hat:: yarim maddelerini almaz; projede bulunan ADR / karar belgeleri girer; test
   - efor:: sonnet-medium

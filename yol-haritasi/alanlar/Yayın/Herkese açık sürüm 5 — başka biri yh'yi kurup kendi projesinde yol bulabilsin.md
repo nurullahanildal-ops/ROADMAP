@@ -21,7 +21,7 @@ kaynak: "[[00 Proje Tanıtımı]]"
   - secenek:: Hepsi önerildiği gibi ama taban testi çalışmasın (hepsi; 2: hayır)
   - secenek:: Konuları tek tek ben cevaplayacağım
   - oneri:: Hepsi önerildiği gibi (hepsi)
-  - bulunan:: 1/5
+  - bulunan:: 2/5
 - [ ] **13** Token tasarrufu ikinci projede gerçek sayımla ölçülür [id:: yay-her-13] [dependsOn:: yay-her-12] ^yay-her-13
   - kabul:: ikinci projede 3 soru türü (nerede kaldık, dosya yeri, karar) motorlu ve motorsuz; oturumun gerçek girdi token sayısıyla; sonuç K-0071'e yazılır
   - efor:: sonnet-medium
