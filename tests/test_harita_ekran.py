@@ -64,7 +64,8 @@ class CiktiDiziniTesti(unittest.TestCase):
 
 OLCUM = """() => {
   const kart = ['beklenen', 'kaldik', 'sirada', 'sorunlar', 'bitis']
-    .map(id => document.querySelector('.pano > .panel[data-panel="' + id + '"]'));
+    .map(id => document.querySelector('.pano > .panel[data-panel="' + id + '"]'))
+    .filter(e => !e.classList.contains('uyku'));  // boş panel uyur (görünmez), ölçüme girmez
   const k = kart.map(e => e.getBoundingClientRect());
   const m = document.querySelector('#yol');
   const mr = m ? m.getBoundingClientRect() : null;
@@ -112,7 +113,7 @@ class EkranTesti(unittest.TestCase):
                         self.assertIsNotNone(o["metroUst"], f"{ad}: metro yok")
                         self.assertLess(o["metroUst"], o["pencereY"], f"{ad}: metro ilk ekranda değil {o}")
                         if g >= 1600:
-                            self.assertEqual(o["kartSayisi"], 5, ad)  # MOT-HRT-28d: hatalar alt şeritte
+                            self.assertGreaterEqual(o["kartSayisi"], 4, ad)  # MOT-HRT-28d: hatalar alt şeritte
                             self.assertEqual(len(set(o["ustler"])), 1, f"{ad}: kartlar aynı satırda değil {o}")
                 finally:
                     tarayici.close()

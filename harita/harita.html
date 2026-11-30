@@ -116,6 +116,40 @@ table.komutlar{border-collapse:collapse;width:100%}table.komutlar th,table.komut
 @media(max-width:900px){.pano>.panel{width:100%!important}}
 .pano .ayrinti{border:0;padding:0;position:static;max-height:none}.pano .metro-kolon{max-height:none}.pano .p-canli h3{margin-bottom:4px}
 .okuyucu{position:fixed;top:0;left:0;width:min(560px,95vw);height:100%;overflow:auto;box-sizing:border-box;padding:12px 16px;background:var(--yh-pan);color:var(--yh-yazi);z-index:20;box-shadow:2px 0 8px rgba(0,0,0,.3)}.okuyucu header{display:flex;gap:8px;align-items:center}.okuyucu h3{flex:1;margin:0}.nbag{cursor:pointer}.geribag{margin-top:16px;border-top:1px solid #8884;padding-top:8px}.geribag h4{margin:0 0 4px}.geribag ul{margin:0;padding-left:18px}.arasonuc{position:fixed;top:48px;right:8px;width:min(420px,90vw);max-height:60vh;overflow:auto;box-sizing:border-box;padding:8px 12px;background:var(--yh-pan);color:var(--yh-yazi);z-index:15;box-shadow:0 2px 8px rgba(0,0,0,.3)}.arasonuc ul{margin:0;padding-left:18px}
+/* Tasarım cilası: sade kartlar, yapışkan üst çubuk, araçlar üstüne gelince, boş panel uyur, açılışlar animasyonlu */
+body{--yh-ince:color-mix(in srgb,var(--yh-kenar) 45%,transparent);--yh-golge:0 1px 2px #0000000d,0 4px 14px #00000012;--yh-hiz:.22s cubic-bezier(.2,.7,.3,1);margin:0;padding:0 16px 16px}
+.kutu,.canlibant,.basla{border:1px solid var(--yh-ince);border-radius:12px;box-shadow:var(--yh-golge);transition:box-shadow var(--yh-hiz),border-color var(--yh-hiz)}
+.pano>.panel:hover{box-shadow:0 2px 4px #00000014,0 8px 24px #0000001c}
+.pano{gap:12px}.pano>.panel{flex-grow:1}.kutu{padding:10px 14px}
+.kutu h3{font-size:13px;font-weight:650;letter-spacing:.01em}
+.ph .pgizle{opacity:0;transition:opacity var(--yh-hiz)}.panel:hover .pgizle,.panel:focus-within .pgizle{opacity:.55}.ph .pgizle:hover{opacity:1}
+.pano>.panel:not(:hover){resize:none}.p-canli .canlibant{box-shadow:none;border:0}
+.pano>.panel.uyku{display:none}
+.ust{position:sticky;top:0;z-index:12;margin:0 -16px 12px;padding:8px 16px;border:0;border-bottom:1px solid var(--yh-ince);border-radius:0;background:color-mix(in srgb,var(--yh-bg) 82%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.ust .dal{font-weight:700}.ust-sag{margin-left:auto;display:flex;gap:10px;align-items:center}
+.renk.sifir{display:none}.renk{font-size:12.5px}
+
+:where(button,select,input[type=search]){font:inherit;color:inherit;background:var(--yh-kart);border:1px solid var(--yh-ince);border-radius:8px;padding:3px 10px;transition:border-color var(--yh-hiz),background var(--yh-hiz),transform .1s}
+:where(button){cursor:pointer}:where(button:hover:not(:disabled)){border-color:var(--yh-soru);background:color-mix(in srgb,var(--yh-soru) 10%,var(--yh-kart))}:where(button:active:not(:disabled)){transform:scale(.97)}:where(button:disabled){opacity:.5;cursor:default}
+:where(input[type=search]){min-width:200px;padding:4px 12px;border-radius:999px}:where(input[type=search]:focus){outline:none;border-color:var(--yh-soru);box-shadow:0 0 0 3px color-mix(in srgb,var(--yh-soru) 20%,transparent)}
+.sekme{padding:3px 16px}.sekme[aria-selected=true]{background:var(--yh-soru);border-color:var(--yh-soru);color:#fff}
+.ust-yenile{font-weight:600}.yenile:disabled{animation:nabiz 1s ease-in-out infinite}
+.guncel{font-size:12px}.guncel.taze{animation:taze 1.6s ease-out}@keyframes taze{0%{color:var(--yh-ok);opacity:1}100%{opacity:.7}}
+.mist .mnok{transition:transform var(--yh-hiz),box-shadow var(--yh-hiz)}.mist:hover .mnok{transform:scale(1.15)}
+.metro .ilerleme i,.cubuk i,.halka-dolu{transition:width .6s ease,stroke-dashoffset .8s ease}
+.panelmenu{border-radius:10px;transform-origin:top right}.panelmenu:not([hidden]){animation:dus .16s ease-out}
+.maciklama{border-radius:10px;animation:dus .22s ease-out}.soruKart:not([hidden]){animation:sol .2s ease-out}
+body.ilk .pano>.panel{animation:yukari .42s cubic-bezier(.2,.7,.3,1) both}
+body.ilk .pano>.panel:nth-child(2){animation-delay:.03s}body.ilk .pano>.panel:nth-child(3){animation-delay:.06s}body.ilk .pano>.panel:nth-child(4){animation-delay:.09s}body.ilk .pano>.panel:nth-child(5){animation-delay:.12s}body.ilk .pano>.panel:nth-child(6){animation-delay:.15s}body.ilk .pano>.panel:nth-child(7){animation-delay:.18s}body.ilk .pano>.panel:nth-child(n+8){animation-delay:.21s}
+.pano>.panel.uyan{animation:buyu .32s cubic-bezier(.2,.7,.3,1)}
+#okuyucu.acil>*{animation:soldan .26s cubic-bezier(.2,.7,.3,1)}#cekmece.acil>*{animation:sagdan .26s cubic-bezier(.2,.7,.3,1)}#arasonuc.acil>*{animation:dus .18s ease-out}
+.okuyucu,.arasonuc,.cekmece{border-radius:0 12px 12px 0;box-shadow:4px 0 30px #0000003a}.arasonuc,.cekmece{border-radius:12px 0 0 12px}
+@keyframes yukari{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes buyu{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+@keyframes dus{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@keyframes sol{from{opacity:0;transform:translateX(8px)}to{opacity:1;transform:none}}
+@keyframes soldan{from{transform:translateX(-100%)}to{transform:none}}@keyframes sagdan{from{transform:translateX(100%)}to{transform:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body><div id="kok">Veri yok.</div><div id="cekmece"></div><div id="arasonuc"></div><div id="okuyucu"></div>
 <script src="kokpit.js"></script>
 <script>
@@ -273,17 +307,61 @@ table.komutlar{border-collapse:collapse;width:100%}table.komutlar th,table.komut
     }
     Array.prototype.forEach.call(document.querySelectorAll("input.serbest"), function (x) { var s = y.serbest[x.getAttribute("data-kod")]; if (s) x.value = s; });
   }
+  // Boş panel uyur (Senden beklenen 0, seçimsiz Ayrıntı): yer kaplamaz, kalanlar satırı doldurur; dolunca animasyonla açılır.
+  var uykuZ = 0;
+  function uykuUygula() {
+    uykuZ = 0;
+    panelleri().forEach(function (x) {
+      var id = x.getAttribute("data-panel"), g = x.querySelector(".kgovde");
+      if ((id !== "beklenen" && id !== "ayrinti") || !g) return;
+      var bos = !g.querySelector("button:not(.detaylar),a,input,select,details,li,table,svg,img,.maciklama") && g.textContent.trim().length < 80;
+      var once = x.classList.contains("uyku");
+      x.classList.toggle("uyku", bos);
+      if (once && !bos) { x.classList.add("uyan"); setTimeout(function () { x.classList.remove("uyan"); }, 400); }
+    });
+  }
+  function uykuSonra() { if (!uykuZ) uykuZ = (window.requestAnimationFrame || setTimeout)(uykuUygula); }
+  if (typeof MutationObserver === "function") {
+    new MutationObserver(uykuSonra).observe(document.getElementById("kok"), { childList: true, subtree: true, characterData: true });
+    // Çekmece / okuyucu / arama sonucu boştan dolunca kayarak açılır (her yeniden çizimde değil)
+    ["okuyucu", "cekmece", "arasonuc"].forEach(function (id) {
+      var e = document.getElementById(id), dolu = false;
+      new MutationObserver(function () {
+        var simdi = !!e.firstElementChild;
+        if (simdi && !dolu) { e.classList.add("acil"); setTimeout(function () { e.classList.remove("acil"); }, 350); }
+        dolu = simdi;
+      }).observe(e, { childList: true });
+    });
+  }
+  function guncelYaz() {
+    var e = document.querySelector(".guncel"); if (!e) return;
+    var d = new Date(); e.textContent = "güncellendi " + ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2);
+    e.classList.remove("taze"); void e.offsetWidth; e.classList.add("taze");
+  }
+  var ilkCizim = true;
   function ciz(v) {
     var y0 = window.scrollY || 0, yz = yaziAl();
     son = v;
+    if (ilkCizim) { ilkCizim = false; document.body.classList.add("ilk"); setTimeout(function () { document.body.classList.remove("ilk"); }, 900); }
     document.getElementById("kok").innerHTML = window.yerlesimHtml(v, suz, canliD);
     yaziKoy(yz);
     sonbakUygula();
     yolCiz();
     isaretle();
     durumUygula();
+    uykuUygula();
+    guncelYaz();
     if (!kaydirIlk && y0) window.scrollTo(0, y0);
   }
+  document.addEventListener("keydown", function (e) { // Esc: en üstteki açık katman kapanır
+    if (e.key !== "Escape") return;
+    var ok = document.getElementById("okuyucu"), ar = document.getElementById("arasonuc"), ce = document.getElementById("cekmece"), mn = document.querySelector(".panelmenu");
+    if (mn && !mn.hidden) mn.hidden = true;
+    else if (ok.firstElementChild) { canliAcik = false; gez = window.gezintiYeni(); ok.innerHTML = ""; }
+    else if (ar.firstElementChild) ar.innerHTML = "";
+    else if (ce.firstElementChild) ce.innerHTML = "";
+    else { var ay = document.getElementById("ayrinti"); if (ay && ay.firstElementChild && !ay.firstElementChild.classList.contains("sade")) { var c2 = metroSecili(); if (c2.madde) metroSec({ ana: c2.ana, alan: c2.alan, madde: "" }); ay.innerHTML = '<p class="sade">Bir maddeye tıkla: ayrıntısı burada açılır.</p>'; } }
+  });
   // Cevap gidince kart hemen düşer (veri yenilenmesini beklemez); başlıktaki sayı azalır, sıradaki soru açılır.
   function kartDusur(kod) {
     var kart = null;
@@ -395,6 +473,11 @@ table.komutlar{border-collapse:collapse;width:100%}table.komutlar th,table.komut
     }
     if (menu && !menu.hidden) menu.hidden = true;
     var pg = t.closest ? t.closest(".pgizle") : null;
+    if (pg && pg.getAttribute("data-panel") === "ayrinti") { // Ayrıntı ×: içerik kapanır, panel uyur (gizlemek Paneller menüsünden)
+      var c3 = metroSecili(); if (c3.madde) metroSec({ ana: c3.ana, alan: c3.alan, madde: "" });
+      var ay3 = document.getElementById("ayrinti"); if (ay3) ay3.innerHTML = '<p class="sade">Bir maddeye tıkla: ayrıntısı burada açılır.</p>';
+      return;
+    }
     if (pg) { duzen().gizli[pg.getAttribute("data-panel")] = true; duzenUygula(); duzenKaydet(); return; }
     var mi = t.closest ? t.closest(".mist") : null;
     if (mi) { // Metro ağacı: ana dal -> alt dallar -> maddeler -> açıklama

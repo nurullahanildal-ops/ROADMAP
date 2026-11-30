@@ -163,14 +163,14 @@ class TarayiciTesti(unittest.TestCase):
                     s.check('.panelgoster[data-panel="sirada"]')
                     self.assertFalse(s.evaluate("document.querySelector('.panel[data-panel=sirada]').hidden"))
                     s.click(".panelmenu-ac")
-                    s.drag_and_drop(".p-bitis h3.ph", ".p-beklenen", target_position={"x": 10, "y": 40})
+                    s.drag_and_drop(".p-bitis h3.ph", ".p-kaldik", target_position={"x": 10, "y": 40})  # beklenen boş: uyur
                     sira = "[...document.getElementById('pano').children].map(x=>x.dataset.panel).slice(0,3).join(',')"
-                    self.assertEqual(s.evaluate(sira), "canli,bitis,beklenen")
+                    self.assertEqual(s.evaluate(sira), "canli,beklenen,bitis")
                     s.evaluate("() => {const x=document.querySelector('.p-kaldik');x.style.width='500px';x.style.height='350px';document.dispatchEvent(new MouseEvent('mouseup'))}")
                     s.wait_for_timeout(50)
                     s.reload()
                     s.wait_for_selector(".pano")
-                    self.assertEqual(s.evaluate(sira), "canli,bitis,beklenen", "düzen yeniden yüklemede kalır")
+                    self.assertEqual(s.evaluate(sira), "canli,beklenen,bitis", "düzen yeniden yüklemede kalır")
                     self.assertEqual(s.evaluate("document.querySelector('.p-kaldik').style.height"), "350px")
                     self.assertEqual(s.evaluate("document.documentElement.scrollWidth-document.documentElement.clientWidth"), 0)
                     self.assertEqual(hata, [])

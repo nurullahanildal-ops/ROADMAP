@@ -505,7 +505,7 @@ function ustSerit(v, z) {
   var durumlar = Object.keys(DURUMAD).map(function (k) { return [k, DURUMAD[k]]; });
   var dallar = (s.dallar || []).map(function (d) { return [d.ad, d.ad + (d.evre === "son" ? " · son evre" : "") + " (" + d.biten + "/" + d.toplam + ")"]; });
   var renk = (s.renkler || []).map(function (r) {
-    return '<span class="renk r-' + esc(r.kod) + '"><i></i>' + esc(r.ad) + " <b>" + r.sayi + "</b></span>";
+    return '<span class="renk r-' + esc(r.kod) + (Number(r.sayi) ? "" : " sifir") + '"><i></i>' + esc(r.ad) + " <b>" + r.sayi + "</b></span>";
   }).join("");
   var hap = '<span class="hap canlihap ' + (su.canli ? "canli" : "durdu") + '" role="button" tabindex="0" title="' + esc(su.son ? "Son adım: " + su.son + " · tıkla: son adımlar" : "Koşu · tıkla: son adımlar") + '">' + (su.kip === "gece" ? "Gece koşusu: " : "Koşu: ") + (su.canli ? "Canlı" : "Durdu") + (su.madde ? " · " + esc(su.madde) : "") + (su.adim ? " · " + su.adim + " adım" : "") + "</span>";
   var ara = '<input type="search" class="f-q" placeholder="Ara: kimlik, başlık ya da not" aria-label="Ara" value="' + esc(f.q || "") + '">';
@@ -513,7 +513,9 @@ function ustSerit(v, z) {
   return '<header class="ust">' + dal + ara + sec("f-durum", "Durum", "Tüm durumlar", f.durum || "", durumlar) +
     sec("f-dal", "Dal", "Tüm dallar", f.dal || "", dallar) +
     '<span class="renkler" aria-label="Renk anahtarı">' + renk + '</span><button type="button" class="tema" title="Açık / koyu tema">Tema</button>' + panelMenuHtml() + kodsec + (BEYIN_VAR ? '<button type="button" class="beyin" title="BEYİN: 00_INDEX.md (salt okuma)">BEYİN</button>' : "") + hap +
-    (c.metin ? '<span class="sade">' + esc(c.metin) + "</span>" : "") + "</header>";
+    (c.metin ? '<span class="sade">' + esc(c.metin) + "</span>" : "") +
+    '<span class="ust-sag"><span class="guncel sade" title="Harita en son ne zaman yenilendi"></span>' +
+    '<button type="button" class="yenile ust-yenile" title="Haritayı yeniden üretir ve son hâli gösterir (değişiklikte kendisi de yenilenir)">↻ Yenile</button></span></header>';
 }
 
 function limitHalka(ad, d) {

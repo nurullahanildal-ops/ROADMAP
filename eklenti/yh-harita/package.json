@@ -22,6 +22,11 @@
           "default": [],
           "description": "Hesap seçicide çıkacak Claude config dizinleri (mutlak yol). Boşsa ev dizinindeki .claude ve .claude-* (içinde .credentials.json olanlar)."
         },
+        "yh.otomatikYenile": {
+          "type": "boolean",
+          "default": true,
+          "description": "yol-haritasi/ altında bir not değişince harita kendiliğinden yeniden üretilir (yh uret)."
+        },
         "yh.ekKasalar": {
           "type": "array",
           "items": { "type": "string" },
@@ -52,6 +57,10 @@
       {
         "command": "yh.haritayiAc",
         "title": "yh: Haritayı aç"
+      },
+      {
+        "command": "yh.yenile",
+        "title": "yh: Haritayı yenile"
       }
     ],
     "walkthroughs": [
