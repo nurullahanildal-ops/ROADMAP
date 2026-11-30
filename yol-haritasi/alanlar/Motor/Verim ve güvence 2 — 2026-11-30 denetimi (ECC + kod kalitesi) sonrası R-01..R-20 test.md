@@ -89,11 +89,12 @@ efor: sonnet-medium
   - oncelik:: P2
   - kaynak:: [[K-0174 Denetim K1 sağlayıcı bağımsızlığı nasıl olsun]]
   - sade:: Motor Claude'a özgü ayrıntıyı tek yerden alır; model ve efor ayardan seçilir.
-  - [ ] **6a** Model ve efor kademeleri ayardan okunsun; varsayılan aynı (K-0175) [id:: mot-vrm-6a] [dependsOn:: mot-vrm-4a] ^mot-vrm-6a
+  - [x] **6a** Model ve efor kademeleri ayardan okunsun; varsayılan aynı (K-0175) [id:: mot-vrm-6a] [dependsOn:: mot-vrm-4a] ^mot-vrm-6a
     - kabul:: kademeler ve model görünen adları ayardan; ayar yoksa bugünkü değerler; tekrar denemede +1 kademe korunur; geçersiz ayar anlaşılır hata; testli
     - boyut:: M
     - efor:: opus-high
     - dosyalar:: motor/yolharitasi/devir.py, motor/yolharitasi/ayar.py, tests/test_efor_kademe.py
     - sade:: Hangi işte hangi modelin çalışacağı ayardan değiştirilebilir.
     - sorun:: S-0046
-    - bulunan:: 1/1
+    - bulunan:: 1/2
+    - kanit:: test 13/13 tests/test_efor_kademe.py; ilgili test 112/112 (efor_kademe+devir+kos); tam takım 1633: 2 FAIL — test_hooks_json_iki_platform HEAD'de de düşüyor (onceki-test), metro panel tarayıcı testi tek başına geçiyor; ruff temiz, mypy 109 dosya temiz; dosya: motor/yolharitasi/ayar.py (KademeAyar, kademe_oku), motor/yolharitasi/devir.py; kos/islem bağlama + TASARIM için MOT-VRM-6c açıldı

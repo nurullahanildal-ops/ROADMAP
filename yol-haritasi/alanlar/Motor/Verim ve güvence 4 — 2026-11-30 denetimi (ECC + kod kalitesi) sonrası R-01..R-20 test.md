@@ -66,3 +66,11 @@ efor: sonnet-medium
   - efor:: sonnet-medium
   - bulundu:: mot-vrm-9b
   - kanit:: S-0048 doğrulandı: harita/kokpit.js ve eklenti/yh-harita/extension.js temiz (git status boş), git diff --cached boş, kokpit.js f8298f0 ile commit'li, MOT-VRM-4a [x]; yh kapat S-0048 yapıldı
+- [ ] **6c** Koşucu tekrar kademesi ve madde efor denetimi ayardaki kademeleri kullansın; TASARIM §9 ayar anahtarları yazılsın (K-0175) [id:: mot-vrm-6c] [dependsOn:: mot-vrm-6a] ^mot-vrm-6c
+  - ust:: mot-vrm-6
+  - kabul:: kos +1 kademe ve islem efor doğrulaması ayar.kademe'den; özel kademeli projede tekrar ve ekle çalışıyor; TASARIM §9'da kademeler / modeller / varsayilan / boyut_l anlatılmış; testli
+  - boyut:: S
+  - efor:: sonnet-medium
+  - dosyalar:: motor/yolharitasi/kos.py, motor/yolharitasi/islem.py, docs/TASARIM.md, tests/test_efor_kademe.py
+  - sade:: Ayarda değiştirilen model sırası tekrar denemede ve yeni iş eklerken de geçerli olur.
+  - bulundu:: mot-vrm-6a

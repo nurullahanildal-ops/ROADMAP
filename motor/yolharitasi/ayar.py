@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import ast
 import os
+import re
 import tomllib
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -13,6 +14,76 @@ from .hata import YhHata
 
 AYAR_ADI = ".yolharitasi.toml"
 SABLON_KOKU = Path(__file__).resolve().parent.parent.parent / "sablonlar"
+
+# Model ve efor kademeleri (K-0175): ayar yoksa bunlar geçer. Sıra ucuzdan pahalıya; tekrar denemede bir sonrakine çıkılır.
+VARSAYILAN_KADEMELER: tuple[str, ...] = ("sonnet-low", "sonnet-medium", "opus-high", "opus-xhigh")
+VARSAYILAN_MODEL_ADI: dict[str, str] = {"sonnet": "Sonnet 5.5", "opus": "Opus 5.5"}
+KADEME_BICIMI = re.compile(r"[a-z0-9_.]+-[a-z0-9_]+")
+EFOR_DUZ_ANAHTAR = ("varsayilan", "boyut_l", "kademeler", "modeller", "kategori")
+
+
+@dataclass(frozen=True)
+class KademeAyar:
+    """`[efor]` ayarının kademe kısmı: sıra (ucuzdan pahalıya), model görünen adları, varsayılan, `boyut:: L` tabanı."""
+
+    sira: tuple[str, ...] = VARSAYILAN_KADEMELER
+    adlar: dict[str, str] = field(default_factory=lambda: dict(VARSAYILAN_MODEL_ADI))
+    varsayilan: str = "sonnet-medium"
+    buyuk: str = "opus-high"
+
+    def ust(self, kademe: str) -> str:
+        """Bir üst kademe; en üstteyse kendisi. Sırada olmayan kademe için varsayılandan bir üstü."""
+        i = self.sira.index(kademe if kademe in self.sira else self.varsayilan)
+        return self.sira[min(i + 1, len(self.sira) - 1)]
+
+    def ad(self, model: str) -> str:
+        return self.adlar.get(model, model)
+
+
+def _efor_hata(ne: str) -> YhHata:
+    return YhHata(f"ayar [efor] {ne} (.yolharitasi.toml ya da şablon; ayarı silersen bugünkü kademeler geçer)")
+
+
+def kademe_oku(efor: dict[str, Any]) -> KademeAyar:
+    """`[efor]` tablosundan kademe ayarı; eksik alan bugünkü değeri alır, geçersiz alan anlaşılır hata verir."""
+    ham_sira = efor.get("kademeler", list(VARSAYILAN_KADEMELER))
+    if not isinstance(ham_sira, list) or not ham_sira or not all(isinstance(k, str) for k in ham_sira):
+        raise _efor_hata('kademeler boş olmayan yazı listesi olmalı, örn. ["sonnet-low", "opus-high"]')
+    sira = tuple(k.strip() for k in ham_sira)
+    for k in sira:
+        if not KADEME_BICIMI.fullmatch(k):
+            raise _efor_hata(f"kademeler: `{k}` geçersiz; biçim `model-efor`, küçük harf, örn. sonnet-medium")
+    if len(set(sira)) != len(sira):
+        raise _efor_hata(f"kademeler: aynı kademe iki kez yazılmış ({', '.join(sorted({k for k in sira if sira.count(k) > 1}))})")
+
+    def kademe(ad: str, bugunku: str, yoksa: int) -> str:
+        v = efor.get(ad)
+        if v is None:
+            return bugunku if bugunku in sira else sira[min(yoksa, len(sira) - 1)]
+        if not isinstance(v, str) or v.strip() not in sira:
+            raise _efor_hata(f"{ad} = {v!r} kademeler içinde yok; seçenekler: {', '.join(sira)}")
+        return v.strip()
+
+    adlar = dict(VARSAYILAN_MODEL_ADI)
+    modeller = efor.get("modeller", {})
+    if not isinstance(modeller, dict) or not all(isinstance(v, str) and v.strip() for v in modeller.values()):
+        raise _efor_hata('modeller tablo olmalı, her değer görünen ad: [efor.modeller] opus = "Opus 5.5"')
+    adlar.update({str(k): v.strip() for k, v in modeller.items()})
+
+    kategori = efor.get("kategori", {})
+    if not isinstance(kategori, dict):
+        raise _efor_hata('kategori tablo olmalı: [efor.kategori] GUV = "opus-high"')
+    for kod, v in kategori.items():
+        if not isinstance(v, str) or v not in sira:
+            raise _efor_hata(f"kategori {kod} = {v!r} kademeler içinde yok; seçenekler: {', '.join(sira)}")
+    for ad, v in efor.items():
+        if ad in EFOR_DUZ_ANAHTAR:
+            continue
+        if ad not in sira:
+            raise _efor_hata(f"`{ad}` tanınmıyor: anahtar sözcük listesi bir kademe adı olmalı ({', '.join(sira)})")
+        if not isinstance(v, list):
+            raise _efor_hata(f'{ad} anahtar sözcük listesi olmalı, örn. {ad} = ["belge"]')
+    return KademeAyar(sira, adlar, kademe("varsayilan", "sonnet-medium", 0), kademe("boyut_l", "opus-high", 2))
 
 
 @dataclass(frozen=True)
@@ -53,6 +124,7 @@ class Ayar:
     bitti_komut: dict[str, str]
     zaman_asimi: int
     efor: dict[str, Any] = field(default_factory=dict)
+    kademe: KademeAyar = field(default_factory=KademeAyar)
     ana_dallar: list[AnaDal] = field(default_factory=list)
     ham: dict[str, Any] = field(default_factory=dict)
     salt_okuma: bool = False  # okuma komutları durum / önbellek / imleç yazmaz (başka proje, YH_SALT_OKUMA)
@@ -190,6 +262,9 @@ def yukle(kok: Path | None = None) -> Ayar:
             korunan_hata = str(e)
 
     kasa = kok / str(proje.get("kasa", "."))
+    efor = ham.get("efor", sablon.get("efor", {}))
+    if not isinstance(efor, dict):
+        raise _efor_hata("tablo olmalı: [efor]")
     return Ayar(
         kok=kok,
         bicim=int(ham.get("bicim", 0)),
@@ -207,7 +282,8 @@ def yukle(kok: Path | None = None) -> Ayar:
         bitti_tanimi=str(bitti.get("tanim", sablon.get("bitti_tanimi", ""))),
         bitti_komut={str(k): str(v) for k, v in dict(bitti.get("komut", {})).items()},
         zaman_asimi=int(bitti.get("zaman_asimi", 900)),
-        efor=dict(ham.get("efor", sablon.get("efor", {}))),
+        efor=dict(efor),
+        kademe=kademe_oku(efor),
         ana_dallar=ana_dallar,
         ham=ham,
         salt_okuma=_salt_okuma(kok),
