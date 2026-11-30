@@ -39,10 +39,41 @@ _KENDINE = re.compile(r"^(\S+) kendine bağımlı$")
 _OLMAYAN = re.compile(r"^(\S+) olmayan maddeye bağlı: (\S+)$")
 
 
+_SAYI = re.compile(r"(?<![\w-])\d+(?:[.,]\d+)?")  # kimlikteki sayı (MOT-BAS-52, K-0071) değil, ölçüm sayısı
+
+
 def bulgu_no(b: dict[str, Any]) -> str:
-    """Kararlı kısa kimlik: aynı bulgu yeniden taramada aynı no'yu alır."""
+    """Kararlı kısa kimlik: aynı bulgu yeniden taramada aynı no'yu alır. Özetteki ölçüm sayısı (%74 → %75) ve kanıtın
+    satır numarası kimliğe girmez (MOT-SRG-5): yoksa cevaplanmış bulgu her taramada yeni kimlikle yeniden sorulurdu."""
+    ozet = _SAYI.sub("#", str(b.get("ozet", "")))
+    kanit = re.sub(r":\d+$", "", str(b.get("kanit", "")))
+    ham = f"{b.get('gecis', '')}|{ozet}|{kanit}"
+    return "S-" + hashlib.sha1(ham.encode("utf-8")).hexdigest()[:6]
+
+
+def eski_no(b: dict[str, Any]) -> str:
+    """MOT-SRG-5 öncesi kimlik (ham özet + kanıt): onay turunda bekleyen eski kayıtlar bununla da bulunur."""
     ham = f"{b.get('gecis', '')}|{b.get('ozet', '')}|{b.get('kanit', '')}"
     return "S-" + hashlib.sha1(ham.encode("utf-8")).hexdigest()[:6]
+
+
+def no_esit(b: dict[str, Any], no: str) -> bool:
+    return no in (bulgu_no(b), eski_no(b))
+
+
+CEVAP_ALANLARI = ("durum", "karar", "madde")
+
+
+def durumu_tasi(eski: list[dict[str, Any]], yeni: list[dict[str, Any]]) -> int:
+    """Yeniden taramada aynı bulgu (aynı no) cevabını korur: kişi bir kez cevapladıysa yeniden sorulmaz. Taşınan sayı."""
+    cevapli = {bulgu_no(b): b for b in eski if b.get("durum") is not None}
+    n = 0
+    for b in yeni:
+        e = cevapli.get(bulgu_no(b))
+        if e is not None and b.get("durum") is None:
+            b.update({k: e[k] for k in CEVAP_ALANLARI if k in e})
+            n += 1
+    return n
 
 
 def puan(b: dict[str, Any]) -> int:
@@ -136,7 +167,7 @@ def karar_sorusu(ozet: str) -> str:
 
 def cevapla(ayar: Ayar, h: Harita, bulgular: list[dict[str, Any]], no: str, cevap: str) -> str:
     """Kişi cevabı: karar yaz (kaynak kisi), gerekirse `bulundu::` bağlı madde aç; bulguyu kapat. Tek satır sonuç."""
-    b = next((x for x in bulgular if bulgu_no(x) == no and x.get("durum") is None), None)
+    b = next((x for x in bulgular if no_esit(x, no) and x.get("durum") is None), None)
     if b is None:
         raise YhHata(f"açık bulgu yok: {no}")
     cevap = " ".join(cevap.split())
@@ -158,12 +189,46 @@ def cevapla(ayar: Ayar, h: Harita, bulgular: list[dict[str, Any]], no: str, ceva
     b["durum"] = "karar"
     b["karar"] = k.id
     satir = f"{no}: {k.id}"
-    if dugum and not koru:
+    if koru:
+        return satir
+    if dugum:
         m = next(x for x in h.maddeler.values() if x.kod == dugum)
         yeni = islem.ekle(ayar, m.alan.kod, f"Sorgu düzeltmesi: {ozet[:80]}", bulundu=m.id)
-        b["madde"] = yeni
-        satir += f" · madde {yeni}"
-    return satir
+    else:
+        # MOT-SRG-7: özette madde kodu yok (karar ya da dosya bulgusu): düzeltme yine maddesiz kalmaz; alan kanıttan
+        # (dosyaya bağlı madde, alan notu, kararın düğümü) bulunur, bulunamazsa sorgu aşamasının alanına
+        alan = yedek_alan(ayar, h, b)
+        if not alan:
+            return satir + " · madde açılmadı: alan bulunamadı (yh ekle <alan> … --kaynak " + k.id + ")"
+        yeni = islem.ekle(ayar, alan, f"Sorgu düzeltmesi: {ozet[:80]}", alanlar={"kaynak": k.id})
+    b["madde"] = yeni
+    return satir + f" · madde {yeni}"
+
+
+def yedek_alan(ayar: Ayar, h: Harita, b: dict[str, Any]) -> str:
+    """Madde kodu taşımayan bulgunun düzeltme alanı: kanıt dosyasına bağlı madde, alan notu, anılan kararın düğümü,
+    sorgu aşaması maddesi; yoksa boş."""
+    kanit = re.sub(r":\d+$", "", str(b.get("kanit", ""))).replace("\\", "/")
+    if kanit:
+        for m in h.maddeler.values():
+            if kanit in [g.strip() for g in str(m.deger("dosyalar") or "").split(",")]:
+                return m.alan.kod
+        for n in h.notlar:
+            try:
+                if n.yol.resolve().relative_to(ayar.kok.resolve()).as_posix() == kanit:
+                    return n.kod
+            except ValueError:
+                continue
+    for kid in re.findall(r"\bK-\d{4}\b", f"{b.get('ozet', '')} {kanit}"):
+        try:
+            d = bilgi.kararlar_bul(ayar, kid).dugum
+        except YhHata:
+            continue
+        dm = h.maddeler.get(str(d).lower()) if d else None
+        if dm is not None:
+            return dm.alan.kod
+    asama = next((m for m in h.maddeler.values() if m.deger("asama") == "sorgu"), None)
+    return asama.alan.kod if asama is not None else ""
 
 
 def ertele(ayar: Ayar, soru_listesi: list[dict[str, Any]], dugum: str) -> int:

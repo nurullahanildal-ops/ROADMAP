@@ -111,8 +111,25 @@ def gecis_c(ayar: Ayar, h: Harita, kararlar: list[bilgi.Karar]) -> list[dict[str
     return sonuc
 
 
+def _bulan(h: Harita, m: Madde) -> Madde | None:
+    """`bulundu::` bağının maddesi (düz `mot-bas-37c` ya da `[[… |MOT-BAS-37c]]`)."""
+    v = str(m.deger("bulundu") or "").strip()
+    w = re.search(r"\|([^\]]+)\]\]", v)
+    kimlik = (w[1] if w else (v.split() or [""])[0]).strip("`.,;").lower()
+    return h.maddeler.get(kimlik)
+
+
 def _kaynakli(m: Madde, h: Harita) -> bool:
-    return any(x.deger("kaynak") for x in [m, *h.atalar(m)]) or bool(m.alan.on_str("kaynak"))
+    """Kendisi, ataları ya da alan notu `kaynak::` taşıyor; motorun hat maddesi (`hat::`) de amacını hattan alır. Yolda
+    bulunan madde (`bulundu::`) amacını bulan maddeden alır (MOT-SRG-6): motorun açtığı maddeye kaynak yok denmez."""
+    gorulen: set[str] = set()
+    x: Madde | None = m
+    while x is not None and x.id not in gorulen:
+        gorulen.add(x.id)
+        if any(y.deger("kaynak") or y.deger("hat") for y in [x, *h.atalar(x)]) or x.alan.on_str("kaynak"):
+            return True
+        x = _bulan(h, x)
+    return False
 
 
 def gecis_d(ayar: Ayar, h: Harita, kararlar: list[bilgi.Karar]) -> list[dict[str, Any]]:
@@ -221,10 +238,12 @@ def tara(ayar: Ayar, h: Harita) -> dict[str, Any]:
 def calistir(ayar: Ayar, h: Harita) -> tuple[dict[str, Any], str]:
     """Tara, `_durum/sorgu.json` motor bulgularını yenile (ajan bulguları kalır), sorgu olayı yaz; (sonuç, metin)."""
     from . import sorgu
+    from .sorgu_uygula import durumu_tasi
 
     s = tara(ayar, h)
     veri = sorgu.oku(ayar)
     kalan = [b for b in veri.get("bulgular", []) if b.get("mercek") != "motor"]
+    durumu_tasi(veri.get("bulgular", []), s["bulgular"])  # MOT-SRG-5: cevaplı bulgu yeniden sorulmaz
     veri["bulgular"] = kalan + s["bulgular"]
     veri["motor"] = {"zaman": olay.simdi(), "toplam": s["toplam"], "tasan": s["tasan"], "sayim": s["sayim"]}
     sorgu.taban_yaz(ayar, h, veri)

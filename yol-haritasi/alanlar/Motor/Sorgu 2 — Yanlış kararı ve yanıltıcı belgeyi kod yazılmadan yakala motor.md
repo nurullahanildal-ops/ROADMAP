@@ -9,12 +9,13 @@ kod: MOT-SRG
   - efor:: sonnet-medium
   - bulundu:: mot-srg-1f
   - dosyalar:: docs/TASARIM.md
-- [ ] **5** Cevaplanmış sorgu bulgusu yeniden taramada yeniden sorulmasın [id:: mot-srg-5] ^mot-srg-5
+- [x] **5** Cevaplanmış sorgu bulgusu yeniden taramada yeniden sorulmasın [id:: mot-srg-5] ^mot-srg-5
   - kabul:: bulgu kimliğine ölçüm sayısı ve satır no girmez; tara / yarım / ajan kaydı cevabı korur (test)
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/sorgu_uygula.py, motor/yolharitasi/sorgu_tara.py, motor/yolharitasi/sorgu_yarim.py, motor/yolharitasi/sorgu.py, motor/yolharitasi/onaytur.py
   - sade:: Bir kez cevaplanan sorgu sorusu her taramada yeniden karşına çıkmaz.
   - bulundu:: mot-bas-46
+  - kanit:: test 1517/1517 OK; ruff temiz; mypy (uvx --python 3.12) temiz; test_sorgu_kalici BulguNo 3/3 + cevaplı bulgu yeniden taramada cevaplı kalır + ajan aynı bulguyu iki kez eklemez; eski kimlik (S-e78f56) onay turundan bulundu; dosya: motor/yolharitasi/sorgu_uygula.py
 - [ ] **6** Motorun açtığı maddeye kaynak yok denmesin [id:: mot-srg-6] ^mot-srg-6
   - kabul:: hat:: taşıyan ya da bulundu:: zinciri kaynaklı maddeye varan madde D bulgusu olmaz (test)
   - efor:: sonnet-medium

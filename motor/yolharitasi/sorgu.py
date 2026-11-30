@@ -99,11 +99,16 @@ def bulgu_kaydet(ayar: Ayar, ajan_ciktisi: str, ikinci_tur: str | None = None) -
     ham = sorgu_paket.bulgulari_oku(ajan_ciktisi)
     ikinci = sorgu_paket.bulgulari_oku(ikinci_tur) if ikinci_tur is not None else None
     s = sorgu_paket.incele(ayar, ham, ikinci)
+    from .sorgu_uygula import bulgu_no
+
     veri = oku(ayar)
-    veri.setdefault("bulgular", []).extend(s["bulgular"])
-    if s["bulgular"]:
+    var = {bulgu_no(b) for b in veri.setdefault("bulgular", [])}
+    yeni = [b for b in s["bulgular"] if bulgu_no(b) not in var]  # MOT-SRG-5: aynı bulgu ikinci kez kayda girmez
+    veri["bulgular"].extend(yeni)
+    if yeni:
         yaz(ayar, veri)
-    satir = [f"kabul {len(s['bulgular'])} · düşen {len(s['dusen'])}"]
+    zaten = len(s["bulgular"]) - len(yeni)
+    satir = [f"kabul {len(s['bulgular'])} · düşen {len(s['dusen'])}" + (f" · zaten kayıtlı {zaten}" if zaten else "")]
     satir += [f"- düştü: {d['ozet'][:60]} ({d['neden']})" for d in s["dusen"]]
     if s["yeniden_bak"]:
         satir.append("YENİDEN BAK: sıfır bulgu; bir kez daha incele, çıktıyı `--ikinci` ile ver")
@@ -165,7 +170,11 @@ def calistir(
     if eylem == "yarim":
         from . import sorgu_yarim
 
-        return sorgu_yarim.calistir(ayar)
+        # K-0168: tek giriş `yh yarim mimari / backend / yapi` (yarım hat sırası); bu komut takma ad, sonuç sorgu kaydına
+        return sorgu_yarim.calistir(ayar) + (
+            "\nNot: aynı denetimin ana girişi `yh yarim mimari` → `backend` → `yapi` (yarım hat); bu komut takma addır, "
+            "bulguları sorgu kaydına yazar. Zincirde `yh sorgula tara --tur` bunu kendiliğinden çalıştırır."
+        )
     if eylem == "uygula":
         from . import sorgu_uygula
 

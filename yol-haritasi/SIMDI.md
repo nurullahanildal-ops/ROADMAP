@@ -1,7 +1,7 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %96 (478 / 495 yaprak) · güncellendi 2026-11-30T13:33:37+03:00
+yol-haritasi · %96 (479 / 495 yaprak) · güncellendi 2026-11-30T13:33:46+03:00
 
 ▶ **[[Başlangıç hattı 9 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-54|MOT-BAS-54]]** Sorgu düzeltmesi: MOT-BAS-2i gerçek ikinci projede uçtan uca deneme olarak [x] işaretli. Kanıtı is · sırada
   Motor › Başlangıç hattı (9. parça) › 54
@@ -12,12 +12,12 @@ yol-haritasi · %96 (478 / 495 yaprak) · güncellendi 2026-11-30T13:33:37+03:00
 2. [[Başlangıç hattı 9 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-55|MOT-BAS-55]] Sorgu düzeltmesi: İki KRİTİK motor bulgusu ve K-0102'nin başlığı ('tek komutla başlatan akış yok')
 3. [[Başlangıç hattı 9 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-56|MOT-BAS-56]] Sorgu düzeltmesi: MOT-BAS-46 'önce gerçek bir yarım projede elle denenir' koşulunu taşıyor ama [x]
 4. [[Başlangıç hattı 9 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-57|MOT-BAS-57]] yh-kur: Amaç adımının düğümü belgede yazılsın
-5. [[Başlangıç hattı 9 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-61|MOT-BAS-61]] Amaç sorusu onay turunda ikinci kez sorgu bulgusu olarak gelmesin
-6. [[Başlangıç hattı 10 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-62|MOT-BAS-62]] Yeni projede hat kur alanı kendisi bulsun ya da açsın
-7. [[Başlangıç hattı 10 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-63|MOT-BAS-63]] Sorgu düzeltmesi: K-0020 ve K-0031 haritanın belli bir proje adı taşımadan örnek kalmasını istiyor
-8. [[Sorgu 2 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-4|MOT-SRG-4]] Sorgu düzeltmesi: TASARIM kos'taki sorgu durmasını (MOT-SRG-1f) 'henüz yok' gösteriyor; kos.py uyg
-9. [[Sorgu 2 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-5|MOT-SRG-5]] Cevaplanmış sorgu bulgusu yeniden taramada yeniden sorulmasın
-10. [[Sorgu 2 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-6|MOT-SRG-6]] Motorun açtığı maddeye kaynak yok denmesin
+5. [[Başlangıç hattı 10 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-62|MOT-BAS-62]] Yeni projede hat kur alanı kendisi bulsun ya da açsın
+6. [[Başlangıç hattı 10 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-63|MOT-BAS-63]] Sorgu düzeltmesi: K-0020 ve K-0031 haritanın belli bir proje adı taşımadan örnek kalmasını istiyor
+7. [[Sorgu 2 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-4|MOT-SRG-4]] Sorgu düzeltmesi: TASARIM kos'taki sorgu durmasını (MOT-SRG-1f) 'henüz yok' gösteriyor; kos.py uyg
+8. [[Sorgu 2 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-5|MOT-SRG-5]] Cevaplanmış sorgu bulgusu yeniden taramada yeniden sorulmasın
+9. [[Sorgu 2 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-6|MOT-SRG-6]] Motorun açtığı maddeye kaynak yok denmesin
+10. [[Sorgu 2 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-7|MOT-SRG-7]] Öneri cevabı madde kodu olmayan bulguda da madde açsın
 
 ## Kişi onayı bekliyor (kapı)
 
@@ -35,4 +35,4 @@ yol-haritasi · %96 (478 / 495 yaprak) · güncellendi 2026-11-30T13:33:37+03:00
 - [[S-0043 yh kos teşhis (dış) git-town hâlâ kurulu değil (gi]] (dis)
 - [[S-0044 yh kos teşhis (dış) Bu madde ancak git-town kurulu]] (dis)
 
-Biten / iptal yaprak: 484
+Biten / iptal yaprak: 485
