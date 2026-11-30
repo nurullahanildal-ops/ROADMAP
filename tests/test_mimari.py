@@ -93,7 +93,7 @@ class MimariTesti(KasaTesti):
         fikir._durum_yaz(fikir.kart_oku(k.yol), "kanitli")
         cikti = mimari.metin(mimari.ozet(self.ayar))
         self.assertIn(f"**Öneri ({k.id}, kanitli):** cevap: kısmen", cikti)
-        self.assertIn("MOT-BAS-10d", cikti)
+        self.assertIn("backend (MOT-BAS-10b)", cikti)  # K-0168: hat sırası mimari → backend, bulgulara atlamaz
         self.assertEqual([s for s in dogrula(self.ayar) if s.seviye == "hata"], [])
 
     def test_cli(self) -> None:

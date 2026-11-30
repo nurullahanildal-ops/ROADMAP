@@ -31,8 +31,9 @@ kod: MOT-SRG
   - sade:: Kişinin onayladığı düzeltme her zaman haritada iş olarak görünür.
   - bulundu:: mot-bas-46
   - kanit:: test 1517/1517 OK; ruff temiz; mypy (uvx --python 3.12) temiz; test_sorgu_kalici kodsuz bulgu öneri cevabı BE-SES alanında kaynak:: K maddesi açar; dosya: motor/yolharitasi/sorgu_uygula.py
-- [ ] **8** Mimari denetimin tek girişi hat sırası olsun [id:: mot-srg-8] ^mot-srg-8
+- [x] **8** Mimari denetimin tek girişi hat sırası olsun [id:: mot-srg-8] ^mot-srg-8
   - efor:: opus-high
   - dosyalar:: motor/yolharitasi/mimari.py, motor/yolharitasi/sorgu.py, tests/test_mimari.py, skills/yh/reference/sorgula.md
   - kaynak:: K-0168
   - sade:: Mimari denetim adımları her zaman aynı sırada, atlanmadan ilerler.
+  - kanit:: test 1517/1517 OK; ruff temiz; mypy (uvx --python 3.12) temiz; test_mimari: Sıradaki backend (MOT-BAS-10b), bulgulara atlamaz; yh sorgula yarim çıktısı ana girişi söyler; dosya: motor/yolharitasi/mimari.py

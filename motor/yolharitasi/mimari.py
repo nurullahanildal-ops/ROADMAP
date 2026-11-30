@@ -153,8 +153,7 @@ def metin(o: Ozet) -> str:
     elif k.durum in ("kanitli", "yerlesti") and k.secilen_yol():
         st += [
             f"**Öneri ({k.id}, {k.durum}):** {k.secilen_yol()[:600]}",
-            "Sıradaki: bulgular haritaya (MOT-BAS-10d): yh yarim bulgular --uygula --dugum <ID>"
-            " (küçük → madde; büyük → kisi:: karar + tek soru)",
+            f"Sıradaki: {_sonraki()} (K-0168: hat sırası backend → yapı → bulgular)",
         ]
     else:
         st += [
@@ -194,3 +193,10 @@ def fikir_ac(ayar: Ayar, o: Ozet) -> Any:
     not_yaz(k.yol, nt.satirlar)
     o.kart = fikir.kart_oku(k.yol)
     return o.kart
+
+
+def _sonraki() -> str:
+    """Mimari adımından sonraki hat adımı, tek kaynaktan (`yarim.SIRA`): eskiden backend ve yapı atlanıp bulgulara gidilirdi."""
+    from .yarim import sonraki_adim
+
+    return sonraki_adim("MOT-BAS-10a")
