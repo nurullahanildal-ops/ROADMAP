@@ -58,10 +58,11 @@ efor: opus-high
     - sade:: Başlangıç hattına test adımından sonra güvenlik taraması eklenir.
     - efor:: opus-high
     - kanit:: test 7/7 tests/test_guvenlik_tara.py (şablonda guvenlik testten hemen sonra, kısa hatta yok; tara açıkları ciddiyetle aşamaya kaydeder: git'te gizli dosya + biçimli anahtar kritik, atama + SQL yüksek, gitignore dışı orta; kritik aşamayı [!] yapar; gizli değer kayda/çıktıya yazılmaz; yeniden tarama çoğaltmaz, kapanan geri gelirse yeni kayıt; temiz projede kapanış kanıtı önerir ve kanıt tanınır; --kuru kaydetmez; CLI guvenlik tara + hat guvenlik; bosluk motor işi) · ilgili 76/76 (hat, bosluk, faktor, sorgu_tetik, yarim_uctan_uca, backend, guvenlik_liste) · tam takım 1382 testte 4 kırmızı önceden var (yh kos onceki-test HEAD'de aynı 4: test_ad_yok, test_dosya_adinda_yok, webview test_durum_* ikisi) · ruff + mypy temiz · bu depoda yh guvenlik tara --kuru ölçüm 0 açık · dosya: motor/yolharitasi/guvenlik.py, bosluk.py, cli.py; sablonlar/yazilim/sablon.toml, sablonlar/donanim-3b/sablon.toml; skills/yh/reference/hat.md; docs/TASARIM.md §25
-  - [ ] **38b** gitleaks / osv-scanner kuruluysa çalışır, çıktı bulguya döner; kurulum kişiye [id:: mot-bas-38b] ^mot-bas-38b
+  - [x] **38b** gitleaks / osv-scanner kuruluysa çalışır, çıktı bulguya döner; kurulum kişiye [id:: mot-bas-38b] ^mot-bas-38b
     - kaynak:: [[F-0030 Güvenlik baştan sona kurulumda tara, yolda kaydet]]
     - sade:: Hazır tarama araçları kuruluysa kullanılır; kurmak kişiye sorulur.
     - efor:: opus-high
+    - kanit:: test 13/13 (tests/test_guvenlik_dis.py 6 + test_guvenlik_tara.py 7); dosya: motor/yolharitasi/guvenlik.py dis_tara; ruff + mypy temiz; tam takımda 4 hata ilgisiz (bekci/kasa_temiz K-0124 dosya adı, harita_webview gezintiYeni)
   - [ ] **38c** Yarım proje zincirine tarama adımı [id:: mot-bas-38c] [dependsOn:: mot-bas-46] ^mot-bas-38c
     - kaynak:: [[F-0030 Güvenlik baştan sona kurulumda tara, yolda kaydet]]
     - sade:: Yarım projede de güvenlik taraması sıradaki adım olur.

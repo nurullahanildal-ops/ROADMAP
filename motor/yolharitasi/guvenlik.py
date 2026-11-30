@@ -12,12 +12,21 @@ kalır, satıra `denetim:` olarak eklenir.
 Kurulum taraması (MOT-BAS-38a): başlangıç hattının `guvenlik` aşaması (şablonda `test`ten sonra) `yh guvenlik tara` ile
 kapanır. Tarama `backend.denetle`nin gizli bilgi, git ve SQL birleştirme bulgularını ciddiyetle `guvenlik` sorunu yapar;
 kritik açık aşamayı durdurur (`[!]` + P0 çözüm), ötekiler kayıt olarak kalır, iş sürer.
+
+Dış araçlar (MOT-BAS-38b): gitleaks (gizli bilgi, git geçmişi dahil) ve osv-scanner (bağımlılık açığı) kuruluysa aynı
+taramada çalışır, JSON çıktısı `Acik`e döner (gizli değer okunmaz, `--redact`). Kurulu değilse çıktıda kurulum önerisi
+çıkar: kurmak kişiye; yh araç kurmaz, indirmez. yh'nin zaten bulduğu dosya:satır yinelenmez.
 """
 
 from __future__ import annotations
 
+import json
 import re
+import shutil
+import subprocess
+import tempfile
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Any
 
 from . import olay
@@ -99,7 +108,7 @@ class Acik:
     baslik: str
     yerler: list[str]
     oneri: str
-    kaynak: str = "yh"  # MOT-BAS-38b: gitleaks / osv-scanner
+    kaynak: str = "yh"  # yh | gitleaks | osv-scanner (MOT-BAS-38b)
 
 
 def _ciddiyet(b: Bulgu) -> str:
@@ -120,7 +129,161 @@ def bulgular(ayar: Ayar) -> list[Acik]:
     from .backend import denetle
 
     sonuc = [Acik(c, b.baslik, b.kanit, b.oneri) for b in denetle(ayar).bulgular if (c := _ciddiyet(b))]
-    return sorted(sonuc, key=lambda a: (CIDDIYETLER.index(a.ciddiyet), a.baslik))
+    return _sirala(sonuc)
+
+
+def _sirala(liste: list[Acik]) -> list[Acik]:
+    return sorted(liste, key=lambda a: (CIDDIYETLER.index(a.ciddiyet), a.baslik))
+
+
+# --- Dış araçlar (MOT-BAS-38b): kuruluysa çalışır, çıktı Acik'e döner; kurmak kişiye (yh kurmaz, indirmez) ---
+
+DIS_SURE = 300  # sn; araç başına
+KURULUM = {
+    "gitleaks": "go install github.com/zricethezav/gitleaks/v8@latest ya da github.com/gitleaks/gitleaks/releases",
+    "osv-scanner": "go install github.com/google/osv-scanner/v2/cmd/osv-scanner@latest ya da google.github.io/osv-scanner",
+}
+GENEL_KURAL = {"generic-api-key"}  # gitleaks sezgisel kuralı: kesin biçim değil, yuksek
+OSV_ETIKET = {"CRITICAL": "kritik", "HIGH": "yuksek", "MODERATE": "orta", "MEDIUM": "orta", "LOW": "dusuk"}
+
+
+def _bul(ad: str) -> str:
+    """Aracın yolu; kurulu değilse boş. Testler bunu değiştirir."""
+    return shutil.which(ad) or ""
+
+
+def _kos(komut: list[str], kok: Path) -> tuple[int, str, str]:
+    """Aracı çalıştırır: (çıkış kodu, stdout, stderr). Testler bunu değiştirir."""
+    r = subprocess.run(komut, cwd=kok, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=DIS_SURE)
+    return r.returncode, r.stdout, r.stderr
+
+
+def _goreli(yol: str, kok: Path) -> str:
+    y = yol.replace("\\", "/")
+    k = str(kok).replace("\\", "/").rstrip("/") + "/"
+    if y.casefold().startswith(k.casefold()):
+        y = y[len(k) :]
+    return y.removeprefix("./")
+
+
+def gitleaks_coz(veri: Any, kok: Path) -> list[Acik]:
+    """gitleaks JSON raporu (bulgu listesi) -> kural başına bir Acik. Secret / Match alanları hiç okunmaz."""
+    kume: dict[str, tuple[str, list[str]]] = {}
+    for b in veri if isinstance(veri, list) else []:
+        if not isinstance(b, dict):
+            continue
+        kural = str(b.get("RuleID") or "bilinmeyen")
+        ad = str(b.get("Description") or kural)
+        yer = f"{_goreli(str(b.get('File', '')), kok)}:{b.get('StartLine', '?')}"
+        if sha := str(b.get("Commit") or "")[:7]:
+            yer += f"@{sha}"
+        kume.setdefault(kural, (ad, []))[1].append(yer)
+    sonuc = []
+    for kural, (ad, yerler) in kume.items():
+        tarihte = any("@" in y for y in yerler)
+        sonuc.append(
+            Acik(
+                "yuksek" if kural in GENEL_KURAL else "kritik",
+                f"gitleaks: {ad} ({len(yerler)} yer)",
+                sorted(set(yerler)),
+                "değeri koddan çıkar, ortam değişkenine taşı, anahtarı döndür"
+                + ("; git geçmişinde: geçmişten temizle (git filter-repo)" if tarihte else ""),
+                "gitleaks",
+            )
+        )
+    return sonuc
+
+
+def _osv_ciddiyet(grup: dict[str, Any], aciklar: list[dict[str, Any]]) -> str:
+    try:
+        puan = float(grup.get("max_severity") or "")
+    except ValueError:
+        puan = -1.0
+    if puan >= 0:
+        return "kritik" if puan >= 9 else "yuksek" if puan >= 7 else "orta" if puan >= 4 else "dusuk"
+    etiket = [OSV_ETIKET.get(str((v.get("database_specific") or {}).get("severity", "")).upper(), "") for v in aciklar]
+    return min((e for e in etiket if e), key=CIDDIYETLER.index, default="orta")
+
+
+def osv_coz(veri: Any, kok: Path) -> list[Acik]:
+    """osv-scanner JSON raporu -> paket başına bir Acik (ciddiyet = paketin en ağır açığı; yer = kilit dosyası)."""
+    kume: dict[tuple[str, str], Acik] = {}
+    for r in (veri or {}).get("results", []) if isinstance(veri, dict) else []:
+        kaynak = _goreli(str((r.get("source") or {}).get("path", "")), kok)
+        for p in r.get("packages") or []:
+            pk = p.get("package") or {}
+            aciklar = [v for v in p.get("vulnerabilities") or [] if isinstance(v, dict)]
+            gruplar = [g for g in p.get("groups") or [] if isinstance(g, dict)] or [{"ids": [v.get("id") for v in aciklar]}]
+            if not aciklar:
+                continue
+            c = min((_osv_ciddiyet(g, aciklar) for g in gruplar), key=CIDDIYETLER.index)
+            ad, eko = str(pk.get("name", "?")), str(pk.get("ecosystem", "?"))
+            kimlik = [str(g["ids"][0]) for g in gruplar if g.get("ids")]
+            if (a := kume.get((eko, ad))) is not None:
+                a.yerler.append(kaynak)
+                continue
+            kume[(eko, ad)] = Acik(
+                c,
+                f"Bağımlılık açığı: {ad} ({eko}) · {len(gruplar)} açık",
+                [kaynak],
+                f"{ad} {pk.get('version', '')} sürümünü yükselt (osv-scanner fix); kimlik: {', '.join(kimlik[:4])}",
+                "osv-scanner",
+            )
+    return list(kume.values())
+
+
+def _gitleaks(yol: str, kok: Path) -> tuple[list[Acik], str]:
+    with tempfile.TemporaryDirectory() as td:
+        rapor = Path(td) / "gitleaks.json"
+        komut = [yol, "detect", "--source", ".", "--no-banner", "--redact", "--exit-code", "0"]
+        komut += ["--report-format", "json", "--report-path", str(rapor)]
+        if not (kok / ".git").exists():
+            komut.append("--no-git")
+        rc, _, hata = _kos(komut, kok)
+        metin = rapor.read_text(encoding="utf-8") if rapor.exists() else ""
+    if rc != 0 and not metin.strip():
+        return [], f"gitleaks hata verdi (çıkış {rc}): {hata.strip()[:120]}"
+    liste = gitleaks_coz(json.loads(metin or "[]"), kok)
+    return liste, f"gitleaks çalıştı: {sum(len(a.yerler) for a in liste)} bulgu"
+
+
+def _osv(yol: str, kok: Path) -> tuple[list[Acik], str]:
+    rc, cikti, hata = _kos([yol, "--format", "json", "--recursive", "."], kok)
+    if rc == 128 or (rc in (0, 1) and not cikti.strip()):
+        return [], "osv-scanner çalıştı: paket / kilit dosyası yok"
+    if rc not in (0, 1):
+        return [], f"osv-scanner hata verdi (çıkış {rc}): {hata.strip()[:120]}"
+    liste = osv_coz(json.loads(cikti), kok)
+    return liste, f"osv-scanner çalıştı: {len(liste)} açıklı paket"
+
+
+def dis_tara(ayar: Ayar) -> tuple[list[Acik], list[str]]:
+    """Kurulu dış araçları çalıştırır. Döner: (açıklar, araç başına bir not). Kurulu değilse kurulum kişiye önerilir;
+    yh araç kurmaz, indirmez. Bozuk çıktı / hata taramayı durdurmaz, nota yazılır."""
+    acik: list[Acik] = []
+    notlar: list[str] = []
+    for ad, kos in (("gitleaks", _gitleaks), ("osv-scanner", _osv)):
+        if not (yol := _bul(ad)):
+            notlar.append(f"{ad} kurulu değil (kurmak kişiye: {KURULUM[ad]})")
+            continue
+        try:
+            liste, notu = kos(yol, ayar.kok)
+        except (OSError, subprocess.SubprocessError, ValueError) as e:  # json.JSONDecodeError ValueError'dur
+            liste, notu = [], f"{ad} çıktısı okunamadı: {type(e).__name__}"
+        acik += liste
+        notlar.append(notu)
+    return acik, notlar
+
+
+def _birlestir(yh: list[Acik], dis: list[Acik]) -> list[Acik]:
+    """yh'nin zaten bulduğu dosya:satır dış araçta yinelenmez; tüm yerleri yinelenen dış açık düşer."""
+    gorulen = {y for a in yh for y in a.yerler}
+    sonuc = list(yh)
+    for a in dis:
+        a.yerler = [y for y in a.yerler if y.split("@")[0] not in gorulen]
+        if a.yerler:
+            sonuc.append(a)
+    return _sirala(sonuc)
 
 
 def _anahtar(baslik: str) -> str:
@@ -145,7 +308,8 @@ def tara(ayar: Ayar, dugum: str = "", kuru: bool = False) -> str:
         dm = h.madde(dugum)
     elif (dm := _asama(h, "guvenlik")) is None and not kuru:
         raise YhHata("açık `guvenlik` aşaması yok: --dugum <ID> ver (bulgunun bağlanacağı madde) ya da --kuru")
-    liste = bulgular(ayar)
+    dis, notlar = dis_tara(ayar)
+    liste = _birlestir(bulgular(ayar), dis)
     var = {_anahtar(s.baslik): s for s in h.sorunlar.values() if s.tur == "guvenlik" and s.durum == "acik"}
     st: list[str] = []
     yeni = 0
@@ -172,12 +336,14 @@ def tara(ayar: Ayar, dugum: str = "", kuru: bool = False) -> str:
     sayim = " · ".join(f"{c} {n}" for c in CIDDIYETLER if (n := sum(a.ciddiyet == c for a in liste)))
     bas = f"Güvenlik taraması: {len(liste)} açık" + (f" ({sayim})" if sayim else "")
     bas += " · kuru: kayıt yok" if kuru else f" · yeni kayıt {yeni}, zaten kayıtlı {len(liste) - yeni}"
+    araclar = "dış araç: " + " · ".join(notlar)
     if kuru:
-        return "\n".join([bas, *st])
+        return "\n".join([bas, *st, araclar])
     h = Harita.yukle(ayar)
     kritik = [s.id for s in h.sorunlar.values() if s.tur == "guvenlik" and s.durum == "acik" and s.ciddiyet == "kritik"]
-    olay.yaz(ayar.durum_dizini, TARA_OLAY, dugum=dm.id if dm else "", acik=len(liste), yeni=yeni, kritik=len(kritik))
-    return "\n".join([bas, *st, _sonraki(h, dm, len(liste), kritik)])
+    calisan = [n.split(" ", 1)[0] for n in notlar if " çalıştı" in n]
+    olay.yaz(ayar.durum_dizini, TARA_OLAY, dugum=dm.id if dm else "", acik=len(liste), yeni=yeni, kritik=len(kritik), dis=calisan)
+    return "\n".join([bas, *st, araclar, _sonraki(h, dm, len(liste), kritik)])
 
 
 def _sonraki(h: Harita, dm: Any, acik: int, kritik: list[str]) -> str:

@@ -5,6 +5,7 @@ from __future__ import annotations
 import contextlib
 import io
 import subprocess
+from unittest import mock
 
 from tests.ornek import KasaTesti
 from yolharitasi import bosluk, cli, guvenlik, hat, islem, kanit
@@ -16,15 +17,19 @@ PAROLA = "h7Kq" + "Zp2Lw9xR"
 
 
 class GuvenlikTaraTesti(KasaTesti):
+    def setUp(self) -> None:
+        super().setUp()
+        p = mock.patch.object(guvenlik, "_bul", return_value="")  # makinede kurulu dış araç sonucu değiştirmesin (38b)
+        p.start()
+        self.addCleanup(p.stop)
+
     def yaz(self, goreli: str, metin: str) -> None:
         y = self.kok / goreli
         y.parent.mkdir(parents=True, exist_ok=True)
         y.write_text(metin, encoding="utf-8", newline="\n")
 
     def git(self, *a: str) -> None:
-        subprocess.run(
-            ["git", "-c", "user.name=t", "-c", "user.email=t@t", *a], cwd=self.kok, capture_output=True, check=True
-        )
+        subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", *a], cwd=self.kok, capture_output=True, check=True)
 
     def hat_kur(self) -> str:
         islem.alan_ac(self.ayar, "BE-HAT", "Başlangıç", "BE")
