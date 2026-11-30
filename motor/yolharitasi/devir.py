@@ -126,8 +126,9 @@ def transcript_yolu(ayar: Ayar, oturum: str) -> Path | None:
     return None
 
 
-def baglam_token(yol: Path, kuyruk: int = 2_000_000) -> int | None:
-    """Ana zincirdeki son asistan iletisinin `usage` toplamı = o anki bağlam (token). Sıkıştırma sonrası da doğru."""
+def baglam_kullanim(yol: Path, kuyruk: int = 2_000_000) -> tuple[int, str] | None:
+    """Ana zincirdeki son asistan iletisi: (`usage` toplamı = o anki bağlam token'ı, `message.model`). Sıkıştırma
+    sonrası da doğru. Model kayıtta yoksa boş."""
     try:
         with yol.open("rb") as f:
             f.seek(0, 2)
@@ -144,33 +145,99 @@ def baglam_token(yol: Path, kuyruk: int = 2_000_000) -> int | None:
             continue
         if not isinstance(o, dict) or o.get("type") != "assistant" or o.get("isSidechain"):
             continue
-        u = (o.get("message") or {}).get("usage")
+        ileti = o.get("message") or {}
+        u = ileti.get("usage") if isinstance(ileti, dict) else None
         if isinstance(u, dict):
             alan = ("input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens", "output_tokens")
-            return sum(int(u.get(k) or 0) for k in alan)
+            return sum(int(u.get(k) or 0) for k in alan), str(ileti.get("model") or "")
     return None
 
 
-def baglam_yuzde(ayar: Ayar, token: int) -> int:
-    tam = int(ayar.ham.get("kos", {}).get("baglam_token", 200_000))
-    return min(100, round(100 * token / tam)) if tam else 0
+def baglam_token(yol: Path, kuyruk: int = 2_000_000) -> int | None:
+    """Ana zincirdeki son asistan iletisinin `usage` toplamı = o anki bağlam (token)."""
+    k = baglam_kullanim(yol, kuyruk)
+    return k[0] if k else None
 
 
-def baglam_oku(ayar: Ayar, oturum: str | None = None) -> int | None:
-    """Bu oturumun bağlamı (%). Önce canlı: `CLAUDE_CODE_SESSION_ID` oturumunun kaydındaki son token sayısı (Stop kancası
-    tur sonunda yazar; `/yh-kos` zinciri tek turda koştuğu için baglam.json koşu boyunca bayat kalır). Yoksa baglam.json,
-    ama başka oturumun yazdığı değer sayılmaz (sürücü alt oturumu / başka sohbet yanlış DEVRET vermesin)."""
+def _sayi(v: Any) -> int | None:
+    try:
+        n = int(v)
+    except (TypeError, ValueError):
+        return None
+    return n if n > 0 else None
+
+
+def pencere(ayar: Ayar, model: str = "") -> tuple[int | None, bool]:
+    """Bağlam penceresi (token) ve tahmin mi (R-05). Sessiz varsayılan yok:
+    1. `[kos] baglam_token`: kişinin ayarı, kesin.
+    2. `[kos.pencere_tahmin]` tablosu (anahtar model kimliğinin parçası, örn. `opus = 200000`): ayarda, tahmin.
+       Kayıttaki model kimliği 1M pencereyi ayırt etmez; o yüzden tahmin diye işaretlenir. En uzun eşleşen anahtar.
+    3. İkisi de yoksa (None, False): yüzde bilinmiyor."""
+    kos = ayar.ham.get("kos", {}) or {}
+    if (n := _sayi(kos.get("baglam_token"))) is not None:
+        return n, False
+    tablo = kos.get("pencere_tahmin") or {}
+    if model and isinstance(tablo, dict):
+        ad = model.lower()
+        for anahtar in sorted(tablo, key=len, reverse=True):
+            if str(anahtar).strip() and str(anahtar).lower() in ad and (n := _sayi(tablo[anahtar])) is not None:
+                return n, True
+    return None, False
+
+
+def baglam_yuzde(ayar: Ayar, token: int, model: str = "") -> int | None:
+    """Bağlam yüzdesi; pencere bilinmiyorsa None (uydurulmaz). Tahmini pencere token'dan küçükse tahmin yanlış
+    çıkmıştır (örn. 1M pencereli oturum): yine None."""
+    return baglam_olcumu(ayar, token, model)[0]
+
+
+def baglam_olcumu(ayar: Ayar, token: int, model: str = "") -> tuple[int | None, str]:
+    """(yüzde, kaynak): kaynak `ayar` | `tahmin` | `bilinmiyor`."""
+    tam, tahmini = pencere(ayar, model)
+    if tam is None:
+        return None, "bilinmiyor"
+    if tahmini and token > tam:
+        return None, "bilinmiyor"
+    return min(100, round(100 * token / tam)), ("tahmin" if tahmini else "ayar")
+
+
+def baglam_kaydet(ayar: Ayar, yuzde: int | None, kaynak: str, bayt: int = 0, oturum: str = "") -> None:
+    """`baglam.json`: Stop kancası yazar. `yuzde` None ise bilinmiyor diye yazılır (bayttan kaba tahmin yazılmaz)."""
+    ayar.durum_dizini.mkdir(parents=True, exist_ok=True)
+    kayit = {"yuzde": yuzde, "kaynak": kaynak, "bayt": bayt, "oturum": oturum, "zaman": olay.simdi()}
+    (ayar.durum_dizini / "baglam.json").write_text(json.dumps(kayit, ensure_ascii=False), encoding="utf-8", newline="\n")
+
+
+def baglam_durumu(ayar: Ayar, oturum: str | None = None) -> tuple[int | None, str]:
+    """Bu oturumun bağlamı: (yüzde, kaynak). Önce canlı: `CLAUDE_CODE_SESSION_ID` oturumunun kaydındaki son token sayısı
+    ve model (Stop kancası tur sonunda yazar; `/yh-kos` zinciri tek turda koştuğu için baglam.json koşu boyunca bayat
+    kalır). Yoksa baglam.json, ama başka oturumun yazdığı değer sayılmaz (sürücü alt oturumu / başka sohbet yanlış DEVRET
+    vermesin). Pencere bilinmiyorsa yüzde None."""
     sid = os.environ.get("CLAUDE_CODE_SESSION_ID", "") if oturum is None else oturum
-    if sid and (y := transcript_yolu(ayar, sid)) and (t := baglam_token(y)) is not None:
-        return baglam_yuzde(ayar, t)
+    if sid and (y := transcript_yolu(ayar, sid)) and (k := baglam_kullanim(y)) is not None:
+        return baglam_olcumu(ayar, k[0], k[1])
     yol = ayar.durum_dizini / "baglam.json"
     try:
         v = json.loads(yol.read_text(encoding="utf-8"))
         if sid and v.get("oturum") != sid:  # oturumu bilinmeyen (eski/etiketsiz) dosya da bu oturuma ait sayılmaz
-            return None
-        return int(v["yuzde"])
+            return None, "bilinmiyor"
+        if v.get("yuzde") is None:
+            return None, "bilinmiyor"
+        return int(v["yuzde"]), str(v.get("kaynak") or "kayıt")
     except (OSError, ValueError, KeyError, TypeError, AttributeError):
-        return None
+        return None, "bilinmiyor"
+
+
+def baglam_oku(ayar: Ayar, oturum: str | None = None) -> int | None:
+    """Bu oturumun bağlamı (%); bilinmiyorsa None (bkz. `baglam_durumu`)."""
+    return baglam_durumu(ayar, oturum)[0]
+
+
+def baglam_metni(yuzde: int | None, kaynak: str) -> str:
+    """Kullanıcıya: `bağlam %40`, `bağlam ~%40 (tahmin)` ya da `bağlam bilinmiyor`."""
+    if yuzde is None:
+        return "bağlam bilinmiyor"
+    return f"bağlam ~%{yuzde} (tahmin)" if kaynak == "tahmin" else f"bağlam %{yuzde}"
 
 
 def kilometre_yuzde(h: Harita, ad: str) -> tuple[int, int]:
@@ -194,8 +261,9 @@ def kart(ayar: Ayar, baglam: int | None = None, model: str = "", yaz: bool = Tru
         son_devir = max((i for i, k in enumerate(olaylar) if k.get("olay") == "devir"), default=-1)
         oturum = olaylar[son_devir + 1 :]
         onceki_model = model or (str(olaylar[son_devir].get("model", "")) if son_devir >= 0 else "")
+        kaynak = "verilen"  # `--baglam` ile kişi verdi
         if baglam is None:
-            baglam = baglam_oku(ayar)
+            baglam, kaynak = baglam_durumu(ayar)
         ayr = _ayar_devir(ayar)
         esik = int(ayr.get("baglam_esigi", 50))
         adlar = {**MODEL_ADI, **dict(ayar.efor.get("modeller", {}) or {})}
@@ -256,7 +324,7 @@ def kart(ayar: Ayar, baglam: int | None = None, model: str = "", yaz: bool = Tru
         if onceki_model and onceki_model != ef.model:
             yeni_nedenler.append("model değişiyor")
         if baglam is not None and baglam >= esik:
-            yeni_nedenler.insert(0, f"bağlam %{baglam} dolu")
+            yeni_nedenler.insert(0, f"{baglam_metni(baglam, kaynak)} dolu")  # bilinmeyen yüzde YENİ demez (R-05)
         for k in oturum:
             if k.get("olay") in ("bitti", "otomatik_bitti") and k.get("id") in h.maddeler:
                 km = h.kilometre(h.maddeler[str(k["id"])])
@@ -268,7 +336,7 @@ def kart(ayar: Ayar, baglam: int | None = None, model: str = "", yaz: bool = Tru
         if yeni_nedenler:
             sohbet = "YENİ · " + ", ".join(dict.fromkeys(yeni_nedenler))
         else:
-            sohbet = "AYNI · " + (f"bağlam %{baglam}" if baglam is not None else "bağlam bilinmiyor")
+            sohbet = "AYNI · " + baglam_metni(baglam, kaynak)
         satirlar.append(f"Sohbet  {sohbet}")
         satirlar.append(f"Model   {ef.metin(adlar)}")
 

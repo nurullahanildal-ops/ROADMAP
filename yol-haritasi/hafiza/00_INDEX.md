@@ -46,4 +46,4 @@
 - [[Onay turunda imzalı liste değişince konu sonsuza dek bekler]] — yh cevap TUR hepsi her seferinde '0 uygulandı, 1 kaldı; liste sorulduktan sonra 
 - [[Toplama yh'nin kendi dosyalarını kişinin commit'siz işi sana]] — onay turundan sonra her yh komutu '.yolharitasi.toml bulunamadı'; ayar dosyası y
 - [[mypy uvx ile Uygulama Denetimi'ne takılır]] — uvx mypy motor: 'Failed to spawn: mypy · Uygulama Denetimi ilkesi bu dosyayı eng
-- [[Tekrar eden sorun dokunulacak dosyada başka oturumun commit']] — TASLAK: 3 kez: dokunulacak dosyada başka oturumun commit'siz değişikliği var (ilk 2026-1
+- [[Tekrar eden sorun dokunulacak dosyada başka oturumun commit']] — 3 kez: dokunulacak dosyada başka oturumun commit'siz değişikliği var (ilk 2026-1

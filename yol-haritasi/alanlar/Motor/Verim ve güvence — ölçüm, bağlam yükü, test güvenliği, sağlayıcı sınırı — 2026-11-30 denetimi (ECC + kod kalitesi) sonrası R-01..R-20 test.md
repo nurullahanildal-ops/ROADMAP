@@ -66,6 +66,14 @@ Amaç: 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20: test çalı
     - kisi:: karar
     - dosyalar:: motor/yolharitasi/kos.py
     - sade:: Çok pahalı işler erken yakalanır; eşik ölçümden sonra kişiyle konur.
+    - soru:: MOT-VRM-2d Çok pahalı işler erken yakalanır; eşik ölçümden sonra kişiyle konur: bu iş senin onayını istiyor (karar). Koşu bu işi şimdi yapsın mı; onaylıyor musun? (verilirse maddeye `onay:: kisi` yazılır); onaylıyor musun?
+    - sorun:: S-0049
+    - secenek:: Evet, yap: eşik değeri ve eylemi (uyar / teşhis / dur) kişi kararıyla
+    - secenek:: Bekle: önce karar işini ben yapayım
+    - secenek:: Hayır: Çok pahalı işler erken yakalanır; eşik ölçümden s… yapılmasın
+    - oneri:: Evet, yap: eşik değeri ve eylemi (uyar / teşhis / dur) kişi kararıyla
+    - karar:: K-0184
+    - onay:: kişi 2026-11-30: Evet, yap: eşik değeri ve eylemi (uyar / teşhis / dur) kişi kararıyla (panelden, 2026-11-30) (K-0184)
 - [x] **3** Aşama 2 — gereksiz başlangıç bağlamını azaltma (R-03, R-04) [id:: mot-vrm-3] [dependsOn:: mot-vrm-1, mot-vrm-2a] ^mot-vrm-3
   - kabul:: normal /yh-kos kullanımında kos.md yüklenmiyor; DUR / hata dalı doğru referansı yüklüyor; hat aşama bölümü tek başına veriliyor; görev akışı ve testler korunuyor; yüzde iddiası benchmarktan önce yok
   - boyut:: M

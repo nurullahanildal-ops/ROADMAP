@@ -188,6 +188,11 @@ class KancaTesti(KasaTesti):
             so.flush()
         return json.loads(cikti.getvalue().decode("utf-8")) if cikti.getvalue() else None
 
+    def pencere_ayarla(self, token: int = 200_000) -> None:
+        """R-05: pencere sessiz varsayılmaz; testte ayardan verilir."""
+        t = self.kok / ".yolharitasi.toml"
+        t.write_text(t.read_text(encoding="utf-8") + f"\n[kos]\nbaglam_token = {token}\n", encoding="utf-8", newline="\n")
+
     def test_baslangic(self) -> None:
         v = self.calistir("baslangic", {"cwd": str(self.kok / "yol-haritasi")})
         assert v is not None
@@ -206,11 +211,13 @@ class KancaTesti(KasaTesti):
         v = self.calistir("bitis", {"cwd": str(self.kok), "transcript_path": str(konusma), "session_id": "o1"})
         assert v is not None
         self.assertIn("BE-SES-2 hâlâ [/]", str(v["systemMessage"]))
-        self.assertIn("bağlam ~%58", str(v["systemMessage"]))
-        self.assertEqual(json.loads((self.ayar.durum_dizini / "baglam.json").read_text(encoding="utf-8"))["yuzde"], 58)
+        # R-05: kayıtta usage yok, pencere yok: bayttan yüzde uydurulmaz, YENİ sohbet önerilmez
+        self.assertNotIn("bağlam", str(v["systemMessage"]))
+        self.assertIsNone(json.loads((self.ayar.durum_dizini / "baglam.json").read_text(encoding="utf-8"))["yuzde"])
 
     def test_bitis_token_olcer_surucu_yazmaz(self) -> None:
         """MOT-KOS-20a: kayıtta usage varsa yüzde token'dan; sürücü alt oturumu (YH_KOS_SURUCU=1) baglam.json yazmaz."""
+        self.pencere_ayarla()
         konusma = self.kok / "konusma.jsonl"
         u = {"input_tokens": 1, "cache_read_input_tokens": 99_999, "output_tokens": 0}
         konusma.write_text(json.dumps({"type": "assistant", "message": {"usage": u}}) + "\n", encoding="utf-8")
@@ -224,6 +231,7 @@ class KancaTesti(KasaTesti):
 
     def test_bitis_buyuk_transcript_kucuk_usage(self) -> None:
         """MOT-KOS-9: JSONL baytı değil son ana-zincir assistant usage'ı sayılır; sidechain atlanır."""
+        self.pencere_ayarla()
         konusma = self.kok / "konusma.jsonl"
         kucuk = {"input_tokens": 10, "cache_read_input_tokens": 19_990, "output_tokens": 0}
         yan = {"input_tokens": 190_000, "output_tokens": 0}
@@ -332,7 +340,8 @@ class EklentiDosyalariTesti(unittest.TestCase):
         sorular: list[str] = []
 
         def evet(soru: str) -> bool:
-            sorular.append(soru)
+            if "statusLine" in soru:  # yazma kancası sorusu (MOT-VRM-4c) bu testin konusu değil
+                sorular.append(soru)
             return True
 
         with tempfile.TemporaryDirectory() as d:

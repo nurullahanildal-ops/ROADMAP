@@ -1,27 +1,23 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %96 (502 / 522 yaprak) · güncellendi 2026-11-30T15:33:35+03:00
+yol-haritasi · %96 (504 / 525 yaprak) · güncellendi 2026-11-30T16:16:23+03:00
 
-▶ **[[Verim ve güvence 2 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-4a|MOT-VRM-4a]]** Pencere bilinmiyorsa yüzde uydurulmasın; pencere ayardan ya da güvenilir kaynaktan (R-05) · sırada
-  Motor › Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı (2. parça) › 4 › 4a
+▶ **[[Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-2d|MOT-VRM-2d]]** Madde başına token tavanı (K-0179: ölçümden sonra) · sırada
+  Motor › Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı › 2 › 2d
 
 ## Sırada
 
-1. [[Verim ve güvence 2 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-4a|MOT-VRM-4a]] Pencere bilinmiyorsa yüzde uydurulmasın; pencere ayardan ya da güvenilir kaynaktan (R-05)
-2. [[Verim ve güvence 2 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-4c|MOT-VRM-4c]] Yazma kancası kurulumda önerilsin; kişi onayıyla (R-11)
-3. [[Verim ve güvence 2 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-5b|MOT-VRM-5b]] Sorgula J geçişi: TASARIM §3 ağacı ve durum satırı ↔ gerçek dizin (R-07)
-4. [[Verim ve güvence 3 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-7a|MOT-VRM-7a]] Ders kapsamı: proje / süreç / genel-aday; otomatik terfi yok (R-15)
-5. [[Verim ve güvence 3 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-7b|MOT-VRM-7b]] Proje veri klasörü kimliği çakışmasın; eski veri erişilebilir kalsın (R-20)
-6. [[Verim ve güvence 3 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-9a|MOT-VRM-9a]] Ruff C901, BLE, RUF100 önce rapor kipinde (R-12)
-7. [[Verim ve güvence 3 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-9c|MOT-VRM-9c]] Olay günlüğü arşiv / özet: geriye uyumlu (R-14)
-8. [[Verim ve güvence 3 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-9d|MOT-VRM-9d]] CLI dağıtıcısı: komut → işlev eşlemesi, davranış değişmeden küçük bölme (R-19)
-9. [[Herkese açık sürüm — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-1m|YAY-HER-1m]] Tarayıcıyla paylaşım: harita bitince Claude, Claude in Chrome ile GitHub'da yetenek reposunu açar; About, topics, README docs/YAYIN-METNI.md'den; şimdilik bekler (kişi izni 2026-11-26, başlarken son kez söylenir)
-
-## Kişi onayı bekliyor (kapı)
-
-- [[Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-2d|MOT-VRM-2d]] Madde başına token tavanı (K-0179: ölçümden sonra) · kapı: kişi (karar)
-- [[Herkese açık sürüm 5 — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-12|YAY-HER-12]] Gerçek ikinci projede yarım hat baştan sona denenir · kapı: kişi (onay)
+1. [[Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-2d|MOT-VRM-2d]] Madde başına token tavanı (K-0179: ölçümden sonra)
+2. [[Beyin ve devir 2 — Sorgulama beyni, devir kartı ve dosya yeri düzeni#^mot-bey-8a|MOT-BEY-8a]] fikir.md 3. basamak awesome + public-apis, 5. basamak build-your-own-x; dış tarama notunda liste kaynağı (belge)
+3. [[Beyin ve devir 2 — Sorgulama beyni, devir kartı ve dosya yeri düzeni#^mot-bey-8b|MOT-BEY-8b]] Liste kaynaklı aday da `yh fikir dogrula` ile GitHub'dan doğrulanır (test)
+4. [[Verim ve güvence 2 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-5b|MOT-VRM-5b]] Sorgula J geçişi: TASARIM §3 ağacı ve durum satırı ↔ gerçek dizin (R-07)
+5. [[Verim ve güvence 3 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-7a|MOT-VRM-7a]] Ders kapsamı: proje / süreç / genel-aday; otomatik terfi yok (R-15)
+6. [[Verim ve güvence 3 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-7b|MOT-VRM-7b]] Proje veri klasörü kimliği çakışmasın; eski veri erişilebilir kalsın (R-20)
+7. [[Verim ve güvence 3 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-9a|MOT-VRM-9a]] Ruff C901, BLE, RUF100 önce rapor kipinde (R-12)
+8. [[Verim ve güvence 3 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-9c|MOT-VRM-9c]] Olay günlüğü arşiv / özet: geriye uyumlu (R-14)
+9. [[Verim ve güvence 3 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-9d|MOT-VRM-9d]] CLI dağıtıcısı: komut → işlev eşlemesi, davranış değişmeden küçük bölme (R-19)
+10. [[Verim ve güvence 3 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-11|MOT-VRM-11]] kos.md bağlam penceresi satırı ve proje ayarına [kos.pencere_tahmin] örneği (R-05 sonrası)
 
 ## Engelli
 
@@ -43,4 +39,4 @@ yol-haritasi · %96 (502 / 522 yaprak) · güncellendi 2026-11-30T15:33:35+03:00
 - [[S-0047 Dokunulacak dosyada başka oturumun commit'siz deği]] (engel)
 - [[S-0048 Dokunulacak dosyada başka oturumun commit'siz deği]] (engel)
 
-Biten / iptal yaprak: 509
+Biten / iptal yaprak: 511

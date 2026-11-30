@@ -76,3 +76,7 @@ efor: sonnet-medium
     - efor:: opus-high
     - dosyalar:: motor/yolharitasi/cli.py, tests/test_cli_esleme.py
     - sade:: Komut çalıştırma kodu küçük parçalara ayrılır; komutların yaptığı değişmez.
+- [ ] **11** kos.md bağlam penceresi satırı ve proje ayarına [kos.pencere_tahmin] örneği (R-05 sonrası) [id:: mot-vrm-11] ^mot-vrm-11
+  - efor:: sonnet-medium
+  - sade:: Belgede eski 200 bin varsayılanı duruyor; düzeltilsin, ayara model tahmini örneği girsin.
+  - bulundu:: mot-vrm-4a

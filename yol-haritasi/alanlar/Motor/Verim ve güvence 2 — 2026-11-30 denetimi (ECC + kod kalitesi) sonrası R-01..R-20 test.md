@@ -14,13 +14,13 @@ efor: sonnet-medium
   - dosyalar:: motor/yolharitasi/hat.py, motor/yolharitasi/cli.py, skills/yh/SKILL.md, tests/test_hat_bolum.py
   - sade:: Başlangıç hattında yalnız o adımın talimatı okunur, bütün dosya değil.
   - kanit:: test 137/137 (hat*, yarim*, cli, komut, eklenti, skill, sablon; yeni tests/test_hat_bolum.py 4 test) · ruff temiz · mypy temiz · ölçüm: hat.md 45388 bayt yerine aşama başına en çok 2364 bayt bölüm (33 bölüm, hepsi 4096 altında; token etkisi benchmarkla doğrulanmadı) · dosya: motor/yolharitasi/hat.py · dosya: skills/yh/SKILL.md
-- [ ] **4** Aşama 3 — bağlam penceresi ve mekanik oturum kaydı (R-05, R-06, R-11) [id:: mot-vrm-4] [dependsOn:: mot-vrm-1] ^mot-vrm-4
+- [x] **4** Aşama 3 — bağlam penceresi ve mekanik oturum kaydı (R-05, R-06, R-11) [id:: mot-vrm-4] [dependsOn:: mot-vrm-1] ^mot-vrm-4
   - kabul:: bilinmeyen pencere yanlış hesaplanmıyor; ara kayıt model çağırmıyor; PreCompact ve Stop kayıtları çakışmıyor; oturum durumu geri yüklenebiliyor; hesap geçişi ve devir bozulmuyor
   - boyut:: M
   - efor:: opus-high
   - oncelik:: P2
   - sade:: Bağlam doluluğu uydurulmaz; sıkıştırmadan önce iş durumu kendiliğinden kaydedilir.
-  - [ ] **4a** Pencere bilinmiyorsa yüzde uydurulmasın; pencere ayardan ya da güvenilir kaynaktan (R-05) [id:: mot-vrm-4a] ^mot-vrm-4a
+  - [x] **4a** Pencere bilinmiyorsa yüzde uydurulmasın; pencere ayardan ya da güvenilir kaynaktan (R-05) [id:: mot-vrm-4a] ^mot-vrm-4a
     - kabul:: 200 bin sessiz varsayılmaz; pencere ayarı ya da güvenilir model bilgisi yoksa yüzde 'bilinmiyor'; YENİ sohbet önerisi bilinmeyen yüzdeye dayanmaz; model bazlı değerler ayarda ve tahmin diye işaretli; testli
     - boyut:: M
     - efor:: opus-high
@@ -36,6 +36,8 @@ efor: sonnet-medium
     - sorun:: S-0047
     - sorun:: S-0048
     - karar:: K-0182
+    - kanit:: test 8/8 (tests/test_baglam_pencere.py); tam takım 1556 koştu, 1 hata önceden var (test_hooks_json_iki_platform, PreCompact; yh kos onceki-test HEAD'de de düşüyor); ruff temiz, mypy temiz; dosya: motor/yolharitasi/devir.py (pencere: [kos] baglam_token kesin > [kos.pencere_tahmin] tahmin > bilinmiyor; tahmin token'dan küçükse bilinmiyor); dosya: motor/yolharitasi/kanca.py (bayttan yüzde yok, baglam.json kaynaklı); dosya: motor/yolharitasi/kos.py (DEVRET/durum yalnız bilinen yüzdeyle, tahmin işaretli); eski 4 test (test_kos, test_eklenti) sessiz 200 bine dayanıyordu, ayardan pencere verecek şekilde güncellendi; izleyen: MOT-VRM-11
+    - bulunan:: 0/1
   - [x] **4b** PreCompact kancası: model çağırmadan mekanik ara kayıt (R-06) [id:: mot-vrm-4b] ^mot-vrm-4b
     - kabul:: hooks.json PreCompact kaydı; ara.mekanik yeniden kullanılır; model / API çağrısı yok; aynı satır iki kez yazılmaz; bozuk girdide sessiz çıkış; Stop ile çakışmaz; payload alanları belgeye dayanır, uydurulmaz; testli
     - boyut:: M
@@ -43,12 +45,13 @@ efor: sonnet-medium
     - dosyalar:: hooks/hooks.json, motor/yolharitasi/kanca.py, tests/test_kanca_sikistirma.py
     - sade:: Sohbet sıkıştırılmadan hemen önce yürüyen işin durumu kendiliğinden yazılır.
     - kanit:: test 147/147 (kanca*, eklenti*, kur*, ara, olcum, uygunluk, pencere, cli) + tests.test_kanca_sikistirma 5/5 · ruff temiz · mypy temiz · ölçüm: kanca subprocess.run / Popen çağırmıyor (testte mock ile 0 çağrı); payload yalnız session_id, transcript_path, cwd, trigger · dosya: hooks/hooks.json · dosya: motor/yolharitasi/kanca.py
-  - [ ] **4c** Yazma kancası kurulumda önerilsin; kişi onayıyla (R-11) [id:: mot-vrm-4c] ^mot-vrm-4c
+  - [x] **4c** Yazma kancası kurulumda önerilsin; kişi onayıyla (R-11) [id:: mot-vrm-4c] ^mot-vrm-4c
     - kabul:: hesap kurulumu yazma kancasını eksikse gösterir ve yalnız onayla yazar; çift kayıt oluşmaz; testli
     - boyut:: S
     - efor:: sonnet-medium
     - dosyalar:: kur_kullanici.py, tests/test_kur_yazma_kancasi.py
     - sade:: Başka makinede de aynı sohbet çakışma koruması kurulur, kişi isterse.
+    - kanit:: kur_kullanici.py, tests/test_kur_yazma_kancasi.py; test: 4 yeni + test_kur_hesap + test_kur 13/13 OK; ruff temiz; mypy motor temiz
 - [ ] **5** Aşama 4 — belge ve kod tutarlılığı (K-0177, K-0180; R-07, R-18) [id:: mot-vrm-5] [dependsOn:: mot-vrm-1] ^mot-vrm-5
   - kabul:: TASARIM.md gerçeğe uyuyor; paralel mimari belgesi yok; J denetimi yanlış pozitifleri sınırlı; devir kartı canlı durumla çelişmiyor
   - boyut:: M

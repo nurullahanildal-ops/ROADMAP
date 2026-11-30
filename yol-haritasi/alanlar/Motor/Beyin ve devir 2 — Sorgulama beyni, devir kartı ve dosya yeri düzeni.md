@@ -43,3 +43,12 @@ Amaç: Sorgulama beyni, devir kartı ve dosya yeri düzeni.
   - kaynak:: [[K-0107 Not 3 bağımsız işe bölünsün mü yarım hat zinciri, araç denetimi]]
   - sade:: Soru süzgeci ilgisiz eski kararı cevap diye vermez.
   - kanit:: test: tests/test_suzgec.py 19 test OK (yeni test_tek_ortak_sozcuk_cevap_sayilmaz); yh sor komut haritası sorusu SOR döndü, K-0020 cevap değil; ruff temiz
+- [ ] **8** Fikir merdiveni derlenmiş liste kaynaklarını kullansın [id:: mot-bey-8] ^mot-bey-8
+  - kaynak:: [[F-0036 Fikir merdiveni derlenmiş liste kaynaklarını kullansın]]
+  - efor:: sonnet-medium
+  - [ ] **8a** fikir.md 3. basamak awesome + public-apis, 5. basamak build-your-own-x; dış tarama notunda liste kaynağı (belge) [id:: mot-bey-8a] ^mot-bey-8a
+    - kaynak:: [[F-0036 Fikir merdiveni derlenmiş liste kaynaklarını kullansın]]
+    - efor:: sonnet-low
+  - [ ] **8b** Liste kaynaklı aday da `yh fikir dogrula` ile GitHub'dan doğrulanır (test) [id:: mot-bey-8b] ^mot-bey-8b
+    - kaynak:: [[F-0036 Fikir merdiveni derlenmiş liste kaynaklarını kullansın]]
+    - efor:: sonnet-medium

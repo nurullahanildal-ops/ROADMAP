@@ -20,6 +20,17 @@ from typing import Any
 DEPO = Path(__file__).resolve().parent
 KAYIT = "yh-kurulum.json"
 KANCA = "/hooks/yh_kanca.py"
+YAZMA_ESLESME = "Edit|Write|NotebookEdit"
+
+
+def yazma_kancasi_var(ayar: dict[str, Any]) -> bool:
+    """settings.json'da yh yazma kancası (PreToolUse) kayıtlı mı; başlatıcıdan bağımsız."""
+    grup = ayar.get("hooks", {}).get("PreToolUse", [])
+    return any(
+        str(h.get("command", "")).endswith(f'{KANCA[1:]}" yazma')
+        for g in grup if isinstance(g, dict)
+        for h in g.get("hooks", []) if isinstance(h, dict)
+    )
 
 
 def baslatici(windows: bool | None = None, py_var: bool | None = None) -> str:
@@ -141,13 +152,18 @@ def hesap_uyarilari(depo: Path = DEPO, hesaplar: list[Path] | None = None) -> li
             continue
         eksik, eski, _ = durum(depo, cl)
         ayar = cl / "settings.json"
+        yazmasiz = False
         try:
-            kancasiz = KANCA not in ayar.read_text(encoding="utf-8")
-        except OSError:
+            metin = ayar.read_text(encoding="utf-8")
+            kancasiz = KANCA not in metin
+            yazmasiz = not kancasiz and not yazma_kancasi_var(json.loads(metin))
+        except (OSError, ValueError):
             kancasiz = True
-        if eksik or eski or kancasiz:
+        if eksik or eski or kancasiz or yazmasiz:
             sonuc.append(
-                f"hesapta yh eksik / eski ({cl}): {len(eksik)} eksik, {len(eski)} eski" + (", kanca yok" if kancasiz else "")
+                f"hesapta yh eksik / eski ({cl}): {len(eksik)} eksik, {len(eski)} eski"
+                + (", kanca yok" if kancasiz else "")
+                + (", yazma kancası yok" if yazmasiz else "")
                 + f" ({baslatici()} {depo.as_posix()}/kur_kullanici.py --hesap {cl} --guncelle)"
             )
     return sonuc
@@ -250,6 +266,19 @@ def kur(
             if any(str(h.get("command", "")).endswith(hedef) for g in liste for h in g.get("hooks", [])):
                 continue
             liste.append({"matcher": eslesme, "hooks": [{"type": "command", "command": f"{py} {hedef}", "timeout": 20}]})
+        # MOT-VRM-4c (R-11): yazma kancası önerilir; yalnız kişi onaylarsa yazılır, varsa ikinci kez eklenmez
+        if yazma_kancasi_var(d):
+            pass
+        elif sor is not None and sor(
+            "Yazma kancası eksik: gece zinciri başka yerde sürerken bu sohbetin aynı ağaca yazması engellensin mi? (Edit/Write)"
+        ):
+            hedef = f'"{depo.as_posix()}/hooks/yh_kanca.py" yazma'
+            hooks.setdefault("PreToolUse", []).append(
+                {"matcher": YAZMA_ESLESME, "hooks": [{"type": "command", "command": f"{py} {hedef}", "timeout": 20}]}
+            )
+            print("yazma kancası eklendi")
+        else:
+            print("yazma kancası eklenmedi (sorulmadı ya da hayır)")
         if "statusLine" in d:
             print("statusLine var, dokunulmadı (yh durum satırı için elle: yh durum-satiri komutunu çağır)")
         elif sor is not None and sor("Claude Code durum satırına yh kos canlı durumu eklensin mi? (statusLine)"):

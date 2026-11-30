@@ -183,7 +183,7 @@ def _ilk_oturum_olc(ayar: Any, oturum: str, token: int) -> None:
 
 def bitis(girdi: dict[str, Any]) -> dict[str, Any] | None:
     from . import sorgu
-    from .devir import baglam_token, baglam_yuzde
+    from .devir import baglam_kaydet, baglam_kullanim, baglam_metni, baglam_olcumu
     from .harita import Harita
     from .hata import YhHata
     from .katman import maliyet_yaz
@@ -201,10 +201,15 @@ def bitis(girdi: dict[str, Any]) -> dict[str, Any] | None:
 
     # EKL-KUR-3d: bu oturumun ya da sahibi bilinmeyen (terminal) [/] işi; başka oturumunki değil
     yapilan = sahiplik.benim(ayar, h, str(girdi.get("session_id", ""))) or sahiplik.benim(ayar, h, "")
-    token = baglam_token(Path(str(yol))) if bayt else None
-    canli = baglam_yuzde(ayar, token) if token is not None else None
+    kul = baglam_kullanim(Path(str(yol))) if bayt else None
+    token = kul[0] if kul else None
+    # R-05: pencere ayarda ya da ayardaki model tahmininde yoksa yüzde bilinmiyor; bayttan kaba tahmin yazılmaz
+    yuzde, kaynak = baglam_olcumu(ayar, kul[0], kul[1]) if kul else (None, "bilinmiyor")
     oturum = str(girdi.get("session_id", ""))
-    yuzde = maliyet_yaz(ayar, bayt, oturum, yapilan.id if yapilan else "", yuzde=canli) if bayt else None
+    if bayt:
+        # maliyet.jsonl'de yalnız bayt okunur (maliyet_ozet); None verilse bayttan yüzde uydururdu
+        maliyet_yaz(ayar, bayt, oturum, yapilan.id if yapilan else "", yuzde=yuzde if yuzde is not None else 0)
+        baglam_kaydet(ayar, yuzde, kaynak, bayt, oturum)  # maliyet_yaz'ın baglam.json'unu bilinen değerle ezer
     if token is not None:
         with contextlib.suppress(Exception):
             _ilk_oturum_olc(ayar, oturum, token)
@@ -217,7 +222,7 @@ def bitis(girdi: dict[str, Any]) -> dict[str, Any] | None:
             ara.mekanik(ayar, yapilan.id, yapilan.kod, kos.yazi_kaydi(ayar, yapilan.id) or [], test)
         uyari.append(f"{yapilan.kod} hâlâ [/]: bitti ise `yh bitti {yapilan.kod} --kanit …`")
     if yuzde is not None and yuzde >= int(ayar.ham.get("devir", {}).get("baglam_esigi", 50)):
-        uyari.append(f"bağlam ~%{yuzde}: `yh devir` kartı YENİ sohbet önerir")
+        uyari.append(f"{baglam_metni(yuzde, kaynak)}: `yh devir` kartı YENİ sohbet önerir")
     try:
         if (o := sorgu.oneri(ayar, h)):
             uyari.append(o)

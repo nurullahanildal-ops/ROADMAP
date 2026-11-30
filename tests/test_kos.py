@@ -371,6 +371,8 @@ class KosTesti(KasaTesti):
     def test_baglam_canli_olcum_oturuma_bagli(self) -> None:
         """MOT-KOS-20a: bağlam bu oturumun kaydından (token) okunur; tur içinde güncel; başka oturumun baglam.json'u
         yanlış DEVRET vermez; sıkıştırma sonrası düşüş görülür."""
+        t = self.kok / ".yolharitasi.toml"  # R-05: pencere sessiz varsayılmaz, ayardan
+        t.write_text(t.read_text(encoding="utf-8") + "\n[kos]\nbaglam_token = 200000\n", encoding="utf-8", newline="\n")
         (self.ayar.durum_dizini / "baglam.json").write_text(json.dumps({"yuzde": 89, "oturum": "baska-oturum"}), encoding="utf-8")
         ortam = {"CLAUDE_CONFIG_DIR": str(self.ev), "CLAUDE_CODE_SESSION_ID": "bu-oturum"}
         with mock.patch.dict(os.environ, ortam):
@@ -392,6 +394,8 @@ class KosTesti(KasaTesti):
     def test_esik_sonrasi_ilk_madde_bitince_devret(self) -> None:
         """Kişinin istediği uçtan uca: eşik altında madde yürür; madde sırasında eşik geçilir; madde biter (kaydet),
         sonraki çağrı DEVRET; devret sürücüyü başlatır; sürücü ana oturumun bağlamına bakmadan kalan maddeyi bitirir."""
+        t = self.kok / ".yolharitasi.toml"  # R-05: pencere sessiz varsayılmaz, ayardan
+        t.write_text(t.read_text(encoding="utf-8") + "\n[kos]\nbaglam_token = 200000\n", encoding="utf-8", newline="\n")
         ortam = {"CLAUDE_CONFIG_DIR": str(self.ev), "CLAUDE_CODE_SESSION_ID": "orkestra"}
         with mock.patch.dict(os.environ, ortam):
             self._transcript("orkestra", [60_000])

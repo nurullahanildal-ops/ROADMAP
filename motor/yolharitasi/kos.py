@@ -23,7 +23,8 @@ from typing import Any, cast
 from . import istek, kalip
 from .ayar import Ayar
 from .bicim import BITMIS, Madde
-from .devir import KADEMELER, baglam_oku, efor_sec
+from .devir import KADEMELER, baglam_durumu, baglam_metni, efor_sec
+from .devir import baglam_oku as baglam_oku  # testler ve eski çağıranlar `kos.baglam_oku` kullanır
 from .harita import Harita
 from .hata import YhHata
 
@@ -1062,9 +1063,13 @@ def sonraki(
         return _dur(baska + " · sahibi kapandıysa: yh kos sonraki --zorla")
     if dolu := limit_doldu(ayar, saat()):
         return limit_dur_metni(ayar, dolu)
-    bag = baglam_oku(ayar) if baglam_denetle else None  # sürücü: her madde yeni oturum, ana sohbetin bağlamı ilgisiz
+    # sürücü: her madde yeni oturum, ana sohbetin bağlamı ilgisiz. Pencere bilinmiyorsa yüzde None: DEVRET yok (R-05)
+    bag, bag_kaynak = baglam_durumu(ayar) if baglam_denetle else (None, "")
     if bag is not None and bag >= esik(ayar):
-        return f"DEVRET bağlam %{bag} ≥ %{esik(ayar)}: yh kos devret (gece sürücüsü ayrı süreçte, her madde yeni oturum)"
+        return (
+            f"DEVRET {baglam_metni(bag, bag_kaynak)} ≥ %{esik(ayar)}: yh kos devret (gece sürücüsü ayrı süreçte, "
+            "her madde yeni oturum)"
+        )
     from . import suzgec
 
     suzgec.olumsuz_cevap_uygula(ayar)  # MOT-KOS-40: son kişi cevabı olumsuzsa eski onayla alınmaz, yeniden sorulur
@@ -1743,10 +1748,10 @@ def durum_metni(ayar: Ayar, saat: Callable[[], float] = time.time, canli: Callab
     from .sira import imlec
 
     h = Harita.yukle(ayar)
-    bag = baglam_oku(ayar)
+    bag, bag_kaynak = baglam_durumu(ayar)
     m = imlec(h, otomatik=True)
     ana = (
-        f"kos · bağlam {'%' + str(bag) if bag is not None else 'bilinmiyor'} (eşik %{esik(ayar)}) · "
+        f"kos · {baglam_metni(bag, bag_kaynak)} (eşik %{esik(ayar)}) · "
         f"bekleyen soru {_bekleyen_soru(h)} · sıradaki {m.kod if m else '-'}"
         + (f" · {cm}" if (cm := canli_metni(ayar, saat, canli)) else "")
         + (f" · son çıkış: {son_cikis(ayar)}" if son_cikis(ayar) else "")

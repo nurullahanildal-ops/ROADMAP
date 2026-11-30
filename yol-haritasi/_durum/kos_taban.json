@@ -590,5 +590,42 @@
 "yol-haritasi/_durum/olaylar.jsonl": "154105783bd5af953fc9b3fc7ca97d13865944e2",
 "yol-haritasi/alanlar/Motor/Plan yürütücü 9 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma.md": "989ed1877deae4268b92b9046cb72697c0ff72f7",
 "tests/test_harita_yenile.py": "?43befc7bf7313ecfccc0181cccb7132409b50133"
+},
+"mot-vrm-4a": {
+"yol-haritasi/_durum/cevap_iletildi.json": "2a6b9c273206e81e1f80d865f736a33c829eae7d",
+"yol-haritasi/_durum/devir.md": "d57b0ee5e5644e6b55f405356fc54b4f8b41bd40",
+"yol-haritasi/_durum/limit.json": "d4c48988483bfdbd566f8a976ad7e8b6ce5d0bb8",
+"yol-haritasi/_durum/olaylar.jsonl": "5633e2b81204fb8eed7a40172f440be90d4bbf89",
+"yol-haritasi/alanlar/Motor/Verim ve güvence 2 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test.md": "e971fdc49e8af4371c3a2f695ab0ad0611fba141",
+"yol-haritasi/alanlar/Motor/Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test.md": "28f5415988a3340ed423e2ea880176a42bcf7697",
+"yol-haritasi/alanlar/Yayın/Herkese açık sürüm 5 — başka biri yh'yi kurup kendi projesinde yol bulabilsin.md": "74b024be0d4e3686ffe0328523889b3a36d20244",
+"yol-haritasi/sorunlar/S-0049 MOT-VRM-2d Çok pahalı işler erken yakalanır; eşik.md": "?bc9af47f861b2019567dfffb962ab984e7771e94",
+"yol-haritasi/sorunlar/S-0050 YAY-HER-12 Yarım proje hattı bir kez gerçek bir pr.md": "?17a236341b3eae1ca0762af27abd117e6b06455b"
+},
+"mot-vrm-4c": {
+"motor/yolharitasi/devir.py": "49dee41fdf72ad09269c1852b6992aaf6ad35df8",
+"motor/yolharitasi/kanca.py": "f508f8a992a03c8637eaa80f0dc1c7809d294ebd",
+"motor/yolharitasi/kos.py": "87da4c8ba559cb0cc1a02118c4cc03b27341ad64",
+"tests/test_eklenti.py": "76fdd741b253ed9a4ccd62bff52e1efb044ce676",
+"tests/test_kos.py": "b9e4cf4005ece8d8732eab127879a8e372668616",
+"yol-haritasi/Bitiş.md": "8744eb8ae8a25cdf3dbe23684be1b8a5732e10d2",
+"yol-haritasi/Roadmap.md": "d62ae3eb673065717c6ce5e8a4c518e2a9fda64f",
+"yol-haritasi/SIMDI.md": "02269bc75d7c4674011fc58c233075115f2957a9",
+"yol-haritasi/_durum/Harita.html": "2bb13f11ef6aed9b8622eed64515243f188a9277",
+"yol-haritasi/_durum/cevap_iletildi.json": "2a6b9c273206e81e1f80d865f736a33c829eae7d",
+"yol-haritasi/_durum/devir.md": "d57b0ee5e5644e6b55f405356fc54b4f8b41bd40",
+"yol-haritasi/_durum/kos_taban.json": "eedf3446c7a577f2c51a3355ebc4d307e670cfa5",
+"yol-haritasi/_durum/limit.json": "45099bff9e8ad0f9e0eb2c18a53df3d820fa7c52",
+"yol-haritasi/_durum/olaylar.jsonl": "2bf0bc0bb0b111ac34a0d8c6b39e1e7618c6ef6e",
+"yol-haritasi/alanlar/Motor/Verim ve güvence 2 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test.md": "a39f4233eb9ce0c4ce829420f7f3f8df92e9c49e",
+"yol-haritasi/alanlar/Motor/Verim ve güvence 3 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test.md": "a13097a26a7540d7db7ceb6d5f2cced62eeba254",
+"yol-haritasi/alanlar/Motor/Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test.md": "28f5415988a3340ed423e2ea880176a42bcf7697",
+"yol-haritasi/alanlar/Yayın/Herkese açık sürüm 5 — başka biri yh'yi kurup kendi projesinde yol bulabilsin.md": "74b024be0d4e3686ffe0328523889b3a36d20244",
+"yol-haritasi/hafiza/00_INDEX.md": "934978b2bdc285e89bdab6439bbda889909a0a0d",
+"yol-haritasi/hafiza/Tekrar eden sorun dokunulacak dosyada başka oturumun commit'.md": "62a5db41a54c5d5871b6137654b5253eaba36966",
+"yol-haritasi/kararlar/K-0182 Başka oturumdan kalan commit'siz değişiklikler devir.py.md": "257b24bc21fffbd378d4fbaf8c1dcb7e4bc3dc77",
+"tests/test_baglam_pencere.py": "?2ff0120c205a12558c55061f9f5984e8366749dc",
+"yol-haritasi/sorunlar/S-0049 MOT-VRM-2d Çok pahalı işler erken yakalanır; eşik.md": "?06cf53ea1d6cd4c4ba3d9e5f99b3ae25b653c148",
+"yol-haritasi/sorunlar/S-0050 YAY-HER-12 Yarım proje hattı bir kez gerçek bir pr.md": "?0e271ee32023a25ff73b0a41b5d2fb5738a1b531"
 }
 }

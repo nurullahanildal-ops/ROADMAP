@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: kisi
 tarih: 2026-11-30
 dugum: mot-vrm-4a
+uygulandi: 2026-11-30
 ---
 # K-0182 Başka oturumdan kalan commit'siz değişiklikler devir.py (staged, MOT-KOS-48c), bitis.py, yarim.py, kokpit.js ve 11 sahipsiz dosyada duruyor. MOT-VRM-4a, 5c, 6a, 6b, 8a, 9b bu dosyalara dokunmadan yapılamaz; dokunursam oto-commit o değişiklikleri de alır. Ne yapılsın?
 

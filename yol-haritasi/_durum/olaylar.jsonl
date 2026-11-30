@@ -4802,3 +4802,42 @@
 {"zaman": "2026-11-30T15:29:21+03:00", "olay": "devir", "model": "sonnet", "sohbet": "YENİ", "siradaki": "mot-vrm-4c"}
 {"zaman": "2026-11-30T15:33:35+03:00", "olay": "karar", "karar": "K-0182", "id": "mot-vrm-4a", "kaynak": "kisi", "kapsam": "madde"}
 {"zaman": "2026-11-30T15:33:35+03:00", "olay": "cevap", "id": "mot-vrm-4a", "karar": "K-0182", "ayni": null}
+{"zaman": "2026-11-30T15:33:53+03:00", "olay": "devir", "model": "opus", "sohbet": "YENİ", "siradaki": "mot-vrm-4a"}
+{"zaman": "2026-11-30T15:34:42+03:00", "olay": "kos_devret", "pid": 28560, "azami": 100, "kip": "kos"}
+{"zaman": "2026-11-30T15:34:42+03:00", "olay": "kos_sur_basla", "kip": "kos"}
+{"zaman": "2026-11-30T15:34:42+03:00", "olay": "sorun", "sorun": "S-0049", "id": "mot-vrm-2d", "tur": "karar", "cozum_id": null, "neden": "MOT-VRM-2d Çok pahalı işler erken yakalanır; eşik ölçümden sonra kişiyle konur: bu iş senin onayını istiyor (karar). Koşu bu işi şimdi yapsın mı; onaylıyor musun? (verilirse maddeye `onay:: kisi` yazılır)", "sinif": null, "ciddiyet": null}
+{"zaman": "2026-11-30T15:34:43+03:00", "olay": "sorun", "sorun": "S-0050", "id": "yay-her-12", "tur": "karar", "cozum_id": null, "neden": "YAY-HER-12 Yarım proje hattı bir kez gerçek bir projede baştan sona sınanır: bu iş senin onayını istiyor (onay). Koşu bu işi şimdi yapsın mı; onaylıyor musun? (verilirse maddeye `onay:: kisi` yazılır)", "sinif": null, "ciddiyet": null}
+{"zaman": "2026-11-30T15:34:43+03:00", "olay": "kos_askiya", "maddeler": "MOT-VRM-2d, YAY-HER-12"}
+{"zaman": "2026-11-30T15:34:44+03:00", "olay": "basla", "id": "mot-vrm-4a", "zorla": null, "oturum": null, "cakisma_onayli": null}
+{"zaman": "2026-11-30T15:34:44+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261130-153444", "sha": "e59baa44e4", "neden": "MOT-VRM-4a öncesi"}
+{"zaman": "2026-11-30T15:57:50+03:00", "olay": "ekle", "id": "mot-vrm-11", "ust": null, "bulundu": "MOT-VRM-4a"}
+{"zaman": "2026-11-30T15:57:55+03:00", "olay": "bitti", "id": "mot-vrm-4a", "kanit": "test 8/8 (tests/test_baglam_pencere.py); tam takım 1556 koştu, 1 hata önceden var (test_hooks_json_iki_platform, PreCompact; yh kos onceki-test HEAD'de de düşüyor); ruff temiz, mypy temiz; dosya: motor/yolharitasi/devir.py (pencere: [kos] baglam_token kesin > [kos.pencere_tahmin] tahmin > bilinmiyor; tahmin token'dan küçükse bilinmiyor); dosya: motor/yolharitasi/kanca.py (bayttan yüzde yok, baglam.json kaynaklı); dosya: motor/yolharitasi/kos.py (DEVRET/durum yalnız bilinen yüzdeyle, tahmin işaretli); eski 4 test (test_kos, test_eklenti) sessiz 200 bine dayanıyordu, ayardan pencere verecek şekilde güncellendi; izleyen: MOT-VRM-11", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-30T15:58:01+03:00", "olay": "ders_doldu", "ders": "Tekrar eden sorun dokunulacak dosyada başka oturumun commit'"}
+{"zaman": "2026-11-30T15:58:12+03:00", "olay": "kos_deneme", "id": "mot-vrm-4a", "sonuc": "yazma_siniri", "ozet": "yazma sınırı aşıldı, maddenin dosyaları dışında: tests/test_eklenti.py. Commit atılmadı.", "arac": 47, "token": 3023985, "girdi": 94, "cache_okuma": 2937733, "cache_yazma": 86158, "cikti": 29394, "model": "claude-haiku-5-5,claude-opus-5-5", "kademe": "opus-high", "deneme": 1, "isabet": {"onerilen": 4, "okunan": 15, "ortak": 4, "eksik": 11, "okunmayan": 0, "eksik_ornek": [".yolharitasi.toml", "docs/TASARIM.md", "hooks/hooks.json", "motor/yolharitasi/ayar.py", "motor/yolharitasi/katman.py"]}, "sure": 1408}
+{"zaman": "2026-11-30T15:58:12+03:00", "olay": "kos_sur_tur", "id": "mot-vrm-4a", "sonuc": "TEKRAR"}
+{"zaman": "2026-11-30T15:58:13+03:00", "olay": "kos_sur_bitti", "neden": "motor kodu değişti: sürücü yeni süreçte yeniden başlıyor"}
+{"zaman": "2026-11-30T15:58:13+03:00", "olay": "kos_devret", "pid": 22308, "azami": 99, "kip": "kos"}
+{"zaman": "2026-11-30T15:58:13+03:00", "olay": "kos_sur_basla", "kip": "kos"}
+{"zaman": "2026-11-30T15:58:14+03:00", "olay": "basla", "id": "mot-vrm-4c", "zorla": null, "oturum": null, "cakisma_onayli": null}
+{"zaman": "2026-11-30T15:58:14+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261130-155814", "sha": "912ea061af", "neden": "MOT-VRM-4c öncesi"}
+{"zaman": "2026-11-30T16:01:45+03:00", "olay": "bitti", "id": "mot-vrm-4c", "kanit": "kur_kullanici.py, tests/test_kur_yazma_kancasi.py; test: 4 yeni + test_kur_hesap + test_kur 13/13 OK; ruff temiz; mypy motor temiz", "tur": ["test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-30T16:01:45+03:00", "olay": "otomatik_bitti", "id": "mot-vrm-4"}
+{"zaman": "2026-11-30T16:07:58+03:00", "olay": "karar", "karar": "K-0183", "id": "yay-her-12", "kaynak": "kisi", "kapsam": "madde"}
+{"zaman": "2026-11-30T16:07:59+03:00", "olay": "sorun_kapandi", "sorun": "S-0050", "id": "yay-her-12", "not_": "karar K-0183", "ders": null}
+{"zaman": "2026-11-30T16:07:59+03:00", "olay": "cevap", "id": "yay-her-12", "karar": "K-0183", "ayni": null}
+{"zaman": "2026-11-30T16:07:59+03:00", "olay": "yeniden_kucuk", "id": "yay-her-12", "islem": "ayarla:onay", "deger": "kişi 2026-11-30: Evet, yap: yol haritası bitince ikinci projenin kopyasında yh yarim --hepsi kişi… (panelden, 2026-11-30) (K-0183)", "neden": "kapı cevabı K-0183"}
+{"zaman": "2026-11-30T16:07:59+03:00", "olay": "kapi_onay", "id": "yay-her-12", "karar": "K-0183"}
+{"zaman": "2026-11-30T16:08:39+03:00", "olay": "karar", "karar": "K-0184", "id": "mot-vrm-2d", "kaynak": "kisi", "kapsam": "madde"}
+{"zaman": "2026-11-30T16:08:39+03:00", "olay": "sorun_kapandi", "sorun": "S-0049", "id": "mot-vrm-2d", "not_": "karar K-0184", "ders": null}
+{"zaman": "2026-11-30T16:08:39+03:00", "olay": "cevap", "id": "mot-vrm-2d", "karar": "K-0184", "ayni": null}
+{"zaman": "2026-11-30T16:08:39+03:00", "olay": "yeniden_kucuk", "id": "mot-vrm-2d", "islem": "ayarla:onay", "deger": "kişi 2026-11-30: Evet, yap: eşik değeri ve eylemi (uyar / teşhis / dur) kişi kararıyla (panelden, 2026-11-30) (K-0184)", "neden": "kapı cevabı K-0184"}
+{"zaman": "2026-11-30T16:08:39+03:00", "olay": "kapi_onay", "id": "mot-vrm-2d", "karar": "K-0184"}
+{"zaman": "2026-11-30T16:15:19+03:00", "olay": "kos_deneme", "id": "mot-vrm-4c", "sonuc": "yazma_siniri", "ozet": "yazma sınırı aşıldı, maddenin dosyaları dışında: tests/test_eklenti.py, tests/test_kaldir.py, tests/test_kur_hesap.py. Benim işimle ilgili testler (kur, hesap, kaldır, eklenti, yeni yazma kancası) geçiyor. `ruff` ve `mypy motor` temiz. `MOT-VRM-4c` `yh bitti` ile kapalı.", "arac": 24, "token": 147215, "girdi": 6, "cache_okuma": 145603, "cache_yazma": 1606, "cikti": 880, "model": "claude-haiku-5-5,claude-sonnet-5-5", "kademe": "sonnet-medium", "deneme": 1, "isabet": {"onerilen": 2, "okunan": 10, "ortak": 2, "eksik": 8, "okunmayan": 0, "eksik_ornek": ["hooks/hooks.json", "hooks/yh_kanca.py", "motor/yolharitasi/kanca.py", "tests/test_baslatici.py", "tests/test_eklenti.py"]}, "sure": 1025}
+{"zaman": "2026-11-30T16:15:19+03:00", "olay": "kos_sur_tur", "id": "mot-vrm-4c", "sonuc": "TEKRAR"}
+{"zaman": "2026-11-30T16:15:20+03:00", "olay": "kos_sur_bitti", "neden": "DUR dur isteği (kişi döndü)"}
+{"zaman": "2026-11-30T16:15:55+03:00", "olay": "fikir", "fikir": "F-0036", "kaynak": "kisi"}
+{"zaman": "2026-11-30T16:16:12+03:00", "olay": "fikir_dogrula", "fikir": "F-0036", "durum": "kanitli", "eksik": 0, "dogrulanmadi": true}
+{"zaman": "2026-11-30T16:16:21+03:00", "olay": "ekle", "id": "mot-bey-8", "ust": null, "bulundu": null}
+{"zaman": "2026-11-30T16:16:21+03:00", "olay": "ekle", "id": "mot-bey-8a", "ust": "mot-bey-8", "bulundu": null}
+{"zaman": "2026-11-30T16:16:21+03:00", "olay": "ekle", "id": "mot-bey-8b", "ust": "mot-bey-8", "bulundu": null}
+{"zaman": "2026-11-30T16:16:21+03:00", "olay": "fikir_yerlesti", "fikir": "F-0036", "alan": "MOT-BEY", "maddeler": ["MOT-BEY-8", "MOT-BEY-8a", "MOT-BEY-8b"]}
