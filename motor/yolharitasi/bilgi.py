@@ -100,7 +100,8 @@ def karar_yaz(
     d = klasor(ayar, "karar")
     kid = _sonraki(d, "K")
     on = adlandir.ONAY_RE.match(soru.strip())
-    yol = d / f"{adlandir.karar_adi(kid, soru.strip(), adlandir.madde_basligi(ayar, on[1]) if on else '')}.md"
+    ad = adlandir.karar_adi(kid, soru.strip(), adlandir.madde_basligi(ayar, on[1]) if on else "")
+    yol = d / f"{_kimliksiz(ayar, ad)}.md"
     st = ["---", "tur: karar", f"id: {kid}", f"kapsam: {kapsam}", f"kaynak: {kaynak}", f"tarih: {date.today().isoformat()}"]
     if dugum:
         st.append(f"dugum: {dugum}")
@@ -168,6 +169,16 @@ def kararlar_bul(ayar: Ayar, kid: str) -> Karar:
         if k.id == kid.upper():
             return k
     raise YhHata(f"karar yok: {kid}")
+
+
+def _kimliksiz(ayar: Ayar, ad: str) -> str:
+    """Dosya adından kişinin görünen adını at (MOT-HRT-42): ad içerikte serbest, dosya adında değil (bekçi testleri)."""
+    from . import gizlilik
+
+    for k in gizlilik.kamu_kimligi(ayar.kok):
+        if re.fullmatch(r"[\w-]+", k):
+            ad = re.sub(rf"(?<![\w-]){re.escape(k)}(?![\w-])", " ", ad, flags=re.I)
+    return re.sub(r"\s+", " ", ad).strip()
 
 
 def _ad_kalibi(ayar: Ayar, kimlik: str, kisa: str) -> str:

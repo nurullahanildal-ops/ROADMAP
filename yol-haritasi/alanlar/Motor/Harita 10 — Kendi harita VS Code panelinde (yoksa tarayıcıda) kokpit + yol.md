@@ -67,7 +67,9 @@ kod: MOT-HRT
   - sade:: Harita sayfası testi okuyucu gezintisi gelince kırıldı; sahte işlev eklenmeli
   - bulundu:: mot-hrt-19c
   - kanit:: test 6/6: tests.test_harita_webview OK (gezinti sahteleri eklendi); dosya: tests/test_harita_webview.py; tam koşu 1494 testte 2 ilgisiz hata (test_bekci, test_kasa_temiz: K-0124 dosya adı)
-- [ ] **42** Kasa temizlik testleri K-0124 karar dosya adındaki kişi adına takılıyor [id:: mot-hrt-42] ^mot-hrt-42
+  - bulunan:: 1/1
+- [x] **42** Kasa temizlik testleri K-0124 karar dosya adındaki kişi adına takılıyor [id:: mot-hrt-42] ^mot-hrt-42
   - efor:: sonnet-medium
   - sade:: İki temizlik testi bir karar dosyasının adında kişi adı görüp kırılıyor
   - bulundu:: mot-hrt-41
+  - kanit:: test 1496/1496 tam koşu OK (test_bekci, test_kasa_temiz artık geçiyor); yeni tests/test_karar_adi_kimlik 2/2; dosya: motor/yolharitasi/bilgi.py (karar dosya adından kamu kimliği atılır); ad taşıyan eski K-0124 ikizi silindi (adsız kopya aynı içerikle kalıyor); ruff + mypy temiz
