@@ -50,12 +50,13 @@ Amaç: 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20: test çalı
     - dosyalar:: motor/yolharitasi/kos.py, tests/test_kos_isabet.py
     - sade:: İşe verilen dosya listesinin ne kadarı işe yaradı, ne eksikti ölçülür.
     - kanit:: test 271/271 (kos*, ara, bitis, istek, gece, rapor, sonu, yapilanlar, ikinci, devir; yeni tests/test_kos_isabet.py 4 test) · ruff temiz · mypy 109 dosya temiz · ölçüm: gerçek 6 alt ajan kaydında okunan depo dosyası 0-21, taze girdi 28-36 / cache okuma 0,1-1,4 milyon token · dosya: motor/yolharitasi/kos.py
-  - [ ] **2c** A/B benchmark protokolü ve ölçüm özeti; koşu kişi onaylı (R-02) [id:: mot-vrm-2c] [dependsOn:: mot-vrm-2a, mot-vrm-2b] ^mot-vrm-2c
+  - [x] **2c** A/B benchmark protokolü ve ölçüm özeti; koşu kişi onaylı (R-02) [id:: mot-vrm-2c] [dependsOn:: mot-vrm-2a, mot-vrm-2b] ^mot-vrm-2c
     - kabul:: protokol TASARIM'da (K-0177: yeni belge yok): 10-20 kapanmış madde, aynı commit, ayrı worktree, aynı model/efor, kol başına en az 3 tekrar, medyan + IQR, başarı oranı farklıysa kıyas geçersiz; ölçülmüş olaylardan özet; pahalı koşu başlatılmaz
     - boyut:: M
     - efor:: opus-high
-    - dosyalar:: docs/TASARIM.md
+    - dosyalar:: docs/TASARIM.md, motor/yolharitasi/kos.py, motor/yolharitasi/cli.py, tests/test_kos_olcum_ozet.py
     - sade:: İki çalışma yolu aynı işlerde karşılaştırılır; sonuç ölçülünce söylenir.
+    - kanit:: test 195/195 (kos*, cli, komut, eklenti; yeni tests/test_kos_olcum_ozet.py 3 test) · ruff temiz · mypy 109 dosya temiz · ölçüm: yh kos olcum gerçek günlükte 387 eski olay, token medyanı 509589 (Q1-Q3 260224-941154) · dosya: docs/TASARIM.md (§26.1 protokol; pahalı A/B koşusu başlatılmadı, kişi onayı bekler)
   - [ ] **2d** Madde başına token tavanı (K-0179: ölçümden sonra) [id:: mot-vrm-2d] [dependsOn:: mot-vrm-2c] ^mot-vrm-2d
     - kabul:: eşik değeri ve eylemi (uyar / teşhis / dur) kişi kararıyla; ölçüm verisi olmadan uygulanmaz
     - boyut:: S

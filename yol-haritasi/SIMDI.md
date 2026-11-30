@@ -1,14 +1,14 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %95 (495 / 521 yaprak) · güncellendi 2026-11-30T14:49:23+03:00
+yol-haritasi · %95 (496 / 521 yaprak) · güncellendi 2026-11-30T14:53:18+03:00
 
-▶ **[[Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-2b|MOT-VRM-2b]]** Paket isabeti: pakette önerilen dosyalar ile oturumda gerçekten okunanlar karşılaştırılsın (R-17) · yapılıyor
-  Motor › Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı › 2 › 2b
+▶ **[[Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-2c|MOT-VRM-2c]]** A/B benchmark protokolü ve ölçüm özeti; koşu kişi onaylı (R-02) · yapılıyor
+  Motor › Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı › 2 › 2c
 
 ## Sırada
 
-1. [[Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-2b|MOT-VRM-2b]] Paket isabeti: pakette önerilen dosyalar ile oturumda gerçekten okunanlar karşılaştırılsın (R-17)
+1. [[Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-2c|MOT-VRM-2c]] A/B benchmark protokolü ve ölçüm özeti; koşu kişi onaylı (R-02)
 2. [[Verim ve güvence 2 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-6a|MOT-VRM-6a]] Model ve efor kademeleri ayardan okunsun; varsayılan aynı (K-0175)
 3. [[Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-3a|MOT-VRM-3a]] /yh-kos kendi kendine yetsin; kos.md yalnız DUR / hata dalında (R-03)
 4. [[Verim ve güvence 2 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-3b|MOT-VRM-3b]] yh hat durum yalnız ilgili aşamanın hat.md bölümünü versin (R-04)
@@ -35,4 +35,4 @@ yol-haritasi · %95 (495 / 521 yaprak) · güncellendi 2026-11-30T14:49:23+03:00
 - [[S-0043 yh kos teşhis (dış) git-town hâlâ kurulu değil (gi]] (dis)
 - [[S-0044 yh kos teşhis (dış) Bu madde ancak git-town kurulu]] (dis)
 
-Biten / iptal yaprak: 502
+Biten / iptal yaprak: 503

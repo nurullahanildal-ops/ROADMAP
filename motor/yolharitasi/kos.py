@@ -1376,6 +1376,58 @@ def _bu_kademe(ayar: Ayar, h: Harita, m: Madde, onceki: int) -> str:
     return f"{model}-{efor}"
 
 
+OZET_ALANLARI = ("girdi", "cache_okuma", "cache_yazma", "cikti", "token", "arac", "sure")
+ESKI_GRUP = "kademe yok (eski olay)"
+
+
+def _dagilim(degerler: list[float]) -> str:
+    """`medyan (Q1–Q3)`; tek değerde yalnız o değer."""
+    import statistics
+
+    if len(degerler) < 2:
+        return f"{int(degerler[0])}"
+    q1, q2, q3 = statistics.quantiles(degerler, n=4, method="inclusive")
+    return f"{int(q2)} ({int(q1)}–{int(q3)})"
+
+
+def olcum_ozeti(ayar: Ayar, olaylar: list[dict[str, Any]] | None = None) -> str:
+    """`yh kos olcum` (MOT-VRM-2c): ölçülmüş `kos_kaydet` / `kos_deneme` olayları kademe başına: sayı, sonuç dağılımı, bileşen
+    medyanı ve IQR. Alanı olmayan olay o alanın hesabına girmez (eski olaylar yalnız `token` / `arac` ile sayılır). ≤ 3 KB."""
+    from collections import Counter
+
+    from . import olay
+
+    kayit = olaylar if olaylar is not None else olay.oku(ayar.durum_dizini)
+    gruplar: dict[str, list[dict[str, Any]]] = {}
+    olculemedi = 0
+    for k in kayit:
+        if k.get("olay") not in ("kos_kaydet", "kos_deneme"):
+            continue
+        if "token" not in k:
+            olculemedi += 1
+            continue
+        gruplar.setdefault(str(k.get("kademe") or ESKI_GRUP), []).append(k)
+    if not gruplar:
+        return f"ölçüm yok ({olculemedi} olay ölçülemedi)" if olculemedi else "ölçüm yok"
+    satirlar = [f"ölçüm: {sum(map(len, gruplar.values()))} olay · {olculemedi} ölçülemedi · medyan (Q1–Q3)"]
+    for ad in sorted(gruplar, key=lambda g: (g == ESKI_GRUP, g)):
+        g = gruplar[ad]
+        sonuc = Counter(str(k.get("sonuc") or ("kapanmadi" if k.get("olay") == "kos_deneme" else "?")) for k in g)
+        satirlar.append(f"- {ad}: {len(g)} olay · " + ", ".join(f"{s} {n}" for s, n in sonuc.most_common()))
+        parca = []
+        for alan in OZET_ALANLARI:
+            d = [float(k[alan]) for k in g if isinstance(k.get(alan), int | float)]
+            if d:
+                parca.append(f"{alan} {_dagilim(d)}" + (f" [n={len(d)}]" if len(d) != len(g) else ""))
+        satirlar.append("  " + " · ".join(parca))
+        modeller = Counter(str(k["model"]) for k in g if k.get("model"))
+        if modeller:
+            satirlar.append("  model: " + ", ".join(f"{m} {n}" for m, n in modeller.most_common(3)))
+    metin = "\n".join(satirlar)
+    b = metin.encode("utf-8")
+    return metin if len(b) <= 3072 else b[:3068].decode("utf-8", errors="ignore") + " …"
+
+
 def son_olcum(ayar: Ayar) -> tuple[str, dict[str, Any]] | None:
     """Son ölçülen (ya da ölçülemeyen) `kos_kaydet` / `kos_deneme` olayı: (madde kimliği, olay)."""
     from . import olay

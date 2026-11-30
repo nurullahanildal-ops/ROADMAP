@@ -423,7 +423,9 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("--kuru", action="store_true", help="uygula: yazmadan özet")
     k = alt.add_parser("kos", help="plan yürütücü: iş paketi / sonuç kaydı (F-0003)")
     k.add_argument(
-        "eylem", choices=("sonraki", "kaydet", "durum", "sur", "devret", "yurut", "limit", "dur", "bekci", "onceki-test")
+        "eylem",
+        choices=("sonraki", "kaydet", "durum", "sur", "devret", "yurut", "limit", "dur", "bekci", "onceki-test", "olcum"),
+        help="olcum: ölçülmüş maddelerin kademe başına token bileşeni özeti (MOT-VRM-2c)",
     )
     k.add_argument("id", nargs="?", default="")
     k.add_argument("--azami", type=int, default=100, help="sur: en çok kaç madde")
@@ -852,6 +854,9 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
 
             tr, metin = koruma.onceki_test(ayar)
             print(("önceden de kırık (HEAD):\n" if tr else "HEAD'de testler geçiyor:\n") + metin)
+            return 0
+        if a.eylem == "olcum":
+            print(kos.olcum_ozeti(ayar))
             return 0
         if a.eylem == "sonraki":
             print(

@@ -1354,6 +1354,27 @@ Kod yazılmadan önce yapılacak her şey sırayla, Claude'un sorularıyla kurul
   - Sonuç: zincir 1–2 araçlık maddede gereksiz; `yürüt: bu sohbet` küçük maddede kalmalı (paket zaten `yürüt:` taşır). Dönüş zarfını
     kısaltmak sabit maliyeti düşürür (başlatma sonucu 1 KB sabit metin, dönüşün bir kısmı bildirim zarfı).
 
+### 26.1 Ölçüm ve A/B kıyas (MOT-VRM-2, K-0179)
+
+**Ölçülen (madde başına, `kos_kaydet` / `kos_deneme` olayı):** `girdi` (input), `cache_okuma`, `cache_yazma`, `cikti` (output),
+`model` (kaydın kendi model adı), `kademe` (o denemenin model-efor kademesi), `deneme` (sırası), `sure` (sn, canlı kayıttan),
+`arac`, `sonuc`, `isabet` (paket önerisi ↔ okunan dosya). `token` eski anlamıyla girdi + cache okuma + cache yazma; eski olaylar
+yalnız `token` + `arac` taşır ve öyle okunur. Kaynak: `claude -p` stream-json `result.usage` (varsa toplam odur) ya da asistan
+iletilerinin `usage`ı, ileti kimliğiyle tekil. `cache_creation` alt sözlüğü ve `output_tokens_details` döküm: ayrıca sayılmaz.
+Fiyat ve sağlayıcı fiyat tablosu motora girmez. Özet: `yh kos olcum` (kademe başına sayı, sonuç, medyan ve IQR).
+
+**Token tavanı yok (K-0179):** madde başına eşik ancak bu ölçümlerden sonra kişi kararıyla konur (MOT-VRM-2d).
+
+**A/B kıyas protokolü** (bir değişikliğin token etkisi; koşu pahalıdır, kişi onayı olmadan başlamaz):
+
+1. 10–20 kapanmış madde seç; her biri için başlangıç commit'i (maddenin `basla` anındaki HEAD) bilinsin.
+2. Her madde ve kol için ayrı worktree, aynı başlangıç commit'i. A = mevcut yöntem, B = değişiklik; ikisinde aynı model ve efor.
+3. Her kol en az 3 kez koşar (model çıktısı değişkendir). Ölçüm yukarıdaki alanlarla, kol etiketiyle kaydedilir.
+4. Kıyas: bileşen başına medyan ve IQR (Q1–Q3). Kolların başarı oranı (kanıtla kapanan / koşu) farklıysa token kıyası
+   geçersizdir: önce başarı farkı açıklanır.
+5. Sabit açılış maliyeti ayrı ölçülür: boş oturumda `/yh` (MOT-BAS-22 `ilk_oturum_olcum`).
+6. Yüzde ancak bu ölçümle söylenir; tahmin "tahmin" diye yazılır.
+
 
 ## 27. Sorgula: yanlış kararı kod yazılmadan yakala (F-0009)
 
