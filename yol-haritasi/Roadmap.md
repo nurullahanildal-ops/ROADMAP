@@ -3,15 +3,14 @@
 Kod üretir; asıl kaynak alan notları. Kişinin notu bloğun dışına.
 
 <!-- yh:roadmap -->
-**%96 bitti** (505 / 525) · v0.1 %93 · bitiş ~1 gün
+**%96 bitti** (506 / 525) · v0.1 %93 · bitiş ~1 gün
 
 **Kilometre taşları:** v0.1 Özel yetenek reposu %93 · v1.0 Açık sürüm %75
 
-▶ **Şimdi:** [[Beyin ve devir 2 — Sorgulama beyni, devir kartı ve dosya yeri düzeni#^mot-bey-8b|MOT-BEY-8b Liste kaynaklı aday da `yh fikir dogrula` ile GitHub'dan doğrulanır (test)]] · Motor › Beyin ve devir (2. parça) › 8 › 8b
+▶ **Şimdi:** [[Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-2d|MOT-VRM-2d Madde başına token tavanı (K-0179: ölçümden sonra)]] · Motor › Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı › 2 › 2d
 **Sıradaki:** 2. [[Verim ve güvence 2 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-5b|MOT-VRM-5b]] · 3. [[Verim ve güvence 3 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-7a|MOT-VRM-7a]] · 4. [[Verim ve güvence 3 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-7b|MOT-VRM-7b]]
-**Bekleyen sorular (1):** [[Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-2d|MOT-VRM-2d]]
 **Açık sorunlar (7):** [[S-0042 yh kos teşhis (dış) git-town bu makinede hâlâ kuru|S-0042]] · [[S-0043 yh kos teşhis (dış) git-town hâlâ kurulu değil (gi|S-0043]] · [[S-0044 yh kos teşhis (dış) Bu madde ancak git-town kurulu|S-0044]] · [[S-0045 Dokunulacak dosyada başka oturumun commit'siz deği|S-0045]] · [[S-0046 Dokunulacak dosyada başka oturumun commit'siz deği|S-0046]] · [[S-0047 Dokunulacak dosyada başka oturumun commit'siz deği|S-0047]] · [[S-0048 Dokunulacak dosyada başka oturumun commit'siz deği|S-0048]]
-**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (514 bitti kaydı, 14 gün)
+**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (515 bitti kaydı, 14 gün)
 
 ```mermaid
 flowchart TD
@@ -73,12 +72,7 @@ flowchart TD
   - ~~[[Başlangıç hattı 9 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-61|61 Amaç sorusu onay turunda ikinci kez sorgu bulgusu olarak gelmesin]]~~
 - ~~[[Başlangıç hattı 10 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak|Başlangıç hattı (10. parça)]]~~
 - ~~[[Beyin ve devir — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı|Beyin ve devir]]~~
-- -- **[[Beyin ve devir 2 — Sorgulama beyni, devir kartı ve dosya yeri düzeni|Beyin ve devir (2. parça)]]**
-  - ~~[[Beyin ve devir 2 — Sorgulama beyni, devir kartı ve dosya yeri düzeni#^mot-bey-6|6 Hatadan derse otomatik: tekrar eden ret ders olur, paket dersi taşır (F-0013)]]~~
-  - ~~[[Beyin ve devir 2 — Sorgulama beyni, devir kartı ve dosya yeri düzeni#^mot-bey-7|7 Süzgeç yanlış CEVAP: ilgisiz karar eşleşmesi (komut haritası yeri sorusuna K-0020 döndü)]]~~
-  - -- [[Beyin ve devir 2 — Sorgulama beyni, devir kartı ve dosya yeri düzeni#^mot-bey-8|8 Fikir merdiveni derlenmiş liste kaynaklarını kullansın]] · sıra 1
-    - ~~[[Beyin ve devir 2 — Sorgulama beyni, devir kartı ve dosya yeri düzeni#^mot-bey-8a|8a fikir.md 3. basamak awesome + public-apis, 5. basamak build-your-own-x; dış tarama notunda liste kaynağı (belge)]]~~
-    - ▶ **[[Beyin ve devir 2 — Sorgulama beyni, devir kartı ve dosya yeri düzeni#^mot-bey-8b|8b Liste kaynaklı aday da `yh fikir dogrula` ile GitHub'dan doğrulanır (test)]]** · sıra 1
+- ~~[[Beyin ve devir 2 — Sorgulama beyni, devir kartı ve dosya yeri düzeni|Beyin ve devir (2. parça)]]~~
 - ~~[[Bilgi katmanı ve görünüm — projeyi baştan sona görmek|Bilgi katmanı ve görünüm]]~~
 - ~~[[Bilgi katmanı ve görünüm 2 — Projeyi baştan sona tek yerden görmek|Bilgi katmanı ve görünüm (2. parça)]]~~
 - ~~[[Bilgi katmanı ve görünüm 3 — Projeyi baştan sona tek yerden görmek|Bilgi katmanı ve görünüm (3. parça)]]~~
@@ -107,11 +101,11 @@ flowchart TD
 - ~~[[Sorgu 2 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor|Sorgu (2. parça)]]~~
 - -- **[[Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test|Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı]]**
   - ~~[[Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-1|1 Aşama 0 — güvenli başlangıç ve test izolasyonu (R-10)]]~~
-  - -- [[Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-2|2 Aşama 1 — ölçüm altyapısı ve token verisi (R-01, R-17, R-02; R-08 ertelendi)]] · sıra —
+  - -- [[Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-2|2 Aşama 1 — ölçüm altyapısı ve token verisi (R-01, R-17, R-02; R-08 ertelendi)]] · sıra 1
     - ~~[[Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-2a|2a Madde ölçümü ayrışsın: input, cache okuma, cache yazma, çıktı, model, efor, deneme, süre, sonuç (R-01)]]~~
     - ~~[[Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-2b|2b Paket isabeti: pakette önerilen dosyalar ile oturumda gerçekten okunanlar karşılaştırılsın (R-17)]]~~
     - ~~[[Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-2c|2c A/B benchmark protokolü ve ölçüm özeti; koşu kişi onaylı (R-02)]]~~
-    - ❓ [[Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-2d|2d Madde başına token tavanı (K-0179: ölçümden sonra)]]
+    - ▶ **[[Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-2d|2d Madde başına token tavanı (K-0179: ölçümden sonra)]]** · sıra 1
   - ~~[[Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-3|3 Aşama 2 — gereksiz başlangıç bağlamını azaltma (R-03, R-04)]]~~
 - -- **[[Verim ve güvence 2 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test|Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı (2. parça)]]**
   - ~~[[Verim ve güvence 2 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-4|4 Aşama 3 — bağlam penceresi ve mekanik oturum kaydı (R-05, R-06, R-11)]]~~

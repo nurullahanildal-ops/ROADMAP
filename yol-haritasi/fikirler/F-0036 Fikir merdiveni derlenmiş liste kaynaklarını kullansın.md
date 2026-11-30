@@ -7,7 +7,8 @@ tarih: 2026-11-30
 boyut: S
 dogrulandi: hayir
 maddeler: mot-bey-8, mot-bey-8a, mot-bey-8b
-ilerleme: 1/3
+ilerleme: 3/3
+uygulandi: 2026-11-30
 ---
 # F-0036 Fikir merdiveni derlenmiş liste kaynaklarını kullansın
 

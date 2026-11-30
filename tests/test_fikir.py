@@ -77,6 +77,23 @@ class FikirTesti(KasaTesti):
         self.assertIn("depo yok (uydurma?): hayal/depo", r["eksik"])
         self.assertEqual(r["durum"], "arastiriliyor")
 
+    def test_liste_kaynakli_aday_github_den_dogrulanir(self) -> None:
+        """Listede geçmek kanıt değil: awesome / public-apis adayı da GitHub'dan tek tek doğrulanır (F-0036)."""
+        self.izinli()
+        k = fikir.ac(self.ayar, "Liste adayı", boyut="S")
+        liste = [
+            "| octo/kart | 100 | 2026-10 | MIT | TS | 3 | kullan | liste kaynağı: awesome-ui |",
+            "| acme/durum-ui | 50 | 2026-09 | GPL-3.0 | TS | 1 | ilham | liste kaynağı: public-apis |",
+        ]
+        kart_doldur(k.yol, liste)
+        r = fikir.dogrula(self.ayar, "F-0001", getir=sahte_github)
+        self.assertEqual((r["durum"], r["eksik"], r["dogrulanmadi"]), ("kanitli", [], False))
+        self.assertTrue(any("acme/durum-ui: lisans kartta GPL-3.0, GitHub Apache-2.0" in u for u in r["uyari"]))
+        kart_doldur(k.yol, ["| hayal/liste | 999 | 2026-11 | MIT | Py | 3 | ilham | liste kaynağı: awesome-ui |"])
+        r = fikir.dogrula(self.ayar, "F-0001", getir=sahte_github)
+        self.assertIn("depo yok (uydurma?): hayal/liste", r["eksik"])
+        self.assertEqual(r["durum"], "arastiriliyor")
+
     def test_alt_maddesiz_taslak_reddedilir(self) -> None:
         self.izinli()
         k = fikir.ac(self.ayar, "Alt maddesiz", boyut="S")

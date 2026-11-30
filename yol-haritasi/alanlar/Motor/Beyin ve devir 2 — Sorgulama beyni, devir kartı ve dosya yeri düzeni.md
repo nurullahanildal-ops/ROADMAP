@@ -43,13 +43,14 @@ Amaç: Sorgulama beyni, devir kartı ve dosya yeri düzeni.
   - kaynak:: [[K-0107 Not 3 bağımsız işe bölünsün mü yarım hat zinciri, araç denetimi]]
   - sade:: Soru süzgeci ilgisiz eski kararı cevap diye vermez.
   - kanit:: test: tests/test_suzgec.py 19 test OK (yeni test_tek_ortak_sozcuk_cevap_sayilmaz); yh sor komut haritası sorusu SOR döndü, K-0020 cevap değil; ruff temiz
-- [ ] **8** Fikir merdiveni derlenmiş liste kaynaklarını kullansın [id:: mot-bey-8] ^mot-bey-8
+- [x] **8** Fikir merdiveni derlenmiş liste kaynaklarını kullansın [id:: mot-bey-8] ^mot-bey-8
   - kaynak:: [[F-0036 Fikir merdiveni derlenmiş liste kaynaklarını kullansın]]
   - efor:: sonnet-medium
   - [x] **8a** fikir.md 3. basamak awesome + public-apis, 5. basamak build-your-own-x; dış tarama notunda liste kaynağı (belge) [id:: mot-bey-8a] ^mot-bey-8a
     - kaynak:: [[F-0036 Fikir merdiveni derlenmiş liste kaynaklarını kullansın]]
     - efor:: sonnet-low
     - kanit:: dosya: skills/yh/reference/fikir.md; test 13/13 tests.test_fikir + belge testleri
-  - [ ] **8b** Liste kaynaklı aday da `yh fikir dogrula` ile GitHub'dan doğrulanır (test) [id:: mot-bey-8b] ^mot-bey-8b
+  - [x] **8b** Liste kaynaklı aday da `yh fikir dogrula` ile GitHub'dan doğrulanır (test) [id:: mot-bey-8b] ^mot-bey-8b
     - kaynak:: [[F-0036 Fikir merdiveni derlenmiş liste kaynaklarını kullansın]]
     - efor:: sonnet-medium
+    - kanit:: test tests.test_fikir 14/14 geçti (yeni test_liste_kaynakli_aday_github_den_dogrulanir); ruff temiz; tam takım 1561 testte 1 önceden var olan hata: test_baslatici.test_hooks_json_iki_platform
