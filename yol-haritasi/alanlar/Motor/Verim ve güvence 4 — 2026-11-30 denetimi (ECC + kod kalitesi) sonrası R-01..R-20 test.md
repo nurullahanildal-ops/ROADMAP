@@ -27,3 +27,7 @@ efor: sonnet-medium
   - dosyalar:: motor/yolharitasi/sorgu_tara.py, motor/yolharitasi/sorgu_uygula.py, tests/test_sorgu_tara.py, skills/yh/reference/sorgula.md
   - sade:: Belge ve dizin denetimi sorgu taramasıyla kendiliğinden çalışır.
   - bulundu:: mot-vrm-5b
+- [ ] **13** Olay arşivini bağla: yh komutu ya da kos sonunda eşik aşınca arsivle; sık okuyanlar arsiv=False [id:: mot-vrm-13] ^mot-vrm-13
+  - efor:: sonnet-medium
+  - sade:: Arşiv hazır ama henüz kendiliğinden çalışmıyor; bir komuta bağlanmalı.
+  - bulundu:: mot-vrm-9c

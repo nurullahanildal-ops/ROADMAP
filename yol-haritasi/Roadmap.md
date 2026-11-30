@@ -3,14 +3,14 @@
 Kod üretir; asıl kaynak alan notları. Kişinin notu bloğun dışına.
 
 <!-- yh:roadmap -->
-**%96 bitti** (511 / 527) · v0.1 %93 · bitiş ~1 gün
+**%96 bitti** (512 / 528) · v0.1 %93 · bitiş ~1 gün
 
 **Kilometre taşları:** v0.1 Özel yetenek reposu %93 · v1.0 Açık sürüm %75
 
-▶ **Şimdi:** [[Verim ve güvence 3 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-9c|MOT-VRM-9c Olay günlüğü arşiv / özet: geriye uyumlu (R-14)]] · Motor › Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı (3. parça) › 9 › 9c
-**Sıradaki:** 2. [[Verim ve güvence 3 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-9d|MOT-VRM-9d]] · 3. [[Verim ve güvence 3 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-11|MOT-VRM-11]] · 4. [[Verim ve güvence 4 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-12|MOT-VRM-12]]
+▶ **Şimdi:** [[Verim ve güvence 4 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-12|MOT-VRM-12 TASARIM §26.1 token tavanı satırı K-0185'e uysun (2,5 M uyar, durdurma yok)]] · Motor › Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı (4. parça) › 12
+**Sıradaki:** 1. [[Verim ve güvence 3 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-9d|MOT-VRM-9d]] · 2. [[Verim ve güvence 3 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-11|MOT-VRM-11]] · 4. [[Verim ve güvence 4 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-5d|MOT-VRM-5d]]
 **Açık sorunlar (7):** [[S-0042 yh kos teşhis (dış) git-town bu makinede hâlâ kuru|S-0042]] · [[S-0043 yh kos teşhis (dış) git-town hâlâ kurulu değil (gi|S-0043]] · [[S-0044 yh kos teşhis (dış) Bu madde ancak git-town kurulu|S-0044]] · [[S-0045 Dokunulacak dosyada başka oturumun commit'siz deği|S-0045]] · [[S-0046 Dokunulacak dosyada başka oturumun commit'siz deği|S-0046]] · [[S-0047 Dokunulacak dosyada başka oturumun commit'siz deği|S-0047]] · [[S-0048 Dokunulacak dosyada başka oturumun commit'siz deği|S-0048]]
-**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (520 bitti kaydı, 14 gün)
+**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (521 bitti kaydı, 14 gün)
 
 ```mermaid
 flowchart TD
@@ -102,11 +102,11 @@ flowchart TD
 - ~~[[Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test|Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı]]~~
 - -- **[[Verim ve güvence 2 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test|Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı (2. parça)]]**
   - ~~[[Verim ve güvence 2 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-4|4 Aşama 3 — bağlam penceresi ve mekanik oturum kaydı (R-05, R-06, R-11)]]~~
-  - -- [[Verim ve güvence 2 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-5|5 Aşama 4 — belge ve kod tutarlılığı (K-0177, K-0180; R-07, R-18)]] · sıra 5
+  - -- [[Verim ve güvence 2 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-5|5 Aşama 4 — belge ve kod tutarlılığı (K-0177, K-0180; R-07, R-18)]] · sıra 4
     - ~~[[Verim ve güvence 2 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-5a|5a TASARIM.md üst durum satırı ve §3 ağacı gerçeğe uysun (K-0180)]]~~
     - ~~[[Verim ve güvence 2 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-5b|5b Sorgula J geçişi: TASARIM §3 ağacı ve durum satırı ↔ gerçek dizin (R-07)]]~~
     - ⛔ [[Verim ve güvence 2 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-5c|5c Devir kartı canlı durumla çelişmesin (R-18)]] · sıra — · S-0045
-    - ★ [[Verim ve güvence 4 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-5d|5d J geçişini sorgula tara'ya bağla (GECISLER, test_sorgu_tara A–J, sorgu_uygula ONERI, reference/sorgula.md)]] · sıra 5
+    - ★ [[Verim ve güvence 4 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-5d|5d J geçişini sorgula tara'ya bağla (GECISLER, test_sorgu_tara A–J, sorgu_uygula ONERI, reference/sorgula.md)]] · sıra 4
   - ★ [[Verim ve güvence 2 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-6|6 Aşama 5 — Claude adaptör sınırı ve model kademeleri (K-0174, K-0175; R-16)]] · sıra —
     - ⛔ [[Verim ve güvence 2 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-6a|6a Model ve efor kademeleri ayardan okunsun; varsayılan aynı (K-0175)]] · sıra — · S-0046
     - ★ [[Verim ve güvence 3 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-6b|6b İnce Claude Code adaptörü: oturum başlat, kullanım ayıkla, kayıt yeri, kanca girdisi (R-16)]] · sıra —
@@ -117,12 +117,13 @@ flowchart TD
   - -- [[Verim ve güvence 3 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-9|9 Aşama 8 — kalite ve bakım (R-12, R-13, R-14, R-19)]] · sıra 1
     - ~~[[Verim ve güvence 3 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-9a|9a Ruff C901, BLE, RUF100 önce rapor kipinde (R-12)]]~~
     - ⛔ [[Verim ve güvence 3 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-9b|9b JS @ts-check ve JSDoc: kokpit.js ve extension.js (R-13, K-0176)]] · sıra — · S-0048
-    - ▶ **[[Verim ve güvence 3 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-9c|9c Olay günlüğü arşiv / özet: geriye uyumlu (R-14)]]** · sıra 1
-    - ★ [[Verim ve güvence 3 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-9d|9d CLI dağıtıcısı: komut → işlev eşlemesi, davranış değişmeden küçük bölme (R-19)]] · sıra 2
-  - ★ [[Verim ve güvence 3 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-11|11 kos.md bağlam penceresi satırı ve proje ayarına [kos.pencere_tahmin] örneği (R-05 sonrası)]] · sıra 3
+    - ~~[[Verim ve güvence 3 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-9c|9c Olay günlüğü arşiv / özet: geriye uyumlu (R-14)]]~~
+    - ★ [[Verim ve güvence 3 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-9d|9d CLI dağıtıcısı: komut → işlev eşlemesi, davranış değişmeden küçük bölme (R-19)]] · sıra 1
+  - ★ [[Verim ve güvence 3 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-11|11 kos.md bağlam penceresi satırı ve proje ayarına [kos.pencere_tahmin] örneği (R-05 sonrası)]] · sıra 2
 - -- **[[Verim ve güvence 4 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test|Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı (4. parça)]]**
   - ~~[[Verim ve güvence 4 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-10|10 Pencere testi geçici klasör silinirken dosya kilidine takılmasın]]~~
-  - ★ [[Verim ve güvence 4 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-12|12 TASARIM §26.1 token tavanı satırı K-0185'e uysun (2,5 M uyar, durdurma yok)]] · sıra 4
+  - ▶ **[[Verim ve güvence 4 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-12|12 TASARIM §26.1 token tavanı satırı K-0185'e uysun (2,5 M uyar, durdurma yok)]]** · sıra 3
+  - ★ [[Verim ve güvence 4 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-13|13 Olay arşivini bağla: yh komutu ya da kos sonunda eşik aşınca arsivle; sık okuyanlar arsiv=False]] · sıra 5
 - ~~[[Çekirdek — motorun çekirdeği|Çekirdek]]~~
 - ~~[[Çekirdek 2 — motorun çekirdeği|Çekirdek (2. parça)]]~~
 

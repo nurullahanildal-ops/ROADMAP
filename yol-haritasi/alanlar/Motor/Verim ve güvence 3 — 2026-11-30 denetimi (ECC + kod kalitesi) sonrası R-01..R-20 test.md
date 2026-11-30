@@ -67,12 +67,13 @@ efor: sonnet-medium
     - dosyalar:: harita/kokpit.js, eklenti/yh-harita/extension.js
     - sade:: Panel kodunun tip hataları bağımlılık eklemeden editörde yakalanır.
     - sorun:: S-0048
-  - [ ] **9c** Olay günlüğü arşiv / özet: geriye uyumlu (R-14) [id:: mot-vrm-9c] ^mot-vrm-9c
+  - [x] **9c** Olay günlüğü arşiv / özet: geriye uyumlu (R-14) [id:: mot-vrm-9c] ^mot-vrm-9c
     - kabul:: arşiv tekrar çalıştırılabilir ve güvenli; kimlik ve sıra korunur; olay.oku eski + arşiv kayıtları aynı sonucu verir; silme yok; testli
     - boyut:: M
     - efor:: opus-high
     - dosyalar:: motor/yolharitasi/olay.py, tests/test_olay_arsiv.py
     - sade:: Olay kaydı büyüdükçe yavaşlamaz; eski olay kaybolmaz.
+    - kanit:: test 9/9 (tests/test_olay_arsiv.py); tam paket 1602 test, tek hata test_hooks_json_iki_platform HEAD'de de kırık (yh kos onceki-test); ruff temiz; mypy temiz 109 dosya; ölçüm: gerçek günlük kopyası 4915 olay arşiv sonrası oku aynı liste, canlı okuma 0.08 ms; dosya: motor/yolharitasi/olay.py
   - [ ] **9d** CLI dağıtıcısı: komut → işlev eşlemesi, davranış değişmeden küçük bölme (R-19) [id:: mot-vrm-9d] ^mot-vrm-9d
     - kabul:: önce komut → işlev eşlemesi çıkar; bölme küçük, testli, geri alınabilir; bütün CLI testleri aynı; yardım çıktısı aynı
     - boyut:: M
