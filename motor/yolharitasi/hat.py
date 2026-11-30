@@ -108,6 +108,27 @@ def kod_basladi(h: Harita, ust: Any) -> bool:
     return k is not None and h.etkin(k) == "x"
 
 
+PLAN_ALANI = ("YON-PLN", "Proje planı")  # boş projede hattın alanı (MOT-BAS-62)
+
+
+def varsayilan_alan(ayar: Ayar) -> str:
+    """`yh hat kur` alanı verilmezse (MOT-BAS-62; yarım hatta MOT-BAS-25 gibi kişi kod uydurmaz): tek alan varsa o; hiç alan
+    yoksa (yeni proje, `yh init` sonrası) plan alanı açılır; birden çok alan varsa hangisi olacağı sorulur (YhHata)."""
+    from . import islem
+
+    h = Harita.yukle(ayar)
+    alanlar = [n for n in h.notlar if n.kod]
+    if len(alanlar) == 1:
+        return alanlar[0].kod
+    if alanlar:
+        liste = ", ".join(sorted(n.kod for n in alanlar)[:10])
+        raise YhHata(f"hat kur: hangi alanda kurulsun? --alan <KAT-ALAN> ({liste})")
+    kategoriler = [k.ad for k in ayar.kategoriler]
+    kategori = next((k for k in kategoriler if "yönetim" in k.lower()), kategoriler[0] if kategoriler else "Yönetim ve kararlar")
+    islem.alan_ac(ayar, PLAN_ALANI[0], PLAN_ALANI[1], kategori, amac="Planın kendisi: başlangıç hattının aşamaları")
+    return PLAN_ALANI[0]
+
+
 def kur(ayar: Ayar, alan: str, baslik: str = "", dal: str = "") -> list[str]:
     """Hattı kurar. Kapanmış hat yalnız planına düşen dalı reddeder. Kod başladıysa (`sira.baslangic_plani`) planda
     olmayan dal için kısa hat kurulur (`--dal`)."""
@@ -139,6 +160,10 @@ def kur(ayar: Ayar, alan: str, baslik: str = "", dal: str = "") -> list[str]:
             ek.update({"kapi": "kod", "kisi": "onay", **({"dal": ",".join(yeni)} if yeni else {})})
         onceki = ekle(ayar, None, ad, ust=ust, bagimli=[onceki] if onceki else None, alanlar=ek)
         kimlikler.append(onceki)
+    if not sonradan:
+        from . import sonmadde
+
+        sonmadde.ac(ayar, alan)  # şablonun son evre maddeleri (MOT-BAS-39a): proje bitince sıraya girer
     return kimlikler
 
 
@@ -891,22 +916,52 @@ def brandkit_bul(ayar: Ayar, derinlik: int = 3) -> list[Path]:
     return bulunan[:5]
 
 
+YON_SAYISI = 3
+YON_SORUSU = "Tasarım dili hangi yönde olsun?"
+
+
 def tasarim_istemi(ayar: Ayar) -> str:
-    """Brandkit yoksa: örnek tasarım dilleri üretmek için istem (görsel / tasarım aracına verilir; seçilen yön karar olur)."""
+    """Brandkit yoksa: amaçtan 3 tasarım yönü istemi (görsel / tasarım aracına verilir). Her yön tek satır `YÖN n: ad — ruh`
+    biçiminde döner; satırlar olduğu gibi `yh hat kararlar yon` seçeneği olur, kişi tek soruda birini seçer (MOT-BAS-43a)."""
     amac = amac_sorgusu(ayar) or f"{ayar.ad} (amaç kararı yok: önce `amac` aşaması)"
     return "\n".join(
         [
-            "Bir yazılım ürünü için birbirinden belirgin ayrılan 3 tasarım dili örneği üret.",
+            f"Bir yazılım ürünü için birbirinden belirgin ayrılan {YON_SAYISI} tasarım yönü üret.",
             f"Ürün ve amaç: {amac}",
-            "Her örnek için:",
-            "- ad ve tek cümle ruh (ör. sakin, teknik, oyunsu);",
+            "Yönler amaçtan çıksın: kullanıcının kim olduğu, ürünü nerede ve ne sıklıkla kullandığı, ne hissetmesi gerektiği.",
+            "Her yön için:",
+            "- ad ve tek cümle ruh (ör. sakin, teknik, oyunsu) + bu amaca neden uyduğu;",
             "- renk paleti: 5 renk, hex, rolüyle (ana, ikincil, vurgu, yüzey, metin); açık ve koyu tema;",
             "- yazı tipleri: başlık + gövde, ücretsiz lisanslı;",
             "- köşe yarıçapı, boşluk ölçeği, gölge; ikon tarzı;",
             "- ana ekranın kısa tarifi ve bir örnek görsel.",
             "Metin / arka plan karşıtlığı en az 4.5:1. Var olan bir markayı taklit etme.",
+            "Sonda her yönü tek satırda özetle, en uygun olan önde:",
+            *(f"YÖN {n}: <ad> — <ruh, en çok 8 sözcük>" for n in range(1, YON_SAYISI + 1)),
+            "Bu satırlar kişiye tek soruda sorulur: "
+            + "yh hat kararlar yon "
+            + " ".join(f'--secenek "<YÖN {n}>"' for n in range(1, YON_SAYISI + 1))
+            + ' --gerekce "<öndekinin neden uyduğu>"',
         ]
     )
+
+
+def yon_sec(ayar: Ayar, yonler: list[str], oneri: str = "", gerekce: str = "") -> str:
+    """İstemden gelen 3 yönü `tasarim` konusunda tek önerili soruya çevirir (öneri verilmezse ilk yön). Brandkit izi varsa
+    yön üretilmez: öneri ona uymalı (`yh hat kararlar ekle tasarim`)."""
+    temiz = [re.sub(r"^\s*YÖN\s*\d+\s*:\s*", "", y, flags=re.IGNORECASE).strip() for y in yonler]
+    temiz = [y for y in temiz if y]
+    if len(temiz) != YON_SAYISI or len({y.casefold() for y in temiz}) != YON_SAYISI:
+        raise YhHata(f"yön seçimi: tam {YON_SAYISI} ayrı --secenek gerekli (yh hat kararlar istem çıktısındaki YÖN satırları)")
+    iz = brandkit_bul(ayar)
+    if iz:
+        yollar = ", ".join(str(p.relative_to(ayar.kok)) if p.is_relative_to(ayar.kok) else str(p) for p in iz)
+        raise YhHata(f"brandkit izi var: {yollar}; yön üretilmez, öneri ona uysun (yh hat kararlar ekle tasarim)")
+    oneri = re.sub(r"^\s*YÖN\s*\d+\s*:\s*", "", oneri, flags=re.IGNORECASE).strip() or temiz[0]
+    if oneri not in temiz:
+        raise YhHata(f"öneri seçeneklerden biri olmalı: {oneri}")
+    sirali = [oneri, *(y for y in temiz if y != oneri)]
+    return karar_ekle(ayar, "tasarim", YON_SORUSU, sirali, oneri, gerekce or "amaca en uyan yön önde (yh hat kararlar istem)")
 
 
 def _karar_cocuklari(h: Harita, asama: Any) -> list[Any]:
@@ -1035,7 +1090,10 @@ def kararlar_listesi(ayar: Ayar) -> str:
                 "brandkit izi: " + ", ".join(str(p.relative_to(ayar.kok)) for p in iz) + " (önce oku, öneri buna uysun)"
             )
         else:
-            satirlar.append("brandkit yok: örnek tasarım dilleri için istem: yh hat kararlar istem (çıktı seçeneklere girer)")
+            satirlar.append(
+                "brandkit yok: yh hat kararlar istem (amaçtan 3 yön) → yh hat kararlar yon --secenek … ×3 (tek soru)"
+                " → seçilince yh hat kararlar brandkit --renk ana=#hex …"
+            )
     satirlar.append("projeye özgü karar (dallardan): yh hat kararlar ekle <konu> --soru … (en çok 3 seçenek, öneri önde)")
     return "\n".join(satirlar)
 

@@ -466,7 +466,7 @@ def _ayristirici() -> argparse.ArgumentParser:
         "alt",
         nargs="*",
         help='indirme: [ekle "<ad>" | kaydet <ID> | kapat] · dallar: [ekle "<ad>" | sor | uygula]'
-        " · kararlar: [ekle <konu> | gec <konu> | kapat | istem | yon | brandkit | devir | dogrula]"
+        " · kararlar: [ekle <konu> | gec <konu> | kapat | istem | yon | brandkit | devir | dogrula | bagla <ID>…]"
         " · maddeler: [ac | sor | kapat]"
         " · planlar: [ekle <faktör> | ekle --sablon | taslak [<faktör>] | yarim [<faktör>] | gec <faktör> --neden | sor | uygula]"
         ' · test: [ekle <ad> --komut | ekle --sablon | tanim "<madde>; …" | sor | uygula]'
@@ -888,8 +888,8 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
         from . import hat
 
         if a.eylem == "kur":
-            if not a.alan:
-                raise YhHata("hat kur: --alan <KAT-ALAN> gerekli")
+            if not a.alan:  # MOT-BAS-62: boş projede plan alanı açılır, tek alan varsa o; kişi kod uydurmaz
+                a.alan = hat.varsayilan_alan(ayar)
             ids = hat.kur(ayar, a.alan, dal=a.dal)
             kisa = Harita.yukle(ayar).madde(ids[0]).deger("hat") == "dal"
             print(f"hat kuruldu: {ids[0]} + {len(ids) - 1} aşama" + (" (kısa hat: sonradan gelen dal)" if kisa else ""))
@@ -1078,7 +1078,8 @@ def _hat_kararlar(a: argparse.Namespace, ayar: Ayar, hat: Any) -> str:
     """`yh hat kararlar` (liste) · `ekle <konu> --soru --secenek… --oneri [--gerekce]` · `gec <konu> --neden` · `kapat` ·
     `istem` (brandkit yoksa amaçtan 3 tasarım yönü istemi) · `yon --secenek ×3` (yönler tek soruda, MOT-BAS-43a) ·
     `brandkit --renk rol=#hex…` (seçilen yön → tokens.json + theme.css + BRAND.md, MOT-BAS-43b) ·
-    `devir` (kurulu tasarım skill'ine istem) · `dogrula [--yol]` (devredilen çıktıyı yh denetler, MOT-BAS-43d)."""
+    `devir` (kurulu tasarım skill'ine istem) · `dogrula [--yol]` (devredilen çıktıyı yh denetler, MOT-BAS-43d) ·
+    `bagla <ID>…` (maddelere `brandkit:: <sürüm>`, MOT-BAS-44a)."""
     alt = list(a.alt)
     if not alt:
         return str(hat.kararlar_listesi(ayar))
@@ -1098,6 +1099,10 @@ def _hat_kararlar(a: argparse.Namespace, ayar: Ayar, hat: Any) -> str:
 
         renk, yazi, olcu = (brandkit.anahtar_deger(x, ad) for x, ad in ((a.renk, "renk"), (a.yazi, "yazi"), (a.olcu, "olcu")))
         return brandkit.uret(ayar, a.oneri, renk, yazi, olcu, a.yol)
+    if eylem == "bagla":
+        from . import brandkit_surum
+
+        return brandkit_surum.bagla(ayar, kalan)
     if eylem in ("devir", "dogrula") and not kalan:
         from . import brandkit_devir
 
@@ -1105,7 +1110,7 @@ def _hat_kararlar(a: argparse.Namespace, ayar: Ayar, hat: Any) -> str:
     raise YhHata(
         "hat kararlar [ekle <konu> --soru … --secenek … --oneri … | gec <konu> --neden … | kapat | istem"
         " | yon --secenek ×3 [--oneri] [--gerekce] | brandkit --renk ana=#hex … [--yazi] [--olcu] [--oneri <yön>] [--yol]"
-        " | devir [--yol] | dogrula [--yol]]"
+        " | devir [--yol] | dogrula [--yol] | bagla <ID>…]"
     )
 
 

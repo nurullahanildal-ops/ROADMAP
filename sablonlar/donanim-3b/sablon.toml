@@ -13,6 +13,9 @@ kisi_gereken_kategoriler = ["GUV", "YON"]
 # eşleşir), sıra kategori sırası; eşleşme yoksa bu varsayılan. Projenin [ice_kategori] tablosu bunun yerine geçer.
 ice_varsayilan_kategori = "BET"
 
+# Faktör planlarının ortak bölüm başlıkları (F-0031, MOT-BAS-40a; [[faktor]] tablosu dosya sonunda).
+faktor_bolum = ["Bağlam", "Seçenekler", "Karar", "Yapı", "Riskler", "Açık sorular"]
+
 [[kategori]]
 kod = "MOD"
 ad = "Model ve geometri"
@@ -88,8 +91,16 @@ kod = "kararlar"
 baslik = "Kararlar önerilerle: araç ve betik dili, üretim yöntemi / malzeme, ölçek ve tolerans, görünüş"
 
 [[asama]]
+kod = "planlar"
+baslik = "Faktör planları: mimari, teknoloji, backend, UI/UX düzeni ayrı plan; tek turda kişi onayı, imza (yh hat planlar)"
+
+[[asama]]
 kod = "test"
 baslik = "Ölçüm ve bitti tanımı: mesh tarama, çakışma testi, ölçü komutları, kanıt biçimi"
+
+[[asama]]
+kod = "guvenlik"
+baslik = "Güvenlik taraması: betik ve depoda gizli bilgi, git'teki gizli dosya (yh guvenlik tara); kritik açık aşamayı durdurur"
 
 [[asama]]
 kod = "hesap"
@@ -101,7 +112,7 @@ baslik = "Risk ve deneme: belirsiz ölçü / oturma için küçük deneme baskı
 
 [[asama]]
 kod = "maddeler"
-baslik = "Alt dallar ve maddeler sırayla; Harita.canvas soy ağacı"
+baslik = "Alt dallar ve maddeler sırayla; harita panelinde soy ağacı"
 
 [[asama]]
 kod = "duzen"
@@ -190,3 +201,45 @@ ipucu = "özgün form / tarama varsa ona uyar; yoksa yh hat kararlar istem ile �
 konu = "olcek"
 soru = "Ölçek ve tolerans: referans ölçü, oturma boşluğu, baskı payı?"
 ipucu = "gerçek ölçüm ya da tarama; parça baskı hacmine sığar mı, bölme gerekir mi"
+
+# Son evre maddeleri (F-0030, MOT-BAS-39a; `yh hat kur` başlangıç hattının alanına açar): `evre:: son` + `sonmadde::`, proje
+# bitince sıraya girer (F-0028 kapısı). `soru` varsa madde başlarken her zaman kişiye sorulur (önceki karar geçmez); `{acik}`
+# o anki açık güvenlik sorunu sayısı. Projenin .yolharitasi.toml [[son_madde]] listesi yerine geçer; `son_madde = []` açmaz.
+[[son_madde]]
+kod = "guvenlik-denetim"
+baslik = "Genel güvenlik denetimi: kayıtlı açıklar doğrulanır, istenirse tam denetim (yh guvenlik denetim)"
+sade = "Proje sonunda bütün açıklar genel denetimle doğrulanır."
+soru = "Genel güvenlik denetiminin kapsamı ne olsun? Kayıtlı açık güvenlik sorunu: {acik}"
+secenek = ["kayıtlı {acik} açık + tam denetim", "yalnız kayıtlılar", "atla"]
+oneri = "kayıtlı {acik} açık + tam denetim"
+# Denetim aracı (MOT-BAS-39b): skill proje / kullanıcı / eklenti dizinlerinde aranır; yoksa kurulum kişiye sorulur
+# (proje ya da global; komut ağdan indirir, yh çalıştırmaz).
+skill = "security-audit"
+kurulum = "npx skills add https://github.com/cloudflare/security-audit-skill --skill security-audit"
+kurulum_global = "npx skills add https://github.com/cloudflare/security-audit-skill --skill security-audit -g"
+
+# Faktör planları (F-0031, MOT-BAS-40a): her faktör ayrı plan dosyası `planlar/<kod>.md`; hepsi aynı `faktor_bolum`
+# başlıklarıyla açılır (dosya başındaki
+# `faktor_bolum`: TOML'da tablo sonrası düz anahtar son tabloya düşer). Bölüm adları github/spec-kit (MIT) ve BMAD-METHOD (MIT; ad kullanılmaz) plan şablonlarından
+# uyarlandı; kod kopyalanmadı. Projenin .yolharitasi.toml `[[faktor]]` / `faktor_bolum` anahtarları bunların yerine geçer.
+# Onaylı planın dolu bölümleri dal maddelerine `kaynak::` olur; `Açık sorular` bağlanmaz (cevapsız soru karar değildir).
+
+[[faktor]]
+kod = "mimari"
+baslik = "Mimari planı"
+sade = "Parçalar, montaj, bağlantı ve ölçü zinciri."
+
+[[faktor]]
+kod = "teknoloji"
+baslik = "Teknoloji planı"
+sade = "Modelleme aracı, betik dili, üretim yöntemi ve malzeme."
+
+[[faktor]]
+kod = "backend"
+baslik = "Backend planı"
+sade = "Betik hattı, dosya düzeni, dışa aktarım ve ölçüm komutları."
+
+[[faktor]]
+kod = "uiux"
+baslik = "UI/UX düzeni"
+sade = "Kullanıcıyla temas: ergonomi, görünüş, yüzey ve renk."

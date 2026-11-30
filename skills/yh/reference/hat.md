@@ -1,6 +1,7 @@
 # Başlangıç hattı (`yh hat`, TASARIM §25)
 
-Yeni projede plan bitmeden kod yok. `yh hat kur --alan <KAT-ALAN>` aşamaları sıralı madde olarak açar; `yh hat durum` sırayı ve kod
+Yeni projede plan bitmeden kod yok. Başlangıç: `yh init` → `yh hat kur` (alan verilmezse boş projede `YON-PLN Proje planı`
+alanı açılır, tek alan varsa o kullanılır; MOT-BAS-62) → `yh hat durum`. `yh hat kur [--alan <KAT-ALAN>]` aşamaları sıralı madde olarak açar; `yh hat durum` sırayı ve kod
 kapısını gösterir. Her aşama bir soru turudur: önce süzgeç (`yh sor --kisiye … --dugum <aşama ID>`), SOR gelenler tek turda, cevap
 `yh cevap` ya da `yh karar`. Aşama kanıtla kapanır (`yh bitti <ID> --kanit "kişi: …"` ya da dosya / karar kimliği).
 
@@ -74,8 +75,12 @@ Ana dal = kategori + ilk alan notu (`KAT-ALAN`). Şablon önerir, Claude projeye
 2. `yh hat kararlar ekle <konu> --soru "…" --secenek A --secenek B --oneri A --gerekce "…"`: süzgeçten geçer. Aynı konuda
    önceki karar varsa sorulmaz (CEVAP), yoksa madde `[?]` ve cevap `yh cevap <ID> "<seçim>"` (konu karara geçer).
 3. Tasarım: brandkit izi (`marka`, `brand`, `design-system`, `tokens` adlı dosya / klasör ya da `[tasarim] brandkit`) varsa
-   önce oku, öneri ona uysun. Yoksa `yh hat kararlar istem`: amaçtan 3 örnek tasarım dili istemi; çıktıyı kişiye göster,
-   seçenekler ondan gelir.
+   önce oku, öneri ona uysun. Yoksa `yh hat kararlar istem`: amaçtan 3 tasarım yönü istemi; çıktıyı kişiye göster, sondaki
+   `YÖN n` satırlarını `yh hat kararlar yon --secenek "…" ×3 --gerekce "…"` ile tek soruya çevir (öneri ilk yön).
+   Kişi seçince `yh hat kararlar brandkit --renk ana=#hex [--renk vurgu=#hex …] [--yazi baslik=… --yazi govde=…]
+   [--olcu kose=8]`: istemdeki paletten `tasarim-dili/` altına tokens.json + theme.css + BRAND.md (yön kararı okunur).
+   Kurulu tasarım skill'i (ui-ux-pro-max, brandkit) varsa üretimi ona devret: `yh hat kararlar devir [--yol]` istemini
+   skill'e ver; bitince `yh hat kararlar dogrula [--yol]` (dosyalar, DTCG, iki temada kontrast ≥ 4.5). Geçmezse skill düzeltir.
 4. Gereksiz konu: `yh hat kararlar gec <konu> --neden "…"`.
 5. `yh hat kararlar kapat`: bütün konular cevaplıysa hepsini birlikte kapatır (`kişi: karar K-NNNN`), geçilenleri iptal eder.
    Konular tek tek kapanmaz: aşama erken biterdi.
