@@ -25,9 +25,8 @@ class SorguPaketTesti(KasaTesti):
         self.assertFalse({a.id, b.id, d.id} & ids, ids)
 
     def test_paket_dort_kb_sinirinda(self) -> None:
-        bulgular = [
-            {"id": f"B{i}", "onem": "ORTA", "ozet": "çok uzun özet " * 40, "kanit": "yol-haritasi/x.md:1"} for i in range(60)
-        ]
+        kanit = "yol-haritasi/alanlar/Backend-Çekirdek/Ses yolu.md:1"
+        bulgular = [{"id": f"B{i}", "onem": "ORTA", "ozet": "çok uzun özet " * 40, "kanit": kanit} for i in range(60)]
         for i in range(20):
             bilgi.karar_yaz(self.ayar, f"Soru {i} " + "uzun " * 60, "cevap " * 60, kapsam="proje")
         p = sorgu_paket.paket(self.ayar, self.harita(), bulgular)
@@ -37,11 +36,24 @@ class SorguPaketTesti(KasaTesti):
 
     def test_paket_onemli_bulgu_once(self) -> None:
         b = [
-            {"id": "D", "onem": "DÜŞÜK", "ozet": "küçük", "kanit": "a:1"},
-            {"id": "K", "onem": "KRİTİK", "ozet": "büyük", "kanit": "a:1"},
+            {"id": "D", "onem": "DÜŞÜK", "ozet": "küçük", "kanit": "yol-haritasi/alanlar/Backend-Çekirdek/Ses yolu.md:1"},
+            {"id": "K", "onem": "KRİTİK", "ozet": "büyük", "kanit": "yol-haritasi/alanlar/Backend-Çekirdek/Ses yolu.md:1"},
         ]
         p = sorgu_paket.paket(self.ayar, self.harita(), b)
         self.assertLess(p.index("[KRİTİK]"), p.index("[DÜŞÜK]"))
+
+    def test_kanit_dosyasi_olmayan_bayat_bulgu_pakete_girmez(self) -> None:
+        b = [
+            {"id": "VAR", "onem": "ORTA", "ozet": "güncel bulgu", "kanit": "yol-haritasi/alanlar/Backend-Çekirdek/Ses yolu.md:1"},
+            {"id": "YOK", "onem": "KRİTİK", "ozet": "bayat bulgu", "kanit": "yol-haritasi/silindi.md:4"},
+            {"id": "DIS", "onem": "YÜKSEK", "ozet": "kasa dışı", "kanit": "../disari.md:1"},
+        ]
+        p = sorgu_paket.paket(self.ayar, self.harita(), b)
+        self.assertIn("güncel bulgu", p)
+        self.assertNotIn("bayat bulgu", p)
+        self.assertNotIn("kasa dışı", p)
+        p2 = sorgu_paket.paket(self.ayar, self.harita(), b[1:])
+        self.assertIn("## Motor bulguları\n(yok)", p2)
 
     def test_kanitsiz_bulgu_duser(self) -> None:
         dosya = "yol-haritasi/alanlar/Backend-Çekirdek/Ses yolu.md"

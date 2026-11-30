@@ -9,7 +9,7 @@ Amaç: Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala: motor ta
 
 - [x] **1** yh-sorgula: yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala; mekanik düzelt, anlamı kişiye sor (F-0009) [id:: mot-srg-1] ^mot-srg-1
   - kaynak:: [[F-0009 yh-sorgula yanlış kararı kod yazılmadan yakala]]
-  - bulunan:: 0/2
+  - bulunan:: 1/2
   - [x] **1a** Komut yüzeyi: yh sorgula tara|paket|bulgu|uygula|durum, commands/yh-sorgula.md, reference/sorgula.md, TASARIM §27 [id:: mot-srg-1a] ^mot-srg-1a
     - kaynak:: [[F-0009 yh-sorgula yanlış kararı kod yazılmadan yakala]]
     - kanit:: sorgu.py + cli 'yh sorgula tara|paket|bulgu|uygula|durum' (tara/uygula 1b/1e'ye kadar 'henüz yok'), commands/yh-sorgula.md, reference/sorgula.md, TASARIM §27; tests/test_sorgu.py 4/4; tam takım 455 OK; ruff+mypy temiz
@@ -42,12 +42,13 @@ Amaç: Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala: motor ta
     - kaynak:: [[F-0009 yh-sorgula yanlış kararı kod yazılmadan yakala]]
     - kanit:: tests/test_uctan_uca.py: yanlış karar → B bulgusu → soru (önerili) → yerine geçen karar + bulundu:: madde; 484 test OK, ruff ve mypy temiz. Bu depoda kuru koşu yapılmadı (tara _durum/sorgu.json yazar)
     - sade:: Yanlış kararlı örnek haritada bütün sorgu akışını baştan sona dener.
-- [ ] **2** Sorgu paketi bayat bulgu taşımasın: kanıt dosyası artık yoksa eski kayıt pakete girmez (ya da yeni yola bağlanır) [id:: mot-srg-2] ^mot-srg-2
+- [x] **2** Sorgu paketi bayat bulgu taşımasın: kanıt dosyası artık yoksa eski kayıt pakete girmez (ya da yeni yola bağlanır) [id:: mot-srg-2] ^mot-srg-2
   - kabul:: sorgu.json'da kanıt dosyası olmayan kayıt paket_metni çıktısında yok; birim testi
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/sorgu_paket.py
   - sade:: Denetçiye silinmiş dosyalara dayanan eski bulgular gitmesin.
   - bulundu:: mot-srg-1
+  - kanit:: test 1498/1498 OK (tam takım); dosya: motor/yolharitasi/sorgu_paket.py kanit_dosyasi_var süzgeci paket()'te; dosya: tests/test_sorgu_paket.py test_kanit_dosyasi_olmayan_bayat_bulgu_pakete_girmez; ruff + mypy temiz
 - [ ] **3** Sorgu cevabından açılan karar adı bozulmasın: özetteki K-xxxx / madde kimliği silinip 'in '…' gibi kırık ad çıkmasın [id:: mot-srg-3] ^mot-srg-3
   - kabul:: özeti K-0071 ile başlayan bulgudan açılan karar adı kimliği korur ya da düzgün cümle olur; birim testi
   - efor:: sonnet-medium
