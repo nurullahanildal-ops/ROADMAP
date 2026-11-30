@@ -21,6 +21,7 @@ efor: opus-high
   - efor:: sonnet-medium
   - bulundu:: mot-bas-46
   - kanit:: dosya: yol-haritasi/kararlar/K-0102 Yarım proje koşusunu baştan sona tek komutla başlatan akış yok.md · ölçüm sorgula tara A-J 0 bulgu, K-0102 anılmıyor
-- [ ] **65** Sorgu düzeltmesi: MOT-BAS-2i 'gerçek ikinci projede baştan sona dener' diyor, kanıt sahte STATE ku [id:: mot-bas-65] ^mot-bas-65
+- [x] **65** Sorgu düzeltmesi: MOT-BAS-2i 'gerçek ikinci projede baştan sona dener' diyor, kanıt sahte STATE ku [id:: mot-bas-65] ^mot-bas-65
   - efor:: sonnet-medium
   - bulundu:: mot-bas-2i
+  - kanit:: kişi: K-0163 · dosya: yol-haritasi/alanlar/Motor/Başlangıç hattı 2 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak.md (2i başlığı daraltılmış, 'gerçek ikinci projede baştan sona' ifadesi 0 geçiyor) · ölçüm sorgula tara A-J 0 bulgu; MOT-BAS-23/45/54 ile aynı düzeltme, gerçek proje denemesi YAY-HER-12

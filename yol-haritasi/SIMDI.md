@@ -1,17 +1,16 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %97 (518 / 531 yaprak) · güncellendi 2026-11-30T19:56:45+03:00
+yol-haritasi · %97 (519 / 531 yaprak) · güncellendi 2026-11-30T19:57:20+03:00
 
-▶ **[[Başlangıç hattı 10 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-65|MOT-BAS-65]]** Sorgu düzeltmesi: MOT-BAS-2i 'gerçek ikinci projede baştan sona dener' diyor, kanıt sahte STATE ku · sırada
-  Motor › Başlangıç hattı (10. parça) › 65
+▶ **[[Verim ve güvence 4 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-14|MOT-VRM-14]]** Sorgu düzeltmesi: K-0179 hâlâ 'sayısal eşik YOK (ERTELENDİ)' diyor; K-0185 bugün 2,5 M'de uyar, du · sırada
+  Motor › Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı (4. parça) › 14
 
 ## Sırada
 
-1. [[Başlangıç hattı 10 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-65|MOT-BAS-65]] Sorgu düzeltmesi: MOT-BAS-2i 'gerçek ikinci projede baştan sona dener' diyor, kanıt sahte STATE ku
-2. [[Verim ve güvence 4 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-14|MOT-VRM-14]] Sorgu düzeltmesi: K-0179 hâlâ 'sayısal eşik YOK (ERTELENDİ)' diyor; K-0185 bugün 2,5 M'de uyar, du
-3. [[Herkese açık sürüm 5 — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-12|YAY-HER-12]] Gerçek ikinci projede yarım hat baştan sona denenir
-4. [[Herkese açık sürüm — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-1m|YAY-HER-1m]] Tarayıcıyla paylaşım: harita bitince Claude, Claude in Chrome ile GitHub'da yetenek reposunu açar; About, topics, README docs/YAYIN-METNI.md'den; şimdilik bekler (kişi izni 2026-11-26, başlarken son kez söylenir)
+1. [[Verim ve güvence 4 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-14|MOT-VRM-14]] Sorgu düzeltmesi: K-0179 hâlâ 'sayısal eşik YOK (ERTELENDİ)' diyor; K-0185 bugün 2,5 M'de uyar, du
+2. [[Herkese açık sürüm 5 — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-12|YAY-HER-12]] Gerçek ikinci projede yarım hat baştan sona denenir
+3. [[Herkese açık sürüm — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-1m|YAY-HER-1m]] Tarayıcıyla paylaşım: harita bitince Claude, Claude in Chrome ile GitHub'da yetenek reposunu açar; About, topics, README docs/YAYIN-METNI.md'den; şimdilik bekler (kişi izni 2026-11-26, başlarken son kez söylenir)
 
 ## Engelli
 
@@ -33,4 +32,4 @@ yol-haritasi · %97 (518 / 531 yaprak) · güncellendi 2026-11-30T19:56:45+03:00
 - [[S-0047 Dokunulacak dosyada başka oturumun commit'siz deği]] (engel)
 - [[S-0048 Dokunulacak dosyada başka oturumun commit'siz deği]] (engel)
 
-Biten / iptal yaprak: 525
+Biten / iptal yaprak: 526
