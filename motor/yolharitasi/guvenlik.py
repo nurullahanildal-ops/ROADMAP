@@ -13,6 +13,9 @@ Kurulum taraması (MOT-BAS-38a): başlangıç hattının `guvenlik` aşaması (�
 kapanır. Tarama `backend.denetle`nin gizli bilgi, git ve SQL birleştirme bulgularını ciddiyetle `guvenlik` sorunu yapar;
 kritik açık aşamayı durdurur (`[!]` + P0 çözüm), ötekiler kayıt olarak kalır, iş sürer.
 
+Yarım proje zinciri (MOT-BAS-38c): `yh guvenlik tara --tur` yarım hattın adımıdır (araç denetiminden sonra, boşluktan önce);
+açıklar kurulumun güvenlik adımı maddesine bağlanır, kritik açık yokken zincir kaydı yazılır, varken `yh yarim --hepsi` durur.
+
 Dış araçlar (MOT-BAS-38b): gitleaks (gizli bilgi, git geçmişi dahil) ve osv-scanner (bağımlılık açığı) kuruluysa aynı
 taramada çalışır, JSON çıktısı `Acik`e döner (gizli değer okunmaz, `--redact`). Kurulu değilse çıktıda kurulum önerisi
 çıkar: kurmak kişiye; yh araç kurmaz, indirmez. yh'nin zaten bulduğu dosya:satır yinelenmez.
@@ -355,6 +358,46 @@ def _sonraki(h: Harita, dm: Any, acik: int, kritik: list[str]) -> str:
     if dm is not None and dm.deger("asama") == "guvenlik" and h.etkin(dm) not in BITMIS:
         return f'aşama kapanabilir: yh bitti {dm.kod} --kanit "ölçüm: guvenlik tara {acik} açık, kritik açık 0"'
     return "kritik açık 0"
+
+
+def acik_kritik(h: Harita) -> list[str]:
+    """Açık kritik `guvenlik` sorunlarının kimlikleri."""
+    return [s.id for s in h.sorunlar.values() if s.tur == "guvenlik" and s.durum == "acik" and s.ciddiyet == "kritik"]
+
+
+# --- yarım proje zinciri (MOT-BAS-38c): `yh guvenlik tara --tur`, araç denetiminden sonra, boşluktan önce ---------------
+
+YARIM_ADIM = "MOT-BAS-38c"
+
+
+def yarim_hedef(h: Harita, dugum: str) -> Any:
+    """Açıkların bağlanacağı madde: kurulumun `hat:: yarim` güvenlik adımı maddesi; yoksa düğümün kendisi."""
+    ust = h.madde(dugum)
+    anahtar = YARIM_ADIM.lower()
+    return next((c for c in ust.cocuklar if c.deger("hat") == "yarim" and c.deger("asama") == anahtar), ust)
+
+
+def yarim_tara(ayar: Ayar, dugum: str = "") -> tuple[str, list[str]]:
+    """Yarım hat adımı: projeyi `tara` ile tarar, açıklar adımın maddesine bağlanır (kritik = madde `[!]` + P0 çözüm).
+    Kritik açık yoksa zincir kaydı yazılır (çıktı: açık güvenlik kayıtlarının listesi; aynı durumda imza aynı, sonraki adımlar
+    bayatlamaz). Kritik açık varsa kayıt yazılmaz: `yh yarim --hepsi` bu adımda durur, düzeltilip kapatılınca kalan yerden
+    sürer. Döner: (çıktı, açık kritik kimlikleri)."""
+    from . import yarim, zincir
+
+    dugum = dugum or yarim.kurulum_dugumu(ayar)
+    hedef = yarim_hedef(Harita.yukle(ayar), dugum)
+    metin = tara(ayar, hedef.kod)
+    h = Harita.yukle(ayar)
+    kritik = acik_kritik(h)
+    if kritik:
+        return metin, kritik
+    acik = sorted((s for s in h.sorunlar.values() if s.tur == "guvenlik" and s.durum == "acik"), key=_sira)
+    kayit = "\n".join(
+        [f"güvenlik taraması: açık kayıt {len(acik)}, kritik 0", *(f"- {s.id} [{s.ciddiyet}] {s.baslik}" for s in acik)]
+    )
+    for b in zincir.kaydet(ayar, YARIM_ADIM, f"guvenlik tara dugum={hedef.kod} tur", kayit, ozet=metin.splitlines()[0]):
+        metin += f"\nzincir: {b} bayat, yeniden sıraya girdi"
+    return metin, kritik
 
 
 def son_tarama(ayar: Ayar) -> dict[str, Any] | None:

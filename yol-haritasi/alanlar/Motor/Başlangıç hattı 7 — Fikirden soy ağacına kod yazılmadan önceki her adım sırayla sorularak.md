@@ -49,7 +49,7 @@ efor: opus-high
   - efor:: opus-high
   - kanit:: test 3/3 tests/test_guvenlik_sozlesme.py (kural kos.SOZLESME + reference/kos.md + SKILL.md üçünde aynı; komut kalıbı CLI ile ayrışır ve orta + kritik kaydı açar, kritik maddeyi [!] yapar) · ilgili 184/184 (test_kos, test_ara, sorun_guvenlik, guvenlik_liste dahil) · tam takım 1375 testte 4 kırmızı önceden var (test_ad_yok, test_dosya_adinda_yok, webview test_durum_* ikisi; 37b kanıtındakiyle aynı) · ruff + mypy temiz · korunan .claude/agents/yh-isci.md için MOT-BAS-52 açıldı · dosya: motor/yolharitasi/kos.py, skills/yh/reference/kos.md, skills/yh/SKILL.md, docs/TASARIM.md §7
   - bulunan:: 0/1
-- [ ] **38** Kurulumda tarama [id:: mot-bas-38] ^mot-bas-38
+- [x] **38** Kurulumda tarama [id:: mot-bas-38] ^mot-bas-38
   - kaynak:: [[F-0030 Güvenlik baştan sona kurulumda tara, yolda kaydet]]
   - sade:: Kurulumda proje güvenlik açısından taranır.
   - efor:: sonnet-medium
@@ -63,10 +63,11 @@ efor: opus-high
     - sade:: Hazır tarama araçları kuruluysa kullanılır; kurmak kişiye sorulur.
     - efor:: opus-high
     - kanit:: test 13/13 (tests/test_guvenlik_dis.py 6 + test_guvenlik_tara.py 7); dosya: motor/yolharitasi/guvenlik.py dis_tara; ruff + mypy temiz; tam takımda 4 hata ilgisiz (bekci/kasa_temiz K-0124 dosya adı, harita_webview gezintiYeni)
-  - [ ] **38c** Yarım proje zincirine tarama adımı [id:: mot-bas-38c] [dependsOn:: mot-bas-46] ^mot-bas-38c
+  - [x] **38c** Yarım proje zincirine tarama adımı [id:: mot-bas-38c] [dependsOn:: mot-bas-46] ^mot-bas-38c
     - kaynak:: [[F-0030 Güvenlik baştan sona kurulumda tara, yolda kaydet]]
     - sade:: Yarım projede de güvenlik taraması sıradaki adım olur.
     - efor:: opus-high
+    - kanit:: test 7/7 tests/test_guvenlik_yarim.py (sırada araç denetiminden sonra boşluktan önce, adım maddesi açılır, temiz projede zincir kaydı + açık adım maddesine, yeniden taramada imza aynı / sonrası bayatlamaz, kritik açıkta kayıt yok + madde [!] + çözüm bitince sürer, --hepsi bu adımda durur, --tur --kuru reddi) · tam takımda 1395 testten 1391 geçti, 4 kırmızı benimle ilgisiz: test_ad_yok + test_dosya_adinda_yok önceden var (K-0124), test_harita_webview 2 test window.gezintiYeni motor'da tanımsız (başka iş) · ruff + mypy temiz · dosya: motor/yolharitasi/guvenlik.py · dosya: tests/test_guvenlik_yarim.py
 - [ ] **39** Sonda genel denetim [id:: mot-bas-39] ^mot-bas-39
   - kaynak:: [[F-0030 Güvenlik baştan sona kurulumda tara, yolda kaydet]]
   - sade:: Proje sonunda bütün açıklar genel denetimle doğrulanır.
