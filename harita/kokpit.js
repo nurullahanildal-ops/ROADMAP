@@ -13,7 +13,7 @@ var SIMGE = {
   kaldik: '<circle cx="8" cy="8" r="6.5"/><path d="M5 8.2l2 2 4-4.4"/>',
   sirada: '<path d="M2.5 4h1M2.5 8h1M2.5 12h1M6 4h8M6 8h8M6 12h8"/>',
   beklenen: '<circle cx="8" cy="8" r="6.5"/><path d="M6.2 6.2a1.9 1.9 0 1 1 2.7 1.7c-.6.3-.9.7-.9 1.3M8 11.6v.1"/>',
-  sorunlar: '<circle cx="8" cy="8" r="6.5"/><path d="M5 8.2l2 2 4-4.4"/>',
+  sorunlar: '<path d="M8 2L1.8 13h12.4z"/><path d="M8 6.5v3M8 11.4v.1"/>',
   kosusonu: '<path d="M3 2v12M3 3h9l-2 3 2 3H3"/>',
   toplama: '<path d="M2 4.5h12M2 8h12M2 11.5h7"/><path d="M11 10l1.5 1.5L15 9"/>',
   hatalar: '<path d="M8 2L1.8 13h12.4z"/><path d="M8 6.5v3M8 11.4v.1"/>',
@@ -78,9 +78,8 @@ function kaldik(p, v) {
   var c = p.commitlenmemis;
   if (c && c.sayi) g += '<p class="sade">Commit\'lenmemiş: ' + esc(c.sayi) + " dosya" +
     (c.sahipsiz && c.sahipsiz.length ? ", sahipsiz " + esc(c.sahipsiz.length) : "") + "</p>";
-  var u = p.surucu;
-  if (u && u.canli) g += '<p class="sade">Gece sürücüsü çalışıyor' + (u.madde ? ": " + esc(u.madde) : "") +
-    (u.bekleyen ? ", sırada " + esc(u.bekleyen) + " yazı" : "") + "</p>";
+  var u = p.surucu; // koşunun çalıştığı "Canlı koşu" panelinde; burada yalnız kuyruk sorunu
+  if (u && u.canli && u.bekleyen) g += '<p class="sade">Koşu bitince yazılacak ' + esc(u.bekleyen) + " not var</p>";
   if (u && u.hatali) g += '<p class="sade">Uygulanamayan yazı: ' + esc(u.hatali) + " (sorun açıldı)</p>";
   var sd = (d && d.surdur) || (s && s.kod) || (k && k.siradaki) || "";
   if (k || s || d) g += "<p>" + eylem("surdur", "/yh" + (sd ? " " + sd : ""), "Sürdür") + "</p>";
@@ -94,6 +93,18 @@ function kaldik(p, v) {
 function sirada(p) {
   var l = (p.siradaki || []).slice(0, 5).map(kod);
   return kutu("sirada", "Sırada" + (l.length ? " (" + l.length + ")" : ""), l.length ? liste(l) : "<p>Sırada iş yok.</p>");
+}
+
+// Kutunun içi (başlıksız): birleşik panellerde iki kutu tek panelde alt başlıkla durur.
+function govde(html) {
+  return String(html).replace(/^<section[^>]*><h3>[\s\S]*?<\/h3>/, "").replace(/<\/section>$/, "");
+}
+
+// Nerede kaldık + Sırada (aynı soru: "şimdi ne var, sonra ne var") tek panel.
+function durumPanel(p, v) {
+  var l = (p.siradaki || []).slice(0, 5).map(kod);
+  return kutu("kaldik", "Nerede kaldık, sırada ne var", govde(kaldik(p, v)) +
+    "<h4>Sırada" + (l.length ? " (" + l.length + ")" : "") + "</h4>" + (l.length ? liste(l) : '<p class="sade">Sırada iş yok.</p>'));
 }
 
 // Panelden cevap (MOT-HRT-3e): düğmeler data-tur (kapi | soru), data-kod, data-yanit taşır; söz kutusu .soz.
@@ -227,6 +238,20 @@ function duraklatBantHtml(kod, kip, v) {
     '<div class="cb-bilgi sade">İlerleme ara kayda yazıldı; başka iş yapılmıyor. Devam edince kaldığı yerden sürer.</div>' + gec + "</section>";
 }
 
+// Bekleme bildirimi: ajanın son aracı başladı, sonucu gelmedi (test, lint, uzun komut). Bu sürede yeni adım yazılmaz;
+// kişi koşunun durduğunu sanmasın diye ne beklendiği ve geçen süre canlı görünür (.bsure saniyede bir yenilenir).
+var BEKLEME_ESIK = 8; // sn: bundan kısa araç bildirim çıkarmaz
+var TEST_DESEN = /test|unittest|pytest|ruff|mypy|tsc|lint|eslint|denetim|doğrula|dogrula/i;
+function beklemeHtml(c, simdi) {
+  var bas = Number(c && c.aracZaman) || 0;
+  if (!bas || !simdi || Number(c.aracBitti) >= bas || simdi - bas < BEKLEME_ESIK) return "";
+  var ne = String(c.aracAyrinti || ""), test = TEST_DESEN.test(c.arac + " " + ne);
+  var ad = test ? "Test çalışıyor" : (c.arac === "Bash" || c.arac === "PowerShell") ? "Komut çalışıyor" : esc(c.arac) + " sürüyor";
+  return '<div class="bekleme' + (test ? " test" : "") + '" role="status"><span class="bkum" aria-hidden="true">⏳</span><b>' + ad + ":</b> " +
+    '<span class="bsure" data-bas="' + bas + '">' + sure(simdi - bas) + "</span>" + (ne ? ' <span class="sade bne" title="' + esc(ne) + '">· ' + esc(ne.length > 70 ? ne.slice(0, 69) + "…" : ne) + "</span>" : "") +
+    '<div class="sade">Bitmesi bekleniyor; bu sırada yeni adım görünmez, koşu durmadı.</div></div>';
+}
+
 function canliBantHtml(c, su, simdi, v) {
   su = su || {};
   c = c || { canli: !!su.canli, kod: su.madde || "", adim: su.adim || 0, son: su.son || "", kip: su.kip || "", adimlar: [] };
@@ -241,10 +266,11 @@ function canliBantHtml(c, su, simdi, v) {
     var ad = (c.adimlar || []).slice(-6).reverse().map(function (a, i) {
       return '<li class="' + (i ? "" : "yeni") + '"><span class="saat">' + esc(a.saat) + "</span> <b>" + esc(a.arac) + "</b>" + (a.ayrinti ? " " + esc(a.ayrinti) : "") + "</li>";
     }).join("");
-    var dkl = c.kod ? '<button type="button" class="duraklat" data-kod="' + esc(c.kod) + '" title="Maddeyi hemen ara kayıtla bırakır; Devam et ile sürer">Duraklat</button>' : "";
+    var dkl = c.kod && !c.kapandi ? '<button type="button" class="duraklat" data-kod="' + esc(c.kod) + '" title="Maddeyi hemen ara kayıtla bırakır; Devam et ile sürer">Duraklat</button>' : "";
+    var ne = c.kapandi ? ' <span class="sade">· iş kapandı, ajan son denetimi yapıyor</span>' : "";
     return '<section class="canlibant calisiyor" aria-live="polite"><div class="cb-ust"><span class="nabiz" aria-hidden="true"></span><b>' + kip + " çalışıyor:</b> " +
-      ac("madde", c.kod, '<b class="kod">' + esc(c.kod) + "</b>") + " " + esc(c.baslik || "") + YENILE + " " + dkl + " " + dur + '</div><div class="cb-bilgi sade">' + bilgi + "</div>" +
-      (ad ? '<ol class="cb-adim">' + ad + "</ol>" : '<p class="sade">Adım bekleniyor…</p>') + "</section>";
+      ac("madde", c.kod, '<b class="kod">' + esc(c.kod) + "</b>") + " " + esc(c.baslik || "") + ne + YENILE + " " + dkl + " " + dur + '</div><div class="cb-bilgi sade">' + bilgi + "</div>" +
+      beklemeHtml(c, simdi) + (ad ? '<ol class="cb-adim">' + ad + "</ol>" : '<p class="sade">Adım bekleniyor…</p>') + "</section>";
   }
   var sc = su.son_cikis || null, neden = sc ? String(sc.neden || "").replace(/^DUR\s+/, "") : "";
   var saat = sc && sc.zaman ? String(sc.zaman).slice(11, 16) : "";
@@ -260,16 +286,40 @@ function ozetSeridi(o) {
   var yz = function (x) { return x == null ? "-" : "%" + x; };
   var sa = function (x) { return x == null ? "-" : (x < 48 ? x + " sa" : (x / 24).toFixed(1) + " gün"); };
   var dag = function (d) { var a = Object.keys(d || {}).map(function (k) { return esc(k) + " " + d[k]; }); return a.length ? a.join(", ") : "-"; };
-  return '<div class="sade ozet-serit">' + o.toplam + " sorun · " + o.acik + " açık · " + o.kapanan + " kapalı" +
-    " · tür: " + dag(o.tur) + " · sınıf: " + dag(o.sinif) +
-    " · ort. kapanma " + sa(o.kapanma_saat) + " · en uzun açık " + sa(o.en_uzun_acik_saat) +
+  // Görünen satır sade; ölçüm ayrıntısı (tür, sınıf, yanlış alarm, dersli kapanış) açılır kutuda.
+  return '<details class="sade ozet-serit"><summary>Şimdiye dek ' + o.toplam + " sorun: " + o.acik + " açık, " + o.kapanan + " kapandı" +
+    " · bir sorun ortalama " + sa(o.kapanma_saat) + " içinde kapanıyor</summary>" +
+    "tür: " + dag(o.tur) + " · sınıf: " + dag(o.sinif) + " · en uzun açık " + sa(o.en_uzun_acik_saat) +
     " · yanlış alarm " + o.yanlis_alarm + " (" + yz(o.yanlis_alarm_yuzde) + ")" +
-    " · dersli kapanış " + o.dersli + " (" + yz(o.dersli_yuzde) + ")</div>";
+    " · dersli kapanış " + o.dersli + " (" + yz(o.dersli_yuzde) + ")</details>";
+}
+
+// Sorun türü düz dille: kişi kimin ne yapacağını anlasın.
+var SORUN_TURU = { dis: "Dış engel: senin yapman gereken", engel: "Engel: iş bekletiliyor", hata: "Hata", guvenlik: "Güvenlik" };
+
+// Sorun başlığı sade: kimlik ve "yh kos teşhis (dış):" gibi motor ekleri düşer, ilk cümle kalır.
+function sorunBaslik(b) {
+  var s = String(b || "").replace(/^S-\d+\s*/, "").replace(/^yh kos( teşhis)?\s*(\([^)]*\))?\s*:?\s*/i, "").trim();
+  var nokta = s.search(/[.;](\s|$)/);
+  if (nokta > 20) s = s.slice(0, nokta);
+  s = s.charAt(0).toUpperCase() + s.slice(1);
+  return s.length > 90 ? s.slice(0, 89) + "…" : s;
+}
+
+function sorunSatiri(v, x) {
+  var tur = SORUN_TURU[x.tur] || x.tur || "", m = x.madde || {}, c = x.cozum;
+  var g = '<div class="sorun-ust">' + ac("sorun", x.id, "<b>" + esc(x.id) + "</b>") + " " + esc(sorunBaslik(x.baslik)) + "</div>";
+  var alt = [];
+  if (tur) alt.push('<span class="stur s-' + esc(x.tur) + '">' + esc(tur) + "</span>");
+  if (m.kod) alt.push("bekleyen iş: " + ac("madde", m.kod, esc(m.kod)) + (m.baslik ? " " + esc(String(m.baslik).slice(0, 50)) : ""));
+  if (c && c.kod && c.durum === "x") alt.push('<span class="cozuldu">çözüm işi ' + esc(c.kod) + " bitti, kapanış bekliyor</span>");
+  else if (c && c.kod) alt.push("çözüm işi: " + ac("madde", c.kod, esc(c.kod)));
+  return g + (alt.length ? '<div class="sade sorun-alt">' + alt.join(" · ") + "</div>" : "") + istekSatiri(v, "sorun", x.id);
 }
 
 function sorunlar(v) {
   var s = v.sorunlar || {}, acik = s.acik || [];
-  var o = acik.map(function (x) { return ac("sorun", x.id, "<b>" + esc(x.id) + "</b>") + " " + esc(String(x.baslik || "").length > 70 ? String(x.baslik).slice(0, 69) + "…" : x.baslik) + istekSatiri(v, "sorun", x.id); });
+  var o = acik.map(function (x) { return sorunSatiri(v, x); });
   var g = ozetSeridi(s.ozet) + (o.length ? liste(o) : "<p>Açık sorun yok.</p>");
   if ((s.engellenen || []).length) g += "<p>Engellenen: " + s.engellenen.map(esc).join(", ") + "</p>";
   return kutu("sorunlar", "Sorunlar (" + acik.length + ")", g);
@@ -299,22 +349,42 @@ function hatalar(v) {
   var s = v.sorunlar || {}, o = [], hepsi = [];
   var rl = s.reddedilen || [], dl = s.dersler || [];
   var ret = s.reddedilen_sayi || rl.length, ders = s.ders_sayi || dl.length;
-  rl.forEach(function (r) {
-    hepsi.push("Ret " + kod(r.madde) + ' <span class="sade">' + esc(String(r.neden || "").slice(0, 60)) + "</span>" + istekSatiri(v, "hata", r.madde && r.madde.kod));
+  // Düz dil: "ret" = iş bitti denmiş ama kanıt yetmemiş, geri çevrilmiş; "ders" = bir hatadan çıkan, tekrar etmemek
+  // için yazılan not (ne oldu, neden, ne yapıldı).
+  rl.slice(0, 3).forEach(function (r) {
+    var m = r.madde || {}, neden = String(r.neden || "").replace(/^kanıt( yetersiz)?:?\s*/i, "");
+    hepsi.push('<div class="hata-ust">Geri çevrilen iş: ' + ac("madde", m.kod, '<b class="kod">' + esc(m.kod) + "</b>") + " " + esc(String(m.baslik || "").slice(0, 60)) + "</div>" +
+      (neden ? '<div class="sade">Neden: kanıt yetmedi, ' + esc(neden.slice(0, 90)) + "</div>" : "") + istekSatiri(v, "hata", m.kod));
   });
-  dl.forEach(function (d) {
-    hepsi.push(ac("ders", d.baslik, "Ders: " + esc(String(d.baslik).slice(0, 60))) + (d.cozum ? ' <span class="sade">→ ' + esc(String(d.cozum).slice(0, 60)) + "</span>" : ""));
+  dl.slice(0, 3).forEach(function (d) {
+    var b = String(d.baslik || "").replace(/^Tekrar eden sorun:\s*/i, "Tekrarlayan sorun: ");
+    hepsi.push('<div class="hata-ust">Ders: ' + ac("ders", d.baslik, esc(b.length > 80 ? b.slice(0, 79) + "…" : b)) + "</div>" +
+      (d.sebep ? '<div class="sade">Neden oldu: ' + esc(String(d.sebep).slice(0, 90)) + "</div>" : "") +
+      (d.cozum ? '<div class="sade">Ne yapıldı: ' + esc(String(d.cozum).slice(0, 90)) + "</div>" : ""));
   });
-  if (hepsi.length) o.push("<b>ret " + ret + " · ders " + ders + "</b>");
-  hepsi.slice(0, 3).forEach(function (x) { o.push(x); });
+  if (hepsi.length) o.push('<span class="sade">Kanıtı yetmeyip geri çevrilen iş: <b>' + ret + "</b> · hatadan çıkan ders: <b>" + ders + "</b> · en yeniler:</span>");
+  hepsi.forEach(function (x) { o.push(x); });
   var bas = "Yolda çıkan hatalar (ret " + ret + ", ders " + ders + ")";
   return kutu("hatalar", bas, o.length ? liste(o) : "<p>Yolda çıkan hata yok.</p>");
+}
+
+// Sorunlar + Yolda çıkan hatalar (ikisi de "ne ters gitti") tek panel: önce açık sorunlar, altta geri çevrilen işler ve dersler.
+function sorunPanel(v) {
+  var s = v.sorunlar || {}, acik = (s.acik || []).length;
+  return kutu("sorunlar", "Sorunlar ve dersler (" + acik + " açık)", govde(sorunlar(v)) +
+    "<h4>Yolda çıkan hatalar ve dersler</h4>" + govde(hatalar(v)));
 }
 
 // Koşu sonu (MOT-KOS-49a): commit'lenmemiş değişiklik, açık sorun, ret ve bekleyen soru; satır tıkı işin notunu açar.
 function kosuSonu(p) {
   var k = p.kosu_sonu || { sayi: 0, satirlar: [] };
-  var o = (k.satirlar || []).map(function (s) {
+  // Açık sorun ve bekleyen soru kendi panellerinde (Sorunlar ve dersler, Senden beklenen): burada tekrar yazılmaz.
+  var digerde = 0, sat = (k.satirlar || []).filter(function (s) {
+    var d = s.tur === "acik_sorun" || s.tur === "bekleyen_soru";
+    if (d) digerde++;
+    return !d;
+  });
+  var o = sat.map(function (s) {
     var m = s.kod ? ac("madde", s.kod, esc(s.metin)) : esc(s.metin);
     return m + ' <span class="sade">' + esc(s.ne_yapmali) + "</span>";
   });
@@ -322,7 +392,8 @@ function kosuSonu(p) {
     return '<div class="kdugme"><button type="button" class="kosdugme" data-islem="' + esc(d.ad) + '"' + (d.acik ? "" : " disabled") + ">" + esc(d.etiket) + "</button>" +
       (d.acik ? "" : ' <span class="sade kneden">' + esc(d.neden) + "</span>") + "</div>";
   }).join("");
-  return kutu("kosusonu", "Koşu sonu (" + (k.sayi || 0) + ")", (dg ? '<div class="kdugmeler">' + dg + "</div>" : "") + (o.length ? liste(o) : "<p>Koşu sonunda kalan iş yok.</p>"));
+  var not = digerde ? '<p class="sade">Açık sorunlar ve cevap bekleyen sorular kendi panellerinde (' + digerde + ").</p>" : "";
+  return kutu("kosusonu", "Koşu sonu (" + o.length + ")", (dg ? '<div class="kdugmeler">' + dg + "</div>" : "") + (o.length ? liste(o) : "<p>Koşu sonunda kalan iş yok.</p>") + not);
 }
 
 function bitis(p) {
@@ -567,7 +638,13 @@ function altSerit(v) {
   }
   var geceLim = '<section class="kutu"><h3>' + simge("gece") + 'Gece raporu ve limitler</h3><ul>' + gece + '</ul><h4>Limitler</h4><ul class="limitler">' +
     (lim || '<li class="sade">Yok.</li>') + "</ul>" + (kurU ? "<h4>Kurulum</h4><ul>" + kurU + "</ul>" : "") + "</section>";
-  return [["hatalar", kartSar(hatalar(v))], ["gun", b("7 günlük özet", gun, "yedi", ozet, "gun")], ["kararlar", b("Kararlar", kar, "", "", "karar")], ["gece", geceLim]];
+  return [["gun", b("7 günlük özet", gun, "yedi", ozet, "gun")], ["kararlar", b("Kararlar", kar, "", "", "karar")], ["gece", geceLim]];
+}
+
+// Bitiş + 7 günlük özet (ikisi de "ne kadar ilerledik") tek panel: halka ve kilometre taşları, altta son 7 gün.
+function ilerlemePanel(p, v) {
+  var gun = (altSerit(v)[0] || [])[1] || "";
+  return kutu("bitis", "İlerleme", govde(bitis(p)) + "<h4>Son 7 gün</h4>" + govde(gun));
 }
 
 // Kart: başlık sabit, gövde kendi içinde kayar, "Detaylar" altta sabit (içerik kart dışına sızmaz).
@@ -577,11 +654,27 @@ function kartSar(k) {
 
 // Paneller (MOT-HRT-29b): her bölüm bir panel. Başlıktan basılı tutup sürüklenir (yer değişir), sağ alt köşeden
 // boyutlanır, × ile gizlenir; "Paneller" menüsünden geri açılır. Varsayılan genişlik satırın yüzdesi.
-var PANELLER = [["canli", "Canlı koşu", 100], ["beklenen", "Senden beklenen", 25], ["kaldik", "Nerede kaldık", 15],
-  ["sirada", "Sırada", 15], ["sorunlar", "Sorunlar", 15], ["toplama", "Toplama", 25], ["kosusonu", "Koşu sonu", 15], ["bitis", "Bitiş", 15], ["yol", "Yol haritası", 75],
-  ["ayrinti", "Ayrıntı", 25], ["hatalar", "Yolda çıkan hatalar", 25], ["gun", "7 günlük özet", 25], ["kararlar", "Kararlar", 25],
-  ["gece", "Gece raporu ve limitler", 25]];
-var PANEL_ARA = 10; // panel arası boşluk (px); CSS .pano gap ile aynı
+// Dördüncü öğe: başlığın altındaki tek satırlık açıklama (panel ne ile ilgili).
+// Birleşenler: Nerede kaldık + Sırada = "durum"; Sorunlar + Yolda çıkan hatalar = "sorunlar"; Bitiş + 7 günlük özet = "ilerleme".
+var PANELLER = [
+  ["canli", "Canlı koşu", 100, "Şu an çalışan ajan: hangi işte, kaç adımda, test bekliyorsa ne kadar sürdüğü."],
+  ["beklenen", "Senden beklenen", 30, "Cevabını ya da onayını bekleyen sorular; cevaplayınca iş sürer."],
+  ["durum", "Nerede kaldık, sırada ne var", 35, "Son biten iş, şimdi yapılan ve sıradaki beş iş."],
+  ["sorunlar", "Sorunlar ve dersler", 35, "İşi durduran açık sorunlar; altta geri çevrilen işler ve hatalardan çıkan dersler."],
+  ["toplama", "Toplama", 30, "Projede dağınık bulunan işler: her biri için öneri, onayla ya da reddet."],
+  ["kosusonu", "Koşu sonu", 30, "Koşu bitince elde kalan: commit'lenmemiş dosyalar, yolda çıkan işler, commit / push düğmeleri."],
+  ["ilerleme", "İlerleme", 30, "Bitişe ne kadar kaldı, kilometre taşları ve son yedi günün biten / açılan iş sayıları."],
+  ["yol", "Yol haritası", 70, "Bütün işler dal dal; bir işe tıklayınca ayrıntısı yandaki panelde açılır."],
+  ["ayrinti", "Ayrıntı", 30, "Yol haritasında seçilen işin açıklaması, durumu ve bağlı kararları."],
+  ["kararlar", "Kararlar", 50, "Sorulara verilen cevaplar; her biri bir karar notu olarak saklanır."],
+  ["gece", "Gece raporu ve limitler", 50, "Son gece koşusunun özeti ve hesapların kullanım limitleri."]];
+
+function panelAciklama(id) {
+  var a = "";
+  PANELLER.forEach(function (x) { if (x[0] === id) a = x[3] || ""; });
+  return a;
+}
+var PANEL_ARA = 12; // panel arası boşluk (px); CSS .pano gap (12px) ile aynı olmalı, yoksa dolu satır taşar
 
 // Yüzde genişlik boşluk payıyla: bir satırdaki yüzdeler toplamı 100 ise satır tam dolar.
 function panelGenislik(p) { var y = Number(p) || 100; return "calc(" + y + "% - " + PANEL_ARA + "px + " + (PANEL_ARA * y / 100).toFixed(2) + "px)"; }
@@ -591,7 +684,8 @@ function panelYap(id, html) {
   PANELLER.forEach(function (x) { if (x[0] === id) gen = x[2]; });
   return html.replace(/^<section class="kutu([^"]*)"/, '<section class="kutu panel p-' + id + '$1" data-panel="' + id + '" style="width:' + panelGenislik(gen) + '"')
     .replace(/<h3>/, '<h3 class="ph" draggable="true" title="Basılı tut, sürükle: yerini değiştir">')
-    .replace(/<\/h3>/, '<button type="button" class="pgizle" data-panel="' + id + '" title="Paneli gizle" aria-label="Paneli gizle">×</button></h3>');
+    .replace(/<\/h3>/, '<button type="button" class="pgizle" data-panel="' + id + '" title="Paneli gizle" aria-label="Paneli gizle">×</button></h3>' +
+      (panelAciklama(id) ? '<p class="paciklama">' + esc(panelAciklama(id)) + "</p>" : ""));
 }
 
 function panelMenuHtml() {
@@ -629,12 +723,12 @@ function yerlesimHtml(veri, z, canli) {
   var simdi = Date.now() / 1000;
   var paneller = [
     ["canli", '<section class="kutu"><h3>Canlı koşu</h3><div id="canlibant">' + canliBantHtml(canli, p.surucu, simdi, v) + "</div></section>"],
-    ["beklenen", kartSar(beklenen(p, v))], ["kaldik", kartSar(kaldik(p, v))], ["sirada", kartSar(sirada(p))],
-    ["sorunlar", kartSar(sorunlar(v))]].concat(v.toplama ? [["toplama", kartSar(toplamaPanel(v))]] : []).concat([
-    ["kosusonu", kartSar(kosuSonu(p))], ["bitis", kartSar(bitis(p))],
+    ["beklenen", kartSar(beklenen(p, v))], ["durum", kartSar(durumPanel(p, v))],
+    ["sorunlar", kartSar(sorunPanel(v))]].concat(v.toplama ? [["toplama", kartSar(toplamaPanel(v))]] : []).concat([
+    ["kosusonu", kartSar(kosuSonu(p))], ["ilerleme", kartSar(ilerlemePanel(p, v))],
     ["yol", '<section class="kutu"><h3>Yol haritası</h3><div class="kgovde metro-kolon" id="yol"></div></section>'],
     ["ayrinti", '<section class="kutu"><h3>Ayrıntı</h3><div class="kgovde ayrinti" id="ayrinti"><p class="sade">Bir maddeye tıkla: ayrıntısı burada açılır.</p></div></section>']
-  ]).concat(altSerit(v));
+  ]).concat(altSerit(v).slice(1)); // altSerit[0] = 7 günlük özet, İlerleme panelinde
   var sk = SEKME === "komutlar";
   var sekmeler = '<nav class="sekmeler" role="tablist">' + [["pano", "Pano"], ["komutlar", "Komutlar"]].map(function (x) {
     return '<button type="button" role="tab" class="sekme" data-sekme="' + x[0] + '" aria-selected="' + (SEKME === x[0]) + '">' + x[1] + "</button>";
@@ -694,7 +788,7 @@ function suzgecHtml(veri, z) {
 
 // Buradasın kodu tek kaynaktan (MOT-HRT-30a): koşu canlıysa canlı madde, değilse panodaki şimdi. canliD: eklentinin canliDurum'u.
 function buradaKod(v, canliD) {
-  if (canliD && canliD.canli && canliD.kod) return canliD.kod;
+  if (canliD && canliD.canli && canliD.kod && !canliD.kapandi) return canliD.kod;
   return (((v || {}).pano || {}).simdi || {}).kod;
 }
 
@@ -1059,10 +1153,11 @@ if (typeof document !== "undefined" && document.addEventListener) {
   });
 }
 
-if (typeof module !== "undefined") module.exports = { gezintiYeni: gezintiYeni, gezintiBagla: gezintiBagla, gezintiGeri: gezintiGeri, gezintiIleri: gezintiIleri, gezintiSonuc: gezintiSonuc, komutlarHtml: komutlarHtml, sekmeYap: sekmeYap, yerlesimHtml: yerlesimHtml, buradaKod: buradaKod, PANELLER: PANELLER, panelGenislik: panelGenislik, metroAgacHtml: metroAgacHtml, maddeAciklamaHtml: maddeAciklamaHtml, canliBantHtml: canliBantHtml, soruTemiz: soruTemiz, cevaplananHtml: cevaplananHtml, beyinVarYap: beyinVarYap, ustSerit: ustSerit, mdCiz: mdCiz, bagSlug: bagSlug, bolumeKay: bolumeKay, araSonucHtml: araSonucHtml, okuyucuHtml: okuyucuHtml, geriHtml: geriHtml, yerlesimHtml: yerlesimHtml, sonBakisHtml: sonBakisHtml, suzgecHtml: suzgecHtml, kokpitHtml: kokpitHtml, yolHtml: yolHtml, metroHtml: metroHtml, metroHatHtml: metroHatHtml, hatCekmeceHtml: hatCekmeceHtml, metroCekmeceHtml: metroCekmeceHtml, cekmeceHtml: cekmeceHtml, toplamaPanel: toplamaPanel, esc: esc };
+if (typeof module !== "undefined") module.exports = { gezintiYeni: gezintiYeni, gezintiBagla: gezintiBagla, gezintiGeri: gezintiGeri, gezintiIleri: gezintiIleri, gezintiSonuc: gezintiSonuc, komutlarHtml: komutlarHtml, sekmeYap: sekmeYap, yerlesimHtml: yerlesimHtml, buradaKod: buradaKod, PANELLER: PANELLER, panelGenislik: panelGenislik, metroAgacHtml: metroAgacHtml, maddeAciklamaHtml: maddeAciklamaHtml, canliBantHtml: canliBantHtml, beklemeHtml: beklemeHtml, sorunBaslik: sorunBaslik, soruTemiz: soruTemiz, cevaplananHtml: cevaplananHtml, beyinVarYap: beyinVarYap, ustSerit: ustSerit, mdCiz: mdCiz, bagSlug: bagSlug, bolumeKay: bolumeKay, araSonucHtml: araSonucHtml, okuyucuHtml: okuyucuHtml, geriHtml: geriHtml, yerlesimHtml: yerlesimHtml, sonBakisHtml: sonBakisHtml, suzgecHtml: suzgecHtml, kokpitHtml: kokpitHtml, yolHtml: yolHtml, metroHtml: metroHtml, metroHatHtml: metroHatHtml, hatCekmeceHtml: hatCekmeceHtml, metroCekmeceHtml: metroCekmeceHtml, cekmeceHtml: cekmeceHtml, toplamaPanel: toplamaPanel, esc: esc };
 if (typeof window !== "undefined") {
   window.araSonucHtml = araSonucHtml;
   window.canliBantHtml = canliBantHtml;
+  window.sureYaz = sure;
   window.metroAgacHtml = metroAgacHtml;
   window.maddeAciklamaHtml = maddeAciklamaHtml;
   window.buradaKod = buradaKod;

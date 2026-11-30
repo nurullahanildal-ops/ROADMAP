@@ -47,3 +47,4 @@
 - [[Toplama yh'nin kendi dosyalarını kişinin commit'siz işi sana]] — onay turundan sonra her yh komutu '.yolharitasi.toml bulunamadı'; ayar dosyası y
 - [[mypy uvx ile Uygulama Denetimi'ne takılır]] — uvx mypy motor: 'Failed to spawn: mypy · Uygulama Denetimi ilkesi bu dosyayı eng
 - [[Tekrar eden sorun dokunulacak dosyada başka oturumun commit']] — 3 kez: dokunulacak dosyada başka oturumun commit'siz değişikliği var (ilk 2026-1
+- [[Durdur basılınca koşu yine sonraki maddeye geçti]] — Kişi Durdur'a bastı, dur isteği yazıldı; madde motor kodunu değiştirince sürücü 

@@ -84,17 +84,18 @@ class MetroAgacTesti(unittest.TestCase):
 class PanelTesti(unittest.TestCase):
     def test_her_bolum_gizlenir_ve_surukenir(self) -> None:
         h = js("yerlesimHtml", VERI, {}, None)
-        for id_ in ("canli", "beklenen", "kaldik", "sirada", "sorunlar", "bitis", "yol", "ayrinti", "hatalar", "gun", "kararlar", "gece"):
+        for id_ in ("canli", "beklenen", "durum", "sorunlar", "kosusonu", "ilerleme", "yol", "ayrinti", "kararlar", "gece"):
             with self.subTest(id_):
                 self.assertIn(f'data-panel="{id_}" style="width:calc(', h)
                 self.assertIn(f'class="pgizle" data-panel="{id_}"', h)
                 self.assertIn(f'class="panelgoster" data-panel="{id_}" checked', h)
-        self.assertEqual(h.count('<h3 class="ph" draggable="true"'), 13)
+        self.assertEqual(h.count('<h3 class="ph" draggable="true"'), 10)
+        self.assertEqual(h.count('class="paciklama"'), 10, "her panelin başlık altı açıklaması var")
         self.assertIn("Düzeni sıfırla", h)
 
     def test_genislik_satiri_doldurur(self) -> None:
-        self.assertEqual(js("panelGenislik", 25), "calc(25% - 10px + 2.50px)")
-        self.assertEqual(js("panelGenislik", 100), "calc(100% - 10px + 10.00px)")
+        self.assertEqual(js("panelGenislik", 25), "calc(25% - 12px + 3.00px)")
+        self.assertEqual(js("panelGenislik", 100), "calc(100% - 12px + 12.00px)")
 
     def test_eklenti_duzeni_calisma_alaninda_saklar(self) -> None:
         betik = r"""
@@ -157,21 +158,26 @@ class TarayiciTesti(unittest.TestCase):
                     self.assertEqual(s.get_attribute("#ayrinti .maciklama", "data-kod"), "A-1a")
                     s.click("#ayrinti .m-kapat")
                     self.assertEqual(s.locator("#ayrinti .maciklama").count(), 0)
-                    s.click('.pgizle[data-panel="sirada"]')
-                    self.assertTrue(s.evaluate("document.querySelector('.panel[data-panel=sirada]').hidden"))
+                    satir = ("() => {const p=document.getElementById('pano'), r=document.querySelector('.p-sorunlar').getBoundingClientRect();"
+                             "const a=[...p.children].filter(x=>!x.hidden&&x.offsetParent&&Math.abs(x.getBoundingClientRect().top-r.top)<2);"
+                             "return Math.round(Math.max(...a.map(x=>x.getBoundingClientRect().right))-Math.min(...a.map(x=>x.getBoundingClientRect().left))-p.clientWidth)}")
+                    s.click('.pgizle[data-panel="durum"]')
+                    self.assertTrue(s.evaluate("document.querySelector('.panel[data-panel=durum]').hidden"))
+                    s.wait_for_timeout(400)
+                    self.assertLessEqual(abs(s.evaluate(satir)), 2, "gizlenen panelin yeri satırdakilere dağılır, satır tam dolar")
                     s.click(".panelmenu-ac")
-                    s.check('.panelgoster[data-panel="sirada"]')
-                    self.assertFalse(s.evaluate("document.querySelector('.panel[data-panel=sirada]').hidden"))
+                    s.check('.panelgoster[data-panel="durum"]')
+                    self.assertFalse(s.evaluate("document.querySelector('.panel[data-panel=durum]').hidden"))
                     s.click(".panelmenu-ac")
-                    s.drag_and_drop(".p-bitis h3.ph", ".p-kaldik", target_position={"x": 10, "y": 40})  # beklenen boş: uyur
+                    s.drag_and_drop(".p-ilerleme h3.ph", ".p-durum", target_position={"x": 10, "y": 40})  # beklenen boş: uyur
                     sira = "[...document.getElementById('pano').children].map(x=>x.dataset.panel).slice(0,3).join(',')"
-                    self.assertEqual(s.evaluate(sira), "canli,beklenen,bitis")
-                    s.evaluate("() => {const x=document.querySelector('.p-kaldik');x.style.width='500px';x.style.height='350px';document.dispatchEvent(new MouseEvent('mouseup'))}")
+                    self.assertEqual(s.evaluate(sira), "canli,beklenen,ilerleme")
+                    s.evaluate("() => {const x=document.querySelector('.p-durum');x.style.width='500px';x.style.height='350px';document.dispatchEvent(new MouseEvent('mouseup'))}")
                     s.wait_for_timeout(50)
                     s.reload()
                     s.wait_for_selector(".pano")
-                    self.assertEqual(s.evaluate(sira), "canli,beklenen,bitis", "düzen yeniden yüklemede kalır")
-                    self.assertEqual(s.evaluate("document.querySelector('.p-kaldik').style.height"), "350px")
+                    self.assertEqual(s.evaluate(sira), "canli,beklenen,ilerleme", "düzen yeniden yüklemede kalır")
+                    self.assertEqual(s.evaluate("document.querySelector('.p-durum').style.height"), "350px")
                     self.assertEqual(s.evaluate("document.documentElement.scrollWidth-document.documentElement.clientWidth"), 0)
                     self.assertEqual(hata, [])
                 finally:

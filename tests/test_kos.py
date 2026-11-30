@@ -11,7 +11,7 @@ from pathlib import Path
 from unittest import mock
 
 from tests.ornek import KasaTesti
-from yolharitasi import islem, kos
+from yolharitasi import islem, kos, olay
 from yolharitasi.ayar import Ayar
 
 
@@ -244,6 +244,42 @@ class KosTesti(KasaTesti):
         self.assertEqual(len(cagrilar), 1)  # eski kodla ikinci tur sürülmedi
         self.assertEqual(len(baslatilan), 1)
         self.assertEqual(baslatilan[0][-2:], ["--azami", "4"])
+
+    def test_sur_kod_degisse_de_dur_istegi_varsa_yeniden_baslamaz(self) -> None:
+        """Kişi Durdur dedi, eldeki madde motor kodunu değiştirdi: yeni süreç dur işaretini silip sürmesin, koşu dursun."""
+        baslatilan: list[object] = []
+        izler = iter(["a", "b", "b"])
+
+        def sahte(ayar, istem, model, efor):  # type: ignore[no-untyped-def]
+            kimlik = self.bir if f"PAKET {self.kod(self.bir)}" in istem else self.iki
+            kos.dur_iste(ayar)  # madde sürerken kişi yazdı
+            islem.bitti(ayar, kimlik, "test 1/1")
+            return 0, "durum: bitti\nkanıt: test 1/1"
+
+        son = kos._sur(
+            self.ayar, calistir=sahte, azami=5, iz=lambda: next(izler), baslat=lambda k, g: baslatilan.append(k) or 1, kip="kos"
+        )
+        self.assertIn("dur isteği", son)
+        self.assertEqual(baslatilan, [])
+
+    def test_kod_degisip_yeniden_baslayan_surec_dur_istegini_silmez(self) -> None:
+        olay.yaz(self.ayar.durum_dizini, "kos_sur_bitti", neden="motor kodu değişti: sürücü yeni süreçte yeniden başlıyor")
+        kos.dur_iste(self.ayar)
+        cagri: list[str] = []
+        son = kos._sur(self.ayar, calistir=lambda *a: cagri.append("x") or (0, ""), azami=3, kip="kos")  # type: ignore[func-returns-value]
+        self.assertIn("dur isteği", son)
+        self.assertEqual(cagri, [])
+
+    def test_satir_sonuc_mu_ve_arac_bitti(self) -> None:
+        sonuc = '{"type":"user","message":{"content":[{"type":"tool_result","tool_use_id":"x","content":"ok"}]}}'
+        self.assertTrue(kos._satir_sonuc_mu(sonuc))
+        self.assertFalse(kos._satir_sonuc_mu('{"type":"assistant","message":{"content":[{"type":"tool_use","name":"Bash"}]}}'))
+        self.assertFalse(kos._satir_sonuc_mu("düz metin tool_result"))
+        kos.canli_surucu(self.ayar, 1, lambda: 100.0, "kos")
+        kos.canli_arac(self.ayar, "Bash", lambda: 110.0, "unittest")
+        kos.canli_arac_bitti(self.ayar, lambda: 150.0)
+        s = kos.canli_oku(self.ayar)["surucu"]
+        self.assertEqual((s["arac_zaman"], s["arac_bitti"]), (110.0, 150.0))
 
     def test_sur_kod_ayniysa_yeniden_baslamaz(self) -> None:
         baslatilan: list[object] = []

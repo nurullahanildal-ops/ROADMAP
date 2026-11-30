@@ -57,7 +57,7 @@ class TamBos(unittest.TestCase):
             h = js("yerlesimHtml", veri)
             for sinif in ('class="ust"', 'id="pano"', 'id="ayrinti"', 'id="yol"', 'id="canlibant"'):
                 self.assertIn(sinif, h)
-            self.assertEqual(h.count('<section class="kutu panel'), 13)  # MOT-HRT-29b: her bölüm bir panel
+            self.assertEqual(h.count('<section class="kutu panel'), 10)  # 13 bölüm, birleşenlerle 10 panel
             self.assertIn("Bir maddeye tıkla", h)
             self.assertIn("Gece raporu yok", h)
             self.assertIn("Koşu: Durdu", h)
@@ -66,8 +66,8 @@ class TamBos(unittest.TestCase):
             self.assertNotIn("[object", h)
 
     def test_bos_alt_serit_yok_yazar(self) -> None:
-        h = js("yerlesimHtml", {}).split('data-panel="hatalar" style')[1]
-        self.assertEqual(h.count("Yok."), 3)  # son 7 gün, son kararlar, limitler
+        h = js("yerlesimHtml", {}).split('data-panel="ilerleme" style')[1]
+        self.assertEqual(h.count("Yok."), 3)  # son 7 gün (İlerleme), son kararlar, limitler
         self.assertNotIn("7 günde", h)
 
     def test_bos_cekmeceler_ve_yol(self) -> None:

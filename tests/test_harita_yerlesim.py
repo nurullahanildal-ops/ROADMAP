@@ -88,11 +88,12 @@ class Yerlesim(unittest.TestCase):
         h = self.html()
         parcalar = (
             'class="ust"', 'id="sonbak"', 'id="pano"', 'data-panel="canli" style', 'data-panel="beklenen" style',
-            'id="yol"', 'id="ayrinti"', 'data-panel="hatalar" style', 'data-panel="gece" style')
+            'data-panel="sorunlar" style', 'data-panel="ilerleme" style', 'id="yol"', 'id="ayrinti"', 'data-panel="gece" style')
         sira = [h.index(x) for x in parcalar]
         self.assertEqual(sira, sorted(sira))
-        self.assertEqual(h.count("Detaylar →"), 7)
-        for ad in ("7 günlük özet", "Kararlar", "Gece raporu ve limitler"):
+        self.assertEqual(h.count("Detaylar →"), 5)
+        for ad in ("Son 7 gün", "İlerleme", "Sorunlar ve dersler", "Nerede kaldık, sırada ne var", "Kararlar",
+                   "Gece raporu ve limitler"):
             self.assertIn(ad, h)
 
 

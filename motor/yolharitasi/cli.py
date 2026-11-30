@@ -664,6 +664,8 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
             print(f"{len(bulunan)} kalıp; {son}")
         elif a.eylem == "doldur":
             print(f"ders dolduruldu: {kalip.doldur(ayar, a.ad, a.sebep, a.cozum)}")
+            for sid in islem.cozulenleri_kapat(ayar)["kapanan_sorun"]:  # ders bekleyen kapanış artık geçer
+                print(f"sorun kapandı: {sid} (çözüm maddesi bitmişti, ders bekliyordu)")
         else:
             print(f"ders yazıldı: {bilgi.ders_yaz(ayar, a.baslik, a.belirti, a.sebep, a.cozum, a.yakala)}")
     elif a.komut == "ag":

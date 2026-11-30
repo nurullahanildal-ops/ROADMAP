@@ -65,7 +65,8 @@ class KokpitTest(unittest.TestCase):
     def test_alti_kutu_ve_icerik(self) -> None:
         h = calistir(VERI)
         self.assertEqual(h.count('<section class="kutu'), 7)
-        for parca in ("Nerede kaldık", "KAPANMADI", "A-3", "Olur mu?", "S-1", "A-9", "Ret", "Ders: D", "%40", "●", "~1 hafta"):
+        for parca in ("Nerede kaldık", "KAPANMADI", "A-3", "Olur mu?", "S-1", "A-9", "Geri çevrilen iş", "Ders: ",
+                      "%40", "●", "~1 hafta"):
             self.assertIn(parca, h)
 
     def test_baslik_simgeleri_satir_ici_svg(self) -> None:
@@ -152,8 +153,8 @@ class KokpitTest(unittest.TestCase):
         self.assertIn('rozet kabul">Kabul', h)
         self.assertIn('rozet beklemede">Beklemede', h)
         self.assertIn("> " + "x" * 59 + "…", h)
-        hata = h.split("Yolda çıkan hatalar (")[1].split("</section>")[0]
-        self.assertIn("ret 38 · ders 19", hata)
+        hata = h.split("Yolda çıkan hatalar ve dersler</h4>")[1].split("</section>")[0]
+        self.assertIn("geri çevrilen iş: <b>38</b> · hatadan çıkan ders: <b>19</b>", hata)
         self.assertIn("R-2", hata)
         self.assertNotIn("R-3", hata)
 
@@ -195,7 +196,7 @@ class KokpitTest(unittest.TestCase):
         self.assertNotIn("ozet-serit", calistir(v))
         v["sorunlar"]["ozet"] = o
         h = calistir(v)
-        for parca in ("5 sorun · 2 açık · 3 kapalı", "engel 2, hata 3", "X&lt; 1", "ort. kapanma 3.5 sa",
+        for parca in ("Şimdiye dek 5 sorun: 2 açık, 3 kapandı", "engel 2, hata 3", "X&lt; 1", "ortalama 3.5 sa içinde",
                       "en uzun açık 3.0 gün", "yanlış alarm 1 (%33)", "dersli kapanış 2 (%67)"):
             self.assertIn(parca, h)
         v["sorunlar"]["ozet"] = {"toplam": 0}

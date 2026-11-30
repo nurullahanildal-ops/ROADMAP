@@ -897,6 +897,17 @@ def canli_arac(ayar: Ayar, arac: str, saat: Callable[[], float] = time.time, ayr
     _canli_kaydet(ayar, v, simdi)
 
 
+def canli_arac_bitti(ayar: Ayar, saat: Callable[[], float] = time.time) -> None:
+    """Sürücü: son aracın sonucu geldi (`arac_bitti`). Panel bununla "test çalışıyor, N dk" beklemesini kapatır."""
+    v = canli_oku(ayar)
+    s = v.get("surucu")
+    if not isinstance(s, dict) or not s.get("arac"):
+        return
+    simdi = saat()
+    s["arac_bitti"] = simdi
+    _canli_kaydet(ayar, v, simdi)
+
+
 def canli_bitir(ayar: Ayar) -> None:
     """Sürücü çıkarken: canlı dosya kalkar (neden `kos_sur_bitti` olayında)."""
     with contextlib.suppress(OSError):
@@ -1962,6 +1973,8 @@ def claude_calistir(ayar: Ayar, istem: str, model: str, efor: str) -> tuple[int,
         satirlar.append(satir)
         for arac, ayrinti in _satir_adimlari(satir):
             canli_arac(ayar, arac, ayrinti=ayrinti)
+        if _satir_sonuc_mu(satir):
+            canli_arac_bitti(ayar)
     p.stdout.close()
     rc = p.wait()
     bitti.set()
@@ -2008,6 +2021,19 @@ def _satir_adimlari(satir: str) -> list[tuple[str, str]]:
         for c in icerik
         if isinstance(c, dict) and c.get("type") == "tool_use" and c.get("name")
     ]
+
+
+def _satir_sonuc_mu(satir: str) -> bool:
+    """stream-json `user` olayı `tool_result` taşıyor mu (araç bitti: test / komut beklemesi sona erdi)."""
+    t = satir.strip()
+    if not t.startswith("{") or '"tool_result"' not in t:
+        return False
+    try:
+        o = json.loads(t)
+    except ValueError:
+        return False
+    icerik = o.get("message", {}).get("content") if isinstance(o, dict) and o.get("type") == "user" else None
+    return isinstance(icerik, list) and any(isinstance(c, dict) and c.get("type") == "tool_result" for c in icerik)
 
 
 def _sonuc_metni(cikti: str) -> str:
@@ -2304,8 +2330,11 @@ def _sur(
     if not gece:
         dal_ac = bekle = False
     isaret = dur_isareti(ayar)
-    with contextlib.suppress(OSError):
-        isaret.unlink()  # eski koşudan kalan istek yeni koşuyu durdurmasın
+    son_cikis: dict[str, Any] = next((o for o in reversed(olay.oku(ayar.durum_dizini)) if o.get("olay") == "kos_sur_bitti"), {})
+    if not str(son_cikis.get("neden") or "").startswith("motor kodu değişti"):
+        with contextlib.suppress(OSError):
+            isaret.unlink()  # eski koşudan kalan istek yeni koşuyu durdurmasın
+    # kod değişince yeniden başlayan süreç aynı koşudur: o arada basılan Durdur silinmez, ilk turda durdurur
 
     calistir = calistir or claude_calistir
     baslangic = len(olay.oku(ayar.durum_dizini))
@@ -2387,6 +2416,7 @@ def _sur(
         gorunum_yenile(ayar)  # MOT-HRT-38: madde bitince harita commit ve sıradaki işle güncel
         _kuyruk_uygula(ayar)  # madde arası: sohbetten gelen yazılar sırayla (MOT-KOS-32b)
         _istek_uygula(ayar)  # madde arası: panel istekleri ilgili alanda madde olur (MOT-KOS-37b)
+        _cozulen_sorunlari_kapat(ayar)  # çözüm maddesi bittiği hâlde açık kalan sorun panelde kalmasın
         if tm := re.search(r"model: (\w+) · efor: (\w+)", k):
             tekrar[m.id] = (tm.group(1), tm.group(2))
         if k.startswith("DUR"):
@@ -2395,7 +2425,9 @@ def _sur(
                 continue  # soru: madde [?] kalır, zincir başka hazır maddeyle sürer (MOT-KOS-19)
             sonuc = k
             break
-        if iz() != ilk_iz and azami - tur - 1 > 0:  # motor kodu değişti: eski kodla sürme, yeni süreçte yeniden başla
+        dur_var = isaret.exists() and (not gece or _kisi_isareti(isaret))
+        if iz() != ilk_iz and azami - tur - 1 > 0 and not dur_var:  # motor kodu değişti: yeni süreçte yeniden başla
+            # dur isteği varsa yeniden başlatma yok: yeni süreç işareti siler, kişinin Durdur'u kaybolurdu
             olay.yaz(ayar.durum_dizini, "kos_sur_bitti", neden="motor kodu değişti: sürücü yeni süreçte yeniden başlıyor")
             canli_bitir(ayar)
             return "YENİDEN " + devret(ayar, azami=azami - tur - 1, baslat=baslat, kip=kip)
@@ -2418,6 +2450,16 @@ def _kuyruk_uygula(ayar: Ayar) -> None:
         kuyruk.uygula(ayar)
     except Exception as e:  # noqa: BLE001
         olay.yaz(ayar.durum_dizini, "kos_kuyruk_hata", dosya="", neden=f"{type(e).__name__}: {e}"[:200])
+
+
+def _cozulen_sorunlari_kapat(ayar: Ayar) -> None:
+    """Çözüm maddesi biten açık sorunları yeniden kapatmayı dener; hata sürücüyü durdurmaz (olaya yazılır)."""
+    from . import islem, olay
+
+    try:
+        islem.cozulenleri_kapat(ayar)
+    except Exception as e:  # noqa: BLE001
+        olay.yaz(ayar.durum_dizini, "kos_sorun_kapat_hata", neden=f"{type(e).__name__}: {e}"[:200])
 
 
 def _istek_uygula(ayar: Ayar) -> None:

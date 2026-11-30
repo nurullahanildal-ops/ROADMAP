@@ -19,6 +19,10 @@ class DuraklatKancaTesti(KasaTesti):
         islem.alan_ac(self.ayar, "BE-DUR", "Dur", "BE")
         kimlik = islem.ekle(self.ayar, "BE-DUR", "Birinci iş")
         self.kod = self.harita().madde(kimlik).kod
+        self.kimlik = kimlik
+        ortam = mock.patch.dict("os.environ", {"YH_KOS_SURUCU": "1"})  # varsayılan: sürücünün işçisi
+        ortam.start()
+        self.addCleanup(ortam.stop)
 
     def girdi(self, arac: str, komut: str = "") -> dict[str, object]:
         g: dict[str, object] = {"cwd": str(self.kok), "tool_name": arac}
@@ -57,6 +61,17 @@ class DuraklatKancaTesti(KasaTesti):
         self.assertIs(c["continue"], False)
         self.assertIsNone(kanca.duraklat_sonra(self.girdi("Bash", f"yh devam {self.kod}")))
         self.assertIsNone(kanca.duraklat_sonra(self.girdi("Bash", "ls")))
+
+    def test_baska_sohbet_kilitlenmez_maddeyi_yuruten_sohbet_kilitlenir(self) -> None:
+        """Duraklatma yalnız o maddeyi yürüten oturumu durdurur; kişinin ayrı sohbeti araç çalıştırabilir."""
+        with mock.patch.dict("os.environ", {"YH_KOS_SURUCU": "", "CLAUDE_CODE_SESSION_ID": ""}):
+            islem.basla(self.ayar, self.kimlik, oturum="oturum-isci")
+            duraklat.duraklat(self.ayar, self.kod)
+            baska = {**self.girdi("Read"), "session_id": "oturum-kisi"}
+            self.assertIsNone(kanca.duraklat(baska))
+            self.assertIsNone(kanca.duraklat(self.girdi("Bash", "ls")), "oturum bilinmiyor: kilit yok")
+            isci = {**self.girdi("Read"), "session_id": "oturum-isci"}
+            self.assertIsNotNone(kanca.duraklat(isci))
 
     def test_devamdan_sonra_gecer(self) -> None:
         duraklat.duraklat(self.ayar, self.kod)

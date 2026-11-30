@@ -86,7 +86,9 @@ function canliDurum(kok, simdi, yasiyor) {
   const t = Number(c.guncelleme) || 0;
   const surucu = !!(s && yasiyor(Number(s.pid)));
   const taze = t && simdi - t <= (s ? 3600 : 600); // sohbet içi madde (sürücüsüz) 10 dk sessizse bayat
-  const canli = !!(m && !m.kapandi && taze && (s ? surucu : true));
+  // Sürücü süreci yaşıyorsa madde kapansa da koşu canlı: işçi kapanıştan sonra tam testi koşarken bant
+  // "çalışmıyor" yazıp kişiye koşu durdu sandırıyordu.
+  const canli = !!((m && !m.kapandi && taze && (s ? surucu : true)) || (surucu && taze));
   let md = "";
   try { md = fs.readFileSync(path.join(kok, ...DURUM, "CANLI.md"), "utf8"); } catch (e) { md = ""; }
   const sat = md.split(/\r?\n/);
@@ -98,6 +100,7 @@ function canliDurum(kok, simdi, yasiyor) {
     surucu,
     kip: (s && s.kip) || "",
     kod: (m && m.kod) || (bas ? bas[1] : ""),
+    kapandi: !!(m && m.kapandi),
     baslik: bas ? (sat[2] || "").trim() : "",
     model: (m && m.model) || "",
     efor: (m && m.efor) || "",
@@ -105,6 +108,11 @@ function canliDurum(kok, simdi, yasiyor) {
     baslangic: (m && Number(m.baslangic)) || 0,
     adim: m && m.adim != null ? Number(m.adim) || 0 : adimlar.length,
     son: s && s.arac ? s.arac + (s.ayrinti ? " · " + s.ayrinti : "") : "",
+    // Bekleme (test / uzun komut): araç başladı, sonucu henüz gelmedi; panel geçen süreyi canlı sayar
+    arac: (s && s.arac) || "",
+    aracAyrinti: (s && s.ayrinti) || "",
+    aracZaman: (s && Number(s.arac_zaman)) || 0,
+    aracBitti: (s && Number(s.arac_bitti)) || 0,
     adimlar: adimlar.slice(-8),
     guncelleme: t,
     durIstegi: fs.existsSync(path.join(kok, ...DURUM, "kos_dur_istegi")), // Durdur basıldı, madde bitince durur (MOT-HRT-31b)

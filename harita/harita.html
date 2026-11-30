@@ -98,7 +98,13 @@ table.komutlar{border-collapse:collapse;width:100%}table.komutlar th,table.komut
 .pano{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start}
 .pano>.panel{flex:none;box-sizing:border-box;resize:both;overflow:hidden;display:flex;flex-direction:column;min-width:160px;min-height:80px;max-width:100%}
 .pano>.panel[hidden]{display:none}.pano>.panel.suruklenen{opacity:.45;outline:2px dashed var(--yh-soru)}
-.p-beklenen,.p-kaldik,.p-sirada,.p-sorunlar,.p-kosusonu,.p-bitis,.p-hatalar,.p-gun,.p-kararlar,.p-gece{height:270px}.p-yol{height:520px}.p-ayrinti{height:520px}
+.p-beklenen,.p-durum,.p-sorunlar,.p-toplama,.p-kosusonu,.p-ilerleme{height:340px}.p-kararlar,.p-gece{height:270px}.p-yol{height:520px}.p-ayrinti{height:520px}
+.paciklama{margin:-2px 0 6px;font-size:11.5px;opacity:.7;line-height:1.35}
+.pano>.panel{transition:width .25s cubic-bezier(.2,.7,.3,1)}
+.bekleme{margin:6px 0;padding:6px 10px;border-radius:8px;border:1px solid var(--yh-uyar);background:color-mix(in srgb,var(--yh-uyar) 12%,transparent)}.bekleme .bsure{font-variant-numeric:tabular-nums;font-weight:700}.bekleme .bkum{display:inline-block;margin-right:6px;animation:kum 2s linear infinite}
+@keyframes kum{0%,40%{transform:rotate(0)}50%,90%{transform:rotate(180deg)}100%{transform:rotate(180deg)}}
+.sorun-alt,.hata-ust+.sade{margin-top:1px}.stur{font-weight:600}.stur.s-dis{color:var(--yh-uyar)}.stur.s-engel{color:var(--yh-hata)}.cozuldu{color:var(--yh-ok);font-weight:600}
+.ozet-serit summary{cursor:pointer}
 .pano>.panel>.kgovde{flex:1 1 auto;min-height:0;overflow:auto}.p-canli #canlibant .canlibant{margin:0;border:0;padding:0;background:none}
 .ph{cursor:grab;user-select:none}.ph:active{cursor:grabbing}.ph .pgizle{margin-left:auto;all:unset;cursor:pointer;padding:0 6px;font-size:16px;line-height:1;opacity:.6}.ph .pgizle:hover{opacity:1}
 .panelsec{position:relative}.panelmenu{position:absolute;z-index:30;top:100%;right:0;margin-top:4px;min-width:220px;padding:8px 10px;background:var(--yh-pan);border:1px solid var(--yh-kenar);border-radius:6px;box-shadow:0 4px 12px #0004;display:flex;flex-direction:column;gap:4px}.panelmenu[hidden]{display:none}.panelmenu label{cursor:pointer;white-space:nowrap}.duzen-sifirla{margin-top:6px}
@@ -235,7 +241,32 @@ body.ilk .pano>.panel:nth-child(2){animation-delay:.03s}body.ilk .pano>.panel:nt
       x.setAttribute("data-uw", x.style.width); x.setAttribute("data-uh", x.style.height);
     });
     Array.prototype.forEach.call(document.querySelectorAll(".panelgoster"), function (c) { c.checked = !d.gizli[c.getAttribute("data-panel")]; });
+    yerlesDuzelt();
   }
+  // Otomatik yerleşim: görünen paneller sırayla satırlara dizilir (genişlik yüzdesiyle), her satır %100'e oranla
+  // ölçeklenir. Panel gizlenince / açılınca ya da boş panel uyuyunca boşluk kalmaz, yalnız kalan panel taşmaz.
+  function yerlesDuzelt() {
+    var p = document.getElementById("pano"); if (!p) return;
+    if (window.innerWidth && window.innerWidth < 900) return; // dar ekran: CSS hepsini tam genişlik yapar
+    var d = duzen(), gen = {}, satirlar = [], satir = [], top = 0;
+    (window.PANELLER || []).forEach(function (x) { gen[x[0]] = x[2]; });
+    panelleri().forEach(function (x) {
+      if (x.hidden || x.classList.contains("uyku")) return;
+      var id = x.getAttribute("data-panel"), w = Number((d.boyut[id] || {}).w || gen[id] || 25);
+      if (satir.length && top + w > 100.5) { satirlar.push([satir, top]); satir = []; top = 0; }
+      satir.push([x, w]); top += w;
+    });
+    if (satir.length) satirlar.push([satir, top]);
+    satirlar.forEach(function (s) {
+      s[0].forEach(function (xw) {
+        var x = xw[0];
+        x.style.width = window.panelGenislik(Math.round(xw[1] * 10000 / s[1]) / 100);
+        x.setAttribute("data-uw", x.style.width); // kişinin boyutlaması sanılmasın (boyutOlc)
+      });
+    });
+  }
+  var yerlesZ = 0;
+  window.addEventListener("resize", function () { clearTimeout(yerlesZ); yerlesZ = setTimeout(yerlesDuzelt, 120); });
   // Boyut: tarayıcının köşe tutamacı satır içi px yazar; bırakınca yüzdeye çevrilip saklanır.
   function boyutOlc() {
     var p = document.getElementById("pano"); if (!p) return;
@@ -290,6 +321,12 @@ body.ilk .pano>.panel:nth-child(2){animation-delay:.03s}body.ilk .pano>.panel:nt
     if (e && window.canliBantHtml) e.innerHTML = window.canliBantHtml(canliD, ((son || {}).pano || {}).surucu, Date.now() / 1000, son);
   }
   if (typeof setInterval === "function") setInterval(function () { if (canliD && canliD.canli && !(canliD.duraklatilan || []).length) bantCiz(); }, 5000); // süre sayacı
+  // Bekleme sayacı (test / uzun komut): saniyede bir yalnız süre yazısı yenilenir, bant yeniden çizilmez
+  if (typeof setInterval === "function") setInterval(function () {
+    Array.prototype.forEach.call(document.querySelectorAll(".bsure[data-bas]"), function (e) {
+      if (window.sureYaz) e.textContent = window.sureYaz(Date.now() / 1000 - Number(e.getAttribute("data-bas")));
+    });
+  }, 1000);
   // Yeniden çizimde kişinin yazdığı cevap ve açık soru kaybolmasın (MOT-HRT-28a)
   function yaziAl() {
     var y = { serbest: {}, acik: null };
@@ -311,14 +348,17 @@ body.ilk .pano>.panel:nth-child(2){animation-delay:.03s}body.ilk .pano>.panel:nt
   var uykuZ = 0;
   function uykuUygula() {
     uykuZ = 0;
+    var degisti = false;
     panelleri().forEach(function (x) {
       var id = x.getAttribute("data-panel"), g = x.querySelector(".kgovde");
       if ((id !== "beklenen" && id !== "ayrinti") || !g) return;
       var bos = !g.querySelector("button:not(.detaylar),a,input,select,details,li,table,svg,img,.maciklama") && g.textContent.trim().length < 80;
       var once = x.classList.contains("uyku");
+      if (once !== bos) degisti = true;
       x.classList.toggle("uyku", bos);
       if (once && !bos) { x.classList.add("uyan"); setTimeout(function () { x.classList.remove("uyan"); }, 400); }
     });
+    if (degisti) yerlesDuzelt(); // uyuyan / uyanan panelin yeri satırdakilere dağılır
   }
   function uykuSonra() { if (!uykuZ) uykuZ = (window.requestAnimationFrame || setTimeout)(uykuUygula); }
   if (typeof MutationObserver === "function") {

@@ -63,7 +63,7 @@ class CiktiDiziniTesti(unittest.TestCase):
             self.assertEqual(cikti_dizini(Path(tempfile.gettempdir())), (Path(d) / "ekran").resolve())
 
 OLCUM = """() => {
-  const kart = ['beklenen', 'kaldik', 'sirada', 'sorunlar', 'bitis']
+  const kart = ['beklenen', 'durum', 'sorunlar']  // ilk satır: birleşik paneller
     .map(id => document.querySelector('.pano > .panel[data-panel="' + id + '"]'))
     .filter(e => !e.classList.contains('uyku'));  // boş panel uyur (görünmez), ölçüme girmez
   const k = kart.map(e => e.getBoundingClientRect());
@@ -113,7 +113,7 @@ class EkranTesti(unittest.TestCase):
                         self.assertIsNotNone(o["metroUst"], f"{ad}: metro yok")
                         self.assertLess(o["metroUst"], o["pencereY"], f"{ad}: metro ilk ekranda değil {o}")
                         if g >= 1600:
-                            self.assertGreaterEqual(o["kartSayisi"], 4, ad)  # MOT-HRT-28d: hatalar alt şeritte
+                            self.assertGreaterEqual(o["kartSayisi"], 2, ad)  # beklenen boşsa uyur; durum + sorunlar kalır
                             self.assertEqual(len(set(o["ustler"])), 1, f"{ad}: kartlar aynı satırda değil {o}")
                 finally:
                     tarayici.close()

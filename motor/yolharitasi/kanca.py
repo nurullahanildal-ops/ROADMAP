@@ -416,6 +416,19 @@ def _ara_fiil(girdi: dict[str, Any]) -> str:
     return "" if re.search(r"[;&|`\n\r<>]|\$\(", acik) else eslesme.group("fiil")
 
 
+def _duraklatilan_isci_mi(ayar: Any, girdi: dict[str, Any]) -> bool:
+    """Bu oturum duraklatılan maddeyi mi yürütüyor: sürücünün açtığı işçi (YH_KOS_SURUCU=1, alt ajanları dahil) ya da
+    maddeyi sohbette başlatan oturum. Önceden her oturum kilitleniyordu: kişinin sohbeti de hiçbir araç çalıştıramıyordu."""
+    from . import duraklat as dur
+    from . import koruma
+
+    if os.environ.get("YH_KOS_SURUCU") == "1":
+        return True
+    sid = str(girdi.get("session_id") or os.environ.get("CLAUDE_CODE_SESSION_ID", ""))
+    kimlik = koruma.oturum_maddesi(ayar, sid) if sid else None
+    return bool(kimlik) and dur.duraklatildi_mi(ayar, kimlik or "")
+
+
 def duraklat(girdi: dict[str, Any]) -> dict[str, Any] | None:
     """PreToolUse (tüm araçlar, alt ajan dahil), MOT-HRT-37b (F-0035): duraklatılmış madde varken `yh ara` / `yh devam`
     dışındaki her araç reddedilir; ilerleme ara kayda yazılsın, sonra işçi dursun."""
@@ -427,6 +440,8 @@ def duraklat(girdi: dict[str, Any]) -> dict[str, Any] | None:
     ayar = yukle(kok)
     if not dur.duraklatildi_mi(ayar) or _ara_fiil(girdi):
         return None
+    if not _duraklatilan_isci_mi(ayar, girdi):
+        return None  # başka sohbet (kişi, ikinci ajan) kilitlenmez; işaret yalnız o maddeyi yürüten oturumu durdurur
     return {
         "hookSpecificOutput": {
             "hookEventName": "PreToolUse",
@@ -444,7 +459,7 @@ def duraklat_sonra(girdi: dict[str, Any]) -> dict[str, Any] | None:
     kok = _kok(girdi)
     if kok is None or not dur.duraklatildi_mi(yukle(kok)):
         return None
-    if _ara_fiil(girdi) != "ara":
+    if _ara_fiil(girdi) != "ara" or not _duraklatilan_isci_mi(yukle(kok), girdi):
         return None
     return {"continue": False, "stopReason": "yh: ara kayıt yazıldı, madde duraklatıldı. Devam için yh devam KOD."}
 

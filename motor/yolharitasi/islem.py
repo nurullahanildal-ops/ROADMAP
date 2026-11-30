@@ -668,6 +668,26 @@ def _cozum_bitti(ayar: Ayar, kimlik: str) -> dict[str, Any]:
     return sonuc
 
 
+def cozulenleri_kapat(ayar: Ayar) -> dict[str, Any]:
+    """Çözüm maddesi bitmiş ama açık kalmış sorunları yeniden kapatmayı dener. `yh bitti` anındaki kapanış bir
+    nedenle (ör. taslak ders henüz dolmamıştı) düşünce sorun panelde sonsuza dek açık kalıyordu; ders sonradan dolunca
+    bu tarama onu kapatır. Kapanmayanların nedeni `kapanmadi` altında döner."""
+    sonuc: dict[str, Any] = {"kapanan_sorun": [], "kapanmadi": {}}
+    with olay.Kilit(ayar.durum_dizini):
+        h = _yukle(ayar)
+        for s in sorted(h.sorunlar.values(), key=lambda x: x.id):
+            m = h.maddeler.get(s.cozum) if s.cozum else None
+            if s.durum != "acik" or m is None or h.etkin(m) != "x":  # iptal edilen çözüm sorunu çözmez
+                continue
+            try:
+                _sorun_kapat(ayar, h, s, not_=f"çözüm maddesi bitti: {s.cozum}", ders="")
+                sonuc["kapanan_sorun"].append(s.id)
+            except YhHata as e:
+                sonuc["kapanmadi"][s.id] = str(e)
+            h = _yukle(ayar)
+    return sonuc
+
+
 def _ders_uyarilari(h: Harita, s: Sorun, ders: str) -> list[str]:
     """Dersiz kapanışta uyarı; aynı tür 2. kez kapanıyorsa ders önerisi (MOT-BEY-6d). Engellemez."""
     if ders:

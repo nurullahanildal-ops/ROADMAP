@@ -167,5 +167,22 @@ class DersDongusuTesti(TaslakTesti):
         self.assertTrue(any("tekrarladı" in u and "paket kuralına" in u for u in uyari))
 
 
+    def test_ders_sonradan_dolunca_acik_kalan_sorun_kapanir(self) -> None:
+        """Çözüm maddesi bittiğinde ders taslağı boştu: kapanış düştü, sorun panelde açık kaldı. Ders dolunca
+        `cozulenleri_kapat` (koşu madde arası ve `yh ders doldur`) onu kapatır."""
+        from yolharitasi.harita import Harita
+
+        sonuc = self.uc_sorun()
+        islem.bitti(self.ayar, sonuc[0]["cozum"], "test 3/3")
+        sid = sonuc[0]["sorun"]
+        self.assertEqual(Harita.yukle(self.ayar).sorunlar[sid].durum, "acik")
+        ilk = islem.cozulenleri_kapat(self.ayar)
+        self.assertIn(sid, ilk["kapanmadi"])
+        self.assertIn("taslak ders dolmadan", ilk["kapanmadi"][sid])
+        kalip.doldur(self.ayar, self.taslaklar()[0]["ders"], "Bağlantı zaman aşımı.", "Yeniden bağlan.")
+        self.assertEqual(islem.cozulenleri_kapat(self.ayar)["kapanan_sorun"], [sid])
+        self.assertEqual(Harita.yukle(self.ayar).sorunlar[sid].durum, "kapali")
+        self.assertEqual(islem.cozulenleri_kapat(self.ayar)["kapanan_sorun"], [], "ikinci tarama boş")
+
 if __name__ == "__main__":
     unittest.main()
