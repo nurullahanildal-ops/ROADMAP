@@ -82,7 +82,8 @@ efor: sonnet-medium
     - dosyalar:: motor/yolharitasi/cli.py, tests/test_cli_esleme.py
     - sade:: Komut çalıştırma kodu küçük parçalara ayrılır; komutların yaptığı değişmez.
     - kanit:: test 10/10 tests/test_cli_esleme.py (80 komutun hepsi bir dala bağlı, ayarsız komut ayar yüklemez, sonrası bir kez); tam takım 1611/1612, tek hata test_hooks_json_iki_platform bölmeden önce de vardı (onceki-test kayıtlı); yardım çıktısı 80 komut birebir aynı (önce/sonra cmp); ruff + mypy temiz; C901 calistir 17 -> eşik altı, _calistir 71 -> 67; dosya: motor/yolharitasi/cli.py
-- [ ] **11** kos.md bağlam penceresi satırı ve proje ayarına [kos.pencere_tahmin] örneği (R-05 sonrası) [id:: mot-vrm-11] ^mot-vrm-11
+- [x] **11** kos.md bağlam penceresi satırı ve proje ayarına [kos.pencere_tahmin] örneği (R-05 sonrası) [id:: mot-vrm-11] ^mot-vrm-11
   - efor:: sonnet-medium
   - sade:: Belgede eski 200 bin varsayılanı duruyor; düzeltilsin, ayara model tahmini örneği girsin.
   - bulundu:: mot-vrm-4a
+  - kanit:: test 8/8 tests/test_baglam_pencere.py; tam takım 1612 koştu, 1 hata önceden var (test_hooks_json_iki_platform, PreCompact; baslatici testi, bu değişiklikle ilgisiz); ruff temiz; .yolharitasi.toml [kos.pencere_tahmin] opus/sonnet/haiku=200000 tomllib ile okunur; dosya: skills/yh/reference/kos.md; dosya: .yolharitasi.toml

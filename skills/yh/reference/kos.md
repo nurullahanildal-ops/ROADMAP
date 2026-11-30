@@ -164,8 +164,10 @@ Yazma kancası (MOT-KOS-31): `hooks/yh_kanca.py yazma`, PreToolUse `Edit|Write|M
 sürücünün alt oturumu (`YH_KOS_SURUCU`) dokunmaz.
 
 Bağlam ölçümü (MOT-KOS-20a): `kos sonraki` her çağrıda bu oturumun kaydını okur (`CLAUDE_CODE_SESSION_ID` →
-`~/.claude/projects/<kök>/<oturum>.jsonl`, son ana zincir asistan iletisinin `usage` toplamı / `[kos] baglam_token`,
-varsayılan 200000). Zincir tek turda koştuğu için Stop kancasının `baglam.json`u koşu boyunca bayattır; o yalnız oturum
+`~/.claude/projects/<kök>/<oturum>.jsonl`, son ana zincir asistan iletisinin `usage` toplamı / pencere). Pencere sessiz
+varsayılanla (eski 200000) bulunmaz: `[kos] baglam_token` kesin; yoksa `[kos.pencere_tahmin]` (anahtar model kimliğinin
+parçası, örn. `opus = 200000`; en uzun eşleşen kazanır) tahmin diye işaretli yüzde verir; ikisi de yoksa yüzde "bilinmiyor"
+(DEVRET yüzdeyle tetiklenmez). Tahmin token'dan küçükse (1M pencere) yine bilinmiyor. Zincir tek turda koştuğu için Stop kancasının `baglam.json`u koşu boyunca bayattır; o yalnız oturum
 bilinmeyince (terminal) ve aynı oturumunsa sayılır, başka oturumun değeri yanlış `DEVRET` vermez. Eşik geçildikten sonra
 biten ilk maddenin `kaydet`inden sonraki `sonraki` `DEVRET` verir (madde yarıda kesilmez). Durunca:
 bekleyen sorular tek turda (`yh sor bekleyen_sorular`), sonra `yh devir` kartı olduğu gibi. Kişi cevaplayınca `/yh-kos` kaldığı

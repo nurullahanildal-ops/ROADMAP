@@ -37,7 +37,7 @@ efor: sonnet-medium
     - sorun:: S-0048
     - karar:: K-0182
     - kanit:: test 8/8 (tests/test_baglam_pencere.py); tam takım 1556 koştu, 1 hata önceden var (test_hooks_json_iki_platform, PreCompact; yh kos onceki-test HEAD'de de düşüyor); ruff temiz, mypy temiz; dosya: motor/yolharitasi/devir.py (pencere: [kos] baglam_token kesin > [kos.pencere_tahmin] tahmin > bilinmiyor; tahmin token'dan küçükse bilinmiyor); dosya: motor/yolharitasi/kanca.py (bayttan yüzde yok, baglam.json kaynaklı); dosya: motor/yolharitasi/kos.py (DEVRET/durum yalnız bilinen yüzdeyle, tahmin işaretli); eski 4 test (test_kos, test_eklenti) sessiz 200 bine dayanıyordu, ayardan pencere verecek şekilde güncellendi; izleyen: MOT-VRM-11
-    - bulunan:: 0/1
+    - bulunan:: 1/1
   - [x] **4b** PreCompact kancası: model çağırmadan mekanik ara kayıt (R-06) [id:: mot-vrm-4b] ^mot-vrm-4b
     - kabul:: hooks.json PreCompact kaydı; ara.mekanik yeniden kullanılır; model / API çağrısı yok; aynı satır iki kez yazılmaz; bozuk girdide sessiz çıkış; Stop ile çakışmaz; payload alanları belgeye dayanır, uydurulmaz; testli
     - boyut:: M
