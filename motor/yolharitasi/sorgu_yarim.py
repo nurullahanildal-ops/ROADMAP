@@ -55,9 +55,15 @@ def _isaret_onemi(s: str) -> str:
 
 
 def _mimari(ayar: Ayar, yedek: str) -> list[dict[str, Any]]:
+    from . import onaytur
+
     o = mimari.ozet(ayar)
     sonuc = []
+    # MOT-BAS-61: amaç sorusu onay turunda zaten (bekliyor ya da cevaplı): aynı soru sorgu bulgusu olarak ikinci kez gelmez
+    amac_soruldu = any(k.get("konu") == "amac" for k in onaytur._kayitlar(ayar).values())
     for s in mimari.isaretler(o, "."):
+        if amac_soruldu and s.startswith("amaç "):
+            continue
         aday = _YOL.findall(s) + [g for g, _, _ in o.merkez[:1]]
         sonuc.append({"gecis": "mimari", "onem": _isaret_onemi(s), "ozet": s, "kanit": _kanit(ayar, aday, yedek)})
     return sonuc
@@ -112,8 +118,11 @@ def calistir(ayar: Ayar) -> str:
 
     if not agac_var(ayar):
         return "sorgula yarim: önce var olanı ağaca dök (yh yarim agac --uygula, MOT-BAS-2d); ağaçsız sorgu çalışmaz"
+    from .sorgu_uygula import durumu_tasi
+
     s = tara(ayar)
     veri = sorgu.oku(ayar)
+    durumu_tasi(veri.get("bulgular", []), s["bulgular"])  # MOT-SRG-5: cevaplı bulgu yeniden sorulmaz
     veri["bulgular"] = [b for b in veri.get("bulgular", []) if b.get("mercek") != "yarim"] + s["bulgular"]
     veri["yarim"] = {"zaman": olay.simdi(), "sayim": s["sayim"]}
     sorgu.yaz(ayar, veri)

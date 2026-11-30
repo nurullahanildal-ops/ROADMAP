@@ -86,9 +86,10 @@ efor: opus-high
   - sade:: Cevaptan sonra liste değişse de onay turu biter, aynı soru sonsuza dönmez.
   - bulundu:: mot-bas-46
   - kanit:: test 1517/1517 OK; ruff temiz; mypy (uvx --python 3.12) temiz; test_ayikla 11/11 (gördüğü kaleme karar uygulanır, yeni kalem yeniden sorulur, eski kayıt hata); test_onaytur liste değişince yeniden sorulur, ikinci cevapta biter; uçtan uca dağınık proje ≤ 3 turda hat sonu; dosya: motor/yolharitasi/onaytur.py
-- [ ] **61** Amaç sorusu onay turunda ikinci kez sorgu bulgusu olarak gelmesin [id:: mot-bas-61] ^mot-bas-61
+- [x] **61** Amaç sorusu onay turunda ikinci kez sorgu bulgusu olarak gelmesin [id:: mot-bas-61] ^mot-bas-61
   - kabul:: amaç konusu turdaysa sorgu yarım taraması amaç işaretini bulgu yapmaz (test)
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/sorgu_yarim.py
   - sade:: Aynı turda amaç sorusu bir kez sorulur.
   - bulundu:: mot-bas-46
+  - kanit:: test 1517/1517 OK; ruff temiz; mypy (uvx --python 3.12) temiz; uçtan uca dağınık proje testinde amaç turlarda bir kez soruldu (sorgu bulgusu olarak ikinci kez gelmedi); dosya: motor/yolharitasi/sorgu_yarim.py
