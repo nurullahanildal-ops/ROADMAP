@@ -1123,6 +1123,13 @@ Kod yazılmadan önce yapılacak her şey sırayla, Claude'un sorularıyla kurul
   kurulum sorusu her zaman kişiye gider: projeye kur / global kur / kurma (önceki karar ve otonom kapsam geçmez); kapsam kararı
   önce `kapsam::` alanına taşınır, kurulum cevabı `karar::` olur. yh komutu çalıştırmaz (ağdan indirir): `yh guvenlik denetim`
   seçilen komutu verir; kurulunca yer + yol ve sıradaki istem, "kurma"da kayıtlı açıklar araçsız doğrulanır.
+  **Denetim istemi** (MOT-BAS-39c): `yh guvenlik paket [--cikti DIZIN]` kapsamı cevaplanmış maddeye tek istem kurar
+  (`_durum/guvenlik_paket.md`): kapsam (tam = kayıtlılar + yeni açık avı, kayıtlı = yalnız doğrulama), kayıtlı açıklar önceki
+  kanıt olarak (kimlik, ciddiyet, durum, yer; değer biçimi maskelenir), repo dışı çıktı dizini (varsayılan
+  `~/security-audit-skill/<REPO>/run-N`, N sıradaki; `--cikti` mutlak ve repo dışı olmalı; yh dizini açmaz), yalnız kişinin
+  kendi kodu (bağımlılık, sanal ortam, derleme çıktısı ve git alt modülü dizinleri dışarıda, depoya yazılmaz). Atla, cevapsız
+  kapsam ve hazır olmayan araç istem vermez; "kurma"da istem araçsız, kapsam kayıtlıya iner. Maddeye `cikti::`, olay
+  `guvenlik_paket`; sıradaki `yh guvenlik al <cikti>/findings.json` (39d).
 - **Hesap aşaması** (MOT-BAS-1m): hesaplar, maliyet, gizli bilgi, lisans; her zaman kişiye (§8). `yh hat hesap ekle "<ad>" --tur
   hesap|anahtar|barindirma|servis|alanadi --maliyet … [--gizli AD_1,AD_2]` aşamanın altına kalem açar (`hesap::`, `maliyet::`,
   `gizli::`); gizli bilgi yalnız ortam değişkeni adıyla yazılır (`AD=değer` reddedilir, `.env` okunmaz). `yh hat hesap lisans

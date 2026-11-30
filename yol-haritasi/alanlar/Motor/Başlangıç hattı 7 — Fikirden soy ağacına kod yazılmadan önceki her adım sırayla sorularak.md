@@ -82,10 +82,11 @@ efor: opus-high
     - sade:: Denetim aracı kurulu değilse kurmak için kişiden onay alınır.
     - efor:: opus-high
     - kanit:: test 10/10 tests/test_son_skill.py (şablonda skill + proje/global komut; skill_yeri proje > kullanıcı > eklenti, ad ön bilgiden; kurulu değilse kurulum sorusu başlarken her zaman kişiye: önceki karar + otonom kapsam geçmez, kapsam kararı kapsam:: alanına taşınır; projeye kur proje komutunu verir, global -g komutunu, kurma araçsız doğrulama; kuruluysa ve atla'da sorulmaz; yh guvenlik denetim sor CLI kurulum sorar; skill varsa komut zorunlu) · test 8/8 tests/test_son_madde.py · tam takım 1413 testte 4 kırmızı önceden var (test_ad_yok, test_dosya_adinda_yok, webview test_durum_* ikisi) · ruff + mypy temiz · dosya: motor/yolharitasi/sonmadde.py, sablonlar/yazilim/sablon.toml, sablonlar/donanim-3b/sablon.toml, tests/test_son_skill.py, tests/test_son_madde.py, docs/TASARIM.md §25
-  - [ ] **39c** yh guvenlik paket: kayıtlı açıklar + kapsam + repo dışı çıktı dizini istemi, yalnız kişinin kendi kodu [id:: mot-bas-39c] ^mot-bas-39c
+  - [x] **39c** yh guvenlik paket: kayıtlı açıklar + kapsam + repo dışı çıktı dizini istemi, yalnız kişinin kendi kodu [id:: mot-bas-39c] ^mot-bas-39c
     - kaynak:: [[F-0030 Güvenlik baştan sona kurulumda tara, yolda kaydet]]
     - sade:: Denetime kayıtlı açıklar ve kapsam tek istemde verilir.
     - efor:: opus-high
+    - kanit:: test 10/10 tests/test_guvenlik_paket.py (kayıtlı kapsam istemi: açık id/ciddiyet/durum/yer + run-1 repo dışı çıktı + cikti:: + guvenlik_paket olayı, dizin açılmaz; tam kapsam yeni açık avı; run-N sıradaki; --cikti repo içi / göreli reddi; cevapsız + kurulu olmayan araç istem vermez; atla reddi; kurma araçsız + kayıtlıya iner; üçüncü taraf dizinleri + alt modül dışarıda, kendi kod içeride; gizli değer maskelenir; CLI --cikti) · tam takım 1423 testte 4 kırmızı önceden var (test_ad_yok, test_dosya_adinda_yok, webview test_durum_* ikisi) · ruff + mypy temiz · dosya: motor/yolharitasi/guvenlik_paket.py, motor/yolharitasi/cli.py, tests/test_guvenlik_paket.py, docs/TASARIM.md §25
   - [ ] **39d** yh guvenlik al: findings.json eşle, yeni sorun aç, kanıtla kapat; örnek findings.json ile testler [id:: mot-bas-39d] ^mot-bas-39d
     - kaynak:: [[F-0030 Güvenlik baştan sona kurulumda tara, yolda kaydet]]
     - sade:: Denetim sonucu okunur; yeni açık kaydedilir, eskiler eşlenir.

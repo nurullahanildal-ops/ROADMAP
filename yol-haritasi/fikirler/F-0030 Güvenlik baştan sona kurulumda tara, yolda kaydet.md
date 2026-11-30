@@ -8,7 +8,7 @@ boyut: L
 merdiven: 3
 dogrulandi: evet
 maddeler: mot-bas-37, mot-bas-37a, mot-bas-37b, mot-bas-37c, mot-bas-38, mot-bas-38a, mot-bas-38b, mot-bas-38c, mot-bas-39, mot-bas-39a, mot-bas-39b, mot-bas-39c, mot-bas-39d
-ilerleme: 10/13
+ilerleme: 11/13
 ---
 # F-0030 Güvenlik baştan sona: kurulumda tara, yolda kaydet, sonda security-audit
 
