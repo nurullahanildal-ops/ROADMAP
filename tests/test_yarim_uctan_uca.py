@@ -26,7 +26,7 @@ from yolharitasi.harita import Harita
 STATE = """# kask — STATE
 
 ## Amaç
-- Quest başlığını taşıyan, yükü başa eşit dağıtan kapalı kask; baş çevresi 60 cm.
+- Gözlük başlığını taşıyan, yükü başa eşit dağıtan kapalı kask; baş çevresi 60 cm.
 
 ## Kesinleşmiş kararlar (kullanıcı)
 - Kapalı kask; sensör kapatılmaz.
@@ -128,8 +128,8 @@ class UctanUcaTesti(KasaTesti):
         self.assertTrue(a)
         self.assertIn("yükü başa eşit dağıtan", a[0].cumle)
         self.assertEqual(a[0].kaynaklar, ["STATE.md:4"])
-        self.yaz(self.kok, "STATE.md", "# x\n\n## Amaç\n\n## Girdiler\n- Quest STL dosyası girdi olarak\n")
-        self.assertFalse(any("Quest STL" in x.cumle for x in amac.adaylar(self.kok)), "boş başlık sonraki bölümü almaz")
+        self.yaz(self.kok, "STATE.md", "# x\n\n## Amaç\n\n## Girdiler\n- Gözlük STL dosyası girdi olarak\n")
+        self.assertFalse(any("Gözlük STL" in x.cumle for x in amac.adaylar(self.kok)), "boş başlık sonraki bölümü almaz")
 
     def test_defter_bolumu(self) -> None:
         b = bak.defter_bolumu(self.kok, bak.KARAR_BOLUM_RE)

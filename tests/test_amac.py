@@ -21,7 +21,7 @@ README = """# Kask
 
 ![rozet](x.svg)
 
-Quest 3'ü sabit tutan giyilebilir kask
+Gözlüğü sabit tutan giyilebilir kask
 gövdesi. Ağırlık kaska verilir.
 
 ## Özellikler
@@ -90,7 +90,7 @@ class AmacTesti(unittest.TestCase):
         self.proje.mkdir()
         self.git("init", "-q", "-b", "main")
         self.yaz("README.md", README)
-        self.yaz("pyproject.toml", '[project]\nname = "kask"\ndescription = "Quest 3 sabit tutan giyilebilir kask gövdesi"\n')
+        self.yaz("pyproject.toml", '[project]\nname = "kask"\ndescription = "Gözlük sabit tutan giyilebilir kask gövdesi"\n')
         self.yaz("ROADMAP.md", ROADMAP)
         self.yaz("src/govde/kabuk.py", "K = 1\n")
         self.commit("Initial commit")
@@ -114,7 +114,7 @@ class AmacTesti(unittest.TestCase):
     def test_adaylar_tek_cumle_birlesme_agirlik(self) -> None:
         a = amac.adaylar(self.proje)
         self.assertEqual(
-            a[0].cumle, "Quest 3'ü sabit tutan giyilebilir kask gövdesi.", "rozet atlanır, paragraf birleşir, tek cümle"
+            a[0].cumle, "Gözlüğü sabit tutan giyilebilir kask gövdesi.", "rozet atlanır, paragraf birleşir, tek cümle"
         )
         self.assertEqual(a[0].kaynaklar, ["README", "pyproject.toml"], "aynı şeyi söyleyenler birleşir, puan toplanır")
         self.assertEqual(
@@ -167,12 +167,12 @@ class AmacTesti(unittest.TestCase):
         )
         self.yaz(
             "STATE.md",
-            STATE + "\n## Kesinleşmiş kararlar\n- Quest yüze en yakın\n\n## Yapılacaklar\n- boyun eteği kalıbı\n"
+            STATE + "\n## Kesinleşmiş kararlar\n- Gözlük yüze en yakın\n\n## Yapılacaklar\n- boyun eteği kalıbı\n"
             "- 2026-11-20 k33 Blender çöktü\n",
         )
         self.yaz("TODO.md", "# İş\n\n- kayış ayarı düğmesi\n- [2026-11-18] ilk baskı alındı\n- 18.11.2026 renk denendi\n")
         ist = {i.metin: i for i in amac.cikar(self.proje).istekler}
-        for olay in ("proje oluşturuldu", "vizör bandı", "kafes denemesi", "Quest yüze", "k33 Blender", "ilk baskı", "renk"):
+        for olay in ("proje oluşturuldu", "vizör bandı", "kafes denemesi", "Gözlük yüze", "k33 Blender", "ilk baskı", "renk"):
             self.assertFalse([m for m in ist if olay in m], f"günlük / defter maddesi istek değil: {olay}")
         self.assertEqual(ist["çene menteşesi ölçülecek"].durum, " ", "defter kutucuğu istek")
         self.assertEqual(ist["boyun eteği kalıbı"].kaynak, "STATE.md:16", "defterde istek başlığı altı istek")
@@ -186,7 +186,7 @@ class AmacTesti(unittest.TestCase):
         self.assertEqual(agac(self.proje), once, "projeye yazmaz")
         self.assertEqual(self.git("status", "--porcelain"), durum)
         self.assertIn(
-            "**Amaç adayı (kişi doğrular):** Quest 3'ü sabit tutan giyilebilir kask gövdesi. (README + pyproject.toml)", cikti
+            "**Amaç adayı (kişi doğrular):** Gözlüğü sabit tutan giyilebilir kask gövdesi. (README + pyproject.toml)", cikti
         )
         self.assertIn("**Sapma:** 8 istek · iz yok 3 · [x] izsiz 1 · açık izli 2", cikti)
         self.assertIn("istenmemiş klasör 1", cikti)

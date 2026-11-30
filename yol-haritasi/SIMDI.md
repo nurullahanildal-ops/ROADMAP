@@ -1,14 +1,14 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %98 (490 / 498 yaprak) · güncellendi 2026-11-30T13:35:17+03:00
+yol-haritasi · %98 (491 / 498 yaprak) · güncellendi 2026-11-30T13:35:30+03:00
 
-▶ **[[Sorgu 2 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-8|MOT-SRG-8]]** Mimari denetimin tek girişi hat sırası olsun · sırada
-  Motor › Sorgu (2. parça) › 8
+▶ **[[Sorgu 2 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-9|MOT-SRG-9]]** Bekçi öteki projenin adını depo dışındaki listeden arasın · sırada
+  Motor › Sorgu (2. parça) › 9
 
 ## Sırada
 
-1. [[Sorgu 2 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-8|MOT-SRG-8]] Mimari denetimin tek girişi hat sırası olsun
+1. [[Sorgu 2 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-9|MOT-SRG-9]] Bekçi öteki projenin adını depo dışındaki listeden arasın
 2. [[Herkese açık sürüm — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-1m|YAY-HER-1m]] Tarayıcıyla paylaşım: harita bitince Claude, Claude in Chrome ile GitHub'da yetenek reposunu açar; About, topics, README docs/YAYIN-METNI.md'den; şimdilik bekler (kişi izni 2026-11-26, başlarken son kez söylenir)
 
 ## Kişi onayı bekliyor (kapı)
@@ -27,4 +27,4 @@ yol-haritasi · %98 (490 / 498 yaprak) · güncellendi 2026-11-30T13:35:17+03:00
 - [[S-0043 yh kos teşhis (dış) git-town hâlâ kurulu değil (gi]] (dis)
 - [[S-0044 yh kos teşhis (dış) Bu madde ancak git-town kurulu]] (dis)
 
-Biten / iptal yaprak: 496
+Biten / iptal yaprak: 498

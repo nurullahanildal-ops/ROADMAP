@@ -53,7 +53,7 @@ class SablonTesti(unittest.TestCase):
         self.yaz("src/ortak.py", DUZ)
         self.yaz("src/ortak2.py", DUZ)
         self.yaz("src/plaka.scad", "cube(10);\n")
-        self.yaz("STATE.md", "# kask\n\n## Amaç\n- Quest taşıyan kask.\n")
+        self.yaz("STATE.md", "# kask\n\n## Amaç\n- Gözlük taşıyan kask.\n")
 
     def test_oneri(self) -> None:
         self.kok.mkdir(parents=True)

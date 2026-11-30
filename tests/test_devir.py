@@ -75,7 +75,7 @@ class DevirTesti(KasaTesti):
         self.assertEqual((e.kademe, e.neden), ("sonnet-medium", "alan efor"))
         e = devir.efor_sec(self.ayar, h, h.madde("ui-ajn-1b"))
         self.assertEqual(e.kademe, "sonnet-medium")
-        islem.ekle(self.ayar, "BE-SES", "Quest protokol çözümü")
+        islem.ekle(self.ayar, "BE-SES", "Gözlük protokol çözümü")
         h = self.harita()
         self.assertEqual(devir.efor_sec(self.ayar, h, h.madde("be-ses-6")).kademe, "opus-high")
         islem.ekle(self.ayar, "BE-SES", "Büyük iş", alanlar={"boyut": "L"})

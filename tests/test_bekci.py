@@ -45,6 +45,20 @@ class BekciTesti(unittest.TestCase):
             yol = p.relative_to(KOK).as_posix()
             self.assertTrue(gizlilik.serbest_mi(yol, YASAK, kamu), f"yol: {yol}")
 
+    def test_obur_proje_adi_yok(self) -> None:
+        """F-0004: öteki projelerin adı (depo dışındaki yer imi / `gizlilik.txt` listesinden; ad depoya yazılmaz) dosya
+        adında ve içerikte geçmez. Listesi olmayan makinede yalnız ilk iki test koşar."""
+        adlar = gizlilik.proje_adlari(KOK, gecici_dahil=False)  # test kasalarının geçici adları sayılmaz
+        for p in _dosyalar():
+            rel = p.relative_to(KOK).as_posix()
+            try:
+                metin = p.read_text(encoding="utf-8", errors="replace").lower()
+            except FileNotFoundError:
+                continue
+            for ad in adlar:
+                self.assertNotIn(ad, rel.lower(), f"yol: {rel}")
+                self.assertNotIn(ad, metin, f"içerik: {rel} (öteki projenin adı)")
+
     def test_icerikte_yok(self) -> None:
         kamu = gizlilik.kamu_kimligi(KOK)  # yazar adı istisnası: kişinin bilerek seçtiği görünen ad (karar / eklenti bilgisi)
         for p in _dosyalar():

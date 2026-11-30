@@ -53,7 +53,7 @@ class SorunTesti(KasaTesti):
 
     def test_karar_ve_dis(self) -> None:
         islem.sorun(self.ayar, "ui-ajn-2b", "liste kaç gün?", "karar")
-        islem.sorun(self.ayar, "be-ses-2", "Quest şarjı bitti", "dis", bekle="şarj")
+        islem.sorun(self.ayar, "be-ses-2", "Gözlük şarjı bitti", "dis", bekle="şarj")
         h = self.harita()
         self.assertEqual((h.madde("ui-ajn-2b").kutu, h.madde("ui-ajn-2b").deger("soru")), ("?", "liste kaç gün?"))
         self.assertEqual((h.madde("be-ses-2").kutu, h.madde("be-ses-2").deger("bekle")), ("!", "şarj"))

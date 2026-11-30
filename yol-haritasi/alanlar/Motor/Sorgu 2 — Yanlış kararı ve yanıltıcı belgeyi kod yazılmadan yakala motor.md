@@ -37,3 +37,9 @@ kod: MOT-SRG
   - kaynak:: K-0168
   - sade:: Mimari denetim adımları her zaman aynı sırada, atlanmadan ilerler.
   - kanit:: test 1517/1517 OK; ruff temiz; mypy (uvx --python 3.12) temiz; test_mimari: Sıradaki backend (MOT-BAS-10b), bulgulara atlamaz; yh sorgula yarim çıktısı ana girişi söyler; dosya: motor/yolharitasi/mimari.py
+- [x] **9** Bekçi öteki projenin adını depo dışındaki listeden arasın [id:: mot-srg-9] ^mot-srg-9
+  - efor:: sonnet-medium
+  - dosyalar:: motor/yolharitasi/gizlilik.py, tests/test_bekci.py, tests/test_amac.py, tests/test_devir.py, tests/test_sablon_3b.py, tests/test_sorun.py, tests/test_sorun_guvenlik.py, tests/test_yarim_uctan_uca.py
+  - kaynak:: F-0004
+  - sade:: Başka projenin adı depoya sızarsa test hemen yakalar, ad depoya yazılmaz.
+  - kanit:: test 1517/1517 OK; ruff temiz; mypy (uvx --python 3.12) temiz; test_bekci 4/4 (test_obur_proje_adi_yok: depo dışı ~/.yolharitasi/gizlilik.txt + yer imleri, geçici test kasaları sayılmaz); git grep -i ad 0 eşleşme; dosya: motor/yolharitasi/gizlilik.py

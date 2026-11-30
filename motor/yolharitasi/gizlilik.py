@@ -128,6 +128,27 @@ def terimler(kok: Path, ek: tuple[str, ...] = ()) -> set[str]:
     ust = kok.parent
     if len(ust.parts) > 1 and ust != ev:
         t.update(_yol_bicimleri(ust))
+    return {x.lower() for x in t if len(x) >= EN_KISA and x.lower() != kok.name.lower()} | proje_adlari(kok)
+
+
+def _gecici_kok(kok: str) -> bool:
+    """Yer imi kökü sistemin geçici dizininde mi (test kasası, scratchpad)."""
+    import tempfile
+
+    if not kok:
+        return False
+    try:
+        Path(kok).resolve().relative_to(Path(tempfile.gettempdir()).resolve())
+    except (ValueError, OSError):
+        return False
+    return True
+
+
+def proje_adlari(kok: Path, gecici_dahil: bool = True) -> set[str]:
+    """Öteki projelerin adları (küçük harf), depo dışından: yer imleri ve elle liste (`~/.yolharitasi/gizlilik.txt`).
+    Ad depoya yazılmadan bekçi testi onu arar (F-0004); bu makinede liste yoksa boş."""
+    kok = kok.resolve()
+    t: set[str] = set()
     kendi = {kok.name.lower()}
     for dizin in _ev_dizinleri():
         yerimi = dizin / "yerimleri.jsonl"
@@ -137,8 +158,8 @@ def terimler(kok: Path, ek: tuple[str, ...] = ()) -> set[str]:
                     k = json.loads(s)
                 except ValueError:
                     continue
-                if not isinstance(k, dict):
-                    continue
+                if not isinstance(k, dict) or (not gecici_dahil and _gecici_kok(str(k.get("kok") or ""))):
+                    continue  # bekçi: testlerin geçici projeleri ("proje kökü") öteki proje değildir
                 for ad in (str(k.get("proje") or ""), Path(str(k.get("kok") or "")).name):
                     if ad and not ad.lower().startswith("tmp"):
                         t.add(ad)

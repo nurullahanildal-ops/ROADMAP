@@ -74,7 +74,7 @@ class GuvenlikSorunTesti(KasaTesti):
         self.assertEqual(i.kod, r["cozum"])
 
     def test_kritik_acikken_baska_sorun_kapaninca_madde_engelli_kalir(self) -> None:
-        islem.sorun(self.ayar, "be-ses-2", "Quest şarjı bitti", "dis", bekle="şarj")
+        islem.sorun(self.ayar, "be-ses-2", "Gözlük şarjı bitti", "dis", bekle="şarj")
         islem.sorun(self.ayar, "be-ses-2", "token sızıyor", "guvenlik", ciddiyet="kritik")
         islem.kapat(self.ayar, "S-0001", "şarj oldu")
         self.assertEqual(self.harita().madde("be-ses-2").kutu, "!", "kritik açık açıkken madde açılmaz")
