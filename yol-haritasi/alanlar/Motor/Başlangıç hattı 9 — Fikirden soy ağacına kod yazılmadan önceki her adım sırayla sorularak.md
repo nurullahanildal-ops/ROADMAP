@@ -38,3 +38,7 @@ efor: opus-high
   - efor:: opus-high
   - sade:: Gündüz işçisinin kendi talimatına da yolda görülen açığı kaydetme kuralı eklenir.
   - bulundu:: mot-bas-37c
+- [ ] **53** Bitiş kartında Mimari ve Sıra satırları yalnız başlık gösteriyor (# Mimari denetim…, # Yeni sıra…), özet yok [id:: mot-bas-53] ^mot-bas-53
+  - efor:: opus-high
+  - sade:: Bitiş kartı mimari ve yeni sıra için başlık değil kısa özet göstersin.
+  - bulundu:: mot-bas-45

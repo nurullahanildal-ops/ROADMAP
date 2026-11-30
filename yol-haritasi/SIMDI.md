@@ -1,15 +1,15 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %97 (463 / 476 yaprak) · güncellendi 2026-11-30T07:33:40+03:00
+yol-haritasi · %97 (464 / 477 yaprak) · güncellendi 2026-11-30T07:54:42+03:00
 
-▶ **[[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-45|MOT-BAS-45]]** Sorgu düzeltmesi: MOT-BAS-2i 'gerçek ikinci projede baştan sona dener' diyor. Kanıt ise sahte STAT · sırada
-  Motor › Başlangıç hattı (8. parça) › 45
+▶ **[[Başlangıç hattı 9 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-52|MOT-BAS-52]]** yh-isci ajan gövdesine güvenlik açığı kayıt satırı (korunan yol, elle) · sırada
+  Motor › Başlangıç hattı (9. parça) › 52
 
 ## Sırada
 
-1. [[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-45|MOT-BAS-45]] Sorgu düzeltmesi: MOT-BAS-2i 'gerçek ikinci projede baştan sona dener' diyor. Kanıt ise sahte STAT
-2. [[Başlangıç hattı 9 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-52|MOT-BAS-52]] yh-isci ajan gövdesine güvenlik açığı kayıt satırı (korunan yol, elle)
+1. [[Başlangıç hattı 9 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-52|MOT-BAS-52]] yh-isci ajan gövdesine güvenlik açığı kayıt satırı (korunan yol, elle)
+2. [[Başlangıç hattı 9 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-53|MOT-BAS-53]] Bitiş kartında Mimari ve Sıra satırları yalnız başlık gösteriyor (# Mimari denetim…, # Yeni sıra…), özet yok
 3. [[Harita 7 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-19c|MOT-HRT-19c]] Geri bağlantılar: bu nota bağlanan notlar; önbellek, dosya değişince düşer (test)
 4. [[Harita 8 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-25|MOT-HRT-25]] Sorgu düzeltmesi: Motor MOT-HRT-15b için 'amaca bağlanmıyor' diyor. Bu yanıltıcı: soru kartı amaçt
 5. [[Harita 8 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-26|MOT-HRT-26]] Eklenti cevap sonucunu panele geri yollasın (cevapsonuc: gönderildi / hata)
@@ -31,4 +31,4 @@ yol-haritasi · %97 (463 / 476 yaprak) · güncellendi 2026-11-30T07:33:40+03:00
 - [[S-0043 yh kos teşhis (dış) git-town hâlâ kurulu değil (gi]] (dis)
 - [[S-0044 yh kos teşhis (dış) Bu madde ancak git-town kurulu]] (dis)
 
-Biten / iptal yaprak: 469
+Biten / iptal yaprak: 470

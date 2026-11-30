@@ -190,5 +190,99 @@ class UctanUcaTesti(KasaTesti):
         self.assertEqual(kar.konu, "altyapi", "notta karar yoksa sorulur")
 
 
+@unittest.skipIf(shutil.which("git") is None, "git yok")
+class TamZincirTesti(unittest.TestCase):
+    """MOT-BAS-45 (K-0158): yarım proje hattının BÜTÜN adımları (keşif, amaç, ağaç, taban, mimari, backend, yapı, bulgular,
+    sorgu, araç, güvenlik, boşluk, toplama, ayıklama, sıra, onay turu, kod kapısı) gerçek komutlarla, `yh yarim --hepsi`
+    ile; örnek biçimi gerçek ikinci projeninki (büyük deponun alt klasörü, commit'siz iş, STATE.md defteri)."""
+
+    def setUp(self) -> None:
+        import tempfile
+
+        from yolharitasi import kurulum
+
+        self.d = Path(tempfile.mkdtemp(prefix="yh-zincir-"))
+        self.addCleanup(shutil.rmtree, self.d, True)
+        ws = self.d / "ws"
+        g = ["git", "-c", "user.name=t", "-c", "user.email=t@t"]
+        (ws / "baska").mkdir(parents=True)
+        (ws / "baska" / "ana.py").write_text("X = 1\n", encoding="utf-8")
+        subprocess.run([*g, "init", "-q", "-b", "main"], cwd=ws, check=True)
+        subprocess.run([*g, "add", "."], cwd=ws, check=True)
+        subprocess.run([*g, "commit", "-q", "-m", "ws: başka proje"], cwd=ws, check=True)
+        self.kok = ws / "kask projesi"
+        for ad, metin in {
+            "STATE.md": STATE,
+            "JOURNAL.md": JOURNAL,
+            "src/govde.py": "# TODO: ped yuvası\nX = 1\n",
+            "src/göz_kenarı.py": "Y = 2\n",
+            "model/kask.scad": "cube(10);\n",
+        }.items():
+            y = self.kok / ad
+            y.parent.mkdir(parents=True, exist_ok=True)
+            y.write_text(metin, encoding="utf-8", newline="\n")
+        kurulum.init(self.kok, "Kask", "KSK")
+        ev = self.d / "ev"
+        for ad, deger in {"USERPROFILE": str(ev), "HOME": str(ev), "CLAUDE_CODE_SESSION_ID": "", "YH_KOS_SURUCU": ""}.items():
+            y = mock.patch.dict(os.environ, {ad: deger})
+            y.start()
+            self.addCleanup(y.stop)
+        limit = mock.patch("yolharitasi.kanca._limit_tazele_baslat")
+        limit.start()
+        self.addCleanup(limit.stop)
+
+    def cli(self, *arg: str) -> tuple[int, str]:
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(io.StringIO()):
+            kod = main(["--kok", str(self.kok), *arg])
+        return kod, out.getvalue()
+
+    def test_butun_zincir_bitise_varir(self) -> None:
+        from yolharitasi import onaytur, zincir
+
+        ayar = yukle(self.kok)
+        kod, cikti = self.cli("yarim", "--hepsi")
+        self.assertEqual(kod, 1, cikti)
+        self.assertIn("sorgu_ajan.md yok", cikti, "ajan çıktısı gereken adımda takılır")
+        (ayar.durum_dizini / "sorgu_ajan.md").write_text("[]\n", encoding="utf-8")
+        for _ in range(4):  # cevap sonrası yeniden koşan adımlar yeni konu açabilir: sonraki tur
+            kod, cikti = self.cli("yarim", "--hepsi")
+            if kod == 0:
+                break
+            tur = onaytur.tur_maddesi(Harita.yukle(ayar), yarim.kurulum_dugumu(ayar))
+            self.assertEqual(tur.kutu, "?", cikti)
+            self.assertEqual(self.cli("cevap", tur.kod, "hepsi")[0], 0)
+        self.assertEqual(kod, 0, cikti)
+        self.assertIn("hat bitti", cikti)
+        self.assertIn(f"{len(yarim.SIRA)}/{len(yarim.SIRA)} adım", cikti)
+        self.assertNotIn("takıldı", cikti)
+        kayitli = set(zincir.oku(ayar)["adimlar"])
+        for kod_ in (
+            "MOT-BAS-2b",
+            "MOT-BAS-2d",
+            "MOT-BAS-2c",
+            "MOT-BAS-10a",
+            "MOT-BAS-10b",
+            "MOT-BAS-10c",
+            "MOT-BAS-10d",
+            "MOT-SRG-1e",
+            "MOT-BAS-26e",
+            "MOT-BAS-38c",
+            "MOT-BAS-2e",
+            "MOT-BAS-36a",
+            "MOT-BAS-2f",
+            "MOT-BAS-2g",
+        ):
+            self.assertIn(kod_, kayitli, f"{kod_} zincire kaydolmadı")
+        self.assertEqual(zincir.bayatlar(ayar), [])
+        self.assertEqual(onaytur.bekleyenler(ayar), [])
+        self.assertEqual([b for b in dogrula(ayar) if b.seviye == "hata"], [])
+        h = Harita.yukle(ayar)
+        self.assertTrue(yenisira.siniflar(h)[0].baslik.startswith("Kaldığımız yer"), "yeni sıra kaldığımız yerden")
+        devir = self.cli("devir")[1]
+        satir = next(s for s in devir.splitlines() if s.startswith("Sırada"))
+        self.assertIn("Kaldığımız yer: k33", satir, "zincir sonu ilk devir kaldığımız yerden")
+
+
 if __name__ == "__main__":
     unittest.main()
