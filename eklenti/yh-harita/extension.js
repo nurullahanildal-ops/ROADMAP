@@ -699,7 +699,10 @@ function activate(context, vscode, calistir) {
       }
       if (m && m.cevap) {
         const args = cevapKomutu(k, m.cevap, bugunTarih(new Date()));
-        if (!args) return;
+        if (!args) { // geçersiz cevap: panel "gönderiliyor…"da kalmasın (MOT-HRT-26)
+          if (panel) panel.webview.postMessage({ cevapsonuc: { kod: String((m.cevap && m.cevap.kod) || ""), ok: false, hata: "geçersiz cevap" } });
+          return;
+        }
         calistir(k, args, (err, out, errout) => {
           if (err) {
             const hata = String(errout || err.message).trim().slice(0, 200);

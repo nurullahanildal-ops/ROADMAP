@@ -121,6 +121,24 @@ console.log(JSON.stringify({sonuc:gelen.filter(g=>g.cevapsonuc).map(g=>g.cevapso
         self.assertEqual(len(o["uyari"]), 1)
         self.assertEqual(o["yenile"], 1)  # yalnız başarıdan sonra panel yenilenir
 
+    def test_gecersiz_cevap_da_panele_doner(self) -> None:  # MOT-HRT-26
+        betik = r"""
+const ext=require(process.argv[1]);let tut=null;const gelen=[];let say=0;
+const vscode={workspace:{workspaceFolders:[{uri:{fsPath:"K"}}],createFileSystemWatcher:()=>({onDidChange(){},onDidCreate(){},onDidDelete(){},dispose(){}})},
+RelativePattern:function(){},ViewColumn:{Beside:2},
+window:{showWarningMessage(){},createWebviewPanel:()=>({reveal(){},onDidDispose(){},webview:{set html(v){},postMessage(m){gelen.push(m);},onDidReceiveMessage:(f)=>{tut=f;}}})},
+commands:{registerCommand:(a,f)=>{vscode.ac=f;}}};
+ext.activate({subscriptions:[]},vscode,(k,args,cb)=>{say++;cb(null,"","");});
+vscode.ac();tut({cevap:{tur:"bilinmez",kod:"A-9",yanit:"a"}});
+console.log(JSON.stringify({sonuc:gelen.filter(g=>g.cevapsonuc).map(g=>g.cevapsonuc),say:say}));"""
+        o = json.loads(node(betik, str(EXT)))
+        self.assertEqual(o["sonuc"], [{"kod": "A-9", "ok": False, "hata": "geçersiz cevap"}])
+        self.assertEqual(o["say"], 0)
+
+    def test_panel_gonderildi_yazar(self) -> None:  # MOT-HRT-26: kartta gönderildi / hata
+        h = (KOK / "harita" / "harita.html").read_text(encoding="utf-8")
+        self.assertIn('cs.ok ? "gönderildi" : "hata: "', h)
+
 
 class UctanUcaTest(KasaTesti):
     def _yh(self, args: list[str]) -> None:

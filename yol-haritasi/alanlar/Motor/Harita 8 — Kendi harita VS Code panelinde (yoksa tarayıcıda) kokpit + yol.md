@@ -53,10 +53,11 @@ kod: MOT-HRT
   - efor:: sonnet-medium
   - bulundu:: mot-hrt-15b
   - kanit:: test 22/22 test_sorgu_tara+test_sorgu_uygula (yeni test_kaynaksiz_D_amactan_sapma_demez); tam takımda 4 hata bu işten bağımsız: K-0124 dosya adı iki test, test_harita_webview iki test (kokpit.js başka işin değişikliği); ruff, mypy temiz; dosya: motor/yolharitasi/sorgu_tara.py D iletisi 'kaynak:: yok', sorgu_uygula.py öneri; K-0099 gereği MOT-HRT-15b kaynak:: eklendi
-- [ ] **26** Eklenti cevap sonucunu panele geri yollasın (cevapsonuc: gönderildi / hata) [id:: mot-hrt-26] ^mot-hrt-26
+- [x] **26** Eklenti cevap sonucunu panele geri yollasın (cevapsonuc: gönderildi / hata) [id:: mot-hrt-26] ^mot-hrt-26
   - efor:: sonnet-medium
   - sade:: Cevap gidince kartta 'gönderildi' ya da hata yazısı görünsün
   - bulundu:: mot-hrt-15b
+  - kanit:: test 12/12 tests/test_harita_cevap.py (yeni: geçersiz cevap da panele cevapsonuc ok:false döner, panel 'gönderildi' / 'hata: …' yazar); ruff temiz; mypy temiz; tam takım 1494 testte 4 hata maddeyle ilgisiz: test_bekci + test_kasa_temiz (K-0124 dosya adı), test_harita_webview x2 (kokpit.js'teki başka işin kaydedilmemiş gezinti değişikliği: window.gezintiYeni yok); elle VS Code denemesi yapılmadı
 - [x] **27** Komut haritası tek kaynak: komut ön bilgisi ve akış tarifleri motor verisinde, haritaveri komutlar alanı (test) [id:: mot-hrt-27] ^mot-hrt-27
   - kaynak:: [[F-0021 Komut haritası komutlar ne yapar ve hangi sırayla verilir]]
   - efor:: sonnet-medium
