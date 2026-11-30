@@ -1189,26 +1189,42 @@ def grup_esleri(ayar: Ayar, h: Harita, m: Madde, en_cok: int) -> list[Madde]:
 
 
 OLCULEMEDI = "ölçülemedi"
-_TOKEN_ALANLARI = ("input_tokens", "cache_read_input_tokens", "cache_creation_input_tokens")
+# MOT-VRM-2a: usage bileşenleri ayrı ölçülür (K-0179). `cache_creation` alt sözlüğü (5 dk / 1 sa) `cache_creation_input_tokens`
+# toplamının dökümüdür, `output_tokens_details` de `output_tokens`ın: ikisi ayrıca sayılmaz.
+BILESENLER = (
+    ("girdi", "input_tokens"),
+    ("cache_okuma", "cache_read_input_tokens"),
+    ("cache_yazma", "cache_creation_input_tokens"),
+    ("cikti", "output_tokens"),
+)
+OLCUM_ALANLARI = ("arac", "token", *(ad for ad, _ in BILESENLER), "model")
 
 
-def _girdi_token(u: object) -> int:
-    return sum(int(u.get(k) or 0) for k in _TOKEN_ALANLARI) if isinstance(u, dict) else 0
+def _bilesenler(u: object) -> dict[str, int]:
+    if not isinstance(u, dict):
+        return {ad: 0 for ad, _ in BILESENLER}
+    return {ad: int(u.get(alan) or 0) for ad, alan in BILESENLER}
 
 
-def _kullanim_topla(olaylar: Iterator[object]) -> dict[str, int] | None:
-    """Claude Code olaylarından (stream-json ya da oturum kaydı satırları) araç çağrısı sayısı + girdi token'ı
-    (input + cache okuma + cache yazma). `result` olayının `usage`ı varsa toplam odur; yoksa asistan iletilerinin
-    `usage`ı ileti kimliğiyle tekilleştirilip toplanır. Asistan iletisi yoksa None: uydurma sayı yok."""
+def _kullanim_topla(olaylar: Iterator[object], ayrinti: bool = False) -> dict[str, Any] | None:
+    """Claude Code olaylarından (stream-json ya da oturum kaydı satırları) araç çağrısı sayısı + token.
+    `token` eski anlamıyla girdi + cache okuma + cache yazma (çıktı hariç). `result` olayının `usage`ı varsa toplam odur
+    (model `modelUsage` anahtarlarından); yoksa asistan iletilerinin `usage`ı ileti kimliğiyle tekilleştirilip (aynı
+    kimliğin son satırı) toplanır. `<synthetic>` gibi gerçek olmayan model adı sayılmaz. Asistan iletisi yoksa None.
+    `ayrinti` (MOT-VRM-2a): bileşenler ve model de döner; yoksa eski biçim `{arac, token}` aynen korunur."""
     araclar: set[str] = set()
-    iletiler: dict[str, int] = {}
-    sonuc: int | None = None
+    iletiler: dict[str, dict[str, int]] = {}
+    modeller: dict[str, str] = {}
+    sonuc: dict[str, int] | None = None
+    sonuc_modelleri: list[str] = []
     asistan = False
     for o in olaylar:
         if not isinstance(o, dict):
             continue
         if o.get("type") == "result" and isinstance(o.get("usage"), dict):
-            sonuc = _girdi_token(o["usage"])
+            sonuc = _bilesenler(o["usage"])
+            if isinstance(o.get("modelUsage"), dict):
+                sonuc_modelleri = sorted(str(k) for k in o["modelUsage"] if not str(k).startswith("<"))
         if o.get("type") != "assistant" or not isinstance(o.get("message"), dict):
             continue
         asistan = True
@@ -1217,11 +1233,20 @@ def _kullanim_topla(olaylar: Iterator[object]) -> dict[str, int] | None:
             if isinstance(c, dict) and c.get("type") == "tool_use":
                 araclar.add(str(c.get("id") or f"#{len(araclar)}"))
         if isinstance(ileti.get("usage"), dict):
-            iletiler[str(ileti.get("id") or f"#{len(iletiler)}")] = _girdi_token(ileti["usage"])
+            kimlik = str(ileti.get("id") or f"#{len(iletiler)}")
+            iletiler[kimlik] = _bilesenler(ileti["usage"])
+            if (ad := str(ileti.get("model") or "")) and not ad.startswith("<"):
+                modeller[kimlik] = ad
     if not asistan:
         return None
-    token = sonuc if sonuc is not None else sum(iletiler.values())
-    return {"arac": len(araclar), "token": token}
+    b = sonuc if sonuc is not None else {ad: sum(x[ad] for x in iletiler.values()) for ad, _ in BILESENLER}
+    olcum: dict[str, Any] = {"arac": len(araclar), "token": b["girdi"] + b["cache_okuma"] + b["cache_yazma"]}
+    if not ayrinti:
+        return olcum
+    olcum.update(b)
+    if adlar := sonuc_modelleri or sorted(set(modeller.values())):
+        olcum["model"] = ",".join(adlar)
+    return olcum
 
 
 def _json_satirlari(metin: str) -> Iterator[object]:
@@ -1234,12 +1259,14 @@ def _json_satirlari(metin: str) -> Iterator[object]:
                 continue
 
 
-def kullanim_ayikla(cikti: str) -> dict[str, int] | None:
+def kullanim_ayikla(cikti: str, ayrinti: bool = False) -> dict[str, Any] | None:
     """`claude -p --output-format stream-json` çıktısından madde ölçümü; okunamazsa None."""
-    return _kullanim_topla(_json_satirlari(cikti))
+    return _kullanim_topla(_json_satirlari(cikti), ayrinti)
 
 
-def alt_ajan_kullanim(ayar: Ayar, baslangic: float | None, oturum: str | None = None) -> dict[str, int] | None:
+def alt_ajan_kullanim(
+    ayar: Ayar, baslangic: float | None, oturum: str | None = None, ayrinti: bool = False
+) -> dict[str, Any] | None:
     """Sohbet içi alt ajan: `<oturum>/subagents/*.jsonl` (başlangıçtan sonra yazılanlar). Oturum ya da dosya yoksa None."""
     from .devir import transcript_yolu
 
@@ -1263,17 +1290,33 @@ def alt_ajan_kullanim(ayar: Ayar, baslangic: float | None, oturum: str | None = 
             with contextlib.suppress(OSError):
                 yield from _json_satirlari(d.read_text(encoding="utf-8", errors="replace"))
 
-    return _kullanim_topla(satirlar())
+    return _kullanim_topla(satirlar(), ayrinti)
 
 
-def _olcum_alani(kullanim: dict[str, int] | None) -> dict[str, object]:
-    return {"arac": kullanim["arac"], "token": kullanim["token"]} if kullanim else {"olcum": OLCULEMEDI}
+def _olcum_alani(kullanim: dict[str, Any] | None) -> dict[str, object]:
+    if not kullanim or "arac" not in kullanim or "token" not in kullanim:
+        return {"olcum": OLCULEMEDI}
+    return {k: kullanim[k] for k in OLCUM_ALANLARI if k in kullanim}
 
 
 def olcum_metni(o: dict[str, Any]) -> str:
-    if "arac" in o and "token" in o:
-        return f"{o['arac']} araç çağrısı · {o['token']} girdi token'ı"
-    return OLCULEMEDI
+    """Eski olay (yalnız `arac` + `token`) eski metni verir; bileşenli olayda döküm eklenir (MOT-VRM-2a)."""
+    if "arac" not in o or "token" not in o:
+        return OLCULEMEDI
+    metin = f"{o['arac']} araç çağrısı · {o['token']} girdi token'ı"
+    if "cikti" in o:
+        metin += f" (yeni {o.get('girdi', 0)} · önbellek okuma {o.get('cache_okuma', 0)}"
+        metin += f" · önbellek yazma {o.get('cache_yazma', 0)} · çıktı {o['cikti']}"
+        metin += (f" · {o['model']}" if o.get("model") else "") + ")"
+    return metin
+
+
+def _bu_kademe(ayar: Ayar, h: Harita, m: Madde, onceki: int) -> str:
+    """Bu denemenin kademesi: ilk deneme `efor_sec`, sonrakiler `_tekrar_kademe` (+1) ile aynı kural."""
+    if onceki <= 0:
+        return efor_sec(ayar, h, m).kademe
+    model, efor, _ = _tekrar_kademe(ayar, h, m)
+    return f"{model}-{efor}"
 
 
 def son_olcum(ayar: Ayar) -> tuple[str, dict[str, Any]] | None:
@@ -1441,19 +1484,24 @@ def _teshis_sonucu(ayar: Ayar, h: Harita, m: Madde, ozet: str, olcum: dict[str, 
     return f"TEŞHİS {m.kod} hata: çözüm maddesi {r.get('cozum')} (P0, sorun {r['sorun']}){not_} · zincir sürer"
 
 
-def kaydet(ayar: Ayar, kimlik: str, ozet: str = "", kullanim: dict[str, int] | None = None) -> str:
+def kaydet(ayar: Ayar, kimlik: str, ozet: str = "", kullanim: dict[str, Any] | None = None) -> str:
     """Alt ajanın işini doğrular: madde kanıtla kapandıysa TAMAM. Değilse deneme sayılır (efor sonraki denemede +1,
     `devir.efor_sec`); ikinci başarısızlıkta TEŞHİS: sonraki paket teşhis turu, sonucu `_teshis_sonucu` işler (MOT-KOS-43).
-    Teşhis bu sorun döngüsünde yapıldıysa engel sorunu açılır ve DUR. Soru açıldıysa ([?]) DUR."""
+    Teşhis bu sorun döngüsünde yapıldıysa engel sorunu açılır ve DUR. Soru açıldıysa ([?]) DUR.
+    MOT-VRM-2a: olaya ölçümün yanında bu denemenin kademesi, sırası ve süresi (sn, canlı kayıttan) yazılır."""
     from . import islem, olay
 
     h = Harita.yukle(ayar)
     m = h.madde(kimlik)
     canli = canli_oku(ayar).get("madde")
+    bas = canli.get("baslangic") if isinstance(canli, dict) and canli.get("id") == m.id else None
     if kullanim is None:  # sürücü kendi ölçümünü verir; sohbet içi alt ajan kaydı subagents/*.jsonl'den
-        bas = canli.get("baslangic") if isinstance(canli, dict) and canli.get("id") == m.id else None
-        kullanim = alt_ajan_kullanim(ayar, float(bas) if isinstance(bas, int | float) else None)
+        kullanim = alt_ajan_kullanim(ayar, float(bas) if isinstance(bas, int | float) else None, ayrinti=True)
     olcum = _olcum_alani(kullanim)
+    onceki = denemeler(ayar, m.id)
+    olcum.update(kademe=_bu_kademe(ayar, h, m, onceki), deneme=onceki + 1)
+    if isinstance(bas, int | float):
+        olcum["sure"] = max(0, round(time.time() - float(bas)))
     canli_temizle(ayar)
     bolme = _bolme_sonucu(ayar, h, m, ozet, olcum)
     if bolme:
@@ -1482,7 +1530,7 @@ def kaydet(ayar: Ayar, kimlik: str, ozet: str = "", kullanim: dict[str, int] | N
     if ihlal:
         dis = ", ".join(ihlal[:8]) + (f" (+{len(ihlal) - 8})" if len(ihlal) > 8 else "")
         ozet = f"yazma sınırı aşıldı, maddenin dosyaları dışında: {dis}. {ozet}".strip()[:OZET_SINIRI * 2]
-        olay.yaz(ayar.durum_dizini, "kos_deneme", id=m.id, ozet=ozet, **olcum)
+        olay.yaz(ayar.durum_dizini, "kos_deneme", id=m.id, sonuc="yazma_siniri", ozet=ozet, **olcum)
         n = denemeler(ayar, m.id)
         if n < DENEME_SINIRI:
             model, efor, devam = _tekrar_kademe(ayar, h, m)
@@ -1506,7 +1554,7 @@ def kaydet(ayar: Ayar, kimlik: str, ozet: str = "", kullanim: dict[str, int] | N
             _taban_yaz(ayar, v)
         olay.yaz(ayar.durum_dizini, "kos_kaydet", id=m.id, sonuc="soru", ozet=ozet or None, **olcum)
         return _dur(f"kişi: {m.kod} soru bekliyor (yh sor bekleyen_sorular)")
-    olay.yaz(ayar.durum_dizini, "kos_deneme", id=m.id, ozet=ozet or None, **olcum)
+    olay.yaz(ayar.durum_dizini, "kos_deneme", id=m.id, sonuc="kapanmadi", ozet=ozet or None, **olcum)
     n = denemeler(ayar, m.id)
     if n < DENEME_SINIRI:
         model, efor, devam = _tekrar_kademe(ayar, h, m)
@@ -2185,7 +2233,8 @@ def _sur(
         # kaydet tabanı siler: önce al
         oto = bool(dal) or koruma.acik_mi(ayar)  # MOT-KOS-50e: gündüz koşusu da commit'ler (K-0139)
         degisen = commit_yollari(ayar, m.id, madde_degisenleri(ayar, m.id), sil=True) if oto else []
-        k = kaydet(ayar, m.id, _ozet(cikti) if rc == 0 else f"claude çıkış {rc}: {_ozet(cikti)}", kullanim_ayikla(cikti))
+        ozet = _ozet(cikti) if rc == 0 else f"claude çıkış {rc}: {_ozet(cikti)}"
+        k = kaydet(ayar, m.id, ozet, kullanim_ayikla(cikti, ayrinti=True))
         if oto and k.startswith("TAMAM"):
             yollar = sorted(set(degisen) | set(koruma.kasa_yollari(ayar, koruma.degisenler(ayar))))
             madde_commit(ayar, Harita.yukle(ayar).madde(m.id), yollar, "yh gece" if gece else "yh kos")
