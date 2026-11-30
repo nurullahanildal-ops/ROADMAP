@@ -3,6 +3,10 @@
 Plan dosyası `planlar/<faktör>.md` (mimari, teknoloji, backend, uiux). Onay: ön bilgide `imza:` gövdenin özetine eşit
 (`govde_imzasi`; onaydan sonra gövde değişirse plan onaysız sayılır). Onaylı planın dolu `##` bölümleri dal maddelerine
 `kaynak:: [[planlar/<faktör>#<bölüm>]]` olarak bağlanır; `yh kaynak` yalnız o bölümü okur (token tasarrufu).
+
+Faktör tablosu şablondan (MOT-BAS-40a): `[[faktor]]` (kod, baslik, sade) ve ortak `faktor_bolum` başlıkları; projenin
+`.yolharitasi.toml` aynı anahtarları bunların yerine geçer. İkisi de yoksa `FAKTORLER` + `VARSAYILAN_BOLUM`. `iskelet`
+planı bu başlıklarla, boş bölümlerle açar (boş bölüm kaynak olmaz; `bolumler` onu saymaz).
 """
 
 from __future__ import annotations
@@ -12,11 +16,14 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from .ayar import Ayar
+from .ayar import Ayar, sablon_oku
 from .bicim import on_bilgi
+from .hata import YhHata
 from .metin import kokler
 
 FAKTORLER = ("mimari", "teknoloji", "backend", "uiux")
+VARSAYILAN_BOLUM = ("Bağlam", "Seçenekler", "Karar", "Yapı", "Riskler", "Açık sorular")
+BOS_BOLUM = "<!-- doldurulacak -->"
 BAGLANMAZ = ("açık sorular",)  # cevapsız soru onaylı karar değildir: kaynak olarak bağlanmaz, okunabilir
 
 
@@ -35,6 +42,65 @@ class Bolum:
     @property
     def kisa(self) -> str:
         return f"{self.faktor}#{self.baslik}"
+
+
+@dataclass(frozen=True)
+class Tanim:
+    kod: str
+    baslik: str
+    sade: str
+    bolumler: tuple[str, ...]
+
+
+def _sablon(ayar: Ayar) -> dict[str, Any]:
+    try:
+        return sablon_oku(ayar.sablon)
+    except YhHata:
+        return {}
+
+
+def tanimlar(ayar: Ayar) -> list[Tanim]:
+    """Faktör tablosu: projenin `[[faktor]]` / `faktor_bolum` anahtarı (varsa), yoksa şablonunki, yoksa varsayılan."""
+    sab = _sablon(ayar)
+    ham_bolum = ayar.ham["faktor_bolum"] if "faktor_bolum" in ayar.ham else sab.get("faktor_bolum")
+    bolum = tuple(str(b).strip() for b in (ham_bolum or VARSAYILAN_BOLUM))
+    if not bolum or any(not b for b in bolum) or len({b.casefold() for b in bolum}) != len(bolum):
+        raise YhHata("faktor_bolum: boş olmayan, tekrarsız bölüm başlıkları gerekli")
+    ham: list[dict[str, Any]] = ayar.ham["faktor"] if "faktor" in ayar.ham else sab.get("faktor") or []
+    if not ham:
+        ham = [{"kod": k, "baslik": k} for k in FAKTORLER]
+    sonuc: list[Tanim] = []
+    for d in ham:
+        kod, baslik = str(d.get("kod") or "").strip(), str(d.get("baslik") or "").strip()
+        if not kod or not baslik:
+            raise YhHata("[[faktor]]: kod ve baslik gerekli")
+        if not all(c.isascii() and (c.isalnum() or c == "-") for c in kod) or kod != kod.lower():
+            raise YhHata(f"[[faktor]] {kod}: kod küçük ASCII harf, rakam ve `-` olur (dosya adı: planlar/<kod>.md)")
+        if any(t.kod == kod for t in sonuc):
+            raise YhHata(f"[[faktor]] {kod}: kod iki kez")
+        sonuc.append(Tanim(kod, baslik, str(d.get("sade") or "").strip(), bolum))
+    return sonuc
+
+
+def kodlar(ayar: Ayar) -> tuple[str, ...]:
+    return tuple(t.kod for t in tanimlar(ayar))
+
+
+def tanim(ayar: Ayar, kod: str) -> Tanim | None:
+    return next((t for t in tanimlar(ayar) if t.kod == kod), None)
+
+
+def iskelet(ayar: Ayar, kod: str) -> str:
+    """Plan gövdesi taslağı: `# <başlık>`, sade açıklama, ortak bölüm başlıkları boş (ön bilgi ve imza 40b'de)."""
+    t = tanim(ayar, kod)
+    if t is None:
+        raise YhHata(f"faktör yok: {kod} (tablo: {', '.join(kodlar(ayar))})")
+    satirlar = [f"# {t.baslik}", ""]
+    if t.sade:
+        satirlar += [t.sade, ""]
+    for b in t.bolumler:
+        satirlar += [f"## {b}", "", BOS_BOLUM, ""]
+    return "\n".join(satirlar)
 
 
 def klasor(ayar: Ayar) -> Path:
@@ -89,8 +155,8 @@ def bolumler(ayar: Ayar, faktor: str) -> list[Bolum]:
 
 
 def planlar(ayar: Ayar) -> dict[str, str]:
-    """Var olan faktör planları → durum (FAKTORLER sırasıyla)."""
-    return {f: d for f in FAKTORLER if (d := durum(ayar, f)) != "yok"}
+    """Var olan faktör planları → durum (faktör tablosu sırasıyla)."""
+    return {f: d for f in kodlar(ayar) if (d := durum(ayar, f)) != "yok"}
 
 
 def onayli_bolumler(ayar: Ayar) -> list[Bolum]:
@@ -100,7 +166,7 @@ def onayli_bolumler(ayar: Ayar) -> list[Bolum]:
 def bul(ayar: Ayar, ad: str, bolum: str) -> tuple[Bolum | None, str]:
     """`[[planlar/<faktör>#<bölüm>]]` (ya da `[[<faktör>#…]]`) → (bölüm, plan durumu). Faktör planı değilse (None, 'yok')."""
     faktor = ad.strip().replace("\\", "/").rsplit("/", 1)[-1]
-    if faktor not in FAKTORLER or (d := durum(ayar, faktor)) == "yok":
+    if faktor not in kodlar(ayar) or (d := durum(ayar, faktor)) == "yok":
         return None, "yok"
     hepsi = bolumler(ayar, faktor)
     b = next((x for x in hepsi if bolum and x.baslik.startswith(bolum)), None) or next(

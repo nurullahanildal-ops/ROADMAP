@@ -4418,3 +4418,13 @@
 {"zaman": "2026-11-30T04:27:00+03:00", "olay": "bitti", "id": "mot-bas-39d", "kanit": "test 8/8 tests/test_guvenlik_al.py (örnek findings.json: eşleme, yeni açık, gerileme, kritik durdurur, ölçüm kanıtıyla kapanış, CLI); dosya: motor/yolharitasi/guvenlik_al.py; ruff + mypy temiz; tam koşu 1431 test, 4 ilgisiz hata (K-0124 dosya adı, Harita.html gezintiYeni) maddenin dosyası değil", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
 {"zaman": "2026-11-30T04:27:00+03:00", "olay": "otomatik_bitti", "id": "mot-bas-39"}
 {"zaman": "2026-11-30T04:27:10+03:00", "olay": "kos_kaydet", "id": "mot-bas-39d", "sonuc": "tamam", "ozet": "Tüm testlerde 4 hata var, bu işin dosyalarından değiller: biri `K-0124 Yazar adı Varez…` karar dosyasının adındaki isim, üçü yeniden üretilen `Harita.html`'deki", "arac": 38, "token": 2200075}
+{"zaman": "2026-11-30T04:27:10+03:00", "olay": "kos_commit", "id": "mot-bas-39d", "sha": "4dee824", "dosya": 13, "onek": "yh kos"}
+{"zaman": "2026-11-30T04:27:10+03:00", "olay": "kos_sur_tur", "id": "mot-bas-39d", "sonuc": "TAMAM"}
+{"zaman": "2026-11-30T04:27:11+03:00", "olay": "kos_sur_bitti", "neden": "motor kodu değişti: sürücü yeni süreçte yeniden başlıyor"}
+{"zaman": "2026-11-30T04:27:11+03:00", "olay": "kos_devret", "pid": 4124, "azami": 72, "kip": "kos"}
+{"zaman": "2026-11-30T04:27:11+03:00", "olay": "kos_sur_basla", "kip": "kos"}
+{"zaman": "2026-11-30T04:27:12+03:00", "olay": "basla", "id": "mot-bas-40a", "zorla": null, "oturum": null, "cakisma_onayli": null}
+{"zaman": "2026-11-30T04:27:13+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261130-042712", "sha": "77b6723f82", "neden": "MOT-BAS-40a öncesi"}
+{"zaman": "2026-11-30T04:45:13+03:00", "olay": "bitti", "id": "mot-bas-40a", "kanit": "test 9/9 (tests.test_faktor_tablo + tests.test_faktor); dosya: sablonlar/yazilim/sablon.toml; dosya: sablonlar/donanim-3b/sablon.toml; dosya: motor/yolharitasi/faktor.py; ruff temiz, mypy temiz; tam koşu 1436 testte 4 kırık, hepsi HEAD'de de kırık (yh kos onceki-test: webview x2, kasa_temiz/bekci K-0124 dosya adı)", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-11-30T04:45:24+03:00", "olay": "ders", "ders": "Şablon TOML dosya sonuna eklenen düz anahtar son tabloya düş"}
+{"zaman": "2026-11-30T04:45:31+03:00", "olay": "kos_kaydet", "id": "mot-bas-40a", "sonuc": "tamam", "ozet": "TOML'da tablodan sonra yazılan anahtar o tabloya düşüyor. Bu tuzağa düştüm, düzelttim ve ders olarak yazdım.", "arac": 29, "token": 1191607}

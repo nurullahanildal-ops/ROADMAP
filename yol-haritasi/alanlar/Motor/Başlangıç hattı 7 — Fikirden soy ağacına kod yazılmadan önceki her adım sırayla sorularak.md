@@ -96,10 +96,11 @@ efor: opus-high
   - kaynak:: [[F-0031 Faktör planları mimari, teknoloji, backend, UI UX düzeni ayrı plan]]
   - sade:: Mimari, teknoloji, backend ve arayüz düzeni için ayrı plan kurulur.
   - efor:: sonnet-medium
-  - [ ] **40a** Şablonda faktör tablosu (mimari, teknoloji, backend, uiux) + bölüm başlıkları [id:: mot-bas-40a] ^mot-bas-40a
+  - [x] **40a** Şablonda faktör tablosu (mimari, teknoloji, backend, uiux) + bölüm başlıkları [id:: mot-bas-40a] ^mot-bas-40a
     - kaynak:: [[F-0031 Faktör planları mimari, teknoloji, backend, UI UX düzeni ayrı plan]]
     - sade:: Her plan aynı bölümlerle başlar: bağlam, seçenekler, karar, yapı, riskler.
     - efor:: opus-high
+    - kanit:: test 9/9 (tests.test_faktor_tablo + tests.test_faktor); dosya: sablonlar/yazilim/sablon.toml; dosya: sablonlar/donanim-3b/sablon.toml; dosya: motor/yolharitasi/faktor.py; ruff temiz, mypy temiz; tam koşu 1436 testte 4 kırık, hepsi HEAD'de de kırık (yh kos onceki-test: webview x2, kasa_temiz/bekci K-0124 dosya adı)
   - [ ] **40b** yh hat planlar komutları: planlar klasöründe dosya, tek tur onay, imza [id:: mot-bas-40b] ^mot-bas-40b
     - kaynak:: [[F-0031 Faktör planları mimari, teknoloji, backend, UI UX düzeni ayrı plan]]
     - sade:: Plan taslağı yazılır, kişi tek soruda onaylar, onay imzayla kaydedilir.
