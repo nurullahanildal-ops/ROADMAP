@@ -68,7 +68,7 @@ efor: opus-high
     - sade:: Yarım projede de güvenlik taraması sıradaki adım olur.
     - efor:: opus-high
     - kanit:: test 7/7 tests/test_guvenlik_yarim.py (sırada araç denetiminden sonra boşluktan önce, adım maddesi açılır, temiz projede zincir kaydı + açık adım maddesine, yeniden taramada imza aynı / sonrası bayatlamaz, kritik açıkta kayıt yok + madde [!] + çözüm bitince sürer, --hepsi bu adımda durur, --tur --kuru reddi) · tam takımda 1395 testten 1391 geçti, 4 kırmızı benimle ilgisiz: test_ad_yok + test_dosya_adinda_yok önceden var (K-0124), test_harita_webview 2 test window.gezintiYeni motor'da tanımsız (başka iş) · ruff + mypy temiz · dosya: motor/yolharitasi/guvenlik.py · dosya: tests/test_guvenlik_yarim.py
-- [ ] **39** Sonda genel denetim [id:: mot-bas-39] ^mot-bas-39
+- [x] **39** Sonda genel denetim [id:: mot-bas-39] ^mot-bas-39
   - kaynak:: [[F-0030 Güvenlik baştan sona kurulumda tara, yolda kaydet]]
   - sade:: Proje sonunda bütün açıklar genel denetimle doğrulanır.
   - efor:: sonnet-medium
@@ -87,10 +87,11 @@ efor: opus-high
     - sade:: Denetime kayıtlı açıklar ve kapsam tek istemde verilir.
     - efor:: opus-high
     - kanit:: test 10/10 tests/test_guvenlik_paket.py (kayıtlı kapsam istemi: açık id/ciddiyet/durum/yer + run-1 repo dışı çıktı + cikti:: + guvenlik_paket olayı, dizin açılmaz; tam kapsam yeni açık avı; run-N sıradaki; --cikti repo içi / göreli reddi; cevapsız + kurulu olmayan araç istem vermez; atla reddi; kurma araçsız + kayıtlıya iner; üçüncü taraf dizinleri + alt modül dışarıda, kendi kod içeride; gizli değer maskelenir; CLI --cikti) · tam takım 1423 testte 4 kırmızı önceden var (test_ad_yok, test_dosya_adinda_yok, webview test_durum_* ikisi) · ruff + mypy temiz · dosya: motor/yolharitasi/guvenlik_paket.py, motor/yolharitasi/cli.py, tests/test_guvenlik_paket.py, docs/TASARIM.md §25
-  - [ ] **39d** yh guvenlik al: findings.json eşle, yeni sorun aç, kanıtla kapat; örnek findings.json ile testler [id:: mot-bas-39d] ^mot-bas-39d
+  - [x] **39d** yh guvenlik al: findings.json eşle, yeni sorun aç, kanıtla kapat; örnek findings.json ile testler [id:: mot-bas-39d] ^mot-bas-39d
     - kaynak:: [[F-0030 Güvenlik baştan sona kurulumda tara, yolda kaydet]]
     - sade:: Denetim sonucu okunur; yeni açık kaydedilir, eskiler eşlenir.
     - efor:: opus-high
+    - kanit:: test 8/8 tests/test_guvenlik_al.py (örnek findings.json: eşleme, yeni açık, gerileme, kritik durdurur, ölçüm kanıtıyla kapanış, CLI); dosya: motor/yolharitasi/guvenlik_al.py; ruff + mypy temiz; tam koşu 1431 test, 4 ilgisiz hata (K-0124 dosya adı, Harita.html gezintiYeni) maddenin dosyası değil
 - [ ] **40** Faktör planı çatısı [id:: mot-bas-40] [dependsOn:: mot-cek-15] ^mot-bas-40
   - kaynak:: [[F-0031 Faktör planları mimari, teknoloji, backend, UI UX düzeni ayrı plan]]
   - sade:: Mimari, teknoloji, backend ve arayüz düzeni için ayrı plan kurulur.

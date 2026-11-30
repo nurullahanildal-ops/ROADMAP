@@ -1130,6 +1130,14 @@ Kod yazılmadan önce yapılacak her şey sırayla, Claude'un sorularıyla kurul
   kendi kodu (bağımlılık, sanal ortam, derleme çıktısı ve git alt modülü dizinleri dışarıda, depoya yazılmaz). Atla, cevapsız
   kapsam ve hazır olmayan araç istem vermez; "kurma"da istem araçsız, kapsam kayıtlıya iner. Maddeye `cikti::`, olay
   `guvenlik_paket`; sıradaki `yh guvenlik al <cikti>/findings.json` (39d).
+  **Denetim sonucu** (MOT-BAS-39d): `yh guvenlik al [findings.json | DIZIN] [--dugum ID]` (yol yoksa maddenin `cikti::`
+  dizini) findings.json'u hoşgörülü okur (kök liste ya da `findings`; başlık, ciddiyet, karar, yer, `S-…` kayıt kimliği;
+  açıklama ve gizli değer kayda yazılmaz, başlık ve yer maskelenir). Karar confirmed / refuted / fixed; belirsiz bulgu
+  işlenmez. Kayıtlı açık: açık + confirmed `dogrulama: dogrulandi`, + refuted `curutuldu` (kapatmak kişiye), + fixed
+  "kapatılabilir"; kapanmış + fixed `dogrulandi`, + refuted `curutuldu`, + confirmed gerileme (yeni kayıt). Kimliksiz
+  confirmed bulgu denetim maddesine `guvenlik` sorunu olur (ciddiyet yoksa orta; aynı başlıkta açık kayıt varsa o doğrulanır).
+  Kritik açık yoksa ve doğrulanacak her kayıt eşlendiyse madde `ölçüm: findings.json …` kanıtıyla kapanır; değilse neden
+  yazılır, madde açık kalır (kapı engelinde eşleme kalır, kapanış komutu verilir). Olay `guvenlik_al`.
 - **Hesap aşaması** (MOT-BAS-1m): hesaplar, maliyet, gizli bilgi, lisans; her zaman kişiye (§8). `yh hat hesap ekle "<ad>" --tur
   hesap|anahtar|barindirma|servis|alanadi --maliyet … [--gizli AD_1,AD_2]` aşamanın altına kalem açar (`hesap::`, `maliyet::`,
   `gizli::`); gizli bilgi yalnız ortam değişkeni adıyla yazılır (`AD=değer` reddedilir, `.env` okunmaz). `yh hat hesap lisans

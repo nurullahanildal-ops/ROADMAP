@@ -1,23 +1,23 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %94 (450 / 476 yaprak) · güncellendi 2026-11-30T04:09:49+03:00
+yol-haritasi · %94 (451 / 476 yaprak) · güncellendi 2026-11-30T04:27:00+03:00
 
-▶ **[[Başlangıç hattı 7 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-39d|MOT-BAS-39d]]** yh guvenlik al: findings.json eşle, yeni sorun aç, kanıtla kapat; örnek findings.json ile testler · sırada
-  Motor › Başlangıç hattı (7. parça) › 39 › 39d
+▶ **[[Başlangıç hattı 7 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-40a|MOT-BAS-40a]]** Şablonda faktör tablosu (mimari, teknoloji, backend, uiux) + bölüm başlıkları · sırada
+  Motor › Başlangıç hattı (7. parça) › 40 › 40a
 
 ## Sırada
 
-1. [[Başlangıç hattı 7 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-39d|MOT-BAS-39d]] yh guvenlik al: findings.json eşle, yeni sorun aç, kanıtla kapat; örnek findings.json ile testler
-2. [[Başlangıç hattı 7 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-40a|MOT-BAS-40a]] Şablonda faktör tablosu (mimari, teknoloji, backend, uiux) + bölüm başlıkları
-3. [[Başlangıç hattı 7 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-40b|MOT-BAS-40b]] yh hat planlar komutları: planlar klasöründe dosya, tek tur onay, imza
-4. [[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-41a|MOT-BAS-41a]] Mimari, backend ve yapı bulguları plan taslağına (var olan, öneri, değişim maliyeti)
-5. [[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-41b|MOT-BAS-41b]] Boşluk analizine planlar aşaması
-6. [[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-42a|MOT-BAS-42a]] Testler ve TASARIM bölümü
-7. [[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-43a|MOT-BAS-43a]] Yön seçimi: hat kararlar istem genişler, amaçtan 3 yön, tek soru
-8. [[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-43b|MOT-BAS-43b]] tokens.json + theme.css + BRAND.md; OKLCH merdiveni; stdlib
-9. [[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-43c|MOT-BAS-43c]] WCAG kontrast kapısı: metin ve arka plan çifti en az 4.5
-10. [[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-43d|MOT-BAS-43d]] Kurulu brandkit ya da ui-ux-pro-max skill'e devir + yh doğrulaması
+1. [[Başlangıç hattı 7 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-40a|MOT-BAS-40a]] Şablonda faktör tablosu (mimari, teknoloji, backend, uiux) + bölüm başlıkları
+2. [[Başlangıç hattı 7 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-40b|MOT-BAS-40b]] yh hat planlar komutları: planlar klasöründe dosya, tek tur onay, imza
+3. [[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-41a|MOT-BAS-41a]] Mimari, backend ve yapı bulguları plan taslağına (var olan, öneri, değişim maliyeti)
+4. [[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-41b|MOT-BAS-41b]] Boşluk analizine planlar aşaması
+5. [[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-42a|MOT-BAS-42a]] Testler ve TASARIM bölümü
+6. [[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-43a|MOT-BAS-43a]] Yön seçimi: hat kararlar istem genişler, amaçtan 3 yön, tek soru
+7. [[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-43b|MOT-BAS-43b]] tokens.json + theme.css + BRAND.md; OKLCH merdiveni; stdlib
+8. [[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-43c|MOT-BAS-43c]] WCAG kontrast kapısı: metin ve arka plan çifti en az 4.5
+9. [[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-43d|MOT-BAS-43d]] Kurulu brandkit ya da ui-ux-pro-max skill'e devir + yh doğrulaması
+10. [[Başlangıç hattı 8 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-44a|MOT-BAS-44a]] Sürüm + brandkit bağı: tasarım ayarında yol ve sürüm, maddelerde brandkit alanı
 
 ## Engelli
 
@@ -31,4 +31,4 @@ yol-haritasi · %94 (450 / 476 yaprak) · güncellendi 2026-11-30T04:09:49+03:00
 - [[S-0043 yh kos teşhis (dış) git-town hâlâ kurulu değil (gi]] (dis)
 - [[S-0044 yh kos teşhis (dış) Bu madde ancak git-town kurulu]] (dis)
 
-Biten / iptal yaprak: 456
+Biten / iptal yaprak: 457
