@@ -24,6 +24,7 @@ from .metin import kokler
 FAKTORLER = ("mimari", "teknoloji", "backend", "uiux")
 VARSAYILAN_BOLUM = ("Bağlam", "Seçenekler", "Karar", "Yapı", "Riskler", "Açık sorular")
 BOS_BOLUM = "<!-- doldurulacak -->"
+UIUX = "uiux"  # tasarım dili (brandkit) bu faktör planına bağlanır (F-0032, MOT-BAS-44c)
 BAGLANMAZ = ("açık sorular",)  # cevapsız soru onaylı karar değildir: kaynak olarak bağlanmaz, okunabilir
 
 
@@ -227,22 +228,40 @@ def eslestir(metin: str, adaylar: list[Bolum]) -> Bolum | None:
     return en[1]
 
 
+def uiux_kaynakli(kaynak: str) -> bool:
+    """`kaynak::` değeri UI/UX faktör planına mı bakıyor (`[[planlar/uiux#…]]` ya da `[[uiux#…]]`)."""
+    ad = kaynak.strip().strip("[]").split("#", 1)[0].replace("\\", "/").rsplit("/", 1)[-1].strip()
+    return ad == UIUX
+
+
 def bagla(ayar: Ayar, n: Any, maddeler: list[Any]) -> list[tuple[str, str]]:
-    """`kaynak::` taşımayan maddelere en uygun onaylı bölümü yazar (not tek seferde yazılır). Dönüş: (madde kodu, bölüm)."""
+    """`kaynak::` taşımayan maddelere en uygun onaylı bölümü yazar (not tek seferde yazılır). Dönüş: (madde kodu, bölüm).
+
+    MOT-BAS-44c: kaynağı UI/UX planı olan (yeni ya da önceden bağlı) maddeye, `[tasarim] surum` varsa ve madde
+    `brandkit::` taşımıyorsa sürüm de yazılır (gözden geçir maddesi hariç);
+    tasarım dili değişince bu maddeler gözden geçir listesine girer (44b).
+    """
     from .bicim import alan_yaz, not_yaz
+    from .brandkit_surum import ALAN, GOZDEN, ayarli
 
     adaylar = onayli_bolumler(ayar)
-    if not adaylar:
+    surum = ayarli(ayar)[1]
+    if not adaylar and not surum:
         return []
     bagli = []
+    yazildi = False
     for m in sorted(maddeler, key=lambda x: x.satir, reverse=True):  # alttan yaz: üstteki satır numaraları kaymaz
-        if m.deger("kaynak"):
-            continue
-        b = eslestir(f"{m.baslik} {m.deger('sade') or ''}", adaylar)
+        kaynak = m.deger("kaynak") or ""
+        b = None if kaynak or not adaylar else eslestir(f"{m.baslik} {m.deger('sade') or ''}", adaylar)
+        uiux = uiux_kaynakli(kaynak) or (b is not None and b.faktor == UIUX)
+        if uiux and surum and not m.deger(ALAN) and not m.deger(GOZDEN):  # gözden geçir maddesi bağlanmaz (44b)
+            alan_yaz(n.satirlar, m, ALAN, surum)  # aynı konuma ekler: kaynak bundan sonra yazılınca üstte kalır
+            yazildi = True
         if b is not None:
             alan_yaz(n.satirlar, m, "kaynak", b.bag)
             bagli.append((m.kod, b.kisa))
-    if bagli:
+            yazildi = True
+    if yazildi:
         not_yaz(n.yol, n.satirlar)
     return list(reversed(bagli))
 
@@ -257,4 +276,8 @@ def ozet_satiri(ayar: Ayar) -> str:
     parca = [f"plan kaynakları (onaylı): {' · '.join(onayli)}"] if onayli else []
     if onaysiz:
         parca.append(f"onaysız plan kaynak olmaz: {', '.join(onaysiz)}")
+    from .brandkit_surum import ayarli
+
+    if p.get(UIUX) == "onayli" and (surum := ayarli(ayar)[1]):
+        parca.append(f"tasarım dili {surum} UI/UX maddelerine bağlanır")
     return "  " + " ; ".join(parca)

@@ -59,7 +59,7 @@ efor: opus-high
     - sade:: Kurulu tasarım aracı varsa üretimi o yapar, sonucu yh denetler.
     - efor:: sonnet-medium
     - kanit:: test 11/11 tests/test_brandkit_devir.py; test 28/28 brandkit+devir; ruff temiz; mypy temiz (108 dosya); dosya: motor/yolharitasi/brandkit_devir.py; dosya: motor/yolharitasi/cli.py (hat kararlar devir | dogrula); tam koşu 4 ilgisiz kırmızı: kasa_temiz (önceden), bekci K-0124 dosya adı, harita_webview gezintiYeni x2
-- [ ] **44** Sürekli güncelleme [id:: mot-bas-44] ^mot-bas-44
+- [x] **44** Sürekli güncelleme [id:: mot-bas-44] ^mot-bas-44
   - kaynak:: [[F-0032 Brandkit oluşturucu token, tema, kontrast]]
   - sade:: Tasarım dili değişince etkilenen arayüz işleri görünür.
   - efor:: sonnet-medium
@@ -73,10 +73,11 @@ efor: opus-high
     - sade:: Sürüm değişince bağlı arayüz işleri için gözden geçirme işi açılır.
     - efor:: sonnet-medium
     - kanit:: test 8/8 (tests.test_brandkit_gozden + test_brandkit_surum); dosya: motor/yolharitasi/brandkit_surum.py; dosya: tests/test_brandkit_gozden.py; ruff temiz, mypy 109 dosya temiz; tam takım 1477 test, 4 ilgisiz hata (test_bekci/test_kasa_temiz yazar adı dosyası, test_harita_webview gezintiYeni)
-  - [ ] **44c** UI/UX faktör planına bağ; bilinen kontrast değerleriyle testler [id:: mot-bas-44c] [dependsOn:: mot-bas-40c] ^mot-bas-44c
+  - [x] **44c** UI/UX faktör planına bağ; bilinen kontrast değerleriyle testler [id:: mot-bas-44c] [dependsOn:: mot-bas-40c] ^mot-bas-44c
     - kaynak:: [[F-0032 Brandkit oluşturucu token, tema, kontrast]]
     - sade:: Tasarım dili arayüz planına bağlanır; testler yazılır.
     - efor:: sonnet-medium
+    - kanit:: test 7/7 tests.test_brandkit_faktor (bilinen WCAG oranları 21/4.54/4.48/7.00/3.95/4.00/8.59/5.14/1.07/6.52 kontrast + devir; kapı #777 4.48 reddi; uiux bağı brandkit sürümü, mimari ve gözden geçir hariç, 44b gözden geçire girer); ruff temiz; mypy 109 dosya temiz; tam takım 1484 test, 4 ilgisiz hata (test_bekci, test_kasa_temiz, test_harita_webview x2; 44b'de de vardı); dosya: motor/yolharitasi/faktor.py; dosya: motor/yolharitasi/bicim.py; dosya: tests/test_brandkit_faktor.py; dosya: docs/TASARIM.md
 - [ ] **45** Sorgu düzeltmesi: MOT-BAS-2i 'gerçek ikinci projede baştan sona dener' diyor. Kanıt ise sahte STAT [id:: mot-bas-45] ^mot-bas-45
   - efor:: sonnet-medium
   - bulundu:: mot-bas-2i

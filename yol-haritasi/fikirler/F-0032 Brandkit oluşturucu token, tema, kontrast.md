@@ -8,7 +8,8 @@ boyut: L
 merdiven: 3
 dogrulandi: evet
 maddeler: mot-bas-43, mot-bas-43a, mot-bas-43b, mot-bas-43c, mot-bas-43d, mot-bas-44, mot-bas-44a, mot-bas-44b, mot-bas-44c
-ilerleme: 7/9
+ilerleme: 9/9
+uygulandi: 2026-11-30
 ---
 # F-0032 Brandkit oluşturucu: token, tema, kontrast; değişince UI işleri gözden geçirilir
 
