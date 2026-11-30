@@ -1070,7 +1070,7 @@ sürüm, `quest3_kask`).
 Kod yazılmadan önce yapılacak her şey sırayla, Claude'un sorularıyla kurulur; plan bitince kod başlar.
 
 - **Aşamalar** şablondadır (`sablonlar/yazilim/sablon.toml` `[[asama]]`; proje kendi listesini `.yolharitasi.toml`'a yazabilir):
-  amac → skill → benzer → indirme → dallar → kararlar → test → hesap → risk → maddeler → duzen → kapanis.
+  amac → skill → benzer → indirme → dallar → kararlar → test → guvenlik → hesap → risk → maddeler → duzen → sorgu → kapanis.
 - **`yh hat kur --alan <KAT-ALAN> [--dal UI,BE]`** aşamaları bir üst madde altında zincir olarak açar (`hat::`, `asama::`). Son aşama
   `kapi:: kod` + `kisi:: onay` taşır; kişi onayı (`onay::`) ve kanıtla kapanır (`onay::` yoksa `bitti` reddedilir, `[ ]`
   ya da `--zorla` ile başlamış olsa da).
@@ -1101,6 +1101,23 @@ Kod yazılmadan önce yapılacak her şey sırayla, Claude'un sorularıyla kurul
   uygula` `[tarif]` ve `[bitti] tanim`'i `.yolharitasi.toml`'a yazar (öteki anahtarlar kalır; TOML bozulacaksa dokunmaz) ve test
   iskeleti maddesini açar (`iskelet:: test`, `oncelik:: P0`, komutlar `dogrulama::`): kod kapısı açılınca ilk iş odur, komutlar
   geçmeden kapanmaz. Komut maddeleri `kişi: onay K-NNNN` kanıtıyla kapanır, aşama kendiliğinden.
+- **Güvenlik aşaması** (MOT-BAS-38a, F-0030): kişiye sorulmaz. `yh guvenlik tara [--dugum ID] [--kuru]` `backend.py`
+  taramasının gizli bilgi, git ve SQL birleştirme bulgularını aşamaya `guvenlik` sorunu yazar (git'te gizli dosya ve biçimli
+  anahtar `kritik`, parola ataması ve SQL birleştirme `yuksek`, `.gitignore` dışı gizli dosya `orta`; değer yazılmaz, yalnız
+  tür ve dosya:satır). Açık kayıt aynı başlıkla yeniden yazılmaz; kapanmış açık geri gelirse yeni kayıt. Kritik açık aşamayı
+  `[!]` yapar; yoksa `yh hat guvenlik` kapanış kanıtını önerir (`ölçüm: guvenlik tara N açık, kritik açık 0`). Boşluk
+  analizinde motor işi (`bosluk._guvenlik`).
+  Yarım projede (MOT-BAS-38c) aynı tarama zincir adımıdır: `yh guvenlik tara --tur [--dugum ID]` araç denetiminden sonra,
+  boşluktan önce (`yarim.SIRA`); açıklar kurulumun güvenlik adımı maddesine bağlanır (yoksa kurulum düğümüne). Kritik açık
+  yokken zincir kaydı yazılır (çıktı açık kayıt listesi: durum aynıysa imza aynı, sonrası bayatlamaz); varsa kayıt yok, komut
+  1 döner, `yh yarim --hepsi` bu adımda durur ve adım maddesi `[!]` kalır; düzeltilip kapatılınca aynı komut sürer.
+  **Son denetim maddesi** (MOT-BAS-39a): şablonun `[[son_madde]]` listesi (proje `[[son_madde]]` ile değiştirir, `son_madde =
+  []` açmaz) `yh hat kur` ile (kısa hat değil) hattın alanına üst düzey madde açar: `evre:: son` + `sonmadde:: <kod>`; son evre
+  kapısı onu proje bitene kadar bekletir. `soru` taşıyan madde `yh basla` ile başlarken soruyu her zaman kişiye sorar (önceki
+  karar ve otonom kapsam geçmez; `{acik}` = açık güvenlik sorunu sayısı), madde `[?]` olur; cevap `karar::` olarak kalır,
+  yeniden başlarken sorulmaz. İlki `guvenlik-denetim`: kapsam kayıtlı N açık + tam denetim / yalnız kayıtlılar / atla.
+  `yh guvenlik denetim [--alan KAT-ALAN]` durumu ve sıradaki adımı söyler (madde yoksa açar; atlandıysa kapanış kanıtı
+  `kişi: atla K-…`); `yh guvenlik denetim sor` başlamış cevapsız maddeye soruyu sorar.
 - **Hesap aşaması** (MOT-BAS-1m): hesaplar, maliyet, gizli bilgi, lisans; her zaman kişiye (§8). `yh hat hesap ekle "<ad>" --tur
   hesap|anahtar|barindirma|servis|alanadi --maliyet … [--gizli AD_1,AD_2]` aşamanın altına kalem açar (`hesap::`, `maliyet::`,
   `gizli::`); gizli bilgi yalnız ortam değişkeni adıyla yazılır (`AD=değer` reddedilir, `.env` okunmaz). `yh hat hesap lisans
@@ -1209,7 +1226,8 @@ Kod yazılmadan önce yapılacak her şey sırayla, Claude'un sorularıyla kurul
   Kişi `/yh-sorgula` yazmaz. Yarım hatlı projede açık KRİTİK sorgu bulgusu kod kapısını kapalı tutar (`sira.yarim_kritik`).
   **Tek komut** (MOT-BAS-46, K-0154): `yh yarim --hepsi` adımları `yarim.SIRA` sırasıyla, her birini kendi komutuyla koşar
   (`yarim_hepsi.py`). Kayıtlı ve bayat olmayan adım atlanır; yeniden koşunca kalan yerden sürer. Takılınca durur, adımı ve
-  nedeni yazar (çıkış 1): komut hatası, yazılmayan zincir kaydı, ajan çıktısı bekleyen sorgu bulgusu, kişide bekleyen onay turu.
+  nedeni yazar (çıkış 1): komut hatası, yazılmayan zincir kaydı, ajan çıktısı bekleyen sorgu bulgusu, açık kritik güvenlik
+  açığı (MOT-BAS-38c), kişide bekleyen onay turu.
   Biten adımın `hat:: yarim` maddesi kanıtla kapanır; kos o maddelerin paketine bu komutu yazar. Ağaçtan önce düğüm yoksa amaç
   sorusu düğümsüz ertelenir, ağaç kurulumu açınca ona bağlanır. Cevaptan sonra yeniden koşan adım yeni konu ertelerse kapanan
   turun yanına sonraki tur maddesi açılır. Gerçek yarım projede (kopya; belge + betik, test komutu yok) üç koşu ve iki cevapla

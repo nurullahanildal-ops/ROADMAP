@@ -72,10 +72,11 @@ efor: opus-high
   - kaynak:: [[F-0030 Güvenlik baştan sona kurulumda tara, yolda kaydet]]
   - sade:: Proje sonunda bütün açıklar genel denetimle doğrulanır.
   - efor:: sonnet-medium
-  - [ ] **39a** Son evre maddesi şablondan; kapsam sorusu her zaman kişiye (kayıtlı açıklar + tam denetim, yalnız kayıtlılar, atla) [id:: mot-bas-39a] [dependsOn:: mot-cek-14b] ^mot-bas-39a
+  - [x] **39a** Son evre maddesi şablondan; kapsam sorusu her zaman kişiye (kayıtlı açıklar + tam denetim, yalnız kayıtlılar, atla) [id:: mot-bas-39a] [dependsOn:: mot-cek-14b] ^mot-bas-39a
     - kaynak:: [[F-0030 Güvenlik baştan sona kurulumda tara, yolda kaydet]]
     - sade:: Son denetimin kapsamı başlamadan önce her zaman kişiye sorulur.
     - efor:: opus-high
+    - kanit:: test 8/8 tests/test_son_madde.py (şablonda guvenlik-denetim 3 kapsam öneri önde; hat kur alana evre:: son + sonmadde:: açar, kapı bekletir, yeniden açmaz; proje son_madde = [] açmaz; yh basla kapsam sorusunu her zaman kişiye sorar: önceki proje kararı + otonom kapsam geçmez, {acik} sayısı dolar, madde [?]; cevap karar:: yazar, yeniden başlarken sormaz; atla kapanış kanıtı önerir; başka madde sormaz; yh guvenlik denetim --alan açar + sor; CLI) · ilgili 61/61 (son_madde, guvenlik_tara, hat, son_kapisi, guvenlik_yarim) · tam takım 1403 testte 4 kırmızı önceden var (test_ad_yok, test_dosya_adinda_yok, webview test_durum_* ikisi) · ruff + mypy temiz · dosya: motor/yolharitasi/sonmadde.py, hat.py, islem.py, bicim.py, cli.py; sablonlar/yazilim/sablon.toml, sablonlar/donanim-3b/sablon.toml; docs/TASARIM.md §25
   - [ ] **39b** Skill kurulu mu bak; değilse kurulum onayı (proje ya da global) [id:: mot-bas-39b] [dependsOn:: ekl-kur-6] ^mot-bas-39b
     - kaynak:: [[F-0030 Güvenlik baştan sona kurulumda tara, yolda kaydet]]
     - sade:: Denetim aracı kurulu değilse kurmak için kişiden onay alınır.
