@@ -1206,6 +1206,60 @@ def _bilesenler(u: object) -> dict[str, int]:
     return {ad: int(u.get(alan) or 0) for ad, alan in BILESENLER}
 
 
+# MOT-VRM-2b (R-17): okuma araçlarının yol alanları; komut araçlarında komut metnindeki uzantılı sözcükler aday olur,
+# yalnız depoda gerçekten var olan dosya sayılır (`paket_isabeti`).
+_OKUMA_ARACLARI = {"Read": ("file_path",), "Grep": ("path",), "Glob": ("path",), "NotebookRead": ("notebook_path",)}
+_KOMUT_ARACLARI = ("Bash", "PowerShell")
+_YOL_ADAYI = re.compile(r"[\w.~/\\:-]*[\w-]\.[A-Za-z0-9]{1,8}\b")
+
+
+def _okuma_adaylari(c: dict[str, Any]) -> list[str]:
+    ad = str(c.get("name") or "")
+    g = c.get("input")
+    if not isinstance(g, dict):
+        g = {}
+    if ad in _OKUMA_ARACLARI:
+        return [str(g[k]) for k in _OKUMA_ARACLARI[ad] if g.get(k)]
+    if ad in _KOMUT_ARACLARI and isinstance(g.get("command"), str):
+        return [t.strip("'\"`") for t in _YOL_ADAYI.findall(g["command"])]
+    return []
+
+
+def _depo_yolu(kok: Path, aday: str) -> str | None:
+    """Aday yolu köke göreli `/` biçimine çevirir; depoda dosya değilse ya da kök dışındaysa None. `/c/...` (Git Bash) de."""
+    if m := re.match(r"^/([A-Za-z])/(.*)$", aday):
+        aday = f"{m.group(1)}:/{m.group(2)}"
+    try:
+        p = Path(aday)
+        g = (p if p.is_absolute() else kok / p).resolve().relative_to(kok.resolve()).as_posix()
+    except (OSError, ValueError):
+        return None
+    return g if g != "." and (kok / g).is_file() else None
+
+
+def paket_isabeti(ayar: Ayar, m: Madde, adaylar: list[str]) -> dict[str, object]:
+    """Paketin önerdiği yollar (`dosyalar::`, klasör öneki dahil) ile oturumda okunan depo dosyaları: ortak, eksik (okundu ama
+    önerilmedi), okunmayan (önerildi ama okunmadı). Olaya yalnız sayılar ve en çok 5 eksik örnek yazılır."""
+    from .sira import dosyalar
+
+    okunan = sorted({y for a in adaylar if (y := _depo_yolu(ayar.kok, a))})
+    oneri = sorted({d.rstrip("/") for d in dosyalar(m) if d.strip().rstrip("/")})
+
+    def kapsar(d: str, y: str) -> bool:
+        return y == d or y.startswith(d + "/")
+
+    eksik = [y for y in okunan if not any(kapsar(d, y) for d in oneri)]
+    okunmayan = [d for d in oneri if not any(kapsar(d, y) for y in okunan)]
+    return {
+        "onerilen": len(oneri),
+        "okunan": len(okunan),
+        "ortak": len(okunan) - len(eksik),
+        "eksik": len(eksik),
+        "okunmayan": len(okunmayan),
+        "eksik_ornek": eksik[:5],
+    }
+
+
 def _kullanim_topla(olaylar: Iterator[object], ayrinti: bool = False) -> dict[str, Any] | None:
     """Claude Code olaylarından (stream-json ya da oturum kaydı satırları) araç çağrısı sayısı + token.
     `token` eski anlamıyla girdi + cache okuma + cache yazma (çıktı hariç). `result` olayının `usage`ı varsa toplam odur
@@ -1217,6 +1271,7 @@ def _kullanim_topla(olaylar: Iterator[object], ayrinti: bool = False) -> dict[st
     modeller: dict[str, str] = {}
     sonuc: dict[str, int] | None = None
     sonuc_modelleri: list[str] = []
+    okunan: set[str] = set()
     asistan = False
     for o in olaylar:
         if not isinstance(o, dict):
@@ -1232,6 +1287,8 @@ def _kullanim_topla(olaylar: Iterator[object], ayrinti: bool = False) -> dict[st
         for c in ileti.get("content") or []:
             if isinstance(c, dict) and c.get("type") == "tool_use":
                 araclar.add(str(c.get("id") or f"#{len(araclar)}"))
+                if ayrinti:
+                    okunan.update(_okuma_adaylari(c))
         if isinstance(ileti.get("usage"), dict):
             kimlik = str(ileti.get("id") or f"#{len(iletiler)}")
             iletiler[kimlik] = _bilesenler(ileti["usage"])
@@ -1243,7 +1300,7 @@ def _kullanim_topla(olaylar: Iterator[object], ayrinti: bool = False) -> dict[st
     olcum: dict[str, Any] = {"arac": len(araclar), "token": b["girdi"] + b["cache_okuma"] + b["cache_yazma"]}
     if not ayrinti:
         return olcum
-    olcum.update(b)
+    olcum.update(b, okunan=sorted(okunan))  # `okunan` ham aday listesi: olaya yazılmaz, `paket_isabeti`ne girer
     if adlar := sonuc_modelleri or sorted(set(modeller.values())):
         olcum["model"] = ",".join(adlar)
     return olcum
@@ -1500,6 +1557,8 @@ def kaydet(ayar: Ayar, kimlik: str, ozet: str = "", kullanim: dict[str, Any] | N
     olcum = _olcum_alani(kullanim)
     onceki = denemeler(ayar, m.id)
     olcum.update(kademe=_bu_kademe(ayar, h, m, onceki), deneme=onceki + 1)
+    if kullanim and isinstance(kullanim.get("okunan"), list):  # MOT-VRM-2b: paket isabeti
+        olcum["isabet"] = paket_isabeti(ayar, m, [str(x) for x in kullanim["okunan"]])
     if isinstance(bas, int | float):
         olcum["sure"] = max(0, round(time.time() - float(bas)))
     canli_temizle(ayar)

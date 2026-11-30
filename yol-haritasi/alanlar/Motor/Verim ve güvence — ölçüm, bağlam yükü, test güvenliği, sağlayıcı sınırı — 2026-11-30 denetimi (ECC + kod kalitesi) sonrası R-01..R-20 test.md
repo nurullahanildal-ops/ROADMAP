@@ -43,12 +43,13 @@ Amaç: 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20: test çalı
     - dosyalar:: motor/yolharitasi/kos.py, tests/test_kos_olcum.py
     - sade:: Ucuz önbellek okuması pahalı yeni girdiyle karışmadan ölçülür.
     - kanit:: test 299/299 (kos, ara, bitis, istek, gece, rapor, sonu, yapilanlar, bekci, ikinci, devir, kanca modülleri; yeni tests/test_kos_olcum.py 9 test) · ruff temiz · mypy 109 dosya temiz · ölçüm: gerçek alt ajan kaydı alan şekli doğrulandı (input / cache_creation / cache_read / output; cache_creation alt sözlüğü sayılmaz) · dosya: motor/yolharitasi/kos.py
-  - [ ] **2b** Paket isabeti: pakette önerilen dosyalar ile oturumda gerçekten okunanlar karşılaştırılsın (R-17) [id:: mot-vrm-2b] ^mot-vrm-2b
+  - [x] **2b** Paket isabeti: pakette önerilen dosyalar ile oturumda gerçekten okunanlar karşılaştırılsın (R-17) [id:: mot-vrm-2b] ^mot-vrm-2b
     - kabul:: paketin dosyalar / yerler yolları çıkarılır; kayıttaki Read / Grep / Glob yolları çıkarılır; isabet = kesişim / önerilen, fazla = okunan - önerilen; olaya yazılır; testli
     - boyut:: M
     - efor:: opus-high
     - dosyalar:: motor/yolharitasi/kos.py, tests/test_kos_isabet.py
     - sade:: İşe verilen dosya listesinin ne kadarı işe yaradı, ne eksikti ölçülür.
+    - kanit:: test 271/271 (kos*, ara, bitis, istek, gece, rapor, sonu, yapilanlar, ikinci, devir; yeni tests/test_kos_isabet.py 4 test) · ruff temiz · mypy 109 dosya temiz · ölçüm: gerçek 6 alt ajan kaydında okunan depo dosyası 0-21, taze girdi 28-36 / cache okuma 0,1-1,4 milyon token · dosya: motor/yolharitasi/kos.py
   - [ ] **2c** A/B benchmark protokolü ve ölçüm özeti; koşu kişi onaylı (R-02) [id:: mot-vrm-2c] [dependsOn:: mot-vrm-2a, mot-vrm-2b] ^mot-vrm-2c
     - kabul:: protokol TASARIM'da (K-0177: yeni belge yok): 10-20 kapanmış madde, aynı commit, ayrı worktree, aynı model/efor, kol başına en az 3 tekrar, medyan + IQR, başarı oranı farklıysa kıyas geçersiz; ölçülmüş olaylardan özet; pahalı koşu başlatılmaz
     - boyut:: M
