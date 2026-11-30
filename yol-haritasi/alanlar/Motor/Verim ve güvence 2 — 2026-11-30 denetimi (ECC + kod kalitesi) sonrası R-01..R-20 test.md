@@ -6,13 +6,14 @@ efor: sonnet-medium
 ---
 # Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı (2. parça)
 
-- [ ] **3b** yh hat durum yalnız ilgili aşamanın hat.md bölümünü versin (R-04) [id:: mot-vrm-3b] ^mot-vrm-3b
+- [x] **3b** yh hat durum yalnız ilgili aşamanın hat.md bölümünü versin (R-04) [id:: mot-vrm-3b] ^mot-vrm-3b
   - ust:: mot-vrm-3
   - kabul:: hat durum açık aşamanın reference/hat.md bölümünü ≤ 4 KB verir; aşama adı ↔ başlık eşlemesi testli; bölüm yoksa ne okunacağını söyler; SKILL bütün hat.md yerine bu yolu gösterir
   - boyut:: M
   - efor:: opus-high
-  - dosyalar:: motor/yolharitasi/hat.py, skills/yh/SKILL.md, tests/test_hat_bolum.py
+  - dosyalar:: motor/yolharitasi/hat.py, motor/yolharitasi/cli.py, skills/yh/SKILL.md, tests/test_hat_bolum.py
   - sade:: Başlangıç hattında yalnız o adımın talimatı okunur, bütün dosya değil.
+  - kanit:: test 137/137 (hat*, yarim*, cli, komut, eklenti, skill, sablon; yeni tests/test_hat_bolum.py 4 test) · ruff temiz · mypy temiz · ölçüm: hat.md 45388 bayt yerine aşama başına en çok 2364 bayt bölüm (33 bölüm, hepsi 4096 altında; token etkisi benchmarkla doğrulanmadı) · dosya: motor/yolharitasi/hat.py · dosya: skills/yh/SKILL.md
 - [ ] **4** Aşama 3 — bağlam penceresi ve mekanik oturum kaydı (R-05, R-06, R-11) [id:: mot-vrm-4] [dependsOn:: mot-vrm-1] ^mot-vrm-4
   - kabul:: bilinmeyen pencere yanlış hesaplanmıyor; ara kayıt model çağırmıyor; PreCompact ve Stop kayıtları çakışmıyor; oturum durumu geri yüklenebiliyor; hesap geçişi ve devir bozulmuyor
   - boyut:: M

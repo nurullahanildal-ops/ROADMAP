@@ -213,7 +213,57 @@ def _hat_durumu(h: Harita, ust: Any) -> str:
         isaret = "▶" if m is simdiki else " "
         satirlar.append(f"{isaret} [{m.kutu}] {m.deger('asama') or '-':9} {m.kod} {m.baslik[:80]}")
     satirlar.append("kod kapısı: " + ("AÇIK" if kapi_acik else f"kapalı (sıradaki aşama {simdiki.kod if simdiki else '-'})"))
+    if simdiki is not None and simdiki.deger("asama"):  # MOT-VRM-3b: bütün hat.md değil, yalnız bu aşamanın bölümü
+        satirlar.append(f"talimat: yh hat bolum {simdiki.deger('asama')} (≤ 4 KB)")
     return "\n".join(satirlar)
+
+
+# --- aşama talimatı (MOT-VRM-3b, R-04): reference/hat.md'den yalnız bir bölüm ----------------------------------------
+
+HAT_BELGESI = Path(__file__).resolve().parents[2] / "skills" / "yh" / "reference" / "hat.md"
+BOLUM_SINIRI = 4096
+
+
+def _siradaki_asama(h: Harita) -> str:
+    """Seçili ya da ilk açık hattın bitmemiş ilk aşamasının kodu; yoksa boş."""
+    secili = _SECILI.get()
+    ustler = [h.madde(secili)] if secili else acik_hatlar(h) or hat_ustleri(h)
+    for ust in ustler:
+        for m in ust.cocuklar:
+            if h.etkin(m) not in BITMIS and m.deger("asama"):
+                return str(m.deger("asama"))
+    return ""
+
+
+def bolum(ayar: Ayar, ad: str = "", yol: Path | None = None) -> str:
+    """`yh hat bolum [aşama]`: hat.md'den yalnız bir `## ` bölümü (≤ 4 KB) ve kaynak satırı. `ad` boşsa açık hattın sıradaki
+    aşaması. Önce aşama kodu (`## <kod>:`), sonra başlıkta geçen metin (büyük / küçük harf duyarsız)."""
+    yol = yol or HAT_BELGESI
+    if not ad:
+        ad = _siradaki_asama(Harita.yukle(ayar))
+        if not ad:
+            return "açık hat aşaması yok: yh hat bolum <aşama> (ör. amac, dallar, kapanis)"
+    try:
+        metin = yol.read_text(encoding="utf-8")
+    except OSError:
+        return f"hat belgesi okunamadı: {yol}"
+    parcalar = [p for p in re.split(r"(?m)^(?=## )", metin) if p.startswith("## ")]
+    aranan = " ".join(ad.split()).lower()
+    secim = next((p for p in parcalar if p.lower().startswith(f"## {aranan}:")), None)
+    asama = dict(asamalar(ayar))
+    if secim is None and aranan in asama:  # aşama kodu ama ayrı bölümü yok: başka bölümün metnine düşülmez
+        return f"{ad}: hat.md'de ayrı bölüm yok · aşama: {asama[aranan]}"
+    secim = secim or next((p for p in parcalar if aranan in p.splitlines()[0].lower()), None)
+    if secim is None:
+        kodlar = [m.group(1) for p in parcalar if (m := re.match(r"## (\w+):", p))]
+        return f"bölüm yok: {ad} · aşamalar: {', '.join(kodlar)}"
+    satir = metin[: metin.index(secim)].count("\n") + 1
+    kaynak = f"\n\n(kaynak: skills/yh/reference/hat.md satır {satir})"
+    govde = secim.strip()
+    sinir = BOLUM_SINIRI - len(kaynak.encode("utf-8")) - 4
+    if len(govde.encode("utf-8")) > sinir:
+        govde = govde.encode("utf-8")[:sinir].decode("utf-8", errors="ignore") + " …"
+    return govde + kaynak
 
 
 # --- skill aşaması (MOT-BAS-1b): kurulu skill'ler + `npx skills find`; kurma kişiye sorulur ---------------------------

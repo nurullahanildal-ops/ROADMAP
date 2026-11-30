@@ -462,7 +462,7 @@ def _ayristirici() -> argparse.ArgumentParser:
     k = alt.add_parser("hat", help="başlangıç hattı: aşamalar + kod kapısı (F-0001)")
     eylemler = ["kur", "durum", "skill", "benzer", "indirme", "dallar", "kararlar", "planlar", "test", "hesap", "risk"]
     eylemler += ["maddeler"]
-    eylemler += ["guvenlik", "duzen", "sorgu", "kapanis"]
+    eylemler += ["guvenlik", "duzen", "sorgu", "kapanis", "bolum"]  # bolum: aşama talimatı, MOT-VRM-3b
     k.add_argument("eylem", choices=eylemler)
     k.add_argument(
         "alt",
@@ -929,6 +929,8 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
                 print(guvenlik.asama_durumu(ayar))
             elif a.eylem == "kapanis":
                 print(_hat_kapanis(a, ayar, hat))
+            elif a.eylem == "bolum":
+                print(hat.bolum(ayar, " ".join(a.alt)))
             else:
                 print(hat.durum(ayar))
     else:

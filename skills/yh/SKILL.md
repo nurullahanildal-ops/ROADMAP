@@ -38,7 +38,7 @@ CLAUDE.md'deki kurallar (§8 onay, push, gizli dosya, korunan yollar) geçerlidi
 ## Komutlar
 
 `simdi` · `sira` · `goster <ID>` · `basla [ID]` · `bitti <ID> --kanit` · `iptal <ID> --neden` · `ekle` · `sorun` · `kapat <S-ID>` ·
-`cevap` · `bagla` · `oncelik` · `yeniden` / `uygula` · `hat kur|durum|skill|benzer|indirme` (başlangıç hattı, kod kapısı) · `kos sonraki|kaydet|durum|sur|devret|yurut` (plan yürütücü, `/yh-kos`, `reference/kos.md`) · `kilometre` · `faz ayir|uygula` (fazlı prompt, `reference/hat.md`) · `devir` · `yer <katman> <ID>` · `yayinla` · `plan` · `karar` · `rapor` ·
+`cevap` · `bagla` · `oncelik` · `yeniden` / `uygula` · `hat kur|durum|bolum|skill|benzer|indirme` (başlangıç hattı, kod kapısı) · `kos sonraki|kaydet|durum|sur|devret|yurut|olcum` (plan yürütücü, `/yh-kos`, `reference/kos.md`) · `kilometre` · `faz ayir|uygula` (fazlı prompt, `reference/hat.md`) · `devir` · `yer <katman> <ID>` · `yayinla` · `plan` · `karar` · `rapor` ·
 `anlik` · `fikir …` · `uret` · `ac` (harita paneli) · `katman` · `saglik [--cift]` · `dogrula`
 
-Ayrıntı yalnız gerekince: `reference/bicim.md` (madde biçimi), `siralama.md`, `beyin.md`, `devir.md`, `dosya.md`, `fikir.md`, `hat.md`, `kos.md`, `sorgula.md`, `topla.md` (dağınık dal / stash / yedek klasör toplama).
+Ayrıntı yalnız gerekince: `reference/bicim.md` (madde biçimi), `siralama.md`, `beyin.md`, `devir.md`, `dosya.md`, `fikir.md`, `hat.md` (bütünü değil: `hat bolum [aşama]` yalnız o aşamayı verir, ≤ 4 KB), `kos.md`, `sorgula.md`, `topla.md` (dağınık dal / stash / yedek klasör toplama).
