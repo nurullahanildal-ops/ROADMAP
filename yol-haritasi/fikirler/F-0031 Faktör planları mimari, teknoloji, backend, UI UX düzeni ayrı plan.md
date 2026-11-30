@@ -8,7 +8,7 @@ boyut: L
 merdiven: 3
 dogrulandi: evet
 maddeler: mot-bas-40, mot-bas-40a, mot-bas-40b, mot-bas-40c, mot-bas-41, mot-bas-41a, mot-bas-41b, mot-bas-42, mot-bas-42a
-ilerleme: 4/9
+ilerleme: 5/9
 ---
 # F-0031 Faktör planları: mimari, teknoloji, backend, UI/UX düzeni ayrı plan
 

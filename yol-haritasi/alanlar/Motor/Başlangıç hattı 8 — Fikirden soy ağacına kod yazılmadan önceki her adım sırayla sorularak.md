@@ -16,10 +16,11 @@ efor: opus-high
   - kaynak:: [[F-0031 Faktör planları mimari, teknoloji, backend, UI UX düzeni ayrı plan]]
   - sade:: Yarım projede var olan mimari ve kod düzeni plana yazılır.
   - efor:: sonnet-medium
-  - [ ] **41a** Mimari, backend ve yapı bulguları plan taslağına (var olan, öneri, değişim maliyeti) [id:: mot-bas-41a] ^mot-bas-41a
+  - [x] **41a** Mimari, backend ve yapı bulguları plan taslağına (var olan, öneri, değişim maliyeti) [id:: mot-bas-41a] ^mot-bas-41a
     - kaynak:: [[F-0031 Faktör planları mimari, teknoloji, backend, UI UX düzeni ayrı plan]]
     - sade:: Yarım projede bulunanlar, öneri ve değiştirme maliyetiyle plana girer.
     - efor:: opus-high
+    - kanit:: test 5/5 tests/test_faktor_yarim.py · tüm test 1444: 1439 geçti, 5 önceki/ilgisiz hata (K-0124 dosya adı ×2, webview ×2 HEAD'de de düşer, pencere tek başına geçer) · ruff temiz · mypy temiz · dosya: motor/yolharitasi/faktor_yarim.py
   - [ ] **41b** Boşluk analizine planlar aşaması [id:: mot-bas-41b] [dependsOn:: mot-bas-46] ^mot-bas-41b
     - kaynak:: [[F-0031 Faktör planları mimari, teknoloji, backend, UI UX düzeni ayrı plan]]
     - sade:: Eksik adım denetimi plan aşamasını da tanır.

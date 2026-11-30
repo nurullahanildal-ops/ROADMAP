@@ -80,7 +80,25 @@ Ana dal = kategori + ilk alan notu (`KAT-ALAN`). Şablon önerir, Claude projeye
 5. `yh hat kararlar kapat`: bütün konular cevaplıysa hepsini birlikte kapatır (`kişi: karar K-NNNN`), geçilenleri iptal eder.
    Konular tek tek kapanmaz: aşama erken biterdi.
 
-## test: test stratejisi ve bitti tanımı (yedinci aşama)
+## planlar: faktör planları (yedinci aşama, F-0031)
+
+Faktör tablosu şablondan (`[[faktor]]`: mimari, teknoloji, backend, uiux); her plan `planlar/<faktör>.md`, ortak bölümler
+(`faktor_bolum`: Bağlam, Seçenekler, Karar, Yapı, Riskler, Açık sorular).
+
+1. `yh hat planlar`: faktörler, plan dosyası, dolu bölümler, onay durumu ve sıradaki komut.
+2. `yh hat planlar ekle --sablon` (ya da `ekle <faktör>`): faktör maddesi açar (`faktor::`). Gereksiz faktör:
+   `yh hat planlar gec <faktör> --neden "…"`.
+3. `yh hat planlar taslak [<faktör>]`: plan dosyasını boş bölümlerle yazar; var olanın üstüne yazmaz. Bölümleri amaç, benzer
+   kartı, kararlar ve dallardan doldur; boş bölüm kaynak olmaz. Yarım projede önce `yh hat planlar yarim [mimari|backend]`:
+   `yh yarim mimari / backend / yapi` bulguları boş bölümlere yazılır (var olan `Bağlam`'da; her bulgu `var olan · öneri ·
+   değişim maliyeti` satırı `Seçenekler` / `Yapı` / `Riskler`'de). `Karar`, dolu bölüm ve onaylı plan dokunulmaz.
+4. `yh hat planlar sor`: bütün planlar tek soruda kişiye (her zaman kişiye); aşamaya `imza::` yazılır. Onaydan sonra plan
+   gövdesi değişirse onay geçmez (`degisti`), yeniden sor.
+5. `yh hat planlar uygula`: onaylıysa her plan dosyasının ön bilgisine `imza:` (gövde özeti) ve `onay: K-NNNN` yazılır,
+   maddeler `kişi: onay K-NNNN · dosya: …` kanıtıyla kapanır, geçilenler iptal; aşama kendiliğinden kapanır. Hepsi geçildiyse
+   onay gerekmez, aşama geçilir. Onaylı planın dolu bölümleri `yh hat maddeler sor`da dal maddelerine `kaynak::` olur.
+
+## test: test stratejisi ve bitti tanımı (sekizinci aşama)
 
 Komutlar, bitti tanımı, kanıt biçimi ve test iskeletinin yeri tek onayla yazılır; iskelet kod kapısı açılınca ilk iştir.
 
@@ -98,7 +116,24 @@ Komutlar, bitti tanımı, kanıt biçimi ve test iskeletinin yeri tek onayla yaz
 
 Düzen aşamasının CLAUDE.md taslağı `[tarif]` komutlarını buradan alır.
 
-## hesap: hesaplar, maliyet, gizli bilgi, lisans (sekizinci aşama)
+## guvenlik: kurulum güvenlik taraması (dokuzuncu aşama, MOT-BAS-38a)
+
+Kişiye sorulmaz: motor işi. Açık kurulumda bulunur, yolda kaybolmaz (F-0030).
+
+1. `yh guvenlik tara`: proje taranır (`backend.py`: git'teki gizli dosya, kodda gizli bilgi, SQL dize birleştirme, `.gitignore`
+   dışında kalan gizli dosya). Her yeni açık bu aşamaya `guvenlik` sorunu olarak yazılır; gizli değerin kendisi yazılmaz, yalnız
+   tür ve dosya:satır. Ciddiyet: git'te gizli dosya ve biçimli anahtar (AWS, GitHub, özel anahtar …) `kritik`; parola ataması
+   ve SQL birleştirme `yuksek`; `.gitignore` dışında gizli dosya `orta`.
+2. `kritik` açık aşamayı durdurur (`[!]` + P0 çözüm maddesi): düzelt, `yh kapat <S-…>`, yeniden `yh guvenlik tara`. Öteki
+   ciddiyetler yalnız kayıttır, iş sürer (`yh guvenlik liste`).
+3. Yeniden tarama açık kaydı çoğaltmaz (aynı başlık); kapanmış açık geri gelirse yeni kayıt olur (gerileme).
+4. `yh hat guvenlik`: son tarama ve sıradaki adım. Kritik açık yoksa:
+   `yh bitti <aşama ID> --kanit "ölçüm: guvenlik tara N açık, kritik açık 0"`.
+5. `--dugum <ID>` açıkları başka maddeye bağlar (hat yoksa gerekir); `--kuru` yalnız gösterir, kaydetmez.
+6. Yarım projede (MOT-BAS-38c) tarama zincirin adımıdır: `yh guvenlik tara --tur --dugum <ID>` (araç denetiminden sonra,
+   boşluktan önce). Kritik açık varken adım kaydolmaz, `yh yarim --hepsi` burada durur; düzelt, `yh kapat`, aynı komut.
+
+## hesap: hesaplar, maliyet, gizli bilgi, lisans (onuncu aşama)
 
 Hepsi tek onayla, her zaman kişiye (§8). Gizli bilginin değeri hiçbir yere yazılmaz, `.env` okunmaz.
 
@@ -111,7 +146,7 @@ Hepsi tek onayla, her zaman kişiye (§8). Gizli bilginin değeri hiçbir yere y
 5. `yh hat hesap uygula`: eksik adlar `.env.example`'a, `.env` `.gitignore`'a (git dışı değilse), lisans `[proje] lisans`'a;
    lisans dosyası yoksa (kapalı değilse) `iskelet:: lisans` maddesi açılır. Kalemler `kişi: onay K-NNNN` kanıtıyla kapanır.
 
-## risk: risk ve deneme (dokuzuncu aşama)
+## risk: risk ve deneme (on birinci aşama)
 
 Cevabı bilinmeyen teknik soru (sürüm uyumu, başarım, dış API, gerçek veri, iki aday arasında seçim) kod planına girmeden önce
 küçük denemeyle (spike) cevaplanır. Deneme maddeleri aşamanın altındadır, kod kapısına takılmaz. Deneme kodu atılır (geçici
@@ -127,7 +162,7 @@ klasör), ürün koduna girmez; ürün kodu sonucun kararıyla `maddeler` aşama
 4. Deneme gerekmiyorsa `yh hat risk yok --neden "…"`: süzgeçten (otonom kapsam yoksa kişiye, aşama `[?]`). Onaydan sonra
    `yh hat risk kapat`; kişi "deneme ekle" derse `ekle` ile sürer.
 
-## maddeler: alt dallar ve maddeler (onuncu aşama)
+## maddeler: alt dallar ve maddeler (on ikinci aşama)
 
 Ana dal sırayla: bir dalın ağacı kurulur, kişi onaylar, sonra sıradaki dal. Alt dal = dal notunun üst düzey maddesi (`1`),
 madde = altındakiler (`1a`).
@@ -147,7 +182,7 @@ madde = altındakiler (`1a`).
 
 Aşama başladıktan sonra (Obsidian istenmişse, K-0071) `Harita.canvas` her üretimde alt dal kutularını taşır (Roadmap › kategori › alan › alt dal).
 
-## duzen: dosya düzeni çekirdeği (on birinci aşama)
+## duzen: dosya düzeni çekirdeği (on üçüncü aşama)
 
 Klasör iskeleti ve CLAUDE.md taslağı birlikte, tek onayla yazılır (§12: CLAUDE.md kişi onaylamadan değişmez).
 
@@ -230,11 +265,17 @@ Tek kaynak motor `yarim.SIRA`; yh-kur skill'i ve bu bölüm aynı sırada, test 
 | 11 | MOT-BAS-26d | `yh sorgula bulgu --tur` |
 | 12 | MOT-SRG-1e | `yh sorgula uygula --tur --dugum <ID>` |
 | 13 | MOT-BAS-26e | `yh arac denetle --tur --dugum <ID>` |
-| 14 | MOT-BAS-2e | `yh yarim bosluk --sor --tur --dugum <ID>` |
-| 15 | MOT-BAS-2f | `yh yarim ayikla --uygula --tur --dugum <ID>` |
-| 16 | MOT-BAS-2g | `yh yarim sira --uygula --dugum <ID>` |
-| 17 | MOT-BAS-26c | `yh yarim tur --dugum <ID>` |
-| 18 | MOT-BAS-2h | `yh hat durum` |
+| 14 | MOT-BAS-38c | `yh guvenlik tara --tur --dugum <ID>` |
+| 15 | MOT-BAS-2e | `yh yarim bosluk --sor --tur --dugum <ID>` |
+| 16 | MOT-BAS-36a | `yh yarim topla --uygula --tur --dugum <ID>` |
+| 17 | MOT-BAS-2f | `yh yarim ayikla --uygula --tur --dugum <ID>` |
+| 18 | MOT-BAS-2g | `yh yarim sira --uygula --dugum <ID>` |
+| 19 | MOT-BAS-26c | `yh yarim tur --dugum <ID>` |
+| 20 | MOT-BAS-2h | `yh hat durum` |
+
+Tek komut (MOT-BAS-46): `yh yarim --hepsi` tabloyu sırayla koşar; kayıtlı adım atlanır, biten adımın maddesi kapanır. Takılınca
+adımı ve nedeni yazar: ajan çıktısı (`_durum/sorgu_ajan.md`) ya da onay turu cevabı (`yh cevap`) gelince aynı komut kalan
+yerden sürer.
 
 ## Sorgu kendiliğinden (MOT-BAS-26d)
 
@@ -361,14 +402,26 @@ Ağaç (2d) ve mimari denetimden (10) sonra: `yh yarim bosluk` salt okuma (≤ 3
 - **Tek turda soru:** `yh yarim bosluk --sor --dugum <ID>`: kişi gereken her boşluğa düğümün altında çocuk madde
   (`Boşluk: <aşama> (<konu>)`, `ice:: bosluk:<aşama>`) + süzgeç (`[?]`, seçenek ve öneri). Süzgeç önceki karar bulursa
   CEVAP, madde açılmaz. Yeniden çalışınca var olan çocuk açılmaz. Cevap: `yh cevap <ID> "…" --kapsam proje --konu <konu>`.
-  Sonra 2f: yarım iş ayıklama.
+  Sonra 36a: toplama, ardından 2f: yarım iş ayıklama.
+
+## Dağınık işi toplama (MOT-BAS-36a)
+
+Boşluk analizinden (2e) sonra, ayıklamadan önce: `yh yarim topla --uygula --tur --dugum <ID>`. Git envanteri (dal, stash,
+worktree, commit'siz iş) ve kopya / yedek klasörler `_durum/toplama.json`a çıkar (salt okuma), kalem başına öneri yazılır
+(birleştir · taşı · arşivle ve sil · dondur · kişiye). Ölü / kopya kod taraması `uvx` / `npx` ister, hatta kendiliğinden
+koşmaz: kişi isteğiyle `yh toplama-olu`, `yh toplama-kopyakod`. Kararı verilmemiş kalemler tek soruda (karar maddesi `ice::
+topla:karar:<düğüm>:<imza>`; `--tur` ile onay turunda); önerisi `kişiye` olan kalem elle seçilir (kokpit). Cevap `öneri` |
+`hiçbiri` | `<KALEM> ret, <KALEM> onay`; gelince kararlar `_durum/toplama_onay.json`a yazılır ve onaylılar uygulanır (arşiv
+etiketi + bundle önce, her adımdan sonra taban testi, kırmızıda adım geri; geri alma `yh toplama-geri`). Uygulama koşamazsa
+neden yazılır, kararlar kalır: `yh toplama-uygula --onay --dugum <ID>`. **Devir:** toplama envanterindeki dal ayıklamada
+sorulmaz; dalın yarım yaprağına `not:: toplama: …` yazılır. Aynı dal iki kez sorulmaz. Sonra 2f.
 
 ## Yarım iş ayıklama: bitir · dondur · at (MOT-BAS-2f)
 
-Boşluk analizinden (2e) sonra: `yh yarim ayikla` salt okuma liste (haritaya yazmaz). Girdi 2d'nin yarım yaprakları (`ice::
+Toplamadan (36a) sonra: `yh yarim ayikla` salt okuma liste (haritaya yazmaz). Girdi 2d'nin yarım yaprakları (`ice::
 yarim:gitdal:` · `yarim:degisen:` · `yarim:todo:`) ve açık `[/]` maddeler (düğüm ve ataları hariç). Öneri git'ten yaşla:
 
-- **Açık dal:** dal yok / birleşmiş → at · son commit ≤ 30 gün bitir · ≤ 180 gün dondur · daha eski at (birleşmemiş commit
+- **Açık dal** (toplama envanterinde olmayan): dal yok / birleşmiş → at · son commit ≤ 30 gün bitir · ≤ 180 gün dondur · daha eski at (birleşmemiş commit
   uyarısıyla).
 - **Commit'lenmemiş iş:** dosyalar temiz → at · ≤ 30 gün bitir · daha eski dondur. Kişinin işi hiçbir zaman "at" önerilmez.
 - **TODO / FIXME:** kodda yok → at · FIXME / XXX ≤ 365 gün bitir, eski dondur · TODO ≤ 90 bitir, ≤ 365 dondur, eski at
