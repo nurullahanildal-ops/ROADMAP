@@ -466,8 +466,9 @@ def _ayristirici() -> argparse.ArgumentParser:
         "alt",
         nargs="*",
         help='indirme: [ekle "<ad>" | kaydet <ID> | kapat] · dallar: [ekle "<ad>" | sor | uygula]'
-        " · kararlar: [ekle <konu> | gec <konu> | kapat | istem] · maddeler: [ac | sor | kapat]"
-        " · planlar: [ekle <faktör> | ekle --sablon | taslak [<faktör>] | gec <faktör> --neden | sor | uygula]"
+        " · kararlar: [ekle <konu> | gec <konu> | kapat | istem | yon | brandkit | devir | dogrula]"
+        " · maddeler: [ac | sor | kapat]"
+        " · planlar: [ekle <faktör> | ekle --sablon | taslak [<faktör>] | yarim [<faktör>] | gec <faktör> --neden | sor | uygula]"
         ' · test: [ekle <ad> --komut | ekle --sablon | tanim "<madde>; …" | sor | uygula]'
         ' · hesap: [ekle "<ad>" --tur --maliyet [--gizli] | lisans <SPDX|kapali> | sor | uygula]'
         " · risk: [ekle <konu> --soru --olcut [--sure] | sonuc <ID> --karar --kanit | yok --neden | kapat]"
@@ -497,6 +498,9 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("--sure", default="1g", help="risk ekle: zaman kutusu 30dk | 2sa | 1g")
     k.add_argument("--karar", default="", help="risk sonuc: deneme neyi gösterdi, ne seçildi")
     k.add_argument("--acma", action="store_true", help="maddeler kapat: Obsidian'ı açma, yalnız adresi yaz")
+    k.add_argument("--renk", action="append", default=[], help="kararlar brandkit: rol=#hex (ana; ikincil, vurgu, yuzey, metin)")
+    k.add_argument("--yazi", action="append", default=[], help="kararlar brandkit: baslik=… | govde=… | kod=… (yazı tipi)")
+    k.add_argument("--olcu", action="append", default=[], help="kararlar brandkit: kose=8 | bosluk=4 (px)")
 
     k = alt.add_parser("fikir", help="fikir hattı (§21)")
     k.add_argument("eylem", help='"başlık" | arastir | dogrula | yerlestir | reddet | havuz | liste')
@@ -1054,18 +1058,27 @@ def _hat_planlar(a: argparse.Namespace, ayar: Ayar) -> str:
         return f"{hat_plan.ekle_faktor(ayar, kalan[0])} eklendi (yh hat planlar taslak {kalan[0]})"
     if eylem == "taslak" and len(kalan) <= 1:
         return hat_plan.taslak(ayar, kalan[0] if kalan else "")
+    if eylem == "yarim" and len(kalan) <= 1:  # MOT-BAS-41a: yarım proje bulguları taslağa
+        from . import faktor_yarim
+
+        return faktor_yarim.calistir(ayar, kalan[0] if kalan else "")
     if eylem == "gec" and len(kalan) == 1:
         return hat_plan.gec(ayar, kalan[0], a.neden)
     if eylem == "sor" and not kalan:
         return hat_plan.sor(ayar)
     if eylem == "uygula" and not kalan:
         return hat_plan.uygula(ayar)
-    raise YhHata("hat planlar [ekle <faktör> | ekle --sablon | taslak [<faktör>] | gec <faktör> --neden … | sor | uygula]")
+    raise YhHata(
+        "hat planlar [ekle <faktör> | ekle --sablon | taslak [<faktör>] | yarim [<faktör>] | gec <faktör> --neden …"
+        " | sor | uygula]"
+    )
 
 
 def _hat_kararlar(a: argparse.Namespace, ayar: Ayar, hat: Any) -> str:
     """`yh hat kararlar` (liste) · `ekle <konu> --soru --secenek… --oneri [--gerekce]` · `gec <konu> --neden` · `kapat` ·
-    `istem` (brandkit yoksa örnek tasarım dili istemi) (MOT-BAS-1f)."""
+    `istem` (brandkit yoksa amaçtan 3 tasarım yönü istemi) · `yon --secenek ×3` (yönler tek soruda, MOT-BAS-43a) ·
+    `brandkit --renk rol=#hex…` (seçilen yön → tokens.json + theme.css + BRAND.md, MOT-BAS-43b) ·
+    `devir` (kurulu tasarım skill'ine istem) · `dogrula [--yol]` (devredilen çıktıyı yh denetler, MOT-BAS-43d)."""
     alt = list(a.alt)
     if not alt:
         return str(hat.kararlar_listesi(ayar))
@@ -1078,7 +1091,22 @@ def _hat_kararlar(a: argparse.Namespace, ayar: Ayar, hat: Any) -> str:
         return str(hat.karar_kapat(ayar))
     if eylem == "istem" and not kalan:
         return str(hat.tasarim_istemi(ayar))
-    raise YhHata("hat kararlar [ekle <konu> --soru … --secenek … --oneri … | gec <konu> --neden … | kapat | istem]")
+    if eylem == "yon" and not kalan:
+        return str(hat.yon_sec(ayar, a.secenek, a.oneri, a.gerekce))
+    if eylem == "brandkit" and not kalan:
+        from . import brandkit
+
+        renk, yazi, olcu = (brandkit.anahtar_deger(x, ad) for x, ad in ((a.renk, "renk"), (a.yazi, "yazi"), (a.olcu, "olcu")))
+        return brandkit.uret(ayar, a.oneri, renk, yazi, olcu, a.yol)
+    if eylem in ("devir", "dogrula") and not kalan:
+        from . import brandkit_devir
+
+        return brandkit_devir.devir_istemi(ayar, hedef=a.yol) if eylem == "devir" else brandkit_devir.dogrula(ayar, a.yol)
+    raise YhHata(
+        "hat kararlar [ekle <konu> --soru … --secenek … --oneri … | gec <konu> --neden … | kapat | istem"
+        " | yon --secenek ×3 [--oneri] [--gerekce] | brandkit --renk ana=#hex … [--yazi] [--olcu] [--oneri <yön>] [--yol]"
+        " | devir [--yol] | dogrula [--yol]]"
+    )
 
 
 def _hat_maddeler(a: argparse.Namespace, ayar: Ayar, hat: Any) -> str:

@@ -35,7 +35,7 @@ efor: opus-high
     - sade:: Planların testleri yazılır, nasıl çalıştığı belgeye eklenir.
     - efor:: opus-high
     - kanit:: test 3/3 tests/test_faktor_akis.py (uçtan uca yeni + yarım proje, imza kenar durumları) · ilgili 44/44 (gizlilik, faktor_akis, faktor, faktor_tablo, faktor_yarim, hat_plan, bosluk) · tüm test 1448: 1443 geçti, 5 hata; biri bu testin e-posta benzeri dizesiydi (düzeltildi, gizlilik 16/16), 4 önceki/ilgisiz (K-0124 dosya adı ×2 bekci+kasa_temiz, webview ×2) · ruff temiz · mypy temiz · dosya: docs/TASARIM.md (§25 planlar aşaması)
-- [ ] **43** Üretim [id:: mot-bas-43] ^mot-bas-43
+- [x] **43** Üretim [id:: mot-bas-43] ^mot-bas-43
   - kaynak:: [[F-0032 Brandkit oluşturucu token, tema, kontrast]]
   - sade:: Projenin renk, yazı ve tema dili tek yerden üretilir.
   - efor:: sonnet-medium
@@ -54,10 +54,11 @@ efor: opus-high
     - sade:: Okunması zor renk çifti varsa tasarım dili yazılmaz.
     - efor:: opus-high
     - kanit:: test 8/8 tests.test_brandkit (kapı: 36 ton × 2 doygunluk × 2 rol seti geçer; bozuk tema reddedilir, dosya yazılmaz) · dosya: motor/yolharitasi/brandkit.py (parlaklik, kontrast, kontrast_kapisi; uret yazmadan önce kapı) · dosya: docs/TASARIM.md · ruff temiz, mypy 107 dosya temiz · tam süit 1458 test, 4 ilgisiz hata (test_ad_yok HEAD'de de var; webview başka işin harita.py değişikliği)
-  - [ ] **43d** Kurulu brandkit ya da ui-ux-pro-max skill'e devir + yh doğrulaması [id:: mot-bas-43d] [dependsOn:: ekl-kur-6] ^mot-bas-43d
+  - [x] **43d** Kurulu brandkit ya da ui-ux-pro-max skill'e devir + yh doğrulaması [id:: mot-bas-43d] [dependsOn:: ekl-kur-6] ^mot-bas-43d
     - kaynak:: [[F-0032 Brandkit oluşturucu token, tema, kontrast]]
     - sade:: Kurulu tasarım aracı varsa üretimi o yapar, sonucu yh denetler.
     - efor:: sonnet-medium
+    - kanit:: test 11/11 tests/test_brandkit_devir.py; test 28/28 brandkit+devir; ruff temiz; mypy temiz (108 dosya); dosya: motor/yolharitasi/brandkit_devir.py; dosya: motor/yolharitasi/cli.py (hat kararlar devir | dogrula); tam koşu 4 ilgisiz kırmızı: kasa_temiz (önceden), bekci K-0124 dosya adı, harita_webview gezintiYeni x2
 - [ ] **44** Sürekli güncelleme [id:: mot-bas-44] ^mot-bas-44
   - kaynak:: [[F-0032 Brandkit oluşturucu token, tema, kontrast]]
   - sade:: Tasarım dili değişince etkilenen arayüz işleri görünür.
