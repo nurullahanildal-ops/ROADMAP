@@ -34,11 +34,17 @@ efor: opus-high
   - bulundu:: mot-bas-49
   - sorun:: S-0044
   - bekle:: kişinin `winget install git-town.git-town` kurulumu
-- [ ] **52** yh-isci ajan gövdesine güvenlik açığı kayıt satırı (korunan yol, elle) [id:: mot-bas-52] ^mot-bas-52
+- [?] **52** yh-isci ajan gövdesine güvenlik açığı kayıt satırı (korunan yol, elle) [id:: mot-bas-52] ^mot-bas-52
   - efor:: opus-high
   - sade:: Gündüz işçisinin kendi talimatına da yolda görülen açığı kaydetme kuralı eklenir.
   - bulundu:: mot-bas-37c
-- [ ] **53** Bitiş kartında Mimari ve Sıra satırları yalnız başlık gösteriyor (# Mimari denetim…, # Yeni sıra…), özet yok [id:: mot-bas-53] ^mot-bas-53
+  - soru:: İşçi ajan talimatı (.claude/agents/yh-isci.md) korunan yolda; işçi yazamaz. Güvenlik açığı kayıt satırı (kos sözleşmesindekiyle aynı metin, 'Yeni iş' satırının altına) hazır: scratchpad/yh-isci-guvenlik-satiri.md. Kim ekler?
+  - secenek:: Ana oturum eklesin (izin veriyorum)
+  - secenek:: Ben elle eklerim
+  - secenek:: Eklenmesin, madde kapansın
+  - oneri:: Ana oturum eklesin (izin veriyorum)
+- [x] **53** Bitiş kartında Mimari ve Sıra satırları yalnız başlık gösteriyor (# Mimari denetim…, # Yeni sıra…), özet yok [id:: mot-bas-53] ^mot-bas-53
   - efor:: opus-high
   - sade:: Bitiş kartı mimari ve yeni sıra için başlık değil kısa özet göstersin.
   - bulundu:: mot-bas-45
+  - kanit:: test 18/18 (test_bitis + test_mimari; yeni: başlık değil özet, eski kayıt çıktıdan, ozet_cikar) · tam: 1488 test, 4 önceden var olan ilgisiz hata (bekci/kasa_temiz K-0124 adı, harita_webview gezintiYeni) · ruff temiz · mypy temiz · dosya: motor/yolharitasi/zincir.py · dosya: motor/yolharitasi/bitis.py

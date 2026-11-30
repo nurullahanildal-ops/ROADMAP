@@ -103,3 +103,29 @@ class MimariTesti(KasaTesti):
         self.assertEqual(kod, 0)
         self.assertIn("Mimari denetim 1/3", cikti.getvalue())
         self.assertEqual(len(fikir.kartlar(self.ayar)), 1)
+
+    def test_duz_mimari_backend_yapi_zincire_yazar(self) -> None:
+        """MOT-BAS-28: hat komutu bayraksız üç denetim düz çalışınca zincire kaydolur; bitiş kartı onları eksik saymaz."""
+        from yolharitasi import bitis, zincir
+
+        for eylem in ("mimari", "backend", "yapi"):
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(main(["--kok", str(self.kok), "yarim", eylem]), 0, eylem)
+        adimlar = zincir.oku(self.ayar)["adimlar"]
+        self.assertEqual(
+            {k for k in ("MOT-BAS-10a", "MOT-BAS-10b", "MOT-BAS-10c") if k in adimlar},
+            {"MOT-BAS-10a", "MOT-BAS-10b", "MOT-BAS-10c"},
+        )
+        self.assertTrue(adimlar["MOT-BAS-10a"]["cikti"].startswith("# Mimari denetim 1/3"), adimlar["MOT-BAS-10a"]["cikti"])
+        self.assertTrue(adimlar["MOT-BAS-10a"]["ozet"].startswith("Amaç:"), "özet başlık değil ilk içerik (MOT-BAS-53)")
+        with contextlib.redirect_stdout(io.StringIO()):
+            main(["--kok", str(self.kok), "yarim", "agac"])
+        self.assertNotIn("MOT-BAS-2d", zincir.oku(self.ayar)["adimlar"], "hatta --uygula isteyen adım düz taslakta yazmaz")
+        duz = [e for e in ("mimari", "backend", "yapi", "agac", "sira") if zincir.duz_adim(e)]
+        self.assertEqual(duz, ["mimari", "backend", "yapi"])
+        kayitsiz = ("MOT-BAS-2a", "MOT-BAS-26c", "MOT-BAS-2h")
+        for kod in [k for k in zincir._kodlar() if k not in adimlar and k not in kayitsiz]:
+            zincir.kaydet(self.ayar, kod, "g", f"çıktı {kod}")
+        kart = bitis.kart(self.ayar, yaz=False)
+        self.assertIsNotNone(kart)
+        self.assertNotIn("Eksik", kart or "")

@@ -82,7 +82,7 @@ efor: opus-high
   - efor:: sonnet-medium
   - bulundu:: mot-bas-2i
   - kanit:: test 7/7 test_yarim_uctan_uca (yeni TamZincirTesti, K-0158): alt klasör yarım proje (STATE defteri, commit'siz iş) yh yarim --hepsi gerçek komutlarla 20/20 adım, taban/mimari/backend/yapi/bulgular/sorgu/araç/güvenlik/boşluk/toplama/ayıklama/sıra zincire kayıtlı, bayat 0, bekleyen onay 0, dogrula 0 hata, ilk devir Kaldığımız yer: k33; mutasyon 3/3 yakalandı (ayıklama, taban, backend adımı düşürülünce); tam takım 1485 testte 4 kırmızı, maddeyle ilgisiz ve dokunulmayan dosyalarda: test_ad_yok + test_dosya_adinda_yok (K-0124 dosya adı, HEAD'de commit'li, onceki-test HEAD'de de kırmızı), webview 2 test (harita/harita.html, dokunulmadı); ruff check temiz, format uygulandı; mypy temiz; ölçüm quest3_kask kopyası (scratchpad, gerçek depo git status önce 73 = sonra 73): yh yarim --hepsi 3 koşu, takılma 1 sorgu ajan çıktısı (boş [] verildi) + 2 onay turu (10 konu + 1 konu, cevap hepsi), sonra 20/20 hat bitti, bitiş kartı çıktı, token ölçülemedi; 2i sade:: kanıta uyduruldu; yeni iş MOT-BAS-53 (bitiş kartı Mimari/Sıra satırı yalnız başlık); dosya: tests/test_yarim_uctan_uca.py; commit yok
-  - bulunan:: 0/1
+  - bulunan:: 1/1
 - [x] **46** yh yarim --hepsi: yarım hattın tüm adımlarını belgedeki sırayla tek komutla yürüt; kos bu hattı madde olarak sürer; önce gerçek bir yarım projede elle denenir [id:: mot-bas-46] ^mot-bas-46
   - kabul:: tek komut tüm adımları sırayla koşar, takılınca adımı ve nedeni yazar (test); bir gerçek yarım projede deneme notu
   - efor:: opus-high
