@@ -12,11 +12,11 @@ from typing import Any
 
 from . import olay, saglayici
 from .ayar import VARSAYILAN_KADEMELER, VARSAYILAN_MODEL_ADI, Ayar
-from .bicim import BITMIS, Madde, not_yaz
+from .bicim import BITMIS, Madde, kutu_degistir, not_yaz
 from .dogrula import dogrula
 from .harita import Harita
 from .metin import sade
-from .sira import acar, bekleme_nedeni, havuzda, imlec, son_evre_bekleyenler
+from .sira import acar, bekleme_nedeni, havuzda, imlec, kapali_son_imlecler, son_evre_bekleyenler
 
 CIZGI = "─" * 62
 # Bugünkü (varsayılan) kademeler; asıl sıra ve adlar ayardan: `ayar.kademe` (K-0175, `[efor] kademeler / modeller`).
@@ -338,6 +338,13 @@ def kart(ayar: Ayar, baglam: int | None = None, model: str = "", yaz: bool = Tru
     """SONRAKİ ADIM kartı. `calisma`: kartın okunduğu dizin (yoksa cwd); proje kökü dışındaysa Yaz `/yh <proje>:<ID>`."""
     with olay.Kilit(ayar.durum_dizini):
         h = Harita.yukle(ayar)
+        geri_alinan: list[str] = []
+        if yaz and (kapali := kapali_son_imlecler(h)):  # MOT-KOS-60c: kapısı kapalı son evre `[/]` → `[ ]`
+            for kp in kapali:
+                kutu_degistir(kp.alan.satirlar, kp, " ")
+                not_yaz(kp.alan.yol, kp.alan.satirlar)
+                geri_alinan.append(kp.kod)
+                h = Harita.yukle(ayar)
         olaylar = olay.oku(ayar.durum_dizini)
         son_devir = max((i for i, k in enumerate(olaylar) if k.get("olay") == "devir"), default=-1)
         oturum = olaylar[son_devir + 1 :]
@@ -370,6 +377,9 @@ def kart(ayar: Ayar, baglam: int | None = None, model: str = "", yaz: bool = Tru
 
         satirlar = [CIZGI.replace("─" * 14, "SONRAKİ ADIM ", 1).ljust(62, "─"), f"Proje   {proje}", f"Biten   {biten}"]
         yeni_nedenler: list[str] = []
+        if geri_alinan:
+            kodlar = ", ".join(geri_alinan)
+            satirlar.append(f"Geri al  {kodlar}: son evre kapısı kapalı, [/] → [ ] (proje bitince ya da yh evre ac son)")
         if m is None:
             satirlar.append("Sırada  hazır madde yok (yh sor bekleyen_sorular)")
             if son_bekleyen := son_evre_bekleyenler(h):

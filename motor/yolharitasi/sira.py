@@ -396,10 +396,15 @@ def sirala(h: Harita, otomatik: bool = False) -> list[Madde]:
     return sorted(hazir, key=anahtar)
 
 
+def kapali_son_imlecler(h: Harita) -> list[Madde]:
+    """Kapı kapalıyken `[/]` kalmış son evre yaprakları (MOT-KOS-60c): imleç olmaz, devir kartı `[ ]`'e çevirir."""
+    return [m for m in h.maddeler.values() if m.kutu == "/" and m.yaprak and son_evre_sonda(h, m) and son_kapisi(h, m)]
+
+
 def imlec(h: Harita, otomatik: bool = False) -> Madde | None:
-    """Aynı anda tek `[/]`: varsa odur; yoksa sıranın başı."""
+    """Aynı anda tek `[/]`: varsa odur (kapısı kapalı son evre maddesi hariç); yoksa sıranın başı."""
     for m in h.maddeler.values():
-        if m.kutu == "/" and m.yaprak:
+        if m.kutu == "/" and m.yaprak and not (son_evre_sonda(h, m) and son_kapisi(h, m)):
             return m
     s = sirala(h, otomatik)
     return s[0] if s else None
