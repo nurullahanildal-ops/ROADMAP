@@ -10,7 +10,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any
 
-from . import olay
+from . import olay, saglayici
 from .ayar import VARSAYILAN_KADEMELER, VARSAYILAN_MODEL_ADI, Ayar
 from .bicim import BITMIS, Madde, not_yaz
 from .dogrula import dogrula
@@ -111,19 +111,8 @@ def tahmin(h: Harita, olaylar: list[dict[str, Any]], kalan: int) -> str:
 
 
 def transcript_yolu(ayar: Ayar, oturum: str) -> Path | None:
-    """Claude Code oturum kaydı: `<CLAUDE_CONFIG_DIR | ~/.claude>/projects/<kök, harf-rakam dışı '-'>/<oturum>.jsonl`."""
-    ana = Path(os.environ.get("CLAUDE_CONFIG_DIR") or Path.home() / ".claude") / "projects"
-    yol = ana / re.sub(r"[^A-Za-z0-9]", "-", str(ayar.kok)) / f"{oturum}.jsonl"
-    if yol.is_file():
-        return yol
-    # Oturum başka bir kökte açılmış olabilir (örnek proje, alt klasör) ya da öteki hesabın dizininde: kimliğe göre ara.
-    for taban in dict.fromkeys([ana, *sorted(Path.home().glob(".claude*/projects"))]):
-        try:
-            for y in taban.glob(f"*/{oturum}.jsonl"):
-                return y
-        except OSError:
-            continue
-    return None
+    """Claude Code oturum kaydı; yer bilgisi `saglayici`dan."""
+    return saglayici.oturum_kaydi_yolu(ayar.kok, oturum)
 
 
 def baglam_kullanim(yol: Path, kuyruk: int = 2_000_000) -> tuple[int, str] | None:
