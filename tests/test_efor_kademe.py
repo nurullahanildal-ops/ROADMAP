@@ -5,7 +5,7 @@ from __future__ import annotations
 import unittest
 
 from tests.ornek import KasaTesti
-from yolharitasi import devir, islem
+from yolharitasi import devir, islem, kos
 from yolharitasi.ayar import VARSAYILAN_KADEMELER, VARSAYILAN_MODEL_ADI, KademeAyar, kademe_oku, yukle
 from yolharitasi.hata import YhHata
 
@@ -118,6 +118,22 @@ class AyarIleTesti(KasaTesti):
         h = self.harita()
         e = devir.efor_sec(self.ayar, h, h.madde("be-ses-2"))
         self.assertEqual(e.kademe, "opus-high", "sonnet-medium + 1, bugünkü davranış")
+
+    def test_kos_tekrar_kademesi_ayardan(self) -> None:
+        self.ayar_ekle(OZEL)
+        h = self.harita()
+        m = h.madde("be-ses-2")
+        self.assertEqual(kos._tekrar_kademe(self.ayar, h, m), ("sonnet", "medium", "yeni ajan"))
+        self.assertEqual(kos._bu_kademe(self.ayar, h, m, 1), "sonnet-medium")
+
+    def test_efor_dogrulama_ozel_kademeden(self) -> None:
+        self.ayar_ekle(OZEL)
+        islem.alanlari_denetle(self.ayar, {"efor": "opus-max"})
+        islem.ekle(self.ayar, "BE-SES", "Özel efor", alanlar={"efor": "haiku-low"})
+        with self.assertRaises(YhHata) as c:
+            islem.alanlari_denetle(self.ayar, {"efor": "opus-xhigh"})
+        self.assertIn("haiku-low | sonnet-medium | opus-high | opus-max", str(c.exception))
+        islem.alanlari_denetle(self.ayar, {"boyut": "S"})
 
     def test_alan_eforu_ozel_sirada(self) -> None:
         self.ayar_ekle(OZEL)
