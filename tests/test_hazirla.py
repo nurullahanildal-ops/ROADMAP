@@ -1,0 +1,54 @@
+from __future__ import annotations
+
+from tests.ornek import KasaTesti
+from yolharitasi import hazirla, islem
+
+
+class HazirlaTesti(KasaTesti):
+    def _sorun(self, madde: str, baslik: str, tur: str, sinif: str) -> str:
+        r = islem.sorun(self.ayar, madde, baslik, tur, sinif=sinif)
+        return str(r["sorun"])
+
+    def test_hata_bagimlilik_buyuk_p0_madde(self) -> None:
+        a = self._sorun("be-ses-2", "kayıt bozuk", "engel", "hata")
+        b = self._sorun("ui-ajn-2b", "önce liste", "engel", "bagimlilik")
+        c = self._sorun("be-ses-3", "çok büyük", "engel", "buyuk")
+        plan = hazirla.sorunlari_planla(self.ayar)
+        self.assertEqual({p.sorun for p in plan}, {a, b, c})
+        h = self.harita()
+        for p in plan:
+            self.assertTrue(p.yeni)
+            cm = h.madde(p.madde)
+            self.assertEqual(cm.deger("oncelik"), "P0")
+            self.assertTrue(cm.baslik.startswith("Çözüm:"))
+            self.assertEqual(h.sorunlar[p.sorun].cozum, cm.id)
+        self.assertIn(plan[0].madde.lower(), h.madde("be-ses-2").bagimli)
+
+    def test_ikinci_calistirma_yinelemez(self) -> None:
+        self._sorun("be-ses-2", "kayıt bozuk", "engel", "hata")
+        ilk = hazirla.sorunlari_planla(self.ayar)
+        n = len(self.harita().maddeler)
+        self.assertEqual(len(ilk), 1)
+        self.assertEqual(hazirla.sorunlari_planla(self.ayar), [])
+        self.assertEqual(len(self.harita().maddeler), n)
+
+    def test_var_olan_cozum_yinelenmez(self) -> None:
+        r = islem.sorun(self.ayar, "be-ses-2", "kayıt bozuk", "engel", cozum="yeni")
+        n = len(self.harita().maddeler)
+        self.assertEqual(hazirla.sorunlari_planla(self.ayar), [])
+        self.assertEqual(len(self.harita().maddeler), n)
+        self.assertTrue(r["cozum"])
+
+    def test_dis_ve_karar_dokunulmaz(self) -> None:
+        islem.sorun(self.ayar, "be-ses-2", "kurulu değil", "dis", bekle="kurulum", sinif="dis")
+        islem.sorun(self.ayar, "be-ses-3", "hangisi", "karar", sinif="kapi")
+        n = len(self.harita().maddeler)
+        self.assertEqual(hazirla.sorunlari_planla(self.ayar), [])
+        self.assertEqual(len(self.harita().maddeler), n)
+
+    def test_kuru_calisma_yazmaz(self) -> None:
+        self._sorun("be-ses-2", "kayıt bozuk", "engel", "hata")
+        n = len(self.harita().maddeler)
+        plan = hazirla.sorunlari_planla(self.ayar, uygula=False)
+        self.assertEqual(len(plan), 1)
+        self.assertEqual(len(self.harita().maddeler), n)
