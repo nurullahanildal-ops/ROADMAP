@@ -5,6 +5,7 @@ from __future__ import annotations
 import ast
 import os
 import re
+import subprocess
 import tomllib
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -128,6 +129,12 @@ class Ayar:
     ana_dallar: list[AnaDal] = field(default_factory=list)
     ham: dict[str, Any] = field(default_factory=dict)
     salt_okuma: bool = False  # okuma komutları durum / önbellek / imleç yazmaz (başka proje, YH_SALT_OKUMA)
+    is_agaci: Path | None = None  # MOT-KOS-70b: `.yh-yuva` işaretli iş ağacı kökü; doğruysa `kok` ana kök (kasa) olur
+
+    @property
+    def kod_kok(self) -> Path:
+        """Kod, doğrulama, git ve yazma sınırı kökü: yuvada iş ağacı, değilse `kok`."""
+        return self.is_agaci or self.kok
 
     @property
     def durum_dizini(self) -> Path:
@@ -207,16 +214,35 @@ def _liste(d: dict[str, Any], ad: str, varsayilan: list[str] | None = None) -> l
     return [str(x) for x in v]
 
 
-def _salt_okuma(kok: Path) -> bool:
+def _salt_okuma(kok: Path, agac: Path | None = None) -> bool:
     """`YH_SALT_OKUMA=1`, ya da `YH_KOK` çalışma dizininin projesinden başka bir projeyi gösteriyorsa: salt okuma."""
     if os.environ.get("YH_SALT_OKUMA", "").strip().lower() in ("1", "true", "evet"):
         return True
     if not os.environ.get("YH_KOK"):
         return False
     try:
-        return kok_bul(Path.cwd()) != kok
+        return kok_bul(Path.cwd()) not in (kok, agac)
     except YhHata:
         return True
+
+
+def ana_kok_bul(kok: Path) -> Path | None:
+    """`.yh-yuva` işaretli iş ağacında git ortak dizininin üst klasörü (ana kök); yuva değilse ya da bulunamazsa None."""
+    from .is_agaci import isaret_oku
+
+    if isaret_oku(kok) is None:
+        return None
+    try:
+        r = subprocess.run(
+            ["git", "-C", str(kok), "rev-parse", "--path-format=absolute", "--git-common-dir"],
+            capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=30, check=False,
+        )
+    except (OSError, subprocess.SubprocessError):
+        return None
+    if r.returncode != 0 or not r.stdout.strip():
+        return None
+    ana = Path(r.stdout.strip()).resolve().parent
+    return ana if ana != kok and (ana / AYAR_ADI).is_file() else None
 
 
 def yukle(kok: Path | None = None) -> Ayar:
@@ -224,6 +250,8 @@ def yukle(kok: Path | None = None) -> Ayar:
         ortam = os.environ.get("YH_KOK")
         kok = kok_bul(Path(ortam) if ortam else Path.cwd())
     kok = kok.resolve()
+    ana = ana_kok_bul(kok)  # MOT-KOS-70b: yuvada kasa ana kökten, kod iş ağacından
+    agac, kok = (kok, ana) if ana else (None, kok)
     yol = kok / AYAR_ADI
     if not yol.is_file():
         raise YhHata(f"{AYAR_ADI} yok: {kok}")
@@ -257,7 +285,7 @@ def yukle(kok: Path | None = None) -> Ayar:
     kaynak = kurallar.get("korunan_yollar_kaynagi")
     if kaynak:
         try:
-            korunan += korunan_coz(kok, str(kaynak))
+            korunan += korunan_coz(agac or kok, str(kaynak))
         except YhHata as e:
             korunan_hata = str(e)
 
@@ -286,5 +314,6 @@ def yukle(kok: Path | None = None) -> Ayar:
         kademe=kademe_oku(efor),
         ana_dallar=ana_dallar,
         ham=ham,
-        salt_okuma=_salt_okuma(kok),
+        salt_okuma=_salt_okuma(kok, agac),
+        is_agaci=agac,
     )

@@ -135,7 +135,7 @@ def al(ayar: Ayar, onay: bool, yeniden: bool = False) -> dict[str, Any]:
         raise PermissionError("taban build / test komutlarını çalıştırır: kişi onayıyla --onay")
     sonuc: dict[str, Any] = {}
     for ad, komut in komutlar(ayar).items():
-        ok, cikti = _calistir(komut, ayar.kok, ayar.zaman_asimi)
+        ok, cikti = _calistir(komut, ayar.kod_kok, ayar.zaman_asimi)
         sonuc[ad] = {"komut": komut, "ok": ok, "son": cikti[-SON:], **({} if ok else ayristir(ad, cikti, ayar.kok))}
     yeni: dict[str, Any] = {"zaman": olay.simdi(), "sonuc": sonuc}
     if c := git.son_commit(ayar.kok):

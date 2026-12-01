@@ -145,7 +145,7 @@ def kaldigimiz_yer(ayar: Ayar, h: Harita, arg: str, dogrula: bool = False, imlec
         from .kanit import komut_calistir
 
         for komut in m.alanlar["dogrulama"]:
-            ok, _ = komut_calistir(komut.strip("`"), ayar.kok, ayar.zaman_asimi)
+            ok, _ = komut_calistir(komut.strip("`"), ayar.kod_kok, ayar.zaman_asimi)
             if not ok:
                 kapandi = False
                 st.append(f"! doğrulama artık geçmiyor: {komut} (yh sorun {m.kod} --tur hata)")

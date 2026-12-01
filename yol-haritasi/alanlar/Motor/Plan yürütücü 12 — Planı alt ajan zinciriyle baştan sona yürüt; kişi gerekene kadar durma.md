@@ -58,13 +58,14 @@ kod: MOT-KOS
     - kabul:: iş ağacı .yh-is/<n> açılır (yh/is/<KOD>, açık dal HEAD), .yh-yuva işareti yazılır, kapanır, bayat olan temizlenir; .yh-is gitignore'da; ana ağaca ve stash'e dokunmaz (test)
     - boyut:: M
     - kanit:: test 10/10 tests/test_is_agaci_70a.py; test 1878/1878 tüm takım (bir kodlama testi düzeltildi); ruff temiz; mypy temiz
-  - [ ] **70b** Yuvada ayar: kasa ana kökten, kod ve doğrulama iş ağacından; kancalar aynı çözümü kullanır [id:: mot-kos-70b] [dependsOn:: mot-kos-67a, mot-kos-70a] ^mot-kos-70b
+  - [x] **70b** Yuvada ayar: kasa ana kökten, kod ve doğrulama iş ağacından; kancalar aynı çözümü kullanır [id:: mot-kos-70b] [dependsOn:: mot-kos-67a, mot-kos-70a] ^mot-kos-70b
     - kaynak:: [[F-0052 Paralel koşu çakışmayan 3 maddeyi ayrı iş ağaçlarında aynı anda yürüt]]
     - sade:: Ajan kendi kopyasında çalışsa da haritaya tek ortak yerden yazar.
     - efor:: sonnet-medium
     - oncelik:: P1
     - kabul:: yuva işaretli ağaçta yh ana kasaya yazar, kod kökü iş ağacı; doğrulama, taban, yazma sınırı, ihlal izi, oto commit iş ağacında; kancalar aynı çözümü kullanır; işaretsiz worktree etkilenmez
     - boyut:: M
+    - kanit:: test 1881/1881 OK; dosya: motor/yolharitasi/ayar.py; dosya: tests/test_yuva_ayar_70b.py; ruff ve mypy temiz
   - [ ] **70c** Test yalıtımı: sabit geçici adlar düzeltilir, üç kopyada aynı anda test temiz [id:: mot-kos-70c] [dependsOn:: mot-kos-70a] ^mot-kos-70c
     - kaynak:: [[F-0052 Paralel koşu çakışmayan 3 maddeyi ayrı iş ağaçlarında aynı anda yürüt]]
     - sade:: Üç ajanın testleri aynı anda çalışınca birbirini bozmaz.

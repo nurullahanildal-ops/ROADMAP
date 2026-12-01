@@ -14,6 +14,7 @@
 
 from __future__ import annotations
 
+import contextlib
 import os
 import re
 import shutil
@@ -109,23 +110,23 @@ def nokta(ayar: Ayar, neden: str, saat: float | None = None) -> str | None:
     """Ağaca dokunmadan anlık kayıt (`git stash create`), `refs/yh-koruma/<zaman>`; temiz ağaçta None. Son 20 tutulur."""
     from . import olay
 
-    rc, sha = _git(ayar.kok, "stash", "create", f"yh koruma: {neden}"[:200])
+    rc, sha = _git(ayar.kod_kok, "stash", "create", f"yh koruma: {neden}"[:200])
     if rc != 0 or not re.fullmatch(r"[0-9a-f]{40}", sha):
         return None
     ad = KORUMA_REF + time.strftime("%Y%m%d-%H%M%S", time.localtime(saat or time.time()))
-    if _git(ayar.kok, "update-ref", "-m", neden[:200], ad, sha)[0] != 0:
+    if _git(ayar.kod_kok, "update-ref", "-m", neden[:200], ad, sha)[0] != 0:
         return None
-    rc, liste = _git(ayar.kok, "for-each-ref", "--format=%(refname)", "--sort=refname", KORUMA_REF)
+    rc, liste = _git(ayar.kod_kok, "for-each-ref", "--format=%(refname)", "--sort=refname", KORUMA_REF)
     eski = liste.splitlines()[:-NOKTA_SINIRI] if rc == 0 else []
     for r in eski:
-        _git(ayar.kok, "update-ref", "-d", r)
+        _git(ayar.kod_kok, "update-ref", "-d", r)
     olay.yaz(ayar.durum_dizini, "koruma_nokta", ref=ad, sha=sha[:10], neden=neden[:120])
     return ad
 
 
 def git_durumu(ayar: Ayar) -> dict[str, Any]:
-    rc, s = _git(ayar.kok, "stash", "list", "--format=%H")
-    rc2, r = _git(ayar.kok, "reflog", "-n", "1", "--format=%H %gd")
+    rc, s = _git(ayar.kod_kok, "stash", "list", "--format=%H")
+    rc2, r = _git(ayar.kod_kok, "reflog", "-n", "1", "--format=%H %gd")
     return {"stash": len(s.splitlines()) if rc == 0 else -1, "reflog": r if rc2 == 0 else ""}
 
 
@@ -135,7 +136,7 @@ def ihlal_izi(ayar: Ayar, once: dict[str, Any]) -> str | None:
     if once.get("stash", -1) >= 0 and sonra["stash"] >= 0 and sonra["stash"] != once["stash"]:
         return f"stash sayısı {once['stash']} → {sonra['stash']}"
     if once.get("reflog") and sonra["reflog"] and sonra["reflog"] != once["reflog"]:
-        rc, s = _git(ayar.kok, "reflog", "-n", "5", "--format=%gs")
+        rc, s = _git(ayar.kod_kok, "reflog", "-n", "5", "--format=%gs")
         return f"HEAD hareket etti: {s.splitlines()[0][:80] if rc == 0 and s else '?'}"
     return None
 
@@ -154,7 +155,7 @@ def onceki_test(ayar: Ayar, komut: str = "", zaman: int = 900) -> tuple[int, str
     komut = komut or _test_komutu(ayar)
     gecici = Path(tempfile.mkdtemp(prefix="yh-onceki-"))
     hedef = gecici / "agac"
-    rc, cikti = _git(ayar.kok, "worktree", "add", "--detach", str(hedef), "HEAD", zaman=120)
+    rc, cikti = _git(ayar.kod_kok, "worktree", "add", "--detach", str(hedef), "HEAD", zaman=120)
     if rc != 0:
         shutil.rmtree(gecici, ignore_errors=True)
         return 1, f"worktree açılamadı: {cikti[:300]}"
@@ -172,7 +173,7 @@ def onceki_test(ayar: Ayar, komut: str = "", zaman: int = 900) -> tuple[int, str
         except subprocess.TimeoutExpired:
             durum, sonuc = 1, f"zaman aşımı ({zaman} sn)"
     finally:
-        _git(ayar.kok, "worktree", "remove", "--force", str(hedef), zaman=120)
+        _git(ayar.kod_kok, "worktree", "remove", "--force", str(hedef), zaman=120)
         shutil.rmtree(gecici, ignore_errors=True)
     hatalar = [s for s in sonuc.splitlines() if re.match(r"^(FAIL|ERROR):|^FAILED|^Ran \d+|^OK", s)]
     return durum, "\n".join(hatalar[-30:]) or sonuc[-1500:]
@@ -196,7 +197,7 @@ def onceki_iz(ayar: Ayar, m: Madde, olaylar: list[dict[str, Any]] | None = None)
         zaman = str(k.get("zaman", ""))[:16].replace("T", " ")
         st.append(f"önceki iz: {zaman} bitti kaydı var (kanıt: {str(k.get('kanit', ''))[:90]})")
     desen = _kod_re(m.kod)
-    rc, log = _git(ayar.kok, "log", "--all", "-i", f"--grep={m.kod}", "--format=%h %s", "-n", "6")
+    rc, log = _git(ayar.kod_kok, "log", "--all", "-i", f"--grep={m.kod}", "--format=%h %s", "-n", "6")
     satir = [s for s in log.splitlines() if desen.search(s)] if rc == 0 else []
     if commitler := [s for s in satir if not s.split(" ", 1)[-1].startswith("yh koruma")][:2]:
         st.append("önceki iz: commit " + " · ".join(c[:80] for c in commitler))
@@ -204,7 +205,7 @@ def onceki_iz(ayar: Ayar, m: Madde, olaylar: list[dict[str, Any]] | None = None)
     arg = ["grep", "-n", "-I", "-i", "-F", "-e", m.kod, "--", "."]
     if kasa and kasa != "./":
         arg.append(f":(exclude){kasa}**")
-    rc, bul = _git(ayar.kok, *arg)
+    rc, bul = _git(ayar.kod_kok, *arg)
     yerler = [s.split(":", 2) for s in bul.splitlines() if desen.search(s)] if rc == 0 else []
     if yerler:
         ek = f" (+{len(yerler) - 3})" if len(yerler) > 3 else ""
@@ -237,7 +238,7 @@ def acik_mi(ayar: Ayar) -> bool:
 def degisenler(ayar: Ayar) -> list[str]:
     from .git import commitlenmemis
 
-    return commitlenmemis(ayar.kok)
+    return commitlenmemis(ayar.kod_kok)
 
 
 def _kasa(ayar: Ayar) -> str:
@@ -274,13 +275,17 @@ def oto_commit(ayar: Ayar, m: Madde, yollar: list[str], onek: str = "yh") -> str
     if not temiz:
         return None
     mesaj = madde_mesaji(m, onek)
-    rc, hata = _git(ayar.kok, "add", "-A", "--", *temiz)
+    rc, hata = _git(ayar.kod_kok, "add", "-A", "--", *temiz)
     if rc == 0:
-        rc, hata = _git(ayar.kok, "commit", "--no-edit", "--no-verify", "-m", mesaj, "--only", "--", *temiz)
+        rc, hata = _git(ayar.kod_kok, "commit", "--no-edit", "--no-verify", "-m", mesaj, "--only", "--", *temiz)
     if rc != 0:
         olay.yaz(ayar.durum_dizini, "kos_commit_hata", id=m.id, hata=hata[:300])
         return None
-    sha = _git(ayar.kok, "rev-parse", "--short", "HEAD")[1]
+    sha = _git(ayar.kod_kok, "rev-parse", "--short", "HEAD")[1]
+    with contextlib.suppress(Exception):  # MOT-KOS-68b: biten işin gerçek dosyaları kardeş tahminini besler
+        from . import dosya_tahmin
+
+        dosya_tahmin.kaydet_gercek(ayar, m.kod, temiz)
     olay.yaz(ayar.durum_dizini, "kos_commit", id=m.id, sha=sha, dosya=len(temiz), onek=onek)
     return sha
 
@@ -291,7 +296,7 @@ def elle_commit(ayar: Ayar, m: Madde) -> dict[str, Any] | None:
     from . import kos
     from .sira import dosyalar
 
-    if _git(ayar.kok, "rev-parse", "--is-inside-work-tree")[0] != 0:
+    if _git(ayar.kod_kok, "rev-parse", "--is-inside-work-tree")[0] != 0:
         return None
     degisen = degisenler(ayar)
     kume = {y for y in degisen if not _disarida(y)}

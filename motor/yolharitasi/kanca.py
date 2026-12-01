@@ -267,7 +267,7 @@ def _isci_yazi_kaydet(girdi: dict[str, Any], kok: Path) -> None:
         yol = Path(ham)
         if not yol.is_absolute():
             yol = Path(str(girdi.get("cwd") or Path.cwd())) / yol
-        goreli = yol.resolve().relative_to(ayar.kok.resolve()).as_posix()
+        goreli = yol.resolve().relative_to(ayar.kod_kok.resolve()).as_posix()
         kos.yazi_kaydet(ayar, str(m["id"]), goreli)
     except Exception:  # noqa: BLE001 — kayıt başarısızsa fark yöntemi sürer
         return
@@ -290,7 +290,7 @@ def _elle_yazi_kaydet(girdi: dict[str, Any], kok: Path) -> None:
         yol = Path(ham)
         if not yol.is_absolute():
             yol = Path(str(girdi.get("cwd") or Path.cwd())) / yol
-        kos.yazi_kaydet(ayar, kimlik, yol.resolve().relative_to(ayar.kok.resolve()).as_posix())
+        kos.yazi_kaydet(ayar, kimlik, yol.resolve().relative_to(ayar.kod_kok.resolve()).as_posix())
     except Exception:  # noqa: BLE001 — kayıt başarısızsa oto commit dosyalar:: alanına düşer
         return
 

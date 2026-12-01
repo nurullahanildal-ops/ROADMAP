@@ -622,7 +622,7 @@ def _anlik(ayar: Ayar) -> dict[str, str] | None:
 
     def git(*a: str) -> str | None:
         try:
-            r = subprocess.run(["git", *a], cwd=ayar.kok, capture_output=True, timeout=30)
+            r = subprocess.run(["git", *a], cwd=ayar.kod_kok, capture_output=True, timeout=30)
         except (OSError, subprocess.SubprocessError):
             return None
         return r.stdout.decode("utf-8", errors="replace") if r.returncode == 0 else None
@@ -644,7 +644,7 @@ def _anlik(ayar: Ayar) -> dict[str, str] | None:
             i += 1  # eski ad
         yol = ust_yol / p[3:]
         try:
-            gor = yol.relative_to(ayar.kok).as_posix()
+            gor = yol.relative_to(ayar.kod_kok).as_posix()
         except ValueError:
             continue
         yeni = "?" if p.startswith("??") else ""
@@ -1174,7 +1174,7 @@ def paket_isabeti(ayar: Ayar, m: Madde, adaylar: list[str]) -> dict[str, object]
     önerilmedi), okunmayan (önerildi ama okunmadı). Olaya yalnız sayılar ve en çok 5 eksik örnek yazılır."""
     from .sira import dosyalar
 
-    okunan = sorted({y for a in adaylar if (y := _depo_yolu(ayar.kok, a))})
+    okunan = sorted({y for a in adaylar if (y := _depo_yolu(ayar.kod_kok, a))})
     oneri = sorted({d.rstrip("/") for d in dosyalar(m) if d.strip().rstrip("/")})
 
     def kapsar(d: str, y: str) -> bool:
@@ -1804,7 +1804,7 @@ def claude_calistir(ayar: Ayar, istem: str, model: str, efor: str) -> tuple[int,
             text=True,
             encoding="utf-8",
             errors="replace",
-            cwd=ayar.kok,
+            cwd=ayar.kod_kok,
             env=ortam,
         )
     except OSError as e:
@@ -1924,7 +1924,7 @@ GECE_DALI = "yh/gece-"
 
 def _git(ayar: Ayar, *a: str) -> tuple[int, str]:
     try:
-        r = subprocess.run(["git", *a], cwd=ayar.kok, capture_output=True, timeout=60)
+        r = subprocess.run(["git", *a], cwd=ayar.kod_kok, capture_output=True, timeout=60)
     except (OSError, subprocess.SubprocessError) as e:
         return 1, str(e)
     return r.returncode, (r.stdout or r.stderr).decode("utf-8", errors="replace").strip()

@@ -194,7 +194,7 @@ def bitti(ayar: Ayar, kimlik: str, kanit: str) -> dict[str, Any]:
         m, komutlar, turler, iz = _bitti_kontrol(ayar, kimlik, kanit)
     sonuclar: list[dict[str, Any]] = []
     for komut in komutlar:
-        ok, cikti = kanit_mod.komut_calistir(komut.strip().strip("`"), ayar.kok, ayar.zaman_asimi)
+        ok, cikti = kanit_mod.komut_calistir(komut.strip().strip("`"), ayar.kod_kok, ayar.zaman_asimi)
         if ok:
             sonuclar.append({"komut": komut, "sayi": kanit_mod.cikti_sayisi(cikti)})
         else:

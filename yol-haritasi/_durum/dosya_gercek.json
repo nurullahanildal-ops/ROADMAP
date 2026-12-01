@@ -1,0 +1,7 @@
+{
+ "MOT-KOS-70A": [
+  ".gitignore",
+  "motor/yolharitasi/is_agaci.py",
+  "tests/test_is_agaci_70a.py"
+ ]
+}
