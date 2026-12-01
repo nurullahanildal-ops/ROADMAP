@@ -37,5 +37,8 @@
   "docs/TASARIM.md",
   "motor/yolharitasi/kos.py",
   "skills/yh/reference/kos.md"
+ ],
+ "MOT-KOS-72B": [
+  "tests/test_uctan_uca_paralel_72b.py"
  ]
 }

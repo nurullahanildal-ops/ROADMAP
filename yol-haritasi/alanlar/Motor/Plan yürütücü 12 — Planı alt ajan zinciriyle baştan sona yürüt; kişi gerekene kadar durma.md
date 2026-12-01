@@ -110,7 +110,7 @@ kod: MOT-KOS
     - kabul:: limitte yeni iş açılmaz, eldekiler biter, hepsi birlikte bekler; yh kos dur ve istek kancası bütün yuvaları durdurur (sahte saatle test)
     - boyut:: S
     - kanit:: test 1904/1904, ruff temiz, mypy temiz; dosya: tests/test_limit_dur_71d.py (5 test: limitte yeni iş açılmaz, eldekiler biter, hepsi birlikte sahte saatle bekler; yh kos dur ve istek kancası bütün yuvaları durdurur)
-- [ ] **72** Belge, deneme ve hesap [id:: mot-kos-72] ^mot-kos-72
+- [x] **72** Belge, deneme ve hesap [id:: mot-kos-72] ^mot-kos-72
   - kaynak:: [[F-0052 Paralel koşu çakışmayan 3 maddeyi ayrı iş ağaçlarında aynı anda yürüt]]
   - efor:: sonnet-low
   - [x] **72a** Komut ve belge: koşu komutları paralel ayarı okur, işçi sözleşmesi ve tasarım güncellenir [id:: mot-kos-72a] [dependsOn:: mot-kos-71d, mot-kos-70c] ^mot-kos-72a
@@ -131,10 +131,11 @@ kod: MOT-KOS
     - kisi:: el
     - onay:: kişi 2026-12-01 önceden: onay (panelden, 2026-12-01) (K-0215)
     - kanit:: test 1905/1905 (1 yeni: tests/test_uctan_uca_paralel_72b.py), ruff temiz, mypy temiz; dosya: tests/test_uctan_uca_paralel_72b.py
-  - [ ] **72c** İki hesaba dağıtım: yuvalar hesaplar arasında, limiti dolan hesabın yuvası öbürüne geçer [id:: mot-kos-72c] [dependsOn:: mot-kos-72b] ^mot-kos-72c
+  - [x] **72c** İki hesaba dağıtım: yuvalar hesaplar arasında, limiti dolan hesabın yuvası öbürüne geçer [id:: mot-kos-72c] [dependsOn:: mot-kos-72b] ^mot-kos-72c
     - kaynak:: [[F-0052 Paralel koşu çakışmayan 3 maddeyi ayrı iş ağaçlarında aynı anda yürüt]]
     - sade:: Ajanlar iki hesaba bölünür; biri sınıra gelince öbürü devam eder.
     - efor:: sonnet-medium
     - oncelik:: P1
     - kabul:: yuvalar [kos] hesaplar arasında dağılır; limiti dolan hesabın yuvası öbürüne geçer; sahte limit olayıyla test
     - boyut:: M
+    - kanit:: test 1909/1909; ruff temiz; mypy temiz; dosya: tests/test_hesap_dagitim_72c.py

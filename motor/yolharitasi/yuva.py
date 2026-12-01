@@ -11,6 +11,7 @@ from __future__ import annotations
 import threading
 import time
 from collections.abc import Callable
+from pathlib import Path
 from typing import Any
 
 from . import kos
@@ -19,6 +20,7 @@ from .bicim import Madde
 
 ONEK = "yuva-"
 _KILIT = threading.RLock()
+_HESAP: dict[int, Path] = {}  # MOT-KOS-72c: yuvanın şu anki işçisinin hesabı (CLAUDE_CONFIG_DIR)
 
 
 def oturum_adi(k: int) -> str:
@@ -134,3 +136,37 @@ def satirlar(ayar: Ayar, saat: Callable[[], float] = time.time) -> list[str]:
             p.append(str(x["arac"]))
         sonuc.append(" · ".join(p))
     return sonuc
+
+
+def hesap_ata(ayar: Ayar, k: int, simdi: float) -> Path | None:
+    """MOT-KOS-72c: yuva K için hesap. `[kos] hesaplar` yuvalara sırayla dağılır (K-1 mod hesap sayısı); tercih edilen hesabın
+    limiti doluysa sıradaki dolmamış hesap alınır, hepsi doluysa tercih edilen. Hesap listesi yoksa None (tek hesap)."""
+    uygun, _ = kos.hesap_dizinleri(ayar)
+    with _KILIT:
+        if not uygun:
+            _HESAP.pop(k, None)
+            return None
+        n = len(uygun)
+        secilen = uygun[(k - 1) % n]
+        for i in range(n):
+            d = uygun[(k - 1 + i) % n]
+            if kos.limit_doldu(ayar, simdi, kos._etiket(d.name)) is None:
+                secilen = d
+                break
+        _HESAP[k] = secilen
+        return secilen
+
+
+def hesap_al(k: int) -> Path | None:
+    with _KILIT:
+        return _HESAP.get(k)
+
+
+def baska_hesap_var(ayar: Ayar, doldu: str, simdi: float) -> str | None:
+    """`doldu` etiketli hesap dışında limiti dolmamış hesabın etiketi; yoksa None."""
+    uygun, _ = kos.hesap_dizinleri(ayar)
+    for d in uygun:
+        et = kos._etiket(d.name)
+        if et != doldu and kos.limit_doldu(ayar, simdi, et) is None:
+            return et
+    return None

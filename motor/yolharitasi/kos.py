@@ -1806,11 +1806,13 @@ def claude_calistir(ayar: Ayar, istem: str, model: str, efor: str, yuva: int | N
     kip = str(ayar.ham.get("kos", {}).get("izin_kipi", "auto"))  # kişi yok: izin sorusu takılırsa madde boş geçer
     komut = oturum_komutu(claude_komutu(ayar), model, efor, kip, bool(ayar.ham.get("kos", {}).get("hafif", True)))
     sn = int(ayar.ham.get("kos", {}).get("oturum_sn", 3600))
-    ortam = oturum_ortami(hesap_sec(ayar))
     if yuva is not None:  # MOT-KOS-71b: yuva başına oturum kimliği (sahiplik `yuva-K`)
         from . import yuva as yuva_modeli
 
+        ortam = oturum_ortami(yuva_modeli.hesap_al(yuva) or hesap_sec(ayar))  # MOT-KOS-72c: yuvanın hesabı
         ortam["CLAUDE_CODE_SESSION_ID"] = yuva_modeli.oturum_adi(yuva)
+    else:
+        ortam = oturum_ortami(hesap_sec(ayar))
     import threading
 
     try:

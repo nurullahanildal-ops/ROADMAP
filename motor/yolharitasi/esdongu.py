@@ -38,6 +38,7 @@ class Is:
     paket: str
     wt: Path | None
     ayar: Ayar
+    hesap: str = ""  # MOT-KOS-72c: işçinin hesap etiketi (boş: tek hesap)
 
 
 def _g(kok: Path, *argv: str) -> tuple[int, str]:
@@ -134,7 +135,8 @@ class Dongu:
         model, efor = self.tekrar.get(m.id, (model, efor))
         wt, ayar_is = _agac_hazirla(self.ayar, m.kod, self.seri)
         yuva.ac(self.ayar, k, m, model, efor, "sürücü" if wt is None else "iş ağacı", self.saat)
-        is_ = Is(k, m, model, efor, p, wt, ayar_is)
+        hd = yuva.hesap_ata(self.ayar, k, self.saat())
+        is_ = Is(k, m, model, efor, p, wt, ayar_is, kos._etiket(hd.name) if hd else "")
         f = self.havuz.submit(self._isci, is_)
         self.calisan[f] = is_
         self.tur += 1
@@ -154,15 +156,20 @@ class Dongu:
         is_ = self.calisan.pop(f)
         ayar, m = self.ayar, is_.madde
         rc, cikti = f.result()
-        kos.limit_yaz(ayar, kos.limit_ayikla(cikti), self.saat())
-        dolu = kos.limit_doldu(ayar, self.saat())
+        kos.limit_yaz(ayar, kos.limit_ayikla(cikti), self.saat(), is_.hesap)
+        dolu = kos.limit_doldu(ayar, self.saat(), is_.hesap)
         if rc != 0 and (dolu or kos.LIMIT_DESENI.search(cikti)):
             olay.yaz(
                 ayar.durum_dizini, "kos_limit", id=m.id, limit=dolu[0] if dolu else None,
                 sifirlanma=dolu[1] if dolu else None, ozet=kos._ozet(cikti)[:300] or None,
             )
             yuva.kapat(ayar, is_.yuva, self.saat)  # madde `[/]`, iş ağacı yerinde kalır
-            if dolu and dolu[1] and self.bekle:
+            kime = yuva.baska_hesap_var(ayar, is_.hesap, self.saat()) if dolu and is_.hesap else None
+            if kime:  # MOT-KOS-72c: öbür hesap boşta: bekleme yok, madde `[/]` kalır, yuva yeniden dolarken o hesaba geçer
+                olay.yaz(ayar.durum_dizini, "kos_hesap_gecis", kimden=is_.hesap, kime=kime, limit=dolu[0] if dolu else None,
+                         yuva=is_.yuva)
+                kos._devir_karti(ayar)
+            elif dolu and dolu[1] and self.bekle:
                 self.limit = dolu
             else:
                 self.durdur = kos.limit_dur_metni(ayar, dolu) + f" · {m.kod} madde [/] kalır" if dolu else (
