@@ -94,12 +94,13 @@ efor: opus-high
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
   - kanit:: test: tests/test_altsurec_kodlama.py yeni bekçi (AST: text=True + encoding yok = hata), OK; 5 test dosyasında 8 çağrı düzeltildi (encoding=utf-8, errors=replace); ilgili 55 test OK, ruff temiz
-- [ ] **78** Önlem: Açık stdin denemesi communicate ile yapılmaz [id:: mot-bas-78] ^mot-bas-78
+- [x] **78** Önlem: Açık stdin denemesi communicate ile yapılmaz [id:: mot-bas-78] ^mot-bas-78
   - oncelik:: P1
   - ders:: Açık stdin denemesi communicate ile yapılmaz
   - kaynak:: ders Açık stdin denemesi communicate ile yapılmaz
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
+  - kanit:: test 3/3: tests/test_acik_stdin.py; ruff temiz; dosya: tests/test_acik_stdin.py
 - [ ] **79** Önlem: Başka projede kos: paket kökü ve önbellek yazımı [id:: mot-bas-79] ^mot-bas-79
   - oncelik:: P1
   - ders:: Başka projede kos paket kökü ve önbellek yazımı
