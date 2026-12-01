@@ -1507,6 +1507,11 @@ def _kaydet(ayar: Ayar, kimlik: str, ozet: str, kullanim: dict[str, Any] | None,
             f"UYARI {m.kod}: bu deneme {f'{toplam / 1e6:.1f}'.replace('.', ',')} M token, tavan "
             f"{f'{TOKEN_TAVANI / 1e6:.1f}'.replace('.', ',')} M (K-0185; durdurulmadı)"
         )
+    ozet, bayrak, bayrak_notu = bayrak_ayir(ozet)  # MOT-KOS-63a: bayrak olay günlüğüne, özet temiz kalır
+    if bayrak:
+        olcum["bayrak"] = bayrak
+        if bayrak_notu:
+            olcum["bayrak_not"] = bayrak_notu
     canli_temizle(ayar)
     bolme = _bolme_sonucu(ayar, h, m, ozet, olcum)
     if bolme:
@@ -1600,6 +1605,19 @@ def canli_metni(ayar: Ayar, saat: Callable[[], float] = time.time, canli: Callab
 ACIKLAMA_BASI = re.compile(r"^\s*durum:\s*bitti\s*[·:;,—–-]*\s*", re.I)
 
 
+BAYRAK_RE = re.compile(r"\s*[·;,—–-]*\s*bayrak:\s*(bulgu|uyum)(?!\w)[\s:·;,—–-]*(.*)$", re.I | re.S)
+BAYRAK_NOT_SINIRI = 80
+
+
+def bayrak_ayir(ozet: str) -> tuple[str, str, str]:
+    """MOT-KOS-63a (F-0044): çıkış satırındaki isteğe bağlı `bayrak: bulgu|uyum <not>` (not en çok 80 karakter).
+    (bayraksız özet, bayrak, not); bayrak yoksa özet aynen, öteki ikisi boş. Eski satır biçimi değişmez."""
+    e = BAYRAK_RE.search(ozet or "")
+    if not e:
+        return ozet, "", ""
+    return ozet[: e.start()].rstrip(), e.group(1).lower(), " ".join(e.group(2).split())[:BAYRAK_NOT_SINIRI]
+
+
 def aciklama(ozet: str) -> str:
     """İşçinin `durum: bitti · <açıklama>` satırından açıklama (MOT-KOS-38); yalnız `durum: bitti` ise boş."""
     return ACIKLAMA_BASI.sub("", ozet or "", count=1).strip()
@@ -1686,7 +1704,8 @@ SOZLESME = (
     "durdurur: kapatma, `durum: kapanmadı` + açığın adı.\n"
     "- Okuma: fikir / alan notu cat edilmez (`yh goster`); önce `grep -n`, sonra en çok 60 satır `sed`; "
     "300 satırdan büyük dosya bütün okunmaz; test çıktısı `-q | tail -20`.\n"
-    "- Çıkış TEK satır: `durum: bitti | kapanmadı | soru` + gerekiyorsa en çok 100 karakter neden / engel. "
+    "- Çıkış TEK satır: `durum: bitti | kapanmadı | soru` + gerekiyorsa en çok 100 karakter neden / engel; plan varsayımını "
+    "değiştiren bulgu ya da başka işi etkileyen değişiklik varsa sona `· bayrak: bulgu|uyum <en çok 80 karakter not>`. "
     "Kanıt `yh bitti`de, dosyalar yazma sınırı denetiminde: çıkışa yazılmaz.\n"
     "- Bitince açıklama: `durum: bitti · <ne yapıldı, ne kazandırdı>`; düz Türkçe, kod bilmeyen anlar, en çok 140 karakter, "
     "madde kodu / dosya yolu / fonksiyon adı yok."

@@ -38,10 +38,11 @@ kod: MOT-KOS
   - kaynak:: [[F-0044 İşçi çıkışına bulgu bayrağı]]
   - sade:: İşi bitiren yardımcı, planı değiştiren bir şey gördüyse bunu işaretle bildirir.
   - efor:: sonnet-medium
-  - [ ] **63a** İşçi satırına isteğe bağlı bayrak ve kısa not; kos olay günlüğüne yazar, test [id:: mot-kos-63a] ^mot-kos-63a
+  - [x] **63a** İşçi satırına isteğe bağlı bayrak ve kısa not; kos olay günlüğüne yazar, test [id:: mot-kos-63a] ^mot-kos-63a
     - kaynak:: [[F-0044 İşçi çıkışına bulgu bayrağı]]
     - efor:: sonnet-medium
     - sade:: Yardımcının tek satırlık cevabına önemli bulgu işareti eklenebilir, kayda geçer.
+    - kanit:: test 192/192 (tests.test_kos: bayrak_ayir 3 + olay 2 yeni), ruff temiz, mypy temiz; dosya: motor/yolharitasi/kos.py, tests/test_kos.py
   - [ ] **63b** Bayraklı kapanış koşu durumu, devir ve yapılanlar raporunda görünür, test [id:: mot-kos-63b] ^mot-kos-63b
     - kaynak:: [[F-0044 İşçi çıkışına bulgu bayrağı]]
     - sade:: İşaretli işler koşu ekranında, oturum sonu kartında ve raporda görünür.

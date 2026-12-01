@@ -1585,3 +1585,44 @@ class KosGrupBayragiTesti(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class BayrakAyirTesti(unittest.TestCase):
+    """MOT-KOS-63a (F-0044): işçi çıkışında isteğe bağlı `bayrak: bulgu|uyum <not>`."""
+
+    def test_bayraksiz_satir_aynen(self) -> None:
+        self.assertEqual(kos.bayrak_ayir("durum: bitti · iş tamam"), ("durum: bitti · iş tamam", "", ""))
+        self.assertEqual(kos.bayrak_ayir(""), ("", "", ""))
+
+    def test_bayrak_ve_not_ayrilir(self) -> None:
+        self.assertEqual(
+            kos.bayrak_ayir("durum: bitti · iş tamam · bayrak: bulgu eski varsayım yanlış"),
+            ("durum: bitti · iş tamam", "bulgu", "eski varsayım yanlış"),
+        )
+        self.assertEqual(kos.bayrak_ayir("durum: bitti · bayrak: uyum")[1:], ("uyum", ""))
+
+    def test_not_80_karakter_ve_bilinmeyen_bayrak_yok_sayilir(self) -> None:
+        self.assertEqual(len(kos.bayrak_ayir("durum: bitti · bayrak: bulgu " + "a" * 200)[2]), 80)
+        self.assertEqual(kos.bayrak_ayir("durum: bitti · bayrak: bulgusal x")[1], "")
+
+
+class BayrakOlayTesti(KosTesti):
+    def test_bayrak_olay_gunlugune_yazilir_ozet_temiz(self) -> None:
+        from yolharitasi import olay
+
+        kos.sonraki(self.ayar)
+        islem.bitti(self.ayar, self.bir, "test 1/1")
+        self.assertTrue(
+            kos.kaydet(self.ayar, self.bir, "durum: bitti · bayrak: bulgu varsayım değişti").startswith("TAMAM")
+        )
+        k = [o for o in olay.oku(self.ayar.durum_dizini) if o.get("olay") == "kos_kaydet" and o.get("sonuc") == "tamam"][-1]
+        self.assertEqual((k["bayrak"], k["bayrak_not"], k["ozet"]), ("bulgu", "varsayım değişti", "durum: bitti"))
+
+    def test_bayraksiz_olayda_alan_yok(self) -> None:
+        from yolharitasi import olay
+
+        kos.sonraki(self.ayar)
+        islem.bitti(self.ayar, self.bir, "test 1/1")
+        kos.kaydet(self.ayar, self.bir, "durum: bitti")
+        k = [o for o in olay.oku(self.ayar.durum_dizini) if o.get("olay") == "kos_kaydet"][-1]
+        self.assertNotIn("bayrak", k)
