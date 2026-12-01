@@ -190,6 +190,18 @@ Canlı koşu sürerken kişi seçtiği maddeyi ikinci sohbette yaptırır; koşu
   `claude "/yh-ikinci KOD"` yazılır (uyarıda onay kutusu `--onay` ekler), kişi Enter'a basar.
 - Akış (`commands/yh-ikinci.md`): `yh ikinci` → `yh kos yurut KOD --oturum <model>` (bu sohbet ya da alt ajan) → `yh bitti KOD --kanit`.
 
+## Paralel koşu (F-0052, MOT-KOS-70–72)
+
+`.yolharitasi.toml` içinde `[kos] paralel = N` (varsayılan 1 = bugünkü seri koşu; en çok 3 önerilir). `/yh-kos` ve `/yh-kos gece`
+ayrı bir bayrak istemez, sürücü ayarı kendisi okur. N > 1 iken sürücü N yuvada (`yuva-1`…) aynı anda iş yürütür:
+- Her iş kendi git iş ağacında koşar: `.yh-is/<kod>`, dal `yh/is/<KOD>` (açık dalın HEAD'inden). Harita kasası ana kökte tek kalır.
+- Birlikte yalnız çakışmayan işler başlar: ortak `dosyalar` yok, `paralel:: hayir` değil, dosyası bilinmeyen iş tek başına koşar.
+- Biten iş açık dala `merge --no-ff` ile birleşir; birleşimden sonra yalnız maddenin doğrulaması koşar, kırılırsa geri alınır.
+  Çakışmada birleşim iptal, dal korunur, iş seri (tek başına, ana kökte) yeniden yürür; deneme sayılır.
+- Durum: `yh kos durum` yuva başına bir satır verir. Limit gelince yeni iş başlamaz, yürüyenler biter. Dur isteği aynı şekilde.
+- Önce `yh kos plan --paralel N` kuru ön izleme verir (hiçbir şey başlatmaz); ortalama genişlik < 1,5 ise kazanç yoktur.
+- Kapatma: `paralel = 1` ya da satırı sil. Temiz olmayan iş ağacı silinmez, rapora yazılır.
+
 ## Alt ajan sözleşmesi
 
 Aynısı `.claude/agents/yh-isci.md` gövdesinde (ikisi birlikte değişir); gece sürücüsü `kos.SOZLESME`yi kullanır.
@@ -201,6 +213,9 @@ Aynısı `.claude/agents/yh-isci.md` gövdesinde (ikisi birlikte değişir); gec
   (yeni test dosyası serbest), başka ajan başlatma, kişiye soru (soru gerekiyorsa `yh sor --kisiye … --dugum <ID>` ve dur).
 - Git: `git stash`, `git checkout -- …`, `git restore`, `git reset --hard`, `git clean -f` yasak (ağaç paylaşılır; kanca
   reddeder). Önceden var olan hata: `yh kos onceki-test`. Pakette `önceki iz` varsa önce doğrula, yapılmışsa yeniden yazma.
+- İş ağacı (paralel koşu, `[kos] paralel` > 1): kökte `.yh-yuva` işareti varsa kendi git iş ağacındasın (`.yh-is/<kod>`,
+  dal `yh/is/<KOD>`); yalnız orada yaz, ana köke ve öteki iş ağaçlarına dokunma. Commit sürücünün işidir, sen etme; sürücü
+  birleştirir. Harita komutları (`yh bitti`, `yh ara` …) kasaya ana kökten yazar, aynen çalıştır.
 - Yeni iş bulunursa `yh ekle <alan> "başlık" --bulundu <ID> --sade "<düz cümle>"`.
 - Güvenlik açığı (MOT-BAS-37c): yolda görülen açık, maddeyle ilgisiz olsa da, geçilmez, hemen kaydedilir:
   `yh sorun <ID> --tur guvenlik --ciddiyet kritik|yuksek|orta|dusuk --baslik "…" --belirti "<yer: nasıl>"`. Gizli değer

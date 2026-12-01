@@ -243,7 +243,8 @@ fikir P1 > çok iş açan P2 > öteki ve son evre P3; kişinin yazdığı öncel
 çalışır. Her yazımda olay günlüğüne `sira_duzenle` düşer (`sayi`, `maddeler`: kod, öncelik, katman); yazacak şey yoksa olay yazılmaz.
 
 Oturum başına tek `[/]` olur (EKL-KUR-3d): `basla` olayı oturum kimliğini (`CLAUDE_CODE_SESSION_ID`; terminalde boş = kişi)
-yazar. Farklı oturumlar paralel yürür, ama aynı alanda ya da ortak `dosyalar` yolunda iki `[/]` olmaz. Başka oturumun `[/]` işi
+yazar. Paralel koşuda (`[kos] paralel` N > 1, §26) yuva başına oturum `yuva-K` olur ve aynı kural yuvalar arasında da işler: çakışan iş eşzamanlı başlamaz.
+Farklı oturumlar paralel yürür, ama aynı alanda ya da ortak `dosyalar` yolunda iki `[/]` olmaz. Başka oturumun `[/]` işi
 yalnız sahibi kapanınca (`SessionEnd` kancası `oturum_kapandi` yazdı ya da `[kos] oturum_sn`'den uzun ses yok) devralınır
 (`devral` olayı); kişi `yh basla <ID> --devral` ile zorlar. Sıra not dosyalarına yazılmaz; yalnız üretilen dosyalarda durur.
 
@@ -653,7 +654,6 @@ Kişinin kararı: "CLAUDE.md'de olması gerekenler kalır, skill gerektiğinde o
 - BEYİN kasasında portföy notu (`obsidian://` bağlantılarıyla).
 
 **Sonra:**
-- dosyaları çakışmayan maddeleri paralel worktree'lerde yürütmek;
 - isteğe bağlı GitHub Issues eşleme;
 - sesli arayüzlü projede sesle "sıradaki iş ne".
 
@@ -708,6 +708,7 @@ basit sürümü).
 - **Aynı anda iki yazıcı:** araç kilit dosyası alır, yazmadan önce yeniden okur.
 - **CRLF:** motor LF yazar; `.gitattributes` ile sabit.
 - **Bağlam tahmini yanlış** (konuşma dosyası boyutu ≠ gerçek bağlam): eşik ayarda; pilotta ölçülür.
+- **Paralel koşuda birleşim çakışması** (F-0052): iş ağaçları ayrı dalda koşar; çakışma `merge --abort` ile geri döner, dal korunur, iş seri yeniden yürür. Doğrulama kırılırsa birleşim `revert -m 1` ile geri alınır (geçmiş silinmez). Zorla silme / reset yok.
 - **Tahmin güveni:** ilk haftalarda düşük; Bitiş görünümü bunu açıkça yazar.
 
 ## 19. Kararlar (kişi, 2026-11-26)
@@ -1363,6 +1364,11 @@ Kod yazılmadan önce yapılacak her şey sırayla, Claude'un sorularıyla kurul
   yaptırır; koşu durmaz. `yh ikinci KOD` denetler: aynı madde / üst / alt RED, aynı alan / ortak dosya / bağımlılık UYARI
   (`--onay` gerekir); geçerse madde o oturumda `[/]`. ID'siz `basla` / `kos sonraki` canlı koşuda reddedilir; istek kancası ikinci
   işin istemlerinde dur yazmaz; sürücü ikinci işi ve çakışanı geçer. Kokpit "Ajan başlat" aynı denetimle komutu terminale yazar.
+- **Paralel koşu (F-0052, MOT-KOS-69–72):** `[kos] paralel = N` (varsayılan 1) iken sürücü N yuvada çakışmayan işleri aynı anda yürütür.
+  Her iş `.yh-is/<kod>` git iş ağacında (dal `yh/is/<KOD>`, kökte `.yh-yuva` işareti); seçim, kayıt ve birleşim sırayla tek iş
+  parçacığında, yalnız işçi yuvasının kendi parçacığında. Biten iş açık dala `merge --no-ff`; birleşim sonrası maddenin doğrulaması;
+  çakışma ya da kırık doğrulamada dal korunur, iş seri yeniden yürür. Kuru ön izleme: `yh kos plan --paralel N`. Komutlar
+  (`/yh-kos`, `/yh-kos gece`) ayarı kendisi okur; `yh kos durum` yuva başına satır verir. Ayrıntı `skills/yh/reference/kos.md`.
 - **Deney (MOT-KOS-1a):** Agent `model` alt ajanda uygulanıyor (haiku, sonnet doğrulandı); `effort` içeriden görünmüyor, en iyi
   çaba sayılır; iç içe ajan kanca + auto mod yüzünden güvenilmez: zincir tek düzey. Ayrıntı ve alt ajan sözleşmesi
   `skills/yh/reference/kos.md`; komut `commands/yh-kos.md` (gündüz sürücü) ve `commands/yh-gece.md` (gece sürücü); ikinci ajan `commands/yh-ikinci.md`. §9'daki "model seçimini otomatikleştirmek" notu bununla karşılanır.

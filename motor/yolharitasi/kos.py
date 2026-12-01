@@ -773,7 +773,7 @@ def canli_temizle(ayar: Ayar, saat: Callable[[], float] = time.time) -> None:
     if not v:
         return
     v.pop("madde", None)
-    if isinstance(v.get("surucu"), dict):
+    if isinstance(v.get("surucu"), dict) or v.get("yuvalar"):  # MOT-KOS-71b: dolu yuva varken dosya silinmez
         _canli_kaydet(ayar, v, saat())
     else:
         with contextlib.suppress(OSError):
@@ -915,6 +915,8 @@ def durum_satiri(ayar: Ayar, saat: Callable[[], float] = time.time, canli: Calla
                 if s.get("arac"):
                     parcalar.append(str(s["arac"]))
                 return " · ".join(parcalar)
+            if y := _yuva_satirlari(ayar, saat):  # MOT-KOS-71b: paralel koşu, yuva başına parça
+                return "kos ▶ " + " | ".join(y)
             if s:
                 return "kos ▶ sürücü canlı · madde arası"
     from .gorunum import sayilar
@@ -1587,6 +1589,12 @@ def _kaydet(ayar: Ayar, kimlik: str, ozet: str, kullanim: dict[str, Any] | None,
     return _dur(f"{m.kod}: {n} deneme kapanmadı, sorun açıldı (yh sorunlar)")
 
 
+def _yuva_satirlari(ayar: Ayar, saat: Callable[[], float]) -> list[str]:
+    from . import yuva
+
+    return yuva.satirlar(ayar, saat)
+
+
 def canli_metni(ayar: Ayar, saat: Callable[[], float] = time.time, canli: Callable[[int], bool] | None = None) -> str:
     """`kos_canli.json`dan (durum satırıyla AYNI dosya) sürücü canlı mı, şu anki madde, süre; kayıt yoksa boş."""
     v = canli_oku(ayar)
@@ -1599,6 +1607,8 @@ def canli_metni(ayar: Ayar, saat: Callable[[], float] = time.time, canli: Callab
     m = v.get("madde")
     durum = "sürücü canlı" if isinstance(s, dict) else "canlı kayıt"
     if not isinstance(m, dict):
+        if y := _yuva_satirlari(ayar, saat):
+            return durum + f" · {len(y)} yuva"
         return durum + " · madde arası"
     try:
         sure = _sure(saat() - float(m.get("baslangic") or saat()))
@@ -1684,7 +1694,8 @@ def durum_metni(ayar: Ayar, saat: Callable[[], float] = time.time, canli: Callab
         kurulum = [f"kurulum {u}" for u in kurulum_uyarilari(ayar)]
     except (OSError, ImportError):
         kurulum = []
-    satirlar = [ana, *limitler, *kurulum, *([f"sorun {cs}"] if cs else []), *(f"biten {b}" for b in biten[-10:]), *sonu]
+    yuvalar = _yuva_satirlari(ayar, saat) if not canli_bayat(ayar, saat, canli) else []  # MOT-KOS-71b
+    satirlar = [ana, *yuvalar, *limitler, *kurulum, *([f"sorun {cs}"] if cs else []), *(f"biten {b}" for b in biten[-10:]), *sonu]
     return "\n".join(satirlar)
 
 
@@ -1699,6 +1710,9 @@ SOZLESME = (
     "cevabını ayrıca yazabilir).\n"
     "- Git: `git stash` (list / show dışında), `git checkout -- …`, `git restore`, `git reset --hard`, `git clean -f` "
     "yasak: ağaç paylaşılır, başka işi siler (K-0141). Önceden var olan test hatası için `yh kos onceki-test`.\n"
+    "- İş ağacı (paralel koşu, `[kos] paralel` > 1): kökte `.yh-yuva` işareti varsa kendi git iş ağacındasın (`.yh-is/<kod>`, "
+    "dal `yh/is/<KOD>`); yalnız orada yaz, ana köke ve öteki iş ağaçlarına dokunma. Commit sürücünün işidir, sen etme; sürücü "
+    "birleştirir. Harita komutları (`yh bitti`, `yh ara` …) kasaya ana kökten yazar, aynen çalıştır.\n"
     "- Önceki iz: pakette `önceki iz` varsa önce doğrula; iş zaten yapılmışsa yeniden yazma, testle kanıtla kapat.\n"
     "- Ara kayıt: pakette `ara kayıt` satırı varsa o işi yeniden yapma, `sırada:` adımından sür. Her anlamlı adımdan sonra "
     '`yh ara <KOD> "<yapılan>" --sirada "<sıradaki>"` de (dosya + test sonucu kısaca).\n'
@@ -1786,13 +1800,17 @@ def duraklat_bekcisi(ayar: Ayar, p: Any, bitti: Any, aralik: float = 1.0, saat: 
     return False
 
 
-def claude_calistir(ayar: Ayar, istem: str, model: str, efor: str) -> tuple[int, str]:
+def claude_calistir(ayar: Ayar, istem: str, model: str, efor: str, yuva: int | None = None) -> tuple[int, str]:
     """Yeni bir `claude -p` oturumu: istem stdin'den, model ve efor paketten. `[kos] hesaplar` varsa seçili hesabın
     `CLAUDE_CONFIG_DIR`iyle başlar. `[kos] hafif` (varsayılan true) hafif bayrakları ekler."""
     kip = str(ayar.ham.get("kos", {}).get("izin_kipi", "auto"))  # kişi yok: izin sorusu takılırsa madde boş geçer
     komut = oturum_komutu(claude_komutu(ayar), model, efor, kip, bool(ayar.ham.get("kos", {}).get("hafif", True)))
     sn = int(ayar.ham.get("kos", {}).get("oturum_sn", 3600))
     ortam = oturum_ortami(hesap_sec(ayar))
+    if yuva is not None:  # MOT-KOS-71b: yuva başına oturum kimliği (sahiplik `yuva-K`)
+        from . import yuva as yuva_modeli
+
+        ortam["CLAUDE_CODE_SESSION_ID"] = yuva_modeli.oturum_adi(yuva)
     import threading
 
     try:
@@ -1832,9 +1850,19 @@ def claude_calistir(ayar: Ayar, istem: str, model: str, efor: str) -> tuple[int,
     for satir in p.stdout:  # canlı: her araç çağrısı kos_canli.json'a
         satirlar.append(satir)
         for arac, ayrinti in _satir_adimlari(satir):
-            canli_arac(ayar, arac, ayrinti=ayrinti)
+            if yuva is None:
+                canli_arac(ayar, arac, ayrinti=ayrinti)
+            else:
+                from . import yuva as yuva_modeli
+
+                yuva_modeli.arac(ayar, yuva, arac, ayrinti)
         if _satir_sonuc_mu(satir):
-            canli_arac_bitti(ayar)
+            if yuva is None:
+                canli_arac_bitti(ayar)
+            else:
+                from . import yuva as yuva_modeli
+
+                yuva_modeli.arac_bitti(ayar, yuva)
     p.stdout.close()
     rc = p.wait()
     bitti.set()
@@ -2204,7 +2232,23 @@ def _sur(
     dal = gece_dali(ayar, saat) if dal_ac else None
     canli_surucu(ayar, os.getpid(), saat, kip)
     ilk_iz = iz()
-    for tur in range(azami):
+    from . import yuva as yuva_modeli
+
+    paralel = yuva_modeli.genislik(ayar) > 1
+    if paralel:  # MOT-KOS-71c: N yuvada eşzamanlı döngü; yürütme esdongu'da
+        from . import esdongu
+        from . import koruma as koruma_modulu
+
+        def _yuva_calistir(a: Ayar, istem: str, mdl: str, efr: str, k: int) -> tuple[int, str]:
+            if calistir is claude_calistir:
+                return claude_calistir(a, istem, mdl, efr, k)
+            return calistir(a, istem, mdl, efr)
+
+        sonuc = esdongu.surdur(
+            ayar, _yuva_calistir, azami, uyku, saat, bekle, bool(dal) or koruma_modulu.acik_mi(ayar), gece,
+            lambda: isaret.exists() and (not gece or _kisi_isareti(isaret)), bildir,
+        )
+    for tur in range(0 if paralel else azami):
         if isaret.exists() and (not gece or _kisi_isareti(isaret)):  # madde arası: eldeki bitti, yenisi başlamaz
             sonuc = _dur("dur isteği (kişi döndü)")
             break

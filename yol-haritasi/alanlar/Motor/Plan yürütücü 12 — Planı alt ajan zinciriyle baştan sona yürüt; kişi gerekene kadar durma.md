@@ -113,13 +113,14 @@ kod: MOT-KOS
 - [ ] **72** Belge, deneme ve hesap [id:: mot-kos-72] ^mot-kos-72
   - kaynak:: [[F-0052 Paralel koşu çakışmayan 3 maddeyi ayrı iş ağaçlarında aynı anda yürüt]]
   - efor:: sonnet-low
-  - [ ] **72a** Komut ve belge: koşu komutları paralel ayarı okur, işçi sözleşmesi ve tasarım güncellenir [id:: mot-kos-72a] [dependsOn:: mot-kos-71d, mot-kos-70c] ^mot-kos-72a
+  - [x] **72a** Komut ve belge: koşu komutları paralel ayarı okur, işçi sözleşmesi ve tasarım güncellenir [id:: mot-kos-72a] [dependsOn:: mot-kos-71d, mot-kos-70c] ^mot-kos-72a
     - kaynak:: [[F-0052 Paralel koşu çakışmayan 3 maddeyi ayrı iş ağaçlarında aynı anda yürüt]]
     - sade:: Paralel koşunun nasıl açılıp kullanılacağı belgelere yazılır.
     - efor:: sonnet-low
     - oncelik:: P1
     - kabul:: /yh-kos ve /yh-kos gece paralel ayarını okur; işçi sözleşmesi iş ağacını anlatır; TASARIM §5 §18 §26 güncel, §14 Sonra satırı kalkar; reference/kos.md güncel
     - boyut:: S
+    - kanit:: test 214/214 (test_kos, test_ara, test_guvenlik_sozlesme); ruff temiz; mypy temiz; dosya: commands/yh-kos.md, commands/yh-gece.md, docs/TASARIM.md, skills/yh/reference/kos.md, motor/yolharitasi/kos.py
   - [ ] **72b** Uçtan uca deneme ve gerçek ölçüm: sahte işçiyle üç iş, sonra seri ile paralel kıyas [id:: mot-kos-72b] [dependsOn:: mot-kos-72a] ^mot-kos-72b
     - kaynak:: [[F-0052 Paralel koşu çakışmayan 3 maddeyi ayrı iş ağaçlarında aynı anda yürüt]]
     - sade:: Üç işin aynı anda sorunsuz yürüdüğü denenir ve ne kadar hız kazandırdığı ölçülür.

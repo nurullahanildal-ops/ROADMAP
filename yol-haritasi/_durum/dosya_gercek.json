@@ -27,5 +27,8 @@
  "MOT-KOS-71C": [
   "motor/yolharitasi/esdongu.py",
   "tests/test_esdongu_71c.py"
+ ],
+ "MOT-KOS-71D": [
+  "tests/test_limit_dur_71d.py"
  ]
 }

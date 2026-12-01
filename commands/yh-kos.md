@@ -13,6 +13,7 @@ dalında ve yalnız ilgili bölümü okunur (MOT-VRM-3a).
   çıktı kuralları aşağıdakiyle aynı; sabah `/yh-kos durum`, rapor `yol-haritasi/_durum/gece_raporu.md`.
 - Boşsa sürücüyü başlat: `yh kos devret --kip kos`. Kip `kos`: gece dalı yok, limitte durur, kişi yazınca (UserPromptSubmit
   kancası) eldeki madde biter ve koşu durur. Sürücü ayrı süreçtedir; her madde yeni `claude -p` oturumu, bu sohbet kapansa da sürer.
+- Paralel: `.yolharitasi.toml` içinde `[kos] paralel = N` (N > 1) ise sürücü kendiliğinden N işi ayrı iş ağaçlarında aynı anda yürütür; komut aynı, ek bayrak yok. `durum` yuva başına satır verir. Ön izleme: `yh kos plan --paralel N`.
 - Devret, sürücüden önce açık sorunları ve önlemi eksik dersleri kendiliğinden maddeye çevirir, sonra `sira duzenle` çalıştırır;
   çıktıya `hazırlık: …` satırı eklenebilir, onu da olduğu gibi ver.
 - Çıktı `DEVREDİLDİ …` ya da `ZATEN SÜRÜYOR …` satırı: olduğu gibi tek satır ver. İzleme: `/yh-kos durum`. Maddeleri bu sohbette
