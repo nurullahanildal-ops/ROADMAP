@@ -49,7 +49,7 @@ kod: MOT-KOS
   - kaynak:: F-0005
   - sade:: Eski komutla koşu başlamadan önce kurulumun güncel olmadığı görünür.
   - kanit:: test 1517/1517 OK; ruff temiz; mypy (uvx --python 3.12) temiz; ölçüm: yh kos durum 'kurulum hesapta yh eksik / eski (…): 1 eksik, 10 eski' satırını verdi, kur_kullanici --guncelle sonrası ana hesap satırı kalktı; dosya: motor/yolharitasi/kos.py
-- [ ] **60** Yayın ve son güvenlik denetimi gerçekten en sonda [id:: mot-kos-60] ^mot-kos-60
+- [x] **60** Yayın ve son güvenlik denetimi gerçekten en sonda [id:: mot-kos-60] ^mot-kos-60
   - kaynak:: [[F-0040 Yayın ve son güvenlik denetimi gerçekten en sonda]]
   - efor:: opus-high
   - [x] **60a** Son evre kapısı kişi onayı ya da cevabıyla açılmaz; yalnız `yh evre ac son` ya da proje bitişi, test [id:: mot-kos-60a] ^mot-kos-60a
@@ -67,10 +67,11 @@ kod: MOT-KOS
     - efor:: sonnet-medium
     - oncelik:: P0
     - kanit:: test 1710/1710 OK (3 yeni: tests/test_son_evre_imlec.py), ruff temiz, mypy temiz; dosya: motor/yolharitasi/sira.py, dosya: motor/yolharitasi/devir.py
-  - [ ] **60d** Son güvenlik denetimi maddesi aynı kurala girer; TASARIM §5 ve kos.md güncel, test [id:: mot-kos-60d] ^mot-kos-60d
+  - [x] **60d** Son güvenlik denetimi maddesi aynı kurala girer; TASARIM §5 ve kos.md güncel, test [id:: mot-kos-60d] ^mot-kos-60d
     - kaynak:: [[F-0040 Yayın ve son güvenlik denetimi gerçekten en sonda]]
     - efor:: opus-high
     - oncelik:: P0
+    - kanit:: test 1716/1716 geçti (6 yeni: tests/test_son_evre_denetim.py), ruff temiz, mypy temiz; dosya: motor/yolharitasi/sonmadde.py, dosya: motor/yolharitasi/guvenlik_paket.py, dosya: motor/yolharitasi/islem.py, dosya: motor/yolharitasi/sira.py, dosya: docs/TASARIM.md, dosya: skills/yh/reference/kos.md
 - [ ] **61** Fikir yerleşince ve sorun planlanınca otomatik önem sıralaması [id:: mot-kos-61] ^mot-kos-61
   - kaynak:: [[F-0041 Fikir yerleşince ve sorun planlanınca otomatik önem sıralaması]]
   - efor:: sonnet-medium

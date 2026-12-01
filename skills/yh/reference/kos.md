@@ -145,7 +145,9 @@ bölünmeyen madde) engel sorunu + DUR.
 `kisi::`, §8 onayı, korunan yol, kişi kategorisi, plan / dal / kod kapısı, süzgeçten SOR (`[?]`), teşhisi tanınmayan ya da teşhis sonrası yine kapanmayan madde,
 ya da sırada hazır madde yok. `onay::` cevabı ret / bekle / şimdilik değil / iptal ile başlıyorsa onay sayılmaz. `oturum:: elle` ya da onay
 cevabında "ayrı oturum / açık izin / gece yapılmaz" olan madde onaylı olsa da kos'a girmez (`kapı: kişi (elle oturum)`);
-kişinin açık izin verdiği sohbette yapılır (yayın, ağ, geri alınmaz iş; S-0032). Bağlam ≥ `[kos] baglam_esigi` (varsayılan %70) durma değil devirdir: `DEVRET` → `yh kos devret`
+kişinin açık izin verdiği sohbette yapılır (yayın, ağ, geri alınmaz iş; S-0032). Son evre maddesi (yayın, son güvenlik
+denetimi; F-0040) proje bitmeden ya da kişi `yh evre ac son` demeden kos'a girmez: onay, cevap ya da istek kapıyı açmaz; kapı
+kapalıyken `[/]` kalanı devir kartı `[ ]`'e çevirir; denetimin sorusu, istemi ve kapanışı da kapıyı bekler (TASARIM §5). Bağlam ≥ `[kos] baglam_esigi` (varsayılan %70) durma değil devirdir: `DEVRET` → `yh kos devret`
 (aynı anda tek sürücü: kayıttaki sürücü yaşıyorsa `ZATEN SÜRÜYOR`; pid ölmüşse kayıt kapanır, yeniden başlar; takıldıysa
 `--zorla`). Sürücü ortamında `YH_KOS_SURUCU=1`, ana oturum kimliği yok.
 

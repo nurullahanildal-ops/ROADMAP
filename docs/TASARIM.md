@@ -215,7 +215,20 @@ Amaç: şirketin bütün ajanları tek ekranda, ne yaptıkları görünür.
 - `[?]`, `[!]`, `[-]` ya da havuzdaki madde;
 - üstü kişi kararı bekleyen madde;
 - döngüdeki maddeler (denetim, döngüyü adıyla gösterir);
-- `kisi_gereken` kategoride olup otomatik sürücüde çalışan madde.
+- `kisi_gereken` kategoride olup otomatik sürücüde çalışan madde;
+- son evre maddesi (yayın, son güvenlik denetimi; F-0040), proje bitmeden: aşağıdaki kapı.
+
+**Son evre kapısı** (F-0028, F-0040): `evre:: son` maddesi ve şablonun son evre maddesi (`sonmadde::`; `evre::` alanı silinse ya
+da değişse de son evre sayılır), son dışı açık yaprak varken sıraya girmez. Kapıyı yalnız proje bitişi ya da kişinin
+`yh evre ac son` demesi açar; `yh evre kapat son` geri kapatır.
+- `onay::`, kişi cevabı, cevapla öne alma ve panel isteği kapıyı açmaz, maddeyi öne çekmez (MOT-KOS-60a, 60b).
+- Kapı kapalıyken `[/]` kalmış son evre maddesi imleç olmaz; devir kartı onu `[ ]`'e çevirir, nedenini yazar (60c).
+- Zorla başlamış olsa da kapı kapalıyken `yh bitti` kapatmaz (60d).
+- Son güvenlik denetimi aynı kurala girer (60d): kapı kapalıyken kapsam / kurulum sorusu sorulmaz (`yh guvenlik denetim sor`),
+  istem verilmez (`yh guvenlik paket`); `yh guvenlik denetim` nedenini söyler. `yh guvenlik al` bulguyu kayda eşler, madde
+  kapı açılınca kapanır.
+
+Kapı açıkken de son evre maddesi sıranın en sonundadır; aşağıdaki öne çıkma ondan sonra gelir.
 
 **Hazır maddeler şu sırayla öne çıkar:**
 1. açık sorunu çözen madde (P0);
@@ -430,6 +443,14 @@ Eski "SONRAKİ OTURUM" bloğuna göre farklar:
   - **Sonnet · medium:** plana göre kod, test, yeniden düzenleme, arayüz ayarı;
   - **Sonnet · low:** belge, defter, küçük düzeltme;
   - **yükseltme:** aynı maddede önceki deneme sorunla bittiyse bir kademe yukarı; `boyut:: L` en az Opus · high olur.
+- **Kademe ayarı** (K-0175; `.yolharitasi.toml` `[efor]`, yoksa yukarıdaki bugünkü değerler): koşucunun tekrar denemesi (+1), madde
+  `efor` doğrulaması ve kart aynı ayardan okunur.
+  - `kademeler`: ucuzdan pahalıya `model-efor` listesi, örn. `["sonnet-low", "sonnet-medium", "opus-high", "opus-xhigh"]`; tekrar
+    denemede listede bir sonrakine çıkılır, en üstte kalır;
+  - `modeller`: model adının kartta görünen adı, örn. `sonnet = "Sonnet 5.5"`;
+  - `varsayilan`: kural bulunmazsa kademe (bugün `sonnet-medium`); `kademeler` içinde olmalı;
+  - `boyut_l`: `boyut:: L` maddenin en az bu kademe olur (bugün `opus-high`); `kademeler` içinde olmalı.
+  Geçersiz ayar anlaşılır hatayla yüklenmez; ayarı silmek bugünkü kademelere döner.
 - **Senden:** bekleyen soru sayısı ve ilk soru, kişinin eli gereken iş (fiziksel / §8), onay bekleyen yayın, onay bekleyen fikir
   yerleşimi. Hiçbiri yoksa "hiçbir şey".
 - **Not (isteğe bağlı, tek satır):** sağlıkta en önemli uyarı, ör. "2 biten madde yeniden doğrulanmalı (etki)". Yalnız uyarı varsa

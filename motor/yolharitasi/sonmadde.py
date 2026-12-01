@@ -94,6 +94,15 @@ def ac(ayar: Ayar, alan: str) -> list[str]:
     return acilan
 
 
+def kapi_kapali(h: Harita, m: Any) -> str:
+    """Son evre kapısı (MOT-KOS-60d): denetim maddesi proje bitmeden ya da kişi `yh evre ac son` demeden sorusunu sormaz,
+    istem vermez, kapanmaz. Kapalıysa kişiye düz neden, açıksa boş."""
+    from .sira import son_evre_aciklama, son_kapisi
+
+    neden = son_kapisi(h, m)
+    return son_evre_aciklama(neden) if neden else ""
+
+
 def acik_sayisi(h: Harita) -> int:
     return sum(1 for s in h.sorunlar.values() if s.tur == "guvenlik" and s.durum == "acik")
 
@@ -257,6 +266,8 @@ def denetim_durumu(ayar: Ayar, alan: str = "") -> str:
     bas = f"{m.kod} genel güvenlik denetimi [{m.kutu}] · kayıtlı açık {acik_sayisi(h)}"
     if etkin in BITMIS:
         return f"{bas}\nkapandı"
+    if kapali := kapi_kapali(h, m):
+        return f"{bas}\n{kapali}"
     if m.kutu == "?" and not m.deger("kapsam"):
         return f"{bas}\nkapsam sorusu kişide: {m.deger('soru') or ''}\nsıradaki: yh cevap {m.kod} \"<kapsam>\""
     cevap = cevabi(ayar, m)
@@ -280,6 +291,8 @@ def sor(ayar: Ayar) -> str:
     m = bul(h, DENETIM)
     if m is None:
         raise YhHata("genel güvenlik denetimi maddesi yok: yh guvenlik denetim --alan <KAT-ALAN>")
+    if kapali := kapi_kapali(h, m):
+        raise YhHata(f"{m.kod}: soru sorulmaz: {kapali}")
     if m.kutu != "/":
         raise YhHata(f"{m.kod} [{m.kutu}]: soru yalnız başlamış maddede sorulur (yh basla {m.kod})")
     if m.deger("karar"):

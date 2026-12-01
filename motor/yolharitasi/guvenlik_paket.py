@@ -197,6 +197,8 @@ def paket(ayar: Ayar, cikti: str = "") -> str:
         raise YhHata("genel güvenlik denetimi maddesi yok: yh guvenlik denetim --alan <KAT-ALAN>")
     if h.etkin(m) in BITMIS:
         raise YhHata(f"{m.kod} kapandı: istem verilmez")
+    if kapali := sonmadde.kapi_kapali(h, m):  # MOT-KOS-60d: denetim proje bitmeden koşmaz
+        raise YhHata(f"{m.kod}: istem verilmez: {kapali}")
     cevap = sonmadde.cevabi(ayar, m)
     if not cevap:
         raise YhHata(f"{m.kod}: kapsam cevapsız; başlarken kapsam kişiye sorulur (yh basla {m.kod})")
