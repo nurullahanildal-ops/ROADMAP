@@ -49,7 +49,7 @@ efor: sonnet-medium
     - sorun:: S-0047
     - bulunan:: 1/1
     - kanit:: test 13/13 (tests/test_yeniden_denetim.py: kapanan/açık/yeni kıyası, kanıtsız kapanış yok, gerekçesiz wont-fix reddi + gerekçeli kabul (bulgu açık), ilk taban korunur, değişen dosyalar git'ten (yh yolları hariç), kart taban bitişte yeniden alınmadan yazılmaz, yarim taban --yeniden adım imzasını değiştirmez); tam takım 1691 koştu, 1 hata önceden var (test_hooks_json_iki_platform, PreCompact; test ve hooks dosyası HEAD ile aynı); ruff temiz, mypy temiz; dosya: motor/yolharitasi/taban.py (al ilk+sha saklar; kiyas, gerekce_gecerli, wontfix, degisen_dosyalar, kiyas_satirlari; metin kiyasla bayrağı); dosya: motor/yolharitasi/bitis.py (taban_durumu kapısı, bekleme metni, kartta Taban/Test/Dosya/Kapanan/Açık/Yeni/Wontfix/Red satırları, kendiliginden taban imiyle tekrar)
-- [ ] **9** Aşama 8 — kalite ve bakım (R-12, R-13, R-14, R-19) [id:: mot-vrm-9] [dependsOn:: mot-vrm-1] ^mot-vrm-9
+- [x] **9** Aşama 8 — kalite ve bakım (R-12, R-13, R-14, R-19) [id:: mot-vrm-9] [dependsOn:: mot-vrm-1] ^mot-vrm-9
   - kabul:: yeni lint kuralları raporlanabiliyor; JS denetimi çalışıyor; olay günlüğü geriye uyumlu; CLI davranışları değişmemiş
   - boyut:: L
   - efor:: sonnet-medium
@@ -62,7 +62,7 @@ efor: sonnet-medium
     - dosyalar:: pyproject.toml
     - sade:: Fazla karmaşık işlev ve sessiz yutulan hata raporlanır; eski kod zorla değişmez.
     - kanit:: dosya: pyproject.toml · ölçüm rapor kipi: C901 44, BLE001 9, RUF100 8 bulgu; ruff check . yeşil
-  - [ ] **9b** JS @ts-check ve JSDoc: kokpit.js ve extension.js (R-13, K-0176) [id:: mot-vrm-9b] [dependsOn:: mot-vrm-4a] ^mot-vrm-9b
+  - [x] **9b** JS @ts-check ve JSDoc: kokpit.js ve extension.js (R-13, K-0176) [id:: mot-vrm-9b] [dependsOn:: mot-vrm-4a] ^mot-vrm-9b
     - kabul:: iki dosyada // @ts-check; gerekli JSDoc tipleri; davranış, CSP ve kaçış aynı; npm bağımlılığı yok; node testleri yeşil
     - boyut:: M
     - efor:: sonnet-medium
@@ -70,6 +70,7 @@ efor: sonnet-medium
     - sade:: Panel kodunun tip hataları bağımlılık eklemeden editörde yakalanır.
     - sorun:: S-0048
     - bulunan:: 1/1
+    - kanit:: test 73/73 (kokpit + eklenti node testleri); tam takımda yalnız test_hooks_json_iki_platform düşer, önceden var (kos onceki-test HEAD'de de düşüyor), JS ile ilgisiz; tsc --checkJs 0 hata; ruff ve mypy temiz; dosya: harita/kokpit.js; dosya: eklenti/yh-harita/extension.js
   - [x] **9c** Olay günlüğü arşiv / özet: geriye uyumlu (R-14) [id:: mot-vrm-9c] ^mot-vrm-9c
     - kabul:: arşiv tekrar çalıştırılabilir ve güvenli; kimlik ve sıra korunur; olay.oku eski + arşiv kayıtları aynı sonucu verir; silme yok; testli
     - boyut:: M

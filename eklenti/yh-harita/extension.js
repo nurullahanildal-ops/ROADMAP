@@ -1,11 +1,18 @@
+// @ts-check
 // VS Code paneli: 'yh: Haritayı aç' (MOT-HRT-3a). harita.json ve kos_canli.json izlenir; değişince panel yenilenir.
 // vscode parametre olarak verilebilir (sahte vscode ile node sınaması); yoksa gerçeği yüklenir.
 "use strict";
+// Tipler: node yerleşik modülleri editörün kendi tiplerinden; vscode tipi kurulmaz (npm bağımlılığı yok), any sayılır.
 const fs = require("fs");
 const path = require("path");
 
 const DURUM = ["yol-haritasi", "_durum"];
 
+/**
+ * JSON dosyası okunur; yoksa ya da bozuksa null.
+ * @param {string} yol
+ * @returns {any}
+ */
 function jsonOku(yol) {
   try { return JSON.parse(fs.readFileSync(yol, "utf8")); } catch (e) { return null; }
 }
@@ -494,18 +501,31 @@ function pyBaslat(platform, args) {
   return { komut: "python3", args: a };
 }
 
+/**
+ * yh komutu çalıştırılır (60 sn sınır).
+ * @param {string} kok depo kökü (cwd)
+ * @param {string[]} args
+ * @param {(err: Error | null, out: string, errout: string) => void} cb
+ * @param {string} [platform] sınama için; yoksa process.platform
+ */
 function yhCalistir(kok, args, cb, platform) {
   const env = Object.assign({}, process.env, { PYTHONPATH: MOTOR, PYTHONIOENCODING: "utf-8" });
   const b = pyBaslat(platform || process.platform, args);
   require("child_process").execFile(b.komut, b.args, { cwd: kok, env, encoding: "utf8", timeout: 60000 }, (err, out, errout) => cb(err, out, errout));
 }
 
+/** @returns {string} 16 bayt rastgele, base64 */
 function nonceUret() {
   return require("crypto").randomBytes(16).toString("base64");
 }
 
 // CSP (MOT-HRT-11): hiçbir şey varsayılan açık değil; betik yalnız nonce; stil <style nonce> ve cspSource;
 // satır içi style="" yalnız veriden gelen genişlik/renk için (style-src-attr); görsel/yazı tipi cspSource.
+/**
+ * @param {string} nonce
+ * @param {string} [cspSource] webview.cspSource
+ * @returns {string} Content-Security-Policy değeri
+ */
 function csp(nonce, cspSource) {
   const k = cspSource || "";
   return ["default-src 'none'",
@@ -517,6 +537,11 @@ function csp(nonce, cspSource) {
 }
 
 // ayar: {nonce, cspSource, kokpitUri}; yoksa (sınama / eski çağrı) betik gömülür, CSP yazılmaz.
+/**
+ * @param {any} veri harita.json içeriği
+ * @param {{nonce?: string, cspSource?: string, kokpitUri?: string}} [ayar]
+ * @returns {string} panel HTML'i
+ */
 function sayfa(veri, ayar) {
   let html = fs.readFileSync(path.join(KAYNAK, "harita.html"), "utf8");
   const j = JSON.stringify(veri).replace(/<\//g, "<\\/").split(String.fromCharCode(0x2028)).join("\\" + "u2028").split(String.fromCharCode(0x2029)).join("\\" + "u2029");
@@ -584,6 +609,11 @@ function bildirimMetni(veri, koşuBasi) {
 }
 
 // Kenar görünümü (MOT-HRT-9): etkinlik çubuğundaki yh simgesi; kısa kokpit. Metin kaçışlanır, betik yalnız nonce'lı.
+/**
+ * HTML kaçışı: & < > " karakterleri varlığa çevrilir.
+ * @param {unknown} t
+ * @returns {string}
+ */
 function kacis(t) {
   return String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
@@ -639,8 +669,15 @@ function kenarSayfa(veri, ayar, canli) {
     "</body></html>";
 }
 
+/**
+ * Eklenti girişi. vscode ve calistir sınamada sahte verilebilir.
+ * @param {any} context vscode.ExtensionContext
+ * @param {any} [vscode] vscode API'si; yoksa gerçeği yüklenir
+ * @param {typeof yhCalistir} [calistir]
+ */
 function activate(context, vscode, calistir) {
   calistir = calistir || yhCalistir;
+  // @ts-ignore: vscode tipleri kurulu değil (npm bağımlılığı yok); modül çalışma anında VS Code'dan gelir.
   vscode = vscode || require("vscode");
   let panel = null;
   let sonbak = null;

@@ -1,7 +1,18 @@
+// @ts-check
 // Kokpit: harita.json'dan altı kutu (F-0012, MOT-HRT-2a). Düz JS, ağsız, bağımlılıksız.
 // kokpitHtml(veri) saf işlevdir (DOM'a dokunmaz): node ile sınanır, sayfa ve VS Code paneli aynısını kullanır.
 "use strict";
 
+/**
+ * harita.json içeriği (motor üretir; alanları serbest, burada yalnız okunur).
+ * @typedef {Record<string, any>} Veri
+ */
+
+/**
+ * HTML kaçışı: & < > " ' karakterleri varlığa çevrilir.
+ * @param {unknown} s
+ * @returns {string}
+ */
 function esc(s) {
   return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
     return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
@@ -166,7 +177,7 @@ var HARF = "ABCDEFGH";
 function soruKarti(v, q, i, n, gizli) {
   var kd = esc(q.kod), is = etiket(q).ad, metin = q.soru && q.soru !== q.baslik ? soruTemiz(q) : is;
   var sec = (q.secenek || []).slice(), on = String(q.oneri || "").toLowerCase();
-  sec.sort(function (a, b) { return (String(b).toLowerCase() === on) - (String(a).toLowerCase() === on); });
+  sec.sort(function (a, b) { return Number(String(b).toLowerCase() === on) - Number(String(a).toLowerCase() === on); });
   var d = sec.map(function (s, j) {
     var oneri = on && String(s).toLowerCase() === on;
     return '<li><button type="button" class="cevap secenek' + (oneri ? " oneri" : "") + '" data-tur="soru" data-kod="' + kd + '" data-yanit="' + esc(s) + '">' +
@@ -420,6 +431,10 @@ function bitis(p) {
 }
 
 // Son bakışından beri (MOT-HRT-3f): ozet = {zaman, biten:[{kod,baslik}], sorun:[{id,baslik}], ders:[{baslik}]}; boşsa şerit yok.
+/**
+ * @param {any} o son bakış özeti
+ * @returns {string}
+ */
 function sonBakisHtml(o) {
   if (!o) return "";
   var b = o.biten || [], s = o.sorun || [], d = o.ders || [];
@@ -554,6 +569,11 @@ function mdCiz(md, cozum) {
   return cikti.join("");
 }
 
+/**
+ * Altı kutulu kokpit HTML'i; saf işlev, DOM'a dokunmaz.
+ * @param {Veri} veri
+ * @returns {string}
+ */
 function kokpitHtml(veri) {
   var v = veri || {}, p = v.pano || {};
   return '<div class="kokpit">' + basla(v) + [kaldik(p, v), sirada(p), beklenen(p, v), sorunlar(v), toplamaPanel(v), kosuSonu(p), hatalar(v), bitis(p)].join("") + "</div>";
@@ -656,6 +676,7 @@ function kartSar(k) {
 // boyutlanır, × ile gizlenir; "Paneller" menüsünden geri açılır. Varsayılan genişlik satırın yüzdesi.
 // Dördüncü öğe: başlığın altındaki tek satırlık açıklama (panel ne ile ilgili).
 // Birleşenler: Nerede kaldık + Sırada = "durum"; Sorunlar + Yolda çıkan hatalar = "sorunlar"; Bitiş + 7 günlük özet = "ilerleme".
+/** @type {Array<[string, string, number, string]>} [kimlik, başlık, varsayılan genişlik %, açıklama] */
 var PANELLER = [
   ["canli", "Canlı koşu", 100, "Şu an çalışan ajan: hangi işte, kaç adımda, test bekliyorsa ne kadar sürdüğü."],
   ["beklenen", "Senden beklenen", 30, "Cevabını ya da onayını bekleyen sorular; cevaplayınca iş sürer."],
@@ -677,6 +698,10 @@ function panelAciklama(id) {
 var PANEL_ARA = 12; // panel arası boşluk (px); CSS .pano gap (12px) ile aynı olmalı, yoksa dolu satır taşar
 
 // Yüzde genişlik boşluk payıyla: bir satırdaki yüzdeler toplamı 100 ise satır tam dolar.
+/**
+ * @param {number | string} p satır yüzdesi
+ * @returns {string} CSS calc() genişliği
+ */
 function panelGenislik(p) { var y = Number(p) || 100; return "calc(" + y + "% - " + PANEL_ARA + "px + " + (PANEL_ARA * y / 100).toFixed(2) + "px)"; }
 
 function panelYap(id, html) {
@@ -697,6 +722,7 @@ function panelMenuHtml() {
 
 // Komutlar sekmesi (MOT-HRT-27a): komut, ne yapar, ne zaman; tarifler adım adım, sıradaki adım vurgulu, kopyala düğmesi.
 var SEKME = "pano";
+/** @param {string} ad "komutlar" ya da öteki ("pano") */
 function sekmeYap(ad) { SEKME = ad === "komutlar" ? "komutlar" : "pano"; }
 function kopyaDugme(metin) {
   return '<button type="button" class="kopyala" data-metin="' + esc(metin) + '" title="Komutu panoya kopyala">Kopyala</button>';
@@ -718,6 +744,13 @@ function komutlarHtml(veri) {
   return '<div class="komutsekme"><section class="kutu"><h3>Komutlar</h3>' + tablo + "</section><h3>Tarifler</h3>" + tarif + "</div>";
 }
 
+/**
+ * Panolu yerleşim HTML'i (sekme, paneller, canlı bant).
+ * @param {Veri} veri
+ * @param {any} [z] yerleşim durumu (sayfadan)
+ * @param {any} [canli] kos_canli.json içeriği
+ * @returns {string}
+ */
 function yerlesimHtml(veri, z, canli) {
   var v = veri || {}, p = v.pano || {};
   var simdi = Date.now() / 1000;
@@ -1133,7 +1166,8 @@ function bolumeKay(kok, bolum) {
 if (typeof document !== "undefined" && document.addEventListener) {
   var bekleyenBolum = "";
   document.addEventListener("click", function (e) {
-    var a = e.target && e.target.closest ? e.target.closest(".nbag") : null;
+    var t = /** @type {Element | null} */ (e.target);
+    var a = t && t.closest ? t.closest(".nbag") : null;
     if (!a) return;
     var bolum = a.getAttribute("data-bolum") || "";
     if (!a.getAttribute("data-not")) { // aynı not içi bağ
@@ -1153,26 +1187,29 @@ if (typeof document !== "undefined" && document.addEventListener) {
   });
 }
 
-if (typeof module !== "undefined") module.exports = { gezintiYeni: gezintiYeni, gezintiBagla: gezintiBagla, gezintiGeri: gezintiGeri, gezintiIleri: gezintiIleri, gezintiSonuc: gezintiSonuc, komutlarHtml: komutlarHtml, sekmeYap: sekmeYap, yerlesimHtml: yerlesimHtml, buradaKod: buradaKod, PANELLER: PANELLER, panelGenislik: panelGenislik, metroAgacHtml: metroAgacHtml, maddeAciklamaHtml: maddeAciklamaHtml, canliBantHtml: canliBantHtml, beklemeHtml: beklemeHtml, sorunBaslik: sorunBaslik, soruTemiz: soruTemiz, cevaplananHtml: cevaplananHtml, beyinVarYap: beyinVarYap, ustSerit: ustSerit, mdCiz: mdCiz, bagSlug: bagSlug, bolumeKay: bolumeKay, araSonucHtml: araSonucHtml, okuyucuHtml: okuyucuHtml, geriHtml: geriHtml, yerlesimHtml: yerlesimHtml, sonBakisHtml: sonBakisHtml, suzgecHtml: suzgecHtml, kokpitHtml: kokpitHtml, yolHtml: yolHtml, metroHtml: metroHtml, metroHatHtml: metroHatHtml, hatCekmeceHtml: hatCekmeceHtml, metroCekmeceHtml: metroCekmeceHtml, cekmeceHtml: cekmeceHtml, toplamaPanel: toplamaPanel, esc: esc };
+if (typeof module !== "undefined") module.exports = { gezintiYeni: gezintiYeni, gezintiBagla: gezintiBagla, gezintiGeri: gezintiGeri, gezintiIleri: gezintiIleri, gezintiSonuc: gezintiSonuc, komutlarHtml: komutlarHtml, sekmeYap: sekmeYap, yerlesimHtml: yerlesimHtml, buradaKod: buradaKod, PANELLER: PANELLER, panelGenislik: panelGenislik, metroAgacHtml: metroAgacHtml, maddeAciklamaHtml: maddeAciklamaHtml, canliBantHtml: canliBantHtml, beklemeHtml: beklemeHtml, sorunBaslik: sorunBaslik, soruTemiz: soruTemiz, cevaplananHtml: cevaplananHtml, beyinVarYap: beyinVarYap, ustSerit: ustSerit, mdCiz: mdCiz, bagSlug: bagSlug, bolumeKay: bolumeKay, araSonucHtml: araSonucHtml, okuyucuHtml: okuyucuHtml, geriHtml: geriHtml, sonBakisHtml: sonBakisHtml, suzgecHtml: suzgecHtml, kokpitHtml: kokpitHtml, yolHtml: yolHtml, metroHtml: metroHtml, metroHatHtml: metroHatHtml, hatCekmeceHtml: hatCekmeceHtml, metroCekmeceHtml: metroCekmeceHtml, cekmeceHtml: cekmeceHtml, toplamaPanel: toplamaPanel, esc: esc };
 if (typeof window !== "undefined") {
-  window.araSonucHtml = araSonucHtml;
-  window.canliBantHtml = canliBantHtml;
-  window.sureYaz = sure;
-  window.metroAgacHtml = metroAgacHtml;
-  window.maddeAciklamaHtml = maddeAciklamaHtml;
-  window.buradaKod = buradaKod;
-  window.PANELLER = PANELLER;
-  window.panelGenislik = panelGenislik;
-  window.beyinVarYap = beyinVarYap;
-  window.kokpitHtml = kokpitHtml;
-  window.yerlesimHtml = yerlesimHtml;
-  window.sekmeYap = sekmeYap;
-  window.sonBakisHtml = sonBakisHtml;
-  window.yolHtml = yolHtml;
-  window.metroHtml = metroHtml;
-  window.metroHatHtml = metroHatHtml;
-  window.hatCekmeceHtml = hatCekmeceHtml;
-  window.metroCekmeceHtml = metroCekmeceHtml;
-  window.suzgecHtml = suzgecHtml;
-  window.cekmeceHtml = cekmeceHtml;
+  // Sayfa betikleri bu adları window üzerinden çağırır; w: tipli olmayan window (yeni genel ad açılmaz).
+  (function (w) {
+    w.araSonucHtml = araSonucHtml;
+    w.canliBantHtml = canliBantHtml;
+    w.sureYaz = sure;
+    w.metroAgacHtml = metroAgacHtml;
+    w.maddeAciklamaHtml = maddeAciklamaHtml;
+    w.buradaKod = buradaKod;
+    w.PANELLER = PANELLER;
+    w.panelGenislik = panelGenislik;
+    w.beyinVarYap = beyinVarYap;
+    w.kokpitHtml = kokpitHtml;
+    w.yerlesimHtml = yerlesimHtml;
+    w.sekmeYap = sekmeYap;
+    w.sonBakisHtml = sonBakisHtml;
+    w.yolHtml = yolHtml;
+    w.metroHtml = metroHtml;
+    w.metroHatHtml = metroHatHtml;
+    w.hatCekmeceHtml = hatCekmeceHtml;
+    w.metroCekmeceHtml = metroCekmeceHtml;
+    w.suzgecHtml = suzgecHtml;
+    w.cekmeceHtml = cekmeceHtml;
+  })(/** @type {any} */ (window));
 }
