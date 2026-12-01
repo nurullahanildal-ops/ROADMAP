@@ -72,7 +72,7 @@ kod: MOT-KOS
     - efor:: opus-high
     - oncelik:: P0
     - kanit:: test 1716/1716 geçti (6 yeni: tests/test_son_evre_denetim.py), ruff temiz, mypy temiz; dosya: motor/yolharitasi/sonmadde.py, dosya: motor/yolharitasi/guvenlik_paket.py, dosya: motor/yolharitasi/islem.py, dosya: motor/yolharitasi/sira.py, dosya: docs/TASARIM.md, dosya: skills/yh/reference/kos.md
-- [ ] **61** Fikir yerleşince ve sorun planlanınca otomatik önem sıralaması [id:: mot-kos-61] ^mot-kos-61
+- [x] **61** Fikir yerleşince ve sorun planlanınca otomatik önem sıralaması [id:: mot-kos-61] ^mot-kos-61
   - kaynak:: [[F-0041 Fikir yerleşince ve sorun planlanınca otomatik önem sıralaması]]
   - efor:: sonnet-medium
   - [x] **61a** Önem anahtarı ve `yh sira duzenle` (kişinin önceliği korunur, yeniden çalışınca değişiklik yok), test [id:: mot-kos-61a] [dependsOn:: mot-kos-60a] ^mot-kos-61a

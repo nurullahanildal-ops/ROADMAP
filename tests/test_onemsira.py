@@ -6,7 +6,7 @@ import contextlib
 import io
 
 from tests.ornek import KasaTesti
-from yolharitasi import islem, onemsira
+from yolharitasi import islem, olay, onemsira
 from yolharitasi.cli import main
 
 NOT = """---
@@ -67,6 +67,18 @@ class OnemSiraTesti(KasaTesti):
         cikti = self.cli("sira", "duzenle", "--uygula")
         self.assertIn("sıra: 0 madde yeniden düzenlendi", cikti)
         self.assertEqual(self.not_metni(YOL), once)
+
+    def test_olay_kaydi_yazilan_maddeleri_listeler(self) -> None:
+        self.cli("sira", "duzenle")  # yalnız göster: olay yok
+        self.assertEqual([o for o in olay.oku(self.ayar.durum_dizini) if o["olay"] == "sira_duzenle"], [])
+        self.cli("sira", "duzenle", "--uygula")
+        kayitlar = [o for o in olay.oku(self.ayar.durum_dizini) if o["olay"] == "sira_duzenle"]
+        self.assertEqual(len(kayitlar), 1)
+        eslem = {m["kod"]: m["oncelik"] for m in kayitlar[0]["maddeler"]}
+        self.assertEqual(kayitlar[0]["sayi"], len(eslem))
+        self.assertEqual(eslem.get(self.harita().madde("be-mot-1").kod), "P2")
+        self.cli("sira", "duzenle", "--uygula")  # yazacak kalmadı: yeni olay yok
+        self.assertEqual(len([o for o in olay.oku(self.ayar.durum_dizini) if o["olay"] == "sira_duzenle"]), 1)
 
     def test_sira_komutu_eskisi_gibi(self) -> None:
         self.assertIn("Çok iş açan", self.cli("sira"))

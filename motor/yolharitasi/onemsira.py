@@ -11,7 +11,7 @@ import re
 from dataclasses import dataclass
 from typing import Any
 
-from . import sira
+from . import olay, sira
 from .bicim import BITMIS, Madde
 from .harita import Harita
 from .yenisira import _hat_mi
@@ -103,6 +103,13 @@ def duzenle(ayar: Any, uygula: bool = True) -> dict[str, Any]:
         for s in yazilan:
             assert s.yazilacak
             yeniden.ayarla(ayar, s.id, "oncelik", s.yazilacak, f"{NEDEN} ({AD[s.katman]})")
+        if yazilan:
+            olay.yaz(
+                ayar.durum_dizini,
+                "sira_duzenle",
+                sayi=len(yazilan),
+                maddeler=[{"kod": s.kod, "oncelik": s.yazilacak, "katman": s.katman} for s in yazilan],
+            )
     return {"yazilan": yazilan, "liste": liste, "dokunulmadi": [s for s in liste if not s.yazilacak]}
 
 

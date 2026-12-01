@@ -238,6 +238,10 @@ Kapı açıkken de son evre maddesi sıranın en sonundadır; aşağıdaki öne 
 5. aynı alan ve aynı depo (bağlam değişmez);
 6. numara sırası.
 
+**Önem sırası yazımı** (F-0041, K-0205): `yh sira duzenle --uygula` açık yapraklara önceliği yazar: sorun çözümü P0 > "hemen"
+fikir P1 > çok iş açan P2 > öteki ve son evre P3; kişinin yazdığı öncelik korunur. `yh fikir yerlestir` sonunda kendiliğinden
+çalışır. Her yazımda olay günlüğüne `sira_duzenle` düşer (`sayi`, `maddeler`: kod, öncelik, katman); yazacak şey yoksa olay yazılmaz.
+
 Oturum başına tek `[/]` olur (EKL-KUR-3d): `basla` olayı oturum kimliğini (`CLAUDE_CODE_SESSION_ID`; terminalde boş = kişi)
 yazar. Farklı oturumlar paralel yürür, ama aynı alanda ya da ortak `dosyalar` yolunda iki `[/]` olmaz. Başka oturumun `[/]` işi
 yalnız sahibi kapanınca (`SessionEnd` kancası `oturum_kapandi` yazdı ya da `[kos] oturum_sn`'den uzun ses yok) devralınır

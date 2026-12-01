@@ -5,11 +5,12 @@ kod: MOT-KOS
 ---
 # Plan yürütücü (11. parça)
 
-- [ ] **61d** `sira_duzenle` olay kaydı; TASARIM §5 ve fikir.md güncel [id:: mot-kos-61d] ^mot-kos-61d
+- [x] **61d** `sira_duzenle` olay kaydı; TASARIM §5 ve fikir.md güncel [id:: mot-kos-61d] ^mot-kos-61d
   - ust:: mot-kos-61
   - kaynak:: [[F-0041 Fikir yerleşince ve sorun planlanınca otomatik önem sıralaması]]
   - efor:: sonnet-medium
   - oncelik:: P0
+  - kanit:: test 1722/1722 OK; ruff temiz; mypy temiz; dosya: motor/yolharitasi/onemsira.py, tests/test_onemsira.py, docs/TASARIM.md
 - [ ] **62** Kos başında sorunları ve dersleri kendiliğinden planla [id:: mot-kos-62] ^mot-kos-62
   - kaynak:: [[F-0042 Kos başında sorunları ve dersleri kendiliğinden planla]]
   - efor:: sonnet-medium
