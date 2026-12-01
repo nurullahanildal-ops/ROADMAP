@@ -358,6 +358,8 @@ class KilometreTesti(KasaTesti):
         don = hat.dal_ekle(self.ayar, "Elektronik", "DON-ELK", "kart, sensör", kategori_ad="Donanım")
         with self.assertRaisesRegex(YhHata, "zaten önerili"):
             hat.dal_ekle(self.ayar, "Yine", "don-elk", kategori_ad="Donanım")
+        h0 = self.harita()
+        self.assertNotIn(h0.etkin(h0.madde(asama.id)), ("x", "-"), "dal önerileri tek tek eklenince aşama açık kalır")
         with self.assertRaisesRegex(YhHata, r"onaylı değil \(yok\)"):
             hat.dal_uygula(self.ayar)
         hat.dal_sor(self.ayar)

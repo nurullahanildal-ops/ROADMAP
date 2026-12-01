@@ -34,12 +34,13 @@ efor: opus-high
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
   - kanit:: test 4/4 tests/test_harita_vscode_onlem.py; test 12/12 webview+ac+onlem; ruff temiz; dosya: tests/test_harita_vscode_onlem.py
-- [ ] **84** Önlem: Hat aşaması çocukları tek tek kapanınca aşama erken biter [id:: mot-bas-84] ^mot-bas-84
+- [x] **84** Önlem: Hat aşaması çocukları tek tek kapanınca aşama erken biter [id:: mot-bas-84] ^mot-bas-84
   - oncelik:: P1
   - ders:: Hat aşaması çocukları tek tek kapanınca aşama erken biter
   - kaynak:: ders Hat aşaması çocukları tek tek kapanınca aşama erken biter
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
+  - kanit:: test 35/35 tests/test_hat.py; dosya: tests/test_hat.py
 - [ ] **85** Önlem: Heredoc ve çift tırnakta ters bölü yarılanır [id:: mot-bas-85] ^mot-bas-85
   - oncelik:: P1
   - ders:: Heredoc ve çift tırnakta ters bölü yarılanır

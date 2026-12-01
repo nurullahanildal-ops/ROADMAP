@@ -1,4 +1,7 @@
 {
+ "MOT-BAS-83": [
+  "tests/test_harita_vscode_onlem.py"
+ ],
  "MOT-KOS-70A": [
   ".gitignore",
   "motor/yolharitasi/is_agaci.py",
