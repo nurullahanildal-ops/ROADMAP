@@ -84,8 +84,9 @@ efor: sonnet-medium
   - sade:: Haritadaki panodaki eski devir kartı canlı oranı ve sıradaki işi gösterir.
   - bulundu:: mot-vrm-5c
   - kanit:: test_haritaveri 16/16 OK (yeni test_son_devir_bayat_tazelikten); ruff temiz; mypy temiz; dosya: motor/yolharitasi/haritaveri.py
-- [ ] **19** Kanca testi PreCompact kancasını beklemiyor [id:: mot-vrm-19] ^mot-vrm-19
+- [x] **19** Kanca testi PreCompact kancasını beklemiyor [id:: mot-vrm-19] ^mot-vrm-19
   - efor:: sonnet-medium
   - dosyalar:: tests/test_baslatici.py
   - sade:: PreCompact kancası eklendi ama kanca testi eski listeyi bekliyor; test güncellenmeli
   - bulundu:: mot-vrm-6b-3b
+  - kanit:: test 7/7 tests.test_baslatici; ruff temiz; dosya: tests/test_baslatici.py

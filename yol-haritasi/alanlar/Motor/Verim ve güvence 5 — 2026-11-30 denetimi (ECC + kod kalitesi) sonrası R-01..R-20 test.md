@@ -48,7 +48,7 @@ efor: sonnet-medium
     - dosyalar:: motor/yolharitasi/kos.py,tests/test_saglayici.py
     - sade:: Alt ajanların harcaması da yeni yerden okunur; ölçüm kaydı eskisiyle aynı görünür.
     - kanit:: test 9/9 test_saglayici (yeni test_alt_ajan_kullanim_saglayicidan: kos._kullanim_topla ve _json_satirlari saglayici ile aynı, olcum_metni eski biçim aynı); tam takımda tek hata test_hooks_json_iki_platform HEAD'de de var (yh kos onceki-test), maddeyle ilgisiz; ruff temiz, mypy 110 dosya temiz; dosya: tests/test_saglayici.py
-    - bulunan:: 0/1
+    - bulunan:: 1/1
   - [x] **6b-3c** Limit sorgu çağrısı (claude -p stream-json) saglayici.py'ye, limit.json biçimi aynı [id:: mot-vrm-6b-3c] [dependsOn:: mot-vrm-6b-3b] ^mot-vrm-6b-3c
     - kabul:: limit sorgu komutu kurma saglayici.py'de; kos.py limit_tazele onu çağırır; limit.json hesap-başına biçimi değişmez; sahte çıktıyla test geçer
     - boyut:: S
