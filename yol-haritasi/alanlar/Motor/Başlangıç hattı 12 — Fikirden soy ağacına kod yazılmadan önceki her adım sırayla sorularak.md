@@ -41,12 +41,13 @@ efor: opus-high
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
   - kanit:: test 35/35 tests/test_hat.py; dosya: tests/test_hat.py
-- [ ] **85** Önlem: Heredoc ve çift tırnakta ters bölü yarılanır [id:: mot-bas-85] ^mot-bas-85
+- [x] **85** Önlem: Heredoc ve çift tırnakta ters bölü yarılanır [id:: mot-bas-85] ^mot-bas-85
   - oncelik:: P1
   - ders:: Heredoc ve çift tırnakta ters bölü yarılanır
   - kaynak:: ders Heredoc ve çift tırnakta ters bölü yarılanır
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
+  - kanit:: test 2/2 tests/test_heredoc_ters_bolu_85.py; test 194 kos (2 kok testi güncellendi); ruff temiz; dosya: motor/yolharitasi/kos.py, tests/test_heredoc_ters_bolu_85.py, tests/test_kos.py
 - [ ] **86** Önlem: İkinci proje plan dosyası şişti ve çelişti [id:: mot-bas-86] ^mot-bas-86
   - oncelik:: P1
   - ders:: İkinci proje plan dosyası şişti ve çelişti

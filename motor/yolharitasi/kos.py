@@ -551,7 +551,7 @@ def _baslatici() -> str:
 
 def kok_satiri(ayar: Ayar) -> str:
     """MOT-KOS-25: alt ajan orkestratör deposunda başlar; proje kökü ve `yh --kok` pakete girer."""
-    return f"kök: {ayar.kok} · tüm komutlar bu dizinde (cd); yh = {_baslatici()} -m yolharitasi --kok {ayar.kok}"
+    return f"kök: {ayar.kok} · tüm komutlar bu dizinde (cd); yh = {_baslatici()} -m yolharitasi --kok {Path(ayar.kok).as_posix()}"
 
 
 def paket(ayar: Ayar, h: Harita, m: Madde, oturum: str = "") -> str:

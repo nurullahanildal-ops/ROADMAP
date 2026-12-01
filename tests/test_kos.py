@@ -1340,7 +1340,7 @@ class KosTesti(KasaTesti):
         h = self.harita()
         p = kos.paket(self.ayar, h, h.madde(kimlik))
         self.assertIn(f"kök: {self.ayar.kok}", p)
-        self.assertIn(f"--kok {self.ayar.kok}", p)
+        self.assertIn(f"--kok {self.ayar.kok.as_posix()}", p)  # MOT-BAS-85: ters bölü yok
 
     def test_buyuk_madde_once_bolunur(self) -> None:
         from yolharitasi import olay
