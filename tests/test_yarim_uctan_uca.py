@@ -143,7 +143,8 @@ class UctanUcaTesti(KasaTesti):
         self.assertIsNone(bak.defter_bolumu(self.kok, bak.KALDIK_RE), "boş bölüm yok sayılır")
 
     def test_hat_sirayla_kaldigimiz_yerden(self) -> None:
-        once = subprocess.run(["git", "status", "--porcelain"], cwd=self.ws, capture_output=True, text=True).stdout
+        once = subprocess.run(["git", "status", "--porcelain"], cwd=self.ws, capture_output=True, text=True,
+            encoding="utf-8", errors="replace").stdout
         t = yarim.taslak(self.ayar)
         kokdal = next(d for d in t.dallar if d.yol == yarim.KOK)
         kaldik = next(y for y in kokdal.yapraklar if y.anahtar.startswith("yarim:kaldik:"))
@@ -154,7 +155,8 @@ class UctanUcaTesti(KasaTesti):
         self.assertTrue(degisen and all(y.kutu == " " for y in degisen))
         self.assertFalse(any(".yolharitasi.toml" in y.alanlar.get("dosyalar", "") for y in degisen), "yh ayarı iş değil")
         self.assertEqual(
-            subprocess.run(["git", "status", "--porcelain"], cwd=self.ws, capture_output=True, text=True).stdout,
+            subprocess.run(["git", "status", "--porcelain"], cwd=self.ws, capture_output=True, text=True,
+                encoding="utf-8", errors="replace").stdout,
             once,
             "taslak yazmaz",
         )

@@ -75,8 +75,10 @@ class BaslaticiSecimiTesti(unittest.TestCase):
 
 def _calistir(komut: str, kabuk: list[str] | None, env: dict[str, str], girdi: str, cwd: str) -> subprocess.CompletedProcess[str]:
     if kabuk is None:
-        return subprocess.run(komut, shell=True, input=girdi, capture_output=True, text=True, env=env, cwd=cwd, timeout=60)
-    return subprocess.run([*kabuk, komut], input=girdi, capture_output=True, text=True, env=env, cwd=cwd, timeout=60)
+        return subprocess.run(komut, shell=True, input=girdi, capture_output=True, text=True,
+            encoding="utf-8", errors="replace", env=env, cwd=cwd, timeout=60)
+    return subprocess.run([*kabuk, komut], input=girdi, capture_output=True, text=True,
+        encoding="utf-8", errors="replace", env=env, cwd=cwd, timeout=60)
 
 
 class KancaCalisirTesti(unittest.TestCase):

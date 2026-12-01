@@ -87,12 +87,13 @@ efor: opus-high
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
   - kanit:: test 2/2, dosya: tests/test_kos.py
-- [ ] **77** Önlem: Alt süreç çıktısı testte stdout None geliyor [id:: mot-bas-77] ^mot-bas-77
+- [x] **77** Önlem: Alt süreç çıktısı testte stdout None geliyor [id:: mot-bas-77] ^mot-bas-77
   - oncelik:: P1
   - ders:: Alt süreç çıktısı testte stdout None geliyor
   - kaynak:: ders Alt süreç çıktısı testte stdout None geliyor
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
+  - kanit:: test: tests/test_altsurec_kodlama.py yeni bekçi (AST: text=True + encoding yok = hata), OK; 5 test dosyasında 8 çağrı düzeltildi (encoding=utf-8, errors=replace); ilgili 55 test OK, ruff temiz
 - [ ] **78** Önlem: Açık stdin denemesi communicate ile yapılmaz [id:: mot-bas-78] ^mot-bas-78
   - oncelik:: P1
   - ders:: Açık stdin denemesi communicate ile yapılmaz

@@ -114,7 +114,8 @@ class BaslaBittiTesti(KasaTesti):
     @unittest.skipIf(shutil.which("git") is None, "git yok")
     def test_commit_kaniti_git_ile_dogrulanir(self) -> None:
         def git(*a: str) -> str:
-            return subprocess.run(["git", "-C", str(self.kok), *a], capture_output=True, text=True, check=True).stdout
+            return subprocess.run(["git", "-C", str(self.kok), *a], capture_output=True, text=True,
+                encoding="utf-8", errors="replace", check=True).stdout
 
         git("init", "-q")
         git("-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "--allow-empty", "-m", "ilk")
@@ -131,7 +132,8 @@ class BaslaBittiTesti(KasaTesti):
         self.addCleanup(shutil.rmtree, diger, True)
 
         def git(*a: str) -> str:
-            return subprocess.run(["git", "-C", str(diger), *a], capture_output=True, text=True, check=True).stdout
+            return subprocess.run(["git", "-C", str(diger), *a], capture_output=True, text=True,
+                encoding="utf-8", errors="replace", check=True).stdout
 
         git("init", "-q")
         git("-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "--allow-empty", "-m", "ilk")

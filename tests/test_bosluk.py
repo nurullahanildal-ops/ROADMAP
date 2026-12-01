@@ -153,7 +153,8 @@ class BoslukTesti(KasaTesti):
         subprocess.run(["git", "init", "-q"], cwd=self.kok, check=True)
 
         def durum() -> list[str]:
-            r = subprocess.run(["git", "status", "--porcelain", "-uall"], cwd=self.kok, capture_output=True, text=True)
+            r = subprocess.run(["git", "status", "--porcelain", "-uall"], cwd=self.kok, capture_output=True, text=True,
+                encoding="utf-8", errors="replace")
             return [s for s in r.stdout.splitlines() if "/onbellek/" not in s]  # motor önbelleği (profil), git dışı
 
         once = durum()

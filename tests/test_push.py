@@ -42,7 +42,7 @@ class PushTesti(KasaTesti):
 
     def uzak_uc(self) -> str:
         r = subprocess.run(["git", "rev-parse", "--verify", "--quiet", "refs/heads/main"], cwd=self.uzak,
-                           capture_output=True, text=True)
+                           capture_output=True, text=True, encoding="utf-8", errors="replace")
         return r.stdout.strip()
 
     def test_uzak_yoksa_kapali(self) -> None:
