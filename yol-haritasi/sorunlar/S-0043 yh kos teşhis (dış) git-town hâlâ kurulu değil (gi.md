@@ -3,10 +3,11 @@ tur: sorun
 id: S-0043
 madde: mot-bas-49
 sorun_turu: dis
-durum: acik
+durum: kapali
 tarih: 2026-11-29
 sinif: dis
 cozum: mot-bas-51
+kapanis: 2026-12-01
 ---
 # S-0043 yh kos teşhis (dış): git-town hâlâ kurulu değil (git town, where ve winget listesi boş); kişi elle kuracağını söyledi (K
 

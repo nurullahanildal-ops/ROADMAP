@@ -3,9 +3,10 @@ tur: sorun
 id: S-0044
 madde: mot-bas-51
 sorun_turu: dis
-durum: acik
+durum: kapali
 tarih: 2026-11-30
 sinif: dis
+kapanis: 2026-12-01
 ---
 # S-0044 yh kos teşhis (dış): Bu madde ancak git-town kurulunca kapanır. Şu an kurulu değil: `git town` ve `where` boş dönüyor. S
 

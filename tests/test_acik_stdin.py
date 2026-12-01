@@ -22,6 +22,8 @@ class AcikStdinTest(unittest.TestCase):
             [sys.executable, "-I", "-c", BEKLEYEN],
             stdin=subprocess.PIPE,
             text=True,
+            encoding="utf-8",
+            errors="replace",
             **kw,  # type: ignore[call-overload]
         )
 

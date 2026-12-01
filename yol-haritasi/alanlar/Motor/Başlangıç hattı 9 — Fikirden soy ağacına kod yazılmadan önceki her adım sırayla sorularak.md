@@ -6,7 +6,7 @@ efor: opus-high
 ---
 # Başlangıç hattı (9. parça)
 
-- [!] **49** İstek I-0005: sorun S-0042 için çözüm üret [id:: mot-bas-49] ^mot-bas-49
+- [ ] **49** İstek I-0005: sorun S-0042 için çözüm üret [id:: mot-bas-49] ^mot-bas-49
   - oncelik:: P0
   - kaynak:: istek I-0005
   - sade:: Panelden gelen sorun isteği çözülür.
@@ -26,7 +26,7 @@ efor: opus-high
   - sade:: Kurulum gibi kişinin yapacağı işler için ajan boşuna tekrar tekrar denemesin.
   - bulundu:: mot-bas-49
   - kanit:: test 22/22 (test_istek + test_istek_uctan_uca; yeni test_dis_sorun_istegi_madde_acmaz_engel_kalkana_dek_bekler); tam koşuda 4 hata önceden var, yh kos onceki-test HEAD'de de aynı (test_bekci, test_harita_webview iki, test_kasa_temiz); ruff temiz, mypy temiz; dosya: motor/yolharitasi/istek.py
-- [!] **51** İstek I-0008: sorun S-0043 için çözüm üret [id:: mot-bas-51] ^mot-bas-51
+- [x] **51** İstek I-0008: sorun S-0043 için çözüm üret [id:: mot-bas-51] ^mot-bas-51
   - oncelik:: P0
   - kaynak:: istek I-0008
   - sade:: Panelden gelen sorun isteği çözülür.
@@ -34,6 +34,7 @@ efor: opus-high
   - bulundu:: mot-bas-49
   - sorun:: S-0044
   - bekle:: kişinin `winget install git-town.git-town` kurulumu
+  - kanit:: K-0211 (kişi 2026-12-01: git-town bırak, düz git); git-town kurulumu denendi, Akıllı Uygulama Denetimi imzasız exe/msi'yi engelliyor; toplama_arac.py araç listesinden git-town çıktı, --dal-araci kaldırıldı; test 1840/1840 tam tur (yeni: test_duz_git_sorusuz_uzaksiz_birlestirir_ve_geri_alir, test_yalniz_duz_git_dal_araci_yok, test_git_town_istenmez); ruff temiz; mypy temiz; dosya: motor/yolharitasi/toplama_arac.py
 - [x] **52** yh-isci ajan gövdesine güvenlik açığı kayıt satırı (korunan yol, elle) [id:: mot-bas-52] ^mot-bas-52
   - efor:: opus-high
   - sade:: Gündüz işçisinin kendi talimatına da yolda görülen açığı kaydetme kuralı eklenir.
