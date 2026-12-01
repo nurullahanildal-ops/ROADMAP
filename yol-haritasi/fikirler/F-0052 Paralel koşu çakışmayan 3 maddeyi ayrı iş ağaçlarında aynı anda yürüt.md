@@ -9,7 +9,7 @@ oncelik: hemen
 merdiven: 2
 dogrulandi: evet
 maddeler: mot-kos-67, mot-kos-67a, mot-kos-67b, mot-kos-68, mot-kos-68a, mot-kos-68b, mot-kos-69, mot-kos-69a, mot-kos-70, mot-kos-70a, mot-kos-70b, mot-kos-70c, mot-kos-71, mot-kos-71a, mot-kos-71b, mot-kos-71c, mot-kos-71d, mot-kos-72, mot-kos-72a, mot-kos-72b, mot-kos-72c
-ilerleme: 12/21
+ilerleme: 13/21
 ---
 # F-0052 Paralel koşu: çakışmayan 3 maddeyi ayrı iş ağaçlarında aynı anda yürüt
 

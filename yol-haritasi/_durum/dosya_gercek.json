@@ -16,5 +16,8 @@
  ],
  "MOT-KOS-71A": [
   "tests/test_is_birlestir_71a.py"
+ ],
+ "MOT-KOS-71B": [
+  "motor/yolharitasi/yuva.py"
  ]
 }

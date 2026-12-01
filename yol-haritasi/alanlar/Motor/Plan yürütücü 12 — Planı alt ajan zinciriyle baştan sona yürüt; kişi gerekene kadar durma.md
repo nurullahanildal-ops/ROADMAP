@@ -93,13 +93,14 @@ kod: MOT-KOS
     - kabul:: yuva başına oturum (yuva-K) ve sahiplik; kos_canli.json yuva listesi; kos durum yuva satırları; [kos] paralel = 1 iken bugünkü davranış aynen
     - boyut:: M
     - kanit:: test 1893/1893 (7 yeni: tests/test_yuva_71b.py), ruff temiz, mypy temiz; dosya: motor/yolharitasi/yuva.py, motor/yolharitasi/kos.py, tests/test_yuva_71b.py
-  - [ ] **71c** Eşzamanlı döngü: yuva başına ayrı oturum, biten yuva kaydedilir, birleştirilir, yeniden dolar [id:: mot-kos-71c] [dependsOn:: mot-kos-71a, mot-kos-71b] ^mot-kos-71c
+  - [x] **71c** Eşzamanlı döngü: yuva başına ayrı oturum, biten yuva kaydedilir, birleştirilir, yeniden dolar [id:: mot-kos-71c] [dependsOn:: mot-kos-71a, mot-kos-71b] ^mot-kos-71c
     - kaynak:: [[F-0052 Paralel koşu çakışmayan 3 maddeyi ayrı iş ağaçlarında aynı anda yürüt]]
     - sade:: Bir iş bitince yerine hemen çakışmayan yeni iş başlar.
     - efor:: sonnet-medium
     - oncelik:: P1
     - kabul:: sahte claude ile N yuva aynı anda; biten yuva kaydet, birleştir, temizle, yeniden doldur; çakışan madde aynı anda başlamaz
     - boyut:: M
+    - kanit:: test 1896/1896 (3 yeni: tests/test_esdongu_71c.py), ruff temiz, mypy temiz; dosya: motor/yolharitasi/esdongu.py; dosya: motor/yolharitasi/kos.py; dosya: tests/test_esdongu_71c.py
   - [ ] **71d** Limit, dur ve istek kancası çok yuvayla [id:: mot-kos-71d] [dependsOn:: mot-kos-71c] ^mot-kos-71d
     - kaynak:: [[F-0052 Paralel koşu çakışmayan 3 maddeyi ayrı iş ağaçlarında aynı anda yürüt]]
     - sade:: Kullanım sınırına gelince ya da kişi yazınca bütün ajanlar düzgünce durur.
