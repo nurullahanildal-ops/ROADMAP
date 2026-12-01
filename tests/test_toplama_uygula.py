@@ -14,7 +14,17 @@ from pathlib import Path
 from unittest import mock
 
 from tests.ornek import KasaTesti
-from yolharitasi import cli, toplama, toplama_git, toplama_kopya, toplama_olu, toplama_olusil, toplama_oneri, toplama_uygula
+from yolharitasi import (
+    cli,
+    toplama,
+    toplama_geri,
+    toplama_git,
+    toplama_kopya,
+    toplama_olu,
+    toplama_olusil,
+    toplama_oneri,
+    toplama_uygula,
+)
 from yolharitasi.hata import YhHata
 
 PY = sys.executable.replace("\\", "/")
@@ -156,6 +166,37 @@ class UygulaTesti(KasaTesti):
         self.assertEqual(durum["dal.ozellik"], "tamam")
         self.assertEqual(durum["dal.bozan"], "bekliyor")
         self.assertEqual(len(self.sorunlar()), 1)
+
+    def test_duz_git_sorusuz_uzaksiz_birlestirir_ve_geri_alir(self) -> None:
+        """MOT-BAS-30a (K-0211): dal işi düz git. Editör / parola sorusu açılırsa git düşer (GIT_EDITOR=false,
+        GIT_MERGE_AUTOEDIT=yes); uzak depo yok; birleştirme ve dal silme yapılır, sonra tek komutla eski hâle döner."""
+        sorusuz = {
+            "GIT_EDITOR": "false",
+            "GIT_SEQUENCE_EDITOR": "false",
+            "GIT_MERGE_AUTOEDIT": "yes",
+            "GIT_TERMINAL_PROMPT": "0",
+            "GIT_ASKPASS": "false",
+            "SSH_ASKPASS": "false",
+        }
+        with mock.patch.dict(os.environ, sorusuz):
+            self.assertEqual(self.g("remote"), "", "uzak depo yok")
+            self.g("branch", "eski")  # birleşmiş: arşivle ve sil
+            oz = self.dal("ozellik", "ozellik.txt", "yeni iş\n")  # benzersiz: birleştir
+            once = self.g("rev-parse", "main")
+            self.tara_onayla()
+            sonuc = toplama_uygula.uygula(self.ayar, onay=True, dugum="be-ses-2")
+            self.assertEqual(sonuc["durdu"], "", toplama_uygula.metin(sonuc))
+            self.assertEqual(self.adim(sonuc, "dal.ozellik")["durum"], "yapildi")
+            self.assertEqual(self.adim(sonuc, "dal.eski")["durum"], "yapildi")
+            self.g("merge-base", "--is-ancestor", oz, "main")  # check=True: birleşmemişse düşer
+            self.assertEqual(len(self.g("rev-list", "--parents", "-n", "1", "main").split()), 3, "--no-ff birleştirme commit'i")
+            self.assertNotIn("eski", self.dallar())
+            geri = toplama_geri.geri(self.ayar)
+        self.assertEqual(geri["atlandi"], 0, toplama_geri.metin(geri))
+        self.assertEqual(self.g("rev-parse", "main"), once, "ana dal birleştirmeden önceki commit'e döndü")
+        self.assertIn("eski", self.dallar(), "silinen dal yeniden açıldı")
+        self.assertEqual(self.g("rev-parse", "ozellik"), oz)
+        self.assertFalse((self.kok / "ozellik.txt").exists())
 
     def test_commitsiz_tasima_kirmizida_index_ve_izlenmeyen_eski_haline_doner(self) -> None:
         self.yaz("zorunlu.txt", "gerekli.txt\n")

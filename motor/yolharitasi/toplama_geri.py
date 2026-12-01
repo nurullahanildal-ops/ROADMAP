@@ -9,24 +9,20 @@ Güvencedeki (MOT-BAS-32a) her ucu arşiv etiketinden eski hâline döndürür; 
   izlenmeyen dosyalar yine izlenmeyen kalır. Değilse atlanır, elle dönüş komutu söylenir.
 - ayrık HEAD: kendiliğinden değiştirilmez, etiketin adı söylenir.
 Güvenceden sonra açılan dal / stash silinmez. Etiket yoksa commit nesnesi kullanılır; nesne de yoksa bundle'dan getirilir.
-Dal aracının (git-town) kendi geri alması `dal_araci=True` ile önce çalışır (`git town undo`: son git-town komutunu geri alır);
-araç yoksa kurulum adımı söylenir. `dene`: yalnız planı gösterir, hiçbir şey yazmaz. Sonuç `_durum/toplama_guvence.json`
-içine `geri` olarak yazılır.
+Yalnız düz git; ayrı dal aracı yok (K-0211). `dene`: yalnız planı gösterir, hiçbir şey yazmaz. Sonuç
+`_durum/toplama_guvence.json` içine `geri` olarak yazılır.
 """
 
 from __future__ import annotations
 
 import json
 import os
-import shutil
-from collections.abc import Callable
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
 from .ayar import Ayar
 from .hata import YhHata
-from .toplama_arac import ARACLAR
 from .toplama_guvence import _c, _g, _worktreeler, kayit_yolu, oku
 
 
@@ -156,26 +152,8 @@ def _commitsiz(kok: Path, e: dict[str, Any], sha: str, dene: bool) -> dict[str, 
     return {"durum": "dondu"}
 
 
-def _dal_araci(kok: Path, bul: Callable[[str], str | None], dene: bool) -> dict[str, Any]:
-    kurulum = next(a[3] for a in ARACLAR if a[0] == "git-town")
-    if bul("git-town") is None:
-        return {"durum": "yok", "neden": "git-town kurulu değil", "kurulum": kurulum}
-    if dene:
-        return {"durum": "donecek", "komut": "git town undo"}
-    rc, out, err = _g(kok, "town", "undo")
-    if rc != 0:
-        return {"durum": "atlandi", "neden": (err or out).strip()[:200], "komut": "git town undo"}
-    return {"durum": "dondu", "komut": "git town undo"}
-
-
-def geri(
-    ayar: Ayar,
-    dene: bool = False,
-    dal_araci: bool = False,
-    bul: Callable[[str], str | None] = shutil.which,
-    simdi: datetime | None = None,
-) -> dict[str, Any]:
-    """Son güvencedeki uçları eski hâline döndürür. {damga, dene, dal_araci, adimlar, dondu, yerinde, atlandi, zaman}."""
+def geri(ayar: Ayar, dene: bool = False, simdi: datetime | None = None) -> dict[str, Any]:
+    """Son güvencedeki uçları eski hâline döndürür. {damga, dene, adimlar, dondu, yerinde, atlandi, zaman}."""
     kok = ayar.kok
     if _g(kok, "rev-parse", "--git-dir")[0] != 0:
         raise YhHata(f"git deposu değil: {kok}")
@@ -185,7 +163,6 @@ def geri(
     son = veri.get("son") or {}
     if not son.get("etiketler"):
         raise YhHata("güvence alınmamış: dönülecek arşiv etiketi yok (`yh toplama-guvence`)")
-    arac = _dal_araci(kok, bul, dene) if dal_araci else None
     bundle = (son.get("bundle") or {}).get("yol", "")
     acik = _acik_dallar(kok)
     mevcut = _stashler(kok)
@@ -219,7 +196,6 @@ def geri(
         "damga": son.get("damga", ""),
         "dene": dene,
         "zaman": (simdi or datetime.now(UTC)).astimezone(UTC).isoformat(timespec="seconds"),
-        "dal_araci": arac,
         "adimlar": adimlar,
         **sayi,
     }
@@ -247,12 +223,6 @@ def metin(s: dict[str, Any]) -> str:
     if s["atlandi"]:
         bas += f", {s['atlandi']} atlandı"
     sat = [bas]
-    if s["dal_araci"]:
-        d = s["dal_araci"]
-        if d["durum"] == "yok":
-            sat.append(f"Dal aracı yok: {d['neden']}. Kurulum: {d['kurulum']}")
-        else:
-            sat.append(f"Dal aracı (git town undo): {_SOZ[d['durum']]}" + (f" · {d['neden']}" if d.get("neden") else ""))
     for a in s["adimlar"]:
         if a["durum"] == "yerinde":
             continue

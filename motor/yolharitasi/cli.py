@@ -361,7 +361,7 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("karar", choices=["onay", "ret"])
     k.add_argument("kalem")
     k.add_argument("--soz", default="", help="kişinin sözü")
-    alt.add_parser("toplama-arac", help="toplama araç denetimi: git-town, uvx, npx var mı; kurmaz (MOT-BAS-30b)")
+    alt.add_parser("toplama-arac", help="toplama araç denetimi: git, uvx, npx var mı; kurmaz (MOT-BAS-30b)")
     k = alt.add_parser(
         "toplama-envanter", help="git envanteri: dal, stash, worktree, commit'siz iş; salt okuma, toplama.json (MOT-BAS-31a)"
     )
@@ -401,7 +401,6 @@ def _ayristirici() -> argparse.ArgumentParser:
     )
     k.add_argument("--json", action="store_true", help="sonucu JSON bas")
     k.add_argument("--dene", action="store_true", help="yalnız planı göster, hiçbir şey değiştirme")
-    k.add_argument("--dal-araci", action="store_true", help="önce dal aracının geri almasını çalıştır (git town undo)")
     k = alt.add_parser(
         "toplama-uygula",
         help="onaylı kalemler sırayla; her adımdan sonra taban testi, kırmızıda adım geri + sorun (MOT-BAS-34a)",
@@ -762,7 +761,7 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
 
         from . import toplama_geri
 
-        sonuc = toplama_geri.geri(ayar, dene=a.dene, dal_araci=a.dal_araci)
+        sonuc = toplama_geri.geri(ayar, dene=a.dene)
         print(json.dumps(sonuc, ensure_ascii=False, indent=1) if a.json else toplama_geri.metin(sonuc))
         if sonuc["atlandi"]:
             return 1

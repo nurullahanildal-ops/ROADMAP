@@ -13,24 +13,28 @@ def _bul(var: set[str]):
 
 class AracDenetimTesti(unittest.TestCase):
     def test_hepsi_var(self) -> None:
-        s = toplama_arac.denetle(_bul({"git", "git-town", "uvx", "npx"}))
+        s = toplama_arac.denetle(_bul({"git", "uvx", "npx"}))
         self.assertTrue(all(x["var"] for x in s))
         self.assertIn("Hepsi kurulu", toplama_arac.metin(s))
 
     def test_eksik_kurulum_adimi_ve_soru(self) -> None:
         s = toplama_arac.denetle(_bul({"git", "uvx"}))
-        self.assertEqual([x["ad"] for x in s if not x["var"]], ["git-town", "npx"])
+        self.assertEqual([x["ad"] for x in s if not x["var"]], ["npx"])
         m = toplama_arac.metin(s)
-        self.assertIn("Uygulama Denetimi", m)
-        self.assertNotIn("winget install git-town", m)
         self.assertIn("--version", m)
         self.assertIn("Node.js", m)
         self.assertIn("onaylamadan kurmam", m)
         self.assertNotIn("uv\u200b", m)
 
+    def test_git_town_istenmez(self) -> None:
+        """K-0211: dal i\u015fi d\u00fcz git; git-town ara\u00e7 listesinde yok, kurulumu \u00f6nerilmez."""
+        s = toplama_arac.denetle(_bul({"git", "uvx", "npx"}))
+        self.assertEqual([x["ad"] for x in s], ["git", "uvx", "npx"])
+        self.assertNotIn("git-town", toplama_arac.metin(toplama_arac.denetle(_bul(set()))))
+
     def test_hicbiri_yok(self) -> None:
         s = toplama_arac.denetle(_bul(set()))
-        self.assertEqual(sum(1 for x in s if not x["var"]), 4)
+        self.assertEqual(sum(1 for x in s if not x["var"]), 3)
 
     def test_kurmaz(self) -> None:
         import subprocess

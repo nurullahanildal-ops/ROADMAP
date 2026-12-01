@@ -147,13 +147,24 @@ class GeriTesti(KasaTesti):
         self.assertEqual(self.g("stash", "list", "--format=%H %gs"), self.once["stash"])  # ötekiler yine döndü
         self.assertFalse((self.kok / "yarim.txt").exists())
 
-    def test_dal_araci_yoksa_kurulum_soyler_varsa_planlar(self) -> None:
-        s = toplama_geri.geri(self.ayar, dene=True, dal_araci=True, bul=lambda _ad: None)
-        self.assertEqual(s["dal_araci"]["durum"], "yok")
-        self.assertIn("Uygulama Denetimi", toplama_geri.metin(s))
-        s = toplama_geri.geri(self.ayar, dene=True, dal_araci=True, bul=lambda ad: f"/bin/{ad}")
-        self.assertEqual(s["dal_araci"], {"durum": "donecek", "komut": "git town undo"})
-        self.assertIsNone(toplama_geri.geri(self.ayar, dene=True)["dal_araci"])
+    def test_yalniz_duz_git_dal_araci_yok(self) -> None:
+        """K-0211: git-town bırakıldı; geri alma ayrı dal aracı çağırmaz, `--dal-araci` seçeneği yok."""
+        cagri: list[tuple[str, ...]] = []
+        asil = toplama_geri._g
+
+        def izle(kok: Path, *argv: str, **kw: object) -> tuple[int, str, str]:
+            cagri.append(argv)
+            return asil(kok, *argv, **kw)  # type: ignore[arg-type]
+
+        self.topla()
+        with mock.patch.object(toplama_geri, "_g", izle):
+            s = toplama_geri.geri(self.ayar)
+        self.assertEqual(s["atlandi"], 0)
+        self.assertNotIn("dal_araci", s)
+        self.assertFalse([a for a in cagri if a and a[0] == "town"], "git town çağrılmaz")
+        with self.assertRaises(SystemExit) as hata, redirect_stderr(io.StringIO()):
+            self.cli("--dal-araci")
+        self.assertEqual(hata.exception.code, 2, "eski seçenek kaldırıldı")
 
     def test_guvencesiz_durur(self) -> None:
         toplama_guvence.kayit_yolu(self.ayar).unlink()

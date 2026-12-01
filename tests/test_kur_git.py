@@ -22,7 +22,7 @@ def _bul(var: set[str]):
     return lambda k: f"C:/bin/{k}" if k in var else None
 
 
-HEPSI = {"git", "git-town", "uvx", "npx"}
+HEPSI = {"git", "uvx", "npx"}
 
 
 @unittest.skipIf(shutil.which("git") is None, "git yok")
@@ -84,9 +84,9 @@ class KurGitTesti(unittest.TestCase):
     def test_arac_sorusu_kurmaz_git_yoksa_kur_oner(self) -> None:
         dg = self._dugme({"git", "uvx"})
         a = dg["arac"]
-        self.assertIn("git-town, npx", a["soru"])
+        self.assertIn("Eksik araç: npx.", a["soru"])
         self.assertEqual(a["oneri"], "Kurma, gerekince sor")
-        self.assertTrue(any("Uygulama Denetimi" in k for k in a["kurulum"]))
+        self.assertTrue(any("Node.js" in k for k in a["kurulum"]))
         self.assertEqual(self._dugme(set())["arac"]["oneri"], "Kur (adımları göster, onayımla)")
         self.assertNotIn("arac", self._dugme())
 

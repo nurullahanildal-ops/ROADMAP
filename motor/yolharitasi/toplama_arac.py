@@ -1,7 +1,8 @@
-"""Toplama araç denetimi (MOT-BAS-30b, F-0027): dal aracı, uvx, npx var mı; yoksa Türkçe kurulum adımı.
+"""Toplama araç denetimi (MOT-BAS-30b, F-0027): git, uvx, npx var mı; yoksa Türkçe kurulum adımı.
 
 Yalnız arar ve söyler. Hiçbir şey kurmaz, indirmez; kurulum kişiye sorulur (CLAUDE.md sınırı).
-`git` zorunlu temel, öteki üçü hazır araçların kapısı (TASARIM §28).
+`git` zorunlu temel ve dal işinin tamamı (K-0211: git-town bırakıldı, imzasız exe Akıllı Uygulama Denetimi'ne takılıyor);
+`uvx` / `npx` hazır ölü / kopya kod araçlarının kapısı (TASARIM §28).
 """
 
 from __future__ import annotations
@@ -12,14 +13,11 @@ from typing import Any
 
 # (ad, aranan komutlar, ne işe yarar, Türkçe kurulum adımı)
 ARACLAR: tuple[tuple[str, tuple[str, ...], str, str], ...] = (
-    ("git", ("git",), "dallar, stash, geçmiş", "Git'i git-scm.com adresinden kur; kurulumdan sonra terminali yeniden aç."),
     (
-        "git-town",
-        ("git-town",),
-        "dal işi: eşitle, gönder, temizle",
-        "Bu makinede winget'te paket yok, indirilen exe Uygulama Denetimi'ne takılıyor; "
-        "izinli kurulum yoksa düz git yolu kullanılır. "
-        "Kurulduysa `git town --version` çıkış kodu 0 olmalı (yalnız PATH'te görünmesi yetmez).",
+        "git",
+        ("git",),
+        "dallar, stash, geçmiş; dal işi (birleştir, temizle, geri al)",
+        "Git'i git-scm.com adresinden kur; kurulumdan sonra terminali yeniden aç.",
     ),
     (
         "uvx",

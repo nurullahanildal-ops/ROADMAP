@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: kisi
 tarih: 2026-11-29
 dugum: mot-bas-30a
+uygulandi: 2026-12-01
 ---
 # K-0152 git-town onaylandı (K-0151) ama otomatik kurulum izin denetimine takıldı, iki deneme boşa gitti. Nasıl sürelim?
 

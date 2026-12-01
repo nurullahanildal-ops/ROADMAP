@@ -1426,12 +1426,14 @@ aşarsa `yh kos kaydet` sonuna UYARI satırı yazar ve olaya `tavan` alanını k
 
 - **Amaç:** yarım projede dallara, stash'e, worktree'ye, commit'lenmemiş işe ve yedek klasörlere dağılmış işi kayıpsız tek ana
   dala toplamak; ölü ve kopya kodu kişi onayıyla temizlemek. Ayrıntı ve komutlar `skills/yh/reference/topla.md`.
-- **Hazırı kullan, yh sarar (seçilen yol):** dal işi git-town (K-0130), ölü kod vulture (Python) + knip (JS/TS) (K-0131), kopya
+- **Hazırı kullan, yh sarar (seçilen yol):** dal işi düz git (K-0211; K-0130'daki git-town bırakıldı: imzasız exe Akıllı
+  Uygulama Denetimi'ne takılıyor), ölü kod vulture (Python) + knip (JS/TS) (K-0131), kopya
   kod jscpd (K-0132). Araçlar kişinin makinesinde ayrı program; depoya kod girmez. Kurulum ve ilk `uvx` / `npx` indirmesi kişiye
   sorulur (CLAUDE.md sınırı). yh'nin eklediği katman: envanter, kayıpsızlık kanıtı, Türkçe tek soru, haritaya bağlama, adım adım
-  uygulama + taban testi, geri alma. Kokpitteki "Ana dala birleştir" düğmesi düz `git merge --no-ff` kalır (K-0130).
+  uygulama + taban testi, geri alma. Kokpitteki "Ana dala birleştir" düğmesi düz `git merge --no-ff` kalır (K-0130, K-0211).
 - **Akış (yedi adım, sıra değişmez):**
-  1. Araç denetimi: dal aracı, `uvx`, `npx` var mı; yoksa Türkçe kurulum adımı, kurmaz sorar (MOT-BAS-30a deney, 30b).
+  1. Araç denetimi: `git`, `uvx`, `npx` var mı; yoksa Türkçe kurulum adımı, kurmaz sorar (MOT-BAS-30b). Düz git dal işi sorusuz
+     (editör / parola istemez), uzak depo yokken çalışır, birleştirir ve geri alır (MOT-BAS-30a deney testi).
   2. Envanter, salt okuma: dal / stash / worktree / commit'siz iş (önde-geride, birleşmiş mi, squash-birleşmiş mi, yaş, dosyalar);
      kopya ve yedek klasörler (ad deseni + dosya karması: ana kodda olmayan ya da farklı dosya); ölü kod; kopya kod (MOT-BAS-31).
   3. Kayıpsızlık güvencesi: yıkıcı ilk adımdan önce her dal ve stash ucuna arşiv etiketi, bir kez tüm geçmişin `git bundle`
@@ -1444,7 +1446,7 @@ aşarsa `yh kos kaydet` sonuna UYARI satırı yazar ve olaya `tavan` alanını k
      Harita ve önbellek dizini kirli sayılmaz (yh oraya yazar). Geri tutmazsa koşu durur.
      Ölü kod silme grup başına tek commit, mesajda geri alma yolu (MOT-BAS-34).
   6. Doğrula: her eski uç commit etiketle erişilebilir mi; değilse dur (MOT-BAS-32b, var: `yh toplama-dogrula`).
-     Geri: etiketten dönüş, dal aracının geri alması varsa o (MOT-BAS-32c, var: `yh toplama-geri [--dene] [--dal-araci]`):
+     Geri: etiketten dönüş, düz git (MOT-BAS-32c, var: `yh toplama-geri [--dene]`):
      dal / uzak ref eski commit'e, açık dal `reset --keep` ile; eksik stash `stash store` ile eski sırada; commit'siz iş temiz
      worktree'de görüntüden. Etiket yoksa nesne, nesne yoksa bundle. Sonradan açılan dal silinmez; ezecekse adım atlanır (çıkış 1).
   7. Bağlama: yarım hat sırasına (`yarim.SIRA`) envanter ve toplama adımı; `ayikla.py` dal kalemlerini devreder, aynı dal iki kez
@@ -1460,11 +1462,11 @@ aşarsa `yh kos kaydet` sonuna UYARI satırı yazar ve olaya `tavan` alanını k
 - **Kabul (F-0027):** geçici dağınık depo (birleşmiş, squash-birleşmiş ve benzersiz üç dal, bir stash, bir yedek klasör, bir ölü
   fonksiyon, bir kopya blok): `yh topla tara` hepsini bulur; `yh topla uygula` sonrası tek `main`, taban testleri yeşil;
   `yh topla dogrula` kayıp 0; `yh topla geri` eski hâle döner. Testle.
-- **Durum (2026-11-30):** var: `yh toplama-envanter` (git envanteri), `toplama-kopya` / `toplama-olu` / `toplama-kopyakod`
+- **Durum (2026-12-01):** var: `yh toplama-envanter` (git envanteri), `toplama-kopya` / `toplama-olu` / `toplama-kopyakod`
   (kopya klasör, ölü kod, kopya blok), `toplama-oneri`, `toplama-guvence` (arşiv etiketi + bundle), `toplama-uygula`,
   `toplama-dogrula` (kayıp 0), `toplama-geri`; yarım hatta `yh yarim topla` (MOT-BAS-36a). Kabuldeki `yh topla …` adları
   bu komutlardır. Toplama yh'nin kendi dosyalarını (`.yolharitasi.toml`, `.yolharitasi/`, harita) taşımaz (MOT-BAS-58).
-  Açık: MOT-BAS-30a (dal aracı geçici depoda deney).
+  Dal aracı deneyi (MOT-BAS-30a) düz git ile kapandı (K-0211).
 
 ## 29. Kokpit git düğmeleri: düğme kişinin onayıdır (F-0026, K-0030, K-0045)
 
