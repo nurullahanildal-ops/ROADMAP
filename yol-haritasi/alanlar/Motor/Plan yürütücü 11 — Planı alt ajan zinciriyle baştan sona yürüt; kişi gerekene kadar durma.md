@@ -67,6 +67,7 @@ kod: MOT-KOS
     - sade:: İşi yapan yardımcıya işine uygun beceri adı verilir; başlangıç hattı da önerir.
     - oncelik:: P3
     - kabul:: paket `skill:` satırı taşır; maddenin başlık ya da dosya sözcüğü projedeki bir skill açıklamasına uyarsa o skill'in adı, uymazsa `skill: yok · hat skill öner`; test: uyan ve uymayan birer madde (K-0216)
+    - bulunan:: 1/1
 - [ ] **65** Önlem: Alt ajan çağrısı context-mode kancası yüzünden auto modda reddediliyor [id:: mot-kos-65] ^mot-kos-65
   - oncelik:: P1
   - ders:: Alt ajan çağrısı context-mode kancası yüzünden auto modda re
@@ -90,6 +91,7 @@ kod: MOT-KOS
     - boyut:: M
     - dosyalar:: motor/yolharitasi/islem.py, motor/yolharitasi/olay.py
     - kanit:: test 5/5 (tests/test_kilit_67a.py) · ruff temiz · mypy temiz · dosya: motor/yolharitasi/islem.py
+    - bulunan:: 0/1
 - [ ] **68** Dosya tahmini [id:: mot-kos-68] ^mot-kos-68
   - kaynak:: [[F-0052 Paralel koşu çakışmayan 3 maddeyi ayrı iş ağaçlarında aynı anda yürüt]]
   - efor:: sonnet-medium

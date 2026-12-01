@@ -1,7 +1,7 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %87 (568 / 652 yaprak) · güncellendi 2026-12-01T21:38:11+03:00
+yol-haritasi · %87 (569 / 652 yaprak) · güncellendi 2026-12-01T21:38:23+03:00
 
 ▶ **[[Plan yürütücü 12 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-68a|MOT-KOS-68a]]** Dosya tahmini ve geriye dönük ölçüm: metin, komut ve kardeş geçmişi sinyalleri, üretilen tahmin dosyası · sırada
   Motor › Plan yürütücü (12. parça) › 68 › 68a
@@ -19,4 +19,4 @@ yol-haritasi · %87 (568 / 652 yaprak) · güncellendi 2026-12-01T21:38:11+03:00
 9. [[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-88|MOT-BAS-88]] Önlem: Kanıtta dosya yolu boşluk içeremez
 10. [[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-89|MOT-BAS-89]] Önlem: Kaynak düzenlemede Bash heredoc ters bölüyü yutar; yeni test adı var olan dosyayı ezebilir
 
-Biten / iptal yaprak: 575
+Biten / iptal yaprak: 576
