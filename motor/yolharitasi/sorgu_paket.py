@@ -51,10 +51,12 @@ def _ardillar(ters: dict[str, list[str]], kimlik: str) -> int:
 
 def yuk_tasiyan(ayar: Ayar, h: Harita, sayi: int = YUK_SAYISI) -> list[dict[str, Any]]:
     """Yük taşıyan seçim: kendisine en çok iş bağlı açık maddeler + en çok anılan kararlar. Her biri {tur, id, metin, puan}."""
+    from . import sorgu_tara  # tembel: sorgu_tara bu modülü içe alır
+
     ters = h.ters_bagimli()
     adaylar: list[dict[str, Any]] = []
     for m in h.maddeler.values():
-        if h.etkin(m) in BITMIS or not m.yaprak:
+        if h.etkin(m) in BITMIS or not m.yaprak or sorgu_tara.hat_yarim(m, h):
             continue
         puan = _ardillar(ters, m.id)
         if puan:
@@ -67,6 +69,7 @@ def yuk_tasiyan(ayar: Ayar, h: Harita, sayi: int = YUK_SAYISI) -> list[dict[str,
             continue
         puan = tum_metin.count(k.id) + (2 if k.kapsam in ("proje", "hepsi") else 0)
         adaylar.append({"tur": "karar", "id": k.id, "metin": f"{k.soru} → {k.cevap}", "puan": puan})
+    adaylar.extend(sorgu_tara.proje_kararlari(ayar))
     adaylar.sort(key=lambda a: (-a["puan"], a["id"]))
     return adaylar[:sayi]
 
