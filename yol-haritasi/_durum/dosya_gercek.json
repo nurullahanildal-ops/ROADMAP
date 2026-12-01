@@ -3,5 +3,15 @@
   ".gitignore",
   "motor/yolharitasi/is_agaci.py",
   "tests/test_is_agaci_70a.py"
+ ],
+ "MOT-KOS-70B": [
+  "motor/yolharitasi/ayar.py",
+  "motor/yolharitasi/beyin.py",
+  "motor/yolharitasi/islem.py",
+  "motor/yolharitasi/kanca.py",
+  "motor/yolharitasi/koruma.py",
+  "motor/yolharitasi/kos.py",
+  "motor/yolharitasi/taban.py",
+  "tests/test_yuva_ayar_70b.py"
  ]
 }
