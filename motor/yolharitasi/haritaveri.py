@@ -17,7 +17,7 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
-from . import beyin, cizim, git, kalip, komutlar, olay, toplama
+from . import beyin, cizim, devir, git, kalip, komutlar, olay, toplama
 from .ayar import Ayar
 from .bicim import BITMIS, Madde
 from .bilgi import kararlar as bilgi_kararlar
@@ -100,6 +100,9 @@ def _son_devir(
         if kimlik and not bayat:
             hedef = next((m for m in h.maddeler.values() if m.kod.lower() == kimlik.group(1).lower()), None)
             bayat = hedef is not None and beyin.kapandi_mi(h, hedef)
+        if not bayat and kart:
+            tz = devir.tazelik(ayar, h)  # oran / sıradaki canlıdan farklıysa kart bayat
+            bayat = tz is not None and tz.bayat
     surdur = None
     if bayat and h is not None and (sm := imlec(h, otomatik)):
         surdur = sm.kod
