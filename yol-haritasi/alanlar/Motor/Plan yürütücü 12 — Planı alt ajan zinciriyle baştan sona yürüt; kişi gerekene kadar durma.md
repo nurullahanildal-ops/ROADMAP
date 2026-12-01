@@ -50,13 +50,14 @@ kod: MOT-KOS
   - secenek:: Paralel koşuyu yine de kur
   - oneri:: Paralel koşuyu şimdilik bırak
   - karar:: K-0218
-  - [ ] **70a** İş ağacı yaşam döngüsü: aç, işaretle, kapat, bayat temizlik [id:: mot-kos-70a] [dependsOn:: mot-kos-69a] ^mot-kos-70a
+  - [x] **70a** İş ağacı yaşam döngüsü: aç, işaretle, kapat, bayat temizlik [id:: mot-kos-70a] [dependsOn:: mot-kos-69a] ^mot-kos-70a
     - kaynak:: [[F-0052 Paralel koşu çakışmayan 3 maddeyi ayrı iş ağaçlarında aynı anda yürüt]]
     - sade:: Her ajan projenin ayrı bir kopyasında çalışır; iş bitince kopya temizlenir.
     - efor:: sonnet-medium
     - oncelik:: P1
     - kabul:: iş ağacı .yh-is/<n> açılır (yh/is/<KOD>, açık dal HEAD), .yh-yuva işareti yazılır, kapanır, bayat olan temizlenir; .yh-is gitignore'da; ana ağaca ve stash'e dokunmaz (test)
     - boyut:: M
+    - kanit:: test 10/10 tests/test_is_agaci_70a.py; test 1878/1878 tüm takım (bir kodlama testi düzeltildi); ruff temiz; mypy temiz
   - [ ] **70b** Yuvada ayar: kasa ana kökten, kod ve doğrulama iş ağacından; kancalar aynı çözümü kullanır [id:: mot-kos-70b] [dependsOn:: mot-kos-67a, mot-kos-70a] ^mot-kos-70b
     - kaynak:: [[F-0052 Paralel koşu çakışmayan 3 maddeyi ayrı iş ağaçlarında aynı anda yürüt]]
     - sade:: Ajan kendi kopyasında çalışsa da haritaya tek ortak yerden yazar.
