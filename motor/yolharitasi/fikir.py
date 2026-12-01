@@ -368,8 +368,14 @@ def yerlestir(ayar: Ayar, fid: str, alan: str = "", yapisal: bool = False) -> di
     from . import onemsira
 
     duzen = onemsira.duzenle(ayar, True)
+    from . import dosya_tahmin
+
+    ipuclari = {
+        m.kod: ip for m in (h.madde(e) for e in eklenen) if m.yaprak and (ip := dosya_tahmin.ipucu(ayar, h, m))
+    }  # MOT-KOS-68b: dosya listesi olmayan yeni madde tahminle gelir
     return {
         "fikir": k.id,
+        "dosya_ipucu": ipuclari,
         "karar": "OTONOM" if not alan else "KISI",
         "alan": secilen,
         "maddeler": kodlar,

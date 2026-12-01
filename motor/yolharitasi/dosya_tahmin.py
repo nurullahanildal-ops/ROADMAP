@@ -56,7 +56,51 @@ class Gecmis:
     ilk: dict[str, int] = field(default_factory=dict)
 
 
+GERCEK = "dosya_gercek.json"
+SONRA = 10**9  # yalnız kayıtta olan (git konusunda kodu olmayan) madde: ölçümde "sonra" sayılır
+
+
+def gercek_oku(ayar: Ayar) -> dict[str, list[str]]:
+    """Biten maddelerin kayda geçen gerçek commit dosyaları (`_durum/dosya_gercek.json`); bozuk / yoksa boş."""
+    try:
+        v = json.loads((ayar.durum_dizini / GERCEK).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    return {k: [y for y in d if isinstance(y, str)] for k, d in v.items() if isinstance(d, list)} if isinstance(v, dict) else {}
+
+
+def kaydet_gercek(ayar: Ayar, kod: str, yollar: list[str]) -> list[str]:
+    """Biten işin commit dosyalarını kayda geçir (kardeş tahminini besler). `yh` harita klasörü ve README hariç; kayıt birikir."""
+    temiz = sorted({y.replace("\\", "/") for y in yollar if y and _yol_uygun(y.replace("\\", "/"))})
+    if not temiz:
+        return []
+    kayit = gercek_oku(ayar)
+    kayit[kod.upper()] = sorted(set(kayit.get(kod.upper(), [])) | set(temiz))
+    yol = ayar.durum_dizini / GERCEK
+    yol.parent.mkdir(parents=True, exist_ok=True)
+    yol.write_text(json.dumps(kayit, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
+    return temiz
+
+
+def ipucu(ayar: Ayar, h: Harita, m: Madde) -> str | None:
+    """Dosya listesi (`dosyalar::`) olmayan madde için tek satır: tahmin varsa onu söyler. Listesi varsa None."""
+    if _kesin(m):
+        return None
+    y = _en_iyi(tahmin_et(m, h, izlenen(ayar), gecmis_oku(ayar)))
+    if y:
+        return f"dosya listesi yok, tahmin: {', '.join(y)} (kesin liste: --dosyalar '<yol,yol>')"
+    return "dosya listesi yok, tahmin de çıkmadı (--dosyalar '<yol,yol>' ver)"
+
+
 def gecmis_oku(ayar: Ayar) -> Gecmis:
+    g = _git_gecmisi(ayar)
+    for k, yollar in gercek_oku(ayar).items():
+        g.dosyalar.setdefault(k, set()).update(y for y in yollar if _yol_uygun(y))
+        g.ilk.setdefault(k, SONRA)
+    return g
+
+
+def _git_gecmisi(ayar: Ayar) -> Gecmis:
     c = _git(ayar.kok, "-c", "core.quotePath=false", "log", "--reverse", "--format=%x00%s", "--name-only")
     g = Gecmis()
     if not c:

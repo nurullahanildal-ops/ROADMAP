@@ -429,6 +429,11 @@ def bol_paketi(ayar: Ayar, h: Harita, m: Madde, neden: str, oturum: str = "") ->
     for ad in ("kabul", "dosyalar", "dogrulama", "kaynak"):
         for v in m.alanlar.get(ad, []):
             st.append(f"{ad}: {v}")
+    from . import dosya_tahmin
+
+    ip = dosya_tahmin.ipucu(ayar, h, m)  # MOT-KOS-68b: ana maddede dosya listesi yoksa tahmin pakete girer
+    if ip:
+        st.append(f"dosya tahmini: {ip}")
     st += [
         "bölme kuralı: her alt madde ≤ 20 araç çağrısına sığar (tek iş, en çok 1-2 dosya); sırayla bağımlı (--dependsOn).",
         f'komut: yh ekle - "<alt başlık>" --ust {m.kod} --kabul "<ölçülür kabul>" --dosyalar "<yol,yol>" --boyut S|M'
@@ -1697,7 +1702,8 @@ SOZLESME = (
     "- Önceki iz: pakette `önceki iz` varsa önce doğrula; iş zaten yapılmışsa yeniden yazma, testle kanıtla kapat.\n"
     "- Ara kayıt: pakette `ara kayıt` satırı varsa o işi yeniden yapma, `sırada:` adımından sür. Her anlamlı adımdan sonra "
     '`yh ara <KOD> "<yapılan>" --sirada "<sıradaki>"` de (dosya + test sonucu kısaca).\n'
-    '- Yeni iş: `yh ekle <alan> "başlık" --bulundu <ID> --sade "<düz cümle>"`.\n'
+    '- Yeni iş: `yh ekle <alan> "başlık" --bulundu <ID> --sade "<düz cümle>" --dosyalar "<yol,yol>"` '
+    "(dosya listesi ver; vermezsen yalnız tahmin çıkar).\n"
     "- Güvenlik açığı (MOT-BAS-37c): yolda görülen açık, maddeyle ilgisiz olsa da, geçilmez, hemen kaydedilir: "
     '`yh sorun <ID> --tur guvenlik --ciddiyet kritik|yuksek|orta|dusuk --baslik "…" --belirti "<yer: nasıl>"`. '
     "Gizli değer (anahtar, parola) kayda yazılmaz. Öteki ciddiyetler yalnız kayıt, iş sürer; `kritik` maddeyi "

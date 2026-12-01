@@ -206,6 +206,10 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("metin", nargs="?", default="")
     k.add_argument("--n", type=int, default=30)
 
+    k = alt.add_parser("dosyalar", help="dosya tahmini: açık maddelerin dokunacağı dosyalar; --olc geriye dönük ölçüm")
+    k.add_argument("eylem", choices=("tahmin",))
+    k.add_argument("--uygula", action="store_true", help="_durum/dosya_tahmin.json'u yaz (notlara yazılmaz)")
+    k.add_argument("--olc", action="store_true", help="yalnız önceden bitenlerle kapsama, yakalama, yanlış alarm")
     k = alt.add_parser("sorunlar", help="sorunlar: açık liste ya da --ozet (tür/sınıf, süre, yanlış alarm, dersli kapanış)")
     k.add_argument("--ozet", action="store_true")
 
@@ -426,8 +430,8 @@ def _ayristirici() -> argparse.ArgumentParser:
     k = alt.add_parser("kos", help="plan yürütücü: iş paketi / sonuç kaydı (F-0003)")
     k.add_argument(
         "eylem",
-        choices=("sonraki", "kaydet", "durum", "sur", "devret", "yurut", "limit", "dur", "bekci", "onceki-test", "olcum"),
-        help="olcum: ölçülmüş maddelerin kademe başına token bileşeni özeti (MOT-VRM-2c)",
+        choices=("sonraki", "kaydet", "durum", "sur", "devret", "yurut", "limit", "dur", "bekci", "onceki-test", "olcum", "plan"),
+        help="plan: kuru dalga ön izleme (--paralel N); olcum: kademe başına token özeti (MOT-VRM-2c)",
     )
     k.add_argument("id", nargs="?", default="")
     k.add_argument("--azami", type=int, default=100, help="sur: en çok kaç madde")
@@ -438,6 +442,7 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("--gozetimsiz", action="store_true", help="sonraki: kişi kapılı maddeyi [?]'ye alıp atla (kişi yok)")
     k.add_argument("--oturum", default="", help="sonraki / yurut: bu sohbetin modeli (opus | sonnet | haiku)")
     k.add_argument("--grupla", type=int, default=1, help="sonraki: eş maddeleri tek pakette topla (en çok N; 1 = tek)")
+    k.add_argument("--paralel", type=int, default=3, help="plan: dalga genişliği N (varsayılan 3)")
     k.add_argument("--zorla", action="store_true", help="devret: önceki sürücü bitti kaydı olmasa da başlat")
     k = alt.add_parser("sorgula", help="yanlış kararı kod yazılmadan yakala (§27)")
     k.add_argument("eylem", choices=("tara", "yarim", "paket", "bulgu", "uygula", "durum"), nargs="?", default="durum")
@@ -564,6 +569,10 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
                 if a.metin and a.metin[0] == "kaldigimiz_yer"
                 else beyin.sor(ayar, " ".join(a.metin))
             )
+    elif a.komut == "dosyalar":
+        from . import dosya_tahmin
+
+        print(dosya_tahmin.calistir(ayar, a.uygula, a.olc))
     elif a.komut == "sorunlar":
         print(beyin.sorunlar(ayar, Harita.yukle(ayar), "--ozet" if a.ozet else ""))
     elif a.komut == "guvenlik":
@@ -862,6 +871,11 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
             return 0
         if a.eylem == "olcum":
             print(kos.olcum_ozeti(ayar))
+            return 0
+        if a.eylem == "plan":
+            from . import paralel_plan
+
+            print(paralel_plan.calistir(ayar, a.paralel))
             return 0
         if a.eylem == "sonraki":
             print(
@@ -1199,6 +1213,8 @@ def _fikir(a: argparse.Namespace, ayar: Ayar, fikir: Any) -> int:
         else:
             print(f"Eklenen {r['fikir']} → {', '.join(r['maddeler'])} ({r['alan']})")
             print(f"sıra: {r['siralanan']} madde düzenlendi")
+            for kod, ip in r.get("dosya_ipucu", {}).items():
+                print(f"  {kod}: {ip}")
     elif e == "reddet":
         print(f"reddedildi · karar {fikir.reddet(ayar, a.hedef, a.neden)}")
     elif e == "havuz":
@@ -1693,6 +1709,11 @@ def _calistir(a: argparse.Namespace, ayar: Ayar) -> int:
         m = h.madde(kimlik)
         neden = bekleme_nedeni(h, m)
         print(f"+ {m.kod} {m.baslik}" + (f" · {neden}" if neden else " · hazır"))
+        from . import dosya_tahmin
+
+        ip = dosya_tahmin.ipucu(ayar, h, m)  # MOT-KOS-68b: dosya listesi yoksa tahmin söylenir
+        if ip:
+            print(f"  {ip}")
     elif a.komut == "anadal":
         from . import anadal
 

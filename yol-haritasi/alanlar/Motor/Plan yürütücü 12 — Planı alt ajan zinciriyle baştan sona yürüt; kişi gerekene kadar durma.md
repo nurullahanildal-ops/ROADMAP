@@ -23,7 +23,7 @@ kod: MOT-KOS
   - kabul:: yh dosyalar tahmin [--uygula] _durum/dosya_tahmin.json yazar, notlara yazmaz; --olc yalnız önceden bitenlerle kapsama, yakalama, yanlış alarm verir; sonuç kanıta yazılır
   - boyut:: M
   - kanit:: test 1852/1852 · ruff temiz · mypy temiz · dosya: motor/yolharitasi/dosya_tahmin.py · dosya: tests/test_dosya_tahmin_68a.py · ölçüm — 283 biten madde, önceki geçmişle: kapsama medyan 0,0 (ortalama 0,3), tahminsiz 39; 3000 çift: çakışma yakalama 116/535, yanlış alarm 279/2465 (zayıf: kardeş sinyali ve ad eşleme yeterli değil, 68b gerçek dosya kaydı ile iyileşir); yh dosyalar tahmin --uygula _durum/dosya_tahmin.json yazdı, notlara yazmadı
-- [ ] **68b** Öğrenme ve yeni maddede dosya listesi: biten işin gerçek dosyaları kayda geçer [id:: mot-kos-68b] [dependsOn:: mot-kos-68a] ^mot-kos-68b
+- [x] **68b** Öğrenme ve yeni maddede dosya listesi: biten işin gerçek dosyaları kayda geçer [id:: mot-kos-68b] [dependsOn:: mot-kos-68a] ^mot-kos-68b
   - ust:: mot-kos-68
   - kaynak:: [[F-0052 Paralel koşu çakışmayan 3 maddeyi ayrı iş ağaçlarında aynı anda yürüt]]
   - sade:: Biten işin dokunduğu dosyalar kaydedilir, yeni yazılan işler dosya listesiyle gelir.
@@ -31,6 +31,7 @@ kod: MOT-KOS
   - oncelik:: P1
   - kabul:: biten maddenin commit dosyaları kayda geçer ve kardeş tahminini besler; ekle / fikir yerlestir / BÖL paketi dosya listesi ister, yoksa tahmin
   - boyut:: S
+  - kanit:: test 1868/1868 geçti; ruff temiz; mypy temiz; tests/test_dosya_kayit_68b.py: oto_commit gerçek dosyaları _durum/dosya_gercek.json'a kaydeder, kardeş tahmini okur; ekle, fikir yerlestir ve BÖL paketi dosya listesi ister, yoksa tahmin söyler
 - [x] **69** Kuru dalga ve erken kapı [id:: mot-kos-69] ^mot-kos-69
   - kaynak:: [[F-0052 Paralel koşu çakışmayan 3 maddeyi ayrı iş ağaçlarında aynı anda yürüt]]
   - efor:: sonnet-medium
@@ -41,13 +42,14 @@ kod: MOT-KOS
     - kabul:: yh kos plan --paralel N hiçbir şey başlatmaz; N'li çakışmasız dalga, elenen başına neden, sıcak dosya raporu, ortalama dalga genişliği; < 1,5 ise kişiye soru açılır ve 70-72 bekler
     - boyut:: S
     - kanit:: test 1864/1864 geçti; ruff temiz; mypy temiz; dosya: motor/yolharitasi/paralel_plan.py; dosya: tests/test_paralel_plan_69a.py; ölçüm: yh kos plan --paralel 3 ortalama dalga genişliği 1.43 (40 hazır iş, 28 dalga) < 1.5, soru açıldı
-- [?] **70** İş ağacı ve yuva [id:: mot-kos-70] ^mot-kos-70
+- [ ] **70** İş ağacı ve yuva [id:: mot-kos-70] ^mot-kos-70
   - kaynak:: [[F-0052 Paralel koşu çakışmayan 3 maddeyi ayrı iş ağaçlarında aynı anda yürüt]]
   - efor:: sonnet-medium
   - soru:: Hazır işlerde ortalama dalga genişliği 1.43 (< 1.5): işler aynı dosyalara dokunuyor ya da dosya bilgisi yok. İş ağacı, birleştirme ve doğrulama (70-72) yine de kurulsun mu?
   - secenek:: Paralel koşuyu şimdilik bırak
   - secenek:: Paralel koşuyu yine de kur
   - oneri:: Paralel koşuyu şimdilik bırak
+  - karar:: K-0218
   - [ ] **70a** İş ağacı yaşam döngüsü: aç, işaretle, kapat, bayat temizlik [id:: mot-kos-70a] [dependsOn:: mot-kos-69a] ^mot-kos-70a
     - kaynak:: [[F-0052 Paralel koşu çakışmayan 3 maddeyi ayrı iş ağaçlarında aynı anda yürüt]]
     - sade:: Her ajan projenin ayrı bir kopyasında çalışır; iş bitince kopya temizlenir.
