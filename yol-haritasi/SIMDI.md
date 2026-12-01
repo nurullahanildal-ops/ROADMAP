@@ -1,14 +1,14 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %98 (543 / 549 yaprak) · güncellendi 2026-12-01T05:23:54+03:00
+yol-haritasi · %98 (543 / 550 yaprak) · güncellendi 2026-12-01T10:29:51+03:00
 
-▶ **[[Herkese açık sürüm 5 — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-12|YAY-HER-12]]** Gerçek ikinci projede yarım hat baştan sona denenir · sırada
-  Yayın › Herkese açık sürüm (5. parça) › 12
+▶ **[[Herkese açık sürüm 5 — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-12a|YAY-HER-12a]]** Kopyada onay turu 'hepsi' cevabıyla bitirilir, hat 20/20 tamamlanır, ilk devir kartı alınır · sırada
+  Yayın › Herkese açık sürüm (5. parça) › 12 › 12a
 
 ## Sırada
 
-1. [[Herkese açık sürüm 5 — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-12|YAY-HER-12]] Gerçek ikinci projede yarım hat baştan sona denenir
+1. [[Herkese açık sürüm 5 — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-12a|YAY-HER-12a]] Kopyada onay turu 'hepsi' cevabıyla bitirilir, hat 20/20 tamamlanır, ilk devir kartı alınır
 2. [[Herkese açık sürüm — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-1m|YAY-HER-1m]] Tarayıcıyla paylaşım: harita bitince Claude, Claude in Chrome ile GitHub'da yetenek reposunu açar; About, topics, README docs/YAYIN-METNI.md'den; şimdilik bekler (kişi izni 2026-11-26, başlarken son kez söylenir)
 
 ## Engelli

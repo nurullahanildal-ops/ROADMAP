@@ -3,11 +3,11 @@
 Kod üretir; asıl kaynak alan notları. Kişinin notu bloğun dışına.
 
 <!-- yh:roadmap -->
-**%98 bitti** (543 / 549) · v0.1 %93 · bitiş ~1 gün
+**%98 bitti** (543 / 550) · v0.1 %90 · bitiş ~1 gün
 
-**Kilometre taşları:** v0.1 Özel yetenek reposu %93 · v1.0 Açık sürüm %75
+**Kilometre taşları:** v0.1 Özel yetenek reposu %90 · v1.0 Açık sürüm %75
 
-▶ **Şimdi:** [[Herkese açık sürüm 5 — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-12|YAY-HER-12 Gerçek ikinci projede yarım hat baştan sona denenir]] · Yayın › Herkese açık sürüm (5. parça) › 12
+▶ **Şimdi:** [[Herkese açık sürüm 5 — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-12a|YAY-HER-12a Kopyada onay turu 'hepsi' cevabıyla bitirilir, hat 20/20 tamamlanır, ilk devir kartı alınır]] · Yayın › Herkese açık sürüm (5. parça) › 12 › 12a
 **Sıradaki:** 2. [[Herkese açık sürüm — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-1m|YAY-HER-1m]]
 **Açık sorunlar (3):** [[S-0042 yh kos teşhis (dış) git-town bu makinede hâlâ kuru|S-0042]] · [[S-0043 yh kos teşhis (dış) git-town hâlâ kurulu değil (gi|S-0043]] · [[S-0044 yh kos teşhis (dış) Bu madde ancak git-town kurulu|S-0044]]
 **Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (552 bitti kaydı, 14 gün)
@@ -17,7 +17,7 @@ flowchart TD
   P["yol-haritasi"]
   P --> K0["Motor %99"]
   P --> K1["Eklenti %100"]
-  P --> K2["Yayın · son evre %91"]
+  P --> K2["Yayın · son evre %88"]
   M0(["v0.1 Özel yetenek reposu"])
   M1(["v1.0 Açık sürüm"])
   M0 --> M1
@@ -136,7 +136,9 @@ flowchart TD
 - ~~[[Herkese açık sürüm 3 — başka biri yh'yi kurup kendi projesinde yol bulabilsin|Herkese açık sürüm (3. parça)]]~~
 - ~~[[Herkese açık sürüm 4 — başka biri yh'yi kurup kendi projesinde yol bulabilsin|Herkese açık sürüm (4. parça)]]~~
 - **[[Herkese açık sürüm 5 — başka biri yh'yi kurup kendi projesinde yol bulabilsin|Herkese açık sürüm (5. parça)]]**
-  - ▶ **[[Herkese açık sürüm 5 — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-12|12 Gerçek ikinci projede yarım hat baştan sona denenir]]** · sıra 1
+  - ★ [[Herkese açık sürüm 5 — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-12|12 Gerçek ikinci projede yarım hat baştan sona denenir]] · sıra 1
+    - ▶ **[[Herkese açık sürüm 5 — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-12a|12a Kopyada onay turu 'hepsi' cevabıyla bitirilir, hat 20/20 tamamlanır, ilk devir kartı alınır]]** · sıra 1
+    - ★ [[Herkese açık sürüm 5 — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-12b|12b Deneme kaydı: sorulan soru sayısı, takılan adımlar, bulunan hatalar madde olarak bağlanır]] · sıra —
   - ★ [[Herkese açık sürüm 5 — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-13|13 Token tasarrufu ikinci projede gerçek sayımla ölçülür]] · sıra —
   - ~~[[Herkese açık sürüm 5 — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-14|14 Bekçi öteki projenin adını depo dışındaki listeden arasın]]~~ (iptal)
 

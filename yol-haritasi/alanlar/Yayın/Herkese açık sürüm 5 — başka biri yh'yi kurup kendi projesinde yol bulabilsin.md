@@ -22,6 +22,26 @@ kaynak: "[[00 Proje Tanıtımı]]"
   - secenek:: Konuları tek tek ben cevaplayacağım
   - oneri:: Hepsi önerildiği gibi (hepsi)
   - bulunan:: 5/5
+  - [ ] **12a** Kopyada onay turu 'hepsi' cevabıyla bitirilir, hat 20/20 tamamlanır, ilk devir kartı alınır [id:: yay-her-12a] ^yay-her-12a
+    - kabul:: Varez Modelleme Agent geçici kopyasında yh yarim --hepsi onay turu K-0191 (hepsi) ile sürer; 20/20 adım geçer ya da takıldığı adım yazılır; ilk devir kartı metni rapora alınır; asıl projede git status değişmez
+    - boyut:: M
+    - efor:: sonnet-medium
+    - dosyalar:: yol-haritasi/rapor/yarim-hat-gercek-deneme.md
+    - sade:: Gerçek projenin kopyasında son onay adımı cevaplanır, hat sonuna kadar koşar.
+    - soru:: YAY-HER-12a Gerçek projenin kopyasında son onay adımı cevaplanır, hat sonuna kadar koşar: bu alandaki işler senin onayınla yürür. Koşu bu işi şimdi yapsın mı; onaylıyor musun? (verilirse maddeye `onay:: kisi` yazılır); onaylıyor musun?
+    - sorun:: S-0051
+    - secenek:: Evet, yap: Varez Modelleme Agent geçici kopyasında yh yarim --hepsi onay turu K-…
+    - secenek:: Bekle: önce öbür işler bitsin, sonra sor
+    - secenek:: Hayır: Gerçek projenin kopyasında son onay adımı cevapla… yapılmasın
+    - oneri:: Evet, yap: Varez Modelleme Agent geçici kopyasında yh yarim --hepsi onay turu K-…
+    - karar:: K-0193
+    - onay:: kişi 2026-12-01: Evet, yap: Varez Modelleme Agent geçici kopyasında yh yarim --hepsi onay turu K-… (panelden, 2026-12-01) (K-0193)
+  - [ ] **12b** Deneme kaydı: sorulan soru sayısı, takılan adımlar, bulunan hatalar madde olarak bağlanır [id:: yay-her-12b] [dependsOn:: yay-her-12a] ^yay-her-12b
+    - kabul:: rapor dosyasında: kişiye sorulan soru sayısı (olaylar.jsonl sayımı), takılan adım listesi, ilk devir kartı, bulunan hataların madde kodları (MOT-BAS-66..70 ve yeni çıkanlar, her biri --bulundu YAY-HER-12); 'yh ders ekle' ile en az 1 ders; rapor uydurma sayı içermez
+    - boyut:: S
+    - efor:: sonnet-medium
+    - dosyalar:: yol-haritasi/rapor/yarim-hat-gercek-deneme.md
+    - sade:: Denemede kaç soru soruldu, nerede takıldı, hangi hatalar çıktı yazılır.
 - [ ] **13** Token tasarrufu ikinci projede gerçek sayımla ölçülür [id:: yay-her-13] [dependsOn:: yay-her-12] ^yay-her-13
   - kabul:: ikinci projede 3 soru türü (nerede kaldık, dosya yeri, karar) motorlu ve motorsuz; oturumun gerçek girdi token sayısıyla; sonuç K-0071'e yazılır
   - efor:: sonnet-medium

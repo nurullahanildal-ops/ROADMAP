@@ -4,7 +4,7 @@ Bugünden son kilometre taşına kalan alanlar. Olası ~1 gün (en iyi ~1 gün, 
 Güven: orta (552 bitti kaydı, 14 gün). Varsayım: boyut S / M / L = 1 / 2 / 4 oturum.
 
 **Kilometre taşları:**
-- v0.1 Özel yetenek reposu: 28 / 30 madde · kalan ~1 gün (sıra 1, sıralı)
+- v0.1 Özel yetenek reposu: 28 / 31 madde · kalan ~1 gün (sıra 1, sıralı)
 - v1.0 Açık sürüm: 3 / 4 madde · kalan ~1 gün (sıra 2, sıralı)
 
 ```mermaid
