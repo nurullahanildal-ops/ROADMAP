@@ -19,10 +19,11 @@ kod: MOT-KOS
     - efor:: sonnet-medium
     - oncelik:: P0
     - kanit:: test 1727/1727 OK; ruff temiz; mypy temiz; dosya: motor/yolharitasi/hazirla.py, tests/test_hazirla.py
-  - [ ] **62b** Dış sorun: tek satır hatırlatma, madde bekler, yeni teşhis ya da sorun açılmaz, test [id:: mot-kos-62b] ^mot-kos-62b
+  - [x] **62b** Dış sorun: tek satır hatırlatma, madde bekler, yeni teşhis ya da sorun açılmaz, test [id:: mot-kos-62b] ^mot-kos-62b
     - kaynak:: [[F-0042 Kos başında sorunları ve dersleri kendiliğinden planla]]
     - efor:: sonnet-medium
     - oncelik:: P0
+    - kanit:: test 1730/1730 OK; ruff temiz; mypy temiz; dosya: motor/yolharitasi/hazirla.py, motor/yolharitasi/islem.py, tests/test_hazirla.py
   - [ ] **62c** Ders önlem maddesi: yakalama satırının testte / kodda karşılığı yoksa P1, aynı ders bir kez, test [id:: mot-kos-62c] ^mot-kos-62c
     - kaynak:: [[F-0042 Kos başında sorunları ve dersleri kendiliğinden planla]]
     - efor:: sonnet-medium

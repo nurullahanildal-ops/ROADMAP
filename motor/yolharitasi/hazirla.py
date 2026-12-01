@@ -1,7 +1,9 @@
 """Kos hazırlığı (MOT-KOS-62, F-0042): açık sorunları kos teşhis sınıflarıyla sınıflar.
 62a: hata / bağımlılık / büyük sınıfı, çözümü olmayan sorun → P0 çözüm maddesi. Çözüm maddesi zaten varsa
 (sorunun `cozum` alanı, maddenin `sorun::` alanı ya da bekleyen istek) yenisi açılmaz; çalıştırma tekrarında aynı
-sorun için ikinci madde olmaz. Dış (62b), ders (62c) ve devret bağlaması (62d) ayrı maddelerdir."""
+sorun için ikinci madde olmaz. 62b: dış sorun (kurulum, hesap, kişinin işi; K-0203) madde açmaz, yeni teşhis ya da sorun
+yazmaz; yalnız tek satır "senden bekleyen" olarak anılır, madde sorun kapanana kadar bekler.
+Ders (62c) ve devret bağlaması (62d) ayrı maddelerdir."""
 
 from __future__ import annotations
 
@@ -70,6 +72,31 @@ def sorunlari_planla(ayar: Ayar, uygula: bool = True) -> list[Plan]:
         sonuc.append(Plan(s.id, sinif, kimlik, True))
         h = Harita.yukle(ayar)
     return sonuc
+
+
+def dis_bekleyenler(ayar: Ayar) -> list[Sorun]:
+    """Açık dış sorunlar (K-0203): kişiden bekleyenler. Yalnız okur; madde ve sorun açmaz. Aynı madde + aynı başlık bir kez."""
+    h = Harita.yukle(ayar)
+    gorulen: set[tuple[str, str]] = set()
+    sonuc: list[Sorun] = []
+    for _, s in sorted(h.sorunlar.items()):
+        if s.durum != "acik" or (sinif_of(s) != "dis" and s.tur != "dis"):
+            continue
+        anahtar = (s.madde, s.baslik.strip().casefold())
+        if anahtar in gorulen:
+            continue
+        gorulen.add(anahtar)
+        sonuc.append(s)
+    return sonuc
+
+
+def dis_satiri(ayar: Ayar) -> str:
+    """Tek satır hatırlatma; bekleyen dış sorun yoksa boş."""
+    d = dis_bekleyenler(ayar)
+    if not d:
+        return ""
+    ilk = "; ".join(f"{s.id} {s.baslik}" for s in d[:2]) + (f" (+{len(d) - 2})" if len(d) > 2 else "")
+    return f"senden bekleyen: {ilk} · madde bekler, yeni sorun açılmaz"
 
 
 def metin(planlar: list[Plan]) -> str:

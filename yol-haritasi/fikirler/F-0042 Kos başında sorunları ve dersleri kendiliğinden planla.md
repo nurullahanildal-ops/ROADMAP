@@ -8,7 +8,7 @@ boyut: M
 merdiven: 1
 dogrulandi: evet
 maddeler: mot-kos-62, mot-kos-62a, mot-kos-62b, mot-kos-62c, mot-kos-62d
-ilerleme: 1/5
+ilerleme: 2/5
 ---
 # F-0042 Kos başında sorunları ve dersleri kendiliğinden planla
 

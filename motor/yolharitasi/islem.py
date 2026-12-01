@@ -572,6 +572,11 @@ def sorun(
         m = h.madde(kimlik)
         if tur == "hata" and h.etkin(m) != "x":
             raise YhHata("tür `hata` biten maddedeki gerileme içindir; açık madde için `engel`")
+        if tur == "dis":
+            # K-0203: aynı madde için aynı açık dış sorun ikinci kez açılmaz; var olan döner.
+            for v in h.sorunlar.values():
+                if v.durum == "acik" and v.tur == "dis" and v.madde == m.id and v.baslik.strip() == baslik.strip():
+                    return {"sorun": v.id, "madde": m.kod, "yol": str(v.yol), "var": True}
         sid = _sorun_no(ayar, h)
         kisa = GECERSIZ_AD.sub("", baslik).strip()[:50].strip()
         yol = ayar.harita / "sorunlar" / f"{sid} {kisa}.md"

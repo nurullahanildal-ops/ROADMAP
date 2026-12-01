@@ -52,3 +52,29 @@ class HazirlaTesti(KasaTesti):
         plan = hazirla.sorunlari_planla(self.ayar, uygula=False)
         self.assertEqual(len(plan), 1)
         self.assertEqual(len(self.harita().maddeler), n)
+
+    def test_dis_tek_satir_hatirlatma_yeni_sorun_acmaz(self) -> None:
+        islem.sorun(self.ayar, "be-ses-2", "git-town kurulu değil", "dis", bekle="kurulum", sinif="dis")
+        islem.sorun(self.ayar, "be-ses-3", "hangisi", "karar", sinif="kapi")
+        n = len(self.harita().maddeler)
+        ns = len(self.harita().sorunlar)
+        satir = hazirla.dis_satiri(self.ayar)
+        self.assertEqual(len(satir.splitlines()), 1)
+        self.assertIn("senden bekleyen", satir)
+        self.assertIn("git-town", satir)
+        self.assertNotIn("hangisi", satir)
+        self.assertEqual(hazirla.sorunlari_planla(self.ayar), [])
+        self.assertEqual(len(self.harita().maddeler), n)
+        self.assertEqual(len(self.harita().sorunlar), ns)
+
+    def test_dis_yoksa_satir_bos(self) -> None:
+        self._sorun("be-ses-2", "kayıt bozuk", "engel", "hata")
+        self.assertEqual(hazirla.dis_satiri(self.ayar), "")
+
+    def test_ayni_dis_sorun_ikinci_kez_acilmaz(self) -> None:
+        a = islem.sorun(self.ayar, "be-ses-2", "git-town kurulu değil", "dis", sinif="dis")
+        ns = len(self.harita().sorunlar)
+        b = islem.sorun(self.ayar, "be-ses-2", "git-town kurulu değil", "dis", sinif="dis")
+        self.assertEqual(a["sorun"], b["sorun"])
+        self.assertEqual(len(self.harita().sorunlar), ns)
+        self.assertEqual(len(hazirla.dis_bekleyenler(self.ayar)), 1)

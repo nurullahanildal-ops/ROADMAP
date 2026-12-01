@@ -1,23 +1,23 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %92 (553 / 600 yaprak) · güncellendi 2026-12-01T17:44:20+03:00
+yol-haritasi · %92 (554 / 600 yaprak) · güncellendi 2026-12-01T17:55:29+03:00
 
-▶ **[[Plan yürütücü 11 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-62b|MOT-KOS-62b]]** Dış sorun: tek satır hatırlatma, madde bekler, yeni teşhis ya da sorun açılmaz, test · sırada
-  Motor › Plan yürütücü (11. parça) › 62 › 62b
+▶ **[[Plan yürütücü 11 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-62c|MOT-KOS-62c]]** Ders önlem maddesi: yakalama satırının testte / kodda karşılığı yoksa P1, aynı ders bir kez, test · sırada
+  Motor › Plan yürütücü (11. parça) › 62 › 62c
 
 ## Sırada
 
-1. [[Plan yürütücü 11 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-62b|MOT-KOS-62b]] Dış sorun: tek satır hatırlatma, madde bekler, yeni teşhis ya da sorun açılmaz, test
-2. [[Plan yürütücü 11 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-62c|MOT-KOS-62c]] Ders önlem maddesi: yakalama satırının testte / kodda karşılığı yoksa P1, aynı ders bir kez, test
-3. [[Plan yürütücü 11 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-62d|MOT-KOS-62d]] `yh kos devret` başına bağlama, ardından `sira duzenle`; kos.md ve `/yh-kos` güncel, test
-4. [[Plan yürütücü 11 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-63a|MOT-KOS-63a]] İşçi satırına isteğe bağlı bayrak ve kısa not; kos olay günlüğüne yazar, test
-5. [[Plan yürütücü 11 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-63b|MOT-KOS-63b]] Bayraklı kapanış koşu durumu, devir ve yapılanlar raporunda görünür, test
-6. [[Plan yürütücü 11 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-64a|MOT-KOS-64a]] Skill sağlığı ölçümü ve eşikte kişiye güncelleme sorusu, test
-7. [[Plan yürütücü 11 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-64b|MOT-KOS-64b]] Tekrarlayan iş türünde skill üretme önerisi, test
-8. [[Plan yürütücü 11 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-64c|MOT-KOS-64c]] İşçi paketine işe uygun skill adı ve hat seçeneği, test
-9. [[Başlangıç hattı 11 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-71a|MOT-BAS-71a]] Sinyal tablosu `arac_sinyal.py` (kanca, MCP, LSP, alt ajan, skill; kategori ≤2; kurulu olan atlanır) ve test
-10. [[Başlangıç hattı 11 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-71b|MOT-BAS-71b]] Envanter: proje kancaları, skill'ler, ajanlar; kullanıcı düzeyi salt okunur öneri ve test
+1. [[Plan yürütücü 11 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-62c|MOT-KOS-62c]] Ders önlem maddesi: yakalama satırının testte / kodda karşılığı yoksa P1, aynı ders bir kez, test
+2. [[Plan yürütücü 11 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-62d|MOT-KOS-62d]] `yh kos devret` başına bağlama, ardından `sira duzenle`; kos.md ve `/yh-kos` güncel, test
+3. [[Plan yürütücü 11 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-63a|MOT-KOS-63a]] İşçi satırına isteğe bağlı bayrak ve kısa not; kos olay günlüğüne yazar, test
+4. [[Plan yürütücü 11 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-63b|MOT-KOS-63b]] Bayraklı kapanış koşu durumu, devir ve yapılanlar raporunda görünür, test
+5. [[Plan yürütücü 11 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-64a|MOT-KOS-64a]] Skill sağlığı ölçümü ve eşikte kişiye güncelleme sorusu, test
+6. [[Plan yürütücü 11 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-64b|MOT-KOS-64b]] Tekrarlayan iş türünde skill üretme önerisi, test
+7. [[Plan yürütücü 11 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-64c|MOT-KOS-64c]] İşçi paketine işe uygun skill adı ve hat seçeneği, test
+8. [[Başlangıç hattı 11 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-71a|MOT-BAS-71a]] Sinyal tablosu `arac_sinyal.py` (kanca, MCP, LSP, alt ajan, skill; kategori ≤2; kurulu olan atlanır) ve test
+9. [[Başlangıç hattı 11 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-71b|MOT-BAS-71b]] Envanter: proje kancaları, skill'ler, ajanlar; kullanıcı düzeyi salt okunur öneri ve test
+10. [[Başlangıç hattı 11 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-71c|MOT-BAS-71c]] Projenin kendi oturum kayıtlarından araç başına kullanım sayımı (takvim sınırı yok, kayıt yoksa ölçülemedi) ve test
 
 ## Engelli
 
@@ -31,4 +31,4 @@ yol-haritasi · %92 (553 / 600 yaprak) · güncellendi 2026-12-01T17:44:20+03:00
 - [[S-0043 yh kos teşhis (dış) git-town hâlâ kurulu değil (gi]] (dis)
 - [[S-0044 yh kos teşhis (dış) Bu madde ancak git-town kurulu]] (dis)
 
-Biten / iptal yaprak: 560
+Biten / iptal yaprak: 561
