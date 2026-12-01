@@ -54,3 +54,15 @@ Amaç: Sorgulama beyni, devir kartı ve dosya yeri düzeni.
     - kaynak:: [[F-0036 Fikir merdiveni derlenmiş liste kaynaklarını kullansın]]
     - efor:: sonnet-medium
     - kanit:: test tests.test_fikir 14/14 geçti (yeni test_liste_kaynakli_aday_github_den_dogrulanir); ruff temiz; tam takım 1561 testte 1 önceden var olan hata: test_baslatici.test_hooks_json_iki_platform
+- [ ] **9** Sıkıştırma sonrası kurtarma izi [id:: mot-bey-9] ^mot-bey-9
+  - kaynak:: [[F-0049 Sıkıştırma sonrası kurtarma izi]]
+  - sade:: Sohbet kısaltılınca hangi bilginin özetten geri kurulduğu kayda geçer.
+  - efor:: sonnet-medium
+  - [ ] **9a** Sıkıştırmadan sonraki ilk açılışta kurtarma olayı, test [id:: mot-bey-9a] ^mot-bey-9a
+    - kaynak:: [[F-0049 Sıkıştırma sonrası kurtarma izi]]
+    - sade:: Sohbet kısaltıldıktan sonraki ilk açılışta bu olay ve süren iş kaydedilir.
+    - efor:: sonnet-medium
+  - [ ] **9b** Devir kartında yeniden kuruldu satırı, test [id:: mot-bey-9b] ^mot-bey-9b
+    - kaynak:: [[F-0049 Sıkıştırma sonrası kurtarma izi]]
+    - sade:: Oturum sonu kartı bilginin bir kısmının özetten geri kurulduğunu söyler.
+    - efor:: sonnet-medium

@@ -58,3 +58,19 @@ kod: MOT-SRG
   - [ ] **10d** Kanıt kuralı: çıktı dosyasının varlığı bitti sayılmaz, test [id:: mot-srg-10d] ^mot-srg-10d
     - kaynak:: [[F-0038 Bağlamsız gözden geçirme ve belge kod kayma raporu]]
     - efor:: sonnet-medium
+- [ ] **11** Varsayım kaydı [id:: mot-srg-11] ^mot-srg-11
+  - kaynak:: [[F-0047 Varsayım kaydı]]
+  - sade:: Kararların dayandığı varsayımlar bir listede tutulur ve nasıl sınanacağı yazılır.
+  - efor:: sonnet-medium
+  - [ ] **11a** Ekleme ve sonuç komutları, kanıtsız sonuç yok, test [id:: mot-srg-11a] ^mot-srg-11a
+    - kaynak:: [[F-0047 Varsayım kaydı]]
+    - sade:: Varsayım listeye eklenir, sınanınca kanıtla doğrulandı ya da çürüdü olur.
+    - efor:: sonnet-medium
+  - [ ] **11b** Sorgula bağlantısı: mercek bulgusu kayda, çürüyen varsayım kararı sorgular, test [id:: mot-srg-11b] ^mot-srg-11b
+    - kaynak:: [[F-0047 Varsayım kaydı]]
+    - efor:: opus-high
+    - sade:: Çürüyen varsayım, ona dayanan kararı kendiliğinden yeniden sorgulatır.
+  - [ ] **11c** Varsayımlar sorgu niyeti, kısa çıktı, test [id:: mot-srg-11c] ^mot-srg-11c
+    - kaynak:: [[F-0047 Varsayım kaydı]]
+    - sade:: Açık varsayımlar kısa bir listeyle, en eskisi önce gösterilir.
+    - efor:: sonnet-medium

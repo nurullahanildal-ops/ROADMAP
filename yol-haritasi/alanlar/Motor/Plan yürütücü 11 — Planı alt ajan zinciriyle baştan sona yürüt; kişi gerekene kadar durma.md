@@ -29,3 +29,30 @@ kod: MOT-KOS
     - kaynak:: [[F-0042 Kos başında sorunları ve dersleri kendiliğinden planla]]
     - efor:: sonnet-medium
     - oncelik:: P0
+- [ ] **63** İşçi çıkışına bulgu bayrağı [id:: mot-kos-63] ^mot-kos-63
+  - kaynak:: [[F-0044 İşçi çıkışına bulgu bayrağı]]
+  - sade:: İşi bitiren yardımcı, planı değiştiren bir şey gördüyse bunu işaretle bildirir.
+  - efor:: sonnet-medium
+  - [ ] **63a** İşçi satırına isteğe bağlı bayrak ve kısa not; kos olay günlüğüne yazar, test [id:: mot-kos-63a] ^mot-kos-63a
+    - kaynak:: [[F-0044 İşçi çıkışına bulgu bayrağı]]
+    - efor:: sonnet-medium
+    - sade:: Yardımcının tek satırlık cevabına önemli bulgu işareti eklenebilir, kayda geçer.
+  - [ ] **63b** Bayraklı kapanış koşu durumu, devir ve yapılanlar raporunda görünür, test [id:: mot-kos-63b] ^mot-kos-63b
+    - kaynak:: [[F-0044 İşçi çıkışına bulgu bayrağı]]
+    - sade:: İşaretli işler koşu ekranında, oturum sonu kartında ve raporda görünür.
+    - efor:: sonnet-medium
+- [ ] **64** Skill yaşam döngüsü [id:: mot-kos-64] ^mot-kos-64
+  - kaynak:: [[F-0051 Skill yaşam döngüsü işe göre üret, ölç, engelleyeni yakala]]
+  - efor:: sonnet-medium
+  - [ ] **64a** Skill sağlığı ölçümü ve eşikte kişiye güncelleme sorusu, test [id:: mot-kos-64a] ^mot-kos-64a
+    - kaynak:: [[F-0051 Skill yaşam döngüsü işe göre üret, ölç, engelleyeni yakala]]
+    - efor:: opus-high
+    - sade:: Bir beceri kullanılan işlerde başarısızlık artarsa kişiye güncelleme sorulur.
+  - [ ] **64b** Tekrarlayan iş türünde skill üretme önerisi, test [id:: mot-kos-64b] ^mot-kos-64b
+    - kaynak:: [[F-0051 Skill yaşam döngüsü işe göre üret, ölç, engelleyeni yakala]]
+    - efor:: sonnet-medium
+    - sade:: Aynı tür iş sık tekrarlanıp uygun beceri yoksa yeni beceri üretmek önerilir.
+  - [ ] **64c** İşçi paketine işe uygun skill adı ve hat seçeneği, test [id:: mot-kos-64c] ^mot-kos-64c
+    - kaynak:: [[F-0051 Skill yaşam döngüsü işe göre üret, ölç, engelleyeni yakala]]
+    - efor:: sonnet-medium
+    - sade:: İşi yapan yardımcıya işine uygun beceri adı verilir; başlangıç hattı da önerir.

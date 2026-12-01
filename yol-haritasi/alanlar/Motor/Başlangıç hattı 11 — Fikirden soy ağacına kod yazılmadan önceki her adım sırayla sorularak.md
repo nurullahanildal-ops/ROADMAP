@@ -55,3 +55,15 @@ efor: opus-high
 - [ ] **74** Sorgu düzeltmesi: Aynı denetim bulgusu (MOT-BAS-2i kanıtı yapay) en az üç kez düzeltme maddesine ç [id:: mot-bas-74] ^mot-bas-74
   - efor:: sonnet-medium
   - bulundu:: mot-bas-2i
+- [ ] **75** Amaç aşamasında kısıtlar, var olan malzeme ve açık uçlu son soru [id:: mot-bas-75] ^mot-bas-75
+  - kaynak:: [[F-0046 Başlangıç hattında kısıtlar, var olan malzeme ve açık uçlu son soru]]
+  - sade:: Yeni projeye başlarken süre, donanım, bütçe gibi sınırlar ve elde olan malzeme de sorulur.
+  - efor:: sonnet-medium
+  - [ ] **75a** Kısıtlar ve var olan malzeme soruları, dört soru sınırı korunur [id:: mot-bas-75a] ^mot-bas-75a
+    - kaynak:: [[F-0046 Başlangıç hattında kısıtlar, var olan malzeme ve açık uçlu son soru]]
+    - efor:: sonnet-medium
+    - sade:: Başlangıçta süre, donanım, bütçe sınırları ve elde olan malzeme de sorulur.
+  - [ ] **75b** Tur sonu tek açık uçlu soru ve ölçülebilir kabul önerisi, test [id:: mot-bas-75b] ^mot-bas-75b
+    - kaynak:: [[F-0046 Başlangıç hattında kısıtlar, var olan malzeme ve açık uçlu son soru]]
+    - efor:: sonnet-medium
+    - sade:: Tur sonunda atlanan var mı diye sorulur; ölçüt yoksa ölçülebilir öneri gelir.

@@ -64,3 +64,14 @@ kaynak: "[[00 Proje Tanıtımı]]"
   - oneri:: Evet, yap: Sorgu düzeltmesi: Amacın yarısının dayandığı en riskli vars…
   - karar:: K-0206
   - onay:: kişi 2026-12-01: Evet, yap: Sorgu düzeltmesi: Amacın yarısının dayandığı en riskli vars… (panelden, 2026-12-01) (K-0206)
+- [ ] **16** yh skill'lerini gerçek Claude ile sına [id:: yay-her-16] ^yay-her-16
+  - kaynak:: [[F-0050 yh skill'lerini gerçek Claude ile sına]]
+  - efor:: sonnet-medium
+  - [ ] **16a** Tetik eval kümesi ve skill-creator ölçümü, rapor [id:: yay-her-16a] ^yay-her-16a
+    - kaynak:: [[F-0050 yh skill'lerini gerçek Claude ile sına]]
+    - efor:: opus-high
+    - sade:: Hangi isteklerde yh'nin devreye girmesi gerektiği gerçek Claude ile ölçülür.
+  - [ ] **16b** Uçtan uca durum sınaması betiği, elle çalışır [id:: yay-her-16b] ^yay-her-16b
+    - kaynak:: [[F-0050 yh skill'lerini gerçek Claude ile sına]]
+    - efor:: sonnet-medium
+    - sade:: Geçici projede üç istek verilir, yh kayıtlarının doğru değiştiği denetlenir.
