@@ -1,7 +1,7 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %89 (566 / 633 yaprak) · güncellendi 2026-12-01T19:26:27+03:00
+yol-haritasi · %89 (566 / 633 yaprak) · güncellendi 2026-12-01T19:59:14+03:00
 
 ▶ **[[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-82|MOT-BAS-82]]** Önlem: Harita koşuda eski kalıyor · sırada
   Motor › Başlangıç hattı (12. parça) › 82
