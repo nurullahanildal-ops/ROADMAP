@@ -1199,6 +1199,7 @@ def _fikir(a: argparse.Namespace, ayar: Ayar, fikir: Any) -> int:
             print(f"{r['fikir']}: kişiye öneri · adaylar: " + ", ".join(f"{k} ({p})" for p, k in r["adaylar"]))
         else:
             print(f"Eklenen {r['fikir']} → {', '.join(r['maddeler'])} ({r['alan']})")
+            print(f"sıra: {r['siralanan']} madde düzenlendi")
     elif e == "reddet":
         print(f"reddedildi · karar {fikir.reddet(ayar, a.hedef, a.neden)}")
     elif e == "havuz":

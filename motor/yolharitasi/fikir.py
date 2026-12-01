@@ -365,7 +365,16 @@ def yerlestir(ayar: Ayar, fid: str, alan: str = "", yapisal: bool = False) -> di
     kodlar = [h.madde(e).kod for e in eklenen]
     _durum_yaz(k, "yerlesti", maddeler=", ".join(eklenen))
     olay.yaz(ayar.durum_dizini, "fikir_yerlesti", fikir=k.id, alan=secilen, maddeler=kodlar)
-    return {"fikir": k.id, "karar": "OTONOM" if not alan else "KISI", "alan": secilen, "maddeler": kodlar}
+    from . import onemsira
+
+    duzen = onemsira.duzenle(ayar, True)
+    return {
+        "fikir": k.id,
+        "karar": "OTONOM" if not alan else "KISI",
+        "alan": secilen,
+        "maddeler": kodlar,
+        "siralanan": len(duzen["yazilan"]),
+    }
 
 
 def reddet(ayar: Ayar, fid: str, neden: str) -> str:

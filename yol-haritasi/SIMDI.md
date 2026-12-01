@@ -1,23 +1,23 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %91 (550 / 600 yaprak) · güncellendi 2026-12-01T17:18:05+03:00
+yol-haritasi · %91 (551 / 600 yaprak) · güncellendi 2026-12-01T17:26:41+03:00
 
-▶ **[[Plan yürütücü 10 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-61c|MOT-KOS-61c]]** `yh fikir yerlestir` sonunda `sira duzenle`; çıktıda düzenlenen madde sayısı, test · sırada
-  Motor › Plan yürütücü (10. parça) › 61 › 61c
+▶ **[[Plan yürütücü 11 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-61d|MOT-KOS-61d]]** `sira_duzenle` olay kaydı; TASARIM §5 ve fikir.md güncel · sırada
+  Motor › Plan yürütücü (11. parça) › 61 › 61d
 
 ## Sırada
 
-1. [[Plan yürütücü 10 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-61c|MOT-KOS-61c]] `yh fikir yerlestir` sonunda `sira duzenle`; çıktıda düzenlenen madde sayısı, test
-2. [[Plan yürütücü 11 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-61d|MOT-KOS-61d]] `sira_duzenle` olay kaydı; TASARIM §5 ve fikir.md güncel
-3. [[Plan yürütücü 11 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-62a|MOT-KOS-62a]] Sorun sınıflama ve çözüm maddesi (hata / bağımlılık / büyük → P0; var olan çözüm maddesi yinelenmez), test
-4. [[Plan yürütücü 11 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-62b|MOT-KOS-62b]] Dış sorun: tek satır hatırlatma, madde bekler, yeni teşhis ya da sorun açılmaz, test
-5. [[Plan yürütücü 11 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-62c|MOT-KOS-62c]] Ders önlem maddesi: yakalama satırının testte / kodda karşılığı yoksa P1, aynı ders bir kez, test
-6. [[Plan yürütücü 11 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-62d|MOT-KOS-62d]] `yh kos devret` başına bağlama, ardından `sira duzenle`; kos.md ve `/yh-kos` güncel, test
-7. [[Başlangıç hattı 11 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-71a|MOT-BAS-71a]] Sinyal tablosu `arac_sinyal.py` (kanca, MCP, LSP, alt ajan, skill; kategori ≤2; kurulu olan atlanır) ve test
-8. [[Başlangıç hattı 11 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-71b|MOT-BAS-71b]] Envanter: proje kancaları, skill'ler, ajanlar; kullanıcı düzeyi salt okunur öneri ve test
-9. [[Başlangıç hattı 11 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-71c|MOT-BAS-71c]] Projenin kendi oturum kayıtlarından araç başına kullanım sayımı (takvim sınırı yok, kayıt yoksa ölçülemedi) ve test
-10. [[Başlangıç hattı 11 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-71d|MOT-BAS-71d]] Karar kuralı: gerekli → koru; gerekli değil ve kullanılmıyor → kapat; belirsiz → koru (K-0194) ve test
+1. [[Plan yürütücü 11 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-61d|MOT-KOS-61d]] `sira_duzenle` olay kaydı; TASARIM §5 ve fikir.md güncel
+2. [[Plan yürütücü 11 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-62a|MOT-KOS-62a]] Sorun sınıflama ve çözüm maddesi (hata / bağımlılık / büyük → P0; var olan çözüm maddesi yinelenmez), test
+3. [[Plan yürütücü 11 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-62b|MOT-KOS-62b]] Dış sorun: tek satır hatırlatma, madde bekler, yeni teşhis ya da sorun açılmaz, test
+4. [[Plan yürütücü 11 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-62c|MOT-KOS-62c]] Ders önlem maddesi: yakalama satırının testte / kodda karşılığı yoksa P1, aynı ders bir kez, test
+5. [[Plan yürütücü 11 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-62d|MOT-KOS-62d]] `yh kos devret` başına bağlama, ardından `sira duzenle`; kos.md ve `/yh-kos` güncel, test
+6. [[Başlangıç hattı 11 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-71a|MOT-BAS-71a]] Sinyal tablosu `arac_sinyal.py` (kanca, MCP, LSP, alt ajan, skill; kategori ≤2; kurulu olan atlanır) ve test
+7. [[Başlangıç hattı 11 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-71b|MOT-BAS-71b]] Envanter: proje kancaları, skill'ler, ajanlar; kullanıcı düzeyi salt okunur öneri ve test
+8. [[Başlangıç hattı 11 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-71c|MOT-BAS-71c]] Projenin kendi oturum kayıtlarından araç başına kullanım sayımı (takvim sınırı yok, kayıt yoksa ölçülemedi) ve test
+9. [[Başlangıç hattı 11 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-71d|MOT-BAS-71d]] Karar kuralı: gerekli → koru; gerekli değil ve kullanılmıyor → kapat; belirsiz → koru (K-0194) ve test
+10. [[Başlangıç hattı 11 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-71e|MOT-BAS-71e]] Çıktı biçimi (profil + kategori), tek onay turu, yarım ve yeni hatta bağlama, hat.md ve TASARIM güncel, uçtan uca test
 
 ## Engelli
 
@@ -31,4 +31,4 @@ yol-haritasi · %91 (550 / 600 yaprak) · güncellendi 2026-12-01T17:18:05+03:00
 - [[S-0043 yh kos teşhis (dış) git-town hâlâ kurulu değil (gi]] (dis)
 - [[S-0044 yh kos teşhis (dış) Bu madde ancak git-town kurulu]] (dis)
 
-Biten / iptal yaprak: 557
+Biten / iptal yaprak: 558

@@ -85,7 +85,8 @@ kod: MOT-KOS
     - efor:: sonnet-medium
     - oncelik:: P0
     - kanit:: test 1720/1720 OK; ruff ve mypy temiz; dosya: motor/yolharitasi/onemsira.py
-  - [ ] **61c** `yh fikir yerlestir` sonunda `sira duzenle`; çıktıda düzenlenen madde sayısı, test [id:: mot-kos-61c] ^mot-kos-61c
+  - [x] **61c** `yh fikir yerlestir` sonunda `sira duzenle`; çıktıda düzenlenen madde sayısı, test [id:: mot-kos-61c] ^mot-kos-61c
     - kaynak:: [[F-0041 Fikir yerleşince ve sorun planlanınca otomatik önem sıralaması]]
     - efor:: sonnet-medium
     - oncelik:: P0
+    - kanit:: test 1720/1720 (tam takım, tek hata düzeltildi, test_fikir+test_sadesatir 24/24 OK); ruff temiz; mypy temiz; dosya: motor/yolharitasi/fikir.py, motor/yolharitasi/cli.py, tests/test_fikir.py; ölçüm: yerlestir çıktısı 'sıra: N madde düzenlendi'

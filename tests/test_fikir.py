@@ -64,10 +64,13 @@ class FikirTesti(KasaTesti):
         r = fikir.yerlestir(self.ayar, "F-0001")
         self.assertEqual(r["karar"], "OTONOM")
         self.assertEqual(r["maddeler"], ["UI-AJN-3", "UI-AJN-3a", "UI-AJN-3b"])
+        self.assertIsInstance(r["siralanan"], int)
+        self.assertGreater(r["siralanan"], 0)
+        self.assertIsNotNone(self.harita().madde("ui-ajn-3a").deger("oncelik"))
         m = self.harita().madde("ui-ajn-3a")
         self.assertEqual(m.deger("kaynak"), f"[[{k.yol.stem}]]")
         self.assertEqual(fikir.kart_bul(self.ayar, "F-0001").durum, "yerlesti")
-        self.assertEqual(olay.oku(self.ayar.durum_dizini)[-1]["olay"], "fikir_yerlesti")
+        self.assertIn("fikir_yerlesti", [x["olay"] for x in olay.oku(self.ayar.durum_dizini)])
 
     def test_uydurma_depo_yakalanir(self) -> None:
         self.izinli()
