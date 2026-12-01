@@ -1499,7 +1499,7 @@ def _ice_kapsam_ayarla(a: argparse.Namespace, ayar: Ayar) -> int:
         )
         return 0 if not eksik else 1
     else:
-        islem.alanlari_denetle({a.alan: a.deger})
+        islem.alanlari_denetle(ayar, {a.alan: a.deger})
         yeniden.ayarla(ayar, a.id, a.alan, a.deger, a.neden)
         print(f"{a.id} {a.alan}:: {a.deger}")
     return 0
