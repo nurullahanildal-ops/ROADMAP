@@ -167,3 +167,9 @@
 {"zaman": "2026-12-01T20:54:46+03:00", "olay": "basla", "id": "mot-kos-67a", "zorla": null, "oturum": "19c2f306-2e58-4955-85d7-b294f196e031", "cakisma_onayli": null}
 {"zaman": "2026-12-01T21:09:55+03:00", "olay": "bitti_reddi", "id": "mot-kos-67a", "neden": "testler geçmemiş: 1845/1846"}
 {"zaman": "2026-12-01T21:09:59+03:00", "olay": "bitti", "id": "mot-kos-67a", "kanit": "test 5/5 (tests/test_kilit_67a.py) · ruff temiz · mypy temiz · dosya: motor/yolharitasi/islem.py", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-12-01T21:09:59+03:00", "olay": "kos_commit", "id": "mot-kos-67a", "sha": "f617135", "dosya": 20, "onek": "yh elle"}
+{"zaman": "2026-12-01T21:10:16+03:00", "olay": "kos_kaydet", "id": "mot-kos-67a", "sonuc": "tamam", "ozet": "durum: bitti · bitti iki aşamalı: doğrulama kilitsiz koşar, madde arada değişirse ret; bayat kilit yalnız ölü pid'de silinir; bekleme 60 sn; test 5/5", "arac": 35, "token": 1098846, "girdi": 66, "cache_okuma": 1053597, "cache_yazma": 45183, "cikti": 11901, "model": "claude-sonnet-5-5", "kademe": "sonnet-medium", "deneme": 1, "isabet": {"onerilen": 2, "okunan": 4, "ortak": 2, "eksik": 2, "okunmayan": 0, "eksik_ornek": ["tests/test_cizim.py", "tests/test_kilit_67a.py"]}, "sure": 929}
+{"zaman": "2026-12-01T21:18:55+03:00", "olay": "karar", "karar": "K-0215", "id": "mot-kos-72b", "kaynak": "kisi", "kapsam": "madde"}
+{"zaman": "2026-12-01T21:18:55+03:00", "olay": "onden_cevap", "id": "mot-kos-72b", "karar": "K-0215"}
+{"zaman": "2026-12-01T21:20:15+03:00", "olay": "ekle", "id": "mot-hrt-44", "ust": null, "bulundu": "MOT-KOS-67a"}
+{"zaman": "2026-12-01T21:20:30+03:00", "olay": "ders", "ders": "Windows'ta pid canlılığı os.kill ile sorulmaz"}

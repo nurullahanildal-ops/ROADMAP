@@ -212,77 +212,75 @@ def bitti(ayar: Ayar, kimlik: str, kanit: str) -> dict[str, Any]:
 
 
 def _bitti_kontrol(ayar: Ayar, kimlik: str, kanit: str) -> tuple[Madde, list[str], list[str], str]:
-    if True:
-        h = _yukle(ayar)
-        m = h.madde(kimlik)
-        if not m.yaprak:
-            acik = [c.kod for c in m.cocuklar if h.etkin(c) not in BITMIS]
-            raise YhHata(f"{m.kod} üst madde; çocukları bitince kendiliğinden biter (açık: {', '.join(acik)})")
-        if m.kutu not in " /":
-            raise YhHata(f"{m.kod} durumu [{m.kutu}]; bitti yalnız [ ] ya da [/] için")
-        for d in m.bagimli:
-            if not h.bitmis(d):
-                raise YhHata(f"{m.kod} bağımlılığı bitmemiş: {d}")
-        if m.kutu == " ":
-            kapali = korunan_kapisi(h, m) or plan_kapisi(h, m)
-            if kapali:
-                raise YhHata(f"{m.kod} kapatılamaz: {kapali}")
-        elif kapali := son_kapisi(h, m):  # MOT-KOS-60d: zorla başlamış son evre maddesi de proje bitmeden kapanmaz
+    h = _yukle(ayar)
+    m = h.madde(kimlik)
+    if not m.yaprak:
+        acik = [c.kod for c in m.cocuklar if h.etkin(c) not in BITMIS]
+        raise YhHata(f"{m.kod} üst madde; çocukları bitince kendiliğinden biter (açık: {', '.join(acik)})")
+    if m.kutu not in " /":
+        raise YhHata(f"{m.kod} durumu [{m.kutu}]; bitti yalnız [ ] ya da [/] için")
+    for d in m.bagimli:
+        if not h.bitmis(d):
+            raise YhHata(f"{m.kod} bağımlılığı bitmemiş: {d}")
+    if m.kutu == " ":
+        kapali = korunan_kapisi(h, m) or plan_kapisi(h, m)
+        if kapali:
             raise YhHata(f"{m.kod} kapatılamaz: {kapali}")
-        if m.deger("kapi") == "kod" and not onayli(m):
-            raise YhHata(
-                f"{m.kod} kapatılamaz: kod kapısını açan madde kişi onayı ister (onay:: yok); "
-                f'kişi onaylayınca yh ayarla {m.kod} onay "kişi <tarih>" --neden "…"'
-            )
-        try:
-            from .fikir import kart_bul
+    elif kapali := son_kapisi(h, m):  # MOT-KOS-60d: zorla başlamış son evre maddesi de proje bitmeden kapanmaz
+        raise YhHata(f"{m.kod} kapatılamaz: {kapali}")
+    if m.deger("kapi") == "kod" and not onayli(m):
+        raise YhHata(
+            f"{m.kod} kapatılamaz: kod kapısını açan madde kişi onayı ister (onay:: yok); "
+            f'kişi onaylayınca yh ayarla {m.kod} onay "kişi <tarih>" --neden "…"'
+        )
+    try:
+        from .fikir import kart_bul
 
-            turler = kanit_mod.denetle(kanit, ayar.kok, lambda fid: kart_bul(ayar, fid).durum)
-        except YhHata as e:
-            _olay(ayar, "bitti_reddi", id=m.id, neden=str(e))
-            raise
-        sizinti = kanit_sizintisi(kanit, ayar.kok, ayar.kasa)
-        if sizinti:  # MOT-BAS-97: özel ad kanıtla olay günlüğüne ve nota sızıp bekçiyi kırmasın
-            neden = f"kanıtta özel ad / kişisel yol var ({', '.join(sizinti)}); genel ad yaz (~/.claude-ikinci gibi)"
-            _olay(ayar, "bitti_reddi", id=m.id, neden=neden)
-            raise YhHata(f"{m.kod} kapatılamaz: {neden}")
-        kisi_red = kisi_kapisi(m, turler)
-        if kisi_red:
-            _olay(ayar, "bitti_reddi", id=m.id, neden=kisi_red)
-            raise YhHata(f"{m.kod} kapatılamaz: {kisi_red}")
-        komutlar = list(m.alanlar.get("dogrulama", []))
-        kat = h.not_kategori_kodu(m.alan)
-        if kat in ayar.bitti_komut:
-            komutlar.append(ayar.bitti_komut[kat])
-        return m, komutlar, turler, _madde_izi(m)
+        turler = kanit_mod.denetle(kanit, ayar.kok, lambda fid: kart_bul(ayar, fid).durum)
+    except YhHata as e:
+        _olay(ayar, "bitti_reddi", id=m.id, neden=str(e))
+        raise
+    sizinti = kanit_sizintisi(kanit, ayar.kok, ayar.kasa)
+    if sizinti:  # MOT-BAS-97: özel ad kanıtla olay günlüğüne ve nota sızıp bekçiyi kırmasın
+        neden = f"kanıtta özel ad / kişisel yol var ({', '.join(sizinti)}); genel ad yaz (~/.claude-ikinci gibi)"
+        _olay(ayar, "bitti_reddi", id=m.id, neden=neden)
+        raise YhHata(f"{m.kod} kapatılamaz: {neden}")
+    kisi_red = kisi_kapisi(m, turler)
+    if kisi_red:
+        _olay(ayar, "bitti_reddi", id=m.id, neden=kisi_red)
+        raise YhHata(f"{m.kod} kapatılamaz: {kisi_red}")
+    komutlar = list(m.alanlar.get("dogrulama", []))
+    kat = h.not_kategori_kodu(m.alan)
+    if kat in ayar.bitti_komut:
+        komutlar.append(ayar.bitti_komut[kat])
+    return m, komutlar, turler, _madde_izi(m)
 
 
 def _bitti_kapat(
     ayar: Ayar, m: Madde, kanit: str, turler: list[str], komutlar: list[str], sonuclar: list[dict[str, Any]]
 ) -> dict[str, Any]:
-    if True:
-        kutu_degistir(m.alan.satirlar, m, "x")
-        not_yaz(m.alan.yol, m.alan.satirlar)
-        _alan(ayar, m.id, "kanit", kanit.strip())
-        _olay(
-            ayar, "bitti", id=m.id, kanit=kanit.strip(), tur=turler, dogrulama=len(komutlar),
-            komutlar=komutlar or None, sonuclar=sonuclar or None,
-        )
-        kapanan = _ustleri_kapat(ayar, m.id)
-        sorun_sonuc = _cozum_bitti(ayar, m.id)
-        from . import istek
+    kutu_degistir(m.alan.satirlar, m, "x")
+    not_yaz(m.alan.yol, m.alan.satirlar)
+    _alan(ayar, m.id, "kanit", kanit.strip())
+    _olay(
+        ayar, "bitti", id=m.id, kanit=kanit.strip(), tur=turler, dogrulama=len(komutlar),
+        komutlar=komutlar or None, sonuclar=sonuclar or None,
+    )
+    kapanan = _ustleri_kapat(ayar, m.id)
+    sorun_sonuc = _cozum_bitti(ayar, m.id)
+    from . import istek
 
-        cozulen = istek.madde_bitti(ayar, m.id, kanit)  # MOT-KOS-37c: maddeden doğan istek çözüldü olur
-        if cozulen:
-            sorun_sonuc["istek"] = cozulen
-        from .kos import canli_madde_kapandi
+    cozulen = istek.madde_bitti(ayar, m.id, kanit)  # MOT-KOS-37c: maddeden doğan istek çözüldü olur
+    if cozulen:
+        sorun_sonuc["istek"] = cozulen
+    from .kos import canli_madde_kapandi
 
-        canli_madde_kapandi(ayar, m.id)
-        from . import ara
+    canli_madde_kapandi(ayar, m.id)
+    from . import ara
 
-        ara.sil(ayar, m.id)  # MOT-KOS-52a: biten maddenin ara kaydı gereksiz
-        commit = _elle_commit(ayar, m.id)
-        return {"id": m.kod, "tur": turler, "dogrulama": len(komutlar), "ust": kapanan, "commit": commit, **sorun_sonuc}
+    ara.sil(ayar, m.id)  # MOT-KOS-52a: biten maddenin ara kaydı gereksiz
+    commit = _elle_commit(ayar, m.id)
+    return {"id": m.kod, "tur": turler, "dogrulama": len(komutlar), "ust": kapanan, "commit": commit, **sorun_sonuc}
 
 
 def _elle_commit(ayar: Ayar, kimlik: str) -> dict[str, Any] | None:

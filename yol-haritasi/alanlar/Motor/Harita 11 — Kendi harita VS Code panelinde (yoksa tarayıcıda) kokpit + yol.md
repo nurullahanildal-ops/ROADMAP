@@ -12,3 +12,10 @@ kod: MOT-HRT
   - dosyalar:: motor/yolharitasi/gonder.py, motor/yolharitasi/kos.py, tests/test_gonder.py, tests/test_kos_sonu_ozeti.py
   - sade:: Commit düğmesi ve koşu sonu aynı şeyi gösterir; eski satırlar yeni değişikliği engellemez.
   - kanit:: test 1700/1700 OK; ruff + mypy temiz; tests/test_gonder.py eklenen satır testi, tests/test_kos_sonu_ozeti.py tek sahip + gizli satır testi; gerçek depoda docs/TASARIM.md ve olaylar.jsonl artık engellenmiyor, Harita.html ev yolu nedeniyle ayrı satırda
+- [ ] **44** Ekran testi: 1280x800'de metro ilk ekrana sığmıyor (kartlar 340 px) [id:: mot-hrt-44] ^mot-hrt-44
+  - kabul:: tests.test_harita_ekran 1280x800 ve 1600x1000'de geçer; metro ilk ekranda, taşan kart 0
+  - boyut:: S
+  - efor:: sonnet-medium
+  - dosyalar:: motor/yolharitasi/harita_sayfa.py, tests/test_harita_ekran.py
+  - sade:: Küçük ekranda harita sayfasının alt şeridi ilk görünüşte görünmüyor; test bu yüzden kırık.
+  - bulundu:: mot-kos-67a
