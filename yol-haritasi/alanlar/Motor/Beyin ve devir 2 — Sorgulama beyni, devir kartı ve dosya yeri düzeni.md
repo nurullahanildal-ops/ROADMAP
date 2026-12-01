@@ -62,7 +62,9 @@ Amaç: Sorgulama beyni, devir kartı ve dosya yeri düzeni.
     - kaynak:: [[F-0049 Sıkıştırma sonrası kurtarma izi]]
     - sade:: Sohbet kısaltıldıktan sonraki ilk açılışta bu olay ve süren iş kaydedilir.
     - efor:: sonnet-medium
+    - oncelik:: P3
   - [ ] **9b** Devir kartında yeniden kuruldu satırı, test [id:: mot-bey-9b] ^mot-bey-9b
     - kaynak:: [[F-0049 Sıkıştırma sonrası kurtarma izi]]
     - sade:: Oturum sonu kartı bilginin bir kısmının özetten geri kurulduğunu söyler.
     - efor:: sonnet-medium
+    - oncelik:: P3

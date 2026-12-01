@@ -52,11 +52,14 @@ Amaç: Bir iş bitince bütün notlar ve durum dosyaları senkron; madde, sorun,
     - kaynak:: [[F-0043 Kilometre kapısı bitti tanımı sınanmadan kilometre bitmez]]
     - efor:: opus-high
     - sade:: Ara hedefin sınama komutu varsa son iş bitince çalışır; sonuç geçti, şartlı ya da kaldı.
+    - oncelik:: P3
   - [ ] **2b** Komutsuz kilometre eskisi gibi kapanır, devirde sınanmadı uyarısı, test [id:: mot-ag-2b] ^mot-ag-2b
     - kaynak:: [[F-0043 Kilometre kapısı bitti tanımı sınanmadan kilometre bitmez]]
     - efor:: sonnet-medium
     - sade:: Sınama komutu olmayan ara hedef bugünkü gibi kapanır, kartta yalnız uyarı çıkar.
+    - oncelik:: P3
   - [ ] **2c** Koşullu sonuç kişiye tek soru; bayraklı kapanışta bütünsel sınama önerisi, test [id:: mot-ag-2c] ^mot-ag-2c
     - kaynak:: [[F-0043 Kilometre kapısı bitti tanımı sınanmadan kilometre bitmez]]
     - efor:: sonnet-medium
     - sade:: Şartlı geçişte kişiye tek soru gider; önemli bulgu varsa hedef baştan denenir.
+    - oncelik:: P3

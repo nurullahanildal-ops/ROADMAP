@@ -49,15 +49,19 @@ kod: MOT-SRG
   - [ ] **10a** `yh sorgula --taze`: yalnız kart + atıf dosyaları içeren istem paketi ve rubrik dosyaları, test [id:: mot-srg-10a] ^mot-srg-10a
     - kaynak:: [[F-0038 Bağlamsız gözden geçirme ve belge kod kayma raporu]]
     - efor:: sonnet-medium
+    - oncelik:: P3
   - [ ] **10b** Alt ajan sonucu dosyaya, sohbete özet + yol; bulgu tekilleştirme ve sorgula biçimine birleştirme, test [id:: mot-srg-10b] ^mot-srg-10b
     - kaynak:: [[F-0038 Bağlamsız gözden geçirme ve belge kod kayma raporu]]
     - efor:: sonnet-medium
+    - oncelik:: P3
   - [ ] **10c** `yh sorgula kayma`: MOT-VRM-5 taramasının dönemsel sunumu, fark başına "belge mi kod mu" sorusu [id:: mot-srg-10c] ^mot-srg-10c
     - kaynak:: [[F-0038 Bağlamsız gözden geçirme ve belge kod kayma raporu]]
     - efor:: sonnet-medium
+    - oncelik:: P3
   - [ ] **10d** Kanıt kuralı: çıktı dosyasının varlığı bitti sayılmaz, test [id:: mot-srg-10d] ^mot-srg-10d
     - kaynak:: [[F-0038 Bağlamsız gözden geçirme ve belge kod kayma raporu]]
     - efor:: sonnet-medium
+    - oncelik:: P3
 - [ ] **11** Varsayım kaydı [id:: mot-srg-11] ^mot-srg-11
   - kaynak:: [[F-0047 Varsayım kaydı]]
   - sade:: Kararların dayandığı varsayımlar bir listede tutulur ve nasıl sınanacağı yazılır.
@@ -66,11 +70,14 @@ kod: MOT-SRG
     - kaynak:: [[F-0047 Varsayım kaydı]]
     - sade:: Varsayım listeye eklenir, sınanınca kanıtla doğrulandı ya da çürüdü olur.
     - efor:: sonnet-medium
+    - oncelik:: P3
   - [ ] **11b** Sorgula bağlantısı: mercek bulgusu kayda, çürüyen varsayım kararı sorgular, test [id:: mot-srg-11b] ^mot-srg-11b
     - kaynak:: [[F-0047 Varsayım kaydı]]
     - efor:: opus-high
     - sade:: Çürüyen varsayım, ona dayanan kararı kendiliğinden yeniden sorgulatır.
+    - oncelik:: P3
   - [ ] **11c** Varsayımlar sorgu niyeti, kısa çıktı, test [id:: mot-srg-11c] ^mot-srg-11c
     - kaynak:: [[F-0047 Varsayım kaydı]]
     - sade:: Açık varsayımlar kısa bir listeyle, en eskisi önce gösterilir.
     - efor:: sonnet-medium
+    - oncelik:: P3

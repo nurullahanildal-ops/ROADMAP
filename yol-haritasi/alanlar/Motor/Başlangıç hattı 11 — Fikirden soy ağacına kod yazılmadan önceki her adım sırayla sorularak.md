@@ -18,43 +18,54 @@ efor: opus-high
   - ust:: mot-bas-71
   - kaynak:: [[F-0037 Araç denetimi v2 proje analizine göre gerekli ve gereksiz araç]]
   - efor:: sonnet-medium
+  - oncelik:: P3
 - [ ] **71b** Envanter: proje kancaları, skill'ler, ajanlar; kullanıcı düzeyi salt okunur öneri ve test [id:: mot-bas-71b] ^mot-bas-71b
   - ust:: mot-bas-71
   - kaynak:: [[F-0037 Araç denetimi v2 proje analizine göre gerekli ve gereksiz araç]]
   - efor:: sonnet-medium
+  - oncelik:: P3
 - [ ] **71c** Projenin kendi oturum kayıtlarından araç başına kullanım sayımı (takvim sınırı yok, kayıt yoksa ölçülemedi) ve test [id:: mot-bas-71c] ^mot-bas-71c
   - ust:: mot-bas-71
   - kaynak:: [[F-0037 Araç denetimi v2 proje analizine göre gerekli ve gereksiz araç]]
   - efor:: sonnet-medium
+  - oncelik:: P3
 - [ ] **71d** Karar kuralı: gerekli → koru; gerekli değil ve kullanılmıyor → kapat; belirsiz → koru (K-0194) ve test [id:: mot-bas-71d] ^mot-bas-71d
   - ust:: mot-bas-71
   - kaynak:: [[F-0037 Araç denetimi v2 proje analizine göre gerekli ve gereksiz araç]]
   - efor:: sonnet-medium
+  - oncelik:: P3
 - [ ] **71e** Çıktı biçimi (profil + kategori), tek onay turu, yarım ve yeni hatta bağlama, hat.md ve TASARIM güncel, uçtan uca test [id:: mot-bas-71e] ^mot-bas-71e
   - ust:: mot-bas-71
   - kaynak:: [[F-0037 Araç denetimi v2 proje analizine göre gerekli ve gereksiz araç]]
   - efor:: sonnet-medium
+  - oncelik:: P3
 - [ ] **72** Yapay görünümlü arayüz denetimi [id:: mot-bas-72] ^mot-bas-72
   - kaynak:: [[F-0039 Yapay görünümlü arayüz denetimi]]
   - efor:: sonnet-medium
   - [ ] **72a** İz listesi verisi (görsel + metin) ve CC BY 4.0 atıf satırı [id:: mot-bas-72a] ^mot-bas-72a
     - kaynak:: [[F-0039 Yapay görünümlü arayüz denetimi]]
     - efor:: sonnet-medium
+    - oncelik:: P3
   - [ ] **72b** `yh hat kararlar iz`: dosya:satır tarayıcı ve ağır / hafif / temiz derecesi, test [id:: mot-bas-72b] ^mot-bas-72b
     - kaynak:: [[F-0039 Yapay görünümlü arayüz denetimi]]
     - efor:: sonnet-medium
+    - oncelik:: P3
   - [ ] **72c** Türkçe metin izleri sözlüğü, İngilizce ayrı, test [id:: mot-bas-72c] ^mot-bas-72c
     - kaynak:: [[F-0039 Yapay görünümlü arayüz denetimi]]
     - efor:: sonnet-medium
+    - oncelik:: P3
   - [ ] **72d** Yön istemine ad değiştir testi ve yasak sözcükler; düzeltmenin tasarım skill'ine devri, yeni ve yarım hatta bağlama [id:: mot-bas-72d] ^mot-bas-72d
     - kaynak:: [[F-0039 Yapay görünümlü arayüz denetimi]]
     - efor:: sonnet-medium
+    - oncelik:: P3
 - [ ] **73** Sorgu düzeltmesi: MOT-BAS-2i sade özeti yanıltıcı: yarım proje zincirinin 'gerçek bir projenin kop [id:: mot-bas-73] ^mot-bas-73
   - efor:: sonnet-medium
   - bulundu:: mot-bas-2i
+  - oncelik:: P3
 - [ ] **74** Sorgu düzeltmesi: Aynı denetim bulgusu (MOT-BAS-2i kanıtı yapay) en az üç kez düzeltme maddesine ç [id:: mot-bas-74] ^mot-bas-74
   - efor:: sonnet-medium
   - bulundu:: mot-bas-2i
+  - oncelik:: P3
 - [ ] **75** Amaç aşamasında kısıtlar, var olan malzeme ve açık uçlu son soru [id:: mot-bas-75] ^mot-bas-75
   - kaynak:: [[F-0046 Başlangıç hattında kısıtlar, var olan malzeme ve açık uçlu son soru]]
   - sade:: Yeni projeye başlarken süre, donanım, bütçe gibi sınırlar ve elde olan malzeme de sorulur.
@@ -63,7 +74,34 @@ efor: opus-high
     - kaynak:: [[F-0046 Başlangıç hattında kısıtlar, var olan malzeme ve açık uçlu son soru]]
     - efor:: sonnet-medium
     - sade:: Başlangıçta süre, donanım, bütçe sınırları ve elde olan malzeme de sorulur.
+    - oncelik:: P3
   - [ ] **75b** Tur sonu tek açık uçlu soru ve ölçülebilir kabul önerisi, test [id:: mot-bas-75b] ^mot-bas-75b
     - kaynak:: [[F-0046 Başlangıç hattında kısıtlar, var olan malzeme ve açık uçlu son soru]]
     - efor:: sonnet-medium
     - sade:: Tur sonunda atlanan var mı diye sorulur; ölçüt yoksa ölçülebilir öneri gelir.
+    - oncelik:: P3
+- [x] **76** Önlem: Alt ajan iç içe Agent çağrısı kanca yüzünden auto modda düşer [id:: mot-bas-76] ^mot-bas-76
+  - oncelik:: P1
+  - ders:: Alt ajan iç içe Agent çağrısı kanca yüzünden auto modda düşe
+  - kaynak:: ders Alt ajan iç içe Agent çağrısı kanca yüzünden auto modda düşe
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium
+  - kanit:: test 2/2, dosya: tests/test_kos.py
+- [ ] **77** Önlem: Alt süreç çıktısı testte stdout None geliyor [id:: mot-bas-77] ^mot-bas-77
+  - oncelik:: P1
+  - ders:: Alt süreç çıktısı testte stdout None geliyor
+  - kaynak:: ders Alt süreç çıktısı testte stdout None geliyor
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium
+- [ ] **78** Önlem: Açık stdin denemesi communicate ile yapılmaz [id:: mot-bas-78] ^mot-bas-78
+  - oncelik:: P1
+  - ders:: Açık stdin denemesi communicate ile yapılmaz
+  - kaynak:: ders Açık stdin denemesi communicate ile yapılmaz
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium
+- [ ] **79** Önlem: Başka projede kos: paket kökü ve önbellek yazımı [id:: mot-bas-79] ^mot-bas-79
+  - oncelik:: P1
+  - ders:: Başka projede kos paket kökü ve önbellek yazımı
+  - kaynak:: ders Başka projede kos paket kökü ve önbellek yazımı
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium

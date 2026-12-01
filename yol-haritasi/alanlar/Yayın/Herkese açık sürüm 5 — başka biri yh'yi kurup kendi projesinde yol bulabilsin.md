@@ -36,17 +36,20 @@ kaynak: "[[00 Proje Tanıtımı]]"
     - oneri:: Evet, yap: Varez Modelleme Agent geçici kopyasında yh yarim --hepsi onay turu K-…
     - karar:: K-0193
     - onay:: kişi 2026-12-01: Evet, yap: Varez Modelleme Agent geçici kopyasında yh yarim --hepsi onay turu K-… (panelden, 2026-12-01) (K-0193)
+    - oncelik:: P0
   - [ ] **12b** Deneme kaydı: sorulan soru sayısı, takılan adımlar, bulunan hatalar madde olarak bağlanır [id:: yay-her-12b] [dependsOn:: yay-her-12a] ^yay-her-12b
     - kabul:: rapor dosyasında: kişiye sorulan soru sayısı (olaylar.jsonl sayımı), takılan adım listesi, ilk devir kartı, bulunan hataların madde kodları (MOT-BAS-66..70 ve yeni çıkanlar, her biri --bulundu YAY-HER-12); 'yh ders ekle' ile en az 1 ders; rapor uydurma sayı içermez
     - boyut:: S
     - efor:: sonnet-medium
     - dosyalar:: yol-haritasi/rapor/yarim-hat-gercek-deneme.md
     - sade:: Denemede kaç soru soruldu, nerede takıldı, hangi hatalar çıktı yazılır.
+    - oncelik:: P3
 - [ ] **13** Token tasarrufu ikinci projede gerçek sayımla ölçülür [id:: yay-her-13] [dependsOn:: yay-her-12] ^yay-her-13
   - kabul:: ikinci projede 3 soru türü (nerede kaldık, dosya yeri, karar) motorlu ve motorsuz; oturumun gerçek girdi token sayısıyla; sonuç K-0071'e yazılır
   - efor:: sonnet-medium
   - kaynak:: K-0170
   - sade:: Token tasarrufu iddiası gerçek bir projede gerçek sayımla doğrulanır.
+  - oncelik:: P3
 - [-] **14** Bekçi öteki projenin adını depo dışındaki listeden arasın [id:: yay-her-14] ^yay-her-14
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/gizlilik.py, tests/test_bekci.py, tests/test_amac.py, tests/test_devir.py, tests/test_sablon_3b.py, tests/test_sorun.py, tests/test_sorun_guvenlik.py, tests/test_yarim_uctan_uca.py
@@ -64,6 +67,7 @@ kaynak: "[[00 Proje Tanıtımı]]"
   - oneri:: Evet, yap: Sorgu düzeltmesi: Amacın yarısının dayandığı en riskli vars…
   - karar:: K-0206
   - onay:: kişi 2026-12-01: Evet, yap: Sorgu düzeltmesi: Amacın yarısının dayandığı en riskli vars… (panelden, 2026-12-01) (K-0206)
+  - oncelik:: P0
 - [ ] **16** yh skill'lerini gerçek Claude ile sına [id:: yay-her-16] ^yay-her-16
   - kaynak:: [[F-0050 yh skill'lerini gerçek Claude ile sına]]
   - efor:: sonnet-medium
@@ -79,6 +83,7 @@ kaynak: "[[00 Proje Tanıtımı]]"
     - oneri:: Evet, yap: Hangi isteklerde yh'nin devreye girmesi gerektiği gerçek Cl…
     - karar:: K-0209
     - onay:: kişi 2026-12-01: Evet, yap: Hangi isteklerde yh'nin devreye girmesi gerektiği gerçek Cl… (panelden, 2026-12-01) (K-0209)
+    - oncelik:: P0
   - [ ] **16b** Uçtan uca durum sınaması betiği, elle çalışır [id:: yay-her-16b] ^yay-her-16b
     - kaynak:: [[F-0050 yh skill'lerini gerçek Claude ile sına]]
     - efor:: sonnet-medium
@@ -91,3 +96,4 @@ kaynak: "[[00 Proje Tanıtımı]]"
     - oneri:: Evet, yap: Geçici projede üç istek verilir, yh kayıtlarının doğru deği…
     - karar:: K-0210
     - onay:: kişi 2026-12-01: Evet, yap: Geçici projede üç istek verilir, yh kayıtlarının doğru deği… (panelden, 2026-12-01) (K-0210)
+    - oncelik:: P0

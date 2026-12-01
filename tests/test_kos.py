@@ -209,6 +209,14 @@ class KosTesti(KasaTesti):
             self.assertTrue(kos.kaydet(self.ayar, self.bir, "ok").startswith("TAMAM"))
         self.assertEqual(kos._taban_oku(self.ayar), {})
 
+    def test_alt_ajan_ic_ice_ajan_baslatmaz_onlemi(self) -> None:
+        # Ders: alt ajanın iç içe Agent çağrısı kanca yüzünden auto modda düşer; zincir tek düzey.
+        sozlesme = re.sub(r"\s+", " ", kos.SOZLESME)
+        self.assertIn("başka ajan başlatma", sozlesme)
+        kos_md = (Path(__file__).resolve().parent.parent / "skills/yh/reference/kos.md").read_text(encoding="utf-8")
+        self.assertIn("zincir tek düzey kurulur", kos_md)
+        self.assertIn("[ctx:atla]", kos_md)
+
     def test_sur_alt_ajanla_plani_bitirir(self) -> None:
         cagrilar: list[tuple[str, str]] = []
 

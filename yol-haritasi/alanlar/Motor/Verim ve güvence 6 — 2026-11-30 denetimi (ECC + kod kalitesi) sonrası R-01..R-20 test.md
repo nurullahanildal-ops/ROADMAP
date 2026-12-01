@@ -14,7 +14,9 @@ efor: sonnet-medium
     - kaynak:: [[F-0048 Kişiyi bekleme süresi]]
     - sade:: Bekleyen her sorunun kaç gündür beklediği yazılır, cevap süresi ölçülür.
     - efor:: sonnet-medium
+    - oncelik:: P3
   - [ ] **20b** Eski soru hatırlatması ve raporda bekleme süresi, test [id:: mot-vrm-20b] ^mot-vrm-20b
     - kaynak:: [[F-0048 Kişiyi bekleme süresi]]
     - sade:: İki günden eski soru açılışta hatırlatılır; raporda toplam bekleme görünür.
     - efor:: sonnet-medium
+    - oncelik:: P3

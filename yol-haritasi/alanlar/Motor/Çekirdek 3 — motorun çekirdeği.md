@@ -13,7 +13,9 @@ kod: MOT-CEK
     - kaynak:: [[F-0045 Bölünme adayı puanı]]
     - sade:: İşin metni, dosya ve bağımlılık sayısından bir ile on arası büyüklük puanı çıkar.
     - efor:: sonnet-medium
+    - oncelik:: P3
   - [ ] **16b** Denetim ve sağlıkta eşik üstü alt maddesiz madde için plan önerisi, test [id:: mot-cek-16b] ^mot-cek-16b
     - kaynak:: [[F-0045 Bölünme adayı puanı]]
     - sade:: Puanı yüksek ve alt işi olmayan iş için denetim önce plan yazılmasını önerir.
     - efor:: sonnet-medium
+    - oncelik:: P3

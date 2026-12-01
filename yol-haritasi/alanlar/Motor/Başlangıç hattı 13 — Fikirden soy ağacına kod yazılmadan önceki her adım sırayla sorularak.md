@@ -1,0 +1,68 @@
+---
+tur: alan
+kategori: "[[Motor]]"
+kod: MOT-BAS
+efor: opus-high
+---
+# Başlangıç hattı (13. parça)
+
+- [ ] **97** Önlem: Plan metnine sızan özel ad bütün maddeleri kapatmaz [id:: mot-bas-97] ^mot-bas-97
+  - oncelik:: P1
+  - ders:: Plan metnine sızan özel ad bütün maddeleri kapatmaz
+  - kaynak:: ders Plan metnine sızan özel ad bütün maddeleri kapatmaz
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium
+- [ ] **98** Önlem: Sohbette yh bitti ile kapanan madde canlı kaydı bırakıyordu [id:: mot-bas-98] ^mot-bas-98
+  - oncelik:: P1
+  - ders:: Sohbette yh bitti ile kapanan madde canlı kaydı bırakıyordu
+  - kaynak:: ders Sohbette yh bitti ile kapanan madde canlı kaydı bırakıyordu
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium
+- [ ] **99** Önlem: Süzgeç fikir konusunu konu sayıyordu [id:: mot-bas-99] ^mot-bas-99
+  - oncelik:: P1
+  - ders:: Süzgeç fikir konusunu konu sayıyordu
+  - kaynak:: ders Süzgeç fikir konusunu konu sayıyordu
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium
+- [ ] **100** Önlem: Testler gerçek tarayıcı açıyordu [id:: mot-bas-100] ^mot-bas-100
+  - oncelik:: P1
+  - ders:: Testler gerçek tarayıcı açıyordu
+  - kaynak:: ders Testler gerçek tarayıcı açıyordu
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium
+- [ ] **101** Önlem: Testler yalnız yerel Python sürümünde koşunca alt sürüm kırılır [id:: mot-bas-101] ^mot-bas-101
+  - oncelik:: P1
+  - ders:: Testler yalnız yerel Python sürümünde koşunca alt sürüm kırı
+  - kaynak:: ders Testler yalnız yerel Python sürümünde koşunca alt sürüm kırı
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium
+- [ ] **102** Önlem: Toplama yh'nin kendi dosyalarını kişinin commit'siz işi sanar [id:: mot-bas-102] ^mot-bas-102
+  - oncelik:: P1
+  - ders:: Toplama yh'nin kendi dosyalarını kişinin commit'siz işi sana
+  - kaynak:: ders Toplama yh'nin kendi dosyalarını kişinin commit'siz işi sana
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium
+- [ ] **103** Önlem: Windows'ta git stdin'e metin kipiyle yol verilince git yolu yok sayar [id:: mot-bas-103] ^mot-bas-103
+  - oncelik:: P1
+  - ders:: Windows'ta git stdin'e metin kipiyle yol verilince git yolu
+  - kaynak:: ders Windows'ta git stdin'e metin kipiyle yol verilince git yolu
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium
+- [ ] **104** Önlem: Write aracı CRLF yazabilir [id:: mot-bas-104] ^mot-bas-104
+  - oncelik:: P1
+  - ders:: Write aracı CRLF yazabilir
+  - kaynak:: ders Write aracı CRLF yazabilir
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium
+- [ ] **105** Önlem: Önceden var olan test hatasında kanıta eşit olmayan N/M yazma [id:: mot-bas-105] ^mot-bas-105
+  - oncelik:: P1
+  - ders:: Önceden var olan test hatasında kanıta eşit olmayan NM yazma
+  - kaynak:: ders Önceden var olan test hatasında kanıta eşit olmayan NM yazma
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium
+- [ ] **106** Önlem: Şablon TOML: dosya sonuna eklenen düz anahtar son tabloya düşer [id:: mot-bas-106] ^mot-bas-106
+  - oncelik:: P1
+  - ders:: Şablon TOML dosya sonuna eklenen düz anahtar son tabloya düş
+  - kaynak:: ders Şablon TOML dosya sonuna eklenen düz anahtar son tabloya düş
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium

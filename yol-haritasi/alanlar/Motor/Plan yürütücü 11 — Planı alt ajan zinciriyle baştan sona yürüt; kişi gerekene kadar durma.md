@@ -47,6 +47,7 @@ kod: MOT-KOS
     - kaynak:: [[F-0044 İşçi çıkışına bulgu bayrağı]]
     - sade:: İşaretli işler koşu ekranında, oturum sonu kartında ve raporda görünür.
     - efor:: sonnet-medium
+    - oncelik:: P3
 - [ ] **64** Skill yaşam döngüsü [id:: mot-kos-64] ^mot-kos-64
   - kaynak:: [[F-0051 Skill yaşam döngüsü işe göre üret, ölç, engelleyeni yakala]]
   - efor:: sonnet-medium
@@ -54,11 +55,26 @@ kod: MOT-KOS
     - kaynak:: [[F-0051 Skill yaşam döngüsü işe göre üret, ölç, engelleyeni yakala]]
     - efor:: opus-high
     - sade:: Bir beceri kullanılan işlerde başarısızlık artarsa kişiye güncelleme sorulur.
+    - oncelik:: P3
   - [ ] **64b** Tekrarlayan iş türünde skill üretme önerisi, test [id:: mot-kos-64b] ^mot-kos-64b
     - kaynak:: [[F-0051 Skill yaşam döngüsü işe göre üret, ölç, engelleyeni yakala]]
     - efor:: sonnet-medium
     - sade:: Aynı tür iş sık tekrarlanıp uygun beceri yoksa yeni beceri üretmek önerilir.
+    - oncelik:: P3
   - [ ] **64c** İşçi paketine işe uygun skill adı ve hat seçeneği, test [id:: mot-kos-64c] ^mot-kos-64c
     - kaynak:: [[F-0051 Skill yaşam döngüsü işe göre üret, ölç, engelleyeni yakala]]
     - efor:: sonnet-medium
     - sade:: İşi yapan yardımcıya işine uygun beceri adı verilir; başlangıç hattı da önerir.
+    - oncelik:: P3
+- [ ] **65** Önlem: Alt ajan çağrısı context-mode kancası yüzünden auto modda reddediliyor [id:: mot-kos-65] ^mot-kos-65
+  - oncelik:: P1
+  - ders:: Alt ajan çağrısı context-mode kancası yüzünden auto modda re
+  - kaynak:: ders Alt ajan çağrısı context-mode kancası yüzünden auto modda re
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium
+- [ ] **66** Önlem: Yeni .claude/agents tipi açık oturumda yüklenmez [id:: mot-kos-66] ^mot-kos-66
+  - oncelik:: P1
+  - ders:: Yeni .claudeagents tipi açık oturumda yüklenmez
+  - kaynak:: ders Yeni .claudeagents tipi açık oturumda yüklenmez
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium

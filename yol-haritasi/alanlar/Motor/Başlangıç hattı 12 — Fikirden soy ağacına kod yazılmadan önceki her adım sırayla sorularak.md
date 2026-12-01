@@ -1,0 +1,110 @@
+---
+tur: alan
+kategori: "[[Motor]]"
+kod: MOT-BAS
+efor: opus-high
+---
+# Başlangıç hattı (12. parça)
+
+- [ ] **80** Önlem: context-mode Agent istemini değiştirir, auto mod alt ajan çağrısını onaylamaz [id:: mot-bas-80] ^mot-bas-80
+  - oncelik:: P1
+  - ders:: context-mode Agent istemini değiştirir, auto mod alt ajan ça
+  - kaynak:: ders context-mode Agent istemini değiştirir, auto mod alt ajan ça
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium
+- [ ] **81** Önlem: git-town bu makinede kurulamıyor (winget yok, exe Uygulama Denetimi'ne takılıyor) [id:: mot-bas-81] ^mot-bas-81
+  - oncelik:: P1
+  - ders:: git-town bu makinede kurulamıyor (winget yok, exe Uygulama D
+  - kaynak:: ders git-town bu makinede kurulamıyor (winget yok, exe Uygulama D
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium
+- [ ] **82** Önlem: Harita koşuda eski kalıyor [id:: mot-bas-82] ^mot-bas-82
+  - oncelik:: P1
+  - ders:: Harita koşuda eski kalıyor
+  - kaynak:: ders Harita koşuda eski kalıyor
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium
+- [ ] **83** Önlem: Harita tasarımı tarayıcıya göre yapıldı, hedef VS Code eklentisi [id:: mot-bas-83] ^mot-bas-83
+  - oncelik:: P1
+  - ders:: Harita tasarımı tarayıcıya göre yapıldı, hedef VS Code eklen
+  - kaynak:: ders Harita tasarımı tarayıcıya göre yapıldı, hedef VS Code eklen
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium
+- [ ] **84** Önlem: Hat aşaması çocukları tek tek kapanınca aşama erken biter [id:: mot-bas-84] ^mot-bas-84
+  - oncelik:: P1
+  - ders:: Hat aşaması çocukları tek tek kapanınca aşama erken biter
+  - kaynak:: ders Hat aşaması çocukları tek tek kapanınca aşama erken biter
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium
+- [ ] **85** Önlem: Heredoc ve çift tırnakta ters bölü yarılanır [id:: mot-bas-85] ^mot-bas-85
+  - oncelik:: P1
+  - ders:: Heredoc ve çift tırnakta ters bölü yarılanır
+  - kaynak:: ders Heredoc ve çift tırnakta ters bölü yarılanır
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium
+- [ ] **86** Önlem: İkinci proje plan dosyası şişti ve çelişti [id:: mot-bas-86] ^mot-bas-86
+  - oncelik:: P1
+  - ders:: İkinci proje plan dosyası şişti ve çelişti
+  - kaynak:: ders İkinci proje plan dosyası şişti ve çelişti
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium
+- [ ] **87** Önlem: Kanıtta boşluklu dosya yolu kesilir [id:: mot-bas-87] ^mot-bas-87
+  - oncelik:: P1
+  - ders:: Kanıtta boşluklu dosya yolu kesilir
+  - kaynak:: ders Kanıtta boşluklu dosya yolu kesilir
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium
+- [ ] **88** Önlem: Kanıtta dosya yolu boşluk içeremez [id:: mot-bas-88] ^mot-bas-88
+  - oncelik:: P1
+  - ders:: Kanıtta dosya yolu boşluk içeremez
+  - kaynak:: ders Kanıtta dosya yolu boşluk içeremez
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium
+- [ ] **89** Önlem: Kaynak düzenlemede Bash heredoc ters bölüyü yutar; yeni test adı var olan dosyayı ezebilir [id:: mot-bas-89] ^mot-bas-89
+  - oncelik:: P1
+  - ders:: Kaynak düzenlemede Bash heredoc ters bölüyü yutar; yeni test
+  - kaynak:: ders Kaynak düzenlemede Bash heredoc ters bölüyü yutar; yeni test
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium
+- [ ] **90** Önlem: Kişinin görseli varken ajan varsayımı düzeni değiştirmez [id:: mot-bas-90] ^mot-bas-90
+  - oncelik:: P1
+  - ders:: Kişinin görseli varken ajan varsayımı düzeni değiştirmez
+  - kaynak:: ders Kişinin görseli varken ajan varsayımı düzeni değiştirmez
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium
+- [ ] **91** Önlem: Kos bağlam eşiği tek turda hiç görülmüyordu [id:: mot-bas-91] ^mot-bas-91
+  - oncelik:: P1
+  - ders:: Kos bağlam eşiği tek turda hiç görülmüyordu
+  - kaynak:: ders Kos bağlam eşiği tek turda hiç görülmüyordu
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium
+- [ ] **92** Önlem: Koşu commit'i yeni dosyayı atlayabiliyor; temiz klonda motor kırık kalır [id:: mot-bas-92] ^mot-bas-92
+  - oncelik:: P1
+  - ders:: Koşu commit'i yeni dosyayı atlayabiliyor; temiz klonda motor
+  - kaynak:: ders Koşu commit'i yeni dosyayı atlayabiliyor; temiz klonda motor
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium
+- [ ] **93** Önlem: Mutasyon kopyası testleri depodaki motorla koşuyor [id:: mot-bas-93] ^mot-bas-93
+  - oncelik:: P1
+  - ders:: Mutasyon kopyası testleri depodaki motorla koşuyor
+  - kaynak:: ders Mutasyon kopyası testleri depodaki motorla koşuyor
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium
+- [ ] **94** Önlem: mypy uvx ile Uygulama Denetimi'ne takılır [id:: mot-bas-94] ^mot-bas-94
+  - oncelik:: P1
+  - ders:: mypy uvx ile Uygulama Denetimi'ne takılır
+  - kaynak:: ders mypy uvx ile Uygulama Denetimi'ne takılır
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium
+- [ ] **95** Önlem: Panelde tıklanan soru listeden düşmüyor, seçenekler birikiyor [id:: mot-bas-95] ^mot-bas-95
+  - oncelik:: P1
+  - ders:: Panelde tıklanan soru listeden düşmüyor, seçenekler birikiyo
+  - kaynak:: ders Panelde tıklanan soru listeden düşmüyor, seçenekler birikiyo
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium
+- [ ] **96** Önlem: Paylaşılan çalışma ağacında git stash ile önceki hâle bakmak başka işi siler [id:: mot-bas-96] ^mot-bas-96
+  - oncelik:: P1
+  - ders:: Paylaşılan çalışma ağacında git stash ile önceki hâle bakmak
+  - kaynak:: ders Paylaşılan çalışma ağacında git stash ile önceki hâle bakmak
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium
