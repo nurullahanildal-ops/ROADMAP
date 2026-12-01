@@ -1,23 +1,23 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %88 (562 / 633 yaprak) · güncellendi 2026-12-01T18:32:36+03:00
+yol-haritasi · %88 (563 / 633 yaprak) · güncellendi 2026-12-01T19:00:46+03:00
 
-▶ **[[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-81|MOT-BAS-81]]** Önlem: git-town bu makinede kurulamıyor (winget yok, exe Uygulama Denetimi'ne takılıyor) · sırada
-  Motor › Başlangıç hattı (12. parça) › 81
+▶ **[[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-82|MOT-BAS-82]]** Önlem: Harita koşuda eski kalıyor · sırada
+  Motor › Başlangıç hattı (12. parça) › 82
 
 ## Sırada
 
-1. [[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-81|MOT-BAS-81]] Önlem: git-town bu makinede kurulamıyor (winget yok, exe Uygulama Denetimi'ne takılıyor)
-2. [[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-82|MOT-BAS-82]] Önlem: Harita koşuda eski kalıyor
-3. [[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-83|MOT-BAS-83]] Önlem: Harita tasarımı tarayıcıya göre yapıldı, hedef VS Code eklentisi
-4. [[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-84|MOT-BAS-84]] Önlem: Hat aşaması çocukları tek tek kapanınca aşama erken biter
-5. [[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-85|MOT-BAS-85]] Önlem: Heredoc ve çift tırnakta ters bölü yarılanır
-6. [[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-86|MOT-BAS-86]] Önlem: İkinci proje plan dosyası şişti ve çelişti
-7. [[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-87|MOT-BAS-87]] Önlem: Kanıtta boşluklu dosya yolu kesilir
-8. [[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-88|MOT-BAS-88]] Önlem: Kanıtta dosya yolu boşluk içeremez
-9. [[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-89|MOT-BAS-89]] Önlem: Kaynak düzenlemede Bash heredoc ters bölüyü yutar; yeni test adı var olan dosyayı ezebilir
-10. [[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-90|MOT-BAS-90]] Önlem: Kişinin görseli varken ajan varsayımı düzeni değiştirmez
+1. [[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-82|MOT-BAS-82]] Önlem: Harita koşuda eski kalıyor
+2. [[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-83|MOT-BAS-83]] Önlem: Harita tasarımı tarayıcıya göre yapıldı, hedef VS Code eklentisi
+3. [[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-84|MOT-BAS-84]] Önlem: Hat aşaması çocukları tek tek kapanınca aşama erken biter
+4. [[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-85|MOT-BAS-85]] Önlem: Heredoc ve çift tırnakta ters bölü yarılanır
+5. [[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-86|MOT-BAS-86]] Önlem: İkinci proje plan dosyası şişti ve çelişti
+6. [[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-87|MOT-BAS-87]] Önlem: Kanıtta boşluklu dosya yolu kesilir
+7. [[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-88|MOT-BAS-88]] Önlem: Kanıtta dosya yolu boşluk içeremez
+8. [[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-89|MOT-BAS-89]] Önlem: Kaynak düzenlemede Bash heredoc ters bölüyü yutar; yeni test adı var olan dosyayı ezebilir
+9. [[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-90|MOT-BAS-90]] Önlem: Kişinin görseli varken ajan varsayımı düzeni değiştirmez
+10. [[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-91|MOT-BAS-91]] Önlem: Kos bağlam eşiği tek turda hiç görülmüyordu
 
 ## Engelli
 
@@ -31,4 +31,4 @@ yol-haritasi · %88 (562 / 633 yaprak) · güncellendi 2026-12-01T18:32:36+03:00
 - [[S-0043 yh kos teşhis (dış) git-town hâlâ kurulu değil (gi]] (dis)
 - [[S-0044 yh kos teşhis (dış) Bu madde ancak git-town kurulu]] (dis)
 
-Biten / iptal yaprak: 569
+Biten / iptal yaprak: 570

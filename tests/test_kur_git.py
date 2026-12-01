@@ -86,7 +86,7 @@ class KurGitTesti(unittest.TestCase):
         a = dg["arac"]
         self.assertIn("git-town, npx", a["soru"])
         self.assertEqual(a["oneri"], "Kurma, gerekince sor")
-        self.assertTrue(any("winget install git-town" in k for k in a["kurulum"]))
+        self.assertTrue(any("Uygulama Denetimi" in k for k in a["kurulum"]))
         self.assertEqual(self._dugme(set())["arac"]["oneri"], "Kur (adımları göster, onayımla)")
         self.assertNotIn("arac", self._dugme())
 

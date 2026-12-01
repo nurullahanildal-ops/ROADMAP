@@ -17,7 +17,9 @@ ARACLAR: tuple[tuple[str, tuple[str, ...], str, str], ...] = (
         "git-town",
         ("git-town",),
         "dal işi: eşitle, gönder, temizle",
-        "Windows: `winget install git-town` ya da `scoop install git-town`; kurulumdan sonra `git town --version` ile dene.",
+        "Bu makinede winget'te paket yok, indirilen exe Uygulama Denetimi'ne takılıyor; "
+        "izinli kurulum yoksa düz git yolu kullanılır. "
+        "Kurulduysa `git town --version` çıkış kodu 0 olmalı (yalnız PATH'te görünmesi yetmez).",
     ),
     (
         "uvx",

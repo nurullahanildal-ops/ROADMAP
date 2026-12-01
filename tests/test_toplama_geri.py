@@ -150,7 +150,7 @@ class GeriTesti(KasaTesti):
     def test_dal_araci_yoksa_kurulum_soyler_varsa_planlar(self) -> None:
         s = toplama_geri.geri(self.ayar, dene=True, dal_araci=True, bul=lambda _ad: None)
         self.assertEqual(s["dal_araci"]["durum"], "yok")
-        self.assertIn("winget install git-town", toplama_geri.metin(s))
+        self.assertIn("Uygulama Denetimi", toplama_geri.metin(s))
         s = toplama_geri.geri(self.ayar, dene=True, dal_araci=True, bul=lambda ad: f"/bin/{ad}")
         self.assertEqual(s["dal_araci"], {"durum": "donecek", "komut": "git town undo"})
         self.assertIsNone(toplama_geri.geri(self.ayar, dene=True)["dal_araci"])
