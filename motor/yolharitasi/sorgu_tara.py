@@ -1,4 +1,4 @@
-"""Sorgu motor taraması (MOT-SRG-1b, F-0009, TASARIM §27): jeton harcamayan 9 geçiş, A–I.
+"""Sorgu motor taraması (MOT-SRG-1b, F-0009, TASARIM §27): jeton harcamayan 10 geçiş, A–J.
 
 A çelişen karar · B kod ↔ karar · C CLAUDE.md ↔ harita · D amaçsız madde · E test edilemez kabul ·
 F yinelenen açık madde · G bayat bağ · H kilometre sırası ters bağımlılık · I denemesiz riskli karar.
@@ -29,6 +29,7 @@ GECISLER = {
     "G": "bayat bağ",
     "H": "kilometre sırası ters bağımlılık",
     "I": "denemesiz riskli karar",
+    "J": "TASARIM ↔ gerçek dizin",
 }
 _YOL = re.compile(r"`((?:[\w.\-]+/)+[\w.\-]+\.(?:py|md|json|toml|jsonl))`")
 _MADDE_KOD = re.compile(r"\b([A-Z]{2,5}-[A-Z]{2,5}-\d+[a-z]?)\b")
@@ -51,6 +52,48 @@ def _madde_kanit(ayar: Ayar, m: Madde) -> str:
 
 def _karar_kanit(ayar: Ayar, k: bilgi.Karar) -> str:
     return f"{_goreli(ayar, k.yol)}:1"
+
+
+ADR_PUAN = 3  # projenin ADR'si yük taşıyan seçimde proje çapında yh kararı kadar (anım 1 + kapsam 2) ağırlık alır
+ADR_SAYISI = 200
+_ADR_YOL = re.compile(r"(?i)(^|/)(adrs?|decisions?|kararlar)(/|[-_]?\d)")
+_ADR_ESKI = re.compile(r"(?is)\b(status|durum)\b\W{0,20}(superseded|deprecated|rejected|yerine geçildi|reddedildi)")
+_ADR_ATLA = {"node_modules", "venv", "__pycache__", "dist", "build", "vendor", "site-packages"}
+
+
+def hat_yarim(m: Madde, h: Harita) -> bool:
+    """yh'nin yarım hat adım maddesi (kendisi ya da atası `hat:: yarim`): projenin kararı değil, yh'nin iş adımı (MOT-BAS-68)."""
+    return any(x.deger("hat") == "yarim" for x in [m, *h.atalar(m)])
+
+
+def proje_kararlari(ayar: Ayar, sinir: int = ADR_SAYISI) -> list[dict[str, Any]]:
+    """Projede bulunan ADR / karar belgeleri (`adr/`, `decisions/`, `kararlar/` klasörü ya da `adr-001.md`): her biri
+    {tur: adr, id: göreli yol, metin: ilk başlık, puan}. Harita klasörü, gizli ve bağımlılık klasörleri atlanır; durumu
+    superseded / deprecated / rejected olan belge yük taşımaz (MOT-BAS-68)."""
+    kok = ayar.kok.resolve()
+    harita = ayar.harita.resolve()
+    sonuc: list[dict[str, Any]] = []
+    for dizin, altlar, adlar in os.walk(kok):
+        d = Path(dizin)
+        altlar[:] = sorted(a for a in altlar if not a.startswith(".") and a not in _ADR_ATLA and (d / a).resolve() != harita)
+        for ad in sorted(adlar):
+            if not ad.lower().endswith(".md") or ad.lower() in ("readme.md", "index.md", "template.md"):
+                continue
+            yol = d / ad
+            goreli = yol.relative_to(kok).as_posix()
+            if not _ADR_YOL.search(goreli):
+                continue
+            try:
+                bas = "\n".join(yol.read_text(encoding="utf-8", errors="replace").splitlines()[:40])
+            except OSError:
+                continue
+            if _ADR_ESKI.search(bas):
+                continue
+            baslik = next((s.lstrip("#").strip() for s in bas.splitlines() if s.startswith("# ")), yol.stem)
+            sonuc.append({"tur": "adr", "id": goreli, "metin": baslik, "puan": ADR_PUAN})
+            if len(sonuc) >= sinir:
+                return sonuc
+    return sonuc
 
 
 def _b(gecis: str, onem: str, ozet: str, kanit: str) -> dict[str, Any]:
@@ -343,11 +386,11 @@ def gecis_j(ayar: Ayar, h: Harita, kararlar: list[bilgi.Karar]) -> list[dict[str
     return sonuc
 
 
-GECIS_FONKSIYONLARI =(gecis_a, gecis_b, gecis_c, gecis_d, gecis_e, gecis_f, gecis_g, gecis_h, gecis_i)
+GECIS_FONKSIYONLARI = (gecis_a, gecis_b, gecis_c, gecis_d, gecis_e, gecis_f, gecis_g, gecis_h, gecis_i, gecis_j)
 
 
 def tara(ayar: Ayar, h: Harita) -> dict[str, Any]:
-    """9 geçişi yürüt. {bulgular (≤ 50, önem sıralı), toplam, tasan, sayim {geçiş: n}}. Geçersiz kanıtlı bulgu atılır."""
+    """10 geçişi yürüt. {bulgular (≤ 50, önem sıralı), toplam, tasan, sayim {geçiş: n}}. Geçersiz kanıtlı bulgu atılır."""
     kararlar = bilgi.kararlar(ayar)
     tum: list[dict[str, Any]] = []
     sayim: dict[str, int] = {}
