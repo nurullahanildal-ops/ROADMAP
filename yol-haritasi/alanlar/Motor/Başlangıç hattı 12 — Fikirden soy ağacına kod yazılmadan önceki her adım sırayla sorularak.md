@@ -27,12 +27,13 @@ efor: opus-high
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
   - kanit:: test 6/6 tests/test_harita_yenile.py; dosya: tests/test_harita_yenile.py
-- [ ] **83** Önlem: Harita tasarımı tarayıcıya göre yapıldı, hedef VS Code eklentisi [id:: mot-bas-83] ^mot-bas-83
+- [x] **83** Önlem: Harita tasarımı tarayıcıya göre yapıldı, hedef VS Code eklentisi [id:: mot-bas-83] ^mot-bas-83
   - oncelik:: P1
   - ders:: Harita tasarımı tarayıcıya göre yapıldı, hedef VS Code eklen
   - kaynak:: ders Harita tasarımı tarayıcıya göre yapıldı, hedef VS Code eklen
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
+  - kanit:: test 4/4 tests/test_harita_vscode_onlem.py; test 12/12 webview+ac+onlem; ruff temiz; dosya: tests/test_harita_vscode_onlem.py
 - [ ] **84** Önlem: Hat aşaması çocukları tek tek kapanınca aşama erken biter [id:: mot-bas-84] ^mot-bas-84
   - oncelik:: P1
   - ders:: Hat aşaması çocukları tek tek kapanınca aşama erken biter
