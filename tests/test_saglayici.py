@@ -86,3 +86,65 @@ if __name__ == "__main__":
         a, b = self._env(YH_KOS_SURUCU="1")
         with a, b:
             self.assertTrue(saglayici.alt_oturum_mu())
+
+
+class AyiklamaTest(unittest.TestCase):
+    """MOT-VRM-6b-3: stream-json ölçümü ve limit okuma sağlayıcıda; kos aynı işlevleri çağırır."""
+
+    def _cikti(self) -> str:
+        import json
+
+        limit = {"rateLimitType": "five_hour", "utilization": 0.4, "resetsAt": 1_800_000_000}
+        usage = {"input_tokens": 3, "cache_read_input_tokens": 10, "cache_creation_input_tokens": 2, "output_tokens": 5}
+        arac = {"type": "tool_use", "id": "t1", "name": "Read", "input": {"file_path": "a.py"}}
+        olaylar = (
+            {"type": "rate_limit_event", "rate_limit_info": limit},
+            {"type": "assistant", "message": {"id": "a", "model": "claude-x", "content": [arac], "usage": usage}},
+        )
+        return "\n".join(json.dumps(o) for o in olaylar) + "\nduz metin\n"
+
+    def test_kullanim_ayikla(self) -> None:
+        self.assertEqual(saglayici.kullanim_ayikla(self._cikti()), {"arac": 1, "token": 15})
+        d = saglayici.kullanim_ayikla(self._cikti(), ayrinti=True)
+        assert d is not None
+        self.assertEqual((d["girdi"], d["cikti"], d["model"], d["okunan"]), (3, 5, "claude-x", ["a.py"]))
+        self.assertIsNone(saglayici.kullanim_ayikla("düz metin"))
+
+    def test_limit_ayikla(self) -> None:
+        r = saglayici.limit_ayikla(self._cikti())
+        self.assertEqual(r["five_hour"], {"utilization": 40.0, "resetsAt": 1_800_000_000.0})
+        self.assertEqual(saglayici.limit_ayikla("düz metin"), {})
+
+    def test_kos_ayni_islevleri_kullanir(self) -> None:
+        from yolharitasi import kos
+
+        self.assertIs(kos.kullanim_ayikla, saglayici.kullanim_ayikla)
+        self.assertIs(kos.limit_ayikla, saglayici.limit_ayikla)
+        self.assertIs(kos.hesap_etiketi, saglayici.hesap_etiketi)
+
+    def test_alt_ajan_kullanim_saglayicidan(self) -> None:
+        """MOT-VRM-6b-3b: alt ajan toplama sağlayıcı ayıklayıcısıyla; ölçüm alanı ve metni eski biçimde."""
+        from yolharitasi import devir, kos
+
+        self.assertIs(kos._kullanim_topla, saglayici._kullanim_topla)
+        self.assertIs(kos._json_satirlari, saglayici.json_satirlari)
+        with tempfile.TemporaryDirectory() as t:
+            kayit = Path(t) / "oturum.jsonl"
+            kayit.write_text("", encoding="utf-8")
+            alt = Path(t) / "oturum" / "subagents"
+            alt.mkdir(parents=True)
+            (alt / "a.jsonl").write_text(self._cikti(), encoding="utf-8")
+            with mock.patch.object(devir, "transcript_yolu", return_value=kayit):
+                eski = kos.alt_ajan_kullanim(mock.Mock(), None, oturum="oturum")
+                yeni = kos.alt_ajan_kullanim(mock.Mock(), None, oturum="oturum", ayrinti=True)
+                self.assertIsNone(kos.alt_ajan_kullanim(mock.Mock(), 4e9, oturum="oturum"))
+        self.assertEqual(eski, {"arac": 1, "token": 15})
+        assert eski is not None and yeni is not None
+        self.assertEqual(kos.olcum_metni(kos._olcum_alani(eski)), "1 araç çağrısı · 15 girdi token'ı")
+        alan = kos._olcum_alani(yeni)
+        self.assertEqual(set(alan), {"arac", "token", "girdi", "cache_okuma", "cache_yazma", "cikti", "model"})
+        self.assertEqual(
+            kos.olcum_metni(alan),
+            "1 araç çağrısı · 15 girdi token'ı (yeni 3 · önbellek okuma 10 · önbellek yazma 2 · çıktı 5 · claude-x)",
+        )
+        self.assertEqual(kos.olcum_metni(kos._olcum_alani(None)), kos.OLCULEMEDI)
