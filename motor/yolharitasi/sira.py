@@ -111,7 +111,11 @@ def plan_kapisi(h: Harita, m: Madde) -> str | None:
 
 
 def evre_degeri(h: Harita, m: Madde) -> str:
-    """Maddenin evresi: kendi ya da üstlerinin `evre::` alanı, yoksa alan ön bilgisindeki `evre`; boş = ana evre."""
+    """Maddenin evresi: kendi ya da üstlerinin `evre::` alanı, yoksa alan ön bilgisindeki `evre`; boş = ana evre. Şablonun
+    son evre maddesi (`sonmadde::`, yayın, son güvenlik denetimi) her zaman `son`: `evre::` silinse ya da değişse de
+    (MOT-KOS-60d)."""
+    if m.deger("sonmadde"):
+        return "son"
     for x in [m, *h.atalar(m)]:
         v = sade(str(x.deger("evre") or "")).strip()
         if v:
