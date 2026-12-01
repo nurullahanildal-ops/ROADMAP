@@ -80,7 +80,7 @@ kod: MOT-KOS
   - kaynak:: ders Yeni .claudeagents tipi açık oturumda yüklenmez
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
-- [ ] **67** Paralel koşunun güvenli temeli [id:: mot-kos-67] ^mot-kos-67
+- [x] **67** Paralel koşunun güvenli temeli [id:: mot-kos-67] ^mot-kos-67
   - kaynak:: [[F-0052 Paralel koşu çakışmayan 3 maddeyi ayrı iş ağaçlarında aynı anda yürüt]]
   - efor:: sonnet-medium
   - [x] **67a** Kilit düzeltmesi: bitti iki aşamalı, doğrulama kilit dışında, pid ile bayatlık, 60 sn bekleme [id:: mot-kos-67a] ^mot-kos-67a

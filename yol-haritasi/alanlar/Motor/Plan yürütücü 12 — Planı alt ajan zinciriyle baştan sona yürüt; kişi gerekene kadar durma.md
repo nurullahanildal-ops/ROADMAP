@@ -5,7 +5,7 @@ kod: MOT-KOS
 ---
 # Plan yürütücü (12. parça)
 
-- [ ] **67b** Paralel çakışma kuralı: dosya bilgisi varsa aynı alan serbest, yoksa çakışır; ortak dosyalar; paralel hayır alanı [id:: mot-kos-67b] ^mot-kos-67b
+- [x] **67b** Paralel çakışma kuralı: dosya bilgisi varsa aynı alan serbest, yoksa çakışır; ortak dosyalar; paralel hayır alanı [id:: mot-kos-67b] ^mot-kos-67b
   - ust:: mot-kos-67
   - kaynak:: [[F-0052 Paralel koşu çakışmayan 3 maddeyi ayrı iş ağaçlarında aynı anda yürüt]]
   - sade:: Hangi işlerin birlikte yürüyebileceğine dosyalarına bakarak karar verilir.
@@ -14,6 +14,7 @@ kod: MOT-KOS
   - kabul:: iki madde de dosya bilgili ve ayrıksa aynı alan serbest; bilgisiz madde herkesle çakışır; [paralel] ortak çakışma sayılmaz; paralel:: hayir tek koşar; ikinci denetimi aynı kuralı kullanır (testler)
   - boyut:: S
   - dosyalar:: motor/yolharitasi/sahiplik.py, motor/yolharitasi/ikinci.py
+  - kanit:: test 41/41 (tests/test_paralel_cakisma_67b.py, sahiplik, ikinci); tam takım 1859/1859; ruff ve mypy temiz; dosya: motor/yolharitasi/sahiplik.py
 - [x] **68a** Dosya tahmini ve geriye dönük ölçüm: metin, komut ve kardeş geçmişi sinyalleri, üretilen tahmin dosyası [id:: mot-kos-68a] ^mot-kos-68a
   - ust:: mot-kos-68
   - kaynak:: [[F-0052 Paralel koşu çakışmayan 3 maddeyi ayrı iş ağaçlarında aynı anda yürüt]]

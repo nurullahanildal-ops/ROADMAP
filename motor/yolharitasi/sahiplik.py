@@ -86,13 +86,47 @@ def _ortak_yol(a: list[str], b: list[str]) -> str | None:
     return None
 
 
-def cakisma(m: Madde, x: Madde) -> str | None:
-    """İki madde aynı anda `[/]` olamaz mı: aynı alan (alan kodu; devam notları dahil) ya da ortak dosya / klasör."""
+def ortak_dosyalar(ayar: Ayar) -> list[str]:
+    """`[paralel] ortak`: her işin dokunduğu ortak dosyalar (harita, durum); çakışma sayılmaz."""
+    v = ayar.ham.get("paralel", {}).get("ortak", [])
+    return [str(x) for x in ([v] if isinstance(v, str) else v)]
+
+
+def paralel_hayir(m: Madde) -> bool:
+    return any(v.strip().lower() in ("hayir", "hayır") for v in m.alanlar.get("paralel", []))
+
+
+def paralel_acik(ayar: Ayar | None) -> bool:
+    """`[kos] paralel` > 1: dosya bilgisine dayalı yeni çakışma kuralı; 1 iken bugünkü alan / dosya kuralı aynen."""
+    if ayar is None:
+        return False
+    try:
+        return int(ayar.ham.get("kos", {}).get("paralel", 1)) > 1
+    except (TypeError, ValueError):
+        return False
+
+
+def cakisma(m: Madde, x: Madde, ortak_say: list[str] | None = None, paralel: bool = False) -> str | None:
+    """İki madde aynı anda `[/]` olamaz mı. `paralel` kapalıyken: aynı alan ya da ortak dosya / klasör (eski kural).
+    `paralel` açıkken (MOT-KOS-67b): `paralel:: hayir` herkesle çakışır; birinde `dosyalar::` yoksa herkesle çakışır; ikisi de
+    dosya bilgiliyse alan önemsiz, yalnız ortak dosya / klasör çakışır (`ortak_say` = `[paralel] ortak`, sayılmaz)."""
     from .sira import dosyalar
 
-    if m.alan is x.alan or (m.alan.kod and m.alan.kod == x.alan.kod):
-        return f"aynı alan ({m.alan.kod or m.alan.yol.stem})"
-    ortak = _ortak_yol(dosyalar(m), dosyalar(x))
+    a, b = dosyalar(m), dosyalar(x)
+    if not paralel:
+        if m.alan is x.alan or (m.alan.kod and m.alan.kod == x.alan.kod):
+            return f"aynı alan ({m.alan.kod or m.alan.yol.stem})"
+        eski = _ortak_yol(a, b)
+        return f"aynı dosya ({eski})" if eski else None
+    for y in (m, x):
+        if paralel_hayir(y):
+            return f"paralel:: hayir ({y.kod})"
+        if not dosyalar(y):
+            return f"dosya bilgisi yok ({y.kod})"
+    skip = [p.strip().replace("\\", "/").strip("/").lstrip("./") for p in (ortak_say or [])]
+    ak = [p for p in a if p.strip("/").lstrip("./") not in skip]
+    bk = [p for p in b if p.strip("/").lstrip("./") not in skip]
+    ortak = _ortak_yol(ak, bk)
     return f"aynı dosya ({ortak})" if ortak else None
 
 
@@ -131,7 +165,7 @@ def engel(
         sahip = s.get(x.id, "")
         if sahip == sid:
             return f"aynı anda tek [/]: bu oturumda {x.kod} yapılıyor (önce bitti / sorun)"
-        neden = None if cakisma_onayli else cakisma(m, x)
+        neden = None if cakisma_onayli else cakisma(m, x, ortak_dosyalar(ayar), paralel_acik(ayar))
         if neden:
             if kapanmis(ayar, sahip, olaylar, saat):
                 return f"{m.kod} başlatılamaz: {x.kod} ile {neden}; {x.kod} sahibi kapanmış, önce onu devral (yh basla {x.kod})"
