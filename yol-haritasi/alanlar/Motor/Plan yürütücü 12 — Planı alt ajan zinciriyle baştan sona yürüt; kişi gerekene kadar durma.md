@@ -74,7 +74,7 @@ kod: MOT-KOS
     - kabul:: testlerde sabit geçici ad kalmaz; 3 iş ağacında aynı anda tam test koşusu temiz (çıktı kanıtta)
     - boyut:: S
     - kanit:: test 1899/1899: 3 iş ağacında aynı anda tam koşu, her biri 'Ran 1899 tests ... OK (skipped=4)' cikis=0 · test 3/3 test_gizlilik_is_agaci_70c (düzeltmesiz 3 düşüyor) · dosya: motor/yolharitasi/gizlilik.py (ana_kok: iş ağacında proje kimliği ana kökten) · dosya: motor/yolharitasi/islem.py (kanıt denetiminde kendi ad ana kökten) · dosya: tests/tekrar_kos.py (sabit geçici ad yerine mkdtemp) · ruff temiz, mypy 118 dosya temiz
-- [ ] **71** Birleştirme ve sürücü [id:: mot-kos-71] ^mot-kos-71
+- [x] **71** Birleştirme ve sürücü [id:: mot-kos-71] ^mot-kos-71
   - kaynak:: [[F-0052 Paralel koşu çakışmayan 3 maddeyi ayrı iş ağaçlarında aynı anda yürüt]]
   - efor:: sonnet-medium
   - [x] **71a** Birleştirme: açık dala merge, çakışmada dal korunur ve iş sıraya döner, birleşim sonrası madde doğrulaması (test) [id:: mot-kos-71a] [dependsOn:: mot-kos-70b] ^mot-kos-71a
@@ -102,13 +102,14 @@ kod: MOT-KOS
     - kabul:: sahte claude ile N yuva aynı anda; biten yuva kaydet, birleştir, temizle, yeniden doldur; çakışan madde aynı anda başlamaz
     - boyut:: M
     - kanit:: test 1896/1896 (3 yeni: tests/test_esdongu_71c.py), ruff temiz, mypy temiz; dosya: motor/yolharitasi/esdongu.py; dosya: motor/yolharitasi/kos.py; dosya: tests/test_esdongu_71c.py
-  - [ ] **71d** Limit, dur ve istek kancası çok yuvayla [id:: mot-kos-71d] [dependsOn:: mot-kos-71c] ^mot-kos-71d
+  - [x] **71d** Limit, dur ve istek kancası çok yuvayla [id:: mot-kos-71d] [dependsOn:: mot-kos-71c] ^mot-kos-71d
     - kaynak:: [[F-0052 Paralel koşu çakışmayan 3 maddeyi ayrı iş ağaçlarında aynı anda yürüt]]
     - sade:: Kullanım sınırına gelince ya da kişi yazınca bütün ajanlar düzgünce durur.
     - efor:: sonnet-medium
     - oncelik:: P1
     - kabul:: limitte yeni iş açılmaz, eldekiler biter, hepsi birlikte bekler; yh kos dur ve istek kancası bütün yuvaları durdurur (sahte saatle test)
     - boyut:: S
+    - kanit:: test 1904/1904, ruff temiz, mypy temiz; dosya: tests/test_limit_dur_71d.py (5 test: limitte yeni iş açılmaz, eldekiler biter, hepsi birlikte sahte saatle bekler; yh kos dur ve istek kancası bütün yuvaları durdurur)
 - [ ] **72** Belge, deneme ve hesap [id:: mot-kos-72] ^mot-kos-72
   - kaynak:: [[F-0052 Paralel koşu çakışmayan 3 maddeyi ayrı iş ağaçlarında aynı anda yürüt]]
   - efor:: sonnet-low

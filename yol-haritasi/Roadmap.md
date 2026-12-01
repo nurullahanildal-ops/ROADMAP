@@ -3,13 +3,13 @@
 Kod üretir; asıl kaynak alan notları. Kişinin notu bloğun dışına.
 
 <!-- yh:roadmap -->
-**%88 bitti** (580 / 653) · v0.1 %82 · bitiş ~1 gün
+**%88 bitti** (581 / 654) · v0.1 %82 · bitiş ~1 gün
 
 **Kilometre taşları:** v0.1 Özel yetenek reposu %82 · v1.0 Açık sürüm %75
 
-▶ **Şimdi:** [[Plan yürütücü 12 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-71d|MOT-KOS-71d Limit, dur ve istek kancası çok yuvayla]] · Motor › Plan yürütücü (12. parça) › 71 › 71d
-**Sıradaki:** 2. [[Plan yürütücü 12 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-72a|MOT-KOS-72a]] · 3. [[Plan yürütücü 12 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-72b|MOT-KOS-72b]] · 4. [[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-82|MOT-BAS-82]]
-**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~2 gün · güven orta (589 bitti kaydı, 14 gün)
+▶ **Şimdi:** [[Plan yürütücü 12 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-72a|MOT-KOS-72a Komut ve belge: koşu komutları paralel ayarı okur, işçi sözleşmesi ve tasarım güncellenir]] · Motor › Plan yürütücü (12. parça) › 72 › 72a
+**Sıradaki:** 2. [[Plan yürütücü 12 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-72b|MOT-KOS-72b]] · 3. [[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-82|MOT-BAS-82]] · 4. [[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-83|MOT-BAS-83]]
+**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~2 gün · güven orta (590 bitti kaydı, 14 gün)
 
 ```mermaid
 flowchart TD
@@ -83,34 +83,35 @@ flowchart TD
 - -- **[[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak|Başlangıç hattı (12. parça)]]**
   - ~~[[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-80|80 Önlem: context-mode Agent istemini değiştirir, auto mod alt ajan çağrısını onaylamaz]]~~
   - ~~[[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-81|81 Önlem: git-town bu makinede kurulamıyor (winget yok, exe Uygulama Denetimi'ne takılıyor)]]~~
-  - ★ [[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-82|82 Önlem: Harita koşuda eski kalıyor]] · sıra 4
-  - ★ [[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-83|83 Önlem: Harita tasarımı tarayıcıya göre yapıldı, hedef VS Code eklentisi]] · sıra 5
-  - ★ [[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-84|84 Önlem: Hat aşaması çocukları tek tek kapanınca aşama erken biter]] · sıra 6
-  - ★ [[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-85|85 Önlem: Heredoc ve çift tırnakta ters bölü yarılanır]] · sıra 7
-  - ★ [[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-86|86 Önlem: İkinci proje plan dosyası şişti ve çelişti]] · sıra 8
-  - ★ [[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-87|87 Önlem: Kanıtta boşluklu dosya yolu kesilir]] · sıra 9
-  - ★ [[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-88|88 Önlem: Kanıtta dosya yolu boşluk içeremez]] · sıra 10
-  - ★ [[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-89|89 Önlem: Kaynak düzenlemede Bash heredoc ters bölüyü yutar; yeni test adı var olan dosyayı ezebilir]] · sıra 11
-  - ★ [[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-90|90 Önlem: Kişinin görseli varken ajan varsayımı düzeni değiştirmez]] · sıra 12
-  - ★ [[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-91|91 Önlem: Kos bağlam eşiği tek turda hiç görülmüyordu]] · sıra 13
-  - ★ [[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-92|92 Önlem: Koşu commit'i yeni dosyayı atlayabiliyor; temiz klonda motor kırık kalır]] · sıra 14
-  - ★ [[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-93|93 Önlem: Mutasyon kopyası testleri depodaki motorla koşuyor]] · sıra 15
-  - ★ [[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-94|94 Önlem: mypy uvx ile Uygulama Denetimi'ne takılır]] · sıra 16
-  - ★ [[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-95|95 Önlem: Panelde tıklanan soru listeden düşmüyor, seçenekler birikiyor]] · sıra 17
-  - ★ [[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-96|96 Önlem: Paylaşılan çalışma ağacında git stash ile önceki hâle bakmak başka işi siler]] · sıra 18
+  - ★ [[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-82|82 Önlem: Harita koşuda eski kalıyor]] · sıra 3
+  - ★ [[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-83|83 Önlem: Harita tasarımı tarayıcıya göre yapıldı, hedef VS Code eklentisi]] · sıra 4
+  - ★ [[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-84|84 Önlem: Hat aşaması çocukları tek tek kapanınca aşama erken biter]] · sıra 5
+  - ★ [[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-85|85 Önlem: Heredoc ve çift tırnakta ters bölü yarılanır]] · sıra 6
+  - ★ [[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-86|86 Önlem: İkinci proje plan dosyası şişti ve çelişti]] · sıra 7
+  - ★ [[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-87|87 Önlem: Kanıtta boşluklu dosya yolu kesilir]] · sıra 8
+  - ★ [[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-88|88 Önlem: Kanıtta dosya yolu boşluk içeremez]] · sıra 9
+  - ★ [[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-89|89 Önlem: Kaynak düzenlemede Bash heredoc ters bölüyü yutar; yeni test adı var olan dosyayı ezebilir]] · sıra 10
+  - ★ [[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-90|90 Önlem: Kişinin görseli varken ajan varsayımı düzeni değiştirmez]] · sıra 11
+  - ★ [[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-91|91 Önlem: Kos bağlam eşiği tek turda hiç görülmüyordu]] · sıra 12
+  - ★ [[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-92|92 Önlem: Koşu commit'i yeni dosyayı atlayabiliyor; temiz klonda motor kırık kalır]] · sıra 13
+  - ★ [[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-93|93 Önlem: Mutasyon kopyası testleri depodaki motorla koşuyor]] · sıra 14
+  - ★ [[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-94|94 Önlem: mypy uvx ile Uygulama Denetimi'ne takılır]] · sıra 15
+  - ★ [[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-95|95 Önlem: Panelde tıklanan soru listeden düşmüyor, seçenekler birikiyor]] · sıra 16
+  - ★ [[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-96|96 Önlem: Paylaşılan çalışma ağacında git stash ile önceki hâle bakmak başka işi siler]] · sıra 17
 - -- **[[Başlangıç hattı 13 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak|Başlangıç hattı (13. parça)]]**
   - ~~[[Başlangıç hattı 13 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-97|97 Önlem: Plan metnine sızan özel ad bütün maddeleri kapatmaz]]~~
-  - ★ [[Başlangıç hattı 13 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-98|98 Önlem: Sohbette yh bitti ile kapanan madde canlı kaydı bırakıyordu]] · sıra 19
-  - ★ [[Başlangıç hattı 13 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-99|99 Önlem: Süzgeç fikir konusunu konu sayıyordu]] · sıra 20
-  - ★ [[Başlangıç hattı 13 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-100|100 Önlem: Testler gerçek tarayıcı açıyordu]] · sıra 21
-  - ★ [[Başlangıç hattı 13 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-101|101 Önlem: Testler yalnız yerel Python sürümünde koşunca alt sürüm kırılır]] · sıra 22
-  - ★ [[Başlangıç hattı 13 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-102|102 Önlem: Toplama yh'nin kendi dosyalarını kişinin commit'siz işi sanar]] · sıra 23
-  - ★ [[Başlangıç hattı 13 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-103|103 Önlem: Windows'ta git stdin'e metin kipiyle yol verilince git yolu yok sayar]] · sıra 24
-  - ★ [[Başlangıç hattı 13 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-104|104 Önlem: Write aracı CRLF yazabilir]] · sıra 25
-  - ★ [[Başlangıç hattı 13 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-105|105 Önlem: Önceden var olan test hatasında kanıta eşit olmayan N/M yazma]] · sıra 26
-  - ★ [[Başlangıç hattı 13 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-106|106 Önlem: Şablon TOML: dosya sonuna eklenen düz anahtar son tabloya düşer]] · sıra 27
-  - ★ [[Başlangıç hattı 13 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-107|107 Önlem: Dış araç kurulumu önermeden önce imza ve Akıllı Uygulama Denetimi bakılır]] · sıra 28
-  - ★ [[Başlangıç hattı 13 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-108|108 Önlem: Windows'ta pid canlılığı os.kill ile sorulmaz]] · sıra 29
+  - ★ [[Başlangıç hattı 13 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-98|98 Önlem: Sohbette yh bitti ile kapanan madde canlı kaydı bırakıyordu]] · sıra 18
+  - ★ [[Başlangıç hattı 13 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-99|99 Önlem: Süzgeç fikir konusunu konu sayıyordu]] · sıra 19
+  - ★ [[Başlangıç hattı 13 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-100|100 Önlem: Testler gerçek tarayıcı açıyordu]] · sıra 20
+  - ★ [[Başlangıç hattı 13 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-101|101 Önlem: Testler yalnız yerel Python sürümünde koşunca alt sürüm kırılır]] · sıra 21
+  - ★ [[Başlangıç hattı 13 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-102|102 Önlem: Toplama yh'nin kendi dosyalarını kişinin commit'siz işi sanar]] · sıra 22
+  - ★ [[Başlangıç hattı 13 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-103|103 Önlem: Windows'ta git stdin'e metin kipiyle yol verilince git yolu yok sayar]] · sıra 23
+  - ★ [[Başlangıç hattı 13 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-104|104 Önlem: Write aracı CRLF yazabilir]] · sıra 24
+  - ★ [[Başlangıç hattı 13 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-105|105 Önlem: Önceden var olan test hatasında kanıta eşit olmayan N/M yazma]] · sıra 25
+  - ★ [[Başlangıç hattı 13 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-106|106 Önlem: Şablon TOML: dosya sonuna eklenen düz anahtar son tabloya düşer]] · sıra 26
+  - ★ [[Başlangıç hattı 13 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-107|107 Önlem: Dış araç kurulumu önermeden önce imza ve Akıllı Uygulama Denetimi bakılır]] · sıra 27
+  - ★ [[Başlangıç hattı 13 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-108|108 Önlem: Windows'ta pid canlılığı os.kill ile sorulmaz]] · sıra 28
+  - ★ [[Başlangıç hattı 13 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-109|109 Önlem: İş ağacında proje kimliği klasör adından alınmaz]] · sıra 29
 - ~~[[Beyin ve devir — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı|Beyin ve devir]]~~
 - -- **[[Beyin ve devir 2 — Sorgulama beyni, devir kartı ve dosya yeri düzeni|Beyin ve devir (2. parça)]]**
   - ~~[[Beyin ve devir 2 — Sorgulama beyni, devir kartı ve dosya yeri düzeni#^mot-bey-6|6 Hatadan derse otomatik: tekrar eden ret ders olur, paket dersi taşır (F-0013)]]~~
@@ -161,14 +162,10 @@ flowchart TD
 - -- **[[Plan yürütücü 12 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma|Plan yürütücü (12. parça)]]**
   - ~~[[Plan yürütücü 12 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-69|69 Kuru dalga ve erken kapı]]~~
   - ~~[[Plan yürütücü 12 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-70|70 İş ağacı ve yuva]]~~
-  - -- [[Plan yürütücü 12 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-71|71 Birleştirme ve sürücü]] · sıra 1
-    - ~~[[Plan yürütücü 12 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-71a|71a Birleştirme: açık dala merge, çakışmada dal korunur ve iş sıraya döner, birleşim sonrası madde doğrulaması (test)]]~~
-    - ~~[[Plan yürütücü 12 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-71b|71b Sürücü yuva modeli: yuva başına oturum, canlı kayıtta yuva listesi, durum satırları]]~~
-    - ~~[[Plan yürütücü 12 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-71c|71c Eşzamanlı döngü: yuva başına ayrı oturum, biten yuva kaydedilir, birleştirilir, yeniden dolar]]~~
-    - ▶ **[[Plan yürütücü 12 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-71d|71d Limit, dur ve istek kancası çok yuvayla]]** · sıra 1
-  - ★ [[Plan yürütücü 12 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-72|72 Belge, deneme ve hesap]] · sıra 2
-    - ★ [[Plan yürütücü 12 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-72a|72a Komut ve belge: koşu komutları paralel ayarı okur, işçi sözleşmesi ve tasarım güncellenir]] · sıra 2
-    - ★ [[Plan yürütücü 12 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-72b|72b Uçtan uca deneme ve gerçek ölçüm: sahte işçiyle üç iş, sonra seri ile paralel kıyas]] · sıra 3
+  - ~~[[Plan yürütücü 12 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-71|71 Birleştirme ve sürücü]]~~
+  - ★ [[Plan yürütücü 12 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-72|72 Belge, deneme ve hesap]] · sıra 1
+    - ▶ **[[Plan yürütücü 12 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-72a|72a Komut ve belge: koşu komutları paralel ayarı okur, işçi sözleşmesi ve tasarım güncellenir]]** · sıra 1
+    - ★ [[Plan yürütücü 12 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-72b|72b Uçtan uca deneme ve gerçek ölçüm: sahte işçiyle üç iş, sonra seri ile paralel kıyas]] · sıra 2
     - ★ [[Plan yürütücü 12 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-72c|72c İki hesaba dağıtım: yuvalar hesaplar arasında, limiti dolan hesabın yuvası öbürüne geçer]] · sıra 32
 - ~~[[Plan yürütücü 13 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma|Plan yürütücü (13. parça)]]~~
 - -- **[[Sinir ağı — Bir iş bitince bütün notlar ve durum dosyaları senkron; madde|Sinir ağı]]**

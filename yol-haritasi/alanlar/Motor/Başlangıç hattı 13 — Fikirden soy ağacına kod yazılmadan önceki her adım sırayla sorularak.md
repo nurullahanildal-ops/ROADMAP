@@ -79,3 +79,9 @@ efor: opus-high
   - kaynak:: ders Windows'ta pid canlılığı os.kill ile sorulmaz
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
+- [ ] **109** Önlem: İş ağacında proje kimliği klasör adından alınmaz [id:: mot-bas-109] ^mot-bas-109
+  - oncelik:: P1
+  - ders:: İş ağacında proje kimliği klasör adından alınmaz
+  - kaynak:: ders İş ağacında proje kimliği klasör adından alınmaz
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium

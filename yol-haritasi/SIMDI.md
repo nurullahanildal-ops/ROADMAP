@@ -1,14 +1,14 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %88 (580 / 653 yaprak) · güncellendi 2026-12-02T01:40:36+03:00
+yol-haritasi · %88 (581 / 654 yaprak) · güncellendi 2026-12-02T01:57:28+03:00
 
-▶ **[[Plan yürütücü 12 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-71d|MOT-KOS-71d]]** Limit, dur ve istek kancası çok yuvayla · sırada
-  Motor › Plan yürütücü (12. parça) › 71 › 71d
+▶ **[[Plan yürütücü 12 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-72a|MOT-KOS-72a]]** Komut ve belge: koşu komutları paralel ayarı okur, işçi sözleşmesi ve tasarım güncellenir · sırada
+  Motor › Plan yürütücü (12. parça) › 72 › 72a
 
 ## Sırada
 
-1. [[Plan yürütücü 12 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-71d|MOT-KOS-71d]] Limit, dur ve istek kancası çok yuvayla
+1. [[Plan yürütücü 12 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-72a|MOT-KOS-72a]] Komut ve belge: koşu komutları paralel ayarı okur, işçi sözleşmesi ve tasarım güncellenir
 2. [[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-82|MOT-BAS-82]] Önlem: Harita koşuda eski kalıyor
 3. [[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-83|MOT-BAS-83]] Önlem: Harita tasarımı tarayıcıya göre yapıldı, hedef VS Code eklentisi
 4. [[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-84|MOT-BAS-84]] Önlem: Hat aşaması çocukları tek tek kapanınca aşama erken biter
@@ -19,4 +19,4 @@ yol-haritasi · %88 (580 / 653 yaprak) · güncellendi 2026-12-02T01:40:36+03:00
 9. [[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-89|MOT-BAS-89]] Önlem: Kaynak düzenlemede Bash heredoc ters bölüyü yutar; yeni test adı var olan dosyayı ezebilir
 10. [[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-90|MOT-BAS-90]] Önlem: Kişinin görseli varken ajan varsayımı düzeni değiştirmez
 
-Biten / iptal yaprak: 587
+Biten / iptal yaprak: 588

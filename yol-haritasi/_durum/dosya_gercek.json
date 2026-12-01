@@ -14,6 +14,10 @@
   "motor/yolharitasi/taban.py",
   "tests/test_yuva_ayar_70b.py"
  ],
+ "MOT-KOS-70C": [
+  "motor/yolharitasi/gizlilik.py",
+  "tests/test_gizlilik_is_agaci_70c.py"
+ ],
  "MOT-KOS-71A": [
   "tests/test_is_birlestir_71a.py"
  ],
