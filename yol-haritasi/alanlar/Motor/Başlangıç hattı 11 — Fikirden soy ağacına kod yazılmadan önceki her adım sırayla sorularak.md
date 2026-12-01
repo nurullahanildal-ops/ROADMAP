@@ -101,9 +101,10 @@ efor: opus-high
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
   - kanit:: test 3/3: tests/test_acik_stdin.py; ruff temiz; dosya: tests/test_acik_stdin.py
-- [ ] **79** Önlem: Başka projede kos: paket kökü ve önbellek yazımı [id:: mot-bas-79] ^mot-bas-79
+- [x] **79** Önlem: Başka projede kos: paket kökü ve önbellek yazımı [id:: mot-bas-79] ^mot-bas-79
   - oncelik:: P1
   - ders:: Başka projede kos paket kökü ve önbellek yazımı
   - kaynak:: ders Başka projede kos paket kökü ve önbellek yazımı
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
+  - kanit:: test 194/194 tests.test_kos; dosya: motor/yolharitasi/kos.py; tests/test_kos.py (önlem zaten kodda: paket 'kök:' satırı test_kos.py:1342, .yolharitasi/ yazma denetimi dışı test_yazma_siniri_motor_onbellegini_saymaz)
