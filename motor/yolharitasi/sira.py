@@ -85,7 +85,7 @@ def kapi(h: Harita, m: Madde, otomatik: bool = False) -> str | None:
     if otomatik and elle_oturum(m):
         return "kapı: kişi (elle oturum)"
     if onayli(m):
-        return None
+        return son_kapisi(h, m)  # onay son evre kapısını açmaz (MOT-KOS-60a)
     kisi = m.deger("kisi")
     if kisi:
         return f"kapı: kişi ({kisi})"
@@ -138,9 +138,10 @@ def evre_sirasi(h: Harita, m: Madde) -> int:
 
 
 def son_kapisi(h: Harita, m: Madde) -> str | None:
-    """Son evre kapısı (F-0028): `evre:: son` maddesi, son dışı açık yaprak varken sıraya girmez. Kişi `onay::` verirse ya da
-    son `evre_acildi` olayı (evre `son`, `yh evre ac`) açıksa kapı açılır; `yh evre kapat` onu geri kapatır."""
-    if evre_degeri(h, m) != "son" or onayli(m):
+    """Son evre kapısı (F-0028): `evre:: son` maddesi, son dışı açık yaprak varken sıraya girmez. `onay::` ya da kişi cevabı
+    kapıyı açmaz (MOT-KOS-60a, F-0040); yalnız son `evre_acildi` olayı (evre `son`, `yh evre ac`) ya da proje bitişi açar;
+    `yh evre kapat` olayı geri kapatır."""
+    if evre_degeri(h, m) != "son":
         return None
     if evre.acik_mi(olay.oku(h.ayar.durum_dizini), "son"):
         return None
