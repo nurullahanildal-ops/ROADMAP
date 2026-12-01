@@ -1,7 +1,7 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %91 (549 / 600 yaprak) · güncellendi 2026-12-01T15:33:30+03:00
+yol-haritasi · %91 (549 / 600 yaprak) · güncellendi 2026-12-01T15:33:46+03:00
 
 ▶ **[[Plan yürütücü 10 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-61b|MOT-KOS-61b]]** Fikrin "hemen" önceliği: karar cevabından ya da `yh fikir --oncelik`ten okunur, test · sırada
   Motor › Plan yürütücü (10. parça) › 61 › 61b
