@@ -27,7 +27,7 @@ efor: sonnet-medium
   - dosyalar:: motor/yolharitasi/saglayici.py,motor/yolharitasi/kanca.py,tests/test_saglayici.py
   - sade:: Claude'un sohbet başında gönderdiği bilgiyi okuma işi de aynı tek yere taşınır.
   - kanit:: test 16/16 test_saglayici+test_kanca, 27/27 kanca testleri; ruff temiz; mypy temiz; dosya: motor/yolharitasi/saglayici.py, motor/yolharitasi/kanca.py, tests/test_saglayici.py
-- [/] **6b-3** Kullanım ayıklama sağlayıcıdan: stream-json ölçümü ve hesap limiti okuma [id:: mot-vrm-6b-3] [dependsOn:: mot-vrm-6b-2] ^mot-vrm-6b-3
+- [x] **6b-3** Kullanım ayıklama sağlayıcıdan: stream-json ölçümü ve hesap limiti okuma [id:: mot-vrm-6b-3] [dependsOn:: mot-vrm-6b-2] ^mot-vrm-6b-3
   - ust:: mot-vrm-6b
   - kabul:: claude -p stream-json çıktısından madde ölçümü ve limit okuma saglayici.py'de; kos.py çağırır; ölçüm ve limit kaydı biçimi aynı; testli
   - boyut:: M
@@ -48,12 +48,14 @@ efor: sonnet-medium
     - dosyalar:: motor/yolharitasi/kos.py,tests/test_saglayici.py
     - sade:: Alt ajanların harcaması da yeni yerden okunur; ölçüm kaydı eskisiyle aynı görünür.
     - kanit:: test 9/9 test_saglayici (yeni test_alt_ajan_kullanim_saglayicidan: kos._kullanim_topla ve _json_satirlari saglayici ile aynı, olcum_metni eski biçim aynı); tam takımda tek hata test_hooks_json_iki_platform HEAD'de de var (yh kos onceki-test), maddeyle ilgisiz; ruff temiz, mypy 110 dosya temiz; dosya: tests/test_saglayici.py
-  - [ ] **6b-3c** Limit sorgu çağrısı (claude -p stream-json) saglayici.py'ye, limit.json biçimi aynı [id:: mot-vrm-6b-3c] [dependsOn:: mot-vrm-6b-3b] ^mot-vrm-6b-3c
+    - bulunan:: 0/1
+  - [x] **6b-3c** Limit sorgu çağrısı (claude -p stream-json) saglayici.py'ye, limit.json biçimi aynı [id:: mot-vrm-6b-3c] [dependsOn:: mot-vrm-6b-3b] ^mot-vrm-6b-3c
     - kabul:: limit sorgu komutu kurma saglayici.py'de; kos.py limit_tazele onu çağırır; limit.json hesap-başına biçimi değişmez; sahte çıktıyla test geçer
     - boyut:: S
     - efor:: sonnet-medium
     - dosyalar:: motor/yolharitasi/saglayici.py,motor/yolharitasi/kos.py
     - sade:: Limiti soran küçük Claude çağrısı da aynı yere taşınır; limit kaydı değişmez.
+    - kanit:: test 105/105 (test_kos 94 + test_saglayici 11), ruff temiz, mypy temiz; dosya: motor/yolharitasi/saglayici.py, motor/yolharitasi/kos.py
 - [ ] **6b-4** Oturum başlatma sağlayıcıdan: claude -p komutu, bayraklar, hesap ortamı [id:: mot-vrm-6b-4] [dependsOn:: mot-vrm-6b-3] ^mot-vrm-6b-4
   - ust:: mot-vrm-6b
   - kabul:: claude -p komut/bayrak/CLAUDE_CONFIG_DIR kurulumu saglayici.py'de; YH_CLAUDE ve [kos] claude/hesaplar/hafif eski ayarları okunur; claude -p akışı ve hesap geçişi aynı; ikinci sağlayıcı yok; ruff + mypy temiz; tam takım yeşil

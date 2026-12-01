@@ -16,7 +16,7 @@ import subprocess
 import sys
 import time
 from collections.abc import Callable, Iterator
-from datetime import UTC, datetime
+from datetime import datetime
 from pathlib import Path
 from typing import Any, cast
 
@@ -27,6 +27,19 @@ from .devir import KADEMELER, baglam_durumu, baglam_metni, efor_sec
 from .devir import baglam_oku as baglam_oku  # testler ve eski çağıranlar `kos.baglam_oku` kullanır
 from .harita import Harita
 from .hata import YhHata
+from .saglayici import BILESENLER as BILESENLER
+from .saglayici import LIMIT_ADI as LIMIT_ADI
+from .saglayici import VARSAYILAN_DIZIN, limit_sorgu_komutu, limit_sorgu_ortami
+from .saglayici import Limitler as Limitler
+from .saglayici import _bilesenler as _bilesenler
+from .saglayici import _kullanim_topla as _kullanim_topla
+from .saglayici import etiket as etiket
+from .saglayici import hesap_etiketi as hesap_etiketi
+from .saglayici import json_satirlari as _json_satirlari
+from .saglayici import kullanim_ayikla as kullanim_ayikla
+from .saglayici import limit_ayikla as limit_ayikla
+
+_etiket = etiket  # haritaveri ve eski çağıranlar `kos._etiket` kullanır
 
 PAKET_SINIRI = 4096
 BAGLAM_SINIRI = 1400
@@ -45,80 +58,6 @@ def limit_esigi(ayar: Ayar) -> int:
     return int(ayar.ham.get("kos", {}).get("limit_esigi", 99))
 
 
-LIMIT_ADI = {"five_hour": "5 saat", "seven_day": "hafta"}
-Limitler = dict[str, dict[str, float | None]]
-
-
-def _zaman(v: object) -> float | None:
-    """resetsAt: epoch saniye / milisaniye ya da ISO metin -> epoch saniye (okunamazsa None)."""
-    if isinstance(v, bool):
-        return None
-    if isinstance(v, (int, float)):
-        return float(v) / 1000 if v > 1e11 else float(v)
-    if isinstance(v, str):
-        try:
-            return _zaman(float(v))
-        except ValueError:
-            pass
-        try:
-            d = datetime.fromisoformat(v.replace("Z", "+00:00"))
-        except ValueError:
-            return None
-        return (d if d.tzinfo else d.replace(tzinfo=UTC)).timestamp()
-    return None
-
-
-def _limit_bul(o: object, bulunan: Limitler) -> None:
-    if isinstance(o, dict):
-        ad = o.get("rateLimitType") or o.get("rate_limit_type") or o.get("type")
-        u = o.get("utilization")
-        if ad in LIMIT_ADI and isinstance(u, (int, float)) and not isinstance(u, bool):
-            bulunan[str(ad)] = {
-                "utilization": float(u) * 100 if u <= 1 else float(u),
-                "resetsAt": _zaman(o.get("resetsAt", o.get("resets_at"))),
-            }
-        for k, v in o.items():
-            if (
-                k in LIMIT_ADI and isinstance(v, dict) and "type" not in v and "rateLimitType" not in v
-            ):  # unifiedWindows: {five_hour: {…}}
-                _limit_bul({**v, "rateLimitType": k}, bulunan)
-            else:
-                _limit_bul(v, bulunan)
-    elif isinstance(o, list):
-        for v in o:
-            _limit_bul(v, bulunan)
-
-
-def limit_ayikla(cikti: str) -> Limitler:
-    """stream-json çıktısındaki rate_limit_event satırlarından five_hour / seven_day. Alan yoksa sessiz boş döner."""
-    bulunan: Limitler = {}
-    for satir in cikti.splitlines():
-        satir = satir.strip()
-        if not satir.startswith("{") or "rate_limit" not in satir:
-            continue
-        try:
-            o = json.loads(satir)
-        except ValueError:
-            continue
-        if isinstance(o, dict) and o.get("type") == "rate_limit_event":
-            _limit_bul({k: v for k, v in o.items() if k != "type"}, bulunan)
-    return bulunan
-
-
-VARSAYILAN_HESAP = ".claude"
-
-
-def hesap_etiketi() -> str:
-    """Limit kaydının hesabı: claude'a verilen `CLAUDE_CONFIG_DIR` dizin adı (yoksa `.claude`). E-posta yazılmaz."""
-    d = os.environ.get("CLAUDE_CONFIG_DIR")
-    return _etiket(Path(d).name if d else "")
-
-
-def _etiket(ad: str) -> str:
-    """Dizin adı -> etiket: `.claude` olduğu gibi, `.claude-<kişi>-ikinci` gibi adlar `.claude-ikinci` (kişi adı kayda girmez)."""
-    return f".claude-{ad.rsplit('-', 1)[1]}" if "-" in ad else ad or VARSAYILAN_HESAP
-
-
 def _limit_dosyasi(ayar: Ayar) -> dict[str, Limitler]:
     """Dosyadaki tüm hesaplar. Eski düz biçim (`limitler` en üstte) varsayılan hesaba taşınır."""
     try:
@@ -131,7 +70,7 @@ def _limit_dosyasi(ayar: Ayar) -> dict[str, Limitler]:
     if isinstance(hesaplar, dict):
         return {str(k): v["limitler"] for k, v in hesaplar.items() if isinstance(v, dict) and isinstance(v.get("limitler"), dict)}
     eski = veri.get("limitler")
-    return {VARSAYILAN_HESAP: eski} if isinstance(eski, dict) else {}
+    return {VARSAYILAN_DIZIN: eski} if isinstance(eski, dict) else {}
 
 
 def _limit_okundu(ayar: Ayar) -> dict[str, float]:
@@ -150,7 +89,7 @@ def _limit_okundu(ayar: Ayar) -> dict[str, float]:
             if isinstance(v, dict) and isinstance(v.get("okundu"), (int, float))
         }
     o = veri.get("okundu")
-    return {VARSAYILAN_HESAP: float(o)} if isinstance(o, (int, float)) else {}
+    return {VARSAYILAN_DIZIN: float(o)} if isinstance(o, (int, float)) else {}
 
 
 BAYAT_SURESI = 5 * 3600  # 5 saatlik pencereden eski okuma güvenilmez
@@ -229,13 +168,16 @@ def limit_tazele(ayar: Ayar, simdi: float, calistir: Callable[[Path | None], str
 
 
 def _limit_sorgu(ayar: Ayar, hesap: Path | None) -> str:
-    ortam = {k: v for k, v in os.environ.items() if k != "YH_KOS_SURUCU"}
-    ortam["YH_KOS_SURUCU"] = "1"  # bu alt oturumun kancaları ana sohbet kaydına karışmasın
-    if hesap is not None:
-        ortam["CLAUDE_CONFIG_DIR"] = str(hesap)
-    komut = [*claude_komutu(ayar), "-p", "--output-format", "stream-json", "--verbose", "--model", "haiku", "--tools", ""]
     r = subprocess.run(  # noqa: S603
-        komut, input=".", capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=90, env=ortam, cwd=ayar.kok
+        limit_sorgu_komutu(claude_komutu(ayar)),
+        input=".",
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+        timeout=90,
+        env=limit_sorgu_ortami(hesap),
+        cwd=ayar.kok,
     )
     return r.stdout
 
@@ -1206,40 +1148,7 @@ def grup_esleri(ayar: Ayar, h: Harita, m: Madde, en_cok: int) -> list[Madde]:
 
 
 OLCULEMEDI = "ölçülemedi"
-# MOT-VRM-2a: usage bileşenleri ayrı ölçülür (K-0179). `cache_creation` alt sözlüğü (5 dk / 1 sa) `cache_creation_input_tokens`
-# toplamının dökümüdür, `output_tokens_details` de `output_tokens`ın: ikisi ayrıca sayılmaz.
-BILESENLER = (
-    ("girdi", "input_tokens"),
-    ("cache_okuma", "cache_read_input_tokens"),
-    ("cache_yazma", "cache_creation_input_tokens"),
-    ("cikti", "output_tokens"),
-)
 OLCUM_ALANLARI = ("arac", "token", *(ad for ad, _ in BILESENLER), "model")
-
-
-def _bilesenler(u: object) -> dict[str, int]:
-    if not isinstance(u, dict):
-        return {ad: 0 for ad, _ in BILESENLER}
-    return {ad: int(u.get(alan) or 0) for ad, alan in BILESENLER}
-
-
-# MOT-VRM-2b (R-17): okuma araçlarının yol alanları; komut araçlarında komut metnindeki uzantılı sözcükler aday olur,
-# yalnız depoda gerçekten var olan dosya sayılır (`paket_isabeti`).
-_OKUMA_ARACLARI = {"Read": ("file_path",), "Grep": ("path",), "Glob": ("path",), "NotebookRead": ("notebook_path",)}
-_KOMUT_ARACLARI = ("Bash", "PowerShell")
-_YOL_ADAYI = re.compile(r"[\w.~/\\:-]*[\w-]\.[A-Za-z0-9]{1,8}\b")
-
-
-def _okuma_adaylari(c: dict[str, Any]) -> list[str]:
-    ad = str(c.get("name") or "")
-    g = c.get("input")
-    if not isinstance(g, dict):
-        g = {}
-    if ad in _OKUMA_ARACLARI:
-        return [str(g[k]) for k in _OKUMA_ARACLARI[ad] if g.get(k)]
-    if ad in _KOMUT_ARACLARI and isinstance(g.get("command"), str):
-        return [t.strip("'\"`") for t in _YOL_ADAYI.findall(g["command"])]
-    return []
 
 
 def _depo_yolu(kok: Path, aday: str) -> str | None:
@@ -1275,67 +1184,6 @@ def paket_isabeti(ayar: Ayar, m: Madde, adaylar: list[str]) -> dict[str, object]
         "okunmayan": len(okunmayan),
         "eksik_ornek": eksik[:5],
     }
-
-
-def _kullanim_topla(olaylar: Iterator[object], ayrinti: bool = False) -> dict[str, Any] | None:
-    """Claude Code olaylarından (stream-json ya da oturum kaydı satırları) araç çağrısı sayısı + token.
-    `token` eski anlamıyla girdi + cache okuma + cache yazma (çıktı hariç). `result` olayının `usage`ı varsa toplam odur
-    (model `modelUsage` anahtarlarından); yoksa asistan iletilerinin `usage`ı ileti kimliğiyle tekilleştirilip (aynı
-    kimliğin son satırı) toplanır. `<synthetic>` gibi gerçek olmayan model adı sayılmaz. Asistan iletisi yoksa None.
-    `ayrinti` (MOT-VRM-2a): bileşenler ve model de döner; yoksa eski biçim `{arac, token}` aynen korunur."""
-    araclar: set[str] = set()
-    iletiler: dict[str, dict[str, int]] = {}
-    modeller: dict[str, str] = {}
-    sonuc: dict[str, int] | None = None
-    sonuc_modelleri: list[str] = []
-    okunan: set[str] = set()
-    asistan = False
-    for o in olaylar:
-        if not isinstance(o, dict):
-            continue
-        if o.get("type") == "result" and isinstance(o.get("usage"), dict):
-            sonuc = _bilesenler(o["usage"])
-            if isinstance(o.get("modelUsage"), dict):
-                sonuc_modelleri = sorted(str(k) for k in o["modelUsage"] if not str(k).startswith("<"))
-        if o.get("type") != "assistant" or not isinstance(o.get("message"), dict):
-            continue
-        asistan = True
-        ileti = o["message"]
-        for c in ileti.get("content") or []:
-            if isinstance(c, dict) and c.get("type") == "tool_use":
-                araclar.add(str(c.get("id") or f"#{len(araclar)}"))
-                if ayrinti:
-                    okunan.update(_okuma_adaylari(c))
-        if isinstance(ileti.get("usage"), dict):
-            kimlik = str(ileti.get("id") or f"#{len(iletiler)}")
-            iletiler[kimlik] = _bilesenler(ileti["usage"])
-            if (ad := str(ileti.get("model") or "")) and not ad.startswith("<"):
-                modeller[kimlik] = ad
-    if not asistan:
-        return None
-    b = sonuc if sonuc is not None else {ad: sum(x[ad] for x in iletiler.values()) for ad, _ in BILESENLER}
-    olcum: dict[str, Any] = {"arac": len(araclar), "token": b["girdi"] + b["cache_okuma"] + b["cache_yazma"]}
-    if not ayrinti:
-        return olcum
-    olcum.update(b, okunan=sorted(okunan))  # `okunan` ham aday listesi: olaya yazılmaz, `paket_isabeti`ne girer
-    if adlar := sonuc_modelleri or sorted(set(modeller.values())):
-        olcum["model"] = ",".join(adlar)
-    return olcum
-
-
-def _json_satirlari(metin: str) -> Iterator[object]:
-    for satir in metin.splitlines():
-        t = satir.strip()
-        if t.startswith("{"):
-            try:
-                yield json.loads(t)
-            except ValueError:
-                continue
-
-
-def kullanim_ayikla(cikti: str, ayrinti: bool = False) -> dict[str, Any] | None:
-    """`claude -p --output-format stream-json` çıktısından madde ölçümü; okunamazsa None."""
-    return _kullanim_topla(_json_satirlari(cikti), ayrinti)
 
 
 def alt_ajan_kullanim(

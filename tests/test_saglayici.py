@@ -148,3 +148,17 @@ class AyiklamaTest(unittest.TestCase):
             "1 araç çağrısı · 15 girdi token'ı (yeni 3 · önbellek okuma 10 · önbellek yazma 2 · çıktı 5 · claude-x)",
         )
         self.assertEqual(kos.olcum_metni(kos._olcum_alani(None)), kos.OLCULEMEDI)
+
+
+class LimitSorguTest(unittest.TestCase):
+    def test_komut_stream_json_haiku_aracsiz(self) -> None:
+        k = saglayici.limit_sorgu_komutu(["claude", "--x"])
+        self.assertEqual(k[:2], ["claude", "--x"])
+        self.assertEqual(k[2:], ["-p", "--output-format", "stream-json", "--verbose", "--model", "haiku", "--tools", ""])
+
+    def test_ortam_surucu_ve_hesap(self) -> None:
+        o = saglayici.limit_sorgu_ortami(Path("/h/.claude-b"), {"A": "1", "YH_KOS_SURUCU": "0"})
+        self.assertEqual(o["YH_KOS_SURUCU"], "1")
+        self.assertEqual(o["CLAUDE_CONFIG_DIR"], str(Path("/h/.claude-b")))
+        self.assertEqual(o["A"], "1")
+        self.assertNotIn("CLAUDE_CONFIG_DIR", saglayici.limit_sorgu_ortami(None, {}))
