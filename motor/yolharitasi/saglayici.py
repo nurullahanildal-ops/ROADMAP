@@ -9,6 +9,8 @@ from __future__ import annotations
 import json
 import os
 import re
+import shlex
+import shutil
 import sys
 from collections.abc import Iterator
 from datetime import UTC, datetime
@@ -260,6 +262,43 @@ def limit_sorgu_ortami(hesap: Path | None, temel: dict[str, str] | None = None) 
     """Limit sorgusu alt oturumunun ortamı: kancalar ana sohbet kaydına karışmasın, hesap dizini verilmişse o hesap."""
     ortam = dict(os.environ if temel is None else temel)
     ortam["YH_KOS_SURUCU"] = "1"
+    if hesap is not None:
+        ortam["CLAUDE_CONFIG_DIR"] = str(hesap)
+    return ortam
+
+
+# --- Oturum başlatma (MOT-VRM-6b-4): `claude -p` komutu, bayraklar, hesap ortamı ---
+
+HAFIF_ARACLAR = "Read,Edit,Write,Bash,Grep,Glob"
+
+
+def claude_komutu(ham: str | None = None, ayar_degeri: str = "claude") -> list[str]:
+    """`YH_CLAUDE` ortam değişkeni (ya da verilen `ham`) > `[kos] claude` ayarı (`ayar_degeri`) > `claude`."""
+    metin = ham or os.environ.get("YH_CLAUDE") or ayar_degeri or "claude"
+    parca = [p.strip('"') for p in shlex.split(metin, posix=os.name != "nt")]
+    if len(parca) == 1 and (bulunan := shutil.which(parca[0])):
+        parca[0] = bulunan
+    return parca
+
+
+def hafif_bayraklari(hafif: bool = True) -> list[str]:
+    """Hafif kip: MCP, slash komutu / skill ve gereksiz araç tanımları açılış token'ına girmesin.
+    `--bare` kullanılmaz: yalnız ANTHROPIC_API_KEY ile çalışır, abonelik girişi geçmez."""
+    if not hafif:
+        return []
+    return ["--strict-mcp-config", "--disable-slash-commands", "--tools", HAFIF_ARACLAR]
+
+
+def oturum_komutu(claude: list[str], model: str, efor: str, izin_kipi: str = "auto", hafif: bool = True) -> list[str]:
+    """Yeni `claude -p` oturumunun komutu: istem stdin'den, stream-json çıktı, model, efor, izin kipi, hafif bayraklar."""
+    komut = [*claude, "-p", "--output-format", "stream-json", "--verbose", "--model", model, "--effort", efor]
+    komut += ["--permission-mode", izin_kipi]
+    return komut + hafif_bayraklari(hafif)
+
+
+def oturum_ortami(hesap: Path | None, temel: dict[str, str] | None = None) -> dict[str, str]:
+    """Oturumun ortamı: `hesap` verilmişse `CLAUDE_CONFIG_DIR` o hesaba; yoksa claude kendi varsayılanıyla."""
+    ortam = dict(os.environ if temel is None else temel)
     if hesap is not None:
         ortam["CLAUDE_CONFIG_DIR"] = str(hesap)
     return ortam

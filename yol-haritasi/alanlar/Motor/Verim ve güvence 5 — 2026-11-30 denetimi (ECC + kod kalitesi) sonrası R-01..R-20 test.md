@@ -56,10 +56,11 @@ efor: sonnet-medium
     - dosyalar:: motor/yolharitasi/saglayici.py,motor/yolharitasi/kos.py
     - sade:: Limiti soran küçük Claude çağrısı da aynı yere taşınır; limit kaydı değişmez.
     - kanit:: test 105/105 (test_kos 94 + test_saglayici 11), ruff temiz, mypy temiz; dosya: motor/yolharitasi/saglayici.py, motor/yolharitasi/kos.py
-- [ ] **6b-4** Oturum başlatma sağlayıcıdan: claude -p komutu, bayraklar, hesap ortamı [id:: mot-vrm-6b-4] [dependsOn:: mot-vrm-6b-3] ^mot-vrm-6b-4
+- [x] **6b-4** Oturum başlatma sağlayıcıdan: claude -p komutu, bayraklar, hesap ortamı [id:: mot-vrm-6b-4] [dependsOn:: mot-vrm-6b-3] ^mot-vrm-6b-4
   - ust:: mot-vrm-6b
   - kabul:: claude -p komut/bayrak/CLAUDE_CONFIG_DIR kurulumu saglayici.py'de; YH_CLAUDE ve [kos] claude/hesaplar/hafif eski ayarları okunur; claude -p akışı ve hesap geçişi aynı; ikinci sağlayıcı yok; ruff + mypy temiz; tam takım yeşil
   - boyut:: M
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/saglayici.py,motor/yolharitasi/kos.py,tests/test_saglayici.py
   - sade:: Gece işinde Claude'u başlatan kod da tek yere taşınır; dört iş artık bir dosyada.
+  - kanit:: test: saglayici.py'de claude_komutu, hafif_bayraklari, oturum_komutu, oturum_ortami; kos.py ince sarmal (YH_CLAUDE, [kos] claude/hafif/hesaplar okunur); test_saglayici +5 test; ruff + mypy temiz; tam takım 1678 test, 1 önceden var olan hata (test_baslatici hooks_json PreCompact, bu işle ilgisiz)

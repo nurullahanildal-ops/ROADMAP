@@ -6,7 +6,7 @@ efor: sonnet-medium
 ---
 # Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı (3. parça)
 
-- [ ] **6b** İnce Claude Code adaptörü: oturum başlat, kullanım ayıkla, kayıt yeri, kanca girdisi (R-16) [id:: mot-vrm-6b] [dependsOn:: mot-vrm-6a] ^mot-vrm-6b
+- [x] **6b** İnce Claude Code adaptörü: oturum başlat, kullanım ayıkla, kayıt yeri, kanca girdisi (R-16) [id:: mot-vrm-6b] [dependsOn:: mot-vrm-6a] ^mot-vrm-6b
   - ust:: mot-vrm-6
   - kabul:: önce bağımlılık envanteri (yh plan); dört işlev tek modülde; claude -p akışı, hesap geçişi, ölçüm aynı; yeni bağımlılık yok; ikinci sağlayıcı yok; eski ayar okunur; tam takım yeşil
   - boyut:: L

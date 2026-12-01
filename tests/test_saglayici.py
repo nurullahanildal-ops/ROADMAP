@@ -60,6 +60,40 @@ class SaglayiciTest(unittest.TestCase):
             self.assertEqual(saglayici.tum_ayar_dizinleri(), [self.ev / ".claude", self.ev / ".claude-x-ikinci"])
 
 
+class OturumBaslatmaTest(unittest.TestCase):
+    def test_claude_komutu_oncelik(self) -> None:
+        with mock.patch.dict(os.environ, {"YH_CLAUDE": "x-yok --a"}), mock.patch("shutil.which", return_value=None):
+            self.assertEqual(saglayici.claude_komutu(None, "ayarcl"), ["x-yok", "--a"])
+        with mock.patch.dict(os.environ, {}, clear=False), mock.patch("shutil.which", return_value=None):
+            os.environ.pop("YH_CLAUDE", None)
+            self.assertEqual(saglayici.claude_komutu(None, "ayarcl"), ["ayarcl"])
+            self.assertEqual(saglayici.claude_komutu(None, ""), ["claude"])
+
+    def test_claude_komutu_tek_parca_yola_cozulur(self) -> None:
+        with mock.patch("shutil.which", return_value="/bin/claude"):
+            self.assertEqual(saglayici.claude_komutu("claude"), ["/bin/claude"])
+
+    def test_oturum_komutu_bayraklar(self) -> None:
+        k = saglayici.oturum_komutu(["claude"], "sonnet", "medium", "auto", True)
+        self.assertEqual(k[:4], ["claude", "-p", "--output-format", "stream-json"])
+        self.assertIn("--verbose", k)
+        self.assertEqual(k[k.index("--model") + 1], "sonnet")
+        self.assertEqual(k[k.index("--effort") + 1], "medium")
+        self.assertEqual(k[k.index("--permission-mode") + 1], "auto")
+        self.assertIn("--strict-mcp-config", k)
+        self.assertEqual(k[k.index("--tools") + 1], saglayici.HAFIF_ARACLAR)
+
+    def test_hafif_kapali(self) -> None:
+        k = saglayici.oturum_komutu(["claude"], "m", "e", "auto", False)
+        self.assertNotIn("--tools", k)
+        self.assertEqual(saglayici.hafif_bayraklari(False), [])
+
+    def test_oturum_ortami_hesap(self) -> None:
+        o = saglayici.oturum_ortami(Path("/h/.claude-b"), {"A": "1"})
+        self.assertEqual(o["CLAUDE_CONFIG_DIR"], str(Path("/h/.claude-b")))
+        self.assertNotIn("CLAUDE_CONFIG_DIR", saglayici.oturum_ortami(None, {}))
+
+
 if __name__ == "__main__":
     unittest.main()
 

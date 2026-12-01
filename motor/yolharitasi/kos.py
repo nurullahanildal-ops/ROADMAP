@@ -10,7 +10,6 @@ import contextlib
 import json
 import os
 import re
-import shlex
 import shutil
 import subprocess
 import sys
@@ -28,12 +27,15 @@ from .devir import baglam_oku as baglam_oku  # testler ve eski çağıranlar `ko
 from .harita import Harita
 from .hata import YhHata
 from .saglayici import BILESENLER as BILESENLER
+from .saglayici import HAFIF_ARACLAR as HAFIF_ARACLAR
 from .saglayici import LIMIT_ADI as LIMIT_ADI
-from .saglayici import VARSAYILAN_DIZIN, limit_sorgu_komutu, limit_sorgu_ortami
+from .saglayici import VARSAYILAN_DIZIN, limit_sorgu_komutu, limit_sorgu_ortami, oturum_komutu, oturum_ortami
 from .saglayici import Limitler as Limitler
 from .saglayici import _bilesenler as _bilesenler
 from .saglayici import _kullanim_topla as _kullanim_topla
+from .saglayici import claude_komutu as _claude_komutu
 from .saglayici import etiket as etiket
+from .saglayici import hafif_bayraklari as _hafif_bayraklari
 from .saglayici import hesap_etiketi as hesap_etiketi
 from .saglayici import json_satirlari as _json_satirlari
 from .saglayici import kullanim_ayikla as kullanim_ayikla
@@ -1693,12 +1695,8 @@ SOZLESME = (
 
 
 def claude_komutu(ayar: Ayar) -> list[str]:
-    """`YH_CLAUDE` ortam değişkeni > `[kos] claude` ayarı > `claude`."""
-    ham = os.environ.get("YH_CLAUDE") or str(ayar.ham.get("kos", {}).get("claude", "claude"))
-    parca = [p.strip('"') for p in shlex.split(ham, posix=os.name != "nt")]
-    if len(parca) == 1 and (bulunan := shutil.which(parca[0])):
-        parca[0] = bulunan
-    return parca
+    """`YH_CLAUDE` ortam değişkeni > `[kos] claude` ayarı > `claude` (ayrıştırma sağlayıcıda)."""
+    return _claude_komutu(None, str(ayar.ham.get("kos", {}).get("claude", "claude")))
 
 
 def hesap_dizinleri(ayar: Ayar) -> tuple[list[Path], list[str]]:
@@ -1735,15 +1733,9 @@ def hesap_sec(ayar: Ayar) -> Path | None:
     return uygun[0]
 
 
-HAFIF_ARACLAR = "Read,Edit,Write,Bash,Grep,Glob"
-
-
 def hafif_bayraklari(ayar: Ayar) -> list[str]:
-    """`[kos] hafif` (varsayılan true): MCP, slash komutu / skill ve gereksiz araç tanımları açılış token'ına girmesin.
-    `--bare` kullanılmaz: yalnız ANTHROPIC_API_KEY ile çalışır, abonelik girişi geçmez."""
-    if not ayar.ham.get("kos", {}).get("hafif", True):
-        return []
-    return ["--strict-mcp-config", "--disable-slash-commands", "--tools", HAFIF_ARACLAR]
+    """`[kos] hafif` (varsayılan true): hafif bayraklar sağlayıcıdan."""
+    return _hafif_bayraklari(bool(ayar.ham.get("kos", {}).get("hafif", True)))
 
 
 def duraklat_bekcisi(ayar: Ayar, p: Any, bitti: Any, aralik: float = 1.0, saat: Callable[[], float] = time.time) -> bool:
@@ -1774,13 +1766,9 @@ def claude_calistir(ayar: Ayar, istem: str, model: str, efor: str) -> tuple[int,
     """Yeni bir `claude -p` oturumu: istem stdin'den, model ve efor paketten. `[kos] hesaplar` varsa seçili hesabın
     `CLAUDE_CONFIG_DIR`iyle başlar. `[kos] hafif` (varsayılan true) hafif bayrakları ekler."""
     kip = str(ayar.ham.get("kos", {}).get("izin_kipi", "auto"))  # kişi yok: izin sorusu takılırsa madde boş geçer
-    komut = [*claude_komutu(ayar), "-p", "--output-format", "stream-json", "--verbose", "--model", model, "--effort", efor]
-    komut += ["--permission-mode", kip]
-    komut += hafif_bayraklari(ayar)
+    komut = oturum_komutu(claude_komutu(ayar), model, efor, kip, bool(ayar.ham.get("kos", {}).get("hafif", True)))
     sn = int(ayar.ham.get("kos", {}).get("oturum_sn", 3600))
-    ortam = dict(os.environ)
-    if (hesap := hesap_sec(ayar)) is not None:
-        ortam["CLAUDE_CONFIG_DIR"] = str(hesap)
+    ortam = oturum_ortami(hesap_sec(ayar))
     import threading
 
     try:
