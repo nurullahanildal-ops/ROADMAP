@@ -70,3 +70,36 @@ class OnemSiraTesti(KasaTesti):
 
     def test_sira_komutu_eskisi_gibi(self) -> None:
         self.assertIn("Çok iş açan", self.cli("sira"))
+
+
+class HemenFikirTesti(OnemSiraTesti):
+    test_katmanlar = test_goster_yazmaz = test_sira_komutu_eskisi_gibi = None  # type: ignore[assignment]
+    test_yazar_kisiye_dokunmaz_ve_ikinci_calisma_degismez = None  # type: ignore[assignment]
+
+    def kart(self, oncelik: str = "") -> None:
+        ek = f"oncelik: {oncelik}\n" if oncelik else ""
+        (self.kok / "yol-haritasi" / "fikirler").mkdir(exist_ok=True)
+        kart = f"---\ntur: fikir\nid: F-0001\ndurum: yerlesti\n{ek}---\n# F-0001 Bir fikir\n"
+        self.not_yaz("fikirler/F-0001 Bir fikir.md", kart)
+        eski = "- [ ] **4** Öteki iş [id:: be-mot-4] ^be-mot-4"
+        m = NOT.replace(eski, eski + "\n  - kaynak:: [[F-0001 Bir fikir]]")
+        self.not_yaz(YOL, m)
+
+    def test_kart_oncelik_hemen(self) -> None:
+        self.kart("hemen")
+        self.assertEqual(self.katman()["be-mot-4"].katman, "hemen")
+        self.assertEqual(self.katman()["be-mot-4"].yazilacak, "P1")
+
+    def test_oncelik_yoksa_oteki(self) -> None:
+        self.kart()
+        self.assertEqual(self.katman()["be-mot-4"].katman, "oteki")
+
+    def test_fikir_komutu_oncelik_yazar(self) -> None:
+        self.kart()
+        self.cli("fikir", "oncelik", "F-0001", "--oncelik", "hemen")
+        self.assertEqual(self.katman()["be-mot-4"].katman, "hemen")
+
+    def test_karar_cevabi_hemen(self) -> None:
+        self.kart()
+        self.cli("karar", "F-0001 ne zaman?", "--cevap", "hemen", "--konu", "fikir", "--dugum", "F-0001")
+        self.assertEqual(self.katman()["be-mot-4"].katman, "hemen")

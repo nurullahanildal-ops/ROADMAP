@@ -517,6 +517,7 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("--yapisal", action="store_true")
     k.add_argument("--neden", default="")
     k.add_argument("--ag", choices=("izinli", "sor", "kapali"))
+    k.add_argument("--oncelik", default="", choices=("", "hemen", "normal"), help="fikir önceliği (oncelik F-nnnn)")
     return p
 
 
@@ -1203,13 +1204,15 @@ def _fikir(a: argparse.Namespace, ayar: Ayar, fikir: Any) -> int:
     elif e == "havuz":
         fikir.havuza(ayar, a.hedef)
         print(f"{a.hedef}: havuz")
+    elif e == "oncelik":
+        print(f"{fikir.oncelik_yaz(ayar, a.hedef, a.oncelik).id}: öncelik {a.oncelik}")
     elif e == "liste":
         for k in fikir.kartlar(ayar):
             print(f"{k.yol.stem} · {k.durum}")
     else:
         baslik = " ".join(x for x in (e, a.hedef) if x)
         onceki = [k for k in fikir.kartlar(ayar) if k.durum == "reddedildi" and benzerlik(baslik, k.yol.stem) >= 0.5]
-        k = fikir.ac(ayar, baslik, a.amac, a.boyut, a.kaynak)
+        k = fikir.ac(ayar, baslik, a.amac, a.boyut, a.kaynak, a.oncelik)
         print(f"{k.id}: {k.yol}")
         for o in onceki:
             print(f"  daha önce reddedildi: {o.yol.stem} (karar {o.on.get('karar', '?')})")

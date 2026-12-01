@@ -7,6 +7,7 @@ korunur ve "dokunulmadı" diye listelenir. Yeniden çalışınca yazacak bir şe
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 from typing import Any
 
@@ -32,9 +33,29 @@ class Satir:
     yazilacak: str | None = None
 
 
+FIKIR_RE = re.compile(r"F-\d+", re.IGNORECASE)
+
+
+def hemen_fikirler(h: Harita) -> set[str]:
+    """Hemen önceliği olan fikir kimlikleri: kart `oncelik: hemen` ya da `--konu fikir` kararının cevabı hemen."""
+    onbellek: set[str] | None = getattr(h, "_hemen_fikirler", None)
+    if onbellek is not None:
+        return onbellek
+    from . import bilgi, fikir
+
+    sonuc = {k.id.upper() for k in fikir.kartlar(h.ayar) if str(k.on.get("oncelik", "")).strip().lower() == "hemen"}
+    for k in bilgi.kararlar(h.ayar):
+        if k.konu == "fikir" and "hemen" in k.cevap.lower() and (d := FIKIR_RE.search(k.dugum or k.soru)):
+            sonuc.add(d.group(0).upper())
+    h._hemen_fikirler = sonuc  # type: ignore[attr-defined]
+    return sonuc
+
+
 def hemen_mi(h: Harita, m: Madde) -> bool:
-    """Madde kişinin "hemen" dediği fikirden mi geldi (MOT-KOS-61b doldurur; o zamana dek hiçbiri)."""
-    return False
+    """Madde kişinin "hemen" dediği fikirden mi geldi (`kaynak:: [[F-nnnn …]]`)."""
+    kaynaklar = m.alanlar.get("kaynak", []) or ([m.alan.on_str("kaynak")] if m.alan.on_str("kaynak") else [])
+    hemen = hemen_fikirler(h)
+    return any((f := FIKIR_RE.search(str(v))) and f.group(0).upper() in hemen for v in kaynaklar)
 
 
 def katman(h: Harita, m: Madde, ters: dict[str, list[str]]) -> str:

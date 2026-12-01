@@ -80,10 +80,11 @@ kod: MOT-KOS
     - efor:: sonnet-medium
     - oncelik:: P0
     - kanit:: test: tests/test_onemsira.py 4/4 geçti; tam paket 1704 testten 1 kırık (test_harita_ekran metro yerleşimi, harita sayfasına dokunulmadı, çalışma ağacındaki başka değişiklik); onceki-test HEAD'de yalnız test_bekci + test_gizlilik kırık; ruff temiz; mypy temiz; dosya: motor/yolharitasi/onemsira.py, motor/yolharitasi/cli.py, tests/test_onemsira.py
-  - [ ] **61b** Fikrin "hemen" önceliği: karar cevabından ya da `yh fikir --oncelik`ten okunur, test [id:: mot-kos-61b] ^mot-kos-61b
+  - [x] **61b** Fikrin "hemen" önceliği: karar cevabından ya da `yh fikir --oncelik`ten okunur, test [id:: mot-kos-61b] ^mot-kos-61b
     - kaynak:: [[F-0041 Fikir yerleşince ve sorun planlanınca otomatik önem sıralaması]]
     - efor:: sonnet-medium
     - oncelik:: P0
+    - kanit:: test 1720/1720 OK; ruff ve mypy temiz; dosya: motor/yolharitasi/onemsira.py
   - [ ] **61c** `yh fikir yerlestir` sonunda `sira duzenle`; çıktıda düzenlenen madde sayısı, test [id:: mot-kos-61c] ^mot-kos-61c
     - kaynak:: [[F-0041 Fikir yerleşince ve sorun planlanınca otomatik önem sıralaması]]
     - efor:: sonnet-medium

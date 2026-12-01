@@ -5566,3 +5566,11 @@
 {"zaman": "2026-12-01T17:01:23+03:00", "olay": "kisi_commit", "ad": "MOT-KOS-43", "sha": "b471ec6", "dosya": 1}
 {"zaman": "2026-12-01T17:01:23+03:00", "olay": "kisi_commit", "ad": "YAY-HER-2i", "sha": "42a2f9d", "dosya": 4}
 {"zaman": "2026-12-01T17:01:23+03:00", "olay": "kisi_commit", "ad": "harita notları", "sha": "9976a11", "dosya": 4}
+{"zaman": "2026-12-01T17:05:30+03:00", "olay": "kisi_commit", "ad": "harita notları", "sha": "e747121", "dosya": 3}
+{"zaman": "2026-12-01T17:05:56+03:00", "olay": "kos_devret", "pid": 15964, "azami": 100, "kip": "kos"}
+{"zaman": "2026-12-01T17:05:56+03:00", "olay": "kos_sur_basla", "kip": "kos"}
+{"zaman": "2026-12-01T17:05:57+03:00", "olay": "basla", "id": "mot-kos-61b", "zorla": null, "oturum": null, "cakisma_onayli": null}
+{"zaman": "2026-12-01T17:05:58+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261201-170558", "sha": "5e20a8c72b", "neden": "MOT-KOS-61b öncesi"}
+{"zaman": "2026-12-01T17:17:58+03:00", "olay": "bitti_reddi", "id": "mot-kos-61b", "neden": "kanıt dosyası yok: motor/yolharitasi/onemsira.py:36"}
+{"zaman": "2026-12-01T17:18:02+03:00", "olay": "bitti", "id": "mot-kos-61b", "kanit": "test 1720/1720 OK; ruff ve mypy temiz; dosya: motor/yolharitasi/onemsira.py", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-12-01T17:18:10+03:00", "olay": "kos_kaydet", "id": "mot-kos-61b", "sonuc": "tamam", "ozet": "durum: bitti · Fikir \"hemen\" derse, ona bağlı işler artık sırada önde çıkıyor. Öncelik fikir komutuyla ya da karar cevabıyla verilebiliyor.", "arac": 31, "token": 1311384, "girdi": 62, "cache_okuma": 1261375, "cache_yazma": 49947, "cikti": 12823, "model": "claude-haiku-5-5,claude-sonnet-5-5", "kademe": "sonnet-medium", "deneme": 1, "isabet": {"onerilen": 0, "okunan": 9, "ortak": 0, "eksik": 9, "okunmayan": 0, "eksik_ornek": ["motor/yolharitasi/bilgi.py", "motor/yolharitasi/cli.py", "motor/yolharitasi/fikir.py", "motor/yolharitasi/harita.py", "motor/yolharitasi/onemsira.py"]}, "sure": 732}

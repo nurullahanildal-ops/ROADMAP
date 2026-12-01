@@ -38,6 +38,7 @@ BOLUMLER = (
     "Etki",
 )
 EN_AZ_DEPO = {"S": 2, "M": 3, "L": 5, "XL": 5}
+ONCELIKLER = ("hemen", "normal")
 KARARLAR = ("kullan", "uyarla", "ilham", "reddet")
 DEPO_RE = re.compile(r"^[A-Za-z0-9-]+/[A-Za-z0-9_.-]+$")
 
@@ -129,12 +130,24 @@ def _durum_yaz(k: Kart, durum: str, **ek: str) -> None:
     not_yaz(k.yol, n.satirlar)
 
 
-def ac(ayar: Ayar, baslik: str, amac: str = "", boyut: str = "", kaynak: str = "kisi") -> Kart:
+def oncelik_yaz(ayar: Ayar, fid: str, oncelik: str) -> Kart:
+    """Fikir önceliği (`hemen` | `normal`): kartın ön yüzüne `oncelik:` yazar; önem sırası "hemen"i okur (MOT-KOS-61b)."""
+    if oncelik not in ONCELIKLER:
+        raise YhHata("--oncelik hemen | normal")
+    k = kart_bul(ayar, fid)
+    _durum_yaz(k, k.durum, oncelik=oncelik)
+    olay.yaz(ayar.durum_dizini, "fikir", fikir=k.id, oncelik=oncelik)
+    return kart_oku(k.yol)
+
+
+def ac(ayar: Ayar, baslik: str, amac: str = "", boyut: str = "", kaynak: str = "kisi", oncelik: str = "") -> Kart:
     """Yakala: ucuz; araştırma sonra (§21.1)."""
     if kaynak not in ("kisi", "ajan"):
         raise YhHata("--kaynak kisi | ajan")
     if boyut and boyut not in EN_AZ_DEPO:
         raise YhHata("boyut S | M | L | XL")
+    if oncelik and oncelik not in ONCELIKLER:
+        raise YhHata("--oncelik hemen | normal")
     d = klasor(ayar, "fikir")
     en = max((int(m.group(1)) for y in d.glob("F-*.md") if (m := re.match(r"F-(\d+)", y.name))), default=0) if d.is_dir() else 0
     fid = f"F-{en + 1:04d}"
@@ -142,6 +155,8 @@ def ac(ayar: Ayar, baslik: str, amac: str = "", boyut: str = "", kaynak: str = "
     st = ["---", "tur: fikir", f"id: {fid}", "durum: taslak", f"kaynak: {kaynak}", f"tarih: {date.today().isoformat()}"]
     if boyut:
         st.append(f"boyut: {boyut}")
+    if oncelik:
+        st.append(f"oncelik: {oncelik}")
     st += ["---", f"# {fid} {baslik.strip()}", ""]
     for b in BOLUMLER:
         st += [f"## {b}", ""]
