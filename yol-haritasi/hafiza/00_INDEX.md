@@ -51,3 +51,4 @@
 - [[Önceden var olan test hatasında kanıta eşit olmayan NM yazma]] — yh bitti 'testler geçmemiş: 1670/1671' ile reddediyor, madde kapanmıyor
 - [[Zincir adımı çıktısına değişken blok koyma sonraki adımlar b]] — yh yarim <eylem> çıktısına yeni bilgi (ör. önce / sonra kıyası, zaman) eklenince
 - [[git-town bu makinede kurulamıyor (winget yok, exe Uygulama D]] — winget install git-town: No package found; GitHub sürümü git-town.exe çalıştırıl
+- [[Dış araç kurulumu önermeden önce imza ve Akıllı Uygulama Den]] — git-town kurulumu üç kez kişiye soruldu (K-0151, K-0152, K-0161), üç dış sorun a
