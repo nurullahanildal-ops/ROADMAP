@@ -24,10 +24,11 @@ kod: MOT-KOS
     - efor:: sonnet-medium
     - oncelik:: P0
     - kanit:: test 1730/1730 OK; ruff temiz; mypy temiz; dosya: motor/yolharitasi/hazirla.py, motor/yolharitasi/islem.py, tests/test_hazirla.py
-  - [ ] **62c** Ders önlem maddesi: yakalama satırının testte / kodda karşılığı yoksa P1, aynı ders bir kez, test [id:: mot-kos-62c] ^mot-kos-62c
+  - [x] **62c** Ders önlem maddesi: yakalama satırının testte / kodda karşılığı yoksa P1, aynı ders bir kez, test [id:: mot-kos-62c] ^mot-kos-62c
     - kaynak:: [[F-0042 Kos başında sorunları ve dersleri kendiliğinden planla]]
     - efor:: sonnet-medium
     - oncelik:: P0
+    - kanit:: test 1733/1733 OK; ruff temiz; mypy temiz; dosya: motor/yolharitasi/hazirla.py, tests/test_hazirla.py
   - [ ] **62d** `yh kos devret` başına bağlama, ardından `sira duzenle`; kos.md ve `/yh-kos` güncel, test [id:: mot-kos-62d] [dependsOn:: mot-kos-61a] ^mot-kos-62d
     - kaynak:: [[F-0042 Kos başında sorunları ve dersleri kendiliğinden planla]]
     - efor:: sonnet-medium

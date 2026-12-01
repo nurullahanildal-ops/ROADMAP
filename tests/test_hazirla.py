@@ -78,3 +78,37 @@ class HazirlaTesti(KasaTesti):
         self.assertEqual(a["sorun"], b["sorun"])
         self.assertEqual(len(self.harita().sorunlar), ns)
         self.assertEqual(len(hazirla.dis_bekleyenler(self.ayar)), 1)
+
+    def _ders(self, ad: str, yakala: str, taslak: bool = False) -> None:
+        yol = self.kok / ".yolharitasi.toml"
+        if "hafiza" not in yol.read_text(encoding="utf-8"):
+            ek = '\n[baglayicilar]\nhafiza = "yol-haritasi/hafiza"\n'
+            yol.write_text(yol.read_text(encoding="utf-8") + ek, encoding="utf-8")
+        (self.kok / "yol-haritasi" / "hafiza").mkdir(exist_ok=True)
+        ust = "---\ntaslak: evet\n---\n" if taslak else ""
+        self.not_yaz(f"hafiza/{ad}.md", f"{ust}# {ad}\n\n## Belirti\nb\n\n## Nasıl yakalanır\n{yakala}\n")
+
+    def test_ders_karsiliksiz_p1_bir_kez(self) -> None:
+        self._ders("ders-bir", "kos zincirinde ilk çağrı reddi; BE-SES-2")
+        plan = hazirla.dersleri_planla(self.ayar)
+        self.assertEqual([p.sorun for p in plan], ["ders-bir"])
+        m = self.harita().madde(plan[0].madde)
+        self.assertEqual(m.deger("oncelik"), "P1")
+        self.assertEqual(m.alanlar["ders"], ["ders-bir"])
+        self.assertEqual(hazirla.dersleri_planla(self.ayar), [])
+        self.assertEqual(len([x for x in self.harita().maddeler.values() if x.alanlar.get("ders")]), 1)
+
+    def test_ders_karsiligi_var_ya_da_taslak_atlanir(self) -> None:
+        (self.kok / "tests").mkdir()
+        (self.kok / "tests" / "test_x.py").write_text("def test_ornek_onlem(): pass\n", encoding="utf-8")
+        self._ders("ders-var", "`test_ornek_onlem` kırılır")
+        self._ders("ders-taslak", "kimse bilmiyor", taslak=True)
+        self._ders("ders-yok", "")
+        self.assertEqual(hazirla.dersleri_planla(self.ayar), [])
+
+    def test_ders_kuru_calisma_yazmaz(self) -> None:
+        self._ders("ders-bir", "gözle")
+        n = len(self.harita().maddeler)
+        self.assertEqual(len(hazirla.dersleri_planla(self.ayar, uygula=False)), 1)
+        self.assertEqual(len(self.harita().maddeler), n)
+
