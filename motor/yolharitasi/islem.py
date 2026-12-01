@@ -18,7 +18,7 @@ from .bicim import BITMIS, Madde, Not, alan_sil, alan_yaz, bagimli_ekle, kutu_de
 from .devir import efor_tablo
 from .harita import Harita, Sorun
 from .hata import YhHata
-from .sira import bekleme_nedeni, korunan_kapisi, onayli, plan_kapisi
+from .sira import bekleme_nedeni, korunan_kapisi, onayli, plan_kapisi, son_kapisi
 
 SORUN_TURLERI = ("engel", "hata", "karar", "dis", "borc", "guvenlik")
 BORC_ONCELIK = "P2"  # borç (eski bağımlılık, teknik borç) bloklamaz: çözüm sıraya normal öncelikle girer (MOT-BAS-2f)
@@ -182,6 +182,8 @@ def bitti(ayar: Ayar, kimlik: str, kanit: str) -> dict[str, Any]:
             kapali = korunan_kapisi(h, m) or plan_kapisi(h, m)
             if kapali:
                 raise YhHata(f"{m.kod} kapatılamaz: {kapali}")
+        elif kapali := son_kapisi(h, m):  # MOT-KOS-60d: zorla başlamış son evre maddesi de proje bitmeden kapanmaz
+            raise YhHata(f"{m.kod} kapatılamaz: {kapali}")
         if m.deger("kapi") == "kod" and not onayli(m):
             raise YhHata(
                 f"{m.kod} kapatılamaz: kod kapısını açan madde kişi onayı ister (onay:: yok); "
