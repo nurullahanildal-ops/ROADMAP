@@ -30,5 +30,12 @@
  ],
  "MOT-KOS-71D": [
   "tests/test_limit_dur_71d.py"
+ ],
+ "MOT-KOS-72A": [
+  "commands/yh-gece.md",
+  "commands/yh-kos.md",
+  "docs/TASARIM.md",
+  "motor/yolharitasi/kos.py",
+  "skills/yh/reference/kos.md"
  ]
 }

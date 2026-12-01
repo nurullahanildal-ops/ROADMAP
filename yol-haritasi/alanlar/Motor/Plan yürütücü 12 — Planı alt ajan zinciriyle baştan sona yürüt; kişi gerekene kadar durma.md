@@ -121,7 +121,7 @@ kod: MOT-KOS
     - kabul:: /yh-kos ve /yh-kos gece paralel ayarını okur; işçi sözleşmesi iş ağacını anlatır; TASARIM §5 §18 §26 güncel, §14 Sonra satırı kalkar; reference/kos.md güncel
     - boyut:: S
     - kanit:: test 214/214 (test_kos, test_ara, test_guvenlik_sozlesme); ruff temiz; mypy temiz; dosya: commands/yh-kos.md, commands/yh-gece.md, docs/TASARIM.md, skills/yh/reference/kos.md, motor/yolharitasi/kos.py
-  - [ ] **72b** Uçtan uca deneme ve gerçek ölçüm: sahte işçiyle üç iş, sonra seri ile paralel kıyas [id:: mot-kos-72b] [dependsOn:: mot-kos-72a] ^mot-kos-72b
+  - [x] **72b** Uçtan uca deneme ve gerçek ölçüm: sahte işçiyle üç iş, sonra seri ile paralel kıyas [id:: mot-kos-72b] [dependsOn:: mot-kos-72a] ^mot-kos-72b
     - kaynak:: [[F-0052 Paralel koşu çakışmayan 3 maddeyi ayrı iş ağaçlarında aynı anda yürüt]]
     - sade:: Üç işin aynı anda sorunsuz yürüdüğü denenir ve ne kadar hız kazandırdığı ölçülür.
     - efor:: sonnet-medium
@@ -130,6 +130,7 @@ kod: MOT-KOS
     - boyut:: M
     - kisi:: el
     - onay:: kişi 2026-12-01 önceden: onay (panelden, 2026-12-01) (K-0215)
+    - kanit:: test 1905/1905 (1 yeni: tests/test_uctan_uca_paralel_72b.py), ruff temiz, mypy temiz; dosya: tests/test_uctan_uca_paralel_72b.py
   - [ ] **72c** İki hesaba dağıtım: yuvalar hesaplar arasında, limiti dolan hesabın yuvası öbürüne geçer [id:: mot-kos-72c] [dependsOn:: mot-kos-72b] ^mot-kos-72c
     - kaynak:: [[F-0052 Paralel koşu çakışmayan 3 maddeyi ayrı iş ağaçlarında aynı anda yürüt]]
     - sade:: Ajanlar iki hesaba bölünür; biri sınıra gelince öbürü devam eder.
