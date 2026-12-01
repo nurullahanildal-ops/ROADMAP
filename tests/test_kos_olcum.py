@@ -96,7 +96,7 @@ class KaydetOlcumTesti(KasaTesti):
         self.assertEqual(k["sonuc"], "tamam")
         self.assertEqual((k["girdi"], k["cache_okuma"], k["cache_yazma"], k["cikti"], k["model"]), (2, 6, 4, 9, "x"))
         self.assertEqual(k["deneme"], 1)
-        self.assertIn(k["kademe"], kos.KADEMELER)
+        self.assertIn(k["kademe"], self.ayar.kademe.sira)
         self.assertGreaterEqual(int(str(k["sure"])), 29)
 
     def test_kapanmayan_deneme_sonuc_ve_sira_yazar(self) -> None:
