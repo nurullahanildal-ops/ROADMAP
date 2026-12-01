@@ -6,12 +6,13 @@ efor: opus-high
 ---
 # Başlangıç hattı (12. parça)
 
-- [ ] **80** Önlem: context-mode Agent istemini değiştirir, auto mod alt ajan çağrısını onaylamaz [id:: mot-bas-80] ^mot-bas-80
+- [x] **80** Önlem: context-mode Agent istemini değiştirir, auto mod alt ajan çağrısını onaylamaz [id:: mot-bas-80] ^mot-bas-80
   - oncelik:: P1
   - ders:: context-mode Agent istemini değiştirir, auto mod alt ajan ça
   - kaynak:: ders context-mode Agent istemini değiştirir, auto mod alt ajan ça
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
+  - kanit:: test 27/27 tests.test_eklenti; dosya: motor/yolharitasi/saglik.py; dosya: tests/test_eklenti.py
 - [ ] **81** Önlem: git-town bu makinede kurulamıyor (winget yok, exe Uygulama Denetimi'ne takılıyor) [id:: mot-bas-81] ^mot-bas-81
   - oncelik:: P1
   - ders:: git-town bu makinede kurulamıyor (winget yok, exe Uygulama D
