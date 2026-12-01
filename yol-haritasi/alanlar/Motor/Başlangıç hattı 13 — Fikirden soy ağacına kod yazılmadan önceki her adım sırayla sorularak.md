@@ -73,3 +73,9 @@ efor: opus-high
   - kaynak:: ders Dış araç kurulumu önermeden önce imza ve Akıllı Uygulama Den
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
+- [ ] **108** Önlem: Windows'ta pid canlılığı os.kill ile sorulmaz [id:: mot-bas-108] ^mot-bas-108
+  - oncelik:: P1
+  - ders:: Windows'ta pid canlılığı os.kill ile sorulmaz
+  - kaynak:: ders Windows'ta pid canlılığı os.kill ile sorulmaz
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium

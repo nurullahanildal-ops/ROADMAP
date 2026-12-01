@@ -19,3 +19,4 @@ kod: MOT-HRT
   - dosyalar:: motor/yolharitasi/harita_sayfa.py, tests/test_harita_ekran.py
   - sade:: Küçük ekranda harita sayfasının alt şeridi ilk görünüşte görünmüyor; test bu yüzden kırık.
   - bulundu:: mot-kos-67a
+  - oncelik:: P3

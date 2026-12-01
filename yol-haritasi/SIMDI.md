@@ -1,15 +1,15 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %87 (569 / 652 yaprak) · güncellendi 2026-12-01T21:38:23+03:00
+yol-haritasi · %87 (571 / 653 yaprak) · güncellendi 2026-12-01T22:07:07+03:00
 
-▶ **[[Plan yürütücü 12 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-68a|MOT-KOS-68a]]** Dosya tahmini ve geriye dönük ölçüm: metin, komut ve kardeş geçmişi sinyalleri, üretilen tahmin dosyası · sırada
-  Motor › Plan yürütücü (12. parça) › 68 › 68a
+▶ **[[Plan yürütücü 12 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-67b|MOT-KOS-67b]]** Paralel çakışma kuralı: dosya bilgisi varsa aynı alan serbest, yoksa çakışır; ortak dosyalar; paralel hayır alanı · sırada
+  Motor › Plan yürütücü (12. parça) › 67 › 67b
 
 ## Sırada
 
-1. [[Plan yürütücü 12 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-68a|MOT-KOS-68a]] Dosya tahmini ve geriye dönük ölçüm: metin, komut ve kardeş geçmişi sinyalleri, üretilen tahmin dosyası
-2. [[Plan yürütücü 12 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-67b|MOT-KOS-67b]] Paralel çakışma kuralı: dosya bilgisi varsa aynı alan serbest, yoksa çakışır; ortak dosyalar; paralel hayır alanı
+1. [[Plan yürütücü 12 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-67b|MOT-KOS-67b]] Paralel çakışma kuralı: dosya bilgisi varsa aynı alan serbest, yoksa çakışır; ortak dosyalar; paralel hayır alanı
+2. [[Plan yürütücü 12 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-68b|MOT-KOS-68b]] Öğrenme ve yeni maddede dosya listesi: biten işin gerçek dosyaları kayda geçer
 3. [[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-82|MOT-BAS-82]] Önlem: Harita koşuda eski kalıyor
 4. [[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-83|MOT-BAS-83]] Önlem: Harita tasarımı tarayıcıya göre yapıldı, hedef VS Code eklentisi
 5. [[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-84|MOT-BAS-84]] Önlem: Hat aşaması çocukları tek tek kapanınca aşama erken biter
@@ -19,4 +19,4 @@ yol-haritasi · %87 (569 / 652 yaprak) · güncellendi 2026-12-01T21:38:23+03:00
 9. [[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-88|MOT-BAS-88]] Önlem: Kanıtta dosya yolu boşluk içeremez
 10. [[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-89|MOT-BAS-89]] Önlem: Kaynak düzenlemede Bash heredoc ters bölüyü yutar; yeni test adı var olan dosyayı ezebilir
 
-Biten / iptal yaprak: 576
+Biten / iptal yaprak: 578

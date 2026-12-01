@@ -1,0 +1,178 @@
+{
+ "MOT-BAS-100": [
+  "motor/yolharitasi/islem.py",
+  "tests/test_islem.py"
+ ],
+ "MOT-BAS-101": [
+  "motor/yolharitasi/islem.py",
+  "tests/test_islem.py"
+ ],
+ "MOT-BAS-102": [
+  "motor/yolharitasi/toplama.py",
+  "motor/yolharitasi/islem.py",
+  "tests/test_islem.py"
+ ],
+ "MOT-BAS-103": [
+  "motor/yolharitasi/metin.py",
+  "motor/yolharitasi/islem.py",
+  "tests/test_islem.py"
+ ],
+ "MOT-BAS-104": [
+  "motor/yolharitasi/islem.py",
+  "tests/test_islem.py"
+ ],
+ "MOT-BAS-105": [
+  "motor/yolharitasi/islem.py",
+  "tests/test_islem.py"
+ ],
+ "MOT-BAS-106": [
+  "motor/yolharitasi/dosya.py",
+  "motor/yolharitasi/islem.py",
+  "tests/test_islem.py"
+ ],
+ "MOT-BAS-107": [
+  "motor/yolharitasi/islem.py",
+  "tests/test_islem.py"
+ ],
+ "MOT-BAS-108": [
+  "motor/yolharitasi/islem.py",
+  "tests/test_islem.py"
+ ],
+ "MOT-BAS-71a": [
+  "motor/yolharitasi/kanca.py"
+ ],
+ "MOT-BAS-71e": [
+  "skills/yh/reference/hat.md"
+ ],
+ "MOT-BAS-72a": [
+  "motor/yolharitasi/metin.py"
+ ],
+ "MOT-BAS-72b": [
+  "motor/yolharitasi/dosya.py",
+  "motor/yolharitasi/cli.py"
+ ],
+ "MOT-BAS-72c": [
+  "motor/yolharitasi/metin.py"
+ ],
+ "MOT-BAS-73": [
+  "motor/yolharitasi/sorgu.py",
+  "tests/test_acik_stdin.py",
+  "tests/test_kos.py"
+ ],
+ "MOT-BAS-74": [
+  "motor/yolharitasi/sorgu.py",
+  "tests/test_acik_stdin.py",
+  "tests/test_kos.py"
+ ],
+ "MOT-BAS-82": [
+  "motor/yolharitasi/harita.py"
+ ],
+ "MOT-BAS-83": [
+  "motor/yolharitasi/harita.py"
+ ],
+ "MOT-BAS-87": [
+  "motor/yolharitasi/dosya.py"
+ ],
+ "MOT-BAS-88": [
+  "motor/yolharitasi/dosya.py"
+ ],
+ "MOT-BAS-98": [
+  "motor/yolharitasi/cli.py",
+  "motor/yolharitasi/islem.py",
+  "tests/test_islem.py"
+ ],
+ "MOT-BAS-99": [
+  "motor/yolharitasi/fikir.py",
+  "motor/yolharitasi/islem.py",
+  "tests/test_islem.py"
+ ],
+ "MOT-BEY-9a": [
+  "motor/yolharitasi/olay.py"
+ ],
+ "MOT-BEY-9b": [
+  "motor/yolharitasi/devir.py",
+  "motor/yolharitasi/yeniden.py"
+ ],
+ "MOT-CEK-16a": [
+  "motor/yolharitasi/ayar.py",
+  "motor/yolharitasi/dosya.py"
+ ],
+ "MOT-KOS-63b": [
+  "motor/yolharitasi/devir.py",
+  "motor/yolharitasi/kos.py",
+  "tests/test_kos.py"
+ ],
+ "MOT-KOS-64c": [
+  "motor/yolharitasi/dosya.py"
+ ],
+ "MOT-KOS-68a": [
+  "motor/yolharitasi/dosya.py",
+  "motor/yolharitasi/metin.py",
+  "motor/yolharitasi/cli.py"
+ ],
+ "MOT-KOS-68b": [
+  "motor/yolharitasi/dosya.py",
+  "motor/yolharitasi/fikir.py"
+ ],
+ "MOT-KOS-69a": [
+  "motor/yolharitasi/dosya.py",
+  "motor/yolharitasi/cli.py"
+ ],
+ "MOT-KOS-70b": [
+  "motor/yolharitasi/ayar.py",
+  "motor/yolharitasi/taban.py",
+  "motor/yolharitasi/cli.py"
+ ],
+ "MOT-KOS-71a": [
+  "motor/yolharitasi/dosya.py"
+ ],
+ "MOT-KOS-71b": [
+  "motor/yolharitasi/sahiplik.py"
+ ],
+ "MOT-KOS-71c": [
+  "motor/yolharitasi/yeniden.py"
+ ],
+ "MOT-KOS-71d": [
+  "motor/yolharitasi/istek.py",
+  "motor/yolharitasi/cli.py"
+ ],
+ "MOT-KOS-72a": [
+  "skills/yh/reference/kos.md"
+ ],
+ "MOT-KOS-72b": [
+  "motor/yolharitasi/dogrula.py",
+  "motor/yolharitasi/cli.py"
+ ],
+ "MOT-SRG-10a": [
+  "motor/yolharitasi/cli.py"
+ ],
+ "MOT-SRG-10c": [
+  "motor/yolharitasi/cli.py"
+ ],
+ "MOT-SRG-11b": [
+  "motor/yolharitasi/yeniden.py"
+ ],
+ "MOT-SRG-11c": [
+  "motor/yolharitasi/sorgu.py"
+ ],
+ "YAY-HER-13": [
+  "motor/yolharitasi/dosya.py",
+  "motor/yolharitasi/ikinci.py"
+ ],
+ "YAY-HER-15": [
+  "motor/yolharitasi/harita.py",
+  "motor/yolharitasi/sorgu.py"
+ ],
+ "YAY-HER-16b": [
+  "motor/yolharitasi/istek.py",
+  "motor/yolharitasi/cli.py"
+ ],
+ "YAY-HER-1m": [
+  "motor/yolharitasi/gizlilik.py",
+  "docs/YAYIN-METNI.md",
+  "motor/yolharitasi/harita.py",
+  "motor/yolharitasi/ikinci.py",
+  "README.en.md",
+  "tests/test_gizlilik.py"
+ ]
+}
