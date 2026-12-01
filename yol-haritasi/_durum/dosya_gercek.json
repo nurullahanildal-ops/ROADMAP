@@ -5,6 +5,11 @@
  "MOT-BAS-84": [
   "tests/test_hat.py"
  ],
+ "MOT-BAS-85": [
+  "motor/yolharitasi/kos.py",
+  "tests/test_heredoc_ters_bolu_85.py",
+  "tests/test_kos.py"
+ ],
  "MOT-KOS-70A": [
   ".gitignore",
   "motor/yolharitasi/is_agaci.py",

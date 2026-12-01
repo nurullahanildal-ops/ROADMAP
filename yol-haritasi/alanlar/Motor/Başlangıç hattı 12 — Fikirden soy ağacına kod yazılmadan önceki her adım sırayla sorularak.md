@@ -48,12 +48,13 @@ efor: opus-high
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
   - kanit:: test 2/2 tests/test_heredoc_ters_bolu_85.py; test 194 kos (2 kok testi güncellendi); ruff temiz; dosya: motor/yolharitasi/kos.py, tests/test_heredoc_ters_bolu_85.py, tests/test_kos.py
-- [ ] **86** Önlem: İkinci proje plan dosyası şişti ve çelişti [id:: mot-bas-86] ^mot-bas-86
+- [x] **86** Önlem: İkinci proje plan dosyası şişti ve çelişti [id:: mot-bas-86] ^mot-bas-86
   - oncelik:: P1
   - ders:: İkinci proje plan dosyası şişti ve çelişti
   - kaynak:: ders İkinci proje plan dosyası şişti ve çelişti
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
+  - kanit:: test: tests/test_acilis_butcesi_86.py 2/2 geçti; ruff temiz; dosya: tests/test_acilis_butcesi_86.py
 - [ ] **87** Önlem: Kanıtta boşluklu dosya yolu kesilir [id:: mot-bas-87] ^mot-bas-87
   - oncelik:: P1
   - ders:: Kanıtta boşluklu dosya yolu kesilir
