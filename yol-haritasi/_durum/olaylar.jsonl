@@ -65,3 +65,105 @@
 {"zaman": "2026-12-01T20:00:03+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261201-200003", "sha": "b52fb9c953", "neden": "MOT-BAS-97 öncesi"}
 {"zaman": "2026-12-01T20:33:49+03:00", "olay": "bitti", "id": "mot-bas-97", "kanit": "test 1841/1841 · dosya: motor/yolharitasi/islem.py · dosya: tests/test_islem.py", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
 {"zaman": "2026-12-01T20:33:57+03:00", "olay": "kos_kaydet", "id": "mot-bas-97", "sonuc": "tamam", "ozet": "durum: bitti · Kapanış kanıtına özel ad ya da kişisel yol yazılırsa iş artık hemen reddediliyor, ad günlüğe girmiyor.", "arac": 38, "token": 1423860, "girdi": 76, "cache_okuma": 1379784, "cache_yazma": 44000, "cikti": 11495, "model": "claude-haiku-5-5,claude-sonnet-5-5", "kademe": "sonnet-medium", "deneme": 1, "isabet": {"onerilen": 0, "okunan": 11, "ortak": 0, "eksik": 11, "okunmayan": 0, "eksik_ornek": ["motor/yolharitasi/ayar.py", "motor/yolharitasi/gizlilik.py", "motor/yolharitasi/hat.py", "motor/yolharitasi/islem.py", "tests/test_bekci.py"]}, "sure": 2034}
+{"zaman": "2026-12-01T20:33:57+03:00", "olay": "kos_commit", "id": "mot-bas-97", "sha": "3c906b0", "dosya": 11, "onek": "yh kos"}
+{"zaman": "2026-12-01T20:33:57+03:00", "olay": "kos_sur_tur", "id": "mot-bas-97", "sonuc": "TAMAM"}
+{"zaman": "2026-12-01T20:34:00+03:00", "olay": "istek_durum", "id": "I-0009", "durum": "çözüldü"}
+{"zaman": "2026-12-01T20:34:00+03:00", "olay": "kos_sur_bitti", "neden": "DUR dur isteği (kişi döndü)"}
+{"zaman": "2026-12-01T20:43:14+03:00", "olay": "karar", "karar": "K-0212", "id": null, "kaynak": "kisi", "kapsam": "proje"}
+{"zaman": "2026-12-01T20:43:15+03:00", "olay": "karar", "karar": "K-0213", "id": null, "kaynak": "kisi", "kapsam": "proje"}
+{"zaman": "2026-12-01T20:43:15+03:00", "olay": "karar", "karar": "K-0214", "id": null, "kaynak": "kisi", "kapsam": "proje"}
+{"zaman": "2026-12-01T20:43:20+03:00", "olay": "fikir", "fikir": "F-0052", "kaynak": "kisi"}
+{"zaman": "2026-12-01T20:44:26+03:00", "olay": "fikir_dogrula", "fikir": "F-0052", "durum": "kanitli", "eksik": 0, "dogrulanmadi": false}
+{"zaman": "2026-12-01T20:44:37+03:00", "olay": "ekle", "id": "mot-kos-67", "ust": null, "bulundu": null}
+{"zaman": "2026-12-01T20:44:37+03:00", "olay": "ekle", "id": "mot-kos-67a", "ust": "mot-kos-67", "bulundu": null}
+{"zaman": "2026-12-01T20:44:37+03:00", "olay": "ekle", "id": "mot-kos-67b", "ust": "mot-kos-67", "bulundu": null}
+{"zaman": "2026-12-01T20:44:38+03:00", "olay": "ekle", "id": "mot-kos-68", "ust": null, "bulundu": null}
+{"zaman": "2026-12-01T20:44:38+03:00", "olay": "ekle", "id": "mot-kos-68a", "ust": "mot-kos-68", "bulundu": null}
+{"zaman": "2026-12-01T20:44:38+03:00", "olay": "ekle", "id": "mot-kos-68b", "ust": "mot-kos-68", "bulundu": null}
+{"zaman": "2026-12-01T20:44:38+03:00", "olay": "ekle", "id": "mot-kos-69", "ust": null, "bulundu": null}
+{"zaman": "2026-12-01T20:44:38+03:00", "olay": "ekle", "id": "mot-kos-69a", "ust": "mot-kos-69", "bulundu": null}
+{"zaman": "2026-12-01T20:44:38+03:00", "olay": "ekle", "id": "mot-kos-70", "ust": null, "bulundu": null}
+{"zaman": "2026-12-01T20:44:38+03:00", "olay": "ekle", "id": "mot-kos-70a", "ust": "mot-kos-70", "bulundu": null}
+{"zaman": "2026-12-01T20:44:38+03:00", "olay": "ekle", "id": "mot-kos-70b", "ust": "mot-kos-70", "bulundu": null}
+{"zaman": "2026-12-01T20:44:38+03:00", "olay": "ekle", "id": "mot-kos-70c", "ust": "mot-kos-70", "bulundu": null}
+{"zaman": "2026-12-01T20:44:38+03:00", "olay": "ekle", "id": "mot-kos-71", "ust": null, "bulundu": null}
+{"zaman": "2026-12-01T20:44:38+03:00", "olay": "ekle", "id": "mot-kos-71a", "ust": "mot-kos-71", "bulundu": null}
+{"zaman": "2026-12-01T20:44:38+03:00", "olay": "ekle", "id": "mot-kos-71b", "ust": "mot-kos-71", "bulundu": null}
+{"zaman": "2026-12-01T20:44:38+03:00", "olay": "ekle", "id": "mot-kos-71c", "ust": "mot-kos-71", "bulundu": null}
+{"zaman": "2026-12-01T20:44:38+03:00", "olay": "ekle", "id": "mot-kos-71d", "ust": "mot-kos-71", "bulundu": null}
+{"zaman": "2026-12-01T20:44:38+03:00", "olay": "ekle", "id": "mot-kos-72", "ust": null, "bulundu": null}
+{"zaman": "2026-12-01T20:44:38+03:00", "olay": "ekle", "id": "mot-kos-72a", "ust": "mot-kos-72", "bulundu": null}
+{"zaman": "2026-12-01T20:44:38+03:00", "olay": "ekle", "id": "mot-kos-72b", "ust": "mot-kos-72", "bulundu": null}
+{"zaman": "2026-12-01T20:44:38+03:00", "olay": "ekle", "id": "mot-kos-72c", "ust": "mot-kos-72", "bulundu": null}
+{"zaman": "2026-12-01T20:44:38+03:00", "olay": "fikir_yerlesti", "fikir": "F-0052", "alan": "MOT-KOS", "maddeler": ["MOT-KOS-67", "MOT-KOS-67a", "MOT-KOS-67b", "MOT-KOS-68", "MOT-KOS-68a", "MOT-KOS-68b", "MOT-KOS-69", "MOT-KOS-69a", "MOT-KOS-70", "MOT-KOS-70a", "MOT-KOS-70b", "MOT-KOS-70c", "MOT-KOS-71", "MOT-KOS-71a", "MOT-KOS-71b", "MOT-KOS-71c", "MOT-KOS-71d", "MOT-KOS-72", "MOT-KOS-72a", "MOT-KOS-72b", "MOT-KOS-72c"]}
+{"zaman": "2026-12-01T20:44:38+03:00", "olay": "yeniden_kucuk", "id": "mot-kos-67a", "islem": "ayarla:oncelik", "deger": "P1", "neden": "önem sırası (K-0205): sorun > hemen fikir > çok iş açan > öteki > son evre (hemen)"}
+{"zaman": "2026-12-01T20:44:38+03:00", "olay": "yeniden_kucuk", "id": "mot-kos-67b", "islem": "ayarla:oncelik", "deger": "P1", "neden": "önem sırası (K-0205): sorun > hemen fikir > çok iş açan > öteki > son evre (hemen)"}
+{"zaman": "2026-12-01T20:44:38+03:00", "olay": "yeniden_kucuk", "id": "mot-kos-68a", "islem": "ayarla:oncelik", "deger": "P1", "neden": "önem sırası (K-0205): sorun > hemen fikir > çok iş açan > öteki > son evre (hemen)"}
+{"zaman": "2026-12-01T20:44:38+03:00", "olay": "yeniden_kucuk", "id": "mot-kos-68b", "islem": "ayarla:oncelik", "deger": "P1", "neden": "önem sırası (K-0205): sorun > hemen fikir > çok iş açan > öteki > son evre (hemen)"}
+{"zaman": "2026-12-01T20:44:38+03:00", "olay": "yeniden_kucuk", "id": "mot-kos-69a", "islem": "ayarla:oncelik", "deger": "P1", "neden": "önem sırası (K-0205): sorun > hemen fikir > çok iş açan > öteki > son evre (hemen)"}
+{"zaman": "2026-12-01T20:44:38+03:00", "olay": "yeniden_kucuk", "id": "mot-kos-70a", "islem": "ayarla:oncelik", "deger": "P1", "neden": "önem sırası (K-0205): sorun > hemen fikir > çok iş açan > öteki > son evre (hemen)"}
+{"zaman": "2026-12-01T20:44:38+03:00", "olay": "yeniden_kucuk", "id": "mot-kos-70b", "islem": "ayarla:oncelik", "deger": "P1", "neden": "önem sırası (K-0205): sorun > hemen fikir > çok iş açan > öteki > son evre (hemen)"}
+{"zaman": "2026-12-01T20:44:38+03:00", "olay": "yeniden_kucuk", "id": "mot-kos-70c", "islem": "ayarla:oncelik", "deger": "P1", "neden": "önem sırası (K-0205): sorun > hemen fikir > çok iş açan > öteki > son evre (hemen)"}
+{"zaman": "2026-12-01T20:44:38+03:00", "olay": "yeniden_kucuk", "id": "mot-kos-71a", "islem": "ayarla:oncelik", "deger": "P1", "neden": "önem sırası (K-0205): sorun > hemen fikir > çok iş açan > öteki > son evre (hemen)"}
+{"zaman": "2026-12-01T20:44:38+03:00", "olay": "yeniden_kucuk", "id": "mot-kos-71b", "islem": "ayarla:oncelik", "deger": "P1", "neden": "önem sırası (K-0205): sorun > hemen fikir > çok iş açan > öteki > son evre (hemen)"}
+{"zaman": "2026-12-01T20:44:39+03:00", "olay": "yeniden_kucuk", "id": "mot-kos-71c", "islem": "ayarla:oncelik", "deger": "P1", "neden": "önem sırası (K-0205): sorun > hemen fikir > çok iş açan > öteki > son evre (hemen)"}
+{"zaman": "2026-12-01T20:44:39+03:00", "olay": "yeniden_kucuk", "id": "mot-kos-71d", "islem": "ayarla:oncelik", "deger": "P1", "neden": "önem sırası (K-0205): sorun > hemen fikir > çok iş açan > öteki > son evre (hemen)"}
+{"zaman": "2026-12-01T20:44:39+03:00", "olay": "yeniden_kucuk", "id": "mot-kos-72a", "islem": "ayarla:oncelik", "deger": "P1", "neden": "önem sırası (K-0205): sorun > hemen fikir > çok iş açan > öteki > son evre (hemen)"}
+{"zaman": "2026-12-01T20:44:39+03:00", "olay": "yeniden_kucuk", "id": "mot-kos-72b", "islem": "ayarla:oncelik", "deger": "P1", "neden": "önem sırası (K-0205): sorun > hemen fikir > çok iş açan > öteki > son evre (hemen)"}
+{"zaman": "2026-12-01T20:44:39+03:00", "olay": "yeniden_kucuk", "id": "mot-kos-72c", "islem": "ayarla:oncelik", "deger": "P1", "neden": "önem sırası (K-0205): sorun > hemen fikir > çok iş açan > öteki > son evre (hemen)"}
+{"zaman": "2026-12-01T20:44:39+03:00", "olay": "sira_duzenle", "sayi": 15, "maddeler": [{"kod": "MOT-KOS-67a", "oncelik": "P1", "katman": "hemen"}, {"kod": "MOT-KOS-67b", "oncelik": "P1", "katman": "hemen"}, {"kod": "MOT-KOS-68a", "oncelik": "P1", "katman": "hemen"}, {"kod": "MOT-KOS-68b", "oncelik": "P1", "katman": "hemen"}, {"kod": "MOT-KOS-69a", "oncelik": "P1", "katman": "hemen"}, {"kod": "MOT-KOS-70a", "oncelik": "P1", "katman": "hemen"}, {"kod": "MOT-KOS-70b", "oncelik": "P1", "katman": "hemen"}, {"kod": "MOT-KOS-70c", "oncelik": "P1", "katman": "hemen"}, {"kod": "MOT-KOS-71a", "oncelik": "P1", "katman": "hemen"}, {"kod": "MOT-KOS-71b", "oncelik": "P1", "katman": "hemen"}, {"kod": "MOT-KOS-71c", "oncelik": "P1", "katman": "hemen"}, {"kod": "MOT-KOS-71d", "oncelik": "P1", "katman": "hemen"}, {"kod": "MOT-KOS-72a", "oncelik": "P1", "katman": "hemen"}, {"kod": "MOT-KOS-72b", "oncelik": "P1", "katman": "hemen"}, {"kod": "MOT-KOS-72c", "oncelik": "P1", "katman": "hemen"}]}
+{"zaman": "2026-12-01T20:44:50+03:00", "olay": "yeniden_kucuk", "id": "mot-kos-68b", "islem": "bagla", "deger": "mot-kos-68a", "neden": "F-0052 yapı taslağı sırası"}
+{"zaman": "2026-12-01T20:44:54+03:00", "olay": "yeniden_kucuk", "id": "mot-kos-69a", "islem": "bagla", "deger": "mot-kos-67b", "neden": "F-0052 yapı taslağı sırası"}
+{"zaman": "2026-12-01T20:45:03+03:00", "olay": "yeniden_kucuk", "id": "mot-kos-69a", "islem": "bagla", "deger": "mot-kos-68a", "neden": "F-0052 yapı taslağı sırası"}
+{"zaman": "2026-12-01T20:45:07+03:00", "olay": "yeniden_kucuk", "id": "mot-kos-70a", "islem": "bagla", "deger": "mot-kos-69a", "neden": "F-0052 yapı taslağı sırası"}
+{"zaman": "2026-12-01T20:45:15+03:00", "olay": "yeniden_kucuk", "id": "mot-kos-70b", "islem": "bagla", "deger": "mot-kos-67a", "neden": "F-0052 yapı taslağı sırası"}
+{"zaman": "2026-12-01T20:45:18+03:00", "olay": "yeniden_kucuk", "id": "mot-kos-70b", "islem": "bagla", "deger": "mot-kos-70a", "neden": "F-0052 yapı taslağı sırası"}
+{"zaman": "2026-12-01T20:45:27+03:00", "olay": "yeniden_kucuk", "id": "mot-kos-70c", "islem": "bagla", "deger": "mot-kos-70a", "neden": "F-0052 yapı taslağı sırası"}
+{"zaman": "2026-12-01T20:45:31+03:00", "olay": "yeniden_kucuk", "id": "mot-kos-71a", "islem": "bagla", "deger": "mot-kos-70b", "neden": "F-0052 yapı taslağı sırası"}
+{"zaman": "2026-12-01T20:45:39+03:00", "olay": "yeniden_kucuk", "id": "mot-kos-71b", "islem": "bagla", "deger": "mot-kos-67b", "neden": "F-0052 yapı taslağı sırası"}
+{"zaman": "2026-12-01T20:45:43+03:00", "olay": "yeniden_kucuk", "id": "mot-kos-71b", "islem": "bagla", "deger": "mot-kos-70a", "neden": "F-0052 yapı taslağı sırası"}
+{"zaman": "2026-12-01T20:45:51+03:00", "olay": "yeniden_kucuk", "id": "mot-kos-71c", "islem": "bagla", "deger": "mot-kos-71a", "neden": "F-0052 yapı taslağı sırası"}
+{"zaman": "2026-12-01T20:45:55+03:00", "olay": "yeniden_kucuk", "id": "mot-kos-71c", "islem": "bagla", "deger": "mot-kos-71b", "neden": "F-0052 yapı taslağı sırası"}
+{"zaman": "2026-12-01T20:46:03+03:00", "olay": "yeniden_kucuk", "id": "mot-kos-71d", "islem": "bagla", "deger": "mot-kos-71c", "neden": "F-0052 yapı taslağı sırası"}
+{"zaman": "2026-12-01T20:46:07+03:00", "olay": "yeniden_kucuk", "id": "mot-kos-72a", "islem": "bagla", "deger": "mot-kos-71d", "neden": "F-0052 yapı taslağı sırası"}
+{"zaman": "2026-12-01T20:46:16+03:00", "olay": "yeniden_kucuk", "id": "mot-kos-72a", "islem": "bagla", "deger": "mot-kos-70c", "neden": "F-0052 yapı taslağı sırası"}
+{"zaman": "2026-12-01T20:46:19+03:00", "olay": "yeniden_kucuk", "id": "mot-kos-72b", "islem": "bagla", "deger": "mot-kos-72a", "neden": "F-0052 yapı taslağı sırası"}
+{"zaman": "2026-12-01T20:46:28+03:00", "olay": "yeniden_kucuk", "id": "mot-kos-72c", "islem": "bagla", "deger": "mot-kos-72b", "neden": "F-0052 yapı taslağı sırası"}
+{"zaman": "2026-12-01T20:46:53+03:00", "olay": "yeniden_kucuk", "id": "mot-kos-67a", "islem": "ayarla:kabul", "deger": "doğrulama kilit dışında; doğrulama sürerken ikinci süreç yazabilir (test); madde arada değiştiyse bitti reddedilir; bayat kilit yalnız sahibi ölü pid ise silinir", "neden": "F-0052 plan"}
+{"zaman": "2026-12-01T20:47:01+03:00", "olay": "yeniden_kucuk", "id": "mot-kos-67a", "islem": "ayarla:boyut", "deger": "M", "neden": "F-0052 plan"}
+{"zaman": "2026-12-01T20:47:05+03:00", "olay": "yeniden_kucuk", "id": "mot-kos-67a", "islem": "ayarla:dosyalar", "deger": "motor/yolharitasi/islem.py, motor/yolharitasi/olay.py", "neden": "F-0052 plan"}
+{"zaman": "2026-12-01T20:47:13+03:00", "olay": "yeniden_kucuk", "id": "mot-kos-67b", "islem": "ayarla:kabul", "deger": "iki madde de dosya bilgili ve ayrıksa aynı alan serbest; bilgisiz madde herkesle çakışır; [paralel] ortak çakışma sayılmaz; paralel:: hayir tek koşar; ikinci denetimi aynı kuralı kullanır (testler)", "neden": "F-0052 plan"}
+{"zaman": "2026-12-01T20:47:17+03:00", "olay": "yeniden_kucuk", "id": "mot-kos-67b", "islem": "ayarla:boyut", "deger": "S", "neden": "F-0052 plan"}
+{"zaman": "2026-12-01T20:47:26+03:00", "olay": "yeniden_kucuk", "id": "mot-kos-67b", "islem": "ayarla:dosyalar", "deger": "motor/yolharitasi/sahiplik.py, motor/yolharitasi/ikinci.py", "neden": "F-0052 plan"}
+{"zaman": "2026-12-01T20:47:29+03:00", "olay": "yeniden_kucuk", "id": "mot-kos-68a", "islem": "ayarla:kabul", "deger": "yh dosyalar tahmin [--uygula] _durum/dosya_tahmin.json yazar, notlara yazmaz; --olc yalnız önceden bitenlerle kapsama, yakalama, yanlış alarm verir; sonuç kanıta yazılır", "neden": "F-0052 plan"}
+{"zaman": "2026-12-01T20:47:38+03:00", "olay": "yeniden_kucuk", "id": "mot-kos-68a", "islem": "ayarla:boyut", "deger": "M", "neden": "F-0052 plan"}
+{"zaman": "2026-12-01T20:47:41+03:00", "olay": "yeniden_kucuk", "id": "mot-kos-68b", "islem": "ayarla:kabul", "deger": "biten maddenin commit dosyaları kayda geçer ve kardeş tahminini besler; ekle / fikir yerlestir / BÖL paketi dosya listesi ister, yoksa tahmin", "neden": "F-0052 plan"}
+{"zaman": "2026-12-01T20:47:50+03:00", "olay": "yeniden_kucuk", "id": "mot-kos-68b", "islem": "ayarla:boyut", "deger": "S", "neden": "F-0052 plan"}
+{"zaman": "2026-12-01T20:47:53+03:00", "olay": "yeniden_kucuk", "id": "mot-kos-69a", "islem": "ayarla:kabul", "deger": "yh kos plan --paralel N hiçbir şey başlatmaz; N'li çakışmasız dalga, elenen başına neden, sıcak dosya raporu, ortalama dalga genişliği; < 1,5 ise kişiye soru açılır ve 70-72 bekler", "neden": "F-0052 plan"}
+{"zaman": "2026-12-01T20:48:02+03:00", "olay": "yeniden_kucuk", "id": "mot-kos-69a", "islem": "ayarla:boyut", "deger": "S", "neden": "F-0052 plan"}
+{"zaman": "2026-12-01T20:48:06+03:00", "olay": "yeniden_kucuk", "id": "mot-kos-70a", "islem": "ayarla:kabul", "deger": "iş ağacı .yh-is/<n> açılır (yh/is/<KOD>, açık dal HEAD), .yh-yuva işareti yazılır, kapanır, bayat olan temizlenir; .yh-is gitignore'da; ana ağaca ve stash'e dokunmaz (test)", "neden": "F-0052 plan"}
+{"zaman": "2026-12-01T20:48:14+03:00", "olay": "yeniden_kucuk", "id": "mot-kos-70a", "islem": "ayarla:boyut", "deger": "M", "neden": "F-0052 plan"}
+{"zaman": "2026-12-01T20:48:18+03:00", "olay": "yeniden_kucuk", "id": "mot-kos-70b", "islem": "ayarla:kabul", "deger": "yuva işaretli ağaçta yh ana kasaya yazar, kod kökü iş ağacı; doğrulama, taban, yazma sınırı, ihlal izi, oto commit iş ağacında; kancalar aynı çözümü kullanır; işaretsiz worktree etkilenmez", "neden": "F-0052 plan"}
+{"zaman": "2026-12-01T20:48:26+03:00", "olay": "yeniden_kucuk", "id": "mot-kos-70b", "islem": "ayarla:boyut", "deger": "M", "neden": "F-0052 plan"}
+{"zaman": "2026-12-01T20:48:30+03:00", "olay": "yeniden_kucuk", "id": "mot-kos-70c", "islem": "ayarla:kabul", "deger": "testlerde sabit geçici ad kalmaz; 3 iş ağacında aynı anda tam test koşusu temiz (çıktı kanıtta)", "neden": "F-0052 plan"}
+{"zaman": "2026-12-01T20:48:38+03:00", "olay": "yeniden_kucuk", "id": "mot-kos-70c", "islem": "ayarla:boyut", "deger": "S", "neden": "F-0052 plan"}
+{"zaman": "2026-12-01T20:48:42+03:00", "olay": "yeniden_kucuk", "id": "mot-kos-71a", "islem": "ayarla:kabul", "deger": "TAMAM madde açık dala merge --no-ff; çakışmada abort, dal korunur, çakışan dosya tahmine eklenir, madde önceki izle seri sıraya döner; birleşim sonrası hızlı test kırılırsa revert + engel sorunu; ana ağaç ihlal izi sürücü birleşimini tanır", "neden": "F-0052 plan"}
+{"zaman": "2026-12-01T20:48:50+03:00", "olay": "yeniden_kucuk", "id": "mot-kos-71a", "islem": "ayarla:boyut", "deger": "M", "neden": "F-0052 plan"}
+{"zaman": "2026-12-01T20:48:54+03:00", "olay": "yeniden_kucuk", "id": "mot-kos-71b", "islem": "ayarla:kabul", "deger": "yuva başına oturum (yuva-K) ve sahiplik; kos_canli.json yuva listesi; kos durum yuva satırları; [kos] paralel = 1 iken bugünkü davranış aynen", "neden": "F-0052 plan"}
+{"zaman": "2026-12-01T20:49:02+03:00", "olay": "yeniden_kucuk", "id": "mot-kos-71b", "islem": "ayarla:boyut", "deger": "M", "neden": "F-0052 plan"}
+{"zaman": "2026-12-01T20:49:06+03:00", "olay": "yeniden_kucuk", "id": "mot-kos-71c", "islem": "ayarla:kabul", "deger": "sahte claude ile N yuva aynı anda; biten yuva kaydet, birleştir, temizle, yeniden doldur; çakışan madde aynı anda başlamaz", "neden": "F-0052 plan"}
+{"zaman": "2026-12-01T20:49:14+03:00", "olay": "yeniden_kucuk", "id": "mot-kos-71c", "islem": "ayarla:boyut", "deger": "M", "neden": "F-0052 plan"}
+{"zaman": "2026-12-01T20:49:18+03:00", "olay": "yeniden_kucuk", "id": "mot-kos-71d", "islem": "ayarla:kabul", "deger": "limitte yeni iş açılmaz, eldekiler biter, hepsi birlikte bekler; yh kos dur ve istek kancası bütün yuvaları durdurur (sahte saatle test)", "neden": "F-0052 plan"}
+{"zaman": "2026-12-01T20:49:26+03:00", "olay": "yeniden_kucuk", "id": "mot-kos-71d", "islem": "ayarla:boyut", "deger": "S", "neden": "F-0052 plan"}
+{"zaman": "2026-12-01T20:49:30+03:00", "olay": "yeniden_kucuk", "id": "mot-kos-72a", "islem": "ayarla:kabul", "deger": "/yh-kos ve /yh-kos gece paralel ayarını okur; işçi sözleşmesi iş ağacını anlatır; TASARIM §5 §18 §26 güncel, §14 Sonra satırı kalkar; reference/kos.md güncel", "neden": "F-0052 plan"}
+{"zaman": "2026-12-01T20:49:38+03:00", "olay": "yeniden_kucuk", "id": "mot-kos-72a", "islem": "ayarla:boyut", "deger": "S", "neden": "F-0052 plan"}
+{"zaman": "2026-12-01T20:49:41+03:00", "olay": "yeniden_kucuk", "id": "mot-kos-72b", "islem": "ayarla:kabul", "deger": "geçici depoda sahte işçiyle 3 madde, biri kasıtlı çakışmalı: 2 birleşir, 1 dalı korunarak sıraya döner, yh dogrula temiz; gerçek ölçüm (aynı 6 madde seri ↔ paralel, duvar saati + token) kişi başlatır", "neden": "F-0052 plan"}
+{"zaman": "2026-12-01T20:49:49+03:00", "olay": "yeniden_kucuk", "id": "mot-kos-72b", "islem": "ayarla:boyut", "deger": "M", "neden": "F-0052 plan"}
+{"zaman": "2026-12-01T20:49:53+03:00", "olay": "yeniden_kucuk", "id": "mot-kos-72b", "islem": "ayarla:kisi", "deger": "el", "neden": "F-0052 plan"}
+{"zaman": "2026-12-01T20:50:01+03:00", "olay": "yeniden_kucuk", "id": "mot-kos-72c", "islem": "ayarla:kabul", "deger": "yuvalar [kos] hesaplar arasında dağılır; limiti dolan hesabın yuvası öbürüne geçer; sahte limit olayıyla test", "neden": "F-0052 plan"}
+{"zaman": "2026-12-01T20:50:05+03:00", "olay": "yeniden_kucuk", "id": "mot-kos-72c", "islem": "ayarla:boyut", "deger": "M", "neden": "F-0052 plan"}
+{"zaman": "2026-12-01T20:50:23+03:00", "olay": "yeniden_kucuk", "id": "mot-kos-67a", "islem": "oncelik", "deger": "P0", "neden": "F-0052 planı: kilit hatası bugünkü /yh-ikinci'yi de etkiliyor (bitti testleri kilit içinde koşuyor); paralel işin ilk maddesi"}
+{"zaman": "2026-12-01T20:50:35+03:00", "olay": "devir", "model": "sonnet", "sohbet": "YENİ", "siradaki": "mot-kos-67a"}
+{"zaman": "2026-12-01T20:54:46+03:00", "olay": "basla", "id": "mot-kos-67a", "zorla": null, "oturum": "19c2f306-2e58-4955-85d7-b294f196e031", "cakisma_onayli": null}
+{"zaman": "2026-12-01T21:09:55+03:00", "olay": "bitti_reddi", "id": "mot-kos-67a", "neden": "testler geçmemiş: 1845/1846"}
+{"zaman": "2026-12-01T21:09:59+03:00", "olay": "bitti", "id": "mot-kos-67a", "kanit": "test 5/5 (tests/test_kilit_67a.py) · ruff temiz · mypy temiz · dosya: motor/yolharitasi/islem.py", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}

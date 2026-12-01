@@ -184,8 +184,35 @@ def kanit_sizintisi(kanit: str, kok: Path, kasa: Path | None = None) -> list[str
     return sorted({t for satir in kanit.splitlines() for t, _ in gizlilik.satir_denetle(satir, terim, "", kamu)})
 
 
+def _madde_izi(m: Madde) -> str:
+    return repr((m.kutu, m.baslik, m.bagimli, m.alanlar.get("dogrulama", [])))
+
+
 def bitti(ayar: Ayar, kimlik: str, kanit: str) -> dict[str, Any]:
+    """İki aşama (MOT-KOS-67a): doğrulama komutları kilit DIŞINDA koşar; madde arada değiştiyse ret."""
     with olay.Kilit(ayar.durum_dizini):
+        m, komutlar, turler, iz = _bitti_kontrol(ayar, kimlik, kanit)
+    sonuclar: list[dict[str, Any]] = []
+    for komut in komutlar:
+        ok, cikti = kanit_mod.komut_calistir(komut.strip().strip("`"), ayar.kok, ayar.zaman_asimi)
+        if ok:
+            sonuclar.append({"komut": komut, "sayi": kanit_mod.cikti_sayisi(cikti)})
+        else:
+            with olay.Kilit(ayar.durum_dizini):
+                _olay(ayar, "bitti_reddi", id=m.id, neden=f"doğrulama geçmedi: {komut}")
+            raise YhHata(f"doğrulama geçmedi, madde kapanmadı: {komut}\n{cikti}")
+    with olay.Kilit(ayar.durum_dizini):
+        m2, komutlar2, _t, iz2 = _bitti_kontrol(ayar, kimlik, kanit)
+        if iz2 != iz:
+            neden = "madde doğrulama sürerken değişti; yeniden dene"
+            _olay(ayar, "bitti_reddi", id=m.id, neden=neden)
+            raise YhHata(f"{m.kod} kapatılamaz: {neden}")
+        m = m2
+        return _bitti_kapat(ayar, m, kanit, turler, komutlar, sonuclar)
+
+
+def _bitti_kontrol(ayar: Ayar, kimlik: str, kanit: str) -> tuple[Madde, list[str], list[str], str]:
+    if True:
         h = _yukle(ayar)
         m = h.madde(kimlik)
         if not m.yaprak:
@@ -227,14 +254,13 @@ def bitti(ayar: Ayar, kimlik: str, kanit: str) -> dict[str, Any]:
         kat = h.not_kategori_kodu(m.alan)
         if kat in ayar.bitti_komut:
             komutlar.append(ayar.bitti_komut[kat])
-        sonuclar: list[dict[str, Any]] = []
-        for komut in komutlar:
-            ok, cikti = kanit_mod.komut_calistir(komut.strip().strip("`"), ayar.kok, ayar.zaman_asimi)
-            if ok:
-                sonuclar.append({"komut": komut, "sayi": kanit_mod.cikti_sayisi(cikti)})
-            if not ok:
-                _olay(ayar, "bitti_reddi", id=m.id, neden=f"doğrulama geçmedi: {komut}")
-                raise YhHata(f"doğrulama geçmedi, madde kapanmadı: {komut}\n{cikti}")
+        return m, komutlar, turler, _madde_izi(m)
+
+
+def _bitti_kapat(
+    ayar: Ayar, m: Madde, kanit: str, turler: list[str], komutlar: list[str], sonuclar: list[dict[str, Any]]
+) -> dict[str, Any]:
+    if True:
         kutu_degistir(m.alan.satirlar, m, "x")
         not_yaz(m.alan.yol, m.alan.satirlar)
         _alan(ayar, m.id, "kanit", kanit.strip())

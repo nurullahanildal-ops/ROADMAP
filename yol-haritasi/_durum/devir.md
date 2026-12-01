@@ -2,26 +2,16 @@
 
 ```
 SONRAKİ ADIM ─────────────────────────────────────────────────
-Proje   yol-haritasi · %90 (544 / 599) · bitiş ~1 hafta (olası 1–1)
-Biten   MOT-KOS-60a Son evre kapısı kişi onayı ya da cevabıyla açılmaz; yalnız ` · kanıt test 1694/1694 geçti; son_kapisi + kapi(): onay:: artık son 
-Sırada  MOT-KOS-61a Önem anahtarı ve `yh sira duzenle` (kişinin önceliği korunur, yeniden  · Motor › Plan yürütücü (10. parça) › 61 › 61a
+Proje   yol-haritasi · %87 (567 / 649) · bitiş ~1 hafta (olası 1–1)
+Biten   Derse karşı önlem koda ya da teste girer. (MOT-BAS-97) · kanıt test 1841/1841 · dosya: motor/yolharitasi/islem.py · dosya:  (+22)
+Sırada  MOT-KOS-67a Kilit düzeltmesi: bitti iki aşamalı, doğrulama kilit dışında, pid ile  · Motor › Plan yürütücü (11. parça) › 67 › 67a
         neden: P0
-Sohbet  AYNI · bağlam bilinmiyor
+Sohbet  YENİ · sıradaki başka alanda
 Model   Sonnet 5.5 · medium · madde efor
 Senden  hiçbir şey
-Sorun   1 çözümsüz sorun: S-0044 · çözüm üret: yh iste sorun S-0044
-Limit   .claude · 5 saat %19 (sıfırlanma 16:30) · hafta %20 (sıfırlanma 07.12 03:00)
-Limit   .claude-ikinci · 5 saat %19 (sıfırlanma 16:30) · hafta %20 (sıfırlanma 07.12 03:00)
-Commit  Her iş kolunun ne için var olduğu tek cümleyle yazılır, örnekler kişiye onaylatı: 8 dosya commit'lenmemiş. Bakıp commit'le ya da geri al.
-Commit  Kişi yokken soru sorulmaz, onay isteyen iş atlanır, zincir başka işle sürer.: 1 dosya commit'lenmemiş. Bakıp commit'le ya da geri al.
-Commit  Koşu işçisi başka işleri silebilecek git komutlarını artık çalıştıramaz.: 1 dosya commit'lenmemiş. Bakıp commit'le ya da geri al.
-Commit  Sorgu düzeltmesi: TASARIM kos'taki sorgu durmasını (MOT-SRG-1f) 'henüz yok' göst: 1 dosya commit'lenmemiş. Bakıp commit'le ya da geri al.
-Commit  İki çalışma yolu aynı işlerde karşılaştırılır; sonuç ölçülünce söylenir.: 1 dosya commit'lenmemiş. Bakıp commit'le ya da geri al.
-Commit  Tasarım belgesinin başı ve klasör ağacı bugünkü kodu doğru anlatır.: 1 dosya commit'lenmemiş. Bakıp commit'le ya da geri al.
-Commit  Ayarda değiştirilen model sırası tekrar denemede ve yeni iş eklerken de geçerli : 1 dosya commit'lenmemiş. Bakıp commit'le ya da geri al.
-Commit  Başka projeye ait deneme dalı haritadan kaldırılır.: 29 dosya commit'lenmemiş. Bakıp commit'le ya da geri al.
-Yolda   Koşuda sorun açıldı: YAY-HER-15 Sorgu düzeltmesi: Amacın yarısının dayandığı en riskli varsayım (gerç Sorunu çöz ya da kapat.
-Eklenen F-0051 → MOT-KOS-64, MOT-KOS-64a, MOT-KOS-64b, MOT-KOS-64c
-Yaz     devam
+Limit   .claude · 5 saat %33 (sıfırlanma 22:00) · hafta %29 (sıfırlanma 07.12 03:00)
+Limit   .claude-ikinci · 5 saat %27 (sıfırlanma 22:00) · hafta %28 (sıfırlanma 07.12 03:00)
+Eklenen F-0052 → MOT-KOS-67, MOT-KOS-67a, MOT-KOS-67b, MOT-KOS-68, MOT-KOS-68a, MOT-KOS-68b, MOT-KOS-69, MOT-KOS-69a, MOT-KOS-70, MOT-KOS-70a, MOT-KOS-70b, MOT-KOS-70c, MOT-KOS-71, MOT-KOS-71a, MOT-KOS-71b, MOT-KOS-71c, MOT-KOS-71d, MOT-KOS-72, MOT-KOS-72a, MOT-KOS-72b, MOT-KOS-72c
+Yaz     /yh MOT-KOS-67a
 ──────────────────────────────────────────────────────────────
 ```

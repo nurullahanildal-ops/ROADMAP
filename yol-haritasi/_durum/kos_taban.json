@@ -638,5 +638,24 @@
 "yol-haritasi/_durum/olaylar.jsonl": "0f4b798dbaf9466f0162241a5156f48249c046b0",
 "yol-haritasi/alanlar/Motor/Verim ve güvence 4 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test.md": "c65db98b5f303b0e275a731a749f0e6bb16a74b0",
 "tests/test_sorgu_tara_adr.py": "?dc3ec66086a5642fc47a69960ca7b9fc20dbfb82"
+},
+"mot-kos-67a": {
+"yol-haritasi/Bitiş.md": "f54a97329badaf27dfadf0058ca8a2524d0fde19",
+"yol-haritasi/Roadmap.md": "18ece2a9679c7b8d207217d883cbe7ffff3acddc",
+"yol-haritasi/SIMDI.md": "0e008f9a8c5783e3d7e51aaf75aa923f92f06cf2",
+"yol-haritasi/_durum/Harita.html": "618ed64e2d0e82787e378b190f90065b61f640e6",
+"yol-haritasi/_durum/devir.md": "6d46290d78e6163ad55803c99d7619b30a35f290",
+"yol-haritasi/_durum/gece_raporu.md": "a40f86e4d1a411356a2fb7fd3e0ba3209d83c615",
+"yol-haritasi/_durum/istekler/I-0009.json": "511c6914b0e7bc4f49dba79a9144596a9571773f",
+"yol-haritasi/_durum/kos_dur_istegi": "-",
+"yol-haritasi/_durum/limit.json": "ea4ca869dfd689a62af7145af026a5f980980283",
+"yol-haritasi/_durum/olaylar.jsonl": "5fc76ccb881902a6f4ce108e04ad4b67955e70f0",
+"yol-haritasi/_durum/sen_yokken_gorulen": "edaac1db3c576f3a7b09630ac5b7e450ddc7415c",
+"yol-haritasi/alanlar/Motor/Plan yürütücü 11 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma.md": "dc181f0c5a50c09d862a5fb09df9a6436c4c57fa",
+"yol-haritasi/alanlar/Motor/Plan yürütücü 12 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma.md": "?0d6f48a0e33adb2e90b77b1f13724c090c770d8d",
+"yol-haritasi/fikirler/F-0052 Paralel koşu çakışmayan 3 maddeyi ayrı iş ağaçlarında aynı anda yürüt.md": "?0bf27b727bfd77341b85eb2f9fdfde32eac93460",
+"yol-haritasi/kararlar/K-0212 Paralel koşu (3 işçi) fikri sıraya nereden girsin.md": "?4ce78fa9a124595b8a588e09bf7c6537ed613b1f",
+"yol-haritasi/kararlar/K-0213 Hazır maddelerde dosya listesi yok; paralel seçim için nasıl dolsun.md": "?bb308e5568caf5881d5c644f201da7636603a0fb",
+"yol-haritasi/kararlar/K-0214 3 işçi limiti 3 kat hızlı tüketir; hesap dağıtımı nasıl.md": "?e9cca2cbdfd8ae7f58d0fa229e476a06bd78facc"
 }
 }

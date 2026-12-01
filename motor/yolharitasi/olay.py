@@ -197,10 +197,34 @@ def arsivle(durum_dizini: Path, esik: int = ARSIV_ESIK) -> Path | None:
         return hedef
 
 
-class Kilit:
-    """Aynı anda iki yazıcıyı önler. Bayat kilit (> `bayat` sn) kaldırılır."""
+def pid_canli(pid: int) -> bool:
+    """Süreç yaşıyor mu? Windows'ta `os.kill(pid, 0)` süreci öldürür; bu yüzden OpenProcess."""
+    if pid <= 0:
+        return False
+    if os.name == "nt":
+        import ctypes
 
-    def __init__(self, durum_dizini: Path, bekle: float = 10.0, bayat: float = 120.0, ad: str = KILIT) -> None:
+        k = ctypes.windll.kernel32
+        h = k.OpenProcess(0x1000, False, pid)  # PROCESS_QUERY_LIMITED_INFORMATION
+        if not h:
+            return bool(k.GetLastError() == 5)  # erişim reddi: süreç var
+        kod = ctypes.c_ulong()
+        ok = k.GetExitCodeProcess(h, ctypes.byref(kod))
+        k.CloseHandle(h)
+        return bool(ok and kod.value == 259)  # STILL_ACTIVE
+    try:
+        os.kill(pid, 0)
+    except ProcessLookupError:
+        return False
+    except PermissionError:
+        return True
+    return True
+
+
+class Kilit:
+    """Aynı anda iki yazıcıyı önler. Bayat kilit: sahibi (pid) ölüyse silinir; pid okunamazsa `bayat` sn."""
+
+    def __init__(self, durum_dizini: Path, bekle: float = 60.0, bayat: float = 120.0, ad: str = KILIT) -> None:
         self.yol = durum_dizini / ad
         self.bekle = bekle
         self.bayat = bayat
@@ -216,7 +240,7 @@ class Kilit:
                 return self
             except FileExistsError:
                 try:
-                    if time.time() - self.yol.stat().st_mtime > self.bayat:
+                    if self._bayat_mi():
                         self.yol.unlink(missing_ok=True)
                         continue
                 except FileNotFoundError:
@@ -224,6 +248,15 @@ class Kilit:
                 if time.monotonic() > son:
                     raise YhHata(f"harita kilitli (başka bir yazıcı çalışıyor): {self.yol}") from None
                 time.sleep(0.05)
+
+    def _bayat_mi(self) -> bool:
+        try:
+            pid = int(self.yol.read_text(encoding="utf-8").strip())
+        except (OSError, ValueError):
+            pid = 0
+        if pid > 0:
+            return not pid_canli(pid)
+        return time.time() - self.yol.stat().st_mtime > self.bayat
 
     def __exit__(self, tur: type[BaseException] | None, deger: BaseException | None, iz: TracebackType | None) -> None:
         if self._fd is not None:

@@ -1,0 +1,120 @@
+---
+tur: alan
+kategori: "[[Motor]]"
+kod: MOT-KOS
+---
+# Plan yürütücü (12. parça)
+
+- [ ] **67b** Paralel çakışma kuralı: dosya bilgisi varsa aynı alan serbest, yoksa çakışır; ortak dosyalar; paralel hayır alanı [id:: mot-kos-67b] ^mot-kos-67b
+  - ust:: mot-kos-67
+  - kaynak:: [[F-0052 Paralel koşu çakışmayan 3 maddeyi ayrı iş ağaçlarında aynı anda yürüt]]
+  - sade:: Hangi işlerin birlikte yürüyebileceğine dosyalarına bakarak karar verilir.
+  - efor:: sonnet-medium
+  - oncelik:: P1
+  - kabul:: iki madde de dosya bilgili ve ayrıksa aynı alan serbest; bilgisiz madde herkesle çakışır; [paralel] ortak çakışma sayılmaz; paralel:: hayir tek koşar; ikinci denetimi aynı kuralı kullanır (testler)
+  - boyut:: S
+  - dosyalar:: motor/yolharitasi/sahiplik.py, motor/yolharitasi/ikinci.py
+- [ ] **68a** Dosya tahmini ve geriye dönük ölçüm: metin, komut ve kardeş geçmişi sinyalleri, üretilen tahmin dosyası [id:: mot-kos-68a] ^mot-kos-68a
+  - ust:: mot-kos-68
+  - kaynak:: [[F-0052 Paralel koşu çakışmayan 3 maddeyi ayrı iş ağaçlarında aynı anda yürüt]]
+  - efor:: sonnet-medium
+  - oncelik:: P1
+  - kabul:: yh dosyalar tahmin [--uygula] _durum/dosya_tahmin.json yazar, notlara yazmaz; --olc yalnız önceden bitenlerle kapsama, yakalama, yanlış alarm verir; sonuç kanıta yazılır
+  - boyut:: M
+- [ ] **68b** Öğrenme ve yeni maddede dosya listesi: biten işin gerçek dosyaları kayda geçer [id:: mot-kos-68b] [dependsOn:: mot-kos-68a] ^mot-kos-68b
+  - ust:: mot-kos-68
+  - kaynak:: [[F-0052 Paralel koşu çakışmayan 3 maddeyi ayrı iş ağaçlarında aynı anda yürüt]]
+  - sade:: Biten işin dokunduğu dosyalar kaydedilir, yeni yazılan işler dosya listesiyle gelir.
+  - efor:: sonnet-medium
+  - oncelik:: P1
+  - kabul:: biten maddenin commit dosyaları kayda geçer ve kardeş tahminini besler; ekle / fikir yerlestir / BÖL paketi dosya listesi ister, yoksa tahmin
+  - boyut:: S
+- [ ] **69** Kuru dalga ve erken kapı [id:: mot-kos-69] ^mot-kos-69
+  - kaynak:: [[F-0052 Paralel koşu çakışmayan 3 maddeyi ayrı iş ağaçlarında aynı anda yürüt]]
+  - efor:: sonnet-medium
+  - [ ] **69a** Kuru dalga ön izleme: birlikte koşabilecek N iş, elenenlerin nedeni, sıcak dosya raporu, erken kapı [id:: mot-kos-69a] [dependsOn:: mot-kos-67b, mot-kos-68a] ^mot-kos-69a
+    - kaynak:: [[F-0052 Paralel koşu çakışmayan 3 maddeyi ayrı iş ağaçlarında aynı anda yürüt]]
+    - efor:: sonnet-medium
+    - oncelik:: P1
+    - kabul:: yh kos plan --paralel N hiçbir şey başlatmaz; N'li çakışmasız dalga, elenen başına neden, sıcak dosya raporu, ortalama dalga genişliği; < 1,5 ise kişiye soru açılır ve 70-72 bekler
+    - boyut:: S
+- [ ] **70** İş ağacı ve yuva [id:: mot-kos-70] ^mot-kos-70
+  - kaynak:: [[F-0052 Paralel koşu çakışmayan 3 maddeyi ayrı iş ağaçlarında aynı anda yürüt]]
+  - efor:: sonnet-medium
+  - [ ] **70a** İş ağacı yaşam döngüsü: aç, işaretle, kapat, bayat temizlik [id:: mot-kos-70a] [dependsOn:: mot-kos-69a] ^mot-kos-70a
+    - kaynak:: [[F-0052 Paralel koşu çakışmayan 3 maddeyi ayrı iş ağaçlarında aynı anda yürüt]]
+    - sade:: Her ajan projenin ayrı bir kopyasında çalışır; iş bitince kopya temizlenir.
+    - efor:: sonnet-medium
+    - oncelik:: P1
+    - kabul:: iş ağacı .yh-is/<n> açılır (yh/is/<KOD>, açık dal HEAD), .yh-yuva işareti yazılır, kapanır, bayat olan temizlenir; .yh-is gitignore'da; ana ağaca ve stash'e dokunmaz (test)
+    - boyut:: M
+  - [ ] **70b** Yuvada ayar: kasa ana kökten, kod ve doğrulama iş ağacından; kancalar aynı çözümü kullanır [id:: mot-kos-70b] [dependsOn:: mot-kos-67a, mot-kos-70a] ^mot-kos-70b
+    - kaynak:: [[F-0052 Paralel koşu çakışmayan 3 maddeyi ayrı iş ağaçlarında aynı anda yürüt]]
+    - sade:: Ajan kendi kopyasında çalışsa da haritaya tek ortak yerden yazar.
+    - efor:: sonnet-medium
+    - oncelik:: P1
+    - kabul:: yuva işaretli ağaçta yh ana kasaya yazar, kod kökü iş ağacı; doğrulama, taban, yazma sınırı, ihlal izi, oto commit iş ağacında; kancalar aynı çözümü kullanır; işaretsiz worktree etkilenmez
+    - boyut:: M
+  - [ ] **70c** Test yalıtımı: sabit geçici adlar düzeltilir, üç kopyada aynı anda test temiz [id:: mot-kos-70c] [dependsOn:: mot-kos-70a] ^mot-kos-70c
+    - kaynak:: [[F-0052 Paralel koşu çakışmayan 3 maddeyi ayrı iş ağaçlarında aynı anda yürüt]]
+    - sade:: Üç ajanın testleri aynı anda çalışınca birbirini bozmaz.
+    - efor:: sonnet-medium
+    - oncelik:: P1
+    - kabul:: testlerde sabit geçici ad kalmaz; 3 iş ağacında aynı anda tam test koşusu temiz (çıktı kanıtta)
+    - boyut:: S
+- [ ] **71** Birleştirme ve sürücü [id:: mot-kos-71] ^mot-kos-71
+  - kaynak:: [[F-0052 Paralel koşu çakışmayan 3 maddeyi ayrı iş ağaçlarında aynı anda yürüt]]
+  - efor:: sonnet-medium
+  - [ ] **71a** Birleştirme: açık dala merge, çakışmada dal korunur ve iş sıraya döner, birleşim sonrası hızlı test [id:: mot-kos-71a] [dependsOn:: mot-kos-70b] ^mot-kos-71a
+    - kaynak:: [[F-0052 Paralel koşu çakışmayan 3 maddeyi ayrı iş ağaçlarında aynı anda yürüt]]
+    - sade:: Biten iş ana çalışmaya eklenir; çakışırsa iş kaybolmadan sıraya geri döner.
+    - efor:: sonnet-medium
+    - oncelik:: P1
+    - kabul:: TAMAM madde açık dala merge --no-ff; çakışmada abort, dal korunur, çakışan dosya tahmine eklenir, madde önceki izle seri sıraya döner; birleşim sonrası hızlı test kırılırsa revert + engel sorunu; ana ağaç ihlal izi sürücü birleşimini tanır
+    - boyut:: M
+  - [ ] **71b** Sürücü yuva modeli: yuva başına oturum, canlı kayıtta yuva listesi, durum satırları [id:: mot-kos-71b] [dependsOn:: mot-kos-67b, mot-kos-70a] ^mot-kos-71b
+    - kaynak:: [[F-0052 Paralel koşu çakışmayan 3 maddeyi ayrı iş ağaçlarında aynı anda yürüt]]
+    - sade:: Koşu aynı anda birden çok işi ayrı ayrı izler.
+    - efor:: sonnet-medium
+    - oncelik:: P1
+    - kabul:: yuva başına oturum (yuva-K) ve sahiplik; kos_canli.json yuva listesi; kos durum yuva satırları; [kos] paralel = 1 iken bugünkü davranış aynen
+    - boyut:: M
+  - [ ] **71c** Eşzamanlı döngü: yuva başına ayrı oturum, biten yuva kaydedilir, birleştirilir, yeniden dolar [id:: mot-kos-71c] [dependsOn:: mot-kos-71a, mot-kos-71b] ^mot-kos-71c
+    - kaynak:: [[F-0052 Paralel koşu çakışmayan 3 maddeyi ayrı iş ağaçlarında aynı anda yürüt]]
+    - sade:: Bir iş bitince yerine hemen çakışmayan yeni iş başlar.
+    - efor:: sonnet-medium
+    - oncelik:: P1
+    - kabul:: sahte claude ile N yuva aynı anda; biten yuva kaydet, birleştir, temizle, yeniden doldur; çakışan madde aynı anda başlamaz
+    - boyut:: M
+  - [ ] **71d** Limit, dur ve istek kancası çok yuvayla [id:: mot-kos-71d] [dependsOn:: mot-kos-71c] ^mot-kos-71d
+    - kaynak:: [[F-0052 Paralel koşu çakışmayan 3 maddeyi ayrı iş ağaçlarında aynı anda yürüt]]
+    - sade:: Kullanım sınırına gelince ya da kişi yazınca bütün ajanlar düzgünce durur.
+    - efor:: sonnet-medium
+    - oncelik:: P1
+    - kabul:: limitte yeni iş açılmaz, eldekiler biter, hepsi birlikte bekler; yh kos dur ve istek kancası bütün yuvaları durdurur (sahte saatle test)
+    - boyut:: S
+- [ ] **72** Belge, deneme ve hesap [id:: mot-kos-72] ^mot-kos-72
+  - kaynak:: [[F-0052 Paralel koşu çakışmayan 3 maddeyi ayrı iş ağaçlarında aynı anda yürüt]]
+  - efor:: sonnet-low
+  - [ ] **72a** Komut ve belge: koşu komutları paralel ayarı okur, işçi sözleşmesi ve tasarım güncellenir [id:: mot-kos-72a] [dependsOn:: mot-kos-71d, mot-kos-70c] ^mot-kos-72a
+    - kaynak:: [[F-0052 Paralel koşu çakışmayan 3 maddeyi ayrı iş ağaçlarında aynı anda yürüt]]
+    - sade:: Paralel koşunun nasıl açılıp kullanılacağı belgelere yazılır.
+    - efor:: sonnet-low
+    - oncelik:: P1
+    - kabul:: /yh-kos ve /yh-kos gece paralel ayarını okur; işçi sözleşmesi iş ağacını anlatır; TASARIM §5 §18 §26 güncel, §14 Sonra satırı kalkar; reference/kos.md güncel
+    - boyut:: S
+  - [ ] **72b** Uçtan uca deneme ve gerçek ölçüm: sahte işçiyle üç iş, sonra seri ile paralel kıyas [id:: mot-kos-72b] [dependsOn:: mot-kos-72a] ^mot-kos-72b
+    - kaynak:: [[F-0052 Paralel koşu çakışmayan 3 maddeyi ayrı iş ağaçlarında aynı anda yürüt]]
+    - sade:: Üç işin aynı anda sorunsuz yürüdüğü denenir ve ne kadar hız kazandırdığı ölçülür.
+    - efor:: sonnet-medium
+    - oncelik:: P1
+    - kabul:: geçici depoda sahte işçiyle 3 madde, biri kasıtlı çakışmalı: 2 birleşir, 1 dalı korunarak sıraya döner, yh dogrula temiz; gerçek ölçüm (aynı 6 madde seri ↔ paralel, duvar saati + token) kişi başlatır
+    - boyut:: M
+    - kisi:: el
+  - [ ] **72c** İki hesaba dağıtım: yuvalar hesaplar arasında, limiti dolan hesabın yuvası öbürüne geçer [id:: mot-kos-72c] [dependsOn:: mot-kos-72b] ^mot-kos-72c
+    - kaynak:: [[F-0052 Paralel koşu çakışmayan 3 maddeyi ayrı iş ağaçlarında aynı anda yürüt]]
+    - sade:: Ajanlar iki hesaba bölünür; biri sınıra gelince öbürü devam eder.
+    - efor:: sonnet-medium
+    - oncelik:: P1
+    - kabul:: yuvalar [kos] hesaplar arasında dağılır; limiti dolan hesabın yuvası öbürüne geçer; sahte limit olayıyla test
+    - boyut:: M
