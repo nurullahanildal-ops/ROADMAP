@@ -302,14 +302,12 @@ def sonraki_numara(alan_not: Not, ust: Madde | None, kullanilmis: set[str]) -> s
     return _numara(ust, en_buyuk + 1)
 
 
-def alanlari_denetle(alanlar: dict[str, str] | None) -> None:
-    """Yanlış değer nota yazılmadan reddedilir; doğru biçim hata iletisinde söylenir."""
-    from .devir import KADEMELER
-
+def alanlari_denetle(ayar: Ayar, alanlar: dict[str, str] | None) -> None:
+    """Yanlış değer nota yazılmadan reddedilir; doğru biçim hata iletisinde söylenir. Efor kademeleri ayardan (K-0175)."""
     kurallar = {
         "oncelik": ("P0", "P1", "P2", "P3"),
         "boyut": ("S", "M", "L"),
-        "efor": tuple(KADEMELER),
+        "efor": tuple(ayar.kademe.sira),
         "kisi": ("karar", "el", "onay", "§8"),
     }
     if (alanlar or {}).get("sade"):
@@ -374,7 +372,7 @@ def ekle(
     baslik = " ".join(baslik.split())
     if not baslik:
         raise YhHata("başlık boş")
-    alanlari_denetle(alanlar)
+    alanlari_denetle(ayar, alanlar)
     with olay.Kilit(ayar.durum_dizini):
         h = _yukle(ayar)
         ust_m = h.madde(ust) if ust else None
