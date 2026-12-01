@@ -173,3 +173,15 @@
 {"zaman": "2026-12-01T21:18:55+03:00", "olay": "onden_cevap", "id": "mot-kos-72b", "karar": "K-0215"}
 {"zaman": "2026-12-01T21:20:15+03:00", "olay": "ekle", "id": "mot-hrt-44", "ust": null, "bulundu": "MOT-KOS-67a"}
 {"zaman": "2026-12-01T21:20:30+03:00", "olay": "ders", "ders": "Windows'ta pid canlılığı os.kill ile sorulmaz"}
+{"zaman": "2026-12-01T21:20:57+03:00", "olay": "devir", "model": "sonnet", "sohbet": "YENİ", "siradaki": "mot-kos-68a"}
+{"zaman": "2026-12-01T21:33:52+03:00", "olay": "sorgu", "eylem": "tara", "toplam": 2, "tasan": 0, "sayim": {"A": 0, "B": 0, "C": 0, "D": 0, "E": 2, "F": 0, "G": 0, "H": 0, "I": 0, "J": 0}}
+{"zaman": "2026-12-01T21:34:13+03:00", "olay": "sorgu", "eylem": "uygula", "yama": 0, "cevap": 0, "soru": 2}
+{"zaman": "2026-12-01T21:37:43+03:00", "olay": "karar", "karar": "K-0216", "id": "MOT-KOS-64c", "kaynak": "kisi", "kapsam": "madde"}
+{"zaman": "2026-12-01T21:37:43+03:00", "olay": "ekle", "id": "mot-kos-73", "ust": null, "bulundu": "mot-kos-64c"}
+{"zaman": "2026-12-01T21:37:43+03:00", "olay": "sorgu", "eylem": "uygula", "yama": 0, "cevap": 1, "soru": 1}
+{"zaman": "2026-12-01T21:37:43+03:00", "olay": "karar", "karar": "K-0217", "id": "MOT-KOS-71a", "kaynak": "kisi", "kapsam": "madde"}
+{"zaman": "2026-12-01T21:37:44+03:00", "olay": "ekle", "id": "mot-kos-74", "ust": null, "bulundu": "mot-kos-71a"}
+{"zaman": "2026-12-01T21:37:44+03:00", "olay": "sorgu", "eylem": "uygula", "yama": 0, "cevap": 1, "soru": 0}
+{"zaman": "2026-12-01T21:38:09+03:00", "olay": "sorgu", "eylem": "tara", "toplam": 0, "tasan": 0, "sayim": {"A": 0, "B": 0, "C": 0, "D": 0, "E": 0, "F": 0, "G": 0, "H": 0, "I": 0, "J": 0}}
+{"zaman": "2026-12-01T21:38:15+03:00", "olay": "bitti_reddi", "id": "mot-kos-73", "neden": "kanıt dosyası yok: yol-haritasi/alanlar/Motor/Plan"}
+{"zaman": "2026-12-01T21:38:20+03:00", "olay": "bitti", "id": "mot-kos-73", "kanit": "ölçüm sorgula tara E bulgu 0 · kişi: K-0216 (64c başlık + kabul yazıldı)", "tur": ["ölçüm"], "dogrulama": 0, "komutlar": null, "sonuclar": null}

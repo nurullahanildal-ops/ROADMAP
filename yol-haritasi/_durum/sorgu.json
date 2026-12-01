@@ -348,7 +348,7 @@
     }
   ],
   "motor": {
-    "zaman": "2026-12-01T11:47:07+03:00",
+    "zaman": "2026-12-01T21:38:09+03:00",
     "toplam": 0,
     "tasan": 0,
     "sayim": {
@@ -365,7 +365,7 @@
     }
   },
   "taban": {
-    "bitmis": 543,
+    "bitmis": 568,
     "kilometre": []
   },
   "sorular": []

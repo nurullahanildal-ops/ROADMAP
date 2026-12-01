@@ -1,7 +1,7 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %87 (568 / 650 yaprak) · güncellendi 2026-12-01T21:20:27+03:00
+yol-haritasi · %87 (568 / 652 yaprak) · güncellendi 2026-12-01T21:38:11+03:00
 
 ▶ **[[Plan yürütücü 12 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-68a|MOT-KOS-68a]]** Dosya tahmini ve geriye dönük ölçüm: metin, komut ve kardeş geçmişi sinyalleri, üretilen tahmin dosyası · sırada
   Motor › Plan yürütücü (12. parça) › 68 › 68a

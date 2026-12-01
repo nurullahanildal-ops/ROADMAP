@@ -24,8 +24,9 @@ gantt
   Harita (11. parça) :a6, 2026-12-01, 1d
   Plan yürütücü (11. parça) :a7, 2026-12-01, 1d
   Plan yürütücü (12. parça) :a8, 2026-12-01, 1d
-  Sinir ağı :a9, 2026-12-01, 1d
-  Sorgu (2. parça) :a10, 2026-12-01, 1d
-  Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı (6. parça) :a11, 2026-12-01, 1d
-  Çekirdek (3. parça) :a12, 2026-12-01, 1d
+  Plan yürütücü (13. parça) :a9, 2026-12-01, 1d
+  Sinir ağı :a10, 2026-12-01, 1d
+  Sorgu (2. parça) :a11, 2026-12-01, 1d
+  Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı (6. parça) :a12, 2026-12-01, 1d
+  Çekirdek (3. parça) :a13, 2026-12-01, 1d
 ```

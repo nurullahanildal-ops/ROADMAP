@@ -61,11 +61,12 @@ kod: MOT-KOS
     - efor:: sonnet-medium
     - sade:: Aynı tür iş sık tekrarlanıp uygun beceri yoksa yeni beceri üretmek önerilir.
     - oncelik:: P3
-  - [ ] **64c** İşçi paketine işe uygun skill adı ve hat seçeneği, test [id:: mot-kos-64c] ^mot-kos-64c
+  - [ ] **64c** İşçi paketine skill: satırı: açıklaması uyan skill adı ya da 'yok · hat skill öner' (test) [id:: mot-kos-64c] ^mot-kos-64c
     - kaynak:: [[F-0051 Skill yaşam döngüsü işe göre üret, ölç, engelleyeni yakala]]
     - efor:: sonnet-medium
     - sade:: İşi yapan yardımcıya işine uygun beceri adı verilir; başlangıç hattı da önerir.
     - oncelik:: P3
+    - kabul:: paket `skill:` satırı taşır; maddenin başlık ya da dosya sözcüğü projedeki bir skill açıklamasına uyarsa o skill'in adı, uymazsa `skill: yok · hat skill öner`; test: uyan ve uymayan birer madde (K-0216)
 - [ ] **65** Önlem: Alt ajan çağrısı context-mode kancası yüzünden auto modda reddediliyor [id:: mot-kos-65] ^mot-kos-65
   - oncelik:: P1
   - ders:: Alt ajan çağrısı context-mode kancası yüzünden auto modda re

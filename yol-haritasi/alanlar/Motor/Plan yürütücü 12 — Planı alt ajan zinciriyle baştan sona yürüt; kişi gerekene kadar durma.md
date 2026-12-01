@@ -65,12 +65,12 @@ kod: MOT-KOS
 - [ ] **71** Birleştirme ve sürücü [id:: mot-kos-71] ^mot-kos-71
   - kaynak:: [[F-0052 Paralel koşu çakışmayan 3 maddeyi ayrı iş ağaçlarında aynı anda yürüt]]
   - efor:: sonnet-medium
-  - [ ] **71a** Birleştirme: açık dala merge, çakışmada dal korunur ve iş sıraya döner, birleşim sonrası hızlı test [id:: mot-kos-71a] [dependsOn:: mot-kos-70b] ^mot-kos-71a
+  - [ ] **71a** Birleştirme: açık dala merge, çakışmada dal korunur ve iş sıraya döner, birleşim sonrası madde doğrulaması (test) [id:: mot-kos-71a] [dependsOn:: mot-kos-70b] ^mot-kos-71a
     - kaynak:: [[F-0052 Paralel koşu çakışmayan 3 maddeyi ayrı iş ağaçlarında aynı anda yürüt]]
     - sade:: Biten iş ana çalışmaya eklenir; çakışırsa iş kaybolmadan sıraya geri döner.
     - efor:: sonnet-medium
     - oncelik:: P1
-    - kabul:: TAMAM madde açık dala merge --no-ff; çakışmada abort, dal korunur, çakışan dosya tahmine eklenir, madde önceki izle seri sıraya döner; birleşim sonrası hızlı test kırılırsa revert + engel sorunu; ana ağaç ihlal izi sürücü birleşimini tanır
+    - kabul:: TAMAM madde açık dala merge --no-ff; çakışmada abort, dal korunur, çakışan dosya tahmine eklenir, madde önceki izle seri sıraya döner; birleşim sonrası maddenin dogrulama:: komutları + alanın bitti komutu koşar (tüm takım değil; K-0217), kırılırsa revert + engel sorunu; ana ağaç ihlal izi sürücü birleşimini tanır
     - boyut:: M
   - [ ] **71b** Sürücü yuva modeli: yuva başına oturum, canlı kayıtta yuva listesi, durum satırları [id:: mot-kos-71b] [dependsOn:: mot-kos-67b, mot-kos-70a] ^mot-kos-71b
     - kaynak:: [[F-0052 Paralel koşu çakışmayan 3 maddeyi ayrı iş ağaçlarında aynı anda yürüt]]
