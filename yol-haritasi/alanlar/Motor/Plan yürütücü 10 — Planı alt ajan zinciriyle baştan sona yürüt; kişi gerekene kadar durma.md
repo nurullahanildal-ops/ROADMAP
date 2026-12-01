@@ -57,10 +57,11 @@ kod: MOT-KOS
     - efor:: sonnet-medium
     - oncelik:: P0
     - kanit:: test 1694/1694 geçti; son_kapisi + kapi(): onay:: artık son evre kapısını açmaz, yalnız yh evre ac son ya da proje bitişi; test_son_kapisi, test_son_evre_yollari tersine çevrildi
-  - [ ] **60b** Cevapla öne alma ve panel isteği son evre maddesini öne çekmez, test [id:: mot-kos-60b] ^mot-kos-60b
+  - [x] **60b** Cevapla öne alma ve panel isteği son evre maddesini öne çekmez, test [id:: mot-kos-60b] ^mot-kos-60b
     - kaynak:: [[F-0040 Yayın ve son güvenlik denetimi gerçekten en sonda]]
     - efor:: sonnet-medium
     - oncelik:: P0
+    - kanit:: test 1707/1707 (tests/test_son_evre_one_alma.py 3 yeni), ruff temiz, mypy temiz; dosya: motor/yolharitasi/sira.py
   - [ ] **60c** Kapı kapalıyken `[/]` son evre maddesi imleç olmaz, `[ ]`'e döner; nedeni devir kartında, test [id:: mot-kos-60c] ^mot-kos-60c
     - kaynak:: [[F-0040 Yayın ve son güvenlik denetimi gerçekten en sonda]]
     - efor:: sonnet-medium

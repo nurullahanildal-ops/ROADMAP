@@ -358,15 +358,16 @@ def one_alinanlar(h: Harita) -> dict[str, int]:
     ters = h.ters_bagimli()
     sonuc: dict[str, int] = {}
     for kim in istekten:
-        if kim in h.maddeler and h.maddeler[kim].kutu in " /":
+        if kim in h.maddeler and h.maddeler[kim].kutu in " /" and not son_evre_sonda(h, h.maddeler[kim]):
             sonuc[kim] = 0
     for kim in cevaplanan:
         m = h.maddeler[kim]
-        if m.kutu not in " /" or m.cocuklar:
-            continue
+        if m.kutu not in " /" or m.cocuklar or son_evre_sonda(h, m):
+            continue  # son evre cevapla ya da istekle öne girmez (MOT-KOS-60b)
         sonuc[kim] = 0
         for x in acilanlar(h, m, ters):
-            sonuc.setdefault(x.id, 1)
+            if not son_evre_sonda(h, x):
+                sonuc.setdefault(x.id, 1)
     return sonuc
 
 

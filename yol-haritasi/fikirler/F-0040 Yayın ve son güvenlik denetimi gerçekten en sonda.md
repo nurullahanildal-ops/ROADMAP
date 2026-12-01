@@ -8,7 +8,7 @@ boyut: S
 merdiven: 1
 dogrulandi: evet
 maddeler: mot-kos-60, mot-kos-60a, mot-kos-60b, mot-kos-60c, mot-kos-60d
-ilerleme: 1/5
+ilerleme: 2/5
 ---
 # F-0040 Yayın ve son güvenlik denetimi gerçekten en sonda
 
