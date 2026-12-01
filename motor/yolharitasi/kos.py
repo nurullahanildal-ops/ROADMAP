@@ -2373,7 +2373,7 @@ def devret(
 ) -> str:
     """K-0024: bağlam eşiğinde zincir durmaz; gece sürücüsü (`kos sur`) ayrı süreçte başlar. Aynı anda tek sürücü;
     kayıttaki sürücü ölmüşse (çöktü, bilgisayar kapandı) `--zorla` gerekmez (MOT-KOS-20c)."""
-    from . import olay
+    from . import hazirla, olay
 
     olaylar = olay.oku(ayar.durum_dizini)
     son = next((o for o in reversed(olaylar) if o.get("olay") in ("kos_devret", "kos_sur_bitti")), None)
@@ -2382,10 +2382,12 @@ def devret(
         if canli(pid):
             return f"ZATEN SÜRÜYOR pid {pid} · günlük {devret_gunlugu(ayar)} (yh kos durum; takıldıysa --zorla)"
         olay.yaz(ayar.durum_dizini, "kos_sur_bitti", neden=f"ölü sürücü: pid {pid} yaşamıyor (devret yeniden başlattı)")
+    hazir = hazirla.baslangic(ayar)  # MOT-KOS-62d: sürücüden önce sorun + ders maddeleri, sonra sıra düzenle
     komut = ["-m", "yolharitasi", "--kok", str(ayar.kok), "kos", "sur", "--kip", kip, "--azami", str(azami)]
     pid = (baslat or _surucu_baslat)(komut, devret_gunlugu(ayar))
     olay.yaz(ayar.durum_dizini, "kos_devret", pid=pid, azami=azami, kip=kip)
-    return f"DEVREDİLDİ pid {pid} · günlük {devret_gunlugu(ayar)} · rapor {rapor_yolu(ayar)}"
+    son_satir = f"DEVREDİLDİ pid {pid} · günlük {devret_gunlugu(ayar)} · rapor {rapor_yolu(ayar)}"
+    return f"{son_satir}\n{hazir}" if hazir else son_satir
 
 
 # Sürücü bu nedenlerle durduysa yeniden başlamak doğru: çökme, limit, tur sınırı, kod değişimi. Plan bitti / soru / dur isteği /

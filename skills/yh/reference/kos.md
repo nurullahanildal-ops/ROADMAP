@@ -18,7 +18,8 @@ ayrıca bağlam ölçümü bozulur). Model paketten kesin uygulanır; efor "en i
 
 ## Döngü (orkestratör)
 
-1. `yh kos sonraki --oturum <bu sohbetin modeli>` → `DUR <neden>` ise dur (aşağıda); `DEVRET …` ise `yh kos devret`, çıktıyı
+1. `yh kos sonraki --oturum <bu sohbetin modeli>` → `DUR <neden>` ise dur (aşağıda); `DEVRET …` ise `yh kos devret` (sürücüden önce açık sorunlar ve eksik dersler kendiliğinden maddeye
+   döner, ardından `sira duzenle`; çıktıda `hazırlık: …` satırı), çıktıyı
    tek satırla ver ve dur (sürücü ayrı süreçte, sohbet kapansa da sürer; izleme `yh kos durum`). Değilse paket: ID, model,
    efor, `yürüt:` satırı, görev, dosyalar, doğrulama, dersler.
 2. `yürüt: bu sohbet` → maddeyi bu sohbette yap; aşağıdaki sözleşme aynen geçerli (yalnız maddenin dosyaları, kanıtla

@@ -11,7 +11,7 @@ kod: MOT-KOS
   - efor:: sonnet-medium
   - oncelik:: P0
   - kanit:: test 1722/1722 OK; ruff temiz; mypy temiz; dosya: motor/yolharitasi/onemsira.py, tests/test_onemsira.py, docs/TASARIM.md
-- [ ] **62** Kos başında sorunları ve dersleri kendiliğinden planla [id:: mot-kos-62] ^mot-kos-62
+- [x] **62** Kos başında sorunları ve dersleri kendiliğinden planla [id:: mot-kos-62] ^mot-kos-62
   - kaynak:: [[F-0042 Kos başında sorunları ve dersleri kendiliğinden planla]]
   - efor:: sonnet-medium
   - [x] **62a** Sorun sınıflama ve çözüm maddesi (hata / bağımlılık / büyük → P0; var olan çözüm maddesi yinelenmez), test [id:: mot-kos-62a] ^mot-kos-62a
@@ -29,10 +29,11 @@ kod: MOT-KOS
     - efor:: sonnet-medium
     - oncelik:: P0
     - kanit:: test 1733/1733 OK; ruff temiz; mypy temiz; dosya: motor/yolharitasi/hazirla.py, tests/test_hazirla.py
-  - [ ] **62d** `yh kos devret` başına bağlama, ardından `sira duzenle`; kos.md ve `/yh-kos` güncel, test [id:: mot-kos-62d] [dependsOn:: mot-kos-61a] ^mot-kos-62d
+  - [x] **62d** `yh kos devret` başına bağlama, ardından `sira duzenle`; kos.md ve `/yh-kos` güncel, test [id:: mot-kos-62d] [dependsOn:: mot-kos-61a] ^mot-kos-62d
     - kaynak:: [[F-0042 Kos başında sorunları ve dersleri kendiliğinden planla]]
     - efor:: sonnet-medium
     - oncelik:: P0
+    - kanit:: test 1734/1734 OK; ruff temiz; mypy temiz; dosya: motor/yolharitasi/hazirla.py, motor/yolharitasi/kos.py, tests/test_hazirla.py, skills/yh/reference/kos.md, commands/yh-kos.md
 - [ ] **63** İşçi çıkışına bulgu bayrağı [id:: mot-kos-63] ^mot-kos-63
   - kaynak:: [[F-0044 İşçi çıkışına bulgu bayrağı]]
   - sade:: İşi bitiren yardımcı, planı değiştiren bir şey gördüyse bunu işaretle bildirir.

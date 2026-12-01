@@ -3,10 +3,12 @@
 (sorunun `cozum` alanı, maddenin `sorun::` alanı ya da bekleyen istek) yenisi açılmaz; çalıştırma tekrarında aynı
 sorun için ikinci madde olmaz. 62b: dış sorun (kurulum, hesap, kişinin işi; K-0203) madde açmaz, yeni teşhis ya da sorun
 yazmaz; yalnız tek satır "senden bekleyen" olarak anılır, madde sorun kapanana kadar bekler.
-Ders (62c) ve devret bağlaması (62d) ayrı maddelerdir."""
+62c: dolu dersin "Nasıl yakalanır" satırının testte / kodda karşılığı yoksa P1 önlem maddesi, aynı ders bir kez.
+62d: `baslangic` sorun + ders planını çalıştırıp `sira duzenle` ile sıralar; `yh kos devret` başında çağrılır."""
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 
 from . import istek, olay
@@ -99,6 +101,93 @@ def dis_satiri(ayar: Ayar) -> str:
     return f"senden bekleyen: {ilk} · madde bekler, yeni sorun açılmaz"
 
 
+_YAKALA_JETON = re.compile(r"`([^`]+)`|\b(test_\w+)|\b([\w/.-]+\.py)")
+
+
+def _yakala_satiri(metin: str) -> str:
+    st = metin.splitlines()
+    if "## Nasıl yakalanır" not in st:
+        return ""
+    i = st.index("## Nasıl yakalanır") + 1
+    ek: list[str] = []
+    for s in st[i:]:
+        if s.startswith("## "):
+            break
+        ek.append(s)
+    return " ".join(ek).strip()
+
+
+def _jetonlar(satir: str) -> list[str]:
+    cikti: list[str] = []
+    for m in _YAKALA_JETON.finditer(satir):
+        j = next(g for g in m.groups() if g).strip()
+        if len(j) >= 4:
+            cikti.append(j)
+    return cikti
+
+
+def _karsilik_var(ayar: Ayar, jetonlar: list[str]) -> bool:
+    """Jetonlardan biri tests/ ya da motor/ altında dosya yolu ya da içerik olarak geçiyorsa karşılık var."""
+    dosyalar = [p for ad in ("tests", "motor") for p in (ayar.kok / ad).rglob("*.py") if "__pycache__" not in p.parts]
+    icerik: list[str] | None = None
+    for j in jetonlar:
+        if any(j.replace("\\", "/") in p.relative_to(ayar.kok).as_posix() for p in dosyalar):
+            return True
+        if icerik is None:
+            icerik = [p.read_text(encoding="utf-8", errors="replace") for p in dosyalar]
+        if any(j in t for t in icerik):
+            return True
+    return False
+
+
+def dersleri_planla(ayar: Ayar, uygula: bool = True) -> list[Plan]:
+    """Dolu (taslak olmayan) dersin yakalama satırı testte / kodda karşılıksızsa P1 önlem maddesi açar.
+
+    Aynı ders için `ders::` alanlı madde (açık ya da bitmiş) varsa yenisi açılmaz. Yakalama satırı olmayan ders atlanır.
+    """
+    from . import islem, kalip
+
+    kok = ayar.baglayici("hafiza")
+    if kok is None or not kok.is_dir():
+        return []
+    h = Harita.yukle(ayar)
+    alan = h.notlar[0].kod if h.notlar else None
+    var = {d for m in h.maddeler.values() for d in m.alanlar.get("ders", [])}
+    sonuc: list[Plan] = []
+    for yol in sorted(kok.glob("*.md")):
+        if yol.name == "00_INDEX.md" or yol.stem in var:
+            continue
+        metin_ = yol.read_text(encoding="utf-8")
+        if kalip.ust_bilgi(metin_).get("taslak") == "evet":
+            continue
+        satir = _yakala_satiri(metin_)
+        if not satir or _karsilik_var(ayar, _jetonlar(satir)):
+            continue
+        if not uygula:
+            sonuc.append(Plan(yol.stem, "ders", "", True))
+            continue
+        hedef = _ders_alani(h, satir) or alan
+        if hedef is None:
+            continue
+        baslik = f"Önlem: {metin_.splitlines()[0].lstrip('# ').strip()}"[:120]
+        sade = "Derse karşı önlem koda ya da teste girer."
+        alanlar = {"oncelik": "P1", "ders": yol.stem, "kaynak": f"ders {yol.stem}", "sade": sade}
+        kimlik = islem.ekle(ayar, hedef, baslik, alanlar=alanlar)
+        olay.yaz(ayar.durum_dizini, "ders_planla", ders=yol.stem, madde=kimlik)
+        sonuc.append(Plan(yol.stem, "ders", kimlik, True))
+        h = Harita.yukle(ayar)
+    return sonuc
+
+
+def _ders_alani(h: Harita, satir: str) -> str | None:
+    """Yakalama satırında geçen madde kodunun alanı (ör. MOT-KOS-28 → alan MOT-KOS)."""
+    for m in re.finditer(r"\b([A-Za-z]+-[A-Za-z]+)-\d+[a-z]?\b", satir):
+        for n in h.notlar:
+            if n.kod.lower() == m.group(1).lower():
+                return str(n.kod)
+    return None
+
+
 def metin(planlar: list[Plan]) -> str:
     if not planlar:
         return "sorun planı: çözülecek sorun yok"
@@ -106,3 +195,26 @@ def metin(planlar: list[Plan]) -> str:
     for p in planlar:
         st.append(f"- {p.sorun} ({p.sinif}) → {p.madde or 'yeni P0 madde'}{'' if p.yeni else ' (var olan)'}")
     return "\n".join(st)
+
+
+def baslangic(ayar: Ayar) -> str:
+    """Kos başı hazırlık (62d): sorunları, dersleri maddeye çevir, dış hatırlatmayı ver, sonra `sira duzenle`.
+
+    Çıktı tek satır; açılan madde de düzenlenen madde de yoksa boş. Hata koşuyu durdurmaz."""
+    from . import onemsira
+
+    try:
+        s = sorunlari_planla(ayar)
+        d = dersleri_planla(ayar)
+        duzen = onemsira.duzenle(ayar, True)
+    except Exception as e:  # hazırlık koşuyu engellemez
+        return f"hazırlık atlandı: {type(e).__name__}"
+    parca = []
+    if s or d:
+        parca.append(f"{len(s)} sorun + {len(d)} ders maddesi")
+    if duzen["yazilan"]:
+        parca.append(f"{len(duzen['yazilan'])} madde sıralandı")
+    dis = dis_satiri(ayar)
+    if dis:
+        parca.append(dis)
+    return "hazırlık: " + " · ".join(parca) if parca else ""

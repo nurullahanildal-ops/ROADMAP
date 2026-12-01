@@ -112,3 +112,19 @@ class HazirlaTesti(KasaTesti):
         self.assertEqual(len(hazirla.dersleri_planla(self.ayar, uygula=False)), 1)
         self.assertEqual(len(self.harita().maddeler), n)
 
+    def test_devret_baslangic_sorun_maddesi_acar_ve_siralar(self) -> None:
+        from yolharitasi import kos
+
+        self._sorun("be-ses-2", "çöktü", "engel", "hata")
+        baslatilan: list[list[str]] = []
+
+        def baslat(komut, gunluk):  # type: ignore[no-untyped-def]
+            baslatilan.append(komut)
+            return 77
+
+        s = kos.devret(self.ayar, baslat=baslat)
+        self.assertTrue(s.startswith("DEVREDİLDİ pid 77"), s)
+        self.assertIn("hazırlık: 1 sorun + 0 ders maddesi", s)
+        self.assertEqual(len(baslatilan), 1)
+        self.assertEqual(hazirla.sorunlari_planla(self.ayar), [])
+
