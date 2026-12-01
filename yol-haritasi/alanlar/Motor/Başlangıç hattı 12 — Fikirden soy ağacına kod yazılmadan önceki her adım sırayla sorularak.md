@@ -20,12 +20,13 @@ efor: opus-high
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
   - kanit:: dosya: motor/yolharitasi/toplama_arac.py; test 10/10 toplama_arac+toplama_geri+kur_git+gizlilik; tam tur 1835/1838 (kalan 3 başka işten: test_acik_stdin.py:21 ve paylaşılan ağaç); ruff temiz
-- [ ] **82** Önlem: Harita koşuda eski kalıyor [id:: mot-bas-82] ^mot-bas-82
+- [x] **82** Önlem: Harita koşuda eski kalıyor [id:: mot-bas-82] ^mot-bas-82
   - oncelik:: P1
   - ders:: Harita koşuda eski kalıyor
   - kaynak:: ders Harita koşuda eski kalıyor
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
+  - kanit:: test 6/6 tests/test_harita_yenile.py; dosya: tests/test_harita_yenile.py
 - [ ] **83** Önlem: Harita tasarımı tarayıcıya göre yapıldı, hedef VS Code eklentisi [id:: mot-bas-83] ^mot-bas-83
   - oncelik:: P1
   - ders:: Harita tasarımı tarayıcıya göre yapıldı, hedef VS Code eklen
