@@ -1,7 +1,7 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %98 (543 / 550 yaprak) · güncellendi 2026-12-01T10:29:51+03:00
+yol-haritasi · %98 (543 / 550 yaprak) · güncellendi 2026-12-01T11:31:40+03:00
 
 ▶ **[[Herkese açık sürüm 5 — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-12a|YAY-HER-12a]]** Kopyada onay turu 'hepsi' cevabıyla bitirilir, hat 20/20 tamamlanır, ilk devir kartı alınır · sırada
   Yayın › Herkese açık sürüm (5. parça) › 12 › 12a

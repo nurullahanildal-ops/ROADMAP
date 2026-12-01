@@ -2,28 +2,24 @@
 
 ```
 SONRAKİ ADIM ─────────────────────────────────────────────────
-Proje   yol-haritasi · %97 (517 / 531) · bitiş ~1 hafta (olası 1–1)
-Biten   Arşiv hazır ama henüz kendiliğinden çalışmıyor; bir komuta bağlanmalı. (MOT-VRM-13) · kanıt test: tests/test_olay_arsiv.py 2 yeni test (arsivle_gerekirs (+14)
-Sırada  MOT-BAS-64 Sorgu düzeltmesi: K-0102 'yarım hattı tek komutla süren akış yok' baya · Motor › Başlangıç hattı (10. parça) › 64
-        neden: numara sırası
-Sohbet  YENİ · bağlam ~%64 (tahmin) dolu, sıradaki başka alanda, model değişiyor
-Model   Sonnet 5.5 · medium · madde efor
+Proje   yol-haritasi · %98 (543 / 550) · v0.1 %90 · bitiş ~1 hafta (olası 1–1)
+Biten   PreCompact kancası eklendi ama kanca testi eski listeyi bekliyor; test güncellenmeli (MOT-VRM-19) · kanıt test 7/7 tests.test_baslatici; ruff temiz; dosya: tests/test (+25)
+Sırada  Gerçek projenin kopyasında son onay adımı cevaplanır, hat sonuna kadar koşar.
+        (YAY-HER-12a Kopyada onay turu 'hepsi' cevabıyla bitirilir, hat 20/20 tamamlanır, i · Yayın › Herkese açık sürüm (5. parça) › 12 › 12a)
+        neden: 2 işin önünü açıyor
+Sohbet  YENİ · sıradaki başka alanda, model değişiyor
+Model   Opus 5.5 · high · madde efor; +1: önceki deneme sorunla bitti
 Senden  hiçbir şey
 Sorun   1 çözümsüz sorun: S-0044 · çözüm üret: yh iste sorun S-0044
-Limit   .claude · 5 saat %5 (sıfırlanma 23:20) · hafta %6 (sıfırlanma 07.12 03:00)
-Limit   .claude-ikinci · 5 saat %15 (sıfırlandı) · hafta %2 (sıfırlanma 07.12 03:00)
-Commit  Kurulum belgesi, amaç sorusunun ağaç kurulmadan önce nereye yazıldığını açıkça s: 1 dosya commit'lenmemiş. Bakıp commit'le ya da geri al.
-Commit  Her iş kolunun ne için var olduğu tek cümleyle yazılır, örnekler kişiye onaylatı: 3 dosya commit'lenmemiş. Bakıp commit'le ya da geri al.
-Commit  Sorudan kaydedilen kararın adı yarım ve anlamsız çıkmasın.: 1 dosya commit'lenmemiş. Bakıp commit'le ya da geri al.
-Commit  Bir kez cevaplanan sorgu sorusu her taramada yeniden karşına çıkmaz.: 2 dosya commit'lenmemiş. Bakıp commit'le ya da geri al.
-Commit  Yolda bulunan iş, onu bulan işin amacını taşır; boşuna uyarı çıkmaz.: 1 dosya commit'lenmemiş. Bakıp commit'le ya da geri al.
-Commit  Kişinin onayladığı düzeltme her zaman haritada iş olarak görünür.: 1 dosya commit'lenmemiş. Bakıp commit'le ya da geri al.
-Commit  Mimari denetim adımları her zaman aynı sırada, atlanmadan ilerler.: 1 dosya commit'lenmemiş. Bakıp commit'le ya da geri al.
-Commit  Belgede anlatılan klasör ya da dosya yoksa sorgu bunu kanıtıyla söyler.: 1 dosya commit'lenmemiş. Bakıp commit'le ya da geri al.
-Commit  Belge ve dizin denetimi sorgu taramasıyla kendiliğinden çalışır.: 3 dosya commit'lenmemiş. Bakıp commit'le ya da geri al.
-Commit  Başka projeye ait deneme dalı haritadan kaldırılır.: 18 dosya commit'lenmemiş. Bakıp commit'le ya da geri al.
-Yolda   Yarım proje hattı bir kez gerçek bir projede baştan sona sınanır.: kişiden cevap bekleniyor. Soruyu cevapla.
-Eklenen F-0036 → MOT-BEY-8, MOT-BEY-8a, MOT-BEY-8b
-Yaz     /yh MOT-BAS-64
+Limit   .claude · 5 saat %30 (sıfırlandı) · hafta %17 (sıfırlanma 07.12 03:00) · bayat (okundu 01.12 05:24)
+Limit   .claude-ikinci · 5 saat %8 (sıfırlandı) · hafta %15 (sıfırlanma 07.12 03:00) · bayat (okundu 01.12 02:01)
+Commit  Koşu işçisi başka işleri silebilecek git komutlarını artık çalıştıramaz.: 1 dosya commit'lenmemiş. Bakıp commit'le ya da geri al.
+Commit  Sorgu düzeltmesi: TASARIM kos'taki sorgu durmasını (MOT-SRG-1f) 'henüz yok' göst: 1 dosya commit'lenmemiş. Bakıp commit'le ya da geri al.
+Commit  İki çalışma yolu aynı işlerde karşılaştırılır; sonuç ölçülünce söylenir.: 1 dosya commit'lenmemiş. Bakıp commit'le ya da geri al.
+Commit  Tasarım belgesinin başı ve klasör ağacı bugünkü kodu doğru anlatır.: 1 dosya commit'lenmemiş. Bakıp commit'le ya da geri al.
+Commit  Ayarda değiştirilen model sırası tekrar denemede ve yeni iş eklerken de geçerli : 1 dosya commit'lenmemiş. Bakıp commit'le ya da geri al.
+Commit  Başka projeye ait deneme dalı haritadan kaldırılır.: 5 dosya commit'lenmemiş. Bakıp commit'le ya da geri al.
+Yolda   Koşuda sorun açıldı: YAY-HER-12a Gerçek projenin kopyasında son onay adımı cevaplanır, hat sonuna kad Sorunu çöz ya da kapat.
+Yaz     /yh YAY-HER-12a
 ──────────────────────────────────────────────────────────────
 ```
