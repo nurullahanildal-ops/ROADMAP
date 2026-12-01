@@ -34,13 +34,13 @@ efor: sonnet-medium
     - dosyalar:: motor/yolharitasi/dosya.py, tests/test_dosya_kimlik.py
     - sade:: Aynı kısa kodu taşıyan iki proje birbirinin dosya kaydını görmez.
     - kanit:: test 8/8 (test_dosya_kimlik); tam koşu 1593 testte tek kırmızı test_hooks_json_iki_platform önceden var (kos onceki-test ile kayıtlı); ruff ve mypy temiz; dosya: tests/test_dosya_kimlik.py
-- [ ] **8** Aşama 7 — yarım hattında yeniden denetim (R-09) [id:: mot-vrm-8] [dependsOn:: mot-vrm-1] ^mot-vrm-8
+- [x] **8** Aşama 7 — yarım hattında yeniden denetim (R-09) [id:: mot-vrm-8] [dependsOn:: mot-vrm-1] ^mot-vrm-8
   - kabul:: yarım hat yeniden denetim yapıyor; önce / sonra kıyası var; kapanmayan bulgular açık kalıyor; kanıtsız bitiş yok; gerekçesiz wont-fix yok
   - boyut:: M
   - efor:: opus-high
   - oncelik:: P2
   - sade:: Yarım proje işi bitince başlangıçla son durum kanıtla karşılaştırılır.
-  - [ ] **8a** Yarım hat bitişinde taban yeniden alınsın; önce / sonra kıyası (R-09) [id:: mot-vrm-8a] [dependsOn:: mot-vrm-4a] ^mot-vrm-8a
+  - [x] **8a** Yarım hat bitişinde taban yeniden alınsın; önce / sonra kıyası (R-09) [id:: mot-vrm-8a] [dependsOn:: mot-vrm-4a] ^mot-vrm-8a
     - kabul:: bitiş kartı öncesi taban yeniden (kişi onaylı) alınır; bulgular kapanan / açık / yeni diye ayrılır; test sonucu ve değişen dosyalar karşılaştırılır; gerekçesiz wont-fix reddedilir; testli
     - boyut:: M
     - efor:: opus-high
@@ -48,6 +48,7 @@ efor: sonnet-medium
     - sade:: Başta bulunan eksiklerin gerçekten giderildiği sonda yeniden bakılarak gösterilir.
     - sorun:: S-0047
     - bulunan:: 1/1
+    - kanit:: test 13/13 (tests/test_yeniden_denetim.py: kapanan/açık/yeni kıyası, kanıtsız kapanış yok, gerekçesiz wont-fix reddi + gerekçeli kabul (bulgu açık), ilk taban korunur, değişen dosyalar git'ten (yh yolları hariç), kart taban bitişte yeniden alınmadan yazılmaz, yarim taban --yeniden adım imzasını değiştirmez); tam takım 1691 koştu, 1 hata önceden var (test_hooks_json_iki_platform, PreCompact; test ve hooks dosyası HEAD ile aynı); ruff temiz, mypy temiz; dosya: motor/yolharitasi/taban.py (al ilk+sha saklar; kiyas, gerekce_gecerli, wontfix, degisen_dosyalar, kiyas_satirlari; metin kiyasla bayrağı); dosya: motor/yolharitasi/bitis.py (taban_durumu kapısı, bekleme metni, kartta Taban/Test/Dosya/Kapanan/Açık/Yeni/Wontfix/Red satırları, kendiliginden taban imiyle tekrar)
 - [ ] **9** Aşama 8 — kalite ve bakım (R-12, R-13, R-14, R-19) [id:: mot-vrm-9] [dependsOn:: mot-vrm-1] ^mot-vrm-9
   - kabul:: yeni lint kuralları raporlanabiliyor; JS denetimi çalışıyor; olay günlüğü geriye uyumlu; CLI davranışları değişmemiş
   - boyut:: L

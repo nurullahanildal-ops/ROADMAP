@@ -49,3 +49,4 @@
 - [[Tekrar eden sorun dokunulacak dosyada başka oturumun commit']] — 3 kez: dokunulacak dosyada başka oturumun commit'siz değişikliği var (ilk 2026-1
 - [[Durdur basılınca koşu yine sonraki maddeye geçti]] — Kişi Durdur'a bastı, dur isteği yazıldı; madde motor kodunu değiştirince sürücü 
 - [[Önceden var olan test hatasında kanıta eşit olmayan NM yazma]] — yh bitti 'testler geçmemiş: 1670/1671' ile reddediyor, madde kapanmıyor
+- [[Zincir adımı çıktısına değişken blok koyma sonraki adımlar b]] — yh yarim <eylem> çıktısına yeni bilgi (ör. önce / sonra kıyası, zaman) eklenince

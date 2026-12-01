@@ -4,6 +4,9 @@ harcanan token tek kartta, `yh devir` kartıyla aynı biçimde (çizgi başlık,
 Zincir bitti = yeni sıra adımı kayıtlı, bayat adım yok, onay turunda bekleyen konu yok. Token ölçümden: zincir adımlarını
 yazan oturumların Claude Code kayıtları (ana + alt ajanlar), zincirin ilk adımının başlangıcı ile son adımı arasında; asistan
 iletileri kimlikle tekilleştirilir. Kayıt bulunamazsa sayı uydurulmaz, "ölçülemedi" yazılır.
+
+Yeniden denetim (MOT-VRM-8a, R-09): ilk taban alınmışsa kart, taban bitişte kişi onayıyla yeniden alınınca yazılır; kartta
+önce / sonra kıyası (bulgular kapanan / açık / yeni, test sonucu, değişen dosyalar, gerekçeli / reddedilen wont-fix).
 """
 
 from __future__ import annotations
@@ -30,6 +33,8 @@ ARAC = "MOT-BAS-26e"
 AMAC = "MOT-BAS-2b"
 OLCULEMEDI = "ölçülemedi"
 SONRAKI = "yh hat durum"
+TABAN_ADIM = "MOT-BAS-2c"
+YENIDEN = "yh taban --onay --yeniden"  # zincire adım yazmaz: yeniden alınan taban sonraki adımları bayatlatmaz
 
 
 def bitti_mi(v: dict[str, Any]) -> bool:
@@ -167,11 +172,52 @@ def imza(v: dict[str, Any]) -> str:
     return hashlib.sha1(ham.encode("utf-8")).hexdigest()[:12]
 
 
+def taban_durumu(ayar: Ayar, v: dict[str, Any]) -> tuple[str, dict[str, Any]]:
+    """Bitiş kartı öncesi taban (MOT-VRM-8a, R-09): `yok` (taban hiç alınmadı, kıyas yok); `bekliyor` (ilk taban var ama
+    zincirin son adımından sonra yeniden alınmadı: kart yazılmaz, yeniden almak proje kodu çalıştırır, kişi onaylar);
+    `tamam` (yeniden alındı: kartta önce / sonra kıyası)."""
+    from . import taban
+
+    t = taban.oku(ayar)
+    if not t.get("sonuc"):
+        return "yok", t
+    adimlar = v.get("adimlar") or {}
+    son = max((int(a.get("zaman") or 0) for k, a in adimlar.items() if k != TABAN_ADIM), default=0)
+    if not t.get("ilk") or (_zaman(t.get("zaman")) or 0.0) < son:
+        return "bekliyor", t
+    return "tamam", t
+
+
+def _taban_imi(durum: str, t: dict[str, Any]) -> str:
+    return str(t.get("zaman") or "") if durum == "tamam" else ""
+
+
+def _bekleme(ayar: Ayar, t: dict[str, Any]) -> str:
+    """Zincir bitti, taban bitişte yeniden alınmadı: kart yerine ne yapılacağı (yazılmaz)."""
+    once = str((t.get("ilk") or t).get("zaman") or "")[:16]
+    return "\n".join(
+        [
+            CIZGI.replace("─" * 14, "BİTİŞ KARTI ", 1).ljust(62, "─"),
+            f"Proje   {ayar.ad} · yarım hat zinciri bitti; kart, taban bitişte yeniden alınınca yazılır",
+            f"Taban   önce {once}; bitişte yeniden alınmadı (önce / sonra kıyası yok). Proje komutları çalışır: kişi onayıyla",
+            f"Yaz     {YENIDEN}, sonra yh yarim bitis",
+            CIZGI,
+        ]
+    )
+
+
 def kart(ayar: Ayar, yaz: bool = True) -> str | None:
-    """Bitiş kartı metni; zincir bitmediyse None. `yaz`: `_durum/bitis.md` + `bitis_karti` olayı."""
+    """Bitiş kartı metni; zincir bitmediyse None. İlk taban varsa kart, taban bitişte yeniden alınınca yazılır (önce / sonra
+    kıyası: bulgular kapanan / açık / yeni, test sonucu, değişen dosyalar, wont-fix); alınmadıysa bekleme metni döner.
+    `yaz`: `_durum/bitis.md` + `bitis_karti` olayı."""
+    from . import taban
+
     v = zincir.oku(ayar)
     if not bitti_mi(v):
         return None
+    durum, t = taban_durumu(ayar, v)
+    if durum == "bekliyor":
+        return _bekleme(ayar, t)
     adimlar: dict[str, Any] = v["adimlar"]
     zamanlar = [int(a.get("zaman") or 0) for a in adimlar.values() if a.get("zaman")]
     baslar = [float(a.get("basla") or a.get("zaman") or 0) for a in adimlar.values() if a.get("basla") or a.get("zaman")]
@@ -194,6 +240,10 @@ def kart(ayar: Ayar, yaz: bool = True) -> str | None:
         f"Araç    {_ozet(adimlar, (ARAC,))}",
         f"Token   {token_metni(token)}",
     ]
+    if durum == "tamam":
+        satirlar += [f"{e:<8}{d}" for e, d in taban.kiyas_satirlari(ayar, t)]
+    else:
+        satirlar.append("Taban   hiç alınmadı: önce / sonra kıyası yok")
     if eksik:
         satirlar.append(f"Eksik   {', '.join(eksik)} (kaydı yok, zincir onlarsız bitti)")
     satirlar += [f"Yaz     {SONRAKI}", CIZGI]
@@ -201,22 +251,33 @@ def kart(ayar: Ayar, yaz: bool = True) -> str | None:
     metin = "\n".join(satirlar)
     if yaz:
         not_yaz(ayar.durum_dizini / DOSYA, ["# Bitiş kartı", "", "```", *satirlar, "```"])
+        tb = _taban_imi(durum, t)
         olay.yaz(
             ayar.durum_dizini,
             "bitis_karti",
             imza=imza(v),
             bayt=len(metin.encode("utf-8")),
             **({"token": token["girdi"] + token["cikti"]} if token else {"olcum": OLCULEMEDI}),
+            **({"taban": tb} if tb else {}),
         )
     return metin
 
 
 def kendiliginden(ayar: Ayar) -> str | None:
-    """Zincir adımı yazıldıktan sonra: zincir yeni bittiyse (bu durum için kart yazılmadıysa) kart; yoksa None."""
+    """Zincir adımı yazıldıktan sonra: zincir yeni bittiyse (bu durum için kart yazılmadıysa) kart; yoksa None. Taban
+    bitişte yeniden alınmadıysa bekleme metni bir kez; yeniden alınınca kart kıyasla bir kez daha çıkar (MOT-VRM-8a)."""
     v = zincir.oku(ayar)
     if not bitti_mi(v):
         return None
     im = imza(v)
-    if any(k.get("olay") == "bitis_karti" and k.get("imza") == im for k in olay.oku(ayar.durum_dizini)):
+    durum, t = taban_durumu(ayar, v)
+    olaylar = olay.oku(ayar.durum_dizini)
+    if durum == "bekliyor":
+        if any(k.get("olay") == "bitis_bekliyor" and k.get("imza") == im for k in olaylar):
+            return None
+        olay.yaz(ayar.durum_dizini, "bitis_bekliyor", imza=im)
+        return _bekleme(ayar, t)
+    tb = _taban_imi(durum, t)
+    if any(k.get("olay") == "bitis_karti" and k.get("imza") == im and str(k.get("taban") or "") == tb for k in olaylar):
         return None
     return kart(ayar)

@@ -13,7 +13,7 @@ import subprocess
 from pathlib import Path
 from typing import Any
 
-from . import olay
+from . import git, olay
 from .ayar import Ayar
 from .harita import Harita
 from .hata import YhHata
@@ -126,7 +126,8 @@ def oku(ayar: Ayar) -> dict[str, Any]:
 
 
 def al(ayar: Ayar, onay: bool, yeniden: bool = False) -> dict[str, Any]:
-    """Tabanı bir kez alır. Varsa (ve `yeniden` yoksa) çalıştırmadan döner (`eski: True`). Proje kodu çalışır: yalnız `onay`la."""
+    """Tabanı bir kez alır. Varsa (ve `yeniden` yoksa) çalıştırmadan döner (`eski: True`). Proje kodu çalışır: yalnız `onay`la.
+    Yeniden alınınca ilk taban `ilk` altında kalır: bitişte önce / sonra kıyası hep başlangıca göre yapılır (MOT-VRM-8a)."""
     v = oku(ayar)
     if v.get("sonuc") and not yeniden:
         return {**v, "eski": True}
@@ -136,10 +137,14 @@ def al(ayar: Ayar, onay: bool, yeniden: bool = False) -> dict[str, Any]:
     for ad, komut in komutlar(ayar).items():
         ok, cikti = _calistir(komut, ayar.kok, ayar.zaman_asimi)
         sonuc[ad] = {"komut": komut, "ok": ok, "son": cikti[-SON:], **({} if ok else ayristir(ad, cikti, ayar.kok))}
-    v = {"zaman": olay.simdi(), "sonuc": sonuc}
+    yeni: dict[str, Any] = {"zaman": olay.simdi(), "sonuc": sonuc}
+    if c := git.son_commit(ayar.kok):
+        yeni["sha"] = c["sha"]  # değişen dosyalar bu commit'ten bu yana sayılır
+    if v.get("sonuc"):
+        yeni["ilk"] = v.get("ilk") or {k: v[k] for k in ("zaman", "sonuc", "sha") if k in v}
     if sonuc:
-        _yaz_json(_yol(ayar), v)
-    return v
+        _yaz_json(_yol(ayar), yeni)
+    return yeni
 
 
 def anahtar(ad: str, komut: str) -> str:
@@ -193,7 +198,177 @@ def sorunlar_yaz(ayar: Ayar, v: dict[str, Any], dugum: str, alan: str | None = N
     return r
 
 
-def metin(ayar: Ayar, v: dict[str, Any] | None, yazildi: dict[str, Any] | None = None) -> str:
+# --- önce / sonra kıyası (yarım hat bitişi, MOT-VRM-8a, R-09) -----------------------------------------------------------
+
+BUTUN = "komut kırık"  # kırmızısı ayrışmayan kırık komutun tek bulgusu
+GEREKCE_EN_AZ = 20  # karakter; ayrıca en az 3 sözcük
+BOS_GEREKCE = frozenset(
+    sade(x) for x in ("wontfix", "wont fix", "won't fix", "wont-fix", "yok", "gerek yok", "sonra", "iptal", "düzeltilmeyecek")
+)
+OTO_NOT = "çözüm maddesi bitti"  # `cozulenleri_kapat` kendi notu: kişinin gerekçesi değil
+
+
+def _bulgular(s: dict[str, Any] | None) -> list[str] | None:
+    """Komutun bulguları: None = koşulmadı, [] = geçti, kırmızılar; kırmızısı ayrışmayan kırık komut tek bulgu (BUTUN)."""
+    if s is None:
+        return None
+    if s.get("ok"):
+        return []
+    return list(s.get("kirmizi") or []) or [BUTUN]
+
+
+def _durum(s: dict[str, Any] | None) -> str:
+    return "yok" if s is None else "geçti" if s.get("ok") else "KIRIK"
+
+
+def kiyas(ilk: dict[str, Any], son: dict[str, Any]) -> dict[str, Any]:
+    """İlk taban ile son taban: bulgular kapanan / açık / yeni, komut başına önce → sonra. Kapandığı gösterilemeyen bulgu
+    (komut sonda koşulmadı, kırmızılar bir yanda ayrışmadı) açık kalır: kanıtsız kapanış yok."""
+    o_s, s_s = ilk.get("sonuc") or {}, son.get("sonuc") or {}
+    r: dict[str, Any] = {"kapanan": [], "acik": [], "yeni": [], "komut": {}, "acik_komut": []}
+    for ad in [a for a in SIRA if a in o_s or a in s_s] + [a for a in {**o_s, **s_s} if a not in SIRA]:
+        o, s = o_s.get(ad), s_s.get(ad)
+        once, sonra = _bulgular(o) or [], _bulgular(s)
+        r["komut"][ad] = {
+            "once": _durum(o),
+            "sonra": _durum(s),
+            "ozet": str((s or {}).get("ozet") or ""),
+            "degisti": bool(o and s and o.get("komut") != s.get("komut")),
+        }
+        if sonra is None:  # sonda koşulmadı: kapandığı gösterilemez
+            acik, kapanan, yeni = once, [], []
+        elif not sonra or not once:
+            acik, kapanan, yeni = [], once, sonra
+        elif BUTUN in once or BUTUN in sonra:  # bir yanda ayrışmadı: tek tek kıyaslanamaz
+            acik, kapanan, yeni = (once if BUTUN not in once else sonra), [], []
+        else:
+            acik = [x for x in once if x in sonra]
+            kapanan = [x for x in once if x not in sonra]
+            yeni = [x for x in sonra if x not in once]
+        for ad_, liste in (("acik", acik), ("kapanan", kapanan), ("yeni", yeni)):
+            r[ad_] += [f"{ad}: {x}" for x in liste]
+        if acik:
+            r["acik_komut"].append(ad)
+    return r
+
+
+def gerekce_gecerli(gerekce: str) -> bool:
+    """Wont-fix gerekçesi: en az GEREKCE_EN_AZ karakter ve 3 sözcük; kalıp söz ("yok", "wontfix", "sonra") gerekçe değil."""
+    t = " ".join(gerekce.split())
+    if not t or sade(t).strip(" .-") in BOS_GEREKCE or sade(t).startswith(sade(OTO_NOT)):
+        return False
+    return len(t) >= GEREKCE_EN_AZ and len(t.split()) >= 3
+
+
+def wontfix(ayar: Ayar, ilk: dict[str, Any], komutlar_: list[str]) -> dict[str, list[dict[str, str]]]:
+    """Açık bulgusu kalan komutun taban sorunu kapanmış ya da çözüm maddesi iptal edilmişse bu bir wont-fix'tir. Gerekçe
+    (iptal nedeni ya da kişinin kapanış notu) geçerliyse `kabul`, değilse `red`: reddedilen bulgu açık sayılır."""
+    r: dict[str, list[dict[str, str]]] = {"kabul": [], "red": []}
+    if not komutlar_:
+        return r
+    try:
+        h = Harita.yukle(ayar)
+    except (YhHata, OSError):
+        return r
+    ice = {x: m.deger("sorun") or "" for m in h.maddeler.values() for x in m.alanlar.get("ice", [])}
+    notlar: dict[str, list[str]] = {}
+    for k in olay.oku(ayar.durum_dizini):
+        if k.get("olay") == "sorun_kapandi" and k.get("not_"):
+            notlar.setdefault(str(k.get("sorun")), []).append(str(k["not_"]))
+    for ad in komutlar_:
+        s = (ilk.get("sonuc") or {}).get(ad) or {}
+        sid = str(s.get("sorun") or ice.get(anahtar(ad, str(s.get("komut", "")))) or "")
+        so = h.sorunlar.get(sid)
+        if so is None:
+            continue
+        m = h.maddeler.get(so.cozum) if so.cozum else None
+        iptal = m is not None and h.etkin(m) == "-"
+        if so.durum != "kapali" and not iptal:
+            continue  # sorun açık: iş sürüyor, wont-fix değil
+        adaylar = [*([m.deger("iptal") or ""] if iptal and m is not None else []), *notlar.get(sid, [])]
+        gecerli = next((g for g in adaylar if gerekce_gecerli(g)), "")
+        if gecerli:
+            r["kabul"].append({"komut": ad, "sorun": sid, "gerekce": " ".join(gecerli.split())})
+        else:
+            neden = "çözüm iptal, gerekçe yetersiz" if iptal else "kapandı ama bulgu sürüyor, gerekçe yok"
+            r["red"].append({"komut": ad, "sorun": sid, "neden": neden})
+    return r
+
+
+def _baz_commit(ayar: Ayar, ilk: dict[str, Any]) -> str:
+    """İlk tabanın commit'i; eski kayıtta yoksa ilk taban anındaki son commit."""
+    if ilk.get("sha"):
+        return str(ilk["sha"])
+    if not ilk.get("zaman"):
+        return ""
+    c = git._git(ayar.kok, "rev-list", "-1", f"--before={ilk['zaman']}", "HEAD")
+    return c.strip() if c else ""
+
+
+def degisen_dosyalar(ayar: Ayar, ilk: dict[str, Any]) -> list[str] | None:
+    """İlk tabandan bu yana değişen proje dosyaları (commit'li + commit'siz); yh'nin kendi yolları sayılmaz. Git / taban
+    commit'i yoksa None (ölçülemedi)."""
+    from .katman import yh_yollari
+
+    sha = _baz_commit(ayar, ilk)
+    if not sha:
+        return None
+    c = git._git(ayar.kok, "diff", "--name-only", "--relative", "-z", sha)
+    if c is None:
+        return None
+    yh = yh_yollari(ayar)
+    yollar = dict.fromkeys([*(y.replace("\\", "/") for y in c.split("\0") if y), *git.commitlenmemis(ayar.kok)])
+    return [y for y in yollar if not any(y == p or y.startswith(p + "/") for p in yh)]
+
+
+def _kisa(liste: list[str]) -> str:
+    return ", ".join(liste[:GOSTER]) + (f" … (+{len(liste) - GOSTER})" if len(liste) > GOSTER else "")
+
+
+def kiyas_satirlari(ayar: Ayar, v: dict[str, Any]) -> list[tuple[str, str]]:
+    """Önce / sonra kıyası (etiket, değer) satırları; `ilk` yoksa boş. Bitiş kartı ve `yh taban` çıktısı aynı satırları
+    kullanır."""
+    ilk = v.get("ilk") or {}
+    if not ilk.get("sonuc"):
+        return []
+    k = kiyas(ilk, v)
+    wf = wontfix(ayar, ilk, k["acik_komut"])
+    st = [
+        (
+            "Taban",
+            f"önce {str(ilk.get('zaman', ''))[:16]} → sonra {str(v.get('zaman', ''))[:16]} · "
+            f"kapanan {len(k['kapanan'])} · açık {len(k['acik'])} · yeni {len(k['yeni'])}",
+        )
+    ]
+    test = []
+    for ad, d in k["komut"].items():
+        p = f"{ad} {d['once']} → {d['sonra']}" + (" (komut değişti)" if d["degisti"] else "")
+        test.append(p + (f" ({d['ozet']})" if ad == "test" and d["ozet"] else ""))
+    st.append(("Test", " · ".join(test)))
+    dosyalar = degisen_dosyalar(ayar, ilk)
+    if dosyalar is None:
+        st.append(("Dosya", "değişen dosyalar ölçülemedi (git ya da taban commit'i yok)"))
+    else:
+        kirik = list(dict.fromkeys(y for s in (ilk.get("sonuc") or {}).values() for y in s.get("dosyalar") or []))
+        dokunulan = [y for y in kirik if y in dosyalar]
+        ek = f" · kırık dosyalardan {len(dokunulan)} / {len(kirik)} değişti" if kirik else ""
+        st.append(("Dosya", f"önceden bu yana {len(dosyalar)} dosya değişti{ek}"))
+    if k["kapanan"]:
+        st.append(("Kapanan", _kisa(k["kapanan"])))
+    if k["acik"]:
+        st.append(("Açık", _kisa(k["acik"])))
+    if k["yeni"]:
+        st.append(("Yeni", _kisa(k["yeni"])))
+    for w in wf["kabul"]:
+        st.append(("Wontfix", f"{w['sorun']} ({w['komut']}): {w['gerekce']} · bulgu açık sayılır"))
+    for w in wf["red"]:
+        st.append(("Red", f"{w['sorun']} ({w['komut']}) wont-fix reddedildi: {w['neden']}; bulgu açık"))
+    return st
+
+
+def metin(ayar: Ayar, v: dict[str, Any] | None, yazildi: dict[str, Any] | None = None, kiyasla: bool = True) -> str:
+    """`kiyasla`: yeniden alınan tabanda önce / sonra bloğu. `yh yarim taban` (zincir adımı) vermez: blok adım çıktısını
+    değiştirir, sonraki adımlar boşuna bayatlar; kıyas `yh taban --onay --yeniden` ve bitiş kartında (MOT-VRM-8a)."""
     st = ["# Taban (yarım proje, MOT-BAS-2c)", ""]
     if v is None:
         k = komutlar(ayar)
@@ -218,6 +393,9 @@ def metin(ayar: Ayar, v: dict[str, Any] | None, yazildi: dict[str, Any] | None =
             satir += f" · {s['sorun']}"
         st.append(satir)
     kirik = [ad for ad, s in v["sonuc"].items() if not s.get("ok")]
+    if kiyasla and not v.get("eski") and (kiyas_ := kiyas_satirlari(ayar, v)):
+        st += ["", "## Önce / sonra (ilk tabana göre, MOT-VRM-8a)", *(f"- {e}: {d}" for e, d in kiyas_)]
+        st.append("Yarım hat bittiyse bitiş kartı: `yh yarim bitis`")
     if yazildi is not None:
         st.append(f"Yazıldı: {yazildi['sorun']} sorun (engel + P0 çözüm), {yazildi['var']} zaten var")
         st += [f"- {x}" for x in yazildi["satirlar"]]
@@ -242,4 +420,4 @@ def calistir(ayar: Ayar, onay: bool, yeniden: bool, uygula_: bool, dugum: str | 
     else:
         v = {**v, "eski": True}
     yazildi = sorunlar_yaz(ayar, v, dugum, alan) if uygula_ and dugum else None
-    return metin(ayar, v, yazildi)
+    return metin(ayar, v, yazildi, kiyasla=False)
