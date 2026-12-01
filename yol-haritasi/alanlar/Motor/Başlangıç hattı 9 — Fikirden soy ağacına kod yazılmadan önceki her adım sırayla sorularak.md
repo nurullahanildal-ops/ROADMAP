@@ -6,7 +6,7 @@ efor: opus-high
 ---
 # Başlangıç hattı (9. parça)
 
-- [ ] **49** İstek I-0005: sorun S-0042 için çözüm üret [id:: mot-bas-49] ^mot-bas-49
+- [x] **49** İstek I-0005: sorun S-0042 için çözüm üret [id:: mot-bas-49] ^mot-bas-49
   - oncelik:: P0
   - kaynak:: istek I-0005
   - sade:: Panelden gelen sorun isteği çözülür.
@@ -20,7 +20,8 @@ efor: opus-high
   - karar:: K-0161
   - sorun:: S-0043
   - bekle:: kişinin `winget install git-town.git-town` kurulumu
-  - bulunan:: 1/2
+  - bulunan:: 2/2
+  - kanit:: K-0211: S-0042 çözümü düz git; git-town koddan çıktı (toplama_arac.py, toplama_geri.py, cli.py); test 1840/1840 tam tur (yeni: test_duz_git_sorusuz_uzaksiz_birlestirir_ve_geri_alir, test_yalniz_duz_git_dal_araci_yok, test_git_town_istenmez); ruff temiz; mypy temiz; dosya: motor/yolharitasi/toplama_geri.py
 - [x] **50** Dış sorun için gelen panel isteği ajana çözüm maddesi açmasın; dış engel kalkana dek bekletsin (istek.uygula dis türünü ayırsın) [id:: mot-bas-50] ^mot-bas-50
   - efor:: sonnet-medium
   - sade:: Kurulum gibi kişinin yapacağı işler için ajan boşuna tekrar tekrar denemesin.

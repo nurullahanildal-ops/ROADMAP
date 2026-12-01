@@ -3,10 +3,11 @@ tur: sorun
 id: S-0042
 madde: mot-bas-30a
 sorun_turu: dis
-durum: acik
+durum: kapali
 tarih: 2026-11-29
 sinif: dis
 cozum: mot-bas-49
+kapanis: 2026-12-01
 ---
 # S-0042 yh kos teşhis (dış): git-town bu makinede hâlâ kurulu değil, o yüzden deney başlayamıyor. `git town`, `where` ve WinGet 
 

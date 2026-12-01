@@ -67,7 +67,7 @@ efor: opus-high
   - kaynak:: [[F-0027 Dağınık projeyi kayıpsız toplama dal, dağılmış kod, ölü kod]]
   - sade:: Dal aracı denenir, gereken araçların kurulu olup olmadığı bakılır.
   - efor:: sonnet-medium
-  - [!] **30a** Dal aracı geçici depoda deney: etkileşimsiz kullanım, uzak depo yokken davranış, birleştirme ve geri alma [id:: mot-bas-30a] ^mot-bas-30a
+  - [ ] **30a** Dal aracı geçici depoda deney: etkileşimsiz kullanım, uzak depo yokken davranış, birleştirme ve geri alma [id:: mot-bas-30a] ^mot-bas-30a
     - kaynak:: [[F-0027 Dağınık projeyi kayıpsız toplama dal, dağılmış kod, ölü kod]]
     - sade:: Dal aracı denenir; sorusuz çalışıp çalışmadığı ve geri alma kanıtlanır.
     - efor:: opus-high
