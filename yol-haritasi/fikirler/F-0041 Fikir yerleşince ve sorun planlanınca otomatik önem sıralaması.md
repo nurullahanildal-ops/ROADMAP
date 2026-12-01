@@ -8,7 +8,7 @@ boyut: M
 merdiven: 1
 dogrulandi: evet
 maddeler: mot-kos-61, mot-kos-61a, mot-kos-61b, mot-kos-61c, mot-kos-61d
-ilerleme: 0/5
+ilerleme: 1/5
 ---
 # F-0041 Fikir yerleşince ve sorun planlanınca otomatik önem sıralaması
 

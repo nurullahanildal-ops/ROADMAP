@@ -67,11 +67,23 @@ kaynak: "[[00 Proje Tanıtımı]]"
 - [ ] **16** yh skill'lerini gerçek Claude ile sına [id:: yay-her-16] ^yay-her-16
   - kaynak:: [[F-0050 yh skill'lerini gerçek Claude ile sına]]
   - efor:: sonnet-medium
-  - [ ] **16a** Tetik eval kümesi ve skill-creator ölçümü, rapor [id:: yay-her-16a] ^yay-her-16a
+  - [?] **16a** Tetik eval kümesi ve skill-creator ölçümü, rapor [id:: yay-her-16a] ^yay-her-16a
     - kaynak:: [[F-0050 yh skill'lerini gerçek Claude ile sına]]
     - efor:: opus-high
     - sade:: Hangi isteklerde yh'nin devreye girmesi gerektiği gerçek Claude ile ölçülür.
-  - [ ] **16b** Uçtan uca durum sınaması betiği, elle çalışır [id:: yay-her-16b] ^yay-her-16b
+    - soru:: YAY-HER-16a Hangi isteklerde yh'nin devreye girmesi gerektiği gerçek Claude ile ölçülür: bu alandaki işler senin onayınla yürür. Koşu bu işi şimdi yapsın mı; onaylıyor musun? (verilirse maddeye `onay:: kisi` yazılır); onaylıyor musun?
+    - sorun:: S-0053
+    - secenek:: Evet, yap: Hangi isteklerde yh'nin devreye girmesi gerektiği gerçek Cl…
+    - secenek:: Bekle: önce öbür işler bitsin, sonra sor
+    - secenek:: Hayır: Hangi isteklerde yh'nin devreye girmesi gerektiği… yapılmasın
+    - oneri:: Evet, yap: Hangi isteklerde yh'nin devreye girmesi gerektiği gerçek Cl…
+  - [?] **16b** Uçtan uca durum sınaması betiği, elle çalışır [id:: yay-her-16b] ^yay-her-16b
     - kaynak:: [[F-0050 yh skill'lerini gerçek Claude ile sına]]
     - efor:: sonnet-medium
     - sade:: Geçici projede üç istek verilir, yh kayıtlarının doğru değiştiği denetlenir.
+    - soru:: YAY-HER-16b Geçici projede üç istek verilir, yh kayıtlarının doğru değiştiği denetlenir: bu alandaki işler senin onayınla yürür. Koşu bu işi şimdi yapsın mı; onaylıyor musun? (verilirse maddeye `onay:: kisi` yazılır); onaylıyor musun?
+    - sorun:: S-0054
+    - secenek:: Evet, yap: Geçici projede üç istek verilir, yh kayıtlarının doğru deği…
+    - secenek:: Bekle: önce öbür işler bitsin, sonra sor
+    - secenek:: Hayır: Geçici projede üç istek verilir, yh kayıtlarının… yapılmasın
+    - oneri:: Evet, yap: Geçici projede üç istek verilir, yh kayıtlarının doğru deği…

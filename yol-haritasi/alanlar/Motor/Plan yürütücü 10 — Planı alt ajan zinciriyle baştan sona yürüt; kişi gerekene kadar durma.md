@@ -72,10 +72,11 @@ kod: MOT-KOS
 - [ ] **61** Fikir yerleşince ve sorun planlanınca otomatik önem sıralaması [id:: mot-kos-61] ^mot-kos-61
   - kaynak:: [[F-0041 Fikir yerleşince ve sorun planlanınca otomatik önem sıralaması]]
   - efor:: sonnet-medium
-  - [ ] **61a** Önem anahtarı ve `yh sira duzenle` (kişinin önceliği korunur, yeniden çalışınca değişiklik yok), test [id:: mot-kos-61a] [dependsOn:: mot-kos-60a] ^mot-kos-61a
+  - [x] **61a** Önem anahtarı ve `yh sira duzenle` (kişinin önceliği korunur, yeniden çalışınca değişiklik yok), test [id:: mot-kos-61a] [dependsOn:: mot-kos-60a] ^mot-kos-61a
     - kaynak:: [[F-0041 Fikir yerleşince ve sorun planlanınca otomatik önem sıralaması]]
     - efor:: sonnet-medium
     - oncelik:: P0
+    - kanit:: test: tests/test_onemsira.py 4/4 geçti; tam paket 1704 testten 1 kırık (test_harita_ekran metro yerleşimi, harita sayfasına dokunulmadı, çalışma ağacındaki başka değişiklik); onceki-test HEAD'de yalnız test_bekci + test_gizlilik kırık; ruff temiz; mypy temiz; dosya: motor/yolharitasi/onemsira.py, motor/yolharitasi/cli.py, tests/test_onemsira.py
   - [ ] **61b** Fikrin "hemen" önceliği: karar cevabından ya da `yh fikir --oncelik`ten okunur, test [id:: mot-kos-61b] ^mot-kos-61b
     - kaynak:: [[F-0041 Fikir yerleşince ve sorun planlanınca otomatik önem sıralaması]]
     - efor:: sonnet-medium

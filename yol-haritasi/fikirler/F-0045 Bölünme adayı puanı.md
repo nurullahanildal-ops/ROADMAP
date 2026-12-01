@@ -8,6 +8,7 @@ boyut: S
 merdiven: 3
 dogrulandi: evet
 maddeler: mot-cek-16, mot-cek-16a, mot-cek-16b
+ilerleme: 0/3
 ---
 # F-0045 Bölünme adayı puanı
 

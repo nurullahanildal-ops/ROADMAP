@@ -61,6 +61,8 @@ def _ayristirici() -> argparse.ArgumentParser:
         k = alt.add_parser(ad, help=yardim)
         k.add_argument("--otomatik", action="store_true", help="otomatik sürücü kapıları")
         if ad == "sira":
+            k.add_argument("eylem", nargs="?", default="", choices=("", "duzenle"), help="duzenle: önem sırasıyla öncelik yaz")
+            k.add_argument("--uygula", action="store_true", help="duzenle: yaz (yoksa yalnız göster)")
             k.add_argument("-n", type=int, default=15)
         if ad == "uret":
             k.add_argument("--maddeler", action="store_true", help="Harita.canvas'a maddeler seviyesi")
@@ -1627,6 +1629,10 @@ def _calistir(a: argparse.Namespace, ayar: Ayar) -> int:
         print(islem.kilometre_ac(ayar, a.ad, a.hedef, a.bitti, a.sira, a.kapi))
     elif a.komut == "simdi":
         print(gorunum.simdi(Harita.yukle(ayar), _otomatik(a)))
+    elif a.komut == "sira" and a.eylem == "duzenle":
+        from . import onemsira
+
+        print(onemsira.calistir(ayar, a.uygula))
     elif a.komut == "sira":
         h = Harita.yukle(ayar)
         for i, m in enumerate(sirala(h, _otomatik(a))[: a.n], 1):
