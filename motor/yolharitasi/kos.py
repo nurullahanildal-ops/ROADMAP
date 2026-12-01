@@ -22,7 +22,7 @@ from typing import Any, cast
 from . import istek, kalip
 from .ayar import Ayar
 from .bicim import BITMIS, Madde
-from .devir import KADEMELER, baglam_durumu, baglam_metni, efor_sec
+from .devir import baglam_durumu, baglam_metni, efor_sec
 from .devir import baglam_oku as baglam_oku  # testler ve eski çağıranlar `kos.baglam_oku` kullanır
 from .harita import Harita
 from .hata import YhHata
@@ -248,8 +248,7 @@ def model_efor(kademe: str) -> tuple[str, str]:
 def _tekrar_kademe(ayar: Ayar, h: Harita, m: Madde) -> tuple[str, str, str]:
     """TEKRAR kademesi (efor +1) ve sıcak devam: model değişmezse `aynı ajan` (SendMessage), değişirse `yeni ajan`."""
     e = efor_sec(ayar, h, m)
-    i = min(KADEMELER.index(e.kademe) + 1, len(KADEMELER) - 1)
-    model, efor = model_efor(KADEMELER[i])
+    model, efor = model_efor(ayar.kademe.ust(e.kademe))
     return model, efor, "aynı ajan" if model == model_efor(e.kademe)[0] else "yeni ajan"
 
 
