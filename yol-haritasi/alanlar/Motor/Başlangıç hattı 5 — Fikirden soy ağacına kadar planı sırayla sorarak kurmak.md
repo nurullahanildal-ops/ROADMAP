@@ -63,11 +63,11 @@ efor: opus-high
   - sade:: Ağaç aynı işi birkaç kez açıp kişiye gereksiz soru sordurtuyor.
   - bulundu:: mot-bas-23
   - kanit:: test: tests.test_yarim + tests.test_sorgu_tara 15/15 OK (test_ayni_baslikli_kardes_acilmaz dahil); ruff temiz; yarim.py: _baslik_ayir HEAD'de
-- [ ] **30** Deney ve araçlar [id:: mot-bas-30] ^mot-bas-30
+- [x] **30** Deney ve araçlar [id:: mot-bas-30] ^mot-bas-30
   - kaynak:: [[F-0027 Dağınık projeyi kayıpsız toplama dal, dağılmış kod, ölü kod]]
   - sade:: Dal aracı denenir, gereken araçların kurulu olup olmadığı bakılır.
   - efor:: sonnet-medium
-  - [ ] **30a** Dal aracı geçici depoda deney: etkileşimsiz kullanım, uzak depo yokken davranış, birleştirme ve geri alma [id:: mot-bas-30a] ^mot-bas-30a
+  - [x] **30a** Dal aracı geçici depoda deney: etkileşimsiz kullanım, uzak depo yokken davranış, birleştirme ve geri alma [id:: mot-bas-30a] ^mot-bas-30a
     - kaynak:: [[F-0027 Dağınık projeyi kayıpsız toplama dal, dağılmış kod, ölü kod]]
     - sade:: Dal aracı denenir; sorusuz çalışıp çalışmadığı ve geri alma kanıtlanır.
     - efor:: opus-high
@@ -81,7 +81,8 @@ efor: opus-high
     - onay:: kişi 2026-11-29 panelden: onay
     - sorun:: S-0042
     - bekle:: git-town kurulumu (kişi `winget install git-town.git-town` çalıştırsın; `git town --version` çıktı verince deney sürer)
-    - bulunan:: 0/1
+    - bulunan:: 1/1
+    - kanit:: K-0211 düz git deneyi: tests/test_toplama_uygula.py test_duz_git_sorusuz_uzaksiz_birlestirir_ve_geri_alir (GIT_EDITOR=false + GIT_MERGE_AUTOEDIT=yes: soru açılırsa düşer; uzak depo yok; --no-ff birleştir + dal sil + toplama_geri ile eski hâl); ayrı depoda sınandı: editörlü merge rc=1, --no-edit rc=0; test 1840/1840 tam tur (yeni: test_duz_git_sorusuz_uzaksiz_birlestirir_ve_geri_alir, test_yalniz_duz_git_dal_araci_yok, test_git_town_istenmez); ruff temiz; mypy temiz; dosya: tests/test_toplama_uygula.py
 - [x] **37** Güvenlik kaydı [id:: mot-bas-37] ^mot-bas-37
   - kaynak:: [[F-0030 Güvenlik baştan sona kurulumda tara, yolda kaydet]]
   - sade:: Görülen güvenlik açıkları haritaya kaydedilir, kaybolmaz.

@@ -1,14 +1,14 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %89 (564 / 633 yaprak) · güncellendi 2026-12-01T19:25:43+03:00
+yol-haritasi · %89 (565 / 633 yaprak) · güncellendi 2026-12-01T19:25:57+03:00
 
-▶ **[[Başlangıç hattı 9 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-49|MOT-BAS-49]]** İstek I-0005: sorun S-0042 için çözüm üret · yapılıyor
-  Motor › Başlangıç hattı (9. parça) › 49
+▶ **[[Başlangıç hattı 5 — Fikirden soy ağacına kadar planı sırayla sorarak kurmak#^mot-bas-30a|MOT-BAS-30a]]** Dal aracı geçici depoda deney: etkileşimsiz kullanım, uzak depo yokken davranış, birleştirme ve geri alma · yapılıyor
+  Motor › Başlangıç hattı (5. parça) › 30 › 30a
 
 ## Sırada
 
-1. [[Başlangıç hattı 9 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-49|MOT-BAS-49]] İstek I-0005: sorun S-0042 için çözüm üret
+1. [[Başlangıç hattı 5 — Fikirden soy ağacına kadar planı sırayla sorarak kurmak#^mot-bas-30a|MOT-BAS-30a]] Dal aracı geçici depoda deney: etkileşimsiz kullanım, uzak depo yokken davranış, birleştirme ve geri alma
 2. [[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-82|MOT-BAS-82]] Önlem: Harita koşuda eski kalıyor
 3. [[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-83|MOT-BAS-83]] Önlem: Harita tasarımı tarayıcıya göre yapıldı, hedef VS Code eklentisi
 4. [[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-84|MOT-BAS-84]] Önlem: Hat aşaması çocukları tek tek kapanınca aşama erken biter
@@ -19,12 +19,4 @@ yol-haritasi · %89 (564 / 633 yaprak) · güncellendi 2026-12-01T19:25:43+03:00
 9. [[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-89|MOT-BAS-89]] Önlem: Kaynak düzenlemede Bash heredoc ters bölüyü yutar; yeni test adı var olan dosyayı ezebilir
 10. [[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-90|MOT-BAS-90]] Önlem: Kişinin görseli varken ajan varsayımı düzeni değiştirmez
 
-## Engelli
-
-- [[Başlangıç hattı 5 — Fikirden soy ağacına kadar planı sırayla sorarak kurmak#^mot-bas-30a|MOT-BAS-30a]] Dal aracı geçici depoda deney: etkileşimsiz kullanım, uzak depo yokken davranış, birleştirme ve geri alma · S-0042
-
-## Açık sorunlar
-
-- [[S-0042 yh kos teşhis (dış) git-town bu makinede hâlâ kuru]] (dis)
-
-Biten / iptal yaprak: 571
+Biten / iptal yaprak: 572

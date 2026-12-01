@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: kisi
 tarih: 2026-11-29
 dugum: mot-bas-49
+uygulandi: 2026-12-01
 ---
 # K-0161 git-town hâlâ kurulu değil (winget listesi boş). Onay verdin ama kurulum yapılmadı; ajan kuramaz. Nasıl sürelim?
 
