@@ -53,3 +53,4 @@
 - [[git-town bu makinede kurulamıyor (winget yok, exe Uygulama D]] — winget install git-town: No package found; GitHub sürümü git-town.exe çalıştırıl
 - [[Dış araç kurulumu önermeden önce imza ve Akıllı Uygulama Den]] — git-town kurulumu üç kez kişiye soruldu (K-0151, K-0152, K-0161), üç dış sorun a
 - [[Windows'ta pid canlılığı os.kill ile sorulmaz]] — Bayat kilit denetimi için os.kill(pid, 0) yazılırsa Windows'ta sahibi canlı süre
+- [[İş ağacında proje kimliği klasör adından alınmaz]] — Ayrı git worktree'de tam test: 7 test düşer (gizlilik, bekçi, kanıt 'terim' redd

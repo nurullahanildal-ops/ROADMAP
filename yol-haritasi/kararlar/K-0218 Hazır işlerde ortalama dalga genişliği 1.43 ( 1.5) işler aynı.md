@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: kisi
 tarih: 2026-12-01
 dugum: mot-kos-70
+uygulandi: 2026-12-02
 ---
 # K-0218 Hazır işlerde ortalama dalga genişliği 1.43 (< 1.5): işler aynı dosyalara dokunuyor ya da dosya bilgisi yok. İş ağacı, birleştirme ve doğrulama (70-72) yine de kurulsun mu?
 

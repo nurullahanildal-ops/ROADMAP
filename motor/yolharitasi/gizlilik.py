@@ -112,9 +112,20 @@ def _yol_bicimleri(p: Path) -> set[str]:
     return {s, s.replace("\\", "/"), s.replace("\\", "\\\\")}
 
 
+def ana_kok(kok: Path) -> Path:
+    """Bağlı iş ağacında (`.yh-is/<kod>`) projenin kimliği ana köktür; klasör adı madde kodudur (MOT-KOS-70c)."""
+    kok = kok.resolve()
+    ortak = (_git(kok, "rev-parse", "--path-format=absolute", "--git-common-dir") or "").strip()
+    if ortak:
+        p = Path(ortak)
+        if p.name == ".git" and p.parent.resolve() != kok:
+            return p.parent.resolve()
+    return kok
+
+
 def terimler(kok: Path, ek: tuple[str, ...] = ()) -> set[str]:
     """Bu makineden okunan, pakette geçmemesi gereken terimler (küçük harf)."""
-    kok = kok.resolve()
+    kok = ana_kok(kok)
     t: set[str] = set(ek)
     for anahtar in ("user.name", "user.email"):
         d = (_git(kok, "config", "--get", anahtar) or "").strip()
@@ -148,8 +159,9 @@ def proje_adlari(kok: Path, gecici_dahil: bool = True) -> set[str]:
     """Öteki projelerin adları (küçük harf), depo dışından: yer imleri ve elle liste (`~/.yolharitasi/gizlilik.txt`).
     Ad depoya yazılmadan bekçi testi onu arar (F-0004); bu makinede liste yoksa boş."""
     kok = kok.resolve()
+    ana = ana_kok(kok)
     t: set[str] = set()
-    kendi = {kok.name.lower()}
+    kendi = {kok.name.lower(), ana.name.lower()}
     for dizin in _ev_dizinleri():
         yerimi = dizin / "yerimleri.jsonl"
         if yerimi.is_file():
@@ -163,7 +175,7 @@ def proje_adlari(kok: Path, gecici_dahil: bool = True) -> set[str]:
                 for ad in (str(k.get("proje") or ""), Path(str(k.get("kok") or "")).name):
                     if ad and not ad.lower().startswith("tmp"):
                         t.add(ad)
-                if k.get("kok") and Path(str(k["kok"])).resolve() == kok:
+                if k.get("kok") and Path(str(k["kok"])).resolve() in (kok, ana):
                     kendi.add(str(k.get("proje") or "").lower())
         elle = dizin / "gizlilik.txt"
         if elle.is_file():

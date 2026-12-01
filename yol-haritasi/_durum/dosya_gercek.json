@@ -19,5 +19,9 @@
  ],
  "MOT-KOS-71B": [
   "motor/yolharitasi/yuva.py"
+ ],
+ "MOT-KOS-71C": [
+  "motor/yolharitasi/esdongu.py",
+  "tests/test_esdongu_71c.py"
  ]
 }

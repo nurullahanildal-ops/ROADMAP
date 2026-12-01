@@ -42,7 +42,7 @@ kod: MOT-KOS
     - kabul:: yh kos plan --paralel N hiçbir şey başlatmaz; N'li çakışmasız dalga, elenen başına neden, sıcak dosya raporu, ortalama dalga genişliği; < 1,5 ise kişiye soru açılır ve 70-72 bekler
     - boyut:: S
     - kanit:: test 1864/1864 geçti; ruff temiz; mypy temiz; dosya: motor/yolharitasi/paralel_plan.py; dosya: tests/test_paralel_plan_69a.py; ölçüm: yh kos plan --paralel 3 ortalama dalga genişliği 1.43 (40 hazır iş, 28 dalga) < 1.5, soru açıldı
-- [ ] **70** İş ağacı ve yuva [id:: mot-kos-70] ^mot-kos-70
+- [x] **70** İş ağacı ve yuva [id:: mot-kos-70] ^mot-kos-70
   - kaynak:: [[F-0052 Paralel koşu çakışmayan 3 maddeyi ayrı iş ağaçlarında aynı anda yürüt]]
   - efor:: sonnet-medium
   - soru:: Hazır işlerde ortalama dalga genişliği 1.43 (< 1.5): işler aynı dosyalara dokunuyor ya da dosya bilgisi yok. İş ağacı, birleştirme ve doğrulama (70-72) yine de kurulsun mu?
@@ -66,13 +66,14 @@ kod: MOT-KOS
     - kabul:: yuva işaretli ağaçta yh ana kasaya yazar, kod kökü iş ağacı; doğrulama, taban, yazma sınırı, ihlal izi, oto commit iş ağacında; kancalar aynı çözümü kullanır; işaretsiz worktree etkilenmez
     - boyut:: M
     - kanit:: test 1881/1881 OK; dosya: motor/yolharitasi/ayar.py; dosya: tests/test_yuva_ayar_70b.py; ruff ve mypy temiz
-  - [ ] **70c** Test yalıtımı: sabit geçici adlar düzeltilir, üç kopyada aynı anda test temiz [id:: mot-kos-70c] [dependsOn:: mot-kos-70a] ^mot-kos-70c
+  - [x] **70c** Test yalıtımı: sabit geçici adlar düzeltilir, üç kopyada aynı anda test temiz [id:: mot-kos-70c] [dependsOn:: mot-kos-70a] ^mot-kos-70c
     - kaynak:: [[F-0052 Paralel koşu çakışmayan 3 maddeyi ayrı iş ağaçlarında aynı anda yürüt]]
     - sade:: Üç ajanın testleri aynı anda çalışınca birbirini bozmaz.
     - efor:: sonnet-medium
     - oncelik:: P1
     - kabul:: testlerde sabit geçici ad kalmaz; 3 iş ağacında aynı anda tam test koşusu temiz (çıktı kanıtta)
     - boyut:: S
+    - kanit:: test 1899/1899: 3 iş ağacında aynı anda tam koşu, her biri 'Ran 1899 tests ... OK (skipped=4)' cikis=0 · test 3/3 test_gizlilik_is_agaci_70c (düzeltmesiz 3 düşüyor) · dosya: motor/yolharitasi/gizlilik.py (ana_kok: iş ağacında proje kimliği ana kökten) · dosya: motor/yolharitasi/islem.py (kanıt denetiminde kendi ad ana kökten) · dosya: tests/tekrar_kos.py (sabit geçici ad yerine mkdtemp) · ruff temiz, mypy 118 dosya temiz
 - [ ] **71** Birleştirme ve sürücü [id:: mot-kos-71] ^mot-kos-71
   - kaynak:: [[F-0052 Paralel koşu çakışmayan 3 maddeyi ayrı iş ağaçlarında aynı anda yürüt]]
   - efor:: sonnet-medium

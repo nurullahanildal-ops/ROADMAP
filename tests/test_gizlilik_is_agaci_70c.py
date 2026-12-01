@@ -1,0 +1,58 @@
+"""MOT-KOS-70c: bağlı iş ağacında (`.yh-is/<kod>`) projenin kendi adı öteki proje sayılmaz; kimlik ana kökten gelir."""
+
+import json
+import shutil
+import subprocess
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+
+from yolharitasi import gizlilik
+
+
+def _git(yer: Path, *argv: str) -> None:
+    subprocess.run(
+        ["git", "-c", "user.name=t", "-c", "user.email=t@t.t", "-C", str(yer), *argv], check=True, capture_output=True
+    )
+
+
+@unittest.skipIf(shutil.which("git") is None, "git yok")
+class IsAgaciKimlikTesti(unittest.TestCase):
+    def setUp(self) -> None:
+        self.d = Path(tempfile.mkdtemp(prefix="yh-70c-"))
+        self.addCleanup(shutil.rmtree, self.d, True)
+        self.ana = self.d / "anaprojeadi"
+        self.ana.mkdir()
+        _git(self.ana, "init", "-q")
+        (self.ana / "a.txt").write_text("a\n", encoding="utf-8")
+        _git(self.ana, "add", "a.txt")
+        _git(self.ana, "commit", "-q", "-m", "ilk")
+        self.wt = self.ana / ".yh-is" / "mot-x-1"
+        _git(self.ana, "worktree", "add", "-q", "--detach", str(self.wt), "HEAD")
+
+    def test_ana_kok_is_agacinda_ana_dizin(self):
+        self.assertEqual(gizlilik.ana_kok(self.wt), self.ana.resolve())
+        self.assertEqual(gizlilik.ana_kok(self.ana), self.ana.resolve())
+
+    def test_gitsiz_kok_kendisi(self):
+        gitsiz = self.d / "gitsiz"
+        gitsiz.mkdir()
+        self.assertEqual(gizlilik.ana_kok(gitsiz), gitsiz.resolve())
+
+    def test_ana_ad_terim_sayilmaz(self):
+        ev = self.d / "ev"
+        ev.mkdir()
+        satirlar = [{"proje": "anaprojeadi", "kok": str(self.ana)}, {"proje": "obursuzcuk", "kok": str(self.d / "obur")}]
+        metin = "".join(json.dumps(s) + "\n" for s in satirlar)
+        (ev / "yerimleri.jsonl").write_bytes(metin.encode("utf-8"))
+        with mock.patch.object(gizlilik, "_ev_dizinleri", return_value=[ev]):
+            adlar = gizlilik.proje_adlari(self.wt)
+            terim = gizlilik.terimler(self.wt)
+        self.assertIn("obursuzcuk", adlar)  # öteki proje yine yakalanır
+        self.assertNotIn("anaprojeadi", adlar)  # kendi adı (ana kök) gizli değil
+        self.assertNotIn("anaprojeadi", terim)
+
+
+if __name__ == "__main__":
+    unittest.main()
