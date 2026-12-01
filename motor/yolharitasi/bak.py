@@ -18,7 +18,10 @@ from typing import Any
 from . import kesif, olay
 from .katman import GIZLI_DESEN, _dosyalar, _oku_json, _yaz_json, karma, onbellek_dizini
 
-DEFTER_RE = re.compile(r"(?i)^(state|journal|progress|handoff|devir|ilerleme|durum|session|notes?|worklog|gunluk)([-_ .].*)?$")
+DEFTER_RE = re.compile(
+    r"(?i)^(state|journal|progress|handoff|devir|ilerleme|durum|session|notes?|worklog|gunluk|günlük|devam)([-_ .].*)?$"
+    r"|^(.+[-_ .])(state|journal|progress|handoff|devir|ilerleme|worklog|gunluk|günlük|devam)([-_ .].*)?$"
+)
 DEFTER_UZANTI = (".md", ".txt")
 ANLIK = "anlik-kurulum.json"
 YARIM_SINIR = 2048  # yarım iş bölümü; keşif özeti ayrıca ≤ 3 KB
