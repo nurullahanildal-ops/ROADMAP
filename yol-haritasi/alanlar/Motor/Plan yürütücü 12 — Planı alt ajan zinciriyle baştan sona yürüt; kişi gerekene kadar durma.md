@@ -31,18 +31,23 @@ kod: MOT-KOS
   - oncelik:: P1
   - kabul:: biten maddenin commit dosyaları kayda geçer ve kardeş tahminini besler; ekle / fikir yerlestir / BÖL paketi dosya listesi ister, yoksa tahmin
   - boyut:: S
-- [ ] **69** Kuru dalga ve erken kapı [id:: mot-kos-69] ^mot-kos-69
+- [x] **69** Kuru dalga ve erken kapı [id:: mot-kos-69] ^mot-kos-69
   - kaynak:: [[F-0052 Paralel koşu çakışmayan 3 maddeyi ayrı iş ağaçlarında aynı anda yürüt]]
   - efor:: sonnet-medium
-  - [ ] **69a** Kuru dalga ön izleme: birlikte koşabilecek N iş, elenenlerin nedeni, sıcak dosya raporu, erken kapı [id:: mot-kos-69a] [dependsOn:: mot-kos-67b, mot-kos-68a] ^mot-kos-69a
+  - [x] **69a** Kuru dalga ön izleme: birlikte koşabilecek N iş, elenenlerin nedeni, sıcak dosya raporu, erken kapı [id:: mot-kos-69a] [dependsOn:: mot-kos-67b, mot-kos-68a] ^mot-kos-69a
     - kaynak:: [[F-0052 Paralel koşu çakışmayan 3 maddeyi ayrı iş ağaçlarında aynı anda yürüt]]
     - efor:: sonnet-medium
     - oncelik:: P1
     - kabul:: yh kos plan --paralel N hiçbir şey başlatmaz; N'li çakışmasız dalga, elenen başına neden, sıcak dosya raporu, ortalama dalga genişliği; < 1,5 ise kişiye soru açılır ve 70-72 bekler
     - boyut:: S
-- [ ] **70** İş ağacı ve yuva [id:: mot-kos-70] ^mot-kos-70
+    - kanit:: test 1864/1864 geçti; ruff temiz; mypy temiz; dosya: motor/yolharitasi/paralel_plan.py; dosya: tests/test_paralel_plan_69a.py; ölçüm: yh kos plan --paralel 3 ortalama dalga genişliği 1.43 (40 hazır iş, 28 dalga) < 1.5, soru açıldı
+- [?] **70** İş ağacı ve yuva [id:: mot-kos-70] ^mot-kos-70
   - kaynak:: [[F-0052 Paralel koşu çakışmayan 3 maddeyi ayrı iş ağaçlarında aynı anda yürüt]]
   - efor:: sonnet-medium
+  - soru:: Hazır işlerde ortalama dalga genişliği 1.43 (< 1.5): işler aynı dosyalara dokunuyor ya da dosya bilgisi yok. İş ağacı, birleştirme ve doğrulama (70-72) yine de kurulsun mu?
+  - secenek:: Paralel koşuyu şimdilik bırak
+  - secenek:: Paralel koşuyu yine de kur
+  - oneri:: Paralel koşuyu şimdilik bırak
   - [ ] **70a** İş ağacı yaşam döngüsü: aç, işaretle, kapat, bayat temizlik [id:: mot-kos-70a] [dependsOn:: mot-kos-69a] ^mot-kos-70a
     - kaynak:: [[F-0052 Paralel koşu çakışmayan 3 maddeyi ayrı iş ağaçlarında aynı anda yürüt]]
     - sade:: Her ajan projenin ayrı bir kopyasında çalışır; iş bitince kopya temizlenir.
