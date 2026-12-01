@@ -27,9 +27,9 @@ class SonKapisiTesti(KasaTesti):
         h = self.harita()
         self.assertIsNone(bekleme_nedeni(h, h.madde("be-ses-2")))
 
-    def test_kisi_onayi_gecirir(self) -> None:
+    def test_kisi_onayi_kapiyi_acmaz(self) -> None:
         self.not_yaz(SES, self.not_metni(SES).replace(YAYIN, YAYIN + "  - onay:: kişi 2026-11-29\n"))
-        self.assertIsNone(self.neden())
+        self.assertRegex(self.neden() or "", r"^son evre: proje bitmedi")
 
     def test_evre_acildi_olayi_gecirir(self) -> None:
         olay.yaz(self.ayar.durum_dizini, "evre_acildi", evre="ana")

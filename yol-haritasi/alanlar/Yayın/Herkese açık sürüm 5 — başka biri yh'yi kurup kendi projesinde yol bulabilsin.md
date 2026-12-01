@@ -53,3 +53,14 @@ kaynak: "[[00 Proje Tanıtımı]]"
   - kaynak:: F-0004
   - sade:: Başka projenin adı depoya sızarsa test hemen yakalar, ad depoya yazılmaz.
   - iptal:: yanlış alan: son evrede kapanamaz; iş MOT-SRG'ye taşındı
+- [ ] **15** Sorgu düzeltmesi: Amacın yarısının dayandığı en riskli varsayım (gerçek projede çalışma) 'harita b [id:: yay-her-15] ^yay-her-15
+  - kaynak:: K-0200
+  - efor:: sonnet-medium
+  - soru:: YAY-HER-15 Sorgu düzeltmesi: Amacın yarısının dayandığı en riskli varsayım (gerçek projede çalışma)…: bu alandaki işler senin onayınla yürür. Koşu bu işi şimdi yapsın mı; onaylıyor musun? (verilirse maddeye `onay:: kisi` yazılır); onaylıyor musun?
+  - sorun:: S-0052
+  - secenek:: Evet, yap: Sorgu düzeltmesi: Amacın yarısının dayandığı en riskli vars…
+  - secenek:: Bekle: önce öbür işler bitsin, sonra sor
+  - secenek:: Hayır: Sorgu düzeltmesi: Amacın yarısının dayandığı en r… yapılmasın
+  - oneri:: Evet, yap: Sorgu düzeltmesi: Amacın yarısının dayandığı en riskli vars…
+  - karar:: K-0206
+  - onay:: kişi 2026-12-01: Evet, yap: Sorgu düzeltmesi: Amacın yarısının dayandığı en riskli vars… (panelden, 2026-12-01) (K-0206)

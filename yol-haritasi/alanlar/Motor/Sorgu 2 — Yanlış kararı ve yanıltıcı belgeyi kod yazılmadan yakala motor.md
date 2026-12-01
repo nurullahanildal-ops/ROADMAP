@@ -43,3 +43,18 @@ kod: MOT-SRG
   - kaynak:: F-0004
   - sade:: Başka projenin adı depoya sızarsa test hemen yakalar, ad depoya yazılmaz.
   - kanit:: test 1517/1517 OK; ruff temiz; mypy (uvx --python 3.12) temiz; test_bekci 4/4 (test_obur_proje_adi_yok: depo dışı ~/.yolharitasi/gizlilik.txt + yer imleri, geçici test kasaları sayılmaz); git grep -i ad 0 eşleşme; dosya: motor/yolharitasi/gizlilik.py
+- [ ] **10** Bağlamsız gözden geçirme ve belge kod kayma raporu [id:: mot-srg-10] ^mot-srg-10
+  - kaynak:: [[F-0038 Bağlamsız gözden geçirme ve belge kod kayma raporu]]
+  - efor:: sonnet-medium
+  - [ ] **10a** `yh sorgula --taze`: yalnız kart + atıf dosyaları içeren istem paketi ve rubrik dosyaları, test [id:: mot-srg-10a] ^mot-srg-10a
+    - kaynak:: [[F-0038 Bağlamsız gözden geçirme ve belge kod kayma raporu]]
+    - efor:: sonnet-medium
+  - [ ] **10b** Alt ajan sonucu dosyaya, sohbete özet + yol; bulgu tekilleştirme ve sorgula biçimine birleştirme, test [id:: mot-srg-10b] ^mot-srg-10b
+    - kaynak:: [[F-0038 Bağlamsız gözden geçirme ve belge kod kayma raporu]]
+    - efor:: sonnet-medium
+  - [ ] **10c** `yh sorgula kayma`: MOT-VRM-5 taramasının dönemsel sunumu, fark başına "belge mi kod mu" sorusu [id:: mot-srg-10c] ^mot-srg-10c
+    - kaynak:: [[F-0038 Bağlamsız gözden geçirme ve belge kod kayma raporu]]
+    - efor:: sonnet-medium
+  - [ ] **10d** Kanıt kuralı: çıktı dosyasının varlığı bitti sayılmaz, test [id:: mot-srg-10d] ^mot-srg-10d
+    - kaynak:: [[F-0038 Bağlamsız gözden geçirme ve belge kod kayma raporu]]
+    - efor:: sonnet-medium

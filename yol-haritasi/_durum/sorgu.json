@@ -309,29 +309,53 @@
       "karar": "K-0188"
     },
     {
-      "gecis": "D",
-      "onem": "DÜŞÜK",
-      "ozet": "MOT-VRM-8a kaynak:: yok (amaçtaki cümle yazılmamış)",
-      "kanit": "yol-haritasi/alanlar/Motor/Verim ve güvence 3 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test.md:43",
-      "mercek": "motor"
+      "mercek": "varsayim",
+      "onem": "YÜKSEK",
+      "ozet": "MOT-BAS-2i sade özeti yanıltıcı: yarım proje zincirinin 'gerçek bir projenin kopyasında baştan sona yürüdüğünü ve bitiş kartına vardığını' söylüyor. Kanıt yalnız yapay test (sahte STATE, sorgu_ajan.md '[]'). Gerçek kopya denemesi (YAY-HER-12, K-0186) hâlâ açık; önceki koşu (mot-bas-23) 'bitiş kartına varmadı' yazdı. Madde başlığı düzeldi, özet hâlâ gerçek deneme iddia ediyor.",
+      "kanit": "yol-haritasi/alanlar/Motor/Başlangıç hattı 2 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak.md:42",
+      "oneri": "Özeti 'yapay yarım proje testi + ikinci projede salt okuma keşif; gerçek kopya denemesi YAY-HER-12'yi bekliyor' diye yaz. Gerçek proje iddiası YAY-HER-12 kanıtla kapanınca girsin.",
+      "durum": "karar",
+      "karar": "K-0201",
+      "madde": "mot-bas-73"
     },
     {
-      "gecis": "D",
-      "onem": "DÜŞÜK",
-      "ozet": "MOT-VRM-9b kaynak:: yok (amaçtaki cümle yazılmamış)",
-      "kanit": "yol-haritasi/alanlar/Motor/Verim ve güvence 3 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test.md:63",
-      "mercek": "motor"
+      "mercek": "on-olum",
+      "onem": "YÜKSEK",
+      "ozet": "Amacın yarısının dayandığı en riskli varsayım (gerçek projede çalışma) 'harita bittikten sonra'ya bırakılmış. O zamana kadar yarım zincirin her denetimi yapay (sahte STATE, boş denetçi çıktısı). Ürün gerçek projede tökezlerse yayında, üstüne en çok kod kurulmuşken tökezler.",
+      "kanit": "yol-haritasi/alanlar/Yayın/Herkese açık sürüm 5 — başka biri yh'yi kurup kendi projesinde yol bulabilsin.md:11",
+      "oneri": "YAY-HER-12'yi K-0186'da seçilen projede şimdi, diğer yayın maddelerinden önce, kişi başındayken koş. Takıldığı adımı, soru sayısını ve ilk devir kartını kaydet; bulunan hataları madde yap.",
+      "durum": "karar",
+      "karar": "K-0200",
+      "madde": "yay-her-15"
+    },
+    {
+      "mercek": "amac",
+      "onem": "ORTA",
+      "ozet": "Aynı denetim bulgusu (MOT-BAS-2i kanıtı yapay) en az üç kez düzeltme maddesine çevrilip kapatıldı (mot-bas-23, 54, 65); yanıltıcı özet duruyor. Denetim döngüsü kaynak metni düzeltmeden bulguyu kapatıyor ve yeniden raporlamaya token harcıyor; token tasarrufu amacına ters.",
+      "kanit": "yol-haritasi/Roadmap.md:77",
+      "oneri": "Düzeltme maddesi yalnız bulgunun alıntıladığı kaynak satır değiştiyse ya da yeniden taramada bulgu çıkmıyorsa kapanabilsin. Aynı alıntılı bulgu yeni madde açmak yerine önceki maddeye birleşsin.",
+      "durum": "karar",
+      "karar": "K-0202",
+      "madde": "mot-bas-74"
+    },
+    {
+      "mercek": "on-olum",
+      "onem": "ORTA",
+      "ozet": "K-0185 token tavanını '2,5 M'de uyar, durdurma yok' koydu. Ölçülen koşular 9,7 M'ye çıkıyor, başarılı maddelerin 29'u 2 M'yi aştı. Gözetimsiz gece koşusunda uyarıyı kimse görmez; uç maddelerin üst sınırı yok. Büyük projede token tasarrufu amacıyla çelişiyor.",
+      "kanit": "yol-haritasi/kararlar/K-0185 Madde başına token tavanı ne olsun.md:12",
+      "oneri": "Durdurma olmadan da gece koşusu için tanı tavanı koy (ör. 5 M: neden pahalı raporu + madde [?]). Uyarının davranışı ne kadar değiştirdiğini kayıtlı veriden ölç.",
+      "durum": "atlandi"
     }
   ],
   "motor": {
-    "zaman": "2026-11-30T19:57:13+03:00",
-    "toplam": 2,
+    "zaman": "2026-12-01T11:47:07+03:00",
+    "toplam": 0,
     "tasan": 0,
     "sayim": {
       "A": 0,
       "B": 0,
       "C": 0,
-      "D": 2,
+      "D": 0,
       "E": 0,
       "F": 0,
       "G": 0,
@@ -341,21 +365,8 @@
     }
   },
   "taban": {
-    "bitmis": 518,
+    "bitmis": 543,
     "kilometre": []
   },
-  "sorular": [
-    {
-      "no": "S-2cc41f",
-      "soru": "MOT-VRM-9b kaynak:: yok (amaçtaki cümle yazılmamış) — ne yapılsın?",
-      "oneri": "Amaçtaki ilgili cümleyi kaynak:: olarak yaz ya da iptal et",
-      "puan": 1
-    },
-    {
-      "no": "S-6b6a75",
-      "soru": "MOT-VRM-8a kaynak:: yok (amaçtaki cümle yazılmamış) — ne yapılsın?",
-      "oneri": "Amaçtaki ilgili cümleyi kaynak:: olarak yaz ya da iptal et",
-      "puan": 1
-    }
-  ]
+  "sorular": []
 }

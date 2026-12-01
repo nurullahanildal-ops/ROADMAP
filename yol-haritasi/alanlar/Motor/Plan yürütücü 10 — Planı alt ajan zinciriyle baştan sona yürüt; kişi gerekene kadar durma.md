@@ -49,3 +49,38 @@ kod: MOT-KOS
   - kaynak:: F-0005
   - sade:: Eski komutla koşu başlamadan önce kurulumun güncel olmadığı görünür.
   - kanit:: test 1517/1517 OK; ruff temiz; mypy (uvx --python 3.12) temiz; ölçüm: yh kos durum 'kurulum hesapta yh eksik / eski (…): 1 eksik, 10 eski' satırını verdi, kur_kullanici --guncelle sonrası ana hesap satırı kalktı; dosya: motor/yolharitasi/kos.py
+- [ ] **60** Yayın ve son güvenlik denetimi gerçekten en sonda [id:: mot-kos-60] ^mot-kos-60
+  - kaynak:: [[F-0040 Yayın ve son güvenlik denetimi gerçekten en sonda]]
+  - efor:: opus-high
+  - [x] **60a** Son evre kapısı kişi onayı ya da cevabıyla açılmaz; yalnız `yh evre ac son` ya da proje bitişi, test [id:: mot-kos-60a] ^mot-kos-60a
+    - kaynak:: [[F-0040 Yayın ve son güvenlik denetimi gerçekten en sonda]]
+    - efor:: sonnet-medium
+    - oncelik:: P0
+    - kanit:: test 1694/1694 geçti; son_kapisi + kapi(): onay:: artık son evre kapısını açmaz, yalnız yh evre ac son ya da proje bitişi; test_son_kapisi, test_son_evre_yollari tersine çevrildi
+  - [ ] **60b** Cevapla öne alma ve panel isteği son evre maddesini öne çekmez, test [id:: mot-kos-60b] ^mot-kos-60b
+    - kaynak:: [[F-0040 Yayın ve son güvenlik denetimi gerçekten en sonda]]
+    - efor:: sonnet-medium
+    - oncelik:: P0
+  - [ ] **60c** Kapı kapalıyken `[/]` son evre maddesi imleç olmaz, `[ ]`'e döner; nedeni devir kartında, test [id:: mot-kos-60c] ^mot-kos-60c
+    - kaynak:: [[F-0040 Yayın ve son güvenlik denetimi gerçekten en sonda]]
+    - efor:: sonnet-medium
+    - oncelik:: P0
+  - [ ] **60d** Son güvenlik denetimi maddesi aynı kurala girer; TASARIM §5 ve kos.md güncel, test [id:: mot-kos-60d] ^mot-kos-60d
+    - kaynak:: [[F-0040 Yayın ve son güvenlik denetimi gerçekten en sonda]]
+    - efor:: opus-high
+    - oncelik:: P0
+- [ ] **61** Fikir yerleşince ve sorun planlanınca otomatik önem sıralaması [id:: mot-kos-61] ^mot-kos-61
+  - kaynak:: [[F-0041 Fikir yerleşince ve sorun planlanınca otomatik önem sıralaması]]
+  - efor:: sonnet-medium
+  - [ ] **61a** Önem anahtarı ve `yh sira duzenle` (kişinin önceliği korunur, yeniden çalışınca değişiklik yok), test [id:: mot-kos-61a] [dependsOn:: mot-kos-60a] ^mot-kos-61a
+    - kaynak:: [[F-0041 Fikir yerleşince ve sorun planlanınca otomatik önem sıralaması]]
+    - efor:: sonnet-medium
+    - oncelik:: P0
+  - [ ] **61b** Fikrin "hemen" önceliği: karar cevabından ya da `yh fikir --oncelik`ten okunur, test [id:: mot-kos-61b] ^mot-kos-61b
+    - kaynak:: [[F-0041 Fikir yerleşince ve sorun planlanınca otomatik önem sıralaması]]
+    - efor:: sonnet-medium
+    - oncelik:: P0
+  - [ ] **61c** `yh fikir yerlestir` sonunda `sira duzenle`; çıktıda düzenlenen madde sayısı, test [id:: mot-kos-61c] ^mot-kos-61c
+    - kaynak:: [[F-0041 Fikir yerleşince ve sorun planlanınca otomatik önem sıralaması]]
+    - efor:: sonnet-medium
+    - oncelik:: P0

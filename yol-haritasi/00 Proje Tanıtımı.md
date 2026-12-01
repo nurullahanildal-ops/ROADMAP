@@ -8,7 +8,7 @@
 
 **Tarif:** lint: `uvx ruff check .` · tip: `uvx mypy motor` · test: `py -3.12 -m unittest discover -s tests -t .` ([[Tarif]])
 
-**Kilometre taşları:** v0.1 Özel yetenek reposu (28/31) · v1.0 Açık sürüm (3/4)
+**Kilometre taşları:** v0.1 Özel yetenek reposu (28/32) · v1.0 Açık sürüm (3/4)
 
 **Kod haritası:** keşif (Y4) kurunca ilk 10 modül burada.
 

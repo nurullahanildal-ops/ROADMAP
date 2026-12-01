@@ -58,9 +58,9 @@ class SonEvreYollariTesti(KasaTesti):
         self.digerleri_kapat("[-]")
         self.assertIn("be-ses-6", self.sirada())
 
-    def test_kisi_onayi_siraya_sokar(self) -> None:
+    def test_kisi_onayi_siraya_sokmaz(self) -> None:
         self.not_yaz(SES, self.not_metni(SES).replace(YAYIN, YAYIN + "  - onay:: kişi 2026-11-29\n"))
-        self.assertIn("be-ses-6", self.sirada())
+        self.assertNotIn("be-ses-6", self.sirada())
 
 
 if __name__ == "__main__":
