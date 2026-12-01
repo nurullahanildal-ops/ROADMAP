@@ -13,5 +13,8 @@
   "motor/yolharitasi/kos.py",
   "motor/yolharitasi/taban.py",
   "tests/test_yuva_ayar_70b.py"
+ ],
+ "MOT-KOS-71A": [
+  "tests/test_is_birlestir_71a.py"
  ]
 }

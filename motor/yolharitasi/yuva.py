@@ -1,0 +1,136 @@
+"""MOT-KOS-71b: sürücü yuva modeli (F-0052). Paralel koşuda her iş kendi yuvasında (K = 1..N) yürür.
+
+- yuva başına oturum: `yuva-K`; `basla` / `devral` olaylarındaki `oturum` alanı bu olur, sahiplik (`sahiplik.sahipler`) maddeyi
+  yuvaya bağlar. İşçi sürecine `CLAUDE_CODE_SESSION_ID=yuva-K` verilir (`oturum_ortami`).
+- `kos_canli.json` içinde `yuvalar: {"K": {madde alanları + oturum}}`. Tek madde bölümü (`madde`) paralel = 1 iken eskisi gibi
+  yazılır; yuva yazılmazsa dosya biçimi ve durum satırları bugünküyle aynıdır.
+- Yazanlar farklı iş parçacıklarıdır: oku-değiştir-yaz tek kilit altında."""
+
+from __future__ import annotations
+
+import threading
+import time
+from collections.abc import Callable
+from typing import Any
+
+from . import kos
+from .ayar import Ayar
+from .bicim import Madde
+
+ONEK = "yuva-"
+_KILIT = threading.RLock()
+
+
+def oturum_adi(k: int) -> str:
+    """Yuva K'nın oturum kimliği (sahiplikte `oturum` alanı)."""
+    return f"{ONEK}{int(k)}"
+
+
+def yuva_no(oturum: str) -> int | None:
+    """`yuva-K` ise K, değilse None."""
+    if not oturum.startswith(ONEK):
+        return None
+    s = oturum[len(ONEK) :]
+    return int(s) if s.isdigit() else None
+
+
+def genislik(ayar: Ayar) -> int:
+    """`[kos] paralel` (en az 1)."""
+    try:
+        return max(1, int(ayar.ham.get("kos", {}).get("paralel", 1)))
+    except (TypeError, ValueError):
+        return 1
+
+
+def _yuvalar(v: dict[str, Any]) -> dict[str, Any]:
+    y = v.get("yuvalar")
+    if not isinstance(y, dict):
+        y = {}
+        v["yuvalar"] = y
+    return y
+
+
+def ac(ayar: Ayar, k: int, m: Madde, model: str, efor: str, yer: str, saat: Callable[[], float] = time.time) -> None:
+    """Yuva K'ya madde yerleştir. Aynı madde sürerse başlangıç ve adım sayısı korunur."""
+    with _KILIT:
+        v = kos.canli_oku(ayar)
+        y = _yuvalar(v)
+        onceki = y.get(str(k))
+        simdi = saat()
+        ayni = isinstance(onceki, dict) and onceki.get("id") == m.id
+        y[str(k)] = {
+            "yuva": int(k),
+            "id": m.id,
+            "kod": m.kod,
+            "model": model,
+            "efor": efor,
+            "yer": yer,
+            "oturum": oturum_adi(k),
+            "hesap": kos.hesap_etiketi(),
+            "baslangic": onceki.get("baslangic", simdi) if ayni and isinstance(onceki, dict) else simdi,
+            "adim": int(onceki.get("adim") or 0) if ayni and isinstance(onceki, dict) else 0,
+        }
+        kos._canli_kaydet(ayar, v, simdi)
+
+
+def arac(ayar: Ayar, k: int, ad: str, ayrinti: str = "", saat: Callable[[], float] = time.time) -> None:
+    """Yuvanın işçisinin son aracı; yuvanın adım sayısı artar."""
+    with _KILIT:
+        v = kos.canli_oku(ayar)
+        yk = _yuvalar(v).get(str(k))
+        if not isinstance(yk, dict):
+            return
+        simdi = saat()
+        yk.update({"arac": ad, "arac_zaman": simdi, "ayrinti": ayrinti, "adim": int(yk.get("adim") or 0) + 1})
+        yk.pop("arac_bitti", None)
+        kos._canli_kaydet(ayar, v, simdi)
+
+
+def arac_bitti(ayar: Ayar, k: int, saat: Callable[[], float] = time.time) -> None:
+    with _KILIT:
+        v = kos.canli_oku(ayar)
+        yk = _yuvalar(v).get(str(k))
+        if isinstance(yk, dict) and yk.get("arac"):
+            simdi = saat()
+            yk["arac_bitti"] = simdi
+            kos._canli_kaydet(ayar, v, simdi)
+
+
+def kapat(ayar: Ayar, k: int, saat: Callable[[], float] = time.time) -> None:
+    """Yuva boşalır (madde bitti ya da döndü); başka yuvalar ve sürücü bölümü kalır."""
+    with _KILIT:
+        v = kos.canli_oku(ayar)
+        y = _yuvalar(v)
+        if str(k) not in y:
+            return
+        del y[str(k)]
+        if not y:
+            v.pop("yuvalar", None)
+        kos._canli_kaydet(ayar, v, saat())
+
+
+def liste(ayar: Ayar) -> list[dict[str, Any]]:
+    """Canlı kayıttaki yuvalar, yuva numarasına göre. Yuva yoksa boş."""
+    v = kos.canli_oku(ayar)
+    y = v.get("yuvalar")
+    if not isinstance(y, dict):
+        return []
+    sonuc = [x for x in y.values() if isinstance(x, dict)]
+    return sorted(sonuc, key=lambda x: int(x.get("yuva") or 0))
+
+
+def satirlar(ayar: Ayar, saat: Callable[[], float] = time.time) -> list[str]:
+    """Durum satırı başına bir yuva: `yuva K · KOD · yer model · süre · son araç`. Yuva yoksa boş."""
+    simdi = saat()
+    sonuc = []
+    for x in liste(ayar):
+        try:
+            sure = kos._sure(simdi - float(x.get("baslangic") or simdi))
+        except (TypeError, ValueError):
+            sure = "?"
+        yer_model = f"{x.get('yer') or '?'} {x.get('model') or ''}".strip()
+        p = [f"yuva {x.get('yuva')}", str(x.get("kod") or x.get("id")), yer_model, sure]
+        if x.get("arac"):
+            p.append(str(x["arac"]))
+        sonuc.append(" · ".join(p))
+    return sonuc

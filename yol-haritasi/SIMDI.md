@@ -1,14 +1,14 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %88 (577 / 653 yaprak) · güncellendi 2026-12-02T00:01:30+03:00
+yol-haritasi · %88 (578 / 653 yaprak) · güncellendi 2026-12-02T00:14:49+03:00
 
-▶ **[[Plan yürütücü 12 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-71b|MOT-KOS-71b]]** Sürücü yuva modeli: yuva başına oturum, canlı kayıtta yuva listesi, durum satırları · sırada
-  Motor › Plan yürütücü (12. parça) › 71 › 71b
+▶ **[[Plan yürütücü 12 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-71c|MOT-KOS-71c]]** Eşzamanlı döngü: yuva başına ayrı oturum, biten yuva kaydedilir, birleştirilir, yeniden dolar · sırada
+  Motor › Plan yürütücü (12. parça) › 71 › 71c
 
 ## Sırada
 
-1. [[Plan yürütücü 12 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-71b|MOT-KOS-71b]] Sürücü yuva modeli: yuva başına oturum, canlı kayıtta yuva listesi, durum satırları
+1. [[Plan yürütücü 12 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-71c|MOT-KOS-71c]] Eşzamanlı döngü: yuva başına ayrı oturum, biten yuva kaydedilir, birleştirilir, yeniden dolar
 2. [[Plan yürütücü 12 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-70c|MOT-KOS-70c]] Test yalıtımı: sabit geçici adlar düzeltilir, üç kopyada aynı anda test temiz
 3. [[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-82|MOT-BAS-82]] Önlem: Harita koşuda eski kalıyor
 4. [[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-83|MOT-BAS-83]] Önlem: Harita tasarımı tarayıcıya göre yapıldı, hedef VS Code eklentisi
@@ -19,4 +19,4 @@ yol-haritasi · %88 (577 / 653 yaprak) · güncellendi 2026-12-02T00:01:30+03:00
 9. [[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-88|MOT-BAS-88]] Önlem: Kanıtta dosya yolu boşluk içeremez
 10. [[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-89|MOT-BAS-89]] Önlem: Kaynak düzenlemede Bash heredoc ters bölüyü yutar; yeni test adı var olan dosyayı ezebilir
 
-Biten / iptal yaprak: 584
+Biten / iptal yaprak: 585

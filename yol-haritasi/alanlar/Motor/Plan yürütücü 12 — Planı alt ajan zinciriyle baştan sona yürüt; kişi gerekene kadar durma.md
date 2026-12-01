@@ -85,13 +85,14 @@ kod: MOT-KOS
     - boyut:: M
     - bulunan:: 1/1
     - kanit:: test 1886/1886 OK; tests/test_is_birlestir_71a.py 5 test; dosya: motor/yolharitasi/is_birlestir.py; ruff + mypy temiz
-  - [ ] **71b** Sürücü yuva modeli: yuva başına oturum, canlı kayıtta yuva listesi, durum satırları [id:: mot-kos-71b] [dependsOn:: mot-kos-67b, mot-kos-70a] ^mot-kos-71b
+  - [x] **71b** Sürücü yuva modeli: yuva başına oturum, canlı kayıtta yuva listesi, durum satırları [id:: mot-kos-71b] [dependsOn:: mot-kos-67b, mot-kos-70a] ^mot-kos-71b
     - kaynak:: [[F-0052 Paralel koşu çakışmayan 3 maddeyi ayrı iş ağaçlarında aynı anda yürüt]]
     - sade:: Koşu aynı anda birden çok işi ayrı ayrı izler.
     - efor:: sonnet-medium
     - oncelik:: P1
     - kabul:: yuva başına oturum (yuva-K) ve sahiplik; kos_canli.json yuva listesi; kos durum yuva satırları; [kos] paralel = 1 iken bugünkü davranış aynen
     - boyut:: M
+    - kanit:: test 1893/1893 (7 yeni: tests/test_yuva_71b.py), ruff temiz, mypy temiz; dosya: motor/yolharitasi/yuva.py, motor/yolharitasi/kos.py, tests/test_yuva_71b.py
   - [ ] **71c** Eşzamanlı döngü: yuva başına ayrı oturum, biten yuva kaydedilir, birleştirilir, yeniden dolar [id:: mot-kos-71c] [dependsOn:: mot-kos-71a, mot-kos-71b] ^mot-kos-71c
     - kaynak:: [[F-0052 Paralel koşu çakışmayan 3 maddeyi ayrı iş ağaçlarında aynı anda yürüt]]
     - sade:: Bir iş bitince yerine hemen çakışmayan yeni iş başlar.
