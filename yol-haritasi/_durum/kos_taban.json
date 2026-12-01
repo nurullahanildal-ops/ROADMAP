@@ -627,5 +627,16 @@
 "tests/test_baglam_pencere.py": "?2ff0120c205a12558c55061f9f5984e8366749dc",
 "yol-haritasi/sorunlar/S-0049 MOT-VRM-2d Çok pahalı işler erken yakalanır; eşik.md": "?06cf53ea1d6cd4c4ba3d9e5f99b3ae25b653c148",
 "yol-haritasi/sorunlar/S-0050 YAY-HER-12 Yarım proje hattı bir kez gerçek bir pr.md": "?0e271ee32023a25ff73b0a41b5d2fb5738a1b531"
+},
+"mot-vrm-6c": {
+"motor/yolharitasi/bak.py": "04e62cae8aeeafb0bfa1ee96031ddad9f4392c02",
+"motor/yolharitasi/devir.py": "f121e04b9a0366588f43bb70cbd080f7082f60de",
+"motor/yolharitasi/sorgu_paket.py": "3b6cb85eeb120361ec9426019a3975798a566465",
+"motor/yolharitasi/sorgu_tara.py": "dd3112d0d4087b744af6d50e1d157bc72490c3db",
+"yol-haritasi/SIMDI.md": "13590fe6a86f18e6d1afbe3538883d3d179fd36f",
+"yol-haritasi/_durum/Harita.html": "270110d405e41641119da7a21074767a06f0d8e2",
+"yol-haritasi/_durum/olaylar.jsonl": "0f4b798dbaf9466f0162241a5156f48249c046b0",
+"yol-haritasi/alanlar/Motor/Verim ve güvence 4 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test.md": "c65db98b5f303b0e275a731a749f0e6bb16a74b0",
+"tests/test_sorgu_tara_adr.py": "?dc3ec66086a5642fc47a69960ca7b9fc20dbfb82"
 }
 }

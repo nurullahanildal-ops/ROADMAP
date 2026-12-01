@@ -66,7 +66,7 @@ efor: sonnet-medium
   - efor:: sonnet-medium
   - bulundu:: mot-vrm-9b
   - kanit:: S-0048 doğrulandı: harita/kokpit.js ve eklenti/yh-harita/extension.js temiz (git status boş), git diff --cached boş, kokpit.js f8298f0 ile commit'li, MOT-VRM-4a [x]; yh kapat S-0048 yapıldı
-- [ ] **6c** Koşucu tekrar kademesi ve madde efor denetimi ayardaki kademeleri kullansın; TASARIM §9 ayar anahtarları yazılsın (K-0175) [id:: mot-vrm-6c] [dependsOn:: mot-vrm-6a] ^mot-vrm-6c
+- [x] **6c** Koşucu tekrar kademesi ve madde efor denetimi ayardaki kademeleri kullansın; TASARIM §9 ayar anahtarları yazılsın (K-0175) [id:: mot-vrm-6c] [dependsOn:: mot-vrm-6a] ^mot-vrm-6c
   - ust:: mot-vrm-6
   - kabul:: kos +1 kademe ve islem efor doğrulaması ayar.kademe'den; özel kademeli projede tekrar ve ekle çalışıyor; TASARIM §9'da kademeler / modeller / varsayilan / boyut_l anlatılmış; testli
   - boyut:: S
@@ -74,7 +74,8 @@ efor: sonnet-medium
   - dosyalar:: motor/yolharitasi/kos.py, motor/yolharitasi/islem.py, docs/TASARIM.md, tests/test_efor_kademe.py
   - sade:: Ayarda değiştirilen model sırası tekrar denemede ve yeni iş eklerken de geçerli olur.
   - bulundu:: mot-vrm-6a
-- [ ] **5e** Pano devir kartı bayat işaretini devir.tazelik'ten alsın [id:: mot-vrm-5e] [dependsOn:: mot-vrm-5c] ^mot-vrm-5e
+  - kanit:: test: 1693 testten 1 hata (test_baslatici hooks PreCompact, madde dışı); test_efor_kademe 2 yeni test geçti; ruff ve mypy temiz; dosya: motor/yolharitasi/kos.py, islem.py, cli.py, docs/TASARIM.md, tests/test_efor_kademe.py, tests/test_kos_olcum.py
+- [x] **5e** Pano devir kartı bayat işaretini devir.tazelik'ten alsın [id:: mot-vrm-5e] [dependsOn:: mot-vrm-5c] ^mot-vrm-5e
   - ust:: mot-vrm-5
   - kabul:: haritaveri._son_devir bayat kararını devir.tazelik'ten alır (oran / sıradaki farkı); mevcut bitti / Yaz kapandı kuralı korunur; testli
   - boyut:: S
@@ -82,6 +83,7 @@ efor: sonnet-medium
   - dosyalar:: motor/yolharitasi/haritaveri.py, tests/test_haritaveri.py
   - sade:: Haritadaki panodaki eski devir kartı canlı oranı ve sıradaki işi gösterir.
   - bulundu:: mot-vrm-5c
+  - kanit:: test_haritaveri 16/16 OK (yeni test_son_devir_bayat_tazelikten); ruff temiz; mypy temiz; dosya: motor/yolharitasi/haritaveri.py
 - [ ] **19** Kanca testi PreCompact kancasını beklemiyor [id:: mot-vrm-19] ^mot-vrm-19
   - efor:: sonnet-medium
   - dosyalar:: tests/test_baslatici.py

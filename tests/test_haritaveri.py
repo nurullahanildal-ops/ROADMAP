@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 import shutil
 import subprocess
 import unittest
@@ -134,6 +135,16 @@ class PanoTesti(KasaTesti):
         self.assertTrue(d["bayat"], "devirden sonra bitti olayı")
         self.assertTrue(d["surdur"], "sürdürülecek kod verilir")
         self.assertTrue(d["zaman"] and d["yaz"], "eski kart tarihiyle kalır")
+
+    def test_son_devir_bayat_tazelikten(self) -> None:
+        devir.kart(self.ayar, baglam=10, calisma=self.kok)
+        self.assertFalse(haritaveri.pano(self.ayar, self.harita())["son_devir"]["bayat"])
+        yol = self.ayar.durum_dizini / "devir.md"
+        metin = yol.read_text(encoding="utf-8")
+        bozuk = re.sub(r"%\d+ \(\d+ / \d+\)", "%1 (1 / 999)", metin, count=1)
+        self.assertNotEqual(metin, bozuk, "kartta oran var")
+        yol.write_text(bozuk, encoding="utf-8", newline="\n")
+        self.assertTrue(haritaveri.pano(self.ayar, self.harita())["son_devir"]["bayat"], "oran farkı bayat sayılır")
 
     def test_bitis_ve_ilerleme(self) -> None:
         b = haritaveri.pano(self.ayar, self.harita())["bitis"]

@@ -52,7 +52,7 @@ efor: sonnet-medium
     - dosyalar:: kur_kullanici.py, tests/test_kur_yazma_kancasi.py
     - sade:: Başka makinede de aynı sohbet çakışma koruması kurulur, kişi isterse.
     - kanit:: kur_kullanici.py, tests/test_kur_yazma_kancasi.py; test: 4 yeni + test_kur_hesap + test_kur 13/13 OK; ruff temiz; mypy motor temiz
-- [ ] **5** Aşama 4 — belge ve kod tutarlılığı (K-0177, K-0180; R-07, R-18) [id:: mot-vrm-5] [dependsOn:: mot-vrm-1] ^mot-vrm-5
+- [x] **5** Aşama 4 — belge ve kod tutarlılığı (K-0177, K-0180; R-07, R-18) [id:: mot-vrm-5] [dependsOn:: mot-vrm-1] ^mot-vrm-5
   - kabul:: TASARIM.md gerçeğe uyuyor; paralel mimari belgesi yok; J denetimi yanlış pozitifleri sınırlı; devir kartı canlı durumla çelişmiyor
   - boyut:: M
   - efor:: sonnet-medium
@@ -81,9 +81,9 @@ efor: sonnet-medium
     - dosyalar:: motor/yolharitasi/devir.py, tests/test_devir_tazelik.py
     - sade:: Kayıtlı devir kartı eskiyse bunu söyler ya da yeniden üretilir.
     - sorun:: S-0045
-    - bulunan:: 1/2
+    - bulunan:: 2/2
     - kanit:: test 6/6 tests/test_devir_tazelik.py; test_devir+tazelik 15/15; tam takım 1639: 1 FAIL test_hooks_json_iki_platform (dokunulmamış dosya, HEAD'de de düşüyor; MOT-VRM-6a kaydında da var); ruff temiz, mypy 109 dosya temiz; dosya: motor/yolharitasi/devir.py (oran, Tazelik, tazelik, kayitli_kart: devir.md ile canlı oran / sıradaki farkında 'Bayat' satırı, dosya değişmez); canlı depoda: oran %97 (517 / 531) → %97 (526 / 541), sıradaki MOT-BAS-64 → MOT-VRM-5c bayat gösterildi; pano bağlama MOT-VRM-5e açıldı. Not: devir.py'de MOT-VRM-6a'nın commit'e girmemiş kademe değişikliği duruyor (HEAD'de test_efor_kademe 2 FAIL), korundu
-- [ ] **6** Aşama 5 — Claude adaptör sınırı ve model kademeleri (K-0174, K-0175; R-16) [id:: mot-vrm-6] [dependsOn:: mot-vrm-1, mot-vrm-2a] ^mot-vrm-6
+- [x] **6** Aşama 5 — Claude adaptör sınırı ve model kademeleri (K-0174, K-0175; R-16) [id:: mot-vrm-6] [dependsOn:: mot-vrm-1, mot-vrm-2a] ^mot-vrm-6
   - kabul:: Claude adaptörü gerçek akışı destekliyor; çekirdek adaptör sözleşmesiyle çalışıyor; görevler ve hesap geçişi çalışıyor; model ve efor ayarlanabiliyor; ikinci sağlayıcı yok
   - boyut:: L
   - efor:: opus-high
@@ -97,5 +97,5 @@ efor: sonnet-medium
     - dosyalar:: motor/yolharitasi/devir.py, motor/yolharitasi/ayar.py, tests/test_efor_kademe.py
     - sade:: Hangi işte hangi modelin çalışacağı ayardan değiştirilebilir.
     - sorun:: S-0046
-    - bulunan:: 1/2
+    - bulunan:: 2/2
     - kanit:: test 13/13 tests/test_efor_kademe.py; ilgili test 112/112 (efor_kademe+devir+kos); tam takım 1633: 2 FAIL — test_hooks_json_iki_platform HEAD'de de düşüyor (onceki-test), metro panel tarayıcı testi tek başına geçiyor; ruff temiz, mypy 109 dosya temiz; dosya: motor/yolharitasi/ayar.py (KademeAyar, kademe_oku), motor/yolharitasi/devir.py; kos/islem bağlama + TASARIM için MOT-VRM-6c açıldı
