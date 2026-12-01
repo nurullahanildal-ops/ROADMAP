@@ -70,6 +70,25 @@ class GonderTesti(KasaTesti):
         self.assertNotIn(".env", tum)
         self.assertNotIn("ses/ev.txt", tum)
 
+    def test_izlenen_dosyada_yalniz_eklenen_satir_taranir(self) -> None:
+        """MOT-HRT-43: HEAD'de zaten duran kişisel satır yeni değişikliği engellemez; yeni eklenen kişisel satır engeller."""
+        ev = f"C:\\Users\\{gizlilik._ev_adi()}\\belgeler"
+        self.yaz("belge.md", f"bir\n{ev}\niki\n")
+        self.g("add", "-A")
+        self.g("commit", "-q", "-m", "eski")
+        self.yaz("belge.md", f"bir\n{ev}\niki\nyeni temiz satır\n")
+        self.assertEqual(gonder.eklenen_satirlar(self.kok, "belge.md"), [(4, "yeni temiz satır")])
+        o = gonder.oner(self.ayar, self.harita())
+        self.assertEqual(o.gizli, [])
+        self.assertIn("belge.md", o.sahipsiz)
+        self.yaz("belge.md", f"bir\n{ev}\niki\nyeni temiz satır\nyine {ev}\n")
+        o = gonder.oner(self.ayar, self.harita())
+        self.assertEqual([y for y, _ in o.gizli], ["belge.md"])
+        self.assertIn("(satır 5)", o.gizli[0][1])
+        self.yaz("yeni.md", f"{ev}\n")  # izlenmeyen dosya baştan sona taranır
+        self.assertIsNone(gonder.eklenen_satirlar(self.kok, "yeni.md"))
+        self.assertIn("yeni.md", dict(gonder.oner(self.ayar, self.harita()).gizli))
+
     def test_kasa_ayri_grup(self) -> None:
         self.yaz("yol-haritasi/yeni not.md", "n\n")
         o = gonder.oner(self.ayar, self.harita())

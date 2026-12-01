@@ -10,6 +10,10 @@ from yolharitasi import islem, kos
 class SonuOzetiTesti(KasaTesti):
     def setUp(self) -> None:
         super().setUp()
+        # makineye bağlı terimler (proje adları, çalışma dizini) yol adında gizli sayılmasın; ev yolu denetimi sürer
+        yama = mock.patch("yolharitasi.gizlilik.terimler", return_value={"gizlisozcuk"})
+        yama.start()
+        self.addCleanup(yama.stop)
         shutil.rmtree(self.ayar.harita / "alanlar")
         islem.alan_ac(self.ayar, "BE-KOS", "Yürütücü", "BE")
         self.bir = islem.ekle(self.ayar, "BE-KOS", "Birinci iş", alanlar={"dosyalar": "a/x.py", "sade": "Birinci iş düzgün"})
@@ -26,6 +30,27 @@ class SonuOzetiTesti(KasaTesti):
         metinler = [s["metin"] for s in o["satirlar"]]  # type: ignore[attr-defined]
         self.assertIn("Birinci iş düzgün: 1 dosya commit'lenmemiş.", metinler)
         self.assertIn("Hiçbir işe bağlı olmayan 2 dosya commit'lenmemiş.", metinler)
+
+    def test_dosya_tek_ise_sayilir_kasa_ise_yazilmaz(self) -> None:
+        """MOT-HRT-43: iki iş aynı dosyayı istese de tek satır (commit düğmesiyle aynı sahip); harita kasası işe yazılmaz."""
+        islem.ekle(self.ayar, "BE-KOS", "İkinci iş", alanlar={"dosyalar": "a/x.py, yol-haritasi/", "sade": "İkinci iş"})
+        o = self.ozet(["a/x.py", "yol-haritasi/_durum/olaylar.jsonl"], [])
+        self.assertEqual(sum(v.count("a/x.py") for v in o["commit"]["maddeler"].values()), 1)  # type: ignore[index]
+        self.assertNotIn("yol-haritasi/_durum/olaylar.jsonl", str(o["commit"]))
+        commit = [s for s in o["satirlar"] if s["tur"] == "commit"]  # type: ignore[attr-defined]
+        self.assertEqual(len(commit), 1)
+
+    def test_gizli_dosya_ayri_satir(self) -> None:
+        from yolharitasi import gizlilik
+
+        p = self.kok / "b" / "ev.txt"
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(f"C:\\Users\\{gizlilik._ev_adi()}\\belgeler\n", encoding="utf-8")
+        o = self.ozet(["b/ev.txt"], [])
+        self.assertEqual(o["commit"]["sahipsiz"], [])  # type: ignore[index]
+        metin = [s["metin"] for s in o["satirlar"]]  # type: ignore[attr-defined]
+        self.assertEqual(len(metin), 1)
+        self.assertTrue(metin[0].startswith("Kişisel bilgi var, commit düğmesi atlar: b/ev.txt ("), metin[0])
 
     def test_yolda_cikanlar_sorun_ret_commit_hatasi_soru(self) -> None:
         k = [

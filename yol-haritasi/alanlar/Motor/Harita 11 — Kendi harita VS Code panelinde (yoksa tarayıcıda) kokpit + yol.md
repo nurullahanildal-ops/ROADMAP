@@ -1,0 +1,14 @@
+---
+tur: alan
+kategori: "[[Motor]]"
+kod: MOT-HRT
+---
+# Harita (11. parça)
+
+- [x] **43** Commit düğmesi ve koşu sonu satırları aynı gruplamayı kullanır; gizli denetim yalnız yeni satıra bakar, test [id:: mot-hrt-43] ^mot-hrt-43
+  - kabul:: Panel commit düğmesinden sonra koşu sonu satırları gerçek kalanı gösterir: bir dosya tek işe sayılır (gonder.oner ile aynı), harita kasası bir işe yazılmaz, kişisel bilgi yüzünden atlanan dosya ayrı satırda nedeniyle görünür; izlenen dosyada içerik denetimi yalnız HEAD'e göre eklenen satırlara bakar (eski commit'li satır yeni değişikliği engellemez), izlenmeyen dosya tamamen taranır; unittest, ruff, mypy temiz
+  - efor:: sonnet-medium
+  - oncelik:: P0
+  - dosyalar:: motor/yolharitasi/gonder.py, motor/yolharitasi/kos.py, tests/test_gonder.py, tests/test_kos_sonu_ozeti.py
+  - sade:: Commit düğmesi ve koşu sonu aynı şeyi gösterir; eski satırlar yeni değişikliği engellemez.
+  - kanit:: test 1700/1700 OK; ruff + mypy temiz; tests/test_gonder.py eklenen satır testi, tests/test_kos_sonu_ozeti.py tek sahip + gizli satır testi; gerçek depoda docs/TASARIM.md ve olaylar.jsonl artık engellenmiyor, Harita.html ev yolu nedeniyle ayrı satırda

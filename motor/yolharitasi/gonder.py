@@ -3,6 +3,8 @@
 Commit'lenmemiş yollar maddelere `dosyalar::` ile bağlanır; her madde bir grup, iletisi oto commit ile aynı biçimde.
 Hiçbir maddeye bağlanmayan yollar "sahipsiz" gruptur (yalnız kişi derse commit'lenir, 33b). Gizli dosya (ad ya da içerik
 gizlilik denetimine takılan) hiçbir gruba girmez; engel olarak nedeniyle listelenir. Harita kasasındaki notlar ayrı grup.
+MOT-HRT-43: izlenen dosyada içerik yalnız HEAD'e göre eklenen satırlarda aranır; HEAD'de zaten duran satır yeni sızıntı
+değildir ve dosyanın yeni değişikliğini engellemez. İzlenmeyen dosya baştan sona taranır.
 
 MOT-HRT-33b: `uygula` öneriyi yeniden kurar ve her grubu kendi commit'i yapar (`add -A` + `commit --only`: kişinin başka
 indeks girdisine dokunmaz; ad değişiminde eski yolun silinişi aynı commit'e girer). Sahipsizler yalnız kişi `--sahipsiz`
@@ -11,16 +13,18 @@ derse commit'lenir. Koşu sürerken ya da yarım birleştirmede kapalı. Push yo
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from . import gizlilik, koruma
+from . import git, gizlilik, koruma
 from .ayar import Ayar
 from .bicim import Madde
 from .harita import Harita
 from .sira import dosyalar
 
 ICERIK_EN_COK = 1_000_000  # bundan büyük dosyanın içeriği taranmaz
+PARCA_BASI = re.compile(r"^@@ -\d+(?:,\d+)? \+(\d+)")
 
 
 @dataclass
@@ -29,6 +33,7 @@ class Grup:
     baslik: str
     yollar: list[str] = field(default_factory=list)
     mesaj: str = ""
+    id: str = ""  # madde kimliği; kasa grubunda boş
 
 
 @dataclass
@@ -69,8 +74,27 @@ def _sahip(h: Harita, yol: str, adaylar: list[tuple[Madde, list[str]]]) -> Madde
     return bulunan
 
 
+def eklenen_satirlar(kok: Path, yol: str) -> list[tuple[int, str]] | None:
+    """İzlenen dosyanın HEAD'e göre eklenen satırları: (yeni satır no, metin). İzlenmiyorsa ya da fark alınamıyorsa
+    (HEAD yok, git yok) None: dosya baştan sona taranır."""
+    if not (git._git(kok, "ls-files", "--", yol) or "").strip():
+        return None
+    fark = git._git(kok, "diff", "HEAD", "--no-color", "--no-ext-diff", "--no-renames", "-U0", "--", yol)
+    if fark is None:
+        return None
+    sonuc: list[tuple[int, str]] = []
+    no, parcada = 0, False
+    for s in fark.splitlines():
+        if m := PARCA_BASI.match(s):
+            no, parcada = int(m.group(1)), True
+        elif parcada and s.startswith("+"):
+            sonuc.append((no, s[1:]))
+            no += 1
+    return sonuc
+
+
 def gizli_neden(kok: Path, yol: str, terim: set[str], ev_adi: str, kamu: set[str]) -> str:
-    """Yol commit'e girmemeli mi: neden metni; girebilirse boş."""
+    """Yol commit'e girmemeli mi: neden metni; girebilirse boş. İçerik: izlenen dosyada yalnız eklenen satırlar."""
     if koruma.gizli_mi(yol):
         return "gizli dosya adı"
     p = kok / yol
@@ -84,7 +108,9 @@ def gizli_neden(kok: Path, yol: str, terim: set[str], ev_adi: str, kamu: set[str
         return ""
     if any(x in yol.lower() for x in terim):
         return "dosya adında kişisel bilgi"
-    for i, satir in enumerate(ham.decode("utf-8", errors="replace").splitlines(), 1):
+    eklenen = eklenen_satirlar(kok, yol)
+    satirlar = enumerate(ham.decode("utf-8", errors="replace").splitlines(), 1) if eklenen is None else eklenen
+    for i, satir in satirlar:
         for tur, _parca in gizlilik.satir_denetle(satir, terim, ev_adi, kamu):
             return f"içerik: {tur} (satır {i})"
     return ""
@@ -111,7 +137,7 @@ def oner(ayar: Ayar, h: Harita, degisen: list[str] | None = None) -> Oneri:
         elif kasa_var and y.startswith(kasa):
             kasa_g.yollar.append(y)
         elif (m := _sahip(h, y, adaylar)) is not None:
-            g = gruplar.setdefault(m.id, Grup(m.kod, m.baslik, mesaj=koruma.madde_mesaji(m)))
+            g = gruplar.setdefault(m.id, Grup(m.kod, m.baslik, mesaj=koruma.madde_mesaji(m), id=m.id))
             g.yollar.append(y)
         else:
             o.sahipsiz.append(y)

@@ -2532,7 +2532,7 @@ def sonu_ozeti(ayar: Ayar, kayit: list[dict[str, Any]] | None = None, h: Harita 
     `commit`: git'in commit'lenmemiş dosyaları madde başına (`maddeler`) ve sahipsiz (`sahipsiz`); `yolda`: koşuda açılan
     sorun, ret, commit hatası, soru. `kayit` verilmezse son koşunun (`kos_sur_basla`'dan beri) olayları. Her satır Türkçe
     tek cümle: `metin` + `ne_yapmali` + (varsa) `kod`."""
-    from . import beyin, git, olay
+    from . import git, gonder, olay
 
     h = h or Harita.yukle(ayar)
     if kayit is None:
@@ -2549,20 +2549,15 @@ def sonu_ozeti(ayar: Ayar, kayit: list[dict[str, Any]] | None = None, h: Harita 
         return (m.deger("sade") or m.baslik)[:80] if m else "bir iş"
 
     degisen = [y for y in git.commitlenmemis(ayar.kok) if not any(d in f"/{y}" for d in DENETIM_DISI)]
-    _m, _son, sahibi = beyin.son_is(h, olay.oku(ayar.durum_dizini), degisen)
-    harita_on = ayar.harita.name.rstrip("/") + "/"
-    madde_dosya: dict[str, list[str]] = {}
-    for kim, desenler in sahibi.items():
-        for y in degisen:
-            if any(y == p or y.startswith(p.rstrip("/") + "/") for p in desenler):
+    # MOT-HRT-43: commit düğmesiyle aynı gruplama: bir dosya tek işe, harita kasası ayrı (satır yok), gizli ayrı satır
+    oneri = gonder.oner(ayar, h, degisen)
+    madde_dosya: dict[str, list[str]] = {g.id: list(g.yollar) for g in oneri.gruplar}
+    sahipsiz = list(oneri.sahipsiz)
+    for kim in sorted({str(k.get("id")) for k in kayit if k.get("id")}):  # koşuda bu işin yazdığı sahipsiz dosya
+        for y in yazi_kaydi(ayar, kim) or []:
+            if y in sahipsiz:
+                sahipsiz.remove(y)
                 madde_dosya.setdefault(kim, []).append(y)
-    for kim in {str(k.get("id")) for k in kayit if k.get("id")}:
-        kay = yazi_kaydi(ayar, kim)
-        for y in kay or []:
-            if y in degisen and y not in madde_dosya.setdefault(kim, []):
-                madde_dosya[kim].append(y)
-    sahipli = {y for v in madde_dosya.values() for y in v}
-    sahipsiz = [y for y in degisen if y not in sahipli and not y.startswith(harita_on)]  # harita klasörü not işi
     maddeler = {kod(i) or i: sorted(v) for i, v in madde_dosya.items() if v}
     satirlar: list[dict[str, Any]] = []
 
@@ -2574,6 +2569,10 @@ def sonu_ozeti(ayar: Ayar, kayit: list[dict[str, Any]] | None = None, h: Harita 
             ekle("commit", f"{ad(kim)}: {len(v)} dosya commit'lenmemiş.", "Bakıp commit'le ya da geri al.", kod(kim))
     if sahipsiz:
         ekle("commit", f"Hiçbir işe bağlı olmayan {len(sahipsiz)} dosya commit'lenmemiş.", "Hangi işe ait olduğuna bak.")
+    if oneri.gizli:
+        yol, neden = oneri.gizli[0]
+        ek = f" ve {len(oneri.gizli) - 1} dosya daha" if len(oneri.gizli) > 1 else ""
+        ekle("commit", f"Kişisel bilgi var, commit düğmesi atlar: {yol}{ek} ({neden}).", "Bilgiyi çıkar ya da elle commit'le.")
     gorulen: set[str] = set()
     for k in kayit:
         o, kid = k.get("olay"), k.get("id")
