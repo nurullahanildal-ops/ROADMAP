@@ -56,3 +56,12 @@
 {"zaman": "2026-12-01T19:26:01+03:00", "olay": "kos_commit", "id": "mot-bas-30a", "sha": "4acd6a6", "dosya": 8, "onek": "yh elle"}
 {"zaman": "2026-12-01T19:26:25+03:00", "olay": "ders", "ders": "Dış araç kurulumu önermeden önce imza ve Akıllı Uygulama Den"}
 {"zaman": "2026-12-01T19:59:26+03:00", "olay": "commit_gizli", "dosya": ["yol-haritasi/_durum/Harita.html"]}
+{"zaman": "2026-12-01T19:59:26+03:00", "olay": "kisi_commit", "ad": "harita notları", "sha": "363a281", "dosya": 2}
+{"zaman": "2026-12-01T20:00:01+03:00", "olay": "ekle", "id": "mot-bas-107", "ust": null, "bulundu": null}
+{"zaman": "2026-12-01T20:00:01+03:00", "olay": "ders_planla", "ders": "Dış araç kurulumu önermeden önce imza ve Akıllı Uygulama Den", "madde": "mot-bas-107"}
+{"zaman": "2026-12-01T20:00:01+03:00", "olay": "kos_devret", "pid": 34460, "azami": 100, "kip": "kos"}
+{"zaman": "2026-12-01T20:00:01+03:00", "olay": "kos_sur_basla", "kip": "kos"}
+{"zaman": "2026-12-01T20:00:02+03:00", "olay": "basla", "id": "mot-bas-97", "zorla": null, "oturum": null, "cakisma_onayli": null}
+{"zaman": "2026-12-01T20:00:03+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261201-200003", "sha": "b52fb9c953", "neden": "MOT-BAS-97 öncesi"}
+{"zaman": "2026-12-01T20:33:49+03:00", "olay": "bitti", "id": "mot-bas-97", "kanit": "test 1841/1841 · dosya: motor/yolharitasi/islem.py · dosya: tests/test_islem.py", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-12-01T20:33:57+03:00", "olay": "kos_kaydet", "id": "mot-bas-97", "sonuc": "tamam", "ozet": "durum: bitti · Kapanış kanıtına özel ad ya da kişisel yol yazılırsa iş artık hemen reddediliyor, ad günlüğe girmiyor.", "arac": 38, "token": 1423860, "girdi": 76, "cache_okuma": 1379784, "cache_yazma": 44000, "cikti": 11495, "model": "claude-haiku-5-5,claude-sonnet-5-5", "kademe": "sonnet-medium", "deneme": 1, "isabet": {"onerilen": 0, "okunan": 11, "ortak": 0, "eksik": 11, "okunmayan": 0, "eksik_ornek": ["motor/yolharitasi/ayar.py", "motor/yolharitasi/gizlilik.py", "motor/yolharitasi/hat.py", "motor/yolharitasi/islem.py", "tests/test_bekci.py"]}, "sure": 2034}

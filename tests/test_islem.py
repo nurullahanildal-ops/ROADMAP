@@ -58,6 +58,16 @@ class BaslaBittiTesti(KasaTesti):
         self.assertEqual(self.harita().madde("be-ses-2").kutu, " ")
         self.assertTrue(any(k["olay"] == "bitti_reddi" for k in olay.oku(self.ayar.durum_dizini)))
 
+    def test_kanitta_ozel_ad_reddedilir_degeri_gunluge_girmez(self) -> None:
+        """MOT-BAS-97: kanıta sızan kişisel ad / e-posta kapanışı durdurur; değer olay günlüğüne yazılmaz."""
+        sizan = "ali.veli" + "@gizli-posta.org"
+        with self.assertRaisesRegex(YhHata, "özel ad"):
+            islem.bitti(self.ayar, "be-ses-2", f"test 7/7 · {sizan}")
+        self.assertEqual(self.harita().madde("be-ses-2").kutu, " ")
+        ham = (self.ayar.durum_dizini / "olaylar.jsonl").read_text(encoding="utf-8")
+        self.assertNotIn(sizan, ham)
+        self.assertEqual(islem.bitti(self.ayar, "be-ses-2", "test 7/7")["id"], "BE-SES-2")
+
     def test_dogrulamasi_gecmeyen_bitti_reddedilir(self) -> None:
         py = sys.executable.replace("\\", "/")
         metin = self.not_metni("alanlar/UI-UX/Ajanlar ekranı.md").replace(

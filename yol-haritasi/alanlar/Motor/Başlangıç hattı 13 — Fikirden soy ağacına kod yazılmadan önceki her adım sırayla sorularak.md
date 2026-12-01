@@ -6,12 +6,13 @@ efor: opus-high
 ---
 # Başlangıç hattı (13. parça)
 
-- [ ] **97** Önlem: Plan metnine sızan özel ad bütün maddeleri kapatmaz [id:: mot-bas-97] ^mot-bas-97
+- [x] **97** Önlem: Plan metnine sızan özel ad bütün maddeleri kapatmaz [id:: mot-bas-97] ^mot-bas-97
   - oncelik:: P1
   - ders:: Plan metnine sızan özel ad bütün maddeleri kapatmaz
   - kaynak:: ders Plan metnine sızan özel ad bütün maddeleri kapatmaz
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
+  - kanit:: test 1841/1841 · dosya: motor/yolharitasi/islem.py · dosya: tests/test_islem.py
 - [ ] **98** Önlem: Sohbette yh bitti ile kapanan madde canlı kaydı bırakıyordu [id:: mot-bas-98] ^mot-bas-98
   - oncelik:: P1
   - ders:: Sohbette yh bitti ile kapanan madde canlı kaydı bırakıyordu
@@ -64,5 +65,11 @@ efor: opus-high
   - oncelik:: P1
   - ders:: Şablon TOML dosya sonuna eklenen düz anahtar son tabloya düş
   - kaynak:: ders Şablon TOML dosya sonuna eklenen düz anahtar son tabloya düş
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium
+- [ ] **107** Önlem: Dış araç kurulumu önermeden önce imza ve Akıllı Uygulama Denetimi bakılır [id:: mot-bas-107] ^mot-bas-107
+  - oncelik:: P1
+  - ders:: Dış araç kurulumu önermeden önce imza ve Akıllı Uygulama Den
+  - kaynak:: ders Dış araç kurulumu önermeden önce imza ve Akıllı Uygulama Den
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium

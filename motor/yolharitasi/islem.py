@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import os
 import re
+import subprocess
 from datetime import date
 from pathlib import Path
 from typing import Any
@@ -166,6 +167,23 @@ def kisi_kapisi(m: Madde, turler: list[str]) -> str | None:
     return f"kişi:: {kisi} onaysız kapanmaz (onay:: yok); {ayarla}"
 
 
+def kanit_sizintisi(kanit: str, kok: Path, kasa: Path | None = None) -> list[str]:
+    """Kanıt metninde bekçinin yasakladığı terim (proje adı, kullanıcı adı, ev yolu, e-posta) var mı; yalnız türler döner."""
+    from . import gizlilik
+
+    depo = Path(__file__).resolve().parents[2]
+    kendi = {kok.name.lower(), (kasa or kok).name.lower(), depo.name.lower()}  # kendi adı gizli değil
+    terim = gizlilik.proje_adlari(kok) - kendi
+    for anahtar in ("user.name", "user.email"):  # yalnız makinenin genel kimliği: depo-yerel (test) kimlik sayılmaz
+        r = subprocess.run(["git", "config", "--global", "--get", anahtar], capture_output=True, text=True, check=False)
+        d = r.stdout.strip() if r.returncode == 0 else ""
+        terim |= {x.lower() for x in (d, d.split("@")[0], *d.split()) if len(x) >= gizlilik.EN_KISA}
+    ev = Path.home()
+    terim |= {x.lower() for x in gizlilik._yol_bicimleri(ev)} if len(ev.parts) > 1 else set()
+    kamu = gizlilik.kamu_kimligi(kok)
+    return sorted({t for satir in kanit.splitlines() for t, _ in gizlilik.satir_denetle(satir, terim, "", kamu)})
+
+
 def bitti(ayar: Ayar, kimlik: str, kanit: str) -> dict[str, Any]:
     with olay.Kilit(ayar.durum_dizini):
         h = _yukle(ayar)
@@ -196,6 +214,11 @@ def bitti(ayar: Ayar, kimlik: str, kanit: str) -> dict[str, Any]:
         except YhHata as e:
             _olay(ayar, "bitti_reddi", id=m.id, neden=str(e))
             raise
+        sizinti = kanit_sizintisi(kanit, ayar.kok, ayar.kasa)
+        if sizinti:  # MOT-BAS-97: özel ad kanıtla olay günlüğüne ve nota sızıp bekçiyi kırmasın
+            neden = f"kanıtta özel ad / kişisel yol var ({', '.join(sizinti)}); genel ad yaz (~/.claude-ikinci gibi)"
+            _olay(ayar, "bitti_reddi", id=m.id, neden=neden)
+            raise YhHata(f"{m.kod} kapatılamaz: {neden}")
         kisi_red = kisi_kapisi(m, turler)
         if kisi_red:
             _olay(ayar, "bitti_reddi", id=m.id, neden=kisi_red)

@@ -3,13 +3,13 @@
 Kod üretir; asıl kaynak alan notları. Kişinin notu bloğun dışına.
 
 <!-- yh:roadmap -->
-**%89 bitti** (566 / 633) · v0.1 %82 · bitiş ~1 gün
+**%89 bitti** (567 / 634) · v0.1 %82 · bitiş ~1 gün
 
 **Kilometre taşları:** v0.1 Özel yetenek reposu %82 · v1.0 Açık sürüm %75
 
-▶ **Şimdi:** [[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-82|MOT-BAS-82 Önlem: Harita koşuda eski kalıyor]] · Motor › Başlangıç hattı (12. parça) › 82
-**Sıradaki:** 2. [[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-83|MOT-BAS-83]] · 3. [[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-84|MOT-BAS-84]] · 4. [[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-85|MOT-BAS-85]]
-**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (575 bitti kaydı, 14 gün)
+▶ **Şimdi:** [[Başlangıç hattı 13 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-98|MOT-BAS-98 Önlem: Sohbette yh bitti ile kapanan madde canlı kaydı bırakıyordu]] · Motor › Başlangıç hattı (13. parça) › 98
+**Sıradaki:** 1. [[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-82|MOT-BAS-82]] · 2. [[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-83|MOT-BAS-83]] · 3. [[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-84|MOT-BAS-84]]
+**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (576 bitti kaydı, 14 gün)
 
 ```mermaid
 flowchart TD
@@ -83,7 +83,7 @@ flowchart TD
 - -- **[[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak|Başlangıç hattı (12. parça)]]**
   - ~~[[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-80|80 Önlem: context-mode Agent istemini değiştirir, auto mod alt ajan çağrısını onaylamaz]]~~
   - ~~[[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-81|81 Önlem: git-town bu makinede kurulamıyor (winget yok, exe Uygulama Denetimi'ne takılıyor)]]~~
-  - ▶ **[[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-82|82 Önlem: Harita koşuda eski kalıyor]]** · sıra 1
+  - ★ [[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-82|82 Önlem: Harita koşuda eski kalıyor]] · sıra 1
   - ★ [[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-83|83 Önlem: Harita tasarımı tarayıcıya göre yapıldı, hedef VS Code eklentisi]] · sıra 2
   - ★ [[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-84|84 Önlem: Hat aşaması çocukları tek tek kapanınca aşama erken biter]] · sıra 3
   - ★ [[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-85|85 Önlem: Heredoc ve çift tırnakta ters bölü yarılanır]] · sıra 4
@@ -98,17 +98,18 @@ flowchart TD
   - ★ [[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-94|94 Önlem: mypy uvx ile Uygulama Denetimi'ne takılır]] · sıra 13
   - ★ [[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-95|95 Önlem: Panelde tıklanan soru listeden düşmüyor, seçenekler birikiyor]] · sıra 14
   - ★ [[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-96|96 Önlem: Paylaşılan çalışma ağacında git stash ile önceki hâle bakmak başka işi siler]] · sıra 15
-- **[[Başlangıç hattı 13 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak|Başlangıç hattı (13. parça)]]**
-  - ★ [[Başlangıç hattı 13 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-97|97 Önlem: Plan metnine sızan özel ad bütün maddeleri kapatmaz]] · sıra 16
-  - ★ [[Başlangıç hattı 13 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-98|98 Önlem: Sohbette yh bitti ile kapanan madde canlı kaydı bırakıyordu]] · sıra 17
-  - ★ [[Başlangıç hattı 13 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-99|99 Önlem: Süzgeç fikir konusunu konu sayıyordu]] · sıra 18
-  - ★ [[Başlangıç hattı 13 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-100|100 Önlem: Testler gerçek tarayıcı açıyordu]] · sıra 19
-  - ★ [[Başlangıç hattı 13 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-101|101 Önlem: Testler yalnız yerel Python sürümünde koşunca alt sürüm kırılır]] · sıra 20
-  - ★ [[Başlangıç hattı 13 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-102|102 Önlem: Toplama yh'nin kendi dosyalarını kişinin commit'siz işi sanar]] · sıra 21
-  - ★ [[Başlangıç hattı 13 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-103|103 Önlem: Windows'ta git stdin'e metin kipiyle yol verilince git yolu yok sayar]] · sıra 22
-  - ★ [[Başlangıç hattı 13 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-104|104 Önlem: Write aracı CRLF yazabilir]] · sıra 23
-  - ★ [[Başlangıç hattı 13 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-105|105 Önlem: Önceden var olan test hatasında kanıta eşit olmayan N/M yazma]] · sıra 24
-  - ★ [[Başlangıç hattı 13 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-106|106 Önlem: Şablon TOML: dosya sonuna eklenen düz anahtar son tabloya düşer]] · sıra 25
+- -- **[[Başlangıç hattı 13 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak|Başlangıç hattı (13. parça)]]**
+  - ~~[[Başlangıç hattı 13 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-97|97 Önlem: Plan metnine sızan özel ad bütün maddeleri kapatmaz]]~~
+  - ▶ **[[Başlangıç hattı 13 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-98|98 Önlem: Sohbette yh bitti ile kapanan madde canlı kaydı bırakıyordu]]** · sıra 16
+  - ★ [[Başlangıç hattı 13 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-99|99 Önlem: Süzgeç fikir konusunu konu sayıyordu]] · sıra 17
+  - ★ [[Başlangıç hattı 13 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-100|100 Önlem: Testler gerçek tarayıcı açıyordu]] · sıra 18
+  - ★ [[Başlangıç hattı 13 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-101|101 Önlem: Testler yalnız yerel Python sürümünde koşunca alt sürüm kırılır]] · sıra 19
+  - ★ [[Başlangıç hattı 13 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-102|102 Önlem: Toplama yh'nin kendi dosyalarını kişinin commit'siz işi sanar]] · sıra 20
+  - ★ [[Başlangıç hattı 13 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-103|103 Önlem: Windows'ta git stdin'e metin kipiyle yol verilince git yolu yok sayar]] · sıra 21
+  - ★ [[Başlangıç hattı 13 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-104|104 Önlem: Write aracı CRLF yazabilir]] · sıra 22
+  - ★ [[Başlangıç hattı 13 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-105|105 Önlem: Önceden var olan test hatasında kanıta eşit olmayan N/M yazma]] · sıra 23
+  - ★ [[Başlangıç hattı 13 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-106|106 Önlem: Şablon TOML: dosya sonuna eklenen düz anahtar son tabloya düşer]] · sıra 24
+  - ★ [[Başlangıç hattı 13 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-107|107 Önlem: Dış araç kurulumu önermeden önce imza ve Akıllı Uygulama Denetimi bakılır]] · sıra 25
 - ~~[[Beyin ve devir — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı|Beyin ve devir]]~~
 - -- **[[Beyin ve devir 2 — Sorgulama beyni, devir kartı ve dosya yeri düzeni|Beyin ve devir (2. parça)]]**
   - ~~[[Beyin ve devir 2 — Sorgulama beyni, devir kartı ve dosya yeri düzeni#^mot-bey-6|6 Hatadan derse otomatik: tekrar eden ret ders olur, paket dersi taşır (F-0013)]]~~

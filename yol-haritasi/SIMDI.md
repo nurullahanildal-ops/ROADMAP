@@ -1,22 +1,22 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %89 (566 / 633 yaprak) · güncellendi 2026-12-01T19:59:14+03:00
+yol-haritasi · %89 (567 / 634 yaprak) · güncellendi 2026-12-01T20:33:52+03:00
 
-▶ **[[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-82|MOT-BAS-82]]** Önlem: Harita koşuda eski kalıyor · sırada
-  Motor › Başlangıç hattı (12. parça) › 82
+▶ **[[Başlangıç hattı 13 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-98|MOT-BAS-98]]** Önlem: Sohbette yh bitti ile kapanan madde canlı kaydı bırakıyordu · sırada
+  Motor › Başlangıç hattı (13. parça) › 98
 
 ## Sırada
 
-1. [[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-82|MOT-BAS-82]] Önlem: Harita koşuda eski kalıyor
-2. [[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-83|MOT-BAS-83]] Önlem: Harita tasarımı tarayıcıya göre yapıldı, hedef VS Code eklentisi
-3. [[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-84|MOT-BAS-84]] Önlem: Hat aşaması çocukları tek tek kapanınca aşama erken biter
-4. [[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-85|MOT-BAS-85]] Önlem: Heredoc ve çift tırnakta ters bölü yarılanır
-5. [[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-86|MOT-BAS-86]] Önlem: İkinci proje plan dosyası şişti ve çelişti
-6. [[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-87|MOT-BAS-87]] Önlem: Kanıtta boşluklu dosya yolu kesilir
-7. [[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-88|MOT-BAS-88]] Önlem: Kanıtta dosya yolu boşluk içeremez
-8. [[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-89|MOT-BAS-89]] Önlem: Kaynak düzenlemede Bash heredoc ters bölüyü yutar; yeni test adı var olan dosyayı ezebilir
-9. [[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-90|MOT-BAS-90]] Önlem: Kişinin görseli varken ajan varsayımı düzeni değiştirmez
-10. [[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-91|MOT-BAS-91]] Önlem: Kos bağlam eşiği tek turda hiç görülmüyordu
+1. [[Başlangıç hattı 13 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-98|MOT-BAS-98]] Önlem: Sohbette yh bitti ile kapanan madde canlı kaydı bırakıyordu
+2. [[Başlangıç hattı 13 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-99|MOT-BAS-99]] Önlem: Süzgeç fikir konusunu konu sayıyordu
+3. [[Başlangıç hattı 13 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-100|MOT-BAS-100]] Önlem: Testler gerçek tarayıcı açıyordu
+4. [[Başlangıç hattı 13 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-101|MOT-BAS-101]] Önlem: Testler yalnız yerel Python sürümünde koşunca alt sürüm kırılır
+5. [[Başlangıç hattı 13 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-102|MOT-BAS-102]] Önlem: Toplama yh'nin kendi dosyalarını kişinin commit'siz işi sanar
+6. [[Başlangıç hattı 13 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-103|MOT-BAS-103]] Önlem: Windows'ta git stdin'e metin kipiyle yol verilince git yolu yok sayar
+7. [[Başlangıç hattı 13 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-104|MOT-BAS-104]] Önlem: Write aracı CRLF yazabilir
+8. [[Başlangıç hattı 13 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-105|MOT-BAS-105]] Önlem: Önceden var olan test hatasında kanıta eşit olmayan N/M yazma
+9. [[Başlangıç hattı 13 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-106|MOT-BAS-106]] Önlem: Şablon TOML: dosya sonuna eklenen düz anahtar son tabloya düşer
+10. [[Başlangıç hattı 13 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-107|MOT-BAS-107]] Önlem: Dış araç kurulumu önermeden önce imza ve Akıllı Uygulama Denetimi bakılır
 
-Biten / iptal yaprak: 573
+Biten / iptal yaprak: 574
