@@ -9,7 +9,7 @@ from unittest import mock
 
 from tests.ornek import KasaTesti
 from tests.test_son_skill import skill_yaz
-from yolharitasi import cli, guvenlik_paket, hat, islem, sonmadde, suzgec
+from yolharitasi import cli, guvenlik_paket, hat, islem, olay, sonmadde, suzgec
 from yolharitasi.hata import YhHata
 
 
@@ -23,6 +23,7 @@ class GuvenlikPaketTesti(KasaTesti):
         self.addCleanup(yama.stop)
         islem.alan_ac(self.ayar, "BE-HAT", "Başlangıç", "BE")
         hat.kur(self.ayar, "BE-HAT")
+        olay.yaz(self.ayar.durum_dizini, "evre_acildi", evre="son")  # MOT-KOS-60d: denetim proje bitince
         m = sonmadde.bul(self.harita(), sonmadde.DENETIM)
         assert m is not None
         self.m = m

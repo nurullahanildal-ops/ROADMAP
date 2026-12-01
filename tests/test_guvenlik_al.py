@@ -11,7 +11,7 @@ from unittest import mock
 
 from tests.ornek import KasaTesti
 from tests.test_son_skill import skill_yaz
-from yolharitasi import cli, guvenlik, guvenlik_al, guvenlik_paket, hat, islem, sonmadde, suzgec
+from yolharitasi import cli, guvenlik, guvenlik_al, guvenlik_paket, hat, islem, olay, sonmadde, suzgec
 from yolharitasi.hata import YhHata
 
 
@@ -152,6 +152,7 @@ class GuvenlikAlTesti(KasaTesti):
         self.assertIn("(ciddiyet yoktu: orta)", sonuc)
 
     def test_varsayilan_yol_paket_ciktisi_ve_cli(self) -> None:
+        olay.yaz(self.ayar.durum_dizini, "evre_acildi", evre="son")  # MOT-KOS-60d: istem yalnız kapı açıkken
         skill_yaz(self.ev / ".claude" / "skills")
         s1 = self.acik_yaz("SQL birleştirme", "yuksek")
         self.kapsam_cevapla()

@@ -6,7 +6,7 @@ import contextlib
 import io
 
 from tests.ornek import KasaTesti
-from yolharitasi import cli, hat, islem, sonmadde, suzgec
+from yolharitasi import cli, hat, islem, olay, sonmadde, suzgec
 from yolharitasi.bilgi import karar_yaz
 from yolharitasi.hata import YhHata
 from yolharitasi.sira import bekleme_nedeni, evre_degeri
@@ -16,6 +16,9 @@ class SonMaddeTesti(KasaTesti):
     def hat_kur(self) -> None:
         islem.alan_ac(self.ayar, "BE-HAT", "Başlangıç", "BE")
         hat.kur(self.ayar, "BE-HAT")
+
+    def evre_ac(self) -> None:  # MOT-KOS-60d: denetim akışı yalnız son evre kapısı açıkken yürür
+        olay.yaz(self.ayar.durum_dizini, "evre_acildi", evre="son")
 
     def denetim(self):  # type: ignore[no-untyped-def]
         m = sonmadde.bul(self.harita(), sonmadde.DENETIM)
@@ -54,6 +57,7 @@ class SonMaddeTesti(KasaTesti):
 
     def test_basla_kapsam_sorusu_her_zaman_kisiye(self) -> None:
         self.hat_kur()
+        self.evre_ac()
         m = self.denetim()
         for d in ("Açık 1", "Açık 2"):
             islem.sorun(self.ayar, m.id, d, "guvenlik", ciddiyet="orta", belirti="a.py:1: deneme")
@@ -89,6 +93,7 @@ class SonMaddeTesti(KasaTesti):
 
     def test_atla_kapanis_kaniti_onerir(self) -> None:
         self.hat_kur()
+        self.evre_ac()
         m = self.denetim()
         islem.basla(self.ayar, m.kod, zorla=True)
         suzgec.cevap(self.ayar, m.kod, "atla")
@@ -102,6 +107,7 @@ class SonMaddeTesti(KasaTesti):
 
     def test_denetim_yoksa_acar_ve_sor_komutu(self) -> None:
         islem.alan_ac(self.ayar, "BE-YAR", "Yarım", "BE")
+        self.evre_ac()
         with self.assertRaises(YhHata):
             sonmadde.denetim_durumu(self.ayar)  # hat yok, alan yok
         self.assertIn("açıldı", sonmadde.denetim_durumu(self.ayar, "BE-YAR"))

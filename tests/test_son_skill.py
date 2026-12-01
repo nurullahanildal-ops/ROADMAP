@@ -8,7 +8,7 @@ from pathlib import Path
 from unittest import mock
 
 from tests.ornek import KasaTesti
-from yolharitasi import cli, hat, islem, sonmadde, suzgec
+from yolharitasi import cli, hat, islem, olay, sonmadde, suzgec
 from yolharitasi.bilgi import karar_yaz
 from yolharitasi.hata import YhHata
 
@@ -31,6 +31,7 @@ class SonSkillTesti(KasaTesti):
         self.addCleanup(yama.stop)
         islem.alan_ac(self.ayar, "BE-HAT", "Başlangıç", "BE")
         hat.kur(self.ayar, "BE-HAT")
+        olay.yaz(self.ayar.durum_dizini, "evre_acildi", evre="son")  # MOT-KOS-60d: denetim proje bitince
         m = sonmadde.bul(self.harita(), sonmadde.DENETIM)
         assert m is not None
         self.m = m
