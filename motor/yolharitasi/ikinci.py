@@ -14,18 +14,14 @@ from . import sahiplik
 from .ayar import Ayar
 from .bicim import BITMIS, Madde
 from .harita import Harita
-from .sira import dosyalar
 
 
-def _alan_kodu(m: Madde) -> str:
-    return m.alan.kod or m.alan.yol.stem
+def _cakisma(ayar: Ayar | None, m: Madde, x: Madde) -> str | None:
+    ortak = sahiplik.ortak_dosyalar(ayar) if ayar else []
+    return sahiplik.cakisma(m, x, ortak, sahiplik.paralel_acik(ayar))  # kural tek: sahiplik.cakisma
 
 
-def _ortak_dosya(m: Madde, x: Madde) -> str | None:
-    return sahiplik._ortak_yol(dosyalar(m), dosyalar(x))
-
-
-def denetle(h: Harita, kod: str) -> dict[str, Any]:
+def denetle(h: Harita, kod: str, ayar: Ayar | None = None) -> dict[str, Any]:
     """`{kod, red: [...], uyari: [...]}`; madde bulunamazsa red."""
     kod = kod.strip()
     try:
@@ -47,11 +43,9 @@ def denetle(h: Harita, kod: str) -> dict[str, Any]:
         if m.id in {a.id for a in h.atalar(x)}:
             red.append(f"{m.kod}, canlı işin ({x.kod}) üst maddesi")
             continue
-        if m.alan is x.alan or _alan_kodu(m) == _alan_kodu(x):
-            uyari.append(f"{x.kod} ile aynı alan ({_alan_kodu(m)})")
-        ortak = _ortak_dosya(m, x)
-        if ortak:
-            uyari.append(f"{x.kod} ile ortak dosya ({ortak})")
+        neden = _cakisma(ayar, m, x)
+        if neden:
+            uyari.append(f"{x.kod} ile " + neden.replace("aynı dosya", "ortak dosya"))
         if x.id in m.bagimli:
             uyari.append(f"{m.kod}, canlı işe ({x.kod}) bağlı")
         if m.id in x.bagimli:
@@ -71,7 +65,7 @@ def baslat(ayar: Ayar, kod: str, onay: bool = False, oturum: str | None = None) 
     """Denetle; red: 1, onaysız UYARI: 2, yoksa bu oturumda başlat: 0. `(çıkış, metin, denetim)`."""
     from . import islem
 
-    r = denetle(Harita.yukle(ayar), kod)
+    r = denetle(Harita.yukle(ayar), kod, ayar)
     if r["red"]:
         return 1, metin(r), r
     if r["uyari"] and not onay:
