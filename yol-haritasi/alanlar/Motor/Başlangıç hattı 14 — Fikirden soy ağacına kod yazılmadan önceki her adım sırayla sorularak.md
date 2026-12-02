@@ -49,7 +49,7 @@ efor: opus-high
     - efor:: sonnet-medium
     - oncelik:: P3
     - dosyalar:: motor/yolharitasi/cli.py, motor/yolharitasi/serit.py
-- [ ] **112** Onay ve ortak dosya [id:: mot-bas-112] ^mot-bas-112
+- [x] **112** Onay ve ortak dosya [id:: mot-bas-112] ^mot-bas-112
   - kaynak:: [[F-0054 Plan anında çakışmasız bölme ve dal başına ajan sayısı]]
   - efor:: sonnet-medium
   - [x] **112a** Onaya dal genişliği: hat onay sorusu ve fikir yerleştirme çıktısı ajan sayısını söyler; eşik altında yeniden bölme önerisi [id:: mot-bas-112a] [dependsOn:: mot-bas-110a, mot-bas-110b, mot-bas-111a] ^mot-bas-112a
@@ -58,13 +58,14 @@ efor: opus-high
     - oncelik:: P3
     - dosyalar:: motor/yolharitasi/hat.py, motor/yolharitasi/fikir.py, motor/yolharitasi/cli.py
     - kanit:: test 54/54 tests.test_dal_genisligi+test_fikir+test_hat (yeni 5 test); ruff temiz; mypy temiz; dosya: motor/yolharitasi/hat.py
-  - [ ] **112b** Toplama maddesi: çok maddenin dokunduğu dosya için dal sonuna toplama önerisi; mimari plana kayıt ve parça dosyası kalıbı [id:: mot-bas-112b] [dependsOn:: mot-bas-111a] ^mot-bas-112b
+  - [x] **112b** Toplama maddesi: çok maddenin dokunduğu dosya için dal sonuna toplama önerisi; mimari plana kayıt ve parça dosyası kalıbı [id:: mot-bas-112b] [dependsOn:: mot-bas-111a] ^mot-bas-112b
     - kaynak:: [[F-0054 Plan anında çakışmasız bölme ve dal başına ajan sayısı]]
     - sade:: Herkesin dokunduğu dosyalar tek bir toplama işine kalır, öteki işler birbirini beklemez.
     - efor:: opus-high
     - oncelik:: P3
     - dosyalar:: motor/yolharitasi/serit.py, sablonlar/yazilim/sablon.toml
     - kabul:: toplama önerisinde ortak dosyaya dokunmayan işlerin kabulü modül düzeyinde yazılır (komut kaydı toplama maddesinde); toplama maddesi onlara bağımlı
+    - kanit:: test 2139/2139 tam takım (yeni 10/10 tests.test_toplama_112b); ruff temiz; mypy temiz; dosya: motor/yolharitasi/serit.py
 - [ ] **113** Ölçüm ve belge [id:: mot-bas-113] ^mot-bas-113
   - kaynak:: [[F-0054 Plan anında çakışmasız bölme ve dal başına ajan sayısı]]
   - efor:: sonnet-low

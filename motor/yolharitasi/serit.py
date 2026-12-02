@@ -8,7 +8,13 @@ Ağırlık: olay günlüğündeki `kos_kaydet` süreleri efor sınıfı (`kademe
 (tipik iş = 1). Sınıfın geçmişi yoksa ağırlık 1. Dosya bilgisi olmayan ya da `paralel:: hayir` iş herkesle çakışır.
 
 Çıktı: zaman çizelgesi, dal (kök madde) başına en çok eş zamanlı ajan, hızlanma (seri toplam / bitiş süresi) ve darboğaz
-(kritik yol, tavan ya da en çok bekleten dosya)."""
+(kritik yol, tavan ya da en çok bekleten dosya).
+
+Toplama önerisi (MOT-BAS-112b): bir dalda en az `toplama_esik` işin dokunduğu dosya (sıcak dosya: komut kaydı, liste, indeks)
+için dal sonuna tek toplama maddesi önerilir. O işler sıcak dosyayı bırakır, kabulleri modül düzeyinde yazılır (kendi modülü +
+testi); kayıt ve komut testi toplama maddesindedir, toplama maddesi onlara bağımlıdır. Öneri toplamalı planı yeniden simüle
+edip önce / sonra hızlanmasını söyler; uygulamaz, maddeye yazmaz. Kalıp mimari planın `Yapı` bölümüne kayıt / parça dosyası
+olarak yazılır (şablon `[[faktor]] mimari`)."""
 
 from __future__ import annotations
 
@@ -24,6 +30,7 @@ from .harita import Harita
 from .sira import dosyalar
 
 HEPSI = "*"  # dosya bilgisi yok / paralel:: hayir: herkesle çakışır
+TOPLAMA_ESIK = 3  # aynı dalda bu kadar iş aynı dosyaya dokunursa toplama önerilir
 
 
 @dataclass
@@ -45,6 +52,43 @@ class Yerlesim:
 
 
 @dataclass
+class Toplama:
+    """Bir dal için toplama maddesi önerisi. `isler` sıcak dosyaya dokunan işler: toplama onlara bağımlı."""
+
+    dal: str
+    dosyalar: list[str]
+    isler: list[str]
+    once: float  # öneri öncesi hızlanma
+    sonra: float  # toplamalı planın hızlanması
+
+    @property
+    def kod(self) -> str:
+        return f"{self.dal}-toplama"
+
+    @property
+    def baslik(self) -> str:
+        return f"Toplama: {', '.join(self.dosyalar)} kaydı ({len(self.isler)} işin komut / kayıt satırı tek yerde)"
+
+    @property
+    def kabul(self) -> str:
+        return f"{', '.join(self.dosyalar)}: {len(self.isler)} işin kaydı ve komut testi burada; bağımlı: {', '.join(self.isler)}"
+
+    @property
+    def is_kabul(self) -> str:
+        """Sıcak dosyayı bırakan işlerin kabul kalıbı."""
+        return f"modül düzeyinde: kendi modülü ve testi; {', '.join(self.dosyalar)} kaydı ve komut testi {self.kod} maddesinde"
+
+    def satirlar(self) -> list[str]:
+        d = ", ".join(self.dosyalar)
+        return [
+            f"toplama önerisi ({self.dal}): {self.baslik} · hızlanma {self.once:.2f}× → {self.sonra:.2f}×",
+            f"  dal sonuna {self.kod} · dosyalar:: {d} · kabul:: {self.kabul}",
+            f"  {', '.join(self.isler)}: dosyalar:: listesinden {d} çıkar · kabul:: {self.is_kabul}",
+            "  kalıp: mimari plan Yapı bölümüne kayıt / parça dosyası (her iş kendi parçasını yazar, kayıt tek yerde)",
+        ]
+
+
+@dataclass
 class Sonuc:
     tavan: int
     tavan_neden: str
@@ -56,6 +100,7 @@ class Sonuc:
     dal_ajan: dict[str, int]
     dosya_bekletme: dict[str, int]
     cozulmeyen: list[str]
+    toplama: list[Toplama] = field(default_factory=list)
 
     @property
     def hizlanma(self) -> float:
@@ -113,8 +158,9 @@ def _kritik(isler: dict[str, Is]) -> tuple[float, list[str]]:
     return max((uz(k) for k in isler), key=lambda v: v[0], default=(0.0, []))
 
 
-def simule(isler: list[Is], tavan: int, tavan_neden: str = "") -> Sonuc:
-    """Liste zamanlama. Sıra önceliktir: hazır işlerden listede önce gelen, boş şeride önce girer."""
+def simule(isler: list[Is], tavan: int, tavan_neden: str = "", toplama_esik: int = 0) -> Sonuc:
+    """Liste zamanlama. Sıra önceliktir: hazır işlerden listede önce gelen, boş şeride önce girer.
+    `toplama_esik` > 1 ise sıcak dosyalar için toplama önerisi de hesaplanır (`toplama_onerisi`)."""
     tavan = max(1, tavan)
     tum = {
         i.kod: Is(
@@ -171,7 +217,46 @@ def simule(isler: list[Is], tavan: int, tavan_neden: str = "") -> Sonuc:
         dal_ajan=dal_ajan,
         dosya_bekletme=dict(bekletme),
         cozulmeyen=[k for k in sira if k not in bitti],
+        toplama=toplama_onerisi(isler, tavan, toplama_esik) if toplama_esik > 1 else [],
     )
+
+
+def sicak_dosyalar(isler: list[Is], esik: int = TOPLAMA_ESIK) -> dict[str, dict[str, list[str]]]:
+    """Dal -> sıcak dosya -> ona dokunan işler (sırayla). Sıcak: dalda en az `esik` (en az 2) işin dokunduğu dosya;
+    dosya bilgisi olmayan iş (`*`) sayılmaz, onun çaresi dar `dosyalar::`."""
+    dallar: dict[str, dict[str, list[str]]] = {}
+    for i in isler:
+        for p in dict.fromkeys(_norm(p) for p in i.dosyalar if p != HEPSI):
+            dallar.setdefault(i.dal, {}).setdefault(p, []).append(i.kod)
+    sonuc: dict[str, dict[str, list[str]]] = {}
+    for d, yollar in dallar.items():
+        sicak = {p: k for p, k in yollar.items() if len(k) >= max(2, esik)}
+        if sicak:
+            sonuc[d] = sicak
+    return sonuc
+
+
+def toplama_onerisi(isler: list[Is], tavan: int, esik: int = TOPLAMA_ESIK) -> list[Toplama]:
+    """Her dalın sıcak dosyaları tek toplama işinde: dokunan işler o dosyaları bırakır (yalnız sıcak dosyası olan iş kendi
+    parça dosyasına düşer), dal sonuna toplama işi eklenir ve onlara bağımlı olur. Önce / sonra hızlanma bütün plan yeniden
+    simüle edilerek ölçülür; her dalın önerisi ötekilerden bağımsız ölçülür."""
+    once = simule(isler, tavan).hizlanma
+    oneriler: list[Toplama] = []
+    for d, sicak in sicak_dosyalar(isler, esik).items():
+        dokunan = list(dict.fromkeys(k for kodlar in sicak.values() for k in kodlar))
+        dokunan.sort(key=[i.kod for i in isler].index)
+        t = Toplama(d, list(sicak), dokunan, once, 0.0)
+        yeni: list[Is] = []
+        for i in isler:
+            dos = list(i.dosyalar)
+            if i.kod in dokunan:
+                dos = [p for p in dos if _norm(p) not in sicak] or [f"{i.kod}/parca"]
+            yeni.append(Is(i.kod, i.dal, i.agirlik, list(i.bagimli), dos))
+        son = max(n for n, i in enumerate(isler) if i.dal == d)
+        yeni.insert(son + 1, Is(t.kod, d, 1.0, list(dokunan), list(sicak)))
+        t.sonra = simule(yeni, tavan).hizlanma
+        oneriler.append(t)
+    return oneriler
 
 
 def efor_agirliklari(olaylar: list[dict[str, Any]]) -> dict[str, float]:
@@ -213,6 +298,14 @@ def harita_isleri(h: Harita, agirlik: dict[str, float], ortak: list[str] | None 
     return sonuc
 
 
+def toplama_esigi(ayar: Ayar) -> int:
+    """`[paralel] toplama_esik` (varsayılan 3); 0 ya da 1 öneriyi kapatır."""
+    try:
+        return int(ayar.ham.get("paralel", {}).get("toplama_esik", TOPLAMA_ESIK))
+    except (TypeError, ValueError, AttributeError):
+        return TOPLAMA_ESIK
+
+
 def hesapla(ayar: Ayar, h: Harita, tavan: int | None = None) -> Sonuc:
     from . import olay, yuva
 
@@ -221,7 +314,8 @@ def hesapla(ayar: Ayar, h: Harita, tavan: int | None = None) -> Sonuc:
     else:
         neden = "elle"
     agirlik = efor_agirliklari(olay.oku(ayar.durum_dizini))
-    return simule(harita_isleri(h, agirlik, sahiplik.ortak_dosyalar(ayar)), tavan, neden)
+    isler = harita_isleri(h, agirlik, sahiplik.ortak_dosyalar(ayar))
+    return simule(isler, tavan, neden, toplama_esigi(ayar))
 
 
 def metin(s: Sonuc) -> str:
@@ -232,4 +326,6 @@ def metin(s: Sonuc) -> str:
         f"darboğaz: {s.darbogaz}",
         "dal başına ajan: " + (", ".join(f"{d} {n}" for d, n in sorted(s.dal_ajan.items())) or "yok"),
     ]
+    for t in s.toplama:
+        satir += t.satirlar()
     return "\n".join(satir)

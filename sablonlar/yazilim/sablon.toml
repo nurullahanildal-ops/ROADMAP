@@ -323,10 +323,12 @@ kurulum_global = "npx skills add https://github.com/cloudflare/security-audit-sk
 # uyarlandı; kod kopyalanmadı. Projenin .yolharitasi.toml `[[faktor]]` / `faktor_bolum` anahtarları bunların yerine geçer.
 # Onaylı planın dolu bölümleri dal maddelerine `kaynak::` olur; `Açık sorular` bağlanmaz (cevapsız soru karar değildir).
 
+# mimari `sade` plan iskeletine yazılır (MOT-BAS-112b): çok maddenin dokunacağı dosya (komut kaydı, liste, indeks) `Yapı`
+# bölümünde kayıt / parça dosyası kalıbıyla çözülür; şerit simülasyonu (`serit.toplama_onerisi`) dal sonuna toplama önerir.
 [[faktor]]
 kod = "mimari"
 baslik = "Mimari planı"
-sade = "Katmanlar, modüller, veri akışı ve sınırlar."
+sade = "Katmanlar, modüller, veri akışı ve sınırlar. Yapı: çok işin dokunacağı dosya (komut kaydı, liste, indeks) için kayıt / parça dosyası kalıbı; her iş kendi parçasını yazar, kayıt dal sonundaki tek toplama maddesinde."
 
 [[faktor]]
 kod = "teknoloji"
