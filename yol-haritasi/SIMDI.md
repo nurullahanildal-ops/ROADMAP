@@ -1,15 +1,15 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %95 (651 / 683 yaprak) · güncellendi 2026-12-02T21:39:00+03:00
+yol-haritasi · %95 (652 / 683 yaprak) · güncellendi 2026-12-02T22:08:47+03:00
 
-▶ **[[Başlangıç hattı 14 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-113a|MOT-BAS-113a]]** Plan isabeti: planda yazılan dosyalar ile gerçek commit dosyaları kıyası, düşükse ders · sırada
-  Motor › Başlangıç hattı (14. parça) › 113 › 113a
+▶ **[[Başlangıç hattı 14 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-111b|MOT-BAS-111b]]** Komut: kuru dalgaya plan kipi, dal ya da fikir için simülasyon · sırada
+  Motor › Başlangıç hattı (14. parça) › 111 › 111b
 
 ## Sırada
 
-1. [[Başlangıç hattı 14 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-113a|MOT-BAS-113a]] Plan isabeti: planda yazılan dosyalar ile gerçek commit dosyaları kıyası, düşükse ders
-2. [[Başlangıç hattı 14 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-111b|MOT-BAS-111b]] Komut: kuru dalgaya plan kipi, dal ya da fikir için simülasyon
+1. [[Başlangıç hattı 14 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-111b|MOT-BAS-111b]] Komut: kuru dalgaya plan kipi, dal ya da fikir için simülasyon
+2. [[Başlangıç hattı 14 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-113b|MOT-BAS-113b]] Belge: tasarım belgesinde maddeler aşaması ve fikir taslağı biçimi, fikir ve hat başvuru notları
 3. [[Başlangıç hattı 11 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-75b|MOT-BAS-75b]] Tur sonu tek açık uçlu soru ve ölçülebilir kabul önerisi, test
 4. [[Başlangıç hattı 15 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-117|MOT-BAS-117]] Şerit simülasyonu için yh komutu (cli bağlantısı)
 5. [[Beyin ve devir 2 — Sorgulama beyni, devir kartı ve dosya yeri düzeni#^mot-bey-9a|MOT-BEY-9a]] Sıkıştırmadan sonraki ilk açılışta kurtarma olayı, test
@@ -19,4 +19,4 @@ yol-haritasi · %95 (651 / 683 yaprak) · güncellendi 2026-12-02T21:39:00+03:00
 9. [[Plan yürütücü 14 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-81|MOT-KOS-81]] Paralel koşuda iş kapanışı arada kayboluyor (sahte işçiyle 5-6 iş, 2-3 yuva)
 10. [[Plan yürütücü 14 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-82|MOT-KOS-82]] Kilit bırakılırken Windows yarışı: bekleyen okuyucu açıkken unlink PermissionError
 
-Biten / iptal yaprak: 658
+Biten / iptal yaprak: 659

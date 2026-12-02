@@ -284,7 +284,11 @@ def olc_metni(r: dict[str, Any]) -> str:
 def calistir(ayar: Ayar, uygula_: bool, olc_: bool) -> str:
     h = Harita.yukle(ayar)
     if olc_:
-        return olc_metni(olc(ayar, h))
+        r = plan_isabeti(ayar, h)
+        metin = olc_metni(olc(ayar, h)) + "\n" + isabet_metni(r)
+        if uygula_ and (ad := isabet_dersi(ayar, r)):
+            metin += f"\nders yazıldı: {ad}"
+        return metin
     s = uret(ayar, h)
     from .dosya_ajan import ajan_tahmini  # MOT-KOS-76b: ucuz ajanın yanıtı sezgiyi ezer, yeniden üretimde kaybolmaz
 
@@ -306,3 +310,88 @@ def calistir(ayar: Ayar, uygula_: bool, olc_: bool) -> str:
     else:
         satirlar.append(f"yazılmadı: --uygula ile _durum/{CIKTI}")
     return "\n".join(satirlar)
+
+
+ISABET_ESIK = 0.5  # MOT-BAS-113a: plan kapsaması bunun altındaysa "düşük"
+ISABET_EN_AZ = 5  # bu kadar ölçülebilir madde yoksa ders önerilmez (gürültü)
+ISABET_DERS = "Plan dosya listesi gerçek commit dosyalarını tutmuyor"
+
+
+def _plan_kumesi(m: Madde) -> set[str]:
+    return {y for y in _kesin(m) if _yol_uygun(y) and not y.startswith("tests/")}
+
+
+def plan_isabeti(ayar: Ayar, h: Harita) -> dict[str, Any]:
+    """Plan isabeti (MOT-BAS-113a, F-0054): biten maddelerde `dosyalar::` (plan) ile gerçek commit dosyaları kıyası.
+
+    `tests/` iki yanda da sayılmaz. kapsama = gerçek dosyaların planda yazılı oranı; isabet = plandaki dosyaların gerçekten
+    dokunulan oranı. Kapsaması `ISABET_ESIK` altındaki maddeler `dusuk`; medyan eşik altındaysa `ders_gerekli`."""
+    g = gecmis_oku(ayar)
+    satir: list[dict[str, Any]] = []
+    for m in h.maddeler.values():
+        k = m.kod.upper()
+        if m.kutu not in BITMIS or not m.yaprak:
+            continue
+        plan = _plan_kumesi(m)
+        gercek = {y for y in g.dosyalar.get(k, set()) if not y.startswith("tests/")}
+        if not plan or not gercek:
+            continue
+        ortak = plan & gercek
+        satir.append(
+            {
+                "kod": k,
+                "kapsama": round(len(ortak) / len(gercek), 2),
+                "isabet": round(len(ortak) / len(plan), 2),
+                "eksik": sorted(gercek - plan),
+                "fazla": sorted(plan - gercek),
+            }
+        )
+    satir.sort(key=lambda s: s["kod"])
+    kap = [s["kapsama"] for s in satir]
+    isa = [s["isabet"] for s in satir]
+    dusuk = [s for s in satir if s["kapsama"] < ISABET_ESIK]
+    medyan = round(statistics.median(kap), 2) if kap else 0.0
+    return {
+        "madde": len(satir),
+        "kapsama_medyan": medyan,
+        "isabet_medyan": round(statistics.median(isa), 2) if isa else 0.0,
+        "dusuk": dusuk,
+        "ders_gerekli": len(satir) >= ISABET_EN_AZ and medyan < ISABET_ESIK,
+        "maddeler": satir,
+    }
+
+
+def isabet_metni(r: dict[str, Any]) -> str:
+    if not r["madde"]:
+        return "plan isabeti: dosya listesi yazılı ve commit'i bilinen biten madde yok"
+    st = [
+        f"plan isabeti — {r['madde']} biten madde: kapsama medyan {r['kapsama_medyan']}, "
+        f"isabet medyan {r['isabet_medyan']}; düşük (<{ISABET_ESIK}) {len(r['dusuk'])}"
+    ]
+    for s in r["dusuk"][:5]:
+        eksik = ", ".join(s["eksik"][:3]) + (" …" if len(s["eksik"]) > 3 else "")
+        st.append(f"- {s['kod']}: kapsama {s['kapsama']}, planda yok: {eksik}")
+    if r["ders_gerekli"]:
+        st.append("plan isabeti düşük: ders önerilir (--olc --uygula yazar)")
+    return "\n".join(st)
+
+
+def isabet_dersi(ayar: Ayar, r: dict[str, Any]) -> str | None:
+    """İsabet düşükse projenin hafızasına ders yazar; zaten varsa ya da gerekmiyorsa None (üstüne yazılmaz)."""
+    if not r["ders_gerekli"]:
+        return None
+    from .bilgi import ders_yaz
+
+    ornek = ", ".join(f"{s['kod']} ({s['kapsama']})" for s in r["dusuk"][:3])
+    try:
+        yol = ders_yaz(
+            ayar,
+            ISABET_DERS,
+            belirti=f"Plan isabeti kapsama medyanı {r['kapsama_medyan']} ({r['madde']} madde); örnek: {ornek}",
+            sebep="Madde yazılırken dosya listesi tahmin edildi; ortak modüller (cli, test yardımcısı) atlandı.",
+            cozum="Komut ekleniyorsa cli.py'yi ve ortak yardımcıları da listeye yaz; `yh dosyalar --olc` ile izle.",
+            yakala="`yh dosyalar --olc` çıktısındaki plan isabeti satırı; kapsama medyanı eşik altı.",
+        )
+    except YhHata:
+        return None
+    return yol.name

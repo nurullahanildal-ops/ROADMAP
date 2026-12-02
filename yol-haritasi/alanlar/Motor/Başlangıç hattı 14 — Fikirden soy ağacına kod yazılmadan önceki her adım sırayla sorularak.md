@@ -69,12 +69,13 @@ efor: opus-high
 - [ ] **113** Ölçüm ve belge [id:: mot-bas-113] ^mot-bas-113
   - kaynak:: [[F-0054 Plan anında çakışmasız bölme ve dal başına ajan sayısı]]
   - efor:: sonnet-low
-  - [ ] **113a** Plan isabeti: planda yazılan dosyalar ile gerçek commit dosyaları kıyası, düşükse ders [id:: mot-bas-113a] ^mot-bas-113a
+  - [x] **113a** Plan isabeti: planda yazılan dosyalar ile gerçek commit dosyaları kıyası, düşükse ders [id:: mot-bas-113a] ^mot-bas-113a
     - kaynak:: [[F-0054 Plan anında çakışmasız bölme ve dal başına ajan sayısı]]
     - sade:: Planda yazılan dosyaların gerçekte ne kadar tuttuğu ölçülür.
     - efor:: sonnet-medium
     - oncelik:: P3
     - dosyalar:: motor/yolharitasi/dosya_tahmin.py
+    - kanit:: test 5/5 (test_plan_isabeti_113a) + test_dosya_tahmin_68a 11/11; tam takım 2143/2144, tek hata test_haritaveri_ayrinti zamanlama (2.4s>2.0s, yük altında; tek başına 3/3 OK, dosya_tahmin'e bağlı değil); ruff, mypy temiz; ölçüm — gerçek depoda plan isabeti 81 madde, kapsama medyan 1.0, düşük 7; dosya: motor/yolharitasi/dosya_tahmin.py
   - [ ] **113b** Belge: tasarım belgesinde maddeler aşaması ve fikir taslağı biçimi, fikir ve hat başvuru notları [id:: mot-bas-113b] [dependsOn:: mot-bas-112a, mot-bas-112b, mot-bas-113a] ^mot-bas-113b
     - kaynak:: [[F-0054 Plan anında çakışmasız bölme ve dal başına ajan sayısı]]
     - sade:: Çakışmasız planlamanın nasıl çalıştığı belgelere yazılır.
