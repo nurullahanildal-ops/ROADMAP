@@ -23,6 +23,10 @@
  "MOT-BAS-89": [
   "tests/test_kaynak_kontrol_karakteri_89.py"
  ],
+ "MOT-BAS-90": [
+  "motor/yolharitasi/gorsel_kontrol.py",
+  "tests/test_gorsel_kontrol_90.py"
+ ],
  "MOT-KOS-70A": [
   ".gitignore",
   "motor/yolharitasi/is_agaci.py",

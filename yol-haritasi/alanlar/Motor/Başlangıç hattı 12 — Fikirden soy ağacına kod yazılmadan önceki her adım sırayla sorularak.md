@@ -83,12 +83,13 @@ efor: opus-high
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
   - kanit:: test 3/3 tests/test_gorsel_kontrol_90.py; dosya: motor/yolharitasi/gorsel_kontrol.py; dosya: tests/test_gorsel_kontrol_90.py
-- [ ] **91** Önlem: Kos bağlam eşiği tek turda hiç görülmüyordu [id:: mot-bas-91] ^mot-bas-91
+- [x] **91** Önlem: Kos bağlam eşiği tek turda hiç görülmüyordu [id:: mot-bas-91] ^mot-bas-91
   - oncelik:: P1
   - ders:: Kos bağlam eşiği tek turda hiç görülmüyordu
   - kaynak:: ders Kos bağlam eşiği tek turda hiç görülmüyordu
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
+  - kanit:: test 202/202 (test_kos + test_baglam_pencere); dosya: tests/test_kos.py
 - [ ] **92** Önlem: Koşu commit'i yeni dosyayı atlayabiliyor; temiz klonda motor kırık kalır [id:: mot-bas-92] ^mot-bas-92
   - oncelik:: P1
   - ders:: Koşu commit'i yeni dosyayı atlayabiliyor; temiz klonda motor
