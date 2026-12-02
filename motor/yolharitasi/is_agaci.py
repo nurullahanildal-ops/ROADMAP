@@ -104,7 +104,7 @@ def _dal_sil(kok: Path, kod: str, taban: str) -> str:
     return "dal silindi"
 
 
-def _kaldir(kok: Path, kod: str, taban: str) -> dict[str, str]:
+def _kaldir(kok: Path, kod: str, taban: str, dal_koru: bool = False) -> dict[str, str]:
     wt = yol(kok, kod)
     kirli = _kirli(wt) if wt.exists() else []
     if kirli:
@@ -114,17 +114,17 @@ def _kaldir(kok: Path, kod: str, taban: str) -> dict[str, str]:
     if rc != 0:
         return {"kod": kod.upper(), "durum": "kaldi", "neden": f"kaldırılamadı: {cikti[:120]}"}
     _g(kok, "worktree", "prune")
-    return {"kod": kod.upper(), "durum": "kapandi", "neden": _dal_sil(kok, kod, taban)}
+    return {"kod": kod.upper(), "durum": "kapandi", "neden": "dal korundu" if dal_koru else _dal_sil(kok, kod, taban)}
 
 
 def _taban(kok: Path) -> str:
     return "HEAD"
 
 
-def kapat(kok: Path, kod: str) -> dict[str, str]:
+def kapat(kok: Path, kod: str, dal_koru: bool = False) -> dict[str, str]:
     if not yol(kok, kod).exists():
         return {"kod": kod.upper(), "durum": "yok", "neden": "iş ağacı yok"}
-    return _kaldir(kok, kod, _taban(kok))
+    return _kaldir(kok, kod, _taban(kok), dal_koru)
 
 
 def listele(kok: Path) -> list[Path]:
