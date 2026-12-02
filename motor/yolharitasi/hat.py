@@ -387,14 +387,17 @@ def skill_tara(ayar: Ayar, sorgu: str = "", koklar: list[Path] | None = None, si
         + (f" --dugum {dugum}" if dugum else "")
         + " --secenek kur --secenek kurma --oneri kur"
     )
-    # EKL-KUR-6e: skill aşaması araç aşamasına genişler (kanca / MCP / eklenti); kapatma önerisi kişi onayına gider
+    # EKL-KUR-6e / MOT-BAS-71e: skill aşaması araç aşamasına genişler; yarım zincirle aynı yol (arac.tara: profil +
+    # envanter + kullanım + karar), kapatma önerisi kişi onayına gider
     from . import arac
 
     r = arac.tara(ayar)
     satirlar.append(
         f"araç aşaması: {len(r['kapat'])} kapat, {len(r['koru'])} koru, {len(r['ekle'])} ekle önerisi"
-        " (kanca / MCP / eklenti; yh arac denetle, kapatma kişi onayında)"
+        " (kanca / MCP / LSP / skill / ajan; yh arac denetle, kapatma kişi onayında)"
     )
+    satirlar.append(arac.profil_metni(r["profil"]))
+    satirlar += [f"  {t} {a}: {n} → {arac.EKLE_YER[t]}" for t, a, n in r["ekle"]]
     # MOT-BAS-19: eksik aday yoksa kapanış ölçüm kanıtıyla (kişi beyanı uydurulmaz); kanit.denetle bunu tanır
     kullan = ", ".join(s.ad for s in adaylar[:5]) or "yok"
     satirlar.append(
@@ -981,6 +984,22 @@ def brandkit_bul(ayar: Ayar, derinlik: int = 3) -> list[Path]:
 
 YON_SAYISI = 3
 YON_SORUSU = "Tasarım dili hangi yönde olsun?"
+# MOT-BAS-72d (F-0039): her ürüne uyan boş tarif sözcükleri yön adında / ruhunda yasak; ad değiştir testi istemde
+YASAK_TARIF = ("temiz", "modern", "şık", "minimal")
+_YASAK_RE = re.compile(r"(?<!\w)(?:" + "|".join(YASAK_TARIF) + r")\w*", re.IGNORECASE)
+AD_TESTI = (
+    "Ad değiştir testi: ürünün adını başka bir ürünün adıyla değiştir; ekran ve yön yine uyuyorsa yön bu ürüne özgü"
+    " değil, yeniden kur."
+)
+
+
+def yasak_tarif(metin: str) -> list[str]:
+    """Metindeki yasak tarif sözcükleri (ekli biçimler dahil: "minimalist", "şıklık"), sırayla, tekrarsız."""
+    bulunan: list[str] = []
+    for m in _YASAK_RE.finditer(metin):
+        if (k := m.group(0).casefold()) not in bulunan:
+            bulunan.append(k)
+    return bulunan
 
 
 def tasarim_istemi(ayar: Ayar) -> str:
@@ -999,12 +1018,17 @@ def tasarim_istemi(ayar: Ayar) -> str:
             "- köşe yarıçapı, boşluk ölçeği, gölge; ikon tarzı;",
             "- ana ekranın kısa tarifi ve bir örnek görsel.",
             "Metin / arka plan karşıtlığı en az 4.5:1. Var olan bir markayı taklit etme.",
+            AD_TESTI,
+            f"Yasak tarif sözcükleri (her ürüne uyar, bir şey söylemez): {', '.join(YASAK_TARIF)}. Yerine somut özellik yaz"
+            " (ör. yoğun tablo, tek renk vurgu, el yazısı başlık).",
             "Sonda her yönü tek satırda özetle, en uygun olan önde:",
             *(f"YÖN {n}: <ad> — <ruh, en çok 8 sözcük>" for n in range(1, YON_SAYISI + 1)),
             "Bu satırlar kişiye tek soruda sorulur: "
             + "yh hat kararlar yon "
             + " ".join(f'--secenek "<YÖN {n}>"' for n in range(1, YON_SAYISI + 1))
             + ' --gerekce "<öndekinin neden uyduğu>"',
+            # MOT-BAS-72d: yeni hatta arayüz yazıldıkça aynı denetim (yarım hatta yapı adımı özetler)
+            "Arayüz dosyası yazıldıkça: yh hat kararlar iz (yapay görünüm izleri; düzeltme kişi onayıyla tasarım skill'inde).",
         ]
     )
 
@@ -1016,6 +1040,8 @@ def yon_sec(ayar: Ayar, yonler: list[str], oneri: str = "", gerekce: str = "") -
     temiz = [y for y in temiz if y]
     if len(temiz) != YON_SAYISI or len({y.casefold() for y in temiz}) != YON_SAYISI:
         raise YhHata(f"yön seçimi: tam {YON_SAYISI} ayrı --secenek gerekli (yh hat kararlar istem çıktısındaki YÖN satırları)")
+    if yasak := [f"{y} ({', '.join(k)})" for y in temiz if (k := yasak_tarif(y))]:
+        raise YhHata(f"yön boş tarif sözcüğü taşıyor: {'; '.join(yasak)}; somut özellik yaz ({AD_TESTI})")
     iz = brandkit_bul(ayar)
     if iz:
         yollar = ", ".join(str(p.relative_to(ayar.kok)) if p.is_relative_to(ayar.kok) else str(p) for p in iz)
