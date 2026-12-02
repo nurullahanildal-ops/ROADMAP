@@ -57,10 +57,11 @@ efor: opus-high
     - efor:: sonnet-medium
     - oncelik:: P3
     - kanit:: test 9/9 (test_arayuz_tara_72b) + 11/11 (test_arayuz_iz_72a); tam takım 2018 testte tek hata test_gizlilik önceden var (başka oturumun tests/test_heredoc_ters_bolu_85.py); ruff, mypy temiz; dosya: motor/yolharitasi/arayuz_iz.py
-  - [ ] **72c** Türkçe metin izleri sözlüğü, İngilizce ayrı, test [id:: mot-bas-72c] ^mot-bas-72c
+  - [x] **72c** Türkçe metin izleri sözlüğü, İngilizce ayrı, test [id:: mot-bas-72c] ^mot-bas-72c
     - kaynak:: [[F-0039 Yapay görünümlü arayüz denetimi]]
     - efor:: sonnet-medium
     - oncelik:: P3
+    - kanit:: test 30/30 (test_arayuz_sozluk_72c 10 + test_arayuz_iz_72a + test_arayuz_tara_72b); tam takım 2028 testte tek hata test_gizlilik önceden var (başka oturumun tests/test_heredoc_ters_bolu_85.py); ruff, mypy temiz; dosya: motor/yolharitasi/arayuz_iz_en.py
   - [ ] **72d** Yön istemine ad değiştir testi ve yasak sözcükler; düzeltmenin tasarım skill'ine devri, yeni ve yarım hatta bağlama [id:: mot-bas-72d] ^mot-bas-72d
     - kaynak:: [[F-0039 Yapay görünümlü arayüz denetimi]]
     - efor:: sonnet-medium
