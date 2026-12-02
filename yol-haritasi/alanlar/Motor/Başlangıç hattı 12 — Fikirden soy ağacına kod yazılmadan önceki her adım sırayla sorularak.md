@@ -118,9 +118,10 @@ efor: opus-high
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
   - kanit:: test 14/14 tests/test_harita_cevap_akisi.py tests/test_soru_secenek.py; dosya: motor/yolharitasi/suzgec.py; commit 44d959f
-- [ ] **96** Önlem: Paylaşılan çalışma ağacında git stash ile önceki hâle bakmak başka işi siler [id:: mot-bas-96] ^mot-bas-96
+- [x] **96** Önlem: Paylaşılan çalışma ağacında git stash ile önceki hâle bakmak başka işi siler [id:: mot-bas-96] ^mot-bas-96
   - oncelik:: P1
   - ders:: Paylaşılan çalışma ağacında git stash ile önceki hâle bakmak
   - kaynak:: ders Paylaşılan çalışma ağacında git stash ile önceki hâle bakmak
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
+  - kanit:: test 19/19 tests.test_koruma; ruff temiz; dosya: motor/yolharitasi/koruma.py, tests/test_koruma.py

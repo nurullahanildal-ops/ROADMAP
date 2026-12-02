@@ -43,6 +43,11 @@ class YikiciGitTesti(unittest.TestCase):
             "git -C /c/Projeler/x stash",
             "cd /c/x; git stash; py -3 a.py",
             "git switch --discard-changes main",
+            "git rebase --autostash main",
+            "git pull --autostash",
+            "git -c rebase.autoStash=true rebase main",
+            "git checkout-index -f -a",
+            "git read-tree --reset -u HEAD",
         ):
             self.assertIsNotNone(koruma.yikici_git(k), k)
 
@@ -60,6 +65,8 @@ class YikiciGitTesti(unittest.TestCase):
             'grep -n "git stash" motor/kos.py',
             "echo 'git reset --hard'",
             "git clean -n",
+            "git rebase main",
+            "git pull --ff-only",
         ):
             self.assertIsNone(koruma.yikici_git(k), k)
 

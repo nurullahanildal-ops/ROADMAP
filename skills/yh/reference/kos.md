@@ -86,7 +86,7 @@ kalmaz (her oturum taze). `TEKRAR`da model / efor `kaydet` çıktısındaki değ
   penceresiyle kişinin işidir; düğme kişinin onayı sayılır. Sürücü canlıyken düğmeler ret.
 - Koruma (MOT-KOS-50b, K-0141): `git` kancası (PreToolUse Bash / PowerShell) yh projesinde `git stash` (list / show / create
   dışında), dosyalı `checkout`, `restore` (yalnız `--staged` serbest), `reset --hard`, `clean -f`, `switch --discard-changes`
-  komutlarını reddeder. Önceden var olan test hatası için `yh kos onceki-test` (HEAD geçici worktree'de). Sürücü her işçiden
+  komutlarını, gizli stash yapan `--autostash`ı, `checkout-index -f` ve `read-tree --reset`i reddeder. Önceden var olan test hatası için `yh kos onceki-test` (HEAD geçici worktree'de). Sürücü her işçiden
   önce `git stash create` ile ağaca dokunmadan koruma noktası alır (`refs/yh-koruma/<zaman>`, son 20); işçi sırasında stash
   sayısı değişir ya da HEAD oynarsa `DUR git ihlali` der, madde `[/]` kalır, nokta adı söylenir.
 - Duraklat kancası (MOT-HRT-37b, F-0035): `duraklat` (PreToolUse, tüm araçlar, alt ajan dahil) duraklatılmış madde varken

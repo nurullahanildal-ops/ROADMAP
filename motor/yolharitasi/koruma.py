@@ -79,6 +79,12 @@ def yikici_git(komut: str) -> str | None:
             alt, arg = _ad(k[j]), [_ad(x).strip("\"'") for x in k[j + 1 :]]
             if alt == "stash" and (not arg or arg[0] not in ("list", "show", "create")):
                 return "git stash" + (f" {arg[0]}" if arg else "")
+            if "--autostash" in arg or any(_ad(x).lower().startswith(("rebase.autostash", "merge.autostash")) for x in k[:j]):
+                return f"git {alt} --autostash (gizli stash)"
+            if alt == "checkout-index" and {"-f", "--force"} & set(arg):
+                return "git checkout-index -f"
+            if alt == "read-tree" and "--reset" in arg:
+                return "git read-tree --reset"
             if alt == "checkout":
                 yolsuz = [x for x in arg if not x.startswith("-")]
                 if {"-b", "-B", "--orphan"} & set(arg):
