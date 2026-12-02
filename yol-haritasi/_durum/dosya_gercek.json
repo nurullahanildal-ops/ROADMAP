@@ -44,6 +44,10 @@
   "sablonlar/yazilim/sablon.toml",
   "tests/test_toplama_112b.py"
  ],
+ "MOT-BAS-113A": [
+  "motor/yolharitasi/dosya_tahmin.py",
+  "tests/test_plan_isabeti_113a.py"
+ ],
  "MOT-BAS-115": [
   "tests/test_tarayici_korumasi_115.py"
  ],

@@ -31,7 +31,7 @@ efor: opus-high
     - kaynak:: [[F-0054 Plan anında çakışmasız bölme ve dal başına ajan sayısı]]
     - sade:: Fikirden açılan işler sırası gereken yerde birbirini bekler, aynı anda başlamaz.
     - kanit:: test 2070/2070 (tam takım); ruff temiz; mypy temiz; kod commit 0013e6c; tests.test_fikir_taslak_110: kardeş sırası, paralel, açık sonra (ileri başvuru), olmayan / soy / döngü doğrulamada eksik; dosya: motor/yolharitasi/fikir.py, motor/yolharitasi/cli.py, skills/yh/reference/fikir.md
-- [ ] **111** Dal başına ajan sayısı [id:: mot-bas-111] ^mot-bas-111
+- [x] **111** Dal başına ajan sayısı [id:: mot-bas-111] ^mot-bas-111
   - kaynak:: [[F-0054 Plan anında çakışmasız bölme ve dal başına ajan sayısı]]
   - efor:: sonnet-medium
   - [x] **111a** Şerit simülasyonu: tavan, bağımlılık ve ortak dosya kısıtıyla zamanlama; dal başına ajan sayısı, hızlanma, darboğaz [id:: mot-bas-111a] [dependsOn:: mot-kos-75a] ^mot-bas-111a
@@ -43,12 +43,13 @@ efor: opus-high
     - kabul:: liste zamanlama bağımlılıkla; ağırlık olay günlüğündeki geçmiş süre (efor sınıfı medyanı), yoksa 1; sınaması geçmeyen projede tavan 1 gösterilir
     - kanit:: test 10/10 tests/test_serit.py; tam takım OK (unittest discover çıkış 0); ruff temiz; mypy temiz; dosya: motor/yolharitasi/serit.py
     - bulunan:: 0/1
-  - [ ] **111b** Komut: kuru dalgaya plan kipi, dal ya da fikir için simülasyon [id:: mot-bas-111b] [dependsOn:: mot-bas-111a] ^mot-bas-111b
+  - [x] **111b** Komut: kuru dalgaya plan kipi, dal ya da fikir için simülasyon [id:: mot-bas-111b] [dependsOn:: mot-bas-111a] ^mot-bas-111b
     - kaynak:: [[F-0054 Plan anında çakışmasız bölme ve dal başına ajan sayısı]]
     - sade:: Planın kaç ajanla yürüyebileceği tek komutla görülür.
     - efor:: sonnet-medium
     - oncelik:: P3
     - dosyalar:: motor/yolharitasi/cli.py, motor/yolharitasi/serit.py
+    - kanit:: test 17/17 (test_serit + test_haritaveri_ayrinti tek başına); tam takım 2148: tek kırmızı test_2000_madde süre 2.2s>2.0 yük altında, tek başına geçti; ruff + mypy temiz; dosya: motor/yolharitasi/serit.py, motor/yolharitasi/cli.py, tests/test_serit.py; ölçüm: kos plan --serit F-0054 --tavan 3 = 2 iş hızlanma 1.72
 - [x] **112** Onay ve ortak dosya [id:: mot-bas-112] ^mot-bas-112
   - kaynak:: [[F-0054 Plan anında çakışmasız bölme ve dal başına ajan sayısı]]
   - efor:: sonnet-medium

@@ -432,10 +432,10 @@ def _ayristirici() -> argparse.ArgumentParser:
         "eylem",
         choices=(
             "sonraki", "kaydet", "durum", "sur", "devret", "yurut", "limit", "dur", "bekci", "onceki-test", "olcum", "plan",
-            "sina",
+            "sina", "hiz",
         ),
         help="plan: kuru dalga ön izleme (--paralel N); olcum: kademe başına token özeti (MOT-VRM-2c); sina: iki iş"
-        " ağacında hazırlık + test aynı anda (MOT-KOS-78b)",
+        " ağacında hazırlık + test aynı anda (MOT-KOS-78b); hiz 1|2|3|oto: ajan sayısı, koşuda sonraki dolumda (MOT-KOS-75b)",
     )
     k.add_argument("id", nargs="?", default="")
     k.add_argument("--azami", type=int, default=100, help="sur: en çok kaç madde")
@@ -447,6 +447,12 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("--oturum", default="", help="sonraki / yurut: bu sohbetin modeli (opus | sonnet | haiku)")
     k.add_argument("--grupla", type=int, default=1, help="sonraki: eş maddeleri tek pakette topla (en çok N; 1 = tek)")
     k.add_argument("--paralel", type=int, default=3, help="plan: dalga genişliği N (varsayılan 3)")
+    k.add_argument(
+        "--serit",
+        action="store_true",
+        help="plan: şerit simülasyonu (MOT-BAS-111b); id boş = bütün harita, madde kodu = o dal, F-xxxx = o fikrin maddeleri",
+    )
+    k.add_argument("--tavan", type=int, default=0, help="plan --serit: ajan tavanı (0 = ayardan / sınamadan)")
     k.add_argument("--zorla", action="store_true", help="devret: önceki sürücü bitti kaydı olmasa da başlat")
     k = alt.add_parser("sorgula", help="yanlış kararı kod yazılmadan yakala (§27)")
     k.add_argument("eylem", choices=("tara", "yarim", "paket", "bulgu", "uygula", "durum"), nargs="?", default="durum")
@@ -876,12 +882,30 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
         if a.eylem == "olcum":
             print(kos.olcum_ozeti(ayar))
             return 0
+        if a.eylem == "hiz":  # MOT-KOS-75b: ajan sayısı; değer yoksa şu anki durumu yazar
+            from . import yuva
+
+            if not a.id:
+                n, neden = yuva.genislik_neden(ayar)
+                print(f"hız: {yuva.hiz_oku(ayar) or 'ayar dosyasından'} · şu an {n} ajan ({neden})")
+                return 0
+            try:
+                print(yuva.hiz_yaz(ayar, a.id))
+            except ValueError as e:
+                print(str(e))
+                return 2
+            return 0
         if a.eylem == "sina":  # MOT-KOS-78b: bu projede ajanlar aynı anda test çalıştırabiliyor mu
             from . import paralel_sinama
 
             v = paralel_sinama.sina(ayar)
             print(paralel_sinama.metin(v))
             return 0 if v["gecti"] else 1
+        if a.eylem == "plan" and a.serit:  # MOT-BAS-111b: kuru dalganın simülasyon kipi; hiçbir şey başlatmaz
+            from . import serit
+
+            print(serit.calistir(ayar, a.id, a.tavan or None))
+            return 0
         if a.eylem == "plan":
             from . import paralel_plan
 
@@ -1239,6 +1263,8 @@ def _fikir(a: argparse.Namespace, ayar: Ayar, fikir: Any) -> int:
                 )
             for kod, ip in r.get("dosya_ipucu", {}).items():
                 print(f"  {kod}: {ip}")
+            for g in r.get("genislik", []):  # MOT-BAS-112a
+                print(f"  {g}")
     elif e == "reddet":
         print(f"reddedildi · karar {fikir.reddet(ayar, a.hedef, a.neden)}")
     elif e == "havuz":

@@ -2,12 +2,16 @@
 
 from __future__ import annotations
 
+import contextlib
+import io
 import unittest
 from unittest import mock
 
 from tests.ornek import KasaTesti
 from yolharitasi import olay, serit
+from yolharitasi.cli import calistir
 from yolharitasi.harita import Harita
+from yolharitasi.hata import YhHata
 from yolharitasi.serit import Is
 
 
@@ -87,6 +91,43 @@ class HaritaTesti(KasaTesti):
         self.assertIn("tavan 1", serit.metin(s))
         with mock.patch("yolharitasi.paralel_sinama.gecti", return_value=(True, "ok")):
             self.assertGreater(serit.hesapla(self.ayar, h).tavan, 1)
+
+
+class KapsamTesti(KasaTesti):
+    """MOT-BAS-111b: kuru dalganın simülasyon kipi; dal ya da fikir kapsamı."""
+
+    def test_dal_kapsami(self) -> None:
+        h = Harita.yukle(self.ayar)
+        s, ad = serit.hesapla_kapsam(self.ayar, h, "UI-AJN-2", tavan=2)
+        self.assertEqual(ad, "dal UI-AJN-2")
+        kodlar = {y.kod for y in s.yerlesim}
+        self.assertTrue(kodlar and all(k.startswith("UI-AJN-2") for k in kodlar), kodlar)
+        self.assertTrue(set(s.dal_ajan) <= {"UI-AJN-2a", "UI-AJN-2b"})
+
+    def test_kapsam_disi_bagimlilik_beklenmez(self) -> None:
+        h = Harita.yukle(self.ayar)
+        s, _ = serit.hesapla_kapsam(self.ayar, h, "UI-AJN-1", tavan=2)
+        self.assertEqual([y.kod for y in s.yerlesim], ["UI-AJN-1b"])
+        self.assertEqual(s.cozulmeyen, [])  # BE-SES-2 kapsam dışı: düşer
+
+    def test_fikir_kapsami(self) -> None:
+        h = Harita.yukle(self.ayar)
+        h.madde("BE-SES-3").alanlar["kaynak"] = ["[[F-0099 Deneme fikri]]"]
+        with mock.patch.object(Harita, "yukle", return_value=h):
+            t = serit.calistir(self.ayar, "f-0099", tavan=3)
+        self.assertIn("fikir F-0099", t)
+        self.assertIn("1 iş", t)
+        self.assertIn("tavan 3 (elle)", t)
+        with self.assertRaises(YhHata):
+            serit.kapsam(h, "F-0100")
+
+    def test_komut(self) -> None:
+        cikti = io.StringIO()
+        with contextlib.redirect_stdout(cikti):
+            self.assertEqual(calistir(["--kok", str(self.kok), "kos", "plan", "--serit", "UI-AJN-1", "--tavan", "2"]), 0)
+        t = cikti.getvalue()
+        self.assertIn("şerit simülasyonu · dal UI-AJN-1", t)
+        self.assertIn("dal başına ajan: UI-AJN-1b 1", t)
 
 
 if __name__ == "__main__":

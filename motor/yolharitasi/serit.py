@@ -18,6 +18,7 @@ olarak yazılır (şablon `[[faktor]] mimari`)."""
 
 from __future__ import annotations
 
+import re
 import statistics
 from collections import Counter
 from dataclasses import dataclass, field
@@ -27,6 +28,7 @@ from . import sahiplik
 from .ayar import Ayar
 from .bicim import Madde
 from .harita import Harita
+from .hata import YhHata
 from .sira import dosyalar
 
 HEPSI = "*"  # dosya bilgisi yok / paralel:: hayir: herkesle çakışır
@@ -329,3 +331,62 @@ def metin(s: Sonuc) -> str:
     for t in s.toplama:
         satir += t.satirlar()
     return "\n".join(satir)
+
+
+def _fikir_mi(hedef: str) -> bool:
+    return bool(re.fullmatch(r"F-\d+", hedef.strip(), re.IGNORECASE))
+
+
+def kapsam(h: Harita, hedef: str) -> tuple[dict[str, str], str]:
+    """MOT-BAS-111b: kapsamdaki madde kodu -> dal. Boş hedef: bütün harita (dal = kök madde). Madde kodu: altındaki
+    maddeler, dal = hedefin doğrudan çocuğu (yaprak hedefte kendisi). Fikir kodu (F-xxxx): kendisinde ya da atasında
+    `kaynak::` o fikri gösteren maddeler, dal = fikre bağlanan en üst madde."""
+    if not hedef.strip():
+        return {}, "bütün harita"
+    if _fikir_mi(hedef):
+        fid = hedef.strip().upper()
+        desen = re.compile(rf"\b{re.escape(fid)}\b", re.IGNORECASE)
+        kume: dict[str, str] = {}
+        for m in h.maddeler.values():
+            bagli = [x for x in [m, *h.atalar(m)] if desen.search(" ".join(x.alanlar.get("kaynak", [])))]
+            if bagli:
+                kume[m.kod] = bagli[-1].kod
+        if not kume:
+            raise YhHata(f"{fid}: bu fikre bağlı madde yok (kaynak:: ile)")
+        return kume, f"fikir {fid}"
+    k = h.madde(hedef)
+    kume = {k.kod: k.kod}
+
+    def soy(m: Madde, dal: str) -> None:
+        for c in m.cocuklar:
+            kume[c.kod] = dal
+            soy(c, dal)
+
+    for c in k.cocuklar:
+        kume[c.kod] = c.kod
+        soy(c, c.kod)
+    return kume, f"dal {k.kod}"
+
+
+def hesapla_kapsam(ayar: Ayar, h: Harita, hedef: str = "", tavan: int | None = None) -> tuple[Sonuc, str]:
+    """Kuru dalganın simülasyon kipi (MOT-BAS-111b): bütün harita, bir dal ya da bir fikrin maddeleri."""
+    if not hedef.strip():
+        return hesapla(ayar, h, tavan), "bütün harita"
+    from . import olay, yuva
+
+    kume, ad = kapsam(h, hedef)
+    if tavan is None:
+        tavan, neden = yuva.genislik_neden(ayar)
+    else:
+        neden = "elle"
+    agirlik = efor_agirliklari(olay.oku(ayar.durum_dizini))
+    isler = [i for i in harita_isleri(h, agirlik, sahiplik.ortak_dosyalar(ayar)) if i.kod in kume]
+    for i in isler:
+        i.dal = kume[i.kod]
+        i.bagimli = [b for b in i.bagimli if b in kume]  # kapsam dışı bağımlılık simülasyonda beklenmez
+    return simule(isler, tavan, neden, toplama_esigi(ayar)), ad
+
+
+def calistir(ayar: Ayar, hedef: str = "", tavan: int | None = None) -> str:
+    s, ad = hesapla_kapsam(ayar, Harita.yukle(ayar), hedef, tavan)
+    return f"şerit simülasyonu · {ad} · hiçbir şey başlatılmadı\n" + metin(s)

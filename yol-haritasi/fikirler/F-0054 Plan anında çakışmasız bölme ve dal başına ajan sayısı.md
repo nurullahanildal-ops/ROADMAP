@@ -8,7 +8,7 @@ boyut: L
 merdiven: 3
 dogrulandi: evet
 maddeler: mot-bas-110, mot-bas-110a, mot-bas-110b, mot-bas-111, mot-bas-111a, mot-bas-111b, mot-bas-112, mot-bas-112a, mot-bas-112b, mot-bas-113, mot-bas-113a, mot-bas-113b, mot-bas-110c
-ilerleme: 9/13
+ilerleme: 11/13
 ---
 # F-0054 Plan anında çakışmasız bölme ve dal başına ajan sayısı
 
