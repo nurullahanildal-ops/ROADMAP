@@ -38,6 +38,12 @@
  "MOT-BAS-94": [
   ".yolharitasi.toml"
  ],
+ "MOT-BAS-96": [
+  "motor/yolharitasi/is_birlestir.py",
+  "motor/yolharitasi/koruma.py",
+  "skills/yh/reference/kos.md",
+  "tests/test_koruma.py"
+ ],
  "MOT-KOS-70A": [
   ".gitignore",
   "motor/yolharitasi/is_agaci.py",

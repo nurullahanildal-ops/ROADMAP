@@ -13,12 +13,13 @@ efor: opus-high
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
   - kanit:: test 1841/1841 · dosya: motor/yolharitasi/islem.py · dosya: tests/test_islem.py
-- [ ] **98** Önlem: Sohbette yh bitti ile kapanan madde canlı kaydı bırakıyordu [id:: mot-bas-98] ^mot-bas-98
+- [x] **98** Önlem: Sohbette yh bitti ile kapanan madde canlı kaydı bırakıyordu [id:: mot-bas-98] ^mot-bas-98
   - oncelik:: P1
   - ders:: Sohbette yh bitti ile kapanan madde canlı kaydı bırakıyordu
   - kaynak:: ders Sohbette yh bitti ile kapanan madde canlı kaydı bırakıyordu
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
+  - kanit:: test 3/3; dosya: tests/test_canli_kapandi_98.py
 - [ ] **99** Önlem: Süzgeç fikir konusunu konu sayıyordu [id:: mot-bas-99] ^mot-bas-99
   - oncelik:: P1
   - ders:: Süzgeç fikir konusunu konu sayıyordu
