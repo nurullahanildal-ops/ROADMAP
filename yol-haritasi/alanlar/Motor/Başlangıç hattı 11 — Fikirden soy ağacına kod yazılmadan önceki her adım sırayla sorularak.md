@@ -26,11 +26,12 @@ efor: opus-high
   - efor:: sonnet-medium
   - oncelik:: P3
   - kanit:: test 7/7 (test_arac_envanter_71b), arac testleri 32/32; tam takım 1984/1985: tek hata test_gizlilik.test_gercek_paket_temiz, sebep başka oturumun commit 727d68c dosyası tests/test_heredoc_ters_bolu_85.py; ruff, mypy temiz; dosya: motor/yolharitasi/arac_envanter.py
-- [ ] **71c** Projenin kendi oturum kayıtlarından araç başına kullanım sayımı (takvim sınırı yok, kayıt yoksa ölçülemedi) ve test [id:: mot-bas-71c] ^mot-bas-71c
+- [x] **71c** Projenin kendi oturum kayıtlarından araç başına kullanım sayımı (takvim sınırı yok, kayıt yoksa ölçülemedi) ve test [id:: mot-bas-71c] ^mot-bas-71c
   - ust:: mot-bas-71
   - kaynak:: [[F-0037 Araç denetimi v2 proje analizine göre gerekli ve gereksiz araç]]
   - efor:: sonnet-medium
   - oncelik:: P3
+  - kanit:: test 5/5 (test_arac_kullanim_71c), arac testleri 44/44; tam takım 1988/1989: tek hata test_gizlilik.test_gercek_paket_temiz, önceden var, sebep başka oturumun dosyası tests/test_heredoc_ters_bolu_85.py; ruff, mypy temiz; gerçek kayıt ölçüm 782 oturum sayıldı; dosya: motor/yolharitasi/arac_kullanim.py
 - [ ] **71d** Karar kuralı: gerekli → koru; gerekli değil ve kullanılmıyor → kapat; belirsiz → koru (K-0194) ve test [id:: mot-bas-71d] ^mot-bas-71d
   - ust:: mot-bas-71
   - kaynak:: [[F-0037 Araç denetimi v2 proje analizine göre gerekli ve gereksiz araç]]

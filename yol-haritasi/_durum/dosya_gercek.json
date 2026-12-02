@@ -35,6 +35,10 @@
   "motor/yolharitasi/arac_sinyal.py",
   "tests/test_arac_sinyal_71a.py"
  ],
+ "MOT-BAS-71B": [
+  "motor/yolharitasi/arac_envanter.py",
+  "tests/test_arac_envanter_71b.py"
+ ],
  "MOT-BAS-83": [
   "tests/test_harita_vscode_onlem.py"
  ],
