@@ -231,6 +231,11 @@ def cevapla(ayar: Ayar, h: Harita, bulgular: list[dict[str, Any]], no: str, ceva
     satir = f"{no}: {k.id}"
     if koru:
         return satir
+    alinti = alinti_izi(ayar, str(b.get("kanit", "")))
+    onceki = onceki_duzeltme(ayar, ozet, alinti, dugum)
+    if onceki:  # K-0202: aynı alıntılı bulgu yeni madde açmaz, önceki düzeltmeye birleşir (kapalıysa yeniden açılır)
+        b["madde"] = onceki
+        return satir + f" · madde {onceki} ({birlestir(ayar, onceki, alinti, no)})"
     if dugum:
         m = next(x for x in h.maddeler.values() if x.kod == dugum)
         yeni = islem.ekle(ayar, m.alan.kod, f"Sorgu düzeltmesi: {ozet[:80]}", bulundu=m.id)
@@ -241,8 +246,109 @@ def cevapla(ayar: Ayar, h: Harita, bulgular: list[dict[str, Any]], no: str, ceva
         if not alan:
             return satir + " · madde açılmadı: alan bulunamadı (yh ekle <alan> … --kaynak " + k.id + ")"
         yeni = islem.ekle(ayar, alan, f"Sorgu düzeltmesi: {ozet[:80]}", alanlar={"kaynak": k.id})
+    if alinti:
+        with olay.Kilit(ayar.durum_dizini):
+            islem._alan(ayar, yeni, "alinti", alinti)
     b["madde"] = yeni
     return satir + f" · madde {yeni}"
+
+
+ONEK = "Sorgu düzeltmesi: "
+_ALINTI = re.compile(r"^(.+):(\d+)#([0-9a-f]{8})$")
+
+
+def _satir_izi(satir: str) -> str:
+    return hashlib.sha1(" ".join(satir.split()).encode("utf-8")).hexdigest()[:8]
+
+
+def _satirlar(ayar: Ayar, yol: str) -> list[str] | None:
+    for kok in (ayar.kod_kok, ayar.kok):
+        try:
+            return (kok / yol).read_text(encoding="utf-8").splitlines()
+        except (OSError, UnicodeDecodeError):
+            continue
+    return None
+
+
+def alinti_izi(ayar: Ayar, kanit: str) -> str:
+    """Bulgunun alıntıladığı kaynak satırın izi `yol:satır#sha8` (MOT-BAS-74, K-0202); satırsız ya da okunmayan kanıtta boş.
+    İz boşluk farkını saymaz: yalnız içerik değişince değişir."""
+    m = re.match(r"^(.+):(\d+)$", kanit.replace("\\", "/").strip())
+    if not m:
+        return ""
+    satirlar = _satirlar(ayar, m[1])
+    n = int(m[2])
+    if satirlar is None or not 1 <= n <= len(satirlar):
+        return ""
+    return f"{m[1]}:{n}#{_satir_izi(satirlar[n - 1])}"
+
+
+def alinti_duruyor(ayar: Ayar, alinti: str) -> bool:
+    """Alıntılanan satır dosyada hâlâ aynen var mı (satır kaymış olabilir). Dosya yoksa ya da iz bozuksa değişmiş sayılır."""
+    m = _ALINTI.match(alinti)
+    if not m:
+        return False
+    satirlar = _satirlar(ayar, m[1])
+    return satirlar is not None and any(_satir_izi(x) == m[3] for x in satirlar)
+
+
+def onceki_duzeltme(ayar: Ayar, ozet: str, alinti: str, dugum: str) -> str:
+    """Aynı bulgu için önceden açılmış düzeltme maddesi (K-0202): aynı alıntı (aynı dosya ve aynı satır içeriği ya da aynı
+    satır) ya da alıntısız eski maddede aynı düğüm + başlık kelimeleri örtüşüyor. Açık olan öne; yoksa son kapanan. Boş: yok."""
+    from .harita import Harita as _H
+
+    h = _H.yukle(ayar)
+    hedef = h.maddeler.get(dugum.lower()) if dugum else None
+    am = _ALINTI.match(alinti) if alinti else None
+    baslik = _kelimeler(ONEK + ozet[:80])
+    acik: list[str] = []
+    kapali: list[str] = []
+    for m in h.maddeler.values():
+        if not m.baslik.startswith(ONEK) or m.kutu == "-":
+            continue
+        if hedef is not None and str(m.deger("bulundu") or "").lower() != hedef.id:
+            continue
+        onceki = _ALINTI.match(str(m.deger("alinti") or ""))
+        if onceki and am:
+            ayni = onceki[1] == am[1] and (onceki[3] == am[3] or onceki[2] == am[2])
+        elif onceki is None and hedef is not None:
+            w = _kelimeler(m.baslik)
+            ayni = bool(w | baslik) and len(w & baslik) / len(w | baslik) >= KONU_ESIK
+        else:
+            ayni = False
+        if ayni:
+            (kapali if m.kutu == "x" else acik).append(m.id)
+    return acik[0] if acik else (kapali[-1] if kapali else "")
+
+
+def birlestir(ayar: Ayar, kimlik: str, alinti: str, no: str) -> str:
+    """Bulguyu önceki düzeltmeye bağla: alıntı izi tazelenir; kapalıysa yeniden açılır (kaynak düzelmeden kapanmıştı)."""
+    from .harita import Harita as _H
+
+    with olay.Kilit(ayar.durum_dizini):
+        m = _H.yukle(ayar).madde(kimlik)
+        if alinti:
+            islem._alan(ayar, kimlik, "alinti", alinti)
+        if m.kutu != "x":
+            return "birleşti"
+        islem._kutu(ayar, kimlik, " ")
+        islem._alan(ayar, kimlik, "yeniden", f"bulgu {no} yeniden çıktı; kaynak düzelmeden kapanmıştı (K-0202)")
+    olay.yaz(ayar.durum_dizini, "sorgu", eylem="yeniden_ac", id=kimlik, bulgu=no)
+    return "birleşti, yeniden açıldı"
+
+
+def kapanis_engeli(ayar: Ayar, kimlik: str, alinti: str) -> str:
+    """Düzeltme maddesi kapanabilir mi (K-0202): alıntılanan satır aynen duruyor VE bulgu son taramada hâlâ bu maddeye
+    bağlıysa hayır. Engel yoksa boş."""
+    if not alinti or not alinti_duruyor(ayar, alinti):
+        return ""
+    if not any(str(b.get("madde", "")).lower() == kimlik.lower() for b in sorgu.oku(ayar).get("bulgular", [])):
+        return ""
+    yer = alinti.rsplit("#", 1)[0]
+    return (
+        f"alıntılanan kaynak satır değişmedi ({yer}) ve bulgu son taramada duruyor; "
+        "kaynağı düzelt ya da yeniden tara (yh sorgula), sonra kapat (K-0202)"
+    )
 
 
 def yedek_alan(ayar: Ayar, h: Harita, b: dict[str, Any]) -> str:
