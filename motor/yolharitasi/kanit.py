@@ -95,7 +95,10 @@ def denetle(kanit: str, kok: Path, fikir_durumu: Callable[[str], str] | None = N
     for m in TEST_ORAN_RE.finditer(k):
         gecen, toplam = (m.group(1), m.group(2)) if m.group(1) else (m.group(3), m.group(4))
         if int(gecen) != int(toplam) or int(toplam) == 0:
-            raise YhHata(f"testler geçmemiş: {gecen}/{toplam}")
+            raise YhHata(
+                f"testler geçmemiş: {gecen}/{toplam}; hata önceden varsa `yh kos onceki-test` ile doğrula, "
+                "kanıta yalnız maddenin kendi geçen testini yaz (örn. test 9/9)"
+            )
         turler.append("test")
     if "test" not in turler and TEST_SAYI_RE.search(k):
         turler.append("test")

@@ -62,12 +62,13 @@ efor: opus-high
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
   - kanit:: dosya: tests/test_satir_sonu_lf.py; test 2/2 geçti; ruff temiz
-- [ ] **105** Önlem: Önceden var olan test hatasında kanıta eşit olmayan N/M yazma [id:: mot-bas-105] ^mot-bas-105
+- [x] **105** Önlem: Önceden var olan test hatasında kanıta eşit olmayan N/M yazma [id:: mot-bas-105] ^mot-bas-105
   - oncelik:: P1
   - ders:: Önceden var olan test hatasında kanıta eşit olmayan NM yazma
   - kaynak:: ders Önceden var olan test hatasında kanıta eşit olmayan NM yazma
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
+  - kanit:: test 5/5 (test_kanit_onceki_hata_105 + test_kanit_bosluk_88), dosya: tests/test_kanit_onceki_hata_105.py
 - [ ] **106** Önlem: Şablon TOML: dosya sonuna eklenen düz anahtar son tabloya düşer [id:: mot-bas-106] ^mot-bas-106
   - oncelik:: P1
   - ders:: Şablon TOML dosya sonuna eklenen düz anahtar son tabloya düş

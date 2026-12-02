@@ -10,6 +10,9 @@
   "motor/yolharitasi/katman.py",
   "tests/test_yh_yollari_102.py"
  ],
+ "MOT-BAS-104": [
+  "tests/test_satir_sonu_lf.py"
+ ],
  "MOT-BAS-83": [
   "tests/test_harita_vscode_onlem.py"
  ],
