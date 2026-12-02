@@ -75,12 +75,13 @@ kod: MOT-KOS
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
   - kanit:: test 221/221 (test_eklenti+test_kos); dosya: motor/yolharitasi/kos.py, motor/yolharitasi/esdongu.py, motor/yolharitasi/saglik.py
-- [ ] **66** Önlem: Yeni .claude/agents tipi açık oturumda yüklenmez [id:: mot-kos-66] ^mot-kos-66
+- [x] **66** Önlem: Yeni .claude/agents tipi açık oturumda yüklenmez [id:: mot-kos-66] ^mot-kos-66
   - oncelik:: P1
   - ders:: Yeni .claudeagents tipi açık oturumda yüklenmez
   - kaynak:: ders Yeni .claudeagents tipi açık oturumda yüklenmez
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
+  - kanit:: test 196/196 (tests.test_kos); dosya: tests/test_kos.py
 - [x] **67** Paralel koşunun güvenli temeli [id:: mot-kos-67] ^mot-kos-67
   - kaynak:: [[F-0052 Paralel koşu çakışmayan 3 maddeyi ayrı iş ağaçlarında aynı anda yürüt]]
   - efor:: sonnet-medium

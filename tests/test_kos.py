@@ -527,6 +527,13 @@ class KosTesti(KasaTesti):
             metin = re.sub(r"\s+", " ", (kok / yol).read_text(encoding="utf-8"))
             self.assertIn("Bitince açıklama: `durum: bitti · <ne yapıldı, ne kazandırdı>`", metin, yol)
 
+    def test_yuklenmeyen_ajan_tipi_yedegi_belgede(self) -> None:
+        # Önlem: oturum içinde yazılan .claude/agents tipi o oturumda yüklenmez; yedek yol belgede kalmalı.
+        kok = Path(kos.__file__).resolve().parents[2]
+        metin = re.sub(r"\s+", " ", (kok / "skills/yh/reference/kos.md").read_text(encoding="utf-8"))
+        self.assertIn("Tip yüklü değilse", metin)
+        self.assertIn("general-purpose + paket", metin)
+
     def test_sur_gece_raporu(self) -> None:
         def sahte(ayar, istem, model, efor):  # type: ignore[no-untyped-def]
             kimlik = self.bir if f"PAKET {self.kod(self.bir)}" in istem else self.iki
