@@ -34,6 +34,10 @@
  "MOT-BAS-115": [
   "tests/test_tarayici_korumasi_115.py"
  ],
+ "MOT-BAS-116": [
+  "motor/yolharitasi/esdongu.py",
+  "tests/test_paralel_guvence_78.py"
+ ],
  "MOT-BAS-71A": [
   "motor/yolharitasi/arac_sinyal.py",
   "tests/test_arac_sinyal_71a.py"
