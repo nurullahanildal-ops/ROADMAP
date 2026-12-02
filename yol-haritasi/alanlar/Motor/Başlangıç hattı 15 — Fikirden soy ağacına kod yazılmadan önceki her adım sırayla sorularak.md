@@ -32,3 +32,4 @@ efor: opus-high
   - dosyalar:: motor/yolharitasi/cli.py
   - sade:: Plan aşamasında şerit hesabını kişi tek komutla görebilsin.
   - bulundu:: mot-bas-111a
+  - oncelik:: P3

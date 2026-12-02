@@ -6,7 +6,7 @@ efor: opus-high
 ---
 # Başlangıç hattı (14. parça)
 
-- [ ] **110** Plan anında dosya listesi [id:: mot-bas-110] ^mot-bas-110
+- [x] **110** Plan anında dosya listesi [id:: mot-bas-110] ^mot-bas-110
   - kaynak:: [[F-0054 Plan anında çakışmasız bölme ve dal başına ajan sayısı]]
   - efor:: sonnet-medium
   - [x] **110a** Fikir taslağında dosya listesi: taslak satırı dosyalar alır, yerleşen maddeye dosyalar alanı yazılır [id:: mot-bas-110a] ^mot-bas-110a
@@ -16,13 +16,14 @@ efor: opus-high
     - oncelik:: P3
     - dosyalar:: motor/yolharitasi/fikir.py
     - kanit:: test 2070/2070 (tam takım); ruff temiz; mypy temiz; kod commit 0013e6c; tests.test_fikir_taslak_110: taslak satırı dosyalar ayrışır, yerleşen maddeye dosyalar:: yazılır; dosya: motor/yolharitasi/fikir.py
-  - [ ] **110b** Maddeler aşamasında dosya kapısı: listesiz yaprak varken onay sorusu açılmaz, eksikler ve tahmin söylenir [id:: mot-bas-110b] ^mot-bas-110b
+  - [x] **110b** Maddeler aşamasında dosya kapısı: listesiz yaprak varken onay sorusu açılmaz, eksikler ve tahmin söylenir [id:: mot-bas-110b] ^mot-bas-110b
     - kaynak:: [[F-0054 Plan anında çakışmasız bölme ve dal başına ajan sayısı]]
     - sade:: Yeni projenin planı, her işin dosyaları yazılmadan onaya gitmez.
     - efor:: sonnet-medium
     - oncelik:: P3
     - dosyalar:: motor/yolharitasi/hat.py, motor/yolharitasi/faz.py
     - kabul:: kapı hat maddeler sor ve yh faz uygula için: listesiz yaprak varsa soru / uygulama yok, eksikler + tahmin; kardeş yaprakta sıra işareti (dependsOn ya da paralel) yoksa uyarı
+    - kanit:: test 2124/2124 OK (unittest discover); ruff temiz; mypy 129 dosya temiz; dosya: motor/yolharitasi/hat.py (dosya_kapisi, maddeler_sor kapısı + sıra uyarısı); dosya: motor/yolharitasi/faz.py (| dosyalar / | sonra / | paralel, kapı + tahmin); dosya: tests/test_hat.py, tests/test_faz.py
   - [x] **110c** Taslakta sıra: sonra ve paralel işaretleri; kardeşler varsayılan sıralı, açık sıra ileri başvuruyu da bağlar, olmayan başvuru doğrulamada yakalanır [id:: mot-bas-110c] ^mot-bas-110c
     - kabul:: taslak satırında sonra: 1a / paralel; yerleşince kardeş sırası ve açık sıra dependsOn olur; dogrula bilinmeyen başvuruyu eksik sayar
     - efor:: sonnet-medium
@@ -41,6 +42,7 @@ efor: opus-high
     - dosyalar:: motor/yolharitasi/serit.py
     - kabul:: liste zamanlama bağımlılıkla; ağırlık olay günlüğündeki geçmiş süre (efor sınıfı medyanı), yoksa 1; sınaması geçmeyen projede tavan 1 gösterilir
     - kanit:: test 10/10 tests/test_serit.py; tam takım OK (unittest discover çıkış 0); ruff temiz; mypy temiz; dosya: motor/yolharitasi/serit.py
+    - bulunan:: 0/1
   - [ ] **111b** Komut: kuru dalgaya plan kipi, dal ya da fikir için simülasyon [id:: mot-bas-111b] [dependsOn:: mot-bas-111a] ^mot-bas-111b
     - kaynak:: [[F-0054 Plan anında çakışmasız bölme ve dal başına ajan sayısı]]
     - sade:: Planın kaç ajanla yürüyebileceği tek komutla görülür.
@@ -50,11 +52,12 @@ efor: opus-high
 - [ ] **112** Onay ve ortak dosya [id:: mot-bas-112] ^mot-bas-112
   - kaynak:: [[F-0054 Plan anında çakışmasız bölme ve dal başına ajan sayısı]]
   - efor:: sonnet-medium
-  - [ ] **112a** Onaya dal genişliği: hat onay sorusu ve fikir yerleştirme çıktısı ajan sayısını söyler; eşik altında yeniden bölme önerisi [id:: mot-bas-112a] [dependsOn:: mot-bas-110a, mot-bas-110b, mot-bas-111a] ^mot-bas-112a
+  - [x] **112a** Onaya dal genişliği: hat onay sorusu ve fikir yerleştirme çıktısı ajan sayısını söyler; eşik altında yeniden bölme önerisi [id:: mot-bas-112a] [dependsOn:: mot-bas-110a, mot-bas-110b, mot-bas-111a] ^mot-bas-112a
     - kaynak:: [[F-0054 Plan anında çakışmasız bölme ve dal başına ajan sayısı]]
     - efor:: sonnet-medium
     - oncelik:: P3
     - dosyalar:: motor/yolharitasi/hat.py, motor/yolharitasi/fikir.py, motor/yolharitasi/cli.py
+    - kanit:: test 54/54 tests.test_dal_genisligi+test_fikir+test_hat (yeni 5 test); ruff temiz; mypy temiz; dosya: motor/yolharitasi/hat.py
   - [ ] **112b** Toplama maddesi: çok maddenin dokunduğu dosya için dal sonuna toplama önerisi; mimari plana kayıt ve parça dosyası kalıbı [id:: mot-bas-112b] [dependsOn:: mot-bas-111a] ^mot-bas-112b
     - kaynak:: [[F-0054 Plan anında çakışmasız bölme ve dal başına ajan sayısı]]
     - sade:: Herkesin dokunduğu dosyalar tek bir toplama işine kalır, öteki işler birbirini beklemez.

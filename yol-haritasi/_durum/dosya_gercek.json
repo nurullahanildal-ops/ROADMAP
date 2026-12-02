@@ -31,6 +31,10 @@
  "MOT-BAS-109": [
   "tests/test_gizlilik_is_agaci_70c.py"
  ],
+ "MOT-BAS-111A": [
+  "motor/yolharitasi/serit.py",
+  "tests/test_serit.py"
+ ],
  "MOT-BAS-115": [
   "tests/test_tarayici_korumasi_115.py"
  ],

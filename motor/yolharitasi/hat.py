@@ -1282,6 +1282,93 @@ def _alt_onayi(ayar: Ayar, h: Harita, c: Any) -> tuple[str, str]:
     return ("onay" if sozler and sozler[0].strip(".,:;!") in ONAY_DAL else "red"), str(kid)
 
 
+def _sira_isareti(m: Any) -> bool:
+    """MOT-BAS-110b: kardeşler arası sıra açık mı: `dependsOn` ya da `paralel::` alanı."""
+    return bool(m.bagimli) or "paralel" in m.alanlar
+
+
+def dosya_kapisi(ayar: Ayar, h: Harita, maddeler: list[Any]) -> tuple[list[str], list[str]]:
+    """MOT-BAS-110b: (eksikler, uyarılar). Eksik = `dosyalar::` listesi olmayan yaprak (tahminiyle); uyarı = iki ve
+    daha çok kardeşi olan grupta ilki dışında sıra işareti (dependsOn ya da paralel) olmayan yaprak."""
+    from . import dosya_tahmin
+
+    canli = [m for m in maddeler if m.kutu != "-"]
+    yapraklar = [m for m in canli if not any(c.kutu != "-" for c in m.cocuklar)]
+    eksik = []
+    for m in yapraklar:
+        ip = dosya_tahmin.ipucu(ayar, h, m)
+        if ip:
+            eksik.append(f"{m.kod} {kisa_ad(m.baslik, 50)}: {ip}")
+    uyari = []
+    gruplar: dict[str, list[Any]] = {}
+    for m in canli:
+        gruplar.setdefault(m.ust.id if m.ust is not None else "", []).append(m)
+    for kardes in gruplar.values():
+        if len(kardes) < 2:
+            continue
+        for m in kardes[1:]:
+            if m in yapraklar and not _sira_isareti(m):
+                uyari.append(f"{m.kod} {kisa_ad(m.baslik, 50)}: kardeş sırası yok (--dependsOn <önceki> ya da paralel)")
+    return eksik, uyari
+
+
+ESIK_HIZ = 0.67  # MOT-BAS-112a: `[paralel] esik_hiz` varsayılanı (oran × erişilebilir tavan)
+
+
+def _bolme_onerisi(darbogaz: str) -> str:
+    if darbogaz.startswith("ortak dosya"):
+        return "aynı dosyaya dokunan maddeleri ayrı dosyalara böl ya da dal sonuna tek toplama maddesi koy"
+    if darbogaz.startswith("dosya bilgisi yok"):
+        return "maddelere dar dosyalar:: yaz; paralel:: hayir gerçekten gerekli mi bak"
+    if darbogaz.startswith("kritik yol"):
+        return "bağımlılık zincirini kısalt: zincirdeki büyük maddeyi birbirini beklemeyen parçalara böl"
+    if darbogaz.startswith("çözülmeyen"):
+        return "döngüsel bağımlılığı kaldır"
+    return "maddeleri birbirinden bağımsız, dosyaları ayrık parçalara böl"
+
+
+def dal_genisligi(ayar: Ayar, h: Harita, kokler: list[Any], tavan: int | None = None) -> list[str]:
+    """MOT-BAS-112a (F-0054): verilen kök maddelerin altındaki açık yapraklar için şerit simülasyonu; kök başına en çok
+    eş zamanlı ajan ve hızlanma satırı. Hızlanma eşiğin (`[paralel] esik_hiz`, varsayılan 0,67 × erişilebilir tavan;
+    erişilebilir = min(tavan, iş sayısı)) altındaysa uyarı + yeniden bölme önerisi. Engellemez (K-0220); tavan 1 iken
+    uyarı yok (bölmek kazandırmaz)."""
+    from . import olay, sahiplik, serit, yuva
+
+    if tavan is None:
+        tavan, neden = yuva.genislik_neden(ayar)
+    else:
+        neden = "elle"
+    kume: dict[str, str] = {}
+
+    def soy(m: Any, kok: str) -> None:
+        kume[m.kod] = kok
+        for c in m.cocuklar:
+            soy(c, kok)
+
+    for k in kokler:
+        soy(k, k.kod)
+    agirlik = serit.efor_agirliklari(olay.oku(ayar.durum_dizini))
+    isler = [i for i in serit.harita_isleri(h, agirlik, sahiplik.ortak_dosyalar(ayar)) if i.kod in kume]
+    if not isler:
+        return []
+    for i in isler:
+        i.dal = kume[i.kod]
+    s = serit.simule(isler, tavan, neden)
+    ajan = ", ".join(f"{k.kod} {s.dal_ajan.get(k.kod, 0)}" for k in kokler if k.kod in s.dal_ajan)
+    satir = [f"dal genişliği: tavan {s.tavan} ({neden}) · hızlanma {s.hizlanma:.2f}× · ajan: {ajan}"]
+    try:
+        oran = float(ayar.ham.get("paralel", {}).get("esik_hiz", ESIK_HIZ))
+    except (TypeError, ValueError):
+        oran = ESIK_HIZ
+    esik = oran * min(s.tavan, len(isler))
+    if s.tavan > 1 and s.hizlanma + 1e-9 < esik:
+        satir.append(
+            f"uyarı: hızlanma {s.hizlanma:.2f}× eşik {esik:.2f}× altında ({s.darbogaz})"
+            f" · yeniden bölme önerisi: {_bolme_onerisi(s.darbogaz)}"
+        )
+    return satir
+
+
 def _siradaki_dal(h: Harita, asama: Any) -> Any:
     return next((c for c in _alt_cocuklari(asama) if h.etkin(c) not in BITMIS), None)
 
@@ -1386,15 +1473,26 @@ def maddeler_sor(ayar: Ayar) -> str:
     if bagli:
         n = _dal_notu(Harita.yukle(ayar), kod)
         alt = [m for m in _canli(n) if m.ust is None]
+    eksik, uyari = dosya_kapisi(ayar, h, _canli(n))
+    if eksik:  # MOT-BAS-110b: dosya listesi olmayan yaprak varken onay sorusu açılmaz
+        raise YhHata(
+            f"{kod}: {len(eksik)} yaprakta dosya listesi yok, onay sorusu açılmadı"
+            f" (yh ekle … --dosyalar '<yol,yol>' ya da notta dosyalar::):\n  " + "\n  ".join(eksik)
+        )
     parcalar = []
     for m in alt:
         cocuk = [x for x in m.cocuklar if x.kutu != "-"]
         ic = f" ({'; '.join(f'{x.numara} {kisa_ad(x.baslik, 40)}' for x in cocuk)})" if cocuk else ""
         parcalar.append(f"{m.numara} {kisa_ad(m.baslik, 50)}{ic}")
     kaynak = f" · plan kaynağı: {len(bagli)} madde ({', '.join(sorted({b for _, b in bagli}))})" if bagli else ""
+    genislik = dal_genisligi(ayar, Harita.yukle(ayar), alt)  # MOT-BAS-112a: kişi onaylarken ajan sayısını görür
     suz(
         ayar,
-        f"{kod} alt dalları ve maddeleri şunlar olsun mu: " + " · ".join(parcalar) + kaynak + "?",
+        f"{kod} alt dalları ve maddeleri şunlar olsun mu: "
+        + " · ".join(parcalar)
+        + kaynak
+        + "".join(f" · {g}" for g in genislik)
+        + "?",
         str(c.kod),
         ["onayla", "değiştir"],
         "onayla",
@@ -1407,7 +1505,8 @@ def maddeler_sor(ayar: Ayar) -> str:
         not_yaz(mm.alan.yol, mm.alan.satirlar)
     url = _gorunum_yenile(ayar).resolve().as_uri()
     alt_s, madde_s = _sayim(n)
-    return f"{c.kod} [?] onay sorusu kişiye: {kod} {alt_s} alt dal, {madde_s} madde · soy ağacı: {url}"
+    cikti = f"{c.kod} [?] onay sorusu kişiye: {kod} {alt_s} alt dal, {madde_s} madde · soy ağacı: {url}"
+    return cikti + "".join(f"\n  {g}" for g in genislik) + "".join(f"\n  uyarı: {u}" for u in uyari)
 
 
 def maddeler_kapat(ayar: Ayar, ac: bool = True) -> str:

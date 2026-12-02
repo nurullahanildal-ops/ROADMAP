@@ -638,5 +638,22 @@
 "yol-haritasi/_durum/olaylar.jsonl": "0f4b798dbaf9466f0162241a5156f48249c046b0",
 "yol-haritasi/alanlar/Motor/Verim ve güvence 4 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test.md": "c65db98b5f303b0e275a731a749f0e6bb16a74b0",
 "tests/test_sorgu_tara_adr.py": "?dc3ec66086a5642fc47a69960ca7b9fc20dbfb82"
+},
+"mot-bas-110b": {
+"commands/yh-kos.md": "445a96d577ee1ad4cec4ca02d9a85821faf2afe3",
+"docs/TASARIM.md": "800286cebafe44effea1dfd1fd83a85d42796e90",
+"motor/yolharitasi/brandkit_devir.py": "e0f53bea71314f4f11be414e4d5fc8a12954d1b1",
+"motor/yolharitasi/cli.py": "270eef288b1dd55d00e2e73a5405b56be0da6a16",
+"motor/yolharitasi/ice.py": "4a8ae4da82fc51dc43c2ca3999c79a51483ccfbd",
+"motor/yolharitasi/sahiplik.py": "de20f64eb0b24c33b072f05586c514b189ec422e",
+"motor/yolharitasi/yuva.py": "f47c29de4788fb9214c6c6578091581ca2ecfc31",
+"skills/yh/reference/kos.md": "40ad671e9e621bb263ecfbfe303ef4f9bd787a12",
+"yol-haritasi/SIMDI.md": "1752af517218e001f570053ff54f13c8d1e3e230",
+"yol-haritasi/_durum/Harita.html": "4f731055e166128ed384e31ed9190e09db85eee3",
+"yol-haritasi/_durum/dosya_gercek.json": "bdbcbc3a1bfdb84067a663ece1415a90965113a4",
+"yol-haritasi/_durum/olaylar.jsonl": "13721d6dc5fbad485005ce969a54ef3a489f1a1c",
+"yol-haritasi/alanlar/Motor/Başlangıç hattı 14 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak.md": "84d3306da2b53bfe19a325cd4ec40f5fcf16b29b",
+"yol-haritasi/alanlar/Motor/Başlangıç hattı 15 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak.md": "f21da40f53132eb90f4b98f955824eac68155b12",
+"tests/test_oto_yuva_75a.py": "?136c5078e638bd8762401e48d8031f51ea86a8f4"
 }
 }
