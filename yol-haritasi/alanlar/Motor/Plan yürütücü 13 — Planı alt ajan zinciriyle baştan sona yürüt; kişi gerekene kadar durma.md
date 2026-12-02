@@ -78,9 +78,10 @@ kod: MOT-KOS
   - kaynak:: [[F-0053 Otomatik ajan sayısı çakışmasız iş varsa 2-3 ajan, yoksa 1]]
   - sade:: Ajanlar başka projelerde de ayrı kopyalarında güvenle çalışır.
   - bulunan:: 1/1
-  - [ ] **78a** İş ağacı hazırlığı: paralel hazirla komutu yeni iş ağacında koşar; başarısızsa ya da git'e görünen dosya üretirse iş ana kökte seri yürür [id:: mot-kos-78a] ^mot-kos-78a
+  - [x] **78a** İş ağacı hazırlığı: paralel hazirla komutu yeni iş ağacında koşar; başarısızsa ya da git'e görünen dosya üretirse iş ana kökte seri yürür [id:: mot-kos-78a] ^mot-kos-78a
     - kabul:: hazırlık komutu yeni ağaçta bir kez koşar (durum _durum'da); hata ya da kirli ağaç: iş ağacısız seri; ayar yoksa davranış aynı
     - efor:: sonnet-medium
     - dosyalar:: motor/yolharitasi/esdongu.py, motor/yolharitasi/paralel_sinama.py
     - kaynak:: [[F-0053 Otomatik ajan sayısı çakışmasız iş varsa 2-3 ajan, yoksa 1]]
     - sade:: Ajanın kopyasında projenin bağımlılıkları kurulur; kurulamazsa iş tek başına yürür.
+    - kanit:: test 2070/2070 (tam takım); ruff temiz; mypy temiz; kod commit 0013e6c; tests.test_paralel_guvence_78: hazırlık yok / hata / git'e görünen dosya / gitignore içi bağımlılık; uçtan uca hazırlık tutmazsa işler tek tek (en çok 1 ajan); dosya: motor/yolharitasi/paralel_sinama.py, motor/yolharitasi/esdongu.py
