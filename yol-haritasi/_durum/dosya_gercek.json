@@ -63,6 +63,12 @@
   "motor/yolharitasi/arayuz_iz_en.py",
   "tests/test_arayuz_sozluk_72c.py"
  ],
+ "MOT-BAS-72D": [
+  "motor/yolharitasi/arayuz_iz.py",
+  "motor/yolharitasi/cli.py",
+  "motor/yolharitasi/yapi.py",
+  "tests/test_arayuz_devir_72d.py"
+ ],
  "MOT-BAS-83": [
   "tests/test_harita_vscode_onlem.py"
  ],

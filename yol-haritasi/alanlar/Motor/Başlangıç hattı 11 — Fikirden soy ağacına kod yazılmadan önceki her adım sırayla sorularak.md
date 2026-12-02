@@ -67,10 +67,11 @@ efor: opus-high
     - efor:: sonnet-medium
     - oncelik:: P3
     - kanit:: test 11/11 (test_arayuz_devir_72d); tam takım 2039 testte tek hata test_gizlilik önceden var (başka oturumun tests/test_heredoc_ters_bolu_85.py); ruff, mypy temiz; dosya: motor/yolharitasi/arayuz_iz.py
-- [ ] **73** Sorgu düzeltmesi: MOT-BAS-2i sade özeti yanıltıcı: yarım proje zincirinin 'gerçek bir projenin kop [id:: mot-bas-73] ^mot-bas-73
+- [x] **73** Sorgu düzeltmesi: MOT-BAS-2i sade özeti yanıltıcı: yarım proje zincirinin 'gerçek bir projenin kop [id:: mot-bas-73] ^mot-bas-73
   - efor:: sonnet-medium
   - bulundu:: mot-bas-2i
   - oncelik:: P3
+  - kanit:: yh sade yaz MOT-BAS-2i: özet 'gerçek kopyada bitiş kartına vardı' yerine 'yalnız yapay testte uçtan uca koştu; gerçek kopyada deneme hâlâ açık' (K-0201); yh dogrula 0 hata; kod değişmedi, test gerekmedi; dosya: yol-haritasi/alanlar/Motor/Başlangıç hattı 2 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak.md
 - [ ] **74** Sorgu düzeltmesi: Aynı denetim bulgusu (MOT-BAS-2i kanıtı yapay) en az üç kez düzeltme maddesine ç [id:: mot-bas-74] ^mot-bas-74
   - efor:: sonnet-medium
   - bulundu:: mot-bas-2i
