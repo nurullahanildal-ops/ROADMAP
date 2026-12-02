@@ -35,6 +35,9 @@
   "tests/__init__.py",
   "tests/test_mutasyon_kopya_93.py"
  ],
+ "MOT-BAS-94": [
+  ".yolharitasi.toml"
+ ],
  "MOT-KOS-70A": [
   ".gitignore",
   "motor/yolharitasi/is_agaci.py",

@@ -111,12 +111,13 @@ efor: opus-high
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
   - kanit:: dosya: .yolharitasi.toml; tarif tip = uvx --python 3.12 mypy motor; uvx --python 3.12 mypy motor: Success no issues 119 files; test_hat 35/35 OK
-- [ ] **95** Önlem: Panelde tıklanan soru listeden düşmüyor, seçenekler birikiyor [id:: mot-bas-95] ^mot-bas-95
+- [x] **95** Önlem: Panelde tıklanan soru listeden düşmüyor, seçenekler birikiyor [id:: mot-bas-95] ^mot-bas-95
   - oncelik:: P1
   - ders:: Panelde tıklanan soru listeden düşmüyor, seçenekler birikiyo
   - kaynak:: ders Panelde tıklanan soru listeden düşmüyor, seçenekler birikiyo
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
+  - kanit:: test 14/14 tests/test_harita_cevap_akisi.py tests/test_soru_secenek.py; dosya: motor/yolharitasi/suzgec.py; commit 44d959f
 - [ ] **96** Önlem: Paylaşılan çalışma ağacında git stash ile önceki hâle bakmak başka işi siler [id:: mot-bas-96] ^mot-bas-96
   - oncelik:: P1
   - ders:: Paylaşılan çalışma ağacında git stash ile önceki hâle bakmak
