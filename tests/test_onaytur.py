@@ -278,5 +278,17 @@ class AyristirTesti(unittest.TestCase):
             onaytur.ayristir("5: x", 2)
 
 
+class NumaralaTesti(unittest.TestCase):
+    def test_fikir_kategori_birlesmez(self) -> None:
+        """suz_konu "fikir" kategori: iki fikir sorusu ayrı numara alır; gerçek aynı konu tek numarada kalır."""
+        sira = [
+            ("a1", {"suz_konu": "fikir"}),
+            ("a2", {"suz_konu": "fikir"}),
+            ("a3", {"suz_konu": "amac"}),
+            ("a4", {"suz_konu": "amac"}),
+        ]
+        self.assertEqual(onaytur.numarala(sira), [1, 2, 3, 3])
+
+
 if __name__ == "__main__":
     unittest.main()

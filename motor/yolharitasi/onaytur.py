@@ -221,9 +221,14 @@ def isaretle(ayar: Ayar, kurulum: str) -> int:
 def numarala(sira: list[tuple[str, dict[str, Any]]]) -> list[int]:
     """Aynı süzgeç konusundaki sorular (ör. amaç adımı ve boşluktaki amaç) tek numarada: kişi bir kez cevaplar."""
     gruplar: dict[str, int] = {}
+
+    def anahtar(a: str, k: dict[str, Any]) -> str:
+        sk = str(k.get("suz_konu") or "")
+        return a if sk in ("", "fikir") else sk  # "fikir" kategori, konu değil: fikir soruları birleşmez
+
     for a, k in sira:
-        gruplar.setdefault(str(k.get("suz_konu") or "") or a, len(gruplar) + 1)
-    return [gruplar[str(k.get("suz_konu") or "") or a] for a, k in sira]
+        gruplar.setdefault(anahtar(a, k), len(gruplar) + 1)
+    return [gruplar[anahtar(a, k)] for a, k in sira]
 
 
 def konu_sayisi(sira: list[tuple[str, dict[str, Any]]]) -> int:

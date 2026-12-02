@@ -44,6 +44,9 @@
   "skills/yh/reference/kos.md",
   "tests/test_koruma.py"
  ],
+ "MOT-BAS-98": [
+  "tests/test_canli_kapandi_98.py"
+ ],
  "MOT-KOS-70A": [
   ".gitignore",
   "motor/yolharitasi/is_agaci.py",

@@ -20,12 +20,13 @@ efor: opus-high
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
   - kanit:: test 3/3; dosya: tests/test_canli_kapandi_98.py
-- [ ] **99** Önlem: Süzgeç fikir konusunu konu sayıyordu [id:: mot-bas-99] ^mot-bas-99
+- [x] **99** Önlem: Süzgeç fikir konusunu konu sayıyordu [id:: mot-bas-99] ^mot-bas-99
   - oncelik:: P1
   - ders:: Süzgeç fikir konusunu konu sayıyordu
   - kaynak:: ders Süzgeç fikir konusunu konu sayıyordu
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
+  - kanit:: test 39/39 (test_onaytur, test_suzgec); ruff temiz; mypy temiz; dosya: motor/yolharitasi/onaytur.py, tests/test_onaytur.py
 - [ ] **100** Önlem: Testler gerçek tarayıcı açıyordu [id:: mot-bas-100] ^mot-bas-100
   - oncelik:: P1
   - ders:: Testler gerçek tarayıcı açıyordu
