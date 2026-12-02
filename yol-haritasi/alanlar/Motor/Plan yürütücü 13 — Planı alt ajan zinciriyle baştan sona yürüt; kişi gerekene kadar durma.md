@@ -59,7 +59,7 @@ kod: MOT-KOS
     - dosyalar:: motor/yolharitasi/dosya_ajan.py, motor/yolharitasi/dosya_tahmin.py, motor/yolharitasi/esdongu.py, motor/yolharitasi/ice.py
     - kabul:: ucuz ajan turu koşu başında ve yarım projede içe aktarma (yh ice) sonrasında dosyasız hazır işlere çalışır; çıktı tahmin dosyasına, notlara değil
     - kanit:: test 2099/2099 (tek ölçü testi test_2000_madde tam pakette yükten 2.36s>2.0s, tek başına OK); test_dosya_ajan_76b 5/5; ruff temiz; mypy temiz; dosya: motor/yolharitasi/dosya_ajan.py
-- [ ] **77** Görünürlük ve deneme [id:: mot-kos-77] ^mot-kos-77
+- [x] **77** Görünürlük ve deneme [id:: mot-kos-77] ^mot-kos-77
   - kaynak:: [[F-0053 Otomatik ajan sayısı çakışmasız iş varsa 2-3 ajan, yoksa 1]]
   - efor:: sonnet-medium
   - [x] **77a** Durum satırı: kaç ajan çalışıyor ve neden [id:: mot-kos-77a] [dependsOn:: mot-kos-75c] ^mot-kos-77a
@@ -69,12 +69,13 @@ kod: MOT-KOS
     - oncelik:: P1
     - dosyalar:: motor/yolharitasi/kos.py, motor/yolharitasi/yuva.py, motor/yolharitasi/esdongu.py
     - kanit:: test 6/6 tests/test_yuva_ozet_77a.py; ilgili paralel testler 42/42; tam takım 2105: yalnız zamana duyarlı test_2000_madde (2.3 sn > 2.0) ve test_paralel_guvence_78 iki takım aynı anda koşarken düştü, tek başına 3/3 OK; ruff ve mypy temiz; dosya: motor/yolharitasi/yuva.py
-  - [ ] **77b** Varsayılan açık: proje ve şablon oto, tavan 3; komut ve tasarım belgesi [id:: mot-kos-77b] [dependsOn:: mot-kos-77c, mot-kos-78] ^mot-kos-77b
+  - [x] **77b** Varsayılan açık: proje ve şablon oto, tavan 3; komut ve tasarım belgesi [id:: mot-kos-77b] [dependsOn:: mot-kos-77c, mot-kos-78] ^mot-kos-77b
     - kaynak:: [[F-0053 Otomatik ajan sayısı çakışmasız iş varsa 2-3 ajan, yoksa 1]]
     - sade:: Otomatik ajan sayısı yeni projelerde baştan açık gelir.
     - efor:: sonnet-low
     - oncelik:: P1
     - dosyalar:: motor/yolharitasi/yuva.py, motor/yolharitasi/sahiplik.py, motor/yolharitasi/kurulum.py, docs/TASARIM.md, skills/yh/reference/kos.md, commands/yh-kos.md
+    - kanit:: test: tüm test dosyaları tek tek OK (dosya başına 180 sn sınır, hata yok); ruff temiz; mypy 128 dosya temiz; dosya: motor/yolharitasi/yuva.py (varsayılan paralel oto), motor/yolharitasi/kurulum.py ([kos] paralel=oto, tavan=3), docs/TASARIM.md, skills/yh/reference/kos.md, commands/yh-kos.md
   - [x] **77c** Uçtan uca: sahte işçiyle 3, 1, 2 genişlik senaryosu, sonra seri ile oto ölçümü [id:: mot-kos-77c] [dependsOn:: mot-kos-75c, mot-kos-76b, mot-kos-77a] ^mot-kos-77c
     - kaynak:: [[F-0053 Otomatik ajan sayısı çakışmasız iş varsa 2-3 ajan, yoksa 1]]
     - sade:: Ajan sayısının işe göre gerçekten artıp azaldığı denenir ve hız kazancı ölçülür.

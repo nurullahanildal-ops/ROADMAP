@@ -34,6 +34,10 @@ def ayar_metni(ad: str, kod: str, sablon: str, kasa: str, harita: str) -> list[s
         "[surucu]",
         "kademe = 1",
         "",
+        "[kos]",
+        'paralel = "oto"  # çakışmasız iş varsa 2-3 ajan, yoksa 1; sabit için 1, 2, 3',
+        "tavan = 3",
+        "",
         "[baglayicilar]",
         f'hafiza = "{harita}/hafiza"',
     ]

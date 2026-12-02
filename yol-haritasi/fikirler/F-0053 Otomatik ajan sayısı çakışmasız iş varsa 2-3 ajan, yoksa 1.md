@@ -9,7 +9,8 @@ oncelik: hemen
 merdiven: 2
 dogrulandi: evet
 maddeler: mot-kos-75, mot-kos-75a, mot-kos-75b, mot-kos-75c, mot-kos-76, mot-kos-76a, mot-kos-76b, mot-kos-77, mot-kos-77a, mot-kos-77b, mot-kos-77c, mot-kos-78, mot-kos-78a, mot-kos-78b, mot-kos-78c
-ilerleme: 13/15
+ilerleme: 15/15
+uygulandi: 2026-12-02
 ---
 # F-0053 Otomatik ajan sayısı: çakışmasız iş varsa 2-3 ajan, yoksa 1
 
