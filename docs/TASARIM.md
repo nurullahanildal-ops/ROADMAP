@@ -1115,6 +1115,12 @@ Kod yazılmadan önce yapılacak her şey sırayla, Claude'un sorularıyla kurul
   ya da `--zorla` ile başlamış olsa da).
 - **Skill aşaması** (MOT-BAS-1b): `yh hat skill [--sorgu …]` kurulu skill'leri (proje, kullanıcı, eklenti önbelleği) sorguyla ya da
   `amac` kararlarıyla eşler; `npx skills find` komutunu `[arastirma] ag`'a göre önerir; kurma süzgeçten kişiye sorulur.
+  **Araç denetimi v2** (MOT-BAS-71, F-0037): skill aşaması ve yarım zincir adımı MOT-BAS-26e (`yh arac denetle --tur`) aynı
+  `arac.tara` yolunu kullanır: proje profili (dil, altyapı, test, CI; `arac_sinyal`) + envanter (proje kanca / MCP / eklenti /
+  skill / ajan; kullanıcı düzeyi salt okunur, K-0108) + projenin kendi oturum kayıtlarından kullanım (takvim yok; kayıt yoksa
+  ölçülemedi) + karar (K-0194: gerekli ya da proje yazısında anılan → koru; gerekli değil ve kullanılmamış → kapat; belirsiz →
+  koru). Çıktı: profil satırı + kategori başına ekle / koru / kapat + neden + nereye yazılır. Ekle yalnız metindir (kategori
+  başına ≤ 2, kurulu olan önerilmez); kapat tek onay turuna ertelenir, onayla yedekli yazılır, kullanıcı düzeyi yalnız öneri.
 - **Benzer aşaması** (MOT-BAS-1c): `yh hat benzer` amaç kararlarından fikir kartı açıp aşamaya bağlar (`fikir::`); merdiven §21,
   kapalı benzerde tersine mühendislik yalnız önerilir (süzgeç `--tur tersine`); kart kanıtlı olunca aşama kapanır.
 - **İndirme aşaması** (MOT-BAS-1d): `yh hat indirme ekle "<ad>" --tur paket|model|dosya|depo --adres …` aşamanın altına madde
@@ -1132,6 +1138,10 @@ Kod yazılmadan önce yapılacak her şey sırayla, Claude'un sorularıyla kurul
   geçirir (aynı konuda önceki karar CEVAP; `yh cevap` konuyu karar notuna yazar). Brandkit izi yoksa `yh hat kararlar istem`
   amaçtan 3 tasarım yönü istemi verir (sonda `YÖN n: ad — ruh` satırları); `yh hat kararlar yon --secenek ×3
   [--oneri] [--gerekce]` onları `tasarim` konusunda tek önerili soruya çevirir (MOT-BAS-43a; brandkit izi varsa reddeder).
+  İstem ad değiştir testini ve yasak tarif sözcüklerini (temiz, modern, şık, minimal) verir; `yon` bu sözcüğü taşıyan yönü
+  reddeder (MOT-BAS-72d, F-0039). `yh hat kararlar iz` yapay görünüm izlerini listeler; düzeltme kurulu tasarım skill'ine
+  (unslop önde) ya da kişiye devredilir, `yh sor` onayıyla; temiz ekran değiştirilmez. Yarım hatta `yh yarim yapi` arayüz
+  dosyası varsa derece satırı verir.
   Seçilen yön `yh hat kararlar brandkit --renk ana=#hex [--renk rol=#hex …] [--yazi baslik=…] [--olcu kose=8]` ile
   `tasarim-dili/` altına üç dosya olur (MOT-BAS-43b, `brandkit.py`, stdlib): `tokens.json` (DTCG 2025.10; her rol ana,
   ikincil, vurgu, yuzey, metin için 50–950 OKLCH merdiveni: ton sabit, açıklık sabit hedeflerde, doygunluk uçlarda kısık ve
