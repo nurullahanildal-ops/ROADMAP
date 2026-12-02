@@ -47,3 +47,4 @@ kod: MOT-KOS
   - dosyalar:: motor/yolharitasi/olay.py,tests/test_olay_kilit.py
   - sade:: Üç ajan aynı anda iş bitirince harita kilidi silinemiyor; yarışa dayanıklı olmalı.
   - bulundu:: mot-kos-77c
+  - oncelik:: P3

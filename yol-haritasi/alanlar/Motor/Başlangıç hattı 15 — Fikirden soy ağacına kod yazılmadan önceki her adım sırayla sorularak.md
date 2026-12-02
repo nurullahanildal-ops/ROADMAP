@@ -13,12 +13,13 @@ efor: opus-high
   - sade:: Depodaki testte kişinin bilgisayarındaki klasör yolu geçmez.
   - bulundu:: mot-hrt-45
   - kanit:: test 2070/2070 (tam takım); ruff temiz; mypy temiz; tests.test_gizlilik temiz (önceden tek kırmızı test); dosya: tests/test_heredoc_ters_bolu_85.py
-- [ ] **115** Önlem: Mock'lanan modül özniteliği tarayıcı korumasını deler [id:: mot-bas-115] ^mot-bas-115
+- [x] **115** Önlem: Mock'lanan modül özniteliği tarayıcı korumasını deler [id:: mot-bas-115] ^mot-bas-115
   - oncelik:: P1
   - ders:: Mock'lanan modül özniteliği tarayıcı korumasını deler
   - kaynak:: ders Mock'lanan modül özniteliği tarayıcı korumasını deler
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
+  - kanit:: test 2112/2112 (yeni 5/5) · dosya: tests/test_tarayici_korumasi_115.py · ruff temiz
 - [ ] **116** Önlem: Paralel iş ağacında ana kök denetimi işi görmez [id:: mot-bas-116] ^mot-bas-116
   - oncelik:: P1
   - ders:: Paralel iş ağacında ana kök denetimi işi görmez

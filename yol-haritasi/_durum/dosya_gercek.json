@@ -244,6 +244,9 @@
   "motor/yolharitasi/yuva.py",
   "tests/test_yuva_ozet_77a.py"
  ],
+ "MOT-KOS-77B": [
+  "motor/yolharitasi/kurulum.py"
+ ],
  "MOT-KOS-77C": [
   "tests/test_oto_genislik_77c.py"
  ],
