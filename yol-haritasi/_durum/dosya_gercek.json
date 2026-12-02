@@ -110,6 +110,9 @@
   "skills/yh/reference/hat.md",
   "tests/test_hat_amac_kisit_75a.py"
  ],
+ "MOT-BAS-75B": [
+  "skills/yh/reference/hat.md"
+ ],
  "MOT-BAS-83": [
   "tests/test_harita_vscode_onlem.py"
  ],

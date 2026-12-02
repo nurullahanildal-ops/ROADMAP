@@ -27,9 +27,10 @@ efor: opus-high
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
   - kanit:: test 2113/2113 OK; dosya: motor/yolharitasi/esdongu.py; dosya: tests/test_paralel_guvence_78.py (test_dal_farki_okunamazsa_birlesmez, düzeltmesiz düşüyor); ruff temiz, mypy temiz
-- [ ] **117** Şerit simülasyonu için yh komutu (cli bağlantısı) [id:: mot-bas-117] ^mot-bas-117
+- [x] **117** Şerit simülasyonu için yh komutu (cli bağlantısı) [id:: mot-bas-117] ^mot-bas-117
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/cli.py
   - sade:: Plan aşamasında şerit hesabını kişi tek komutla görebilsin.
   - bulundu:: mot-bas-111a
   - oncelik:: P3
+  - kanit:: test 2154/2154 OK; test_serit 15/15 (test_kisayol_komut: yh serit = kos plan --serit çıktısı); ruff temiz; mypy 129 dosya temiz; dosya: motor/yolharitasi/cli.py

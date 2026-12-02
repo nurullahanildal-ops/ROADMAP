@@ -58,11 +58,12 @@ Amaç: Sorgulama beyni, devir kartı ve dosya yeri düzeni.
   - kaynak:: [[F-0049 Sıkıştırma sonrası kurtarma izi]]
   - sade:: Sohbet kısaltılınca hangi bilginin özetten geri kurulduğu kayda geçer.
   - efor:: sonnet-medium
-  - [ ] **9a** Sıkıştırmadan sonraki ilk açılışta kurtarma olayı, test [id:: mot-bey-9a] ^mot-bey-9a
+  - [x] **9a** Sıkıştırmadan sonraki ilk açılışta kurtarma olayı, test [id:: mot-bey-9a] ^mot-bey-9a
     - kaynak:: [[F-0049 Sıkıştırma sonrası kurtarma izi]]
     - sade:: Sohbet kısaltıldıktan sonraki ilk açılışta bu olay ve süren iş kaydedilir.
     - efor:: sonnet-medium
     - oncelik:: P3
+    - kanit:: test tests.test_kanca_sikistirma 14/14 geçti (4 yeni KurtarmaOlayiTesti); tam takım 2163/2163 OK; ruff temiz; mypy temiz; dosya: motor/yolharitasi/kanca.py
   - [ ] **9b** Devir kartında yeniden kuruldu satırı, test [id:: mot-bey-9b] ^mot-bey-9b
     - kaynak:: [[F-0049 Sıkıştırma sonrası kurtarma izi]]
     - sade:: Oturum sonu kartı bilginin bir kısmının özetten geri kurulduğunu söyler.

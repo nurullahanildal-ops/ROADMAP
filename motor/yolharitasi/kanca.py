@@ -137,6 +137,8 @@ def _baslangic(girdi: dict[str, Any]) -> dict[str, Any] | None:
     with contextlib.suppress(OSError):  # MOT-KOS-3: yeni/temizlenen oturum önceki oturumun bağlam ölçümünü devralmaz
         (ayar.durum_dizini / "baglam.json").unlink(missing_ok=True)
     h = Harita.yukle(ayar)
+    with contextlib.suppress(Exception):  # kurtarma izi açılışı asla bozmaz
+        _kurtarma(ayar, h, girdi)
     yer = kaldigimiz_yer(ayar, h, "", imlece_al=False).splitlines()
     s = sayilar(h)
     ek = []
@@ -164,6 +166,26 @@ def _baslangic(girdi: dict[str, Any]) -> dict[str, Any] | None:
         "systemMessage": "\n".join(tanitim) if tanitim else f"yh: {metin.splitlines()[0][:200]}",
         "hookSpecificOutput": {"hookEventName": "SessionStart", "additionalContext": f"[yh kaldığımız yer]\n{metin}"},
     }
+
+
+def _kurtarma(ayar: Any, h: Any, girdi: dict[str, Any]) -> None:
+    """MOT-BEY-9a (F-0049): sıkıştırmadan sonraki ilk açılış (`source: compact`) günlüğe `kurtarma` yazar: yürüyen madde
+    ve ara kayıt yolu. Yalnız olay: imleç ve sıra değişmez. Kos sürücüsünde (`YH_KOS_SURUCU`) çalışmaz."""
+    if os.environ.get("YH_KOS_SURUCU") or girdi.get("source") != "compact":
+        return
+    from . import ara, olay, sahiplik
+
+    sid = saglayici.oturum_kimligi(girdi)
+    m = sahiplik.benim(ayar, h, sid) or sahiplik.benim(ayar, h, "")
+    yol = ara.ara_yolu(ayar, m.id) if m else None
+    olay.yaz(
+        ayar.durum_dizini,
+        "kurtarma",
+        oturum=sid or None,
+        id=m.id if m else None,
+        kod=m.kod if m else None,
+        ara=(yol.relative_to(ayar.kok) if yol.is_relative_to(ayar.kok) else yol).as_posix() if yol and yol.is_file() else None,
+    )
 
 
 def _ilk_oturum_olc(ayar: Any, oturum: str, token: int) -> None:

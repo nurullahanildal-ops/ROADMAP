@@ -42,7 +42,7 @@ efor: opus-high
     - dosyalar:: motor/yolharitasi/serit.py
     - kabul:: liste zamanlama bağımlılıkla; ağırlık olay günlüğündeki geçmiş süre (efor sınıfı medyanı), yoksa 1; sınaması geçmeyen projede tavan 1 gösterilir
     - kanit:: test 10/10 tests/test_serit.py; tam takım OK (unittest discover çıkış 0); ruff temiz; mypy temiz; dosya: motor/yolharitasi/serit.py
-    - bulunan:: 0/1
+    - bulunan:: 1/1
   - [x] **111b** Komut: kuru dalgaya plan kipi, dal ya da fikir için simülasyon [id:: mot-bas-111b] [dependsOn:: mot-bas-111a] ^mot-bas-111b
     - kaynak:: [[F-0054 Plan anında çakışmasız bölme ve dal başına ajan sayısı]]
     - sade:: Planın kaç ajanla yürüyebileceği tek komutla görülür.
