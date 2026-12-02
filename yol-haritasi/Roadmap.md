@@ -118,7 +118,7 @@ flowchart TD
 - -- **[[Plan yürütücü 13 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma|Plan yürütücü (13. parça)]]**
   - ~~[[Plan yürütücü 13 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-73|73 Sorgu düzeltmesi: MOT-KOS-64c test edilemez kabul: 'uygun']]~~
   - ~~[[Plan yürütücü 13 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-74|74 Sorgu düzeltmesi: MOT-KOS-71a test edilemez kabul: 'hızlı']]~~
-  - ★ [[Plan yürütücü 13 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-75|75 Otomatik genişlik]] · sıra 1
+  - -- [[Plan yürütücü 13 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-75|75 Otomatik genişlik]] · sıra 1
     - ▶ **[[Plan yürütücü 13 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-75a|75a Oto kip: paralel oto ve tavan, yuvalar çakışmasız hazır işe göre dolar, erken kapı oto kipte soru açmaz]]** · sıra 1
     - ★ [[Plan yürütücü 13 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-75b|75b Hız komutu: yh-kos hiz 1, 2, 3 ya da oto; koşu sürerken sonraki dolumda geçerli]] · sıra 2
     - ★ [[Plan yürütücü 13 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-75c|75c Limit duyarlı tavan: kullanım eşiği geçince tavan 1, sıfırlanınca geri]] · sıra 3

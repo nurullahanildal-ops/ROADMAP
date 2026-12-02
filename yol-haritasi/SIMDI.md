@@ -1,9 +1,9 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %94 (636 / 676 yaprak) · güncellendi 2026-12-02T15:22:29+03:00
+yol-haritasi · %94 (636 / 676 yaprak) · güncellendi 2026-12-02T15:25:01+03:00
 
-▶ **[[Plan yürütücü 13 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-75a|MOT-KOS-75a]]** Oto kip: paralel oto ve tavan, yuvalar çakışmasız hazır işe göre dolar, erken kapı oto kipte soru açmaz · sırada
+▶ **[[Plan yürütücü 13 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-75a|MOT-KOS-75a]]** Oto kip: paralel oto ve tavan, yuvalar çakışmasız hazır işe göre dolar, erken kapı oto kipte soru açmaz · yapılıyor
   Motor › Plan yürütücü (13. parça) › 75 › 75a
 
 ## Sırada

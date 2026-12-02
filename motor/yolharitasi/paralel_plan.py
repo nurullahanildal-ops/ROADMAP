@@ -140,8 +140,10 @@ def calistir(ayar: Ayar, n: int, soru_ac: bool = True) -> str:
     if not r["kapi_kapali"]:
         return t
     t += f"\nERKEN KAPI: ortalama < {ESIK}; paralel koşunun kazancı küçük"
-    if not soru_ac:
-        return t
+    from . import yuva
+
+    if not soru_ac or yuva.oto_mu(ayar):  # MOT-KOS-75a: oto kipte erken kapı soru açmaz
+        return t + (" · oto kip: soru açılmadı" if soru_ac else "")
     try:
         k = h.madde(KAPI_DUGUMU)
     except Exception:

@@ -16,13 +16,14 @@ kod: MOT-KOS
 - [ ] **75** Otomatik genişlik [id:: mot-kos-75] ^mot-kos-75
   - kaynak:: [[F-0053 Otomatik ajan sayısı çakışmasız iş varsa 2-3 ajan, yoksa 1]]
   - efor:: sonnet-medium
-  - [ ] **75a** Oto kip: paralel oto ve tavan, yuvalar çakışmasız hazır işe göre dolar, erken kapı oto kipte soru açmaz [id:: mot-kos-75a] ^mot-kos-75a
+  - [x] **75a** Oto kip: paralel oto ve tavan, yuvalar çakışmasız hazır işe göre dolar, erken kapı oto kipte soru açmaz [id:: mot-kos-75a] ^mot-kos-75a
     - kaynak:: [[F-0053 Otomatik ajan sayısı çakışmasız iş varsa 2-3 ajan, yoksa 1]]
     - sade:: Koşu kaç ajan çalışacağına kendisi karar verir; uygun iş yoksa tek ajanla sürer.
     - efor:: sonnet-medium
     - oncelik:: P1
     - dosyalar:: motor/yolharitasi/yuva.py, motor/yolharitasi/sahiplik.py, motor/yolharitasi/paralel_plan.py
     - kabul:: oto: yuva sayısı = tavan; paralel sınaması (78b) geçmemişse tavan 1 ve neden 'sınama yok / geçmedi'; açık sayı (paralel = N) kişinin seçimi, sınamasız da geçerli
+    - kanit:: test 2073/2073 geçti; test 3/3 tests/test_oto_yuva_75a.py; ruff temiz; mypy temiz; dosya: motor/yolharitasi/yuva.py, motor/yolharitasi/paralel_plan.py
   - [ ] **75b** Hız komutu: yh-kos hiz 1, 2, 3 ya da oto; koşu sürerken sonraki dolumda geçerli [id:: mot-kos-75b] [dependsOn:: mot-kos-75a] ^mot-kos-75b
     - kaynak:: [[F-0053 Otomatik ajan sayısı çakışmasız iş varsa 2-3 ajan, yoksa 1]]
     - sade:: Kişi en çok kaç ajan çalışacağını tek komutla değiştirir.

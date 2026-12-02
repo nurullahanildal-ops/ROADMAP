@@ -36,12 +36,39 @@ def yuva_no(oturum: str) -> int | None:
     return int(s) if s.isdigit() else None
 
 
-def genislik(ayar: Ayar) -> int:
-    """`[kos] paralel` (en az 1)."""
+OTO_TAVAN = 3  # `[kos] paralel = "oto"` iken varsayılan tavan (`[kos] tavan` ile değişir)
+
+
+def oto_mu(ayar: Ayar) -> bool:
+    """`[kos] paralel = "oto"`: yuva sayısını motor seçer (MOT-KOS-75a)."""
+    return str(ayar.ham.get("kos", {}).get("paralel", 1)).strip().lower() == "oto"
+
+
+def _tavan(ayar: Ayar) -> int:
     try:
-        return max(1, int(ayar.ham.get("kos", {}).get("paralel", 1)))
+        return max(1, int(ayar.ham.get("kos", {}).get("tavan", OTO_TAVAN)))
     except (TypeError, ValueError):
-        return 1
+        return OTO_TAVAN
+
+
+def genislik_neden(ayar: Ayar) -> tuple[int, str]:
+    """(yuva sayısı, neden). Açık sayı kişinin seçimidir, sınamasız da geçerli. Oto: sınama geçtiyse tavan, yoksa 1."""
+    if not oto_mu(ayar):
+        try:
+            return max(1, int(ayar.ham.get("kos", {}).get("paralel", 1))), "kişinin seçimi"
+        except (TypeError, ValueError):
+            return 1, "kişinin seçimi"
+    from . import paralel_sinama
+
+    ok, neden = paralel_sinama.gecti(ayar)
+    if ok:
+        return _tavan(ayar), f"oto: tavan {_tavan(ayar)} ({neden})"
+    return 1, f"oto: tavan 1, sınama yok / geçmedi ({neden})"
+
+
+def genislik(ayar: Ayar) -> int:
+    """`[kos] paralel` (en az 1) ya da oto kipte tavan / 1."""
+    return genislik_neden(ayar)[0]
 
 
 def _yuvalar(v: dict[str, Any]) -> dict[str, Any]:

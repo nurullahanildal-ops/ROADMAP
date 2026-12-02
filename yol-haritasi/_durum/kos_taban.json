@@ -638,5 +638,11 @@
 "yol-haritasi/_durum/olaylar.jsonl": "0f4b798dbaf9466f0162241a5156f48249c046b0",
 "yol-haritasi/alanlar/Motor/Verim ve güvence 4 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test.md": "c65db98b5f303b0e275a731a749f0e6bb16a74b0",
 "tests/test_sorgu_tara_adr.py": "?dc3ec66086a5642fc47a69960ca7b9fc20dbfb82"
+},
+"mot-kos-75a": {
+"motor/yolharitasi/brandkit_devir.py": "e0f53bea71314f4f11be414e4d5fc8a12954d1b1",
+"yol-haritasi/_durum/devir.md": "0e123bd596d0f7dee3461085814693d5036b04c3",
+"yol-haritasi/_durum/olaylar.jsonl": "96595546fd9136aa41bb0d8b582c5e7f07625ccc",
+"yol-haritasi/alanlar/Motor/Plan yürütücü 13 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma.md": "9e0f1ce25c09c2ae44577f201bc680e34f43426e"
 }
 }
