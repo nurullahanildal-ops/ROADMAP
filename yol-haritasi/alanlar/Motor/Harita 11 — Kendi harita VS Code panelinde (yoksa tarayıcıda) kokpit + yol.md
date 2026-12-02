@@ -27,3 +27,4 @@ kod: MOT-HRT
   - sade:: Testler çalışırken tarayıcıda boş sayfa açılmaz.
   - bulundu:: mot-kos-78
   - kanit:: test 2070/2070 (tam takım); ruff temiz; mypy temiz; tests.test_harita_sayfa: mock altında gerçek açıcı (webbrowser.get) çağrılmaz; eski kod mock altında gerçek açıcıya ulaşıyordu (mutasyon denemesi); dosya: motor/yolharitasi/harita_sayfa.py, tests/__init__.py
+  - bulunan:: 0/1

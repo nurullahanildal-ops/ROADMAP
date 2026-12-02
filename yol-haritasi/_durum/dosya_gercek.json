@@ -128,6 +128,20 @@
   "motor/yolharitasi/onaytur.py",
   "tests/test_onaytur.py"
  ],
+ "MOT-HRT-45": [
+  "motor/yolharitasi/cli.py",
+  "motor/yolharitasi/esdongu.py",
+  "motor/yolharitasi/fikir.py",
+  "motor/yolharitasi/harita_sayfa.py",
+  "motor/yolharitasi/paralel_sinama.py",
+  "motor/yolharitasi/paralel_sinir.py",
+  "skills/yh/reference/fikir.md",
+  "tests/__init__.py",
+  "tests/test_fikir_taslak_110.py",
+  "tests/test_harita_sayfa.py",
+  "tests/test_heredoc_ters_bolu_85.py",
+  "tests/test_paralel_guvence_78.py"
+ ],
  "MOT-KOS-63B": [
   "motor/yolharitasi/devir.py",
   "motor/yolharitasi/kos.py",

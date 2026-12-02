@@ -801,3 +801,6 @@
 {"zaman": "2026-12-02T15:09:11+03:00", "olay": "ekle", "id": "mot-bas-114", "ust": null, "bulundu": "MOT-HRT-45"}
 {"zaman": "2026-12-02T15:18:40+03:00", "olay": "sorgu", "eylem": "tara", "toplam": 0, "tasan": 0, "sayim": {"A": 0, "B": 0, "C": 0, "D": 0, "E": 0, "F": 0, "G": 0, "H": 0, "I": 0, "J": 0}}
 {"zaman": "2026-12-02T15:20:51+03:00", "olay": "bitti", "id": "mot-hrt-45", "kanit": "test 2070/2070 (tam takım); ruff temiz; mypy temiz; tests.test_harita_sayfa: mock altında gerçek açıcı (webbrowser.get) çağrılmaz; eski kod mock altında gerçek açıcıya ulaşıyordu (mutasyon denemesi); dosya: motor/yolharitasi/harita_sayfa.py, tests/__init__.py", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-12-02T15:20:51+03:00", "olay": "kos_commit", "id": "mot-hrt-45", "sha": "0013e6c", "dosya": 28, "onek": "yh elle"}
+{"zaman": "2026-12-02T15:21:00+03:00", "olay": "basla", "id": "mot-bas-114", "zorla": null, "oturum": "89de67b8-e968-408f-8ba7-1e8ac7b8383a", "cakisma_onayli": null}
+{"zaman": "2026-12-02T15:21:03+03:00", "olay": "bitti", "id": "mot-bas-114", "kanit": "test 2070/2070 (tam takım); ruff temiz; mypy temiz; tests.test_gizlilik temiz (önceden tek kırmızı test); dosya: tests/test_heredoc_ters_bolu_85.py", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
