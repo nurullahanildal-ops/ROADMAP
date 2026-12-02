@@ -33,7 +33,7 @@ ONDEN_EN_COK = 10  # sırası gelmemiş işlerden en çok kaç kişi kapısı pa
 REDDEDILEN_EN_COK = 20
 GUN_EN_COK = 30  # zaman çizelgesinde en son kaç gün
 AYRINTI_METIN = 400  # kabul / kanıt metni en çok bu uzunlukta
-KOD_DESEN = re.compile(r"[a-zçğıöşü]+-[a-zçğıöşü]+-\d+[a-z]*")
+KOD_DESEN = re.compile(r"\b[a-zçğıöşü]+-[a-zçğıöşü]+-\d+[a-z]*\b")
 DEGISEN_EN_COK = 20  # dosya listesi kısılır; sayı tam kalır
 
 
