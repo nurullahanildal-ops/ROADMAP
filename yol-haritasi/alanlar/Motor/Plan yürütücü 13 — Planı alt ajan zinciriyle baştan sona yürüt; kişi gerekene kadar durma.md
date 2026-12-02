@@ -73,7 +73,7 @@ kod: MOT-KOS
     - efor:: sonnet-medium
     - oncelik:: P1
     - dosyalar:: tests/test_oto_genislik_77c.py
-- [ ] **78** Paralel güvence: başka projede iş ağacı ve yazma sınırı [id:: mot-kos-78] ^mot-kos-78
+- [x] **78** Paralel güvence: başka projede iş ağacı ve yazma sınırı [id:: mot-kos-78] ^mot-kos-78
   - efor:: opus-high
   - kaynak:: [[F-0053 Otomatik ajan sayısı çakışmasız iş varsa 2-3 ajan, yoksa 1]]
   - sade:: Ajanlar başka projelerde de ayrı kopyalarında güvenle çalışır.
