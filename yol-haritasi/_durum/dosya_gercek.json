@@ -27,6 +27,10 @@
   "motor/yolharitasi/gorsel_kontrol.py",
   "tests/test_gorsel_kontrol_90.py"
  ],
+ "MOT-BAS-92": [
+  "motor/yolharitasi/koruma.py",
+  "tests/test_koruma.py"
+ ],
  "MOT-KOS-70A": [
   ".gitignore",
   "motor/yolharitasi/is_agaci.py",

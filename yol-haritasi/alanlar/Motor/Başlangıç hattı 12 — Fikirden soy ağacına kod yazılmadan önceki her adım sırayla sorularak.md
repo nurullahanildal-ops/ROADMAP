@@ -97,12 +97,13 @@ efor: opus-high
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
   - kanit:: test 19/19 tests.test_koruma (yeni test dahil), ruff temiz, mypy temiz; dosya: motor/yolharitasi/koruma.py
-- [ ] **93** Önlem: Mutasyon kopyası testleri depodaki motorla koşuyor [id:: mot-bas-93] ^mot-bas-93
+- [x] **93** Önlem: Mutasyon kopyası testleri depodaki motorla koşuyor [id:: mot-bas-93] ^mot-bas-93
   - oncelik:: P1
   - ders:: Mutasyon kopyası testleri depodaki motorla koşuyor
   - kaynak:: ders Mutasyon kopyası testleri depodaki motorla koşuyor
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
+  - kanit:: dosya: tests/__init__.py, tests/test_mutasyon_kopya_93.py; test 3/3 (test_mutasyon_kopya_93 + test_altsurec_kodlama); ruff temiz; tam paket 1930 testte kalan düşenler başka işten: test_gizlilik (test_heredoc_ters_bolu_85.py:11), 3 yük altı kararsız test tek başına geçti
 - [ ] **94** Önlem: mypy uvx ile Uygulama Denetimi'ne takılır [id:: mot-bas-94] ^mot-bas-94
   - oncelik:: P1
   - ders:: mypy uvx ile Uygulama Denetimi'ne takılır
