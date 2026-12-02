@@ -9,12 +9,13 @@ efor: opus-high
 - [ ] **110** Plan anında dosya listesi [id:: mot-bas-110] ^mot-bas-110
   - kaynak:: [[F-0054 Plan anında çakışmasız bölme ve dal başına ajan sayısı]]
   - efor:: sonnet-medium
-  - [ ] **110a** Fikir taslağında dosya listesi: taslak satırı dosyalar alır, yerleşen maddeye dosyalar alanı yazılır [id:: mot-bas-110a] ^mot-bas-110a
+  - [x] **110a** Fikir taslağında dosya listesi: taslak satırı dosyalar alır, yerleşen maddeye dosyalar alanı yazılır [id:: mot-bas-110a] ^mot-bas-110a
     - kaynak:: [[F-0054 Plan anında çakışmasız bölme ve dal başına ajan sayısı]]
     - sade:: Fikirden açılan her işin hangi dosyalara dokunacağı plan yazılırken belirlenir.
     - efor:: sonnet-medium
     - oncelik:: P3
     - dosyalar:: motor/yolharitasi/fikir.py
+    - kanit:: test 2070/2070 (tam takım); ruff temiz; mypy temiz; kod commit 0013e6c; tests.test_fikir_taslak_110: taslak satırı dosyalar ayrışır, yerleşen maddeye dosyalar:: yazılır; dosya: motor/yolharitasi/fikir.py
   - [ ] **110b** Maddeler aşamasında dosya kapısı: listesiz yaprak varken onay sorusu açılmaz, eksikler ve tahmin söylenir [id:: mot-bas-110b] ^mot-bas-110b
     - kaynak:: [[F-0054 Plan anında çakışmasız bölme ve dal başına ajan sayısı]]
     - sade:: Yeni projenin planı, her işin dosyaları yazılmadan onaya gitmez.

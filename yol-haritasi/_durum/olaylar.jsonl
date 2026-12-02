@@ -804,3 +804,6 @@
 {"zaman": "2026-12-02T15:20:51+03:00", "olay": "kos_commit", "id": "mot-hrt-45", "sha": "0013e6c", "dosya": 28, "onek": "yh elle"}
 {"zaman": "2026-12-02T15:21:00+03:00", "olay": "basla", "id": "mot-bas-114", "zorla": null, "oturum": "89de67b8-e968-408f-8ba7-1e8ac7b8383a", "cakisma_onayli": null}
 {"zaman": "2026-12-02T15:21:03+03:00", "olay": "bitti", "id": "mot-bas-114", "kanit": "test 2070/2070 (tam takım); ruff temiz; mypy temiz; tests.test_gizlilik temiz (önceden tek kırmızı test); dosya: tests/test_heredoc_ters_bolu_85.py", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-12-02T15:21:04+03:00", "olay": "kos_commit", "id": "mot-bas-114", "sha": "f53282c", "dosya": 11, "onek": "yh elle"}
+{"zaman": "2026-12-02T15:21:29+03:00", "olay": "basla", "id": "mot-bas-110a", "zorla": null, "oturum": "89de67b8-e968-408f-8ba7-1e8ac7b8383a", "cakisma_onayli": null}
+{"zaman": "2026-12-02T15:21:36+03:00", "olay": "bitti", "id": "mot-bas-110a", "kanit": "test 2070/2070 (tam takım); ruff temiz; mypy temiz; kod commit 0013e6c; tests.test_fikir_taslak_110: taslak satırı dosyalar ayrışır, yerleşen maddeye dosyalar:: yazılır; dosya: motor/yolharitasi/fikir.py", "tur": ["commit", "dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
