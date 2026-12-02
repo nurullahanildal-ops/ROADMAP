@@ -41,7 +41,7 @@ kod: MOT-KOS
     - dosyalar:: motor/yolharitasi/yuva.py, motor/yolharitasi/esdongu.py
     - kabul:: tavan iki pencereye bakar: 5 saatlik kullanım eşiği (vars. %80) ve haftalık hız (harcanan / geçen süre, kalan bütçe / kalan gün hızının önündeyse tavan bir iner); sıfırlanınca geri
     - kanit:: test 2088/2088 OK (tam koşu); test 6/6 tests/test_limit_tavan_75c.py; dosya: motor/yolharitasi/yuva.py (limit_tavani: 5 saat %80 eşik -> tavan 1, haftalık hız bütçe önünde -> tavan-1, resetsAt geçince geri); dosya: motor/yolharitasi/esdongu.py (her dolumda genislik_neden, değişince kos_tavan olayı); ruff + mypy temiz
-- [ ] **76** Dosyasız işin bloklamaması [id:: mot-kos-76] ^mot-kos-76
+- [x] **76** Dosyasız işin bloklamaması [id:: mot-kos-76] ^mot-kos-76
   - kaynak:: [[F-0053 Otomatik ajan sayısı çakışmasız iş varsa 2-3 ajan, yoksa 1]]
   - efor:: sonnet-medium
   - [x] **76a** Koşuda dosya tahmini: kesin liste yoksa seçim tahmini kullanır, tahminle başlayan iş çakışırsa seri döner [id:: mot-kos-76a] ^mot-kos-76a
@@ -51,13 +51,14 @@ kod: MOT-KOS
     - oncelik:: P1
     - dosyalar:: motor/yolharitasi/sahiplik.py, motor/yolharitasi/dosya_tahmin.py, motor/yolharitasi/paralel_plan.py
     - kanit:: test 6/6 tests/test_kos_tahmin_76a.py; tam paket ikinci koşu 2094 test FAIL/ERROR yok (ilk koşuda 1 kararsız hata, tekrarlanmadı); ruff temiz; mypy temiz; dosya: motor/yolharitasi/sahiplik.py, motor/yolharitasi/dosya_tahmin.py, motor/yolharitasi/paralel_plan.py
-  - [ ] **76b** Ucuz ajan turu: koşu başında dosyasız hazır işlere ucuz modelle dosya listesi, tahmin dosyasına yazılır [id:: mot-kos-76b] [dependsOn:: mot-kos-76a] ^mot-kos-76b
+  - [x] **76b** Ucuz ajan turu: koşu başında dosyasız hazır işlere ucuz modelle dosya listesi, tahmin dosyasına yazılır [id:: mot-kos-76b] [dependsOn:: mot-kos-76a] ^mot-kos-76b
     - kaynak:: [[F-0053 Otomatik ajan sayısı çakışmasız iş varsa 2-3 ajan, yoksa 1]]
     - sade:: Eski işlerin hangi dosyalara dokunacağı koşudan önce ucuz bir ajanla çıkarılır.
     - efor:: sonnet-medium
     - oncelik:: P1
     - dosyalar:: motor/yolharitasi/dosya_ajan.py, motor/yolharitasi/dosya_tahmin.py, motor/yolharitasi/esdongu.py, motor/yolharitasi/ice.py
     - kabul:: ucuz ajan turu koşu başında ve yarım projede içe aktarma (yh ice) sonrasında dosyasız hazır işlere çalışır; çıktı tahmin dosyasına, notlara değil
+    - kanit:: test 2099/2099 (tek ölçü testi test_2000_madde tam pakette yükten 2.36s>2.0s, tek başına OK); test_dosya_ajan_76b 5/5; ruff temiz; mypy temiz; dosya: motor/yolharitasi/dosya_ajan.py
 - [ ] **77** Görünürlük ve deneme [id:: mot-kos-77] ^mot-kos-77
   - kaynak:: [[F-0053 Otomatik ajan sayısı çakışmasız iş varsa 2-3 ajan, yoksa 1]]
   - efor:: sonnet-medium

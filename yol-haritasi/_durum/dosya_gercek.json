@@ -228,6 +228,11 @@
   "motor/yolharitasi/yuva.py",
   "tests/test_limit_tavan_75c.py"
  ],
+ "MOT-KOS-76A": [
+  "motor/yolharitasi/dosya_tahmin.py",
+  "motor/yolharitasi/paralel_plan.py",
+  "tests/test_kos_tahmin_76a.py"
+ ],
  "MOT-KOS-79": [
   "motor/yolharitasi/sahiplik.py",
   "tests/test_oto_cakisma_79.py"

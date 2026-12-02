@@ -286,6 +286,10 @@ def calistir(ayar: Ayar, uygula_: bool, olc_: bool) -> str:
     if olc_:
         return olc_metni(olc(ayar, h))
     s = uret(ayar, h)
+    from .dosya_ajan import ajan_tahmini  # MOT-KOS-76b: ucuz ajanın yanıtı sezgiyi ezer, yeniden üretimde kaybolmaz
+
+    acik = {m.kod.upper() for m in hazirlar(h)}
+    s.update({k: y for k, y in ajan_tahmini(ayar).items() if k in acik})
     satirlar = [f"dosya tahmini: {len(s)} açık madde için (dosyalar:: yazılı olmayanlar)"]
     for k in sorted(s)[:15]:
         satirlar.append(f"- {k}: {', '.join(s[k])}")
