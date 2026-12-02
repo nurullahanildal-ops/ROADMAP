@@ -52,10 +52,11 @@ efor: opus-high
     - efor:: sonnet-medium
     - oncelik:: P3
     - kanit:: test 11/11 (test_arayuz_iz_72a); ruff, mypy temiz; tam takımdaki tek hata test_gizlilik önceden var (başka oturumun tests/test_heredoc_ters_bolu_85.py dosyası); dosya: motor/yolharitasi/arayuz_iz.py
-  - [ ] **72b** `yh hat kararlar iz`: dosya:satır tarayıcı ve ağır / hafif / temiz derecesi, test [id:: mot-bas-72b] ^mot-bas-72b
+  - [x] **72b** `yh hat kararlar iz`: dosya:satır tarayıcı ve ağır / hafif / temiz derecesi, test [id:: mot-bas-72b] ^mot-bas-72b
     - kaynak:: [[F-0039 Yapay görünümlü arayüz denetimi]]
     - efor:: sonnet-medium
     - oncelik:: P3
+    - kanit:: test 9/9 (test_arayuz_tara_72b) + 11/11 (test_arayuz_iz_72a); tam takım 2018 testte tek hata test_gizlilik önceden var (başka oturumun tests/test_heredoc_ters_bolu_85.py); ruff, mypy temiz; dosya: motor/yolharitasi/arayuz_iz.py
   - [ ] **72c** Türkçe metin izleri sözlüğü, İngilizce ayrı, test [id:: mot-bas-72c] ^mot-bas-72c
     - kaynak:: [[F-0039 Yapay görünümlü arayüz denetimi]]
     - efor:: sonnet-medium

@@ -1,6 +1,6 @@
 """Yapay görünümlü arayüz iz listesi (MOT-BAS-72a, F-0039): görsel (CSS / HTML / JSX) ve metin izleri.
 
-Saf veri: tablo + doğrulama. Dosyaya yazmaz, ağa çıkmaz. Tarayıcı (`yh hat kararlar iz`) MOT-BAS-72b'de, Türkçe metin
+Tablo + doğrulama + salt okunur tarayıcı (`yh hat kararlar iz`, MOT-BAS-72b). Dosyaya yazmaz, ağa çıkmaz. Türkçe metin
 sözlüğünün genişlemesi ve İngilizce ayrı liste MOT-BAS-72c'de gelir. Yalnız belirlenebilir izler alınır: düzenli ifadeyle
 satırda yakalanabilen. Göze dayalı (yerleşim, tutarlılık) izler tabloya girmez.
 
@@ -10,7 +10,9 @@ Kaynak: iz listesi heydamir/unslop `signs.md`'den uyarlanıp Türkçeleştirildi
 from __future__ import annotations
 
 import re
+from collections.abc import Iterator
 from dataclasses import dataclass
+from pathlib import Path
 
 ATIF = "Uyarlanan iz listesi: heydamir/unslop, CC BY 4.0 (https://github.com/heydamir/unslop)"
 TURLER = ("gorsel", "metin")
@@ -137,3 +139,92 @@ def tur_izleri(tur: str) -> tuple[Iz, ...]:
 def eslesen(satir: str, izler: tuple[Iz, ...] = TUM) -> list[Iz]:
     """Bir satırda yakalanan izler (tablo sırasıyla)."""
     return [iz for iz in izler if iz.derle().search(satir)]
+
+
+# --- Tarayıcı (MOT-BAS-72b) ---------------------------------------------------------------------------------------------
+
+ATLA_DIZIN = frozenset({
+    ".git", "node_modules", "dist", "build", "out", ".next", ".nuxt", ".venv", "venv", "__pycache__", ".yh-is", "vendor",
+    "coverage", ".cache", "yol-haritasi",
+})
+AZAMI_BOYUT = 1_000_000
+TEMIZ_ONERI = (
+    "boşlukları tek ölçekte tut (4 ya da 8'in katları)",
+    "başlık ve gövde için en çok iki yazı ağırlığı kullan",
+    "ürün adını değiştir: ekran yine uyuyorsa ürüne özgü değil, şablona yakın",
+)
+
+
+@dataclass(frozen=True)
+class Bulgu:
+    """Bir izin yakalandığı yer: göreli dosya yolu (/ ayraçlı), satır numarası (1'den), iz."""
+
+    dosya: str
+    satir: int
+    iz: Iz
+
+
+def _dosyalar(yol: Path) -> Iterator[Path]:
+    if yol.is_file():
+        yield yol
+        return
+    for p in sorted(yol.rglob("*")):
+        if any(parca in ATLA_DIZIN for parca in p.relative_to(yol).parts[:-1]):
+            continue
+        if p.is_file() and p.suffix.lower() in METIN_UZANTI and ".min." not in p.name:
+            yield p
+
+
+def dosya_izleri(ad: str) -> tuple[Iz, ...]:
+    """Dosya uzantısına göre bakılacak izler: görsel izler yalnız arayüz dosyalarında, metin izleri metin dosyalarında da."""
+    uz = Path(ad).suffix.lower()
+    return tuple(iz for iz in TUM if uz in (GORSEL_UZANTI if iz.tur == "gorsel" else METIN_UZANTI))
+
+
+def tara(yol: Path, izler: tuple[Iz, ...] = TUM) -> list[Bulgu]:
+    """`yol` (dosya ya da klasör) altında izleri satır satır arar. Salt okunur; bağımlılık / derleme klasörleri, `.min.`
+    dosyalar ve 1 MB'tan büyükler atlanır. Sıra: dosya, satır, tablo sırası."""
+    kok = yol if yol.is_dir() else yol.parent
+    derli = {iz.kod: iz.derle() for iz in izler}
+    bulgular: list[Bulgu] = []
+    for p in _dosyalar(yol):
+        try:
+            if p.stat().st_size > AZAMI_BOYUT:
+                continue
+            metin = p.read_text(encoding="utf-8", errors="replace")
+        except OSError:
+            continue
+        bakilan = [iz for iz in dosya_izleri(p.name) if iz in izler]
+        goreli = p.relative_to(kok).as_posix()
+        for no, satir in enumerate(metin.splitlines(), 1):
+            bulgular += [Bulgu(goreli, no, iz) for iz in bakilan if derli[iz.kod].search(satir)]
+    return bulgular
+
+
+def derece(bulgular: list[Bulgu]) -> str:
+    """`agir`: en az bir ağır iz · `hafif`: yalnız hafif izler · `temiz`: iz yok."""
+    if any(b.iz.agirlik == "agir" for b in bulgular):
+        return "agir"
+    return "hafif" if bulgular else "temiz"
+
+
+DERECE_AD = {"agir": "ağır", "hafif": "hafif", "temiz": "temiz"}
+
+
+def rapor(yol: Path, bulgular: list[Bulgu] | None = None) -> str:
+    """`yh hat kararlar iz` çıktısı: derece satırı, `dosya:satır  [ağırlık] iz — açıklama → öneri` listesi; temizse en çok 3
+    küçük öneri. Düzeltme yapılmaz: kişi onayı ve tasarım skill'i ister (F-0039)."""
+    if bulgular is None:
+        bulgular = tara(yol)
+    d = derece(bulgular)
+    agir = sum(b.iz.agirlik == "agir" for b in bulgular)
+    satirlar = [f"yapay görünüm derecesi: {DERECE_AD[d]} ({len(bulgular)} iz, {agir} ağır) · {yol}"]
+    if d == "temiz":
+        satirlar.append("küçük öneriler:")
+        satirlar += [f"  - {o}" for o in TEMIZ_ONERI[:3]]
+    else:
+        for b in bulgular:
+            satirlar.append(f"  {b.dosya}:{b.satir}  [{DERECE_AD[b.iz.agirlik]}] {b.iz.kod} — {b.iz.aciklama} → {b.iz.oneri}")
+        satirlar.append("düzeltme kişi onayıyla, kurulu tasarım skill'inde yapılır; yh yalnız denetler")
+    satirlar.append(ATIF)
+    return "\n".join(satirlar)
