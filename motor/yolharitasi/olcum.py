@@ -44,6 +44,14 @@ def _zaman(deger: Any) -> datetime | None:
     return z if z.tzinfo else z.replace(tzinfo=UTC)
 
 
+def skill_adi(b: Any) -> str | None:
+    """`Skill` araç çağrısının skill adı (adsızsa "?"); başka araç bloğunda None."""
+    if not isinstance(b, dict) or b.get("type") != "tool_use" or b.get("name") != "Skill":
+        return None
+    girdi = b.get("input")
+    return str(girdi.get("skill") or "?") if isinstance(girdi, dict) else "?"
+
+
 def _dosya(yol: Path, kanca: Counter[str], mcp: Counter[str], skill: Counter[str], sinir: datetime | None) -> int:
     """Bir oturum dosyasını sayar; okunan kayıt sayısı döner. Bozuk satır atlanır."""
     sayilan = 0
@@ -80,9 +88,8 @@ def _dosya(yol: Path, kanca: Counter[str], mcp: Counter[str], skill: Counter[str
                 ad = str(b.get("name") or "")
                 if ad.startswith("mcp__"):
                     mcp[ad.split("__")[1]] += 1
-                elif ad == "Skill":
-                    girdi = b.get("input")
-                    skill[str(girdi.get("skill") or "?") if isinstance(girdi, dict) else "?"] += 1
+                elif (sk := skill_adi(b)) is not None:
+                    skill[sk] += 1
     return sayilan
 
 
@@ -122,3 +129,197 @@ def metin(r: dict[str, Any], en_cok: int = 8) -> str:
     if r["skill"]:
         st.append("skill çağrı: " + ", ".join(f"{a} {n}" for a, n in list(r["skill"].items())[:en_cok]))
     return " · ".join(st)
+
+
+# --- Skill sağlığı (MOT-KOS-64a, F-0051): skill başına deneme sonucu ve token; eşikte sorun + süzgeçli soru ---
+
+SKILL_EN_AZ = 3  # skill başına en az bu kadar sonuçlu deneme yoksa eşik bakılmaz
+SKILL_ORAN_ESIGI = 0.5  # kapanmayan deneme oranı bu değere ulaşınca kişiye sorulur
+SKILL_TOKEN_KATI = 2.0  # ortalama token, skill'siz denemelerin ortalamasının bu katına ulaşınca kişiye sorulur
+SKILLSIZ = "(skill yok)"
+SORU_OLAYI = "skill_soru"
+SKILL_SECENEKLERI = (
+    "Güncelle: skill-creator eval ile ölç, açıklamayı ve talimatı düzelt",
+    "Olduğu gibi kalsın",
+    "Bu projede kullanma",
+)
+
+
+def _basari(k: dict[str, Any]) -> bool | None:
+    """Koşu denemesinin sonucu: `kos_kaydet` tamam başarılı, `kos_deneme` başarısız; soru / iptal / bölme sayılmaz."""
+    if k.get("olay") == "kos_deneme":
+        return False
+    if k.get("olay") == "kos_kaydet" and k.get("sonuc") == "tamam":
+        return True
+    return None
+
+
+def skill_sagligi(kayit: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
+    """Olay günlüğündeki koşu denemeleri skill başına: `deneme`, `basarisiz`, `oran`, `ort_token`, `madde` (son başarısız,
+    yoksa son madde kimliği). Denemenin `skill` alanı (işçi oturumunda çağrılan skill adları) sonucuyla birleşir; boş liste
+    skill'siz denemedir ve `SKILLSIZ` anahtarında taban olur, alanı olmayan eski olay sayılmaz. `skill_soru` olayı o skill'in
+    sayacını sıfırlar: soru sorulduktan sonra yalnız yeni denemeler sayılır."""
+    ham: dict[str, dict[str, Any]] = {}
+    for k in kayit:
+        if k.get("olay") == SORU_OLAYI and k.get("skill"):
+            ham.pop(str(k["skill"]), None)
+            continue
+        basari = _basari(k)
+        sk = k.get("skill")
+        if basari is None or not isinstance(sk, list):
+            continue
+        for ad in [str(x) for x in sk] or [SKILLSIZ]:
+            d = ham.setdefault(ad, {"deneme": 0, "basarisiz": 0, "token": [], "madde": "", "basarisiz_madde": ""})
+            d["deneme"] += 1
+            kid = str(k.get("id") or "")
+            d["madde"] = kid or d["madde"]
+            if not basari:
+                d["basarisiz"] += 1
+                d["basarisiz_madde"] = kid or d["basarisiz_madde"]
+            if isinstance(k.get("token"), int | float):
+                d["token"].append(float(k["token"]))
+    return {
+        ad: {
+            "deneme": d["deneme"],
+            "basarisiz": d["basarisiz"],
+            "oran": round(d["basarisiz"] / d["deneme"], 2),
+            "ort_token": round(sum(d["token"]) / len(d["token"])) if d["token"] else None,
+            "madde": d["basarisiz_madde"] or d["madde"],
+        }
+        for ad, d in ham.items()
+    }
+
+
+def esik_asanlar(saglik: dict[str, dict[str, Any]]) -> list[tuple[str, str]]:
+    """Eşiği aşan skill'ler ve düz neden: en az `SKILL_EN_AZ` deneme ve kapanmayan oranı ≥ `SKILL_ORAN_ESIGI` ya da
+    ortalama token ≥ skill'siz taban × `SKILL_TOKEN_KATI` (taban da en az `SKILL_EN_AZ` deneme ister)."""
+    taban = saglik.get(SKILLSIZ)
+    taban_token = taban["ort_token"] if taban and taban["deneme"] >= SKILL_EN_AZ else None
+    sonuc = []
+    for ad, d in sorted(saglik.items()):
+        if ad == SKILLSIZ or d["deneme"] < SKILL_EN_AZ:
+            continue
+        neden = []
+        if d["oran"] >= SKILL_ORAN_ESIGI:
+            neden.append(f"{d['deneme']} denemenin {d['basarisiz']}'i kapanmadı")
+        if taban_token and d["ort_token"] and d["ort_token"] >= SKILL_TOKEN_KATI * taban_token:
+            kat = f"{d['ort_token'] / taban_token:.1f}".replace(".", ",")
+            neden.append(f"ortalama {d['ort_token']} token, skill'siz işlerin {kat} katı")
+        if neden:
+            sonuc.append((ad, "; ".join(neden)))
+    return sonuc
+
+
+def skill_metni(saglik: dict[str, dict[str, Any]], en_cok: int = 8) -> str:
+    """`yh kos olcum` için kısa döküm: skill başına deneme, kapanmayan, ortalama token."""
+    if not saglik:
+        return ""
+    sirali = sorted(saglik.items(), key=lambda x: (x[0] == SKILLSIZ, -x[1]["oran"], x[0]))[:en_cok]
+    return "skill sağlığı: " + ", ".join(
+        f"{a} {d['basarisiz']}/{d['deneme']} kapanmadı" + (f" ~{d['ort_token']} token" if d["ort_token"] else "")
+        for a, d in sirali
+    )
+
+
+def skill_denetle(ayar: Ayar, kayit: list[dict[str, Any]] | None = None) -> list[str]:
+    """Eşiği aşan her skill için `skill` türü sorun açar (çözüm maddesi P2, başarısız madde bağlanmaz) ve çözüm maddesinde
+    süzgeçli soru sorar: "bu skill güncellensin mi?". Önceki karar varsa süzgeç cevaplar, madde `[?]` olmaz. Skill dosyasına
+    dokunmaz: güncellemeyi kişi onayıyla ana oturum yapar. Döner: kişiye gösterilecek satırlar."""
+    from . import islem, olay, suzgec
+    from .harita import Harita
+    from .hata import YhHata
+
+    kayit = kayit if kayit is not None else olay.oku(ayar.durum_dizini)
+    saglik = skill_sagligi(kayit)
+    satirlar: list[str] = []
+    for ad, neden in esik_asanlar(saglik):
+        h = Harita.yukle(ayar)
+        if any(s.durum == "acik" and s.tur == "skill" and f"«{ad}»" in s.baslik for s in h.sorunlar.values()):
+            continue
+        try:
+            m = h.madde(saglik[ad]["madde"])
+        except YhHata:
+            continue
+        s = islem.sorun(
+            ayar, m.id, f"Skill sağlığı: «{ad}» eşik aştı", "skill", cozum="yeni",
+            belirti=f"{neden} (eşik: en az {SKILL_EN_AZ} deneme, kapanmayan ≥ %{round(SKILL_ORAN_ESIGI * 100)} "
+            f"ya da token ≥ skill'siz × {SKILL_TOKEN_KATI:g})",
+        )
+        soru = f"«{ad}» skill'i kullanılan işlerde {neden}. Bu skill güncellensin mi?"
+        r = suzgec.suz(ayar, soru, s["cozum"], list(SKILL_SECENEKLERI), SKILL_SECENEKLERI[0], konu="skill")
+        olay.yaz(ayar.durum_dizini, SORU_OLAYI, skill=ad, sorun=s["sorun"], id=m.id, sonuc=r.karar)
+        cevap = f"soru {s['cozum']} (yh sor bekleyen_sorular)" if r.karar == "SOR" else f"önceki karar: {r.metin}"
+        satirlar.append(f"SKILL «{ad}»: {neden}; sorun {s['sorun']}, {cevap}")
+    return satirlar
+
+
+# --- Tekrarlayan iş türünde skill üretme önerisi (MOT-KOS-64b, F-0051) ---
+
+URETIM_EN_AZ = 5  # aynı iş türünde skill'siz biten bu kadar iş birikince skill üretimi önerilir
+URETIM_OLAYI = "skill_uretim_soru"
+URETIM_SECENEKLERI = (
+    "Üret: skill-creator ile bu iş türü için proje skill'i kur",
+    "Gerek yok, skill'siz sürsün",
+    "Sonra sor",
+)
+
+
+def is_turu(kimlik: str) -> str:
+    """İş türü = madde kimliğinin alan öneki (`be-ses-12` → `be-ses`); numarasız kimlik olduğu gibi kalır."""
+    ad = kimlik.lower()
+    on, _, son = ad.rpartition("-")
+    return on if on and son.isdigit() else ad
+
+
+def tekrar_turleri(kayit: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
+    """Skill'siz (boş `skill` listeli) biten işler iş türü başına: `sayi`, `madde` (son iş). Alanı olmayan eski olay sayılmaz;
+    `skill_uretim_soru` olayı o türün sayacını sıfırlar, aynı iş iki kez sayılmaz."""
+    ham: dict[str, dict[str, Any]] = {}
+    for k in kayit:
+        if k.get("olay") == URETIM_OLAYI and k.get("tur"):
+            ham.pop(str(k["tur"]), None)
+            continue
+        kid = str(k.get("id") or "")
+        if not kid or _basari(k) is not True or k.get("skill") != []:
+            continue
+        d = ham.setdefault(is_turu(kid), {"sayi": 0, "kimlikler": set(), "madde": ""})
+        if kid not in d["kimlikler"]:
+            d["kimlikler"].add(kid)
+            d["sayi"] += 1
+        d["madde"] = kid
+    return {t: {"sayi": d["sayi"], "madde": d["madde"]} for t, d in ham.items()}
+
+
+def uretim_adaylari(kayit: list[dict[str, Any]]) -> list[tuple[str, int]]:
+    """Skill üretimi önerilecek iş türleri: (tür, skill'siz biten iş sayısı), sayısı en az `URETIM_EN_AZ` olanlar."""
+    return sorted((t, d["sayi"]) for t, d in tekrar_turleri(kayit).items() if d["sayi"] >= URETIM_EN_AZ)
+
+
+def uretim_oner(ayar: Ayar, kayit: list[dict[str, Any]] | None = None) -> list[str]:
+    """Her aday iş türü için `skill` türü sorun açar ve süzgeçli soru sorar: "bu iş türü için skill üretilsin mi?".
+    Skill'i kendisi üretmez: üretimi kişi onayıyla ana oturum skill-creator ile yapar. Döner: kişiye gösterilecek satırlar."""
+    from . import islem, olay, suzgec
+    from .harita import Harita
+    from .hata import YhHata
+
+    kayit = kayit if kayit is not None else olay.oku(ayar.durum_dizini)
+    turler = tekrar_turleri(kayit)
+    satirlar: list[str] = []
+    for tur, sayi in uretim_adaylari(kayit):
+        h = Harita.yukle(ayar)
+        if any(s.durum == "acik" and s.tur == "skill" and f"«{tur}» iş türü" in s.baslik for s in h.sorunlar.values()):
+            continue
+        try:
+            m = h.madde(turler[tur]["madde"])
+        except YhHata:
+            continue
+        s = islem.sorun(
+            ayar, m.id, f"Skill önerisi: «{tur}» iş türü tekrarlıyor", "skill", cozum="yeni",
+            belirti=f"{sayi} iş skill'siz bitti (eşik: {URETIM_EN_AZ}); aynı tür işe özel skill süreyi kısaltabilir",
+        )
+        soru = f"«{tur}» iş türünde {sayi} iş skill'siz bitti. Bu tür için skill üretilsin mi?"
+        r = suzgec.suz(ayar, soru, s["cozum"], list(URETIM_SECENEKLERI), URETIM_SECENEKLERI[0], konu="skill")
+        olay.yaz(ayar.durum_dizini, URETIM_OLAYI, tur=tur, sorun=s["sorun"], id=m.id, sonuc=r.karar)
+        cevap = f"soru {s['cozum']} (yh sor bekleyen_sorular)" if r.karar == "SOR" else f"önceki karar: {r.metin}"
+        satirlar.append(f"SKILL ÖNERİSİ «{tur}»: {sayi} iş skill'siz; sorun {s['sorun']}, {cevap}")
+    return satirlar

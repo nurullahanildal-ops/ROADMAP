@@ -1492,6 +1492,7 @@ def kaydet(ayar: Ayar, kimlik: str, ozet: str = "", kullanim: dict[str, Any] | N
 
     try:  # MOT-KOS-64a: skill sağlığı eşiği aşıldıysa sorun + süzgeçli soru; hata kaydı bozmaz
         tavan += olcum_mod.skill_denetle(ayar)
+        tavan += olcum_mod.uretim_oner(ayar)  # MOT-KOS-64b
     except Exception as e:  # noqa: BLE001
         tavan.append(f"UYARI skill sağlığı ölçülemedi: {e}"[:160])
     return sonuc + "".join(f"\n{u}" for u in tavan)

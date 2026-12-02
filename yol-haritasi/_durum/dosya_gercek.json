@@ -89,6 +89,12 @@
   "motor/yolharitasi/yapilanlar.py",
   "tests/test_bayrak_gorunur_63b.py"
  ],
+ "MOT-KOS-64A": [
+  "docs/TASARIM.md",
+  "motor/yolharitasi/kos.py",
+  "tests/test_saglayici.py",
+  "tests/test_skill_saglik_64a.py"
+ ],
  "MOT-KOS-66": [
   "tests/test_kos.py"
  ],
