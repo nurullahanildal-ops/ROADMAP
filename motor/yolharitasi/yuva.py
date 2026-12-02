@@ -8,6 +8,7 @@
 
 from __future__ import annotations
 
+import json
 import threading
 import time
 from collections.abc import Callable
@@ -39,9 +40,46 @@ def yuva_no(oturum: str) -> int | None:
 OTO_TAVAN = 3  # `[kos] paralel = "oto"` iken varsayılan tavan (`[kos] tavan` ile değişir)
 
 
+HIZ_DOSYASI = "kos_hiz.json"  # MOT-KOS-75b: `yh kos hiz` ile kişinin anlık seçimi; `[kos] paralel`ın önüne geçer
+HIZ_DEGERLERI = ("1", "2", "3", "oto")
+HIZ_AZAMI = 3  # en büyük sayı değeri
+
+
+def hiz_yolu(ayar: Ayar) -> Path:
+    return ayar.durum_dizini / HIZ_DOSYASI
+
+
+def hiz_oku(ayar: Ayar) -> str | None:
+    """`yh kos hiz` ile yazılan değer (`1` `2` `3` `oto`); yoksa / bozuksa None (`[kos] paralel` geçerli)."""
+    try:
+        v = json.loads(hiz_yolu(ayar).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    d = str(v.get("hiz", "")).strip().lower() if isinstance(v, dict) else ""
+    return d if d in HIZ_DEGERLERI else None
+
+
+def hiz_yaz(ayar: Ayar, deger: str, saat: Callable[[], float] = time.time) -> str:
+    """Hızı yaz; koşu sürerken sürücü bir sonraki dolumda okur. Dönüş: kişiye kısa satır. Geçersiz değerde ValueError."""
+    d = str(deger).strip().lower()
+    if d not in HIZ_DEGERLERI:
+        raise ValueError(f"hız {', '.join(HIZ_DEGERLERI)} olmalı: {deger!r}")
+    yol = hiz_yolu(ayar)
+    yol.parent.mkdir(parents=True, exist_ok=True)
+    yol.write_text(json.dumps({"hiz": d, "zaman": saat()}, ensure_ascii=False) + "\n", encoding="utf-8")
+    n, neden = genislik_neden(ayar)
+    return f"hız: {d} · şu an {n} ajan ({neden}) · koşu sürüyorsa sonraki dolumda geçerli"
+
+
+def _paralel(ayar: Ayar) -> str:
+    """Geçerli paralel değeri: önce `yh kos hiz`, yoksa `[kos] paralel`."""
+    h = hiz_oku(ayar)
+    return h if h is not None else str(ayar.ham.get("kos", {}).get("paralel", 1)).strip().lower()
+
+
 def oto_mu(ayar: Ayar) -> bool:
-    """`[kos] paralel = "oto"`: yuva sayısını motor seçer (MOT-KOS-75a)."""
-    return str(ayar.ham.get("kos", {}).get("paralel", 1)).strip().lower() == "oto"
+    """`[kos] paralel = "oto"` ya da `yh kos hiz oto`: yuva sayısını motor seçer (MOT-KOS-75a/b)."""
+    return _paralel(ayar) == "oto"
 
 
 def _tavan(ayar: Ayar) -> int:
@@ -55,7 +93,7 @@ def genislik_neden(ayar: Ayar) -> tuple[int, str]:
     """(yuva sayısı, neden). Açık sayı kişinin seçimidir, sınamasız da geçerli. Oto: sınama geçtiyse tavan, yoksa 1."""
     if not oto_mu(ayar):
         try:
-            return max(1, int(ayar.ham.get("kos", {}).get("paralel", 1))), "kişinin seçimi"
+            return max(1, int(_paralel(ayar))), "kişinin seçimi"
         except (TypeError, ValueError):
             return 1, "kişinin seçimi"
     from . import paralel_sinama

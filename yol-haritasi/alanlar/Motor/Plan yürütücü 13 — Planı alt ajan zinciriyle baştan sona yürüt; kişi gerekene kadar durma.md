@@ -24,12 +24,15 @@ kod: MOT-KOS
     - dosyalar:: motor/yolharitasi/yuva.py, motor/yolharitasi/sahiplik.py, motor/yolharitasi/paralel_plan.py
     - kabul:: oto: yuva sayısı = tavan; paralel sınaması (78b) geçmemişse tavan 1 ve neden 'sınama yok / geçmedi'; açık sayı (paralel = N) kişinin seçimi, sınamasız da geçerli
     - kanit:: test 2073/2073 geçti; test 3/3 tests/test_oto_yuva_75a.py; ruff temiz; mypy temiz; dosya: motor/yolharitasi/yuva.py, motor/yolharitasi/paralel_plan.py
-  - [ ] **75b** Hız komutu: yh-kos hiz 1, 2, 3 ya da oto; koşu sürerken sonraki dolumda geçerli [id:: mot-kos-75b] [dependsOn:: mot-kos-75a] ^mot-kos-75b
+    - bulunan:: 1/1
+  - [x] **75b** Hız komutu: yh-kos hiz 1, 2, 3 ya da oto; koşu sürerken sonraki dolumda geçerli [id:: mot-kos-75b] [dependsOn:: mot-kos-75a] ^mot-kos-75b
     - kaynak:: [[F-0053 Otomatik ajan sayısı çakışmasız iş varsa 2-3 ajan, yoksa 1]]
     - sade:: Kişi en çok kaç ajan çalışacağını tek komutla değiştirir.
     - efor:: sonnet-medium
     - oncelik:: P1
     - dosyalar:: motor/yolharitasi/yuva.py, motor/yolharitasi/esdongu.py, motor/yolharitasi/cli.py, commands/yh-kos.md
+    - kanit:: test 6/6: tests/test_hiz_75b (3 kez üst üste geçti); ruff temiz; mypy temiz; dosya: motor/yolharitasi/yuva.py
+    - bulunan:: 0/1
   - [ ] **75c** Limit duyarlı tavan: kullanım eşiği geçince tavan 1, sıfırlanınca geri [id:: mot-kos-75c] [dependsOn:: mot-kos-75b] ^mot-kos-75c
     - kaynak:: [[F-0053 Otomatik ajan sayısı çakışmasız iş varsa 2-3 ajan, yoksa 1]]
     - sade:: Kullanım sınırına yaklaşınca ajan sayısı kendiliğinden azalır.

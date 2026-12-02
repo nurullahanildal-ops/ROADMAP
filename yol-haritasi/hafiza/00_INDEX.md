@@ -56,3 +56,4 @@
 - [[İş ağacında proje kimliği klasör adından alınmaz]] — Ayrı git worktree'de tam test: 7 test düşer (gizlilik, bekçi, kanıt 'terim' redd
 - [[Mock'lanan modül özniteliği tarayıcı korumasını deler]] — Her tam test koşusunda tarayıcıda file:///…/yol-haritasi/x.html sekmesi açılıyor
 - [[Paralel iş ağacında ana kök denetimi işi görmez]] — Paralel koşuda işçi listesi dışındaki dosyalara yazabiliyordu; yazma sınırı hiç 
+- [[Tekrar eden ret testler geçmemiş ; hata önceden varsa `yh ko]] — TASLAK: 3 kez: testler geçmemiş: ; hata önceden varsa `yh kos onceki-test` ile doğrula, 

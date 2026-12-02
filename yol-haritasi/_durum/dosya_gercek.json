@@ -218,5 +218,9 @@
  "MOT-KOS-75A": [
   "motor/yolharitasi/paralel_plan.py",
   "motor/yolharitasi/yuva.py"
+ ],
+ "MOT-KOS-79": [
+  "motor/yolharitasi/sahiplik.py",
+  "tests/test_oto_cakisma_79.py"
  ]
 }
