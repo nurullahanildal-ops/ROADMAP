@@ -37,7 +37,7 @@ kod: MOT-KOS
   - bulundu:: mot-kos-79
   - oncelik:: P3
   - kanit:: test 20/20 (4 kopya x 5 tur, 71c+77a aynı anda, 0 kırmızı); test 2168/2168 tam; ruff+mypy temiz; neden: sürücü yarışı (kapalı ama birleşmemiş iş sahiplikte görünmüyordu, esdongu._birlesmeyen_cakisma) + test zamanlaması (0.4 sn uyku yerine buluşma bariyeri); yeni test ayrı sınıfta (77a miras alıp gorulen'siz koşuyordu); dosya: motor/yolharitasi/esdongu.py; dosya: tests/test_esdongu_71c.py; kalan risk: harita kilidi Windows WinError 32 (MOT-KOS-83, önceki 2 koşuda 20'de 1); 72b aynı zamanlama sorunu MOT-KOS-85
-  - bulunan:: 0/3
+  - bulunan:: 1/3
 - [ ] **81** Paralel koşuda iş kapanışı arada kayboluyor (sahte işçiyle 5-6 iş, 2-3 yuva) [id:: mot-kos-81] ^mot-kos-81
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/esdongu.py,motor/yolharitasi/islem.py
@@ -50,13 +50,14 @@ kod: MOT-KOS
   - sade:: Üç ajan aynı anda iş bitirince harita kilidi silinemiyor; yarışa dayanıklı olmalı.
   - bulundu:: mot-kos-77c
   - oncelik:: P3
-- [ ] **83** Windows: harita kilidi silinemezse kalıcı kalıyor; sonraki her yazıcı 60 sn bekleyip düşüyor [id:: mot-kos-83] ^mot-kos-83
+- [x] **83** Windows: harita kilidi silinemezse kalıcı kalıyor; sonraki her yazıcı 60 sn bekleyip düşüyor [id:: mot-kos-83] ^mot-kos-83
   - kabul:: olay.Kilit: 4 iş parçacığı x 300 al-bırak 0 hata, kilit dosyası kalmaz (WinError 32'de unlink yeniden denenir ya da okuma paylaşımlı); test
   - efor:: opus-high
   - oncelik:: P2
   - dosyalar:: motor/yolharitasi/olay.py,tests/test_olay.py
   - sade:: Kilit dosyası okunurken silinemiyor, kilit kalıyor; sonra her yazma reddediliyor.
   - bulundu:: mot-kos-80
+  - kanit:: test 2172/2172 OK (unittest discover); tests/test_olay.py 4/4 OK: 4 iş parçacığı x 300 al-bırak 0 hata 0 çakışma, kilit dosyası kalmıyor (5 tekrar OK; düzeltme öncesi aynı test 10 dk takıldı); ruff temiz, mypy 129 dosya temiz; dosya: motor/yolharitasi/olay.py
 - [ ] **84** Çakışmadan sonra tek başına yeniden yapılıp kapanan işin dalı (yh/is/KOD) silinmiyor [id:: mot-kos-84] ^mot-kos-84
   - kabul:: seri yeniden deneme kapanınca dal yh/is/KOD kalkar; test_birlesim_cakismasi dal listesini de denetler
   - efor:: sonnet-medium

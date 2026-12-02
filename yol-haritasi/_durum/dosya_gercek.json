@@ -297,5 +297,9 @@
  "MOT-KOS-79": [
   "motor/yolharitasi/sahiplik.py",
   "tests/test_oto_cakisma_79.py"
+ ],
+ "MOT-KOS-80": [
+  "motor/yolharitasi/esdongu.py",
+  "tests/test_esdongu_71c.py"
  ]
 }
