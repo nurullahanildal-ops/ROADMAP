@@ -14,11 +14,12 @@ efor: opus-high
   - dosyalar:: skills/yh/reference/sorgula.md
   - sade:: Kullanıcıya gösterilen yönerge yeni seçim kuralını anlatır.
   - kanit:: test: 11 tests OK (test_sorgu, test_hat_bolum, test_sorgu_tara_adr); dosya: skills/yh/reference/sorgula.md
-- [ ] **71a** Sinyal tablosu `arac_sinyal.py` (kanca, MCP, LSP, alt ajan, skill; kategori ≤2; kurulu olan atlanır) ve test [id:: mot-bas-71a] ^mot-bas-71a
+- [x] **71a** Sinyal tablosu `arac_sinyal.py` (kanca, MCP, LSP, alt ajan, skill; kategori ≤2; kurulu olan atlanır) ve test [id:: mot-bas-71a] ^mot-bas-71a
   - ust:: mot-bas-71
   - kaynak:: [[F-0037 Araç denetimi v2 proje analizine göre gerekli ve gereksiz araç]]
   - efor:: sonnet-medium
   - oncelik:: P3
+  - kanit:: test 32/32 (test_arac_sinyal_71a 7/7 + arac testleri); ruff, mypy temiz; dosya: motor/yolharitasi/arac_sinyal.py
 - [ ] **71b** Envanter: proje kancaları, skill'ler, ajanlar; kullanıcı düzeyi salt okunur öneri ve test [id:: mot-bas-71b] ^mot-bas-71b
   - ust:: mot-bas-71
   - kaynak:: [[F-0037 Araç denetimi v2 proje analizine göre gerekli ve gereksiz araç]]

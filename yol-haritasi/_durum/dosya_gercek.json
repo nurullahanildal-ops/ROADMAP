@@ -100,6 +100,11 @@
   "motor/yolharitasi/olcum.py",
   "tests/test_skill_uretim_64b.py"
  ],
+ "MOT-KOS-64C": [
+  "motor/yolharitasi/hat.py",
+  "motor/yolharitasi/kos.py",
+  "tests/test_paket_skill_64c.py"
+ ],
  "MOT-KOS-66": [
   "tests/test_kos.py"
  ],
