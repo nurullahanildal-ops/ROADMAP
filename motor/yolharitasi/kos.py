@@ -1156,7 +1156,7 @@ def grup_esleri(ayar: Ayar, h: Harita, m: Madde, en_cok: int) -> list[Madde]:
 
 
 OLCULEMEDI = "ölçülemedi"
-OLCUM_ALANLARI = ("arac", "token", *(ad for ad, _ in BILESENLER), "model")
+OLCUM_ALANLARI = ("arac", "token", *(ad for ad, _ in BILESENLER), "model", "skill")  # skill: MOT-KOS-64a
 
 
 def _depo_yolu(kok: Path, aday: str) -> str | None:
@@ -1296,6 +1296,10 @@ def olcum_ozeti(ayar: Ayar, olaylar: list[dict[str, Any]] | None = None) -> str:
         modeller = Counter(str(k["model"]) for k in g if k.get("model"))
         if modeller:
             satirlar.append("  model: " + ", ".join(f"{m} {n}" for m, n in modeller.most_common(3)))
+    from . import olcum as olcum_mod
+
+    if sk := olcum_mod.skill_metni(olcum_mod.skill_sagligi(kayit)):  # MOT-KOS-64a
+        satirlar.append(sk)
     metin = "\n".join(satirlar)
     b = metin.encode("utf-8")
     return metin if len(b) <= 3072 else b[:3068].decode("utf-8", errors="ignore") + " …"
@@ -1484,6 +1488,12 @@ def kaydet(ayar: Ayar, kimlik: str, ozet: str = "", kullanim: dict[str, Any] | N
     2,5 M'de uyar, durdurma yok). İlk satır ve `model: … · efor: …` biçimi değişmez: sürücü onu okur."""
     tavan: list[str] = []
     sonuc = _kaydet(ayar, kimlik, ozet, kullanim, tavan)
+    from . import olcum as olcum_mod
+
+    try:  # MOT-KOS-64a: skill sağlığı eşiği aşıldıysa sorun + süzgeçli soru; hata kaydı bozmaz
+        tavan += olcum_mod.skill_denetle(ayar)
+    except Exception as e:  # noqa: BLE001
+        tavan.append(f"UYARI skill sağlığı ölçülemedi: {e}"[:160])
     return sonuc + "".join(f"\n{u}" for u in tavan)
 
 

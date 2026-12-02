@@ -52,11 +52,12 @@ kod: MOT-KOS
 - [ ] **64** Skill yaşam döngüsü [id:: mot-kos-64] ^mot-kos-64
   - kaynak:: [[F-0051 Skill yaşam döngüsü işe göre üret, ölç, engelleyeni yakala]]
   - efor:: sonnet-medium
-  - [ ] **64a** Skill sağlığı ölçümü ve eşikte kişiye güncelleme sorusu, test [id:: mot-kos-64a] ^mot-kos-64a
+  - [x] **64a** Skill sağlığı ölçümü ve eşikte kişiye güncelleme sorusu, test [id:: mot-kos-64a] ^mot-kos-64a
     - kaynak:: [[F-0051 Skill yaşam döngüsü işe göre üret, ölç, engelleyeni yakala]]
     - efor:: opus-high
     - sade:: Bir beceri kullanılan işlerde başarısızlık artarsa kişiye güncelleme sorulur.
     - oncelik:: P3
+    - kanit:: test 8/8 (tests/test_skill_saglik_64a.py) + saglayici 24/24 ok; tam koşu 1964 test: 1961 geçti, test_gizlilik önceden var (yh kos onceki-test HEAD'de de FAIL), test_limit_dur_71d yükte kararsız (tek başına 2/2 OK), test_saglayici alan listesi güncellendi; ruff temiz; mypy temiz; dosya: motor/yolharitasi/olcum.py, motor/yolharitasi/kos.py, motor/yolharitasi/saglayici.py, motor/yolharitasi/islem.py, tests/test_skill_saglik_64a.py, tests/test_saglayici.py, docs/TASARIM.md
   - [ ] **64b** Tekrarlayan iş türünde skill üretme önerisi, test [id:: mot-kos-64b] ^mot-kos-64b
     - kaynak:: [[F-0051 Skill yaşam döngüsü işe göre üret, ölç, engelleyeni yakala]]
     - efor:: sonnet-medium

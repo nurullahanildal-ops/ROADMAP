@@ -83,6 +83,12 @@
   "motor/yolharitasi/onaytur.py",
   "tests/test_onaytur.py"
  ],
+ "MOT-KOS-63B": [
+  "motor/yolharitasi/devir.py",
+  "motor/yolharitasi/kos.py",
+  "motor/yolharitasi/yapilanlar.py",
+  "tests/test_bayrak_gorunur_63b.py"
+ ],
  "MOT-KOS-66": [
   "tests/test_kos.py"
  ],

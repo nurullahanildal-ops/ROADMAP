@@ -176,7 +176,8 @@ class AyiklamaTest(unittest.TestCase):
         assert eski is not None and yeni is not None
         self.assertEqual(kos.olcum_metni(kos._olcum_alani(eski)), "1 araç çağrısı · 15 girdi token'ı")
         alan = kos._olcum_alani(yeni)
-        self.assertEqual(set(alan), {"arac", "token", "girdi", "cache_okuma", "cache_yazma", "cikti", "model"})
+        # skill: MOT-KOS-64a, denemede çağrılan skill adları (boş liste = skill'siz)
+        self.assertEqual(set(alan), {"arac", "token", "girdi", "cache_okuma", "cache_yazma", "cikti", "model", "skill"})
         self.assertEqual(
             kos.olcum_metni(alan),
             "1 araç çağrısı · 15 girdi token'ı (yeni 3 · önbellek okuma 10 · önbellek yazma 2 · çıktı 5 · claude-x)",
