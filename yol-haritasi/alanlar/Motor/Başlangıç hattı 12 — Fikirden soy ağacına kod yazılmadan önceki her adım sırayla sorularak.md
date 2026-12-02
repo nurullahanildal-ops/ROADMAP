@@ -69,12 +69,13 @@ efor: opus-high
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
   - kanit:: test 3/3 — tests/test_kanit_bosluk_88.py; dosya: tests/test_kanit_bosluk_88.py
-- [ ] **89** Önlem: Kaynak düzenlemede Bash heredoc ters bölüyü yutar; yeni test adı var olan dosyayı ezebilir [id:: mot-bas-89] ^mot-bas-89
+- [x] **89** Önlem: Kaynak düzenlemede Bash heredoc ters bölüyü yutar; yeni test adı var olan dosyayı ezebilir [id:: mot-bas-89] ^mot-bas-89
   - oncelik:: P1
   - ders:: Kaynak düzenlemede Bash heredoc ters bölüyü yutar; yeni test
   - kaynak:: ders Kaynak düzenlemede Bash heredoc ters bölüyü yutar; yeni test
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
+  - kanit:: test 147/147 haritaveri testleri; test tests/test_kaynak_kontrol_karakteri_89.py 2/2; dosya: motor/yolharitasi/haritaveri.py; dosya: tests/test_kaynak_kontrol_karakteri_89.py
 - [ ] **90** Önlem: Kişinin görseli varken ajan varsayımı düzeni değiştirmez [id:: mot-bas-90] ^mot-bas-90
   - oncelik:: P1
   - ders:: Kişinin görseli varken ajan varsayımı düzeni değiştirmez

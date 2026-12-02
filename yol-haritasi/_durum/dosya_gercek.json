@@ -17,6 +17,9 @@
   "motor/yolharitasi/kanit.py",
   "tests/test_kanit_bosluklu_yol_87.py"
  ],
+ "MOT-BAS-88": [
+  "tests/test_kanit_bosluk_88.py"
+ ],
  "MOT-KOS-70A": [
   ".gitignore",
   "motor/yolharitasi/is_agaci.py",
