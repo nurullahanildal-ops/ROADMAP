@@ -191,6 +191,21 @@ class OtoCommitTesti(GitDepoTesti):
         self.assertIn("yh elle:", git(self.kok, "log", "-1", "--format=%s"))
         self.assertGreaterEqual(c["kalan"], 2)
 
+    def test_commit_edilen_kodun_iceri_aktardigi_yeni_dosya_da_girer(self) -> None:
+        """MOT-BAS-92: içe aktarılan izlenmeyen kardeş dosya atlanırsa temiz klonda ImportError olur."""
+        kimlik = islem.ekle(self.ayar, "BE-KOS", "Kodlu iş", alanlar={"dosyalar": "src/"})
+        git(self.kok, "add", "-A")
+        git(self.kok, "commit", "-q", "-m", "madde")
+        (self.kok / "src").mkdir(exist_ok=True)
+        (self.kok / "src" / "ana.py").write_text("from . import yeni_kardes\n", encoding="utf-8")
+        (self.kok / "yeni_kardes.py").write_text("z = 3\n", encoding="utf-8")
+        (self.kok / "ilgisiz.py").write_text("w = 4\n", encoding="utf-8")
+        islem.bitti(self.ayar, kimlik, "test 1/1")
+        giren = git(self.kok, "show", "--name-only", "--format=", "HEAD").splitlines()
+        self.assertIn("src/ana.py", giren)
+        self.assertIn("yeni_kardes.py", giren, "içe aktarılan yeni dosya girer")
+        self.assertNotIn("ilgisiz.py", giren, "içe aktarılmayan girmez")
+
     def test_ayar_kapaliyken_commit_yok(self) -> None:
         t = self.kok / ".yolharitasi.toml"
         t.write_text(t.read_text(encoding="utf-8") + "\n[commit]\noto = false\n", encoding="utf-8", newline="\n")

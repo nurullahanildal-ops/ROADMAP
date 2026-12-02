@@ -136,6 +136,10 @@ def ihlal_izi(ayar: Ayar, once: dict[str, Any]) -> str | None:
     if once.get("stash", -1) >= 0 and sonra["stash"] >= 0 and sonra["stash"] != once["stash"]:
         return f"stash sayısı {once['stash']} → {sonra['stash']}"
     if once.get("reflog") and sonra["reflog"] and sonra["reflog"] != once["reflog"]:
+        from .is_birlestir import surucu_birlesimi
+
+        if surucu_birlesimi(ayar, once["reflog"]):  # MOT-KOS-71a: sürücünün kendi iş dalı birleşimi ihlal değil
+            return None
         rc, s = _git(ayar.kod_kok, "reflog", "-n", "5", "--format=%gs")
         return f"HEAD hareket etti: {s.splitlines()[0][:80] if rc == 0 and s else '?'}"
     return None
@@ -263,6 +267,35 @@ def madde_mesaji(m: Madde, onek: str = "yh") -> str:
     )
 
 
+def bagli_yeni_dosyalar(ayar: Ayar, yollar: list[str]) -> list[str]:
+    """Commit'e girecek `.py` dosyalarının içe aktardığı, ama git'in henüz izlemediği `.py` dosyaları (MOT-BAS-92).
+    Yoksa HEAD temiz klonda ImportError verir. Gizli / dış dosya alınmaz; yalnız içe aktarma satırı sayılır."""
+    import re
+
+    rc, cikti = _git(ayar.kod_kok, "ls-files", "--others", "--exclude-standard", "-z", "--", "*.py")
+    if rc != 0 or not cikti:
+        return []
+    yeni = [y.replace("\\", "/") for y in cikti.split("\0") if y]
+    yeni = [y for y in yeni if not gizli_mi(y) and not _disarida(y) and y not in yollar]
+    metin = ""
+    for y in yollar:
+        if y.endswith(".py"):
+            with contextlib.suppress(OSError):
+                metin += (ayar.kod_kok / y).read_text(encoding="utf-8", errors="replace") + "\n"
+    if not metin or not yeni:
+        return []
+    bulunan = []
+    for y in yeni:
+        ad = re.escape(y.rsplit("/", 1)[-1][:-3])
+        kalip = (
+            r"^\s*(?:from\s+[\w.]*\b{ad}\b\s+import"
+            r"|from\s+[\w.]+\s+import\s+[^\n]*\b{ad}\b|import\s+[^\n]*\b{ad}\b)"
+        )
+        if re.search(kalip.replace("{ad}", ad), metin, re.M):
+            bulunan.append(y)
+    return sorted(bulunan)
+
+
 def oto_commit(ayar: Ayar, m: Madde, yollar: list[str], onek: str = "yh") -> str | None:
     """Maddenin yolları tek commit (açık dala, K-0140): `git add` + `commit --only`; gizli dosya ayıklanır. Push yok.
     Dönüş kısa sha ya da None (yol yok / hata: olay yazılır)."""
@@ -274,6 +307,10 @@ def oto_commit(ayar: Ayar, m: Madde, yollar: list[str], onek: str = "yh") -> str
         olay.yaz(ayar.durum_dizini, "oto_commit_gizli", id=m.id, dosya=ayiklanan[:10])
     if not temiz:
         return None
+    ek = bagli_yeni_dosyalar(ayar, temiz)  # MOT-BAS-92: commit'lenen kodun içe aktardığı izlenmeyen kardeş dosya
+    if ek:
+        olay.yaz(ayar.durum_dizini, "oto_commit_bagli", id=m.id, dosya=ek[:10])
+        temiz = sorted(set(temiz) | set(ek))
     mesaj = madde_mesaji(m, onek)
     rc, hata = _git(ayar.kod_kok, "add", "-A", "--", *temiz)
     if rc == 0:

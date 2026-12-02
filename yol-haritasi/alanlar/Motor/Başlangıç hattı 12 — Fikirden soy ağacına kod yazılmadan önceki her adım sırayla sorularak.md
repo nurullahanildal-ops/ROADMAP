@@ -90,12 +90,13 @@ efor: opus-high
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
   - kanit:: test 202/202 (test_kos + test_baglam_pencere); dosya: tests/test_kos.py
-- [ ] **92** Önlem: Koşu commit'i yeni dosyayı atlayabiliyor; temiz klonda motor kırık kalır [id:: mot-bas-92] ^mot-bas-92
+- [x] **92** Önlem: Koşu commit'i yeni dosyayı atlayabiliyor; temiz klonda motor kırık kalır [id:: mot-bas-92] ^mot-bas-92
   - oncelik:: P1
   - ders:: Koşu commit'i yeni dosyayı atlayabiliyor; temiz klonda motor
   - kaynak:: ders Koşu commit'i yeni dosyayı atlayabiliyor; temiz klonda motor
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
+  - kanit:: test 19/19 tests.test_koruma (yeni test dahil), ruff temiz, mypy temiz; dosya: motor/yolharitasi/koruma.py
 - [ ] **93** Önlem: Mutasyon kopyası testleri depodaki motorla koşuyor [id:: mot-bas-93] ^mot-bas-93
   - oncelik:: P1
   - ders:: Mutasyon kopyası testleri depodaki motorla koşuyor
