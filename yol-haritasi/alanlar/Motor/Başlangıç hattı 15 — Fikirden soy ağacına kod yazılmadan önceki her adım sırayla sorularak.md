@@ -20,9 +20,10 @@ efor: opus-high
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
   - kanit:: test 2112/2112 (yeni 5/5) · dosya: tests/test_tarayici_korumasi_115.py · ruff temiz
-- [ ] **116** Önlem: Paralel iş ağacında ana kök denetimi işi görmez [id:: mot-bas-116] ^mot-bas-116
+- [x] **116** Önlem: Paralel iş ağacında ana kök denetimi işi görmez [id:: mot-bas-116] ^mot-bas-116
   - oncelik:: P1
   - ders:: Paralel iş ağacında ana kök denetimi işi görmez
   - kaynak:: ders Paralel iş ağacında ana kök denetimi işi görmez
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
+  - kanit:: test 2113/2113 OK; dosya: motor/yolharitasi/esdongu.py; dosya: tests/test_paralel_guvence_78.py (test_dal_farki_okunamazsa_birlesmez, düzeltmesiz düşüyor); ruff temiz, mypy temiz

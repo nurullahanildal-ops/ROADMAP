@@ -202,6 +202,23 @@ class SurucuTesti(GitKasa):
         self.assertEqual(self.kosu[kx], 2, "ihlal eden iş ana kökte yeniden koştu")
         self.assertEqual((self.a.kok / "motor" / "zz_b.py").read_text(encoding="utf-8"), f"{ky}\n", "ihlal birleşmedi")
 
+    def test_dal_farki_okunamazsa_birlesmez(self) -> None:
+        """MOT-BAS-116: denetim işi göremiyorsa (dal farkı yok) sessizce geçmez; iş birleşmez, seri yeniden koşar."""
+        from unittest import mock
+
+        x, y = self.ekle("motor/zz_a.py"), self.ekle("motor/zz_b.py")
+        kx, ky = self.harita().madde(x).kod, self.harita().madde(y).kod
+        self.yavas.add(ky)
+        asil = paralel_sinir.dal_farki
+        with mock.patch.object(
+            paralel_sinir, "dal_farki", side_effect=lambda k, kod: None if kod == kx else asil(k, kod)
+        ):
+            son = self.calistir()
+        h = self.harita()
+        self.assertEqual([h.madde(i).kutu for i in (x, y)], ["x", "x"], son)
+        self.assertEqual([e["id"] for e in self.olaylar("yazma_denetlenemedi")], [x])
+        self.assertEqual(self.kosu[kx], 2, "denetlenemeyen iş birleşmedi, ana kökte yeniden koştu")
+
     def test_sahipsiz_dosya_genisler_ve_birlesir(self) -> None:
         x, y = self.ekle("motor/zz_a.py"), self.ekle("motor/zz_b.py")
         kx = self.harita().madde(x).kod

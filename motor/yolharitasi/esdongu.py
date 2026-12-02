@@ -253,6 +253,14 @@ class Dongu:
 
         ayar = self.ayar
         fark = paralel_sinir.dal_farki(ayar.kok, m.kod)
+        if fark is None:  # MOT-BAS-116: dal farkı okunamadı: denetim körse birleşim yok (sessiz geçiş = sınır kapalı)
+            olay.yaz(ayar.durum_dizini, "yazma_denetlenemedi", id=m.id)
+            ara.ekle(
+                ayar, m.kod, m.kod, f"yazma sınırı denetlenemedi: dal {is_agaci.dal(m.kod)} farkı okunamadı",
+                sirada="tek başına (seri) yeniden yap",
+            )
+            is_agaci.kapat(ayar.kok, m.kod)
+            return [("dal farkı okunamadı", "denetim")]
         if not fark:
             return []
         h = Harita.yukle(ayar)
