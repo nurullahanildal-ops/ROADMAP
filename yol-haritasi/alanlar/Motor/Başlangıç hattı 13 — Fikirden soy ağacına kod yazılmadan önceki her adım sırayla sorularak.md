@@ -83,12 +83,13 @@ efor: opus-high
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
   - kanit:: test_toplama_arac 7/7 OK; ruff temiz; mypy temiz; dosya: motor/yolharitasi/toplama_arac.py, motor/yolharitasi/cli.py, tests/test_toplama_arac.py
-- [ ] **108** Önlem: Windows'ta pid canlılığı os.kill ile sorulmaz [id:: mot-bas-108] ^mot-bas-108
+- [x] **108** Önlem: Windows'ta pid canlılığı os.kill ile sorulmaz [id:: mot-bas-108] ^mot-bas-108
   - oncelik:: P1
   - ders:: Windows'ta pid canlılığı os.kill ile sorulmaz
   - kaynak:: ders Windows'ta pid canlılığı os.kill ile sorulmaz
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
+  - kanit:: test: tests/test_pid_canli_108.py 5/5 geçti; ruff temiz; dosya: tests/test_pid_canli_108.py
 - [ ] **109** Önlem: İş ağacında proje kimliği klasör adından alınmaz [id:: mot-bas-109] ^mot-bas-109
   - oncelik:: P1
   - ders:: İş ağacında proje kimliği klasör adından alınmaz

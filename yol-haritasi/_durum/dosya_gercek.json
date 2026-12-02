@@ -20,6 +20,11 @@
  "MOT-BAS-106": [
   "tests/test_sablon_ust_duzey.py"
  ],
+ "MOT-BAS-107": [
+  "motor/yolharitasi/cli.py",
+  "motor/yolharitasi/toplama_arac.py",
+  "tests/test_toplama_arac.py"
+ ],
  "MOT-BAS-83": [
   "tests/test_harita_vscode_onlem.py"
  ],
