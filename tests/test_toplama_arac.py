@@ -36,6 +36,21 @@ class AracDenetimTesti(unittest.TestCase):
         s = toplama_arac.denetle(_bul(set()))
         self.assertEqual(sum(1 for x in s if not x["var"]), 3)
 
+    def test_denetim_acikken_imza_uyarisi(self) -> None:
+        """MOT-BAS-107: Akıllı Uygulama Denetimi açıksa kurulum adımından önce imza uyarısı."""
+        s = toplama_arac.denetle(_bul({"git", "uvx"}))
+        m = toplama_arac.metin(s, True)
+        self.assertIn("Get-AuthenticodeSignature", m)
+        self.assertLess(m.index("Get-AuthenticodeSignature"), m.index("Node.js"))
+        self.assertNotIn("Get-AuthenticodeSignature", toplama_arac.metin(s, False))
+        self.assertNotIn("Get-AuthenticodeSignature", toplama_arac.metin(s))
+
+    def test_akilli_denetim_okunamazsa_none(self) -> None:
+        from unittest import mock
+
+        with mock.patch.object(toplama_arac.sys, "platform", "linux"):
+            self.assertIsNone(toplama_arac.akilli_denetim())
+
     def test_kurmaz(self) -> None:
         import subprocess
         from unittest import mock

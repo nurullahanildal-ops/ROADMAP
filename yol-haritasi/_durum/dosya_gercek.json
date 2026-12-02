@@ -17,6 +17,9 @@
   "motor/yolharitasi/kanit.py",
   "tests/test_kanit_onceki_hata_105.py"
  ],
+ "MOT-BAS-106": [
+  "tests/test_sablon_ust_duzey.py"
+ ],
  "MOT-BAS-83": [
   "tests/test_harita_vscode_onlem.py"
  ],

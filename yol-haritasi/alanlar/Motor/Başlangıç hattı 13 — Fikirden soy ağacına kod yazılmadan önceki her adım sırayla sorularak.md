@@ -76,12 +76,13 @@ efor: opus-high
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
   - kanit:: test: tests/test_sablon_ust_duzey.py 2 test geçti, test_faktor_tablo 5 geçti; ruff temiz; mypy temiz; dosya: tests/test_sablon_ust_duzey.py
-- [ ] **107** Önlem: Dış araç kurulumu önermeden önce imza ve Akıllı Uygulama Denetimi bakılır [id:: mot-bas-107] ^mot-bas-107
+- [x] **107** Önlem: Dış araç kurulumu önermeden önce imza ve Akıllı Uygulama Denetimi bakılır [id:: mot-bas-107] ^mot-bas-107
   - oncelik:: P1
   - ders:: Dış araç kurulumu önermeden önce imza ve Akıllı Uygulama Den
   - kaynak:: ders Dış araç kurulumu önermeden önce imza ve Akıllı Uygulama Den
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
+  - kanit:: test_toplama_arac 7/7 OK; ruff temiz; mypy temiz; dosya: motor/yolharitasi/toplama_arac.py, motor/yolharitasi/cli.py, tests/test_toplama_arac.py
 - [ ] **108** Önlem: Windows'ta pid canlılığı os.kill ile sorulmaz [id:: mot-bas-108] ^mot-bas-108
   - oncelik:: P1
   - ders:: Windows'ta pid canlılığı os.kill ile sorulmaz

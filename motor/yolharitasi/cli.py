@@ -697,7 +697,7 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
     elif a.komut == "toplama-arac":
         from . import toplama_arac
 
-        print(toplama_arac.metin(toplama_arac.denetle()))
+        print(toplama_arac.metin(toplama_arac.denetle(), toplama_arac.akilli_denetim()))
     elif a.komut == "toplama-envanter":
         import json
 

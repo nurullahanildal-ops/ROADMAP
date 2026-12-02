@@ -8,6 +8,7 @@ Yalnız arar ve söyler. Hiçbir şey kurmaz, indirmez; kurulum kişiye sorulur 
 from __future__ import annotations
 
 import shutil
+import sys
 from collections.abc import Callable
 from typing import Any
 
@@ -47,13 +48,36 @@ def denetle(bul: Callable[[str], str | None] = shutil.which) -> list[dict[str, A
     return sonuc
 
 
-def metin(sonuc: list[dict[str, Any]]) -> str:
-    """Kişiye düz Türkçe özet; eksik varsa kurulum adımı ve 'kurmadım, ister misin' sorusu."""
+def akilli_denetim() -> bool | None:
+    """Akıllı Uygulama Denetimi açık mı (yalnız okur). Windows dışında ya da okunamazsa None (MOT-BAS-107)."""
+    if sys.platform != "win32":
+        return None
+    try:
+        import winreg
+
+        with winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE, r"SYSTEM\CurrentControlSet\Control\CI\Policy") as k:
+            deger, _ = winreg.QueryValueEx(k, "VerifiedAndReputablePolicyState")
+    except OSError:
+        return None
+    return int(deger) == 1
+
+
+def metin(sonuc: list[dict[str, Any]], denetim: bool | None = None) -> str:
+    """Kişiye düz Türkçe özet; eksik varsa kurulum adımı ve 'kurmadım, ister misin' sorusu.
+
+    `denetim` True ise (Akıllı Uygulama Denetimi açık) kurulum önerisinden önce imza uyarısı gelir:
+    imzasız exe / msi engellenir; indirilen dosyada `Get-AuthenticodeSignature` bakılır (MOT-BAS-107).
+    """
     satirlar = [("var   " if s["var"] else "YOK   ") + f"{s['ad']} — {s['ne']}" for s in sonuc]
     eksik = [s for s in sonuc if not s["var"]]
     if not eksik:
         return "\n".join(satirlar + ["Hepsi kurulu; toplama adımları sürebilir."])
     satirlar.append("")
+    if denetim:
+        satirlar.append(
+            "Akıllı Uygulama Denetimi açık: imzasız exe / msi engellenir. İndirdiğin dosyada önce "
+            "`Get-AuthenticodeSignature <dosya>` bak; NotSigned ise kurma, mevcut araçla yol bul."
+        )
     satirlar.append("Eksikler ve kurulum adımı (hiçbiri kurulmadı):")
     satirlar += [f"- {s['ad']}: {s['kurulum']}" for s in eksik]
     satirlar.append("Kurmamı ister misin? Sen onaylamadan kurmam.")
