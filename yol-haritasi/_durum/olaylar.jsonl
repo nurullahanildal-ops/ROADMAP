@@ -678,3 +678,15 @@
 {"zaman": "2026-12-02T12:21:08+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261202-122108", "sha": "227b37d96c", "neden": "MOT-BAS-75a öncesi"}
 {"zaman": "2026-12-02T12:57:44+03:00", "olay": "bitti", "id": "mot-bas-75a", "kanit": "test 4/4 (tests/test_hat_amac_kisit_75a.py: hat.md amaç aşamasında Kısıtlar [süre, donanım / platform, bütçe, yasal] ve Var olan malzeme [not, prototip, tasarım, eski kod] başlıkları, tur başına en çok 4 soru + kalan sonraki turda, konu amac ve kanıt satırı değişmedi); dosya: skills/yh/reference/hat.md; tam takım 2050 testte 1 hata ilgisiz, önceden var: test_gizlilik (tests/test_heredoc_ters_bolu_85.py:11)", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
 {"zaman": "2026-12-02T12:57:58+03:00", "olay": "kos_kaydet", "id": "mot-bas-75a", "sonuc": "tamam", "ozet": "durum: bitti · Proje başlarken artık süre, donanım, bütçe sınırları ve elde olan malzeme de soruluyor; tur başına dört soru sınırı korunuyor.", "arac": 23, "token": 129151, "girdi": 6, "cache_okuma": 127283, "cache_yazma": 1862, "cikti": 1532, "model": "claude-haiku-5-5,claude-sonnet-5-5", "skill": [], "kademe": "sonnet-medium", "deneme": 1, "isabet": {"onerilen": 0, "okunan": 8, "ortak": 0, "eksik": 8, "okunmayan": 0, "eksik_ornek": ["README.md", "docs/TASARIM.md", "motor/yolharitasi/hat.py", "skills/yh/reference/hat.md", "tests/test_bas36_belge.py"]}, "sure": 2211}
+{"zaman": "2026-12-02T12:57:59+03:00", "olay": "kos_commit", "id": "mot-bas-75a", "sha": "604bac9", "dosya": 13, "onek": "yh kos"}
+{"zaman": "2026-12-02T12:57:59+03:00", "olay": "kos_sur_tur", "id": "mot-bas-75a", "sonuc": "TAMAM"}
+{"zaman": "2026-12-02T12:58:08+03:00", "olay": "kos_sur_bitti", "neden": "DUR dur isteği (kişi döndü)"}
+{"zaman": "2026-12-02T13:23:22+03:00", "olay": "kisi_commit", "ad": "MOT-BAS-62", "sha": "5a48889", "dosya": 1}
+{"zaman": "2026-12-02T13:23:22+03:00", "olay": "kisi_commit", "ad": "MOT-HRT-5d", "sha": "5e04f66", "dosya": 1}
+{"zaman": "2026-12-02T13:23:22+03:00", "olay": "kisi_commit", "ad": "MOT-KOS-43", "sha": "2e7694c", "dosya": 1}
+{"zaman": "2026-12-02T13:23:22+03:00", "olay": "kisi_commit", "ad": "MOT-KOS-50b", "sha": "f96f857", "dosya": 1}
+{"zaman": "2026-12-02T13:23:22+03:00", "olay": "kisi_commit", "ad": "MOT-KOS-67b", "sha": "9e97d0f", "dosya": 1}
+{"zaman": "2026-12-02T13:23:22+03:00", "olay": "kisi_commit", "ad": "MOT-SRG-3", "sha": "755143f", "dosya": 1}
+{"zaman": "2026-12-02T13:23:22+03:00", "olay": "kisi_commit", "ad": "MOT-VRM-6b-1", "sha": "46830e1", "dosya": 1}
+{"zaman": "2026-12-02T13:23:22+03:00", "olay": "kisi_commit", "ad": "YAY-HER-1n-2", "sha": "7edd3f1", "dosya": 2}
+{"zaman": "2026-12-02T13:23:22+03:00", "olay": "kisi_commit", "ad": "YAY-HER-2i", "sha": "a994687", "dosya": 5}

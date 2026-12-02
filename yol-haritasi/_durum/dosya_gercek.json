@@ -72,6 +72,10 @@
  "MOT-BAS-74": [
   "tests/test_sorgu_birlestir_74.py"
  ],
+ "MOT-BAS-75A": [
+  "skills/yh/reference/hat.md",
+  "tests/test_hat_amac_kisit_75a.py"
+ ],
  "MOT-BAS-83": [
   "tests/test_harita_vscode_onlem.py"
  ],

@@ -1,7 +1,7 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %96 (629 / 654 yaprak) · güncellendi 2026-12-02T12:57:48+03:00
+yol-haritasi · %96 (629 / 654 yaprak) · güncellendi 2026-12-02T13:23:11+03:00
 
 ▶ **[[Başlangıç hattı 11 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-75b|MOT-BAS-75b]]** Tur sonu tek açık uçlu soru ve ölçülebilir kabul önerisi, test · sırada
   Motor › Başlangıç hattı (11. parça) › 75 › 75b
