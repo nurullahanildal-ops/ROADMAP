@@ -69,6 +69,9 @@
   "motor/yolharitasi/yapi.py",
   "tests/test_arayuz_devir_72d.py"
  ],
+ "MOT-BAS-74": [
+  "tests/test_sorgu_birlestir_74.py"
+ ],
  "MOT-BAS-83": [
   "tests/test_harita_vscode_onlem.py"
  ],

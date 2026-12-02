@@ -7,16 +7,22 @@ kapısını gösterir. Her aşama bir soru turudur: önce süzgeç (`yh sor --ki
 
 ## amac: amaç ve kapsam (ilk aşama)
 
-Notta / sohbette yazanı sorma; eksik olanı sor (en çok 4 soru, önerili):
+Notta / sohbette yazanı sorma; aşağıdaki altı başlıktan eksik olanı sor. Tur başına en çok 4 soru, önerili (MOT-BAS-75a):
+eksik başlık 4'ten çoksa sıra numarası küçük olanlar bu turda, kalanı sonraki turda. Başlık sayısı soru sınırını açmaz.
 
 1. **Amaç:** tek cümle, "kim için, ne işe yarar". Ürün amacını çıkar, kişiye doğrulat.
 2. **Hedef kullanıcı:** kim kullanacak, nerede (masaüstü, telefon, başlık …).
 3. **Kapsam dışı:** yapılmayacaklar listesi (en az 2 satır; yoksa öner).
-4. **Kilometre taşları + MVP:** 2–5 ara hedef; ilki MVP. Her biri:
+4. **Kısıtlar:** süre (son tarih, haftada kaç saat), donanım / platform (makine, cihaz, işletim sistemi), bütçe (ücretli
+   servis, kredi), yasal (lisans, kişisel veri, mağaza kuralı). Tek soruda dört alt başlık; yazılı olan atlanır, "yok" da cevaptır.
+5. **Var olan malzeme:** not, prototip, tasarım / görsel, eski kod ya da depo. Varsa yolu sorulur; plan ondan kurulur, sıfırdan
+   değil. Eski kod varsa yarım proje yolu (`yh yarim`) önerilir.
+6. **Kilometre taşları + MVP:** 2–5 ara hedef; ilki MVP. Her biri:
    `yh kilometre "M1 <kısa hedef>" --hedef "<bir cümle>" --bitti "<sınanabilir ölçüt>" --sira 1 --kapi sirali`
    (`--kapi sirali`: önceki kilometre bitmeden sonrakinin maddesi başlamaz; paralel ise `serbest`).
 
-Çıktı: amaç + kapsam dışı `yh karar` (konu `amac`), kilometre notları `kilometre/`. Kanıt: karar kimlikleri + kilometre sayısı.
+Çıktı: amaç, kapsam dışı, kısıtlar ve var olan malzeme `yh karar` (hepsi konu `amac`; ayrı konu yok), kilometre notları
+`kilometre/`. Kanıt: karar kimlikleri + kilometre sayısı (değişmedi).
 
 ## skill: ön skill kontrolü (ikinci aşama)
 
@@ -26,6 +32,8 @@ Notta / sohbette yazanı sorma; eksik olanı sor (en çok 4 soru, önerili):
 2. Çıktıdaki `npx skills find` komutu ağa çıkar ve paketi indirir: `[arastirma] ag = sor` ise önce kişiye sor, `kapali` ise atla.
 3. Kurulu olan kullanılır, kurulmaz. Eksik aday için süzgeç: `yh sor --kisiye "Şu skill kurulsun mu: <ad>?" --dugum <aşama ID>`.
    Kurma kişinindir.
+4. Aynı çıktı araç aşamasını da verir (MOT-BAS-71e): profil satırı + ekle önerileri ve nereye yazılacağı. Kapatma önerisi varsa
+   `yh arac denetle` ile görülür; yarım zincirle aynı yol (bkz. Araç denetimi).
 
 Kanıt: kişiye sorulduysa `kişi: kur <ad> | kurma`; eksik aday yoksa `yh hat skill` çıktısındaki kapanış satırı
 (`ölçüm: N kurulu skill, eşleşen M · kullanılır: <ad> · aday yok`). `skill: …` diye başlayan kanıt tanınmaz.
@@ -81,6 +89,11 @@ Ana dal = kategori + ilk alan notu (`KAT-ALAN`). Şablon önerir, Claude projeye
    [--olcu kose=8]`: istemdeki paletten `tasarim-dili/` altına tokens.json + theme.css + BRAND.md (yön kararı okunur).
    Kurulu tasarım skill'i (ui-ux-pro-max, brandkit) varsa üretimi ona devret: `yh hat kararlar devir [--yol]` istemini
    skill'e ver; bitince `yh hat kararlar dogrula [--yol]` (dosyalar, DTCG, iki temada kontrast ≥ 4.5). Geçmezse skill düzeltir.
+   Yön satırında boş tarif sözcüğü (temiz, modern, şık, minimal; ekli biçimleri de) varsa `yon` reddeder; somut özellik yaz.
+   Ad değiştir testi: ürünün adı başka ürünün adıyla değişince yön yine uyuyorsa ürüne özgü değil (MOT-BAS-72d).
+   Arayüz yazıldıkça `yh hat kararlar iz [--yol]`: yapay görünüm izleri `dosya:satır`, ağır / hafif / temiz. Düzeltmeyi yh
+   yapmaz: kurulu tasarım skill'i (unslop, ui-ux-pro-max, brandkit) varsa liste ona devredilir, yoksa elle; ikisi de çıktıdaki
+   `yh sor` onayıyla. Temiz ekran değiştirilmez. Yarım hatta `yh yarim yapi` arayüz dosyası varsa derece satırı ekler.
 4. Gereksiz konu: `yh hat kararlar gec <konu> --neden "…"`.
 5. `yh hat kararlar kapat`: bütün konular cevaplıysa hepsini birlikte kapatır (`kişi: karar K-NNNN`), geçilenleri iptal eder.
    Konular tek tek kapanmaz: aşama erken biterdi.
@@ -293,6 +306,18 @@ Mimari bulgulardan sonra sorgu zincirin dört adımıdır; kişi `/yh-sorgula` y
 - **Uygula:** mekanik yama hemen; anlam soruları (en çok 5) tek onay turuna ertelenir. Turda cevap `öneri | koru | atla |
   <cümle>`; `hayır` koru sayılır.
 - **Kapı:** yarım hatta açık KRİTİK sorgu bulgusu varken kod kapısı kapalı (hat dışı madde başlamaz).
+
+## Araç denetimi (MOT-BAS-26e, v2 MOT-BAS-71e)
+
+Yarım zincirde sorgudan sonra `yh arac denetle --tur --dugum <ID>`; yeni hatta skill aşaması aynı taramayı kullanır.
+
+- **Girdi:** proje profili (dil, altyapı, test, CI), kurulu araçlar (proje + kullanıcı düzeyi), projenin kendi oturum kayıtlarından
+  kullanım. Takvim sınırı yok; kayıt yoksa kullanım ölçülemedi sayılır.
+- **Karar:** gerekli (sinyal ya da proje yazısında anılıyor) → koru; gerekli değil ve hiç kullanılmamış → kapat; öteki her
+  durum (tanınmıyor, ölçülemedi, kullanılıyor) → koru.
+- **Çıktı:** `profil: …` satırı, sonra kategori başına (kanca, mcp, lsp, eklenti, skill, ajan) `ekle … → nereye · koru N: … ·
+  kapat …`. Ekle yazılmaz, kişi kurar. Kapat tek onay turuna gider; onayla proje ayarına yedekli yazılır, kullanıcı düzeyi
+  yalnız öneri (yh yazmaz).
 
 ## Tek onay turu (MOT-BAS-26c)
 

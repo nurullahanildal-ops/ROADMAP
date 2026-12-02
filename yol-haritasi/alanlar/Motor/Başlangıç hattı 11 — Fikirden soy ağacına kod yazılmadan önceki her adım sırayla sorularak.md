@@ -81,11 +81,12 @@ efor: opus-high
   - kaynak:: [[F-0046 Başlangıç hattında kısıtlar, var olan malzeme ve açık uçlu son soru]]
   - sade:: Yeni projeye başlarken süre, donanım, bütçe gibi sınırlar ve elde olan malzeme de sorulur.
   - efor:: sonnet-medium
-  - [ ] **75a** Kısıtlar ve var olan malzeme soruları, dört soru sınırı korunur [id:: mot-bas-75a] ^mot-bas-75a
+  - [x] **75a** Kısıtlar ve var olan malzeme soruları, dört soru sınırı korunur [id:: mot-bas-75a] ^mot-bas-75a
     - kaynak:: [[F-0046 Başlangıç hattında kısıtlar, var olan malzeme ve açık uçlu son soru]]
     - efor:: sonnet-medium
     - sade:: Başlangıçta süre, donanım, bütçe sınırları ve elde olan malzeme de sorulur.
     - oncelik:: P3
+    - kanit:: test 4/4 (tests/test_hat_amac_kisit_75a.py: hat.md amaç aşamasında Kısıtlar [süre, donanım / platform, bütçe, yasal] ve Var olan malzeme [not, prototip, tasarım, eski kod] başlıkları, tur başına en çok 4 soru + kalan sonraki turda, konu amac ve kanıt satırı değişmedi); dosya: skills/yh/reference/hat.md; tam takım 2050 testte 1 hata ilgisiz, önceden var: test_gizlilik (tests/test_heredoc_ters_bolu_85.py:11)
   - [ ] **75b** Tur sonu tek açık uçlu soru ve ölçülebilir kabul önerisi, test [id:: mot-bas-75b] ^mot-bas-75b
     - kaynak:: [[F-0046 Başlangıç hattında kısıtlar, var olan malzeme ve açık uçlu son soru]]
     - efor:: sonnet-medium
