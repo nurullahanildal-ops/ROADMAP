@@ -53,6 +53,19 @@ class IsAgaciKimlikTesti(unittest.TestCase):
         self.assertNotIn("anaprojeadi", adlar)  # kendi adı (ana kök) gizli değil
         self.assertNotIn("anaprojeadi", terim)
 
+    def test_kanit_sizintisi_is_agacinda_ana_adi_reddetmez(self):
+        from yolharitasi import islem
+
+        ev = self.d / "ev"
+        ev.mkdir()
+        satirlar = [{"proje": "anaprojeadi", "kok": str(self.ana)}, {"proje": "obursuzcuk", "kok": str(self.d / "obur")}]
+        (ev / "yerimleri.jsonl").write_bytes("".join(json.dumps(s) + "\n" for s in satirlar).encode("utf-8"))
+        with mock.patch.object(gizlilik, "_ev_dizinleri", return_value=[ev]):
+            kendi = islem.kanit_sizintisi("anaprojeadi testi 5/5 gecti", self.wt)
+            oteki = islem.kanit_sizintisi("obursuzcuk testi 5/5 gecti", self.wt)
+        self.assertEqual(kendi, [])  # ana proje adı sızıntı sayılmaz
+        self.assertTrue(oteki)  # öteki proje adı yine yakalanır
+
 
 if __name__ == "__main__":
     unittest.main()

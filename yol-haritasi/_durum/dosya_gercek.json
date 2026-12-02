@@ -25,6 +25,9 @@
   "motor/yolharitasi/toplama_arac.py",
   "tests/test_toplama_arac.py"
  ],
+ "MOT-BAS-108": [
+  "tests/test_pid_canli_108.py"
+ ],
  "MOT-BAS-83": [
   "tests/test_harita_vscode_onlem.py"
  ],

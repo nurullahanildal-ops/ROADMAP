@@ -90,9 +90,10 @@ efor: opus-high
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
   - kanit:: test: tests/test_pid_canli_108.py 5/5 geçti; ruff temiz; dosya: tests/test_pid_canli_108.py
-- [ ] **109** Önlem: İş ağacında proje kimliği klasör adından alınmaz [id:: mot-bas-109] ^mot-bas-109
+- [x] **109** Önlem: İş ağacında proje kimliği klasör adından alınmaz [id:: mot-bas-109] ^mot-bas-109
   - oncelik:: P1
   - ders:: İş ağacında proje kimliği klasör adından alınmaz
   - kaynak:: ders İş ağacında proje kimliği klasör adından alınmaz
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
+  - kanit:: test 4/4 tests/test_gizlilik_is_agaci_70c.py; ruff temiz; dosya: tests/test_gizlilik_is_agaci_70c.py
