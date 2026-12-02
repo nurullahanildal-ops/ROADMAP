@@ -370,5 +370,11 @@ def calistir(ayar: Ayar, uygula_: bool, dugum: str | None, alan: str | None) -> 
     if uygula_:
         if not dugum:
             raise YhHata("--uygula için --dugum <ID> gerekli (bulguların bulunduğu madde, bulundu::)")
-        return metin(d, uygula(ayar, d, dugum, alan))
-    return metin(d)
+        cikti = metin(d, uygula(ayar, d, dugum, alan))
+    else:
+        cikti = metin(d)
+    # MOT-BAS-72d (F-0039): yarım projede arayüz dosyası varsa yapay görünüm derecesi; düzeltme `yh hat kararlar iz` + onay
+    from . import arayuz_iz
+
+    satir = arayuz_iz.hat_satiri(ayar.kok)
+    return f"{cikti.rstrip()}\n{satir}" if satir else cikti

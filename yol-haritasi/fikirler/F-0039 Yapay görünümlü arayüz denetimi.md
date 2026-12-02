@@ -8,7 +8,8 @@ boyut: M
 merdiven: 3
 dogrulandi: evet
 maddeler: mot-bas-72, mot-bas-72a, mot-bas-72b, mot-bas-72c, mot-bas-72d
-ilerleme: 3/5
+ilerleme: 5/5
+uygulandi: 2026-12-02
 ---
 # F-0039 Yapay görünümlü arayüz denetimi
 

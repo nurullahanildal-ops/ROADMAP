@@ -1,8 +1,8 @@
 """Yapay görünümlü arayüz iz listesi (MOT-BAS-72a, F-0039): görsel (CSS / HTML / JSX) ve metin izleri.
 
 Tablo + doğrulama + salt okunur tarayıcı (`yh hat kararlar iz`, MOT-BAS-72b). Dosyaya yazmaz, ağa çıkmaz. Türkçe metin
-sözlüğünün genişlemesi ve İngilizce ayrı liste MOT-BAS-72c'de gelir. Yalnız belirlenebilir izler alınır: düzenli ifadeyle
-satırda yakalanabilen. Göze dayalı (yerleşim, tutarlılık) izler tabloya girmez.
+sözlüğü bu dosyada (`SOZLUK_TR`), İngilizce sözlük ayrı dosyada (`arayuz_iz_en.py`, MOT-BAS-72c). Yalnız belirlenebilir
+izler alınır: düzenli ifadeyle satırda yakalanabilen. Göze dayalı (yerleşim, tutarlılık) izler tabloya girmez.
 
 Kaynak: iz listesi heydamir/unslop `signs.md`'den uyarlanıp Türkçeleştirildi; kod alınmadı.
 """
@@ -13,6 +13,9 @@ import re
 from collections.abc import Iterator
 from dataclasses import dataclass
 from pathlib import Path
+
+from . import arayuz_iz_en as en
+from .ayar import Ayar
 
 ATIF = "Uyarlanan iz listesi: heydamir/unslop, CC BY 4.0 (https://github.com/heydamir/unslop)"
 TURLER = ("gorsel", "metin")
@@ -77,9 +80,56 @@ GORSEL: tuple[Iz, ...] = (
        "üstüne gelince yalnız kenar ya da zemin tonu değişsin"),
 )
 
+# --- Türkçe metin izleri sözlüğü (MOT-BAS-72c) ---------------------------------------------------------------------------
+# Sözcükler küçük harfle; arama büyük-küçük harf duyarsız. Türkçe eklemeli dil: abartı ve selamlama sözcüklerinden sonra ek
+# gelebilir ("harikadır", "hoş geldiniz"). Dilden bağımsız yer tutucular (lorem ipsum, foo, TODO) yalnız burada durur.
+# İngilizce sözlük ayrı dosyada: `arayuz_iz_en.py`.
+
+SOZLUK_TR: dict[str, tuple[str, ...]] = {
+    "abarti-kelime": (
+        "devrim", "çığır açan", "eşsiz", "muhteşem", "harika", "sihirli", "kusursuz", "benzersiz", "olağanüstü",
+        "inanılmaz", "mükemmel", "efsane", "büyüleyici", "şahane", "son teknoloji", "yeni nesil", "dünya standartlarında",
+        "oyunun kurallarını", "zahmetsiz", "rakipsiz", "sınırsız güç",
+    ),
+    "yer-tutucu": (
+        "lorem ipsum", "foo", "bar", "todo", "xxx", "örnek metin", "deneme metni", "başlık buraya", "açıklama buraya",
+        "metin buraya",
+    ),
+    "selamlama-baslik": ("hoş geldin", "hoşgeldin", "merhaba", "selam"),
+    "sayi-birim": ("kullanıcı", "müşteri", "şirket", "indirme", "ekip", "geliştirici", "işletme"),
+    "sayi-olcut": ("daha hızlı", "memnuniyet", "başarı", "kesintisiz çalışma", "daha verimli"),
+}
+
+
+def _sozcuk(s: str) -> str:
+    """Sözcüğü desene çevirir: boşluk bir ya da daha çok boşluk, tire tire / boşluk / bitişik."""
+    return re.escape(s).replace(r"\ ", r"\s+").replace(r"\-", r"[-\s]?")
+
+
+def _secenek(sozcukler: tuple[str, ...]) -> str:
+    # Uzun önce: "hoşgeldin" "hoş geldin"den, "magical" "magic"ten önce denensin.
+    return "(?:" + "|".join(_sozcuk(s) for s in sorted(sozcukler, key=len, reverse=True)) + ")"
+
+
+def _abarti(sozcukler: tuple[str, ...]) -> str:
+    return rf"\b{_secenek(sozcukler)}\w*"
+
+
+def _yer_tutucu(sozcukler: tuple[str, ...], ek: str = "") -> str:
+    return rf"(?:\b{_secenek(sozcukler)}\b{ek})"
+
+
+def _selamlama(sozcukler: tuple[str, ...], son: str) -> str:
+    return rf"(?:<h[1-3][^>]*>|^#{{1,3}}\s)\s*{_secenek(sozcukler)}{son}"
+
+
+def _sayi(birim: tuple[str, ...], olcut: tuple[str, ...], kat: str) -> str:
+    return (rf"(?:\b\d+(?:[.,]\d+)?\s*[kKmM]?\+\s*{_secenek(birim)}"
+            rf"|%\s?\d{{2,3}}\s*{_secenek(olcut)}|\b\d{{2,3}}\s?%\s*{_secenek(olcut)}|\b\d+x\s*{kat})")
+
+
 METIN: tuple[Iz, ...] = (
-    Iz("abarti-kelime", "metin", "agir",
-       r"\b(?:devrim(?:ci|sel)?|çığır açan|eşsiz|muhteşem|harika|sihirli|kusursuz|benzersiz|olağanüstü|inanılmaz)\b",
+    Iz("abarti-kelime", "metin", "agir", _abarti(SOZLUK_TR["abarti-kelime"]),
        "abartı kelime",
        "ürünün yaptığı somut işi tek cümleyle yaz"),
     Iz("unlem", "metin", "hafif",
@@ -90,22 +140,34 @@ METIN: tuple[Iz, ...] = (
        r"<(?:button|label|th|a)\b[^>]*>\s*[^<]{1,40}\.\s*</(?:button|label|th|a)>",
        "buton ya da etiket sonunda nokta",
        "kısa etiketlerde nokta yok"),
-    Iz("yer-tutucu", "metin", "agir",
-       r"(?:lorem ipsum|\bfoo\b|\bbar\b|\bjohn doe\b|örnek metin|buraya .{0,20}gelecek|\bTODO\b|\bxxx\b)",
+    Iz("yer-tutucu", "metin", "agir", _yer_tutucu(SOZLUK_TR["yer-tutucu"], r"|buraya .{0,20}gelecek"),
        "unutulmuş yer tutucu metin",
        "gerçek içerik ya da boş durum açıklaması"),
-    Iz("selamlama-baslik", "metin", "hafif",
-       r"(?:<h[1-3][^>]*>|^#{1,3}\s)\s*(?:hoş ?geldin(?:iz)?|merhaba|selam)\b",
+    Iz("selamlama-baslik", "metin", "hafif", _selamlama(SOZLUK_TR["selamlama-baslik"], r"\w*"),
        "selamlama başlığı",
        "başlıkta ekranın ne işe yaradığını söyle"),
-    Iz("sayi-iddiasi", "metin", "agir",
-       r"(?:\b\d+(?:[.,]\d+)?\s*[kKmM]?\+\s*(?:kullanıcı|müşteri|şirket|indirme)|%\s?\d{2,3}\s*(?:daha hızlı|memnuniyet|başarı)"
-       r"|\b\d+x\s*daha)",
+    Iz("sayi-iddiasi", "metin", "agir", _sayi(SOZLUK_TR["sayi-birim"], SOZLUK_TR["sayi-olcut"], "daha"),
        "doğrulanmamış sayı iddiası",
        "ölçülmüş sayı ve kaynağı, ya da iddiayı kaldır"),
 )
 
-TUM: tuple[Iz, ...] = GORSEL + METIN
+# İngilizce metin izleri: ayrı sözlükten, `-en` sonekli kodla (dilden bağımsız izler yalnız Türkçe listede).
+METIN_EN: tuple[Iz, ...] = (
+    Iz("abarti-kelime-en", "metin", "agir", _abarti(en.ABARTI),
+       "İngilizce abartı kelime",
+       "ürünün yaptığı somut işi tek cümleyle yaz"),
+    Iz("yer-tutucu-en", "metin", "agir", _yer_tutucu(en.YER_TUTUCU),
+       "unutulmuş İngilizce yer tutucu metin",
+       "gerçek içerik ya da boş durum açıklaması"),
+    Iz("selamlama-baslik-en", "metin", "hafif", _selamlama(en.SELAMLAMA, r"\b"),
+       "İngilizce selamlama başlığı",
+       "başlıkta ekranın ne işe yaradığını söyle"),
+    Iz("sayi-iddiasi-en", "metin", "agir", _sayi(en.SAYI_BIRIM, en.SAYI_OLCUT, "(?:faster|more|better)"),
+       "İngilizce doğrulanmamış sayı iddiası",
+       "ölçülmüş sayı ve kaynağı, ya da iddiayı kaldır"),
+)
+
+TUM: tuple[Iz, ...] = GORSEL + METIN + METIN_EN
 
 
 def dogrula(izler: tuple[Iz, ...] = TUM) -> list[str]:
@@ -211,9 +273,10 @@ def derece(bulgular: list[Bulgu]) -> str:
 DERECE_AD = {"agir": "ağır", "hafif": "hafif", "temiz": "temiz"}
 
 
-def rapor(yol: Path, bulgular: list[Bulgu] | None = None) -> str:
+def rapor(yol: Path, bulgular: list[Bulgu] | None = None, devir: list[str] | None = None) -> str:
     """`yh hat kararlar iz` çıktısı: derece satırı, `dosya:satır  [ağırlık] iz — açıklama → öneri` listesi; temizse en çok 3
-    küçük öneri. Düzeltme yapılmaz: kişi onayı ve tasarım skill'i ister (F-0039)."""
+    küçük öneri. Düzeltme yapılmaz: kişi onayı ve tasarım skill'i ister (F-0039). `devir` verilirse (bkz. `devir_satirlari`)
+    sondaki düzeltme satırı yerine o satırlar yazılır."""
     if bulgular is None:
         bulgular = tara(yol)
     d = derece(bulgular)
@@ -225,6 +288,57 @@ def rapor(yol: Path, bulgular: list[Bulgu] | None = None) -> str:
     else:
         for b in bulgular:
             satirlar.append(f"  {b.dosya}:{b.satir}  [{DERECE_AD[b.iz.agirlik]}] {b.iz.kod} — {b.iz.aciklama} → {b.iz.oneri}")
-        satirlar.append("düzeltme kişi onayıyla, kurulu tasarım skill'inde yapılır; yh yalnız denetler")
+        if devir is None:
+            satirlar.append("düzeltme kişi onayıyla, kurulu tasarım skill'inde yapılır; yh yalnız denetler")
+    satirlar += devir or []
     satirlar.append(ATIF)
     return "\n".join(satirlar)
+
+
+# --- Düzeltmenin devri ve hatlara bağlama (MOT-BAS-72d) ----------------------------------------------------------------
+# yh düzeltmez: kurulu tasarım skill'i varsa dosya:satır listesi ona verilir, yoksa kişi elle düzeltir; ikisi de kişi onayıyla.
+# Temiz ekran değiştirilmez.
+
+DUZELTME_SKILLER = ("unslop", "ui-ux-pro-max", "brandkit", "brand-kit")  # öncelik sırası (brandkit_devir.devir_bul)
+ONAY_SORUSU = "Yapay görünüm izleri düzeltilsin mi?"
+
+
+def devir_satirlari(ayar: Ayar, bulgular: list[Bulgu], dugum: str = "", ev: Path | None = None) -> list[str]:
+    """Derece temizse tek satır (değiştirilmez); değilse düzeltmeyi kim yapar + kişi onayı sorusu (`yh sor`)."""
+    from . import brandkit_devir
+
+    d = derece(bulgular)
+    if d == "temiz":
+        return ["düzeltme yok: ekran temiz, iyi ekran değiştirilmez"]
+    sk = brandkit_devir.devir_bul(ayar, ev, DUZELTME_SKILLER)
+    if sk is None:
+        kim = f"kurulu tasarım skill'i yok ({', '.join(DUZELTME_SKILLER)}): kişi onaylarsa öneriler elle uygulanır"
+        evet = "elle düzelt"
+    else:
+        kim = (f"düzeltme devri: {sk.ad} skill ({sk.yer}) · yukarıdaki dosya:satır listesi ona verilir, listede olmayan"
+               " satıra dokunulmaz")
+        evet = f"{sk.ad} ile düzelt"
+    soru = f"{ONAY_SORUSU} ({DERECE_AD[d]}, {len(bulgular)} iz)"
+    oneri = evet if d == "agir" else "bırak"
+    return [
+        kim,
+        f'onay: yh sor --kisiye "{soru}" --dugum {dugum or "<ID>"} --secenek "{evet}" --secenek "bırak" --oneri "{oneri}"',
+        "yh yalnız denetler; onaysız düzeltme yok",
+    ]
+
+
+def arayuz_var(kok: Path) -> bool:
+    """Kökte (atlanan dizinler dışında) görsel arayüz dosyası (CSS / HTML / JSX …) var mı."""
+    return any(p.suffix.lower() in GORSEL_UZANTI for p in _dosyalar(kok))
+
+
+def hat_satiri(kok: Path) -> str:
+    """Yarım hat (yapı adımı) özeti: arayüz dosyası yoksa boş; varsa derece tek satır, ayrıntı ve onay `yh hat kararlar iz`."""
+    if not arayuz_var(kok):
+        return ""
+    b = tara(kok)
+    d = derece(b)
+    if d == "temiz":
+        return "arayüz: yapay görünüm derecesi temiz · iyi ekran değiştirilmez"
+    agir = sum(x.iz.agirlik == "agir" for x in b)
+    return f"arayüz: yapay görünüm derecesi {DERECE_AD[d]} ({len(b)} iz, {agir} ağır) · ayrıntı ve onay: yh hat kararlar iz"

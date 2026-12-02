@@ -44,7 +44,7 @@ efor: opus-high
   - efor:: sonnet-medium
   - oncelik:: P3
   - kanit:: test 11/11 (test_arac_zincir v2: profil+kategori çıktısı, tek onay turu, yarım zincir ve yeni hat aynı arac.tara, sahte oturum kaydıyla uçtan uca yazım); arac testleri 52/52; tam takım 1997/1998: tek hata test_gizlilik.test_gercek_paket_temiz, önceden var, sebep başka oturumun dosyası tests/test_heredoc_ters_bolu_85.py; ruff, mypy temiz; dosya: motor/yolharitasi/arac.py
-- [ ] **72** Yapay görünümlü arayüz denetimi [id:: mot-bas-72] ^mot-bas-72
+- [x] **72** Yapay görünümlü arayüz denetimi [id:: mot-bas-72] ^mot-bas-72
   - kaynak:: [[F-0039 Yapay görünümlü arayüz denetimi]]
   - efor:: sonnet-medium
   - [x] **72a** İz listesi verisi (görsel + metin) ve CC BY 4.0 atıf satırı [id:: mot-bas-72a] ^mot-bas-72a
@@ -62,10 +62,11 @@ efor: opus-high
     - efor:: sonnet-medium
     - oncelik:: P3
     - kanit:: test 30/30 (test_arayuz_sozluk_72c 10 + test_arayuz_iz_72a + test_arayuz_tara_72b); tam takım 2028 testte tek hata test_gizlilik önceden var (başka oturumun tests/test_heredoc_ters_bolu_85.py); ruff, mypy temiz; dosya: motor/yolharitasi/arayuz_iz_en.py
-  - [ ] **72d** Yön istemine ad değiştir testi ve yasak sözcükler; düzeltmenin tasarım skill'ine devri, yeni ve yarım hatta bağlama [id:: mot-bas-72d] ^mot-bas-72d
+  - [x] **72d** Yön istemine ad değiştir testi ve yasak sözcükler; düzeltmenin tasarım skill'ine devri, yeni ve yarım hatta bağlama [id:: mot-bas-72d] ^mot-bas-72d
     - kaynak:: [[F-0039 Yapay görünümlü arayüz denetimi]]
     - efor:: sonnet-medium
     - oncelik:: P3
+    - kanit:: test 11/11 (test_arayuz_devir_72d); tam takım 2039 testte tek hata test_gizlilik önceden var (başka oturumun tests/test_heredoc_ters_bolu_85.py); ruff, mypy temiz; dosya: motor/yolharitasi/arayuz_iz.py
 - [ ] **73** Sorgu düzeltmesi: MOT-BAS-2i sade özeti yanıltıcı: yarım proje zincirinin 'gerçek bir projenin kop [id:: mot-bas-73] ^mot-bas-73
   - efor:: sonnet-medium
   - bulundu:: mot-bas-2i

@@ -475,7 +475,7 @@ def _ayristirici() -> argparse.ArgumentParser:
         "alt",
         nargs="*",
         help='indirme: [ekle "<ad>" | kaydet <ID> | kapat] · dallar: [ekle "<ad>" | sor | uygula]'
-        " · kararlar: [ekle <konu> | gec <konu> | kapat | istem | yon | brandkit | devir | dogrula | bagla <ID>…]"
+        " · kararlar: [ekle <konu> | gec <konu> | kapat | istem | yon | brandkit | devir | dogrula | iz | bagla <ID>…]"
         " · maddeler: [ac | sor | kapat]"
         " · planlar: [ekle <faktör> | ekle --sablon | taslak [<faktör>] | yarim [<faktör>] | gec <faktör> --neden | sor | uygula]"
         ' · test: [ekle <ad> --komut | ekle --sablon | tanim "<madde>; …" | sor | uygula]'
@@ -1105,7 +1105,7 @@ def _hat_kararlar(a: argparse.Namespace, ayar: Ayar, hat: Any) -> str:
     `istem` (brandkit yoksa amaçtan 3 tasarım yönü istemi) · `yon --secenek ×3` (yönler tek soruda, MOT-BAS-43a) ·
     `brandkit --renk rol=#hex…` (seçilen yön → tokens.json + theme.css + BRAND.md, MOT-BAS-43b) ·
     `devir` (kurulu tasarım skill'ine istem) · `dogrula [--yol]` (devredilen çıktıyı yh denetler, MOT-BAS-43d) ·
-    `bagla <ID>…` (maddelere `brandkit:: <sürüm>`, MOT-BAS-44a)."""
+    `bagla <ID>…` (maddelere `brandkit:: <sürüm>`, MOT-BAS-44a) · `iz [--yol]` (yapay görünüm izleri, MOT-BAS-72b)."""
     alt = list(a.alt)
     if not alt:
         return str(hat.kararlar_listesi(ayar))
@@ -1129,6 +1129,15 @@ def _hat_kararlar(a: argparse.Namespace, ayar: Ayar, hat: Any) -> str:
         from . import brandkit_surum
 
         return brandkit_surum.bagla(ayar, kalan)
+    if eylem == "iz" and not kalan:  # MOT-BAS-72b: yapay görünüm izleri, dosya:satır + derece (F-0039)
+        from . import arayuz_iz
+
+        hedef = Path(a.yol) if a.yol else ayar.kok
+        hedef = hedef if hedef.is_absolute() else ayar.kok / hedef
+        if not hedef.exists():
+            raise YhHata(f"hat kararlar iz: yol yok: {hedef}")
+        bulgular = arayuz_iz.tara(hedef)  # MOT-BAS-72d: düzeltme kurulu tasarım skill'ine devredilir, kişi onayıyla
+        return arayuz_iz.rapor(hedef, bulgular, arayuz_iz.devir_satirlari(ayar, bulgular))
     if eylem in ("devir", "dogrula") and not kalan:
         from . import brandkit_devir
 
@@ -1136,7 +1145,7 @@ def _hat_kararlar(a: argparse.Namespace, ayar: Ayar, hat: Any) -> str:
     raise YhHata(
         "hat kararlar [ekle <konu> --soru … --secenek … --oneri … | gec <konu> --neden … | kapat | istem"
         " | yon --secenek ×3 [--oneri] [--gerekce] | brandkit --renk ana=#hex … [--yazi] [--olcu] [--oneri <yön>] [--yol]"
-        " | devir [--yol] | dogrula [--yol] | bagla <ID>…]"
+        " | devir [--yol] | dogrula [--yol] | iz [--yol] | bagla <ID>…]"
     )
 
 
