@@ -62,12 +62,13 @@ efor: opus-high
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
   - kanit:: test 8/8 (kanit testleri), ruff ve mypy temiz; dosya: tests/test_kanit_bosluklu_yol_87.py
-- [ ] **88** Önlem: Kanıtta dosya yolu boşluk içeremez [id:: mot-bas-88] ^mot-bas-88
+- [x] **88** Önlem: Kanıtta dosya yolu boşluk içeremez [id:: mot-bas-88] ^mot-bas-88
   - oncelik:: P1
   - ders:: Kanıtta dosya yolu boşluk içeremez
   - kaynak:: ders Kanıtta dosya yolu boşluk içeremez
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
+  - kanit:: test 3/3 — tests/test_kanit_bosluk_88.py; dosya: tests/test_kanit_bosluk_88.py
 - [ ] **89** Önlem: Kaynak düzenlemede Bash heredoc ters bölüyü yutar; yeni test adı var olan dosyayı ezebilir [id:: mot-bas-89] ^mot-bas-89
   - oncelik:: P1
   - ders:: Kaynak düzenlemede Bash heredoc ters bölüyü yutar; yeni test

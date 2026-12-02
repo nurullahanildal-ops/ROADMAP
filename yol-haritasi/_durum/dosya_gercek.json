@@ -13,6 +13,10 @@
  "MOT-BAS-86": [
   "tests/test_acilis_butcesi_86.py"
  ],
+ "MOT-BAS-87": [
+  "motor/yolharitasi/kanit.py",
+  "tests/test_kanit_bosluklu_yol_87.py"
+ ],
  "MOT-KOS-70A": [
   ".gitignore",
   "motor/yolharitasi/is_agaci.py",
