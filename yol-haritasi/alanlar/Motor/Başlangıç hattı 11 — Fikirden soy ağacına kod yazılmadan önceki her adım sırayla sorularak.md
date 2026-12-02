@@ -72,10 +72,11 @@ efor: opus-high
   - bulundu:: mot-bas-2i
   - oncelik:: P3
   - kanit:: yh sade yaz MOT-BAS-2i: özet 'gerçek kopyada bitiş kartına vardı' yerine 'yalnız yapay testte uçtan uca koştu; gerçek kopyada deneme hâlâ açık' (K-0201); yh dogrula 0 hata; kod değişmedi, test gerekmedi; dosya: yol-haritasi/alanlar/Motor/Başlangıç hattı 2 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak.md
-- [ ] **74** Sorgu düzeltmesi: Aynı denetim bulgusu (MOT-BAS-2i kanıtı yapay) en az üç kez düzeltme maddesine ç [id:: mot-bas-74] ^mot-bas-74
+- [x] **74** Sorgu düzeltmesi: Aynı denetim bulgusu (MOT-BAS-2i kanıtı yapay) en az üç kez düzeltme maddesine ç [id:: mot-bas-74] ^mot-bas-74
   - efor:: sonnet-medium
   - bulundu:: mot-bas-2i
   - oncelik:: P3
+  - kanit:: test 7/7 (test_sorgu_birlestir_74: aynı alıntılı bulgu tek maddeye birleşir, kapalıysa yeniden açılır, kaynak satır değişmeden ve bulgu dururken kapanmaz, yeniden taramada bulgu yoksa kapanır; K-0202); tam takım 2046 testte 2 hata ilgisiz: test_gizlilik önceden var (tests/test_heredoc_ters_bolu_85.py), test_uctan_uca_paralel_72b tek başına geçiyor (yük altında zamanlama); ruff, mypy temiz; dosya: motor/yolharitasi/sorgu_uygula.py
 - [ ] **75** Amaç aşamasında kısıtlar, var olan malzeme ve açık uçlu son soru [id:: mot-bas-75] ^mot-bas-75
   - kaynak:: [[F-0046 Başlangıç hattında kısıtlar, var olan malzeme ve açık uçlu son soru]]
   - sade:: Yeni projeye başlarken süre, donanım, bütçe gibi sınırlar ve elde olan malzeme de sorulur.
