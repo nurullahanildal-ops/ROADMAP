@@ -168,6 +168,10 @@
  "MOT-BEY-9A": [
   "motor/yolharitasi/kanca.py"
  ],
+ "MOT-BEY-9B": [
+  "motor/yolharitasi/devir.py",
+  "tests/test_devir_kurtarma_9b.py"
+ ],
  "MOT-HRT-45": [
   "motor/yolharitasi/cli.py",
   "motor/yolharitasi/esdongu.py",

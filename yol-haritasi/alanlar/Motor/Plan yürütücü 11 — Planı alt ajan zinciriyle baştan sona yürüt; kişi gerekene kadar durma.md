@@ -97,7 +97,7 @@ kod: MOT-KOS
     - boyut:: M
     - dosyalar:: motor/yolharitasi/islem.py, motor/yolharitasi/olay.py
     - kanit:: test 5/5 (tests/test_kilit_67a.py) · ruff temiz · mypy temiz · dosya: motor/yolharitasi/islem.py
-    - bulunan:: 0/1
+    - bulunan:: 1/1
 - [x] **68** Dosya tahmini [id:: mot-kos-68] ^mot-kos-68
   - kaynak:: [[F-0052 Paralel koşu çakışmayan 3 maddeyi ayrı iş ağaçlarında aynı anda yürüt]]
   - efor:: sonnet-medium
