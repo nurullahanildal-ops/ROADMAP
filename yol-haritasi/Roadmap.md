@@ -3,13 +3,13 @@
 Kod üretir; asıl kaynak alan notları. Kişinin notu bloğun dışına.
 
 <!-- yh:roadmap -->
-**%94 bitti** (643 / 681) · v0.1 %82 · bitiş ~1 gün
+**%94 bitti** (644 / 682) · v0.1 %82 · bitiş ~1 gün
 
 **Kilometre taşları:** v0.1 Özel yetenek reposu %82 · v1.0 Açık sürüm %75
 
-▶ **Şimdi:** [[Plan yürütücü 13 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-77c|MOT-KOS-77c Uçtan uca: sahte işçiyle 3, 1, 2 genişlik senaryosu, sonra seri ile oto ölçümü]] · Motor › Plan yürütücü (13. parça) › 77 › 77c
-**Sıradaki:** 2. [[Başlangıç hattı 15 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-115|MOT-BAS-115]] · 3. [[Başlangıç hattı 15 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-116|MOT-BAS-116]] · 4. [[Plan yürütücü 13 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-77b|MOT-KOS-77b]]
-**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (652 bitti kaydı, 14 gün)
+▶ **Şimdi:** [[Plan yürütücü 13 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-77b|MOT-KOS-77b Varsayılan açık: proje ve şablon oto, tavan 3; komut ve tasarım belgesi]] · Motor › Plan yürütücü (13. parça) › 77 › 77b
+**Sıradaki:** 1. [[Başlangıç hattı 15 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-115|MOT-BAS-115]] · 2. [[Başlangıç hattı 15 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-116|MOT-BAS-116]] · 4. [[Başlangıç hattı 14 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-111a|MOT-BAS-111a]]
+**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (653 bitti kaydı, 14 gün)
 
 ```mermaid
 flowchart TD
@@ -64,23 +64,23 @@ flowchart TD
 - ~~[[Başlangıç hattı 12 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak|Başlangıç hattı (12. parça)]]~~
 - ~~[[Başlangıç hattı 13 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak|Başlangıç hattı (13. parça)]]~~
 - -- **[[Başlangıç hattı 14 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak|Başlangıç hattı (14. parça)]]**
-  - -- [[Başlangıç hattı 14 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-110|110 Plan anında dosya listesi]] · sıra 6
+  - -- [[Başlangıç hattı 14 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-110|110 Plan anında dosya listesi]] · sıra 5
     - ~~[[Başlangıç hattı 14 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-110a|110a Fikir taslağında dosya listesi: taslak satırı dosyalar alır, yerleşen maddeye dosyalar alanı yazılır]]~~
-    - ★ [[Başlangıç hattı 14 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-110b|110b Maddeler aşamasında dosya kapısı: listesiz yaprak varken onay sorusu açılmaz, eksikler ve tahmin söylenir]] · sıra 6
+    - ★ [[Başlangıç hattı 14 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-110b|110b Maddeler aşamasında dosya kapısı: listesiz yaprak varken onay sorusu açılmaz, eksikler ve tahmin söylenir]] · sıra 5
     - ~~[[Başlangıç hattı 14 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-110c|110c Taslakta sıra: sonra ve paralel işaretleri; kardeşler varsayılan sıralı, açık sıra ileri başvuruyu da bağlar, olmayan başvuru doğrulamada yakalanır]]~~
-  - ★ [[Başlangıç hattı 14 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-111|111 Dal başına ajan sayısı]] · sıra 5
-    - ★ [[Başlangıç hattı 14 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-111a|111a Şerit simülasyonu: tavan, bağımlılık ve ortak dosya kısıtıyla zamanlama; dal başına ajan sayısı, hızlanma, darboğaz]] · sıra 5
+  - ★ [[Başlangıç hattı 14 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-111|111 Dal başına ajan sayısı]] · sıra 4
+    - ★ [[Başlangıç hattı 14 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-111a|111a Şerit simülasyonu: tavan, bağımlılık ve ortak dosya kısıtıyla zamanlama; dal başına ajan sayısı, hızlanma, darboğaz]] · sıra 4
     - ★ [[Başlangıç hattı 14 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-111b|111b Komut: kuru dalgaya plan kipi, dal ya da fikir için simülasyon]] · sıra 11
-  - ★ [[Başlangıç hattı 14 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-112|112 Onay ve ortak dosya]] · sıra 7
-    - ★ [[Başlangıç hattı 14 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-112a|112a Onaya dal genişliği: hat onay sorusu ve fikir yerleştirme çıktısı ajan sayısını söyler; eşik altında yeniden bölme önerisi]] · sıra 7
-    - ★ [[Başlangıç hattı 14 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-112b|112b Toplama maddesi: çok maddenin dokunduğu dosya için dal sonuna toplama önerisi; mimari plana kayıt ve parça dosyası kalıbı]] · sıra 8
-  - ★ [[Başlangıç hattı 14 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-113|113 Ölçüm ve belge]] · sıra 9
-    - ★ [[Başlangıç hattı 14 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-113a|113a Plan isabeti: planda yazılan dosyalar ile gerçek commit dosyaları kıyası, düşükse ders]] · sıra 9
+  - ★ [[Başlangıç hattı 14 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-112|112 Onay ve ortak dosya]] · sıra 6
+    - ★ [[Başlangıç hattı 14 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-112a|112a Onaya dal genişliği: hat onay sorusu ve fikir yerleştirme çıktısı ajan sayısını söyler; eşik altında yeniden bölme önerisi]] · sıra 6
+    - ★ [[Başlangıç hattı 14 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-112b|112b Toplama maddesi: çok maddenin dokunduğu dosya için dal sonuna toplama önerisi; mimari plana kayıt ve parça dosyası kalıbı]] · sıra 7
+  - ★ [[Başlangıç hattı 14 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-113|113 Ölçüm ve belge]] · sıra 8
+    - ★ [[Başlangıç hattı 14 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-113a|113a Plan isabeti: planda yazılan dosyalar ile gerçek commit dosyaları kıyası, düşükse ders]] · sıra 8
     - ★ [[Başlangıç hattı 14 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-113b|113b Belge: tasarım belgesinde maddeler aşaması ve fikir taslağı biçimi, fikir ve hat başvuru notları]] · sıra 12
 - -- **[[Başlangıç hattı 15 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak|Başlangıç hattı (15. parça)]]**
   - ~~[[Başlangıç hattı 15 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-114|114 Gizlilik: ters bölü testinde makineye özel kök yolu tarafsız örnekle değiştirilir]]~~
-  - ★ [[Başlangıç hattı 15 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-115|115 Önlem: Mock'lanan modül özniteliği tarayıcı korumasını deler]] · sıra 2
-  - ★ [[Başlangıç hattı 15 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-116|116 Önlem: Paralel iş ağacında ana kök denetimi işi görmez]] · sıra 3
+  - ★ [[Başlangıç hattı 15 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-115|115 Önlem: Mock'lanan modül özniteliği tarayıcı korumasını deler]] · sıra 1
+  - ★ [[Başlangıç hattı 15 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-116|116 Önlem: Paralel iş ağacında ana kök denetimi işi görmez]] · sıra 2
 - ~~[[Beyin ve devir — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı|Beyin ve devir]]~~
 - -- **[[Beyin ve devir 2 — Sorgulama beyni, devir kartı ve dosya yeri düzeni|Beyin ve devir (2. parça)]]**
   - ~~[[Beyin ve devir 2 — Sorgulama beyni, devir kartı ve dosya yeri düzeni#^mot-bey-6|6 Hatadan derse otomatik: tekrar eden ret ders olur, paket dersi taşır (F-0013)]]~~
@@ -123,15 +123,16 @@ flowchart TD
   - ~~[[Plan yürütücü 13 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-74|74 Sorgu düzeltmesi: MOT-KOS-71a test edilemez kabul: 'hızlı']]~~
   - ~~[[Plan yürütücü 13 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-75|75 Otomatik genişlik]]~~
   - ~~[[Plan yürütücü 13 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-76|76 Dosyasız işin bloklamaması]]~~
-  - -- [[Plan yürütücü 13 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-77|77 Görünürlük ve deneme]] · sıra 1
+  - -- [[Plan yürütücü 13 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-77|77 Görünürlük ve deneme]] · sıra 3
     - ~~[[Plan yürütücü 13 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-77a|77a Durum satırı: kaç ajan çalışıyor ve neden]]~~
-    - ★ [[Plan yürütücü 13 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-77b|77b Varsayılan açık: proje ve şablon oto, tavan 3; komut ve tasarım belgesi]] · sıra 4
-    - ▶ **[[Plan yürütücü 13 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-77c|77c Uçtan uca: sahte işçiyle 3, 1, 2 genişlik senaryosu, sonra seri ile oto ölçümü]]** · sıra 1
+    - ▶ **[[Plan yürütücü 13 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-77b|77b Varsayılan açık: proje ve şablon oto, tavan 3; komut ve tasarım belgesi]]** · sıra 3
+    - ~~[[Plan yürütücü 13 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-77c|77c Uçtan uca: sahte işçiyle 3, 1, 2 genişlik senaryosu, sonra seri ile oto ölçümü]]~~
   - ~~[[Plan yürütücü 13 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-78|78 Paralel güvence: başka projede iş ağacı ve yazma sınırı]]~~
 - -- **[[Plan yürütücü 14 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma|Plan yürütücü (14. parça)]]**
   - ~~[[Plan yürütücü 14 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-79|79 Oto kipte çakışma kuralı: paralel_acik oto değerini tanımıyor, dosya kuralı yerine eski alan kuralı uygulanıyor]]~~
   - ★ [[Plan yürütücü 14 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-80|80 Eşzamanlı döngü testi yük altında kararsız: aynı dosyalı üçüncü iş iki denemede kapanmıyor, engele düşüyor]] · sıra 16
   - ★ [[Plan yürütücü 14 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-81|81 Paralel koşuda iş kapanışı arada kayboluyor (sahte işçiyle 5-6 iş, 2-3 yuva)]] · sıra 17
+  - ★ [[Plan yürütücü 14 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-82|82 Kilit bırakılırken Windows yarışı: bekleyen okuyucu açıkken unlink PermissionError]] · sıra 9
 - -- **[[Sinir ağı — Bir iş bitince bütün notlar ve durum dosyaları senkron; madde|Sinir ağı]]**
   - ~~[[Sinir ağı — Bir iş bitince bütün notlar ve durum dosyaları senkron; madde#^mot-ag-1|1 Sinir ağı: bir iş bitince bütün notlar ve durum dosyaları senkron, notlar çift yönlü bağlı (F-0010)]]~~
   - ★ [[Sinir ağı — Bir iş bitince bütün notlar ve durum dosyaları senkron; madde#^mot-ag-2|2 Kilometre kapısı: bitti tanımı sınanmadan kilometre bitmez]] · sıra 18

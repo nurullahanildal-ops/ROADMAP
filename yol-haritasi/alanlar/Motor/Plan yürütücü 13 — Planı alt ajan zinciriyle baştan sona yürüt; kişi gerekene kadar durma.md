@@ -75,12 +75,14 @@ kod: MOT-KOS
     - efor:: sonnet-low
     - oncelik:: P1
     - dosyalar:: motor/yolharitasi/yuva.py, motor/yolharitasi/sahiplik.py, motor/yolharitasi/kurulum.py, docs/TASARIM.md, skills/yh/reference/kos.md, commands/yh-kos.md
-  - [ ] **77c** Uçtan uca: sahte işçiyle 3, 1, 2 genişlik senaryosu, sonra seri ile oto ölçümü [id:: mot-kos-77c] [dependsOn:: mot-kos-75c, mot-kos-76b, mot-kos-77a] ^mot-kos-77c
+  - [x] **77c** Uçtan uca: sahte işçiyle 3, 1, 2 genişlik senaryosu, sonra seri ile oto ölçümü [id:: mot-kos-77c] [dependsOn:: mot-kos-75c, mot-kos-76b, mot-kos-77a] ^mot-kos-77c
     - kaynak:: [[F-0053 Otomatik ajan sayısı çakışmasız iş varsa 2-3 ajan, yoksa 1]]
     - sade:: Ajan sayısının işe göre gerçekten artıp azaldığı denenir ve hız kazancı ölçülür.
     - efor:: sonnet-medium
     - oncelik:: P1
     - dosyalar:: tests/test_oto_genislik_77c.py
+    - kanit:: dosya: tests/test_oto_genislik_77c.py · test 2/2 (tavan 3→1→2: en çok 3 / yalnız yuva 1 / en çok 2, kos_tavan olayları (3,1),(1,2)) · ölçüm: 6 iş × 1 sn seri 14.88 sn, oto 10.30 sn, kazanç 1.44x; iş başı ek yük ~1.4 sn, 5 dk işte tahmin 2.97x · tüm takım 2107 test, 1 dalgalı (paralel_guvence_78 tek başına 11/11 OK) · ruff temiz, mypy 128 dosya temiz
+    - bulunan:: 0/1
 - [x] **78** Paralel güvence: başka projede iş ağacı ve yazma sınırı [id:: mot-kos-78] ^mot-kos-78
   - efor:: opus-high
   - kaynak:: [[F-0053 Otomatik ajan sayısı çakışmasız iş varsa 2-3 ajan, yoksa 1]]

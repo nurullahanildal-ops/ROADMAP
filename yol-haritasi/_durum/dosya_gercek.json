@@ -238,6 +238,12 @@
   "motor/yolharitasi/dosya_tahmin.py",
   "tests/test_dosya_ajan_76b.py"
  ],
+ "MOT-KOS-77A": [
+  "motor/yolharitasi/esdongu.py",
+  "motor/yolharitasi/kos.py",
+  "motor/yolharitasi/yuva.py",
+  "tests/test_yuva_ozet_77a.py"
+ ],
  "MOT-KOS-79": [
   "motor/yolharitasi/sahiplik.py",
   "tests/test_oto_cakisma_79.py"

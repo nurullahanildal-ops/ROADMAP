@@ -42,3 +42,8 @@ kod: MOT-KOS
   - sade:: Aynı anda çalışan ajanlardan biri işini bitirse de madde bazen açık kalıyor.
   - bulundu:: mot-kos-75b
   - oncelik:: P3
+- [ ] **82** Kilit bırakılırken Windows yarışı: bekleyen okuyucu açıkken unlink PermissionError [id:: mot-kos-82] ^mot-kos-82
+  - efor:: sonnet-medium
+  - dosyalar:: motor/yolharitasi/olay.py,tests/test_olay_kilit.py
+  - sade:: Üç ajan aynı anda iş bitirince harita kilidi silinemiyor; yarışa dayanıklı olmalı.
+  - bulundu:: mot-kos-77c
