@@ -20,6 +20,9 @@
  "MOT-BAS-88": [
   "tests/test_kanit_bosluk_88.py"
  ],
+ "MOT-BAS-89": [
+  "tests/test_kaynak_kontrol_karakteri_89.py"
+ ],
  "MOT-KOS-70A": [
   ".gitignore",
   "motor/yolharitasi/is_agaci.py",

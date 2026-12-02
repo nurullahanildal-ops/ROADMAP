@@ -76,12 +76,13 @@ efor: opus-high
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
   - kanit:: test 147/147 haritaveri testleri; test tests/test_kaynak_kontrol_karakteri_89.py 2/2; dosya: motor/yolharitasi/haritaveri.py; dosya: tests/test_kaynak_kontrol_karakteri_89.py
-- [ ] **90** Önlem: Kişinin görseli varken ajan varsayımı düzeni değiştirmez [id:: mot-bas-90] ^mot-bas-90
+- [x] **90** Önlem: Kişinin görseli varken ajan varsayımı düzeni değiştirmez [id:: mot-bas-90] ^mot-bas-90
   - oncelik:: P1
   - ders:: Kişinin görseli varken ajan varsayımı düzeni değiştirmez
   - kaynak:: ders Kişinin görseli varken ajan varsayımı düzeni değiştirmez
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
+  - kanit:: test 3/3 tests/test_gorsel_kontrol_90.py; dosya: motor/yolharitasi/gorsel_kontrol.py; dosya: tests/test_gorsel_kontrol_90.py
 - [ ] **91** Önlem: Kos bağlam eşiği tek turda hiç görülmüyordu [id:: mot-bas-91] ^mot-bas-91
   - oncelik:: P1
   - ders:: Kos bağlam eşiği tek turda hiç görülmüyordu
