@@ -1,22 +1,22 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %92 (602 / 654 yaprak) · güncellendi 2026-12-02T05:49:17+03:00
+yol-haritasi · %92 (603 / 654 yaprak) · güncellendi 2026-12-02T06:09:19+03:00
 
-▶ **[[Başlangıç hattı 13 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-101|MOT-BAS-101]]** Önlem: Testler yalnız yerel Python sürümünde koşunca alt sürüm kırılır · sırada
-  Motor › Başlangıç hattı (13. parça) › 101
+▶ **[[Başlangıç hattı 13 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-102|MOT-BAS-102]]** Önlem: Toplama yh'nin kendi dosyalarını kişinin commit'siz işi sanar · sırada
+  Motor › Başlangıç hattı (13. parça) › 102
 
 ## Sırada
 
-1. [[Başlangıç hattı 13 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-101|MOT-BAS-101]] Önlem: Testler yalnız yerel Python sürümünde koşunca alt sürüm kırılır
-2. [[Başlangıç hattı 13 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-102|MOT-BAS-102]] Önlem: Toplama yh'nin kendi dosyalarını kişinin commit'siz işi sanar
-3. [[Başlangıç hattı 13 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-103|MOT-BAS-103]] Önlem: Windows'ta git stdin'e metin kipiyle yol verilince git yolu yok sayar
-4. [[Başlangıç hattı 13 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-104|MOT-BAS-104]] Önlem: Write aracı CRLF yazabilir
-5. [[Başlangıç hattı 13 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-105|MOT-BAS-105]] Önlem: Önceden var olan test hatasında kanıta eşit olmayan N/M yazma
-6. [[Başlangıç hattı 13 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-106|MOT-BAS-106]] Önlem: Şablon TOML: dosya sonuna eklenen düz anahtar son tabloya düşer
-7. [[Başlangıç hattı 13 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-107|MOT-BAS-107]] Önlem: Dış araç kurulumu önermeden önce imza ve Akıllı Uygulama Denetimi bakılır
-8. [[Başlangıç hattı 13 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-108|MOT-BAS-108]] Önlem: Windows'ta pid canlılığı os.kill ile sorulmaz
-9. [[Başlangıç hattı 13 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-109|MOT-BAS-109]] Önlem: İş ağacında proje kimliği klasör adından alınmaz
-10. [[Plan yürütücü 11 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-65|MOT-KOS-65]] Önlem: Alt ajan çağrısı context-mode kancası yüzünden auto modda reddediliyor
+1. [[Başlangıç hattı 13 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-102|MOT-BAS-102]] Önlem: Toplama yh'nin kendi dosyalarını kişinin commit'siz işi sanar
+2. [[Başlangıç hattı 13 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-103|MOT-BAS-103]] Önlem: Windows'ta git stdin'e metin kipiyle yol verilince git yolu yok sayar
+3. [[Başlangıç hattı 13 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-104|MOT-BAS-104]] Önlem: Write aracı CRLF yazabilir
+4. [[Başlangıç hattı 13 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-105|MOT-BAS-105]] Önlem: Önceden var olan test hatasında kanıta eşit olmayan N/M yazma
+5. [[Başlangıç hattı 13 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-106|MOT-BAS-106]] Önlem: Şablon TOML: dosya sonuna eklenen düz anahtar son tabloya düşer
+6. [[Başlangıç hattı 13 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-107|MOT-BAS-107]] Önlem: Dış araç kurulumu önermeden önce imza ve Akıllı Uygulama Denetimi bakılır
+7. [[Başlangıç hattı 13 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-108|MOT-BAS-108]] Önlem: Windows'ta pid canlılığı os.kill ile sorulmaz
+8. [[Başlangıç hattı 13 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-109|MOT-BAS-109]] Önlem: İş ağacında proje kimliği klasör adından alınmaz
+9. [[Plan yürütücü 11 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-65|MOT-KOS-65]] Önlem: Alt ajan çağrısı context-mode kancası yüzünden auto modda reddediliyor
+10. [[Plan yürütücü 11 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-66|MOT-KOS-66]] Önlem: Yeni .claude/agents tipi açık oturumda yüklenmez
 
-Biten / iptal yaprak: 609
+Biten / iptal yaprak: 610

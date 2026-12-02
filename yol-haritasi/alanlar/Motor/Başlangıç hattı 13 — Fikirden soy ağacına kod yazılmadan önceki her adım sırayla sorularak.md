@@ -34,12 +34,13 @@ efor: opus-high
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
   - kanit:: test: 1934 koştu, 1 hata (önceden var: test_gizlilik, test_heredoc_ters_bolu_85.py 'c:/projeler' terimi); ruff temiz; mypy temiz; dosya: tests/__init__.py, tests/test_harita_sayfa.py
-- [ ] **101** Önlem: Testler yalnız yerel Python sürümünde koşunca alt sürüm kırılır [id:: mot-bas-101] ^mot-bas-101
+- [x] **101** Önlem: Testler yalnız yerel Python sürümünde koşunca alt sürüm kırılır [id:: mot-bas-101] ^mot-bas-101
   - oncelik:: P1
   - ders:: Testler yalnız yerel Python sürümünde koşunca alt sürüm kırı
   - kaynak:: ders Testler yalnız yerel Python sürümünde koşunca alt sürüm kırı
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
+  - kanit:: test tests/test_surum_taban_101.py 1/1 py -3.11 ve py -3.12 geçti; ruff temiz; dosya: tests/test_surum_taban_101.py; not: tam 3.11 paketi 500 sn'de bitmedi, doğrulanmadı
 - [ ] **102** Önlem: Toplama yh'nin kendi dosyalarını kişinin commit'siz işi sanar [id:: mot-bas-102] ^mot-bas-102
   - oncelik:: P1
   - ders:: Toplama yh'nin kendi dosyalarını kişinin commit'siz işi sana

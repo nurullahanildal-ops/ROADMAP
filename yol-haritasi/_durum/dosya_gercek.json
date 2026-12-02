@@ -1,4 +1,8 @@
 {
+ "MOT-BAS-100": [
+  "tests/__init__.py",
+  "tests/test_harita_sayfa.py"
+ ],
  "MOT-BAS-83": [
   "tests/test_harita_vscode_onlem.py"
  ],
