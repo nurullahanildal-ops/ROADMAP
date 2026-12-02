@@ -38,7 +38,7 @@ def bir_kos(no: int, cikti: Path) -> tuple[bool, list[str], float]:
 
 def main(argv: list[str]) -> int:
     n = int(argv[1]) if len(argv) > 1 else 23
-    cikti = Path(argv[2]) if len(argv) > 2 else Path(tempfile.gettempdir()) / "yh-tekrar-kos"
+    cikti = Path(argv[2]) if len(argv) > 2 else Path(tempfile.mkdtemp(prefix="yh-tekrar-kos-"))
     cikti.mkdir(parents=True, exist_ok=True)
     basarisiz: dict[int, list[str]] = {}
     for no in range(1, n + 1):
