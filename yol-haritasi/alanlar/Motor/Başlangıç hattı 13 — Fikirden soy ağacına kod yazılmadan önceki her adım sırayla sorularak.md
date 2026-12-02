@@ -55,12 +55,13 @@ efor: opus-high
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
   - kanit:: test 14/14 tests.test_toplama_uygula (stash izlenmeyen dosya dalda, satır 136); ruff temiz; dosya: motor/yolharitasi/toplama_uygula.py (-z ile ls-tree/update-index)
-- [ ] **104** Önlem: Write aracı CRLF yazabilir [id:: mot-bas-104] ^mot-bas-104
+- [x] **104** Önlem: Write aracı CRLF yazabilir [id:: mot-bas-104] ^mot-bas-104
   - oncelik:: P1
   - ders:: Write aracı CRLF yazabilir
   - kaynak:: ders Write aracı CRLF yazabilir
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
+  - kanit:: dosya: tests/test_satir_sonu_lf.py; test 2/2 geçti; ruff temiz
 - [ ] **105** Önlem: Önceden var olan test hatasında kanıta eşit olmayan N/M yazma [id:: mot-bas-105] ^mot-bas-105
   - oncelik:: P1
   - ders:: Önceden var olan test hatasında kanıta eşit olmayan NM yazma
