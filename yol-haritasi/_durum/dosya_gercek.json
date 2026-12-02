@@ -39,6 +39,10 @@
   "motor/yolharitasi/arac_envanter.py",
   "tests/test_arac_envanter_71b.py"
  ],
+ "MOT-BAS-71C": [
+  "motor/yolharitasi/arac_kullanim.py",
+  "tests/test_arac_kullanim_71c.py"
+ ],
  "MOT-BAS-83": [
   "tests/test_harita_vscode_onlem.py"
  ],

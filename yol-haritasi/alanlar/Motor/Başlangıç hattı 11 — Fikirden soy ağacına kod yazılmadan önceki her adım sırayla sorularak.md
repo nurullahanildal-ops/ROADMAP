@@ -32,11 +32,12 @@ efor: opus-high
   - efor:: sonnet-medium
   - oncelik:: P3
   - kanit:: test 5/5 (test_arac_kullanim_71c), arac testleri 44/44; tam takım 1988/1989: tek hata test_gizlilik.test_gercek_paket_temiz, önceden var, sebep başka oturumun dosyası tests/test_heredoc_ters_bolu_85.py; ruff, mypy temiz; gerçek kayıt ölçüm 782 oturum sayıldı; dosya: motor/yolharitasi/arac_kullanim.py
-- [ ] **71d** Karar kuralı: gerekli → koru; gerekli değil ve kullanılmıyor → kapat; belirsiz → koru (K-0194) ve test [id:: mot-bas-71d] ^mot-bas-71d
+- [x] **71d** Karar kuralı: gerekli → koru; gerekli değil ve kullanılmıyor → kapat; belirsiz → koru (K-0194) ve test [id:: mot-bas-71d] ^mot-bas-71d
   - ust:: mot-bas-71
   - kaynak:: [[F-0037 Araç denetimi v2 proje analizine göre gerekli ve gereksiz araç]]
   - efor:: sonnet-medium
   - oncelik:: P3
+  - kanit:: test 4/4 (test_arac_karar_71d), arac testleri 23/23; tam takım 1993/1994: tek hata test_gizlilik.test_gercek_paket_temiz, önceden var, sebep başka oturumun dosyası tests/test_heredoc_ters_bolu_85.py; ruff, mypy temiz; dosya: motor/yolharitasi/arac_karar.py
 - [ ] **71e** Çıktı biçimi (profil + kategori), tek onay turu, yarım ve yeni hatta bağlama, hat.md ve TASARIM güncel, uçtan uca test [id:: mot-bas-71e] ^mot-bas-71e
   - ust:: mot-bas-71
   - kaynak:: [[F-0037 Araç denetimi v2 proje analizine göre gerekli ve gereksiz araç]]
