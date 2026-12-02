@@ -89,8 +89,50 @@ def _tavan(ayar: Ayar) -> int:
         return OTO_TAVAN
 
 
+TAVAN_ESIGI = 80  # MOT-KOS-75c: 5 saatlik kullanım bu yüzdeyi geçince oto tavan 1 (`[kos] tavan_esigi`)
+HAFTA = 7 * 24 * 3600
+
+
+def _tavan_esigi(ayar: Ayar) -> float:
+    try:
+        return float(ayar.ham.get("kos", {}).get("tavan_esigi", TAVAN_ESIGI))
+    except (TypeError, ValueError):
+        return float(TAVAN_ESIGI)
+
+
+def limit_tavani(ayar: Ayar, tavan: int, simdi: float | None = None, etiket: str = "") -> tuple[int, str]:
+    """MOT-KOS-75c: limit duyarlı tavan. İki pencere (şu anki hesap, `limit.json`):
+    - 5 saat: kullanım eşiği (vars. %80) geçtiyse ve pencere sıfırlanmadıysa tavan 1;
+    - hafta: harcanan / geçen süre hızı, kalan bütçe / kalan süre hızının önündeyse tavan bir iner (en az 1).
+    Pencere sıfırlanınca (resetsAt geçti) o pencere yok sayılır: tavan geri gelir. Bilgi yoksa tavan aynen."""
+    from . import kos
+
+    t = time.time() if simdi is None else simdi
+    tum = kos._limit_dosyasi(ayar).get(etiket, {}) if etiket else kos._limit_oku(ayar)
+
+    def _pencere(ad: str) -> tuple[float, float] | None:
+        d = tum.get(ad) or {}
+        u, r = d.get("utilization"), d.get("resetsAt")
+        if not isinstance(u, (int, float)) or not isinstance(r, (int, float)) or r <= t:
+            return None  # bilgi yok ya da pencere sıfırlandı
+        return float(u), float(r)
+
+    bes = _pencere("five_hour")
+    if bes is not None and bes[0] >= _tavan_esigi(ayar) and tavan > 1:
+        return 1, f"5 saat %{bes[0]:.0f} ≥ %{_tavan_esigi(ayar):.0f}"
+    hafta = _pencere("seven_day")
+    if hafta is not None and tavan > 1:
+        u, r = hafta
+        kalan = r - t
+        gecen = HAFTA - kalan
+        if gecen > 0 and kalan > 0 and u / gecen > (100.0 - u) / kalan:
+            return tavan - 1, f"hafta %{u:.0f}, hız bütçenin önünde"
+    return tavan, ""
+
+
 def genislik_neden(ayar: Ayar) -> tuple[int, str]:
-    """(yuva sayısı, neden). Açık sayı kişinin seçimidir, sınamasız da geçerli. Oto: sınama geçtiyse tavan, yoksa 1."""
+    """(yuva sayısı, neden). Açık sayı kişinin seçimidir, sınamasız da geçerli. Oto: sınama geçtiyse tavan (limit
+    duyarlı, MOT-KOS-75c), yoksa 1."""
     if not oto_mu(ayar):
         try:
             return max(1, int(_paralel(ayar))), "kişinin seçimi"
@@ -100,7 +142,10 @@ def genislik_neden(ayar: Ayar) -> tuple[int, str]:
 
     ok, neden = paralel_sinama.gecti(ayar)
     if ok:
-        return _tavan(ayar), f"oto: tavan {_tavan(ayar)} ({neden})"
+        n, kisit = limit_tavani(ayar, _tavan(ayar))
+        if kisit:
+            return n, f"oto: tavan {n}, limit ({kisit})"
+        return n, f"oto: tavan {n} ({neden})"
     return 1, f"oto: tavan 1, sınama yok / geçmedi ({neden})"
 
 

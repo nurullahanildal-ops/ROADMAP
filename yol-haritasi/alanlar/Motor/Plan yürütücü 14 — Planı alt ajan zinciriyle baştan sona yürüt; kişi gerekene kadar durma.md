@@ -41,3 +41,4 @@ kod: MOT-KOS
   - dosyalar:: motor/yolharitasi/esdongu.py,motor/yolharitasi/islem.py
   - sade:: Aynı anda çalışan ajanlardan biri işini bitirse de madde bazen açık kalıyor.
   - bulundu:: mot-kos-75b
+  - oncelik:: P3

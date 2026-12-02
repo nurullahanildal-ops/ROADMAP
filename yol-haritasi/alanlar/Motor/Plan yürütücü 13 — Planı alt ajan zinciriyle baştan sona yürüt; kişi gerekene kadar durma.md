@@ -13,7 +13,7 @@ kod: MOT-KOS
   - efor:: sonnet-medium
   - bulundu:: mot-kos-71a
   - kanit:: ölçüm sorgula tara E bulgu 0 · kişi: K-0217 (71a başlık + kabul: hızlı test yerine madde doğrulaması)
-- [ ] **75** Otomatik genişlik [id:: mot-kos-75] ^mot-kos-75
+- [x] **75** Otomatik genişlik [id:: mot-kos-75] ^mot-kos-75
   - kaynak:: [[F-0053 Otomatik ajan sayısı çakışmasız iş varsa 2-3 ajan, yoksa 1]]
   - efor:: sonnet-medium
   - [x] **75a** Oto kip: paralel oto ve tavan, yuvalar çakışmasız hazır işe göre dolar, erken kapı oto kipte soru açmaz [id:: mot-kos-75a] ^mot-kos-75a
@@ -33,13 +33,14 @@ kod: MOT-KOS
     - dosyalar:: motor/yolharitasi/yuva.py, motor/yolharitasi/esdongu.py, motor/yolharitasi/cli.py, commands/yh-kos.md
     - kanit:: test 6/6: tests/test_hiz_75b (3 kez üst üste geçti); ruff temiz; mypy temiz; dosya: motor/yolharitasi/yuva.py
     - bulunan:: 0/1
-  - [ ] **75c** Limit duyarlı tavan: kullanım eşiği geçince tavan 1, sıfırlanınca geri [id:: mot-kos-75c] [dependsOn:: mot-kos-75b] ^mot-kos-75c
+  - [x] **75c** Limit duyarlı tavan: kullanım eşiği geçince tavan 1, sıfırlanınca geri [id:: mot-kos-75c] [dependsOn:: mot-kos-75b] ^mot-kos-75c
     - kaynak:: [[F-0053 Otomatik ajan sayısı çakışmasız iş varsa 2-3 ajan, yoksa 1]]
     - sade:: Kullanım sınırına yaklaşınca ajan sayısı kendiliğinden azalır.
     - efor:: sonnet-medium
     - oncelik:: P1
     - dosyalar:: motor/yolharitasi/yuva.py, motor/yolharitasi/esdongu.py
     - kabul:: tavan iki pencereye bakar: 5 saatlik kullanım eşiği (vars. %80) ve haftalık hız (harcanan / geçen süre, kalan bütçe / kalan gün hızının önündeyse tavan bir iner); sıfırlanınca geri
+    - kanit:: test 2088/2088 OK (tam koşu); test 6/6 tests/test_limit_tavan_75c.py; dosya: motor/yolharitasi/yuva.py (limit_tavani: 5 saat %80 eşik -> tavan 1, haftalık hız bütçe önünde -> tavan-1, resetsAt geçince geri); dosya: motor/yolharitasi/esdongu.py (her dolumda genislik_neden, değişince kos_tavan olayı); ruff + mypy temiz
 - [ ] **76** Dosyasız işin bloklamaması [id:: mot-kos-76] ^mot-kos-76
   - kaynak:: [[F-0053 Otomatik ajan sayısı çakışmasız iş varsa 2-3 ajan, yoksa 1]]
   - efor:: sonnet-medium

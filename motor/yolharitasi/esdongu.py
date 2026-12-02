@@ -274,13 +274,23 @@ class Dongu:
 
     # -- döngü -------------------------------------------------------------------------------------------------------
     def calis(self) -> str:
+        from . import olay
+
         sonuc = kos._dur("azami tur doldu")
-        with ThreadPoolExecutor(max_workers=self.n, thread_name_prefix="yuva") as havuz:
+        # MOT-KOS-75b: havuz en geniş hıza göre; yuva sayısı her dolumda yeniden okunur (`yh kos hiz` koşu sürerken)
+        havuz_n = max(self.n, yuva.HIZ_AZAMI, yuva._tavan(self.ayar))
+        with ThreadPoolExecutor(max_workers=havuz_n, thread_name_prefix="yuva") as havuz:
             self.havuz = havuz
             while True:
                 son: str | None = None
                 if self.durdur is None and self.limit is None and self.dur_var():
                     self.durdur = kos._dur("dur isteği (kişi döndü)")
+                # MOT-KOS-75c: oto kipte tavan limite duyarlı; değişince olay (sıfırlanınca geri gelir)
+                yeni_n, neden = yuva.genislik_neden(self.ayar)
+                yeni_n = min(havuz_n, yeni_n)
+                if yeni_n != self.n:
+                    olay.yaz(self.ayar.durum_dizini, "kos_tavan", eski=self.n, yeni=yeni_n, neden=neden[:200])
+                self.n = yeni_n
                 bos = [k for k in range(1, self.n + 1) if k not in {i.yuva for i in self.calisan.values()}]
                 for k in bos:
                     if self.durdur or self.limit or self.tur >= self.azami:

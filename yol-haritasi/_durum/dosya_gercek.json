@@ -219,6 +219,10 @@
   "motor/yolharitasi/paralel_plan.py",
   "motor/yolharitasi/yuva.py"
  ],
+ "MOT-KOS-75B": [
+  "motor/yolharitasi/yuva.py",
+  "tests/test_hiz_75b.py"
+ ],
  "MOT-KOS-79": [
   "motor/yolharitasi/sahiplik.py",
   "tests/test_oto_cakisma_79.py"
