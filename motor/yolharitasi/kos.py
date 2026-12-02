@@ -1684,9 +1684,11 @@ def durum_metni(ayar: Ayar, saat: Callable[[], float] = time.time, canli: Callab
         )
     )
     from . import olay
-    from .yapilanlar import aralik
+    from .yapilanlar import aralik, bayrakli
 
-    biten = biten_aciklamalari(h, aralik(olay.oku(ayar.durum_dizini), tum=False))
+    son_kayit = aralik(olay.oku(ayar.durum_dizini), tum=False)
+    biten = biten_aciklamalari(h, son_kayit)
+    bayraklar = [f"bayrak {b}" for b in bayrakli(h, son_kayit)]  # MOT-KOS-63b
     cs = istek.cozumsuz_satiri(h)
     limitler = [f"limit {x}" for x in limit_satirlari(ayar, saat())]
     sonu = sonu_bolumleri(sonu_ozeti(ayar, h=h))  # MOT-KOS-48c
@@ -1695,7 +1697,10 @@ def durum_metni(ayar: Ayar, saat: Callable[[], float] = time.time, canli: Callab
     except (OSError, ImportError):
         kurulum = []
     yuvalar = _yuva_satirlari(ayar, saat) if not canli_bayat(ayar, saat, canli) else []  # MOT-KOS-71b
-    satirlar = [ana, *yuvalar, *limitler, *kurulum, *([f"sorun {cs}"] if cs else []), *(f"biten {b}" for b in biten[-10:]), *sonu]
+    satirlar = [
+        ana, *yuvalar, *limitler, *kurulum, *([f"sorun {cs}"] if cs else []),
+        *(f"biten {b}" for b in biten[-10:]), *bayraklar, *sonu,
+    ]
     return "\n".join(satirlar)
 
 
@@ -2687,6 +2692,7 @@ def rapor_yaz(ayar: Ayar, baslangic: int, sonuc: str) -> str:
     """Gece raporu: bu koşuda biten / askıya alınan / kapanmayan maddeler + sabah soruları (tek tur)."""
     from . import olay
     from .beyin import bekleyen_sorular
+    from .yapilanlar import bayrakli
 
     kayit = olay.oku(ayar.durum_dizini)[baslangic:]
     h = Harita.yukle(ayar)
@@ -2718,6 +2724,7 @@ def rapor_yaz(ayar: Ayar, baslangic: int, sonuc: str) -> str:
             for k in kayit
             if k.get("olay") in ("kos_kaydet", "kos_deneme") and ("arac" in k or "olcum" in k)
         ),
+        *(f"- Bayrak {b}" for b in bayrakli(h, kayit)),  # MOT-KOS-63b
         *_ilk_oturum_satiri(olay.oku(ayar.durum_dizini), kod),
         *(f"- Commit: {k.get('sha')} {kod(str(k['id']))}" for k in kayit if k.get("olay") == "kos_commit"),
         *(f"- Commit atılamadı: {kod(str(k['id']))}: {k.get('hata')}" for k in kayit if k.get("olay") == "kos_commit_hata"),

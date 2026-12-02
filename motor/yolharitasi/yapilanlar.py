@@ -79,6 +79,18 @@ def _zincir(h: Harita, m: Madde) -> dict[str, Any]:
     }
 
 
+def bayrakli(h: Harita, kayit: list[dict[str, Any]]) -> list[str]:
+    """MOT-KOS-63b (F-0044): `bayrak: bulgu|uyum` bırakan işçi çıkışları; `KOD: bayrak — not` (madde başına son kayıt)."""
+    son: dict[str, str] = {}
+    for k in kayit:
+        if k.get("olay") in ("kos_kaydet", "kos_deneme") and k.get("bayrak"):
+            m = h.maddeler.get(str(k.get("id")))
+            kod = m.kod if m else str(k.get("id"))
+            not_ = " ".join(str(k.get("bayrak_not") or "").split())
+            son[kod] = f"{kod}: {k['bayrak']}" + (f" — {not_}" if not_ else "")
+    return list(son.values())
+
+
 def topla(ayar: Ayar, tum: bool = False) -> dict[str, Any]:
     h = Harita.yukle(ayar)
     kayit = aralik(olay.oku(ayar.durum_dizini), tum)
@@ -110,6 +122,7 @@ def topla(ayar: Ayar, tum: bool = False) -> dict[str, Any]:
             askida.append(str(k.get("maddeler", "")))
         elif ad in ("kos_deneme", "kos_sur_tur") and m is not None and (ad == "kos_deneme" or k.get("sonuc") != "TAMAM"):
             denenen.add(m.id)
+    bayrakli_maddeler = bayrakli(h, kayit)
     kapanmayan = sorted(m.kod for i in denenen if (m := madde(i)) and i not in biten and h.etkin(m) not in BITMIS)
     sayim = {"bitti": 0, "iptal": 0, "acik": 0}
     for m in h.maddeler.values():
@@ -130,6 +143,7 @@ def topla(ayar: Ayar, tum: bool = False) -> dict[str, Any]:
         "sorunlar": sorunlar,
         "kararlar": kararlar,
         "kapanmayan": kapanmayan,
+        "bayrakli": bayrakli_maddeler,
         "ilerleme": sayim,
     }
 
@@ -155,6 +169,8 @@ def metin(v: dict[str, Any]) -> str:
         st.append(f"- Kişi için askıda: {', '.join(v['askida'])}")
     if v["kapanmayan"]:
         st.append(f"- Kapanmayan: {', '.join(v['kapanmayan'])}")
+    for b in v.get("bayrakli", []):
+        st.append(f"- Bayrak {b}")
     p = v["ilerleme"]
     st.append(f"- İlerleme: {p['bitti']} bitti · {p['iptal']} iptal · {p['acik']} açık")
     return "\n".join(st) + "\n"

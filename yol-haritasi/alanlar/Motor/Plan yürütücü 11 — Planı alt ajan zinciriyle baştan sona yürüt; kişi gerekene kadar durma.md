@@ -34,7 +34,7 @@ kod: MOT-KOS
     - efor:: sonnet-medium
     - oncelik:: P0
     - kanit:: test 1734/1734 OK; ruff temiz; mypy temiz; dosya: motor/yolharitasi/hazirla.py, motor/yolharitasi/kos.py, tests/test_hazirla.py, skills/yh/reference/kos.md, commands/yh-kos.md
-- [ ] **63** İşçi çıkışına bulgu bayrağı [id:: mot-kos-63] ^mot-kos-63
+- [x] **63** İşçi çıkışına bulgu bayrağı [id:: mot-kos-63] ^mot-kos-63
   - kaynak:: [[F-0044 İşçi çıkışına bulgu bayrağı]]
   - sade:: İşi bitiren yardımcı, planı değiştiren bir şey gördüyse bunu işaretle bildirir.
   - efor:: sonnet-medium
@@ -43,11 +43,12 @@ kod: MOT-KOS
     - efor:: sonnet-medium
     - sade:: Yardımcının tek satırlık cevabına önemli bulgu işareti eklenebilir, kayda geçer.
     - kanit:: test 192/192 (tests.test_kos: bayrak_ayir 3 + olay 2 yeni), ruff temiz, mypy temiz; dosya: motor/yolharitasi/kos.py, tests/test_kos.py
-  - [ ] **63b** Bayraklı kapanış koşu durumu, devir ve yapılanlar raporunda görünür, test [id:: mot-kos-63b] ^mot-kos-63b
+  - [x] **63b** Bayraklı kapanış koşu durumu, devir ve yapılanlar raporunda görünür, test [id:: mot-kos-63b] ^mot-kos-63b
     - kaynak:: [[F-0044 İşçi çıkışına bulgu bayrağı]]
     - sade:: İşaretli işler koşu ekranında, oturum sonu kartında ve raporda görünür.
     - efor:: sonnet-medium
     - oncelik:: P3
+    - kanit:: test 3/3 (tests/test_bayrak_gorunur_63b.py) + devir/kos/yapilanlar 63/63 ok; ruff temiz; mypy temiz; dosya: motor/yolharitasi/yapilanlar.py
 - [ ] **64** Skill yaşam döngüsü [id:: mot-kos-64] ^mot-kos-64
   - kaynak:: [[F-0051 Skill yaşam döngüsü işe göre üret, ölç, engelleyeni yakala]]
   - efor:: sonnet-medium

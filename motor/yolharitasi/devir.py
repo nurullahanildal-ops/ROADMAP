@@ -445,6 +445,9 @@ def kart(ayar: Ayar, baglam: int | None = None, model: str = "", yaz: bool = Tru
 
         if cs := istek.cozumsuz_satiri(h):
             satirlar.append(f"Sorun   {cs}")
+        from .yapilanlar import bayrakli
+
+        satirlar.extend(f"Bayrak  {b}" for b in bayrakli(h, oturum))  # MOT-KOS-63b (F-0044)
         gecis = [k for k in oturum if k.get("olay") == "kos_hesap_gecis"]
         if gecis:
             g = gecis[-1]

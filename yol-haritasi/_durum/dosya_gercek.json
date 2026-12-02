@@ -83,6 +83,9 @@
   "motor/yolharitasi/onaytur.py",
   "tests/test_onaytur.py"
  ],
+ "MOT-KOS-66": [
+  "tests/test_kos.py"
+ ],
  "MOT-KOS-70A": [
   ".gitignore",
   "motor/yolharitasi/is_agaci.py",

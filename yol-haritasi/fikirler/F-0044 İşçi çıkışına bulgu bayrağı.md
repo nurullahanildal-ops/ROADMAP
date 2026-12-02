@@ -8,7 +8,8 @@ boyut: S
 merdiven: 3
 dogrulandi: evet
 maddeler: mot-kos-63, mot-kos-63a, mot-kos-63b
-ilerleme: 1/3
+ilerleme: 3/3
+uygulandi: 2026-12-02
 ---
 # F-0044 İşçi çıkışına bulgu bayrağı
 
