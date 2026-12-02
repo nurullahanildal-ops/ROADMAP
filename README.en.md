@@ -86,3 +86,6 @@ Changes and versioning: [CHANGELOG.md](CHANGELOG.md) (Turkish). Releases are tag
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+The artificial-looking UI sign list (`motor/yolharitasi/arayuz_iz.py`) is adapted from
+[heydamir/unslop, CC BY 4.0](https://github.com/heydamir/unslop). No code was copied.

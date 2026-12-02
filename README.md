@@ -83,3 +83,6 @@ Değişiklikler ve sürüm düzeni: [CHANGELOG.md](CHANGELOG.md). Sürümler `vX
 ## Lisans
 
 MIT. Bkz. [LICENSE](LICENSE).
+
+Yapay görünümlü arayüz iz listesi (`motor/yolharitasi/arayuz_iz.py`) şuradan uyarlandı:
+[heydamir/unslop, CC BY 4.0](https://github.com/heydamir/unslop). Kod alınmadı.
