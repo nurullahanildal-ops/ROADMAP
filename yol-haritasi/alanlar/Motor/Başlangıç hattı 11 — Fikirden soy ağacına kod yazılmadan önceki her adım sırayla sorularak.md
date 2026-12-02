@@ -47,10 +47,11 @@ efor: opus-high
 - [ ] **72** Yapay görünümlü arayüz denetimi [id:: mot-bas-72] ^mot-bas-72
   - kaynak:: [[F-0039 Yapay görünümlü arayüz denetimi]]
   - efor:: sonnet-medium
-  - [ ] **72a** İz listesi verisi (görsel + metin) ve CC BY 4.0 atıf satırı [id:: mot-bas-72a] ^mot-bas-72a
+  - [x] **72a** İz listesi verisi (görsel + metin) ve CC BY 4.0 atıf satırı [id:: mot-bas-72a] ^mot-bas-72a
     - kaynak:: [[F-0039 Yapay görünümlü arayüz denetimi]]
     - efor:: sonnet-medium
     - oncelik:: P3
+    - kanit:: test 11/11 (test_arayuz_iz_72a); ruff, mypy temiz; tam takımdaki tek hata test_gizlilik önceden var (başka oturumun tests/test_heredoc_ters_bolu_85.py dosyası); dosya: motor/yolharitasi/arayuz_iz.py
   - [ ] **72b** `yh hat kararlar iz`: dosya:satır tarayıcı ve ağır / hafif / temiz derecesi, test [id:: mot-bas-72b] ^mot-bas-72b
     - kaynak:: [[F-0039 Yapay görünümlü arayüz denetimi]]
     - efor:: sonnet-medium

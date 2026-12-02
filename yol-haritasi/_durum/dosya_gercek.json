@@ -47,6 +47,10 @@
   "motor/yolharitasi/arac_karar.py",
   "tests/test_arac_karar_71d.py"
  ],
+ "MOT-BAS-71E": [
+  "motor/yolharitasi/arac.py",
+  "tests/test_arac_zincir.py"
+ ],
  "MOT-BAS-83": [
   "tests/test_harita_vscode_onlem.py"
  ],
