@@ -47,6 +47,10 @@
  "MOT-BAS-98": [
   "tests/test_canli_kapandi_98.py"
  ],
+ "MOT-BAS-99": [
+  "motor/yolharitasi/onaytur.py",
+  "tests/test_onaytur.py"
+ ],
  "MOT-KOS-70A": [
   ".gitignore",
   "motor/yolharitasi/is_agaci.py",

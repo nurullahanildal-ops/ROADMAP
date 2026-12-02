@@ -1,4 +1,5 @@
 """Harita.html yedeği: MOT-HRT-2d."""
+import os
 import tempfile
 import unittest
 from pathlib import Path
@@ -31,6 +32,17 @@ class SayfaTesti(unittest.TestCase):
             a = harita_sayfa.ac(Path("x.html"), acici)
             self.assertIn("file:///", a)
             self.assertIn("açılamadı", a)
+
+    def test_testlerde_gercek_tarayici_acilmaz(self):
+        """MOT-BAS-100: testler gerçek tarayıcı açıyordu; ortam ve modül açıcısı etkisiz kalır."""
+        import webbrowser
+        from unittest import mock
+        self.assertEqual(os.environ.get("YH_TARAYICI"), "0")
+        self.assertIsNot(harita_sayfa.ACICI, webbrowser.open)
+        with mock.patch.object(webbrowser, "open") as gercek:
+            harita_sayfa.ac(Path("x.html"))
+            harita_sayfa.ac(Path("x.html"), harita_sayfa.ACICI)
+        gercek.assert_not_called()
 
 
 if __name__ == "__main__":

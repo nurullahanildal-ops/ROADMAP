@@ -27,12 +27,13 @@ efor: opus-high
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
   - kanit:: test 39/39 (test_onaytur, test_suzgec); ruff temiz; mypy temiz; dosya: motor/yolharitasi/onaytur.py, tests/test_onaytur.py
-- [ ] **100** Önlem: Testler gerçek tarayıcı açıyordu [id:: mot-bas-100] ^mot-bas-100
+- [x] **100** Önlem: Testler gerçek tarayıcı açıyordu [id:: mot-bas-100] ^mot-bas-100
   - oncelik:: P1
   - ders:: Testler gerçek tarayıcı açıyordu
   - kaynak:: ders Testler gerçek tarayıcı açıyordu
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
+  - kanit:: test: 1934 koştu, 1 hata (önceden var: test_gizlilik, test_heredoc_ters_bolu_85.py 'c:/projeler' terimi); ruff temiz; mypy temiz; dosya: tests/__init__.py, tests/test_harita_sayfa.py
 - [ ] **101** Önlem: Testler yalnız yerel Python sürümünde koşunca alt sürüm kırılır [id:: mot-bas-101] ^mot-bas-101
   - oncelik:: P1
   - ders:: Testler yalnız yerel Python sürümünde koşunca alt sürüm kırı

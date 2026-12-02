@@ -23,4 +23,11 @@ import tempfile  # noqa: E402
 
 os.environ["YH_EV"] = tempfile.mkdtemp(prefix="yh-ev-")
 
-os.environ.setdefault("YH_TARAYICI", "0")  # testler gerçek tarayıcı açmaz (MOT-HRT-4a)
+os.environ["YH_TARAYICI"] = "0"  # testler gerçek tarayıcı açmaz (MOT-HRT-4a); dışarıdan "1" gelse de ezilir
+
+# Ortam değişkeni tek başına yetmez (bir test "1" yapıp sahte açıcı koymayı unutabilir): modüldeki gerçek açıcı da
+# etkisizleştirilir. Açmayı sınayan testler `mock.patch.object(harita_sayfa, "ACICI", ...)` ile
+# kendi açıcısını verir (MOT-BAS-100).
+from yolharitasi import harita_sayfa as _hs  # noqa: E402
+
+_hs.ACICI = lambda _adres: False
