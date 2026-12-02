@@ -38,11 +38,12 @@ efor: opus-high
   - efor:: sonnet-medium
   - oncelik:: P3
   - kanit:: test 4/4 (test_arac_karar_71d), arac testleri 23/23; tam takım 1993/1994: tek hata test_gizlilik.test_gercek_paket_temiz, önceden var, sebep başka oturumun dosyası tests/test_heredoc_ters_bolu_85.py; ruff, mypy temiz; dosya: motor/yolharitasi/arac_karar.py
-- [ ] **71e** Çıktı biçimi (profil + kategori), tek onay turu, yarım ve yeni hatta bağlama, hat.md ve TASARIM güncel, uçtan uca test [id:: mot-bas-71e] ^mot-bas-71e
+- [x] **71e** Çıktı biçimi (profil + kategori), tek onay turu, yarım ve yeni hatta bağlama, hat.md ve TASARIM güncel, uçtan uca test [id:: mot-bas-71e] ^mot-bas-71e
   - ust:: mot-bas-71
   - kaynak:: [[F-0037 Araç denetimi v2 proje analizine göre gerekli ve gereksiz araç]]
   - efor:: sonnet-medium
   - oncelik:: P3
+  - kanit:: test 11/11 (test_arac_zincir v2: profil+kategori çıktısı, tek onay turu, yarım zincir ve yeni hat aynı arac.tara, sahte oturum kaydıyla uçtan uca yazım); arac testleri 52/52; tam takım 1997/1998: tek hata test_gizlilik.test_gercek_paket_temiz, önceden var, sebep başka oturumun dosyası tests/test_heredoc_ters_bolu_85.py; ruff, mypy temiz; dosya: motor/yolharitasi/arac.py
 - [ ] **72** Yapay görünümlü arayüz denetimi [id:: mot-bas-72] ^mot-bas-72
   - kaynak:: [[F-0039 Yapay görünümlü arayüz denetimi]]
   - efor:: sonnet-medium

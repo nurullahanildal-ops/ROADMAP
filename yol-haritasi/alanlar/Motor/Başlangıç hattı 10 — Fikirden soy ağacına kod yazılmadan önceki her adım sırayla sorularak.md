@@ -68,6 +68,6 @@ efor: opus-high
   - sade:: Aynı sorun kişiye iki kez soruluyor.
   - bulundu:: yay-her-12
   - kanit:: dosya: motor/yolharitasi/sorgu_uygula.py · test: tests/test_sorgu_ayni_konu.py 3 test · ilgili sorgu testleri 21/21 · ruff ve mypy temiz · tam takım 1646 testten 1 hata (test_hooks_json_iki_platform, PreCompact, önceden var)
-- [ ] **71** Araç denetimi v2: proje analizine göre gerekli ve gereksiz araç [id:: mot-bas-71] ^mot-bas-71
+- [x] **71** Araç denetimi v2: proje analizine göre gerekli ve gereksiz araç [id:: mot-bas-71] ^mot-bas-71
   - kaynak:: [[F-0037 Araç denetimi v2 proje analizine göre gerekli ve gereksiz araç]]
   - efor:: sonnet-medium

@@ -8,7 +8,8 @@ boyut: L
 merdiven: 3
 dogrulandi: evet
 maddeler: mot-bas-71, mot-bas-71a, mot-bas-71b, mot-bas-71c, mot-bas-71d, mot-bas-71e
-ilerleme: 4/6
+ilerleme: 6/6
+uygulandi: 2026-12-02
 ---
 # F-0037 Araç denetimi v2: proje analizine göre gerekli ve gereksiz araç
 
