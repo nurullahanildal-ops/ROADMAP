@@ -43,6 +43,11 @@ def dis_depo(kok: Path, ad: str) -> Path | None:
     return yol if (yol / ".git").exists() else None
 
 
+def _ek_at(yol: str) -> str:
+    """Yolun sonundaki `#çapa` ya da `:satır` ekini atar (boşluklu yol kesilmez, ek dosya adı sayılmaz)."""
+    return re.sub(r"(?:#\S*|:\d+(?:-\d+)?)$", "", yol)
+
+
 def dosya_bul(kok: Path, ilk: str, devam: str) -> Path | None:
     """Tırnaksız `dosya:` yolu. Adda boşluk olabilir (karar notları): ilk sözcük yoksa sonraki sözcükler eklenerek en uzun
     var olan yol aranır (`;` / `·` / satır sonuna dek). O da yoksa kimlik öneki kabul edilir: `kararlar/K-0071` klasörde
@@ -50,7 +55,8 @@ def dosya_bul(kok: Path, ilk: str, devam: str) -> Path | None:
     sozcukler = [ilk, *DOSYA_SON_RE.split(devam, maxsplit=1)[0].split()]
     for n in range(len(sozcukler), 0, -1):
         aday = " ".join(sozcukler[:n])
-        for yol in (aday, aday.rstrip(";,.)")):
+        sade = aday.rstrip(";,.)")
+        for yol in (aday, sade, _ek_at(sade)):
             if yol and (kok / yol).exists():
                 return kok / yol
     yol = ilk.rstrip(";,.)")

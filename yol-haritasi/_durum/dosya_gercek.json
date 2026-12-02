@@ -10,6 +10,9 @@
   "tests/test_heredoc_ters_bolu_85.py",
   "tests/test_kos.py"
  ],
+ "MOT-BAS-86": [
+  "tests/test_acilis_butcesi_86.py"
+ ],
  "MOT-KOS-70A": [
   ".gitignore",
   "motor/yolharitasi/is_agaci.py",

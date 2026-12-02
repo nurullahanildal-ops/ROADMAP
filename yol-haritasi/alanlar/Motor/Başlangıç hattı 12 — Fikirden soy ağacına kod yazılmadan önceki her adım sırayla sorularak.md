@@ -55,12 +55,13 @@ efor: opus-high
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
   - kanit:: test: tests/test_acilis_butcesi_86.py 2/2 geçti; ruff temiz; dosya: tests/test_acilis_butcesi_86.py
-- [ ] **87** Önlem: Kanıtta boşluklu dosya yolu kesilir [id:: mot-bas-87] ^mot-bas-87
+- [x] **87** Önlem: Kanıtta boşluklu dosya yolu kesilir [id:: mot-bas-87] ^mot-bas-87
   - oncelik:: P1
   - ders:: Kanıtta boşluklu dosya yolu kesilir
   - kaynak:: ders Kanıtta boşluklu dosya yolu kesilir
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
+  - kanit:: test 8/8 (kanit testleri), ruff ve mypy temiz; dosya: tests/test_kanit_bosluklu_yol_87.py
 - [ ] **88** Önlem: Kanıtta dosya yolu boşluk içeremez [id:: mot-bas-88] ^mot-bas-88
   - oncelik:: P1
   - ders:: Kanıtta dosya yolu boşluk içeremez
