@@ -41,12 +41,13 @@ efor: opus-high
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
   - kanit:: test tests/test_surum_taban_101.py 1/1 py -3.11 ve py -3.12 geçti; ruff temiz; dosya: tests/test_surum_taban_101.py; not: tam 3.11 paketi 500 sn'de bitmedi, doğrulanmadı
-- [ ] **102** Önlem: Toplama yh'nin kendi dosyalarını kişinin commit'siz işi sanar [id:: mot-bas-102] ^mot-bas-102
+- [x] **102** Önlem: Toplama yh'nin kendi dosyalarını kişinin commit'siz işi sanar [id:: mot-bas-102] ^mot-bas-102
   - oncelik:: P1
   - ders:: Toplama yh'nin kendi dosyalarını kişinin commit'siz işi sana
   - kaynak:: ders Toplama yh'nin kendi dosyalarını kişinin commit'siz işi sana
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
+  - kanit:: dosya: motor/yolharitasi/katman.py; dosya: tests/test_yh_yollari_102.py; test 2/2 yeni + altsurec_kodlama OK; tam paket 1937 test, 1 önceden var hata (gizlilik, heredoc_85); ruff, mypy temiz
 - [ ] **103** Önlem: Windows'ta git stdin'e metin kipiyle yol verilince git yolu yok sayar [id:: mot-bas-103] ^mot-bas-103
   - oncelik:: P1
   - ders:: Windows'ta git stdin'e metin kipiyle yol verilince git yolu

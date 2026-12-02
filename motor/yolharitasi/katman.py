@@ -63,7 +63,15 @@ def yh_yollari(ayar: Ayar) -> list[str]:
     from .ayar import AYAR_ADI
 
     sonuc: list[str] = []
-    for d in (ayar.harita, ayar.kok / ".yolharitasi", onbellek_dizini(ayar), ayar.kok / AYAR_ADI):
+    # `.yh-is` (iş ağaçları) ve `.yh-yuva` (yuva işareti) da yh'nin yazdığı yollar (MOT-BAS-102)
+    for d in (
+        ayar.harita,
+        ayar.kok / ".yolharitasi",
+        onbellek_dizini(ayar),
+        ayar.kok / AYAR_ADI,
+        ayar.kok / ".yh-is",
+        ayar.kok / ".yh-yuva",
+    ):
         try:
             g = d.resolve().relative_to(ayar.kok.resolve()).as_posix()
         except ValueError:
