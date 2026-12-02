@@ -13,3 +13,60 @@ kod: MOT-KOS
   - efor:: sonnet-medium
   - bulundu:: mot-kos-71a
   - kanit:: ölçüm sorgula tara E bulgu 0 · kişi: K-0217 (71a başlık + kabul: hızlı test yerine madde doğrulaması)
+- [ ] **75** Otomatik genişlik [id:: mot-kos-75] ^mot-kos-75
+  - kaynak:: [[F-0053 Otomatik ajan sayısı çakışmasız iş varsa 2-3 ajan, yoksa 1]]
+  - efor:: sonnet-medium
+  - [ ] **75a** Oto kip: paralel oto ve tavan, yuvalar çakışmasız hazır işe göre dolar, erken kapı oto kipte soru açmaz [id:: mot-kos-75a] ^mot-kos-75a
+    - kaynak:: [[F-0053 Otomatik ajan sayısı çakışmasız iş varsa 2-3 ajan, yoksa 1]]
+    - sade:: Koşu kaç ajan çalışacağına kendisi karar verir; uygun iş yoksa tek ajanla sürer.
+    - efor:: sonnet-medium
+    - oncelik:: P1
+    - dosyalar:: motor/yolharitasi/yuva.py, motor/yolharitasi/sahiplik.py, motor/yolharitasi/paralel_plan.py
+  - [ ] **75b** Hız komutu: yh-kos hiz 1, 2, 3 ya da oto; koşu sürerken sonraki dolumda geçerli [id:: mot-kos-75b] [dependsOn:: mot-kos-75a] ^mot-kos-75b
+    - kaynak:: [[F-0053 Otomatik ajan sayısı çakışmasız iş varsa 2-3 ajan, yoksa 1]]
+    - sade:: Kişi en çok kaç ajan çalışacağını tek komutla değiştirir.
+    - efor:: sonnet-medium
+    - oncelik:: P1
+    - dosyalar:: motor/yolharitasi/yuva.py, motor/yolharitasi/esdongu.py, motor/yolharitasi/cli.py, commands/yh-kos.md
+  - [ ] **75c** Limit duyarlı tavan: kullanım eşiği geçince tavan 1, sıfırlanınca geri [id:: mot-kos-75c] [dependsOn:: mot-kos-75b] ^mot-kos-75c
+    - kaynak:: [[F-0053 Otomatik ajan sayısı çakışmasız iş varsa 2-3 ajan, yoksa 1]]
+    - sade:: Kullanım sınırına yaklaşınca ajan sayısı kendiliğinden azalır.
+    - efor:: sonnet-medium
+    - oncelik:: P1
+    - dosyalar:: motor/yolharitasi/yuva.py, motor/yolharitasi/esdongu.py
+- [ ] **76** Dosyasız işin bloklamaması [id:: mot-kos-76] ^mot-kos-76
+  - kaynak:: [[F-0053 Otomatik ajan sayısı çakışmasız iş varsa 2-3 ajan, yoksa 1]]
+  - efor:: sonnet-medium
+  - [ ] **76a** Koşuda dosya tahmini: kesin liste yoksa seçim tahmini kullanır, tahminle başlayan iş çakışırsa seri döner [id:: mot-kos-76a] ^mot-kos-76a
+    - kaynak:: [[F-0053 Otomatik ajan sayısı çakışmasız iş varsa 2-3 ajan, yoksa 1]]
+    - sade:: Dosya listesi olmayan bir iş öteki ajanları durdurmaz.
+    - efor:: sonnet-medium
+    - oncelik:: P1
+    - dosyalar:: motor/yolharitasi/sahiplik.py, motor/yolharitasi/dosya_tahmin.py, motor/yolharitasi/paralel_plan.py
+  - [ ] **76b** Ucuz ajan turu: koşu başında dosyasız hazır işlere ucuz modelle dosya listesi, tahmin dosyasına yazılır [id:: mot-kos-76b] [dependsOn:: mot-kos-76a] ^mot-kos-76b
+    - kaynak:: [[F-0053 Otomatik ajan sayısı çakışmasız iş varsa 2-3 ajan, yoksa 1]]
+    - sade:: Eski işlerin hangi dosyalara dokunacağı koşudan önce ucuz bir ajanla çıkarılır.
+    - efor:: sonnet-medium
+    - oncelik:: P1
+    - dosyalar:: motor/yolharitasi/dosya_ajan.py, motor/yolharitasi/dosya_tahmin.py, motor/yolharitasi/esdongu.py
+- [ ] **77** Görünürlük ve deneme [id:: mot-kos-77] ^mot-kos-77
+  - kaynak:: [[F-0053 Otomatik ajan sayısı çakışmasız iş varsa 2-3 ajan, yoksa 1]]
+  - efor:: sonnet-medium
+  - [ ] **77a** Durum satırı: kaç ajan çalışıyor ve neden [id:: mot-kos-77a] [dependsOn:: mot-kos-75c] ^mot-kos-77a
+    - kaynak:: [[F-0053 Otomatik ajan sayısı çakışmasız iş varsa 2-3 ajan, yoksa 1]]
+    - sade:: Kişi o an kaç ajanın çalıştığını ve nedenini görür.
+    - efor:: sonnet-medium
+    - oncelik:: P1
+    - dosyalar:: motor/yolharitasi/kos.py, motor/yolharitasi/yuva.py, motor/yolharitasi/esdongu.py
+  - [ ] **77b** Varsayılan açık: proje ve şablon oto, tavan 3; komut ve tasarım belgesi [id:: mot-kos-77b] [dependsOn:: mot-kos-77c] ^mot-kos-77b
+    - kaynak:: [[F-0053 Otomatik ajan sayısı çakışmasız iş varsa 2-3 ajan, yoksa 1]]
+    - sade:: Otomatik ajan sayısı yeni projelerde baştan açık gelir.
+    - efor:: sonnet-low
+    - oncelik:: P1
+    - dosyalar:: motor/yolharitasi/yuva.py, motor/yolharitasi/sahiplik.py, motor/yolharitasi/kurulum.py, docs/TASARIM.md, skills/yh/reference/kos.md, commands/yh-kos.md
+  - [ ] **77c** Uçtan uca: sahte işçiyle 3, 1, 2 genişlik senaryosu, sonra seri ile oto ölçümü [id:: mot-kos-77c] [dependsOn:: mot-kos-75c, mot-kos-76b, mot-kos-77a] ^mot-kos-77c
+    - kaynak:: [[F-0053 Otomatik ajan sayısı çakışmasız iş varsa 2-3 ajan, yoksa 1]]
+    - sade:: Ajan sayısının işe göre gerçekten artıp azaldığı denenir ve hız kazancı ölçülür.
+    - efor:: sonnet-medium
+    - oncelik:: P1
+    - dosyalar:: tests/test_oto_genislik_77c.py

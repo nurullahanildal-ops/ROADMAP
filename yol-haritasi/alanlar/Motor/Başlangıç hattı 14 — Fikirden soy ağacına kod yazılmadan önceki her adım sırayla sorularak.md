@@ -1,0 +1,67 @@
+---
+tur: alan
+kategori: "[[Motor]]"
+kod: MOT-BAS
+efor: opus-high
+---
+# Başlangıç hattı (14. parça)
+
+- [ ] **110** Plan anında dosya listesi [id:: mot-bas-110] ^mot-bas-110
+  - kaynak:: [[F-0054 Plan anında çakışmasız bölme ve dal başına ajan sayısı]]
+  - efor:: sonnet-medium
+  - [ ] **110a** Fikir taslağında dosya listesi: taslak satırı dosyalar alır, yerleşen maddeye dosyalar alanı yazılır [id:: mot-bas-110a] ^mot-bas-110a
+    - kaynak:: [[F-0054 Plan anında çakışmasız bölme ve dal başına ajan sayısı]]
+    - sade:: Fikirden açılan her işin hangi dosyalara dokunacağı plan yazılırken belirlenir.
+    - efor:: sonnet-medium
+    - oncelik:: P3
+    - dosyalar:: motor/yolharitasi/fikir.py
+  - [ ] **110b** Maddeler aşamasında dosya kapısı: listesiz yaprak varken onay sorusu açılmaz, eksikler ve tahmin söylenir [id:: mot-bas-110b] ^mot-bas-110b
+    - kaynak:: [[F-0054 Plan anında çakışmasız bölme ve dal başına ajan sayısı]]
+    - sade:: Yeni projenin planı, her işin dosyaları yazılmadan onaya gitmez.
+    - efor:: sonnet-medium
+    - oncelik:: P3
+    - dosyalar:: motor/yolharitasi/hat.py
+- [ ] **111** Dal başına ajan sayısı [id:: mot-bas-111] ^mot-bas-111
+  - kaynak:: [[F-0054 Plan anında çakışmasız bölme ve dal başına ajan sayısı]]
+  - efor:: sonnet-medium
+  - [ ] **111a** Şerit simülasyonu: tavan, bağımlılık ve ortak dosya kısıtıyla zamanlama; dal başına ajan sayısı, hızlanma, darboğaz [id:: mot-bas-111a] [dependsOn:: mot-kos-75a] ^mot-bas-111a
+    - kaynak:: [[F-0054 Plan anında çakışmasız bölme ve dal başına ajan sayısı]]
+    - sade:: Plan onaylanmadan her dalda kaç ajanın aynı anda çalışabileceği hesaplanır.
+    - efor:: sonnet-medium
+    - oncelik:: P3
+    - dosyalar:: motor/yolharitasi/serit.py
+  - [ ] **111b** Komut: kuru dalgaya plan kipi, dal ya da fikir için simülasyon [id:: mot-bas-111b] [dependsOn:: mot-bas-111a] ^mot-bas-111b
+    - kaynak:: [[F-0054 Plan anında çakışmasız bölme ve dal başına ajan sayısı]]
+    - sade:: Planın kaç ajanla yürüyebileceği tek komutla görülür.
+    - efor:: sonnet-medium
+    - oncelik:: P3
+    - dosyalar:: motor/yolharitasi/cli.py, motor/yolharitasi/serit.py
+- [ ] **112** Onay ve ortak dosya [id:: mot-bas-112] ^mot-bas-112
+  - kaynak:: [[F-0054 Plan anında çakışmasız bölme ve dal başına ajan sayısı]]
+  - efor:: sonnet-medium
+  - [ ] **112a** Onaya dal genişliği: hat onay sorusu ve fikir yerleştirme çıktısı ajan sayısını söyler; eşik altında yeniden bölme önerisi [id:: mot-bas-112a] [dependsOn:: mot-bas-110a, mot-bas-110b, mot-bas-111a] ^mot-bas-112a
+    - kaynak:: [[F-0054 Plan anında çakışmasız bölme ve dal başına ajan sayısı]]
+    - efor:: sonnet-medium
+    - oncelik:: P3
+    - dosyalar:: motor/yolharitasi/hat.py, motor/yolharitasi/fikir.py, motor/yolharitasi/cli.py
+  - [ ] **112b** Toplama maddesi: çok maddenin dokunduğu dosya için dal sonuna toplama önerisi; mimari plana kayıt ve parça dosyası kalıbı [id:: mot-bas-112b] [dependsOn:: mot-bas-111a] ^mot-bas-112b
+    - kaynak:: [[F-0054 Plan anında çakışmasız bölme ve dal başına ajan sayısı]]
+    - sade:: Herkesin dokunduğu dosyalar tek bir toplama işine kalır, öteki işler birbirini beklemez.
+    - efor:: opus-high
+    - oncelik:: P3
+    - dosyalar:: motor/yolharitasi/serit.py, sablonlar/yazilim/sablon.toml
+- [ ] **113** Ölçüm ve belge [id:: mot-bas-113] ^mot-bas-113
+  - kaynak:: [[F-0054 Plan anında çakışmasız bölme ve dal başına ajan sayısı]]
+  - efor:: sonnet-low
+  - [ ] **113a** Plan isabeti: planda yazılan dosyalar ile gerçek commit dosyaları kıyası, düşükse ders [id:: mot-bas-113a] ^mot-bas-113a
+    - kaynak:: [[F-0054 Plan anında çakışmasız bölme ve dal başına ajan sayısı]]
+    - sade:: Planda yazılan dosyaların gerçekte ne kadar tuttuğu ölçülür.
+    - efor:: sonnet-medium
+    - oncelik:: P3
+    - dosyalar:: motor/yolharitasi/dosya_tahmin.py
+  - [ ] **113b** Belge: tasarım belgesinde maddeler aşaması ve fikir taslağı biçimi, fikir ve hat başvuru notları [id:: mot-bas-113b] [dependsOn:: mot-bas-112a, mot-bas-112b, mot-bas-113a] ^mot-bas-113b
+    - kaynak:: [[F-0054 Plan anında çakışmasız bölme ve dal başına ajan sayısı]]
+    - sade:: Çakışmasız planlamanın nasıl çalıştığı belgelere yazılır.
+    - efor:: sonnet-low
+    - oncelik:: P3
+    - dosyalar:: docs/TASARIM.md, skills/yh/reference/fikir.md, skills/yh/reference/hat.md
