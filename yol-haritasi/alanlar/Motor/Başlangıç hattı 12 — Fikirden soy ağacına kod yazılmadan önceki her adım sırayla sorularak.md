@@ -104,12 +104,13 @@ efor: opus-high
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
   - kanit:: dosya: tests/__init__.py, tests/test_mutasyon_kopya_93.py; test 3/3 (test_mutasyon_kopya_93 + test_altsurec_kodlama); ruff temiz; tam paket 1930 testte kalan düşenler başka işten: test_gizlilik (test_heredoc_ters_bolu_85.py:11), 3 yük altı kararsız test tek başına geçti
-- [ ] **94** Önlem: mypy uvx ile Uygulama Denetimi'ne takılır [id:: mot-bas-94] ^mot-bas-94
+- [x] **94** Önlem: mypy uvx ile Uygulama Denetimi'ne takılır [id:: mot-bas-94] ^mot-bas-94
   - oncelik:: P1
   - ders:: mypy uvx ile Uygulama Denetimi'ne takılır
   - kaynak:: ders mypy uvx ile Uygulama Denetimi'ne takılır
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
+  - kanit:: dosya: .yolharitasi.toml; tarif tip = uvx --python 3.12 mypy motor; uvx --python 3.12 mypy motor: Success no issues 119 files; test_hat 35/35 OK
 - [ ] **95** Önlem: Panelde tıklanan soru listeden düşmüyor, seçenekler birikiyor [id:: mot-bas-95] ^mot-bas-95
   - oncelik:: P1
   - ders:: Panelde tıklanan soru listeden düşmüyor, seçenekler birikiyo

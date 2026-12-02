@@ -6,7 +6,7 @@
 
 **Sözlük:** Amaç, Durum, Kimlik, kullan, Ne zaman, uyarla, Y4, Y5, Y6, Yarım proje ([[Sözlük]])
 
-**Tarif:** lint: `uvx ruff check .` · tip: `uvx mypy motor` · test: `py -3.12 -m unittest discover -s tests -t .` ([[Tarif]])
+**Tarif:** lint: `uvx ruff check .` · tip: `uvx --python 3.12 mypy motor` · test: `py -3.12 -m unittest discover -s tests -t .` ([[Tarif]])
 
 **Kilometre taşları:** v0.1 Özel yetenek reposu (28/34) · v1.0 Açık sürüm (3/4)
 

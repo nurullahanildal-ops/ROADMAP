@@ -31,6 +31,10 @@
   "motor/yolharitasi/koruma.py",
   "tests/test_koruma.py"
  ],
+ "MOT-BAS-93": [
+  "tests/__init__.py",
+  "tests/test_mutasyon_kopya_93.py"
+ ],
  "MOT-KOS-70A": [
   ".gitignore",
   "motor/yolharitasi/is_agaci.py",
