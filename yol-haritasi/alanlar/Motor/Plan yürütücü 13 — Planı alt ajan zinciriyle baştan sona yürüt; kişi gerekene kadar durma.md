@@ -62,12 +62,13 @@ kod: MOT-KOS
 - [ ] **77** Görünürlük ve deneme [id:: mot-kos-77] ^mot-kos-77
   - kaynak:: [[F-0053 Otomatik ajan sayısı çakışmasız iş varsa 2-3 ajan, yoksa 1]]
   - efor:: sonnet-medium
-  - [ ] **77a** Durum satırı: kaç ajan çalışıyor ve neden [id:: mot-kos-77a] [dependsOn:: mot-kos-75c] ^mot-kos-77a
+  - [x] **77a** Durum satırı: kaç ajan çalışıyor ve neden [id:: mot-kos-77a] [dependsOn:: mot-kos-75c] ^mot-kos-77a
     - kaynak:: [[F-0053 Otomatik ajan sayısı çakışmasız iş varsa 2-3 ajan, yoksa 1]]
     - sade:: Kişi o an kaç ajanın çalıştığını ve nedenini görür.
     - efor:: sonnet-medium
     - oncelik:: P1
     - dosyalar:: motor/yolharitasi/kos.py, motor/yolharitasi/yuva.py, motor/yolharitasi/esdongu.py
+    - kanit:: test 6/6 tests/test_yuva_ozet_77a.py; ilgili paralel testler 42/42; tam takım 2105: yalnız zamana duyarlı test_2000_madde (2.3 sn > 2.0) ve test_paralel_guvence_78 iki takım aynı anda koşarken düştü, tek başına 3/3 OK; ruff ve mypy temiz; dosya: motor/yolharitasi/yuva.py
   - [ ] **77b** Varsayılan açık: proje ve şablon oto, tavan 3; komut ve tasarım belgesi [id:: mot-kos-77b] [dependsOn:: mot-kos-77c, mot-kos-78] ^mot-kos-77b
     - kaynak:: [[F-0053 Otomatik ajan sayısı çakışmasız iş varsa 2-3 ajan, yoksa 1]]
     - sade:: Otomatik ajan sayısı yeni projelerde baştan açık gelir.

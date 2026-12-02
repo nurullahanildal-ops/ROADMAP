@@ -233,6 +233,11 @@
   "motor/yolharitasi/paralel_plan.py",
   "tests/test_kos_tahmin_76a.py"
  ],
+ "MOT-KOS-76B": [
+  "motor/yolharitasi/dosya_ajan.py",
+  "motor/yolharitasi/dosya_tahmin.py",
+  "tests/test_dosya_ajan_76b.py"
+ ],
  "MOT-KOS-79": [
   "motor/yolharitasi/sahiplik.py",
   "tests/test_oto_cakisma_79.py"

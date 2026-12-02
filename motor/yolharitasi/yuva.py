@@ -9,6 +9,7 @@
 from __future__ import annotations
 
 import json
+import re
 import threading
 import time
 from collections.abc import Callable
@@ -229,6 +230,43 @@ def liste(ayar: Ayar) -> list[dict[str, Any]]:
         return []
     sonuc = [x for x in y.values() if isinstance(x, dict)]
     return sorted(sonuc, key=lambda x: int(x.get("yuva") or 0))
+
+
+def _bos_nedeni(son: str) -> str:
+    """Sürücünün boş yuva için aldığı dönüşten (`BEKLE …` / `DUR …`) kısa düz neden."""
+    son = re.sub(r"^(BEKLE|DUR)\s*", "", son.strip())
+    return son[:80]
+
+
+def ozet_yaz(
+    ayar: Ayar, n: int, neden: str, calisan: int, bos: str = "", saat: Callable[[], float] = time.time
+) -> None:
+    """MOT-KOS-77a: sürücü her dolumda kaç ajanın çalıştığını ve nedenini canlı kayda yazar. `bos`: yuva boş kaldıysa
+    sürücünün dönüşü (çakışmasız hazır iş yok, seri iş …)."""
+    kayit = {"n": int(n), "calisan": int(calisan), "neden": neden[:120], "bos": _bos_nedeni(bos) if bos else ""}
+    with _KILIT:
+        v = kos.canli_oku(ayar)
+        if v.get("genislik") == kayit:
+            return
+        v["genislik"] = kayit
+        kos._canli_kaydet(ayar, v, saat())
+
+
+def ozet(ayar: Ayar) -> str:
+    """`2/3 ajan · oto: tavan 3 (…)`; yuva boşsa `· boş: neden`. Kayıt yoksa boş."""
+    g = kos.canli_oku(ayar).get("genislik")
+    if not isinstance(g, dict):
+        return ""
+    try:
+        n, c = int(g.get("n") or 0), int(g.get("calisan") or 0)
+    except (TypeError, ValueError):
+        return ""
+    p = [f"{c}/{n} ajan"]
+    if g.get("neden"):
+        p.append(str(g["neden"]))
+    if c < n and g.get("bos"):
+        p.append(f"boş: {g['bos']}")
+    return " · ".join(p)
 
 
 def satirlar(ayar: Ayar, saat: Callable[[], float] = time.time) -> list[str]:

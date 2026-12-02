@@ -98,8 +98,10 @@ class Dongu:
         gece: bool,
         dur_var: Callable[[], bool],
         bildir: Callable[[str, str], object] | None,
+        dosya_ajani: Callable[[Ayar], object] | None = None,
     ) -> None:
         self.ayar = ayar
+        self.dosya_ajani = dosya_ajani
         self.calistir = calistir
         self.azami = azami
         self.uyku = uyku
@@ -277,6 +279,9 @@ class Dongu:
         from . import olay
 
         sonuc = kos._dur("azami tur doldu")
+        if self.dosya_ajani is not None:  # MOT-KOS-76b: dosyasız hazır işlere ucuz ajan; seçim tahmini kullanır
+            with contextlib.suppress(Exception):  # tahmin turu koşuyu durdurmaz
+                self.dosya_ajani(self.ayar)
         # MOT-KOS-75b: havuz en geniş hıza göre; yuva sayısı her dolumda yeniden okunur (`yh kos hiz` koşu sürerken)
         havuz_n = max(self.n, yuva.HIZ_AZAMI, yuva._tavan(self.ayar))
         with ThreadPoolExecutor(max_workers=havuz_n, thread_name_prefix="yuva") as havuz:
@@ -298,6 +303,9 @@ class Dongu:
                     son = self._yeni(k)
                     if son is not None:
                         break
+                # MOT-KOS-77a: kaç ajan çalışıyor ve neden; boş yuva kaldıysa sürücünün nedeni
+                with contextlib.suppress(OSError):
+                    yuva.ozet_yaz(self.ayar, self.n, neden, len(self.calisan), son or "", self.saat)
                 if self.calisan:
                     bitenler, _ = wait(list(self.calisan), return_when=FIRST_COMPLETED)
                     for f in bitenler:
@@ -322,6 +330,12 @@ class Dongu:
                 return son or sonuc
 
 
+def _dosya_ajani(a: Ayar) -> object:
+    from . import dosya_ajan
+
+    return dosya_ajan.tur(a, neden="kos")
+
+
 def surdur(
     ayar: Ayar,
     calistir: Calistir,
@@ -333,9 +347,10 @@ def surdur(
     gece: bool,
     dur_var: Callable[[], bool],
     bildir: Callable[[str, str], object] | None = None,
+    dosya_ajani: Callable[[Ayar], object] | None = None,
 ) -> str:
-    """Eşzamanlı döngü; dönüş `DUR <neden>` (sürücüyle aynı sözleşme)."""
-    d = Dongu(ayar, calistir, azami, uyku, saat, bekle, oto, gece, dur_var, bildir)
+    """Eşzamanlı döngü; dönüş `DUR <neden>` (sürücüyle aynı sözleşme). `dosya_ajani` verilmezse ucuz ajan turu (76b)."""
+    d = Dongu(ayar, calistir, azami, uyku, saat, bekle, oto, gece, dur_var, bildir, dosya_ajani or _dosya_ajani)
     with kos._ortam_gecici("YH_KOS_SURUCU", "1"), contextlib.suppress(KeyboardInterrupt):
         return d.calis()
     return kos._dur("kesildi")

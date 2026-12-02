@@ -917,8 +917,10 @@ def durum_satiri(ayar: Ayar, saat: Callable[[], float] = time.time, canli: Calla
                 if s.get("arac"):
                     parcalar.append(str(s["arac"]))
                 return " · ".join(parcalar)
-            if y := _yuva_satirlari(ayar, saat):  # MOT-KOS-71b: paralel koşu, yuva başına parça
-                return "kos ▶ " + " | ".join(y)
+            y = _yuva_satirlari(ayar, saat)  # MOT-KOS-71b: paralel koşu, yuva başına parça
+            oz = _yuva_ozeti(ayar)  # MOT-KOS-77a: kaç ajan, neden
+            if y or oz:
+                return "kos ▶ " + " | ".join([*([oz] if oz else []), *y])
             if s:
                 return "kos ▶ sürücü canlı · madde arası"
     from .gorunum import sayilar
@@ -1608,6 +1610,12 @@ def _yuva_satirlari(ayar: Ayar, saat: Callable[[], float]) -> list[str]:
     return yuva.satirlar(ayar, saat)
 
 
+def _yuva_ozeti(ayar: Ayar) -> str:
+    from . import yuva
+
+    return yuva.ozet(ayar)
+
+
 def canli_metni(ayar: Ayar, saat: Callable[[], float] = time.time, canli: Callable[[int], bool] | None = None) -> str:
     """`kos_canli.json`dan (durum satırıyla AYNI dosya) sürücü canlı mı, şu anki madde, süre; kayıt yoksa boş."""
     v = canli_oku(ayar)
@@ -1710,6 +1718,8 @@ def durum_metni(ayar: Ayar, saat: Callable[[], float] = time.time, canli: Callab
     except (OSError, ImportError):
         kurulum = []
     yuvalar = _yuva_satirlari(ayar, saat) if not canli_bayat(ayar, saat, canli) else []  # MOT-KOS-71b
+    if yuvalar and (oz := _yuva_ozeti(ayar)):  # MOT-KOS-77a
+        yuvalar = [f"ajan {oz}", *yuvalar]
     satirlar = [
         ana, *yuvalar, *limitler, *kurulum, *([f"sorun {cs}"] if cs else []),
         *(f"biten {b}" for b in biten[-10:]), *bayraklar, *sonu,
