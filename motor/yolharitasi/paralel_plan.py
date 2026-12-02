@@ -6,13 +6,12 @@ genişliği verir. Ortalama < 1,5 ise paralel koşunun kazancı yoktur: kişiye 
 
 from __future__ import annotations
 
-import json
 from collections import Counter
 
 from . import sahiplik
 from .ayar import Ayar
 from .bicim import Madde
-from .dosya_tahmin import CIKTI
+from .dosya_tahmin import tahmin_oku
 from .harita import Harita
 from .sira import bekleme_nedeni, dosyalar, kapi, sirala
 
@@ -22,11 +21,7 @@ TAVAN = 40  # genişlik ölçümünde bakılan en çok hazır madde
 
 
 def _tahmin(ayar: Ayar) -> dict[str, list[str]]:
-    try:
-        v = json.loads((ayar.durum_dizini / CIKTI).read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        return {}
-    return {str(k): [str(y) for y in d] for k, d in v.items()} if isinstance(v, dict) else {}
+    return tahmin_oku(ayar)
 
 
 def _temiz(yollar: list[str], ortak: list[str]) -> list[str]:

@@ -44,12 +44,13 @@ kod: MOT-KOS
 - [ ] **76** Dosyasız işin bloklamaması [id:: mot-kos-76] ^mot-kos-76
   - kaynak:: [[F-0053 Otomatik ajan sayısı çakışmasız iş varsa 2-3 ajan, yoksa 1]]
   - efor:: sonnet-medium
-  - [ ] **76a** Koşuda dosya tahmini: kesin liste yoksa seçim tahmini kullanır, tahminle başlayan iş çakışırsa seri döner [id:: mot-kos-76a] ^mot-kos-76a
+  - [x] **76a** Koşuda dosya tahmini: kesin liste yoksa seçim tahmini kullanır, tahminle başlayan iş çakışırsa seri döner [id:: mot-kos-76a] ^mot-kos-76a
     - kaynak:: [[F-0053 Otomatik ajan sayısı çakışmasız iş varsa 2-3 ajan, yoksa 1]]
     - sade:: Dosya listesi olmayan bir iş öteki ajanları durdurmaz.
     - efor:: sonnet-medium
     - oncelik:: P1
     - dosyalar:: motor/yolharitasi/sahiplik.py, motor/yolharitasi/dosya_tahmin.py, motor/yolharitasi/paralel_plan.py
+    - kanit:: test 6/6 tests/test_kos_tahmin_76a.py; tam paket ikinci koşu 2094 test FAIL/ERROR yok (ilk koşuda 1 kararsız hata, tekrarlanmadı); ruff temiz; mypy temiz; dosya: motor/yolharitasi/sahiplik.py, motor/yolharitasi/dosya_tahmin.py, motor/yolharitasi/paralel_plan.py
   - [ ] **76b** Ucuz ajan turu: koşu başında dosyasız hazır işlere ucuz modelle dosya listesi, tahmin dosyasına yazılır [id:: mot-kos-76b] [dependsOn:: mot-kos-76a] ^mot-kos-76b
     - kaynak:: [[F-0053 Otomatik ajan sayısı çakışmasız iş varsa 2-3 ajan, yoksa 1]]
     - sade:: Eski işlerin hangi dosyalara dokunacağı koşudan önce ucuz bir ajanla çıkarılır.

@@ -223,6 +223,11 @@
   "motor/yolharitasi/yuva.py",
   "tests/test_hiz_75b.py"
  ],
+ "MOT-KOS-75C": [
+  "motor/yolharitasi/esdongu.py",
+  "motor/yolharitasi/yuva.py",
+  "tests/test_limit_tavan_75c.py"
+ ],
  "MOT-KOS-79": [
   "motor/yolharitasi/sahiplik.py",
   "tests/test_oto_cakisma_79.py"

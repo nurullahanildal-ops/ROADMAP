@@ -69,6 +69,17 @@ def gercek_oku(ayar: Ayar) -> dict[str, list[str]]:
     return {k: [y for y in d if isinstance(y, str)] for k, d in v.items() if isinstance(d, list)} if isinstance(v, dict) else {}
 
 
+def tahmin_oku(ayar: Ayar) -> dict[str, list[str]]:
+    """Seçim tahmini (`_durum/dosya_tahmin.json`): madde kodu → tahmini dosyalar; bozuk / yoksa boş (MOT-KOS-76a)."""
+    try:
+        v = json.loads((ayar.durum_dizini / CIKTI).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    if not isinstance(v, dict):
+        return {}
+    return {str(k): [str(y) for y in d if str(y).strip()] for k, d in v.items() if isinstance(d, list)}
+
+
 def kaydet_gercek(ayar: Ayar, kod: str, yollar: list[str]) -> list[str]:
     """Biten işin commit dosyalarını kayda geçir (kardeş tahminini besler). `yh` harita klasörü ve README hariç; kayıt birikir."""
     temiz = sorted({y.replace("\\", "/") for y in yollar if y and _yol_uygun(y.replace("\\", "/"))})
