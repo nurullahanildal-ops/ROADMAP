@@ -20,7 +20,14 @@ efor: opus-high
     - sade:: Yeni projenin planı, her işin dosyaları yazılmadan onaya gitmez.
     - efor:: sonnet-medium
     - oncelik:: P3
-    - dosyalar:: motor/yolharitasi/hat.py
+    - dosyalar:: motor/yolharitasi/hat.py, motor/yolharitasi/faz.py
+    - kabul:: kapı hat maddeler sor ve yh faz uygula için: listesiz yaprak varsa soru / uygulama yok, eksikler + tahmin; kardeş yaprakta sıra işareti (dependsOn ya da paralel) yoksa uyarı
+  - [ ] **110c** Taslakta sıra: sonra ve paralel işaretleri; kardeşler varsayılan sıralı, açık sıra ileri başvuruyu da bağlar, olmayan başvuru doğrulamada yakalanır [id:: mot-bas-110c] ^mot-bas-110c
+    - kabul:: taslak satırında sonra: 1a / paralel; yerleşince kardeş sırası ve açık sıra dependsOn olur; dogrula bilinmeyen başvuruyu eksik sayar
+    - efor:: sonnet-medium
+    - dosyalar:: motor/yolharitasi/fikir.py, motor/yolharitasi/cli.py, skills/yh/reference/fikir.md
+    - kaynak:: [[F-0054 Plan anında çakışmasız bölme ve dal başına ajan sayısı]]
+    - sade:: Fikirden açılan işler sırası gereken yerde birbirini bekler, aynı anda başlamaz.
 - [ ] **111** Dal başına ajan sayısı [id:: mot-bas-111] ^mot-bas-111
   - kaynak:: [[F-0054 Plan anında çakışmasız bölme ve dal başına ajan sayısı]]
   - efor:: sonnet-medium
@@ -30,6 +37,7 @@ efor: opus-high
     - efor:: sonnet-medium
     - oncelik:: P3
     - dosyalar:: motor/yolharitasi/serit.py
+    - kabul:: liste zamanlama bağımlılıkla; ağırlık olay günlüğündeki geçmiş süre (efor sınıfı medyanı), yoksa 1; sınaması geçmeyen projede tavan 1 gösterilir
   - [ ] **111b** Komut: kuru dalgaya plan kipi, dal ya da fikir için simülasyon [id:: mot-bas-111b] [dependsOn:: mot-bas-111a] ^mot-bas-111b
     - kaynak:: [[F-0054 Plan anında çakışmasız bölme ve dal başına ajan sayısı]]
     - sade:: Planın kaç ajanla yürüyebileceği tek komutla görülür.
@@ -50,6 +58,7 @@ efor: opus-high
     - efor:: opus-high
     - oncelik:: P3
     - dosyalar:: motor/yolharitasi/serit.py, sablonlar/yazilim/sablon.toml
+    - kabul:: toplama önerisinde ortak dosyaya dokunmayan işlerin kabulü modül düzeyinde yazılır (komut kaydı toplama maddesinde); toplama maddesi onlara bağımlı
 - [ ] **113** Ölçüm ve belge [id:: mot-bas-113] ^mot-bas-113
   - kaynak:: [[F-0054 Plan anında çakışmasız bölme ve dal başına ajan sayısı]]
   - efor:: sonnet-low

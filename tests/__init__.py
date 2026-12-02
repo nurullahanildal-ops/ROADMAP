@@ -31,3 +31,20 @@ os.environ["YH_TARAYICI"] = "0"  # testler gerçek tarayıcı açmaz (MOT-HRT-4a
 from yolharitasi import harita_sayfa as _hs  # noqa: E402
 
 _hs.ACICI = lambda _adres: False
+
+# En alt katman (MOT-HRT-45): bir test `webbrowser.open`'ı mock'layınca motorun koruması gerçek fonksiyonu tanımıyordu ve
+# her tam koşu tarayıcıda `x.html` açıyordu. Gerçek `webbrowser.open` tarayıcıyı `webbrowser.get` ile bulur; o ve Windows
+# açıcısı burada etkisiz: hangi yoldan gelirse gelsin testte tarayıcı açılmaz.
+import webbrowser as _wb  # noqa: E402
+
+
+class _SahteTarayici:
+    def open(self, *_a: object, **_k: object) -> bool:
+        return False
+
+    open_new = open_new_tab = open
+
+
+_wb.get = lambda *_a, **_k: _SahteTarayici()  # type: ignore[assignment,return-value]
+if hasattr(_os, "startfile"):
+    _os.startfile = lambda *_a, **_k: None  # type: ignore[assignment]

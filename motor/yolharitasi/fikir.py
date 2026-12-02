@@ -169,7 +169,11 @@ def ac(ayar: Ayar, baslik: str, amac: str = "", boyut: str = "", kaynak: str = "
                 "",
             ]
         elif b == "Yapı taslağı":
-            st += ["<!-- alan: KAT-ALAN · `- 1 başlık` / `  - 1a alt başlık` · dependsOn / kilometre / efor -->", ""]
+            st += [
+                "<!-- alan: KAT-ALAN · `- 1 başlık` / `  - 1a alt başlık` · ek: `| sade: …` `| dosyalar: a.py, b/`"
+                " `| sonra: 1a` `| paralel` (alt maddeler varsayılan sıralı; dallar şerittir) -->",
+                "",
+            ]
     not_yaz(yol, st)
     olay.yaz(ayar.durum_dizini, "fikir", fikir=fid, kaynak=kaynak)
     return kart_oku(yol)
@@ -248,6 +252,7 @@ def dogrula(ayar: Ayar, fid: str, getir: Getirici | None = None, ag: str | None 
                 eksik.append(f"Yapı taslağı: `{t.numara} {t.baslik}` alt maddesiz (alan › madde › alt madde)")
         if not taslak_maddeler:
             eksik.append("Yapı taslağı: madde yok (alan › madde › alt madde)")
+        eksik += taslak_sirasi(taslak_maddeler)[1]  # MOT-BAS-110c: olmayan / soyuna başvuru
     yol = k.secilen_yol().lower()
     if ("yaz" in yol or "yeni yapı" in yol) and not k.dolu("Neden hazırı değil"):
         eksik.append("yazılacak: `Neden hazırı değil` gerekçesi yok")
@@ -288,10 +293,37 @@ class TaslakMadde:
     baslik: str
     alt: list[TaslakMadde] = field(default_factory=list)
     sade: str = ""
+    dosyalar: str = ""  # MOT-BAS-110a: `| dosyalar: a.py, b/` → yerleşen maddenin `dosyalar::`
+    sonra: list[str] = field(default_factory=list)  # MOT-BAS-110c: `| sonra: 1a, 2` → dependsOn
+    paralel: bool = False  # MOT-BAS-110c: `| paralel` → kardeş sırası yok
+
+
+TASLAK_ANAHTARLARI = ("sade:", "dosyalar:", "sonra:")
+
+
+def taslak_satiri(metin: str) -> tuple[str, dict[str, str]]:
+    """`başlık | sade: … | dosyalar: a, b | sonra: 1a | paralel` → (başlık, {sade, dosyalar, sonra, paralel}).
+    Bilinen işaretle başlamayan ` | ` parçası bir öncekine geri eklenir (başlıkta ya da sade'de ` | ` olabilir)."""
+    parcalar = metin.split(" | ")
+    baslik, alanlar, son = parcalar[0], {}, ""
+    for p in parcalar[1:]:
+        s = p.strip()
+        ad = next((a for a in TASLAK_ANAHTARLARI if s.lower().startswith(a)), "")
+        if ad:
+            son = ad[:-1]
+            alanlar[son] = s[len(ad) :].strip()
+        elif s.lower() == "paralel":
+            alanlar["paralel"], son = "evet", ""
+        elif son:
+            alanlar[son] += " | " + p
+        else:
+            baslik += " | " + p
+    return baslik.strip(), alanlar
 
 
 def taslak_oku(k: Kart) -> tuple[str, list[TaslakMadde]]:
-    """`Yapı taslağı`: `alan: KAT-ALAN` satırı + `- 1 başlık` / `  - 1a başlık`."""
+    """`Yapı taslağı`: `alan: KAT-ALAN` satırı + `- 1 başlık` / `  - 1a başlık` (+ `| sade:` `| dosyalar:` `| sonra:`
+    `| paralel`)."""
     alan = ""
     ustler: list[TaslakMadde] = []
     for s in k.bolumler.get("Yapı taslağı", []):
@@ -303,13 +335,64 @@ def taslak_oku(k: Kart) -> tuple[str, list[TaslakMadde]]:
             continue
         m = re.match(r"^(\s*)- (\S+)\s+(.+)$", s)
         if m:
-            baslik, _, sade_ = m.group(3).partition(" | sade:")
-            t = TaslakMadde(m.group(2), baslik.strip(), sade=sade_.strip())
+            baslik, al = taslak_satiri(m.group(3))
+            t = TaslakMadde(
+                m.group(2),
+                baslik,
+                sade=al.get("sade", ""),
+                dosyalar=al.get("dosyalar", ""),
+                sonra=[x for x in re.split(r"[,\s]+", al.get("sonra", "")) if x],
+                paralel="paralel" in al,
+            )
             if m.group(1) and ustler:
                 ustler[-1].alt.append(t)
             else:
                 ustler.append(t)
     return alan, ustler
+
+
+def taslak_sirasi(maddeler: list[TaslakMadde]) -> tuple[list[tuple[str, str, str]], list[str]]:
+    """MOT-BAS-110c: (bağlar, sorunlar). Bağ = (madde numarası, beklediği numara, tür: `kardeş` | `açık`).
+
+    Dosyaları ayrı iki iş bağımsız demek değildir: paralel koşuda örtük sıra yoktur. Bu yüzden alt maddeler varsayılan
+    olarak bir önceki kardeşi bekler; `| paralel` bunu kaldırır, `| sonra: …` onun yerine açık sırayı koyar (ileri
+    başvuru da olur). Üst maddeler yalnız açık `sonra:` ile bağlanır (dallar şerittir). Sorun: taslakta olmayan, kendine
+    ya da kendi soyuna başvuru."""
+    numaralar = {t.numara for t in maddeler} | {a.numara for t in maddeler for a in t.alt}
+    baglar: list[tuple[str, str, str]] = []
+    sorunlar: list[str] = []
+
+    def acik(t: TaslakMadde, soy: set[str]) -> None:
+        for d in t.sonra:
+            if d not in numaralar:
+                sorunlar.append(f"Yapı taslağı: `{t.numara}` sonra: `{d}` taslakta yok")
+            elif d in soy:
+                sorunlar.append(f"Yapı taslağı: `{t.numara}` sonra: `{d}` kendisi ya da soyu")
+            else:
+                baglar.append((t.numara, d, "açık"))
+
+    for u in maddeler:
+        acik(u, {u.numara} | {a.numara for a in u.alt})
+        for i, a in enumerate(u.alt):
+            acik(a, {a.numara, u.numara})
+            if i and not a.sonra and not a.paralel:
+                baglar.append((a.numara, u.alt[i - 1].numara, "kardeş"))
+    kenar: dict[str, list[str]] = {}
+    for n, d, _ in baglar:
+        kenar.setdefault(n, []).append(d)
+    durum: dict[str, int] = {}  # 1 yolda, 2 bitti
+
+    def dongu(n: str) -> bool:
+        durum[n] = 1
+        for d in kenar.get(n, []):
+            if durum.get(d) == 1 or (d not in durum and dongu(d)):
+                return True
+        durum[n] = 2
+        return False
+
+    if any(n not in durum and dongu(n) for n in list(kenar)):
+        sorunlar.append("Yapı taslağı: sonra: başvuruları döngü kuruyor")
+    return baglar, sorunlar
 
 
 def adaylar(ayar: Ayar, k: Kart) -> list[tuple[float, str]]:
@@ -333,7 +416,25 @@ def _yer_alanlari(k: Kart, t: TaslakMadde) -> dict[str, str]:
     alanlar = {"kaynak": f"[[{k.yol.stem}]]"}
     if t.sade and not sadesatir.ihlal(sadesatir.temizle(t.sade)):
         alanlar["sade"] = t.sade
+    if t.dosyalar:  # MOT-BAS-110a: plan anında kesin liste (paralel seçim ve yazma sınırı)
+        alanlar["dosyalar"] = ", ".join(p.strip().strip("`") for p in t.dosyalar.split(",") if p.strip())
     return alanlar
+
+
+def _sira_bagla(ayar: Ayar, k: Kart, maddeler: list[TaslakMadde], numara: dict[str, str]) -> dict[str, int]:
+    """MOT-BAS-110c: taslağın sırasını dependsOn olarak yazar (kardeş sırası + açık `sonra:`). Dönüş: tür başına sayı."""
+    from .yeniden import bagla
+
+    sayi = {"kardeş": 0, "açık": 0, "atlanan": 0}
+    for n, d, tur in taslak_sirasi(maddeler)[0]:
+        if n in numara and d in numara:
+            try:
+                bagla(ayar, numara[n], numara[d], f"{k.id} taslak sırası ({tur})")
+            except YhHata:  # döngü / soy: doğrulama yakalar; yerleştirme yarıda kalmaz
+                sayi["atlanan"] += 1
+                continue
+            sayi[tur] += 1
+    return sayi
 
 
 def yerlestir(ayar: Ayar, fid: str, alan: str = "", yapisal: bool = False) -> dict[str, Any]:
@@ -356,11 +457,15 @@ def yerlestir(ayar: Ayar, fid: str, alan: str = "", yapisal: bool = False) -> di
         olay.yaz(ayar.durum_dizini, "fikir_oneri", fikir=k.id, adaylar=[a[1] for a in aday])
         return {"fikir": k.id, "karar": "SOR", "adaylar": aday}
     eklenen: list[str] = []
+    numara: dict[str, str] = {}
     for t in maddeler:
         ust = ekle(ayar, secilen, t.baslik, alanlar=_yer_alanlari(k, t))
         eklenen.append(ust)
+        numara[t.numara] = ust
         for a in t.alt:
-            eklenen.append(ekle(ayar, None, a.baslik, ust=ust, alanlar=_yer_alanlari(k, a)))
+            numara[a.numara] = ekle(ayar, None, a.baslik, ust=ust, alanlar=_yer_alanlari(k, a))
+            eklenen.append(numara[a.numara])
+    sira = _sira_bagla(ayar, k, maddeler, numara)
     h = Harita.yukle(ayar)
     kodlar = [h.madde(e).kod for e in eklenen]
     _durum_yaz(k, "yerlesti", maddeler=", ".join(eklenen))
@@ -375,6 +480,7 @@ def yerlestir(ayar: Ayar, fid: str, alan: str = "", yapisal: bool = False) -> di
     }  # MOT-KOS-68b: dosya listesi olmayan yeni madde tahminle gelir
     return {
         "fikir": k.id,
+        "sira": sira,
         "dosya_ipucu": ipuclari,
         "karar": "OTONOM" if not alan else "KISI",
         "alan": secilen,

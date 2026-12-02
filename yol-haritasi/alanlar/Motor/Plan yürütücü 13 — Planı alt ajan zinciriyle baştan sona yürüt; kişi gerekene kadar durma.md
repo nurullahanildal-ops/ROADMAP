@@ -22,6 +22,7 @@ kod: MOT-KOS
     - efor:: sonnet-medium
     - oncelik:: P1
     - dosyalar:: motor/yolharitasi/yuva.py, motor/yolharitasi/sahiplik.py, motor/yolharitasi/paralel_plan.py
+    - kabul:: oto: yuva sayısı = tavan; paralel sınaması (78b) geçmemişse tavan 1 ve neden 'sınama yok / geçmedi'; açık sayı (paralel = N) kişinin seçimi, sınamasız da geçerli
   - [ ] **75b** Hız komutu: yh-kos hiz 1, 2, 3 ya da oto; koşu sürerken sonraki dolumda geçerli [id:: mot-kos-75b] [dependsOn:: mot-kos-75a] ^mot-kos-75b
     - kaynak:: [[F-0053 Otomatik ajan sayısı çakışmasız iş varsa 2-3 ajan, yoksa 1]]
     - sade:: Kişi en çok kaç ajan çalışacağını tek komutla değiştirir.
@@ -34,6 +35,7 @@ kod: MOT-KOS
     - efor:: sonnet-medium
     - oncelik:: P1
     - dosyalar:: motor/yolharitasi/yuva.py, motor/yolharitasi/esdongu.py
+    - kabul:: tavan iki pencereye bakar: 5 saatlik kullanım eşiği (vars. %80) ve haftalık hız (harcanan / geçen süre, kalan bütçe / kalan gün hızının önündeyse tavan bir iner); sıfırlanınca geri
 - [ ] **76** Dosyasız işin bloklamaması [id:: mot-kos-76] ^mot-kos-76
   - kaynak:: [[F-0053 Otomatik ajan sayısı çakışmasız iş varsa 2-3 ajan, yoksa 1]]
   - efor:: sonnet-medium
@@ -48,7 +50,8 @@ kod: MOT-KOS
     - sade:: Eski işlerin hangi dosyalara dokunacağı koşudan önce ucuz bir ajanla çıkarılır.
     - efor:: sonnet-medium
     - oncelik:: P1
-    - dosyalar:: motor/yolharitasi/dosya_ajan.py, motor/yolharitasi/dosya_tahmin.py, motor/yolharitasi/esdongu.py
+    - dosyalar:: motor/yolharitasi/dosya_ajan.py, motor/yolharitasi/dosya_tahmin.py, motor/yolharitasi/esdongu.py, motor/yolharitasi/ice.py
+    - kabul:: ucuz ajan turu koşu başında ve yarım projede içe aktarma (yh ice) sonrasında dosyasız hazır işlere çalışır; çıktı tahmin dosyasına, notlara değil
 - [ ] **77** Görünürlük ve deneme [id:: mot-kos-77] ^mot-kos-77
   - kaynak:: [[F-0053 Otomatik ajan sayısı çakışmasız iş varsa 2-3 ajan, yoksa 1]]
   - efor:: sonnet-medium
@@ -58,7 +61,7 @@ kod: MOT-KOS
     - efor:: sonnet-medium
     - oncelik:: P1
     - dosyalar:: motor/yolharitasi/kos.py, motor/yolharitasi/yuva.py, motor/yolharitasi/esdongu.py
-  - [ ] **77b** Varsayılan açık: proje ve şablon oto, tavan 3; komut ve tasarım belgesi [id:: mot-kos-77b] [dependsOn:: mot-kos-77c] ^mot-kos-77b
+  - [ ] **77b** Varsayılan açık: proje ve şablon oto, tavan 3; komut ve tasarım belgesi [id:: mot-kos-77b] [dependsOn:: mot-kos-77c, mot-kos-78] ^mot-kos-77b
     - kaynak:: [[F-0053 Otomatik ajan sayısı çakışmasız iş varsa 2-3 ajan, yoksa 1]]
     - sade:: Otomatik ajan sayısı yeni projelerde baştan açık gelir.
     - efor:: sonnet-low
@@ -70,3 +73,13 @@ kod: MOT-KOS
     - efor:: sonnet-medium
     - oncelik:: P1
     - dosyalar:: tests/test_oto_genislik_77c.py
+- [ ] **78** Paralel güvence: başka projede iş ağacı ve yazma sınırı [id:: mot-kos-78] ^mot-kos-78
+  - efor:: opus-high
+  - kaynak:: [[F-0053 Otomatik ajan sayısı çakışmasız iş varsa 2-3 ajan, yoksa 1]]
+  - sade:: Ajanlar başka projelerde de ayrı kopyalarında güvenle çalışır.
+  - [ ] **78a** İş ağacı hazırlığı: paralel hazirla komutu yeni iş ağacında koşar; başarısızsa ya da git'e görünen dosya üretirse iş ana kökte seri yürür [id:: mot-kos-78a] ^mot-kos-78a
+    - kabul:: hazırlık komutu yeni ağaçta bir kez koşar (durum _durum'da); hata ya da kirli ağaç: iş ağacısız seri; ayar yoksa davranış aynı
+    - efor:: sonnet-medium
+    - dosyalar:: motor/yolharitasi/esdongu.py, motor/yolharitasi/paralel_sinama.py
+    - kaynak:: [[F-0053 Otomatik ajan sayısı çakışmasız iş varsa 2-3 ajan, yoksa 1]]
+    - sade:: Ajanın kopyasında projenin bağımlılıkları kurulur; kurulamazsa iş tek başına yürür.

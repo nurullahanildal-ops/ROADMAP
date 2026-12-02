@@ -430,8 +430,12 @@ def _ayristirici() -> argparse.ArgumentParser:
     k = alt.add_parser("kos", help="plan yürütücü: iş paketi / sonuç kaydı (F-0003)")
     k.add_argument(
         "eylem",
-        choices=("sonraki", "kaydet", "durum", "sur", "devret", "yurut", "limit", "dur", "bekci", "onceki-test", "olcum", "plan"),
-        help="plan: kuru dalga ön izleme (--paralel N); olcum: kademe başına token özeti (MOT-VRM-2c)",
+        choices=(
+            "sonraki", "kaydet", "durum", "sur", "devret", "yurut", "limit", "dur", "bekci", "onceki-test", "olcum", "plan",
+            "sina",
+        ),
+        help="plan: kuru dalga ön izleme (--paralel N); olcum: kademe başına token özeti (MOT-VRM-2c); sina: iki iş"
+        " ağacında hazırlık + test aynı anda (MOT-KOS-78b)",
     )
     k.add_argument("id", nargs="?", default="")
     k.add_argument("--azami", type=int, default=100, help="sur: en çok kaç madde")
@@ -872,6 +876,12 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
         if a.eylem == "olcum":
             print(kos.olcum_ozeti(ayar))
             return 0
+        if a.eylem == "sina":  # MOT-KOS-78b: bu projede ajanlar aynı anda test çalıştırabiliyor mu
+            from . import paralel_sinama
+
+            v = paralel_sinama.sina(ayar)
+            print(paralel_sinama.metin(v))
+            return 0 if v["gecti"] else 1
         if a.eylem == "plan":
             from . import paralel_plan
 
@@ -1222,6 +1232,11 @@ def _fikir(a: argparse.Namespace, ayar: Ayar, fikir: Any) -> int:
         else:
             print(f"Eklenen {r['fikir']} → {', '.join(r['maddeler'])} ({r['alan']})")
             print(f"sıra: {r['siralanan']} madde düzenlendi")
+            if s := r.get("sira"):  # MOT-BAS-110c
+                print(
+                    f"sıra bağı: kardeş {s['kardeş']}, açık {s['açık']}"
+                    + (f", atlanan {s['atlanan']} (döngü / soy)" if s.get("atlanan") else "")
+                )
             for kod, ip in r.get("dosya_ipucu", {}).items():
                 print(f"  {kod}: {ip}")
     elif e == "reddet":

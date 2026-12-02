@@ -18,6 +18,9 @@ from .harita import Harita
 KAYNAK = Path(__file__).resolve().parent.parent.parent / "harita"
 DOSYA = "Harita.html"
 ACICI: Callable[[str], object] = webbrowser.open
+# İçe aktarma anındaki gerçek açıcı: bir test `webbrowser.open`'ı mock'lasa da bu nesne gerçek tarayıcıyı açar ve
+# korumada tanınmalıdır (MOT-HRT-45: mock'lanan modül özniteliği korumayı deliyordu, testler x.html açıyordu).
+_GERCEK: Callable[[str], object] = webbrowser.open
 _BETIK = '<script src="kokpit.js"></script>'
 
 
@@ -40,12 +43,22 @@ def yaz(ayar: Ayar, h: Harita, otomatik: bool = False) -> Path:
     return hedef
 
 
-def ac(hedef: Path, acici: Callable[[str], object] = webbrowser.open) -> str:
-    """Tarayıcıda açar; açılamazsa (False ya da hata) yine adres döner. Dönüş: dosya adresi."""
+def _gercek_mi(acici: Callable[[str], object] | None) -> bool:
+    """Gerçek tarayıcıya giden açıcı mı: varsayılan (None), modül açıcısı, içe aktarma anındaki ya da şimdiki
+    `webbrowser.open`, ya da `webbrowser` modülünün başka bir fonksiyonu."""
+    if acici is None or acici is ACICI or acici is _GERCEK or acici is webbrowser.open:
+        return True
+    return getattr(acici, "__module__", "") == "webbrowser"
+
+
+def ac(hedef: Path, acici: Callable[[str], object] | None = None) -> str:
+    """Tarayıcıda açar; açılamazsa (False ya da hata) yine adres döner. Dönüş: dosya adresi. `acici` yoksa `ACICI`."""
     adres = hedef.resolve().as_uri()
-    # testler / sessiz ortam: tarayıcı hiç çağrılmaz
-    if os.environ.get("YH_TARAYICI") == "0" and acici in (webbrowser.open, ACICI):
+    # testler / sessiz ortam: gerçek tarayıcıya giden açıcı hiç çağrılmaz (yalnız enjekte edilen sahte açıcı çağrılır)
+    if os.environ.get("YH_TARAYICI") == "0" and _gercek_mi(acici):
         return adres + "  (tarayıcı açılamadı: adresi elle aç)"
+    if acici is None:
+        acici = ACICI
     try:
         acti = bool(acici(adres))
     except Exception:

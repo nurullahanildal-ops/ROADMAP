@@ -54,3 +54,5 @@
 - [[Dış araç kurulumu önermeden önce imza ve Akıllı Uygulama Den]] — git-town kurulumu üç kez kişiye soruldu (K-0151, K-0152, K-0161), üç dış sorun a
 - [[Windows'ta pid canlılığı os.kill ile sorulmaz]] — Bayat kilit denetimi için os.kill(pid, 0) yazılırsa Windows'ta sahibi canlı süre
 - [[İş ağacında proje kimliği klasör adından alınmaz]] — Ayrı git worktree'de tam test: 7 test düşer (gizlilik, bekçi, kanıt 'terim' redd
+- [[Mock'lanan modül özniteliği tarayıcı korumasını deler]] — Her tam test koşusunda tarayıcıda file:///…/yol-haritasi/x.html sekmesi açılıyor
+- [[Paralel iş ağacında ana kök denetimi işi görmez]] — Paralel koşuda işçi listesi dışındaki dosyalara yazabiliyordu; yazma sınırı hiç 

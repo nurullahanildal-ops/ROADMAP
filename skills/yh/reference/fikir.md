@@ -20,7 +20,12 @@ Dış tarama notunda her aday için `liste kaynağı` yazılır (`awesome-<konu>
 
 Kartı doldur (Amaç, Kabul, Boyut gerekçesi, İç tarama, Dış tarama tablosu `| depo | yıldız | son güncelleme | lisans | dil | uyum |
 karar | not |`, Sorgular, Seçilen yol, Lisans, Yapı taslağı `alan: KAT-ALAN` + `- 1 başlık` / `  - 1a …`, Etki). Sorgulara proje kodu
-ya da kişisel bilgi koyma. Sonra `yh fikir dogrula F-NNNN` (depolar GitHub'dan doğrulanır; uydurma depo yakalanır) ve
+ya da kişisel bilgi koyma.
+
+Taslak satırı ekleri (MOT-BAS-110): `| sade: …` · `| dosyalar: a.py, b/` (kesin liste: paralel seçim ve yazma sınırı) ·
+`| sonra: 1a, 2` (açık sıra) · `| paralel` (kardeş sırası yok). Alt maddeler varsayılan olarak bir önceki kardeşi bekler:
+dosyaları ayrı iki iş bağımsız değildir. Paralellik dallardan gelir: işi dosya sahipliğine göre üst maddelere (şerit) böl,
+dalın içi sıralı kalsın. `dogrula` olmayan / soyuna / döngülü başvuruyu eksik sayar. Sonra `yh fikir dogrula F-NNNN` (depolar GitHub'dan doğrulanır; uydurma depo yakalanır) ve
 `yh fikir yerlestir F-NNNN` (kişinin fikri otomatik yerleşir; ajan önerisi kişiye gider).
 
 Plan mode (`/yh-fikir`): benzer araması, merdiven ve soru turu plan mode'da salt okunur yürür; kart, karar ve yerleştirme

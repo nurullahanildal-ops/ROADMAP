@@ -21,7 +21,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from . import ayar as ayar_modulu
-from . import is_agaci, is_birlestir, kos, yuva
+from . import is_agaci, is_birlestir, kos, paralel_sinama, yuva
 from .ayar import Ayar
 from .bicim import BITMIS, Madde
 from .harita import Harita
@@ -57,6 +57,9 @@ def _agac_hazirla(ayar: Ayar, kod: str, seri: set[str]) -> tuple[Path | None, Ay
     kok = ayar.kok
     wt = is_agaci.yol(kok, kod)
     if wt.exists() and is_agaci.isaret_oku(wt) is not None:
+        if not paralel_sinama.hazirla(ayar, wt, kod, yeni=False)[0]:  # MOT-KOS-78a: önceki hazırlık tutmadıysa yine dener
+            seri.add(kod)
+            return None, ayar
         is_agaci.isaretle(kok, kod)
         return wt, ayar_modulu.yukle(wt)
     if kod in seri or _dal_var(kok, kod):  # dal önceki bir denemeden kaldı (çakışma): tek başına, ana kökte
@@ -64,6 +67,11 @@ def _agac_hazirla(ayar: Ayar, kod: str, seri: set[str]) -> tuple[Path | None, Ay
     try:
         wt = is_agaci.ac(kok, kod)
     except is_agaci.IsAgaciHata:
+        return None, ayar
+    ok, _ = paralel_sinama.hazirla(ayar, wt, kod)  # MOT-KOS-78a: git dışı bağımlılık iş ağacında yok
+    if not ok:
+        seri.add(kod)  # ağaç kullanılmaz: iş ana kökte tek başına yürür (sürücü başkası çalışırken başlatmaz)
+        is_agaci.kapat(kok, kod)  # temizse kalkar; hazırlık git'e görünen dosya bıraktıysa yerinde kalır (bayat temizlik)
         return None, ayar
     return wt, ayar_modulu.yukle(wt)
 
@@ -134,6 +142,9 @@ class Dongu:
             return "BEKLE seri iş tek başına yürür"
         model, efor = self.tekrar.get(m.id, (model, efor))
         wt, ayar_is = _agac_hazirla(self.ayar, m.kod, self.seri)
+        if wt is None and m.kod in self.seri and self.calisan:  # MOT-KOS-78a: hazırlık tutmadı, seriye düştü
+            islem._kutu(self.ayar, m.id, " ")
+            return "BEKLE seri iş tek başına yürür"
         yuva.ac(self.ayar, k, m, model, efor, "sürücü" if wt is None else "iş ağacı", self.saat)
         hd = yuva.hesap_ata(self.ayar, k, self.saat())
         is_ = Is(k, m, model, efor, p, wt, ayar_is, kos._etiket(hd.name) if hd else "")
@@ -201,14 +212,21 @@ class Dongu:
 
         ayar, m = self.ayar, is_.madde
         kapandi = Harita.yukle(ayar).etkin(Harita.yukle(ayar).madde(m.id)) in BITMIS
+        sinir_notu = ""
         if is_.wt is not None and kapandi:
             _agac_commit(is_.wt, m.kod)
-            r = is_birlestir.birlestir(ayar, m.kod)
-            olay.yaz(ayar.durum_dizini, "kos_birlestir", id=m.id, durum=r["durum"], yuva=is_.yuva)
-            if r["durum"] in ("cakisma", "kirildi", "hata"):
+            if ihlal := self._sinir(m):  # MOT-KOS-78c: başka yuvanın dosyasına yazdı: birleştirilmez
+                sinir_notu = "yazma sınırı: " + ", ".join(f"{y} ({s})" for y, s in ihlal[:5]) + "; birleştirilmedi"
                 self.seri.add(m.kod)
-                islem._kutu(ayar, m.id, " ")  # iş ana dala girmedi: madde bitmiş sayılmaz; deneme olarak kaydedilir
+                islem._kutu(ayar, m.id, " ")
                 kapandi = False
+            else:
+                r = is_birlestir.birlestir(ayar, m.kod)
+                olay.yaz(ayar.durum_dizini, "kos_birlestir", id=m.id, durum=r["durum"], yuva=is_.yuva)
+                if r["durum"] in ("cakisma", "kirildi", "hata"):
+                    self.seri.add(m.kod)
+                    islem._kutu(ayar, m.id, " ")  # iş ana dala girmedi: madde bitmiş sayılmaz; deneme olarak kaydedilir
+                    kapandi = False
         elif is_.wt is not None:
             _agac_commit(is_.wt, m.kod)  # yarım iş dalda saklanır; iş ağacı sonraki denemede yeniden kullanılır
         elif kapandi and m.kod in self.seri:
@@ -219,11 +237,40 @@ class Dongu:
             kos.commit_yollari(ayar, m.id, kos.madde_degisenleri(ayar, m.id), sil=True) if self.oto else []
         )
         ozet = kos._ozet(cikti) if rc == 0 else f"claude çıkış {rc}: {kos._ozet(cikti)}"
+        if sinir_notu:
+            ozet = f"{sinir_notu} · {ozet}"
         k = kos.kaydet(ayar, m.id, ozet, kos.kullanim_ayikla(cikti, ayrinti=True))
         if self.oto and k.startswith("TAMAM"):
             yollar = sorted(set(degisen) | set(koruma.kasa_yollari(ayar, koruma.degisenler(ayar))))
             kos.madde_commit(ayar, Harita.yukle(ayar).madde(m.id), yollar, "yh gece" if self.gece else "yh kos")
         return k
+
+    def _sinir(self, m: Madde) -> list[tuple[str, str]]:
+        """MOT-KOS-78c: dalın gerçek farkı; ihlal varsa iş ağacı kapanır (dal korunur), ara kayıt yazılır."""
+        from . import ara, olay, paralel_plan, paralel_sinir
+
+        ayar = self.ayar
+        fark = paralel_sinir.dal_farki(ayar.kok, m.kod)
+        if not fark:
+            return []
+        h = Harita.yukle(ayar)
+        mm = h.maddeler.get(m.id, m)
+        digerleri = [h.maddeler.get(i.madde.id, i.madde) for i in self.calisan.values()]
+        genis, ihlal = paralel_sinir.denetle(ayar, mm, fark, digerleri, paralel_plan._tahmin(ayar))
+        if genis:
+            olay.yaz(ayar.durum_dizini, "yazma_genisledi", id=m.id, dosyalar=genis[:20])
+        if ihlal:
+            sahip = sorted({s for _, s in ihlal})
+            olay.yaz(ayar.durum_dizini, "yazma_cakisma", id=m.id, dosyalar=[y for y, _ in ihlal][:20], sahipler=sahip)
+            dal = is_agaci.dal(m.kod)
+            yollar = ", ".join(y for y, _ in ihlal[:3])
+            ara.ekle(
+                ayar, m.kod, m.kod,
+                f"yazma sınırı: {yollar} çalışan {', '.join(sahip)} işinin dosyası; dal {dal} korundu",
+                sirada=f"tek başına (seri): dal {dal} işini ana dala al ya da yeniden yap",
+            )
+            is_agaci.kapat(ayar.kok, m.kod)  # dalda commit var: dal kalır, ağaç kalkar; sonraki deneme ana kökte seri
+        return ihlal
 
     # -- döngü -------------------------------------------------------------------------------------------------------
     def calis(self) -> str:

@@ -7,7 +7,7 @@ tarih: 2026-12-02
 boyut: L
 merdiven: 3
 dogrulandi: evet
-maddeler: mot-bas-110, mot-bas-110a, mot-bas-110b, mot-bas-111, mot-bas-111a, mot-bas-111b, mot-bas-112, mot-bas-112a, mot-bas-112b, mot-bas-113, mot-bas-113a, mot-bas-113b
+maddeler: mot-bas-110, mot-bas-110a, mot-bas-110b, mot-bas-111, mot-bas-111a, mot-bas-111b, mot-bas-112, mot-bas-112a, mot-bas-112b, mot-bas-113, mot-bas-113a, mot-bas-113b, mot-bas-110c
 ---
 # F-0054 Plan anında çakışmasız bölme ve dal başına ajan sayısı
 
@@ -109,5 +109,15 @@ alan: MOT-BAS
 
 <!-- yh:baglar -->
 ## Bağlar (yh üretti)
-- Maddeler: [[Başlangıç hattı 14 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-110a|MOT-BAS-110a]], [[Başlangıç hattı 14 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-110b|MOT-BAS-110b]], [[Başlangıç hattı 14 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-110|MOT-BAS-110]], [[Başlangıç hattı 14 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-111a|MOT-BAS-111a]], [[Başlangıç hattı 14 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-111b|MOT-BAS-111b]], [[Başlangıç hattı 14 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-111|MOT-BAS-111]], [[Başlangıç hattı 14 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-112a|MOT-BAS-112a]], [[Başlangıç hattı 14 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-112b|MOT-BAS-112b]], [[Başlangıç hattı 14 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-112|MOT-BAS-112]], [[Başlangıç hattı 14 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-113a|MOT-BAS-113a]], [[Başlangıç hattı 14 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-113b|MOT-BAS-113b]], [[Başlangıç hattı 14 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-113|MOT-BAS-113]]
+- Maddeler: [[Başlangıç hattı 14 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-110a|MOT-BAS-110a]], [[Başlangıç hattı 14 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-110b|MOT-BAS-110b]], [[Başlangıç hattı 14 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-110c|MOT-BAS-110c]], [[Başlangıç hattı 14 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-110|MOT-BAS-110]], [[Başlangıç hattı 14 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-111a|MOT-BAS-111a]], [[Başlangıç hattı 14 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-111b|MOT-BAS-111b]], [[Başlangıç hattı 14 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-111|MOT-BAS-111]], [[Başlangıç hattı 14 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-112a|MOT-BAS-112a]], [[Başlangıç hattı 14 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-112b|MOT-BAS-112b]], [[Başlangıç hattı 14 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-112|MOT-BAS-112]], [[Başlangıç hattı 14 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-113a|MOT-BAS-113a]], [[Başlangıç hattı 14 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-113b|MOT-BAS-113b]], [[Başlangıç hattı 14 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-113|MOT-BAS-113]]
 <!-- /yh:baglar -->
+
+## Denetim (2026-12-02)
+
+- Dosyaları ayrı iki iş bağımsız değildir: yerleştirme sıra yazmıyordu, paralel koşuda sıralı işler aynı anda başlardı.
+  Çözüm MOT-BAS-110c: taslakta `| sonra:` ve `| paralel`; alt maddeler varsayılan sıralı, paralellik dallardan (şerit).
+  Bu fikrin ve F-0053'ün maddelerine sıra elle yazıldı.
+- `yh faz uygula` da baştan plan kurar: 110b kapısına alındı.
+- Simülasyon her işi eşit sayıyordu: 111a ağırlığı geçmiş süreden alır.
+- Toplama maddesi kullanılınca öteki işlerin kabulü modül düzeyinde yazılır (112b).
+

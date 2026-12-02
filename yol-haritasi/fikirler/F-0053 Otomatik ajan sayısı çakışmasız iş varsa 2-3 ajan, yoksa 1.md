@@ -8,7 +8,7 @@ boyut: M
 oncelik: hemen
 merdiven: 2
 dogrulandi: evet
-maddeler: mot-kos-75, mot-kos-75a, mot-kos-75b, mot-kos-75c, mot-kos-76, mot-kos-76a, mot-kos-76b, mot-kos-77, mot-kos-77a, mot-kos-77b, mot-kos-77c
+maddeler: mot-kos-75, mot-kos-75a, mot-kos-75b, mot-kos-75c, mot-kos-76, mot-kos-76a, mot-kos-76b, mot-kos-77, mot-kos-77a, mot-kos-77b, mot-kos-77c, mot-kos-78, mot-kos-78a, mot-kos-78b, mot-kos-78c
 ---
 # F-0053 Otomatik ajan sayısı: çakışmasız iş varsa 2-3 ajan, yoksa 1
 
@@ -103,5 +103,18 @@ alan: MOT-KOS
 
 <!-- yh:baglar -->
 ## Bağlar (yh üretti)
-- Maddeler: [[Plan yürütücü 13 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-75a|MOT-KOS-75a]], [[Plan yürütücü 13 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-75b|MOT-KOS-75b]], [[Plan yürütücü 13 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-75c|MOT-KOS-75c]], [[Plan yürütücü 13 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-75|MOT-KOS-75]], [[Plan yürütücü 13 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-76a|MOT-KOS-76a]], [[Plan yürütücü 13 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-76b|MOT-KOS-76b]], [[Plan yürütücü 13 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-76|MOT-KOS-76]], [[Plan yürütücü 13 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-77a|MOT-KOS-77a]], [[Plan yürütücü 13 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-77b|MOT-KOS-77b]], [[Plan yürütücü 13 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-77c|MOT-KOS-77c]], [[Plan yürütücü 13 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-77|MOT-KOS-77]]
+- Maddeler: [[Plan yürütücü 13 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-75a|MOT-KOS-75a]], [[Plan yürütücü 13 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-75b|MOT-KOS-75b]], [[Plan yürütücü 13 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-75c|MOT-KOS-75c]], [[Plan yürütücü 13 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-75|MOT-KOS-75]], [[Plan yürütücü 13 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-76a|MOT-KOS-76a]], [[Plan yürütücü 13 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-76b|MOT-KOS-76b]], [[Plan yürütücü 13 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-76|MOT-KOS-76]], [[Plan yürütücü 13 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-77a|MOT-KOS-77a]], [[Plan yürütücü 13 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-77b|MOT-KOS-77b]], [[Plan yürütücü 13 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-77c|MOT-KOS-77c]], [[Plan yürütücü 13 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-77|MOT-KOS-77]], [[Plan yürütücü 13 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-78a|MOT-KOS-78a]], [[Plan yürütücü 13 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-78|MOT-KOS-78]], [[Plan yürütücü 14 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-78b|MOT-KOS-78b]], [[Plan yürütücü 14 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-78c|MOT-KOS-78c]]
 <!-- /yh:baglar -->
+
+## Denetim (2026-12-02)
+
+Sistem denetiminde başka projeye kurulum açısından bulunan mantık hataları ve çözümleri (kişi: "çöz"):
+
+- İş ağacı yalnız git'teki dosyalardan açılır; git dışı bağımlılık (node_modules, .venv, .env) yoktur, başka projede ajanların
+  testi kurulamaz. Çözüm MOT-KOS-78a (`[paralel] hazirla`, tutmazsa seri) ve 78b (`yh kos sina`: iki ağaçta aynı anda test;
+  oto kip geçmeyen projede tavan 1, 75a kabulü). Varsayılan açık (77b) artık 78'e bağlı.
+- Paralel kipte yazma sınırı sessizce kapalıydı (ana kök farkına bakıyordu, iş dalda commit'li). Çözüm 78c: dal farkıyla
+  çakışma sınırı; başka yuvanın dosyası birleşmez, sahipsiz dosya genişleme kaydı (plan isabeti verisi).
+- Limit eşiği yalnız 5 saatlik pencereye bakıyordu; asıl sınır haftalık: 75c kabulüne haftalık hız eklendi.
+- Yarım projede içe aktarma listesiz madde üretir: 76b ucuz ajan turu içe aktarma sonrasında da çalışır.
+

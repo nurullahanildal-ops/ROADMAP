@@ -44,6 +44,28 @@ class SayfaTesti(unittest.TestCase):
             harita_sayfa.ac(Path("x.html"), harita_sayfa.ACICI)
         gercek.assert_not_called()
 
+    def test_mock_altinda_gercek_acici_cagrilmaz(self):
+        """MOT-HRT-45: `webbrowser.open` mock'lanınca varsayılan açıcı (içe aktarma anındaki gerçek fonksiyon) korumayı
+        deliyordu; gerçek fonksiyon tarayıcıyı `webbrowser.get` ile bulur, o çağrılmamalı."""
+        import webbrowser
+        from unittest import mock
+
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(webbrowser, "open"), mock.patch.object(
+            webbrowser, "get"
+        ) as bul:
+            hedef = Path(d) / "x.html"
+            self.assertIn("açılamadı", harita_sayfa.ac(hedef))  # varsayılan açıcı: hata buradan geliyordu
+            for acici in (None, harita_sayfa._GERCEK, harita_sayfa.ACICI, webbrowser.open_new_tab):
+                self.assertIn("açılamadı", harita_sayfa.ac(hedef, acici))
+        bul.assert_not_called()
+
+    def test_test_katmaninda_tarayici_kapali(self):
+        """MOT-HRT-45: en alt katman: gerçek `webbrowser.open` da tarayıcı bulamaz (testlerde)."""
+        import webbrowser
+
+        self.assertFalse(harita_sayfa._GERCEK("file:///yok.html"))
+        self.assertFalse(webbrowser.get().open("file:///yok.html"))
+
 
 if __name__ == "__main__":
     unittest.main()

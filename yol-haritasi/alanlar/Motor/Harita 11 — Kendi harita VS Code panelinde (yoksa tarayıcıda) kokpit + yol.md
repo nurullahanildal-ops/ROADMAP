@@ -20,3 +20,10 @@ kod: MOT-HRT
   - sade:: Küçük ekranda harita sayfasının alt şeridi ilk görünüşte görünmüyor; test bu yüzden kırık.
   - bulundu:: mot-kos-67a
   - oncelik:: P3
+- [x] **45** Testler gerçek tarayıcıda x.html açıyor: koruma mock'lanmış webbrowser.open'ı tanımıyor; açıcı ve test katmanı kökten kapatılır [id:: mot-hrt-45] ^mot-hrt-45
+  - kabul:: tam test koşusunda gerçek açıcı (webbrowser.get) hiç çağrılmaz; varsayılan açıcı mock altında da tanınır; regresyon testi gerçek yolu yakalar
+  - efor:: sonnet-medium
+  - dosyalar:: motor/yolharitasi/harita_sayfa.py, tests/__init__.py
+  - sade:: Testler çalışırken tarayıcıda boş sayfa açılmaz.
+  - bulundu:: mot-kos-78
+  - kanit:: test 2070/2070 (tam takım); ruff temiz; mypy temiz; tests.test_harita_sayfa: mock altında gerçek açıcı (webbrowser.get) çağrılmaz; eski kod mock altında gerçek açıcıya ulaşıyordu (mutasyon denemesi); dosya: motor/yolharitasi/harita_sayfa.py, tests/__init__.py
