@@ -69,12 +69,13 @@ efor: opus-high
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
   - kanit:: test 5/5 (test_kanit_onceki_hata_105 + test_kanit_bosluk_88), dosya: tests/test_kanit_onceki_hata_105.py
-- [ ] **106** Önlem: Şablon TOML: dosya sonuna eklenen düz anahtar son tabloya düşer [id:: mot-bas-106] ^mot-bas-106
+- [x] **106** Önlem: Şablon TOML: dosya sonuna eklenen düz anahtar son tabloya düşer [id:: mot-bas-106] ^mot-bas-106
   - oncelik:: P1
   - ders:: Şablon TOML dosya sonuna eklenen düz anahtar son tabloya düş
   - kaynak:: ders Şablon TOML dosya sonuna eklenen düz anahtar son tabloya düş
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
+  - kanit:: test: tests/test_sablon_ust_duzey.py 2 test geçti, test_faktor_tablo 5 geçti; ruff temiz; mypy temiz; dosya: tests/test_sablon_ust_duzey.py
 - [ ] **107** Önlem: Dış araç kurulumu önermeden önce imza ve Akıllı Uygulama Denetimi bakılır [id:: mot-bas-107] ^mot-bas-107
   - oncelik:: P1
   - ders:: Dış araç kurulumu önermeden önce imza ve Akıllı Uygulama Den

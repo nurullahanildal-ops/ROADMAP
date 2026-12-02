@@ -13,6 +13,10 @@
  "MOT-BAS-104": [
   "tests/test_satir_sonu_lf.py"
  ],
+ "MOT-BAS-105": [
+  "motor/yolharitasi/kanit.py",
+  "tests/test_kanit_onceki_hata_105.py"
+ ],
  "MOT-BAS-83": [
   "tests/test_harita_vscode_onlem.py"
  ],
