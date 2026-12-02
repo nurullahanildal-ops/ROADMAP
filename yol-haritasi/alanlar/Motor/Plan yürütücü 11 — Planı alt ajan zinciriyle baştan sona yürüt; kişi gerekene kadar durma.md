@@ -68,12 +68,13 @@ kod: MOT-KOS
     - oncelik:: P3
     - kabul:: paket `skill:` satırı taşır; maddenin başlık ya da dosya sözcüğü projedeki bir skill açıklamasına uyarsa o skill'in adı, uymazsa `skill: yok · hat skill öner`; test: uyan ve uymayan birer madde (K-0216)
     - bulunan:: 1/1
-- [ ] **65** Önlem: Alt ajan çağrısı context-mode kancası yüzünden auto modda reddediliyor [id:: mot-kos-65] ^mot-kos-65
+- [x] **65** Önlem: Alt ajan çağrısı context-mode kancası yüzünden auto modda reddediliyor [id:: mot-kos-65] ^mot-kos-65
   - oncelik:: P1
   - ders:: Alt ajan çağrısı context-mode kancası yüzünden auto modda re
   - kaynak:: ders Alt ajan çağrısı context-mode kancası yüzünden auto modda re
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
+  - kanit:: test 221/221 (test_eklenti+test_kos); dosya: motor/yolharitasi/kos.py, motor/yolharitasi/esdongu.py, motor/yolharitasi/saglik.py
 - [ ] **66** Önlem: Yeni .claude/agents tipi açık oturumda yüklenmez [id:: mot-kos-66] ^mot-kos-66
   - oncelik:: P1
   - ders:: Yeni .claudeagents tipi açık oturumda yüklenmez

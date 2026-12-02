@@ -28,6 +28,9 @@
  "MOT-BAS-108": [
   "tests/test_pid_canli_108.py"
  ],
+ "MOT-BAS-109": [
+  "tests/test_gizlilik_is_agaci_70c.py"
+ ],
  "MOT-BAS-83": [
   "tests/test_harita_vscode_onlem.py"
  ],
