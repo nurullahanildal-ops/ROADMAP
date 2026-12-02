@@ -23,12 +23,13 @@ efor: opus-high
     - oncelik:: P3
     - dosyalar:: motor/yolharitasi/hat.py, motor/yolharitasi/faz.py
     - kabul:: kapı hat maddeler sor ve yh faz uygula için: listesiz yaprak varsa soru / uygulama yok, eksikler + tahmin; kardeş yaprakta sıra işareti (dependsOn ya da paralel) yoksa uyarı
-  - [ ] **110c** Taslakta sıra: sonra ve paralel işaretleri; kardeşler varsayılan sıralı, açık sıra ileri başvuruyu da bağlar, olmayan başvuru doğrulamada yakalanır [id:: mot-bas-110c] ^mot-bas-110c
+  - [x] **110c** Taslakta sıra: sonra ve paralel işaretleri; kardeşler varsayılan sıralı, açık sıra ileri başvuruyu da bağlar, olmayan başvuru doğrulamada yakalanır [id:: mot-bas-110c] ^mot-bas-110c
     - kabul:: taslak satırında sonra: 1a / paralel; yerleşince kardeş sırası ve açık sıra dependsOn olur; dogrula bilinmeyen başvuruyu eksik sayar
     - efor:: sonnet-medium
     - dosyalar:: motor/yolharitasi/fikir.py, motor/yolharitasi/cli.py, skills/yh/reference/fikir.md
     - kaynak:: [[F-0054 Plan anında çakışmasız bölme ve dal başına ajan sayısı]]
     - sade:: Fikirden açılan işler sırası gereken yerde birbirini bekler, aynı anda başlamaz.
+    - kanit:: test 2070/2070 (tam takım); ruff temiz; mypy temiz; kod commit 0013e6c; tests.test_fikir_taslak_110: kardeş sırası, paralel, açık sonra (ileri başvuru), olmayan / soy / döngü doğrulamada eksik; dosya: motor/yolharitasi/fikir.py, motor/yolharitasi/cli.py, skills/yh/reference/fikir.md
 - [ ] **111** Dal başına ajan sayısı [id:: mot-bas-111] ^mot-bas-111
   - kaynak:: [[F-0054 Plan anında çakışmasız bölme ve dal başına ajan sayısı]]
   - efor:: sonnet-medium
