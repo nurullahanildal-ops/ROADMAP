@@ -77,7 +77,7 @@ efor: opus-high
   - bulundu:: mot-bas-2i
   - oncelik:: P3
   - kanit:: test 7/7 (test_sorgu_birlestir_74: aynı alıntılı bulgu tek maddeye birleşir, kapalıysa yeniden açılır, kaynak satır değişmeden ve bulgu dururken kapanmaz, yeniden taramada bulgu yoksa kapanır; K-0202); tam takım 2046 testte 2 hata ilgisiz: test_gizlilik önceden var (tests/test_heredoc_ters_bolu_85.py), test_uctan_uca_paralel_72b tek başına geçiyor (yük altında zamanlama); ruff, mypy temiz; dosya: motor/yolharitasi/sorgu_uygula.py
-- [ ] **75** Amaç aşamasında kısıtlar, var olan malzeme ve açık uçlu son soru [id:: mot-bas-75] ^mot-bas-75
+- [x] **75** Amaç aşamasında kısıtlar, var olan malzeme ve açık uçlu son soru [id:: mot-bas-75] ^mot-bas-75
   - kaynak:: [[F-0046 Başlangıç hattında kısıtlar, var olan malzeme ve açık uçlu son soru]]
   - sade:: Yeni projeye başlarken süre, donanım, bütçe gibi sınırlar ve elde olan malzeme de sorulur.
   - efor:: sonnet-medium
@@ -87,11 +87,12 @@ efor: opus-high
     - sade:: Başlangıçta süre, donanım, bütçe sınırları ve elde olan malzeme de sorulur.
     - oncelik:: P3
     - kanit:: test 4/4 (tests/test_hat_amac_kisit_75a.py: hat.md amaç aşamasında Kısıtlar [süre, donanım / platform, bütçe, yasal] ve Var olan malzeme [not, prototip, tasarım, eski kod] başlıkları, tur başına en çok 4 soru + kalan sonraki turda, konu amac ve kanıt satırı değişmedi); dosya: skills/yh/reference/hat.md; tam takım 2050 testte 1 hata ilgisiz, önceden var: test_gizlilik (tests/test_heredoc_ters_bolu_85.py:11)
-  - [ ] **75b** Tur sonu tek açık uçlu soru ve ölçülebilir kabul önerisi, test [id:: mot-bas-75b] ^mot-bas-75b
+  - [x] **75b** Tur sonu tek açık uçlu soru ve ölçülebilir kabul önerisi, test [id:: mot-bas-75b] ^mot-bas-75b
     - kaynak:: [[F-0046 Başlangıç hattında kısıtlar, var olan malzeme ve açık uçlu son soru]]
     - efor:: sonnet-medium
     - sade:: Tur sonunda atlanan var mı diye sorulur; ölçüt yoksa ölçülebilir öneri gelir.
     - oncelik:: P3
+    - kanit:: test 5/5 (tests/test_hat_amac_tur_sonu_75b.py: hat.md amaç aşamasında tur sonu tek açık uçlu soru [Atlanan …, seçenek yok, 4 soru sınırına dahil, süzgeç, cevap yh karar --konu amac, yok karar açmaz] ve --bitti verilmezse ölçülebilir ölçüt önerisi); dosya: skills/yh/reference/hat.md; test_hat* 54/54 geçti; tam takım 600 sn sınırını aştı, sonucu görülmedi
 - [x] **76** Önlem: Alt ajan iç içe Agent çağrısı kanca yüzünden auto modda düşer [id:: mot-bas-76] ^mot-bas-76
   - oncelik:: P1
   - ders:: Alt ajan iç içe Agent çağrısı kanca yüzünden auto modda düşe

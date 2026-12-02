@@ -20,6 +20,12 @@ eksik başlık 4'ten çoksa sıra numarası küçük olanlar bu turda, kalanı s
 6. **Kilometre taşları + MVP:** 2–5 ara hedef; ilki MVP. Her biri:
    `yh kilometre "M1 <kısa hedef>" --hedef "<bir cümle>" --bitti "<sınanabilir ölçüt>" --sira 1 --kapi sirali`
    (`--kapi sirali`: önceki kilometre bitmeden sonrakinin maddesi başlamaz; paralel ise `serbest`).
+   Kişi `--bitti` ölçütü vermezse ölçülebilir ölçüt öner (sayı, süre ya da sınanabilir durum: "3 ekran açılıyor", "test
+   10/10", "giriş 2 sn altında"); "iyi çalışsın" gibi ölçülemeyen ölçüt yazılmaz. Kişi öneriyi onaylar ya da düzeltir (MOT-BAS-75b).
+
+**Tur sonu açık uçlu soru (MOT-BAS-75b):** her turun sonunda tek açık uçlu soru: "Atlanan, söylemediğin bir şey var mı?".
+Seçenek sunulmaz; 4 soru sınırına dahil, tur 4'ü dolduruyorsa sondaki başlık sonraki tura kalır. Notta / sohbette yazanı
+tekrar sorma süzgecinden geçer. Cevap `yh karar --konu amac`; "yok" cevabı karar açmaz.
 
 Çıktı: amaç, kapsam dışı, kısıtlar ve var olan malzeme `yh karar` (hepsi konu `amac`; ayrı konu yok), kilometre notları
 `kilometre/`. Kanıt: karar kimlikleri + kilometre sayısı (değişmedi).

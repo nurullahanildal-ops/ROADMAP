@@ -8,7 +8,8 @@ boyut: S
 merdiven: 3
 dogrulandi: evet
 maddeler: mot-bas-75, mot-bas-75a, mot-bas-75b
-ilerleme: 1/3
+ilerleme: 3/3
+uygulandi: 2026-12-02
 ---
 # F-0046 Başlangıç hattında kısıtlar, var olan malzeme ve açık uçlu son soru
 

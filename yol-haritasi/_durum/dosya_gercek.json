@@ -53,6 +53,11 @@
   "motor/yolharitasi/dosya_tahmin.py",
   "tests/test_plan_isabeti_113a.py"
  ],
+ "MOT-BAS-113B": [
+  "docs/TASARIM.md",
+  "skills/yh/reference/fikir.md",
+  "skills/yh/reference/hat.md"
+ ],
  "MOT-BAS-115": [
   "tests/test_tarayici_korumasi_115.py"
  ],
