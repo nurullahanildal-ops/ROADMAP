@@ -21,7 +21,8 @@ from .harita import Harita, Sorun
 from .hata import YhHata
 from .sira import bekleme_nedeni, korunan_kapisi, onayli, plan_kapisi, son_kapisi
 
-SORUN_TURLERI = ("engel", "hata", "karar", "dis", "borc", "guvenlik")
+SORUN_TURLERI = ("engel", "hata", "karar", "dis", "borc", "guvenlik", "skill")
+SKILL_ONCELIK = "P2"  # skill sağlığı (MOT-KOS-64a): yalnız kayıt + kişiye soru maddesi, madde bağlanmaz
 BORC_ONCELIK = "P2"  # borç (eski bağımlılık, teknik borç) bloklamaz: çözüm sıraya normal öncelikle girer (MOT-BAS-2f)
 # Güvenlik açığı ciddiyeti (MOT-BAS-37a, F-0030): kritik engel + P0; ötekiler yalnız kayıt, çözüm istenirse bu öncelikle.
 CIDDIYETLER = ("kritik", "yuksek", "orta", "dusuk")
@@ -172,7 +173,8 @@ def kanit_sizintisi(kanit: str, kok: Path, kasa: Path | None = None) -> list[str
     from . import gizlilik
 
     depo = Path(__file__).resolve().parents[2]
-    kendi = {kok.name.lower(), (kasa or kok).name.lower(), depo.name.lower()}  # kendi adı gizli değil
+    kendi = {kok.name.lower(), (kasa or kok).name.lower(), depo.name.lower(), gizlilik.ana_kok(depo).name.lower()}
+    # kendi adı gizli değil; iş ağacında (.yh-is/<kod>) depo adı ana kökten gelir (MOT-KOS-70c)
     terim = gizlilik.proje_adlari(kok) - kendi
     for anahtar in ("user.name", "user.email"):  # yalnız makinenin genel kimliği: depo-yerel (test) kimlik sayılmaz
         r = subprocess.run(["git", "config", "--global", "--get", anahtar], capture_output=True, text=True, check=False)
@@ -245,6 +247,13 @@ def _bitti_kontrol(ayar: Ayar, kimlik: str, kanit: str) -> tuple[Madde, list[str
         neden = f"kanıtta özel ad / kişisel yol var ({', '.join(sizinti)}); genel ad yaz (~/.claude-ikinci gibi)"
         _olay(ayar, "bitti_reddi", id=m.id, neden=neden)
         raise YhHata(f"{m.kod} kapatılamaz: {neden}")
+    if m.deger("alinti"):  # MOT-BAS-74: sorgu düzeltmesi kaynak düzelmeden kapanmaz
+        from .sorgu_uygula import kapanis_engeli
+
+        engel = kapanis_engeli(ayar, m.id, str(m.deger("alinti")))
+        if engel:
+            _olay(ayar, "bitti_reddi", id=m.id, neden=engel)
+            raise YhHata(f"{m.kod} kapatılamaz: {engel}")
     kisi_red = kisi_kapisi(m, turler)
     if kisi_red:
         _olay(ayar, "bitti_reddi", id=m.id, neden=kisi_red)
@@ -650,7 +659,7 @@ def sorun(
         sonuc: dict[str, Any] = {"sorun": sid, "madde": m.kod, "yol": str(yol)}
 
         cozum_id: str | None = None
-        bagla = tur not in ("hata", "borc", "guvenlik")
+        bagla = tur not in ("hata", "borc", "guvenlik", "skill")
         if tur == "guvenlik":
             sonuc["ciddiyet"] = ciddiyet
             if ciddiyet == "kritik" and h.etkin(m) != "x":
@@ -669,7 +678,10 @@ def sorun(
             _alan(ayar, m.id, "sorun", sid, coklu=True)
 
         if cozum and tur != "karar":
-            oncelik = BORC_ONCELIK if tur == "borc" else CIDDIYET_ONCELIK[ciddiyet] if tur == "guvenlik" else "P0"
+            oncelik = (
+                BORC_ONCELIK if tur == "borc" else SKILL_ONCELIK if tur == "skill"
+                else CIDDIYET_ONCELIK[ciddiyet] if tur == "guvenlik" else "P0"
+            )
             if cozum == "yeni":
                 hedef_alan = alan or m.alan.kod
                 cozum_id = _ekle_kilitsiz(ayar, hedef_alan, f"Çözüm: {baslik}", {"oncelik": oncelik, "sorun": sid})
