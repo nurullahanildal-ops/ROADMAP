@@ -198,6 +198,10 @@ madde = altındakiler (`1a`).
 5. `yh hat maddeler kapat`: onaylı dalı `kişi: onay K-NNNN · N alt dal, M madde` kanıtıyla kapatır, sıradaki dala geçer. Son dal
    kapanınca aşama kendiliğinden biter ve Obsidian `Harita.canvas`'ı açar (`--acma`: yalnız adres).
 
+Çakışmasız bölme (F-0054): her maddeye `--dosyalar` ver; dalı dosya sahipliğine göre alt dallara (şerit) böl. `sor` çıktısı
+dal başına ajan sayısını ve hızlanmayı gösterir; eşik altı uyarıda ortak dosyayı ayır ya da toplama önerisini (dal sonuna tek
+madde) kabul et. Simülasyon: `yh kos plan --serit <dal> [--tavan N]`. Kod sürerken `yh dosyalar --olc` plan isabetini ölçer.
+
 Aşama başladıktan sonra (Obsidian istenmişse, K-0071) `Harita.canvas` her üretimde alt dal kutularını taşır (Roadmap › kategori › alan › alt dal).
 
 ## duzen: dosya düzeni çekirdeği (on üçüncü aşama)

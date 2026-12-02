@@ -1258,6 +1258,14 @@ Kod yazılmadan önce yapılacak her şey sırayla, Claude'un sorularıyla kurul
   `yh hat maddeler sor` sıradaki dalın ağacını tek soruda kişiye sorar ve `imza::` (madde kimliği + başlık özeti) yazar; onaydan
   sonra ağaç değişirse onay geçmez. `yh hat maddeler kapat` onaylı dalı kanıtla kapatır; son dal kapanınca aşama biter ve Obsidian
   `Harita.canvas`'ı açar. Aşama başladıktan sonra canvas her üretimde alt dal seviyesini taşır (`cizim.agac_maddeli`, §11.3).
+- **Çakışmasız bölme** (F-0054, MOT-BAS-111…113): maddeler dosya listesiyle gelir (`dosyalar::`; fikir taslağında `| dosyalar:`).
+  Paralellik dallardan gelir: iş dosya sahipliğine göre şeritlere (üst madde) bölünür, dalın içi sıralı. Şerit simülasyonu
+  (`serit.simule`) tavan, bağımlılık ve ortak dosya kısıtıyla dal başına eş zamanlı ajan, hızlanma ve darboğazı hesaplar;
+  `yh kos plan --serit <dal|F-NNNN> [--tavan N]` hiçbir şey başlatmadan gösterir. `yh hat maddeler sor` ve `yh fikir yerlestir`
+  çıktısı dal genişliğini söyler; hızlanma `[paralel] esik_hiz` (0,67 × erişilebilir tavan) altındaysa uyarı. Dalda en az 3 işin
+  dokunduğu sıcak dosya (komut kaydı, indeks) için dal sonuna tek toplama maddesi önerilir (önce/sonra hızlanma). Plan isabeti
+  (`yh dosyalar --olc`): planda yazılan dosyalar ile gerçek commit dosyaları kıyaslanır; kapsama medyanı 0,5 altındaysa (en az 5
+  madde) ders önerilir, `--uygula` yazar.
 - **Düzen aşaması** (MOT-BAS-1h): klasör iskeleti + CLAUDE.md taslağı, tek onayla yazılır (§12). `yh hat duzen ekle --sablon`
   şablonun `[[duzen]]` klasörlerini, `yh hat duzen ekle "<yol>" --amac …` dile / kararlara göre klasörü aşamanın altına açar
   (`klasor::`; kök dışı, `.git`, harita kasası, korunan yol reddedilir). `yh hat duzen taslak` CLAUDE.md taslağını plan
@@ -1378,7 +1386,7 @@ Kod yazılmadan önce yapılacak her şey sırayla, Claude'un sorularıyla kurul
   yaptırır; koşu durmaz. `yh ikinci KOD` denetler: aynı madde / üst / alt RED, aynı alan / ortak dosya / bağımlılık UYARI
   (`--onay` gerekir); geçerse madde o oturumda `[/]`. ID'siz `basla` / `kos sonraki` canlı koşuda reddedilir; istek kancası ikinci
   işin istemlerinde dur yazmaz; sürücü ikinci işi ve çakışanı geçer. Kokpit "Ajan başlat" aynı denetimle komutu terminale yazar.
-- **Paralel koşu (F-0052, MOT-KOS-69–72):** `[kos] paralel = N` (varsayılan 1) iken sürücü N yuvada çakışmayan işleri aynı anda yürütür.
+- **Paralel koşu (F-0052, MOT-KOS-69–72):** `[kos] paralel = N` ya da `"oto"` (varsayılan `"oto"`, tavan 3; MOT-KOS-77b) iken sürücü N yuvada çakışmayan işleri aynı anda yürütür.
   Her iş `.yh-is/<kod>` git iş ağacında (dal `yh/is/<KOD>`, kökte `.yh-yuva` işareti); seçim, kayıt ve birleşim sırayla tek iş
   parçacığında, yalnız işçi yuvasının kendi parçacığında. Biten iş açık dala `merge --no-ff`; birleşim sonrası maddenin doğrulaması;
   çakışma ya da kırık doğrulamada dal korunur, iş seri yeniden yürür. Kuru ön izleme: `yh kos plan --paralel N`. Komutlar

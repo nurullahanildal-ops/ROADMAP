@@ -67,7 +67,7 @@ efor: opus-high
     - dosyalar:: motor/yolharitasi/serit.py, sablonlar/yazilim/sablon.toml
     - kabul:: toplama önerisinde ortak dosyaya dokunmayan işlerin kabulü modül düzeyinde yazılır (komut kaydı toplama maddesinde); toplama maddesi onlara bağımlı
     - kanit:: test 2139/2139 tam takım (yeni 10/10 tests.test_toplama_112b); ruff temiz; mypy temiz; dosya: motor/yolharitasi/serit.py
-- [ ] **113** Ölçüm ve belge [id:: mot-bas-113] ^mot-bas-113
+- [x] **113** Ölçüm ve belge [id:: mot-bas-113] ^mot-bas-113
   - kaynak:: [[F-0054 Plan anında çakışmasız bölme ve dal başına ajan sayısı]]
   - efor:: sonnet-low
   - [x] **113a** Plan isabeti: planda yazılan dosyalar ile gerçek commit dosyaları kıyası, düşükse ders [id:: mot-bas-113a] ^mot-bas-113a
@@ -77,9 +77,10 @@ efor: opus-high
     - oncelik:: P3
     - dosyalar:: motor/yolharitasi/dosya_tahmin.py
     - kanit:: test 5/5 (test_plan_isabeti_113a) + test_dosya_tahmin_68a 11/11; tam takım 2143/2144, tek hata test_haritaveri_ayrinti zamanlama (2.4s>2.0s, yük altında; tek başına 3/3 OK, dosya_tahmin'e bağlı değil); ruff, mypy temiz; ölçüm — gerçek depoda plan isabeti 81 madde, kapsama medyan 1.0, düşük 7; dosya: motor/yolharitasi/dosya_tahmin.py
-  - [ ] **113b** Belge: tasarım belgesinde maddeler aşaması ve fikir taslağı biçimi, fikir ve hat başvuru notları [id:: mot-bas-113b] [dependsOn:: mot-bas-112a, mot-bas-112b, mot-bas-113a] ^mot-bas-113b
+  - [x] **113b** Belge: tasarım belgesinde maddeler aşaması ve fikir taslağı biçimi, fikir ve hat başvuru notları [id:: mot-bas-113b] [dependsOn:: mot-bas-112a, mot-bas-112b, mot-bas-113a] ^mot-bas-113b
     - kaynak:: [[F-0054 Plan anında çakışmasız bölme ve dal başına ajan sayısı]]
     - sade:: Çakışmasız planlamanın nasıl çalıştığı belgelere yazılır.
     - efor:: sonnet-low
     - oncelik:: P3
     - dosyalar:: docs/TASARIM.md, skills/yh/reference/fikir.md, skills/yh/reference/hat.md
+    - kanit:: test 15/15 (test_bas36_belge, test_toplama_belge, test_skill_saglik_64a); yalnız belge; dosya: docs/TASARIM.md, skills/yh/reference/fikir.md, skills/yh/reference/hat.md

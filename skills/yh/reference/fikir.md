@@ -25,7 +25,8 @@ ya da kişisel bilgi koyma.
 Taslak satırı ekleri (MOT-BAS-110): `| sade: …` · `| dosyalar: a.py, b/` (kesin liste: paralel seçim ve yazma sınırı) ·
 `| sonra: 1a, 2` (açık sıra) · `| paralel` (kardeş sırası yok). Alt maddeler varsayılan olarak bir önceki kardeşi bekler:
 dosyaları ayrı iki iş bağımsız değildir. Paralellik dallardan gelir: işi dosya sahipliğine göre üst maddelere (şerit) böl,
-dalın içi sıralı kalsın. `dogrula` olmayan / soyuna / döngülü başvuruyu eksik sayar. Sonra `yh fikir dogrula F-NNNN` (depolar GitHub'dan doğrulanır; uydurma depo yakalanır) ve
+dalın içi sıralı kalsın. `yh fikir yerlestir` dal başına eş zamanlı ajan ve hızlanmayı söyler; eşik altıysa
+uyarır (`yh kos plan --serit F-NNNN` ayrıntı). Sıcak dosya (dalda ≥ 3 iş) için toplama maddesi önerisine uy. `dogrula` olmayan / soyuna / döngülü başvuruyu eksik sayar. Sonra `yh fikir dogrula F-NNNN` (depolar GitHub'dan doğrulanır; uydurma depo yakalanır) ve
 `yh fikir yerlestir F-NNNN` (kişinin fikri otomatik yerleşir; ajan önerisi kişiye gider).
 
 Plan mode (`/yh-fikir`): benzer araması, merdiven ve soru turu plan mode'da salt okunur yürür; kart, karar ve yerleştirme
