@@ -820,3 +820,4 @@
 {"zaman": "2026-12-02T15:22:16+03:00", "olay": "basla", "id": "mot-kos-78c", "zorla": null, "oturum": "89de67b8-e968-408f-8ba7-1e8ac7b8383a", "cakisma_onayli": null}
 {"zaman": "2026-12-02T15:22:23+03:00", "olay": "bitti", "id": "mot-kos-78c", "kanit": "test 2070/2070 (tam takım); ruff temiz; mypy temiz; kod commit 0013e6c; tests.test_paralel_guvence_78: denetle serbest / ihlal / genişleme, dal farkı gerçek git; uçtan uca başkasının dosyası birleşmez ve seri yeniden koşar, sahipsiz dosya genişler ve birleşir; dosya: motor/yolharitasi/paralel_sinir.py, motor/yolharitasi/esdongu.py", "tur": ["commit", "dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
 {"zaman": "2026-12-02T15:22:23+03:00", "olay": "otomatik_bitti", "id": "mot-kos-78"}
+{"zaman": "2026-12-02T15:22:23+03:00", "olay": "kos_commit", "id": "mot-kos-78c", "sha": "35c56c5f", "dosya": 8, "onek": "yh elle"}
