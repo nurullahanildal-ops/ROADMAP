@@ -17,6 +17,8 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
+from .olcum import skill_adi
+
 VARSAYILAN_DIZIN = ".claude"
 
 
@@ -201,6 +203,7 @@ def _kullanim_topla(olaylar: Iterator[object], ayrinti: bool = False) -> dict[st
     sonuc: dict[str, int] | None = None
     sonuc_modelleri: list[str] = []
     okunan: set[str] = set()
+    skiller: set[str] = set()  # MOT-KOS-64a: bu denemede çağrılan skill adları (skill sağlığı)
     asistan = False
     for o in olaylar:
         if not isinstance(o, dict):
@@ -218,6 +221,8 @@ def _kullanim_topla(olaylar: Iterator[object], ayrinti: bool = False) -> dict[st
                 araclar.add(str(c.get("id") or f"#{len(araclar)}"))
                 if ayrinti:
                     okunan.update(_okuma_adaylari(c))
+                    if (sk := skill_adi(c)) is not None:
+                        skiller.add(sk)
         if isinstance(ileti.get("usage"), dict):
             kimlik = str(ileti.get("id") or f"#{len(iletiler)}")
             iletiler[kimlik] = _bilesenler(ileti["usage"])
@@ -230,6 +235,7 @@ def _kullanim_topla(olaylar: Iterator[object], ayrinti: bool = False) -> dict[st
     if not ayrinti:
         return olcum
     olcum.update(b, okunan=sorted(okunan))  # `okunan` ham aday listesi: olaya yazılmaz, `paket_isabeti`ne girer
+    olcum["skill"] = sorted(skiller)  # boş liste = skill'siz deneme (skill sağlığının tabanı)
     if adlar := sonuc_modelleri or sorted(set(modeller.values())):
         olcum["model"] = ",".join(adlar)
     return olcum
