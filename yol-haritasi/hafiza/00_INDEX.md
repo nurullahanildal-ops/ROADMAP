@@ -57,3 +57,4 @@
 - [[Mock'lanan modül özniteliği tarayıcı korumasını deler]] — Her tam test koşusunda tarayıcıda file:///…/yol-haritasi/x.html sekmesi açılıyor
 - [[Paralel iş ağacında ana kök denetimi işi görmez]] — Paralel koşuda işçi listesi dışındaki dosyalara yazabiliyordu; yazma sınırı hiç 
 - [[Tekrar eden ret testler geçmemiş ; hata önceden varsa `yh ko]] — TASLAK: 3 kez: testler geçmemiş: ; hata önceden varsa `yh kos onceki-test` ile doğrula, 
+- [[Miras alınan test sınıfına eklenen test alt sınıfta da koşar]] — Yeni test kendi dosyasında yeşil, tam testte başka dosyanın alt sınıfında belirl

@@ -8,9 +8,10 @@ import threading
 import time
 import unittest
 from pathlib import Path
+from unittest import mock
 
 from tests.ornek import KasaTesti
-from yolharitasi import is_agaci, islem, kos, yuva
+from yolharitasi import esdongu, is_agaci, islem, kos, olay, yuva
 from yolharitasi.ayar import Ayar
 
 
@@ -42,6 +43,12 @@ class EsDonguTesti(KasaTesti):
         self.seride: set[str] = set()
         self.ortak = False
         self.kosu: dict[str, int] = {}
+        # MOT-KOS-80: aynı anda yürümesi beklenen işler uyku ile değil buluşmayla örtüşür. Yükte sürücü ikinci yuvayı
+        # (sonraki + iş ağacı + hazırlık) 0.4 sn'den geç doldurursa ilk iş çoktan bitmiş olur: en_cok 1, yanlış kırmızı.
+        self.bulus: set[str] = set()
+        self.bulus_bariyer = threading.Barrier(2, timeout=60)
+        self.tut: dict[str, threading.Event] = {}  # kod: `yh bitti`den sonra işçi bu olay gelene dek dönmez
+        self.donen: set[str] = set()
 
     def ekle(self, dosya: str) -> str:
         return islem.ekle(self.a, "BE-YUV", f"İş {dosya}", alanlar={"dosyalar": dosya})
@@ -64,15 +71,20 @@ class EsDonguTesti(KasaTesti):
         self.seride.add(m.kod)
         if self.ortak:
             (a.kod_kok / "ortak.txt").write_text(f"{m.kod}\n", encoding="utf-8")
+        if m.kod in self.bulus:  # sürücü ötekini başlatmazsa 60 sn sonra BrokenBarrierError: işçi hatası, test kırmızı
+            self.bulus_bariyer.wait()
         time.sleep(0.4)
         dosya = m.alanlar["dosyalar"][0].split(",")[0].strip()
         (a.kod_kok / dosya).parent.mkdir(parents=True, exist_ok=True)
         with (a.kod_kok / dosya).open("a", encoding="utf-8") as f:
             f.write(f"{m.kod}\n")
         islem.bitti(a, m.id, "test 1/1")
+        if (e := self.tut.get(m.kod)) is not None and not e.wait(60):
+            raise AssertionError(f"{m.kod}: sürücü öbür yuvayı yeniden doldurmayı denemedi")
         with self.kilit:
             self.yurumus.discard(m.kod)
             self.ayni_anda -= 1
+            self.donen.add(m.kod)
         return 0, "durum: bitti\nkanıt: test 1/1"
 
     def calistir(self) -> str:
@@ -83,6 +95,7 @@ class EsDonguTesti(KasaTesti):
         y = self.ekle("motor/zz_b.py")
         z = self.ekle("motor/zz_a.py")  # x ile aynı dosya
         kod = {i: self.harita().madde(i).kod for i in (x, y, z)}
+        self.bulus = {kod[x], kod[y]}  # çakışmasız ikili mutlaka aynı anda yürür
         son = self.calistir()
         self.assertTrue(son.startswith("DUR"), son)
         h = self.harita()
@@ -123,6 +136,47 @@ class EsDonguTesti(KasaTesti):
 
         kos._sur(self.a, calistir=seri, azami=1, iz=lambda: "a", bekle=False)
         self.assertEqual(len(cagri), 1)
+
+
+class BirlesmeyenCakismaTesti(EsDonguTesti):
+    """MOT-KOS-80 ayrı sınıfta: EsDonguTesti'ni miras alan öteki dosyalar (77a) bu testi kendi sahte işçileriyle koşmasın."""
+
+    test_iki_yuva_ayni_anda_cakisan_beklemede = None  # type: ignore[assignment]
+    test_birlesim_cakismasi_seri_yeniden_dener = None  # type: ignore[assignment]
+    test_paralel_1_eski_yol = None  # type: ignore[assignment]
+
+    def test_kapanmis_birlesmemis_isle_cakisan_beklemede(self) -> None:
+        """MOT-KOS-80: x `yh bitti` dedi ama işçisi sürüyor (sürücü x'i henüz birleştirmedi); y biter, yuvası yeniden
+        dolarken x ile aynı dosyalı z başlamaz. Eskiden sahiplik kapalı x'i görmüyordu: z, x'siz tabandan dallanıyor,
+        birleşim çakışıyor, deneme boşa gidiyordu (yük altında 12 koşuda 2 kırmızı)."""
+        x = self.ekle("motor/zz_a.py")
+        y = self.ekle("motor/zz_b.py")
+        z = self.ekle("motor/zz_a.py")
+        kod = {i: self.harita().madde(i).kod for i in (x, y, z)}
+        self.bulus = {kod[x], kod[y]}
+        dolduruldu = threading.Event()
+        self.tut = {kod[x]: dolduruldu}
+        ozgun = esdongu.Dongu._yeni
+        sonuclar: list[str | None] = []
+
+        def yeni(d: esdongu.Dongu, k: int) -> str | None:
+            r = ozgun(d, k)
+            y_kayitli = kod[y] in self.donen and kod[y] not in {i.madde.kod for i in d.calisan.values()}
+            if y_kayitli and not dolduruldu.is_set():  # y kaydedildi, yuvası yeniden dolmayı denedi; x hâlâ yürüyor
+                sonuclar.append(r)
+                dolduruldu.set()
+            return r
+
+        with mock.patch.object(esdongu.Dongu, "_yeni", yeni):
+            son = self.calistir()
+        self.assertTrue(sonuclar and (sonuclar[0] or "").startswith("BEKLE"), (sonuclar, son))
+        self.assertIn(kod[x], sonuclar[0] or "")
+        h = self.harita()
+        self.assertEqual([h.madde(i).kutu for i in (x, y, z)], ["x", "x", "x"], son)
+        self.assertEqual(self.kosu[kod[z]], 1)  # z tek denemede, x birleştikten sonra x'li tabandan
+        self.assertNotIn("birlesim_cakisma", {o.get("olay") for o in olay.oku(self.a.durum_dizini)})
+        self.assertEqual((self.a.kok / "motor" / "zz_a.py").read_text(encoding="utf-8").count("\n"), 2)
+        self.assertEqual(g(self.a.kok, "branch", "--list", "yh/is/*"), "")
 
 
 if __name__ == "__main__":

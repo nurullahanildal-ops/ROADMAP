@@ -142,6 +142,9 @@ class Dongu:
         if m.kod in self.seri and self.calisan:  # seri iş yalnız tek başına: başlamamış say, biri bitene kadar bekle
             islem._kutu(self.ayar, m.id, " ")
             return "BEKLE seri iş tek başına yürür"
+        if neden := self._birlesmeyen_cakisma(m):  # MOT-KOS-80: kapanmış ama birleşmemiş işle çakışan başlamaz
+            islem._kutu(self.ayar, m.id, " ")
+            return f"BEKLE {neden}"
         model, efor = self.tekrar.get(m.id, (model, efor))
         wt, ayar_is = _agac_hazirla(self.ayar, m.kod, self.seri)
         if wt is None and m.kod in self.seri and self.calisan:  # MOT-KOS-78a: hazırlık tutmadı, seriye düştü
@@ -153,6 +156,22 @@ class Dongu:
         f = self.havuz.submit(self._isci, is_)
         self.calisan[f] = is_
         self.tur += 1
+        return None
+
+    def _birlesmeyen_cakisma(self, m: Madde) -> str | None:
+        """MOT-KOS-80: yuvası dolu her işle çakışma nedeni (yoksa None). Sahiplik yalnız `[/]` maddeyi görür; işçi `yh bitti`
+        dedi ama sürücü onu henüz kaydedip birleştirmediyse madde kapalıdır, değişikliği açık dalda yoktur. Aynı dosyalı iş o
+        an başlarsa iş ağacı eski tabandan açılır, birleşim çakışır, deneme boşa gider (yükte ikinci yuva geç dolunca)."""
+        from . import sahiplik
+
+        if not self.calisan:
+            return None
+        h = Harita.yukle(self.ayar)
+        ortak, tahmin = sahiplik.ortak_dosyalar(self.ayar), sahiplik._tahmin(self.ayar)
+        for is_ in self.calisan.values():
+            x = h.maddeler.get(is_.madde.id, is_.madde)
+            if x.id != m.id and (neden := sahiplik.cakisma(m, x, ortak, True, tahmin)):
+                return f"{m.kod}: {x.kod} ile {neden}, o iş birleşmeyi bekliyor"
         return None
 
     def _isci(self, is_: Is) -> tuple[int, str]:
