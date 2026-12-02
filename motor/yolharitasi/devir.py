@@ -334,6 +334,16 @@ def _icinde(yol: Path, kok: Path) -> bool:
     return True
 
 
+def _kurtarma_metni(h: Harita, kurtarma: list[dict[str, Any]]) -> str:
+    """MOT-BEY-9b (F-0049): oturumda sohbet kaç kez sıkıştırıldı ve son sıkıştırmada süren iş hangi kaynaktan yeniden kuruldu."""
+    k = kurtarma[-1]
+    m = h.maddeler.get(str(k.get("id"))) if k.get("id") else None
+    kod = m.kod if m else k.get("kod")
+    kaynak = f"ara kayıt {k['ara']}" if k.get("ara") else "yalnız sohbet özeti"
+    is_ = f"{kod} işi {kaynak}" if kod else f"süren iş yoktu; {kaynak}"
+    return f"sohbet {len(kurtarma)} kez özetlendi, yeniden kuruldu: {is_}"
+
+
 def kart(ayar: Ayar, baglam: int | None = None, model: str = "", yaz: bool = True, calisma: Path | str | None = None) -> str:
     """SONRAKİ ADIM kartı. `calisma`: kartın okunduğu dizin (yoksa cwd); proje kökü dışındaysa Yaz `/yh <proje>:<ID>`."""
     with olay.Kilit(ayar.durum_dizini):
@@ -452,6 +462,8 @@ def kart(ayar: Ayar, baglam: int | None = None, model: str = "", yaz: bool = Tru
         if gecis:
             g = gecis[-1]
             satirlar.append(f"Hesap   {g.get('kimden')} → {g.get('kime')} ({g.get('limit')} limiti doldu; {len(gecis)} geçiş)")
+        if kurtarma := [k for k in oturum if k.get("olay") == "kurtarma"]:  # MOT-BEY-9b (F-0049): özetten yeniden kurulan bilgi
+            satirlar.append(f"Kurtarma {_kurtarma_metni(h, kurtarma)}")
         from . import kos
 
         satirlar.extend(f"Limit   {x}" for x in kos.limit_satirlari(ayar, datetime.now().timestamp()))

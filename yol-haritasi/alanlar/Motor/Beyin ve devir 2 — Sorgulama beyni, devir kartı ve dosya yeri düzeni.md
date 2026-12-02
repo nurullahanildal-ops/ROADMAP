@@ -54,7 +54,7 @@ Amaç: Sorgulama beyni, devir kartı ve dosya yeri düzeni.
     - kaynak:: [[F-0036 Fikir merdiveni derlenmiş liste kaynaklarını kullansın]]
     - efor:: sonnet-medium
     - kanit:: test tests.test_fikir 14/14 geçti (yeni test_liste_kaynakli_aday_github_den_dogrulanir); ruff temiz; tam takım 1561 testte 1 önceden var olan hata: test_baslatici.test_hooks_json_iki_platform
-- [ ] **9** Sıkıştırma sonrası kurtarma izi [id:: mot-bey-9] ^mot-bey-9
+- [x] **9** Sıkıştırma sonrası kurtarma izi [id:: mot-bey-9] ^mot-bey-9
   - kaynak:: [[F-0049 Sıkıştırma sonrası kurtarma izi]]
   - sade:: Sohbet kısaltılınca hangi bilginin özetten geri kurulduğu kayda geçer.
   - efor:: sonnet-medium
@@ -64,8 +64,9 @@ Amaç: Sorgulama beyni, devir kartı ve dosya yeri düzeni.
     - efor:: sonnet-medium
     - oncelik:: P3
     - kanit:: test tests.test_kanca_sikistirma 14/14 geçti (4 yeni KurtarmaOlayiTesti); tam takım 2163/2163 OK; ruff temiz; mypy temiz; dosya: motor/yolharitasi/kanca.py
-  - [ ] **9b** Devir kartında yeniden kuruldu satırı, test [id:: mot-bey-9b] ^mot-bey-9b
+  - [x] **9b** Devir kartında yeniden kuruldu satırı, test [id:: mot-bey-9b] ^mot-bey-9b
     - kaynak:: [[F-0049 Sıkıştırma sonrası kurtarma izi]]
     - sade:: Oturum sonu kartı bilginin bir kısmının özetten geri kurulduğunu söyler.
     - efor:: sonnet-medium
     - oncelik:: P3
+    - kanit:: test tests.test_devir_kurtarma_9b 4/4 geçti; tam takım 2167/2167 OK; ruff temiz; mypy temiz; dosya: motor/yolharitasi/devir.py

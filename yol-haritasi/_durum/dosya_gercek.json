@@ -165,6 +165,9 @@
   "motor/yolharitasi/onaytur.py",
   "tests/test_onaytur.py"
  ],
+ "MOT-BEY-9A": [
+  "motor/yolharitasi/kanca.py"
+ ],
  "MOT-HRT-45": [
   "motor/yolharitasi/cli.py",
   "motor/yolharitasi/esdongu.py",

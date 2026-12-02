@@ -8,7 +8,8 @@ boyut: S
 merdiven: 3
 dogrulandi: evet
 maddeler: mot-bey-9, mot-bey-9a, mot-bey-9b
-ilerleme: 1/3
+ilerleme: 3/3
+uygulandi: 2026-12-03
 ---
 # F-0049 Sıkıştırma sonrası kurtarma izi
 
