@@ -6,6 +6,10 @@
  "MOT-BAS-101": [
   "tests/test_surum_taban_101.py"
  ],
+ "MOT-BAS-102": [
+  "motor/yolharitasi/katman.py",
+  "tests/test_yh_yollari_102.py"
+ ],
  "MOT-BAS-83": [
   "tests/test_harita_vscode_onlem.py"
  ],
