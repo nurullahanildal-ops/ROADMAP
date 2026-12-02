@@ -21,3 +21,16 @@ kod: MOT-KOS
   - kaynak:: [[F-0053 Otomatik ajan sayısı çakışmasız iş varsa 2-3 ajan, yoksa 1]]
   - sade:: Bir ajan başka ajanın dosyasına yazarsa işi birleştirilmez, tek başına yeniden yürür.
   - kanit:: test 2070/2070 (tam takım); ruff temiz; mypy temiz; kod commit 0013e6c; tests.test_paralel_guvence_78: denetle serbest / ihlal / genişleme, dal farkı gerçek git; uçtan uca başkasının dosyası birleşmez ve seri yeniden koşar, sahipsiz dosya genişler ve birleşir; dosya: motor/yolharitasi/paralel_sinir.py, motor/yolharitasi/esdongu.py
+- [x] **79** Oto kipte çakışma kuralı: paralel_acik oto değerini tanımıyor, dosya kuralı yerine eski alan kuralı uygulanıyor [id:: mot-kos-79] ^mot-kos-79
+  - kabul:: paralel_acik = etkin yuva sayısı > 1 (oto ve sınama geçti: dosya kuralı; sınama yok: tek ajan); tamsayı davranışı aynı
+  - efor:: sonnet-medium
+  - dosyalar:: motor/yolharitasi/sahiplik.py
+  - sade:: Otomatik kipte de ajanlar yalnız dosyaları ayrıysa birlikte çalışır.
+  - bulundu:: mot-kos-75a
+  - kanit:: test 44/44 ilgili takımlar (test_oto_cakisma_79, test_oto_yuva_75a, test_sahiplik, test_esdongu_71c, test_paralel_guvence_78, test_paralel_plan_69a, test_yuva_71b); test_oto_cakisma_79 eski kodda düşer; tam takımda tek kırmızı test_esdongu_71c yük altında kararsız, değişiklik öncesi e45928e'de de düşüyor (ayrı madde MOT-KOS-80); ruff temiz; mypy temiz; dosya: motor/yolharitasi/sahiplik.py, tests/test_oto_cakisma_79.py
+- [ ] **80** Eşzamanlı döngü testi yük altında kararsız: aynı dosyalı üçüncü iş iki denemede kapanmıyor, engele düşüyor [id:: mot-kos-80] ^mot-kos-80
+  - kabul:: 4 kopya aynı anda 5 tur (20 koşu) 0 kırmızı; neden yazılı (test zamanlaması mı, sürücü yarışı mı); değişiklik öncesi commit e45928e'de de 12'de 2 düşüyordu
+  - efor:: opus-high
+  - dosyalar:: tests/test_esdongu_71c.py, motor/yolharitasi/esdongu.py
+  - sade:: Bir test makine yoğunken ara sıra yanlış alarm veriyor; nedeni bulunup kalıcı düzeltilir.
+  - bulundu:: mot-kos-79

@@ -97,13 +97,14 @@ def paralel_hayir(m: Madde) -> bool:
 
 
 def paralel_acik(ayar: Ayar | None) -> bool:
-    """`[kos] paralel` > 1: dosya bilgisine dayalı yeni çakışma kuralı; 1 iken bugünkü alan / dosya kuralı aynen."""
+    """Etkin yuva sayısı > 1: dosya bilgisine dayalı yeni çakışma kuralı; 1 iken bugünkü alan / dosya kuralı aynen.
+    Tek kaynak `yuva.genislik` (MOT-KOS-79): `paralel = "oto"` tamsayı değil; eskiden `int()` hatası sessizce False
+    dönüyordu, oto kipte üç ajan eski (dosyasız işi serbest bırakan) kuralla yürüyordu."""
     if ayar is None:
         return False
-    try:
-        return int(ayar.ham.get("kos", {}).get("paralel", 1)) > 1
-    except (TypeError, ValueError):
-        return False
+    from . import yuva
+
+    return yuva.genislik(ayar) > 1
 
 
 def cakisma(m: Madde, x: Madde, ortak_say: list[str] | None = None, paralel: bool = False) -> str | None:

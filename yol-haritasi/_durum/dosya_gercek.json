@@ -214,5 +214,9 @@
   "motor/yolharitasi/kos.py",
   "motor/yolharitasi/yuva.py",
   "tests/test_hesap_dagitim_72c.py"
+ ],
+ "MOT-KOS-75A": [
+  "motor/yolharitasi/paralel_plan.py",
+  "motor/yolharitasi/yuva.py"
  ]
 }
