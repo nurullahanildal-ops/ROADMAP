@@ -95,6 +95,11 @@
   "tests/test_saglayici.py",
   "tests/test_skill_saglik_64a.py"
  ],
+ "MOT-KOS-64B": [
+  "motor/yolharitasi/kos.py",
+  "motor/yolharitasi/olcum.py",
+  "tests/test_skill_uretim_64b.py"
+ ],
  "MOT-KOS-66": [
   "tests/test_kos.py"
  ],

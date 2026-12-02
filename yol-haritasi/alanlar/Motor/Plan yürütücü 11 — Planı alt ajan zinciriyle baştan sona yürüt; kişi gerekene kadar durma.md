@@ -49,7 +49,7 @@ kod: MOT-KOS
     - efor:: sonnet-medium
     - oncelik:: P3
     - kanit:: test 3/3 (tests/test_bayrak_gorunur_63b.py) + devir/kos/yapilanlar 63/63 ok; ruff temiz; mypy temiz; dosya: motor/yolharitasi/yapilanlar.py
-- [ ] **64** Skill yaşam döngüsü [id:: mot-kos-64] ^mot-kos-64
+- [x] **64** Skill yaşam döngüsü [id:: mot-kos-64] ^mot-kos-64
   - kaynak:: [[F-0051 Skill yaşam döngüsü işe göre üret, ölç, engelleyeni yakala]]
   - efor:: sonnet-medium
   - [x] **64a** Skill sağlığı ölçümü ve eşikte kişiye güncelleme sorusu, test [id:: mot-kos-64a] ^mot-kos-64a
@@ -64,13 +64,14 @@ kod: MOT-KOS
     - sade:: Aynı tür iş sık tekrarlanıp uygun beceri yoksa yeni beceri üretmek önerilir.
     - oncelik:: P3
     - kanit:: test 225/225 (tests/test_skill_uretim_64b.py 5 yeni + test_kos, test_saglayici, test_skill_saglik_64a); tam koşu 120 sn'yi aştı, bütünü çalıştırılamadı; ruff temiz; mypy temiz; dosya: motor/yolharitasi/olcum.py, motor/yolharitasi/kos.py, tests/test_skill_uretim_64b.py
-  - [ ] **64c** İşçi paketine skill: satırı: açıklaması uyan skill adı ya da 'yok · hat skill öner' (test) [id:: mot-kos-64c] ^mot-kos-64c
+  - [x] **64c** İşçi paketine skill: satırı: açıklaması uyan skill adı ya da 'yok · hat skill öner' (test) [id:: mot-kos-64c] ^mot-kos-64c
     - kaynak:: [[F-0051 Skill yaşam döngüsü işe göre üret, ölç, engelleyeni yakala]]
     - efor:: sonnet-medium
     - sade:: İşi yapan yardımcıya işine uygun beceri adı verilir; başlangıç hattı da önerir.
     - oncelik:: P3
     - kabul:: paket `skill:` satırı taşır; maddenin başlık ya da dosya sözcüğü projedeki bir skill açıklamasına uyarsa o skill'in adı, uymazsa `skill: yok · hat skill öner`; test: uyan ve uymayan birer madde (K-0216)
     - bulunan:: 1/1
+    - kanit:: test 253/253 (test_paket_skill_64c: uyan + uymayan madde; test_kos, test_hat, test_kos_kip, test_kos_tavan), ruff temiz, mypy temiz · dosya: motor/yolharitasi/hat.py, motor/yolharitasi/kos.py, tests/test_paket_skill_64c.py
 - [x] **65** Önlem: Alt ajan çağrısı context-mode kancası yüzünden auto modda reddediliyor [id:: mot-kos-65] ^mot-kos-65
   - oncelik:: P1
   - ders:: Alt ajan çağrısı context-mode kancası yüzünden auto modda re

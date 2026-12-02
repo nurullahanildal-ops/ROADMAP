@@ -555,6 +555,7 @@ def kok_satiri(ayar: Ayar) -> str:
 
 
 def paket(ayar: Ayar, h: Harita, m: Madde, oturum: str = "") -> str:
+    from .hat import paket_skill_satiri
     from .katman import dersler
     from .sira import dosyalar
 
@@ -565,6 +566,7 @@ def paket(ayar: Ayar, h: Harita, m: Madde, oturum: str = "") -> str:
         f"model: {model} · efor: {efor} ({e.neden})",
         yurut_satiri(model, efor, oturum, kucuk_mu(ayar, m)),
         f"görev: {m.baslik}",
+        paket_skill_satiri(ayar, m.baslik, dosyalar(m)),
         f"yer: {h.yol_adi(m)} · not: {m.alan.yol.relative_to(ayar.kok).as_posix()}#^{m.blok or m.id}",
         kok_satiri(ayar),
     ]

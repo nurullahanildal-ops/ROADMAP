@@ -336,6 +336,19 @@ def amac_sorgusu(ayar: Ayar) -> str:
 
 
 SKILL_EN_AZ_KOK = 2
+SKILL_YOK = "skill: yok · hat skill öner"
+
+
+def paket_skill_satiri(ayar: Ayar, baslik: str, dosyalar: list[str]) -> str:
+    """MOT-KOS-64c: işçi paketinin `skill:` satırı. Madde başlığı ve dosya adı sözcükleri projedeki (`.claude/skills`)
+    skill açıklamasıyla eşleşirse en iyi skill'in adı, yoksa `SKILL_YOK` (başlangıç hattı skill aşamasına yönlendirir)."""
+    sorgu = f"{baslik} " + " ".join(Path(d).stem.replace("_", " ") for d in dosyalar)
+    en: tuple[float, str] = (0.0, "")
+    for s in kurulu_skiller([ayar.kok / ".claude" / "skills"]):
+        p = skill_puani(sorgu, f"{s.ad} {s.ad.replace('-', ' ')} {s.aciklama}")
+        if p > en[0]:
+            en = (p, s.ad)
+    return f"skill: {en[1]}" if en[1] else SKILL_YOK
 
 
 def skill_puani(sorgu: str, metin: str) -> float:

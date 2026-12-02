@@ -8,7 +8,8 @@ boyut: M
 merdiven: 2
 dogrulandi: evet
 maddeler: mot-kos-64, mot-kos-64a, mot-kos-64b, mot-kos-64c
-ilerleme: 2/4
+ilerleme: 4/4
+uygulandi: 2026-12-02
 ---
 # F-0051 Skill yaşam döngüsü: işe göre üret, ölç, engelleyeni yakala
 
