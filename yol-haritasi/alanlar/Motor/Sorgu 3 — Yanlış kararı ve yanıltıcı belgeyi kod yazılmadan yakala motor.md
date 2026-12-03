@@ -17,12 +17,13 @@ kod: MOT-SRG
 - [ ] **13** Teşhis özeti komutu: olay günlüğü ve arşivden jetonsuz kanıt özeti [id:: mot-srg-13] ^mot-srg-13
   - kaynak:: [[F-0055 yh-soru ters giden konuyu soru turuyla teşhis et]]
   - efor:: sonnet-medium
-  - [ ] **13a** Ölçüm çekirdeği: gün başına ekleme / bitirme, iş başına süre ve jeton eğilimi, boşa deneme, dosya isabeti, durma nedenleri, alan dağılımı, tekrar eden bayraklar, test [id:: mot-srg-13a] ^mot-srg-13a
+  - [x] **13a** Ölçüm çekirdeği: gün başına ekleme / bitirme, iş başına süre ve jeton eğilimi, boşa deneme, dosya isabeti, durma nedenleri, alan dağılımı, tekrar eden bayraklar, test [id:: mot-srg-13a] ^mot-srg-13a
     - kaynak:: [[F-0055 yh-soru ters giden konuyu soru turuyla teşhis et]]
     - sade:: Bir şey ters gidince motor olay kaydından ölçüleri kendisi çıkarır.
     - dosyalar:: motor/yolharitasi/teshis.py, tests/test_teshis_1a.py
     - efor:: sonnet-medium
     - oncelik:: P1
+    - kanit:: test 9/9 tests/test_teshis_1a.py; ruff temiz; mypy temiz; dosya: motor/yolharitasi/teshis.py; ölçüm gerçek günlük 7 gün: eklenen 770 biten 760, boşa deneme 106/640, dosya isabeti %11
   - [ ] **13b** Metin özeti en çok 4 KB, her ölçü satır kanıtlı, konu sözcüğüne göre ilgili ölçü önde; komut satırı girişi, test [id:: mot-srg-13b] [dependsOn:: mot-srg-13a] ^mot-srg-13b
     - kaynak:: [[F-0055 yh-soru ters giden konuyu soru turuyla teşhis et]]
     - sade:: Kanıt kısa bir özet olarak gelir, şikâyetle ilgili ölçü en üstte.

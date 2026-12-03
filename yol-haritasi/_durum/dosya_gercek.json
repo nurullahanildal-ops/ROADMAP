@@ -347,5 +347,10 @@
  ],
  "MOT-SRG-14A": [
   "tests/test_sorgu_fikir_f55.py"
+ ],
+ "MOT-SRG-15A": [
+  "commands/yh-soru.md",
+  "motor/yolharitasi/komutlar.py",
+  "tests/test_yh_soru_komut.py"
  ]
 }
