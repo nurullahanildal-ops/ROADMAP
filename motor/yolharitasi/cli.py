@@ -866,7 +866,10 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
 
         if a.eylem == "uygula":
             sec: bool | list[str] = False if a.sahipsiz is None else (a.sahipsiz or True)
-            u = gonder.uygula(ayar, Harita.yukle(ayar), sec)
+            try:
+                u = gonder.uygula(ayar, Harita.yukle(ayar), sec)
+            finally:  # panel düğmesi bitince eski harita.json'u göstermesin (kısmi commit de olabilir)
+                _istek_panel_yenile(ayar, a)
             if u.hata:
                 raise YhHata(gonder.uygula_metni(u))
             print(gonder.uygula_metni(u))
@@ -877,16 +880,31 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
     elif a.komut == "push":
         from . import push
 
-        print(push.uygula(ayar) if a.eylem == "uygula" else push.metin(push.sina(ayar)))
+        if a.eylem == "uygula":
+            try:
+                print(push.uygula(ayar))
+            finally:
+                _istek_panel_yenile(ayar, a)
+        else:
+            print(push.metin(push.sina(ayar)))
     elif a.komut == "depo":
         from . import depo
 
-        print(depo.uygula(ayar, a.ad) if a.eylem == "ac" else depo.metin(depo.sina(ayar, a.ad)))
+        if a.eylem == "ac":
+            try:
+                print(depo.uygula(ayar, a.ad))
+            finally:
+                _istek_panel_yenile(ayar, a)
+        else:
+            print(depo.metin(depo.sina(ayar, a.ad)))
     elif a.komut == "birlestir":
         from . import birlestir
 
         if a.eylem == "uygula":
-            print(birlestir.uygula(ayar, a.dal))
+            try:
+                print(birlestir.uygula(ayar, a.dal))
+            finally:
+                _istek_panel_yenile(ayar, a)
         else:
             print(birlestir.metin(birlestir.sina(ayar, a.dal)))
     elif a.komut in ("duraklat", "devam"):
