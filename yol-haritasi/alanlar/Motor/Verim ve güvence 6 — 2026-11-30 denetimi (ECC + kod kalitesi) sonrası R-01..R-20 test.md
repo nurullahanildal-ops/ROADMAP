@@ -10,11 +10,12 @@ efor: sonnet-medium
   - kaynak:: [[F-0048 Kişiyi bekleme süresi]]
   - sade:: Kişiye sorulan soruların ne kadar beklediği görünür ve ölçülür.
   - efor:: sonnet-medium
-  - [ ] **20a** Bekleyen sorulara yaş, cevap süresi ölçümü, test [id:: mot-vrm-20a] ^mot-vrm-20a
+  - [x] **20a** Bekleyen sorulara yaş, cevap süresi ölçümü, test [id:: mot-vrm-20a] ^mot-vrm-20a
     - kaynak:: [[F-0048 Kişiyi bekleme süresi]]
     - sade:: Bekleyen her sorunun kaç gündür beklediği yazılır, cevap süresi ölçülür.
     - efor:: sonnet-medium
     - oncelik:: P3
+    - kanit:: yeni soruyas.py (olay günlüğünden soru yaşı + cevap süresi ortancası), beyin.bekleyen_sorular satırına 'bekliyor: N gün' ve başlığa ortanca cevap süresi; tests/test_soru_yas.py 4 test + test_beyin 18 OK; ruff, mypy temiz
   - [ ] **20b** Eski soru hatırlatması ve raporda bekleme süresi, test [id:: mot-vrm-20b] ^mot-vrm-20b
     - kaynak:: [[F-0048 Kişiyi bekleme süresi]]
     - sade:: İki günden eski soru açılışta hatırlatılır; raporda toplam bekleme görünür.

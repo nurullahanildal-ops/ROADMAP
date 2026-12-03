@@ -445,6 +445,15 @@
   "motor/yolharitasi/varsayim.py",
   "tests/test_varsayim_sorgu_11b.py"
  ],
+ "MOT-SRG-11C": [
+  "docs/TASARIM.md",
+  "motor/yolharitasi/beyin.py",
+  "motor/yolharitasi/varsayim.py",
+  "skills/yh/SKILL.md",
+  "skills/yh/reference/sorgula.md",
+  "tests/test_beyin.py",
+  "tests/test_varsayim_sor_11c.py"
+ ],
  "MOT-SRG-12": [
   "tests/test_sorgu_uygula.py"
  ],

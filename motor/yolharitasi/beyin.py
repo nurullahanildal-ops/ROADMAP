@@ -10,7 +10,7 @@ from pathlib import Path
 from typing import Any
 
 from . import fikir as fikir_mod
-from . import git, katman, kesif, olay, sorgu, varsayim
+from . import git, katman, kesif, olay, sorgu, soruyas, varsayim
 from .ayar import Ayar
 from .bicim import BITMIS, Madde
 from .bilgi import kararlar
@@ -373,13 +373,20 @@ def bekleyen_sorular(ayar: Ayar, h: Harita, arg: str) -> str:
     for m in sorular:
         gruplar.setdefault(m.alan.baslik, []).append(m)
     ters = h.ters_bagimli()
-    st = [f"{len(sorular)} soru ({len(gruplar)} alan)"]
+    ss = soruyas.hesapla(olay.oku(ayar.durum_dizini))
+    simdi = datetime.now().astimezone()
+    orta = ss.ortanca()
+    st = [
+        f"{len(sorular)} soru ({len(gruplar)} alan)"
+        + (f" · ortanca cevap süresi {soruyas.sure_metni(orta)} ({len(ss.cevap)} cevap)" if orta else "")
+    ]
     for alan, ms in gruplar.items():
         st.append(f"## {alan}")
         for m in sorted(ms, key=lambda x: -acar(h, x, ters)):
             sec = m.alanlar.get("secenek", [])
             oneri = m.deger("oneri")
-            st.append(f"- {m.kod}: {m.deger('soru') or m.baslik}")
+            yas = ss.yas(m.id, simdi)
+            st.append(f"- {m.kod}: {m.deger('soru') or m.baslik}" + (f" · bekliyor: {soruyas.sure_metni(yas)}" if yas else ""))
             if sec:
                 st.append("  seçenek: " + " | ".join(f"{s}{' (öneri)' if s == oneri else ''}" for s in sec))
     return _sinirla("\n".join(st), 2048)
