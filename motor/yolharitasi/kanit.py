@@ -127,6 +127,19 @@ def denetle(kanit: str, kok: Path, fikir_durumu: Callable[[str], str] | None = N
     return sorted(set(turler))
 
 
+def dosya_yollari(kanit: str, kok: Path) -> list[Path]:
+    """Kanıttaki `dosya:` yolları (var olanlar, `denetle` ile aynı çözüm); bulunamayan atlanır."""
+    sonuc: list[Path] = []
+    for m in DOSYA_RE.finditer(kanit):
+        if m.group(1) or m.group(2):
+            yol: Path | None = kok / (m.group(1) or m.group(2)).strip()
+        else:
+            yol = dosya_bul(kok, m.group(3), kanit[m.end(3) :])
+        if yol is not None and yol.exists() and yol not in sonuc:
+            sonuc.append(yol)
+    return sonuc
+
+
 TEST_ISTER_RE = re.compile(r"(?i)\btest\w*\b")
 
 

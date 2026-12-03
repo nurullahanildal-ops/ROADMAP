@@ -266,6 +266,23 @@ def _bitti_kontrol(ayar: Ayar, kimlik: str, kanit: str) -> tuple[Madde, list[str
     if dosya_red:
         _olay(ayar, "bitti_reddi", id=m.id, neden=dosya_red)
         raise YhHata(f"{m.kod} kapatılamaz: {dosya_red}")
+    if "dosya" in turler:  # MOT-CEK-19: kanıttaki dosya oto commit dışında kalırsa HEAD kırık kalır (ders: S-0071)
+        import os
+
+        from . import koruma
+
+        try:
+            disi = koruma.kanit_commit_disi(ayar, m, kanit, surucu=bool(os.environ.get("YH_KOS_SURUCU")))
+        except OSError:
+            disi = []
+        if disi:
+            neden = (
+                f"kanıttaki dosya oto commit'e girmiyor: {', '.join(disi[:5])}"
+                f"{f' (+{len(disi) - 5})' if len(disi) > 5 else ''}; "
+                f'maddeye ekle (yh ayarla {m.kod} dosyalar "<yol>" --neden "…") ya da önce commit\'le'
+            )
+            _olay(ayar, "bitti_reddi", id=m.id, neden=neden)
+            raise YhHata(f"{m.kod} kapatılamaz: {neden}")
     return m, komutlar, turler, _madde_izi(m)
 
 

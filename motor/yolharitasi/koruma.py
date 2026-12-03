@@ -383,6 +383,44 @@ def elle_commit(ayar: Ayar, m: Madde) -> dict[str, Any] | None:
     return {"sha": sha, "dosya": len(yollar), "kod": len(kod), "kalan": kalan}
 
 
+def kanit_commit_disi(ayar: Ayar, m: Madde, kanit: str, surucu: bool = False) -> list[str]:
+    """MOT-CEK-19: kanıtın `dosya:` satırındaki commit'lenmemiş yollardan oto commit'e girmeyecek olanlar (boşsa engel yok).
+    Elle kapanışta küme `elle_commit` ile aynı: oturumun yazı kaydı ∪ `dosyalar::` ∪ harita kasası. Sürücüde (işçi)
+    yazı kaydı yoksa sürücü bütün farkı alır: engel yok; varsa kayıt ∪ kasa. Oto commit kapalıysa, git deposu değilse,
+    yol kök dışındaysa, gizli ya da motor artığıysa sayılmaz (zaten commit'e girmez, kapı onu istemez)."""
+    from . import kos
+    from .kanit import dosya_yollari
+    from .sira import dosyalar
+
+    if not acik_mi(ayar):
+        return []
+    kok = ayar.kod_kok.resolve()
+    istenen: list[str] = []
+    for p in dosya_yollari(kanit, ayar.kok):
+        try:
+            istenen.append(p.resolve().relative_to(kok).as_posix())
+        except ValueError:
+            continue
+    if not istenen or _git(ayar.kod_kok, "rev-parse", "--is-inside-work-tree")[0] != 0:
+        return []
+    degisen = degisenler(ayar)
+    kirli = sorted(
+        {
+            y
+            for y in degisen
+            if not gizli_mi(y) and not _disarida(y) and any(y == d or y.startswith(d.rstrip("/") + "/") for d in istenen)
+        }
+    )
+    if not kirli:
+        return []
+    kayit = kos.yazi_kaydi(ayar, m.id)
+    if surucu and kayit is None:
+        return []
+    kume = set(kayit or []) | set(kasa_yollari(ayar, degisen))
+    izinli = [] if surucu else [d.rstrip("/") for d in dosyalar(m)]
+    return [y for y in kirli if y not in kume and not any(y == d or y.startswith(d + "/") for d in izinli)]
+
+
 def oturum_maddesi(ayar: Ayar, oturum: str) -> str | None:
     """Bu oturumun açık maddesi: son `basla` / `devral` olayı bu oturumunsa ve sonra `bitti` / `iptal` gelmediyse."""
     from . import olay

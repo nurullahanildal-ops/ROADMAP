@@ -3,13 +3,13 @@
 Kod üretir; asıl kaynak alan notları. Kişinin notu bloğun dışına.
 
 <!-- yh:roadmap -->
-**%98 bitti** (717 / 726) · v0.1 %82 · bitiş ~1 gün
+**%98 bitti** (718 / 727) · v0.1 %82 · bitiş ~1 gün
 
 **Kilometre taşları:** v0.1 Özel yetenek reposu %82 · v1.0 Açık sürüm %75
 
-▶ **Şimdi:** [[Çekirdek — motorun çekirdeği#^mot-cek-18|MOT-CEK-18 Çözüm: Tam takım kırık: 9 test düştü (2fda5fe1)]] · Motor › Çekirdek › 18
-**Açık sorunlar (2):** [[S-0056 yh kos yazma sınırı aşıldı (motoryolharitasiesdong|S-0056]] · [[S-0071 Tam takım kırık 9 test düştü (2fda5fe1)|S-0071]]
-**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (727 bitti kaydı, 14 gün)
+▶ **Şimdi:** [[Çekirdek 3 — motorun çekirdeği#^mot-cek-19|MOT-CEK-19 Kapanış kapısı: kanıttaki dosya: satırı oto commit'e girmiyorsa madde kapanmaz]] · Motor › Çekirdek (3. parça) › 19
+**Açık sorunlar (1):** [[S-0056 yh kos yazma sınırı aşıldı (motoryolharitasiesdong|S-0056]]
+**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (728 bitti kaydı, 14 gün)
 
 ```mermaid
 flowchart TD
@@ -107,22 +107,11 @@ flowchart TD
 - ~~[[Verim ve güvence 4 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test|Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı (4. parça)]]~~
 - **[[Verim ve güvence 5 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test|Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı (5. parça)]]**
 - ~~[[Verim ve güvence 6 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test|Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı (6. parça)]]~~
-- -- **[[Çekirdek — motorun çekirdeği|Çekirdek]]**
-  - ~~[[Çekirdek — motorun çekirdeği#^mot-cek-1|1 Y1 Motor çekirdeği: ayrıştırıcı, ağ + döngü, sıralama, imleç, basla / bitti / iptal / ekle, sorun akışı, init + yazilim şablonu, kapılar, biçim sürümü, olay günlüğü, dogrula, SIMDI.md]]~~
-  - ~~[[Çekirdek — motorun çekirdeği#^mot-cek-2|2 Ekleme denetimi: yh ekle yanlış değeri (ör. öncelik yuksek) yazmadan önce reddeder, doğru biçimi söyler]]~~
-  - ~~[[Çekirdek — motorun çekirdeği#^mot-cek-3|3 Alan notlarını böl: Başlangıç hattı (12 KB) ve Plan yürütücü (10 KB) ≤ 8 KB; kimlikler ve bağlar korunur]]~~
-  - ~~[[Çekirdek — motorun çekirdeği#^mot-cek-4|4 test_devir.test_kendi_haritasi düşüyor: gerçek harita 'Biten' satırı 'kanıt (test|commit|ölçüm|kişi)' yerine 'kanıt eklenti/…' (dosya kanıtı) gösteriyor]]~~
-  - ~~[[Çekirdek — motorun çekirdeği#^mot-cek-5|5 Kanıtta başka depo commit'i: repo@sha biçimi (ör. RoadMapSkill@8b1326c, ikinci-proje@5f05105); şimdi her SHA yalnız bu depoda aranıyor]]~~
-  - ~~[[Çekirdek — motorun çekirdeği#^mot-cek-6|6 Okuma komutları başka projede durum yazmasın: saglik / sor kaldigimiz_yer imleç (basla) ve harita üretimi yapıyor; keşif ve okuma kipinde salt okuma]]~~
-  - ~~[[Çekirdek — motorun çekirdeği#^mot-cek-7|7 Kararsız test avı: ilk koşuda 265 testten 1'i error verdi, tekrar koşularda temiz; hangi test olduğu yakalanmadı]]~~
-  - ~~[[Çekirdek — motorun çekirdeği#^mot-cek-8|8 Başlangıç hattı 1. madde (alt maddeleriyle 10 KB) bölünemiyor: ya 1a–1p yh yeniden tasi ile ayrı alana (üst bağı kopar) ya sınır istisnası; kişi karar verir]]~~
-  - ~~[[Çekirdek — motorun çekirdeği#^mot-cek-9|9 Yayın › Herkese açık sürüm alan notu 14 KB > 8 KB: böl (1. madde büyük; MOT-CEK-3 kararına bağlı)]]~~
-  - ~~[[Çekirdek — motorun çekirdeği#^mot-cek-10|10 olay.yaz Windows'ta PermissionError: başka süreç olaylar.jsonl'ı shutil.copy2 ile kopyalarken ekleme düşüyor (yarış denemesinde 300 kopyada 104); kısa yeniden deneme ya da paylaşımlı açılış]]~~
-  - ~~[[Çekirdek — motorun çekirdeği#^mot-cek-11|11 Kalan kararsızlık: canlı _durum'da .tmp çalkalanırken 23 tam koşudan 1'i errors=1 verdi, çıktı kaydedilmediği için test yakalanmadı; koşu çıktısını dosyaya yazan tekrar düzeneği]]~~
-  - ~~[[Çekirdek — motorun çekirdeği#^mot-cek-17|17 Çözüm: Tam takım kırık: 9 test düştü (19b58abb)]]~~
-  - ▶ **[[Çekirdek — motorun çekirdeği#^mot-cek-18|18 Çözüm: Tam takım kırık: 9 test düştü (2fda5fe1)]]** · sıra 1
+- ~~[[Çekirdek — motorun çekirdeği|Çekirdek]]~~
 - ~~[[Çekirdek 2 — motorun çekirdeği|Çekirdek (2. parça)]]~~
-- ~~[[Çekirdek 3 — motorun çekirdeği|Çekirdek (3. parça)]]~~
+- -- **[[Çekirdek 3 — motorun çekirdeği|Çekirdek (3. parça)]]**
+  - ~~[[Çekirdek 3 — motorun çekirdeği#^mot-cek-16|16 Bölünme adayı puanı]]~~
+  - ▶ **[[Çekirdek 3 — motorun çekirdeği#^mot-cek-19|19 Kapanış kapısı: kanıttaki dosya: satırı oto commit'e girmiyorsa madde kapanmaz]]** · sıra 1
 
 ### ~~Eklenti~~
 

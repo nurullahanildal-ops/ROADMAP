@@ -63,5 +63,5 @@
 - [[Tekrar eden ret alıntılanan kaynak satır değişmedi (  ) ve b]] — TASLAK: 3 kez: alıntılanan kaynak satır değişmedi ( : ) ve bulgu son taramada duruyor; k
 - [[Tam takım kırığı commitsiz düzeltmeden]] — Tam takım commit kopyasında test düşürüyor, çalışma ağacında aynı testler geçiyo
 - [[Tam takım kırık test commit'li, kodu commit dışı]] — Sürücünün tam takımı bir commit'te çok test düşürür; güncel çalışma ağacında ayn
-- [[Tekrar eden sorun tam takım kırık test düştü ( )]] — TASLAK: 3 kez: tam takım kırık: test düştü ( ) (ilk 2026-12-03, son 2026-12-03). Örnek m
+- [[Tekrar eden sorun tam takım kırık test düştü ( )]] — 3 kez: tam takım kırık: test düştü ( ) (ilk 2026-12-03, son 2026-12-03). Örnek m
 - [[Git'e yazan panel komutu harita.json'u yenilemeli]] — Panelde Commit et onaylandı, commit'ler yapıldı ama Koşu sonu (13) ve açık düğme

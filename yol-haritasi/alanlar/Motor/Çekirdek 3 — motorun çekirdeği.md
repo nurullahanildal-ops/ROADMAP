@@ -21,3 +21,13 @@ kod: MOT-CEK
     - efor:: sonnet-medium
     - oncelik:: P3
     - kanit:: bolunme.oneri(): eşik üstü alt maddesiz açık madde için 'bölünmesi önerilir (puan N > eşik E): yh plan KOD'; dogrula.py uyari (hata değil, kapanışı durdurmaz), saglik.py satırı; tests/test_bolunme.py 12 test OK (3 yeni: dogrula uyarı, saglik + eşik ayarı, alt maddeli/iptal önerilmez); dogrula/saglik kullanan 568 test OK; ruff temiz; mypy 141 dosya temiz
+- [x] **19** Kapanış kapısı: kanıttaki dosya: satırı oto commit'e girmiyorsa madde kapanmaz [id:: mot-cek-19] ^mot-cek-19
+  - efor:: sonnet-medium
+  - sade:: İşin yazdığı dosyaların hepsi kayda girmezse iş kapanmasın; yoksa testler bozuk çıkar.
+  - bulundu:: mot-cek-18
+  - soru:: MOT-KOS-90 kapandı ama onemsira.py değişikliği (iç onarım P3, K-0232) commit'e girmedi; aynı kırık yeniden çıkmasın diye commit'leyeyim mi?
+  - secenek:: commit'le
+  - secenek:: bekle
+  - oneri:: commit'le
+  - karar:: K-0252
+  - kanit:: test 6/6 (test_kanit_commit_19) · tam takım Ran 2420 tests OK (skipped=12), 757 sn · ruff temiz, mypy 141 dosya temiz · dosya: motor/yolharitasi/koruma.py · dosya: motor/yolharitasi/islem.py

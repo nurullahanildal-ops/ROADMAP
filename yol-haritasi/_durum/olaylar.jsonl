@@ -1953,3 +1953,12 @@
 {"zaman": "2026-12-03T23:36:35+03:00", "olay": "git_red", "komut": "cd C:/Projeler/yol-haritasi; $env:PYTHONPATH=\"motor\"; git stash push -q -- motor/yolharitasi/onemsira.py; py -3.12 -m unittest tests.test_ic_onarim_90 tests.test_onemsira 2>&1 | Select-Object -Last 4;", "surucu": false}
 {"zaman": "2026-12-03T23:45:31+03:00", "olay": "bitti", "id": "mot-cek-18", "kanit": "Sebep: 2fda5fe1'de commitsiz kalan test güncellemeleri sonradan commit'lendi (test_kos a7c0fdac, test_sorgu_tara d97b572d, test_esdongu_71c aab81e57, test_uctan_uca_paralel_72b 950390d4, test_sinir_genislet_91 61cd3eca, test_yh_soru_uctan_uca 03fb4ab9, test_ana_oturum_120 ef1d3062). Tam takım ebd3e14f + çalışma ağacı: 2414 test OK (skipped=11), 549 sn; ruff temiz, mypy 141 dosya temiz. Kod değişikliği gerekmedi.", "tur": ["commit", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
 {"zaman": "2026-12-03T23:45:31+03:00", "olay": "sorun_kapandi", "sorun": "S-0071", "id": "mot-cek-17", "not_": "çözüm maddesi bitti: mot-cek-18", "ders": null}
+{"zaman": "2026-12-03T23:45:31+03:00", "olay": "kos_commit", "id": "mot-cek-18", "sha": "d22d6e9a", "dosya": 6, "onek": "yh elle"}
+{"zaman": "2026-12-03T23:46:05+03:00", "olay": "ders_doldu", "ders": "Tekrar eden sorun tam takım kırık test düştü ( )"}
+{"zaman": "2026-12-03T23:46:17+03:00", "olay": "ekle", "id": "mot-cek-19", "ust": null, "bulundu": "MOT-CEK-18"}
+{"zaman": "2026-12-03T23:46:36+03:00", "olay": "soru", "id": "mot-cek-19", "neden": "her_zaman_sor: commit"}
+{"zaman": "2026-12-03T23:46:46+03:00", "olay": "devir", "model": "sonnet", "sohbet": "AYNI", "siradaki": null}
+{"zaman": "2026-12-03T23:47:59+03:00", "olay": "karar", "karar": "K-0252", "id": "mot-cek-19", "kaynak": "kisi", "kapsam": "madde"}
+{"zaman": "2026-12-03T23:47:59+03:00", "olay": "cevap", "id": "mot-cek-19", "karar": "K-0252", "ayni": null}
+{"zaman": "2026-12-03T23:48:49+03:00", "olay": "basla", "id": "mot-cek-19", "zorla": null, "oturum": "ba010d75-b5d4-47aa-bedf-01eaf9eecedf", "cakisma_onayli": null}
+{"zaman": "2026-12-04T00:04:06+03:00", "olay": "bitti", "id": "mot-cek-19", "kanit": "test 6/6 (test_kanit_commit_19) · tam takım Ran 2420 tests OK (skipped=12), 757 sn · ruff temiz, mypy 141 dosya temiz · dosya: motor/yolharitasi/koruma.py · dosya: motor/yolharitasi/islem.py", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
