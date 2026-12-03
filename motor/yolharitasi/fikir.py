@@ -457,10 +457,12 @@ def yerlestir(ayar: Ayar, fid: str, alan: str = "", yapisal: bool = False) -> di
         olay.yaz(ayar.durum_dizini, "fikir_oneri", fikir=k.id, adaylar=[a[1] for a in aday])
         return {"fikir": k.id, "karar": "SOR", "adaylar": aday}
     eklenen: list[str] = []
+    ustler: list[str] = []
     numara: dict[str, str] = {}
     for t in maddeler:
         ust = ekle(ayar, secilen, t.baslik, alanlar=_yer_alanlari(k, t))
         eklenen.append(ust)
+        ustler.append(ust)
         numara[t.numara] = ust
         for a in t.alt:
             numara[a.numara] = ekle(ayar, None, a.baslik, ust=ust, alanlar=_yer_alanlari(k, a))
@@ -478,7 +480,12 @@ def yerlestir(ayar: Ayar, fid: str, alan: str = "", yapisal: bool = False) -> di
     ipuclari = {
         m.kod: ip for m in (h.madde(e) for e in eklenen) if m.yaprak and (ip := dosya_tahmin.ipucu(ayar, h, m))
     }  # MOT-KOS-68b: dosya listesi olmayan yeni madde tahminle gelir
+    from .hat import dal_genisligi
+
+    h = Harita.yukle(ayar)  # MOT-BAS-112a: yerleşen dalların ajan sayısı; eşik altında yeniden bölme önerisi
+    genislik = dal_genisligi(ayar, h, [h.madde(u) for u in ustler])
     return {
+        "genislik": genislik,
         "fikir": k.id,
         "sira": sira,
         "dosya_ipucu": ipuclari,
