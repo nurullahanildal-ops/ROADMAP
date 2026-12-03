@@ -79,6 +79,10 @@
   "motor/yolharitasi/tam_takim_agac.py",
   "tests/test_tam_takim_agac_122.py"
  ],
+ "MOT-BAS-123": [
+  "motor/yolharitasi/koruma.py",
+  "tests/test_commit_kod_eksik_123.py"
+ ],
  "MOT-BAS-71A": [
   "motor/yolharitasi/arac_sinyal.py",
   "tests/test_arac_sinyal_71a.py"

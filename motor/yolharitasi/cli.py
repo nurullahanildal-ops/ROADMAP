@@ -472,6 +472,16 @@ def _ayristirici() -> argparse.ArgumentParser:
         " istemi _durum/sorgu_paket.md, bulgu _durum/sorgu_ajan.md okur, uygula anlam sorularını tek onay turuna erteler",
     )
     k.add_argument("--dugum", default="", help="--tur: onay turunun kurulum maddesi (yoksa yarım kurulum maddesi)")
+    k.add_argument(
+        "--taze",
+        default="",
+        metavar="KART",
+        help="bağlamsız gözden geçirme (MOT-SRG-10a): yalnız kart + atıf dosyaları ve rubrikler; sohbet, _durum/ girmez",
+    )
+    k = alt.add_parser("teshis", help="ters giden konuya olay günlüğünden kanıtlı ölçüm özeti, en çok 4 KB (MOT-SRG-13b)")
+    k.add_argument("konu", nargs="*", help="şikâyet sözcükleri (ör. yavaşladı, ret tekrar); ilgili ölçü önde")
+    k.add_argument("--gun", type=int, default=7, help="son kaç gün (0: tüm günlük; varsayılan 7)")
+    k.add_argument("--json", action="store_true", help="ölçüleri JSON ver")
     k = alt.add_parser("arac", help="projenin araç denetimi: kapat / koru / ekle önerisi (MOT-BAS-26e)")
     k.add_argument("eylem", choices=("denetle",), nargs="?", default="denetle")
     k.add_argument(
@@ -861,7 +871,19 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
             print(f"{'kuru: ' if a.kuru else ''}{len(kms)} kilometre, {oz['madde']} madde · {', '.join(kms)}")
     elif a.komut == "arac":
         return _arac_denetle(a, ayar)
+    elif a.komut == "teshis":
+        import json
+
+        from . import olay, teshis
+
+        olcum = teshis.olc(olay.oku(ayar.durum_dizini), a.gun or None)
+        print(json.dumps(olcum, ensure_ascii=False, indent=1) if a.json else teshis.metin(olcum, konu=" ".join(a.konu)))
     elif a.komut == "sorgula":
+        if a.taze:
+            from . import sorgu_taze
+
+            print(sorgu_taze.istem(ayar, a.taze), end="")
+            return 0
         if a.tur:
             return _sorgula_zincir(a, ayar)
         from . import sorgu
@@ -1763,6 +1785,11 @@ def _calistir(a: argparse.Namespace, ayar: Ayar) -> int:
         if a.kilometre:
             alanlar["kilometre"] = f"[[{islem.kilometre_adi(ayar, a.kilometre)}]]"
         bag = [b for b in a.bagimli.split(",") if b.strip()]
+        if a.bulundu and not a.kaynak:  # iç onarım tavanı (K-0232): dolunca yeni iş sonra kuyruğuna
+            from . import ic_onarim
+
+            if ic_onarim.dolu(Harita.yukle(ayar)):
+                alanlar["kuyruk"] = ic_onarim.KUYRUK
         kimlik = islem.ekle(ayar, None if a.alan == "-" else a.alan, a.baslik, a.ust, bag, a.bulundu, alanlar)
         h = Harita.yukle(ayar)
         m = h.madde(kimlik)

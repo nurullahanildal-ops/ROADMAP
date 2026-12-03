@@ -14,7 +14,7 @@ kod: MOT-SRG
   - bulundu:: mot-kos-92
   - oncelik:: P0
   - kanit:: test 16/16: tests.test_sorgu_uygula + test_uctan_uca + test_haritaveri_ayrinti OK (YedekAlanTesti yeni); tam takım 2197 testte yalnız test_uctan_uca (düzeltildi) ve süre sınırı oynak test_2000_madde (tek başına geçer); ruff + mypy temiz; ölçüm: gerçek kasada kanıt .yolharitasi.toml -> MOT-BAS (Motor) 1 sayı; dosya: motor/yolharitasi/sorgu_uygula.py
-- [ ] **13** Teşhis özeti komutu: olay günlüğü ve arşivden jetonsuz kanıt özeti [id:: mot-srg-13] ^mot-srg-13
+- [x] **13** Teşhis özeti komutu: olay günlüğü ve arşivden jetonsuz kanıt özeti [id:: mot-srg-13] ^mot-srg-13
   - kaynak:: [[F-0055 yh-soru ters giden konuyu soru turuyla teşhis et]]
   - efor:: sonnet-medium
   - [x] **13a** Ölçüm çekirdeği: gün başına ekleme / bitirme, iş başına süre ve jeton eğilimi, boşa deneme, dosya isabeti, durma nedenleri, alan dağılımı, tekrar eden bayraklar, test [id:: mot-srg-13a] ^mot-srg-13a
@@ -24,12 +24,13 @@ kod: MOT-SRG
     - efor:: sonnet-medium
     - oncelik:: P1
     - kanit:: test 9/9 tests/test_teshis_1a.py; ruff temiz; mypy temiz; dosya: motor/yolharitasi/teshis.py; ölçüm gerçek günlük 7 gün: eklenen 770 biten 760, boşa deneme 106/640, dosya isabeti %11
-  - [ ] **13b** Metin özeti en çok 4 KB, her ölçü satır kanıtlı, konu sözcüğüne göre ilgili ölçü önde; komut satırı girişi, test [id:: mot-srg-13b] [dependsOn:: mot-srg-13a] ^mot-srg-13b
+  - [x] **13b** Metin özeti en çok 4 KB, her ölçü satır kanıtlı, konu sözcüğüne göre ilgili ölçü önde; komut satırı girişi, test [id:: mot-srg-13b] [dependsOn:: mot-srg-13a] ^mot-srg-13b
     - kaynak:: [[F-0055 yh-soru ters giden konuyu soru turuyla teşhis et]]
     - sade:: Kanıt kısa bir özet olarak gelir, şikâyetle ilgili ölçü en üstte.
     - dosyalar:: motor/yolharitasi/teshis.py, motor/yolharitasi/cli.py, tests/test_teshis_1b.py
     - efor:: sonnet-medium
     - oncelik:: P1
+    - kanit:: test 8/8 tests/test_teshis_1b.py (+1a 9/9); paket listesi 892 test: 1 hata test_gizlilik elle_komut.py (20ff5378, önceden var, onceki-test koşuldu); ruff temiz; mypy temiz; dosya: motor/yolharitasi/teshis.py, motor/yolharitasi/cli.py; ölçüm gerçek günlük 7 gün tüm metin 2300 bayt <= 4096
 - [x] **14** Sorgula cevabından fikre [id:: mot-srg-14] ^mot-srg-14
   - kaynak:: [[F-0055 yh-soru ters giden konuyu soru turuyla teşhis et]]
   - efor:: sonnet-medium

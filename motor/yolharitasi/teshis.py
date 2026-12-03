@@ -199,6 +199,56 @@ def tekrar_bayraklar(olaylar: list[dict[str, Any]], en_az: int = 2) -> list[dict
     return sorted(sonuc, key=lambda b: -int(b["sayi"]))
 
 
+# ölçü → kanıt olay türleri ve konu sözcükleri (MOT-SRG-13b). Konu sözcüğü kökle eşlenir: "yavaşladı" ⊃ "yavaş".
+OLCULER: dict[str, tuple[tuple[str, ...], tuple[str, ...]]] = {
+    "toplam": (("ekle", *BITIS_OLAYLARI), ("plan", "şaş", "birik", "büyü", "ekle", "bitm", "bitir", "ilerle", "kuyruk")),
+    "is": (("kos_kaydet",), ("yavaş", "süre", "uzun", "jeton", "token", "pahal", "maliyet", "araç", "hız")),
+    "bosa": (
+        ("kos_kaydet", "kos_deneme", "bitti_reddi"),
+        ("boşa", "deneme", "ret", "red", "kapanm", "tekrar", "hata", "test", "düş", "kırık", "jeton"),
+    ),
+    "isabet": (("kos_kaydet", "kos_deneme"), ("dosya", "okuma", "oku", "isabet", "bağlam", "kapsam", "tahmin")),
+    "durma": (
+        ("kos_sur_bitti", "bitti_reddi", "kos_deneme", "kos_kaydet"),
+        ("dur", "takıl", "neden", "sürücü", "ret", "hata", "kapanm", "tekrar", "test", "kırık"),
+    ),
+    "alan": (("ekle", *BITIS_OLAYLARI, "kos_kaydet", "kos_deneme"), ("alan", "dağılım", "hangi", "nere")),
+    "bayrak": (("kos_kaydet", "kos_deneme"), ("bayrak", "bulgu", "uyum", "tekrar", "belge", "eski")),
+}
+
+
+# koşu kaydını yalnız başarılıysa (`tamam`) ya da yalnız başarısızsa (`degil`) sayan ölçüler
+_KOS_SONUC = {"is": "tamam", "bosa": "degil", "durma": "degil"}
+
+
+def kanit(olaylar: list[dict[str, Any]], turler: tuple[str, ...], sonuc: str = "", ornek: int = 2) -> dict[str, Any]:
+    """Ölçünün dayandığı olaylar: tür başına sayı, zaman aralığı, örnek madde kimlikleri.
+    `sonuc`: koşu kaydı süzgeci (`tamam` | `degil` | boş: hepsi)."""
+
+    def uyar(o: dict[str, Any]) -> bool:
+        if o.get("olay") not in turler:
+            return False
+        if sonuc and o.get("olay") in ("kos_kaydet", "kos_deneme"):
+            return (o.get("sonuc") == "tamam") == (sonuc == "tamam")
+        return True
+
+    secilen = [o for o in olaylar if uyar(o)]
+    zaman = sorted(z.isoformat(timespec="minutes") for o in secilen if (z := _zaman(o)) is not None)
+    kim: list[str] = []
+    for o in reversed(secilen):  # en yeni örnek önce
+        k = o.get("id")
+        if k and str(k) not in kim:
+            kim.append(str(k))
+        if len(kim) >= ornek:
+            break
+    return {
+        "sayi": dict(Counter(str(o.get("olay")) for o in secilen)),
+        "ilk": zaman[0] if zaman else "",
+        "son": zaman[-1] if zaman else "",
+        "ornek": kim,
+    }
+
+
 def olc(olaylar: list[dict[str, Any]], gun: int | None = None, simdi: datetime | None = None) -> dict[str, Any]:
     """Bütün ölçüler tek sözlükte."""
     s = suz(olaylar, gun, simdi)
@@ -214,32 +264,100 @@ def olc(olaylar: list[dict[str, Any]], gun: int | None = None, simdi: datetime |
         "durma": durma_nedenleri(s),
         "alan": alan_dagilimi(s),
         "bayrak": tekrar_bayraklar(s),
+        "kanit": {ad: kanit(s, turler, _KOS_SONUC.get(ad, "")) for ad, (turler, _) in OLCULER.items()},
     }
 
 
-def metin(r: dict[str, Any], en_cok: int = 5) -> str:
-    """Ölçüm özetini düz Türkçe satırlara çevirir."""
+SINIR = 4096  # metin özeti en çok bu kadar bayt (UTF-8)
+
+
+def _kanit_satiri(k: dict[str, Any] | None) -> str:
+    if not k or not k["sayi"]:
+        return "  kanıt: günlükte olay yok"
+    sayi = ", ".join(f"{t} {n}" for t, n in sorted(k["sayi"].items(), key=lambda kv: -kv[1]))
+    aralik = f" · {k['ilk']} → {k['son']}" if k["ilk"] else ""
+    ornek = f" · örnek {', '.join(k['ornek'])}" if k["ornek"] else ""
+    return f"  kanıt: olaylar.jsonl {sayi}{aralik}{ornek}"
+
+
+def _bloklar(r: dict[str, Any], en_cok: int) -> dict[str, list[str]]:
+    b: dict[str, list[str]] = {}
     t = r["toplam"]
-    satir = [f"Ölçüm ({r['gun']} gün)" if r.get("gun") else "Ölçüm (tüm günlük)"]
-    satir.append(f"- eklenen {t['ekle']}, biten {t['bitti']}, net {t['ekle'] - t['bitti']:+d}")
-    for g, d in list(r["gunluk"].items())[-en_cok:]:
-        satir.append(f"  {g}: +{d['ekle']} / -{d['bitti']}")
+    satir = [f"- eklenen {t['ekle']}, biten {t['bitti']}, net {t['ekle'] - t['bitti']:+d}"]
+    satir += [f"  {g}: +{d['ekle']} / -{d['bitti']}" for g, d in list(r["gunluk"].items())[-en_cok:]]
+    b["toplam"] = satir
     i = r["is"]
     if i["sayi"]:
+        satir = []
         for ad, birim in (("sure", "sn"), ("token", "jeton"), ("arac", "araç")):
             e = i[ad]["egilim"]
-            satir.append(f"- iş başına {birim}: ort. {i[ad]['ortalama']:g} · eğilim {e['yon']} ({e['ilk']:g} → {e['son']:g})")
-    b = r["bosa"]
-    satir.append(f"- boşa deneme {b['deneme']}/{b['toplam_kosu']} (jeton {b['token']}), ret {b['ret']}")
-    if b["tekrar_eden"]:
-        satir.append("  tekrar eden: " + ", ".join(f"{k} ×{n}" for k, n in b["tekrar_eden"][:en_cok]))
+            enb = f" · en büyük {i[ad]['en_buyuk'][0]} {i[ad]['en_buyuk'][1]}" if i[ad]["en_buyuk"] else ""
+            satir.append(
+                f"- iş başına {birim}: ort. {i[ad]['ortalama']:g} · eğilim {e['yon']} ({e['ilk']:g} → {e['son']:g}){enb}"
+            )
+        b["is"] = satir
+    d = r["bosa"]
+    satir = [f"- boşa deneme {d['deneme']}/{d['toplam_kosu']} (jeton {d['token']}, {d['sure']} sn), ret {d['ret']}"]
+    if d["tekrar_eden"]:
+        satir.append("  tekrar eden: " + ", ".join(f"{k} ×{n}" for k, n in d["tekrar_eden"][:en_cok]))
+    b["bosa"] = satir
     s = r["isabet"]
-    satir.append(f"- dosya isabeti {s['isabet']:.0%} ({s['ortak']}/{s['okunan']} okunan), kapsama {s['kapsama']:.0%}")
+    satir = [f"- dosya isabeti {s['isabet']:.0%} ({s['ortak']}/{s['okunan']} okunan), kapsama {s['kapsama']:.0%}"]
+    if s["sik_eksik"]:
+        satir.append("  sık eksik: " + ", ".join(f"{y} ×{n}" for y, n in s["sik_eksik"][:en_cok]))
+    b["isabet"] = satir
     if r["durma"]:
-        satir.append("- durma nedenleri:")
-        satir += [f"  {n} × {k}" for k, n in r["durma"][:en_cok]]
+        b["durma"] = ["- durma nedenleri:"] + [f"  {n} × {k}" for k, n in r["durma"][:en_cok]]
     if r["alan"]:
-        satir.append("- alan: " + ", ".join(f"{a} +{d['ekle']}/-{d['bitti']}" for a, d in list(r["alan"].items())[:en_cok]))
-    for f in r["bayrak"][:en_cok]:
-        satir.append(f"- tekrar eden bayrak ×{f['sayi']}: {f['kalip']}")
-    return "\n".join(satir)
+        a = list(r["alan"].items())[:en_cok]
+        b["alan"] = ["- alan: " + ", ".join(f"{ad} +{v['ekle']}/-{v['bitti']} boşa {v['bosa']}" for ad, v in a)]
+    if r["bayrak"]:
+        b["bayrak"] = [
+            f"- tekrar eden bayrak ×{f['sayi']}: {f['kalip']} ({', '.join(f['maddeler'][:3])})" for f in r["bayrak"][:en_cok]
+        ]
+    return b
+
+
+def _koklar(konu: str) -> list[str]:
+    return [w for w in re.findall(r"\w+", konu.lower()) if len(w) >= 3]
+
+
+def puan(ad: str, satirlar: list[str], konu: str) -> int:
+    """Ölçünün konuyla ilgisi: konu sözcüğü ölçünün anahtar köküyle (2 puan) ya da satır metniyle (1 puan) eşleşir."""
+    koklar = _koklar(konu)
+    if not koklar:
+        return 0
+    anahtar = OLCULER.get(ad, ((), ()))[1]
+    govde = " ".join(satirlar).lower()
+    p = 0
+    for w in koklar:
+        if any(w.startswith(k) or k.startswith(w) for k in anahtar):
+            p += 2
+        if w in govde:
+            p += 1
+    return p
+
+
+def metin(r: dict[str, Any], en_cok: int = 5, konu: str = "", sinir: int = SINIR) -> str:
+    """Ölçüm özetini düz Türkçe satırlara çevirir: her ölçünün altında kanıt satırı, konuyla ilgili ölçü önde,
+    toplam en çok `sinir` bayt (sığmayan ölçü sondan atılır, atıldığı yazılır)."""
+    bas = f"Ölçüm ({r['gun']} gün, {r['olay']} olay)" if r.get("gun") else f"Ölçüm (tüm günlük, {r['olay']} olay)"
+    if konu.strip():
+        bas += f" · konu: {konu.strip()[:80]}"
+    bloklar = _bloklar(r, en_cok)
+    sira = list(bloklar)
+    sira.sort(key=lambda ad: -puan(ad, bloklar[ad], konu))  # kararlı: eşit puanda özgün sıra
+    parca = [bloklar[ad] + [_kanit_satiri(r.get("kanit", {}).get(ad))] for ad in sira]
+    satir = [bas]
+    for n, blok in enumerate(parca):
+        kalan = len(parca) - n - 1
+        aday = "\n".join(satir + blok)
+        not_ = f"… {kalan} ölçü 4 KB sınırına sığmadı" if kalan else ""
+        if len((aday + ("\n" + not_ if not_ else "")).encode("utf-8")) > sinir:
+            satir.append(f"… {len(parca) - n} ölçü 4 KB sınırına sığmadı")
+            break
+        satir += blok
+    sonuc = "\n".join(satir)
+    while len(sonuc.encode("utf-8")) > sinir:  # tek blok bile sığmazsa satır satır kırp
+        sonuc = sonuc.rsplit("\n", 1)[0] if "\n" in sonuc else sonuc.encode("utf-8")[:sinir].decode("utf-8", "ignore")
+    return sonuc

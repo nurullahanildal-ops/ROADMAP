@@ -9,7 +9,7 @@ merdiven: 1
 oncelik: hemen
 dogrulandi: evet
 maddeler: mot-srg-13, mot-srg-13a, mot-srg-13b, mot-srg-14, mot-srg-14a, mot-srg-15, mot-srg-15a, mot-srg-15b, mot-srg-16, mot-srg-16a
-ilerleme: 6/10
+ilerleme: 8/10
 ---
 # F-0055 yh-soru: ters giden konuyu soru turuyla teşhis et, çözümü yh-fikir'e devret
 
