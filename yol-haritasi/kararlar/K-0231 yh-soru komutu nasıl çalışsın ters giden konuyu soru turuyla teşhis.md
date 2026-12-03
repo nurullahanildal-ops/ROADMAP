@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: kisi
 tarih: 2026-12-03
 dugum: mot-srg-10a
+uygulandi: 2026-12-03
 ---
 # K-0231 yh-soru komutu nasıl çalışsın: ters giden konuyu soru turuyla teşhis edip çözümü yh-fikir'e plan olarak mı aktarsın?
 

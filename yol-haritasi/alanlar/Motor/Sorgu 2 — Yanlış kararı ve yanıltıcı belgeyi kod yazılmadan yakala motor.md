@@ -46,7 +46,7 @@ kod: MOT-SRG
 - [ ] **10** Bağlamsız gözden geçirme ve belge kod kayma raporu [id:: mot-srg-10] ^mot-srg-10
   - kaynak:: [[F-0038 Bağlamsız gözden geçirme ve belge kod kayma raporu]]
   - efor:: sonnet-medium
-  - [ ] **10a** `yh sorgula --taze`: yalnız kart + atıf dosyaları içeren istem paketi ve rubrik dosyaları, test [id:: mot-srg-10a] ^mot-srg-10a
+  - [x] **10a** `yh sorgula --taze`: yalnız kart + atıf dosyaları içeren istem paketi ve rubrik dosyaları, test [id:: mot-srg-10a] ^mot-srg-10a
     - kaynak:: [[F-0038 Bağlamsız gözden geçirme ve belge kod kayma raporu]]
     - efor:: sonnet-medium
     - oncelik:: P3
@@ -55,6 +55,7 @@ kod: MOT-SRG
     - secenek:: yh-soru yalnız teşhis raporu yazar, kişi yh-fikir'i elle çağırır
     - oneri:: yh-soru teşhis eder, sonunda yh fikir kartını kendisi açıp yh-fikir akışına devreder
     - karar:: K-0231
+    - kanit:: test 8/8 OK (tests/test_sorgu_taze.py); tam koşu 2196 testte 2195 geçti, tek hata test_harita_ekran metro taşması canlı harita.json verisinden (HEAD'de atlanıyor, HEAD ayrıca test_uctan_uca_paralel_72b ile kırık: yh kos onceki-test); ruff temiz; mypy (uvx --python 3.12) temiz; dosya: motor/yolharitasi/sorgu_taze.py; dosya: skills/yh/reference/rubrik/anlasilirlik.md
   - [ ] **10b** Alt ajan sonucu dosyaya, sohbete özet + yol; bulgu tekilleştirme ve sorgula biçimine birleştirme, test [id:: mot-srg-10b] ^mot-srg-10b
     - kaynak:: [[F-0038 Bağlamsız gözden geçirme ve belge kod kayma raporu]]
     - efor:: sonnet-medium

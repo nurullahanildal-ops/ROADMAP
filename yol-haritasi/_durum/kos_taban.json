@@ -705,5 +705,19 @@
 "yol-haritasi/alanlar/Motor/Plan yürütücü 15 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma.md": "d1ae8f6bcbce4864a8dc6cc779f730f5271d635d",
 "tests/test_hat_amac_tur_sonu_75b.py": "?ded792cba647b199a0e5242f90b8d700bb0da514",
 "tests/test_oto_yuva_75a.py": "?136c5078e638bd8762401e48d8031f51ea86a8f4"
+},
+"mot-kos-84": {
+"yol-haritasi/Bitiş.md": "11d6a0d0da015122b1d0cbc9fe2a60f148bed849",
+"yol-haritasi/Roadmap.md": "e623bf63b9599a27b88b6dbc2bec12fd16c169d7",
+"yol-haritasi/SIMDI.md": "719f2aa253b6364448ddc81252b33da3b5bf9f94",
+"yol-haritasi/_durum/Harita.html": "10822063e1706fe4770387d3bc6be14fa346fa16",
+"yol-haritasi/_durum/olaylar.jsonl": "1fb03bb753d8c5a69d0b33ac80ac6da326a43d70",
+"yol-haritasi/alanlar/Motor/Başlangıç hattı 15 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak.md": "43e3bc655b310c0319e7b008781ee3e04d1324f8",
+"yol-haritasi/alanlar/Motor/Harita 11 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol.md": "e8feb2707271f8d61c27d7b382b54cb725de224b",
+"yol-haritasi/alanlar/Motor/Plan yürütücü 14 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma.md": "50a20228a39c53fc8c297327400a986129286979",
+"yol-haritasi/alanlar/Motor/Plan yürütücü 15 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma.md": "b5c1d9f5984cce27826f23be8c7cfcddad54077e",
+"yol-haritasi/alanlar/Motor/Plan yürütücü — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma.md": "e44f117b5777c936ebfe01f553152e496096a176",
+"yol-haritasi/alanlar/Motor/Sorgu 3 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor.md": "9605a0b3348c884e3d7c97222f06e9d59f153a24",
+"yol-haritasi/sorunlar/S-0060 MOT-BAS-119b Hazır duran rehber taslağını geçici k.md": "?a1a8f77dded82080dd52b4b2602bb4896bb7ddc9"
 }
 }

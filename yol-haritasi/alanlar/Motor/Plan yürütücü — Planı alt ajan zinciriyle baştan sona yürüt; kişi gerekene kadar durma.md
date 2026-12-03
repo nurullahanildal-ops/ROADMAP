@@ -94,11 +94,12 @@ Amaç: Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar dur
   - sorun:: S-0038
   - kanit:: test: tam takım 1001 testte 2 hata vardı (K-0124 dosya adı); dosya yeniden adlandırıldı, test_kalip+test_bekci+test_kasa_temiz 26/26 OK; ruff temiz; mypy bu makinede çalışmadı (Uygulama Denetimi)
 - [ ] **88** Çözüm: Skill önerisi: «mot-kos» iş türü tekrarlıyor [id:: mot-kos-88] ^mot-kos-88
-  - oncelik:: P2
+  - oncelik:: P3
   - sorun:: S-0058
-  - soru:: «mot-kos» skill'i .claude/skills altına ana oturumda nasıl yazılsın?
-  - karar:: K-0230
+  - soru:: mot-kos skill'i .claude/skills altına ajan yazamıyor (auto mod 3 kez reddetti). Nasıl kurulsun?
+  - karar:: K-0241
   - sorun:: S-0059
-  - secenek:: Hazır taslağı ana oturumda .claude/skills/mot-kos/SKILL.md'ye kopyala, bağlandığını doğrula, kapat
-  - secenek:: skill-creator ile ana oturumda baştan üret
-  - oneri:: Hazır taslağı ana oturumda .claude/skills/mot-kos/SKILL.md'ye kopyala, bağlandığını doğrula, kapat
+  - secenek:: Taslağı ben elle kopyalarım (tek komut)
+  - secenek:: .claude/skills için izin kuralı eklerim, ajan kopyalar
+  - secenek:: Skill'i şimdilik bırak, maddeyi ertele
+  - oneri:: Taslağı ben elle kopyalarım (tek komut)

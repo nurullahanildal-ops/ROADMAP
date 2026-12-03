@@ -29,17 +29,43 @@ kod: MOT-KOS
   - efor:: sonnet-medium
   - bulundu:: mot-kos-81
   - alinti:: motor/yolharitasi/onemsira.py:3#e2da5ffb
-  - oncelik:: P3
+  - oncelik:: P0
 - [ ] **91** Sorgu düzeltmesi: İşçiye verilen dosya ipucu tutmuyor: 133 ölçümde önerilen dosya medyanı 0, ortak [id:: mot-kos-91] ^mot-kos-91
   - kaynak:: K-0234
   - efor:: sonnet-medium
   - alinti:: .claude/agents/yh-isci.md:16#11bcd314
-  - oncelik:: P3
+  - oncelik:: P0
 - [ ] **92** Test süresi: işçi yalnız etkilenen test modüllerini koşar; tam takım sürücüde toplu / paralel; uykulu yük testleri gece [id:: mot-kos-92] ^mot-kos-92
   - kabul:: İşçi paketinde tam takım yerine değişen dosyaya bağlı test listesi; tam takım N işte bir sürücüde; ölçüm: iş başına süre medyanı 929 sn'den belirgin düşer (kos olcum); tam takım 2188 test 853 sn ölçümü yeniden alınır
   - boyut:: M
   - efor:: opus-high
   - oncelik:: P0
-  - dosyalar:: .claude/agents/yh-isci.md, motor/yolharitasi/kos.py, motor/yolharitasi/kanit.py, skills/yh/reference/kos.md
+  - dosyalar:: motor/yolharitasi/kos.py, motor/yolharitasi/kanit.py, skills/yh/reference/kos.md, tests/
   - kaynak:: K-0236
   - sade:: Her iş 14 dakikalık tüm testi koşuyordu; artık yalnız ilgili testler, tümü arada bir.
+  - bulunan:: 0/2
+- [ ] **93** Paralel denetleyici: 2. ve 3. ajan çalışırken dosya karışmasını ve hatayı canlı izler, kendiliğinden onarır [id:: mot-kos-93] [dependsOn:: mot-kos-92, mot-kos-84, mot-kos-85, mot-kos-87, mot-kos-89] ^mot-kos-93
+  - boyut:: L
+  - efor:: opus-high
+  - oncelik:: P1
+  - sade:: Birden çok ajan aynı anda çalışırken bir bekçi işleri izler, karışırsa kendisi düzeltir.
+  - [ ] **93a** Canlı dosya çakışması: her yuva commit'inde dal farkı öteki yuvaların dosyalarıyla kıyaslanır; kesişirse sonraki iş durdurulur, madde seriye döner, test [id:: mot-kos-93a] ^mot-kos-93a
+    - efor:: opus-high
+    - dosyalar:: motor/yolharitasi/denetci.py, motor/yolharitasi/esdongu.py, tests/test_denetci_93a.py
+    - sade:: İki ajan aynı dosyaya dokunmaya başlarsa bekçi birini durdurup sıraya alır.
+    - oncelik:: P3
+  - [ ] **93b** Sağlık turu: ölü işçi, süresi aşan yuva, kilit artığı, bayat iş ağacı ve dal bulunur; temizlenir, madde yeniden kuyruğa girer, olay yazılır, test [id:: mot-kos-93b] ^mot-kos-93b
+    - efor:: sonnet-medium
+    - dosyalar:: motor/yolharitasi/denetci.py, motor/yolharitasi/yuva.py, tests/test_denetci_93b.py
+    - sade:: Takılan ya da çöken ajanın işi temizlenip kendiliğinden yeniden başlatılır.
+    - oncelik:: P3
+  - [ ] **93c** Onarım sınırı: aynı hata iki kez olursa koşu tek ajana iner, sorun açılır, kişiye tek satır uyarı; test [id:: mot-kos-93c] ^mot-kos-93c
+    - efor:: sonnet-medium
+    - dosyalar:: motor/yolharitasi/denetci.py, tests/test_denetci_93c.py
+    - sade:: Bekçi aynı hatayı iki kez çözemezse güvenli kipe geçip haber verir.
+    - oncelik:: P3
+  - [ ] **93d** Açılış kapısı ve rapor: sınama geçmeden ikinci yuva açılmaz; denetleyici ilk paralel işleri izleyip durum çıktısına satır yazar, test [id:: mot-kos-93d] ^mot-kos-93d
+    - efor:: sonnet-medium
+    - dosyalar:: motor/yolharitasi/denetci.py, motor/yolharitasi/kos.py, skills/yh/reference/kos.md, tests/test_denetci_93d.py
+    - sade:: Paralel koşu ancak deneme geçince açılır; bekçinin ne yaptığı durumda görünür.
+    - oncelik:: P3

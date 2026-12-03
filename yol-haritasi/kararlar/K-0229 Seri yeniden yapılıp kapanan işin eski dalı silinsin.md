@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: kisi
 tarih: 2026-12-03
 dugum: mot-kos-84
+uygulandi: 2026-12-03
 ---
 # K-0229 Seri yeniden yapılıp kapanan işin eski dalı silinsin mi? Düzeltme yapıldı (71c yeşil) ama test_uctan_uca_paralel_72b dalın 'kayıp olmasın diye' kalmasını bekliyor ve kırılıyor; o dosya maddenin listesinde yok; onaylıyor musun?
 

@@ -12,7 +12,7 @@ kod: MOT-SRG
   - dosyalar:: motor/yolharitasi/sorgu_uygula.py
   - sade:: Hız düzeltmesi yanlışlıkla yayın sonuna düşmüştü; bundan sonra doğru alana düşecek.
   - bulundu:: mot-kos-92
-  - oncelik:: P3
+  - oncelik:: P0
 - [ ] **13** Teşhis özeti komutu: olay günlüğü ve arşivden jetonsuz kanıt özeti [id:: mot-srg-13] ^mot-srg-13
   - kaynak:: [[F-0055 yh-soru ters giden konuyu soru turuyla teşhis et]]
   - efor:: sonnet-medium

@@ -36,4 +36,4 @@ kod: MOT-HRT
   - dosyalar:: harita/, tests/test_harita_ekran.py
   - sade:: Harita ilk açılışta yine taşıyor; ekran testi kırmızı.
   - bulundu:: mot-kos-92
-  - oncelik:: P3
+  - oncelik:: P0

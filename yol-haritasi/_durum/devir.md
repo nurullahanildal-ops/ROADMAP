@@ -2,26 +2,19 @@
 
 ```
 SONRAKİ ADIM ─────────────────────────────────────────────────
-Proje   yol-haritasi · %94 (665 / 706) · bitiş ~1 hafta (olası 1–1)
-Biten   yok (bu oturumda kapanan madde yok)
-Sırada  MOT-KOS-88 Çözüm: Skill önerisi: «mot-kos» iş türü tekrarlıyor · Motor › Plan yürütücü (1. parça) › 88
+Proje   yol-haritasi · %93 (666 / 710) · bitiş ~1 hafta (olası 1–1)
+Biten   Çakışan iş yeniden yapılıp kapanınca eski iş dalı yerinde kalıyor. (MOT-KOS-84) · kanıt commit 6d88a6bb (esdongu _eski_dal_sil); K-0229 Silinsin: te
+Sırada  MOT-SRG-10a `yh sorgula --taze`: yalnız kart + atıf dosyaları içeren istem paketi  · Motor › Sorgu (2. parça) › 10 › 10a
         neden: numara sırası
-Sohbet  YENİ · bağlam ~%93 (tahmin) dolu
-Model   Opus 5.5 · high · varsayılan; +1: önceki deneme sorunla bitti
-Senden  hiçbir şey
-Sorun   1 çözümsüz sorun: S-0056 · çözüm üret: yh iste sorun S-0056
-Limit   .claude · 5 saat %24 (sıfırlanma 15:10) · hafta %55 (sıfırlanma 07.12 03:00)
-Limit   .claude-ikinci · 5 saat %18 (sıfırlanma 15:10) · hafta %54 (sıfırlanma 07.12 03:00)
-Commit  Motorun bir iş türüne ait rehberi o türün her işine otomatik verdiğini testlerle: 1 dosya commit'lenmemiş. Bakıp commit'le ya da geri al.
-Commit  Yeni projede plan, kişi alan kodu uydurmadan tek komutla kurulur.: 1 dosya commit'lenmemiş. Bakıp commit'le ya da geri al.
-Commit  Her soru haritada seçilebilir örnek cevaplarla gelir: 1 dosya commit'lenmemiş. Bakıp commit'le ya da geri al.
-Commit  Kişi en çok kaç ajan çalışacağını tek komutla değiştirir.: 1 dosya commit'lenmemiş. Bakıp commit'le ya da geri al.
-Commit  Bir test makine yoğunken ara sıra yanlış alarm veriyor; nedeni bulunup kalıcı dü: 1 dosya commit'lenmemiş. Bakıp commit'le ya da geri al.
-Commit  Başka projeye özgü kod ana motordan çıkarılıp o projeye taşınır.: 2 dosya commit'lenmemiş. Bakıp commit'le ya da geri al.
-Commit  Hiçbir işe bağlı olmayan 1 dosya commit'lenmemiş. Hangi işe ait olduğuna bak.
-Yolda   Koşuda sorun açıldı: «mot-kos» skill'i .claude/skills altına ana oturumda nasıl yazılsın? Sorunu çöz ya da kapat.
-Yolda   Motorun bir iş türüne ait rehberi o türün her işine otomatik verdiğini testlerle: kanıt reddedildi (testler geçmemiş: 2186/2188; hata önceden varsa `yh kos once). Kanıtı düzeltip yeniden kapat.
-Eklenen F-0055 → MOT-SRG-13, MOT-SRG-13a, MOT-SRG-13b, MOT-SRG-14, MOT-SRG-14a, MOT-SRG-15, MOT-SRG-15a, MOT-SRG-15b, MOT-SRG-16, MOT-SRG-16a
-Yaz     /yh MOT-KOS-88
+Sohbet  YENİ · sıradaki başka alanda, model değişiyor
+Model   Sonnet 5.5 · medium · madde efor
+Senden  2 soru (ilk: MOT-BAS-119b MOT-BAS-119b Hazır duran rehber taslağını geçici klasörden k)
+Sorun   2 çözümsüz sorun: S-0056, S-0060 · çözüm üret: yh iste sorun S-0056
+Bayrak  MOT-KOS-84: bulgu — Tam test süitinde 1 kırmızı kaldı: harita ekran testi (metro ilk ekranda değil).
+Limit   .claude · 5 saat %35 (sıfırlanma 15:10) · hafta %57 (sıfırlanma 07.12 03:00)
+Limit   .claude-ikinci · 5 saat %33 (sıfırlanma 15:10) · hafta %56 (sıfırlanma 07.12 03:00)
+Commit  Başka projeye özgü kod ana motordan çıkarılıp o projeye taşınır.: 1 dosya commit'lenmemiş. Bakıp commit'le ya da geri al.
+Yolda   Koşuda sorun açıldı: MOT-BAS-119b Hazır duran rehber taslağını geçici klasörden kalıcı yerine, ana ot Sorunu çöz ya da kapat.
+Yaz     /yh sorular
 ──────────────────────────────────────────────────────────────
 ```

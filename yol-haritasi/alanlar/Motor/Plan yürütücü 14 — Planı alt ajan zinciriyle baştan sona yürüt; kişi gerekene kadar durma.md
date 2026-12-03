@@ -37,7 +37,7 @@ kod: MOT-KOS
   - bulundu:: mot-kos-79
   - oncelik:: P3
   - kanit:: test 20/20 (4 kopya x 5 tur, 71c+77a aynı anda, 0 kırmızı); test 2168/2168 tam; ruff+mypy temiz; neden: sürücü yarışı (kapalı ama birleşmemiş iş sahiplikte görünmüyordu, esdongu._birlesmeyen_cakisma) + test zamanlaması (0.4 sn uyku yerine buluşma bariyeri); yeni test ayrı sınıfta (77a miras alıp gorulen'siz koşuyordu); dosya: motor/yolharitasi/esdongu.py; dosya: tests/test_esdongu_71c.py; kalan risk: harita kilidi Windows WinError 32 (MOT-KOS-83, önceki 2 koşuda 20'de 1); 72b aynı zamanlama sorunu MOT-KOS-85
-  - bulunan:: 1/3
+  - bulunan:: 2/3
 - [x] **81** Paralel koşuda iş kapanışı arada kayboluyor (sahte işçiyle 5-6 iş, 2-3 yuva) [id:: mot-kos-81] ^mot-kos-81
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/esdongu.py,motor/yolharitasi/islem.py
@@ -61,7 +61,7 @@ kod: MOT-KOS
   - sade:: Kilit dosyası okunurken silinemiyor, kilit kalıyor; sonra her yazma reddediliyor.
   - bulundu:: mot-kos-80
   - kanit:: test 2172/2172 OK (unittest discover); tests/test_olay.py 4/4 OK: 4 iş parçacığı x 300 al-bırak 0 hata 0 çakışma, kilit dosyası kalmıyor (5 tekrar OK; düzeltme öncesi aynı test 10 dk takıldı); ruff temiz, mypy 129 dosya temiz; dosya: motor/yolharitasi/olay.py
-- [ ] **84** Çakışmadan sonra tek başına yeniden yapılıp kapanan işin dalı (yh/is/KOD) silinmiyor [id:: mot-kos-84] ^mot-kos-84
+- [x] **84** Çakışmadan sonra tek başına yeniden yapılıp kapanan işin dalı (yh/is/KOD) silinmiyor [id:: mot-kos-84] ^mot-kos-84
   - kabul:: seri yeniden deneme kapanınca dal yh/is/KOD kalkar; test_birlesim_cakismasi dal listesini de denetler
   - efor:: sonnet-medium
   - oncelik:: P3
@@ -73,9 +73,10 @@ kod: MOT-KOS
   - secenek:: Kalsın: düzeltme geri alınır, eski deneme dalı elle temizlenir
   - oneri:: Silinsin: 72b testindeki dal beklentisi [] olarak güncellensin (dosya listeye eklenir)
   - karar:: K-0229
+  - kanit:: commit 6d88a6bb (esdongu _eski_dal_sil); K-0229 Silinsin: tests/test_uctan_uca_paralel_72b.py dal beklentisi []; test 5/5 (72b+71c) OK; tam süit 2188 testte 1 kırmızı: test_harita_ekran metroUst, HEAD'de geçiyor, kaynağı başka oturumun kaydedilmemiş Harita.html değişikliği, bu maddeyle ilgisiz; ruff+mypy temiz
 - [ ] **85** Uçtan uca paralel testi yükte kararsız: üç iş aynı anda yürümüyor (en_cok 2 != 3); 0.4 sn uyku yerine buluşma bariyeri [id:: mot-kos-85] ^mot-kos-85
   - efor:: sonnet-medium
   - dosyalar:: tests/test_uctan_uca_paralel_72b.py
   - sade:: Test işlerin aynı anda yürüdüğünü kısa uykuyla varsayıyor; yükte geç kalınca kırmızı.
   - bulundu:: mot-kos-80
-  - oncelik:: P3
+  - oncelik:: P0

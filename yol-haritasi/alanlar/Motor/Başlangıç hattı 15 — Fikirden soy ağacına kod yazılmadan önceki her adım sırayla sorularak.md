@@ -59,6 +59,14 @@ efor: opus-high
   - dosyalar:: .claude/skills/mot-bas/SKILL.md
   - sade:: Hazır duran rehber taslağını geçici klasörden kalıcı yerine, ana oturumda taşı.
   - oncelik:: P3
+  - soru:: MOT-BAS-119b Hazır duran rehber taslağını geçici klasörden kalıcı yerine, ana oturumda taşı: bu iş korunan dosyaya dokunuyor (.claude/skills/mot-bas/SKILL.md). Koşu bu işi şimdi yapsın mı; onaylıyor musun? (verilirse maddeye `onay:: kisi` yazılır); onaylıyor musun?
+  - sorun:: S-0060
+  - secenek:: Evet, yap: dosya var, LF, frontmatter name: mot-bas
+  - secenek:: Bekle: .claude/skills/mot-bas/SKILL.md için önce planı göster
+  - secenek:: Hayır: Hazır duran rehber taslağını geçici klasörden kal… yapılmasın
+  - oneri:: Evet, yap: dosya var, LF, frontmatter name: mot-bas
+  - karar:: K-0240
+  - onay:: kişi 2026-12-03: Evet, yap: dosya var, LF, frontmatter name: mot-bas (panelden, 2026-12-03) (K-0240)
 - [ ] **119c** mot-bas skill'inin pakete bağlandığını uçtan uca kanıtla, S-0055'i kapat [id:: mot-bas-119c] [dependsOn:: mot-bas-119b] ^mot-bas-119c
   - ust:: mot-bas-119
   - kabul:: açık bir MOT-BAS maddesinin paketi 'skill: mot-bas · önce oku: .claude/skills/mot-bas/SKILL.md' taşır; uretim_oner mot-bas için öneri vermez; S-0055 kapalı; commit kişiye soruldu
@@ -71,4 +79,4 @@ efor: opus-high
   - efor:: sonnet-medium
   - bulundu:: mot-bas-119
   - alinti:: yol-haritasi/_durum/olaylar.jsonl:1178#ef923939
-  - oncelik:: P3
+  - oncelik:: P0
