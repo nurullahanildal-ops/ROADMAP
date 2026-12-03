@@ -65,3 +65,7 @@ Amaç: Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala: motor ta
   - secenek:: Gerek yok, skill'siz sürsün
   - secenek:: Sonra sor
   - oneri:: Üret: skill-creator ile bu iş türü için proje skill'i kur
+- [x] **18** Çözüm: Tam takım kırık: 13 test düştü (0a61339b) [id:: mot-srg-18] ^mot-srg-18
+  - oncelik:: P0
+  - sorun:: S-0065
+  - kanit:: Kök neden: 0a61339b'de testler commit'li, onlara karşılık gelen kod (sorgu_uygula.py, onemsira.py, kos.py, cli.py, sira.py, bicim.py; MOT-KOS-95/MOT-SRG-14a işleri) commit dışı kalmış. Temiz git worktree @0a61339b: 35 testte 7 fail + 3 error (aynı liste). Güncel ağaçta: test 241/241 OK (test_uctan_uca_paralel_72b, test_ic_onarim_90, test_sorgu_fikir_f55, test_sorgu_uygula, test_kur, test_sorgu_taze, test_kos, test_ana_oturum_120, test_sinir_genislet_91); ruff temiz; mypy temiz (133 dosya). Kod değişikliği gerekmedi; commit'siz dosyalar sürücünün sıradaki commit'ine girmeli.

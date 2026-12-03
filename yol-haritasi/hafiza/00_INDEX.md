@@ -62,3 +62,4 @@
 - [[Tam takım parçası sonuç satırı vermeden ölürse geçti sayılma]] — Arka plan test koşusunda bir parça çöktü (UTF-8 olmayan test dosyası), özet yaln
 - [[Tekrar eden ret alıntılanan kaynak satır değişmedi (  ) ve b]] — TASLAK: 3 kez: alıntılanan kaynak satır değişmedi ( : ) ve bulgu son taramada duruyor; k
 - [[Tam takım kırığı commitsiz düzeltmeden]] — Tam takım commit kopyasında test düşürüyor, çalışma ağacında aynı testler geçiyo
+- [[Tam takım kırık test commit'li, kodu commit dışı]] — Sürücünün tam takımı bir commit'te çok test düşürür; güncel çalışma ağacında ayn

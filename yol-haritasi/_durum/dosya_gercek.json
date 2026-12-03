@@ -356,5 +356,10 @@
   "commands/yh-soru.md",
   "motor/yolharitasi/komutlar.py",
   "tests/test_yh_soru_komut.py"
+ ],
+ "MOT-SRG-15B": [
+  "README.en.md",
+  "docs/TASARIM.md",
+  "skills/yh/SKILL.md"
  ]
 }

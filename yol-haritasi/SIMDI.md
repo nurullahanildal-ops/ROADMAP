@@ -1,7 +1,7 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %94 (679 / 717 yaprak) · güncellendi 2026-12-03T18:55:58+03:00
+yol-haritasi · %94 (680 / 718 yaprak) · güncellendi 2026-12-03T18:59:20+03:00
 
 ▶ **[[Sorgu 3 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-13b|MOT-SRG-13b]]** Metin özeti en çok 4 KB, her ölçü satır kanıtlı, konu sözcüğüne göre ilgili ölçü önde; komut satırı girişi, test · sırada
   Motor › Sorgu (3. parça) › 13 › 13b
@@ -35,4 +35,4 @@ yol-haritasi · %94 (679 / 717 yaprak) · güncellendi 2026-12-03T18:55:58+03:00
 - [[S-0056 yh kos yazma sınırı aşıldı (motoryolharitasiesdong]] (engel)
 - [[S-0064 Skill önerisi «mot-srg» iş türü tekrarlıyor]] (skill)
 
-Biten / iptal yaprak: 687
+Biten / iptal yaprak: 688
