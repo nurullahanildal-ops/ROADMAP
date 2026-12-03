@@ -89,3 +89,46 @@ class SikistirmaKancasiTesti(KasaTesti):
         )
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertEqual(self._olaylar()[-1]["tetik"], "manual")
+
+
+class KurtarmaOlayiTesti(SikistirmaKancasiTesti):
+    """MOT-BEY-9a (F-0049): sıkıştırmadan sonraki ilk açılış günlüğe `kurtarma` yazar; imleç ve sıra değişmez."""
+
+    def _kurtarmalar(self) -> list[dict[str, object]]:
+        return [k for k in olay.oku(self.ayar.durum_dizini) if k.get("olay") == "kurtarma"]
+
+    def _ac(self, source: str, sid: str = "s1") -> None:
+        with mock.patch.object(kanca, "_limit_tazele_baslat"), mock.patch.dict(os.environ, {"YH_KOS_SURUCU": ""}):
+            kanca.baslangic({"cwd": str(self.kok), "session_id": sid, "source": source})
+
+    def test_compact_acilisi_madde_ve_ara_yolunu_yazar_imlec_degismez(self) -> None:
+        with mock.patch.dict(os.environ, {"CLAUDE_CODE_SESSION_ID": "s1"}):
+            islem.basla(self.ayar, self.m)
+        ara.ekle(self.ayar, self.m, self.kod, "yarım iş", "sıradaki")
+        once = [(m.id, m.kutu) for m in self.harita().maddeler.values()]
+        self._ac("compact")
+        k = self._kurtarmalar()
+        self.assertEqual(len(k), 1, k)
+        self.assertEqual(k[0]["id"], self.m)
+        self.assertEqual(k[0]["kod"], self.kod)
+        self.assertEqual(k[0]["oturum"], "s1")
+        self.assertTrue(str(k[0]["ara"]).endswith(ara.ara_yolu(self.ayar, self.m).name), k)
+        self.assertEqual([(m.id, m.kutu) for m in self.harita().maddeler.values()], once)
+
+    def test_startup_ve_resume_kurtarma_yazmaz(self) -> None:
+        self._ac("startup")
+        self._ac("resume")
+        self.assertEqual(self._kurtarmalar(), [])
+
+    def test_is_yoksa_olay_bos_madde_ile_dusur_imlec_almaz(self) -> None:
+        self._ac("compact", "s9")
+        k = self._kurtarmalar()
+        self.assertEqual(len(k), 1)
+        self.assertIsNone(k[0].get("id"))
+        self.assertIsNone(k[0].get("ara"))
+        self.assertEqual(self.harita().madde(self.m).kutu, " ")
+
+    def test_kos_surucusunde_calismaz(self) -> None:
+        with mock.patch.object(kanca, "_limit_tazele_baslat"), mock.patch.dict(os.environ, {"YH_KOS_SURUCU": "1"}):
+            kanca.baslangic({"cwd": str(self.kok), "session_id": "s1", "source": "compact"})
+        self.assertEqual(self._kurtarmalar(), [])
