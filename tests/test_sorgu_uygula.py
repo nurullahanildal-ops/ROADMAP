@@ -112,3 +112,21 @@ if __name__ == "__main__":
     import unittest
 
     unittest.main()
+
+
+class YedekAlanTesti(KasaTesti):
+    """Düzeltme alanı: kanıt dosyasını anan bitmiş ya da son evre maddesi değil, açık madde seçilir (MOT-SRG-12)."""
+
+    def dosya_ekle(self, goreli: str, eski: str, yeni: str) -> None:
+        self.not_yaz(goreli, self.not_metni(goreli).replace(eski, yeni))
+
+    def test_bitmis_ve_son_evre_atlanir(self) -> None:
+        ses = "alanlar/Backend-Çekirdek/Ses yolu.md"
+        self.dosya_ekle(ses, "  - kanit:: test 12/12\n", "  - kanit:: test 12/12\n  - dosyalar:: .yolharitasi.toml\n")
+        onay = "alanlar/Güvenlik ve onay/Onay akışı.md"
+        self.dosya_ekle(onay, "^guv-ony-1\n", "^guv-ony-1\n  - evre:: son\n  - dosyalar:: .yolharitasi.toml\n")
+        b = {"gecis": "D", "onem": "ORTA", "ozet": "yanıltıcı ayar", "kanit": ".yolharitasi.toml:3", "mercek": "motor"}
+        # yalnız bitmiş + son evre madde anıyor: ilk kategorinin açık alanı (gerçek kasada Motor)
+        self.assertEqual(sorgu_uygula.yedek_alan(self.ayar, self.harita(), b), "UI-AJN")
+        self.dosya_ekle(ses, "^be-ses-2\n", "^be-ses-2\n  - dosyalar:: .yolharitasi.toml\n")
+        self.assertEqual(sorgu_uygula.yedek_alan(self.ayar, self.harita(), b), "BE-SES")

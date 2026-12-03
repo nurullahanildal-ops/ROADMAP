@@ -96,10 +96,10 @@ Amaç: Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar dur
 - [ ] **88** Çözüm: Skill önerisi: «mot-kos» iş türü tekrarlıyor [id:: mot-kos-88] ^mot-kos-88
   - oncelik:: P3
   - sorun:: S-0058
-  - soru:: mot-kos skill'i .claude/skills altına ajan yazamıyor (auto mod 3 kez reddetti). Nasıl kurulsun?
-  - karar:: K-0241
+  - soru:: mot-kos taslağını şu komutla kopyalar mısın: `mkdir -p .claude/skills/mot-kos && cp "C:/Users/USER/AppData/Local/Temp/claude/6d682fdf6c42ab59/a87a6785-49f2-41c2-bcf1-3dae9b40aeb8/scratchpad/skills/mot-kos/SKILL.md" .claude/skills/mot-kos/SKILL.md; onaylıyor musun?
+  - karar:: K-0243
   - sorun:: S-0059
-  - secenek:: Taslağı ben elle kopyalarım (tek komut)
-  - secenek:: .claude/skills için izin kuralı eklerim, ajan kopyalar
-  - secenek:: Skill'i şimdilik bırak, maddeyi ertele
-  - oneri:: Taslağı ben elle kopyalarım (tek komut)
+  - sorun:: S-0061
+  - secenek:: Kopyaladım, ajan doğrulayıp kapatsın
+  - secenek:: .claude/skills için izin kuralı eklerim, ajan kopyalasın
+  - oneri:: Kopyaladım, ajan doğrulayıp kapatsın

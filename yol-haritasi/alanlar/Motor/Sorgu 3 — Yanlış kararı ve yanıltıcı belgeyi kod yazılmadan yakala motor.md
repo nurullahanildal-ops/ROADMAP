@@ -5,7 +5,7 @@ kod: MOT-SRG
 ---
 # Sorgu (3. parça)
 
-- [ ] **12** Sorgu düzeltme maddesinin alanı: kanıt dosyasını anan ilk madde (bitmiş / son evre olsa da) seçiliyor; açık ve son evre dışı alan seçilsin, test [id:: mot-srg-12] ^mot-srg-12
+- [x] **12** Sorgu düzeltme maddesinin alanı: kanıt dosyasını anan ilk madde (bitmiş / son evre olsa da) seçiliyor; açık ve son evre dışı alan seçilsin, test [id:: mot-srg-12] ^mot-srg-12
   - kabul:: yedek_alan bitmiş ya da son evre maddesinin alanını seçmez; test: kanıt .yolharitasi.toml iken Motor seçilir
   - boyut:: S
   - efor:: sonnet-medium
@@ -13,6 +13,7 @@ kod: MOT-SRG
   - sade:: Hız düzeltmesi yanlışlıkla yayın sonuna düşmüştü; bundan sonra doğru alana düşecek.
   - bulundu:: mot-kos-92
   - oncelik:: P0
+  - kanit:: test 16/16: tests.test_sorgu_uygula + test_uctan_uca + test_haritaveri_ayrinti OK (YedekAlanTesti yeni); tam takım 2197 testte yalnız test_uctan_uca (düzeltildi) ve süre sınırı oynak test_2000_madde (tek başına geçer); ruff + mypy temiz; ölçüm: gerçek kasada kanıt .yolharitasi.toml -> MOT-BAS (Motor) 1 sayı; dosya: motor/yolharitasi/sorgu_uygula.py
 - [ ] **13** Teşhis özeti komutu: olay günlüğü ve arşivden jetonsuz kanıt özeti [id:: mot-srg-13] ^mot-srg-13
   - kaynak:: [[F-0055 yh-soru ters giden konuyu soru turuyla teşhis et]]
   - efor:: sonnet-medium
