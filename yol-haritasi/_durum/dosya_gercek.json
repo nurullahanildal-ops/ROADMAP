@@ -382,6 +382,10 @@
   "docs/TASARIM.md",
   "skills/yh/SKILL.md"
  ],
+ "MOT-SRG-16A": [
+  "motor/yolharitasi/sorgu_uygula.py",
+  "tests/test_yh_soru_uctan_uca.py"
+ ],
  "MOT-SRG-19": [
   "motor/yolharitasi/elle_komut.py",
   "tests/test_elle_komut_121.py"

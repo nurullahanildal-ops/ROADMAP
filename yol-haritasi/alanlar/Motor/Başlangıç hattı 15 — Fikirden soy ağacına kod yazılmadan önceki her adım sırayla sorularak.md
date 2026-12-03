@@ -77,7 +77,7 @@ efor: opus-high
   - sade:: Yeni rehberin gerçekten işçilere verildiğini görüp skill önerisi sorununu kapat.
   - oncelik:: P3
   - onay:: kişi 2026-12-03 önceden: onay (panelden, 2026-12-03) (K-0242)
-- [?] **120** Sorgu düzeltmesi: Ana oturum gerektiren iş (.claude/skills yazımı) işçiye gidiyor: MOT-BAS-119 ve [id:: mot-bas-120] ^mot-bas-120
+- [ ] **120** Sorgu düzeltmesi: Ana oturum gerektiren iş (.claude/skills yazımı) işçiye gidiyor: MOT-BAS-119 ve [id:: mot-bas-120] ^mot-bas-120
   - efor:: sonnet-medium
   - bulundu:: mot-bas-119
   - alinti:: yol-haritasi/_durum/olaylar.jsonl:1178#ef923939
@@ -87,3 +87,4 @@ efor: opus-high
   - secenek:: Sorgu ajan taramasını yeniden koş, bulgu düşerse kapat
   - secenek:: Bulguyu sorgu.json'da elle çözüldü işaretle
   - oneri:: Kapıda .jsonl alıntısını muaf tut (sorgu_uygula.kapanis_engeli, testli)
+  - karar:: K-0246

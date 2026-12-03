@@ -1,14 +1,14 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %95 (686 / 721 yaprak) · güncellendi 2026-12-03T19:37:46+03:00
+yol-haritasi · %95 (687 / 721 yaprak) · güncellendi 2026-12-03T19:40:02+03:00
 
-▶ **[[Plan yürütücü 16 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-91a|MOT-KOS-91a]]** Geçmiş isabet ipucu ve bir kez sınır genişletme kodunu doğrula · sırada
-  Motor › Plan yürütücü (16. parça) › 91 › 91a
+▶ **[[Başlangıç hattı 15 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-120|MOT-BAS-120]]** Sorgu düzeltmesi: Ana oturum gerektiren iş (.claude/skills yazımı) işçiye gidiyor: MOT-BAS-119 ve · sırada
+  Motor › Başlangıç hattı (15. parça) › 120
 
 ## Sırada
 
-1. [[Plan yürütücü 16 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-91a|MOT-KOS-91a]] Geçmiş isabet ipucu ve bir kez sınır genişletme kodunu doğrula
+1. [[Başlangıç hattı 15 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-120|MOT-BAS-120]] Sorgu düzeltmesi: Ana oturum gerektiren iş (.claude/skills yazımı) işçiye gidiyor: MOT-BAS-119 ve
 2. [[Plan yürütücü 15 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-87|MOT-KOS-87]] Eşzamanlı döngü: sürücünün [ ] geri alışı kilitsiz, işçinin bitti yazımıyla yarışıp kayboluyor
 3. [[Plan yürütücü 15 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-89|MOT-KOS-89]] Hız testi yükte kararsız: ilk dolum bitmeden hız iniyor, üçüncü yuva açılmıyor
 4. [[Başlangıç hattı 15 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-119c|MOT-BAS-119c]] mot-bas skill'inin pakete bağlandığını uçtan uca kanıtla, S-0055'i kapat
@@ -21,9 +21,12 @@ yol-haritasi · %95 (686 / 721 yaprak) · güncellendi 2026-12-03T19:37:46+03:00
 
 ## Kişi kararı bekliyor
 
-- [[Başlangıç hattı 15 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-120|MOT-BAS-120]] MOT-BAS-120 kodu bitti (test 4/4) ama kapanamıyor: bulgunun alıntısı olaylar.jsonl:1178, yalnız eklenen kayıt; satır hiç değişmez, K-0202 kapısı sonsuza dek kapalı kalır. Nasıl kapansın?
 - [[Harita 11 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-46|MOT-HRT-46]] Haritada yol haritası paneli ilk ekrana sığmıyor: yeni pano düzeninde Koşu sonu + İlerleme satırı (340 px) yol haritasının önünde. Ne yapalım?
 - [[Sorgu — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-17|MOT-SRG-17]] «mot-srg» iş türünde 5 iş skill'siz bitti. Bu tür için skill üretilsin mi?
+
+## Kişi onayı bekliyor (kapı)
+
+- [[Plan yürütücü 16 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-91b|MOT-KOS-91b]] İşçi belgesine 'ilk yazma sınırı ihlali bir kez otomatik genişletilir' kuralını ekle · kapı: korunan yol (.claude/agents/yh-isci.md)
 
 ## Engelli
 
@@ -35,4 +38,4 @@ yol-haritasi · %95 (686 / 721 yaprak) · güncellendi 2026-12-03T19:37:46+03:00
 - [[S-0056 yh kos yazma sınırı aşıldı (motoryolharitasiesdong]] (engel)
 - [[S-0064 Skill önerisi «mot-srg» iş türü tekrarlıyor]] (skill)
 
-Biten / iptal yaprak: 694
+Biten / iptal yaprak: 695
