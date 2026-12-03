@@ -313,5 +313,12 @@
  ],
  "MOT-KOS-83": [
   "tests/test_olay.py"
+ ],
+ "MOT-SRG-10A": [
+  "motor/yolharitasi/sorgu_taze.py",
+  "skills/yh/reference/rubrik/anlasilirlik.md",
+  "skills/yh/reference/rubrik/hazirlik.md",
+  "skills/yh/reference/rubrik/varsayim.md",
+  "tests/test_sorgu_taze.py"
  ]
 }

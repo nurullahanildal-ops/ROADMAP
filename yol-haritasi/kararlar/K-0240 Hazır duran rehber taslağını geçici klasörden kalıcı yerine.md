@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: kisi
 tarih: 2026-12-03
 dugum: mot-bas-119b
+uygulandi: 2026-12-03
 ---
 # K-0240 MOT-BAS-119b Hazır duran rehber taslağını geçici klasörden kalıcı yerine, ana oturumda taşı: bu iş korunan dosyaya dokunuyor (.claude/skills/mot-bas/SKILL.md). Koşu bu işi şimdi yapsın mı; onaylıyor musun? (verilirse maddeye `onay:: kisi` yazılır); onaylıyor musun?
 

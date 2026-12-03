@@ -51,7 +51,7 @@ efor: opus-high
   - sade:: Motorun bir iş türüne ait rehberi o türün her işine otomatik verdiğini testlerle kanıtla.
   - oncelik:: P2
   - kanit:: test 10/10 (test_skill_tur_bag_119 + test_paket_skill_64c) · ruff temiz · mypy 129 dosya temiz · dosya: motor/yolharitasi/hat.py · tam takım dışı 2 kırık başka işe ait: test_uctan_uca_paralel_72b (esdongu MOT-KOS-84 seri dalı siliyor), test_harita_ekran (ekran düzeni)
-- [ ] **119b** Ana oturumda taslağı .claude/skills/mot-bas/SKILL.md'ye kopyala (K-0227; işçiye korunan yol) [id:: mot-bas-119b] [dependsOn:: mot-bas-119a] ^mot-bas-119b
+- [x] **119b** Ana oturumda taslağı .claude/skills/mot-bas/SKILL.md'ye kopyala (K-0227; işçiye korunan yol) [id:: mot-bas-119b] [dependsOn:: mot-bas-119a] ^mot-bas-119b
   - ust:: mot-bas-119
   - kabul:: dosya var, LF, frontmatter name: mot-bas; taslakta adı geçen her depo yolu ve yh komutu gerçekte var; kaynak taslak eski oturum scratchpad'i 8ecae008…/skills/mot-bas/SKILL.md
   - boyut:: S
@@ -67,6 +67,7 @@ efor: opus-high
   - oneri:: Evet, yap: dosya var, LF, frontmatter name: mot-bas
   - karar:: K-0240
   - onay:: kişi 2026-12-03: Evet, yap: dosya var, LF, frontmatter name: mot-bas (panelden, 2026-12-03) (K-0240)
+  - kanit:: dosya: .claude/skills/mot-bas/SKILL.md · ölçüm CR sayısı 0 (LF) · frontmatter name: mot-bas · taslaktaki 27 yol ve 8 yh komutu denetlendi, eksik 0 · kaynak eski oturum scratchpad taslağı; tek düzeltme sablon_oku yeri ayar.py
 - [ ] **119c** mot-bas skill'inin pakete bağlandığını uçtan uca kanıtla, S-0055'i kapat [id:: mot-bas-119c] [dependsOn:: mot-bas-119b] ^mot-bas-119c
   - ust:: mot-bas-119
   - kabul:: açık bir MOT-BAS maddesinin paketi 'skill: mot-bas · önce oku: .claude/skills/mot-bas/SKILL.md' taşır; uretim_oner mot-bas için öneri vermez; S-0055 kapalı; commit kişiye soruldu
@@ -75,6 +76,7 @@ efor: opus-high
   - dosyalar:: .claude/skills/mot-bas/SKILL.md,yol-haritasi/sorunlar/S-0055 Skill önerisi «mot-bas» iş türü tekrarlıyor.md
   - sade:: Yeni rehberin gerçekten işçilere verildiğini görüp skill önerisi sorununu kapat.
   - oncelik:: P3
+  - onay:: kişi 2026-12-03 önceden: onay (panelden, 2026-12-03) (K-0242)
 - [ ] **120** Sorgu düzeltmesi: Ana oturum gerektiren iş (.claude/skills yazımı) işçiye gidiyor: MOT-BAS-119 ve [id:: mot-bas-120] ^mot-bas-120
   - efor:: sonnet-medium
   - bulundu:: mot-bas-119
