@@ -1940,3 +1940,12 @@
 {"zaman": "2026-12-03T21:55:06+03:00", "olay": "ders", "ders": "Git'e yazan panel komutu harita.json'u yenilemeli"}
 {"zaman": "2026-12-03T21:55:56+03:00", "olay": "kisi_commit", "ad": "MOT-BAS-62", "sha": "35b12766", "dosya": 1}
 {"zaman": "2026-12-03T21:55:56+03:00", "olay": "kisi_commit", "ad": "MOT-KOS-92", "sha": "42ead4af", "dosya": 1}
+{"zaman": "2026-12-03T21:55:56+03:00", "olay": "kisi_commit", "ad": "harita notları", "sha": "8499df41", "dosya": 9}
+{"zaman": "2026-12-03T22:23:19+03:00", "olay": "kisi_commit", "ad": "MOT-BAS-120b", "sha": "169fa2b2", "dosya": 1}
+{"zaman": "2026-12-03T22:23:19+03:00", "olay": "kisi_commit", "ad": "MOT-HRT-15b", "sha": "44c9345d", "dosya": 1}
+{"zaman": "2026-12-03T22:23:19+03:00", "olay": "kisi_commit", "ad": "MOT-HRT-17", "sha": "4f482106", "dosya": 1}
+{"zaman": "2026-12-03T22:23:19+03:00", "olay": "kisi_commit", "ad": "MOT-HRT-43", "sha": "f41ab830", "dosya": 1}
+{"zaman": "2026-12-03T22:23:20+03:00", "olay": "kisi_commit", "ad": "MOT-HRT-5d", "sha": "7e19e2a3", "dosya": 1}
+{"zaman": "2026-12-03T22:23:20+03:00", "olay": "kisi_commit", "ad": "MOT-HRT-6", "sha": "e7142054", "dosya": 1}
+{"zaman": "2026-12-03T22:23:20+03:00", "olay": "kisi_commit", "ad": "MOT-HRT-9", "sha": "d16063e4", "dosya": 2}
+{"zaman": "2026-12-03T22:23:20+03:00", "olay": "kisi_commit", "ad": "MOT-KOS-92", "sha": "dfc75ceb", "dosya": 5}
