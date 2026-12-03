@@ -20,6 +20,8 @@ eksik başlık 4'ten çoksa sıra numarası küçük olanlar bu turda, kalanı s
 6. **Kilometre taşları + MVP:** 2–5 ara hedef; ilki MVP. Her biri:
    `yh kilometre "M1 <kısa hedef>" --hedef "<bir cümle>" --bitti "<sınanabilir ölçüt>" --sira 1 --kapi sirali`
    (`--kapi sirali`: önceki kilometre bitmeden sonrakinin maddesi başlamaz; paralel ise `serbest`).
+   Ölçüt bir komutla sınanabiliyorsa `--dogrulama "<komut>"` ekle: son madde kapanınca kilometre `yh kilometre dogrula
+   <ad>` ile geç / koşullu / kal kapısından geçer.
    Kişi `--bitti` ölçütü vermezse ölçülebilir ölçüt öner (sayı, süre ya da sınanabilir durum: "3 ekran açılıyor", "test
    10/10", "giriş 2 sn altında"); "iyi çalışsın" gibi ölçülemeyen ölçüt yazılmaz. Kişi öneriyi onaylar ya da düzeltir (MOT-BAS-75b).
 
