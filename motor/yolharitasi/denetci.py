@@ -13,7 +13,8 @@ işareti.
 from __future__ import annotations
 
 import subprocess
-from collections.abc import Iterable
+import time
+from collections.abc import Callable, Iterable
 from pathlib import Path
 
 from . import is_agaci, paralel_sinir, sahiplik
@@ -85,3 +86,168 @@ def canli_cakisma(ayar: Ayar, kod: str, digerleri: Iterable[tuple[str, Path]]) -
         if canli and (ortak := kesisim(ayar, yollar, canli)):
             sonuc[oteki] = ortak
     return sonuc
+
+
+# --- MOT-KOS-93b: sağlık turu ---------------------------------------------------------------------------------------
+
+YUVA_SURE = 3 * 3600  # sn: yuvada bu kadar süre hiç araç adımı yoksa takılmış sayılır (`[kos] yuva_sure`)
+KILIT_BAYAT = 120.0  # sn: pid'siz kilit dosyası bu yaştan eskiyse artık
+
+
+def _yuva_sure(ayar: Ayar) -> float:
+    try:
+        return float(ayar.ham.get("kos", {}).get("yuva_sure", YUVA_SURE))
+    except (AttributeError, TypeError, ValueError):
+        return float(YUVA_SURE)
+
+
+def _durdur(pid: int) -> None:
+    import contextlib
+    import os
+
+    with contextlib.suppress(OSError, subprocess.SubprocessError):
+        if os.name == "nt":
+            subprocess.run(["taskkill", "/F", "/T", "/PID", str(pid)], capture_output=True, timeout=30, check=False)
+        else:
+            os.kill(pid, 9)
+
+
+def _int(x: object) -> int:
+    try:
+        return int(str(x or 0))
+    except (TypeError, ValueError):
+        return 0
+
+
+def _kuyruga_al(ayar: Ayar, kod: str) -> bool:
+    """Kodu `kod` olan `[/]` maddeyi başlamamış (`[ ]`) yapar; madde kuyruğa döner. Kilit altında (MOT-KOS-86)."""
+    from . import islem, olay
+    from .harita import Harita
+
+    with olay.Kilit(ayar.durum_dizini):
+        h = Harita.yukle(ayar)
+        m = next((x for x in h.maddeler.values() if x.kod.upper() == kod.upper()), None)
+        if m is None or m.kutu != "/":
+            return False
+        islem._kutu(ayar, m.id, " ")
+    return True
+
+
+def _kilit_artigi(ayar: Ayar, canli: Callable[[int], bool], simdi: float) -> list[Path]:
+    from . import olay
+
+    artik = []
+    for ad in (olay.KILIT, olay.ARSIV_KILIT):
+        y = ayar.durum_dizini / ad
+        try:
+            metin = y.read_text(encoding="utf-8").strip()
+            yas = simdi - y.stat().st_mtime
+        except OSError:
+            continue
+        pid = _int(metin) if metin.isdigit() else 0
+        if (pid and not canli(pid)) or (not pid and yas > KILIT_BAYAT):
+            artik.append(y)
+    return artik
+
+
+def _bayat_dallar(kok: Path, agaclar: set[str], canli_kod: set[str]) -> list[tuple[str, int]]:
+    """İş ağacı kalmamış, canlı olmayan `yh/is/*` dalları ve HEAD'den ileri commit sayıları."""
+    rc, cikti = _g(kok, "for-each-ref", "--format=%(refname:short)", f"refs/heads/{is_agaci.DAL_ONEK}")
+    if rc != 0:
+        return []
+    sonuc = []
+    for d in cikti.split():
+        kod = d[len(is_agaci.DAL_ONEK) :].upper()
+        if kod in canli_kod or kod in agaclar:
+            continue
+        rc, n = _g(kok, "rev-list", "--count", f"HEAD..{d}")
+        if rc == 0 and n.strip().isdigit():
+            sonuc.append((kod, int(n.strip())))
+    return sonuc
+
+
+def saglik_turu(
+    ayar: Ayar,
+    canli_kod: Iterable[str] = (),
+    saat: Callable[[], float] = time.time,
+    pid_canli: Callable[[int], bool] | None = None,
+    durdur: Callable[[int], None] = _durdur,
+) -> list[dict[str, str]]:
+    """Paralel koşunun artıklarını bulur ve temizler; her biri `saglik_temizlendi` olayı olur. Döner: rapor satırları
+    ({tur, kod, neden, sonuc}).
+
+    - ölü işçi: yuvanın işçi pid'i (yoksa yuvayı açan sürücü pid'i) yaşamıyor → yuva boşalır, madde `[ ]`.
+    - süresi aşan yuva: `YUVA_SURE` boyunca adım yok → işçi durdurulur, yuva boşalır, madde `[ ]`.
+    - kilit artığı: sahibi ölü (ya da pid'siz ve eski) harita / arşiv kilidi silinir.
+    - bayat iş ağacı: canlı yuvası olmayan, işareti eskimiş ağaç kalkar (commit'siz işi olan kalır); maddesi `[ ]`.
+    - bayat dal: ağacı ve yuvası olmayan `yh/is/*` dalı ileri commit'siz ise silinir; commit'li dal korunur (seri deneme).
+
+    `canli_kod`: çağıranın (sürücü) o an gerçekten yürüttüğü işler. Bunlar ölü sayılmaz, ağaç / dalları dokunulmaz; süresi
+    aşmışsa yalnız işçisi durdurulur (yuvayı sürücünün kendi bitişi boşaltır)."""
+    from . import olay, yuva
+
+    canli = pid_canli or olay.pid_canli
+    simdi = saat()
+    korunan = {k.upper() for k in canli_kod}
+    sure = _yuva_sure(ayar)
+    rapor: list[dict[str, str]] = []
+    kuyruk: set[str] = set()
+
+    def kayit(tur: str, kod: str, neden: str, sonuc: str) -> None:
+        rapor.append({"tur": tur, "kod": kod, "neden": neden, "sonuc": sonuc})
+        olay.yaz(ayar.durum_dizini, "saglik_temizlendi", tur=tur, kod=kod, neden=neden, sonuc=sonuc)
+
+    # 1-2. yuvalar
+    yasayan_yuva: set[str] = set()
+    for yk in yuva.liste(ayar):
+        k, kod = _int(yk.get("yuva")), str(yk.get("kod") or "").upper()
+        isci, sahip = _int(yk.get("pid")), _int(yk.get("surucu_pid"))
+        son = max(float(yk.get(a) or 0) for a in ("baslangic", "arac_zaman", "arac_bitti"))
+        asim = simdi - son > sure
+        if kod in korunan:
+            if asim and isci and canli(isci):
+                durdur(isci)
+                kayit("suresi_asan", kod, f"{int(simdi - son)} sn adım yok", "işçi durduruldu")
+            yasayan_yuva.add(kod)
+            continue
+        olu = (isci and not canli(isci)) or (not isci and sahip and not canli(sahip))
+        if not olu and not asim:
+            yasayan_yuva.add(kod)
+            continue
+        if asim and isci and canli(isci):
+            durdur(isci)
+        tur = "olu_isci" if olu else "suresi_asan"
+        neden = f"pid {isci or sahip} yaşamıyor" if olu else f"{int(simdi - son)} sn adım yok"
+        yuva.kapat(ayar, k, saat)
+        kuyruk.add(kod)
+        kayit(tur, kod, neden, f"yuva {k} boşaldı")
+
+    # 3. kilit artığı
+    for y in _kilit_artigi(ayar, canli, simdi):
+        try:
+            y.unlink()
+        except OSError:
+            continue
+        kayit("kilit_artigi", "", y.name, "silindi")
+
+    # 4. bayat iş ağacı (canlı yuvası olanlar korunur)
+    for r in is_agaci.bayat_temizle(ayar.kok, simdi, canli=korunan | yasayan_yuva):
+        kod = r.get("kod", "")
+        kayit("bayat_agac", kod, r.get("neden", ""), r.get("durum", ""))
+        if r.get("durum") == "kapandi":
+            kuyruk.add(kod)
+
+    # 5. bayat dal
+    agaclar = {p.name.upper() for p in is_agaci.listele(ayar.kok)}
+    for kod, ileri in _bayat_dallar(ayar.kok, agaclar, korunan | yasayan_yuva):
+        if ileri:
+            continue  # dalda iş var: seri deneme bunu kullanır, silinmez
+        _g(ayar.kok, "branch", "-q", "-D", is_agaci.dal(kod))
+        kayit("bayat_dal", kod, "ileri commit yok", "dal silindi")
+
+    # yeniden kuyruğa
+    for kod in sorted(kuyruk - korunan - yasayan_yuva):
+        if kod and _kuyruga_al(ayar, kod):
+            olay.yaz(ayar.durum_dizini, "saglik_kuyruga", kod=kod)
+            rapor.append({"tur": "kuyruga", "kod": kod, "neden": "temizlik", "sonuc": "[ ]"})
+    return rapor

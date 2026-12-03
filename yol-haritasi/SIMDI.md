@@ -1,14 +1,14 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %95 (693 / 722 yaprak) · güncellendi 2026-12-03T19:57:04+03:00
+yol-haritasi · %95 (694 / 723 yaprak) · güncellendi 2026-12-03T20:00:50+03:00
 
-▶ **[[Plan yürütücü 15 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-93b|MOT-KOS-93b]]** Sağlık turu: ölü işçi, süresi aşan yuva, kilit artığı, bayat iş ağacı ve dal bulunur; temizlenir, madde yeniden kuyruğa girer, olay yazılır, test · sırada
-  Motor › Plan yürütücü (15. parça) › 93 › 93b
+▶ **[[Plan yürütücü 16 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-96|MOT-KOS-96]]** Sağlık turunu sürücü döngüsüne bağla: işçi pid'i yuvaya yazılır, tur her birkaç dakikada koşar · sırada
+  Motor › Plan yürütücü (16. parça) › 96
 
 ## Sırada
 
-1. [[Plan yürütücü 15 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-93b|MOT-KOS-93b]] Sağlık turu: ölü işçi, süresi aşan yuva, kilit artığı, bayat iş ağacı ve dal bulunur; temizlenir, madde yeniden kuyruğa girer, olay yazılır, test
+1. [[Plan yürütücü 16 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-96|MOT-KOS-96]] Sağlık turunu sürücü döngüsüne bağla: işçi pid'i yuvaya yazılır, tur her birkaç dakikada koşar
 2. [[Plan yürütücü 15 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-93c|MOT-KOS-93c]] Onarım sınırı: aynı hata iki kez olursa koşu tek ajana iner, sorun açılır, kişiye tek satır uyarı; test
 3. [[Plan yürütücü 15 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-93d|MOT-KOS-93d]] Açılış kapısı ve rapor: sınama geçmeden ikinci yuva açılmaz; denetleyici ilk paralel işleri izleyip durum çıktısına satır yazar, test
 4. [[Başlangıç hattı 15 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-119c|MOT-BAS-119c]] mot-bas skill'inin pakete bağlandığını uçtan uca kanıtla, S-0055'i kapat
@@ -34,4 +34,4 @@ yol-haritasi · %95 (693 / 722 yaprak) · güncellendi 2026-12-03T19:57:04+03:00
 - [[S-0064 Skill önerisi «mot-srg» iş türü tekrarlıyor]] (skill)
 - [[S-0068 MOT-SRG-17a Hazır sorgu işi rehberi taslağını geçi]] (karar)
 
-Biten / iptal yaprak: 701
+Biten / iptal yaprak: 702

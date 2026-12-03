@@ -39,3 +39,8 @@ kod: MOT-KOS
   - dosyalar:: motor/yolharitasi/dosya_ogren.py,tests/test_sinir_genislet_91.py
   - sade:: Düzeltmeden sonra işçiye verilen dosya önerilerinin tutup tutmadığını sayarak gösterir.
   - oncelik:: P3
+- [ ] **96** Sağlık turunu sürücü döngüsüne bağla: işçi pid'i yuvaya yazılır, tur her birkaç dakikada koşar [id:: mot-kos-96] ^mot-kos-96
+  - efor:: sonnet-medium
+  - dosyalar:: motor/yolharitasi/esdongu.py,tests/test_esdongu_71c.py
+  - sade:: Takılan ajan temizliği kendiliğinden, koşu sırasında düzenli çalışsın.
+  - bulundu:: mot-kos-93b

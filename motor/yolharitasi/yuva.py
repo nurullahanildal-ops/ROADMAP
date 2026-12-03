@@ -9,6 +9,7 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 import threading
 import time
@@ -182,7 +183,22 @@ def ac(ayar: Ayar, k: int, m: Madde, model: str, efor: str, yer: str, saat: Call
             "hesap": kos.hesap_etiketi(),
             "baslangic": onceki.get("baslangic", simdi) if ayni and isinstance(onceki, dict) else simdi,
             "adim": int(onceki.get("adim") or 0) if ayni and isinstance(onceki, dict) else 0,
+            "surucu_pid": os.getpid(),  # MOT-KOS-93b: yuvanın sahibi süreç; ölürse sağlık turu yuvayı boşaltır
         }
+        if ayni and isinstance(onceki, dict) and onceki.get("pid"):
+            y[str(k)]["pid"] = onceki["pid"]
+        kos._canli_kaydet(ayar, v, simdi)
+
+
+def pid_yaz(ayar: Ayar, k: int, pid: int, saat: Callable[[], float] = time.time) -> None:
+    """MOT-KOS-93b: yuvanın işçi sürecinin pid'i (sağlık turu ölü işçiyi bununla bulur)."""
+    with _KILIT:
+        v = kos.canli_oku(ayar)
+        yk = _yuvalar(v).get(str(k))
+        if not isinstance(yk, dict):
+            return
+        simdi = saat()
+        yk["pid"] = int(pid)
         kos._canli_kaydet(ayar, v, simdi)
 
 

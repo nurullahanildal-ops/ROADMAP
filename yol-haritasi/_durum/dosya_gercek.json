@@ -362,6 +362,11 @@
   "tests/test_yarim_hepsi.py",
   "tests/test_yarim_uctan_uca.py"
  ],
+ "MOT-KOS-93A": [
+  "motor/yolharitasi/denetci.py",
+  "motor/yolharitasi/esdongu.py",
+  "tests/test_denetci_93a.py"
+ ],
  "MOT-KOS-94": [
   "tests/test_belge_test_kurali_94.py"
  ],
