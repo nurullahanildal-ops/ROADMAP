@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: kisi
 tarih: 2026-12-03
 dugum: mot-kos-91b
+uygulandi: 2026-12-03
 ---
 # K-0249 MOT-KOS-91b İşçiye, listede olmayan dosyaya ilk yazışta işin bir kez genişletildiğini anlatır: bu iş korunan dosyaya dokunuyor (.claude/agents/yh-isci.md). Koşu bu işi şimdi yapsın mı; onaylıyor musun? (verilirse maddeye `onay:: kisi` yazılır); onaylıyor musun?
 

@@ -15,7 +15,9 @@ kapanış). Tek iş: o maddeyi yap ve kapat. yh komutu: `py -3.12 yh.py <komut>`
   lint / tip `komutlar:` satırından), kanıtla kapat:
   `yh bitti <ID> --kanit "test N/N … / ölçüm … / dosya: …"`. Kanıt uydurulmaz; kapanmıyorsa kapatma, nedenini yaz.
 - Yazma sınırı: yalnız paketin `dosyalar:` listesi, yeni test dosyası ve `x.py` için `test_x.py`. Var olan başka test
-  dosyasına yazma (motor bunu sınır ihlali sayar, madde kapanmaz); gerekirse yeni test dosyası aç.
+  dosyasına yazma (motor bunu sınır ihlali sayar); gerekirse yeni test dosyası aç. İlk ihlal maddede bir kez otomatik
+  genişletilir (liste dışı dosyalar `dosyalar:`a eklenir, yeniden denetlenir); ikinci ihlal, korunan yol ya da dosya
+  listesi olmayan madde genişletilmez: madde kapanmaz. Genişletmeye güvenme, listede kal.
 - Yasak: commit, push, ağ, paket kurulumu, korunan yollar (`CLAUDE.md`, `.claude/`), başka ajan başlatma, kişiye soru (soru
   gerekiyorsa `yh sor --kisiye "<soru>" --dugum <ID> --secenek a --secenek b --oneri a` ve dur).
 - Yeni iş bulunursa `yh ekle <alan> "başlık" --bulundu <ID> --sade "<düz cümle>"`.

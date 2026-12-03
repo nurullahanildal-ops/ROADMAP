@@ -204,6 +204,11 @@
   "tests/test_heredoc_ters_bolu_85.py",
   "tests/test_paralel_guvence_78.py"
  ],
+ "MOT-HRT-46": [
+  "harita/kokpit.js",
+  "tests/test_harita_metro_panel.py",
+  "tests/test_harita_yerlesim.py"
+ ],
  "MOT-KOS-63B": [
   "motor/yolharitasi/devir.py",
   "motor/yolharitasi/kos.py",

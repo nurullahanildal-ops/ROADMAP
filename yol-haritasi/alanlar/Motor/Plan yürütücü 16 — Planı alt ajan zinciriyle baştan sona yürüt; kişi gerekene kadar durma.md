@@ -14,7 +14,7 @@ kod: MOT-KOS
   - sade:: Yazılmış düzeltmenin testlerle gerçekten çalıştığını gösterir.
   - oncelik:: P2
   - kanit:: test_sinir_genislet_91 + test_kos: 202 test OK (97.9s); ruff temiz; mypy 135 dosya temiz; kos.paket satır 607 dosya_ogren.ogren çıktısını 'okunması muhtemel (geçmiş isabet)' satırına koyar, test_paket_ogrenilen_satiri_ve_isabet_sayar doğrular
-- [ ] **91b** İşçi belgesine 'ilk yazma sınırı ihlali bir kez otomatik genişletilir' kuralını ekle [id:: mot-kos-91b] [dependsOn:: mot-kos-91a] ^mot-kos-91b
+- [x] **91b** İşçi belgesine 'ilk yazma sınırı ihlali bir kez otomatik genişletilir' kuralını ekle [id:: mot-kos-91b] [dependsOn:: mot-kos-91a] ^mot-kos-91b
   - ust:: mot-kos-91
   - kabul:: yh-isci.md yazma sınırı satırında genişletme kuralı var; korunan yol olduğundan kişi/sürücü onayıyla yazıldı
   - boyut:: S
@@ -30,6 +30,7 @@ kod: MOT-KOS
   - oneri:: Evet, yap: yh-isci.md yazma sınırı satırında genişletme kuralı var
   - karar:: K-0249
   - onay:: kişi 2026-12-03: Evet, yap: yh-isci.md yazma sınırı satırında genişletme kuralı var (panelden, 2026-12-03) (K-0249)
+  - kanit:: yh-isci.md yazma sınırı satırına bir kez otomatik genişletme kuralı eklendi (kos._sinir_genislet ile uyumlu: ikinci ihlal/korunan yol/listesiz madde genişlemez); kişi onayı K-0249; test_belge_test_kurali_94 + test_kos: 198 test OK (99.7s); ruff temiz; CRLF 0
 - [ ] **91c** Dosya ipucu isabetini yeni koşularda yeniden ölç [id:: mot-kos-91c] [dependsOn:: mot-kos-91b] ^mot-kos-91c
   - ust:: mot-kos-91
   - kabul:: düzeltme sonrası en az 20 kos ölçümünde önerilen∩okunan medyanı > 0 ve ortak=0 oranı %69'un altında; sayılar kanıtta
