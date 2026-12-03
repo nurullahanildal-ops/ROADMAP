@@ -1,6 +1,7 @@
 """Varsayım kaydı (MOT-SRG-11a, F-0047): kararların dayandığı varsayımlar, en ucuz testleriyle `_durum/varsayimlar.json`
 dosyasında tutulur. Kimlik `V-NNNN`; durum açık → doğrulandı | çürüdü. Sonuç kanıtsız yazılmaz: kanıt yoksa durum
-değişmez. Ağaca yazılmaz; ayrı kilitle doğrudan yazılır. Sor niyeti 11c.
+değişmez. Ağaca yazılmaz; ayrı kilitle doğrudan yazılır. Sor niyeti `yh sor varsayimlar` (`ozet`, MOT-SRG-11c): ≤ 1 KB,
+açık en eski önce.
 
 Sorgula bağlantısı (MOT-SRG-11b): `yh sorgula bulgu` varsayım merceği bulgusunu kayda düşürür (`mercekten`; bulgu no ya da
 aynı metinle tekilleşir, yeni dayananlar birleşir); çürüyen varsayımın dayananları motor taramasında K geçişi bulgusu olur
@@ -232,3 +233,37 @@ def satir(v: Varsayim) -> str:
     ek += f" · kanıt: {v.kanit}" if v.kanit else ""
     return f"{v.id} [{AD.get(v.durum, v.durum)}] {v.metin} · test: {v.test}{ek}"
 
+
+
+def _kirp(s: str, n: int) -> str:
+    s = " ".join(s.split())
+    return s if len(s) <= n else s[: n - 1].rstrip() + "…"
+
+
+def ozet(ayar: Ayar, sinir: int = 1024) -> str:
+    """`yh sor varsayimlar` (MOT-SRG-11c): açık varsayımlar en eski önce, kısa satırla; çıktı `sinir` baytı aşmaz.
+    Sığmayan satırlar sayıyla anılır (`yh varsayim liste` tamamını verir)."""
+    try:
+        kayit = liste(ayar)
+    except VarsayimHatasi as e:
+        return f"Varsayım kaydı okunamadı: {e}"[:sinir]
+    acik = sorted((v for v in kayit if v.durum == "acik"), key=lambda v: (v.zaman or "~", v.id))
+    sayi = {d: sum(1 for v in kayit if v.durum == d) for d in SONUCLAR}
+    ek = f" · doğrulandı {sayi['dogrulandi']} · çürüdü {sayi['curudu']}" if kayit else ""
+    if not acik:
+        return f"Açık varsayım yok{ek}." if kayit else "Varsayım kaydı boş. Ekle: yh varsayim ekle \"<metin>\" --test \"…\""
+    satirlar = [f"Açık varsayım {len(acik)}{ek} (en eski önce):"]
+    kalan = len(acik)
+    for v in acik:
+        gun = f" ({v.zaman[:10]})" if v.zaman else ""
+        dayanan = f" · dayanan {', '.join(v.dayanan[:3])}" if v.dayanan else ""
+        s = f"- {v.id}{gun} {_kirp(v.metin, 90)} · test: {_kirp(v.test, 60)}{dayanan}"
+        kuyruk = f"… +{kalan - 1} daha: yh varsayim liste"
+        olcu = "\n".join([*satirlar, s] + ([kuyruk] if kalan > 1 else []))
+        if len(olcu.encode("utf-8")) > sinir:
+            break
+        satirlar.append(s)
+        kalan -= 1
+    if kalan:
+        satirlar.append(f"… +{kalan} daha: yh varsayim liste")
+    return "\n".join(satirlar)

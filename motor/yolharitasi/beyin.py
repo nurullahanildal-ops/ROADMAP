@@ -10,7 +10,7 @@ from pathlib import Path
 from typing import Any
 
 from . import fikir as fikir_mod
-from . import git, katman, kesif, olay, sorgu
+from . import git, katman, kesif, olay, sorgu, varsayim
 from .ayar import Ayar
 from .bicim import BITMIS, Madde
 from .bilgi import kararlar
@@ -38,10 +38,12 @@ NIYETLER = (
     "fikirler",
     "benzer",
     "sorgula",
+    "varsayimlar",
 )
 
 # Serbest metin → niyet (sade köklerle; sıra önemli: özel olan önce)
 ESLEME: list[tuple[str, str]] = [
+    (r"varsayim", "varsayimlar"),
     (
         r"yanlis karar|yanlis yonlendir|yaniltici (belge|not|markdown)|celisen karar|sorgula"
         r"|kod yazmadan once (denetle|incele|bak)",
@@ -574,6 +576,7 @@ ISLEYICI: dict[str, Callable[[Ayar, Harita, str], str]] = {
     "fikirler": fikirler,
     "benzer": benzer,
     "sorgula": lambda ayar, h, arg: sorgu.durum(ayar) + "\nTara: yh sorgula tara",
+    "varsayimlar": lambda ayar, h, arg: varsayim.ozet(ayar),
     "etki": lambda ayar, h, arg: kesif.etki(ayar, arg.strip()),
     "nedir": lambda ayar, h, arg: katman.nedir(ayar, arg),
     "nasil": lambda ayar, h, arg: katman.nasil(ayar, arg),

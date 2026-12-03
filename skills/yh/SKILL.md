@@ -33,7 +33,7 @@ CLAUDE.md'deki kurallar (§8 onay, push, gizli dosya, korunan yollar) geçerlidi
 
 `kaldigimiz_yer` · `siradaki` · `neden_bekliyor <ID>` · `ne_bitti <dün|bugün|hafta|N gün|tarih>` · `sorunlar` · `bekleyen_sorular` ·
 `dosya_nerede <ad>` · `ilerleme [kategori]` · `ne_karar_verildi <konu>` · `ne_degisti [anlık]` · `sahipsiz` · `fikirler` ·
-`benzer <metin>` · `sorgula` · `nedir <terim>` · `nasil <eylem>` · `etki <dosya|ID>`
+`benzer <metin>` · `sorgula` · `varsayimlar` · `nedir <terim>` · `nasil <eylem>` · `etki <dosya|ID>`
 
 ## Komutlar
 

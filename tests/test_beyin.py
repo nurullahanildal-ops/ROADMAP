@@ -31,7 +31,7 @@ class NiyetTesti(KasaTesti):
         }
         for metin, niyet in ornekler.items():
             self.assertEqual(beyin.niyet_bul(metin), niyet, metin)
-        self.assertEqual(len(beyin.NIYETLER), 17, "13 + nedir / nasil (Y3) + etki (Y4) + sorgula (SRG-1g)")
+        self.assertEqual(len(beyin.NIYETLER), 18, "13 + nedir / nasil (Y3) + etki (Y4) + sorgula (1g) + varsayimlar (11c)")
 
     def test_kaldigimiz_yer_kapanmadi_imlece_alir(self) -> None:
         islem.basla(self.ayar, "be-ses-2")

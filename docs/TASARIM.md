@@ -371,6 +371,7 @@ listeden seçer. Serbest metin Türkçe kök sözcüklerle de eşlenir.
 | `nasil <eylem>` | "Testleri nasıl çalıştırırım?", "Sunucu nasıl yeniden başlar?" | tarif (§23) |
 | `etki <dosya / ID>` | "Bu dosyayı değiştirirsem ne etkilenir?" | kod haritası + maddeler + taban (§23) |
 | `benzer <metin>` | "Bunu daha önce yaptık mı?" | maddeler, planlar, kararlar, fikirler, BEYİN (fikir hattının iç taraması bunu kullanır) |
+| `varsayimlar` | "Açık varsayımlar neler?" | `_durum/varsayimlar.json`: açık olanlar en eski önce, ≤ 1 KB (F-0047) |
 
 ### 8.2 "En son nerede kaldık?"
 
@@ -1367,6 +1368,10 @@ Kod yazılmadan önce yapılacak her şey sırayla, Claude'un sorularıyla kurul
 - **Faz = kilometre taşı** (K-0008): faz zaman ekseni, dal konu ekseni. `yh kilometre "<ad>" --hedef … --bitti … --sira N --kapi
   sirali|serbest` not açar; madde (ya da üstü) `kilometre::` taşır, yoksa alanınki geçerlidir. Sıralı kilometrenin maddesi, daha küçük
   sıralı kilometre bitmeden başlamaz (`sira.faz_kapisi`).
+- **Kilometre kapısı** (F-0043, MOT-AG-2a): `--dogrulama "<komut>"` bitti tanımını sınayan komutu nota yazar. Son madde
+  kapanınca zincir `durum: dogrulama` yazar (`bitti` değil); `yh kilometre dogrula <ad>` komut + açık sorun + cevapsız KRİTİK
+  sorgu → `gec` (bitti) / `kosullu` (yalnız kritik olmayan eksik, `kosul:` listesi) / `kal` (`bulundu::` iş açılır; bitince
+  yeniden `dogrulama`). Komutsuz kilometre eskisi gibi kapanır (`kmkapi`).
 - **Fazlı plan promptu** (MOT-BAS-3): `yh faz ayir <dosya>` kodla fazları (satır başı işaret, yoksa `>` `→` `·` zinciri) ve `{cN}`
   cümleleri çıkarır; Claude dalları yazar; `yh faz uygula <taslak> [--kuru]` kilometre + maddeleri açar. Karşılıksız cümle varsa hiçbir
   şey yazılmaz (kayıpsız kapsam).
@@ -1444,13 +1449,15 @@ aşarsa `yh kos kaydet` sonuna UYARI satırı yazar ve olaya `tavan` alanını k
 ## 27. Sorgula: yanlış kararı kod yazılmadan yakala (F-0009)
 
 - **Komut:** `yh sorgula tara|yarim|paket|bulgu|uygula|durum`; `/yh-sorgula`; ayrıntı `skills/yh/reference/sorgula.md`. Modül `motor/yolharitasi/sorgu.py`
-  (yüzey), `sorgu_paket.py` (anlam paketi, süzme), `sorgu_tara.py` (9 geçiş; her biri `{gecis, onem, ozet, kanit}`, `sorgu` olayı). Kayıt `_durum/sorgu.json`.
-- **İki katman:** motor taraması (jeton harcamaz, A–I geçişleri, en çok 50 bulgu; MOT-SRG-1b) ve anlam incelemesi (≤ 4 KB paket, üç mercek,
+  (yüzey), `sorgu_paket.py` (anlam paketi, süzme), `sorgu_tara.py` (11 geçiş; her biri `{gecis, onem, ozet, kanit}`, `sorgu` olayı). Kayıt `_durum/sorgu.json`.
+- **İki katman:** motor taraması (jeton harcamaz, A–K geçişleri, en çok 50 bulgu; MOT-SRG-1b) ve anlam incelemesi (≤ 4 KB paket, üç mercek,
   alt ajan; kanıtsız bulgu düşer, sıfır bulguda bir kez yeniden bakılır).
 - **Düzeltme (MOT-SRG-1e, `sorgu_uygula.py`):** `yh sorgula uygula`. Mekanik yama yalnız G geçişi (kendine / olmayan maddeye bağ silinir). Anlam bulguları
   Etki (KRİTİK 4 … DÜŞÜK 1) × Belirsizlik (motor 1, yarım 2, ajan 3; bulgu `belirsizlik` taşırsa o) puanıyla sıralanır, en çok 5 soru, önerili seçenekle
   (`_durum/sorgu.json` `sorular`). Bulgu no `S-<6 hane>` kararlıdır. Karar kişinindir: `--cevap` olmadan karar yazılmaz; cevap `kisi` kaynaklı karar
   olur (eski karar anılırsa `yerine K-…`), `koru` / `atla` dışında düzeltme maddesi `bulundu::` bağıyla açılır.
+- **Varsayım kaydı (F-0047, `varsayim.py`):** `_durum/varsayimlar.json`; varsayım merceği bulgusu kayda düşer (tekil), çürüyen
+  varsayımın dayananı K geçişi bulgusu olur (MOT-SRG-11b).
 - **Tetikleme / yarım proje modu:** MOT-SRG-1d (var), 1f (var: açık KRİTİK bulgu `yh kos sonraki`yi `DUR sorgu` ile tutar, `kos.py` `sorgu.kritik_metni`; kapanış engeli `yh hat kapanis`).
 
 ## 28. Toplama: dağınık projeyi kayıpsız tek ana dala toplamak (F-0027, K-0129–K-0134)

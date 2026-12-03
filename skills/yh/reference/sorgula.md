@@ -4,7 +4,7 @@ Amaç: yanlış kararı, projeyi yanlış yönlendiren markdown'ı ve eksik soru
 
 | komut | iş | durum |
 |---|---|---|
-| `yh sorgula tara` | motor taraması, 10 geçiş (A–J), jeton harcamaz; A çelişen karar · B kod↔karar · C CLAUDE.md↔harita · D amaçsız madde · E test edilemez kabul · F yinelenen madde · G bayat bağ · H ters kilometre bağı · I denemesiz riskli karar · J TASARIM §3 ağacı / Durum satırı↔gerçek dizin; en çok 50 bulgu + taşan sayısı | var |
+| `yh sorgula tara` | motor taraması, 11 geçiş (A–K), jeton harcamaz; A çelişen karar · B kod↔karar · C CLAUDE.md↔harita · D amaçsız madde · E test edilemez kabul · F yinelenen madde · G bayat bağ · H ters kilometre bağı · I denemesiz riskli karar · J TASARIM §3 ağacı / Durum satırı↔gerçek dizin · K çürüyen varsayıma dayanan karar / madde; en çok 50 bulgu + taşan sayısı | var |
 | `yh sorgula yarim` | takma ad (K-0168; ana giriş `yh yarim mimari` → `backend` → `yapi`): yarım proje modu (1d): `yh yarim agac --uygula` (2d) yapılmışsa MOT-BAS-10'un 3 sorusu: mimari (10a) · backend (10b) · dosya yapısı (10c); bulgular `mercek: yarim`, kanıtsız düşer; ağaç yoksa çalışmaz |
 | `yh sorgula paket [--ajan]` | ≤ 4 KB anlam paketi; `--ajan` ile alt ajan istemi | var |
 | `yh sorgula bulgu [--dosya f] [--ikinci f]` | ajan çıktısını süz, kaydet; sıfır bulguda bir kez `YENİDEN BAK` | var |
@@ -25,3 +25,14 @@ Amaç: yanlış kararı, projeyi yanlış yönlendiren markdown'ı ve eksik soru
 - Kapanış engeli: cevapsız KRİTİK bulgu varken `yh hat kapanis` engel verir, kod kapısı açılmaz.
 - Kanca (Stop): son taramadan beri 25 yaprak bitince ya da bir kilometre taşı tamamlanınca `yh sorgula tara` önerilir.
 - Kos: cevapsız KRİTİK bulgu varken `yh kos sonraki` `DUR sorgu: …` verir; `yh sorgula uygula` ile cevaplanınca sürer.
+
+## Varsayım kaydı (F-0047, MOT-SRG-11a)
+
+- `yh varsayim ekle "<metin>" --test "<en ucuz test>" [--dayanan K-NNNN|<ID>]`: kimlik `V-NNNN`, durum açık; kayıt
+  `_durum/varsayimlar.json`. Aynı metinli açık varsayım çoğalmaz, dayananları birleşir.
+- `yh varsayim sonuc V-NNNN dogrulandi|curudu --kanit "…"`: kanıtsız (boş, `…`, `yok`) sonuç reddedilir, durum değişmez.
+  Doğrulanan varsayım sonradan çürüyebilir; önceki sonuç geçmişte kalır. `yh varsayim liste` hepsini yazar.
+- Sorgula bağlantısı (MOT-SRG-11b): `yh sorgula bulgu` varsayım merceği bulgusunu kayda düşürür; bulgu no ya da aynı metin
+  ikinci varsayım açmaz, yeni dayananlar birleşir; test bulgunun önerisidir. Çürüyen varsayımın dayandığı karar / madde
+  `yh sorgula tara` K geçişinde YÜKSEK bulgu olur (yerine geçilmiş karar atlanır).
+- `yh sor varsayimlar`: açık varsayımlar kısa liste, en eski önce, ≤ 1 KB; sığmayan sayıyla anılır (11c).

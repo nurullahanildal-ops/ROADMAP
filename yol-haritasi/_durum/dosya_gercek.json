@@ -438,6 +438,13 @@
   "motor/yolharitasi/varsayim.py",
   "tests/test_varsayim_11a.py"
  ],
+ "MOT-SRG-11B": [
+  "motor/yolharitasi/cli.py",
+  "motor/yolharitasi/sorgu.py",
+  "motor/yolharitasi/sorgu_tara.py",
+  "motor/yolharitasi/varsayim.py",
+  "tests/test_varsayim_sorgu_11b.py"
+ ],
  "MOT-SRG-12": [
   "tests/test_sorgu_uygula.py"
  ],

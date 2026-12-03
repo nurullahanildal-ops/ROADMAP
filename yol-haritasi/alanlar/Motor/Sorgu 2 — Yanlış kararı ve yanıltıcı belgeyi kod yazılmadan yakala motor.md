@@ -71,7 +71,7 @@ kod: MOT-SRG
     - efor:: sonnet-medium
     - oncelik:: P3
     - kanit:: test 6/6 tests/test_kanit_dosya_basladi_10d.py (+islem, kanit, hat, onaytur, sorgu_zincir ve ilgili 143 test OK; sözleşme 42 OK); ruff temiz; mypy temiz; dosya: motor/yolharitasi/kanit.py · islem.py · skills/yh/reference/kos.md
-- [ ] **11** Varsayım kaydı [id:: mot-srg-11] ^mot-srg-11
+- [x] **11** Varsayım kaydı [id:: mot-srg-11] ^mot-srg-11
   - kaynak:: [[F-0047 Varsayım kaydı]]
   - sade:: Kararların dayandığı varsayımlar bir listede tutulur ve nasıl sınanacağı yazılır.
   - efor:: sonnet-medium
@@ -87,8 +87,9 @@ kod: MOT-SRG
     - sade:: Çürüyen varsayım, ona dayanan kararı kendiliğinden yeniden sorgulatır.
     - oncelik:: P3
     - kanit:: test 10/10 tests/test_varsayim_sorgu_11b.py (+sorgu/varsayim/cli ilgili 674 OK, belge ilgili 510 OK, test_sorgu_tara A–K güncellendi); ruff temiz; mypy temiz; dosya: motor/yolharitasi/varsayim.py · motor/yolharitasi/sorgu_tara.py · motor/yolharitasi/sorgu.py · motor/yolharitasi/sorgu_uygula.py · motor/yolharitasi/cli.py · skills/yh/reference/sorgula.md · docs/TASARIM.md
-  - [ ] **11c** Varsayımlar sorgu niyeti, kısa çıktı, test [id:: mot-srg-11c] ^mot-srg-11c
+  - [x] **11c** Varsayımlar sorgu niyeti, kısa çıktı, test [id:: mot-srg-11c] ^mot-srg-11c
     - kaynak:: [[F-0047 Varsayım kaydı]]
     - sade:: Açık varsayımlar kısa bir listeyle, en eskisi önce gösterilir.
     - efor:: sonnet-medium
     - oncelik:: P3
+    - kanit:: test 6/6 tests/test_varsayim_sor_11c.py (+beyin/eklenti/varsayim ilgili 179 OK) · dosya: motor/yolharitasi/varsayim.py · motor/yolharitasi/beyin.py · skills/yh/SKILL.md · skills/yh/reference/sorgula.md · docs/TASARIM.md · tests/test_beyin.py · ruff/mypy temiz

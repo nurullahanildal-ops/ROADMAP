@@ -8,7 +8,8 @@ boyut: M
 merdiven: 3
 dogrulandi: evet
 maddeler: mot-srg-11, mot-srg-11a, mot-srg-11b, mot-srg-11c
-ilerleme: 2/4
+ilerleme: 4/4
+uygulandi: 2026-12-03
 ---
 # F-0047 Varsayım kaydı
 
