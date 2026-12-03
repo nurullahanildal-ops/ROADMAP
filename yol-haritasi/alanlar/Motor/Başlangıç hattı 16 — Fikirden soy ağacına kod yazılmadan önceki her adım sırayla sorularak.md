@@ -6,12 +6,13 @@ efor: opus-high
 ---
 # Başlangıç hattı (16. parça)
 
-- [ ] **121** Önlem: Kişiye verilen kopyalama komutu PowerShell sözdiziminde olmalı [id:: mot-bas-121] ^mot-bas-121
+- [x] **121** Önlem: Kişiye verilen kopyalama komutu PowerShell sözdiziminde olmalı [id:: mot-bas-121] ^mot-bas-121
   - oncelik:: P1
   - ders:: Kişiye verilen kopyalama komutu PowerShell sözdiziminde olma
   - kaynak:: ders Kişiye verilen kopyalama komutu PowerShell sözdiziminde olma
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
+  - kanit:: test 6/6 · dosya: tests/test_elle_komut_121.py · dosya: motor/yolharitasi/elle_komut.py · ruff temiz · mypy temiz
 - [ ] **122** Önlem: Tam takım kırığı commitsiz düzeltmeden [id:: mot-bas-122] ^mot-bas-122
   - oncelik:: P1
   - ders:: Tam takım kırığı commitsiz düzeltmeden
