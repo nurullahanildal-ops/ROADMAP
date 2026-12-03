@@ -411,8 +411,22 @@ def kapsam(ayar: Ayar) -> list[Birim]:
     return [b for b in birimler(ayar) if b.anahtar not in var]
 
 
-def ice_aktar(ayar: Ayar, kuru: bool = False) -> dict[str, Any]:
-    """Eksik birimleri ekler; var olanlara dokunmaz. Alan notu yoksa açar. Toplu yazar (alan başına bir yazım)."""
+def ice_aktar(ayar: Ayar, kuru: bool = False, dosya_ajani: bool = True) -> dict[str, Any]:
+    """Eksik birimleri ekler; var olanlara dokunmaz. Alan notu yoksa açar. Toplu yazar (alan başına bir yazım).
+    Ekleme olduysa ucuz ajan turu (MOT-KOS-76b) dosyasız hazır işlere dosya tahmini yazar (notlara değil)."""
+    r = _ice_aktar(ayar, kuru)
+    if dosya_ajani and not kuru and r.get("eklenen"):
+        from . import dosya_ajan
+
+        try:
+            if n := len(dosya_ajan.tur(ayar, neden="ice")):
+                r["dosya_tahmini"] = n
+        except Exception:  # noqa: BLE001 — tahmin turu içe aktarmayı bozmaz
+            pass
+    return r
+
+
+def _ice_aktar(ayar: Ayar, kuru: bool) -> dict[str, Any]:
     with olay.Kilit(ayar.durum_dizini):
         h = Harita.yukle(ayar)
         var = _var_olanlar(h)
