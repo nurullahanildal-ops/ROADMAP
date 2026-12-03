@@ -157,13 +157,15 @@ class KosTesti(KasaTesti):
         self.assertNotIn("yazma sınırı", t)
 
     def test_yazma_siniri_asilinca_tekrar_sonra_sorun(self) -> None:
-        t = self._sinirli({"eski.py": "h2", "src/a.py": "h1", "tests/test_eski.py": "h9"})
-        self.assertTrue(t.startswith("TEKRAR") and "eski.py" in t and "yazma sınırı" in t, t)
-        self.assertIn("tests/test_eski.py", t, "izlenen (yeni olmayan) test dosyası serbest değil")
         from unittest import mock
 
-        with mock.patch.object(kos, "_anlik", return_value={"eski.py": "h2"}):
-            d = kos.kaydet(self.ayar, self.kim, "durum: yine")
+        # MOT-KOS-91: ilk ihlal bir kez genişletilir (test_sinir_genislet_91); burada genişleme hakkı yok sayılır
+        with mock.patch.object(kos, "_sinir_genislet", return_value=[]):
+            t = self._sinirli({"eski.py": "h2", "src/a.py": "h1", "tests/test_eski.py": "h9"})
+            self.assertTrue(t.startswith("TEKRAR") and "eski.py" in t and "yazma sınırı" in t, t)
+            self.assertIn("tests/test_eski.py", t, "izlenen (yeni olmayan) test dosyası serbest değil")
+            with mock.patch.object(kos, "_anlik", return_value={"eski.py": "h2"}):
+                d = kos.kaydet(self.ayar, self.kim, "durum: yine")
         self.assertTrue(d.startswith("DUR") and "yazma sınırı" in d and "sorun açıldı" in d, d)
         self.assertEqual(self.harita().madde(self.kim).kutu, "!")
 
