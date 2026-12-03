@@ -2325,6 +2325,9 @@ def claude_calistir(ayar: Ayar, istem: str, model: str, efor: str, yuva: int | N
         )
     except OSError as e:
         return 127, f"claude başlatılamadı: {e}"
+    if yuva is not None:  # MOT-KOS-96: sağlık turu ölü / takılan işçiyi bu pid'le bulur
+        with contextlib.suppress(OSError, ValueError):
+            yuva_modeli.pid_yaz(ayar, yuva, p.pid)
     asildi = threading.Event()
 
     def kes() -> None:

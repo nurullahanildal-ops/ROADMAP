@@ -3,15 +3,14 @@
 Kod üretir; asıl kaynak alan notları. Kişinin notu bloğun dışına.
 
 <!-- yh:roadmap -->
-**%96 bitti** (695 / 723) · v0.1 %82 · bitiş ~1 gün
+**%96 bitti** (696 / 723) · v0.1 %82 · bitiş ~1 gün
 
 **Kilometre taşları:** v0.1 Özel yetenek reposu %82 · v1.0 Açık sürüm %75
 
-▶ **Şimdi:** [[Plan yürütücü 15 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-93c|MOT-KOS-93c Onarım sınırı: aynı hata iki kez olursa koşu tek ajana iner, sorun açılır, kişiye tek satır uyarı; test]] · Motor › Plan yürütücü (15. parça) › 93 › 93c
-**Sıradaki:** 1. [[Başlangıç hattı 15 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-119c|MOT-BAS-119c]] · 2. [[Başlangıç hattı 16 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-120b|MOT-BAS-120b]] · 4. [[Plan yürütücü 15 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-93d|MOT-KOS-93d]]
-**Bekleyen sorular (1):** [[Sorgu 4 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-17a|MOT-SRG-17a]]
-**Açık sorunlar (4):** [[S-0055 Skill önerisi «mot-bas» iş türü tekrarlıyor|S-0055]] · [[S-0056 yh kos yazma sınırı aşıldı (motoryolharitasiesdong|S-0056]] · [[S-0064 Skill önerisi «mot-srg» iş türü tekrarlıyor|S-0064]] · [[S-0068 MOT-SRG-17a Hazır sorgu işi rehberi taslağını geçi|S-0068]]
-**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (705 bitti kaydı, 14 gün)
+▶ **Şimdi:** [[Sorgu 4 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-17a|MOT-SRG-17a Ana oturumda taslağı .claude/skills/mot-srg/SKILL.md'ye kopyala (K-0248; işçiye korunan yol; taslak: C:/Users/USER/AppData/Local/Temp/claude/6d682fdf6c42ab59/7b43b7b3-2304-4085-abf3-bd91ad5bf05e/scratchpad/skills/mot-srg/SKILL.md)]] · Motor › Sorgu (4. parça) › 17 › 17a
+**Sıradaki:** 2. [[Başlangıç hattı 15 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-119c|MOT-BAS-119c]] · 3. [[Başlangıç hattı 16 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-120b|MOT-BAS-120b]] · 4. [[Plan yürütücü 15 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-93c|MOT-KOS-93c]]
+**Açık sorunlar (3):** [[S-0055 Skill önerisi «mot-bas» iş türü tekrarlıyor|S-0055]] · [[S-0056 yh kos yazma sınırı aşıldı (motoryolharitasiesdong|S-0056]] · [[S-0064 Skill önerisi «mot-srg» iş türü tekrarlıyor|S-0064]]
+**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (706 bitti kaydı, 14 gün)
 
 ```mermaid
 flowchart TD
@@ -44,10 +43,10 @@ flowchart TD
 
 - -- **[[Başlangıç hattı — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak|Başlangıç hattı (1. parça)]]**
   - ~~[[Başlangıç hattı — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-1|1 Y8b Başlangıç hattı: fikirden soy ağacına, plan bitince kod (F-0001)]]~~
-  - -- [[Başlangıç hattı — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-119|119 Çözüm: Skill önerisi: «mot-bas» iş türü tekrarlıyor]] · sıra 1
+  - -- [[Başlangıç hattı — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-119|119 Çözüm: Skill önerisi: «mot-bas» iş türü tekrarlıyor]] · sıra 2
     - ~~[[Başlangıç hattı 15 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-119a|119a Tür skill'i bağlama kodunu doğrula (iş türü skill'i kendi paketine gider, yolu taşır)]]~~
     - ~~[[Başlangıç hattı 15 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-119b|119b Ana oturumda taslağı .claude/skills/mot-bas/SKILL.md'ye kopyala (K-0227; işçiye korunan yol)]]~~
-    - ★ [[Başlangıç hattı 15 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-119c|119c mot-bas skill'inin pakete bağlandığını uçtan uca kanıtla, S-0055'i kapat]] · sıra 1
+    - ★ [[Başlangıç hattı 15 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-119c|119c mot-bas skill'inin pakete bağlandığını uçtan uca kanıtla, S-0055'i kapat]] · sıra 2
 - ~~[[Başlangıç hattı 2 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak|Başlangıç hattı (2. parça)]]~~
 - ~~[[Başlangıç hattı 3 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak|Başlangıç hattı (3. parça)]]~~
 - ~~[[Başlangıç hattı 4 — Fikirden soy ağacına kadar planı sırayla sorarak kurmak|Başlangıç hattı (4. parça)]]~~
@@ -67,9 +66,9 @@ flowchart TD
   - ~~[[Başlangıç hattı 15 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-116|116 Önlem: Paralel iş ağacında ana kök denetimi işi görmez]]~~
   - ~~[[Başlangıç hattı 15 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-117|117 Şerit simülasyonu için yh komutu (cli bağlantısı)]]~~
   - ~~[[Başlangıç hattı 15 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-118|118 Önlem: Miras alınan test sınıfına eklenen test alt sınıfta da koşar]]~~
-  - -- [[Başlangıç hattı 15 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-120|120 Sorgu düzeltmesi: Ana oturum gerektiren iş (.claude/skills yazımı) işçiye gidiyor: MOT-BAS-119 ve]] · sıra 2
+  - -- [[Başlangıç hattı 15 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-120|120 Sorgu düzeltmesi: Ana oturum gerektiren iş (.claude/skills yazımı) işçiye gidiyor: MOT-BAS-119 ve]] · sıra 3
     - ~~[[Başlangıç hattı 16 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-120a|120a Kapanış kapısında .jsonl olay günlüğü alıntısını muaf tut (K-0246)]]~~
-    - ★ [[Başlangıç hattı 16 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-120b|120b Ana oturum yönlendirmesini doğrula ve kapat (korunan yol işi işçiye gitmez)]] · sıra 2
+    - ★ [[Başlangıç hattı 16 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-120b|120b Ana oturum yönlendirmesini doğrula ve kapat (korunan yol işi işçiye gitmez)]] · sıra 3
 - ~~[[Başlangıç hattı 16 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak|Başlangıç hattı (16. parça)]]~~
 - ~~[[Beyin ve devir — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı|Beyin ve devir]]~~
 - ~~[[Beyin ve devir 2 — Sorgulama beyni, devir kartı ve dosya yeri düzeni|Beyin ve devir (2. parça)]]~~
@@ -108,14 +107,13 @@ flowchart TD
   - ~~[[Plan yürütücü 15 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-90|90 Sorgu düzeltmesi: Plan kendini besliyor: 7 günde 793 madde eklendi, 790 kapandı; net sıfır, yüzde]]~~
   - ~~[[Plan yürütücü 15 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-91|91 Sorgu düzeltmesi: İşçiye verilen dosya ipucu tutmuyor: 133 ölçümde önerilen dosya medyanı 0, ortak]]~~
   - ~~[[Plan yürütücü 15 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-92|92 Test süresi: işçi yalnız etkilenen test modüllerini koşar; tam takım sürücüde toplu / paralel; uykulu yük testleri gece]]~~
-  - -- [[Plan yürütücü 15 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-93|93 Paralel denetleyici: 2. ve 3. ajan çalışırken dosya karışmasını ve hatayı canlı izler, kendiliğinden onarır]] · sıra 3
+  - -- [[Plan yürütücü 15 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-93|93 Paralel denetleyici: 2. ve 3. ajan çalışırken dosya karışmasını ve hatayı canlı izler, kendiliğinden onarır]] · sıra 4
     - ~~[[Plan yürütücü 15 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-93a|93a Canlı dosya çakışması: her yuva commit'inde dal farkı öteki yuvaların dosyalarıyla kıyaslanır; kesişirse sonraki iş durdurulur, madde seriye döner, test]]~~
     - ~~[[Plan yürütücü 15 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-93b|93b Sağlık turu: ölü işçi, süresi aşan yuva, kilit artığı, bayat iş ağacı ve dal bulunur; temizlenir, madde yeniden kuyruğa girer, olay yazılır, test]]~~
-    - ▶ **[[Plan yürütücü 15 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-93c|93c Onarım sınırı: aynı hata iki kez olursa koşu tek ajana iner, sorun açılır, kişiye tek satır uyarı; test]]** · sıra 3
-    - ★ [[Plan yürütücü 15 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-93d|93d Açılış kapısı ve rapor: sınama geçmeden ikinci yuva açılmaz; denetleyici ilk paralel işleri izleyip durum çıktısına satır yazar, test]] · sıra 4
+    - ★ [[Plan yürütücü 15 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-93c|93c Onarım sınırı: aynı hata iki kez olursa koşu tek ajana iner, sorun açılır, kişiye tek satır uyarı; test]] · sıra 4
+    - ★ [[Plan yürütücü 15 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-93d|93d Açılış kapısı ve rapor: sınama geçmeden ikinci yuva açılmaz; denetleyici ilk paralel işleri izleyip durum çıktısına satır yazar, test]] · sıra 5
   - ~~[[Plan yürütücü 15 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-94|94 Korunan belgelerde test kuralı: mot-kos SKILL.md 'sonra tam koşu' ve yh-isci.md 'paketteki komutlar:' yerine paketteki etkilenen test satırı]]~~
-- **[[Plan yürütücü 16 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma|Plan yürütücü (16. parça)]]**
-  - ★ [[Plan yürütücü 16 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-96|96 Sağlık turunu sürücü döngüsüne bağla: işçi pid'i yuvaya yazılır, tur her birkaç dakikada koşar]] · sıra 5
+- ~~[[Plan yürütücü 16 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma|Plan yürütücü (16. parça)]]~~
 - -- **[[Sinir ağı — Bir iş bitince bütün notlar ve durum dosyaları senkron; madde|Sinir ağı]]**
   - ~~[[Sinir ağı — Bir iş bitince bütün notlar ve durum dosyaları senkron; madde#^mot-ag-1|1 Sinir ağı: bir iş bitince bütün notlar ve durum dosyaları senkron, notlar çift yönlü bağlı (F-0010)]]~~
   - ★ [[Sinir ağı — Bir iş bitince bütün notlar ve durum dosyaları senkron; madde#^mot-ag-2|2 Kilometre kapısı: bitti tanımı sınanmadan kilometre bitmez]] · sıra 6
@@ -126,8 +124,8 @@ flowchart TD
   - ~~[[Sorgu — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-1|1 yh-sorgula: yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala; mekanik düzelt, anlamı kişiye sor (F-0009)]]~~
   - ~~[[Sorgu — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-2|2 Sorgu paketi bayat bulgu taşımasın: kanıt dosyası artık yoksa eski kayıt pakete girmez (ya da yeni yola bağlanır)]]~~
   - ~~[[Sorgu — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-3|3 Sorgu cevabından açılan karar adı bozulmasın: özetteki K-xxxx / madde kimliği silinip 'in '…' gibi kırık ad çıkmasın]]~~
-  - -- [[Sorgu — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-17|17 Çözüm: Skill önerisi: «mot-srg» iş türü tekrarlıyor]] · sıra —
-    - ❓ [[Sorgu 4 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-17a|17a Ana oturumda taslağı .claude/skills/mot-srg/SKILL.md'ye kopyala (K-0248; işçiye korunan yol; taslak: C:/Users/USER/AppData/Local/Temp/claude/6d682fdf6c42ab59/7b43b7b3-2304-4085-abf3-bd91ad5bf05e/scratchpad/skills/mot-srg/SKILL.md)]]
+  - -- [[Sorgu — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-17|17 Çözüm: Skill önerisi: «mot-srg» iş türü tekrarlıyor]] · sıra 1
+    - ▶ **[[Sorgu 4 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-17a|17a Ana oturumda taslağı .claude/skills/mot-srg/SKILL.md'ye kopyala (K-0248; işçiye korunan yol; taslak: C:/Users/USER/AppData/Local/Temp/claude/6d682fdf6c42ab59/7b43b7b3-2304-4085-abf3-bd91ad5bf05e/scratchpad/skills/mot-srg/SKILL.md)]]** · sıra 1
   - ~~[[Sorgu — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-18|18 Çözüm: Tam takım kırık: 13 test düştü (0a61339b)]]~~
   - ~~[[Sorgu — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-19|19 Çözüm: Tam takım kırık: 13 test düştü (2ba3e7ff)]]~~
 - -- **[[Sorgu 2 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor|Sorgu (2. parça)]]**

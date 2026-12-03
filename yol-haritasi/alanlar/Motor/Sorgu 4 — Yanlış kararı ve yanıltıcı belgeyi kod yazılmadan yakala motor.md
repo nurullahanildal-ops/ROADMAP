@@ -12,7 +12,7 @@ kod: MOT-SRG
   - kuyruk:: sonra
   - bulundu:: mot-srg-16a
   - oncelik:: P3
-- [?] **17a** Ana oturumda taslağı .claude/skills/mot-srg/SKILL.md'ye kopyala (K-0248; işçiye korunan yol; taslak: C:/Users/USER/AppData/Local/Temp/claude/6d682fdf6c42ab59/7b43b7b3-2304-4085-abf3-bd91ad5bf05e/scratchpad/skills/mot-srg/SKILL.md) [id:: mot-srg-17a] ^mot-srg-17a
+- [ ] **17a** Ana oturumda taslağı .claude/skills/mot-srg/SKILL.md'ye kopyala (K-0248; işçiye korunan yol; taslak: C:/Users/USER/AppData/Local/Temp/claude/6d682fdf6c42ab59/7b43b7b3-2304-4085-abf3-bd91ad5bf05e/scratchpad/skills/mot-srg/SKILL.md) [id:: mot-srg-17a] ^mot-srg-17a
   - ust:: mot-srg-17
   - efor:: sonnet-medium
   - dosyalar:: .claude/skills/mot-srg/SKILL.md
@@ -24,3 +24,5 @@ kod: MOT-SRG
   - secenek:: Bekle: .claude/skills/mot-srg/SKILL.md için önce planı göster
   - secenek:: Hayır: Hazır sorgu işi rehberi taslağını geçici klasörde… yapılmasın
   - oneri:: Evet, yap: Hazır sorgu işi rehberi taslağını geçici klasörden kalıcı y…
+  - karar:: K-0250
+  - onay:: kişi 2026-12-03: Evet, yap: Hazır sorgu işi rehberi taslağını geçici klasörden kalıcı y… (panelden, 2026-12-03) (K-0250)

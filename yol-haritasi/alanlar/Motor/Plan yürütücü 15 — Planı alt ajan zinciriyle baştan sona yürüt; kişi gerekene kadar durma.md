@@ -65,7 +65,7 @@ kod: MOT-KOS
     - sade:: Takılan ya da çöken ajanın işi temizlenip kendiliğinden yeniden başlatılır.
     - oncelik:: P3
     - kanit:: test 10/10 tests/test_denetci_93b.py · etkilenen 64/64 (7 atlandı) · dosya: motor/yolharitasi/denetci.py · dosya: motor/yolharitasi/yuva.py · ruff/mypy temiz · döngüye bağlama MOT-KOS-96
-    - bulunan:: 0/1
+    - bulunan:: 1/1
   - [ ] **93c** Onarım sınırı: aynı hata iki kez olursa koşu tek ajana iner, sorun açılır, kişiye tek satır uyarı; test [id:: mot-kos-93c] ^mot-kos-93c
     - efor:: sonnet-medium
     - dosyalar:: motor/yolharitasi/denetci.py, tests/test_denetci_93c.py

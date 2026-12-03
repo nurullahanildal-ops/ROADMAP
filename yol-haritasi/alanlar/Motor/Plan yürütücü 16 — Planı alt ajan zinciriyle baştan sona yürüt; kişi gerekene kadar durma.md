@@ -40,9 +40,10 @@ kod: MOT-KOS
   - sade:: Düzeltmeden sonra işçiye verilen dosya önerilerinin tutup tutmadığını sayarak gösterir.
   - oncelik:: P3
   - kanit:: ölçüm olaylar.jsonl kos_kaydet/kos_deneme isabet: düzeltme sonrası (2026-12-03T18:37 sonrası, ipucu etkin) 25 ölçüm: önerilen medyan 3, önerilen∩okunan (ortak) medyan 2, ortak=0 oranı 5/25 = %20 (<%69); öncesi 121 ölçüm: önerilen medyan 0, ortak medyan 0, ortak=0 %73.6 · test 6/6 tests/test_sinir_genislet_91.py
-- [ ] **96** Sağlık turunu sürücü döngüsüne bağla: işçi pid'i yuvaya yazılır, tur her birkaç dakikada koşar [id:: mot-kos-96] ^mot-kos-96
+- [x] **96** Sağlık turunu sürücü döngüsüne bağla: işçi pid'i yuvaya yazılır, tur her birkaç dakikada koşar [id:: mot-kos-96] ^mot-kos-96
   - efor:: sonnet-medium
-  - dosyalar:: motor/yolharitasi/esdongu.py,tests/test_esdongu_71c.py
+  - dosyalar:: motor/yolharitasi/esdongu.py, tests/test_esdongu_71c.py, motor/yolharitasi/kos.py
   - sade:: Takılan ajan temizliği kendiliğinden, koşu sırasında düzenli çalışsın.
   - bulundu:: mot-kos-93b
   - oncelik:: P3
+  - kanit:: test 9/9 tests/test_esdongu_71c.py (5 yeni: başta+iş sürerken tur, kapalı, tur hatası, ölü yuva gerçek turla temizlenir, işçi pid yuvaya yazılır) · etkilenen 229 test OK (2 skip) · dosya: motor/yolharitasi/esdongu.py · dosya: motor/yolharitasi/kos.py · ruff/mypy temiz
