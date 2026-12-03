@@ -1,4 +1,12 @@
 {
+ "MOT-AG-2A": [
+  "motor/yolharitasi/bicim.py",
+  "motor/yolharitasi/cli.py",
+  "motor/yolharitasi/islem.py",
+  "motor/yolharitasi/kapanis.py",
+  "motor/yolharitasi/kmkapi.py",
+  "tests/test_kmkapi_2a.py"
+ ],
  "MOT-BAS-100": [
   "tests/__init__.py",
   "tests/test_harita_sayfa.py"

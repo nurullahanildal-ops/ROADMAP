@@ -62,6 +62,12 @@ def bekleyenler(ayar: Ayar) -> list[str]:
     return [p.stem for p in sorted(kd.glob("*.md")) if not_ayristir(p).on_str("durum") == DOGRULAMA]
 
 
+def sinanmadi(ayar: Ayar, ad: str) -> bool:
+    """MOT-AG-2b: kilometre notunda sınama komutu yok; bitince devir kartı "sınanmadı" uyarısı verir."""
+    yol = ayar.harita / "kilometre" / f"{ad}.md"
+    return yol.exists() and not not_ayristir(yol).on_str(DOGRULAMA)
+
+
 def _kuyruk(cikti: str) -> str:
     satir = [s.strip() for s in cikti.splitlines() if s.strip()]
     return satir[-1][:120] if satir else ""

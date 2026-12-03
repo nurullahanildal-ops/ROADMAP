@@ -54,11 +54,12 @@ Amaç: Bir iş bitince bütün notlar ve durum dosyaları senkron; madde, sorun,
     - sade:: Ara hedefin sınama komutu varsa son iş bitince çalışır; sonuç geçti, şartlı ya da kaldı.
     - oncelik:: P3
     - kanit:: test 199/199 + 3 atlandı (24 dosya tek koşu: tests.test_kmkapi_2a 10/10 + kapanış, ağ, kilometre_ac ve belge testleri); ruff temiz; mypy temiz (137 dosya). dosya: motor/yolharitasi/kmkapi.py
-  - [ ] **2b** Komutsuz kilometre eskisi gibi kapanır, devirde sınanmadı uyarısı, test [id:: mot-ag-2b] ^mot-ag-2b
+  - [x] **2b** Komutsuz kilometre eskisi gibi kapanır, devirde sınanmadı uyarısı, test [id:: mot-ag-2b] ^mot-ag-2b
     - kaynak:: [[F-0043 Kilometre kapısı bitti tanımı sınanmadan kilometre bitmez]]
     - efor:: sonnet-medium
     - sade:: Sınama komutu olmayan ara hedef bugünkü gibi kapanır, kartta yalnız uyarı çıkar.
     - oncelik:: P3
+    - kanit:: test 172/172 (21 dosya: tests/test_kmkapi_2b.py 4/4 + kmkapi_2a, devir, kapanış, bitiş testleri); ruff temiz; mypy temiz (137 dosya). dosya: motor/yolharitasi/devir.py, motor/yolharitasi/kmkapi.py, tests/test_kmkapi_2b.py
   - [ ] **2c** Koşullu sonuç kişiye tek soru; bayraklı kapanışta bütünsel sınama önerisi, test [id:: mot-ag-2c] ^mot-ag-2c
     - kaynak:: [[F-0043 Kilometre kapısı bitti tanımı sınanmadan kilometre bitmez]]
     - efor:: sonnet-medium

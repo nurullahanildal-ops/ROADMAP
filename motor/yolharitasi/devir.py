@@ -424,19 +424,26 @@ def kart(ayar: Ayar, baglam: int | None = None, model: str = "", yaz: bool = Tru
             yeni_nedenler.append("model değişiyor")
         if baglam is not None and baglam >= esik:
             yeni_nedenler.insert(0, f"{baglam_metni(baglam, kaynak)} dolu")  # bilinmeyen yüzde YENİ demez (R-05)
+        from . import kmkapi
+
+        biten_km: list[str] = []
         for k in oturum:
             if k.get("olay") in ("bitti", "otomatik_bitti") and k.get("id") in h.maddeler:
                 km = h.kilometre(h.maddeler[str(k["id"])])
-                if km:
+                if km and km not in biten_km:
                     b, t = kilometre_yuzde(h, km)
                     if t and b == t:
-                        yeni_nedenler.append(f"kilometre taşı bitti: {km}")
-                        break
+                        biten_km.append(km)
+        if biten_km:
+            yeni_nedenler.append(f"kilometre taşı bitti: {biten_km[0]}")
         if yeni_nedenler:
             sohbet = "YENİ · " + ", ".join(dict.fromkeys(yeni_nedenler))
         else:
             sohbet = "AYNI · " + baglam_metni(baglam, kaynak)
         satirlar.append(f"Sohbet  {sohbet}")
+        for km in biten_km:  # MOT-AG-2b (F-0043): komutsuz kilometre eskisi gibi kapanır, kart uyarır
+            if kmkapi.sinanmadi(ayar, km):
+                satirlar.append(f"Uyarı   kilometre {km} sınanmadı: bitti tanımının sınama komutu yok (dogrulama: <komut>)")
         satirlar.append(f"Model   {ef.metin(adlar)}")
 
         sorular = [x for x in h.maddeler.values() if x.kutu == "?"]
