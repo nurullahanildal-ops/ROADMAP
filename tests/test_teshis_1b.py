@@ -102,6 +102,12 @@ class KomutTesti(KasaTesti):
         self.assertEqual(r["toplam"], {"ekle": 3, "bitti": 2})
         self.assertIn("kanit", r)
 
+    def test_komut_kanit_satir_no(self) -> None:  # MOT-SRG-21: komut satır no taşıyan teshis.oku'yu kullanır
+        r = json.loads(self._kos("--gun", "0", "--json"))
+        satirlar = [n for k in r["kanit"].values() if isinstance(k, dict) for n in k.get("satir", [])]
+        self.assertTrue(satirlar, r["kanit"])
+        self.assertTrue(all(1 <= n <= len(OLAYLAR) for n in satirlar), satirlar)
+
 
 if __name__ == "__main__":
     unittest.main()

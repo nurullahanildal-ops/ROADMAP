@@ -216,6 +216,12 @@
  "MOT-CEK-16A": [
   "motor/yolharitasi/bolunme.py"
  ],
+ "MOT-CEK-16B": [
+  "motor/yolharitasi/bolunme.py",
+  "motor/yolharitasi/dogrula.py",
+  "motor/yolharitasi/saglik.py",
+  "tests/test_bolunme.py"
+ ],
  "MOT-HRT-45": [
   "motor/yolharitasi/cli.py",
   "motor/yolharitasi/esdongu.py",

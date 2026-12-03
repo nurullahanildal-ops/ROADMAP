@@ -918,9 +918,9 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
     elif a.komut == "teshis":
         import json
 
-        from . import olay, teshis
+        from . import teshis
 
-        olcum = teshis.olc(olay.oku(ayar.durum_dizini), a.gun or None)
+        olcum = teshis.olc(teshis.oku(ayar.durum_dizini), a.gun or None)  # MOT-SRG-21: satır no taşıyan okuyucu
         print(json.dumps(olcum, ensure_ascii=False, indent=1) if a.json else teshis.metin(olcum, konu=" ".join(a.konu)))
     elif a.komut == "sorgula":
         if a.taze:

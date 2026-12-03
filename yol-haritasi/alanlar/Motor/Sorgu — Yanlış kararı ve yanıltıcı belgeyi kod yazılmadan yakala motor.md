@@ -75,3 +75,7 @@ Amaç: Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala: motor ta
   - oncelik:: P0
   - sorun:: S-0066
   - kanit:: test 22/22 (test_gizlilik + test_elle_komut_121); dosya: motor/yolharitasi/elle_komut.py makine yolu genel yola çevrildi; test_kos geçti; ruff temiz
+- [x] **21** Çözüm: yh kos teşhis (hata): İş bitmiş durumda: 5 test geçiyor, beklenen-hata işareti kalkmış. Eksik tek satır cli.py:922'de `o [id:: mot-srg-21] ^mot-srg-21
+  - oncelik:: P0
+  - sorun:: S-0070
+  - kanit:: cli.py teshis komutu olay.oku yerine teshis.oku (satır no); test_teshis_1b.test_komut_kanit_satir_no eklendi; teshis_1a/1b + yh_soru_komut/uctan_uca 26 test OK; ruff temiz, mypy 141 dosya temiz

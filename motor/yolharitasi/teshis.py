@@ -7,10 +7,14 @@ Neden metinleri sayılmadan önce kalıba indirilir (madde kodu, yol, sayı atı
 
 from __future__ import annotations
 
+import json
 import re
 from collections import Counter, defaultdict
 from datetime import datetime, timedelta
+from pathlib import Path
 from typing import Any
+
+from . import olay
 
 BITIS_OLAYLARI = ("bitti", "otomatik_bitti")
 ESIK_EGILIM = 0.2  # son yarı ortalaması ilk yarıdan %20'den çok saparsa eğilim var
@@ -19,6 +23,31 @@ _YOL = re.compile(r"[\w.\-]*[/\\][\w./\\\-]*")
 _SAYI = re.compile(r"\d+")
 _BOSLUK = re.compile(r"\s+")
 _BAYRAK = re.compile(r"bayrak:\s*(bulgu|uyum)\s+(.+)$", re.IGNORECASE)
+
+
+SATIR = "_satir"  # canlı günlükteki satır numarası (1'den); arşiv olayında yok
+SATIR_ORNEK = 3  # kanıt başına en çok bu kadar satır numarası (en yeniler)
+
+
+def oku(durum_dizini: Path) -> list[dict[str, Any]]:
+    """`olay.oku()` gibi; canlı `olaylar.jsonl` olayları dosyadaki satır numarasını (`_satir`) taşır (MOT-SRG-20):
+    teşhis kanıtı `olaylar.jsonl:<satır>` biçiminde sorgu kaydına girebilsin."""
+    sonuc: list[dict[str, Any]] = []
+    for p in olay.parcalar(durum_dizini):
+        sonuc.extend(olay._satirlar(p))
+    yol = durum_dizini / olay.GUNLUK
+    if yol.is_file():
+        for n, s in enumerate(yol.read_text(encoding="utf-8").splitlines(), start=1):
+            if not s.strip():
+                continue
+            try:
+                o = json.loads(s)
+            except json.JSONDecodeError:
+                continue
+            if isinstance(o, dict):
+                o[SATIR] = n
+                sonuc.append(o)
+    return sonuc
 
 
 def _zaman(o: dict[str, Any]) -> datetime | None:
@@ -241,11 +270,13 @@ def kanit(olaylar: list[dict[str, Any]], turler: tuple[str, ...], sonuc: str = "
             kim.append(str(k))
         if len(kim) >= ornek:
             break
+    satir = sorted(o[SATIR] for o in secilen if isinstance(o.get(SATIR), int))[-SATIR_ORNEK:]
     return {
         "sayi": dict(Counter(str(o.get("olay")) for o in secilen)),
         "ilk": zaman[0] if zaman else "",
         "son": zaman[-1] if zaman else "",
         "ornek": kim,
+        "satir": satir,
     }
 
 
@@ -277,7 +308,8 @@ def _kanit_satiri(k: dict[str, Any] | None) -> str:
     sayi = ", ".join(f"{t} {n}" for t, n in sorted(k["sayi"].items(), key=lambda kv: -kv[1]))
     aralik = f" · {k['ilk']} → {k['son']}" if k["ilk"] else ""
     ornek = f" · örnek {', '.join(k['ornek'])}" if k["ornek"] else ""
-    return f"  kanıt: olaylar.jsonl {sayi}{aralik}{ornek}"
+    satir = f" · satır {', '.join(str(n) for n in k.get('satir', []))}" if k.get("satir") else ""
+    return f"  kanıt: olaylar.jsonl {sayi}{aralik}{ornek}{satir}"
 
 
 def _bloklar(r: dict[str, Any], en_cok: int) -> dict[str, list[str]]:

@@ -69,3 +69,6 @@ Amaç: motorun çekirdeği (TASARIM §16 Y1).
   - bulundu:: [[Çekirdek — motorun çekirdeği#^mot-cek-7|MOT-CEK-7]]
   - kanit:: test 23/23 tekrar koşusu temiz (tests/tekrar_kos.py: koşu çıktısı kos-NN.log, başarısız .BASARISIZ.log + ozet.txt); errors=1 yeniden üretilmedi; ruff+mypy temiz
   - sade:: Çalışma klasöründe ara sıra çıkan test hatası kaydedilip nedeni bulunsun.
+- [ ] **17** Çözüm: Tam takım kırık: 9 test düştü (19b58abb) [id:: mot-cek-17] ^mot-cek-17
+  - oncelik:: P0
+  - sorun:: S-0069
