@@ -108,7 +108,25 @@ class YhSoruUctanUcaTesti(KasaTesti):
         self.assertEqual(r["isabet"]["sik_eksik"][0][0], "motor/yolharitasi/kos.py")
 
     # 2. adım: komut belgesinin bulgu biçimi `sorgula bulgu --dosya` ile kayda girer
-    @unittest.expectedFailure  # MOT-SRG-16a bulgusu: `teshis` merceği süzgeçte yok, bulgu "mercek geçersiz" diye düşer
+    # MOT-SRG-20: teşhis özeti kanıt satır numarası verir; bulgu o satırla kayda girer
+    def test_teshis_ozeti_satir_numarasi_verir(self) -> None:
+        r = teshis.olc(teshis.oku(self.ayar.durum_dizini))
+        son_deneme = 1 + max(i for i, o in enumerate(VAKA) if o["olay"] == "kos_deneme")
+        self.assertEqual(r["kanit"]["bosa"]["satir"][-1], son_deneme)  # en yeni kanıt satırı
+        self.assertLessEqual(len(r["kanit"]["bosa"]["satir"]), teshis.SATIR_ORNEK)
+        satir = [s for s in teshis.metin(r).splitlines() if s.startswith("  kanıt: olaylar.jsonl ")]
+        self.assertTrue(all(" · satır " in s for s in satir), satir)
+        sayilar = [int(n) for s in satir for n in s.split(" · satır ")[1].split(", ")]
+        for n in sayilar:  # verilen her satır günlükte gerçekten o olay
+            self.assertTrue(json.loads(self.gunluk.read_text(encoding="utf-8").splitlines()[n - 1]))
+
+    def test_ciplak_gunluk_kaniti_gecerli(self) -> None:
+        from yolharitasi import sorgu_paket
+
+        self.assertTrue(sorgu_paket.kanit_gecerli(self.ayar, f"olaylar.jsonl:{DENEME_SATIRI}"))
+        self.assertFalse(sorgu_paket.kanit_gecerli(self.ayar, f"olaylar.jsonl:{len(VAKA) + 1}"))
+        self.assertFalse(sorgu_paket.kanit_gecerli(self.ayar, "olaylar.jsonl"))
+
     def test_teshis_bulgusu_kayda_girer(self) -> None:
         dosya = Path(self._gecici) / "bulgular.json"
         dosya.write_text(json.dumps([bulgu(self.gunluk_kaniti()), bulgu("")], ensure_ascii=False), encoding="utf-8")
@@ -116,6 +134,8 @@ class YhSoruUctanUcaTesti(KasaTesti):
         self.assertTrue(cikti.startswith("kabul 1 · düşen 1"), cikti)  # kanıtsız aday düşer
         kayit = sorgu.oku(self.ayar)["bulgular"]
         self.assertEqual([b["mercek"] for b in kayit], ["teshis"])
+        dosya.write_text(json.dumps([bulgu(f"olaylar.jsonl:{DENEME_SATIRI}")], ensure_ascii=False), encoding="utf-8")
+        self.assertTrue(self.yh("sorgula", "bulgu", "--dosya", str(dosya)).startswith("kabul 1"))  # belgedeki kısa biçim
 
     # 3-4. adım: kayıtlı teşhis bulgusuna `=fikir` cevabı karar yazar, açık fikir kartı ve `/yh-fikir` devri verir
     def test_fikir_cevabi_acik_kart_zinciri(self) -> None:
