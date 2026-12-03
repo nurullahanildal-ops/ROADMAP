@@ -3,15 +3,15 @@
 Kod üretir; asıl kaynak alan notları. Kişinin notu bloğun dışına.
 
 <!-- yh:roadmap -->
-**%94 bitti** (681 / 718) · v0.1 %82 · bitiş ~1 gün
+**%94 bitti** (682 / 719) · v0.1 %82 · bitiş ~1 gün
 
 **Kilometre taşları:** v0.1 Özel yetenek reposu %82 · v1.0 Açık sürüm %75
 
-▶ **Şimdi:** [[Başlangıç hattı 16 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-122|MOT-BAS-122 Önlem: Tam takım kırığı commitsiz düzeltmeden]] · Motor › Başlangıç hattı (16. parça) › 122
+▶ **Şimdi:** [[Başlangıç hattı 16 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-123|MOT-BAS-123 Önlem: Tam takım kırık: test commit'li, kodu commit dışı]] · Motor › Başlangıç hattı (16. parça) › 123
 **Sıradaki:** 2. [[Sorgu 3 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-13b|MOT-SRG-13b]] · 3. [[Sorgu 3 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-16a|MOT-SRG-16a]] · 4. [[Plan yürütücü 16 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-91a|MOT-KOS-91a]]
 **Bekleyen sorular (3):** [[Başlangıç hattı 15 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-120|MOT-BAS-120]] · [[Harita 11 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-46|MOT-HRT-46]] · [[Sorgu — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-17|MOT-SRG-17]]
 **Açık sorunlar (3):** [[S-0055 Skill önerisi «mot-bas» iş türü tekrarlıyor|S-0055]] · [[S-0056 yh kos yazma sınırı aşıldı (motoryolharitasiesdong|S-0056]] · [[S-0064 Skill önerisi «mot-srg» iş türü tekrarlıyor|S-0064]]
-**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (691 bitti kaydı, 14 gün)
+**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (692 bitti kaydı, 14 gün)
 
 ```mermaid
 flowchart TD
@@ -70,7 +70,8 @@ flowchart TD
   - ❓ [[Başlangıç hattı 15 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-120|120 Sorgu düzeltmesi: Ana oturum gerektiren iş (.claude/skills yazımı) işçiye gidiyor: MOT-BAS-119 ve]]
 - -- **[[Başlangıç hattı 16 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak|Başlangıç hattı (16. parça)]]**
   - ~~[[Başlangıç hattı 16 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-121|121 Önlem: Kişiye verilen kopyalama komutu PowerShell sözdiziminde olmalı]]~~
-  - ▶ **[[Başlangıç hattı 16 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-122|122 Önlem: Tam takım kırığı commitsiz düzeltmeden]]** · sıra 1
+  - ~~[[Başlangıç hattı 16 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-122|122 Önlem: Tam takım kırığı commitsiz düzeltmeden]]~~
+  - ▶ **[[Başlangıç hattı 16 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-123|123 Önlem: Tam takım kırık: test commit'li, kodu commit dışı]]** · sıra 1
 - ~~[[Beyin ve devir — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı|Beyin ve devir]]~~
 - ~~[[Beyin ve devir 2 — Sorgulama beyni, devir kartı ve dosya yeri düzeni|Beyin ve devir (2. parça)]]~~
 - ~~[[Bilgi katmanı ve görünüm — projeyi baştan sona görmek|Bilgi katmanı ve görünüm]]~~

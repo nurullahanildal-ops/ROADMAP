@@ -252,9 +252,23 @@ def _tekrar_kademe(ayar: Ayar, h: Harita, m: Madde) -> tuple[str, str, str]:
     return model, efor, "aynı ajan" if model == model_efor(e.kademe)[0] else "yeni ajan"
 
 
-def yurut_satiri(model: str, efor: str, oturum: str = "", kucuk: bool = False) -> str:
+ANA_OTURUM = "yürüt: bu sohbet (korunan yol: işçiye kapalı, ana oturum yazar)"
+
+
+def ana_oturum_gerekir(ayar: Ayar, m: Madde) -> bool:
+    """MOT-BAS-120: `dosyalar::` korunan yola (ör. `.claude/skills`) dokunan madde, onaylı olsa da alt ajana gitmez:
+    işçiye korunan yol yasak, auto mod yazımı reddeder (MOT-KOS-88, MOT-BAS-119b). İşi ana oturum yapar."""
+    from .sira import dosyalar, korunan_mu
+
+    return any(korunan_mu(d, ayar.korunan) for d in dosyalar(m))
+
+
+def yurut_satiri(model: str, efor: str, oturum: str = "", kucuk: bool = False, ana: bool = False) -> str:
     """K-0024: model bu sohbetinkiyle aynıysa madde sohbette yapılır (alt ajan yok, token tasarrufu); değilse alt ajan.
-    MOT-KOS-24: küçük madde (tahmini ≤ KUCUK_ARAC araç) model ne olursa olsun sohbette yapılır: zincir sabit maliyeti 6–11 KB."""
+    MOT-KOS-24: küçük madde (tahmini ≤ KUCUK_ARAC araç) model ne olursa olsun sohbette yapılır: zincir sabit maliyeti 6–11 KB.
+    MOT-BAS-120: `ana` (korunan yola dokunan madde) her zaman bu sohbette."""
+    if ana:
+        return ANA_OTURUM
     if oturum and (kucuk or oturum.lower() == model):
         return "yürüt: bu sohbet"
     return f"yürüt: alt ajan · model: {model} · efor: {efor}"
@@ -281,7 +295,7 @@ def yurut(ayar: Ayar, kimlik: str, oturum: str) -> str:
     h = Harita.yukle(ayar)
     m = h.madde(kimlik)
     model, efor = model_efor(efor_sec(ayar, h, m).kademe)
-    return f"{m.kod} {yurut_satiri(model, efor, oturum, kucuk_mu(ayar, m))}"
+    return f"{m.kod} {yurut_satiri(model, efor, oturum, kucuk_mu(ayar, m), ana_oturum_gerekir(ayar, m))}"
 
 
 def _kaynak_baglari(h: Harita, m: Madde) -> list[str]:
@@ -565,7 +579,7 @@ def paket(ayar: Ayar, h: Harita, m: Madde, oturum: str = "") -> str:
     st = [
         f"PAKET {m.kod}",
         f"model: {model} · efor: {efor} ({e.neden})",
-        yurut_satiri(model, efor, oturum, kucuk_mu(ayar, m)),
+        yurut_satiri(model, efor, oturum, kucuk_mu(ayar, m), ana_oturum_gerekir(ayar, m)),
         f"görev: {m.baslik}",
         paket_skill_satiri(ayar, m.baslik, dosyalar(m), m.id, frozenset(olcum_mod.is_turu(k) for k in h.maddeler)),
         f"yer: {h.yol_adi(m)} · not: {m.alan.yol.relative_to(ayar.kok).as_posix()}#^{m.blok or m.id}",
@@ -588,6 +602,10 @@ def paket(ayar: Ayar, h: Harita, m: Madde, oturum: str = "") -> str:
     for ad in ("kabul", "dosyalar", "dogrulama", "kaynak", "plan", "not", "boyut"):
         for v in m.alanlar.get(ad, []):
             st.append(f"{ad}: {v}")
+    from . import dosya_ogren
+
+    if ogrenilen := dosya_ogren.ogren(ayar, h, m):  # MOT-KOS-91: geçmiş isabetten (okunan / liste dışı yazılan)
+        st.append(f"okunması muhtemel (geçmiş isabet): {', '.join(ogrenilen)}")
     for d in dersler(ayar, dosyalar(m)):
         st.append(f"ders: {d}")
     st += [f"süreç dersi: {ad}" for ad in kalip.surec_dersleri(ayar) if f"ders: {ad}" not in st]
@@ -968,6 +986,12 @@ def tam_takim_denetle(
         "sonuc": "zaman aşımı" if asim else ("kırık" if kirik else "geçti"), "sha": k.get("sha"), "sure": sure,
         "gece": k.get("gece"), **oz,
     }
+    if kirik and not asim and oz["dusen"]:  # MOT-BAS-122: ağaçta geçiyorsa kırık commitsiz, kod düzeltme işi açılmaz
+        from . import tam_takim_agac
+
+        with contextlib.suppress(Exception):
+            if tam_takim_agac.agacta_gecer(ayar, oz["dusen"]):
+                sonuc.update(tam_takim_agac.commitsiz_bilgi(ayar))
     olay.yaz(ayar.durum_dizini, "kos_tam_takim", **sonuc)
     _git(ayar.kod_kok, "worktree", "remove", "--force", str(k.get("hedef")), zaman=120)
     _git(ayar.kod_kok, "worktree", "prune", zaman=60)
@@ -975,7 +999,7 @@ def tam_takim_denetle(
     with contextlib.suppress(OSError):
         _tam_takim_kaydi(ayar).unlink()
     son_madde = son_madde or str(k.get("madde") or "")
-    if kirik and son_madde and oz["dusen"]:
+    if kirik and son_madde and oz["dusen"] and not sonuc.get("commitsiz"):
         onceki = [
             o for o in olay.oku(ayar.durum_dizini)[:-1] if o.get("olay") == "kos_tam_takim" and o.get("sonuc") == "kırık"
         ]
@@ -1021,9 +1045,10 @@ def tam_takim_satiri(ayar: Ayar) -> str | None:
     son = next((o for o in reversed(olay.oku(ayar.durum_dizini)) if o.get("olay") == "kos_tam_takim"), None)
     if not son:
         return None
+    ek = " · commitsiz: düşen testler ağaçta geçiyor, kod yazma; eksik dosyalar commit'e girsin" if son.get("commitsiz") else ""
     return (
         f"tam takım: {son.get('sonuc')} · {son.get('test')} test, {son.get('basarisiz')} başarısız, "
-        f"{son.get('sure')} sn ({son.get('sha')})"
+        f"{son.get('sure')} sn ({son.get('sha')}){ek}"
     )
 
 
@@ -1390,6 +1415,22 @@ def yazma_ihlali(ayar: Ayar, m: Madde) -> list[str]:
     return ihlal
 
 
+def _sinir_genislet(ayar: Ayar, m: Madde, ihlal: list[str]) -> list[str]:
+    """MOT-KOS-91 (K-0234): yazma sınırı ihlali maddede bir kez otomatik genişletilir: liste dışı yazılan dosyalar
+    `dosyalar::`a eklenir, `kos_genislet` olayı yazılır (dosya ipucu da bundan öğrenir). İkinci ihlal, korunan yol ya da
+    maddenin dosya listesi hiç yoksa genişletilmez (eski davranış: TEKRAR, sonra sorun). Dönüş: eklenen yollar."""
+    from . import islem, olay
+    from .sira import dosyalar, korunan_mu
+
+    if not ihlal or not dosyalar(m) or any(korunan_mu(y, ayar.korunan) for y in ihlal):
+        return []
+    if any(k.get("olay") == "kos_genislet" and k.get("id") == m.id for k in olay.oku(ayar.durum_dizini)):
+        return []
+    islem._alan(ayar, m.id, "dosyalar", ", ".join([*dosyalar(m), *ihlal]))
+    olay.yaz(ayar.durum_dizini, "kos_genislet", id=m.id, dosyalar=ihlal[:20])
+    return ihlal
+
+
 KISI_KAPILARI = ("kapı: kişi", "kapı: korunan yol")
 
 
@@ -1521,7 +1562,8 @@ def sonraki(
     taban_al(ayar, m.id)
     e = efor_sec(ayar, h, m)
     model, efor = model_efor(e.kademe)
-    yer = "bu sohbet" if oturum and (kucuk_mu(ayar, m) or oturum.lower() == model) else "alt ajan"
+    ana = ana_oturum_gerekir(ayar, m) or (oturum and (kucuk_mu(ayar, m) or oturum.lower() == model))
+    yer = "bu sohbet" if ana else "alt ajan"
     es = grup_esleri(ayar, h, m, min(grupla, GRUP_SINIRI) - 1) if grupla > 1 else []
     if baslat:  # yalnız bakış canlı kayıt yazmaz (MOT-HRT-38)
         canli_madde(ayar, m, model, efor, yer, saat)
@@ -1591,13 +1633,14 @@ def _depo_yolu(kok: Path, aday: str) -> str | None:
     return g if g != "." and (kok / g).is_file() else None
 
 
-def paket_isabeti(ayar: Ayar, m: Madde, adaylar: list[str]) -> dict[str, object]:
-    """Paketin önerdiği yollar (`dosyalar::`, klasör öneki dahil) ile oturumda okunan depo dosyaları: ortak, eksik (okundu ama
-    önerilmedi), okunmayan (önerildi ama okunmadı). Olaya yalnız sayılar ve en çok 5 eksik örnek yazılır."""
+def paket_isabeti(ayar: Ayar, m: Madde, adaylar: list[str], ek: list[str] | None = None) -> dict[str, object]:
+    """Paketin önerdiği yollar (`dosyalar::`, klasör öneki dahil; `ek`: geçmiş isabetten öğrenilen, MOT-KOS-91) ile oturumda
+    okunan depo dosyaları: ortak, eksik (okundu ama önerilmedi), okunmayan (önerildi ama okunmadı). Olaya yalnız sayılar ve
+    en çok 5 eksik örnek yazılır."""
     from .sira import dosyalar
 
     okunan = sorted({y for a in adaylar if (y := _depo_yolu(ayar.kod_kok, a))})
-    oneri = sorted({d.rstrip("/") for d in dosyalar(m) if d.strip().rstrip("/")})
+    oneri = sorted({d.rstrip("/") for d in [*dosyalar(m), *(ek or [])] if d.strip().rstrip("/")})
 
     def kapsar(d: str, y: str) -> bool:
         return y == d or y.startswith(d + "/")
@@ -1936,7 +1979,9 @@ def _kaydet(ayar: Ayar, kimlik: str, ozet: str, kullanim: dict[str, Any] | None,
     onceki = denemeler(ayar, m.id)
     olcum.update(kademe=_bu_kademe(ayar, h, m, onceki), deneme=onceki + 1)
     if kullanim and isinstance(kullanim.get("okunan"), list):  # MOT-VRM-2b: paket isabeti
-        olcum["isabet"] = paket_isabeti(ayar, m, [str(x) for x in kullanim["okunan"]])
+        from . import dosya_ogren
+
+        olcum["isabet"] = paket_isabeti(ayar, m, [str(x) for x in kullanim["okunan"]], dosya_ogren.ogren(ayar, h, m))
     if isinstance(bas, int | float):
         olcum["sure"] = max(0, round(time.time() - float(bas)))
     if (toplam := toplam_token(olcum)) is not None and toplam > TOKEN_TAVANI:
@@ -1971,6 +2016,11 @@ def _kaydet(ayar: Ayar, kimlik: str, ozet: str, kullanim: dict[str, Any] | None,
         with contextlib.suppress(Exception):  # MOT-KOS-52b: sürücü değişen dosyaları ara kayda mekanik yazar
             ara.mekanik(ayar, m.id, m.kod, yazi_kaydi(ayar, m.id) or [])
     ihlal = yazma_ihlali(ayar, m) if durum in ("x", "/", " ") else []
+    if ihlal and (genis := _sinir_genislet(ayar, m, ihlal)):  # MOT-KOS-91 (K-0234): bir kez genişlet, yeniden denetle
+        ozet = f"yazma sınırı genişletildi: {', '.join(genis[:8])}. {ozet}".strip()[:OZET_SINIRI * 2]
+        h = Harita.yukle(ayar)
+        m = h.madde(kimlik)
+        ihlal = yazma_ihlali(ayar, m)
     if not ihlal and durum in ("x", "-"):
         v = _taban_oku(ayar)
         if v.pop(m.id, None) is not None:

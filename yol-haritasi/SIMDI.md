@@ -1,14 +1,14 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %94 (681 / 718 yaprak) · güncellendi 2026-12-03T19:00:42+03:00
+yol-haritasi · %94 (682 / 719 yaprak) · güncellendi 2026-12-03T19:02:39+03:00
 
-▶ **[[Başlangıç hattı 16 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-122|MOT-BAS-122]]** Önlem: Tam takım kırığı commitsiz düzeltmeden · sırada
-  Motor › Başlangıç hattı (16. parça) › 122
+▶ **[[Başlangıç hattı 16 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-123|MOT-BAS-123]]** Önlem: Tam takım kırık: test commit'li, kodu commit dışı · sırada
+  Motor › Başlangıç hattı (16. parça) › 123
 
 ## Sırada
 
-1. [[Başlangıç hattı 16 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-122|MOT-BAS-122]] Önlem: Tam takım kırığı commitsiz düzeltmeden
+1. [[Başlangıç hattı 16 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-123|MOT-BAS-123]] Önlem: Tam takım kırık: test commit'li, kodu commit dışı
 2. [[Sorgu 3 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-13b|MOT-SRG-13b]] Metin özeti en çok 4 KB, her ölçü satır kanıtlı, konu sözcüğüne göre ilgili ölçü önde; komut satırı girişi, test
 3. [[Sorgu 3 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-16a|MOT-SRG-16a]] 2026-12-03 yavaşlık vakasının küçültülmüş olay günlüğüyle teşhis, bulgu, fikir cevabı ve açık kart zinciri sınanır, test
 4. [[Plan yürütücü 16 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-91a|MOT-KOS-91a]] Geçmiş isabet ipucu ve bir kez sınır genişletme kodunu doğrula
@@ -35,4 +35,4 @@ yol-haritasi · %94 (681 / 718 yaprak) · güncellendi 2026-12-03T19:00:42+03:00
 - [[S-0056 yh kos yazma sınırı aşıldı (motoryolharitasiesdong]] (engel)
 - [[S-0064 Skill önerisi «mot-srg» iş türü tekrarlıyor]] (skill)
 
-Biten / iptal yaprak: 689
+Biten / iptal yaprak: 690
