@@ -464,11 +464,18 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("--tavan", type=int, default=0, help="plan --serit: ajan tavanı (0 = ayardan / sınamadan)")
     k.add_argument("--zorla", action="store_true", help="devret: önceki sürücü bitti kaydı olmasa da başlat")
     k = alt.add_parser("sorgula", help="yanlış kararı kod yazılmadan yakala (§27)")
-    k.add_argument("eylem", choices=("tara", "yarim", "paket", "bulgu", "uygula", "durum"), nargs="?", default="durum")
+    k.add_argument(
+        "eylem", choices=("tara", "yarim", "paket", "bulgu", "uygula", "durum", "kayma"), nargs="?", default="durum"
+    )
     k.add_argument("--ajan", action="store_true", help="paket: alt ajan istemi olarak ver")
     k.add_argument("--dosya", default="", help="bulgu: ajan çıktısı dosyası (yoksa stdin)")
     k.add_argument("--ikinci", default="", help="bulgu: ikinci tur çıktı dosyası")
-    k.add_argument("--cevap", action="append", default=[], help='uygula: kişi cevabı "S-xxxxxx=öneri|koru|atla|<metin>"')
+    k.add_argument(
+        "--cevap",
+        action="append",
+        default=[],
+        help='uygula: kişi cevabı "S-xxxxxx=öneri|koru|atla|<metin>"; kayma: "KY-xxxxxx=belge|kod|koru" (MOT-SRG-10c)',
+    )
     k.add_argument(
         "--tur",
         action="store_true",
@@ -895,6 +902,11 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
             return 0
         if a.tur:
             return _sorgula_zincir(a, ayar)
+        if a.eylem == "kayma":  # MOT-SRG-10c: belge ↔ kod kayma raporu, fark başına belge mi kod mu
+            from . import sorgu_kayma
+
+            print(sorgu_kayma.calistir(ayar, Harita.yukle(ayar), a.cevap))
+            return 0
         from . import sorgu
 
         girdi = ""

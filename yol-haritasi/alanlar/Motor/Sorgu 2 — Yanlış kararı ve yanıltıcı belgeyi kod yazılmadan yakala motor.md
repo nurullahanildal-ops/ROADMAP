@@ -61,10 +61,11 @@ kod: MOT-SRG
     - efor:: sonnet-medium
     - oncelik:: P3
     - kanit:: tests/test_sorgu_taze_10b.py 3/3 OK + test_sorgu_taze/test_sorgu/test_sorgu_uygula OK; ruff temiz; mypy temiz; yh sorgula bulgu --taze: sonuç _durum/taze/<kart>.json, sohbete özet+yol, tekilleştirme (no / aynı konu), sorgu.json birleştirme; dosya: motor/yolharitasi/sorgu_taze.py, cli.py, skills/yh/reference/sorgula.md
-  - [ ] **10c** `yh sorgula kayma`: MOT-VRM-5 taramasının dönemsel sunumu, fark başına "belge mi kod mu" sorusu [id:: mot-srg-10c] ^mot-srg-10c
+  - [x] **10c** `yh sorgula kayma`: MOT-VRM-5 taramasının dönemsel sunumu, fark başına "belge mi kod mu" sorusu [id:: mot-srg-10c] ^mot-srg-10c
     - kaynak:: [[F-0038 Bağlamsız gözden geçirme ve belge kod kayma raporu]]
     - efor:: sonnet-medium
     - oncelik:: P3
+    - kanit:: test 7/7 tests/test_sorgu_kayma_10c.py (+sorgu, tetik, kanca 52/52) · dosya: motor/yolharitasi/sorgu_kayma.py · cli.py sorgula kayma · sorgu.oneri dönem önerisi · skills/yh/reference/sorgula.md · ruff/mypy temiz
   - [ ] **10d** Kanıt kuralı: çıktı dosyasının varlığı bitti sayılmaz, test [id:: mot-srg-10d] ^mot-srg-10d
     - kaynak:: [[F-0038 Bağlamsız gözden geçirme ve belge kod kayma raporu]]
     - efor:: sonnet-medium

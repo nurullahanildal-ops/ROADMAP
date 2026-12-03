@@ -77,7 +77,9 @@ def oneri(ayar: Ayar, h: Harita) -> str:
         return f"kilometre taşı tamam ({', '.join(yeni_km[:2])}): `yh sorgula tara` önerilir"
     if fark >= ESIK:
         return f"son taramadan beri {fark} madde bitti (eşik {ESIK}): `yh sorgula tara` önerilir"
-    return ""
+    from .sorgu_kayma import donem_oneri
+
+    return donem_oneri(ayar)  # MOT-SRG-10c: dönemsel kayma raporu
 
 
 def durum(ayar: Ayar) -> str:
