@@ -66,11 +66,12 @@ kod: MOT-KOS
     - oncelik:: P3
     - kanit:: test 10/10 tests/test_denetci_93b.py · etkilenen 64/64 (7 atlandı) · dosya: motor/yolharitasi/denetci.py · dosya: motor/yolharitasi/yuva.py · ruff/mypy temiz · döngüye bağlama MOT-KOS-96
     - bulunan:: 1/1
-  - [ ] **93c** Onarım sınırı: aynı hata iki kez olursa koşu tek ajana iner, sorun açılır, kişiye tek satır uyarı; test [id:: mot-kos-93c] ^mot-kos-93c
+  - [x] **93c** Onarım sınırı: aynı hata iki kez olursa koşu tek ajana iner, sorun açılır, kişiye tek satır uyarı; test [id:: mot-kos-93c] ^mot-kos-93c
     - efor:: sonnet-medium
     - dosyalar:: motor/yolharitasi/denetci.py, tests/test_denetci_93c.py
     - sade:: Bekçi aynı hatayı iki kez çözemezse güvenli kipe geçip haber verir.
     - oncelik:: P3
+    - kanit:: test 7/7 tests/test_denetci_93c.py · test 24/24 denetci 93a+93b+93c · etkilenen 108/108 (esdongu_71c, arac_kullanim_71c, haritaveri_saglik, hat, eklenti, arac_zincir) · dosya: motor/yolharitasi/denetci.py · ruff/mypy temiz
   - [ ] **93d** Açılış kapısı ve rapor: sınama geçmeden ikinci yuva açılmaz; denetleyici ilk paralel işleri izleyip durum çıktısına satır yazar, test [id:: mot-kos-93d] ^mot-kos-93d
     - efor:: sonnet-medium
     - dosyalar:: motor/yolharitasi/denetci.py, motor/yolharitasi/kos.py, skills/yh/reference/kos.md, tests/test_denetci_93d.py

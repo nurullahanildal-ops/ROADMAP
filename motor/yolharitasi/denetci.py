@@ -8,6 +8,9 @@ değil, ilk commit anında yakalanır.
 
 Yoksayılan yollar `paralel_sinir` ile aynı: harita kasası, denetim dışı klasörler, `[paralel] ortak` dosyaları, iş ağacı
 işareti.
+
+93b, sağlık turu (`saglik_turu`); 93c, onarım sınırı (`onarim_siniri`): aynı onarım iki kez gerekirse koşu tek ajana
+iner, sorun açılır, kişiye tek satır uyarı olayı yazılır.
 """
 
 from __future__ import annotations
@@ -250,4 +253,95 @@ def saglik_turu(
         if kod and _kuyruga_al(ayar, kod):
             olay.yaz(ayar.durum_dizini, "saglik_kuyruga", kod=kod)
             rapor.append({"tur": "kuyruga", "kod": kod, "neden": "temizlik", "sonuc": "[ ]"})
+    # MOT-KOS-93c: aynı onarım tekrar ediyorsa koşu tek ajana iner
+    rapor.extend(onarim_siniri(ayar, rapor, saat))
     return rapor
+
+
+# --- MOT-KOS-93c: onarım sınırı -------------------------------------------------------------------------------------
+
+ONARIM_ESIGI = 2  # aynı onarım (tür + madde) bu kadar kez gerekirse koşu tek ajana iner (`[kos] onarim_esigi`)
+ONARIM_DOSYASI = "onarim_sayac.json"
+_ONARIM_DISI = {"kuyruga", "onarim_siniri"}
+
+
+def _onarim_esigi(ayar: Ayar) -> int:
+    try:
+        return max(1, int(ayar.ham.get("kos", {}).get("onarim_esigi", ONARIM_ESIGI)))
+    except (AttributeError, TypeError, ValueError):
+        return ONARIM_ESIGI
+
+
+def _sayac_oku(ayar: Ayar) -> dict[str, dict[str, object]]:
+    import json
+
+    try:
+        v = json.loads((ayar.durum_dizini / ONARIM_DOSYASI).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    return {k: d for k, d in v.items() if isinstance(d, dict)} if isinstance(v, dict) else {}
+
+
+def _sayac_yaz(ayar: Ayar, v: dict[str, dict[str, object]]) -> None:
+    import json
+
+    yol = ayar.durum_dizini / ONARIM_DOSYASI
+    yol.parent.mkdir(parents=True, exist_ok=True)
+    yol.write_text(json.dumps(v, ensure_ascii=False, sort_keys=True) + "\n", encoding="utf-8")
+
+
+def _sorun_ac(ayar: Ayar, kod: str, tur: str, sayi: int, neden: str) -> str:
+    """Tekrar eden onarım için madde üzerinde kayıt sorunu (`borc`: madde bağlanmaz, kutusu değişmez). Madde yoksa ""."""
+    from . import islem
+    from .hata import YhHata
+
+    if not kod:
+        return ""
+    try:
+        r = islem.sorun(
+            ayar, kod, f"Onarım sınırı: {tur} {sayi} kez", "borc", etiket="onarim_siniri",
+            belirti=f"sağlık turu aynı onarımı {sayi} kez yaptı ({tur}: {neden}); koşu tek ajana indi",
+        )
+    except (YhHata, KeyError, OSError):
+        return ""
+    return str(r.get("sorun", ""))
+
+
+def onarim_siniri(
+    ayar: Ayar, rapor: Iterable[dict[str, str]], saat: Callable[[], float] = time.time
+) -> list[dict[str, str]]:
+    """Sağlık turunun onarımlarını (tür + madde) sayar; aynı onarım `ONARIM_ESIGI` kez olunca bir kez: hız `1` yazılır
+    (koşu sonraki dolumda tek ajana iner, kişi `yh kos hiz` ile geri açar), madde varsa üzerinde sorun açılır,
+    `onarim_siniri` olayına kişiye tek satır uyarı yazılır. Döner: tetiklenen uyarı satırları ({tur, kod, neden, sonuc})."""
+    from . import olay, yuva
+
+    esik = _onarim_esigi(ayar)
+    sayac = _sayac_oku(ayar)
+    cikti: list[dict[str, str]] = []
+    degisti = False
+    for r in rapor:
+        tur, kod = r.get("tur", ""), r.get("kod", "").upper()
+        if not tur or tur in _ONARIM_DISI:
+            continue
+        anahtar = f"{tur}|{kod}"
+        d = sayac.setdefault(anahtar, {"sayi": 0})
+        d["sayi"] = sayi = _int(d.get("sayi")) + 1
+        d["son"] = saat()
+        degisti = True
+        if sayi < esik or d.get("tetik"):
+            continue
+        d["tetik"] = saat()
+        onceki = yuva.genislik(ayar)
+        yuva.hiz_yaz(ayar, "1", saat)
+        sid = _sorun_ac(ayar, kod, tur, sayi, r.get("neden", ""))
+        kim = f" {kod}" if kod else ""
+        uyari = (
+            f"onarım sınırı: {tur}{kim} {sayi} kez; koşu tek ajana indi ({onceki}→1)"
+            + (f", sorun {sid}" if sid else "")
+            + " · geri açmak için: yh kos hiz oto"
+        )
+        olay.yaz(ayar.durum_dizini, "onarim_siniri", tur=tur, kod=kod, sayi=sayi, sorun=sid or None, uyari=uyari)
+        cikti.append({"tur": "onarim_siniri", "kod": kod, "neden": f"{tur} {sayi} kez", "sonuc": uyari})
+    if degisti:
+        _sayac_yaz(ayar, sayac)
+    return cikti
