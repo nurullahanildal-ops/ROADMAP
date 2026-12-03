@@ -58,3 +58,4 @@
 - [[Paralel iş ağacında ana kök denetimi işi görmez]] — Paralel koşuda işçi listesi dışındaki dosyalara yazabiliyordu; yazma sınırı hiç 
 - [[Tekrar eden ret testler geçmemiş ; hata önceden varsa `yh ko]] — TASLAK: 3 kez: testler geçmemiş: ; hata önceden varsa `yh kos onceki-test` ile doğrula, 
 - [[Miras alınan test sınıfına eklenen test alt sınıfta da koşar]] — Yeni test kendi dosyasında yeşil, tam testte başka dosyanın alt sınıfında belirl
+- [[Kişiye verilen kopyalama komutu PowerShell sözdiziminde olma]] — Korunan yola (.claude/skills) yazım auto modda reddedildi; kişiye mkdir -p && cp

@@ -93,13 +93,15 @@ Amaç: Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar dur
   - oncelik:: P0
   - sorun:: S-0038
   - kanit:: test: tam takım 1001 testte 2 hata vardı (K-0124 dosya adı); dosya yeniden adlandırıldı, test_kalip+test_bekci+test_kasa_temiz 26/26 OK; ruff temiz; mypy bu makinede çalışmadı (Uygulama Denetimi)
-- [ ] **88** Çözüm: Skill önerisi: «mot-kos» iş türü tekrarlıyor [id:: mot-kos-88] ^mot-kos-88
+- [x] **88** Çözüm: Skill önerisi: «mot-kos» iş türü tekrarlıyor [id:: mot-kos-88] ^mot-kos-88
   - oncelik:: P3
   - sorun:: S-0058
-  - soru:: mot-kos taslağını şu komutla kopyalar mısın: `mkdir -p .claude/skills/mot-kos && cp "C:/Users/USER/AppData/Local/Temp/claude/6d682fdf6c42ab59/a87a6785-49f2-41c2-bcf1-3dae9b40aeb8/scratchpad/skills/mot-kos/SKILL.md" .claude/skills/mot-kos/SKILL.md; onaylıyor musun?
-  - karar:: K-0243
+  - soru:: K-0243'te 'kopyaladım' dendi ama .claude/skills/mot-kos/SKILL.md yok; bash komutu (mkdir -p … && cp) PowerShell'de çalışmamış olabilir. C:\Projeler\yol-haritasi içinde PowerShell'de şunu çalıştırır mısın: New-Item -ItemType Directory -Force .claude\skills\mot-kos | Out-Null; Copy-Item 'C:\Users\USER\AppData\Local\Temp\claude\6d682fdf6c42ab59\a87a6785-49f2-41c2-bcf1-3dae9b40aeb8\scratchpad\skills\mot-kos\SKILL.md' .claude\skills\mot-kos\SKILL.md; Test-Path .claude\skills\mot-kos\SKILL.md  (True çıkmalı); onaylıyor musun?
+  - karar:: K-0244
   - sorun:: S-0059
   - sorun:: S-0061
-  - secenek:: Kopyaladım, ajan doğrulayıp kapatsın
-  - secenek:: .claude/skills için izin kuralı eklerim, ajan kopyalasın
-  - oneri:: Kopyaladım, ajan doğrulayıp kapatsın
+  - secenek:: PowerShell komutunu şimdi çalıştırdım, ajan doğrulayıp kapatsın
+  - secenek:: .claude/skills için Write izin kuralı ekledim, ajan kopyalasın
+  - secenek:: Maddeyi ertele (taslak Temp klasöründe, silinebilir)
+  - oneri:: PowerShell komutunu şimdi çalıştırdım, ajan doğrulayıp kapatsın
+  - kanit:: dosya: .claude/skills/mot-kos/SKILL.md · ölçüm CR sayısı 0 (LF), 59 satır · frontmatter name: mot-kos · taslakla birebir aynı (cmp) · andığı 21 yol denetlendi, eksik 0 · test 8/8 (test_skill_tur_bag_119) · kişi PowerShell ile kopyaladı (K-0244)

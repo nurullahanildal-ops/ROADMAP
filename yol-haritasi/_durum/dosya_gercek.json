@@ -320,5 +320,8 @@
   "skills/yh/reference/rubrik/hazirlik.md",
   "skills/yh/reference/rubrik/varsayim.md",
   "tests/test_sorgu_taze.py"
+ ],
+ "MOT-SRG-12": [
+  "tests/test_sorgu_uygula.py"
  ]
 }

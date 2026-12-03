@@ -719,5 +719,20 @@
 "yol-haritasi/alanlar/Motor/Plan yürütücü — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma.md": "e44f117b5777c936ebfe01f553152e496096a176",
 "yol-haritasi/alanlar/Motor/Sorgu 3 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor.md": "9605a0b3348c884e3d7c97222f06e9d59f153a24",
 "yol-haritasi/sorunlar/S-0060 MOT-BAS-119b Hazır duran rehber taslağını geçici k.md": "?a1a8f77dded82080dd52b4b2602bb4896bb7ddc9"
+},
+"mot-kos-85": {
+"motor/yolharitasi/cli.py": "9d58062d68a5a1dd4ce6fa78e149d4491cf33b41",
+"motor/yolharitasi/sorgu_uygula.py": "a640b5c85c79900bff5159dfce19634f1cc8b75d",
+"skills/yh/reference/sorgula.md": "4d26a82e1d0dfb020f5c1df6e1bc876caf74302d",
+"tests/test_uctan_uca_paralel_72b.py": "21dbf45ba5506f15f8eac75b9313aa182a14c917",
+"yol-haritasi/Roadmap.md": "757b691ab17f83ff6a969d450854cae9a42ccc7a",
+"yol-haritasi/SIMDI.md": "17bed919c94a5328796dde37c55e36050ae93e09",
+"yol-haritasi/_durum/Harita.html": "08c9fae89cbcb131b52bc7aeb449e2dedf0ecddb",
+"yol-haritasi/_durum/ara/mot-kos-88.md": "7fe02e0109a0154d6ea7bcaef9046ac5efbfb22a",
+"yol-haritasi/_durum/dosya_gercek.json": "7831e55325b90d906eef79e0f8626b863a2a47c4",
+"yol-haritasi/_durum/limit.json": "551cf180851b6e57afdab4ec0e175d8e3d94a227",
+"yol-haritasi/_durum/olaylar.jsonl": "6c7bdd50be040f2dd2935191ed491a089270dcf6",
+"yol-haritasi/alanlar/Motor/Plan yürütücü 14 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma.md": "f553abee5e16d67952115a4cab91ddd4c4a3181d",
+"yol-haritasi/alanlar/Motor/Plan yürütücü — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma.md": "7e2ac4d09bd583671472ae0986588243d2c87972"
 }
 }

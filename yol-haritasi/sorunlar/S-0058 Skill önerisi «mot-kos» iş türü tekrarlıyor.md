@@ -3,9 +3,10 @@ tur: sorun
 id: S-0058
 madde: mot-kos-83
 sorun_turu: skill
-durum: acik
+durum: kapali
 tarih: 2026-12-03
 cozum: mot-kos-88
+kapanis: 2026-12-03
 ---
 # S-0058 Skill önerisi: «mot-kos» iş türü tekrarlıyor
 
