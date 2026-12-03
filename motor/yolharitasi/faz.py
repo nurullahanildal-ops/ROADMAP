@@ -10,11 +10,14 @@
 from __future__ import annotations
 
 import re
+import sys
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 from .ayar import Ayar
+from .bicim import Madde
+from .fikir import taslak_satiri
 from .harita import Harita
 from .hata import YhHata
 from .islem import GECERSIZ_AD, ekle, kilometre_ac
@@ -157,6 +160,54 @@ def oku(metin: str) -> tuple[list[Plan], set[str], set[str]]:
     return planlar, karsilanan, hepsi
 
 
+SONRA = re.compile(r" \|\s*sonra\s*(?= \||$)", re.IGNORECASE)
+
+
+def _satir(ham: str) -> tuple[str, dict[str, str]]:
+    """Taslak satırı: `başlık | dosyalar: a, b | sonra | paralel` (yalın `| sonra` = önceki kardeşi bekler)."""
+    return taslak_satiri(SONRA.sub(" | sonra: önceki", ham))
+
+
+def _dosya_alani(al: dict[str, str]) -> dict[str, str]:
+    yollar = [y.strip().strip("`") for y in al.get("dosyalar", "").split(",") if y.strip()]
+    return {"dosyalar": ", ".join(yollar)} if yollar else {}
+
+
+def _tahmin(ayar: Ayar, h: Harita, baslik: str) -> str:
+    """Henüz yazılmamış madde için metin ve komut sinyaliyle dosya tahmini (kardeş geçmişi yok)."""
+    from types import SimpleNamespace
+
+    from . import dosya_tahmin
+
+    sahte = SimpleNamespace(baslik=baslik, alanlar={}, ust=None, kod="", girinti="", alan=SimpleNamespace(maddeler=[]))
+    t = dosya_tahmin.tahmin_et(cast(Madde, sahte), h, dosya_tahmin.izlenen(ayar), dosya_tahmin.Gecmis())
+    y = dosya_tahmin._en_iyi(t)
+    return f"tahmin: {', '.join(y)}" if y else "tahmin çıkmadı"
+
+
+def dosya_kapisi(ayar: Ayar, h: Harita, planlar: list[Plan]) -> tuple[list[str], list[str]]:
+    """MOT-BAS-110b: (eksikler, uyarılar). Yaprak = alt maddesi olmayan madde ya da alt madde; `| dosyalar:` yoksa
+    eksik (tahminiyle). Uyarı: ikinci ve sonraki alt maddede sıra işareti (`| sonra` ya da `| paralel`) yoksa."""
+    eksik: list[str] = []
+    uyari: list[str] = []
+
+    def yaprak(ham: str) -> None:
+        b, al = _satir(ham)
+        if not _dosya_alani(al):
+            eksik.append(f"{b[:60]}: dosya listesi yok, {_tahmin(ayar, h, b)}")
+
+    for p in planlar:
+        for _, baslik, altlar in p.maddeler:
+            if not altlar:
+                yaprak(baslik)
+            for i, a in enumerate(altlar):
+                yaprak(a)
+                b, al = _satir(a)
+                if i and "sonra" not in al and "paralel" not in al:
+                    uyari.append(f"{b[:60]}: kardeş sırası yok (`| sonra` ya da `| paralel`)")
+    return eksik, uyari
+
+
 def uygula(ayar: Ayar, yol: Path, kuru: bool = False) -> dict[str, Any]:
     planlar, karsilanan, hepsi = oku(yol.read_text(encoding="utf-8"))
     eksik = sorted(hepsi - karsilanan, key=lambda k: int(k[1:]))
@@ -170,7 +221,19 @@ def uygula(ayar: Ayar, yol: Path, kuru: bool = False) -> dict[str, Any]:
             h.alan_bul(alan)
         if p.kapi not in ("sirali", "serbest"):
             raise YhHata(f"{p.ad}: kapi sirali | serbest")
-    ozet = {"kilometre": [p.ad for p in planlar if p.ad], "madde": sum(1 + len(a) for p in planlar for _, _, a in p.maddeler)}
+    ozet: dict[str, Any] = {
+        "kilometre": [p.ad for p in planlar if p.ad],
+        "madde": sum(1 + len(a) for p in planlar for _, _, a in p.maddeler),
+    }
+    eksik, uyari = dosya_kapisi(ayar, h, planlar)
+    if eksik:  # MOT-BAS-110b: dosya listesi olmayan yaprak varken hiçbir şey yazılmaz
+        raise YhHata(
+            f"{len(eksik)} yaprakta dosya listesi yok, uygulanmadı (satır sonuna `| dosyalar: a.py, b/`):\n  "
+            + "\n  ".join(eksik)
+        )
+    ozet["uyari"] = uyari
+    for u in uyari:
+        print(f"uyarı: {u}", file=sys.stderr)
     if kuru:
         return ozet
     var = Harita.yukle(ayar).kilometre_bilgi()
@@ -185,9 +248,14 @@ def uygula(ayar: Ayar, yol: Path, kuru: bool = False) -> dict[str, Any]:
                 kilometre_ac(ayar, ad, p.hedef or ad, p.bitti, sira, p.kapi)
             alanlar["kilometre"] = f"[[{ad}]]"
         for alan, baslik, altlar in p.maddeler:
-            ust = ekle(ayar, alan, baslik, alanlar=alanlar)
+            b, al = _satir(baslik)
+            ust = ekle(ayar, alan, b, alanlar=alanlar | _dosya_alani(al) if not altlar else alanlar)
             eklenen.append(ust)
+            onceki = ""
             for a in altlar:
-                eklenen.append(ekle(ayar, None, a, ust=ust))
+                b, al = _satir(a)
+                bag = [onceki] if onceki and "sonra" in al else None
+                onceki = ekle(ayar, None, b, ust=ust, bagimli=bag, alanlar=_dosya_alani(al))
+                eklenen.append(onceki)
     ozet["eklenen"] = eklenen
     return ozet
