@@ -222,7 +222,14 @@ def pid_canli(pid: int) -> bool:
 
 
 class Kilit:
-    """Aynı anda iki yazıcıyı önler. Bayat kilit: sahibi (pid) ölüyse silinir; pid okunamazsa `bayat` sn."""
+    """Aynı anda iki yazıcıyı önler. Bayat kilit: sahibi (pid) ölüyse silinir; pid okunamazsa `bayat` sn.
+
+    Windows (MOT-KOS-83): başkası kilit dosyasını okurken silme WinError 32 verir, silinmeyi bekleyen dosyayı
+    yeniden açma da erişim reddi. İkisi de "meşgul" sayılır, yeniden denenir; silme `silme_suresi` içinde hiç
+    olmazsa dosya boşaltılıp eskitilir: sahibe bağlı kalmaz, sonraki yazıcı bayat diye alır.
+    """
+
+    silme_suresi = 5.0
 
     def __init__(self, durum_dizini: Path, bekle: float = 60.0, bayat: float = 120.0, ad: str = KILIT) -> None:
         self.yol = durum_dizini / ad
@@ -235,9 +242,7 @@ class Kilit:
         son = time.monotonic() + self.bekle
         while True:
             try:
-                self._fd = os.open(self.yol, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
-                os.write(self._fd, str(os.getpid()).encode())
-                return self
+                fd = os.open(self.yol, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
             except FileExistsError:
                 try:
                     if self._bayat_mi():
@@ -245,13 +250,27 @@ class Kilit:
                         continue
                 except FileNotFoundError:
                     continue
-                if time.monotonic() > son:
-                    raise YhHata(f"harita kilitli (başka bir yazıcı çalışıyor): {self.yol}") from None
-                time.sleep(0.05)
+                except OSError:
+                    pass  # Windows: okunuyor / silinmeyi bekliyor; meşgul
+            except PermissionError:
+                pass  # Windows: silinmeyi bekleyen dosya yeniden açılamaz; meşgul
+            else:
+                self._fd = fd
+                try:
+                    os.write(fd, str(os.getpid()).encode())
+                except BaseException:
+                    self.__exit__(None, None, None)
+                    raise
+                return self
+            if time.monotonic() > son:
+                raise YhHata(f"harita kilitli (başka bir yazıcı çalışıyor): {self.yol}") from None
+            time.sleep(0.05)
 
     def _bayat_mi(self) -> bool:
         try:
             pid = int(self.yol.read_text(encoding="utf-8").strip())
+        except FileNotFoundError:
+            raise
         except (OSError, ValueError):
             pid = 0
         if pid > 0:
@@ -259,7 +278,22 @@ class Kilit:
         return time.time() - self.yol.stat().st_mtime > self.bayat
 
     def __exit__(self, tur: type[BaseException] | None, deger: BaseException | None, iz: TracebackType | None) -> None:
-        if self._fd is not None:
-            os.close(self._fd)
-            self._fd = None
-        self.yol.unlink(missing_ok=True)
+        if self._fd is None:
+            return
+        os.close(self._fd)
+        self._fd = None
+        son = time.monotonic() + self.silme_suresi
+        while True:
+            try:
+                self.yol.unlink(missing_ok=True)
+                return
+            except PermissionError:
+                if time.monotonic() > son:
+                    break
+                time.sleep(0.01)
+        try:  # silinemedi: sahipsiz ve eski yap ki sonraki yazıcı bayat sayıp alsın
+            with open(self.yol, "w", encoding="utf-8"):
+                pass
+            os.utime(self.yol, (0, 0))
+        except OSError:
+            pass
