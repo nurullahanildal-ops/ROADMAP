@@ -1,23 +1,23 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %96 (698 / 723 yaprak) · güncellendi 2026-12-03T20:11:23+03:00
+yol-haritasi · %96 (699 / 723 yaprak) · güncellendi 2026-12-03T20:17:27+03:00
 
-▶ **[[Başlangıç hattı 16 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-120b|MOT-BAS-120b]]** Ana oturum yönlendirmesini doğrula ve kapat (korunan yol işi işçiye gitmez) · sırada
-  Motor › Başlangıç hattı (16. parça) › 120 › 120b
+▶ **[[Plan yürütücü 15 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-93c|MOT-KOS-93c]]** Onarım sınırı: aynı hata iki kez olursa koşu tek ajana iner, sorun açılır, kişiye tek satır uyarı; test · sırada
+  Motor › Plan yürütücü (15. parça) › 93 › 93c
 
 ## Sırada
 
-1. [[Başlangıç hattı 16 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-120b|MOT-BAS-120b]] Ana oturum yönlendirmesini doğrula ve kapat (korunan yol işi işçiye gitmez)
-2. [[Plan yürütücü 15 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-93c|MOT-KOS-93c]] Onarım sınırı: aynı hata iki kez olursa koşu tek ajana iner, sorun açılır, kişiye tek satır uyarı; test
-3. [[Plan yürütücü 15 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-93d|MOT-KOS-93d]] Açılış kapısı ve rapor: sınama geçmeden ikinci yuva açılmaz; denetleyici ilk paralel işleri izleyip durum çıktısına satır yazar, test
-4. [[Sinir ağı — Bir iş bitince bütün notlar ve durum dosyaları senkron; madde#^mot-ag-2a|MOT-AG-2a]] Sınama komutlu kilometre son maddede doğrulamaya geçer; kapı geç, koşullu ya da kal der, test
-5. [[Sinir ağı — Bir iş bitince bütün notlar ve durum dosyaları senkron; madde#^mot-ag-2b|MOT-AG-2b]] Komutsuz kilometre eskisi gibi kapanır, devirde sınanmadı uyarısı, test
-6. [[Sinir ağı — Bir iş bitince bütün notlar ve durum dosyaları senkron; madde#^mot-ag-2c|MOT-AG-2c]] Koşullu sonuç kişiye tek soru; bayraklı kapanışta bütünsel sınama önerisi, test
-7. [[Sorgu 2 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-10b|MOT-SRG-10b]] Alt ajan sonucu dosyaya, sohbete özet + yol; bulgu tekilleştirme ve sorgula biçimine birleştirme, test
-8. [[Sorgu 2 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-10c|MOT-SRG-10c]] `yh sorgula kayma`: MOT-VRM-5 taramasının dönemsel sunumu, fark başına "belge mi kod mu" sorusu
-9. [[Sorgu 2 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-10d|MOT-SRG-10d]] Kanıt kuralı: çıktı dosyasının varlığı bitti sayılmaz, test
-10. [[Sorgu 2 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-11a|MOT-SRG-11a]] Ekleme ve sonuç komutları, kanıtsız sonuç yok, test
+1. [[Plan yürütücü 15 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-93c|MOT-KOS-93c]] Onarım sınırı: aynı hata iki kez olursa koşu tek ajana iner, sorun açılır, kişiye tek satır uyarı; test
+2. [[Plan yürütücü 15 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-93d|MOT-KOS-93d]] Açılış kapısı ve rapor: sınama geçmeden ikinci yuva açılmaz; denetleyici ilk paralel işleri izleyip durum çıktısına satır yazar, test
+3. [[Sinir ağı — Bir iş bitince bütün notlar ve durum dosyaları senkron; madde#^mot-ag-2a|MOT-AG-2a]] Sınama komutlu kilometre son maddede doğrulamaya geçer; kapı geç, koşullu ya da kal der, test
+4. [[Sinir ağı — Bir iş bitince bütün notlar ve durum dosyaları senkron; madde#^mot-ag-2b|MOT-AG-2b]] Komutsuz kilometre eskisi gibi kapanır, devirde sınanmadı uyarısı, test
+5. [[Sinir ağı — Bir iş bitince bütün notlar ve durum dosyaları senkron; madde#^mot-ag-2c|MOT-AG-2c]] Koşullu sonuç kişiye tek soru; bayraklı kapanışta bütünsel sınama önerisi, test
+6. [[Sorgu 2 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-10b|MOT-SRG-10b]] Alt ajan sonucu dosyaya, sohbete özet + yol; bulgu tekilleştirme ve sorgula biçimine birleştirme, test
+7. [[Sorgu 2 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-10c|MOT-SRG-10c]] `yh sorgula kayma`: MOT-VRM-5 taramasının dönemsel sunumu, fark başına "belge mi kod mu" sorusu
+8. [[Sorgu 2 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-10d|MOT-SRG-10d]] Kanıt kuralı: çıktı dosyasının varlığı bitti sayılmaz, test
+9. [[Sorgu 2 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-11a|MOT-SRG-11a]] Ekleme ve sonuç komutları, kanıtsız sonuç yok, test
+10. [[Sorgu 2 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-11b|MOT-SRG-11b]] Sorgula bağlantısı: mercek bulgusu kayda, çürüyen varsayım kararı sorgular, test
 
 ## Engelli
 
@@ -27,4 +27,4 @@ yol-haritasi · %96 (698 / 723 yaprak) · güncellendi 2026-12-03T20:11:23+03:00
 
 - [[S-0056 yh kos yazma sınırı aşıldı (motoryolharitasiesdong]] (engel)
 
-Biten / iptal yaprak: 706
+Biten / iptal yaprak: 707

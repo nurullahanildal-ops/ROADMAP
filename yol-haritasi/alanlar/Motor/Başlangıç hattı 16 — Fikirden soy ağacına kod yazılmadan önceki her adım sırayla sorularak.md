@@ -35,7 +35,7 @@ efor: opus-high
   - dosyalar:: motor/yolharitasi/sorgu_uygula.py,tests/test_kapanis_jsonl_120.py
   - sade:: Hiç değişmeyen olay günlüğünden alıntılı bulgu düzeltmeyi kilitlemesin.
   - kanit:: kapanis_engeli .jsonl alıntısında boş döner (K-0246), .md/.json'da K-0202 sürer; tests/test_kapanis_jsonl_120.py 4/4, ilgili 9 test modülü 50 test OK (1 beklenen hata); ruff temiz, mypy temiz
-- [ ] **120b** Ana oturum yönlendirmesini doğrula ve kapat (korunan yol işi işçiye gitmez) [id:: mot-bas-120b] [dependsOn:: mot-bas-120a] ^mot-bas-120b
+- [x] **120b** Ana oturum yönlendirmesini doğrula ve kapat (korunan yol işi işçiye gitmez) [id:: mot-bas-120b] [dependsOn:: mot-bas-120a] ^mot-bas-120b
   - ust:: mot-bas-120
   - kabul:: test_ana_oturum_120 4/4 geçer; korunan yola dokunan madde paketi ana oturumu söyler; kapanış kapısı engel vermez
   - boyut:: S
@@ -43,3 +43,4 @@ efor: opus-high
   - dosyalar:: motor/yolharitasi/kos.py,tests/test_ana_oturum_120.py
   - sade:: Korunan klasöre yazan iş arka plan işçisine değil, kişinin oturumuna gider.
   - oncelik:: P3
+  - kanit:: test_ana_oturum_120 4/4 OK; bağlı 65 dosya 740 test OK (8 atlandı); ruff temiz; mypy 136 dosya temiz; kos.ana_oturum_gerekir + paket korunan maddede 'yürüt: bu sohbet' yazar (test_paket_korunan_maddede_ana_oturum_yazar)

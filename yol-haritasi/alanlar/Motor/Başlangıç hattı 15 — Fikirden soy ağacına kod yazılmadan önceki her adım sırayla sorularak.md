@@ -78,7 +78,7 @@ efor: opus-high
   - oncelik:: P3
   - onay:: kişi 2026-12-03 önceden: onay (panelden, 2026-12-03) (K-0242)
   - kanit:: Bu sohbetin MOT-BAS-119c paketi 'skill: mot-bas · önce oku: .claude/skills/mot-bas/SKILL.md' satırını taşıyor; gerçek kökte uretim_adaylari=[mot-bas 6, mot-kos 15, mot-srg 6], üçünün de SKILL.md'si kurulu, uretim_oner bunları atlar (olcum.py:320); test_skill_tur_bag_119 + test_paket_skill_64c + test_skill_uretim_64b 15 test OK
-- [ ] **120** Sorgu düzeltmesi: Ana oturum gerektiren iş (.claude/skills yazımı) işçiye gidiyor: MOT-BAS-119 ve [id:: mot-bas-120] ^mot-bas-120
+- [x] **120** Sorgu düzeltmesi: Ana oturum gerektiren iş (.claude/skills yazımı) işçiye gidiyor: MOT-BAS-119 ve [id:: mot-bas-120] ^mot-bas-120
   - efor:: sonnet-medium
   - bulundu:: mot-bas-119
   - alinti:: yol-haritasi/_durum/olaylar.jsonl:1178#ef923939

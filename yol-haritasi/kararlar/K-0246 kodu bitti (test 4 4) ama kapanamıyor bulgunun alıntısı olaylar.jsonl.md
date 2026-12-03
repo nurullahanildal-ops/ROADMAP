@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: kisi
 tarih: 2026-12-03
 dugum: mot-bas-120
+uygulandi: 2026-12-03
 ---
 # K-0246 MOT-BAS-120 kodu bitti (test 4/4) ama kapanamıyor: bulgunun alıntısı olaylar.jsonl:1178, yalnız eklenen kayıt; satır hiç değişmez, K-0202 kapısı sonsuza dek kapalı kalır. Nasıl kapansın?
 
