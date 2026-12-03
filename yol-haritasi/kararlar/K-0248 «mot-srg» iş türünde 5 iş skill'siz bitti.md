@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: kisi
 tarih: 2026-12-03
 dugum: mot-srg-17
+uygulandi: 2026-12-03
 ---
 # K-0248 «mot-srg» iş türünde 5 iş skill'siz bitti. Bu tür için skill üretilsin mi?
 

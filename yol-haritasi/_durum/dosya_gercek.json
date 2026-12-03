@@ -375,6 +375,9 @@
  "MOT-KOS-94": [
   "tests/test_belge_test_kurali_94.py"
  ],
+ "MOT-KOS-96": [
+  "motor/yolharitasi/kos.py"
+ ],
  "MOT-SRG-10A": [
   "motor/yolharitasi/sorgu_taze.py",
   "skills/yh/reference/rubrik/anlasilirlik.md",
