@@ -2,7 +2,7 @@
 
 Her adım durumdan türetilir (aynı girdi aynı çıktı); değişmeyen nota dokunulmaz.
 - fikir kartı: `ilerleme: b/t` (kartın `maddeler:` listesi), hepsi bitince `uygulandi: <tarih>`
-- kilometre notu: `ilerleme: b/t`, hepsi bitince `durum: bitti`
+- kilometre notu: `ilerleme: b/t`, hepsi bitince `durum: bitti` (`dogrulama:` komutu varsa `durum: dogrulama`, kmkapi)
 - karar notu: maddelerin `karar::` değeri bu karara işaret ediyorsa `uygulandi: <tarih>` (hepsi bitince)
 - bulundu kaynağı: `bulundu::` ile bağlanan maddeler bitince kaynak maddeye `bulunan:: b/t`
 """
@@ -12,7 +12,7 @@ from __future__ import annotations
 from datetime import date
 from pathlib import Path
 
-from . import bilgi, fikir
+from . import bilgi, fikir, kmkapi
 from .ayar import Ayar
 from .bicim import BITMIS, alan_yaz, link_adi, not_ayristir, not_yaz
 from .devir import kilometre_yuzde
@@ -76,7 +76,17 @@ def kilometreler(ayar: Ayar, h: Harita) -> int:
         if not yol.exists():
             continue
         b, t = kilometre_yuzde(h, ad)
-        say += _tamam(yol, b, t, "durum", "bitti")
+        komut = _on_degeri(yol, kmkapi.DOGRULAMA)
+        if not komut:
+            say += _tamam(yol, b, t, "durum", "bitti")
+            continue
+        if t == 0:  # F-0043 / MOT-AG-2a: sınama komutlu kilometre son maddede `dogrulama`ya geçer, `bitti` değil
+            continue
+        degisti = _yaz(yol, "ilerleme", f"{b}/{t}")
+        say += int(degisti)
+        yeni = kmkapi.zincir_durumu(_on_degeri(yol, "durum"), degisti, True) if b == t else None
+        if yeni is not None:
+            say += int(_yaz(yol, "durum", yeni))
     return say
 
 

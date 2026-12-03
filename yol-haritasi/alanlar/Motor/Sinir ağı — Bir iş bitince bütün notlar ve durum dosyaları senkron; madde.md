@@ -48,11 +48,12 @@ Amaç: Bir iş bitince bütün notlar ve durum dosyaları senkron; madde, sorun,
 - [ ] **2** Kilometre kapısı: bitti tanımı sınanmadan kilometre bitmez [id:: mot-ag-2] ^mot-ag-2
   - kaynak:: [[F-0043 Kilometre kapısı bitti tanımı sınanmadan kilometre bitmez]]
   - efor:: sonnet-medium
-  - [ ] **2a** Sınama komutlu kilometre son maddede doğrulamaya geçer; kapı geç, koşullu ya da kal der, test [id:: mot-ag-2a] ^mot-ag-2a
+  - [x] **2a** Sınama komutlu kilometre son maddede doğrulamaya geçer; kapı geç, koşullu ya da kal der, test [id:: mot-ag-2a] ^mot-ag-2a
     - kaynak:: [[F-0043 Kilometre kapısı bitti tanımı sınanmadan kilometre bitmez]]
     - efor:: opus-high
     - sade:: Ara hedefin sınama komutu varsa son iş bitince çalışır; sonuç geçti, şartlı ya da kaldı.
     - oncelik:: P3
+    - kanit:: test 199/199 + 3 atlandı (24 dosya tek koşu: tests.test_kmkapi_2a 10/10 + kapanış, ağ, kilometre_ac ve belge testleri); ruff temiz; mypy temiz (137 dosya). dosya: motor/yolharitasi/kmkapi.py
   - [ ] **2b** Komutsuz kilometre eskisi gibi kapanır, devirde sınanmadı uyarısı, test [id:: mot-ag-2b] ^mot-ag-2b
     - kaynak:: [[F-0043 Kilometre kapısı bitti tanımı sınanmadan kilometre bitmez]]
     - efor:: sonnet-medium

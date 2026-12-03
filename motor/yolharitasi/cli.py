@@ -42,12 +42,16 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("--kasa", default=".")
     k.add_argument("--harita", default="yol-haritasi")
 
-    k = alt.add_parser("kilometre", help="kilometre taşı notu (faz = kilometre taşı, K-0008)")
-    k.add_argument("ad")
-    k.add_argument("--hedef", required=True)
+    k = alt.add_parser(
+        "kilometre", help="kilometre taşı notu (faz = kilometre taşı, K-0008) | dogrula <ad>: bitti tanımı kapısı (F-0043)"
+    )
+    k.add_argument("ad", help="kilometre adı ya da `dogrula`")
+    k.add_argument("dogrulanacak", nargs="?", default="", help="`dogrula` ile: sınanacak kilometre")
+    k.add_argument("--hedef", default="")
     k.add_argument("--bitti", default="")
     k.add_argument("--sira", type=int)
     k.add_argument("--kapi", default="", choices=("", "sirali", "serbest"))
+    k.add_argument("--dogrulama", default="", help="bitti tanımını sınayan komut; son madde kapanınca kapı (MOT-AG-2a)")
 
     k = alt.add_parser("alan", help="yeni alan notu")
     k.add_argument("kod")
@@ -1451,6 +1455,11 @@ def _sonrasi(a: argparse.Namespace, ayar: Ayar) -> None:
     salt = salt or (a.komut == "devir" and a.yazma)  # devir --yazma dosya yazmaz
     for u in ag.yay(ayar, a.komut, salt=salt):
         print(u, file=sys.stderr)
+    if a.komut in ("bitti", "iptal") and not salt:
+        from . import kmkapi
+
+        for km in kmkapi.bekleyenler(ayar):  # MOT-AG-2a: son madde kapandı, bitti tanımı sınanmayı bekliyor
+            print(f"kilometre {km} sınama bekliyor: yh kilometre dogrula {km}")
     olay.arsivle_gerekirse(ayar.durum_dizini)  # günlük eşiği aştıysa arşive taşır (MOT-VRM-13)
 
 
@@ -1725,8 +1734,22 @@ def _calistir(a: argparse.Namespace, ayar: Ayar) -> int:
         print(f"bağlam %{katman.maliyet_yaz(ayar, a.bayt, a.oturum, a.madde)}")
     elif a.komut == "alan":
         print(islem.alan_ac(ayar, a.kod, a.baslik, a.kategori, a.kilometre, a.efor, a.amac))
+    elif a.komut == "kilometre" and a.ad == "dogrula":
+        from . import kmkapi
+
+        if not a.dogrulanacak:
+            raise YhHata("yh kilometre dogrula <ad>")
+        r = kmkapi.dogrula(ayar, a.dogrulanacak)
+        ad = {"gec": "geç", "kosullu": "koşullu", "kal": "kal"}[r["sonuc"]]
+        print("\n".join([f"kilometre {r['kilometre']}: {ad}", *(f"- {e}" for e in r["eksik"])]))
+        if r["madde"]:
+            print(f"açılan iş: {r['madde']} (bitince kilometre yeniden sınanır)")
+            for u in ag.yay(ayar, "ekle"):
+                print(u, file=sys.stderr)
     elif a.komut == "kilometre":
-        print(islem.kilometre_ac(ayar, a.ad, a.hedef, a.bitti, a.sira, a.kapi))
+        if a.dogrulanacak:
+            raise YhHata(f"kilometre: fazla argüman {a.dogrulanacak!r} (sınama için: yh kilometre dogrula <ad>)")
+        print(islem.kilometre_ac(ayar, a.ad, a.hedef, a.bitti, a.sira, a.kapi, a.dogrulama))
     elif a.komut == "simdi":
         print(gorunum.simdi(Harita.yukle(ayar), _otomatik(a)))
     elif a.komut == "sira" and a.eylem == "duzenle":

@@ -73,6 +73,7 @@ BILINEN_ALANLAR = frozenset(
         "tarif",
         "komut",
         "oturum",
+        "kuyruk",
         "tanim",
         "iskelet",
         "sonmadde",

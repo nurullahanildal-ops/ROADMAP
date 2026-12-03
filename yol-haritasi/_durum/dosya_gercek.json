@@ -376,6 +376,13 @@
   "motor/yolharitasi/denetci.py",
   "tests/test_denetci_93c.py"
  ],
+ "MOT-KOS-93D": [
+  "motor/yolharitasi/denetci.py",
+  "motor/yolharitasi/esdongu.py",
+  "motor/yolharitasi/kos.py",
+  "skills/yh/reference/kos.md",
+  "tests/test_denetci_93d.py"
+ ],
  "MOT-KOS-94": [
   "tests/test_belge_test_kurali_94.py"
  ],

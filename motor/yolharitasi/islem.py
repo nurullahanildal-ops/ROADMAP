@@ -537,8 +537,11 @@ def kilometre_adi(ayar: Ayar, ad: str) -> str:
     raise YhHata(f"kilometre adı belirsiz: {a} ({', '.join(uyan)})")
 
 
-def kilometre_ac(ayar: Ayar, ad: str, hedef: str, bitti_tanimi: str, sira: int | None = None, kapi: str = "") -> Path:
-    """Kilometre taşı notu (§4): bir cümle hedef + bitti tanımı. `sira` + `kapi: sirali` faz kapısı kurar (K-0008)."""
+def kilometre_ac(
+    ayar: Ayar, ad: str, hedef: str, bitti_tanimi: str, sira: int | None = None, kapi: str = "", dogrulama: str = ""
+) -> Path:
+    """Kilometre taşı notu (§4): bir cümle hedef + bitti tanımı. `sira` + `kapi: sirali` faz kapısı kurar (K-0008).
+    `dogrulama`: bitti tanımını sınayan komut; son madde kapanınca kilometre kapıdan geçer (F-0043, `kmkapi`)."""
     ad = GECERSIZ_AD.sub("", " ".join(ad.split())).strip()
     if not ad or not hedef.strip():
         raise YhHata("kilometre: ad ve --hedef gerekli")
@@ -555,6 +558,7 @@ def kilometre_ac(ayar: Ayar, ad: str, hedef: str, bitti_tanimi: str, sira: int |
             "tur: kilometre",
             *([f"sira: {sira}"] if sira is not None else []),
             *([f"kapi: {kapi}"] if kapi else []),
+            *([f"dogrulama: {' '.join(dogrulama.split())}"] if dogrulama.strip() else []),
             "---",
         ]
         not_yaz(yol, [*on, f"# {ad}", "", f"Hedef: {hedef.strip()}", "", f"Bitti: {bitti_tanimi.strip() or '—'}", ""])
