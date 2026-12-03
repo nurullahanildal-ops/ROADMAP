@@ -192,7 +192,7 @@ Canlı koşu sürerken kişi seçtiği maddeyi ikinci sohbette yaptırır; koşu
 
 ## Paralel koşu (F-0052, MOT-KOS-70–72)
 
-`.yolharitasi.toml` içinde `[kos] paralel = N` (varsayılan 1 = bugünkü seri koşu; en çok 3 önerilir). `/yh-kos` ve `/yh-kos gece`
+`.yolharitasi.toml` içinde `[kos] paralel = N` ya da `"oto"` (varsayılan `"oto"`, tavan `[kos] tavan` = 3: çakışmasız iş varsa 2-3 ajan, yoksa 1; seri için `paralel = 1`). `/yh-kos` ve `/yh-kos gece`
 ayrı bir bayrak istemez, sürücü ayarı kendisi okur. N > 1 iken sürücü N yuvada (`yuva-1`…) aynı anda iş yürütür:
 - Her iş kendi git iş ağacında koşar: `.yh-is/<kod>`, dal `yh/is/<KOD>` (açık dalın HEAD'inden). Harita kasası ana kökte tek kalır.
 - Birlikte yalnız çakışmayan işler başlar: ortak `dosyalar` yok, `paralel:: hayir` değil, dosyası bilinmeyen iş tek başına koşar.
@@ -200,7 +200,7 @@ ayrı bir bayrak istemez, sürücü ayarı kendisi okur. N > 1 iken sürücü N 
   Çakışmada birleşim iptal, dal korunur, iş seri (tek başına, ana kökte) yeniden yürür; deneme sayılır.
 - Durum: `yh kos durum` yuva başına bir satır verir. Limit gelince yeni iş başlamaz, yürüyenler biter. Dur isteği aynı şekilde.
 - Önce `yh kos plan --paralel N` kuru ön izleme verir (hiçbir şey başlatmaz); ortalama genişlik < 1,5 ise kazanç yoktur.
-- Kapatma: `paralel = 1` ya da satırı sil. Temiz olmayan iş ağacı silinmez, rapora yazılır.
+- Kapatma: `paralel = 1` (satırı silmek oto kipe döner). Temiz olmayan iş ağacı silinmez, rapora yazılır.
 
 ## Alt ajan sözleşmesi
 
