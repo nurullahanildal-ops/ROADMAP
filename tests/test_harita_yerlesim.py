@@ -88,7 +88,7 @@ class Yerlesim(unittest.TestCase):
         h = self.html()
         parcalar = (
             'class="ust"', 'id="sonbak"', 'id="pano"', 'data-panel="canli" style', 'data-panel="beklenen" style',
-            'data-panel="sorunlar" style', 'data-panel="ilerleme" style', 'id="yol"', 'id="ayrinti"', 'data-panel="gece" style')
+            'data-panel="sorunlar" style', 'id="yol"', 'id="ayrinti"', 'data-panel="ilerleme" style', 'data-panel="gece" style')
         sira = [h.index(x) for x in parcalar]
         self.assertEqual(sira, sorted(sira))
         self.assertEqual(h.count("Detaylar →"), 5)

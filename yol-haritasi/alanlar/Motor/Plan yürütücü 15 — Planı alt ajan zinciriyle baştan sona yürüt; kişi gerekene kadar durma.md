@@ -44,7 +44,7 @@ kod: MOT-KOS
   - dosyalar:: motor/yolharitasi/kos.py, motor/yolharitasi/kanit.py, skills/yh/reference/kos.md, tests/
   - kaynak:: K-0236
   - sade:: Her iş 14 dakikalık tüm testi koşuyordu; artık yalnız ilgili testler, tümü arada bir.
-  - bulunan:: 2/3
+  - bulunan:: 3/3
   - kanit:: test 834/834 etkilenen liste (73 modül, 8 atlandı) · test 13/13 tests/test_test_secimi_92.py · ölçüm tam takım havuz 4 süreç 194 sn, seri 893 sn (önce 853 sn) · dosya: motor/yolharitasi/kos.py · dosya: skills/yh/reference/kos.md · ruff/mypy temiz · iş başına süre medyanı sonraki işlerde kos olcum ile izlenir
 - [ ] **93** Paralel denetleyici: 2. ve 3. ajan çalışırken dosya karışmasını ve hatayı canlı izler, kendiliğinden onarır [id:: mot-kos-93] [dependsOn:: mot-kos-92, mot-kos-84, mot-kos-85, mot-kos-87, mot-kos-89] ^mot-kos-93
   - boyut:: L

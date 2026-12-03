@@ -682,11 +682,11 @@ var PANELLER = [
   ["beklenen", "Senden beklenen", 30, "Cevabını ya da onayını bekleyen sorular; cevaplayınca iş sürer."],
   ["durum", "Nerede kaldık, sırada ne var", 35, "Son biten iş, şimdi yapılan ve sıradaki beş iş."],
   ["sorunlar", "Sorunlar ve dersler", 35, "İşi durduran açık sorunlar; altta geri çevrilen işler ve hatalardan çıkan dersler."],
+  ["yol", "Yol haritası", 70, "Bütün işler dal dal; bir işe tıklayınca ayrıntısı yandaki panelde açılır."],
+  ["ayrinti", "Ayrıntı", 30, "Yol haritasında seçilen işin açıklaması, durumu ve bağlı kararları."],
   ["toplama", "Toplama", 30, "Projede dağınık bulunan işler: her biri için öneri, onayla ya da reddet."],
   ["kosusonu", "Koşu sonu", 30, "Koşu bitince elde kalan: commit'lenmemiş dosyalar, yolda çıkan işler, commit / push düğmeleri."],
   ["ilerleme", "İlerleme", 30, "Bitişe ne kadar kaldı, kilometre taşları ve son yedi günün biten / açılan iş sayıları."],
-  ["yol", "Yol haritası", 70, "Bütün işler dal dal; bir işe tıklayınca ayrıntısı yandaki panelde açılır."],
-  ["ayrinti", "Ayrıntı", 30, "Yol haritasında seçilen işin açıklaması, durumu ve bağlı kararları."],
   ["kararlar", "Kararlar", 50, "Sorulara verilen cevaplar; her biri bir karar notu olarak saklanır."],
   ["gece", "Gece raporu ve limitler", 50, "Son gece koşusunun özeti ve hesapların kullanım limitleri."]];
 
@@ -757,10 +757,12 @@ function yerlesimHtml(veri, z, canli) {
   var paneller = [
     ["canli", '<section class="kutu"><h3>Canlı koşu</h3><div id="canlibant">' + canliBantHtml(canli, p.surucu, simdi, v) + "</div></section>"],
     ["beklenen", kartSar(beklenen(p, v))], ["durum", kartSar(durumPanel(p, v))],
-    ["sorunlar", kartSar(sorunPanel(v))]].concat(v.toplama ? [["toplama", kartSar(toplamaPanel(v))]] : []).concat([
-    ["kosusonu", kartSar(kosuSonu(p))], ["ilerleme", kartSar(ilerlemePanel(p, v))],
+    ["sorunlar", kartSar(sorunPanel(v))],
+    // K-0247: yol + ayrıntı ilk kart satırının hemen altında; yoksa ilk ekrana sığmaz
     ["yol", '<section class="kutu"><h3>Yol haritası</h3><div class="kgovde metro-kolon" id="yol"></div></section>'],
     ["ayrinti", '<section class="kutu"><h3>Ayrıntı</h3><div class="kgovde ayrinti" id="ayrinti"><p class="sade">Bir maddeye tıkla: ayrıntısı burada açılır.</p></div></section>']
+  ].concat(v.toplama ? [["toplama", kartSar(toplamaPanel(v))]] : []).concat([
+    ["kosusonu", kartSar(kosuSonu(p))], ["ilerleme", kartSar(ilerlemePanel(p, v))]
   ]).concat(altSerit(v).slice(1)); // altSerit[0] = 7 günlük özet, İlerleme panelinde
   var sk = SEKME === "komutlar";
   var sekmeler = '<nav class="sekmeler" role="tablist">' + [["pano", "Pano"], ["komutlar", "Komutlar"]].map(function (x) {

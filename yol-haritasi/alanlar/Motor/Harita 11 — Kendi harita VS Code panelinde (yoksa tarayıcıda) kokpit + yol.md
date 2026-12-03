@@ -29,11 +29,11 @@ kod: MOT-HRT
   - bulundu:: mot-kos-78
   - kanit:: test 2070/2070 (tam takım); ruff temiz; mypy temiz; tests.test_harita_sayfa: mock altında gerçek açıcı (webbrowser.get) çağrılmaz; eski kod mock altında gerçek açıcıya ulaşıyordu (mutasyon denemesi); dosya: motor/yolharitasi/harita_sayfa.py, tests/__init__.py
   - bulunan:: 1/1
-- [?] **46** Ekran testi yine kırık: tam takım koşusunda kartlar ve metro ilk ekrana sığmıyor (MOT-HRT-44 sonrası), test [id:: mot-hrt-46] ^mot-hrt-46
+- [x] **46** Ekran testi yine kırık: tam takım koşusunda kartlar ve metro ilk ekrana sığmıyor (MOT-HRT-44 sonrası), test [id:: mot-hrt-46] ^mot-hrt-46
   - kabul:: tests.test_harita_ekran tam takım içinde ve tek başına yeşil
   - boyut:: S
   - efor:: sonnet-medium
-  - dosyalar:: harita/, tests/test_harita_ekran.py
+  - dosyalar:: harita/, tests/test_harita_ekran.py, tests/test_harita_metro_panel.py, tests/test_harita_yerlesim.py
   - sade:: Harita ilk açılışta yine taşıyor; ekran testi kırmızı.
   - bulundu:: mot-kos-92
   - oncelik:: P0
@@ -42,3 +42,5 @@ kod: MOT-HRT
   - secenek:: Düzen kalsın; ekran testi yalnız kartların ilk satırda olmasını denetlesin, metro şartı kalksın
   - secenek:: Kartlar 340 px yerine daha alçak olsun (ör. 260 px), sıra aynı kalsın
   - oneri:: Yol haritası + Ayrıntı ilk kart satırının hemen altına gelsin; Koşu sonu + İlerleme altına insin (sıra testi test_harita_yerlesim de güncellenir)
+  - karar:: K-0247
+  - kanit:: test 256/256 harita+eklenti testleri (test_harita_ekran tek başına 3 kez OK); dosya: harita/kokpit.js — K-0247: yol+ayrıntı ilk kart satırının altında, koşu sonu+ilerleme altta; test_harita_yerlesim sırası ve test_harita_metro_panel sürükleme kaynağı güncellendi; ruff temiz

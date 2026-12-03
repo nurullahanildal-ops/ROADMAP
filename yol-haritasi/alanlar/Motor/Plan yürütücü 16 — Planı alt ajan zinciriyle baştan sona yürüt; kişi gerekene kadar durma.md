@@ -22,6 +22,14 @@ kod: MOT-KOS
   - dosyalar:: .claude/agents/yh-isci.md
   - sade:: İşçiye, listede olmayan dosyaya ilk yazışta işin bir kez genişletildiğini anlatır.
   - oncelik:: P3
+  - soru:: MOT-KOS-91b İşçiye, listede olmayan dosyaya ilk yazışta işin bir kez genişletildiğini anlatır: bu iş korunan dosyaya dokunuyor (.claude/agents/yh-isci.md). Koşu bu işi şimdi yapsın mı; onaylıyor musun? (verilirse maddeye `onay:: kisi` yazılır); onaylıyor musun?
+  - sorun:: S-0067
+  - secenek:: Evet, yap: yh-isci.md yazma sınırı satırında genişletme kuralı var
+  - secenek:: Bekle: .claude/agents/yh-isci.md için önce planı göster
+  - secenek:: Hayır: İşçiye, listede olmayan dosyaya ilk yazışta işin… yapılmasın
+  - oneri:: Evet, yap: yh-isci.md yazma sınırı satırında genişletme kuralı var
+  - karar:: K-0249
+  - onay:: kişi 2026-12-03: Evet, yap: yh-isci.md yazma sınırı satırında genişletme kuralı var (panelden, 2026-12-03) (K-0249)
 - [ ] **91c** Dosya ipucu isabetini yeni koşularda yeniden ölç [id:: mot-kos-91c] [dependsOn:: mot-kos-91b] ^mot-kos-91c
   - ust:: mot-kos-91
   - kabul:: düzeltme sonrası en az 20 kos ölçümünde önerilen∩okunan medyanı > 0 ve ortak=0 oranı %69'un altında; sayılar kanıtta

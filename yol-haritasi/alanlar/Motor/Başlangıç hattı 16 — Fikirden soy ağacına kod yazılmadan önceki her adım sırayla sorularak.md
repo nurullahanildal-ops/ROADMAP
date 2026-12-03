@@ -27,3 +27,17 @@ efor: opus-high
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
   - kanit:: test 62/62 (tests.test_commit_kod_eksik_123 5/5 + koruma'ya bağlı 9 dosya) · dosya: tests/test_commit_kod_eksik_123.py · dosya: motor/yolharitasi/koruma.py · ruff temiz · mypy temiz
+- [ ] **120a** Kapanış kapısında .jsonl olay günlüğü alıntısını muaf tut (K-0246) [id:: mot-bas-120a] ^mot-bas-120a
+  - ust:: mot-bas-120
+  - kabul:: kapanis_engeli alıntı .jsonl ise boş döner, öteki dosyalarda K-0202 engeli sürer; yeni test 2+ durum geçer
+  - boyut:: S
+  - efor:: sonnet-medium
+  - dosyalar:: motor/yolharitasi/sorgu_uygula.py,tests/test_kapanis_jsonl_120.py
+  - sade:: Hiç değişmeyen olay günlüğünden alıntılı bulgu düzeltmeyi kilitlemesin.
+- [ ] **120b** Ana oturum yönlendirmesini doğrula ve kapat (korunan yol işi işçiye gitmez) [id:: mot-bas-120b] [dependsOn:: mot-bas-120a] ^mot-bas-120b
+  - ust:: mot-bas-120
+  - kabul:: test_ana_oturum_120 4/4 geçer; korunan yola dokunan madde paketi ana oturumu söyler; kapanış kapısı engel vermez
+  - boyut:: S
+  - efor:: sonnet-medium
+  - dosyalar:: motor/yolharitasi/kos.py,tests/test_ana_oturum_120.py
+  - sade:: Korunan klasöre yazan iş arka plan işçisine değil, kişinin oturumuna gider.
