@@ -330,6 +330,12 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("--yeni", default="", help="durum: kuyrukta | yapılıyor | çözüldü")
     k.add_argument("--kanit", default="")
     k.add_argument("--madde", default="")
+    k = alt.add_parser("varsayim", help="varsayım: ekle <metin> --test … | sonuc V-NNNN dogrulandi|curudu --kanit … | liste")
+    k.add_argument("eylem", choices=("ekle", "sonuc", "liste"))
+    k.add_argument("arg", nargs="*", default=[], help="ekle: metin · sonuc: V-NNNN dogrulandi|curudu")
+    k.add_argument("--test", default="", help="ekle: en ucuz test")
+    k.add_argument("--dayanan", action="append", default=[], help="ekle: dayanan karar / madde (K-NNNN | <ID>)")
+    k.add_argument("--kanit", default="", help="sonuc: kanıt (kanıtsız durum değişmez)")
     k = alt.add_parser("ikinci", help="ikinci ajan: canlı koşuya karşı çakışma denetimi (--denetle; kokpit Ajan başlat düğmesi)")
     k.add_argument("id")
     k.add_argument("--denetle", action="store_true", help="yalnız denetim: red / uyarı yazar, başlatmaz")
@@ -590,6 +596,27 @@ def _iste(a: argparse.Namespace, ayar: Ayar) -> int:
     return 0
 
 
+def _varsayim(a: argparse.Namespace, ayar: Ayar) -> int:
+    """Varsayım kaydı (MOT-SRG-11a): ekle / sonuc / liste."""
+    from . import varsayim
+
+    try:
+        if a.eylem == "liste":
+            for v in varsayim.liste(ayar):
+                print(varsayim.satir(v))
+        elif a.eylem == "ekle":
+            v, yeni = varsayim.ekle(ayar, " ".join(a.arg), a.test, a.dayanan)
+            print(f"{'varsayım eklendi' if yeni else 'varsayım zaten açık'}: {varsayim.satir(v)}")
+        else:
+            if len(a.arg) != 2:
+                raise varsayim.VarsayimHatasi("kullanım: yh varsayim sonuc V-NNNN dogrulandi|curudu --kanit \"…\"")
+            print(f"sonuç yazıldı: {varsayim.satir(varsayim.sonuc(ayar, a.arg[0], a.arg[1], a.kanit))}")
+    except varsayim.VarsayimHatasi as e:
+        print(f"yh: {e}", file=sys.stderr)
+        return 1
+    return 0
+
+
 def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
     """Y2 komutları: beyin, süzgeç, yeniden planlama, devir, dosya, bilgi, fikir."""
     from . import beyin, bilgi, devir, dosya, fikir, suzgec, yeniden
@@ -687,6 +714,8 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
                 print(f"{k.id} ({k.tarih}, {k.kaynak}) {k.soru} → {k.cevap}")
     elif a.komut == "iste":
         return _iste(a, ayar)
+    elif a.komut == "varsayim":
+        return _varsayim(a, ayar)
     elif a.komut == "ikinci":
         import json as _json
 

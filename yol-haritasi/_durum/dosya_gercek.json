@@ -427,6 +427,12 @@
   "skills/yh/reference/sorgula.md",
   "tests/test_sorgu_kayma_10c.py"
  ],
+ "MOT-SRG-10D": [
+  "motor/yolharitasi/islem.py",
+  "motor/yolharitasi/kanit.py",
+  "skills/yh/reference/kos.md",
+  "tests/test_kanit_dosya_basladi_10d.py"
+ ],
  "MOT-SRG-12": [
   "tests/test_sorgu_uygula.py"
  ],

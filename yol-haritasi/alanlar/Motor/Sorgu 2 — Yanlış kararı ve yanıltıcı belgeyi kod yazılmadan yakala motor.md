@@ -75,11 +75,12 @@ kod: MOT-SRG
   - kaynak:: [[F-0047 Varsayım kaydı]]
   - sade:: Kararların dayandığı varsayımlar bir listede tutulur ve nasıl sınanacağı yazılır.
   - efor:: sonnet-medium
-  - [ ] **11a** Ekleme ve sonuç komutları, kanıtsız sonuç yok, test [id:: mot-srg-11a] ^mot-srg-11a
+  - [x] **11a** Ekleme ve sonuç komutları, kanıtsız sonuç yok, test [id:: mot-srg-11a] ^mot-srg-11a
     - kaynak:: [[F-0047 Varsayım kaydı]]
     - sade:: Varsayım listeye eklenir, sınanınca kanıtla doğrulandı ya da çürüdü olur.
     - efor:: sonnet-medium
     - oncelik:: P3
+    - kanit:: test 6/6 tests/test_varsayim_11a.py (+cli_esleme, readme, eklenti, sorgu, hat_bolum OK); ruff temiz; mypy temiz; dosya: motor/yolharitasi/varsayim.py · motor/yolharitasi/cli.py · skills/yh/reference/sorgula.md
   - [ ] **11b** Sorgula bağlantısı: mercek bulgusu kayda, çürüyen varsayım kararı sorgular, test [id:: mot-srg-11b] ^mot-srg-11b
     - kaynak:: [[F-0047 Varsayım kaydı]]
     - efor:: opus-high
