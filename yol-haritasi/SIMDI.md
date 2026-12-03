@@ -1,7 +1,7 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %98 (717 / 725 yaprak) · güncellendi 2026-12-03T21:38:07+03:00
+yol-haritasi · %98 (717 / 725 yaprak) · güncellendi 2026-12-03T21:48:36+03:00
 
 ▶ Sırada hazır madde yok.
 
