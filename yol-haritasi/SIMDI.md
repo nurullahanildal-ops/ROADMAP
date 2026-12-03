@@ -1,15 +1,14 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %98 (712 / 723 yaprak) · güncellendi 2026-12-03T21:22:00+03:00
+yol-haritasi · %98 (713 / 723 yaprak) · güncellendi 2026-12-03T21:23:46+03:00
 
-▶ **[[Çekirdek 3 — motorun çekirdeği#^mot-cek-16a|MOT-CEK-16a]]** Saf puan fonksiyonu, ayar eşiği ve atıf satırı, test · sırada
-  Motor › Çekirdek (3. parça) › 16 › 16a
+▶ **[[Çekirdek 3 — motorun çekirdeği#^mot-cek-16b|MOT-CEK-16b]]** Denetim ve sağlıkta eşik üstü alt maddesiz madde için plan önerisi, test · sırada
+  Motor › Çekirdek (3. parça) › 16 › 16b
 
 ## Sırada
 
-1. [[Çekirdek 3 — motorun çekirdeği#^mot-cek-16a|MOT-CEK-16a]] Saf puan fonksiyonu, ayar eşiği ve atıf satırı, test
-2. [[Çekirdek 3 — motorun çekirdeği#^mot-cek-16b|MOT-CEK-16b]] Denetim ve sağlıkta eşik üstü alt maddesiz madde için plan önerisi, test
+1. [[Çekirdek 3 — motorun çekirdeği#^mot-cek-16b|MOT-CEK-16b]] Denetim ve sağlıkta eşik üstü alt maddesiz madde için plan önerisi, test
 
 ## Kişi kararı bekliyor
 
@@ -23,4 +22,4 @@ yol-haritasi · %98 (712 / 723 yaprak) · güncellendi 2026-12-03T21:22:00+03:00
 
 - [[S-0056 yh kos yazma sınırı aşıldı (motoryolharitasiesdong]] (engel)
 
-Biten / iptal yaprak: 720
+Biten / iptal yaprak: 721

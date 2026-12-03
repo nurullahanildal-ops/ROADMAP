@@ -491,5 +491,11 @@
   "motor/yolharitasi/beyin.py",
   "motor/yolharitasi/soruyas.py",
   "tests/test_soru_yas.py"
+ ],
+ "MOT-VRM-20B": [
+  "motor/yolharitasi/kanca.py",
+  "motor/yolharitasi/kos.py",
+  "motor/yolharitasi/soruyas.py",
+  "tests/test_soru_hatirlat_20b.py"
  ]
 }
