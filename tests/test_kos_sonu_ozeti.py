@@ -30,6 +30,10 @@ class SonuOzetiTesti(KasaTesti):
         metinler = [s["metin"] for s in o["satirlar"]]  # type: ignore[attr-defined]
         self.assertIn("Birinci iş düzgün: 1 dosya commit'lenmemiş.", metinler)
         self.assertIn("Hiçbir işe bağlı olmayan 2 dosya commit'lenmemiş.", metinler)
+        # panel satırı açınca dosyaları listeler (tık editörde açar); yolda çıkan satırlarda dosya alanı yok
+        dosya = {s["metin"]: s.get("dosyalar") for s in o["satirlar"]}  # type: ignore[attr-defined]
+        self.assertEqual(dosya["Birinci iş düzgün: 1 dosya commit'lenmemiş."], ["a/x.py"])
+        self.assertEqual(dosya["Hiçbir işe bağlı olmayan 2 dosya commit'lenmemiş."], ["b/y.py", "c/z.py"])
 
     def test_dosya_tek_ise_sayilir_kasa_ise_yazilmaz(self) -> None:
         """MOT-HRT-43: iki iş aynı dosyayı istese de tek satır (commit düğmesiyle aynı sahip); harita kasası işe yazılmaz."""
@@ -51,6 +55,7 @@ class SonuOzetiTesti(KasaTesti):
         metin = [s["metin"] for s in o["satirlar"]]  # type: ignore[attr-defined]
         self.assertEqual(len(metin), 1)
         self.assertTrue(metin[0].startswith("Kişisel bilgi var, commit düğmesi atlar: b/ev.txt ("), metin[0])
+        self.assertEqual(o["satirlar"][0]["dosyalar"], ["b/ev.txt"])  # type: ignore[index]
 
     def test_yolda_cikanlar_sorun_ret_commit_hatasi_soru(self) -> None:
         k = [
