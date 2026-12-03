@@ -677,5 +677,33 @@
 "yol-haritasi/alanlar/Motor/Başlangıç hattı 15 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak.md": "65f0088e248dfdc954f4fea54592e34cfdc98b4c",
 "tests/test_hat_amac_tur_sonu_75b.py": "?ded792cba647b199a0e5242f90b8d700bb0da514",
 "tests/test_oto_yuva_75a.py": "?136c5078e638bd8762401e48d8031f51ea86a8f4"
+},
+"mot-kos-86": {
+"commands/yh-kos.md": "445a96d577ee1ad4cec4ca02d9a85821faf2afe3",
+"motor/yolharitasi/brandkit_devir.py": "e0f53bea71314f4f11be414e4d5fc8a12954d1b1",
+"motor/yolharitasi/cli.py": "1338183d65fba954ec83c3682435df4a8c4fe2ca",
+"motor/yolharitasi/faz.py": "2f0f4148ee29fcf96c0eed590ec186b917d206ea",
+"motor/yolharitasi/fikir.py": "d004496e6d8222d059112490f388d987d9912557",
+"motor/yolharitasi/ice.py": "4a8ae4da82fc51dc43c2ca3999c79a51483ccfbd",
+"motor/yolharitasi/olay.py": "e47d78556177027f2a199a2cfae6dcda9c7cabee",
+"motor/yolharitasi/sahiplik.py": "de20f64eb0b24c33b072f05586c514b189ec422e",
+"motor/yolharitasi/yuva.py": "f47c29de4788fb9214c6c6578091581ca2ecfc31",
+"skills/yh/reference/kos.md": "40ad671e9e621bb263ecfbfe303ef4f9bd787a12",
+"tests/test_faktor.py": "517149ec3b0c67acc9ad06900609b41ac4546d22",
+"tests/test_faktor_akis.py": "150b350bda38e415012b35bc4d0d1a8b1275aa06",
+"tests/test_faz.py": "6e49dcc0da5b3f4f593cdb41e50d0e276494be85",
+"tests/test_fikir.py": "633e39006a174fde8e11ae721d158143903b6b02",
+"tests/test_hat.py": "c55d5753faf33658b0c9416df6838993b685cc62",
+"tests/test_kanca_sikistirma.py": "dc01b66852d332c89e1b7505b0a33cc435bf75fe",
+"tests/test_serit.py": "9a0cfa17a2ca1464b5fcdc28e3fb646ab09f0838",
+"yol-haritasi/Bitiş.md": "0242a9a7afbe2020cb1429e915172d8bdf78382d",
+"yol-haritasi/Roadmap.md": "34f9333e7687f42efb922eb688604185ce0c2d8f",
+"yol-haritasi/SIMDI.md": "5d6561eb536e24d30df9cc562d13d304dcff838b",
+"yol-haritasi/_durum/Harita.html": "9411e048701d11923707b1f39c88f25ea4a0574c",
+"yol-haritasi/_durum/dosya_gercek.json": "733bef43dc3542b127c03a353aa57de33551bab0",
+"yol-haritasi/_durum/olaylar.jsonl": "ea51d9b904304b44d542fb91fc30a6f09c3266a8",
+"yol-haritasi/alanlar/Motor/Plan yürütücü 15 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma.md": "d1ae8f6bcbce4864a8dc6cc779f730f5271d635d",
+"tests/test_hat_amac_tur_sonu_75b.py": "?ded792cba647b199a0e5242f90b8d700bb0da514",
+"tests/test_oto_yuva_75a.py": "?136c5078e638bd8762401e48d8031f51ea86a8f4"
 }
 }

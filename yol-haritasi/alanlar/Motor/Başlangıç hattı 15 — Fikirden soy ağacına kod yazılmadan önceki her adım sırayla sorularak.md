@@ -41,3 +41,4 @@ efor: opus-high
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
   - kanit:: dosya: tests/test_miras_onlem_118.py · test 2/2 · ruff temiz · mypy 129 dosya temiz · not: tam testte test_paralel_guvence_78 yük altında kararsız (tek başına 12/12 yeşil), maddeyle ilgisiz
+  - bulunan:: 1/1

@@ -65,6 +65,9 @@
   "motor/yolharitasi/esdongu.py",
   "tests/test_paralel_guvence_78.py"
  ],
+ "MOT-BAS-118": [
+  "tests/test_miras_onlem_118.py"
+ ],
  "MOT-BAS-71A": [
   "motor/yolharitasi/arac_sinyal.py",
   "tests/test_arac_sinyal_71a.py"

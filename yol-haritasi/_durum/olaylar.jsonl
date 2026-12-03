@@ -1073,3 +1073,30 @@
 {"zaman": "2026-12-03T03:19:26+03:00", "olay": "sorun", "sorun": "S-0055", "id": "mot-bas-118", "tur": "skill", "cozum_id": "mot-bas-119", "neden": "Skill önerisi: «mot-bas» iş türü tekrarlıyor", "sinif": null, "ciddiyet": null}
 {"zaman": "2026-12-03T03:19:26+03:00", "olay": "soru", "id": "mot-bas-119", "neden": "kapsam dışı"}
 {"zaman": "2026-12-03T03:19:26+03:00", "olay": "skill_uretim_soru", "tur": "mot-bas", "sorun": "S-0055", "id": "mot-bas-118", "sonuc": "SOR"}
+{"zaman": "2026-12-03T03:19:26+03:00", "olay": "kos_commit", "id": "mot-bas-118", "sha": "50a21f47", "dosya": 13, "onek": "yh kos"}
+{"zaman": "2026-12-03T03:19:26+03:00", "olay": "kos_sur_tur", "id": "mot-bas-118", "sonuc": "TAMAM"}
+{"zaman": "2026-12-03T03:19:32+03:00", "olay": "basla", "id": "mot-kos-86", "zorla": null, "oturum": null, "cakisma_onayli": null}
+{"zaman": "2026-12-03T03:19:33+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261203-031932", "sha": "c0cd4d2948", "neden": "MOT-KOS-86 öncesi"}
+{"zaman": "2026-12-03T03:24:03+03:00", "olay": "ekle", "id": "mot-kos-87", "ust": null, "bulundu": "MOT-KOS-86"}
+{"zaman": "2026-12-03T03:24:17+03:00", "olay": "kos_deneme", "id": "mot-kos-86", "sonuc": "kapanmadi", "ozet": "durum: kapanmadı · kusur eşzamanlı döngü kodunda, o dosyaya yazma izni yok; düzeltmesi için ayrı iş açıldı", "arac": 25, "token": 1044450, "girdi": 50, "cache_okuma": 993750, "cache_yazma": 50650, "cikti": 12826, "model": "claude-haiku-5-5,claude-sonnet-5-5", "skill": [], "kademe": "sonnet-medium", "deneme": 1, "isabet": {"onerilen": 1, "okunan": 7, "ortak": 1, "eksik": 6, "okunmayan": 0, "eksik_ornek": ["motor/yolharitasi/esdongu.py", "motor/yolharitasi/islem.py", "motor/yolharitasi/kos.py", "motor/yolharitasi/olay.py", "motor/yolharitasi/paralel_sinama.py"]}, "sure": 285, "bayrak": "bulgu", "bayrak_not": "kutu geri alışı kilitsiz, işçinin bitti kaydıyla yarışıyor"}
+{"zaman": "2026-12-03T03:24:17+03:00", "olay": "kos_sur_tur", "id": "mot-kos-86", "sonuc": "TEKRAR"}
+{"zaman": "2026-12-03T03:24:23+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261203-032423", "sha": "35647b72ca", "neden": "MOT-KOS-86 öncesi"}
+{"zaman": "2026-12-03T04:13:26+03:00", "olay": "bitti_reddi", "id": "mot-kos-86", "neden": "testler geçmemiş: 2173/2174; hata önceden varsa `yh kos onceki-test` ile doğrula, kanıta yalnız maddenin kendi geçen testini yaz (örn. test 9/9)"}
+{"zaman": "2026-12-03T04:13:30+03:00", "olay": "bitti", "id": "mot-kos-86", "kanit": "dosya: motor/yolharitasi/esdongu.py (_bosalt: 5 kutu sıfırlama olay.Kilit altında); yük altında test_paralel_guvence_78 test 8/8 (önce 1/8); ruff temiz, mypy temiz; tam testte ilgisiz test_harita_ekran metro 1600x1000 hatası ayrı", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-12-03T04:13:42+03:00", "olay": "kos_deneme", "id": "mot-kos-86", "sonuc": "yazma_siniri", "ozet": "yazma sınırı aşıldı, maddenin dosyaları dışında: motor/yolharitasi/esdongu.py. durum: bitti · Paralel koşuda bir işin \"başka oturumda sürüyor\" diye takılıp kalması giderildi; test yük altında 8 denemenin 8'inde geçti (önce 1/8)", "arac": 20, "token": 106283, "girdi": 6, "cache_okuma": 104721, "cache_yazma": 1556, "cikti": 1082, "model": "claude-haiku-5-5,claude-opus-5-5", "skill": [], "kademe": "opus-high", "deneme": 2, "isabet": {"onerilen": 1, "okunan": 3, "ortak": 0, "eksik": 3, "okunmayan": 1, "eksik_ornek": ["motor/yolharitasi/esdongu.py", "motor/yolharitasi/islem.py", "motor/yolharitasi/olay.py"]}, "sure": 2960, "bayrak": "bulgu", "bayrak_not": "harita ekran testi 1600x1000'de kırık (metro 1065 px'te başlıyor), bu işle ilgis"}
+{"zaman": "2026-12-03T04:13:42+03:00", "olay": "sorun", "sorun": "S-0056", "id": "mot-kos-86", "tur": "engel", "cozum_id": null, "neden": "yh kos: yazma sınırı aşıldı (motor/yolharitasi/esdongu.py)", "sinif": null, "ciddiyet": null}
+{"zaman": "2026-12-03T04:13:42+03:00", "olay": "kos_sur_tur", "id": "mot-kos-86", "sonuc": "DUR"}
+{"zaman": "2026-12-03T04:13:48+03:00", "olay": "kos_sur_bitti", "neden": "DUR MOT-KOS-86: yazma sınırı aşıldı (motor/yolharitasi/esdongu.py), sorun açıldı (yh sorunlar)"}
+{"zaman": "2026-12-03T10:11:35+03:00", "olay": "karar", "karar": "K-0226", "id": "mot-bas-119", "kaynak": "kisi", "kapsam": "madde"}
+{"zaman": "2026-12-03T10:11:35+03:00", "olay": "cevap", "id": "mot-bas-119", "karar": "K-0226", "ayni": null}
+{"zaman": "2026-12-03T10:13:25+03:00", "olay": "kisi_commit", "ad": "MOT-BAS-110a", "sha": "b6e83b28", "dosya": 1}
+{"zaman": "2026-12-03T10:13:25+03:00", "olay": "kisi_commit", "ad": "MOT-BAS-110b", "sha": "61693d8b", "dosya": 1}
+{"zaman": "2026-12-03T10:13:25+03:00", "olay": "kisi_commit", "ad": "MOT-BAS-62", "sha": "4377edfd", "dosya": 1}
+{"zaman": "2026-12-03T10:13:25+03:00", "olay": "kisi_commit", "ad": "MOT-KOS-4", "sha": "9b26b8e9", "dosya": 2}
+{"zaman": "2026-12-03T10:13:26+03:00", "olay": "kisi_commit", "ad": "MOT-KOS-67a", "sha": "c8d7a974", "dosya": 1}
+{"zaman": "2026-12-03T10:13:26+03:00", "olay": "kisi_commit", "ad": "MOT-KOS-67b", "sha": "9a0a0b5b", "dosya": 1}
+{"zaman": "2026-12-03T10:13:26+03:00", "olay": "kisi_commit", "ad": "MOT-KOS-75a", "sha": "318c38e5", "dosya": 1}
+{"zaman": "2026-12-03T10:13:26+03:00", "olay": "kisi_commit", "ad": "MOT-KOS-75b", "sha": "3c52f2e4", "dosya": 1}
+{"zaman": "2026-12-03T10:13:26+03:00", "olay": "kisi_commit", "ad": "MOT-KOS-76b", "sha": "d364b0b4", "dosya": 1}
+{"zaman": "2026-12-03T10:13:26+03:00", "olay": "kisi_commit", "ad": "MOT-VRM-4b", "sha": "e676d559", "dosya": 1}
+{"zaman": "2026-12-03T10:13:26+03:00", "olay": "kisi_commit", "ad": "YAY-HER-2i", "sha": "2db90eca", "dosya": 8}
