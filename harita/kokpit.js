@@ -55,6 +55,19 @@ function kod(m) {
   return ac("madde", m.kod, '<b class="kod">' + esc(m.kod) + "</b>") + " " + esc(m.baslik);
 }
 
+// Dosya bağlantısı: tık eklentiye gider, eklenti yalnız depo içindeki var olan dosyayı editörde açar.
+function dosyaAc(yol, ic) {
+  return '<a href="#" class="dosyaac" data-yol="' + esc(yol) + '" title="Dosyayı editörde aç">' + (ic === undefined ? esc(yol) : ic) + "</a>";
+}
+
+// Kaçışlanmış metindeki dosya yolları (uzantılı: a/b.py, x.md …) tıklanır bağlantı olur; kalan metin aynen kalır.
+var DOSYA_RE = /(^|[\s(,;:'`])((?:[A-Za-z0-9_.À-ɏ-]+\/)*[A-Za-z0-9_À-ɏ-][A-Za-z0-9_.À-ɏ-]*\.(?:py|js|mjs|ts|tsx|json|jsonl|md|html|css|toml|ya?ml|txt|ps1|sh|svg|cfg|ini))(?=$|[\s),;:'`]|\.(?:\s|$))/g;
+function dosyaBagla(escMetin) {
+  return String(escMetin == null ? "" : escMetin).replace(DOSYA_RE, function (_, on, yol) {
+    return on + '<a href="#" class="dosyaac" data-yol="' + yol + '" title="Dosyayı editörde aç">' + yol + "</a>";
+  });
+}
+
 // Senden beklenen: madde adı yerine kısa açıklama (sade, yoksa temiz başlık); kod yalnız ipucunda, tık notu açar.
 function aciklama(m) {
   return '<a href="#" class="ac" data-tur="madde" data-ref="' + esc(m.kod) + '" title="' + esc(m.kod) + ' notunu aç">' +
@@ -397,6 +410,12 @@ function kosuSonu(p) {
   });
   var o = sat.map(function (s) {
     var m = s.kod ? ac("madde", s.kod, esc(s.metin)) : esc(s.metin);
+    var ds = s.dosyalar || [];
+    if (ds.length) { // satır açılınca dosyalar listelenir; dosya tıkı editörde açar, metin tıkı işin tanımını gösterir
+      return '<details class="kdosya"><summary>' + esc(s.metin) + ' <span class="sade">' + esc(s.ne_yapmali) + "</span></summary><ul>" +
+        (s.kod ? "<li>" + ac("madde", s.kod, "İşin tanımı (" + esc(s.kod) + ")") + "</li>" : "") +
+        ds.map(function (y) { return "<li>" + dosyaAc(y) + "</li>"; }).join("") + "</ul></details>";
+    }
     return m + ' <span class="sade">' + esc(s.ne_yapmali) + "</span>";
   });
   var dg = (k.dugmeler || []).map(function (d) {
@@ -786,7 +805,7 @@ var BITTI = "x-";
 
 function maddeHtml(m, cocuk, burada) {
   var kendi = '<button type="button" class="mad" data-kod="' + esc(m.kod) + '" title="' + esc(durumAdi(m)) + '">' +
-    (DURUM[durumAnahtar(m)] || "☐") + " " + kodDuz(m) + "</button> " + ac("madde", m.kod, "↗") +
+    (DURUM[durumAnahtar(m)] || "☐") + " " + kodDuz(m) + "</button> " + ac("madde", m.kod, "↗").replace('class="ac"', 'class="ac vsac"') +
     (m.kod === burada ? ' <span class="burada">◀ Buradasın</span>' : "");
   return "<li>" + kendi + (cocuk ? "<ul>" + cocuk + "</ul>" : "") + "</li>";
 }
@@ -1075,7 +1094,7 @@ function maddeAciklamaHtml(v, kodu) {
       return '<li><input type="checkbox" disabled' + (bitti ? " checked" : "") + "> " + esc(o) + "</li>";
     }).join("") + "</ul></div>";
   }
-  if (a.kanit) g += "<p><b>Kanıt:</b> " + esc(a.kanit) + "</p>";
+  if (a.kanit) g += "<p><b>Kanıt:</b> " + dosyaBagla(esc(a.kanit)) + "</p>";
   if (a.onay) g += "<p><b>Onay:</b> " + esc(a.onay) + "</p>";
   var alt = liste.filter(function (c) { return c.ust === kodu; });
   if (alt.length) g += "<div><b>Alt adımlar (" + alt.filter(function (c) { return c.durum === "x"; }).length + "/" + alt.length + "):</b><ul class=\"malt-liste\">" +
@@ -1142,7 +1161,7 @@ function cekmeceHtml(veri, kodu) {
     }).join("") + "</ul></div>";
   }
   [["kanit", "Kanıt"], ["onay", "Onay (kim, ne zaman, hangi sözle)"]].forEach(function (x) {
-    if (a[x[0]]) g += "<p><b>" + x[1] + ":</b> " + esc(a[x[0]]) + "</p>";
+    if (a[x[0]]) g += "<p><b>" + x[1] + ":</b> " + (x[0] === "kanit" ? dosyaBagla(esc(a[x[0]])) : esc(a[x[0]])) + "</p>";
   });
   var TUR = { kararlar: "karar", sorunlar: "sorun", dersler: "ders" };
   [["bagimli", "Bağımlı"]].forEach(function (x) {
@@ -1189,7 +1208,7 @@ if (typeof document !== "undefined" && document.addEventListener) {
   });
 }
 
-if (typeof module !== "undefined") module.exports = { gezintiYeni: gezintiYeni, gezintiBagla: gezintiBagla, gezintiGeri: gezintiGeri, gezintiIleri: gezintiIleri, gezintiSonuc: gezintiSonuc, komutlarHtml: komutlarHtml, sekmeYap: sekmeYap, yerlesimHtml: yerlesimHtml, buradaKod: buradaKod, PANELLER: PANELLER, panelGenislik: panelGenislik, metroAgacHtml: metroAgacHtml, maddeAciklamaHtml: maddeAciklamaHtml, canliBantHtml: canliBantHtml, beklemeHtml: beklemeHtml, sorunBaslik: sorunBaslik, soruTemiz: soruTemiz, cevaplananHtml: cevaplananHtml, beyinVarYap: beyinVarYap, ustSerit: ustSerit, mdCiz: mdCiz, bagSlug: bagSlug, bolumeKay: bolumeKay, araSonucHtml: araSonucHtml, okuyucuHtml: okuyucuHtml, geriHtml: geriHtml, sonBakisHtml: sonBakisHtml, suzgecHtml: suzgecHtml, kokpitHtml: kokpitHtml, yolHtml: yolHtml, metroHtml: metroHtml, metroHatHtml: metroHatHtml, hatCekmeceHtml: hatCekmeceHtml, metroCekmeceHtml: metroCekmeceHtml, cekmeceHtml: cekmeceHtml, toplamaPanel: toplamaPanel, esc: esc };
+if (typeof module !== "undefined") module.exports = { gezintiYeni: gezintiYeni, gezintiBagla: gezintiBagla, gezintiGeri: gezintiGeri, gezintiIleri: gezintiIleri, gezintiSonuc: gezintiSonuc, komutlarHtml: komutlarHtml, sekmeYap: sekmeYap, yerlesimHtml: yerlesimHtml, buradaKod: buradaKod, PANELLER: PANELLER, panelGenislik: panelGenislik, metroAgacHtml: metroAgacHtml, maddeAciklamaHtml: maddeAciklamaHtml, canliBantHtml: canliBantHtml, beklemeHtml: beklemeHtml, sorunBaslik: sorunBaslik, soruTemiz: soruTemiz, cevaplananHtml: cevaplananHtml, beyinVarYap: beyinVarYap, ustSerit: ustSerit, mdCiz: mdCiz, bagSlug: bagSlug, bolumeKay: bolumeKay, araSonucHtml: araSonucHtml, okuyucuHtml: okuyucuHtml, geriHtml: geriHtml, sonBakisHtml: sonBakisHtml, suzgecHtml: suzgecHtml, kokpitHtml: kokpitHtml, yolHtml: yolHtml, metroHtml: metroHtml, metroHatHtml: metroHatHtml, hatCekmeceHtml: hatCekmeceHtml, metroCekmeceHtml: metroCekmeceHtml, cekmeceHtml: cekmeceHtml, toplamaPanel: toplamaPanel, esc: esc, dosyaBagla: dosyaBagla, dosyaAc: dosyaAc, kosuSonu: kosuSonu, maddeHtml: maddeHtml, hatAdi: hatAdi };
 if (typeof window !== "undefined") {
   // Sayfa betikleri bu adları window üzerinden çağırır; w: tipli olmayan window (yeni genel ad açılmaz).
   (function (w) {
@@ -1199,6 +1218,7 @@ if (typeof window !== "undefined") {
     w.metroAgacHtml = metroAgacHtml;
     w.maddeAciklamaHtml = maddeAciklamaHtml;
     w.buradaKod = buradaKod;
+    w.hatAdi = hatAdi;
     w.PANELLER = PANELLER;
     w.panelGenislik = panelGenislik;
     w.beyinVarYap = beyinVarYap;
