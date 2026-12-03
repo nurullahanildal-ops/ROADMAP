@@ -58,7 +58,7 @@ class KosIslemTest(unittest.TestCase):
     def test_onay_penceresi_oneriyi_gosterir_onaylaninca_uygular(self) -> None:
         with tempfile.TemporaryDirectory() as t:
             r = self.kur(t, ad="commit", secim="Commit et")
-        self.assertEqual(r["cagri"], [["commit", "oneri"], ["commit", "uygula"]])
+        self.assertEqual(r["cagri"], [["commit", "oneri"], ["commit", "uygula"], ["uret"]], "uygulamadan sonra harita yenilenir")
         self.assertEqual(len(r["pencere"]), 1)
         self.assertIn("2 madde, 1 sahipsiz", r["pencere"][0][1])
         self.assertEqual(r["pencere"][0][2], "Commit et")
@@ -81,7 +81,7 @@ class KosIslemTest(unittest.TestCase):
     def test_depo_onerisiz_onayla_ac(self) -> None:
         with tempfile.TemporaryDirectory() as t:
             r = self.kur(t, ad="depo", secim="Özel depo aç")
-        self.assertEqual(r["cagri"], [["depo", "ac"]])
+        self.assertEqual(r["cagri"], [["depo", "ac"], ["uret"]])
         self.assertEqual(len(r["pencere"]), 1)
 
     def test_bilinmeyen_ad_yok_sayilir(self) -> None:

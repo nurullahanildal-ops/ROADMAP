@@ -78,7 +78,8 @@ global.ac();tut({duraklat:{kod:"A-1"}});tut({devam:{kod:"A-1"}});tut({duraklat:{
             c = json.loads(node(betik, str(EXT)))
         except AssertionError:
             self.skipTest("activate imzası bu sınamaya uymuyor")
-        self.assertEqual(c[:2], [["duraklat", "A-1"], ["devam", "A-1"]])
+        self.assertEqual([x for x in c if x[-1] != "uret"][:2], [["duraklat", "A-1"], ["devam", "A-1"]])
+        self.assertIn(["K", "uret"], c, "düğmeden sonra harita kendiliğinden yenilenir")
         self.assertNotIn(["duraklat", "a b"], c)
 
     def test_html_tiklama_mesaj_gonderir(self) -> None:

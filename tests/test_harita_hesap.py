@@ -53,7 +53,8 @@ ext.activate({subscriptions:[]},vscode,(k,a,cb)=>{sira.push(["ara",a.slice(5,8)]
 vscode.ac();tut({hesap:{ad:".claude-ikinci",kod:"A-1"}});tut({hesap:{ad:"yok",kod:"A-1"}});
 console.log(JSON.stringify([sira,path.join(ev,".claude-x-ikinci")]));"""
         sira, dizin = json.loads(node(betik, str(EXT)))
-        self.assertEqual(sira, [["ara", ["ara", "A-1", "hesap geçişi: .claude-ikinci hesabına geçildi"]], ["terminal", {"CLAUDE_CONFIG_DIR": dizin}, 'claude "/yh A-1"', False]])
+        self.assertEqual(sira, [["ara", ["ara", "A-1", "hesap geçişi: .claude-ikinci hesabına geçildi"]], ["terminal", {"CLAUDE_CONFIG_DIR": dizin}, 'claude "/yh A-1"', False],
+                                ["ara", ["uret"]]])  # terminal açıldıktan sonra harita yenilenir (ara kayıt panele gelsin)
 
     def test_sayfa_tiklamayi_postaya_cevirir(self) -> None:
         self.assertIn('classList.contains("hesapgec")', HTML.read_text(encoding="utf-8"))
