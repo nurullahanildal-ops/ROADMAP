@@ -30,7 +30,9 @@ pre,code,img,svg,table{max-width:100%}pre{white-space:pre-wrap}
 .serit summary{cursor:pointer;font-weight:600}.serit .cubuk{display:inline-block;width:120px;margin-left:8px;vertical-align:middle}
 .serit ul{margin:4px 0;padding-left:18px;list-style:none}.mad{all:unset;cursor:pointer}.mad:hover{text-decoration:underline}
 .mad.calisiyor{animation:yan 1s steps(2) infinite;font-weight:700}@keyframes yan{50%{opacity:.35}}
-.burada{background:#fc3;color:#000;border-radius:4px;padding:0 6px;font-size:12px}
+.burada{background:#fc3;color:#000;border-radius:4px;padding:0 6px;font-size:12px;cursor:pointer}.burada:hover{filter:brightness(1.1);text-decoration:underline}.burada-rozet{cursor:pointer}
+.kosdugme .bsure{margin-left:6px;opacity:.8;font-variant-numeric:tabular-nums}.ksonuc{font-size:12px}
+.dosyaac{font-family:var(--vscode-editor-font-family,monospace);font-size:.95em}.kdosya summary{cursor:pointer}.kdosya ul{margin:4px 0 2px}
 .cekmece{position:fixed;top:0;right:0;width:min(420px,90vw);height:100%;overflow:auto;box-sizing:border-box;padding:12px 16px;background:var(--yh-pan);color:var(--yh-fg);border-left:1px solid var(--yh-kenar);box-shadow:-4px 0 12px #0003}
 .mod{margin:0 0 6px;text-align:right}.mod button{cursor:pointer}.mhat{overflow-x:auto;padding:4px 0}.hist{cursor:pointer}.hist:hover .hat-ad{text-decoration:underline}.hist:focus-visible{outline:1px solid var(--vscode-focusBorder,#0b62c4)}
 .metro h2{font-size:13px;letter-spacing:.12em;text-transform:uppercase;opacity:.7;margin:22px 0 8px}
@@ -215,6 +217,23 @@ body.ilk .pano>.panel:nth-child(2){animation-delay:.03s}body.ilk .pano>.panel:nt
     Array.prototype.forEach.call(document.querySelectorAll(".mist.secili"), function (x) { if (x.scrollIntoView) x.scrollIntoView({ block: "nearest", inline: "center" }); });
     if (!yeni.madde && ayrintiGorunur()) { var ay0 = document.getElementById("ayrinti"); if (ay0 && ay0.querySelector(".maciklama")) ay0.innerHTML = '<p class="sade">Bir maddeye tıkla: ayrıntısı burada açılır.</p>'; }
   }
+  // Maddeyi göster: metro ağacında dalı seçilir, görev tanımı Ayrıntı panelinde (yoksa çekmecede) açılır, oraya kayılır.
+  // Madde haritada yoksa false (çağıran notu editörde açar).
+  function maddeGoster(kod) {
+    var m = son && (son.yol || []).filter(function (x) { return x.kod === kod; })[0];
+    if (!m) return false;
+    var ay = document.getElementById("ayrinti");
+    if (ayrintiGorunur() && ay) {
+      if (!ds.klasik && window.metroAgacHtml) metroSec({ ana: m.ana || "Genel", alan: window.hatAdi(m.alan), madde: kod });
+      else ay.innerHTML = window.maddeAciklamaHtml(son, kod);
+      if (ay.scrollIntoView) ay.scrollIntoView({ block: "nearest" });
+    } else {
+      var c = document.getElementById("cekmece");
+      c.innerHTML = window.cekmeceHtml(son, kod);
+      if (c.scrollIntoView) c.scrollIntoView({ block: "nearest" });
+    }
+    return true;
+  }
   // Panel düzeni (MOT-HRT-29b): sıra, boyut (genişlik % / yükseklik px), gizli. VS Code'da eklenti çalışma alanında
   // saklar (pencere kapanınca da kalır); tarayıcıda localStorage. Dar ekranda (<900px) paneller tam genişlik.
   var duzenGeldi = false;
@@ -378,6 +397,17 @@ body.ilk .pano>.panel:nth-child(2){animation-delay:.03s}body.ilk .pano>.panel:nt
     var d = new Date(); e.textContent = "güncellendi " + ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2);
     e.classList.remove("taze"); void e.offsetWidth; e.classList.add("taze");
   }
+  var kosSon = {}; // koşu sonu düğmesinin son sonucu (ad -> {ok, metin})
+  function ksonucUygula() {
+    Object.keys(kosSon).forEach(function (ad) {
+      var ks = kosSon[ad];
+      Array.prototype.forEach.call(document.querySelectorAll('button.kosdugme[data-islem="' + ad.replace(/"/g, "") + '"]'), function (b) {
+        var kd0 = b.parentNode, sn = kd0 && kd0.querySelector(".ksonuc");
+        if (kd0 && !sn) { sn = document.createElement("span"); sn.className = "sade ksonuc"; kd0.appendChild(sn); }
+        if (sn) sn.textContent = " " + (ks.ok ? "✓ " : "✗ ") + String(ks.metin || "").split("\n")[0].slice(0, 140);
+      });
+    });
+  }
   var ilkCizim = true;
   function ciz(v) {
     var y0 = window.scrollY || 0, yz = yaziAl();
@@ -391,6 +421,7 @@ body.ilk .pano>.panel:nth-child(2){animation-delay:.03s}body.ilk .pano>.panel:nt
     durumUygula();
     uykuUygula();
     guncelYaz();
+    ksonucUygula();
     if (!kaydirIlk && y0) window.scrollTo(0, y0);
   }
   document.addEventListener("keydown", function (e) { // Esc: en üstteki açık katman kapanır
@@ -453,7 +484,9 @@ body.ilk .pano>.panel:nth-child(2){animation-delay:.03s}body.ilk .pano>.panel:nt
       var ks = d.kosislemsonuc;
       Array.prototype.forEach.call(document.querySelectorAll('button.kosdugme[data-islem="' + String(ks.ad).replace(/"/g, "") + '"]'), function (b) {
         b.disabled = false; b.classList.remove("gidiyor"); b.title = String(ks.metin || "");
+        var sy = b.querySelector(".bsure"); if (sy) sy.remove();
       });
+      kosSon[String(ks.ad)] = ks; ksonucUygula(); // sonuç düğmenin yanında; yeniden çizimde de kalır
       return;
     }
     if (d.canlidurum !== undefined) { // canlı madde değişince metro/yol yeniden çizilir (Buradasın taşınır); ds.metro seçimi korunur
@@ -468,6 +501,10 @@ body.ilk .pano>.panel:nth-child(2){animation-delay:.03s}body.ilk .pano>.panel:nt
     if (d.canli !== undefined) canliKod = d.canli || "";
     if (d.sonbak !== undefined) { sonbakOz = d.sonbak; sonbakUygula(); }
     if (d.veri) ciz(d.veri); else isaretle();
+    if (d.goster) { // kenar kokpitten tık: madde tanımı açılır ("burada" = aktif madde)
+      var gk = d.goster === "burada" ? window.buradaKod(son || {}, canliD) : String(d.goster);
+      if (gk && !maddeGoster(gk) && vs) vs.postMessage({ ac: { tur: "madde", ref: gk } });
+    }
   });
   document.addEventListener("input", function (e) {
     var t = e.target;
@@ -519,6 +556,15 @@ body.ilk .pano>.panel:nth-child(2){animation-delay:.03s}body.ilk .pano>.panel:nt
       return;
     }
     if (pg) { duzen().gizli[pg.getAttribute("data-panel")] = true; duzenUygula(); duzenKaydet(); return; }
+    var bur = t.closest ? t.closest(".burada, .burada-rozet") : null;
+    if (bur && son) { // Buradasın: aktif maddenin tanımı açılır (canlı koşu varsa canlı madde)
+      e.preventDefault(); e.stopPropagation();
+      var bk = window.buradaKod(son, canliD);
+      if (bk && !maddeGoster(bk) && vs) vs.postMessage({ ac: { tur: "madde", ref: bk } });
+      return;
+    }
+    var da = t.closest ? t.closest(".dosyaac") : null;
+    if (da) { e.preventDefault(); if (vs) vs.postMessage({ dosya: { yol: da.getAttribute("data-yol") } }); return; }
     var mi = t.closest ? t.closest(".mist") : null;
     if (mi) { // Metro ağacı: ana dal -> alt dallar -> maddeler -> açıklama
       var cur = metroSecili();
@@ -547,9 +593,11 @@ body.ilk .pano>.panel:nth-child(2){animation-delay:.03s}body.ilk .pano>.panel:nt
     if (ogb) { if (ogb.disabled) return; gez = ogb.classList.contains("okgeri") ? window.gezintiGeri(gez) : window.gezintiIleri(gez); okuCiz(window.gezintiSonuc(gez)); return; }
     if (t.classList.contains("okkapat")) { canliAcik = false; gez = window.gezintiYeni(); document.getElementById("okuyucu").innerHTML = ""; return; }
     var a = t.closest ? t.closest(".ac") : null;
-    if (a) { // Tıkla aç: VS Code paneli notu ilgili satırda açar
+    if (a) { // Madde bağlantısı görev tanımını panelde gösterir; "VS Code'da aç" (vsac) ve haritada olmayan madde notu editörde açar
       e.preventDefault();
-      if (vs) vs.postMessage({ ac: { tur: a.getAttribute("data-tur"), ref: a.getAttribute("data-ref") } });
+      var atur = a.getAttribute("data-tur"), aref = a.getAttribute("data-ref");
+      if (atur === "madde" && !a.classList.contains("vsac") && maddeGoster(aref)) return;
+      if (vs) vs.postMessage({ ac: { tur: atur, ref: aref } });
       return;
     }
     if (t.classList.contains("soruGez")) { // Soru gezinmesi: 1/N
@@ -586,6 +634,7 @@ body.ilk .pano>.panel:nth-child(2){animation-delay:.03s}body.ilk .pano>.panel:nt
     if (t.classList.contains("kosdugme")) { // Koşu sonu düğmesi: eklenti önce ne olacağını gösterir, onay penceresi açar (MOT-HRT-34b)
       if (t.disabled) return;
       t.disabled = true; t.classList.add("gidiyor");
+      var sa = document.createElement("span"); sa.className = "bsure"; sa.setAttribute("data-bas", String(Date.now() / 1000)); t.appendChild(sa); // geçen süre (saniyede bir)
       if (vs) vs.postMessage({ kosislem: { ad: t.getAttribute("data-islem") } });
       else { t.disabled = false; t.classList.remove("gidiyor"); t.title = "yalnız VS Code panelinde çalışır"; }
       return;
@@ -645,6 +694,7 @@ body.ilk .pano>.panel:nth-child(2){animation-delay:.03s}body.ilk .pano>.panel:nt
       b.setAttribute("data-tema", koyu ? "acik" : "koyu");
     } else if (t.classList.contains("kapat")) c.innerHTML = "";
   });
+  if (vs) vs.postMessage({ hazir: true }); // eklenti son hâli ve bekleyen "göster" isteğini gönderir
   if (g) return ciz(JSON.parse(g.textContent));
   fetch("../yol-haritasi/_durum/harita.json").then(function (r) { return r.json(); }).then(ciz);
 })();
