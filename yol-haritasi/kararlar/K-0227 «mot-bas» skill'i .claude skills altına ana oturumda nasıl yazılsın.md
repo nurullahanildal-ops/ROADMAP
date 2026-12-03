@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: kisi
 tarih: 2026-12-03
 dugum: mot-bas-119
+uygulandi: 2026-12-03
 ---
 # K-0227 «mot-bas» skill'i `.claude/skills/` altına ana oturumda nasıl yazılsın?
 

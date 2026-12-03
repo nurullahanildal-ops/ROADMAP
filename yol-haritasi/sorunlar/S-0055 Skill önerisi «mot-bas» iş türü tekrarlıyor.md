@@ -3,9 +3,10 @@ tur: sorun
 id: S-0055
 madde: mot-bas-118
 sorun_turu: skill
-durum: acik
+durum: kapali
 tarih: 2026-12-03
 cozum: mot-bas-119
+kapanis: 2026-12-03
 ---
 # S-0055 Skill önerisi: «mot-bas» iş türü tekrarlıyor
 

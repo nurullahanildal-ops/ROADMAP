@@ -3,9 +3,10 @@ tur: sorun
 id: S-0064
 madde: mot-srg-13a
 sorun_turu: skill
-durum: acik
+durum: kapali
 tarih: 2026-12-03
 cozum: mot-srg-17
+kapanis: 2026-12-03
 ---
 # S-0064 Skill önerisi: «mot-srg» iş türü tekrarlıyor
 

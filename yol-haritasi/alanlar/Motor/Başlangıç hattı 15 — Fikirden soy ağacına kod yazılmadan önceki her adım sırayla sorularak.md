@@ -68,7 +68,7 @@ efor: opus-high
   - karar:: K-0240
   - onay:: kişi 2026-12-03: Evet, yap: dosya var, LF, frontmatter name: mot-bas (panelden, 2026-12-03) (K-0240)
   - kanit:: dosya: .claude/skills/mot-bas/SKILL.md · ölçüm CR sayısı 0 (LF) · frontmatter name: mot-bas · taslaktaki 27 yol ve 8 yh komutu denetlendi, eksik 0 · kaynak eski oturum scratchpad taslağı; tek düzeltme sablon_oku yeri ayar.py
-- [ ] **119c** mot-bas skill'inin pakete bağlandığını uçtan uca kanıtla, S-0055'i kapat [id:: mot-bas-119c] [dependsOn:: mot-bas-119b] ^mot-bas-119c
+- [x] **119c** mot-bas skill'inin pakete bağlandığını uçtan uca kanıtla, S-0055'i kapat [id:: mot-bas-119c] [dependsOn:: mot-bas-119b] ^mot-bas-119c
   - ust:: mot-bas-119
   - kabul:: açık bir MOT-BAS maddesinin paketi 'skill: mot-bas · önce oku: .claude/skills/mot-bas/SKILL.md' taşır; uretim_oner mot-bas için öneri vermez; S-0055 kapalı; commit kişiye soruldu
   - boyut:: S
@@ -77,6 +77,7 @@ efor: opus-high
   - sade:: Yeni rehberin gerçekten işçilere verildiğini görüp skill önerisi sorununu kapat.
   - oncelik:: P3
   - onay:: kişi 2026-12-03 önceden: onay (panelden, 2026-12-03) (K-0242)
+  - kanit:: Bu sohbetin MOT-BAS-119c paketi 'skill: mot-bas · önce oku: .claude/skills/mot-bas/SKILL.md' satırını taşıyor; gerçek kökte uretim_adaylari=[mot-bas 6, mot-kos 15, mot-srg 6], üçünün de SKILL.md'si kurulu, uretim_oner bunları atlar (olcum.py:320); test_skill_tur_bag_119 + test_paket_skill_64c + test_skill_uretim_64b 15 test OK
 - [ ] **120** Sorgu düzeltmesi: Ana oturum gerektiren iş (.claude/skills yazımı) işçiye gidiyor: MOT-BAS-119 ve [id:: mot-bas-120] ^mot-bas-120
   - efor:: sonnet-medium
   - bulundu:: mot-bas-119
