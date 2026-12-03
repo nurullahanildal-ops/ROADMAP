@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import re
+from pathlib import Path
 from typing import Any
 
 from . import bilgi
@@ -23,6 +24,9 @@ MERCEKLER = {
     "on-olum": "Ön-ölüm: proje 6 ay sonra battı. Bu kararlardan hangisi en olası sebep? Neden?",
     "varsayim": "Varsayım saldırısı: yük taşıyan kararın dayandığı doğrulanmamış varsayım hangisi? En ucuz test nedir?",
 }
+# süzgeçten geçen mercekler: ajan merceklerine ek olarak `/yh-soru` teşhis bulgusu (MOT-SRG-20; kanıt olaylar.jsonl satırı)
+SUZGEC_MERCEKLERI = (*MERCEKLER, "teshis")
+GUNLUK = "olaylar.jsonl"  # çıplak `olaylar.jsonl:<satır>` kanıtı durum dizinindeki canlı günlüğe çözülür
 _KANIT = re.compile(r"^(?P<yol>[^:\n]+?):(?P<satir>\d+)$")
 _KARAR_ID = re.compile(r"\bK-\d+\b")
 _YAN_CUMLE = re.compile(r"[.;()\n]")
@@ -150,12 +154,20 @@ def bulgulari_oku(cikti: str) -> list[dict[str, Any]]:
     return [b for b in veri if isinstance(b, dict)] if isinstance(veri, list) else []
 
 
+def _kanit_yolu(ayar: Ayar, yol_yazi: str) -> Path:
+    """Kanıt yolu kasa kökünden; kökte olmayan çıplak `olaylar.jsonl` durum dizinindeki günlüktür (teşhis özeti kısa yazar)."""
+    yol = (ayar.kok / yol_yazi).resolve()
+    if yol_yazi == GUNLUK and not yol.is_file():
+        return (ayar.durum_dizini / GUNLUK).resolve()
+    return yol
+
+
 def kanit_gecerli(ayar: Ayar, kanit: str) -> bool:
     """`dosya:satır`: dosya kasa içinde var ve satır dosyada var."""
     e = _KANIT.match(kanit.strip())
     if e is None:
         return False
-    yol = (ayar.kok / e["yol"].strip()).resolve()
+    yol = _kanit_yolu(ayar, e["yol"].strip())
     try:
         yol.relative_to(ayar.kok.resolve())
     except ValueError:
@@ -177,7 +189,7 @@ def kanit_dosyasi_var(ayar: Ayar, kanit: str) -> bool:
     yol_yazi = (e["yol"] if e else yazi).strip()
     if not yol_yazi:
         return False
-    yol = (ayar.kok / yol_yazi).resolve()
+    yol = _kanit_yolu(ayar, yol_yazi)
     try:
         yol.relative_to(ayar.kok.resolve())
     except ValueError:
@@ -190,7 +202,7 @@ def suz(ayar: Ayar, ham: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], li
     kabul: list[dict[str, Any]] = []
     dusen: list[tuple[dict[str, Any], str]] = []
     for b in ham:
-        if str(b.get("mercek")) not in MERCEKLER:
+        if str(b.get("mercek")) not in SUZGEC_MERCEKLERI:
             dusen.append((b, "mercek geçersiz"))
         elif str(b.get("onem")) not in ONEMLER:
             dusen.append((b, "önem geçersiz"))
