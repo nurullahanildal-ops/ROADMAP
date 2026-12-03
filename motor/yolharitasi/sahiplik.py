@@ -107,10 +107,18 @@ def paralel_acik(ayar: Ayar | None) -> bool:
     return yuva.genislik(ayar) > 1
 
 
-def cakisma(m: Madde, x: Madde, ortak_say: list[str] | None = None, paralel: bool = False) -> str | None:
+def cakisma(
+    m: Madde,
+    x: Madde,
+    ortak_say: list[str] | None = None,
+    paralel: bool = False,
+    tahmin: dict[str, list[str]] | None = None,
+) -> str | None:
     """İki madde aynı anda `[/]` olamaz mı. `paralel` kapalıyken: aynı alan ya da ortak dosya / klasör (eski kural).
     `paralel` açıkken (MOT-KOS-67b): `paralel:: hayir` herkesle çakışır; birinde `dosyalar::` yoksa herkesle çakışır; ikisi de
-    dosya bilgiliyse alan önemsiz, yalnız ortak dosya / klasör çakışır (`ortak_say` = `[paralel] ortak`, sayılmaz)."""
+    dosya bilgiliyse alan önemsiz, yalnız ortak dosya / klasör çakışır (`ortak_say` = `[paralel] ortak`, sayılmaz).
+    `tahmin` (MOT-KOS-76a): kesin `dosyalar::` yoksa seçim tahmini (`dosya_tahmin.json`) dosya bilgisi sayılır; tahminle
+    başlayan iş gerçekte başkasının dosyasına yazarsa sürücü onu birleştirmez, seri sıraya döndürür (78c / is_birlestir)."""
     from .sira import dosyalar
 
     a, b = dosyalar(m), dosyalar(x)
@@ -119,10 +127,12 @@ def cakisma(m: Madde, x: Madde, ortak_say: list[str] | None = None, paralel: boo
             return f"aynı alan ({m.alan.kod or m.alan.yol.stem})"
         eski = _ortak_yol(a, b)
         return f"aynı dosya ({eski})" if eski else None
-    for y in (m, x):
+    t = tahmin or {}
+    a, b = a or t.get(m.kod, []), b or t.get(x.kod, [])
+    for y, liste in ((m, a), (x, b)):
         if paralel_hayir(y):
             return f"paralel:: hayir ({y.kod})"
-        if not dosyalar(y):
+        if not liste:
             return f"dosya bilgisi yok ({y.kod})"
     skip = [p.strip().replace("\\", "/").strip("/").lstrip("./") for p in (ortak_say or [])]
     ak = [p for p in a if p.strip("/").lstrip("./") not in skip]
@@ -160,18 +170,26 @@ def engel(
     sahip_m = s.get(m.id, "")
     if m.kutu == "/" and sahip_m != sid and not devral and not kapanmis(ayar, sahip_m, olaylar, saat):
         return f"{m.kod} başka oturumda sürüyor (oturum {s.get(m.id, '')[:8]}); yalnız sahibi kapanınca devralınır"
+    paralel = paralel_acik(ayar)
+    tahmin = _tahmin(ayar) if paralel and not cakisma_onayli else None
     for x in yapilanlar(h):
         if x is m:
             continue
         sahip = s.get(x.id, "")
         if sahip == sid:
             return f"aynı anda tek [/]: bu oturumda {x.kod} yapılıyor (önce bitti / sorun)"
-        neden = None if cakisma_onayli else cakisma(m, x, ortak_dosyalar(ayar), paralel_acik(ayar))
+        neden = None if cakisma_onayli else cakisma(m, x, ortak_dosyalar(ayar), paralel, tahmin)
         if neden:
             if kapanmis(ayar, sahip, olaylar, saat):
                 return f"{m.kod} başlatılamaz: {x.kod} ile {neden}; {x.kod} sahibi kapanmış, önce onu devral (yh basla {x.kod})"
             return f"{m.kod} başlatılamaz: {x.kod} ile {neden}, o iş başka oturumda sürüyor (oturum {sahip[:8]})"
     return None
+
+
+def _tahmin(ayar: Ayar) -> dict[str, list[str]]:
+    from .dosya_tahmin import tahmin_oku
+
+    return tahmin_oku(ayar)
 
 
 def devralinacak(ayar: Ayar, h: Harita, m: Madde, oturum: str | None = None) -> str | None:
