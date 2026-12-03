@@ -8,13 +8,13 @@ from yolharitasi import bilgi, olay, sorgu, sorgu_tara
 
 
 class SorguTaraTesti(KasaTesti):
-    def test_on_gecis(self) -> None:
-        self.assertEqual(list(sorgu_tara.GECISLER), list("ABCDEFGHIJ"))
-        self.assertEqual(len(sorgu_tara.GECIS_FONKSIYONLARI), 10)
+    def test_on_bir_gecis(self) -> None:
+        self.assertEqual(list(sorgu_tara.GECISLER), list("ABCDEFGHIJK"))
+        self.assertEqual(len(sorgu_tara.GECIS_FONKSIYONLARI), 11)
 
     def test_tara_bulgu_biçimi_ve_kanit(self) -> None:
         s = sorgu_tara.tara(self.ayar, self.harita())
-        self.assertEqual(set(s["sayim"]), set("ABCDEFGHIJ"))
+        self.assertEqual(set(s["sayim"]), set("ABCDEFGHIJK"))
         for b in s["bulgular"]:
             self.assertIn(b["onem"], sorgu_tara.sorgu_paket.ONEMLER)
             self.assertTrue(sorgu_tara.sorgu_paket.kanit_gecerli(self.ayar, b["kanit"]), b)
