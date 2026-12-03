@@ -74,8 +74,9 @@ ext.activate({subscriptions:[]},vscode,(k,args,cb)=>{cagri.push(args);cb(null,""
 vscode.ac();tut({iste:{tur:"sorun",hedef:"S-1"}});tut({iste:{tur:"zz",hedef:"S-1"}});
 console.log(JSON.stringify(cagri));"""
         o = json.loads(node(betik, str(EXT)))
-        self.assertEqual(len(o), 1)
+        self.assertEqual(len(o), 2)
         self.assertEqual(o[0][-3:], ["iste", "sorun", "S-1"])
+        self.assertEqual(o[1][-1], "uret")  # istekten sonra harita yenilenir; geçersiz tür komut çağırmaz
 
     def test_sayfa_tiklamayi_postaya_cevirir(self) -> None:
         s = HTML.read_text(encoding="utf-8")
