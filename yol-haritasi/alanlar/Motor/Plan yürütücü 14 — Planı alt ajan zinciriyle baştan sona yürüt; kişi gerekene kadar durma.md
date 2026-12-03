@@ -70,3 +70,4 @@ kod: MOT-KOS
   - dosyalar:: tests/test_uctan_uca_paralel_72b.py
   - sade:: Test işlerin aynı anda yürüdüğünü kısa uykuyla varsayıyor; yükte geç kalınca kırmızı.
   - bulundu:: mot-kos-80
+  - oncelik:: P3

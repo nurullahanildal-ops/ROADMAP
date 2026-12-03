@@ -34,3 +34,10 @@ efor: opus-high
   - bulundu:: mot-bas-111a
   - oncelik:: P3
   - kanit:: test 2154/2154 OK; test_serit 15/15 (test_kisayol_komut: yh serit = kos plan --serit çıktısı); ruff temiz; mypy 129 dosya temiz; dosya: motor/yolharitasi/cli.py
+- [x] **118** Önlem: Miras alınan test sınıfına eklenen test alt sınıfta da koşar [id:: mot-bas-118] ^mot-bas-118
+  - oncelik:: P1
+  - ders:: Miras alınan test sınıfına eklenen test alt sınıfta da koşar
+  - kaynak:: ders Miras alınan test sınıfına eklenen test alt sınıfta da koşar
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium
+  - kanit:: dosya: tests/test_miras_onlem_118.py · test 2/2 · ruff temiz · mypy 129 dosya temiz · not: tam testte test_paralel_guvence_78 yük altında kararsız (tek başına 12/12 yeşil), maddeyle ilgisiz
