@@ -1,15 +1,15 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %94 (678 / 716 yaprak) · güncellendi 2026-12-03T18:51:28+03:00
+yol-haritasi · %94 (679 / 717 yaprak) · güncellendi 2026-12-03T18:55:58+03:00
 
-▶ **[[Sorgu 3 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-15b|MOT-SRG-15b]]** Belge: README iki dilde, tasarım belgesi komut tablosu, skill niyet satırı · sırada
-  Motor › Sorgu (3. parça) › 15 › 15b
+▶ **[[Sorgu 3 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-13b|MOT-SRG-13b]]** Metin özeti en çok 4 KB, her ölçü satır kanıtlı, konu sözcüğüne göre ilgili ölçü önde; komut satırı girişi, test · sırada
+  Motor › Sorgu (3. parça) › 13 › 13b
 
 ## Sırada
 
-1. [[Sorgu 3 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-15b|MOT-SRG-15b]] Belge: README iki dilde, tasarım belgesi komut tablosu, skill niyet satırı
-2. [[Sorgu 3 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-13b|MOT-SRG-13b]] Metin özeti en çok 4 KB, her ölçü satır kanıtlı, konu sözcüğüne göre ilgili ölçü önde; komut satırı girişi, test
+1. [[Sorgu 3 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-13b|MOT-SRG-13b]] Metin özeti en çok 4 KB, her ölçü satır kanıtlı, konu sözcüğüne göre ilgili ölçü önde; komut satırı girişi, test
+2. [[Sorgu 3 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-16a|MOT-SRG-16a]] 2026-12-03 yavaşlık vakasının küçültülmüş olay günlüğüyle teşhis, bulgu, fikir cevabı ve açık kart zinciri sınanır, test
 3. [[Başlangıç hattı 16 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-121|MOT-BAS-121]] Önlem: Kişiye verilen kopyalama komutu PowerShell sözdiziminde olmalı
 4. [[Başlangıç hattı 16 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-122|MOT-BAS-122]] Önlem: Tam takım kırığı commitsiz düzeltmeden
 5. [[Plan yürütücü 16 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-91a|MOT-KOS-91a]] Geçmiş isabet ipucu ve bir kez sınır genişletme kodunu doğrula
@@ -23,6 +23,7 @@ yol-haritasi · %94 (678 / 716 yaprak) · güncellendi 2026-12-03T18:51:28+03:00
 
 - [[Başlangıç hattı 15 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-120|MOT-BAS-120]] MOT-BAS-120 kodu bitti (test 4/4) ama kapanamıyor: bulgunun alıntısı olaylar.jsonl:1178, yalnız eklenen kayıt; satır hiç değişmez, K-0202 kapısı sonsuza dek kapalı kalır. Nasıl kapansın?
 - [[Harita 11 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-46|MOT-HRT-46]] Haritada yol haritası paneli ilk ekrana sığmıyor: yeni pano düzeninde Koşu sonu + İlerleme satırı (340 px) yol haritasının önünde. Ne yapalım?
+- [[Sorgu — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-17|MOT-SRG-17]] «mot-srg» iş türünde 5 iş skill'siz bitti. Bu tür için skill üretilsin mi?
 
 ## Engelli
 
@@ -32,5 +33,6 @@ yol-haritasi · %94 (678 / 716 yaprak) · güncellendi 2026-12-03T18:51:28+03:00
 
 - [[S-0055 Skill önerisi «mot-bas» iş türü tekrarlıyor]] (skill)
 - [[S-0056 yh kos yazma sınırı aşıldı (motoryolharitasiesdong]] (engel)
+- [[S-0064 Skill önerisi «mot-srg» iş türü tekrarlıyor]] (skill)
 
-Biten / iptal yaprak: 686
+Biten / iptal yaprak: 687

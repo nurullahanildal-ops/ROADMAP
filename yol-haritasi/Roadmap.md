@@ -3,15 +3,15 @@
 Kod üretir; asıl kaynak alan notları. Kişinin notu bloğun dışına.
 
 <!-- yh:roadmap -->
-**%94 bitti** (678 / 716) · v0.1 %82 · bitiş ~1 gün
+**%94 bitti** (679 / 717) · v0.1 %82 · bitiş ~1 gün
 
 **Kilometre taşları:** v0.1 Özel yetenek reposu %82 · v1.0 Açık sürüm %75
 
-▶ **Şimdi:** [[Sorgu 3 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-15b|MOT-SRG-15b Belge: README iki dilde, tasarım belgesi komut tablosu, skill niyet satırı]] · Motor › Sorgu (3. parça) › 15 › 15b
-**Sıradaki:** 2. [[Başlangıç hattı 16 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-121|MOT-BAS-121]] · 3. [[Başlangıç hattı 16 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-122|MOT-BAS-122]] · 4. [[Sorgu 3 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-13b|MOT-SRG-13b]]
-**Bekleyen sorular (2):** [[Başlangıç hattı 15 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-120|MOT-BAS-120]] · [[Harita 11 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-46|MOT-HRT-46]]
-**Açık sorunlar (2):** [[S-0055 Skill önerisi «mot-bas» iş türü tekrarlıyor|S-0055]] · [[S-0056 yh kos yazma sınırı aşıldı (motoryolharitasiesdong|S-0056]]
-**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (688 bitti kaydı, 14 gün)
+▶ **Şimdi:** [[Sorgu 3 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-13b|MOT-SRG-13b Metin özeti en çok 4 KB, her ölçü satır kanıtlı, konu sözcüğüne göre ilgili ölçü önde; komut satırı girişi, test]] · Motor › Sorgu (3. parça) › 13 › 13b
+**Sıradaki:** 1. [[Başlangıç hattı 16 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-121|MOT-BAS-121]] · 2. [[Başlangıç hattı 16 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-122|MOT-BAS-122]] · 4. [[Sorgu 3 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-16a|MOT-SRG-16a]]
+**Bekleyen sorular (3):** [[Başlangıç hattı 15 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-120|MOT-BAS-120]] · [[Harita 11 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-46|MOT-HRT-46]] · [[Sorgu — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-17|MOT-SRG-17]]
+**Açık sorunlar (3):** [[S-0055 Skill önerisi «mot-bas» iş türü tekrarlıyor|S-0055]] · [[S-0056 yh kos yazma sınırı aşıldı (motoryolharitasiesdong|S-0056]] · [[S-0064 Skill önerisi «mot-srg» iş türü tekrarlıyor|S-0064]]
+**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (689 bitti kaydı, 14 gün)
 
 ```mermaid
 flowchart TD
@@ -44,10 +44,10 @@ flowchart TD
 
 - -- **[[Başlangıç hattı — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak|Başlangıç hattı (1. parça)]]**
   - ~~[[Başlangıç hattı — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-1|1 Y8b Başlangıç hattı: fikirden soy ağacına, plan bitince kod (F-0001)]]~~
-  - -- [[Başlangıç hattı — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-119|119 Çözüm: Skill önerisi: «mot-bas» iş türü tekrarlıyor]] · sıra 9
+  - -- [[Başlangıç hattı — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-119|119 Çözüm: Skill önerisi: «mot-bas» iş türü tekrarlıyor]] · sıra 8
     - ~~[[Başlangıç hattı 15 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-119a|119a Tür skill'i bağlama kodunu doğrula (iş türü skill'i kendi paketine gider, yolu taşır)]]~~
     - ~~[[Başlangıç hattı 15 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-119b|119b Ana oturumda taslağı .claude/skills/mot-bas/SKILL.md'ye kopyala (K-0227; işçiye korunan yol)]]~~
-    - ★ [[Başlangıç hattı 15 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-119c|119c mot-bas skill'inin pakete bağlandığını uçtan uca kanıtla, S-0055'i kapat]] · sıra 9
+    - ★ [[Başlangıç hattı 15 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-119c|119c mot-bas skill'inin pakete bağlandığını uçtan uca kanıtla, S-0055'i kapat]] · sıra 8
 - ~~[[Başlangıç hattı 2 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak|Başlangıç hattı (2. parça)]]~~
 - ~~[[Başlangıç hattı 3 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak|Başlangıç hattı (3. parça)]]~~
 - ~~[[Başlangıç hattı 4 — Fikirden soy ağacına kadar planı sırayla sorarak kurmak|Başlangıç hattı (4. parça)]]~~
@@ -69,8 +69,8 @@ flowchart TD
   - ~~[[Başlangıç hattı 15 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-118|118 Önlem: Miras alınan test sınıfına eklenen test alt sınıfta da koşar]]~~
   - ❓ [[Başlangıç hattı 15 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-120|120 Sorgu düzeltmesi: Ana oturum gerektiren iş (.claude/skills yazımı) işçiye gidiyor: MOT-BAS-119 ve]]
 - **[[Başlangıç hattı 16 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak|Başlangıç hattı (16. parça)]]**
-  - ★ [[Başlangıç hattı 16 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-121|121 Önlem: Kişiye verilen kopyalama komutu PowerShell sözdiziminde olmalı]] · sıra 2
-  - ★ [[Başlangıç hattı 16 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-122|122 Önlem: Tam takım kırığı commitsiz düzeltmeden]] · sıra 3
+  - ★ [[Başlangıç hattı 16 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-121|121 Önlem: Kişiye verilen kopyalama komutu PowerShell sözdiziminde olmalı]] · sıra 1
+  - ★ [[Başlangıç hattı 16 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-122|122 Önlem: Tam takım kırığı commitsiz düzeltmeden]] · sıra 2
 - ~~[[Beyin ve devir — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı|Beyin ve devir]]~~
 - ~~[[Beyin ve devir 2 — Sorgulama beyni, devir kartı ve dosya yeri düzeni|Beyin ve devir (2. parça)]]~~
 - ~~[[Bilgi katmanı ve görünüm — projeyi baştan sona görmek|Bilgi katmanı ve görünüm]]~~
@@ -107,28 +107,32 @@ flowchart TD
 - ~~[[Plan yürütücü 14 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma|Plan yürütücü (14. parça)]]~~
 - -- **[[Plan yürütücü 15 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma|Plan yürütücü (15. parça)]]**
   - ⛔ [[Plan yürütücü 15 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-86|86 Paralel güvence testi tam testte kararsız: hazırlık tutmazsa ikinci iş 'başka oturumda sürüyor' ile kalıyor]] · sıra — · S-0056
-  - ★ [[Plan yürütücü 15 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-87|87 Eşzamanlı döngü: sürücünün [ ] geri alışı kilitsiz, işçinin bitti yazımıyla yarışıp kayboluyor]] · sıra 7
-  - ★ [[Plan yürütücü 15 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-89|89 Hız testi yükte kararsız: ilk dolum bitmeden hız iniyor, üçüncü yuva açılmıyor]] · sıra 8
+  - ★ [[Plan yürütücü 15 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-87|87 Eşzamanlı döngü: sürücünün [ ] geri alışı kilitsiz, işçinin bitti yazımıyla yarışıp kayboluyor]] · sıra 6
+  - ★ [[Plan yürütücü 15 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-89|89 Hız testi yükte kararsız: ilk dolum bitmeden hız iniyor, üçüncü yuva açılmıyor]] · sıra 7
   - ~~[[Plan yürütücü 15 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-90|90 Sorgu düzeltmesi: Plan kendini besliyor: 7 günde 793 madde eklendi, 790 kapandı; net sıfır, yüzde]]~~
-  - -- [[Plan yürütücü 15 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-91|91 Sorgu düzeltmesi: İşçiye verilen dosya ipucu tutmuyor: 133 ölçümde önerilen dosya medyanı 0, ortak]] · sıra 6
-    - ★ [[Plan yürütücü 16 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-91a|91a Geçmiş isabet ipucu ve bir kez sınır genişletme kodunu doğrula]] · sıra 6
+  - -- [[Plan yürütücü 15 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-91|91 Sorgu düzeltmesi: İşçiye verilen dosya ipucu tutmuyor: 133 ölçümde önerilen dosya medyanı 0, ortak]] · sıra 5
+    - ★ [[Plan yürütücü 16 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-91a|91a Geçmiş isabet ipucu ve bir kez sınır genişletme kodunu doğrula]] · sıra 5
     - ★ [[Plan yürütücü 16 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-91b|91b İşçi belgesine 'ilk yazma sınırı ihlali bir kez otomatik genişletilir' kuralını ekle]] · sıra —
     - ★ [[Plan yürütücü 16 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-91c|91c Dosya ipucu isabetini yeni koşularda yeniden ölç]] · sıra —
   - ~~[[Plan yürütücü 15 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-92|92 Test süresi: işçi yalnız etkilenen test modüllerini koşar; tam takım sürücüde toplu / paralel; uykulu yük testleri gece]]~~
-  - ★ [[Plan yürütücü 15 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-93|93 Paralel denetleyici: 2. ve 3. ajan çalışırken dosya karışmasını ve hatayı canlı izler, kendiliğinden onarır]] · sıra 10
-    - ★ [[Plan yürütücü 15 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-93a|93a Canlı dosya çakışması: her yuva commit'inde dal farkı öteki yuvaların dosyalarıyla kıyaslanır; kesişirse sonraki iş durdurulur, madde seriye döner, test]] · sıra 10
-    - ★ [[Plan yürütücü 15 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-93b|93b Sağlık turu: ölü işçi, süresi aşan yuva, kilit artığı, bayat iş ağacı ve dal bulunur; temizlenir, madde yeniden kuyruğa girer, olay yazılır, test]] · sıra 11
-    - ★ [[Plan yürütücü 15 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-93c|93c Onarım sınırı: aynı hata iki kez olursa koşu tek ajana iner, sorun açılır, kişiye tek satır uyarı; test]] · sıra 12
-    - ★ [[Plan yürütücü 15 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-93d|93d Açılış kapısı ve rapor: sınama geçmeden ikinci yuva açılmaz; denetleyici ilk paralel işleri izleyip durum çıktısına satır yazar, test]] · sıra 13
+  - ★ [[Plan yürütücü 15 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-93|93 Paralel denetleyici: 2. ve 3. ajan çalışırken dosya karışmasını ve hatayı canlı izler, kendiliğinden onarır]] · sıra 9
+    - ★ [[Plan yürütücü 15 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-93a|93a Canlı dosya çakışması: her yuva commit'inde dal farkı öteki yuvaların dosyalarıyla kıyaslanır; kesişirse sonraki iş durdurulur, madde seriye döner, test]] · sıra 9
+    - ★ [[Plan yürütücü 15 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-93b|93b Sağlık turu: ölü işçi, süresi aşan yuva, kilit artığı, bayat iş ağacı ve dal bulunur; temizlenir, madde yeniden kuyruğa girer, olay yazılır, test]] · sıra 10
+    - ★ [[Plan yürütücü 15 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-93c|93c Onarım sınırı: aynı hata iki kez olursa koşu tek ajana iner, sorun açılır, kişiye tek satır uyarı; test]] · sıra 11
+    - ★ [[Plan yürütücü 15 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-93d|93d Açılış kapısı ve rapor: sınama geçmeden ikinci yuva açılmaz; denetleyici ilk paralel işleri izleyip durum çıktısına satır yazar, test]] · sıra 12
   - ~~[[Plan yürütücü 15 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-94|94 Korunan belgelerde test kuralı: mot-kos SKILL.md 'sonra tam koşu' ve yh-isci.md 'paketteki komutlar:' yerine paketteki etkilenen test satırı]]~~
 - **[[Plan yürütücü 16 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma|Plan yürütücü (16. parça)]]**
 - -- **[[Sinir ağı — Bir iş bitince bütün notlar ve durum dosyaları senkron; madde|Sinir ağı]]**
   - ~~[[Sinir ağı — Bir iş bitince bütün notlar ve durum dosyaları senkron; madde#^mot-ag-1|1 Sinir ağı: bir iş bitince bütün notlar ve durum dosyaları senkron, notlar çift yönlü bağlı (F-0010)]]~~
-  - ★ [[Sinir ağı — Bir iş bitince bütün notlar ve durum dosyaları senkron; madde#^mot-ag-2|2 Kilometre kapısı: bitti tanımı sınanmadan kilometre bitmez]] · sıra 14
-    - ★ [[Sinir ağı — Bir iş bitince bütün notlar ve durum dosyaları senkron; madde#^mot-ag-2a|2a Sınama komutlu kilometre son maddede doğrulamaya geçer; kapı geç, koşullu ya da kal der, test]] · sıra 14
-    - ★ [[Sinir ağı — Bir iş bitince bütün notlar ve durum dosyaları senkron; madde#^mot-ag-2b|2b Komutsuz kilometre eskisi gibi kapanır, devirde sınanmadı uyarısı, test]] · sıra 15
-    - ★ [[Sinir ağı — Bir iş bitince bütün notlar ve durum dosyaları senkron; madde#^mot-ag-2c|2c Koşullu sonuç kişiye tek soru; bayraklı kapanışta bütünsel sınama önerisi, test]] · sıra 16
-- ~~[[Sorgu — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor|Sorgu]]~~
+  - ★ [[Sinir ağı — Bir iş bitince bütün notlar ve durum dosyaları senkron; madde#^mot-ag-2|2 Kilometre kapısı: bitti tanımı sınanmadan kilometre bitmez]] · sıra 13
+    - ★ [[Sinir ağı — Bir iş bitince bütün notlar ve durum dosyaları senkron; madde#^mot-ag-2a|2a Sınama komutlu kilometre son maddede doğrulamaya geçer; kapı geç, koşullu ya da kal der, test]] · sıra 13
+    - ★ [[Sinir ağı — Bir iş bitince bütün notlar ve durum dosyaları senkron; madde#^mot-ag-2b|2b Komutsuz kilometre eskisi gibi kapanır, devirde sınanmadı uyarısı, test]] · sıra 14
+    - ★ [[Sinir ağı — Bir iş bitince bütün notlar ve durum dosyaları senkron; madde#^mot-ag-2c|2c Koşullu sonuç kişiye tek soru; bayraklı kapanışta bütünsel sınama önerisi, test]] · sıra 15
+- -- **[[Sorgu — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor|Sorgu]]**
+  - ~~[[Sorgu — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-1|1 yh-sorgula: yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala; mekanik düzelt, anlamı kişiye sor (F-0009)]]~~
+  - ~~[[Sorgu — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-2|2 Sorgu paketi bayat bulgu taşımasın: kanıt dosyası artık yoksa eski kayıt pakete girmez (ya da yeni yola bağlanır)]]~~
+  - ~~[[Sorgu — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-3|3 Sorgu cevabından açılan karar adı bozulmasın: özetteki K-xxxx / madde kimliği silinip 'in '…' gibi kırık ad çıkmasın]]~~
+  - ❓ [[Sorgu — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-17|17 Çözüm: Skill önerisi: «mot-srg» iş türü tekrarlıyor]]
 - -- **[[Sorgu 2 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor|Sorgu (2. parça)]]**
   - ~~[[Sorgu 2 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-4|4 Sorgu düzeltmesi: TASARIM kos'taki sorgu durmasını (MOT-SRG-1f) 'henüz yok' gösteriyor; kos.py uyg]]~~
   - ~~[[Sorgu 2 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-5|5 Cevaplanmış sorgu bulgusu yeniden taramada yeniden sorulmasın]]~~
@@ -136,41 +140,39 @@ flowchart TD
   - ~~[[Sorgu 2 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-7|7 Öneri cevabı madde kodu olmayan bulguda da madde açsın]]~~
   - ~~[[Sorgu 2 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-8|8 Mimari denetimin tek girişi hat sırası olsun]]~~
   - ~~[[Sorgu 2 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-9|9 Bekçi öteki projenin adını depo dışındaki listeden arasın]]~~
-  - -- [[Sorgu 2 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-10|10 Bağlamsız gözden geçirme ve belge kod kayma raporu]] · sıra 17
+  - -- [[Sorgu 2 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-10|10 Bağlamsız gözden geçirme ve belge kod kayma raporu]] · sıra 16
     - ~~[[Sorgu 2 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-10a|10a `yh sorgula --taze`: yalnız kart + atıf dosyaları içeren istem paketi ve rubrik dosyaları, test]]~~
-    - ★ [[Sorgu 2 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-10b|10b Alt ajan sonucu dosyaya, sohbete özet + yol; bulgu tekilleştirme ve sorgula biçimine birleştirme, test]] · sıra 17
-    - ★ [[Sorgu 2 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-10c|10c `yh sorgula kayma`: MOT-VRM-5 taramasının dönemsel sunumu, fark başına "belge mi kod mu" sorusu]] · sıra 18
-    - ★ [[Sorgu 2 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-10d|10d Kanıt kuralı: çıktı dosyasının varlığı bitti sayılmaz, test]] · sıra 19
-  - ★ [[Sorgu 2 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-11|11 Varsayım kaydı]] · sıra 20
-    - ★ [[Sorgu 2 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-11a|11a Ekleme ve sonuç komutları, kanıtsız sonuç yok, test]] · sıra 20
-    - ★ [[Sorgu 2 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-11b|11b Sorgula bağlantısı: mercek bulgusu kayda, çürüyen varsayım kararı sorgular, test]] · sıra 21
-    - ★ [[Sorgu 2 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-11c|11c Varsayımlar sorgu niyeti, kısa çıktı, test]] · sıra 22
+    - ★ [[Sorgu 2 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-10b|10b Alt ajan sonucu dosyaya, sohbete özet + yol; bulgu tekilleştirme ve sorgula biçimine birleştirme, test]] · sıra 16
+    - ★ [[Sorgu 2 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-10c|10c `yh sorgula kayma`: MOT-VRM-5 taramasının dönemsel sunumu, fark başına "belge mi kod mu" sorusu]] · sıra 17
+    - ★ [[Sorgu 2 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-10d|10d Kanıt kuralı: çıktı dosyasının varlığı bitti sayılmaz, test]] · sıra 18
+  - ★ [[Sorgu 2 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-11|11 Varsayım kaydı]] · sıra 19
+    - ★ [[Sorgu 2 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-11a|11a Ekleme ve sonuç komutları, kanıtsız sonuç yok, test]] · sıra 19
+    - ★ [[Sorgu 2 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-11b|11b Sorgula bağlantısı: mercek bulgusu kayda, çürüyen varsayım kararı sorgular, test]] · sıra 20
+    - ★ [[Sorgu 2 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-11c|11c Varsayımlar sorgu niyeti, kısa çıktı, test]] · sıra 21
 - -- **[[Sorgu 3 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor|Sorgu (3. parça)]]**
   - ~~[[Sorgu 3 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-12|12 Sorgu düzeltme maddesinin alanı: kanıt dosyasını anan ilk madde (bitmiş / son evre olsa da) seçiliyor; açık ve son evre dışı alan seçilsin, test]]~~
-  - -- [[Sorgu 3 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-13|13 Teşhis özeti komutu: olay günlüğü ve arşivden jetonsuz kanıt özeti]] · sıra 4
+  - -- [[Sorgu 3 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-13|13 Teşhis özeti komutu: olay günlüğü ve arşivden jetonsuz kanıt özeti]] · sıra 3
     - ~~[[Sorgu 3 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-13a|13a Ölçüm çekirdeği: gün başına ekleme / bitirme, iş başına süre ve jeton eğilimi, boşa deneme, dosya isabeti, durma nedenleri, alan dağılımı, tekrar eden bayraklar, test]]~~
-    - ★ [[Sorgu 3 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-13b|13b Metin özeti en çok 4 KB, her ölçü satır kanıtlı, konu sözcüğüne göre ilgili ölçü önde; komut satırı girişi, test]] · sıra 4
+    - ▶ **[[Sorgu 3 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-13b|13b Metin özeti en çok 4 KB, her ölçü satır kanıtlı, konu sözcüğüne göre ilgili ölçü önde; komut satırı girişi, test]]** · sıra 3
   - ~~[[Sorgu 3 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-14|14 Sorgula cevabından fikre]]~~
-  - -- [[Sorgu 3 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-15|15 Komut ve belge]] · sıra 1
-    - ~~[[Sorgu 3 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-15a|15a Komut dosyası: plan kipi, teşhis özeti, kök neden bulgusu, soru turu, fikre devir; komut listesi girişi, test]]~~
-    - ▶ **[[Sorgu 3 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-15b|15b Belge: README iki dilde, tasarım belgesi komut tablosu, skill niyet satırı]]** · sıra 1
-  - ★ [[Sorgu 3 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-16|16 Uçtan uca]] · sıra 5
-    - ★ [[Sorgu 3 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-16a|16a 2026-12-03 yavaşlık vakasının küçültülmüş olay günlüğüyle teşhis, bulgu, fikir cevabı ve açık kart zinciri sınanır, test]] · sıra 5
+  - ~~[[Sorgu 3 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-15|15 Komut ve belge]]~~
+  - ★ [[Sorgu 3 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-16|16 Uçtan uca]] · sıra 4
+    - ★ [[Sorgu 3 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-16a|16a 2026-12-03 yavaşlık vakasının küçültülmüş olay günlüğüyle teşhis, bulgu, fikir cevabı ve açık kart zinciri sınanır, test]] · sıra 4
 - ~~[[Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test|Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı]]~~
 - ~~[[Verim ve güvence 2 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test|Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı (2. parça)]]~~
 - ~~[[Verim ve güvence 3 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test|Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı (3. parça)]]~~
 - ~~[[Verim ve güvence 4 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test|Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı (4. parça)]]~~
 - **[[Verim ve güvence 5 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test|Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı (5. parça)]]**
 - **[[Verim ve güvence 6 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test|Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı (6. parça)]]**
-  - ★ [[Verim ve güvence 6 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-20|20 Kişiyi bekleme süresi]] · sıra 23
-    - ★ [[Verim ve güvence 6 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-20a|20a Bekleyen sorulara yaş, cevap süresi ölçümü, test]] · sıra 23
-    - ★ [[Verim ve güvence 6 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-20b|20b Eski soru hatırlatması ve raporda bekleme süresi, test]] · sıra 24
+  - ★ [[Verim ve güvence 6 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-20|20 Kişiyi bekleme süresi]] · sıra 22
+    - ★ [[Verim ve güvence 6 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-20a|20a Bekleyen sorulara yaş, cevap süresi ölçümü, test]] · sıra 22
+    - ★ [[Verim ve güvence 6 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-20b|20b Eski soru hatırlatması ve raporda bekleme süresi, test]] · sıra 23
 - ~~[[Çekirdek — motorun çekirdeği|Çekirdek]]~~
 - ~~[[Çekirdek 2 — motorun çekirdeği|Çekirdek (2. parça)]]~~
 - **[[Çekirdek 3 — motorun çekirdeği|Çekirdek (3. parça)]]**
-  - ★ [[Çekirdek 3 — motorun çekirdeği#^mot-cek-16|16 Bölünme adayı puanı]] · sıra 25
-    - ★ [[Çekirdek 3 — motorun çekirdeği#^mot-cek-16a|16a Saf puan fonksiyonu, ayar eşiği ve atıf satırı, test]] · sıra 25
-    - ★ [[Çekirdek 3 — motorun çekirdeği#^mot-cek-16b|16b Denetim ve sağlıkta eşik üstü alt maddesiz madde için plan önerisi, test]] · sıra 26
+  - ★ [[Çekirdek 3 — motorun çekirdeği#^mot-cek-16|16 Bölünme adayı puanı]] · sıra 24
+    - ★ [[Çekirdek 3 — motorun çekirdeği#^mot-cek-16a|16a Saf puan fonksiyonu, ayar eşiği ve atıf satırı, test]] · sıra 24
+    - ★ [[Çekirdek 3 — motorun çekirdeği#^mot-cek-16b|16b Denetim ve sağlıkta eşik üstü alt maddesiz madde için plan önerisi, test]] · sıra 25
 
 ### ~~Eklenti~~
 

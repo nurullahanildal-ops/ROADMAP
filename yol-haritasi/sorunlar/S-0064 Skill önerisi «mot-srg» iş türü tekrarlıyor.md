@@ -11,3 +11,8 @@ cozum: mot-srg-17
 
 - Madde: [[Sorgu 3 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-13a|MOT-SRG-13a]]
 - Belirti: 5 iş skill'siz bitti (eşik: 5); aynı tür işe özel skill süreyi kısaltabilir
+
+<!-- yh:baglar -->
+## Bağlar (yh üretti)
+- Maddeler: [[Sorgu — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-17|MOT-SRG-17]]
+<!-- /yh:baglar -->

@@ -239,8 +239,10 @@ Kapı açıkken de son evre maddesi sıranın en sonundadır; aşağıdaki öne 
 6. numara sırası.
 
 **Önem sırası yazımı** (F-0041, K-0205): `yh sira duzenle --uygula` açık yapraklara önceliği yazar: sorun çözümü P0 > "hemen"
-fikir P1 > çok iş açan P2 > öteki ve son evre P3; kişinin yazdığı öncelik korunur. `yh fikir yerlestir` sonunda kendiliğinden
-çalışır. Her yazımda olay günlüğüne `sira_duzenle` düşer (`sayi`, `maddeler`: kod, öncelik, katman); yazacak şey yoksa olay yazılmaz.
+fikir P1 > çok iş açan P2 > öteki, iç onarım ve son evre P3; kişinin yazdığı öncelik korunur. `yh fikir yerlestir` sonunda
+kendiliğinden çalışır. İç onarım (K-0232): koşucunun yolda bulduğu `bulundu::` işi (`ice::` / `kaynak::` yok) `sorun::`
+taşısa da P0 olmaz; açık iç onarım tavanı `[kos] ic_onarim_tavan` (öntanım 5) dolunca `yh ekle --bulundu` yeni işe
+`kuyruk:: sonra` yazar, iş tavanın altına inilene kadar sıraya girmez (motor: `ic_onarim.py`). Her yazımda olay günlüğüne `sira_duzenle` düşer (`sayi`, `maddeler`: kod, öncelik, katman); yazacak şey yoksa olay yazılmaz.
 
 Oturum başına tek `[/]` olur (EKL-KUR-3d): `basla` olayı oturum kimliğini (`CLAUDE_CODE_SESSION_ID`; terminalde boş = kişi)
 yazar. Paralel koşuda (`[kos] paralel` N > 1, §26) yuva başına oturum `yuva-K` olur ve aynı kural yuvalar arasında da işler: çakışan iş eşzamanlı başlamaz.
@@ -274,6 +276,7 @@ Slash komutları (`commands/*.md` ön bilgisinden üretilir; README ile aynı ta
 | `/yh-ikinci` | İkinci ajan: koşu sürerken seçtiğin madde, çakışma denetimiyle |
 | `/yh-kos` | Gündüz koşusu: alt ajan zinciri, sen yazınca durur |
 | `/yh-sorgula` | Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala |
+| `/yh-soru` | Ters giden konuyu teşhis et: kanıt, kök neden, soru turu, fikre devir |
 | `/yh-tumyapilanlar` | Başından beri yapılanların tamamı |
 | `/yh-yapilanlar` | Son koşuda yapılanlar, sade dille |
 | `/yh` | Kaldığın yerden sür (boş = devam) |

@@ -1,6 +1,6 @@
 ---
 name: yh
-description: Yol haritası (yh). Projede `.yolharitasi.toml` varsa sıradaki iş, kaldığımız yer ("nerede kaldık?"), sorun / engel, kişiye soru, yanlış karar / yanıltıcı belge sorgusu ("kararı sorgula"), yeni fikir ("şunu ekleyelim"), dosya yeri ve oturum sonu SONRAKİ ADIM kartı için kullan. /yh komutu bunu çağırır.
+description: Yol haritası (yh). Projede `.yolharitasi.toml` varsa sıradaki iş, kaldığımız yer ("nerede kaldık?"), sorun / engel, kişiye soru, yanlış karar / yanıltıcı belge sorgusu ("kararı sorgula"), ters giden konu teşhisi ("neden hep yavaş", "aynı hata tekrar"; /yh-soru), yeni fikir ("şunu ekleyelim"), dosya yeri ve oturum sonu SONRAKİ ADIM kartı için kullan. /yh komutu bunu çağırır.
 ---
 
 # yh — yol haritası

@@ -38,6 +38,7 @@ ayrıştırmaz.
 | `/yh-ikinci` | İkinci ajan: koşu sürerken seçtiğin madde, çakışma denetimiyle |
 | `/yh-kos` | Gündüz koşusu: alt ajan zinciri, sen yazınca durur |
 | `/yh-sorgula` | Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala |
+| `/yh-soru` | Ters giden konuyu teşhis et: kanıt, kök neden, soru turu, fikre devir |
 | `/yh-tumyapilanlar` | Başından beri yapılanların tamamı |
 | `/yh-yapilanlar` | Son koşuda yapılanlar, sade dille |
 | `/yh` | Kaldığın yerden sür (boş = devam) |

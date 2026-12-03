@@ -1475,3 +1475,13 @@
 {"zaman": "2026-12-03T18:51:36+03:00", "olay": "sorun", "sorun": "S-0064", "id": "mot-srg-13a", "tur": "skill", "cozum_id": "mot-srg-17", "neden": "Skill önerisi: «mot-srg» iş türü tekrarlıyor", "sinif": null, "ciddiyet": null}
 {"zaman": "2026-12-03T18:51:36+03:00", "olay": "soru", "id": "mot-srg-17", "neden": "kapsam dışı"}
 {"zaman": "2026-12-03T18:51:36+03:00", "olay": "skill_uretim_soru", "tur": "mot-srg", "sorun": "S-0064", "id": "mot-srg-13a", "sonuc": "SOR"}
+{"zaman": "2026-12-03T18:51:36+03:00", "olay": "kos_commit", "id": "mot-srg-13a", "sha": "24b6538d", "dosya": 13, "onek": "yh kos"}
+{"zaman": "2026-12-03T18:51:36+03:00", "olay": "kos_sur_tur", "id": "mot-srg-13a", "sonuc": "TAMAM"}
+{"zaman": "2026-12-03T18:51:42+03:00", "olay": "kos_sur_bitti", "neden": "motor kodu değişti: sürücü yeni süreçte yeniden başlıyor"}
+{"zaman": "2026-12-03T18:51:42+03:00", "olay": "kos_devret", "pid": 5668, "azami": 76, "kip": "kos"}
+{"zaman": "2026-12-03T18:51:42+03:00", "olay": "kos_sur_basla", "kip": "kos"}
+{"zaman": "2026-12-03T18:51:50+03:00", "olay": "basla", "id": "mot-srg-15b", "zorla": null, "oturum": null, "cakisma_onayli": null}
+{"zaman": "2026-12-03T18:51:50+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261203-185150", "sha": "4d8a085c3d", "neden": "MOT-SRG-15b öncesi"}
+{"zaman": "2026-12-03T18:55:53+03:00", "olay": "bitti", "id": "mot-srg-15b", "kanit": "README.md + docs/TASARIM.md komut tablosuna /yh-soru satırı (md_tablo ile birebir), README.en.md İngilizce satır, SKILL.md description'a ters giden konu teşhisi niyeti; test_komut_tek_kaynak + test_yh_soru_komut 7 test OK", "tur": ["test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-12-03T18:55:53+03:00", "olay": "otomatik_bitti", "id": "mot-srg-15"}
+{"zaman": "2026-12-03T18:56:03+03:00", "olay": "kos_kaydet", "id": "mot-srg-15b", "sonuc": "tamam", "ozet": "durum: bitti · Yeni teşhis komutu Türkçe ve İngilizce okuma belgelerinde, tasarım belgesinin komut listesinde ve yardımcının tanıdığı istekler arasında artık gö", "arac": 7, "token": 27188, "girdi": 2, "cache_okuma": 26117, "cache_yazma": 1069, "cikti": 198, "model": "claude-haiku-5-5,claude-sonnet-5-5", "skill": [], "kademe": "sonnet-low", "deneme": 1, "isabet": {"onerilen": 7, "okunan": 6, "ortak": 4, "eksik": 2, "okunmayan": 3, "eksik_ornek": [".yolharitasi/testler/mot-srg-15b.txt", "motor/yolharitasi/komutlar.py"]}, "sure": 253, "bayrak": "bulgu", "bayrak_not": "Uzun test listesinin özet satırı çıktıda yok; yalnız iki ilgili test dosyası koş"}

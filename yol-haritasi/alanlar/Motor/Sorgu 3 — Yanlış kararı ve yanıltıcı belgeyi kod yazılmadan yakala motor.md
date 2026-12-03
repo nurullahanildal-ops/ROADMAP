@@ -40,7 +40,7 @@ kod: MOT-SRG
     - efor:: sonnet-medium
     - oncelik:: P1
     - kanit:: sorgu_uygula: '=fikir' cevabı karar yazar + fikir.ac kartı (amaç=öneri, İç tarama=bulgu no/kanıt/karar), düzeltme maddesi açılmaz, aynı konu tek kart, CEVAP_ALANLARI fikir taşır; tests/test_sorgu_fikir_f55 4 test OK; etkilenen 6 modül 36 test OK; ruff + mypy temiz
-- [ ] **15** Komut ve belge [id:: mot-srg-15] [dependsOn:: mot-srg-14] ^mot-srg-15
+- [x] **15** Komut ve belge [id:: mot-srg-15] [dependsOn:: mot-srg-14] ^mot-srg-15
   - kaynak:: [[F-0055 yh-soru ters giden konuyu soru turuyla teşhis et]]
   - efor:: sonnet-low
   - [x] **15a** Komut dosyası: plan kipi, teşhis özeti, kök neden bulgusu, soru turu, fikre devir; komut listesi girişi, test [id:: mot-srg-15a] ^mot-srg-15a
@@ -50,12 +50,13 @@ kod: MOT-SRG
     - efor:: sonnet-medium
     - oncelik:: P1
     - kanit:: commands/yh-soru.md: plan kipi, yh teshis özeti (yoksa kos olcum), mercek:teshis JSON kök neden bulgusu, süzgeçli soru turu (≤4), onay sonrası sorgula bulgu + uygula =fikir devri, /yh-fikir F-NNNN, devir; komutlar.py ZAMAN + KISA girişi; tests/test_yh_soru_komut 3 test OK; test_ikinci_komut + test_komutlar_sekmesi OK; test_komut_tek_kaynak 2 FAIL: README/TASARIM komut tablosu bloğu yh-soru satırı bekliyor (md_tablo üretir), o dosyalar MOT-SRG-15b'nin, yazımı izin sınıflayıcısı reddetti; ruff + mypy temiz
-  - [ ] **15b** Belge: README iki dilde, tasarım belgesi komut tablosu, skill niyet satırı [id:: mot-srg-15b] [dependsOn:: mot-srg-15a] ^mot-srg-15b
+  - [x] **15b** Belge: README iki dilde, tasarım belgesi komut tablosu, skill niyet satırı [id:: mot-srg-15b] [dependsOn:: mot-srg-15a] ^mot-srg-15b
     - kaynak:: [[F-0055 yh-soru ters giden konuyu soru turuyla teşhis et]]
     - sade:: Yeni komut belgelerde ve komut listesinde görünür.
     - dosyalar:: README.md, README.en.md, docs/TASARIM.md, skills/yh/SKILL.md
     - efor:: sonnet-low
     - oncelik:: P1
+    - kanit:: README.md + docs/TASARIM.md komut tablosuna /yh-soru satırı (md_tablo ile birebir), README.en.md İngilizce satır, SKILL.md description'a ters giden konu teşhisi niyeti; test_komut_tek_kaynak + test_yh_soru_komut 7 test OK
 - [ ] **16** Uçtan uca [id:: mot-srg-16] [dependsOn:: mot-srg-15] ^mot-srg-16
   - kaynak:: [[F-0055 yh-soru ters giden konuyu soru turuyla teşhis et]]
   - efor:: sonnet-medium
