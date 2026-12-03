@@ -2,14 +2,17 @@
 
 Paket yalnız kartı ve kartın atıf verdiği dosyaları taşır; sohbet ve önceki çıktı (`_durum/` altı) girmez. Sohbeti görmemiş
 alt ajan üç rubrikle (anlaşılırlık, eksik varsayım, uygulamaya hazırlık) okur. Rubrikler `skills/yh/reference/rubrik/`
-altında ayrı dosya. Çıktı biçimi `yh sorgula bulgu` ile aynı JSON listedir; birleştirme MOT-SRG-10b'nin işi.
+altında ayrı dosya. Çıktı biçimi `yh sorgula bulgu` ile aynı JSON listedir; `yh sorgula bulgu --taze <kart>` (MOT-SRG-10b) sonucu
+`_durum/taze/` altına yazar, tekilleştirip sorgu kaydına birleştirir.
 """
 
 from __future__ import annotations
 
+import json
 import os
 import re
 from pathlib import Path
+from typing import Any
 
 from .ayar import Ayar
 from .hata import YhHata
@@ -185,3 +188,132 @@ def istem(ayar: Ayar, kart_adi: str, rubrik_dizini: Path | None = None) -> str:
     else:
         parcalar.append("## Atıf\n\n(kart dosya atfı vermiyor)")
     return "\n\n".join(parcalar) + "\n"
+
+
+# --- MOT-SRG-10b: alt ajan sonucu dosyaya, sohbete özet + yol; tekilleştir, sorgu kaydına birleştir ---
+
+TAZE_DIZINI = "taze"  # `_durum/taze/<kart>.json`
+OZET_SATIRI = 5  # sohbete en çok bu kadar bulgu satırı; kalanı dosyada
+_KANIT = re.compile(r"^(?P<yol>[^:\n]+?):(?P<satir>\d+)$")
+_AD_TEMIZ = re.compile(r"[^\w.-]+", re.UNICODE)
+
+
+def _kanit_gecerli(ayar: Ayar, kanit: str) -> bool:
+    """`dosya:satır` kasa ya da kod kökünde var; `_durum/` altı (önceki çıktı) kanıt sayılmaz."""
+    e = _KANIT.match(kanit.strip())
+    if e is None:
+        return False
+    for kok in dict.fromkeys((ayar.kok.resolve(), ayar.kod_kok.resolve())):
+        y = (kok / e["yol"].strip()).resolve()
+        if not _kok_icinde(ayar, y) or _durum_altinda(ayar, y) or not y.is_file():
+            continue
+        try:
+            n = len(y.read_text(encoding="utf-8").splitlines())
+        except (OSError, UnicodeDecodeError):
+            continue
+        if 1 <= int(e["satir"]) <= n:
+            return True
+    return False
+
+
+def suz(ayar: Ayar, ham: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], list[dict[str, str]]]:
+    """Rubrik mercekli, önemli, özetli, kanıtlı bulgu kalır. (kabul, [{ozet, neden}])."""
+    from .sorgu_paket import ONEMLER
+
+    kabul: list[dict[str, Any]] = []
+    dusen: list[dict[str, str]] = []
+    for b in ham:
+        neden = ""
+        if str(b.get("mercek")) not in RUBRIKLER:
+            neden = "mercek geçersiz"
+        elif str(b.get("onem")) not in ONEMLER:
+            neden = "önem geçersiz"
+        elif not str(b.get("ozet", "")).strip():
+            neden = "özet boş"
+        elif not _kanit_gecerli(ayar, str(b.get("kanit", ""))):
+            neden = "kanıt yok ya da dosya:satır bulunamadı"
+        if neden:
+            dusen.append({"ozet": str(b.get("ozet", "")), "neden": neden})
+        else:
+            kabul.append(b)
+    return kabul, dusen
+
+
+def _ayni(a: dict[str, Any], b: dict[str, Any]) -> bool:
+    from .sorgu_uygula import ayni_konu, bulgu_no
+
+    return bulgu_no(a) == bulgu_no(b) or ayni_konu(a, b)
+
+
+def tekillestir(
+    bulgular: list[dict[str, Any]], kayitli: list[dict[str, Any]] | None = None
+) -> tuple[list[dict[str, Any]], int, int]:
+    """Aynı bulgu (kararlı no ya da aynı dosya:satır + örtüşen özet) bir kez kalır; kayıtta olan eklenmez.
+    (yeni, iç tekrar sayısı, zaten kayıtlı sayısı). Önem çakışırsa yüksek olan kalır."""
+    from .sorgu_paket import ONEMLER
+
+    sira = {o: i for i, o in enumerate(ONEMLER)}
+    tekil: list[dict[str, Any]] = []
+    tekrar = 0
+    for b in bulgular:
+        es = next((t for t in tekil if _ayni(t, b)), None)
+        if es is None:
+            tekil.append(b)
+            continue
+        tekrar += 1
+        if sira.get(str(b.get("onem")), 9) < sira.get(str(es.get("onem")), 9):
+            tekil[tekil.index(es)] = b
+    kayitli = kayitli or []
+    yeni = [b for b in tekil if not any(_ayni(k, b) for k in kayitli)]
+    return yeni, tekrar, len(tekil) - len(yeni)
+
+
+def _dosya_adi(kart: Path) -> str:
+    bas = kart.stem.split(" ", 1)[0]
+    ad = bas if _KIMLIK.match(bas) else kart.stem
+    return (_AD_TEMIZ.sub("-", ad).strip("-") or "kart") + ".json"
+
+
+def kaydet(ayar: Ayar, kart_adi: str, cikti: str) -> str:
+    """Alt ajan çıktısını süz, tekilleştir; tamamını `_durum/taze/<kart>.json`a yaz, yenileri sorgu kaydına
+    (`_durum/sorgu.json`, `yh sorgula uygula` biçimi) ekle. Döner: sohbet için kısa özet + dosya yolu."""
+    from . import olay, sorgu
+    from .sorgu_paket import ONEMLER, bulgulari_oku
+
+    kart = kart_bul(ayar, kart_adi)
+    kart_yolu = _goreli(ayar, kart)
+    ham = bulgulari_oku(cikti)
+    kabul, dusen = suz(ayar, ham)
+    for b in kabul:
+        b["kaynak"] = "taze"
+        b["kart"] = kart_yolu
+    veri = sorgu.oku(ayar)
+    yeni, tekrar, zaten = tekillestir(kabul, veri.setdefault("bulgular", []))
+    if yeni:
+        veri["bulgular"].extend(yeni)
+        sorgu.yaz(ayar, veri)
+    hedef = ayar.durum_dizini / TAZE_DIZINI / _dosya_adi(kart)
+    hedef.parent.mkdir(parents=True, exist_ok=True)
+    kayit = {
+        "zaman": olay.simdi(),
+        "kart": kart_yolu,
+        "ham": len(ham),
+        "kabul": kabul,
+        "dusen": dusen,
+        "tekrar": tekrar,
+        "zaten_kayitli": zaten,
+        "yeni": len(yeni),
+    }
+    hedef.write_text(json.dumps(kayit, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+    olay.yaz(ayar.durum_dizini, "sorgu", eylem="taze", kart=kart_yolu, kabul=len(kabul), dusen=len(dusen), yeni=len(yeni))
+    sira = {o: i for i, o in enumerate(ONEMLER)}
+    gosterilen = sorted(yeni, key=lambda b: sira.get(str(b.get("onem")), 9))
+    satir = [
+        f"taze {kart_yolu}: kabul {len(kabul)} · düşen {len(dusen)} · tekrar {tekrar} · zaten kayıtlı {zaten}"
+        f" · sorgu kaydına yeni {len(yeni)}"
+    ]
+    satir += [f"- {b['onem']} [{b['mercek']}] {str(b['ozet'])[:80]} ({b['kanit']})" for b in gosterilen[:OZET_SATIRI]]
+    if len(gosterilen) > OZET_SATIRI:
+        satir.append(f"- … {len(gosterilen) - OZET_SATIRI} bulgu daha dosyada")
+    satir.append(f"dosya: {_goreli(ayar, hedef)} · sıradaki: `yh sorgula uygula` (kişiye soru)")
+    return "\n".join(satir)

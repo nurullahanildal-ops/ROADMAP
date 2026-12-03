@@ -56,10 +56,11 @@ kod: MOT-SRG
     - oneri:: yh-soru teşhis eder, sonunda yh fikir kartını kendisi açıp yh-fikir akışına devreder
     - karar:: K-0231
     - kanit:: test 8/8 OK (tests/test_sorgu_taze.py); tam koşu 2196 testte 2195 geçti, tek hata test_harita_ekran metro taşması canlı harita.json verisinden (HEAD'de atlanıyor, HEAD ayrıca test_uctan_uca_paralel_72b ile kırık: yh kos onceki-test); ruff temiz; mypy (uvx --python 3.12) temiz; dosya: motor/yolharitasi/sorgu_taze.py; dosya: skills/yh/reference/rubrik/anlasilirlik.md
-  - [ ] **10b** Alt ajan sonucu dosyaya, sohbete özet + yol; bulgu tekilleştirme ve sorgula biçimine birleştirme, test [id:: mot-srg-10b] ^mot-srg-10b
+  - [x] **10b** Alt ajan sonucu dosyaya, sohbete özet + yol; bulgu tekilleştirme ve sorgula biçimine birleştirme, test [id:: mot-srg-10b] ^mot-srg-10b
     - kaynak:: [[F-0038 Bağlamsız gözden geçirme ve belge kod kayma raporu]]
     - efor:: sonnet-medium
     - oncelik:: P3
+    - kanit:: tests/test_sorgu_taze_10b.py 3/3 OK + test_sorgu_taze/test_sorgu/test_sorgu_uygula OK; ruff temiz; mypy temiz; yh sorgula bulgu --taze: sonuç _durum/taze/<kart>.json, sohbete özet+yol, tekilleştirme (no / aynı konu), sorgu.json birleştirme; dosya: motor/yolharitasi/sorgu_taze.py, cli.py, skills/yh/reference/sorgula.md
   - [ ] **10c** `yh sorgula kayma`: MOT-VRM-5 taramasının dönemsel sunumu, fark başına "belge mi kod mu" sorusu [id:: mot-srg-10c] ^mot-srg-10c
     - kaynak:: [[F-0038 Bağlamsız gözden geçirme ve belge kod kayma raporu]]
     - efor:: sonnet-medium

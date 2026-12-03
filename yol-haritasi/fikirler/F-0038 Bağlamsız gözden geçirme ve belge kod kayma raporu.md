@@ -8,7 +8,7 @@ boyut: M
 merdiven: 3
 dogrulandi: evet
 maddeler: mot-srg-10, mot-srg-10a, mot-srg-10b, mot-srg-10c, mot-srg-10d
-ilerleme: 1/5
+ilerleme: 2/5
 ---
 # F-0038 Bağlamsız gözden geçirme ve belge kod kayma raporu
 

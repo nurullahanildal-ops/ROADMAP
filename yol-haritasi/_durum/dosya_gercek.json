@@ -12,6 +12,12 @@
   "motor/yolharitasi/kmkapi.py",
   "tests/test_kmkapi_2b.py"
  ],
+ "MOT-AG-2C": [
+  "motor/yolharitasi/cli.py",
+  "motor/yolharitasi/kmkapi.py",
+  "motor/yolharitasi/kos.py",
+  "tests/test_kmkapi_2c.py"
+ ],
  "MOT-BAS-100": [
   "tests/__init__.py",
   "tests/test_harita_sayfa.py"

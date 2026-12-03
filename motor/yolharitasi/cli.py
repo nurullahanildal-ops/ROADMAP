@@ -480,7 +480,8 @@ def _ayristirici() -> argparse.ArgumentParser:
         "--taze",
         default="",
         metavar="KART",
-        help="bağlamsız gözden geçirme (MOT-SRG-10a): yalnız kart + atıf dosyaları ve rubrikler; sohbet, _durum/ girmez",
+        help="bağlamsız gözden geçirme (MOT-SRG-10a): yalnız kart + atıf dosyaları ve rubrikler; sohbet, _durum/ girmez;"
+        " `bulgu --taze KART --dosya X`: alt ajan sonucunu _durum/taze/ altına yaz, sorgu kaydına birleştir (MOT-SRG-10b)",
     )
     k = alt.add_parser("teshis", help="ters giden konuya olay günlüğünden kanıtlı ölçüm özeti, en çok 4 KB (MOT-SRG-13b)")
     k.add_argument("konu", nargs="*", help="şikâyet sözcükleri (ör. yavaşladı, ret tekrar); ilgili ölçü önde")
@@ -886,6 +887,10 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
         if a.taze:
             from . import sorgu_taze
 
+            if a.eylem == "bulgu":  # MOT-SRG-10b: alt ajan sonucu dosyaya + sorgu kaydına; sohbete özet + yol
+                cikti = Path(a.dosya).read_text(encoding="utf-8") if a.dosya else sys.stdin.read()
+                print(sorgu_taze.kaydet(ayar, a.taze, cikti))
+                return 0
             print(sorgu_taze.istem(ayar, a.taze), end="")
             return 0
         if a.tur:
