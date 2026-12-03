@@ -31,7 +31,7 @@ kod: MOT-KOS
   - karar:: K-0249
   - onay:: kişi 2026-12-03: Evet, yap: yh-isci.md yazma sınırı satırında genişletme kuralı var (panelden, 2026-12-03) (K-0249)
   - kanit:: yh-isci.md yazma sınırı satırına bir kez otomatik genişletme kuralı eklendi (kos._sinir_genislet ile uyumlu: ikinci ihlal/korunan yol/listesiz madde genişlemez); kişi onayı K-0249; test_belge_test_kurali_94 + test_kos: 198 test OK (99.7s); ruff temiz; CRLF 0
-- [ ] **91c** Dosya ipucu isabetini yeni koşularda yeniden ölç [id:: mot-kos-91c] [dependsOn:: mot-kos-91b] ^mot-kos-91c
+- [x] **91c** Dosya ipucu isabetini yeni koşularda yeniden ölç [id:: mot-kos-91c] [dependsOn:: mot-kos-91b] ^mot-kos-91c
   - ust:: mot-kos-91
   - kabul:: düzeltme sonrası en az 20 kos ölçümünde önerilen∩okunan medyanı > 0 ve ortak=0 oranı %69'un altında; sayılar kanıtta
   - boyut:: S
@@ -39,8 +39,10 @@ kod: MOT-KOS
   - dosyalar:: motor/yolharitasi/dosya_ogren.py,tests/test_sinir_genislet_91.py
   - sade:: Düzeltmeden sonra işçiye verilen dosya önerilerinin tutup tutmadığını sayarak gösterir.
   - oncelik:: P3
+  - kanit:: ölçüm olaylar.jsonl kos_kaydet/kos_deneme isabet: düzeltme sonrası (2026-12-03T18:37 sonrası, ipucu etkin) 25 ölçüm: önerilen medyan 3, önerilen∩okunan (ortak) medyan 2, ortak=0 oranı 5/25 = %20 (<%69); öncesi 121 ölçüm: önerilen medyan 0, ortak medyan 0, ortak=0 %73.6 · test 6/6 tests/test_sinir_genislet_91.py
 - [ ] **96** Sağlık turunu sürücü döngüsüne bağla: işçi pid'i yuvaya yazılır, tur her birkaç dakikada koşar [id:: mot-kos-96] ^mot-kos-96
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/esdongu.py,tests/test_esdongu_71c.py
   - sade:: Takılan ajan temizliği kendiliğinden, koşu sırasında düzenli çalışsın.
   - bulundu:: mot-kos-93b
+  - oncelik:: P3

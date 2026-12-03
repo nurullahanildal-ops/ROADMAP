@@ -33,7 +33,7 @@ kod: MOT-KOS
   - alinti:: motor/yolharitasi/onemsira.py:3#e2da5ffb
   - oncelik:: P0
   - kanit:: test 90/90 tests/test_ic_onarim_90.py tests/test_onemsira.py tests/test_sira.py (+8 etkilenen modül) · dosya: motor/yolharitasi/ic_onarim.py · dosya: motor/yolharitasi/onemsira.py · dosya: motor/yolharitasi/sira.py · dosya: motor/yolharitasi/cli.py · dosya: docs/TASARIM.md · ruff/mypy temiz
-- [/] **91** Sorgu düzeltmesi: İşçiye verilen dosya ipucu tutmuyor: 133 ölçümde önerilen dosya medyanı 0, ortak [id:: mot-kos-91] ^mot-kos-91
+- [x] **91** Sorgu düzeltmesi: İşçiye verilen dosya ipucu tutmuyor: 133 ölçümde önerilen dosya medyanı 0, ortak [id:: mot-kos-91] ^mot-kos-91
   - kaynak:: K-0234
   - efor:: sonnet-medium
   - alinti:: .claude/agents/yh-isci.md:16#11bcd314

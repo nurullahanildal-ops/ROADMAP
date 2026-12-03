@@ -367,6 +367,11 @@
   "motor/yolharitasi/esdongu.py",
   "tests/test_denetci_93a.py"
  ],
+ "MOT-KOS-93B": [
+  "motor/yolharitasi/denetci.py",
+  "motor/yolharitasi/yuva.py",
+  "tests/test_denetci_93b.py"
+ ],
  "MOT-KOS-94": [
   "tests/test_belge_test_kurali_94.py"
  ],
