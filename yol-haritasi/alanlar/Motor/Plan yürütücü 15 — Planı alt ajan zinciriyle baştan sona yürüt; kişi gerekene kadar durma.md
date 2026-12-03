@@ -25,11 +25,12 @@ kod: MOT-KOS
   - dosyalar:: tests/test_hiz_75b.py
   - sade:: Bir hız testi makine yoğunken yanlışlıkla kalıyor; test ilk üç işin başlamasını beklemeli.
   - bulundu:: mot-kos-81
-- [ ] **90** Sorgu düzeltmesi: Plan kendini besliyor: 7 günde 793 madde eklendi, 790 kapandı; net sıfır, yüzde [id:: mot-kos-90] ^mot-kos-90
+- [x] **90** Sorgu düzeltmesi: Plan kendini besliyor: 7 günde 793 madde eklendi, 790 kapandı; net sıfır, yüzde [id:: mot-kos-90] ^mot-kos-90
   - efor:: sonnet-medium
   - bulundu:: mot-kos-81
   - alinti:: motor/yolharitasi/onemsira.py:3#e2da5ffb
   - oncelik:: P0
+  - kanit:: test 90/90 tests/test_ic_onarim_90.py tests/test_onemsira.py tests/test_sira.py (+8 etkilenen modül) · dosya: motor/yolharitasi/ic_onarim.py · dosya: motor/yolharitasi/onemsira.py · dosya: motor/yolharitasi/sira.py · dosya: motor/yolharitasi/cli.py · dosya: docs/TASARIM.md · ruff/mypy temiz
 - [ ] **91** Sorgu düzeltmesi: İşçiye verilen dosya ipucu tutmuyor: 133 ölçümde önerilen dosya medyanı 0, ortak [id:: mot-kos-91] ^mot-kos-91
   - kaynak:: K-0234
   - efor:: sonnet-medium

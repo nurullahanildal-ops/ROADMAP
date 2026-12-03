@@ -3,14 +3,14 @@
 Kod üretir; asıl kaynak alan notları. Kişinin notu bloğun dışına.
 
 <!-- yh:roadmap -->
-**%94 bitti** (673 / 712) · v0.1 %82 · bitiş ~1 gün
+**%94 bitti** (674 / 713) · v0.1 %82 · bitiş ~1 gün
 
 **Kilometre taşları:** v0.1 Özel yetenek reposu %82 · v1.0 Açık sürüm %75
 
-▶ **Şimdi:** [[Plan yürütücü 15 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-90|MOT-KOS-90 Sorgu düzeltmesi: Plan kendini besliyor: 7 günde 793 madde eklendi, 790 kapandı; net sıfır, yüzde]] · Motor › Plan yürütücü (15. parça) › 90
-**Sıradaki:** 1. [[Başlangıç hattı 15 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-120|MOT-BAS-120]] · 2. [[Harita 11 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-46|MOT-HRT-46]] · 4. [[Plan yürütücü 15 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-91|MOT-KOS-91]]
-**Açık sorunlar (2):** [[S-0055 Skill önerisi «mot-bas» iş türü tekrarlıyor|S-0055]] · [[S-0056 yh kos yazma sınırı aşıldı (motoryolharitasiesdong|S-0056]]
-**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (683 bitti kaydı, 14 gün)
+▶ **Şimdi:** [[Plan yürütücü 15 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-91|MOT-KOS-91 Sorgu düzeltmesi: İşçiye verilen dosya ipucu tutmuyor: 133 ölçümde önerilen dosya medyanı 0, ortak]] · Motor › Plan yürütücü (15. parça) › 91
+**Sıradaki:** 1. [[Başlangıç hattı 15 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-120|MOT-BAS-120]] · 2. [[Harita 11 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-46|MOT-HRT-46]] · 3. [[Plan yürütücü — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-95|MOT-KOS-95]]
+**Açık sorunlar (3):** [[S-0055 Skill önerisi «mot-bas» iş türü tekrarlıyor|S-0055]] · [[S-0056 yh kos yazma sınırı aşıldı (motoryolharitasiesdong|S-0056]] · [[S-0063 Tam takım kırık 3 test düştü (886d98a2)|S-0063]]
+**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (684 bitti kaydı, 14 gün)
 
 ```mermaid
 flowchart TD
@@ -89,7 +89,17 @@ flowchart TD
   - ~~[[Harita 11 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-44|44 Ekran testi: 1280x800'de metro ilk ekrana sığmıyor (kartlar 340 px)]]~~
   - ~~[[Harita 11 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-45|45 Testler gerçek tarayıcıda x.html açıyor: koruma mock'lanmış webbrowser.open'ı tanımıyor; açıcı ve test katmanı kökten kapatılır]]~~
   - ★ [[Harita 11 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-46|46 Ekran testi yine kırık: tam takım koşusunda kartlar ve metro ilk ekrana sığmıyor (MOT-HRT-44 sonrası), test]] · sıra 2
-- ~~[[Plan yürütücü — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma|Plan yürütücü (1. parça)]]~~
+- -- **[[Plan yürütücü — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma|Plan yürütücü (1. parça)]]**
+  - ~~[[Plan yürütücü — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-1|1 Plan yürütücü: alt ajan zinciri, kişi gerekene kadar (F-0003)]]~~
+  - ~~[[Plan yürütücü — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-2|2 kos: baglam.json /clear sonrası eski oturumdan kalıyor; SessionStart sıfırlasın ya da kos oturum kimliğini denetlesin]]~~ (iptal)
+  - ~~[[Plan yürütücü — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-3|3 kos: başka oturumdan kalan baglam.json /clear sonrası ilk /yh-kos'u yanlış DUR'durur; tek tur içinde ölçüm güncellenmez (yalnız Stop kancası yazar)]]~~
+  - ~~[[Plan yürütücü — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-4|4 yh-isci alt ajan tipi: sözleşme sistem isteminde, Agent istemi yalnız paket (~600 bayt)]]~~
+  - ~~[[Plan yürütücü — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-5|5 Orkestratör hafif modelde: /yh-kos komutu sonnet ile koşar, işi alt ajanlar yapar]]~~
+  - ~~[[Plan yürütücü — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-6|6 Alt ajan çıkışı tek satır; kanıt motorda (yh bitti), kaydet özeti kısalır]]~~
+  - ~~[[Plan yürütücü — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-7|7 Küçük maddeleri grupla: aynı alan + aynı model/efor + küçük boyut 2-3 madde tek alt ajana]]~~
+  - ~~[[Plan yürütücü — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-51|51 Çözüm: Kurtarılan hâlde 4 test kırık (kayıp hâlde de vardı): test_kalip DersDongusu 2 hata (MOT-KOS-46 bitmemiş kodu, ruff 2 E501 kalip.py); test_bekci + test_kasa_temiz yazar adı K-0124 dosya adında (YAY-HER-1n)]]~~
+  - ~~[[Plan yürütücü — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-88|88 Çözüm: Skill önerisi: «mot-kos» iş türü tekrarlıyor]]~~
+  - ★ [[Plan yürütücü — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-95|95 Çözüm: Tam takım kırık: 3 test düştü (886d98a2)]] · sıra 3
 - ~~[[Plan yürütücü 2 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma|Plan yürütücü (2. parça)]]~~
 - ~~[[Plan yürütücü 3 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma|Plan yürütücü (3. parça)]]~~
 - ~~[[Plan yürütücü 4 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma|Plan yürütücü (4. parça)]]~~
@@ -107,8 +117,8 @@ flowchart TD
   - ⛔ [[Plan yürütücü 15 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-86|86 Paralel güvence testi tam testte kararsız: hazırlık tutmazsa ikinci iş 'başka oturumda sürüyor' ile kalıyor]] · sıra — · S-0056
   - ★ [[Plan yürütücü 15 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-87|87 Eşzamanlı döngü: sürücünün [ ] geri alışı kilitsiz, işçinin bitti yazımıyla yarışıp kayboluyor]] · sıra 12
   - ★ [[Plan yürütücü 15 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-89|89 Hız testi yükte kararsız: ilk dolum bitmeden hız iniyor, üçüncü yuva açılmıyor]] · sıra 13
-  - ▶ **[[Plan yürütücü 15 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-90|90 Sorgu düzeltmesi: Plan kendini besliyor: 7 günde 793 madde eklendi, 790 kapandı; net sıfır, yüzde]]** · sıra 3
-  - ★ [[Plan yürütücü 15 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-91|91 Sorgu düzeltmesi: İşçiye verilen dosya ipucu tutmuyor: 133 ölçümde önerilen dosya medyanı 0, ortak]] · sıra 4
+  - ~~[[Plan yürütücü 15 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-90|90 Sorgu düzeltmesi: Plan kendini besliyor: 7 günde 793 madde eklendi, 790 kapandı; net sıfır, yüzde]]~~
+  - ▶ **[[Plan yürütücü 15 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-91|91 Sorgu düzeltmesi: İşçiye verilen dosya ipucu tutmuyor: 133 ölçümde önerilen dosya medyanı 0, ortak]]** · sıra 4
   - ~~[[Plan yürütücü 15 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-92|92 Test süresi: işçi yalnız etkilenen test modüllerini koşar; tam takım sürücüde toplu / paralel; uykulu yük testleri gece]]~~
   - ★ [[Plan yürütücü 15 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-93|93 Paralel denetleyici: 2. ve 3. ajan çalışırken dosya karışmasını ve hatayı canlı izler, kendiliğinden onarır]] · sıra 15
     - ★ [[Plan yürütücü 15 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-93a|93a Canlı dosya çakışması: her yuva commit'inde dal farkı öteki yuvaların dosyalarıyla kıyaslanır; kesişirse sonraki iş durdurulur, madde seriye döner, test]] · sıra 15

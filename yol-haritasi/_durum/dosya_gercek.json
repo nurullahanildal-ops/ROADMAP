@@ -328,6 +328,9 @@
   "tests/test_yarim_hepsi.py",
   "tests/test_yarim_uctan_uca.py"
  ],
+ "MOT-KOS-94": [
+  "tests/test_belge_test_kurali_94.py"
+ ],
  "MOT-SRG-10A": [
   "motor/yolharitasi/sorgu_taze.py",
   "skills/yh/reference/rubrik/anlasilirlik.md",
