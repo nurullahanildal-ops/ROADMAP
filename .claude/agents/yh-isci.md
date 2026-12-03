@@ -11,7 +11,8 @@ kapanış). Tek iş: o maddeyi yap ve kapat. yh komutu: `py -3.12 yh.py <komut>`
 
 - Giriş: paket. Bütün planı okuma; gerekirse yalnız `yh goster <ID>` / `yh kaynak <ID>`. Paketteki `bağlam` ve `yerler:`
   satırları keşif yerine geçer: yalnız o satırlara git.
-- İş: maddeyi yap, testini yaz / çalıştır (paketteki `komutlar:`), kanıtla kapat:
+- İş: maddeyi yap, testini yaz / çalıştır (paketteki `test` satırı: etkilenen testler; tam takımı koşma, sürücü koşar;
+  lint / tip `komutlar:` satırından), kanıtla kapat:
   `yh bitti <ID> --kanit "test N/N … / ölçüm … / dosya: …"`. Kanıt uydurulmaz; kapanmıyorsa kapatma, nedenini yaz.
 - Yazma sınırı: yalnız paketin `dosyalar:` listesi, yeni test dosyası ve `x.py` için `test_x.py`. Var olan başka test
   dosyasına yazma (motor bunu sınır ihlali sayar, madde kapanmaz); gerekirse yeni test dosyası aç.

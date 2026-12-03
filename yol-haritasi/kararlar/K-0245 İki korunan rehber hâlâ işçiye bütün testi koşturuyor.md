@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: kisi
 tarih: 2026-12-03
 dugum: mot-kos-94
+uygulandi: 2026-12-03
 ---
 # K-0245 MOT-KOS-94 İki korunan rehber hâlâ işçiye bütün testi koşturuyor; ana oturum düzeltsin: bu iş korunan dosyaya dokunuyor (.claude/skills/mot-kos/SKILL.md). Koşu bu işi şimdi yapsın mı; onaylıyor musun? (verilirse maddeye `onay:: kisi` yazılır); onaylıyor musun?
 

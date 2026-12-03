@@ -314,6 +314,20 @@
  "MOT-KOS-83": [
   "tests/test_olay.py"
  ],
+ "MOT-KOS-92": [
+  "motor/yolharitasi/kos.py",
+  "skills/yh/reference/kos.md",
+  "tests/__init__.py",
+  "tests/ornek.py",
+  "tests/test_haritaveri_ayrinti.py",
+  "tests/test_hiz_75b.py",
+  "tests/test_oto_genislik_77c.py",
+  "tests/test_paralel_kapanis_81.py",
+  "tests/test_test_secimi_92.py",
+  "tests/test_yarim_dagnik_uctan_uca.py",
+  "tests/test_yarim_hepsi.py",
+  "tests/test_yarim_uctan_uca.py"
+ ],
  "MOT-SRG-10A": [
   "motor/yolharitasi/sorgu_taze.py",
   "skills/yh/reference/rubrik/anlasilirlik.md",
