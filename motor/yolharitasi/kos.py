@@ -2042,7 +2042,13 @@ def _kaydet(ayar: Ayar, kimlik: str, ozet: str, kullanim: dict[str, Any] | None,
         ara.sil(ayar, m.id)  # MOT-KOS-52a: TAMAM kayıtta ara kayıt silinir (döndü / duraklat tutar)
     if durum == "x":
         olay.yaz(ayar.durum_dizini, "kos_kaydet", id=m.id, sonuc="tamam", ozet=ozet or None, **olcum)
-        return f"TAMAM {m.kod} · kanıt: {str(m.deger('kanit') or '-')[:160]}"
+        ek = ""
+        if bayrak:  # MOT-AG-2c: bulgu bayrağı sınanmış kilometreyi bütünsel yeniden sınamaya alır
+            from .kmkapi import bayrak_sinamasi
+
+            with contextlib.suppress(Exception):
+                ek = bayrak_sinamasi(ayar, m.id, bayrak)
+        return f"TAMAM {m.kod} · kanıt: {str(m.deger('kanit') or '-')[:160]}" + (f"\n{ek}" if ek else "")
     if durum == "-":
         olay.yaz(ayar.durum_dizini, "kos_kaydet", id=m.id, sonuc="iptal", ozet=ozet or None, **olcum)
         return f"TAMAM {m.kod} iptal: {m.deger('iptal') or '-'}"

@@ -7,6 +7,11 @@
   "motor/yolharitasi/kmkapi.py",
   "tests/test_kmkapi_2a.py"
  ],
+ "MOT-AG-2B": [
+  "motor/yolharitasi/devir.py",
+  "motor/yolharitasi/kmkapi.py",
+  "tests/test_kmkapi_2b.py"
+ ],
  "MOT-BAS-100": [
   "tests/__init__.py",
   "tests/test_harita_sayfa.py"

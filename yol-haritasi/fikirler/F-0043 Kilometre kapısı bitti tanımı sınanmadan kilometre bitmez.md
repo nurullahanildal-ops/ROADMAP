@@ -8,7 +8,8 @@ boyut: M
 merdiven: 3
 dogrulandi: evet
 maddeler: mot-ag-2, mot-ag-2a, mot-ag-2b, mot-ag-2c
-ilerleme: 2/4
+ilerleme: 4/4
+uygulandi: 2026-12-03
 ---
 # F-0043 Kilometre kapısı: bitti tanımı sınanmadan kilometre bitmez
 

@@ -1742,6 +1742,10 @@ def _calistir(a: argparse.Namespace, ayar: Ayar) -> int:
         r = kmkapi.dogrula(ayar, a.dogrulanacak)
         ad = {"gec": "geç", "kosullu": "koşullu", "kal": "kal"}[r["sonuc"]]
         print("\n".join([f"kilometre {r['kilometre']}: {ad}", *(f"- {e}" for e in r["eksik"])]))
+        if r.get("kabul"):
+            print("kişi koşulları kabul etti: kilometre bitti")
+        elif r.get("soru"):
+            print(f"kişiye tek soru: {r['soru']} [?] (yh sor bekleyen_sorular)")
         if r["madde"]:
             print(f"açılan iş: {r['madde']} (bitince kilometre yeniden sınanır)")
             for u in ag.yay(ayar, "ekle"):
