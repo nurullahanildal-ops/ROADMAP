@@ -112,6 +112,18 @@ def bulgu_kaydet(ayar: Ayar, ajan_ciktisi: str, ikinci_tur: str | None = None) -
     zaten = len(s["bulgular"]) - len(yeni)
     satir = [f"kabul {len(s['bulgular'])} · düşen {len(s['dusen'])}" + (f" · zaten kayıtlı {zaten}" if zaten else "")]
     satir += [f"- düştü: {d['ozet'][:60]} ({d['neden']})" for d in s["dusen"]]
+    from . import varsayim
+
+    try:  # MOT-SRG-11b: varsayım merceği bulgusu varsayım kaydına düşer (tekil)
+        v_yeni, v_zaten = varsayim.mercekten(ayar, s["bulgular"])
+    except varsayim.VarsayimHatasi as e:
+        satir.append(f"varsayım kaydı yazılamadı: {e}")
+    else:
+        if v_yeni or v_zaten:
+            satir.append(
+                f"varsayım kaydı: yeni {len(v_yeni)}" + (f" ({', '.join(v.id for v in v_yeni)})" if v_yeni else "")
+                + (f" · zaten kayıtlı {len(v_zaten)}" if v_zaten else "") + " · sına: yh varsayim sonuc V-NNNN …"
+            )
     if s["yeniden_bak"]:
         satir.append("YENİDEN BAK: sıfır bulgu; bir kez daha incele, çıktıyı `--ikinci` ile ver")
     return "\n".join(satir)

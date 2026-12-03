@@ -610,7 +610,10 @@ def _varsayim(a: argparse.Namespace, ayar: Ayar) -> int:
         else:
             if len(a.arg) != 2:
                 raise varsayim.VarsayimHatasi("kullanım: yh varsayim sonuc V-NNNN dogrulandi|curudu --kanit \"…\"")
-            print(f"sonuç yazıldı: {varsayim.satir(varsayim.sonuc(ayar, a.arg[0], a.arg[1], a.kanit))}")
+            v = varsayim.sonuc(ayar, a.arg[0], a.arg[1], a.kanit)
+            print(f"sonuç yazıldı: {varsayim.satir(v)}")
+            if v.durum == "curudu" and v.dayanan:  # MOT-SRG-11b: dayanan karar sorgula K geçişinde bulgu olur
+                print(f"dayanan yeniden sorgulanır: {', '.join(v.dayanan)} · yh sorgula tara")
     except varsayim.VarsayimHatasi as e:
         print(f"yh: {e}", file=sys.stderr)
         return 1

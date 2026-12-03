@@ -1,6 +1,10 @@
 """Varsayım kaydı (MOT-SRG-11a, F-0047): kararların dayandığı varsayımlar, en ucuz testleriyle `_durum/varsayimlar.json`
 dosyasında tutulur. Kimlik `V-NNNN`; durum açık → doğrulandı | çürüdü. Sonuç kanıtsız yazılmaz: kanıt yoksa durum
-değişmez. Ağaca yazılmaz; ayrı kilitle doğrudan yazılır. Sorgula bağlantısı 11b, sor niyeti 11c."""
+değişmez. Ağaca yazılmaz; ayrı kilitle doğrudan yazılır. Sor niyeti 11c.
+
+Sorgula bağlantısı (MOT-SRG-11b): `yh sorgula bulgu` varsayım merceği bulgusunu kayda düşürür (`mercekten`; bulgu no ya da
+aynı metinle tekilleşir, yeni dayananlar birleşir); çürüyen varsayımın dayananları motor taramasında K geçişi bulgusu olur
+(`curuyen_dayananlar`, `sorgu_tara.gecis_k`)."""
 
 from __future__ import annotations
 
@@ -8,6 +12,7 @@ import json
 import re
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
+from typing import Any
 
 from .ayar import Ayar
 
@@ -36,6 +41,8 @@ class Varsayim:
     zaman: str = ""
     sonuc_zaman: str = ""
     gecmis: list[dict[str, str]] = field(default_factory=list)  # önceki sonuçlar: durum, kanıt, zaman
+    kaynak: str = ""  # sorgula bulgu no (S-xxxxxx); elle eklenende boş
+    yer: str = ""  # bulgunun kanıtı (dosya:satır)
 
 
 def yol(ayar: Ayar) -> Path:
@@ -151,6 +158,73 @@ def sonuc(ayar: Ayar, kimlik: str, durum: str, kanit: str) -> Varsayim:
             raise VarsayimHatasi(f"varsayım yok: {kimlik}")
     olay.yaz(ayar.durum_dizini, "varsayim_sonuc", id=v.id, durum=durum, dayanan=v.dayanan)
     return v
+
+
+MERCEK = "varsayim"
+_KARAR_ID = re.compile(r"\bK-\d{3,}\b")
+_MADDE_ID = re.compile(r"\b[A-Z]{2,5}-[A-Z]{2,5}-\d+[a-z]?\b")
+TEST_YOK = "en ucuz test yazılmadı: belirle, sonra yh varsayim sonuc"
+
+
+def dayanan_bul(*metinler: str) -> list[str]:
+    """Metinlerde anılan karar (K-NNNN) ve madde (ABC-DEF-12a) kimlikleri, sırayla, tekil."""
+    sonuc: list[str] = []
+    for t in metinler:
+        for x in _KARAR_ID.findall(t) + _MADDE_ID.findall(t):
+            if x not in sonuc:
+                sonuc.append(x)
+    return sonuc
+
+
+def mercekten(ayar: Ayar, bulgular: list[dict[str, Any]]) -> tuple[list[Varsayim], list[Varsayim]]:
+    """Sorgula varsayım merceği bulgularını kayda düşürür (MOT-SRG-11b). Aynı bulgu (no) ya da aynı metin hangi durumda
+    olursa olsun ikinci varsayım açmaz; yalnız yeni dayananları birleşir (çürümüş varsayıma yeni dayanan karar da sorgulanır).
+    Test bulgunun önerisinden gelir, yoksa yer tutucu. (yeni, zaten kayıtlı)."""
+    from . import olay
+    from .sorgu_uygula import bulgu_no
+
+    secilen = [b for b in bulgular if str(b.get("mercek")) == MERCEK and " ".join(str(b.get("ozet", "")).split())]
+    if not secilen:
+        return [], []
+    yeni: list[Varsayim] = []
+    zaten: list[Varsayim] = []
+    with olay.Kilit(ayar.durum_dizini, ad=KILIT):
+        kayit = liste(ayar)
+        degisti = False
+        for b in secilen:
+            metin = " ".join(str(b.get("ozet", "")).split())
+            oneri = " ".join(str(b.get("oneri", "")).split())
+            yer = str(b.get("kanit", "")).strip()
+            no = bulgu_no(b)
+            dayanan = dayanan_bul(metin, oneri, yer)
+            var = next((v for v in kayit if (v.kaynak and v.kaynak == no) or _sade(v.metin) == _sade(metin)), None)
+            if var is not None:
+                ek = [d for d in dayanan if d not in var.dayanan]
+                if ek:
+                    var.dayanan.extend(ek)
+                    degisti = True
+                if var not in zaten and var not in yeni:
+                    zaten.append(var)
+                continue
+            v = Varsayim(_sonraki_kimlik(kayit), metin, oneri or TEST_YOK, "acik", dayanan, zaman=olay.simdi(),
+                         kaynak=no, yer=yer)
+            kayit.append(v)
+            yeni.append(v)
+            degisti = True
+        if degisti:
+            _yaz(ayar, kayit)
+    for v in yeni:
+        olay.yaz(ayar.durum_dizini, "varsayim_ekle", id=v.id, dayanan=v.dayanan, kaynak=v.kaynak)
+    return yeni, zaten
+
+
+def curuyen_dayananlar(ayar: Ayar) -> list[tuple[Varsayim, str]]:
+    """Çürümüş her varsayımın her dayananı: (varsayım, K-NNNN | madde kimliği). Kayıt okunamazsa boş (tarama düşmez)."""
+    try:
+        kayit = liste(ayar)
+    except VarsayimHatasi:
+        return []
+    return [(v, d) for v in kayit if v.durum == "curudu" for d in v.dayanan]
 
 
 def satir(v: Varsayim) -> str:

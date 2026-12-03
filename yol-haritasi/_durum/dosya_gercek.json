@@ -433,6 +433,11 @@
   "skills/yh/reference/kos.md",
   "tests/test_kanit_dosya_basladi_10d.py"
  ],
+ "MOT-SRG-11A": [
+  "motor/yolharitasi/cli.py",
+  "motor/yolharitasi/varsayim.py",
+  "tests/test_varsayim_11a.py"
+ ],
  "MOT-SRG-12": [
   "tests/test_sorgu_uygula.py"
  ],

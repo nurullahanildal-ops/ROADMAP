@@ -81,11 +81,12 @@ kod: MOT-SRG
     - efor:: sonnet-medium
     - oncelik:: P3
     - kanit:: test 6/6 tests/test_varsayim_11a.py (+cli_esleme, readme, eklenti, sorgu, hat_bolum OK); ruff temiz; mypy temiz; dosya: motor/yolharitasi/varsayim.py · motor/yolharitasi/cli.py · skills/yh/reference/sorgula.md
-  - [ ] **11b** Sorgula bağlantısı: mercek bulgusu kayda, çürüyen varsayım kararı sorgular, test [id:: mot-srg-11b] ^mot-srg-11b
+  - [x] **11b** Sorgula bağlantısı: mercek bulgusu kayda, çürüyen varsayım kararı sorgular, test [id:: mot-srg-11b] ^mot-srg-11b
     - kaynak:: [[F-0047 Varsayım kaydı]]
     - efor:: opus-high
     - sade:: Çürüyen varsayım, ona dayanan kararı kendiliğinden yeniden sorgulatır.
     - oncelik:: P3
+    - kanit:: test 10/10 tests/test_varsayim_sorgu_11b.py (+sorgu/varsayim/cli ilgili 674 OK, belge ilgili 510 OK, test_sorgu_tara A–K güncellendi); ruff temiz; mypy temiz; dosya: motor/yolharitasi/varsayim.py · motor/yolharitasi/sorgu_tara.py · motor/yolharitasi/sorgu.py · motor/yolharitasi/sorgu_uygula.py · motor/yolharitasi/cli.py · skills/yh/reference/sorgula.md · docs/TASARIM.md
   - [ ] **11c** Varsayımlar sorgu niyeti, kısa çıktı, test [id:: mot-srg-11c] ^mot-srg-11c
     - kaynak:: [[F-0047 Varsayım kaydı]]
     - sade:: Açık varsayımlar kısa bir listeyle, en eskisi önce gösterilir.

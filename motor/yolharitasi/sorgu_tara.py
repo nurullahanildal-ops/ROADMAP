@@ -1,7 +1,8 @@
-"""Sorgu motor taraması (MOT-SRG-1b, F-0009, TASARIM §27): jeton harcamayan 10 geçiş, A–J.
+"""Sorgu motor taraması (MOT-SRG-1b, F-0009, TASARIM §27): jeton harcamayan 11 geçiş, A–K.
 
 A çelişen karar · B kod ↔ karar · C CLAUDE.md ↔ harita · D amaçsız madde · E test edilemez kabul ·
-F yinelenen açık madde · G bayat bağ · H kilometre sırası ters bağımlılık · I denemesiz riskli karar.
+F yinelenen açık madde · G bayat bağ · H kilometre sırası ters bağımlılık · I denemesiz riskli karar ·
+J TASARIM ↔ gerçek dizin · K çürüyen varsayıma dayanan karar (MOT-SRG-11b).
 Her bulgu `{gecis, onem, ozet, kanit}`; kanıt `dosya:satır` (kök'e göreli). En çok 50 bulgu, önem sırasıyla; taşan sayılır.
 """
 
@@ -30,6 +31,7 @@ GECISLER = {
     "H": "kilometre sırası ters bağımlılık",
     "I": "denemesiz riskli karar",
     "J": "TASARIM ↔ gerçek dizin",
+    "K": "çürüyen varsayıma dayanan karar",
 }
 _YOL = re.compile(r"`((?:[\w.\-]+/)+[\w.\-]+\.(?:py|md|json|toml|jsonl))`")
 _MADDE_KOD = re.compile(r"\b([A-Z]{2,5}-[A-Z]{2,5}-\d+[a-z]?)\b")
@@ -386,11 +388,32 @@ def gecis_j(ayar: Ayar, h: Harita, kararlar: list[bilgi.Karar]) -> list[dict[str
     return sonuc
 
 
-GECIS_FONKSIYONLARI = (gecis_a, gecis_b, gecis_c, gecis_d, gecis_e, gecis_f, gecis_g, gecis_h, gecis_i, gecis_j)
+def gecis_k(ayar: Ayar, h: Harita, kararlar: list[bilgi.Karar]) -> list[dict[str, Any]]:
+    """Çürümüş varsayıma dayanan karar ya da madde (MOT-SRG-11b, F-0047): varsayım kaydında `curudu` olan her varsayımın
+    dayananı yeniden sorgulanır. Yerine geçilmiş karar ve bulunamayan dayanan atlanır."""
+    from . import varsayim
+
+    sonuc = []
+    eski = sorgu_paket.yerine_gecilen(kararlar)
+    karar = {k.id: k for k in kararlar}
+    for v, d in varsayim.curuyen_dayananlar(ayar):
+        if d in eski:
+            continue
+        if d in karar:
+            kanit = _karar_kanit(ayar, karar[d])
+        elif d.lower() in h.maddeler:
+            kanit = _madde_kanit(ayar, h.maddeler[d.lower()])
+        else:
+            continue
+        sonuc.append(_b("K", "YÜKSEK", f"{d} çürüyen varsayıma dayanıyor: {v.id} {v.metin[:80]}", kanit))
+    return sonuc
+
+
+GECIS_FONKSIYONLARI = (gecis_a, gecis_b, gecis_c, gecis_d, gecis_e, gecis_f, gecis_g, gecis_h, gecis_i, gecis_j, gecis_k)
 
 
 def tara(ayar: Ayar, h: Harita) -> dict[str, Any]:
-    """10 geçişi yürüt. {bulgular (≤ 50, önem sıralı), toplam, tasan, sayim {geçiş: n}}. Geçersiz kanıtlı bulgu atılır."""
+    """11 geçişi yürüt. {bulgular (≤ 50, önem sıralı), toplam, tasan, sayim {geçiş: n}}. Geçersiz kanıtlı bulgu atılır."""
     kararlar = bilgi.kararlar(ayar)
     tum: list[dict[str, Any]] = []
     sayim: dict[str, int] = {}
