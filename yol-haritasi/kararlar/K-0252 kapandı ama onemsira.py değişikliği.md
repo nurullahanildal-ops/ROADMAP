@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: kisi
 tarih: 2026-12-03
 dugum: mot-cek-19
+uygulandi: 2026-12-04
 ---
 # K-0252 MOT-KOS-90 kapandı ama onemsira.py değişikliği (iç onarım P3, K-0232) commit'e girmedi; aynı kırık yeniden çıkmasın diye commit'leyeyim mi?
 

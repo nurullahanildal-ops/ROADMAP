@@ -1,7 +1,8 @@
 """Önem sırası (K-0205, MOT-KOS-61a): açık yapraklara önem katmanına göre öncelik yazar.
 
-Katmanlar (önemliden aza): sorun çözümü (P0) > kişinin "hemen" dediği fikir (P1) > çok iş açan (P2) > öteki (P3) >
-en sonda son evre (yayın, son güvenlik denetimi; P3, sırada zaten en sonda). Kişinin (ya da başka adımın) yazdığı öncelik
+Katmanlar (önemliden aza): dış sorun çözümü (P0; koşucunun kendi bulduğu iş hariç) > kişinin "hemen" dediği fikir
+(P1) > çok iş açan (P2) > öteki (P3) > koşucunun kendi bulduğu iç onarım (`bulundu::`; P3, tavanlı, K-0232) > en sonda son
+evre (yayın, son güvenlik denetimi; P3, sırada zaten en sonda). Kişinin (ya da başka adımın) yazdığı öncelik
 korunur ve "dokunulmadı" diye listelenir. Yeniden çalışınca yazacak bir şey kalmaz.
 """
 
@@ -11,16 +12,23 @@ import re
 from dataclasses import dataclass
 from typing import Any
 
-from . import olay, sira
+from . import ic_onarim, olay, sira
 from .bicim import BITMIS, Madde
 from .harita import Harita
 from .yenisira import _hat_mi
 
-KATMANLAR = ("sorun", "hemen", "cok", "oteki", "son")
-AD = {"sorun": "sorun çözümü", "hemen": "hemen", "cok": "çok iş açan", "oteki": "öteki", "son": "son evre"}
-YAZ = {"sorun": "P0", "hemen": "P1", "cok": "P2", "oteki": "P3", "son": "P3"}
+KATMANLAR = ("sorun", "hemen", "cok", "oteki", "ic", "son")
+AD = {
+    "sorun": "sorun çözümü",
+    "hemen": "hemen",
+    "cok": "çok iş açan",
+    "oteki": "öteki",
+    "ic": "iç onarım",
+    "son": "son evre",
+}
+YAZ = {"sorun": "P0", "hemen": "P1", "cok": "P2", "oteki": "P3", "ic": "P3", "son": "P3"}
 ESIK = 2  # en az bu kadar işin önünü açan "çok iş açan" sayılır
-NEDEN = "önem sırası (K-0205): sorun > hemen fikir > çok iş açan > öteki > son evre"
+NEDEN = "önem sırası (K-0205, K-0232): sorun > hemen fikir > çok iş açan > öteki > iç onarım > son evre"
 
 
 @dataclass
@@ -59,6 +67,8 @@ def hemen_mi(h: Harita, m: Madde) -> bool:
 
 
 def katman(h: Harita, m: Madde, ters: dict[str, list[str]]) -> str:
+    if ic_onarim.mi(m) and m.deger("oncelik") != "P0":
+        return "ic"  # koşucunun kendi bulduğu kırık sırayı beslemez (K-0232); `sorun::` taşısa da P0 olmaz
     if m.deger("sorun") or m.deger("oncelik") == "P0":
         return "sorun"
     if sira.evre_degeri(h, m) == "son":
