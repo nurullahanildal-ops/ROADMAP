@@ -1,23 +1,23 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %94 (675 / 715 yaprak) · güncellendi 2026-12-03T18:46:11+03:00
+yol-haritasi · %94 (676 / 716 yaprak) · güncellendi 2026-12-03T18:47:46+03:00
 
-▶ **[[Sorgu 3 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-14a|MOT-SRG-14a]]** Fikir cevabı karar yazar, düzeltme maddesi yerine fikir kartı açar (amaç öneri, iç tarama bulgu kanıtı), test · sırada
-  Motor › Sorgu (3. parça) › 14 › 14a
+▶ **[[Sorgu 3 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-15a|MOT-SRG-15a]]** Komut dosyası: plan kipi, teşhis özeti, kök neden bulgusu, soru turu, fikre devir; komut listesi girişi, test · sırada
+  Motor › Sorgu (3. parça) › 15 › 15a
 
 ## Sırada
 
-1. [[Sorgu 3 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-14a|MOT-SRG-14a]] Fikir cevabı karar yazar, düzeltme maddesi yerine fikir kartı açar (amaç öneri, iç tarama bulgu kanıtı), test
+1. [[Sorgu 3 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-15a|MOT-SRG-15a]] Komut dosyası: plan kipi, teşhis özeti, kök neden bulgusu, soru turu, fikre devir; komut listesi girişi, test
 2. [[Sorgu 3 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-13a|MOT-SRG-13a]] Ölçüm çekirdeği: gün başına ekleme / bitirme, iş başına süre ve jeton eğilimi, boşa deneme, dosya isabeti, durma nedenleri, alan dağılımı, tekrar eden bayraklar, test
 3. [[Başlangıç hattı 16 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-121|MOT-BAS-121]] Önlem: Kişiye verilen kopyalama komutu PowerShell sözdiziminde olmalı
-4. [[Plan yürütücü 16 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-91a|MOT-KOS-91a]] Geçmiş isabet ipucu ve bir kez sınır genişletme kodunu doğrula
-5. [[Plan yürütücü 15 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-87|MOT-KOS-87]] Eşzamanlı döngü: sürücünün [ ] geri alışı kilitsiz, işçinin bitti yazımıyla yarışıp kayboluyor
-6. [[Plan yürütücü 15 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-89|MOT-KOS-89]] Hız testi yükte kararsız: ilk dolum bitmeden hız iniyor, üçüncü yuva açılmıyor
-7. [[Başlangıç hattı 15 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-119c|MOT-BAS-119c]] mot-bas skill'inin pakete bağlandığını uçtan uca kanıtla, S-0055'i kapat
-8. [[Sinir ağı — Bir iş bitince bütün notlar ve durum dosyaları senkron; madde#^mot-ag-2a|MOT-AG-2a]] Sınama komutlu kilometre son maddede doğrulamaya geçer; kapı geç, koşullu ya da kal der, test
-9. [[Sinir ağı — Bir iş bitince bütün notlar ve durum dosyaları senkron; madde#^mot-ag-2b|MOT-AG-2b]] Komutsuz kilometre eskisi gibi kapanır, devirde sınanmadı uyarısı, test
-10. [[Sinir ağı — Bir iş bitince bütün notlar ve durum dosyaları senkron; madde#^mot-ag-2c|MOT-AG-2c]] Koşullu sonuç kişiye tek soru; bayraklı kapanışta bütünsel sınama önerisi, test
+4. [[Başlangıç hattı 16 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-122|MOT-BAS-122]] Önlem: Tam takım kırığı commitsiz düzeltmeden
+5. [[Plan yürütücü 16 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-91a|MOT-KOS-91a]] Geçmiş isabet ipucu ve bir kez sınır genişletme kodunu doğrula
+6. [[Plan yürütücü 15 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-87|MOT-KOS-87]] Eşzamanlı döngü: sürücünün [ ] geri alışı kilitsiz, işçinin bitti yazımıyla yarışıp kayboluyor
+7. [[Plan yürütücü 15 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-89|MOT-KOS-89]] Hız testi yükte kararsız: ilk dolum bitmeden hız iniyor, üçüncü yuva açılmıyor
+8. [[Başlangıç hattı 15 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-119c|MOT-BAS-119c]] mot-bas skill'inin pakete bağlandığını uçtan uca kanıtla, S-0055'i kapat
+9. [[Sinir ağı — Bir iş bitince bütün notlar ve durum dosyaları senkron; madde#^mot-ag-2a|MOT-AG-2a]] Sınama komutlu kilometre son maddede doğrulamaya geçer; kapı geç, koşullu ya da kal der, test
+10. [[Sinir ağı — Bir iş bitince bütün notlar ve durum dosyaları senkron; madde#^mot-ag-2b|MOT-AG-2b]] Komutsuz kilometre eskisi gibi kapanır, devirde sınanmadı uyarısı, test
 
 ## Kişi kararı bekliyor
 
@@ -33,4 +33,4 @@ yol-haritasi · %94 (675 / 715 yaprak) · güncellendi 2026-12-03T18:46:11+03:00
 - [[S-0055 Skill önerisi «mot-bas» iş türü tekrarlıyor]] (skill)
 - [[S-0056 yh kos yazma sınırı aşıldı (motoryolharitasiesdong]] (engel)
 
-Biten / iptal yaprak: 683
+Biten / iptal yaprak: 684

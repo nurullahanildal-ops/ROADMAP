@@ -12,3 +12,9 @@ efor: opus-high
   - kaynak:: ders Kişiye verilen kopyalama komutu PowerShell sözdiziminde olma
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
+- [ ] **122** Önlem: Tam takım kırığı commitsiz düzeltmeden [id:: mot-bas-122] ^mot-bas-122
+  - oncelik:: P1
+  - ders:: Tam takım kırığı commitsiz düzeltmeden
+  - kaynak:: ders Tam takım kırığı commitsiz düzeltmeden
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium

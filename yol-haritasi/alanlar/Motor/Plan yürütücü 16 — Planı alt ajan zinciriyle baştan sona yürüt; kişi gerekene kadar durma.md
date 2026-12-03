@@ -12,6 +12,7 @@ kod: MOT-KOS
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/dosya_ogren.py,motor/yolharitasi/kos.py,tests/test_sinir_genislet_91.py
   - sade:: Yazılmış düzeltmenin testlerle gerçekten çalıştığını gösterir.
+  - oncelik:: P2
 - [ ] **91b** İşçi belgesine 'ilk yazma sınırı ihlali bir kez otomatik genişletilir' kuralını ekle [id:: mot-kos-91b] [dependsOn:: mot-kos-91a] ^mot-kos-91b
   - ust:: mot-kos-91
   - kabul:: yh-isci.md yazma sınırı satırında genişletme kuralı var; korunan yol olduğundan kişi/sürücü onayıyla yazıldı
@@ -19,6 +20,7 @@ kod: MOT-KOS
   - efor:: sonnet-low
   - dosyalar:: .claude/agents/yh-isci.md
   - sade:: İşçiye, listede olmayan dosyaya ilk yazışta işin bir kez genişletildiğini anlatır.
+  - oncelik:: P3
 - [ ] **91c** Dosya ipucu isabetini yeni koşularda yeniden ölç [id:: mot-kos-91c] [dependsOn:: mot-kos-91b] ^mot-kos-91c
   - ust:: mot-kos-91
   - kabul:: düzeltme sonrası en az 20 kos ölçümünde önerilen∩okunan medyanı > 0 ve ortak=0 oranı %69'un altında; sayılar kanıtta
@@ -26,3 +28,4 @@ kod: MOT-KOS
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/dosya_ogren.py,tests/test_sinir_genislet_91.py
   - sade:: Düzeltmeden sonra işçiye verilen dosya önerilerinin tutup tutmadığını sayarak gösterir.
+  - oncelik:: P3

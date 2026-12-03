@@ -29,15 +29,16 @@ kod: MOT-SRG
     - dosyalar:: motor/yolharitasi/teshis.py, motor/yolharitasi/cli.py, tests/test_teshis_1b.py
     - efor:: sonnet-medium
     - oncelik:: P1
-- [ ] **14** Sorgula cevabından fikre [id:: mot-srg-14] ^mot-srg-14
+- [x] **14** Sorgula cevabından fikre [id:: mot-srg-14] ^mot-srg-14
   - kaynak:: [[F-0055 yh-soru ters giden konuyu soru turuyla teşhis et]]
   - efor:: sonnet-medium
-  - [ ] **14a** Fikir cevabı karar yazar, düzeltme maddesi yerine fikir kartı açar (amaç öneri, iç tarama bulgu kanıtı), test [id:: mot-srg-14a] [dependsOn:: mot-srg-12] ^mot-srg-14a
+  - [x] **14a** Fikir cevabı karar yazar, düzeltme maddesi yerine fikir kartı açar (amaç öneri, iç tarama bulgu kanıtı), test [id:: mot-srg-14a] [dependsOn:: mot-srg-12] ^mot-srg-14a
     - kaynak:: [[F-0055 yh-soru ters giden konuyu soru turuyla teşhis et]]
     - sade:: Seçilen çözüm tek iş değil, planlanacak bir fikir kartı olarak açılır.
     - dosyalar:: motor/yolharitasi/sorgu_uygula.py, tests/test_sorgu_fikir_f55.py
     - efor:: sonnet-medium
     - oncelik:: P1
+    - kanit:: sorgu_uygula: '=fikir' cevabı karar yazar + fikir.ac kartı (amaç=öneri, İç tarama=bulgu no/kanıt/karar), düzeltme maddesi açılmaz, aynı konu tek kart, CEVAP_ALANLARI fikir taşır; tests/test_sorgu_fikir_f55 4 test OK; etkilenen 6 modül 36 test OK; ruff + mypy temiz
 - [ ] **15** Komut ve belge [id:: mot-srg-15] [dependsOn:: mot-srg-14] ^mot-srg-15
   - kaynak:: [[F-0055 yh-soru ters giden konuyu soru turuyla teşhis et]]
   - efor:: sonnet-low

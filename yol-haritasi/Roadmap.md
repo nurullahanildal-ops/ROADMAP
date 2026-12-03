@@ -3,15 +3,15 @@
 Kod üretir; asıl kaynak alan notları. Kişinin notu bloğun dışına.
 
 <!-- yh:roadmap -->
-**%94 bitti** (675 / 715) · v0.1 %82 · bitiş ~1 gün
+**%94 bitti** (676 / 716) · v0.1 %82 · bitiş ~1 gün
 
 **Kilometre taşları:** v0.1 Özel yetenek reposu %82 · v1.0 Açık sürüm %75
 
-▶ **Şimdi:** [[Sorgu 3 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-14a|MOT-SRG-14a Fikir cevabı karar yazar, düzeltme maddesi yerine fikir kartı açar (amaç öneri, iç tarama bulgu kanıtı), test]] · Motor › Sorgu (3. parça) › 14 › 14a
-**Sıradaki:** 2. [[Sorgu 3 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-15a|MOT-SRG-15a]] · 3. [[Sorgu 3 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-13a|MOT-SRG-13a]] · 4. [[Sorgu 3 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-15b|MOT-SRG-15b]]
+▶ **Şimdi:** [[Sorgu 3 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-15a|MOT-SRG-15a Komut dosyası: plan kipi, teşhis özeti, kök neden bulgusu, soru turu, fikre devir; komut listesi girişi, test]] · Motor › Sorgu (3. parça) › 15 › 15a
+**Sıradaki:** 2. [[Sorgu 3 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-13a|MOT-SRG-13a]] · 3. [[Sorgu 3 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-15b|MOT-SRG-15b]] · 4. [[Başlangıç hattı 16 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-121|MOT-BAS-121]]
 **Bekleyen sorular (2):** [[Başlangıç hattı 15 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-120|MOT-BAS-120]] · [[Harita 11 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-46|MOT-HRT-46]]
 **Açık sorunlar (2):** [[S-0055 Skill önerisi «mot-bas» iş türü tekrarlıyor|S-0055]] · [[S-0056 yh kos yazma sınırı aşıldı (motoryolharitasiesdong|S-0056]]
-**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (685 bitti kaydı, 14 gün)
+**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (686 bitti kaydı, 14 gün)
 
 ```mermaid
 flowchart TD
@@ -69,7 +69,8 @@ flowchart TD
   - ~~[[Başlangıç hattı 15 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-118|118 Önlem: Miras alınan test sınıfına eklenen test alt sınıfta da koşar]]~~
   - ❓ [[Başlangıç hattı 15 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-120|120 Sorgu düzeltmesi: Ana oturum gerektiren iş (.claude/skills yazımı) işçiye gidiyor: MOT-BAS-119 ve]]
 - **[[Başlangıç hattı 16 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak|Başlangıç hattı (16. parça)]]**
-  - ★ [[Başlangıç hattı 16 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-121|121 Önlem: Kişiye verilen kopyalama komutu PowerShell sözdiziminde olmalı]] · sıra 5
+  - ★ [[Başlangıç hattı 16 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-121|121 Önlem: Kişiye verilen kopyalama komutu PowerShell sözdiziminde olmalı]] · sıra 4
+  - ★ [[Başlangıç hattı 16 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-122|122 Önlem: Tam takım kırığı commitsiz düzeltmeden]] · sıra 5
 - ~~[[Beyin ve devir — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı|Beyin ve devir]]~~
 - ~~[[Beyin ve devir 2 — Sorgulama beyni, devir kartı ve dosya yeri düzeni|Beyin ve devir (2. parça)]]~~
 - ~~[[Bilgi katmanı ve görünüm — projeyi baştan sona görmek|Bilgi katmanı ve görünüm]]~~
@@ -146,14 +147,13 @@ flowchart TD
     - ★ [[Sorgu 2 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-11c|11c Varsayımlar sorgu niyeti, kısa çıktı, test]] · sıra 24
 - -- **[[Sorgu 3 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor|Sorgu (3. parça)]]**
   - ~~[[Sorgu 3 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-12|12 Sorgu düzeltme maddesinin alanı: kanıt dosyasını anan ilk madde (bitmiş / son evre olsa da) seçiliyor; açık ve son evre dışı alan seçilsin, test]]~~
-  - ★ [[Sorgu 3 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-13|13 Teşhis özeti komutu: olay günlüğü ve arşivden jetonsuz kanıt özeti]] · sıra 3
-    - ★ [[Sorgu 3 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-13a|13a Ölçüm çekirdeği: gün başına ekleme / bitirme, iş başına süre ve jeton eğilimi, boşa deneme, dosya isabeti, durma nedenleri, alan dağılımı, tekrar eden bayraklar, test]] · sıra 3
+  - ★ [[Sorgu 3 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-13|13 Teşhis özeti komutu: olay günlüğü ve arşivden jetonsuz kanıt özeti]] · sıra 2
+    - ★ [[Sorgu 3 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-13a|13a Ölçüm çekirdeği: gün başına ekleme / bitirme, iş başına süre ve jeton eğilimi, boşa deneme, dosya isabeti, durma nedenleri, alan dağılımı, tekrar eden bayraklar, test]] · sıra 2
     - ★ [[Sorgu 3 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-13b|13b Metin özeti en çok 4 KB, her ölçü satır kanıtlı, konu sözcüğüne göre ilgili ölçü önde; komut satırı girişi, test]] · sıra 6
-  - ★ [[Sorgu 3 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-14|14 Sorgula cevabından fikre]] · sıra 1
-    - ▶ **[[Sorgu 3 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-14a|14a Fikir cevabı karar yazar, düzeltme maddesi yerine fikir kartı açar (amaç öneri, iç tarama bulgu kanıtı), test]]** · sıra 1
-  - ★ [[Sorgu 3 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-15|15 Komut ve belge]] · sıra 2
-    - ★ [[Sorgu 3 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-15a|15a Komut dosyası: plan kipi, teşhis özeti, kök neden bulgusu, soru turu, fikre devir; komut listesi girişi, test]] · sıra 2
-    - ★ [[Sorgu 3 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-15b|15b Belge: README iki dilde, tasarım belgesi komut tablosu, skill niyet satırı]] · sıra 4
+  - ~~[[Sorgu 3 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-14|14 Sorgula cevabından fikre]]~~
+  - ★ [[Sorgu 3 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-15|15 Komut ve belge]] · sıra 1
+    - ▶ **[[Sorgu 3 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-15a|15a Komut dosyası: plan kipi, teşhis özeti, kök neden bulgusu, soru turu, fikre devir; komut listesi girişi, test]]** · sıra 1
+    - ★ [[Sorgu 3 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-15b|15b Belge: README iki dilde, tasarım belgesi komut tablosu, skill niyet satırı]] · sıra 3
   - ★ [[Sorgu 3 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-16|16 Uçtan uca]] · sıra 7
     - ★ [[Sorgu 3 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-16a|16a 2026-12-03 yavaşlık vakasının küçültülmüş olay günlüğüyle teşhis, bulgu, fikir cevabı ve açık kart zinciri sınanır, test]] · sıra 7
 - ~~[[Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test|Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı]]~~
