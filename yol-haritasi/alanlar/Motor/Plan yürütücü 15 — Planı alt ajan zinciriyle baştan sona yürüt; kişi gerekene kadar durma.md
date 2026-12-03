@@ -25,3 +25,21 @@ kod: MOT-KOS
   - dosyalar:: tests/test_hiz_75b.py
   - sade:: Bir hız testi makine yoğunken yanlışlıkla kalıyor; test ilk üç işin başlamasını beklemeli.
   - bulundu:: mot-kos-81
+- [ ] **90** Sorgu düzeltmesi: Plan kendini besliyor: 7 günde 793 madde eklendi, 790 kapandı; net sıfır, yüzde [id:: mot-kos-90] ^mot-kos-90
+  - efor:: sonnet-medium
+  - bulundu:: mot-kos-81
+  - alinti:: motor/yolharitasi/onemsira.py:3#e2da5ffb
+  - oncelik:: P3
+- [ ] **91** Sorgu düzeltmesi: İşçiye verilen dosya ipucu tutmuyor: 133 ölçümde önerilen dosya medyanı 0, ortak [id:: mot-kos-91] ^mot-kos-91
+  - kaynak:: K-0234
+  - efor:: sonnet-medium
+  - alinti:: .claude/agents/yh-isci.md:16#11bcd314
+  - oncelik:: P3
+- [ ] **92** Test süresi: işçi yalnız etkilenen test modüllerini koşar; tam takım sürücüde toplu / paralel; uykulu yük testleri gece [id:: mot-kos-92] ^mot-kos-92
+  - kabul:: İşçi paketinde tam takım yerine değişen dosyaya bağlı test listesi; tam takım N işte bir sürücüde; ölçüm: iş başına süre medyanı 929 sn'den belirgin düşer (kos olcum); tam takım 2188 test 853 sn ölçümü yeniden alınır
+  - boyut:: M
+  - efor:: opus-high
+  - oncelik:: P0
+  - dosyalar:: .claude/agents/yh-isci.md, motor/yolharitasi/kos.py, motor/yolharitasi/kanit.py, skills/yh/reference/kos.md
+  - kaynak:: K-0236
+  - sade:: Her iş 14 dakikalık tüm testi koşuyordu; artık yalnız ilgili testler, tümü arada bir.

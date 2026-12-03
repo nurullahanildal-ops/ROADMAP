@@ -45,7 +45,7 @@ kod: MOT-KOS
   - bulundu:: mot-kos-75b
   - oncelik:: P3
   - kanit:: test 3/3 tests/test_paralel_kapanis_81.py (6 iş/3 yuva, 5/2, hız seçimle basla arasında iner; son test düzeltmeden önce YhHata ile kırmızı); ilgili paralel takım test 63/63; ruff temiz; mypy temiz; neden: seçim ile basla arasında yuva sayısı inince (hız/limit tavanı) aynı alan reddi YhHata olarak sürücüyü düşürüyor, yürüyen işlerin _bitir kaydı ve birleşimi hiç yapılmıyordu; çözüm: esdongu._yeni hatayı yakalar, yürüyen varsa BEKLE, yoksa DUR; dosya: motor/yolharitasi/esdongu.py; dosya: tests/test_paralel_kapanis_81.py; tam takım 590 sn sınırını aştı, sonucu görülmedi; test_hiz_75b yükte zamanlama kırmızısı ayrı iş MOT-KOS-89
-  - bulunan:: 0/1
+  - bulunan:: 0/2
 - [x] **82** Kilit bırakılırken Windows yarışı: bekleyen okuyucu açıkken unlink PermissionError [id:: mot-kos-82] ^mot-kos-82
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/olay.py,tests/test_olay_kilit.py

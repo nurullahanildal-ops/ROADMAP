@@ -29,3 +29,11 @@ kod: MOT-HRT
   - bulundu:: mot-kos-78
   - kanit:: test 2070/2070 (tam takım); ruff temiz; mypy temiz; tests.test_harita_sayfa: mock altında gerçek açıcı (webbrowser.get) çağrılmaz; eski kod mock altında gerçek açıcıya ulaşıyordu (mutasyon denemesi); dosya: motor/yolharitasi/harita_sayfa.py, tests/__init__.py
   - bulunan:: 1/1
+- [ ] **46** Ekran testi yine kırık: tam takım koşusunda kartlar ve metro ilk ekrana sığmıyor (MOT-HRT-44 sonrası), test [id:: mot-hrt-46] ^mot-hrt-46
+  - kabul:: tests.test_harita_ekran tam takım içinde ve tek başına yeşil
+  - boyut:: S
+  - efor:: sonnet-medium
+  - dosyalar:: harita/, tests/test_harita_ekran.py
+  - sade:: Harita ilk açılışta yine taşıyor; ekran testi kırmızı.
+  - bulundu:: mot-kos-92
+  - oncelik:: P3

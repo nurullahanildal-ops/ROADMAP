@@ -1,0 +1,63 @@
+---
+tur: alan
+kategori: "[[Motor]]"
+kod: MOT-SRG
+---
+# Sorgu (3. parça)
+
+- [ ] **12** Sorgu düzeltme maddesinin alanı: kanıt dosyasını anan ilk madde (bitmiş / son evre olsa da) seçiliyor; açık ve son evre dışı alan seçilsin, test [id:: mot-srg-12] ^mot-srg-12
+  - kabul:: yedek_alan bitmiş ya da son evre maddesinin alanını seçmez; test: kanıt .yolharitasi.toml iken Motor seçilir
+  - boyut:: S
+  - efor:: sonnet-medium
+  - dosyalar:: motor/yolharitasi/sorgu_uygula.py
+  - sade:: Hız düzeltmesi yanlışlıkla yayın sonuna düşmüştü; bundan sonra doğru alana düşecek.
+  - bulundu:: mot-kos-92
+  - oncelik:: P3
+- [ ] **13** Teşhis özeti komutu: olay günlüğü ve arşivden jetonsuz kanıt özeti [id:: mot-srg-13] ^mot-srg-13
+  - kaynak:: [[F-0055 yh-soru ters giden konuyu soru turuyla teşhis et]]
+  - efor:: sonnet-medium
+  - [ ] **13a** Ölçüm çekirdeği: gün başına ekleme / bitirme, iş başına süre ve jeton eğilimi, boşa deneme, dosya isabeti, durma nedenleri, alan dağılımı, tekrar eden bayraklar, test [id:: mot-srg-13a] ^mot-srg-13a
+    - kaynak:: [[F-0055 yh-soru ters giden konuyu soru turuyla teşhis et]]
+    - sade:: Bir şey ters gidince motor olay kaydından ölçüleri kendisi çıkarır.
+    - dosyalar:: motor/yolharitasi/teshis.py, tests/test_teshis_1a.py
+    - efor:: sonnet-medium
+    - oncelik:: P1
+  - [ ] **13b** Metin özeti en çok 4 KB, her ölçü satır kanıtlı, konu sözcüğüne göre ilgili ölçü önde; komut satırı girişi, test [id:: mot-srg-13b] [dependsOn:: mot-srg-13a] ^mot-srg-13b
+    - kaynak:: [[F-0055 yh-soru ters giden konuyu soru turuyla teşhis et]]
+    - sade:: Kanıt kısa bir özet olarak gelir, şikâyetle ilgili ölçü en üstte.
+    - dosyalar:: motor/yolharitasi/teshis.py, motor/yolharitasi/cli.py, tests/test_teshis_1b.py
+    - efor:: sonnet-medium
+    - oncelik:: P1
+- [ ] **14** Sorgula cevabından fikre [id:: mot-srg-14] ^mot-srg-14
+  - kaynak:: [[F-0055 yh-soru ters giden konuyu soru turuyla teşhis et]]
+  - efor:: sonnet-medium
+  - [ ] **14a** Fikir cevabı karar yazar, düzeltme maddesi yerine fikir kartı açar (amaç öneri, iç tarama bulgu kanıtı), test [id:: mot-srg-14a] [dependsOn:: mot-srg-12] ^mot-srg-14a
+    - kaynak:: [[F-0055 yh-soru ters giden konuyu soru turuyla teşhis et]]
+    - sade:: Seçilen çözüm tek iş değil, planlanacak bir fikir kartı olarak açılır.
+    - dosyalar:: motor/yolharitasi/sorgu_uygula.py, tests/test_sorgu_fikir_f55.py
+    - efor:: sonnet-medium
+    - oncelik:: P1
+- [ ] **15** Komut ve belge [id:: mot-srg-15] [dependsOn:: mot-srg-14] ^mot-srg-15
+  - kaynak:: [[F-0055 yh-soru ters giden konuyu soru turuyla teşhis et]]
+  - efor:: sonnet-low
+  - [ ] **15a** Komut dosyası: plan kipi, teşhis özeti, kök neden bulgusu, soru turu, fikre devir; komut listesi girişi, test [id:: mot-srg-15a] ^mot-srg-15a
+    - kaynak:: [[F-0055 yh-soru ters giden konuyu soru turuyla teşhis et]]
+    - sade:: Kişi tek komutla ters giden konuyu anlatır, yh teşhis edip plana bağlar.
+    - dosyalar:: commands/yh-soru.md, motor/yolharitasi/komutlar.py
+    - efor:: sonnet-medium
+    - oncelik:: P1
+  - [ ] **15b** Belge: README iki dilde, tasarım belgesi komut tablosu, skill niyet satırı [id:: mot-srg-15b] [dependsOn:: mot-srg-15a] ^mot-srg-15b
+    - kaynak:: [[F-0055 yh-soru ters giden konuyu soru turuyla teşhis et]]
+    - sade:: Yeni komut belgelerde ve komut listesinde görünür.
+    - dosyalar:: README.md, README.en.md, docs/TASARIM.md, skills/yh/SKILL.md
+    - efor:: sonnet-low
+    - oncelik:: P1
+- [ ] **16** Uçtan uca [id:: mot-srg-16] [dependsOn:: mot-srg-15] ^mot-srg-16
+  - kaynak:: [[F-0055 yh-soru ters giden konuyu soru turuyla teşhis et]]
+  - efor:: sonnet-medium
+  - [ ] **16a** 2026-12-03 yavaşlık vakasının küçültülmüş olay günlüğüyle teşhis, bulgu, fikir cevabı ve açık kart zinciri sınanır, test [id:: mot-srg-16a] ^mot-srg-16a
+    - kaynak:: [[F-0055 yh-soru ters giden konuyu soru turuyla teşhis et]]
+    - sade:: Bugünkü yavaşlık vakası baştan sona komutla yeniden bulunur.
+    - dosyalar:: tests/test_yh_soru_uctan_uca.py
+    - efor:: sonnet-medium
+    - oncelik:: P1

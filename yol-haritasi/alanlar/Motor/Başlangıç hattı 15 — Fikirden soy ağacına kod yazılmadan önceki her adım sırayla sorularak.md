@@ -67,3 +67,8 @@ efor: opus-high
   - dosyalar:: .claude/skills/mot-bas/SKILL.md,yol-haritasi/sorunlar/S-0055 Skill önerisi «mot-bas» iş türü tekrarlıyor.md
   - sade:: Yeni rehberin gerçekten işçilere verildiğini görüp skill önerisi sorununu kapat.
   - oncelik:: P3
+- [ ] **120** Sorgu düzeltmesi: Ana oturum gerektiren iş (.claude/skills yazımı) işçiye gidiyor: MOT-BAS-119 ve [id:: mot-bas-120] ^mot-bas-120
+  - efor:: sonnet-medium
+  - bulundu:: mot-bas-119
+  - alinti:: yol-haritasi/_durum/olaylar.jsonl:1178#ef923939
+  - oncelik:: P3

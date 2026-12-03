@@ -85,3 +85,4 @@ Amaç: Fikirden soy ağacına: kod yazılmadan önceki her adım sırayla sorula
   - secenek:: Hazır taslağı ana oturumda `.claude/skills/mot-bas/SKILL.md`'ye kopyala, sonra kapat ve commit et
   - secenek:: skill-creator ile ana oturumda baştan üret
   - oneri:: Hazır taslağı ana oturumda `.claude/skills/mot-bas/SKILL.md`'ye kopyala, sonra kapat ve commit et
+  - bulunan:: 0/1

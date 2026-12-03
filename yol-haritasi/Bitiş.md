@@ -18,11 +18,13 @@ gantt
   Herkese açık sürüm :a1, after a0, 1d
   section Kilometre taşı yok
   Başlangıç hattı (15. parça) :a2, 2026-12-03, 1d
-  Plan yürütücü (1. parça) :a3, 2026-12-03, 1d
-  Plan yürütücü (14. parça) :a4, 2026-12-03, 1d
-  Plan yürütücü (15. parça) :a5, 2026-12-03, 1d
-  Sinir ağı :a6, 2026-12-03, 1d
-  Sorgu (2. parça) :a7, 2026-12-03, 1d
-  Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı (6. parça) :a8, 2026-12-03, 1d
-  Çekirdek (3. parça) :a9, 2026-12-03, 1d
+  Harita (11. parça) :a3, 2026-12-03, 1d
+  Plan yürütücü (1. parça) :a4, 2026-12-03, 1d
+  Plan yürütücü (14. parça) :a5, 2026-12-03, 1d
+  Plan yürütücü (15. parça) :a6, 2026-12-03, 1d
+  Sinir ağı :a7, 2026-12-03, 1d
+  Sorgu (2. parça) :a8, 2026-12-03, 1d
+  Sorgu (3. parça) :a9, 2026-12-03, 1d
+  Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı (6. parça) :a10, 2026-12-03, 1d
+  Çekirdek (3. parça) :a11, 2026-12-03, 1d
 ```
