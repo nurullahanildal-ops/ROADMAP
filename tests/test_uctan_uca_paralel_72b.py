@@ -5,10 +5,10 @@
 
 from __future__ import annotations
 
+import contextlib
 import shutil
 import subprocess
 import threading
-import time
 import unittest
 from pathlib import Path
 
@@ -40,6 +40,8 @@ class UctanUcaParalelTesti(KasaTesti):
         self.kilit = threading.Lock()
         self.ayni_anda = 0
         self.en_cok = 0
+        # buluşma bariyeri: ilk koşudaki üç iş burada buluşur; uyku yükte yetmiyordu (MOT-KOS-85)
+        self.bulusma = threading.Barrier(3)
         self.kosu: dict[str, int] = {}
         self.seri_dal: dict[str, str] = {}
 
@@ -56,7 +58,9 @@ class UctanUcaParalelTesti(KasaTesti):
             self.seri_dal[m.kod] = g(self.a.kok, "branch", "--list", f"yh/is/{m.kod}")
         else:
             self.assertIsNotNone(a.is_agaci)
-        time.sleep(0.4)
+            # üç iş gerçekten aynı anda yürüyorsa hepsi buluşur; yürümüyorsa süre dolar, en_cok < 3 kalır
+            with contextlib.suppress(threading.BrokenBarrierError):
+                self.bulusma.wait(timeout=15)
         dosyalar = [d.strip() for d in m.alanlar["dosyalar"][0].split(",")]
         for d in dosyalar:
             p = a.kod_kok / d
@@ -85,9 +89,9 @@ class UctanUcaParalelTesti(KasaTesti):
         self.assertEqual((kok / "ortak.txt").read_text(encoding="utf-8").count("\n"), 2)
         # temizlik: iş ağacı, dal, yuva kalmadı
         self.assertEqual(is_agaci.listele(kok), [])
-        # birleşen ikisinin dalı silindi; seriye dönenin dalı (birleşmemiş commit) kayıp olmasın diye durur
+        # birleşen ikisinin dalı silindi; seriye dönen iş yeniden yapılıp kapanınca eski dalı da silinir (K-0229)
         kalan = [b.strip() for b in g(kok, "branch", "--list", "yh/is/*").splitlines()]
-        self.assertEqual(kalan, [f"yh/is/{seri}"])
+        self.assertEqual(kalan, [])
         self.assertEqual(yuva.liste(self.a), [])
         kirli = [r for r in g(kok, "status", "--porcelain", "-uno").splitlines() if "yol-haritasi/" not in r]
         self.assertEqual(kirli, [])  # kasa dışında yarım kalan birleşim / kirli dosya yok
