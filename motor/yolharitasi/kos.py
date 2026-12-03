@@ -3163,18 +3163,23 @@ def sonu_ozeti(ayar: Ayar, kayit: list[dict[str, Any]] | None = None, h: Harita 
     maddeler = {kod(i) or i: sorted(v) for i, v in madde_dosya.items() if v}
     satirlar: list[dict[str, Any]] = []
 
-    def ekle(tur: str, metin: str, ne: str, k: str | None = None) -> None:
-        satirlar.append({"tur": tur, "metin": metin, "ne_yapmali": ne, "kod": k})
+    def ekle(tur: str, metin: str, ne: str, k: str | None = None, dosyalar: list[str] | None = None) -> None:
+        s: dict[str, Any] = {"tur": tur, "metin": metin, "ne_yapmali": ne, "kod": k}
+        if dosyalar:  # panel satırı açınca dosyaları listeler, tık dosyayı editörde açar
+            s["dosyalar"] = sorted(dosyalar)
+        satirlar.append(s)
 
     for kim, v in sorted(madde_dosya.items()):
         if v:
-            ekle("commit", f"{ad(kim)}: {len(v)} dosya commit'lenmemiş.", "Bakıp commit'le ya da geri al.", kod(kim))
+            ekle("commit", f"{ad(kim)}: {len(v)} dosya commit'lenmemiş.", "Bakıp commit'le ya da geri al.", kod(kim), v)
     if sahipsiz:
-        ekle("commit", f"Hiçbir işe bağlı olmayan {len(sahipsiz)} dosya commit'lenmemiş.", "Hangi işe ait olduğuna bak.")
+        ekle("commit", f"Hiçbir işe bağlı olmayan {len(sahipsiz)} dosya commit'lenmemiş.", "Hangi işe ait olduğuna bak.",
+             dosyalar=sahipsiz)
     if oneri.gizli:
         yol, neden = oneri.gizli[0]
         ek = f" ve {len(oneri.gizli) - 1} dosya daha" if len(oneri.gizli) > 1 else ""
-        ekle("commit", f"Kişisel bilgi var, commit düğmesi atlar: {yol}{ek} ({neden}).", "Bilgiyi çıkar ya da elle commit'le.")
+        ekle("commit", f"Kişisel bilgi var, commit düğmesi atlar: {yol}{ek} ({neden}).", "Bilgiyi çıkar ya da elle commit'le.",
+             dosyalar=[y for y, _ in oneri.gizli])
     gorulen: set[str] = set()
     for k in kayit:
         o, kid = k.get("olay"), k.get("id")
