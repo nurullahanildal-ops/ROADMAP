@@ -30,14 +30,14 @@ class DevirSkill:
     yol: Path
 
 
-def devir_bul(ayar: Ayar, ev: Path | None = None) -> DevirSkill | None:
-    """Kurulu tasarım skill'i (proje, kullanıcı, eklenti önbelleği sırasıyla; aynı yerde DEVIR_SKILLER önceliği)."""
+def devir_bul(ayar: Ayar, ev: Path | None = None, hedefler: tuple[str, ...] = DEVIR_SKILLER) -> DevirSkill | None:
+    """Kurulu tasarım skill'i (proje, kullanıcı, eklenti önbelleği sırasıyla; aynı yerde `hedefler` önceliği)."""
     from .hat import kurulu_skiller, skill_kokleri
     from .sonmadde import SKILL_YERI
 
     for yer, kok in zip(SKILL_YERI, skill_kokleri(ayar, ev), strict=True):
         skiller = kurulu_skiller([kok])
-        for hedef in DEVIR_SKILLER:
+        for hedef in hedefler:
             for s in skiller:
                 if any(a.casefold().startswith(hedef) for a in (s.ad, s.yol.parent.name)):
                     return DevirSkill(s.ad, yer, s.yol)
