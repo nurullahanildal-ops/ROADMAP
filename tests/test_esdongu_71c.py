@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import shutil
 import subprocess
+import sys
 import threading
 import time
 import unittest
@@ -178,6 +179,94 @@ class BirlesmeyenCakismaTesti(EsDonguTesti):
         self.assertNotIn("birlesim_cakisma", {o.get("olay") for o in olay.oku(self.a.durum_dizini)})
         self.assertEqual((self.a.kok / "motor" / "zz_a.py").read_text(encoding="utf-8").count("\n"), 2)
         self.assertEqual(g(self.a.kok, "branch", "--list", "yh/is/*"), "")
+
+
+class SaglikTuruTesti(EsDonguTesti):
+    """MOT-KOS-96: sağlık turu sürücü döngüsünde: başta ve iş sürerken aralıkla koşar; işçi pid'i yuvaya yazılır."""
+
+    test_iki_yuva_ayni_anda_cakisan_beklemede = None  # type: ignore[assignment]
+    test_birlesim_cakismasi_seri_yeniden_dener = None  # type: ignore[assignment]
+    test_paralel_1_eski_yol = None  # type: ignore[assignment]
+
+    def test_tur_basta_ve_is_surerken_yuruyen_korunur(self) -> None:
+        self.a.ham["kos"]["saglik_sn"] = 0.05
+        x = self.ekle("motor/zz_a.py")
+        kx = self.harita().madde(x).kod
+        turlar: list[set[str]] = []
+        goruldu = threading.Event()
+
+        def tur(a: Ayar, canli: set[str]) -> object:
+            turlar.append(set(canli))
+            if kx in canli:
+                goruldu.set()
+            return []
+
+        ozgun = self.sahte
+
+        def isci(a: Ayar, istem: str, m: str, e: str, k: int) -> tuple[int, str]:
+            if not goruldu.wait(30):  # iş sürerken tur koşmadıysa kırmızı
+                raise AssertionError("iş sürerken sağlık turu koşmadı")
+            return ozgun(a, istem, m, e, k)
+
+        self.sahte = isci  # type: ignore[method-assign]
+        with mock.patch.object(esdongu, "_saglik", tur):
+            son = self.calistir()
+        self.assertEqual(self.harita().madde(x).kutu, "x", son)
+        self.assertEqual(turlar[0], set())  # ilk tur yuvalar dolmadan
+        self.assertTrue(any(kx in c for c in turlar))  # yürüyen iş tura korunan olarak verildi
+
+    def test_kapali_iken_tur_yok(self) -> None:
+        self.a.ham["kos"]["saglik_sn"] = 0
+        x = self.ekle("motor/zz_a.py")
+        cagri: list[int] = []
+        with mock.patch.object(esdongu, "_saglik", lambda a, c: cagri.append(1)):
+            son = self.calistir()
+        self.assertEqual(self.harita().madde(x).kutu, "x", son)
+        self.assertEqual(cagri, [])
+
+    def test_tur_hatasi_kosuyu_dusurmez(self) -> None:
+        x = self.ekle("motor/zz_a.py")
+
+        def bozuk(a: Ayar, c: set[str]) -> object:
+            raise RuntimeError("bozuk tur")
+
+        with mock.patch.object(esdongu, "_saglik", bozuk):
+            son = self.calistir()
+        self.assertEqual(self.harita().madde(x).kutu, "x", son)
+        self.assertIn("saglik_hata", {o.get("olay") for o in olay.oku(self.a.durum_dizini)})
+
+    def test_onceki_kosunun_olu_yuvasi_temizlenir_is_yeniden_yurur(self) -> None:
+        """Gerçek tur: önceki sürücünün ölü işçili yuvası (madde `[/]`) koşu başında boşalır, madde kuyruğa döner."""
+        x = self.ekle("motor/zz_a.py")
+        m = self.harita().madde(x)
+        islem._kutu(self.a, x, "/")
+        yuva.ac(self.a, 1, m, "sonnet", "medium", "iş ağacı")
+        yuva.pid_yaz(self.a, 1, 2_000_000_000)
+        with mock.patch.object(olay, "pid_canli", lambda p: p != 2_000_000_000):
+            son = self.calistir()
+        self.assertEqual(self.harita().madde(x).kutu, "x", son)
+        turler = {o.get("tur") for o in olay.oku(self.a.durum_dizini) if o.get("olay") == "saglik_temizlendi"}
+        self.assertIn("olu_isci", turler)
+
+    def test_isci_pid_yuvaya_yazilir(self) -> None:
+        x = self.ekle("motor/zz_a.py")
+        yuva.ac(self.a, 1, self.harita().madde(x), "sonnet", "medium", "iş ağacı")
+        betik = "import sys, json; sys.stdin.read(); print('durum: bitti')"
+        gorulen: list[int] = []
+        ozgun = subprocess.Popen
+
+        def popen(*a: object, **k: object) -> subprocess.Popen[str]:
+            p = ozgun(*a, **k)  # type: ignore[call-overload]
+            gorulen.append(p.pid)
+            return p  # type: ignore[no-any-return]
+
+        with (
+            mock.patch.object(kos, "oturum_komutu", lambda *a, **k: [sys.executable, "-c", betik]),
+            mock.patch.object(kos.subprocess, "Popen", popen),
+        ):
+            rc, _ = kos.claude_calistir(self.a, "istem", "sonnet", "medium", 1)
+        self.assertEqual(rc, 0)
+        self.assertEqual([y.get("pid") for y in yuva.liste(self.a)], gorulen)
 
 
 if __name__ == "__main__":
