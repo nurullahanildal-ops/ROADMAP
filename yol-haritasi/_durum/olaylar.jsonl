@@ -1962,3 +1962,11 @@
 {"zaman": "2026-12-03T23:47:59+03:00", "olay": "cevap", "id": "mot-cek-19", "karar": "K-0252", "ayni": null}
 {"zaman": "2026-12-03T23:48:49+03:00", "olay": "basla", "id": "mot-cek-19", "zorla": null, "oturum": "ba010d75-b5d4-47aa-bedf-01eaf9eecedf", "cakisma_onayli": null}
 {"zaman": "2026-12-04T00:04:06+03:00", "olay": "bitti", "id": "mot-cek-19", "kanit": "test 6/6 (test_kanit_commit_19) · tam takım Ran 2420 tests OK (skipped=12), 757 sn · ruff temiz, mypy 141 dosya temiz · dosya: motor/yolharitasi/koruma.py · dosya: motor/yolharitasi/islem.py", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-12-04T00:04:06+03:00", "olay": "kos_commit", "id": "mot-cek-19", "sha": "dd80147e", "dosya": 16, "onek": "yh elle"}
+{"zaman": "2026-12-04T00:04:19+03:00", "olay": "devir", "model": "sonnet", "sohbet": "YENİ", "siradaki": null}
+{"zaman": "2026-12-04T00:09:43+03:00", "olay": "soru", "id": "mot-kos-86", "neden": "her_zaman_sor: commit"}
+{"zaman": "2026-12-04T00:10:08+03:00", "olay": "karar", "karar": "K-0253", "id": "mot-kos-86", "kaynak": "kisi", "kapsam": "madde"}
+{"zaman": "2026-12-04T00:10:08+03:00", "olay": "cevap", "id": "mot-kos-86", "karar": "K-0253", "ayni": null}
+{"zaman": "2026-12-04T00:19:14+03:00", "olay": "sorun_kapandi", "sorun": "S-0056", "id": "mot-kos-86", "not_": null, "ders": null}
+{"zaman": "2026-12-04T00:19:28+03:00", "olay": "ders", "ders": "Kararsız test maddesinde kök kaynakta dosyalar yalnız test y"}
+{"zaman": "2026-12-04T00:19:35+03:00", "olay": "bitti", "id": "mot-kos-86", "kanit": "commit 6d88a6bb (esdongu.py _bosalt Kilit) / test test_paralel_guvence_78 6/6 tek başına / tam takım 2420 OK skipped=11 / kişi: K-0253 ekle ve kapat / dosya: motor/yolharitasi/esdongu.py", "tur": ["commit", "dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}

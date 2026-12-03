@@ -222,6 +222,12 @@
   "motor/yolharitasi/saglik.py",
   "tests/test_bolunme.py"
  ],
+ "MOT-CEK-19": [
+  "motor/yolharitasi/islem.py",
+  "motor/yolharitasi/kanit.py",
+  "motor/yolharitasi/koruma.py",
+  "tests/test_kanit_commit_19.py"
+ ],
  "MOT-HRT-45": [
   "motor/yolharitasi/cli.py",
   "motor/yolharitasi/esdongu.py",

@@ -3,8 +3,9 @@ tur: sorun
 id: S-0056
 madde: mot-kos-86
 sorun_turu: engel
-durum: acik
+durum: kapali
 tarih: 2026-12-03
+kapanis: 2026-12-04
 ---
 # S-0056 yh kos: yazma sınırı aşıldı (motor/yolharitasi/esdongu.py)
 

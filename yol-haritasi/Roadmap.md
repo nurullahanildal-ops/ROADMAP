@@ -3,13 +3,12 @@
 Kod üretir; asıl kaynak alan notları. Kişinin notu bloğun dışına.
 
 <!-- yh:roadmap -->
-**%98 bitti** (718 / 727) · v0.1 %82 · bitiş ~1 gün
+**%98 bitti** (719 / 727) · v0.1 %82 · bitiş ~1 gün
 
 **Kilometre taşları:** v0.1 Özel yetenek reposu %82 · v1.0 Açık sürüm %75
 
-▶ **Şimdi:** [[Çekirdek 3 — motorun çekirdeği#^mot-cek-19|MOT-CEK-19 Kapanış kapısı: kanıttaki dosya: satırı oto commit'e girmiyorsa madde kapanmaz]] · Motor › Çekirdek (3. parça) › 19
-**Açık sorunlar (1):** [[S-0056 yh kos yazma sınırı aşıldı (motoryolharitasiesdong|S-0056]]
-**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (728 bitti kaydı, 14 gün)
+▶ **Şimdi:** [[Plan yürütücü 15 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-86|MOT-KOS-86 Paralel güvence testi tam testte kararsız: hazırlık tutmazsa ikinci iş 'başka oturumda sürüyor' ile kalıyor]] · Motor › Plan yürütücü (15. parça) › 86
+**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (729 bitti kaydı, 14 gün)
 
 ```mermaid
 flowchart TD
@@ -87,7 +86,7 @@ flowchart TD
 - ~~[[Plan yürütücü 13 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma|Plan yürütücü (13. parça)]]~~
 - ~~[[Plan yürütücü 14 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma|Plan yürütücü (14. parça)]]~~
 - -- **[[Plan yürütücü 15 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma|Plan yürütücü (15. parça)]]**
-  - ⛔ [[Plan yürütücü 15 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-86|86 Paralel güvence testi tam testte kararsız: hazırlık tutmazsa ikinci iş 'başka oturumda sürüyor' ile kalıyor]] · sıra — · S-0056
+  - ▶ **[[Plan yürütücü 15 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-86|86 Paralel güvence testi tam testte kararsız: hazırlık tutmazsa ikinci iş 'başka oturumda sürüyor' ile kalıyor]]** · sıra 1
   - ~~[[Plan yürütücü 15 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-87|87 Eşzamanlı döngü: sürücünün [ ] geri alışı kilitsiz, işçinin bitti yazımıyla yarışıp kayboluyor]]~~
   - ~~[[Plan yürütücü 15 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-89|89 Hız testi yükte kararsız: ilk dolum bitmeden hız iniyor, üçüncü yuva açılmıyor]]~~
   - ~~[[Plan yürütücü 15 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-90|90 Sorgu düzeltmesi: Plan kendini besliyor: 7 günde 793 madde eklendi, 790 kapandı; net sıfır, yüzde]]~~
@@ -109,9 +108,7 @@ flowchart TD
 - ~~[[Verim ve güvence 6 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test|Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı (6. parça)]]~~
 - ~~[[Çekirdek — motorun çekirdeği|Çekirdek]]~~
 - ~~[[Çekirdek 2 — motorun çekirdeği|Çekirdek (2. parça)]]~~
-- -- **[[Çekirdek 3 — motorun çekirdeği|Çekirdek (3. parça)]]**
-  - ~~[[Çekirdek 3 — motorun çekirdeği#^mot-cek-16|16 Bölünme adayı puanı]]~~
-  - ▶ **[[Çekirdek 3 — motorun çekirdeği#^mot-cek-19|19 Kapanış kapısı: kanıttaki dosya: satırı oto commit'e girmiyorsa madde kapanmaz]]** · sıra 1
+- ~~[[Çekirdek 3 — motorun çekirdeği|Çekirdek (3. parça)]]~~
 
 ### ~~Eklenti~~
 

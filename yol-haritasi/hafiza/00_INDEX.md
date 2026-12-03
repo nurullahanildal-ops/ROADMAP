@@ -65,3 +65,4 @@
 - [[Tam takım kırık test commit'li, kodu commit dışı]] — Sürücünün tam takımı bir commit'te çok test düşürür; güncel çalışma ağacında ayn
 - [[Tekrar eden sorun tam takım kırık test düştü ( )]] — 3 kez: tam takım kırık: test düştü ( ) (ilk 2026-12-03, son 2026-12-03). Örnek m
 - [[Git'e yazan panel komutu harita.json'u yenilemeli]] — Panelde Commit et onaylandı, commit'ler yapıldı ama Koşu sonu (13) ve açık düğme
+- [[Kararsız test maddesinde kök kaynakta dosyalar yalnız test y]] — MOT-KOS-86: işçi yarışı esdongu.py'de düzeltti, madde 'yazma sınırı aşıldı' enge

@@ -77,3 +77,4 @@ Amaç: motorun çekirdeği (TASARIM §16 Y1).
   - oncelik:: P0
   - sorun:: S-0071
   - kanit:: Sebep: 2fda5fe1'de commitsiz kalan test güncellemeleri sonradan commit'lendi (test_kos a7c0fdac, test_sorgu_tara d97b572d, test_esdongu_71c aab81e57, test_uctan_uca_paralel_72b 950390d4, test_sinir_genislet_91 61cd3eca, test_yh_soru_uctan_uca 03fb4ab9, test_ana_oturum_120 ef1d3062). Tam takım ebd3e14f + çalışma ağacı: 2414 test OK (skipped=11), 549 sn; ruff temiz, mypy 141 dosya temiz. Kod değişikliği gerekmedi.
+  - bulunan:: 1/1

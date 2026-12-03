@@ -5,14 +5,19 @@ kod: MOT-KOS
 ---
 # Plan yürütücü (15. parça)
 
-- [!] **86** Paralel güvence testi tam testte kararsız: hazırlık tutmazsa ikinci iş 'başka oturumda sürüyor' ile kalıyor [id:: mot-kos-86] ^mot-kos-86
+- [x] **86** Paralel güvence testi tam testte kararsız: hazırlık tutmazsa ikinci iş 'başka oturumda sürüyor' ile kalıyor [id:: mot-kos-86] ^mot-kos-86
   - efor:: sonnet-medium
-  - dosyalar:: tests/test_paralel_guvence_78.py
+  - dosyalar:: tests/test_paralel_guvence_78.py, motor/yolharitasi/esdongu.py
   - sade:: Bir test tek başına geçiyor, bütün testlerle birlikte bazen kalıyor; yarışı bulup sabitle.
   - bulundu:: mot-bas-118
-  - kanit:: dosya: motor/yolharitasi/esdongu.py (_bosalt: 5 kutu sıfırlama olay.Kilit altında); yük altında test_paralel_guvence_78 test 8/8 (önce 1/8); ruff temiz, mypy temiz; tam testte ilgisiz test_harita_ekran metro 1600x1000 hatası ayrı
+  - kanit:: commit 6d88a6bb (esdongu.py _bosalt Kilit) / test test_paralel_guvence_78 6/6 tek başına / tam takım 2420 OK skipped=11 / kişi: K-0253 ekle ve kapat / dosya: motor/yolharitasi/esdongu.py
   - bulunan:: 1/1
   - sorun:: S-0056
+  - soru:: MOT-KOS-86 düzeltmesi esdongu.py'de (commit'te, test 6/6); dosya maddenin yazma sınırı dışında kaldı. esdongu.py'yi maddenin dosyalarına ekleyip S-0056'yı kapatayım mı?
+  - secenek:: ekle ve kapat
+  - secenek:: geri al, yalnız testte çöz
+  - oneri:: ekle ve kapat
+  - karar:: K-0253
 - [x] **87** Eşzamanlı döngü: sürücünün [ ] geri alışı kilitsiz, işçinin bitti yazımıyla yarışıp kayboluyor [id:: mot-kos-87] ^mot-kos-87
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/esdongu.py
