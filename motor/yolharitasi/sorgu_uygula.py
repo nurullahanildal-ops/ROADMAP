@@ -380,8 +380,11 @@ def birlestir(ayar: Ayar, kimlik: str, alinti: str, no: str) -> str:
 
 def kapanis_engeli(ayar: Ayar, kimlik: str, alinti: str) -> str:
     """Düzeltme maddesi kapanabilir mi (K-0202): alıntılanan satır aynen duruyor VE bulgu son taramada hâlâ bu maddeye
-    bağlıysa hayır. Engel yoksa boş."""
-    if not alinti or not alinti_duruyor(ayar, alinti):
+    bağlıysa hayır. Engel yoksa boş. `.jsonl` olay günlüğü alıntısı muaf (K-0246): günlük yalnız eklenir, eski satır
+    hiç değişmez; kaynak düzelse de alıntı durur ve madde sonsuza dek kapanamazdı."""
+    if not alinti or alinti.rsplit("#", 1)[0].rsplit(":", 1)[0].lower().endswith(".jsonl"):
+        return ""
+    if not alinti_duruyor(ayar, alinti):
         return ""
     if not any(str(b.get("madde", "")).lower() == kimlik.lower() for b in sorgu.oku(ayar).get("bulgular", [])):
         return ""

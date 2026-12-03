@@ -57,7 +57,7 @@ Amaç: Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala: motor ta
   - sade:: Sorudan kaydedilen kararın adı yarım ve anlamsız çıkmasın.
   - bulundu:: mot-srg-1
   - kanit:: test 1500/1500 OK; test_sorgu_uygula 11/11 (yeni: test_karar_adi_kirik_ek_birakmaz, test_karar_sorusu_ekleri); ruff temiz; mypy temiz; dosya: motor/yolharitasi/sorgu_uygula.py
-- [ ] **17** Çözüm: Skill önerisi: «mot-srg» iş türü tekrarlıyor [id:: mot-srg-17] ^mot-srg-17
+- [/] **17** Çözüm: Skill önerisi: «mot-srg» iş türü tekrarlıyor [id:: mot-srg-17] ^mot-srg-17
   - oncelik:: P2
   - sorun:: S-0064
   - soru:: «mot-srg» iş türünde 5 iş skill'siz bitti. Bu tür için skill üretilsin mi?
@@ -66,6 +66,7 @@ Amaç: Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala: motor ta
   - secenek:: Sonra sor
   - oneri:: Üret: skill-creator ile bu iş türü için proje skill'i kur
   - karar:: K-0248
+  - bulunan:: 0/1
 - [x] **18** Çözüm: Tam takım kırık: 13 test düştü (0a61339b) [id:: mot-srg-18] ^mot-srg-18
   - oncelik:: P0
   - sorun:: S-0065
