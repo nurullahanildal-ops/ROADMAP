@@ -1,18 +1,14 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %98 (713 / 723 yaprak) · güncellendi 2026-12-03T21:23:46+03:00
+yol-haritasi · %98 (714 / 723 yaprak) · güncellendi 2026-12-03T21:28:59+03:00
 
-▶ **[[Çekirdek 3 — motorun çekirdeği#^mot-cek-16b|MOT-CEK-16b]]** Denetim ve sağlıkta eşik üstü alt maddesiz madde için plan önerisi, test · sırada
-  Motor › Çekirdek (3. parça) › 16 › 16b
+▶ **[[Sorgu 4 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-20|MOT-SRG-20]]** Teşhis bulgusu sorgula kaydına girsin: teshis merceği süzgeçte, kanıt olaylar.jsonl satırı; teşhis özeti satır numarası versin, test_yh_soru_uctan_uca expectedFailure kalksın · sırada
+  Motor › Sorgu (4. parça) › 20
 
 ## Sırada
 
-1. [[Çekirdek 3 — motorun çekirdeği#^mot-cek-16b|MOT-CEK-16b]] Denetim ve sağlıkta eşik üstü alt maddesiz madde için plan önerisi, test
-
-## Kişi kararı bekliyor
-
-- [[Sorgu 4 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-20|MOT-SRG-20]] yh teshis çıktısında satır numarası görünmesi için cli.py'de tek satır değişmeli (olay.oku yerine teshis.oku). cli.py madde dosyalarında yok; yazayım mı?
+1. [[Sorgu 4 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-20|MOT-SRG-20]] Teşhis bulgusu sorgula kaydına girsin: teshis merceği süzgeçte, kanıt olaylar.jsonl satırı; teşhis özeti satır numarası versin, test_yh_soru_uctan_uca expectedFailure kalksın
 
 ## Engelli
 
@@ -22,4 +18,4 @@ yol-haritasi · %98 (713 / 723 yaprak) · güncellendi 2026-12-03T21:23:46+03:00
 
 - [[S-0056 yh kos yazma sınırı aşıldı (motoryolharitasiesdong]] (engel)
 
-Biten / iptal yaprak: 721
+Biten / iptal yaprak: 722

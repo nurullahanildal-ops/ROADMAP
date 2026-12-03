@@ -90,3 +90,10 @@ def esik(ayar: Any) -> int:
 def aday_mi(m: Madde, ayar: Any) -> bool:
     """Açık, alt maddesiz ve puanı eşik üstünde (>) olan madde bölünme adayıdır."""
     return m.kutu not in ("x", "-") and not m.cocuklar and madde_puani(m) > esik(ayar)
+
+
+def oneri(m: Madde, ayar: Any) -> str:
+    """Bölünme adayı için uyarı metni (MOT-CEK-16b); aday değilse boş. Hata değil: kapanışı durdurmaz."""
+    if not aday_mi(m, ayar):
+        return ""
+    return f"bölünmesi önerilir (puan {madde_puani(m)} > eşik {esik(ayar)}): yh plan {m.kod}"

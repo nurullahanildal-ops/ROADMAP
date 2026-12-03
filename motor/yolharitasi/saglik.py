@@ -8,7 +8,7 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
-from . import git, olay
+from . import bolunme, git, olay
 from .ayar import Ayar
 from .bicim import link_adi
 from .dogrula import NOT_SINIRI
@@ -157,6 +157,8 @@ def saglik(ayar: Ayar, cift: bool = False) -> list[str]:
                 st.append(f"uzun bekleyen soru: {m.kod} {(simdi - z).days} gün")
         if m.yaprak and m.kutu == "x" and not m.deger("kanit"):
             st.append(f"kanıtsız [x]: {m.kod}")
+        if bol := bolunme.oneri(m, ayar):
+            st.append(bol)
     for n in h.notlar:
         if n.bayt > NOT_SINIRI and not n.bolunemez:
             st.append(f"8 KB üstü alan: {n.yol.name} ({n.bayt // 1024} KB) — bölünmeli")

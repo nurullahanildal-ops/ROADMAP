@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
-from . import BICIM, olay, sadesatir
+from . import BICIM, bolunme, olay, sadesatir
 from .ayar import Ayar
 from .bicim import ALAN_SATIRI_RE, BILINEN_ALANLAR, BITMIS, KUTULAR, Madde, link_adi
 from .harita import Harita
@@ -137,6 +137,8 @@ def dogrula(ayar: Ayar, h: Harita | None = None) -> list[Bulgu]:
                     uyari(my, f"çocukları bitti, üst madde açık: {m.kod}")
                 if m.kutu == "/":
                     uyari(my, f"üst madde [/] (yapraklar başlatılır): {m.kod}")
+            if bol := bolunme.oneri(m, ayar):
+                uyari(my, bol)
             if m.kutu == "?" and not m.deger("soru"):
                 uyari(my, f"[?] ama soru:: yok: {m.kod}")
             if m.kutu == "!" and not (m.deger("sorun") or m.deger("bekle")):

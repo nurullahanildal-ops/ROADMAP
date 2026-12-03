@@ -5,7 +5,7 @@ kod: MOT-SRG
 ---
 # Sorgu (4. parça)
 
-- [?] **20** Teşhis bulgusu sorgula kaydına girsin: teshis merceği süzgeçte, kanıt olaylar.jsonl satırı; teşhis özeti satır numarası versin, test_yh_soru_uctan_uca expectedFailure kalksın [id:: mot-srg-20] ^mot-srg-20
+- [ ] **20** Teşhis bulgusu sorgula kaydına girsin: teshis merceği süzgeçte, kanıt olaylar.jsonl satırı; teşhis özeti satır numarası versin, test_yh_soru_uctan_uca expectedFailure kalksın [id:: mot-srg-20] ^mot-srg-20
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/sorgu_paket.py,motor/yolharitasi/teshis.py,commands/yh-soru.md,tests/test_yh_soru_uctan_uca.py
   - sade:: /yh-soru'nun bulduğu kök neden kayda düşmeden girer.
@@ -16,6 +16,7 @@ kod: MOT-SRG
   - secenek:: cli.py'yi değiştir
   - secenek:: Ayrı madde aç
   - oneri:: cli.py'yi değiştir
+  - karar:: K-0251
 - [x] **17a** Ana oturumda taslağı .claude/skills/mot-srg/SKILL.md'ye kopyala (K-0248; işçiye korunan yol; taslak: C:/Users/USER/AppData/Local/Temp/claude/6d682fdf6c42ab59/7b43b7b3-2304-4085-abf3-bd91ad5bf05e/scratchpad/skills/mot-srg/SKILL.md) [id:: mot-srg-17a] ^mot-srg-17a
   - ust:: mot-srg-17
   - efor:: sonnet-medium
