@@ -22,7 +22,7 @@ kaynak: "[[00 Proje Tanıtımı]]"
   - secenek:: Konuları tek tek ben cevaplayacağım
   - oneri:: Hepsi önerildiği gibi (hepsi)
   - bulunan:: 5/5
-  - [ ] **12a** Kopyada onay turu 'hepsi' cevabıyla bitirilir, hat 20/20 tamamlanır, ilk devir kartı alınır [id:: yay-her-12a] ^yay-her-12a
+  - [ ] **12a** Kopyada onay turu 'hepsi' cevabıyla bitirilir, hat 20/20 tamamlanır, ilk devir kartı alınır [id:: yay-her-12a] [dependsOn:: mot-bas-127] ^yay-her-12a
     - kabul:: Varez Modelleme Agent geçici kopyasında yh yarim --hepsi onay turu K-0191 (hepsi) ile sürer; 20/20 adım geçer ya da takıldığı adım yazılır; ilk devir kartı metni rapora alınır; asıl projede git status değişmez
     - boyut:: M
     - efor:: sonnet-medium
@@ -37,6 +37,7 @@ kaynak: "[[00 Proje Tanıtımı]]"
     - karar:: K-0193
     - onay:: kişi 2026-12-01: Evet, yap: Varez Modelleme Agent geçici kopyasında yh yarim --hepsi onay turu K-… (panelden, 2026-12-01) (K-0193)
     - oncelik:: P0
+    - sorun:: S-0072
   - [ ] **12b** Deneme kaydı: sorulan soru sayısı, takılan adımlar, bulunan hatalar madde olarak bağlanır [id:: yay-her-12b] [dependsOn:: yay-her-12a] ^yay-her-12b
     - kabul:: rapor dosyasında: kişiye sorulan soru sayısı (olaylar.jsonl sayımı), takılan adım listesi, ilk devir kartı, bulunan hataların madde kodları (MOT-BAS-66..70 ve yeni çıkanlar, her biri --bulundu YAY-HER-12); 'yh ders ekle' ile en az 1 ders; rapor uydurma sayı içermez
     - boyut:: S

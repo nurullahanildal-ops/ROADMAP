@@ -41,7 +41,7 @@ efor: opus-high
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
   - kanit:: dosya: tests/test_miras_onlem_118.py · test 2/2 · ruff temiz · mypy 129 dosya temiz · not: tam testte test_paralel_guvence_78 yük altında kararsız (tek başına 12/12 yeşil), maddeyle ilgisiz
-  - bulunan:: 0/1
+  - bulunan:: 1/1
 - [x] **119a** Tür skill'i bağlama kodunu doğrula (iş türü skill'i kendi paketine gider, yolu taşır) [id:: mot-bas-119a] ^mot-bas-119a
   - ust:: mot-bas-119
   - kabul:: test_skill_tur_bag_119 ve test_paket_skill_64c geçer; tam test takımı, ruff ve mypy temiz; olcum.is_turu ve paket_skill_satiri değişikliği bu maddeye ait diye ayrıldı

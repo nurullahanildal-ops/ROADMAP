@@ -133,6 +133,14 @@ GIZLI_ATAMA = re.compile(
 YER_TUTUCU = re.compile(r"(?i)(x{3,}|your|example|change.?me|dummy|placeholder|test|fake|\*{3,}|<|\$\{|\{\{)")
 CONFIG_UZANTI = (".json", ".yaml", ".yml", ".toml", ".ini", ".cfg", ".conf", ".properties")
 TEST_YOL = re.compile(r"(^|/)(tests?|__tests__|spec)/|(^|/)test_[^/]+\.py$|_test\.py$|\.(test|spec)\.[jt]sx?$")
+# MOT-BAS-127: gizli bilgi taramasında sınama verisi sayılan yol (test + fixture + değerlendirme takımı); biçimli anahtar
+# burada çoğunlukla temizleyici / sızıntı testinin sahte değeridir: kritik değil, düşük ciddiyetle ayrı başlık.
+SINAMA_YOL = re.compile(
+    r"(^|/)(fixtures?|__fixtures__|testdata|mocks?|evals?|evaluation)/|" + TEST_YOL.pattern
+)
+# MOT-BAS-127: `tokens.json` adı tek başına gizli değil (tasarım jetonu dosyası da böyle adlanır); içerikte belirteç yoksa düşer.
+TOKEN_ADI = re.compile(r"(?i)(^|[._-])tokens?\.(json|txt|env)$")
+TOKEN_ICERIK = re.compile(r"(?i)(access|refresh|id|auth|bearer|api)[_-]?token|client[_-]?secret|private[_-]?key|password")
 JS_BOS_CATCH = re.compile(
     r"catch\s*(?:\([^)]*\))?\s*\{\s*\}|\.catch\(\s*(?:\(\s*\w*\s*\)|\w+)\s*=>\s*(?:\{\s*\}|null|undefined)\s*\)"
 )
@@ -257,6 +265,20 @@ def _yutulan_py(metin: str) -> list[int]:
 
 def _satir(metin: str, konum: int) -> int:
     return metin.count("\n", 0, konum) + 1
+
+
+SINAMA_BASLIK = "Sınama verisinde biçimli anahtar"
+
+
+def _jeton_dosyasi(ayar: Ayar, g: str, ad: str) -> bool:
+    """`tokens.json` gibi adlı ama içinde belirteç / anahtar olmayan dosya (ör. tasarım jetonları): gizli dosya sayılmaz.
+    Okunamayan dosya gizli sayılır (MOT-BAS-127)."""
+    if not TOKEN_ADI.search(ad):
+        return False
+    metin = _oku(ayar, g)
+    if not metin:
+        return False
+    return not TOKEN_ICERIK.search(metin) and not any(k.search(metin) for _, k in GIZLI_KALIP)
 
 
 def _gizli_kod(g: str, metin: str, test: bool) -> list[tuple[str, int]]:
@@ -486,7 +508,11 @@ def denetle(ayar: Ayar) -> Denetim:
         )
 
     # --- gizli bilgi ---
-    gizli_dosya = [g for g in tum if GIZLI_DESEN.search(PurePosixPath(g).name) and not ORNEK_ADI.search(PurePosixPath(g).name)]
+    gizli_dosya = [
+        g
+        for g in tum
+        if GIZLI_DESEN.search(ad := PurePosixPath(g).name) and not ORNEK_ADI.search(ad) and not _jeton_dosyasi(ayar, g, ad)
+    ]
     if izlenen is not None:
         izl = set(izlenen)
         gitte = [g for g in gizli_dosya if g in izl]
@@ -529,10 +555,12 @@ def denetle(ayar: Ayar) -> Denetim:
             )
     taranacak = kod + [g for g in tum if g.lower().endswith(CONFIG_UZANTI) and g not in metinler]
     turler: dict[str, list[str]] = {}
+    sinama: dict[str, list[str]] = {}
     for g in taranacak:
         m = metinler[g] if g in metinler else _oku(ayar, g)
-        for ad, n in _gizli_kod(g, m, g in test_kumesi):
-            turler.setdefault(ad, []).append(_yer(g, n))
+        snm = g in test_kumesi or bool(SINAMA_YOL.search(g))
+        for ad, n in _gizli_kod(g, m, snm):
+            (sinama if snm else turler).setdefault(ad, []).append(_yer(g, n))
     for ad, yerler in turler.items():
         b.append(
             Bulgu(
@@ -540,6 +568,16 @@ def denetle(ayar: Ayar) -> Denetim:
                 "sorun",
                 f"Kodda gizli bilgi: {ad} ({len(yerler)} yer)",
                 "anahtarı döndür; ortam değişkeni ya da gizli kasa (secret manager) ile oku",
+                yerler,
+            )
+        )
+    for ad, yerler in sinama.items():
+        b.append(
+            Bulgu(
+                "gizli",
+                "sorun",
+                f"{SINAMA_BASLIK}: {ad} ({len(yerler)} yer)",
+                "sahte değer mi bak; gerçekse döndür. Sahte değeri parça parça kur, taramaya takılmasın",
                 yerler,
             )
         )

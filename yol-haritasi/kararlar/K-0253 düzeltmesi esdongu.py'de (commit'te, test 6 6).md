@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: kisi
 tarih: 2026-12-04
 dugum: mot-kos-86
+uygulandi: 2026-12-04
 ---
 # K-0253 MOT-KOS-86 düzeltmesi esdongu.py'de (commit'te, test 6/6); dosya maddenin yazma sınırı dışında kaldı. esdongu.py'yi maddenin dosyalarına ekleyip S-0056'yı kapatayım mı?
 

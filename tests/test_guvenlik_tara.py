@@ -102,6 +102,38 @@ class GuvenlikTaraTesti(KasaTesti):
         s = [s for s in self.harita().sorunlar.values() if s.baslik.startswith("Gizli dosya git'te")]
         self.assertEqual([x.ciddiyet for x in s], ["kritik"])
 
+    def test_sinama_verisindeki_bicimli_anahtar_dusuk_hatti_durdurmaz(self) -> None:
+        # MOT-BAS-127: temizleyici / sızıntı testinin sahte anahtarı kritik değil; gerçek koddaki kritik kalır
+        aid = self.hat_kur()
+        self.yaz("tests/test_temizle.py", f'ORNEK = "{AWS}"\n')
+        self.yaz("tests/fixtures/ornek.py", f'X = "{AWS}"\n')
+        self.yaz("pkg/evaluation/suites/guvenlik.py", f'Y = "{AWS}"\n')
+        self.yaz("pkg/kimlik.py", 'ID = "claude-task-' + "a1B2" * 8 + '"\n')  # sözcük içi 'sk-' anahtar değil
+        cikti = guvenlik.tara(self.ayar)
+        h = self.harita()
+        ciddiyet = {s.baslik: s.ciddiyet for s in h.sorunlar.values() if s.tur == "guvenlik"}
+        self.assertEqual(ciddiyet, {"Sınama verisinde biçimli anahtar: AWS erişim anahtarı (3 yer)": "dusuk"}, ciddiyet)
+        self.assertNotEqual(h.etkin(h.madde(aid)), "!", "sınama verisi aşamayı durdurmaz")
+        self.assertIn("kritik açık 0", cikti)
+        self.yaz("app/ayar.py", f'AWS_ID = "{AWS}"\n')
+        guvenlik.tara(self.ayar)
+        kritik = [s.baslik for s in self.harita().sorunlar.values() if s.ciddiyet == "kritik"]
+        self.assertEqual(kritik, ["Kodda gizli bilgi: AWS erişim anahtarı (1 yer)"], "gerçek kod kritik kalır")
+
+    def test_tokens_json_icerikte_belirtec_yoksa_gizli_dosya_degil(self) -> None:
+        # MOT-BAS-127: tasarım jetonu dosyası (tokens.json) gizli sayılmaz; belirteçli olanı sayılır
+        self.git("init", "-q")
+        self.yaz("brand/dist/tokens.json", '{"color": {"accent": "#ff6600"}, "space": {"s": 4}}\n')
+        self.yaz("cfg/tokens.json", '{"access_token": "' + PAROLA + '"}\n')
+        self.git("add", ".")
+        self.git("commit", "-q", "-m", "ilk")
+        dm = sorted(self.harita().maddeler)[0]
+        guvenlik.tara(self.ayar, dugum=dm)
+        s = [s for s in self.harita().sorunlar.values() if s.baslik.startswith("Gizli dosya git'te")]
+        self.assertEqual([x.baslik for x in s], ["Gizli dosya git'te (1): geçmişte kalır"])
+        self.assertIn("cfg/tokens.json", s[0].yol.read_text(encoding="utf-8"))
+        self.assertNotIn("brand/dist/tokens.json", s[0].yol.read_text(encoding="utf-8"))
+
     def test_kuru_kaydetmez_dugumsuz_kayit_reddi(self) -> None:
         self.acikli_proje()
         with self.assertRaises(YhHata):

@@ -1970,3 +1970,22 @@
 {"zaman": "2026-12-04T00:19:14+03:00", "olay": "sorun_kapandi", "sorun": "S-0056", "id": "mot-kos-86", "not_": null, "ders": null}
 {"zaman": "2026-12-04T00:19:28+03:00", "olay": "ders", "ders": "Kararsız test maddesinde kök kaynakta dosyalar yalnız test y"}
 {"zaman": "2026-12-04T00:19:35+03:00", "olay": "bitti", "id": "mot-kos-86", "kanit": "commit 6d88a6bb (esdongu.py _bosalt Kilit) / test test_paralel_guvence_78 6/6 tek başına / tam takım 2420 OK skipped=11 / kişi: K-0253 ekle ve kapat / dosya: motor/yolharitasi/esdongu.py", "tur": ["commit", "dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-12-04T00:19:36+03:00", "olay": "kos_commit", "id": "mot-kos-86", "sha": "b927898b", "dosya": 15, "onek": "yh elle"}
+{"zaman": "2026-12-04T00:19:46+03:00", "olay": "devir", "model": "opus", "sohbet": "YENİ", "siradaki": "yay-her-12a"}
+{"zaman": "2026-12-04T00:20:11+03:00", "olay": "devir", "model": "opus", "sohbet": "AYNI", "siradaki": "yay-her-12a"}
+{"zaman": "2026-12-04T00:42:51+03:00", "olay": "basla", "id": "yay-her-12a", "zorla": null, "oturum": "7593e886-d34c-4603-ac76-c5705cb14729", "cakisma_onayli": null}
+{"zaman": "2026-12-04T00:46:57+03:00", "olay": "devir", "model": "opus", "sohbet": "YENİ", "siradaki": "yay-her-12a"}
+{"zaman": "2026-12-04T00:56:39+03:00", "olay": "ekle", "id": "mot-bas-124", "ust": null, "bulundu": "YAY-HER-12a"}
+{"zaman": "2026-12-04T00:56:48+03:00", "olay": "ekle", "id": "mot-bas-125", "ust": null, "bulundu": "YAY-HER-12a"}
+{"zaman": "2026-12-04T00:56:52+03:00", "olay": "ekle", "id": "mot-bas-126", "ust": null, "bulundu": "YAY-HER-12a"}
+{"zaman": "2026-12-04T00:57:02+03:00", "olay": "ekle", "id": "mot-bas-127", "ust": null, "bulundu": "YAY-HER-12a"}
+{"zaman": "2026-12-04T00:57:46+03:00", "olay": "ekle", "id": "mot-bas-128", "ust": null, "bulundu": "YAY-HER-12a"}
+{"zaman": "2026-12-04T00:57:55+03:00", "olay": "ekle", "id": "mot-bas-129", "ust": null, "bulundu": "YAY-HER-12a"}
+{"zaman": "2026-12-04T00:58:00+03:00", "olay": "ekle", "id": "mot-bas-130", "ust": null, "bulundu": "YAY-HER-12a"}
+{"zaman": "2026-12-04T01:01:37+03:00", "olay": "sorun", "sorun": "S-0072", "id": "yay-her-12a", "tur": "engel", "cozum_id": "mot-bas-127", "neden": "ikinci proje yarım hattı güvenlik adımında duruyor: sınama verisindeki sahte anahtarlar kritik sayılıyor, kapatılınca yeniden açılıyor", "sinif": null, "ciddiyet": null}
+{"zaman": "2026-12-04T01:12:30+03:00", "olay": "ders", "ders": "Gerçek projede güvenlik taraması sınama verisindeki sahte an"}
+{"zaman": "2026-12-04T01:14:20+03:00", "olay": "ekle", "id": "mot-bas-131", "ust": null, "bulundu": "YAY-HER-12a"}
+{"zaman": "2026-12-04T01:25:46+03:00", "olay": "bitti_reddi", "id": "mot-bas-127", "neden": "kanıttaki dosya oto commit'e girmiyor: motor/yolharitasi/backend.py; maddeye ekle (yh ayarla MOT-BAS-127 dosyalar \"<yol>\" --neden \"…\") ya da önce commit'le"}
+{"zaman": "2026-12-04T01:25:51+03:00", "olay": "yeniden_kucuk", "id": "mot-bas-127", "islem": "ayarla:dosyalar", "deger": "motor/yolharitasi/backend.py,motor/yolharitasi/guvenlik.py,tests/test_guvenlik_tara.py", "neden": "gerçek değişen dosyalar"}
+{"zaman": "2026-12-04T01:26:03+03:00", "olay": "bitti", "id": "mot-bas-127", "kanit": "test 2423/2423 (11 atlandı) · ruff temiz · mypy temiz · ölçüm: ikinci projede guvenlik tara kritik 8 -> 0 (yuksek 2, dusuk 7) · dosya: motor/yolharitasi/backend.py, motor/yolharitasi/guvenlik.py, tests/test_guvenlik_tara.py", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-12-04T01:26:03+03:00", "olay": "sorun_kapandi", "sorun": "S-0072", "id": "yay-her-12a", "not_": "çözüm maddesi bitti: mot-bas-127", "ders": null}

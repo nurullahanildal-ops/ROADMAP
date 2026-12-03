@@ -34,7 +34,7 @@ from typing import Any
 
 from . import olay
 from .ayar import Ayar
-from .backend import Bulgu
+from .backend import SINAMA_BASLIK, Bulgu
 from .bicim import BITMIS
 from .harita import Harita, Sorun
 from .hata import YhHata
@@ -119,6 +119,8 @@ def _ciddiyet(b: Bulgu) -> str:
     if b.konu == "gizli":
         if b.baslik.startswith("Gizli dosya git'te"):
             return "kritik"  # geçmişte kalır: anahtar döndürülmeli
+        if b.baslik.startswith(SINAMA_BASLIK):
+            return "dusuk"  # sınama verisi: çoğunlukla sahte değer, kişi gözden geçirir; hattı durdurmaz (MOT-BAS-127)
         if b.baslik.startswith("Kodda gizli bilgi"):
             return "yuksek" if "ataması" in b.baslik else "kritik"  # ad = değer ataması sezgisel; biçimli anahtar kesin
         return "orta"  # .gitignore'da değil: henüz sızmadı
