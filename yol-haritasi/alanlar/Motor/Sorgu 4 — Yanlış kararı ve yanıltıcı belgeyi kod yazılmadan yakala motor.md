@@ -11,6 +11,7 @@ kod: MOT-SRG
   - sade:: /yh-soru'nun bulduğu kök neden kayda düşmeden girer.
   - kuyruk:: sonra
   - bulundu:: mot-srg-16a
+  - oncelik:: P3
 - [?] **17a** Ana oturumda taslağı .claude/skills/mot-srg/SKILL.md'ye kopyala (K-0248; işçiye korunan yol; taslak: C:/Users/USER/AppData/Local/Temp/claude/6d682fdf6c42ab59/7b43b7b3-2304-4085-abf3-bd91ad5bf05e/scratchpad/skills/mot-srg/SKILL.md) [id:: mot-srg-17a] ^mot-srg-17a
   - ust:: mot-srg-17
   - efor:: sonnet-medium

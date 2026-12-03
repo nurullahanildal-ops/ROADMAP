@@ -68,6 +68,10 @@
  "MOT-BAS-118": [
   "tests/test_miras_onlem_118.py"
  ],
+ "MOT-BAS-120A": [
+  "motor/yolharitasi/sorgu_uygula.py",
+  "tests/test_kapanis_jsonl_120.py"
+ ],
  "MOT-BAS-121": [
   "motor/yolharitasi/elle_komut.py",
   "skills/yh/reference/kos.md",

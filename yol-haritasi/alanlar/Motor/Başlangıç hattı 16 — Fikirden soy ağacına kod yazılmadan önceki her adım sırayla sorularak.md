@@ -42,3 +42,4 @@ efor: opus-high
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/kos.py,tests/test_ana_oturum_120.py
   - sade:: Korunan klasöre yazan iş arka plan işçisine değil, kişinin oturumuna gider.
+  - oncelik:: P3
