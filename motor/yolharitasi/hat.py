@@ -339,16 +339,33 @@ SKILL_EN_AZ_KOK = 2
 SKILL_YOK = "skill: yok · hat skill öner"
 
 
-def paket_skill_satiri(ayar: Ayar, baslik: str, dosyalar: list[str]) -> str:
+def paket_skill_satiri(
+    ayar: Ayar, baslik: str, dosyalar: list[str], kimlik: str = "", turler: frozenset[str] = frozenset()
+) -> str:
     """MOT-KOS-64c: işçi paketinin `skill:` satırı. Madde başlığı ve dosya adı sözcükleri projedeki (`.claude/skills`)
-    skill açıklamasıyla eşleşirse en iyi skill'in adı, yoksa `SKILL_YOK` (başlangıç hattı skill aşamasına yönlendirir)."""
+    skill açıklamasıyla eşleşirse en iyi skill'in adı, yoksa `SKILL_YOK` (başlangıç hattı skill aşamasına yönlendirir).
+    MOT-BAS-119: adı maddenin iş türü olan skill (`mot-bas`) o türün her paketine gider; adı başka bir iş türü olan skill
+    (`turler`) sözcükle eşleşmez. Satır skill dosyasının yolunu taşır: işçinin Skill aracı yok, dosyayı okur."""
+    from .olcum import is_turu
+
+    tur = is_turu(kimlik) if kimlik else ""
+    skiller = kurulu_skiller([ayar.kok / ".claude" / "skills"])
     sorgu = f"{baslik} " + " ".join(Path(d).stem.replace("_", " ") for d in dosyalar)
-    en: tuple[float, str] = (0.0, "")
-    for s in kurulu_skiller([ayar.kok / ".claude" / "skills"]):
+    en: tuple[float, Skill | None] = (0.0, None)
+    for s in skiller:
+        if tur and s.ad == tur:
+            en = (float("inf"), s)
+            break
+        if s.ad in turler:
+            continue
         p = skill_puani(sorgu, f"{s.ad} {s.ad.replace('-', ' ')} {s.aciklama}")
         if p > en[0]:
-            en = (p, s.ad)
-    return f"skill: {en[1]}" if en[1] else SKILL_YOK
+            en = (p, s)
+    if en[1] is None:
+        return SKILL_YOK
+    yol = en[1].yol
+    goreli = yol.relative_to(ayar.kok).as_posix() if yol.is_relative_to(ayar.kok) else yol.as_posix()
+    return f"skill: {en[1].ad} · önce oku: {goreli}"
 
 
 def skill_puani(sorgu: str, metin: str) -> float:

@@ -44,11 +44,20 @@ def _zaman(deger: Any) -> datetime | None:
     return z if z.tzinfo else z.replace(tzinfo=UTC)
 
 
+SKILL_DOSYASI = re.compile(r"(?:^|[\\/])\.claude[\\/]skills[\\/]([^\\/]+)[\\/]SKILL\.md$", re.IGNORECASE)
+
+
 def skill_adi(b: Any) -> str | None:
-    """`Skill` araç çağrısının skill adı (adsızsa "?"); başka araç bloğunda None."""
-    if not isinstance(b, dict) or b.get("type") != "tool_use" or b.get("name") != "Skill":
+    """`Skill` araç çağrısının skill adı (adsızsa "?"); başka araç bloğunda None. `Read` ile `.claude/skills/<ad>/SKILL.md`
+    okumak da o skill'in kullanımıdır: işçinin Skill aracı yok, paketteki skill'i dosyasından okur (MOT-BAS-119)."""
+    if not isinstance(b, dict) or b.get("type") != "tool_use":
         return None
     girdi = b.get("input")
+    if b.get("name") == "Read":
+        m = SKILL_DOSYASI.search(str(girdi.get("file_path") or "")) if isinstance(girdi, dict) else None
+        return m.group(1) if m else None
+    if b.get("name") != "Skill":
+        return None
     return str(girdi.get("skill") or "?") if isinstance(girdi, dict) else "?"
 
 
@@ -265,10 +274,11 @@ URETIM_SECENEKLERI = (
 
 
 def is_turu(kimlik: str) -> str:
-    """İş türü = madde kimliğinin alan öneki (`be-ses-12` → `be-ses`); numarasız kimlik olduğu gibi kalır."""
+    """İş türü = madde kimliğinin alan öneki (`be-ses-12`, `be-ses-12a` → `be-ses`); numarasız kimlik olduğu gibi kalır.
+    Harfli alt madde (`71a`) da aynı türdendir; yoksa her alt madde ayrı tür sayılır, eşik dolmaz (MOT-BAS-119)."""
     ad = kimlik.lower()
     on, _, son = ad.rpartition("-")
-    return on if on and son.isdigit() else ad
+    return on if on and re.fullmatch(r"\d+[a-z]*", son) else ad
 
 
 def tekrar_turleri(kayit: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
@@ -306,6 +316,8 @@ def uretim_oner(ayar: Ayar, kayit: list[dict[str, Any]] | None = None) -> list[s
     turler = tekrar_turleri(kayit)
     satirlar: list[str] = []
     for tur, sayi in uretim_adaylari(kayit):
+        if (ayar.kok / ".claude" / "skills" / tur / "SKILL.md").is_file():
+            continue  # MOT-BAS-119: bu türün skill'i zaten kurulu; yeniden üretim önerilmez
         h = Harita.yukle(ayar)
         if any(s.durum == "acik" and s.tur == "skill" and f"«{tur}» iş türü" in s.baslik for s in h.sorunlar.values()):
             continue

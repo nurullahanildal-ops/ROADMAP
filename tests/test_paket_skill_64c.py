@@ -18,7 +18,10 @@ class PaketSkill(KasaTesti):
         )
 
     def test_uyan_madde_skill_adini_alir(self) -> None:
-        self.assertEqual(hat.paket_skill_satiri(self.ayar, "Ses kaydı dönüştürme adımı", ["motor/ses.py"]), "skill: ses-motoru")
+        self.assertEqual(
+            hat.paket_skill_satiri(self.ayar, "Ses kaydı dönüştürme adımı", ["motor/ses.py"]),
+            "skill: ses-motoru · önce oku: .claude/skills/ses-motoru/SKILL.md",  # MOT-BAS-119: işçi dosyayı okur
+        )
 
     def test_uymayan_madde_hat_onerir(self) -> None:
         self.assertEqual(hat.paket_skill_satiri(self.ayar, "Fatura tablosu biçimi", ["x/fatura.py"]), hat.SKILL_YOK)

@@ -85,6 +85,14 @@ def _agac_hazirla(ayar: Ayar, kod: str, seri: set[str]) -> tuple[Path | None, Ay
     return wt, ayar_modulu.yukle(wt)
 
 
+def _eski_dal_sil(kok: Path, kod: str) -> None:
+    """MOT-KOS-84: iş ana kökte seri yeniden yapılıp kapandı; çakışan eski denemenin dalı artık eskidir. Ağaç varsa
+    kalkar (dal korunarak), dal zorla silinir: tabandan ileri commit'i olsa da işin geçerli hâli ana daldadır."""
+    is_agaci.kapat(kok, kod, dal_koru=True)
+    if _dal_var(kok, kod) and not is_agaci.yol(kok, kod).exists():
+        _g(kok, "branch", "-q", "-D", is_agaci.dal(kod))
+
+
 def _agac_commit(wt: Path, kod: str) -> bool:
     """İş ağacındaki işi dala commit'ler. Commit'lenecek bir şey yoksa False."""
     _g(wt, "add", "-A", "--", ".", f":!{is_agaci.ISARET}")
@@ -268,10 +276,9 @@ class Dongu:
                     kapandi = False
         elif is_.wt is not None:
             _agac_commit(is_.wt, m.kod)  # yarım iş dalda saklanır; iş ağacı sonraki denemede yeniden kullanılır
-        elif kapandi and m.kod in self.seri:
+        elif kapandi and (m.kod in self.seri or _dal_var(ayar.kok, m.kod)):
             self.seri.discard(m.kod)  # tek başına yürüdü ve kapandı
-            if _dal_var(ayar.kok, m.kod):
-                is_agaci.kapat(ayar.kok, m.kod)
+            _eski_dal_sil(ayar.kok, m.kod)
         degisen = (
             kos.commit_yollari(ayar, m.id, kos.madde_degisenleri(ayar, m.id), sil=True) if self.oto else []
         )

@@ -123,6 +123,7 @@ class EsDonguTesti(KasaTesti):
         self.assertTrue((self.a.kok / "ortak.txt").exists())
         self.assertEqual(sorted(self.kosu.values()), [1, 2])  # çakışan iş ana kökte seri yeniden koştu
         self.assertEqual(is_agaci.listele(self.a.kok), [])
+        self.assertEqual(g(self.a.kok, "branch", "--list", "yh/is/*"), "")  # MOT-KOS-84: seri iş kapanınca dalı kalkar
 
     def test_paralel_1_eski_yol(self) -> None:
         self.a.ham["kos"]["paralel"] = 1
