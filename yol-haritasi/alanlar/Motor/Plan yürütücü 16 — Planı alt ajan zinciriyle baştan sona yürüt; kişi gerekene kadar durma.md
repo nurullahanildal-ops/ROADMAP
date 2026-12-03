@@ -1,0 +1,28 @@
+---
+tur: alan
+kategori: "[[Motor]]"
+kod: MOT-KOS
+---
+# Plan yürütücü (16. parça)
+
+- [ ] **91a** Geçmiş isabet ipucu ve bir kez sınır genişletme kodunu doğrula [id:: mot-kos-91a] ^mot-kos-91a
+  - ust:: mot-kos-91
+  - kabul:: test_sinir_genislet_91 ve test_kos geçer; ruff/mypy temiz; paket ipucu dosya_ogren çıktısını içerir
+  - boyut:: S
+  - efor:: sonnet-medium
+  - dosyalar:: motor/yolharitasi/dosya_ogren.py,motor/yolharitasi/kos.py,tests/test_sinir_genislet_91.py
+  - sade:: Yazılmış düzeltmenin testlerle gerçekten çalıştığını gösterir.
+- [ ] **91b** İşçi belgesine 'ilk yazma sınırı ihlali bir kez otomatik genişletilir' kuralını ekle [id:: mot-kos-91b] [dependsOn:: mot-kos-91a] ^mot-kos-91b
+  - ust:: mot-kos-91
+  - kabul:: yh-isci.md yazma sınırı satırında genişletme kuralı var; korunan yol olduğundan kişi/sürücü onayıyla yazıldı
+  - boyut:: S
+  - efor:: sonnet-low
+  - dosyalar:: .claude/agents/yh-isci.md
+  - sade:: İşçiye, listede olmayan dosyaya ilk yazışta işin bir kez genişletildiğini anlatır.
+- [ ] **91c** Dosya ipucu isabetini yeni koşularda yeniden ölç [id:: mot-kos-91c] [dependsOn:: mot-kos-91b] ^mot-kos-91c
+  - ust:: mot-kos-91
+  - kabul:: düzeltme sonrası en az 20 kos ölçümünde önerilen∩okunan medyanı > 0 ve ortak=0 oranı %69'un altında; sayılar kanıtta
+  - boyut:: S
+  - efor:: sonnet-medium
+  - dosyalar:: motor/yolharitasi/dosya_ogren.py,tests/test_sinir_genislet_91.py
+  - sade:: Düzeltmeden sonra işçiye verilen dosya önerilerinin tutup tutmadığını sayarak gösterir.

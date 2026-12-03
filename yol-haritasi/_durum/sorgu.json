@@ -347,41 +347,6 @@
       "durum": "atlandi"
     },
     {
-      "gecis": "B",
-      "onem": "ORTA",
-      "ozet": "K-0227 var olmayan yolu anıyor: .claude/skills/mot-bas/SKILL.md",
-      "kanit": "yol-haritasi/kararlar/K-0227 «mot-bas» skill'i .claude skills altına ana oturumda nasıl yazılsın.md:1",
-      "mercek": "motor"
-    },
-    {
-      "gecis": "D",
-      "onem": "DÜŞÜK",
-      "ozet": "MOT-BAS-119a kaynak:: yok (amaçtaki cümle yazılmamış)",
-      "kanit": "yol-haritasi/alanlar/Motor/Başlangıç hattı 15 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak.md:45",
-      "mercek": "motor"
-    },
-    {
-      "gecis": "D",
-      "onem": "DÜŞÜK",
-      "ozet": "MOT-BAS-119b kaynak:: yok (amaçtaki cümle yazılmamış)",
-      "kanit": "yol-haritasi/alanlar/Motor/Başlangıç hattı 15 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak.md:53",
-      "mercek": "motor"
-    },
-    {
-      "gecis": "D",
-      "onem": "DÜŞÜK",
-      "ozet": "MOT-BAS-119c kaynak:: yok (amaçtaki cümle yazılmamış)",
-      "kanit": "yol-haritasi/alanlar/Motor/Başlangıç hattı 15 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak.md:61",
-      "mercek": "motor"
-    },
-    {
-      "gecis": "D",
-      "onem": "DÜŞÜK",
-      "ozet": "MOT-KOS-88 kaynak:: yok (amaçtaki cümle yazılmamış)",
-      "kanit": "yol-haritasi/alanlar/Motor/Plan yürütücü — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma.md:96",
-      "mercek": "motor"
-    },
-    {
       "mercek": "varsayim",
       "onem": "YÜKSEK",
       "ozet": "Hız darboğazı jeton değil süre: iş başına jeton 961k (11-30) -> 277k (12-02) düştü, iş başına süre 156 sn -> 929 sn -> 1420 sn (12-03) çıktı. 12-01'den beri biten 108 işin 55'i tam test takımını (~2170 test, 296 dosya) koşuyor; işçi kuralı her işte test koşturuyor, tam takım tek koşuda 10+ dk.",
@@ -429,17 +394,66 @@
       "durum": "karar",
       "karar": "K-0233",
       "madde": "mot-bas-120"
+    },
+    {
+      "gecis": "D",
+      "onem": "DÜŞÜK",
+      "ozet": "MOT-BAS-119c kaynak:: yok (amaçtaki cümle yazılmamış)",
+      "kanit": "yol-haritasi/alanlar/Motor/Başlangıç hattı 15 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak.md:71",
+      "mercek": "motor"
+    },
+    {
+      "gecis": "D",
+      "onem": "DÜŞÜK",
+      "ozet": "MOT-BAS-120 kaynak:: yok (amaçtaki cümle yazılmamış)",
+      "kanit": "yol-haritasi/alanlar/Motor/Başlangıç hattı 15 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak.md:80",
+      "mercek": "motor"
+    },
+    {
+      "gecis": "D",
+      "onem": "DÜŞÜK",
+      "ozet": "MOT-KOS-93a kaynak:: yok (amaçtaki cümle yazılmamış)",
+      "kanit": "yol-haritasi/alanlar/Motor/Plan yürütücü 15 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma.md:54",
+      "mercek": "motor"
+    },
+    {
+      "gecis": "D",
+      "onem": "DÜŞÜK",
+      "ozet": "MOT-KOS-93b kaynak:: yok (amaçtaki cümle yazılmamış)",
+      "kanit": "yol-haritasi/alanlar/Motor/Plan yürütücü 15 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma.md:59",
+      "mercek": "motor"
+    },
+    {
+      "gecis": "D",
+      "onem": "DÜŞÜK",
+      "ozet": "MOT-KOS-93c kaynak:: yok (amaçtaki cümle yazılmamış)",
+      "kanit": "yol-haritasi/alanlar/Motor/Plan yürütücü 15 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma.md:64",
+      "mercek": "motor"
+    },
+    {
+      "gecis": "D",
+      "onem": "DÜŞÜK",
+      "ozet": "MOT-KOS-93d kaynak:: yok (amaçtaki cümle yazılmamış)",
+      "kanit": "yol-haritasi/alanlar/Motor/Plan yürütücü 15 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma.md:69",
+      "mercek": "motor"
+    },
+    {
+      "gecis": "D",
+      "onem": "DÜŞÜK",
+      "ozet": "MOT-KOS-95 kaynak:: yok (amaçtaki cümle yazılmamış)",
+      "kanit": "yol-haritasi/alanlar/Motor/Plan yürütücü — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma.md:108",
+      "mercek": "motor"
     }
   ],
   "motor": {
-    "zaman": "2026-12-03T13:33:12+03:00",
-    "toplam": 5,
+    "zaman": "2026-12-03T18:42:25+03:00",
+    "toplam": 7,
     "tasan": 0,
     "sayim": {
       "A": 0,
-      "B": 1,
+      "B": 0,
       "C": 0,
-      "D": 4,
+      "D": 7,
       "E": 0,
       "F": 0,
       "G": 0,
@@ -449,7 +463,7 @@
     }
   },
   "taban": {
-    "bitmis": 664,
+    "bitmis": 674,
     "kilometre": []
   },
   "sorular": [

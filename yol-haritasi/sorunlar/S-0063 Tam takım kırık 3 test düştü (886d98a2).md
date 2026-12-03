@@ -3,9 +3,10 @@ tur: sorun
 id: S-0063
 madde: mot-kos-94
 sorun_turu: hata
-durum: acik
+durum: kapali
 tarih: 2026-12-03
 cozum: mot-kos-95
+kapanis: 2026-12-03
 ---
 # S-0063 Tam takım kırık: 3 test düştü (886d98a2)
 

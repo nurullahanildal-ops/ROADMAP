@@ -314,6 +314,10 @@
  "MOT-KOS-83": [
   "tests/test_olay.py"
  ],
+ "MOT-KOS-90": [
+  "motor/yolharitasi/ic_onarim.py",
+  "tests/test_ic_onarim_90.py"
+ ],
  "MOT-KOS-92": [
   "motor/yolharitasi/kos.py",
   "skills/yh/reference/kos.md",

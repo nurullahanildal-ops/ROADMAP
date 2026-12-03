@@ -105,6 +105,7 @@ Amaç: Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar dur
   - secenek:: Maddeyi ertele (taslak Temp klasöründe, silinebilir)
   - oneri:: PowerShell komutunu şimdi çalıştırdım, ajan doğrulayıp kapatsın
   - kanit:: dosya: .claude/skills/mot-kos/SKILL.md · ölçüm CR sayısı 0 (LF), 59 satır · frontmatter name: mot-kos · taslakla birebir aynı (cmp) · andığı 21 yol denetlendi, eksik 0 · test 8/8 (test_skill_tur_bag_119) · kişi PowerShell ile kopyaladı (K-0244)
-- [ ] **95** Çözüm: Tam takım kırık: 3 test düştü (886d98a2) [id:: mot-kos-95] ^mot-kos-95
+- [x] **95** Çözüm: Tam takım kırık: 3 test düştü (886d98a2) [id:: mot-kos-95] ^mot-kos-95
   - oncelik:: P0
   - sorun:: S-0063
+  - kanit:: test 3/3 düşen üç test (tests/test_sorgu_uygula.py, tests/test_sorgu_taze.py, tests/test_uctan_uca_paralel_72b.py) çalışma ağacında geçiyor; HEAD kopyasında 3 düşüyor: düzeltmeler commit'siz (dosya: motor/yolharitasi/sorgu_uygula.py · dosya: motor/yolharitasi/cli.py · dosya: motor/yolharitasi/kos.py), sürücü commit'leyince kapanır · ruff/mypy temiz
