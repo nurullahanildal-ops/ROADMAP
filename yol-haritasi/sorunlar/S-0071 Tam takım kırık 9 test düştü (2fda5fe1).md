@@ -11,3 +11,8 @@ cozum: mot-cek-18
 
 - Madde: [[Çekirdek — motorun çekirdeği#^mot-cek-17|MOT-CEK-17]]
 - Belirti: test_yazma_siniri_asilinca_tekrar_sonra_sorun (tests.test_kos.BayrakOlayTesti.test_yazma_siniri_asilinca_tekrar_sonra_sorun); test_yazma_siniri_asilinca_tekrar_sonra_sorun (tests.test_kos.KosTesti.test_yazma_siniri_asilinca_tekrar_sonra_sorun); test_on_gecis (tests.test_sorgu_tara.SorguTaraTesti.tes
+
+<!-- yh:baglar -->
+## Bağlar (yh üretti)
+- Maddeler: [[Çekirdek — motorun çekirdeği#^mot-cek-18|MOT-CEK-18]]
+<!-- /yh:baglar -->

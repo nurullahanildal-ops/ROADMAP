@@ -1936,3 +1936,7 @@
 {"zaman": "2026-12-03T21:50:36+03:00", "olay": "kisi_commit", "ad": "MOT-SRG-15a", "sha": "5ed54dca", "dosya": 1}
 {"zaman": "2026-12-03T21:50:36+03:00", "olay": "kisi_commit", "ad": "MOT-SRG-16a", "sha": "03fb4ab9", "dosya": 1}
 {"zaman": "2026-12-03T21:50:36+03:00", "olay": "kisi_commit", "ad": "MOT-VRM-5d", "sha": "d97b572d", "dosya": 1}
+{"zaman": "2026-12-03T21:50:36+03:00", "olay": "kisi_commit", "ad": "harita notları", "sha": "ec533998", "dosya": 9}
+{"zaman": "2026-12-03T21:55:06+03:00", "olay": "ders", "ders": "Git'e yazan panel komutu harita.json'u yenilemeli"}
+{"zaman": "2026-12-03T21:55:56+03:00", "olay": "kisi_commit", "ad": "MOT-BAS-62", "sha": "35b12766", "dosya": 1}
+{"zaman": "2026-12-03T21:55:56+03:00", "olay": "kisi_commit", "ad": "MOT-KOS-92", "sha": "42ead4af", "dosya": 1}
