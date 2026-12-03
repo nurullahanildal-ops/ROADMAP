@@ -46,12 +46,13 @@ kod: MOT-KOS
   - oncelik:: P3
   - kanit:: test 3/3 tests/test_paralel_kapanis_81.py (6 iş/3 yuva, 5/2, hız seçimle basla arasında iner; son test düzeltmeden önce YhHata ile kırmızı); ilgili paralel takım test 63/63; ruff temiz; mypy temiz; neden: seçim ile basla arasında yuva sayısı inince (hız/limit tavanı) aynı alan reddi YhHata olarak sürücüyü düşürüyor, yürüyen işlerin _bitir kaydı ve birleşimi hiç yapılmıyordu; çözüm: esdongu._yeni hatayı yakalar, yürüyen varsa BEKLE, yoksa DUR; dosya: motor/yolharitasi/esdongu.py; dosya: tests/test_paralel_kapanis_81.py; tam takım 590 sn sınırını aştı, sonucu görülmedi; test_hiz_75b yükte zamanlama kırmızısı ayrı iş MOT-KOS-89
   - bulunan:: 0/1
-- [ ] **82** Kilit bırakılırken Windows yarışı: bekleyen okuyucu açıkken unlink PermissionError [id:: mot-kos-82] ^mot-kos-82
+- [x] **82** Kilit bırakılırken Windows yarışı: bekleyen okuyucu açıkken unlink PermissionError [id:: mot-kos-82] ^mot-kos-82
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/olay.py,tests/test_olay_kilit.py
   - sade:: Üç ajan aynı anda iş bitirince harita kilidi silinemiyor; yarışa dayanıklı olmalı.
   - bulundu:: mot-kos-77c
   - oncelik:: P3
+  - kanit:: test 3/3 tests/test_olay_kilit.py (gerçek açık okuyucuyla bırakma); düzeltme Kilit.__exit__ yeniden deneme+eskitme (d1470885, MOT-KOS-83); ruff+mypy temiz; tam takım 2188 testte 1 ilgisiz hata test_harita_ekran
 - [x] **83** Windows: harita kilidi silinemezse kalıcı kalıyor; sonraki her yazıcı 60 sn bekleyip düşüyor [id:: mot-kos-83] ^mot-kos-83
   - kabul:: olay.Kilit: 4 iş parçacığı x 300 al-bırak 0 hata, kilit dosyası kalmaz (WinError 32'de unlink yeniden denenir ya da okuma paylaşımlı); test
   - efor:: opus-high

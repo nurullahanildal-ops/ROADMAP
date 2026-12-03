@@ -305,6 +305,9 @@
   "motor/yolharitasi/esdongu.py",
   "tests/test_esdongu_71c.py"
  ],
+ "MOT-KOS-81": [
+  "motor/yolharitasi/esdongu.py"
+ ],
  "MOT-KOS-83": [
   "tests/test_olay.py"
  ]
