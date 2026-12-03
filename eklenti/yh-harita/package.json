@@ -25,7 +25,7 @@
         "yh.otomatikYenile": {
           "type": "boolean",
           "default": true,
-          "description": "yol-haritasi/ altında bir not değişince harita kendiliğinden yeniden üretilir (yh uret)."
+          "description": "Harita kendiliğinden yeniden üretilir (yh uret): yol-haritasi/ altında not değişince, commit / birleştirme / dal değişince, panel düğmesinden sonra ve panel ya da pencere öne gelince (30 sn'den eskiyse)."
         },
         "yh.ekKasalar": {
           "type": "array",
@@ -61,6 +61,10 @@
       {
         "command": "yh.yenile",
         "title": "yh: Haritayı yenile"
+      },
+      {
+        "command": "yh.eklentiyiGuncelle",
+        "title": "yh: Eklentiyi güncelle"
       }
     ],
     "walkthroughs": [
