@@ -73,6 +73,7 @@ Amaç: motorun çekirdeği (TASARIM §16 Y1).
   - oncelik:: P0
   - sorun:: S-0069
   - kanit:: Sebep: kod commitli (HEAD sorgu_tara 11 geçiş, kos._sinir_genislet) ama test güncellemeleri commitsiz kaldı (test_kos, test_sorgu_tara, test_uctan_uca_paralel_72b, test_yh_soru_uctan_uca, test_esdongu_71c değişik; test_sinir_genislet_91, test_ana_oturum_120 izlenmiyor). Çalışma ağacında: 234 test OK (kos, sorgu_tara, sinir_genislet_91, esdongu_71c, yh_soru_uctan_uca, ana_oturum_120) + 395 test OK (paralel_72b + onemsira/sorgu_paket/sorgu_uygula/sira bağlı 26 modül); ruff temiz, mypy 141 dosya temiz. Kod değişikliği gerekmedi; düzeltme bu commitsiz test dosyalarının commit'i (sürücü). Tam takım işçide koşulmadı.
-- [ ] **18** Çözüm: Tam takım kırık: 9 test düştü (2fda5fe1) [id:: mot-cek-18] ^mot-cek-18
+- [x] **18** Çözüm: Tam takım kırık: 9 test düştü (2fda5fe1) [id:: mot-cek-18] ^mot-cek-18
   - oncelik:: P0
   - sorun:: S-0071
+  - kanit:: Sebep: 2fda5fe1'de commitsiz kalan test güncellemeleri sonradan commit'lendi (test_kos a7c0fdac, test_sorgu_tara d97b572d, test_esdongu_71c aab81e57, test_uctan_uca_paralel_72b 950390d4, test_sinir_genislet_91 61cd3eca, test_yh_soru_uctan_uca 03fb4ab9, test_ana_oturum_120 ef1d3062). Tam takım ebd3e14f + çalışma ağacı: 2414 test OK (skipped=11), 549 sn; ruff temiz, mypy 141 dosya temiz. Kod değişikliği gerekmedi.

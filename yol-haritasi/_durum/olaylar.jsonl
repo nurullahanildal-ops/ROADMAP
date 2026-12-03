@@ -1949,3 +1949,7 @@
 {"zaman": "2026-12-03T22:23:20+03:00", "olay": "kisi_commit", "ad": "MOT-HRT-6", "sha": "e7142054", "dosya": 1}
 {"zaman": "2026-12-03T22:23:20+03:00", "olay": "kisi_commit", "ad": "MOT-HRT-9", "sha": "d16063e4", "dosya": 2}
 {"zaman": "2026-12-03T22:23:20+03:00", "olay": "kisi_commit", "ad": "MOT-KOS-92", "sha": "dfc75ceb", "dosya": 5}
+{"zaman": "2026-12-03T22:23:20+03:00", "olay": "kisi_commit", "ad": "harita notları", "sha": "ebd3e14f", "dosya": 4}
+{"zaman": "2026-12-03T23:36:35+03:00", "olay": "git_red", "komut": "cd C:/Projeler/yol-haritasi; $env:PYTHONPATH=\"motor\"; git stash push -q -- motor/yolharitasi/onemsira.py; py -3.12 -m unittest tests.test_ic_onarim_90 tests.test_onemsira 2>&1 | Select-Object -Last 4;", "surucu": false}
+{"zaman": "2026-12-03T23:45:31+03:00", "olay": "bitti", "id": "mot-cek-18", "kanit": "Sebep: 2fda5fe1'de commitsiz kalan test güncellemeleri sonradan commit'lendi (test_kos a7c0fdac, test_sorgu_tara d97b572d, test_esdongu_71c aab81e57, test_uctan_uca_paralel_72b 950390d4, test_sinir_genislet_91 61cd3eca, test_yh_soru_uctan_uca 03fb4ab9, test_ana_oturum_120 ef1d3062). Tam takım ebd3e14f + çalışma ağacı: 2414 test OK (skipped=11), 549 sn; ruff temiz, mypy 141 dosya temiz. Kod değişikliği gerekmedi.", "tur": ["commit", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-12-03T23:45:31+03:00", "olay": "sorun_kapandi", "sorun": "S-0071", "id": "mot-cek-17", "not_": "çözüm maddesi bitti: mot-cek-18", "ders": null}

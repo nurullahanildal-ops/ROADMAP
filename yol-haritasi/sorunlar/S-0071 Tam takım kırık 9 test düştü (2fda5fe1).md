@@ -3,9 +3,10 @@ tur: sorun
 id: S-0071
 madde: mot-cek-17
 sorun_turu: hata
-durum: acik
+durum: kapali
 tarih: 2026-12-03
 cozum: mot-cek-18
+kapanis: 2026-12-03
 ---
 # S-0071 Tam takım kırık: 9 test düştü (2fda5fe1)
 
