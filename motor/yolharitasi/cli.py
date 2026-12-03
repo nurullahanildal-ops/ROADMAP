@@ -427,6 +427,11 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("dosya")
     k.add_argument("--cikti", default="", help="ayir: taslağın yazılacağı dosya (yoksa ekrana)")
     k.add_argument("--kuru", action="store_true", help="uygula: yazmadan özet")
+    k = alt.add_parser(
+        "serit", help="şerit simülasyonu, tek komut (MOT-BAS-117): hedef boş = bütün harita, madde kodu = dal, F-xxxx = fikir"
+    )
+    k.add_argument("hedef", nargs="?", default="")
+    k.add_argument("--tavan", type=int, default=0, help="ajan tavanı (0 = ayardan / sınamadan)")
     k = alt.add_parser("kos", help="plan yürütücü: iş paketi / sonuç kaydı (F-0003)")
     k.add_argument(
         "eylem",
@@ -870,6 +875,10 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
         from . import kos
 
         print(kos.durum_satiri(ayar))
+    elif a.komut == "serit":  # MOT-BAS-117: `kos plan --serit` kısayolu; hiçbir şey başlatmaz
+        from . import serit
+
+        print(serit.calistir(ayar, a.hedef, a.tavan or None))
     elif a.komut == "kos":
         from . import kos
 
