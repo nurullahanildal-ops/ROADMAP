@@ -7,6 +7,8 @@
   madde kaydedilir (kaydet), yuva boşalır, sıradaki iş yuvaya yerleşir.
 - Çakışma / kırılan doğrulama: madde yeniden açılır, deneme sayılır, dal korunur; yeniden denemede iş ağacı açılmaz, iş
   ana kökte seri (tek başına) yürür: `seri` kümesi.
+- Canlı çakışma (MOT-KOS-93a, `denetci`): yuva commit'lediğinde dal farkı yürüyen öteki yuvaların gerçek dosyalarıyla
+  kıyaslanır; kesişen öteki iş bitince birleştirilmez, seriye döner.
 - Limit: yeni iş başlamaz, yürüyenler biter, madde `[/]` kalır; bekleme açıksa sıfırlanınca sürer.
 Sürücü dışı koşuda (`paralel` = 1) bu modül hiç çağrılmaz."""
 
@@ -131,6 +133,7 @@ class Dongu:
         self.n = yuva.genislik(ayar)
         self.tekrar: dict[str, tuple[str, str]] = {}
         self.seri: set[str] = set()
+        self.cakisan: dict[str, tuple[str, list[str]]] = {}  # MOT-KOS-93a: madde id → (önce commit'leyen kod, ortak yollar)
         self.calisan: dict[Future[tuple[int, str]], Is] = {}
         self.tur = 0
         self.durdur: str | None = None  # dolu ise yeni iş başlamaz; yürüyenler biter
@@ -260,8 +263,15 @@ class Dongu:
         ayar, m = self.ayar, is_.madde
         kapandi = Harita.yukle(ayar).etkin(Harita.yukle(ayar).madde(m.id)) in BITMIS
         sinir_notu = ""
-        if is_.wt is not None and kapandi:
+        cakisan = self.cakisan.pop(m.id, None)
+        if is_.wt is not None and kapandi and cakisan:  # MOT-KOS-93a: önce commit'leyen yuva aynı dosyaya yazdı
             _agac_commit(is_.wt, m.kod)
+            sinir_notu = self._canli_seri(is_, cakisan)
+            _bosalt(ayar, m.id)
+            kapandi = False
+        elif is_.wt is not None and kapandi:
+            _agac_commit(is_.wt, m.kod)
+            self._canli_denetle(is_)
             if ihlal := self._sinir(m):  # MOT-KOS-78c: başka yuvanın dosyasına yazdı: birleştirilmez
                 sinir_notu = "yazma sınırı: " + ", ".join(f"{y} ({s})" for y, s in ihlal[:5]) + "; birleştirilmedi"
                 self.seri.add(m.kod)
@@ -276,6 +286,10 @@ class Dongu:
                     kapandi = False
         elif is_.wt is not None:
             _agac_commit(is_.wt, m.kod)  # yarım iş dalda saklanır; iş ağacı sonraki denemede yeniden kullanılır
+            if cakisan:  # MOT-KOS-93a: ağaç kalkar (dal korunur), sonraki deneme ana kökte seri
+                sinir_notu = self._canli_seri(is_, cakisan)
+            else:
+                self._canli_denetle(is_)
         elif kapandi and (m.kod in self.seri or _dal_var(ayar.kok, m.kod)):
             self.seri.discard(m.kod)  # tek başına yürüdü ve kapandı
             _eski_dal_sil(ayar.kok, m.kod)
@@ -290,6 +304,49 @@ class Dongu:
             yollar = sorted(set(degisen) | set(koruma.kasa_yollari(ayar, koruma.degisenler(ayar))))
             kos.madde_commit(ayar, Harita.yukle(ayar).madde(m.id), yollar, "yh gece" if self.gece else "yh kos")
         return k
+
+    def _canli_denetle(self, is_: Is) -> None:
+        """MOT-KOS-93a: yuva commit'ledi; dal farkı yürüyen öteki yuvaların iş ağacında dokunduğu dosyalarla kesişirse o
+        öteki iş (sonraki iş) işaretlenir: bitince birleştirilmez, madde seriye döner. Denetim hatası koşuyu düşürmez."""
+        from . import denetci, olay
+
+        digerleri = [
+            (i.madde.kod, i.wt) for i in self.calisan.values()
+            if i.wt is not None and i.madde.id != is_.madde.id and i.madde.id not in self.cakisan
+        ]
+        if not digerleri:
+            return
+        try:
+            bulgu = denetci.canli_cakisma(self.ayar, is_.madde.kod, digerleri)
+        except OSError:
+            return
+        for i in list(self.calisan.values()):
+            if (yollar := bulgu.get(i.madde.kod)) is None:
+                continue
+            self.cakisan[i.madde.id] = (is_.madde.kod, yollar)
+            self.seri.add(i.madde.kod)
+            olay.yaz(
+                self.ayar.durum_dizini, "canli_cakisma", id=i.madde.id, madde=i.madde.kod, kaynak=is_.madde.kod,
+                dosyalar=yollar[:20], yuva=i.yuva,
+            )
+
+    def _canli_seri(self, is_: Is, cakisan: tuple[str, list[str]]) -> str:
+        """MOT-KOS-93a: işaretli iş bitti: dala commit'li işi birleştirilmez; iş ağacı kalkar (dal korunur), ara kayıt
+        yazılır, sonraki deneme ana kökte tek başına (seri). Dönüş: kayıt özetine eklenecek not."""
+        from . import ara, olay
+
+        ayar, m = self.ayar, is_.madde
+        kaynak, yollar = cakisan
+        dal = is_agaci.dal(m.kod)
+        self.seri.add(m.kod)
+        ara.ekle(
+            ayar, m.kod, m.kod,
+            f"canlı çakışma: {', '.join(yollar[:3])} önce commit'leyen {kaynak} işiyle ortak; dal {dal} korundu",
+            sirada=f"tek başına (seri): dal {dal} işini ana dala al ya da yeniden yap",
+        )
+        is_agaci.kapat(ayar.kok, m.kod, dal_koru=True)
+        olay.yaz(ayar.durum_dizini, "canli_cakisma_seri", id=m.id, kaynak=kaynak, dosyalar=yollar[:20], yuva=is_.yuva)
+        return f"canlı çakışma: {', '.join(yollar[:5])} ({kaynak}); birleştirilmedi"
 
     def _sinir(self, m: Madde) -> list[tuple[str, str]]:
         """MOT-KOS-78c: dalın gerçek farkı; ihlal varsa iş ağacı kapanır (dal korunur), ara kayıt yazılır."""

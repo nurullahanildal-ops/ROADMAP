@@ -53,11 +53,12 @@ kod: MOT-KOS
   - efor:: opus-high
   - oncelik:: P1
   - sade:: Birden çok ajan aynı anda çalışırken bir bekçi işleri izler, karışırsa kendisi düzeltir.
-  - [ ] **93a** Canlı dosya çakışması: her yuva commit'inde dal farkı öteki yuvaların dosyalarıyla kıyaslanır; kesişirse sonraki iş durdurulur, madde seriye döner, test [id:: mot-kos-93a] ^mot-kos-93a
+  - [x] **93a** Canlı dosya çakışması: her yuva commit'inde dal farkı öteki yuvaların dosyalarıyla kıyaslanır; kesişirse sonraki iş durdurulur, madde seriye döner, test [id:: mot-kos-93a] ^mot-kos-93a
     - efor:: opus-high
     - dosyalar:: motor/yolharitasi/denetci.py, motor/yolharitasi/esdongu.py, tests/test_denetci_93a.py
     - sade:: İki ajan aynı dosyaya dokunmaya başlarsa bekçi birini durdurup sıraya alır.
     - oncelik:: P3
+    - kanit:: test 7/7 tests/test_denetci_93a.py · test 38/38 etkilenen (esdongu_71c, esdongu_bosalt_87, dosya_ajan_76b, oto_genislik_77c, paralel_guvence_78, limit_dur_71d, miras_onlem_118, yuva_ozet_77a; 2 atlandı) · dosya: motor/yolharitasi/denetci.py · dosya: motor/yolharitasi/esdongu.py · ruff/mypy temiz
   - [ ] **93b** Sağlık turu: ölü işçi, süresi aşan yuva, kilit artığı, bayat iş ağacı ve dal bulunur; temizlenir, madde yeniden kuyruğa girer, olay yazılır, test [id:: mot-kos-93b] ^mot-kos-93b
     - efor:: sonnet-medium
     - dosyalar:: motor/yolharitasi/denetci.py, motor/yolharitasi/yuva.py, tests/test_denetci_93b.py

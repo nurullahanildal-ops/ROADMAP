@@ -341,6 +341,9 @@
  "MOT-KOS-87": [
   "tests/test_esdongu_bosalt_87.py"
  ],
+ "MOT-KOS-89": [
+  "tests/test_hiz_75b.py"
+ ],
  "MOT-KOS-90": [
   "motor/yolharitasi/ic_onarim.py",
   "tests/test_ic_onarim_90.py"
