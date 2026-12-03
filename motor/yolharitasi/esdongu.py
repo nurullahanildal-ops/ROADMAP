@@ -29,6 +29,15 @@ from .harita import Harita
 Calistir = Callable[[Ayar, str, str, str, int], tuple[int, str]]
 
 
+def _bosalt(ayar: Ayar, kimlik: str) -> None:
+    """Maddeyi başlamamış say (kutu ' '). Kilit altında (MOT-KOS-86): işçinin `yh bitti` yazısıyla yarışan kilitsiz
+    oku-yaz eski notu geri yazar, öteki yuvanın kutusu [/] kalır ('başka oturumda sürüyor')."""
+    from . import islem, olay
+
+    with olay.Kilit(ayar.durum_dizini):
+        islem._kutu(ayar, kimlik, " ")
+
+
 @dataclass
 class Is:
     yuva: int
@@ -122,7 +131,6 @@ class Dongu:
     # -- seçim -------------------------------------------------------------------------------------------------------
     def _yeni(self, k: int) -> str | None:
         """Yuva k için sıradaki iş. Dönüş: iş başladıysa None; yoksa neden (`DUR …`)."""
-        from . import islem
 
         with kos._ortam_gecici("CLAUDE_CODE_SESSION_ID", yuva.oturum_adi(k)):
             p = kos.sonraki(self.ayar, gozetimsiz=True, saat=self.saat, baglam_denetle=False)
@@ -140,15 +148,15 @@ class Dongu:
             if v.pop("madde", None) is not None:
                 kos._canli_kaydet(self.ayar, v, self.saat())
         if m.kod in self.seri and self.calisan:  # seri iş yalnız tek başına: başlamamış say, biri bitene kadar bekle
-            islem._kutu(self.ayar, m.id, " ")
+            _bosalt(self.ayar, m.id)
             return "BEKLE seri iş tek başına yürür"
         if neden := self._birlesmeyen_cakisma(m):  # MOT-KOS-80: kapanmış ama birleşmemiş işle çakışan başlamaz
-            islem._kutu(self.ayar, m.id, " ")
+            _bosalt(self.ayar, m.id)
             return f"BEKLE {neden}"
         model, efor = self.tekrar.get(m.id, (model, efor))
         wt, ayar_is = _agac_hazirla(self.ayar, m.kod, self.seri)
         if wt is None and m.kod in self.seri and self.calisan:  # MOT-KOS-78a: hazırlık tutmadı, seriye düştü
-            islem._kutu(self.ayar, m.id, " ")
+            _bosalt(self.ayar, m.id)
             return "BEKLE seri iş tek başına yürür"
         yuva.ac(self.ayar, k, m, model, efor, "sürücü" if wt is None else "iş ağacı", self.saat)
         hd = yuva.hesap_ata(self.ayar, k, self.saat())
@@ -229,7 +237,7 @@ class Dongu:
             self.durdur = k
 
     def _kaydet(self, is_: Is, rc: int, cikti: str) -> str:
-        from . import islem, koruma, olay
+        from . import koruma, olay
 
         ayar, m = self.ayar, is_.madde
         kapandi = Harita.yukle(ayar).etkin(Harita.yukle(ayar).madde(m.id)) in BITMIS
@@ -239,14 +247,14 @@ class Dongu:
             if ihlal := self._sinir(m):  # MOT-KOS-78c: başka yuvanın dosyasına yazdı: birleştirilmez
                 sinir_notu = "yazma sınırı: " + ", ".join(f"{y} ({s})" for y, s in ihlal[:5]) + "; birleştirilmedi"
                 self.seri.add(m.kod)
-                islem._kutu(ayar, m.id, " ")
+                _bosalt(ayar, m.id)
                 kapandi = False
             else:
                 r = is_birlestir.birlestir(ayar, m.kod)
                 olay.yaz(ayar.durum_dizini, "kos_birlestir", id=m.id, durum=r["durum"], yuva=is_.yuva)
                 if r["durum"] in ("cakisma", "kirildi", "hata"):
                     self.seri.add(m.kod)
-                    islem._kutu(ayar, m.id, " ")  # iş ana dala girmedi: madde bitmiş sayılmaz; deneme olarak kaydedilir
+                    _bosalt(ayar, m.id)  # iş ana dala girmedi: madde bitmiş sayılmaz; deneme olarak kaydedilir
                     kapandi = False
         elif is_.wt is not None:
             _agac_commit(is_.wt, m.kod)  # yarım iş dalda saklanır; iş ağacı sonraki denemede yeniden kullanılır
