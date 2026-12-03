@@ -13,7 +13,7 @@ efor: opus-high
   - sade:: Aynı güvenlik uyarısı haritaya iki kez yazılmasın.
   - kuyruk:: sonra
   - bulundu:: yay-her-12a
-- [ ] **131** Bekçi: öteki projenin adı depo sahibinin kamu adıyla aynıysa bekçi testi kırılıyor [id:: mot-bas-131] ^mot-bas-131
+- [x] **131** Bekçi: öteki projenin adı depo sahibinin kamu adıyla aynıysa bekçi testi kırılıyor [id:: mot-bas-131] ^mot-bas-131
   - kabul:: proje_adlari kamu_kimligi adlarını dışlar; kamu adlı öteki proje kökü (tam kök adı) yine aranır; test
   - boyut:: S
   - efor:: sonnet-medium
@@ -21,3 +21,4 @@ efor: opus-high
   - sade:: Kişinin herkese açık adı başka bir projenin adına benziyor diye gizli sayılmasın.
   - kuyruk:: sonra
   - bulundu:: yay-her-12a
+  - kanit:: test 2423/2423 (11 atlandı; test_bekci önce kırıktı, şimdi geçiyor) · ruff temiz · mypy temiz · dosya: motor/yolharitasi/gizlilik.py, tests/test_gizlilik_is_agaci_70c.py

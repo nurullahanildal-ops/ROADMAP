@@ -38,6 +38,7 @@ kaynak: "[[00 Proje Tanıtımı]]"
     - onay:: kişi 2026-12-01: Evet, yap: Varez Modelleme Agent geçici kopyasında yh yarim --hepsi onay turu K-… (panelden, 2026-12-01) (K-0193)
     - oncelik:: P0
     - sorun:: S-0072
+    - bulunan:: 1/8
   - [ ] **12b** Deneme kaydı: sorulan soru sayısı, takılan adımlar, bulunan hatalar madde olarak bağlanır [id:: yay-her-12b] [dependsOn:: yay-her-12a] ^yay-her-12b
     - kabul:: rapor dosyasında: kişiye sorulan soru sayısı (olaylar.jsonl sayımı), takılan adım listesi, ilk devir kartı, bulunan hataların madde kodları (MOT-BAS-66..70 ve yeni çıkanlar, her biri --bulundu YAY-HER-12); 'yh ders ekle' ile en az 1 ders; rapor uydurma sayı içermez
     - boyut:: S

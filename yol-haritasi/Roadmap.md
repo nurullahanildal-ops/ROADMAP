@@ -3,14 +3,13 @@
 Kod üretir; asıl kaynak alan notları. Kişinin notu bloğun dışına.
 
 <!-- yh:roadmap -->
-**%97 bitti** (720 / 735) · v0.1 %82 · bitiş ~1 gün
+**%98 bitti** (721 / 735) · v0.1 %82 · bitiş ~1 gün
 
 **Kilometre taşları:** v0.1 Özel yetenek reposu %82 · v1.0 Açık sürüm %75
 
-▶ **Şimdi:** [[Başlangıç hattı 16 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-127|MOT-BAS-127 Güvenlik taraması test / sınama verisindeki sahte anahtarları kritik sayıyor; yanlış alarm --hepsi'yi durduruyor]] · Motor › Başlangıç hattı (16. parça) › 127
-**Sıradaki:** 2. [[Başlangıç hattı 16 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-128|MOT-BAS-128]] · 3. [[Başlangıç hattı 16 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-124|MOT-BAS-124]] · 4. [[Başlangıç hattı 16 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-125|MOT-BAS-125]]
-**Açık sorunlar (1):** [[S-0072 ikinci proje yarım hattı güvenlik adımında duruyor|S-0072]]
-**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (730 bitti kaydı, 14 gün)
+▶ **Şimdi:** [[Başlangıç hattı 16 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-128|MOT-BAS-128 Oto commit, projenin her_zaman_sor listesinde commit varken de çalışıyor (13 izinsiz yerel commit)]] · Motor › Başlangıç hattı (16. parça) › 128
+**Sıradaki:** 2. [[Başlangıç hattı 16 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-124|MOT-BAS-124]] · 3. [[Başlangıç hattı 16 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-125|MOT-BAS-125]] · 4. [[Başlangıç hattı 16 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-126|MOT-BAS-126]]
+**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (731 bitti kaydı, 14 gün)
 
 ```mermaid
 flowchart TD
@@ -60,15 +59,15 @@ flowchart TD
   - ~~[[Başlangıç hattı 16 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-121|121 Önlem: Kişiye verilen kopyalama komutu PowerShell sözdiziminde olmalı]]~~
   - ~~[[Başlangıç hattı 16 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-122|122 Önlem: Tam takım kırığı commitsiz düzeltmeden]]~~
   - ~~[[Başlangıç hattı 16 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-123|123 Önlem: Tam takım kırık: test commit'li, kodu commit dışı]]~~
-  - ★ [[Başlangıç hattı 16 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-124|124 Keşif amaç adayı: ayarda [proje] amac varken defterden alakasız cümle seçiyor]] · sıra 3
-  - ★ [[Başlangıç hattı 16 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-125|125 Yarım hat kurulum düğümü ilk alana (alakasız UI alanı) ve alakasız bağımlılıklarla düşüyor; güvenlik sorunları oraya çözüm maddesi açıyor]] · sıra 4
-  - ★ [[Başlangıç hattı 16 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-126|126 Mimari döngü bulgusunun kanıt satırı yanlış dosya gösteriyor (apps/jarvis döngüsü için varez/config.py:1)]] · sıra 5
-  - ▶ **[[Başlangıç hattı 16 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-127|127 Güvenlik taraması test / sınama verisindeki sahte anahtarları kritik sayıyor; yanlış alarm --hepsi'yi durduruyor]]** · sıra 1
-  - ★ [[Başlangıç hattı 16 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-128|128 Oto commit, projenin her_zaman_sor listesinde commit varken de çalışıyor (13 izinsiz yerel commit)]] · sıra 2
-  - ★ [[Başlangıç hattı 16 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-129|129 Yarım hat ağacı alanları kategoriye göre dağıtmıyor: varez · security, vendor · … dahil neredeyse hepsi ilk kategoriye (UI-UX) düşüyor]] · sıra 6
+  - ★ [[Başlangıç hattı 16 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-124|124 Keşif amaç adayı: ayarda [proje] amac varken defterden alakasız cümle seçiyor]] · sıra 2
+  - ★ [[Başlangıç hattı 16 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-125|125 Yarım hat kurulum düğümü ilk alana (alakasız UI alanı) ve alakasız bağımlılıklarla düşüyor; güvenlik sorunları oraya çözüm maddesi açıyor]] · sıra 3
+  - ★ [[Başlangıç hattı 16 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-126|126 Mimari döngü bulgusunun kanıt satırı yanlış dosya gösteriyor (apps/jarvis döngüsü için varez/config.py:1)]] · sıra 4
+  - ~~[[Başlangıç hattı 16 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-127|127 Güvenlik taraması test / sınama verisindeki sahte anahtarları kritik sayıyor; yanlış alarm --hepsi'yi durduruyor]]~~
+  - ▶ **[[Başlangıç hattı 16 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-128|128 Oto commit, projenin her_zaman_sor listesinde commit varken de çalışıyor (13 izinsiz yerel commit)]]** · sıra 1
+  - ★ [[Başlangıç hattı 16 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-129|129 Yarım hat ağacı alanları kategoriye göre dağıtmıyor: varez · security, vendor · … dahil neredeyse hepsi ilk kategoriye (UI-UX) düşüyor]] · sıra 5
 - **[[Başlangıç hattı 17 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak|Başlangıç hattı (17. parça)]]**
-  - ★ [[Başlangıç hattı 17 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-130|130 Aynı güvenlik bulgusu iki adımda iki kez sorun açıyor (mimari/backend S-0003..12, güvenlik taraması S-0013..22)]] · sıra 7
-  - ★ [[Başlangıç hattı 17 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-131|131 Bekçi: öteki projenin adı depo sahibinin kamu adıyla aynıysa bekçi testi kırılıyor]] · sıra 8
+  - ★ [[Başlangıç hattı 17 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-130|130 Aynı güvenlik bulgusu iki adımda iki kez sorun açıyor (mimari/backend S-0003..12, güvenlik taraması S-0013..22)]] · sıra 6
+  - ★ [[Başlangıç hattı 17 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-131|131 Bekçi: öteki projenin adı depo sahibinin kamu adıyla aynıysa bekçi testi kırılıyor]] · sıra 7
 - ~~[[Beyin ve devir — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı|Beyin ve devir]]~~
 - ~~[[Beyin ve devir 2 — Sorgulama beyni, devir kartı ve dosya yeri düzeni|Beyin ve devir (2. parça)]]~~
 - ~~[[Bilgi katmanı ve görünüm — projeyi baştan sona görmek|Bilgi katmanı ve görünüm]]~~
@@ -145,7 +144,7 @@ flowchart TD
 - ~~[[Herkese açık sürüm 4 — başka biri yh'yi kurup kendi projesinde yol bulabilsin|Herkese açık sürüm (4. parça)]]~~
 - **[[Herkese açık sürüm 5 — başka biri yh'yi kurup kendi projesinde yol bulabilsin|Herkese açık sürüm (5. parça)]]**
   - ★ [[Herkese açık sürüm 5 — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-12|12 Gerçek ikinci projede yarım hat baştan sona denenir]] · sıra —
-    - ⛔ [[Herkese açık sürüm 5 — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-12a|12a Kopyada onay turu 'hepsi' cevabıyla bitirilir, hat 20/20 tamamlanır, ilk devir kartı alınır]] · sıra — · S-0051
+    - ★ [[Herkese açık sürüm 5 — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-12a|12a Kopyada onay turu 'hepsi' cevabıyla bitirilir, hat 20/20 tamamlanır, ilk devir kartı alınır]] · sıra —
     - ★ [[Herkese açık sürüm 5 — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-12b|12b Deneme kaydı: sorulan soru sayısı, takılan adımlar, bulunan hatalar madde olarak bağlanır]] · sıra —
   - ★ [[Herkese açık sürüm 5 — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-13|13 Token tasarrufu ikinci projede gerçek sayımla ölçülür]] · sıra —
   - ~~[[Herkese açık sürüm 5 — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-14|14 Bekçi öteki projenin adını depo dışındaki listeden arasın]]~~ (iptal)

@@ -183,6 +183,7 @@ def proje_adlari(kok: Path, gecici_dahil: bool = True) -> set[str]:
                 s = s.strip()
                 if s and not s.startswith("#"):
                     t.add(s)
+    kendi |= kamu_kimligi(kok) | kamu_kimligi(ana)  # MOT-BAS-131: kişinin yayımladığı ad öteki projenin gizli adı sayılmaz
     return {x.lower() for x in t if len(x) >= EN_KISA and x.lower() not in kendi}
 
 
