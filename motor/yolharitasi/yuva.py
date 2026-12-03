@@ -73,9 +73,9 @@ def hiz_yaz(ayar: Ayar, deger: str, saat: Callable[[], float] = time.time) -> st
 
 
 def _paralel(ayar: Ayar) -> str:
-    """Geçerli paralel değeri: önce `yh kos hiz`, yoksa `[kos] paralel`."""
+    """Geçerli paralel değeri: önce `yh kos hiz`, yoksa `[kos] paralel`; ikisi de yoksa "oto" (MOT-KOS-77b)."""
     h = hiz_oku(ayar)
-    return h if h is not None else str(ayar.ham.get("kos", {}).get("paralel", 1)).strip().lower()
+    return h if h is not None else str(ayar.ham.get("kos", {}).get("paralel", "oto")).strip().lower()
 
 
 def oto_mu(ayar: Ayar) -> bool:
