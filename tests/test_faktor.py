@@ -87,9 +87,11 @@ class FaktorTesti(KasaTesti):
         hat.maddeler_ac(self.ayar)
         (be,) = self.harita().madde(asama.id).cocuklar
         depo = islem.ekle(self.ayar, "BE-CEK", "Depolama katmanı")
-        sql = islem.ekle(self.ayar, None, "SQLite veritabanı şeması", ust=depo)
-        elle = islem.ekle(self.ayar, None, "Komut katmanı", ust=depo, alanlar={"kaynak": "[[planlar/mimari#Yapı]]"})
-        logo = islem.ekle(self.ayar, None, "Logo rengi", ust=depo)
+        sql = islem.ekle(self.ayar, None, "SQLite veritabanı şeması", ust=depo, alanlar={"dosyalar": "db.py"})
+        elle = islem.ekle(
+            self.ayar, None, "Komut katmanı", ust=depo, alanlar={"kaynak": "[[planlar/mimari#Yapı]]", "dosyalar": "cli.py"}
+        )
+        logo = islem.ekle(self.ayar, None, "Logo rengi", ust=depo, alanlar={"dosyalar": "logo.py"})
         self.assertNotIn("plan kaynakları", hat.maddeler_listesi(self.ayar), "plan yoksa satır yok")
         self.plan_yaz("backend", "## Karar\n\nREST yok.\n", onayla=False)
         self.plan_yaz()

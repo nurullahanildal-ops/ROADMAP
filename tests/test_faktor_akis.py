@@ -55,8 +55,8 @@ class FaktorAkisTesti(KasaTesti):
         hat.maddeler_ac(self.ayar)
         (be,) = self.harita().madde(maddeler).cocuklar
         komut = islem.ekle(self.ayar, "BE-CEK", "Komut katmanı argparse")
-        sema = islem.ekle(self.ayar, None, "SQLite şema sürümü", ust=komut)
-        yedek = islem.ekle(self.ayar, None, "Yedek sıklığı", ust=komut)
+        sema = islem.ekle(self.ayar, None, "SQLite şema sürümü", ust=komut, alanlar={"dosyalar": "db.py"})
+        yedek = islem.ekle(self.ayar, None, "Yedek sıklığı", ust=komut, alanlar={"dosyalar": "yedek.py"})
         liste = hat.maddeler_listesi(self.ayar)
         self.assertIn("plan kaynakları (onaylı): mimari: Karar, Yapı, Açık sorular", liste)
         self.assertNotIn("onaysız plan", liste)

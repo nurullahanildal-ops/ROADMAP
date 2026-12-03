@@ -59,8 +59,8 @@ class UygulaTesti(KasaTesti):
         return {
             f"- {faz.YOK}: Genel not: ses önce gelir. {{c1}}": "dışarıda: {c1} bağlam notu",
             f"- {faz.YOK}: Mikrofon": "- BE-SES: Mikrofon",
-            f"- {faz.YOK}: Node yolu kapanır. {{c3}}": "  - Node yolu kapanır. {c3}",
-            f"- {faz.YOK}: Ajan": "- UI-AJN: Ajan",
+            f"- {faz.YOK}: Node yolu kapanır. {{c3}}": "  - Node yolu kapanır. | dosyalar: node.js, `ag.py` {c3}",
+            f"- {faz.YOK}: Ajan kartları görünür. {{c4}}": "- UI-AJN: Ajan kartları görünür. | dosyalar: ekran.py {c4}",
         }
 
     def test_kuru_sonra_uygula_ve_faz_kapisi(self) -> None:
@@ -74,6 +74,9 @@ class UygulaTesti(KasaTesti):
         self.assertEqual(len(oz["eklenen"]), 3)
         self.assertEqual(h.kilometre_bilgi()["Faz 1 Ses yolu"], (1, "sirali"))
         ses, alt, ekran = (h.madde(i) for i in oz["eklenen"])
+        self.assertEqual(alt.baslik, "Node yolu kapanır.", "işaret başlığa girmez")
+        self.assertEqual(alt.alanlar.get("dosyalar"), ["node.js, ag.py"], "yaprağa kesin liste")
+        self.assertNotIn("dosyalar", ses.alanlar, "alt maddesi olan üste liste yazılmaz")
         self.assertEqual(h.kilometre(alt), "Faz 1 Ses yolu", "alt madde fazı üstten alır")
         self.assertEqual(h.not_kategori_kodu(ekran.alan), "UI")
         with self.assertRaisesRegex(YhHata, "faz kapısı: Faz 1"):
@@ -85,13 +88,42 @@ class UygulaTesti(KasaTesti):
     def test_kayip_ve_bos_dal_reddi(self) -> None:
         d = self.doldur()
         d[f"- {faz.YOK}: Ajan kartları görünür. {{c4}}"] = ""
-        del d[f"- {faz.YOK}: Ajan"]
         self.taslak_yaz(d)
         with self.assertRaisesRegex(YhHata, "karşılıksız cümle.*c4"):
             faz.uygula(self.ayar, self.kok / "taslak.md", kuru=True)
         self.taslak_yaz({})
         with self.assertRaisesRegex(YhHata, "dal seçilmemiş"):
             faz.uygula(self.ayar, self.kok / "taslak.md", kuru=True)
+
+    def test_dosya_kapisi_eksik_tahmin_ve_sira(self) -> None:
+        # MOT-BAS-110b: listesiz yaprak varken kuru dahil uygulanmaz; eksikler ve tahmin söylenir
+        d = self.doldur()
+        d[f"- {faz.YOK}: Node yolu kapanır. {{c3}}"] = "  - Node yolu kapanır. {c3}"
+        self.taslak_yaz(d)
+        once = len(self.harita().maddeler)
+        with self.assertRaises(YhHata) as ctx:
+            faz.uygula(self.ayar, self.kok / "taslak.md", kuru=True)
+        self.assertIn("1 yaprakta dosya listesi yok, uygulanmadı", str(ctx.exception))
+        self.assertIn("Node yolu kapanır.: dosya listesi yok, tahmin", str(ctx.exception))
+        with self.assertRaises(YhHata):
+            faz.uygula(self.ayar, self.kok / "taslak.md")
+        self.assertEqual(len(self.harita().maddeler), once, "hiçbir şey yazılmaz")
+        # kardeş alt maddeler: `| sonra` önceki kardeşe dependsOn, `| paralel` sırasız; işaretsiz olan uyarı alır
+        d = self.doldur()
+        d[f"- {faz.YOK}: Node yolu kapanır. {{c3}}"] = (
+            "  - Node yolu kapanır. | dosyalar: node.js {c3}\n"
+            "  - Ağ geçidi kapanır. | dosyalar: ag.py | sonra\n"
+            "  - Kayıt temizlenir. | dosyalar: kayit.py | paralel\n"
+            "  - Günlük yazılır. | dosyalar: gunluk.py"
+        )
+        self.taslak_yaz(d)
+        oz = faz.uygula(self.ayar, self.kok / "taslak.md")
+        self.assertEqual(oz["uyari"], ["Günlük yazılır.: kardeş sırası yok (`| sonra` ya da `| paralel`)"])
+        h = self.harita()
+        _, node, ag, kayit, gunluk, _ = (h.madde(i) for i in oz["eklenen"])
+        self.assertEqual(ag.bagimli, [node.id], "sonra: önceki kardeşi bekler")
+        self.assertEqual((kayit.bagimli, gunluk.bagimli), ([], []))
+        self.assertEqual(kayit.baslik, "Kayıt temizlenir.")
 
 
 if __name__ == "__main__":

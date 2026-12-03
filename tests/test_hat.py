@@ -516,23 +516,39 @@ class KilometreTesti(KasaTesti):
         with self.assertRaisesRegex(YhHata, "UI-BRK dalında alt dal yok"):
             hat.maddeler_sor(self.ayar)
         renk = islem.ekle(self.ayar, "UI-BRK", "Renk paleti")
-        islem.ekle(self.ayar, None, "Açık tema renkleri", ust=renk)
-        islem.ekle(self.ayar, "BE-CEK", "Veri modeli")
+        acik = islem.ekle(self.ayar, None, "Açık tema renkleri", ust=renk)
+        islem.ekle(self.ayar, "BE-CEK", "Veri modeli", alanlar={"dosyalar": "model.py"})
         liste = hat.maddeler_listesi(self.ayar)
         self.assertIn("UI-BRK: 1 alt dal, 1 madde · sırada · onay: yok", liste)
         self.assertIn("BE-CEK: 1 alt dal, 0 madde · bekler", liste, "sonraki dal öncekinden önce sorulmaz")
         with self.assertRaisesRegex(YhHata, r"onaylı değil \(yok\)"):
             hat.maddeler_kapat(self.ayar, ac=False)
+        # MOT-BAS-110b: dosya listesi olmayan yaprak varken soru açılmaz; eksik yaprak ve tahmin söylenir
+        with self.assertRaises(YhHata) as ctx:
+            hat.maddeler_sor(self.ayar)
+        hata = str(ctx.exception)
+        self.assertIn("1 yaprakta dosya listesi yok, onay sorusu açılmadı", hata)
+        self.assertIn("Açık tema renkleri: dosya listesi yok, tahmin", hata, "yaprak ve tahmin")
+        self.assertNotIn("Renk paleti:", hata, "alt maddesi olan üst yaprak sayılmaz")
+        self.assertNotEqual(self.harita().madde(ui.id).kutu, "?", "soru açılmadı")
+        from yolharitasi.bicim import alan_yaz, not_yaz
+
+        m = self.harita().madde(acik)
+        alan_yaz(m.alan.satirlar, m, "dosyalar", "tema.py")
+        not_yaz(m.alan.yol, m.alan.satirlar)
         cikti = hat.maddeler_sor(self.ayar)
+        self.assertNotIn("uyarı:", cikti, "tek yaprakta sıra uyarısı yok")
+        self.assertIn("dal genişliği: tavan", cikti, "MOT-BAS-112a: onayda ajan sayısı")
         self.assertIn("file:///", cikti)
         self.assertEqual(self.harita().madde(ui.id).kutu, "?", "dal ağacı tek soruda kişiye")
         with self.assertRaisesRegex(YhHata, "zaten kişide"):
             hat.maddeler_sor(self.ayar)
         suzgec.cevap(self.ayar, ui.id, "değiştir: koyu tema da olsun")
         self.assertIn("onay: red", hat.maddeler_listesi(self.ayar))
-        islem.ekle(self.ayar, None, "Koyu tema renkleri", ust=renk)
+        islem.ekle(self.ayar, None, "Koyu tema renkleri", ust=renk, alanlar={"dosyalar": "tema.py"})
         self.assertIn("onay: degisti", hat.maddeler_listesi(self.ayar), "ağaç değişince eski cevap geçmez")
-        hat.maddeler_sor(self.ayar)
+        cikti = hat.maddeler_sor(self.ayar)
+        self.assertIn("uyarı: UI-BRK-1b Koyu tema renkleri: kardeş sırası yok", cikti, "sırasız kardeş uyarısı")
         suzgec.cevap(self.ayar, ui.id, "onayla")
         cikti = hat.maddeler_kapat(self.ayar, ac=False)
         self.assertIn("sıradaki dal BE-CEK", cikti)

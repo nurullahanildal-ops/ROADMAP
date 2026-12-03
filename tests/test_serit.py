@@ -129,6 +129,16 @@ class KapsamTesti(KasaTesti):
         self.assertIn("şerit simülasyonu · dal UI-AJN-1", t)
         self.assertIn("dal başına ajan: UI-AJN-1b 1", t)
 
+    def test_kisayol_komut(self) -> None:
+        """MOT-BAS-117: `yh serit` tek komutla aynı çıktıyı verir."""
+        uzun, kisa = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(uzun):
+            calistir(["--kok", str(self.kok), "kos", "plan", "--serit", "UI-AJN-2", "--tavan", "2"])
+        with contextlib.redirect_stdout(kisa):
+            self.assertEqual(calistir(["--kok", str(self.kok), "serit", "UI-AJN-2", "--tavan", "2"]), 0)
+        self.assertEqual(kisa.getvalue(), uzun.getvalue())
+        self.assertIn("şerit simülasyonu · dal UI-AJN-2", kisa.getvalue())
+
 
 if __name__ == "__main__":
     unittest.main()

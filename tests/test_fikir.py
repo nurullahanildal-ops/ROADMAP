@@ -64,6 +64,7 @@ class FikirTesti(KasaTesti):
         r = fikir.yerlestir(self.ayar, "F-0001")
         self.assertEqual(r["karar"], "OTONOM")
         self.assertEqual(r["maddeler"], ["UI-AJN-3", "UI-AJN-3a", "UI-AJN-3b"])
+        self.assertIn("UI-AJN-3 ", r["genislik"][0], "MOT-BAS-112a: yerleşen dalın ajan sayısı")
         self.assertIsInstance(r["siralanan"], int)
         self.assertGreater(r["siralanan"], 0)
         self.assertIsNotNone(self.harita().madde("ui-ajn-3a").deger("oncelik"))
