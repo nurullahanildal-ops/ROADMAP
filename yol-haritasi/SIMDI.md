@@ -1,14 +1,9 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %98 (716 / 725 yaprak) · güncellendi 2026-12-03T21:32:44+03:00
+yol-haritasi · %98 (717 / 725 yaprak) · güncellendi 2026-12-03T21:38:07+03:00
 
-▶ **[[Çekirdek — motorun çekirdeği#^mot-cek-17|MOT-CEK-17]]** Çözüm: Tam takım kırık: 9 test düştü (19b58abb) · sırada
-  Motor › Çekirdek › 17
-
-## Sırada
-
-1. [[Çekirdek — motorun çekirdeği#^mot-cek-17|MOT-CEK-17]] Çözüm: Tam takım kırık: 9 test düştü (19b58abb)
+▶ Sırada hazır madde yok.
 
 ## Engelli
 
@@ -17,6 +12,5 @@ yol-haritasi · %98 (716 / 725 yaprak) · güncellendi 2026-12-03T21:32:44+03:00
 ## Açık sorunlar
 
 - [[S-0056 yh kos yazma sınırı aşıldı (motoryolharitasiesdong]] (engel)
-- [[S-0069 Tam takım kırık 9 test düştü (19b58abb)]] (hata)
 
-Biten / iptal yaprak: 724
+Biten / iptal yaprak: 725
