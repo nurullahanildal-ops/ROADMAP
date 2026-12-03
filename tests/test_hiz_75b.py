@@ -83,6 +83,10 @@ class HizKosuTesti(KasaTesti):
         self.ayni_anda = 0
         self.basta: list[int] = []  # her iş başlarken aynı anda yürüyen sayısı (kendisi dahil)
         self.yeni_hiz = ""
+        # MOT-KOS-89: hız ancak ilk dolumun bütün yuvaları açıldıktan sonra değişir. Yükte yuva açmak (iş ağacı)
+        # bir işin süresinden uzun sürebilir; erken değişen hız ilk dolumun son yuvasını reddettiriyordu.
+        self.ilk = 0
+        self.ilk_doldu = threading.Event()
 
     def sahte(self, a: Ayar, istem: str) -> tuple[int, str]:
         h = self.harita()
@@ -90,11 +94,15 @@ class HizKosuTesti(KasaTesti):
         with self.kilit:
             self.ayni_anda += 1
             self.basta.append(self.ayni_anda)
+            if len(self.basta) >= self.ilk:
+                self.ilk_doldu.set()
         time.sleep(0.4)
         dosya = m.alanlar["dosyalar"][0]
         (a.kod_kok / dosya).parent.mkdir(parents=True, exist_ok=True)
         (a.kod_kok / dosya).write_text(f"{m.kod}\n", encoding="utf-8")
         islem.bitti(self.a, m.id, "test 1/1")  # gerçek `yh bitti` gibi kasaya ana kökten
+        if self.yeni_hiz:
+            self.assertTrue(self.ilk_doldu.wait(120), "ilk dolum açılmadı")
         with self.kilit:
             self.ayni_anda -= 1
             if self.yeni_hiz:  # kişi koşu sürerken `yh kos hiz` dedi (ilk iş bitince)
@@ -106,6 +114,7 @@ class HizKosuTesti(KasaTesti):
         """n bağımsız iş koşturur; her dolumda açılan yuvanın numarası, açılış sırasıyla."""
         for i in range(n):
             islem.ekle(self.a, "BE-YUV", f"İş {i}", alanlar={"dosyalar": f"motor/zz_{i}.py"})
+        self.ilk = yuva.genislik(self.a)
         acilan: list[int] = []
         asil = yuva.ac
 

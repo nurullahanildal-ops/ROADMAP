@@ -20,12 +20,13 @@ kod: MOT-KOS
   - bulundu:: mot-kos-86
   - oncelik:: P3
   - kanit:: test 2/2 tests/test_esdongu_bosalt_87.py · dosya: motor/yolharitasi/esdongu.py (_bosalt olay.Kilit altında, MOT-KOS-86'da gelmiş) · etkilenen 11 test OK (2 atlandı) · ruff/mypy temiz
-- [ ] **89** Hız testi yükte kararsız: ilk dolum bitmeden hız iniyor, üçüncü yuva açılmıyor [id:: mot-kos-89] ^mot-kos-89
+- [x] **89** Hız testi yükte kararsız: ilk dolum bitmeden hız iniyor, üçüncü yuva açılmıyor [id:: mot-kos-89] ^mot-kos-89
   - efor:: sonnet-medium
   - oncelik:: P3
   - dosyalar:: tests/test_hiz_75b.py
   - sade:: Bir hız testi makine yoğunken yanlışlıkla kalıyor; test ilk üç işin başlamasını beklemeli.
   - bulundu:: mot-kos-81
+  - kanit:: test 6/6 tests/test_hiz_75b.py (YH_YAVAS_TEST=1, 6 eşzamanlı koşuda 6/6 OK) · dosya: tests/test_hiz_75b.py · ruff/mypy temiz
 - [x] **90** Sorgu düzeltmesi: Plan kendini besliyor: 7 günde 793 madde eklendi, 790 kapandı; net sıfır, yüzde [id:: mot-kos-90] ^mot-kos-90
   - efor:: sonnet-medium
   - bulundu:: mot-kos-81
