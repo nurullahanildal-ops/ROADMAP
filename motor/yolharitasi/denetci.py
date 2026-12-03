@@ -11,6 +11,10 @@ işareti.
 
 93b, sağlık turu (`saglik_turu`); 93c, onarım sınırı (`onarim_siniri`): aynı onarım iki kez gerekirse koşu tek ajana
 iner, sorun açılır, kişiye tek satır uyarı olayı yazılır.
+
+93d, açılış kapısı (`acilis_genisligi`): paralel sınaması (`yh kos sina`) geçmeden ikinci yuva açılmaz; kişinin açık
+`[kos] paralel` sayısı da kapıdan geçer (`[kos] acilis_kapisi = false` kapıyı kaldırır). Rapor (`rapor_satiri`):
+son koşunun ilk paralel işleri ve denetleyicinin yaptıkları `yh kos durum` çıktısına tek satır yazılır.
 """
 
 from __future__ import annotations
@@ -345,3 +349,88 @@ def onarim_siniri(
     if degisti:
         _sayac_yaz(ayar, sayac)
     return cikti
+
+
+# --- MOT-KOS-93d: açılış kapısı ve rapor ----------------------------------------------------------------------------
+
+ACILIS_IZLE = 5  # koşunun ilk bu kadar paralel işi raporda izlenir (`[kos] acilis_izle`)
+_CAKISMA = ("canli_cakisma_seri", "yazma_cakisma")
+_SAGLIK = ("saglik_temizlendi", "saglik_kuyruga")
+SINAMASIZ = "sınamasız açıldı:"
+
+
+def _kapi_acik(ayar: Ayar) -> bool:
+    try:
+        return ayar.ham.get("kos", {}).get("acilis_kapisi", True) is not False
+    except AttributeError:
+        return True
+
+
+def _acilis_izle(ayar: Ayar) -> int:
+    try:
+        return max(1, int(ayar.ham.get("kos", {}).get("acilis_izle", ACILIS_IZLE)))
+    except (AttributeError, TypeError, ValueError):
+        return ACILIS_IZLE
+
+
+def acilis_genisligi(ayar: Ayar) -> tuple[int, str]:
+    """(yuva sayısı, neden): `yuva.genislik_neden` + açılış kapısı. Sayı > 1 iken paralel sınaması geçmedi ya da eskidiyse
+    1 döner, neden `açılış kapısı:` ile başlar. Oto kip zaten sınamaya bakar; kapı kişinin açık sayısını da tutar.
+    Hiç sınama yoksa kişinin açık sayısı açılır (seçim bilerek yapılmış sayılır), neden `SINAMASIZ` ile başlar; rapor
+    bunu uyarı olarak gösterir."""
+    from . import paralel_sinama, yuva
+
+    n, neden = yuva.genislik_neden(ayar)
+    if n <= 1 or not _kapi_acik(ayar):
+        return n, neden
+    ok, sinama = paralel_sinama.gecti(ayar)
+    if ok:
+        return n, neden
+    if not paralel_sinama._oku(ayar, paralel_sinama.SINAMA):
+        return n, f"{SINAMASIZ} {neden}; {sinama}"
+    return 1, f"açılış kapısı: {n} yuva istendi, tek ajan; {sinama}"
+
+
+def _son_kosu(olaylar: list[dict[str, object]]) -> list[dict[str, object]]:
+    bas = next((i for i in range(len(olaylar) - 1, -1, -1) if olaylar[i].get("olay") == "kos_sur_basla"), None)
+    return [] if bas is None else olaylar[bas:]
+
+
+def rapor_satiri(ayar: Ayar, olaylar: list[dict[str, object]] | None = None) -> str:
+    """Son koşuda denetleyicinin satırı ("" = söylenecek yok): kapı kapandıysa nedeni; paralel iş varsa ilk
+    `ACILIS_IZLE` işin sonucu ve koşu boyunca çakışma / sağlık onarımı / onarım sınırı sayıları."""
+    from . import olay
+
+    if olaylar is None:
+        try:
+            olaylar = olay.oku(ayar.durum_dizini, arsiv=False)
+        except OSError:
+            return ""
+    kosu = _son_kosu(olaylar)
+    if not kosu:
+        return ""
+    kapi = next((k for k in reversed(kosu) if k.get("olay") == "acilis_kapisi"), None)
+    sinamasiz = next((k for k in reversed(kosu) if k.get("olay") == "acilis_sinamasiz"), None)
+    isler = [k for k in kosu if k.get("olay") == "kos_sur_tur" and k.get("yuva") is not None]
+    if kapi is None and sinamasiz is None and not isler:
+        return ""
+    parca: list[str] = []
+    if kapi is not None:
+        parca.append(f"açılış kapısı kapalı ({str(kapi.get('neden', ''))[:120]})")
+    if sinamasiz is not None:
+        parca.append("uyarı: paralel sınamasız açıldı (yh kos sina)")
+    if isler:
+        izle = _acilis_izle(ayar)
+        ilk = isler[:izle]
+        tamam = sum(1 for k in ilk if k.get("sonuc") == "TAMAM")
+        yuvalar = len({k.get("yuva") for k in isler})
+        parca.append(f"ilk paralel işler {len(ilk)}/{izle} izlendi, {tamam} tamam ({yuvalar} yuva)")
+
+    def say(adlar: tuple[str, ...]) -> int:
+        return sum(1 for k in kosu if k.get("olay") in adlar)
+
+    parca.append(
+        f"çakışma {say(_CAKISMA)} · sağlık onarımı {say(_SAGLIK)} · onarım sınırı {say(('onarim_siniri',))}"
+        + (f" · tur hatası {h}" if (h := say(("saglik_hata",))) else "")
+    )
+    return "denetçi: " + " · ".join(parca)

@@ -2187,8 +2187,14 @@ def durum_metni(ayar: Ayar, saat: Callable[[], float] = time.time, canli: Callab
     if yuvalar and (oz := _yuva_ozeti(ayar)):  # MOT-KOS-77a
         yuvalar = [f"ajan {oz}", *yuvalar]
     tam = [t] if (t := tam_takim_satiri(ayar)) else []  # MOT-KOS-92
+    from . import denetci
+
+    try:  # MOT-KOS-93d: denetleyicinin bu koşudaki işi
+        dnt = [d] if (d := denetci.rapor_satiri(ayar)) else []
+    except (OSError, ValueError):
+        dnt = []
     satirlar = [
-        ana, *yuvalar, *tam, *limitler, *kurulum, *([f"sorun {cs}"] if cs else []),
+        ana, *yuvalar, *dnt, *tam, *limitler, *kurulum, *([f"sorun {cs}"] if cs else []),
         *(f"biten {b}" for b in biten[-10:]), *bayraklar, *sonu,
     ]
     return "\n".join(satirlar)
@@ -2741,9 +2747,14 @@ def _sur(
     dal = gece_dali(ayar, saat) if dal_ac else None
     canli_surucu(ayar, os.getpid(), saat, kip)
     ilk_iz = iz()
-    from . import yuva as yuva_modeli
+    from . import denetci
 
-    paralel = yuva_modeli.genislik(ayar) > 1
+    acilis_n, acilis_neden = denetci.acilis_genisligi(ayar)  # MOT-KOS-93d: sınama geçmeden ikinci yuva açılmaz
+    if acilis_neden.startswith("açılış kapısı:"):
+        olay.yaz(ayar.durum_dizini, "acilis_kapisi", neden=acilis_neden[:200])
+    elif acilis_neden.startswith(denetci.SINAMASIZ):
+        olay.yaz(ayar.durum_dizini, "acilis_sinamasiz", neden=acilis_neden[:200])
+    paralel = acilis_n > 1
     if paralel:  # MOT-KOS-71c: N yuvada eşzamanlı döngü; yürütme esdongu'da
         from . import esdongu
         from . import koruma as koruma_modulu

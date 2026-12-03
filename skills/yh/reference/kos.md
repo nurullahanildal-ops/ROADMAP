@@ -205,6 +205,11 @@ ayrı bir bayrak istemez, sürücü ayarı kendisi okur. N > 1 iken sürücü N 
 - Durum: `yh kos durum` yuva başına bir satır verir. Limit gelince yeni iş başlamaz, yürüyenler biter. Dur isteği aynı şekilde.
 - Önce `yh kos plan --paralel N` kuru ön izleme verir (hiçbir şey başlatmaz); ortalama genişlik < 1,5 ise kazanç yoktur.
 - Kapatma: `paralel = 1` (satırı silmek oto kipe döner). Temiz olmayan iş ağacı silinmez, rapora yazılır.
+- Açılış kapısı (MOT-KOS-93d): paralel sınaması (`yh kos sina`) geçmediyse ya da eskidiyse (test / hazırlık komutu
+  değişti) ikinci yuva açılmaz, açık `paralel = N` de; koşu tek ajanla sürer, olay `acilis_kapisi`. Hiç sınama yoksa
+  kişinin açık sayısı açılır, olay `acilis_sinamasiz` ve durumda uyarı. Kapıyı kaldırmak: `[kos] acilis_kapisi = false`.
+- Denetçi satırı: `yh kos durum` son koşu için `denetçi: …` satırı verir: kapı / sınamasız uyarısı, ilk paralel işlerin
+  sonucu (`[kos] acilis_izle`, varsayılan 5), çakışma, sağlık onarımı, onarım sınırı sayısı.
 
 ## Test süresi: etkilenen testler, tam takım sürücüde (MOT-KOS-92, K-0236)
 

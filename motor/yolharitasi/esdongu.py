@@ -10,6 +10,8 @@
 - Canlı çakışma (MOT-KOS-93a, `denetci`): yuva commit'lediğinde dal farkı yürüyen öteki yuvaların gerçek dosyalarıyla
   kıyaslanır; kesişen öteki iş bitince birleştirilmez, seriye döner.
 - Limit: yeni iş başlamaz, yürüyenler biter, madde `[/]` kalır; bekleme açıksa sıfırlanınca sürer.
+- Sağlık turu (MOT-KOS-96, `denetci.saglik_turu`): koşu başında ve her `[kos] saglik_sn` (varsayılan 300; 0 kapalı)
+  saniyede bir; ölü işçi / süresi aşan yuva / kilit artığı / bayat ağaç ve dal temizlenir. Yürüyen işler korunur.
 Sürücü dışı koşuda (`paralel` = 1) bu modül hiç çağrılmaz."""
 
 from __future__ import annotations
@@ -29,6 +31,22 @@ from .bicim import BITMIS, Madde
 from .harita import Harita
 
 Calistir = Callable[[Ayar, str, str, str, int], tuple[int, str]]
+Saglik = Callable[[Ayar, set[str]], object]
+SAGLIK_SN = 300.0
+
+
+def _saglik_araligi(ayar: Ayar) -> float:
+    """MOT-KOS-96: sağlık turları arası saniye (`[kos] saglik_sn`); 0 ya da eksi: tur kapalı."""
+    try:
+        return float(ayar.ham.get("kos", {}).get("saglik_sn", SAGLIK_SN))
+    except (AttributeError, TypeError, ValueError):
+        return SAGLIK_SN
+
+
+def _saglik(a: Ayar, canli: set[str]) -> object:
+    from . import denetci
+
+    return denetci.saglik_turu(a, canli)
 
 
 def _bosalt(ayar: Ayar, kimlik: str) -> None:
@@ -118,8 +136,12 @@ class Dongu:
         dur_var: Callable[[], bool],
         bildir: Callable[[str, str], object] | None,
         dosya_ajani: Callable[[Ayar], object] | None = None,
+        saglik: Saglik | None = None,
     ) -> None:
         self.ayar = ayar
+        self.saglik = saglik
+        self.saglik_aralik = _saglik_araligi(ayar)
+        self.saglik_son: float | None = None
         self.dosya_ajani = dosya_ajani
         self.calistir = calistir
         self.azami = azami
@@ -383,6 +405,28 @@ class Dongu:
             is_agaci.kapat(ayar.kok, m.kod)  # dalda commit var: dal kalır, ağaç kalkar; sonraki deneme ana kökte seri
         return ihlal
 
+    # -- sağlık ------------------------------------------------------------------------------------------------------
+    def _saglik_turu(self) -> None:
+        """MOT-KOS-96: aralık dolduysa sağlık turu. Yürüyen işlerin kodları korunur (yuvaları dokunulmaz; süresi aşmışsa
+        yalnız işçisi durur, future biter, `_bitir` kaydeder). Tur hatası koşuyu düşürmez."""
+        from . import olay
+
+        if self.saglik is None or self.saglik_aralik <= 0:
+            return
+        simdi = self.saat()
+        if self.saglik_son is not None and simdi - self.saglik_son < self.saglik_aralik:
+            return
+        self.saglik_son = simdi
+        try:
+            self.saglik(self.ayar, {i.madde.kod for i in self.calisan.values()})
+        except Exception as e:  # noqa: BLE001
+            with contextlib.suppress(OSError):
+                olay.yaz(self.ayar.durum_dizini, "saglik_hata", hata=str(e)[:200])
+
+    def _bekleme(self) -> float | None:
+        """Yürüyen işler beklenirken uyanma aralığı: tur açıksa sağlık aralığı (tur iş sürerken de koşsun)."""
+        return self.saglik_aralik if self.saglik is not None and self.saglik_aralik > 0 else None
+
     # -- döngü -------------------------------------------------------------------------------------------------------
     def calis(self) -> str:
         from . import olay
@@ -397,6 +441,7 @@ class Dongu:
             self.havuz = havuz
             while True:
                 son: str | None = None
+                self._saglik_turu()  # MOT-KOS-96: başta ve her birkaç dakikada (yuvalar dolmadan önce)
                 if self.durdur is None and self.limit is None and self.dur_var():
                     self.durdur = kos._dur("dur isteği (kişi döndü)")
                 # MOT-KOS-75c: oto kipte tavan limite duyarlı; değişince olay (sıfırlanınca geri gelir)
@@ -416,7 +461,7 @@ class Dongu:
                 with contextlib.suppress(OSError):
                     yuva.ozet_yaz(self.ayar, self.n, neden, len(self.calisan), son or "", self.saat)
                 if self.calisan:
-                    bitenler, _ = wait(list(self.calisan), return_when=FIRST_COMPLETED)
+                    bitenler, _ = wait(list(self.calisan), timeout=self._bekleme(), return_when=FIRST_COMPLETED)
                     for f in bitenler:
                         self._bitir(f)
                     continue
@@ -457,9 +502,14 @@ def surdur(
     dur_var: Callable[[], bool],
     bildir: Callable[[str, str], object] | None = None,
     dosya_ajani: Callable[[Ayar], object] | None = None,
+    saglik: Saglik | None = None,
 ) -> str:
-    """Eşzamanlı döngü; dönüş `DUR <neden>` (sürücüyle aynı sözleşme). `dosya_ajani` verilmezse ucuz ajan turu (76b)."""
-    d = Dongu(ayar, calistir, azami, uyku, saat, bekle, oto, gece, dur_var, bildir, dosya_ajani or _dosya_ajani)
+    """Eşzamanlı döngü; dönüş `DUR <neden>` (sürücüyle aynı sözleşme). `dosya_ajani` verilmezse ucuz ajan turu (76b),
+    `saglik` verilmezse `denetci.saglik_turu` (MOT-KOS-96)."""
+    d = Dongu(
+        ayar, calistir, azami, uyku, saat, bekle, oto, gece, dur_var, bildir, dosya_ajani or _dosya_ajani,
+        saglik or _saglik,
+    )
     with kos._ortam_gecici("YH_KOS_SURUCU", "1"), contextlib.suppress(KeyboardInterrupt):
         return d.calis()
     return kos._dur("kesildi")

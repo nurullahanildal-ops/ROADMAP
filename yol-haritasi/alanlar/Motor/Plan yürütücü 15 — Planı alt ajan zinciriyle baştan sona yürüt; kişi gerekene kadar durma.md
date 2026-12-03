@@ -48,7 +48,7 @@ kod: MOT-KOS
   - sade:: Her iş 14 dakikalık tüm testi koşuyordu; artık yalnız ilgili testler, tümü arada bir.
   - bulunan:: 3/3
   - kanit:: test 834/834 etkilenen liste (73 modül, 8 atlandı) · test 13/13 tests/test_test_secimi_92.py · ölçüm tam takım havuz 4 süreç 194 sn, seri 893 sn (önce 853 sn) · dosya: motor/yolharitasi/kos.py · dosya: skills/yh/reference/kos.md · ruff/mypy temiz · iş başına süre medyanı sonraki işlerde kos olcum ile izlenir
-- [ ] **93** Paralel denetleyici: 2. ve 3. ajan çalışırken dosya karışmasını ve hatayı canlı izler, kendiliğinden onarır [id:: mot-kos-93] [dependsOn:: mot-kos-92, mot-kos-84, mot-kos-85, mot-kos-87, mot-kos-89] ^mot-kos-93
+- [x] **93** Paralel denetleyici: 2. ve 3. ajan çalışırken dosya karışmasını ve hatayı canlı izler, kendiliğinden onarır [id:: mot-kos-93] [dependsOn:: mot-kos-92, mot-kos-84, mot-kos-85, mot-kos-87, mot-kos-89] ^mot-kos-93
   - boyut:: L
   - efor:: opus-high
   - oncelik:: P1
@@ -72,11 +72,12 @@ kod: MOT-KOS
     - sade:: Bekçi aynı hatayı iki kez çözemezse güvenli kipe geçip haber verir.
     - oncelik:: P3
     - kanit:: test 7/7 tests/test_denetci_93c.py · test 24/24 denetci 93a+93b+93c · etkilenen 108/108 (esdongu_71c, arac_kullanim_71c, haritaveri_saglik, hat, eklenti, arac_zincir) · dosya: motor/yolharitasi/denetci.py · ruff/mypy temiz
-  - [ ] **93d** Açılış kapısı ve rapor: sınama geçmeden ikinci yuva açılmaz; denetleyici ilk paralel işleri izleyip durum çıktısına satır yazar, test [id:: mot-kos-93d] ^mot-kos-93d
+  - [x] **93d** Açılış kapısı ve rapor: sınama geçmeden ikinci yuva açılmaz; denetleyici ilk paralel işleri izleyip durum çıktısına satır yazar, test [id:: mot-kos-93d] ^mot-kos-93d
     - efor:: sonnet-medium
     - dosyalar:: motor/yolharitasi/denetci.py, motor/yolharitasi/kos.py, skills/yh/reference/kos.md, tests/test_denetci_93d.py
     - sade:: Paralel koşu ancak deneme geçince açılır; bekçinin ne yaptığı durumda görünür.
     - oncelik:: P3
+    - kanit:: test 13/13 tests/test_denetci_93d.py · test 803/803 etkilenen liste + 93d (8 atlandı) · dosya: motor/yolharitasi/denetci.py · dosya: motor/yolharitasi/kos.py · dosya: skills/yh/reference/kos.md · ruff/mypy temiz · sınama hiç yoksa açık paralel sayısı uyarıyla açılır (sınamasız fixture'lı 11 test dosyası bozulmasın diye); esdongu döngü içi genişlik kapıdan geçmez
 - [x] **94** Korunan belgelerde test kuralı: mot-kos SKILL.md 'sonra tam koşu' ve yh-isci.md 'paketteki komutlar:' yerine paketteki etkilenen test satırı [id:: mot-kos-94] ^mot-kos-94
   - boyut:: S
   - efor:: sonnet-medium
