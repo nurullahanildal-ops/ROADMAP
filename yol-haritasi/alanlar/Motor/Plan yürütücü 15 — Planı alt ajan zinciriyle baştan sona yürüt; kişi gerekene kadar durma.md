@@ -18,3 +18,10 @@ kod: MOT-KOS
   - dosyalar:: motor/yolharitasi/esdongu.py
   - sade:: Bekleyen işin geri bırakılışı, aynı anda biten işin kaydıyla çakışıp siliniyor.
   - bulundu:: mot-kos-86
+  - oncelik:: P3
+- [ ] **89** Hız testi yükte kararsız: ilk dolum bitmeden hız iniyor, üçüncü yuva açılmıyor [id:: mot-kos-89] ^mot-kos-89
+  - efor:: sonnet-medium
+  - oncelik:: P3
+  - dosyalar:: tests/test_hiz_75b.py
+  - sade:: Bir hız testi makine yoğunken yanlışlıkla kalıyor; test ilk üç işin başlamasını beklemeli.
+  - bulundu:: mot-kos-81

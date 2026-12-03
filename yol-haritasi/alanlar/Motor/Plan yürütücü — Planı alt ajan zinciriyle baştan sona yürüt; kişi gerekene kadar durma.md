@@ -93,3 +93,11 @@ Amaç: Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar dur
   - oncelik:: P0
   - sorun:: S-0038
   - kanit:: test: tam takım 1001 testte 2 hata vardı (K-0124 dosya adı); dosya yeniden adlandırıldı, test_kalip+test_bekci+test_kasa_temiz 26/26 OK; ruff temiz; mypy bu makinede çalışmadı (Uygulama Denetimi)
+- [?] **88** Çözüm: Skill önerisi: «mot-kos» iş türü tekrarlıyor [id:: mot-kos-88] ^mot-kos-88
+  - oncelik:: P2
+  - sorun:: S-0058
+  - soru:: «mot-kos» iş türünde 12 iş skill'siz bitti. Bu tür için skill üretilsin mi?
+  - secenek:: Üret: skill-creator ile bu iş türü için proje skill'i kur
+  - secenek:: Gerek yok, skill'siz sürsün
+  - secenek:: Sonra sor
+  - oneri:: Üret: skill-creator ile bu iş türü için proje skill'i kur

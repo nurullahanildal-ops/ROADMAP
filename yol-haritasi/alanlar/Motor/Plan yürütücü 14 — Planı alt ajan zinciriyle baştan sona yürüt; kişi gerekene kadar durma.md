@@ -38,12 +38,14 @@ kod: MOT-KOS
   - oncelik:: P3
   - kanit:: test 20/20 (4 kopya x 5 tur, 71c+77a aynı anda, 0 kırmızı); test 2168/2168 tam; ruff+mypy temiz; neden: sürücü yarışı (kapalı ama birleşmemiş iş sahiplikte görünmüyordu, esdongu._birlesmeyen_cakisma) + test zamanlaması (0.4 sn uyku yerine buluşma bariyeri); yeni test ayrı sınıfta (77a miras alıp gorulen'siz koşuyordu); dosya: motor/yolharitasi/esdongu.py; dosya: tests/test_esdongu_71c.py; kalan risk: harita kilidi Windows WinError 32 (MOT-KOS-83, önceki 2 koşuda 20'de 1); 72b aynı zamanlama sorunu MOT-KOS-85
   - bulunan:: 1/3
-- [ ] **81** Paralel koşuda iş kapanışı arada kayboluyor (sahte işçiyle 5-6 iş, 2-3 yuva) [id:: mot-kos-81] ^mot-kos-81
+- [x] **81** Paralel koşuda iş kapanışı arada kayboluyor (sahte işçiyle 5-6 iş, 2-3 yuva) [id:: mot-kos-81] ^mot-kos-81
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/esdongu.py,motor/yolharitasi/islem.py
   - sade:: Aynı anda çalışan ajanlardan biri işini bitirse de madde bazen açık kalıyor.
   - bulundu:: mot-kos-75b
   - oncelik:: P3
+  - kanit:: test 3/3 tests/test_paralel_kapanis_81.py (6 iş/3 yuva, 5/2, hız seçimle basla arasında iner; son test düzeltmeden önce YhHata ile kırmızı); ilgili paralel takım test 63/63; ruff temiz; mypy temiz; neden: seçim ile basla arasında yuva sayısı inince (hız/limit tavanı) aynı alan reddi YhHata olarak sürücüyü düşürüyor, yürüyen işlerin _bitir kaydı ve birleşimi hiç yapılmıyordu; çözüm: esdongu._yeni hatayı yakalar, yürüyen varsa BEKLE, yoksa DUR; dosya: motor/yolharitasi/esdongu.py; dosya: tests/test_paralel_kapanis_81.py; tam takım 590 sn sınırını aştı, sonucu görülmedi; test_hiz_75b yükte zamanlama kırmızısı ayrı iş MOT-KOS-89
+  - bulunan:: 0/1
 - [ ] **82** Kilit bırakılırken Windows yarışı: bekleyen okuyucu açıkken unlink PermissionError [id:: mot-kos-82] ^mot-kos-82
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/olay.py,tests/test_olay_kilit.py

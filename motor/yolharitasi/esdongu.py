@@ -132,8 +132,18 @@ class Dongu:
     def _yeni(self, k: int) -> str | None:
         """Yuva k için sıradaki iş. Dönüş: iş başladıysa None; yoksa neden (`DUR …`)."""
 
-        with kos._ortam_gecici("CLAUDE_CODE_SESSION_ID", yuva.oturum_adi(k)):
-            p = kos.sonraki(self.ayar, gozetimsiz=True, saat=self.saat, baglam_denetle=False)
+        from .hata import YhHata
+
+        try:
+            with kos._ortam_gecici("CLAUDE_CODE_SESSION_ID", yuva.oturum_adi(k)):
+                p = kos.sonraki(self.ayar, gozetimsiz=True, saat=self.saat, baglam_denetle=False)
+        except YhHata as e:
+            # MOT-KOS-81: seçim ile `basla` arasında yuva sayısı değişirse (hız / limit tavanı, `sahiplik.paralel_acik`)
+            # seçilen iş kilit altında reddedilir. Hata koşuyu düşürmemeli: yürüyen işlerin kaydı (`_bitir`) hiç yapılmaz,
+            # kapanışları ve iş ağaçları birleşmeden kalırdı. Yürüyen varsa bekle (biri bitince yeniden seçilir).
+            if self.calisan:
+                return f"BEKLE {e}"[:300]
+            return kos._dur(f"başlatılamadı: {e}"[:300])
         if not p.startswith("PAKET "):
             return p
         kod = p.split(None, 2)[1]
