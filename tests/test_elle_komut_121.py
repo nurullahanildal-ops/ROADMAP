@@ -9,23 +9,23 @@ from yolharitasi import elle_komut
 
 class KopyalaKomutuTesti(unittest.TestCase):
     def test_bash_yolu_windows_olur(self) -> None:
-        self.assertEqual(elle_komut.windows_yolu("/c/Projeler/x/a.md"), "C:\\Projeler\\x\\a.md")
-        self.assertEqual(elle_komut.windows_yolu("C:/Projeler/x"), "C:\\Projeler\\x")
+        self.assertEqual(elle_komut.windows_yolu("/c/Depo/x/a.md"), "C:\\Depo\\x\\a.md")
+        self.assertEqual(elle_komut.windows_yolu("C:/Depo/x"), "C:\\Depo\\x")
 
     def test_komut_powershell_bicimi(self) -> None:
-        komut = elle_komut.kopyala_komutu("/c/Projeler/yh/.yh-taslak/SKILL.md", "C:/Projeler/yh/.claude/skills/a/SKILL.md")
+        komut = elle_komut.kopyala_komutu("/c/Depo/yh/.yh-taslak/SKILL.md", "C:/Depo/yh/.claude/skills/a/SKILL.md")
         satirlar = komut.splitlines()
         self.assertEqual(len(satirlar), 3)
-        self.assertTrue(satirlar[0].startswith("New-Item -ItemType Directory -Force 'C:\\Projeler\\yh\\.claude\\skills\\a'"))
-        self.assertIn("Copy-Item -Force 'C:\\Projeler\\yh\\.yh-taslak\\SKILL.md'", satirlar[1])
-        self.assertEqual(satirlar[2], "Test-Path 'C:\\Projeler\\yh\\.claude\\skills\\a\\SKILL.md'")
+        self.assertTrue(satirlar[0].startswith("New-Item -ItemType Directory -Force 'C:\\Depo\\yh\\.claude\\skills\\a'"))
+        self.assertIn("Copy-Item -Force 'C:\\Depo\\yh\\.yh-taslak\\SKILL.md'", satirlar[1])
+        self.assertEqual(satirlar[2], "Test-Path 'C:\\Depo\\yh\\.claude\\skills\\a\\SKILL.md'")
 
     def test_uretilen_komutta_bash_kalintisi_yok(self) -> None:
         komut = elle_komut.kopyala_komutu("/c/a b/x.md", "/c/hedef/y.md")
         self.assertEqual(elle_komut.bash_kalintisi(komut), [])
 
     def test_ders_belirtisi_yakalanir(self) -> None:
-        kotu = "mkdir -p /c/Projeler/yh/.claude/skills/a && cp /c/tmp/SKILL.md /c/Projeler/yh/.claude/skills/a/"
+        kotu = "mkdir -p /c/Depo/yh/.claude/skills/a && cp /c/tmp/SKILL.md /c/Depo/yh/.claude/skills/a/"
         self.assertEqual(set(elle_komut.bash_kalintisi(kotu)), {"mkdir -p", "&&", "/c/ biçimli yol", "cp"})
 
     def test_tek_tirnak_kacar(self) -> None:

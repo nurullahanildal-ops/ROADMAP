@@ -20,7 +20,7 @@ _BASH_KALIPLARI = (
 
 
 def windows_yolu(yol: str | Path) -> str:
-    """`/c/Projeler/x`, `C:/Projeler/x` ya da `Path` → `C:\\Projeler\\x`. Göreli yol ayracı `\\` olur."""
+    """`/c/Depo/x`, `C:/Depo/x` ya da `Path` → `C:\\Depo\\x`. Göreli yol ayracı `\\` olur."""
     s = str(yol)
     m = re.match(r"^/([a-zA-Z])(/.*)?$", s)
     if m:

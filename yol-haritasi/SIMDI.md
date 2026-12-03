@@ -1,7 +1,7 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %95 (684 / 719 yaprak) · güncellendi 2026-12-03T19:32:18+03:00
+yol-haritasi · %95 (685 / 720 yaprak) · güncellendi 2026-12-03T19:35:15+03:00
 
 ▶ **[[Sorgu 3 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-16a|MOT-SRG-16a]]** 2026-12-03 yavaşlık vakasının küçültülmüş olay günlüğüyle teşhis, bulgu, fikir cevabı ve açık kart zinciri sınanır, test · sırada
   Motor › Sorgu (3. parça) › 16 › 16a
@@ -35,4 +35,4 @@ yol-haritasi · %95 (684 / 719 yaprak) · güncellendi 2026-12-03T19:32:18+03:00
 - [[S-0056 yh kos yazma sınırı aşıldı (motoryolharitasiesdong]] (engel)
 - [[S-0064 Skill önerisi «mot-srg» iş türü tekrarlıyor]] (skill)
 
-Biten / iptal yaprak: 692
+Biten / iptal yaprak: 693
