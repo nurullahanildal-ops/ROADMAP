@@ -3,14 +3,13 @@
 Kod üretir; asıl kaynak alan notları. Kişinin notu bloğun dışına.
 
 <!-- yh:roadmap -->
-**%98 bitti** (715 / 725) · v0.1 %82 · bitiş ~1 gün
+**%98 bitti** (716 / 725) · v0.1 %82 · bitiş ~1 gün
 
 **Kilometre taşları:** v0.1 Özel yetenek reposu %82 · v1.0 Açık sürüm %75
 
-▶ **Şimdi:** [[Sorgu 4 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-20|MOT-SRG-20 Teşhis bulgusu sorgula kaydına girsin: teshis merceği süzgeçte, kanıt olaylar.jsonl satırı; teşhis özeti satır numarası versin, test_yh_soru_uctan_uca expectedFailure kalksın]] · Motor › Sorgu (4. parça) › 20
-**Sıradaki:** 2. [[Çekirdek — motorun çekirdeği#^mot-cek-17|MOT-CEK-17]]
+▶ **Şimdi:** [[Çekirdek — motorun çekirdeği#^mot-cek-17|MOT-CEK-17 Çözüm: Tam takım kırık: 9 test düştü (19b58abb)]] · Motor › Çekirdek › 17
 **Açık sorunlar (2):** [[S-0056 yh kos yazma sınırı aşıldı (motoryolharitasiesdong|S-0056]] · [[S-0069 Tam takım kırık 9 test düştü (19b58abb)|S-0069]]
-**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (725 bitti kaydı, 14 gün)
+**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (726 bitti kaydı, 14 gün)
 
 ```mermaid
 flowchart TD
@@ -101,8 +100,7 @@ flowchart TD
 - ~~[[Sorgu — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor|Sorgu]]~~
 - ~~[[Sorgu 2 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor|Sorgu (2. parça)]]~~
 - ~~[[Sorgu 3 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor|Sorgu (3. parça)]]~~
-- **[[Sorgu 4 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor|Sorgu (4. parça)]]**
-  - ▶ **[[Sorgu 4 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-20|20 Teşhis bulgusu sorgula kaydına girsin: teshis merceği süzgeçte, kanıt olaylar.jsonl satırı; teşhis özeti satır numarası versin, test_yh_soru_uctan_uca expectedFailure kalksın]]** · sıra 1
+- ~~[[Sorgu 4 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor|Sorgu (4. parça)]]~~
 - ~~[[Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test|Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı]]~~
 - ~~[[Verim ve güvence 2 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test|Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı (2. parça)]]~~
 - ~~[[Verim ve güvence 3 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test|Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı (3. parça)]]~~
@@ -121,7 +119,7 @@ flowchart TD
   - ~~[[Çekirdek — motorun çekirdeği#^mot-cek-9|9 Yayın › Herkese açık sürüm alan notu 14 KB > 8 KB: böl (1. madde büyük; MOT-CEK-3 kararına bağlı)]]~~
   - ~~[[Çekirdek — motorun çekirdeği#^mot-cek-10|10 olay.yaz Windows'ta PermissionError: başka süreç olaylar.jsonl'ı shutil.copy2 ile kopyalarken ekleme düşüyor (yarış denemesinde 300 kopyada 104); kısa yeniden deneme ya da paylaşımlı açılış]]~~
   - ~~[[Çekirdek — motorun çekirdeği#^mot-cek-11|11 Kalan kararsızlık: canlı _durum'da .tmp çalkalanırken 23 tam koşudan 1'i errors=1 verdi, çıktı kaydedilmediği için test yakalanmadı; koşu çıktısını dosyaya yazan tekrar düzeneği]]~~
-  - ★ [[Çekirdek — motorun çekirdeği#^mot-cek-17|17 Çözüm: Tam takım kırık: 9 test düştü (19b58abb)]] · sıra 2
+  - ▶ **[[Çekirdek — motorun çekirdeği#^mot-cek-17|17 Çözüm: Tam takım kırık: 9 test düştü (19b58abb)]]** · sıra 1
 - ~~[[Çekirdek 2 — motorun çekirdeği|Çekirdek (2. parça)]]~~
 - ~~[[Çekirdek 3 — motorun çekirdeği|Çekirdek (3. parça)]]~~
 

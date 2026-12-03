@@ -496,6 +496,11 @@
   "motor/yolharitasi/elle_komut.py",
   "tests/test_elle_komut_121.py"
  ],
+ "MOT-SRG-21": [
+  "motor/yolharitasi/cli.py",
+  "motor/yolharitasi/teshis.py",
+  "tests/test_teshis_1b.py"
+ ],
  "MOT-VRM-20A": [
   "motor/yolharitasi/beyin.py",
   "motor/yolharitasi/soruyas.py",

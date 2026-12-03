@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: kisi
 tarih: 2026-12-03
 dugum: mot-srg-20
+uygulandi: 2026-12-03
 ---
 # K-0251 yh teshis çıktısında satır numarası görünmesi için cli.py'de tek satır değişmeli (olay.oku yerine teshis.oku). cli.py madde dosyalarında yok; yazayım mı?
 

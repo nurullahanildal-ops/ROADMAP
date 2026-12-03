@@ -68,4 +68,4 @@ kod: MOT-SRG
     - efor:: sonnet-medium
     - oncelik:: P1
     - kanit:: tests/test_yh_soru_uctan_uca: küçültülmüş 2026-12-03 vaka günlüğü (20 olay) CLI ile; teshis 'işler yavaşladı' süre artışı/ekle≈bitti/3 boşa deneme/isabet %23 buldu, 6 ölçü bloğu kanıtlı; =fikir cevabı karar + taslak kart + /yh-fikir devri OK; sorgula bulgu adımı KIRIK: teshis merceği süzgeçte yok (mercek geçersiz), teşhis kanıtında satır no yok, expectedFailure + MOT-SRG-20 açıldı; 3 test (2 OK, 1 beklenen hata) + soru_komut/teshis_1b/fikir_f55 18 test OK; ruff temiz
-    - bulunan:: 0/1
+    - bulunan:: 1/1
