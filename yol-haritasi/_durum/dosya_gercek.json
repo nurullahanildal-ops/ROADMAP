@@ -486,5 +486,10 @@
  "MOT-SRG-19": [
   "motor/yolharitasi/elle_komut.py",
   "tests/test_elle_komut_121.py"
+ ],
+ "MOT-VRM-20A": [
+  "motor/yolharitasi/beyin.py",
+  "motor/yolharitasi/soruyas.py",
+  "tests/test_soru_yas.py"
  ]
 }

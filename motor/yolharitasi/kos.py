@@ -3229,10 +3229,15 @@ def rapor_yaz(ayar: Ayar, baslangic: int, sonuc: str) -> str:
     askida = [str(k.get("maddeler")) for k in kayit if k.get("olay") == "kos_askiya"]
     sorular = [m for m in h.maddeler.values() if m.kutu == "?"]
     ilk = f" · ilk: {sorular[0].kod}: {sorular[0].deger('soru') or sorular[0].baslik}" if sorular else ""
+    from . import soruyas
+
+    bekleme = soruyas.toplam_metni(  # MOT-VRM-20b: raporda bekleme süresi
+        soruyas.hesapla(olay.oku(ayar.durum_dizini)), {m.id: m.kod for m in sorular}, datetime.now().astimezone()
+    )
     ozet = sonu_ozeti(ayar, kayit, h)
 
     st = [
-        f"Bekleyen soru: {len(sorular)}{ilk}",
+        f"Bekleyen soru: {len(sorular)}{f' · {bekleme}' if bekleme else ''}{ilk}",
         "",
         "# Gece raporu",
         "",

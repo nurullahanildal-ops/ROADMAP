@@ -124,6 +124,17 @@ def baslangic(girdi: dict[str, Any]) -> dict[str, Any] | None:
     return _birlestir(ana, cevap)
 
 
+def _eski_soru(ayar: Any, h: Any) -> str:
+    from datetime import datetime
+
+    from . import olay, soruyas
+
+    kodlar = {m.id: m.kod for m in h.maddeler.values() if m.kutu == "?"}
+    if not kodlar:
+        return ""
+    return soruyas.hatirlatma(soruyas.hesapla(olay.oku(ayar.durum_dizini)), kodlar, datetime.now().astimezone())
+
+
 def _baslangic(girdi: dict[str, Any]) -> dict[str, Any] | None:
     from .beyin import kaldigimiz_yer
     from .gorunum import sayilar
@@ -154,6 +165,10 @@ def _baslangic(girdi: dict[str, Any]) -> dict[str, Any] | None:
         + " · /yh ile sürer"
         + (f" · diğer: {diger}" if diger else "")
     )
+    hatir = ""
+    with contextlib.suppress(Exception):  # MOT-VRM-20b: iki günden eski soru açılışta hatırlatılır
+        hatir = _eski_soru(ayar, h)
+    satirlar.append(hatir)
     metin = "\n".join(x for x in satirlar if x)[:600]
     tanitim = _karsilama(ayar, h, s, girdi)
     from . import kur_git
@@ -161,6 +176,8 @@ def _baslangic(girdi: dict[str, Any]) -> dict[str, Any] | None:
     ilk = kur_git.sonu_ozeti_bir_kez(ayar, "ilk_kosu") if kur_git.ilk_kosu_mu(ayar) else []  # MOT-BAS-36c
     if ilk:  # ilk koşu sonu özeti kişiye görünür; bağlam 3 satır kalır
         tanitim = [*(tanitim or [f"yh: {metin.splitlines()[0][:200]}"]), *ilk]
+    if hatir:  # eski soru kişiye de görünür
+        tanitim = [*(tanitim or [f"yh: {metin.splitlines()[0][:200]}"]), f"yh: {hatir}"]
     # tanıtım kişiye görünen systemMessage'a gider; bağlam (additionalContext) 3 satırlık imleç olarak kalır
     return {
         "systemMessage": "\n".join(tanitim) if tanitim else f"yh: {metin.splitlines()[0][:200]}",

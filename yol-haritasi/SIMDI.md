@@ -1,16 +1,15 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %98 (711 / 723 yaprak) · güncellendi 2026-12-03T21:18:26+03:00
+yol-haritasi · %98 (712 / 723 yaprak) · güncellendi 2026-12-03T21:22:00+03:00
 
-▶ **[[Verim ve güvence 6 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-20b|MOT-VRM-20b]]** Eski soru hatırlatması ve raporda bekleme süresi, test · sırada
-  Motor › Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı (6. parça) › 20 › 20b
+▶ **[[Çekirdek 3 — motorun çekirdeği#^mot-cek-16a|MOT-CEK-16a]]** Saf puan fonksiyonu, ayar eşiği ve atıf satırı, test · sırada
+  Motor › Çekirdek (3. parça) › 16 › 16a
 
 ## Sırada
 
-1. [[Verim ve güvence 6 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-20b|MOT-VRM-20b]] Eski soru hatırlatması ve raporda bekleme süresi, test
-2. [[Çekirdek 3 — motorun çekirdeği#^mot-cek-16a|MOT-CEK-16a]] Saf puan fonksiyonu, ayar eşiği ve atıf satırı, test
-3. [[Çekirdek 3 — motorun çekirdeği#^mot-cek-16b|MOT-CEK-16b]] Denetim ve sağlıkta eşik üstü alt maddesiz madde için plan önerisi, test
+1. [[Çekirdek 3 — motorun çekirdeği#^mot-cek-16a|MOT-CEK-16a]] Saf puan fonksiyonu, ayar eşiği ve atıf satırı, test
+2. [[Çekirdek 3 — motorun çekirdeği#^mot-cek-16b|MOT-CEK-16b]] Denetim ve sağlıkta eşik üstü alt maddesiz madde için plan önerisi, test
 
 ## Kişi kararı bekliyor
 
@@ -24,4 +23,4 @@ yol-haritasi · %98 (711 / 723 yaprak) · güncellendi 2026-12-03T21:18:26+03:00
 
 - [[S-0056 yh kos yazma sınırı aşıldı (motoryolharitasiesdong]] (engel)
 
-Biten / iptal yaprak: 719
+Biten / iptal yaprak: 720

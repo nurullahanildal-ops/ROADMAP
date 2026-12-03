@@ -8,7 +8,8 @@ boyut: S
 merdiven: 3
 dogrulandi: evet
 maddeler: mot-vrm-20, mot-vrm-20a, mot-vrm-20b
-ilerleme: 1/3
+ilerleme: 3/3
+uygulandi: 2026-12-03
 ---
 # F-0048 Kişiyi bekleme süresi
 
