@@ -381,5 +381,9 @@
   "README.en.md",
   "docs/TASARIM.md",
   "skills/yh/SKILL.md"
+ ],
+ "MOT-SRG-19": [
+  "motor/yolharitasi/elle_komut.py",
+  "tests/test_elle_komut_121.py"
  ]
 }

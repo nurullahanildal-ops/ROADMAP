@@ -58,12 +58,14 @@ kod: MOT-SRG
     - efor:: sonnet-low
     - oncelik:: P1
     - kanit:: README.md + docs/TASARIM.md komut tablosuna /yh-soru satırı (md_tablo ile birebir), README.en.md İngilizce satır, SKILL.md description'a ters giden konu teşhisi niyeti; test_komut_tek_kaynak + test_yh_soru_komut 7 test OK
-- [ ] **16** Uçtan uca [id:: mot-srg-16] [dependsOn:: mot-srg-15] ^mot-srg-16
+- [x] **16** Uçtan uca [id:: mot-srg-16] [dependsOn:: mot-srg-15] ^mot-srg-16
   - kaynak:: [[F-0055 yh-soru ters giden konuyu soru turuyla teşhis et]]
   - efor:: sonnet-medium
-  - [ ] **16a** 2026-12-03 yavaşlık vakasının küçültülmüş olay günlüğüyle teşhis, bulgu, fikir cevabı ve açık kart zinciri sınanır, test [id:: mot-srg-16a] ^mot-srg-16a
+  - [x] **16a** 2026-12-03 yavaşlık vakasının küçültülmüş olay günlüğüyle teşhis, bulgu, fikir cevabı ve açık kart zinciri sınanır, test [id:: mot-srg-16a] ^mot-srg-16a
     - kaynak:: [[F-0055 yh-soru ters giden konuyu soru turuyla teşhis et]]
     - sade:: Bugünkü yavaşlık vakası baştan sona komutla yeniden bulunur.
     - dosyalar:: tests/test_yh_soru_uctan_uca.py
     - efor:: sonnet-medium
     - oncelik:: P1
+    - kanit:: tests/test_yh_soru_uctan_uca: küçültülmüş 2026-12-03 vaka günlüğü (20 olay) CLI ile; teshis 'işler yavaşladı' süre artışı/ekle≈bitti/3 boşa deneme/isabet %23 buldu, 6 ölçü bloğu kanıtlı; =fikir cevabı karar + taslak kart + /yh-fikir devri OK; sorgula bulgu adımı KIRIK: teshis merceği süzgeçte yok (mercek geçersiz), teşhis kanıtında satır no yok, expectedFailure + MOT-SRG-20 açıldı; 3 test (2 OK, 1 beklenen hata) + soru_komut/teshis_1b/fikir_f55 18 test OK; ruff temiz
+    - bulunan:: 0/1

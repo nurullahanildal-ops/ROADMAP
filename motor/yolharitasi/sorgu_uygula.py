@@ -3,6 +3,7 @@
 Mekanik: yalnız G geçişi (kendine / olmayan maddeye bağ) → `dependsOn` değeri silinir; kişi gerekmez.
 Anlam: kalan açık bulgular Etki × Belirsizlik puanıyla sıralanır, ilk 5'i soru olur (önerili seçenek).
 Kişi cevabı `kisi` kaynaklı karar olur (`yerine` ile eskiyi anar); düzeltme gerekiyorsa `bulundu::` bağlı madde açılır.
+`fikir` cevabı (F-0055, MOT-SRG-14a) karar yazar, düzeltme maddesi yerine fikir kartı açar: amaç öneri, iç tarama bulgu kanıtı.
 Cevap yoksa karar yazılmaz: karar kişinindir.
 """
 
@@ -12,17 +13,19 @@ import hashlib
 import re
 from typing import Any
 
-from . import bilgi, islem, olay, sorgu
+from . import bilgi, fikir, islem, olay, sorgu
 from .ayar import Ayar
-from .bicim import BAGIMLI_RE, not_yaz
+from .bicim import BAGIMLI_RE, BITMIS, not_ayristir, not_yaz
 from .harita import Harita
 from .hata import YhHata
+from .sira import evre_degeri
 
 EN_COK_SORU = 5
 ETKI = {"KRİTİK": 4, "YÜKSEK": 3, "ORTA": 2, "DÜŞÜK": 1}
 BELIRSIZLIK = {"motor": 1, "yarim": 2}  # ajan mercekleri (amac, on-olum, varsayim) varsayılan 3
 KORU = ("koru", "gerek yok", "yok")  # karar yazılır, düzeltme maddesi açılmaz
 ATLA = ("atla",)
+FIKIR = ("fikir",)  # karar + fikir kartı; çözüm tek iş değil, planlanır (MOT-SRG-14a)
 ONERI = {
     "A": "Birini seç, öteki kararı yerine geçen kararla kapat",
     "B": "Kararı gerçek yola göre güncelle",
@@ -62,7 +65,7 @@ def no_esit(b: dict[str, Any], no: str) -> bool:
     return no in (bulgu_no(b), eski_no(b))
 
 
-CEVAP_ALANLARI = ("durum", "karar", "madde")
+CEVAP_ALANLARI = ("durum", "karar", "madde", "fikir")
 
 
 def durumu_tasi(eski: list[dict[str, Any]], yeni: list[dict[str, Any]]) -> int:
@@ -216,6 +219,8 @@ def cevapla(ayar: Ayar, h: Harita, bulgular: list[dict[str, Any]], no: str, ceva
     if cevap.lower() == "öneri":
         cevap = str(b.get("oneri") or ONERI.get(str(b.get("gecis")), "Düzelt, sonra yeniden tara"))
     dugum = _dugum(ozet, h)
+    if cevap.lower() in FIKIR:
+        return fikre(ayar, bulgular, b, no, dugum)
     koru = cevap.lower() in KORU
     # yalnız özet kararla başlıyorsa (B, I, A geçişi) o karar eskir; ortada bağlam olarak anılan karar eskimez
     eski = None if koru else _KARAR.match(ozet)
@@ -251,6 +256,42 @@ def cevapla(ayar: Ayar, h: Harita, bulgular: list[dict[str, Any]], no: str, ceva
             islem._alan(ayar, yeni, "alinti", alinti)
     b["madde"] = yeni
     return satir + f" · madde {yeni}"
+
+
+def fikre(ayar: Ayar, bulgular: list[dict[str, Any]], b: dict[str, Any], no: str, dugum: str) -> str:
+    """`fikir` cevabı (MOT-SRG-14a): karar yazılır, düzeltme maddesi yerine fikir kartı açılır. Kartın amacı öneri,
+    iç taramaya bulgunun kanıtı yazılır; aynı konunun öteki bulgusu aynı karar ve kartla kapanır."""
+    ozet = str(b.get("ozet", ""))
+    oneri = str(b.get("oneri") or ONERI.get(str(b.get("gecis")), "Düzelt, sonra yeniden tara"))
+    k = bilgi.karar_yaz(
+        ayar,
+        f"{karar_sorusu(ozet)}?",
+        f"Fikir kartıyla planla: {oneri}",
+        kapsam="madde" if dugum else "proje",
+        dugum=dugum,
+        konu="sorgu",
+        kaynak="kisi",
+    )
+    kart = fikir.ac(ayar, ozet[:80] or f"Sorgu bulgusu {no}", amac=oneri, kaynak="kisi")
+    kanit = str(b.get("kanit", ""))
+    ic = [
+        f"Sorgu bulgusu {no} (geçiş {b.get('gecis', '?')}, önem {b.get('onem', '?')}, karar {k.id}):",
+        f"- özet: {ozet}",
+        f"- kanıt: {kanit or '—'}",
+    ]
+    if b.get("mercek"):
+        ic.append(f"- mercek: {b['mercek']}")
+    nt = not_ayristir(kart.yol)
+    i = nt.satirlar.index("## İç tarama") + 1
+    nt.satirlar[i:i] = ["", *ic]
+    not_yaz(kart.yol, nt.satirlar)
+    for x in [b, *_ayni_konu(bulgular, b)]:
+        if x is b or x.get("durum") is None:
+            x["durum"] = "karar"
+            x["karar"] = k.id
+            x["fikir"] = kart.id
+    olay.yaz(ayar.durum_dizini, "sorgu", eylem="fikir", bulgu=no, karar=k.id, fikir=kart.id)
+    return f"{no}: {k.id} · fikir {kart.id} (sıradaki: /yh-fikir {kart.id})"
 
 
 ONEK = "Sorgu düzeltmesi: "
@@ -352,13 +393,19 @@ def kapanis_engeli(ayar: Ayar, kimlik: str, alinti: str) -> str:
 
 
 def yedek_alan(ayar: Ayar, h: Harita, b: dict[str, Any]) -> str:
-    """Madde kodu taşımayan bulgunun düzeltme alanı: kanıt dosyasına bağlı madde, alan notu, anılan kararın düğümü,
-    sorgu aşaması maddesi; yoksa boş."""
+    """Madde kodu taşımayan bulgunun düzeltme alanı: kanıt dosyasına bağlı açık, son evre dışı madde, alan notu, anılan
+    kararın düğümü, sorgu aşaması maddesi, (kanıt yalnız kapalı maddedeyse) ilk kategorinin açık alanı;
+    yoksa boş. Bitmiş ya da son evre maddesi alan vermez (MOT-SRG-12)."""
     kanit = re.sub(r":\d+$", "", str(b.get("kanit", ""))).replace("\\", "/")
+    kapali_bagli = False  # kanıt yalnız bitmiş / son evre maddesine bağlı (MOT-SRG-12)
     if kanit:
         for m in h.maddeler.values():
-            if kanit in [g.strip() for g in str(m.deger("dosyalar") or "").split(",")]:
-                return m.alan.kod
+            if kanit not in [g.strip() for g in str(m.deger("dosyalar") or "").split(",")]:
+                continue
+            if m.kutu in BITMIS or evre_degeri(h, m) == "son":
+                kapali_bagli = True  # bitmiş ya da son evre maddesinin alanı düzeltmeyi gömer
+                continue
+            return m.alan.kod
         for n in h.notlar:
             try:
                 if n.yol.resolve().relative_to(ayar.kok.resolve()).as_posix() == kanit:
@@ -371,10 +418,18 @@ def yedek_alan(ayar: Ayar, h: Harita, b: dict[str, Any]) -> str:
         except YhHata:
             continue
         dm = h.maddeler.get(str(d).lower()) if d else None
-        if dm is not None:
+        if dm is not None and dm.kutu not in BITMIS and evre_degeri(h, dm) != "son":
             return dm.alan.kod
-    asama = next((m for m in h.maddeler.values() if m.deger("asama") == "sorgu"), None)
-    return asama.alan.kod if asama is not None else ""
+    acik = [m for m in h.maddeler.values() if m.kutu not in BITMIS and evre_degeri(h, m) != "son"]
+    asama = next((m for m in acik if m.deger("asama") == "sorgu"), None)
+    if asama is not None:
+        return asama.alan.kod
+    # son yedek (MOT-SRG-12): kanıt yalnız bitmiş / son evre maddesine bağlıysa düzeltme ilk kategorinin açık alanına
+    for k in h.ayar.kategoriler if kapali_bagli else []:
+        km = next((x for x in acik if h.not_kategori_kodu(x.alan) == k.kod), None)
+        if km is not None:
+            return km.alan.kod
+    return ""
 
 
 def ertele(ayar: Ayar, soru_listesi: list[dict[str, Any]], dugum: str) -> int:
@@ -417,7 +472,7 @@ def calistir(ayar: Ayar, h: Harita, cevaplar: list[str] | None = None, tur: str 
         satir.append(f"anlam soruları (en çok {EN_COK_SORU}, Etki × Belirsizlik):")
         for s in veri["sorular"]:
             satir.append(f"  {s['no']} [{s['puan']}] {s['soru']}\n    önerili: {s['oneri']}")
-        satir.append('cevap: yh sorgula uygula --cevap "S-xxxxxx=öneri|koru|atla|<metin>" (kişi karar verir)')
+        satir.append('cevap: yh sorgula uygula --cevap "S-xxxxxx=öneri|koru|atla|fikir|<metin>" (kişi karar verir)')
     elif not cevaplar:
         satir.append("anlam sorusu yok")
     kalan = sum(1 for b in bul if b.get("durum") is None) - len(veri["sorular"])
