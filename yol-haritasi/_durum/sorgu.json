@@ -345,17 +345,87 @@
       "kanit": "yol-haritasi/kararlar/K-0185 Madde başına token tavanı ne olsun.md:12",
       "oneri": "Durdurma olmadan da gece koşusu için tanı tavanı koy (ör. 5 M: neden pahalı raporu + madde [?]). Uyarının davranışı ne kadar değiştirdiğini kayıtlı veriden ölç.",
       "durum": "atlandi"
+    },
+    {
+      "gecis": "B",
+      "onem": "ORTA",
+      "ozet": "K-0227 var olmayan yolu anıyor: .claude/skills/mot-bas/SKILL.md",
+      "kanit": "yol-haritasi/kararlar/K-0227 «mot-bas» skill'i .claude skills altına ana oturumda nasıl yazılsın.md:1",
+      "mercek": "motor"
+    },
+    {
+      "gecis": "D",
+      "onem": "DÜŞÜK",
+      "ozet": "MOT-BAS-119a kaynak:: yok (amaçtaki cümle yazılmamış)",
+      "kanit": "yol-haritasi/alanlar/Motor/Başlangıç hattı 15 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak.md:45",
+      "mercek": "motor"
+    },
+    {
+      "gecis": "D",
+      "onem": "DÜŞÜK",
+      "ozet": "MOT-BAS-119b kaynak:: yok (amaçtaki cümle yazılmamış)",
+      "kanit": "yol-haritasi/alanlar/Motor/Başlangıç hattı 15 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak.md:53",
+      "mercek": "motor"
+    },
+    {
+      "gecis": "D",
+      "onem": "DÜŞÜK",
+      "ozet": "MOT-BAS-119c kaynak:: yok (amaçtaki cümle yazılmamış)",
+      "kanit": "yol-haritasi/alanlar/Motor/Başlangıç hattı 15 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak.md:61",
+      "mercek": "motor"
+    },
+    {
+      "gecis": "D",
+      "onem": "DÜŞÜK",
+      "ozet": "MOT-KOS-88 kaynak:: yok (amaçtaki cümle yazılmamış)",
+      "kanit": "yol-haritasi/alanlar/Motor/Plan yürütücü — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma.md:96",
+      "mercek": "motor"
+    },
+    {
+      "mercek": "varsayim",
+      "onem": "YÜKSEK",
+      "ozet": "Hız darboğazı jeton değil süre: iş başına jeton 961k (11-30) -> 277k (12-02) düştü, iş başına süre 156 sn -> 929 sn -> 1420 sn (12-03) çıktı. 12-01'den beri biten 108 işin 55'i tam test takımını (~2170 test, 296 dosya) koşuyor; işçi kuralı her işte test koşturuyor, tam takım tek koşuda 10+ dk.",
+      "kanit": ".yolharitasi.toml:50",
+      "oneri": "İşçi yalnız değişen dosyaya bağlı test modüllerini koşsun; tam takım sürücüde birikmiş işlerde bir kez (ya da paralel süreç havuzuyla) koşsun; uykulu yük testleri 'yavaş' etiketiyle gece koşusuna."
+    },
+    {
+      "mercek": "on-olum",
+      "onem": "YÜKSEK",
+      "ozet": "Plan kendini besliyor: 7 günde 793 madde eklendi, 790 kapandı; net sıfır, yüzde hep ~%95. Sorun kökenli iş P0 olduğu için koşucunun kendi bulduğu kırıklar (MOT-KOS-81..89, paralel yarış / kararsız test) sıranın başını tutuyor, oysa paralel tavan şu an 1 ajan.",
+      "kanit": "motor/yolharitasi/onemsira.py:3",
+      "oneri": "Motorun kendi iç koşucusundan doğan bulundu:: işleri P0 değil P3 olsun; açık iç-onarım işi için tavan (ör. 5) koyulsun; tavan dolunca yeni iç-onarım işi 'sonra' kuyruğuna."
+    },
+    {
+      "mercek": "amac",
+      "onem": "YÜKSEK",
+      "ozet": "Amacın dayandığı gerçek ikinci projede deneme (YAY-HER-12, 13) hiç yapılmadı; 'son evre' katmanında hep en sonda kalıyor. Motor gerçek kullanım geri bildirimi olmadan kendi iç ayrıntısını cilalıyor; yüzde ilerlese de kişinin gördüğü ilerleme yok.",
+      "kanit": "yol-haritasi/alanlar/Yayın/Herkese açık sürüm 5 — başka biri yh'yi kurup kendi projesinde yol bulabilsin.md:10",
+      "oneri": "YAY-HER-12'yi P1'e çek; gerçek denemeden çıkan işler motor iç işlerinden önce gelsin."
+    },
+    {
+      "mercek": "varsayim",
+      "onem": "ORTA",
+      "ozet": "İşçiye verilen dosya ipucu tutmuyor: 133 ölçümde önerilen dosya medyanı 0, ortak=0 oranı %69. Dar dosyalar:: listesi yazma sınırı ihlali ve yeniden denemeye yol açıyor; 12-01'den beri 5.4 saat boşa (9 kapanmadı, 4 yazma sınırı, 4 bölündü), başarılı sürenin %17'si.",
+      "kanit": ".claude/agents/yh-isci.md:16",
+      "oneri": "Paket dosya ipucunu geçmiş isabetten (okunan dosyalar) öğrensin; yazma sınırı ihlali bir kez otomatik genişletilip yeniden denensin."
+    },
+    {
+      "mercek": "on-olum",
+      "onem": "ORTA",
+      "ozet": "Ana oturum gerektiren iş (.claude/skills yazımı) işçiye gidiyor: MOT-BAS-119 ve MOT-KOS-88 ikişer kez denendi (biri 2206 sn), sonra kişiye soru olarak döndü.",
+      "kanit": "yol-haritasi/_durum/olaylar.jsonl:1178",
+      "oneri": ".claude/ altına yazan maddeye otomatik oturum:: ana yazılsın; kos bu maddeyi işçiye vermeden ana oturum kuyruğuna koysun."
     }
   ],
   "motor": {
-    "zaman": "2026-12-02T15:18:40+03:00",
-    "toplam": 0,
+    "zaman": "2026-12-03T13:33:12+03:00",
+    "toplam": 5,
     "tasan": 0,
     "sayim": {
       "A": 0,
-      "B": 0,
+      "B": 1,
       "C": 0,
-      "D": 0,
+      "D": 4,
       "E": 0,
       "F": 0,
       "G": 0,
@@ -365,8 +435,39 @@
     }
   },
   "taban": {
-    "bitmis": 629,
+    "bitmis": 664,
     "kilometre": []
   },
-  "sorular": []
+  "sorular": [
+    {
+      "no": "S-4cffa8",
+      "soru": "Hız darboğazı jeton değil süre: iş başına jeton 961k (11-30) -> 277k (12-02) düştü, iş başına süre 156 sn -> 929 sn -> 1420 sn (12-03) çıktı. 12-01'den beri biten 108 işin 55'i tam test takımını (~2170 test, 296 dosya) koşuyor; işçi kuralı her işte test koşturuyor, tam takım tek koşuda 10+ dk. — ne yapılsın?",
+      "oneri": "İşçi yalnız değişen dosyaya bağlı test modüllerini koşsun; tam takım sürücüde birikmiş işlerde bir kez (ya da paralel süreç havuzuyla) koşsun; uykulu yük testleri 'yavaş' etiketiyle gece koşusuna.",
+      "puan": 9
+    },
+    {
+      "no": "S-664053",
+      "soru": "Plan kendini besliyor: 7 günde 793 madde eklendi, 790 kapandı; net sıfır, yüzde hep ~%95. Sorun kökenli iş P0 olduğu için koşucunun kendi bulduğu kırıklar (MOT-KOS-81..89, paralel yarış / kararsız test) sıranın başını tutuyor, oysa paralel tavan şu an 1 ajan. — ne yapılsın?",
+      "oneri": "Motorun kendi iç koşucusundan doğan bulundu:: işleri P0 değil P3 olsun; açık iç-onarım işi için tavan (ör. 5) koyulsun; tavan dolunca yeni iç-onarım işi 'sonra' kuyruğuna.",
+      "puan": 9
+    },
+    {
+      "no": "S-9b3cb2",
+      "soru": "Amacın dayandığı gerçek ikinci projede deneme (YAY-HER-12, 13) hiç yapılmadı; 'son evre' katmanında hep en sonda kalıyor. Motor gerçek kullanım geri bildirimi olmadan kendi iç ayrıntısını cilalıyor; yüzde ilerlese de kişinin gördüğü ilerleme yok. — ne yapılsın?",
+      "oneri": "YAY-HER-12'yi P1'e çek; gerçek denemeden çıkan işler motor iç işlerinden önce gelsin.",
+      "puan": 9
+    },
+    {
+      "no": "S-c55de7",
+      "soru": "Ana oturum gerektiren iş (.claude/skills yazımı) işçiye gidiyor: MOT-BAS-119 ve MOT-KOS-88 ikişer kez denendi (biri 2206 sn), sonra kişiye soru olarak döndü. — ne yapılsın?",
+      "oneri": ".claude/ altına yazan maddeye otomatik oturum:: ana yazılsın; kos bu maddeyi işçiye vermeden ana oturum kuyruğuna koysun.",
+      "puan": 6
+    },
+    {
+      "no": "S-faabc1",
+      "soru": "İşçiye verilen dosya ipucu tutmuyor: 133 ölçümde önerilen dosya medyanı 0, ortak=0 oranı %69. Dar dosyalar:: listesi yazma sınırı ihlali ve yeniden denemeye yol açıyor; 12-01'den beri 5.4 saat boşa (9 kapanmadı, 4 yazma sınırı, 4 bölündü), başarılı sürenin %17'si. — ne yapılsın?",
+      "oneri": "Paket dosya ipucunu geçmiş isabetten (okunan dosyalar) öğrensin; yazma sınırı ihlali bir kez otomatik genişletilip yeniden denensin.",
+      "puan": 6
+    }
+  ]
 }

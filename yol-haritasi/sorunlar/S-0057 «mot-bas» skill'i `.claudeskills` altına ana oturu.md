@@ -3,9 +3,10 @@ tur: sorun
 id: S-0057
 madde: mot-bas-119
 sorun_turu: karar
-durum: acik
+durum: kapali
 tarih: 2026-12-03
 sinif: kapi
+kapanis: 2026-12-03
 ---
 # S-0057 «mot-bas» skill'i `.claude/skills/` altına ana oturumda nasıl yazılsın?
 

@@ -76,11 +76,11 @@ Amaç: Fikirden soy ağacına: kod yazılmadan önceki her adım sırayla sorula
     - kanit:: test test_hat 27/27 + test_uctan_uca 1/1 (yeni: test_sonradan_dal_kisa_hat_bitmeden_kod_yok, test_dal_hatti_kapaninca_hatsiz_dal_beklemez, uçtan uca 13. adım yalnız CLI: yeni alan bekler, kısa hat 3 aşama, dal dışı öneri reddi, kapanış onayıyla yeni dal kod sürer); tam takım 213/215, 2 kırmızı bu maddeyle ilgisiz (test_bekci: Plan yürütücü.md MOT-KOS-22 özel ad; test_devir: son biten MOT-SRG-1c kanıt biçimi); mutasyon 6/6 yakalandı (kapı, kısa hat, dalsız koşulu, dal sınırı, planlı red, iptal dal); ruff + mypy temiz; yh dogrula 0 hata; dosya: motor/yolharitasi/sira.py, motor/yolharitasi/hat.py, motor/yolharitasi/cli.py, tests/test_hat.py, tests/test_uctan_uca.py, skills/yh/reference/hat.md, docs/TASARIM.md; commit yok
     - bulunan:: 1/1
     - sade:: Kod başladıktan sonra eklenen yeni ana başlık için kısa plan yapar.
-- [?] **119** Çözüm: Skill önerisi: «mot-bas» iş türü tekrarlıyor [id:: mot-bas-119] ^mot-bas-119
+- [ ] **119** Çözüm: Skill önerisi: «mot-bas» iş türü tekrarlıyor [id:: mot-bas-119] ^mot-bas-119
   - oncelik:: P2
   - sorun:: S-0055
   - soru:: «mot-bas» skill'i `.claude/skills/` altına ana oturumda nasıl yazılsın?
-  - karar:: K-0226
+  - karar:: K-0227
   - sorun:: S-0057
   - secenek:: Hazır taslağı ana oturumda `.claude/skills/mot-bas/SKILL.md`'ye kopyala, sonra kapat ve commit et
   - secenek:: skill-creator ile ana oturumda baştan üret

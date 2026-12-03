@@ -68,6 +68,11 @@ kod: MOT-KOS
   - dosyalar:: motor/yolharitasi/esdongu.py,tests/test_esdongu_71c.py
   - sade:: Çakışan iş yeniden yapılıp kapanınca eski iş dalı yerinde kalıyor.
   - bulundu:: mot-kos-80
+  - soru:: Seri yeniden yapılıp kapanan işin eski dalı silinsin mi? Düzeltme yapıldı (71c yeşil) ama test_uctan_uca_paralel_72b dalın 'kayıp olmasın diye' kalmasını bekliyor ve kırılıyor; o dosya maddenin listesinde yok; onaylıyor musun?
+  - secenek:: Silinsin: 72b testindeki dal beklentisi [] olarak güncellensin (dosya listeye eklenir)
+  - secenek:: Kalsın: düzeltme geri alınır, eski deneme dalı elle temizlenir
+  - oneri:: Silinsin: 72b testindeki dal beklentisi [] olarak güncellensin (dosya listeye eklenir)
+  - karar:: K-0229
 - [ ] **85** Uçtan uca paralel testi yükte kararsız: üç iş aynı anda yürümüyor (en_cok 2 != 3); 0.4 sn uyku yerine buluşma bariyeri [id:: mot-kos-85] ^mot-kos-85
   - efor:: sonnet-medium
   - dosyalar:: tests/test_uctan_uca_paralel_72b.py

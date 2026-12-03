@@ -42,3 +42,28 @@ efor: opus-high
   - efor:: sonnet-medium
   - kanit:: dosya: tests/test_miras_onlem_118.py · test 2/2 · ruff temiz · mypy 129 dosya temiz · not: tam testte test_paralel_guvence_78 yük altında kararsız (tek başına 12/12 yeşil), maddeyle ilgisiz
   - bulunan:: 0/1
+- [x] **119a** Tür skill'i bağlama kodunu doğrula (iş türü skill'i kendi paketine gider, yolu taşır) [id:: mot-bas-119a] ^mot-bas-119a
+  - ust:: mot-bas-119
+  - kabul:: test_skill_tur_bag_119 ve test_paket_skill_64c geçer; tam test takımı, ruff ve mypy temiz; olcum.is_turu ve paket_skill_satiri değişikliği bu maddeye ait diye ayrıldı
+  - boyut:: S
+  - efor:: sonnet-medium
+  - dosyalar:: motor/yolharitasi/hat.py,tests/test_skill_tur_bag_119.py
+  - sade:: Motorun bir iş türüne ait rehberi o türün her işine otomatik verdiğini testlerle kanıtla.
+  - oncelik:: P2
+  - kanit:: test 10/10 (test_skill_tur_bag_119 + test_paket_skill_64c) · ruff temiz · mypy 129 dosya temiz · dosya: motor/yolharitasi/hat.py · tam takım dışı 2 kırık başka işe ait: test_uctan_uca_paralel_72b (esdongu MOT-KOS-84 seri dalı siliyor), test_harita_ekran (ekran düzeni)
+- [ ] **119b** Ana oturumda taslağı .claude/skills/mot-bas/SKILL.md'ye kopyala (K-0227; işçiye korunan yol) [id:: mot-bas-119b] [dependsOn:: mot-bas-119a] ^mot-bas-119b
+  - ust:: mot-bas-119
+  - kabul:: dosya var, LF, frontmatter name: mot-bas; taslakta adı geçen her depo yolu ve yh komutu gerçekte var; kaynak taslak eski oturum scratchpad'i 8ecae008…/skills/mot-bas/SKILL.md
+  - boyut:: S
+  - efor:: sonnet-medium
+  - dosyalar:: .claude/skills/mot-bas/SKILL.md
+  - sade:: Hazır duran rehber taslağını geçici klasörden kalıcı yerine, ana oturumda taşı.
+  - oncelik:: P3
+- [ ] **119c** mot-bas skill'inin pakete bağlandığını uçtan uca kanıtla, S-0055'i kapat [id:: mot-bas-119c] [dependsOn:: mot-bas-119b] ^mot-bas-119c
+  - ust:: mot-bas-119
+  - kabul:: açık bir MOT-BAS maddesinin paketi 'skill: mot-bas · önce oku: .claude/skills/mot-bas/SKILL.md' taşır; uretim_oner mot-bas için öneri vermez; S-0055 kapalı; commit kişiye soruldu
+  - boyut:: S
+  - efor:: sonnet-medium
+  - dosyalar:: .claude/skills/mot-bas/SKILL.md,yol-haritasi/sorunlar/S-0055 Skill önerisi «mot-bas» iş türü tekrarlıyor.md
+  - sade:: Yeni rehberin gerçekten işçilere verildiğini görüp skill önerisi sorununu kapat.
+  - oncelik:: P3

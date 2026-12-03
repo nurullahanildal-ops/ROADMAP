@@ -50,6 +50,11 @@ kod: MOT-SRG
     - kaynak:: [[F-0038 Bağlamsız gözden geçirme ve belge kod kayma raporu]]
     - efor:: sonnet-medium
     - oncelik:: P3
+    - soru:: yh-soru komutu nasıl çalışsın: ters giden konuyu soru turuyla teşhis edip çözümü yh-fikir'e plan olarak mı aktarsın?
+    - secenek:: yh-soru teşhis eder, sonunda yh fikir kartını kendisi açıp yh-fikir akışına devreder
+    - secenek:: yh-soru yalnız teşhis raporu yazar, kişi yh-fikir'i elle çağırır
+    - oneri:: yh-soru teşhis eder, sonunda yh fikir kartını kendisi açıp yh-fikir akışına devreder
+    - karar:: K-0231
   - [ ] **10b** Alt ajan sonucu dosyaya, sohbete özet + yol; bulgu tekilleştirme ve sorgula biçimine birleştirme, test [id:: mot-srg-10b] ^mot-srg-10b
     - kaynak:: [[F-0038 Bağlamsız gözden geçirme ve belge kod kayma raporu]]
     - efor:: sonnet-medium
