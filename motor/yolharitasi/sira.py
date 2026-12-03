@@ -302,6 +302,10 @@ def bekleme_nedeni(h: Harita, m: Madde, otomatik: bool = False, kapilar: bool = 
             return f"üstü [{a.kutu}] {a.kod}"
     if havuzda(h, m):
         return "havuzda"
+    from . import ic_onarim
+
+    if ic_onarim.bekler(h, m):
+        return ic_onarim.NEDEN
     for x in [m, *h.atalar(m)]:
         for d in x.bagimli:
             dm = h.maddeler.get(d)
