@@ -262,6 +262,10 @@ def _bitti_kontrol(ayar: Ayar, kimlik: str, kanit: str) -> tuple[Madde, list[str
     kat = h.not_kategori_kodu(m.alan)
     if kat in ayar.bitti_komut:
         komutlar.append(ayar.bitti_komut[kat])
+    dosya_red = kanit_mod.yalniz_dosya_engeli(m.baslik, turler, bool(komutlar))
+    if dosya_red:
+        _olay(ayar, "bitti_reddi", id=m.id, neden=dosya_red)
+        raise YhHata(f"{m.kod} kapatılamaz: {dosya_red}")
     return m, komutlar, turler, _madde_izi(m)
 
 

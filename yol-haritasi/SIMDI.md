@@ -1,22 +1,21 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %97 (706 / 723 yaprak) · güncellendi 2026-12-03T20:51:31+03:00
+yol-haritasi · %97 (707 / 723 yaprak) · güncellendi 2026-12-03T20:56:07+03:00
 
-▶ **[[Sorgu 2 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-10d|MOT-SRG-10d]]** Kanıt kuralı: çıktı dosyasının varlığı bitti sayılmaz, test · sırada
-  Motor › Sorgu (2. parça) › 10 › 10d
+▶ **[[Sorgu 2 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-11a|MOT-SRG-11a]]** Ekleme ve sonuç komutları, kanıtsız sonuç yok, test · sırada
+  Motor › Sorgu (2. parça) › 11 › 11a
 
 ## Sırada
 
-1. [[Sorgu 2 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-10d|MOT-SRG-10d]] Kanıt kuralı: çıktı dosyasının varlığı bitti sayılmaz, test
-2. [[Sorgu 2 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-11a|MOT-SRG-11a]] Ekleme ve sonuç komutları, kanıtsız sonuç yok, test
-3. [[Sorgu 2 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-11b|MOT-SRG-11b]] Sorgula bağlantısı: mercek bulgusu kayda, çürüyen varsayım kararı sorgular, test
-4. [[Sorgu 2 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-11c|MOT-SRG-11c]] Varsayımlar sorgu niyeti, kısa çıktı, test
-5. [[Sorgu 4 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-20|MOT-SRG-20]] Teşhis bulgusu sorgula kaydına girsin: teshis merceği süzgeçte, kanıt olaylar.jsonl satırı; teşhis özeti satır numarası versin, test_yh_soru_uctan_uca expectedFailure kalksın
-6. [[Verim ve güvence 6 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-20a|MOT-VRM-20a]] Bekleyen sorulara yaş, cevap süresi ölçümü, test
-7. [[Verim ve güvence 6 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-20b|MOT-VRM-20b]] Eski soru hatırlatması ve raporda bekleme süresi, test
-8. [[Çekirdek 3 — motorun çekirdeği#^mot-cek-16a|MOT-CEK-16a]] Saf puan fonksiyonu, ayar eşiği ve atıf satırı, test
-9. [[Çekirdek 3 — motorun çekirdeği#^mot-cek-16b|MOT-CEK-16b]] Denetim ve sağlıkta eşik üstü alt maddesiz madde için plan önerisi, test
+1. [[Sorgu 2 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-11a|MOT-SRG-11a]] Ekleme ve sonuç komutları, kanıtsız sonuç yok, test
+2. [[Sorgu 2 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-11b|MOT-SRG-11b]] Sorgula bağlantısı: mercek bulgusu kayda, çürüyen varsayım kararı sorgular, test
+3. [[Sorgu 2 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-11c|MOT-SRG-11c]] Varsayımlar sorgu niyeti, kısa çıktı, test
+4. [[Sorgu 4 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-20|MOT-SRG-20]] Teşhis bulgusu sorgula kaydına girsin: teshis merceği süzgeçte, kanıt olaylar.jsonl satırı; teşhis özeti satır numarası versin, test_yh_soru_uctan_uca expectedFailure kalksın
+5. [[Verim ve güvence 6 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-20a|MOT-VRM-20a]] Bekleyen sorulara yaş, cevap süresi ölçümü, test
+6. [[Verim ve güvence 6 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-20b|MOT-VRM-20b]] Eski soru hatırlatması ve raporda bekleme süresi, test
+7. [[Çekirdek 3 — motorun çekirdeği#^mot-cek-16a|MOT-CEK-16a]] Saf puan fonksiyonu, ayar eşiği ve atıf satırı, test
+8. [[Çekirdek 3 — motorun çekirdeği#^mot-cek-16b|MOT-CEK-16b]] Denetim ve sağlıkta eşik üstü alt maddesiz madde için plan önerisi, test
 
 ## Engelli
 
@@ -26,4 +25,4 @@ yol-haritasi · %97 (706 / 723 yaprak) · güncellendi 2026-12-03T20:51:31+03:00
 
 - [[S-0056 yh kos yazma sınırı aşıldı (motoryolharitasiesdong]] (engel)
 
-Biten / iptal yaprak: 714
+Biten / iptal yaprak: 715

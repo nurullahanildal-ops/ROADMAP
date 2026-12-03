@@ -127,6 +127,20 @@ def denetle(kanit: str, kok: Path, fikir_durumu: Callable[[str], str] | None = N
     return sorted(set(turler))
 
 
+TEST_ISTER_RE = re.compile(r"(?i)\btest\w*\b")
+
+
+def yalniz_dosya_engeli(baslik: str, turler: list[str], dogrulama_var: bool) -> str:
+    """MOT-SRG-10d (F-0038): çıktı dosyasının varlığı tek başına "bitti" sayılmaz (dosya = başladı). Başlığı test
+    isteyen madde yalnız `dosya:` kanıtıyla, doğrulama komutu da yoksa kapanmaz; engel metni döner, yoksa boş."""
+    if turler != ["dosya"] or dogrulama_var or not TEST_ISTER_RE.search(baslik):
+        return ""
+    return (
+        "çıktı dosyasının varlığı bitti sayılmaz (dosya = başladı); madde test istiyor: "
+        "kanıta geçen testi (test N/N), ölçüm ya da commit ekle"
+    )
+
+
 def komut_calistir(komut: str, kok: Path, zaman_asimi: int) -> tuple[bool, str]:
     try:
         r = subprocess.run(

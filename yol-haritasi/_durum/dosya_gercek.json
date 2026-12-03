@@ -420,6 +420,13 @@
   "motor/yolharitasi/sorgu_taze.py",
   "tests/test_sorgu_taze_10b.py"
  ],
+ "MOT-SRG-10C": [
+  "motor/yolharitasi/cli.py",
+  "motor/yolharitasi/sorgu.py",
+  "motor/yolharitasi/sorgu_kayma.py",
+  "skills/yh/reference/sorgula.md",
+  "tests/test_sorgu_kayma_10c.py"
+ ],
  "MOT-SRG-12": [
   "tests/test_sorgu_uygula.py"
  ],

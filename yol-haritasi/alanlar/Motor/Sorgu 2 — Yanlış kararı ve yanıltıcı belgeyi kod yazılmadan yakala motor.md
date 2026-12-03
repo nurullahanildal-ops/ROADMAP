@@ -43,7 +43,7 @@ kod: MOT-SRG
   - kaynak:: F-0004
   - sade:: Başka projenin adı depoya sızarsa test hemen yakalar, ad depoya yazılmaz.
   - kanit:: test 1517/1517 OK; ruff temiz; mypy (uvx --python 3.12) temiz; test_bekci 4/4 (test_obur_proje_adi_yok: depo dışı ~/.yolharitasi/gizlilik.txt + yer imleri, geçici test kasaları sayılmaz); git grep -i ad 0 eşleşme; dosya: motor/yolharitasi/gizlilik.py
-- [ ] **10** Bağlamsız gözden geçirme ve belge kod kayma raporu [id:: mot-srg-10] ^mot-srg-10
+- [x] **10** Bağlamsız gözden geçirme ve belge kod kayma raporu [id:: mot-srg-10] ^mot-srg-10
   - kaynak:: [[F-0038 Bağlamsız gözden geçirme ve belge kod kayma raporu]]
   - efor:: sonnet-medium
   - [x] **10a** `yh sorgula --taze`: yalnız kart + atıf dosyaları içeren istem paketi ve rubrik dosyaları, test [id:: mot-srg-10a] ^mot-srg-10a
@@ -66,10 +66,11 @@ kod: MOT-SRG
     - efor:: sonnet-medium
     - oncelik:: P3
     - kanit:: test 7/7 tests/test_sorgu_kayma_10c.py (+sorgu, tetik, kanca 52/52) · dosya: motor/yolharitasi/sorgu_kayma.py · cli.py sorgula kayma · sorgu.oneri dönem önerisi · skills/yh/reference/sorgula.md · ruff/mypy temiz
-  - [ ] **10d** Kanıt kuralı: çıktı dosyasının varlığı bitti sayılmaz, test [id:: mot-srg-10d] ^mot-srg-10d
+  - [x] **10d** Kanıt kuralı: çıktı dosyasının varlığı bitti sayılmaz, test [id:: mot-srg-10d] ^mot-srg-10d
     - kaynak:: [[F-0038 Bağlamsız gözden geçirme ve belge kod kayma raporu]]
     - efor:: sonnet-medium
     - oncelik:: P3
+    - kanit:: test 6/6 tests/test_kanit_dosya_basladi_10d.py (+islem, kanit, hat, onaytur, sorgu_zincir ve ilgili 143 test OK; sözleşme 42 OK); ruff temiz; mypy temiz; dosya: motor/yolharitasi/kanit.py · islem.py · skills/yh/reference/kos.md
 - [ ] **11** Varsayım kaydı [id:: mot-srg-11] ^mot-srg-11
   - kaynak:: [[F-0047 Varsayım kaydı]]
   - sade:: Kararların dayandığı varsayımlar bir listede tutulur ve nasıl sınanacağı yazılır.

@@ -237,6 +237,8 @@ Aynısı `.claude/agents/yh-isci.md` gövdesinde (ikisi birlikte değişir); gec
 - İş: maddeyi yap, testini yaz / çalıştır (paketteki `test` satırı: etkilenen testler; tam takımı koşma, sürücü
   koşar), kanıtla kapat:
   `yh bitti <ID> --kanit "test N/N … / ölçüm … / dosya: …"`. Kanıt uydurulmaz; kapanmıyorsa kapatma, nedenini yaz.
+  Çıktı dosyasının varlığı bitti sayılmaz (dosya = başladı): başlığı test isteyen madde yalnız `dosya:` ile, doğrulama
+  komutu da yoksa kapanmaz; test N/N, ölçüm ya da commit ekle (MOT-SRG-10d).
 - Yasak: commit, push, ağ, paket kurulumu, korunan yollar (`CLAUDE.md`, `.claude/`), maddenin dosyaları dışına yazma
   (yeni test dosyası serbest), başka ajan başlatma, kişiye soru (soru gerekiyorsa `yh sor --kisiye … --dugum <ID>` ve dur).
 - Git: `git stash`, `git checkout -- …`, `git restore`, `git reset --hard`, `git clean -f` yasak (ağaç paylaşılır; kanca
