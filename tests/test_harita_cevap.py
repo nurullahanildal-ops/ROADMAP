@@ -91,8 +91,9 @@ ext.activate({subscriptions:[]},vscode,(k,args,cb)=>{cagri.push(args);cb(null,""
 vscode.ac();tut({cevap:{tur:"kapi",kod:"A-1",yanit:"onay",soz:"tamam"}});tut({ac:{tur:"madde",ref:"yok"}});
 console.log(JSON.stringify(cagri));"""
         o = json.loads(node(betik, str(EXT)))
-        self.assertEqual(len(o), 1)
+        self.assertEqual(len(o), 2)
         self.assertIn("ayarla", o[0])
+        self.assertEqual(o[1][-1], "uret")  # cevaptan sonra harita kendiliğinden yenilenir
 
 
     def test_python_baslatici_platforma_gore(self) -> None:
@@ -119,7 +120,7 @@ console.log(JSON.stringify({sonuc:gelen.filter(g=>g.cevapsonuc).map(g=>g.cevapso
         self.assertEqual(o["sonuc"][0], {"kod": "A-2", "ok": False, "hata": "yh: kod yok"})
         self.assertEqual(o["sonuc"][1], {"kod": "A-3", "ok": True})
         self.assertEqual(len(o["uyari"]), 1)
-        self.assertEqual(o["yenile"], 1)  # yalnız başarıdan sonra panel yenilenir
+        self.assertEqual(o["yenile"], 2)  # yalnız başarıdan sonra: eldeki hâl hemen + yeniden üretilen hâl
 
     def test_gecersiz_cevap_da_panele_doner(self) -> None:  # MOT-HRT-26
         betik = r"""
