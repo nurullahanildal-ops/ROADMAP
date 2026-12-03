@@ -344,5 +344,8 @@
  ],
  "MOT-SRG-12": [
   "tests/test_sorgu_uygula.py"
+ ],
+ "MOT-SRG-14A": [
+  "tests/test_sorgu_fikir_f55.py"
  ]
 }

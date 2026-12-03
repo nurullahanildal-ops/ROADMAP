@@ -17,6 +17,7 @@ ZAMAN: dict[str, str] = {
     "yh-ikinci": "Koşu sürerken bir maddeyi ayrıca yaptırmak istediğinde; koşu durmaz.",
     "yh-fikir": "Aklına yeni bir fikir geldiğinde.",
     "yh-sorgula": "Kod yazılmadan önce kararları ve belgeleri sınamak istediğinde.",
+    "yh-soru": "Bir şey ters gidiyorsa (yavaşlık, tekrar eden hata, şaşan plan) ve nedenini bilmiyorsan.",
     "yh-yapilanlar": "Son koşuda neler olduğunu sade dille öğrenmek istediğinde.",
     "yh-tumyapilanlar": "Projenin başından beri yapılanları görmek istediğinde.",
 }
@@ -66,6 +67,7 @@ KISA: dict[str, str] = {
     "yh-gece": "Gece koşusu: limitte bekler, sabaha rapor bırakır",
     "yh-ikinci": "İkinci ajan: koşu sürerken seçtiğin madde, çakışma denetimiyle",
     "yh-sorgula": "Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala",
+    "yh-soru": "Ters giden konuyu teşhis et: kanıt, kök neden, soru turu, fikre devir",
     "yh-yapilanlar": "Son koşuda yapılanlar, sade dille",
     "yh-tumyapilanlar": "Başından beri yapılanların tamamı",
 }
