@@ -36,6 +36,7 @@ ONERI = {
     "H": "Bağı kaldır ya da kilometreyi düzelt",
     "I": "Kararı küçük bir denemeyle sına",
     "J": "TASARIM ağacını / Durum satırını gerçek dizine göre düzelt",
+    "K": "Kararı çürüyen varsayım olmadan yeniden değerlendir: yerine yeni karar yaz ya da koru",
 }
 _MADDE = re.compile(r"\b([A-Z]{2,5}-[A-Z]{2,5}-\d+[a-z]?)\b")
 _KARAR = re.compile(r"\b(K-\d+)\b")
