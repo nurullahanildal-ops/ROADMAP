@@ -19,6 +19,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
+from tests.ornek import yavas
 from yolharitasi import kurulum, onaytur, yarim
 from yolharitasi.ayar import AYAR_ADI, yukle
 from yolharitasi.cli import main
@@ -28,6 +29,7 @@ SQL_KOD = 'def ara(db, q):\n    return db.execute("SELECT * FROM notlar WHERE me
 
 
 @unittest.skipIf(shutil.which("git") is None, "git yok")
+@yavas
 class DaginikYarimTesti(unittest.TestCase):
     def git(self, *a: str) -> str:
         r = subprocess.run(

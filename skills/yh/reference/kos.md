@@ -202,12 +202,31 @@ ayrı bir bayrak istemez, sürücü ayarı kendisi okur. N > 1 iken sürücü N 
 - Önce `yh kos plan --paralel N` kuru ön izleme verir (hiçbir şey başlatmaz); ortalama genişlik < 1,5 ise kazanç yoktur.
 - Kapatma: `paralel = 1` (satırı silmek oto kipe döner). Temiz olmayan iş ağacı silinmez, rapora yazılır.
 
+## Test süresi: etkilenen testler, tam takım sürücüde (MOT-KOS-92, K-0236)
+
+İşçi her işte tam takımı koşmaz (ölçüm 2026-12-03: 2188 test 853 sn; iş başına süre medyanı 929 sn).
+- Paket `test (N dosya, maddenin dosyalarına bağlı): <komut>` satırı taşır: maddenin `dosyalar`ına doğrudan bağlı test
+  dosyaları (modülün noktalı adı, `from paket import … modül`, göreli içe aktarma; Python dışı dosyada dosya adı).
+  Uzun liste `.yolharitasi/testler/<id>.txt`'e yazılır, komut `$(cat …)` ile okur. Biçim: `-m unittest discover -s …`
+  ya da `pytest`; başka komutta tarifin komutu aynen kalır. İşçi yazdığı / değiştirdiği testi ve dokunduğu başka modülün
+  testini listeye ekler. Dolaylı kırık tam takımda çıkar.
+- Tam takım sürücüde: her `[kos] tam_takim_her` (varsayılan 5) kanıtla kapanan işte bir, madde commit'inden sonra HEAD
+  geçici worktree'de, arka planda koşar: süreç havuzu, her modül ayrı süreç, aynı anda `[kos] tam_takim_paralel` (4),
+  büyük dosya önce; sonuç satırı vermeyen modül kırık sayılır. Sürücü beklemez, işçinin ağacına dokunmaz. Koşu sonunda biriken iş varsa bir kez daha; gece kipinde sonuç beklenir, gece raporuna girer. Sonuç olay
+  `kos_tam_takim` (test, başarısız, süre, sha) ve `yh kos durum` satırı. Kırıksa son işe `hata` sorunu açılır, çözüm
+  maddesi zincire girer (aynı düşen liste ikinci kez açılmaz). `tam_takim_her = 0` kapatır; testlerde `YH_TAM_TAKIM=0`.
+- Yavaş testler (K-0236): uykulu / yük / süre sınırlı testler `tests/ornek.py` `@yavas` ile işaretlenir, yalnız gece
+  tam takımında (`YH_YAVAS_TEST=1`) koşar; işçi listesi, gündüz tam takımı ve elle koşu atlar. Yavaş testi değiştiren
+  işçi onu `YH_YAVAS_TEST=1` ile koşar. Ölçüm 2026-12-03 (bu makine): seri tam takım 2210 test 893 sn; havuz (4)
+  gündüz 194 sn, 0 düşen.
+
 ## Alt ajan sözleşmesi
 
 Aynısı `.claude/agents/yh-isci.md` gövdesinde (ikisi birlikte değişir); gece sürücüsü `kos.SOZLESME`yi kullanır.
 
 - Giriş: paket. Bütün planı okuma; gerekirse yalnız `yh goster <ID>` / `yh kaynak <ID>`.
-- İş: maddeyi yap, testini yaz / çalıştır (`[tarif]` komutları), kanıtla kapat:
+- İş: maddeyi yap, testini yaz / çalıştır (paketteki `test` satırı: etkilenen testler; tam takımı koşma, sürücü
+  koşar), kanıtla kapat:
   `yh bitti <ID> --kanit "test N/N … / ölçüm … / dosya: …"`. Kanıt uydurulmaz; kapanmıyorsa kapatma, nedenini yaz.
 - Yasak: commit, push, ağ, paket kurulumu, korunan yollar (`CLAUDE.md`, `.claude/`), maddenin dosyaları dışına yazma
   (yeni test dosyası serbest), başka ajan başlatma, kişiye soru (soru gerekiyorsa `yh sor --kisiye … --dugum <ID>` ve dur).

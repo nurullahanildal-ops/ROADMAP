@@ -35,7 +35,7 @@ kod: MOT-KOS
   - efor:: sonnet-medium
   - alinti:: .claude/agents/yh-isci.md:16#11bcd314
   - oncelik:: P0
-- [ ] **92** Test süresi: işçi yalnız etkilenen test modüllerini koşar; tam takım sürücüde toplu / paralel; uykulu yük testleri gece [id:: mot-kos-92] ^mot-kos-92
+- [x] **92** Test süresi: işçi yalnız etkilenen test modüllerini koşar; tam takım sürücüde toplu / paralel; uykulu yük testleri gece [id:: mot-kos-92] ^mot-kos-92
   - kabul:: İşçi paketinde tam takım yerine değişen dosyaya bağlı test listesi; tam takım N işte bir sürücüde; ölçüm: iş başına süre medyanı 929 sn'den belirgin düşer (kos olcum); tam takım 2188 test 853 sn ölçümü yeniden alınır
   - boyut:: M
   - efor:: opus-high
@@ -43,7 +43,8 @@ kod: MOT-KOS
   - dosyalar:: motor/yolharitasi/kos.py, motor/yolharitasi/kanit.py, skills/yh/reference/kos.md, tests/
   - kaynak:: K-0236
   - sade:: Her iş 14 dakikalık tüm testi koşuyordu; artık yalnız ilgili testler, tümü arada bir.
-  - bulunan:: 1/2
+  - bulunan:: 1/3
+  - kanit:: test 834/834 etkilenen liste (73 modül, 8 atlandı) · test 13/13 tests/test_test_secimi_92.py · ölçüm tam takım havuz 4 süreç 194 sn, seri 893 sn (önce 853 sn) · dosya: motor/yolharitasi/kos.py · dosya: skills/yh/reference/kos.md · ruff/mypy temiz · iş başına süre medyanı sonraki işlerde kos olcum ile izlenir
 - [ ] **93** Paralel denetleyici: 2. ve 3. ajan çalışırken dosya karışmasını ve hatayı canlı izler, kendiliğinden onarır [id:: mot-kos-93] [dependsOn:: mot-kos-92, mot-kos-84, mot-kos-85, mot-kos-87, mot-kos-89] ^mot-kos-93
   - boyut:: L
   - efor:: opus-high
@@ -69,3 +70,18 @@ kod: MOT-KOS
     - dosyalar:: motor/yolharitasi/denetci.py, motor/yolharitasi/kos.py, skills/yh/reference/kos.md, tests/test_denetci_93d.py
     - sade:: Paralel koşu ancak deneme geçince açılır; bekçinin ne yaptığı durumda görünür.
     - oncelik:: P3
+- [ ] **94** Korunan belgelerde test kuralı: mot-kos SKILL.md 'sonra tam koşu' ve yh-isci.md 'paketteki komutlar:' yerine paketteki etkilenen test satırı [id:: mot-kos-94] ^mot-kos-94
+  - boyut:: S
+  - efor:: sonnet-medium
+  - dosyalar:: .claude/skills/mot-kos/SKILL.md,.claude/agents/yh-isci.md
+  - sade:: İki korunan rehber hâlâ işçiye bütün testi koşturuyor; ana oturum düzeltsin.
+  - bulundu:: mot-kos-92
+  - oncelik:: P3
+  - soru:: MOT-KOS-94 İki korunan rehber hâlâ işçiye bütün testi koşturuyor; ana oturum düzeltsin: bu iş korunan dosyaya dokunuyor (.claude/skills/mot-kos/SKILL.md). Koşu bu işi şimdi yapsın mı; onaylıyor musun? (verilirse maddeye `onay:: kisi` yazılır); onaylıyor musun?
+  - sorun:: S-0062
+  - secenek:: Evet, yap: İki korunan rehber hâlâ işçiye bütün testi koşturuyor; ana…
+  - secenek:: Bekle: .claude/skills/mot-kos/SKILL.md için önce planı göster
+  - secenek:: Hayır: İki korunan rehber hâlâ işçiye bütün testi koştur… yapılmasın
+  - oneri:: Evet, yap: İki korunan rehber hâlâ işçiye bütün testi koşturuyor; ana…
+  - onay:: kişi 2026-12-03 panelden: onay
+  - karar:: K-0245

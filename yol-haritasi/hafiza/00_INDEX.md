@@ -59,3 +59,4 @@
 - [[Tekrar eden ret testler geçmemiş ; hata önceden varsa `yh ko]] — TASLAK: 3 kez: testler geçmemiş: ; hata önceden varsa `yh kos onceki-test` ile doğrula, 
 - [[Miras alınan test sınıfına eklenen test alt sınıfta da koşar]] — Yeni test kendi dosyasında yeşil, tam testte başka dosyanın alt sınıfında belirl
 - [[Kişiye verilen kopyalama komutu PowerShell sözdiziminde olma]] — Korunan yola (.claude/skills) yazım auto modda reddedildi; kişiye mkdir -p && cp
+- [[Tam takım parçası sonuç satırı vermeden ölürse geçti sayılma]] — Arka plan test koşusunda bir parça çöktü (UTF-8 olmayan test dosyası), özet yaln

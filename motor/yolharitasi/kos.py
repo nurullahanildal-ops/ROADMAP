@@ -600,9 +600,7 @@ def paket(ayar: Ayar, h: Harita, m: Madde, oturum: str = "") -> str:
         )
     st += [f"bağlam {x}" for x in baglam(ayar, h, m)]
     st += istek.baglam(ayar, h, m)
-    tarif = ayar.ham.get("tarif", {})
-    if tarif:
-        st.append("komutlar: " + " · ".join(f"{k}: {v}" for k, v in tarif.items()))
+    st += komut_satirlari(ayar, m)
     n = denemeler(ayar, m.id)
     if n:
         st.append(f"deneme: {n + 1}. (önceki kapanmadı; nedenini çöz)")
@@ -610,6 +608,423 @@ def paket(ayar: Ayar, h: Harita, m: Madde, oturum: str = "") -> str:
     metin = "\n".join(st)
     b = metin.encode("utf-8")
     return metin if len(b) <= PAKET_SINIRI else b[: PAKET_SINIRI - 4].decode("utf-8", errors="ignore") + " …"
+
+
+# --- MOT-KOS-92 (K-0236): işçi yalnız etkilenen testleri koşar; tam takım sürücüde, N işte bir, ayrı kopyada ---
+TAM_TAKIM_HER = 5  # `[kos] tam_takim_her`: kaç TAMAM işte bir tam takım (0 = kapalı)
+TAM_TAKIM_PARALEL = 4  # `[kos] tam_takim_paralel`: tam takımda aynı anda koşan test modülü (unittest biçiminde; 1 = tek süreç)
+TAM_TAKIM_SURE = 3600  # tek tam takım koşusunun üst sınırı (sn)
+YAVAS_ORTAMI = "YH_YAVAS_TEST"  # "1": `@yavas` (uykulu yük) testler de koşar (gece tam takımı); başka değerde atlanır
+ETKILENEN_SINIRI = 360  # paketteki test komutu bu karakteri geçerse modül listesi dosyaya yazılır
+TAM_TAKIM_DOSYASI = "tam_takim.json"  # `.yolharitasi/` altında (git dışı): yürüyen tam takım
+
+
+def _test_komutu(ayar: Ayar) -> str:
+    from .koruma import _test_komutu as tk
+
+    return tk(ayar)
+
+
+def _unittest_bicimi(komut: str) -> tuple[str, str, str] | None:
+    """`… -m unittest discover -s D [-t T]` → (baş, başlangıç dizini, üst dizin); başka biçim None."""
+    m = re.match(r"^(.*?-m\s+unittest)\s+discover\b(.*)$", komut.strip())
+    if not m:
+        return None
+    s = re.search(r"(?:-s|--start-directory)\s+(\S+)", m.group(2))
+    t = re.search(r"(?:-t|--top-level-directory)\s+(\S+)", m.group(2))
+    if not s:
+        return None
+    return m.group(1).strip(), s.group(1), t.group(1) if t else s.group(1)
+
+
+def _test_dosyalari(ayar: Ayar, komut: str) -> list[Path]:
+    u = _unittest_bicimi(komut)
+    if u:
+        kok = ayar.kod_kok / u[1]
+        return sorted(p for p in kok.rglob("test*.py") if "__pycache__" not in p.parts)
+    if re.search(r"\bpytest\b", komut):
+        kok = ayar.kod_kok / "tests" if (ayar.kod_kok / "tests").is_dir() else ayar.kod_kok
+        atla = {".git", ".venv", "venv", "node_modules", "__pycache__", ".yh-is", ".yolharitasi"}
+        return sorted(
+            p for p in kok.rglob("*.py")
+            if (p.name.startswith("test_") or p.name.endswith("_test.py")) and not atla & set(p.parts)
+        )
+    return []
+
+
+def _bagli_mi(metin: str, yol: str) -> bool:
+    """Test metni değişen yola bağlı mı: modülün noktalı adı (`paket.modul`), `from paket import … modul`, göreli
+    `from .modul import`; Python dışı dosyada dosya adı (`kos.md`). Doğrudan bağ; dolaylı kırık tam takımda çıkar."""
+    p = Path(yol)
+    if p.suffix != ".py":
+        return len(p.name) >= 4 and p.name in metin
+    parca = list(p.with_suffix("").parts)
+    if parca and parca[-1] == "__init__":
+        parca = parca[:-1]
+    if not parca:
+        return False
+    alt = 1 if p.stem == "__init__" else 2
+    for i in range(len(parca)):
+        ad = ".".join(parca[i:])
+        if len(parca) - i >= alt and re.search(rf"(?<![\w.]){re.escape(ad)}(?!\w)", metin):
+            return True
+    yaprak = parca[-1]
+    if re.search(rf"^\s*from\s+\.{re.escape(yaprak)}\s+import\b", metin, re.M):
+        return True
+    for i in range(len(parca) - 1):
+        ust = ".".join(parca[i:-1])
+        for g in re.finditer(rf"^\s*from\s+{re.escape(ust)}\s+import\s+(\([^)]*\)|[^\n]*)", metin, re.M):
+            if re.search(rf"(?<!\w){re.escape(yaprak)}(?!\w)", g.group(1)):
+                return True
+    return False
+
+
+def etkilenen_testler(ayar: Ayar, yollar: list[str], komut: str = "") -> list[str]:
+    """Değişen (ya da değişecek) yollara bağlı test dosyaları, köke göreli. Dizin ve olmayan yol atlanır; test dosyası
+    kendisi listededir. Test komutu tanınmıyorsa (unittest discover / pytest değil) boş."""
+    komut = komut or _test_komutu(ayar)
+    testler = _test_dosyalari(ayar, komut)
+    kok = ayar.kod_kok
+    goreli = {t: t.relative_to(kok).as_posix() for t in testler}
+    secili: set[str] = set()
+    adaylar = []
+    for y in yollar:
+        y = y.strip().strip("`").replace("\\", "/").lstrip("./")
+        if not y or y.endswith("/") or any(c in y for c in "*?[") or (kok / y).is_dir():
+            continue
+        if y in goreli.values():
+            secili.add(y)
+        else:
+            adaylar.append(y)
+    if adaylar:
+        for t, g in goreli.items():
+            if g in secili:
+                continue
+            try:
+                metin = t.read_text(encoding="utf-8", errors="replace")
+            except OSError:
+                continue
+            if any(_bagli_mi(metin, y) for y in adaylar):
+                secili.add(g)
+    return sorted(secili)
+
+
+def _modul_adi(yol: str, ust: str) -> str:
+    u = ust.strip("./")
+    y = yol[len(u) + 1 :] if u and yol.startswith(u + "/") else yol
+    return y[:-3].replace("/", ".") if y.endswith(".py") else y
+
+
+def secili_komut(ayar: Ayar, testler: list[str], komut: str = "") -> str | None:
+    """Seçili test dosyalarını koşan komut; biçim tanınmazsa ya da liste boşsa None."""
+    komut = komut or _test_komutu(ayar)
+    if not testler:
+        return None
+    u = _unittest_bicimi(komut)
+    if u:
+        return f"{u[0]} " + " ".join(_modul_adi(t, u[2]) for t in testler)
+    if re.search(r"\bpytest\b", komut):
+        return f"{komut.strip()} " + " ".join(testler)
+    return None
+
+
+def _liste_yolu(ayar: Ayar, kimlik: str) -> Path:
+    return ayar.kok / ".yolharitasi" / "testler" / f"{kimlik}.txt"
+
+
+def test_satiri(ayar: Ayar, m: Madde) -> str:
+    """Paketin test komutu: maddenin dosyalarına bağlı testler. Uzun liste `.yolharitasi/testler/<id>.txt`'e yazılır,
+    komut onu `$(cat …)` ile okur (bash ve PowerShell). Biçim tanınmazsa ya da bağlı test yoksa tarifin komutu."""
+    from .sira import dosyalar
+
+    komut = _test_komutu(ayar)
+    testler = etkilenen_testler(ayar, dosyalar(m), komut)
+    secili = secili_komut(ayar, testler, komut)
+    if secili is None:
+        if _unittest_bicimi(komut) or re.search(r"\bpytest\b", komut):
+            return f"test: bağlı test bulunamadı; yazdığın testi koş (tam takım sürücüde) · tam takım komutu: {komut}"
+        return f"test: {komut}"
+    if len(secili) > ETKILENEN_SINIRI:
+        dosya = _liste_yolu(ayar, m.id)
+        u = _unittest_bicimi(komut)
+        ogeler = [_modul_adi(t, u[2]) for t in testler] if u else testler
+        with contextlib.suppress(OSError):
+            dosya.parent.mkdir(parents=True, exist_ok=True)
+            dosya.write_text("\n".join(ogeler) + "\n", encoding="utf-8", newline="\n")
+            bas = u[0] if u else komut.strip()
+            secili = f'{bas} $(cat "{dosya.as_posix()}")'
+    return f"test ({len(testler)} dosya, maddenin dosyalarına bağlı): {secili}"
+
+
+def komut_satirlari(ayar: Ayar, m: Madde) -> list[str]:
+    """Paketin `komutlar:` satırı (MOT-KOS-92): tam takım yerine etkilenen testler; tam takımı sürücü koşar."""
+    tarif = ayar.ham.get("tarif", {})
+    if not tarif:
+        return []
+    diger = [f"{k}: {v}" for k, v in tarif.items() if k != "test"]
+    st = ["komutlar: " + " · ".join(diger)] if diger else []
+    if "test" in tarif:
+        st.append(test_satiri(ayar, m))
+        st.append(
+            "test kuralı: tam takımı işçi koşmaz (sürücü birkaç işte bir ayrı kopyada koşar); listeye yazdığın / "
+            "değiştirdiğin test dosyasını ve dokunduğun başka modülün testini ekle (`grep -l <modül> tests/`)"
+        )
+    return st
+
+
+TAM_TAKIM_ORTAMI = "YH_TAM_TAKIM"  # "0": sürücü tam takım başlatmaz (testler kendi koşusunu doğurmasın)
+
+
+def koruma_acik(ayar: Ayar) -> bool:
+    from . import koruma
+
+    return bool(koruma.acik_mi(ayar))
+
+
+def tam_takim_her(ayar: Ayar) -> int:
+    if os.environ.get(TAM_TAKIM_ORTAMI) == "0":
+        return 0
+    v = ayar.ham.get("kos", {}).get("tam_takim_her", TAM_TAKIM_HER)
+    try:
+        return max(0, int(v))
+    except (TypeError, ValueError):
+        return TAM_TAKIM_HER
+
+
+def _tam_takim_kaydi(ayar: Ayar) -> Path:
+    return ayar.kok / ".yolharitasi" / TAM_TAKIM_DOSYASI
+
+
+def tam_takim_sayaci(ayar: Ayar, olaylar: list[dict[str, Any]] | None = None) -> int:
+    """Son tam takım başlangıcından beri kanıtla kapanan iş sayısı (`kos_kaydet` tamam; olaylardan okunur: sürücü
+    yeniden başlasa da sayaç sürer)."""
+    from . import olay
+
+    olaylar = olay.oku(ayar.durum_dizini) if olaylar is None else olaylar
+    n = 0
+    for o in reversed(olaylar):
+        if o.get("olay") == "kos_tam_takim_basla":
+            break
+        if o.get("olay") == "kos_kaydet" and o.get("sonuc") == "tamam":
+            n += 1
+    return n
+
+
+# Süreç havuzu: her test modülü ayrı süreçte, aynı anda en çok N; çıktılar sırayla tek günlüğe. Sonuç satırı vermeyen
+# modül (çöktü) `ERROR: <modül> (sonuçsuz …)` + `FAILED (errors=1)` yazar: özet kırık sayar.
+HAVUZ_KODU = (
+    "import concurrent.futures as cf, subprocess, sys\n"
+    "n, bas, liste = int(sys.argv[1]), sys.argv[2], sys.argv[3]\n"
+    "mods = [m for m in open(liste, encoding='utf-8').read().split() if m]\n"
+    "def k(m):\n"
+    "    r = subprocess.run(bas + ' ' + m, shell=True, capture_output=True, stdin=subprocess.DEVNULL)\n"
+    "    c = (r.stdout + r.stderr).decode('utf-8', 'replace')\n"
+    "    if 'Ran ' not in c:\n"
+    "        c += '\\nERROR: ' + m + ' (sonuçsuz, çıkış ' + str(r.returncode) + ')\\nFAILED (errors=1)\\n'\n"
+    "    return c\n"
+    "with cf.ThreadPoolExecutor(n) as ex:\n"
+    "    for c in ex.map(k, mods):\n"
+    "        sys.stdout.buffer.write((c + '\\n').encode('utf-8')); sys.stdout.flush()\n"
+)
+
+
+def tam_takim_paralel(ayar: Ayar) -> int:
+    v = ayar.ham.get("kos", {}).get("tam_takim_paralel", TAM_TAKIM_PARALEL)
+    return int(v) if isinstance(v, int) and v > 0 else TAM_TAKIM_PARALEL
+
+
+def tam_takim_modulleri(ayar: Ayar, kok: Path | None = None) -> list[str]:
+    """unittest biçiminde bütün test modülleri, büyük dosya önce (uzun modül havuzun başında başlar: kuyruk kısalır).
+    Biçim tanınmazsa boş. `kok`: test dosyalarının arandığı kopya (varsayılan proje kökü)."""
+    u = _unittest_bicimi(_test_komutu(ayar))
+    if not u:
+        return []
+    taban = kok or ayar.kod_kok
+    dosyalar = [p for p in (taban / u[1]).rglob("test*.py") if "__pycache__" not in p.parts]
+    dosyalar.sort(key=lambda p: (-p.stat().st_size, p.as_posix()))
+    return [_modul_adi(p.relative_to(taban).as_posix(), u[2]) for p in dosyalar]
+
+
+def tam_takim_komutu(ayar: Ayar, gecici: Path, kok: Path | None = None) -> str | list[str]:
+    """Tam takım komutu: unittest biçiminde ve `[kos] tam_takim_paralel` > 1 ise süreç havuzu (liste `gecici`ye
+    yazılır, argüman listesi döner), değilse tarifin komutu (kabuk dizgesi)."""
+    komut = _test_komutu(ayar)
+    u = _unittest_bicimi(komut)
+    n = tam_takim_paralel(ayar)
+    mods = tam_takim_modulleri(ayar, kok)
+    if not u or n <= 1 or not mods:
+        return komut
+    liste = gecici / "moduller.txt"
+    liste.write_text("\n".join(mods) + "\n", encoding="utf-8")
+    return [sys.executable, "-c", HAVUZ_KODU, str(n), u[0], str(liste)]
+
+
+def tam_takim_ozeti(cikti: str) -> dict[str, Any]:
+    """unittest / pytest çıktısından sayılar: test, başarısız, atlanan, düşen test adları (en çok 10)."""
+    test = sum(int(x) for x in re.findall(r"^Ran (\d+) tests? in", cikti, re.M))
+    basarisiz = sum(int(x) for x in re.findall(r"(?:failures|errors)=(\d+)", cikti))
+    atlanan = sum(int(x) for x in re.findall(r"skipped=(\d+)", cikti))
+    adlar = re.findall(r"^(?:FAIL|ERROR): (\S+ \([^)]*\))", cikti, re.M)
+    if not test and (p := re.search(r"(\d+) passed", cikti)):
+        test = int(p.group(1)) + sum(int(x) for x in re.findall(r"(\d+) (?:failed|error)", cikti))
+        basarisiz = sum(int(x) for x in re.findall(r"(\d+) (?:failed|error)", cikti))
+    return {"test": test, "basarisiz": basarisiz, "atlanan": atlanan, "dusen": adlar[:10]}
+
+
+def tam_takim_suruyor(ayar: Ayar) -> dict[str, Any] | None:
+    try:
+        return cast(dict[str, Any], json.loads(_tam_takim_kaydi(ayar).read_text(encoding="utf-8")))
+    except (OSError, ValueError):
+        return None
+
+
+def tam_takim_baslat(
+    ayar: Ayar, gece: bool, saat: Callable[[], float] = time.time, madde: str = ""
+) -> dict[str, Any] | None:
+    """HEAD'i geçici worktree'de, arka planda, parçalı koşar: işçinin ağacına dokunmaz, sürücü beklemez.
+    Gece `YH_YAVAS_TEST=1` (`@yavas` testler de), gündüz 0. Yürüyen varsa ya da kopya açılamazsa None."""
+    import tempfile
+
+    from . import olay
+    from .koruma import _git
+
+    if tam_takim_suruyor(ayar):
+        return None
+    gecici = Path(tempfile.mkdtemp(prefix="yh-tam-"))
+    hedef = gecici / "agac"
+    rc, cikti = _git(ayar.kod_kok, "worktree", "add", "--detach", str(hedef), "HEAD", zaman=120)
+    if rc != 0:
+        shutil.rmtree(gecici, ignore_errors=True)
+        olay.yaz(ayar.durum_dizini, "kos_tam_takim", sonuc="açılamadı", neden=cikti[:200])
+        return None
+    _, sha = _git(ayar.kod_kok, "rev-parse", "--short", "HEAD", zaman=30)
+    ortam = dict(os.environ, YH_TARAYICI="0", PYTHONIOENCODING="utf-8")
+    ortam.pop("YH_KOS_SURUCU", None)
+    ortam[YAVAS_ORTAMI] = "1" if gece else "0"
+    kok = str(ayar.kod_kok)
+    if ortam.get("PYTHONPATH"):  # canlı ağacı değil HEAD kopyasını içe aktarsın
+        ortam["PYTHONPATH"] = ortam["PYTHONPATH"].replace(kok, str(hedef)).replace(kok.replace("\\", "/"), str(hedef))
+    elif (hedef / "motor").is_dir():
+        ortam["PYTHONPATH"] = str(hedef / "motor")
+    bayrak = 0x08000000 | 0x00000200 if os.name == "nt" else 0  # CREATE_NO_WINDOW | CREATE_NEW_PROCESS_GROUP
+    parcalar = []
+    k = tam_takim_komutu(ayar, gecici, hedef)
+    gunluk = gecici / "parca-1.log"
+    with open(gunluk, "wb") as f:
+        p = subprocess.Popen(
+            k, cwd=hedef, shell=isinstance(k, str), stdout=f, stderr=subprocess.STDOUT, env=ortam,
+            creationflags=bayrak, stdin=subprocess.DEVNULL,
+        )
+    parcalar.append({"pid": p.pid, "gunluk": str(gunluk)})
+    kayit = {
+        "gecici": str(gecici), "hedef": str(hedef), "sha": sha.strip(), "baslangic": saat(), "gece": gece,
+        "parcalar": parcalar, "madde": madde,
+    }
+    _tam_takim_kaydi(ayar).parent.mkdir(parents=True, exist_ok=True)
+    _tam_takim_kaydi(ayar).write_text(json.dumps(kayit, ensure_ascii=False), encoding="utf-8")
+    olay.yaz(ayar.durum_dizini, "kos_tam_takim_basla", sha=kayit["sha"], gece=gece, parca=len(parcalar))
+    return kayit
+
+
+def tam_takim_denetle(
+    ayar: Ayar, saat: Callable[[], float] = time.time, canli: Callable[[int], bool] | None = None,
+    son_madde: str = "",
+) -> dict[str, Any] | None:
+    """Yürüyen tam takım bittiyse sonucu olaya yazar, kopyayı kaldırır, döner; sürüyorsa None. Kırıksa
+    (başarısız > 0) son işe `hata` sorunu açılır: çözüm maddesi zincire girer (aynı kırık ikinci kez açılmaz)."""
+    from . import olay
+    from .koruma import _git
+
+    k = tam_takim_suruyor(ayar)
+    if not k:
+        return None
+    canli = canli or olay.pid_canli
+    asim = saat() - float(k.get("baslangic") or 0) > TAM_TAKIM_SURE
+    yasayan = [p for p in k.get("parcalar", []) if canli(int(p["pid"]))]
+    if yasayan and not asim:
+        return None
+    for p in yasayan:  # süre aşıldı: durdur
+        with contextlib.suppress(OSError, subprocess.SubprocessError):
+            if os.name == "nt":
+                subprocess.run(["taskkill", "/F", "/T", "/PID", str(p["pid"])], capture_output=True, timeout=30)
+            else:
+                os.kill(int(p["pid"]), 9)
+    cikti, coken = "", []
+    for i, p in enumerate(k.get("parcalar", []), 1):
+        parca = ""
+        with contextlib.suppress(OSError):
+            parca = Path(p["gunluk"]).read_text(encoding="utf-8", errors="replace")
+        if not tam_takim_ozeti(parca)["test"]:  # sonuç satırı yok: parça çöktü (içe aktarma, sözdizimi, öldürüldü)
+            son_satir = next((s.strip() for s in reversed(parca.splitlines()) if s.strip()), "çıktı yok")
+            coken.append(f"parça {i} sonuçsuz: {son_satir[:120]}")
+        cikti += parca + "\n"
+    oz = tam_takim_ozeti(cikti)
+    if coken:
+        oz["basarisiz"] += len(coken)
+        oz["dusen"] = (oz["dusen"] + coken)[:10]
+    sure = round(saat() - float(k.get("baslangic") or 0))
+    kirik = bool(oz["basarisiz"]) or asim or not oz["test"]
+    sonuc = {
+        "sonuc": "zaman aşımı" if asim else ("kırık" if kirik else "geçti"), "sha": k.get("sha"), "sure": sure,
+        "gece": k.get("gece"), **oz,
+    }
+    olay.yaz(ayar.durum_dizini, "kos_tam_takim", **sonuc)
+    _git(ayar.kod_kok, "worktree", "remove", "--force", str(k.get("hedef")), zaman=120)
+    _git(ayar.kod_kok, "worktree", "prune", zaman=60)
+    shutil.rmtree(str(k.get("gecici")), ignore_errors=True)
+    with contextlib.suppress(OSError):
+        _tam_takim_kaydi(ayar).unlink()
+    son_madde = son_madde or str(k.get("madde") or "")
+    if kirik and son_madde and oz["dusen"]:
+        onceki = [
+            o for o in olay.oku(ayar.durum_dizini)[:-1] if o.get("olay") == "kos_tam_takim" and o.get("sonuc") == "kırık"
+        ]
+        if not (onceki and onceki[-1].get("dusen") == oz["dusen"]):
+            from . import islem
+
+            try:
+                islem.sorun(
+                    ayar, son_madde, f"Tam takım kırık: {oz['basarisiz']} test düştü ({sonuc['sha']})", "hata",
+                    belirti="; ".join(oz["dusen"][:5])[:300],
+                )
+            except Exception as e:  # noqa: BLE001  sürücüyü durdurmaz
+                olay.yaz(ayar.durum_dizini, "kos_tam_takim_sorun_hata", neden=f"{type(e).__name__}: {e}"[:200])
+    return sonuc
+
+
+def tam_takim_turu(
+    ayar: Ayar, gece: bool, son_madde: str = "", saat: Callable[[], float] = time.time,
+    canli: Callable[[int], bool] | None = None, son: bool = False, uyku: Callable[[float], None] = time.sleep,
+) -> None:
+    """Sürücünün madde arası adımı: biten tam takımı kaydeder; N TAMAM iş birikmişse (ya da koşu sonunda en az biri
+    varsa) yenisini başlatır. Gece koşusunun sonunda sonucu bekler (rapora girsin). `[kos] tam_takim_her = 0` kapatır."""
+    n = tam_takim_her(ayar)
+    if n <= 0:
+        return
+    tam_takim_denetle(ayar, saat, canli, son_madde)
+    biriken = tam_takim_sayaci(ayar)
+    if biriken >= n or (son and biriken > 0):
+        tam_takim_baslat(ayar, gece, saat, son_madde)
+    if son and gece:
+        while tam_takim_suruyor(ayar) and tam_takim_denetle(ayar, saat, canli) is None:
+            uyku(15)
+
+
+def tam_takim_satiri(ayar: Ayar) -> str | None:
+    """`kos durum` satırı: yürüyen ya da son tam takım."""
+    from . import olay
+
+    with contextlib.suppress(OSError, ValueError, YhHata):
+        tam_takim_denetle(ayar)  # bitmiş koşu (sürücü kapanmışsa) burada kaydedilir, kopya kaldırılır
+    if k := tam_takim_suruyor(ayar):
+        return f"tam takım: sürüyor ({k.get('sha')}, {tam_takim_paralel(ayar)} süreç)"
+    son = next((o for o in reversed(olay.oku(ayar.durum_dizini)) if o.get("olay") == "kos_tam_takim"), None)
+    if not son:
+        return None
+    return (
+        f"tam takım: {son.get('sonuc')} · {son.get('test')} test, {son.get('basarisiz')} başarısız, "
+        f"{son.get('sure')} sn ({son.get('sha')})"
+    )
 
 
 TABAN_DOSYASI = "kos_taban.json"
@@ -1721,8 +2136,9 @@ def durum_metni(ayar: Ayar, saat: Callable[[], float] = time.time, canli: Callab
     yuvalar = _yuva_satirlari(ayar, saat) if not canli_bayat(ayar, saat, canli) else []  # MOT-KOS-71b
     if yuvalar and (oz := _yuva_ozeti(ayar)):  # MOT-KOS-77a
         yuvalar = [f"ajan {oz}", *yuvalar]
+    tam = [t] if (t := tam_takim_satiri(ayar)) else []  # MOT-KOS-92
     satirlar = [
-        ana, *yuvalar, *limitler, *kurulum, *([f"sorun {cs}"] if cs else []),
+        ana, *yuvalar, *tam, *limitler, *kurulum, *([f"sorun {cs}"] if cs else []),
         *(f"biten {b}" for b in biten[-10:]), *bayraklar, *sonu,
     ]
     return "\n".join(satirlar)
@@ -1732,7 +2148,8 @@ LIMIT_DESENI = re.compile(r"usage limit|rate limit|limit reached|limit_reached|t
 SOZLESME = (
     "## Alt ajan sözleşmesi\n\n"
     "- Giriş: paket. Bütün planı okuma; gerekirse yalnız `yh goster <ID>` / `yh kaynak <ID>`.\n"
-    '- İş: maddeyi yap, testini yaz / çalıştır, kanıtla kapat: `yh bitti <ID> --kanit "…"`. Kanıt uydurulmaz.\n'
+    "- İş: maddeyi yap, testini yaz / çalıştır (paketteki `test` satırı: etkilenen testler; tam takımı koşma, sürücü "
+    'koşar), kanıtla kapat: `yh bitti <ID> --kanit "…"`. Kanıt uydurulmaz.\n'
     "- Yasak: commit, push, ağ, paket kurulumu, korunan yollar, maddenin dosyaları dışına yazma, başka ajan başlatma, "
     'kişiye soru (gerekirse `yh sor --kisiye "<soru>" --dugum <ID> --secenek "<A>" --secenek "<B>" [--secenek "<C>"] '
     '--oneri "<A>"` ve dur; seçenekler bu sorunun gerçek cevapları, kalıp "Şimdi yap / Bekle" değil; kişi kendi '
@@ -2074,7 +2491,15 @@ def madde_commit(ayar: Ayar, m: Madde, yollar: list[str], onek: str = "yh gece")
     girmez, push yok. Gündüz koşusunda da çalışır (K-0139), açık dala (K-0140). Dönüş kısa sha ya da None."""
     from . import koruma
 
-    return koruma.oto_commit(ayar, m, yollar, onek)
+    sha = koruma.oto_commit(ayar, m, yollar, onek)
+    if onek in ("yh gece", "yh kos"):  # MOT-KOS-92: N işte bir tam takım; commit'ten sonra: HEAD işi içerir
+        try:
+            tam_takim_turu(ayar, onek == "yh gece", m.id)
+        except Exception as e:  # noqa: BLE001  tam takım sürücüyü durdurmaz
+            from . import olay
+
+            olay.yaz(ayar.durum_dizini, "kos_tam_takim", sonuc="hata", neden=f"{type(e).__name__}: {e}"[:200])
+    return sha
 
 
 def gorunum_yenile(ayar: Ayar) -> None:
@@ -2372,6 +2797,11 @@ def _sur(
         isaret.unlink()
     gorunum_yenile(ayar)  # MOT-HRT-38: koşu durunca kokpit "çalışmıyor" ve son çıkışı gösterir
     _kuyruk_uygula(ayar)  # bitişte kalanlar (canlı dosya kalktı: yeni yazılar doğrudan gider)
+    if bool(dal) or koruma_acik(ayar):  # MOT-KOS-92: N'ye varmamış birikmiş işler de koşu sonunda tam takımı görür
+        try:  # gece kipinde sonuç beklenir: rapora girer
+            tam_takim_turu(ayar, gece, son=True)
+        except Exception as e:  # noqa: BLE001
+            olay.yaz(ayar.durum_dizini, "kos_tam_takim", sonuc="hata", neden=f"{type(e).__name__}: {e}"[:200])
     rapor_yaz(ayar, baslangic, sonuc)
     _bildir(ayar, bildir, "yh: kos sur durdu", sonuc)
     return sonuc
@@ -2743,6 +3173,10 @@ def rapor_yaz(ayar: Ayar, baslangic: int, sonuc: str) -> str:
         f"- Kişi için askıya alınan: {', '.join(askida) or '-'}",
         *(f"- Limit {x}" for x in limit_satirlari(ayar, time.time())),
         *(f"- Gece dalı: {k['dal']} (push yok; incele, birleştir)" for k in kayit if k.get("olay") == "kos_dal"),
+        *(  # MOT-KOS-92
+            f"- Tam takım ({k.get('sha')}): {k.get('sonuc')} · {k.get('test')} test, {k.get('basarisiz')} başarısız, "
+            f"{k.get('sure')} sn" for k in kayit if k.get("olay") == "kos_tam_takim" and "test" in k
+        ),
         *(
             f"- Ölçüm {kod(str(k['id']))}: {olcum_metni(k)}"
             for k in kayit

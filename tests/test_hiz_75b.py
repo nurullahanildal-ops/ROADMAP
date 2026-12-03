@@ -11,7 +11,7 @@ from contextlib import redirect_stdout
 from pathlib import Path
 from unittest import mock
 
-from tests.ornek import KasaTesti
+from tests.ornek import KasaTesti, yavas
 from yolharitasi import islem, kos, yuva
 from yolharitasi.ayar import Ayar
 from yolharitasi.cli import main
@@ -63,6 +63,7 @@ class HizAyarTesti(KasaTesti):
         self.assertIn("olmalı", metin)
 
 
+@yavas
 class HizKosuTesti(KasaTesti):
     """Koşu sürerken hız değişir: sonraki dolum yeni sayıyla yapılır."""
 

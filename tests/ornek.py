@@ -12,6 +12,10 @@ from unittest import mock
 from yolharitasi.ayar import Ayar, yukle
 from yolharitasi.harita import Harita
 
+# MOT-KOS-92 (K-0236): uykulu / yük / süre sınırlı test yalnız gece koşar: gece tam takımı `YH_YAVAS_TEST=1` verir.
+# İşçinin listesi, gündüz tam takımı ve elle koşu atlar; elle koşmak için `YH_YAVAS_TEST=1`.
+yavas = unittest.skipUnless(os.environ.get("YH_YAVAS_TEST") == "1", "yavaş: gece tam takımında koşar (YH_YAVAS_TEST=1)")
+
 AYAR = """bicim = 1
 
 [proje]

@@ -12,7 +12,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from tests.ornek import KasaTesti
+from tests.ornek import KasaTesti, yavas
 from yolharitasi import kos, kurulum, onaytur, yarim, yarim_hepsi, zincir
 from yolharitasi.ayar import yukle
 from yolharitasi.cli import main
@@ -108,6 +108,7 @@ class SahteKosuTesti(KasaTesti):
 
 
 @unittest.skipIf(shutil.which("git") is None, "git yok")
+@yavas
 class GercekKomutTesti(unittest.TestCase):
     """Gerçek komutlarla, yeni kurulmuş (alanı olmayan) yarım projede: amaç ağaçtan önce düğümsüz ertelenir, ajan çıktısı
     gereken sorgu bulgusunda takılır; çıktı verilince onay turunda durur, cevapla biter."""

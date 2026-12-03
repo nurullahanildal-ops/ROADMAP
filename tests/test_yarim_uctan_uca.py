@@ -16,7 +16,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from tests.ornek import KasaTesti, kur
+from tests.ornek import KasaTesti, kur, yavas
 from yolharitasi import amac, bak, bosluk, git, kesif, yarim, yenisira
 from yolharitasi.ayar import yukle
 from yolharitasi.cli import main
@@ -193,6 +193,7 @@ class UctanUcaTesti(KasaTesti):
 
 
 @unittest.skipIf(shutil.which("git") is None, "git yok")
+@yavas
 class TamZincirTesti(unittest.TestCase):
     """MOT-BAS-45 (K-0158): yarım proje hattının BÜTÜN adımları (keşif, amaç, ağaç, taban, mimari, backend, yapı, bulgular,
     sorgu, araç, güvenlik, boşluk, toplama, ayıklama, sıra, onay turu, kod kapısı) gerçek komutlarla, `yh yarim --hepsi`

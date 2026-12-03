@@ -6,7 +6,7 @@ import json
 import os
 import time
 
-from tests.ornek import KasaTesti
+from tests.ornek import KasaTesti, yavas
 from yolharitasi import haritaveri, islem
 from yolharitasi.ayar import yukle
 from yolharitasi.harita import Harita
@@ -29,6 +29,7 @@ class AyrintiTesti(KasaTesti):
         self.assertNotIn("UI-AJN-2", a)
 
 
+@yavas
 class OlcekTesti(KasaTesti):
     def test_2000_madde(self) -> None:
         satirlar = ["---", "tur: alan", 'kategori: "[[UI-UX]]"', "kod: UI-BUY", "---", "# Büyük", ""]

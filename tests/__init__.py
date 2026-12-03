@@ -24,6 +24,7 @@ import tempfile  # noqa: E402
 os.environ["YH_EV"] = tempfile.mkdtemp(prefix="yh-ev-")
 
 os.environ["YH_TARAYICI"] = "0"  # testler gerçek tarayıcı açmaz (MOT-HRT-4a); dışarıdan "1" gelse de ezilir
+os.environ["YH_TAM_TAKIM"] = "0"  # sahte sürücü koşuları arka planda gerçek tam takım doğurmaz (MOT-KOS-92)
 
 # Ortam değişkeni tek başına yetmez (bir test "1" yapıp sahte açıcı koymayı unutabilir): modüldeki gerçek açıcı da
 # etkisizleştirilir. Açmayı sınayan testler `mock.patch.object(harita_sayfa, "ACICI", ...)` ile

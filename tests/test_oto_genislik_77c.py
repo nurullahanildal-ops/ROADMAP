@@ -10,7 +10,7 @@ import time
 from pathlib import Path
 from unittest import mock
 
-from tests.ornek import KasaTesti
+from tests.ornek import KasaTesti, yavas
 from yolharitasi import is_agaci, islem, kos, olay
 from yolharitasi.ayar import Ayar
 
@@ -22,6 +22,7 @@ def g(kok: Path, *a: str) -> str:
     return r.stdout.strip()
 
 
+@yavas
 class OtoGenislikTesti(KasaTesti):
     def setUp(self) -> None:
         super().setUp()
