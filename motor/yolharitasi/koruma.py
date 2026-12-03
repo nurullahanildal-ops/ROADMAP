@@ -276,22 +276,49 @@ def madde_mesaji(m: Madde, onek: str = "yh") -> str:
 def bagli_yeni_dosyalar(ayar: Ayar, yollar: list[str]) -> list[str]:
     """Commit'e girecek `.py` dosyalarının içe aktardığı, ama git'in henüz izlemediği `.py` dosyaları (MOT-BAS-92).
     Yoksa HEAD temiz klonda ImportError verir. Gizli / dış dosya alınmaz; yalnız içe aktarma satırı sayılır."""
-    import re
-
     rc, cikti = _git(ayar.kod_kok, "ls-files", "--others", "--exclude-standard", "-z", "--", "*.py")
     if rc != 0 or not cikti:
         return []
     yeni = [y.replace("\\", "/") for y in cikti.split("\0") if y]
     yeni = [y for y in yeni if not gizli_mi(y) and not _disarida(y) and y not in yollar]
-    metin = ""
-    for y in yollar:
-        if y.endswith(".py"):
-            with contextlib.suppress(OSError):
-                metin += (ayar.kod_kok / y).read_text(encoding="utf-8", errors="replace") + "\n"
-    if not metin or not yeni:
+    return _ice_aktarilan(ayar, [y for y in yollar if y.endswith(".py")], yeni)
+
+
+def _test_mi(y: str) -> bool:
+    ad = y.rsplit("/", 1)[-1]
+    return y.endswith(".py") and (y.startswith("tests/") or "/tests/" in y or ad.startswith("test_"))
+
+
+def bagli_degisen_kod(ayar: Ayar, yollar: list[str]) -> list[str]:
+    """Commit'e girecek test dosyalarının içe aktardığı, izlenen ama commit dışı değişmiş `.py` dosyaları (MOT-BAS-123;
+    ders "Tam takım kırık: test commit'li, kodu commit dışı"). Test commit'e girip onu geçiren kod (başka işle paylaşılan
+    motor dosyası) dışarıda kalırsa HEAD'de tam takım kırılır, ağaçta geçer. Yalnız test dosyalarına bakılır: işçi testi
+    ağaçtaki kodla koştu, birlikte girmeleri HEAD'i sınanan hâle getirir. Gizli / dış dosya alınmaz."""
+    testler = [y for y in yollar if _test_mi(y)]
+    if not testler:
         return []
+    rc, cikti = _git(ayar.kod_kok, "diff", "--name-only", "--relative", "-z", "HEAD", "--", "*.py")
+    if rc != 0 or not cikti:
+        return []
+    degisen = [y.replace("\\", "/") for y in cikti.split("\0") if y.strip()]
+    degisen = [y for y in degisen if not gizli_mi(y) and not _disarida(y) and y not in yollar and not _test_mi(y)]
+    return _ice_aktarilan(ayar, testler, degisen)
+
+
+def _ice_aktarilan(ayar: Ayar, kaynak: list[str], adaylar: list[str]) -> list[str]:
+    """`adaylar`dan `kaynak` dosyalarının içe aktarma satırında adı geçenler."""
+    import re
+
+    metin = ""
+    for y in kaynak:
+        with contextlib.suppress(OSError):
+            metin += (ayar.kod_kok / y).read_text(encoding="utf-8", errors="replace") + "\n"
+    if not metin or not adaylar:
+        return []
+    # parantezli çok satırlı içe aktarma: `from x import (\n a,\n b,\n)` tek satıra
+    metin = re.sub(r"\(([^()]*)\)", lambda e: "(" + e.group(1).replace("\n", " ") + ")", metin)
     bulunan = []
-    for y in yeni:
+    for y in adaylar:
         ad = re.escape(y.rsplit("/", 1)[-1][:-3])
         kalip = (
             r"^\s*(?:from\s+[\w.]*\b{ad}\b\s+import"
@@ -317,6 +344,10 @@ def oto_commit(ayar: Ayar, m: Madde, yollar: list[str], onek: str = "yh") -> str
     if ek:
         olay.yaz(ayar.durum_dizini, "oto_commit_bagli", id=m.id, dosya=ek[:10])
         temiz = sorted(set(temiz) | set(ek))
+    kod = bagli_degisen_kod(ayar, temiz)  # MOT-BAS-123: test girer de onu geçiren değişmiş kod dışarıda kalmasın
+    if kod:
+        olay.yaz(ayar.durum_dizini, "oto_commit_kod_eksik", id=m.id, dosya=kod[:10])
+        temiz = sorted(set(temiz) | set(kod))
     mesaj = madde_mesaji(m, onek)
     rc, hata = _git(ayar.kod_kok, "add", "-A", "--", *temiz)
     if rc == 0:

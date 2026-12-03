@@ -73,6 +73,12 @@
   "skills/yh/reference/kos.md",
   "tests/test_elle_komut_121.py"
  ],
+ "MOT-BAS-122": [
+  "motor/yolharitasi/dosya_ogren.py",
+  "motor/yolharitasi/kos.py",
+  "motor/yolharitasi/tam_takim_agac.py",
+  "tests/test_tam_takim_agac_122.py"
+ ],
  "MOT-BAS-71A": [
   "motor/yolharitasi/arac_sinyal.py",
   "tests/test_arac_sinyal_71a.py"
