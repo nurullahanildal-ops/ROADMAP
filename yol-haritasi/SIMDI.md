@@ -1,7 +1,7 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %95 (662 / 690 yaprak) · güncellendi 2026-12-03T10:13:08+03:00
+yol-haritasi · %95 (662 / 690 yaprak) · güncellendi 2026-12-03T10:13:38+03:00
 
 ▶ **[[Başlangıç hattı — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-119|MOT-BAS-119]]** Çözüm: Skill önerisi: «mot-bas» iş türü tekrarlıyor · sırada
   Motor › Başlangıç hattı (1. parça) › 119
