@@ -64,7 +64,8 @@ def _mimari(ayar: Ayar, yedek: str) -> list[dict[str, Any]]:
     for s in mimari.isaretler(o, "."):
         if amac_soruldu and s.startswith("amaç "):
             continue
-        aday = _YOL.findall(s) + [g for g, _, _ in o.merkez[:1]]
+        dongu = [k for (x, y), k in o.dongu_kaniti.items() if s.startswith(f"döngü: {x} ↔ {y} ")]
+        aday = dongu or _YOL.findall(s) + [g for g, _, _ in o.merkez[:1]]
         sonuc.append({"gecis": "mimari", "onem": _isaret_onemi(s), "ozet": s, "kanit": _kanit(ayar, aday, yedek)})
     return sonuc
 
