@@ -25,7 +25,7 @@ from typing import Any
 
 from . import olay, zincir
 from .ayar import Ayar
-from .bicim import BITMIS
+from .bicim import BITMIS, alan_sil, alan_yaz, not_yaz
 from .harita import Harita
 from .hata import YhHata
 from .metin import sade
@@ -516,3 +516,58 @@ def taban_adimi(ayar: Ayar, yeniden: bool, uygula_: bool, dugum: str | None, ala
     liste = " · ".join(f"{ad}: {k}" for ad, k in komut.items())
     ertele(ayar, "taban", f"Taban komutları projede bir kez çalışsın mı? {liste}", ["evet", "hayır"], "evet", dugum=dugum or "")
     return f"taban: {len(komut)} komut kişi onayına ertelendi (çalışmadı); onay turunda sorulur, öteki adımlar sürer"
+
+
+# MOT-KOS-100c (F-0057): dış eylem onayı. Soru tam metinli, onay tek eyleme yeter ve yalnız onaylanan içeriğe geçer.
+DIS_KULLANILDI = "onay_kullanildi"  # harcanan onayın karar kimliği: eski cevap `onay::` olarak geri yazılmaz
+
+
+def dis_ozet(m: Any) -> str:
+    """Kişinin onayladığı şeyin tamamı: iş, tür, hedef, tutar, içerik. Kısaltılmaz; tek satır."""
+
+    def al(ad: str, yoksa: str = "") -> str:
+        deger = " ".join(" ".join(str(v) for v in m.alanlar.get(ad, [])).split())
+        return deger or yoksa
+
+    tur = al("dis_eylem")
+    return " · ".join(
+        [
+            f"iş: {' '.join(m.baslik.split())}",
+            *([f"tür: {tur}"] if tur else []),
+            f"hedef: {al('hedef', 'belirtilmemiş')}",
+            f"tutar: {al('tutar', 'belirtilmemiş')}",
+            f"içerik: {al('icerik') or al('sade', 'belirtilmemiş')}",
+        ]
+    )
+
+
+def dis_soru(m: Any, ek: str) -> tuple[str, list[str], str]:
+    """Dış eylem kapısının sorusu, seçenekleri ve önerisi (öneri güvenli taraf: bekle)."""
+    soru = f"{m.kod} dış eylem onayı. {dis_ozet(m)}. Yalnız bu eylem bir kez yapılsın mı; onaylıyor musun? ({ek})"
+    bekle = "Bekle: şimdi yapma, madde beklesin"
+    return soru, ["Evet, yalnız bu eylemi bir kez yap", bekle, "Hayır: bu eylem yapılmasın"], bekle
+
+
+def dis_onay_kullan(ayar: Ayar, kimlik: str) -> bool:
+    """Onayı tek eylem için harcar: `onay::` ve `karar::` silinir, sonraki eylem yeniden sorulur. Onaylanan metinden
+    sonra hedef / tutar / içerik değiştiyse onay geçmez (False), yine silinir. Onaysız madde: False."""
+    from . import sira
+    from .bilgi import kararlar_bul
+
+    with olay.Kilit(ayar.durum_dizini):
+        m = Harita.yukle(ayar).madde(kimlik)
+        if not (sira.dis_eylem(m) and sira.onayli(m)):
+            return False
+        onay = str(m.deger("onay") or "")
+        no = re.search(r"\((K-\d+)\)\s*$", onay)
+        gecerli = no is None or dis_ozet(m) in kararlar_bul(ayar, no[1]).soru
+        for ad in ("onay", "karar"):
+            mm = Harita.yukle(ayar).madde(kimlik)
+            if alan_sil(mm.alan.satirlar, mm, ad):
+                not_yaz(mm.alan.yol, mm.alan.satirlar)
+        if no:
+            mm = Harita.yukle(ayar).madde(kimlik)
+            alan_yaz(mm.alan.satirlar, mm, DIS_KULLANILDI, no[1], True)
+            not_yaz(mm.alan.yol, mm.alan.satirlar)
+        olay.yaz(ayar.durum_dizini, "dis_eylem_onay", id=m.id, karar=no[1] if no else None, gecerli=gecerli)
+        return gecerli
