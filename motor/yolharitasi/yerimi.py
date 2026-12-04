@@ -13,7 +13,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
-from . import git
+from . import git, gizlilik
 from .ayar import Ayar, yukle
 from .harita import Harita
 from .hata import YhHata
@@ -27,11 +27,31 @@ def dosya() -> Path:
     return (Path(ev) if ev else Path.home() / ".yolharitasi") / "yerimleri.jsonl"
 
 
+def gecici_mi(satir: str) -> bool:
+    """Yer imi satırının kökü sistemin geçici dizininde mi (deneme projesi kalıntısı)."""
+    try:
+        k = json.loads(satir)
+    except ValueError:
+        return False
+    return isinstance(k, dict) and gizlilik._gecici_kok(str(k.get("kok") or ""))
+
+
+def kalinti() -> int:
+    """Gerçek yer imi dosyasındaki geçici satır sayısı; `YH_EV` verilmişse bakılmaz (orası zaten deneme dizini)."""
+    yol = dosya()
+    if os.environ.get("YH_EV") or not yol.is_file():
+        return 0
+    return sum(gecici_mi(s) for s in yol.read_text(encoding="utf-8", errors="replace").splitlines())
+
+
 def _anahtar(kok: Path | str) -> str:
     return str(Path(kok).resolve()).lower()
 
 
 def guncelle(ayar: Ayar) -> dict[str, Any] | None:
+    gercek = not os.environ.get("YH_EV")
+    if gercek and gizlilik._gecici_kok(str(ayar.kok)):
+        return None  # MOT-BAS-156: deneme projesi kişinin yer imlerine girmez
     try:
         from .sira import imlec
 
@@ -50,6 +70,8 @@ def guncelle(ayar: Ayar) -> dict[str, Any] | None:
         yol = dosya()
         yol.parent.mkdir(parents=True, exist_ok=True)
         satirlar = yol.read_text(encoding="utf-8").splitlines() if yol.is_file() else []
+        if gercek:
+            satirlar = [s for s in satirlar if not gecici_mi(s)]
         satirlar = [*satirlar[-(EN_COK - 1) :], json.dumps(kayit, ensure_ascii=False)]
         yol.write_text("\n".join(satirlar) + "\n", encoding="utf-8", newline="\n")
         return kayit

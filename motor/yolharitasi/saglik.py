@@ -8,7 +8,7 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
-from . import bolunme, git, olay
+from . import bolunme, git, gizlilik, olay, yerimi
 from .ayar import Ayar
 from .bicim import link_adi
 from .dogrula import NOT_SINIRI
@@ -141,6 +141,31 @@ def kurulu_kopya() -> list[str]:
     return [satir] if satir else []
 
 
+AD_DOSYA_SINIRI = 10
+
+
+def kurulum_kalintisi(ayar: Ayar) -> list[str]:
+    """MOT-BAS-156: yarım projeye kurulumda görülen artıklar: geçici yer imi, bayat CANLI.md, öteki proje adı."""
+    from . import kos  # döngü olmasın diye burada
+
+    st: list[str] = []
+    if n := yerimi.kalinti():
+        st.append(f"geçici yer imi kalıntısı: {n} satır ({yerimi.dosya()}); sonraki yer imi yazımı ayıklar")
+    canli_not = kos.adim_notu_yolu(ayar)
+    try:
+        yuruyor = "# Şimdi yürüyen" in canli_not.read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        yuruyor = False
+    if yuruyor and (not kos.canli_oku(ayar) or kos.canli_bayat(ayar)):
+        st.append(f"bayat CANLI.md: 'Şimdi yürüyen' yazıyor ama koşu yok ya da bayat ({canli_not})")
+    adlar = gizlilik.oteki_adlar(ayar.kok, (ayar.ad, ayar.harita.name))
+    notlar = gizlilik.adli_notlar(ayar.harita, adlar)
+    st += [f"öteki proje adı geçiyor: {x}" for x in notlar[:AD_DOSYA_SINIRI]]
+    if len(notlar) > AD_DOSYA_SINIRI:
+        st.append(f"öteki proje adı geçiyor: {len(notlar) - AD_DOSYA_SINIRI} dosya daha")
+    return st
+
+
 def saglik(ayar: Ayar, cift: bool = False) -> list[str]:
     h = Harita.yukle(ayar)
     olaylar = olay.oku(ayar.durum_dizini)
@@ -189,6 +214,7 @@ def saglik(ayar: Ayar, cift: bool = False) -> list[str]:
 
     if kapat := arac.tara(ayar)["kapat"]:
         st.append(f"araç denetimi: {len(kapat)} kapatma adayı bağlam yiyor (yh arac denetle)")
+    st += kurulum_kalintisi(ayar)
     st += ctx_yamasi()
     st += kurulu_kopya()
     if cift:
