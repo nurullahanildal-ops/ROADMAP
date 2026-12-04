@@ -29,7 +29,7 @@ kod: MOT-KOS
     - oneri:: Dosyaları ekle; --makine maddeye makine:: yazar ve açık bırakır, sürücü yuvası alır (yerel yuva 1 de alabilir)
     - karar:: K-0268
     - kanit:: test 1435/1435 (3 atlanan dahil koşu OK) tests/test_uzak_gorunum_4a.py · dosya: motor/yolharitasi/ikinci.py · kişi: K-0268 · ruff/mypy temiz
-  - [ ] **105b** Disk: iş ağaçları ve çıktılar isteğe bağlı uzak çıktı klasörüne, test [id:: mot-kos-105b] [dependsOn:: mot-kos-105a] ^mot-kos-105b
+  - [x] **105b** Disk: iş ağaçları ve çıktılar isteğe bağlı uzak çıktı klasörüne, test [id:: mot-kos-105b] [dependsOn:: mot-kos-105a] ^mot-kos-105b
     - kaynak:: [[F-0060 Uzak makine desteği komutları ve iş yuvalarını SSH ile ikinci makineye]]
     - sade:: Ana makinenin dolan diski rahatlar.
     - dosyalar:: motor/yolharitasi/is_agaci.py, motor/yolharitasi/uzak.py, tests/test_uzak_disk_4b.py
@@ -41,6 +41,7 @@ kod: MOT-KOS
     - secenek:: Yeni kod yok: uzaktaki işlerin orada kalması yeterli; yalnız bunu sınayan test yazılıp madde kapatılsın
     - oneri:: Ayarla verilen klasöre taşı: yerel iş ağaçları senin gösterdiğin yerde açılır (ikinci disk ya da senin kurduğun ağ paylaşımı); öntanım kapalı, bir şey silinmez
     - karar:: K-0269
+    - kanit:: test 23/23 (test_uzak_disk_4b 8, is_agaci_70a, gizlilik_is_agaci_70c) + paralel 28, esdongu 11, denetci 37 OK; ruff, mypy temiz; uzak.py değişmedi (uzak ağaçlar zaten uzak çıktı klasöründe)
   - [ ] **105c** Belge: tasarım belgesinde yeni bölüm, koşu başvurusu, README iki dil; Windows SSH tuzakları; ortak bilgi kararı [id:: mot-kos-105c] [dependsOn:: mot-kos-105b] ^mot-kos-105c
     - kaynak:: [[F-0060 Uzak makine desteği komutları ve iş yuvalarını SSH ile ikinci makineye]]
     - sade:: Uzak makinenin kuruluşu ve kuralları tek yerde yazılı.

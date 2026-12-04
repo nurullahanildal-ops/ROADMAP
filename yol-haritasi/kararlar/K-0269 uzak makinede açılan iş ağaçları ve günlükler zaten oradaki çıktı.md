@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: kisi
 tarih: 2026-12-04
 dugum: mot-kos-105b
+uygulandi: 2026-12-04
 ---
 # K-0269 MOT-KOS-105b: uzak makinede açılan iş ağaçları ve günlükler zaten oradaki çıktı klasöründe. Ana makinenin diskini rahatlatmak için kalan iş yereldeki iş ağaçları ve çıktılar; ana makine uzak klasöre doğrudan yazamıyor. Nasıl yapılsın?
 

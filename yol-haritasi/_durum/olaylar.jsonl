@@ -2812,3 +2812,14 @@
 {"zaman": "2026-12-04T12:00:56+03:00", "olay": "kisi_commit", "ad": "MOT-HRT-9", "sha": "2619618c", "dosya": 1}
 {"zaman": "2026-12-04T12:00:57+03:00", "olay": "kisi_commit", "ad": "MOT-KOS-105a", "sha": "8afe5f5e", "dosya": 2}
 {"zaman": "2026-12-04T12:00:57+03:00", "olay": "kisi_commit", "ad": "MOT-KOS-67b", "sha": "5fae4405", "dosya": 1}
+{"zaman": "2026-12-04T12:00:57+03:00", "olay": "kisi_commit", "ad": "harita notları", "sha": "2a3e0157", "dosya": 15}
+{"zaman": "2026-12-04T12:05:59+03:00", "olay": "devir", "model": "sonnet", "sohbet": "YENİ", "siradaki": "mot-kos-105b"}
+{"zaman": "2026-12-04T12:06:35+03:00", "olay": "basla", "id": "mot-kos-105b", "zorla": null, "oturum": "9c7d6b13-4800-4aa4-9643-bbce9452655d", "cakisma_onayli": null}
+{"zaman": "2026-12-04T12:09:43+03:00", "olay": "bitti", "id": "mot-kos-105b", "kanit": "test 23/23 (test_uzak_disk_4b 8, is_agaci_70a, gizlilik_is_agaci_70c) + paralel 28, esdongu 11, denetci 37 OK; ruff, mypy temiz; uzak.py değişmedi (uzak ağaçlar zaten uzak çıktı klasöründe)", "tur": ["test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-12-04T12:09:54+03:00", "olay": "devir", "model": "sonnet", "sohbet": "YENİ", "siradaki": "mot-kos-105c"}
+{"zaman": "2026-12-04T12:10:01+03:00", "olay": "devir", "model": "sonnet", "sohbet": "YENİ", "siradaki": "mot-kos-105c"}
+{"zaman": "2026-12-04T12:10:09+03:00", "olay": "ekle", "id": "mot-kos-110", "ust": null, "bulundu": "MOT-KOS-105b"}
+{"zaman": "2026-12-04T12:10:21+03:00", "olay": "devir", "model": "sonnet", "sohbet": "YENİ", "siradaki": "mot-kos-105c"}
+{"zaman": "2026-12-04T12:11:04+03:00", "olay": "commit_gizli", "dosya": ["tests/test_dis_eylem_2a.py"]}
+{"zaman": "2026-12-04T12:11:05+03:00", "olay": "kisi_commit", "ad": "MOT-KOS-105b", "sha": "f3c77e02", "dosya": 2}
+{"zaman": "2026-12-04T12:11:05+03:00", "olay": "kisi_commit", "ad": "MOT-KOS-4", "sha": "e79a77cb", "dosya": 1}
