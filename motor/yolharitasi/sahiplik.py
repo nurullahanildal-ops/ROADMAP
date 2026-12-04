@@ -208,6 +208,33 @@ def devralinacak(ayar: Ayar, h: Harita, m: Madde, oturum: str | None = None) -> 
     return sahip if sahip != sid else None
 
 
+def kilitli_birak(
+    ayar: Ayar, h: Harita, oturum: str | None = None, saat: Callable[[], float] = time.time
+) -> list[str]:
+    """Sahibi kapanmış `[/]` yapraklar öteki işleri çakışma kapısında kilitler (iki sahipsiz madde birbirini bekler,
+    `--devral` çakışmayı geçmez). Koşu bunda durmaz: böyle madde `[?]` olur, zorla sahiplik kişiye soru gider
+    (`yh sor bekleyen_sorular`); sıra başka maddeyle sürer. Canlı oturumun işine ve bu oturumunkine dokunulmaz.
+    Dönüş: askıya alınan kodlar."""
+    from . import islem
+
+    sid = kimlik() if oturum is None else oturum
+    olaylar = olay.oku(ayar.durum_dizini)
+    s = sahipler(olaylar)
+    kodlar: list[str] = []
+    for x in yapilanlar(h):
+        sahip = s.get(x.id, "")
+        if sahip == sid or not kapanmis(ayar, sahip, olaylar, saat):
+            continue
+        islem._kutu(ayar, x.id, " ")
+        olay.yaz(ayar.durum_dizini, "kos_geri_birakildi", id=x.id, neden="sahibi kapanmış, çakışma kilidi")
+        islem.sorun(
+            ayar, x.id, f"{x.kod}: sahibi kapanmış, başka işleri kilitliyor; sahipliği zorla alalım mı?", "karar",
+            belirti="gözetimsiz koşu sahibi kapanmış [/] işte durmadı; sıradakine geçti",
+        )
+        kodlar.append(x.kod)
+    return kodlar
+
+
 def sec(
     ayar: Ayar, h: Harita, otomatik: bool = False, oturum: str | None = None, devral: bool = False
 ) -> tuple[Madde | None, str | None]:

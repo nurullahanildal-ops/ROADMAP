@@ -1524,6 +1524,9 @@ def sonraki(
     from . import sahiplik
 
     m, oturum_engeli = sahiplik.sec(ayar, h, otomatik=True, devral=zorla)  # EKL-KUR-3d: başka oturumun canlı [/] işi
+    if oturum_engeli and not zorla and sahiplik.kilitli_birak(ayar, h, saat=saat):  # koşu durmaz, kilitli iş soruya gider
+        h = Harita.yukle(ayar)
+        m, oturum_engeli = sahiplik.sec(ayar, h, otomatik=True, devral=zorla)
     if oturum_engeli:
         return _dur(oturum_engeli + " · sahibi kapandıysa: yh kos sonraki --zorla")
     if m is None:

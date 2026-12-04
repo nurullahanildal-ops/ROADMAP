@@ -66,6 +66,19 @@ class OturumBasinaTekTesti(KasaTesti):
         with self.assertRaisesRegex(YhHata, "sahibi kapanmış, önce onu devral \\(yh basla BE-SES-2\\)"):
             islem.basla(self.ayar, "be-ses-3", zorla=True, oturum="B")
 
+    def test_kilitli_birak_sahibi_kapanmis_isi_soruya_alir_sirayi_acar(self) -> None:
+        islem.basla(self.ayar, "be-ses-2", oturum="A")
+        olay.yaz(self.ayar.durum_dizini, sahiplik.KAPANDI, oturum="A", id="be-ses-2")
+        self.assertEqual(sahiplik.kilitli_birak(self.ayar, self.harita(), "B"), ["BE-SES-2"])
+        self.assertEqual(self.harita().madde("be-ses-2").kutu, "?", "madde kişiye soru oldu")
+        self.assertEqual(islem.basla(self.ayar, "be-ses-3", zorla=True, oturum="B").kutu, "/", "sıra açıldı")
+
+    def test_kilitli_birak_canli_ve_kendi_isine_dokunmaz(self) -> None:
+        islem.basla(self.ayar, "be-ses-2", oturum="A")
+        self.assertEqual(sahiplik.kilitli_birak(self.ayar, self.harita(), "B"), [], "A canlı")
+        self.assertEqual(sahiplik.kilitli_birak(self.ayar, self.harita(), "A"), [], "kendi işi")
+        self.assertEqual(self.harita().madde("be-ses-2").kutu, "/")
+
     def test_kapanmis_olcutu(self) -> None:
         ayar = self.ayar
         simdi = time.time()
