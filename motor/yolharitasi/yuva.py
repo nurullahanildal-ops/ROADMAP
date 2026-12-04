@@ -2,6 +2,7 @@
 
 - yuva başına oturum: `yuva-K`; `basla` / `devral` olaylarındaki `oturum` alanı bu olur, sahiplik (`sahiplik.sahipler`) maddeyi
   yuvaya bağlar. İşçi sürecine `CLAUDE_CODE_SESSION_ID=yuva-K` verilir (`oturum_ortami`).
+- uzak yuva (MOT-KOS-104a): oturum `<makine>-yuva-K`; K yerel yuvalarla ortak sayılır, sahiplik / çakışma kuralı aynıdır.
 - `kos_canli.json` içinde `yuvalar: {"K": {madde alanları + oturum}}`. Tek madde bölümü (`madde`) paralel = 1 iken eskisi gibi
   yazılır; yuva yazılmazsa dosya biçimi ve durum satırları bugünküyle aynıdır.
 - Yazanlar farklı iş parçacıklarıdır: oku-değiştir-yaz tek kilit altında."""
@@ -20,23 +21,44 @@ from typing import Any
 from . import kos
 from .ayar import Ayar
 from .bicim import Madde
+from .makine import AD_BICIMI
 
 ONEK = "yuva-"
 _KILIT = threading.RLock()
 _HESAP: dict[int, Path] = {}  # MOT-KOS-72c: yuvanın şu anki işçisinin hesabı (CLAUDE_CONFIG_DIR)
 
 
-def oturum_adi(k: int) -> str:
-    """Yuva K'nın oturum kimliği (sahiplikte `oturum` alanı)."""
-    return f"{ONEK}{int(k)}"
+def oturum_adi(k: int, makine: str = "") -> str:
+    """Yuva K'nın oturum kimliği (sahiplikte `oturum` alanı): yerelde `yuva-K`, uzakta `<makine>-yuva-K` (MOT-KOS-104a)."""
+    if not makine:
+        return f"{ONEK}{int(k)}"
+    if not AD_BICIMI.fullmatch(makine):
+        raise ValueError(f"makine adı geçersiz: {makine!r}")
+    return f"{makine}-{ONEK}{int(k)}"
+
+
+def _ayir(oturum: str) -> tuple[str, int] | None:
+    """Oturum adı → (makine, K); yerelde makine boş. Yuva adı değilse None."""
+    bas, ayrac, s = oturum.rpartition(ONEK)
+    if not ayrac or not s.isdigit():
+        return None
+    if not bas:
+        return "", int(s)
+    if not bas.endswith("-") or not AD_BICIMI.fullmatch(bas[:-1]):
+        return None
+    return bas[:-1], int(s)
 
 
 def yuva_no(oturum: str) -> int | None:
-    """`yuva-K` ise K, değilse None."""
-    if not oturum.startswith(ONEK):
-        return None
-    s = oturum[len(ONEK) :]
-    return int(s) if s.isdigit() else None
+    """`yuva-K` ya da `<makine>-yuva-K` ise K, değilse None."""
+    a = _ayir(oturum)
+    return None if a is None else a[1]
+
+
+def yuva_makinesi(oturum: str) -> str | None:
+    """Uzak yuvada makine adı, yerel yuvada boş; yuva adı değilse None."""
+    a = _ayir(oturum)
+    return None if a is None else a[0]
 
 
 OTO_TAVAN = 3  # `[kos] paralel = "oto"` iken varsayılan tavan (`[kos] tavan` ile değişir)
@@ -132,7 +154,41 @@ def limit_tavani(ayar: Ayar, tavan: int, simdi: float | None = None, etiket: str
     return tavan, ""
 
 
+def kota_notu(ayar: Ayar, simdi: float | None = None) -> str:
+    """MOT-KOS-104e: açık uzak makinelerin kota durumu; özellik kapalıysa boş. Süre sınırı ve paralel tavanı yerelle
+    ortaktır (K-0261); uzak makine yerel hesaplardan birini kullanıyorsa kota artmaz, ayrı hesabın limiti o hesaptan
+    okunur. Bozuk makine ayarı burada hata vermez (koşu açılışı verir)."""
+    from . import uzak_yuva
+    from .hata import YhHata
+
+    try:
+        makineler = {m.ad: m for m in uzak_yuva.dagit(ayar).values()}
+    except (YhHata, OSError):
+        return ""
+    if not makineler:
+        return ""
+    yerel = {kos.hesap_etiketi(), *(kos._etiket(d.name) for d in kos.hesap_dizinleri(ayar)[0])}
+    t = time.time() if simdi is None else simdi
+    parca = []
+    for ad, m in makineler.items():
+        et = uzak_yuva.hesap_etiketi(m)
+        if not et or et in yerel:
+            parca.append(f"uzak {ad}: aynı hesap, kota artmaz")
+        elif kos.limit_doldu(ayar, t, et):
+            parca.append(f"uzak {ad}: ayrı hesap {et} limiti dolu, yuva yerelde")
+        else:
+            parca.append(f"uzak {ad}: ayrı hesap {et}, limit o hesaptan")
+    return "; ".join(parca)
+
+
 def genislik_neden(ayar: Ayar) -> tuple[int, str]:
+    """`genislik_taban` + uzak makine açıksa kota notu (MOT-KOS-104e)."""
+    n, neden = genislik_taban(ayar)
+    kota = kota_notu(ayar)
+    return n, f"{neden} · {kota}" if kota else neden
+
+
+def genislik_taban(ayar: Ayar) -> tuple[int, str]:
     """(yuva sayısı, neden). Açık sayı kişinin seçimidir, sınamasız da geçerli. Oto: sınama geçtiyse tavan (limit
     duyarlı, MOT-KOS-75c), yoksa 1."""
     if not oto_mu(ayar):
@@ -153,7 +209,7 @@ def genislik_neden(ayar: Ayar) -> tuple[int, str]:
 
 def genislik(ayar: Ayar) -> int:
     """`[kos] paralel` (en az 1) ya da oto kipte tavan / 1."""
-    return genislik_neden(ayar)[0]
+    return genislik_taban(ayar)[0]
 
 
 def _yuvalar(v: dict[str, Any]) -> dict[str, Any]:
@@ -164,8 +220,10 @@ def _yuvalar(v: dict[str, Any]) -> dict[str, Any]:
     return y
 
 
-def ac(ayar: Ayar, k: int, m: Madde, model: str, efor: str, yer: str, saat: Callable[[], float] = time.time) -> None:
-    """Yuva K'ya madde yerleştir. Aynı madde sürerse başlangıç ve adım sayısı korunur."""
+def ac(
+    ayar: Ayar, k: int, m: Madde, model: str, efor: str, yer: str, saat: Callable[[], float] = time.time, makine: str = ""
+) -> None:
+    """Yuva K'ya madde yerleştir. Aynı madde sürerse başlangıç ve adım sayısı korunur. `makine`: uzak yuva (MOT-KOS-104a)."""
     with _KILIT:
         v = kos.canli_oku(ayar)
         y = _yuvalar(v)
@@ -179,7 +237,8 @@ def ac(ayar: Ayar, k: int, m: Madde, model: str, efor: str, yer: str, saat: Call
             "model": model,
             "efor": efor,
             "yer": yer,
-            "oturum": oturum_adi(k),
+            "oturum": oturum_adi(k, makine),
+            **({"makine": makine} if makine else {}),
             "hesap": kos.hesap_etiketi(),
             "baslangic": onceki.get("baslangic", simdi) if ayni and isinstance(onceki, dict) else simdi,
             "adim": int(onceki.get("adim") or 0) if ayni and isinstance(onceki, dict) else 0,
@@ -259,7 +318,12 @@ def ozet_yaz(
 ) -> None:
     """MOT-KOS-77a: sürücü her dolumda kaç ajanın çalıştığını ve nedenini canlı kayda yazar. `bos`: yuva boş kaldıysa
     sürücünün dönüşü (çakışmasız hazır iş yok, seri iş …)."""
+    kota = kota_notu(ayar, saat())
+    if kota:  # MOT-KOS-104e: not ayrı alanda; uzun tavan nedeni onu kırpmaz
+        neden = neden.split(" · uzak ", 1)[0]
     kayit = {"n": int(n), "calisan": int(calisan), "neden": neden[:120], "bos": _bos_nedeni(bos) if bos else ""}
+    if kota:
+        kayit["kota"] = kota[:200]
     with _KILIT:
         v = kos.canli_oku(ayar)
         if v.get("genislik") == kayit:
@@ -282,6 +346,8 @@ def ozet(ayar: Ayar) -> str:
         p.append(str(g["neden"]))
     if c < n and g.get("bos"):
         p.append(f"boş: {g['bos']}")
+    if g.get("kota"):
+        p.append(str(g["kota"]))
     return " · ".join(p)
 
 
