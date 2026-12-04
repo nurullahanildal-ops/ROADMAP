@@ -2324,6 +2324,22 @@ def duraklat_bekcisi(ayar: Ayar, p: Any, bitti: Any, aralik: float = 1.0, saat: 
     return False
 
 
+# MOT-PRJ-5a (F-0062): başka proje oturumundan `yh --kok <motor> kos`. Bu değişkenler çağıran oturumun projesini gösterir;
+# hedefe taşınırsa işçinin `yh` komutları ve kancaları sürücünün haritasına bakar.
+CAGIRAN_PROJE_ORTAMI = ("YH_KOK", "CLAUDE_PROJECT_DIR")
+
+
+def hedef_ortami(temel: dict[str, str]) -> dict[str, str]:
+    """Hedef kökte açılan sürücü / işçi ortamı: çağıran projeyi gösteren değişkenler düşer; motor kodu `PYTHONPATH`in
+    sonuna eklenir (hedefte kurulu olmasa da `-m yolharitasi` bulunur, hedefin kendi girdileri önce gelir)."""
+    ortam = {k: v for k, v in temel.items() if k not in CAGIRAN_PROJE_ORTAMI}
+    motor = str(Path(__file__).resolve().parents[1])
+    yollar = [y for y in ortam.get("PYTHONPATH", "").split(os.pathsep) if y]
+    if motor not in yollar:
+        ortam["PYTHONPATH"] = os.pathsep.join([*yollar, motor])
+    return ortam
+
+
 def claude_calistir(ayar: Ayar, istem: str, model: str, efor: str, yuva: int | None = None) -> tuple[int, str]:
     """Yeni bir `claude -p` oturumu: istem stdin'den, model ve efor paketten. `[kos] hesaplar` varsa seçili hesabın
     `CLAUDE_CONFIG_DIR`iyle başlar. `[kos] hafif` (varsayılan true) hafif bayrakları ekler."""
@@ -2337,6 +2353,7 @@ def claude_calistir(ayar: Ayar, istem: str, model: str, efor: str, yuva: int | N
         ortam["CLAUDE_CODE_SESSION_ID"] = yuva_modeli.oturum_adi(yuva)
     else:
         ortam = oturum_ortami(hesap_sec(ayar))
+    ortam = hedef_ortami(ortam)
     import threading
 
     try:
@@ -2931,7 +2948,7 @@ def _surucu_baslat(komut: list[str], gunluk: Path) -> int:
     """Sürücüyü bu sohbetten bağımsız süreçte başlat (sohbet kapansa da sürer)."""
     import sys
 
-    ortam = dict(os.environ)
+    ortam = hedef_ortami(dict(os.environ))
     ortam.pop("CLAUDE_CODE_SESSION_ID", None)  # sürücü ana sohbetin oturumu değil; alt oturumlar kendi kimliğini alır
     ortam["YH_KOS_SURUCU"] = "1"
     ortam["PYTHONPATH"] = str(Path(__file__).resolve().parents[1]) + os.pathsep + ortam.get("PYTHONPATH", "")
@@ -2943,7 +2960,8 @@ def _surucu_baslat(komut: list[str], gunluk: Path) -> int:
         ek["start_new_session"] = True
     with gunluk.open("ab") as g:
         s = subprocess.Popen(  # noqa: S603
-            [sys.executable, *komut],
+            [sys.executable, "-P", *komut],  # -P: hedef kökteki dosyalar motorun modüllerini gölgelemez
+            cwd=komut[komut.index("--kok") + 1] if "--kok" in komut else None,  # sürücü hedef kökte (MOT-PRJ-5a)
             stdin=subprocess.DEVNULL,
             stdout=g,
             stderr=subprocess.STDOUT,
