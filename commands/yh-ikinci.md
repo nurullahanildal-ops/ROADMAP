@@ -7,6 +7,9 @@ argument-hint: "KOD [--onay]"
 
 - Kod yoksa iş alma: tek satır "Hangi madde? `/yh-ikinci KOD`" ver, `yh kos durum` çıktısındaki canlı işi ekle, dur. Bu sohbet
   kendiliğinden iş almaz: ID'siz `yh basla` / `yh kos sonraki` canlı koşu sürerken reddedilir.
+- Girdide `--makine AD` varsa: yalnız `yh ikinci KOD --makine AD` çalıştır, çıkan satırı ver, dur. Çıkış 0: maddeye
+  `makine:: AD` yazıldı, madde açık kaldı; işi sürücünün yuvası alır (yerel yuva 1 de alabilir). Bu sohbette işe başlama.
+  Çıkış 1 `RED: …`: madde ya da makine uygun değil.
 - `yh ikinci KOD` (girdide `--onay` varsa ekle) çalıştır:
   - çıkış 1 `RED: …` (madde yok / bitmiş, canlı işin kendisi, üstü ya da altı): satırı olduğu gibi ver, dur.
   - çıkış 2 `UYARI …` (aynı alan, ortak dosya, bağımlılık): satırı ver, kişiye sor: başlasın mı (`/yh-ikinci KOD --onay`) ya da
