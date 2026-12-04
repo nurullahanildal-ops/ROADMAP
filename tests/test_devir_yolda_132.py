@@ -1,9 +1,10 @@
 from __future__ import annotations
 
+import shutil
 from unittest import mock
 
 from tests.ornek import KasaTesti
-from yolharitasi import devir, olay
+from yolharitasi import devir, islem, olay, suzgec
 
 
 class DevirYoldaTesti(KasaTesti):
@@ -40,3 +41,35 @@ class DevirYoldaTesti(KasaTesti):
         )
         self.assertEqual(len(s), 1)
         self.assertIn("açık engel", s[0])
+
+
+class DevirYoldaSoruTesti(KasaTesti):
+    """MOT-KOS-110: koşuda sorulan soru cevaplanınca ya da madde kapanınca kartın `Yolda` satırından düşer."""
+
+    def setUp(self) -> None:
+        super().setUp()
+        shutil.rmtree(self.ayar.harita / "alanlar")
+        islem.alan_ac(self.ayar, "BE-KOS", "Yürütücü", "BE")
+        self.bir = islem.ekle(self.ayar, "BE-KOS", "Birinci iş", alanlar={"sade": "Birinci iş düzgün"})
+        olay.yaz(self.ayar.durum_dizini, "kos_sur_basla")
+        olay.yaz(self.ayar.durum_dizini, "kos_kaydet", id=self.bir, sonuc="soru")
+
+    def yolda(self) -> list[str]:
+        with mock.patch("yolharitasi.git.commitlenmemis", return_value=[]):
+            kart = devir.kart(self.ayar, yaz=False)
+        return [s for s in kart.splitlines() if s.startswith("Yolda")]
+
+    def test_bekleyen_soru_gorunur(self) -> None:
+        islem._kutu(self.ayar, self.bir, "?")
+        s = self.yolda()
+        self.assertEqual(len(s), 1)
+        self.assertIn("kişiden cevap bekleniyor", s[0])
+
+    def test_cevaplanan_soru_dusar(self) -> None:
+        islem._kutu(self.ayar, self.bir, "?")
+        suzgec.cevap(self.ayar, self.bir, "evet")
+        self.assertEqual(self.yolda(), [])
+
+    def test_kapanan_madde_sorusu_dusar(self) -> None:
+        islem._kutu(self.ayar, self.bir, "x")
+        self.assertEqual(self.yolda(), [])
