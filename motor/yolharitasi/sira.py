@@ -50,6 +50,12 @@ def onayli(m: Madde) -> bool:
     return onay_cevabi_mi(_onay_cevabi(v))
 
 
+def dis_eylem(m: Madde) -> bool:
+    """`tur:: dis_eylem`: yayın, paylaşım, para, hesap, gönderim gibi dışa giden iş (F-0057). Kişi onayı (`onay::`) olmadan
+    otomatik yürümez; kapı kişi sorusuna döner."""
+    return sade(m.deger("tur") or "").strip().replace("-", "_").replace(" ", "_") == "dis_eylem"
+
+
 def elle_oturum(m: Madde) -> bool:
     """Madde yalnız kişinin açık izin verdiği etkileşimli oturumda yapılır: `oturum:: elle` ya da onay cevabı
     "ayrı oturum / açık izin" diyor. Gözetimsiz sürücü onay olsa da almaz (S-0032)."""
@@ -89,6 +95,8 @@ def kapi(h: Harita, m: Madde, otomatik: bool = False) -> str | None:
     kisi = m.deger("kisi")
     if kisi:
         return f"kapı: kişi ({kisi})"
+    if dis_eylem(m):
+        return "kapı: kişi (dış eylem, onay yok)"  # yürüyen koşu bunu `[?]` + kutu sorusuna çevirir (askiya_al)
     korunan = korunan_kapisi(h, m)
     if korunan:
         return korunan
