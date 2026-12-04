@@ -1,0 +1,22 @@
+[
+  {"query": "aklıma bir fikir geldi: uygulamaya karanlık tema ekleyelim. Notunu al, plan için gereken soruları sor, sonra haritaya yerleştir", "should_trigger": true},
+  {"query": "yeni fikir: kullanıcılar raporlarını PDF olarak indirebilsin. Benzer açık kaynak çözümlere bak, araştır ve plana koy", "should_trigger": true},
+  {"query": "şunu ekleyelim: her gece otomatik yedek alınsın. Plana koymadan önce bana netleştirme soruları sor", "should_trigger": true},
+  {"query": "çoklu dil desteği düşünüyorum; neye ihtiyaç var, başkaları nasıl yapmış araştır ve yol haritasına iş olarak yerleştir", "should_trigger": true},
+  {"query": "fikir notu: bildirimler e-postayla da gitsin. Bunu fikir olarak kaydet, değerlendir, uygunsa haritaya bağla", "should_trigger": true},
+  {"query": "kafamda yarım bir fikir var, mobil uygulama çevrimdışı da çalışsın; olgunlaştırmama yardım et, sonra plana ekle", "should_trigger": true},
+  {"query": "rakip uygulamada gördüğüm toplu düzenleme özelliğini bizim projeye de alalım mı? Araştır, karar için gerekenleri sor", "should_trigger": true},
+  {"query": "yeni bir modül fikri: fatura okuma. Kapsamını, boyutunu ve plandaki hangi alana gireceğini birlikte belirleyelim", "should_trigger": true},
+  {"query": "kullanıcı geri bildiriminden bir öneri çıktı: arama sonuçları filtrelenebilsin. Bunu fikir kartı yap ve plana bağla", "should_trigger": true},
+  {"query": "şöyle bir şey olsa güzel olur: proje panosunda haftalık ilerleme grafiği. Fikir olarak al, araştır, haritada yerini bul", "should_trigger": true},
+  {"query": "yeni mobil uygulamam için 10 tane akılda kalıcı isim fikri ver", "should_trigger": false},
+  {"query": "bir doğum günü partisi için eğlenceli etkinlik fikirleri öner", "should_trigger": false},
+  {"query": "karanlık temayı CSS değişkenleriyle nasıl uygularım? Örnek kod ver", "should_trigger": false},
+  {"query": "haritadaki sıradaki iş ne? hangi maddeden devam etmeliyim", "should_trigger": false},
+  {"query": "bu fonksiyona tip açıklamaları ekleyelim, mypy strict geçsin", "should_trigger": false},
+  {"query": "requirements.txt dosyasına pandas'ı ekleyelim ve kurulum komutunu yaz", "should_trigger": false},
+  {"query": "Leaflet ile web sayfasına etkileşimli bir harita ekle, işaretçiye tıklayınca açılır pencere çıksın", "should_trigger": false},
+  {"query": "blogum için 'uzaktan çalışmanın görünmeyen maliyetleri' konulu bir yazı taslağı hazırla", "should_trigger": false},
+  {"query": "şu iş fikrinin pazar büyüklüğünü kabaca hesapla: evcil hayvan sahiplerine aylık abonelik kutusu", "should_trigger": false},
+  {"query": "yeni özellik için feature/karanlik-tema adında bir git dalı aç ve ona geç", "should_trigger": false}
+]

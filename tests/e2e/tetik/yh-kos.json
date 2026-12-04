@@ -1,0 +1,22 @@
+[
+  {"query": "ben uyurken plan kendi kendine ilerlesin; gece koşusunu başlat, limit dolarsa beklesin ama durmasın", "should_trigger": true},
+  {"query": "haritadaki hazır işleri sırayla alt ajanlarla yürüt, ben bir şey yazana kadar durma", "should_trigger": true},
+  {"query": "koşu ne durumda? kaç madde bitti, şu an hangi iş yürüyor, izle", "should_trigger": true},
+  {"query": "bütün gece çalışacak şekilde yol haritası koşusunu aç; kullanım limitine takılırsa bekleyip kaldığı yerden sürsün", "should_trigger": true},
+  {"query": "gündüz koşusunu aç: ben bilgisayar başındayken sıradaki maddeleri tek tek yapsın", "should_trigger": true},
+  {"query": "planda hazır bekleyen maddeleri otomatik yürütmeye başla, bana soru gerekene kadar durma", "should_trigger": true},
+  {"query": "koşu hızını 2'ye al, aynı anda iki iş yürüsün", "should_trigger": true},
+  {"query": "dün geceki koşu sabaha kadar ne yaptı, hâlâ yürüyor mu? durumunu göster", "should_trigger": true},
+  {"query": "planı baştan sona otomatik yürütmek istiyorum; işleri ajan zincirine ver, kanıtla kapatsınlar", "should_trigger": true},
+  {"query": "akşam çıkıyorum; ben yokken yol haritasındaki işler kendiliğinden yapılsın", "should_trigger": true},
+  {"query": "sabah koşusu için haftada üç gün, 5 km'lik bir antrenman programı hazırla", "should_trigger": false},
+  {"query": "bu Python betiğini her gece 02:00'de çalışacak şekilde Windows Görev Zamanlayıcı'ya ekle", "should_trigger": false},
+  {"query": "GitHub Actions'ta her push'ta testleri koşan bir iş akışı dosyası yaz", "should_trigger": false},
+  {"query": "npm run dev hâlâ çalışıyor mu kontrol et, 3000 portu açık mı", "should_trigger": false},
+  {"query": "bu uzun süren veri işleme betiğini arka planda çalıştır, bitince bana haber ver", "should_trigger": false},
+  {"query": "nerede kaldık? en son hangi işi yapıyordum", "should_trigger": false},
+  {"query": "yeni fikir: koşucular için mesafe ve tempo takibi yapan bir uygulama yapalım", "should_trigger": false},
+  {"query": "API hız limitine takılınca bekleyip yeniden deneyen bir fonksiyon yaz (üstel geri çekilme)", "should_trigger": false},
+  {"query": "Docker konteynerlerimin durumunu ve son 50 log satırını göster", "should_trigger": false},
+  {"query": "bu while döngüsü neden sonsuza kadar koşuyor, durmuyor? kodu incele", "should_trigger": false}
+]
