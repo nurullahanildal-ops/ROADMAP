@@ -151,13 +151,14 @@ def gizli_tara(yerel: Path, git: Any) -> list[str]:
     terim = gizlilik.terimler(yerel)
     kamu = gizlilik.kamu_kimligi(yerel)
     ev_adi = gizlilik._ev_adi()
+    acik = gizlilik.serbest(yerel)
     k, c = git(yerel, ["grep", "-I", "-n", "--no-color", "-e", ".", "HEAD"])
     if k == 0:
         for satir in c.splitlines():
             m = _GREP_SATIR.match(satir)
             if not m or m.group(1) in gorulen:
                 continue
-            for tur, _parca in gizlilik.satir_denetle(m.group(3), terim, ev_adi, kamu):
+            for tur, _parca in gizlilik.satir_denetle(m.group(3), terim, ev_adi, kamu, acik):
                 bulgu.append(f"{m.group(1)}: içerik {tur} (satır {m.group(2)})")
                 gorulen.add(m.group(1))
                 break
