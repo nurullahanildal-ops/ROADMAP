@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import contextlib
+import json
 import os
 import sys
 from collections.abc import Callable
@@ -511,6 +512,16 @@ def _ayristirici() -> argparse.ArgumentParser:
         help="yarım hat zinciri: öneri tek onay turuna ertelenir, adım zincir kaydına yazılır",
     )
     k.add_argument("--dugum", default="", help="--tur: onay turunun kurulum maddesi (yoksa yarım kurulum maddesi)")
+    k = alt.add_parser("makine", help="uzak makine: denetle (salt okur) | kur (kişi onayıyla) (MOT-KOS-102c/d)")
+    k.add_argument("eylem", choices=("denetle", "kur"))
+    k.add_argument("ad", help="makineler.toml içindeki makine adı")
+    k.add_argument("--onay", action="store_true", help="kur: kişi onayı; yoksa yalnız ne yapılacağı yazılır")
+    k = alt.add_parser("uzak", help="komutu uzak makinede ayrı çalışma ağacında koş: yh uzak <makine> -- <komut> (MOT-KOS-103a)")
+    k.add_argument("makine", help="makineler.toml içindeki makine adı")
+    k.add_argument("--ad", default="", help="koşu adı (dal yh/uzak/<ad>, günlük <ad>.log); varsayılan zaman damgası")
+    k.add_argument("--sure", type=float, default=3600.0, help="uzak koşu üst süresi, saniye (varsayılan 3600)")
+    k.add_argument("--gizli-izin", action="store_true", help="gizli bilgi bulgusuna kişi onayı verildi (103b); yoksa dal itilmez")
+    k.add_argument("komut", nargs="*", help="uzakta koşacak komut (önüne `--` koy)")
     alt.add_parser("durum-satiri", help="statusLine için tek satır: kos canlı durumu ya da yüzde + sıradaki (F-0008)")
     k = alt.add_parser("hat", help="başlangıç hattı: aşamalar + kod kapısı (F-0001)")
     eylemler = ["kur", "durum", "skill", "benzer", "indirme", "dallar", "kararlar", "planlar", "test", "hesap", "risk"]
@@ -568,6 +579,9 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("--neden", default="")
     k.add_argument("--ag", choices=("izinli", "sor", "kapali"))
     k.add_argument("--oncelik", default="", choices=("", "hemen", "normal"), help="fikir önceliği (oncelik F-nnnn)")
+    k.add_argument("--json", action="store_true", help="baslat: adımı JSON olarak yaz (başsız sürücü)")
+    k.add_argument("--ajan", default="", help="baslat: sürücüyü başlatan dış ajanın adı")
+    k.add_argument("--soru-turu", action="store_true", help="baslat: notta eksik bilgileri kişiye kutudan sor")
     return p
 
 
@@ -939,6 +953,10 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
             print(f"{'kuru: ' if a.kuru else ''}{len(kms)} kilometre, {oz['madde']} madde · {', '.join(kms)}")
     elif a.komut == "arac":
         return _arac_denetle(a, ayar)
+    elif a.komut == "makine":
+        return _makine_denetle(a, ayar)
+    elif a.komut == "uzak":
+        return _uzak_kos(a, ayar)
     elif a.komut == "teshis":
         import json
 
@@ -1349,6 +1367,14 @@ def _fikir(a: argparse.Namespace, ayar: Ayar, fikir: Any) -> int:
     e = a.eylem
     if e == "arastir":
         print(f"{fikir.arastir(ayar, a.hedef).id}: arastiriliyor")
+    elif e == "baslat":
+        from . import surucu
+
+        print(json.dumps(surucu.baslat(ayar, a.hedef, a.ajan, soru_turu=a.soru_turu), ensure_ascii=False))
+    elif e == "surdur":
+        from . import surucu
+
+        print(json.dumps(surucu.surdur(ayar, a.hedef), ensure_ascii=False))
     elif e == "dogrula":
         r = fikir.dogrula(ayar, a.hedef, ag=a.ag)
         print(f"{r['fikir']}: {r['durum']}" + (" · ağdan doğrulanmadı" if r["dogrulanmadi"] else ""))
@@ -1518,6 +1544,9 @@ def calistir(argv: list[str]) -> int:
     ayar = _ayar(a)
     from . import kuyruk
 
+    if a.komut == "fikir" and a.eylem == "surdur" and kuyruk.surucu_canli(ayar):  # MOT-BAS-146
+        print(json.dumps(kuyruk.fikir_durumu(ayar, a.hedef), ensure_ascii=False))
+        return 0
     if a.komut in kuyruk.YAZAN_KOMUTLAR and kuyruk.kuyruga_girer(argv) and kuyruk.surucu_canli(ayar):
         kuyruk.ekle(ayar, argv)
         print("kuyruğa alındı, sürücü bitince uygulanır (yh kos durum)")
@@ -1626,6 +1655,47 @@ def _bitis_bak(ayar: Ayar) -> None:
 
     if metin := bitis.kendiliginden(ayar):
         print(metin)
+
+
+def _makine_denetle(a: argparse.Namespace, ayar: Ayar) -> int:
+    """`yh makine denetle <ad>` (MOT-KOS-102c): uzak makinede SSH, git, Python, Node, claude, yh denetimi; salt okur."""
+    from . import makine
+
+    tum = makine.oku(makine.dosya_yolu())
+    m = tum.get(a.ad)
+    if m is None:
+        var = f" (var: {', '.join(tum)})" if tum else ""
+        raise YhHata(f"makine `{a.ad}` {makine.DOSYA_ADI} dosyasında tanımlı değil{var}")
+    if a.eylem == "kur":
+        if not a.onay:
+            print(f"makine {m.ad} kurulumu şunları yapar:")
+            for x in makine.kur_plani(m):
+                print(f"  - {x}")
+            print("onaylıyorsan aynı komutu `--onay` ile çalıştır (tekrar çalıştırmak zarar vermez).")
+            return 0
+        adimlar = makine.kur(m, ayar.kok)
+        print(makine.kur_raporu(m, adimlar))
+        return 0 if not any(x.durum in ("hata", "kisiye") for x in adimlar) else 1
+    b = makine.denetle(m)
+    print(makine.rapor(m, b))
+    return 0 if all(x.tamam for x in b) else 1
+
+
+def _uzak_kos(a: argparse.Namespace, ayar: Ayar) -> int:
+    """`yh uzak <makine> -- <komut>` (MOT-KOS-103a): dal uzağa, ayrı çalışma ağacında koşu, özet + çıkış kodu."""
+    from . import makine, uzak
+
+    tum = makine.oku(makine.dosya_yolu())
+    m = tum.get(a.makine)
+    if m is None:
+        var = f" (var: {', '.join(tum)})" if tum else ""
+        raise YhHata(f"makine `{a.makine}` {makine.DOSYA_ADI} dosyasında tanımlı değil{var}")
+    parcalar = list(a.komut)
+    if parcalar and parcalar[0] == "--":
+        parcalar = parcalar[1:]
+    s = uzak.calistir(m, ayar.kok, " ".join(parcalar), ad=a.ad or None, zaman=a.sure, izin=a.gizli_izin)
+    print(uzak.rapor(m, s))
+    return 0 if s.tamam else 1
 
 
 def _arac_denetle(a: argparse.Namespace, ayar: Ayar) -> int:
@@ -1909,6 +1979,8 @@ def _calistir(a: argparse.Namespace, ayar: Ayar) -> int:
         ip = dosya_tahmin.ipucu(ayar, h, m)  # MOT-KOS-68b: dosya listesi yoksa tahmin söylenir
         if ip:
             print(f"  {ip}")
+        if uy := islem.kararsiz_dosya_uyari(a.baslik, alanlar.get("dosyalar", "")):
+            print(f"  {uy}")
     elif a.komut == "anadal":
         from . import anadal
 

@@ -32,6 +32,14 @@ tekrar sorma süzgecinden geçer. Cevap `yh karar --konu amac`; "yok" cevabı ka
 Çıktı: amaç, kapsam dışı, kısıtlar ve var olan malzeme `yh karar` (hepsi konu `amac`; ayrı konu yok), kilometre notları
 `kilometre/`. Kanıt: karar kimlikleri + kilometre sayısı (değişmedi).
 
+**Şablon önerisi sorusu (MOT-BAS-138a):** hat kurulurken ve `yh hat skill`'de motor `[proje] amac`, amaç kararları ve
+başlıktaki izlere bakar. Başka bir şablon açıkça öndeyse kişiye tek soru yazar: "Proje şablonu hangisi olsun?" (öneri ve
+gerekçesi, şıklar: önerilen, şimdiki). İz zayıfsa ya da iki şablon eşitse sorulmaz; proje başına bir kez sorulur. Soru açık
+`amac` (yoksa `skill`) aşamasına bağlanır; o aşamada başka soru bekliyorsa sonraki çağrıya kalır. Sen ayrıca sorma.
+Cevap `yh cevap <aşama ID> "<şablon>"` (ilk sözcük şablon adı). Sonraki aşama komutunda uygulanır: `.yolharitasi.toml`
+`sablon` değişir, eksik kategori notları açılır, bitmemiş aşama başlıkları yeni şablonunkine döner (elle değiştirilen
+kalır). Şimdiki şablon seçilirse ya da cevap şablon adı değilse hiçbir şey değişmez.
+
 ## skill: ön skill kontrolü (ikinci aşama)
 
 1. `yh hat skill [--sorgu "<İngilizce anahtar sözcükler>"]`: proje `.claude/skills`, `~/.claude/skills` ve eklenti önbelleğindeki
@@ -152,7 +160,8 @@ Kişiye sorulmaz: motor işi. Açık kurulumda bulunur, yolda kaybolmaz (F-0030)
    ve SQL birleştirme `yuksek`; `.gitignore` dışında gizli dosya `orta`.
 2. `kritik` açık aşamayı durdurur (`[!]` + P0 çözüm maddesi): düzelt, `yh kapat <S-…>`, yeniden `yh guvenlik tara`. Öteki
    ciddiyetler yalnız kayıttır, iş sürer (`yh guvenlik liste`).
-3. Yeniden tarama açık kaydı çoğaltmaz (aynı başlık); kapanmış açık geri gelirse yeni kayıt olur (gerileme).
+3. Tarama aynı başlıklı açık sorunu (backend adımının açtığı `engel` de) çoğaltmaz: var olanı günceller (tür `guvenlik`,
+   ciddiyet, `Güncel:` satırında son yerler); kapanmış açık geri gelirse yeni kayıt olur (gerileme).
 4. `yh hat guvenlik`: son tarama ve sıradaki adım. Kritik açık yoksa:
    `yh bitti <aşama ID> --kanit "ölçüm: guvenlik tara N açık, kritik açık 0"`.
 5. `--dugum <ID>` açıkları başka maddeye bağlar (hat yoksa gerekir); `--kuru` yalnız gösterir, kaydetmez.
@@ -406,8 +415,10 @@ Yarım projede koddan ağaç: `yh yarim agac` taslağı gösterir, yazmaz; `yh y
 çalıştırılabilir, yalnız eksik eklenir: `ice:: yarim:…`).
 
 - **Ana dal:** kök dışı manifest klasörü (`web/package.json` → `web`) ve kod taşıyan üst klasör. Dosya en uzun öneke düşer,
-  kalan kök dosyaları kök dalıdır. Kategori `[ice.kategori]` kurallarından (yoksa ilk kategori), alan kodu `KAT-KIS`;
-  alan notu `kaynak_tur: yarim` + `yol:` taşır, yeniden çalışınca aynı not kullanılır.
+  kalan kök dosyaları kök dalıdır. Kategori (MOT-BAS-129): `[ice_kategori]` kök sözcükleri önce dal adında, sonra yolda;
+  yoksa kategori kodu / adı sözcüğü (`ui` → UI-UX, `api` → "Backend API"); yoksa açık `ice_varsayilan_kategori`; yoksa
+  "Diğer" (projede yoksa `--uygula` `DIG` kategorisini açar). `vendor/`, `third_party/` gibi dışarıdan alınmış kod ağaca
+  girmez. Alan kodu `KAT-KIS`; alan notu `kaynak_tur: yarim` + `yol:` taşır, yeniden çalışınca aynı not kullanılır.
 - **Büyük dal bölünür** (MOT-BAS-16): 40'tan çok kod dosyalı dalda en az 3 kod dosyalı her alt klasör ayrı dal olur
   (`src/ironman`, `src/k16`); azı ve doğrudan dosyalar üst dalda kalır, iç içe en çok 3 kat, dosyasız sarıcı dal olmaz. Üst
   dalın biten satırı alt dalın commit'ini saymaz. Haritaya bölünmeden yazılmış dal bölünmez (yaprak ikilenmez). Düzen

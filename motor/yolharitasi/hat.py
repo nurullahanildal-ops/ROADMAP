@@ -77,6 +77,7 @@ def hat_bul(h: Harita, kimlik: str) -> Any:
 @contextmanager
 def secili_hat(ayar: Ayar, kimlik: str = "") -> Iterator[Any]:
     """Blok içinde aşama komutları yalnız bu hatta çalışır; `kimlik` boşsa seçim yok (ilk açık hat)."""
+    sablon_uygula(ayar)  # kişinin şablon cevabı aşama komutundan önce uygulanır (MOT-BAS-138a)
     if not kimlik:
         yield None
         return
@@ -164,7 +165,162 @@ def kur(ayar: Ayar, alan: str, baslik: str = "", dal: str = "") -> list[str]:
         from . import sonmadde
 
         sonmadde.ac(ayar, alan)  # şablonun son evre maddeleri (MOT-BAS-39a): proje bitince sıraya girer
+        sablon_sor(ayar, baslik)
     return kimlikler
+
+
+# --- şablon önerisi (MOT-BAS-138a, F-0059): nottan / amaçtan öneri, kişiye tek soru ----------------------------------
+
+SABLON_SORUSU = "Proje şablonu hangisi olsun?"
+# `sade` metinde sözcük başı eşleşir; 2 puan tek başına yeter, 1 puanlık iz ikinci bir iz ister
+SABLON_IZLERI: dict[str, tuple[tuple[str, int], ...]] = {
+    "web-sitesi": (
+        (r"web ?sitesi", 2), (r"internet sitesi", 2), (r"landing", 2), (r"portfolyo", 1), (r"tanitim", 1),
+        (r"kurumsal", 1), (r"alan adi", 1), (r"site(si|ye|de|m)?\b", 1), (r"ziyaretci", 1), (r"blog", 1),
+    ),
+    "ticaret": (
+        (r"e-?ticaret", 2), (r"dropshipping", 2), (r"urun (bul|sat|al)", 2), (r"magaza", 1), (r"sat(is|mak|ip)\b", 1),
+        (r"tedarik", 1), (r"ilan", 1), (r"kargo", 1), (r"musteri", 1), (r"siparis", 1),
+    ),
+    "icerik": (
+        (r"icerik uret", 2), (r"youtube", 2), (r"tiktok", 2), (r"instagram", 2), (r"podcast", 2), (r"sosyal medya", 2),
+        (r"video", 1), (r"paylas", 1), (r"takipci", 1), (r"izleyici", 1), (r"bulten", 1),
+    ),
+    "donanim-3b": (
+        (r"3b (model|baski|yazici)", 2), (r"3d (model|print|baski|yazici)", 2), (r"pcb", 2), (r"devre kart", 2),
+        (r"stl\b", 1), (r"donanim", 1), (r"baski", 1), (r"montaj", 1), (r"sensor", 1),
+    ),
+    "yazilim": (
+        (r"yazilim", 2), (r"mobil uygulama", 2), (r"masaustu uygulama", 2), (r"kutuphane", 1), (r"program", 1),
+        (r"uygulama", 1), (r"api\b", 1), (r"komut satiri", 1), (r"veritabani", 1), (r"sunucu", 1),
+    ),
+}
+SABLON_ESIGI = 2
+
+
+def sablon_oner_metin(metin: str) -> tuple[str, str]:
+    """Metinden (not, amaç) şablon önerisi ve gerekçesi. İz zayıfsa ya da iki şablon eşitse ("", ""): soru sorulmaz."""
+    from .metin import sade
+
+    s = sade(metin)
+    puanlar: list[tuple[int, str, list[str]]] = []
+    for ad, izler in SABLON_IZLERI.items():
+        bulunan = [(m.group(0), p) for desen, p in izler if (m := re.search(rf"\b(?:{desen})", s))]
+        puanlar.append((sum(p for _, p in bulunan), ad, [b for b, _ in bulunan]))
+    puanlar.sort(key=lambda x: -x[0])
+    puan, ad, sozler = puanlar[0]
+    if puan < SABLON_ESIGI or puan == puanlar[1][0]:
+        return "", ""
+    return ad, "metinde geçen: " + ", ".join(sozler[:4])
+
+
+def sablon_sor(ayar: Ayar, metin: str = "") -> str:
+    """Not / amaç mevcut şablondan başkasını gösteriyorsa kişiye tek soru (önerilen önde); bir kez sorulur.
+    Metin: `[proje] amac`, amaç kararları ve verilen not. Soru açık ilk `amac` ya da `skill` aşamasına bağlanır."""
+    from . import olay
+    from .suzgec import suz
+
+    parcalar = [str(ayar.ham.get("proje", {}).get("amac", "")), amac_sorgusu(ayar), metin]
+    oneri, neden = sablon_oner_metin("\n".join(parcalar))
+    if not oneri or oneri == ayar.sablon:
+        return ""
+    if any(o.get("olay") == "sablon_soruldu" for o in olay.oku(ayar.durum_dizini)):
+        return ""
+    h = Harita.yukle(ayar)
+    asama = _asama(h, "amac") or _asama(h, "skill")
+    if asama is None or asama.kutu == "?":  # aşamada başka soru bekliyor: üstüne yazılmaz, sonraki çağrıda sorulur
+        return ""
+    sonuc = suz(
+        ayar,
+        f"{SABLON_SORUSU} Öneri {oneri} ({neden}); şimdiki {ayar.sablon}.",
+        str(asama.kod),
+        [oneri, ayar.sablon],
+        oneri,
+        tur="sablon",
+        geri_donussuz=True,
+    )
+    with olay.Kilit(ayar.durum_dizini):
+        olay.yaz(ayar.durum_dizini, "sablon_soruldu", id=asama.id, oneri=oneri)
+    if sonuc.karar != "SOR":
+        return ""
+    return f"şablon önerisi: {oneri} ({neden}); kişiye soruldu ({asama.kod}), cevap: yh cevap {asama.kod} \"<şablon>\""
+
+
+def sablon_uygula(ayar: Ayar) -> str:
+    """Kişinin şablon cevabını bir kez uygular: `.yolharitasi.toml` `sablon`, eksik kategori notları, açık aşama başlıkları.
+    `ayar` yerinde tazelenir. Cevap yoksa, şablon adı değilse ya da daha önce uygulandıysa "" döner."""
+    from . import olay
+    from .ayar import AYAR_ADI, SABLON_KOKU, yukle
+    from .bicim import not_yaz
+    from .bilgi import kararlar
+    from .islem import kategori_not_adi
+
+    cevaplar = [k for k in kararlar(ayar) if k.kaynak == "kisi" and k.soru.startswith(SABLON_SORUSU)]
+    if not cevaplar:
+        return ""
+    k = max(cevaplar, key=lambda x: x.id)
+    sozler = k.cevap.split()
+    yeni = sozler[0].strip(".,:;!\"'").lower() if sozler else ""
+    if not (SABLON_KOKU / yeni / "sablon.toml").is_file():
+        return ""
+    if any(o.get("olay") == "sablon_secildi" and o.get("karar") == k.id for o in olay.oku(ayar.durum_dizini)):
+        return ""
+    eski = ayar.sablon
+    with olay.Kilit(ayar.durum_dizini):
+        if yeni == eski:
+            olay.yaz(ayar.durum_dizini, "sablon_secildi", eski=eski, yeni=yeni, karar=k.id)
+            return ""
+        _sablon_yaz(ayar.kok / AYAR_ADI, yeni)
+        taze = yukle(ayar.kok)
+        for alan in ("ham", "sablon", "kategoriler", "kisi_gereken", "efor", "bitti_tanimi"):
+            if hasattr(taze, alan):
+                setattr(ayar, alan, getattr(taze, alan))
+        var = {n.kod for n in Harita.yukle(ayar).notlar if n.kod}
+        for kat in ayar.kategoriler:
+            yol = ayar.harita / "kategoriler" / f"{kategori_not_adi(kat.ad)}.md"
+            if not yol.exists() and kat.kod not in var:
+                not_yaz(yol, ["---", "tur: kategori", f"kod: {kat.kod}", "---", f"# {kat.ad}", ""])
+        _asama_basliklari(ayar, eski, yeni)
+        olay.yaz(ayar.durum_dizini, "sablon_secildi", eski=eski, yeni=yeni, karar=k.id)
+    return f"şablon: {eski} yerine {yeni} ({k.id})"
+
+
+def _sablon_yaz(yol: Path, ad: str) -> None:
+    """`[proje]` bölümündeki `sablon` satırını değiştirir (yoksa ekler); başka satıra dokunmaz."""
+    from .bicim import not_yaz
+
+    satirlar = yol.read_text(encoding="utf-8").splitlines()
+    bas = next((i for i, s in enumerate(satirlar) if s.strip() == "[proje]"), None)
+    if bas is None:
+        raise YhHata(f"[proje] bölümü yok: {yol}")
+    for i in range(bas + 1, len(satirlar)):
+        if satirlar[i].lstrip().startswith("["):
+            break
+        if re.match(r"\s*sablon\s*=", satirlar[i]):
+            satirlar[i] = f'sablon = "{ad}"'
+            break
+    else:
+        i = len(satirlar)
+    if not any(s == f'sablon = "{ad}"' for s in satirlar):
+        satirlar.insert(bas + 1, f'sablon = "{ad}"')
+    not_yaz(yol, satirlar)
+
+
+def _asama_basliklari(ayar: Ayar, eski: str, yeni: str) -> None:
+    """Açık hattın bitmemiş aşamalarında eski şablonun başlığı yenisiyle değişir; elle değiştirilmiş başlık kalır."""
+    from .bicim import not_yaz
+
+    eskiler = {str(a["kod"]): str(a["baslik"]) for a in sablon_oku(eski).get("asama", [])}
+    yeniler = {str(a["kod"]): str(a["baslik"]) for a in sablon_oku(yeni).get("asama", [])}
+    h = Harita.yukle(ayar)
+    for kimlik in [c.id for u in acik_hatlar(h) for c in u.cocuklar]:
+        h = Harita.yukle(ayar)
+        m = h.madde(kimlik)
+        kod = str(m.deger("asama") or "")
+        a, b = eskiler.get(kod), yeniler.get(kod)
+        if a and b and a != b and h.etkin(m) not in BITMIS and a in m.alan.satirlar[m.satir]:
+            m.alan.satirlar[m.satir] = m.alan.satirlar[m.satir].replace(a, b)
+            not_yaz(m.alan.yol, m.alan.satirlar)
 
 
 def durum(ayar: Ayar) -> str:
@@ -389,6 +545,8 @@ def skill_tara(ayar: Ayar, sorgu: str = "", koklar: list[Path] | None = None, si
         s.puan = skill_puani(sorgu, f"{s.ad} {s.ad.replace('-', ' ')} {s.aciklama}")
     adaylar = sorted((s for s in skiller if s.puan > 0), key=lambda s: (-s.puan, s.ad))[:sinir]
     satirlar = [f"sorgu: {sorgu[:120]}", f"kurulu: {len(skiller)} skill, eşleşen {len(adaylar)}"]
+    if sablon := sablon_sor(ayar):  # amaç kararları artık yazılı (MOT-BAS-138a)
+        satirlar.append(sablon)
     for s in adaylar:
         satirlar.append(f"  {s.puan:.2f} {s.ad} · {kisa_ad(s.aciklama, 90)}")
     ag = str(ayar.ham.get("arastirma", {}).get("ag", "sor"))
