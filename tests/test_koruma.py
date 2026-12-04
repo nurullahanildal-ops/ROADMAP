@@ -76,6 +76,21 @@ class YikiciGitTesti(unittest.TestCase):
         self.assertIn("yh kos onceki-test", str(neden))
 
 
+class HataMetniTesti(unittest.TestCase):
+    UYARI = "warning: in the working copy of 'a%d.py', LF will be replaced by CRLF the next time Git touches it"
+
+    def test_satir_sonu_uyarilari_nedeni_gizlemez(self) -> None:
+        stderr = "\n".join([*(self.UYARI % i for i in range(20)), "hint: ipucu", "fatal: Unable to create 'index.lock'"])
+        self.assertEqual(koruma.hata_metni(stderr), "fatal: Unable to create 'index.lock'")
+
+    def test_neden_satiri_basa_alinir(self) -> None:
+        metin = koruma.hata_metni(self.UYARI % 1, "On branch main\n" + "\tmodified: x\n" * 40 + "no changes added to commit")
+        self.assertTrue(metin.startswith("no changes added to commit"))
+
+    def test_yalniz_uyari_varsa_bos_donmez(self) -> None:
+        self.assertEqual(koruma.hata_metni(self.UYARI % 1), self.UYARI % 1)
+
+
 class KorumaKancaTesti(KasaTesti):
     def test_projede_bash_stash_reddedilir(self) -> None:
         c = kanca.git({"tool_name": "Bash", "tool_input": {"command": "git stash -q"}, "cwd": str(self.kok)})

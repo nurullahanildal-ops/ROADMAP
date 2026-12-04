@@ -43,12 +43,28 @@ GUVENLI_YOL = (
 )
 
 
+_NEDEN_RE = re.compile(r"^(?:fatal|error):|^nothing (?:added )?to commit|^no changes added")
+
+
 def _git(kok: Path, *a: str, zaman: int = 60) -> tuple[int, str]:
     try:
         r = subprocess.run(["git", *a], cwd=kok, capture_output=True, timeout=zaman)
     except (OSError, subprocess.SubprocessError) as e:
         return 1, str(e)
-    return r.returncode, (r.stdout or r.stderr).decode("utf-8", errors="replace").strip()
+    cikti = r.stdout.decode("utf-8", errors="replace").strip()
+    uyari = r.stderr.decode("utf-8", errors="replace").strip()
+    if r.returncode != 0:
+        return r.returncode, hata_metni(uyari, cikti)
+    return 0, cikti or uyari
+
+
+def hata_metni(stderr: str, stdout: str = "") -> str:
+    """MOT-PRJ-11: başarısız git çağrısının nedeni. `warning:` (satır sonu uyarıları) ve `hint:` satırları atılır,
+    `fatal:` / `error:` / "nothing to commit" satırları başa alınır: kayıt kısaltılsa da asıl neden görünür.
+    Geriye satır kalmazsa ham metin döner."""
+    ham = [x for x in f"{stderr}\n{stdout}".splitlines() if x.strip()]
+    kalan = [x for x in ham if not x.lstrip().startswith(("warning:", "hint:"))]
+    return "\n".join(sorted(kalan or ham, key=lambda x: _NEDEN_RE.search(x) is None))
 
 
 def _komutlar(komut: str) -> list[list[str]]:
