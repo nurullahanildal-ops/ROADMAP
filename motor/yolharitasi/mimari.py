@@ -37,6 +37,7 @@ class Ozet:
     kararlar: list[tuple[str, str]]  # (konu, cevap)
     isaretler: list[str] = field(default_factory=list)
     kart: Any = None
+    dongu_kaniti: dict[tuple[str, str], str] = field(default_factory=dict)  # döngü → içe aktarma `dosya:satır`
 
 
 def amac(ayar: Ayar) -> tuple[str, str]:
@@ -95,8 +96,22 @@ def ozet(ayar: Ayar) -> Ozet:
     kararlar = [(k.konu, k.cevap) for k in koddan_kararlar(ayar)]
     o = Ozet(a, ak, str(kh.get("kaynak", "")), dallar, yonler, donguler, merkez, buyuk, sicak, kararlar)
     o.kart = mimari_karti(ayar)
+    o.dongu_kaniti = {d: _dongu_kaniti(ayar, moduller, dal, d) for d in donguler}
     o.isaretler = isaretler(o, KOK)
     return o
+
+
+def _dongu_kaniti(ayar: Ayar, moduller: dict[str, Any], dal: dict[str, str], dongu: tuple[str, str]) -> str:
+    """Döngüdeki dallardan birinde öbürünü içe aktaran ilk satır (`dosya:satır`); bulunamazsa boş."""
+    from .kesif import import_satiri
+
+    for x, y in (dongu, dongu[::-1]):
+        for g in sorted(g for g in moduller if dal[g] == x):
+            hedef = {h for h in moduller[g].get("import", []) if dal.get(h) == y}
+            satir = import_satiri(ayar, g, hedef) if hedef else 0
+            if satir:
+                return f"{g}:{satir}"
+    return ""
 
 
 def isaretler(o: Ozet, kok: str = ".") -> list[str]:
