@@ -656,8 +656,9 @@ body.ilk .pano>.panel:nth-child(2){animation-delay:.03s}body.ilk .pano>.panel:nt
     }
     if (t.classList.contains("ikincibaslat")) { // Ajan başlat: eklenti önce denetler; sonuç ikincisonuc iletisiyle döner
       var ip = t.closest ? t.closest(".ikinci") : null, ik = ip ? ip.querySelector(".ikincionaykutu") : null;
+      var im = ip ? ip.querySelector(".ikincimakine") : null;
       t.disabled = true;
-      if (vs) vs.postMessage({ ikinci: { kod: t.getAttribute("data-kod"), onay: !!(ik && ik.checked) } });
+      if (vs) vs.postMessage({ ikinci: { kod: t.getAttribute("data-kod"), onay: !!(ik && ik.checked), makine: im ? im.value : "" } });
       return;
     }
     if (t.classList.contains("eylem")) { // Sürdür / İncele: eklenti terminalde açar
