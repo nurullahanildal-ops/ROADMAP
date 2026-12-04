@@ -8,7 +8,7 @@
 
 ## 0. Amaç ve kullanım (kişi için)
 
-**Amaç:** Kişi yeni bir projeye başlarken ya da yarım projede kaybolmuşken ona yol gösterir. Doğru planı kurar, doğru analizi yapar, doğru soruyu sorar. Dosyaları düzenler, projenin ana haritasını gösterir; kişi uyurken plan ilerler. Bir konuda ayrıntılı plan çıkarır, benzerlerini bularak proje mimarisine yardım eder. Büyük yarım projelerde yol gösterir ve token tasarrufu sağlar. Projeyle ilgili araştırma yaparak fikri geliştirir.
+**Amaç:** Kişi yeni bir projeye başlarken ya da yarım projede kaybolmuşken ona yol gösterir. Doğru planı kurar, doğru analizi yapar, doğru soruyu sorar. Dosyaları düzenler, projenin ana haritasını gösterir; kişi uyurken plan ilerler. Bir konuda ayrıntılı plan çıkarır, benzerlerini bularak proje mimarisine yardım eder. Büyük yarım projelerde yol gösterir ve token tasarrufu sağlar. Projeyle ilgili araştırma yaparak fikri geliştirir. Bir dış ajan da yh'yi sürebilir; sorular kişinin telefonuna gider.
 
 Amacın karşılığı (kaynak: `.yolharitasi.toml` [proje] amac; `00 Proje Tanıtımı` ve README aynı cümleleri taşır):
 
@@ -19,6 +19,7 @@ Amacın karşılığı (kaynak: `.yolharitasi.toml` [proje] amac; `00 Proje Tan�
 - kişi uyurken ilerleme: plan yürütücü ve gece sürücüsü (§26);
 - ayrıntılı plan + benzer mimari, araştırmayla fikir: fikir hattı, iç ve dış tarama (§21, §25);
 - token tasarrufu: her oturum kalınan yerden, en az okumayla; madde ≤ 2 KB, yalnız gereken § (§2, §9).
+- dış ajan + telefon: başka bir ajan da yh'yi sürer; soruları kutuda toplanır, `[kanal] motor` komutuyla kişinin telefonuna gider, cevap `yh cevap` ile döner; sözleşme `skills/yh/reference/kanal.md` (F-0056).
 
 Kişinin yaptığı yalnız şunlar:
 
@@ -892,6 +893,15 @@ Fikir hattı haritanın tamamlanmış olmasını beklemez. Harita daha içe akta
   - `/ponytail-audit` bulguları kurulumda sorun maddesi olabilir.
 - Ponytail'in bandı VS Code sohbet panelinde görünmüyor (README); komutları çalışıyor.
 
+### 21.9 Başsız sürücü: dış ajan fikir hattını sürer (F-0058, MOT-BAS-133–136)
+
+- `yh fikir baslat "<not>" --json` bir sürücü kaydı açar (`_durum/fikir_surucu/FS-NNNN.json`), `yh fikir surdur <kimlik> --json`
+  çağrı başına en çok bir adım yürütür: benzer, soru, araştır, kart, doğrula, yerleştir, koş.
+- Kişiye giden her soru ortak kutuya düşer (F-0056); cevap `yh cevap` ile döner. Araştırma ve kart başsız `claude -p` ile
+  yazılır: iç tarama okur ama ağa çıkamaz, dış tarama ağa çıkar ama dosya okuyamaz; kartı yalnız sürücü yazar.
+- Dış ajanın uyduğu komutlar, JSON alanları ve hata kodları tek sayfadadır: `skills/yh/reference/surucu.md`. Sözleşme
+  değişirse o sayfa da değişir.
+
 ## 22. Başka projeye kurulum ("projeme kur") ve yarım projeler
 
 ### 22.1 Akış
@@ -1209,7 +1219,8 @@ Kod yazılmadan önce yapılacak her şey sırayla, Claude'un sorularıyla kurul
 - **Güvenlik aşaması** (MOT-BAS-38a, F-0030): kişiye sorulmaz. `yh guvenlik tara [--dugum ID] [--kuru]` `backend.py`
   taramasının gizli bilgi, git ve SQL birleştirme bulgularını aşamaya `guvenlik` sorunu yazar (git'te gizli dosya ve biçimli
   anahtar `kritik`, parola ataması ve SQL birleştirme `yuksek`, `.gitignore` dışı gizli dosya `orta`; değer yazılmaz, yalnız
-  tür ve dosya:satır). Açık kayıt aynı başlıkla yeniden yazılmaz; kapanmış açık geri gelirse yeni kayıt. Kritik açık aşamayı
+  tür ve dosya:satır). Aynı başlıklı açık sorun (backend adımının `engel` kaydı da) yeniden
+  açılmaz, güncellenir (MOT-BAS-130); kapanmış açık geri gelirse yeni kayıt. Kritik açık aşamayı
   `[!]` yapar; yoksa `yh hat guvenlik` kapanış kanıtını önerir (`ölçüm: guvenlik tara N açık, kritik açık 0`). Boşluk
   analizinde motor işi (`bosluk._guvenlik`).
   Yarım projede (MOT-BAS-38c) aynı tarama zincir adımıdır: `yh guvenlik tara --tur [--dugum ID]` araç denetiminden sonra,
@@ -1390,6 +1401,13 @@ Kod yazılmadan önce yapılacak her şey sırayla, Claude'un sorularıyla kurul
   koruma noktası (`git stash create` → `refs/yh-koruma/*`), işçi sırasında stash ya da HEAD izi değişirse `DUR git ihlali`.
   Biten her madde (koşu ve elle) kendi dosyaları + harita kasasıyla açık dala commit'lenir; push yok, `[commit] oto = false`
   kapatır. Paket "önceki iz"i (eski bitti olayı, commit'te kod, kodda kod adı) taşır: yapılmış iş yeniden yazılmaz.
+- **Tam otonom profil ve dış eylem kapısı (F-0057, MOT-KOS-100–101, K-0257):** iç işler (plan, üretim) sorulmadan yürür;
+  dışa giden her eylem (yayın, paylaşım, para, hesap, gönderim) tek onay sorusudur. `tur:: dis_eylem` maddesi onaysız otomatik
+  yürümez, ön cevapla açılmaz; soru iş, tür (`dis_eylem::`), `hedef::`, `tutar::`, `icerik::` alanlarını tam metinle taşır, önerisi
+  "Bekle"dir. Onay tek eyleme yeter ve onaylanan metne bağlıdır; ret maddeyi bekletir, koşu başka maddeyle sürer. Sürücü işçisinin
+  dış eylem komutu kancada onaysız reddedilir (okunamayan ayar / onay da red). `[kurallar] profil = "tam_otonom"`: iç sorular
+  öneriyle kapanır; kişiye dış eylem, gizli bilgi, silme (ve varsa commit kuralı) kalır. Geçen her onay `yh yapilanlar`da
+  satırdır. Başvuru: `skills/yh/reference/kos.md` "Dış eylem ve tam otonom profil".
 - **İkinci ajan (F-0022, MOT-KOS-41):** canlı koşu sürerken kişi `/yh-ikinci KOD` ile seçtiği maddeyi ikinci sohbette
   yaptırır; koşu durmaz. `yh ikinci KOD` denetler: aynı madde / üst / alt RED, aynı alan / ortak dosya / bağımlılık UYARI
   (`--onay` gerekir); geçerse madde o oturumda `[/]`. ID'siz `basla` / `kos sonraki` canlı koşuda reddedilir; istek kancası ikinci
