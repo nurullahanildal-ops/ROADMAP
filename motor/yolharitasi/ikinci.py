@@ -53,6 +53,25 @@ def denetle(h: Harita, kod: str, ayar: Ayar | None = None) -> dict[str, Any]:
     return {"kod": m.kod, "red": red, "uyari": uyari}
 
 
+def makine_engeli(ayar: Ayar, kod: str, ad: str) -> str:
+    """MOT-KOS-105a: madde seçilen makinede başlatılamaz mı? Dönüş: neden (boş: olur). Kural uzak yuvanınkiyle aynı
+    (`uzak_yuva.madde_engeli`); yük ve SSH burada yoklanmaz (denetim ağa çıkmaz)."""
+    from . import makine, uzak_yuva
+    from .hata import YhHata
+
+    try:
+        acik = makine.yukle(ayar.ham)
+    except (YhHata, OSError) as e:
+        return str(e)
+    m = acik.get(ad)
+    if m is None:
+        return f"makine açık değil: {ad} (açık: {', '.join(acik) or 'yok'}; `[kos] makineler`)"
+    if not m.cikti:
+        return f"{ad} makinesinde `cikti` klasörü yok, iş almaz"
+    h = Harita.yukle(ayar)
+    return uzak_yuva.madde_engeli(h, h.madde(kod), m)
+
+
 def metin(r: dict[str, Any]) -> str:
     if r["red"]:
         return "RED: " + "; ".join(r["red"])
