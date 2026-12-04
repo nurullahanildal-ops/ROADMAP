@@ -21,6 +21,14 @@
   ],
   "karma": "86dea7596712"
  },
+ "MOT-BAS-157": {
+  "dosyalar": [
+   "motor/yolharitasi/uzak_ssh.py",
+   "motor/yolharitasi/uzak.py",
+   "motor/yolharitasi/uzak_kapi.py"
+  ],
+  "karma": "a2a28df94893"
+ },
  "MOT-BEY-11": {
   "dosyalar": [
    "motor/yolharitasi/devir.py"

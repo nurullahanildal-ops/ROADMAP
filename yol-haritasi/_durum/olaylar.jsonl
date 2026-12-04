@@ -3374,3 +3374,62 @@
 {"zaman": "2026-12-04T21:38:17+03:00", "olay": "kisi_commit", "ad": "MOT-KOS-111", "sha": "507f5993", "dosya": 1}
 {"zaman": "2026-12-04T21:38:17+03:00", "olay": "kisi_commit", "ad": "MOT-KOS-99a", "sha": "e8811a4d", "dosya": 1}
 {"zaman": "2026-12-04T21:38:17+03:00", "olay": "kisi_commit", "ad": "MOT-PRJ-2c", "sha": "66d75a29", "dosya": 1}
+{"zaman": "2026-12-04T21:38:17+03:00", "olay": "kisi_commit", "ad": "harita notları", "sha": "a1ffbd29", "dosya": 26}
+{"zaman": "2026-12-04T21:38:38+03:00", "olay": "ekle", "id": "mot-bas-157", "ust": null, "bulundu": null}
+{"zaman": "2026-12-04T21:38:38+03:00", "olay": "ders_planla", "ders": "Uzak ajan istemi ssh stdin'inden 4 KB üstünde takılır", "madde": "mot-bas-157"}
+{"zaman": "2026-12-04T21:38:38+03:00", "olay": "yeniden_kucuk", "id": "mot-kos-115", "islem": "ayarla:oncelik", "deger": "P3", "neden": "önem sırası (K-0205, K-0232): sorun > hemen fikir > çok iş açan > öteki > iç onarım > son evre (iç onarım)"}
+{"zaman": "2026-12-04T21:38:38+03:00", "olay": "yeniden_kucuk", "id": "mot-kos-116", "islem": "ayarla:oncelik", "deger": "P3", "neden": "önem sırası (K-0205, K-0232): sorun > hemen fikir > çok iş açan > öteki > iç onarım > son evre (iç onarım)"}
+{"zaman": "2026-12-04T21:38:38+03:00", "olay": "sira_duzenle", "sayi": 2, "maddeler": [{"kod": "MOT-KOS-115", "oncelik": "P3", "katman": "ic"}, {"kod": "MOT-KOS-116", "oncelik": "P3", "katman": "ic"}]}
+{"zaman": "2026-12-04T21:38:38+03:00", "olay": "kos_devret", "pid": 45076, "azami": 100, "kip": "kos"}
+{"zaman": "2026-12-04T21:38:38+03:00", "olay": "kos_sur_basla", "kip": "kos"}
+{"zaman": "2026-12-04T21:38:42+03:00", "olay": "basla", "id": "mot-bas-157", "zorla": null, "oturum": null, "cakisma_onayli": null}
+{"zaman": "2026-12-04T21:38:43+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261204-213843", "sha": "8beac8af2d", "neden": "MOT-BAS-157 öncesi"}
+{"zaman": "2026-12-04T21:51:22+03:00", "olay": "kos_limit", "id": "mot-bas-157", "limit": "five_hour", "sifirlanma": 1796419800.0, "ozet": "You've hit your 5-hour limit · resets 12:30am (Europe/Istanbul)"}
+{"zaman": "2026-12-04T21:51:23+03:00", "olay": "devir", "model": "sonnet", "sohbet": "AYNI", "siradaki": "mot-bas-157"}
+{"zaman": "2026-12-04T21:51:23+03:00", "olay": "kos_sur_bitti", "neden": "DUR limit: 5 saat limiti ≥ %99 · sıfırlanma 05.12 00:30 · MOT-BAS-157 madde [/] kalır"}
+{"zaman": "2026-12-04T21:55:43+03:00", "olay": "kos_devret", "pid": 48044, "azami": 100, "kip": "kos"}
+{"zaman": "2026-12-04T21:55:43+03:00", "olay": "kos_sur_basla", "kip": "kos"}
+{"zaman": "2026-12-04T21:55:50+03:00", "olay": "dosya_ajan", "neden": "kos", "aday": 1, "yazilan": 1}
+{"zaman": "2026-12-04T21:55:53+03:00", "olay": "kos_sur_bitti", "neden": "DUR MOT-BAS-157 başlatılamaz: MOT-PRJ-1b ile paralel:: hayir (MOT-PRJ-1b); MOT-PRJ-1b sahibi kapanmış, önce onu devral (yh basla MOT-PRJ-1b) · sahibi kapandıysa: yh kos sonraki --zorla"}
+{"zaman": "2026-12-04T22:17:41+03:00", "olay": "kos_devret", "pid": 38804, "azami": 100, "kip": "kos"}
+{"zaman": "2026-12-04T22:17:41+03:00", "olay": "kos_sur_basla", "kip": "kos"}
+{"zaman": "2026-12-04T22:17:44+03:00", "olay": "kos_sur_bitti", "neden": "DUR MOT-BAS-157 başlatılamaz: MOT-PRJ-1b ile paralel:: hayir (MOT-PRJ-1b); MOT-PRJ-1b sahibi kapanmış, önce onu devral (yh basla MOT-PRJ-1b) · sahibi kapandıysa: yh kos sonraki --zorla"}
+{"zaman": "2026-12-04T22:20:35+03:00", "olay": "kos_devret", "pid": 32708, "azami": 100, "kip": "gece"}
+{"zaman": "2026-12-04T22:20:35+03:00", "olay": "kos_sur_basla", "kip": "gece"}
+{"zaman": "2026-12-04T22:20:35+03:00", "olay": "kos_dal", "dal": "yh/gece-2026-12-04", "onceki": "main"}
+{"zaman": "2026-12-04T22:20:38+03:00", "olay": "kos_sur_bitti", "neden": "DUR MOT-BAS-157 başlatılamaz: MOT-PRJ-1b ile paralel:: hayir (MOT-PRJ-1b); MOT-PRJ-1b sahibi kapanmış, önce onu devral (yh basla MOT-PRJ-1b) · sahibi kapandıysa: yh kos sonraki --zorla"}
+{"zaman": "2026-12-04T22:20:46+03:00", "olay": "kos_tam_takim_basla", "sha": "a1ffbd29", "gece": true, "parca": 1}
+{"zaman": "2026-12-04T22:21:11+03:00", "olay": "yeniden_kucuk", "id": "mot-bas-157", "islem": "oncelik", "deger": "P3", "neden": "çakışma kilidi: koşu bunu atlayıp sıradakilere geçsin; zorla sahiplik kişi onayında"}
+{"zaman": "2026-12-04T22:21:17+03:00", "olay": "yeniden_kucuk", "id": "mot-prj-1b", "islem": "oncelik", "deger": "P3", "neden": "MOT-BAS-157 ile karşılıklı kilit: koşu atlasın; kişi onayı bekliyor"}
+{"zaman": "2026-12-04T22:21:27+03:00", "olay": "kos_devret", "pid": 32712, "azami": 100, "kip": "gece"}
+{"zaman": "2026-12-04T22:21:28+03:00", "olay": "kos_sur_basla", "kip": "gece"}
+{"zaman": "2026-12-04T22:21:31+03:00", "olay": "kos_sur_bitti", "neden": "DUR MOT-BAS-157 başlatılamaz: MOT-PRJ-1b ile paralel:: hayir (MOT-PRJ-1b); MOT-PRJ-1b sahibi kapanmış, önce onu devral (yh basla MOT-PRJ-1b) · sahibi kapandıysa: yh kos sonraki --zorla"}
+{"zaman": "2026-12-04T22:23:37+03:00", "olay": "kos_devret", "pid": 29332, "azami": 100, "kip": "gece"}
+{"zaman": "2026-12-04T22:23:37+03:00", "olay": "kos_sur_basla", "kip": "gece"}
+{"zaman": "2026-12-04T22:23:41+03:00", "olay": "kos_geri_birakildi", "id": "mot-bas-157", "neden": "sahibi kapanmış, çakışma kilidi"}
+{"zaman": "2026-12-04T22:23:41+03:00", "olay": "sorun", "sorun": "S-0077", "id": "mot-bas-157", "tur": "karar", "cozum_id": null, "neden": "MOT-BAS-157: sahibi kapanmış, başka işleri kilitliyor; sahipliği zorla alalım mı?", "sinif": null, "ciddiyet": null}
+{"zaman": "2026-12-04T22:23:42+03:00", "olay": "kos_geri_birakildi", "id": "mot-prj-1b", "neden": "sahibi kapanmış, çakışma kilidi"}
+{"zaman": "2026-12-04T22:23:42+03:00", "olay": "sorun", "sorun": "S-0078", "id": "mot-prj-1b", "tur": "karar", "cozum_id": null, "neden": "MOT-PRJ-1b: sahibi kapanmış, başka işleri kilitliyor; sahipliği zorla alalım mı?", "sinif": null, "ciddiyet": null}
+{"zaman": "2026-12-04T22:23:42+03:00", "olay": "basla", "id": "mot-kos-114", "zorla": null, "oturum": "yuva-1", "cakisma_onayli": null}
+{"zaman": "2026-12-04T22:23:51+03:00", "olay": "basla", "id": "mot-kos-117", "zorla": null, "oturum": "yuva-2", "cakisma_onayli": null}
+{"zaman": "2026-12-04T22:27:46+03:00", "olay": "kos_tam_takim", "sonuc": "kırık", "sha": "a1ffbd29", "sure": 420, "gece": true, "test": 2930, "basarisiz": 1, "atlanan": 5, "dusen": ["test_2000_madde (tests.test_haritaveri_ayrinti.OlcekTesti.test_2000_madde)"], "commitsiz": true, "commit_disi": ["CLAUDE.md", "motor/yolharitasi/kos.py", "motor/yolharitasi/sahiplik.py", "motor/yolharitasi/uzak_yuva.py", "tests/test_sahiplik.py", "tests/test_uzak_stdin_onlem_157.py"]}
+{"zaman": "2026-12-04T22:28:50+03:00", "olay": "ders", "ders": "Uzak ajan istemi ssh stdin'inden büyükte takılır; scp ile do"}
+{"zaman": "2026-12-04T22:29:02+03:00", "olay": "soru", "id": "mot-kos-117", "neden": "her_zaman_sor: commit"}
+{"zaman": "2026-12-04T22:29:10+03:00", "olay": "kos_kaydet", "id": "mot-kos-117", "sonuc": "soru", "ozet": "durum: soru · İstem artık scp ile dosya olarak gidiyor ve testler geçiyor; kabulün 3. adımı olan gerçek laptop ölçümü için senin onayın gerekiyor", "arac": 30, "token": 1604687, "girdi": 56, "cache_okuma": 1533762, "cache_yazma": 70869, "cikti": 24202, "model": "claude-haiku-5-5,claude-opus-5-5", "skill": [], "kademe": "opus-high", "deneme": 1, "isabet": {"onerilen": 3, "okunan": 8, "ortak": 2, "eksik": 6, "okunmayan": 1, "eksik_ornek": [".claude/skills/mot-kos/SKILL.md", ".yolharitasi/testler/mot-kos-117.txt", "docs/TASARIM.md", "tests/test_uzak_stdin_onlem_157.py", "tests/test_uzak_uctan_uca.py"]}, "bayrak": "uyum", "bayrak_not": "ana kökteki commit'siz MOT-BAS-157 stdin sınırı aynı yere dokunuyor, birleştirme"}
+{"zaman": "2026-12-04T22:29:10+03:00", "olay": "kos_sur_tur", "id": "mot-kos-117", "sonuc": "DUR", "yuva": 2}
+{"zaman": "2026-12-04T22:29:16+03:00", "olay": "karar", "karar": "K-0293", "id": "mot-prj-1b", "kaynak": "kisi", "kapsam": "madde"}
+{"zaman": "2026-12-04T22:29:17+03:00", "olay": "sorun_kapandi", "sorun": "S-0078", "id": "mot-prj-1b", "not_": "karar K-0293", "ders": null}
+{"zaman": "2026-12-04T22:29:17+03:00", "olay": "cevap", "id": "mot-prj-1b", "karar": "K-0293", "ayni": null}
+{"zaman": "2026-12-04T22:29:27+03:00", "olay": "karar", "karar": "K-0294", "id": "mot-bas-157", "kaynak": "kisi", "kapsam": "madde"}
+{"zaman": "2026-12-04T22:29:28+03:00", "olay": "sorun_kapandi", "sorun": "S-0077", "id": "mot-bas-157", "not_": "karar K-0294", "ders": null}
+{"zaman": "2026-12-04T22:29:28+03:00", "olay": "cevap", "id": "mot-bas-157", "karar": "K-0294", "ayni": null}
+{"zaman": "2026-12-04T22:29:39+03:00", "olay": "karar", "karar": "K-0295", "id": "mot-kos-117", "kaynak": "kisi", "kapsam": "madde"}
+{"zaman": "2026-12-04T22:29:39+03:00", "olay": "cevap", "id": "mot-kos-117", "karar": "K-0295", "ayni": null}
+{"zaman": "2026-12-04T22:33:49+03:00", "olay": "ders", "ders": "Koşu durunca CANLI.md eski kalıyor"}
+{"zaman": "2026-12-04T22:33:49+03:00", "olay": "bitti_reddi", "id": "mot-kos-114", "neden": "kanıt dosyası yok: tests/test_kos_canlimd_kapanis.py"}
+{"zaman": "2026-12-04T22:33:56+03:00", "olay": "bitti", "id": "mot-kos-114", "kanit": "test 1028/1028 (paket test satırı + yeni test_kos_canlimd_kapanis 9 test) · ruff/mypy temiz", "tur": ["test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-12-04T22:34:04+03:00", "olay": "kos_birlestir", "id": "mot-kos-114", "durum": "hata", "yuva": 1}
+{"zaman": "2026-12-04T22:34:09+03:00", "olay": "kos_deneme", "id": "mot-kos-114", "sonuc": "kapanmadi", "ozet": "durum: bitti · Koşu durunca not dosyası artık \"son yürüyen, bitti\" yazıyor, adımlar kalıyor. Paralel çalışmada yalnız biten işin notu kapanıyor, paneller canlı ", "arac": 31, "token": 1630258, "girdi": 56, "cache_okuma": 1559079, "cache_yazma": 71123, "cikti": 18040, "model": "claude-haiku-5-5,claude-sonnet-5-5", "skill": [], "kademe": "sonnet-medium", "deneme": 1, "isabet": {"onerilen": 7, "okunan": 10, "ortak": 2, "eksik": 8, "okunmayan": 5, "eksik_ornek": [".claude/skills/mot-kos/SKILL.md", ".yolharitasi/testler/mot-kos-114.txt", "motor/yolharitasi/olay.py", "motor/yolharitasi/yuva.py", "tests/test_harita_canlimd.py"]}}
+{"zaman": "2026-12-04T22:34:09+03:00", "olay": "kos_sur_tur", "id": "mot-kos-114", "sonuc": "TEKRAR", "yuva": 1}
+{"zaman": "2026-12-04T22:34:15+03:00", "olay": "kos_limit_bekle", "limit": "seven_day", "sifirlanma": 1796443200.0, "hesap": ".claude"}
+{"zaman": "2026-12-04T22:34:17+03:00", "olay": "devir", "model": "opus", "sohbet": "YENİ", "siradaki": "mot-kos-117"}

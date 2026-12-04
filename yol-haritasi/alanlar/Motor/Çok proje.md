@@ -15,12 +15,19 @@ kod: MOT-PRJ
     - oncelik:: P2
     - dosyalar:: motor/yolharitasi/proje.py, motor/yolharitasi/ayar.py, motor/yolharitasi/cli.py, tests/test_proje.py
     - kanit:: ayar.motorlar: [[motor]] ad/kok(göreli|mutlak)/takma, bozuk ve çift ad YhHata; proje.py: yh proje liste [--json] motor başına kurulu mu, %, imleç, yarım, açık soru; motor salt okunur yüklenir, yazılmaz (test). tests.test_proje 6 test + test_cli_esleme + test_yerimi: 23 test OK; ruff temiz; mypy 150 dosya temiz; gerçek depoda 'motor yok' çıktısı
-  - [/] **1b** Projeler klasörünü tarama ve motor ekleme [id:: mot-prj-1b] [dependsOn:: mot-prj-1a] ^mot-prj-1b
+  - [ ] **1b** Projeler klasörünü tarama ve motor ekleme [id:: mot-prj-1b] [dependsOn:: mot-prj-1a] ^mot-prj-1b
     - kaynak:: [[F-0062 Çoklu proje sürücü projenin MOTORLAR dalı]]
     - efor:: sonnet-medium
-    - oncelik:: P1
+    - oncelik:: P3
     - dosyalar:: motor/yolharitasi/proje.py, motor/yolharitasi/cli.py, tests/test_proje.py
     - paralel:: hayir
+    - soru:: MOT-PRJ-1b: sahibi kapanmış, başka işleri kilitliyor; sahipliği zorla alalım mı?
+    - sorun:: S-0078
+    - secenek:: Şimdi yap
+    - secenek:: Bekle, sonra sor
+    - secenek:: Hayır, iptal
+    - oneri:: Şimdi yap
+    - karar:: K-0293
 - [x] **2** Hedefe yönlendirme [id:: mot-prj-2] [dependsOn:: mot-prj-1a] ^mot-prj-2
   - kaynak:: [[F-0062 Çoklu proje sürücü projenin MOTORLAR dalı]]
   - dosyalar:: motor/yolharitasi/proje.py, motor/yolharitasi/fikir.py, motor/yolharitasi/devir.py, skills/yh/, commands/, docs/TASARIM.md, tests/test_proje_yonlendir.py

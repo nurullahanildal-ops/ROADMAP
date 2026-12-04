@@ -51,6 +51,11 @@
   "motor/yolharitasi/oneri.py",
   "motor/yolharitasi/toplama_oneri.py"
  ],
+ "MOT-BAS-157": [
+  "motor/yolharitasi/uzak_ssh.py",
+  "motor/yolharitasi/uzak.py",
+  "motor/yolharitasi/uzak_kapi.py"
+ ],
  "MOT-BAS-71a": [
   "motor/yolharitasi/kanca.py"
  ],

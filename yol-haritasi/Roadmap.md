@@ -3,13 +3,13 @@
 Kod üretir; asıl kaynak alan notları. Kişinin notu bloğun dışına.
 
 <!-- yh:roadmap -->
-**%96 bitti** (818 / 851) · v0.1 %88 · bitiş ~1 gün
+**%96 bitti** (818 / 852) · v0.1 %88 · bitiş ~1 gün
 
 **Kilometre taşları:** v0.1 Özel yetenek reposu %88 · v1.0 Açık sürüm %75
 
-▶ **Şimdi:** [[Çok proje#^mot-prj-1b|MOT-PRJ-1b Projeler klasörünü tarama ve motor ekleme]] · Motor › Çok proje › 1 › 1b
-**Sıradaki:** 2. [[Plan yürütücü 21 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-114|MOT-KOS-114]] · 3. [[Plan yürütücü 21 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-117|MOT-KOS-117]] · 4. [[Plan yürütücü 21 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-118|MOT-KOS-118]]
-**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (828 bitti kaydı, 14 gün)
+▶ **Şimdi:** [[Plan yürütücü 21 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-117|MOT-KOS-117 Uzak yuva istemi stdin yerine dosyayla gitsin; 4 KB üstü istemde uzak betik takılıyor]] · Motor › Plan yürütücü (21. parça) › 117
+**Sıradaki:** 2. [[Çok proje#^mot-prj-1b|MOT-PRJ-1b]] · 3. [[Başlangıç hattı 20 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-157|MOT-BAS-157]] · 4. [[Plan yürütücü 21 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-114|MOT-KOS-114]]
+**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (829 bitti kaydı, 14 gün)
 
 ```mermaid
 flowchart TD
@@ -60,8 +60,9 @@ flowchart TD
 - ~~[[Başlangıç hattı 18 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak|Başlangıç hattı (18. parça)]]~~
 - ~~[[Başlangıç hattı 19 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak|Başlangıç hattı (19. parça)]]~~
 - -- **[[Başlangıç hattı 20 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak|Başlangıç hattı (20. parça)]]**
-  - ★ [[Başlangıç hattı 20 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-155|155 Önlem: Skill önerisi maddesi .claude yazımında kişiye bağlı]] · sıra 20
+  - ★ [[Başlangıç hattı 20 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-155|155 Önlem: Skill önerisi maddesi .claude yazımında kişiye bağlı]] · sıra 21
   - ~~[[Başlangıç hattı 20 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-156|156 Yarım projeye kurulumda deneme kalıntısı, bayat CANLI.md ve öteki proje adı sızıntısı önlenir]]~~
+  - ★ [[Başlangıç hattı 20 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-157|157 Önlem: Uzak ajan istemi ssh stdin'inden 4 KB üstünde takılır]] · sıra 3
 - ~~[[Beyin ve devir — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı|Beyin ve devir]]~~
 - ~~[[Beyin ve devir 2 — Sorgulama beyni, devir kartı ve dosya yeri düzeni|Beyin ve devir (2. parça)]]~~
 - ~~[[Beyin ve devir 3 — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı|Beyin ve devir (3. parça)]]~~
@@ -69,24 +70,24 @@ flowchart TD
 - ~~[[Bilgi katmanı ve görünüm 2 — Projeyi baştan sona tek yerden görmek|Bilgi katmanı ve görünüm (2. parça)]]~~
 - ~~[[Bilgi katmanı ve görünüm 3 — Projeyi baştan sona tek yerden görmek|Bilgi katmanı ve görünüm (3. parça)]]~~
 - **[[Düzen — her madde yerli yerinde|Düzen — her madde yerli yerinde]]**
-  - ★ [[Düzen — her madde yerli yerinde#^mot-dzn-1|1 Taşıma çekirdeği: aynı projede alan değiştirme]] · sıra 9
-    - ★ [[Düzen — her madde yerli yerinde#^mot-dzn-1a|1a Madde ya da dal kesip hedef alanda yeni kimlikle yazma]] · sıra 9
-    - ★ [[Düzen — her madde yerli yerinde#^mot-dzn-1b|1b Bağları yeniden yazma ve olay]] · sıra 13
-  - ★ [[Düzen — her madde yerli yerinde#^mot-dzn-2|2 Projeler arası taşıma]] · sıra 14
-    - ★ [[Düzen — her madde yerli yerinde#^mot-dzn-2a|2a Hedef projeyi çözme ve yazma sınırı]] · sıra 14
-    - ★ [[Düzen — her madde yerli yerinde#^mot-dzn-2b|2b Projeler arası bağ ve kaynak izi]] · sıra 15
+  - ★ [[Düzen — her madde yerli yerinde#^mot-dzn-1|1 Taşıma çekirdeği: aynı projede alan değiştirme]] · sıra 10
+    - ★ [[Düzen — her madde yerli yerinde#^mot-dzn-1a|1a Madde ya da dal kesip hedef alanda yeni kimlikle yazma]] · sıra 10
+    - ★ [[Düzen — her madde yerli yerinde#^mot-dzn-1b|1b Bağları yeniden yazma ve olay]] · sıra 14
+  - ★ [[Düzen — her madde yerli yerinde#^mot-dzn-2|2 Projeler arası taşıma]] · sıra 15
+    - ★ [[Düzen — her madde yerli yerinde#^mot-dzn-2a|2a Hedef projeyi çözme ve yazma sınırı]] · sıra 15
+    - ★ [[Düzen — her madde yerli yerinde#^mot-dzn-2b|2b Projeler arası bağ ve kaynak izi]] · sıra 16
     - ★ [[Düzen — her madde yerli yerinde#^mot-dzn-2c|2c Motor ekleme ön koşulu]] · sıra 17
-  - ★ [[Düzen — her madde yerli yerinde#^mot-dzn-3|3 Sorgula L / M / N geçişleri]] · sıra 10
-    - ★ [[Düzen — her madde yerli yerinde#^mot-dzn-3a|3a L yanlış yer]] · sıra 10
-    - ★ [[Düzen — her madde yerli yerinde#^mot-dzn-3b|3b M sıra]] · sıra 11
-    - ★ [[Düzen — her madde yerli yerinde#^mot-dzn-3c|3c N gereklilik]] · sıra 12
-    - ★ [[Düzen — her madde yerli yerinde#^mot-dzn-3d|3d Uygula cevapları tasi / sirala / havuz]] · sıra 16
-  - ★ [[Düzen — her madde yerli yerinde#^mot-dzn-4|4 Oluşturma kapısı]] · sıra 24
-    - ★ [[Düzen — her madde yerli yerinde#^mot-dzn-4a|4a Yeni maddede yer ve sıra denetimi]] · sıra 24
-  - ★ [[Düzen — her madde yerli yerinde#^mot-dzn-5|5 Tüm projeler tek tur]] · sıra 18
-    - ★ [[Düzen — her madde yerli yerinde#^mot-dzn-5a|5a Sorgula düzen turu]] · sıra 18
-    - ★ [[Düzen — her madde yerli yerinde#^mot-dzn-5b|5b Belge]] · sıra 19
-    - ★ [[Düzen — her madde yerli yerinde#^mot-dzn-5c|5c Gerçek deneme]] · sıra 25
+  - ★ [[Düzen — her madde yerli yerinde#^mot-dzn-3|3 Sorgula L / M / N geçişleri]] · sıra 11
+    - ★ [[Düzen — her madde yerli yerinde#^mot-dzn-3a|3a L yanlış yer]] · sıra 11
+    - ★ [[Düzen — her madde yerli yerinde#^mot-dzn-3b|3b M sıra]] · sıra 12
+    - ★ [[Düzen — her madde yerli yerinde#^mot-dzn-3c|3c N gereklilik]] · sıra 13
+    - ★ [[Düzen — her madde yerli yerinde#^mot-dzn-3d|3d Uygula cevapları tasi / sirala / havuz]] · sıra 18
+  - ★ [[Düzen — her madde yerli yerinde#^mot-dzn-4|4 Oluşturma kapısı]] · sıra 23
+    - ★ [[Düzen — her madde yerli yerinde#^mot-dzn-4a|4a Yeni maddede yer ve sıra denetimi]] · sıra 23
+  - ★ [[Düzen — her madde yerli yerinde#^mot-dzn-5|5 Tüm projeler tek tur]] · sıra 19
+    - ★ [[Düzen — her madde yerli yerinde#^mot-dzn-5a|5a Sorgula düzen turu]] · sıra 19
+    - ★ [[Düzen — her madde yerli yerinde#^mot-dzn-5b|5b Belge]] · sıra 20
+    - ★ [[Düzen — her madde yerli yerinde#^mot-dzn-5c|5c Gerçek deneme]] · sıra 24
 - ~~[[Harita — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol|Harita]]~~
 - ~~[[Harita 2 — Projenin her ayrıntısını tek panelde görmek nerede kaldık|Harita (2. parça)]]~~
 - ~~[[Harita 3 — Projenin her ayrıntısını tek panelde görmek nerede kaldık|Harita (3. parça)]]~~
@@ -120,24 +121,24 @@ flowchart TD
 - -- **[[Plan yürütücü 20 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma|Plan yürütücü (20. parça)]]**
   - ~~[[Plan yürütücü 20 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-110|110 Devir 'Yolda' satırı kapanmış ve karara bağlanmış maddenin sorusunu hâlâ bekliyor gösteriyor]]~~
   - ~~[[Plan yürütücü 20 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-111|111 makine kur ilk itmeyi gerçek ikinci makinede dene]]~~
-  - ★ [[Plan yürütücü 20 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-112|112 Düşen uzak işin temizliği sahiplik kilidini de kapatsın]] · sıra 26
-  - ★ [[Plan yürütücü 20 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-113|113 Sınırlı koşuda hazırlığın açtığı yeni madde hedef maddeleri dışarı itmesin]] · sıra 27
-  - ★ [[Plan yürütücü 20 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-115|115 Panel isteği: sorunun açık çözüm maddesi varsa ikinci madde açma, isteği ona bağla]] · sıra 22
-  - ★ [[Plan yürütücü 20 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-116|116 Koşu bitince CANLI.md kapanır, 'Şimdi yürüyen' yazısı kalmaz]] · sıra 23
+  - ★ [[Plan yürütücü 20 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-112|112 Düşen uzak işin temizliği sahiplik kilidini de kapatsın]] · sıra 25
+  - ★ [[Plan yürütücü 20 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-113|113 Sınırlı koşuda hazırlığın açtığı yeni madde hedef maddeleri dışarı itmesin]] · sıra 26
+  - ★ [[Plan yürütücü 20 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-115|115 Panel isteği: sorunun açık çözüm maddesi varsa ikinci madde açma, isteği ona bağla]] · sıra 27
+  - ★ [[Plan yürütücü 20 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-116|116 Koşu bitince CANLI.md kapanır, 'Şimdi yürüyen' yazısı kalmaz]] · sıra 28
 - **[[Plan yürütücü 21 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma|Plan yürütücü (21. parça)]]**
-  - ★ [[Plan yürütücü 21 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-114|114 Koşu durunca CANLI.md eski kalıyor; kişi koşunun sürdüğünü sanıyor]] · sıra 2
-  - ★ [[Plan yürütücü 21 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-117|117 Uzak yuva istemi stdin yerine dosyayla gitsin; 4 KB üstü istemde uzak betik takılıyor]] · sıra 3
-  - ★ [[Plan yürütücü 21 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-118|118 Uzak iş hiç başlamadıysa sağlık 90 sn'de düşürsün ve uzakta kalan süreci kapatsın]] · sıra 4
-  - ★ [[Plan yürütücü 21 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-119|119 Sürücünün tam test takımı uzak makinede koşsun; ana makinenin işlemcisi ajanlara kalsın]] · sıra 21
+  - ★ [[Plan yürütücü 21 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-114|114 Koşu durunca CANLI.md eski kalıyor; kişi koşunun sürdüğünü sanıyor]] · sıra 4
+  - ▶ **[[Plan yürütücü 21 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-117|117 Uzak yuva istemi stdin yerine dosyayla gitsin; 4 KB üstü istemde uzak betik takılıyor]]** · sıra 1
+  - ★ [[Plan yürütücü 21 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-118|118 Uzak iş hiç başlamadıysa sağlık 90 sn'de düşürsün ve uzakta kalan süreci kapatsın]] · sıra 5
+  - ★ [[Plan yürütücü 21 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-119|119 Sürücünün tam test takımı uzak makinede koşsun; ana makinenin işlemcisi ajanlara kalsın]] · sıra 22
 - **[[Plan yürütücü 22 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma|Plan yürütücü (22. parça)]]**
-  - ★ [[Plan yürütücü 22 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-120|120 Makine ayarında yuva = 0: makine yalnız test / yh uzak için açık, ajan yuvası almaz]] · sıra 5
+  - ★ [[Plan yürütücü 22 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-120|120 Makine ayarında yuva = 0: makine yalnız test / yh uzak için açık, ajan yuvası almaz]] · sıra 6
 - ~~[[Sinir ağı — Bir iş bitince bütün notlar ve durum dosyaları senkron; madde|Sinir ağı]]~~
 - ~~[[Sorgu — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor|Sorgu]]~~
 - ~~[[Sorgu 2 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor|Sorgu (2. parça)]]~~
 - ~~[[Sorgu 3 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor|Sorgu (3. parça)]]~~
 - -- **[[Sorgu 4 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor|Sorgu (4. parça)]]**
   - ~~[[Sorgu 4 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-20|20 Teşhis bulgusu sorgula kaydına girsin: teshis merceği süzgeçte, kanıt olaylar.jsonl satırı; teşhis özeti satır numarası versin, test_yh_soru_uctan_uca expectedFailure kalksın]]~~
-  - ★ [[Sorgu 4 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-22|22 /yh-soru talimatı motorla uyuşmuyor: süzgeç düğümsüz teşhis sorusunu reddediyor, bulgu 'baslik' değil 'ozet' istiyor]] · sıra 28
+  - ★ [[Sorgu 4 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-22|22 /yh-soru talimatı motorla uyuşmuyor: süzgeç düğümsüz teşhis sorusunu reddediyor, bulgu 'baslik' değil 'ozet' istiyor]] · sıra 29
 - ~~[[Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test|Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı]]~~
 - ~~[[Verim ve güvence 2 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test|Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı (2. parça)]]~~
 - ~~[[Verim ve güvence 3 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test|Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı (3. parça)]]~~
@@ -148,9 +149,9 @@ flowchart TD
 - ~~[[Çekirdek 2 — motorun çekirdeği|Çekirdek (2. parça)]]~~
 - ~~[[Çekirdek 3 — motorun çekirdeği|Çekirdek (3. parça)]]~~
 - -- **[[Çok proje|Çok proje]]**
-  - -- [[Çok proje#^mot-prj-1|1 Motor kaydı ve tarama]] · sıra 1
+  - -- [[Çok proje#^mot-prj-1|1 Motor kaydı ve tarama]] · sıra 2
     - ~~[[Çok proje#^mot-prj-1a|1a Motor listesi ayarı ve proje listesi]]~~
-    - ▶ **[[Çok proje#^mot-prj-1b|1b Projeler klasörünü tarama ve motor ekleme]]** · sıra 1
+    - ★ [[Çok proje#^mot-prj-1b|1b Projeler klasörünü tarama ve motor ekleme]] · sıra 2
   - ~~[[Çok proje#^mot-prj-2|2 Hedefe yönlendirme]]~~
   - ~~[[Çok proje#^mot-prj-3|3 MOTORLAR görünümü]]~~
   - ~~[[Çok proje#^mot-prj-4|4 Eklenti proje seçici]]~~
@@ -158,9 +159,9 @@ flowchart TD
   - ~~[[Çok proje#^mot-prj-6|6 Gerçek deneme]]~~
   - ~~[[Çok proje#^mot-prj-7|7 Çözüm: Skill önerisi: «mot-prj» iş türü tekrarlıyor]]~~
 - -- **[[Çok proje 2|Çok proje (2. parça)]]**
-  - ★ [[Çok proje 2#^mot-prj-8|8 Harita sayfasında Motorlar bölümünü çiz]] · sıra 6
-  - ★ [[Çok proje 2#^mot-prj-9|9 Yeni projede varsayılan harita klasörü öteki proje adı sayılıyor]] · sıra 7
-  - ★ [[Çok proje 2#^mot-prj-10|10 Hedef motor bulmada ünsüz yumuşaması]] · sıra 8
+  - ★ [[Çok proje 2#^mot-prj-8|8 Harita sayfasında Motorlar bölümünü çiz]] · sıra 7
+  - ★ [[Çok proje 2#^mot-prj-9|9 Yeni projede varsayılan harita klasörü öteki proje adı sayılıyor]] · sıra 8
+  - ★ [[Çok proje 2#^mot-prj-10|10 Hedef motor bulmada ünsüz yumuşaması]] · sıra 9
   - ~~[[Çok proje 2#^mot-prj-11|11 Oto commit hatasında git uyarıları gerçek nedeni gizliyor]]~~
   - ~~[[Çok proje 2#^mot-prj-12|12 İstek I-0015: sorun S-0075 için çözüm üret]]~~
 

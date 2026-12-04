@@ -821,5 +821,40 @@
 "tests/test_gizlilik_gecici_yerimi_153.py": "?2d62642baf57a36d9a17bc54fb98453efaa0a1ec",
 "yol-haritasi/alanlar/Motor/Başlangıç hattı 20 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak.md": "?d8dd37b6aa329ec5f49fb6d3802696c1a9ce4a0a",
 "yol-haritasi/alanlar/Motor/Plan yürütücü 21 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma.md": "?ed0c7bd6c9372c97cf878f341826f801accef588"
+},
+"mot-bas-157": {
+"CLAUDE.md": "7782a3b113e5cc4f0b50119b483dbe1535fe804f",
+"yol-haritasi/Roadmap.md": "06192276a221d706f5c0d66f5a6a44d63f801e60",
+"yol-haritasi/SIMDI.md": "1b9f0c113907dd931051d65368d65704d1144d87",
+"yol-haritasi/_durum/Harita.html": "91fc1230fd22c48632d1921f1eabc8dc5080b1c3",
+"yol-haritasi/_durum/olaylar.jsonl": "8b61ed42493c52ef0cad650140911352ac63ec33",
+"yol-haritasi/alanlar/Motor/Başlangıç hattı 20 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak.md": "b2a42e0e2602dbdfee30f7fa44f850fa641e985a",
+"yol-haritasi/alanlar/Motor/Plan yürütücü 20 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma.md": "8a1ae713e9e69afdeb0b0f83095954997fbe99a4"
+},
+"mot-kos-114": {
+"CLAUDE.md": "7782a3b113e5cc4f0b50119b483dbe1535fe804f",
+"motor/yolharitasi/kos.py": "71aa19e32e16ccd2693b5411c1a3c2a7e28b6655",
+"motor/yolharitasi/sahiplik.py": "72d4b5d9b05dd69cfd0fc4ad7954466711022446",
+"motor/yolharitasi/uzak_yuva.py": "0166a88a5c418833b2735069777db438669e9bd2",
+"tests/test_sahiplik.py": "59a937251dd42bd36826e27f279745ac5c6bca7a",
+"yol-haritasi/Roadmap.md": "e1a4a14b6fb65553699776f976282f345f25e613",
+"yol-haritasi/SIMDI.md": "367b54c177ce056e4449ad42f354bce68d7c5bd8",
+"yol-haritasi/_durum/Harita.html": "40cfd78c7e4f3856ea36df8aeefbee39837d0c20",
+"yol-haritasi/_durum/devir.md": "20a9bb9f3ade12ff2c24354c195bbc920831b969",
+"yol-haritasi/_durum/dosya_ajan.json": "44e72d9dcd4d03cb28498b6695768e5770394530",
+"yol-haritasi/_durum/dosya_tahmin.json": "72977948e122b148523167f05543d00360b8b0da",
+"yol-haritasi/_durum/gece_raporu.md": "b133900f8f315eee76c4f7a7647c52648586ad06",
+"yol-haritasi/_durum/kos_taban.json": "e82748b7e4c7110ad6eda081deb9c97096a1b331",
+"yol-haritasi/_durum/limit.json": "28824e9193eebfface8d3533fb357d494ddd8a30",
+"yol-haritasi/_durum/olaylar.jsonl": "acb50f6fd6cdd3da7704f5431cb044005811e6f4",
+"yol-haritasi/_durum/sen_yokken_gorulen": "6aefa54c1999d4167aeb3d19191a7769bfab6494",
+"yol-haritasi/alanlar/Motor/Başlangıç hattı 20 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak.md": "8be4483a125742a59794b547803e942786ce16f2",
+"yol-haritasi/alanlar/Motor/Plan yürütücü 20 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma.md": "8a1ae713e9e69afdeb0b0f83095954997fbe99a4",
+"yol-haritasi/alanlar/Motor/Plan yürütücü 21 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma.md": "744019bfc2741941f701218c4ac10d5655cb110b",
+"yol-haritasi/alanlar/Motor/Çok proje.md": "3e7e06fe7a9a94abda5ef772ddabd96456220124",
+"tests/test_uzak_stdin_onlem_157.py": "?8bdcd932ef9b102e8863b12b68da03d1c2479fb9",
+"yol-haritasi/_durum/ara/mot-bas-157.md": "?c6d35c467e67db011a2695c3f6e0eaf71fa63450",
+"yol-haritasi/sorunlar/S-0077 MOT-BAS-157 sahibi kapanmış, başka işleri kilitliy.md": "?bec78b8fc04606ed5de384bd5c315ed50b8114b1",
+"yol-haritasi/sorunlar/S-0078 MOT-PRJ-1b sahibi kapanmış, başka işleri kilitliyo.md": "?f196b030943ffe0ad1f3b4659e75dd8e90100931"
 }
 }

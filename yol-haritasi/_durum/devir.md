@@ -2,17 +2,23 @@
 
 ```
 SONRAKİ ADIM ─────────────────────────────────────────────────
-Proje   yol-haritasi · %96 (813 / 840) · bitiş ~1 hafta (olası 1–1)
-Biten   Kişi bir işi kendisi koşacağını söylese de devir kartı ondan bir şey beklemiyor diyor. (MOT-BEY-11) · kanıt test: py -3.12 -m unittest tests.test_devir tests.test_devir (+3)
-Sırada  Derse karşı önlem koda ya da teste girer.
-        (MOT-BAS-153 Önlem: Geçici deneme projesinin yer imi gerçek depoda gizlilik bulgusu · Motor › Başlangıç hattı (19. parça) › 153)
+Proje   yol-haritasi · %96 (818 / 852) · bitiş ~1 hafta (olası 1–1)
+Biten   Koşu durunca canlı not 'son yürüyen — bitti' olur; kişi koşu sürüyor sanmaz. (MOT-KOS-114) · kanıt test 1028/1028 (paket test satırı + yeni test_kos_canlimd_ka
+Sırada  Uzak bilgisayara iş tarifi dosya olarak gitsin; uzun tarifte iş takılmasın.
+        (MOT-KOS-117 Uzak yuva istemi stdin yerine dosyayla gitsin; 4 KB üstü istemde uzak  · Motor › Plan yürütücü (21. parça) › 117)
         neden: canlıyı bozan iş (P1)
-Sohbet  YENİ · bağlam ~%74 (tahmin) dolu, sıradaki başka alanda
-Model   Sonnet 5.5 · medium · madde efor
+Sohbet  YENİ · bağlam ~%66 (tahmin) dolu, model değişiyor
+Model   Opus 5.5 · high · madde efor
 Senden  1 işi sen koşacaksın (ilk: YAY-HER-16a py -3.12 tests/e2e/tetik_olc.py (3 tekrar, 187 çağrı))
-Limit   .claude · 5 saat %19 (sıfırlanma 00:30) · hafta %23 (sıfırlanma 09.12 01:00)
-Limit   .claude-ikinci · 5 saat %99 (sıfırlanma 21:00) · hafta %98 (sıfırlanma 07.12 03:00)
-Eklenen F-0063 → MOT-DZN-1, MOT-DZN-1a, MOT-DZN-1b, MOT-DZN-2, MOT-DZN-2a, MOT-DZN-2b, MOT-DZN-2c, MOT-DZN-3, MOT-DZN-3a, MOT-DZN-3b, MOT-DZN-3c, MOT-DZN-3d, MOT-DZN-4, MOT-DZN-4a, MOT-DZN-5, MOT-DZN-5a, MOT-DZN-5b, MOT-DZN-5c
-Yaz     /yh MOT-BAS-153
+Bayrak  MOT-KOS-117: uyum — ana kökteki commit'siz MOT-BAS-157 stdin sınırı aynı yere dokunuyor, birleştirme
+Limit   .claude · 5 saat %10 (sıfırlanma 02:50) · hafta %99 (sıfırlanma 05.12 07:00)
+Limit   .claude-ikinci · 5 saat %0 (sıfırlanma 02:00) · hafta %98 (sıfırlanma 07.12 03:00)
+Commit  Dış ajan koşu sürerken de durumu okuyabilsin.: 2 dosya commit'lenmemiş. Bakıp commit'le ya da geri al.
+Commit  Uygun iş uygun makineye gider; makine meşgulken iş gitmez.: 1 dosya commit'lenmemiş. Bakıp commit'le ya da geri al.
+Commit  Otomatik ajan sayısı yeni projelerde baştan açık gelir.: 1 dosya commit'lenmemiş. Bakıp commit'le ya da geri al.
+Commit  Sürücü oturumundan motor koşusu: 1 dosya commit'lenmemiş. Bakıp commit'le ya da geri al.
+Commit  Hiçbir işe bağlı olmayan 1 dosya commit'lenmemiş. Hangi işe ait olduğuna bak.
+Yolda   Koşu durunca canlı not 'son yürüyen — bitti' olur; kişi koşu sürüyor sanmaz.: kanıt reddedildi (kanıt dosyası yok: tests/test_kos_canlimd_kapanis.py). Kanıtı düzeltip yeniden kapat.
+Yaz     /yh MOT-KOS-117
 ──────────────────────────────────────────────────────────────
 ```

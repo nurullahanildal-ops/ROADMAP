@@ -12,6 +12,7 @@ kod: MOT-KOS
   - dosyalar:: motor/yolharitasi/kos.py, eklenti/yh-harita/extension.js, tests/test_kos_canlimd_kapanis.py
   - kaynak:: kişi raporu 2026-12-04: başka projede koşu DUR ile çıktı (kapı: kişi), kos_canli.json silindi ama CANLI.md 'Şimdi yürüyen' gösterdi; sebep canli_bitir / canli_temizle ADIM_NOTU'na dokunmuyor, _adim_notu_ac yalnız yeni maddede yazıyor
   - sade:: Koşu durunca canlı not 'son yürüyen — bitti' olur; kişi koşu sürüyor sanmaz.
+  - kanit:: test 1028/1028 (paket test satırı + yeni test_kos_canlimd_kapanis 9 test) · ruff/mypy temiz
 - [ ] **117** Uzak yuva istemi stdin yerine dosyayla gitsin; 4 KB üstü istemde uzak betik takılıyor [id:: mot-kos-117] ^mot-kos-117
   - kabul:: 1) İstem ssh stdin'inden gitmez: aynı ssh ayarıyla (scp/sftp, BatchMode) uzak çıktı klasörüne dosya olarak gider; betik dosyadan UTF-8 okur, iş sonunda dosyayı siler. 2) TDD: önce kırmızı test; 20 000+ karakterlik çok baytlı (Türkçe) istemle argv / betik testi; stdin kullanılmadığı testle görülür. 3) Gerçek makine ölçümü kişi onayıyla: makineler.toml'da laptop yuva 0 → 1, uzak yuvada ≥ 20 KB istemle iş çıkış 0, süre yazılır; olmazsa yuva yine 0 bırakılır. 4) Ders: yh ders ekle (belirti / sebep / çözüm / nasıl yakalanır). Push yok.
   - boyut:: M
@@ -20,6 +21,12 @@ kod: MOT-KOS
   - dosyalar:: motor/yolharitasi/uzak_yuva.py, motor/yolharitasi/uzak_ssh.py, tests/test_uzak_yuva_istem_dosya.py
   - kaynak:: kişi isteği 2026-12-04: laptop uzak yuvası denetimi; yeniden üretim: 2000 karakter (~4 KB) istem 0.7 sn geçer, 3000+ karakter (~6 KB) 40 sn'de stdin EOF gelmez; MOT-BAS-153 ve MOT-PRJ-1b uzak betikte ReadToEnd'de takıldı (iş ağacı yok, claude başlamadı), sağlık 618 / 810 sn'de düşürdü
   - sade:: Uzak bilgisayara iş tarifi dosya olarak gitsin; uzun tarifte iş takılmasın.
+  - soru:: MOT-KOS-117 kodu hazır (istem artık scp ile dosya olarak gidiyor, testler yeşil). Kabulün 3. adımı gerçek makine ölçümü: makineler.toml'da laptop yuva 0 -> 1 yapılıp 20 KB+ istemle bir uzak iş koşulacak (ağ + kişisel ayar dosyası). Önce bu dal birleşmeli; ayrıca ana kökte commit'siz MOT-BAS-157 stdin sınırı aynı yeri değiştiriyor. Ölçümü nasıl yapalım?
+  - secenek:: Birleştirince ölçümü ben onaylıyorum: yuva 1, gerçek iş, olmazsa yuva 0'a dön
+  - secenek:: Ölçümü ben elle yapacağım, sonucu yazarım
+  - secenek:: Şimdilik yuva 0 kalsın, ölçüm sonra
+  - oneri:: Birleştirince ölçümü ben onaylıyorum: yuva 1, gerçek iş, olmazsa yuva 0'a dön
+  - karar:: K-0295
 - [ ] **118** Uzak iş hiç başlamadıysa sağlık 90 sn'de düşürsün ve uzakta kalan süreci kapatsın [id:: mot-kos-118] ^mot-kos-118
   - kabul:: 1) Uzak yuvada adım 0 ve uzak iş ağacı yoksa (denetci uzak yoklaması) eşik 90 sn; iş başladıktan sonraki mevcut eşik değişmez. 2) İş düşürülünce uzakta o işin betik süreci (powershell, oturum adı / iş ağacı yolu komut satırında) kapatılır; yalnız yh betiği olduğu doğrulanan süreç. 3) Düşen iş 'başka oturumda sürüyor' diye koşuyu durdurmaz: sahiplik hemen bırakılır (bugün iki kez DUR MOT-BAS-153 ... laptop-y). 4) TDD: önce kırmızı test (sahte yoklama: adım 0 + ağaç yok → 90 sn'de düşer; ağaç var → düşmez; uzak kapatma çağrısı). 5) Ders. Push yok.
   - boyut:: S

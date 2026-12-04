@@ -80,9 +80,11 @@ kod: MOT-KOS
   - dosyalar:: motor/yolharitasi/istek.py,tests/test_istek.py
   - sade:: Aynı sorun için panelden istek gelince ikinci kopya iş açılmaz.
   - bulundu:: mot-prj-12
+  - oncelik:: P3
 - [ ] **116** Koşu bitince CANLI.md kapanır, 'Şimdi yürüyen' yazısı kalmaz [id:: mot-kos-116] ^mot-kos-116
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/kos.py,tests/test_canli_notu_kapanis.py
   - sade:: Koşu bitince canlı not eski işi hâlâ yürüyor gibi göstermez.
   - kuyruk:: sonra
   - bulundu:: mot-bas-156
+  - oncelik:: P3
