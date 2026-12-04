@@ -131,7 +131,19 @@ body{--yh-ince:color-mix(in srgb,var(--yh-kenar) 45%,transparent);--yh-golge:0 1
 .pano{gap:12px}.pano>.panel{flex-grow:1}.kutu{padding:10px 14px}
 .kutu h3{font-size:13px;font-weight:650;letter-spacing:.01em}
 .ph .pgizle{opacity:0;transition:opacity var(--yh-hiz)}.panel:hover .pgizle,.panel:focus-within .pgizle{opacity:.55}.ph .pgizle:hover{opacity:1}
-.pano>.panel:not(:hover){resize:none}.p-canli .canlibant{box-shadow:none;border:0}
+.pano>.panel:not(:hover):not(.boyut){resize:none}
+/* Canlı bant: başlık solda, düğmeler sağda; sayaçlar çip; adımlar altta */
+.canlibant .cb-ust{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.cb-baslik{flex:1 1 260px;min-width:0;display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}.cb-ad{opacity:.85}
+.cb-dugmeler{display:flex;gap:6px;align-items:center;margin-left:auto}.cb-dugmeler button{padding:3px 12px}button[data-ikon]{padding:3px 9px!important;font-size:14px;line-height:1.2}
+button[data-vurgu=birincil]{background:var(--vscode-button-background,#0b62c4);color:var(--vscode-button-foreground,#fff);border-color:transparent;font-weight:600}
+button[data-vurgu=birincil]:hover:not(:disabled){background:var(--vscode-button-hoverBackground,#0a56ad);border-color:transparent}
+button[data-vurgu=tehlike]:hover:not(:disabled){border-color:var(--yh-hata);background:color-mix(in srgb,var(--yh-hata) 12%,var(--yh-kart))}
+.cb-sayac{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 2px}.cip{font-size:12px;padding:2px 10px;border-radius:999px;background:color-mix(in srgb,var(--yh-fg) 7%,transparent);white-space:nowrap}
+.cip b{font-variant-numeric:tabular-nums}.cip.ok{background:color-mix(in srgb,var(--yh-ok) 16%,transparent)}.cip.soru{background:color-mix(in srgb,var(--yh-soru) 16%,transparent)}.cip .bsure{font-variant-numeric:tabular-nums}
+.uzakdurum{font-size:12px;margin-top:4px}.uzakdurum:empty{display:none}.uzakdurum.ok{color:var(--yh-ok);opacity:1}.uzakdurum.hata{color:var(--yh-hata);opacity:1}.cip.uzak{background:color-mix(in srgb,var(--yh-soru) 14%,transparent)}
+.durduruluyor.cip{background:color-mix(in srgb,var(--yh-uyar) 18%,transparent)}.canlibant.duraklatildi{border-color:var(--yh-uyar)}
+.kodrozet{font-family:var(--vscode-editor-font-family,Consolas,monospace);font-size:11.5px;font-weight:600;padding:1px 7px;border-radius:999px;border:1px solid var(--yh-ince);background:color-mix(in srgb,var(--yh-soru) 12%,transparent);white-space:nowrap;vertical-align:1px}
+.maciklama .k,.ayr-ic .k,.cekmece .k{display:inline}.notsatir{font-size:12px;border:0}.ikincidurum.ok{color:var(--yh-ok);opacity:1}.ikincidurum.hata{color:var(--yh-hata);opacity:1}.p-canli .canlibant{box-shadow:none;border:0}
 .pano>.panel.uyku{display:none}
 .ust{position:sticky;top:0;z-index:12;margin:0 -16px 12px;padding:8px 16px;border:0;border-bottom:1px solid var(--yh-ince);border-radius:0;background:color-mix(in srgb,var(--yh-bg) 82%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .ust .dal{font-weight:700}.ust-sag{margin-left:auto;display:flex;gap:10px;align-items:center}
@@ -170,6 +182,7 @@ body.ilk .pano>.panel:nth-child(2){animation-delay:.03s}body.ilk .pano>.panel:nt
   // Durum saklama (MOT-HRT-11): açık hatlar, Kodları göster, kaydırma; panel gizlenip açılınca vscode.setState ile döner.
   var ds = (vs && vs.getState && vs.getState()) || {};
   ds.acik = ds.acik || {};
+  if (ds.tema === "acik" || ds.tema === "koyu") document.body.setAttribute("data-tema", ds.tema);
   function sakla() { if (vs && vs.setState) vs.setState(ds); }
   function kodUygula() {
     document.body.classList.toggle("kodlu", !!ds.kod);
@@ -195,16 +208,75 @@ body.ilk .pano>.panel:nth-child(2){animation-delay:.03s}body.ilk .pano>.panel:nt
     clearTimeout(kaydirZ);
     kaydirZ = setTimeout(function () { ds.kaydir = window.scrollY || 0; sakla(); }, 150);
   });
+  // Yeniden çizimde iç kaydırmalar (panel gövdeleri, metro rayları) ve klavye odağı kaybolmasın: panel + sınıf + başlıkla anahtarlanır.
+  var KAYAN = ".kgovde, .mray, .ray, .mhat";
+  function kayanAnahtar(e, i) {
+    var p = e.closest ? e.closest("[data-panel]") : null, bas = e.parentNode && e.parentNode.querySelector ? e.parentNode.querySelector(".msatir-bas") : null;
+    return (p ? p.getAttribute("data-panel") : "") + "|" + String(e.className || "") + "|" + (bas ? bas.textContent : i);
+  }
+  function kaydirAl() {
+    var k = {};
+    Array.prototype.forEach.call(document.querySelectorAll(KAYAN), function (e, i) { if (e.scrollTop || e.scrollLeft) k[kayanAnahtar(e, i)] = [e.scrollTop, e.scrollLeft]; });
+    return k;
+  }
+  function kaydirKoy(k) {
+    Array.prototype.forEach.call(document.querySelectorAll(KAYAN), function (e, i) { var x = k[kayanAnahtar(e, i)]; if (x) { e.scrollTop = x[0]; e.scrollLeft = x[1]; } });
+  }
+  function odakAl() {
+    var a = document.activeElement, kok = document.getElementById("kok");
+    if (!a || a === document.body || !kok || !kok.contains(a)) return null;
+    var sec = a.tagName.toLowerCase() + (a.classList && a.classList[0] ? "." + a.classList[0] : "");
+    ["data-kod", "data-panel", "data-islem"].forEach(function (x) { var v = a.getAttribute(x); if (v) sec += "[" + x + '="' + v.split(String.fromCharCode(34)).join("") + '"]'; });
+    var o = { sec: sec };
+    try { o.bas = a.selectionStart; o.son = a.selectionEnd; } catch (x) { /* seçimsiz öğe */ }
+    return o;
+  }
+  function odakKoy(o) {
+    if (!o) return;
+    var e = null;
+    try { e = document.querySelector("#kok " + o.sec); } catch (x) { e = null; }
+    if (!e || e === document.activeElement) return;
+    try { e.focus({ preventScroll: true }); if (o.bas != null && e.setSelectionRange) e.setSelectionRange(o.bas, o.son); } catch (x) { /* odaklanamaz */ }
+  }
   var sonbakOz;
   function sonbakUygula() { var e = document.getElementById("sonbak"); if (e && sonbakOz !== undefined) e.innerHTML = window.sonBakisHtml(sonbakOz); }
   function yolCiz() {
     var e = document.getElementById("yol"); if (!e) return;
-    var klasik = !!ds.klasik;
+    var kay = kaydirAl(), od = odakAl(), klasik = !!ds.klasik;
     e.innerHTML = '<div class="mod"><button type="button" class="modsec" data-klasik="' + (klasik ? "0" : "1") + '">' + (klasik ? "Metro görünümü" : "Klasik liste") + "</button></div>" +
       (klasik || !window.metroAgacHtml ? window.metroHtml(son, suz, canliD) : window.metroAgacHtml(son, suz, ds.metro, { disari: ayrintiGorunur() }, canliD));
     var md = (ds.metro || {}).madde, ay = document.getElementById("ayrinti");
-    if (!klasik && md && ayrintiGorunur() && ay && window.maddeAciklamaHtml) ay.innerHTML = window.maddeAciklamaHtml(son, md);
+    if (!klasik && md && ayrintiGorunur() && ay && window.maddeAciklamaHtml) { ayrSon = null; ay.innerHTML = window.maddeAciklamaHtml(son, md); }
+    else if (ayrSon && ay) ayrSon(ay); // kart / dal / klasik madde ayrıntısı yeniden çizimde kalır
+    kaydirKoy(kay); odakKoy(od);
+    ikinciUygula();
     isaretle();
+  }
+  var ayrSon = null; // Ayrıntı'yı yeniden çizen işlev (kart Detaylar, dal, klasik madde); null: metro seçimi ya da boş
+  var BOS_AYR = '<p class="sade">Bir maddeye tıkla: ayrıntısı burada açılır.</p>';
+  function ayrYaz(f) { var ay = document.getElementById("ayrinti"); ayrSon = f; if (ay) { f(ay); ikinciUygula(); uykuUygula(); } return !!ay; }
+  function ayrBosalt() {
+    ayrSon = null;
+    var c = metroSecili(); if (c.madde) metroSec({ ana: c.ana, alan: c.alan, madde: "" });
+    var ay = document.getElementById("ayrinti"); if (ay) ay.innerHTML = BOS_AYR;
+  }
+  var ikinciSon = {}; // kod -> {bekliyor} ya da son sonuç; düğme ve yazı yeniden çizimde korunur
+  function ikinciYazi(is) {
+    if (is.bekliyor) return "Başlatılıyor…";
+    if (is.ok) return "✓ " + (is.metin || "Koşu başladı") + " · canlı bantta izle";
+    return is.red && is.red.length ? "✗ " + is.red.join("; ") : "Uyarı: " + (is.uyari || []).join("; ") + (is.onayGerek ? " — kutuyu işaretleyip yine bas." : "");
+  }
+  function ikinciUygula() {
+    Object.keys(ikinciSon).forEach(function (kd) {
+      var is = ikinciSon[kd];
+      Array.prototype.forEach.call(document.querySelectorAll('button.ikincibaslat[data-kod="' + kd.replace(/"/g, "") + '"]'), function (b) {
+        b.disabled = !!is.bekliyor;
+        var p = b.closest ? b.closest(".ikinci") : null; if (!p) return;
+        var on = p.querySelector(".ikincionay"), du = p.querySelector(".ikincidurum");
+        if (on) on.hidden = !is.onayGerek;
+        if (du) { du.textContent = ikinciYazi(is); du.classList.toggle("ok", !!is.ok); du.classList.toggle("hata", !is.ok && !is.bekliyor && !!(is.red && is.red.length)); }
+      });
+    });
   }
   function ayrintiGorunur() { var a = document.querySelector('.panel[data-panel="ayrinti"]'); return !!(a && !a.hidden); }
   // Metro ağacı seçimi (MOT-HRT-29a): ekrandaki seçili istasyonlardan okunur; tıklanan dal açılır, aynısı kapanır.
@@ -213,9 +285,10 @@ body.ilk .pano>.panel:nth-child(2){animation-delay:.03s}body.ilk .pano>.panel:nt
     return { ana: oz(".m-ana.secili", "data-ana"), alan: oz(".m-alan.secili", "data-alan"), madde: oz(".maciklama", "data-kod") || (ds.metro || {}).madde || "" };
   }
   function metroSec(yeni) {
+    if (yeni.madde) ayrSon = null;
     ds.metro = yeni; sakla(); yolCiz();
     Array.prototype.forEach.call(document.querySelectorAll(".mist.secili"), function (x) { if (x.scrollIntoView) x.scrollIntoView({ block: "nearest", inline: "center" }); });
-    if (!yeni.madde && ayrintiGorunur()) { var ay0 = document.getElementById("ayrinti"); if (ay0 && ay0.querySelector(".maciklama")) ay0.innerHTML = '<p class="sade">Bir maddeye tıkla: ayrıntısı burada açılır.</p>'; }
+    if (!yeni.madde && ayrintiGorunur()) { var ay0 = document.getElementById("ayrinti"); if (ay0 && ay0.querySelector(".maciklama")) ay0.innerHTML = BOS_AYR; }
   }
   // Maddeyi göster: metro ağacında dalı seçilir, görev tanımı Ayrıntı panelinde (yoksa çekmecede) açılır, oraya kayılır.
   // Madde haritada yoksa false (çağıran notu editörde açar).
@@ -225,8 +298,10 @@ body.ilk .pano>.panel:nth-child(2){animation-delay:.03s}body.ilk .pano>.panel:nt
     var ay = document.getElementById("ayrinti");
     if (ayrintiGorunur() && ay) {
       if (!ds.klasik && window.metroAgacHtml) metroSec({ ana: m.ana || "Genel", alan: window.hatAdi(m.alan), madde: kod });
-      else ay.innerHTML = window.maddeAciklamaHtml(son, kod);
-      if (ay.scrollIntoView) ay.scrollIntoView({ block: "nearest" });
+      else ayrYaz(function (a) { a.innerHTML = window.maddeAciklamaHtml(son, kod); });
+      uykuUygula(); // uyuyan (display:none) panel kaydırılamaz: önce uyansın
+      var pa = ay.closest ? ay.closest(".panel") || ay : ay;
+      if (pa.scrollIntoView) pa.scrollIntoView({ block: "nearest", behavior: "smooth" });
     } else {
       var c = document.getElementById("cekmece");
       c.innerHTML = window.cekmeceHtml(son, kod);
@@ -300,10 +375,21 @@ body.ilk .pano>.panel:nth-child(2){animation-delay:.03s}body.ilk .pano>.panel:nt
     });
     if (degisti) { duzenUygula(); duzenKaydet(); }
   }
-  document.addEventListener("pointerup", function () { setTimeout(boyutOlc, 0); });
-  document.addEventListener("mouseup", function () { setTimeout(boyutOlc, 0); });
+  // Köşe tutamacına basılınca panel "boyut" sınıfı alır: fare panelden taşsa da tutamaç kaybolmaz (resize:none olmaz)
+  document.addEventListener("pointerdown", function (e) {
+    var x = e.target && e.target.closest ? e.target.closest(".pano>.panel") : null;
+    if (!x) return;
+    var r = x.getBoundingClientRect();
+    if (r.right - e.clientX < 20 && r.bottom - e.clientY < 20) x.classList.add("boyut");
+  });
+  function boyutBitti() {
+    Array.prototype.forEach.call(document.querySelectorAll(".pano>.panel.boyut"), function (x) { x.classList.remove("boyut"); });
+    setTimeout(boyutOlc, 0);
+  }
+  document.addEventListener("pointerup", boyutBitti);
+  document.addEventListener("mouseup", boyutBitti);
   // Sürükle: panel başlığı (h3.ph) basılı tutulup sürüklenir; üzerinden geçilen panelin soluna / sağına yerleşir.
-  var surukle = null;
+  var surukle = null, sonHamle = { hedef: null, once: null, t: 0 };
   document.addEventListener("dragstart", function (e) {
     var h = e.target && e.target.closest ? e.target.closest(".ph") : null;
     if (!h) return;
@@ -316,14 +402,20 @@ body.ilk .pano>.panel:nth-child(2){animation-delay:.03s}body.ilk .pano>.panel:nt
     e.preventDefault();
     var hedef = e.target && e.target.closest ? e.target.closest(".panel") : null;
     if (!hedef || hedef === surukle || hedef.parentNode !== surukle.parentNode) return;
-    var r = hedef.getBoundingClientRect(), once = e.clientX - r.left < r.width / 2;
-    if (once ? hedef.previousSibling !== surukle : hedef.nextSibling !== surukle) hedef.parentNode.insertBefore(surukle, once ? hedef : hedef.nextSibling);
+    var r = hedef.getBoundingClientRect(), once = e.clientX - r.left < r.width / 2, an = Date.now();
+    // Yer değişince satırlar kayar, imleç başka panelin üstüne düşüp geri taşıyabilir: aynı hedef / yön ya da çok yakın hamle yok sayılır
+    if ((sonHamle.hedef === hedef && sonHamle.once === once) || an - sonHamle.t < 120) return;
+    if (once ? hedef.previousSibling !== surukle : hedef.nextSibling !== surukle) {
+      hedef.parentNode.insertBefore(surukle, once ? hedef : hedef.nextSibling);
+      sonHamle = { hedef: hedef, once: once, t: an };
+    }
   });
   document.addEventListener("drop", function (e) { if (surukle) e.preventDefault(); });
   document.addEventListener("dragend", function () {
     if (!surukle) return;
-    surukle.classList.remove("suruklenen"); surukle = null;
+    surukle.classList.remove("suruklenen"); surukle = null; sonHamle = { hedef: null, once: null, t: 0 };
     duzen().sira = panelleri().map(function (x) { return x.getAttribute("data-panel"); });
+    duzenUygula(); // yeni sırada satır genişlikleri yeniden dağılır (boşluk / taşma kalmaz)
     duzenKaydet();
   });
   document.addEventListener("change", function (e) {
@@ -335,11 +427,16 @@ body.ilk .pano>.panel:nth-child(2){animation-delay:.03s}body.ilk .pano>.panel:nt
     }
   });
   var canliD = null; // eklentinin canliDurum'u (MOT-HRT-28c): ajan adımları harita.json'u beklemeden gelir
+  var bantSon = "";
   function bantCiz() {
     var e = document.getElementById("canlibant");
-    if (e && window.canliBantHtml) e.innerHTML = window.canliBantHtml(canliD, ((son || {}).pano || {}).surucu, Date.now() / 1000, son);
+    if (!e || !window.canliBantHtml) return;
+    var h = window.canliBantHtml(canliD, ((son || {}).pano || {}).surucu, Date.now() / 1000, son);
+    var oz = h.replace(/(<span class="bsure"[^>]*>)[^<]*/g, "$1"); // süre yazısı farkı yeniden çizim saymaz
+    if (oz === bantSon && e.firstElementChild && !e.querySelector("button:disabled")) return; // aynı bant: düğmeler yerinde kalır, tık kaybolmaz
+    bantSon = oz; e.innerHTML = h; kosBaslatUygula();
   }
-  if (typeof setInterval === "function") setInterval(function () { if (canliD && canliD.canli && !(canliD.duraklatilan || []).length) bantCiz(); }, 5000); // süre sayacı
+  if (typeof setInterval === "function") setInterval(function () { if (canliD && canliD.canli && !(canliD.duraklatilan || []).length) bantCiz(); }, 5000); // yalnız yapı değişince (ör. bekleme bildirimi) çizer
   // Bekleme sayacı (test / uzun komut): saniyede bir yalnız süre yazısı yenilenir, bant yeniden çizilmez
   if (typeof setInterval === "function") setInterval(function () {
     Array.prototype.forEach.call(document.querySelectorAll(".bsure[data-bas]"), function (e) {
@@ -410,7 +507,7 @@ body.ilk .pano>.panel:nth-child(2){animation-delay:.03s}body.ilk .pano>.panel:nt
   }
   var ilkCizim = true;
   function ciz(v) {
-    var y0 = window.scrollY || 0, yz = yaziAl();
+    var y0 = window.scrollY || 0, yz = yaziAl(), kay = kaydirAl(), od = odakAl();
     son = v;
     if (ilkCizim) { ilkCizim = false; document.body.classList.add("ilk"); setTimeout(function () { document.body.classList.remove("ilk"); }, 900); }
     document.getElementById("kok").innerHTML = window.yerlesimHtml(v, suz, canliD);
@@ -422,7 +519,41 @@ body.ilk .pano>.panel:nth-child(2){animation-delay:.03s}body.ilk .pano>.panel:nt
     uykuUygula();
     guncelYaz();
     ksonucUygula();
+    kosBaslatUygula();
+    kaydirKoy(kay); odakKoy(od);
     if (!kaydirIlk && y0) window.scrollTo(0, y0);
+  }
+  // Aynı veri ikinci kez gelirse (izleyici + düğme sonrası) yeniden çizilmez: tık ve hover kaybolmaz; Yenile düğmesi yine geri gelir.
+  var sonJson = "";
+  function veriGeldi(v) {
+    var j = JSON.stringify(v);
+    if (j !== sonJson) { sonJson = j; ciz(v); }
+    else { isaretle(); guncelYaz(); }
+    yenileSifirla();
+  }
+  function yenileSifirla() {
+    Array.prototype.forEach.call(document.querySelectorAll("button.yenile:disabled"), function (b) {
+      b.disabled = false; b.textContent = b.classList.contains("ust-yenile") ? "↻ Yenile" : b.hasAttribute("data-ikon") ? "↻" : "Yenile";
+    });
+  }
+  var kosBaslatSon = null; // Koşuyu başlat: {bekliyor} ya da sonuç; bant yeniden çizilince de görünür
+  var uzakSon = null; // Laptopta başlat: {bekliyor} ya da {ok, metin}; bant yeniden çizilince de görünür
+  function uzakUygula() {
+    if (!uzakSon) return;
+    Array.prototype.forEach.call(document.querySelectorAll("button.uzakbaslat"), function (b) { b.disabled = !!uzakSon.bekliyor; });
+    Array.prototype.forEach.call(document.querySelectorAll(".uzakdurum"), function (d) {
+      d.textContent = uzakSon.bekliyor ? "Uzak iş seçiliyor…" : (uzakSon.ok ? "✓ " : "✗ ") + String(uzakSon.metin || "");
+      d.classList.toggle("ok", !!uzakSon.ok); d.classList.toggle("hata", !uzakSon.bekliyor && !uzakSon.ok);
+    });
+  }
+  function kosBaslatUygula() {
+    uzakUygula();
+    if (!kosBaslatSon) return;
+    Array.prototype.forEach.call(document.querySelectorAll("button.kosbaslat"), function (b) {
+      b.disabled = !!kosBaslatSon.bekliyor;
+      b.textContent = kosBaslatSon.bekliyor ? "Başlatılıyor…" : "▶ Koşuyu başlat";
+      if (!kosBaslatSon.bekliyor && kosBaslatSon.metin) b.title = kosBaslatSon.metin;
+    });
   }
   document.addEventListener("keydown", function (e) { // Esc: en üstteki açık katman kapanır
     if (e.key !== "Escape") return;
@@ -431,7 +562,7 @@ body.ilk .pano>.panel:nth-child(2){animation-delay:.03s}body.ilk .pano>.panel:nt
     else if (ok.firstElementChild) { canliAcik = false; gez = window.gezintiYeni(); ok.innerHTML = ""; }
     else if (ar.firstElementChild) ar.innerHTML = "";
     else if (ce.firstElementChild) ce.innerHTML = "";
-    else { var ay = document.getElementById("ayrinti"); if (ay && ay.firstElementChild && !ay.firstElementChild.classList.contains("sade")) { var c2 = metroSecili(); if (c2.madde) metroSec({ ana: c2.ana, alan: c2.alan, madde: "" }); ay.innerHTML = '<p class="sade">Bir maddeye tıkla: ayrıntısı burada açılır.</p>'; } }
+    else { var ay = document.getElementById("ayrinti"); if (ay && ay.firstElementChild && !ay.firstElementChild.classList.contains("sade")) ayrBosalt(); }
   });
   // Cevap gidince kart hemen düşer (veri yenilenmesini beklemez); başlıktaki sayı azalır, sıradaki soru açılır.
   function kartDusur(kod) {
@@ -469,17 +600,12 @@ body.ilk .pano>.panel:nth-child(2){animation-delay:.03s}body.ilk .pano>.panel:nt
       if (cs.ok) kartDusur(cs.kod);
       return;
     }
-    if (d.ikincisonuc) { // Ajan başlat sonucu: red / uyarı panelde; tamamsa terminale komut yazıldı
-      var is = d.ikincisonuc, kd = String(is.kod).replace(/"/g, "");
-      Array.prototype.forEach.call(document.querySelectorAll('button.ikincibaslat[data-kod="' + kd + '"]'), function (b) {
-        b.disabled = false;
-        var p = b.closest ? b.closest(".ikinci") : null; if (!p) return;
-        var on = p.querySelector(".ikincionay"), du = p.querySelector(".ikincidurum");
-        if (on) on.hidden = !is.onayGerek;
-        if (du) du.textContent = is.ok ? "Terminale yazıldı: Enter'a bas." : (is.red.length ? "Red: " + is.red.join("; ") : "Uyarı: " + is.uyari.join("; ") + (is.onayGerek ? " — kutuyu işaretleyip yine bas." : ""));
-      });
+    if (d.ikincisonuc) { // Ajan başlat sonucu: red / uyarı panelde; tamamsa koşu başladı (canlı bant izler)
+      ikinciSon[String(d.ikincisonuc.kod)] = d.ikincisonuc; ikinciUygula();
       return;
     }
+    if (d.kosbaslatsonuc) { kosBaslatSon = d.kosbaslatsonuc; kosBaslatUygula(); return; }
+    if (d.uzaksonuc) { uzakSon = d.uzaksonuc; uzakUygula(); return; }
     if (d.kosislemsonuc) { // koşu sonu düğmesi sonucu: düğme geri açılır, sonuç kısa yazılır; veri iletisi düğmeleri yeniden çizer
       var ks = d.kosislemsonuc;
       Array.prototype.forEach.call(document.querySelectorAll('button.kosdugme[data-islem="' + String(ks.ad).replace(/"/g, "") + '"]'), function (b) {
@@ -500,7 +626,7 @@ body.ilk .pano>.panel:nth-child(2){animation-delay:.03s}body.ilk .pano>.panel:nt
     if (d.beyin !== undefined) window.beyinVarYap(d.beyin);
     if (d.canli !== undefined) canliKod = d.canli || "";
     if (d.sonbak !== undefined) { sonbakOz = d.sonbak; sonbakUygula(); }
-    if (d.veri) ciz(d.veri); else isaretle();
+    if (d.veri) veriGeldi(d.veri); else isaretle();
     if (d.goster) { // kenar kokpitten tık: madde tanımı açılır ("burada" = aktif madde)
       var gk = d.goster === "burada" ? window.buradaKod(son || {}, canliD) : String(d.goster);
       if (gk && !maddeGoster(gk) && vs) vs.postMessage({ ac: { tur: "madde", ref: gk } });
@@ -524,8 +650,10 @@ body.ilk .pano>.panel:nth-child(2){animation-delay:.03s}body.ilk .pano>.panel:nt
     if (t.tagName === "SELECT" && son) { document.getElementById("kok").innerHTML = window.yerlesimHtml(son, suz, canliD); sonbakUygula(); yolCiz(); durumUygula(); }
   });
   document.addEventListener("click", function (e) {
-    var t = e.target, c = document.getElementById("cekmece");
-    if (!t.classList) return;
+    // Düğme / bağlantı içindeki alt öğeye (<b> kod, süre yazısı) tıklanınca da düğmenin kendisi sayılır
+    var t0 = e.target, c = document.getElementById("cekmece");
+    var t = (t0 && t0.closest && t0.closest("button, a, summary, label, input, select, textarea")) || t0;
+    if (!t || !t.classList) return;
     var menu = document.querySelector(".panelmenu");
     var sek = t.closest ? t.closest(".sekme") : null;
     if (sek) {
@@ -550,11 +678,7 @@ body.ilk .pano>.panel:nth-child(2){animation-delay:.03s}body.ilk .pano>.panel:nt
     }
     if (menu && !menu.hidden) menu.hidden = true;
     var pg = t.closest ? t.closest(".pgizle") : null;
-    if (pg && pg.getAttribute("data-panel") === "ayrinti") { // Ayrıntı ×: içerik kapanır, panel uyur (gizlemek Paneller menüsünden)
-      var c3 = metroSecili(); if (c3.madde) metroSec({ ana: c3.ana, alan: c3.alan, madde: "" });
-      var ay3 = document.getElementById("ayrinti"); if (ay3) ay3.innerHTML = '<p class="sade">Bir maddeye tıkla: ayrıntısı burada açılır.</p>';
-      return;
-    }
+    if (pg && pg.getAttribute("data-panel") === "ayrinti") { ayrBosalt(); return; } // Ayrıntı ×: içerik kapanır, panel uyur (gizlemek Paneller menüsünden)
     if (pg) { duzen().gizli[pg.getAttribute("data-panel")] = true; duzenUygula(); duzenKaydet(); return; }
     var bur = t.closest ? t.closest(".burada, .burada-rozet") : null;
     if (bur && son) { // Buradasın: aktif maddenin tanımı açılır (canlı koşu varsa canlı madde)
@@ -575,7 +699,12 @@ body.ilk .pano>.panel:nth-child(2){animation-delay:.03s}body.ilk .pano>.panel:nt
     }
     var malt = t.closest ? t.closest(".m-alt") : null;
     if (malt) { e.preventDefault(); var c0 = metroSecili(); metroSec({ ana: c0.ana, alan: c0.alan, madde: malt.getAttribute("data-kod") }); return; }
-    if (t.closest && t.closest(".m-kapat")) { var c1 = metroSecili(); metroSec({ ana: c1.ana, alan: c1.alan, madde: "" }); return; }
+    if (t.closest && t.closest(".m-kapat")) { ayrBosalt(); return; }
+    var pl = t.closest ? t.closest(".planac") : null;
+    if (pl) { // VS Code'da aç: maddenin plan dosyası (yoksa açılır)
+      if (vs) vs.postMessage({ plan: { kod: pl.getAttribute("data-kod") } });
+      return;
+    }
     if (t.closest && t.closest(".beyin")) { canliAcik = false; if (vs) vs.postMessage({ beyin: true }); return; } // BEYİN: 00_INDEX.md okuyucuda
     var chap = t.closest ? t.closest(".canlihap") : null;
     if (chap) { canliAcik = true; if (vs) vs.postMessage({ canlimd: true }); return; } // Hap: CANLI.md son adımlar çekmecesi
@@ -627,7 +756,7 @@ body.ilk .pano>.panel:nth-child(2){animation-delay:.03s}body.ilk .pano>.panel:nt
       return;
     }
     if (t.classList.contains("yenile")) { // canlı bant: harita yeniden üretilir, son hâl çizilir (MOT-HRT-38)
-      t.disabled = true; t.textContent = "Yenileniyor…";
+      t.disabled = true; t.textContent = t.hasAttribute("data-ikon") ? "…" : "Yenileniyor…";
       if (vs) vs.postMessage({ yenile: true }); else location.reload();
       return;
     }
@@ -654,11 +783,25 @@ body.ilk .pano>.panel:nth-child(2){animation-delay:.03s}body.ilk .pano>.panel:nt
       if (vs) vs.postMessage({ devam: { kod: t.getAttribute("data-kod") } });
       return;
     }
-    if (t.classList.contains("ikincibaslat")) { // Ajan başlat: eklenti önce denetler; sonuç ikincisonuc iletisiyle döner
+    if (t.classList.contains("ikincibaslat")) { // Ajan başlat: eklenti denetler, maddeyi öne alır, koşuyu başlatır; sonuç ikincisonuc iletisiyle
+      if (t.disabled) return;
       var ip = t.closest ? t.closest(".ikinci") : null, ik = ip ? ip.querySelector(".ikincionaykutu") : null;
-      var im = ip ? ip.querySelector(".ikincimakine") : null;
-      t.disabled = true;
-      if (vs) vs.postMessage({ ikinci: { kod: t.getAttribute("data-kod"), onay: !!(ik && ik.checked), makine: im ? im.value : "" } });
+      var im = ip ? ip.querySelector(".ikincimakine") : null, ikd = t.getAttribute("data-kod");
+      if (!vs) { ikinciSon[ikd] = { ok: false, red: ["yalnız VS Code panelinde çalışır"], uyari: [] }; ikinciUygula(); return; }
+      ikinciSon[ikd] = { bekliyor: true }; ikinciUygula();
+      vs.postMessage({ ikinci: { kod: ikd, onay: !!(ik && ik.checked), makine: im ? im.value : "" } });
+      return;
+    }
+    if (t.classList.contains("uzakbaslat")) { // Laptopta başlat: motor boşta, çakışmasız işi seçer, makineye ayırır
+      if (t.disabled || !vs) return;
+      uzakSon = { bekliyor: true }; uzakUygula();
+      vs.postMessage({ uzakbaslat: { makine: t.getAttribute("data-makine") || "" } });
+      return;
+    }
+    if (t.classList.contains("kosbaslat")) { // Canlı bant: Koşuyu başlat (/yh-kos ile aynı)
+      if (t.disabled || !vs) return;
+      kosBaslatSon = { bekliyor: true }; kosBaslatUygula();
+      vs.postMessage({ kosbaslat: true });
       return;
     }
     if (t.classList.contains("eylem")) { // Sürdür / İncele: eklenti terminalde açar
@@ -673,30 +816,49 @@ body.ilk .pano>.panel:nth-child(2){animation-delay:.03s}body.ilk .pano>.panel:nt
       if (vs) vs.postMessage({ iste: { tur: t.getAttribute("data-tur"), hedef: t.getAttribute("data-hedef") } });
       return;
     }
-    if (t.classList.contains("detaylar")) { // Kart ayrıntısı: kartın tam içeriği sağ ayrıntı panelinde açılır
-      var kt = t.closest ? t.closest(".kutu") : null, ayp = document.getElementById("ayrinti");
-      if (kt && ayp) { var kl = kt.cloneNode(true), dd = kl.querySelector(".detaylar"); if (dd) dd.remove(); ayp.innerHTML = kl.innerHTML; }
+    if (t.classList.contains("detaylar")) { // Kart ayrıntısı: kartın tam içeriği sağ ayrıntı panelinde açılır (yeniden çizimde de kalır)
+      var kt = t.closest ? t.closest(".kutu") : null, pid = kt ? kt.getAttribute("data-panel") : "";
+      if (kt) ayrYaz(function (ayp) {
+        var kk = pid ? document.querySelector('.panel[data-panel="' + pid + '"]') : kt;
+        if (!kk) { ayp.innerHTML = BOS_AYR; return; }
+        var kl = kk.cloneNode(true);
+        // Kopyada panel denetimleri olmaz: × başka paneli gizlemesin, başlık sürüklenmesin
+        Array.prototype.forEach.call(kl.querySelectorAll(".detaylar, .pgizle, .paciklama"), function (x) { x.remove(); });
+        Array.prototype.forEach.call(kl.querySelectorAll(".ph"), function (h) { h.classList.remove("ph"); h.removeAttribute("draggable"); h.removeAttribute("title"); });
+        ayp.innerHTML = '<div class="ayr-ic"><button type="button" class="kapat" title="Kapat">×</button>' + kl.innerHTML + "</div>";
+      });
       return;
     }
     var ms = t.closest ? t.closest(".modsec") : null;
     if (ms) { ds.klasik = ms.getAttribute("data-klasik") === "1"; sakla(); yolCiz(); durumUygula(); return; }
     var hs = t.closest ? t.closest(".hist") : null;
-    if (hs) { var ay2 = document.getElementById("ayrinti"), hh = window.hatCekmeceHtml(son, hs.getAttribute("data-ana"), hs.getAttribute("data-hat")); if (ay2) ay2.innerHTML = hh.replace("cekmece", "ayr-ic"); else c.innerHTML = hh; return; }
+    if (hs) {
+      var han = hs.getAttribute("data-ana"), hht = hs.getAttribute("data-hat");
+      if (!ayrYaz(function (a) { a.innerHTML = window.hatCekmeceHtml(son, han, hht).replace("cekmece", "ayr-ic"); })) c.innerHTML = window.hatCekmeceHtml(son, han, hht);
+      return;
+    }
     var ist = t.closest ? t.closest(".ist") : null;
-    if (ist) { var ay1 = document.getElementById("ayrinti"), mh = window.metroCekmeceHtml(son, ist.getAttribute("data-kod")); if (ay1) ay1.innerHTML = mh.replace("cekmece", "ayr-ic"); else c.innerHTML = mh; }
+    if (ist) {
+      var isk = ist.getAttribute("data-kod");
+      if (!ayrYaz(function (a) { a.innerHTML = window.metroCekmeceHtml(son, isk).replace("cekmece", "ayr-ic"); })) c.innerHTML = window.metroCekmeceHtml(son, isk);
+    }
     else if (t.classList.contains("kodsec")) { if (t.tagName !== "INPUT") return; ds.kod = !!t.checked; kodUygula(); sakla(); }
     else if (t.classList.contains("mad")) {
-      var ay = document.getElementById("ayrinti"), kd = t.getAttribute("data-kod");
-      if (ay) ay.innerHTML = window.cekmeceHtml(son, kd).replace("cekmece","ayr-ic"); else c.innerHTML = window.cekmeceHtml(son, kd);
+      var kd = t.getAttribute("data-kod");
+      if (!ayrYaz(function (a) { a.innerHTML = window.cekmeceHtml(son, kd).replace("cekmece", "ayr-ic"); })) c.innerHTML = window.cekmeceHtml(son, kd);
     }
     else if (t.classList.contains("tema")) {
       var b = document.body, k = b.getAttribute("data-tema");
       var koyu = k ? k === "koyu" : window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
       b.setAttribute("data-tema", koyu ? "acik" : "koyu");
-    } else if (t.classList.contains("kapat")) c.innerHTML = "";
+      ds.tema = b.getAttribute("data-tema"); sakla(); // tema yeniden açılışta da kalır
+    } else if (t.classList.contains("kapat")) { // Kapat: Ayrıntı içindeyse Ayrıntı, değilse sağ çekmece
+      var ayk = document.getElementById("ayrinti");
+      if (ayk && ayk.contains(t)) ayrBosalt(); else c.innerHTML = "";
+    }
   });
   if (vs) vs.postMessage({ hazir: true }); // eklenti son hâli ve bekleyen "göster" isteğini gönderir
-  if (g) return ciz(JSON.parse(g.textContent));
+  if (g) return veriGeldi(JSON.parse(g.textContent));
   fetch("../yol-haritasi/_durum/harita.json").then(function (r) { return r.json(); }).then(ciz);
 })();
 </script></body></html>

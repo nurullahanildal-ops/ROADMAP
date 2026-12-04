@@ -99,13 +99,12 @@ class UzakGorunumTesti(GitKasa):
     def test_eklenti_makine_komutu(self) -> None:
         k = (
             "const e=require(process.argv[1]),c=JSON.parse(process.argv[2]);process.stdout.write(JSON.stringify("
-            "[e.ikinciDenetimKomutu('K',c),e.ikinciKarar(c,JSON.stringify({kod:c.kod,red:[],uyari:[]})).metin]))"
+            "[e.ikinciKomutu('K',c),e.ikinciKarar(c,JSON.stringify({kod:c.kod,red:[],uyari:[],cikis:0,metin:'tamam'})).ok]))"
         )
-        komut, yazi = json.loads(node(k, str(EXT), '{"kod":"A-1","makine":"ikinci"}'))
-        self.assertEqual(komut[-5:], ["A-1", "--makine", "ikinci", "--denetle", "--json"])
-        self.assertEqual(yazi, 'claude "/yh-ikinci A-1 --makine ikinci"')
+        komut, ok = json.loads(node(k, str(EXT), '{"kod":"A-1","makine":"ikinci"}'))
+        self.assertEqual(komut[-5:], ["A-1", "--makine", "ikinci", "--kos", "--json"])
+        self.assertTrue(ok)
         self.assertIsNone(json.loads(node(k, str(EXT), '{"kod":"A-1","makine":"x; rm"}'))[0])
-
 
 if __name__ == "__main__":
     unittest.main()

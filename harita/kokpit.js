@@ -252,13 +252,55 @@ function devamHesaplari(v) {
 }
 
 // Yenile (MOT-HRT-38): haritayı diskten yeniden üretip son hâli çizer; VS Code dışında sayfayı yeniden yükler.
-var YENILE = ' <button type="button" class="yenile" title="Haritayı yeniden üretir ve son hâli gösterir">Yenile</button>';
+var YENILE = ' <button type="button" class="yenile" data-ikon="1" title="Haritayı yeniden üretir ve son hâli gösterir" aria-label="Yenile">↻</button>';
 
-function duraklatBantHtml(kod, kip, v) {
+// Canlı bant düzeni: üst satır (durum noktası, başlık, düğmeler sağda), altında sayaç çipleri, en altta adımlar.
+function bantUst(nokta, baslik, dugmeler) {
+  return '<div class="cb-ust"><span class="nabiz' + (nokta ? "" : " sonuk") + '" aria-hidden="true"></span><div class="cb-baslik">' + baslik + "</div>" +
+    '<div class="cb-dugmeler">' + dugmeler + YENILE + "</div></div>";
+}
+function cip(ic, sinif, baslik) {
+  return '<span class="cip' + (sinif ? " " + sinif : "") + '"' + (baslik ? ' title="' + esc(baslik) + '"' : "") + ">" + ic + "</span>";
+}
+function zamanSn(z) { var t = Date.parse(String(z || "")); return isNaN(t) ? 0 : t / 1000; }
+function saatYaz(z) { var t = Date.parse(String(z || "")); if (isNaN(t)) return ""; var d = new Date(t); return ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2); }
+// Koşu sayaçları (eklentinin kosOzeti'nden): biten iş, açılan iş, soru, süre. canli: süre canlı sayar.
+// Laptopta başlat: açık uzak makine varsa (serit.makineler) düğme; motor boşta, çakışmasız işi seçip makineye ayırır.
+function uzakDugme(v) {
+  var mk = (((v || {}).serit || {}).makineler || [])[0];
+  if (!mk) return "";
+  var ad = mk === "laptop" ? "Laptopta başlat" : esc(mk) + " makinesinde başlat";
+  return '<button type="button" class="uzakbaslat" data-makine="' + esc(mk) + '" title="Boşta, çakışmasız ilk işi koşunun ' + esc(mk) +
+    ' yuvasında başlatır; iş o makineye ayrılır, yerel ajan almaz">💻 ' + ad + "</button>";
+}
+function uzakCipleri(uzak, simdi) {
+  return (uzak || []).map(function (y) {
+    var sr = y.baslangic && simdi ? ' · <span class="bsure" data-bas="' + Number(y.baslangic) + '">' + sure(simdi - y.baslangic) + "</span>" : "";
+    return cip("💻 " + esc(y.makine) + ": " + ac("madde", y.kod, "<b>" + esc(y.kod) + "</b>") + sr, "uzak", y.makine + " makinesinde yürüyen iş");
+  }).join("");
+}
+var UZAK_DURUM = '<div class="uzakdurum sade" role="status"></div>';
+
+function kosuCipleri(k, canli, simdi, v, uzak) {
+  if (!k) return uzak && uzak.length ? '<div class="cb-sayac">' + uzakCipleri(uzak, simdi) + "</div>" : "";
+  var kod = {};
+  ((v || {}).yol || []).forEach(function (m) { kod[String(m.kod).toLowerCase()] = m.kod; });
+  var biten = (k.biten || []).map(function (id) { return kod[id] || id.toUpperCase(); });
+  var bas = zamanSn(k.baslangic), bit = zamanSn(k.bitis);
+  var l = [cip("✓ <b>" + biten.length + "</b> iş bitti", biten.length ? "ok" : "", biten.length ? "Biten: " + biten.join(", ") : "Bu koşuda henüz biten iş yok")];
+  if (k.yeni) l.push(cip("+ <b>" + k.yeni + "</b> yeni iş", "", "Koşu sırasında açılan iş (bulgu, bölünme, sorun çözümü)"));
+  if (k.soru) l.push(cip("? <b>" + k.soru + "</b> soru", "soru", "Koşu sırasında sana sorulan"));
+  if (bas && canli && simdi) l.push(cip('⏱ <span class="bsure" data-bas="' + bas + '">' + sure(simdi - bas) + "</span>", "", "Koşu " + saatYaz(k.baslangic) + "'de başladı"));
+  else if (bas && bit) l.push(cip("⏱ " + saatYaz(k.baslangic) + "–" + saatYaz(k.bitis) + " · " + sure(bit - bas), "", "Son koşunun süresi"));
+  return '<div class="cb-sayac">' + (canli ? "" : '<span class="sade">Son koşu:</span> ') + l.join("") + uzakCipleri(uzak, simdi) + "</div>";
+}
+
+function duraklatBantHtml(kod, kip, v, c) {
   var hs = devamHesaplari(v);
   var gec = hs.length > 1 ? '<p class="sade">Hesapla devam et: ' + hs.map(function (h) { return hesapGec(h, kod, h, true); }).join(" ") + "</p>" : "";
-  return '<section class="canlibant duraklatildi"><div class="cb-ust"><span class="nabiz sonuk" aria-hidden="true"></span><b>' + kip + " duraklatıldı:</b> " +
-    ac("madde", kod, '<b class="kod">' + esc(kod) + "</b>") + ' <button type="button" class="devam" data-kod="' + esc(kod) + '" title="Duraklatmayı kaldırır; ara kayıttan sürer">Devam et</button>' + YENILE + "</div>" +
+  return '<section class="canlibant duraklatildi">' + bantUst(false, "<b>" + kip + " duraklatıldı:</b> " + ac("madde", kod, '<b class="kod">' + esc(kod) + "</b>"),
+    '<button type="button" class="devam" data-kod="' + esc(kod) + '" data-vurgu="birincil" title="Duraklatmayı kaldırır; ara kayıttan sürer">▶ Devam et</button>') +
+    kosuCipleri((c || {}).kosu, true, Date.now() / 1000, v) +
     '<div class="cb-bilgi sade">İlerleme ara kayda yazıldı; başka iş yapılmıyor. Devam edince kaldığı yerden sürer.</div>' + gec + "</section>";
 }
 
@@ -281,27 +323,30 @@ function canliBantHtml(c, su, simdi, v) {
   c = c || { canli: !!su.canli, kod: su.madde || "", adim: su.adim || 0, son: su.son || "", kip: su.kip || "", adimlar: [] };
   var kip = (c.kip || su.kip) === "gece" ? "Gece koşusu" : "Koşu";
   var dk = (c.duraklatilan || [])[0];
-  if (dk && dk.kod) return duraklatBantHtml(dk.kod, kip, v);
+  if (dk && dk.kod) return duraklatBantHtml(dk.kod, kip, v, c);
   if (c.canli) {
-    var bilgi = [c.model ? "ajan: " + esc(c.model) + (c.efor ? " · " + esc(c.efor) : "") : "", c.baslangic && simdi ? "süre: " + sure(simdi - c.baslangic) : "",
+    var bilgi = [c.model ? "ajan " + esc(c.model) + (c.efor ? " · " + esc(c.efor) : "") : "",
+      c.baslangic && simdi ? 'süre: <span class="bsure" data-bas="' + Number(c.baslangic) + '">' + sure(simdi - c.baslangic) + "</span>" : "",
       (c.adim || 0) + " adım", c.son ? "son: " + esc(c.son) : ""].filter(Boolean).join(" · ");
-    var dur = !c.surucu ? "" : c.durIstegi ? '<span class="durduruluyor sade">Durduruluyor… eldeki madde bitince duracak</span>'
-      : '<button type="button" class="durdur" title="Eldeki madde bitince koşuyu durdurur; yarıda kesmez">Durdur</button>';
+    var dur = !c.surucu ? "" : c.durIstegi ? '<span class="durduruluyor cip" title="Eldeki iş bitince koşu duracak">Durduruluyor…</span>'
+      : '<button type="button" class="durdur" data-vurgu="tehlike" title="Eldeki iş bitince koşuyu durdurur; yarıda kesmez">■ Durdur</button>';
     var ad = (c.adimlar || []).slice(-6).reverse().map(function (a, i) {
       return '<li class="' + (i ? "" : "yeni") + '"><span class="saat">' + esc(a.saat) + "</span> <b>" + esc(a.arac) + "</b>" + (a.ayrinti ? " " + esc(a.ayrinti) : "") + "</li>";
     }).join("");
-    var dkl = c.kod && !c.kapandi ? '<button type="button" class="duraklat" data-kod="' + esc(c.kod) + '" title="Maddeyi hemen ara kayıtla bırakır; Devam et ile sürer">Duraklat</button>' : "";
+    var dkl = c.kod && !c.kapandi ? '<button type="button" class="duraklat" data-kod="' + esc(c.kod) + '" title="İşi hemen ara kayıtla bırakır; Devam et ile sürer">❚❚ Duraklat</button>' : "";
     var ne = c.kapandi ? ' <span class="sade">· iş kapandı, ajan son denetimi yapıyor</span>' : "";
-    return '<section class="canlibant calisiyor" aria-live="polite"><div class="cb-ust"><span class="nabiz" aria-hidden="true"></span><b>' + kip + " çalışıyor:</b> " +
-      ac("madde", c.kod, '<b class="kod">' + esc(c.kod) + "</b>") + " " + esc(c.baslik || "") + ne + YENILE + " " + dkl + " " + dur + '</div><div class="cb-bilgi sade">' + bilgi + "</div>" +
+    var is = c.kod ? ac("madde", c.kod, '<b class="kod">' + esc(c.kod) + "</b>") + ' <span class="cb-ad">' + esc(c.baslik || "") + "</span>" + ne : '<span class="sade">sıradaki iş seçiliyor…</span>';
+    return '<section class="canlibant calisiyor" aria-live="polite">' + bantUst(true, "<b>" + kip + " çalışıyor:</b> " + is, uzakDugme(v) + dkl + dur) +
+      UZAK_DURUM + kosuCipleri(c.kosu, true, simdi, v, c.uzak) + '<div class="cb-bilgi sade">' + bilgi + "</div>" +
       beklemeHtml(c, simdi) + (ad ? '<ol class="cb-adim">' + ad + "</ol>" : '<p class="sade">Adım bekleniyor…</p>') + "</section>";
   }
   var sc = su.son_cikis || null, neden = sc ? String(sc.neden || "").replace(/^DUR\s+/, "") : "";
   var saat = sc && sc.zaman ? String(sc.zaman).slice(11, 16) : "";
-  return '<section class="canlibant durdu"><div class="cb-ust"><span class="nabiz sonuk" aria-hidden="true"></span><b>' + kip + " çalışmıyor</b>" +
-    (neden ? ' <span class="sade">· son çıkış' + (saat ? " " + esc(saat) : "") + ": " + esc(neden) + "</span>" : "") +
-    (c.kod ? ' <span class="sade">· son iş ' + esc(c.kod) + (c.adimlar && c.adimlar.length ? ", " + c.adimlar.length + "+ adım" : "") + "</span>" : "") +
-    ' <span class="sade">· başlatmak için <code>/yh-kos</code></span>' + YENILE + "</div></section>";
+  var bilgi2 = (neden ? "son çıkış" + (saat ? " " + esc(saat) : "") + ": " + esc(neden) : "") +
+    (c.kod ? (neden ? " · " : "") + "son iş " + esc(c.kod) : "");
+  return '<section class="canlibant durdu">' + bantUst(false, "<b>" + kip + " çalışmıyor</b>", uzakDugme(v) +
+    '<button type="button" class="kosbaslat" data-vurgu="birincil" title="/yh-kos ile aynı: koşu ayrı süreçte başlar, sıradaki işleri yürütür; sohbete yazınca eldeki iş bitip durur">▶ Koşuyu başlat</button>') +
+    UZAK_DURUM + kosuCipleri(c.kosu, false, simdi, v) + (bilgi2 ? '<div class="cb-bilgi sade">' + bilgi2 + "</div>" : "") + "</section>";
 }
 
 // Sorun özet şeridi (MOT-KOS-55): veri sorunlar.ozet; `yh sorunlar --ozet` ile aynı sayılar. Kayıt yoksa şerit yok.
@@ -1079,6 +1124,12 @@ function metroAgacHtml(veri, suz, sec, se, canliD) {
   return '<div class="magac">' + g + "</div>";
 }
 
+// VS Code'da aç: maddenin plan notu (planlar/KOD-….md; yoksa `yh plan` açar). Yanında alan notundaki satır.
+function planDugme(kod) {
+  return '<button type="button" class="planac vsac" data-kod="' + esc(kod) + '" title="Maddenin plan dosyasını (planlar/' + esc(kod) + "-….md) VS Code'da açar; yoksa oluşturur\">VS Code'da aç</button> " +
+    ac("madde", kod, "alan notundaki satır").replace('class="ac"', 'class="ac vsac notsatir sade"');
+}
+
 // Madde açıklaması (metro ağacının altında): ne olduğu, ne beklendiği, kanıt, alt adımlar (tıklanır), bağlı kayıtlar.
 function maddeAciklamaHtml(v, kodu) {
   var liste = v.yol || [], m = liste.filter(function (x) { return x.kod === kodu; })[0];
@@ -1086,7 +1137,7 @@ function maddeAciklamaHtml(v, kodu) {
   var d = mdur(m), e = etiket(m), a = (v.ayrinti || {})[kodu] || {};
   var g = '<div class="maciklama" data-kod="' + esc(kodu) + '"><button type="button" class="m-kapat" title="Kapat" aria-label="Açıklamayı kapat">×</button>' +
     '<div class="sade">' + esc(m.ana || "") + " › " + esc(hatAdi(m.alan)) + (m.ust ? " › " + esc(m.ust) : "") + "</div>" +
-    "<h4>" + esc(e.ad) + "</h4>" + '<div><i class="ik ' + d[0] + '">' + d[1] + "</i> " + esc(d[2]) + ' <span class="k">' + esc(m.kod) + "</span></div>";
+    '<h4><span class="kodrozet" title="Madde kodu">' + esc(m.kod) + "</span> " + esc(e.ad) + "</h4>" + '<div><i class="ik ' + d[0] + '">' + d[1] + "</i> " + esc(d[2]) + "</div>";
   if (e.sade && m.baslik && m.baslik !== e.ad) g += '<p class="sade">Teknik başlık: ' + esc(m.baslik) + "</p>";
   if (a.kabul) {
     var bitti = m.durum === "x";
@@ -1108,12 +1159,12 @@ function maddeAciklamaHtml(v, kodu) {
   });
   if (bag.length) g += '<p class="sade">' + bag.join(" · ") + "</p>";
   var mk = ((v.serit || {}).makineler) || [];
-  var sec = mk.length ? '<select class="ikincimakine" title="İşin yapılacağı makine"><option value="">bu sohbet</option>' + mk.map(function (a) {
+  var sec = mk.length ? '<select class="ikincimakine" title="İşin yapılacağı makine"><option value="">bu makine</option>' + mk.map(function (a) {
     return '<option value="' + esc(a) + '">' + esc(a) + "</option>";
   }).join("") + "</select> " : "";
-  if (m.durum !== "x") g += '<p class="ikinci">' + sec + '<button type="button" class="ikincibaslat" data-kod="' + esc(m.kod) + '" title="Canlı koşuyu durdurmadan bu maddeyi ikinci sohbette başlatır">Ajan başlat</button> ' +
-    '<label class="sade ikincionay" hidden><input type="checkbox" class="ikincionaykutu"> uyarıları gördüm, yine de başlat</label> <span class="ikincidurum sade" data-kod="' + esc(m.kod) + '"></span></p>';
-  g += "<p>" + ac("madde", m.kod, "VS Code'da aç").replace('class="ac"', 'class="ac vsac"') + "</p></div>";
+  if (m.durum !== "x" && m.durum !== "-") g += '<p class="ikinci">' + sec + '<button type="button" class="ikincibaslat" data-kod="' + esc(m.kod) + '" data-vurgu="birincil" title="/yh-kos gibi: maddeyi sıranın önüne alır, koşuyu başlatır; koşu sürüyorsa ilk boş yuvada başlar. Canlı bantta izlenir.">Ajan başlat</button> ' +
+    '<label class="sade ikincionay" hidden><input type="checkbox" class="ikincionaykutu"> uyarıları gördüm, yine de başlat</label> <span class="ikincidurum sade" data-kod="' + esc(m.kod) + '" role="status"></span></p>';
+  g += "<p>" + planDugme(m.kod) + "</p></div>";
   return g;
 }
 
@@ -1138,7 +1189,7 @@ function metroCekmeceHtml(veri, kodu) {
   if (!m) return "";
   var d = mdur(m), e = etiket(m), a = (v.ayrinti || {})[kodu] || {};
   var g = '<button type="button" class="kapat" title="Kapat">×</button><div class="yol">' + esc(m.ana || "") + " › " + esc(hatAdi(m.alan)) + "</div><h3>" + esc(e.ad) +
-    '</h3><div class="yol"><i class="ik ' + d[0] + '">' + d[1] + "</i> " + d[2] + ' <span class="k">' + esc(m.kod) + "</span></div>";
+    '</h3><div class="yol"><i class="ik ' + d[0] + '">' + d[1] + "</i> " + d[2] + ' <span class="kodrozet">' + esc(m.kod) + "</span></div>";
   if (a.kabul) g += "<p><b>Ne bekleniyor:</b> " + esc(a.kabul) + "</p>";
   var alt = [];
   (function topla(k) {
@@ -1175,7 +1226,7 @@ function cekmeceHtml(veri, kodu) {
   if (gec.length) g += '<div class="gecmis"><b>Karar / ders / geçmiş:</b><ul>' + gec.map(function (x) {
     return "<li>" + x[1] + ": " + a[x[0]].map(function (r) { return oku(TUR[x[0]], r, esc(r)); }).join(", ") + "</li>";
   }).join("") + "</ul></div>";
-  g += '<p>' + ac("madde", m.kod, "VS Code'da aç").replace('class="ac"', 'class="ac vsac"') + "</p>";
+  g += "<p>" + planDugme(m.kod) + "</p>";
   if (!Object.keys(a).length) g += '<p class="sade">Ek ayrıntı yok.</p>';
   return '<aside class="cekmece">' + g + '<button type="button" class="kapat">Kapat</button></aside>';
 }
