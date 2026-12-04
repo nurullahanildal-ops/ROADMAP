@@ -779,17 +779,35 @@ function projeOzet(ham) {
   } catch (e) { return null; }
 }
 
+// O projede aç ve Koş (MOT-PRJ-4b): görünüm yalnız proje adını yollar; kök son `proje liste` sonucundan alınır.
+// Koş yalnız yh kurulu hedefte ve kişi onay penceresinde "Koş" derse başlar.
+function projeIslemi(m, liste) {
+  if (!m || (m.komut !== "projeac" && m.komut !== "projekos") || !Array.isArray(liste)) return null;
+  const d = liste.find((x) => x.ad === m.ad);
+  if (!d || !d.kok) return null;
+  const kos = m.komut === "projekos";
+  if (kos && !d.kurulu) return null;
+  return { is: kos ? "kos" : "ac", ad: String(d.ad), kok: String(d.kok) };
+}
+
+function projeDugmeleri(d) {
+  if (!d.kok || d.hata === "klasör yok") return "";
+  const b = (komut, yazi, ipucu) => '<button class="ikincil pr" data-komut="' + komut + '" data-ad="' + kacis(d.ad) + '" title="' + ipucu + '">' + yazi + "</button>";
+  return '<div class="pdug">' + b("projeac", "O projede aç", "Projeyi yeni VS Code penceresinde açar") +
+    (d.kurulu ? b("projekos", "Koş", "O projenin haritasında koşuyu başlatır (onay sorulur)") : "") + "</div>";
+}
+
 function kenarProjeler(liste) {
   if (!Array.isArray(liste) || !liste.length) return "";
   const li = liste.map((d) => {
     const ad = "<b>" + kacis(d.ad) + "</b>";
-    if (!d.kurulu) return '<li class="proje" title="' + kacis(d.kok || "") + '">' + ad + ' <span class="sade">' + kacis(d.hata || "yh kurulu değil") + "</span></li>";
+    if (!d.kurulu) return '<li class="proje" title="' + kacis(d.kok || "") + '">' + ad + ' <span class="sade">' + kacis(d.hata || "yh kurulu değil") + "</span>" + projeDugmeleri(d) + "</li>";
     const y = Math.max(0, Math.min(100, Number(d.yuzde) || 0));
     const ek = [d.imlec ? "sıradaki " + kacis(d.imlec) + (d.imlec_baslik ? " " + kacis(d.imlec_baslik) : "") : "sırada iş yok",
       (d.yarim || []).length ? (d.yarim || []).length + " yarım" : "",
       d.soru ? d.soru + " soru" : ""].filter(Boolean).join(" · ");
     return '<li class="proje" title="' + kacis(d.kok || "") + '">' + ad + " %" + y + '<div class="iz"><div class="cubuk" style="width:' + y + '%"></div></div>' +
-      '<div class="sade">' + ek + "</div></li>";
+      '<div class="sade">' + ek + "</div>" + projeDugmeleri(d) + "</li>";
   }).join("");
   return '<h4>Bağlı projeler</h4><ul class="projeler">' + li + "</ul>";
 }
@@ -826,13 +844,13 @@ function kenarSayfa(veri, ayar, canli, projeler) {
     "button.ikincil:hover{background:var(--vscode-button-secondaryHoverBackground)}button:disabled{opacity:.6}.cubuk{transition:width .6s ease}" +
     "a.git{color:inherit;text-decoration:none;cursor:pointer}a.git:hover{text-decoration:underline;color:var(--vscode-textLink-foreground)}" +
     ".sade{opacity:.75;font-size:.92em}.canli{display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}.adim{padding-left:18px;margin:4px 0 0;font-size:.92em}" +
-    "ul.projeler{list-style:none;padding-left:0}li.proje{margin:4px 0 6px}li.proje .iz,li.proje .cubuk{height:4px}" +
+    "ul.projeler{list-style:none;padding-left:0}li.proje{margin:4px 0 6px}li.proje .iz,li.proje .cubuk{height:4px}.pdug{display:flex;gap:6px;margin-top:4px}button.pr{padding:2px 8px;font-size:.92em}" +
     ".nabiz{width:8px;height:8px;border-radius:50%;background:var(--vscode-testing-iconPassed,#2bd576);display:inline-block;animation:n 1.4s infinite}@keyframes n{50%{opacity:.25}}" +
     "</style></head><body>" +
     '<div id="govde">' + kenarGovde(veri, canli, projeler) + "</div>" +
     '<div class="dugmeler"><button id="ac">Haritayı aç</button><button id="yenile" class="ikincil" title="Haritayı yeniden üretir (not değişince kendisi de yenilenir)">↻ Yenile</button></div>' +
     "<script" + n + ">const v=acquireVsCodeApi(),y=document.getElementById('yenile');document.getElementById('ac').addEventListener('click',()=>v.postMessage({komut:'ac'}));" +
-    "document.addEventListener('click',(e)=>{const a=e.target.closest&&e.target.closest('a.git');if(!a)return;e.preventDefault();v.postMessage({komut:'goster',kod:a.getAttribute('data-kod')});});" +
+    "document.addEventListener('click',(e)=>{const b=e.target.closest&&e.target.closest('button.pr');if(b){v.postMessage({komut:b.getAttribute('data-komut'),ad:b.getAttribute('data-ad')});return;}const a=e.target.closest&&e.target.closest('a.git');if(!a)return;e.preventDefault();v.postMessage({komut:'goster',kod:a.getAttribute('data-kod')});});" +
     "y.addEventListener('click',()=>{y.disabled=true;y.textContent='Yenileniyor…';v.postMessage({komut:'yenile'});});" +
     "let son='';window.addEventListener('message',(e)=>{const d=e.data||{};if(typeof d.govde==='string'&&d.govde!==son){son=d.govde;document.getElementById('govde').innerHTML=son;}" +
     "if(d.yenilendi){y.disabled=false;y.textContent='↻ Yenile';}});</script>" +
@@ -1241,6 +1259,24 @@ function activate(context, vscode, calistir) {
       });
     };
     kenarYeniden = () => { kenarBitti(); projeTazele(); };
+    const projeKosan = new Set(); // onay ya da komut beklerken ikinci tık yok sayılır
+    const projeYap = (i) => {
+      if (!fs.existsSync(i.kok)) { vscode.window.showWarningMessage("yh: " + i.ad + ": klasör yok: " + i.kok); return; }
+      if (i.is === "ac") { vscode.commands.executeCommand("vscode.openFolder", vscode.Uri.file(i.kok), { forceNewWindow: true }); return; }
+      if (projeKosan.has(i.kok)) return;
+      if (!fs.existsSync(path.join(i.kok, ".yolharitasi.toml"))) { vscode.window.showWarningMessage("yh: " + i.ad + ": yh kurulu değil (/yh-kur)"); return; }
+      projeKosan.add(i.kok);
+      Promise.resolve(vscode.window.showWarningMessage("yh: " + i.ad + " projesinde koşu başlatılsın mı? " + i.kok, { modal: true }, "Koş")).then((s) => {
+        if (s !== "Koş") { projeKosan.delete(i.kok); return; }
+        calistir(i.kok, kosBaslatKomutu(i.kok), (err, out, errout) => {
+          projeKosan.delete(i.kok);
+          const m = String(err ? errout || err.message : out).trim().split(/\r?\n/)[0].slice(0, 200);
+          if (err) vscode.window.showWarningMessage("yh: " + i.ad + ": koşu başlatılamadı: " + m);
+          else if (vscode.window.showInformationMessage) vscode.window.showInformationMessage("yh: " + i.ad + ": " + m);
+          projeTazele();
+        }, undefined, { sure: UZUN_SURE });
+      }, () => { projeKosan.delete(i.kok); });
+    };
     context.subscriptions.push(vscode.window.registerWebviewViewProvider("yh.kenar", {
       resolveWebviewView(g) {
         gorunum = g; kenarYuklu = false;
@@ -1249,6 +1285,8 @@ function activate(context, vscode, calistir) {
           if (m && m.komut === "ac") vscode.commands.executeCommand("yh.haritayiAc");
           if (m && m.komut === "yenile") elleUret(); // bitince kenarYeniden düğmeyi geri getirir (hata olsa da)
           if (m && m.komut === "goster") gosterGonder(m.kod); // kenardaki iş tıkı: harita açılır, işin tanımı gösterilir
+          const pi = projeIslemi(m, projeler);
+          if (pi) projeYap(pi);
         });
         if (g.onDidChangeVisibility) g.onDidChangeVisibility(() => { if (g.visible) kenarCiz(true); }); // gizliyken kaçan iletiler: tam çizim
         if (g.onDidDispose) g.onDidDispose(() => { gorunum = null; kenarYuklu = false; });
@@ -1272,4 +1310,4 @@ function activate(context, vscode, calistir) {
 
 function deactivate() {}
 
-module.exports = { uzakKomutu, kosOzeti, projeKomutu, motorVar, projeOzet, kenarProjeler, dosyaYolu, uretSirasi, UZUN_SURE, otoYenileci,geriBaglar, geriOnbellekYeni, bagAdlari, bagCoz, kenarCanli, canliDurum, pidYasiyor, beyinIndeks, notAra, okuyucuYolu, notYolu, notSadelestir, notOku, KAYNAK, MOTOR, ozet, eskiMi, yenileKomutu, kenarSayfa, kacis, anlik, sonBakisFark, bildirimMetni, activate, deactivate, sayfa, csp, nonceUret, canliKod, bul, durumMetni, cevapKomutu, durKomutu, yenileUretKomutu, KOS_ISLEM, kosIslemKomutu, kosIslemOnay, duraklatKomutu, duraklatilanlar, isteKomutu, eylemKomutu, ikinciKomutu, ikinciKarar, planKomutu, planYolu, kosBaslatKomutu, kenarGovde, bugunTarih, pyBaslat, hesapEtiketi, hesapListe, hesapKomutu };
+module.exports = { projeIslemi, uzakKomutu, kosOzeti, projeKomutu, motorVar, projeOzet, kenarProjeler, dosyaYolu, uretSirasi, UZUN_SURE, otoYenileci,geriBaglar, geriOnbellekYeni, bagAdlari, bagCoz, kenarCanli, canliDurum, pidYasiyor, beyinIndeks, notAra, okuyucuYolu, notYolu, notSadelestir, notOku, KAYNAK, MOTOR, ozet, eskiMi, yenileKomutu, kenarSayfa, kacis, anlik, sonBakisFark, bildirimMetni, activate, deactivate, sayfa, csp, nonceUret, canliKod, bul, durumMetni, cevapKomutu, durKomutu, yenileUretKomutu, KOS_ISLEM, kosIslemKomutu, kosIslemOnay, duraklatKomutu, duraklatilanlar, isteKomutu, eylemKomutu, ikinciKomutu, ikinciKarar, planKomutu, planYolu, kosBaslatKomutu, kenarGovde, bugunTarih, pyBaslat, hesapEtiketi, hesapListe, hesapKomutu };

@@ -40,6 +40,22 @@ ext.activate({subscriptions:[]},vscode,calistir);
 setTimeout(()=>{console.log(JSON.stringify({cagri,html}));},60);
 """
 
+# Sahte VS Code (tık): liste geldikten sonra kenar görünümden ileti yollanır; onay penceresine `secim` döner.
+TIK = r"""
+const ext=require(process.argv[1]);const kok=process.argv[2];const liste=process.argv[3];
+const ileti=JSON.parse(process.argv[4]);const secim=process.argv[5]||undefined;
+const komutlar=[],kosu=[],soru=[];let al=null;
+const vscode={workspace:{workspaceFolders:[{uri:{fsPath:kok}}],getConfiguration:()=>({get:()=>undefined})},
+RelativePattern:function(b,d){this.desen=d;},Uri:{file:(x)=>x},
+window:{showWarningMessage(m,o){if(o&&o.modal){soru.push(m);return Promise.resolve(secim);}},showInformationMessage(){},
+  registerWebviewViewProvider:(id,p)=>{p.resolveWebviewView({webview:{set html(v){},options:{},onDidReceiveMessage(f){al=f;}}});return{dispose(){}};}},
+commands:{registerCommand:()=>({dispose(){}}),executeCommand:(...a)=>{komutlar.push(a);}}};
+const calistir=(k,a,cb)=>{if(a.includes("devret"))kosu.push([k,a]);setTimeout(()=>cb(null,a.includes("proje")?liste:"tamam",""),5);};
+ext.activate({subscriptions:[]},vscode,calistir);
+setTimeout(()=>al(ileti),30);
+setTimeout(()=>{console.log(JSON.stringify({komutlar,kosu,soru}));},80);
+"""
+
 
 @unittest.skipUnless(NODE, "node yok")
 class EklentiProje(unittest.TestCase):
@@ -82,6 +98,51 @@ class EklentiProje(unittest.TestCase):
         self.assertIn("<b>Boş</b>", h)
         self.assertIn("yh kurulu değil (/yh-kur)", h)
         self.assertNotIn("<kenarı>", h)
+
+    def test_dugmeler(self) -> None:
+        out = node("const e=require(process.argv[1]);console.log(JSON.stringify(JSON.parse(process.argv[2]).map((d)=>e.kenarProjeler([d]))))",
+                   str(EXT), json.dumps([LISTE[0], LISTE[1], {**LISTE[1], "hata": "klasör yok"}, {**LISTE[0], "ad": 'a"<b'}]))
+        kurulu, kurulmamis, yok, kacisli = json.loads(out)
+        self.assertIn('data-komut="projeac"', kurulu)
+        self.assertIn('data-komut="projekos"', kurulu)
+        self.assertIn('data-komut="projeac"', kurulmamis)
+        self.assertNotIn("projekos", kurulmamis)
+        self.assertNotIn("<button", yok)
+        self.assertIn('data-ad="a&quot;&lt;b"', kacisli)
+
+    def tikla(self, ileti: dict, secim: str = "Koş", kurulu: bool = True) -> dict:
+        """Sürücü + motor kurulur, kenardan `ileti` yollanır; motor dosyaları önce = sonra olmalı."""
+        (self.d / ".yolharitasi.toml").write_text('[[motor]]\nad = "M"\nkok = "m"\n', encoding="utf-8")
+        m = self.d / "m"
+        m.mkdir()
+        if kurulu:
+            (m / ".yolharitasi.toml").write_text("", encoding="utf-8")
+        liste = [{"ad": "M", "kok": m.as_posix(), "kurulu": kurulu, "yuzde": 1}]
+        r = json.loads(node(TIK, str(EXT), str(self.d), json.dumps(liste), json.dumps(ileti), secim))
+        self.assertEqual([x.name for x in m.iterdir()], [".yolharitasi.toml"] if kurulu else [])
+        r["m"] = m.as_posix()
+        return r
+
+    def test_projede_ac(self) -> None:
+        r = self.tikla({"komut": "projeac", "ad": "M", "kok": "C:/baska"})
+        self.assertEqual(r["komutlar"], [["vscode.openFolder", r["m"], {"forceNewWindow": True}]], "kök iletiden değil listeden")
+        self.assertEqual(r["kosu"], [])
+
+    def test_kos_onayli(self) -> None:
+        r = self.tikla({"komut": "projekos", "ad": "M"})
+        self.assertEqual(r["kosu"], [[r["m"], ["-3.12", "-m", "yolharitasi", "--kok", r["m"], "kos", "devret", "--kip", "kos"]]])
+        self.assertEqual(len(r["soru"]), 1)
+
+    def test_kos_onaysiz_baslamaz(self) -> None:
+        r = self.tikla({"komut": "projekos", "ad": "M"}, secim="")
+        self.assertEqual(r["kosu"], [])
+
+    def test_kos_kurulu_degil_ve_bilinmeyen_ad(self) -> None:
+        r = self.tikla({"komut": "projekos", "ad": "M"}, kurulu=False)
+        self.assertEqual((r["kosu"], r["soru"]), ([], []))
+        shutil.rmtree(r["m"])
+        r = self.tikla({"komut": "projekos", "ad": "Yok"})
+        self.assertEqual((r["kosu"], r["soru"], r["komutlar"]), ([], [], []))
 
 
 if __name__ == "__main__":
