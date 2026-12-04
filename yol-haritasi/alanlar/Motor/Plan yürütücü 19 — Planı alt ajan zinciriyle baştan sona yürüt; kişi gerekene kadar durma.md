@@ -42,7 +42,7 @@ kod: MOT-KOS
     - oneri:: Ayarla verilen klasöre taşı: yerel iş ağaçları senin gösterdiğin yerde açılır (ikinci disk ya da senin kurduğun ağ paylaşımı); öntanım kapalı, bir şey silinmez
     - karar:: K-0269
     - kanit:: test 23/23 (test_uzak_disk_4b 8, is_agaci_70a, gizlilik_is_agaci_70c) + paralel 28, esdongu 11, denetci 37 OK; ruff, mypy temiz; uzak.py değişmedi (uzak ağaçlar zaten uzak çıktı klasöründe)
-    - bulunan:: 0/1
+    - bulunan:: 1/1
   - [x] **105c** Belge: tasarım belgesinde yeni bölüm, koşu başvurusu, README iki dil; Windows SSH tuzakları; ortak bilgi kararı [id:: mot-kos-105c] [dependsOn:: mot-kos-105b] ^mot-kos-105c
     - kaynak:: [[F-0060 Uzak makine desteği komutları ve iş yuvalarını SSH ile ikinci makineye]]
     - sade:: Uzak makinenin kuruluşu ve kuralları tek yerde yazılı.
@@ -50,12 +50,13 @@ kod: MOT-KOS
     - efor:: sonnet-low
     - oncelik:: P2
     - kanit:: dosya: docs/TASARIM.md §30, skills/yh/reference/kos.md, README.md, README.en.md; test_gizlilik kırığı madde dışı (izlenmeyen test_dis_eylem_2a.py)
-  - [ ] **105d** Uçtan uca (sahte ssh, yerel süreç): 1 yerel + 1 uzak yuva aynı anda; aynı dosyalı iki iş birlikte başlamaz; `_durum/` yalnız yerelde; özellik kapalıyken tam takım aynı; gizlilik testi geçer [id:: mot-kos-105d] [dependsOn:: mot-kos-105c] ^mot-kos-105d
+  - [x] **105d** Uçtan uca (sahte ssh, yerel süreç): 1 yerel + 1 uzak yuva aynı anda; aynı dosyalı iki iş birlikte başlamaz; `_durum/` yalnız yerelde; özellik kapalıyken tam takım aynı; gizlilik testi geçer [id:: mot-kos-105d] [dependsOn:: mot-kos-105c] ^mot-kos-105d
     - kaynak:: [[F-0060 Uzak makine desteği komutları ve iş yuvalarını SSH ile ikinci makineye]]
     - sade:: İki makineli koşu insansız sınanır.
     - dosyalar:: tests/test_uzak_uctan_uca.py
     - efor:: sonnet-medium
     - oncelik:: P3
+    - kanit:: test 5/5 tests.test_uzak_uctan_uca / ruff temiz / dosya: tests/test_uzak_uctan_uca.py
   - [ ] **105e** Gerçek iki makinede deneme: `makine denetle` + `uzak` ile test + bir uzak yuva işi; kanıt kişi onayı [id:: mot-kos-105e] [dependsOn:: mot-kos-105d] ^mot-kos-105e
     - kaynak:: [[F-0060 Uzak makine desteği komutları ve iş yuvalarını SSH ile ikinci makineye]]
     - sade:: Özellik gerçek ikinci makinede bir kez denenir.

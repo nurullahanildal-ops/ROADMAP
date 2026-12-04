@@ -2830,3 +2830,13 @@
 {"zaman": "2026-12-04T12:30:25+03:00", "olay": "kos_kaydet", "id": "mot-kos-105c", "sonuc": "tamam", "ozet": "durum: bitti · Uzak makine kuruluşu, SSH tuzakları, ortak bilgi kuralı TASARIM §30, kos.md, README TR/EN'de yazıldı", "arac": 21, "token": 586013, "girdi": 40, "cache_okuma": 550474, "cache_yazma": 35499, "cikti": 7388, "model": "claude-sonnet-5-5", "skill": [], "kademe": "sonnet-low", "deneme": 1, "isabet": {"onerilen": 10, "okunan": 13, "ortak": 5, "eksik": 8, "okunmayan": 5, "eksik_ornek": [".yolharitasi/testler/mot-kos-105c.txt", "motor/yolharitasi/ayar.py", "motor/yolharitasi/kos.py", "motor/yolharitasi/makine.py", "motor/yolharitasi/uzak.py"]}, "sure": 1140}
 {"zaman": "2026-12-04T12:30:26+03:00", "olay": "devir", "model": "sonnet", "sohbet": "AYNI", "siradaki": "mot-kos-105d"}
 {"zaman": "2026-12-04T12:38:22+03:00", "olay": "ders", "ders": "Commit önerisi yeni biten işin dosyasını eski maddeye veriyo"}
+{"zaman": "2026-12-04T13:27:15+03:00", "olay": "devir", "model": "sonnet", "sohbet": "AYNI", "siradaki": "mot-kos-105d"}
+{"zaman": "2026-12-04T13:33:58+03:00", "olay": "basla", "id": "mot-kos-105d", "zorla": null, "oturum": "e6de913a-de54-4de9-a218-80a928a55a2b", "cakisma_onayli": null}
+{"zaman": "2026-12-04T13:35:39+03:00", "olay": "bitti", "id": "mot-kos-105d", "kanit": "test 5/5 tests.test_uzak_uctan_uca / ruff temiz / dosya: tests/test_uzak_uctan_uca.py", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-12-04T13:36:08+03:00", "olay": "devir", "model": "sonnet", "sohbet": "YENİ", "siradaki": "mot-kos-110"}
+{"zaman": "2026-12-04T13:37:30+03:00", "olay": "basla", "id": "mot-kos-110", "zorla": null, "oturum": "511f9363-c978-4384-a22b-36ed05f82eb9", "cakisma_onayli": null}
+{"zaman": "2026-12-04T13:37:38+03:00", "olay": "devir", "model": "sonnet", "sohbet": "AYNI", "siradaki": "mot-kos-110"}
+{"zaman": "2026-12-04T13:49:42+03:00", "olay": "bitti", "id": "mot-kos-110", "kanit": "düzeltme commit 3b2594c7 (kos.sonu_ozeti soru süzgeci); devir düzeyi test eklendi tests/test_devir_yolda_132.py DevirYoldaSoruTesti 3 test; devir+sonu_ozeti 26/26 OK; süzgeç kapalıyken 2 yeni test düşüyor (regresyon yakalanır); tam takım OK (11 atlandı), ruff temiz, mypy 148 dosya temiz", "tur": ["commit"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-12-04T13:49:53+03:00", "olay": "devir", "model": "sonnet", "sohbet": "YENİ", "siradaki": "mot-kos-105e"}
+{"zaman": "2026-12-04T13:50:32+03:00", "olay": "kisi_commit", "ad": "MOT-KOS-105d", "sha": "32424ddd", "dosya": 1}
+{"zaman": "2026-12-04T13:50:32+03:00", "olay": "kisi_commit", "ad": "MOT-KOS-110", "sha": "c339dc9c", "dosya": 1}

@@ -8,7 +8,7 @@ boyut: XL
 merdiven: 2
 dogrulandi: evet
 maddeler: mot-kos-102, mot-kos-102a, mot-kos-102b, mot-kos-102c, mot-kos-102d, mot-kos-103, mot-kos-103a, mot-kos-103b, mot-kos-103c, mot-kos-104, mot-kos-104a, mot-kos-104b, mot-kos-104c, mot-kos-104d, mot-kos-104e, mot-kos-105, mot-kos-105a, mot-kos-105b, mot-kos-105c, mot-kos-105d, mot-kos-105e
-ilerleme: 18/21
+ilerleme: 19/21
 ---
 # F-0060 Uzak makine desteği: komutları ve iş yuvalarını SSH ile ikinci makineye dağıt
 
