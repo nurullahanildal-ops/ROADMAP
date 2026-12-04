@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+from typing import Any
 
 from . import BICIM, olay
 from .ayar import Ayar
@@ -135,6 +136,37 @@ def simdi_md(h: Harita, otomatik: bool = False) -> str:
     return "\n".join(st)
 
 
+def motorlar_md(ozet: list[dict[str, Any]]) -> list[str]:
+    """Roadmap'teki salt okunur MOTORLAR bloğu (F-0062, MOT-PRJ-3a): motor başına tek satır (%, yarım, sıradaki, soru)
+    ve motorun Roadmap'ine bağlantı. Kopya madde yok: maddeler motorun kendi haritasında kalır."""
+    st = ["## Motorlar", "", "Salt okunur; maddeler her motorun kendi haritasında. Değiştirmek için: `yh --kok <motor> …`.", ""]
+    if not ozet:
+        return [*st, 'Motor yok: sürücü ayarına `[[motor]] ad = "…" kok = "…"` ekle.']
+    for d in ozet:
+        if not d.get("kurulu"):
+            st.append(f"- **{d['ad']}** · {d.get('hata', 'yh kurulu değil')}")
+            continue
+        parca = [f"%{d['yuzde']} ({d['biten']} / {d['toplam']})"]
+        parca.append(f"yarım {', '.join(d['yarim'])}" if d["yarim"] else "yarım yok")
+        parca.append(f"sıradaki {d['imlec']} {d['imlec_baslik']}".rstrip() if d["imlec"] else "sıradaki yok")
+        parca.append(f"{d['soru']} soru")
+        bag = f" · [harita](<{Path(d['harita']).as_uri()}>)" if d.get("harita") else ""
+        st.append(f"- **{d['ad']}** · {' · '.join(parca)}{bag}")
+    return st
+
+
+def _motorlar_yaz(ayar: Ayar) -> None:
+    """Motor varsa Roadmap'e `motorlar` bloğu yazılır; motor yoksa yalnız önceden yazılmış blok güncellenir."""
+    from . import haritaveri
+    from .katman import BLOK_BAS, blok_yaz
+
+    r = ayar.harita / "Roadmap.md"
+    ozet = haritaveri.motorlar(ayar)
+    if not ozet and not (r.is_file() and BLOK_BAS.format(ad="motorlar") in r.read_text(encoding="utf-8")):
+        return
+    blok_yaz(r, "motorlar", motorlar_md(ozet), [f"# Roadmap · {ayar.ad}", ""])
+
+
 def uret(ayar: Ayar, otomatik: bool = False, maddeler: bool = False) -> list[Path]:
     """SIMDI.md + Roadmap.md + Bitiş.md + Harita.canvas + 00 Proje Tanıtımı.md (§11.4) + `_durum/harita.json` (F-0012;
     okuma kipinde yazılmaz). Hattın `maddeler` aşaması başladıysa (MOT-BAS-1g) Harita.canvas alt dal seviyesini her
@@ -149,4 +181,6 @@ def uret(ayar: Ayar, otomatik: bool = False, maddeler: bool = False) -> list[Pat
         yedek = ayar.durum_dizini / harita_sayfa.DOSYA
         if veri and yedek.is_file():  # MOT-HRT-5b: yedek sayfa daha önce açıldıysa panelle birlikte yenilenir
             harita_sayfa.yaz(ayar, h, otomatik)
-        return [yol, *cizim.uret(ayar, h, maddeler or cizim.agac_maddeli(h)), *([veri] if veri else [])]
+        cizilen = cizim.uret(ayar, h, maddeler or cizim.agac_maddeli(h))
+        _motorlar_yaz(ayar)  # MOT-PRJ-3a: cizim Roadmap'in kendi bloğunu yazdıktan sonra
+        return [yol, *cizilen, *([veri] if veri else [])]

@@ -812,6 +812,26 @@ def durum_cubugu(p: dict[str, Any]) -> dict[str, Any]:
     return {"yuzde": yuzde, "madde": madde, "soru": soru, "metin": " · ".join(parca)}
 
 
+def motorlar(ayar: Ayar) -> list[dict[str, Any]]:
+    """Salt okunur MOTORLAR bölümü (F-0062, MOT-PRJ-3a): sürücü ayarındaki her motor için tek özet (%, yarım, sıradaki,
+    soru) ve motorun Roadmap'ine yol. Motor haritası salt okunur yüklenir; kopya madde yok, hiçbir motora yazılmaz.
+    Motor ayarı bozuksa liste boş değil, tek hata kaydı döner (sürücünün haritası yine üretilir)."""
+    from . import proje
+    from .ayar import yukle
+
+    try:
+        ozet = proje.liste(ayar)
+    except YhHata as e:
+        return [{"ad": "motor ayarı", "kurulu": False, "hata": str(e)}]
+    for d in ozet:
+        if d.get("kurulu"):
+            try:
+                d["harita"] = str(yukle(Path(d["kok"])).harita / "Roadmap.md")
+            except (OSError, YhHata, ValueError):
+                d["harita"] = ""
+    return ozet
+
+
 def _veri(ayar: Ayar, h: Harita, otomatik: bool) -> dict[str, Any]:
     olaylar = olay.oku(ayar.durum_dizini)
     sor = sorunlar(ayar, h, olaylar)
@@ -835,6 +855,7 @@ def _veri(ayar: Ayar, h: Harita, otomatik: bool) -> dict[str, Any]:
         "zaman": zaman,
         "ayrinti": ayrinti(ayar, h, kar, sor["dersler"]),
         "komutlar": komutlar.komutlar(bool(h.maddeler), int(p["kisiden"].get("sayi") or 0), bool(p["surucu"].get("canli"))),
+        "motorlar": motorlar(ayar),
     }
 
 
