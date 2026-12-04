@@ -24,6 +24,25 @@ sürüm numarası: [Semantic Versioning](https://semver.org/).
   komutları, bulgular, boşluk ve ayıklama onaylarını tek soruda sorar; cevapsızken kod kapısı kapalı, cevap gelince zincir sürer.
 - Yarım hatta sorgu kendiliğinden (MOT-BAS-26d): mimari bulgulardan sonra `yh sorgula tara | paket | bulgu | uygula --tur`
   zincir adımı; anlam soruları tek onay turuna girer, açık KRİTİK sorgu bulgusu varken kod kapısı kapalı.
+- Harita paneli kendiliğinden güncel kalır: her panel düğmesinden sonra, commit / birleştirme / dal değişiminde
+  (`.git/logs/HEAD`), panel ya da pencere öne gelince (30 sn'den eskiyse) harita yeniden üretilir; istekler tek üretimde
+  birleşir. Yenile düğmesine basmak gerekmez.
+- Panelde "Buradasın"a tık aktif işin tanımını Ayrıntı panelinde açar; madde adı / kodu bağlantıları notu editörde değil
+  görev tanımını panelde gösterir ("VS Code'da aç" ve ↗ editörde açar).
+- Kanıttaki dosya adları tıklanır, depo içindeki dosya editörde açılır. Koşu sonundaki "N dosya commit'lenmemiş" satırı
+  açılınca dosyaları listeler.
+- Kenar kokpitte şu anki ve sıradaki işlere tık haritayı açıp o işin tanımını gösterir.
+- Kurulu panel depodakinden eskiyse durum çubuğunda "⚠ eklenti eski" görünür; tık `yh: Eklentiyi güncelle`.
+
+### Düzeltildi
+
+- Koşu sonu düğmesinden (Commit et, birleştir, push, depo) sonra panel eski veriyi gösteriyordu ("Koşu sonu (13)" kalıyordu):
+  `yh commit | birlestir | push uygula` ve `yh depo ac` bitince harita verisini yeniler.
+- Koşu sonu düğmeleri 60 sn'de kesilmez (10 dk sınır); geçen süre düğmede, sonuç düğmenin yanında yazar. Başarılı cevap ve
+  koşu sonu işlemi ayrıca bildirim açmaz.
+- Commit önerisi yeni biten işin dosyasını (ör. `docs/TASARIM.md`) aynı dosyayı listeleyen eski maddenin commit'ine
+  veriyordu; artık en son biten madde sahiptir. `dosyalar::` alanı olmayan kapanmış maddenin kanıtında yazan dosya da
+  o maddeye bağlanır (eskiden kaynak sahipsiz kalıyor, testi başka commit'e girip HEAD kırık kalıyordu).
 
 ### Kaldırıldı
 

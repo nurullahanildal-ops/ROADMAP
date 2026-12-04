@@ -17,7 +17,7 @@ import re
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from . import git, gizlilik, koruma
+from . import git, gizlilik, koruma, olay
 from .ayar import Ayar
 from .bicim import Madde
 from .harita import Harita
@@ -25,6 +25,7 @@ from .sira import dosyalar
 
 ICERIK_EN_COK = 1_000_000  # bundan büyük dosyanın içeriği taranmaz
 PARCA_BASI = re.compile(r"^@@ -\d+(?:,\d+)? \+(\d+)")
+KANIT_YOL = re.compile(r"(?<![\w/.-])((?:[\w.-]+/)+[\w.-]+\.[A-Za-z]{1,5})(?![\w/])")
 
 
 @dataclass
@@ -61,17 +62,37 @@ def _oncelik(h: Harita, m: Madde) -> int:
     return 1 if m.kutu == "/" else 0
 
 
-def _sahip(h: Harita, yol: str, adaylar: list[tuple[Madde, list[str]]]) -> Madde | None:
-    en = (0, 0, 0)
-    bulunan: Madde | None = None
+def _kanit_yollari(h: Harita, m: Madde) -> list[str]:
+    """`dosyalar::` alanı olmayan kapanmış madde için kanıtta yazan dosya yolları (`dosya: motor/x.py` gibi). Eskiden bu
+    maddelerin kaynak değişikliği sahipsiz kalıyor, testi başka commit'e girip HEAD kırık kalıyordu."""
+    if _oncelik(h, m) != 2:
+        return []
+    return sorted({y for k in m.alanlar.get("kanit", []) for y in KANIT_YOL.findall(k) if "/" in y})
+
+
+def _bitis_zamanlari(ayar: Ayar) -> dict[str, str]:
+    """Madde kimliği → son `bitti` olayının zamanı (canlı günlük; ISO metin, sıralanabilir)."""
+    son: dict[str, str] = {}
+    for k in olay.oku(ayar.durum_dizini, arsiv=False):
+        if k.get("olay") == "bitti" and k.get("id"):
+            son[str(k["id"])] = str(k.get("zaman", ""))
+    return son
+
+
+def _sahip(
+    h: Harita, yol: str, adaylar: list[tuple[Madde, list[str]]], bitis: dict[str, str] | None = None
+) -> Madde | None:
+    """Yolu isteyen maddelerden sahibi. Sıra: kapanmış kanıtlı > yapılan > diğer; sonra en son biten (`bitis`); sonra
+    daha özgül desen; sonra harita sırası. Eskiden eşitlikte haritadaki ilk (en eski) madde kazanıyordu: yeni biten
+    işin dosyası (ör. docs/TASARIM.md), aynı dosyayı listeleyen ve çoktan kapanmış eski maddenin commit'ine gidiyordu."""
+    bitis = bitis or {}
+    eslesen = []
     for sira, (m, desenler) in enumerate(adaylar):
-        uzun = max((_eslesir(yol, d) for d in desenler), default=0)
-        if not uzun:
-            continue
-        puan = (_oncelik(h, m), uzun, -sira)
-        if bulunan is None or puan > en:
-            en, bulunan = puan, m
-    return bulunan
+        if uzun := max((_eslesir(yol, d) for d in desenler), default=0):
+            eslesen.append((sira, m, uzun))
+    if not eslesen:
+        return None
+    return max(eslesen, key=lambda x: (_oncelik(h, x[1]), bitis.get(x[1].id, ""), x[2], -x[0]))[1]
 
 
 def eklenen_satirlar(kok: Path, yol: str) -> list[tuple[int, str]] | None:
@@ -125,18 +146,19 @@ def oner(ayar: Ayar, h: Harita, degisen: list[str] | None = None) -> Oneri:
     terim = gizlilik.terimler(ayar.kok)
     kamu = gizlilik.kamu_kimligi(ayar.kok)
     ev_adi = gizlilik._ev_adi()
-    adaylar = [(m, dosyalar(m)) for m in h.maddeler.values() if dosyalar(m)]
+    adaylar = [(m, d) for m in h.maddeler.values() if (d := dosyalar(m) or _kanit_yollari(h, m))]
     kasa = koruma._kasa(ayar)
     kasa_var = bool(kasa) and kasa != "./"
     gruplar: dict[str, Grup] = {}
     kasa_g = Grup("kasa", "harita notları")
+    bitis = _bitis_zamanlari(ayar)
     for y in yollar:
         neden = gizli_neden(ayar.kok, y, terim, ev_adi, kamu)
         if neden:
             o.gizli.append((y, neden))
         elif kasa_var and y.startswith(kasa):
             kasa_g.yollar.append(y)
-        elif (m := _sahip(h, y, adaylar)) is not None:
+        elif (m := _sahip(h, y, adaylar, bitis)) is not None:
             g = gruplar.setdefault(m.id, Grup(m.kod, m.baslik, mesaj=koruma.madde_mesaji(m), id=m.id))
             g.yollar.append(y)
         else:
