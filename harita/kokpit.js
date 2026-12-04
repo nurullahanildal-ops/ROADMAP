@@ -1107,7 +1107,11 @@ function maddeAciklamaHtml(v, kodu) {
     if (a[x[0]] && a[x[0]].length) bag.push(x[1] + ": " + a[x[0]].map(function (r) { return oku(TUR[x[0]], r, esc(r)); }).join(", "));
   });
   if (bag.length) g += '<p class="sade">' + bag.join(" · ") + "</p>";
-  if (m.durum !== "x") g += '<p class="ikinci"><button type="button" class="ikincibaslat" data-kod="' + esc(m.kod) + '" title="Canlı koşuyu durdurmadan bu maddeyi ikinci sohbette başlatır">Ajan başlat</button> ' +
+  var mk = ((v.serit || {}).makineler) || [];
+  var sec = mk.length ? '<select class="ikincimakine" title="İşin yapılacağı makine"><option value="">bu sohbet</option>' + mk.map(function (a) {
+    return '<option value="' + esc(a) + '">' + esc(a) + "</option>";
+  }).join("") + "</select> " : "";
+  if (m.durum !== "x") g += '<p class="ikinci">' + sec + '<button type="button" class="ikincibaslat" data-kod="' + esc(m.kod) + '" title="Canlı koşuyu durdurmadan bu maddeyi ikinci sohbette başlatır">Ajan başlat</button> ' +
     '<label class="sade ikincionay" hidden><input type="checkbox" class="ikincionaykutu"> uyarıları gördüm, yine de başlat</label> <span class="ikincidurum sade" data-kod="' + esc(m.kod) + '"></span></p>';
   g += "<p>" + ac("madde", m.kod, "VS Code'da aç").replace('class="ac"', 'class="ac vsac"') + "</p></div>";
   return g;

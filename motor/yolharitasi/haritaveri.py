@@ -17,12 +17,13 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
-from . import beyin, cizim, devir, git, kalip, komutlar, olay, toplama
+from . import beyin, cizim, devir, git, kalip, komutlar, makine, olay, toplama
 from .ayar import Ayar
 from .bicim import BITMIS, Madde
 from .bilgi import kararlar as bilgi_kararlar
 from .gorunum import sayilar
 from .harita import Harita
+from .hata import YhHata
 from .sira import acar, acilanlar, bekleme_nedeni, havuzda, imlec, kapi, sirala
 
 VERI_BICIMI = 1
@@ -649,12 +650,22 @@ def _dallar(h: Harita) -> list[dict[str, Any]]:
 
 def serit(ayar: Ayar, h: Harita, surucu: dict[str, Any]) -> dict[str, Any]:
     """Üst şerit: git dalı, dal seçicisi, renk anahtarı, gece sürücüsü hapı (canlı / durdu + yürüyen madde)."""
+    makineler = _is_makineleri(ayar)
     return {
         "dal": git.dal(ayar.kok),
         "dallar": _dallar(h),
         "renkler": _renkler(h, surucu.get("madde") or ""),
         "surucu": {k: surucu.get(k) for k in ("canli", "madde", "adim", "son")},
+        **({"makineler": makineler} if makineler else {}),
     }
+
+
+def _is_makineleri(ayar: Ayar) -> list[str]:
+    """"Ajan başlat" makine seçimi (MOT-KOS-105a): iş alabilen (`cikti` klasörlü) açık makine adları; ayar bozuksa boş."""
+    try:
+        return [ad for ad, m in makine.yukle(ayar.ham).items() if m.cikti]
+    except (YhHata, OSError):
+        return []
 
 
 def yedi_gun(zaman: list[dict[str, Any]], bugun: date | None = None) -> list[dict[str, Any]]:
