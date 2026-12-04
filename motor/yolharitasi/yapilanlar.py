@@ -12,7 +12,10 @@ from typing import Any
 from . import olay
 from .ayar import Ayar
 from .bicim import BITMIS, Madde
+from .bilgi import kararlar_bul
 from .harita import Harita
+from .hata import YhHata
+from .onaytur import dis_ozet
 
 
 def aralik(kayit: list[dict[str, Any]], tum: bool) -> list[dict[str, Any]]:
@@ -91,6 +94,40 @@ def bayrakli(h: Harita, kayit: list[dict[str, Any]]) -> list[str]:
     return list(son.values())
 
 
+_DIS_SORU = re.compile(r"dış eylem onayı\. (.*)\. Yalnız bu eylem bir kez yapılsın mı", re.DOTALL)
+
+
+def dis_eylemler(ayar: Ayar, h: Harita, kayit: list[dict[str, Any]]) -> list[dict[str, str]]:
+    """MOT-KOS-101a (F-0057): kapının izin verdiği dış eylemler (`dis_eylem_onay`, geçerli), her biri ayrı satır.
+    İçerik karar kaydındaki onaylanan metindir; karar yoksa maddenin güncel notu okunur ve öyle işaretlenir.
+    MOT-KOS-109: onayın harcandığı komut (`dis_eylem_komut`, maskeli) aynı maddenin satırına eklenir."""
+    sonuc: list[dict[str, str]] = []
+    komutsuz: dict[str, dict[str, str]] = {}
+    for k in kayit:
+        if k.get("olay") == "dis_eylem_komut":
+            satir = komutsuz.pop(str(k.get("id")), None)
+            if satir is not None:
+                satir["komut"] = str(k.get("komut", ""))
+            continue
+        if k.get("olay") != "dis_eylem_onay" or not k.get("gecerli"):
+            continue
+        m = h.maddeler.get(str(k.get("id")))
+        karar = str(k.get("karar") or "")
+        ozet_ = ""
+        if karar:
+            try:
+                bulunan = _DIS_SORU.search(kararlar_bul(ayar, karar).soru)
+                ozet_ = bulunan[1] if bulunan else ""
+            except YhHata:
+                pass
+        if not ozet_:
+            ozet_ = f"{dis_ozet(m)} (güncel nottan)" if m else "içerik bulunamadı"
+        sonuc.append({"zaman": str(k.get("zaman", "")), "madde": m.kod if m else str(k.get("id", "")),
+                      "karar": karar, "ozet": " ".join(ozet_.split()), "komut": ""})
+        komutsuz[str(k.get("id"))] = sonuc[-1]
+    return sonuc
+
+
 def topla(ayar: Ayar, tum: bool = False) -> dict[str, Any]:
     h = Harita.yukle(ayar)
     kayit = aralik(olay.oku(ayar.durum_dizini), tum)
@@ -144,6 +181,7 @@ def topla(ayar: Ayar, tum: bool = False) -> dict[str, Any]:
         "kararlar": kararlar,
         "kapanmayan": kapanmayan,
         "bayrakli": bayrakli_maddeler,
+        "dis_eylemler": dis_eylemler(ayar, h, kayit),
         "ilerleme": sayim,
     }
 
@@ -159,6 +197,14 @@ def metin(v: dict[str, Any]) -> str:
         st.append("")
     if not v["amaca_gore"]:
         st += ["Biten madde yok.", ""]
+    if v.get("dis_eylemler"):
+        st.append("## Dış eylemler (izin verilen)")
+        for e in v["dis_eylemler"]:
+            karar = f" · karar {e['karar']}" if e["karar"] else ""
+            st.append(f"- {e['zaman']} {e['madde']}{karar}: {e['ozet']}")
+            if e.get("komut"):
+                st.append(f"  komut: {e['komut']}")
+        st.append("")
     for b in v["iptal"]:
         st.append(f"- İptal {b['kod']}: {b['neden']}")
     for s in v["sorunlar"]:
@@ -219,6 +265,8 @@ def ozet(v: dict[str, Any], yol: Path, azami: int = 10) -> str:
     st = [f"yapılanlar ({'baştan beri' if v['tum'] else 'son koşu'}): {len(v['biten'])} biten · {len(v['iptal'])} iptal · "
           f"{len(v['sorunlar'])} sorun · {len(v['kapanmayan'])} kapanmayan",
           f"ilerleme: {p['bitti']} bitti · {p['iptal']} iptal · {p['acik']} açık"]
+    if v.get("dis_eylemler"):
+        st[0] += f" · {len(v['dis_eylemler'])} dış eylem"
     gr = list(v["amaca_gore"].items())
     for amac, ms in gr[: azami - 4]:
         st.append(f"- {amac[:70]}: {len(ms)} madde ({', '.join(b['kod'] for b in ms[:3])}{' …' if len(ms) > 3 else ''})")
