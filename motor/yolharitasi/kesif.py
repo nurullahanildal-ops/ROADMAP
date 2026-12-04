@@ -109,7 +109,8 @@ def _py_ad_haritasi(kok: Path, dosyalar: list[Path]) -> dict[str, str]:
     return sonuc
 
 
-def _py_importlar(metin: str) -> list[tuple[str, int]]:
+def _py_importlar(metin: str) -> list[tuple[str, int, int]]:
+    """(ad, göreli seviye, satır)."""
     try:
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")
@@ -119,11 +120,47 @@ def _py_importlar(metin: str) -> list[tuple[str, int]]:
     sonuc = []
     for d in ast.walk(agac):
         if isinstance(d, ast.Import):
-            sonuc += [(a.name, 0) for a in d.names]
+            sonuc += [(a.name, 0, d.lineno) for a in d.names]
         elif isinstance(d, ast.ImportFrom):
             mod = d.module or ""
-            sonuc += [(f"{mod}.{a.name}" if mod else a.name, d.level) for a in d.names]
+            sonuc += [(f"{mod}.{a.name}" if mod else a.name, d.level, d.lineno) for a in d.names]
     return sonuc
+
+
+def importlar(kok: Path, p: Path, metin: str, py_modul: dict[str, str]) -> list[tuple[str, int]]:
+    """Dosyanın proje içi içe aktarmaları: (hedef dosya, satır)."""
+    sonuc: list[tuple[str, int]] = []
+    if p.suffix == ".py":
+        paket = _py_modul(kok, p).split(".")
+        if p.name != "__init__.py":
+            paket = paket[:-1]
+        for ad, seviye, satir in _py_importlar(metin):
+            tam = ".".join(paket[: len(paket) - seviye + 1] + ([ad] if ad else [])) if seviye else ad
+            for aday in (tam, tam.rsplit(".", 1)[0]):
+                if aday in py_modul:
+                    sonuc.append((py_modul[aday], satir))
+                    break
+    else:
+        for m in JS_IMPORT.finditer(metin):
+            taban = (p.parent / m.group(1)).resolve()
+            for son in ("", ".ts", ".tsx", ".js", "/index.ts", "/index.js"):
+                ayol = Path(str(taban) + son)
+                if ayol.is_file():
+                    with contextlib.suppress(ValueError):
+                        sonuc.append((ayol.relative_to(kok).as_posix(), metin.count("\n", 0, m.start(1)) + 1))
+                    break
+    return sonuc
+
+
+def import_satiri(ayar: Ayar, kaynak: str, hedefler: set[str]) -> int:
+    """`kaynak` dosyasında `hedefler`den birini içe aktaran ilk satır; yoksa 0."""
+    kok = ayar.kok
+    try:
+        metin = (kok / kaynak).read_bytes().decode("utf-8", errors="replace")
+    except OSError:
+        return 0
+    py_modul = _py_ad_haritasi(kok, kod_dosyalari(kok))
+    return min((s for h, s in importlar(kok, kok / kaynak, metin, py_modul) if h in hedefler and h != kaynak), default=0)
 
 
 def kod_haritasi(ayar: Ayar, zorla: bool = False) -> dict[str, Any]:
@@ -154,26 +191,7 @@ def kod_haritasi(ayar: Ayar, zorla: bool = False) -> dict[str, Any]:
             continue
         yenilenen += 1
         metin = ham.decode("utf-8", errors="replace")
-        hedefler: set[str] = set()
-        if p.suffix == ".py":
-            paket = _py_modul(kok, p).split(".")
-            if p.name != "__init__.py":
-                paket = paket[:-1]
-            for ad, seviye in _py_importlar(metin):
-                tam = ".".join(paket[: len(paket) - seviye + 1] + ([ad] if ad else [])) if seviye else ad
-                for aday in (tam, tam.rsplit(".", 1)[0]):
-                    if aday in py_modul:
-                        hedefler.add(py_modul[aday])
-                        break
-        else:
-            for m in JS_IMPORT.finditer(metin):
-                taban = (p.parent / m.group(1)).resolve()
-                for son in ("", ".ts", ".tsx", ".js", "/index.ts", "/index.js"):
-                    ayol = Path(str(taban) + son)
-                    if ayol.is_file():
-                        with contextlib.suppress(ValueError):
-                            hedefler.add(ayol.relative_to(kok).as_posix())
-                        break
+        hedefler = {h for h, _ in importlar(kok, p, metin, py_modul)}
         yeni[g] = {"karma": k, "satir": metin.count("\n") + 1, "import": sorted(hedefler - {g})}
     _yaz_json(yol, {"zaman": olay.simdi(), "dosyalar": yeni})
     giren: dict[str, int] = {}
