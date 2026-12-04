@@ -77,3 +77,14 @@ Kartta görülen iki tutarsızlık daha (madde açılmadı, 12b'de bakılır): "
 Yarım: 19/20. Kalan: onay turunda boşluk ve toplama konuları (kişi bekletti), sonra kod kapısı.
 Asıl projede git durumu değişti (kurulum isteği gereği): yh yerel commit'leri (kişi: "olduğu gibi kalsın") + commit'lenmemiş
 yh dosyaları. Push yok.
+
+## Deneme 3 — ikinci projenin geçici kopyası, onay turu ve 20/20, 2026-12-04
+
+- Kurulum: `kur_kullanici.py --hesap ~/.claude --guncelle` ile 3 eski dosya yenilendi (`skills/yh/reference/kos.md`, `commands/yh-fikir.md`, `commands/yh-ikinci.md`). İkinci hesap dizini kurulu değil; istenmediği için dokunulmadı.
+- Kopya: `backups`, `runtime`, `.venv`, `vendor-src` hariç ~208 MB; önbellek yolu kopyaya çevrildi (gerçek proje önbelleğine yazılmasın).
+- `yh yarim --hepsi`: 19/20, onay turunda durdu (UI-R102-32s, 2 konu: boşluk, toplama).
+- `yh cevap UI-R102-32s "hepsi"` → K-0027..K-0029: 2 konu uygulandı, 151 onay, 0 ret.
+- `yh yarim --hepsi` yeniden: **20/20**; 19. onay turu tamam, 20. kod kapısı tamam ("hat kurulu değil" uyarısı, kapıya kalan iş yok).
+- İlk devir kartı: proje %47 (215 / 448), sırada UI-SRC-2; 13 soru, 23 iş kişide; 10 çözümsüz sorun.
+- Asıl proje: `git status` 44 dosya, HEAD b73929e; denemeden önce ve sonra aynı.
+- Takılan adım: yok. Toplama kopyada uygulandı: dal 42 → 2, 82 yedek etiketi (gerçek projede 42 dal, 0 etiket; dokunulmadı). Gerçek projede aynı toplama kişi onayıyla ayrıca yapılır.

@@ -14,27 +14,33 @@ Plan mode'da (salt okuma):
 1. Notu ayrıştır: kısa başlık, amaç, kabul, boyut, alan. Bu sohbette önceki yh çıktısına bağlı mı bak.
 1b. **Çok işli not:** not birden çok bağımsız iş içeriyorsa (ayrı amaç / kabul) bölünür: her iş ayrı fikir ya da var olan maddeye ek
    (`yh sor benzer` sonucuna göre). Bölme planda gösterilir; kişiye tek soru: "N işe bölelim mi?" (önerilen: böl; seçenekler: böl / tek fikir).
-   İş başına ayrı soru açılmaz. Onaydan sonra her iş için 7. adım ayrı yürür.
+   İş başına ayrı soru açılmaz. Onaydan sonra her iş için 8. adım ayrı yürür.
 2. `yh sor benzer "<not>"`: aynı iş haritada varsa yeni fikir açma; `/yh <not>` gibi o maddeye ek say ve bunu planda yaz.
 3. Merdiven (`reference/fikir.md`) yalnız okuyarak yürür: iç tarama, kod araması, hazır depo README / API. `yh fikir` kartı
    açılmaz; bulgu planda tutulur. Durulan basamak ve depo kararları (kullan / uyarla / ilham / reddet) plana yazılır.
-4. Plan için eksikleri soru yap (en çok 4; her biri en çok 3 seçenek, önerilen önde): amaç / kabul ölçütü, boyut (S M L XL),
-   alan (kategori › alan), öncelik ya da neye bağlı. Notta yazanı sorma. Her soru önce süzgeçten:
+4. **Öneri listesi (soru yok):** merdiven bitince kişiye sohbette önce iki numaralı liste ver:
+   - *Araştırma sonuçları:* basamak başına bulgu, tek satır (iç madde / kod yeri / depo: ad, lisans, yıldız, uyum).
+   - *Öneriler:* sıralı, önerilen önde, en çok 5. Her biri `kullan` (hazır depo / platform olduğu gibi), `uyarla` (parça alma,
+     lisans + indirme onayı) ya da `kendimiz` (en küçük yeni yapı); bulgudan tek satır gerekçe (depo, lisans, boyut etkisi).
+   Sonra tek seçim sorusu: "Hangi öneriler sürsün?" (AskUserQuestion, `multiSelect`, seçenek = öneri, önerilen önde). Önce süzgeç:
    `yh sor --kisiye "<soru>" --secenek a --secenek b --oneri a --konu fikir` (madde yoksa `--dugum` verme; süzgeç yalnız olay günlüğüne yazar).
+   CEVAP / OTONOM gelirse sorma, o cevabı kullan. Tek öneri varsa ya da karar tek yönlüyse soru açılmaz, o öneri seçilmiş sayılır.
+5. **Soru turu (seçilen önerilere göre):** yalnız seçilen önerilerin açık bıraktığı noktalar sorulur: amaç / kabul ölçütü,
+   boyut (S M L XL), alan (kategori › alan), öncelik ya da neye bağlı; `uyarla` seçildiyse lisans + indirme onayı. En çok 4 soru,
+   her biri en çok 3 seçenek, önerilen önde. Notta yazan ve 4. adımda cevaplanan sorulmaz. Her soru aynı süzgeçten (`--konu fikir`):
    - CEVAP / OTONOM: sorma, o cevabı kullan.
    - SOR gelenleri tek turda AskUserQuestion ile sor. Cevaplar plana yazılır; `yh karar` henüz çalışmaz.
-4b. **Son soru turu (araştırmadan sonra):** merdiven bitince bulgular seçenek olur; en çok 4 soru, her biri en çok 3 seçenek:
-   `kullan` (hazır depo / platform olduğu gibi), `uyarla` (parça alma, lisans + indirme onayı), `kendimiz` (en küçük yeni yapı).
-   Her seçeneğe bulgudan tek satır gerekçe (depo, lisans, boyut etkisi); önerilen önde. Aynı süzgeç (`--konu fikir`); CEVAP / OTONOM sorulmaz.
-   Karar tek yönlüyse (tek depo, tek yol) soru açılmaz. 4. adımdaki soruyla aynısı tekrar sorulmaz.
-5. Planı `ExitPlanMode` ile sun: başlık, amaç, kabul, boyut, alan, durulan basamak, depo kararları, yapı taslağı (dallar ve
-   maddeler), soru cevapları (iki tur). Onay yoksa hiçbir şey yazılmaz.
+6. Planı `ExitPlanMode` ile sun: başlık, amaç, kabul, boyut, alan, durulan basamak, öneri listesi ve seçilen öneriler, yapı taslağı
+   (dallar ve maddeler; yalnız seçilen önerilerden), soru cevapları. Onay yoksa hiçbir şey yazılmaz.
 
 Onaydan sonra (yazım):
-6. Her cevap: `yh karar "<soru>" --cevap "<cevap>" --konu fikir`.
-7. `yh fikir "<başlık>" --kaynak kisi --amac "…" --boyut <B> [--alan <KAT-ALAN>]` → kartı plandaki bulguyla doldur →
+7. Her cevap: `yh karar "<soru>" --cevap "<cevap>" --konu fikir`.
+8. `yh fikir "<başlık>" --kaynak kisi --amac "…" --boyut <B> [--alan <KAT-ALAN>]` → kartı plandaki bulguyla doldur →
    `yh fikir dogrula F-NNNN` → `yh fikir yerlestir F-NNNN`.
-8. Kişiye kısa: fikir kimliği, yerleşen madde(ler), hangi cevabın neyi değiştirdiği.
+   **Yeni alan:** plandaki alan haritada yoksa önce `yh alan <KAT-ALAN> "<başlık>" --kategori <KAT>
+   [--kilometre <ad>]` ile aç. Açılmazsa `yerlestir` kod öneki bilinen kategoriyse alanı kart adıyla kendisi açar
+   (`alan açıldı:` satırı), değilse tam `yh alan` komutunu verip durur.
+9. Kişiye kısa: fikir kimliği, yerleşen madde(ler), hangi cevabın neyi değiştirdiği.
    Sonra `yh sor fikirler F-NNNN` çıktısını ekle: yerleştiği maddeler ve ilerleme (k / n bitti).
 
 Bu sohbette sonra gelen `/yh <not>` bu fikre ek sayılır.

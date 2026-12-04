@@ -295,15 +295,20 @@ class EklentiDosyalariTesti(unittest.TestCase):
         self.assertIn("Çok işli not", (KOK / "skills" / "yh" / "reference" / "fikir.md").read_text(encoding="utf-8"))
         self.assertIn("Çok işli not", (KOK / "docs" / "TASARIM.md").read_text(encoding="utf-8"))
 
-    def test_yh_fikir_son_soru_turu(self) -> None:
+    def test_yh_fikir_oneri_once_soru_sonra(self) -> None:
+        """Araştırmadan sonra önce sonuçlar + sıralı öneriler listelenir; sorular yalnız seçilen önerilere göre sorulur."""
         komut = (KOK / "commands" / "yh-fikir.md").read_text(encoding="utf-8")
-        self.assertIn("Son soru turu", komut)
         for secenek in ("`kullan`", "`uyarla`", "`kendimiz`"):
             self.assertIn(secenek, komut)
-        self.assertIn("en çok 4 soru", komut)
-        self.assertLess(komut.index("Son soru turu"), komut.index("ExitPlanMode` ile sun"), "plandan önce")
-        self.assertIn("Son soru turu", (KOK / "skills" / "yh" / "reference" / "fikir.md").read_text(encoding="utf-8"))
-        self.assertIn("Son soru turu", (KOK / "docs" / "TASARIM.md").read_text(encoding="utf-8"))
+        self.assertIn("En çok 4 soru", komut)
+        self.assertIn("seçilen öneri", komut)
+        oneri, soru, plan = komut.index("Öneri listesi"), komut.index("Soru turu (seçilen"), komut.index("ExitPlanMode` ile sun")
+        self.assertLess(komut.index("3. Merdiven"), oneri, "öneri listesi araştırmadan sonra")
+        self.assertLess(oneri, soru, "öneri listesi sorudan önce")
+        self.assertLess(soru, plan, "soru turu plandan önce")
+        self.assertNotIn("Son soru turu", komut, "eski ikinci tur kalktı")
+        self.assertIn("Öneri listesi", (KOK / "skills" / "yh" / "reference" / "fikir.md").read_text(encoding="utf-8"))
+        self.assertIn("Öneri listesi", (KOK / "docs" / "TASARIM.md").read_text(encoding="utf-8"))
 
     def test_kur_kullanici_yh_kos_koyar_var_olana_dokunmaz(self) -> None:
         import tempfile

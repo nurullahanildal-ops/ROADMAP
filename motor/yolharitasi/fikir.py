@@ -458,6 +458,33 @@ def _sira_bagla(ayar: Ayar, k: Kart, maddeler: list[TaslakMadde], numara: dict[s
     return sayi
 
 
+def _alan_hazirla(ayar: Ayar, k: Kart, secilen: str) -> str:
+    """Seçilen alan haritada yoksa: kod `KAT-ALAN` biçiminde ve `KAT` bilinen kategoriyse alan kartın adıyla açılır
+    (dönüş: açılan alan kodu); değilse tam `yh alan` komutunu öneren hata. Alan varsa boş döner."""
+    from .islem import alan_ac
+
+    try:
+        Harita.yukle(ayar).alan_bul(secilen)
+        return ""
+    except YhHata:
+        pass
+    kod = secilen.strip().upper()
+    baslik = " ".join(k.yol.stem.split(" ", 1)[-1].split()) or kod
+    kat_kodu = kod.split("-", 1)[0]
+    kat = next((x for x in ayar.kategoriler if x.kod.upper() == kat_kodu), None)
+    kilometre = str(k.on.get("kilometre", "")).strip().removeprefix("[[").removesuffix("]]").strip()
+    if kat is None or "-" not in kod:
+        var = ", ".join(x.kod for x in ayar.kategoriler) or "hiç"
+        km = f' --kilometre "{kilometre}"' if kilometre else ""
+        raise YhHata(
+            f"alan yok: {secilen}. Önce aç: yh alan {kod if '-' in kod else '<KAT-ALAN>'} \"{baslik}\" "
+            f"--kategori <{var}>{km} ; sonra yeniden: yh fikir yerlestir {k.id}"
+        )
+    alan_ac(ayar, kod, baslik, kat.kod, kilometre=kilometre)
+    olay.yaz(ayar.durum_dizini, "fikir_alan_acti", fikir=k.id, alan=kod)
+    return kod
+
+
 def yerlestir(ayar: Ayar, fid: str, alan: str = "", yapisal: bool = False) -> dict[str, Any]:
     """Kişinin fikri ve yapısal değilse en iyi aday otomatik; değilse öneri (fikir `[?]` olur)."""
     from .islem import ekle
@@ -477,6 +504,7 @@ def yerlestir(ayar: Ayar, fid: str, alan: str = "", yapisal: bool = False) -> di
         _durum_yaz(k, "kanitli", yerlesim="oneri")
         olay.yaz(ayar.durum_dizini, "fikir_oneri", fikir=k.id, adaylar=[a[1] for a in aday])
         return {"fikir": k.id, "karar": "SOR", "adaylar": aday}
+    acilan = _alan_hazirla(ayar, k, secilen)
     eklenen: list[str] = []
     ustler: list[str] = []
     numara: dict[str, str] = {}
@@ -512,6 +540,7 @@ def yerlestir(ayar: Ayar, fid: str, alan: str = "", yapisal: bool = False) -> di
         "dosya_ipucu": ipuclari,
         "karar": "OTONOM" if not alan else "KISI",
         "alan": secilen,
+        "alan_acildi": acilan,
         "maddeler": kodlar,
         "siralanan": len(duzen["yazilan"]),
     }

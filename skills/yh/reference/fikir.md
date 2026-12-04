@@ -35,9 +35,11 @@ yazımı `ExitPlanMode` onayından sonra yapılır. Onay yoksa harita ve fikir k
 Çok işli not: bağımsız her iş ayrı fikir kartı ya da var olan maddeye ek olur (`benzer` karar verir). Bölme kişiye tek soru
 (`böl` önerilen / `tek fikir`); iş başına soru açılmaz. Onaydan sonra her iş kendi merdivenini yürür.
 
-Son soru turu (merdivenden sonra): bulgular seçenek olur: `kullan` / `uyarla` / `kendimiz`, her biri bulgudan tek satır gerekçeli,
-önerilen önde. En çok 4 soru, en çok 3 seçenek; süzgeç `--konu fikir`; tek yönlü kararda soru açılmaz. Cevap onaydan sonra `yh karar`.
+Öneri listesi (merdivenden sonra, sorudan önce): kişiye önce araştırma sonuçları (basamak başına tek satır bulgu) ve sıralı
+öneriler (en çok 5; `kullan` / `uyarla` / `kendimiz`, her biri bulgudan tek satır gerekçeli, önerilen önde) numaralı liste olarak
+gösterilir; sonra tek seçim sorusu (çoklu seçim). Tek öneri ya da tek yönlü kararda soru açılmaz. Süzgeç `--konu fikir`.
 
-Soru turu (merdivenden önce): notta olmayan amaç / kabul / boyut / alan için en çok 4 soru; her biri
-`yh sor --kisiye "…" --konu fikir` süzgecinden geçer (madde gerekmez, hiçbir madde `[?]` olmaz). CEVAP / OTONOM sorulmaz; SOR gelenler
-tek turda sorulur, cevap (onaydan sonra) `yh karar "<soru>" --cevap "…" --konu fikir`.
+Soru turu (öneri seçiminden sonra): yalnız seçilen önerilerin açık bıraktığı amaç / kabul / boyut / alan / öncelik (ve `uyarla` ise
+lisans + indirme onayı) için en çok 4 soru, her biri en çok 3 seçenek; her biri `yh sor --kisiye "…" --konu fikir` süzgecinden geçer
+(madde gerekmez, hiçbir madde `[?]` olmaz). CEVAP / OTONOM sorulmaz; SOR gelenler tek turda sorulur, cevap (onaydan sonra)
+`yh karar "<soru>" --cevap "…" --konu fikir`.

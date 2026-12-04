@@ -197,8 +197,13 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("--ust")
     k.add_argument("--dependsOn", dest="bagimli", default="")
     k.add_argument("--bulundu")
-    for alan in ("kabul", "boyut", "efor", "oncelik", "kisi", "dosyalar", "dogrulama", "kaynak", "sade"):
+    for alan in ("kabul", "boyut", "efor", "oncelik", "kisi", "dosyalar", "dogrulama", "kaynak"):
         k.add_argument(f"--{alan}", default="")
+    k.add_argument(
+        "--sade",
+        default="",
+        help="ZORUNLU: kod bilmeyenin anlayacağı tek cümle (en çok 90 karakter; madde kodu / dosya yolu / fonksiyon adı yok)",
+    )
     k.add_argument("--kilometre", default="", help="kilometre taşı notu (kilometre/<ad>.md; 'M1' gibi tekil önek yeter)")
 
     k = alt.add_parser("anadal", help="ana dallar (işlevsel kategoriler): goster | oner | sor | onayla")
@@ -1398,6 +1403,8 @@ def _fikir(a: argparse.Namespace, ayar: Ayar, fikir: Any) -> int:
         if r["karar"] == "SOR":
             print(f"{r['fikir']}: kişiye öneri · adaylar: " + ", ".join(f"{k} ({p})" for p, k in r["adaylar"]))
         else:
+            if r.get("alan_acildi"):
+                print(f"alan açıldı: {r['alan_acildi']} (kartta vardı, haritada yoktu; ad ve kilometre kart adından)")
             print(f"Eklenen {r['fikir']} → {', '.join(r['maddeler'])} ({r['alan']})")
             print(f"sıra: {r['siralanan']} madde düzenlendi")
             if s := r.get("sira"):  # MOT-BAS-110c
