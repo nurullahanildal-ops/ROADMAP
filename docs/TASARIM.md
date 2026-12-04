@@ -465,7 +465,8 @@ Eski "SONRAKİ OTURUM" bloğuna göre farklar:
   - `varsayilan`: kural bulunmazsa kademe (bugün `sonnet-medium`); `kademeler` içinde olmalı;
   - `boyut_l`: `boyut:: L` maddenin en az bu kademe olur (bugün `opus-high`); `kademeler` içinde olmalı.
   Geçersiz ayar anlaşılır hatayla yüklenmez; ayarı silmek bugünkü kademelere döner.
-- **Senden:** bekleyen soru sayısı ve ilk soru, kişinin eli gereken iş (fiziksel / §8), onay bekleyen yayın, onay bekleyen fikir
+- **Senden:** bekleyen soru sayısı ve ilk soru, kişinin eli gereken iş (fiziksel / §8), kişinin "ben koşarım" dediği
+  açık iş (koşulacak komutla), onay bekleyen yayın, onay bekleyen fikir
   yerleşimi. Hiçbiri yoksa "hiçbir şey".
 - **Not (isteğe bağlı, tek satır):** sağlıkta en önemli uyarı, ör. "2 biten madde yeniden doğrulanmalı (etki)". Yalnız uyarı varsa
   çıkar; fikir eklendiyse yerine `Eklenen` satırı gelir (§21.6).
