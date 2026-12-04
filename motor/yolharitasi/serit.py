@@ -103,6 +103,8 @@ class Sonuc:
     dosya_bekletme: dict[str, int]
     cozulmeyen: list[str]
     toplama: list[Toplama] = field(default_factory=list)
+    kota: str = ""  # MOT-KOS-104e: uzak makine açıksa kota notu
+    uzak: dict[int, str] = field(default_factory=dict)  # MOT-KOS-105a: yuva numarası -> uzak makine
 
     @property
     def hizlanma(self) -> float:
@@ -312,12 +314,39 @@ def hesapla(ayar: Ayar, h: Harita, tavan: int | None = None) -> Sonuc:
     from . import olay, yuva
 
     if tavan is None:
-        tavan, neden = yuva.genislik_neden(ayar)
+        tavan, neden = yuva.genislik_taban(ayar)
     else:
         neden = "elle"
     agirlik = efor_agirliklari(olay.oku(ayar.durum_dizini))
     isler = harita_isleri(h, agirlik, sahiplik.ortak_dosyalar(ayar))
-    return simule(isler, tavan, neden, toplama_esigi(ayar))
+    s = simule(isler, tavan, neden, toplama_esigi(ayar))
+    s.kota = yuva.kota_notu(ayar)
+    s.uzak = uzak_yuvalar(ayar)
+    return s
+
+
+def uzak_yuvalar(ayar: Ayar) -> dict[int, str]:
+    """MOT-KOS-105a: yuva numarası -> açık uzak makine (`uzak_yuva.dagit`); özellik kapalıysa ya da makine ayarı bozuksa
+    boş (hatayı koşu açılışı verir)."""
+    from . import uzak_yuva
+
+    try:
+        return {k: m.ad for k, m in uzak_yuva.dagit(ayar).items()}
+    except (YhHata, OSError):
+        return {}
+
+
+def yuva_satiri(s: Sonuc) -> str:
+    """Şerit N = yuva N+1: her yuvanın yeri ve simülasyonda ona düşen iş sayısı. Uzak yuva tavanı büyütmez (K-0261);
+    tavanın dışında kalan uzak yuva ayrıca söylenir. Uzak makine yoksa boş."""
+    if not s.uzak:
+        return ""
+    sayi = Counter(y.serit + 1 for y in s.yerlesim)
+    parca = [f"{k} {s.uzak.get(k, 'yerel')} ({sayi[k]} iş)" for k in range(1, s.tavan + 1)]
+    disarida = [f"{k} {ad}" for k, ad in sorted(s.uzak.items()) if k > s.tavan]
+    if disarida:
+        parca.append(f"tavan dışı: {', '.join(disarida)}")
+    return "yuvalar: " + " · ".join(parca)
 
 
 def metin(s: Sonuc) -> str:
@@ -328,6 +357,10 @@ def metin(s: Sonuc) -> str:
         f"darboğaz: {s.darbogaz}",
         "dal başına ajan: " + (", ".join(f"{d} {n}" for d, n in sorted(s.dal_ajan.items())) or "yok"),
     ]
+    if s.kota:
+        satir.insert(1, f"kota: {s.kota}")
+    if yuvalar := yuva_satiri(s):
+        satir.insert(1, yuvalar)
     for t in s.toplama:
         satir += t.satirlar()
     return "\n".join(satir)
@@ -376,7 +409,7 @@ def hesapla_kapsam(ayar: Ayar, h: Harita, hedef: str = "", tavan: int | None = N
 
     kume, ad = kapsam(h, hedef)
     if tavan is None:
-        tavan, neden = yuva.genislik_neden(ayar)
+        tavan, neden = yuva.genislik_taban(ayar)
     else:
         neden = "elle"
     agirlik = efor_agirliklari(olay.oku(ayar.durum_dizini))
@@ -384,7 +417,10 @@ def hesapla_kapsam(ayar: Ayar, h: Harita, hedef: str = "", tavan: int | None = N
     for i in isler:
         i.dal = kume[i.kod]
         i.bagimli = [b for b in i.bagimli if b in kume]  # kapsam dışı bağımlılık simülasyonda beklenmez
-    return simule(isler, tavan, neden, toplama_esigi(ayar)), ad
+    s = simule(isler, tavan, neden, toplama_esigi(ayar))
+    s.kota = yuva.kota_notu(ayar)
+    s.uzak = uzak_yuvalar(ayar)
+    return s, ad
 
 
 def calistir(ayar: Ayar, hedef: str = "", tavan: int | None = None) -> str:
