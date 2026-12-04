@@ -1,6 +1,7 @@
 """Amacı geri çıkar (MOT-BAS-2b, TASARIM §22.3 madde 1, §22.4): tek cümle aday + istenen ↔ yapılmış sapma listesi.
 
-Yarım projede kod yazmadan önce amaç bir cümleye iner ve kişiye doğrulatılır. Adaylar koddan / metinden çıkar, jeton harcanmaz:
+Yarım projede kod yazmadan önce amaç bir cümleye iner ve kişiye doğrulatılır. Adaylar koddan / metinden çıkar, jeton harcanmaz.
+Ayarda `[proje] amac` doluysa ilk aday odur (MOT-BAS-124); ardından:
 notlardaki açık "Amaç: …" satırı, README'nin ilk paragrafı, manifest açıklaması (pyproject / package.json / Cargo.toml),
 CLAUDE.md / AGENTS.md ilk paragrafı, ilk anlamlı commit konusu. Aynı şeyi söyleyen adaylar birleşir (kaynaklar toplanır);
 commit konularıyla örtüşme puanı artırır. Doğrulama `yh yarim amac --sor --dugum <ID>` ile kişiye gider (konu `amac`);
@@ -22,6 +23,7 @@ from pathlib import Path
 from typing import Any
 
 from . import kesif
+from .ayar import AYAR_ADI
 from .katman import ATLA, GIZLI_DESEN
 from .metin import kokler
 
@@ -65,7 +67,8 @@ GENEL_SOZ = (
 )
 GENEL_KOK = {k[:5] for k in GENEL_SOZ}
 
-AGIRLIK = {"not": 3.0, "README": 2.0, "manifest": 2.0, "kural": 1.5, "commit": 0.5}
+AYAR_KAYNAK = "ayar"  # `.yolharitasi.toml` [proje] amac: puandan bağımsız ilk aday
+AGIRLIK = {AYAR_KAYNAK: 5.0, "not": 3.0, "README": 2.0, "manifest": 2.0, "kural": 1.5, "commit": 0.5}
 
 
 @dataclass
@@ -265,6 +268,9 @@ def adaylar(kok: Path, commit: list[tuple[str, str]] | None = None) -> list[Aday
     """Tek cümle adaylar, puana göre sıralı. Aynı şeyi söyleyenler (kök benzerliği ≥ 0.5) birleşir."""
     commit = commitler(kok) if commit is None else commit
     ham: list[tuple[str, str, float]] = []
+    yazili = _ayar_amaci(kok)
+    if yazili:
+        ham.append((tek_cumle(yazili), AYAR_KAYNAK, AGIRLIK[AYAR_KAYNAK]))
     for c, y in _amac_satirlari(kok):
         ham.append((tek_cumle(c), y, AGIRLIK["not"]))
     r = readme_paragrafi(kok)
@@ -298,7 +304,17 @@ def adaylar(kok: Path, commit: list[tuple[str, str]] | None = None) -> list[Aday
         kc = _anlamli(x.cumle)
         x.destek = len(kc & commit_kok) / len(kc) if kc else 0.0
         x.puan = round(x.puan + x.destek, 2)
-    return sorted(sonuc, key=lambda a: -a.puan)
+    return sorted(sonuc, key=lambda a: (AYAR_KAYNAK not in a.kaynaklar, -a.puan))
+
+
+def _ayar_amaci(kok: Path) -> str:
+    """`.yolharitasi.toml` [proje] amac; dosya yoksa ya da okunamıyorsa boş."""
+    try:
+        with (kok / AYAR_ADI).open("rb") as f:
+            proje = tomllib.load(f).get("proje")
+    except (OSError, ValueError):
+        return ""
+    return str(proje.get("amac", "")).strip() if isinstance(proje, dict) else ""
 
 
 def _ortusme(a: set[str], b: set[str]) -> float:
