@@ -771,7 +771,23 @@ def test_satiri(ayar: Ayar, m: Madde) -> str:
             dosya.write_text("\n".join(ogeler) + "\n", encoding="utf-8", newline="\n")
             bas = u[0] if u else komut.strip()
             secili = f'{bas} $(cat "{dosya.as_posix()}")'
-    return f"test ({len(testler)} dosya, maddenin dosyalarına bağlı): {secili}"
+    return f"test ({len(testler)} dosya, maddenin dosyalarına bağlı): {secili}" + _uzak_test_eki(ayar, m, testler, komut)
+
+
+def _uzak_test_eki(ayar: Ayar, m: Madde, testler: list[str], komut: str) -> str:
+    """MOT-KOS-103c: `gerek::` / `[kos] uzak_komut` uzak makineye işaret ederse testin `yh uzak` satırı (ek satır)."""
+    from . import makine, uzak
+
+    try:
+        tum = makine.yukle(ayar.ham)
+        inline = secili_komut(ayar, testler, komut)
+        if not tum or inline is None:
+            return ""
+        hedef = uzak.test_makinesi(ayar.ham, m.alanlar, inline, tum)
+        satir = uzak.test_satiri(hedef, inline) if hedef else None
+    except YhHata:
+        return ""
+    return "\n" + satir if satir else ""
 
 
 def komut_satirlari(ayar: Ayar, m: Madde) -> list[str]:
@@ -3031,6 +3047,47 @@ def bekci(
         return "SÜRÜYOR " + sonuc.removeprefix("ZATEN SÜRÜYOR ")
     olay.yaz(ayar.durum_dizini, "kos_bekci", sonuc=sonuc[:120])
     return "BAŞLATILDI " + sonuc
+
+
+def yeniden_baslanir(ayar: Ayar) -> bool:
+    """Son koşu kişi kararı istemeden mi durdu (ölü sürücü, limit, tur sınırı, kod değişimi)?"""
+    from . import olay
+
+    kayit = olay.oku(ayar.durum_dizini)
+    son = next((o for o in reversed(kayit) if o.get("olay") in ("kos_devret", "kos_sur_bitti")), None)
+    if son is None or son.get("olay") == "kos_devret":  # bitiş yazmadan yok olan sürücü
+        return True
+    return any(a in str(son.get("neden", "")) for a in _BEKCI_YENIDEN)
+
+
+def suruyor(ayar: Ayar, canli: Callable[[int], bool] | None = None) -> bool:
+    """Projede koşu yürüyor mu: yaşayan zincir ya da az önce devredilmiş, henüz canlı kaydını yazmamış sürücü."""
+    from . import olay
+
+    canli = canli or yasiyor
+    if baska_zincir(ayar, canli=canli):
+        return True
+    kayit = olay.oku(ayar.durum_dizini)
+    son = next((o for o in reversed(kayit) if o.get("olay") in ("kos_devret", "kos_sur_bitti")), None)
+    return bool(son and son.get("olay") == "kos_devret" and canli(int(son.get("pid") or 0)))
+
+
+# Kutu işareti -> dış ajanın okuduğu durum adı
+_IZLEM_DURUMU = {"x": "bitti", "-": "iptal", "/": "suruyor", "?": "soru", "!": "engel"}
+
+
+def izle(ayar: Ayar, kodlar: list[str], canli: Callable[[int], bool] | None = None) -> dict[str, Any]:
+    """Verilen maddelerin (yalnız yapraklar) koşudaki durumu, JSON'a hazır (MOT-BAS-135b)."""
+    h = Harita.yukle(ayar)
+    yapraklar = [m for k in kodlar if k.lower() in h.maddeler and (m := h.madde(k)).yaprak]
+    maddeler = [{"kod": m.kod, "durum": _IZLEM_DURUMU.get(m.kutu, "bekliyor")} for m in yapraklar]
+    return {
+        "maddeler": maddeler,
+        "toplam": len(maddeler),
+        "biten": sum(x["durum"] in ("bitti", "iptal") for x in maddeler),
+        "calisiyor": suruyor(ayar, canli),
+        "son_cikis": son_cikis(ayar) or "",
+    }
 
 
 def _devir_karti(ayar: Ayar) -> None:
