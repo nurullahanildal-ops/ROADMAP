@@ -1,5 +1,7 @@
 """Çok proje (F-0062, MOT-PRJ-1a): sürücü ayarındaki `[[motor]]` listesi ve `yh proje liste`.
 
+MOT-PRJ-1b: `yh proje tara [klasör]` projeler klasörünü salt okur; `yh proje ekle <yol>` yalnız sürücü ayarına yazar.
+
 Her motor için: yh kurulu mu, ilerleme yüzdesi, imleç, yarım iş, açık soru. Motorun haritası salt okunur yüklenir;
 bu komut hiçbir motora yazmaz.
 """
@@ -8,6 +10,7 @@ from __future__ import annotations
 
 import dataclasses
 import json
+from pathlib import Path
 from typing import Any
 
 from .ayar import AYAR_ADI, Ayar, Motor, motorlar, yukle
@@ -157,3 +160,111 @@ def coz_satir(d: dict[str, Any]) -> str:
     if d["secenek"]:
         return "motor bulunamadı; seçenekler: " + " | ".join(d["secenek"])
     return 'motor yok: sürücü ayarına [[motor]] ad = "…" kok = "…" ekle'
+
+
+# --- MOT-PRJ-1b: projeler klasörünü tarama ve motor ekleme -------------------------------------------------------
+
+
+def tara(ayar: Ayar, klasor: Path | None = None) -> list[dict[str, Any]]:
+    """Klasörün her alt klasörü için git / CLAUDE.md / yh durumu ve motor listesinde olup olmadığı. Hiçbir yere yazmaz.
+
+    Klasör verilmezse sürücü kökünün üst klasörü (projelerin yan yana durduğu yer) taranır. Gizli klasörler atlanır.
+    """
+    yer = (klasor if klasor is not None else ayar.kok.parent).expanduser().resolve()
+    if not yer.is_dir():
+        raise YhHata(f"klasör yok: {yer}")
+    try:
+        kayitli = {m.kok.resolve(): m.ad for m in motorlar(ayar)}
+    except YhHata:
+        kayitli = {}  # bozuk [[motor]] taramayı durdurmaz; `yh proje liste` hatayı gösterir
+    surucu = ayar.kok.resolve()
+    sonuc: list[dict[str, Any]] = []
+    for p in sorted((x for x in yer.iterdir() if x.is_dir() and not x.name.startswith(".")), key=lambda x: x.name.casefold()):
+        r = p.resolve()
+        sonuc.append(
+            {
+                "ad": p.name,
+                "kok": str(r),
+                "git": (p / ".git").exists(),
+                "claude": (p / "CLAUDE.md").is_file(),
+                "yh": (p / AYAR_ADI).is_file(),
+                "surucu": r == surucu,
+                "motor": kayitli.get(r),
+            }
+        )
+    return sonuc
+
+
+def tara_satir(d: dict[str, Any]) -> str:
+    parca = [
+        "git" if d["git"] else "git yok",
+        "CLAUDE.md" if d["claude"] else "CLAUDE.md yok",
+        "yh kurulu" if d["yh"] else "yh yok",
+    ]
+    if d["surucu"]:
+        parca.append("sürücü (bu proje)")
+    elif d["motor"]:
+        parca.append(f"motor: {d['motor']}")
+    return f"{d['ad']} · {' · '.join(parca)}"
+
+
+def tara_metin(ayar: Ayar, klasor: Path | None = None) -> str:
+    ds = tara(ayar, klasor)
+    if not ds:
+        return "alt klasör yok"
+    satirlar = [tara_satir(d) for d in ds]
+    if any(not d["surucu"] and not d["motor"] for d in ds):
+        satirlar.append("motor eklemek için (seçim senin): yh proje ekle <yol> [--ad …] [--takma …]")
+    return "\n".join(satirlar)
+
+
+def _toml_yazi(s: str) -> str:
+    """TOML temel dizesi: JSON kaçışları (tırnak, ters bölü, satır sonu, unicode) TOML temel dizesinde de geçerli."""
+    return json.dumps(s, ensure_ascii=False)
+
+
+def ekle(ayar: Ayar, yol: Path, ad: str = "", takma: list[str] | None = None) -> dict[str, Any]:
+    """Sürücü ayarına `[[motor]]` kaydı ekler. Yalnız sürücünün ayar dosyasına yazar; motorun klasörüne dokunmaz.
+
+    Kök sürücü köküyle aynı üst klasördeyse göreli (`../ad`), değilse mutlak yazılır. Yazılan ayar yeniden okunamazsa
+    eski metin geri yazılır.
+    """
+    if ayar.salt_okuma:
+        raise YhHata("salt okunur ayar: motor eklenmez")
+    hedef = yol.expanduser().resolve()
+    if not hedef.is_dir():
+        raise YhHata(f"klasör yok: {hedef}")
+    surucu = ayar.kok.resolve()
+    if hedef == surucu:
+        raise YhHata("sürücünün kendisi motor olamaz")
+    ad = (ad or hedef.name).strip()
+    takma = [t.strip() for t in (takma or []) if t.strip()]
+    for m in motorlar(ayar):
+        if m.kok.resolve() == hedef:
+            raise YhHata(f"zaten motor: {m.ad} · {hedef}")
+        if m.ad.casefold() == ad.casefold():
+            raise YhHata(f"aynı adlı motor var: {m.ad} (başka ad için --ad)")
+    kok = f"../{hedef.name}" if hedef.parent == surucu.parent else hedef.as_posix()
+    blok = f"[[motor]]\nad = {_toml_yazi(ad)}\nkok = {_toml_yazi(kok)}\n"
+    if takma:
+        blok += f"takma = [{', '.join(_toml_yazi(t) for t in takma)}]\n"
+    dosya = surucu / AYAR_ADI
+    eski = dosya.read_text(encoding="utf-8")
+    ayrac = "" if not eski or eski.endswith("\n\n") else ("\n" if eski.endswith("\n") else "\n\n")
+    dosya.write_text(eski + ayrac + blok, encoding="utf-8", newline="\n")
+    try:
+        yeni = [m for m in motorlar(yukle(surucu)) if m.ad == ad]
+    except (YhHata, ValueError) as e:
+        dosya.write_text(eski, encoding="utf-8", newline="\n")
+        raise YhHata(f"ayar yazılamadı, geri alındı: {e}") from e
+    if not yeni:
+        dosya.write_text(eski, encoding="utf-8", newline="\n")
+        raise YhHata("ayar yazılamadı, geri alındı: kayıt okunamadı")
+    return {"ad": ad, "kok": kok, "takma": takma, "yh": (hedef / AYAR_ADI).is_file()}
+
+
+def ekle_satir(d: dict[str, Any]) -> str:
+    s = f"motor eklendi: {d['ad']} · {d['kok']}"
+    if d["takma"]:
+        s += f" · takma: {', '.join(d['takma'])}"
+    return s + ("" if d["yh"] else " · hedefte yh kurulu değil: yazmak için önce /yh-kur (kişi onayı)")
