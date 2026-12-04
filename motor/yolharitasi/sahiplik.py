@@ -170,6 +170,13 @@ def engel(
     sahip_m = s.get(m.id, "")
     if m.kutu == "/" and sahip_m != sid and not devral and not kapanmis(ayar, sahip_m, olaylar, saat):
         return f"{m.kod} başka oturumda sürüyor (oturum {s.get(m.id, '')[:8]}); yalnız sahibi kapanınca devralınır"
+    if m.kutu == " " and not devral:  # panel "Laptopta başlat": iş o makinenin uzak yuvasına ayrıldı
+        from .ikinci import uzak_ayrilanlar
+        from .yuva import yuva_makinesi
+
+        hedef = uzak_ayrilanlar(ayar, olaylar).get(m.id)
+        if hedef and yuva_makinesi(sid) != hedef:
+            return f"{m.kod} {hedef} makinesine ayrıldı (panel); orada başlar"
     paralel = paralel_acik(ayar)
     tahmin = _tahmin(ayar) if paralel and not cakisma_onayli else None
     for x in yapilanlar(h):
