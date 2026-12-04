@@ -439,6 +439,23 @@ def _devam_notu(h: Harita, kaynak: Not, gerek: int) -> Not:
     return not_ayristir(yol)
 
 
+KARARSIZ_BASLIK = re.compile(r"kararsız|tam testte kalıyor|yarış|flaky", re.IGNORECASE)
+
+
+def kararsiz_dosya_uyari(baslik: str, dosyalar: str) -> str:
+    """MOT-BAS-140 önlem: kararsız / yarışlı test maddesinde `dosyalar::` yalnız test dosyasıysa uyarı metni (yoksa boş).
+    Yarışın kökü çoğunlukla kaynak koddadır; sınır yalnız testi kapsarsa işçi kaynağı düzeltince engele düşer."""
+    if not KARARSIZ_BASLIK.search(baslik):
+        return ""
+    yollar = [y.strip().replace("\\", "/") for y in re.split(r"[,;]", dosyalar) if y.strip()]
+    if not yollar or not all(y.startswith("tests/") for y in yollar):
+        return ""
+    return (
+        "uyarı: kararsız test maddesinde dosyalar:: yalnız test dosyası; yarışın kökü kaynak kodda olabilir. "
+        'Test edilen modülü de ekle (yh ayarla <ID> dosyalar "<test>,<modül>" --neden "…")'
+    )
+
+
 def ekle(
     ayar: Ayar,
     alan: str | None,
@@ -715,7 +732,9 @@ def sorun(
                 cozum_id = cm.id
                 _alan(ayar, cozum_id, "oncelik", oncelik)
                 _alan(ayar, cozum_id, "sorun", sid, coklu=True)
-            if bagla:
+            # MOT-BAS-125: yarım kurulum düğümünün dependsOn'u yalnız hat adımlarıdır; ona açılan sorunun çözümü
+            # (taban / denetim / toplama) bağ olmaz, düğüm sorun kapanınca yine açılır (`_sorun_kapat`).
+            if bagla and "yarim:kurulum" not in m.alanlar.get("ice", []):
                 _bagimli(ayar, m.id, cozum_id)
             _on_ayarla(yol, "cozum", cozum_id)
             sonuc["cozum"] = _yukle(ayar).madde(cozum_id).kod
