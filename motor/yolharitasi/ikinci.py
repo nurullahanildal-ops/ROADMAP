@@ -4,15 +4,17 @@ Red: madde yok / bitmiş, canlı işin kendisi, üst ya da alt maddesi. UYARI: a
 Kokpit "Ajan başlat" düğmesi `yh ikinci KOD --denetle --json` çağırır; red yoksa terminale `claude "/yh-ikinci KOD"` yazar.
 `yh ikinci KOD [--onay]` (MOT-KOS-41a): denetim; red varsa çıkış 1, UYARI var ve `--onay` yoksa çıkış 2 (başlatmaz);
 temizse ya da onaylıysa madde bu oturumda `[/]` olur (onaylı alan / dosya çakışması `basla` engeline takılmaz).
+`yh ikinci KOD --makine <ad>` (MOT-KOS-105a, K-0268): burada başlatmaz; maddeye `makine:: <ad>` yazar, açık bırakır,
+sürücünün yuvası alır. `makine::` yalnız uzak yuvaları sınırlar: yerel yuva 1 de alabilir.
 """
 
 from __future__ import annotations
 
 from typing import Any
 
-from . import sahiplik
+from . import olay, sahiplik
 from .ayar import Ayar
-from .bicim import BITMIS, Madde
+from .bicim import BITMIS, Madde, alan_yaz, not_yaz
 from .harita import Harita
 
 
@@ -69,7 +71,31 @@ def makine_engeli(ayar: Ayar, kod: str, ad: str) -> str:
     if not m.cikti:
         return f"{ad} makinesinde `cikti` klasörü yok, iş almaz"
     h = Harita.yukle(ayar)
-    return uzak_yuva.madde_engeli(h, h.madde(kod), m)
+    madde = h.madde(kod)
+    madde.alanlar.pop("makine", None)  # kişi yeni makine seçiyor: eski atama engel değil
+    return uzak_yuva.madde_engeli(h, madde, m)
+
+
+def makine_denetle(ayar: Ayar, kod: str, ad: str) -> dict[str, Any]:
+    """`--makine` denetimi: madde / canlı iş reddi + makine engeli. Canlı işle çakışma uyarısı onay istemez: iş burada
+    başlamaz, sürücü çakışan maddeyi kendisi bekletir."""
+    r = denetle(Harita.yukle(ayar), kod, ayar)
+    if not r["red"] and (neden := makine_engeli(ayar, r["kod"], ad)):
+        r["red"] = [neden]
+    return {**r, "uyari": [], "makine": ad}
+
+
+def makineye_ver(ayar: Ayar, kod: str, ad: str) -> tuple[int, str, dict[str, Any]]:
+    """Maddeye `makine:: <ad>` yazar, kutuya dokunmaz. `(çıkış, metin, denetim)`; red: 1."""
+    with olay.Kilit(ayar.durum_dizini):
+        r = makine_denetle(ayar, kod, ad)
+        if r["red"]:
+            return 1, metin(r), r
+        m = Harita.yukle(ayar).madde(r["kod"])
+        alan_yaz(m.alan.satirlar, m, "makine", ad)
+        not_yaz(m.alan.yol, m.alan.satirlar)
+        olay.yaz(ayar.durum_dizini, "makine_ata", id=m.id, makine=ad)
+    return 0, f"{m.kod}: `makine:: {ad}` yazıldı, madde açık; sürücü yuvası alır (yerel yuva 1 de alabilir)", r
 
 
 def metin(r: dict[str, Any]) -> str:
