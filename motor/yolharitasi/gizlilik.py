@@ -14,6 +14,9 @@ Bir terim yalnız bu metinlerin içinde geçiyorsa bulgu değildir; aynı terim 
 olarak geçerse yine bulgudur. E-posta adresi istisna almaz. Yazar adı istisnası: kişinin "görünen yazar adı" sorusuna
 verdiği karar cevabı da açık kimliktir (`yazar_kararlari`); bekçi testleri aynı kuralı `serbest_mi` ile uygular.
 
+Serbest liste: açık yayınlanmayan projede kişi `.yolharitasi.toml` `[gizlilik] serbest` ile `oteki_proje` (yer imi
+adları), `eposta`, `ev_yolu` denetimini kapatır (`serbest`). Git `user.name` ve elle `gizlilik.txt` listesi hep denetlenir.
+
 Test (`tests/test_gizlilik.py`) gerçek pakette 0 bulgu ister; yayından önce test takımıyla birlikte çalışır. Elle: `yh gizlilik`.
 """
 
@@ -124,21 +127,43 @@ def ana_kok(kok: Path) -> Path:
     return kok
 
 
+SERBEST_TURLER = ("oteki_proje", "eposta", "ev_yolu")
+
+
+def serbest(kok: Path) -> frozenset[str]:
+    """Kişinin kapattığı denetimler: `.yolharitasi.toml` `[gizlilik] serbest` (depo açık yayınlanmıyorsa). Projenin
+    kendi kökünde yoksa ana kökte (iş ağacı) aranır; bilinmeyen tür atılır, liste yoksa boş (her şey denetlenir)."""
+    import tomllib
+
+    kok = kok.resolve()
+    for k in dict.fromkeys((kok, ana_kok(kok))):
+        try:
+            v = tomllib.loads((k / ".yolharitasi.toml").read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        g = v.get("gizlilik")
+        liste = g.get("serbest") if isinstance(g, dict) else None
+        if isinstance(liste, list):
+            return frozenset(str(x) for x in liste if str(x) in SERBEST_TURLER)
+    return frozenset()
+
+
 def terimler(kok: Path, ek: tuple[str, ...] = ()) -> set[str]:
-    """Bu makineden okunan, pakette geçmemesi gereken terimler (küçük harf)."""
+    """Bu makineden okunan, pakette geçmemesi gereken terimler (küçük harf); `serbest` listesindekiler düşülür."""
+    acik = serbest(kok)
     kok = ana_kok(kok)
     t: set[str] = set(ek)
-    for anahtar in ("user.name", "user.email"):
+    for anahtar in ("user.name",) if "eposta" in acik else ("user.name", "user.email"):
         d = (_git(kok, "config", "--get", anahtar) or "").strip()
         if d:
             t.add(d)
             t.add(d.split("@")[0])
             t.update(d.split())
     ev = Path.home()
-    if len(ev.parts) > 1:
+    if len(ev.parts) > 1 and "ev_yolu" not in acik:
         t.update(_yol_bicimleri(ev))
     ust = kok.parent
-    if len(ust.parts) > 1 and ust != ev:
+    if len(ust.parts) > 1 and ust != ev and "ev_yolu" not in acik:
         t.update(_yol_bicimleri(ust))
     return {x.lower() for x in t if len(x) >= EN_KISA and x.lower() != kok.name.lower()} | proje_adlari(kok)
 
@@ -167,9 +192,10 @@ def proje_adlari(kok: Path, gecici_dahil: bool | None = None) -> set[str]:
         gecici_dahil = _gecici_kok(str(kok))
     t: set[str] = set()
     kendi = {kok.name.lower(), ana.name.lower()}
+    yerimi_say = "oteki_proje" not in serbest(kok)  # serbestse yalnız elle liste (kişinin bilerek gizlediği) kalır
     for dizin in _ev_dizinleri():
         yerimi = dizin / "yerimleri.jsonl"
-        if yerimi.is_file():
+        if yerimi_say and yerimi.is_file():
             for s in yerimi.read_text(encoding="utf-8", errors="replace").splitlines():
                 try:
                     k = json.loads(s)
@@ -346,15 +372,20 @@ def serbest_mi(metin: str, terim: str, kamu: set[str]) -> bool:
     return True
 
 
-def satir_denetle(satir: str, terim: set[str], ev_adi: str, kamu: set[str] | None = None) -> list[tuple[str, str]]:
+def satir_denetle(
+    satir: str, terim: set[str], ev_adi: str, kamu: set[str] | None = None, acik: frozenset[str] = frozenset()
+) -> list[tuple[str, str]]:
+    """`acik`: `serbest(kok)` listesi; içindeki türler (eposta, ev_yolu) bulgu sayılmaz."""
     bulunan: list[tuple[str, str]] = []
-    for m in EPOSTA.finditer(satir):
+    for m in EPOSTA.finditer(satir) if "eposta" not in acik else ():
         adres = m.group(0).lower()
         yerel, alan = adres.split("@", 1)
         if yerel == "noreply" or alan.startswith("example."):
             continue
         bulunan.append(("e-posta", m.group(0)))
-    for m in EV_YOLU.finditer(satir):
+    if "ev_yolu" in acik:
+        ev_adi = ""
+    for m in EV_YOLU.finditer(satir) if "ev_yolu" not in acik else ():
         if m.group(1).lower() not in YER_TUTUCU:
             bulunan.append(("ev yolu", m.group(0)))
     kucuk = satir.lower()
@@ -374,6 +405,7 @@ def denetle(kok: Path, ek: tuple[str, ...] = ()) -> list[Bulgu]:
     terim = terimler(kok, ek)
     kamu = kamu_kimligi(kok)
     ev_adi = _ev_adi()
+    acik = serbest(kok)
     bulgular: list[Bulgu] = []
     for ad in paket_dosyalari(kok):
         try:
@@ -385,6 +417,6 @@ def denetle(kok: Path, ek: tuple[str, ...] = ()) -> list[Bulgu]:
         if any(x in ad.lower() for x in terim):
             bulgular.append(Bulgu(ad, 0, "dosya adı", ad))
         for i, satir in enumerate(ham.decode("utf-8", errors="replace").splitlines(), 1):
-            for tur, parca in satir_denetle(satir, terim, ev_adi, kamu):
+            for tur, parca in satir_denetle(satir, terim, ev_adi, kamu, acik):
                 bulgular.append(Bulgu(ad, i, tur, parca))
     return bulgular
