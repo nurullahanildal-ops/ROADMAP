@@ -5,7 +5,7 @@
 Kişi yeni bir projeye başlarken ya da yarım projede kaybolmuşken ona yol gösterir. Doğru planı kurar, doğru analizi yapar,
 doğru soruyu sorar. Dosyaları düzenler, projenin ana haritasını gösterir; kişi uyurken plan ilerler. Bir konuda ayrıntılı plan
 çıkarır, benzerlerini bularak proje mimarisine yardım eder. Büyük yarım projelerde yol gösterir ve token tasarrufu sağlar.
-Projeyle ilgili araştırma yaparak fikri geliştirir.
+Projeyle ilgili araştırma yaparak fikri geliştirir. Bir dış ajan da yh'yi sürebilir; sorular kişinin telefonuna gider.
 
 Claude Code için bir skill ve motor. Yeni sohbette `/yh` yaz; Claude kaldığın yeri söyler, sıradaki işi alır, kanıtla kapatır
 ve sonunda ne yapacağını yazan SONRAKİ ADIM kartını verir. Harita düz md notlarında durur; durumu motor tutar, Claude notları
@@ -25,6 +25,9 @@ ayrıştırmaz.
   (harita panelinde) ve bitiş tahmini (`Bitiş`).
 - **Kanıtsız bitti yok:** madde commit, test ya da ölçümle kapanır; doğrulama geçmezse sorun açılır.
 - **Toplu soru:** kişiye soru seçenekli ve önerili gelir, bir kez cevaplanır, bir daha sorulmaz.
+- **Dış ajan:** başka bir ajan `yh fikir baslat "<not>" --json` ve `yh fikir surdur <kimlik> --json` ile fikri adım adım
+  sürer; sorular `yh kutu` içinde toplanır, `yh cevap` ile döner. Sözleşme (komutlar, JSON alanları, hata kodları):
+  [surucu.md](skills/yh/reference/surucu.md); telefona gönderim: [kanal.md](skills/yh/reference/kanal.md).
 - **Fikir hattı:** "şunu ekleyelim" dersin; fikir araştırılır (projede var mı, hazır açık kaynak var mı), kanıtıyla haritada
   doğru yere konur.
 

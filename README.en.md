@@ -5,7 +5,7 @@
 Guides you when you start a new project or get lost in a half-finished one. It builds the right plan, does the right
 analysis and asks the right question. It organizes files, shows the project's main map, and keeps the plan moving while you
 sleep. It drafts detailed plans, helps with architecture by finding similar projects, saves tokens on large unfinished
-projects, and grows ideas through research.
+projects, and grows ideas through research. An outside agent can drive yh too; its questions go to your phone.
 
 A skill and engine for Claude Code. Type `/yh` in a new chat: Claude tells you where you left off, takes the next task, closes
 it with evidence and ends with a NEXT STEP card. The map lives in Obsidian notes; the engine keeps the state, Claude does not
@@ -28,6 +28,10 @@ The commands and notes are in Turkish.
   (`Harita.canvas`) and a finish estimate (`Bitiş`).
 - **No done without evidence:** a task closes with a commit, test or measurement; if verification fails an issue is opened.
 - **Batched questions:** questions come with options and a recommendation, are answered once and never asked again.
+- **Outside agent:** another agent drives an idea step by step with `yh fikir baslat "<note>" --json` and
+  `yh fikir surdur <id> --json`; questions collect in `yh kutu` and are answered with `yh cevap`. Contract (commands, JSON
+  fields, error codes, Turkish): [surucu.md](skills/yh/reference/surucu.md); sending to a phone:
+  [kanal.md](skills/yh/reference/kanal.md).
 - **Idea pipeline:** say "let's add this"; the idea is researched (already in the project? existing open source?) and placed
   on the map with its evidence.
 
