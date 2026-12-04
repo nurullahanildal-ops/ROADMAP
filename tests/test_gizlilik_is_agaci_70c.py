@@ -53,6 +53,21 @@ class IsAgaciKimlikTesti(unittest.TestCase):
         self.assertNotIn("anaprojeadi", adlar)  # kendi adı (ana kök) gizli değil
         self.assertNotIn("anaprojeadi", terim)
 
+    def test_kamu_adi_oteki_proje_adi_sayilmaz(self):
+        # MOT-BAS-131: öteki projenin `proje` adı depo sahibinin yayımladığı adla aynıysa gizli ad listesine girmez;
+        # o projenin kök klasör adı (kamu adından farklı) yine aranır
+        ev = self.d / "ev"
+        ev.mkdir()
+        (self.ana / ".claude-plugin").mkdir()
+        pazar = {"name": "x", "owner": {"name": "kamuadim"}, "plugins": []}
+        (self.ana / ".claude-plugin" / "marketplace.json").write_text(json.dumps(pazar), encoding="utf-8")
+        satir = {"proje": "KAMUADIM", "kok": str(self.d / "kamuadim sirketi")}
+        (ev / "yerimleri.jsonl").write_bytes((json.dumps(satir) + "\n").encode("utf-8"))
+        with mock.patch.object(gizlilik, "_ev_dizinleri", return_value=[ev]):
+            adlar = gizlilik.proje_adlari(self.ana)
+        self.assertNotIn("kamuadim", adlar)
+        self.assertIn("kamuadim sirketi", adlar)
+
     def test_kanit_sizintisi_is_agacinda_ana_adi_reddetmez(self):
         from yolharitasi import islem
 
