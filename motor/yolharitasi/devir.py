@@ -375,6 +375,17 @@ def _kosu_sonu_satirlari(ayar: Ayar, h: Harita, olaylar: list[dict[str, Any]]) -
     return [*commit, *gorunen]
 
 
+def motorlara_acilan(oturum: list[dict[str, Any]]) -> str:
+    """Bu oturumda sürücüden motorlara açılan fikirler: `Motorlara açılan  Modelleyici F-0003, F-0004; Ses F-0001`."""
+    gruplar: dict[str, list[str]] = {}
+    for k in oturum:
+        if k.get("olay") == "motor_fikir" and k.get("fikir"):
+            gruplar.setdefault(str(k.get("motor", "?")), []).append(str(k["fikir"]))
+    if not gruplar:
+        return ""
+    return "Motorlara açılan  " + "; ".join(f"{ad} {', '.join(fl)}" for ad, fl in gruplar.items())
+
+
 def kart(ayar: Ayar, baglam: int | None = None, model: str = "", yaz: bool = True, calisma: Path | str | None = None) -> str:
     """SONRAKİ ADIM kartı. `calisma`: kartın okunduğu dizin (yoksa cwd); proje kökü dışındaysa Yaz `/yh <proje>:<ID>`."""
     with olay.Kilit(ayar.durum_dizini):
@@ -506,6 +517,8 @@ def kart(ayar: Ayar, baglam: int | None = None, model: str = "", yaz: bool = Tru
 
         satirlar.extend(f"Limit   {x}" for x in kos.limit_satirlari(ayar, datetime.now().timestamp()))
         satirlar.extend(_kosu_sonu_satirlari(ayar, h, olaylar))  # MOT-KOS-48c: koşu sonu hatırlatması
+        if motor_satiri := motorlara_acilan(oturum):  # MOT-PRJ-2b (F-0062): sürücüden motorlara açılan fikirler
+            satirlar.append(motor_satiri)
         eklenen = [k for k in oturum if k.get("olay") == "fikir_yerlesti"]
         if eklenen:
             e = eklenen[-1]

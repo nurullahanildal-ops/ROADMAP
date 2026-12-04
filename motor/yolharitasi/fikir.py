@@ -71,6 +71,12 @@ class Kart:
         return v if isinstance(v, str) else ""
 
     @property
+    def geldigi(self) -> str:
+        """Kartı başka projeden (sürücüden) açıldıysa o projenin adı (MOT-PRJ-2b)."""
+        v = self.on.get("geldigi", "")
+        return v if isinstance(v, str) else ""
+
+    @property
     def boyut(self) -> str:
         v = self.on.get("boyut", "")
         return v if isinstance(v, str) else ""
@@ -140,8 +146,10 @@ def oncelik_yaz(ayar: Ayar, fid: str, oncelik: str) -> Kart:
     return kart_oku(k.yol)
 
 
-def ac(ayar: Ayar, baslik: str, amac: str = "", boyut: str = "", kaynak: str = "kisi", oncelik: str = "") -> Kart:
-    """Yakala: ucuz; araştırma sonra (§21.1)."""
+def ac(
+    ayar: Ayar, baslik: str, amac: str = "", boyut: str = "", kaynak: str = "kisi", oncelik: str = "", geldigi: str = ""
+) -> Kart:
+    """Yakala: ucuz; araştırma sonra (§21.1). `geldigi`: kartı açan sürücü projenin adı (MOT-PRJ-2b)."""
     if kaynak not in ("kisi", "ajan"):
         raise YhHata("--kaynak kisi | ajan")
     if boyut and boyut not in EN_AZ_DEPO:
@@ -157,6 +165,8 @@ def ac(ayar: Ayar, baslik: str, amac: str = "", boyut: str = "", kaynak: str = "
         st.append(f"boyut: {boyut}")
     if oncelik:
         st.append(f"oncelik: {oncelik}")
+    if geldigi.strip():
+        st.append(f"geldigi: {geldigi.strip()}")
     st += ["---", f"# {fid} {baslik.strip()}", ""]
     for b in BOLUMLER:
         st += [f"## {b}", ""]
@@ -175,8 +185,24 @@ def ac(ayar: Ayar, baslik: str, amac: str = "", boyut: str = "", kaynak: str = "
                 "",
             ]
     not_yaz(yol, st)
-    olay.yaz(ayar.durum_dizini, "fikir", fikir=fid, kaynak=kaynak)
+    ek = {"geldigi": geldigi.strip()} if geldigi.strip() else {}
+    olay.yaz(ayar.durum_dizini, "fikir", fikir=fid, kaynak=kaynak, **ek)
     return kart_oku(yol)
+
+
+def motor_fikir_ac(surucu: Ayar, hedef: Ayar, baslik: str, **ek: str) -> Kart:
+    """Sürücü oturumundan hedef motorun haritasına fikir aç; iz iki yanda kalır (F-0062, MOT-PRJ-2b).
+
+    Hedef kartta `geldigi: <sürücü>`; sürücünün olay günlüğünde `motor_fikir` (devir kartı "Motorlara açılan" satırı).
+    Sürücünün haritasına fikir ya da madde yazılmaz.
+    """
+    if hedef.salt_okuma:
+        raise YhHata(f"{hedef.ad}: salt okunur ayar, yazılmaz")
+    if hedef.kok.resolve() == surucu.kok.resolve():
+        raise YhHata("hedef sürücünün kendisi; düz `yh fikir ac` kullan")
+    k = ac(hedef, baslik, geldigi=surucu.ad, **ek)
+    olay.yaz(surucu.durum_dizini, "motor_fikir", motor=hedef.ad, kok=str(hedef.kok), fikir=k.id, baslik=baslik.strip()[:80])
+    return k
 
 
 def arastir(ayar: Ayar, fid: str) -> Kart:
