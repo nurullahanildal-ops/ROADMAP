@@ -3237,18 +3237,29 @@ def sonu_ozeti(ayar: Ayar, kayit: list[dict[str, Any]] | None = None, h: Harita 
         ek = f" ve {len(oneri.gizli) - 1} dosya daha" if len(oneri.gizli) > 1 else ""
         ekle("commit", f"Kişisel bilgi var, commit düğmesi atlar: {yol}{ek} ({neden}).", "Bilgiyi çıkar ya da elle commit'le.",
              dosyalar=[y for y, _ in oneri.gizli])
+    def madde(k: object) -> Madde | None:
+        return h.maddeler.get(str(k or "").lower()) or h.maddeler.get(str(k or ""))
+
+    def kapandi(k: object) -> bool:  # ret sonradan düzeltilip kapandıysa satır eskidir
+        m = madde(k)
+        return m is not None and h.etkin(m) in BITMIS
+
     gorulen: set[str] = set()
     for k in kayit:
         o, kid = k.get("olay"), k.get("id")
         if o == "sorun":
             ekle("sorun", f"Koşuda sorun açıldı: {str(k.get('neden') or '')[:80]}", "Sorunu çöz ya da kapat.", kod(kid))
-        elif o == "bitti_reddi":
+        elif o == "bitti_reddi" and not kapandi(kid) and str(kid) not in gorulen:
+            gorulen.add(str(kid))
             neden = str(k.get("neden") or "")[:60]
             ekle("ret", f"{ad(kid)}: kanıt reddedildi ({neden}).", "Kanıtı düzeltip yeniden kapat.", kod(kid))
         elif o == "kos_commit_hata":
             ekle("commit_hata", f"{ad(kid)}: commit atılamadı ({str(k.get('hata') or '')[:60]}).", "Elle commit'le.", kod(kid))
-        elif o == "kos_kaydet" and k.get("sonuc") == "soru" and str(kid) not in gorulen:
-            gorulen.add(str(kid))
+        elif o == "kos_kaydet" and k.get("sonuc") == "soru" and f"soru:{kid}" not in gorulen:
+            gorulen.add(f"soru:{kid}")
+            m = madde(kid)
+            if m is not None and m.kutu != "?":  # cevaplandı ya da kapandı: artık beklemiyor
+                continue
             ekle("soru", f"{ad(kid)}: kişiden cevap bekleniyor.", "Soruyu cevapla.", kod(kid))
     return {
         "commit": {"sayi": len(degisen), "maddeler": maddeler, "sahipsiz": sahipsiz},

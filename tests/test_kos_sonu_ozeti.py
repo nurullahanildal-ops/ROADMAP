@@ -65,12 +65,23 @@ class SonuOzetiTesti(KasaTesti):
             {"olay": "kos_kaydet", "id": self.bir, "sonuc": "soru"},
             {"olay": "kos_kaydet", "id": self.bir, "sonuc": "soru"},
         ]
+        islem._kutu(self.ayar, self.bir, "?")  # soru hâlâ kişide bekliyor
         o = self.ozet([], k)
         self.assertEqual([s["tur"] for s in o["yolda"]], ["sorun", "ret", "commit_hata", "soru"])  # type: ignore[attr-defined]
         for s in o["yolda"]:  # type: ignore[attr-defined]
             self.assertTrue(s["ne_yapmali"])
             self.assertTrue(s["kod"])
         self.assertEqual(o["commit"]["sayi"], 0)  # type: ignore[index]
+
+    def test_sonradan_kapanan_is_yolda_kalmaz(self) -> None:
+        """Ret ya da soru koşuda çıktı, sonra madde kapandı / cevaplandı: satır eskidir, yeni koşuyu beklemeden düşer."""
+        k = [
+            {"olay": "bitti_reddi", "id": self.bir, "neden": "testler geçmemiş"},
+            {"olay": "kos_kaydet", "id": self.bir, "sonuc": "soru"},
+        ]
+        self.assertEqual([s["tur"] for s in self.ozet([], k)["yolda"]], ["ret"])  # type: ignore[attr-defined]
+        islem._kutu(self.ayar, self.bir, "x")
+        self.assertEqual(self.ozet([], k)["yolda"], [])
 
     def test_temiz_agac_bos(self) -> None:
         o = self.ozet([], [])
