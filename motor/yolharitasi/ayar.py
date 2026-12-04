@@ -341,6 +341,42 @@ def yukle(kok: Path | None = None) -> Ayar:
     )
 
 
+@dataclass(frozen=True)
+class Motor:
+    """Sürücü ayarındaki `[[motor]]` kaydı (MOT-PRJ-1a): bağlı motor projesi."""
+
+    ad: str
+    kok: Path
+    takma: tuple[str, ...] = ()
+
+
+def motorlar(ayar: Ayar) -> list[Motor]:
+    """`[[motor]] ad = "…" kok = "…" takma = ["…"]`: kök göreli ise sürücü köküne göre çözülür. Biçim bozuksa YhHata."""
+    ham = ayar.ham.get("motor", [])
+    if not isinstance(ham, list):
+        raise YhHata('ayar [[motor]] tablo listesi olmalı: [[motor]] ad = "…" kok = "…"')
+    sonuc: list[Motor] = []
+    adlar: set[str] = set()
+    for i, d in enumerate(ham, 1):
+        if not isinstance(d, dict):
+            raise YhHata(f"ayar [[motor]] #{i} tablo olmalı")
+        ad = str(d.get("ad", "")).strip()
+        kok_ham = str(d.get("kok", "")).strip()
+        if not ad or not kok_ham:
+            raise YhHata(f'ayar [[motor]] #{i}: ad ve kok gerekli (ad = "…", kok = "…")')
+        takma = d.get("takma", [])
+        if isinstance(takma, str):
+            takma = [takma]
+        if not isinstance(takma, list):
+            raise YhHata(f"ayar [[motor]] {ad}: takma yazı listesi olmalı")
+        if ad.casefold() in adlar:
+            raise YhHata(f"ayar [[motor]] {ad}: aynı ad iki kez")
+        adlar.add(ad.casefold())
+        p = Path(kok_ham).expanduser()
+        sonuc.append(Motor(ad, p if p.is_absolute() else ayar.kok / p, tuple(str(t).strip() for t in takma if str(t).strip())))
+    return sonuc
+
+
 def kanal_komut(ham: dict[str, Any]) -> str | None:
     """`[kanal] motor = "komut"` (MOT-KOS-98a): yeni soruda çağrılacak komut; yoksa ya da boşsa None, yazı değilse hata."""
     kanal = ham.get("kanal", {})
