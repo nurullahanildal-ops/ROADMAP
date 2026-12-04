@@ -8,7 +8,7 @@ boyut: L
 merdiven: 5
 dogrulandi: hayir
 maddeler: mot-prj-1, mot-prj-1a, mot-prj-1b, mot-prj-2, mot-prj-2a, mot-prj-2b, mot-prj-2c, mot-prj-3, mot-prj-3a, mot-prj-4, mot-prj-4a, mot-prj-4b, mot-prj-5, mot-prj-5a, mot-prj-6, mot-prj-6a
-ilerleme: 10/16
+ilerleme: 14/16
 ---
 # F-0062 Çoklu proje: sürücü projenin MOTORLAR dalı; madde hedef motorun kendi haritasına açılır
 

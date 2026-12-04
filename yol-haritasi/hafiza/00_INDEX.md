@@ -75,3 +75,4 @@
 - [[Webview yeniden çizimi tık, kaydırma ve odağı kaybettirir]] — Kenar kokpitte ve canlı bantta tık bazen boşa düşüyor; harita yenilenince panel 
 - [[Geçici deneme projesinin yer imi gerçek depoda gizlilik bulg]] — test_gizlilik ve commit düğmesi depo sözcüğünü (surucu) kişisel bilgi sayıyor; p
 - [[Skill önerisi maddesi .claude yazımında kişiye bağlı]] — 'skill' türü sorun tekrar tekrar açılıp kapanıyor (S-0055, S-0058, S-0064, S-007
+- [[Uzak ajan istemi ssh stdin'inden 4 KB üstünde takılır]] — Uzak yuvada iş dakikalarca 'çalışıyor' görünür, adım 0; laptopta iş ağacı yok, c

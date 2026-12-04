@@ -799,5 +799,27 @@
 "yol-haritasi/alanlar/Motor/Çok proje.md": "cf2cc17d51f1935535a36b073483cfa6b315f0df",
 "yol-haritasi/_durum/dosya_ajan.json": "?485feeb370c2800ef51a3ed03fbe03a8d2631605",
 "yol-haritasi/_durum/istekler/I-0015.json": "?49f98f6f92b63bff9b7ffae53543c236770bef2c"
+},
+"mot-prj-1b": {
+"yol-haritasi/00 Proje Tanıtımı.md": "211ba97cda74256e5626f98890fc9f25b468919b",
+"yol-haritasi/Bitiş.md": "c1431b8825860a5aedc25f6b35655b14707a0b37",
+"yol-haritasi/Roadmap.md": "a4504870c1205348d2b60e8cf6960f62278f8981",
+"yol-haritasi/SIMDI.md": "64ce2e4eedd9e4c4788748e286cc53b86fb5b539",
+"yol-haritasi/_durum/Harita.html": "9108e2e4b1eb880c5006b081509fae5306925484",
+"yol-haritasi/_durum/dosya_ajan.json": "0c0a4e120117b2b1b2a84976cfbaaf0485d215e4",
+"yol-haritasi/_durum/dosya_tahmin.json": "dc25cc3c4651a805ec9af5af1954679b83e1c02e",
+"yol-haritasi/_durum/gece_raporu.md": "458d1cc719514d5066f3f4204923aecce75108ee",
+"yol-haritasi/_durum/kos_taban.json": "1512d60539525e0da8664b668c218eaaf87b3d61",
+"yol-haritasi/_durum/limit.json": "85754f9a1dca398a0ba0b5d81fba8db1c79308b4",
+"yol-haritasi/_durum/olaylar.jsonl": "3467d1b955455dc17bbc88ff24d9a26db857b6c5",
+"yol-haritasi/_durum/sen_yokken_gorulen": "70614de116e9467a3da93d6502b52c6022fcf78e",
+"yol-haritasi/alanlar/Motor/Başlangıç hattı 19 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak.md": "a90495110593f7ab86c1fe4cfe47e53792199140",
+"yol-haritasi/alanlar/Motor/Plan yürütücü 20 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma.md": "c02b8ce28a23c7331132b37dae1644e591bffd46",
+"yol-haritasi/alanlar/Motor/Çok proje 2.md": "f062b7fd4294919d4e70279a8d67043f4946e3aa",
+"yol-haritasi/alanlar/Motor/Çok proje.md": "600680a0c609a228ea9951fc0bf8fea70c6395d7",
+"yol-haritasi/fikirler/F-0063 Düzen her madde yerli yerinde (taşıma, sıra, gereklilik).md": "3418065955d87f5a30a2f1b77a8b7a722bb8ee17",
+"tests/test_gizlilik_gecici_yerimi_153.py": "?2d62642baf57a36d9a17bc54fb98453efaa0a1ec",
+"yol-haritasi/alanlar/Motor/Başlangıç hattı 20 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak.md": "?d8dd37b6aa329ec5f49fb6d3802696c1a9ce4a0a",
+"yol-haritasi/alanlar/Motor/Plan yürütücü 21 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma.md": "?ed0c7bd6c9372c97cf878f341826f801accef588"
 }
 }

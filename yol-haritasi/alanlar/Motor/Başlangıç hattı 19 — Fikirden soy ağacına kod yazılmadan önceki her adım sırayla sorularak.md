@@ -75,13 +75,15 @@ efor: opus-high
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
   - kanit:: test 39/39 (tests.test_ssh_secim_onlem_152 7 yeni + test_uzak_105e + test_uzak_ssh_1b); yeni test dosyası tests/test_ssh_secim_onlem_152.py: motor kaynağını AST ile tarar, çıplak ssh/scp argv, which('ssh'), 'ssh -o' dizgesi yasak; Windows'ta ssh_komutu sistem OpenSSH, makine.SSH_KOMUTU sistem OpenSSH; ruff temiz
-- [/] **153** Önlem: Geçici deneme projesinin yer imi gerçek depoda gizlilik bulgusu üretir [id:: mot-bas-153] ^mot-bas-153
+- [x] **153** Önlem: Geçici deneme projesinin yer imi gerçek depoda gizlilik bulgusu üretir [id:: mot-bas-153] ^mot-bas-153
   - oncelik:: P1
   - ders:: Geçici deneme projesinin yer imi gerçek depoda gizlilik bulg
   - kaynak:: ders Geçici deneme projesinin yer imi gerçek depoda gizlilik bulg
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
   - paralel:: hayir
+  - kanit:: test 6/6 · dosya: tests/test_gizlilik_gecici_yerimi_153.py · varsayılan gecici_dahil yolu proje_adlari, terimler, kanit_sizintisi ile kilitli; eski davranışta 3 test düşüyor · tam takımda tek kırık test_bekci.test_obur_proje_adi_yok HEAD'de de kırık (kos onceki-test) · ruff temiz · mypy temiz
+  - bulunan:: 1/1
 - [x] **154** Önlem: Webview yeniden çizimi tık, kaydırma ve odağı kaybettirir [id:: mot-bas-154] ^mot-bas-154
   - oncelik:: P1
   - ders:: Webview yeniden çizimi tık, kaydırma ve odağı kaybettirir

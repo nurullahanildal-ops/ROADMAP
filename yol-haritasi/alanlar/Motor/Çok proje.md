@@ -15,11 +15,12 @@ kod: MOT-PRJ
     - oncelik:: P2
     - dosyalar:: motor/yolharitasi/proje.py, motor/yolharitasi/ayar.py, motor/yolharitasi/cli.py, tests/test_proje.py
     - kanit:: ayar.motorlar: [[motor]] ad/kok(göreli|mutlak)/takma, bozuk ve çift ad YhHata; proje.py: yh proje liste [--json] motor başına kurulu mu, %, imleç, yarım, açık soru; motor salt okunur yüklenir, yazılmaz (test). tests.test_proje 6 test + test_cli_esleme + test_yerimi: 23 test OK; ruff temiz; mypy 150 dosya temiz; gerçek depoda 'motor yok' çıktısı
-  - [ ] **1b** Projeler klasörünü tarama ve motor ekleme [id:: mot-prj-1b] [dependsOn:: mot-prj-1a] ^mot-prj-1b
+  - [/] **1b** Projeler klasörünü tarama ve motor ekleme [id:: mot-prj-1b] [dependsOn:: mot-prj-1a] ^mot-prj-1b
     - kaynak:: [[F-0062 Çoklu proje sürücü projenin MOTORLAR dalı]]
     - efor:: sonnet-medium
-    - oncelik:: P3
+    - oncelik:: P1
     - dosyalar:: motor/yolharitasi/proje.py, motor/yolharitasi/cli.py, tests/test_proje.py
+    - paralel:: hayir
 - [x] **2** Hedefe yönlendirme [id:: mot-prj-2] [dependsOn:: mot-prj-1a] ^mot-prj-2
   - kaynak:: [[F-0062 Çoklu proje sürücü projenin MOTORLAR dalı]]
   - dosyalar:: motor/yolharitasi/proje.py, motor/yolharitasi/fikir.py, motor/yolharitasi/devir.py, skills/yh/, commands/, docs/TASARIM.md, tests/test_proje_yonlendir.py
@@ -42,7 +43,7 @@ kod: MOT-PRJ
     - oncelik:: P3
     - dosyalar:: skills/yh/, commands/, docs/TASARIM.md
     - kanit:: test 293/293 (paket listesi) + 472/472 (SKILL/komut/TASARIM'a bakan bütün testler); SKILL.md kural 11 hedef motor akışı + komut listesine proje liste|coz; commands/yh.md motor anılırsa proje coz; commands/yh-fikir.md 1a hedef motor adımı; TASARIM §14 Motorlar bölümü; ruff temiz. CLI (yh proje coz, yh fikir --motor) yok: MOT-PRJ-2d açıldı, 6a ona bağlandı
-    - bulunan:: 1/2
+    - bulunan:: 2/2
 - [x] **3** MOTORLAR görünümü [id:: mot-prj-3] [dependsOn:: mot-prj-1a] ^mot-prj-3
   - kaynak:: [[F-0062 Çoklu proje sürücü projenin MOTORLAR dalı]]
   - dosyalar:: motor/yolharitasi/gorunum.py, motor/yolharitasi/haritaveri.py, tests/test_proje_gorunum.py
@@ -54,7 +55,7 @@ kod: MOT-PRJ
     - dosyalar:: motor/yolharitasi/gorunum.py, motor/yolharitasi/haritaveri.py, tests/test_proje_gorunum.py
     - kanit:: Roadmap.md'ye ayrı yh:motorlar bloğu (motor başına %, yarım, sıradaki, soru + motor Roadmap file: bağlantısı; kopya madde yok, motora yazılmaz) ve harita.json'a motorlar alanı; bozuk motor ayarı üretimi durdurmaz. tests.test_proje_gorunum 6 test OK; paket test listesi + test_proje 249 test OK (skip 1); ruff temiz; mypy 150 dosya temiz. Harita.html çizimi dosya sınırı dışında: yeni madde açıldı.
     - bulunan:: 0/1
-- [ ] **4** Eklenti proje seçici [id:: mot-prj-4] [dependsOn:: mot-prj-1a] ^mot-prj-4
+- [x] **4** Eklenti proje seçici [id:: mot-prj-4] [dependsOn:: mot-prj-1a] ^mot-prj-4
   - kaynak:: [[F-0062 Çoklu proje sürücü projenin MOTORLAR dalı]]
   - dosyalar:: eklenti/yh-harita/extension.js, motor/yolharitasi/harita_sayfa.py, tests/test_eklenti_proje.py
   - efor:: sonnet-medium
@@ -64,20 +65,22 @@ kod: MOT-PRJ
     - oncelik:: P2
     - dosyalar:: eklenti/yh-harita/extension.js, motor/yolharitasi/harita_sayfa.py, tests/test_eklenti_proje.py
     - kanit:: kenar panelde 'Bağlı projeler' bölümü (extension.js: projeKomutu/motorVar/projeOzet/kenarProjeler; ayarda [[motor]] yoksa komut çalışmaz); tests/test_eklenti_proje.py 5 test; madde test listesi 264 test OK; ruff temiz. harita_sayfa.py değişmedi (Harita.html yedeği kokpit.js'e bağlı, 4a kenar panelle karşılandı)
-  - [ ] **4b** O projede aç ve Koş düğmeleri [id:: mot-prj-4b] [dependsOn:: mot-prj-4a] ^mot-prj-4b
+  - [x] **4b** O projede aç ve Koş düğmeleri [id:: mot-prj-4b] [dependsOn:: mot-prj-4a] ^mot-prj-4b
     - kaynak:: [[F-0062 Çoklu proje sürücü projenin MOTORLAR dalı]]
     - efor:: sonnet-medium
-    - oncelik:: P3
+    - oncelik:: P1
     - dosyalar:: eklenti/yh-harita/extension.js, tests/test_eklenti_proje.py
-- [ ] **5** Hedefte geliştirme [id:: mot-prj-5] [dependsOn:: mot-prj-2a] ^mot-prj-5
+    - kanit:: test 219/219 (paket listesi + extension.js testleri, içinde tests/test_eklenti_proje.py 10) · dosya: eklenti/yh-harita/extension.js · kenar panelde bağlı projeye 'O projede aç' (yeni pencere) ve 'Koş' (onay penceresi, yalnız yh kurulu hedefte, kos devret --kip kos) · gerçek VS Code'da elle denenmedi (sahte vscode ile node) · ruff/mypy temiz
+- [x] **5** Hedefte geliştirme [id:: mot-prj-5] [dependsOn:: mot-prj-2a] ^mot-prj-5
   - kaynak:: [[F-0062 Çoklu proje sürücü projenin MOTORLAR dalı]]
   - dosyalar:: motor/yolharitasi/kos.py, tests/test_kos_hedef.py
   - efor:: sonnet-medium
-  - [ ] **5a** Sürücü oturumundan motor koşusu [id:: mot-prj-5a] ^mot-prj-5a
+  - [x] **5a** Sürücü oturumundan motor koşusu [id:: mot-prj-5a] ^mot-prj-5a
     - kaynak:: [[F-0062 Çoklu proje sürücü projenin MOTORLAR dalı]]
     - efor:: sonnet-medium
-    - oncelik:: P3
+    - oncelik:: P1
     - dosyalar:: motor/yolharitasi/kos.py, tests/test_kos_hedef.py
+    - kanit:: test 894/894 (8 atlandı) etkilenen liste + tests/test_kos_hedef.py (yeni 5) · dosya: motor/yolharitasi/kos.py · ruff/mypy temiz · hedefte koşu sahte claude ile sınandı, gerçek iki projeli claude koşusu yapılmadı
 - [x] **6** Gerçek deneme [id:: mot-prj-6] [dependsOn:: mot-prj-2c, mot-prj-3a, mot-prj-4a] ^mot-prj-6
   - kaynak:: [[F-0062 Çoklu proje sürücü projenin MOTORLAR dalı]]
   - efor:: sonnet-medium

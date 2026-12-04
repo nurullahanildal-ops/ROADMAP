@@ -1,0 +1,23 @@
+---
+tur: alan
+kategori: "[[Motor]]"
+kod: MOT-BAS
+efor: opus-high
+---
+# Başlangıç hattı (20. parça)
+
+- [ ] **155** Önlem: Skill önerisi maddesi .claude yazımında kişiye bağlı [id:: mot-bas-155] ^mot-bas-155
+  - oncelik:: P2
+  - ders:: Skill önerisi maddesi .claude yazımında kişiye bağlı
+  - kaynak:: ders Skill önerisi maddesi .claude yazımında kişiye bağlı
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium
+- [x] **156** Yarım projeye kurulumda deneme kalıntısı, bayat CANLI.md ve öteki proje adı sızıntısı önlenir [id:: mot-bas-156] ^mot-bas-156
+  - kabul:: 1) Geçici klasördeki deneme projesi gerçek ~/.yolharitasi/yerimleri.jsonl'e yer imi yazmaz; yer imi yazımı eski geçici kalıntıyı ayıklar (YH_EV verilmişse dokunmaz). 2) yh saglik: geçici yer imi kalıntısı, bayat CANLI.md ('Şimdi yürüyen' ama koşu yok ya da bayat) ve kasa notlarında öteki proje adı uyarısı (ad yazılmaz, dosya yazılır); yh-kur kurulum sonunda saglik koştuğu için kurulumda yakalanır. 3) karar_yaz soru / cevap / seçenek / gerekçedeki öteki proje adını maskeler. 4) Önce kırmızı test, sonra düzeltme; tam takım.
+  - efor:: sonnet-medium
+  - oncelik:: P1
+  - dosyalar:: motor/yolharitasi/yerimi.py, motor/yolharitasi/saglik.py, motor/yolharitasi/gizlilik.py, motor/yolharitasi/bilgi.py, tests/test_kurulum_onlem_yarim.py
+  - sade:: Kurulan projede deneme izleri, eski koşu notu ve başka proje adları sorun çıkarmaz.
+  - bulundu:: mot-bas-153
+  - kanit:: test 8/8 (tests.test_kurulum_onlem_yarim) · ruff ve mypy temiz · ilgili testlerde kalan bekçi kırığı tabanda da var (değişmeyen eski karar notu)
+  - bulunan:: 0/1

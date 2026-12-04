@@ -47,6 +47,10 @@
   "eklenti/yh-harita/extension.js",
   "motor/yolharitasi/harita_sayfa.py"
  ],
+ "MOT-BAS-155": [
+  "motor/yolharitasi/oneri.py",
+  "motor/yolharitasi/toplama_oneri.py"
+ ],
  "MOT-BAS-71a": [
   "motor/yolharitasi/kanca.py"
  ],
@@ -154,6 +158,10 @@
  "MOT-KOS-72b": [
   "motor/yolharitasi/dogrula.py",
   "motor/yolharitasi/cli.py"
+ ],
+ "MOT-PRJ-12": [
+  "motor/yolharitasi/istek.py",
+  "motor/yolharitasi/haritaveri.py"
  ],
  "MOT-PRJ-7": [
   "motor/yolharitasi/oneri.py"

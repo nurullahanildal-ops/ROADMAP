@@ -14,11 +14,25 @@
   ],
   "karma": "cf235dbfe9b4"
  },
+ "MOT-BAS-155": {
+  "dosyalar": [
+   "motor/yolharitasi/oneri.py",
+   "motor/yolharitasi/toplama_oneri.py"
+  ],
+  "karma": "86dea7596712"
+ },
  "MOT-BEY-11": {
   "dosyalar": [
    "motor/yolharitasi/devir.py"
   ],
   "karma": "11a97d670170"
+ },
+ "MOT-PRJ-12": {
+  "dosyalar": [
+   "motor/yolharitasi/istek.py",
+   "motor/yolharitasi/haritaveri.py"
+  ],
+  "karma": "fada4f6ededa"
  },
  "MOT-PRJ-7": {
   "dosyalar": [
