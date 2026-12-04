@@ -128,7 +128,9 @@ def eklenen_satirlar(kok: Path, yol: str) -> list[tuple[int, str]] | None:
     return sonuc
 
 
-def gizli_neden(kok: Path, yol: str, terim: set[str], ev_adi: str, kamu: set[str]) -> str:
+def gizli_neden(
+    kok: Path, yol: str, terim: set[str], ev_adi: str, kamu: set[str], acik: frozenset[str] = frozenset()
+) -> str:
     """Yol commit'e girmemeli mi: neden metni; girebilirse boş. İçerik: izlenen dosyada yalnız eklenen satırlar."""
     if koruma.gizli_mi(yol):
         return "gizli dosya adı"
@@ -146,7 +148,7 @@ def gizli_neden(kok: Path, yol: str, terim: set[str], ev_adi: str, kamu: set[str
     eklenen = eklenen_satirlar(kok, yol)
     satirlar = enumerate(ham.decode("utf-8", errors="replace").splitlines(), 1) if eklenen is None else eklenen
     for i, satir in satirlar:
-        for tur, _parca in gizlilik.satir_denetle(satir, terim, ev_adi, kamu):
+        for tur, _parca in gizlilik.satir_denetle(satir, terim, ev_adi, kamu, acik):
             return f"içerik: {tur} (satır {i})"
     return ""
 
@@ -160,6 +162,7 @@ def oner(ayar: Ayar, h: Harita, degisen: list[str] | None = None) -> Oneri:
     terim = gizlilik.terimler(ayar.kok)
     kamu = gizlilik.kamu_kimligi(ayar.kok)
     ev_adi = gizlilik._ev_adi()
+    acik = gizlilik.serbest(ayar.kok)
     adaylar = [(m, d) for m in h.maddeler.values() if (d := dosyalar(m) or _kanit_yollari(h, m))]
     kasa = koruma._kasa(ayar)
     kasa_var = bool(kasa) and kasa != "./"
@@ -167,7 +170,7 @@ def oner(ayar: Ayar, h: Harita, degisen: list[str] | None = None) -> Oneri:
     kasa_g = Grup("kasa", "harita notları")
     bitis = _bitis_zamanlari(ayar)
     for y in yollar:
-        neden = gizli_neden(ayar.kok, y, terim, ev_adi, kamu)
+        neden = gizli_neden(ayar.kok, y, terim, ev_adi, kamu, acik)
         if neden:
             o.gizli.append((y, neden))
         elif kasa_var and y.startswith(kasa):
