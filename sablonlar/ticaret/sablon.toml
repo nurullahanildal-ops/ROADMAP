@@ -1,0 +1,294 @@
+# ticaret şablonu: ürün bulup satma projesi (F-0059). Kategori seti, bitti tanımı, evre bilgisi, efor.
+# Projenin .yolharitasi.toml dosyasındaki [[kategori]] listesi bunun yerine geçer.
+
+ad = "ticaret"
+bitti_tanimi = """
+- Kabul ölçütü (`kabul::`) sınandı: sonuç tablo, hesap ya da önizleme olarak açılıp bakıldı.
+- Maddenin `dogrulama::` komutu ve kategori komutu (`[bitti.komut]`) geçti.
+- Rakamların (fiyat, maliyet, kargo, komisyon, talep) kaynağı ve tarihi yazılı; tahmin tahmin diye belirtilmiş.
+- İlan yayınlama, fiyat değiştirme, sipariş, ödeme, reklam harcaması, hesap açma ve alıcıya / satıcıya mesaj dış eylemdir
+  (`tur:: dis_eylem`): yalnız kişi onayıyla, her onay tek eylem.
+- Kanıt maddede: commit SHA, `test N/N`, ölçüm (kâr payı, karşılaştırılan satıcı sayısı), `dosya:` yolu ya da `kişi:` onayı.
+"""
+# FIY: fiyat değişikliği, ILN: ilan / yayın, PAR: para, HES: hesap. Geri alınamaz ya da dışarı dönük iş; otonom yürümez.
+kisi_gereken_kategoriler = ["GUV", "YON", "FIY", "ILN", "PAR", "HES"]
+# Dal / içe aktarma kategori kuralı (`kategori_bul`, [ice_kategori] aşağıda): kategori kodu → kök sözcükler (sözcük başına
+# eşleşir), sıra kategori sırası; eşleşme yoksa bu varsayılan.
+ice_varsayilan_kategori = "URU"
+
+# Faktör planlarının ortak bölüm başlıkları ([[faktor]] tablosu dosya sonunda).
+faktor_bolum = ["Bağlam", "Seçenekler", "Karar", "Yapı", "Riskler", "Açık sorular"]
+
+[[kategori]]
+kod = "PAZ"
+ad = "Pazar araştırması"
+evre = "temel"
+
+[[kategori]]
+kod = "URU"
+ad = "Ürün seçimi"
+evre = "temel"
+
+[[kategori]]
+kod = "TED"
+ad = "Tedarik"
+evre = "cekirdek"
+
+[[kategori]]
+kod = "FIY"
+ad = "Fiyat"
+evre = "cekirdek"
+
+[[kategori]]
+kod = "ICR"
+ad = "İçerik"
+evre = "yuzey"
+
+[[kategori]]
+kod = "MAG"
+ad = "Mağaza ve platform"
+evre = "cekirdek"
+
+[[kategori]]
+kod = "ILN"
+ad = "İlan ve yayın"
+evre = "son"
+
+[[kategori]]
+kod = "SSH"
+ad = "Satış sonrası"
+evre = "yuzey"
+surekli = true
+
+[[kategori]]
+kod = "HES"
+ad = "Hesap ve yasal işler"
+evre = "temel"
+
+[[kategori]]
+kod = "PAR"
+ad = "Para: sipariş, ödeme, reklam"
+evre = "son"
+
+[[kategori]]
+kod = "GUV"
+ad = "Güvenlik ve onay"
+
+[[kategori]]
+kod = "BEL"
+ad = "Belgeler"
+
+[[kategori]]
+kod = "YON"
+ad = "Yönetim ve kararlar"
+
+[ice_kategori]
+PAZ = ["pazar", "market", "arastirma", "rakip", "talep", "trend"]
+URU = ["urun", "product", "katalog", "numune", "varyant"]
+TED = ["tedarik", "supplier", "uretici", "toptan", "stok", "envanter"]
+FIY = ["fiyat", "price", "pricing", "indirim", "komisyon", "marj"]
+ICR = ["icerik", "content", "metin", "aciklama", "gorsel", "foto", "video"]
+MAG = ["magaza", "store", "shop", "platform", "pazaryeri", "entegrasyon"]
+ILN = ["ilan", "listing", "yayin", "publish"]
+SSH = ["iade", "kargo", "musteri", "destek", "garanti", "yorum"]
+HES = ["hesap", "account", "vergi", "fatura", "sozlesme", "sirket"]
+PAR = ["para", "odeme", "payment", "siparis", "reklam", "butce"]
+BEL = ["docs", "belge", "readme", "notlar"]
+
+# Model / efor kural tablosu (devir kartı). Anahtar: madde / alan / kategori etiketi.
+[efor]
+varsayilan = "sonnet-medium"
+opus-high = ["mimari", "guvenlik", "zor-hata", "geri-donusu-zor"]
+opus-xhigh = ["belirsiz-arastirma", "kritik-karar"]
+sonnet-medium = ["kod", "test", "arastirma", "hesaplama", "yeniden-duzenleme"]
+sonnet-low = ["icerik", "belge", "defter", "kucuk-duzeltme"]
+
+# Başlangıç hattı (`yh hat kur`): satışa geçmeden önceki aşamalar, sırayla. Son aşama `kapanis` kod kapısını taşır.
+# Projenin .yolharitasi.toml dosyasındaki [[asama]] listesi bunun yerine geçer.
+[[asama]]
+kod = "amac"
+baslik = "Amaç ve kapsam: ne satılacak, kime, hedef kazanç ve bütçe sınırı, kapsam dışı, ilk deneme satışı (MVP)"
+
+[[asama]]
+kod = "skill"
+baslik = "Ön skill kontrolü: kurulu skill'ler (araştırma, metin, görsel) + `npx skills find`; kurmak kişiye sorulur"
+
+[[asama]]
+kod = "benzer"
+baslik = "Pazar ve benzer satıcılar: rakip ilanlar, fiyat aralığı, talep işareti, hazır mağaza / araç önerisi onaya"
+
+[[asama]]
+kod = "indirme"
+baslik = "İndirme listesi: şablon, araç, veri, görsel sorulur, onayla iner"
+
+[[asama]]
+kod = "dallar"
+baslik = "Ana dallar: Pazar, Ürün, Tedarik, Fiyat, İçerik, Mağaza / platform, Satış sonrası, Hesap; kişi onayı, alan notları"
+
+[[asama]]
+kod = "kararlar"
+baslik = "Kararlar önerilerle: ürün, satış platformu, tedarik yolu, fiyat kuralı"
+
+[[asama]]
+kod = "planlar"
+baslik = "Faktör planları: iş akışı, platform, ürün ve sipariş verisi, mağaza düzeni ayrı plan; tek turda onay (yh hat planlar)"
+
+[[asama]]
+kod = "test"
+baslik = "Test ve bitti tanımı: kâr hesabı kontrolü, numune kontrolü, ilan önizlemesi, kanıt biçimi"
+
+[[asama]]
+kod = "guvenlik"
+baslik = "Güvenlik taraması: gizli bilgi, git'teki gizli dosya, alıcının kişisel verisi (yh guvenlik tara); kritik açık aşamayı durdurur"
+
+[[asama]]
+kod = "hesap"
+baslik = "Hesaplar, maliyet (platform, komisyon, kargo, vergi), satış izni, marka / görsel hakkı (kişiye sorulur)"
+
+[[asama]]
+kod = "risk"
+baslik = "Risk ve deneme: belirsiz talep / tedarikçi için küçük deneme maddesi (para harcaması kişi onayıyla)"
+
+[[asama]]
+kod = "maddeler"
+baslik = "Alt dallar ve maddeler sırayla; harita panelinde soy ağacı"
+
+[[asama]]
+kod = "duzen"
+baslik = "Dosya düzeni çekirdeği: klasör iskeleti + CLAUDE.md taslağı (onaylı yazım)"
+
+[[asama]]
+kod = "sorgu"
+baslik = "Sorgu: yanlış karar ve yanıltıcı belge satış başlamadan taranır (yh sorgula); KRİTİK bulgu açıkken kapı kapalı"
+
+[[asama]]
+kod = "kapanis"
+baslik = "Plan kapanışı: yh dogrula + kapsam temiz, kişi onayı; yapım kapısı açılır (ilan, fiyat, para ayrıca onay ister)"
+
+# Ana dal önerileri (`yh hat dallar ekle --sablon`). Claude projeye göre ekler / çıkarır; kişi tek turda onaylar.
+# Projenin .yolharitasi.toml dosyasındaki [[dal]] listesi bunun yerine geçer.
+[[dal]]
+kod = "PAZ-ARA"
+ad = "Pazar araştırması"
+amac = "talep, rakipler, fiyat aralığı, hedef alıcı"
+
+[[dal]]
+kod = "URU-SEC"
+ad = "Ürün seçimi"
+amac = "aday ürünler, seçim ölçütü, numune, satış kısıtı"
+
+[[dal]]
+kod = "TED-KAY"
+ad = "Tedarik"
+amac = "tedarikçi karşılaştırma, en az sipariş, teslim süresi, stok"
+
+[[dal]]
+kod = "FIY-HES"
+ad = "Fiyat"
+amac = "maliyet, komisyon, kargo, vergi, kâr payı; fiyat değişikliği kişi onayıyla"
+
+[[dal]]
+kod = "ICR-ILN"
+ad = "İçerik"
+amac = "ürün adı, açıklama, görsel, kullanım hakkı"
+
+[[dal]]
+kod = "MAG-PLA"
+ad = "Mağaza ve platform"
+amac = "satış yeri seçimi, mağaza ayarları, kargo ve ödeme seçenekleri"
+
+[[dal]]
+kod = "ILN-YAY"
+ad = "İlan ve yayın"
+amac = "ilan önizlemesi, yayınlama, güncelleme; her adım kişi onayıyla"
+
+[[dal]]
+kod = "SSH-DES"
+ad = "Satış sonrası"
+amac = "kargo takibi, iade, müşteri soruları, yorumlar"
+
+[[dal]]
+kod = "HES-ACI"
+ad = "Hesap ve yasal işler"
+amac = "satıcı hesabı, vergi, fatura, sözleşmeler; hesap açmak kişi onayıyla"
+
+# `duzen` aşaması klasör önerileri (`yh hat duzen ekle --sablon`). Projenin [[duzen]] listesi yerine geçer.
+[[duzen]]
+yol = "arastirma"
+amac = "pazar ve tedarikçi notları, kaynaklı rakamlar"
+
+[[duzen]]
+yol = "urunler"
+amac = "ürün listesi, maliyet ve fiyat tabloları"
+
+[[duzen]]
+yol = "icerik"
+amac = "ilan metinleri ve görseller"
+
+[[duzen]]
+yol = "docs"
+amac = "kararlar, hesap ve satış sonrası notları (gizli bilgi yazılmaz)"
+
+# `kararlar` aşaması konuları (`yh hat kararlar`). Her biri önerili soru olur. Proje [[hat_karar]] yazabilir.
+[[hat_karar]]
+konu = "urun"
+soru = "Hangi ürün ya da ürün grubuyla başlanacak?"
+ipucu = "pazar araştırması, bütçe, kargo kolaylığı, satış kısıtı"
+
+[[hat_karar]]
+konu = "altyapi"
+soru = "Nerede satılacak: pazaryeri, kendi mağazan, sosyal medya?"
+ipucu = "komisyon ve aylık ücret, alıcının olduğu yer, benzer satıcıların yolu"
+
+[[hat_karar]]
+konu = "tedarik"
+soru = "Ürün nasıl sağlanacak (stoklu, siparişe göre, kendi üretimin)?"
+ipucu = "başlangıç bütçesi, teslim süresi, iade yükü"
+
+[[hat_karar]]
+konu = "fiyat"
+soru = "Fiyat kuralı ne olsun (en düşük kâr payı, indirim sınırı)?"
+ipucu = "maliyet + komisyon + kargo + vergi, rakip aralığı"
+
+# Son evre maddeleri (`yh hat kur` hattın alanına açar): proje bitince sıraya girer. `soru` varsa madde başlarken her zaman
+# kişiye sorulur (önceki karar geçmez). Projenin .yolharitasi.toml [[son_madde]] listesi yerine geçer.
+[[son_madde]]
+kod = "guvenlik-denetim"
+baslik = "Genel güvenlik denetimi: kayıtlı açıklar doğrulanır, istenirse tam denetim (yh guvenlik denetim)"
+sade = "Proje sonunda bütün açıklar genel denetimle doğrulanır."
+soru = "Genel güvenlik denetiminin kapsamı ne olsun? Kayıtlı açık güvenlik sorunu: {acik}"
+secenek = ["kayıtlı {acik} açık + tam denetim", "yalnız kayıtlılar", "atla"]
+oneri = "kayıtlı {acik} açık + tam denetim"
+skill = "security-audit"
+kurulum = "npx skills add https://github.com/cloudflare/security-audit-skill --skill security-audit"
+kurulum_global = "npx skills add https://github.com/cloudflare/security-audit-skill --skill security-audit -g"
+
+[[son_madde]]
+kod = "yayin"
+baslik = "İlan yayını: satış herkese açılır; öncesinde fiyat, stok ve ilan önizlemesi kontrolü"
+sade = "İlan yalnız sen onaylayınca yayınlanır."
+soru = "İlan yayınlansın mı?"
+secenek = ["önce önizlemeyi göster", "yayınla", "şimdilik yayınlama"]
+oneri = "önce önizlemeyi göster"
+
+# Faktör planları: her faktör ayrı plan dosyası `planlar/<kod>.md`; hepsi aynı `faktor_bolum` başlıklarıyla açılır.
+# Projenin .yolharitasi.toml `[[faktor]]` / `faktor_bolum` anahtarları bunların yerine geçer.
+[[faktor]]
+kod = "mimari"
+baslik = "Mimari planı"
+sade = "İş akışı: ürün bulmadan teslimata adımlar, elle ve otomatik işler, onay noktaları."
+
+[[faktor]]
+kod = "teknoloji"
+baslik = "Teknoloji planı"
+sade = "Satış platformu ve araçlar; ücret, komisyon, lisans."
+
+[[faktor]]
+kod = "backend"
+baslik = "Ürün ve sipariş verisi planı"
+sade = "Ürün, stok, fiyat ve sipariş kaydı; alıcının kişisel verisi."
+
+[[faktor]]
+kod = "uiux"
+baslik = "UI/UX düzeni"
+sade = "Mağaza ve ilan düzeni: görsel, başlık, açıklama, satın alma yolu."
