@@ -11,7 +11,7 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
-from . import toplama_arac
+from . import koruma, toplama_arac
 from .git import _git
 
 
@@ -44,6 +44,7 @@ def git_durumu(kok: Path) -> dict[str, Any]:
         "izleme": izleme,
         "onde": onde,
         "geride": geride,
+        "commit_kurali": koruma.kurulum_sorusu(kok),  # MOT-BAS-128
     }
 
 
@@ -98,6 +99,16 @@ def dugmeler(d: dict[str, Any], araclar: list[dict[str, Any]]) -> list[dict[str,
                 "soru": f"{d['onde']} commit uzak depoya gönderilmemiş; gönderilsin mi?",
                 "secenekler": ["Kurulumdan önce gönder", "Sonra, ben gönderirim"],
                 "oneri": "Kurulumdan önce gönder",
+            })
+        if d.get("commit_kurali"):  # MOT-BAS-128: proje kuralı commit'i soruyorsa yh kendiliğinden commit atmaz
+            sonuc.append({
+                "konu": "oto_commit",
+                "soru": f"Proje kuralı commit'i kişiye soruyor ({d['commit_kurali']}); yh biten işi kendisi commit'lesin mi?",
+                "secenekler": [
+                    "Hayır, commit'i ben yaparım (`[commit] oto = false`)",
+                    "Evet, kural yh için gevşesin (`[commit] oto = true`, her_zaman_sor'dan commit çıkar)",
+                ],
+                "oneri": "Hayır, commit'i ben yaparım (`[commit] oto = false`)",
             })
     eksik = [a for a in araclar if not a["var"]]
     if eksik:

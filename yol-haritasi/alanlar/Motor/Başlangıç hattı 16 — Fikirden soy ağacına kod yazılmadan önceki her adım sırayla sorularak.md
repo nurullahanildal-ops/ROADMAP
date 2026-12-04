@@ -75,14 +75,15 @@ efor: opus-high
   - sorun:: S-0072
   - dosyalar:: motor/yolharitasi/backend.py,motor/yolharitasi/guvenlik.py,tests/test_guvenlik_tara.py
   - kanit:: test 2423/2423 (11 atlandı) · ruff temiz · mypy temiz · ölçüm: ikinci projede guvenlik tara kritik 8 -> 0 (yuksek 2, dusuk 7) · dosya: motor/yolharitasi/backend.py, motor/yolharitasi/guvenlik.py, tests/test_guvenlik_tara.py
-- [ ] **128** Oto commit, projenin her_zaman_sor listesinde commit varken de çalışıyor (13 izinsiz yerel commit) [id:: mot-bas-128] ^mot-bas-128
+- [x] **128** Oto commit, projenin her_zaman_sor listesinde commit varken de çalışıyor (13 izinsiz yerel commit) [id:: mot-bas-128] ^mot-bas-128
   - kabul:: [kurallar] her_zaman_sor 'commit' içeriyorsa ya da proje CLAUDE.md commit'i soruyorsa [commit] oto kapalı sayılır; kurulum planı bunu sorar; test
   - boyut:: M
   - efor:: opus-high
   - oncelik:: P1
-  - dosyalar:: motor/yolharitasi/koruma.py
+  - dosyalar:: motor/yolharitasi/koruma.py, motor/yolharitasi/kur_git.py
   - sade:: Projenin kuralı commit için izin istiyorsa yh kendi başına commit atmasın.
   - bulundu:: yay-her-12a
+  - kanit:: test 11/11 · dosya: tests/test_koruma_commit_kurali_128.py · ilgili testler 52/52 ve 262/262 · ruff temiz · mypy temiz
 - [ ] **129** Yarım hat ağacı alanları kategoriye göre dağıtmıyor: varez · security, vendor · … dahil neredeyse hepsi ilk kategoriye (UI-UX) düşüyor [id:: mot-bas-129] ^mot-bas-129
   - kabul:: ağaç alanı [ice_kategori] kök sözcükleriyle ve yol adıyla eşlenir; eşleşmeyen 'diğer' kategoriye; vendor alanları ayrı ya da dışarıda; test
   - boyut:: M

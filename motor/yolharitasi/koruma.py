@@ -10,6 +10,8 @@
 - `onceki_test(ayar)`: önceden var olan test hatası için HEAD'i geçici worktree'de dener (stash yerine).
 - `onceki_iz(ayar, m)`: madde daha önce yapılmış mı (eski bitti olayı, commit mesajında kod, kodda kod adı); okuma yok.
 - `oto_commit(ayar, m, yollar, onek)`: maddenin dosyaları + harita kasası tek commit; gizli dosya girmez; push yok.
+- `acik_mi` / `kapali_nedeni`: `her_zaman_sor`'da commit varsa ya da proje CLAUDE.md commit'i soruyorsa oto kapalı
+  (MOT-BAS-128); `kurulum_sorusu(kok)` bunu kurulum planında sorar.
 """
 
 from __future__ import annotations
@@ -240,9 +242,67 @@ def _disarida(yol: str) -> bool:
     return y.endswith("/.kilit") or any(d in y for d in DENETIM_DISI)
 
 
+_COMMIT_RE = re.compile(r"(?i)\bcommit")
+# soran sözcük: sor- (sorun hariç), izin, onay, ask, permission, approve, confirm
+_SORAN_RE = re.compile(r"(?i)\b(sor(?!un)\w*|izi?n\w*|onay\w*|ask\w*|permission\w*|approv\w*|confirm\w*)")
+CLAUDE_MD_YERLERI = ("CLAUDE.md", ".claude/CLAUDE.md")
+
+
+def claude_md_commit_soruyor(kok: Path) -> str | None:
+    """MOT-BAS-128: proje CLAUDE.md'sinde commit'i kişiye soran satır (`commit` + sor / izin / onay / ask …); yoksa None.
+    Şüphede kapalı yön seçilir: yanlış alarm oto commit'i kapatır, kişi `[commit] oto = true` ile açar."""
+    for ad in CLAUDE_MD_YERLERI:
+        try:
+            metin = (kok / ad).read_text(encoding="utf-8", errors="replace")
+        except OSError:
+            continue
+        for satir in metin.splitlines():
+            if _COMMIT_RE.search(satir) and _SORAN_RE.search(satir):
+                return f"{ad}: {satir.strip()[:120]}"
+    return None
+
+
+def commit_sor_kurali(her_zaman_sor: list[str]) -> str | None:
+    """`[kurallar] her_zaman_sor` içinde commit'i anan öge; yoksa None."""
+    return next((k for k in her_zaman_sor if "commit" in str(k).lower()), None)
+
+
+def kapali_nedeni(ayar: Ayar) -> str | None:
+    """Oto commit neden kapalı (None: açık). Sıra: `[commit] oto = false` > `her_zaman_sor`'da commit (açık `oto = true`
+    bunu ezmez: kişinin kendi kuralı) > `oto = true` (kurulum cevabı CLAUDE.md'yi ezer) > CLAUDE.md commit'i soruyor."""
+    oto = ayar.ham.get("commit", {}).get("oto")
+    if oto is False:
+        return "[commit] oto = false"
+    if k := commit_sor_kurali(ayar.her_zaman_sor):
+        return f"[kurallar] her_zaman_sor: {k}"
+    if oto is True:
+        return None
+    kokler = dict.fromkeys([ayar.kod_kok, ayar.kok])
+    return next((f"proje {n}" for k in kokler if (n := claude_md_commit_soruyor(k))), None)
+
+
+def kurulum_sorusu(kok: Path) -> str | None:
+    """Kurulum planı için (MOT-BAS-128): proje kuralı commit'i soruyor ve kişi `[commit] oto`yu buna göre seçmemişse
+    nedeni; soru gerekmiyorsa None. Salt okuma; ayar dosyası yoksa ya da bozuksa yalnız CLAUDE.md'ye bakılır."""
+    import tomllib
+
+    ham: dict[str, Any] = {}
+    with contextlib.suppress(OSError, tomllib.TOMLDecodeError):
+        ham = tomllib.loads((kok / ".yolharitasi.toml").read_text(encoding="utf-8"))
+    oto = ham.get("commit", {}).get("oto") if isinstance(ham.get("commit"), dict) else None
+    if oto is False:
+        return None
+    sor = ham.get("kurallar", {}).get("her_zaman_sor", []) if isinstance(ham.get("kurallar"), dict) else []
+    if (k := commit_sor_kurali(sor if isinstance(sor, list) else [])) and oto is True:
+        return f"[kurallar] her_zaman_sor: {k} ama [commit] oto = true"
+    if k:
+        return f"[kurallar] her_zaman_sor: {k}"
+    return None if oto is True else claude_md_commit_soruyor(kok)
+
+
 def acik_mi(ayar: Ayar) -> bool:
-    """`[commit] oto` (varsayılan açık, K-0139)."""
-    return bool(ayar.ham.get("commit", {}).get("oto", True))
+    """`[commit] oto` (varsayılan açık, K-0139); proje kuralı commit'i kişiye soruyorsa kapalı (MOT-BAS-128)."""
+    return kapali_nedeni(ayar) is None
 
 
 def degisenler(ayar: Ayar) -> list[str]:

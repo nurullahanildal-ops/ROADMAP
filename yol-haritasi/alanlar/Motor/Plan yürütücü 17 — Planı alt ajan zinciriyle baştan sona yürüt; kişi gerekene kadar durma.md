@@ -36,6 +36,11 @@ kod: MOT-KOS
   - dosyalar:: README.md, README.en.md, docs/TASARIM.md, yol-haritasi/00 Proje Tanıtımı.md, .yolharitasi.toml
   - efor:: sonnet-medium
   - oncelik:: P1
+  - soru:: CLAUDE.md'ye dış ajan + telefon satırı eklensin mi? (korunan dosya, her_zaman_sor); onaylıyor musun?
+  - secenek:: Ekle: '- **Dış ajan:** başka bir ajan da yh'yi sürebilir; soruları kutuya yazar, [kanal] ile telefona gider.'
+  - secenek:: Ekleme: CLAUDE.md olduğu gibi kalsın
+  - oneri:: Ekle: '- **Dış ajan:** başka bir ajan da yh'yi sürebilir; soruları kutuya yazar, [kanal] ile telefona gider.'
+  - karar:: K-0267
 - [ ] **99b** Bağlayıcı sözleşmesi: JSON alanları, cevap komutu, örnek bağlayıcı [id:: mot-kos-99b] [dependsOn:: mot-kos-99a] ^mot-kos-99b
   - ust:: mot-kos-99
   - kaynak:: [[F-0056 Soru kutusu ve kanal bağlayıcısı dış ajan soruları telefona taşır]]
