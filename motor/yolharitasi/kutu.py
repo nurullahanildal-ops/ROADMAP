@@ -149,6 +149,26 @@ def kapat(kimlik: str, cevap: str = "") -> dict[str, Any]:
     raise YhHata(f"kutu: {kimlik} yok")
 
 
+def coz(k: dict[str, Any], girdi: str) -> str:
+    """Cevap girdisini metne çevirir: şık numarası (1, 2) şıkkın metni olur, şık metni aynen kalır, öteki serbest
+    metindir ("diğer"; soru serbest cevaba kapalıysa hata). Boş girdi hata."""
+    g = girdi.strip()
+    if not g:
+        raise YhHata("kutu: cevap boş")
+    sik = [str(s) for s in k.get("secenekler", [])]
+    if g.isdigit():
+        n = int(g)
+        if 1 <= n <= len(sik):
+            return sik[n - 1]
+        raise YhHata(f"kutu: şık numarası 1-{len(sik)} olmalı: {g}")
+    for s in sik:
+        if s.lower() == g.lower():
+            return s
+    if not k.get("serbest", True):
+        raise YhHata("kutu: bu soru serbest cevap almaz; şık seç")
+    return g
+
+
 def satir(k: dict[str, Any]) -> str:
     """Tek soru için kısa okunur satır."""
     sik = " | ".join(str(s) for s in k.get("secenekler", []))

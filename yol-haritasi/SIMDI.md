@@ -1,14 +1,14 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %92 (727 / 782 yaprak) · güncellendi 2026-12-04T03:41:02+03:00
+yol-haritasi · %93 (728 / 782 yaprak) · güncellendi 2026-12-04T03:42:22+03:00
 
-▶ **[[Plan yürütücü 17 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-98b|MOT-KOS-98b]]** Cevap yolu: `yh cevap <kimlik> "<metin>" --kanal telefon`, şık numarası ya da serbest metin ("diğer"), başka projenin sorusu kendi köküne, kutuda kapanış, test · sırada
-  Motor › Plan yürütücü (17. parça) › 98 › 98b
+▶ **[[Plan yürütücü 17 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-98c|MOT-KOS-98c]]** ntfy yedeği: bağlayıcı yoksa soru ntfy ile gider (öneri + şıklar metinde), test · sırada
+  Motor › Plan yürütücü (17. parça) › 98 › 98c
 
 ## Sırada
 
-1. [[Plan yürütücü 17 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-98b|MOT-KOS-98b]] Cevap yolu: `yh cevap <kimlik> "<metin>" --kanal telefon`, şık numarası ya da serbest metin ("diğer"), başka projenin sorusu kendi köküne, kutuda kapanış, test
+1. [[Plan yürütücü 17 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-98c|MOT-KOS-98c]] ntfy yedeği: bağlayıcı yoksa soru ntfy ile gider (öneri + şıklar metinde), test
 2. [[Başlangıç hattı 16 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-128|MOT-BAS-128]] Oto commit, projenin her_zaman_sor listesinde commit varken de çalışıyor (13 izinsiz yerel commit)
 3. [[Başlangıç hattı 18 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-139|MOT-BAS-139]] Önlem: Gerçek projede güvenlik taraması sınama verisindeki sahte anahtarları kritik saydı
 4. [[Başlangıç hattı 18 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-140|MOT-BAS-140]] Önlem: Kararsız test maddesinde kök kaynakta: dosyalar:: yalnız test yazınca yazma sınırı engeli
@@ -19,4 +19,4 @@ yol-haritasi · %92 (727 / 782 yaprak) · güncellendi 2026-12-04T03:41:02+03:00
 9. [[Başlangıç hattı 18 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-137c|MOT-BAS-137c]] İçerik şablonu: konu, üretim, görsel, takvim, paylaşım, ölçüm; paylaşım kişi kapısında, test
 10. [[Başlangıç hattı 16 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-124|MOT-BAS-124]] Keşif amaç adayı: ayarda [proje] amac varken defterden alakasız cümle seçiyor
 
-Biten / iptal yaprak: 735
+Biten / iptal yaprak: 736

@@ -281,6 +281,7 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("--kapsam", default="madde", choices=("madde", "alan", "proje", "hepsi"))
     k.add_argument("--konu", default="")
     k.add_argument("--onden", action="store_true", help="sırası gelmemiş maddenin kişi kapısına ön cevap (süzgece yazılır)")
+    k.add_argument("--kanal", default="", help="cevabın geldiği kanal (telefon); Q-kimlikli kutu sorusu için")
 
     k = alt.add_parser("bagla", help="küçük yeniden planlama: bağımlılık")
     k.add_argument("id")
@@ -678,6 +679,9 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
     elif a.komut == "cevap" and a.onden:
         ro = suzgec.onden_yaz(ayar, a.id, a.cevap)
         print(f"{ro['karar']} · {ro['madde']} ön cevap yazıldı")
+    elif a.komut == "cevap" and a.id.upper().startswith("Q-"):
+        rk = suzgec.kutu_cevap(a.id.upper(), a.cevap, a.kanal)
+        print(f"{rk['kimlik']} kapandı · cevap: {rk['cevap']}" + (" · madde açıldı" if rk.get("acildi") else ""))
     elif a.komut == "cevap":
         rc = suzgec.cevap(ayar, a.id, a.cevap, a.kapsam, a.konu)
         print(

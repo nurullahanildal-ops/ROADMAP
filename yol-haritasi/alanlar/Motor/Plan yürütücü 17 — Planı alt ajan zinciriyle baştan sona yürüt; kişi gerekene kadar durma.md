@@ -13,13 +13,14 @@ kod: MOT-KOS
   - efor:: sonnet-medium
   - oncelik:: P1
   - kanit:: test 7/7 tests/test_kanal_2a.py · dosya: motor/yolharitasi/kanal.py · ruff/mypy temiz · etkilenen 470 test OK
-- [ ] **98b** Cevap yolu: `yh cevap <kimlik> "<metin>" --kanal telefon`, şık numarası ya da serbest metin ("diğer"), başka projenin sorusu kendi köküne, kutuda kapanış, test [id:: mot-kos-98b] [dependsOn:: mot-kos-98a] ^mot-kos-98b
+- [x] **98b** Cevap yolu: `yh cevap <kimlik> "<metin>" --kanal telefon`, şık numarası ya da serbest metin ("diğer"), başka projenin sorusu kendi köküne, kutuda kapanış, test [id:: mot-kos-98b] [dependsOn:: mot-kos-98a] ^mot-kos-98b
   - ust:: mot-kos-98
   - kaynak:: [[F-0056 Soru kutusu ve kanal bağlayıcısı dış ajan soruları telefona taşır]]
   - sade:: Kişinin telefondan verdiği cevap evdeki bilgisayarda doğru projeye yazılır.
   - dosyalar:: motor/yolharitasi/suzgec.py, motor/yolharitasi/kutu.py, motor/yolharitasi/cli.py, tests/test_kanal_2b.py
   - efor:: sonnet-medium
   - oncelik:: P1
+  - kanit:: tests/test_kanal_2b 9 test OK; kutu_1a-1c, kanal_2a, cli_esleme 32 test OK; ruff + mypy temiz. yh cevap Q-… --kanal telefon: şık no / serbest metin, sorunun kendi köküne, kutu kapanır
 - [ ] **98c** ntfy yedeği: bağlayıcı yoksa soru ntfy ile gider (öneri + şıklar metinde), test [id:: mot-kos-98c] [dependsOn:: mot-kos-98b] ^mot-kos-98c
   - ust:: mot-kos-98
   - kaynak:: [[F-0056 Soru kutusu ve kanal bağlayıcısı dış ajan soruları telefona taşır]]

@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import re
 from dataclasses import dataclass, field
+from pathlib import Path
 from typing import Any
 
 from . import olay
@@ -317,6 +318,34 @@ def cevap(ayar: Ayar, kimlik: str, cevap_metni: str, kapsam: str = "madde", konu
 
     if m.deger("hat") == "yarim" and m.deger("asama") == onaytur.ASAMA:
         sonuc["onay_turu"] = onaytur.cevapla(ayar, m.id)  # tek onay turu: cevap konulara dağılır, zincir sürer
+    return sonuc
+
+
+def kutu_cevap(kimlik: str, girdi: str, kanal: str = "") -> dict[str, Any]:
+    """Kutudaki soruya cevap (MOT-KOS-98b): şık numarası ya da serbest metin; cevap sorunun KENDİ projesinin köküne
+    gider (başka projenin sorusu da olur), madde açılır, kutu kaydı kapanır. Madde artık kişi beklemiyorsa
+    (başka yoldan cevaplanmış) kutu yine kapanır, madde bozulmaz."""
+    from . import ayar as ayarmod
+    from . import kutu
+
+    k = kutu.bul(kimlik)
+    if k is None:
+        raise YhHata(f"kutu: {kimlik} yok")
+    if k.get("durum") != kutu.DURUM_BEKLIYOR:
+        raise YhHata(f"kutu: {kimlik} zaten kapalı")
+    metin = kutu.coz(k, girdi)
+    kok = Path(str(k.get("kok", "")))
+    if not (kok / ayarmod.AYAR_ADI).is_file():
+        raise YhHata(f"kutu: {kimlik} projesi bulunamadı: {kok}")
+    sonuc: dict[str, Any] = {"kimlik": kimlik, "cevap": metin, "kok": str(kok), "kanal": kanal}
+    madde = str(k.get("madde", ""))
+    ayar = ayarmod.yukle(kok)
+    if madde and Harita.yukle(ayar).madde(madde).kutu == "?":
+        rc = cevap(ayar, madde, metin)
+        sonuc.update(rc)
+        sonuc["acildi"] = bool(rc.get("acildi", True))
+    olay.yaz(ayar.durum_dizini, "kutu_cevap", id=madde or None, kutu=kimlik, kanal=kanal or None)
+    kutu.kapat(kimlik, metin)
     return sonuc
 
 
