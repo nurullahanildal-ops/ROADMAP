@@ -246,6 +246,9 @@ def uzak_baslat(
     if ad not in acik:
         r["red"] = [f"makine açık değil: {ad} (açık: {', '.join(acik)})"]
         return 1, metin(r), r
+    if acik[ad].yuva < 1:
+        r["red"] = [f"{ad}: ajan yuvası kapalı (makineler.toml `yuva = 0`): makine yalnız test / `yh uzak` için açık"]
+        return 1, metin(r), r
     n, neden = yuva.genislik_taban(ayar)
     if n < 2:
         r["red"] = [f"koşu tek ajanlı ({neden}): uzak yuva açılmaz; `yh kos sina` ya da `/yh-kos hiz 2`"]
