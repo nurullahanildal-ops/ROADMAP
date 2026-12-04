@@ -258,6 +258,12 @@ def _bitti_kontrol(ayar: Ayar, kimlik: str, kanit: str) -> tuple[Madde, list[str
     if kisi_red:
         _olay(ayar, "bitti_reddi", id=m.id, neden=kisi_red)
         raise YhHata(f"{m.kod} kapatılamaz: {kisi_red}")
+    from .uzak_kapi import uzak_kapisi
+
+    uzak_red = uzak_kapisi(h, m, kanit, turler)  # MOT-BAS-151: sahte ssh testi gerçek makine denemesinin yerini tutmaz
+    if uzak_red:
+        _olay(ayar, "bitti_reddi", id=m.id, neden=uzak_red)
+        raise YhHata(f"{m.kod} kapatılamaz: {uzak_red}")
     komutlar = list(m.alanlar.get("dogrulama", []))
     kat = h.not_kategori_kodu(m.alan)
     if kat in ayar.bitti_komut:
