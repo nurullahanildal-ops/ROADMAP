@@ -337,6 +337,10 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("--yeni", default="", help="durum: kuyrukta | yapılıyor | çözüldü")
     k.add_argument("--kanit", default="")
     k.add_argument("--madde", default="")
+    k = alt.add_parser("proje", help="çok proje: liste ([[motor]] projeleri: kurulu mu, yüzde, imleç, yarım, soru)")
+    k.add_argument("eylem", choices=("liste", "coz"), nargs="?", default="liste")
+    k.add_argument("metin", nargs="*", default=[], help="coz: hedef motoru bulunacak metin (MOT-PRJ-2d)")
+    k.add_argument("--json", action="store_true", help="makine okur biçim")
     k = alt.add_parser("varsayim", help="varsayım: ekle <metin> --test … | sonuc V-NNNN dogrulandi|curudu --kanit … | liste")
     k.add_argument("eylem", choices=("ekle", "sonuc", "liste"))
     k.add_argument("arg", nargs="*", default=[], help="ekle: metin · sonuc: V-NNNN dogrulandi|curudu")
@@ -348,6 +352,7 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("--denetle", action="store_true", help="yalnız denetim: red / uyarı yazar, başlatmaz")
     k.add_argument("--onay", action="store_true", help="UYARI'yı (aynı alan / ortak dosya / bağımlılık) kişi onayladı: başlat")
     k.add_argument("--makine", default="", help="burada başlatma: maddeye makine:: yaz, sürücü yuvası alsın")
+    k.add_argument("--kos", action="store_true", help="kokpit Ajan başlat: maddeyi öne al, koşuyu (/yh-kos gibi) başlat")
     k.add_argument("--json", action="store_true")
     k = alt.add_parser("ders", help="projenin hafızasına ders yaz (BEYİN'e yazılmaz, K-0012)")
     k.add_argument("eylem", choices=("ekle", "doldur", "bekleyen", "tara"))
@@ -457,7 +462,7 @@ def _ayristirici() -> argparse.ArgumentParser:
         "eylem",
         choices=(
             "sonraki", "kaydet", "durum", "sur", "devret", "yurut", "limit", "dur", "bekci", "onceki-test", "olcum", "plan",
-            "sina", "hiz",
+            "sina", "hiz", "uzak",
         ),
         help="plan: kuru dalga ön izleme (--paralel N); olcum: kademe başına token özeti (MOT-VRM-2c); sina: iki iş"
         " ağacında hazırlık + test aynı anda (MOT-KOS-78b); hiz 1|2|3|oto: ajan sayısı, koşuda sonraki dolumda (MOT-KOS-75b)",
@@ -479,6 +484,8 @@ def _ayristirici() -> argparse.ArgumentParser:
     )
     k.add_argument("--tavan", type=int, default=0, help="plan --serit: ajan tavanı (0 = ayardan / sınamadan)")
     k.add_argument("--zorla", action="store_true", help="devret: önceki sürücü bitti kaydı olmasa da başlat")
+    k.add_argument("--makine", default="", help="uzak: işin gideceği makine (boş = ilk açık makine)")
+    k.add_argument("--json", action="store_true", help="uzak: makine okur çıktı")
     k = alt.add_parser("sorgula", help="yanlış kararı kod yazılmadan yakala (§27)")
     k.add_argument(
         "eylem", choices=("tara", "yarim", "paket", "bulgu", "uygula", "durum", "kayma"), nargs="?", default="durum"
@@ -589,6 +596,7 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("--json", action="store_true", help="baslat: adımı JSON olarak yaz (başsız sürücü)")
     k.add_argument("--ajan", default="", help="baslat: sürücüyü başlatan dış ajanın adı")
     k.add_argument("--soru-turu", action="store_true", help="baslat: notta eksik bilgileri kişiye kutudan sor")
+    k.add_argument("--motor", default="", help='"başlık": fikri bağlı motorun haritasına aç ([[motor]] adı, MOT-PRJ-2d)')
     return p
 
 
@@ -746,11 +754,30 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
         return _iste(a, ayar)
     elif a.komut == "varsayim":
         return _varsayim(a, ayar)
+    elif a.komut == "proje":
+        from . import proje
+
+        if a.eylem == "coz":  # MOT-PRJ-2d: metinden hedef motor; hiçbir motora yazmaz
+            if not a.metin:
+                raise YhHata("yh proje coz <metin>")
+            d = proje.coz(ayar, " ".join(a.metin))
+            import json as _json
+
+            print(_json.dumps(d, ensure_ascii=False) if a.json else proje.coz_satir(d))
+            return 0 if d["durum"] == "bulundu" else 1
+        if a.json:
+            print(proje.json_metin(ayar))
+        else:
+            print(proje.metin(ayar))
     elif a.komut == "ikinci":
         import json as _json
 
         from . import ikinci as ikinci_denetim
 
+        if a.kos:  # kokpit Ajan başlat: terminal yok, madde canlı koşuda (sürücü yoksa kos devret --kip kos)
+            cikis, yazi, denetim = ikinci_denetim.kosa_ver(ayar, a.id, onay=a.onay, makine_adi=a.makine)
+            print(_json.dumps({**denetim, "cikis": cikis, "metin": yazi}, ensure_ascii=False) if a.json else yazi)
+            return cikis
         if not a.denetle:  # MOT-KOS-41a: denetim + bu oturumda başlat (--makine: sürücüye bırak, MOT-KOS-105a)
             cikis, yazi, denetim = (
                 ikinci_denetim.makineye_ver(ayar, a.id, a.makine)
@@ -1067,6 +1094,14 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
             print(kos.dur_iste(ayar, kisi=a.kisi))
         elif a.eylem == "bekci":
             print(kos.bekci(ayar, azami=a.azami))
+        elif a.eylem == "uzak":  # kokpit "Laptopta başlat": boşta çakışmasız iş uzak yuvada
+            import json as _json
+
+            from . import ikinci as ikinci_uzak
+
+            u_cikis, u_yazi, u_sonuc = ikinci_uzak.uzak_baslat(ayar, a.id, a.makine)
+            print(_json.dumps({**u_sonuc, "cikis": u_cikis, "metin": u_yazi}, ensure_ascii=False) if a.json else u_yazi)
+            return u_cikis
         elif a.eylem == "devret":
             print(kos.devret(ayar, azami=a.azami, zorla=a.zorla, kip=a.kip))
             print("\n".join(kos.sonu_bolumleri(kos.sonu_ozeti(ayar))).strip())  # MOT-KOS-48c
@@ -1428,6 +1463,18 @@ def _fikir(a: argparse.Namespace, ayar: Ayar, fikir: Any) -> int:
             print(f"{k.yol.stem} · {k.durum}")
     else:
         baslik = " ".join(x for x in (e, a.hedef) if x)
+        if a.motor:  # MOT-PRJ-2d: hedef motorun haritasına; kurulu değilse yazılmaz, /yh-kur önerilir
+            from . import proje
+            from .ayar import yukle
+
+            d = proje.coz(ayar, a.motor)
+            if d["durum"] != "bulundu":
+                print(proje.coz_satir(d))
+                return 1
+            ek = {"amac": a.amac, "boyut": a.boyut, "kaynak": a.kaynak, "oncelik": a.oncelik}
+            k = fikir.motor_fikir_ac(ayar, yukle(Path(d["kok"])), baslik, **ek)
+            print(f"{d['motor']} · {k.id}: {k.yol}")
+            return 0
         onceki = [k for k in fikir.kartlar(ayar) if k.durum == "reddedildi" and benzerlik(baslik, k.yol.stem) >= 0.5]
         k = fikir.ac(ayar, baslik, a.amac, a.boyut, a.kaynak, a.oncelik)
         print(f"{k.id}: {k.yol}")
