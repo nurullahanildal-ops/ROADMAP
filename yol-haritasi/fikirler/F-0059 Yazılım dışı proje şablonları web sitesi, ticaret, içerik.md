@@ -8,7 +8,8 @@ boyut: M
 merdiven: 5
 dogrulandi: evet
 maddeler: mot-bas-137, mot-bas-137a, mot-bas-137b, mot-bas-137c, mot-bas-138, mot-bas-138a
-ilerleme: 0/6
+ilerleme: 6/6
+uygulandi: 2026-12-04
 ---
 # F-0059 Yazılım dışı proje şablonları: web sitesi, ticaret, içerik
 

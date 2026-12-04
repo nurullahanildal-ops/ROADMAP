@@ -6,7 +6,7 @@ efor: opus-high
 ---
 # Başlangıç hattı (17. parça)
 
-- [ ] **130** Aynı güvenlik bulgusu iki adımda iki kez sorun açıyor (mimari/backend S-0003..12, güvenlik taraması S-0013..22) [id:: mot-bas-130] ^mot-bas-130
+- [x] **130** Aynı güvenlik bulgusu iki adımda iki kez sorun açıyor (mimari/backend S-0003..12, güvenlik taraması S-0013..22) [id:: mot-bas-130] ^mot-bas-130
   - kabul:: güvenlik taraması aynı belirtili açık sorunu bulursa yenisini açmaz, var olanı günceller; test
   - boyut:: S
   - efor:: sonnet-medium
@@ -14,6 +14,8 @@ efor: opus-high
   - kuyruk:: sonra
   - bulundu:: yay-her-12a
   - oncelik:: P3
+  - kanit:: test 124/124 · dosya: tests/test_guvenlik_tekrar_130.py · ruff temiz · mypy temiz
+  - bulunan:: 1/1
 - [x] **131** Bekçi: öteki projenin adı depo sahibinin kamu adıyla aynıysa bekçi testi kırılıyor [id:: mot-bas-131] ^mot-bas-131
   - kabul:: proje_adlari kamu_kimligi adlarını dışlar; kamu adlı öteki proje kökü (tam kök adı) yine aranır; test
   - boyut:: S
@@ -23,7 +25,7 @@ efor: opus-high
   - kuyruk:: sonra
   - bulundu:: yay-her-12a
   - kanit:: test 2423/2423 (11 atlandı; test_bekci önce kırıktı, şimdi geçiyor) · ruff temiz · mypy temiz · dosya: motor/yolharitasi/gizlilik.py, tests/test_gizlilik_is_agaci_70c.py
-- [ ] **132** Devir kartı 'Yolda' satırı sınırsız: ikinci projede 63 satırlık kartın 51'i Yolda, kapanmış ve aynı başlıklı sorunlar yineleniyor [id:: mot-bas-132] ^mot-bas-132
+- [x] **132** Devir kartı 'Yolda' satırı sınırsız: ikinci projede 63 satırlık kartın 51'i Yolda, kapanmış ve aynı başlıklı sorunlar yineleniyor [id:: mot-bas-132] ^mot-bas-132
   - kabul:: Yolda en çok 3 satır + '(+N)'; aynı başlık bir kez; kapalı sorun yazılmaz; test
   - boyut:: S
   - efor:: sonnet-medium
@@ -31,63 +33,77 @@ efor: opus-high
   - kuyruk:: sonra
   - bulundu:: yay-her-12a
   - oncelik:: P3
-- [ ] **133** Adım makinesi [id:: mot-bas-133] [dependsOn:: mot-kos-98] ^mot-bas-133
+  - kanit:: test 532/532 (1 atlanan): tests/test_devir_yolda_132.py + devir kullanan testler; ruff ve mypy temiz; motor/yolharitasi/devir.py _kosu_sonu_satirlari
+- [x] **133** Adım makinesi [id:: mot-bas-133] [dependsOn:: mot-kos-98] ^mot-bas-133
   - kaynak:: [[F-0058 Başsız fikir sürücüsü dış ajan fikir hattını adım adım sürer]]
   - efor:: sonnet-medium
-  - [ ] **133a** `yh fikir baslat "<not>" --json`: sürücü kaydı, adım listesi (benzer, soru, araştır, kart, doğrula, yerleştir, koş), ilk adımın JSON çıktısı, test [id:: mot-bas-133a] ^mot-bas-133a
+  - [x] **133a** `yh fikir baslat "<not>" --json`: sürücü kaydı, adım listesi (benzer, soru, araştır, kart, doğrula, yerleştir, koş), ilk adımın JSON çıktısı, test [id:: mot-bas-133a] ^mot-bas-133a
     - kaynak:: [[F-0058 Başsız fikir sürücüsü dış ajan fikir hattını adım adım sürer]]
     - sade:: Bir ajan tek komutla yeni fikir başlatır, ne yapılacağını JSON olarak alır.
     - dosyalar:: motor/yolharitasi/surucu.py, motor/yolharitasi/cli.py, tests/test_surucu_1a.py
     - efor:: sonnet-medium
     - oncelik:: P2
-  - [ ] **133b** `yh fikir surdur <kimlik> --json`: kaldığı adımdan, bekleyen soruda `bekliyor: kutu`, test [id:: mot-bas-133b] [dependsOn:: mot-bas-133a] ^mot-bas-133b
+    - kanit:: test 947/947 (maddenin test listesi, 5 atlandı); tests/test_surucu_1a.py 4 test; ruff + mypy temiz; dosya: motor/yolharitasi/surucu.py
+  - [x] **133b** `yh fikir surdur <kimlik> --json`: kaldığı adımdan, bekleyen soruda `bekliyor: kutu`, test [id:: mot-bas-133b] [dependsOn:: mot-bas-133a] ^mot-bas-133b
     - kaynak:: [[F-0058 Başsız fikir sürücüsü dış ajan fikir hattını adım adım sürer]]
     - sade:: Ajan her an kaldığı yerden sürdürür; cevap bekliyorsa bunu bilir.
-    - dosyalar:: motor/yolharitasi/surucu.py, tests/test_surucu_1b.py
+    - dosyalar:: motor/yolharitasi/surucu.py, tests/test_surucu_1b.py, motor/yolharitasi/cli.py
     - efor:: sonnet-medium
     - oncelik:: P2
-- [ ] **134** Soru turu ve araştırma [id:: mot-bas-134] [dependsOn:: mot-bas-133] ^mot-bas-134
+    - kanit:: tests/test_surucu_1a+1b 9 test geçti; ruff + mypy temiz; dosya: motor/yolharitasi/surucu.py, tests/test_surucu_1b.py
+- [x] **134** Soru turu ve araştırma [id:: mot-bas-134] [dependsOn:: mot-bas-133] ^mot-bas-134
   - kaynak:: [[F-0058 Başsız fikir sürücüsü dış ajan fikir hattını adım adım sürer]]
   - efor:: sonnet-medium
-  - [ ] **134a** Soru turu: eksik amaç / kabul / boyut / alan soruları süzgeçten, SOR kutuya, CEVAP / OTONOM karara, test [id:: mot-bas-134a] ^mot-bas-134a
+  - [x] **134a** Soru turu: eksik amaç / kabul / boyut / alan soruları süzgeçten, SOR kutuya, CEVAP / OTONOM karara, test [id:: mot-bas-134a] ^mot-bas-134a
     - kaynak:: [[F-0058 Başsız fikir sürücüsü dış ajan fikir hattını adım adım sürer]]
     - sade:: Kişiye yalnız gerçekten gereken sorular gider, gerisini yh kendisi cevaplar.
     - dosyalar:: motor/yolharitasi/surucu.py, tests/test_surucu_2a.py
     - efor:: sonnet-medium
     - oncelik:: P2
-  - [ ] **134b** Araştırma adımı başsız: merdiven (benzer, dış tarama) claude CLI ile, çıktı kart bölümlerine, ağ kuralına uyar, ölçüm, sahte claude ile test [id:: mot-bas-134b] [dependsOn:: mot-bas-134a] ^mot-bas-134b
+    - kanit:: test 18/18 (test_surucu_1a/1b/2a/duraklat); ruff + mypy temiz; yeni tests/test_surucu_2a.py
+  - [x] **134b** Araştırma adımı başsız: merdiven (benzer, dış tarama) claude CLI ile, çıktı kart bölümlerine, ağ kuralına uyar, ölçüm, sahte claude ile test [id:: mot-bas-134b] [dependsOn:: mot-bas-134a] ^mot-bas-134b
     - kaynak:: [[F-0058 Başsız fikir sürücüsü dış ajan fikir hattını adım adım sürer]]
     - sade:: Araştırma sohbet açmadan arka planda yapılır.
     - dosyalar:: motor/yolharitasi/surucu.py, motor/yolharitasi/fikir.py, tests/test_surucu_2b.py
     - efor:: sonnet-medium
     - oncelik:: P2
-- [ ] **135** Kart, yerleştirme, koşu [id:: mot-bas-135] [dependsOn:: mot-bas-134] ^mot-bas-135
+    - kanit:: test tests.test_surucu_2b 6/6 (sahte claude); surucu testleri 24/24; paket listesi + 2b + saglayici 147/148, düşen 1: test_surucu_1b kutu temizliği, 2b olmadan da aynı (141/142); ruff + mypy temiz; dosya: motor/yolharitasi/surucu.py, motor/yolharitasi/fikir.py, tests/test_surucu_2b.py
+    - bulunan:: 1/1
+- [x] **135** Kart, yerleştirme, koşu [id:: mot-bas-135] [dependsOn:: mot-bas-134] ^mot-bas-135
   - kaynak:: [[F-0058 Başsız fikir sürücüsü dış ajan fikir hattını adım adım sürer]]
   - efor:: sonnet-medium
-  - [ ] **135a** Kart doldur → dogrula → yerlestir zinciri; doğrulama düşerse soru kutuya, test [id:: mot-bas-135a] ^mot-bas-135a
+  - [x] **135a** Kart doldur → dogrula → yerlestir zinciri; doğrulama düşerse soru kutuya, test [id:: mot-bas-135a] ^mot-bas-135a
     - kaynak:: [[F-0058 Başsız fikir sürücüsü dış ajan fikir hattını adım adım sürer]]
     - sade:: Plan kendiliğinden haritaya yerleşir; sorun çıkarsa kişiye sorulur.
     - dosyalar:: motor/yolharitasi/surucu.py, tests/test_surucu_3a.py
     - efor:: sonnet-medium
     - oncelik:: P2
-  - [ ] **135b** Koşu devri: yerleşen maddeler koşuya, ajan koşuyu JSON durumla izler, test [id:: mot-bas-135b] [dependsOn:: mot-bas-135a] ^mot-bas-135b
+    - kanit:: test 29/29 (surucu 3a + 1a 1b 2a 2b duraklat) · dosya: motor/yolharitasi/surucu.py · dosya: tests/test_surucu_3a.py · ruff + mypy temiz
+  - [x] **135b** Koşu devri: yerleşen maddeler koşuya, ajan koşuyu JSON durumla izler, test [id:: mot-bas-135b] [dependsOn:: mot-bas-135a] ^mot-bas-135b
     - kaynak:: [[F-0058 Başsız fikir sürücüsü dış ajan fikir hattını adım adım sürer]]
     - sade:: Plan bitince iş adım adım kendiliğinden yürür.
     - dosyalar:: motor/yolharitasi/surucu.py, motor/yolharitasi/kos.py, tests/test_surucu_3b.py
     - efor:: sonnet-medium
     - oncelik:: P3
-- [ ] **136** Uçtan uca ve belge [id:: mot-bas-136] [dependsOn:: mot-bas-135] ^mot-bas-136
+    - kanit:: test 5/5 · dosya: tests/test_surucu_3b.py · dosya: motor/yolharitasi/surucu.py
+    - bulunan:: 2/2
+- [x] **136** Uçtan uca ve belge [id:: mot-bas-136] [dependsOn:: mot-bas-135] ^mot-bas-136
   - kaynak:: [[F-0058 Başsız fikir sürücüsü dış ajan fikir hattını adım adım sürer]]
   - efor:: sonnet-low
-  - [ ] **136a** Sahte kanal + sahte claude ile "site yap": kutuya soru, cevapla kart yerleşir, koşu ilk maddeyi alır [id:: mot-bas-136a] ^mot-bas-136a
+  - [x] **136a** Sahte kanal + sahte claude ile "site yap": kutuya soru, cevapla kart yerleşir, koşu ilk maddeyi alır [id:: mot-bas-136a] [dependsOn:: mot-bas-136c] ^mot-bas-136a
     - kaynak:: [[F-0058 Başsız fikir sürücüsü dış ajan fikir hattını adım adım sürer]]
     - sade:: Sesli komuttan ilk işe kadar bütün yol insansız sınanır.
     - dosyalar:: tests/test_surucu_uctan_uca.py
     - efor:: sonnet-medium
     - oncelik:: P3
-  - [ ] **136b** Dış ajan sözleşmesi: komutlar, JSON alanları, hata kodları; README iki dil [id:: mot-bas-136b] [dependsOn:: mot-bas-136a] ^mot-bas-136b
+    - sorun:: S-0073
+    - bulunan:: 2/2
+    - kanit:: test 1/1 (tests/test_surucu_uctan_uca.py, expectedFailure yok: site yap notu kutuya soru, yh cevap ile kart yerleşir, koşu ilk maddeyi alır); ruff temiz; dosya: tests/test_surucu_uctan_uca.py
+  - [x] **136b** Dış ajan sözleşmesi: komutlar, JSON alanları, hata kodları; README iki dil [id:: mot-bas-136b] [dependsOn:: mot-bas-136a] ^mot-bas-136b
     - kaynak:: [[F-0058 Başsız fikir sürücüsü dış ajan fikir hattını adım adım sürer]]
     - sade:: Başka bir ajan yh'yi nasıl süreceğini tek sayfadan öğrenir.
     - dosyalar:: skills/yh/reference/surucu.md, docs/TASARIM.md, README.md, README.en.md
     - efor:: sonnet-medium
     - oncelik:: P3
+    - kanit:: test 17/17 (tests/test_readme.py, test_surucu_uctan_uca.py, test_komut_tek_kaynak.py, test_bas36_belge.py, test_urun_amaci.py); ruff temiz; mypy temiz; dosya: skills/yh/reference/surucu.md, docs/TASARIM.md, README.md, README.en.md; not: geniş listede 1 kırık test_gizlilik, izlenmeyen tests/test_uzak_2b.py yüzünden; açıklar MOT-BAS-145, 146
+    - bulunan:: 2/2

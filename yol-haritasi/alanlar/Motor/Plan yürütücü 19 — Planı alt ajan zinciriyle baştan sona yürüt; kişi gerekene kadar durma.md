@@ -5,13 +5,14 @@ kod: MOT-KOS
 ---
 # Plan yürütücü (19. parça)
 
-- [ ] **104e** Sınır ve kota: oturum süresi ve paralel tavanı ortak; ayrı hesapta limit o hesaptan; tavan nedeni ve şerit kota notunu yazar, test [id:: mot-kos-104e] [dependsOn:: mot-kos-104d] ^mot-kos-104e
+- [x] **104e** Sınır ve kota: oturum süresi ve paralel tavanı ortak; ayrı hesapta limit o hesaptan; tavan nedeni ve şerit kota notunu yazar, test [id:: mot-kos-104e] [dependsOn:: mot-kos-104d] ^mot-kos-104e
   - ust:: mot-kos-104
   - kaynak:: [[F-0060 Uzak makine desteği komutları ve iş yuvalarını SSH ile ikinci makineye]]
   - sade:: Uzak makine aynı hesapta kotayı artırmaz; ekran bunu açıkça söyler.
   - dosyalar:: motor/yolharitasi/yuva.py, motor/yolharitasi/serit.py, tests/test_uzak_yuva_3e.py
   - efor:: sonnet-medium
   - oncelik:: P3
+  - kanit:: test 114/114 etkilenen testler (7 atlandı), tests/test_uzak_yuva_3e.py dahil · dosya: motor/yolharitasi/yuva.py · dosya: motor/yolharitasi/serit.py · ruff/mypy temiz
 - [ ] **105** Görünüm, disk, belge, sınama [id:: mot-kos-105] [dependsOn:: mot-kos-104] ^mot-kos-105
   - kaynak:: [[F-0060 Uzak makine desteği komutları ve iş yuvalarını SSH ile ikinci makineye]]
   - efor:: sonnet-low
@@ -21,6 +22,12 @@ kod: MOT-KOS
     - dosyalar:: motor/yolharitasi/ikinci.py, motor/yolharitasi/serit.py, motor/yolharitasi/harita_sayfa.py, tests/test_uzak_gorunum_4a.py
     - efor:: sonnet-medium
     - oncelik:: P2
+    - soru:: MOT-KOS-105a'nın kalanı (--makine bayrağı, Ajan başlat'ta makine seçimi) madde listesinde olmayan cli.py, kokpit.js, harita.html, extension.js, haritaveri.py ve commands/yh-ikinci.md dosyalarını gerektiriyor; bu dosyalarda başka commit'siz değişiklik de olabilir. --makine ile iş uzakta nasıl başlasın?
+    - secenek:: Dosyaları ekle; --makine maddeye makine:: yazar ve açık bırakır, sürücü yuvası alır (yerel yuva 1 de alabilir)
+    - secenek:: Dosyaları ekle; --makine işi bu komuttan hemen uzak makinede koşturur (iş ağacı, çekme, birleştirme; daha büyük iş)
+    - secenek:: Dosyaları ekle; --makine yalnız uygunluk denetimi yapar, iş bu sohbette yerelde başlar
+    - oneri:: Dosyaları ekle; --makine maddeye makine:: yazar ve açık bırakır, sürücü yuvası alır (yerel yuva 1 de alabilir)
+    - karar:: K-0268
   - [ ] **105b** Disk: iş ağaçları ve çıktılar isteğe bağlı uzak çıktı klasörüne, test [id:: mot-kos-105b] [dependsOn:: mot-kos-105a] ^mot-kos-105b
     - kaynak:: [[F-0060 Uzak makine desteği komutları ve iş yuvalarını SSH ile ikinci makineye]]
     - sade:: Ana makinenin dolan diski rahatlar.
@@ -52,3 +59,27 @@ kod: MOT-KOS
   - efor:: sonnet-medium
   - bulundu:: mot-kos-86
   - kanit:: kişi: K-0253 · dosya: yol-haritasi/sorunlar/S-0056 yh kos yazma sınırı aşıldı (motoryolharitasiesdong.md
+- [x] **107** Gizlilik testi düşüyor: tests/test_uzak_2b.py:61 sahte e-posta gerçek adres sayılıyor [id:: mot-kos-107] ^mot-kos-107
+  - efor:: sonnet-medium
+  - dosyalar:: tests/test_uzak_2b.py
+  - sade:: Bir testteki uydurma e-posta gizlilik denetimine takılıyor; düzeltilecek.
+  - kuyruk:: sonra
+  - bulundu:: mot-kos-104a
+  - oncelik:: P3
+  - kanit:: test 7/7 tests/test_uzak_2b.py · test 21/21 tests.test_gizlilik + tests.test_gizlilik_is_agaci_70c · ölçüm gizlilik.denetle bulgu 0 · dosya: tests/test_uzak_2b.py (sahte adres parçalı yazılmış) · ruff/mypy temiz
+- [x] **108** Gizlilik testi düşüyor: uzak gizli bilgi testindeki örnek e-posta (tests/test_uzak_2b.py:61,67) gerçek alan adı gibi görünüyor [id:: mot-kos-108] ^mot-kos-108
+  - efor:: sonnet-medium
+  - dosyalar:: tests/test_uzak_2b.py
+  - sade:: Bir örnek e-posta adresi gizlilik denetimini kırmızıya düşürüyor; düzeltilecek.
+  - kuyruk:: sonra
+  - bulundu:: mot-kos-104b
+  - oncelik:: P3
+  - kanit:: test 7/7 tests/test_uzak_2b.py · test 21/21 tests/test_gizlilik.py + tests/test_gizlilik_is_agaci_70c.py · dosya: tests/test_uzak_2b.py · ruff/mypy temiz
+- [x] **109** Dış eylem kaydına çalışan komut da yazılsın, test [id:: mot-kos-109] ^mot-kos-109
+  - efor:: sonnet-medium
+  - dosyalar:: motor/yolharitasi/kanca.py,motor/yolharitasi/yapilanlar.py,tests/test_dis_eylem_2a.py
+  - sade:: Dışarı giden işte hangi komutun çalıştığı da sonradan görülür.
+  - kuyruk:: sonra
+  - bulundu:: mot-kos-101a
+  - oncelik:: P3
+  - kanit:: test 417/417 (1 atlandı; paket listesi + test_dis_eylem_2a, test_dis_eylem_1c) · dosya: motor/yolharitasi/kanca.py · dosya: motor/yolharitasi/yapilanlar.py · dosya: tests/test_dis_eylem_2a.py · ruff/mypy temiz

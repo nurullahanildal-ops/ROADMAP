@@ -44,27 +44,30 @@ efor: opus-high
   - sade:: Korunan klasöre yazan iş arka plan işçisine değil, kişinin oturumuna gider.
   - oncelik:: P3
   - kanit:: test_ana_oturum_120 4/4 OK; bağlı 65 dosya 740 test OK (8 atlandı); ruff temiz; mypy 136 dosya temiz; kos.ana_oturum_gerekir + paket korunan maddede 'yürüt: bu sohbet' yazar (test_paket_korunan_maddede_ana_oturum_yazar)
-- [ ] **124** Keşif amaç adayı: ayarda [proje] amac varken defterden alakasız cümle seçiyor [id:: mot-bas-124] ^mot-bas-124
+- [x] **124** Keşif amaç adayı: ayarda [proje] amac varken defterden alakasız cümle seçiyor [id:: mot-bas-124] ^mot-bas-124
   - kabul:: ayarda amac satırı olan projede keşif amaç adayı o cümle olur; test
   - boyut:: S
   - efor:: sonnet-medium
   - sade:: Projenin amacı ayarda yazılıyken yh başka belgeden yanlış cümleyi amaç sanmasın.
   - bulundu:: yay-her-12a
   - oncelik:: P3
-- [ ] **125** Yarım hat kurulum düğümü ilk alana (alakasız UI alanı) ve alakasız bağımlılıklarla düşüyor; güvenlik sorunları oraya çözüm maddesi açıyor [id:: mot-bas-125] ^mot-bas-125
+  - kanit:: test 77/77 (3 atlandı): tests/test_amac_ayar_124.py + amac/yarim bağlı testler; ruff ve mypy temiz; yh yarim amac ilk aday = ayar [proje] amac; dosya: motor/yolharitasi/amac.py
+- [x] **125** Yarım hat kurulum düğümü ilk alana (alakasız UI alanı) ve alakasız bağımlılıklarla düşüyor; güvenlik sorunları oraya çözüm maddesi açıyor [id:: mot-bas-125] ^mot-bas-125
   - kabul:: kurulum düğümü kendi alanında (ör. <KOD>-YARIM) açılır, dependsOn yalnız hat adımları; güvenlik çözüm maddeleri aynı alanda; test
   - boyut:: M
   - efor:: opus-high
   - sade:: Yarım hat kendi işlerini projenin alakasız bir bölümüne yazmasın, kendi bölümünü açsın.
   - bulundu:: yay-her-12a
   - oncelik:: P3
-- [ ] **126** Mimari döngü bulgusunun kanıt satırı yanlış dosya gösteriyor (apps/jarvis döngüsü için varez/config.py:1) [id:: mot-bas-126] ^mot-bas-126
+  - kanit:: test 9/9 · dosya: tests/test_yarim_kurulum_alan_125.py · ilgili 63 test modülü 714/714 (4 atlandı) · ruff temiz · mypy temiz · dosya: motor/yolharitasi/yarim.py, motor/yolharitasi/islem.py
+- [x] **126** Mimari döngü bulgusunun kanıt satırı yanlış dosya gösteriyor (apps/jarvis döngüsü için varez/config.py:1) [id:: mot-bas-126] ^mot-bas-126
   - kabul:: döngü bulgusu kanıtı döngüdeki klasörlerden birinin içe aktarma satırı; test
   - boyut:: S
   - efor:: sonnet-medium
   - sade:: Mimari uyarı, sorunun olduğu dosyayı göstersin, alakasız bir dosyayı değil.
   - bulundu:: yay-her-12a
   - oncelik:: P3
+  - kanit:: test 236/236 (2 atlandı): tests/test_mimari_dongu_kaniti_126.py + bağlı modüller · ruff temiz · mypy temiz · dosya: tests/test_mimari_dongu_kaniti_126.py · dosya: motor/yolharitasi/mimari.py
 - [x] **127** Güvenlik taraması test / sınama verisindeki sahte anahtarları kritik sayıyor; yanlış alarm --hepsi'yi durduruyor [id:: mot-bas-127] ^mot-bas-127
   - kabul:: tests/, fixtures/, evaluation/suites/ altındaki eşleşme kritik değil (düşük, ayrı sayı); 'task-' gibi sözcük içi 'sk-' eşleşmez; tokens.json adı tek başına gizli dosya sayılmaz; test
   - boyut:: M
@@ -84,7 +87,7 @@ efor: opus-high
   - sade:: Projenin kuralı commit için izin istiyorsa yh kendi başına commit atmasın.
   - bulundu:: yay-her-12a
   - kanit:: test 11/11 · dosya: tests/test_koruma_commit_kurali_128.py · ilgili testler 52/52 ve 262/262 · ruff temiz · mypy temiz
-- [ ] **129** Yarım hat ağacı alanları kategoriye göre dağıtmıyor: varez · security, vendor · … dahil neredeyse hepsi ilk kategoriye (UI-UX) düşüyor [id:: mot-bas-129] ^mot-bas-129
+- [x] **129** Yarım hat ağacı alanları kategoriye göre dağıtmıyor: varez · security, vendor · … dahil neredeyse hepsi ilk kategoriye (UI-UX) düşüyor [id:: mot-bas-129] ^mot-bas-129
   - kabul:: ağaç alanı [ice_kategori] kök sözcükleriyle ve yol adıyla eşlenir; eşleşmeyen 'diğer' kategoriye; vendor alanları ayrı ya da dışarıda; test
   - boyut:: M
   - efor:: opus-high
@@ -92,3 +95,4 @@ efor: opus-high
   - kuyruk:: sonra
   - bulundu:: yay-her-12a
   - oncelik:: P3
+  - kanit:: test 8/8 · dosya: tests/test_yarim_kategori_129.py · yarım modülüne bağlı testler 365/365 (3 atlandı) · hat.md testleri 31/31 · ruff temiz · mypy temiz

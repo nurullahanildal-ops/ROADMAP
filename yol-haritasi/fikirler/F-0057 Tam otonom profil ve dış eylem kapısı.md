@@ -8,7 +8,8 @@ boyut: M
 merdiven: 2
 dogrulandi: evet
 maddeler: mot-kos-100, mot-kos-100a, mot-kos-100b, mot-kos-100c, mot-kos-101, mot-kos-101a, mot-kos-101b, mot-kos-101c
-ilerleme: 0/8
+ilerleme: 8/8
+uygulandi: 2026-12-04
 ---
 # F-0057 Tam otonom profil ve dış eylem kapısı
 

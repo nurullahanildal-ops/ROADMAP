@@ -8,7 +8,8 @@ boyut: L
 merdiven: 5
 dogrulandi: evet
 maddeler: mot-bas-133, mot-bas-133a, mot-bas-133b, mot-bas-134, mot-bas-134a, mot-bas-134b, mot-bas-135, mot-bas-135a, mot-bas-135b, mot-bas-136, mot-bas-136a, mot-bas-136b
-ilerleme: 0/12
+ilerleme: 12/12
+uygulandi: 2026-12-04
 ---
 # F-0058 Başsız fikir sürücüsü: dış ajan fikir hattını adım adım sürer
 

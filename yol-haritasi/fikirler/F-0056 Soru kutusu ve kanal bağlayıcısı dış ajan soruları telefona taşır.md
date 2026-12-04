@@ -9,7 +9,8 @@ merdiven: 2
 oncelik: hemen
 dogrulandi: evet
 maddeler: mot-kos-97, mot-kos-97a, mot-kos-97b, mot-kos-97c, mot-kos-98, mot-kos-98a, mot-kos-98b, mot-kos-98c, mot-kos-99, mot-kos-99a, mot-kos-99b
-ilerleme: 8/11
+ilerleme: 11/11
+uygulandi: 2026-12-04
 ---
 # F-0056 Soru kutusu ve kanal bağlayıcısı: dış ajan soruları telefona taşır
 

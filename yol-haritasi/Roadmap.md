@@ -3,18 +3,18 @@
 Kod üretir; asıl kaynak alan notları. Kişinin notu bloğun dışına.
 
 <!-- yh:roadmap -->
-**%93 bitti** (730 / 782) · v0.1 %82 · bitiş ~1 gün
+**%98 bitti** (783 / 795) · v0.1 %82 · bitiş ~1 gün
 
 **Kilometre taşları:** v0.1 Özel yetenek reposu %82 · v1.0 Açık sürüm %75
 
-▶ **Şimdi:** [[Plan yürütücü 17 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-99a|MOT-KOS-99a Amaç cümlesi: bir dış ajan da yh'yi sürer, sorular telefona gider (README iki dil, proje tanıtımı, tasarım §0, ayar); CLAUDE.md satırı kişiye sorulur]] · Motor › Plan yürütücü (17. parça) › 99 › 99a
-**Sıradaki:** 2. [[Plan yürütücü 17 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-99b|MOT-KOS-99b]] · 3. [[Başlangıç hattı 18 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-139|MOT-BAS-139]] · 4. [[Başlangıç hattı 18 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-140|MOT-BAS-140]]
-**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (740 bitti kaydı, 14 gün)
+▶ **Şimdi:** [[Plan yürütücü 19 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-105a|MOT-KOS-105a `yh ikinci KOD --makine <ad>`, şerit simülasyonu uzak yuvaları gösterir, kokpit "Ajan başlat" makine seçimi, test]] · Motor › Plan yürütücü (19. parça) › 105 › 105a
+**Sıradaki:** 2. [[Plan yürütücü 19 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-105b|MOT-KOS-105b]] · 3. [[Plan yürütücü 19 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-105c|MOT-KOS-105c]] · 4. [[Plan yürütücü 19 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-105d|MOT-KOS-105d]]
+**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (793 bitti kaydı, 14 gün)
 
 ```mermaid
 flowchart TD
   P["yol-haritasi"]
-  P --> K0["Motor %93"]
+  P --> K0["Motor %99"]
   P --> K1["Eklenti %100"]
   P --> K2["Yayın · son evre %81"]
   M0(["v0.1 Özel yetenek reposu"])
@@ -55,41 +55,10 @@ flowchart TD
 - ~~[[Başlangıç hattı 13 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak|Başlangıç hattı (13. parça)]]~~
 - ~~[[Başlangıç hattı 14 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak|Başlangıç hattı (14. parça)]]~~
 - ~~[[Başlangıç hattı 15 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak|Başlangıç hattı (15. parça)]]~~
-- -- **[[Başlangıç hattı 16 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak|Başlangıç hattı (16. parça)]]**
-  - ~~[[Başlangıç hattı 16 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-121|121 Önlem: Kişiye verilen kopyalama komutu PowerShell sözdiziminde olmalı]]~~
-  - ~~[[Başlangıç hattı 16 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-122|122 Önlem: Tam takım kırığı commitsiz düzeltmeden]]~~
-  - ~~[[Başlangıç hattı 16 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-123|123 Önlem: Tam takım kırık: test commit'li, kodu commit dışı]]~~
-  - ★ [[Başlangıç hattı 16 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-124|124 Keşif amaç adayı: ayarda [proje] amac varken defterden alakasız cümle seçiyor]] · sıra 36
-  - ★ [[Başlangıç hattı 16 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-125|125 Yarım hat kurulum düğümü ilk alana (alakasız UI alanı) ve alakasız bağımlılıklarla düşüyor; güvenlik sorunları oraya çözüm maddesi açıyor]] · sıra 37
-  - ★ [[Başlangıç hattı 16 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-126|126 Mimari döngü bulgusunun kanıt satırı yanlış dosya gösteriyor (apps/jarvis döngüsü için varez/config.py:1)]] · sıra 38
-  - ~~[[Başlangıç hattı 16 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-127|127 Güvenlik taraması test / sınama verisindeki sahte anahtarları kritik sayıyor; yanlış alarm --hepsi'yi durduruyor]]~~
-  - ~~[[Başlangıç hattı 16 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-128|128 Oto commit, projenin her_zaman_sor listesinde commit varken de çalışıyor (13 izinsiz yerel commit)]]~~
-  - ★ [[Başlangıç hattı 16 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-129|129 Yarım hat ağacı alanları kategoriye göre dağıtmıyor: varez · security, vendor · … dahil neredeyse hepsi ilk kategoriye (UI-UX) düşüyor]] · sıra 39
-- -- **[[Başlangıç hattı 17 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak|Başlangıç hattı (17. parça)]]**
-  - ★ [[Başlangıç hattı 17 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-130|130 Aynı güvenlik bulgusu iki adımda iki kez sorun açıyor (mimari/backend S-0003..12, güvenlik taraması S-0013..22)]] · sıra 40
-  - ~~[[Başlangıç hattı 17 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-131|131 Bekçi: öteki projenin adı depo sahibinin kamu adıyla aynıysa bekçi testi kırılıyor]]~~
-  - ★ [[Başlangıç hattı 17 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-132|132 Devir kartı 'Yolda' satırı sınırsız: ikinci projede 63 satırlık kartın 51'i Yolda, kapanmış ve aynı başlıklı sorunlar yineleniyor]] · sıra 41
-  - ★ [[Başlangıç hattı 17 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-133|133 Adım makinesi]] · sıra 7
-    - ★ [[Başlangıç hattı 17 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-133a|133a `yh fikir baslat "<not>" --json`: sürücü kaydı, adım listesi (benzer, soru, araştır, kart, doğrula, yerleştir, koş), ilk adımın JSON çıktısı, test]] · sıra 7
-    - ★ [[Başlangıç hattı 17 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-133b|133b `yh fikir surdur <kimlik> --json`: kaldığı adımdan, bekleyen soruda `bekliyor: kutu`, test]] · sıra 9
-  - ★ [[Başlangıç hattı 17 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-134|134 Soru turu ve araştırma]] · sıra 10
-    - ★ [[Başlangıç hattı 17 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-134a|134a Soru turu: eksik amaç / kabul / boyut / alan soruları süzgeçten, SOR kutuya, CEVAP / OTONOM karara, test]] · sıra 10
-    - ★ [[Başlangıç hattı 17 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-134b|134b Araştırma adımı başsız: merdiven (benzer, dış tarama) claude CLI ile, çıktı kart bölümlerine, ağ kuralına uyar, ölçüm, sahte claude ile test]] · sıra 15
-  - ★ [[Başlangıç hattı 17 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-135|135 Kart, yerleştirme, koşu]] · sıra 16
-    - ★ [[Başlangıç hattı 17 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-135a|135a Kart doldur → dogrula → yerlestir zinciri; doğrulama düşerse soru kutuya, test]] · sıra 16
-    - ★ [[Başlangıç hattı 17 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-135b|135b Koşu devri: yerleşen maddeler koşuya, ajan koşuyu JSON durumla izler, test]] · sıra 23
-  - ★ [[Başlangıç hattı 17 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-136|136 Uçtan uca ve belge]] · sıra 24
-    - ★ [[Başlangıç hattı 17 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-136a|136a Sahte kanal + sahte claude ile "site yap": kutuya soru, cevapla kart yerleşir, koşu ilk maddeyi alır]] · sıra 24
-    - ★ [[Başlangıç hattı 17 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-136b|136b Dış ajan sözleşmesi: komutlar, JSON alanları, hata kodları; README iki dil]] · sıra 42
-- **[[Başlangıç hattı 18 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak|Başlangıç hattı (18. parça)]]**
-  - ★ [[Başlangıç hattı 18 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-137|137 Yazılım dışı şablonlar]] · sıra 25
-    - ★ [[Başlangıç hattı 18 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-137a|137a Web sitesi şablonu: içerik, tasarım, alan adı / barındırma, arama görünürlüğü, yayın; yayın kişi kapısında, test]] · sıra 25
-    - ★ [[Başlangıç hattı 18 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-137b|137b Ticaret şablonu: pazar araştırması, ürün seçimi, tedarik, fiyat, içerik, mağaza / platform, satış sonrası, hesap; ilan / fiyat / para dış eylem, test]] · sıra 26
-    - ★ [[Başlangıç hattı 18 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-137c|137c İçerik şablonu: konu, üretim, görsel, takvim, paylaşım, ölçüm; paylaşım kişi kapısında, test]] · sıra 27
-  - ★ [[Başlangıç hattı 18 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-138|138 Şablon seçimi]] · sıra 43
-    - ★ [[Başlangıç hattı 18 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-138a|138a Başlangıç hattında şablon önerisi: nottan / amaçtan öneri, kişiye tek soru, test]] · sıra 43
-  - ★ [[Başlangıç hattı 18 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-139|139 Önlem: Gerçek projede güvenlik taraması sınama verisindeki sahte anahtarları kritik saydı]] · sıra 3
-  - ★ [[Başlangıç hattı 18 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-140|140 Önlem: Kararsız test maddesinde kök kaynakta: dosyalar:: yalnız test yazınca yazma sınırı engeli]] · sıra 4
+- ~~[[Başlangıç hattı 16 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak|Başlangıç hattı (16. parça)]]~~
+- ~~[[Başlangıç hattı 17 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak|Başlangıç hattı (17. parça)]]~~
+- ~~[[Başlangıç hattı 18 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak|Başlangıç hattı (18. parça)]]~~
+- ~~[[Başlangıç hattı 19 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak|Başlangıç hattı (19. parça)]]~~
 - ~~[[Beyin ve devir — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı|Beyin ve devir]]~~
 - ~~[[Beyin ve devir 2 — Sorgulama beyni, devir kartı ve dosya yeri düzeni|Beyin ve devir (2. parça)]]~~
 - ~~[[Bilgi katmanı ve görünüm — projeyi baştan sona görmek|Bilgi katmanı ve görünüm]]~~
@@ -121,46 +90,20 @@ flowchart TD
 - ~~[[Plan yürütücü 13 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma|Plan yürütücü (13. parça)]]~~
 - ~~[[Plan yürütücü 14 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma|Plan yürütücü (14. parça)]]~~
 - ~~[[Plan yürütücü 15 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma|Plan yürütücü (15. parça)]]~~
-- -- **[[Plan yürütücü 16 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma|Plan yürütücü (16. parça)]]**
-  - ~~[[Plan yürütücü 16 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-96|96 Sağlık turunu sürücü döngüsüne bağla: işçi pid'i yuvaya yazılır, tur her birkaç dakikada koşar]]~~
-  - ~~[[Plan yürütücü 16 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-97|97 Soru kutusu]]~~
-  - ~~[[Plan yürütücü 16 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-98|98 Kanal bağlayıcısı]]~~
-  - ★ [[Plan yürütücü 16 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-99|99 Belge ve amaç]] · sıra 1
-    - ▶ **[[Plan yürütücü 17 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-99a|99a Amaç cümlesi: bir dış ajan da yh'yi sürer, sorular telefona gider (README iki dil, proje tanıtımı, tasarım §0, ayar); CLAUDE.md satırı kişiye sorulur]]** · sıra 1
-    - ★ [[Plan yürütücü 17 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-99b|99b Bağlayıcı sözleşmesi: JSON alanları, cevap komutu, örnek bağlayıcı]] · sıra 2
-- **[[Plan yürütücü 17 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma|Plan yürütücü (17. parça)]]**
-  - ★ [[Plan yürütücü 17 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-100|100 Dış eylem kapısı]] · sıra 11
-    - ★ [[Plan yürütücü 17 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-100a|100a `dis_eylem` madde türü: onaysız madde otomatik yürümez, soru kutuya, test]] · sıra 11
-    - ★ [[Plan yürütücü 17 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-100b|100b Kanca: işçinin dış eylem kalıbına uyan komutu onaysız reddedilir (ayarda kalıplar), test]] · sıra 17
-    - ★ [[Plan yürütücü 17 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-100c|100c Tek onay: tam metinli soru (hedef, tutar, içerik özeti), evet tek eylemi açar, hayır maddeyi bekletir, test]] · sıra 28
-  - ★ [[Plan yürütücü 17 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-101|101 Kayıt ve profil]] · sıra 29
-    - ★ [[Plan yürütücü 17 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-101a|101a Eylem kaydı: her dış eylem olay günlüğüne, yapılanlarda görünür, test]] · sıra 29
-    - ★ [[Plan yürütücü 17 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-101b|101b `profil = "tam_otonom"`: iç işler otonom, kişiye yalnız dış eylem / gizli / silme, gece koşusu soruda durmaz, test]] · sıra 30
-    - ★ [[Plan yürütücü 17 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-101c|101c Belge: tasarım ve koşu başvurusu]] · sıra 44
-  - ★ [[Plan yürütücü 17 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-102|102 Makine ayarı ve SSH çekirdeği]] · sıra 5
-    - ★ [[Plan yürütücü 18 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-102a|102a Makine ayarı: kullanıcı düzeyi liste (ad, ssh, kök, çıktı, yuva, yetenek, hesap, yük eşikleri), proje `[kos] makineler` anahtarı; kapalıyken hiç okunmaz, test]] · sıra 5
-    - ★ [[Plan yürütücü 18 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-102b|102b SSH çekirdeği: sistem OpenSSH, yalnız anahtar (parola kapalı), PowerShell betiği `-EncodedCommand`, CLIXML süzgeci, komut yalnız kök / çıktı klasöründe, test]] · sıra 6
-    - ★ [[Plan yürütücü 18 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-102c|102c `yh makine denetle <ad>`: SSH, git, Python (Mağaza kısayolu sayılmaz), Node, claude kurulu + giriş, yh sürümü, bağımlılıklar; hazır / eksik, salt okur, test]] · sıra 8
-    - ★ [[Plan yürütücü 18 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-102d|102d `yh makine kur <ad>`: kişiye sorulur; uzakta proje kopyası (`receive.denyCurrentBranch updateInstead`) + çıktı klasörü, yerelde uzak bağlantı + `core.sshCommand` sistem OpenSSH; tekrar çalışınca bozmaz; yönetici gereken adım kişiye, test]] · sıra 12
-  - ★ [[Plan yürütücü 17 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-103|103 Aşama 1: uzak komut]] · sıra 13
-    - ★ [[Plan yürütücü 18 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-103a|103a `yh uzak <makine> -- <komut>`: dal uzağa gider, ayrı çalışma ağacında koşar, log uzak çıktı klasörüne, özet + çıkış kodu geri; ana ağaç ve stash'e dokunulmaz, test]] · sıra 13
-    - ★ [[Plan yürütücü 18 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-103b|103b Gizli bilgi kapısı: `.env`, anahtar ve gizlilik taramasına takılan dosya uzağa otomatik gitmez; eksikse kişiye sorulur, test]] · sıra 14
-    - ★ [[Plan yürütücü 18 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-103c|103c Madde testi / doğrulaması uzakta: `gerek::` ya da ayardaki komut kalıbıyla, test]] · sıra 18
-- **[[Plan yürütücü 18 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma|Plan yürütücü (18. parça)]]**
-  - ★ [[Plan yürütücü 18 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-104|104 Aşama 2: uzak yuva]] · sıra 19
-    - ★ [[Plan yürütücü 18 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-104a|104a `<makine>-yuva-K` oturum adı; `yuva_no` / `oturum_adi` genişler; çakışma kuralı aynı; eski testler bit bit, test]] · sıra 19
-    - ★ [[Plan yürütücü 18 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-104b|104b Uzak işçi: dal uzağa → uzak iş ağacında `claude -p` (oturum = yuva adı, hesap makineden) → uzak commit (ana kimlik + `Yh-Makine` izi) → geri çekme → bugünkü birleştirme ve denetim; uzakta yh komutu ve `_durum/` yok, test]] · sıra 20
-    - ★ [[Plan yürütücü 18 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-104c|104c Makine seçimi: `makine::` / `gerek::` ↔ yetenek; kişi maddesi ve `paralel:: hayir` gitmez; yük koruması kural ucu (süreç adları, GPU sıcaklığı, pil; eşik ayardan), test]] · sıra 21
-    - ★ [[Plan yürütücü 18 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-104d|104d Sağlık turu: SSH erişimi, uzak işin canlılığı ve son adım zamanı, süre aşımı; düşen iş sıraya döner, bağlantı koparsa iş yerelde tek başına yeniden koşar, test]] · sıra 22
-    - ★ [[Plan yürütücü 19 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-104e|104e Sınır ve kota: oturum süresi ve paralel tavanı ortak; ayrı hesapta limit o hesaptan; tavan nedeni ve şerit kota notunu yazar, test]] · sıra 31
+- ~~[[Plan yürütücü 16 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma|Plan yürütücü (16. parça)]]~~
+- ~~[[Plan yürütücü 17 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma|Plan yürütücü (17. parça)]]~~
+- ~~[[Plan yürütücü 18 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma|Plan yürütücü (18. parça)]]~~
 - -- **[[Plan yürütücü 19 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma|Plan yürütücü (19. parça)]]**
-  - ★ [[Plan yürütücü 19 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-105|105 Görünüm, disk, belge, sınama]] · sıra 32
-    - ★ [[Plan yürütücü 19 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-105a|105a `yh ikinci KOD --makine <ad>`, şerit simülasyonu uzak yuvaları gösterir, kokpit "Ajan başlat" makine seçimi, test]] · sıra 32
-    - ★ [[Plan yürütücü 19 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-105b|105b Disk: iş ağaçları ve çıktılar isteğe bağlı uzak çıktı klasörüne, test]] · sıra 33
-    - ★ [[Plan yürütücü 19 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-105c|105c Belge: tasarım belgesinde yeni bölüm, koşu başvurusu, README iki dil; Windows SSH tuzakları; ortak bilgi kararı]] · sıra 34
-    - ★ [[Plan yürütücü 19 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-105d|105d Uçtan uca (sahte ssh, yerel süreç): 1 yerel + 1 uzak yuva aynı anda; aynı dosyalı iki iş birlikte başlamaz; `_durum/` yalnız yerelde; özellik kapalıyken tam takım aynı; gizlilik testi geçer]] · sıra 35
-    - ★ [[Plan yürütücü 19 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-105e|105e Gerçek iki makinede deneme: `makine denetle` + `uzak` ile test + bir uzak yuva işi; kanıt kişi onayı]] · sıra 45
+  - ★ [[Plan yürütücü 19 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-105|105 Görünüm, disk, belge, sınama]] · sıra 1
+    - ▶ **[[Plan yürütücü 19 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-105a|105a `yh ikinci KOD --makine <ad>`, şerit simülasyonu uzak yuvaları gösterir, kokpit "Ajan başlat" makine seçimi, test]]** · sıra 1
+    - ★ [[Plan yürütücü 19 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-105b|105b Disk: iş ağaçları ve çıktılar isteğe bağlı uzak çıktı klasörüne, test]] · sıra 2
+    - ★ [[Plan yürütücü 19 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-105c|105c Belge: tasarım belgesinde yeni bölüm, koşu başvurusu, README iki dil; Windows SSH tuzakları; ortak bilgi kararı]] · sıra 3
+    - ★ [[Plan yürütücü 19 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-105d|105d Uçtan uca (sahte ssh, yerel süreç): 1 yerel + 1 uzak yuva aynı anda; aynı dosyalı iki iş birlikte başlamaz; `_durum/` yalnız yerelde; özellik kapalıyken tam takım aynı; gizlilik testi geçer]] · sıra 4
+    - ★ [[Plan yürütücü 19 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-105e|105e Gerçek iki makinede deneme: `makine denetle` + `uzak` ile test + bir uzak yuva işi; kanıt kişi onayı]] · sıra 5
   - ~~[[Plan yürütücü 19 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-106|106 İstek I-0014: sorun S-0056 için çözüm üret]]~~
+  - ~~[[Plan yürütücü 19 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-107|107 Gizlilik testi düşüyor: tests/test_uzak_2b.py:61 sahte e-posta gerçek adres sayılıyor]]~~
+  - ~~[[Plan yürütücü 19 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-108|108 Gizlilik testi düşüyor: uzak gizli bilgi testindeki örnek e-posta (tests/test_uzak_2b.py:61,67) gerçek alan adı gibi görünüyor]]~~
+  - ~~[[Plan yürütücü 19 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-109|109 Dış eylem kaydına çalışan komut da yazılsın, test]]~~
 - ~~[[Sinir ağı — Bir iş bitince bütün notlar ve durum dosyaları senkron; madde|Sinir ağı]]~~
 - ~~[[Sorgu — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor|Sorgu]]~~
 - ~~[[Sorgu 2 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor|Sorgu (2. parça)]]~~

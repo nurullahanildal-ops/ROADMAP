@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: kisi
 tarih: 2026-12-04
 dugum: mot-kos-99a
+uygulandi: 2026-12-04
 ---
 # K-0267 CLAUDE.md'ye dış ajan + telefon satırı eklensin mi? (korunan dosya, her_zaman_sor); onaylıyor musun?
 

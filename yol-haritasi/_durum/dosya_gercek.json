@@ -111,6 +111,11 @@
   "motor/yolharitasi/guvenlik.py",
   "tests/test_guvenlik_tara.py"
  ],
+ "MOT-BAS-128": [
+  "motor/yolharitasi/koruma.py",
+  "motor/yolharitasi/kur_git.py",
+  "tests/test_koruma_commit_kurali_128.py"
+ ],
  "MOT-BAS-131": [
   "motor/yolharitasi/gizlilik.py"
  ],

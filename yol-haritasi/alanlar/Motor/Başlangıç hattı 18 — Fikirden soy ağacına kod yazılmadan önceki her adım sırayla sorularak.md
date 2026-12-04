@@ -6,44 +6,95 @@ efor: opus-high
 ---
 # Başlangıç hattı (18. parça)
 
-- [ ] **137** Yazılım dışı şablonlar [id:: mot-bas-137] ^mot-bas-137
+- [x] **137** Yazılım dışı şablonlar [id:: mot-bas-137] ^mot-bas-137
   - kaynak:: [[F-0059 Yazılım dışı proje şablonları web sitesi, ticaret, içerik]]
   - efor:: sonnet-medium
-  - [ ] **137a** Web sitesi şablonu: içerik, tasarım, alan adı / barındırma, arama görünürlüğü, yayın; yayın kişi kapısında, test [id:: mot-bas-137a] ^mot-bas-137a
+  - [x] **137a** Web sitesi şablonu: içerik, tasarım, alan adı / barındırma, arama görünürlüğü, yayın; yayın kişi kapısında, test [id:: mot-bas-137a] ^mot-bas-137a
     - kaynak:: [[F-0059 Yazılım dışı proje şablonları web sitesi, ticaret, içerik]]
     - sade:: "Site yap" denince yh doğru başlıklarla ve sorularla plan kurar.
     - dosyalar:: sablonlar/web-sitesi/sablon.toml, tests/test_sablon_web.py
     - efor:: sonnet-medium
     - oncelik:: P3
-  - [ ] **137b** Ticaret şablonu: pazar araştırması, ürün seçimi, tedarik, fiyat, içerik, mağaza / platform, satış sonrası, hesap; ilan / fiyat / para dış eylem, test [id:: mot-bas-137b] ^mot-bas-137b
+    - kanit:: test 18/18 · dosya: tests/test_sablon_web.py · dosya: sablonlar/web-sitesi/sablon.toml · ruff temiz · mypy temiz
+  - [x] **137b** Ticaret şablonu: pazar araştırması, ürün seçimi, tedarik, fiyat, içerik, mağaza / platform, satış sonrası, hesap; ilan / fiyat / para dış eylem, test [id:: mot-bas-137b] ^mot-bas-137b
     - kaynak:: [[F-0059 Yazılım dışı proje şablonları web sitesi, ticaret, içerik]]
     - dosyalar:: sablonlar/ticaret/sablon.toml, tests/test_sablon_ticaret.py
     - efor:: sonnet-medium
     - oncelik:: P3
-  - [ ] **137c** İçerik şablonu: konu, üretim, görsel, takvim, paylaşım, ölçüm; paylaşım kişi kapısında, test [id:: mot-bas-137c] ^mot-bas-137c
+    - kanit:: test 20/20 · dosya: tests/test_sablon_ticaret.py · dosya: sablonlar/ticaret/sablon.toml · ruff temiz · mypy temiz
+  - [x] **137c** İçerik şablonu: konu, üretim, görsel, takvim, paylaşım, ölçüm; paylaşım kişi kapısında, test [id:: mot-bas-137c] ^mot-bas-137c
     - kaynak:: [[F-0059 Yazılım dışı proje şablonları web sitesi, ticaret, içerik]]
     - sade:: İçerik üretip paylaşma işi de planlanır; paylaşım onaylı yapılır.
     - dosyalar:: sablonlar/icerik/sablon.toml, tests/test_sablon_icerik.py
     - efor:: sonnet-medium
     - oncelik:: P3
-- [ ] **138** Şablon seçimi [id:: mot-bas-138] [dependsOn:: mot-bas-137] ^mot-bas-138
+    - kanit:: test 24/24 (test_sablon_icerik, ticaret, ust_duzey, web, toplama_112b); ruff ve mypy temiz; dosya: sablonlar/icerik/sablon.toml, tests/test_sablon_icerik.py
+- [x] **138** Şablon seçimi [id:: mot-bas-138] [dependsOn:: mot-bas-137] ^mot-bas-138
   - kaynak:: [[F-0059 Yazılım dışı proje şablonları web sitesi, ticaret, içerik]]
   - efor:: sonnet-medium
-  - [ ] **138a** Başlangıç hattında şablon önerisi: nottan / amaçtan öneri, kişiye tek soru, test [id:: mot-bas-138a] ^mot-bas-138a
+  - [x] **138a** Başlangıç hattında şablon önerisi: nottan / amaçtan öneri, kişiye tek soru, test [id:: mot-bas-138a] ^mot-bas-138a
     - kaynak:: [[F-0059 Yazılım dışı proje şablonları web sitesi, ticaret, içerik]]
     - sade:: Yeni projede yh hangi şablonun uyduğunu kendisi önerir.
     - dosyalar:: motor/yolharitasi/hat.py, tests/test_sablon_secim.py
     - efor:: sonnet-medium
     - oncelik:: P3
-- [ ] **139** Önlem: Gerçek projede güvenlik taraması sınama verisindeki sahte anahtarları kritik saydı [id:: mot-bas-139] ^mot-bas-139
+    - kanit:: test 222/222 · dosya: tests/test_sablon_secim.py · ruff temiz · mypy temiz
+    - bulunan:: 1/1
+- [x] **139** Önlem: Gerçek projede güvenlik taraması sınama verisindeki sahte anahtarları kritik saydı [id:: mot-bas-139] ^mot-bas-139
   - oncelik:: P1
   - ders:: Gerçek projede güvenlik taraması sınama verisindeki sahte an
   - kaynak:: ders Gerçek projede güvenlik taraması sınama verisindeki sahte an
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: opus-high
-- [ ] **140** Önlem: Kararsız test maddesinde kök kaynakta: dosyalar:: yalnız test yazınca yazma sınırı engeli [id:: mot-bas-140] ^mot-bas-140
+  - kanit:: test 6/6 · dosya: tests/test_guvenlik_sinama_139.py · dosya: motor/yolharitasi/guvenlik.py · ilgili güvenlik testleri 104/104 test · ruff temiz · mypy temiz
+- [x] **140** Önlem: Kararsız test maddesinde kök kaynakta: dosyalar:: yalnız test yazınca yazma sınırı engeli [id:: mot-bas-140] ^mot-bas-140
   - oncelik:: P1
   - ders:: Kararsız test maddesinde kök kaynakta dosyalar yalnız test y
   - kaynak:: ders Kararsız test maddesinde kök kaynakta dosyalar yalnız test y
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
+  - kanit:: test 3/3 · dosya: tests/test_islem_kararsiz_140.py · ruff temiz · mypy temiz
+- [x] **141** Sürücü sürdürme testi kutuyu temizlemiyor: başka testlerle aynı süreçte düşüyor [id:: mot-bas-141] ^mot-bas-141
+  - efor:: sonnet-medium
+  - dosyalar:: tests/test_surucu_1b.py
+  - sade:: Bir test, öteki testlerin bıraktığı sorular yüzünden boşuna kırılıyor.
+  - kuyruk:: sonra
+  - bulundu:: mot-bas-134b
+  - oncelik:: P3
+  - kanit:: test 5/5 tests.test_surucu_1b · dosya: tests/test_surucu_1b.py · aynı süreçte kutu/sürücü geniş listesi 1143 test hatasız (7 atlandı); düzeltme MOT-BAS-148 ile zaten girmiş (ayrı YH_EV), yeni kod yok; ruff temiz
+- [x] **142** Sürücü kutu testi: test_surucu_1b önceki testlerden kalan kutu sorularına bağlı, testte kutu temizlensin [id:: mot-bas-142] ^mot-bas-142
+  - efor:: sonnet-medium
+  - dosyalar:: tests/test_surucu_1b.py
+  - sade:: Bir test, başka testlerden kalan sorular yüzünden toplu koşuda kırılıyor.
+  - kuyruk:: sonra
+  - bulundu:: mot-bas-135b
+  - oncelik:: P3
+  - kanit:: test 5/5: py -3.12 -m unittest tests.test_surucu_1b; sürücü testleri 42/42 (kirli YH_EV kutusuyla); ruff temiz; dosya: tests/test_surucu_1b.py
+- [x] **143** Sürücü üç şıklı soruda çöküyor: kutu tam iki şık ister, boyut / alan sorusu üç şık gönderebiliyor [id:: mot-bas-143] ^mot-bas-143
+  - efor:: sonnet-medium
+  - dosyalar:: motor/yolharitasi/surucu.py,tests/test_surucu_uc_sik.py
+  - sade:: Fikir sorusunda üç seçenek çıkarsa soru telefona gidemiyor, sürücü hata veriyor.
+  - kuyruk:: sonra
+  - bulundu:: mot-bas-135b
+  - oncelik:: P3
+  - kanit:: test 41/41 · dosya: tests/test_surucu_uc_sik.py · düzeltme surucu.py _soru_ac içinde zaten vardı (145), yeni test ile kanıtlandı · ruff ve mypy temiz
+- [x] **136c** Sürücü sorusuna telefon cevabı: yh cevap Q- haritada olmayan sürücü kimliğinde (FS-…) madde yok hatası vermesin [id:: mot-bas-136c] ^mot-bas-136c
+  - ust:: mot-bas-136
+  - kabul:: tests/test_surucu_uctan_uca.py expectedFailure işareti kaldırılmış halde geçer
+  - efor:: sonnet-medium
+  - oncelik:: P0
+  - dosyalar:: motor/yolharitasi/suzgec.py,tests/test_surucu_uctan_uca.py
+  - sade:: Başsız fikir hattının sorusu telefondan cevaplanabilir.
+  - kuyruk:: sonra
+  - bulundu:: mot-bas-136a
+  - sorun:: S-0073
+  - kanit:: test 537/537 (tests/test_surucu_uctan_uca.py expectedFailure kaldırıldı, geçti); ruff ve mypy temiz; dosya: motor/yolharitasi/suzgec.py
+- [x] **136d** yh fikir baslat soru turunu açmıyor: surucu.baslat soru_turu komut satırından verilemiyor, eksik bilgi soruları kutuya gitmiyor [id:: mot-bas-136d] ^mot-bas-136d
+  - ust:: mot-bas-136
+  - efor:: sonnet-low
+  - oncelik:: P3
+  - dosyalar:: motor/yolharitasi/cli.py,tests/test_surucu_soru_bayragi.py
+  - sade:: Dış ajan notu eksikse kişiye amaç ve boyut sorulabilir.
+  - kuyruk:: sonra
+  - bulundu:: mot-bas-136a
+  - kanit:: test 975/975 (5 atlandı) · tests/test_surucu_soru_bayragi.py 2/2: yh fikir baslat --soru-turu eksik bilgi sorusunu kutuya yazar; ruff ve mypy temiz

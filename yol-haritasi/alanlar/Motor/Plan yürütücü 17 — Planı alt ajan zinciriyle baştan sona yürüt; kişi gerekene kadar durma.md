@@ -29,7 +29,7 @@ kod: MOT-KOS
   - efor:: sonnet-medium
   - oncelik:: P1
   - kanit:: kanal.py: bağlayıcı yoksa ntfy_konu varsa soru ntfy'ye gider (soru+öneri+numaralı şıklar+yh cevap komutu), konu yoksa sessiz; tests/test_kanal_2c 5 test + 2a/2b: 21 OK; ruff+mypy temiz
-- [ ] **99a** Amaç cümlesi: bir dış ajan da yh'yi sürer, sorular telefona gider (README iki dil, proje tanıtımı, tasarım §0, ayar); CLAUDE.md satırı kişiye sorulur [id:: mot-kos-99a] ^mot-kos-99a
+- [x] **99a** Amaç cümlesi: bir dış ajan da yh'yi sürer, sorular telefona gider (README iki dil, proje tanıtımı, tasarım §0, ayar); CLAUDE.md satırı kişiye sorulur [id:: mot-kos-99a] ^mot-kos-99a
   - ust:: mot-kos-99
   - kaynak:: [[F-0056 Soru kutusu ve kanal bağlayıcısı dış ajan soruları telefona taşır]]
   - sade:: Belgeler yh'nin artık bir asistan tarafından da sürülebildiğini söyler.
@@ -41,58 +41,67 @@ kod: MOT-KOS
   - secenek:: Ekleme: CLAUDE.md olduğu gibi kalsın
   - oneri:: Ekle: '- **Dış ajan:** başka bir ajan da yh'yi sürebilir; soruları kutuya yazar, [kanal] ile telefona gider.'
   - karar:: K-0267
-- [ ] **99b** Bağlayıcı sözleşmesi: JSON alanları, cevap komutu, örnek bağlayıcı [id:: mot-kos-99b] [dependsOn:: mot-kos-99a] ^mot-kos-99b
+  - kanit:: Amaç cümlesi README.md, README.en.md, Proje Tanıtımı, TASARIM §0 (+§0 telefon maddesi), .yolharitasi.toml amac'ta; 75 dosyalık test listesi 861 test OK (3 atlandı)
+- [x] **99b** Bağlayıcı sözleşmesi: JSON alanları, cevap komutu, örnek bağlayıcı [id:: mot-kos-99b] [dependsOn:: mot-kos-99a] ^mot-kos-99b
   - ust:: mot-kos-99
   - kaynak:: [[F-0056 Soru kutusu ve kanal bağlayıcısı dış ajan soruları telefona taşır]]
   - sade:: Başka bir ajanı yh'ye bağlamak için gereken her şey tek sayfada.
   - dosyalar:: skills/yh/reference/kanal.md, docs/TASARIM.md
   - efor:: sonnet-medium
   - oncelik:: P1
-- [ ] **100** Dış eylem kapısı [id:: mot-kos-100] [dependsOn:: mot-kos-97] ^mot-kos-100
+  - kanit:: skills/yh/reference/kanal.md yazıldı (akış, ayar, stdin JSON alanları, yh cevap komutu, örnek ntfy bağlayıcısı); TASARIM §0 işaret; 12 test dosyası 286 test OK
+- [x] **100** Dış eylem kapısı [id:: mot-kos-100] [dependsOn:: mot-kos-97] ^mot-kos-100
   - kaynak:: [[F-0057 Tam otonom profil ve dış eylem kapısı]]
   - efor:: sonnet-medium
-  - [ ] **100a** `dis_eylem` madde türü: onaysız madde otomatik yürümez, soru kutuya, test [id:: mot-kos-100a] ^mot-kos-100a
+  - [x] **100a** `dis_eylem` madde türü: onaysız madde otomatik yürümez, soru kutuya, test [id:: mot-kos-100a] ^mot-kos-100a
     - kaynak:: [[F-0057 Tam otonom profil ve dış eylem kapısı]]
     - sade:: Paylaşım, para, yayın gibi dışa giden işler kişi onaylamadan yapılmaz.
     - dosyalar:: motor/yolharitasi/onaytur.py, motor/yolharitasi/sira.py, tests/test_dis_eylem_1a.py
     - efor:: sonnet-medium
     - oncelik:: P2
-  - [ ] **100b** Kanca: işçinin dış eylem kalıbına uyan komutu onaysız reddedilir (ayarda kalıplar), test [id:: mot-kos-100b] [dependsOn:: mot-kos-100a] ^mot-kos-100b
+    - kanit:: test 262/262 (paket listesi, 3 atlanan) + tests/test_dis_eylem_1a.py 6/6 · dosya: motor/yolharitasi/sira.py · ruff/mypy temiz
+  - [x] **100b** Kanca: işçinin dış eylem kalıbına uyan komutu onaysız reddedilir (ayarda kalıplar), test [id:: mot-kos-100b] [dependsOn:: mot-kos-100a] ^mot-kos-100b
     - kaynak:: [[F-0057 Tam otonom profil ve dış eylem kapısı]]
     - sade:: Ajan onay almadan dışarıya bir şey gönderemez, gönderirse komut durdurulur.
     - dosyalar:: motor/yolharitasi/kanca.py, tests/test_dis_eylem_1b.py
     - efor:: sonnet-medium
     - oncelik:: P2
-  - [ ] **100c** Tek onay: tam metinli soru (hedef, tutar, içerik özeti), evet tek eylemi açar, hayır maddeyi bekletir, test [id:: mot-kos-100c] [dependsOn:: mot-kos-100b] ^mot-kos-100c
+    - kanit:: test 368/368 (paket listesi + kanca, 1 atlanan) · tests/test_dis_eylem_1b.py 7/7 · dosya: motor/yolharitasi/kanca.py · ruff/mypy temiz
+  - [x] **100c** Tek onay: tam metinli soru (hedef, tutar, içerik özeti), evet tek eylemi açar, hayır maddeyi bekletir, test [id:: mot-kos-100c] [dependsOn:: mot-kos-100b] ^mot-kos-100c
     - kaynak:: [[F-0057 Tam otonom profil ve dış eylem kapısı]]
     - sade:: Kişi telefonda ne onayladığını tam görür; her onay tek iş içindir.
-    - dosyalar:: motor/yolharitasi/onaytur.py, tests/test_dis_eylem_1c.py
+    - dosyalar:: motor/yolharitasi/onaytur.py, tests/test_dis_eylem_1c.py, motor/yolharitasi/kanca.py, motor/yolharitasi/suzgec.py, tests/test_kur.py
     - efor:: sonnet-medium
     - oncelik:: P3
-- [ ] **101** Kayıt ve profil [id:: mot-kos-101] [dependsOn:: mot-kos-100] ^mot-kos-101
+    - kanit:: test 974/974 (4 atlanan; paket listesi + dis_eylem 1a/1b/1c + kanca ve süzgeç testleri) · dosya: motor/yolharitasi/onaytur.py, motor/yolharitasi/suzgec.py, motor/yolharitasi/kanca.py, tests/test_dis_eylem_1c.py · ruff/mypy temiz · liste dışı yazılan: suzgec.py, kanca.py (soru ve onay harcama oraya bağlı)
+- [x] **101** Kayıt ve profil [id:: mot-kos-101] [dependsOn:: mot-kos-100] ^mot-kos-101
   - kaynak:: [[F-0057 Tam otonom profil ve dış eylem kapısı]]
   - efor:: sonnet-medium
-  - [ ] **101a** Eylem kaydı: her dış eylem olay günlüğüne, yapılanlarda görünür, test [id:: mot-kos-101a] ^mot-kos-101a
+  - [x] **101a** Eylem kaydı: her dış eylem olay günlüğüne, yapılanlarda görünür, test [id:: mot-kos-101a] ^mot-kos-101a
     - kaynak:: [[F-0057 Tam otonom profil ve dış eylem kapısı]]
     - sade:: Dışarıya ne gittiyse sonradan tek listede görülür.
     - dosyalar:: motor/yolharitasi/olay.py, motor/yolharitasi/yapilanlar.py, tests/test_dis_eylem_2a.py
     - efor:: sonnet-medium
     - oncelik:: P2
-  - [ ] **101b** `profil = "tam_otonom"`: iç işler otonom, kişiye yalnız dış eylem / gizli / silme, gece koşusu soruda durmaz, test [id:: mot-kos-101b] [dependsOn:: mot-kos-101a] ^mot-kos-101b
+    - kanit:: test 946/946 (948 koştu, 2 atlanan; paket listesi + dis_eylem_2a, yapilanlar, bayrak_gorunur) · dosya: motor/yolharitasi/yapilanlar.py, tests/test_dis_eylem_2a.py · ruff/mypy temiz · olay mevcut dis_eylem_onay (olay.py değişmedi); komut metni kaydı ayrı maddede (kanca.py liste dışı)
+    - bulunan:: 1/1
+  - [x] **101b** `profil = "tam_otonom"`: iç işler otonom, kişiye yalnız dış eylem / gizli / silme, gece koşusu soruda durmaz, test [id:: mot-kos-101b] [dependsOn:: mot-kos-101a] ^mot-kos-101b
     - kaynak:: [[F-0057 Tam otonom profil ve dış eylem kapısı]]
     - sade:: Tek ayarla yh kişiye yalnız gerçekten gereken soruları sorar.
     - dosyalar:: motor/yolharitasi/ayar.py, motor/yolharitasi/suzgec.py, tests/test_profil_2b.py
     - efor:: sonnet-medium
     - oncelik:: P3
-  - [ ] **101c** Belge: tasarım ve koşu başvurusu [id:: mot-kos-101c] [dependsOn:: mot-kos-101b] ^mot-kos-101c
+    - kanit:: test 9/9 tests/test_profil_2b.py · paket listesi + yeni test 684 koştu (11 atlanan), tek düşen yeni testin kendi kurgu hatasıydı, düzeltilip dosya yeniden geçti · dosya: motor/yolharitasi/ayar.py, motor/yolharitasi/suzgec.py, tests/test_profil_2b.py · ruff/mypy temiz · korunan yol ve kisi:: kapıları profilde de açık, commit kuralı korunur
+  - [x] **101c** Belge: tasarım ve koşu başvurusu [id:: mot-kos-101c] [dependsOn:: mot-kos-101b] ^mot-kos-101c
     - kaynak:: [[F-0057 Tam otonom profil ve dış eylem kapısı]]
     - sade:: Profil ve dış eylem kuralı belgelerde.
     - dosyalar:: docs/TASARIM.md, skills/yh/reference/kos.md
     - efor:: sonnet-low
     - oncelik:: P3
-- [ ] **102** Makine ayarı ve SSH çekirdeği [id:: mot-kos-102] ^mot-kos-102
+    - kanit:: dosya: docs/TASARIM.md · dosya: skills/yh/reference/kos.md · etkilenen 16 modülde 320 testten biri düşük: tests.test_gizlilik, izlenmeyen tests/test_uzak_2b.py satır 61 ve 67 e-posta bulgusu; bu madde o dosyaya dokunmadı
+- [x] **102** Makine ayarı ve SSH çekirdeği [id:: mot-kos-102] ^mot-kos-102
   - kaynak:: [[F-0060 Uzak makine desteği komutları ve iş yuvalarını SSH ile ikinci makineye]]
   - efor:: sonnet-medium
-- [ ] **103** Aşama 1: uzak komut [id:: mot-kos-103] [dependsOn:: mot-kos-102] ^mot-kos-103
+- [x] **103** Aşama 1: uzak komut [id:: mot-kos-103] [dependsOn:: mot-kos-102] ^mot-kos-103
   - kaynak:: [[F-0060 Uzak makine desteği komutları ve iş yuvalarını SSH ile ikinci makineye]]
   - efor:: sonnet-medium

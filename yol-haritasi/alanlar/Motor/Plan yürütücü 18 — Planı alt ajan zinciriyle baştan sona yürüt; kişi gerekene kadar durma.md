@@ -5,79 +5,92 @@ kod: MOT-KOS
 ---
 # Plan yürütücü (18. parça)
 
-- [ ] **102a** Makine ayarı: kullanıcı düzeyi liste (ad, ssh, kök, çıktı, yuva, yetenek, hesap, yük eşikleri), proje `[kos] makineler` anahtarı; kapalıyken hiç okunmaz, test [id:: mot-kos-102a] ^mot-kos-102a
+- [x] **102a** Makine ayarı: kullanıcı düzeyi liste (ad, ssh, kök, çıktı, yuva, yetenek, hesap, yük eşikleri), proje `[kos] makineler` anahtarı; kapalıyken hiç okunmaz, test [id:: mot-kos-102a] ^mot-kos-102a
   - ust:: mot-kos-102
   - kaynak:: [[F-0060 Uzak makine desteği komutları ve iş yuvalarını SSH ile ikinci makineye]]
   - sade:: İkinci makine bir kez tanımlanır, istenen projede açılır; açılmazsa hiçbir şey değişmez.
   - dosyalar:: motor/yolharitasi/makine.py, tests/test_makine_1a.py
   - efor:: sonnet-medium
   - oncelik:: P2
-- [ ] **102b** SSH çekirdeği: sistem OpenSSH, yalnız anahtar (parola kapalı), PowerShell betiği `-EncodedCommand`, CLIXML süzgeci, komut yalnız kök / çıktı klasöründe, test [id:: mot-kos-102b] [dependsOn:: mot-kos-102a] ^mot-kos-102b
+  - kanit:: test 7/7 tests/test_makine_1a.py · dosya: motor/yolharitasi/makine.py · gizlilik testi 21/21 · ruff/mypy temiz
+- [x] **102b** SSH çekirdeği: sistem OpenSSH, yalnız anahtar (parola kapalı), PowerShell betiği `-EncodedCommand`, CLIXML süzgeci, komut yalnız kök / çıktı klasöründe, test [id:: mot-kos-102b] [dependsOn:: mot-kos-102a] ^mot-kos-102b
   - ust:: mot-kos-102
   - kaynak:: [[F-0060 Uzak makine desteği komutları ve iş yuvalarını SSH ile ikinci makineye]]
   - sade:: Uzak makineye komut güvenli gider; Windows'un tırnak ve gürültü sorunları motorda çözülür.
   - dosyalar:: motor/yolharitasi/uzak_ssh.py, tests/test_uzak_ssh_1b.py
   - efor:: sonnet-medium
   - oncelik:: P2
-- [ ] **102c** `yh makine denetle <ad>`: SSH, git, Python (Mağaza kısayolu sayılmaz), Node, claude kurulu + giriş, yh sürümü, bağımlılıklar; hazır / eksik, salt okur, test [id:: mot-kos-102c] [dependsOn:: mot-kos-102b] ^mot-kos-102c
+  - kanit:: test 11/11 tests/test_uzak_ssh_1b.py · dosya: motor/yolharitasi/uzak_ssh.py · makine testi 7/7 · ruff/mypy temiz
+- [x] **102c** `yh makine denetle <ad>`: SSH, git, Python (Mağaza kısayolu sayılmaz), Node, claude kurulu + giriş, yh sürümü, bağımlılıklar; hazır / eksik, salt okur, test [id:: mot-kos-102c] [dependsOn:: mot-kos-102b] ^mot-kos-102c
   - ust:: mot-kos-102
   - kaynak:: [[F-0060 Uzak makine desteği komutları ve iş yuvalarını SSH ile ikinci makineye]]
   - sade:: Uzak makinenin işe hazır olup olmadığı tek komutla görülür.
   - dosyalar:: motor/yolharitasi/makine.py, motor/yolharitasi/cli.py, tests/test_makine_1c.py
   - efor:: sonnet-medium
   - oncelik:: P2
-- [ ] **102d** `yh makine kur <ad>`: kişiye sorulur; uzakta proje kopyası (`receive.denyCurrentBranch updateInstead`) + çıktı klasörü, yerelde uzak bağlantı + `core.sshCommand` sistem OpenSSH; tekrar çalışınca bozmaz; yönetici gereken adım kişiye, test [id:: mot-kos-102d] [dependsOn:: mot-kos-102c] ^mot-kos-102d
+  - kanit:: makine.py denetle/ayristir/rapor + cli 'yh makine denetle <ad>' (salt okur, Store python sayılmaz); tests/test_makine_1c 7 test + 1a/1b: 25 OK; ruff ve mypy temiz
+- [x] **102d** `yh makine kur <ad>`: kişiye sorulur; uzakta proje kopyası (`receive.denyCurrentBranch updateInstead`) + çıktı klasörü, yerelde uzak bağlantı + `core.sshCommand` sistem OpenSSH; tekrar çalışınca bozmaz; yönetici gereken adım kişiye, test [id:: mot-kos-102d] [dependsOn:: mot-kos-102c] ^mot-kos-102d
   - ust:: mot-kos-102
   - kaynak:: [[F-0060 Uzak makine desteği komutları ve iş yuvalarını SSH ile ikinci makineye]]
   - sade:: Kurulum tek komut; iki kez çalıştırmak zarar vermez.
   - dosyalar:: motor/yolharitasi/makine.py, motor/yolharitasi/cli.py, tests/test_makine_1d.py
   - efor:: sonnet-medium
   - oncelik:: P2
-- [ ] **103a** `yh uzak <makine> -- <komut>`: dal uzağa gider, ayrı çalışma ağacında koşar, log uzak çıktı klasörüne, özet + çıkış kodu geri; ana ağaç ve stash'e dokunulmaz, test [id:: mot-kos-103a] ^mot-kos-103a
+  - kanit:: test 22/22 tests/test_makine_1d.py tests/test_makine_1c.py tests/test_makine_1a.py · dosya: motor/yolharitasi/makine.py · ruff/mypy temiz
+- [x] **103a** `yh uzak <makine> -- <komut>`: dal uzağa gider, ayrı çalışma ağacında koşar, log uzak çıktı klasörüne, özet + çıkış kodu geri; ana ağaç ve stash'e dokunulmaz, test [id:: mot-kos-103a] ^mot-kos-103a
   - ust:: mot-kos-103
   - kaynak:: [[F-0060 Uzak makine desteği komutları ve iş yuvalarını SSH ile ikinci makineye]]
   - sade:: Ağır komut (test, derleme, render) ikinci makinede koşar, sonuç ana makineye gelir.
   - dosyalar:: motor/yolharitasi/uzak.py, motor/yolharitasi/cli.py, tests/test_uzak_2a.py
   - efor:: sonnet-medium
   - oncelik:: P2
-- [ ] **103b** Gizli bilgi kapısı: `.env`, anahtar ve gizlilik taramasına takılan dosya uzağa otomatik gitmez; eksikse kişiye sorulur, test [id:: mot-kos-103b] [dependsOn:: mot-kos-103a] ^mot-kos-103b
+  - kanit:: test 14/14 tests/test_uzak_2a.py · dosya: motor/yolharitasi/uzak.py · ruff/mypy temiz · bağlı 970 testte 1 önceden var (test_surucu_1b kutu, gerçek kutuyu okur)
+- [x] **103b** Gizli bilgi kapısı: `.env`, anahtar ve gizlilik taramasına takılan dosya uzağa otomatik gitmez; eksikse kişiye sorulur, test [id:: mot-kos-103b] [dependsOn:: mot-kos-103a] ^mot-kos-103b
   - ust:: mot-kos-103
   - kaynak:: [[F-0060 Uzak makine desteği komutları ve iş yuvalarını SSH ile ikinci makineye]]
   - sade:: Gizli bilgi kendiliğinden başka makineye kopyalanmaz.
-  - dosyalar:: motor/yolharitasi/uzak.py, tests/test_uzak_2b.py
+  - dosyalar:: motor/yolharitasi/uzak.py, tests/test_uzak_2b.py, motor/yolharitasi/cli.py
   - efor:: sonnet-medium
   - oncelik:: P2
-- [ ] **103c** Madde testi / doğrulaması uzakta: `gerek::` ya da ayardaki komut kalıbıyla, test [id:: mot-kos-103c] [dependsOn:: mot-kos-103b] ^mot-kos-103c
+  - kanit:: test 21/21 tests/test_uzak_2a.py tests/test_uzak_2b.py · dosya: motor/yolharitasi/uzak.py · ruff/mypy temiz
+- [x] **103c** Madde testi / doğrulaması uzakta: `gerek::` ya da ayardaki komut kalıbıyla, test [id:: mot-kos-103c] [dependsOn:: mot-kos-103b] ^mot-kos-103c
   - ust:: mot-kos-103
   - kaynak:: [[F-0060 Uzak makine desteği komutları ve iş yuvalarını SSH ile ikinci makineye]]
   - sade:: Bir maddenin testleri kendiliğinden uzak makinede koşabilir.
   - dosyalar:: motor/yolharitasi/uzak.py, motor/yolharitasi/kos.py, tests/test_uzak_2c.py
   - efor:: sonnet-medium
   - oncelik:: P2
-- [ ] **104** Aşama 2: uzak yuva [id:: mot-kos-104] [dependsOn:: mot-kos-103] ^mot-kos-104
+  - kanit:: uzak.py test_makinesi (gerek:: yetenek / [kos] uzak_komut kalıbı) + test_satiri; kos.py test_satiri uzak satırı ekler; tests/test_uzak_2c 11 test; paket listesi 806 test OK (8 atlandı); ruff + mypy temiz
+- [x] **104** Aşama 2: uzak yuva [id:: mot-kos-104] [dependsOn:: mot-kos-103] ^mot-kos-104
   - kaynak:: [[F-0060 Uzak makine desteği komutları ve iş yuvalarını SSH ile ikinci makineye]]
   - efor:: sonnet-medium
-  - [ ] **104a** `<makine>-yuva-K` oturum adı; `yuva_no` / `oturum_adi` genişler; çakışma kuralı aynı; eski testler bit bit, test [id:: mot-kos-104a] ^mot-kos-104a
+  - [x] **104a** `<makine>-yuva-K` oturum adı; `yuva_no` / `oturum_adi` genişler; çakışma kuralı aynı; eski testler bit bit, test [id:: mot-kos-104a] ^mot-kos-104a
     - kaynak:: [[F-0060 Uzak makine desteği komutları ve iş yuvalarını SSH ile ikinci makineye]]
     - sade:: Uzak iş de sıradan bir yuva sayılır; çakışma kuralları aynı kalır.
     - dosyalar:: motor/yolharitasi/yuva.py, tests/test_uzak_yuva_3a.py
     - efor:: sonnet-medium
     - oncelik:: P2
-  - [ ] **104b** Uzak işçi: dal uzağa → uzak iş ağacında `claude -p` (oturum = yuva adı, hesap makineden) → uzak commit (ana kimlik + `Yh-Makine` izi) → geri çekme → bugünkü birleştirme ve denetim; uzakta yh komutu ve `_durum/` yok, test [id:: mot-kos-104b] [dependsOn:: mot-kos-104a] ^mot-kos-104b
+    - kanit:: test 6/6 tests/test_uzak_yuva_3a.py · paketteki 13 modül + test_makine_1a: 76 test OK (7 atlandı) · dosya: motor/yolharitasi/yuva.py · dosya: tests/test_uzak_yuva_3a.py · ruff/mypy temiz
+    - bulunan:: 1/1
+  - [x] **104b** Uzak işçi: dal uzağa → uzak iş ağacında `claude -p` (oturum = yuva adı, hesap makineden) → uzak commit (ana kimlik + `Yh-Makine` izi) → geri çekme → bugünkü birleştirme ve denetim; uzakta yh komutu ve `_durum/` yok, test [id:: mot-kos-104b] [dependsOn:: mot-kos-104a] ^mot-kos-104b
     - kaynak:: [[F-0060 Uzak makine desteği komutları ve iş yuvalarını SSH ile ikinci makineye]]
     - sade:: Ajan ikinci makinede çalışır; sonucu ana makine alıp birleştirir.
     - dosyalar:: motor/yolharitasi/uzak_yuva.py, motor/yolharitasi/esdongu.py, tests/test_uzak_yuva_3b.py
     - efor:: sonnet-medium
     - oncelik:: P2
-  - [ ] **104c** Makine seçimi: `makine::` / `gerek::` ↔ yetenek; kişi maddesi ve `paralel:: hayir` gitmez; yük koruması kural ucu (süreç adları, GPU sıcaklığı, pil; eşik ayardan), test [id:: mot-kos-104c] [dependsOn:: mot-kos-104b] ^mot-kos-104c
+    - kanit:: test 23/23 tests/test_uzak_yuva_3b.py tests/test_uzak_yuva_3a.py tests/test_esdongu_71c.py · dosya: motor/yolharitasi/uzak_yuva.py · dosya: motor/yolharitasi/esdongu.py · dosya: tests/test_uzak_yuva_3b.py · ruff/mypy temiz
+    - bulunan:: 1/1
+  - [x] **104c** Makine seçimi: `makine::` / `gerek::` ↔ yetenek; kişi maddesi ve `paralel:: hayir` gitmez; yük koruması kural ucu (süreç adları, GPU sıcaklığı, pil; eşik ayardan), test [id:: mot-kos-104c] [dependsOn:: mot-kos-104b] ^mot-kos-104c
     - kaynak:: [[F-0060 Uzak makine desteği komutları ve iş yuvalarını SSH ile ikinci makineye]]
     - sade:: Uygun iş uygun makineye gider; makine meşgulken iş gitmez.
     - dosyalar:: motor/yolharitasi/uzak_yuva.py, tests/test_uzak_yuva_3c.py
     - efor:: sonnet-medium
     - oncelik:: P2
-  - [ ] **104d** Sağlık turu: SSH erişimi, uzak işin canlılığı ve son adım zamanı, süre aşımı; düşen iş sıraya döner, bağlantı koparsa iş yerelde tek başına yeniden koşar, test [id:: mot-kos-104d] [dependsOn:: mot-kos-104c] ^mot-kos-104d
+    - kanit:: test 11/11 tests/test_uzak_yuva_3c.py · test 8/8 tests/test_uzak_yuva_3b.py · dosya: motor/yolharitasi/uzak_yuva.py · ruff/mypy temiz
+  - [x] **104d** Sağlık turu: SSH erişimi, uzak işin canlılığı ve son adım zamanı, süre aşımı; düşen iş sıraya döner, bağlantı koparsa iş yerelde tek başına yeniden koşar, test [id:: mot-kos-104d] [dependsOn:: mot-kos-104c] ^mot-kos-104d
     - kaynak:: [[F-0060 Uzak makine desteği komutları ve iş yuvalarını SSH ile ikinci makineye]]
     - sade:: Uzak iş takılırsa ya da bağlantı koparsa iş kaybolmaz.
     - dosyalar:: motor/yolharitasi/denetci.py, tests/test_uzak_yuva_3d.py
     - efor:: sonnet-medium
     - oncelik:: P2
+    - kanit:: test 70/70 tests/test_uzak_yuva_3d.py + denetci_93a-d + uzak_yuva_3a-c · dosya: motor/yolharitasi/denetci.py · ruff/mypy temiz

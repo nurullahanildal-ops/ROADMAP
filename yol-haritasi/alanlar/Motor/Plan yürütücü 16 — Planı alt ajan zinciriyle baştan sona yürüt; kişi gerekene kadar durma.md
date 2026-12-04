@@ -74,6 +74,6 @@ kod: MOT-KOS
 - [x] **98** Kanal bağlayıcısı [id:: mot-kos-98] [dependsOn:: mot-kos-97] ^mot-kos-98
   - kaynak:: [[F-0056 Soru kutusu ve kanal bağlayıcısı dış ajan soruları telefona taşır]]
   - efor:: sonnet-medium
-- [ ] **99** Belge ve amaç [id:: mot-kos-99] [dependsOn:: mot-kos-98] ^mot-kos-99
+- [x] **99** Belge ve amaç [id:: mot-kos-99] [dependsOn:: mot-kos-98] ^mot-kos-99
   - kaynak:: [[F-0056 Soru kutusu ve kanal bağlayıcısı dış ajan soruları telefona taşır]]
   - efor:: sonnet-low
