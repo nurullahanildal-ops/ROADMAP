@@ -2823,3 +2823,10 @@
 {"zaman": "2026-12-04T12:11:04+03:00", "olay": "commit_gizli", "dosya": ["tests/test_dis_eylem_2a.py"]}
 {"zaman": "2026-12-04T12:11:05+03:00", "olay": "kisi_commit", "ad": "MOT-KOS-105b", "sha": "f3c77e02", "dosya": 2}
 {"zaman": "2026-12-04T12:11:05+03:00", "olay": "kisi_commit", "ad": "MOT-KOS-4", "sha": "e79a77cb", "dosya": 1}
+{"zaman": "2026-12-04T12:11:05+03:00", "olay": "kisi_commit", "ad": "harita notları", "sha": "24896d8c", "dosya": 13}
+{"zaman": "2026-12-04T12:11:24+03:00", "olay": "basla", "id": "mot-kos-105c", "zorla": null, "oturum": "fda43cab-56d6-4e35-bb20-e9bfa3900dd0", "cakisma_onayli": null}
+{"zaman": "2026-12-04T12:18:39+03:00", "olay": "bitti_reddi", "id": "mot-kos-105c", "neden": "testler geçmemiş: 425/426; hata önceden varsa `yh kos onceki-test` ile doğrula, kanıta yalnız maddenin kendi geçen testini yaz (örn. test 9/9)"}
+{"zaman": "2026-12-04T12:29:56+03:00", "olay": "bitti", "id": "mot-kos-105c", "kanit": "dosya: docs/TASARIM.md §30, skills/yh/reference/kos.md, README.md, README.en.md; test_gizlilik kırığı madde dışı (izlenmeyen test_dis_eylem_2a.py)", "tur": ["dosya"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-12-04T12:30:25+03:00", "olay": "kos_kaydet", "id": "mot-kos-105c", "sonuc": "tamam", "ozet": "durum: bitti · Uzak makine kuruluşu, SSH tuzakları, ortak bilgi kuralı TASARIM §30, kos.md, README TR/EN'de yazıldı", "arac": 21, "token": 586013, "girdi": 40, "cache_okuma": 550474, "cache_yazma": 35499, "cikti": 7388, "model": "claude-sonnet-5-5", "skill": [], "kademe": "sonnet-low", "deneme": 1, "isabet": {"onerilen": 10, "okunan": 13, "ortak": 5, "eksik": 8, "okunmayan": 5, "eksik_ornek": [".yolharitasi/testler/mot-kos-105c.txt", "motor/yolharitasi/ayar.py", "motor/yolharitasi/kos.py", "motor/yolharitasi/makine.py", "motor/yolharitasi/uzak.py"]}, "sure": 1140}
+{"zaman": "2026-12-04T12:30:26+03:00", "olay": "devir", "model": "sonnet", "sohbet": "AYNI", "siradaki": "mot-kos-105d"}
+{"zaman": "2026-12-04T12:38:22+03:00", "olay": "ders", "ders": "Commit önerisi yeni biten işin dosyasını eski maddeye veriyo"}

@@ -67,3 +67,4 @@
 - [[Git'e yazan panel komutu harita.json'u yenilemeli]] — Panelde Commit et onaylandı, commit'ler yapıldı ama Koşu sonu (13) ve açık düğme
 - [[Kararsız test maddesinde kök kaynakta dosyalar yalnız test y]] — MOT-KOS-86: işçi yarışı esdongu.py'de düzeltti, madde 'yazma sınırı aşıldı' enge
 - [[Gerçek projede güvenlik taraması sınama verisindeki sahte an]] — ikinci proje yarım hattı 14/20'de durdu: 8 kritik açık; kapatılınca yeniden tara
+- [[Commit önerisi yeni biten işin dosyasını eski maddeye veriyo]] — Koşu sonu commit'i: 105c'nin TASARIM/README değişikliği 113b/136b/KOS-4 iletisin
