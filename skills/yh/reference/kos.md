@@ -180,6 +180,28 @@ biten ilk maddenin `kaydet`inden sonraki `sonraki` `DEVRET` verir (madde yarıda
 bekleyen sorular tek turda (`yh sor bekleyen_sorular`), sonra `yh devir` kartı olduğu gibi. Kişi cevaplayınca `/yh-kos` kaldığı
 yerden sürer.
 
+## Dış eylem ve tam otonom profil (F-0057, MOT-KOS-100–101)
+
+**Dış eylem maddesi:** `tur:: dis_eylem`; ayrıntı alanları `dis_eylem::` (`yayin|paylasim|para|hesap|gonderim`), `hedef::`,
+`tutar::`, `icerik::` (yoksa `sade::`). Onaysızken kapı `kapı: kişi (dış eylem, onay yok)`: koşu maddeyi `[?]` yapar, soru bu
+alanların tam metniyle kutuya düşer (öneri "Bekle"), koşu başka hazır maddeyle sürer. Ön cevap bu kapıyı açmaz. Onay tek
+eylemliktir: komutta harcanır (`onay::` silinir), sonraki eylem yeniden sorulur; onaydan sonra hedef / tutar / içerik değişmişse
+geçmez.
+
+**Kanca (yalnız sürücü işçisi, `YH_KOS_SURUCU=1`; Bash / PowerShell):** `git push` / `send-email`, `gh` yazma komutları, paket ve
+imaj yayını, veri gönderen `curl` / `wget` / `Invoke-RestMethod`, posta ve `scp` onaylı dış eylem maddesi yoksa reddedilir (olay
+`dis_eylem_red`). Onaylı maddede bile bir komutta birden çok dış eylem varsa hiçbiri çalışmaz. Ayar ya da onay okunamazsa red. Ek
+kalıp: `[kurallar] dis_eylem_kaliplari` (düzenli ifade listesi; yerleşiklere eklenir, çıkarmaz). Kanca yalnız kalıba uyanı
+tanır: dışa giden iş yine `tur:: dis_eylem` maddesi olarak yazılır.
+
+**Profil:** `[kurallar] profil = "tam_otonom"` (tek tanınan değer; boş = kapalı). Kişi kategorisi kapısı kalkar, `her_zaman_sor`
+yerine profil listesi geçer (gizli bilgi, silme, dış eylem sözcükleri; listedeki commit kuralı korunur). Öbür sorularda öneri (yoksa
+ilk seçenek) `operator` kararı olarak yazılır ve iş sürer; öneri de seçenek de yoksa ya da madde dış eylemse otonom karar yazılmaz.
+Gece koşusu bekleyen soruda durmaz.
+
+**Kayıt:** kapıdan geçen her onay `dis_eylem_onay` olayıdır; `yh yapilanlar` her birini zaman, madde, karar ve onaylanan metinle
+gösterir. Olay iznin verildiğini kaydeder, komutun sonucunu değil.
+
 ## İkinci ajan (`/yh-ikinci`, F-0022, MOT-KOS-41)
 
 Canlı koşu sürerken kişi seçtiği maddeyi ikinci sohbette yaptırır; koşu durmaz.
