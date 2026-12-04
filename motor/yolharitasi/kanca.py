@@ -334,9 +334,118 @@ def _elle_yazi_kaydet(girdi: dict[str, Any], kok: Path) -> None:
         return
 
 
+# MOT-KOS-100b (F-0057): dışa giden komut kalıpları. Ayardaki `[kurallar] dis_eylem_kaliplari` bunlara eklenir, çıkarmaz.
+DIS_EYLEM_KALIPLARI = (
+    r"(?<![\w.-])git(?:\.exe)?(?:\s+-[Cc]\s+\S+|\s+--?[\w-]+(?:=\S+)?)*\s+(?:push|send-email)(?![\w-])",
+    r"(?<![\w.-])gh(?:\.exe)?\s+(?:pr|issue|release|gist|repo)\s+(?:create|comment|merge|edit|close|delete|upload|review)\b",
+    r"(?<![\w.-])(?:npm|pnpm|yarn|cargo|uv|poetry)(?:\.cmd|\.exe)?\s+publish\b",
+    r"(?<![\w.-])twine(?:\.exe)?\s+upload\b",
+    r"(?<![\w.-])docker(?:\.exe)?\s+push\b",
+    r"(?<![\w.-])(?:curl|wget)(?:\.exe)?\s.*?(?<!\S)(?:(?:-X\s*|--request[\s=]+|--method=)(?i:post|put|patch|delete)\b"
+    r"|-[a-zA-Z]*[dFT]|--data[\w-]*|--form[\w-]*|--json|--upload-file|--post-(?:data|file))",
+    r"(?i)(?<![\w.-])(?:invoke-restmethod|invoke-webrequest|irm|iwr)\s.*?-method\s+(?:post|put|patch|delete)\b",
+    r"(?i)(?<![\w.-])(?:send-mailmessage|sendmail|scp)(?:\.exe)?\s",
+)
+_KABUKLAR = ("bash", "sh", "zsh", "pwsh", "powershell", "cmd")
+
+
+def _dis_parcalar(komut: str, derinlik: int = 0) -> list[str]:
+    """Komutu tek tek komutlara böler. Boşluklu tırnaklı metin (mesaj, açıklama) taranmaz; `bash -c "…"` içi taranır."""
+    from . import koruma
+
+    sonuc: list[str] = []
+    ters = chr(92)  # satır sonu ters bölüsü: devam eden satır tek komuttur
+    for k in koruma._komutlar(komut.replace(ters + "\r\n", " ").replace(ters + "\n", " ")):
+        kabuk = any(s.lstrip("$(").replace(ters, "/").split("/")[-1].lower().removesuffix(".exe") in _KABUKLAR for s in k)
+        simgeler: list[str] = []
+        for s in k:
+            if not s.startswith(('"', "'")):
+                simgeler.append(s)
+                continue
+            ic = s[1:-1]
+            if not re.search(r"\s", ic):
+                simgeler.append(ic)
+                continue
+            simgeler.append('""')
+            if kabuk and derinlik < 3:
+                sonuc += _dis_parcalar(ic, derinlik + 1)
+        sonuc.append(" ".join(simgeler))
+    return sonuc
+
+
+# MOT-KOS-109: komut olay günlüğüne yazılır, günlük depoya girebilir; gizli değer biçimleri önce `***` olur.
+_KOMUT_GIZLI = (
+    re.compile(r"(?i)(\b(?:authorization|cookie|x-api-key)\s*:\s*)[^\"'\r\n]+"),
+    re.compile(r"(?i)(\b(?:bearer|basic)\s+)[A-Za-z0-9._~+/=-]{8,}"),
+    re.compile(r"(\b[a-zA-Z][\w+.-]*://)[^/\s\"']+(?=@)"),
+    re.compile(r"((?<!\S)(?:-u|--user|--password|--token|--api-key|-p(?=\s))(?:\s+|=))(\"[^\"]*\"|'[^']*'|\S+)"),
+    re.compile(r"(?i)([\w-]*(?:password|passwd|parola|secret|token|api[_-]?key)[\w-]*[\"']?\s*[:=]\s*[\"']?)[^\s\"'&,;}]+"),
+)
+KOMUT_AZAMI = 500
+
+
+def _komut_kaydi(komut: str) -> str:
+    """Kayda girecek komut: maskeli, tek satır, en çok KOMUT_AZAMI karakter. Maske kısaltmadan önce uygulanır."""
+    from .guvenlik_paket import maskele
+
+    for kalip in _KOMUT_GIZLI:
+        komut = kalip.sub(lambda a: f"{a[1]}***", komut)
+    komut = " ".join(maskele(komut).split())
+    return komut if len(komut) <= KOMUT_AZAMI else komut[: KOMUT_AZAMI - 1] + "…"
+
+
+def _dis_eylem_maddesi(ayar: Any) -> Any:
+    """Bu işçinin yürüttüğü madde `tur:: dis_eylem` ve kişi onaylıysa o madde, değilse None."""
+    from . import is_agaci, kos, sira
+    from .harita import Harita
+
+    if ayar.is_agaci:
+        kimlik = (is_agaci.isaret_oku(ayar.is_agaci) or {}).get("kod")
+    else:
+        canli = kos.canli_oku(ayar).get("madde")
+        kimlik = canli.get("id") if isinstance(canli, dict) else None
+    if not kimlik:
+        return None
+    m = Harita.yukle(ayar).madde(str(kimlik))
+    return m if sira.dis_eylem(m) and sira.onayli(m) else None
+
+
+def _dis_eylem_nedeni(kok: Path, komut: str) -> str | None:
+    """MOT-KOS-100b: sürücünün işçisi dış eylem kalıbına uyan komutu onaysız çalıştıramaz. Kapalı kalır: ayar, kalıp ya da
+    onay okunamazsa komut reddedilir."""
+    if os.environ.get("YH_KOS_SURUCU") != "1":
+        return None
+    try:
+        ayar = yukle(kok)
+        ek = ayar.ham.get("kurallar", {}).get("dis_eylem_kaliplari", [])
+        if not isinstance(ek, list) or not all(isinstance(k, str) and k.strip() for k in ek):
+            raise ValueError("[kurallar] dis_eylem_kaliplari boş olmayan yazılardan liste olmalı")
+        kaliplar = [re.compile(k) for k in (*DIS_EYLEM_KALIPLARI, *ek)]
+        parcalar = _dis_parcalar(komut)
+        sayi = sum(1 for p in parcalar if any(k.search(p) for k in kaliplar))
+        if not sayi:
+            return None
+        m = _dis_eylem_maddesi(ayar)
+        if m is not None and sayi > 1:  # onay harcanmaz: komut ayrılıp tek eylemle yeniden denenir
+            return "yh: tek onay tek dış eylem (F-0057); komutta birden çok dış eylem var, hiçbiri çalışmadı. Ayır."
+        if m is not None:
+            from . import olay, onaytur
+
+            if onaytur.dis_onay_kullan(ayar, m.id):  # MOT-KOS-100c: onay bu komuta harcanır
+                olay.yaz(ayar.durum_dizini, "dis_eylem_komut", id=m.id, komut=_komut_kaydi(komut))  # MOT-KOS-109
+                return None
+    except Exception as e:  # noqa: BLE001 — kapı okunamıyorsa açılmaz
+        return f"yh: dış eylem kapısı denetlenemedi ({type(e).__name__}: {e}); komut çalışmaz."[:400]
+    return (
+        "yh: dış eylem (yayın, paylaşım, para, hesap, gönderim) kişi onayı olmadan çalışmaz (F-0057). Komutu başka "
+        'yoldan deneme; `yh sor --kisiye "<hedef ve içerik>" --dugum KOD` ile sor ve dur.'
+    )
+
+
 def git(girdi: dict[str, Any]) -> dict[str, Any] | None:
     """PreToolUse (Bash / PowerShell), MOT-KOS-50b (K-0141): yh projesinde paylaşılan çalışma ağacını geri alan ya da
-    silen git komutu (stash, checkout --, restore, reset --hard, clean -f) reddedilir; güvenli yol söylenir."""
+    silen git komutu (stash, checkout --, restore, reset --hard, clean -f) reddedilir; güvenli yol söylenir.
+    MOT-KOS-100b: işçinin onaysız dış eylem komutu da burada reddedilir."""
     from . import koruma
 
     if girdi.get("tool_name") not in (None, "Bash", "PowerShell"):
@@ -346,13 +455,15 @@ def git(girdi: dict[str, Any]) -> dict[str, Any] | None:
     komut = ti.get("command") if isinstance(ti, dict) else None
     if kok is None or not isinstance(komut, str):
         return None
-    neden = koruma.red_nedeni(komut)
+    olay_adi, neden = "git_red", koruma.red_nedeni(komut)
+    if not neden:
+        olay_adi, neden = "dis_eylem_red", _dis_eylem_nedeni(kok, komut)
     if not neden:
         return None
     try:
         from . import olay
 
-        olay.yaz(yukle(kok).durum_dizini, "git_red", komut=komut[:200], surucu=bool(os.environ.get("YH_KOS_SURUCU")))
+        olay.yaz(yukle(kok).durum_dizini, olay_adi, komut=_komut_kaydi(komut)[:200], surucu=bool(os.environ.get("YH_KOS_SURUCU")))
     except Exception:  # noqa: BLE001 — olay yazılamasa da red geçerli
         pass
     return {
