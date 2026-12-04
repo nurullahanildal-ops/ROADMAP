@@ -164,6 +164,29 @@ def soru_alanlari_yaz(ayar: Ayar, kimlik: str, soru: str, secenekler: list[str],
         mm = Harita.yukle(ayar).madde(kimlik)
         alan_yaz(mm.alan.satirlar, mm, ad, deger, coklu)
         not_yaz(mm.alan.yol, mm.alan.satirlar)
+    kutuya_yaz(ayar, kimlik, soru, secenekler, oneri)
+
+
+def kutuya_yaz(ayar: Ayar, kimlik: str, soru: str, secenekler: list[str], oneri: str) -> dict[str, Any] | None:
+    """Maddeye yazılan her kişi sorusunu ortak soru kutusuna da yazar (MOT-KOS-97c): süzgeç, kapı ve koşu durma soruları.
+    Kutu tam iki şık ister: öneri + sıradaki ilk başka şık. Soru boşsa (kapı / koşu sorusu sorun başlığında) maddeden kurulur.
+    Kutu yazılamazsa soru yine maddede durur; hata soruyu düşürmez, olaya yazılır."""
+    from . import kutu
+
+    try:
+        m = Harita.yukle(ayar).madde(kimlik)
+        sik: list[str] = []
+        for x in [oneri, *secenekler]:
+            x = x.strip()
+            if x and x not in sik:
+                sik.append(x)
+        if len(sik) < 2:
+            return None
+        metin = soru.strip() or f"{m.kod} {_kisa(m.deger('sade') or m.baslik, 90)}: koşu bu işi yapsın mı; onaylıyor musun?"
+        return kutu.ekle(ayar.kok.name, ayar.kok, metin, sik[:2], sik[0], madde=m.kod, ajan="yh")
+    except Exception as e:  # noqa: BLE001  kutu soruyu düşürmez
+        olay.yaz(ayar.durum_dizini, "kutu_hata", id=kimlik or None, hata=str(e)[:120])
+        return None
 
 
 def tamamla(secenekler: list[str], oneri: str = "") -> tuple[list[str], str]:

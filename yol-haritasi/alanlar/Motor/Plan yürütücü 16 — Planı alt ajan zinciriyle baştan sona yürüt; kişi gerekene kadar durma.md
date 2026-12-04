@@ -47,7 +47,7 @@ kod: MOT-KOS
   - bulundu:: mot-kos-93b
   - oncelik:: P3
   - kanit:: test 9/9 tests/test_esdongu_71c.py (5 yeni: başta+iş sürerken tur, kapalı, tur hatası, ölü yuva gerçek turla temizlenir, işçi pid yuvaya yazılır) · etkilenen 229 test OK (2 skip) · dosya: motor/yolharitasi/esdongu.py · dosya: motor/yolharitasi/kos.py · ruff/mypy temiz
-- [ ] **97** Soru kutusu [id:: mot-kos-97] ^mot-kos-97
+- [x] **97** Soru kutusu [id:: mot-kos-97] ^mot-kos-97
   - kaynak:: [[F-0056 Soru kutusu ve kanal bağlayıcısı dış ajan soruları telefona taşır]]
   - efor:: sonnet-medium
   - [x] **97a** Kutu biçimi ve kaydı: her kişi sorusu ortak kutuda tek JSON satırı (proje, kök, ajan, madde, soru, öneri, iki şık, serbest metin izni, zaman, durum), test [id:: mot-kos-97a] ^mot-kos-97a
@@ -64,12 +64,13 @@ kod: MOT-KOS
     - efor:: sonnet-medium
     - oncelik:: P1
     - kanit:: yh kutu [--json] eklendi (kutu.komut, cli AYARSIZ kutu); tests.test_kutu_1b + 1a + test_cli_esleme 21 test OK; ruff + mypy temiz
-  - [ ] **97c** Süzgeç, kapı ve koşu durma soruları kutuya yazar, test [id:: mot-kos-97c] [dependsOn:: mot-kos-97b] ^mot-kos-97c
+  - [x] **97c** Süzgeç, kapı ve koşu durma soruları kutuya yazar, test [id:: mot-kos-97c] [dependsOn:: mot-kos-97b] ^mot-kos-97c
     - kaynak:: [[F-0056 Soru kutusu ve kanal bağlayıcısı dış ajan soruları telefona taşır]]
     - sade:: yh'nin sorduğu her soru kendiliğinden kutuya düşer.
     - dosyalar:: motor/yolharitasi/suzgec.py, tests/test_kutu_1c.py
     - efor:: sonnet-medium
     - oncelik:: P1
+    - kanit:: test 400/400 (paket listesi) + tests/test_kutu_1c.py 4/4 · dosya: motor/yolharitasi/suzgec.py · ruff/mypy temiz
 - [ ] **98** Kanal bağlayıcısı [id:: mot-kos-98] [dependsOn:: mot-kos-97] ^mot-kos-98
   - kaynak:: [[F-0056 Soru kutusu ve kanal bağlayıcısı dış ajan soruları telefona taşır]]
   - efor:: sonnet-medium
