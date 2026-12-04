@@ -1558,7 +1558,8 @@ aşarsa `yh kos kaydet` sonuna UYARI satırı yazar ve olaya `tavan` alanını k
   koşar. Seçim, harita, kayıt ve karar yalnız ana makinede kalır; uzak makine yalnız iş yapar.
 - **Tanım:** makineler kişinin `~/.yolharitasi/makineler.toml` dosyasındadır (`[[makine]]`: `ad`, `ssh`, `kok`, `cikti`, `yuva`,
   `yetenek`, `hesap`, `[makine.yuk]` eşikleri). Proje yalnız `[kos] makineler` ile açar; anahtar yoksa dosya okunmaz, davranış
-  bit bit aynı. Depoda kişiye özel değer yok.
+  bit bit aynı. Depoda kişiye özel değer yok. `yuva = 0`: makine açık kalır (`yh uzak`, test) ama ajan yuvası almaz; kokpit
+  "Laptopta başlat" reddeder (uzak ajan istemi 4 KB üstünde takılırken kapalı tutulur, MOT-KOS-117).
 - **Komut:** `yh uzak <makine> -- <komut>`: yerel HEAD uzağa `yh/uzak/<ad>` dalına itilir (force yok), uzakta ayrı iş ağacı
   açılır, komut orada koşar, tam günlük `<çıktı>/<ad>.log`, çıkış kodu + son satırlar geri gelir, iş ağacı kaldırılır.
   Yalnız commit'lenmiş HEAD gider; yerel ağaç, stash ve commit'siz iş gitmez.
