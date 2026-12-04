@@ -38,6 +38,7 @@ planlar = "docs/*.md"
 
 [kos]
 limit_basta = true  # yeni sohbette her hesabın limiti bir kez okunur
+makineler = ["laptop"]  # kişi kararı 2026-12-04: uzak yuva açık (K-0274 "sonra açılır")
 # Bağlam penceresi: kesin değer için baglam_token; yoksa model adına göre tahmin (yüzde "tahmin" diye işaretlenir).
 # baglam_token = 1000000
 
