@@ -276,8 +276,49 @@ def ayristir(cikti: str) -> list[Bulgu]:
     return sonuc
 
 
-def denetle(m: Makine, calistir: Any = None) -> list[Bulgu]:
-    """Makineyi salt okur denetle. SSH kurulamazsa ilk bulgu `ssh` eksik, ötekiler 'bağlanılamadı'."""
+def yerel_claude_surumu(calistir: Any = None) -> str | None:
+    """Yerel `claude --version` çıktısı (105h); claude yoksa ya da koşmazsa None."""
+    import shutil
+    import subprocess
+
+    if calistir is not None:
+        v = calistir()
+        return str(v) if v else None
+    yol = shutil.which("claude")
+    if not yol:
+        return None
+    try:
+        s = subprocess.run([yol, "--version"], capture_output=True, text=True, encoding="utf-8",
+                           errors="replace", timeout=30, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+    except (OSError, subprocess.SubprocessError):
+        return None
+    if s.returncode != 0:
+        return None
+    return s.stdout.strip() or None
+
+
+def claude_karsilastir(bulgular: list[Bulgu], yerel: str | None) -> list[Bulgu]:
+    """MOT-KOS-105h: uzak claude yerelden eskiyse eksik say. Eski sürümde model takma adı (opus, sonnet)
+    başka modele çözülür; ajan uzakta yerelden farklı modelle koşar. Sürüm okunamazsa bulgu aynen kalır."""
+    ys = _surum_ayikla(yerel or "")
+    if ys is None:
+        return bulgular
+    sonuc: list[Bulgu] = []
+    for b in bulgular:
+        us = _surum_ayikla(b.ayrinti) if b.ad == "claude" and b.tamam else None
+        if us is not None and us < ys:
+            ys_m, us_m = ".".join(map(str, ys)), ".".join(map(str, us))
+            b = Bulgu(b.ad, False, f"uzak {us_m} < yerel {ys_m}: model takma adı başka modele gider (uzakta `claude update`)")
+        elif us is not None:
+            b = Bulgu(b.ad, True, f"{b.ayrinti} (yerel {'.'.join(map(str, ys))})")
+        sonuc.append(b)
+    return sonuc
+
+
+def denetle(m: Makine, calistir: Any = None, yerel_claude: str | None = None) -> list[Bulgu]:
+    """Makineyi salt okur denetle. SSH kurulamazsa ilk bulgu `ssh` eksik, ötekiler 'bağlanılamadı'.
+    Uzak claude sürümü yerelle karşılaştırılır (105h): `yerel_claude` verilmezse gerçek koşuda (`calistir` yok)
+    yerelde `claude --version` sorulur; sahte çalıştırıcıyla (test) karşılaştırma yapılmaz."""
     from . import uzak_ssh
 
     # Kurulumdan önce de çalışsın: kök yokken `uzak_ssh.calistir`ın `Set-Location` öneki betiği düşürüyor,
@@ -287,7 +328,9 @@ def denetle(m: Makine, calistir: Any = None) -> list[Bulgu]:
     if not s.tamam and not any(x.startswith("YH|") for x in s.cikti.splitlines()):
         neden = uzak_ssh.hata_ozeti(s.hata, s.cikti, s.kod)
         return [Bulgu("ssh", False, neden)] + [Bulgu(k, False, "bağlanılamadı") for k in KONTROLLER[1:]]
-    return ayristir(s.cikti)
+    if yerel_claude is None and calistir is None:
+        yerel_claude = yerel_claude_surumu()
+    return claude_karsilastir(ayristir(s.cikti), yerel_claude)
 
 
 def rapor(m: Makine, bulgular: list[Bulgu]) -> str:
@@ -331,6 +374,7 @@ def kur_plani(m: Makine) -> list[str]:
         s.append(f"uzakta çıktı klasörü: {m.cikti}")
     s.append(f"yerelde git uzak bağlantısı `{m.ad}` -> {uzak_url(m)}")
     s.append(f"yerelde `core.sshCommand` = {SSH_KOMUTU} (sistem OpenSSH)")
+    s.append(f"uzak depo boşsa ilk itme: yerel HEAD -> `{m.ad}` (uzağın çalışılan dalı; yalnız commit'lenmiş iş gider)")
     return s
 
 
@@ -370,6 +414,10 @@ else {
   }
   & $g.Source -C $kok config receive.denyCurrentBranch updateInstead *> $null
   if ($LASTEXITCODE -eq 0) { Say ayar ok 'receive.denyCurrentBranch=updateInstead' } else { Say ayar hata 'git config basarisiz' }
+  & $g.Source -C $kok rev-parse --verify -q HEAD *> $null
+  $icerik = if ($LASTEXITCODE -eq 0) { 'var' } else { 'bos' }
+  $dal = (& $g.Source -C $kok symbolic-ref --short -q HEAD 2>$null)
+  Say icerik $icerik $dal
 }
 """
     return ust + alt
@@ -388,7 +436,11 @@ _ADIM_AD = {
     "git": "uzak git",
     "depo": "uzak depo",
     "ayar": "uzak depo ayarı",
+    "icerik": "uzak depo içeriği",
+    "ilk-itme": "ilk itme (uzak kök dolar)",
 }
+
+_DAL_ADI = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._/-]{0,100}$")
 
 
 def _uzak_calistir(m: Makine, betik: str) -> Any:
@@ -441,7 +493,8 @@ def _yerel_git(kok: Path, argv: list[str]) -> tuple[int, str]:
         )
     except (OSError, subprocess.TimeoutExpired) as e:
         return 1, str(e)
-    return p.returncode, (p.stdout or "").strip()
+    # Başarısızlıkta neden stderr'dadır (git push); 105i ilk itme hatasını kişiye göstersin.
+    return p.returncode, ((p.stdout or "") if p.returncode == 0 else (p.stderr or p.stdout or "")).strip()
 
 
 def _uzak_adimlar(m: Makine, calistir: Any) -> list[Adim]:
@@ -457,7 +510,10 @@ def _uzak_adimlar(m: Makine, calistir: Any) -> list[Adim]:
         if len(p) != 4 or p[1] not in _ADIM_AD:
             continue
         d = {"ok": "yapildi"}.get(p[2], p[2])
-        if p[1] == "git" and d == "yok":
+        if p[1] == "icerik":
+            # 105i: uzak deponun commit'i var mı + çalışılan dalı; ilk itme buna göre yapılır.
+            sonuc.append(Adim("icerik", "bos" if p[2] == "bos" else "var", p[3].strip()))
+        elif p[1] == "git" and d == "yok":
             sonuc.append(Adim("git", "kisiye", "uzakta git kurulu değil"))
         else:
             sonuc.append(Adim(p[1], d if d in ("olustu", "var", "yapildi", "hata") else "hata", p[3].strip()))
@@ -501,7 +557,34 @@ def kur(m: Makine, yerel: Path, calistir: Any = None, git: Any = None, ssh_var: 
     if any(a.durum in ("hata", "kisiye") for a in uzak):
         return uzak
     var = Path(SISTEM_SSH).is_file() if ssh_var is None else ssh_var
-    return uzak + _yerel_adimlar(m, yerel, git or _yerel_git, var)
+    icerik = next((a for a in uzak if a.ad == "icerik"), None)
+    sonuc = [a for a in uzak if a.ad != "icerik"]
+    g = git or _yerel_git
+    yerel_a = _yerel_adimlar(m, yerel, g, var)
+    sonuc += yerel_a
+    if icerik is not None and not any(a.durum in ("hata", "kisiye") for a in yerel_a):
+        sonuc.append(_ilk_itme(m, yerel, g, icerik))
+    return sonuc
+
+
+def _ilk_itme(m: Makine, yerel: Path, git: Any, icerik: Adim) -> Adim:
+    """MOT-KOS-105i: kurulumdan sonra uzak kök boş kalmasın. Uzak depoda commit yoksa yerel HEAD uzağın çalışılan
+    dalına itilir; `updateInstead` çalışma ağacını doldurur. Commit varsa itilmez (uzaktaki işin üstüne yazılmaz)."""
+    if icerik.durum != "bos":
+        return Adim("ilk-itme", "var", f"uzak depoda commit var ({icerik.ayrinti or 'dal ?'}); itilmedi")
+    dal = icerik.ayrinti.strip()
+    if not _DAL_ADI.match(dal) or ".." in dal:
+        return Adim("ilk-itme", "hata", f"uzak çalışılan dal okunamadı ({dal or 'boş'})")
+    k, c = git(yerel, ["rev-parse", "--verify", "-q", "HEAD"])
+    if k != 0:
+        return Adim("ilk-itme", "hata", "yerelde commit yok; önce commit, sonra bu komutu yeniden çalıştır")
+    k, c = git(yerel, ["push", m.ad, f"HEAD:refs/heads/{dal}"])
+    if k != 0:
+        son = (c or "git push başarısız").strip().splitlines()
+        return Adim("ilk-itme", "hata", f"itilemedi: {son[-1][:160] if son else 'git push başarısız'}")
+    k, c = git(yerel, ["status", "--porcelain"])
+    ek = " · commit'lenmemiş yerel değişiklik gitmedi" if k == 0 and c.strip() else ""
+    return Adim("ilk-itme", "yapildi", f"HEAD -> {m.ad}/{dal}{ek}")
 
 
 _KISIYE = {
