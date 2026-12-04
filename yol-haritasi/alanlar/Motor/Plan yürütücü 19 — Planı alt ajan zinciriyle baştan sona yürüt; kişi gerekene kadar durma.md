@@ -16,10 +16,10 @@ kod: MOT-KOS
 - [ ] **105** Görünüm, disk, belge, sınama [id:: mot-kos-105] [dependsOn:: mot-kos-104] ^mot-kos-105
   - kaynak:: [[F-0060 Uzak makine desteği komutları ve iş yuvalarını SSH ile ikinci makineye]]
   - efor:: sonnet-low
-  - [ ] **105a** `yh ikinci KOD --makine <ad>`, şerit simülasyonu uzak yuvaları gösterir, kokpit "Ajan başlat" makine seçimi, test [id:: mot-kos-105a] ^mot-kos-105a
+  - [x] **105a** `yh ikinci KOD --makine <ad>`, şerit simülasyonu uzak yuvaları gösterir, kokpit "Ajan başlat" makine seçimi, test [id:: mot-kos-105a] ^mot-kos-105a
     - kaynak:: [[F-0060 Uzak makine desteği komutları ve iş yuvalarını SSH ile ikinci makineye]]
     - sade:: Kişi işi hangi makinede başlatacağını seçer ve görür.
-    - dosyalar:: motor/yolharitasi/ikinci.py, motor/yolharitasi/serit.py, motor/yolharitasi/harita_sayfa.py, tests/test_uzak_gorunum_4a.py
+    - dosyalar:: motor/yolharitasi/ikinci.py, motor/yolharitasi/serit.py, motor/yolharitasi/harita_sayfa.py, tests/test_uzak_gorunum_4a.py, commands/yh-ikinci.md, eklenti/yh-harita/extension.js, harita/harita.html, harita/kokpit.js, motor/yolharitasi/cli.py, motor/yolharitasi/haritaveri.py
     - efor:: sonnet-medium
     - oncelik:: P2
     - soru:: MOT-KOS-105a'nın kalanı (--makine bayrağı, Ajan başlat'ta makine seçimi) madde listesinde olmayan cli.py, kokpit.js, harita.html, extension.js, haritaveri.py ve commands/yh-ikinci.md dosyalarını gerektiriyor; bu dosyalarda başka commit'siz değişiklik de olabilir. --makine ile iş uzakta nasıl başlasın?
@@ -28,12 +28,19 @@ kod: MOT-KOS
     - secenek:: Dosyaları ekle; --makine yalnız uygunluk denetimi yapar, iş bu sohbette yerelde başlar
     - oneri:: Dosyaları ekle; --makine maddeye makine:: yazar ve açık bırakır, sürücü yuvası alır (yerel yuva 1 de alabilir)
     - karar:: K-0268
+    - kanit:: test 1435/1435 (3 atlanan dahil koşu OK) tests/test_uzak_gorunum_4a.py · dosya: motor/yolharitasi/ikinci.py · kişi: K-0268 · ruff/mypy temiz
   - [ ] **105b** Disk: iş ağaçları ve çıktılar isteğe bağlı uzak çıktı klasörüne, test [id:: mot-kos-105b] [dependsOn:: mot-kos-105a] ^mot-kos-105b
     - kaynak:: [[F-0060 Uzak makine desteği komutları ve iş yuvalarını SSH ile ikinci makineye]]
     - sade:: Ana makinenin dolan diski rahatlar.
     - dosyalar:: motor/yolharitasi/is_agaci.py, motor/yolharitasi/uzak.py, tests/test_uzak_disk_4b.py
     - efor:: sonnet-medium
     - oncelik:: P2
+    - soru:: MOT-KOS-105b: uzak makinede açılan iş ağaçları ve günlükler zaten oradaki çıktı klasöründe. Ana makinenin diskini rahatlatmak için kalan iş yereldeki iş ağaçları ve çıktılar; ana makine uzak klasöre doğrudan yazamıyor. Nasıl yapılsın?
+    - secenek:: Ayarla verilen klasöre taşı: yerel iş ağaçları senin gösterdiğin yerde açılır (ikinci disk ya da senin kurduğun ağ paylaşımı); öntanım kapalı, bir şey silinmez
+    - secenek:: SSH ile aktar: seçtiğin yerel çıktılar uzak çıktı klasörüne kopyalanır, doğrulanınca yerelden silinir (cli.py de gerekir)
+    - secenek:: Yeni kod yok: uzaktaki işlerin orada kalması yeterli; yalnız bunu sınayan test yazılıp madde kapatılsın
+    - oneri:: Ayarla verilen klasöre taşı: yerel iş ağaçları senin gösterdiğin yerde açılır (ikinci disk ya da senin kurduğun ağ paylaşımı); öntanım kapalı, bir şey silinmez
+    - karar:: K-0269
   - [ ] **105c** Belge: tasarım belgesinde yeni bölüm, koşu başvurusu, README iki dil; Windows SSH tuzakları; ortak bilgi kararı [id:: mot-kos-105c] [dependsOn:: mot-kos-105b] ^mot-kos-105c
     - kaynak:: [[F-0060 Uzak makine desteği komutları ve iş yuvalarını SSH ile ikinci makineye]]
     - sade:: Uzak makinenin kuruluşu ve kuralları tek yerde yazılı.

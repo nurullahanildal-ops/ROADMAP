@@ -2785,3 +2785,30 @@
 {"zaman": "2026-12-04T11:11:51+03:00", "olay": "kisi_commit", "ad": "MOT-KOS-99a", "sha": "8ec2fbac", "dosya": 1}
 {"zaman": "2026-12-04T11:11:51+03:00", "olay": "kisi_commit", "ad": "MOT-KOS-99b", "sha": "9452353f", "dosya": 1}
 {"zaman": "2026-12-04T11:11:51+03:00", "olay": "kisi_commit", "ad": "MOT-SRG-8", "sha": "4eee7be0", "dosya": 1}
+{"zaman": "2026-12-04T11:11:51+03:00", "olay": "kisi_commit", "ad": "harita notları", "sha": "0ee1d45e", "dosya": 27}
+{"zaman": "2026-12-04T11:16:16+03:00", "olay": "kos_devret", "pid": 42756, "azami": 100, "kip": "kos"}
+{"zaman": "2026-12-04T11:16:16+03:00", "olay": "kos_sur_basla", "kip": "kos"}
+{"zaman": "2026-12-04T11:16:18+03:00", "olay": "basla", "id": "mot-kos-105a", "zorla": null, "oturum": null, "cakisma_onayli": null}
+{"zaman": "2026-12-04T11:16:18+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261204-111618", "sha": "c752ea5680", "neden": "MOT-KOS-105a öncesi"}
+{"zaman": "2026-12-04T11:31:41+03:00", "olay": "bitti", "id": "mot-kos-105a", "kanit": "test 1435/1435 (3 atlanan dahil koşu OK) tests/test_uzak_gorunum_4a.py · dosya: motor/yolharitasi/ikinci.py · kişi: K-0268 · ruff/mypy temiz", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-12-04T11:31:50+03:00", "olay": "kos_genislet", "id": "mot-kos-105a", "dosyalar": ["commands/yh-ikinci.md", "eklenti/yh-harita/extension.js", "harita/harita.html", "harita/kokpit.js", "motor/yolharitasi/cli.py", "motor/yolharitasi/haritaveri.py"]}
+{"zaman": "2026-12-04T11:31:50+03:00", "olay": "kos_kaydet", "id": "mot-kos-105a", "sonuc": "tamam", "ozet": "yazma sınırı genişletildi: commands/yh-ikinci.md, eklenti/yh-harita/extension.js, harita/harita.html, harita/kokpit.js, motor/yolharitasi/cli.py, motor/yolharitasi/haritaveri.py. durum: bitti · Kişi artık işi hangi makinede yapılacağını seçebiliyor ve uzak yuvaları görüyor; seçilen iş açık kalıp koşu sırasında alınıyor", "arac": 16, "token": 844254, "girdi": 28, "cache_okuma": 765099, "cache_yazma": 79127, "cikti": 13575, "model": "claude-haiku-5-5,claude-sonnet-5-5", "skill": [], "kademe": "sonnet-medium", "deneme": 1, "isabet": {"onerilen": 8, "okunan": 22, "ortak": 6, "eksik": 16, "okunmayan": 2, "eksik_ornek": [".claude/skills/mot-kos/SKILL.md", "harita/harita.html", "harita/kokpit.js", "motor/yolharitasi/bicim.py", "motor/yolharitasi/cli.py"]}, "sure": 932}
+{"zaman": "2026-12-04T11:31:50+03:00", "olay": "kos_sur_tur", "id": "mot-kos-105a", "sonuc": "TAMAM"}
+{"zaman": "2026-12-04T11:31:57+03:00", "olay": "kos_sur_bitti", "neden": "motor kodu değişti: sürücü yeni süreçte yeniden başlıyor"}
+{"zaman": "2026-12-04T11:31:57+03:00", "olay": "kos_devret", "pid": 34824, "azami": 99, "kip": "kos"}
+{"zaman": "2026-12-04T11:31:58+03:00", "olay": "kos_sur_basla", "kip": "kos"}
+{"zaman": "2026-12-04T11:32:05+03:00", "olay": "basla", "id": "mot-kos-105b", "zorla": null, "oturum": null, "cakisma_onayli": null}
+{"zaman": "2026-12-04T11:32:06+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261204-113205", "sha": "86bf98d388", "neden": "MOT-KOS-105b öncesi"}
+{"zaman": "2026-12-04T11:32:43+03:00", "olay": "soru", "id": "mot-kos-105b", "neden": "kapsam dışı"}
+{"zaman": "2026-12-04T11:32:51+03:00", "olay": "kos_kaydet", "id": "mot-kos-105b", "sonuc": "soru", "ozet": "durum: soru · yerel disk için yöntem seçimi kişiye soruldu; kod yazılmadı", "arac": 6, "token": 183610, "girdi": 10, "cache_okuma": 140203, "cache_yazma": 43397, "cikti": 4493, "model": "claude-haiku-5-5,claude-sonnet-5-5", "skill": [], "kademe": "sonnet-medium", "deneme": 1, "isabet": {"onerilen": 9, "okunan": 6, "ortak": 2, "eksik": 4, "okunmayan": 7, "eksik_ornek": [".claude/skills/mot-kos/SKILL.md", "motor/yolharitasi/makine.py", "motor/yolharitasi/uzak_ssh.py", "motor/yolharitasi/uzak_yuva.py"]}, "sure": 47}
+{"zaman": "2026-12-04T11:32:51+03:00", "olay": "kos_sur_tur", "id": "mot-kos-105b", "sonuc": "DUR"}
+{"zaman": "2026-12-04T11:33:00+03:00", "olay": "kos_sur_bitti", "neden": "DUR kişi: 1 soru bekliyor · 3 madde atlandı (yh sor bekleyen_sorular)"}
+{"zaman": "2026-12-04T11:59:58+03:00", "olay": "karar", "karar": "K-0269", "id": "mot-kos-105b", "kaynak": "kisi", "kapsam": "madde"}
+{"zaman": "2026-12-04T11:59:58+03:00", "olay": "cevap", "id": "mot-kos-105b", "karar": "K-0269", "ayni": null}
+{"zaman": "2026-12-04T12:00:56+03:00", "olay": "commit_gizli", "dosya": ["tests/test_dis_eylem_2a.py"]}
+{"zaman": "2026-12-04T12:00:56+03:00", "olay": "kisi_commit", "ad": "MOT-BAS-62", "sha": "da5d9535", "dosya": 1}
+{"zaman": "2026-12-04T12:00:56+03:00", "olay": "kisi_commit", "ad": "MOT-HRT-5d", "sha": "79593ac6", "dosya": 2}
+{"zaman": "2026-12-04T12:00:56+03:00", "olay": "kisi_commit", "ad": "MOT-HRT-6", "sha": "81d421f9", "dosya": 1}
+{"zaman": "2026-12-04T12:00:56+03:00", "olay": "kisi_commit", "ad": "MOT-HRT-9", "sha": "2619618c", "dosya": 1}
+{"zaman": "2026-12-04T12:00:57+03:00", "olay": "kisi_commit", "ad": "MOT-KOS-105a", "sha": "8afe5f5e", "dosya": 2}
+{"zaman": "2026-12-04T12:00:57+03:00", "olay": "kisi_commit", "ad": "MOT-KOS-67b", "sha": "5fae4405", "dosya": 1}
