@@ -15,6 +15,20 @@ KOK = Path(__file__).resolve().parent.parent
 KUR = KOK / "kur.py"
 
 
+def _sil(yol: Path) -> None:
+    """Geçici klasörü tamamen siler. git nesne dosyaları salt okunur yazılır; Windows'ta rmtree(ignore_errors=True)
+    onları sessizce bırakır ve her koşuda ~50 MB TEMP'te birikir (12.884 klasör / ~140 GB bulundu, 2026-12-04)."""
+
+    def yazilabilir_yap(islev, p, _hata) -> None:  # type: ignore[no-untyped-def]
+        os.chmod(p, 0o700)
+        islev(p)
+
+    if sys.version_info >= (3, 12):
+        shutil.rmtree(yol, onexc=yazilabilir_yap)
+    else:
+        shutil.rmtree(yol, onerror=yazilabilir_yap)
+
+
 def _git(*arg: str, cwd: Path) -> None:
     subprocess.run(
         ["git", "-c", "user.name=t", "-c", "user.email=t@t", *arg], cwd=cwd, check=True, capture_output=True
@@ -38,7 +52,7 @@ class KurTesti(unittest.TestCase):
         _git("commit", "-q", "--allow-empty", "-m", "kur.py", cwd=self.kaynak)
 
     def tearDown(self) -> None:
-        shutil.rmtree(self.tmp, ignore_errors=True)
+        _sil(self.tmp)
 
     def calistir(self, betik: Path, *arg: str, girdi: str | None = None) -> subprocess.CompletedProcess[str]:
         return subprocess.run(
