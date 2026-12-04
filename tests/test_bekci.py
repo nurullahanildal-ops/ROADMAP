@@ -1,9 +1,11 @@
 """Bekçi (YAY-HER-2h, YAY-HER-5, F-0004): depoda belli bir projenin adı geçmez; yh kendi başına bir skill'dir.
 
 Kapsam: motor, test, skill, komut, belge, kök dosyalar, bağlayıcı klasörü ve örnek kasa (`yol-haritasi/`: madde
-notları, kararlar, Roadmap, `_durum` dahil; K-0020).
+notları, kararlar, Roadmap, `_durum` dahil; K-0020). Git'in yok saydığı dosya (ör. kişinin
+`.claude/settings.local.json` izin listesi) depoya girmez; taranmaz.
 """
 
+import subprocess
 import unittest
 from pathlib import Path
 
@@ -19,11 +21,25 @@ UZANTI = {
 }  # fmt: skip
 
 
+def _yok_sayilan() -> set[str]:
+    """Git'in yok saydığı yollar (depoya hiç girmez); git yoksa boş."""
+    try:
+        r = subprocess.run(
+            ["git", "-c", "core.quotePath=false", "ls-files", "--others", "--ignored", "--exclude-standard"],
+            cwd=KOK, capture_output=True, text=True, encoding="utf-8", check=False,
+        )  # fmt: skip
+    except OSError:
+        return set()
+    return set(r.stdout.splitlines()) if r.returncode == 0 else set()
+
+
 def _dosyalar() -> list[Path]:
     liste: list[Path] = []
+    yok = _yok_sayilan()
     for p in sorted(KOK.rglob("*")):
         rel = p.relative_to(KOK)
-        if not p.is_file() or ATLA_DIZIN & set(rel.parts) or gecici_mi(p):  # kilit / .tmp: başka yh süreci (MOT-CEK-7)
+        # gecici_mi: kilit / .tmp, başka yh süreci (MOT-CEK-7)
+        if not p.is_file() or ATLA_DIZIN & set(rel.parts) or gecici_mi(p) or rel.as_posix() in yok:
             continue
         if p.suffix.lower() in UZANTI or p.name.startswith("."):
             liste.append(p)

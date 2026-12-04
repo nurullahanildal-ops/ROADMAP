@@ -24,6 +24,25 @@ YASAK_REGEX = [
 ]
 
 
+def _korumali_satirlar(agac: ast.AST) -> set[int]:
+    """`if sys.version_info >= (3, 12):` gövdesindeki satırlar: 3.11'de koşmaz, serbest (else kolu taranır)."""
+    satir: set[int] = set()
+    for d in ast.walk(agac):
+        if not (isinstance(d, ast.If) and isinstance(d.test, ast.Compare) and len(d.test.ops) == 1):
+            continue
+        sol, op, sag = d.test.left, d.test.ops[0], d.test.comparators[0]
+        if not (isinstance(op, ast.GtE) and ast.unparse(sol) == "sys.version_info" and isinstance(sag, ast.Tuple)):
+            continue
+        try:
+            surum = tuple(ast.literal_eval(sag))
+        except ValueError:
+            continue
+        if surum >= (3, 12):
+            for g in d.body:
+                satir.update(range(g.lineno, (g.end_lineno or g.lineno) + 1))
+    return satir
+
+
 def _dosyalar() -> list[Path]:
     out: list[Path] = []
     for ad in ("motor", "tests"):
@@ -41,7 +60,10 @@ class SurumTabanTest(unittest.TestCase):
             except SyntaxError as e:  # 3.11'de 3.12 sözdizimi burada çıkar
                 bulunan.append(f"{p.name}: sözdizimi {e.msg}")
                 continue
+            korumali = _korumali_satirlar(agac)
             for d in ast.walk(agac):
+                if getattr(d, "lineno", None) in korumali or isinstance(d, ast.keyword) and d.value.lineno in korumali:
+                    continue
                 if isinstance(d, ast.keyword) and d.arg in YASAK_AD:
                     bulunan.append(f"{p.name}:{d.value.lineno}: {YASAK_AD[d.arg]}")
                 elif isinstance(d, ast.Attribute) and d.attr == "batched":
@@ -51,6 +73,11 @@ class SurumTabanTest(unittest.TestCase):
                     satir = metin.count("\n", 0, m.start()) + 1
                     bulunan.append(f"{p.name}:{satir}: {ad}")
         self.assertEqual(bulunan, [], "3.12+ API alt sürümü kırar:\n" + "\n".join(bulunan))
+
+    def test_surum_korumasi_serbest(self) -> None:
+        kaynak = "import sys\nif sys.version_info >= (3, 12):\n    f(onexc=g)\nelse:\n    f(onerror=g)\n"
+        self.assertEqual(_korumali_satirlar(ast.parse(kaynak)), {3})
+        self.assertEqual(_korumali_satirlar(ast.parse("if sys.version_info >= (3, 11):\n    f(onexc=g)\n")), set())
 
 
 if __name__ == "__main__":
