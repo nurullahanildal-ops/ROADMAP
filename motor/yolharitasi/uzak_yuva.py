@@ -37,6 +37,7 @@ from .saglayici import oturum_komutu
 
 ArgvYap = Callable[[Makine, str], list[str]]
 GIT_ZAMANI = 600
+STDIN_SINIRI = 4096  # ssh stdin'ine bundan büyük istem yazılmaz: uzak betik `ReadToEnd`'de takılır (MOT-BAS-157)
 _YH = re.compile(r"^YH\|(kod|hata)\|(.*)$")
 
 
@@ -281,9 +282,11 @@ def calistir(
     komut = oturum_komutu(["claude"], model, efor, kip, bool(ayar.ham.get("kos", {}).get("hafif", True)))
     sn = int(ayar.ham.get("kos", {}).get("oturum_sn", 3600))
     oturum = yuva_modeli.oturum_adi(yuva, m.ad)
+    istem = istem_uyarla(istem, [ayar.kok, wt], agac_yolu(m, ad))
+    if (boyut := len(istem.encode("utf-8"))) > STDIN_SINIRI:  # dal itilmeden, ssh açılmadan (MOT-BAS-157)
+        raise UzakHazirDegil(f"uzak: istem {boyut} bayt, ssh stdin sınırı {STDIN_SINIRI}; uzak betik takılır")
     kimlik = _hazirla(ayar, m, wt, ad)
     argv = (argv_yap or _ssh_argv)(m, betik(m, ad, kod, komut, oturum, kimlik, durum))
-    istem = istem_uyarla(istem, [ayar.kok, wt], agac_yolu(m, ad))
     try:
         p = subprocess.Popen(  # noqa: S603
             argv, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
