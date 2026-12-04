@@ -21,13 +21,14 @@ kod: MOT-KOS
   - efor:: sonnet-medium
   - oncelik:: P1
   - kanit:: tests/test_kanal_2b 9 test OK; kutu_1a-1c, kanal_2a, cli_esleme 32 test OK; ruff + mypy temiz. yh cevap Q-… --kanal telefon: şık no / serbest metin, sorunun kendi köküne, kutu kapanır
-- [ ] **98c** ntfy yedeği: bağlayıcı yoksa soru ntfy ile gider (öneri + şıklar metinde), test [id:: mot-kos-98c] [dependsOn:: mot-kos-98b] ^mot-kos-98c
+- [x] **98c** ntfy yedeği: bağlayıcı yoksa soru ntfy ile gider (öneri + şıklar metinde), test [id:: mot-kos-98c] [dependsOn:: mot-kos-98b] ^mot-kos-98c
   - ust:: mot-kos-98
   - kaynak:: [[F-0056 Soru kutusu ve kanal bağlayıcısı dış ajan soruları telefona taşır]]
   - sade:: Bağlayıcı kurulmamış projede soru yine telefona bildirim olarak düşer.
   - dosyalar:: motor/yolharitasi/kanal.py, motor/yolharitasi/kos.py, tests/test_kanal_2c.py
   - efor:: sonnet-medium
   - oncelik:: P1
+  - kanit:: kanal.py: bağlayıcı yoksa ntfy_konu varsa soru ntfy'ye gider (soru+öneri+numaralı şıklar+yh cevap komutu), konu yoksa sessiz; tests/test_kanal_2c 5 test + 2a/2b: 21 OK; ruff+mypy temiz
 - [ ] **99a** Amaç cümlesi: bir dış ajan da yh'yi sürer, sorular telefona gider (README iki dil, proje tanıtımı, tasarım §0, ayar); CLAUDE.md satırı kişiye sorulur [id:: mot-kos-99a] ^mot-kos-99a
   - ust:: mot-kos-99
   - kaynak:: [[F-0056 Soru kutusu ve kanal bağlayıcısı dış ajan soruları telefona taşır]]

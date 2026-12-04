@@ -450,6 +450,12 @@
   "motor/yolharitasi/kanal.py",
   "tests/test_kanal_2a.py"
  ],
+ "MOT-KOS-98B": [
+  "motor/yolharitasi/cli.py",
+  "motor/yolharitasi/kutu.py",
+  "motor/yolharitasi/suzgec.py",
+  "tests/test_kanal_2b.py"
+ ],
  "MOT-SRG-10A": [
   "motor/yolharitasi/sorgu_taze.py",
   "skills/yh/reference/rubrik/anlasilirlik.md",

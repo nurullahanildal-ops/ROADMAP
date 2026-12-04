@@ -71,7 +71,7 @@ kod: MOT-KOS
     - efor:: sonnet-medium
     - oncelik:: P1
     - kanit:: test 400/400 (paket listesi) + tests/test_kutu_1c.py 4/4 · dosya: motor/yolharitasi/suzgec.py · ruff/mypy temiz
-- [ ] **98** Kanal bağlayıcısı [id:: mot-kos-98] [dependsOn:: mot-kos-97] ^mot-kos-98
+- [x] **98** Kanal bağlayıcısı [id:: mot-kos-98] [dependsOn:: mot-kos-97] ^mot-kos-98
   - kaynak:: [[F-0056 Soru kutusu ve kanal bağlayıcısı dış ajan soruları telefona taşır]]
   - efor:: sonnet-medium
 - [ ] **99** Belge ve amaç [id:: mot-kos-99] [dependsOn:: mot-kos-98] ^mot-kos-99

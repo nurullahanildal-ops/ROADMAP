@@ -17,6 +17,31 @@ from .hata import YhHata
 ZAMAN_ASIMI = 30
 
 
+def ntfy_metni(kayit: dict[str, Any]) -> str:
+    """Telefon iletisi: soru, öneri, numaralı şıklar ve cevap komutu (bağlayıcısız yedek)."""
+    satirlar = [str(kayit.get("soru", ""))]
+    oneri = str(kayit.get("oneri", "") or "")
+    if oneri:
+        satirlar.append(f"Öneri: {oneri}")
+    for i, sik in enumerate(kayit.get("secenekler") or [], 1):
+        satirlar.append(f"{i}) {sik}")
+    satirlar.append(f'Cevap: yh cevap {kayit.get("kimlik", "")} "<numara ya da metin>" --kanal telefon')
+    return "\n".join(satirlar)
+
+
+def _ntfy_yedek(ayar: Ayar, kayit: dict[str, Any]) -> bool:
+    """Bağlayıcı yoksa ve `[kos] ntfy_konu` varsa soru ntfy ile gider; konu yoksa sessiz."""
+    from . import kos
+
+    if not kos.ntfy_konu(ayar):
+        return False
+    try:
+        return bool(kos.ntfy_gonder(ayar, f"yh soru {kayit.get('kimlik', '')}", ntfy_metni(kayit)))
+    except Exception as e:  # noqa: BLE001
+        olay.yaz(ayar.durum_dizini, "kanal_hata", kutu=kayit.get("kimlik"), hata=f"ntfy {type(e).__name__}"[:120])
+        return False
+
+
 def gonder(ayar: Ayar, kayit: dict[str, Any]) -> bool:
     """Kaydı kanal komutuna yollar. Gönderildiyse True; komut yok ya da hata varsa False (hata olaya yazılır)."""
     try:
@@ -25,7 +50,7 @@ def gonder(ayar: Ayar, kayit: dict[str, Any]) -> bool:
         olay.yaz(ayar.durum_dizini, "kanal_hata", kutu=kayit.get("kimlik"), hata=str(e)[:120])
         return False
     if not komut:
-        return False
+        return _ntfy_yedek(ayar, kayit)
     try:
         r = subprocess.run(
             komut,
