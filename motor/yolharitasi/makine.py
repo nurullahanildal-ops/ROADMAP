@@ -50,7 +50,7 @@ class Makine:
     ssh: str
     kok: str
     cikti: str = ""
-    yuva: int = 1
+    yuva: int = 1  # 0: ajan yuvası yok, makine yalnız `yh uzak` (test / komut) için açık
     yetenek: tuple[str, ...] = ()
     hesap: str = ""
     yuk: YukEsigi = field(default_factory=YukEsigi)
@@ -122,7 +122,7 @@ def _makine(t: Any, sira: int) -> Makine:
         ssh=_yazi(t, "ssh", ad, zorunlu=True),
         kok=_yazi(t, "kok", ad, zorunlu=True),
         cikti=_yazi(t, "cikti", ad),
-        yuva=_tam(t["yuva"], ad, "yuva", 1, 16) if "yuva" in t else 1,
+        yuva=_tam(t["yuva"], ad, "yuva", 0, 16) if "yuva" in t else 1,
         yetenek=_yazi_listesi(t["yetenek"], ad, "yetenek") if "yetenek" in t else (),
         hesap=_yazi(t, "hesap", ad),
         yuk=yuk,
