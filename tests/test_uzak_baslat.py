@@ -37,6 +37,16 @@ class UzakBaslatTesti(KasaTesti):
         self.assertEqual(cikis, 1)
         self.assertIn("makineler", yazi)
 
+    def test_yuvasiz_makineye_is_ayrilmaz(self) -> None:
+        """yuva = 0 (yalnız test makinesi): iş ayrılmaz, koşu başlamaz; sürücü o makineye yuva açmaz."""
+        self.ac(Makine(ad="laptop", ssh="laptop", kok="C:/p", cikti="C:/cikti", yuva=0))
+        cagri: list[str] = []
+        cikis, yazi, r = ikinci.uzak_baslat(self.ayar, devret=self.devret(cagri))
+        self.assertEqual(cikis, 1)
+        self.assertIn("yuva = 0", yazi)
+        self.assertEqual(cagri, [])
+        self.assertEqual(ikinci.uzak_ayrilanlar(self.ayar), {})
+
     def test_tek_ajanli_kosuda_red(self) -> None:
         self.ac(M, genislik=1)
         cagri: list[str] = []

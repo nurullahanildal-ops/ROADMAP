@@ -63,7 +63,8 @@ class BekciTesti(unittest.TestCase):
 
     def test_obur_proje_adi_yok(self) -> None:
         """F-0004: öteki projelerin adı (depo dışındaki yer imi / `gizlilik.txt` listesinden; ad depoya yazılmaz) dosya
-        adında ve içerikte geçmez. Listesi olmayan makinede yalnız ilk iki test koşar."""
+        adında ve içerikte geçmez. Listesi olmayan makinede yalnız ilk iki test koşar. Bu depoda `[gizlilik] serbest`
+        `oteki_proje` içerir (depo açık yayınlanmaz): yer imi adları sayılmaz, yalnız elle `gizlilik.txt` listesi aranır."""
         adlar = gizlilik.proje_adlari(KOK, gecici_dahil=False)  # test kasalarının geçici adları sayılmaz
         for p in _dosyalar():
             rel = p.relative_to(KOK).as_posix()

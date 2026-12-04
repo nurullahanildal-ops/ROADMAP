@@ -53,6 +53,17 @@ class MakineAyar(unittest.TestCase):
         y = m["yedek"]
         self.assertEqual((y.yuva, y.yetenek, y.hesap, y.yuk), (1, (), "", makine.YukEsigi()))
 
+    def test_yuva_sifir_yalniz_test(self) -> None:
+        """yuva = 0: makine açık kalır (`yh uzak` testi gider) ama ajan yuvası almaz."""
+        from types import SimpleNamespace
+
+        from yolharitasi import uzak_yuva
+
+        self.yaz("[[makine]]\nad='a'\nssh='x'\nkok='y'\ncikti='c'\nyuva=0\n")
+        ham = {"kos": {"makineler": True}}
+        self.assertEqual(makine.yukle(ham, self.ev)["a"].yuva, 0)
+        self.assertEqual(uzak_yuva.dagit(SimpleNamespace(ham=ham), self.ev), {})  # type: ignore[arg-type]
+
     def test_kapaliyken_dosya_okunmaz(self) -> None:
         self.yaz("bozuk [[[")
         with mock.patch.object(makine, "oku", side_effect=AssertionError("okundu")):
@@ -78,7 +89,8 @@ class MakineAyar(unittest.TestCase):
         kotu = [
             "[[makine]]\nad='A'\nssh='x'\nkok='y'\n",
             "[[makine]]\nad='a'\nkok='y'\n",
-            "[[makine]]\nad='a'\nssh='x'\nkok='y'\nyuva=0\n",
+            "[[makine]]\nad='a'\nssh='x'\nkok='y'\nyuva=-1\n",
+            "[[makine]]\nad='a'\nssh='x'\nkok='y'\nyuva=17\n",
             "[[makine]]\nad='a'\nssh='x'\nkok='y'\nyuva=true\n",
             "[[makine]]\nad='a'\nssh='x'\nkok='y'\nyetenek='gpu'\n",
             "[[makine]]\nad='a'\nssh='x'\nkok='y'\nbilinmez=1\n",
