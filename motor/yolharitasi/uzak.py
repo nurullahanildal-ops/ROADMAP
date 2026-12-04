@@ -79,11 +79,12 @@ $ErrorActionPreference='Continue'
 $kok={_ps(kok)};$ad={_ps(ad)};$dal={_ps(DAL_ONEKI + ad)}
 $w=Join-Path {_ps(cikti)} ('is-'+$ad);$log=Join-Path {_ps(cikti)} ($ad+'.log')
 function Say($a,$s){{ Write-Output ("YH|{{0}}|{{1}}" -f $a,(($s -join ' ') -replace '[\\r\\n]',' ')) }}
+function Duz($x){{ if ($x -is [System.Management.Automation.ErrorRecord]) {{ $x.ToString() }} else {{ $x }} }}
 git -C $kok worktree add --detach $w $dal *> $null
 if ($LASTEXITCODE -ne 0) {{ Say kod 125; Say hata 'calisma agaci acilamadi'; exit 0 }}
 Set-Location -LiteralPath $w
 $global:LASTEXITCODE=0
-try {{ & ([scriptblock]::Create({_ps(komut)})) *>&1 | Out-File -Encoding utf8 -LiteralPath $log
+try {{ & ([scriptblock]::Create({_ps(komut)})) *>&1 | ForEach-Object {{ Duz $_ }} | Out-File -Encoding utf8 -LiteralPath $log
   $k=$LASTEXITCODE; if (-not $?) {{ if (-not $k) {{ $k=1 }} }} }}
 catch {{ $_.Exception.Message | Out-File -Encoding utf8 -Append -LiteralPath $log; $k=1 }}
 if ($null -eq $k) {{ $k=0 }}

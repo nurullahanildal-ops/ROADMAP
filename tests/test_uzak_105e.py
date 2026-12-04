@@ -182,3 +182,14 @@ class GizliIzin(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class StderrDuzMetin105g(unittest.TestCase):
+    def test_hata_kaydi_duz_metne_cevrilir(self) -> None:
+        from yolharitasi import uzak
+
+        bt = uzak.betik(M, "a1", "git status")
+        self.assertIn("System.Management.Automation.ErrorRecord", bt)
+        self.assertIn("$x.ToString()", bt)
+        self.assertIn("ForEach-Object { Duz $_ }", bt)
+        self.assertLess(bt.index("ErrorRecord"), bt.index("Out-File -Encoding utf8 -LiteralPath $log"))
