@@ -221,6 +221,9 @@ Canlı koşu sürerken kişi seçtiği maddeyi ikinci sohbette yaptırır; koşu
 `.yolharitasi.toml` içinde `[kos] paralel = N` ya da `"oto"` (varsayılan `"oto"`, tavan `[kos] tavan` = 3: çakışmasız iş varsa 2-3 ajan, yoksa 1; seri için `paralel = 1`). `/yh-kos` ve `/yh-kos gece`
 ayrı bir bayrak istemez, sürücü ayarı kendisi okur. N > 1 iken sürücü N yuvada (`yuva-1`…) aynı anda iş yürütür:
 - Her iş kendi git iş ağacında koşar: `.yh-is/<kod>`, dal `yh/is/<KOD>` (açık dalın HEAD'inden). Harita kasası ana kökte tek kalır.
+  Ana disk doluysa `[kos] is_klasoru = "E:/yh-is"` (ikinci disk ya da kişinin kurduğu ağ paylaşımı; göreli yol köke göre):
+  yeni ağaçlar `<is_klasoru>/<proje>-<iz>/<kod>` altında açılır (MOT-KOS-105b). Öntanım kapalı; klasör yoksa yaratılmaz,
+  iş ana kökte seri yürür. Eski `.yh-is` ağaçları taşınmaz, silinmez; bayat temizlik ikisini de görür.
 - Birlikte yalnız çakışmayan işler başlar: ortak `dosyalar` yok, `paralel:: hayir` değil, dosyası bilinmeyen iş tek başına koşar.
 - Biten iş açık dala `merge --no-ff` ile birleşir; birleşimden sonra yalnız maddenin doğrulaması koşar, kırılırsa geri alınır.
   Çakışmada birleşim iptal, dal korunur, iş seri (tek başına, ana kökte) yeniden yürür; deneme sayılır.
