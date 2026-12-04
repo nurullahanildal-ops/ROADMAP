@@ -155,11 +155,15 @@ def _gecici_kok(kok: str) -> bool:
     return True
 
 
-def proje_adlari(kok: Path, gecici_dahil: bool = True) -> set[str]:
+def proje_adlari(kok: Path, gecici_dahil: bool | None = None) -> set[str]:
     """Öteki projelerin adları (küçük harf), depo dışından: yer imleri ve elle liste (`~/.yolharitasi/gizlilik.txt`).
-    Ad depoya yazılmadan bekçi testi onu arar (F-0004); bu makinede liste yoksa boş."""
+    Ad depoya yazılmadan bekçi testi onu arar (F-0004); bu makinede liste yoksa boş.
+    `gecici_dahil` boşsa geçici dizindeki yer imleri yalnız `kok` da geçiciyse sayılır: gerçek depoda bir deneme
+    projesinin adı ("surucu") depo sözcüğünü kişisel bilgi yapmaz; test kasası kendi geçici komşularını yine görür."""
     kok = kok.resolve()
     ana = ana_kok(kok)
+    if gecici_dahil is None:
+        gecici_dahil = _gecici_kok(str(kok))
     t: set[str] = set()
     kendi = {kok.name.lower(), ana.name.lower()}
     for dizin in _ev_dizinleri():
