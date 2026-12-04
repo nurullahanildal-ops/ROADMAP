@@ -96,6 +96,19 @@ class DevirTesti(KasaTesti):
         self.assertIn("iş elinizi bekliyor (ilk: BE-SES-5", satir(k, "Senden"))
         self.assertNotEqual(satir(k, "Yaz"), "/yh sorular")
 
+    def test_senden_ben_kosarim(self) -> None:
+        islem.sorun(self.ayar, "be-ses-2", "ölçümü kim koşsun?", "karar")
+        suzgec.cevap(self.ayar, "be-ses-2", "Ben koşarım: py olc.py (3 tekrar); rapor dolunca kapansın (panelden, 2026-12-04)")
+        senden = satir(devir.kart(self.ayar), "Senden")
+        self.assertIn("1 işi sen koşacaksın (ilk: BE-SES-2 py olc.py (3 tekrar))", senden)
+        islem.bitti(self.ayar, "be-ses-2", "test 1/1")
+        self.assertNotIn("koşacaksın", satir(devir.kart(self.ayar), "Senden"), "kapanan iş düşer")
+
+    def test_senden_ajan_kossun(self) -> None:
+        islem.sorun(self.ayar, "be-ses-2", "ölçümü kim koşsun?", "karar")
+        suzgec.cevap(self.ayar, "be-ses-2", "Ajan koşsun: izin kuralı ekleyeceğim")
+        self.assertNotIn("koşacaksın", satir(devir.kart(self.ayar), "Senden"))
+
     def test_kilometre_bitince_yeni(self) -> None:
         yol = self.kok / "yol-haritasi" / "alanlar" / "Backend-Çekirdek" / "Ses yolu.md"
         yol.write_text(

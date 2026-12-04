@@ -386,6 +386,28 @@ def motorlara_acilan(oturum: list[dict[str, Any]]) -> str:
     return "Motorlara açılan  " + "; ".join(f"{ad} {', '.join(fl)}" for ad, fl in gruplar.items())
 
 
+# Kişinin "işi ben yaparım" cevabı (sade metinde): "Ben koşarım: <komut>; …", "Ben ucuz koşarım: …"
+_KENDIM = re.compile(r"^ben\b[^:;.]*\b(kosarim|kosacagim|calistiririm|calistiracagim)\b")
+
+
+def kosacaklari(ayar: Ayar, h: Harita) -> list[tuple[Madde, str]]:
+    """Kişinin "ben koşarım" dediği, henüz kapanmamış işler (MOT-BEY-11): (madde, koşulacak iş). Maddenin en son kişi
+    kararına bakılır; madde `[?]` ise yalnız o soruya verilmiş cevap sayılır (yeni soru soru olarak görünür)."""
+    from .haritaveri import _son_cevaplar
+
+    sonuc = []
+    for kim, k in _son_cevaplar(ayar).items():
+        m = h.maddeler.get(kim)
+        if m is None or not m.yaprak or m.kutu not in " /?" or not _KENDIM.match(sade(k.cevap)):
+            continue
+        if m.kutu == "?" and sade(k.soru) != sade(m.deger("soru") or m.baslik):
+            continue
+        metin = re.sub(r"\s*\(panelden[^)]*\)\s*$", "", k.cevap)
+        bas, ayrac, kalan = metin.partition(":")
+        sonuc.append((m, (kalan if ayrac else bas).split(";", 1)[0].strip() or bas.strip()))
+    return sonuc
+
+
 def kart(ayar: Ayar, baglam: int | None = None, model: str = "", yaz: bool = True, calisma: Path | str | None = None) -> str:
     """SONRAKİ ADIM kartı. `calisma`: kartın okunduğu dizin (yoksa cwd); proje kökü dışındaysa Yaz `/yh <proje>:<ID>`."""
     with olay.Kilit(ayar.durum_dizini):
@@ -488,13 +510,22 @@ def kart(ayar: Ayar, baglam: int | None = None, model: str = "", yaz: bool = Tru
                 satirlar.append(f"Uyarı   kilometre {km} sınanmadı: bitti tanımının sınama komutu yok (dogrulama: <komut>)")
         satirlar.append(f"Model   {ef.metin(adlar)}")
 
-        sorular = [x for x in h.maddeler.values() if x.kutu == "?"]
+        kosacak = kosacaklari(ayar, h)
+        kendisinde = {x.id for x, _ in kosacak}
+        sorular = [x for x in h.maddeler.values() if x.kutu == "?" and x.id not in kendisinde]
         el = [
             x
             for x in h.maddeler.values()
-            if x.yaprak and x.kutu in " /" and x.deger("kisi") in ("el", "§8") and not bekleme_nedeni(h, x, kapilar=False)
+            if x.yaprak
+            and x.kutu in " /"
+            and x.id not in kendisinde
+            and x.deger("kisi") in ("el", "§8")
+            and not bekleme_nedeni(h, x, kapilar=False)
         ]
         senden = []
+        if kosacak:
+            km_, is_ = kosacak[0]
+            senden.append(f"{len(kosacak)} işi sen koşacaksın (ilk: {km_.kod} {is_[:90]})")
         if sorular:
             senden.append(f"{len(sorular)} soru (ilk: {sorular[0].kod} {(sorular[0].deger('soru') or sorular[0].baslik)[:60]})")
         if el:
