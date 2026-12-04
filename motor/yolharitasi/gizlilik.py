@@ -61,6 +61,7 @@ YER_TUTUCU = frozenset(
     {"public", "default", "all users", "ad", "kisi", "kişi", "kullanici", "kullanıcı", "username", "name", "you", "x"}
 )
 EN_KISA = 4
+MASKE = "[öteki proje]"
 
 
 @dataclass(frozen=True)
@@ -176,7 +177,9 @@ def proje_adlari(kok: Path, gecici_dahil: bool | None = None) -> set[str]:
                     continue
                 if not isinstance(k, dict) or (not gecici_dahil and _gecici_kok(str(k.get("kok") or ""))):
                     continue  # bekçi: testlerin geçici projeleri ("proje kökü") öteki proje değildir
-                for ad in (str(k.get("proje") or ""), Path(str(k.get("kok") or "")).name):
+                yol = Path(str(k.get("kok") or ""))
+                klasor = "" if ".yh-is" in yol.parts else yol.name  # iş ağacının klasör adı madde kodudur
+                for ad in (str(k.get("proje") or ""), klasor):
                     if ad and not ad.lower().startswith("tmp"):
                         t.add(ad)
                 if k.get("kok") and Path(str(k["kok"])).resolve() in (kok, ana):
@@ -189,6 +192,43 @@ def proje_adlari(kok: Path, gecici_dahil: bool | None = None) -> set[str]:
                     t.add(s)
     kendi |= kamu_kimligi(kok) | kamu_kimligi(ana)  # MOT-BAS-131: kişinin yayımladığı ad öteki projenin gizli adı sayılmaz
     return {x.lower() for x in t if len(x) >= EN_KISA and x.lower() not in kendi}
+
+
+def oteki_adlar(kok: Path, kendi: tuple[str, ...] = ()) -> set[str]:
+    """MOT-BAS-156: kasaya sızmaması gereken öteki proje adları. Geçici yer imleri sayılmaz; `kendi` (projenin adı,
+    kasa klasörü: her projede aynı olabilir) düşülür."""
+    return proje_adlari(kok, gecici_dahil=False) - {x.lower() for x in kendi}
+
+
+def _ad_deseni(adlar: set[str]) -> re.Pattern[str] | None:
+    if not adlar:
+        return None
+    secenek = "|".join(re.escape(a) for a in sorted(adlar, key=lambda a: (-len(a), a)))
+    return re.compile(rf"(?<![\w-])(?:{secenek})(?![\w-])", re.I)
+
+
+def maskele(metin: str, adlar: set[str]) -> str:
+    desen = _ad_deseni(adlar)
+    return desen.sub(MASKE, metin) if desen else metin
+
+
+def adli_notlar(dizin: Path, adlar: set[str]) -> list[str]:
+    """Öteki proje adı geçen kasa notları (göreli yol; yolun içindeki ad da maskelenir)."""
+    desen = _ad_deseni(adlar)
+    if desen is None or not dizin.is_dir():
+        return []
+    sonuc = []
+    for p in sorted(dizin.rglob("*.md")):
+        gor = p.relative_to(dizin)
+        if any(x.startswith(".") for x in gor.parts):
+            continue
+        try:
+            metin = p.read_text(encoding="utf-8", errors="replace")
+        except OSError:
+            continue
+        if desen.search(metin) or desen.search(gor.as_posix()):
+            sonuc.append(maskele(gor.as_posix(), adlar))
+    return sonuc
 
 
 def _ev_adi() -> str:

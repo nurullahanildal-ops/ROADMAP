@@ -97,6 +97,11 @@ def karar_yaz(
         raise YhHata(f"kapsam {' | '.join(KAPSAMLAR)}")
     if not soru.strip() or not cevap.strip():
         raise YhHata("karar için soru ve cevap gerekli")
+    from . import gizlilik
+
+    adlar = gizlilik.oteki_adlar(ayar.kok, (ayar.ad, ayar.harita.name))  # MOT-BAS-156: öteki proje adı kasaya girmez
+    soru, cevap, gerekce = (gizlilik.maskele(x, adlar) for x in (soru, cevap, gerekce))
+    secenekler = [gizlilik.maskele(x, adlar) for x in secenekler or []]
     d = klasor(ayar, "karar")
     kid = _sonraki(d, "K")
     on = adlandir.ONAY_RE.match(soru.strip())
