@@ -176,14 +176,17 @@ def kanit_sizintisi(kanit: str, kok: Path, kasa: Path | None = None) -> list[str
     kendi = {kok.name.lower(), (kasa or kok).name.lower(), depo.name.lower(), gizlilik.ana_kok(depo).name.lower()}
     # kendi adı gizli değil; iş ağacında (.yh-is/<kod>) depo adı ana kökten gelir (MOT-KOS-70c)
     terim = gizlilik.proje_adlari(kok) - kendi
-    for anahtar in ("user.name", "user.email"):  # yalnız makinenin genel kimliği: depo-yerel (test) kimlik sayılmaz
+    acik = gizlilik.serbest(kok)  # kişinin kapattığı denetimler (depo açık yayınlanmıyor)
+    anahtarlar = ("user.name",) if "eposta" in acik else ("user.name", "user.email")
+    for anahtar in anahtarlar:  # yalnız makinenin genel kimliği: depo-yerel (test) kimlik sayılmaz
         r = subprocess.run(["git", "config", "--global", "--get", anahtar], capture_output=True, text=True, check=False)
         d = r.stdout.strip() if r.returncode == 0 else ""
         terim |= {x.lower() for x in (d, d.split("@")[0], *d.split()) if len(x) >= gizlilik.EN_KISA}
     ev = Path.home()
-    terim |= {x.lower() for x in gizlilik._yol_bicimleri(ev)} if len(ev.parts) > 1 else set()
+    if len(ev.parts) > 1 and "ev_yolu" not in acik:
+        terim |= {x.lower() for x in gizlilik._yol_bicimleri(ev)}
     kamu = gizlilik.kamu_kimligi(kok)
-    return sorted({t for satir in kanit.splitlines() for t, _ in gizlilik.satir_denetle(satir, terim, "", kamu)})
+    return sorted({t for satir in kanit.splitlines() for t, _ in gizlilik.satir_denetle(satir, terim, "", kamu, acik)})
 
 
 def _madde_izi(m: Madde) -> str:
