@@ -1,0 +1,272 @@
+# içerik şablonu: içerik üretip paylaşma projesi (F-0059). Kategori seti, bitti tanımı, evre bilgisi, efor.
+# Projenin .yolharitasi.toml dosyasındaki [[kategori]] listesi bunun yerine geçer.
+
+ad = "icerik"
+bitti_tanimi = """
+- Kabul ölçütü (`kabul::`) sınandı: metin, görsel, video ya da takvim önizlemesi açılıp bakıldı.
+- Maddenin `dogrulama::` komutu ve kategori komutu (`[bitti.komut]`) geçti.
+- Alıntı, görsel, müzik ve yazı tipinin kaynağı ve kullanım hakkı yazılı; ölçüm rakamının kaynağı ve tarihi belli.
+- Paylaşma, zamanlanmış paylaşım kurma, yayındakini değiştirme / silme, reklam harcaması, hesap açma ve izleyiciye
+  mesaj / yorum dış eylemdir (`tur:: dis_eylem`): yalnız kişi onayıyla, her onay tek eylem.
+- Kanıt maddede: commit SHA, `test N/N`, ölçüm (izlenme, etkileşim), `dosya:` yolu ya da `kişi:` onayı.
+"""
+# PAY: paylaşım, PAR: para, HES: hesap. Geri alınamaz ya da dışarı dönük iş; otonom yürümez.
+kisi_gereken_kategoriler = ["GUV", "YON", "PAY", "PAR", "HES"]
+# Dal / içe aktarma kategori kuralı (`kategori_bul`, [ice_kategori] aşağıda): kategori kodu → kök sözcükler (sözcük başına
+# eşleşir), sıra kategori sırası; eşleşme yoksa bu varsayılan.
+ice_varsayilan_kategori = "URE"
+
+# Faktör planlarının ortak bölüm başlıkları ([[faktor]] tablosu dosya sonunda).
+faktor_bolum = ["Bağlam", "Seçenekler", "Karar", "Yapı", "Riskler", "Açık sorular"]
+
+[[kategori]]
+kod = "KON"
+ad = "Konu ve hedef kitle"
+evre = "temel"
+
+[[kategori]]
+kod = "URE"
+ad = "Üretim"
+evre = "cekirdek"
+
+[[kategori]]
+kod = "GOR"
+ad = "Görsel"
+evre = "yuzey"
+
+[[kategori]]
+kod = "TAK"
+ad = "Takvim"
+evre = "cekirdek"
+
+[[kategori]]
+kod = "PAY"
+ad = "Paylaşım"
+evre = "son"
+
+[[kategori]]
+kod = "OLC"
+ad = "Ölçüm"
+evre = "yuzey"
+surekli = true
+
+[[kategori]]
+kod = "HES"
+ad = "Hesap ve yasal işler"
+evre = "temel"
+
+[[kategori]]
+kod = "PAR"
+ad = "Para: reklam, ücretli araç"
+evre = "son"
+
+[[kategori]]
+kod = "GUV"
+ad = "Güvenlik ve onay"
+
+[[kategori]]
+kod = "BEL"
+ad = "Belgeler"
+
+[[kategori]]
+kod = "YON"
+ad = "Yönetim ve kararlar"
+
+[ice_kategori]
+KON = ["konu", "topic", "fikir", "arastirma", "kitle", "audience", "niche"]
+URE = ["uretim", "icerik", "content", "metin", "yazi", "senaryo", "script", "kurgu", "ses"]
+GOR = ["gorsel", "foto", "video", "kapak", "thumbnail", "tasarim", "image"]
+TAK = ["takvim", "calendar", "plan", "zamanlama", "schedule", "seri"]
+PAY = ["paylas", "share", "yayin", "publish", "post"]
+OLC = ["olcum", "analiz", "analytics", "istatistik", "izlenme", "etkilesim", "metrik"]
+HES = ["hesap", "account", "sozlesme", "telif", "lisans", "vergi"]
+PAR = ["para", "odeme", "payment", "reklam", "butce", "sponsor"]
+BEL = ["docs", "belge", "readme", "notlar"]
+
+# Model / efor kural tablosu (devir kartı). Anahtar: madde / alan / kategori etiketi.
+[efor]
+varsayilan = "sonnet-medium"
+opus-high = ["mimari", "guvenlik", "zor-hata", "geri-donusu-zor"]
+opus-xhigh = ["belirsiz-arastirma", "kritik-karar"]
+sonnet-medium = ["kod", "test", "arastirma", "hesaplama", "yeniden-duzenleme"]
+sonnet-low = ["icerik", "belge", "defter", "kucuk-duzeltme"]
+
+# Başlangıç hattı (`yh hat kur`): paylaşıma geçmeden önceki aşamalar, sırayla. Son aşama `kapanis` kod kapısını taşır.
+# Projenin .yolharitasi.toml dosyasındaki [[asama]] listesi bunun yerine geçer.
+[[asama]]
+kod = "amac"
+baslik = "Amaç ve kapsam: ne üretilecek, kime, nerede, hedef ölçü, kapsam dışı, ilk deneme içeriği (MVP)"
+
+[[asama]]
+kod = "skill"
+baslik = "Ön skill kontrolü: kurulu skill'ler (araştırma, metin, görsel) + `npx skills find`; kurmak kişiye sorulur"
+
+[[asama]]
+kod = "benzer"
+baslik = "Benzer üreticiler: örnek hesaplar, konu ve biçim, paylaşım sıklığı, hazır araç önerisi onaya"
+
+[[asama]]
+kod = "indirme"
+baslik = "İndirme listesi: şablon, araç, yazı tipi, görsel sorulur, onayla iner"
+
+[[asama]]
+kod = "dallar"
+baslik = "Ana dallar: Konu, Üretim, Görsel, Takvim, Paylaşım, Ölçüm, Hesap; kişi onayı, alan notları"
+
+[[asama]]
+kod = "kararlar"
+baslik = "Kararlar önerilerle: konu, platform, biçim, paylaşım sıklığı"
+
+[[asama]]
+kod = "planlar"
+baslik = "Faktör planları: üretim akışı, platform ve araç, içerik verisi, görsel düzen ayrı plan; tek turda onay (yh hat planlar)"
+
+[[asama]]
+kod = "test"
+baslik = "Test ve bitti tanımı: yazım ve bilgi kontrolü, görsel önizleme, kanıt biçimi"
+
+[[asama]]
+kod = "guvenlik"
+baslik = "Güvenlik taraması: gizli bilgi, git'teki gizli dosya, görüntüdeki kişisel veri (yh guvenlik tara); kritik açık aşamayı durdurur"
+
+[[asama]]
+kod = "hesap"
+baslik = "Hesaplar, maliyet (araç, reklam), platform kuralları, telif / görsel hakkı (kişiye sorulur)"
+
+[[asama]]
+kod = "risk"
+baslik = "Risk ve deneme: belirsiz konu / biçim için küçük deneme maddesi (paylaşım kişi onayıyla)"
+
+[[asama]]
+kod = "maddeler"
+baslik = "Alt dallar ve maddeler sırayla; harita panelinde soy ağacı"
+
+[[asama]]
+kod = "duzen"
+baslik = "Dosya düzeni çekirdeği: klasör iskeleti + CLAUDE.md taslağı (onaylı yazım)"
+
+[[asama]]
+kod = "sorgu"
+baslik = "Sorgu: yanlış karar ve yanıltıcı belge üretim başlamadan taranır (yh sorgula); KRİTİK bulgu açıkken kapı kapalı"
+
+[[asama]]
+kod = "kapanis"
+baslik = "Plan kapanışı: yh dogrula + kapsam temiz, kişi onayı; yapım kapısı açılır (paylaşım, para ayrıca onay ister)"
+
+# Ana dal önerileri (`yh hat dallar ekle --sablon`). Claude projeye göre ekler / çıkarır; kişi tek turda onaylar.
+# Projenin .yolharitasi.toml dosyasındaki [[dal]] listesi bunun yerine geçer.
+[[dal]]
+kod = "KON-SEC"
+ad = "Konu"
+amac = "hedef kitle, konu listesi, benzer üreticiler"
+
+[[dal]]
+kod = "URE-ICE"
+ad = "Üretim"
+amac = "metin, ses, kurgu, bilgi kontrolü"
+
+[[dal]]
+kod = "GOR-TAS"
+ad = "Görsel"
+amac = "kapak, görsel, video, kullanım hakkı"
+
+[[dal]]
+kod = "TAK-VIM"
+ad = "Takvim"
+amac = "paylaşım sıklığı, sıra, hazır içerik stoku"
+
+[[dal]]
+kod = "PAY-LAS"
+ad = "Paylaşım"
+amac = "önizleme, paylaşma, zamanlama; her adım kişi onayıyla"
+
+[[dal]]
+kod = "OLC-UM"
+ad = "Ölçüm"
+amac = "izlenme, etkileşim, neyin tuttuğu, sonraki konuya etkisi"
+
+[[dal]]
+kod = "HES-ACI"
+ad = "Hesap ve yasal işler"
+amac = "platform hesabı, telif, iş birliği; hesap açmak kişi onayıyla"
+
+# `duzen` aşaması klasör önerileri (`yh hat duzen ekle --sablon`). Projenin [[duzen]] listesi yerine geçer.
+[[duzen]]
+yol = "arastirma"
+amac = "konu ve benzer üretici notları, kaynaklar"
+
+[[duzen]]
+yol = "icerik"
+amac = "taslaklar ve son metinler"
+
+[[duzen]]
+yol = "gorsel"
+amac = "görsel, kapak ve video dosyaları, hak bilgisi"
+
+[[duzen]]
+yol = "docs"
+amac = "takvim, ölçüm ve karar notları (gizli bilgi yazılmaz)"
+
+# `kararlar` aşaması konuları (`yh hat kararlar`). Her biri önerili soru olur. Proje [[hat_karar]] yazabilir.
+[[hat_karar]]
+konu = "konu"
+soru = "Hangi konu ve hedef kitleyle başlanacak?"
+ipucu = "bildiğin alan, benzer üreticiler, süreklilik"
+
+[[hat_karar]]
+konu = "altyapi"
+soru = "Nerede paylaşılacak: video, yazı, sosyal medya, kendi siten?"
+ipucu = "kitlenin olduğu yer, biçim, araç ücreti"
+
+[[hat_karar]]
+konu = "bicim"
+soru = "İçerik biçimi ne olsun (kısa video, uzun video, yazı, ses)?"
+ipucu = "üretim süresi, görsel gereği, tekrar kullanım"
+
+[[hat_karar]]
+konu = "takvim"
+soru = "Paylaşım sıklığı ne olsun?"
+ipucu = "haftalık ayırabildiğin süre, hazır içerik stoku"
+
+# Son evre maddeleri (`yh hat kur` hattın alanına açar): proje bitince sıraya girer. `soru` varsa madde başlarken her zaman
+# kişiye sorulur (önceki karar geçmez). Projenin .yolharitasi.toml [[son_madde]] listesi yerine geçer.
+[[son_madde]]
+kod = "guvenlik-denetim"
+baslik = "Genel güvenlik denetimi: kayıtlı açıklar doğrulanır, istenirse tam denetim (yh guvenlik denetim)"
+sade = "Proje sonunda bütün açıklar genel denetimle doğrulanır."
+soru = "Genel güvenlik denetiminin kapsamı ne olsun? Kayıtlı açık güvenlik sorunu: {acik}"
+secenek = ["kayıtlı {acik} açık + tam denetim", "yalnız kayıtlılar", "atla"]
+oneri = "kayıtlı {acik} açık + tam denetim"
+skill = "security-audit"
+kurulum = "npx skills add https://github.com/cloudflare/security-audit-skill --skill security-audit"
+kurulum_global = "npx skills add https://github.com/cloudflare/security-audit-skill --skill security-audit -g"
+
+[[son_madde]]
+kod = "yayin"
+baslik = "İlk paylaşım: içerik herkese açılır; öncesinde bilgi, hak ve önizleme kontrolü"
+sade = "İçerik yalnız sen onaylayınca paylaşılır."
+soru = "İçerik paylaşılsın mı?"
+secenek = ["önce önizlemeyi göster", "paylaş", "şimdilik paylaşma"]
+oneri = "önce önizlemeyi göster"
+
+# Faktör planları: her faktör ayrı plan dosyası `planlar/<kod>.md`; hepsi aynı `faktor_bolum` başlıklarıyla açılır.
+# Projenin .yolharitasi.toml `[[faktor]]` / `faktor_bolum` anahtarları bunların yerine geçer.
+[[faktor]]
+kod = "mimari"
+baslik = "Mimari planı"
+sade = "Üretim akışı: konudan paylaşıma adımlar, elle ve otomatik işler, onay noktaları."
+
+[[faktor]]
+kod = "teknoloji"
+baslik = "Teknoloji planı"
+sade = "Platform ve araçlar; ücret, sınır, lisans."
+
+[[faktor]]
+kod = "backend"
+baslik = "İçerik ve ölçüm verisi planı"
+sade = "İçerik, takvim ve ölçüm kaydı; kişisel veri."
+
+[[faktor]]
+kod = "uiux"
+baslik = "UI/UX düzeni"
+sade = "Görsel düzen: kapak, başlık, biçim, tutarlı görünüm."
