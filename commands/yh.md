@@ -16,6 +16,8 @@ argument-hint: "[boş = devam | ID | proje | proje:ID | alan/kategori | sorular 
 - `sorular`: `yh sor bekleyen_sorular` → soru turu (seçenekli, önerili; cevap `yh cevap <ID> "…"`).
 - `pano`: `yh sor ilerleme` + `yh ac` (Obsidian Roadmap).
 - `fikir <not>`: `/yh-fikir <not>` akışı.
+- Metin başka bir motor projeyi anıyorsa ("X motoruna …"): `yh proje coz "<metin>"`; `hedef:` çıkarsa iş o motorun
+  haritasına gider (skill kural 11), sürücünün haritasına yazılmaz. `yazılmaz` → `/yh-kur` öner, dur.
 - Başka her metin = **önceki çıktıya ek**: bu sohbetteki son yh çıktısına eklenecek not. Önce neye eklediğini tek satırla söyle,
   sonra işle:
   - maddeyi genişletiyorsa: alt madde `yh ekle - "…" --ust <ID>` ya da alan `yh ayarla <ID> <alan> "…" --neden "kişi eki"`;

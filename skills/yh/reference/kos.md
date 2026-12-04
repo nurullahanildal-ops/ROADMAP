@@ -212,8 +212,8 @@ Canlı koşu sürerken kişi seçtiği maddeyi ikinci sohbette yaptırır; koşu
 - İkinci sohbet kendiliğinden iş almaz: canlı koşu sürerken ID'siz `yh basla` / `yh kos sonraki` reddedilir, bu yolu gösterir.
 - İstek kancası `/yh-ikinci …` istemini ve `[/]` işi olan oturumun (ikinci işin sahibi) istemlerini dur isteği saymaz.
 - Sürücü `sahiplik.sec` ile ikinci işi ve onunla çakışan maddeyi geçer.
-- Kokpit: metro haritada seçili maddede "Ajan başlat" önce `--denetle --json` çağırır; red / uyarı panelde, değilse terminale
-  `claude "/yh-ikinci KOD"` yazılır (uyarıda onay kutusu `--onay` ekler), kişi Enter'a basar.
+- Kokpit: seçili maddede "Ajan başlat" `yh ikinci KOD --kos --json` çağırır (terminal yok): red / uyarı panelde (uyarıda onay
+  kutusu `--onay` ekler); değilse madde sıranın en önüne girer, sürücü yoksa `/yh-kos` gibi başlar, sürüyorsa ilk boş yuvada alınır.
 - Akış (`commands/yh-ikinci.md`): `yh ikinci` → `yh kos yurut KOD --oturum <model>` (bu sohbet ya da alt ajan) → `yh bitti KOD --kanit`.
 
 ## Paralel koşu (F-0052, MOT-KOS-70–72)

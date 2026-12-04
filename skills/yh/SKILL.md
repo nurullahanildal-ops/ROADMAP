@@ -25,7 +25,12 @@ Komut: `python3 <bu skill'in iki üst klasörü>/yh.py <komut>` (Windows: `py -3
 8. Kişinin cevabı: `yh cevap <ID> "<cevap>" [--kapsam alan|proje|hepsi]`. Aynı soru bir daha sorulmaz.
 9. Yeni fikir (`/yh-fikir <not>`): eksikler için soru turu (süzgeç `--konu fikir`) → `yh fikir "başlık"` → araştır (merdiven: reference/fikir.md) → `yh fikir dogrula F-NNNN` → `yh fikir yerlestir F-NNNN`.
 10. Kod yazmadan önce karar ya da belgeden şüphe varsa (`yanlış karar`, `yanıltıcı belge`, `çelişen karar`): `yh sorgula tara`; ayrıntı `reference/sorgula.md`. Cevapsız KRİTİK bulgu varken kapanış / kos durur.
-11. Oturum sonunda `yh devir` çıktısını **olduğu gibi** cevabın sonuna koy. Kartı kendin yazma.
+11. Hedef motor (F-0062): istek başka bir motor projeye aitse ("X motoruna şunu ekle"), önce `yh proje coz "<metin>"`.
+    `hedef:` → fikir `yh fikir "<başlık>" --motor <ad>` (hedefin haritasına, kaynak izi sürücüde), madde
+    `yh --kok <hedef kök> ekle …`; sürücünün haritasına yazılmaz, geliştirme hedefin kendi kurallarıyla. `yazılmaz` (yh kurulu
+    değil) → hiçbir şey yazma, `/yh-kur` öner. `belirsiz` / `bulunamadı` → süzgeçli soru, seçenekler çıktıdaki motorlar.
+    Hedef yoksa ya da istek sürücünün kendisine aitse olağan akış. Motorlar: `yh proje liste`.
+12. Oturum sonunda `yh devir` çıktısını **olduğu gibi** cevabın sonuna koy. Kartı kendin yazma.
 
 CLAUDE.md'deki kurallar (§8 onay, push, gizli dosya, korunan yollar) geçerlidir; burada tekrar edilmez.
 
@@ -39,6 +44,6 @@ CLAUDE.md'deki kurallar (§8 onay, push, gizli dosya, korunan yollar) geçerlidi
 
 `simdi` · `sira` · `goster <ID>` · `basla [ID]` · `bitti <ID> --kanit` · `iptal <ID> --neden` · `ekle` · `sorun` · `kapat <S-ID>` ·
 `cevap` · `bagla` · `oncelik` · `yeniden` / `uygula` · `hat kur|durum|bolum|skill|benzer|indirme` (başlangıç hattı, kod kapısı) · `kos sonraki|kaydet|durum|sur|devret|yurut|olcum` (plan yürütücü, `/yh-kos`, `reference/kos.md`) · `kilometre` · `faz ayir|uygula` (fazlı prompt, `reference/hat.md`) · `devir` · `yer <katman> <ID>` · `yayinla` · `plan` · `karar` · `rapor` ·
-`anlik` · `fikir …` · `uret` · `ac` (harita paneli) · `katman` · `saglik [--cift]` · `dogrula`
+`anlik` · `fikir …` · `proje liste|coz` (çok proje, kural 11) · `uret` · `ac` (harita paneli) · `katman` · `saglik [--cift]` · `dogrula`
 
 Ayrıntı yalnız gerekince: `reference/bicim.md` (madde biçimi), `siralama.md`, `beyin.md`, `devir.md`, `dosya.md`, `fikir.md`, `hat.md` (bütünü değil: `hat bolum [aşama]` yalnız o aşamayı verir, ≤ 4 KB), `kos.md`, `sorgula.md`, `topla.md` (dağınık dal / stash / yedek klasör toplama).

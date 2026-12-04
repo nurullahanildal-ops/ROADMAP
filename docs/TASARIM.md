@@ -662,6 +662,15 @@ Kişinin kararı: "CLAUDE.md'de olması gerekenler kalır, skill gerektiğinde o
 - projeler arası bağımlılık (`ikinci:ALAN-2`, salt okunur);
 - BEYİN kasasında portföy notu (`obsidian://` bağlantılarıyla).
 
+**Motorlar (F-0062):** sürücü proje başka depoları motor olarak kullanır; liste sürücü ayarında `[[motor]] ad / kok / takma`
+(K-0279; yh yalnız bu listedeki projenin harita kasasına yazar, K-0283).
+- `yh proje liste`: her motorun kurulu olup olmadığı, yüzdesi, imleci, yarım işi, açık sorusu; hiçbir motora yazmaz.
+- Hedefe yönlendirme: skill ve `/yh`, `/yh-fikir` önce `yh proje coz "<metin>"` der. `hedef:` → fikir `yh fikir "…" --motor <ad>`
+  ile, madde `yh --kok <hedef> ekle` ile hedefin haritasına açılır; geliştirme hedefin kendi kurallarıyla yürür. Sürücünün
+  haritası değişmez; yalnız olay günlüğüne `motor_fikir` düşer, devir kartında "Motorlara açılan" satırı olur. Hedef kartta
+  `geldigi: <sürücü>`.
+- Hedefte yh kurulu değilse hiçbir şey yazılmaz, `/yh-kur` önerilir. Birden çok motor geçiyorsa kişiye seçenekli soru.
+
 **Sonra:**
 - isteğe bağlı GitHub Issues eşleme;
 - sesli arayüzlü projede sesle "sıradaki iş ne".
@@ -1412,7 +1421,8 @@ Kod yazılmadan önce yapılacak her şey sırayla, Claude'un sorularıyla kurul
 - **İkinci ajan (F-0022, MOT-KOS-41):** canlı koşu sürerken kişi `/yh-ikinci KOD` ile seçtiği maddeyi ikinci sohbette
   yaptırır; koşu durmaz. `yh ikinci KOD` denetler: aynı madde / üst / alt RED, aynı alan / ortak dosya / bağımlılık UYARI
   (`--onay` gerekir); geçerse madde o oturumda `[/]`. ID'siz `basla` / `kos sonraki` canlı koşuda reddedilir; istek kancası ikinci
-  işin istemlerinde dur yazmaz; sürücü ikinci işi ve çakışanı geçer. Kokpit "Ajan başlat" aynı denetimle komutu terminale yazar.
+  işin istemlerinde dur yazmaz; sürücü ikinci işi ve çakışanı geçer. Kokpit "Ajan başlat" aynı denetimle terminal açmadan `yh ikinci KOD --kos` çağırır: madde sıranın en önüne girer
+  (`ajan_baslat` olayı), sürücü yoksa `kos devret --kip kos` başlar, varsa ilk boş yuvada alınır; canlı bant izler.
 - **Paralel koşu (F-0052, MOT-KOS-69–72):** `[kos] paralel = N` ya da `"oto"` (varsayılan `"oto"`, tavan 3; MOT-KOS-77b) iken sürücü N yuvada çakışmayan işleri aynı anda yürütür.
   Her iş `.yh-is/<kod>` git iş ağacında (dal `yh/is/<KOD>`, kökte `.yh-yuva` işareti); seçim, kayıt ve birleşim sırayla tek iş
   parçacığında, yalnız işçi yuvasının kendi parçacığında. Biten iş açık dala `merge --no-ff`; birleşim sonrası maddenin doğrulaması;

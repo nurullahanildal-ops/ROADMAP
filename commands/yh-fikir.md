@@ -12,6 +12,10 @@ Yazım onaydan sonra (`ExitPlanMode`) başlar.
 
 Plan mode'da (salt okuma):
 1. Notu ayrıştır: kısa başlık, amaç, kabul, boyut, alan. Bu sohbette önceki yh çıktısına bağlı mı bak.
+1a. **Hedef motor (F-0062):** `yh proje coz "<not>"`. `hedef:` çıkarsa fikir o motorundur: 2.–8. adımlar hedefin haritasında
+   yürür (`yh --kok <hedef kök> sor benzer …`), kart `yh fikir "<başlık>" --motor <ad> …` ile açılır (kaynak izi sürücüde);
+   sürücünün haritasına fikir ya da madde yazılmaz. `yazılmaz` → hiçbir şey yazma, `/yh-kur` öner, dur. `belirsiz` → 4. adımdaki
+   seçim sorusuna motor seçeneği olarak girer. `bulunamadı` / motor yok → olağan akış.
 1b. **Çok işli not:** not birden çok bağımsız iş içeriyorsa (ayrı amaç / kabul) bölünür: her iş ayrı fikir ya da var olan maddeye ek
    (`yh sor benzer` sonucuna göre). Bölme planda gösterilir; kişiye tek soru: "N işe bölelim mi?" (önerilen: böl; seçenekler: böl / tek fikir).
    İş başına ayrı soru açılmaz. Onaydan sonra her iş için 8. adım ayrı yürür.
