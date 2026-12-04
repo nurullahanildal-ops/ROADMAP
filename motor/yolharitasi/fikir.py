@@ -188,6 +188,27 @@ def arastir(ayar: Ayar, fid: str) -> Kart:
     return kart_bul(ayar, fid)
 
 
+def arastirma_yaz(ayar: Ayar, fid: str, bolumler: dict[str, str], merdiven: str = "") -> Kart:
+    """Verilen bölümlerin gövdesini kartta değiştirir; `merdiven` ön bilgiye girer. Öteki bölümlere dokunmaz."""
+    k = kart_bul(ayar, fid)
+    n = not_ayristir(k.yol)
+    satirlar = list(n.satirlar[: n.govde_basi])
+    atla = False
+    for s in n.satirlar[n.govde_basi :]:
+        if s.startswith("## "):
+            ad = s[3:].strip()
+            atla = ad in bolumler
+            satirlar.append(s)
+            if atla:
+                satirlar += ["", *bolumler[ad].strip().splitlines(), ""]
+        elif not atla:
+            satirlar.append(s)
+    not_yaz(k.yol, satirlar)
+    if merdiven:
+        _durum_yaz(kart_oku(k.yol), k.durum, merdiven=merdiven)
+    return kart_oku(k.yol)
+
+
 def github_getir(depo: str) -> dict[str, Any] | None:
     """GitHub API'den yalnız depo adı gider (gizli bilgi yok, §21.4). Ağ hatasında None."""
     istek = urllib.request.Request(
