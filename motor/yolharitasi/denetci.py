@@ -15,17 +15,24 @@ iner, sorun açılır, kişiye tek satır uyarı olayı yazılır.
 93d, açılış kapısı (`acilis_genisligi`): paralel sınaması (`yh kos sina`) geçmeden ikinci yuva açılmaz; kişinin açık
 `[kos] paralel` sayısı da kapıdan geçer (`[kos] acilis_kapisi = false` kapıyı kaldırır). Rapor (`rapor_satiri`):
 son koşunun ilk paralel işleri ve denetleyicinin yaptıkları `yh kos durum` çıktısına tek satır yazılır.
+
+MOT-KOS-104d, uzak yuva sağlığı (sağlık turunun parçası): SSH erişimi, uzak çalışma ağacı (canlılık) ve son adım
+zamanı yoklanır. Düşen işin ssh süreci durdurulur; madde `paralel:: hayir` alır: uzağa bir daha gitmez, yerelde tek
+başına yeniden koşar. Sürücünün yürütmediği düşen işin yuvası boşalır, madde kuyruğa döner.
 """
 
 from __future__ import annotations
 
+import re
 import subprocess
 import time
 from collections.abc import Callable, Iterable
 from pathlib import Path
 
-from . import is_agaci, paralel_sinir, sahiplik
+from . import is_agaci, paralel_sinir, sahiplik, uzak, uzak_ssh
+from . import makine as makine_modulu
 from .ayar import Ayar
+from .makine import Makine
 
 
 def _g(kok: Path, *argv: str) -> tuple[int, str]:
@@ -173,17 +180,121 @@ def _bayat_dallar(kok: Path, agaclar: set[str], canli_kod: set[str]) -> list[tup
     return sonuc
 
 
+# --- MOT-KOS-104d: uzak yuva sağlığı --------------------------------------------------------------------------------
+
+UZAK_KOPMA_ESIGI = 2  # art arda bu kadar turda SSH yanıtsız: bağlantı kopuk (`[kos] uzak_kopma_esigi`)
+UZAK_SESSIZ = 600.0  # sn: uzak çalışma ağacı yok ve bu kadar süredir adım yok: uzak iş ölü (`[kos] uzak_sessiz`)
+UZAK_ADIM_SURE = 1800.0  # sn: bağlantı olsa da bu kadar süre adım yok: süre aşımı (`[kos] uzak_adim_sure`)
+UZAK_YOKLAMA_ZAMANI = 30.0
+UZAK_DOSYASI = "uzak_saglik.json"  # yuva başına art arda yanıtsız yoklama sayısı
+
+Yokla = Callable[[Makine, str], uzak_ssh.Sonuc]
+
+
+def _kos_sayi(ayar: Ayar, ad: str, varsayilan: float) -> float:
+    try:
+        return float(ayar.ham.get("kos", {}).get(ad, varsayilan))
+    except (AttributeError, TypeError, ValueError):
+        return float(varsayilan)
+
+
+def uzak_betigi(m: Makine, kod: str) -> str:
+    """Salt okur yoklama: işin uzak çalışma ağacı (`uzak_yuva` adlandırması) duruyor mu."""
+    ad = re.sub(r"[^a-z0-9_-]", "-", kod.lower())
+    kalip = uzak._ps(m.cikti.replace("\\", "/").rstrip("/") + f"/is-{ad}-*")
+    return f"if(Test-Path -Path {kalip}){{'YH|agac|var'}}else{{'YH|agac|yok'}};'YH|son|ok'"
+
+
+def _uzak_yokla(m: Makine, bt: str) -> uzak_ssh.Sonuc:
+    return uzak_ssh.calistir(m, bt, dizin=m.cikti, zaman_asimi=UZAK_YOKLAMA_ZAMANI)
+
+
+def _uzak_durum(ayar: Ayar, m: Makine, kod: str, sessiz: float, yanitsiz: int, yokla: Yokla) -> tuple[str, int]:
+    """Dönüş: (düşme nedeni, boş: iş sürüyor sayılır; art arda yanıtsız yoklama sayısı)."""
+    from .hata import YhHata
+
+    try:
+        s = yokla(m, uzak_betigi(m, kod))
+        satirlar = {x.strip() for x in s.cikti.splitlines()} if s.tamam else set()
+        hata = s.hata or s.cikti or f"kod {s.kod}"
+    except (YhHata, OSError) as e:
+        satirlar, hata = set(), str(e)
+    if "YH|son|ok" not in satirlar:
+        yanitsiz += 1
+        if yanitsiz < max(1, int(_kos_sayi(ayar, "uzak_kopma_esigi", UZAK_KOPMA_ESIGI))):
+            return "", yanitsiz
+        return f"{m.ad}: SSH bağlantısı koptu ({yanitsiz} yoklama): {hata[-120:]}", yanitsiz
+    if "YH|agac|yok" in satirlar and sessiz > _kos_sayi(ayar, "uzak_sessiz", UZAK_SESSIZ):
+        return f"{m.ad}: uzak iş yaşamıyor ({int(sessiz)} sn adım yok, çalışma ağacı yok)", 0
+    if sessiz > _kos_sayi(ayar, "uzak_adim_sure", UZAK_ADIM_SURE):
+        return f"{m.ad}: uzak işte {int(sessiz)} sn adım yok", 0
+    return "", 0
+
+
+def _yerelde_tek(ayar: Ayar, kod: str) -> None:
+    """Düşen uzak iş: madde `paralel:: hayir` olur (uzağa gitmez, tek başına yürür). Kilit altında."""
+    from . import islem, olay
+    from .harita import Harita
+
+    with olay.Kilit(ayar.durum_dizini):
+        h = Harita.yukle(ayar)
+        m = next((x for x in h.maddeler.values() if x.kod.upper() == kod.upper()), None)
+        if m is not None and not sahiplik.paralel_hayir(m):
+            islem._alan(ayar, m.id, "paralel", "hayir")
+
+
+def uzak_turu(
+    ayar: Ayar,
+    yuvalar: Iterable[dict[str, object]],
+    simdi: float,
+    canli: Callable[[int], bool],
+    yokla: Yokla | None = None,
+) -> dict[int, str]:
+    """İşçisi (yerel ssh süreci) yaşayan uzak yuvaları yoklar. Dönüş: {yuva no: düşme nedeni}. İşçi pid'i henüz
+    yazılmamış yuva (hazırlık / itme) yoklanmaz; uzak yuva yoksa makine dosyasına ve ağa dokunulmaz."""
+    from .hata import YhHata
+
+    adaylar = [y for y in yuvalar if y.get("makine") and _int(y.get("pid")) and canli(_int(y.get("pid")))]
+    if not adaylar:
+        return {}
+    try:
+        makineler = makine_modulu.yukle(ayar.ham)
+    except YhHata:
+        return {}
+    eski = _json_oku(ayar, UZAK_DOSYASI)
+    yeni: dict[str, dict[str, object]] = {}
+    dusen: dict[int, str] = {}
+    for y in adaylar:
+        k, kod, m = _int(y.get("yuva")), str(y.get("kod") or "").upper(), makineler.get(str(y.get("makine")))
+        if m is None or not m.cikti:
+            continue
+        anahtar = f"{k}|{kod}|{_int(y.get('pid'))}"
+        son = max(float(str(y.get(a) or 0)) for a in ("baslangic", "arac_zaman", "arac_bitti"))
+        neden, yanitsiz = _uzak_durum(
+            ayar, m, kod, simdi - son, _int(eski.get(anahtar, {}).get("yanitsiz")), yokla or _uzak_yokla
+        )
+        if neden:
+            dusen[k] = neden
+        elif yanitsiz:
+            yeni[anahtar] = {"yanitsiz": yanitsiz}
+    if yeni != eski:
+        _json_yaz(ayar, UZAK_DOSYASI, yeni)
+    return dusen
+
+
 def saglik_turu(
     ayar: Ayar,
     canli_kod: Iterable[str] = (),
     saat: Callable[[], float] = time.time,
     pid_canli: Callable[[int], bool] | None = None,
     durdur: Callable[[int], None] = _durdur,
+    uzak_yokla: Yokla | None = None,
 ) -> list[dict[str, str]]:
     """Paralel koşunun artıklarını bulur ve temizler; her biri `saglik_temizlendi` olayı olur. Döner: rapor satırları
     ({tur, kod, neden, sonuc}).
 
     - ölü işçi: yuvanın işçi pid'i (yoksa yuvayı açan sürücü pid'i) yaşamıyor → yuva boşalır, madde `[ ]`.
+    - düşen uzak iş (MOT-KOS-104d, `uzak_turu`): işçi durdurulur, madde `paralel:: hayir` (yerelde tek başına).
     - süresi aşan yuva: `YUVA_SURE` boyunca adım yok → işçi durdurulur, yuva boşalır, madde `[ ]`.
     - kilit artığı: sahibi ölü (ya da pid'siz ve eski) harita / arşiv kilidi silinir.
     - bayat iş ağacı: canlı yuvası olmayan, işareti eskimiş ağaç kalkar (commit'siz işi olan kalır); maddesi `[ ]`.
@@ -206,11 +317,24 @@ def saglik_turu(
 
     # 1-2. yuvalar
     yasayan_yuva: set[str] = set()
-    for yk in yuva.liste(ayar):
+    yuvalar = yuva.liste(ayar)
+    dusen = uzak_turu(ayar, yuvalar, simdi, canli, uzak_yokla)
+    for yk in yuvalar:
         k, kod = _int(yk.get("yuva")), str(yk.get("kod") or "").upper()
         isci, sahip = _int(yk.get("pid")), _int(yk.get("surucu_pid"))
         son = max(float(yk.get(a) or 0) for a in ("baslangic", "arac_zaman", "arac_bitti"))
         asim = simdi - son > sure
+        if k in dusen:
+            _yerelde_tek(ayar, kod)  # durdurmadan önce: sürücü yeniden seçerken kural hazır olsun
+            durdur(isci)
+            if kod in korunan:  # yuvayı sürücünün kendi bitişi boşaltır
+                yasayan_yuva.add(kod)
+                kayit("uzak_dustu", kod, dusen[k], "işçi durduruldu, iş yerelde tek başına")
+            else:
+                yuva.kapat(ayar, k, saat)
+                kuyruk.add(kod)
+                kayit("uzak_dustu", kod, dusen[k], f"yuva {k} boşaldı, iş yerelde tek başına")
+            continue
         if kod in korunan:
             if asim and isci and canli(isci):
                 durdur(isci)
@@ -276,20 +400,20 @@ def _onarim_esigi(ayar: Ayar) -> int:
         return ONARIM_ESIGI
 
 
-def _sayac_oku(ayar: Ayar) -> dict[str, dict[str, object]]:
+def _json_oku(ayar: Ayar, dosya: str) -> dict[str, dict[str, object]]:
     import json
 
     try:
-        v = json.loads((ayar.durum_dizini / ONARIM_DOSYASI).read_text(encoding="utf-8"))
+        v = json.loads((ayar.durum_dizini / dosya).read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return {}
     return {k: d for k, d in v.items() if isinstance(d, dict)} if isinstance(v, dict) else {}
 
 
-def _sayac_yaz(ayar: Ayar, v: dict[str, dict[str, object]]) -> None:
+def _json_yaz(ayar: Ayar, dosya: str, v: dict[str, dict[str, object]]) -> None:
     import json
 
-    yol = ayar.durum_dizini / ONARIM_DOSYASI
+    yol = ayar.durum_dizini / dosya
     yol.parent.mkdir(parents=True, exist_ok=True)
     yol.write_text(json.dumps(v, ensure_ascii=False, sort_keys=True) + "\n", encoding="utf-8")
 
@@ -320,7 +444,7 @@ def onarim_siniri(
     from . import olay, yuva
 
     esik = _onarim_esigi(ayar)
-    sayac = _sayac_oku(ayar)
+    sayac = _json_oku(ayar, ONARIM_DOSYASI)
     cikti: list[dict[str, str]] = []
     degisti = False
     for r in rapor:
@@ -347,7 +471,7 @@ def onarim_siniri(
         olay.yaz(ayar.durum_dizini, "onarim_siniri", tur=tur, kod=kod, sayi=sayi, sorun=sid or None, uyari=uyari)
         cikti.append({"tur": "onarim_siniri", "kod": kod, "neden": f"{tur} {sayi} kez", "sonuc": uyari})
     if degisti:
-        _sayac_yaz(ayar, sayac)
+        _json_yaz(ayar, ONARIM_DOSYASI, sayac)
     return cikti
 
 
