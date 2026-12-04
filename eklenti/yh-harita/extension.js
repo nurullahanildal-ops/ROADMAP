@@ -85,6 +85,45 @@ function duraklatilanlar(kok) {
   return sonuc;
 }
 
+// Koşu özeti (canlı bant sayaçları): olaylar.jsonl'de son `kos_sur_basla`dan bu yana biten iş, açılan iş, soru, sorun, tur;
+// koşu bittiyse bitiş zamanı ve nedeni. Dosyanın yalnız son 2 MB'ı okunur; değişmediyse (boy + zaman) önbellekten döner.
+let KOS_OZET = { anahtar: "", deger: null };
+function kosOzeti(kok) {
+  const y = path.join(kok, ...DURUM, "olaylar.jsonl");
+  let st;
+  try { st = fs.statSync(y); } catch (e) { return null; }
+  const an = y + "|" + st.mtimeMs + "|" + st.size;
+  if (KOS_OZET.anahtar === an) return KOS_OZET.deger;
+  const boy = Math.min(st.size, 2 * 1024 * 1024);
+  let metin = "";
+  try {
+    const fd = fs.openSync(y, "r");
+    try { const b = Buffer.alloc(boy); fs.readSync(fd, b, 0, boy, st.size - boy); metin = b.toString("utf8"); } finally { fs.closeSync(fd); }
+  } catch (e) { return null; }
+  const sat = metin.split("\n");
+  if (boy < st.size) sat.shift(); // kesilen ilk satır yarım
+  const l = [];
+  sat.forEach((s) => {
+    if (!s.trim()) return;
+    let o; try { o = JSON.parse(s); } catch (e) { return; }
+    if (o && o.olay === "kos_sur_basla") l.length = 0;
+    if (o && (l.length || o.olay === "kos_sur_basla")) l.push(o);
+  });
+  let d = null;
+  if (l.length) {
+    const say = (ad) => l.filter((o) => o.olay === ad).length;
+    const son = l.filter((o) => o.olay === "kos_sur_bitti").pop();
+    d = {
+      baslangic: String(l[0].zaman || ""), kip: String(l[0].kip || ""),
+      biten: l.filter((o) => o.olay === "bitti" && o.id).map((o) => String(o.id)),
+      yeni: say("ekle"), soru: say("soru"), sorun: say("sorun"), tur: say("kos_sur_tur"),
+      bitis: son ? String(son.zaman || "") : "", neden: son ? String(son.neden || "").replace(/^DUR\s+/, "") : "",
+    };
+  }
+  KOS_OZET = { anahtar: an, deger: d };
+  return d;
+}
+
 function canliDurum(kok, simdi, yasiyor) {
   yasiyor = yasiyor || pidYasiyor;
   const c = jsonOku(path.join(kok, ...DURUM, "kos_canli.json")) || {};
@@ -124,6 +163,10 @@ function canliDurum(kok, simdi, yasiyor) {
     guncelleme: t,
     durIstegi: fs.existsSync(path.join(kok, ...DURUM, "kos_dur_istegi")), // Durdur basıldı, madde bitince durur (MOT-HRT-31b)
     duraklatilan: duraklatilanlar(kok), // Duraklat basıldı: _durum/duraklat/<id>.json (MOT-HRT-37d)
+    kosu: kosOzeti(kok), // bu koşunun (ya da son koşunun) sayaçları
+    // Uzak yuvada (laptop) yürüyen işler: bant "laptopta: KOD" gösterir
+    uzak: canli && c.yuvalar && typeof c.yuvalar === "object" ? Object.keys(c.yuvalar).map((k) => c.yuvalar[k])
+      .filter((y) => y && typeof y === "object" && y.makine && y.kod).map((y) => ({ makine: String(y.makine), kod: String(y.kod), baslangic: Number(y.baslangic) || 0 })) : [],
   };
 }
 
@@ -467,25 +510,48 @@ function isteKomutu(kok, c) {
   return ["-3.12", "-m", "yolharitasi", "--kok", kok, "iste", c.tur, hedef];
 }
 
-// Ajan başlat (MOT-KOS-41e): düğme önce `yh ikinci KOD --denetle --json` çağırır; red yoksa terminale
-// `claude "/yh-ikinci KOD"` yazılır (kişi Enter'a basar); uyarı varsa yalnız kişi onay kutusunu işaretlediyse `--onay` eklenir.
+// Ajan başlat: terminal yok, `/yh-kos` gibi. Düğme `yh ikinci KOD --kos --json` çağırır: motor denetler (red / uyarı),
+// maddeyi sıranın en önüne alır ve sürücü yoksa `kos devret --kip kos` ile koşuyu başlatır; sürüyorsa ilk boş yuvada alınır.
+// Uyarı varsa yalnız kişi onay kutusunu işaretlediyse `--onay` eklenir.
 const IKINCI_KOD = /^[A-Za-z0-9][A-Za-z0-9._-]*$/;
 const IKINCI_MAKINE = /^[a-z0-9][a-z0-9_-]*$/; // makine.AD_BICIMI
-function ikinciDenetimKomutu(kok, c) {
+function ikinciKomutu(kok, c) {
   if (!c || !IKINCI_KOD.test(String(c.kod || ""))) return null;
   const mk = String(c.makine || "");
   if (mk && !IKINCI_MAKINE.test(mk)) return null;
-  return ["-3.12", "-m", "yolharitasi", "--kok", kok, "ikinci", String(c.kod), ...(mk ? ["--makine", mk] : []), "--denetle", "--json"];
+  return ["-3.12", "-m", "yolharitasi", "--kok", kok, "ikinci", String(c.kod), ...(mk ? ["--makine", mk] : []), "--kos", ...(c.onay ? ["--onay"] : []), "--json"];
 }
 function ikinciKarar(c, cikti) {
   let r = null;
   try { r = JSON.parse(String(cikti || "").trim().split(/\r?\n/).pop()); } catch (e) { r = null; }
   if (!r || !Array.isArray(r.red) || !Array.isArray(r.uyari)) return { ok: false, red: ["denetim okunamadı"], uyari: [] };
   if (r.red.length) return { ok: false, red: r.red, uyari: r.uyari };
-  if (r.uyari.length && !(c && c.onay)) return { ok: false, red: [], uyari: r.uyari, onayGerek: true };
-  const kod = String(c.kod);
-  const mk = c.makine ? " --makine " + String(c.makine) : "";
-  return { ok: true, red: [], uyari: r.uyari, metin: 'claude "/yh-ikinci ' + kod + mk + (r.uyari.length ? " --onay" : "") + '"' };
+  if (r.cikis === 2 || (r.uyari.length && !(c && c.onay))) return { ok: false, red: [], uyari: r.uyari, onayGerek: true };
+  if (r.cikis !== 0) return { ok: false, red: [String(r.metin || "başlatılamadı")], uyari: r.uyari };
+  return { ok: true, red: [], uyari: r.uyari, metin: String(r.metin || "Koşu başladı"), surucu: String(r.surucu || "") };
+}
+
+// VS Code'da aç (madde): `yh plan KOD` maddenin plan notunu bulur, yoksa açar (planlar/KOD-….md); çıktı "var: yol" / "açıldı: yol".
+function planKomutu(kok, kod) {
+  if (!IKINCI_KOD.test(String(kod || ""))) return null;
+  return ["-3.12", "-m", "yolharitasi", "--kok", kok, "plan", String(kod)];
+}
+function planYolu(cikti) {
+  const m = /^(?:var|açıldı): (.+)$/m.exec(String(cikti || ""));
+  return m ? { yol: m[1].trim(), yeni: m[0].startsWith("açıldı") } : null;
+}
+
+// Canlı bantta Laptopta başlat: `yh kos uzak --makine AD --json`; motor boşta, çakışmasız işi seçer, makineye ayırır,
+// sürücü yoksa başlatır. Makine adı makine.AD_BICIMI'nden geçer.
+function uzakKomutu(kok, c) {
+  const mk = String((c && c.makine) || "");
+  if (mk && !IKINCI_MAKINE.test(mk)) return null;
+  return ["-3.12", "-m", "yolharitasi", "--kok", kok, "kos", "uzak", ...(mk ? ["--makine", mk] : []), "--json"];
+}
+
+// Canlı bantta Koşuyu başlat: `/yh-kos` ile aynı (`yh kos devret --kip kos`); sürücü varsa "ZATEN SÜRÜYOR" döner.
+function kosBaslatKomutu(kok) {
+  return ["-3.12", "-m", "yolharitasi", "--kok", kok, "kos", "devret", "--kip", "kos"];
 }
 
 // Kokpit düğmeleri (MOT-HRT-13h): Sürdür ve İncele terminalde açılır. Sürdür komutu yazılır ama kişi Enter'a basar;
@@ -682,7 +748,8 @@ function sureMetni(sn) {
 }
 function kenarCanli(c, su, simdi) {
   if (c && c.canli) {
-    const bilgi = [c.model ? "ajan " + c.model : "", c.baslangic ? sureMetni(simdi - c.baslangic) : "", (c.adim || 0) + " adım"].filter(Boolean).join(" · ");
+    const bit = c.kosu && Array.isArray(c.kosu.biten) ? c.kosu.biten.length : 0;
+    const bilgi = [c.model ? "ajan " + c.model : "", c.baslangic ? sureMetni(simdi - c.baslangic) : "", (c.adim || 0) + " adım", bit ? "bu koşuda " + bit + " iş bitti" : ""].filter(Boolean).join(" · ");
     const ad = (c.adimlar || []).slice(-5).reverse().map((a) => "<li><code>" + kacis(a.saat) + "</code> <b>" + kacis(a.arac) + "</b>" + (a.ayrinti ? " " + kacis(a.ayrinti) : "") + "</li>").join("");
     return '<div class="canli"><span class="nabiz"></span><b>' + kacis(c.kod) + "</b> " + kacis(c.baslik || "") + '</div><div class="sade">' + kacis(bilgi) + "</div>" +
       (ad ? '<ol class="adim">' + ad + "</ol>" : '<div class="sade">Adım bekleniyor…</div>');
@@ -692,19 +759,63 @@ function kenarCanli(c, su, simdi) {
   return "<div>Koşu çalışmıyor</div>" + (neden ? '<div class="sade">Son çıkış' + (sc.zaman ? " " + kacis(String(sc.zaman).slice(11, 16)) : "") + ": " + kacis(neden) + "</div>" : "");
 }
 
-function kenarSayfa(veri, ayar, canli) {
+// Çok proje (MOT-PRJ-4a, F-0062): sürücü ayarında [[motor]] varsa kenar panel bağlı projeleri listeler.
+// Veri `yh proje liste --json`; motorun haritası salt okunur yüklenir, hiçbir projeye yazılmaz.
+function projeKomutu(kok) {
+  return ["-3.12", "-m", "yolharitasi", "--kok", kok, "proje", "liste", "--json"];
+}
+
+/** Ayar dosyasında [[motor]] bölümü var mı (yoksa komut hiç çalışmaz: tek projeli kişide bedel yok). */
+function motorVar(kok) {
+  try { return /^\s*\[\[\s*motor\s*\]\]/m.test(fs.readFileSync(path.join(kok, ".yolharitasi.toml"), "utf8")); }
+  catch (e) { return false; }
+}
+
+/** `proje liste --json` çıktısı → dizi; bozuksa null (eski liste korunur). */
+function projeOzet(ham) {
+  try {
+    const l = JSON.parse(String(ham || ""));
+    return Array.isArray(l) ? l.filter((d) => d && typeof d === "object" && d.ad) : null;
+  } catch (e) { return null; }
+}
+
+function kenarProjeler(liste) {
+  if (!Array.isArray(liste) || !liste.length) return "";
+  const li = liste.map((d) => {
+    const ad = "<b>" + kacis(d.ad) + "</b>";
+    if (!d.kurulu) return '<li class="proje" title="' + kacis(d.kok || "") + '">' + ad + ' <span class="sade">' + kacis(d.hata || "yh kurulu değil") + "</span></li>";
+    const y = Math.max(0, Math.min(100, Number(d.yuzde) || 0));
+    const ek = [d.imlec ? "sıradaki " + kacis(d.imlec) + (d.imlec_baslik ? " " + kacis(d.imlec_baslik) : "") : "sırada iş yok",
+      (d.yarim || []).length ? (d.yarim || []).length + " yarım" : "",
+      d.soru ? d.soru + " soru" : ""].filter(Boolean).join(" · ");
+    return '<li class="proje" title="' + kacis(d.kok || "") + '">' + ad + " %" + y + '<div class="iz"><div class="cubuk" style="width:' + y + '%"></div></div>' +
+      '<div class="sade">' + ek + "</div></li>";
+  }).join("");
+  return '<h4>Bağlı projeler</h4><ul class="projeler">' + li + "</ul>";
+}
+
+// Kenar gövdesi: ilk açılışta sayfayla, sonra {govde} iletisiyle gider (sayfa yeniden yüklenmez: tık kaybolmaz, kaydırma kalır).
+function kenarGovde(veri, canli, projeler) {
   const p = (veri && veri.pano) || {};
   const y = Number(p.bitis && p.bitis.yuzde != null ? p.bitis.yuzde : 0) || 0;
   const simdi = p.simdi || {};
   const sade = simdi.sade || simdi.baslik || "";
   const bekle = (p.kisiden && p.kisiden.sayi) || 0;
   const sira = (p.siradaki || []).slice(0, 3);
-  const nonce = (ayar && ayar.nonce) || "";
-  const n = nonce ? ' nonce="' + nonce + '"' : "";
-  const kuralCsp = nonce ? '<meta http-equiv="Content-Security-Policy" content="' + csp(nonce, ayar.cspSource) + '">' : "";
   // Tık: harita açılır, o işin tanımı Ayrıntı panelinde gösterilir
   const bag = (kod, ic) => '<a href="#" class="git" data-kod="' + kacis(kod) + '" title="Haritada aç: ' + kacis(kod) + '">' + ic + "</a>";
   const li = sira.map((m) => "<li>" + bag(m.kod, "<b>" + kacis(m.kod) + "</b> " + kacis(m.sade || m.baslik)) + "</li>").join("") || "<li>Sırada iş yok</li>";
+  return "<div><b>%" + y + '</b> tamam</div><div class="iz"><div class="cubuk" style="width:' + y + '%"></div></div>' +
+    "<h4>Çalışan ajan</h4>" + kenarCanli(canli, p.surucu, Date.now() / 1000) +
+    "<h4>Şu anki iş</h4><div>" + (sade ? bag("burada", kacis(sade)) : "Şu an iş yok") + "</div>" +
+    "<h4>Senden beklenen</h4><div>" + (bekle ? bekle + " iş seni bekliyor" : "Seni bekleyen yok") + "</div>" +
+    "<h4>Sıradaki 3 iş</h4><ul>" + li + "</ul>" + kenarProjeler(projeler);
+}
+
+function kenarSayfa(veri, ayar, canli, projeler) {
+  const nonce = (ayar && ayar.nonce) || "";
+  const n = nonce ? ' nonce="' + nonce + '"' : "";
+  const kuralCsp = nonce ? '<meta http-equiv="Content-Security-Policy" content="' + csp(nonce, ayar.cspSource) + '">' : "";
   return '<!doctype html><html lang="tr"><head><meta charset="utf-8">' + kuralCsp + "<style" + n + ">" +
     "body{font-family:var(--vscode-font-family);color:var(--vscode-foreground);background:var(--vscode-sideBar-background);padding:8px;font-size:var(--vscode-font-size)}" +
     ".cubuk{height:8px;background:var(--vscode-progressBar-background);border-radius:4px;opacity:.9}" +
@@ -715,17 +826,16 @@ function kenarSayfa(veri, ayar, canli) {
     "button.ikincil:hover{background:var(--vscode-button-secondaryHoverBackground)}button:disabled{opacity:.6}.cubuk{transition:width .6s ease}" +
     "a.git{color:inherit;text-decoration:none;cursor:pointer}a.git:hover{text-decoration:underline;color:var(--vscode-textLink-foreground)}" +
     ".sade{opacity:.75;font-size:.92em}.canli{display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}.adim{padding-left:18px;margin:4px 0 0;font-size:.92em}" +
+    "ul.projeler{list-style:none;padding-left:0}li.proje{margin:4px 0 6px}li.proje .iz,li.proje .cubuk{height:4px}" +
     ".nabiz{width:8px;height:8px;border-radius:50%;background:var(--vscode-testing-iconPassed,#2bd576);display:inline-block;animation:n 1.4s infinite}@keyframes n{50%{opacity:.25}}" +
     "</style></head><body>" +
-    "<div><b>%" + y + '</b> tamam</div><div class="iz"><div class="cubuk" style="width:' + y + '%"></div></div>' +
-    "<h4>Çalışan ajan</h4>" + kenarCanli(canli, p.surucu, Date.now() / 1000) +
-    "<h4>Şu anki iş</h4><div>" + (sade ? bag("burada", kacis(sade)) : "Şu an iş yok") + "</div>" +
-    "<h4>Senden beklenen</h4><div>" + (bekle ? bekle + " iş seni bekliyor" : "Seni bekleyen yok") + "</div>" +
-    "<h4>Sıradaki 3 iş</h4><ul>" + li + "</ul>" +
+    '<div id="govde">' + kenarGovde(veri, canli, projeler) + "</div>" +
     '<div class="dugmeler"><button id="ac">Haritayı aç</button><button id="yenile" class="ikincil" title="Haritayı yeniden üretir (not değişince kendisi de yenilenir)">↻ Yenile</button></div>' +
-    "<script" + n + ">const v=acquireVsCodeApi();document.getElementById('ac').addEventListener('click',()=>v.postMessage({komut:'ac'}));" +
+    "<script" + n + ">const v=acquireVsCodeApi(),y=document.getElementById('yenile');document.getElementById('ac').addEventListener('click',()=>v.postMessage({komut:'ac'}));" +
     "document.addEventListener('click',(e)=>{const a=e.target.closest&&e.target.closest('a.git');if(!a)return;e.preventDefault();v.postMessage({komut:'goster',kod:a.getAttribute('data-kod')});});" +
-    "document.getElementById('yenile').addEventListener('click',(e)=>{e.target.disabled=true;e.target.textContent='Yenileniyor…';v.postMessage({komut:'yenile'});});</script>" +
+    "y.addEventListener('click',()=>{y.disabled=true;y.textContent='Yenileniyor…';v.postMessage({komut:'yenile'});});" +
+    "let son='';window.addEventListener('message',(e)=>{const d=e.data||{};if(typeof d.govde==='string'&&d.govde!==son){son=d.govde;document.getElementById('govde').innerHTML=son;}" +
+    "if(d.yenilendi){y.disabled=false;y.textContent='↻ Yenile';}});</script>" +
     "</body></html>";
 }
 
@@ -815,7 +925,8 @@ function activate(context, vscode, calistir) {
       beyin: !!beyinIndeks(k, ekKasalarOku()),
     });
   };
-  // Panel düğmesinden sonra: önce eldeki hâl hemen, sonra harita yeniden üretilip son hâl gider (Yenile'ye gerek kalmaz)
+  // Panel düğmesinden sonra: önce eldeki hâl hemen, sonra harita yeniden üretilip son hâl gider (Yenile'ye gerek kalmaz).
+  // Aynı veri art arda giderse sayfa yeniden çizmez (harita.html veriGeldi).
   const yenileGonder = () => { gonder(); elleUret(gonder); };
   let bekleyenGoster = ""; // kenardan tık panel yeni açılırken geldiyse sayfa hazır olunca gönderilir
   const gosterGonder = (kod) => {
@@ -865,7 +976,8 @@ function activate(context, vscode, calistir) {
         if (sec === "Yenile") eklentiGuncelle();
       });
     }
-    const secenek = { enableScripts: true };
+    // retainContextWhenHidden: sekme değişince sayfa baştan yüklenmez (açık okuyucu, kaydırma, yazılan cevap, seçim kalır)
+    const secenek = { enableScripts: true, retainContextWhenHidden: true };
     if (vscode.Uri && vscode.Uri.file) secenek.localResourceRoots = [vscode.Uri.file(KAYNAK)];
     panel = vscode.window.createWebviewPanel("yhHarita", "yh Harita", vscode.ViewColumn.Beside, secenek);
     const simdiki = jsonOku(path.join(k, ...DURUM, "harita.json")) || {};
@@ -909,20 +1021,51 @@ function activate(context, vscode, calistir) {
         });
         return;
       }
-      if (m && m.ikinci) { // Ajan başlat: denetim -> red / uyarı panelde; red değilse terminale komut (Enter kişide)
-        const dk = ikinciDenetimKomutu(k, m.ikinci);
+      if (m && m.ikinci) { // Ajan başlat: motor denetler, maddeyi öne alır, koşuyu başlatır; sonuç panelde, canlı bant izler
+        const dk = ikinciKomutu(k, m.ikinci);
         const kod = String((m.ikinci && m.ikinci.kod) || "");
         const don = (o) => { if (panel) panel.webview.postMessage({ ikincisonuc: Object.assign({ kod }, o) }); };
         if (!dk) { don({ ok: false, red: ["geçersiz madde kodu"], uyari: [] }); return; }
-        calistir(k, dk, (err, out) => { // red'de çıkış kodu 1: çıktı yine okunur
+        calistir(k, dk, (err, out, errout) => { // red / uyarıda çıkış kodu 1 / 2: çıktı yine okunur
           const q = ikinciKarar(m.ikinci, out);
-          if (q.ok && vscode.window.createTerminal) {
-            const t = vscode.window.createTerminal({ name: "yh ikinci", cwd: k });
-            t.show();
-            t.sendText(q.metin, false);
-          }
+          if (!q.ok && q.red[0] === "denetim okunamadı" && (errout || err)) q.red = [String(errout || (err && err.message) || "").trim().split(/\r?\n/).pop().slice(0, 200)];
           don(q);
+          if (q.ok) { canliHafif(); yenileGonder(); kenarYeniden(); }
+        }, undefined, { sure: UZUN_SURE }); // devret önce sorun / ders maddelerini hazırlar: 60 sn'yi aşabilir
+        return;
+      }
+      if (m && m.plan) { // VS Code'da aç: maddenin plan notu (yoksa açılır) editörde
+        const pk = planKomutu(k, m.plan.kod);
+        if (!pk) return;
+        calistir(k, pk, (err, out, errout) => {
+          const p = err ? null : planYolu(out);
+          const y = p && dosyaYolu(k, p.yol);
+          if (!y) { vscode.window.showWarningMessage("yh: plan notu açılamadı: " + String(errout || out || (err && err.message) || "").trim().slice(0, 200)); return; }
+          vscode.workspace.openTextDocument(vscode.Uri.file(y)).then((doc) => vscode.window.showTextDocument(doc, { preview: false }));
         });
+        return;
+      }
+      if (m && m.uzakbaslat) { // Laptopta başlat: sonuç bantta, koşu canlı bantta izlenir
+        const uk = uzakKomutu(k, m.uzakbaslat);
+        const don = (o) => { if (panel) panel.webview.postMessage({ uzaksonuc: o }); };
+        if (!uk) { don({ ok: false, metin: "geçersiz makine adı" }); return; }
+        calistir(k, uk, (err, out, errout) => {
+          let r = null;
+          try { r = JSON.parse(String(out || "").trim().split(/\r?\n/).pop()); } catch (e) { r = null; }
+          const ok = !!(r && r.cikis === 0);
+          const metin = r ? String(r.metin || "").replace(/^RED: /, "") : String(errout || (err && err.message) || "").trim().split(/\r?\n/).pop().slice(0, 200);
+          don({ ok, metin });
+          if (ok) { canliHafif(); yenileGonder(); kenarYeniden(); }
+        }, undefined, { sure: UZUN_SURE });
+        return;
+      }
+      if (m && m.kosbaslat) { // Canlı bant: Koşuyu başlat (/yh-kos ile aynı); bant izleyiciyle canlıya döner
+        calistir(k, kosBaslatKomutu(k), (err, out, errout) => {
+          const s = String(err ? errout || err.message : out).trim().split(/\r?\n/)[0].slice(0, 200);
+          if (err) vscode.window.showWarningMessage("yh: koşu başlatılamadı: " + s);
+          if (panel) panel.webview.postMessage({ kosbaslatsonuc: { ok: !err, metin: s } });
+          canliHafif(); yenileGonder(); kenarYeniden();
+        }, undefined, { sure: UZUN_SURE });
         return;
       }
       if (m && m.eylem) {
@@ -1069,26 +1212,50 @@ function activate(context, vscode, calistir) {
   };
   if (vscode.window.registerWebviewViewProvider) {
     let gorunum = null;
-    const kenarYaz = () => {
+    let projeler = null; // son `proje liste` sonucu (MOT-PRJ-4a); komut sürerken kenar eski listeyi gösterir
+    let projeSuruyor = false;
+    // İlk çizim (ve görünüm yeniden açılınca) tam sayfa; sonrası yalnız gövde iletisi: sayfa yeniden yüklenmez,
+    // ajan adımlarında tık kaybolmaz. Art arda gelen dosya olayları 150 ms'de tek çizimde birleşir.
+    let kenarYuklu = false, kenarZ = null;
+    const kenarCiz = (tam) => {
+      kenarZ = null;
       if (!gorunum) return;
       const k = kok();
-      gorunum.webview.html = kenarSayfa(jsonOku(path.join(k, ...DURUM, "harita.json")) || {}, { nonce: nonceUret(), cspSource: gorunum.webview.cspSource || "" },
-        canliDurum(k, Date.now() / 1000));
+      const veri = jsonOku(path.join(k, ...DURUM, "harita.json")) || {}, cd = canliDurum(k, Date.now() / 1000);
+      if (tam || !kenarYuklu || !gorunum.webview.postMessage) {
+        kenarYuklu = true;
+        gorunum.webview.html = kenarSayfa(veri, { nonce: nonceUret(), cspSource: gorunum.webview.cspSource || "" }, cd, projeler);
+      } else gorunum.webview.postMessage({ govde: kenarGovde(veri, cd, projeler) });
     };
-    kenarYeniden = kenarYaz;
+    const kenarYaz = () => { if (gorunum && !kenarZ) kenarZ = setTimeout(() => kenarCiz(false), 150); };
+    const kenarBitti = () => { kenarCiz(false); if (gorunum && kenarYuklu && gorunum.webview.postMessage) gorunum.webview.postMessage({ yenilendi: true }); };
+    const projeTazele = () => {
+      const k = kok();
+      if (!gorunum || projeSuruyor || !k || !motorVar(k)) return;
+      projeSuruyor = true;
+      calistir(k, projeKomutu(k), (err, out) => {
+        projeSuruyor = false;
+        const l = err ? null : projeOzet(out);
+        if (l) projeler = l;
+        kenarCiz(false);
+      });
+    };
+    kenarYeniden = () => { kenarBitti(); projeTazele(); };
     context.subscriptions.push(vscode.window.registerWebviewViewProvider("yh.kenar", {
       resolveWebviewView(g) {
-        gorunum = g;
+        gorunum = g; kenarYuklu = false;
         g.webview.options = { enableScripts: true };
         if (g.webview.onDidReceiveMessage) g.webview.onDidReceiveMessage((m) => {
           if (m && m.komut === "ac") vscode.commands.executeCommand("yh.haritayiAc");
-          if (m && m.komut === "yenile") elleUret(); // harita.json yazılınca izleyici kenarı yeniden çizer; hata olsa da düğme geri gelir
+          if (m && m.komut === "yenile") elleUret(); // bitince kenarYeniden düğmeyi geri getirir (hata olsa da)
           if (m && m.komut === "goster") gosterGonder(m.kod); // kenardaki iş tıkı: harita açılır, işin tanımı gösterilir
         });
-        if (g.onDidDispose) g.onDidDispose(() => { gorunum = null; });
-        kenarYaz();
+        if (g.onDidChangeVisibility) g.onDidChangeVisibility(() => { if (g.visible) kenarCiz(true); }); // gizliyken kaçan iletiler: tam çizim
+        if (g.onDidDispose) g.onDidDispose(() => { gorunum = null; kenarYuklu = false; });
+        kenarCiz(true);
+        projeTazele();
       },
-    }));
+    }, { webviewOptions: { retainContextWhenHidden: true } }));
     const k0 = kok();
     if (k0 && vscode.workspace.createFileSystemWatcher) {
       ["harita.json", "kos_canli.json", "CANLI.md"].forEach((ad) => { // MOT-HRT-28e: ajan adımında kenar kokpit de yenilenir
@@ -1105,4 +1272,4 @@ function activate(context, vscode, calistir) {
 
 function deactivate() {}
 
-module.exports = { dosyaYolu, uretSirasi, UZUN_SURE, otoYenileci,geriBaglar, geriOnbellekYeni, bagAdlari, bagCoz, kenarCanli, canliDurum, pidYasiyor, beyinIndeks, notAra, okuyucuYolu, notYolu, notSadelestir, notOku, KAYNAK, MOTOR, ozet, eskiMi, yenileKomutu, kenarSayfa, kacis, anlik, sonBakisFark, bildirimMetni, activate, deactivate, sayfa, csp, nonceUret, canliKod, bul, durumMetni, cevapKomutu, durKomutu, yenileUretKomutu, KOS_ISLEM, kosIslemKomutu, kosIslemOnay, duraklatKomutu, duraklatilanlar, isteKomutu, eylemKomutu, ikinciDenetimKomutu, ikinciKarar, bugunTarih, pyBaslat, hesapEtiketi, hesapListe, hesapKomutu };
+module.exports = { uzakKomutu, kosOzeti, projeKomutu, motorVar, projeOzet, kenarProjeler, dosyaYolu, uretSirasi, UZUN_SURE, otoYenileci,geriBaglar, geriOnbellekYeni, bagAdlari, bagCoz, kenarCanli, canliDurum, pidYasiyor, beyinIndeks, notAra, okuyucuYolu, notYolu, notSadelestir, notOku, KAYNAK, MOTOR, ozet, eskiMi, yenileKomutu, kenarSayfa, kacis, anlik, sonBakisFark, bildirimMetni, activate, deactivate, sayfa, csp, nonceUret, canliKod, bul, durumMetni, cevapKomutu, durKomutu, yenileUretKomutu, KOS_ISLEM, kosIslemKomutu, kosIslemOnay, duraklatKomutu, duraklatilanlar, isteKomutu, eylemKomutu, ikinciKomutu, ikinciKarar, planKomutu, planYolu, kosBaslatKomutu, kenarGovde, bugunTarih, pyBaslat, hesapEtiketi, hesapListe, hesapKomutu };
