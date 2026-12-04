@@ -3181,3 +3181,6 @@
 {"zaman": "2026-12-04T19:37:49+03:00", "olay": "kisi_commit", "ad": "MOT-PRJ-3a", "sha": "3937ad2c", "dosya": 3}
 {"zaman": "2026-12-04T19:37:49+03:00", "olay": "kisi_commit", "ad": "MOT-PRJ-4a", "sha": "4fcac6d4", "dosya": 2}
 {"zaman": "2026-12-04T19:37:49+03:00", "olay": "kisi_commit", "ad": "harita notları", "sha": "474db046", "dosya": 23}
+{"zaman": "2026-12-04T19:38:38+03:00", "olay": "kisi_commit", "ad": "harita notları", "sha": "f71870e5", "dosya": 5}
+{"zaman": "2026-12-04T19:38:38+03:00", "olay": "kisi_commit", "ad": "sahipsiz", "sha": "7b0704e0", "dosya": 2}
+{"zaman": "2026-12-04T19:50:19+03:00", "olay": "paralel_sinama", "gecti": true, "neden": "2 iş ağacında test aynı anda geçti", "sure": 688, "kalan": null}

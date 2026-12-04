@@ -1,7 +1,7 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %98 (809 / 824 yaprak) · güncellendi 2026-12-04T19:38:35+03:00
+yol-haritasi · %98 (809 / 824 yaprak) · güncellendi 2026-12-04T19:51:29+03:00
 
 ▶ **[[Çok proje#^mot-prj-7|MOT-PRJ-7]]** Çözüm: Skill önerisi: «mot-prj» iş türü tekrarlıyor · sırada
   Motor › Çok proje › 7
