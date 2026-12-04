@@ -344,6 +344,37 @@ def _kurtarma_metni(h: Harita, kurtarma: list[dict[str, Any]]) -> str:
     return f"sohbet {len(kurtarma)} kez özetlendi, yeniden kuruldu: {is_}"
 
 
+YOLDA_SINIRI = 3
+
+
+def _kosu_sonu_satirlari(ayar: Ayar, h: Harita, olaylar: list[dict[str, Any]]) -> list[str]:
+    """Kartın `Commit` / `Yolda` satırları (MOT-BAS-132). `Yolda` en çok YOLDA_SINIRI satır, kalanı son satırda `(+N)`;
+    aynı başlık bir kez; kapanmış sorun yazılmaz."""
+    from . import kos
+
+    bas = next((i for i in range(len(olaylar) - 1, -1, -1) if olaylar[i].get("olay") == "kos_sur_basla"), 0)
+    kapali = {str(s.id) for s in h.sorunlar.values() if s.durum == "kapali"}
+    kayit: list[dict[str, Any]] = []
+    for i in range(bas, len(olaylar)):
+        k = olaylar[i]
+        if k.get("olay") == "sorun":
+            sid = k.get("sorun")
+            if str(sid) in kapali or any(x.get("olay") == "sorun_kapandi" and x.get("sorun") == sid for x in olaylar[i + 1 :]):
+                continue
+        kayit.append(k)
+    commit: list[str] = []
+    yolda: dict[str, str] = {}  # başlık → satır
+    for s_ in kos.sonu_ozeti(ayar, kayit, h)["satirlar"]:
+        if s_["tur"] == "commit":
+            commit.append(f"Commit  {s_['metin']} {s_['ne_yapmali']}")
+        else:
+            yolda.setdefault(" ".join(str(s_["metin"]).split()).casefold(), f"Yolda   {s_['metin']} {s_['ne_yapmali']}")
+    gorunen = list(yolda.values())[:YOLDA_SINIRI]
+    if len(yolda) > YOLDA_SINIRI:
+        gorunen[-1] += f" (+{len(yolda) - YOLDA_SINIRI})"
+    return [*commit, *gorunen]
+
+
 def kart(ayar: Ayar, baglam: int | None = None, model: str = "", yaz: bool = True, calisma: Path | str | None = None) -> str:
     """SONRAKİ ADIM kartı. `calisma`: kartın okunduğu dizin (yoksa cwd); proje kökü dışındaysa Yaz `/yh <proje>:<ID>`."""
     with olay.Kilit(ayar.durum_dizini):
@@ -474,8 +505,7 @@ def kart(ayar: Ayar, baglam: int | None = None, model: str = "", yaz: bool = Tru
         from . import kos
 
         satirlar.extend(f"Limit   {x}" for x in kos.limit_satirlari(ayar, datetime.now().timestamp()))
-        for s_ in kos.sonu_ozeti(ayar, h=h)["satirlar"]:  # MOT-KOS-48c: koşu sonu hatırlatması
-            satirlar.append(f"{'Commit' if s_['tur'] == 'commit' else 'Yolda':<8}{s_['metin']} {s_['ne_yapmali']}")
+        satirlar.extend(_kosu_sonu_satirlari(ayar, h, olaylar))  # MOT-KOS-48c: koşu sonu hatırlatması
         eklenen = [k for k in oturum if k.get("olay") == "fikir_yerlesti"]
         if eklenen:
             e = eklenen[-1]
