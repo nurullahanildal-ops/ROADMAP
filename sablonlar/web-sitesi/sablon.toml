@@ -1,0 +1,291 @@
+# web-sitesi şablonu: tanıtım / kurumsal / kişisel site projesi (F-0059). Kategori seti, bitti tanımı, evre bilgisi, efor.
+# Projenin .yolharitasi.toml dosyasındaki [[kategori]] listesi bunun yerine geçer.
+
+ad = "web-sitesi"
+bitti_tanimi = """
+- Kabul ölçütü (`kabul::`) sınandı: sayfa yerel önizlemede açıldı, telefon ve masaüstü genişliğinde bakıldı.
+- Maddenin `dogrulama::` komutu ve kategori komutu (`[bitti.komut]`) geçti.
+- Metin ve görseller yerinde; kırık bağlantı yok; görsellerin kullanım hakkı belli.
+- Yayın, satın alma ve dışarı gönderme yalnız kişi onayıyla.
+- Kanıt maddede: commit SHA, `test N/N`, ölçüm (hız, kırık bağlantı sayısı), ekran görüntüsü yolu ya da `kişi:` onayı.
+"""
+# YAY: yayın, alan adı / barındırma satın alma, ödeme. Geri alınamaz ya da dışarı dönük iş; otonom yürümez.
+kisi_gereken_kategoriler = ["GUV", "YON", "YAY"]
+# Dal / içe aktarma kategori kuralı (`kategori_bul`, [ice_kategori] aşağıda): kategori kodu → kök sözcükler (sözcük başına
+# eşleşir), sıra kategori sırası; eşleşme yoksa bu varsayılan.
+ice_varsayilan_kategori = "SAY"
+
+# Faktör planlarının ortak bölüm başlıkları ([[faktor]] tablosu dosya sonunda).
+faktor_bolum = ["Bağlam", "Seçenekler", "Karar", "Yapı", "Riskler", "Açık sorular"]
+
+[[kategori]]
+kod = "ICR"
+ad = "İçerik"
+evre = "temel"
+
+[[kategori]]
+kod = "TAS"
+ad = "Tasarım"
+evre = "cekirdek"
+
+[[kategori]]
+kod = "SAY"
+ad = "Sayfalar ve yapım"
+evre = "cekirdek"
+
+[[kategori]]
+kod = "ALT"
+ad = "Alan adı ve barındırma"
+evre = "temel"
+
+[[kategori]]
+kod = "SEO"
+ad = "Arama görünürlüğü"
+evre = "yuzey"
+surekli = true
+
+[[kategori]]
+kod = "TST"
+ad = "Test ve ölçüm"
+evre = "yuzey"
+
+[[kategori]]
+kod = "YAY"
+ad = "Yayın ve satın alma"
+evre = "son"
+
+[[kategori]]
+kod = "GUV"
+ad = "Güvenlik ve onay"
+
+[[kategori]]
+kod = "BEL"
+ad = "Belgeler"
+
+[[kategori]]
+kod = "YON"
+ad = "Yönetim ve kararlar"
+
+[ice_kategori]
+ICR = ["icerik", "content", "metin", "yazi", "blog", "gorsel", "foto", "video"]
+TAS = ["tasarim", "design", "brand", "logo", "tema", "theme", "style", "stil", "ui", "ux"]
+SAY = ["src", "page", "sayfa", "component", "bilesen", "layout", "app", "form"]
+ALT = ["alan", "domain", "dns", "hosting", "barindirma", "sunucu", "server", "infra", "altyapi", "kurulum"]
+SEO = ["seo", "sitemap", "robots", "arama", "meta", "analitik", "analytics"]
+TST = ["test", "e2e", "olcum", "kontrol", "lighthouse"]
+YAY = ["yayin", "deploy", "release", "publish"]
+BEL = ["docs", "belge", "readme", "notlar"]
+
+# Model / efor kural tablosu (devir kartı). Anahtar: madde / alan / kategori etiketi.
+[efor]
+varsayilan = "sonnet-medium"
+opus-high = ["mimari", "guvenlik", "zor-hata", "geri-donusu-zor"]
+opus-xhigh = ["belirsiz-arastirma", "kritik-karar"]
+sonnet-medium = ["kod", "test", "tasarim", "arayuz", "yeniden-duzenleme"]
+sonnet-low = ["icerik", "belge", "defter", "kucuk-duzeltme"]
+
+# Başlangıç hattı (`yh hat kur`): site yapımına geçmeden önceki aşamalar, sırayla. Son aşama `kapanis` kod kapısını taşır.
+# Projenin .yolharitasi.toml dosyasındaki [[asama]] listesi bunun yerine geçer.
+[[asama]]
+kod = "amac"
+baslik = "Amaç ve kapsam: sitenin tek cümle amacı, ziyaretçi kim, ne yapsın, kapsam dışı, ilk yayın (MVP)"
+
+[[asama]]
+kod = "skill"
+baslik = "Ön skill kontrolü: kurulu skill'ler (tasarım, web, SEO) + `npx skills find`; kurmak kişiye sorulur"
+
+[[asama]]
+kod = "benzer"
+baslik = "Benzer siteler: beğenilen örnekler, hazır tema / site üretici (lisansı, ücreti), sıfırdan yapma önerisi onaya"
+
+[[asama]]
+kod = "indirme"
+baslik = "İndirme listesi: tema, paket, yazı tipi, görsel sorulur, onayla iner"
+
+[[asama]]
+kod = "dallar"
+baslik = "Ana dallar: İçerik, Tasarım, Sayfalar, Alan adı / barındırma, Arama görünürlüğü, Yayın; kişi onayı, alan notları"
+
+[[asama]]
+kod = "kararlar"
+baslik = "Kararlar önerilerle: site aracı / dili, alan adı ve barındırma, tasarım dili, sayfa listesi"
+
+[[asama]]
+kod = "planlar"
+baslik = "Faktör planları: mimari, teknoloji, içerik, UI/UX düzeni ayrı plan; tek turda kişi onayı, imza (yh hat planlar)"
+
+[[asama]]
+kod = "test"
+baslik = "Test ve bitti tanımı: önizleme, kırık bağlantı, telefon görünümü, hız komutları, kanıt biçimi"
+
+[[asama]]
+kod = "guvenlik"
+baslik = "Güvenlik taraması: gizli bilgi, git'teki gizli dosya, form ve kişisel veri (yh guvenlik tara); kritik açık aşamayı durdurur"
+
+[[asama]]
+kod = "hesap"
+baslik = "Hesaplar, maliyet (alan adı, barındırma), gizlilik metni, görsel / yazı tipi lisansı (kişiye sorulur)"
+
+[[asama]]
+kod = "risk"
+baslik = "Risk ve deneme: belirsiz araç / barındırma kararları için küçük deneme maddesi"
+
+[[asama]]
+kod = "maddeler"
+baslik = "Alt dallar ve maddeler sırayla; harita panelinde soy ağacı"
+
+[[asama]]
+kod = "duzen"
+baslik = "Dosya düzeni çekirdeği: klasör iskeleti + CLAUDE.md taslağı (onaylı yazım)"
+
+[[asama]]
+kod = "sorgu"
+baslik = "Sorgu: yanlış karar ve yanıltıcı belge yapım başlamadan taranır (yh sorgula); KRİTİK bulgu açıkken kapı kapalı"
+
+[[asama]]
+kod = "kapanis"
+baslik = "Plan kapanışı: yh dogrula + kapsam temiz, kişi onayı; yapım kapısı açılır (yayın ayrıca onay ister)"
+
+# `test` aşaması komut önerileri (`yh hat test ekle --sablon`): dil kararına uyan komutlar. Projede bilinen komut
+# (`[tarif]`, profil) önce gelir. Projenin [[test_komut]] listesi yerine geçer.
+[[test_komut]]
+dil = "javascript"
+ad = "test"
+komut = "npm test"
+
+[[test_komut]]
+dil = "javascript"
+ad = "lint"
+komut = "npx eslint ."
+
+[[test_komut]]
+dil = "typescript"
+ad = "test"
+komut = "npm test"
+
+[[test_komut]]
+dil = "typescript"
+ad = "tip"
+komut = "npx tsc --noEmit"
+
+# Ana dal önerileri (`yh hat dallar ekle --sablon`). Claude projeye göre ekler / çıkarır; kişi tek turda onaylar.
+# Projenin .yolharitasi.toml dosyasındaki [[dal]] listesi bunun yerine geçer.
+[[dal]]
+kod = "ICR-MET"
+ad = "İçerik"
+amac = "sayfa listesi, metinler, görseller, kullanım hakkı"
+
+[[dal]]
+kod = "TAS-DIL"
+ad = "Tasarım"
+amac = "renk, yazı, logo, sayfa düzeni, telefon görünümü"
+
+[[dal]]
+kod = "SAY-YAP"
+ad = "Sayfalar ve yapım"
+amac = "site aracı, sayfalar, formlar, bağlantılar"
+
+[[dal]]
+kod = "ALT-BAR"
+ad = "Alan adı ve barındırma"
+amac = "alan adı seçimi, barındırma, DNS, güvenli bağlantı (HTTPS)"
+
+[[dal]]
+kod = "SEO-ARA"
+ad = "Arama görünürlüğü"
+amac = "başlık ve açıklamalar, site haritası, arama motoru kaydı, ziyaret ölçümü"
+
+[[dal]]
+kod = "TST-KON"
+ad = "Test ve ölçüm"
+amac = "kırık bağlantı, hız, erişilebilirlik, tarayıcı ve telefon kontrolü"
+
+[[dal]]
+kod = "YAY-CIK"
+ad = "Yayın ve satın alma"
+amac = "satın alma, yayına alma, geri dönüş yolu; her adım kişi onayıyla"
+
+# `duzen` aşaması klasör önerileri (`yh hat duzen ekle --sablon`). Projenin [[duzen]] listesi yerine geçer.
+[[duzen]]
+yol = "icerik"
+amac = "metinler ve ham görseller"
+
+[[duzen]]
+yol = "tasarim"
+amac = "logo, renk, yazı, taslak ekranlar"
+
+[[duzen]]
+yol = "src"
+amac = "site kaynağı"
+
+[[duzen]]
+yol = "tests"
+amac = "testler ve kontroller"
+
+[[duzen]]
+yol = "docs"
+amac = "kararlar, yayın ve hesap notları (gizli bilgi yazılmaz)"
+
+# `kararlar` aşaması konuları (`yh hat kararlar`). Her biri önerili soru olur. Proje [[hat_karar]] yazabilir.
+[[hat_karar]]
+konu = "dil"
+soru = "Site neyle yapılsın (hazır site üretici, durağan site aracı, web çatısı)?"
+ipucu = "içeriği kim güncelleyecek, form / üyelik gereği, kişinin bildiği araç, benzer sitenin yolu"
+
+[[hat_karar]]
+konu = "altyapi"
+soru = "Alan adı ve barındırma: hangi ad, nerede yayınlanacak?"
+ipucu = "aylık / yıllık maliyet (hesap aşaması), var olan alan adı, satın alma kişi onayıyla"
+
+[[hat_karar]]
+konu = "tasarim"
+soru = "Tasarım dili: hangi yön (renk, yazı, sayfa düzeni)?"
+ipucu = "brandkit varsa ona uyar; yoksa yh hat kararlar istem ile örnek üret, kişi seçer"
+
+[[hat_karar]]
+konu = "icerik"
+soru = "İlk yayında hangi sayfalar ve diller olacak; metin ve görseli kim sağlayacak?"
+ipucu = "amaç ve ziyaretçi, eldeki metin / fotoğraf, güncelleme sıklığı"
+
+# Son evre maddeleri (`yh hat kur` hattın alanına açar): proje bitince sıraya girer. `soru` varsa madde başlarken her zaman
+# kişiye sorulur (önceki karar geçmez). Projenin .yolharitasi.toml [[son_madde]] listesi yerine geçer.
+[[son_madde]]
+kod = "guvenlik-denetim"
+baslik = "Genel güvenlik denetimi: kayıtlı açıklar doğrulanır, istenirse tam denetim (yh guvenlik denetim)"
+sade = "Proje sonunda bütün açıklar genel denetimle doğrulanır."
+soru = "Genel güvenlik denetiminin kapsamı ne olsun? Kayıtlı açık güvenlik sorunu: {acik}"
+secenek = ["kayıtlı {acik} açık + tam denetim", "yalnız kayıtlılar", "atla"]
+oneri = "kayıtlı {acik} açık + tam denetim"
+skill = "security-audit"
+kurulum = "npx skills add https://github.com/cloudflare/security-audit-skill --skill security-audit"
+kurulum_global = "npx skills add https://github.com/cloudflare/security-audit-skill --skill security-audit -g"
+
+[[son_madde]]
+kod = "yayin"
+baslik = "Yayın: site herkese açılır; öncesinde önizleme, bağlantı ve telefon kontrolü"
+sade = "Site yalnız sen onaylayınca yayına çıkar."
+soru = "Site yayına alınsın mı?"
+secenek = ["önce önizlemeyi göster", "yayınla", "şimdilik yayınlama"]
+oneri = "önce önizlemeyi göster"
+
+# Faktör planları: her faktör ayrı plan dosyası `planlar/<kod>.md`; hepsi aynı `faktor_bolum` başlıklarıyla açılır.
+# Projenin .yolharitasi.toml `[[faktor]]` / `faktor_bolum` anahtarları bunların yerine geçer.
+[[faktor]]
+kod = "mimari"
+baslik = "Mimari planı"
+sade = "Sayfa haritası, ortak parçalar, form ve veri akışı. Yapı: çok işin dokunacağı dosya (menü, sayfa listesi) için kayıt / parça dosyası kalıbı."
+
+[[faktor]]
+kod = "teknoloji"
+baslik = "Teknoloji planı"
+sade = "Site aracı, barındırma, alan adı; maliyet ve lisans."
+
+[[faktor]]
+kod = "backend"
+baslik = "İçerik ve veri planı"
+sade = "Metin ve görsel kaynağı, güncelleme yolu, formlar, kişisel veri."
+
+[[faktor]]
+kod = "uiux"
+baslik = "UI/UX düzeni"
+sade = "Ekranlar, gezinme, bileşenler ve tasarım dili (renk, yazı)."
