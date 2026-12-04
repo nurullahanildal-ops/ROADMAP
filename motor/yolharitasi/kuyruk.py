@@ -10,6 +10,7 @@ import os
 import time
 from collections.abc import Callable
 from pathlib import Path
+from typing import Any
 
 from .ayar import Ayar
 
@@ -17,7 +18,7 @@ KUYRUK_DIZINI = "kuyruk"
 HATALI_DIZINI = "hatali"
 UYGULA_ORTAM = "YH_KUYRUK_UYGULA"
 YAZAN_KOMUTLAR = ("fikir", "karar", "ekle", "bagla")
-FIKIR_OKUMA = ("havuz", "liste")
+FIKIR_OKUMA = ("havuz", "liste", "surdur")  # surdur canlı sürücüde salt durum döner (MOT-BAS-146)
 
 
 def dizin(ayar: Ayar) -> Path:
@@ -48,6 +49,28 @@ def surucu_canli(ayar: Ayar) -> bool:
         return False
     v = kos.canli_oku(ayar)
     return isinstance(v.get("surucu"), dict) and kos.canli_bayat(ayar) is None
+
+
+def fikir_durumu(ayar: Ayar, kimlik: str) -> dict[str, Any]:
+    """Sürücü canlıyken `fikir surdur` (MOT-BAS-146): adım yürütülmez, kuyruğa kayıt girmez, kutu cevabı tüketilmez;
+    dış ajana JSON durum döner. `kos` adımında bütün maddeler bittiyse kayıt kapanır (yalnız `_durum`)."""
+    from . import kos, kutu, surucu
+
+    kayit = surucu.oku(ayar, kimlik)
+    if kayit.get("durum") == "bitti":
+        return {**surucu._cikti(kayit), "durum": "bitti"}
+    kid = kayit.get("bekleyen_kutu", "")
+    k = kutu.bul(kid) if kid else None
+    if k is not None and k.get("durum") == kutu.DURUM_BEKLIYOR:
+        return surucu._cikti(kayit, "kutu", surucu._soru_ozeti(k))
+    if kayit["adim"] != "kos":
+        return {**surucu._cikti(kayit, "kos"), "ertelendi": True}
+    kodlar = [str(x) for x in kayit["sonuc"].get("yerlestir", {}).get("maddeler", [])]
+    d = kos.izle(ayar, kodlar)
+    if d["biten"] == d["toplam"]:
+        return surucu.kos_adimi(ayar, kayit)  # bitiş dalı: koşu devretmez
+    sorular = surucu._madde_sorulari(ayar, kodlar)
+    return {**surucu._cikti(kayit, "kutu" if sorular else "kos", sorular), "kos": {**d, "devir": ""}}
 
 
 def ekle(ayar: Ayar, argv: list[str], saat: Callable[[], float] = time.time) -> Path:
