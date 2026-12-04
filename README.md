@@ -80,6 +80,10 @@ silinir (kayıt `~/.claude/yh-kurulum.json`); `~/.claude` kurulum öncesine dön
 
 İlk adım: projende Claude Code'u aç, "projeme kur" yaz (yarım proje) ya da `/yh-fikir <fikrin>` ile başla (yeni proje).
 
+## Uzak makine (F-0060)
+
+Ağır komutu ikinci bir Windows makinesinde koşturmak için `~/.yolharitasi/makineler.toml` dosyasına `[[makine]]` yaz, projede `[kos] makineler` ile aç; kapalıyken hiçbir şey değişmez. `yh uzak <makine> -- <komut>`: HEAD ayrı dala itilir, uzakta ayrı iş ağacında koşar, çıkış kodu ve günlük döner. Yalnız SSH anahtarı (parola yok); gizli bilgi bulunursa kişiye sorulmadan gitmez. Harita ve kayıt yalnız ana makinede kalır. Ayrıntı: `docs/TASARIM.md` §30.
+
 ## Sürümler
 
 Değişiklikler ve sürüm düzeni: [CHANGELOG.md](CHANGELOG.md). Sürümler `vX.Y.Z` etiketiyle çıkar.

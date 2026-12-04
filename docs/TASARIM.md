@@ -1539,3 +1539,29 @@ aşarsa `yh kos kaydet` sonuna UYARI satırı yazar ve olaya `tavan` alanını k
     gönderilecek commit yokken Push kapalı, nedeni Türkçe yazılır. Uzak ileri sarılamazsa zorla gönderilmez.
   - Depo yalnız gizli açılır (`gh repo create --private`); `gh` yoksa adımlar yazılır, kurulmaz.
   - Sürücü canlıyken (koşu sürüyor) dört düğme de ret: ağaç paylaşılır.
+
+## 30. Uzak makine: komutlar ve iş yuvaları SSH ile ikinci makinede (F-0060, K-0266)
+
+- **Amaç:** ağır komut (test, Blender, GPU işi) ve sonra tam ajan iş yuvası, SSH ile erişilen ikinci bir Windows makinesinde
+  koşar. Seçim, harita, kayıt ve karar yalnız ana makinede kalır; uzak makine yalnız iş yapar.
+- **Tanım:** makineler kişinin `~/.yolharitasi/makineler.toml` dosyasındadır (`[[makine]]`: `ad`, `ssh`, `kok`, `cikti`, `yuva`,
+  `yetenek`, `hesap`, `[makine.yuk]` eşikleri). Proje yalnız `[kos] makineler` ile açar; anahtar yoksa dosya okunmaz, davranış
+  bit bit aynı. Depoda kişiye özel değer yok.
+- **Komut:** `yh uzak <makine> -- <komut>`: yerel HEAD uzağa `yh/uzak/<ad>` dalına itilir (force yok), uzakta ayrı iş ağacı
+  açılır, komut orada koşar, tam günlük `<çıktı>/<ad>.log`, çıkış kodu + son satırlar geri gelir, iş ağacı kaldırılır.
+  Yalnız commit'lenmiş HEAD gider; yerel ağaç, stash ve commit'siz iş gitmez.
+- **Gizli bilgi kapısı:** itmeden önce HEAD ağacı taranır (`.env`, anahtar, gizlilik denetimi). Bulguda dal itilmez, kişiye
+  sorulur; kişi onaylarsa `--gizli-izin`.
+- **Yük koruması:** uzak makinede `surec` (örn. `blender.exe`) koşuyor, GPU sıcaklığı ya da pil eşiği aşılmışsa iş gitmez.
+- **Eşleşme:** madde `makine::` / `gerek::` ile yetenek ister; `[kos] uzak_komut` kalıbı test komutunu uzağa yönlendirir.
+- **Windows SSH tuzakları:**
+  - Yalnız anahtar: `BatchMode=yes`, parola istenmez; anahtar yoksa hata verir, takılmaz. Yönetici hesapta anahtar
+    `administrators_authorized_keys` dosyasındadır (kullanıcı `~/.ssh` değil).
+  - Uzak kabuk PowerShell: betik `-EncodedCommand` (UTF-16LE base64) ile gider, tırnak / BOM / satır sonu sorunu olmaz.
+    cmd.exe satır sınırı 8191: kodlu betik ≤ 7000 karakter.
+  - Çıktıya `#< CLIXML` ilerleme gürültüsü karışır; süzülür.
+  - Komut yalnız makinenin proje kökünde ya da çıktı klasöründe koşar; dışına çıkan dizin reddedilir.
+  - Yollar `D:/proje` biçiminde (ileri eğik çizgi); sürücü harfi makineye özeldir.
+- **Ortak bilgi kararı:** uzak makineye yalnız git ile itilen kod gider. Harita kasası, `hafiza/`, BEYİN, sorular ve plan
+  yazımı uzağa gitmez ve uzaktan geri yazılmaz; uzak iş sonucu (çıkış kodu, günlük, dal) ana makineye döner, kayıt orada
+  yazılır. İki makine aynı notu eşzamanlı yazmaz: tek yazar ana makine.

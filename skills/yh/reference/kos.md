@@ -236,6 +236,14 @@ ayrı bir bayrak istemez, sürücü ayarı kendisi okur. N > 1 iken sürücü N 
 - Denetçi satırı: `yh kos durum` son koşu için `denetçi: …` satırı verir: kapı / sınamasız uyarısı, ilk paralel işlerin
   sonucu (`[kos] acilis_izle`, varsayılan 5), çakışma, sağlık onarımı, onarım sınırı sayısı.
 
+## Uzak makine (F-0060, MOT-KOS-102–105)
+
+Kapalı varsayılan. Açmak: kişinin `~/.yolharitasi/makineler.toml` dosyasında `[[makine]]` (ad, ssh, kok, cikti, yuva,
+yetenek, hesap, `[makine.yuk]`), projede `[kos] makineler`. Komut: `yh uzak <makine> -- <komut>` (HEAD `yh/uzak/<ad>` dalına,
+uzakta ayrı iş ağacı, günlük `<çıktı>/<ad>.log`). Gizli bilgi bulunursa itilmez, kişiye sorulur (`--gizli-izin`).
+Yalnız anahtarla SSH (`BatchMode`), uzak kabuk PowerShell (`-EncodedCommand`). Harita, kayıt ve hafıza yalnız ana makinede;
+uzağa yalnız kod gider, sonuç geri döner. Ayrıntı: TASARIM §30.
+
 ## Test süresi: etkilenen testler, tam takım sürücüde (MOT-KOS-92, K-0236)
 
 İşçi her işte tam takımı koşmaz (ölçüm 2026-12-03: 2188 test 853 sn; iş başına süre medyanı 929 sn).

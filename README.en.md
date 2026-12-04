@@ -84,6 +84,10 @@ is removed (record `~/.claude/yh-kurulum.json`); `~/.claude` returns to its pre-
 First step: open Claude Code in your project and type "projeme kur" (unfinished project) or start with `/yh-fikir <idea>`
 (new project).
 
+## Remote machine (F-0060)
+
+To run heavy commands on a second Windows machine, add a `[[makine]]` entry to `~/.yolharitasi/makineler.toml` and enable it with `[kos] makineler` in the project; when off, nothing changes. `yh uzak <machine> -- <command>`: HEAD is pushed to a separate branch, runs in its own worktree remotely, and the exit code and log come back. SSH key only (no passwords); anything that looks secret is never sent without asking you. The map and records stay on the main machine only. Details: `docs/TASARIM.md` section 30.
+
 ## Releases
 
 Changes and versioning: [CHANGELOG.md](CHANGELOG.md) (Turkish). Releases are tagged `vX.Y.Z`.
