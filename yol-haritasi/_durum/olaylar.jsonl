@@ -2202,3 +2202,16 @@
 {"zaman": "2026-12-04T03:28:48+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261204-032848", "sha": "7c09b756a8", "neden": "MOT-KOS-97a öncesi"}
 {"zaman": "2026-12-04T03:29:40+03:00", "olay": "bitti", "id": "mot-kos-97a", "kanit": "test 7/7 tests/test_kutu_1a.py · dosya: motor/yolharitasi/kutu.py · ruff/mypy temiz", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
 {"zaman": "2026-12-04T03:29:49+03:00", "olay": "kos_kaydet", "id": "mot-kos-97a", "sonuc": "tamam", "ozet": "durum: bitti · Kişiye giden her soru artık ortak bir kutuya, makinenin okuyacağı tek satırlık kayıt olarak yazılıyor; aynı soru iki kez sorulmuyor.", "arac": 8, "token": 250175, "girdi": 16, "cache_okuma": 214679, "cache_yazma": 35480, "cikti": 5914, "model": "claude-haiku-5-5,claude-sonnet-5-5", "skill": [], "kademe": "sonnet-medium", "deneme": 1, "isabet": {"onerilen": 2, "okunan": 7, "ortak": 2, "eksik": 5, "okunmayan": 0, "eksik_ornek": [".claude/skills/mot-kos/SKILL.md", "motor/yolharitasi/olay.py", "motor/yolharitasi/suzgec.py", "motor/yolharitasi/yerimi.py", "tests/test_olay_kilit.py"]}, "sure": 61}
+{"zaman": "2026-12-04T03:29:49+03:00", "olay": "kos_commit", "id": "mot-kos-97a", "sha": "1c3bb73e", "dosya": 38, "onek": "yh kos"}
+{"zaman": "2026-12-04T03:29:49+03:00", "olay": "kos_sur_tur", "id": "mot-kos-97a", "sonuc": "TAMAM"}
+{"zaman": "2026-12-04T03:29:54+03:00", "olay": "ekle", "id": "mot-kos-106", "ust": null, "bulundu": "mot-kos-86"}
+{"zaman": "2026-12-04T03:29:54+03:00", "olay": "istek_durum", "id": "I-0014", "durum": "yapılıyor"}
+{"zaman": "2026-12-04T03:29:54+03:00", "olay": "istek_madde", "id": "I-0014", "madde": "mot-kos-106"}
+{"zaman": "2026-12-04T03:29:54+03:00", "olay": "kos_sur_bitti", "neden": "motor kodu değişti: sürücü yeni süreçte yeniden başlıyor"}
+{"zaman": "2026-12-04T03:29:55+03:00", "olay": "kos_devret", "pid": 41396, "azami": 99, "kip": "kos"}
+{"zaman": "2026-12-04T03:29:55+03:00", "olay": "kos_sur_basla", "kip": "kos"}
+{"zaman": "2026-12-04T03:30:00+03:00", "olay": "basla", "id": "mot-kos-106", "zorla": null, "oturum": null, "cakisma_onayli": null}
+{"zaman": "2026-12-04T03:30:01+03:00", "olay": "koruma_nokta", "ref": "refs/yh-koruma/20261204-033001", "sha": "a76646c44c", "neden": "MOT-KOS-106 öncesi"}
+{"zaman": "2026-12-04T03:30:14+03:00", "olay": "bitti", "id": "mot-kos-106", "kanit": "kişi: K-0253 · dosya: yol-haritasi/sorunlar/S-0056 yh kos yazma sınırı aşıldı (motoryolharitasiesdong.md", "tur": ["dosya", "kişi"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-12-04T03:30:14+03:00", "olay": "istek_durum", "id": "I-0014", "durum": "çözüldü"}
+{"zaman": "2026-12-04T03:30:22+03:00", "olay": "kos_kaydet", "id": "mot-kos-106", "sonuc": "tamam", "ozet": "durum: bitti · Kişi kararı daha önce uygulanmıştı: ilgili dosya ilk işin dosya listesine eklenmiş, sorun kapalıydı. Yeni değişiklik gerekmedi.", "arac": 5, "token": 148525, "girdi": 12, "cache_okuma": 129033, "cache_yazma": 19480, "cikti": 1293, "model": "claude-haiku-5-5,claude-sonnet-5-5", "skill": [], "kademe": "sonnet-medium", "deneme": 1, "isabet": {"onerilen": 0, "okunan": 2, "ortak": 0, "eksik": 2, "okunmayan": 0, "eksik_ornek": [".claude/skills/mot-kos/SKILL.md", "motor/yolharitasi/esdongu.py"]}, "sure": 22}

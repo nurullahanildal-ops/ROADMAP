@@ -3,13 +3,13 @@
 Kod üretir; asıl kaynak alan notları. Kişinin notu bloğun dışına.
 
 <!-- yh:roadmap -->
-**%92 bitti** (723 / 781) · v0.1 %82 · bitiş ~1 gün
+**%92 bitti** (724 / 782) · v0.1 %82 · bitiş ~1 gün
 
 **Kilometre taşları:** v0.1 Özel yetenek reposu %82 · v1.0 Açık sürüm %75
 
 ▶ **Şimdi:** [[Plan yürütücü 16 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-97b|MOT-KOS-97b `yh kutu [--json]` bekleyen soruları bütün projelerden listeler, komut girişi, test]] · Motor › Plan yürütücü (16. parça) › 97 › 97b
 **Sıradaki:** 2. [[Plan yürütücü 16 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-97c|MOT-KOS-97c]] · 3. [[Plan yürütücü 17 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-98a|MOT-KOS-98a]] · 4. [[Plan yürütücü 17 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-98b|MOT-KOS-98b]]
-**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (733 bitti kaydı, 14 gün)
+**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (734 bitti kaydı, 14 gün)
 
 ```mermaid
 flowchart TD
@@ -159,13 +159,14 @@ flowchart TD
     - ★ [[Plan yürütücü 18 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-104c|104c Makine seçimi: `makine::` / `gerek::` ↔ yetenek; kişi maddesi ve `paralel:: hayir` gitmez; yük koruması kural ucu (süreç adları, GPU sıcaklığı, pil; eşik ayardan), test]] · sıra 27
     - ★ [[Plan yürütücü 18 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-104d|104d Sağlık turu: SSH erişimi, uzak işin canlılığı ve son adım zamanı, süre aşımı; düşen iş sıraya döner, bağlantı koparsa iş yerelde tek başına yeniden koşar, test]] · sıra 28
     - ★ [[Plan yürütücü 19 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-104e|104e Sınır ve kota: oturum süresi ve paralel tavanı ortak; ayrı hesapta limit o hesaptan; tavan nedeni ve şerit kota notunu yazar, test]] · sıra 37
-- **[[Plan yürütücü 19 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma|Plan yürütücü (19. parça)]]**
+- -- **[[Plan yürütücü 19 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma|Plan yürütücü (19. parça)]]**
   - ★ [[Plan yürütücü 19 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-105|105 Görünüm, disk, belge, sınama]] · sıra 38
     - ★ [[Plan yürütücü 19 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-105a|105a `yh ikinci KOD --makine <ad>`, şerit simülasyonu uzak yuvaları gösterir, kokpit "Ajan başlat" makine seçimi, test]] · sıra 38
     - ★ [[Plan yürütücü 19 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-105b|105b Disk: iş ağaçları ve çıktılar isteğe bağlı uzak çıktı klasörüne, test]] · sıra 39
     - ★ [[Plan yürütücü 19 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-105c|105c Belge: tasarım belgesinde yeni bölüm, koşu başvurusu, README iki dil; Windows SSH tuzakları; ortak bilgi kararı]] · sıra 40
     - ★ [[Plan yürütücü 19 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-105d|105d Uçtan uca (sahte ssh, yerel süreç): 1 yerel + 1 uzak yuva aynı anda; aynı dosyalı iki iş birlikte başlamaz; `_durum/` yalnız yerelde; özellik kapalıyken tam takım aynı; gizlilik testi geçer]] · sıra 41
     - ★ [[Plan yürütücü 19 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-105e|105e Gerçek iki makinede deneme: `makine denetle` + `uzak` ile test + bir uzak yuva işi; kanıt kişi onayı]] · sıra 51
+  - ~~[[Plan yürütücü 19 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-106|106 İstek I-0014: sorun S-0056 için çözüm üret]]~~
 - ~~[[Sinir ağı — Bir iş bitince bütün notlar ve durum dosyaları senkron; madde|Sinir ağı]]~~
 - ~~[[Sorgu — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor|Sorgu]]~~
 - ~~[[Sorgu 2 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor|Sorgu (2. parça)]]~~

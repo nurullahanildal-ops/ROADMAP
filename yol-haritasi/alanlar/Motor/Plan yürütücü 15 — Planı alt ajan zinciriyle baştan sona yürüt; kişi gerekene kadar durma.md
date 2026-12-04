@@ -11,7 +11,7 @@ kod: MOT-KOS
   - sade:: Bir test tek başına geçiyor, bütün testlerle birlikte bazen kalıyor; yarışı bulup sabitle.
   - bulundu:: mot-bas-118
   - kanit:: commit 3c52f2e4 (esdongu.py _bosalt Kilit) / test test_paralel_guvence_78 6/6 tek başına / tam takım 2420 OK skipped=11 / kişi: K-0253 ekle ve kapat / dosya: motor/yolharitasi/esdongu.py
-  - bulunan:: 1/1
+  - bulunan:: 2/2
   - sorun:: S-0056
   - soru:: MOT-KOS-86 düzeltmesi esdongu.py'de (commit'te, test 6/6); dosya maddenin yazma sınırı dışında kaldı. esdongu.py'yi maddenin dosyalarına ekleyip S-0056'yı kapatayım mı?
   - secenek:: ekle ve kapat

@@ -1,7 +1,7 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %92 (723 / 781 yaprak) · güncellendi 2026-12-04T03:29:45+03:00
+yol-haritasi · %92 (724 / 782 yaprak) · güncellendi 2026-12-04T03:30:18+03:00
 
 ▶ **[[Plan yürütücü 16 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-97b|MOT-KOS-97b]]** `yh kutu [--json]` bekleyen soruları bütün projelerden listeler, komut girişi, test · sırada
   Motor › Plan yürütücü (16. parça) › 97 › 97b
@@ -19,4 +19,4 @@ yol-haritasi · %92 (723 / 781 yaprak) · güncellendi 2026-12-04T03:29:45+03:00
 9. [[Başlangıç hattı 16 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-124|MOT-BAS-124]] Keşif amaç adayı: ayarda [proje] amac varken defterden alakasız cümle seçiyor
 10. [[Başlangıç hattı 16 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-125|MOT-BAS-125]] Yarım hat kurulum düğümü ilk alana (alakasız UI alanı) ve alakasız bağımlılıklarla düşüyor; güvenlik sorunları oraya çözüm maddesi açıyor
 
-Biten / iptal yaprak: 731
+Biten / iptal yaprak: 732

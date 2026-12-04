@@ -45,3 +45,10 @@ kod: MOT-KOS
     - dosyalar:: yol-haritasi/rapor/uzak-makine-deneme.md
     - efor:: sonnet-medium
     - oncelik:: P3
+- [x] **106** İstek I-0014: sorun S-0056 için çözüm üret [id:: mot-kos-106] ^mot-kos-106
+  - oncelik:: P0
+  - kaynak:: istek I-0014
+  - sade:: Panelden gelen sorun isteği çözülür.
+  - efor:: sonnet-medium
+  - bulundu:: mot-kos-86
+  - kanit:: kişi: K-0253 · dosya: yol-haritasi/sorunlar/S-0056 yh kos yazma sınırı aşıldı (motoryolharitasiesdong.md

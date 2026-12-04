@@ -431,6 +431,10 @@
  "MOT-KOS-96": [
   "motor/yolharitasi/kos.py"
  ],
+ "MOT-KOS-97A": [
+  "motor/yolharitasi/kutu.py",
+  "tests/test_kutu_1a.py"
+ ],
  "MOT-SRG-10A": [
   "motor/yolharitasi/sorgu_taze.py",
   "skills/yh/reference/rubrik/anlasilirlik.md",
