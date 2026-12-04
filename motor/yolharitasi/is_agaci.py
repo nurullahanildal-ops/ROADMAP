@@ -3,13 +3,20 @@
 - aç: açık dal HEAD'inden yeni dal `yh/is/<KOD>` ve `.yh-is/<kod>` klasörü; içine `.yh-yuva` işareti yazılır.
 - kapat: işaret silinir, ağaç kaldırılır; commit'siz iş varsa kaldırılmaz (ezmez). Dal, tabandan ileri commit taşıyorsa kalır.
 - bayat: işareti eski ya da işareti olmayan ağaçlar temizlenir; commit'siz işi olan ağaç yerinde bırakılır, rapora yazılır.
-Ana ağaca, indekse ve stash'e dokunulmaz: yalnız `worktree add/remove/prune` ve `branch -d`. Zorla silme yok."""
+Ana ağaca, indekse ve stash'e dokunulmaz: yalnız `worktree add/remove/prune` ve `branch -d`. Zorla silme yok.
+
+MOT-KOS-105b (K-0269): `.yolharitasi.toml` içinde `[kos] is_klasoru = "E:/yh-is"` verilirse yeni ağaçlar ana diskte değil
+`<is_klasoru>/<proje>-<iz>/<kod>` altında açılır (ikinci disk ya da kişinin kurduğu ağ paylaşımı). Öntanım kapalı (`.yh-is`).
+Klasör yoksa yaratılmaz, ağaç açılmaz (iş ana kökte seri yürür). Eski `.yh-is` ağaçları taşınmaz, silinmez; bayat
+temizlik ikisini de görür."""
 
 from __future__ import annotations
 
+import hashlib
 import json
 import subprocess
 import time
+import tomllib
 from pathlib import Path
 from typing import Any
 
@@ -37,8 +44,32 @@ def _ad(kod: str) -> str:
     return ad
 
 
+def is_klasoru(kok: Path) -> Path | None:
+    """`[kos] is_klasoru` ayarı (göreli yol köke göre); verilmemişse None."""
+    try:
+        ham = tomllib.loads((kok / ".yolharitasi.toml").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    kos = ham.get("kos")
+    v = kos.get("is_klasoru") if isinstance(kos, dict) else None
+    if not isinstance(v, str) or not v.strip():
+        return None
+    p = Path(v.strip()).expanduser()
+    return p if p.is_absolute() else kok / p
+
+
+def dizin(kok: Path) -> Path:
+    """Yeni iş ağaçlarının üst klasörü: ayar varsa `<is_klasoru>/<proje>-<iz>` (aynı adlı iki proje çakışmaz), yoksa `.yh-is`."""
+    ust = is_klasoru(kok)
+    if ust is None:
+        return kok / DIZIN
+    iz = hashlib.sha1(str(kok.resolve()).lower().encode("utf-8")).hexdigest()[:6]
+    ad = "".join(c if c in "abcdefghijklmnopqrstuvwxyz0123456789-_" else "-" for c in kok.resolve().name.lower())
+    return ust / f"{ad.strip('-')[:40] or 'proje'}-{iz}"
+
+
 def yol(kok: Path, kod: str) -> Path:
-    return kok / DIZIN / _ad(kod)
+    return dizin(kok) / _ad(kod)
 
 
 def dal(kod: str) -> str:
@@ -75,6 +106,9 @@ def ac(kok: Path, kod: str, simdi: float | None = None) -> Path:
     wt = yol(kok, kod)
     if wt.exists():
         raise IsAgaciHata(f"iş ağacı zaten var: {wt}")
+    ust = is_klasoru(kok)
+    if ust is not None and not ust.is_dir():
+        raise IsAgaciHata(f"is_klasoru yok ya da erişilemiyor: {ust} (yaratılmaz; iş ana kökte yürür)")
     rc, cikti = _g(kok, "symbolic-ref", "-q", "HEAD")
     if rc != 0:
         raise IsAgaciHata("açık dal yok (ayrık HEAD): iş ağacı açılmaz")
@@ -104,8 +138,8 @@ def _dal_sil(kok: Path, kod: str, taban: str) -> str:
     return "dal silindi"
 
 
-def _kaldir(kok: Path, kod: str, taban: str, dal_koru: bool = False) -> dict[str, str]:
-    wt = yol(kok, kod)
+def _kaldir(kok: Path, kod: str, taban: str, dal_koru: bool = False, wt: Path | None = None) -> dict[str, str]:
+    wt = yol(kok, kod) if wt is None else wt
     kirli = _kirli(wt) if wt.exists() else []
     if kirli:
         return {"kod": kod.upper(), "durum": "kaldi", "neden": f"commit'siz iş var ({len(kirli)} dosya)"}
@@ -122,14 +156,19 @@ def _taban(kok: Path) -> str:
 
 
 def kapat(kok: Path, kod: str, dal_koru: bool = False) -> dict[str, str]:
-    if not yol(kok, kod).exists():
-        return {"kod": kod.upper(), "durum": "yok", "neden": "iş ağacı yok"}
-    return _kaldir(kok, kod, _taban(kok), dal_koru)
+    for wt in (yol(kok, kod), kok / DIZIN / _ad(kod)):  # ayar sonradan verildiyse eski `.yh-is` ağacı da kapanır
+        if wt.exists():
+            return _kaldir(kok, kod, _taban(kok), dal_koru, wt)
+    return {"kod": kod.upper(), "durum": "yok", "neden": "iş ağacı yok"}
 
 
 def listele(kok: Path) -> list[Path]:
-    d = kok / DIZIN
-    return sorted(p for p in d.iterdir() if p.is_dir()) if d.is_dir() else []
+    """Açık iş ağaçları: ayarlı klasör ve eski `.yh-is` birlikte."""
+    sonuc: set[Path] = set()
+    for d in {dizin(kok), kok / DIZIN}:
+        if d.is_dir():
+            sonuc.update(p for p in d.iterdir() if p.is_dir())
+    return sorted(sonuc)
 
 
 def bayat_temizle(
@@ -147,6 +186,6 @@ def bayat_temizle(
         son = v.get("son") if v else None
         if isinstance(son, (int, float)) and t - float(son) < sure:
             continue
-        rapor.append(_kaldir(kok, p.name, _taban(kok)))
+        rapor.append(_kaldir(kok, p.name, _taban(kok), wt=p))
     _g(kok, "worktree", "prune")
     return rapor
