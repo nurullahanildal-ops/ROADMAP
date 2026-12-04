@@ -34,7 +34,7 @@ from typing import Any
 
 from . import olay
 from .ayar import Ayar
-from .backend import SINAMA_BASLIK, Bulgu
+from .backend import SINAMA_BASLIK, SINAMA_YOL, Bulgu
 from .bicim import BITMIS
 from .harita import Harita, Sorun
 from .hata import YhHata
@@ -301,10 +301,103 @@ def _yer(a: Acik) -> str:
     return ", ".join(a.yerler[:YER_SINIR]) + (f" (+{fazla})" if fazla > 0 else "")
 
 
+# --- Sınama verisi ağı (MOT-BAS-139, ders: sınama verisindeki sahte anahtar kritik sayıldı) -----------------------------
+# backend kendi taramasında sınama yolunu ayırır (MOT-BAS-127); dış araç (gitleaks …) ve gelecekteki kaynaklar ayırmaz. Son
+# ağ: kritik / yüksek açığın test / fixture / değerlendirme yolundaki yerleri ayrı başlığa, düşük ciddiyete iner. Git
+# geçmişindeki gizli dosya istisna: geçmişte kalan dosya sahte olsa da kişi bakar.
+YER_SAYI = re.compile(r"\s*\(\d+ yer\)")
+
+
+def _dosya(yer: str) -> str:
+    return yer.split("@", 1)[0].rsplit(":", 1)[0].replace("\\", "/")
+
+
+def sinama_yeri(yer: str) -> bool:
+    """`dosya:satır[@sha]` sınama verisi yolunda mı (test, fixture, değerlendirme takımı)."""
+    return bool(SINAMA_YOL.search(_dosya(yer)))
+
+
+def sinama_ayir(liste: list[Acik]) -> list[Acik]:
+    """Kritik / yüksek açığın sınama yolundaki yerlerini düşük ciddiyetli ayrı açığa ayırır; yalnız sınama yerli açık
+    bütünüyle düşer. Gerçek koddaki yer ciddiyetini korur."""
+    sonuc: list[Acik] = []
+    for a in liste:
+        if a.ciddiyet not in ("kritik", "yuksek") or a.baslik.startswith(("Gizli dosya git'te", SINAMA_BASLIK)):
+            sonuc.append(a)
+            continue
+        snm = [y for y in a.yerler if sinama_yeri(y)]
+        if not snm:
+            sonuc.append(a)
+            continue
+        gercek = [y for y in a.yerler if not sinama_yeri(y)]
+        ad = YER_SAYI.sub("", a.baslik)
+        if gercek:
+            baslik = YER_SAYI.sub(f" ({len(gercek)} yer)", a.baslik) if YER_SAYI.search(a.baslik) else a.baslik
+            sonuc.append(Acik(a.ciddiyet, baslik, gercek, a.oneri, a.kaynak))
+        sonuc.append(
+            Acik(
+                "dusuk",
+                f"{SINAMA_BASLIK}: {ad} ({len(snm)} yer)",
+                snm,
+                "sahte değer mi bak; gerçekse döndür. Sahte değeri parça parça kur, taramaya takılmasın",
+                a.kaynak,
+            )
+        )
+    return _sirala(sonuc)
+
+
+def klasor_sayim(yerler: list[str]) -> str:
+    """Değer yazdırmadan yerlerin üst klasör başına sayımı: `tests 5 · app 1` (kritik açığı kapatmadan önce bakılır)."""
+    say: dict[str, int] = {}
+    for y in yerler:
+        parca = _dosya(y).split("/")
+        k = parca[0] if len(parca) > 1 else "."
+        say[k] = say.get(k, 0) + 1
+    return " · ".join(f"{k} {n}" for k, n in sorted(say.items(), key=lambda x: (-x[1], x[0])))
+
+
+def _acik_kayitlar(h: Harita) -> dict[str, Sorun]:
+    """Anahtar → açık sorun. `guvenlik` kaydı önceliklidir; yoksa aynı belirtiyi başka adımın (mimari / backend: `engel`)
+    açtığı kayıt sayılır (MOT-BAS-130)."""
+    sirali = sorted(
+        (s for s in h.sorunlar.values() if s.durum == "acik" and s.tur in ("guvenlik", "engel", "hata", "borc")),
+        key=lambda s: s.tur == "guvenlik",
+    )
+    return {_anahtar(s.baslik): s for s in sirali}
+
+
+def _guncelle(ayar: Ayar, s: Sorun, a: Acik, yer: str) -> list[str]:
+    """Var olan açık kaydı taramanın son haliyle günceller (MOT-BAS-130): tür `guvenlik` olur, ciddiyet yalnız yükselir,
+    `Güncel:` satırı son yerleri tutar. Yeni sorun ve çözüm maddesi açılmaz. Dönüş: neyin değiştiği."""
+    from . import islem
+    from .bicim import not_ayristir, not_yaz
+
+    degisen: list[str] = []
+    with olay.Kilit(ayar.durum_dizini):
+        if s.tur != "guvenlik":
+            islem._on_ayarla(s.yol, "sorun_turu", "guvenlik")
+            degisen.append(f"tür {s.tur} → guvenlik")
+        if s.ciddiyet not in CIDDIYETLER or CIDDIYETLER.index(a.ciddiyet) < CIDDIYETLER.index(s.ciddiyet):
+            islem._on_ayarla(s.yol, "ciddiyet", a.ciddiyet)
+            degisen.append(f"ciddiyet {a.ciddiyet}")
+        satir = f"- Güncel (güvenlik taraması, {a.kaynak}): {yer} · öneri: {a.oneri}"
+        satirlar = not_ayristir(s.yol).satirlar
+        if satir not in satirlar:
+            i = next((i for i, x in enumerate(satirlar) if x.startswith("- Güncel (güvenlik taraması")), None)
+            if i is None:
+                satirlar.append(satir)
+            else:
+                satirlar[i] = satir
+            not_yaz(s.yol, satirlar)
+            degisen.append("yerler")
+    return degisen
+
+
 def tara(ayar: Ayar, dugum: str = "", kuru: bool = False) -> str:
     """`yh guvenlik tara [--dugum ID] [--kuru]`: projeyi tarar, her yeni açığı `guvenlik` sorunu olarak kaydeder (kritik =
-    engel + P0 çözüm, öteki yalnız kayıt). Düğüm verilmezse açık hattın `guvenlik` aşaması. Açık durumda aynı başlıklı kayıt
-    varsa yeniden kaydedilmez; kapanmış açık geri gelirse yeni kayıt olur (gerileme). `--kuru` yalnız gösterir."""
+    engel + P0 çözüm, öteki yalnız kayıt). Düğüm verilmezse açık hattın `guvenlik` aşaması. Aynı belirtili açık sorun
+    varsa (başka adımın `engel` kaydı da) yenisi açılmaz, var olan güncellenir (MOT-BAS-130); kapanmış açık geri gelirse yeni
+    kayıt olur (gerileme). `--kuru` yalnız gösterir."""
     from . import islem
     from .hat import _asama
 
@@ -314,14 +407,21 @@ def tara(ayar: Ayar, dugum: str = "", kuru: bool = False) -> str:
     elif (dm := _asama(h, "guvenlik")) is None and not kuru:
         raise YhHata("açık `guvenlik` aşaması yok: --dugum <ID> ver (bulgunun bağlanacağı madde) ya da --kuru")
     dis, notlar = dis_tara(ayar)
-    liste = _birlestir(bulgular(ayar), dis)
-    var = {_anahtar(s.baslik): s for s in h.sorunlar.values() if s.tur == "guvenlik" and s.durum == "acik"}
+    liste = sinama_ayir(_birlestir(bulgular(ayar), dis))
+    var = _acik_kayitlar(h)
+    # MOT-BAS-139: kapanmış açık aynı anahtarla dönerse döngüdür; kapatmak yetmedi, kod ya da tarama kuralı düzelmeli
+    kapali = {_anahtar(s.baslik): s for s in h.sorunlar.values() if s.tur == "guvenlik" and s.durum != "acik"}
     st: list[str] = []
     yeni = 0
+    geri: list[str] = []
     for a in liste:
         yer = _yer(a)
+        if a.ciddiyet == "kritik":
+            yer += f" · klasör: {klasor_sayim(a.yerler)}"
         if (s := var.get(_anahtar(a.baslik))) is not None:
-            st.append(f"- {s.id} [{a.ciddiyet}] {a.baslik} · zaten kayıtlı · {yer}")
+            degisen = [] if kuru else _guncelle(ayar, s, a, yer)
+            ek = f" · güncellendi: {', '.join(degisen)}" if degisen else ""
+            st.append(f"- {s.id} [{a.ciddiyet}] {a.baslik} · zaten kayıtlı{ek} · {yer}")
             continue
         if kuru or dm is None:
             st.append(f"- [{a.ciddiyet}] {a.baslik} · {yer}")
@@ -337,6 +437,9 @@ def tara(ayar: Ayar, dugum: str = "", kuru: bool = False) -> str:
         )
         yeni += 1
         cozum = f" · çözüm {r['cozum']}" if r.get("cozum") else ""
+        if (eski := kapali.get(_anahtar(a.baslik))) is not None:
+            geri.append(str(r["sorun"]))
+            cozum += f" · geri geldi ({eski.id} kapanmıştı): kapatmak yetmedi, kodu ya da tarama kuralını düzelt"
         st.append(f"- {r['sorun']} [{a.ciddiyet}] {a.baslik}{cozum} · {yer}")
     sayim = " · ".join(f"{c} {n}" for c in CIDDIYETLER if (n := sum(a.ciddiyet == c for a in liste)))
     bas = f"Güvenlik taraması: {len(liste)} açık" + (f" ({sayim})" if sayim else "")
@@ -347,7 +450,10 @@ def tara(ayar: Ayar, dugum: str = "", kuru: bool = False) -> str:
     h = Harita.yukle(ayar)
     kritik = [s.id for s in h.sorunlar.values() if s.tur == "guvenlik" and s.durum == "acik" and s.ciddiyet == "kritik"]
     calisan = [n.split(" ", 1)[0] for n in notlar if " çalıştı" in n]
-    olay.yaz(ayar.durum_dizini, TARA_OLAY, dugum=dm.id if dm else "", acik=len(liste), yeni=yeni, kritik=len(kritik), dis=calisan)
+    olay.yaz(
+        ayar.durum_dizini, TARA_OLAY, dugum=dm.id if dm else "", acik=len(liste), yeni=yeni, kritik=len(kritik), dis=calisan,
+        geri=geri,
+    )
     return "\n".join([bas, *st, araclar, _sonraki(h, dm, len(liste), kritik)])
 
 
