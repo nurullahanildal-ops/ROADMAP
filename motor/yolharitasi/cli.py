@@ -342,6 +342,7 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("id")
     k.add_argument("--denetle", action="store_true", help="yalnız denetim: red / uyarı yazar, başlatmaz")
     k.add_argument("--onay", action="store_true", help="UYARI'yı (aynı alan / ortak dosya / bağımlılık) kişi onayladı: başlat")
+    k.add_argument("--makine", default="", help="burada başlatma: maddeye makine:: yaz, sürücü yuvası alsın")
     k.add_argument("--json", action="store_true")
     k = alt.add_parser("ders", help="projenin hafızasına ders yaz (BEYİN'e yazılmaz, K-0012)")
     k.add_argument("eylem", choices=("ekle", "doldur", "bekleyen", "tara"))
@@ -744,11 +745,19 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
 
         from . import ikinci as ikinci_denetim
 
-        if not a.denetle:  # MOT-KOS-41a: denetim + bu oturumda başlat
-            cikis, yazi, denetim = ikinci_denetim.baslat(ayar, a.id, onay=a.onay)
+        if not a.denetle:  # MOT-KOS-41a: denetim + bu oturumda başlat (--makine: sürücüye bırak, MOT-KOS-105a)
+            cikis, yazi, denetim = (
+                ikinci_denetim.makineye_ver(ayar, a.id, a.makine)
+                if a.makine
+                else ikinci_denetim.baslat(ayar, a.id, onay=a.onay)
+            )
             print(_json.dumps({**denetim, "cikis": cikis}, ensure_ascii=False) if a.json else yazi)
             return cikis
-        denetim = ikinci_denetim.denetle(Harita.yukle(ayar), a.id)
+        denetim = (
+            ikinci_denetim.makine_denetle(ayar, a.id, a.makine)
+            if a.makine
+            else ikinci_denetim.denetle(Harita.yukle(ayar), a.id)
+        )
         print(_json.dumps(denetim, ensure_ascii=False) if a.json else ikinci_denetim.metin(denetim))
         return 1 if denetim["red"] else 0
     elif a.komut == "ders":
