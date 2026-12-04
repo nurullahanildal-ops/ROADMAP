@@ -359,10 +359,15 @@ def son_alan(h: Harita) -> str | None:
 
 def one_alinanlar(h: Harita) -> dict[str, int]:
     """Kişi cevabı sonrası öne giren maddeler (MOT-KOS-35d): cevaplanan açık madde 0, onun önünü açtığı bağlılar 1.
-    Ön cevap (`onden_cevap`) sayılmaz: sırası gelmemiş işi öne çekmez."""
+    Ön cevap (`onden_cevap`) sayılmaz: sırası gelmemiş işi öne çekmez. Kokpit "Ajan başlat" (`ajan_baslat` olayı) en öne
+    girer (-1); üst madde seçildiyse açık yaprakları."""
     cevaplanan: list[str] = []
     istekten: list[str] = []
+    ajandan: list[str] = []
     for k in olay.oku(h.ayar.durum_dizini):
+        if k.get("olay") == "ajan_baslat" and isinstance(k.get("madde"), str):
+            ajandan.append(k["madde"])
+            continue
         if k.get("olay") == "istek_madde" and isinstance(k.get("madde"), str):
             istekten.append(k["madde"])  # panel isteği (MOT-KOS-37b): açık maddesi sıranın önüne girer
             continue
@@ -384,6 +389,16 @@ def one_alinanlar(h: Harita) -> dict[str, int]:
         for x in acilanlar(h, m, ters):
             if not son_evre_sonda(h, x):
                 sonuc.setdefault(x.id, 1)
+    for kim in ajandan:
+        if kim not in h.maddeler:
+            continue
+        yigin = [h.maddeler[kim]]
+        while yigin:
+            m = yigin.pop()
+            if m.cocuklar:
+                yigin.extend(m.cocuklar)
+            elif m.kutu in " /" and not son_evre_sonda(h, m):
+                sonuc[m.id] = -1
     return sonuc
 
 
