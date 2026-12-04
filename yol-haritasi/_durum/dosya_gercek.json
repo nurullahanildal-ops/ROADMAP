@@ -111,6 +111,9 @@
   "motor/yolharitasi/guvenlik.py",
   "tests/test_guvenlik_tara.py"
  ],
+ "MOT-BAS-131": [
+  "motor/yolharitasi/gizlilik.py"
+ ],
  "MOT-BAS-71A": [
   "motor/yolharitasi/arac_sinyal.py",
   "tests/test_arac_sinyal_71a.py"

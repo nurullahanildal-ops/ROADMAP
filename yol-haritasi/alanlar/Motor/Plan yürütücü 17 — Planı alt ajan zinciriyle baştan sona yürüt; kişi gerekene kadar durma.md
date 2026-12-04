@@ -1,0 +1,90 @@
+---
+tur: alan
+kategori: "[[Motor]]"
+kod: MOT-KOS
+---
+# Plan yürütücü (17. parça)
+
+- [ ] **98a** `[kanal] motor = "komut"`: yeni soruda komut stdin JSON ile çağrılır, hata olay günlüğüne, sahte komutla test [id:: mot-kos-98a] ^mot-kos-98a
+  - ust:: mot-kos-98
+  - kaynak:: [[F-0056 Soru kutusu ve kanal bağlayıcısı dış ajan soruları telefona taşır]]
+  - sade:: Yeni soru kişinin seçtiği kanala (ör. telefon botu) kendiliğinden gider.
+  - dosyalar:: motor/yolharitasi/kanal.py, motor/yolharitasi/ayar.py, tests/test_kanal_2a.py
+  - efor:: sonnet-medium
+  - oncelik:: P1
+- [ ] **98b** Cevap yolu: `yh cevap <kimlik> "<metin>" --kanal telefon`, şık numarası ya da serbest metin ("diğer"), başka projenin sorusu kendi köküne, kutuda kapanış, test [id:: mot-kos-98b] [dependsOn:: mot-kos-98a] ^mot-kos-98b
+  - ust:: mot-kos-98
+  - kaynak:: [[F-0056 Soru kutusu ve kanal bağlayıcısı dış ajan soruları telefona taşır]]
+  - sade:: Kişinin telefondan verdiği cevap evdeki bilgisayarda doğru projeye yazılır.
+  - dosyalar:: motor/yolharitasi/suzgec.py, motor/yolharitasi/kutu.py, motor/yolharitasi/cli.py, tests/test_kanal_2b.py
+  - efor:: sonnet-medium
+  - oncelik:: P1
+- [ ] **98c** ntfy yedeği: bağlayıcı yoksa soru ntfy ile gider (öneri + şıklar metinde), test [id:: mot-kos-98c] [dependsOn:: mot-kos-98b] ^mot-kos-98c
+  - ust:: mot-kos-98
+  - kaynak:: [[F-0056 Soru kutusu ve kanal bağlayıcısı dış ajan soruları telefona taşır]]
+  - sade:: Bağlayıcı kurulmamış projede soru yine telefona bildirim olarak düşer.
+  - dosyalar:: motor/yolharitasi/kanal.py, motor/yolharitasi/kos.py, tests/test_kanal_2c.py
+  - efor:: sonnet-medium
+  - oncelik:: P1
+- [ ] **99a** Amaç cümlesi: bir dış ajan da yh'yi sürer, sorular telefona gider (README iki dil, proje tanıtımı, tasarım §0, ayar); CLAUDE.md satırı kişiye sorulur [id:: mot-kos-99a] ^mot-kos-99a
+  - ust:: mot-kos-99
+  - kaynak:: [[F-0056 Soru kutusu ve kanal bağlayıcısı dış ajan soruları telefona taşır]]
+  - sade:: Belgeler yh'nin artık bir asistan tarafından da sürülebildiğini söyler.
+  - dosyalar:: README.md, README.en.md, docs/TASARIM.md, yol-haritasi/00 Proje Tanıtımı.md, .yolharitasi.toml
+  - efor:: sonnet-medium
+  - oncelik:: P1
+- [ ] **99b** Bağlayıcı sözleşmesi: JSON alanları, cevap komutu, örnek bağlayıcı [id:: mot-kos-99b] [dependsOn:: mot-kos-99a] ^mot-kos-99b
+  - ust:: mot-kos-99
+  - kaynak:: [[F-0056 Soru kutusu ve kanal bağlayıcısı dış ajan soruları telefona taşır]]
+  - sade:: Başka bir ajanı yh'ye bağlamak için gereken her şey tek sayfada.
+  - dosyalar:: skills/yh/reference/kanal.md, docs/TASARIM.md
+  - efor:: sonnet-medium
+  - oncelik:: P1
+- [ ] **100** Dış eylem kapısı [id:: mot-kos-100] [dependsOn:: mot-kos-97] ^mot-kos-100
+  - kaynak:: [[F-0057 Tam otonom profil ve dış eylem kapısı]]
+  - efor:: sonnet-medium
+  - [ ] **100a** `dis_eylem` madde türü: onaysız madde otomatik yürümez, soru kutuya, test [id:: mot-kos-100a] ^mot-kos-100a
+    - kaynak:: [[F-0057 Tam otonom profil ve dış eylem kapısı]]
+    - sade:: Paylaşım, para, yayın gibi dışa giden işler kişi onaylamadan yapılmaz.
+    - dosyalar:: motor/yolharitasi/onaytur.py, motor/yolharitasi/sira.py, tests/test_dis_eylem_1a.py
+    - efor:: sonnet-medium
+    - oncelik:: P2
+  - [ ] **100b** Kanca: işçinin dış eylem kalıbına uyan komutu onaysız reddedilir (ayarda kalıplar), test [id:: mot-kos-100b] [dependsOn:: mot-kos-100a] ^mot-kos-100b
+    - kaynak:: [[F-0057 Tam otonom profil ve dış eylem kapısı]]
+    - sade:: Ajan onay almadan dışarıya bir şey gönderemez, gönderirse komut durdurulur.
+    - dosyalar:: motor/yolharitasi/kanca.py, tests/test_dis_eylem_1b.py
+    - efor:: sonnet-medium
+    - oncelik:: P2
+  - [ ] **100c** Tek onay: tam metinli soru (hedef, tutar, içerik özeti), evet tek eylemi açar, hayır maddeyi bekletir, test [id:: mot-kos-100c] [dependsOn:: mot-kos-100b] ^mot-kos-100c
+    - kaynak:: [[F-0057 Tam otonom profil ve dış eylem kapısı]]
+    - sade:: Kişi telefonda ne onayladığını tam görür; her onay tek iş içindir.
+    - dosyalar:: motor/yolharitasi/onaytur.py, tests/test_dis_eylem_1c.py
+    - efor:: sonnet-medium
+    - oncelik:: P3
+- [ ] **101** Kayıt ve profil [id:: mot-kos-101] [dependsOn:: mot-kos-100] ^mot-kos-101
+  - kaynak:: [[F-0057 Tam otonom profil ve dış eylem kapısı]]
+  - efor:: sonnet-medium
+  - [ ] **101a** Eylem kaydı: her dış eylem olay günlüğüne, yapılanlarda görünür, test [id:: mot-kos-101a] ^mot-kos-101a
+    - kaynak:: [[F-0057 Tam otonom profil ve dış eylem kapısı]]
+    - sade:: Dışarıya ne gittiyse sonradan tek listede görülür.
+    - dosyalar:: motor/yolharitasi/olay.py, motor/yolharitasi/yapilanlar.py, tests/test_dis_eylem_2a.py
+    - efor:: sonnet-medium
+    - oncelik:: P2
+  - [ ] **101b** `profil = "tam_otonom"`: iç işler otonom, kişiye yalnız dış eylem / gizli / silme, gece koşusu soruda durmaz, test [id:: mot-kos-101b] [dependsOn:: mot-kos-101a] ^mot-kos-101b
+    - kaynak:: [[F-0057 Tam otonom profil ve dış eylem kapısı]]
+    - sade:: Tek ayarla yh kişiye yalnız gerçekten gereken soruları sorar.
+    - dosyalar:: motor/yolharitasi/ayar.py, motor/yolharitasi/suzgec.py, tests/test_profil_2b.py
+    - efor:: sonnet-medium
+    - oncelik:: P3
+  - [ ] **101c** Belge: tasarım ve koşu başvurusu [id:: mot-kos-101c] [dependsOn:: mot-kos-101b] ^mot-kos-101c
+    - kaynak:: [[F-0057 Tam otonom profil ve dış eylem kapısı]]
+    - sade:: Profil ve dış eylem kuralı belgelerde.
+    - dosyalar:: docs/TASARIM.md, skills/yh/reference/kos.md
+    - efor:: sonnet-low
+    - oncelik:: P3
+- [ ] **102** Makine ayarı ve SSH çekirdeği [id:: mot-kos-102] ^mot-kos-102
+  - kaynak:: [[F-0060 Uzak makine desteği komutları ve iş yuvalarını SSH ile ikinci makineye]]
+  - efor:: sonnet-medium
+- [ ] **103** Aşama 1: uzak komut [id:: mot-kos-103] [dependsOn:: mot-kos-102] ^mot-kos-103
+  - kaynak:: [[F-0060 Uzak makine desteği komutları ve iş yuvalarını SSH ile ikinci makineye]]
+  - efor:: sonnet-medium

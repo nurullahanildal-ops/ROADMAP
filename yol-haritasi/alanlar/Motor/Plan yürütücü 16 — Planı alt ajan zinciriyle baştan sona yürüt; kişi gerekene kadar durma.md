@@ -47,3 +47,31 @@ kod: MOT-KOS
   - bulundu:: mot-kos-93b
   - oncelik:: P3
   - kanit:: test 9/9 tests/test_esdongu_71c.py (5 yeni: başta+iş sürerken tur, kapalı, tur hatası, ölü yuva gerçek turla temizlenir, işçi pid yuvaya yazılır) · etkilenen 229 test OK (2 skip) · dosya: motor/yolharitasi/esdongu.py · dosya: motor/yolharitasi/kos.py · ruff/mypy temiz
+- [ ] **97** Soru kutusu [id:: mot-kos-97] ^mot-kos-97
+  - kaynak:: [[F-0056 Soru kutusu ve kanal bağlayıcısı dış ajan soruları telefona taşır]]
+  - efor:: sonnet-medium
+  - [x] **97a** Kutu biçimi ve kaydı: her kişi sorusu ortak kutuda tek JSON satırı (proje, kök, ajan, madde, soru, öneri, iki şık, serbest metin izni, zaman, durum), test [id:: mot-kos-97a] ^mot-kos-97a
+    - kaynak:: [[F-0056 Soru kutusu ve kanal bağlayıcısı dış ajan soruları telefona taşır]]
+    - sade:: Bütün projelerin kişiye soruları tek yerde, makinenin okuyacağı biçimde toplanır.
+    - dosyalar:: motor/yolharitasi/kutu.py, tests/test_kutu_1a.py
+    - efor:: sonnet-medium
+    - oncelik:: P1
+    - kanit:: test 7/7 tests/test_kutu_1a.py · dosya: motor/yolharitasi/kutu.py · ruff/mypy temiz
+  - [ ] **97b** `yh kutu [--json]` bekleyen soruları bütün projelerden listeler, komut girişi, test [id:: mot-kos-97b] [dependsOn:: mot-kos-97a] ^mot-kos-97b
+    - kaynak:: [[F-0056 Soru kutusu ve kanal bağlayıcısı dış ajan soruları telefona taşır]]
+    - sade:: Bir ajan tek komutla bekleyen bütün soruları görür.
+    - dosyalar:: motor/yolharitasi/kutu.py, motor/yolharitasi/cli.py, tests/test_kutu_1b.py
+    - efor:: sonnet-medium
+    - oncelik:: P1
+  - [ ] **97c** Süzgeç, kapı ve koşu durma soruları kutuya yazar, test [id:: mot-kos-97c] [dependsOn:: mot-kos-97b] ^mot-kos-97c
+    - kaynak:: [[F-0056 Soru kutusu ve kanal bağlayıcısı dış ajan soruları telefona taşır]]
+    - sade:: yh'nin sorduğu her soru kendiliğinden kutuya düşer.
+    - dosyalar:: motor/yolharitasi/suzgec.py, tests/test_kutu_1c.py
+    - efor:: sonnet-medium
+    - oncelik:: P1
+- [ ] **98** Kanal bağlayıcısı [id:: mot-kos-98] [dependsOn:: mot-kos-97] ^mot-kos-98
+  - kaynak:: [[F-0056 Soru kutusu ve kanal bağlayıcısı dış ajan soruları telefona taşır]]
+  - efor:: sonnet-medium
+- [ ] **99** Belge ve amaç [id:: mot-kos-99] [dependsOn:: mot-kos-98] ^mot-kos-99
+  - kaynak:: [[F-0056 Soru kutusu ve kanal bağlayıcısı dış ajan soruları telefona taşır]]
+  - efor:: sonnet-low

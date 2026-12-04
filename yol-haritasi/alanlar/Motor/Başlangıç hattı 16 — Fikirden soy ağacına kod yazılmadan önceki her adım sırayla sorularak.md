@@ -50,18 +50,21 @@ efor: opus-high
   - efor:: sonnet-medium
   - sade:: Projenin amacı ayarda yazılıyken yh başka belgeden yanlış cümleyi amaç sanmasın.
   - bulundu:: yay-her-12a
+  - oncelik:: P3
 - [ ] **125** Yarım hat kurulum düğümü ilk alana (alakasız UI alanı) ve alakasız bağımlılıklarla düşüyor; güvenlik sorunları oraya çözüm maddesi açıyor [id:: mot-bas-125] ^mot-bas-125
   - kabul:: kurulum düğümü kendi alanında (ör. <KOD>-YARIM) açılır, dependsOn yalnız hat adımları; güvenlik çözüm maddeleri aynı alanda; test
   - boyut:: M
   - efor:: opus-high
   - sade:: Yarım hat kendi işlerini projenin alakasız bir bölümüne yazmasın, kendi bölümünü açsın.
   - bulundu:: yay-her-12a
+  - oncelik:: P3
 - [ ] **126** Mimari döngü bulgusunun kanıt satırı yanlış dosya gösteriyor (apps/jarvis döngüsü için varez/config.py:1) [id:: mot-bas-126] ^mot-bas-126
   - kabul:: döngü bulgusu kanıtı döngüdeki klasörlerden birinin içe aktarma satırı; test
   - boyut:: S
   - efor:: sonnet-medium
   - sade:: Mimari uyarı, sorunun olduğu dosyayı göstersin, alakasız bir dosyayı değil.
   - bulundu:: yay-her-12a
+  - oncelik:: P3
 - [x] **127** Güvenlik taraması test / sınama verisindeki sahte anahtarları kritik sayıyor; yanlış alarm --hepsi'yi durduruyor [id:: mot-bas-127] ^mot-bas-127
   - kabul:: tests/, fixtures/, evaluation/suites/ altındaki eşleşme kritik değil (düşük, ayrı sayı); 'task-' gibi sözcük içi 'sk-' eşleşmez; tokens.json adı tek başına gizli dosya sayılmaz; test
   - boyut:: M
@@ -87,3 +90,4 @@ efor: opus-high
   - sade:: Projeden çıkan iş bölümleri doğru başlıklara dağılsın, hepsi tek başlığa yığılmasın.
   - kuyruk:: sonra
   - bulundu:: yay-her-12a
+  - oncelik:: P3

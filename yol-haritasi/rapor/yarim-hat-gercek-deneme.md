@@ -47,10 +47,33 @@ Kişiye sorulan soru: 3 (güvenlik kapatma, oto commit, onay turu); onay turu ik
 - MOT-BAS-129 ağaç alanları kategoriye dağılmıyor, neredeyse hepsi UI-UX'e düşüyor.
 - MOT-BAS-130 aynı güvenlik bulgusu iki adımda iki kez sorun açıyor.
 
-MOT-BAS-127 bu oturumda düzeltildi (`backend.py`, `guvenlik.py`, 2 yeni test).
+- MOT-BAS-131 öteki projenin adı depo sahibinin kamu adıyla aynıysa bekçi testi kırılıyordu (deneme yer imine adı yazınca).
+- MOT-BAS-132 devir kartının "Yolda" satırı sınırsız: 63 satırlık kartın 51'i "Yolda".
+
+MOT-BAS-127 ve MOT-BAS-131 bu oturumda düzeltildi (commit c11f8b65, 18c5ae66; tam takım 2423 test geçti, 11 atlandı).
+
+### İlk devir kartı (adsızlaştırılmış; 51 "Yolda" satırı çıkarıldı)
+
+```text
+SONRAKİ ADIM ─────────────────────────────────────────────────
+Proje   <proje> · %47 (214 / 447) · bitiş ~9 hafta (olası 6–14)
+Biten   yok (bu oturumda kapanan madde yok)
+Sırada  UI-SRC-2 Açık git dalı: <dal> (3 commit önde) · UI / UX › <uygulama>/server/src › 2
+        neden: canlıyı bozan iş (P1)
+Sohbet  AYNI · bağlam bilinmiyor
+Model   Sonnet 5.5 · medium · varsayılan
+Senden  14 soru (ilk: UI-R102-4 …); 23 iş elinizi bekliyor (ilk: UI-R102-2 …)
+Sorun   10 çözümsüz sorun: S-0001, S-0021, S-0022 (+7) · çözüm üret: yh iste sorun S-0001
+Commit  Kişisel bilgi var, commit düğmesi atlar: .yolharitasi.toml ve 42 dosya daha (içerik: terim (satır 52)).
+Yaz     /yh sorular
+──────────────────────────────────────────────────────────────
+```
+
+Kartta görülen iki tutarsızlık daha (madde açılmadı, 12b'de bakılır): "Biten yok" diyor ama hat adımları bu oturumda kapandı;
+"Sırada" bir açık dal maddesi (toplama konusu kişide beklerken).
 
 ### Durum
 
-Yarım: 19/20. Kalan: onay turunda boşluk ve toplama konuları (kişi bekletti), sonra kod kapısı ve ilk devir kartı.
+Yarım: 19/20. Kalan: onay turunda boşluk ve toplama konuları (kişi bekletti), sonra kod kapısı.
 Asıl projede git durumu değişti (kurulum isteği gereği): yh yerel commit'leri (kişi: "olduğu gibi kalsın") + commit'lenmemiş
 yh dosyaları. Push yok.
