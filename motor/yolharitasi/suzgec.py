@@ -9,7 +9,7 @@ from pathlib import Path
 from typing import Any
 
 from . import olay
-from .ayar import Ayar
+from .ayar import DIS_EYLEM_TURLERI, TAM_OTONOM, Ayar
 from .bicim import alan_sil, alan_yaz, kutu_degistir, not_yaz
 from .bilgi import Karar, karar_yaz, kararlar
 from .harita import Harita
@@ -36,6 +36,8 @@ class Sonuc:
 
 def _her_zaman_sor(ayar: Ayar, soru: str, tur: str) -> str | None:
     s = sade(soru)
+    if ayar.profil == TAM_OTONOM and sade(tur).replace("-", "_").replace(" ", "_") in DIS_EYLEM_TURLERI:
+        return tur
     for k in ayar.her_zaman_sor:
         if tur and sade(tur) == sade(k):
             return k
@@ -106,6 +108,10 @@ def kapi_sorusu(m: Any, neden: str) -> tuple[str, list[str], str]:
     """Kişi / korunan yol / kişi kategorisi kapısı sorusu (MOT-HRT-15a, MOT-HRT-28b): soru ve seçenekler maddenin
     kendisinden kurulur (konu, kabul, kapı nedeni); kalıp "Şimdi yap / Bekle / İptal" değil. Onay olmayan seçenekler
     "Bekle" / "Hayır" ile başlar: `_onay_mi` onları ret sayar, kapı açılmaz."""
+    from . import onaytur, sira
+
+    if sira.dis_eylem(m):  # MOT-KOS-100c: tam metinli, tek eylemlik onay
+        return onaytur.dis_soru(m, KAPI_SORUSU)
     ne = neden.removeprefix("kapı: ")
     konu = _kisa(m.deger("sade") or m.baslik, 90)
     kabul = _kisa(str(m.deger("kabul") or "").split(";")[0], 70)
@@ -183,6 +189,10 @@ def kutuya_yaz(ayar: Ayar, kimlik: str, soru: str, secenekler: list[str], oneri:
                 sik.append(x)
         if len(sik) < 2:
             return None
+        from .sira import dis_eylem
+
+        if not soru.strip() and dis_eylem(m):  # MOT-KOS-100c: telefona onaylanan şeyin tam metni gider
+            soru = str(m.deger("soru") or "")
         metin = soru.strip() or f"{m.kod} {_kisa(m.deger('sade') or m.baslik, 90)}: koşu bu işi yapsın mı; onaylıyor musun?"
         return kutu.ekle(ayar.kok.name, ayar.kok, metin, sik[:2], sik[0], madde=m.kod, ajan="yh")
     except Exception as e:  # noqa: BLE001  kutu soruyu düşürmez
@@ -228,7 +238,11 @@ def suz(
             if k is not None:
                 olay.yaz(ayar.durum_dizini, "suzgec", sonuc="CEVAP", id=kimlik or None, karar=k.id)
                 return Sonuc("CEVAP", k.cevap, kaynak=f"{k.id} ({k.tarih})")
-            if tur and tur in ayar.otonom_kapsam:
+            from .sira import dis_eylem
+
+            # tam otonom (MOT-KOS-101b): iç sorunun türü sorulmaz, öneri uygulanır; dış eylem maddesi yine kişiye
+            otonom = ayar.profil == TAM_OTONOM and bool(oneri or secenekler) and not (m is not None and dis_eylem(m))
+            if otonom or (tur and tur in ayar.otonom_kapsam):
                 secim = oneri or (secenekler[0] if secenekler else "")
                 if not secim:
                     raise YhHata("otonom karar için --oneri ya da seçenek gerekli")
@@ -241,7 +255,7 @@ def suz(
                     konu,
                     "operator",
                     secenekler,
-                    f"otonom kapsam: {tur}",
+                    f"profil: {TAM_OTONOM}" if otonom else f"otonom kapsam: {tur}",
                 )
                 olay.yaz(ayar.durum_dizini, "operator_karari", id=kimlik or None, karar=kk.id, tur=tur)
                 return Sonuc("OTONOM", secim, kaynak=kk.id)
@@ -340,7 +354,8 @@ def kutu_cevap(kimlik: str, girdi: str, kanal: str = "") -> dict[str, Any]:
     sonuc: dict[str, Any] = {"kimlik": kimlik, "cevap": metin, "kok": str(kok), "kanal": kanal}
     madde = str(k.get("madde", ""))
     ayar = ayarmod.yukle(kok)
-    if madde and Harita.yukle(ayar).madde(madde).kutu == "?":
+    # sürücü sorusunun `madde`si sürücü kimliğidir (FS-…, haritada yok, MOT-BAS-136c): cevap yalnız kutuya yazılır
+    if madde and not re.fullmatch(r"FS-\d+", madde) and Harita.yukle(ayar).madde(madde).kutu == "?":
         rc = cevap(ayar, madde, metin)
         sonuc.update(rc)
         sonuc["acildi"] = bool(rc.get("acildi", True))
@@ -357,6 +372,7 @@ def kapi_cevabi_uygula(ayar: Ayar, kimlikler: set[str] | None = None) -> list[st
     """Kişi kapısı sorusuna gelen onay cevabını maddeye `onay::` olarak yazar (kapı açılır). `cevap` yalnız `karar::`
     yazıyordu: madde bir daha sorulmuyor ama kapı da açılmıyordu. Sürücü her madde öncesi de çağırır (eski takılı
     cevaplar onarılır). Ret kapıyı açmaz. Uygulanan madde kodlarını döndürür."""
+    from . import onaytur
     from .sira import kapi, onayli
     from .yeniden import ayarla
 
@@ -375,6 +391,10 @@ def kapi_cevabi_uygula(ayar: Ayar, kimlikler: set[str] | None = None) -> list[st
         m = h.maddeler.get(kimlik)
         if m is None or m.kutu not in " /" or onayli(m) or not _onay_mi(k.cevap) or _sonra_olumsuz(olumsuz, kimlik, k):
             continue
+        if k.id in m.alanlar.get(onaytur.DIS_KULLANILDI, []):  # MOT-KOS-100c: harcanan onay geri gelmez
+            continue
+        if k.id in m.alanlar.get(onaytur.DIS_KULLANILDI, []):  # MOT-KOS-100c: harcanan onay geri gelmez
+            continue
         neden = kapi(h, m, otomatik=True)
         if not neden or not neden.startswith(("kapı: kişi", "kapı: korunan")):
             continue
@@ -385,7 +405,7 @@ def kapi_cevabi_uygula(ayar: Ayar, kimlikler: set[str] | None = None) -> list[st
 
 
 # Sistemin kendi yazdığı alanlar madde içeriği değişikliği sayılmaz (cevap / onay yazmak imzayı bozmasın)
-_IMZA_DISI = {"onay", "karar", "soru", "oneri", "secenek", "kanit", "sade", "efor"}
+_IMZA_DISI = {"onay", "onay_kullanildi", "karar", "soru", "oneri", "secenek", "kanit", "sade", "efor"}
 
 
 def madde_imza(m: Any) -> str:
@@ -430,7 +450,7 @@ def _onay_mi(cevap_metni: str) -> bool:
 def onden_uygula(ayar: Ayar) -> list[str]:
     """Kişi kapısı olan, ön cevabı onay olan maddelere `onay::` yazar; madde beklemeye (kişi sorunu) düşmez.
     Ret ön cevabı kapıyı açmaz. Uygulanan madde kodlarını döndürür."""
-    from .sira import kapi, onayli
+    from .sira import dis_eylem, kapi, onayli
     from .yeniden import ayarla
 
     son: dict[str, Karar] = {}
@@ -447,6 +467,7 @@ def onden_uygula(ayar: Ayar) -> list[str]:
         if (
             m is None
             or m.kutu not in " /"
+            or dis_eylem(m)  # MOT-KOS-100c: dış eylem önceden onaylanmaz, tam metin sorulur
             or onayli(m)
             or not _onay_mi(k.cevap)
             or onden_bayat(k, m)
