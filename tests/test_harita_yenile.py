@@ -33,7 +33,7 @@ class YenileDugmeTest(unittest.TestCase):
         calisiyor = bant({"canli": True, "surucu": True, "kod": "A-1", "baslik": "iş", "adimlar": []})
         self.assertIn('class="yenile"', calisiyor)
         self.assertLess(calisiyor.index("iş"), calisiyor.index('class="yenile"'))
-        self.assertLess(calisiyor.index('class="yenile"'), calisiyor.index('class="duraklat"'))
+        self.assertLess(calisiyor.index('class="duraklat"'), calisiyor.index('class="yenile"'))  # düğme grubu: Duraklat, Durdur, ↻
         self.assertIn('class="yenile"', bant(None, {"canli": False}))
         self.assertIn('class="yenile"', bant({"canli": False, "duraklatilan": [{"id": "a-1", "kod": "A-1"}], "adimlar": []}))
 

@@ -1,5 +1,5 @@
 # ruff: noqa: E501
-"""MOT-KOS-41e: kokpit "Ajan başlat" düğmesi: denetim (red / uyarı) ve terminale `claude "/yh-ikinci KOD"`."""
+"""MOT-KOS-41e: kokpit "Ajan başlat" düğmesi: denetim (red / uyarı); terminal yok, madde canlı koşuda (`--kos`)."""
 
 from __future__ import annotations
 
@@ -162,38 +162,59 @@ class KokpitTesti(unittest.TestCase):
         def f(c: object, cikti: str) -> dict[str, object]:
             return json.loads(node(k, str(EXT), json.dumps(c), cikti))  # type: ignore[no-any-return]
 
-        temiz = json.dumps({"kod": "A-1", "red": [], "uyari": []})
-        uyari = json.dumps({"kod": "A-1", "red": [], "uyari": ["X ile aynı alan"]})
-        red = json.dumps({"kod": "A-1", "red": ["üst"], "uyari": ["u"]})
-        self.assertEqual(f({"kod": "A-1"}, temiz)["metin"], 'claude "/yh-ikinci A-1"')
+        temiz = json.dumps({"kod": "A-1", "red": [], "uyari": [], "cikis": 0, "metin": "Koşu başladı: A-1 ilk iş", "surucu": "basladi"})
+        uyari = json.dumps({"kod": "A-1", "red": [], "uyari": ["X ile aynı alan"], "cikis": 2, "metin": "UYARI"})
+        onayli = json.dumps({"kod": "A-1", "red": [], "uyari": ["X ile aynı alan"], "cikis": 0, "metin": "A-1 sıranın önüne alındı"})
+        red = json.dumps({"kod": "A-1", "red": ["üst"], "uyari": ["u"], "cikis": 1})
+        o = f({"kod": "A-1"}, temiz)
+        self.assertEqual((o["ok"], o["metin"], o["surucu"]), (True, "Koşu başladı: A-1 ilk iş", "basladi"))
         self.assertFalse(f({"kod": "A-1"}, red)["ok"])
         o = f({"kod": "A-1"}, uyari)
         self.assertEqual((o["ok"], o["onayGerek"]), (False, True))
-        self.assertEqual(f({"kod": "A-1", "onay": True}, uyari)["metin"], 'claude "/yh-ikinci A-1 --onay"')
+        self.assertTrue(f({"kod": "A-1", "onay": True}, onayli)["ok"])
         self.assertFalse(f({"kod": "A-1"}, "bozuk")["ok"])
 
     def test_komut_dogrulama(self) -> None:
-        k = "const e=require(process.argv[1]);process.stdout.write(JSON.stringify(e.ikinciDenetimKomutu('K',JSON.parse(process.argv[2]))))"
-        self.assertEqual(json.loads(node(k, str(EXT), '{"kod":"MOT-KOS-41e"}'))[-3:], ["MOT-KOS-41e", "--denetle", "--json"])
+        k = "const e=require(process.argv[1]);process.stdout.write(JSON.stringify(e.ikinciKomutu('K',JSON.parse(process.argv[2]))))"
+        self.assertEqual(json.loads(node(k, str(EXT), '{"kod":"MOT-KOS-41e"}'))[-4:], ["ikinci", "MOT-KOS-41e", "--kos", "--json"])
+        self.assertEqual(json.loads(node(k, str(EXT), '{"kod":"A-1","onay":true}'))[-3:], ["--kos", "--onay", "--json"])
         for kotu in ('{"kod":"A; rm"}', '{"kod":"--x"}', '{"kod":""}', "null"):
             self.assertIsNone(json.loads(node(k, str(EXT), kotu)))
 
-    def test_panel_mesaji_denetler_ve_terminale_yazar(self) -> None:
+    def test_panel_mesaji_kosuyu_baslatir_terminal_acmaz(self) -> None:
         betik = r"""
-const ext=require(process.argv[1]);let tut=null;const gonder=[],post=[],cagri=[];
+const ext=require(process.argv[1]);let tut=null;const term=[],post=[],cagri=[];
 const vscode={workspace:{workspaceFolders:[{uri:{fsPath:"K"}}],createFileSystemWatcher:()=>({onDidChange(){},onDidCreate(){},onDidDelete(){},dispose(){}})},
 RelativePattern:function(){},ViewColumn:{Beside:2},
-window:{showWarningMessage(){},createTerminal:(o)=>({show(){},sendText:(m,c)=>gonder.push([o.cwd,m,c])}),
+window:{showWarningMessage(){},createTerminal:(o)=>{term.push(o);return {show(){},sendText(){}};},
 createWebviewPanel:()=>({reveal(){},onDidDispose(){},webview:{set html(v){},postMessage:(x)=>post.push(x),onDidReceiveMessage:(f)=>{tut=f;}}})},
 commands:{registerCommand:(a,f)=>{vscode.ac=f;}}};
-const yanit={"A-1":{kod:"A-1",red:[],uyari:[]},"B-1":{kod:"B-1",red:["üst"],uyari:[]},"C-1":{kod:"C-1",red:[],uyari:["aynı alan"]}};
-ext.activate({subscriptions:[]},vscode,(k,args,cb)=>{cagri.push(args.slice(-3,-2)[0]);const o=yanit[args[args.length-3]];if(o)cb(o.red.length?{code:1}:null,JSON.stringify(o),"");else cb(null,"","");});
+const yanit={"A-1":{kod:"A-1",red:[],uyari:[],cikis:0,metin:"Koşu başladı: A-1 ilk iş"},"B-1":{kod:"B-1",red:["üst"],uyari:[],cikis:1},
+"C-1":{kod:"C-1",red:[],uyari:["aynı alan"],cikis:2}};
+ext.activate({subscriptions:[]},vscode,(k,args,cb,pl,sec)=>{const i=args.indexOf("ikinci");if(i<0){cb(null,"","");return;}
+cagri.push([args.slice(i),(sec||{}).sure||0]);let o=yanit[args[i+1]];if(o&&args.includes("--onay"))o=Object.assign({},o,{cikis:0,metin:"onaylı"});
+if(o)cb(o.cikis?{code:o.cikis}:null,JSON.stringify(o),"");else cb(null,"","");});
 vscode.ac();
 tut({ikinci:{kod:"A-1"}});tut({ikinci:{kod:"B-1"}});tut({ikinci:{kod:"C-1"}});tut({ikinci:{kod:"C-1",onay:true}});tut({ikinci:{kod:"x; y"}});
-console.log(JSON.stringify({gonder,post:post.filter(p=>p.ikincisonuc).map(p=>[p.ikincisonuc.kod,p.ikincisonuc.ok])}));"""
+console.log(JSON.stringify({term,cagri,uzun:ext.UZUN_SURE,post:post.filter(p=>p.ikincisonuc).map(p=>[p.ikincisonuc.kod,p.ikincisonuc.ok,!!p.ikincisonuc.onayGerek])}));"""
         o = json.loads(node(betik, str(EXT)))
-        self.assertEqual(o["gonder"], [["K", 'claude "/yh-ikinci A-1"', False], ["K", 'claude "/yh-ikinci C-1 --onay"', False]])
-        self.assertEqual(o["post"], [["A-1", True], ["B-1", False], ["C-1", False], ["C-1", True], ["x; y", False]])
+        self.assertEqual(o["term"], [], "terminal açılmaz, komut yazılmaz")
+        self.assertEqual(o["post"], [["A-1", True, False], ["B-1", False, False], ["C-1", False, True], ["C-1", True, False], ["x; y", False, False]])
+        self.assertEqual(o["cagri"][0], [["ikinci", "A-1", "--kos", "--json"], o["uzun"]])
+        self.assertIn("--onay", o["cagri"][3][0])
+
+    def test_plan_ve_kos_baslat_komutlari(self) -> None:
+        k = (
+            "const e=require(process.argv[1]);process.stdout.write(JSON.stringify([e.planKomutu('K','MOT-PRJ-7'),e.planKomutu('K','a; rm'),"
+            "e.planYolu('var: C:/x/planlar/MOT-PRJ-7-a.md'),e.planYolu('çıktı\\nacildi: x\\naçıldı: /k/planlar/B-1-b.md'),e.planYolu('hata'),e.kosBaslatKomutu('K')]))"
+        )
+        o = json.loads(node(k, str(EXT)))
+        self.assertEqual(o[0][-2:], ["plan", "MOT-PRJ-7"])
+        self.assertIsNone(o[1])
+        self.assertEqual(o[2], {"yol": "C:/x/planlar/MOT-PRJ-7-a.md", "yeni": False})
+        self.assertEqual(o[3]["yeni"], True)
+        self.assertIsNone(o[4])
+        self.assertEqual(o[5][-4:], ["kos", "devret", "--kip", "kos"])
 
     def test_sayfa_dugme_ve_sonuc_baglantisi(self) -> None:
         h = (KOK / "harita" / "harita.html").read_text(encoding="utf-8")
@@ -202,6 +223,72 @@ console.log(JSON.stringify({gonder,post:post.filter(p=>p.ikincisonuc).map(p=>[p.
         self.assertIn("postMessage({ ikinci:", h)
         self.assertIn("d.ikincisonuc", h)
         self.assertIn("ikincibaslat", js)
+
+
+class KosaVerTesti(KasaTesti):
+    """Kokpit Ajan başlat (`yh ikinci KOD --kos`): madde sıranın önüne, dur isteği kalkar, sürücü yoksa devret."""
+
+    def _devret(self, cagri: list[str], yanit: str = "DEVREDİLDİ pid 1"):
+        def f(ayar: object, kip: str = "") -> str:
+            cagri.append(kip)
+            return yanit
+        return f
+
+    def test_one_alir_ve_kosuyu_baslatir(self) -> None:
+        from yolharitasi import olay
+        from yolharitasi.sira import sirala
+
+        self.assertNotEqual(sirala(self.harita(), True)[0].id, "ui-ajn-2b")
+        kos.dur_isareti(self.ayar).write_text("kisi", encoding="utf-8")
+        cagri: list[str] = []
+        cikis, yazi, r = ikinci.kosa_ver(self.ayar, "UI-AJN-2b", devret=self._devret(cagri))
+        self.assertEqual(cikis, 0, yazi)
+        self.assertEqual(cagri, ["kos"])
+        self.assertEqual(r["surucu"], "basladi")
+        self.assertIn("Koşu başladı", yazi)
+        self.assertEqual(sirala(self.harita(), True)[0].id, "ui-ajn-2b", "panelden başlatılan en önde")
+        self.assertFalse(kos.dur_isareti(self.ayar).exists(), "kişinin tıkı eski dur isteğini kaldırır")
+        self.assertTrue(any(o.get("olay") == "ajan_baslat" and o.get("madde") == "ui-ajn-2b" for o in olay.oku(self.ayar.durum_dizini)))
+        self.assertEqual(self.harita().madde("ui-ajn-2b").kutu, " ", "kutuya sürücü dokunur, panel değil")
+
+    def test_surucu_suruyorsa_one_alir(self) -> None:
+        cagri: list[str] = []
+        cikis, yazi, r = ikinci.kosa_ver(self.ayar, "ui-ajn-2b", devret=self._devret(cagri, "ZATEN SÜRÜYOR pid 9"))
+        self.assertEqual((cikis, r["surucu"]), (0, "suruyordu"))
+        self.assertIn("ilk boş yuvada", yazi)
+
+    def test_ust_madde_yapraklarini_one_alir(self) -> None:
+        from yolharitasi.sira import sirala
+
+        cikis, yazi, _ = ikinci.kosa_ver(self.ayar, "ui-ajn-2", devret=self._devret([]))
+        self.assertEqual(cikis, 0, yazi)
+        self.assertEqual(sirala(self.harita(), True)[0].id, "ui-ajn-2b")
+
+    def test_red_ve_onaysiz_uyari_baslatmaz(self) -> None:
+        cagri: list[str] = []
+        islem.basla(self.ayar, "ui-ajn-2b", oturum="A")
+        self.assertEqual(ikinci.kosa_ver(self.ayar, "ui-ajn-2", devret=self._devret(cagri))[0], 1)
+        yeni = islem.ekle(self.ayar, "UI-AJN", "Kart sırası kaydedilir")
+        self.assertEqual(ikinci.kosa_ver(self.ayar, yeni, devret=self._devret(cagri))[0], 2)
+        self.assertEqual(cagri, [])
+        self.assertEqual(ikinci.kosa_ver(self.ayar, yeni, onay=True, devret=self._devret(cagri))[0], 0)
+        self.assertEqual(cagri, ["kos"])
+
+    def test_kisi_kapisindaki_is_red(self) -> None:
+        cikis, yazi, _ = ikinci.kosa_ver(self.ayar, "guv-ony-1", devret=self._devret([]))
+        self.assertEqual(cikis, 1)
+        self.assertIn("koşu bu işi alamaz", yazi)
+
+    def test_cli_json(self) -> None:
+        from yolharitasi import cli
+
+        with mock.patch.object(kos, "devret", self._devret([])):
+            b = io.StringIO()
+            with redirect_stdout(b):
+                self.assertEqual(cli.main(["--kok", str(self.kok), "ikinci", "ui-ajn-2b", "--kos", "--json"]), 0)
+        o = json.loads(b.getvalue().strip().splitlines()[-1])
+        self.assertEqual((o["cikis"], o["red"], o["surucu"]), (0, [], "basladi"))
+        self.assertIn("metin", o)
 
 
 if __name__ == "__main__":

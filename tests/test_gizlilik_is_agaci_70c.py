@@ -53,6 +53,18 @@ class IsAgaciKimlikTesti(unittest.TestCase):
         self.assertNotIn("anaprojeadi", adlar)  # kendi adı (ana kök) gizli değil
         self.assertNotIn("anaprojeadi", terim)
 
+    def test_gecici_deneme_projesi_gercek_depoda_terim_degil(self):
+        # geçici dizindeki deneme projesinin adı ("surucu") yalnız test kasasında öteki proje sayılır
+        ev = self.d / "ev"
+        ev.mkdir()
+        satir = {"proje": "Denemeprj", "kok": str(self.d / "e2e" / "denemeprj")}
+        (ev / "yerimleri.jsonl").write_bytes((json.dumps(satir) + "\n").encode("utf-8"))
+        with mock.patch.object(gizlilik, "_ev_dizinleri", return_value=[ev]):
+            self.assertIn("denemeprj", gizlilik.proje_adlari(self.ana))  # kasa geçici: sayılır
+            with mock.patch.object(gizlilik, "_gecici_kok", side_effect=lambda k: "e2e" in k):
+                self.assertNotIn("denemeprj", gizlilik.proje_adlari(self.ana))  # gerçek depo: sayılmaz
+            self.assertNotIn("denemeprj", gizlilik.proje_adlari(self.ana, gecici_dahil=False))
+
     def test_kamu_adi_oteki_proje_adi_sayilmaz(self):
         # MOT-BAS-131: öteki projenin `proje` adı depo sahibinin yayımladığı adla aynıysa gizli ad listesine girmez;
         # o projenin kök klasör adı (kamu adından farklı) yine aranır

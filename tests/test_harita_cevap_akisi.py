@@ -116,7 +116,8 @@ class CanliDurumTesti(unittest.TestCase):
                  str(JS), str(t), girdi=json.dumps(c))
         self.assertIn("Koşu çalışıyor", h)
         self.assertIn("A-B-1", h)
-        self.assertIn("süre: 1 dk 30 sn", h)
+        self.assertIn('süre: <span class="bsure"', h)  # süre canlı sayaç (.bsure saniyede bir yürür)
+        self.assertIn("1 dk 30 sn</span>", h)
         self.assertLess(h.index("Bash"), h.index("Read"), "en yeni adım üstte")
 
     def test_olu_pid_canli_degil(self) -> None:

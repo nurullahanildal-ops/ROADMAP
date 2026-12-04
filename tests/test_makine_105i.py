@@ -109,7 +109,8 @@ class IlkItme(unittest.TestCase):
 def _git(kok: Path, *argv: str) -> subprocess.CompletedProcess[str]:
     env = dict(os.environ, GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@t", GIT_COMMITTER_NAME="t",
                GIT_COMMITTER_EMAIL="t@t", GIT_CONFIG_NOSYSTEM="1")
-    return subprocess.run(["git", "-C", str(kok), *argv], capture_output=True, text=True, env=env, check=False)
+    return subprocess.run(["git", "-C", str(kok), *argv], capture_output=True, text=True, encoding="utf-8", errors="replace",
+                          env=env, check=False)
 
 
 class GercekGitIlkItme(unittest.TestCase):
