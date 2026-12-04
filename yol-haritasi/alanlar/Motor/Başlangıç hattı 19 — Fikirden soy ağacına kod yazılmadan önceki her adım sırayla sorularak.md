@@ -47,3 +47,31 @@ efor: opus-high
   - bulundu:: mot-bas-145
   - oncelik:: P3
   - kanit:: test 5/5 · dosya: tests/test_surucu_1b.py · geniş liste (778 test, 2 atlandı) hatasız; önce 248 != 1 ile kırılıyordu · ruff, mypy temiz
+- [x] **149** Önlem: Commit önerisi yeni biten işin dosyasını eski maddeye veriyordu [id:: mot-bas-149] ^mot-bas-149
+  - oncelik:: P1
+  - ders:: Commit önerisi yeni biten işin dosyasını eski maddeye veriyo
+  - kaynak:: ders Commit önerisi yeni biten işin dosyasını eski maddeye veriyo
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium
+  - kanit:: test 26/26 (test_gonder_onlem_149 4/4 + gonder takımı); ruff temiz; mypy temiz; dosya: motor/yolharitasi/gonder.py, tests/test_gonder_onlem_149.py
+- [x] **150** Önlem: PowerShell tek tırnakta .NET regex sonu tek ters bölü geçersiz [id:: mot-bas-150] ^mot-bas-150
+  - oncelik:: P1
+  - ders:: PowerShell tek tırnakta .NET regex sonu tek ters bölü geçers
+  - kaynak:: ders PowerShell tek tırnakta .NET regex sonu tek ters bölü geçers
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium
+  - kanit:: test 33/33 (test_powershell_regex_onlem_150 4/4 + test_makine_1c + test_uzak_105e); yeni tests/test_powershell_regex_onlem_150.py: motor/*.py dizgilerinde -match/-notmatch/-replace/-split/-Pattern tek tırnaklı desen sonda tek ters bölü ya da derlenmezse düşer; '\WindowsApps\' belirtisi yakalanıyor; ruff temiz
+- [x] **151** Önlem: Sahte ssh testleri gerçek uzak makine hatalarını yakalamaz [id:: mot-bas-151] ^mot-bas-151
+  - oncelik:: P1
+  - ders:: Sahte ssh testleri gerçek uzak makine hatalarını yakalamaz
+  - kaynak:: ders Sahte ssh testleri gerçek uzak makine hatalarını yakalamaz
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium
+  - kanit:: test 7/7 · dosya: tests/test_uzak_gercek_onlem_151.py · dosya: motor/yolharitasi/uzak_kapi.py · ilgili 32/32 test · ruff temiz · mypy temiz
+- [x] **152** Önlem: Windows'ta Python'dan ssh çağrısı Git ssh'ine gider [id:: mot-bas-152] ^mot-bas-152
+  - oncelik:: P1
+  - ders:: Windows'ta Python'dan ssh çağrısı Git ssh'ine gider
+  - kaynak:: ders Windows'ta Python'dan ssh çağrısı Git ssh'ine gider
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium
+  - kanit:: test 39/39 (tests.test_ssh_secim_onlem_152 7 yeni + test_uzak_105e + test_uzak_ssh_1b); yeni test dosyası tests/test_ssh_secim_onlem_152.py: motor kaynağını AST ile tarar, çıplak ssh/scp argv, which('ssh'), 'ssh -o' dizgesi yasak; Windows'ta ssh_komutu sistem OpenSSH, makine.SSH_KOMUTU sistem OpenSSH; ruff temiz

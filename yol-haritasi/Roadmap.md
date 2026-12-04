@@ -3,20 +3,20 @@
 Kod üretir; asıl kaynak alan notları. Kişinin notu bloğun dışına.
 
 <!-- yh:roadmap -->
-**%98 bitti** (788 / 800) · v0.1 %82 · bitiş ~1 gün
+**%97 bitti** (801 / 818) · v0.1 %88 · bitiş ~1 gün
 
-**Kilometre taşları:** v0.1 Özel yetenek reposu %82 · v1.0 Açık sürüm %75
+**Kilometre taşları:** v0.1 Özel yetenek reposu %88 · v1.0 Açık sürüm %75
 
-▶ **Şimdi:** [[Plan yürütücü 19 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-105e|MOT-KOS-105e Gerçek iki makinede deneme: `makine denetle` + `uzak` ile test + bir uzak yuva işi; kanıt kişi onayı]] · Motor › Plan yürütücü (19. parça) › 105 › 105e
-**Sıradaki:** 2. [[Plan yürütücü 20 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-105h|MOT-KOS-105h]] · 3. [[Plan yürütücü 20 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-105f|MOT-KOS-105f]] · 4. [[Plan yürütücü 20 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-105g|MOT-KOS-105g]]
-**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (798 bitti kaydı, 14 gün)
+▶ **Şimdi:** [[Çok proje#^mot-prj-1a|MOT-PRJ-1a Motor listesi ayarı ve proje listesi]] · Motor › Çok proje › 1 › 1a
+**Sıradaki:** 2. [[Çok proje#^mot-prj-2a|MOT-PRJ-2a]] · 3. [[Çok proje#^mot-prj-2b|MOT-PRJ-2b]] · 4. [[Çok proje#^mot-prj-4a|MOT-PRJ-4a]]
+**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (811 bitti kaydı, 14 gün)
 
 ```mermaid
 flowchart TD
   P["yol-haritasi"]
-  P --> K0["Motor %99"]
+  P --> K0["Motor %98"]
   P --> K1["Eklenti %100"]
-  P --> K2["Yayın · son evre %81"]
+  P --> K2["Yayın · son evre %86"]
   M0(["v0.1 Özel yetenek reposu"])
   M1(["v1.0 Açık sürüm"])
   M0 --> M1
@@ -61,6 +61,9 @@ flowchart TD
 - ~~[[Başlangıç hattı 19 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak|Başlangıç hattı (19. parça)]]~~
 - ~~[[Beyin ve devir — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı|Beyin ve devir]]~~
 - ~~[[Beyin ve devir 2 — Sorgulama beyni, devir kartı ve dosya yeri düzeni|Beyin ve devir (2. parça)]]~~
+- -- **[[Beyin ve devir 3 — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı|Beyin ve devir (3. parça)]]**
+  - ~~[[Beyin ve devir 3 — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı#^mot-bey-10|10 Fikir hattında öneri listesi sorudan önce]]~~
+  - ★ [[Beyin ve devir 3 — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı#^mot-bey-11|11 Devir 'Senden' satırı kişinin koşacağı işi göstermiyor (karar 'ben koşarım' dediğinde)]] · sıra 7
 - ~~[[Bilgi katmanı ve görünüm — projeyi baştan sona görmek|Bilgi katmanı ve görünüm]]~~
 - ~~[[Bilgi katmanı ve görünüm 2 — Projeyi baştan sona tek yerden görmek|Bilgi katmanı ve görünüm (2. parça)]]~~
 - ~~[[Bilgi katmanı ve görünüm 3 — Projeyi baştan sona tek yerden görmek|Bilgi katmanı ve görünüm (3. parça)]]~~
@@ -93,27 +96,15 @@ flowchart TD
 - ~~[[Plan yürütücü 16 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma|Plan yürütücü (16. parça)]]~~
 - ~~[[Plan yürütücü 17 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma|Plan yürütücü (17. parça)]]~~
 - ~~[[Plan yürütücü 18 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma|Plan yürütücü (18. parça)]]~~
-- -- **[[Plan yürütücü 19 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma|Plan yürütücü (19. parça)]]**
-  - -- [[Plan yürütücü 19 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-105|105 Görünüm, disk, belge, sınama]] · sıra 1
-    - ~~[[Plan yürütücü 19 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-105a|105a `yh ikinci KOD --makine <ad>`, şerit simülasyonu uzak yuvaları gösterir, kokpit "Ajan başlat" makine seçimi, test]]~~
-    - ~~[[Plan yürütücü 19 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-105b|105b Disk: iş ağaçları ve çıktılar isteğe bağlı uzak çıktı klasörüne, test]]~~
-    - ~~[[Plan yürütücü 19 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-105c|105c Belge: tasarım belgesinde yeni bölüm, koşu başvurusu, README iki dil; Windows SSH tuzakları; ortak bilgi kararı]]~~
-    - ~~[[Plan yürütücü 19 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-105d|105d Uçtan uca (sahte ssh, yerel süreç): 1 yerel + 1 uzak yuva aynı anda; aynı dosyalı iki iş birlikte başlamaz; `_durum/` yalnız yerelde; özellik kapalıyken tam takım aynı; gizlilik testi geçer]]~~
-    - ▶ **[[Plan yürütücü 19 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-105e|105e Gerçek iki makinede deneme: `makine denetle` + `uzak` ile test + bir uzak yuva işi; kanıt kişi onayı]]** · sıra 1
-    - ★ [[Plan yürütücü 20 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-105f|105f Uzak yuva deneme işi: laptop'taki ajan rapora tek satır yazar]] · sıra 3
-    - ★ [[Plan yürütücü 20 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-105g|105g Uzak günlükte yerel komut stderr'i NativeCommandError olarak sarılıyor]] · sıra 4
-    - ★ [[Plan yürütücü 20 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-105h|105h makine denetle uzak claude sürümünü yerelle karşılaştırsın (takma ad başka modele gidiyor)]] · sıra 2
-    - ★ [[Plan yürütücü 20 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-105i|105i makine kur onayla uzak kökü ilk itmeyle doldursun]] · sıra 5
-  - ~~[[Plan yürütücü 19 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-106|106 İstek I-0014: sorun S-0056 için çözüm üret]]~~
-  - ~~[[Plan yürütücü 19 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-107|107 Gizlilik testi düşüyor: tests/test_uzak_2b.py:61 sahte e-posta gerçek adres sayılıyor]]~~
-  - ~~[[Plan yürütücü 19 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-108|108 Gizlilik testi düşüyor: uzak gizli bilgi testindeki örnek e-posta (tests/test_uzak_2b.py:61,67) gerçek alan adı gibi görünüyor]]~~
-  - ~~[[Plan yürütücü 19 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-109|109 Dış eylem kaydına çalışan komut da yazılsın, test]]~~
+- ~~[[Plan yürütücü 19 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma|Plan yürütücü (19. parça)]]~~
 - ~~[[Plan yürütücü 20 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma|Plan yürütücü (20. parça)]]~~
 - ~~[[Sinir ağı — Bir iş bitince bütün notlar ve durum dosyaları senkron; madde|Sinir ağı]]~~
 - ~~[[Sorgu — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor|Sorgu]]~~
 - ~~[[Sorgu 2 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor|Sorgu (2. parça)]]~~
 - ~~[[Sorgu 3 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor|Sorgu (3. parça)]]~~
-- ~~[[Sorgu 4 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor|Sorgu (4. parça)]]~~
+- -- **[[Sorgu 4 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor|Sorgu (4. parça)]]**
+  - ~~[[Sorgu 4 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-20|20 Teşhis bulgusu sorgula kaydına girsin: teshis merceği süzgeçte, kanıt olaylar.jsonl satırı; teşhis özeti satır numarası versin, test_yh_soru_uctan_uca expectedFailure kalksın]]~~
+  - ★ [[Sorgu 4 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-22|22 /yh-soru talimatı motorla uyuşmuyor: süzgeç düğümsüz teşhis sorusunu reddediyor, bulgu 'baslik' değil 'ozet' istiyor]] · sıra 8
 - ~~[[Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test|Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı]]~~
 - ~~[[Verim ve güvence 2 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test|Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı (2. parça)]]~~
 - ~~[[Verim ve güvence 3 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test|Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı (3. parça)]]~~
@@ -123,6 +114,23 @@ flowchart TD
 - ~~[[Çekirdek — motorun çekirdeği|Çekirdek]]~~
 - ~~[[Çekirdek 2 — motorun çekirdeği|Çekirdek (2. parça)]]~~
 - ~~[[Çekirdek 3 — motorun çekirdeği|Çekirdek (3. parça)]]~~
+- **[[Çok proje|Çok proje]]**
+  - ★ [[Çok proje#^mot-prj-1|1 Motor kaydı ve tarama]] · sıra 1
+    - ▶ **[[Çok proje#^mot-prj-1a|1a Motor listesi ayarı ve proje listesi]]** · sıra 1
+    - ★ [[Çok proje#^mot-prj-1b|1b Projeler klasörünü tarama ve motor ekleme]] · sıra 9
+  - ★ [[Çok proje#^mot-prj-2|2 Hedefe yönlendirme]] · sıra 2
+    - ★ [[Çok proje#^mot-prj-2a|2a Metinden hedef motoru bulma]] · sıra 2
+    - ★ [[Çok proje#^mot-prj-2b|2b Kaynak izi]] · sıra 3
+    - ★ [[Çok proje#^mot-prj-2c|2c Skill ve komutlar hedefe yönelir]] · sıra 5
+  - ★ [[Çok proje#^mot-prj-3|3 MOTORLAR görünümü]] · sıra 6
+    - ★ [[Çok proje#^mot-prj-3a|3a Sürücü haritasında salt okunur Motorlar bölümü]] · sıra 6
+  - ★ [[Çok proje#^mot-prj-4|4 Eklenti proje seçici]] · sıra 4
+    - ★ [[Çok proje#^mot-prj-4a|4a Panelde proje listesi]] · sıra 4
+    - ★ [[Çok proje#^mot-prj-4b|4b O projede aç ve Koş düğmeleri]] · sıra 10
+  - ★ [[Çok proje#^mot-prj-5|5 Hedefte geliştirme]] · sıra 11
+    - ★ [[Çok proje#^mot-prj-5a|5a Sürücü oturumundan motor koşusu]] · sıra 11
+  - ★ [[Çok proje#^mot-prj-6|6 Gerçek deneme]] · sıra —
+    - ★ [[Çok proje#^mot-prj-6a|6a İki projede uçtan uca deneme]] · sıra —
 
 ### ~~Eklenti~~
 
@@ -151,13 +159,13 @@ flowchart TD
 - ~~[[Herkese açık sürüm 2 — başka biri yh'yi kurup kendi projesinde yol bulabilsin|Herkese açık sürüm (2. parça)]]~~
 - ~~[[Herkese açık sürüm 3 — başka biri yh'yi kurup kendi projesinde yol bulabilsin|Herkese açık sürüm (3. parça)]]~~
 - ~~[[Herkese açık sürüm 4 — başka biri yh'yi kurup kendi projesinde yol bulabilsin|Herkese açık sürüm (4. parça)]]~~
-- **[[Herkese açık sürüm 5 — başka biri yh'yi kurup kendi projesinde yol bulabilsin|Herkese açık sürüm (5. parça)]]**
-  - ★ [[Herkese açık sürüm 5 — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-12|12 Gerçek ikinci projede yarım hat baştan sona denenir]] · sıra —
-    - ★ [[Herkese açık sürüm 5 — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-12a|12a Kopyada onay turu 'hepsi' cevabıyla bitirilir, hat 20/20 tamamlanır, ilk devir kartı alınır]] · sıra —
+- -- **[[Herkese açık sürüm 5 — başka biri yh'yi kurup kendi projesinde yol bulabilsin|Herkese açık sürüm (5. parça)]]**
+  - -- [[Herkese açık sürüm 5 — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-12|12 Gerçek ikinci projede yarım hat baştan sona denenir]] · sıra —
+    - ~~[[Herkese açık sürüm 5 — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-12a|12a Kopyada onay turu 'hepsi' cevabıyla bitirilir, hat 20/20 tamamlanır, ilk devir kartı alınır]]~~
     - ★ [[Herkese açık sürüm 5 — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-12b|12b Deneme kaydı: sorulan soru sayısı, takılan adımlar, bulunan hatalar madde olarak bağlanır]] · sıra —
   - ★ [[Herkese açık sürüm 5 — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-13|13 Token tasarrufu ikinci projede gerçek sayımla ölçülür]] · sıra —
   - ~~[[Herkese açık sürüm 5 — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-14|14 Bekçi öteki projenin adını depo dışındaki listeden arasın]]~~ (iptal)
-  - ★ [[Herkese açık sürüm 5 — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-15|15 Sorgu düzeltmesi: Amacın yarısının dayandığı en riskli varsayım (gerçek projede çalışma) 'harita b]] · sıra —
+  - ~~[[Herkese açık sürüm 5 — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-15|15 Sorgu düzeltmesi: Amacın yarısının dayandığı en riskli varsayım (gerçek projede çalışma) 'harita b]]~~
   - ★ [[Herkese açık sürüm 5 — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-16|16 yh skill'lerini gerçek Claude ile sına]] · sıra —
     - ★ [[Herkese açık sürüm 5 — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-16a|16a Tetik eval kümesi ve skill-creator ölçümü, rapor]] · sıra —
     - ★ [[Herkese açık sürüm 5 — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-16b|16b Uçtan uca durum sınaması betiği, elle çalışır]] · sıra —

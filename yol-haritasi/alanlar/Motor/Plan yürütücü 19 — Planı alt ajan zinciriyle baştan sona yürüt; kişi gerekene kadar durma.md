@@ -13,7 +13,7 @@ kod: MOT-KOS
   - efor:: sonnet-medium
   - oncelik:: P3
   - kanit:: test 114/114 etkilenen testler (7 atlandı), tests/test_uzak_yuva_3e.py dahil · dosya: motor/yolharitasi/yuva.py · dosya: motor/yolharitasi/serit.py · ruff/mypy temiz
-- [ ] **105** Görünüm, disk, belge, sınama [id:: mot-kos-105] [dependsOn:: mot-kos-104] ^mot-kos-105
+- [x] **105** Görünüm, disk, belge, sınama [id:: mot-kos-105] [dependsOn:: mot-kos-104] ^mot-kos-105
   - kaynak:: [[F-0060 Uzak makine desteği komutları ve iş yuvalarını SSH ile ikinci makineye]]
   - efor:: sonnet-low
   - [x] **105a** `yh ikinci KOD --makine <ad>`, şerit simülasyonu uzak yuvaları gösterir, kokpit "Ajan başlat" makine seçimi, test [id:: mot-kos-105a] ^mot-kos-105a
@@ -57,7 +57,7 @@ kod: MOT-KOS
     - efor:: sonnet-medium
     - oncelik:: P3
     - kanit:: test 5/5 tests.test_uzak_uctan_uca / ruff temiz / dosya: tests/test_uzak_uctan_uca.py
-  - [ ] **105e** Gerçek iki makinede deneme: `makine denetle` + `uzak` ile test + bir uzak yuva işi; kanıt kişi onayı [id:: mot-kos-105e] [dependsOn:: mot-kos-105d] ^mot-kos-105e
+  - [x] **105e** Gerçek iki makinede deneme: `makine denetle` + `uzak` ile test + bir uzak yuva işi; kanıt kişi onayı [id:: mot-kos-105e] [dependsOn:: mot-kos-105d] ^mot-kos-105e
     - kaynak:: [[F-0060 Uzak makine desteği komutları ve iş yuvalarını SSH ile ikinci makineye]]
     - sade:: Özellik gerçek ikinci makinede bir kez denenir.
     - dosyalar:: yol-haritasi/rapor/uzak-makine-deneme.md
@@ -68,6 +68,8 @@ kod: MOT-KOS
     - secenek:: onaylıyorum, kapat
     - secenek:: eksik var
     - oneri:: onaylıyorum, kapat
+    - bulunan:: 4/4
+    - kanit:: commit 13f1bcb1 / test 2767/2767 OK (11 atlandı), ruff + mypy temiz / ölçüm: denetle 8/8 hazır, yh uzak laptop 55 test OK, uzak yuva 105f çıkış 0 / kişi: onay K-0274
 - [x] **106** İstek I-0014: sorun S-0056 için çözüm üret [id:: mot-kos-106] ^mot-kos-106
   - oncelik:: P0
   - kaynak:: istek I-0014

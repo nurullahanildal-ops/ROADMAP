@@ -1,17 +1,15 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %98 (788 / 800 yaprak) · güncellendi 2026-12-04T14:41:48+03:00
+yol-haritasi · %97 (801 / 818 yaprak) · güncellendi 2026-12-04T17:48:12+03:00
 
-▶ **[[Plan yürütücü 19 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-105e|MOT-KOS-105e]]** Gerçek iki makinede deneme: `makine denetle` + `uzak` ile test + bir uzak yuva işi; kanıt kişi onayı · sırada
-  Motor › Plan yürütücü (19. parça) › 105 › 105e
+▶ **[[Çok proje#^mot-prj-1a|MOT-PRJ-1a]]** Motor listesi ayarı ve proje listesi · sırada
+  Motor › Çok proje › 1 › 1a
 
 ## Sırada
 
-1. [[Plan yürütücü 19 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-105e|MOT-KOS-105e]] Gerçek iki makinede deneme: `makine denetle` + `uzak` ile test + bir uzak yuva işi; kanıt kişi onayı
-2. [[Plan yürütücü 20 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-105h|MOT-KOS-105h]] makine denetle uzak claude sürümünü yerelle karşılaştırsın (takma ad başka modele gidiyor)
-3. [[Plan yürütücü 20 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-105f|MOT-KOS-105f]] Uzak yuva deneme işi: laptop'taki ajan rapora tek satır yazar
-4. [[Plan yürütücü 20 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-105g|MOT-KOS-105g]] Uzak günlükte yerel komut stderr'i NativeCommandError olarak sarılıyor
-5. [[Plan yürütücü 20 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-105i|MOT-KOS-105i]] makine kur onayla uzak kökü ilk itmeyle doldursun
+1. [[Çok proje#^mot-prj-1a|MOT-PRJ-1a]] Motor listesi ayarı ve proje listesi
+2. [[Beyin ve devir 3 — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı#^mot-bey-11|MOT-BEY-11]] Devir 'Senden' satırı kişinin koşacağı işi göstermiyor (karar 'ben koşarım' dediğinde)
+3. [[Sorgu 4 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-22|MOT-SRG-22]] /yh-soru talimatı motorla uyuşmuyor: süzgeç düğümsüz teşhis sorusunu reddediyor, bulgu 'baslik' değil 'ozet' istiyor
 
-Biten / iptal yaprak: 796
+Biten / iptal yaprak: 809

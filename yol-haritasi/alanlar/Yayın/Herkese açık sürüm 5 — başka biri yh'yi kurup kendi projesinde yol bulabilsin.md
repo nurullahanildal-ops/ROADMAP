@@ -22,7 +22,8 @@ kaynak: "[[00 Proje Tanıtımı]]"
   - secenek:: Konuları tek tek ben cevaplayacağım
   - oneri:: Hepsi önerildiği gibi (hepsi)
   - bulunan:: 5/5
-  - [ ] **12a** Kopyada onay turu 'hepsi' cevabıyla bitirilir, hat 20/20 tamamlanır, ilk devir kartı alınır [id:: yay-her-12a] [dependsOn:: mot-bas-127] ^yay-her-12a
+  - oncelik:: P3
+  - [x] **12a** Kopyada onay turu 'hepsi' cevabıyla bitirilir, hat 20/20 tamamlanır, ilk devir kartı alınır [id:: yay-her-12a] [dependsOn:: mot-bas-127] ^yay-her-12a
     - kabul:: Varez Modelleme Agent geçici kopyasında yh yarim --hepsi onay turu K-0191 (hepsi) ile sürer; 20/20 adım geçer ya da takıldığı adım yazılır; ilk devir kartı metni rapora alınır; asıl projede git status değişmez
     - boyut:: M
     - efor:: sonnet-medium
@@ -39,6 +40,7 @@ kaynak: "[[00 Proje Tanıtımı]]"
     - oncelik:: P0
     - sorun:: S-0072
     - bulunan:: 9/9
+    - kanit:: dosya: yol-haritasi/rapor/yarim-hat-gercek-deneme.md
   - [ ] **12b** Deneme kaydı: sorulan soru sayısı, takılan adımlar, bulunan hatalar madde olarak bağlanır [id:: yay-her-12b] [dependsOn:: yay-her-12a] ^yay-her-12b
     - kabul:: rapor dosyasında: kişiye sorulan soru sayısı (olaylar.jsonl sayımı), takılan adım listesi, ilk devir kartı, bulunan hataların madde kodları (MOT-BAS-66..70 ve yeni çıkanlar, her biri --bulundu YAY-HER-12); 'yh ders ekle' ile en az 1 ders; rapor uydurma sayı içermez
     - boyut:: S
@@ -46,6 +48,14 @@ kaynak: "[[00 Proje Tanıtımı]]"
     - dosyalar:: yol-haritasi/rapor/yarim-hat-gercek-deneme.md
     - sade:: Denemede kaç soru soruldu, nerede takıldı, hangi hatalar çıktı yazılır.
     - oncelik:: P3
+    - soru:: YAY-HER-12b Denemede kaç soru soruldu, nerede takıldı, hangi hatalar çıktı yazılır: bu alandaki işler senin onayınla yürür. Koşu bu işi şimdi yapsın mı; onaylıyor musun? (verilirse maddeye `onay:: kisi` yazılır); onaylıyor musun?
+    - sorun:: S-0074
+    - secenek:: Evet, yap: rapor dosyasında: kişiye sorulan soru sayısı (olaylar.jsonl sayımı),…
+    - secenek:: Bekle: önce öbür işler bitsin, sonra sor
+    - secenek:: Hayır: Denemede kaç soru soruldu, nerede takıldı, hangi… yapılmasın
+    - oneri:: Evet, yap: rapor dosyasında: kişiye sorulan soru sayısı (olaylar.jsonl sayımı),…
+    - karar:: K-0276
+    - onay:: kişi 2026-12-04: Evet, yap: rapor dosyasında: kişiye sorulan soru sayısı (olaylar.jsonl sayımı),… (panelden, 2026-12-04) (K-0276)
 - [ ] **13** Token tasarrufu ikinci projede gerçek sayımla ölçülür [id:: yay-her-13] [dependsOn:: yay-her-12] ^yay-her-13
   - kabul:: ikinci projede 3 soru türü (nerede kaldık, dosya yeri, karar) motorlu ve motorsuz; oturumun gerçek girdi token sayısıyla; sonuç K-0071'e yazılır
   - efor:: sonnet-medium
@@ -58,7 +68,7 @@ kaynak: "[[00 Proje Tanıtımı]]"
   - kaynak:: F-0004
   - sade:: Başka projenin adı depoya sızarsa test hemen yakalar, ad depoya yazılmaz.
   - iptal:: yanlış alan: son evrede kapanamaz; iş MOT-SRG'ye taşındı
-- [ ] **15** Sorgu düzeltmesi: Amacın yarısının dayandığı en riskli varsayım (gerçek projede çalışma) 'harita b [id:: yay-her-15] ^yay-her-15
+- [x] **15** Sorgu düzeltmesi: Amacın yarısının dayandığı en riskli varsayım (gerçek projede çalışma) 'harita b [id:: yay-her-15] ^yay-her-15
   - kaynak:: K-0200
   - efor:: sonnet-medium
   - soru:: YAY-HER-15 Sorgu düzeltmesi: Amacın yarısının dayandığı en riskli varsayım (gerçek projede çalışma)…: bu alandaki işler senin onayınla yürür. Koşu bu işi şimdi yapsın mı; onaylıyor musun? (verilirse maddeye `onay:: kisi` yazılır); onaylıyor musun?
@@ -70,6 +80,7 @@ kaynak: "[[00 Proje Tanıtımı]]"
   - karar:: K-0206
   - onay:: kişi 2026-12-01: Evet, yap: Sorgu düzeltmesi: Amacın yarısının dayandığı en riskli vars… (panelden, 2026-12-01) (K-0206)
   - oncelik:: P0
+  - kanit:: dosya: yol-haritasi/rapor/yarim-hat-gercek-deneme.md · K-0200 cevabı uygulandı: YAY-HER-12 gerçek projede kişi başındayken koşuldu (12a [x]); Deneme 2 asıl projede 19/20, takılan adımlar 11 (ajan çıktısı) ve 14 (güvenlik yanlış alarm), kişiye 3 soru; Deneme 3 kopyada onay turu 'hepsi' ile 20/20, takılan adım yok, asıl proje git durumu değişmedi; ilk devir kartı rapora adsız kondu; bulunan 9 hata madde oldu ve kapandı (MOT-BAS-124..132 hepsi [x]). Karttaki 2 tutarsızlık YAY-HER-12b'de. Kod değişmedi.
 - [ ] **16** yh skill'lerini gerçek Claude ile sına [id:: yay-her-16] ^yay-her-16
   - kaynak:: [[F-0050 yh skill'lerini gerçek Claude ile sına]]
   - efor:: sonnet-medium
@@ -77,15 +88,15 @@ kaynak: "[[00 Proje Tanıtımı]]"
     - kaynak:: [[F-0050 yh skill'lerini gerçek Claude ile sına]]
     - efor:: opus-high
     - sade:: Hangi isteklerde yh'nin devreye girmesi gerektiği gerçek Claude ile ölçülür.
-    - soru:: YAY-HER-16a Hangi isteklerde yh'nin devreye girmesi gerektiği gerçek Claude ile ölçülür: bu alandaki işler senin onayınla yürür. Koşu bu işi şimdi yapsın mı; onaylıyor musun? (verilirse maddeye `onay:: kisi` yazılır); onaylıyor musun?
+    - soru:: YAY-HER-16a: tetik kümeleri, ölçüm betiği ve rapor hazır; ama ölçüm gerçek Claude çağırıyor (ağ + jeton, 187 kısa çağrı) ve ajanın bu çağrısı izin denetimine takıldı. Ölçümü nasıl koşalım?
     - sorun:: S-0053
-    - secenek:: Evet, yap: Hangi isteklerde yh'nin devreye girmesi gerektiği gerçek Cl…
-    - secenek:: Bekle: önce öbür işler bitsin, sonra sor
-    - secenek:: Hayır: Hangi isteklerde yh'nin devreye girmesi gerektiği… yapılmasın
-    - oneri:: Evet, yap: Hangi isteklerde yh'nin devreye girmesi gerektiği gerçek Cl…
-    - karar:: K-0209
+    - karar:: K-0277
     - onay:: kişi 2026-12-01: Evet, yap: Hangi isteklerde yh'nin devreye girmesi gerektiği gerçek Cl… (panelden, 2026-12-01) (K-0209)
     - oncelik:: P0
+    - secenek:: Ben koşarım: py -3.12 tests/e2e/tetik_olc.py (3 tekrar, 187 çağrı); rapor dolunca madde kapansın
+    - secenek:: Ben ucuz koşarım: --tekrar 1 (63 çağrı); ilk ölçüm bu sayılsın
+    - secenek:: Ajan koşsun: claude -p için izin kuralı ekleyeceğim
+    - oneri:: Ben koşarım: py -3.12 tests/e2e/tetik_olc.py (3 tekrar, 187 çağrı); rapor dolunca madde kapansın
   - [ ] **16b** Uçtan uca durum sınaması betiği, elle çalışır [id:: yay-her-16b] ^yay-her-16b
     - kaynak:: [[F-0050 yh skill'lerini gerçek Claude ile sına]]
     - efor:: sonnet-medium

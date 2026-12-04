@@ -1,0 +1,81 @@
+---
+tur: alan
+kategori: "[[Motor]]"
+kod: MOT-PRJ
+---
+# Çok proje
+
+- [ ] **1** Motor kaydı ve tarama [id:: mot-prj-1] ^mot-prj-1
+  - kaynak:: [[F-0062 Çoklu proje sürücü projenin MOTORLAR dalı]]
+  - dosyalar:: motor/yolharitasi/proje.py, motor/yolharitasi/ayar.py, motor/yolharitasi/cli.py, tests/test_proje.py
+  - efor:: sonnet-medium
+  - [ ] **1a** Motor listesi ayarı ve proje listesi [id:: mot-prj-1a] ^mot-prj-1a
+    - kaynak:: [[F-0062 Çoklu proje sürücü projenin MOTORLAR dalı]]
+    - efor:: sonnet-medium
+    - oncelik:: P2
+    - dosyalar:: motor/yolharitasi/proje.py, motor/yolharitasi/ayar.py, motor/yolharitasi/cli.py, tests/test_proje.py
+  - [ ] **1b** Projeler klasörünü tarama ve motor ekleme [id:: mot-prj-1b] [dependsOn:: mot-prj-1a] ^mot-prj-1b
+    - kaynak:: [[F-0062 Çoklu proje sürücü projenin MOTORLAR dalı]]
+    - efor:: sonnet-medium
+    - oncelik:: P3
+    - dosyalar:: motor/yolharitasi/proje.py, motor/yolharitasi/cli.py, tests/test_proje.py
+- [ ] **2** Hedefe yönlendirme [id:: mot-prj-2] [dependsOn:: mot-prj-1a] ^mot-prj-2
+  - kaynak:: [[F-0062 Çoklu proje sürücü projenin MOTORLAR dalı]]
+  - dosyalar:: motor/yolharitasi/proje.py, motor/yolharitasi/fikir.py, motor/yolharitasi/devir.py, skills/yh/, commands/, docs/TASARIM.md, tests/test_proje_yonlendir.py
+  - efor:: sonnet-medium
+  - [ ] **2a** Metinden hedef motoru bulma [id:: mot-prj-2a] ^mot-prj-2a
+    - kaynak:: [[F-0062 Çoklu proje sürücü projenin MOTORLAR dalı]]
+    - efor:: sonnet-medium
+    - oncelik:: P2
+    - dosyalar:: motor/yolharitasi/proje.py, tests/test_proje_yonlendir.py
+  - [ ] **2b** Kaynak izi [id:: mot-prj-2b] [dependsOn:: mot-prj-2a] ^mot-prj-2b
+    - kaynak:: [[F-0062 Çoklu proje sürücü projenin MOTORLAR dalı]]
+    - efor:: sonnet-medium
+    - oncelik:: P2
+    - dosyalar:: motor/yolharitasi/fikir.py, motor/yolharitasi/devir.py, tests/test_proje_yonlendir.py
+  - [ ] **2c** Skill ve komutlar hedefe yönelir [id:: mot-prj-2c] [dependsOn:: mot-prj-2b] ^mot-prj-2c
+    - kaynak:: [[F-0062 Çoklu proje sürücü projenin MOTORLAR dalı]]
+    - efor:: sonnet-medium
+    - oncelik:: P3
+    - dosyalar:: skills/yh/, commands/, docs/TASARIM.md
+- [ ] **3** MOTORLAR görünümü [id:: mot-prj-3] [dependsOn:: mot-prj-1a] ^mot-prj-3
+  - kaynak:: [[F-0062 Çoklu proje sürücü projenin MOTORLAR dalı]]
+  - dosyalar:: motor/yolharitasi/gorunum.py, motor/yolharitasi/haritaveri.py, tests/test_proje_gorunum.py
+  - efor:: sonnet-medium
+  - [ ] **3a** Sürücü haritasında salt okunur Motorlar bölümü [id:: mot-prj-3a] ^mot-prj-3a
+    - kaynak:: [[F-0062 Çoklu proje sürücü projenin MOTORLAR dalı]]
+    - efor:: sonnet-medium
+    - oncelik:: P3
+    - dosyalar:: motor/yolharitasi/gorunum.py, motor/yolharitasi/haritaveri.py, tests/test_proje_gorunum.py
+- [ ] **4** Eklenti proje seçici [id:: mot-prj-4] [dependsOn:: mot-prj-1a] ^mot-prj-4
+  - kaynak:: [[F-0062 Çoklu proje sürücü projenin MOTORLAR dalı]]
+  - dosyalar:: eklenti/yh-harita/extension.js, motor/yolharitasi/harita_sayfa.py, tests/test_eklenti_proje.py
+  - efor:: sonnet-medium
+  - [ ] **4a** Panelde proje listesi [id:: mot-prj-4a] ^mot-prj-4a
+    - kaynak:: [[F-0062 Çoklu proje sürücü projenin MOTORLAR dalı]]
+    - efor:: sonnet-medium
+    - oncelik:: P2
+    - dosyalar:: eklenti/yh-harita/extension.js, motor/yolharitasi/harita_sayfa.py, tests/test_eklenti_proje.py
+  - [ ] **4b** O projede aç ve Koş düğmeleri [id:: mot-prj-4b] [dependsOn:: mot-prj-4a] ^mot-prj-4b
+    - kaynak:: [[F-0062 Çoklu proje sürücü projenin MOTORLAR dalı]]
+    - efor:: sonnet-medium
+    - oncelik:: P3
+    - dosyalar:: eklenti/yh-harita/extension.js, tests/test_eklenti_proje.py
+- [ ] **5** Hedefte geliştirme [id:: mot-prj-5] [dependsOn:: mot-prj-2a] ^mot-prj-5
+  - kaynak:: [[F-0062 Çoklu proje sürücü projenin MOTORLAR dalı]]
+  - dosyalar:: motor/yolharitasi/kos.py, tests/test_kos_hedef.py
+  - efor:: sonnet-medium
+  - [ ] **5a** Sürücü oturumundan motor koşusu [id:: mot-prj-5a] ^mot-prj-5a
+    - kaynak:: [[F-0062 Çoklu proje sürücü projenin MOTORLAR dalı]]
+    - efor:: sonnet-medium
+    - oncelik:: P3
+    - dosyalar:: motor/yolharitasi/kos.py, tests/test_kos_hedef.py
+- [ ] **6** Gerçek deneme [id:: mot-prj-6] [dependsOn:: mot-prj-2c, mot-prj-3a, mot-prj-4a] ^mot-prj-6
+  - kaynak:: [[F-0062 Çoklu proje sürücü projenin MOTORLAR dalı]]
+  - efor:: sonnet-medium
+  - [ ] **6a** İki projede uçtan uca deneme [id:: mot-prj-6a] ^mot-prj-6a
+    - kaynak:: [[F-0062 Çoklu proje sürücü projenin MOTORLAR dalı]]
+    - efor:: sonnet-medium
+    - oncelik:: P3
+    - dosyalar:: yol-haritasi/rapor/
+    - kisi:: onay

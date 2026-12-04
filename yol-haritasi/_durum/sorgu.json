@@ -396,106 +396,37 @@
       "madde": "mot-bas-120"
     },
     {
-      "gecis": "D",
-      "onem": "DÜŞÜK",
-      "ozet": "MOT-BAS-119c kaynak:: yok (amaçtaki cümle yazılmamış)",
-      "kanit": "yol-haritasi/alanlar/Motor/Başlangıç hattı 15 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak.md:71",
-      "mercek": "motor"
-    },
-    {
-      "gecis": "D",
-      "onem": "DÜŞÜK",
-      "ozet": "MOT-BAS-120 kaynak:: yok (amaçtaki cümle yazılmamış)",
-      "kanit": "yol-haritasi/alanlar/Motor/Başlangıç hattı 15 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak.md:80",
-      "mercek": "motor"
-    },
-    {
-      "gecis": "D",
-      "onem": "DÜŞÜK",
-      "ozet": "MOT-KOS-93a kaynak:: yok (amaçtaki cümle yazılmamış)",
-      "kanit": "yol-haritasi/alanlar/Motor/Plan yürütücü 15 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma.md:54",
-      "mercek": "motor"
-    },
-    {
-      "gecis": "D",
-      "onem": "DÜŞÜK",
-      "ozet": "MOT-KOS-93b kaynak:: yok (amaçtaki cümle yazılmamış)",
-      "kanit": "yol-haritasi/alanlar/Motor/Plan yürütücü 15 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma.md:59",
-      "mercek": "motor"
-    },
-    {
-      "gecis": "D",
-      "onem": "DÜŞÜK",
-      "ozet": "MOT-KOS-93c kaynak:: yok (amaçtaki cümle yazılmamış)",
-      "kanit": "yol-haritasi/alanlar/Motor/Plan yürütücü 15 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma.md:64",
-      "mercek": "motor"
-    },
-    {
-      "gecis": "D",
-      "onem": "DÜŞÜK",
-      "ozet": "MOT-KOS-93d kaynak:: yok (amaçtaki cümle yazılmamış)",
-      "kanit": "yol-haritasi/alanlar/Motor/Plan yürütücü 15 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma.md:69",
-      "mercek": "motor"
-    },
-    {
-      "gecis": "D",
-      "onem": "DÜŞÜK",
-      "ozet": "MOT-KOS-95 kaynak:: yok (amaçtaki cümle yazılmamış)",
-      "kanit": "yol-haritasi/alanlar/Motor/Plan yürütücü — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma.md:108",
-      "mercek": "motor"
+      "mercek": "teshis",
+      "onem": "ORTA",
+      "ozet": "Sürücü proje motorun geliştirme ağacını çalıştırıyor; yarım motor kodu sürücüye anında yansıyor",
+      "kanit": "olaylar.jsonl:2967",
+      "oneri": "Sürücü proje motorun etiketli (testten geçmiş) sürümünü kullansın; geliştirme ayrı ağaçta sürsün",
+      "durum": "karar",
+      "karar": "K-0278",
+      "fikir": "F-0061"
     }
   ],
   "motor": {
-    "zaman": "2026-12-03T18:42:25+03:00",
-    "toplam": 7,
+    "zaman": "2026-12-04T14:46:10+03:00",
+    "toplam": 0,
     "tasan": 0,
     "sayim": {
       "A": 0,
       "B": 0,
       "C": 0,
-      "D": 7,
+      "D": 0,
       "E": 0,
       "F": 0,
       "G": 0,
       "H": 0,
       "I": 0,
-      "J": 0
+      "J": 0,
+      "K": 0
     }
   },
   "taban": {
-    "bitmis": 674,
+    "bitmis": 790,
     "kilometre": []
   },
-  "sorular": [
-    {
-      "no": "S-51e6c1",
-      "soru": "K-0227 var olmayan yolu anıyor: .claude/skills/mot-bas/SKILL.md — ne yapılsın?",
-      "oneri": "Kararı gerçek yola göre güncelle",
-      "puan": 2
-    },
-    {
-      "no": "S-035c69",
-      "soru": "MOT-BAS-119a kaynak:: yok (amaçtaki cümle yazılmamış) — ne yapılsın?",
-      "oneri": "Amaçtaki ilgili cümleyi kaynak:: olarak yaz ya da iptal et",
-      "puan": 1
-    },
-    {
-      "no": "S-4d0aa9",
-      "soru": "MOT-KOS-88 kaynak:: yok (amaçtaki cümle yazılmamış) — ne yapılsın?",
-      "oneri": "Amaçtaki ilgili cümleyi kaynak:: olarak yaz ya da iptal et",
-      "puan": 1
-    },
-    {
-      "no": "S-c30cbe",
-      "soru": "MOT-BAS-119b kaynak:: yok (amaçtaki cümle yazılmamış) — ne yapılsın?",
-      "oneri": "Amaçtaki ilgili cümleyi kaynak:: olarak yaz ya da iptal et",
-      "puan": 1
-    },
-    {
-      "no": "S-ca312c",
-      "soru": "MOT-BAS-119c kaynak:: yok (amaçtaki cümle yazılmamış) — ne yapılsın?",
-      "oneri": "Amaçtaki ilgili cümleyi kaynak:: olarak yaz ya da iptal et",
-      "puan": 1
-    }
-  ]
+  "sorular": []
 }

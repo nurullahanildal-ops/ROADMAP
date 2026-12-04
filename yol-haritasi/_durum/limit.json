@@ -1,31 +1,31 @@
 {
- "okundu": 1796381441.2068613,
+ "okundu": 1796392390.2530804,
  "hesaplar": {
   ".claude": {
    "limitler": {
     "five_hour": {
-     "utilization": 78.0,
-     "resetsAt": 1796389200.0
+     "utilization": 37.0,
+     "resetsAt": 1796407200.0
     },
     "seven_day": {
-     "utilization": 19.0,
-     "resetsAt": 1796767200.0
+     "utilization": 90.0,
+     "resetsAt": 1796601600.0
     }
    },
-   "okundu": 1796381441.2068613
+   "okundu": 1796392390.2530804
   },
   ".claude-ikinci": {
    "limitler": {
     "five_hour": {
-     "utilization": 0.0,
-     "resetsAt": 1796389200.0
+     "utilization": 37.0,
+     "resetsAt": 1796407200.0
     },
     "seven_day": {
-     "utilization": 78.0,
+     "utilization": 90.0,
      "resetsAt": 1796601600.0
     }
    },
-   "okundu": 1796381441.2068613
+   "okundu": 1796392390.2530804
   }
  }
 }

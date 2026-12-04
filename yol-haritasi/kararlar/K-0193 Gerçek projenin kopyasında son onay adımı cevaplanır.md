@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: kisi
 tarih: 2026-12-01
 dugum: yay-her-12a
+uygulandi: 2026-12-04
 ---
 # K-0193 YAY-HER-12a Gerçek projenin kopyasında son onay adımı cevaplanır, hat sonuna kadar koşar: bu alandaki işler senin onayınla yürür. Koşu bu işi şimdi yapsın mı; onaylıyor musun? (verilirse maddeye `onay:: kisi` yazılır); onaylıyor musun?
 

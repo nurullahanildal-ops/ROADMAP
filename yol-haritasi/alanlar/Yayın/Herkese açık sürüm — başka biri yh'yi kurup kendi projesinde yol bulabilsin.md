@@ -12,6 +12,7 @@ Amaç: başka biri yh'yi kurup kendi projesinde yol bulabilsin; herkese açık s
 - [ ] **1** Y9 Herkese açık sürüm (README TR / EN, lisans) + ikinci projede "projeme kur" ile [id:: yay-her-1] [dependsOn:: mot-bas-1, mot-hrt-5] ^yay-her-1
   - kisi:: karar
   - kabul:: kurulum planı onaydan önce dosya yazmadı; yh kapsam boş; push kişinin
+  - oncelik:: P3
   - [x] **1a** Ayrı GitHub reposu: claude-vscode kullanıcı düzeyi genel kurulum (proje bağımsız); önce özel, ikinci projede deneme, sonra açık (K-0007) [id:: yay-her-1a] ^yay-her-1a
     - kabul:: kur_kullanici.py yerine repodan tek komut kurulum; repo açma ve push kişinin
     - kisi:: karar
