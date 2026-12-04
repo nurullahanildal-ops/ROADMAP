@@ -76,3 +76,5 @@
 - [[Geçici deneme projesinin yer imi gerçek depoda gizlilik bulg]] — test_gizlilik ve commit düğmesi depo sözcüğünü (surucu) kişisel bilgi sayıyor; p
 - [[Skill önerisi maddesi .claude yazımında kişiye bağlı]] — 'skill' türü sorun tekrar tekrar açılıp kapanıyor (S-0055, S-0058, S-0064, S-007
 - [[Uzak ajan istemi ssh stdin'inden 4 KB üstünde takılır]] — Uzak yuvada iş dakikalarca 'çalışıyor' görünür, adım 0; laptopta iş ağacı yok, c
+- [[Uzak ajan istemi ssh stdin'inden büyükte takılır; scp ile do]] — Uzak yuvada 2000 karakterlik istem 0.7 sn'de geçti, 3000+ karakter (~6 KB) istem
+- [[Koşu durunca CANLI.md eski kalıyor]] — Koşu DUR ile çıktı, kos_canli.json silindi ama CANLI.md 'Şimdi yürüyen' gösterdi
