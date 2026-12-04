@@ -34,6 +34,12 @@ DIL_ESIGI = 0.1  # dosyaların %10'undan azı olan dil karar sayılmaz
 BOL_ESIGI = 40  # bundan çok kod dosyalı dal alt klasörlerine bölünür (MOT-BAS-16)
 BOL_EN_AZ = 3  # alt klasör en az bu kadar kod dosyasıyla ayrı dal olur; azı üst dalda kalır
 BOL_DERINLIK = 3  # iç içe bölme sınırı
+# MOT-BAS-129: dışarıdan alınmış kod klasörleri ağaca girmez (projenin işi değil; kategoriyi de bozar)
+DIS_KLASOR = frozenset({"vendor", "vendors", "third_party", "thirdparty", "third-party", "3rdparty", "bower_components"})
+DIGER_KOD = "DIG"  # MOT-BAS-129: hiçbir kategoriye eşleşmeyen dal; projede yoksa `--uygula` açar
+DIGER_AD = "Diğer"
+_DIGER_SOZ = frozenset({"diger", "other", "others", "misc", "genel", "dig"})
+_BAGLAC = frozenset({"ve", "ile", "and", "of", "the"})
 # Yarım hat kanonik sırası (MOT-BAS-24): tek kaynak. yh-kur SKILL.md ve hat.md bölümleri bu sırada; test eşler (K-0105, K-0106).
 # F-0006: taban ağaçtan sonra (alan düğümü ister); mimari denetim (10) ve boşluk (2e) ağaçtan, ayıklama boşluktan sonra.
 # MOT-BAS-26c: kişili adımlar `--tur` ile sorusunu erteler; onay turu kod kapısından önce hepsini tek soruda sorar.
@@ -155,11 +161,11 @@ def _harita_goreli(ayar: Ayar) -> str:
 
 
 def _proje_dosyasi(ayar: Ayar, g: str) -> bool:
-    """Ağaca girer mi: gizli klasör, harita kasası ve yh durumu dışarıda."""
+    """Ağaca girer mi: gizli klasör, dışarıdan alınmış kod (`DIS_KLASOR`), harita kasası ve yh durumu dışarıda."""
     hr = _harita_goreli(ayar)
     if hr and (g == hr or g.startswith(hr + "/")) or g == AYAR_ADI:
         return False
-    return not any(p.startswith(".") for p in g.split("/")[:-1])
+    return not any(p.startswith(".") or p.casefold() in DIS_KLASOR for p in g.split("/")[:-1])
 
 
 def kaldigimiz_yer(ayar: Ayar) -> Yaprak | None:
@@ -254,6 +260,57 @@ def dal_yollari(
         if y != KOK:
             yollar.update(_bol(y, dagilim.get(y, []), korunan or set()))
     return sorted(yollar), man
+
+
+def _sozcukler(metin: str) -> list[str]:
+    return re.findall(r"[a-z0-9]+", sade(metin))
+
+
+def _diger_kategori(ayar: Ayar) -> str:
+    """Projede "diğer" anlamlı kategori varsa onun kodu; yoksa `DIGER_KOD` (açılması `uygula`da)."""
+    for k in ayar.kategoriler:
+        if sade(k.kod) in _DIGER_SOZ or set(_sozcukler(k.ad)) & _DIGER_SOZ:
+            return k.kod
+    return DIGER_KOD
+
+
+def dal_kategori(ayar: Ayar, ad: str, yol: str) -> str:
+    """MOT-BAS-129: dalın kategorisi. Sıra: (1) `[ice_kategori]` kök sözcükleri önce dal adında, sonra yolda; (2) kategori
+    kodu ya da adının sözcüğü dal adı / yol sözcüğüyle aynı (`api` → "Backend API", `ui` → `UI-UX`; adda 4+ harfli
+    sözcük önek de olur: `tests` → "Test"); (3) açık `ice_varsayilan_kategori` (projeninki; şablonunki
+    yalnız proje şablonun kategori listesini kullanıyorsa);
+    (4) "diğer" kategori. Eskiden eşleşmeyen her dal ilk kategoriye düşüyordu (alanlar UI-UX altına yığıldı)."""
+    yok = "<yok>"
+    for metin in (ad, yol):
+        if (k := kategori_bul(ayar, metin, yok)) != yok:
+            return k
+    for metin in (ad, yol):
+        parca = _sozcukler(metin.replace("/", " "))
+        for kat in ayar.kategoriler:
+            kod = {x for x in _sozcukler(kat.kod) if x not in _DIGER_SOZ}
+            adlar = {x for x in _sozcukler(kat.ad) if len(x) >= 2 and x not in _DIGER_SOZ | _BAGLAC}
+            if any(p in kod or any(p == x or len(x) >= 4 and p.startswith(x) for x in adlar) for p in parca):
+                return kat.kod
+    vars_ = str(ayar.ham.get("ice_varsayilan_kategori") or "")
+    if not vars_ and not ayar.ham.get("ice_kategori") and not ayar.ham.get("kategori"):
+        try:
+            vars_ = str(sablon_oku(ayar.sablon).get("ice_varsayilan_kategori") or "")
+        except YhHata:
+            vars_ = ""
+    if vars_ in {k.kod for k in ayar.kategoriler}:
+        return vars_
+    return _diger_kategori(ayar)
+
+
+def _diger_ac(ayar: Ayar, t: Taslak) -> None:
+    """Taslakta projede olmayan `DIGER_KOD` varsa kategoriyi açar (`.yolharitasi.toml` + kategori notu)."""
+    if any(k.kod == DIGER_KOD for k in ayar.kategoriler) or all(d.kategori != DIGER_KOD for d in t.dallar):
+        return
+    from .ayar import Kategori
+    from .hat import _kategori_ekle
+
+    _kategori_ekle(ayar, DIGER_KOD, DIGER_AD)
+    ayar.kategoriler.append(Kategori(DIGER_KOD, DIGER_AD))
 
 
 def _kisaltma(ad: str) -> str:
@@ -441,7 +498,7 @@ def taslak(ayar: Ayar) -> Taslak:
     dallar = []
     for y in sirali:
         ad = ayar.ad if y == KOK else y.rsplit("/", 1)[-1]
-        d = Dal(y, ad, kategori_bul(ayar, f"{ad} {y}"), manifest=man.get(y, kok_man if y == KOK else ""))
+        d = Dal(y, ad, dal_kategori(ayar, ad, "" if y == KOK else y), manifest=man.get(y, kok_man if y == KOK else ""))
         d.dosya = len(dagilim.get(y, []))
         dallar.append(d)
     yolu = {d.yol: d for d in dallar}
@@ -594,6 +651,7 @@ def uygula(ayar: Ayar, t: Taslak | None = None) -> dict[str, Any]:
     """Taslağı haritaya yazar. Var olan `ice::` anahtarına ve aynı konudaki kararlara dokunmaz."""
     with olay.Kilit(ayar.durum_dizini):
         t = t or taslak(ayar)
+        _diger_ac(ayar, t)
         h = Harita.yukle(ayar)
         var = {v for m in h.maddeler.values() for v in m.alanlar.get("ice", [])}
         kullanilmis = kullanilmis_kimlikler(ayar, h)
@@ -636,23 +694,45 @@ def uygula(ayar: Ayar, t: Taslak | None = None) -> dict[str, Any]:
 
 KURULUM_ANAHTAR = "yarim:kurulum"
 KURULUM_BASLIK = "Yarım proje kurulumu"
+KURULUM_ALAN_EKI = "YARIM"  # MOT-BAS-125: düğümün kendi alanı `<KAT>-YARIM`
+KURULUM_ALAN_ADI = "Yarım proje hattı"
+_KURULUM_KATEGORI_SOZ = ("yönetim", "kurulum", "altyapı", "plan")
+
+
+def kurulum_alani(ayar: Ayar, h: Harita) -> str:
+    """MOT-BAS-125: kurulum düğümünün kendi alanı (`<KAT>-YARIM`); yoksa açar. Eskiden düğüm ilk alana (ör. alakasız
+    bir arayüz alanına) düşüyordu; hattın adımları ve güvenlik çözümleri o alana karışıyordu. Kategori: adı yönetim /
+    kurulum / altyapı / plan geçen; yoksa kişi kategorisi ve son evre dışındaki ilk kategori; o da yoksa ilki."""
+    from . import islem
+
+    var = next((n for n in h.notlar if n.kod.upper().endswith(f"-{KURULUM_ALAN_EKI}")), None)
+    if var is not None:
+        return var.kod
+    kat = ayar.kategoriler
+    if not kat:
+        raise YhHata("kurulum alanı için kategori yok: .yolharitasi.toml [[kategori]] ekle")
+    secilen = next((k for k in kat if any(s in k.ad.lower() for s in _KURULUM_KATEGORI_SOZ)), None)
+    if secilen is None:
+        kisi = {k.upper() for k in ayar.kisi_gereken}
+        secilen = next((k for k in kat if k.kod.upper() not in kisi and k.evre != "son"), kat[0])
+    kod = f"{secilen.kod.upper()}-{KURULUM_ALAN_EKI}"
+    islem.alan_ac(ayar, kod, KURULUM_ALAN_ADI, secilen.kod, amac="Yarım projenin kurulum adımları ve onların çözümleri")
+    return kod
 
 
 def kurulum_dugumu(ayar: Ayar) -> str:
-    """Yarım proje kurulumunun tek düğüm maddesi (`ice:: yarim:kurulum`): yoksa açar, varsa kodunu verir.
-    Taban / boşluk / ayıklama / sıra / backend / yapı / bulgular `--dugum` verilmezse buna bağlanır."""
+    """Yarım proje kurulumunun tek düğüm maddesi (`ice:: yarim:kurulum`): yoksa kendi alanında (`kurulum_alani`) açar,
+    varsa kodunu verir. Taban / boşluk / ayıklama / sıra / backend / yapı / bulgular `--dugum` verilmezse buna bağlanır."""
     from . import islem
 
     h = Harita.yukle(ayar)
     for m in h.maddeler.values():
         if KURULUM_ANAHTAR in m.alanlar.get("ice", []):
             return m.kod
-    alan = next((n for n in h.notlar if n.kod), None)
-    if alan is None:
-        raise YhHata("kurulum maddesi için alan yok: önce yh yarim agac --uygula")
+    alan = kurulum_alani(ayar, h)
     kod = islem.ekle(
         ayar,
-        alan.kod,
+        alan,
         KURULUM_BASLIK,
         alanlar={"ice": KURULUM_ANAHTAR, "sade": "Yarım projede kişi madde numarası uydurmaz; adımlar bu tek maddeye bağlanır."},
     )
