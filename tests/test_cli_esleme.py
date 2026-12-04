@@ -55,7 +55,7 @@ class KomutEslemesiTesti(unittest.TestCase):
         self.assertEqual(fazla, set())
 
     def test_ayarsiz_komutlar_ayristiricida_var(self) -> None:
-        self.assertEqual(set(cli.AYARSIZ_KOMUTLAR), {"kanca", "kur", "init", "goc", "gizlilik"})
+        self.assertEqual(set(cli.AYARSIZ_KOMUTLAR), {"kanca", "kur", "init", "goc", "gizlilik", "kutu"})
         self.assertLessEqual(set(cli.AYARSIZ_KOMUTLAR), _komutlar())
         for ad, islev in cli.AYARSIZ_KOMUTLAR.items():
             self.assertTrue(callable(islev), ad)

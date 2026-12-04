@@ -147,3 +147,24 @@ def kapat(kimlik: str, cevap: str = "") -> dict[str, Any]:
                 _yaz(kayitlar)
                 return k
     raise YhHata(f"kutu: {kimlik} yok")
+
+
+def satir(k: dict[str, Any]) -> str:
+    """Tek soru için kısa okunur satır."""
+    sik = " | ".join(str(s) for s in k.get("secenekler", []))
+    yer = f"{k.get('proje', '')}" + (f" › {k['madde']}" if k.get("madde") else "")
+    return f"{k['kimlik']} [{yer}] {k.get('soru', '')} · şıklar: {sik} · öneri: {k.get('oneri', '')}"
+
+
+def metin(kayitlar: list[dict[str, Any]]) -> str:
+    if not kayitlar:
+        return "kutu: bekleyen soru yok"
+    return "\n".join([f"kutu: {len(kayitlar)} bekleyen soru", *(satir(k) for k in kayitlar)])
+
+
+def komut(json_cikti: bool = False) -> str:
+    """`yh kutu [--json]`: bütün projelerin bekleyen soruları (ortak kutudan)."""
+    bekleyen = bekleyenler()
+    if json_cikti:
+        return json.dumps(bekleyen, ensure_ascii=False)
+    return metin(bekleyen)

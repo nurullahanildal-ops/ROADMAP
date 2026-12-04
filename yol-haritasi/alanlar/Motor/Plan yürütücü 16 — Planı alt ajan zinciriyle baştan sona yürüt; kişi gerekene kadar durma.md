@@ -57,12 +57,13 @@ kod: MOT-KOS
     - efor:: sonnet-medium
     - oncelik:: P1
     - kanit:: test 7/7 tests/test_kutu_1a.py · dosya: motor/yolharitasi/kutu.py · ruff/mypy temiz
-  - [ ] **97b** `yh kutu [--json]` bekleyen soruları bütün projelerden listeler, komut girişi, test [id:: mot-kos-97b] [dependsOn:: mot-kos-97a] ^mot-kos-97b
+  - [x] **97b** `yh kutu [--json]` bekleyen soruları bütün projelerden listeler, komut girişi, test [id:: mot-kos-97b] [dependsOn:: mot-kos-97a] ^mot-kos-97b
     - kaynak:: [[F-0056 Soru kutusu ve kanal bağlayıcısı dış ajan soruları telefona taşır]]
     - sade:: Bir ajan tek komutla bekleyen bütün soruları görür.
-    - dosyalar:: motor/yolharitasi/kutu.py, motor/yolharitasi/cli.py, tests/test_kutu_1b.py
+    - dosyalar:: motor/yolharitasi/kutu.py, motor/yolharitasi/cli.py, tests/test_kutu_1b.py, tests/test_cli_esleme.py
     - efor:: sonnet-medium
     - oncelik:: P1
+    - kanit:: yh kutu [--json] eklendi (kutu.komut, cli AYARSIZ kutu); tests.test_kutu_1b + 1a + test_cli_esleme 21 test OK; ruff + mypy temiz
   - [ ] **97c** Süzgeç, kapı ve koşu durma soruları kutuya yazar, test [id:: mot-kos-97c] [dependsOn:: mot-kos-97b] ^mot-kos-97c
     - kaynak:: [[F-0056 Soru kutusu ve kanal bağlayıcısı dış ajan soruları telefona taşır]]
     - sade:: yh'nin sorduğu her soru kendiliğinden kutuya düşer.

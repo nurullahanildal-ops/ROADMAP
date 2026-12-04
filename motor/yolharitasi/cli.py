@@ -350,6 +350,8 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("--sebep", default="")
     k.add_argument("--cozum", default="")
     k.add_argument("--yakala", default="")
+    k = alt.add_parser("kutu", help="bekleyen kişi sorularını bütün projelerden listele (ortak soru kutusu)")
+    k.add_argument("--json", action="store_true")
     k = alt.add_parser("ag", help="sinir ağı: durum (bağ denetimi, ≤ 1 KB) | yay (geri bağ bloklarını yenile)")
     k.add_argument("eylem", choices=("durum", "yay"))
     k = alt.add_parser("ara", help="canlı madde ara kaydı: yapılan (+ sıradaki adım); madde bitince silinir (MOT-KOS-52a)")
@@ -1461,12 +1463,21 @@ def _gizlilik(a: argparse.Namespace) -> int:
 # Komut → işlev eşlemesi, 1. kat (MOT-VRM-9d): bu komutlar proje ayarı yüklenmeden, kuyruğa girmeden çalışır.
 # Öteki komutlar ayarla `_calistir` (oradan `_y4` / `_y2` / hat / fikir) dalına gider; tam eşleme
 # tests/test_cli_esleme.py'de denetlenir.
+def _kutu(a: argparse.Namespace) -> int:
+    """`yh kutu [--json]`: ortak kutudaki bekleyen sorular, proje gerekmez (MOT-KOS-97b)."""
+    from . import kutu
+
+    print(kutu.komut(a.json))
+    return 0
+
+
 AYARSIZ_KOMUTLAR: dict[str, Callable[[argparse.Namespace], int]] = {
     "kanca": _kanca,
     "kur": _kur,
     "init": _init,
     "goc": _goc,
     "gizlilik": _gizlilik,
+    "kutu": _kutu,
 }
 
 

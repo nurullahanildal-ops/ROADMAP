@@ -1,14 +1,14 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %92 (724 / 782 yaprak) · güncellendi 2026-12-04T03:30:18+03:00
+yol-haritasi · %92 (725 / 782 yaprak) · güncellendi 2026-12-04T03:31:17+03:00
 
-▶ **[[Plan yürütücü 16 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-97b|MOT-KOS-97b]]** `yh kutu [--json]` bekleyen soruları bütün projelerden listeler, komut girişi, test · sırada
-  Motor › Plan yürütücü (16. parça) › 97 › 97b
+▶ **[[Plan yürütücü 16 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-97c|MOT-KOS-97c]]** Süzgeç, kapı ve koşu durma soruları kutuya yazar, test · sırada
+  Motor › Plan yürütücü (16. parça) › 97 › 97c
 
 ## Sırada
 
-1. [[Plan yürütücü 16 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-97b|MOT-KOS-97b]] `yh kutu [--json]` bekleyen soruları bütün projelerden listeler, komut girişi, test
+1. [[Plan yürütücü 16 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-97c|MOT-KOS-97c]] Süzgeç, kapı ve koşu durma soruları kutuya yazar, test
 2. [[Başlangıç hattı 16 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-128|MOT-BAS-128]] Oto commit, projenin her_zaman_sor listesinde commit varken de çalışıyor (13 izinsiz yerel commit)
 3. [[Başlangıç hattı 18 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-139|MOT-BAS-139]] Önlem: Gerçek projede güvenlik taraması sınama verisindeki sahte anahtarları kritik saydı
 4. [[Başlangıç hattı 18 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-140|MOT-BAS-140]] Önlem: Kararsız test maddesinde kök kaynakta: dosyalar:: yalnız test yazınca yazma sınırı engeli
@@ -19,4 +19,4 @@ yol-haritasi · %92 (724 / 782 yaprak) · güncellendi 2026-12-04T03:30:18+03:00
 9. [[Başlangıç hattı 16 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-124|MOT-BAS-124]] Keşif amaç adayı: ayarda [proje] amac varken defterden alakasız cümle seçiyor
 10. [[Başlangıç hattı 16 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-125|MOT-BAS-125]] Yarım hat kurulum düğümü ilk alana (alakasız UI alanı) ve alakasız bağımlılıklarla düşüyor; güvenlik sorunları oraya çözüm maddesi açıyor
 
-Biten / iptal yaprak: 732
+Biten / iptal yaprak: 733
