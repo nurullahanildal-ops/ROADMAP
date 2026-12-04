@@ -9,53 +9,61 @@ kod: MOT-PRJ
   - kaynak:: [[F-0062 Çoklu proje sürücü projenin MOTORLAR dalı]]
   - dosyalar:: motor/yolharitasi/proje.py, motor/yolharitasi/ayar.py, motor/yolharitasi/cli.py, tests/test_proje.py
   - efor:: sonnet-medium
-  - [ ] **1a** Motor listesi ayarı ve proje listesi [id:: mot-prj-1a] ^mot-prj-1a
+  - [x] **1a** Motor listesi ayarı ve proje listesi [id:: mot-prj-1a] ^mot-prj-1a
     - kaynak:: [[F-0062 Çoklu proje sürücü projenin MOTORLAR dalı]]
     - efor:: sonnet-medium
     - oncelik:: P2
     - dosyalar:: motor/yolharitasi/proje.py, motor/yolharitasi/ayar.py, motor/yolharitasi/cli.py, tests/test_proje.py
+    - kanit:: ayar.motorlar: [[motor]] ad/kok(göreli|mutlak)/takma, bozuk ve çift ad YhHata; proje.py: yh proje liste [--json] motor başına kurulu mu, %, imleç, yarım, açık soru; motor salt okunur yüklenir, yazılmaz (test). tests.test_proje 6 test + test_cli_esleme + test_yerimi: 23 test OK; ruff temiz; mypy 150 dosya temiz; gerçek depoda 'motor yok' çıktısı
   - [ ] **1b** Projeler klasörünü tarama ve motor ekleme [id:: mot-prj-1b] [dependsOn:: mot-prj-1a] ^mot-prj-1b
     - kaynak:: [[F-0062 Çoklu proje sürücü projenin MOTORLAR dalı]]
     - efor:: sonnet-medium
     - oncelik:: P3
     - dosyalar:: motor/yolharitasi/proje.py, motor/yolharitasi/cli.py, tests/test_proje.py
-- [ ] **2** Hedefe yönlendirme [id:: mot-prj-2] [dependsOn:: mot-prj-1a] ^mot-prj-2
+- [x] **2** Hedefe yönlendirme [id:: mot-prj-2] [dependsOn:: mot-prj-1a] ^mot-prj-2
   - kaynak:: [[F-0062 Çoklu proje sürücü projenin MOTORLAR dalı]]
   - dosyalar:: motor/yolharitasi/proje.py, motor/yolharitasi/fikir.py, motor/yolharitasi/devir.py, skills/yh/, commands/, docs/TASARIM.md, tests/test_proje_yonlendir.py
   - efor:: sonnet-medium
-  - [ ] **2a** Metinden hedef motoru bulma [id:: mot-prj-2a] ^mot-prj-2a
+  - [x] **2a** Metinden hedef motoru bulma [id:: mot-prj-2a] ^mot-prj-2a
     - kaynak:: [[F-0062 Çoklu proje sürücü projenin MOTORLAR dalı]]
     - efor:: sonnet-medium
     - oncelik:: P2
     - dosyalar:: motor/yolharitasi/proje.py, tests/test_proje_yonlendir.py
-  - [ ] **2b** Kaynak izi [id:: mot-prj-2b] [dependsOn:: mot-prj-2a] ^mot-prj-2b
+    - kanit:: test 13/13 (tests.test_proje_yonlendir + tests.test_proje); dosya: motor/yolharitasi/proje.py coz/coz_satir: Türkçe ekli ad/takma, belirsizde seçenek, kurulu değilse /yh-kur, yazmaz; ruff+mypy temiz. CLI bağlama (yh proje coz) cli.py listede yok, 2c'ye
+  - [x] **2b** Kaynak izi [id:: mot-prj-2b] [dependsOn:: mot-prj-2a] ^mot-prj-2b
     - kaynak:: [[F-0062 Çoklu proje sürücü projenin MOTORLAR dalı]]
     - efor:: sonnet-medium
     - oncelik:: P2
     - dosyalar:: motor/yolharitasi/fikir.py, motor/yolharitasi/devir.py, tests/test_proje_yonlendir.py
-  - [ ] **2c** Skill ve komutlar hedefe yönelir [id:: mot-prj-2c] [dependsOn:: mot-prj-2b] ^mot-prj-2c
+    - kanit:: test 547/547 (mot-prj-2b listesi + tests.test_proje_yonlendir, 4 yeni KaynakIziTesti); fikir.py: Kart.geldigi, ac(geldigi=), motor_fikir_ac (hedef kartta geldigi, sürücü günlüğünde motor_fikir, kendine/salt okunura yazmaz); devir.py: motorlara_acilan + kartta 'Motorlara açılan' satırı; ruff check + mypy temiz. CLI bağlama (yh fikir ac --motor) yok, 2c'ye
+  - [x] **2c** Skill ve komutlar hedefe yönelir [id:: mot-prj-2c] [dependsOn:: mot-prj-2b] ^mot-prj-2c
     - kaynak:: [[F-0062 Çoklu proje sürücü projenin MOTORLAR dalı]]
     - efor:: sonnet-medium
     - oncelik:: P3
     - dosyalar:: skills/yh/, commands/, docs/TASARIM.md
-- [ ] **3** MOTORLAR görünümü [id:: mot-prj-3] [dependsOn:: mot-prj-1a] ^mot-prj-3
+    - kanit:: test 293/293 (paket listesi) + 472/472 (SKILL/komut/TASARIM'a bakan bütün testler); SKILL.md kural 11 hedef motor akışı + komut listesine proje liste|coz; commands/yh.md motor anılırsa proje coz; commands/yh-fikir.md 1a hedef motor adımı; TASARIM §14 Motorlar bölümü; ruff temiz. CLI (yh proje coz, yh fikir --motor) yok: MOT-PRJ-2d açıldı, 6a ona bağlandı
+    - bulunan:: 1/1
+- [x] **3** MOTORLAR görünümü [id:: mot-prj-3] [dependsOn:: mot-prj-1a] ^mot-prj-3
   - kaynak:: [[F-0062 Çoklu proje sürücü projenin MOTORLAR dalı]]
   - dosyalar:: motor/yolharitasi/gorunum.py, motor/yolharitasi/haritaveri.py, tests/test_proje_gorunum.py
   - efor:: sonnet-medium
-  - [ ] **3a** Sürücü haritasında salt okunur Motorlar bölümü [id:: mot-prj-3a] ^mot-prj-3a
+  - [x] **3a** Sürücü haritasında salt okunur Motorlar bölümü [id:: mot-prj-3a] ^mot-prj-3a
     - kaynak:: [[F-0062 Çoklu proje sürücü projenin MOTORLAR dalı]]
     - efor:: sonnet-medium
     - oncelik:: P3
     - dosyalar:: motor/yolharitasi/gorunum.py, motor/yolharitasi/haritaveri.py, tests/test_proje_gorunum.py
+    - kanit:: Roadmap.md'ye ayrı yh:motorlar bloğu (motor başına %, yarım, sıradaki, soru + motor Roadmap file: bağlantısı; kopya madde yok, motora yazılmaz) ve harita.json'a motorlar alanı; bozuk motor ayarı üretimi durdurmaz. tests.test_proje_gorunum 6 test OK; paket test listesi + test_proje 249 test OK (skip 1); ruff temiz; mypy 150 dosya temiz. Harita.html çizimi dosya sınırı dışında: yeni madde açıldı.
+    - bulunan:: 0/1
 - [ ] **4** Eklenti proje seçici [id:: mot-prj-4] [dependsOn:: mot-prj-1a] ^mot-prj-4
   - kaynak:: [[F-0062 Çoklu proje sürücü projenin MOTORLAR dalı]]
   - dosyalar:: eklenti/yh-harita/extension.js, motor/yolharitasi/harita_sayfa.py, tests/test_eklenti_proje.py
   - efor:: sonnet-medium
-  - [ ] **4a** Panelde proje listesi [id:: mot-prj-4a] ^mot-prj-4a
+  - [x] **4a** Panelde proje listesi [id:: mot-prj-4a] ^mot-prj-4a
     - kaynak:: [[F-0062 Çoklu proje sürücü projenin MOTORLAR dalı]]
     - efor:: sonnet-medium
     - oncelik:: P2
     - dosyalar:: eklenti/yh-harita/extension.js, motor/yolharitasi/harita_sayfa.py, tests/test_eklenti_proje.py
+    - kanit:: kenar panelde 'Bağlı projeler' bölümü (extension.js: projeKomutu/motorVar/projeOzet/kenarProjeler; ayarda [[motor]] yoksa komut çalışmaz); tests/test_eklenti_proje.py 5 test; madde test listesi 264 test OK; ruff temiz. harita_sayfa.py değişmedi (Harita.html yedeği kokpit.js'e bağlı, 4a kenar panelle karşılandı)
   - [ ] **4b** O projede aç ve Koş düğmeleri [id:: mot-prj-4b] [dependsOn:: mot-prj-4a] ^mot-prj-4b
     - kaynak:: [[F-0062 Çoklu proje sürücü projenin MOTORLAR dalı]]
     - efor:: sonnet-medium
@@ -70,12 +78,31 @@ kod: MOT-PRJ
     - efor:: sonnet-medium
     - oncelik:: P3
     - dosyalar:: motor/yolharitasi/kos.py, tests/test_kos_hedef.py
-- [ ] **6** Gerçek deneme [id:: mot-prj-6] [dependsOn:: mot-prj-2c, mot-prj-3a, mot-prj-4a] ^mot-prj-6
+- [x] **6** Gerçek deneme [id:: mot-prj-6] [dependsOn:: mot-prj-2c, mot-prj-3a, mot-prj-4a] ^mot-prj-6
   - kaynak:: [[F-0062 Çoklu proje sürücü projenin MOTORLAR dalı]]
   - efor:: sonnet-medium
-  - [ ] **6a** İki projede uçtan uca deneme [id:: mot-prj-6a] ^mot-prj-6a
+  - [x] **6a** İki projede uçtan uca deneme [id:: mot-prj-6a] [dependsOn:: mot-prj-2d] ^mot-prj-6a
     - kaynak:: [[F-0062 Çoklu proje sürücü projenin MOTORLAR dalı]]
     - efor:: sonnet-medium
     - oncelik:: P3
     - dosyalar:: yol-haritasi/rapor/
     - kisi:: onay
+    - soru:: MOT-PRJ-6a İki projede uçtan uca deneme: bu iş senin onayını istiyor (onay). Koşu bu işi şimdi yapsın mı; onaylıyor musun? (verilirse maddeye `onay:: kisi` yazılır); onaylıyor musun?
+    - sorun:: S-0076
+    - secenek:: Evet, yap: İki projede uçtan uca deneme
+    - secenek:: Bekle: önce onay işini ben yapayım
+    - secenek:: Hayır: İki projede uçtan uca deneme yapılmasın
+    - oneri:: Evet, yap: İki projede uçtan uca deneme
+    - karar:: K-0286
+    - onay:: kişi 2026-12-04: Evet, yap: İki projede uçtan uca deneme (panelden, 2026-12-04) (K-0286)
+    - kanit:: dosya: yol-haritasi/rapor/cok-proje-deneme.md; iki yeni projede (sürücü+motor) proje liste/coz, fikir --motor, motor_fikir izi, devir, uret motorlar bloğu, panel node ile gerçek JSON: hepsi tamam; motor salt okunur (sha1 aynı). Bulgular MOT-PRJ-9/10/11 açıldı. test 4 modül OK
+    - bulunan:: 0/3
+- [ ] **7** Çözüm: Skill önerisi: «mot-prj» iş türü tekrarlıyor [id:: mot-prj-7] ^mot-prj-7
+  - oncelik:: P2
+  - sorun:: S-0075
+  - soru:: mot-prj skill taslağı hazır ama .claude/skills işçiye kapalı. <depo kökü> içinde PowerShell'de çalıştırır mısın: New-Item -ItemType Directory -Force .claude\skills\mot-prj | Out-Null; Copy-Item '<geçici>\skills\mot-prj\SKILL.md' .claude\skills\mot-prj\SKILL.md; Test-Path .claude\skills\mot-prj\SKILL.md  (True çıkmalı); onaylıyor musun?
+  - karar:: K-0287
+  - secenek:: PowerShell komutunu çalıştırdım, ajan doğrulayıp kapatsın
+  - secenek:: .claude/skills için Write izin kuralı ekledim, ajan kopyalasın
+  - secenek:: Maddeyi ertele (taslak Temp klasöründe, silinebilir)
+  - oneri:: PowerShell komutunu çalıştırdım, ajan doğrulayıp kapatsın
