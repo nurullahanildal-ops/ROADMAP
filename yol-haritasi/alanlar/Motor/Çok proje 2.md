@@ -33,9 +33,16 @@ kod: MOT-PRJ
   - dosyalar:: motor/yolharitasi/proje.py,tests/test_proje_yonlendir.py
   - sade:: Kayıp projesine 'kayıba yaz' denince de hedef bulunsun
   - bulundu:: mot-prj-6a
-- [ ] **11** Oto commit hatasında git uyarıları gerçek nedeni gizliyor [id:: mot-prj-11] ^mot-prj-11
+- [x] **11** Oto commit hatasında git uyarıları gerçek nedeni gizliyor [id:: mot-prj-11] ^mot-prj-11
   - efor:: sonnet-medium
   - oncelik:: P2
   - dosyalar:: motor/yolharitasi/koruma.py,tests/test_koruma.py
   - sade:: Commit atılamayınca kayıtta asıl neden görünsün, satır sonu uyarıları değil
   - bulundu:: mot-prj-6a
+  - kanit:: py -3.12 -m unittest (paketteki 6 dosya): 56 test OK; tests.test_kanit_commit_19 + tests.test_kos_sonu_ozeti: 25 test OK; uvx ruff check . temiz; uvx mypy motor temiz. dosya: motor/yolharitasi/koruma.py, tests/test_koruma.py
+- [ ] **12** İstek I-0015: sorun S-0075 için çözüm üret [id:: mot-prj-12] ^mot-prj-12
+  - oncelik:: P0
+  - kaynak:: istek I-0015
+  - sade:: Panelden gelen sorun isteği çözülür.
+  - efor:: sonnet-medium
+  - bulundu:: mot-prj-2c

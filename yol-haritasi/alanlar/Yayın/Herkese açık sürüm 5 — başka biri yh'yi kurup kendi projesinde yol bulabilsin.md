@@ -97,7 +97,7 @@ kaynak: "[[00 Proje Tanıtımı]]"
     - secenek:: Ben ucuz koşarım: --tekrar 1 (63 çağrı); ilk ölçüm bu sayılsın
     - secenek:: Ajan koşsun: claude -p için izin kuralı ekleyeceğim
     - oneri:: Ben koşarım: py -3.12 tests/e2e/tetik_olc.py (3 tekrar, 187 çağrı); rapor dolunca madde kapansın
-    - bulunan:: 0/1
+    - bulunan:: 1/1
   - [ ] **16b** Uçtan uca durum sınaması betiği, elle çalışır [id:: yay-her-16b] ^yay-her-16b
     - kaynak:: [[F-0050 yh skill'lerini gerçek Claude ile sına]]
     - efor:: sonnet-medium

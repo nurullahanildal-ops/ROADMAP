@@ -1,0 +1,29 @@
+{
+ "MOT-BAS-153": {
+  "dosyalar": [
+   "motor/yolharitasi/gizlilik.py",
+   "motor/yolharitasi/bulgular.py"
+  ],
+  "karma": "f4908da7143a"
+ },
+ "MOT-BAS-154": {
+  "dosyalar": [
+   "harita/kokpit.js",
+   "eklenti/yh-harita/extension.js",
+   "motor/yolharitasi/harita_sayfa.py"
+  ],
+  "karma": "cf235dbfe9b4"
+ },
+ "MOT-BEY-11": {
+  "dosyalar": [
+   "motor/yolharitasi/devir.py"
+  ],
+  "karma": "11a97d670170"
+ },
+ "MOT-PRJ-7": {
+  "dosyalar": [
+   "motor/yolharitasi/oneri.py"
+  ],
+  "karma": "74c15c7efa35"
+ }
+}

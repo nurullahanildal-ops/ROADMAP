@@ -38,6 +38,15 @@
   "motor/yolharitasi/islem.py",
   "tests/test_islem.py"
  ],
+ "MOT-BAS-153": [
+  "motor/yolharitasi/gizlilik.py",
+  "motor/yolharitasi/bulgular.py"
+ ],
+ "MOT-BAS-154": [
+  "harita/kokpit.js",
+  "eklenti/yh-harita/extension.js",
+  "motor/yolharitasi/harita_sayfa.py"
+ ],
  "MOT-BAS-71a": [
   "motor/yolharitasi/kanca.py"
  ],
@@ -85,6 +94,9 @@
   "motor/yolharitasi/fikir.py",
   "motor/yolharitasi/islem.py",
   "tests/test_islem.py"
+ ],
+ "MOT-BEY-11": [
+  "motor/yolharitasi/devir.py"
  ],
  "MOT-BEY-9a": [
   "motor/yolharitasi/olay.py"
@@ -142,6 +154,9 @@
  "MOT-KOS-72b": [
   "motor/yolharitasi/dogrula.py",
   "motor/yolharitasi/cli.py"
+ ],
+ "MOT-PRJ-7": [
+  "motor/yolharitasi/oneri.py"
  ],
  "MOT-SRG-10a": [
   "motor/yolharitasi/cli.py"

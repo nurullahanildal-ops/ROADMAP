@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: kisi
 tarih: 2026-12-04
 dugum: mot-prj-7
+uygulandi: 2026-12-04
 ---
 # K-0287 mot-prj skill taslağı hazır ama .claude/skills işçiye kapalı. <depo kökü> içinde PowerShell'de çalıştırır mısın: New-Item -ItemType Directory -Force .claude\skills\mot-prj | Out-Null; Copy-Item '<geçici>\skills\mot-prj\SKILL.md' .claude\skills\mot-prj\SKILL.md; Test-Path .claude\skills\mot-prj\SKILL.md  (True çıkmalı); onaylıyor musun?
 

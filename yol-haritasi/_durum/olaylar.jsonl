@@ -3184,3 +3184,112 @@
 {"zaman": "2026-12-04T19:38:38+03:00", "olay": "kisi_commit", "ad": "harita notları", "sha": "f71870e5", "dosya": 5}
 {"zaman": "2026-12-04T19:38:38+03:00", "olay": "kisi_commit", "ad": "sahipsiz", "sha": "7b0704e0", "dosya": 2}
 {"zaman": "2026-12-04T19:50:19+03:00", "olay": "paralel_sinama", "gecti": true, "neden": "2 iş ağacında test aynı anda geçti", "sure": 688, "kalan": null}
+{"zaman": "2026-12-04T19:51:39+03:00", "olay": "kisi_commit", "ad": "harita notları", "sha": "d5782c2c", "dosya": 4}
+{"zaman": "2026-12-04T19:51:44+03:00", "olay": "istek_ekle", "id": "I-0015", "tur": "sorun", "hedef": "S-0075"}
+{"zaman": "2026-12-04T19:51:55+03:00", "olay": "ekle", "id": "mot-bas-153", "ust": null, "bulundu": null}
+{"zaman": "2026-12-04T19:51:55+03:00", "olay": "ders_planla", "ders": "Geçici deneme projesinin yer imi gerçek depoda gizlilik bulg", "madde": "mot-bas-153"}
+{"zaman": "2026-12-04T19:51:55+03:00", "olay": "ekle", "id": "mot-bas-154", "ust": null, "bulundu": null}
+{"zaman": "2026-12-04T19:51:55+03:00", "olay": "ders_planla", "ders": "Webview yeniden çizimi tık, kaydırma ve odağı kaybettirir", "madde": "mot-bas-154"}
+{"zaman": "2026-12-04T19:51:55+03:00", "olay": "kos_devret", "pid": 22468, "azami": 100, "kip": "kos"}
+{"zaman": "2026-12-04T19:51:56+03:00", "olay": "kos_sur_basla", "kip": "kos"}
+{"zaman": "2026-12-04T19:52:05+03:00", "olay": "dosya_ajan", "neden": "kos", "aday": 4, "yazilan": 4}
+{"zaman": "2026-12-04T19:52:07+03:00", "olay": "basla", "id": "mot-prj-7", "zorla": null, "oturum": "yuva-1", "cakisma_onayli": null}
+{"zaman": "2026-12-04T19:52:12+03:00", "olay": "basla", "id": "mot-bas-153", "zorla": null, "oturum": "laptop-yuva-2", "cakisma_onayli": null}
+{"zaman": "2026-12-04T19:52:16+03:00", "olay": "basla", "id": "mot-bas-154", "zorla": null, "oturum": "yuva-3", "cakisma_onayli": null}
+{"zaman": "2026-12-04T19:53:36+03:00", "olay": "bitti_reddi", "id": "mot-bas-154", "neden": "kanıt dosyası yok: tests/test_harita_cizim_koruma_154.py"}
+{"zaman": "2026-12-04T19:53:41+03:00", "olay": "bitti", "id": "mot-bas-154", "kanit": "test 13/13 (test_harita_cizim_koruma_154 7 yeni + test_harita_webview 6) · ruff temiz · mypy temiz", "tur": ["test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-12-04T19:53:48+03:00", "olay": "kos_birlestir", "id": "mot-bas-154", "durum": "birlesti", "yuva": 3}
+{"zaman": "2026-12-04T19:53:48+03:00", "olay": "kos_kaydet", "id": "mot-bas-154", "sonuc": "tamam", "ozet": "durum: bitti · Panel yenilenince tık, kaydırma, yazı odağı ve ayrıntı yazısı artık otomatik testle korunuyor; bozulursa hemen görülür.", "arac": 13, "token": 599264, "girdi": 24, "cache_okuma": 536883, "cache_yazma": 62357, "cikti": 10202, "model": "claude-haiku-5-5,claude-sonnet-5-5", "skill": [], "kademe": "sonnet-medium", "deneme": 1, "isabet": {"onerilen": 6, "okunan": 5, "ortak": 0, "eksik": 5, "okunmayan": 6, "eksik_ornek": [".claude/skills/mot-bas/SKILL.md", "eklenti/yh-harita/extension.js", "harita/harita.html", "tests/test_harita_cizim_koruma_154.py", "tests/test_harita_webview.py"]}}
+{"zaman": "2026-12-04T19:53:48+03:00", "olay": "kos_sur_tur", "id": "mot-bas-154", "sonuc": "TAMAM", "yuva": 3}
+{"zaman": "2026-12-04T19:53:56+03:00", "olay": "ekle", "id": "mot-prj-12", "ust": null, "bulundu": "mot-prj-2c"}
+{"zaman": "2026-12-04T19:53:56+03:00", "olay": "istek_durum", "id": "I-0015", "durum": "yapılıyor"}
+{"zaman": "2026-12-04T19:53:56+03:00", "olay": "istek_madde", "id": "I-0015", "madde": "mot-prj-12"}
+{"zaman": "2026-12-04T19:53:58+03:00", "olay": "basla", "id": "mot-prj-11", "zorla": null, "oturum": "yuva-3", "cakisma_onayli": null}
+{"zaman": "2026-12-04T19:54:31+03:00", "olay": "bitti", "id": "mot-prj-7", "kanit": "test 38/38 tests/test_proje.py tests/test_proje_yonlendir.py tests/test_proje_gorunum.py tests/test_eklenti_proje.py · dosya: .claude/skills/mot-prj/SKILL.md · commit 7b0704e0 (kişi onayıyla kopyalandı) · 88 satır, CR 0, andığı yollar var", "tur": ["commit", "dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-12-04T19:54:31+03:00", "olay": "sorun_kapandi", "sorun": "S-0075", "id": "mot-prj-2c", "not_": "çözüm maddesi bitti: mot-prj-7", "ders": null}
+{"zaman": "2026-12-04T19:54:47+03:00", "olay": "ders", "ders": "Skill önerisi maddesi .claude yazımında kişiye bağlı"}
+{"zaman": "2026-12-04T19:55:04+03:00", "olay": "bitti", "id": "mot-prj-11", "kanit": "py -3.12 -m unittest (paketteki 6 dosya): 56 test OK; tests.test_kanit_commit_19 + tests.test_kos_sonu_ozeti: 25 test OK; uvx ruff check . temiz; uvx mypy motor temiz. dosya: motor/yolharitasi/koruma.py, tests/test_koruma.py", "tur": ["dosya", "test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-12-04T19:55:12+03:00", "olay": "kos_birlestir", "id": "mot-prj-11", "durum": "birlesti", "yuva": 3}
+{"zaman": "2026-12-04T19:55:12+03:00", "olay": "kos_kaydet", "id": "mot-prj-11", "sonuc": "tamam", "ozet": "durum: bitti · Kayıt atılamayınca artık satır sonu uyarıları yerine asıl neden en başta görünüyor; sorunu bulmak kolaylaştı.", "arac": 6, "token": 239003, "girdi": 14, "cache_okuma": 204601, "cache_yazma": 34388, "cikti": 4129, "model": "claude-haiku-5-5,claude-sonnet-5-5", "skill": [], "kademe": "sonnet-medium", "deneme": 1, "isabet": {"onerilen": 2, "okunan": 4, "ortak": 2, "eksik": 2, "okunmayan": 0, "eksik_ornek": [".claude/skills/mot-prj/SKILL.md", "motor/yolharitasi/kos.py"]}}
+{"zaman": "2026-12-04T19:55:12+03:00", "olay": "kos_sur_tur", "id": "mot-prj-11", "sonuc": "TAMAM", "yuva": 3}
+{"zaman": "2026-12-04T19:55:23+03:00", "olay": "basla", "id": "mot-bey-11", "zorla": null, "oturum": "yuva-3", "cakisma_onayli": null}
+{"zaman": "2026-12-04T19:57:15+03:00", "olay": "bitti", "id": "mot-bey-11", "kanit": "test: py -3.12 -m unittest tests.test_devir tests.test_devir_tazelik tests.test_devir_yolda_132 tests.test_haritaveri tests.test_yh_soru_komut 43/43; ruff ve mypy temiz; gerçek haritada kart (yaz=False): Senden 1 işi sen koşacaksın (YAY-HER-16a py -3.12 tests/e2e/tetik_olc.py)", "tur": ["test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-12-04T19:57:24+03:00", "olay": "yazma_genisledi", "id": "mot-bey-11", "dosyalar": ["docs/TASARIM.md"]}
+{"zaman": "2026-12-04T19:57:26+03:00", "olay": "kos_birlestir", "id": "mot-bey-11", "durum": "birlesti", "yuva": 3}
+{"zaman": "2026-12-04T19:57:26+03:00", "olay": "kos_kaydet", "id": "mot-bey-11", "sonuc": "tamam", "ozet": "durum: bitti · \"Ben koşarım\" dediğin açık iş artık devir kartında koşacağın komutla görünüyor; unutulup beklemede kalmıyor.", "arac": 11, "token": 482863, "girdi": 24, "cache_okuma": 436256, "cache_yazma": 46583, "cikti": 7638, "model": "claude-haiku-5-5,claude-sonnet-5-5", "skill": [], "kademe": "sonnet-medium", "deneme": 1, "isabet": {"onerilen": 1, "okunan": 10, "ortak": 1, "eksik": 9, "okunmayan": 0, "eksik_ornek": ["motor/yolharitasi/bilgi.py", "motor/yolharitasi/devir.py", "motor/yolharitasi/haritaveri.py", "motor/yolharitasi/metin.py", "motor/yolharitasi/sira.py"]}}
+{"zaman": "2026-12-04T19:57:26+03:00", "olay": "kos_sur_tur", "id": "mot-bey-11", "sonuc": "TAMAM", "yuva": 3}
+{"zaman": "2026-12-04T20:02:32+03:00", "olay": "saglik_temizlendi", "tur": "uzak_dustu", "kod": "MOT-BAS-153", "neden": "laptop: uzak iş yaşamıyor (618 sn adım yok, çalışma ağacı yok)", "sonuc": "işçi durduruldu, iş yerelde tek başına"}
+{"zaman": "2026-12-04T20:02:33+03:00", "olay": "kos_deneme", "id": "mot-bas-153", "sonuc": "kapanmadi", "ozet": "claude çıkış 1: uzak laptop: sonuç alınamadı (ssh çıkış kodu 1)", "olcum": "ölçülemedi", "kademe": "sonnet-medium", "deneme": 1}
+{"zaman": "2026-12-04T20:02:33+03:00", "olay": "kos_sur_tur", "id": "mot-bas-153", "sonuc": "TEKRAR", "yuva": 2}
+{"zaman": "2026-12-04T20:04:31+03:00", "olay": "kos_birlestir", "id": "mot-prj-7", "durum": "bos", "yuva": 1}
+{"zaman": "2026-12-04T20:04:31+03:00", "olay": "kos_kaydet", "id": "mot-prj-7", "sonuc": "tamam", "ozet": "durum: bitti · Çok proje işleri için çalışma rehberi eklendi ve denetlendi; benzer işler artık ilk denemede, daha az aramayla yapılabilecek.", "arac": 8, "token": 31724, "girdi": 2, "cache_okuma": 30867, "cache_yazma": 855, "cikti": 194, "model": "claude-haiku-5-5,claude-sonnet-5-5", "skill": ["mot-prj"], "kademe": "sonnet-medium", "deneme": 1, "isabet": {"onerilen": 4, "okunan": 13, "ortak": 2, "eksik": 11, "okunmayan": 2, "eksik_ornek": [".claude/skills/mot-prj/SKILL.md", "commands/yh-fikir.md", "commands/yh.md", "skills/yh/SKILL.md", "skills/yh/reference/kos.md"]}}
+{"zaman": "2026-12-04T20:04:31+03:00", "olay": "kos_sur_tur", "id": "mot-prj-7", "sonuc": "TAMAM", "yuva": 1}
+{"zaman": "2026-12-04T20:04:36+03:00", "olay": "kos_sur_bitti", "neden": "DUR dur isteği (kişi döndü)"}
+{"zaman": "2026-12-04T20:10:01+03:00", "olay": "karar", "karar": "K-0288", "id": null, "kaynak": "kisi", "kapsam": "proje"}
+{"zaman": "2026-12-04T20:10:01+03:00", "olay": "karar", "karar": "K-0289", "id": null, "kaynak": "kisi", "kapsam": "proje"}
+{"zaman": "2026-12-04T20:10:02+03:00", "olay": "karar", "karar": "K-0290", "id": null, "kaynak": "kisi", "kapsam": "proje"}
+{"zaman": "2026-12-04T20:10:02+03:00", "olay": "karar", "karar": "K-0291", "id": null, "kaynak": "kisi", "kapsam": "proje"}
+{"zaman": "2026-12-04T20:10:05+03:00", "olay": "alan", "kod": "MOT-DZN", "yol": "alanlar/Motor/Düzen — her madde yerli yerinde.md"}
+{"zaman": "2026-12-04T20:10:13+03:00", "olay": "fikir", "fikir": "F-0063", "kaynak": "kisi"}
+{"zaman": "2026-12-04T20:11:26+03:00", "olay": "fikir_dogrula", "fikir": "F-0063", "durum": "kanitli", "eksik": 0, "dogrulanmadi": true}
+{"zaman": "2026-12-04T20:11:40+03:00", "olay": "ekle", "id": "mot-dzn-1", "ust": null, "bulundu": null}
+{"zaman": "2026-12-04T20:11:40+03:00", "olay": "ekle", "id": "mot-dzn-1a", "ust": "mot-dzn-1", "bulundu": null}
+{"zaman": "2026-12-04T20:11:40+03:00", "olay": "ekle", "id": "mot-dzn-1b", "ust": "mot-dzn-1", "bulundu": null}
+{"zaman": "2026-12-04T20:11:40+03:00", "olay": "ekle", "id": "mot-dzn-2", "ust": null, "bulundu": null}
+{"zaman": "2026-12-04T20:11:40+03:00", "olay": "ekle", "id": "mot-dzn-2a", "ust": "mot-dzn-2", "bulundu": null}
+{"zaman": "2026-12-04T20:11:40+03:00", "olay": "ekle", "id": "mot-dzn-2b", "ust": "mot-dzn-2", "bulundu": null}
+{"zaman": "2026-12-04T20:11:40+03:00", "olay": "ekle", "id": "mot-dzn-2c", "ust": "mot-dzn-2", "bulundu": null}
+{"zaman": "2026-12-04T20:11:41+03:00", "olay": "ekle", "id": "mot-dzn-3", "ust": null, "bulundu": null}
+{"zaman": "2026-12-04T20:11:41+03:00", "olay": "ekle", "id": "mot-dzn-3a", "ust": "mot-dzn-3", "bulundu": null}
+{"zaman": "2026-12-04T20:11:41+03:00", "olay": "ekle", "id": "mot-dzn-3b", "ust": "mot-dzn-3", "bulundu": null}
+{"zaman": "2026-12-04T20:11:41+03:00", "olay": "ekle", "id": "mot-dzn-3c", "ust": "mot-dzn-3", "bulundu": null}
+{"zaman": "2026-12-04T20:11:41+03:00", "olay": "ekle", "id": "mot-dzn-3d", "ust": "mot-dzn-3", "bulundu": null}
+{"zaman": "2026-12-04T20:11:41+03:00", "olay": "ekle", "id": "mot-dzn-4", "ust": null, "bulundu": null}
+{"zaman": "2026-12-04T20:11:41+03:00", "olay": "ekle", "id": "mot-dzn-4a", "ust": "mot-dzn-4", "bulundu": null}
+{"zaman": "2026-12-04T20:11:41+03:00", "olay": "ekle", "id": "mot-dzn-5", "ust": null, "bulundu": null}
+{"zaman": "2026-12-04T20:11:41+03:00", "olay": "ekle", "id": "mot-dzn-5a", "ust": "mot-dzn-5", "bulundu": null}
+{"zaman": "2026-12-04T20:11:41+03:00", "olay": "ekle", "id": "mot-dzn-5b", "ust": "mot-dzn-5", "bulundu": null}
+{"zaman": "2026-12-04T20:11:41+03:00", "olay": "ekle", "id": "mot-dzn-5c", "ust": "mot-dzn-5", "bulundu": null}
+{"zaman": "2026-12-04T20:11:41+03:00", "olay": "yeniden_kucuk", "id": "mot-dzn-1b", "islem": "bagla", "deger": "mot-dzn-1a", "neden": "F-0063 taslak sırası (açık)"}
+{"zaman": "2026-12-04T20:11:41+03:00", "olay": "yeniden_kucuk", "id": "mot-dzn-2", "islem": "bagla", "deger": "mot-dzn-1", "neden": "F-0063 taslak sırası (açık)"}
+{"zaman": "2026-12-04T20:11:41+03:00", "olay": "yeniden_kucuk", "id": "mot-dzn-2b", "islem": "bagla", "deger": "mot-dzn-2a", "neden": "F-0063 taslak sırası (açık)"}
+{"zaman": "2026-12-04T20:11:41+03:00", "olay": "yeniden_kucuk", "id": "mot-dzn-2c", "islem": "bagla", "deger": "mot-dzn-2b", "neden": "F-0063 taslak sırası (açık)"}
+{"zaman": "2026-12-04T20:11:41+03:00", "olay": "yeniden_kucuk", "id": "mot-dzn-3", "islem": "bagla", "deger": "mot-dzn-1a", "neden": "F-0063 taslak sırası (açık)"}
+{"zaman": "2026-12-04T20:11:41+03:00", "olay": "yeniden_kucuk", "id": "mot-dzn-3b", "islem": "bagla", "deger": "mot-dzn-3a", "neden": "F-0063 taslak sırası (açık)"}
+{"zaman": "2026-12-04T20:11:41+03:00", "olay": "yeniden_kucuk", "id": "mot-dzn-3c", "islem": "bagla", "deger": "mot-dzn-3b", "neden": "F-0063 taslak sırası (açık)"}
+{"zaman": "2026-12-04T20:11:41+03:00", "olay": "yeniden_kucuk", "id": "mot-dzn-3d", "islem": "bagla", "deger": "mot-dzn-3c", "neden": "F-0063 taslak sırası (açık)"}
+{"zaman": "2026-12-04T20:11:41+03:00", "olay": "yeniden_kucuk", "id": "mot-dzn-4", "islem": "bagla", "deger": "mot-dzn-3", "neden": "F-0063 taslak sırası (açık)"}
+{"zaman": "2026-12-04T20:11:41+03:00", "olay": "yeniden_kucuk", "id": "mot-dzn-5", "islem": "bagla", "deger": "mot-dzn-2", "neden": "F-0063 taslak sırası (açık)"}
+{"zaman": "2026-12-04T20:11:41+03:00", "olay": "yeniden_kucuk", "id": "mot-dzn-5", "islem": "bagla", "deger": "mot-dzn-3", "neden": "F-0063 taslak sırası (açık)"}
+{"zaman": "2026-12-04T20:11:41+03:00", "olay": "yeniden_kucuk", "id": "mot-dzn-5b", "islem": "bagla", "deger": "mot-dzn-5a", "neden": "F-0063 taslak sırası (açık)"}
+{"zaman": "2026-12-04T20:11:42+03:00", "olay": "yeniden_kucuk", "id": "mot-dzn-5c", "islem": "bagla", "deger": "mot-dzn-5b", "neden": "F-0063 taslak sırası (açık)"}
+{"zaman": "2026-12-04T20:11:42+03:00", "olay": "fikir_yerlesti", "fikir": "F-0063", "alan": "MOT-DZN", "maddeler": ["MOT-DZN-1", "MOT-DZN-1a", "MOT-DZN-1b", "MOT-DZN-2", "MOT-DZN-2a", "MOT-DZN-2b", "MOT-DZN-2c", "MOT-DZN-3", "MOT-DZN-3a", "MOT-DZN-3b", "MOT-DZN-3c", "MOT-DZN-3d", "MOT-DZN-4", "MOT-DZN-4a", "MOT-DZN-5", "MOT-DZN-5a", "MOT-DZN-5b", "MOT-DZN-5c"]}
+{"zaman": "2026-12-04T20:11:42+03:00", "olay": "yeniden_kucuk", "id": "mot-dzn-1a", "islem": "ayarla:oncelik", "deger": "P2", "neden": "önem sırası (K-0205, K-0232): sorun > hemen fikir > çok iş açan > öteki > iç onarım > son evre (çok iş açan)"}
+{"zaman": "2026-12-04T20:11:42+03:00", "olay": "yeniden_kucuk", "id": "mot-dzn-1b", "islem": "ayarla:oncelik", "deger": "P2", "neden": "önem sırası (K-0205, K-0232): sorun > hemen fikir > çok iş açan > öteki > iç onarım > son evre (çok iş açan)"}
+{"zaman": "2026-12-04T20:11:42+03:00", "olay": "yeniden_kucuk", "id": "mot-dzn-2a", "islem": "ayarla:oncelik", "deger": "P2", "neden": "önem sırası (K-0205, K-0232): sorun > hemen fikir > çok iş açan > öteki > iç onarım > son evre (çok iş açan)"}
+{"zaman": "2026-12-04T20:11:42+03:00", "olay": "yeniden_kucuk", "id": "mot-dzn-2b", "islem": "ayarla:oncelik", "deger": "P2", "neden": "önem sırası (K-0205, K-0232): sorun > hemen fikir > çok iş açan > öteki > iç onarım > son evre (çok iş açan)"}
+{"zaman": "2026-12-04T20:11:42+03:00", "olay": "yeniden_kucuk", "id": "mot-dzn-3a", "islem": "ayarla:oncelik", "deger": "P2", "neden": "önem sırası (K-0205, K-0232): sorun > hemen fikir > çok iş açan > öteki > iç onarım > son evre (çok iş açan)"}
+{"zaman": "2026-12-04T20:11:42+03:00", "olay": "yeniden_kucuk", "id": "mot-dzn-3b", "islem": "ayarla:oncelik", "deger": "P2", "neden": "önem sırası (K-0205, K-0232): sorun > hemen fikir > çok iş açan > öteki > iç onarım > son evre (çok iş açan)"}
+{"zaman": "2026-12-04T20:11:42+03:00", "olay": "yeniden_kucuk", "id": "mot-dzn-3c", "islem": "ayarla:oncelik", "deger": "P2", "neden": "önem sırası (K-0205, K-0232): sorun > hemen fikir > çok iş açan > öteki > iç onarım > son evre (çok iş açan)"}
+{"zaman": "2026-12-04T20:11:42+03:00", "olay": "yeniden_kucuk", "id": "mot-dzn-3d", "islem": "ayarla:oncelik", "deger": "P2", "neden": "önem sırası (K-0205, K-0232): sorun > hemen fikir > çok iş açan > öteki > iç onarım > son evre (çok iş açan)"}
+{"zaman": "2026-12-04T20:11:42+03:00", "olay": "yeniden_kucuk", "id": "mot-dzn-5a", "islem": "ayarla:oncelik", "deger": "P2", "neden": "önem sırası (K-0205, K-0232): sorun > hemen fikir > çok iş açan > öteki > iç onarım > son evre (çok iş açan)"}
+{"zaman": "2026-12-04T20:11:42+03:00", "olay": "yeniden_kucuk", "id": "mot-dzn-2c", "islem": "ayarla:oncelik", "deger": "P3", "neden": "önem sırası (K-0205, K-0232): sorun > hemen fikir > çok iş açan > öteki > iç onarım > son evre (öteki)"}
+{"zaman": "2026-12-04T20:11:42+03:00", "olay": "yeniden_kucuk", "id": "mot-dzn-4a", "islem": "ayarla:oncelik", "deger": "P3", "neden": "önem sırası (K-0205, K-0232): sorun > hemen fikir > çok iş açan > öteki > iç onarım > son evre (öteki)"}
+{"zaman": "2026-12-04T20:11:42+03:00", "olay": "yeniden_kucuk", "id": "mot-dzn-5b", "islem": "ayarla:oncelik", "deger": "P3", "neden": "önem sırası (K-0205, K-0232): sorun > hemen fikir > çok iş açan > öteki > iç onarım > son evre (öteki)"}
+{"zaman": "2026-12-04T20:11:42+03:00", "olay": "yeniden_kucuk", "id": "mot-dzn-5c", "islem": "ayarla:oncelik", "deger": "P3", "neden": "önem sırası (K-0205, K-0232): sorun > hemen fikir > çok iş açan > öteki > iç onarım > son evre (öteki)"}
+{"zaman": "2026-12-04T20:11:42+03:00", "olay": "sira_duzenle", "sayi": 13, "maddeler": [{"kod": "MOT-DZN-1a", "oncelik": "P2", "katman": "cok"}, {"kod": "MOT-DZN-1b", "oncelik": "P2", "katman": "cok"}, {"kod": "MOT-DZN-2a", "oncelik": "P2", "katman": "cok"}, {"kod": "MOT-DZN-2b", "oncelik": "P2", "katman": "cok"}, {"kod": "MOT-DZN-3a", "oncelik": "P2", "katman": "cok"}, {"kod": "MOT-DZN-3b", "oncelik": "P2", "katman": "cok"}, {"kod": "MOT-DZN-3c", "oncelik": "P2", "katman": "cok"}, {"kod": "MOT-DZN-3d", "oncelik": "P2", "katman": "cok"}, {"kod": "MOT-DZN-5a", "oncelik": "P2", "katman": "cok"}, {"kod": "MOT-DZN-2c", "oncelik": "P3", "katman": "oteki"}, {"kod": "MOT-DZN-4a", "oncelik": "P3", "katman": "oteki"}, {"kod": "MOT-DZN-5b", "oncelik": "P3", "katman": "oteki"}, {"kod": "MOT-DZN-5c", "oncelik": "P3", "katman": "oteki"}]}
+{"zaman": "2026-12-04T20:12:06+03:00", "olay": "yeniden_kucuk", "id": "mot-dzn-1a", "islem": "ayarla:dosyalar", "deger": "motor/yolharitasi/tasi.py, motor/yolharitasi/cli.py, tests/test_tasi.py", "neden": "F-0063 yapı taslağındaki dal dosyaları yaprağa"}
+{"zaman": "2026-12-04T20:12:16+03:00", "olay": "yeniden_kucuk", "id": "mot-dzn-1b", "islem": "ayarla:dosyalar", "deger": "motor/yolharitasi/tasi.py, tests/test_tasi.py", "neden": "F-0063 yapı taslağındaki dal dosyaları yaprağa"}
+{"zaman": "2026-12-04T20:12:20+03:00", "olay": "yeniden_kucuk", "id": "mot-dzn-2a", "islem": "ayarla:dosyalar", "deger": "motor/yolharitasi/tasi.py, motor/yolharitasi/proje.py, tests/test_tasi_proje.py", "neden": "F-0063 yapı taslağındaki dal dosyaları yaprağa"}
+{"zaman": "2026-12-04T20:12:30+03:00", "olay": "yeniden_kucuk", "id": "mot-dzn-2b", "islem": "ayarla:dosyalar", "deger": "motor/yolharitasi/tasi.py, tests/test_tasi_proje.py", "neden": "F-0063 yapı taslağındaki dal dosyaları yaprağa"}
+{"zaman": "2026-12-04T20:12:34+03:00", "olay": "yeniden_kucuk", "id": "mot-dzn-2c", "islem": "ayarla:dosyalar", "deger": "motor/yolharitasi/tasi.py, motor/yolharitasi/proje.py, tests/test_tasi_proje.py", "neden": "F-0063 yapı taslağındaki dal dosyaları yaprağa"}
+{"zaman": "2026-12-04T20:12:43+03:00", "olay": "yeniden_kucuk", "id": "mot-dzn-3a", "islem": "ayarla:dosyalar", "deger": "motor/yolharitasi/sorgu_tara.py, tests/test_sorgu_duzen.py", "neden": "F-0063 yapı taslağındaki dal dosyaları yaprağa"}
+{"zaman": "2026-12-04T20:12:47+03:00", "olay": "yeniden_kucuk", "id": "mot-dzn-3b", "islem": "ayarla:dosyalar", "deger": "motor/yolharitasi/sorgu_tara.py, tests/test_sorgu_duzen.py", "neden": "F-0063 yapı taslağındaki dal dosyaları yaprağa"}
+{"zaman": "2026-12-04T20:12:57+03:00", "olay": "yeniden_kucuk", "id": "mot-dzn-3c", "islem": "ayarla:dosyalar", "deger": "motor/yolharitasi/sorgu_tara.py, tests/test_sorgu_duzen.py", "neden": "F-0063 yapı taslağındaki dal dosyaları yaprağa"}
+{"zaman": "2026-12-04T20:13:01+03:00", "olay": "yeniden_kucuk", "id": "mot-dzn-3d", "islem": "ayarla:dosyalar", "deger": "motor/yolharitasi/sorgu_uygula.py, tests/test_sorgu_duzen.py", "neden": "F-0063 yapı taslağındaki dal dosyaları yaprağa"}
+{"zaman": "2026-12-04T20:13:11+03:00", "olay": "yeniden_kucuk", "id": "mot-dzn-4a", "islem": "ayarla:dosyalar", "deger": "motor/yolharitasi/komutlar.py, motor/yolharitasi/fikir.py, tests/test_tasi_kapi.py", "neden": "F-0063 yapı taslağındaki dal dosyaları yaprağa"}
+{"zaman": "2026-12-04T20:13:15+03:00", "olay": "yeniden_kucuk", "id": "mot-dzn-5a", "islem": "ayarla:dosyalar", "deger": "motor/yolharitasi/sorgu.py, motor/yolharitasi/cli.py, tests/test_sorgu_duzen.py", "neden": "F-0063 yapı taslağındaki dal dosyaları yaprağa"}
+{"zaman": "2026-12-04T20:13:24+03:00", "olay": "yeniden_kucuk", "id": "mot-dzn-5b", "islem": "ayarla:dosyalar", "deger": "docs/TASARIM.md, skills/yh/reference/sorgula.md, commands/", "neden": "F-0063 yapı taslağındaki dal dosyaları yaprağa"}
+{"zaman": "2026-12-04T20:13:29+03:00", "olay": "yeniden_kucuk", "id": "mot-dzn-5c", "islem": "ayarla:dosyalar", "deger": "yol-haritasi/hafiza/", "neden": "F-0063 yapı taslağındaki dal dosyaları yaprağa"}
+{"zaman": "2026-12-04T20:13:41+03:00", "olay": "yeniden_kucuk", "id": "mot-dzn-2c", "islem": "bagla", "deger": "mot-prj-1b", "neden": "F-0063: projeler arası taşıma motor eklemeye bağlı (K-0288)"}
+{"zaman": "2026-12-04T20:14:02+03:00", "olay": "devir", "model": "sonnet", "sohbet": "YENİ", "siradaki": "mot-bas-153"}

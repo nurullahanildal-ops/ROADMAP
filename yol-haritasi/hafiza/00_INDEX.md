@@ -74,3 +74,4 @@
 - [[skill-creator tetik ölçümü Windows'ta ve alt ajanda koşmaz]] — run_eval.py Windows'ta pipe üstünde select.select ile OSError verir; alt ajanın 
 - [[Webview yeniden çizimi tık, kaydırma ve odağı kaybettirir]] — Kenar kokpitte ve canlı bantta tık bazen boşa düşüyor; harita yenilenince panel 
 - [[Geçici deneme projesinin yer imi gerçek depoda gizlilik bulg]] — test_gizlilik ve commit düğmesi depo sözcüğünü (surucu) kişisel bilgi sayıyor; p
+- [[Skill önerisi maddesi .claude yazımında kişiye bağlı]] — 'skill' türü sorun tekrar tekrar açılıp kapanıyor (S-0055, S-0058, S-0064, S-007

@@ -1,7 +1,7 @@
 # Bitiş
 
 Bugünden son kilometre taşına kalan alanlar. Olası ~1 gün (en iyi ~1 gün, kötü ~1 gün).
-Güven: orta (819 bitti kaydı, 14 gün). Varsayım: boyut S / M / L = 1 / 2 / 4 oturum.
+Güven: orta (823 bitti kaydı, 14 gün). Varsayım: boyut S / M / L = 1 / 2 / 4 oturum.
 
 **Kilometre taşları:**
 - v0.1 Özel yetenek reposu: 30 / 34 madde · kalan ~1 gün (sıra 1, sıralı)
@@ -17,8 +17,9 @@ gantt
   section v1.0 Açık sürüm
   Herkese açık sürüm :a1, after a0, 1d
   section Kilometre taşı yok
-  Beyin ve devir (3. parça) :a2, 2026-12-04, 1d
+  Başlangıç hattı (19. parça) :a2, 2026-12-04, 1d
   Sorgu (4. parça) :a3, 2026-12-04, 1d
   Çok proje :a4, 2026-12-04, 1d
-  Çok proje (2. parça) :a5, 2026-12-04, 1d
+  Düzen — her madde yerli yerinde :a5, after a4, 1d
+  Çok proje (2. parça) :a6, 2026-12-04, 1d
 ```

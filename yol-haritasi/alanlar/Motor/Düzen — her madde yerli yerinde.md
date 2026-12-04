@@ -1,0 +1,92 @@
+---
+tur: alan
+kategori: "[[Motor]]"
+kod: MOT-DZN
+---
+# Düzen — her madde yerli yerinde
+
+- [ ] **1** Taşıma çekirdeği: aynı projede alan değiştirme [id:: mot-dzn-1] ^mot-dzn-1
+  - kaynak:: [[F-0063 Düzen her madde yerli yerinde (taşıma, sıra, gereklilik)]]
+  - dosyalar:: motor/yolharitasi/tasi.py, motor/yolharitasi/cli.py, tests/test_tasi.py
+  - efor:: sonnet-medium
+  - [ ] **1a** Madde ya da dal kesip hedef alanda yeni kimlikle yazma [id:: mot-dzn-1a] ^mot-dzn-1a
+    - kaynak:: [[F-0063 Düzen her madde yerli yerinde (taşıma, sıra, gereklilik)]]
+    - efor:: sonnet-medium
+    - oncelik:: P2
+    - dosyalar:: motor/yolharitasi/tasi.py, motor/yolharitasi/cli.py, tests/test_tasi.py
+  - [ ] **1b** Bağları yeniden yazma ve olay [id:: mot-dzn-1b] [dependsOn:: mot-dzn-1a] ^mot-dzn-1b
+    - kaynak:: [[F-0063 Düzen her madde yerli yerinde (taşıma, sıra, gereklilik)]]
+    - efor:: sonnet-medium
+    - oncelik:: P2
+    - dosyalar:: motor/yolharitasi/tasi.py, tests/test_tasi.py
+- [ ] **2** Projeler arası taşıma [id:: mot-dzn-2] [dependsOn:: mot-dzn-1] ^mot-dzn-2
+  - kaynak:: [[F-0063 Düzen her madde yerli yerinde (taşıma, sıra, gereklilik)]]
+  - dosyalar:: motor/yolharitasi/tasi.py, motor/yolharitasi/proje.py, tests/test_tasi_proje.py
+  - efor:: sonnet-medium
+  - [ ] **2a** Hedef projeyi çözme ve yazma sınırı [id:: mot-dzn-2a] ^mot-dzn-2a
+    - kaynak:: [[F-0063 Düzen her madde yerli yerinde (taşıma, sıra, gereklilik)]]
+    - efor:: sonnet-medium
+    - oncelik:: P2
+    - dosyalar:: motor/yolharitasi/tasi.py, motor/yolharitasi/proje.py, tests/test_tasi_proje.py
+  - [ ] **2b** Projeler arası bağ ve kaynak izi [id:: mot-dzn-2b] [dependsOn:: mot-dzn-2a] ^mot-dzn-2b
+    - kaynak:: [[F-0063 Düzen her madde yerli yerinde (taşıma, sıra, gereklilik)]]
+    - efor:: sonnet-medium
+    - oncelik:: P2
+    - dosyalar:: motor/yolharitasi/tasi.py, tests/test_tasi_proje.py
+  - [ ] **2c** Motor ekleme ön koşulu [id:: mot-dzn-2c] [dependsOn:: mot-dzn-2b, mot-prj-1b] ^mot-dzn-2c
+    - kaynak:: [[F-0063 Düzen her madde yerli yerinde (taşıma, sıra, gereklilik)]]
+    - efor:: sonnet-medium
+    - oncelik:: P3
+    - dosyalar:: motor/yolharitasi/tasi.py, motor/yolharitasi/proje.py, tests/test_tasi_proje.py
+- [ ] **3** Sorgula L / M / N geçişleri [id:: mot-dzn-3] [dependsOn:: mot-dzn-1a] ^mot-dzn-3
+  - kaynak:: [[F-0063 Düzen her madde yerli yerinde (taşıma, sıra, gereklilik)]]
+  - dosyalar:: motor/yolharitasi/sorgu_tara.py, motor/yolharitasi/sorgu_uygula.py, tests/test_sorgu_duzen.py
+  - efor:: sonnet-medium
+  - [ ] **3a** L yanlış yer [id:: mot-dzn-3a] ^mot-dzn-3a
+    - kaynak:: [[F-0063 Düzen her madde yerli yerinde (taşıma, sıra, gereklilik)]]
+    - efor:: sonnet-medium
+    - oncelik:: P2
+    - dosyalar:: motor/yolharitasi/sorgu_tara.py, tests/test_sorgu_duzen.py
+  - [ ] **3b** M sıra [id:: mot-dzn-3b] [dependsOn:: mot-dzn-3a] ^mot-dzn-3b
+    - kaynak:: [[F-0063 Düzen her madde yerli yerinde (taşıma, sıra, gereklilik)]]
+    - efor:: sonnet-medium
+    - oncelik:: P2
+    - dosyalar:: motor/yolharitasi/sorgu_tara.py, tests/test_sorgu_duzen.py
+  - [ ] **3c** N gereklilik [id:: mot-dzn-3c] [dependsOn:: mot-dzn-3b] ^mot-dzn-3c
+    - kaynak:: [[F-0063 Düzen her madde yerli yerinde (taşıma, sıra, gereklilik)]]
+    - efor:: sonnet-medium
+    - oncelik:: P2
+    - dosyalar:: motor/yolharitasi/sorgu_tara.py, tests/test_sorgu_duzen.py
+  - [ ] **3d** Uygula cevapları tasi / sirala / havuz [id:: mot-dzn-3d] [dependsOn:: mot-dzn-3c] ^mot-dzn-3d
+    - kaynak:: [[F-0063 Düzen her madde yerli yerinde (taşıma, sıra, gereklilik)]]
+    - efor:: sonnet-medium
+    - oncelik:: P2
+    - dosyalar:: motor/yolharitasi/sorgu_uygula.py, tests/test_sorgu_duzen.py
+- [ ] **4** Oluşturma kapısı [id:: mot-dzn-4] [dependsOn:: mot-dzn-3] ^mot-dzn-4
+  - kaynak:: [[F-0063 Düzen her madde yerli yerinde (taşıma, sıra, gereklilik)]]
+  - dosyalar:: motor/yolharitasi/komutlar.py, motor/yolharitasi/fikir.py, tests/test_tasi_kapi.py
+  - efor:: sonnet-medium
+  - [ ] **4a** Yeni maddede yer ve sıra denetimi [id:: mot-dzn-4a] ^mot-dzn-4a
+    - kaynak:: [[F-0063 Düzen her madde yerli yerinde (taşıma, sıra, gereklilik)]]
+    - efor:: sonnet-medium
+    - oncelik:: P3
+    - dosyalar:: motor/yolharitasi/komutlar.py, motor/yolharitasi/fikir.py, tests/test_tasi_kapi.py
+- [ ] **5** Tüm projeler tek tur [id:: mot-dzn-5] [dependsOn:: mot-dzn-2, mot-dzn-3] ^mot-dzn-5
+  - kaynak:: [[F-0063 Düzen her madde yerli yerinde (taşıma, sıra, gereklilik)]]
+  - dosyalar:: motor/yolharitasi/sorgu.py, skills/yh/reference/sorgula.md, docs/TASARIM.md, commands/
+  - efor:: sonnet-medium
+  - [ ] **5a** Sorgula düzen turu [id:: mot-dzn-5a] ^mot-dzn-5a
+    - kaynak:: [[F-0063 Düzen her madde yerli yerinde (taşıma, sıra, gereklilik)]]
+    - efor:: sonnet-medium
+    - oncelik:: P2
+    - dosyalar:: motor/yolharitasi/sorgu.py, motor/yolharitasi/cli.py, tests/test_sorgu_duzen.py
+  - [ ] **5b** Belge [id:: mot-dzn-5b] [dependsOn:: mot-dzn-5a] ^mot-dzn-5b
+    - kaynak:: [[F-0063 Düzen her madde yerli yerinde (taşıma, sıra, gereklilik)]]
+    - efor:: sonnet-low
+    - oncelik:: P3
+    - dosyalar:: docs/TASARIM.md, skills/yh/reference/sorgula.md, commands/
+  - [ ] **5c** Gerçek deneme [id:: mot-dzn-5c] [dependsOn:: mot-dzn-5b] ^mot-dzn-5c
+    - kaynak:: [[F-0063 Düzen her madde yerli yerinde (taşıma, sıra, gereklilik)]]
+    - efor:: sonnet-medium
+    - oncelik:: P3
+    - dosyalar:: yol-haritasi/hafiza/

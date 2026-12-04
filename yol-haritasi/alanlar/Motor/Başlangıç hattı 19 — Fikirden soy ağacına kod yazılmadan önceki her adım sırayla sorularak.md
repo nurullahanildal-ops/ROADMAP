@@ -75,3 +75,17 @@ efor: opus-high
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
   - kanit:: test 39/39 (tests.test_ssh_secim_onlem_152 7 yeni + test_uzak_105e + test_uzak_ssh_1b); yeni test dosyası tests/test_ssh_secim_onlem_152.py: motor kaynağını AST ile tarar, çıplak ssh/scp argv, which('ssh'), 'ssh -o' dizgesi yasak; Windows'ta ssh_komutu sistem OpenSSH, makine.SSH_KOMUTU sistem OpenSSH; ruff temiz
+- [/] **153** Önlem: Geçici deneme projesinin yer imi gerçek depoda gizlilik bulgusu üretir [id:: mot-bas-153] ^mot-bas-153
+  - oncelik:: P1
+  - ders:: Geçici deneme projesinin yer imi gerçek depoda gizlilik bulg
+  - kaynak:: ders Geçici deneme projesinin yer imi gerçek depoda gizlilik bulg
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium
+  - paralel:: hayir
+- [x] **154** Önlem: Webview yeniden çizimi tık, kaydırma ve odağı kaybettirir [id:: mot-bas-154] ^mot-bas-154
+  - oncelik:: P1
+  - ders:: Webview yeniden çizimi tık, kaydırma ve odağı kaybettirir
+  - kaynak:: ders Webview yeniden çizimi tık, kaydırma ve odağı kaybettirir
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium
+  - kanit:: test 13/13 (test_harita_cizim_koruma_154 7 yeni + test_harita_webview 6) · ruff temiz · mypy temiz

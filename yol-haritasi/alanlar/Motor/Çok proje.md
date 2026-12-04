@@ -42,7 +42,7 @@ kod: MOT-PRJ
     - oncelik:: P3
     - dosyalar:: skills/yh/, commands/, docs/TASARIM.md
     - kanit:: test 293/293 (paket listesi) + 472/472 (SKILL/komut/TASARIM'a bakan bütün testler); SKILL.md kural 11 hedef motor akışı + komut listesine proje liste|coz; commands/yh.md motor anılırsa proje coz; commands/yh-fikir.md 1a hedef motor adımı; TASARIM §14 Motorlar bölümü; ruff temiz. CLI (yh proje coz, yh fikir --motor) yok: MOT-PRJ-2d açıldı, 6a ona bağlandı
-    - bulunan:: 1/1
+    - bulunan:: 1/2
 - [x] **3** MOTORLAR görünümü [id:: mot-prj-3] [dependsOn:: mot-prj-1a] ^mot-prj-3
   - kaynak:: [[F-0062 Çoklu proje sürücü projenin MOTORLAR dalı]]
   - dosyalar:: motor/yolharitasi/gorunum.py, motor/yolharitasi/haritaveri.py, tests/test_proje_gorunum.py
@@ -96,8 +96,8 @@ kod: MOT-PRJ
     - karar:: K-0286
     - onay:: kişi 2026-12-04: Evet, yap: İki projede uçtan uca deneme (panelden, 2026-12-04) (K-0286)
     - kanit:: dosya: yol-haritasi/rapor/cok-proje-deneme.md; iki yeni projede (sürücü+motor) proje liste/coz, fikir --motor, motor_fikir izi, devir, uret motorlar bloğu, panel node ile gerçek JSON: hepsi tamam; motor salt okunur (sha1 aynı). Bulgular MOT-PRJ-9/10/11 açıldı. test 4 modül OK
-    - bulunan:: 0/3
-- [ ] **7** Çözüm: Skill önerisi: «mot-prj» iş türü tekrarlıyor [id:: mot-prj-7] ^mot-prj-7
+    - bulunan:: 1/3
+- [x] **7** Çözüm: Skill önerisi: «mot-prj» iş türü tekrarlıyor [id:: mot-prj-7] ^mot-prj-7
   - oncelik:: P2
   - sorun:: S-0075
   - soru:: mot-prj skill taslağı hazır ama .claude/skills işçiye kapalı. <depo kökü> içinde PowerShell'de çalıştırır mısın: New-Item -ItemType Directory -Force .claude\skills\mot-prj | Out-Null; Copy-Item '<geçici>\skills\mot-prj\SKILL.md' .claude\skills\mot-prj\SKILL.md; Test-Path .claude\skills\mot-prj\SKILL.md  (True çıkmalı); onaylıyor musun?
@@ -106,3 +106,4 @@ kod: MOT-PRJ
   - secenek:: .claude/skills için Write izin kuralı ekledim, ajan kopyalasın
   - secenek:: Maddeyi ertele (taslak Temp klasöründe, silinebilir)
   - oneri:: PowerShell komutunu çalıştırdım, ajan doğrulayıp kapatsın
+  - kanit:: test 38/38 tests/test_proje.py tests/test_proje_yonlendir.py tests/test_proje_gorunum.py tests/test_eklenti_proje.py · dosya: .claude/skills/mot-prj/SKILL.md · commit 7b0704e0 (kişi onayıyla kopyalandı) · 88 satır, CR 0, andığı yollar var

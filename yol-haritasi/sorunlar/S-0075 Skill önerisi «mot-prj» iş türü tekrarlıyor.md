@@ -3,9 +3,10 @@ tur: sorun
 id: S-0075
 madde: mot-prj-2c
 sorun_turu: skill
-durum: acik
+durum: kapali
 tarih: 2026-12-04
 cozum: mot-prj-7
+kapanis: 2026-12-04
 ---
 # S-0075 Skill önerisi: «mot-prj» iş türü tekrarlıyor
 
