@@ -22,6 +22,16 @@ VARSAYILAN_MODEL_ADI: dict[str, str] = {"sonnet": "Sonnet 5.5", "opus": "Opus 5.
 KADEME_BICIMI = re.compile(r"[a-z0-9_.]+-[a-z0-9_]+")
 EFOR_DUZ_ANAHTAR = ("varsayilan", "boyut_l", "kademeler", "modeller", "kategori")
 
+# `[kurallar] profil` (MOT-KOS-101b, F-0057). Tam otonomda kişiye yalnız dış eylem, gizli bilgi ve silme sorulur.
+# Sözcükler soru metninde aranır; fazla sormak güvenli yön.
+TAM_OTONOM = "tam_otonom"
+DIS_EYLEM_TURLERI = ("dis_eylem", "yayin", "paylasim", "para", "hesap", "gonderim")
+TAM_OTONOM_SOR: tuple[str, ...] = (
+    "gizli", "parola", "şifre", "token", "api anahtar",
+    "silme", "silin", "sileyim", "silelim",
+    "dış eylem", "push", "yayınla", "yayımla", "paylaş", "gönder", "ödeme", "satın al", "abone",
+)
+
 
 @dataclass(frozen=True)
 class KademeAyar:
@@ -128,6 +138,7 @@ class Ayar:
     kademe: KademeAyar = field(default_factory=KademeAyar)
     ana_dallar: list[AnaDal] = field(default_factory=list)
     ham: dict[str, Any] = field(default_factory=dict)
+    profil: str = ""  # `[kurallar] profil`: boş ya da `tam_otonom`
     salt_okuma: bool = False  # okuma komutları durum / önbellek / imleç yazmaz (başka proje, YH_SALT_OKUMA)
     is_agaci: Path | None = None  # MOT-KOS-70b: `.yh-yuva` işaretli iş ağacı kökü; doğruysa `kok` ana kök (kasa) olur
 
@@ -289,6 +300,16 @@ def yukle(kok: Path | None = None) -> Ayar:
         except YhHata as e:
             korunan_hata = str(e)
 
+    profil = str(kurallar.get("profil", "")).strip()
+    if profil not in ("", TAM_OTONOM):
+        raise YhHata(f'ayar [kurallar] profil = {profil!r} tanınmıyor; tek profil: "{TAM_OTONOM}"')
+    kisi_gereken = _liste(kurallar, "kisi_gereken_kategoriler", list(sablon.get("kisi_gereken_kategoriler", [])))
+    her_zaman_sor = _liste(kurallar, "her_zaman_sor")
+    if profil == TAM_OTONOM:
+        # kategori kapısı kalkar; sor listesi profilin listesi olur. Kişinin commit kuralı kalır (MOT-BAS-128).
+        kisi_gereken = []
+        her_zaman_sor = [*TAM_OTONOM_SOR, *(k for k in her_zaman_sor if "commit" in k.lower())]
+
     kasa = kok / str(proje.get("kasa", "."))
     efor = ham.get("efor", sablon.get("efor", {}))
     if not isinstance(efor, dict):
@@ -302,11 +323,12 @@ def yukle(kok: Path | None = None) -> Ayar:
         kasa=kasa,
         harita=kok / str(proje.get("harita", "yol-haritasi")),
         kategoriler=kategoriler,
-        kisi_gereken=_liste(kurallar, "kisi_gereken_kategoriler", list(sablon.get("kisi_gereken_kategoriler", []))),
+        kisi_gereken=kisi_gereken,
         korunan=[k.replace("\\", "/") for k in korunan],
         korunan_hata=korunan_hata,
         otonom_kapsam=_liste(kurallar, "otonom_kapsam"),
-        her_zaman_sor=_liste(kurallar, "her_zaman_sor"),
+        her_zaman_sor=her_zaman_sor,
+        profil=profil,
         bitti_tanimi=str(bitti.get("tanim", sablon.get("bitti_tanimi", ""))),
         bitti_komut={str(k): str(v) for k, v in dict(bitti.get("komut", {})).items()},
         zaman_asimi=int(bitti.get("zaman_asimi", 900)),
