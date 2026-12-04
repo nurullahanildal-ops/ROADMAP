@@ -26,6 +26,20 @@ from .sira import dosyalar
 ICERIK_EN_COK = 1_000_000  # bundan büyük dosyanın içeriği taranmaz
 PARCA_BASI = re.compile(r"^@@ -\d+(?:,\d+)? \+(\d+)")
 KANIT_YOL = re.compile(r"(?<![\w/.-])((?:[\w.-]+/)+[\w.-]+\.[A-Za-z]{1,5})(?![\w/])")
+KOD_UZANTI = (".py", ".js", ".ts", ".tsx", ".go", ".rs", ".java", ".kt", ".cs", ".c", ".cpp", ".h", ".rb", ".php")
+
+
+def _test_yolu(y: str) -> bool:
+    ad = y.rsplit("/", 1)[-1]
+    return y.startswith(("tests/", "test/")) or "/tests/" in y or ad.startswith("test_") or ".test." in ad
+
+
+def sahipsiz_kod(o: Oneri) -> list[str]:
+    """MOT-BAS-149 önlemi: sahipsiz kalan kaynak kod dosyaları, öteki gruplarda test dosyası varken. Bu durumda testler
+    bir işin commit'ine girer, çağırdıkları kod commit dışı kalır: HEAD kırık. Sahibi bağlanmadan uygulanmamalı."""
+    if not any(_test_yolu(y) for g in o.gruplar for y in g.yollar):
+        return []
+    return [y for y in o.sahipsiz if y.endswith(KOD_UZANTI) and not _test_yolu(y)]
 
 
 @dataclass
@@ -192,6 +206,11 @@ def metin(o: Oneri) -> str:
     if o.sahipsiz:
         s.append(f"- SAHİPSİZ: {len(o.sahipsiz)} dosya, hiçbir işe bağlı değil; yalnız sen dersen commit'lenir")
         s += _liste(o.sahipsiz)
+        if kod := sahipsiz_kod(o):
+            s.append(
+                f"  UYARI: {len(kod)} kaynak kod dosyası sahipsiz, testler başka işin commit'inde: HEAD kırık kalabilir. "
+                "Önce sahibini bağla (dosyalar::) ya da sahipsizle birlikte commit'le."
+            )
     if o.gizli:
         s.append(f"- ENGELLENDİ: {len(o.gizli)} gizli dosya commit'e girmez")
         s += [f"    {y} ({n})" for y, n in o.gizli[:8]]
