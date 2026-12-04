@@ -1,0 +1,10 @@
+{
+ "tarih": "2026-12-04T19:19:40",
+ "gecti": false,
+ "n": 2,
+ "neden": "test aynı anda geçmedi (sina-1): 20825 characters long. Set self.maxDiff to None to see it.\n\n----------------------------------------------------------------------\nRan 2829 tests in 651.740s\n\nFAILED (failures=2, errors=1, skipped=15)",
+ "sure": 656,
+ "komut": "py -3.12 -m unittest discover -s tests -t .",
+ "hazirla": "",
+ "kalan": []
+}

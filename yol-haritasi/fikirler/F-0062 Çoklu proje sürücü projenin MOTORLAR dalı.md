@@ -8,6 +8,7 @@ boyut: L
 merdiven: 5
 dogrulandi: hayir
 maddeler: mot-prj-1, mot-prj-1a, mot-prj-1b, mot-prj-2, mot-prj-2a, mot-prj-2b, mot-prj-2c, mot-prj-3, mot-prj-3a, mot-prj-4, mot-prj-4a, mot-prj-4b, mot-prj-5, mot-prj-5a, mot-prj-6, mot-prj-6a
+ilerleme: 10/16
 ---
 # F-0062 Çoklu proje: sürücü projenin MOTORLAR dalı; madde hedef motorun kendi haritasına açılır
 
@@ -42,7 +43,9 @@ deneme. Altı dal, motor ve eklenti iki ayrı dosya kümesi. Altyapının yarıs
   - `motor/yolharitasi/yerimi.py`: kullanıcı düzeyinde yer imi kaydı (`~/.yolharitasi/yerimleri.jsonl`). `_proje_bul` projeyi ad
     ya da klasör adıyla bulur. `coz` ile `/yh <proje>:<ID>` seçimi çalışır.
   - `motor/yolharitasi/cli.py:35`: genel `--kok` bayrağı. Her komut başka projenin haritasına yöneltilebilir.
-  - `motor/yolharitasi/kos.py:949`: koşu işçisi `cwd=hedef` ile çalışır. Hedefin CLAUDE.md'si ve skill'leri yüklenir.
+  - `motor/yolharitasi/kos.py:2351` (`claude_calistir`): işçi `claude -p` oturumu `cwd=ayar.kod_kok` ile açılır; `--kok` ile hedef
+    yüklenirse hedefin kök klasöründe çalışması beklenir (CLAUDE.md cwd'den yüklenir). Başka projeyle hiç denenmedi: 5a'nın testi.
+    (Önceki not `kos.py:949` yanlıştı: orası tam test takımı koşusu.)
   - `motor/yolharitasi/kanca.py:271` (`_kok_disi`): kök dışına yazmayı engellemez.
 - Eksik:
   - motor listesi ve takma ad yok;
@@ -130,5 +133,5 @@ alan: MOT-PRJ
 
 <!-- yh:baglar -->
 ## Bağlar (yh üretti)
-- Maddeler: [[Çok proje#^mot-prj-1a|MOT-PRJ-1a]], [[Çok proje#^mot-prj-1b|MOT-PRJ-1b]], [[Çok proje#^mot-prj-1|MOT-PRJ-1]], [[Çok proje#^mot-prj-2a|MOT-PRJ-2a]], [[Çok proje#^mot-prj-2b|MOT-PRJ-2b]], [[Çok proje#^mot-prj-2c|MOT-PRJ-2c]], [[Çok proje#^mot-prj-2|MOT-PRJ-2]], [[Çok proje#^mot-prj-3a|MOT-PRJ-3a]], [[Çok proje#^mot-prj-3|MOT-PRJ-3]], [[Çok proje#^mot-prj-4a|MOT-PRJ-4a]], [[Çok proje#^mot-prj-4b|MOT-PRJ-4b]], [[Çok proje#^mot-prj-4|MOT-PRJ-4]], [[Çok proje#^mot-prj-5a|MOT-PRJ-5a]], [[Çok proje#^mot-prj-5|MOT-PRJ-5]], [[Çok proje#^mot-prj-6a|MOT-PRJ-6a]], [[Çok proje#^mot-prj-6|MOT-PRJ-6]]
+- Maddeler: [[Çok proje 2#^mot-prj-2d|MOT-PRJ-2d]], [[Çok proje#^mot-prj-1a|MOT-PRJ-1a]], [[Çok proje#^mot-prj-1b|MOT-PRJ-1b]], [[Çok proje#^mot-prj-1|MOT-PRJ-1]], [[Çok proje#^mot-prj-2a|MOT-PRJ-2a]], [[Çok proje#^mot-prj-2b|MOT-PRJ-2b]], [[Çok proje#^mot-prj-2c|MOT-PRJ-2c]], [[Çok proje#^mot-prj-2|MOT-PRJ-2]], [[Çok proje#^mot-prj-3a|MOT-PRJ-3a]], [[Çok proje#^mot-prj-3|MOT-PRJ-3]], [[Çok proje#^mot-prj-4a|MOT-PRJ-4a]], [[Çok proje#^mot-prj-4b|MOT-PRJ-4b]], [[Çok proje#^mot-prj-4|MOT-PRJ-4]], [[Çok proje#^mot-prj-5a|MOT-PRJ-5a]], [[Çok proje#^mot-prj-5|MOT-PRJ-5]], [[Çok proje#^mot-prj-6a|MOT-PRJ-6a]], [[Çok proje#^mot-prj-6|MOT-PRJ-6]]
 <!-- /yh:baglar -->

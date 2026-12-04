@@ -3,13 +3,14 @@
 Kod üretir; asıl kaynak alan notları. Kişinin notu bloğun dışına.
 
 <!-- yh:roadmap -->
-**%97 bitti** (801 / 818) · v0.1 %88 · bitiş ~1 gün
+**%98 bitti** (809 / 824) · v0.1 %88 · bitiş ~1 gün
 
 **Kilometre taşları:** v0.1 Özel yetenek reposu %88 · v1.0 Açık sürüm %75
 
-▶ **Şimdi:** [[Çok proje#^mot-prj-1a|MOT-PRJ-1a Motor listesi ayarı ve proje listesi]] · Motor › Çok proje › 1 › 1a
-**Sıradaki:** 2. [[Çok proje#^mot-prj-2a|MOT-PRJ-2a]] · 3. [[Çok proje#^mot-prj-2b|MOT-PRJ-2b]] · 4. [[Çok proje#^mot-prj-4a|MOT-PRJ-4a]]
-**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (811 bitti kaydı, 14 gün)
+▶ **Şimdi:** [[Çok proje#^mot-prj-7|MOT-PRJ-7 Çözüm: Skill önerisi: «mot-prj» iş türü tekrarlıyor]] · Motor › Çok proje › 7
+**Sıradaki:** 2. [[Çok proje 2#^mot-prj-9|MOT-PRJ-9]] · 3. [[Çok proje 2#^mot-prj-11|MOT-PRJ-11]] · 4. [[Beyin ve devir 3 — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı#^mot-bey-11|MOT-BEY-11]]
+**Açık sorunlar (1):** [[S-0075 Skill önerisi «mot-prj» iş türü tekrarlıyor|S-0075]]
+**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (819 bitti kaydı, 14 gün)
 
 ```mermaid
 flowchart TD
@@ -63,7 +64,7 @@ flowchart TD
 - ~~[[Beyin ve devir 2 — Sorgulama beyni, devir kartı ve dosya yeri düzeni|Beyin ve devir (2. parça)]]~~
 - -- **[[Beyin ve devir 3 — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı|Beyin ve devir (3. parça)]]**
   - ~~[[Beyin ve devir 3 — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı#^mot-bey-10|10 Fikir hattında öneri listesi sorudan önce]]~~
-  - ★ [[Beyin ve devir 3 — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı#^mot-bey-11|11 Devir 'Senden' satırı kişinin koşacağı işi göstermiyor (karar 'ben koşarım' dediğinde)]] · sıra 7
+  - ★ [[Beyin ve devir 3 — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı#^mot-bey-11|11 Devir 'Senden' satırı kişinin koşacağı işi göstermiyor (karar 'ben koşarım' dediğinde)]] · sıra 4
 - ~~[[Bilgi katmanı ve görünüm — projeyi baştan sona görmek|Bilgi katmanı ve görünüm]]~~
 - ~~[[Bilgi katmanı ve görünüm 2 — Projeyi baştan sona tek yerden görmek|Bilgi katmanı ve görünüm (2. parça)]]~~
 - ~~[[Bilgi katmanı ve görünüm 3 — Projeyi baştan sona tek yerden görmek|Bilgi katmanı ve görünüm (3. parça)]]~~
@@ -104,7 +105,7 @@ flowchart TD
 - ~~[[Sorgu 3 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor|Sorgu (3. parça)]]~~
 - -- **[[Sorgu 4 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor|Sorgu (4. parça)]]**
   - ~~[[Sorgu 4 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-20|20 Teşhis bulgusu sorgula kaydına girsin: teshis merceği süzgeçte, kanıt olaylar.jsonl satırı; teşhis özeti satır numarası versin, test_yh_soru_uctan_uca expectedFailure kalksın]]~~
-  - ★ [[Sorgu 4 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-22|22 /yh-soru talimatı motorla uyuşmuyor: süzgeç düğümsüz teşhis sorusunu reddediyor, bulgu 'baslik' değil 'ozet' istiyor]] · sıra 8
+  - ★ [[Sorgu 4 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-22|22 /yh-soru talimatı motorla uyuşmuyor: süzgeç düğümsüz teşhis sorusunu reddediyor, bulgu 'baslik' değil 'ozet' istiyor]] · sıra 5
 - ~~[[Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test|Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı]]~~
 - ~~[[Verim ve güvence 2 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test|Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı (2. parça)]]~~
 - ~~[[Verim ve güvence 3 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test|Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı (3. parça)]]~~
@@ -114,23 +115,24 @@ flowchart TD
 - ~~[[Çekirdek — motorun çekirdeği|Çekirdek]]~~
 - ~~[[Çekirdek 2 — motorun çekirdeği|Çekirdek (2. parça)]]~~
 - ~~[[Çekirdek 3 — motorun çekirdeği|Çekirdek (3. parça)]]~~
-- **[[Çok proje|Çok proje]]**
-  - ★ [[Çok proje#^mot-prj-1|1 Motor kaydı ve tarama]] · sıra 1
-    - ▶ **[[Çok proje#^mot-prj-1a|1a Motor listesi ayarı ve proje listesi]]** · sıra 1
-    - ★ [[Çok proje#^mot-prj-1b|1b Projeler klasörünü tarama ve motor ekleme]] · sıra 9
-  - ★ [[Çok proje#^mot-prj-2|2 Hedefe yönlendirme]] · sıra 2
-    - ★ [[Çok proje#^mot-prj-2a|2a Metinden hedef motoru bulma]] · sıra 2
-    - ★ [[Çok proje#^mot-prj-2b|2b Kaynak izi]] · sıra 3
-    - ★ [[Çok proje#^mot-prj-2c|2c Skill ve komutlar hedefe yönelir]] · sıra 5
-  - ★ [[Çok proje#^mot-prj-3|3 MOTORLAR görünümü]] · sıra 6
-    - ★ [[Çok proje#^mot-prj-3a|3a Sürücü haritasında salt okunur Motorlar bölümü]] · sıra 6
-  - ★ [[Çok proje#^mot-prj-4|4 Eklenti proje seçici]] · sıra 4
-    - ★ [[Çok proje#^mot-prj-4a|4a Panelde proje listesi]] · sıra 4
-    - ★ [[Çok proje#^mot-prj-4b|4b O projede aç ve Koş düğmeleri]] · sıra 10
-  - ★ [[Çok proje#^mot-prj-5|5 Hedefte geliştirme]] · sıra 11
-    - ★ [[Çok proje#^mot-prj-5a|5a Sürücü oturumundan motor koşusu]] · sıra 11
-  - ★ [[Çok proje#^mot-prj-6|6 Gerçek deneme]] · sıra —
-    - ★ [[Çok proje#^mot-prj-6a|6a İki projede uçtan uca deneme]] · sıra —
+- -- **[[Çok proje|Çok proje]]**
+  - -- [[Çok proje#^mot-prj-1|1 Motor kaydı ve tarama]] · sıra 6
+    - ~~[[Çok proje#^mot-prj-1a|1a Motor listesi ayarı ve proje listesi]]~~
+    - ★ [[Çok proje#^mot-prj-1b|1b Projeler klasörünü tarama ve motor ekleme]] · sıra 6
+  - ~~[[Çok proje#^mot-prj-2|2 Hedefe yönlendirme]]~~
+  - ~~[[Çok proje#^mot-prj-3|3 MOTORLAR görünümü]]~~
+  - -- [[Çok proje#^mot-prj-4|4 Eklenti proje seçici]] · sıra 7
+    - ~~[[Çok proje#^mot-prj-4a|4a Panelde proje listesi]]~~
+    - ★ [[Çok proje#^mot-prj-4b|4b O projede aç ve Koş düğmeleri]] · sıra 7
+  - ★ [[Çok proje#^mot-prj-5|5 Hedefte geliştirme]] · sıra 8
+    - ★ [[Çok proje#^mot-prj-5a|5a Sürücü oturumundan motor koşusu]] · sıra 8
+  - ~~[[Çok proje#^mot-prj-6|6 Gerçek deneme]]~~
+  - ▶ **[[Çok proje#^mot-prj-7|7 Çözüm: Skill önerisi: «mot-prj» iş türü tekrarlıyor]]** · sıra 1
+- **[[Çok proje 2|Çok proje (2. parça)]]**
+  - ★ [[Çok proje 2#^mot-prj-8|8 Harita sayfasında Motorlar bölümünü çiz]] · sıra 9
+  - ★ [[Çok proje 2#^mot-prj-9|9 Yeni projede varsayılan harita klasörü öteki proje adı sayılıyor]] · sıra 2
+  - ★ [[Çok proje 2#^mot-prj-10|10 Hedef motor bulmada ünsüz yumuşaması]] · sıra 10
+  - ★ [[Çok proje 2#^mot-prj-11|11 Oto commit hatasında git uyarıları gerçek nedeni gizliyor]] · sıra 3
 
 ### ~~Eklenti~~
 

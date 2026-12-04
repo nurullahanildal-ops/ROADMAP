@@ -72,3 +72,5 @@
 - [[Sahte ssh testleri gerçek uzak makine hatalarını yakalamaz]] — 105a-d testleri yeşildi; gerçek makinede 8 ayrı hata çıktı (ssh, CLIXML, regex, 
 - [[PowerShell tek tırnakta .NET regex sonu tek ters bölü geçers]] — -notmatch '\WindowsApps\' yerine tek bölü yazılınca hiçbir eşleşme dönmüyor, hat
 - [[skill-creator tetik ölçümü Windows'ta ve alt ajanda koşmaz]] — run_eval.py Windows'ta pipe üstünde select.select ile OSError verir; alt ajanın 
+- [[Webview yeniden çizimi tık, kaydırma ve odağı kaybettirir]] — Kenar kokpitte ve canlı bantta tık bazen boşa düşüyor; harita yenilenince panel 
+- [[Geçici deneme projesinin yer imi gerçek depoda gizlilik bulg]] — test_gizlilik ve commit düğmesi depo sözcüğünü (surucu) kişisel bilgi sayıyor; p
