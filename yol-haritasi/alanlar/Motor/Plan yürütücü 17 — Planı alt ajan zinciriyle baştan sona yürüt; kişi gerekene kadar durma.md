@@ -5,13 +5,14 @@ kod: MOT-KOS
 ---
 # Plan yürütücü (17. parça)
 
-- [ ] **98a** `[kanal] motor = "komut"`: yeni soruda komut stdin JSON ile çağrılır, hata olay günlüğüne, sahte komutla test [id:: mot-kos-98a] ^mot-kos-98a
+- [x] **98a** `[kanal] motor = "komut"`: yeni soruda komut stdin JSON ile çağrılır, hata olay günlüğüne, sahte komutla test [id:: mot-kos-98a] ^mot-kos-98a
   - ust:: mot-kos-98
   - kaynak:: [[F-0056 Soru kutusu ve kanal bağlayıcısı dış ajan soruları telefona taşır]]
   - sade:: Yeni soru kişinin seçtiği kanala (ör. telefon botu) kendiliğinden gider.
   - dosyalar:: motor/yolharitasi/kanal.py, motor/yolharitasi/ayar.py, tests/test_kanal_2a.py
   - efor:: sonnet-medium
   - oncelik:: P1
+  - kanit:: test 7/7 tests/test_kanal_2a.py · dosya: motor/yolharitasi/kanal.py · ruff/mypy temiz · etkilenen 470 test OK
 - [ ] **98b** Cevap yolu: `yh cevap <kimlik> "<metin>" --kanal telefon`, şık numarası ya da serbest metin ("diğer"), başka projenin sorusu kendi köküne, kutuda kapanış, test [id:: mot-kos-98b] [dependsOn:: mot-kos-98a] ^mot-kos-98b
   - ust:: mot-kos-98
   - kaynak:: [[F-0056 Soru kutusu ve kanal bağlayıcısı dış ajan soruları telefona taşır]]

@@ -441,6 +441,10 @@
   "tests/test_cli_esleme.py",
   "tests/test_kutu_1b.py"
  ],
+ "MOT-KOS-97C": [
+  "motor/yolharitasi/suzgec.py",
+  "tests/test_kutu_1c.py"
+ ],
  "MOT-SRG-10A": [
   "motor/yolharitasi/sorgu_taze.py",
   "skills/yh/reference/rubrik/anlasilirlik.md",

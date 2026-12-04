@@ -317,3 +317,16 @@ def yukle(kok: Path | None = None) -> Ayar:
         salt_okuma=_salt_okuma(kok, agac),
         is_agaci=agac,
     )
+
+
+def kanal_komut(ham: dict[str, Any]) -> str | None:
+    """`[kanal] motor = "komut"` (MOT-KOS-98a): yeni soruda çağrılacak komut; yoksa ya da boşsa None, yazı değilse hata."""
+    kanal = ham.get("kanal", {})
+    if not isinstance(kanal, dict):
+        raise YhHata('ayar [kanal] tablo olmalı: [kanal] motor = "komut"')
+    komut = kanal.get("motor")
+    if komut is None:
+        return None
+    if not isinstance(komut, str):
+        raise YhHata('ayar [kanal] motor yazı olmalı: motor = "komut"')
+    return komut.strip() or None
