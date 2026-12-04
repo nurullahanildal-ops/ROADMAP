@@ -337,10 +337,15 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("--yeni", default="", help="durum: kuyrukta | yapılıyor | çözüldü")
     k.add_argument("--kanit", default="")
     k.add_argument("--madde", default="")
-    k = alt.add_parser("proje", help="çok proje: liste ([[motor]] projeleri: kurulu mu, yüzde, imleç, yarım, soru)")
-    k.add_argument("eylem", choices=("liste", "coz"), nargs="?", default="liste")
-    k.add_argument("metin", nargs="*", default=[], help="coz: hedef motoru bulunacak metin (MOT-PRJ-2d)")
+    k = alt.add_parser("proje", help="çok proje: liste | coz <metin> | tara [klasör] | ekle <yol> ([[motor]] projeleri)")
+    k.add_argument("eylem", choices=("liste", "coz", "tara", "ekle"), nargs="?", default="liste")
+    k.add_argument(
+        "metin", nargs="*", default=[],
+        help="coz: hedef motoru bulunacak metin (MOT-PRJ-2d) · tara: klasör (yoksa sürücünün üst klasörü) · ekle: yol",
+    )
     k.add_argument("--json", action="store_true", help="makine okur biçim")
+    k.add_argument("--ad", default="", help="ekle: motor adı (yoksa klasör adı)")
+    k.add_argument("--takma", action="append", default=[], help="ekle: takma ad (birden çok kez verilebilir)")
     k = alt.add_parser("varsayim", help="varsayım: ekle <metin> --test … | sonuc V-NNNN dogrulandi|curudu --kanit … | liste")
     k.add_argument("eylem", choices=("ekle", "sonuc", "liste"))
     k.add_argument("arg", nargs="*", default=[], help="ekle: metin · sonuc: V-NNNN dogrulandi|curudu")
@@ -765,6 +770,23 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
 
             print(_json.dumps(d, ensure_ascii=False) if a.json else proje.coz_satir(d))
             return 0 if d["durum"] == "bulundu" else 1
+        if a.eylem == "tara":  # MOT-PRJ-1b: alt klasörlerin git / CLAUDE.md / yh durumu; hiçbir yere yazmaz
+            if len(a.metin) > 1:
+                raise YhHata("yh proje tara [klasör]")
+            yer = Path(a.metin[0]) if a.metin else None
+            if a.json:
+                import json as _json
+
+                print(_json.dumps(proje.tara(ayar, yer), ensure_ascii=False, indent=2))
+            else:
+                print(proje.tara_metin(ayar, yer))
+            return 0
+        if a.eylem == "ekle":  # MOT-PRJ-1b: yalnız sürücü ayarına [[motor]]; motorun klasörüne dokunmaz
+            if len(a.metin) != 1:
+                raise YhHata("yh proje ekle <yol> [--ad …] [--takma …]")
+            d = proje.ekle(ayar, Path(a.metin[0]), a.ad, a.takma)
+            print(proje.ekle_satir(d))
+            return 0
         if a.json:
             print(proje.json_metin(ayar))
         else:
