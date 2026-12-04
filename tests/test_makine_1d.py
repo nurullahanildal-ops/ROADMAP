@@ -7,7 +7,7 @@ from yolharitasi import makine, uzak_ssh
 from yolharitasi.makine import Makine
 
 M = Makine(ad="ikinci", ssh="kul@ana", kok="D:/proje", cikti="D:/cikti")
-URL = "ssh://kul@ana/D:/proje"
+URL = "kul@ana:D:/proje"  # 105e: sürücülü yolda scp biçimi
 
 UZAK_OLUSTU = "\n".join(
     ["YH|kok|olustu|D:/proje", "YH|cikti|olustu|D:/cikti", "YH|depo|olustu|D:/proje", "YH|ayar|ok|updateInstead"]

@@ -522,7 +522,8 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("--ad", default="", help="koşu adı (dal yh/uzak/<ad>, günlük <ad>.log); varsayılan zaman damgası")
     k.add_argument("--sure", type=float, default=3600.0, help="uzak koşu üst süresi, saniye (varsayılan 3600)")
     k.add_argument("--gizli-izin", action="store_true", help="gizli bilgi bulgusuna kişi onayı verildi (103b); yoksa dal itilmez")
-    k.add_argument("komut", nargs="*", help="uzakta koşacak komut (önüne `--` koy)")
+    # dest ayrı: üst düzey `komut` (alt komut adı) alanını ezmesin (105e: `yh uzak` hiç çalışmıyordu).
+    k.add_argument("uzak_komut", nargs="*", metavar="komut", help="uzakta koşacak komut (önüne `--` koy)")
     alt.add_parser("durum-satiri", help="statusLine için tek satır: kos canlı durumu ya da yüzde + sıradaki (F-0008)")
     k = alt.add_parser("hat", help="başlangıç hattı: aşamalar + kod kapısı (F-0001)")
     eylemler = ["kur", "durum", "skill", "benzer", "indirme", "dallar", "kararlar", "planlar", "test", "hesap", "risk"]
@@ -1699,7 +1700,7 @@ def _uzak_kos(a: argparse.Namespace, ayar: Ayar) -> int:
     if m is None:
         var = f" (var: {', '.join(tum)})" if tum else ""
         raise YhHata(f"makine `{a.makine}` {makine.DOSYA_ADI} dosyasında tanımlı değil{var}")
-    parcalar = list(a.komut)
+    parcalar = list(a.uzak_komut)
     if parcalar and parcalar[0] == "--":
         parcalar = parcalar[1:]
     s = uzak.calistir(m, ayar.kok, " ".join(parcalar), ad=a.ad or None, zaman=a.sure, izin=a.gizli_izin)

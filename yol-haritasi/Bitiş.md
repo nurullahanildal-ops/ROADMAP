@@ -18,4 +18,5 @@ gantt
   Herkese açık sürüm :a1, after a0, 1d
   section Kilometre taşı yok
   Plan yürütücü (19. parça) :a2, 2026-12-04, 1d
+  Plan yürütücü (20. parça) :a3, 2026-12-04, 1d
 ```

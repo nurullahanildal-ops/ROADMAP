@@ -77,7 +77,7 @@ class SshCekirdegi(unittest.TestCase):
         self.assertTrue(s.tamam)
         self.assertEqual((s.cikti, s.hata), ("ok", ""))
         self.assertEqual(goruldu["kw"]["stdin"], subprocess.DEVNULL)
-        self.assertEqual(goruldu["komut"][0], "ssh")
+        self.assertEqual(goruldu["komut"][0], uzak_ssh.ssh_komutu())
 
     def test_zaman_asimi_ve_ssh_yok(self):
         def asim(komut, **kw):

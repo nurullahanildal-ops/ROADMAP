@@ -16,6 +16,7 @@ hiç okunmaz (kapalıyken davranış bit bit aynı). Motor deposunda kişiye öz
     surec = ["blender.exe"]       # bu süreçler koşarken iş gitmez
     gpu_sicaklik = 80             # °C üstünde iş gitmez
     pil_alti = 20                 # % altında iş gitmez
+    # gizli_izin = true           # kişinin kalıcı onayı: gizli bilgi kapısı bu makineye karşı geçilir (öntanım false)
 """
 
 from __future__ import annotations
@@ -30,7 +31,7 @@ from .hata import YhHata
 
 DOSYA_ADI = "makineler.toml"
 AD_BICIMI = re.compile(r"[a-z0-9][a-z0-9_-]*")
-_ALANLAR = {"ad", "ssh", "kok", "cikti", "yuva", "yetenek", "hesap", "yuk"}
+_ALANLAR = {"ad", "ssh", "kok", "cikti", "yuva", "yetenek", "hesap", "yuk", "gizli_izin"}
 _YUK_ALANLARI = {"surec", "gpu_sicaklik", "pil_alti"}
 
 
@@ -53,6 +54,7 @@ class Makine:
     yetenek: tuple[str, ...] = ()
     hesap: str = ""
     yuk: YukEsigi = field(default_factory=YukEsigi)
+    gizli_izin: bool = False  # kişinin kalıcı onayı: gizli bilgi kapısı bu makineye karşı geçilir (105e, K-0273)
 
 
 def dosya_yolu(ev: Path | None = None) -> Path:
@@ -80,6 +82,12 @@ def _yazi(t: dict[str, Any], alan: str, ad: str, zorunlu: bool = False) -> str:
 def _tam(v: Any, ad: str, alan: str, alt: int, ust: int) -> int:
     if isinstance(v, bool) or not isinstance(v, int) or not alt <= v <= ust:
         raise _hata(f"`{ad}`: `{alan}` {alt}–{ust} arası tam sayı olmalı")
+    return v
+
+
+def _mantik(v: Any, ad: str, alan: str) -> bool:
+    if not isinstance(v, bool):
+        raise _hata(f"`{ad}`: `{alan}` true / false olmalı")
     return v
 
 
@@ -118,6 +126,7 @@ def _makine(t: Any, sira: int) -> Makine:
         yetenek=_yazi_listesi(t["yetenek"], ad, "yetenek") if "yetenek" in t else (),
         hesap=_yazi(t, "hesap", ad),
         yuk=yuk,
+        gizli_izin=_mantik(t.get("gizli_izin", False), ad, "gizli_izin"),
     )
 
 
@@ -196,13 +205,19 @@ function Bul($adlar){ Get-Command $adlar -CommandType Application -ErrorAction S
 Say ssh ok 'baglandi'
 $g = Bul @('git'); if ($g) { Say git ok (& $g.Source --version) } else { Say git yok '' }
 $py = Get-Command @('python','python3','py') -CommandType Application -ErrorAction SilentlyContinue |
-  Where-Object { $_.Source -notmatch '\WindowsApps\' } | Select-Object -First 1
+  Where-Object { $_.Source -notmatch '\\WindowsApps\\' } | Select-Object -First 1
 if ($py) {
   Say python ok (& $py.Source --version 2>&1)
   & $py.Source -c "import tomllib,sys; sys.exit(0)" 2>$null
   if ($LASTEXITCODE -eq 0) { Say bagimlilik ok 'tomllib' } else { Say bagimlilik yok 'tomllib (Python 3.11+ gerekir)' }
-  $yh = (& $py.Source -I -c "import sys; sys.path.insert(0,'motor'); import yolharitasi; print(yolharitasi.__version__)" 2>$null)
-  if ($LASTEXITCODE -eq 0 -and $yh) { Say yh ok $yh } else { Say yh yok 'proje kökünde yolharitasi yüklenemedi' }
+  if ($KokVar) {
+    $yhk = "import sys; sys.path.insert(0,'motor'); import yolharitasi; print(yolharitasi.__version__)"
+    $yh = (& $py.Source -I -c $yhk 2>$null)
+    if ($LASTEXITCODE -eq 0 -and $yh) { Say yh ok $yh }
+    elseif (-not (Test-Path -LiteralPath (Join-Path $Kok 'motor'))) {
+      Say yh yok 'kökte dosya yok: yerelden it (git push <makine> HEAD:<uzak dal>)' }
+    else { Say yh yok 'proje kökünde yolharitasi yüklenemedi' }
+  } else { Say yh yok "proje kökü yok: $Kok (yh makine kur)" }
 } else {
   Say python yok 'Store kısayolu sayılmaz'
   Say bagimlilik yok 'Python yok'
@@ -218,6 +233,17 @@ elseif ((Test-Path -LiteralPath "$ev\.claude.json") -and
 elseif ($env:ANTHROPIC_API_KEY) { $giris = $true }
 if ($giris) { Say claude-giris ok 'giris var' } else { Say claude-giris yok 'claude ile giriş yapılmamış' }
 """
+
+
+def denetim_betigi(m: Makine) -> str:
+    """Denetim betiği + kök yoklaması (kök varsa oraya geçilir; yoksa `$KokVar` yanlış)."""
+    on = (
+        "[Console]::OutputEncoding=[System.Text.Encoding]::UTF8\n"
+        f"$Kok={_ps(m.kok.strip())}\n"
+        "$KokVar=Test-Path -LiteralPath $Kok\n"
+        "if ($KokVar) { Set-Location -LiteralPath $Kok }\n"
+    )
+    return on + DENETIM_BETIGI
 
 
 @dataclass(frozen=True)
@@ -254,10 +280,12 @@ def denetle(m: Makine, calistir: Any = None) -> list[Bulgu]:
     """Makineyi salt okur denetle. SSH kurulamazsa ilk bulgu `ssh` eksik, ötekiler 'bağlanılamadı'."""
     from . import uzak_ssh
 
-    cal = calistir or uzak_ssh.calistir
-    s = cal(m, DENETIM_BETIGI)
+    # Kurulumdan önce de çalışsın: kök yokken `uzak_ssh.calistir`ın `Set-Location` öneki betiği düşürüyor,
+    # neden "SSH bağlantısı eksik" görünüyordu (105e). Kök betikte yoklanır, eksikse `yh` satırı söyler.
+    cal = calistir or _uzak_calistir
+    s = cal(m, denetim_betigi(m))
     if not s.tamam and not any(x.startswith("YH|") for x in s.cikti.splitlines()):
-        neden = (s.hata or s.cikti or f"çıkış kodu {s.kod}").strip().splitlines()[0][:120]
+        neden = uzak_ssh.hata_ozeti(s.hata, s.cikti, s.kod)
         return [Bulgu("ssh", False, neden)] + [Bulgu(k, False, "bağlanılamadı") for k in KONTROLLER[1:]]
     return ayristir(s.cikti)
 
@@ -276,12 +304,21 @@ def rapor(m: Makine, bulgular: list[Bulgu]) -> str:
 # Kişi onayıyla (`--onay`) çalışır; onaysız yalnız ne yapılacağı yazılır. Her adım tekrar çalışınca bozmaz:
 # var olan klasör / depo / ayar aynen kalır, yerelde başka değere işaret eden uzak bağlantı ve `core.sshCommand` ezilmez.
 # Yönetici hakkı gerektiren işler (OpenSSH sunucusu, yönetici anahtar dosyası, git kurulumu) yapılmaz, kişiye söylenir.
-SISTEM_SSH = "C:/Windows/System32/OpenSSH/ssh.exe"
+SISTEM_SSH = "C:/Windows/System32/OpenSSH/ssh.exe"  # uzak_ssh.SISTEM_SSH ile aynı
 SSH_KOMUTU = f"{SISTEM_SSH} -o BatchMode=yes"
 
 
 def uzak_url(m: Makine) -> str:
-    """Uzak proje kopyasının git adresi: `ssh://kullanici@ana/D:/proje`."""
+    """Uzak proje kopyasının git adresi. Sürücülü Windows yolunda scp biçimi `kullanici@ana:D:/proje`: `ssh://…/D:/proje`
+    uzakta `/D:/proje` olarak gidiyor, Windows git depoyu bulamıyordu (105e gerçek deneme). Öteki yollarda `ssh://`."""
+    yol = m.kok.strip().replace(chr(92), "/")
+    if re.match(r"^[A-Za-z]:/", yol):
+        return f"{m.ssh}:{yol}"
+    return f"ssh://{m.ssh}/{yol.lstrip('/')}"
+
+
+def _eski_uzak_url(m: Makine) -> str:
+    """105e öncesi `kur`un yazdığı adres; görülürse yenisine çevrilir."""
     return f"ssh://{m.ssh}/{m.kok.strip().replace(chr(92), '/').lstrip('/')}"
 
 
@@ -371,7 +408,7 @@ def _uzak_calistir(m: Makine, betik: str) -> Any:
     if len(kodlu) > uzak_ssh.KODLU_EN_COK:
         raise YhHata(f"{m.ad}: betik çok uzun")
     uzak_komut = f"powershell -NoProfile -NonInteractive -EncodedCommand {kodlu}"
-    komut = ["ssh", *sec, "--", uzak_ssh.hedef_dogrula(m.ssh), uzak_komut]
+    komut = [uzak_ssh.ssh_komutu(), *sec, "--", uzak_ssh.hedef_dogrula(m.ssh), uzak_komut]
     try:
         p = subprocess.run(
             komut,
@@ -408,10 +445,12 @@ def _yerel_git(kok: Path, argv: list[str]) -> tuple[int, str]:
 
 
 def _uzak_adimlar(m: Makine, calistir: Any) -> list[Adim]:
+    from . import uzak_ssh
+
     s = calistir(m, kur_betigi(m))
     satirlar = [x.strip().split("|", 3) for x in s.cikti.splitlines() if x.strip().startswith("YH|")]
     if not satirlar:
-        neden = (s.hata or s.cikti or f"çıkış kodu {s.kod}").strip().splitlines()[0][:120]
+        neden = uzak_ssh.hata_ozeti(s.hata, s.cikti, s.kod)
         return [Adim("ssh", "kisiye", f"SSH bağlanamadı: {neden}")]
     sonuc: list[Adim] = []
     for p in satirlar:
@@ -436,6 +475,9 @@ def _yerel_adimlar(m: Makine, yerel: Path, git: Any, ssh_var: bool) -> list[Adim
         sonuc.append(Adim("uzak-bağlantı", "olustu" if k == 0 else "hata", url if k == 0 else c))
     elif mevcut == url:
         sonuc.append(Adim("uzak-bağlantı", "var", url))
+    elif mevcut == _eski_uzak_url(m):
+        k, c = git(yerel, ["remote", "set-url", m.ad, url])
+        sonuc.append(Adim("uzak-bağlantı", "yapildi" if k == 0 else "hata", f"{mevcut} -> {url}" if k == 0 else c))
     else:
         sonuc.append(Adim("uzak-bağlantı", "hata", f"`{m.ad}` zaten başka adrese işaret ediyor ({mevcut}); dokunulmadı"))
     kod, mevcut = git(yerel, ["config", "--local", "--get", "core.sshCommand"])

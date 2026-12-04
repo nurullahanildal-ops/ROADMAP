@@ -3,11 +3,12 @@
 Kod üretir; asıl kaynak alan notları. Kişinin notu bloğun dışına.
 
 <!-- yh:roadmap -->
-**%98 bitti** (788 / 796) · v0.1 %82 · bitiş ~1 gün
+**%98 bitti** (788 / 800) · v0.1 %82 · bitiş ~1 gün
 
 **Kilometre taşları:** v0.1 Özel yetenek reposu %82 · v1.0 Açık sürüm %75
 
 ▶ **Şimdi:** [[Plan yürütücü 19 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-105e|MOT-KOS-105e Gerçek iki makinede deneme: `makine denetle` + `uzak` ile test + bir uzak yuva işi; kanıt kişi onayı]] · Motor › Plan yürütücü (19. parça) › 105 › 105e
+**Sıradaki:** 2. [[Plan yürütücü 20 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-105h|MOT-KOS-105h]] · 3. [[Plan yürütücü 20 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-105f|MOT-KOS-105f]] · 4. [[Plan yürütücü 20 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-105g|MOT-KOS-105g]]
 **Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (798 bitti kaydı, 14 gün)
 
 ```mermaid
@@ -99,6 +100,10 @@ flowchart TD
     - ~~[[Plan yürütücü 19 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-105c|105c Belge: tasarım belgesinde yeni bölüm, koşu başvurusu, README iki dil; Windows SSH tuzakları; ortak bilgi kararı]]~~
     - ~~[[Plan yürütücü 19 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-105d|105d Uçtan uca (sahte ssh, yerel süreç): 1 yerel + 1 uzak yuva aynı anda; aynı dosyalı iki iş birlikte başlamaz; `_durum/` yalnız yerelde; özellik kapalıyken tam takım aynı; gizlilik testi geçer]]~~
     - ▶ **[[Plan yürütücü 19 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-105e|105e Gerçek iki makinede deneme: `makine denetle` + `uzak` ile test + bir uzak yuva işi; kanıt kişi onayı]]** · sıra 1
+    - ★ [[Plan yürütücü 20 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-105f|105f Uzak yuva deneme işi: laptop'taki ajan rapora tek satır yazar]] · sıra 3
+    - ★ [[Plan yürütücü 20 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-105g|105g Uzak günlükte yerel komut stderr'i NativeCommandError olarak sarılıyor]] · sıra 4
+    - ★ [[Plan yürütücü 20 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-105h|105h makine denetle uzak claude sürümünü yerelle karşılaştırsın (takma ad başka modele gidiyor)]] · sıra 2
+    - ★ [[Plan yürütücü 20 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-105i|105i makine kur onayla uzak kökü ilk itmeyle doldursun]] · sıra 5
   - ~~[[Plan yürütücü 19 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-106|106 İstek I-0014: sorun S-0056 için çözüm üret]]~~
   - ~~[[Plan yürütücü 19 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-107|107 Gizlilik testi düşüyor: tests/test_uzak_2b.py:61 sahte e-posta gerçek adres sayılıyor]]~~
   - ~~[[Plan yürütücü 19 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-108|108 Gizlilik testi düşüyor: uzak gizli bilgi testindeki örnek e-posta (tests/test_uzak_2b.py:61,67) gerçek alan adı gibi görünüyor]]~~

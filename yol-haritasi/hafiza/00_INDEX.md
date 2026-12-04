@@ -68,3 +68,6 @@
 - [[Kararsız test maddesinde kök kaynakta dosyalar yalnız test y]] — MOT-KOS-86: işçi yarışı esdongu.py'de düzeltti, madde 'yazma sınırı aşıldı' enge
 - [[Gerçek projede güvenlik taraması sınama verisindeki sahte an]] — ikinci proje yarım hattı 14/20'de durdu: 8 kritik açık; kapatılınca yeniden tara
 - [[Commit önerisi yeni biten işin dosyasını eski maddeye veriyo]] — Koşu sonu commit'i: 105c'nin TASARIM/README değişikliği 113b/136b/KOS-4 iletisin
+- [[Windows'ta Python'dan ssh çağrısı Git ssh'ine gider]] — Uzak komut 'Permission denied (publickey)'; elle PowerShell'den ssh çalışıyor.
+- [[Sahte ssh testleri gerçek uzak makine hatalarını yakalamaz]] — 105a-d testleri yeşildi; gerçek makinede 8 ayrı hata çıktı (ssh, CLIXML, regex, 
+- [[PowerShell tek tırnakta .NET regex sonu tek ters bölü geçers]] — -notmatch '\WindowsApps\' yerine tek bölü yazılınca hiçbir eşleşme dönmüyor, hat

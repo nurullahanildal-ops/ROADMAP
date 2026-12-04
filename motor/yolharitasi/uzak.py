@@ -191,6 +191,7 @@ def calistir(
         raise YhHata(f"uzak: git bağlantısı `{m.ad}` yok; önce `yh makine kur {m.ad}`")
     sonuc = Sonuc(ad=ad, dal=dal, kod=-1)
     gizli = gizli_tara(yerel, git)
+    izin = izin or m.gizli_izin  # makineler.toml'da kişinin kalıcı onayı (105e)
     if gizli and not izin:
         raise GizliEngel(gizli)
     if gizli:

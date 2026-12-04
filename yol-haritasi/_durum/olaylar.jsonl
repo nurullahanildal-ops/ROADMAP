@@ -2840,3 +2840,29 @@
 {"zaman": "2026-12-04T13:49:53+03:00", "olay": "devir", "model": "sonnet", "sohbet": "YENİ", "siradaki": "mot-kos-105e"}
 {"zaman": "2026-12-04T13:50:32+03:00", "olay": "kisi_commit", "ad": "MOT-KOS-105d", "sha": "32424ddd", "dosya": 1}
 {"zaman": "2026-12-04T13:50:32+03:00", "olay": "kisi_commit", "ad": "MOT-KOS-110", "sha": "c339dc9c", "dosya": 1}
+{"zaman": "2026-12-04T13:50:32+03:00", "olay": "kisi_commit", "ad": "harita notları", "sha": "fa864710", "dosya": 10}
+{"zaman": "2026-12-04T13:50:50+03:00", "olay": "basla", "id": "mot-kos-105e", "zorla": null, "oturum": "6a577488-3ee1-48ff-ae2f-c18f98c841e1", "cakisma_onayli": null}
+{"zaman": "2026-12-04T14:05:18+03:00", "olay": "soru", "id": "mot-kos-105e", "neden": "kapsam dışı"}
+{"zaman": "2026-12-04T14:05:29+03:00", "olay": "soru", "id": "mot-kos-105e", "neden": "kapsam dışı"}
+{"zaman": "2026-12-04T14:05:34+03:00", "olay": "soru", "id": "mot-kos-105e", "neden": "kapsam dışı"}
+{"zaman": "2026-12-04T14:05:38+03:00", "olay": "karar", "karar": "K-0270", "id": "mot-kos-105e", "kaynak": "kisi", "kapsam": "madde"}
+{"zaman": "2026-12-04T14:05:38+03:00", "olay": "cevap", "id": "mot-kos-105e", "karar": "K-0270", "ayni": null}
+{"zaman": "2026-12-04T14:05:48+03:00", "olay": "soru", "id": "mot-kos-105e", "neden": "kapsam dışı"}
+{"zaman": "2026-12-04T14:06:02+03:00", "olay": "karar", "karar": "K-0271", "id": "mot-kos-105e", "kaynak": "kisi", "kapsam": "madde"}
+{"zaman": "2026-12-04T14:06:02+03:00", "olay": "cevap", "id": "mot-kos-105e", "karar": "K-0271", "ayni": null}
+{"zaman": "2026-12-04T14:10:12+03:00", "olay": "soru", "id": "mot-kos-105e", "neden": "her_zaman_sor: commit"}
+{"zaman": "2026-12-04T14:10:22+03:00", "olay": "karar", "karar": "K-0272", "id": "mot-kos-105e", "kaynak": "kisi", "kapsam": "madde"}
+{"zaman": "2026-12-04T14:10:22+03:00", "olay": "cevap", "id": "mot-kos-105e", "karar": "K-0272", "ayni": null}
+{"zaman": "2026-12-04T14:13:17+03:00", "olay": "soru", "id": "mot-kos-105e", "neden": "her_zaman_sor: gizli"}
+{"zaman": "2026-12-04T14:14:29+03:00", "olay": "karar", "karar": "K-0273", "id": "mot-kos-105e", "kaynak": "kisi", "kapsam": "madde"}
+{"zaman": "2026-12-04T14:14:29+03:00", "olay": "cevap", "id": "mot-kos-105e", "karar": "K-0273", "ayni": null}
+{"zaman": "2026-12-04T14:15:36+03:00", "olay": "ekle", "id": "mot-kos-105f", "ust": "mot-kos-105", "bulundu": "MOT-KOS-105e"}
+{"zaman": "2026-12-04T14:16:50+03:00", "olay": "ekle", "id": "mot-kos-105g", "ust": "mot-kos-105", "bulundu": "MOT-KOS-105e"}
+{"zaman": "2026-12-04T14:17:01+03:00", "olay": "ekle", "id": "mot-kos-105h", "ust": "mot-kos-105", "bulundu": "MOT-KOS-105e"}
+{"zaman": "2026-12-04T14:17:06+03:00", "olay": "ekle", "id": "mot-kos-105i", "ust": "mot-kos-105", "bulundu": "MOT-KOS-105e"}
+{"zaman": "2026-12-04T14:17:26+03:00", "olay": "ders", "ders": "Windows'ta Python'dan ssh çağrısı Git ssh'ine gider"}
+{"zaman": "2026-12-04T14:17:26+03:00", "olay": "ders", "ders": "Sahte ssh testleri gerçek uzak makine hatalarını yakalamaz"}
+{"zaman": "2026-12-04T14:17:26+03:00", "olay": "ders", "ders": "PowerShell tek tırnakta .NET regex sonu tek ters bölü geçers"}
+{"zaman": "2026-12-04T14:28:02+03:00", "olay": "soru", "id": "mot-kos-105e", "neden": "her_zaman_sor: commit"}
+{"zaman": "2026-12-04T14:41:03+03:00", "olay": "karar", "karar": "K-0274", "id": "mot-kos-105e", "kaynak": "kisi", "kapsam": "madde"}
+{"zaman": "2026-12-04T14:41:03+03:00", "olay": "cevap", "id": "mot-kos-105e", "karar": "K-0274", "ayni": null}

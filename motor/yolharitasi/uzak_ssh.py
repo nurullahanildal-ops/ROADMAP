@@ -10,6 +10,8 @@ Kurallar:
 from __future__ import annotations
 
 import base64
+import html
+import os
 import re
 import subprocess
 from collections.abc import Callable
@@ -25,6 +27,27 @@ BAGLANTI_ZAMANI = 10
 KODLU_EN_COK = 7000
 _HEDEF = re.compile(r"[A-Za-z0-9_][A-Za-z0-9_.@:\-\[\]]*")
 _CLIXML_BLOK = re.compile(r"<Objs\b.*?</Objs>", re.DOTALL)
+_CLIXML_HATA = re.compile(r'<S S="Error">(.*?)</S>', re.DOTALL)
+_CLIXML_KOD = re.compile(r"_x([0-9A-Fa-f]{4})_")
+SISTEM_SSH = "C:/Windows/System32/OpenSSH/ssh.exe"
+# OpenSSH'nin bağlantıyı bozmayan uyarıları (`** WARNING: … post-quantum …`, `Warning: Permanently added …`).
+_UYARI = re.compile(r"^\s*(\*\*|warning:)", re.IGNORECASE)
+
+
+def ssh_komutu() -> str:
+    """Windows'ta sistem OpenSSH (anahtar ajanı ve `~/.ssh/config` onunla çalışır; PATH'teki Git `ssh`i değil).
+    Yoksa ya da Windows değilse PATH'teki `ssh` (MOT-KOS-105e gerçek deneme)."""
+    if os.name == "nt" and os.path.isfile(SISTEM_SSH):
+        return SISTEM_SSH
+    return "ssh"
+
+
+def hata_ozeti(hata: str, cikti: str = "", kod: int = 0) -> str:
+    """İlk anlamlı hata satırı: OpenSSH uyarı satırları atlanır (asıl neden onların altında kalıyordu)."""
+    satirlar = [s.strip() for s in (hata or cikti or "").splitlines() if s.strip()]
+    anlamli = [s for s in satirlar if not _UYARI.match(s)]
+    secili = (anlamli or satirlar or [f"çıkış kodu {kod}"])[0]
+    return secili[:120]
 
 _SECENEKLER = (
     "BatchMode=yes",
@@ -99,7 +122,7 @@ def betik_hazirla(makine: Makine, betik: str, dizin: str | None = None) -> str:
     return on + betik
 
 
-def argv(makine: Makine, betik: str, dizin: str | None = None, ssh_exe: str = "ssh") -> list[str]:
+def argv(makine: Makine, betik: str, dizin: str | None = None, ssh_exe: str | None = None) -> list[str]:
     hedef = hedef_dogrula(makine.ssh)
     kodlu = kodla(betik_hazirla(makine, betik, dizin))
     if len(kodlu) > KODLU_EN_COK:
@@ -107,7 +130,14 @@ def argv(makine: Makine, betik: str, dizin: str | None = None, ssh_exe: str = "s
     sec: list[str] = []
     for s in _SECENEKLER:
         sec += ["-o", s]
-    return [ssh_exe, *sec, "--", hedef, f"powershell -NoProfile -NonInteractive -EncodedCommand {kodlu}"]
+    return [ssh_exe or ssh_komutu(), *sec, "--", hedef, f"powershell -NoProfile -NonInteractive -EncodedCommand {kodlu}"]
+
+
+def _clixml_hatalari(m: re.Match[str]) -> str:
+    """CLIXML bloğundaki hata akışı (`<S S="Error">`) düz metne; ilerleme kaydı gibi ötekiler atılır (105e: uzak
+    `Set-Location` hatası bloğun içinde kalıp tümden siliniyordu, neden boş görünüyordu)."""
+    parcalar = [_CLIXML_KOD.sub(lambda k: chr(int(k.group(1), 16)), html.unescape(s)) for s in _CLIXML_HATA.findall(m.group(0))]
+    return "".join(parcalar)
 
 
 def clixml_suz(metin: str) -> str:
@@ -115,7 +145,7 @@ def clixml_suz(metin: str) -> str:
     if not metin:
         return ""
     t = metin.replace("#< CLIXML", "")
-    t = _CLIXML_BLOK.sub("", t)
+    t = _CLIXML_BLOK.sub(_clixml_hatalari, t)
     return "\n".join(s for s in t.replace("\r\n", "\n").split("\n") if s.strip()).strip()
 
 
@@ -124,10 +154,11 @@ def calistir(
     betik: str,
     dizin: str | None = None,
     zaman_asimi: float = ZAMAN_ASIMI,
-    ssh_exe: str = "ssh",
+    ssh_exe: str | None = None,
     calistirici: Callable[..., Any] = subprocess.run,
 ) -> Sonuc:
     """Uzakta betiği koş. Zaman aşımı ve ssh yok: kod 255 / 124, hata metninde neden."""
+    ssh_exe = ssh_exe or ssh_komutu()
     komut = argv(makine, betik, dizin, ssh_exe)
     try:
         p = calistirici(

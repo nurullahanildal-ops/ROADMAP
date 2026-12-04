@@ -246,7 +246,7 @@ def _hazirla(ayar: Ayar, m: Makine, wt: Path, ad: str) -> tuple[str, str]:
         raise UzakHazirDegil("uzak: yerel git kimliği (user.name / user.email) yok")
     if _git(wt, "remote", "get-url", m.ad)[0] != 0:
         raise UzakHazirDegil(f"uzak: git bağlantısı `{m.ad}` yok; önce `yh makine kur {m.ad}`")
-    if bulgu := uzak.gizli_tara(wt, uzak._yerel_git):
+    if (bulgu := uzak.gizli_tara(wt, uzak._yerel_git)) and not m.gizli_izin:  # 105e: makine başına kalıcı onay
         raise UzakHazirDegil(f"uzak: gizli bilgi uzağa gitmez ({len(bulgu)} bulgu): {'; '.join(bulgu[:3])}")
     k, c = _git(wt, "push", "-q", m.ad, f"HEAD:refs/heads/{uzak.DAL_ONEKI}{ad}")
     if k != 0:

@@ -63,6 +63,11 @@ kod: MOT-KOS
     - dosyalar:: yol-haritasi/rapor/uzak-makine-deneme.md
     - efor:: sonnet-medium
     - oncelik:: P3
+    - soru:: MOT-KOS-105e kanıtı yeterli mi? denetle 8/8 hazır; yh uzak ile laptop'ta 55 test OK; uzak yuva işi 105f çıkış 0, uzak commit 392afa78 geri geldi; 8 gerçek hata düzeltildi; tam takım 2767 OK.
+    - karar:: K-0274
+    - secenek:: onaylıyorum, kapat
+    - secenek:: eksik var
+    - oneri:: onaylıyorum, kapat
 - [x] **106** İstek I-0014: sorun S-0056 için çözüm üret [id:: mot-kos-106] ^mot-kos-106
   - oncelik:: P0
   - kaynak:: istek I-0014
