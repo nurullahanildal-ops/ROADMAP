@@ -1,12 +1,14 @@
 ---
 tur: fikir
 id: F-0068
-durum: kanitli
+durum: yerlesti
 kaynak: kisi
 tarih: 2026-12-05
 boyut: L
 merdiven: 5
 dogrulandi: evet
+maddeler: mot-dvr-1, mot-dvr-1a, mot-dvr-1b, mot-dvr-2, mot-dvr-2a, mot-dvr-2b, mot-dvr-3, mot-dvr-3a, mot-dvr-3b, mot-dvr-4, mot-dvr-4a, mot-dvr-5, mot-dvr-5a
+ilerleme: 0/13
 ---
 # F-0068 Devralmada güven sınırı: hedef repo talimatı veri, yıkıcı komut onaylı
 
@@ -95,3 +97,8 @@ alan: MOT-DVR
 
 Devralma başında ajanı hedef repo metnine karşı korur; yönergenin "kanıtsız güvenme, yıkıcıyı onaysız yapma" ilkesini koda bağlar.
 Kişinin ve yh'nin kuralı her hedefte aynı kalır.
+
+<!-- yh:baglar -->
+## Bağlar (yh üretti)
+- Maddeler: [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-1a|MOT-DVR-1a]], [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-1b|MOT-DVR-1b]], [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-1|MOT-DVR-1]], [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-2a|MOT-DVR-2a]], [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-2b|MOT-DVR-2b]], [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-2|MOT-DVR-2]], [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-3a|MOT-DVR-3a]], [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-3b|MOT-DVR-3b]], [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-3|MOT-DVR-3]], [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-4a|MOT-DVR-4a]], [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-4|MOT-DVR-4]], [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-5a|MOT-DVR-5a]], [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-5|MOT-DVR-5]]
+<!-- /yh:baglar -->

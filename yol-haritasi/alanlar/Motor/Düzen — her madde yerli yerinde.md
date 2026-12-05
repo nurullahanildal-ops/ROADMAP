@@ -5,7 +5,7 @@ kod: MOT-DZN
 ---
 # Düzen — her madde yerli yerinde
 
-- [ ] **1** Taşıma çekirdeği: aynı projede alan değiştirme [id:: mot-dzn-1] ^mot-dzn-1
+- [x] **1** Taşıma çekirdeği: aynı projede alan değiştirme [id:: mot-dzn-1] ^mot-dzn-1
   - kaynak:: [[F-0063 Düzen her madde yerli yerinde (taşıma, sıra, gereklilik)]]
   - dosyalar:: motor/yolharitasi/tasi.py, motor/yolharitasi/cli.py, tests/test_tasi.py
   - efor:: sonnet-medium
@@ -15,11 +15,12 @@ kod: MOT-DZN
     - oncelik:: P2
     - dosyalar:: motor/yolharitasi/tasi.py, motor/yolharitasi/cli.py, tests/test_tasi.py
     - kanit:: test 1081/1081 (etkilenen liste + test_tasi, 1086 koşu, 5 atlandı); sonraki cli.py değişken adı düzeltmesinden sonra test 21/21 (test_tasi, test_cli_esleme); ruff ve mypy temiz. Taşıma komutu yeni modülde; olay ve dış bağ yeniden yazımı MOT-DZN-1b, o zamana dek dışarıdan bağlı açık madde ya da açık sorun varsa taşıma reddedilir.
-  - [ ] **1b** Bağları yeniden yazma ve olay [id:: mot-dzn-1b] [dependsOn:: mot-dzn-1a] ^mot-dzn-1b
+  - [x] **1b** Bağları yeniden yazma ve olay [id:: mot-dzn-1b] [dependsOn:: mot-dzn-1a] ^mot-dzn-1b
     - kaynak:: [[F-0063 Düzen her madde yerli yerinde (taşıma, sıra, gereklilik)]]
     - efor:: sonnet-medium
     - oncelik:: P2
     - dosyalar:: motor/yolharitasi/tasi.py, tests/test_tasi.py
+    - kanit:: test 74/74 (test_tasi, test_cli_esleme, test_suzgec, test_toplama_oneri, test_toplama_uygula, test_yarim_topla); ruff ve mypy temiz; gerçek haritanın kopyasında MOT-DZN-3 -> MOT-BAS taşıması geri alınmadan geçti. tasi.py: dependsOn / bulundu / kaynak / ön bilgi / blok ref yeniden yazımı, tasi olayı, dogrula hata sayısı artarsa geri alma.
 - [ ] **2** Projeler arası taşıma [id:: mot-dzn-2] [dependsOn:: mot-dzn-1] ^mot-dzn-2
   - kaynak:: [[F-0063 Düzen her madde yerli yerinde (taşıma, sıra, gereklilik)]]
   - dosyalar:: motor/yolharitasi/tasi.py, motor/yolharitasi/proje.py, tests/test_tasi_proje.py
@@ -94,3 +95,11 @@ kod: MOT-DZN
     - efor:: sonnet-medium
     - oncelik:: P3
     - dosyalar:: yol-haritasi/hafiza/
+- [?] **6** Çözüm: Skill önerisi: «mot-dzn» iş türü tekrarlıyor [id:: mot-dzn-6] ^mot-dzn-6
+  - oncelik:: P2
+  - sorun:: S-0083
+  - soru:: «mot-dzn» iş türünde 5 iş skill'siz bitti. Bu tür için skill üretilsin mi?
+  - secenek:: Üret: skill-creator ile bu iş türü için proje skill'i kur
+  - secenek:: Gerek yok, skill'siz sürsün
+  - secenek:: Sonra sor
+  - oneri:: Üret: skill-creator ile bu iş türü için proje skill'i kur

@@ -7,3 +7,101 @@ kod: MOT-DVR
 
 Amaç: Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu, taze analiz
 
+- [ ] **1** Hedef talimatı veri sayılır [id:: mot-dvr-1] ^mot-dvr-1
+  - kaynak:: [[F-0068 Devralmada güven sınırı hedef repo talimatı veri, yıkıcı komut onaylı]]
+  - dosyalar:: skills/yh-kur/SKILL.md, motor/yolharitasi/arac.py, tests/test_arac.py
+  - efor:: sonnet-medium
+  - [ ] **1a** Skill metni [id:: mot-dvr-1a] ^mot-dvr-1a
+    - kaynak:: [[F-0068 Devralmada güven sınırı hedef repo talimatı veri, yıkıcı komut onaylı]]
+    - efor:: sonnet-medium
+    - oncelik:: P3
+  - [ ] **1b** Araç adayı [id:: mot-dvr-1b] [dependsOn:: mot-dvr-1a] ^mot-dvr-1b
+    - kaynak:: [[F-0068 Devralmada güven sınırı hedef repo talimatı veri, yıkıcı komut onaylı]]
+    - efor:: sonnet-medium
+    - oncelik:: P3
+- [ ] **2** Talimat enjeksiyonu taraması [id:: mot-dvr-2] ^mot-dvr-2
+  - kaynak:: [[F-0068 Devralmada güven sınırı hedef repo talimatı veri, yıkıcı komut onaylı]]
+  - dosyalar:: motor/yolharitasi/guvenlik_talimat.py, motor/yolharitasi/guvenlik.py, tests/test_guvenlik_talimat.py
+  - efor:: sonnet-medium
+  - [ ] **2a** Kalıplar [id:: mot-dvr-2a] ^mot-dvr-2a
+    - kaynak:: [[F-0068 Devralmada güven sınırı hedef repo talimatı veri, yıkıcı komut onaylı]]
+    - efor:: sonnet-medium
+    - oncelik:: P2
+  - [ ] **2b** Tarama adımına bağla [id:: mot-dvr-2b] [dependsOn:: mot-dvr-2a] ^mot-dvr-2b
+    - kaynak:: [[F-0068 Devralmada güven sınırı hedef repo talimatı veri, yıkıcı komut onaylı]]
+    - efor:: sonnet-medium
+    - oncelik:: P3
+- [ ] **3** Komut risk kancası [id:: mot-dvr-3] ^mot-dvr-3
+  - kaynak:: [[F-0068 Devralmada güven sınırı hedef repo talimatı veri, yıkıcı komut onaylı]]
+  - dosyalar:: motor/yolharitasi/koruma.py, motor/yolharitasi/kanca.py, tests/test_koruma.py
+  - efor:: sonnet-medium
+  - [ ] **3a** Dal değiştirme [id:: mot-dvr-3a] ^mot-dvr-3a
+    - kaynak:: [[F-0068 Devralmada güven sınırı hedef repo talimatı veri, yıkıcı komut onaylı]]
+    - efor:: sonnet-medium
+    - oncelik:: P2
+  - [ ] **3b** DB ve üretim [id:: mot-dvr-3b] [dependsOn:: mot-dvr-3a] ^mot-dvr-3b
+    - kaynak:: [[F-0068 Devralmada güven sınırı hedef repo talimatı veri, yıkıcı komut onaylı]]
+    - efor:: sonnet-medium
+    - oncelik:: P3
+- [ ] **4** Taban yan etki incelemesi [id:: mot-dvr-4] ^mot-dvr-4
+  - kaynak:: [[F-0068 Devralmada güven sınırı hedef repo talimatı veri, yıkıcı komut onaylı]]
+  - dosyalar:: motor/yolharitasi/taban.py, tests/test_taban.py
+  - efor:: sonnet-medium
+  - [ ] **4a** Yan etki listesi [id:: mot-dvr-4a] ^mot-dvr-4a
+    - kaynak:: [[F-0068 Devralmada güven sınırı hedef repo talimatı veri, yıkıcı komut onaylı]]
+    - efor:: sonnet-medium
+    - oncelik:: P3
+- [ ] **5** Kötü niyetli repo örneği [id:: mot-dvr-5] [dependsOn:: mot-dvr-2, mot-dvr-3] ^mot-dvr-5
+  - kaynak:: [[F-0068 Devralmada güven sınırı hedef repo talimatı veri, yıkıcı komut onaylı]]
+  - dosyalar:: tests/test_devralma_guven.py
+  - efor:: sonnet-medium
+  - [ ] **5a** Uçtan uca [id:: mot-dvr-5a] ^mot-dvr-5a
+    - kaynak:: [[F-0068 Devralmada güven sınırı hedef repo talimatı veri, yıkıcı komut onaylı]]
+    - efor:: sonnet-medium
+    - oncelik:: P3
+- [ ] **6** Çalışma alanı girişi [id:: mot-dvr-6] ^mot-dvr-6
+  - kaynak:: [[F-0069 Devralma keşfi derinliği giriş noktası, sürüm, özellik durumu]]
+  - dosyalar:: motor/yolharitasi/kesif.py, motor/yolharitasi/kur_git.py, motor/yolharitasi/bak.py, tests/test_kur_git.py
+  - efor:: sonnet-medium
+  - [ ] **6a** Git satırı [id:: mot-dvr-6a] ^mot-dvr-6a
+    - kaynak:: [[F-0069 Devralma keşfi derinliği giriş noktası, sürüm, özellik durumu]]
+    - sade:: submodule, LFS, index.lock, yabancı worktree ve başka oturum keşif Git satırına girer
+    - efor:: sonnet-medium
+    - oncelik:: P2
+  - [ ] **6b** Plan dosyaları [id:: mot-dvr-6b] [dependsOn:: mot-dvr-6a] ^mot-dvr-6b
+    - kaynak:: [[F-0069 Devralma keşfi derinliği giriş noktası, sürüm, özellik durumu]]
+    - efor:: sonnet-medium
+    - oncelik:: P3
+- [ ] **7** Teknik envanter [id:: mot-dvr-7] ^mot-dvr-7
+  - kaynak:: [[F-0069 Devralma keşfi derinliği giriş noktası, sürüm, özellik durumu]]
+  - dosyalar:: motor/yolharitasi/katman.py, motor/yolharitasi/backend.py, tests/test_backend.py
+  - efor:: sonnet-medium
+  - [ ] **7a** Giriş ve sürüm [id:: mot-dvr-7a] ^mot-dvr-7a
+    - kaynak:: [[F-0069 Devralma keşfi derinliği giriş noktası, sürüm, özellik durumu]]
+    - efor:: sonnet-medium
+    - oncelik:: P2
+  - [ ] **7b** İşletim riski [id:: mot-dvr-7b] [dependsOn:: mot-dvr-7a] ^mot-dvr-7b
+    - kaynak:: [[F-0069 Devralma keşfi derinliği giriş noktası, sürüm, özellik durumu]]
+    - efor:: sonnet-medium
+    - oncelik:: P2
+  - [ ] **7c** Veritabanı [id:: mot-dvr-7c] [dependsOn:: mot-dvr-7b] ^mot-dvr-7c
+    - kaynak:: [[F-0069 Devralma keşfi derinliği giriş noktası, sürüm, özellik durumu]]
+    - sade:: şema dosyası, migration zinciri, yedek / geri yükleme betiği; yoksa bulgu
+    - efor:: sonnet-medium
+    - oncelik:: P2
+- [ ] **8** Özellik durum sınıfları [id:: mot-dvr-8] [dependsOn:: mot-dvr-7] ^mot-dvr-8
+  - kaynak:: [[F-0069 Devralma keşfi derinliği giriş noktası, sürüm, özellik durumu]]
+  - dosyalar:: motor/yolharitasi/amac.py, motor/yolharitasi/bosluk.py, tests/test_amac.py
+  - efor:: sonnet-medium
+  - [ ] **8a** Dokuz sınıf [id:: mot-dvr-8a] ^mot-dvr-8a
+    - kaynak:: [[F-0069 Devralma keşfi derinliği giriş noktası, sürüm, özellik durumu]]
+    - efor:: sonnet-medium
+    - oncelik:: P3
+- [ ] **9** graphify boşalma hatası [id:: mot-dvr-9] ^mot-dvr-9
+  - kaynak:: [[F-0069 Devralma keşfi derinliği giriş noktası, sürüm, özellik durumu]]
+  - dosyalar:: motor/yolharitasi/mimari.py, motor/yolharitasi/kesif.py, tests/test_mimari.py
+  - efor:: sonnet-medium
+  - [ ] **9a** Kendi ağımız [id:: mot-dvr-9a] ^mot-dvr-9a
+    - kaynak:: [[F-0069 Devralma keşfi derinliği giriş noktası, sürüm, özellik durumu]]
+    - efor:: sonnet-medium
+    - oncelik:: P3

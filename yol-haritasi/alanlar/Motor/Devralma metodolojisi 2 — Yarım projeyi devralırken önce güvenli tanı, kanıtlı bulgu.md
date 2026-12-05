@@ -1,0 +1,98 @@
+---
+tur: alan
+kategori: "[[Motor]]"
+kod: MOT-DVR
+---
+# Devralma metodolojisi (2. parça)
+
+- [ ] **10** Devralma raporu [id:: mot-dvr-10] [dependsOn:: mot-dvr-6, mot-dvr-7, mot-dvr-8] ^mot-dvr-10
+  - kaynak:: [[F-0069 Devralma keşfi derinliği giriş noktası, sürüm, özellik durumu]]
+  - dosyalar:: motor/yolharitasi/bitis.py, skills/yh-kur/SKILL.md, tests/test_bitis.py
+  - efor:: sonnet-medium
+  - [ ] **10a** Bitiş bölümü [id:: mot-dvr-10a] ^mot-dvr-10a
+    - kaynak:: [[F-0069 Devralma keşfi derinliği giriş noktası, sürüm, özellik durumu]]
+    - efor:: sonnet-medium
+    - oncelik:: P3
+- [ ] **11** Zincire HEAD [id:: mot-dvr-11] ^mot-dvr-11
+  - kaynak:: [[F-0070 Devralma analizi tazeliği ve derinlik profili]]
+  - dosyalar:: motor/yolharitasi/zincir.py, motor/yolharitasi/yarim_hepsi.py, tests/test_yarim_hepsi.py
+  - efor:: sonnet-medium
+  - [ ] **11a** Kayıt [id:: mot-dvr-11a] ^mot-dvr-11a
+    - kaynak:: [[F-0070 Devralma analizi tazeliği ve derinlik profili]]
+    - sade:: adım kaydına HEAD sha ve adımın okuduğu yollar yazılır
+    - efor:: sonnet-medium
+    - oncelik:: P2
+  - [ ] **11b** Bayat adım [id:: mot-dvr-11b] [dependsOn:: mot-dvr-11a] ^mot-dvr-11b
+    - kaynak:: [[F-0070 Devralma analizi tazeliği ve derinlik profili]]
+    - efor:: sonnet-medium
+    - oncelik:: P2
+- [ ] **12** Bilinmeyenler kaydı [id:: mot-dvr-12] [dependsOn:: mot-dvr-11] ^mot-dvr-12
+  - kaynak:: [[F-0070 Devralma analizi tazeliği ve derinlik profili]]
+  - dosyalar:: motor/yolharitasi/zincir.py, motor/yolharitasi/devir.py, tests/test_devir.py
+  - efor:: sonnet-medium
+  - [ ] **12a** Kayıt ve gösterim [id:: mot-dvr-12a] ^mot-dvr-12a
+    - kaynak:: [[F-0070 Devralma analizi tazeliği ve derinlik profili]]
+    - efor:: sonnet-medium
+    - oncelik:: P3
+- [ ] **13** Derinlik profili [id:: mot-dvr-13] [dependsOn:: mot-dvr-11] ^mot-dvr-13
+  - kaynak:: [[F-0070 Devralma analizi tazeliği ve derinlik profili]]
+  - dosyalar:: motor/yolharitasi/yarim.py, motor/yolharitasi/yarim_hepsi.py, skills/yh-kur/SKILL.md, tests/test_yarim_hepsi.py
+  - efor:: sonnet-medium
+  - [ ] **13a** Profiller [id:: mot-dvr-13a] ^mot-dvr-13a
+    - kaynak:: [[F-0070 Devralma analizi tazeliği ve derinlik profili]]
+    - efor:: sonnet-medium
+    - oncelik:: P3
+- [ ] **14** Güven alanı [id:: mot-dvr-14] ^mot-dvr-14
+  - kaynak:: [[F-0071 Devralmada bulgu güveni ve bağımsız denetim]]
+  - dosyalar:: motor/yolharitasi/sorgu_paket.py, motor/yolharitasi/bulgular.py, tests/test_sorgu_paket.py
+  - efor:: sonnet-medium
+  - [ ] **14a** Sözleşme [id:: mot-dvr-14a] ^mot-dvr-14a
+    - kaynak:: [[F-0071 Devralmada bulgu güveni ve bağımsız denetim]]
+    - sade:: bulgu JSON'una guven 0–100; 80 altı sorun açmaz, belirsiz listesine gider
+    - efor:: sonnet-medium
+    - oncelik:: P2
+- [ ] **15** Ölü kod güvenli tarafta [id:: mot-dvr-15] ^mot-dvr-15
+  - kaynak:: [[F-0071 Devralmada bulgu güveni ve bağımsız denetim]]
+  - dosyalar:: motor/yolharitasi/toplama_olu.py, motor/yolharitasi/toplama_oneri.py, motor/yolharitasi/yarim.py, tests/test_toplama_olu.py
+  - efor:: sonnet-medium
+  - [ ] **15a** Dinamik iz [id:: mot-dvr-15a] ^mot-dvr-15a
+    - kaynak:: [[F-0071 Devralmada bulgu güveni ve bağımsız denetim]]
+    - efor:: sonnet-medium
+    - oncelik:: P3
+  - [ ] **15b** Güvene göre öneri [id:: mot-dvr-15b] [dependsOn:: mot-dvr-15a] ^mot-dvr-15b
+    - kaynak:: [[F-0071 Devralmada bulgu güveni ve bağımsız denetim]]
+    - sade:: yüksek güven ve izsiz kalem arşivle_sil, öteki sor; TODO hasadına HACK eklenir
+    - efor:: sonnet-medium
+    - oncelik:: P3
+- [ ] **16** Modül düzeyi döngü [id:: mot-dvr-16] ^mot-dvr-16
+  - kaynak:: [[F-0071 Devralmada bulgu güveni ve bağımsız denetim]]
+  - dosyalar:: motor/yolharitasi/mimari.py, tests/test_mimari.py
+  - efor:: sonnet-medium
+  - [ ] **16a** Tarjan [id:: mot-dvr-16a] ^mot-dvr-16a
+    - kaynak:: [[F-0071 Devralmada bulgu güveni ve bağımsız denetim]]
+    - efor:: sonnet-medium
+    - oncelik:: P3
+- [ ] **17** Salt okuma denetçi ajan [id:: mot-dvr-17] [dependsOn:: mot-dvr-14] ^mot-dvr-17
+  - kaynak:: [[F-0071 Devralmada bulgu güveni ve bağımsız denetim]]
+  - dosyalar:: .claude/agents/yh-denetci.md, kur_kullanici.py, motor/yolharitasi/sorgu_paket.py, tests/test_kur_kullanici.py
+  - efor:: sonnet-medium
+  - [ ] **17a** Ajan [id:: mot-dvr-17a] ^mot-dvr-17a
+    - kaynak:: [[F-0071 Devralmada bulgu güveni ve bağımsız denetim]]
+    - efor:: sonnet-medium
+    - oncelik:: P3
+- [ ] **18** Karakterizasyon testi kuralı [id:: mot-dvr-18] ^mot-dvr-18
+  - kaynak:: [[F-0071 Devralmada bulgu güveni ve bağımsız denetim]]
+  - dosyalar:: motor/yolharitasi/yenisira.py, skills/yh/reference/kos.md, tests/test_yenisira.py
+  - efor:: sonnet-medium
+  - [ ] **18a** Davranış testi önce [id:: mot-dvr-18a] ^mot-dvr-18a
+    - kaynak:: [[F-0071 Devralmada bulgu güveni ve bağımsız denetim]]
+    - efor:: sonnet-medium
+    - oncelik:: P3
+- [ ] **19** Büyük işte bağımsız gözden geçirme [id:: mot-dvr-19] [dependsOn:: mot-dvr-17] ^mot-dvr-19
+  - kaynak:: [[F-0071 Devralmada bulgu güveni ve bağımsız denetim]]
+  - dosyalar:: motor/yolharitasi/kos.py, motor/yolharitasi/islem.py, tests/test_kos_denetim.py
+  - efor:: sonnet-medium
+  - [ ] **19a** Kapanış denetimi [id:: mot-dvr-19a] ^mot-dvr-19a
+    - kaynak:: [[F-0071 Devralmada bulgu güveni ve bağımsız denetim]]
+    - efor:: sonnet-medium
+    - oncelik:: P3

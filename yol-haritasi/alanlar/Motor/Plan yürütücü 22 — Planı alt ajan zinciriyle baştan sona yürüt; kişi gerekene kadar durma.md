@@ -72,3 +72,4 @@ kod: MOT-KOS
   - sade:: Uzakta başlamayan iş ancak beş dakikada bir yapılan denetimde fark ediliyor.
   - kuyruk:: sonra
   - bulundu:: mot-kos-118
+  - oncelik:: P3

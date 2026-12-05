@@ -3831,3 +3831,122 @@
 {"zaman": "2026-12-05T03:58:59+03:00", "olay": "bitti", "id": "mot-dzn-3c", "kanit": "sorgu_tara.py gecis_n (N gereklilik): kaynaksız + kilometresiz + 30 gündür olaysız açık yaprak için havuz önerisi, aynı maddenin D bulgusu düşer; paketteki 10 test dosyası 102/102 OK, ruff temiz, mypy 152 dosya temiz; gerçek haritada henüz N bulgusu yok", "tur": ["test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
 {"zaman": "2026-12-05T03:59:06+03:00", "olay": "kos_birlestir", "id": "mot-dzn-3c", "durum": "birlesti", "yuva": 3}
 {"zaman": "2026-12-05T03:59:06+03:00", "olay": "kos_kaydet", "id": "mot-dzn-3c", "sonuc": "tamam", "ozet": "durum: bitti · Sorgulama artık amacı yazılmamış, uzun süredir el sürülmeyen açık işleri bulup rafa kaldırmayı öneriyor.", "arac": 24, "token": 811122, "girdi": 28, "cache_okuma": 740099, "cache_yazma": 70995, "cikti": 15923, "model": "claude-haiku-5-5,claude-sonnet-5-5", "skill": [], "kademe": "sonnet-medium", "deneme": 1, "isabet": {"onerilen": 8, "okunan": 13, "ortak": 6, "eksik": 7, "okunmayan": 2, "eksik_ornek": ["motor/yolharitasi/fikir.py", "motor/yolharitasi/komutlar.py", "motor/yolharitasi/olay.py", "motor/yolharitasi/saglik.py", "skills/yh/reference/sorgula.md"]}}
+{"zaman": "2026-12-05T03:59:06+03:00", "olay": "kos_commit", "id": "mot-dzn-3c", "sha": "7527e6e4", "dosya": 27, "onek": "yh gece"}
+{"zaman": "2026-12-05T03:59:07+03:00", "olay": "kos_tam_takim_basla", "sha": "7527e6e4", "gece": true, "parca": 1}
+{"zaman": "2026-12-05T03:59:07+03:00", "olay": "kos_sur_tur", "id": "mot-dzn-3c", "sonuc": "TAMAM", "yuva": 3}
+{"zaman": "2026-12-05T03:59:14+03:00", "olay": "ekle", "id": "mot-dvr-1", "ust": null, "bulundu": null}
+{"zaman": "2026-12-05T03:59:14+03:00", "olay": "ekle", "id": "mot-dvr-1a", "ust": "mot-dvr-1", "bulundu": null}
+{"zaman": "2026-12-05T03:59:14+03:00", "olay": "ekle", "id": "mot-dvr-1b", "ust": "mot-dvr-1", "bulundu": null}
+{"zaman": "2026-12-05T03:59:14+03:00", "olay": "ekle", "id": "mot-dvr-2", "ust": null, "bulundu": null}
+{"zaman": "2026-12-05T03:59:14+03:00", "olay": "ekle", "id": "mot-dvr-2a", "ust": "mot-dvr-2", "bulundu": null}
+{"zaman": "2026-12-05T03:59:14+03:00", "olay": "ekle", "id": "mot-dvr-2b", "ust": "mot-dvr-2", "bulundu": null}
+{"zaman": "2026-12-05T03:59:14+03:00", "olay": "ekle", "id": "mot-dvr-3", "ust": null, "bulundu": null}
+{"zaman": "2026-12-05T03:59:14+03:00", "olay": "ekle", "id": "mot-dvr-3a", "ust": "mot-dvr-3", "bulundu": null}
+{"zaman": "2026-12-05T03:59:14+03:00", "olay": "ekle", "id": "mot-dvr-3b", "ust": "mot-dvr-3", "bulundu": null}
+{"zaman": "2026-12-05T03:59:14+03:00", "olay": "ekle", "id": "mot-dvr-4", "ust": null, "bulundu": null}
+{"zaman": "2026-12-05T03:59:15+03:00", "olay": "ekle", "id": "mot-dvr-4a", "ust": "mot-dvr-4", "bulundu": null}
+{"zaman": "2026-12-05T03:59:15+03:00", "olay": "ekle", "id": "mot-dvr-5", "ust": null, "bulundu": null}
+{"zaman": "2026-12-05T03:59:15+03:00", "olay": "ekle", "id": "mot-dvr-5a", "ust": "mot-dvr-5", "bulundu": null}
+{"zaman": "2026-12-05T03:59:15+03:00", "olay": "yeniden_kucuk", "id": "mot-dvr-1b", "islem": "bagla", "deger": "mot-dvr-1a", "neden": "F-0068 taslak sırası (açık)"}
+{"zaman": "2026-12-05T03:59:15+03:00", "olay": "yeniden_kucuk", "id": "mot-dvr-2b", "islem": "bagla", "deger": "mot-dvr-2a", "neden": "F-0068 taslak sırası (açık)"}
+{"zaman": "2026-12-05T03:59:15+03:00", "olay": "yeniden_kucuk", "id": "mot-dvr-3b", "islem": "bagla", "deger": "mot-dvr-3a", "neden": "F-0068 taslak sırası (açık)"}
+{"zaman": "2026-12-05T03:59:15+03:00", "olay": "yeniden_kucuk", "id": "mot-dvr-5", "islem": "bagla", "deger": "mot-dvr-2", "neden": "F-0068 taslak sırası (açık)"}
+{"zaman": "2026-12-05T03:59:15+03:00", "olay": "yeniden_kucuk", "id": "mot-dvr-5", "islem": "bagla", "deger": "mot-dvr-3", "neden": "F-0068 taslak sırası (açık)"}
+{"zaman": "2026-12-05T03:59:15+03:00", "olay": "fikir_yerlesti", "fikir": "F-0068", "alan": "MOT-DVR", "maddeler": ["MOT-DVR-1", "MOT-DVR-1a", "MOT-DVR-1b", "MOT-DVR-2", "MOT-DVR-2a", "MOT-DVR-2b", "MOT-DVR-3", "MOT-DVR-3a", "MOT-DVR-3b", "MOT-DVR-4", "MOT-DVR-4a", "MOT-DVR-5", "MOT-DVR-5a"]}
+{"zaman": "2026-12-05T03:59:15+03:00", "olay": "yeniden_kucuk", "id": "mot-dvr-2a", "islem": "ayarla:oncelik", "deger": "P2", "neden": "önem sırası (K-0205, K-0232): sorun > hemen fikir > çok iş açan > öteki > iç onarım > son evre (çok iş açan)"}
+{"zaman": "2026-12-05T03:59:15+03:00", "olay": "yeniden_kucuk", "id": "mot-dvr-3a", "islem": "ayarla:oncelik", "deger": "P2", "neden": "önem sırası (K-0205, K-0232): sorun > hemen fikir > çok iş açan > öteki > iç onarım > son evre (çok iş açan)"}
+{"zaman": "2026-12-05T03:59:15+03:00", "olay": "yeniden_kucuk", "id": "mot-dvr-1a", "islem": "ayarla:oncelik", "deger": "P3", "neden": "önem sırası (K-0205, K-0232): sorun > hemen fikir > çok iş açan > öteki > iç onarım > son evre (öteki)"}
+{"zaman": "2026-12-05T03:59:15+03:00", "olay": "yeniden_kucuk", "id": "mot-dvr-1b", "islem": "ayarla:oncelik", "deger": "P3", "neden": "önem sırası (K-0205, K-0232): sorun > hemen fikir > çok iş açan > öteki > iç onarım > son evre (öteki)"}
+{"zaman": "2026-12-05T03:59:15+03:00", "olay": "yeniden_kucuk", "id": "mot-dvr-2b", "islem": "ayarla:oncelik", "deger": "P3", "neden": "önem sırası (K-0205, K-0232): sorun > hemen fikir > çok iş açan > öteki > iç onarım > son evre (öteki)"}
+{"zaman": "2026-12-05T03:59:15+03:00", "olay": "yeniden_kucuk", "id": "mot-dvr-3b", "islem": "ayarla:oncelik", "deger": "P3", "neden": "önem sırası (K-0205, K-0232): sorun > hemen fikir > çok iş açan > öteki > iç onarım > son evre (öteki)"}
+{"zaman": "2026-12-05T03:59:15+03:00", "olay": "yeniden_kucuk", "id": "mot-dvr-4a", "islem": "ayarla:oncelik", "deger": "P3", "neden": "önem sırası (K-0205, K-0232): sorun > hemen fikir > çok iş açan > öteki > iç onarım > son evre (öteki)"}
+{"zaman": "2026-12-05T03:59:15+03:00", "olay": "yeniden_kucuk", "id": "mot-dvr-5a", "islem": "ayarla:oncelik", "deger": "P3", "neden": "önem sırası (K-0205, K-0232): sorun > hemen fikir > çok iş açan > öteki > iç onarım > son evre (öteki)"}
+{"zaman": "2026-12-05T03:59:16+03:00", "olay": "yeniden_kucuk", "id": "mot-bas-161", "islem": "ayarla:oncelik", "deger": "P3", "neden": "önem sırası (K-0205, K-0232): sorun > hemen fikir > çok iş açan > öteki > iç onarım > son evre (iç onarım)"}
+{"zaman": "2026-12-05T03:59:16+03:00", "olay": "yeniden_kucuk", "id": "mot-ekp-7", "islem": "ayarla:oncelik", "deger": "P3", "neden": "önem sırası (K-0205, K-0232): sorun > hemen fikir > çok iş açan > öteki > iç onarım > son evre (iç onarım)"}
+{"zaman": "2026-12-05T03:59:16+03:00", "olay": "yeniden_kucuk", "id": "mot-kos-121", "islem": "ayarla:oncelik", "deger": "P3", "neden": "önem sırası (K-0205, K-0232): sorun > hemen fikir > çok iş açan > öteki > iç onarım > son evre (iç onarım)"}
+{"zaman": "2026-12-05T03:59:16+03:00", "olay": "sira_duzenle", "sayi": 11, "maddeler": [{"kod": "MOT-DVR-2a", "oncelik": "P2", "katman": "cok"}, {"kod": "MOT-DVR-3a", "oncelik": "P2", "katman": "cok"}, {"kod": "MOT-DVR-1a", "oncelik": "P3", "katman": "oteki"}, {"kod": "MOT-DVR-1b", "oncelik": "P3", "katman": "oteki"}, {"kod": "MOT-DVR-2b", "oncelik": "P3", "katman": "oteki"}, {"kod": "MOT-DVR-3b", "oncelik": "P3", "katman": "oteki"}, {"kod": "MOT-DVR-4a", "oncelik": "P3", "katman": "oteki"}, {"kod": "MOT-DVR-5a", "oncelik": "P3", "katman": "oteki"}, {"kod": "MOT-BAS-161", "oncelik": "P3", "katman": "ic"}, {"kod": "MOT-EKP-7", "oncelik": "P3", "katman": "ic"}, {"kod": "MOT-KOS-121", "oncelik": "P3", "katman": "ic"}]}
+{"zaman": "2026-12-05T03:59:21+03:00", "olay": "kos_kuyruk_uygula", "dosya": "001796432312664-0000.json", "komut": "fikir"}
+{"zaman": "2026-12-05T03:59:25+03:00", "olay": "ekle", "id": "mot-dvr-6", "ust": null, "bulundu": null}
+{"zaman": "2026-12-05T03:59:25+03:00", "olay": "ekle", "id": "mot-dvr-6a", "ust": "mot-dvr-6", "bulundu": null}
+{"zaman": "2026-12-05T03:59:25+03:00", "olay": "ekle", "id": "mot-dvr-6b", "ust": "mot-dvr-6", "bulundu": null}
+{"zaman": "2026-12-05T03:59:25+03:00", "olay": "ekle", "id": "mot-dvr-7", "ust": null, "bulundu": null}
+{"zaman": "2026-12-05T03:59:25+03:00", "olay": "ekle", "id": "mot-dvr-7a", "ust": "mot-dvr-7", "bulundu": null}
+{"zaman": "2026-12-05T03:59:25+03:00", "olay": "ekle", "id": "mot-dvr-7b", "ust": "mot-dvr-7", "bulundu": null}
+{"zaman": "2026-12-05T03:59:25+03:00", "olay": "ekle", "id": "mot-dvr-7c", "ust": "mot-dvr-7", "bulundu": null}
+{"zaman": "2026-12-05T03:59:25+03:00", "olay": "ekle", "id": "mot-dvr-8", "ust": null, "bulundu": null}
+{"zaman": "2026-12-05T03:59:25+03:00", "olay": "ekle", "id": "mot-dvr-8a", "ust": "mot-dvr-8", "bulundu": null}
+{"zaman": "2026-12-05T03:59:25+03:00", "olay": "ekle", "id": "mot-dvr-9", "ust": null, "bulundu": null}
+{"zaman": "2026-12-05T03:59:26+03:00", "olay": "ekle", "id": "mot-dvr-9a", "ust": "mot-dvr-9", "bulundu": null}
+{"zaman": "2026-12-05T03:59:26+03:00", "olay": "ekle", "id": "mot-dvr-10", "ust": null, "bulundu": null}
+{"zaman": "2026-12-05T03:59:26+03:00", "olay": "ekle", "id": "mot-dvr-10a", "ust": "mot-dvr-10", "bulundu": null}
+{"zaman": "2026-12-05T03:59:26+03:00", "olay": "yeniden_kucuk", "id": "mot-dvr-6b", "islem": "bagla", "deger": "mot-dvr-6a", "neden": "F-0069 taslak sırası (açık)"}
+{"zaman": "2026-12-05T03:59:26+03:00", "olay": "yeniden_kucuk", "id": "mot-dvr-7b", "islem": "bagla", "deger": "mot-dvr-7a", "neden": "F-0069 taslak sırası (açık)"}
+{"zaman": "2026-12-05T03:59:26+03:00", "olay": "yeniden_kucuk", "id": "mot-dvr-7c", "islem": "bagla", "deger": "mot-dvr-7b", "neden": "F-0069 taslak sırası (açık)"}
+{"zaman": "2026-12-05T03:59:26+03:00", "olay": "yeniden_kucuk", "id": "mot-dvr-8", "islem": "bagla", "deger": "mot-dvr-7", "neden": "F-0069 taslak sırası (açık)"}
+{"zaman": "2026-12-05T03:59:26+03:00", "olay": "yeniden_kucuk", "id": "mot-dvr-10", "islem": "bagla", "deger": "mot-dvr-6", "neden": "F-0069 taslak sırası (açık)"}
+{"zaman": "2026-12-05T03:59:26+03:00", "olay": "yeniden_kucuk", "id": "mot-dvr-10", "islem": "bagla", "deger": "mot-dvr-7", "neden": "F-0069 taslak sırası (açık)"}
+{"zaman": "2026-12-05T03:59:26+03:00", "olay": "yeniden_kucuk", "id": "mot-dvr-10", "islem": "bagla", "deger": "mot-dvr-8", "neden": "F-0069 taslak sırası (açık)"}
+{"zaman": "2026-12-05T03:59:26+03:00", "olay": "fikir_yerlesti", "fikir": "F-0069", "alan": "MOT-DVR", "maddeler": ["MOT-DVR-6", "MOT-DVR-6a", "MOT-DVR-6b", "MOT-DVR-7", "MOT-DVR-7a", "MOT-DVR-7b", "MOT-DVR-7c", "MOT-DVR-8", "MOT-DVR-8a", "MOT-DVR-9", "MOT-DVR-9a", "MOT-DVR-10", "MOT-DVR-10a"]}
+{"zaman": "2026-12-05T03:59:26+03:00", "olay": "yeniden_kucuk", "id": "mot-dvr-6a", "islem": "ayarla:oncelik", "deger": "P2", "neden": "önem sırası (K-0205, K-0232): sorun > hemen fikir > çok iş açan > öteki > iç onarım > son evre (çok iş açan)"}
+{"zaman": "2026-12-05T03:59:26+03:00", "olay": "yeniden_kucuk", "id": "mot-dvr-7a", "islem": "ayarla:oncelik", "deger": "P2", "neden": "önem sırası (K-0205, K-0232): sorun > hemen fikir > çok iş açan > öteki > iç onarım > son evre (çok iş açan)"}
+{"zaman": "2026-12-05T03:59:26+03:00", "olay": "yeniden_kucuk", "id": "mot-dvr-7b", "islem": "ayarla:oncelik", "deger": "P2", "neden": "önem sırası (K-0205, K-0232): sorun > hemen fikir > çok iş açan > öteki > iç onarım > son evre (çok iş açan)"}
+{"zaman": "2026-12-05T03:59:26+03:00", "olay": "yeniden_kucuk", "id": "mot-dvr-7c", "islem": "ayarla:oncelik", "deger": "P2", "neden": "önem sırası (K-0205, K-0232): sorun > hemen fikir > çok iş açan > öteki > iç onarım > son evre (çok iş açan)"}
+{"zaman": "2026-12-05T03:59:26+03:00", "olay": "yeniden_kucuk", "id": "mot-dvr-6b", "islem": "ayarla:oncelik", "deger": "P3", "neden": "önem sırası (K-0205, K-0232): sorun > hemen fikir > çok iş açan > öteki > iç onarım > son evre (öteki)"}
+{"zaman": "2026-12-05T03:59:26+03:00", "olay": "yeniden_kucuk", "id": "mot-dvr-8a", "islem": "ayarla:oncelik", "deger": "P3", "neden": "önem sırası (K-0205, K-0232): sorun > hemen fikir > çok iş açan > öteki > iç onarım > son evre (öteki)"}
+{"zaman": "2026-12-05T03:59:27+03:00", "olay": "yeniden_kucuk", "id": "mot-dvr-9a", "islem": "ayarla:oncelik", "deger": "P3", "neden": "önem sırası (K-0205, K-0232): sorun > hemen fikir > çok iş açan > öteki > iç onarım > son evre (öteki)"}
+{"zaman": "2026-12-05T03:59:27+03:00", "olay": "yeniden_kucuk", "id": "mot-dvr-10a", "islem": "ayarla:oncelik", "deger": "P3", "neden": "önem sırası (K-0205, K-0232): sorun > hemen fikir > çok iş açan > öteki > iç onarım > son evre (öteki)"}
+{"zaman": "2026-12-05T03:59:27+03:00", "olay": "sira_duzenle", "sayi": 8, "maddeler": [{"kod": "MOT-DVR-6a", "oncelik": "P2", "katman": "cok"}, {"kod": "MOT-DVR-7a", "oncelik": "P2", "katman": "cok"}, {"kod": "MOT-DVR-7b", "oncelik": "P2", "katman": "cok"}, {"kod": "MOT-DVR-7c", "oncelik": "P2", "katman": "cok"}, {"kod": "MOT-DVR-6b", "oncelik": "P3", "katman": "oteki"}, {"kod": "MOT-DVR-8a", "oncelik": "P3", "katman": "oteki"}, {"kod": "MOT-DVR-9a", "oncelik": "P3", "katman": "oteki"}, {"kod": "MOT-DVR-10a", "oncelik": "P3", "katman": "oteki"}]}
+{"zaman": "2026-12-05T03:59:32+03:00", "olay": "kos_kuyruk_uygula", "dosya": "001796432312798-0001.json", "komut": "fikir"}
+{"zaman": "2026-12-05T03:59:36+03:00", "olay": "ekle", "id": "mot-dvr-11", "ust": null, "bulundu": null}
+{"zaman": "2026-12-05T03:59:36+03:00", "olay": "ekle", "id": "mot-dvr-11a", "ust": "mot-dvr-11", "bulundu": null}
+{"zaman": "2026-12-05T03:59:37+03:00", "olay": "ekle", "id": "mot-dvr-11b", "ust": "mot-dvr-11", "bulundu": null}
+{"zaman": "2026-12-05T03:59:37+03:00", "olay": "ekle", "id": "mot-dvr-12", "ust": null, "bulundu": null}
+{"zaman": "2026-12-05T03:59:37+03:00", "olay": "ekle", "id": "mot-dvr-12a", "ust": "mot-dvr-12", "bulundu": null}
+{"zaman": "2026-12-05T03:59:37+03:00", "olay": "ekle", "id": "mot-dvr-13", "ust": null, "bulundu": null}
+{"zaman": "2026-12-05T03:59:37+03:00", "olay": "ekle", "id": "mot-dvr-13a", "ust": "mot-dvr-13", "bulundu": null}
+{"zaman": "2026-12-05T03:59:37+03:00", "olay": "yeniden_kucuk", "id": "mot-dvr-11b", "islem": "bagla", "deger": "mot-dvr-11a", "neden": "F-0070 taslak sırası (açık)"}
+{"zaman": "2026-12-05T03:59:37+03:00", "olay": "yeniden_kucuk", "id": "mot-dvr-12", "islem": "bagla", "deger": "mot-dvr-11", "neden": "F-0070 taslak sırası (açık)"}
+{"zaman": "2026-12-05T03:59:37+03:00", "olay": "yeniden_kucuk", "id": "mot-dvr-13", "islem": "bagla", "deger": "mot-dvr-11", "neden": "F-0070 taslak sırası (açık)"}
+{"zaman": "2026-12-05T03:59:37+03:00", "olay": "fikir_yerlesti", "fikir": "F-0070", "alan": "MOT-DVR", "maddeler": ["MOT-DVR-11", "MOT-DVR-11a", "MOT-DVR-11b", "MOT-DVR-12", "MOT-DVR-12a", "MOT-DVR-13", "MOT-DVR-13a"]}
+{"zaman": "2026-12-05T03:59:37+03:00", "olay": "yeniden_kucuk", "id": "mot-dvr-11a", "islem": "ayarla:oncelik", "deger": "P2", "neden": "önem sırası (K-0205, K-0232): sorun > hemen fikir > çok iş açan > öteki > iç onarım > son evre (çok iş açan)"}
+{"zaman": "2026-12-05T03:59:37+03:00", "olay": "yeniden_kucuk", "id": "mot-dvr-11b", "islem": "ayarla:oncelik", "deger": "P2", "neden": "önem sırası (K-0205, K-0232): sorun > hemen fikir > çok iş açan > öteki > iç onarım > son evre (çok iş açan)"}
+{"zaman": "2026-12-05T03:59:37+03:00", "olay": "yeniden_kucuk", "id": "mot-dvr-12a", "islem": "ayarla:oncelik", "deger": "P3", "neden": "önem sırası (K-0205, K-0232): sorun > hemen fikir > çok iş açan > öteki > iç onarım > son evre (öteki)"}
+{"zaman": "2026-12-05T03:59:37+03:00", "olay": "yeniden_kucuk", "id": "mot-dvr-13a", "islem": "ayarla:oncelik", "deger": "P3", "neden": "önem sırası (K-0205, K-0232): sorun > hemen fikir > çok iş açan > öteki > iç onarım > son evre (öteki)"}
+{"zaman": "2026-12-05T03:59:37+03:00", "olay": "sira_duzenle", "sayi": 4, "maddeler": [{"kod": "MOT-DVR-11a", "oncelik": "P2", "katman": "cok"}, {"kod": "MOT-DVR-11b", "oncelik": "P2", "katman": "cok"}, {"kod": "MOT-DVR-12a", "oncelik": "P3", "katman": "oteki"}, {"kod": "MOT-DVR-13a", "oncelik": "P3", "katman": "oteki"}]}
+{"zaman": "2026-12-05T03:59:43+03:00", "olay": "kos_kuyruk_uygula", "dosya": "001796432312923-0002.json", "komut": "fikir"}
+{"zaman": "2026-12-05T03:59:43+03:00", "olay": "ekle", "id": "mot-dvr-14", "ust": null, "bulundu": null}
+{"zaman": "2026-12-05T03:59:43+03:00", "olay": "ekle", "id": "mot-dvr-14a", "ust": "mot-dvr-14", "bulundu": null}
+{"zaman": "2026-12-05T03:59:43+03:00", "olay": "ekle", "id": "mot-dvr-15", "ust": null, "bulundu": null}
+{"zaman": "2026-12-05T03:59:43+03:00", "olay": "ekle", "id": "mot-dvr-15a", "ust": "mot-dvr-15", "bulundu": null}
+{"zaman": "2026-12-05T03:59:43+03:00", "olay": "ekle", "id": "mot-dvr-15b", "ust": "mot-dvr-15", "bulundu": null}
+{"zaman": "2026-12-05T03:59:43+03:00", "olay": "ekle", "id": "mot-dvr-16", "ust": null, "bulundu": null}
+{"zaman": "2026-12-05T03:59:43+03:00", "olay": "ekle", "id": "mot-dvr-16a", "ust": "mot-dvr-16", "bulundu": null}
+{"zaman": "2026-12-05T03:59:43+03:00", "olay": "ekle", "id": "mot-dvr-17", "ust": null, "bulundu": null}
+{"zaman": "2026-12-05T03:59:44+03:00", "olay": "ekle", "id": "mot-dvr-17a", "ust": "mot-dvr-17", "bulundu": null}
+{"zaman": "2026-12-05T03:59:44+03:00", "olay": "ekle", "id": "mot-dvr-18", "ust": null, "bulundu": null}
+{"zaman": "2026-12-05T03:59:44+03:00", "olay": "ekle", "id": "mot-dvr-18a", "ust": "mot-dvr-18", "bulundu": null}
+{"zaman": "2026-12-05T03:59:44+03:00", "olay": "ekle", "id": "mot-dvr-19", "ust": null, "bulundu": null}
+{"zaman": "2026-12-05T03:59:44+03:00", "olay": "ekle", "id": "mot-dvr-19a", "ust": "mot-dvr-19", "bulundu": null}
+{"zaman": "2026-12-05T03:59:44+03:00", "olay": "yeniden_kucuk", "id": "mot-dvr-15b", "islem": "bagla", "deger": "mot-dvr-15a", "neden": "F-0071 taslak sırası (açık)"}
+{"zaman": "2026-12-05T03:59:44+03:00", "olay": "yeniden_kucuk", "id": "mot-dvr-17", "islem": "bagla", "deger": "mot-dvr-14", "neden": "F-0071 taslak sırası (açık)"}
+{"zaman": "2026-12-05T03:59:44+03:00", "olay": "yeniden_kucuk", "id": "mot-dvr-19", "islem": "bagla", "deger": "mot-dvr-17", "neden": "F-0071 taslak sırası (açık)"}
+{"zaman": "2026-12-05T03:59:44+03:00", "olay": "fikir_yerlesti", "fikir": "F-0071", "alan": "MOT-DVR", "maddeler": ["MOT-DVR-14", "MOT-DVR-14a", "MOT-DVR-15", "MOT-DVR-15a", "MOT-DVR-15b", "MOT-DVR-16", "MOT-DVR-16a", "MOT-DVR-17", "MOT-DVR-17a", "MOT-DVR-18", "MOT-DVR-18a", "MOT-DVR-19", "MOT-DVR-19a"]}
+{"zaman": "2026-12-05T03:59:44+03:00", "olay": "yeniden_kucuk", "id": "mot-dvr-14a", "islem": "ayarla:oncelik", "deger": "P2", "neden": "önem sırası (K-0205, K-0232): sorun > hemen fikir > çok iş açan > öteki > iç onarım > son evre (çok iş açan)"}
+{"zaman": "2026-12-05T03:59:44+03:00", "olay": "yeniden_kucuk", "id": "mot-dvr-15a", "islem": "ayarla:oncelik", "deger": "P3", "neden": "önem sırası (K-0205, K-0232): sorun > hemen fikir > çok iş açan > öteki > iç onarım > son evre (öteki)"}
+{"zaman": "2026-12-05T03:59:44+03:00", "olay": "yeniden_kucuk", "id": "mot-dvr-15b", "islem": "ayarla:oncelik", "deger": "P3", "neden": "önem sırası (K-0205, K-0232): sorun > hemen fikir > çok iş açan > öteki > iç onarım > son evre (öteki)"}
+{"zaman": "2026-12-05T03:59:44+03:00", "olay": "yeniden_kucuk", "id": "mot-dvr-16a", "islem": "ayarla:oncelik", "deger": "P3", "neden": "önem sırası (K-0205, K-0232): sorun > hemen fikir > çok iş açan > öteki > iç onarım > son evre (öteki)"}
+{"zaman": "2026-12-05T03:59:44+03:00", "olay": "yeniden_kucuk", "id": "mot-dvr-17a", "islem": "ayarla:oncelik", "deger": "P3", "neden": "önem sırası (K-0205, K-0232): sorun > hemen fikir > çok iş açan > öteki > iç onarım > son evre (öteki)"}
+{"zaman": "2026-12-05T03:59:45+03:00", "olay": "yeniden_kucuk", "id": "mot-dvr-18a", "islem": "ayarla:oncelik", "deger": "P3", "neden": "önem sırası (K-0205, K-0232): sorun > hemen fikir > çok iş açan > öteki > iç onarım > son evre (öteki)"}
+{"zaman": "2026-12-05T03:59:45+03:00", "olay": "yeniden_kucuk", "id": "mot-dvr-19a", "islem": "ayarla:oncelik", "deger": "P3", "neden": "önem sırası (K-0205, K-0232): sorun > hemen fikir > çok iş açan > öteki > iç onarım > son evre (öteki)"}
+{"zaman": "2026-12-05T03:59:45+03:00", "olay": "sira_duzenle", "sayi": 7, "maddeler": [{"kod": "MOT-DVR-14a", "oncelik": "P2", "katman": "cok"}, {"kod": "MOT-DVR-15a", "oncelik": "P3", "katman": "oteki"}, {"kod": "MOT-DVR-15b", "oncelik": "P3", "katman": "oteki"}, {"kod": "MOT-DVR-16a", "oncelik": "P3", "katman": "oteki"}, {"kod": "MOT-DVR-17a", "oncelik": "P3", "katman": "oteki"}, {"kod": "MOT-DVR-18a", "oncelik": "P3", "katman": "oteki"}, {"kod": "MOT-DVR-19a", "oncelik": "P3", "katman": "oteki"}]}
+{"zaman": "2026-12-05T03:59:50+03:00", "olay": "kos_kuyruk_uygula", "dosya": "001796432313050-0003.json", "komut": "fikir"}
+{"zaman": "2026-12-05T04:00:00+03:00", "olay": "basla", "id": "mot-dzn-1b", "zorla": null, "oturum": "yuva-3", "cakisma_onayli": null}
+{"zaman": "2026-12-05T04:00:28+03:00", "olay": "devir", "model": "sonnet", "sohbet": "YENİ", "siradaki": "mot-dzn-1b"}
+{"zaman": "2026-12-05T04:02:31+03:00", "olay": "bitti", "id": "mot-dzn-1b", "kanit": "test 74/74 (test_tasi, test_cli_esleme, test_suzgec, test_toplama_oneri, test_toplama_uygula, test_yarim_topla); ruff ve mypy temiz; gerçek haritanın kopyasında MOT-DZN-3 -> MOT-BAS taşıması geri alınmadan geçti. tasi.py: dependsOn / bulundu / kaynak / ön bilgi / blok ref yeniden yazımı, tasi olayı, dogrula hata sayısı artarsa geri alma.", "tur": ["test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-12-05T04:02:31+03:00", "olay": "otomatik_bitti", "id": "mot-dzn-1"}
+{"zaman": "2026-12-05T04:02:39+03:00", "olay": "kos_birlestir", "id": "mot-dzn-1b", "durum": "birlesti", "yuva": 3}
+{"zaman": "2026-12-05T04:02:39+03:00", "olay": "kos_kaydet", "id": "mot-dzn-1b", "sonuc": "tamam", "ozet": "durum: bitti · Taşınan işe verilen bütün bağlar artık yeni yerine yönleniyor; taşıma kayda geçiyor, harita bozulursa geri alınıyor.", "arac": 14, "token": 531008, "girdi": 20, "cache_okuma": 462376, "cache_yazma": 68612, "cikti": 13268, "model": "claude-haiku-5-5,claude-sonnet-5-5", "skill": [], "kademe": "sonnet-medium", "deneme": 1, "isabet": {"onerilen": 7, "okunan": 11, "ortak": 3, "eksik": 8, "okunmayan": 4, "eksik_ornek": [".yolharitasi.toml", "motor/yolharitasi/adlandir.py", "motor/yolharitasi/cli.py", "motor/yolharitasi/dogrula.py", "motor/yolharitasi/harita.py"]}}
+{"zaman": "2026-12-05T04:02:41+03:00", "olay": "ekle", "id": "mot-dzn-6", "sorun": "S-0083"}
+{"zaman": "2026-12-05T04:02:41+03:00", "olay": "sorun", "sorun": "S-0083", "id": "mot-dzn-1b", "tur": "skill", "cozum_id": "mot-dzn-6", "neden": "Skill önerisi: «mot-dzn» iş türü tekrarlıyor", "sinif": null, "ciddiyet": null}
+{"zaman": "2026-12-05T04:02:41+03:00", "olay": "soru", "id": "mot-dzn-6", "neden": "kapsam dışı"}
+{"zaman": "2026-12-05T04:02:41+03:00", "olay": "skill_uretim_soru", "tur": "mot-dzn", "sorun": "S-0083", "id": "mot-dzn-1b", "sonuc": "SOR"}

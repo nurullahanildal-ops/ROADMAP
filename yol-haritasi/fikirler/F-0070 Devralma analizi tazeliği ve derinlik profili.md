@@ -1,12 +1,14 @@
 ---
 tur: fikir
 id: F-0070
-durum: kanitli
+durum: yerlesti
 kaynak: kisi
 tarih: 2026-12-05
 boyut: M
 merdiven: 5
 dogrulandi: evet
+maddeler: mot-dvr-11, mot-dvr-11a, mot-dvr-11b, mot-dvr-12, mot-dvr-12a, mot-dvr-13, mot-dvr-13a
+ilerleme: 0/7
 ---
 # F-0070 Devralma analizi tazeliği ve derinlik profili
 
@@ -83,3 +85,8 @@ alan: MOT-DVR
 ## Etki
 
 Oturum kapansa da analiz repodaki kayıttan sürer ve eskiyen kısmı kendisi söyler; küçük işte token harcanmaz.
+
+<!-- yh:baglar -->
+## Bağlar (yh üretti)
+- Maddeler: [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-11a|MOT-DVR-11a]], [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-11b|MOT-DVR-11b]], [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-11|MOT-DVR-11]], [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-12a|MOT-DVR-12a]], [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-12|MOT-DVR-12]], [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-13a|MOT-DVR-13a]], [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-13|MOT-DVR-13]]
+<!-- /yh:baglar -->

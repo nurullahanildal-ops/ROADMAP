@@ -94,3 +94,4 @@ Amaç: İkinci makine (laptop) ya da başka geliştirici GitHub deposunu klonlay
   - sade:: Bayat sahipliği devralan komut terminalden çalışır
   - kuyruk:: sonra
   - bulundu:: mot-ekp-1b
+  - oncelik:: P3

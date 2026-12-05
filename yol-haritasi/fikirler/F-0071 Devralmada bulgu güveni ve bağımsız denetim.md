@@ -1,12 +1,14 @@
 ---
 tur: fikir
 id: F-0071
-durum: kanitli
+durum: yerlesti
 kaynak: kisi
 tarih: 2026-12-05
 boyut: L
 merdiven: 5
 dogrulandi: evet
+maddeler: mot-dvr-14, mot-dvr-14a, mot-dvr-15, mot-dvr-15a, mot-dvr-15b, mot-dvr-16, mot-dvr-16a, mot-dvr-17, mot-dvr-17a, mot-dvr-18, mot-dvr-18a, mot-dvr-19, mot-dvr-19a
+ilerleme: 0/13
 ---
 # F-0071 Devralmada bulgu güveni ve bağımsız denetim
 
@@ -99,3 +101,8 @@ alan: MOT-DVR
 
 "Kanıt olmadan sorun tanımlama" ve "mevcut davranışı anlamadan kod silme" ilkelerini kod kapısına bağlar; analiz ajanı yazamaz, büyük iş
 ikinci gözden geçer.
+
+<!-- yh:baglar -->
+## Bağlar (yh üretti)
+- Maddeler: [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-14a|MOT-DVR-14a]], [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-14|MOT-DVR-14]], [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-15a|MOT-DVR-15a]], [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-15b|MOT-DVR-15b]], [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-15|MOT-DVR-15]], [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-16a|MOT-DVR-16a]], [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-16|MOT-DVR-16]], [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-17a|MOT-DVR-17a]], [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-17|MOT-DVR-17]], [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-18a|MOT-DVR-18a]], [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-18|MOT-DVR-18]], [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-19a|MOT-DVR-19a]], [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-19|MOT-DVR-19]]
+<!-- /yh:baglar -->

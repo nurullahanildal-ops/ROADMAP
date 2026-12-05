@@ -1,12 +1,14 @@
 ---
 tur: fikir
 id: F-0069
-durum: kanitli
+durum: yerlesti
 kaynak: kisi
 tarih: 2026-12-05
 boyut: L
 merdiven: 5
 dogrulandi: evet
+maddeler: mot-dvr-6, mot-dvr-6a, mot-dvr-6b, mot-dvr-7, mot-dvr-7a, mot-dvr-7b, mot-dvr-7c, mot-dvr-8, mot-dvr-8a, mot-dvr-9, mot-dvr-9a, mot-dvr-10, mot-dvr-10a
+ilerleme: 0/13
 ---
 # F-0069 Devralma keşfi derinliği: giriş noktası, sürüm, özellik durumu, işletim riski
 
@@ -98,3 +100,8 @@ alan: MOT-DVR
 ## Etki
 
 Devralmada "projeyi tanımadan kod yazma" ilkesini keşfin kendisine bağlar; ilk planı dosya adından değil kanıtlı envanterden kurar.
+
+<!-- yh:baglar -->
+## Bağlar (yh üretti)
+- Maddeler: [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-10a|MOT-DVR-10a]], [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-10|MOT-DVR-10]], [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-6a|MOT-DVR-6a]], [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-6b|MOT-DVR-6b]], [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-6|MOT-DVR-6]], [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-7a|MOT-DVR-7a]], [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-7b|MOT-DVR-7b]], [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-7c|MOT-DVR-7c]], [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-7|MOT-DVR-7]], [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-8a|MOT-DVR-8a]], [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-8|MOT-DVR-8]], [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-9a|MOT-DVR-9a]], [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-9|MOT-DVR-9]]
+<!-- /yh:baglar -->

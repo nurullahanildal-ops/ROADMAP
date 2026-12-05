@@ -67,3 +67,4 @@ efor: opus-high
   - dosyalar:: motor/yolharitasi/uzak_yuva.py,tests/test_uzak_yuva_3b.py
   - sade:: Uzağa giden iş tarifi sınıra çok yakın; yol biraz uzayınca iş uzakta yürümüyor.
   - bulundu:: mot-bas-159
+  - oncelik:: P3
