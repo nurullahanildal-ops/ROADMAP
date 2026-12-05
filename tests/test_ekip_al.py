@@ -108,15 +108,24 @@ class EkipOtoAlTesti(EkipAlTesti):
         self.assertEqual(git(self.kok, "rev-parse", "HEAD"), git(self.kok, "rev-parse", "origin/main"))
         self.assertEqual(ekip_kos.dallar(self.ayar), [])
 
-    def test_kirik_dal_birlesmez_bir_kez_denenir(self) -> None:
+    def test_kirik_dal_birlesmez_iki_kez_denenir(self) -> None:
         self.ac()
         _, dal = self.laptop_isi()
         once = git(self.kok, "rev-parse", "HEAD")
-        satirlar, gorulen = self.al(rc=1)
-        self.assertTrue(any("KIRIK" in s for s in satirlar), satirlar)
+        for _ in range(ekip_kos.OTO_AL_DENEME):  # yükte yanlış kırmızıya karşı bir kez daha
+            satirlar, gorulen = self.al(rc=1)
+            self.assertTrue(any("KIRIK" in s for s in satirlar), satirlar)
         self.assertEqual(git(self.kok, "rev-parse", "HEAD"), once)
-        self.assertEqual(self.al(rc=1), ([], []))  # aynı uç commit yeniden sınanmaz
+        self.assertEqual(self.al(rc=1), ([], []))  # aynı uç commit artık sınanmaz
         self.assertEqual([d.dal for d in ekip_kos.dallar(self.ayar)], [dal])  # kişiye kaldı
+
+    def test_ikinci_denemede_gecen_birlesir(self) -> None:
+        self.ac()
+        k, _ = self.laptop_isi()
+        self.al(rc=1)
+        satirlar, _ = self.al(rc=0)
+        self.assertIn("ekip al: main itildi", satirlar)
+        self.assertEqual(self.harita().madde(k).kutu, "x")
 
     def test_kirli_agacta_dokunmaz(self) -> None:
         self.ac()

@@ -413,6 +413,9 @@ def birlestir(ayar: Ayar, dal: str) -> str:
     return f"ekip al: {dal} → {ana} birleşti ({d.commit} commit){ek} · push: yh push uygula (sahiplik push sonrası kalkar)"
 
 
+OTO_AL_DENEME = 2
+
+
 def oto_al_acik(ayar: Ayar) -> bool:
     """`[ekip] oto_al = true` (kişi isteği 2026-12-06): ana makinenin gece koşusu bekleme turlarında ekip dallarını alır."""
     return bool(ayar.ham.get("ekip", {}).get("oto_al")) and rol(ayar.kok) == "ana"
@@ -436,7 +439,13 @@ def oto_al(ayar: Ayar, calistir: Callable[[str, Path], tuple[int, str]] | None =
         liste = dallar(ayar)
     except YhHata as e:
         return [str(e)[:200]]
-    reddedilen = {(k.get("dal"), k.get("uc")) for k in olay.oku(ayar.durum_dizini) if k.get("olay") == "ekip_oto_al_red"}
+    from collections import Counter
+
+    # yükte zamanlamaya duyarlı test yanlış kırmızı verebilir (MOT-KOS-80): aynı uç commit en çok OTO_AL_DENEME kez sınanır
+    red_sayisi = Counter(
+        (k.get("dal"), k.get("uc")) for k in olay.oku(ayar.durum_dizini) if k.get("olay") == "ekip_oto_al_red"
+    )
+    reddedilen = {a for a, n in red_sayisi.items() if n >= OTO_AL_DENEME}
     satirlar: list[str] = []
     for d in liste:
         uc = _git(ayar.kok, "rev-parse", f"{ekip.UZAK}/{d.dal}", zaman=20)[1]
