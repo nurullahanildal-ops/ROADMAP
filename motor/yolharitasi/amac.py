@@ -12,6 +12,9 @@ Sapma listesi: istenen = README'nin özellik / plan / yapılacak başlıkları a
 yapılmış = commit konuları + izlenen dosya yolları. Kaba Türkçe kök eşlemesiyle
 dört küme çıkar: istenmiş ama iz yok · işaretli [x] ama iz yok · açık [ ] ama iz var · yapılmış ama hiçbir istekte / amaçta
 geçmeyen kod klasörü. Salt okuma: projeye yazmaz; yalnız `--sor` haritadaki maddeye soru yazar.
+
+Özellik durumu (MOT-DVR-8a, F-0069): her istek dokuz sınıftan birine düşer (SINIFLAR). Kanıt: kurulumdaki taban testi
+(önbellekten okunur, burada koşulmaz), rota ↔ UI eşleşmesi, mock işareti, iptal imi / silme commit'i. Kanıt yoksa `belirsiz`.
 """
 
 from __future__ import annotations
@@ -68,6 +71,27 @@ GENEL_SOZ = (
 )
 GENEL_KOK = {k[:5] for k in GENEL_SOZ}
 
+SINIFLAR = (
+    "doğrulandı",
+    "kısmi",
+    "yalnız UI",
+    "yalnız backend",
+    "sahte veri",
+    "bozuk",
+    "yapılmamış",
+    "eskimiş",
+    "belirsiz",
+)
+OZELLIK_DOSYA = 3000
+OZELLIK_METIN = 200_000
+UI_YOL = re.compile(r"(^|/)(components?|pages|views|ui|frontend|screens)/")
+# mock işareti: sahte veri adı (mockData, MOCK_USERS, fake_response), mocks/ klasöründen içe aktarma, yer tutucu metin
+SAHTE_RE = re.compile(
+    r"(?i:\b(?:mock|fake|dummy)_?(?:data|response|results?|users?|items?|list)\b|lorem ipsum|\bsahte veri\b)"
+    r"""|\b(?:MOCK|FAKE|DUMMY)_[A-Z0-9_]+|(?:from\s+|require\()['"][^'"\n]*\bmocks?\b"""
+)
+SILME_RE = re.compile(r"(?i)\b(kaldır|kaldir|silindi|remove[ds]?|delete[ds]?|drop(?:ped)?|deprecat\w*)")
+
 AYAR_KAYNAK = "ayar"  # `.yolharitasi.toml` [proje] amac: puandan bağımsız ilk aday
 AGIRLIK = {AYAR_KAYNAK: 5.0, "not": 3.0, "README": 2.0, "manifest": 2.0, "kural": 1.5, "commit": 0.5}
 
@@ -86,6 +110,9 @@ class Istek:
     kaynak: str  # göreli yol:satır
     durum: str  # "x" işaretli · " " açık · "-" kutusuz madde
     iz: str = ""  # bulunan commit ya da dosya
+    iptal: bool = False  # `[-]` kutusu ya da üstü çizili madde
+    sinif: str = "belirsiz"  # SINIFLAR (MOT-DVR-8a)
+    gerekce: str = ""  # sınıfın kanıtı
 
 
 @dataclass
@@ -377,11 +404,12 @@ def istekler(kok: Path, haric: tuple[Path, ...] = ()) -> list[Istek]:
             k = KUTU_RE.match(s)
             if k:
                 durum = "x" if k.group(1) in "xX" else " "
-                sonuc.append(Istek(sadelestir(k.group(2))[:160], f"{goreli}:{i}", durum))
+                iptal = k.group(1) == "-" or k.group(2).startswith("~~")
+                sonuc.append(Istek(sadelestir(k.group(2).replace("~~", ""))[:160], f"{goreli}:{i}", durum, iptal=iptal))
             elif baslik_ici and s[:1] in "-*+0123456789" and (m := MADDE_RE.match(s)) and not OLAY_RE.match(m.group(1)):
-                metin = sadelestir(m.group(1))
+                metin = sadelestir(m.group(1).replace("~~", ""))
                 if len(_anlamli(metin)) >= 1 and not metin.startswith(("http", "`")):
-                    sonuc.append(Istek(metin[:160], f"{goreli}:{i}", "-"))
+                    sonuc.append(Istek(metin[:160], f"{goreli}:{i}", "-", iptal=m.group(1).startswith("~~")))
             if len(sonuc) >= ISTEK_SINIR:
                 return sonuc
     return sonuc
@@ -432,6 +460,142 @@ def istenmemisler(dosyalar: list[str], kapsam_kok: set[str], haric: tuple[str, .
     return sonuc[:8]
 
 
+# --- özellik durumu: dokuz sınıf (MOT-DVR-8a, F-0069) --------------------------------------------
+
+
+@dataclass
+class _Dosya:
+    yol: str
+    kok: set[str]
+    metin: str
+    test: bool
+    ui: bool
+    rotalar: list[str]
+
+
+def _ozellik_dosyalari(kok: Path, dosyalar: list[str]) -> list[_Dosya]:
+    """Sınıf kanıtı olabilecek kod / UI dosyaları (belge ve gizli adlı dosya girmez)."""
+    from .backend import SINAMA_YOL, TEST_YOL, _rotalar
+    from .bosluk import UI_UZANTI
+
+    sonuc: list[_Dosya] = []
+    for y in dosyalar:
+        uzanti = Path(y).suffix.lower()
+        if uzanti not in UI_UZANTI and uzanti not in (*kesif.KOD_UZANTI, ".go", ".rs"):
+            continue
+        if GIZLI_DESEN.search(Path(y).name) or any(x in ATLA for x in y.split("/")[:-1]):
+            continue
+        test = bool(TEST_YOL.search(y))
+        if not test and SINAMA_YOL.search(y):
+            continue  # fixture / mock klasörünün kendisi özellik değil
+        metin = _oku(kok / y)[:OZELLIK_METIN]
+        ui = uzanti in UI_UZANTI or bool(UI_YOL.search(y))
+        rotalar = [] if test or ui else [r[3] for r in _rotalar(y, metin) if len(r[3].strip("/")) >= 3]
+        sonuc.append(_Dosya(y, _yol_kokleri(y), metin, test, ui, rotalar))
+        if len(sonuc) >= OZELLIK_DOSYA:
+            break
+    return sonuc
+
+
+def _rota_cagrisi(rota: str, metin: str) -> bool:
+    """Rotanın sabit başı (`/users/<id>` → `/users`) metinde tırnak içinde çağrılıyor mu?"""
+    bas = re.split(r"[<{:(^$*]", rota.lstrip("^"))[0].strip("/")
+    return len(bas) >= 3 and re.search(rf"""['"`][^'"`\n]*/{re.escape(bas)}(?![\w-])""", metin) is not None
+
+
+def _kirik(ki: set[str], ilgili: set[str], taban: dict[str, Any]) -> str:
+    """Taban testinde isteğe ait kırmızı: ilgili dosya kırık ya da kırmızı test adı isteğin köklerini taşıyor."""
+    gerek = 1 if len(ki) <= 2 else 2
+    for ad, s in taban.get("sonuc", {}).items():
+        if s.get("ok"):
+            continue
+        for d in s.get("dosyalar", []):
+            if d in ilgili:
+                return f"taban {ad} kırmızı: {d}"
+        for k in s.get("kirmizi", []):
+            if len(ki & _yol_kokleri(re.sub(r"[.:]+", "/", k) + ".x")) >= gerek:
+                return f"taban {ad} kırmızı: {k[:60]}"
+    return ""
+
+
+def siniflandir(
+    kok: Path,
+    liste: list[Istek],
+    commit: list[tuple[str, str]],
+    dosyalar: list[str],
+    taban: dict[str, Any] | None = None,
+    degisen: set[str] | None = None,
+) -> None:
+    """Her isteğe `sinif` + `gerekce`. Sıra: eskimiş · bozuk · sahte veri · yapılmamış · yalnız UI / backend · doğrulandı ·
+    kısmi · belirsiz. Commit konusu tek başına çalıştığının kanıtı değildir. `degisen`: tabandan sonra değişen dosyalar."""
+    taban = taban or {}
+    degisen = degisen or set()
+    tum = _ozellik_dosyalari(kok, dosyalar)
+    kod = [d for d in tum if not d.test]
+    testler = [d for d in tum if d.test]
+    ui_var = any(d.ui for d in kod)
+    rota_var = any(d.rotalar for d in kod)
+    test_gecti = bool(taban.get("sonuc", {}).get("test", {}).get("ok"))
+    for i in liste:
+        ki = _anlamli(i.metin)
+        gerek = 1 if len(ki) <= 2 else 2
+        ilgili = [d for d in kod if ki and len(ki & d.kok) >= gerek]
+        ilgili_test = [d for d in testler if ki and len(ki & d.kok) >= gerek]
+        silme = next((f"{s} {k[:60]}" for s, k in commit if len(ki & _anlamli(k)) >= gerek), "") if ki else ""
+        if i.iptal:
+            i.sinif, i.gerekce = "eskimiş", "iptal imi ([-] / üstü çizili)"
+            continue
+        if not ilgili and silme and SILME_RE.search(silme):
+            i.sinif, i.gerekce = "eskimiş", f"son ilgili commit silme, dosya kalmamış: {silme}"
+            continue
+        if k := _kirik(ki, {d.yol for d in (*ilgili, *ilgili_test)}, taban) if ki else "":
+            i.sinif, i.gerekce = "bozuk", k
+            continue
+        if sahte := next((d for d in ilgili if SAHTE_RE.search(d.metin)), None):
+            i.sinif, i.gerekce = "sahte veri", f"mock işareti: {sahte.yol}"
+            continue
+        if not i.iz and not ilgili:
+            if ki and (commit or dosyalar) and i.durum != "x":
+                i.sinif, i.gerekce = "yapılmamış", "commit ve dosya yolunda iz yok"
+            else:
+                i.sinif, i.gerekce = "belirsiz", "işaretli ama iz yok" if i.durum == "x" else "aranacak iz yok"
+            continue
+        ui = [d for d in ilgili if d.ui]
+        arka = [d for d in ilgili if not d.ui]
+        rotali = [d for d in arka if d.rotalar]
+        if ui and not arka and rota_var and not any(_rota_cagrisi(r, u.metin) for u in ui for b in kod for r in b.rotalar):
+            i.sinif, i.gerekce = "yalnız UI", f"{ui[0].yol}: hiçbir rotayı çağırmıyor"
+            continue
+        cagiran = any(_rota_cagrisi(r, u.metin) for b in rotali for r in b.rotalar for u in kod if u.ui)
+        if rotali and not ui and ui_var and not cagiran:
+            i.sinif, i.gerekce = "yalnız backend", f"{rotali[0].yol}: rotayı çağıran UI yok"
+            continue
+        if i.durum == " ":
+            i.sinif, i.gerekce = "kısmi", f"açık [ ], iz var: {i.iz or ilgili[0].yol}"
+            continue
+        if test_gecti and ilgili and ilgili_test and not degisen & {d.yol for d in (*ilgili, *ilgili_test)}:
+            i.sinif, i.gerekce = "doğrulandı", f"taban testi geçti: {ilgili_test[0].yol}"
+            continue
+        i.sinif, i.gerekce = "belirsiz", "iz var, geçen test kanıtı yok"
+
+
+def sinif_sayilari(s: Sonuc) -> dict[str, int]:
+    return {ad: n for ad in SINIFLAR if (n := sum(1 for i in s.istekler if i.sinif == ad))}
+
+
+def _sinif_satirlari(s: Sonuc, sinir: int) -> list[str]:
+    say = sinif_sayilari(s)
+    if not say:
+        return []
+    st = ["", "## Özellik durumu (kanıtsız = belirsiz): " + " · ".join(f"{a} {n}" for a, n in say.items())]
+    # kanıtı olan sorunlu sınıflar örneklenir; yapılmamış / belirsiz sapma listesinde zaten görünür
+    ornek = [i for a in ("bozuk", "sahte veri", "yalnız UI", "yalnız backend", "eskimiş") for i in s.istekler if i.sinif == a]
+    st += [f"- {i.sinif}: {i.metin[:60]} ({i.kaynak}) ← {i.gerekce[:90]}" for i in ornek[:sinir]]
+    if len(ornek) > sinir:
+        st.append(f"- (+{len(ornek) - sinir})")
+    return st
+
+
 # --- giriş ---------------------------------------------------------------------------------------
 
 
@@ -464,7 +628,18 @@ def cikar(kok: Path, ayar: Any = None) -> Sonuc:
         kapsam |= _anlamli(dogrulanmis.cevap)
     for r in README_ADLARI:
         kapsam |= _anlamli(_oku(kok / r))
+    taban: dict[str, Any] = {}
+    degisen: set[str] = set()
+    if ayar is not None:
+        from . import taban as taban_
+
+        taban = taban_.oku(ayar)
+        if sha := taban.get("sha"):
+            degisen = set(kesif._git(kok, "-c", "core.quotePath=false", "diff", "--name-only", "--relative", sha).splitlines())
+    siniflandir(kok, ist, commit, dosyalar, taban, degisen)
     notlar = []
+    if not taban.get("sonuc"):
+        notlar.append("taban testi yok: hiçbir özellik doğrulandı sayılmaz (`yh yarim taban --onay`)")
     if not commit:
         notlar.append("git yok ya da commit yok: yapılmış izi yalnız dosya yollarından")
     return Sonuc(ad, ist, istenmemisler(dosyalar, kapsam, haric_ad), dogrulanmis, notlar)
@@ -511,6 +686,7 @@ def metin(s: Sonuc, dugum: str = "", sinir: int = 6) -> str:
             st.append(f"- {i.metin[:90]} ({i.kaynak})" + (f" ← {i.iz}" if i.iz and ad.startswith("açık") else ""))
         if len(liste) > sinir:
             st.append(f"- (+{len(liste) - sinir})")
+    st += _sinif_satirlari(s, sinir)
     if s.istenmemis:
         klasor = ", ".join(f"{a} ({n} dosya)" for a, n in s.istenmemis)
         st.append(f"**Yapılmış, istenmemiş (hiçbir istekte / amaçta geçmiyor):** {klasor}")

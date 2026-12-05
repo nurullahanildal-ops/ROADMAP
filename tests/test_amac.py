@@ -158,6 +158,66 @@ class AmacTesti(unittest.TestCase):
         self.assertIn("telemetri (2 dosya)", m)
         self.assertLessEqual(len(m.encode("utf-8")), amac.CIKTI_SINIR)
 
+    def test_dokuz_sinif(self) -> None:
+        """MOT-DVR-8a: her istek dokuz sınıftan birine kanıtıyla düşer; kanıtsız belirsiz."""
+        self.yaz(
+            "ROADMAP.md",
+            "# Yol\n\n- [x] Fatura raporu\n- [x] Sepet ekranı\n- [x] Arşiv servisi\n- [x] Profil listesi\n"
+            "- [x] Ödeme akışı\n- [ ] Arama kutusu\n- [ ] Uzay modülü\n- [-] Telgraf desteği\n- ~~Disket yedeği~~\n"
+            "- [x] Takvim senkronu\n- [x] Kupon motoru\n- [x] Hayalet özellik\n",
+        )
+        self.yaz("src/fatura.py", "F = 1\n")
+        self.yaz("tests/test_fatura.py", "import unittest\n")
+        self.yaz("web/components/sepet.tsx", "export const Sepet = () => null\n")
+        self.yaz("api/arsiv.py", '@app.get("/arsiv")\ndef a(): ...\n')
+        self.yaz("src/profil.py", "mockData = [1]\n")
+        self.yaz("src/odeme.py", "O = 1\n")
+        self.yaz("src/arama.py", "A = 1\n")
+        self.yaz("src/takvim.py", "T = 1\n")
+        self.yaz("src/kupon.py", "K = 1\n")
+        self.commit("özellikler")
+        self.yaz("notlar.txt", "x\n")
+        self.commit("kupon motoru kaldırıldı")
+        (self.proje / "src/kupon.py").unlink()
+        self.commit("temizlik")
+        dosyalar = amac._izlenen(self.proje)
+        commit = amac.commitler(self.proje)
+        liste = amac.istekler(self.proje)
+        for i in liste:
+            i.iz = amac.iz_bul(i.metin, commit, [(y, amac._yol_kokleri(y)) for y in dosyalar])
+        taban = {"sonuc": {"test": {"ok": True}, "lint": {"ok": False, "dosyalar": ["src/odeme.py"], "kirmizi": []}}}
+        amac.siniflandir(self.proje, liste, commit, dosyalar, taban)
+        s = {i.metin: i.sinif for i in liste}
+        beklenen = {
+            "Fatura raporu": "doğrulandı",
+            "Sepet ekranı": "yalnız UI",
+            "Arşiv servisi": "yalnız backend",
+            "Profil listesi": "sahte veri",
+            "Ödeme akışı": "bozuk",
+            "Arama kutusu": "kısmi",
+            "Uzay modülü": "yapılmamış",
+            "Telgraf desteği": "eskimiş",
+            "Disket yedeği": "eskimiş",
+            "Takvim senkronu": "belirsiz",
+            "Kupon motoru": "eskimiş",
+            "Hayalet özellik": "belirsiz",
+        }
+        self.assertEqual({k: s.get(k) for k in beklenen}, beklenen)
+        self.assertEqual(set(beklenen.values()), set(amac.SINIFLAR))
+        # taban yoksa ya da dosya tabandan sonra değiştiyse doğrulandı denmez
+        for t, degisen in (({}, set()), (taban, {"src/fatura.py"})):
+            amac.siniflandir(self.proje, liste, commit, dosyalar, t, degisen)
+            self.assertEqual(next(i.sinif for i in liste if i.metin == "Fatura raporu"), "belirsiz")
+        # UI rotayı çağırınca iki taraf bağlı sayılır
+        self.yaz("web/components/sepet.tsx", 'fetch("/arsiv")\n')
+        amac.siniflandir(self.proje, liste, commit, dosyalar, taban)
+        s = {i.metin: i.sinif for i in liste}
+        self.assertEqual((s["Sepet ekranı"], s["Arşiv servisi"]), ("belirsiz", "belirsiz"))
+        m = amac.metin(amac.cikar(self.proje))
+        self.assertIn("## Özellik durumu (kanıtsız = belirsiz):", m)
+        self.assertIn("- sahte veri: Profil listesi", m)
+        self.assertIn("taban testi yok", m)
+
     def test_gunluk_olay_satiri_istek_degil(self) -> None:
         """MOT-BAS-14: JOURNAL / STATE defterinin kutusuz maddeleri (yapılanın kaydı) istek sayılmaz; README gibi yalnız
         istek başlığı altında. Tarihle başlayan kutusuz madde plan dosyasında da günlük olayıdır. Kutucuk her yerde istek."""
