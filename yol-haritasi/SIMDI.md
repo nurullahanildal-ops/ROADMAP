@@ -1,18 +1,17 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %96 (888 / 924 yaprak) · güncellendi 2026-12-05T08:42:24+03:00
+yol-haritasi · %96 (889 / 924 yaprak) · güncellendi 2026-12-05T08:51:19+03:00
 
-▶ **[[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-12a|MOT-DVR-12a]]** Kayıt ve gösterim · sırada
-  Motor › Devralma metodolojisi (2. parça) › 12 › 12a
+▶ **[[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-13a|MOT-DVR-13a]]** Profiller · sırada
+  Motor › Devralma metodolojisi (2. parça) › 13 › 13a
 
 ## Sırada
 
-1. [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-12a|MOT-DVR-12a]] Kayıt ve gösterim
-2. [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-13a|MOT-DVR-13a]] Profiller
-3. [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-15b|MOT-DVR-15b]] Güvene göre öneri
-4. [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-16a|MOT-DVR-16a]] Tarjan
-5. [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-18a|MOT-DVR-18a]] Davranış testi önce
+1. [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-13a|MOT-DVR-13a]] Profiller
+2. [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-15b|MOT-DVR-15b]] Güvene göre öneri
+3. [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-16a|MOT-DVR-16a]] Tarjan
+4. [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-18a|MOT-DVR-18a]] Davranış testi önce
 
 ## Kişi kararı bekliyor
 
@@ -44,4 +43,4 @@ yol-haritasi · %96 (888 / 924 yaprak) · güncellendi 2026-12-05T08:42:24+03:00
 - [[S-0088 yh kos teşhis (bağımlılık) MOT-KOS-119 kodu kendi]] (engel)
 - [[S-0089 Skill önerisi «ekl-kur» iş türü tekrarlıyor]] (skill)
 
-Biten / iptal yaprak: 903
+Biten / iptal yaprak: 904

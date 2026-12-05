@@ -29,14 +29,15 @@ kod: MOT-DVR
     - efor:: sonnet-medium
     - oncelik:: P2
     - kanit:: dosya: motor/yolharitasi/zincir.py, motor/yolharitasi/devir.py, motor/yolharitasi/yarim_hepsi.py, tests/test_yarim_hepsi.py · HEAD farkı adım yollarıyla kesişince yalnız o adım bayat, devirde tek Analiz satırı; unittest yarim_hepsi, zincir, devir*, onaytur, sorgu/arac zincir, yarim uçtan uca: 88 test OK (3 atlandı), bitis + kos_sonu_ozeti OK; ruff temiz; mypy koşamadı (Uygulama Denetimi uvx mypy'yi engelledi, os error 4551)
-- [ ] **12** Bilinmeyenler kaydı [id:: mot-dvr-12] [dependsOn:: mot-dvr-11] ^mot-dvr-12
+- [x] **12** Bilinmeyenler kaydı [id:: mot-dvr-12] [dependsOn:: mot-dvr-11] ^mot-dvr-12
   - kaynak:: [[F-0070 Devralma analizi tazeliği ve derinlik profili]]
   - dosyalar:: motor/yolharitasi/zincir.py, motor/yolharitasi/devir.py, tests/test_devir.py
   - efor:: sonnet-medium
-  - [ ] **12a** Kayıt ve gösterim [id:: mot-dvr-12a] ^mot-dvr-12a
+  - [x] **12a** Kayıt ve gösterim [id:: mot-dvr-12a] ^mot-dvr-12a
     - kaynak:: [[F-0070 Devralma analizi tazeliği ve derinlik profili]]
     - efor:: sonnet-medium
     - oncelik:: P3
+    - kanit:: dosya: motor/yolharitasi/zincir.py, devir.py, onaytur.py, amac.py, cli.py, tests/test_devir.py, tests/test_onaytur.py, docs/TASARIM.md · adımın 'bilinmeyen:' satırları zincir kaydına geçer, devir kartında Meçhul satırı ve onay turu sorusunda listelenir; unittest devir/zincir/amac/onaytur anan 75 test modülü: 891 test OK (3 atlandı); ruff temiz; mypy koşamadı: Uygulama Denetimi uvx mypy'yi engelledi (os error 4551)
 - [ ] **13** Derinlik profili [id:: mot-dvr-13] [dependsOn:: mot-dvr-11] ^mot-dvr-13
   - kaynak:: [[F-0070 Devralma analizi tazeliği ve derinlik profili]]
   - dosyalar:: motor/yolharitasi/yarim.py, motor/yolharitasi/yarim_hepsi.py, skills/yh-kur/SKILL.md, tests/test_yarim_hepsi.py
