@@ -9,8 +9,21 @@ from pathlib import Path
 from typing import Any
 
 EXT = Path(__file__).resolve().parent.parent / "eklenti" / "yh-harita" / "extension.js"
+KOKPIT = EXT.parent.parent.parent / "harita" / "kokpit.js"
 NODE = shutil.which("node")
 SIMDI = 10000
+
+
+def ciz(d: dict[str, Any], simdi: int = SIMDI) -> tuple[str, str]:
+    """Aynı canliDurum çıktısından (kokpit bandı, kenar kokpit)."""
+    betik = ("const e=require(process.argv[1]),k=require(process.argv[2]),n=Number(process.argv[3]);"
+             "const c=JSON.parse(require('fs').readFileSync(0,'utf8'));"
+             "process.stdout.write(JSON.stringify([k.canliBantHtml(c,{},n,{}),e.kenarCanli(c,{},n)]))")
+    r = subprocess.run([NODE or "node", "-e", betik, str(EXT), str(KOKPIT), str(simdi)], input=json.dumps(d),
+                       capture_output=True, encoding="utf-8", timeout=60)
+    assert r.returncode == 0, r.stderr
+    bant, kenar = json.loads(r.stdout)
+    return bant, kenar
 
 
 def durum(kayit: dict[str, Any], olu: tuple[int, ...] = (), simdi: int = SIMDI, notu: str = "") -> dict[str, Any]:
@@ -97,6 +110,37 @@ class CanliYuvaTest(unittest.TestCase):
     def test_kosu_yoksa_bos(self) -> None:
         d = durum(kayit(yuva(1)), olu=(1,), simdi=SIMDI + 9000)
         self.assertEqual((d["canli"], d["ajanlar"], d["saglik"], d["asama"]), (False, [], None, None))
+
+    def test_cizim_her_ajan(self) -> None:
+        bir = yuva(1, adim=3, arac="Read", ayrinti="bir.py", arac_zaman=SIMDI - 125,
+                   adimlar=[{"saat": SIMDI - 125, "arac": "Read", "ayrinti": "bir.py"}])
+        iki = yuva(2, model="opus", baslik="iş <2>")
+        for h in ciz(durum(kayit(bir, iki))):
+            for beklenen in ("2 ajan çalışıyor", "A-1", "A-2", "iş &lt;2&gt;", "ajan sonnet · medium", "ajan opus", "hesap ana",
+                             "başladı ", "3 adım", "bir.py", "önce", "Adım bekleniyor… ajan başlatıldı"):
+                self.assertIn(beklenen, h)
+            self.assertNotIn("0 adım", h)
+            self.assertNotIn("Takılmış olabilir", h)
+
+    def test_cizim_takilma_dosya_degismeden(self) -> None:
+        d = durum(kayit(yuva(1, arac="Bash", arac_zaman=SIMDI - 20)))
+        for h in ciz(d, SIMDI + 700):  # eklentinin anlık değeri "iyi", çizim anında 12 dk sessiz
+            self.assertIn("Takılmış olabilir", h)
+            self.assertIn("12 dk sessiz · süreç yaşıyor", h)
+        for h in ciz(durum(kayit(yuva(1)), olu=(101,))):
+            self.assertIn("süreç yaşamıyor", h)
+
+    def test_cizim_ajan_arasi_asama(self) -> None:
+        k = kayit(asama={"ad": "limit", "metin": "limit bekleniyor 06:20", "baslangic": SIMDI - 180, "bitis": SIMDI + 600})
+        for h in ciz(durum(k)):
+            self.assertIn("limit bekleniyor 06:20", h)
+            self.assertIn("3 dk", h)
+            self.assertNotIn("Adım bekleniyor", h)
+            self.assertNotIn("0 adım", h)
+            self.assertNotIn("Takılmış olabilir", h)
+        y = yuva(1, asama={"ad": "birlestirme", "metin": "birleştiriyor", "baslangic": SIMDI - 5})
+        for h in ciz(durum(kayit(y))):
+            self.assertIn("Adım bekleniyor… birleştiriyor", h)
 
 
 if __name__ == "__main__":
