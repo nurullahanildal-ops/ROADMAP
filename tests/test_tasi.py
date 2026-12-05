@@ -1,12 +1,13 @@
-"""Madde / dal taşıma: yeni kimlik, kaynakta yönlendirme satırı (MOT-DZN-1a)."""
+"""Madde / dal taşıma: yeni kimlik, kaynakta yönlendirme satırı, bağ yeniden yazımı (MOT-DZN-1a, 1b)."""
 
 from __future__ import annotations
 
 import contextlib
 import io
 import unittest
+from unittest import mock
 
-from yolharitasi import cli, tasi
+from yolharitasi import cli, olay, tasi
 from yolharitasi.dogrula import dogrula
 from yolharitasi.hata import YhHata
 
@@ -107,11 +108,50 @@ class TasimaTesti(KasaTesti):
             ("ui-ajn-1", "UI-AJN", "zaten"),
             ("ui-ajn-1", "YOK-ALN", "alan yok"),
             ("ui-ajn-1", "baska:BE-SES", "MOT-DZN-2"),
-            ("be-ses-2", "UI-AJN", "UI-AJN-1b"),  # dışarıdan bağlı açık madde
         ):
             with self.subTest(neden=neden), self.assertRaisesRegex(YhHata, neden):
                 tasi.tasi(self.ayar, kimlik, hedef)
         self.assertEqual(self._metinler(), once)
+
+    def test_dis_bag_yeni_kimlige_yazilir(self) -> None:
+        once = self._hatalar()
+        self.not_yaz(
+            KAYNAK,
+            self.not_metni(KAYNAK)
+            + "\n- [ ] **9** Bağlı iş [id:: ui-ajn-9] [dependsOn:: ui-ajn-1a, be-ses-2] ^ui-ajn-9\n"
+            "  - bulundu:: UI-AJN-1a\n  - kaynak:: [[Ajanlar ekranı#^ui-ajn-1|UI-AJN-1]]\n"
+            "\nDüz metin: UI-AJN-1 anması kalır.\n",
+        )
+        sorun = "sorunlar/S-0900 deneme.md"
+        self.not_yaz(
+            sorun,
+            "---\ntur: sorun\nid: S-0900\nmadde: ui-ajn-1a\nsorun_turu: borc\ndurum: acik\ncozum: ui-ajn-1\n---\n"
+            "# S-0900 deneme\n\n- Madde: [[Ajanlar ekranı#^ui-ajn-1a|UI-AJN-1a]]\n",
+        )
+        r = tasi.tasi(self.ayar, "ui-ajn-1", "BE-SES")
+        h = self.harita()
+        m = h.madde("ui-ajn-9")
+        self.assertEqual(m.bagimli, ["be-ses-6a", "be-ses-2"])
+        self.assertEqual(m.deger("bulundu"), "BE-SES-6a")
+        self.assertEqual(m.deger("kaynak"), "[[Ses yolu#^be-ses-6|BE-SES-6]]")
+        self.assertEqual((h.sorunlar["S-0900"].madde, h.sorunlar["S-0900"].cozum), ("be-ses-6a", "be-ses-6"))
+        self.assertIn("[[Ses yolu#^be-ses-6a|", self.not_metni(sorun))
+        self.assertIn("Düz metin: UI-AJN-1 anması", self.not_metni(KAYNAK))
+        self.assertTrue(any(s.startswith("bağ: sorunlar/") for s in r.satirlar))
+        self.assertEqual(self._hatalar(), once)
+        kayit = [k for k in olay.oku(self.ayar.durum_dizini) if k["olay"] == "tasi"]
+        self.assertEqual([(k["id"], k["yeni"]) for k in kayit], [("ui-ajn-1", "be-ses-6")])
+
+    def test_dogrula_bozulursa_geri_alinir(self) -> None:
+        self.not_yaz(HEDEF, self.not_metni(HEDEF) + "\n" + "dolgu satırı\n" * 600)  # devam notu da silinmeli
+        once = {y: y.read_bytes() for y in self.kok.rglob("*.md")}
+        with (
+            mock.patch.object(tasi, "_hatalar", side_effect=[[], ["yeni hata"]]),
+            self.assertRaisesRegex(YhHata, "geri alındı"),
+        ):
+            tasi.tasi(self.ayar, "ui-ajn-1", "BE-SES")
+        self.assertEqual({y: y.read_bytes() for y in self.kok.rglob("*.md")}, once)
+        self.assertFalse([k for k in olay.oku(self.ayar.durum_dizini) if k["olay"] == "tasi"])
 
     def test_yapiliyor_ve_tasinmis_reddedilir(self) -> None:
         self.not_yaz(KAYNAK, self.not_metni(KAYNAK).replace("- [ ] **2b**", "- [/] **2b**"))
