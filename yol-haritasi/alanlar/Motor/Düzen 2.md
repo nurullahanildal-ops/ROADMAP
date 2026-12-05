@@ -12,6 +12,7 @@ kod: MOT-DZN
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/bicim.py,tests/test_tasi_proje.py
   - sade:: Harita, başka projedeki maddeye verilen bağı ve maddenin nereden geldiğini okuyabilir.
+  - oncelik:: P2
 - [ ] **2b-2** Taşımada bağ kırma/koruma ve varsayılan ikinci bağ [id:: mot-dzn-2b-2] [dependsOn:: mot-dzn-2b-1] ^mot-dzn-2b-2
   - ust:: mot-dzn-2b
   - kabul:: yh/is/MOT-DZN-2B dalındaki ceb82522 işi (bagli birlikte|kir, geldigi::, iki günlüğe olay) main'e alınır; sınırı aşan bağ varsayılan olarak ikinci:<proje>:<kod> olur; test_tasi_proje geçer, ruff+mypy temiz
@@ -19,6 +20,7 @@ kod: MOT-DZN
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/tasi.py,tests/test_tasi_proje.py
   - sade:: Başka projeye taşınan maddenin bağları kopmaz, karşı projeyi gösteren bağa dönüşür.
+  - oncelik:: P2
 - [ ] **2b-3** Doğrulamada ikinci proje bağı uyarısı [id:: mot-dzn-2b-3] [dependsOn:: mot-dzn-2b-2] ^mot-dzn-2b-3
   - ust:: mot-dzn-2b
   - kabul:: dogrula ikinci: bağını hata saymaz, hedef proje/kod çözülmezse uyarı verir; test_tasi_proje'de uyarı testi geçer
@@ -26,6 +28,7 @@ kod: MOT-DZN
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/dogrula.py,tests/test_tasi_proje.py
   - sade:: Harita denetimi başka projeye giden bağı tanır, kopuksa uyarır.
+  - oncelik:: P2
 - [ ] **2b-4** Taşı komutuna --bagli seçeneği [id:: mot-dzn-2b-4] [dependsOn:: mot-dzn-2b-3] ^mot-dzn-2b-4
   - ust:: mot-dzn-2b
   - kabul:: yh tasi --bagli birlikte|kir komut satırından çalışır, varsayılan ikinci: bağıdır; test_tasi_proje'de komut testi geçer, ruff+mypy temiz
@@ -33,3 +36,4 @@ kod: MOT-DZN
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/cli.py,tests/test_tasi_proje.py
   - sade:: Kişi taşırken bağların birlikte mi gideceğini yoksa kopacağını komutta seçebilir.
+  - oncelik:: P2
