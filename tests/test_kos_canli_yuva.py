@@ -9,7 +9,7 @@ import unittest
 from unittest import mock
 
 from tests.ornek import KasaTesti
-from yolharitasi import islem, kos, yuva
+from yolharitasi import esdongu, islem, kos, yuva
 
 
 class YuvaAdimHalkasiTesti(KasaTesti):
@@ -145,6 +145,22 @@ class YuvaAdimHalkasiTesti(KasaTesti):
         self.assertIn("Sürücü: birleştiriyor", self.notu())
         yuva.kapat(self.a, 1)
         self.assertNotIn("yuvalar", kos.canli_oku(self.a))
+
+
+class UstYenidenAcTesti(KasaTesti):
+    """MOT-HRT-53: birleşemeyen iş yeniden açılınca kendiliğinden kapanan üstler de açılır."""
+
+    def test_yeniden_acilan_alt_madde_ustleri_acar(self) -> None:
+        shutil.rmtree(self.ayar.harita / "alanlar")
+        islem.alan_ac(self.ayar, "BE-UST", "Üst", "BE")
+        dede = islem.ekle(self.ayar, "BE-UST", "Dede")
+        ust = islem.ekle(self.ayar, "BE-UST", "Üst iş", ust=dede)
+        alt = islem.ekle(self.ayar, "BE-UST", "Alt iş", ust=ust)
+        islem.basla(self.ayar, alt)
+        islem.bitti(self.ayar, alt, "test 1/1")
+        self.assertEqual([self.harita().madde(k).kutu for k in (dede, ust, alt)], ["x", "x", "x"])
+        esdongu._bosalt(self.ayar, alt)
+        self.assertEqual([self.harita().madde(k).kutu for k in (dede, ust, alt)], [" ", " ", " "])
 
 
 if __name__ == "__main__":
