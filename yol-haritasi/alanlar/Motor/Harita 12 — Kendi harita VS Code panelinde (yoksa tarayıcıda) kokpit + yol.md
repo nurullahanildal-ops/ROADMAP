@@ -25,3 +25,17 @@ kod: MOT-HRT
     - efor:: sonnet-medium
     - oncelik:: P3
     - dosyalar:: eklenti/yh-harita/extension.js, harita/kokpit.js, tests/test_eklenti_canli_yuva.py
+- [?] **51a** Ana oturumda taslağı .claude/skills/mot-hrt/SKILL.md'ye kopyala (K-0307; işçiye korunan yol; taslak: C:/Users/USER/AppData/Local/Temp/claude/s/267804146028/scratchpad/skills/mot-hrt/SKILL.md) [id:: mot-hrt-51a] ^mot-hrt-51a
+  - ust:: mot-hrt-51
+  - efor:: sonnet-medium
+  - oncelik:: P3
+  - dosyalar:: .claude/skills/mot-hrt/SKILL.md
+  - sade:: Hazır harita işi rehberi taslağını geçici klasörden kalıcı yerine taşı
+  - kuyruk:: sonra
+  - bulundu:: mot-hrt-51
+  - soru:: MOT-HRT-51a Hazır harita işi rehberi taslağını geçici klasörden kalıcı yerine taşı: bu iş korunan dosyaya dokunuyor (.claude/skills/mot-hrt/SKILL.md). Koşu bu işi şimdi yapsın mı; onaylıyor musun? (verilirse maddeye `onay:: kisi` yazılır); onaylıyor musun?
+  - sorun:: S-0084
+  - secenek:: Evet, yap: Hazır harita işi rehberi taslağını geçici klasörden kalıcı…
+  - secenek:: Bekle: .claude/skills/mot-hrt/SKILL.md için önce planı göster
+  - secenek:: Hayır: Hazır harita işi rehberi taslağını geçici klasörd… yapılmasın
+  - oneri:: Evet, yap: Hazır harita işi rehberi taslağını geçici klasörden kalıcı…

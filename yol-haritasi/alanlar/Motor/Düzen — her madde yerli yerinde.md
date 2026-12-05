@@ -101,12 +101,12 @@ kod: MOT-DZN
     - efor:: sonnet-medium
     - oncelik:: P3
     - dosyalar:: yol-haritasi/hafiza/
-- [ ] **6** Çözüm: Skill önerisi: «mot-dzn» iş türü tekrarlıyor [id:: mot-dzn-6] ^mot-dzn-6
+- [?] **6** Çözüm: Skill önerisi: «mot-dzn» iş türü tekrarlıyor [id:: mot-dzn-6] ^mot-dzn-6
   - oncelik:: P2
   - sorun:: S-0083
-  - soru:: «mot-dzn» iş türünde 5 iş skill'siz bitti. Bu tür için skill üretilsin mi?
-  - secenek:: Üret: skill-creator ile bu iş türü için proje skill'i kur
-  - secenek:: Gerek yok, skill'siz sürsün
-  - secenek:: Sonra sor
-  - oneri:: Üret: skill-creator ile bu iş türü için proje skill'i kur
+  - soru:: mot-dzn skill taslağı hazır, .claude korunan yol olduğu için kopyalamayı sen yapmalısın (PowerShell): New-Item -ItemType Directory -Force C:\Projeler\yol-haritasi\.claude\skills\mot-dzn; Copy-Item 'C:\Users\USER\AppData\Local\Temp\claude\s\475030741832\scratchpad\skills\mot-dzn\SKILL.md' C:\Projeler\yol-haritasi\.claude\skills\mot-dzn\SKILL.md — kopyaladın mı?
   - karar:: K-0308
+  - secenek:: Kopyaladım, doğrulayıp maddeyi kapat
+  - secenek:: Ana oturum taslağı kopyalasın, onaylıyorum
+  - secenek:: Skill'den vazgeç, taslak atılsın
+  - oneri:: Kopyaladım, doğrulayıp maddeyi kapat

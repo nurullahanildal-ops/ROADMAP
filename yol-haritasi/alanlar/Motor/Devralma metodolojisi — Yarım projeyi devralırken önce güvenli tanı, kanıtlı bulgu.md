@@ -76,10 +76,11 @@ Amaç: Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu, taze a
   - kaynak:: [[F-0069 Devralma keşfi derinliği giriş noktası, sürüm, özellik durumu]]
   - dosyalar:: motor/yolharitasi/katman.py, motor/yolharitasi/backend.py, tests/test_backend.py
   - efor:: sonnet-medium
-  - [ ] **7a** Giriş ve sürüm [id:: mot-dvr-7a] ^mot-dvr-7a
+  - [x] **7a** Giriş ve sürüm [id:: mot-dvr-7a] ^mot-dvr-7a
     - kaynak:: [[F-0069 Devralma keşfi derinliği giriş noktası, sürüm, özellik durumu]]
     - efor:: sonnet-medium
     - oncelik:: P2
+    - kanit:: katman.envanter + backend raporu: giriş noktası, çatı sürümü (kilit sürümü), lockfile, env adları (değer yok); tests/test_backend.py 9 test OK, etkilenen 12 modül 76 test OK (2 atlandı), ruff ve mypy motor temiz
   - [ ] **7b** İşletim riski [id:: mot-dvr-7b] [dependsOn:: mot-dvr-7a] ^mot-dvr-7b
     - kaynak:: [[F-0069 Devralma keşfi derinliği giriş noktası, sürüm, özellik durumu]]
     - efor:: sonnet-medium
