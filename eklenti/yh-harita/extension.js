@@ -219,9 +219,15 @@ function canliDurum(kok, simdi, yasiyor) {
   const sat = md.split(/\r?\n/);
   // MOT-BAS-158: kapanan koşunun notu "Son yürüyen"; canlı değilken "Şimdi yürüyen" kalmışsa da son yürüyen gösterilir
   const bas = /^# (?:Şimdi|Son) yürüyen: (\S+)/.exec(sat[0] || "");
+  // MOT-KOS-114b: canlı değilken (kayıt yok / bayat) notun anlattığı "son yürüyen"; paralel notta bütün kodlar
+  const son = /^# Son yürüyen: (.+?) — bitti (\d\d:\d\d:\d\d)(?: \((.*)\))?\s*$/.exec(sat[0] || "");
+  const kalan = /^# Şimdi yürüyen: (.+?)\s*$/.exec(sat[0] || "");
+  let sonYur = { kod: "", saat: "", neden: "" };
+  if (!canli && son) sonYur = { kod: son[1], saat: son[2], neden: son[3] || "" };
+  else if (!canli && kalan) sonYur = { kod: kalan[1], saat: "", neden: "koşu durdu (kayıt yok ya da bayat)" };
   const adimlar = [];
   sat.forEach((l) => { const x = ADIM_RE.exec(l); if (x) adimlar.push({ saat: x[1], arac: x[2], ayrinti: x[3] || "" }); });
-  const yuvalar = c.yuvalar && typeof c.yuvalar === "object" ? Object.keys(c.yuvalar).map((k) => c.yuvalar[k])
+  const yuvalar =c.yuvalar && typeof c.yuvalar === "object" ? Object.keys(c.yuvalar).map((k) => c.yuvalar[k])
     .filter((y) => y && typeof y === "object" && (y.kod || y.id)) : [];
   let ajanlar = [];
   if (canli && yuvalar.length) ajanlar = yuvalar.map((y) => ajanOzet(y, simdi, yasiyor)).sort((a, b) => a.yuva - b.yuva);
@@ -247,6 +253,7 @@ function canliDurum(kok, simdi, yasiyor) {
     surucu,
     kip: (s && s.kip) || "",
     kod: (m && m.kod) || (bas ? bas[1] : ""),
+    sonKod: sonYur.kod, sonSaat: sonYur.saat, sonNeden: sonYur.neden,
     kapandi: !!(m && m.kapandi),
     baslik: bas ? (sat[2] || "").trim() : "",
     model: (m && m.model) || "",
@@ -915,7 +922,9 @@ function kenarCanli(c, su, simdi) {
   }
   const sc = (su && su.son_cikis) || null;
   const neden = sc ? String(sc.neden || "").replace(/^DUR\s+/, "") : "";
-  return "<div>Koşu çalışmıyor</div>" + (neden ? '<div class="sade">Son çıkış' + (sc.zaman ? " " + kacis(String(sc.zaman).slice(11, 16)) : "") + ": " + kacis(neden) + "</div>" : "");
+  const sonY = c && c.sonKod ? '<div class="sade">Son yürüyen: ' + kacis(c.sonKod) + (c.sonSaat ? " — bitti " + kacis(c.sonSaat.slice(0, 5)) : "") +
+    (c.sonNeden ? " (" + kacis(String(c.sonNeden).replace(/^DUR\s+/, "")) + ")" : "") + "</div>" : "";
+  return "<div>Koşu çalışmıyor</div>" + sonY + (neden ?'<div class="sade">Son çıkış' + (sc.zaman ? " " + kacis(String(sc.zaman).slice(11, 16)) : "") + ": " + kacis(neden) + "</div>" : "");
 }
 
 // Çok proje (MOT-PRJ-4a, F-0062): sürücü ayarında [[motor]] varsa kenar panel bağlı projeleri listeler.
