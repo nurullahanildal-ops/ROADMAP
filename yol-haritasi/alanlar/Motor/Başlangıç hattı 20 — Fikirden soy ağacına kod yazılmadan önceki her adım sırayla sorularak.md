@@ -12,6 +12,7 @@ efor: opus-high
   - kaynak:: ders Skill önerisi maddesi .claude yazımında kişiye bağlı
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
+  - kanit:: test 323/323 · yeni test tests/test_skill_madde_155.py (iş ağacında) · ruff temiz, mypy 153 dosya temiz · skill çözüm maddesi ana oturuma gider; pakette kurulu skill için yeniden yazma, yoksa taslak + PowerShell kopyalama satırı
 - [x] **156** Yarım projeye kurulumda deneme kalıntısı, bayat CANLI.md ve öteki proje adı sızıntısı önlenir [id:: mot-bas-156] ^mot-bas-156
   - kabul:: 1) Geçici klasördeki deneme projesi gerçek ~/.yolharitasi/yerimleri.jsonl'e yer imi yazmaz; yer imi yazımı eski geçici kalıntıyı ayıklar (YH_EV verilmişse dokunmaz). 2) yh saglik: geçici yer imi kalıntısı, bayat CANLI.md ('Şimdi yürüyen' ama koşu yok ya da bayat) ve kasa notlarında öteki proje adı uyarısı (ad yazılmaz, dosya yazılır); yh-kur kurulum sonunda saglik koştuğu için kurulumda yakalanır. 3) karar_yaz soru / cevap / seçenek / gerekçedeki öteki proje adını maskeler. 4) Önce kırmızı test, sonra düzeltme; tam takım.
   - efor:: sonnet-medium

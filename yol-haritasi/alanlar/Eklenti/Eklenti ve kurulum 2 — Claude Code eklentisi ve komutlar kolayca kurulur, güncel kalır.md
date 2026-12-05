@@ -44,7 +44,7 @@ Amaç: Claude Code eklentisi ve komutlar kolayca kurulur, güncel kalır.
     - kaynak:: [[F-0020 Araç denetimi projede gereksiz skill kanca MCP eklentiyi ölç]]
     - efor:: sonnet-medium
     - kanit:: test 1277 çalıştı, 2 hata önceden var (dosya adı K-0124 Varez); yeni test 2/2, ruff temiz; dosya: tests/test_arac_uctan_uca.py
-- [ ] **7** `yh surum` [id:: ekl-kur-7] ^ekl-kur-7
+- [x] **7** `yh surum` [id:: ekl-kur-7] ^ekl-kur-7
   - kaynak:: [[F-0066 Sürüm kontrolü ve tek komutla güncelleme (yh surum yh guncelle)]]
   - dosyalar:: motor/yolharitasi/surum.py, motor/yolharitasi/cli.py, tests/test_surum.py
   - efor:: sonnet-medium
@@ -54,11 +54,12 @@ Amaç: Claude Code eklentisi ve komutlar kolayca kurulur, güncel kalır.
     - oncelik:: P2
     - dosyalar:: motor/yolharitasi/surum.py, motor/yolharitasi/cli.py, tests/test_surum.py
     - kanit:: yh surum [--json] yerel katmanlar (motor, origin/main, skill/komut, VS Code paneli): motor/yolharitasi/surum.py, cli.py; paket test listesi + test_surum + test_cli_esleme 1112 test OK (5 atlandı); ruff ve mypy temiz
-  - [ ] **7b** Uzak karşılaştırma [id:: ekl-kur-7b] [dependsOn:: ekl-kur-7a] ^ekl-kur-7b
+  - [x] **7b** Uzak karşılaştırma [id:: ekl-kur-7b] [dependsOn:: ekl-kur-7a] ^ekl-kur-7b
     - kaynak:: [[F-0066 Sürüm kontrolü ve tek komutla güncelleme (yh surum yh guncelle)]]
     - efor:: sonnet-medium
     - oncelik:: P2
     - dosyalar:: motor/yolharitasi/surum.py, motor/yolharitasi/cli.py, tests/test_surum.py
+    - kanit:: yh surum uzak karşılaştırma: günde bir git ls-remote origin main (5 sn, önbellek ~/.yolharitasi/surum.json), ağ yoksa sessiz: motor/yolharitasi/surum.py, cli.py; paket test listesi + test_surum 1116 test OK (5 atlandı); ruff ve mypy temiz; gerçek GitHub'a karşı canlı deneme yapılmadı (geçici yerel uzakla sınandı)
 - [ ] **8** `yh guncelle` [id:: ekl-kur-8] [dependsOn:: ekl-kur-7] ^ekl-kur-8
   - kaynak:: [[F-0066 Sürüm kontrolü ve tek komutla güncelleme (yh surum yh guncelle)]]
   - dosyalar:: motor/yolharitasi/surum.py, motor/yolharitasi/cli.py, tests/test_guncelle.py

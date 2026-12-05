@@ -809,16 +809,6 @@
 "yol-haritasi/alanlar/Motor/Başlangıç hattı 20 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak.md": "b2a42e0e2602dbdfee30f7fa44f850fa641e985a",
 "yol-haritasi/alanlar/Motor/Plan yürütücü 20 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma.md": "8a1ae713e9e69afdeb0b0f83095954997fbe99a4"
 },
-"mot-ekp-2a": {
-"yol-haritasi/00 Proje Tanıtımı.md": "c0b43e143a270b36ff01ebca01a15714dd0a6d8c",
-"yol-haritasi/Roadmap.md": "a13020ee388b45f35bbc86df1d6127f069d59a9c",
-"yol-haritasi/SIMDI.md": "11abed25bedea6e874e3da39be57e56e92ecc60e",
-"yol-haritasi/_durum/Harita.html": "2c0ad3d7cda8fb333aeabc4953a0a281f39b3156",
-"yol-haritasi/_durum/olaylar.jsonl": "de9974e7d9b287a2c154733a3f023ba2acc3e526",
-"yol-haritasi/alanlar/Motor/Düzen — her madde yerli yerinde.md": "6fe5f7aa875a05a0bd55514882effc2a94b6f426",
-"yol-haritasi/alanlar/Motor/Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu.md": "645a4cfe8afc0b2c24cb66ae8293d2755fca31ab",
-"yol-haritasi/_durum/ara/mot-dzn-2b.md": "?62a41b07908d840a14ba167afc843142202768f5"
-},
 "mot-hrt-48b": {
 "yol-haritasi/Bitiş.md": "408ca49ac5eba5e22287f4a4f719ffb70512229b",
 "yol-haritasi/Roadmap.md": "1feffb1da1a69ded398e4e8ff7aeb458827b192f",
@@ -834,5 +824,17 @@
 "yol-haritasi/fikirler/F-0066 Sürüm kontrolü ve tek komutla güncelleme (yh surum yh guncelle).md": "050b2aeaa07bd0c212a7adde36589c2b47227855",
 "yol-haritasi/_durum/ara/mot-dzn-2b.md": "?62a41b07908d840a14ba167afc843142202768f5",
 "yol-haritasi/_durum/ara/mot-ekp-2a.md": "?f00cd339a0e8c54c05e19a00ebbde175a9ffe6ae"
+},
+"mot-bas-155": {
+"yol-haritasi/Roadmap.md": "42d99be95adf57acc9566d334ff74fb204ec8395",
+"yol-haritasi/SIMDI.md": "2c1c93ebf58ae6808a28676ca8f2d3e12c1f6f8a",
+"yol-haritasi/_durum/Harita.html": "45bb94ee2172771e21fd63d0215c030b0eb554ea",
+"yol-haritasi/_durum/kos_taban.json": "1c970b9c112934514c6a8567651b49d3656fab62",
+"yol-haritasi/_durum/limit.json": "272723f2a801afd1f078d0277a60028e3eae392f",
+"yol-haritasi/_durum/olaylar.jsonl": "6cd2dbb75cd117977985df53f16fba7aeeaaa872",
+"yol-haritasi/alanlar/Eklenti/Eklenti ve kurulum 2 — Claude Code eklentisi ve komutlar kolayca kurulur, güncel kalır.md": "51d72f9d4a3e94f6bf11262f7dee2851037453a8",
+"yol-haritasi/alanlar/Motor/Başlangıç hattı 20 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak.md": "41339cc8207d2292e00b97d4b1f7d567b007bdf7",
+"yol-haritasi/alanlar/Motor/Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu.md": "4dffec79319cf34bf8029f331456864e4f916fe0",
+"yol-haritasi/_durum/ara/ekl-kur-7b.md": "?94741272d2a7cbf50cebae0c6157db5e0084ca4f"
 }
 }

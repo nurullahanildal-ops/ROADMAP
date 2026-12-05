@@ -60,7 +60,7 @@ kod: MOT-HRT
     - oncelik:: P1
     - dosyalar:: harita/harita.html, eklenti/yh-harita/extension.js, tests/test_harita_cevap_tek_basis.py
     - kanit:: harita/harita.html: giden cevap yeniden çizimde korunur, bayat veri cevaplanan kartı geri getirmez, işaretçi basılıyken çizim ertelenir; 4 expectedFailure kaldırıldı, hata sınaması eklendi; mot-hrt-47b listesi + test_harita_cevap_tek_basis 309 test OK (2 atlandı); ruff ve mypy motor temiz; VS Code panelinde elle denenmedi
-- [ ] **48** Motor: yuva adımları ve sürücü aşaması canlı kayda [id:: mot-hrt-48] ^mot-hrt-48
+- [x] **48** Motor: yuva adımları ve sürücü aşaması canlı kayda [id:: mot-hrt-48] ^mot-hrt-48
   - kaynak:: [[F-0064 Canlı koşu paneli her ajanın işi, modeli, aşaması ve zaman çizelgesi]]
   - dosyalar:: motor/yolharitasi/yuva.py, motor/yolharitasi/kos.py, tests/test_kos_canli_yuva.py
   - efor:: sonnet-medium
@@ -70,11 +70,12 @@ kod: MOT-HRT
     - oncelik:: P2
     - dosyalar:: motor/yolharitasi/yuva.py, motor/yolharitasi/kos.py, tests/test_kos_canli_yuva.py
     - kanit:: test 916/916 (924 koştu, 8 atlandı: mot-hrt-48a listesi + yeni tests/test_kos_canli_yuva.py + test_harita_canlimd); son kos.py biçim düzeltmesinden sonra test 241/241 (7 modül); ruff, mypy motor temiz. yuva.py adımlar halkası son 8 + CANLI.md yuva bölümü; tek madde kipi aynı. VS Code panelinde denenmedi (MOT-HRT-49)
-  - [/] **48b** Sürücü aşaması [id:: mot-hrt-48b] [dependsOn:: mot-hrt-48a] ^mot-hrt-48b
+  - [ ] **48b** Sürücü aşaması [id:: mot-hrt-48b] [dependsOn:: mot-hrt-48a] ^mot-hrt-48b
     - kaynak:: [[F-0064 Canlı koşu paneli her ajanın işi, modeli, aşaması ve zaman çizelgesi]]
     - efor:: sonnet-medium
     - oncelik:: P2
     - dosyalar:: motor/yolharitasi/yuva.py, motor/yolharitasi/kos.py, tests/test_kos_canli_yuva.py
+    - kanit:: test 932/932 (940 koştu, 8 atlandı: mot-hrt-48b listesi + tests/test_kos_canli_yuva.py, 414 sn); ruff, mypy motor temiz. Aşama kaydı: seçim, limit bekleme, tam test, birleştirme/kayıt (kos_canli.json asama / tam_takim / yuvalar.asama). Uzak yuvada birleştirme aşaması yazılmaz; panel gösterimi MOT-HRT-49, denenmedi
 - [ ] **49** Eklenti: çok ajanlı canlı bant [id:: mot-hrt-49] [dependsOn:: mot-hrt-48] ^mot-hrt-49
   - kaynak:: [[F-0064 Canlı koşu paneli her ajanın işi, modeli, aşaması ve zaman çizelgesi]]
   - dosyalar:: eklenti/yh-harita/extension.js, harita/kokpit.js, tests/test_eklenti_canli_yuva.py

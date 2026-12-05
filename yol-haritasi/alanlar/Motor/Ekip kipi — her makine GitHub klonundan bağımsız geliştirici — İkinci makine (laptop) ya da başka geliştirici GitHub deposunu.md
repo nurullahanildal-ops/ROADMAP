@@ -28,11 +28,16 @@ Amaç: İkinci makine (laptop) ya da başka geliştirici GitHub deposunu klonlay
   - kaynak:: [[F-0067 GitHub ekip kipi makineler ref sahipliği]]
   - dosyalar:: .gitignore, .gitattributes, motor/yolharitasi/kalip.py, tests/test_ekip_durum.py
   - efor:: sonnet-medium
-  - [/] **2a** `_durum/` izlenmez [id:: mot-ekp-2a] ^mot-ekp-2a
+  - [?] **2a** `_durum/` izlenmez [id:: mot-ekp-2a] ^mot-ekp-2a
     - kaynak:: [[F-0067 GitHub ekip kipi makineler ref sahipliği]]
     - efor:: sonnet-medium
     - oncelik:: P2
     - dosyalar:: .gitignore, motor/yolharitasi/kalip.py, tests/test_ekip_durum.py
+    - soru:: _durum/ artık .gitignore'da; git'te izlenen eski dosyalar (olay günlüğü dahil ~46) izlemeden çıkarılsın mı, yeni proje kurulumu da (kurulum.py, listede yok) bunu yazsın mı? Dikkat: çıkarma commit'i birleşirken ana klasördeki bu dosyalar silinebilir; önce yedeklenip geri konmalı; onaylıyor musun?
+    - secenek:: İkisi de: yedekle, izlemeden çıkar, geri koy; kurulum.py de değişsin
+    - secenek:: Yalnız izlemeden çıkar (yedekli); kurulum sonraya ayrı iş
+    - secenek:: İzlenen dosyalar kalsın; yalnız yeni dosyalar yok sayılsın
+    - oneri:: İkisi de: yedekle, izlemeden çıkar, geri koy; kurulum.py de değişsin
   - [ ] **2b** Üretilen notlar [id:: mot-ekp-2b] [dependsOn:: mot-ekp-2a] ^mot-ekp-2b
     - kaynak:: [[F-0067 GitHub ekip kipi makineler ref sahipliği]]
     - efor:: sonnet-medium

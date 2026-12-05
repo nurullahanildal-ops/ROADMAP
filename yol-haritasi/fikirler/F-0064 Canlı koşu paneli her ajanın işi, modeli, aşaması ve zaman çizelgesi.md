@@ -8,7 +8,7 @@ merdiven: 1
 boyut: M
 dogrulandi: evet
 maddeler: mot-hrt-48, mot-hrt-48a, mot-hrt-48b, mot-hrt-49, mot-hrt-49a, mot-hrt-49b, mot-hrt-50, mot-hrt-50a, mot-hrt-50b
-ilerleme: 1/9
+ilerleme: 2/9
 ---
 # F-0064 Canlı koşu paneli: her ajanın işi, modeli, aşaması ve zaman çizelgesi
 
