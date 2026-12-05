@@ -1,5 +1,7 @@
 """MOT-KOS-71b: sürücü yuva modeli (F-0052). Paralel koşuda her iş kendi yuvasında (K = 1..N) yürür.
 
+- adım halkası (MOT-HRT-48a): `yuvalar["K"].adimlar` son `ADIM_HALKASI` aracı (saat, araç, ayrıntı) tutar; CANLI.md yuva
+  başına bölümle (`## Yuva K: KOD · model`) bu kayıttan baştan yazılır. İlk satır tek madde kipindeki biçimdedir.
 - yuva başına oturum: `yuva-K`; `basla` / `devral` olaylarındaki `oturum` alanı bu olur, sahiplik (`sahiplik.sahipler`) maddeyi
   yuvaya bağlar. İşçi sürecine `CLAUDE_CODE_SESSION_ID=yuva-K` verilir (`oturum_ortami`).
 - uzak yuva (MOT-KOS-104a): oturum `<makine>-yuva-K`; K yerel yuvalarla ortak sayılır, sahiplik / çakışma kuralı aynıdır.
@@ -9,6 +11,7 @@
 
 from __future__ import annotations
 
+import contextlib
 import json
 import os
 import re
@@ -24,6 +27,7 @@ from .bicim import Madde
 from .makine import AD_BICIMI
 
 ONEK = "yuva-"
+ADIM_HALKASI = 8  # MOT-HRT-48a: yuva başına saklanan son araç sayısı
 _KILIT = threading.RLock()
 _HESAP: dict[int, Path] = {}  # MOT-KOS-72c: yuvanın şu anki işçisinin hesabı (CLAUDE_CONFIG_DIR)
 
@@ -234,6 +238,7 @@ def ac(
             "yuva": int(k),
             "id": m.id,
             "kod": m.kod,
+            "baslik": m.baslik,
             "model": model,
             "efor": efor,
             "yer": yer,
@@ -243,10 +248,12 @@ def ac(
             "baslangic": onceki.get("baslangic", simdi) if ayni and isinstance(onceki, dict) else simdi,
             "adim": int(onceki.get("adim") or 0) if ayni and isinstance(onceki, dict) else 0,
             "surucu_pid": os.getpid(),  # MOT-KOS-93b: yuvanın sahibi süreç; ölürse sağlık turu yuvayı boşaltır
+            "adimlar": list(onceki.get("adimlar") or []) if ayni and isinstance(onceki, dict) else [],
         }
         if ayni and isinstance(onceki, dict) and onceki.get("pid"):
             y[str(k)]["pid"] = onceki["pid"]
         kos._canli_kaydet(ayar, v, simdi)
+        _not_yaz(ayar, y)
 
 
 def pid_yaz(ayar: Ayar, k: int, pid: int, saat: Callable[[], float] = time.time) -> None:
@@ -262,7 +269,7 @@ def pid_yaz(ayar: Ayar, k: int, pid: int, saat: Callable[[], float] = time.time)
 
 
 def arac(ayar: Ayar, k: int, ad: str, ayrinti: str = "", saat: Callable[[], float] = time.time) -> None:
-    """Yuvanın işçisinin son aracı; yuvanın adım sayısı artar."""
+    """Yuvanın işçisinin son aracı; yuvanın adım sayısı artar, adım halkasına ve CANLI.md'ye işlenir."""
     with _KILIT:
         v = kos.canli_oku(ayar)
         yk = _yuvalar(v).get(str(k))
@@ -271,7 +278,10 @@ def arac(ayar: Ayar, k: int, ad: str, ayrinti: str = "", saat: Callable[[], floa
         simdi = saat()
         yk.update({"arac": ad, "arac_zaman": simdi, "ayrinti": ayrinti, "adim": int(yk.get("adim") or 0) + 1})
         yk.pop("arac_bitti", None)
+        halka = [*(yk.get("adimlar") or []), {"saat": simdi, "arac": ad, "ayrinti": ayrinti}]
+        yk["adimlar"] = halka[-ADIM_HALKASI:]
         kos._canli_kaydet(ayar, v, simdi)
+        _not_yaz(ayar, _yuvalar(v))
 
 
 def arac_bitti(ayar: Ayar, k: int, saat: Callable[[], float] = time.time) -> None:
@@ -291,20 +301,51 @@ def kapat(ayar: Ayar, k: int, saat: Callable[[], float] = time.time) -> None:
         y = _yuvalar(v)
         if str(k) not in y:
             return
-        del y[str(k)]
+        eski = y.pop(str(k))
         if not y:
             v.pop("yuvalar", None)
-        kos._canli_kaydet(ayar, v, saat())
+        simdi = saat()
+        kos._canli_kaydet(ayar, v, simdi)
+        if y:
+            _not_yaz(ayar, y)
+        elif isinstance(eski, dict):
+            _not_yaz(ayar, {str(k): eski}, bitti=simdi)
+
+
+def _sirali(y: dict[str, Any]) -> list[dict[str, Any]]:
+    return sorted((x for x in y.values() if isinstance(x, dict)), key=lambda x: int(x.get("yuva") or 0))
+
+
+def _bolum(x: dict[str, Any]) -> str:
+    """CANLI.md'de bir yuvanın bölümü: başlık, yer · model · başlama saati, son adımlar."""
+    bas = f"## Yuva {x.get('yuva')}: {x.get('kod')} · {x.get('model') or '?'}"
+    bilgi = f"{x.get('yer') or '?'} · {x.get('efor') or '?'} · başladı {kos._saat(float(x.get('baslangic') or 0))}"
+    satir = []
+    for a in x.get("adimlar") or []:
+        ek = f" · {a['ayrinti']}" if a.get("ayrinti") else ""
+        satir.append(f"- {kos._saat(float(a.get('saat') or 0))} **{a.get('arac')}**{ek}")
+    return "\n\n".join(p for p in (bas, str(x.get("baslik") or ""), bilgi, "\n".join(satir)) if p)
+
+
+def _not_yaz(ayar: Ayar, y: dict[str, Any], bitti: float | None = None) -> None:
+    """MOT-HRT-48a: CANLI.md yuvalardan baştan yazılır. `bitti`: son yuva boşaldı, not "Son yürüyen" olur."""
+    yuvalar = _sirali(y)
+    if not yuvalar:
+        return
+    kodlar = " · ".join(str(x.get("kod")) for x in yuvalar)
+    if bitti is None:
+        ilk, alt = f"{kos._YURUYEN}{kodlar}", f"{len(yuvalar)} ajan çalışıyor"
+    else:
+        ilk, alt = f"{kos._SON}{kodlar} — bitti {kos._saat(bitti)} (yuva boşaldı)", "çalışan ajan yok"
+    govde = "\n\n".join([ilk, alt, *(_bolum(x) for x in yuvalar)])
+    with contextlib.suppress(OSError):  # gösterge: yazılamasa da koşu aksamaz
+        kos.adim_notu_yolu(ayar).write_text(govde + "\n", encoding="utf-8", newline="\n")
 
 
 def liste(ayar: Ayar) -> list[dict[str, Any]]:
     """Canlı kayıttaki yuvalar, yuva numarasına göre. Yuva yoksa boş."""
-    v = kos.canli_oku(ayar)
-    y = v.get("yuvalar")
-    if not isinstance(y, dict):
-        return []
-    sonuc = [x for x in y.values() if isinstance(x, dict)]
-    return sorted(sonuc, key=lambda x: int(x.get("yuva") or 0))
+    y = kos.canli_oku(ayar).get("yuvalar")
+    return _sirali(y) if isinstance(y, dict) else []
 
 
 def _bos_nedeni(son: str) -> str:
