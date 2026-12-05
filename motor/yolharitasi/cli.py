@@ -200,6 +200,10 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("id")
     k.add_argument("--hedef", required=True, help="[proje:]ALAN (alan kodu ya da not adı)")
     k.add_argument("--sim", action="store_true", help="hiçbir dosyaya yazmaz, ne olacağını söyler")
+    k.add_argument(
+        "--bagli", choices=("birlikte", "kir"), default="kir",
+        help="birlikte=dış bağ reddeder, kir=ikinci bağa dönüştürür"
+    )
 
     k = alt.add_parser("ekle", help="sıradaki boş numarayla madde")
     k.add_argument("alan", help="alan kodu ya da not adı ('-' = --ust'un alanı)")
@@ -2141,7 +2145,7 @@ def _calistir(a: argparse.Namespace, ayar: Ayar) -> int:
     elif a.komut == "tasi":
         from . import tasi
 
-        tasima = tasi.tasi(ayar, a.id, a.hedef, a.sim)
+        tasima = tasi.tasi(ayar, a.id, a.hedef, a.sim, bagli=a.bagli)
         if a.sim:
             print("sim: hiçbir dosyaya yazılmadı")
         print("\n".join(tasima.satirlar))

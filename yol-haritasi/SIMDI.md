@@ -1,22 +1,22 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %97 (911 / 936 yaprak) · güncellendi 2026-12-05T18:33:07+03:00
+yol-haritasi · %97 (912 / 936 yaprak) · güncellendi 2026-12-05T18:35:33+03:00
 
-▶ **[[Düzen 2#^mot-dzn-2b-4|MOT-DZN-2b-4]]** Taşı komutuna --bagli seçeneği · sırada
-  Motor › Düzen — her madde yerli yerinde (2. parça) › 2 › 2b › 2b-4
+▶ **[[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-5a|MOT-EKP-5a]]** Kod ve testler · sırada
+  Motor › Ekip kipi — her makine GitHub klonundan bağımsız geliştirici › 5 › 5a
 
 ## Sırada
 
-1. [[Düzen 2#^mot-dzn-2b-4|MOT-DZN-2b-4]] Taşı komutuna --bagli seçeneği
-2. [[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-5a|MOT-EKP-5a]] Kod ve testler
+1. [[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-5a|MOT-EKP-5a]] Kod ve testler
+2. [[Düzen — her madde yerli yerinde#^mot-dzn-2c|MOT-DZN-2c]] Motor ekleme ön koşulu
 3. [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-17a|MOT-DVR-17a]] Ajan
 4. [[Plan yürütücü 23 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-119c|MOT-KOS-119c]] Gerçek laptopta tek uzak tam takım denemesi (ana oturum, ssh)
-5. [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-21|MOT-DVR-21]] Çözüm: Skill önerisi: «mot-dvr» iş türü tekrarlıyor
-6. [[Düzen — her madde yerli yerinde#^mot-dzn-6|MOT-DZN-6]] Çözüm: Skill önerisi: «mot-dzn» iş türü tekrarlıyor
+5. [[Düzen — her madde yerli yerinde#^mot-dzn-6|MOT-DZN-6]] Çözüm: Skill önerisi: «mot-dzn» iş türü tekrarlıyor
+6. [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-21|MOT-DVR-21]] Çözüm: Skill önerisi: «mot-dvr» iş türü tekrarlıyor
 7. [[Eklenti ve kurulum — Claude Code eklentisi, yh, kancalar, projeme kur#^ekl-kur-10|EKL-KUR-10]] Çözüm: Skill önerisi: «ekl-kur» iş türü tekrarlıyor
-8. [[Başlangıç hattı 20 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-161|MOT-BAS-161]] Uzak istem sınırı örnek testte 26 bayt payla geçiyor
-9. [[Düzen — her madde yerli yerinde#^mot-dzn-4a|MOT-DZN-4a]] Yeni maddede yer ve sıra denetimi
+8. [[Düzen — her madde yerli yerinde#^mot-dzn-4a|MOT-DZN-4a]] Yeni maddede yer ve sıra denetimi
+9. [[Başlangıç hattı 20 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-161|MOT-BAS-161]] Uzak istem sınırı örnek testte 26 bayt payla geçiyor
 10. [[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-6b|MOT-EKP-6b]] Gerçek deneme
 
 ## Engelli
@@ -33,4 +33,4 @@ yol-haritasi · %97 (911 / 936 yaprak) · güncellendi 2026-12-05T18:33:07+03:00
 - [[S-0088 yh kos teşhis (bağımlılık) MOT-KOS-119 kodu kendi]] (engel)
 - [[S-0089 Skill önerisi «ekl-kur» iş türü tekrarlıyor]] (skill)
 
-Biten / iptal yaprak: 926
+Biten / iptal yaprak: 927

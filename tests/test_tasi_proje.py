@@ -92,6 +92,14 @@ class ProjeTasimaTesti(ornek.KasaTesti):
         self.assertEqual(sonra, once)
         self.assertFalse((self._gecici / "kurulu değil" / "yol-haritasi").exists())
 
+    def test_bagli_komut_satirindan_calisir(self) -> None:
+        # --bagli birlikte: dış bağlı madde reddedilir (çıkış 2)
+        kod = cli.main(["--kok", str(self.kok), "tasi", "ui-ajn-1b", "--hedef", "model:BE-SES", "--bagli", "birlikte"])
+        self.assertEqual(kod, 2)
+        # --bagli kir (varsayılan): dış bağ ikinci bağa dönüşür, başarılı (çıkış 0)
+        kod = cli.main(["--kok", str(self.kok), "tasi", "ui-ajn-1b", "--hedef", "model:BE-SES", "--bagli", "kir"])
+        self.assertEqual(kod, 0)
+
     def test_proje_siniri_asan_bag_reddedilir(self) -> None:
         once = self._dosyalar()
         with self.assertRaisesRegex(YhHata, "UI-AJN-1b -> be-ses-2"):

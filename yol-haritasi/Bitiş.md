@@ -1,7 +1,7 @@
 # Bitiş
 
-Bugünden son kilometre taşına kalan alanlar. Olası ~5 gün (en iyi ~4 gün, kötü ~7 gün).
-Güven: orta (6 bitti kaydı, 14 gün). Varsayım: boyut S / M / L = 1 / 2 / 4 oturum.
+Bugünden son kilometre taşına kalan alanlar. Olası ~4 gün (en iyi ~3 gün, kötü ~6 gün).
+Güven: orta (7 bitti kaydı, 14 gün). Varsayım: boyut S / M / L = 1 / 2 / 4 oturum.
 
 **Kilometre taşları:**
 - v0.1 Özel yetenek reposu: 30 / 34 madde · kalan ~1 gün (sıra 1, sıralı)
@@ -21,10 +21,9 @@ gantt
   Devralma metodolojisi :a3, 2026-12-05, 1d
   Devralma metodolojisi (2. parça) :a4, 2026-12-05, 1d
   Düzen — her madde yerli yerinde :a5, 2026-12-05, 1d
-  Düzen — her madde yerli yerinde (2. parça) :a6, 2026-12-05, 1d
-  Ekip kipi — her makine GitHub klonundan bağımsız geliştirici :a7, 2026-12-05, 1d
-  Harita (12. parça) :a8, 2026-12-05, 1d
-  Plan yürütücü (21. parça) :a9, 2026-12-05, 1d
-  Plan yürütücü (23. parça) :a10, after a9, 1d
-  Eklenti ve kurulum :a11, 2026-12-05, 1d
+  Ekip kipi — her makine GitHub klonundan bağımsız geliştirici :a6, 2026-12-05, 1d
+  Harita (12. parça) :a7, 2026-12-05, 1d
+  Plan yürütücü (21. parça) :a8, 2026-12-05, 1d
+  Plan yürütücü (23. parça) :a9, after a8, 1d
+  Eklenti ve kurulum :a10, 2026-12-05, 1d
 ```
