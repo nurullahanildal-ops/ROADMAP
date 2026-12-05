@@ -38,3 +38,8 @@ kod: MOT-DVR
   - sade:: Eksik kurulum, istek listesinde bozuk özellik gibi görünmesin
   - bulundu:: mot-dvr-26
   - kanit:: amac._kirik eksik komutu atlar; test_dokuz_sinif'e kurulum eksik durumu eklendi; unittest test_amac test_amac_ayar_124 test_kesif_plan test_yarim_uctan_uca: 22 test OK (1 atlandı); ruff temiz; mypy koşmadı (Uygulama Denetimi os error 4551)
+- [ ] **28** graphify öncelik kalıntıları temizlensin [id:: mot-dvr-28] ^mot-dvr-28
+  - efor:: sonnet-medium
+  - dosyalar:: motor/yolharitasi/backend.py,docs/TASARIM.md,skills/yh/reference/hat.md
+  - sade:: Eski graphify önceliğinden kalan ölü kod ve belge cümleleri güncellensin
+  - bulundu:: mot-dvr-9a

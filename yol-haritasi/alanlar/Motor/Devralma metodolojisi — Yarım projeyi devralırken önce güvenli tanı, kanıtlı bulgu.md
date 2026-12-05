@@ -114,14 +114,15 @@ Amaç: Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu, taze a
     - efor:: sonnet-medium
     - oncelik:: P3
     - kanit:: amac.py siniflandir: her istek dokuz sınıftan birine kanıtıyla düşer (taban testi, rota-UI eşleşmesi, mock işareti, iptal imi/silme commit'i; kanıtsız belirsiz), yh yarim amac çıktısında Özellik durumu bölümü; tests/test_amac.py test_dokuz_sinif; amac/bosluk anan test modülleri 360 test OK (3 atlandı), satır bölme düzeltmesinden sonra test_amac 8 OK; ruff temiz; mypy motor 154 dosya temiz (python -m mypy)
-- [ ] **9** graphify boşalma hatası [id:: mot-dvr-9] ^mot-dvr-9
+- [x] **9** graphify boşalma hatası [id:: mot-dvr-9] ^mot-dvr-9
   - kaynak:: [[F-0069 Devralma keşfi derinliği giriş noktası, sürüm, özellik durumu]]
   - dosyalar:: motor/yolharitasi/mimari.py, motor/yolharitasi/kesif.py, tests/test_mimari.py
   - efor:: sonnet-medium
-  - [ ] **9a** Kendi ağımız [id:: mot-dvr-9a] ^mot-dvr-9a
+  - [x] **9a** Kendi ağımız [id:: mot-dvr-9a] ^mot-dvr-9a
     - kaynak:: [[F-0069 Devralma keşfi derinliği giriş noktası, sürüm, özellik durumu]]
     - efor:: sonnet-medium
     - oncelik:: P3
+    - kanit:: kod_haritasi graphify-out olsa da kendi stdlib ağını kurar (erken boş moduller dönüşü ve mimari.py'deki 'sayılmadı' işareti kaldırıldı); tests/test_mimari.py test_graphify_varken_bulgu_bosalmaz; test_mimari, test_eklenti, test_backend, test_onaytur, test_amac 79 test OK; kesif anan öteki 10 modül 71 test OK (2 atlandı); ruff temiz; mypy motor 154 dosya temiz
 - [?] **21** Çözüm: Skill önerisi: «mot-dvr» iş türü tekrarlıyor [id:: mot-dvr-21] ^mot-dvr-21
   - oncelik:: P2
   - sorun:: S-0085
