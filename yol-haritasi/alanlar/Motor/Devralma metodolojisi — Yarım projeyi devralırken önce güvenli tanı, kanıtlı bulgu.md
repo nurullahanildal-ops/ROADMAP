@@ -66,11 +66,12 @@ Amaç: Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu, taze a
   - kaynak:: [[F-0069 Devralma keşfi derinliği giriş noktası, sürüm, özellik durumu]]
   - dosyalar:: motor/yolharitasi/kesif.py, motor/yolharitasi/kur_git.py, motor/yolharitasi/bak.py, tests/test_kur_git.py
   - efor:: sonnet-medium
-  - [ ] **6a** Git satırı [id:: mot-dvr-6a] ^mot-dvr-6a
+  - [x] **6a** Git satırı [id:: mot-dvr-6a] ^mot-dvr-6a
     - kaynak:: [[F-0069 Devralma keşfi derinliği giriş noktası, sürüm, özellik durumu]]
     - sade:: submodule, LFS, index.lock, yabancı worktree ve başka oturum keşif Git satırına girer
     - efor:: sonnet-medium
     - oncelik:: P2
+    - kanit:: Git satırına submodule, LFS, index.lock, yabancı worktree, başka oturum eklendi (motor/yolharitasi/kur_git.py); 6 yeni test tests/test_kur_git.py; etkilenen 8 test modülü 68 test OK (2 atlandı); ruff temiz; mypy koşulamadı: Uygulama Denetimi mypy başlatmayı engelledi (os error 4551)
   - [ ] **6b** Plan dosyaları [id:: mot-dvr-6b] [dependsOn:: mot-dvr-6a] ^mot-dvr-6b
     - kaynak:: [[F-0069 Devralma keşfi derinliği giriş noktası, sürüm, özellik durumu]]
     - efor:: sonnet-medium
@@ -118,3 +119,10 @@ Amaç: Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu, taze a
   - secenek:: Gerek yok, skill'siz sürsün
   - secenek:: Sonra sor
   - oneri:: Üret: skill-creator ile bu iş türü için proje skill'i kur
+- [?] **23** Çözüm: Tam takım kırık: 4 test düştü (54873a2e) [id:: mot-dvr-23] ^mot-dvr-23
+  - oncelik:: P0
+  - sorun:: S-0086
+  - soru:: MOT-HRT-48 [x] görünüyor ama alt maddesi 48b açık (birleşmeyen iş); harita denetimi bu yüzden kırık. Ana haritada üst kutu elle açılmak istendi, araç izni reddedildi. Üst kutuyu [ ] yapalım mı?
+  - secenek:: Evet, MOT-HRT-48 kutusunu [ ] yap
+  - secenek:: Dokunma, 48b kapanınca kendiliğinden düzelsin
+  - oneri:: Evet, MOT-HRT-48 kutusunu [ ] yap
