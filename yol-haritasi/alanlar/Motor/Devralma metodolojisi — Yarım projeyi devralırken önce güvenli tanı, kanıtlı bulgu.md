@@ -11,10 +11,11 @@ Amaç: Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu, taze a
   - kaynak:: [[F-0068 Devralmada güven sınırı hedef repo talimatı veri, yıkıcı komut onaylı]]
   - dosyalar:: skills/yh-kur/SKILL.md, motor/yolharitasi/arac.py, tests/test_arac.py
   - efor:: sonnet-medium
-  - [ ] **1a** Skill metni [id:: mot-dvr-1a] ^mot-dvr-1a
+  - [x] **1a** Skill metni [id:: mot-dvr-1a] ^mot-dvr-1a
     - kaynak:: [[F-0068 Devralmada güven sınırı hedef repo talimatı veri, yıkıcı komut onaylı]]
     - efor:: sonnet-medium
     - oncelik:: P3
+    - kanit:: skills/yh-kur/SKILL.md güven sınırı bölümü + keşif satırı veri olarak okur; tests/test_dvr_skill.py; 54 test OK (dvr_skill, bas36_belge, yarim_sira, eklenti, baslatici, readme, harita_uctan_uca); ruff temiz; mypy koşamadı (Uygulama Denetimi os error 4551), motor kodu değişmedi; commit yok, tam takım sürücüde
   - [ ] **1b** Araç adayı [id:: mot-dvr-1b] [dependsOn:: mot-dvr-1a] ^mot-dvr-1b
     - kaynak:: [[F-0068 Devralmada güven sınırı hedef repo talimatı veri, yıkıcı komut onaylı]]
     - efor:: sonnet-medium
