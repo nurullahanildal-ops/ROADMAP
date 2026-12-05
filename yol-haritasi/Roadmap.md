@@ -3,15 +3,15 @@
 Kod üretir; asıl kaynak alan notları. Kişinin notu bloğun dışına.
 
 <!-- yh:roadmap -->
-**%92 bitti** (843 / 910) · v0.1 %88 · bitiş ~1 gün
+**%92 bitti** (844 / 911) · v0.1 %88 · bitiş ~1 gün
 
 **Kilometre taşları:** v0.1 Özel yetenek reposu %88 · v1.0 Açık sürüm %75
 
-▶ **Şimdi:** [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-14a|MOT-DVR-14a Sözleşme]] · Motor › Devralma metodolojisi (2. parça) › 14 › 14a
-**Sıradaki:** 1. [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-2a|MOT-DVR-2a]] · 2. [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-3a|MOT-DVR-3a]] · 3. [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-6a|MOT-DVR-6a]]
+▶ **Şimdi:** [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-2a|MOT-DVR-2a Kalıplar]] · Motor › Devralma metodolojisi › 2 › 2a
+**Sıradaki:** 2. [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-3a|MOT-DVR-3a]] · 3. [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-6a|MOT-DVR-6a]] · 4. [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-7c|MOT-DVR-7c]]
 **Bekleyen sorular (4):** [[Düzen — her madde yerli yerinde#^mot-dzn-2b|MOT-DZN-2b]] · [[Düzen — her madde yerli yerinde#^mot-dzn-6|MOT-DZN-6]] · [[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-2a|MOT-EKP-2a]] · [[Harita 12 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-51a|MOT-HRT-51a]]
 **Açık sorunlar (4):** [[S-0081 yh kos teşhis (dış) Kod hazır, 10 test geçiyor, da|S-0081]] · [[S-0082 Skill önerisi «mot-hrt» iş türü tekrarlıyor|S-0082]] · [[S-0083 Skill önerisi «mot-dzn» iş türü tekrarlıyor|S-0083]] · [[S-0084 MOT-HRT-51a Hazır harita işi rehberi taslağını geç|S-0084]]
-**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~2 gün · güven orta (856 bitti kaydı, 14 gün)
+**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~2 gün · güven orta (857 bitti kaydı, 14 gün)
 
 ```mermaid
 flowchart TD
@@ -62,7 +62,7 @@ flowchart TD
 - ~~[[Başlangıç hattı 18 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak|Başlangıç hattı (18. parça)]]~~
 - ~~[[Başlangıç hattı 19 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak|Başlangıç hattı (19. parça)]]~~
 - -- **[[Başlangıç hattı 20 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak|Başlangıç hattı (20. parça)]]**
-  - ★ [[Başlangıç hattı 20 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-155|155 Önlem: Skill önerisi maddesi .claude yazımında kişiye bağlı]] · sıra 19
+  - ★ [[Başlangıç hattı 20 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-155|155 Önlem: Skill önerisi maddesi .claude yazımında kişiye bağlı]] · sıra 18
   - ~~[[Başlangıç hattı 20 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-156|156 Yarım projeye kurulumda deneme kalıntısı, bayat CANLI.md ve öteki proje adı sızıntısı önlenir]]~~
   - ~~[[Başlangıç hattı 20 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-157|157 Önlem: Uzak ajan istemi ssh stdin'inden 4 KB üstünde takılır]]~~ (iptal)
   - ~~[[Başlangıç hattı 20 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-158|158 Önlem: Koşu durunca CANLI.md eski kalıyor]]~~
@@ -76,28 +76,28 @@ flowchart TD
 - ~~[[Bilgi katmanı ve görünüm 2 — Projeyi baştan sona tek yerden görmek|Bilgi katmanı ve görünüm (2. parça)]]~~
 - ~~[[Bilgi katmanı ve görünüm 3 — Projeyi baştan sona tek yerden görmek|Bilgi katmanı ve görünüm (3. parça)]]~~
 - -- **[[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu|Devralma metodolojisi]]**
-  - ★ [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-1|1 Hedef talimatı veri sayılır]] · sıra 8
-    - ★ [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-1a|1a Skill metni]] · sıra 8
+  - ★ [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-1|1 Hedef talimatı veri sayılır]] · sıra 7
+    - ★ [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-1a|1a Skill metni]] · sıra 7
     - ★ [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-1b|1b Araç adayı]] · sıra 22
   - ★ [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-2|2 Talimat enjeksiyonu taraması]] · sıra 1
-    - ★ [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-2a|2a Kalıplar]] · sıra 1
-    - ★ [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-2b|2b Tarama adımına bağla]] · sıra 9
+    - ▶ **[[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-2a|2a Kalıplar]]** · sıra 1
+    - ★ [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-2b|2b Tarama adımına bağla]] · sıra 8
   - ★ [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-3|3 Komut risk kancası]] · sıra 2
     - ★ [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-3a|3a Dal değiştirme]] · sıra 2
-    - ★ [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-3b|3b DB ve üretim]] · sıra 10
+    - ★ [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-3b|3b DB ve üretim]] · sıra 9
   - ★ [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-4|4 Taban yan etki incelemesi]] · sıra 23
     - ★ [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-4a|4a Yan etki listesi]] · sıra 23
   - ★ [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-5|5 Kötü niyetli repo örneği]] · sıra 24
     - ★ [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-5a|5a Uçtan uca]] · sıra 24
   - ★ [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-6|6 Çalışma alanı girişi]] · sıra 3
     - ★ [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-6a|6a Git satırı]] · sıra 3
-    - ★ [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-6b|6b Plan dosyaları]] · sıra 11
+    - ★ [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-6b|6b Plan dosyaları]] · sıra 10
   - -- [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-7|7 Teknik envanter]] · sıra 4
     - ~~[[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-7a|7a Giriş ve sürüm]]~~
     - ~~[[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-7b|7b İşletim riski]]~~
     - ★ [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-7c|7c Veritabanı]] · sıra 4
-  - ★ [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-8|8 Özellik durum sınıfları]] · sıra 12
-    - ★ [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-8a|8a Dokuz sınıf]] · sıra 12
+  - ★ [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-8|8 Özellik durum sınıfları]] · sıra 11
+    - ★ [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-8a|8a Dokuz sınıf]] · sıra 11
   - ★ [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-9|9 graphify boşalma hatası]] · sıra 25
     - ★ [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-9a|9a Kendi ağımız]] · sıra 25
 - -- **[[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu|Devralma metodolojisi (2. parça)]]**
@@ -108,19 +108,20 @@ flowchart TD
     - ★ [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-12a|12a Kayıt ve gösterim]] · sıra 27
   - ★ [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-13|13 Derinlik profili]] · sıra 28
     - ★ [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-13a|13a Profiller]] · sıra 28
-  - ★ [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-14|14 Güven alanı]] · sıra 5
-    - ▶ **[[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-14a|14a Sözleşme]]** · sıra 5
-  - ★ [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-15|15 Ölü kod güvenli tarafta]] · sıra 13
-    - ★ [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-15a|15a Dinamik iz]] · sıra 13
+  - ~~[[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-14|14 Güven alanı]]~~
+  - ★ [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-15|15 Ölü kod güvenli tarafta]] · sıra 12
+    - ★ [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-15a|15a Dinamik iz]] · sıra 12
     - ★ [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-15b|15b Güvene göre öneri]] · sıra 29
   - ★ [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-16|16 Modül düzeyi döngü]] · sıra 30
     - ★ [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-16a|16a Tarjan]] · sıra 30
-  - ★ [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-17|17 Salt okuma denetçi ajan]] · sıra 14
-    - ★ [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-17a|17a Ajan]] · sıra 14
+  - ★ [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-17|17 Salt okuma denetçi ajan]] · sıra 13
+    - ★ [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-17a|17a Ajan]] · sıra 13
   - ★ [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-18|18 Karakterizasyon testi kuralı]] · sıra 31
     - ★ [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-18a|18a Davranış testi önce]] · sıra 31
   - ★ [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-19|19 Büyük işte bağımsız gözden geçirme]] · sıra 32
     - ★ [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-19a|19a Kapanış denetimi]] · sıra 32
+- **[[Devralma metodolojisi 3 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu|Devralma metodolojisi (3. parça)]]**
+  - ★ [[Devralma metodolojisi 3 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-20|20 Belirsiz sorgu bulgusu görünür olsun]] · sıra 20
 - -- **[[Düzen — her madde yerli yerinde|Düzen — her madde yerli yerinde]]**
   - ~~[[Düzen — her madde yerli yerinde#^mot-dzn-1|1 Taşıma çekirdeği: aynı projede alan değiştirme]]~~
   - -- [[Düzen — her madde yerli yerinde#^mot-dzn-2|2 Projeler arası taşıma]] · sıra —
@@ -175,15 +176,15 @@ flowchart TD
   - ~~[[Harita 11 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-45|45 Testler gerçek tarayıcıda x.html açıyor: koruma mock'lanmış webbrowser.open'ı tanımıyor; açıcı ve test katmanı kökten kapatılır]]~~
   - ~~[[Harita 11 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-46|46 Ekran testi yine kırık: tam takım koşusunda kartlar ve metro ilk ekrana sığmıyor (MOT-HRT-44 sonrası), test]]~~
   - ~~[[Harita 11 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-47|47 Cevap tek basışta]]~~
-  - -- [[Harita 11 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-48|48 Motor: yuva adımları ve sürücü aşaması canlı kayda]] · sıra 6
+  - -- [[Harita 11 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-48|48 Motor: yuva adımları ve sürücü aşaması canlı kayda]] · sıra 5
     - ~~[[Harita 11 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-48a|48a Yuva adım halkası]]~~
-    - ★ [[Harita 11 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-48b|48b Sürücü aşaması]] · sıra 6
-  - ★ [[Harita 11 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-49|49 Eklenti: çok ajanlı canlı bant]] · sıra 7
-    - ★ [[Harita 11 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-49a|49a `canliDurum` yuva listesi + aşama + sağlık]] · sıra 7
-    - ★ [[Harita 12 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-49b|49b Kenar kokpit ve bant çizimi]] · sıra 15
+    - ★ [[Harita 11 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-48b|48b Sürücü aşaması]] · sıra 5
+  - ★ [[Harita 11 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-49|49 Eklenti: çok ajanlı canlı bant]] · sıra 6
+    - ★ [[Harita 11 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-49a|49a `canliDurum` yuva listesi + aşama + sağlık]] · sıra 6
+    - ★ [[Harita 12 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-49b|49b Kenar kokpit ve bant çizimi]] · sıra 14
 - **[[Harita 12 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol|Harita (12. parça)]]**
-  - ★ [[Harita 12 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-50|50 Koşu zaman çizelgesi]] · sıra 16
-    - ★ [[Harita 12 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-50a|50a Çizelge]] · sıra 16
+  - ★ [[Harita 12 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-50|50 Koşu zaman çizelgesi]] · sıra 15
+    - ★ [[Harita 12 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-50a|50a Çizelge]] · sıra 15
     - ★ [[Harita 12 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-50b|50b Gerçek deneme]] · sıra 35
 - ~~[[Plan yürütücü — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma|Plan yürütücü (1. parça)]]~~
 - ~~[[Plan yürütücü 2 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma|Plan yürütücü (2. parça)]]~~
@@ -212,12 +213,12 @@ flowchart TD
   - ★ [[Plan yürütücü 20 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-115|115 Panel isteği: sorunun açık çözüm maddesi varsa ikinci madde açma, isteği ona bağla]] · sıra 38
   - ★ [[Plan yürütücü 20 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-116|116 Koşu bitince CANLI.md kapanır, 'Şimdi yürüyen' yazısı kalmaz]] · sıra 39
 - **[[Plan yürütücü 21 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma|Plan yürütücü (21. parça)]]**
-  - ★ [[Plan yürütücü 21 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-114|114 Koşu durunca CANLI.md eski kalıyor; kişi koşunun sürdüğünü sanıyor]] · sıra 17
-    - ★ [[Plan yürütücü 22 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-114a|114a Motor: koşu bitince canlı not 'son yürüyen' olur (hazır kodu doğrula)]] · sıra 17
+  - ★ [[Plan yürütücü 21 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-114|114 Koşu durunca CANLI.md eski kalıyor; kişi koşunun sürdüğünü sanıyor]] · sıra 16
+    - ★ [[Plan yürütücü 22 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-114a|114a Motor: koşu bitince canlı not 'son yürüyen' olur (hazır kodu doğrula)]] · sıra 16
     - ★ [[Plan yürütücü 22 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-114b|114b Eklenti: bayat canlı not 'son yürüyen' görünür; ders ve tam takım]] · sıra 40
   - ~~[[Plan yürütücü 21 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-117|117 Uzak yuva istemi stdin yerine dosyayla gitsin; 4 KB üstü istemde uzak betik takılıyor]]~~ (iptal)
   - ⛔ [[Plan yürütücü 21 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-118|118 Uzak iş hiç başlamadıysa sağlık 90 sn'de düşürsün ve uzakta kalan süreci kapatsın]] · sıra — · S-0080
-  - ★ [[Plan yürütücü 21 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-119|119 Sürücünün tam test takımı uzak makinede koşsun; ana makinenin işlemcisi ajanlara kalsın]] · sıra 20
+  - ★ [[Plan yürütücü 21 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-119|119 Sürücünün tam test takımı uzak makinede koşsun; ana makinenin işlemcisi ajanlara kalsın]] · sıra 19
 - **[[Plan yürütücü 22 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma|Plan yürütücü (22. parça)]]**
   - ~~[[Plan yürütücü 22 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-120|120 Makine ayarında yuva = 0: makine yalnız test / yh uzak için açık, ajan yuvası almaz]]~~ (iptal)
   - ★ [[Plan yürütücü 22 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-121|121 Uzak yuva varken sağlık turu aralığı kısalsın]] · sıra 41
@@ -255,8 +256,8 @@ flowchart TD
   - ~~[[Eklenti ve kurulum 2 — Claude Code eklentisi ve komutlar kolayca kurulur, güncel kalır#^ekl-kur-7|7 `yh surum`]]~~
   - ★ [[Eklenti ve kurulum 2 — Claude Code eklentisi ve komutlar kolayca kurulur, güncel kalır#^ekl-kur-8|8 `yh guncelle`]] · sıra 44
     - ★ [[Eklenti ve kurulum 2 — Claude Code eklentisi ve komutlar kolayca kurulur, güncel kalır#^ekl-kur-8a|8a Güncelle]] · sıra 44
-  - ★ [[Eklenti ve kurulum 2 — Claude Code eklentisi ve komutlar kolayca kurulur, güncel kalır#^ekl-kur-9|9 Her projede uyarı]] · sıra 18
-    - ★ [[Eklenti ve kurulum 2 — Claude Code eklentisi ve komutlar kolayca kurulur, güncel kalır#^ekl-kur-9a|9a SessionStart satırı]] · sıra 18
+  - ★ [[Eklenti ve kurulum 2 — Claude Code eklentisi ve komutlar kolayca kurulur, güncel kalır#^ekl-kur-9|9 Her projede uyarı]] · sıra 17
+    - ★ [[Eklenti ve kurulum 2 — Claude Code eklentisi ve komutlar kolayca kurulur, güncel kalır#^ekl-kur-9a|9a SessionStart satırı]] · sıra 17
     - ★ [[Eklenti ve kurulum 2 — Claude Code eklentisi ve komutlar kolayca kurulur, güncel kalır#^ekl-kur-9b|9b Eklenti]] · sıra 45
 
 ### Yayın (son evre)

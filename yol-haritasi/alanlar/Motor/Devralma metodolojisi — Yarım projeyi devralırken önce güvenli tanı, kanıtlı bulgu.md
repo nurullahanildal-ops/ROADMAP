@@ -107,3 +107,11 @@ Amaç: Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu, taze a
     - kaynak:: [[F-0069 Devralma keşfi derinliği giriş noktası, sürüm, özellik durumu]]
     - efor:: sonnet-medium
     - oncelik:: P3
+- [?] **21** Çözüm: Skill önerisi: «mot-dvr» iş türü tekrarlıyor [id:: mot-dvr-21] ^mot-dvr-21
+  - oncelik:: P2
+  - sorun:: S-0085
+  - soru:: «mot-dvr» iş türünde 5 iş skill'siz bitti. Bu tür için skill üretilsin mi?
+  - secenek:: Üret: skill-creator ile bu iş türü için proje skill'i kur
+  - secenek:: Gerek yok, skill'siz sürsün
+  - secenek:: Sonra sor
+  - oneri:: Üret: skill-creator ile bu iş türü için proje skill'i kur

@@ -44,15 +44,16 @@ kod: MOT-DVR
     - kaynak:: [[F-0070 Devralma analizi tazeliği ve derinlik profili]]
     - efor:: sonnet-medium
     - oncelik:: P3
-- [ ] **14** Güven alanı [id:: mot-dvr-14] ^mot-dvr-14
+- [x] **14** Güven alanı [id:: mot-dvr-14] ^mot-dvr-14
   - kaynak:: [[F-0071 Devralmada bulgu güveni ve bağımsız denetim]]
   - dosyalar:: motor/yolharitasi/sorgu_paket.py, motor/yolharitasi/bulgular.py, tests/test_sorgu_paket.py
   - efor:: sonnet-medium
-  - [ ] **14a** Sözleşme [id:: mot-dvr-14a] ^mot-dvr-14a
+  - [x] **14a** Sözleşme [id:: mot-dvr-14a] ^mot-dvr-14a
     - kaynak:: [[F-0071 Devralmada bulgu güveni ve bağımsız denetim]]
     - sade:: bulgu JSON'una guven 0–100; 80 altı sorun açmaz, belirsiz listesine gider
     - efor:: sonnet-medium
     - oncelik:: P2
+    - kanit:: test 166/166 (sorgu testleri, 2 yeni); dosya: motor/yolharitasi/sorgu_paket.py (guven 0–100, 80 altı belirsiz listesine; alan hiç yoksa geçer). ruff temiz; mypy koşamadı: Uygulama Denetimi engeli os error 4551
 - [ ] **15** Ölü kod güvenli tarafta [id:: mot-dvr-15] ^mot-dvr-15
   - kaynak:: [[F-0071 Devralmada bulgu güveni ve bağımsız denetim]]
   - dosyalar:: motor/yolharitasi/toplama_olu.py, motor/yolharitasi/toplama_oneri.py, motor/yolharitasi/yarim.py, tests/test_toplama_olu.py
