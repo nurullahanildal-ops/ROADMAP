@@ -3,7 +3,8 @@
 A çelişen karar · B kod ↔ karar · C CLAUDE.md ↔ harita · D amaçsız madde · E test edilemez kabul ·
 F yinelenen açık madde · G bayat bağ · H kilometre sırası ters bağımlılık · I denemesiz riskli karar ·
 J TASARIM ↔ gerçek dizin · K çürüyen varsayıma dayanan karar (MOT-SRG-11b).
-Düzen geçişleri (F-0063): L yanlış yer (MOT-DZN-3a), M sıra (MOT-DZN-3b); `sayim`de yalnız bulgusu varsa görünür.
+Düzen geçişleri (F-0063): L yanlış yer (MOT-DZN-3a), M sıra (MOT-DZN-3b), N gereklilik (MOT-DZN-3c); `sayim`de yalnız
+bulgusu varsa görünür. N alan maddede D bulgusu yinelenmez.
 Her bulgu `{gecis, onem, ozet, kanit}`; kanıt `dosya:satır` (kök'e göreli). En çok 50 bulgu, önem sırasıyla; taşan sayılır.
 """
 
@@ -12,6 +13,7 @@ from __future__ import annotations
 import os
 import re
 from collections import Counter
+from datetime import datetime
 from pathlib import Path
 from typing import Any
 
@@ -36,7 +38,8 @@ GECISLER = {
     "J": "TASARIM ↔ gerçek dizin",
     "K": "çürüyen varsayıma dayanan karar",
 }
-DUZEN_GECISLERI = {"L": "yanlış yer", "M": "sıra"}  # F-0063: haritanın düzeni
+DUZEN_GECISLERI = {"L": "yanlış yer", "M": "sıra", "N": "gereklilik"}  # F-0063: haritanın düzeni
+N_GUN = 30  # bu kadar gündür olayı olmayan madde "uzun süre dokunulmamış" sayılır
 L_ESIK = 0.6  # aday alan, maddenin köklerinin (ağırlıklı) en az bu kadarını karşılamalı
 L_FARK = 0.35  # ve kendi alanından en az bu kadar yüksek olmalı ("belirgin daha çok")
 L_ORTAK = 4  # en az bu kadar ortak kök; daha kısa metin yargılanmaz
@@ -559,8 +562,44 @@ def gecis_m(ayar: Ayar, h: Harita, kararlar: list[bilgi.Karar]) -> list[dict[str
     return sonuc + _bagsiz_ortak_dosya(ayar, h)
 
 
+def _son_dokunus(ayar: Ayar) -> dict[str, datetime]:
+    """Madde kimliği → günlükteki (arşivle) en yeni olayının zamanı."""
+    son: dict[str, datetime] = {}
+    for k in olay.oku(ayar.durum_dizini):
+        try:
+            zaman = datetime.fromisoformat(str(k.get("zaman"))).astimezone()
+        except ValueError:
+            continue
+        kimlikler = [k.get("id")]
+        if k.get("olay") == "fikir_yerlesti":  # yerleştirme maddeleri açar
+            kimlikler += k.get("maddeler") or []
+        for i in kimlikler:
+            if isinstance(i, str) and (i.lower() not in son or zaman > son[i.lower()]):
+                son[i.lower()] = zaman
+    return son
+
+
+def gecis_n(ayar: Ayar, h: Harita, kararlar: list[bilgi.Karar]) -> list[dict[str, Any]]:
+    """Gereklilik (MOT-DZN-3c): amaçsız (D ölçütü), kilometre taşı olmayan ve en az `N_GUN` gündür olayı olmayan açık
+    yaprak için havuz önerisi. Günlükte hiç izi olmayan maddenin yaşı bilinmez: bulgu verilmez."""
+    adaylar = [m for m in _acik_yaprak(h) if not _kaynakli(m, h) and not h.kilometre(m)]
+    if not adaylar:
+        return []
+    son = _son_dokunus(ayar)
+    simdi = datetime.now().astimezone()
+    sonuc = []
+    for m in adaylar:
+        zaman = son.get(m.id.lower())
+        if zaman is None or (simdi - zaman).days < N_GUN:
+            continue
+        gun = (simdi - zaman).days
+        ozet = f"{m.kod} gereksiz olabilir: amaçsız, kilometre taşı yok, {gun} gündür dokunulmamış; havuza alınsın mı?"
+        sonuc.append(_b("N", "DÜŞÜK", ozet, _madde_kanit(ayar, m)))
+    return sonuc
+
+
 GECIS_FONKSIYONLARI = (gecis_a, gecis_b, gecis_c, gecis_d, gecis_e, gecis_f, gecis_g, gecis_h, gecis_i, gecis_j, gecis_k)
-DUZEN_FONKSIYONLARI = (gecis_l, gecis_m)
+DUZEN_FONKSIYONLARI = (gecis_l, gecis_m, gecis_n)
 
 
 def tara(ayar: Ayar, h: Harita) -> dict[str, Any]:
@@ -577,7 +616,11 @@ def tara(ayar: Ayar, h: Harita) -> dict[str, Any]:
         if bul:
             sayim[harf] = len(bul)
             tum += bul
-    derece = {o: i for i, o in enumerate(sorgu_paket.ONEMLER)}
+    havuzluk = {b["kanit"] for b in tum if b["gecis"] == "N"}  # N, aynı maddenin D bulgusunu kapsar
+    if havuzluk:
+        tum = [b for b in tum if b["gecis"] != "D" or b["kanit"] not in havuzluk]
+        sayim["D"] = sum(b["gecis"] == "D" for b in tum)
+    derece ={o: i for i, o in enumerate(sorgu_paket.ONEMLER)}
     tum.sort(key=lambda b: (derece[b["onem"]], b["gecis"], b["kanit"], b["ozet"]))
     secilen = tum[:EN_COK]
     for b in secilen:
