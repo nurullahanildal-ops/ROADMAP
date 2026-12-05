@@ -1,14 +1,18 @@
-"""MOT-BAS-36b: keşif git durumu satırı, kurulum planı düğmeleri ve araç kurulum sorusu."""
+"""MOT-BAS-36b, MOT-DVR-6a: keşif git durumu satırı, kurulum planı düğmeleri ve araç kurulum sorusu."""
 
 from __future__ import annotations
 
+import json
+import os
 import shutil
 import subprocess
 import tempfile
+import time
 import unittest
 from pathlib import Path
+from unittest import mock
 
-from yolharitasi import kesif, kur_git, toplama_arac
+from yolharitasi import kesif, kur_git, saglayici, toplama_arac
 
 
 def _git(kok: Path, *arg: str) -> None:
@@ -89,6 +93,68 @@ class KurGitTesti(unittest.TestCase):
         self.assertTrue(any("Node.js" in k for k in a["kurulum"]))
         self.assertEqual(self._dugme(set())["arac"]["oneri"], "Kur (adımları göster, onayımla)")
         self.assertNotIn("arac", self._dugme())
+
+    def test_sade_depoda_risk_parcasi_yok(self) -> None:
+        satir = kur_git.git_satiri(kur_git.git_durumu(self.kok))
+        for s in ("submodule", "LFS", "index.lock", "worktree", "başka oturum"):
+            self.assertNotIn(s, satir)
+
+    def test_altmodul_cekilmis_ve_cekilmemis(self) -> None:
+        (self.kok / ".gitmodules").write_text(
+            '[submodule "a"]\n\tpath = dis/a b\n\turl = ../a\n[submodule "c"]\n\tpath = dis/c\n\turl = ../c\n',
+            encoding="utf-8",
+        )
+        (self.kok / "dis" / "c" / ".git").mkdir(parents=True)
+        d = kur_git.git_durumu(self.kok)
+        self.assertEqual(d["altmodul"], {"sayi": 2, "bos": 1})
+        self.assertIn("submodule 2 (1 çekilmemiş)", kur_git.git_satiri(d))
+
+    def test_lfs_deseni_alt_klasorde(self) -> None:
+        (self.kok / "veri").mkdir()
+        (self.kok / "veri" / ".gitattributes").write_text(
+            "# *.x filter=lfs\n*.bin filter=lfs diff=lfs merge=lfs -text\n*.py text\n", encoding="utf-8"
+        )
+        d = kur_git.git_durumu(self.kok)
+        self.assertEqual(d["lfs"]["desen"], 1)
+        self.assertIn("LFS 1 desen", kur_git.git_satiri(d))
+
+    def test_index_kilidi_yasi_ve_silinmez(self) -> None:
+        kilit = self.kok / ".git" / "index.lock"
+        kilit.write_bytes(b"")
+        d = kur_git.git_durumu(self.kok, simdi=kilit.stat().st_mtime + 600)
+        self.assertEqual(d["index_kilidi"], 10)
+        self.assertIn("index.lock var (10 dk)", kur_git.git_satiri(d))
+        self.assertTrue(kilit.exists())
+
+    def test_yabanci_worktree_ve_canli_yh_agaci(self) -> None:
+        ust = Path(self._tmp.name)
+        _git(self.kok, "worktree", "add", "-q", "-b", "yan", str(ust / "yan"))
+        _git(self.kok, "worktree", "add", "-q", "-b", "kayip", str(ust / "kayip"))
+        _git(self.kok, "worktree", "lock", str(ust / "yan"))
+        shutil.rmtree(ust / "kayip")
+        _git(self.kok, "worktree", "add", "-q", "-b", "yh/is/X-1", str(ust / "is"))
+        (ust / "is" / ".yh-yuva").write_text(json.dumps({"kod": "X-1", "son": time.time()}), encoding="utf-8")
+        d = kur_git.git_durumu(self.kok)
+        self.assertEqual(d["agaclar"], {"yabanci": 2, "kilitli": 1, "kayip": 1, "canli_is": 1})
+        satir = kur_git.git_satiri(d)
+        self.assertIn("yabancı worktree 2 (1 kilitli, 1 klasörü yok)", satir)
+        self.assertIn("1 canlı yh iş ağacı", satir)
+        self.assertEqual(kur_git.git_durumu(ust / "is")["agaclar"]["yabanci"], 2, "ana ağaç yabancı sayılmaz")
+        bayat = kur_git.git_durumu(self.kok, simdi=time.time() + 7 * 3600)
+        self.assertEqual(bayat["agaclar"]["canli_is"], 0)
+
+    def test_baska_oturum_kendisi_ve_eskisi_sayilmaz(self) -> None:
+        ayar = Path(self._tmp.name) / "ayar"
+        dizin = ayar / "projects" / saglayici.proje_adi(self.kok.resolve())
+        dizin.mkdir(parents=True)
+        for ad in ("ben", "baska", "eski"):
+            (dizin / f"{ad}.jsonl").write_text("{}\n", encoding="utf-8")
+        once = time.time() - 2 * kur_git.OTURUM_TAZE_SN
+        os.utime(dizin / "eski.jsonl", (once, once))
+        with mock.patch.dict(os.environ, {"CLAUDE_CONFIG_DIR": str(ayar), "CLAUDE_CODE_SESSION_ID": "ben"}):
+            d = kur_git.git_durumu(self.kok)
+        self.assertEqual(d["oturum"], 1)
+        self.assertIn("başka oturum olabilir: 1 Claude kaydı son 30 dk", kur_git.git_satiri(d))
 
     def test_kesif_satirlari_ve_projeye_yazmaz(self) -> None:
         once = sorted(p.name for p in self.kok.iterdir())
