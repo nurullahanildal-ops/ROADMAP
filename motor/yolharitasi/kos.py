@@ -1309,6 +1309,14 @@ def _adim_notu_kapat(ayar: Ayar, neden: str, simdi: float, kod: str = "") -> Non
         yol.write_text(bas + ayrac + govde, encoding="utf-8", newline="\n")
 
 
+def _surucusuz_not_kapat(ayar: Ayar, neden: str, saat: Callable[[], float] = time.time, kod: str = "") -> None:
+    """MOT-KOS-116: canlı sürücü ve dolu yuva yoksa nottaki "Şimdi yürüyen" kapanır; `kos_canli.json`a dokunmaz."""
+    v = canli_oku(ayar)
+    if v.get("yuvalar") or (isinstance(v.get("surucu"), dict) and canli_bayat(ayar, saat) is None):
+        return
+    _adim_notu_kapat(ayar, neden, saat(), kod)
+
+
 def canli_temizle(ayar: Ayar, saat: Callable[[], float] = time.time, kod: str = "") -> None:
     """`kaydet`: madde bitti ya da döndü. Sürücü bölümü kalır (sürücü sonraki maddeye geçer); hiçbiri kalmazsa dosya silinir."""
     v = canli_oku(ayar)
@@ -1335,6 +1343,7 @@ def canli_madde_kapandi(ayar: Ayar, kimlik: str) -> None:
     if isinstance(m, dict) and m.get("id") == kimlik:
         m["kapandi"] = True
         _canli_kaydet(ayar, v, float(v.get("guncelleme") or time.time()))  # type: ignore[arg-type]
+        _surucusuz_not_kapat(ayar, "madde kapandı", kod=str(m.get("kod") or ""))  # MOT-KOS-116: `kaydet` gelmeyebilir
 
 
 def canli_surucu(ayar: Ayar, pid: int, saat: Callable[[], float] = time.time, kip: str = "gece") -> None:
@@ -1612,7 +1621,11 @@ def sonraki(
 
         with yuva.asama(ayar, "secim", saat):
             return _sonraki(ayar, baslat, gozetimsiz, saat, baglam_denetle, oturum, grupla, zorla)
-    return _sonraki(ayar, baslat, gozetimsiz, saat, baglam_denetle, oturum, grupla, zorla)
+    p = _sonraki(ayar, baslat, gozetimsiz, saat, baglam_denetle, oturum, grupla, zorla)
+    # MOT-KOS-116: sohbet koşusu `DUR` ile biter; başka zincirin yürüyen notuna dokunulmaz
+    if baslat and p.startswith("DUR") and (zorla or not baska_zincir(ayar, saat)):
+        _surucusuz_not_kapat(ayar, p, saat)
+    return p
 
 
 def _sonraki(
@@ -2759,14 +2772,21 @@ def gorunum_yenile(ayar: Ayar) -> None:
 
 def sur(ayar: Ayar, *args: Any, **kw: Any) -> str:
     """Gece sürücüsü (`_sur`); `[kos] hesaplar` varsa limit kaydı da seçili hesabın etiketiyle tutulsun diye
-    `CLAUDE_CONFIG_DIR` süreç boyunca o hesaba ayarlanır."""
+    `CLAUDE_CONFIG_DIR` süreç boyunca o hesaba ayarlanır. MOT-KOS-116: sürücü hatayla (ya da Ctrl+C ile) çıkarsa da
+    kendi canlı kaydını ve notunu kapatır."""
     ses = kw.pop("uyku_engeli_cagri", None)
     hesap = hesap_sec(ayar)
     with uyku_engeli(ses):
-        if hesap is None:
-            return _sur(ayar, *args, **kw)
-        with _ortam_gecici("CLAUDE_CONFIG_DIR", str(hesap)):
-            return _sur(ayar, *args, **kw)
+        try:
+            if hesap is None:
+                return _sur(ayar, *args, **kw)
+            with _ortam_gecici("CLAUDE_CONFIG_DIR", str(hesap)):
+                return _sur(ayar, *args, **kw)
+        except BaseException as e:
+            s = canli_oku(ayar).get("surucu")
+            if isinstance(s, dict) and s.get("pid") == os.getpid():  # başka sürücünün kaydı silinmez
+                canli_bitir(ayar, f"sürücü hatayla durdu: {type(e).__name__}")
+            raise
 
 
 def ntfy_konu(ayar: Ayar) -> str:
