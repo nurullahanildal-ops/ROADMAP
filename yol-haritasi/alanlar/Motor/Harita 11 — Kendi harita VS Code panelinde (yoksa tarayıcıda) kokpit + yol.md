@@ -64,11 +64,12 @@ kod: MOT-HRT
   - kaynak:: [[F-0064 Canlı koşu paneli her ajanın işi, modeli, aşaması ve zaman çizelgesi]]
   - dosyalar:: motor/yolharitasi/yuva.py, motor/yolharitasi/kos.py, tests/test_kos_canli_yuva.py
   - efor:: sonnet-medium
-  - [/] **48a** Yuva adım halkası [id:: mot-hrt-48a] ^mot-hrt-48a
+  - [x] **48a** Yuva adım halkası [id:: mot-hrt-48a] ^mot-hrt-48a
     - kaynak:: [[F-0064 Canlı koşu paneli her ajanın işi, modeli, aşaması ve zaman çizelgesi]]
     - efor:: sonnet-medium
     - oncelik:: P2
     - dosyalar:: motor/yolharitasi/yuva.py, motor/yolharitasi/kos.py, tests/test_kos_canli_yuva.py
+    - kanit:: test 916/916 (924 koştu, 8 atlandı: mot-hrt-48a listesi + yeni tests/test_kos_canli_yuva.py + test_harita_canlimd); son kos.py biçim düzeltmesinden sonra test 241/241 (7 modül); ruff, mypy motor temiz. yuva.py adımlar halkası son 8 + CANLI.md yuva bölümü; tek madde kipi aynı. VS Code panelinde denenmedi (MOT-HRT-49)
   - [ ] **48b** Sürücü aşaması [id:: mot-hrt-48b] [dependsOn:: mot-hrt-48a] ^mot-hrt-48b
     - kaynak:: [[F-0064 Canlı koşu paneli her ajanın işi, modeli, aşaması ve zaman çizelgesi]]
     - efor:: sonnet-medium
