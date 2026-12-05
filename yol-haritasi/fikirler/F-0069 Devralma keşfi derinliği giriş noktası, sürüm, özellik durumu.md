@@ -8,7 +8,7 @@ boyut: L
 merdiven: 5
 dogrulandi: evet
 maddeler: mot-dvr-6, mot-dvr-6a, mot-dvr-6b, mot-dvr-7, mot-dvr-7a, mot-dvr-7b, mot-dvr-7c, mot-dvr-8, mot-dvr-8a, mot-dvr-9, mot-dvr-9a, mot-dvr-10, mot-dvr-10a
-ilerleme: 1/13
+ilerleme: 2/13
 ---
 # F-0069 Devralma keşfi derinliği: giriş noktası, sürüm, özellik durumu, işletim riski
 

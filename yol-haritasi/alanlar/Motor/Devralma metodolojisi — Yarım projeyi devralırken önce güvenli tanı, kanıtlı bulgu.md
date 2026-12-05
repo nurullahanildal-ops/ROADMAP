@@ -81,10 +81,11 @@ Amaç: Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu, taze a
     - efor:: sonnet-medium
     - oncelik:: P2
     - kanit:: katman.envanter + backend raporu: giriş noktası, çatı sürümü (kilit sürümü), lockfile, env adları (değer yok); tests/test_backend.py 9 test OK, etkilenen 12 modül 76 test OK (2 atlandı), ruff ve mypy motor temiz
-  - [ ] **7b** İşletim riski [id:: mot-dvr-7b] [dependsOn:: mot-dvr-7a] ^mot-dvr-7b
+  - [x] **7b** İşletim riski [id:: mot-dvr-7b] [dependsOn:: mot-dvr-7a] ^mot-dvr-7b
     - kaynak:: [[F-0069 Devralma keşfi derinliği giriş noktası, sürüm, özellik durumu]]
     - efor:: sonnet-medium
     - oncelik:: P2
+    - kanit:: backend denetimine İşletim riski başlığı: log, hata izleme, CI, deploy, rollback, yedek, sürüm etiketi eksikleri tek bulgu (katman.isletim, backend.denetle); backend/katman/guvenlik geçen test modülleri 352 test OK (2 atlandı), ruff ve mypy motor temiz
   - [ ] **7c** Veritabanı [id:: mot-dvr-7c] [dependsOn:: mot-dvr-7b] ^mot-dvr-7c
     - kaynak:: [[F-0069 Devralma keşfi derinliği giriş noktası, sürüm, özellik durumu]]
     - sade:: şema dosyası, migration zinciri, yedek / geri yükleme betiği; yoksa bulgu
