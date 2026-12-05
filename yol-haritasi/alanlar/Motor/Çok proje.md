@@ -108,7 +108,7 @@ kod: MOT-PRJ
     - karar:: K-0286
     - onay:: kişi 2026-12-04: Evet, yap: İki projede uçtan uca deneme (panelden, 2026-12-04) (K-0286)
     - kanit:: dosya: yol-haritasi/rapor/cok-proje-deneme.md; iki yeni projede (sürücü+motor) proje liste/coz, fikir --motor, motor_fikir izi, devir, uret motorlar bloğu, panel node ile gerçek JSON: hepsi tamam; motor salt okunur (sha1 aynı). Bulgular MOT-PRJ-9/10/11 açıldı. test 4 modül OK
-    - bulunan:: 1/3
+    - bulunan:: 2/3
 - [x] **7** Çözüm: Skill önerisi: «mot-prj» iş türü tekrarlıyor [id:: mot-prj-7] ^mot-prj-7
   - oncelik:: P2
   - sorun:: S-0075
@@ -119,6 +119,7 @@ kod: MOT-PRJ
   - secenek:: Maddeyi ertele (taslak Temp klasöründe, silinebilir)
   - oneri:: PowerShell komutunu çalıştırdım, ajan doğrulayıp kapatsın
   - kanit:: test 38/38 tests/test_proje.py tests/test_proje_yonlendir.py tests/test_proje_gorunum.py tests/test_eklenti_proje.py · dosya: .claude/skills/mot-prj/SKILL.md · commit 7b0704e0 (kişi onayıyla kopyalandı) · 88 satır, CR 0, andığı yollar var
-- [/] **14** Çözüm: Koşu yazma sınırını konu dışı dosyalarla kendiliğinden genişletiyor [id:: mot-prj-14] ^mot-prj-14
+- [x] **14** Çözüm: Koşu yazma sınırını konu dışı dosyalarla kendiliğinden genişletiyor [id:: mot-prj-14] ^mot-prj-14
   - oncelik:: P0
   - sorun:: S-0079
+  - kanit:: test 1229 OK (skipped=8) kos/esdongu test dosyaları, 5 yeni tests/test_sinir_yabanci_14.py dahil · dosya: motor/yolharitasi/kos.py motor/yolharitasi/esdongu.py tests/test_sinir_yabanci_14.py · ruff temiz, mypy 150 dosya temiz · iş ağacında ana kök farkı maddeye yazılmaz/commit'lenmez; 8 üstü ya da yazı kaydında olmayan dosya genişletilmez · MOT-PRJ-1b'ye yazılmış 37 dosya haritada duruyor (geri alınmadı)

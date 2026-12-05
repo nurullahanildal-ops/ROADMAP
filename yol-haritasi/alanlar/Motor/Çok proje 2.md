@@ -28,12 +28,13 @@ kod: MOT-PRJ
   - dosyalar:: motor/yolharitasi/gizlilik.py,tests/test_gizlilik.py
   - sade:: Başka projede yh dosyaları yanlışlıkla kişisel bilgi sayılıp commit dışında kalmasın
   - bulundu:: mot-prj-6a
-- [ ] **10** Hedef motor bulmada ünsüz yumuşaması [id:: mot-prj-10] ^mot-prj-10
+- [x] **10** Hedef motor bulmada ünsüz yumuşaması [id:: mot-prj-10] ^mot-prj-10
   - efor:: sonnet-medium
   - oncelik:: P1
   - dosyalar:: motor/yolharitasi/proje.py,tests/test_proje_yonlendir.py
   - sade:: Kayıp projesine 'kayıba yaz' denince de hedef bulunsun
   - bulundu:: mot-prj-6a
+  - kanit:: py -3.12 -m unittest tests.test_proje tests.test_proje_yonlendir: 39 test OK (yeni: test_unsuz_yumusamasi, test_yumusama_yalniz_unlu_ekle); uvx ruff check . temiz; mypy motor 150 dosya temiz
 - [x] **11** Oto commit hatasında git uyarıları gerçek nedeni gizliyor [id:: mot-prj-11] ^mot-prj-11
   - efor:: sonnet-medium
   - oncelik:: P2

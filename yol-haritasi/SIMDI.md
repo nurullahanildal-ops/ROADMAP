@@ -1,7 +1,7 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %93 (822 / 879 yaprak) · güncellendi 2026-12-05T03:33:12+03:00
+yol-haritasi · %93 (823 / 879 yaprak) · güncellendi 2026-12-05T03:33:57+03:00
 
 ▶ **[[Çok proje#^mot-prj-14|MOT-PRJ-14]]** Çözüm: Koşu yazma sınırını konu dışı dosyalarla kendiliğinden genişletiyor · yapılıyor
   Motor › Çok proje › 14
@@ -12,12 +12,12 @@ yol-haritasi · %93 (822 / 879 yaprak) · güncellendi 2026-12-05T03:33:12+03:00
 2. [[Başlangıç hattı 20 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-158|MOT-BAS-158]] Önlem: Koşu durunca CANLI.md eski kalıyor
 3. [[Başlangıç hattı 20 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-159|MOT-BAS-159]] Önlem: Testler TEMP'i yh-örnek klasörleriyle doldurdu
 4. [[Çok proje 2#^mot-prj-9|MOT-PRJ-9]] Yeni projede varsayılan harita klasörü öteki proje adı sayılıyor
-5. [[Çok proje 2#^mot-prj-10|MOT-PRJ-10]] Hedef motor bulmada ünsüz yumuşaması
-6. [[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-1a|MOT-EKP-1a]] Al / bırak / listele
-7. [[Düzen — her madde yerli yerinde#^mot-dzn-1a|MOT-DZN-1a]] Madde ya da dal kesip hedef alanda yeni kimlikle yazma
-8. [[Harita 11 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-48a|MOT-HRT-48a]] Yuva adım halkası
-9. [[Eklenti ve kurulum 2 — Claude Code eklentisi ve komutlar kolayca kurulur, güncel kalır#^ekl-kur-7a|EKL-KUR-7a]] Yerel katmanlar
-10. [[Plan yürütücü 22 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-114a|MOT-KOS-114a]] Motor: koşu bitince canlı not 'son yürüyen' olur (hazır kodu doğrula)
+5. [[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-1a|MOT-EKP-1a]] Al / bırak / listele
+6. [[Düzen — her madde yerli yerinde#^mot-dzn-1a|MOT-DZN-1a]] Madde ya da dal kesip hedef alanda yeni kimlikle yazma
+7. [[Harita 11 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-48a|MOT-HRT-48a]] Yuva adım halkası
+8. [[Eklenti ve kurulum 2 — Claude Code eklentisi ve komutlar kolayca kurulur, güncel kalır#^ekl-kur-7a|EKL-KUR-7a]] Yerel katmanlar
+9. [[Plan yürütücü 22 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-114a|MOT-KOS-114a]] Motor: koşu bitince canlı not 'son yürüyen' olur (hazır kodu doğrula)
+10. [[Başlangıç hattı 20 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-155|MOT-BAS-155]] Önlem: Skill önerisi maddesi .claude yazımında kişiye bağlı
 
 ## Kişi kararı bekliyor
 
@@ -27,4 +27,4 @@ yol-haritasi · %93 (822 / 879 yaprak) · güncellendi 2026-12-05T03:33:12+03:00
 
 - [[S-0079 Koşu yazma sınırını konu dışı dosyalarla kendiliği]] (hata)
 
-Biten / iptal yaprak: 837
+Biten / iptal yaprak: 838

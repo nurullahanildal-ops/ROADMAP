@@ -3,9 +3,10 @@ tur: sorun
 id: S-0079
 madde: mot-prj-1b
 sorun_turu: hata
-durum: acik
+durum: kapali
 tarih: 2026-12-05
 cozum: mot-prj-14
+kapanis: 2026-12-05
 ---
 # S-0079 Koşu yazma sınırını konu dışı dosyalarla kendiliğinden genişletiyor
 
