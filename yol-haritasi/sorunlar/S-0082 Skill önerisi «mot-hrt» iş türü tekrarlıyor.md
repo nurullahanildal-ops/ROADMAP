@@ -3,9 +3,10 @@ tur: sorun
 id: S-0082
 madde: mot-hrt-48a
 sorun_turu: skill
-durum: acik
+durum: kapali
 tarih: 2026-12-05
 cozum: mot-hrt-51
+kapanis: 2026-12-05
 ---
 # S-0082 Skill önerisi: «mot-hrt» iş türü tekrarlıyor
 

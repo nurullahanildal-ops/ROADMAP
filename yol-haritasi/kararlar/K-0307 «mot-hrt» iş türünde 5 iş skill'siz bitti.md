@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: kisi
 tarih: 2026-12-05
 dugum: mot-hrt-51
+uygulandi: 2026-12-05
 ---
 # K-0307 «mot-hrt» iş türünde 5 iş skill'siz bitti. Bu tür için skill üretilsin mi?
 

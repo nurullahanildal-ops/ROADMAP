@@ -1,7 +1,7 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %88 (914 / 1037 yaprak) · güncellendi 2026-12-05T22:16:40+03:00
+yol-haritasi · %88 (914 / 1037 yaprak) · güncellendi 2026-12-05T22:16:50+03:00
 
 ▶ **[[FAZ 0 Keşif ve ana plan — C diski ve projeler yalnız metadata ile envanterlenir#^eko-ksf-6|EKO-KSF-6]]** Önlem: Fikir taslağında dosyalar üst maddede kalır, yaprağa geçmez · yapılıyor
   Ekosistem › FAZ 0 Keşif ve ana plan › 6
@@ -27,7 +27,6 @@ yol-haritasi · %88 (914 / 1037 yaprak) · güncellendi 2026-12-05T22:16:40+03:0
 ## Açık sorunlar
 
 - [[S-0081 yh kos teşhis (dış) Kod hazır, 10 test geçiyor, da]] (dis)
-- [[S-0082 Skill önerisi «mot-hrt» iş türü tekrarlıyor]] (skill)
 - [[S-0083 Skill önerisi «mot-dzn» iş türü tekrarlıyor]] (skill)
 - [[S-0085 Skill önerisi «mot-dvr» iş türü tekrarlıyor]] (skill)
 - [[S-0088 yh kos teşhis (bağımlılık) MOT-KOS-119 kodu kendi]] (engel)

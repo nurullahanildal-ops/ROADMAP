@@ -102,7 +102,7 @@ Amaç: Kendi harita: VS Code panelinde (yoksa tarayıcıda) kokpit + yol; nerede
   - secenek:: Sonra sor
   - oneri:: Üret: skill-creator ile bu iş türü için proje skill'i kur
   - karar:: K-0307
-  - bulunan:: 0/1
+  - bulunan:: 1/1
 - [x] **52** Çözüm: Tam takım kırık: 2 test düştü (00e2c781) [id:: mot-hrt-52] ^mot-hrt-52
   - oncelik:: P0
   - sorun:: S-0087

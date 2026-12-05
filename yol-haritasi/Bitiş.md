@@ -1,7 +1,7 @@
 # Bitiş
 
 Bugünden son kilometre taşına kalan alanlar. Olası ~2 gün (en iyi ~1 gün, kötü ~2 gün).
-Güven: orta (919 bitti kaydı, 14 gün). Varsayım: boyut S / M / L = 1 / 2 / 4 oturum.
+Güven: orta (920 bitti kaydı, 14 gün). Varsayım: boyut S / M / L = 1 / 2 / 4 oturum.
 
 **Kilometre taşları:**
 - FAZ 0 Keşif ve ana plan: 1 / 10 madde · kalan ~1 gün (sıra 1, sıralı)
@@ -51,9 +51,8 @@ gantt
   Devralma metodolojisi :a13, 2026-12-05, 1d
   Devralma metodolojisi (2. parça) :a14, 2026-12-05, 1d
   Düzen — her madde yerli yerinde :a15, 2026-12-05, 1d
-  Harita (12. parça) :a16, 2026-12-05, 1d
-  Plan yürütücü (21. parça) :a17, 2026-12-05, 1d
-  Plan yürütücü (23. parça) :a18, after a17, 1d
-  Eklenti ve kurulum :a19, 2026-12-05, 1d
-  Ekip kipi — her makine GitHub klonundan bağımsız geliştirici :a20, after a2, 1d
+  Plan yürütücü (21. parça) :a16, 2026-12-05, 1d
+  Plan yürütücü (23. parça) :a17, after a16, 1d
+  Eklenti ve kurulum :a18, 2026-12-05, 1d
+  Ekip kipi — her makine GitHub klonundan bağımsız geliştirici :a19, after a2, 1d
 ```
