@@ -240,8 +240,14 @@ def _test(a: Asama, ayar: Ayar, kar: dict[str, Karar], h: Harita) -> None:
         a.kanit.append("komut: " + ", ".join(komutlar))
     t = taban.oku(ayar).get("sonuc") or {}
     if t:
-        kirik = [x for x, v in t.items() if isinstance(v, dict) and not v.get("ok")]
-        a.kanit.append(f"taban: {len(t)} komut, kırık {len(kirik)}" + (f" ({', '.join(kirik)})" if kirik else ""))
+        kalan = {x: v for x, v in t.items() if isinstance(v, dict) and not v.get("ok")}
+        kirik = [x for x, v in kalan.items() if not v.get("eksik")]
+        eksik = [x for x, v in kalan.items() if v.get("eksik")]
+        a.kanit.append(
+            f"taban: {len(t)} komut, kırık {len(kirik)}"
+            + (f" ({', '.join(kirik)})" if kirik else "")
+            + (f", kurulum eksik {len(eksik)} ({', '.join(eksik)})" if eksik else "")
+        )
     if not a.kanit:
         a.soru, a.konu = "Test / lint / tip komutları? (bitti tanımı: hangi komut geçince iş biter)", "test"
         return

@@ -514,7 +514,10 @@ def taban_adimi(ayar: Ayar, yeniden: bool, uygula_: bool, dugum: str | None, ala
     if (v.get("sonuc") and not yeniden) or onayli(ayar, "taban") or not komut:
         return taban.calistir(ayar, True, yeniden, uygula_, dugum, alan)
     liste = " · ".join(f"{ad}: {k}" for ad, k in komut.items())
-    ertele(ayar, "taban", f"Taban komutları projede bir kez çalışsın mı? {liste}", ["evet", "hayır"], "evet", dugum=dugum or "")
+    soru = f"Taban komutları projede bir kez çalışsın mı? {liste}"
+    if etki := taban.yan_etkiler(ayar, komut):  # onay verilen yerde görünsün (F-0068)
+        soru += " · yan etki (onaydan önce bak): " + "; ".join(etki)
+    ertele(ayar, "taban", soru, ["evet", "hayır"], "evet", dugum=dugum or "")
     return f"taban: {len(komut)} komut kişi onayına ertelendi (çalışmadı); onay turunda sorulur, öteki adımlar sürer"
 
 

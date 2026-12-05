@@ -293,8 +293,11 @@ def etki(ayar: Ayar, hedef: str) -> str:
             st.append(f"! {len(bitmis)} biten madde yeniden doğrulanmalı: " + ", ".join(m.kod for m in bitmis[:5]))
     taban = _oku_json(onbellek_dizini(ayar) / "taban.json")
     if taban:
-        kirik = [a for a, v in taban.get("sonuc", {}).items() if not v.get("ok")]
-        st.append(f"taban ({str(taban.get('zaman', ''))[:10]}): " + (f"önceden kırık: {', '.join(kirik)}" if kirik else "temiz"))
+        sonuc = taban.get("sonuc", {})
+        kirik = [a for a, v in sonuc.items() if not v.get("ok") and not v.get("eksik")]
+        eksik = [a for a, v in sonuc.items() if not v.get("ok") and v.get("eksik")]
+        durum = [f"{ad}: {', '.join(x)}" for ad, x in (("önceden kırık", kirik), ("kurulum eksik", eksik)) if x]
+        st.append(f"taban ({str(taban.get('zaman', ''))[:10]}): " + (" · ".join(durum) or "temiz"))
     return "\n".join(st)[:2048]
 
 
