@@ -1227,9 +1227,38 @@ def _adim_notu_ekle(ayar: Ayar, satir: str) -> None:
         yol.write_text(bas + (ayrac or _ADIM_BASI) + "\n".join(satirlar) + "\n", encoding="utf-8", newline="\n")
 
 
-def canli_temizle(ayar: Ayar, saat: Callable[[], float] = time.time) -> None:
+_YURUYEN, _SON = "# Şimdi yürüyen: ", "# Son yürüyen: "
+
+
+def _adim_notu_kapat(ayar: Ayar, neden: str, simdi: float, kod: str = "") -> None:
+    """MOT-BAS-158: not silinmez, ilk satırı `# Son yürüyen: KOD — bitti HH:MM:SS (neden)` olur. `kod` verilirse yalnız o
+    maddenin yürüyen notu kapanır (paralel); verilmezse kapanmış notun nedeni de güncellenir, bitiş saati korunur."""
+    yol = adim_notu_yolu(ayar)
+    try:
+        ilk, ayrac, govde = yol.read_text(encoding="utf-8").partition("\n")
+    except OSError:
+        return
+    if ilk.startswith(_YURUYEN):
+        yazan, zaman = ilk[len(_YURUYEN) :].strip(), _saat(simdi)
+    elif not kod and ilk.startswith(_SON):
+        yazan, _, kalan = ilk[len(_SON) :].partition(" — bitti ")
+        zaman = kalan.split(" ", 1)[0] or _saat(simdi)
+    else:
+        return
+    if kod and yazan != kod:
+        return
+    bas = f"{_SON}{yazan} — bitti {zaman} ({' '.join(neden.split())[:160]})"
+    with contextlib.suppress(OSError):
+        yol.write_text(bas + ayrac + govde, encoding="utf-8", newline="\n")
+
+
+def canli_temizle(ayar: Ayar, saat: Callable[[], float] = time.time, kod: str = "") -> None:
     """`kaydet`: madde bitti ya da döndü. Sürücü bölümü kalır (sürücü sonraki maddeye geçer); hiçbiri kalmazsa dosya silinir."""
     v = canli_oku(ayar)
+    m = v.get("madde")
+    kod = kod or (str(m.get("kod") or "") if isinstance(m, dict) else "")
+    if kod:
+        _adim_notu_kapat(ayar, "madde kaydedildi", saat(), kod)
     if not v:
         return
     v.pop("madde", None)
@@ -1316,8 +1345,9 @@ def canli_arac_bitti(ayar: Ayar, saat: Callable[[], float] = time.time) -> None:
     _canli_kaydet(ayar, v, simdi)
 
 
-def canli_bitir(ayar: Ayar) -> None:
-    """Sürücü çıkarken: canlı dosya kalkar (neden `kos_sur_bitti` olayında)."""
+def canli_bitir(ayar: Ayar, neden: str = "sürücü durdu", saat: Callable[[], float] = time.time) -> None:
+    """Sürücü çıkarken: canlı dosya kalkar, adım notu gerçek nedenle kapanır (neden `kos_sur_bitti` olayında da)."""
+    _adim_notu_kapat(ayar, neden, saat())
     with contextlib.suppress(OSError):
         canli_yolu(ayar).unlink()
 
@@ -2031,7 +2061,7 @@ def _kaydet(
         olcum["bayrak"] = bayrak
         if bayrak_notu:
             olcum["bayrak_not"] = bayrak_notu
-    canli_temizle(ayar)
+    canli_temizle(ayar, kod=m.kod)
     bolme = _bolme_sonucu(ayar, h, m, ozet, olcum)
     if bolme:
         return bolme
@@ -2913,10 +2943,10 @@ def _sur(
         if iz() != ilk_iz and azami - tur - 1 > 0 and not dur_var:  # motor kodu değişti: yeni süreçte yeniden başla
             # dur isteği varsa yeniden başlatma yok: yeni süreç işareti siler, kişinin Durdur'u kaybolurdu
             olay.yaz(ayar.durum_dizini, "kos_sur_bitti", neden="motor kodu değişti: sürücü yeni süreçte yeniden başlıyor")
-            canli_bitir(ayar)
+            canli_bitir(ayar, "motor kodu değişti: sürücü yeniden başlıyor")
             return "YENİDEN " + devret(ayar, azami=azami - tur - 1, baslat=baslat, kip=kip)
     olay.yaz(ayar.durum_dizini, "kos_sur_bitti", neden=sonuc)
-    canli_bitir(ayar)
+    canli_bitir(ayar, sonuc)
     with contextlib.suppress(OSError):
         isaret.unlink()
     gorunum_yenile(ayar)  # MOT-HRT-38: koşu durunca kokpit "çalışmıyor" ve son çıkışı gösterir
