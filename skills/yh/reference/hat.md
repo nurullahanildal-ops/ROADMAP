@@ -430,7 +430,7 @@ Yarım projede koddan ağaç: `yh yarim agac` taslağı gösterir, yazmaz; `yh y
   sorusu (boşluk) üst klasöre bakar.
 - **Biten tek satır:** dalın git geçmişi `[x] Biten: N commit (ilk → son); son: …`, kanıt son commit.
 - **Açık yaprak:** commit'lenmemiş iş (dal başına bir yaprak), önde commit'i olan yerel git dalı, yorumdaki TODO / FIXME /
-  XXX / `shortcut:` (dal başına 20'den çoksa dosya başına tek yaprak). Haritada aynı anda tek `[/]`: haritada `[/]` yoksa
+  XXX / HACK / `shortcut:` (dal başına 20'den çoksa dosya başına tek yaprak). Haritada aynı anda tek `[/]`: haritada `[/]` yoksa
   kişinin defterindeki "Sıradaki adım" bölümü (STATE / HANDOFF önce: `## SIRADAKİ ADIM`, `Next steps`, `Kaldığımız yer`)
   kök dalda `[/] Kaldığımız yer: …` olur, kaynak `dosya:satır`; defter yoksa en çok dosyalı commit'lenmemiş iş `[/]` olur.
   Öteki yarım işler `[ ]` + `not:: yarım …` (ayıklama 2f). Yeni sıra (2g) "kaldığımız yer"i yarım katmanın başına koyar:
@@ -482,7 +482,7 @@ yarim:gitdal:` · `yarim:degisen:` · `yarim:todo:`) ve açık `[/]` maddeler (d
 - **Açık dal** (toplama envanterinde olmayan): dal yok / birleşmiş → at · son commit ≤ 30 gün bitir · ≤ 180 gün dondur · daha eski at (birleşmemiş commit
   uyarısıyla).
 - **Commit'lenmemiş iş:** dosyalar temiz → at · ≤ 30 gün bitir · daha eski dondur. Kişinin işi hiçbir zaman "at" önerilmez.
-- **TODO / FIXME:** kodda yok → at · FIXME / XXX ≤ 365 gün bitir, eski dondur · TODO ≤ 90 bitir, ≤ 365 dondur, eski at
+- **TODO / FIXME:** kodda yok → at · FIXME / XXX ≤ 365 gün bitir, eski dondur · TODO / HACK ≤ 90 bitir, ≤ 365 dondur, eski at
   (yaş `git blame`).
 - **Yarım madde:** son olay ≤ 14 gün bitir, eski dondur.
 - **Tek turda:** `yh yarim ayikla --uygula --dugum <ID>` borçları yazar ve bütün listeyi tek soruda sorar (karar maddesi

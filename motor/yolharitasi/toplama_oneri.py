@@ -7,7 +7,7 @@ Kurallar sade ve belirlidir (model çağrısı yok); belirsiz kalan her kalem `k
 - `tasi`: ana kodda olmayan işi kalıcı yere al (stash / commit'siz iş / yedek klasördeki yeni dosya).
 - `arsivle_sil`: içi zaten ana kodda; arşiv etiketi + yedek sonrası silinir.
 - `dondur`: eski ve ana dalın çok gerisinde; dokunma, işaretle.
-- `kisiye`: kural karar veremiyor.
+- `kisiye`: kural karar veremiyor; ölü kodda güven düşük ya da ad başka yerde metin olarak geçiyor.
 """
 
 from __future__ import annotations
@@ -19,6 +19,7 @@ from typing import Any
 from . import toplama
 from .ayar import Ayar
 from .hata import YhHata
+from .toplama_olu import GUVEN_ESIGI
 
 ESKI_GUN = 180  # bu yaştan eski, birleşmemiş dal donar
 COK_GERIDE = 200  # ana dalın bu kadar commit gerisindeki dal çatışır: kişiye
@@ -75,6 +76,18 @@ def _kopya_klasor(k: dict[str, Any]) -> tuple[str, str]:
     return "arsivle_sil", "tüm dosyalar ana kodda aynı"
 
 
+def _olu(a: dict[str, Any]) -> tuple[str, str]:
+    """Silme yalnız her bulgu yüksek güvenli ve izsizse önerilir; bilgi eksikse de sorulur (MOT-DVR-15b)."""
+    if "izli" not in a or "en_az_guven" not in a:
+        return "kisiye", "güven bilgisi yok; envanter yeniden çalışmalı (yh toplama-olu)"
+    if a["izli"]:
+        return "kisiye", f"{a['izli']} bulgunun adı başka yerde metin olarak geçiyor; adla çağrılıyor olabilir"
+    if a["en_az_guven"] < GUVEN_ESIGI:
+        return "kisiye", f"güven düşük (%{a['en_az_guven']}, eşik %{GUVEN_ESIGI}); kullanılıyor olabilir"
+    neden = "güven yüksek, adı başka yerde geçmiyor; dosya başına tek commit, geri alma yolu mesajda"
+    return "arsivle_sil", neden
+
+
 def oneri(kalem: dict[str, Any]) -> tuple[str, str]:
     """Bir kalem için `(öneri, neden)`. Bilinmeyen tür ya da eksik veri: `kisiye`."""
     tur = kalem.get("tur")
@@ -92,7 +105,7 @@ def oneri(kalem: dict[str, Any]) -> tuple[str, str]:
         if tur == "kopya_klasor":
             return _kopya_klasor(a)
         if tur == "olu_kod":
-            return "arsivle_sil", "kullanılmıyor görünüyor; dosya başına tek commit, geri alma yolu mesajda"
+            return _olu(a)
         if tur == "kopya_kod":
             return "kisiye", "aynı kod birkaç yerde; ortak yere çıkarmak tasarım kararı"
     except (KeyError, TypeError):

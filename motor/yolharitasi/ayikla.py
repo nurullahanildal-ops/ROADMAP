@@ -5,7 +5,7 @@ Girdi haritadır: MOT-BAS-2d'nin yazdığı yarım yapraklar (`ice:: yarim:gitda
 - açık git dalı: dal yok ya da birleşmiş → at; son commit ≤ 30 gün → bitir; ≤ 180 gün → dondur; daha eski → at; toplama
   envanterindeki dal burada sorulmaz, toplamaya devredilir (MOT-BAS-36a, `yarim_topla`);
 - commit'lenmemiş iş: dosyalar temizlenmiş → at; son değişiklik ≤ 30 gün → bitir; daha eski → dondur (kişinin işi atılmaz);
-- TODO / FIXME: kodda yok → at; FIXME / XXX ≤ 365 gün bitir, daha eski dondur; TODO ≤ 90 gün bitir, ≤ 365 dondur, daha eski at;
+- TODO / FIXME: kodda yok → at; FIXME / XXX ≤ 365 gün bitir, daha eski dondur; TODO / HACK ≤ 90 bitir, ≤ 365 dondur, eski at;
 - yarım madde: son olay ≤ 14 gün → bitir, daha eski → dondur.
 Bütün liste tek soruda kişiye gider (karar maddesi, `kisi:: karar`, `ice:: ayikla:karar:<düğüm>:<imza>`). Cevap: `öneri` (hepsi
 öneriyle) · `hiçbiri` (dokunma) · `hepsi bitir|dondur|at` · `<KOD> at, <KOD> dondur` (yazılmayan öneride kalır). `--onay`

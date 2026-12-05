@@ -369,7 +369,7 @@ class UygulaTesti(KasaTesti):
         self.g("commit", "-q", "-m", "c")
         once = self.g("rev-parse", "HEAD")
         kid = self.olu_onayla(
-            [{"dosya": "src/c.py", "satir": 1, "tur": "kullanılmayan değişken", "ad": "X", "guven": 60, "arac": "vulture"}]
+            [{"dosya": "src/c.py", "satir": 1, "tur": "kullanılmayan değişken", "ad": "X", "guven": 90, "arac": "vulture"}]
         )
         a = self.adim(toplama_uygula.uygula(self.ayar, onay=True, dugum="be-ses-2"), kid)
         self.assertEqual(a["durum"], "atlandi")

@@ -357,12 +357,12 @@ def kesif(kok: Path) -> str:
             continue
     for x in kod_dosyalari(kok):
         try:
-            todo += len(re.findall(r"\b(TODO|FIXME|shortcut:)", x.read_text(encoding="utf-8", errors="replace")))
+            todo += len(re.findall(r"\b(TODO|FIXME|HACK\b|shortcut:)", x.read_text(encoding="utf-8", errors="replace")))
         except OSError:
             continue
     takip = [ad for d, ad in TAKIPCILER.items() if (kok / d).exists()]
     st.append(
-        f"**Plan kaynakları:** {', '.join(planlar) or '—'} · açık kutucuk {kutu} · TODO/FIXME {todo}"
+        f"**Plan kaynakları:** {', '.join(planlar) or '—'} · açık kutucuk {kutu} · TODO/FIXME/HACK {todo}"
         + (f" · takipçi: {', '.join(takip)}" if takip else "")
     )
     kurallar = [k for k in KURAL_DOSYALARI if (kok / k).exists()]
