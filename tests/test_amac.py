@@ -204,6 +204,11 @@ class AmacTesti(unittest.TestCase):
         }
         self.assertEqual({k: s.get(k) for k in beklenen}, beklenen)
         self.assertEqual(set(beklenen.values()), set(amac.SINIFLAR))
+        # MOT-DVR-27: kurulumu eksik komut ölçülmedi; dosyası da kırmızı adı da isteği bozuk yapmaz
+        eksik = {"ok": False, "eksik": "bulunamayan paket: x", "dosyalar": ["src/odeme.py"]}
+        eksik["kirmizi"] = ["tests.test_odeme_akisi"]
+        amac.siniflandir(self.proje, liste, commit, dosyalar, {"sonuc": {"test": eksik}})
+        self.assertEqual(next(i.sinif for i in liste if i.metin == "Ödeme akışı"), "belirsiz")
         # taban yoksa ya da dosya tabandan sonra değiştiyse doğrulandı denmez
         for t, degisen in (({}, set()), (taban, {"src/fatura.py"})):
             amac.siniflandir(self.proje, liste, commit, dosyalar, t, degisen)
