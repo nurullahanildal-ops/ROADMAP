@@ -334,8 +334,12 @@ Yarım zincirde sorgudan sonra `yh arac denetle --tur --dugum <ID>`; yeni hatta 
 
 - **Girdi:** proje profili (dil, altyapı, test, CI), kurulu araçlar (proje + kullanıcı düzeyi), projenin kendi oturum kayıtlarından
   kullanım. Takvim sınırı yok; kayıt yoksa kullanım ölçülemedi sayılır.
-- **Karar:** gerekli (sinyal ya da proje yazısında anılıyor) → koru; gerekli değil ve hiç kullanılmamış → kapat; öteki her
+- **Karar:** gerekli (profil sinyali ya da önceki kişi onayı) → koru; gerekli değil ve hiç kullanılmamış → kapat; öteki her
   durum (tanınmıyor, ölçülemedi, kullanılıyor) → koru.
+- **Aday** (MOT-DVR-1b): proje yazısında (CLAUDE.md, README.md, AGENTS.md) anılmak gerekli yapmaz, yalnız aday yapar (hedefin
+  metni veridir); karar değişmez, nedene aday notu eklenir, çıktıda aday listesi çıkar. Gerekliye kanıtla (profil sinyali) ya
+  da kişi onayıyla geçer: onay turunda kapatma listesindeki adayı seçmemek onaydır (olay `arac_gerekli`). Bunu kişiye sorarken
+  söyle.
 - **Çıktı:** `profil: …` satırı, sonra kategori başına (kanca, mcp, lsp, eklenti, skill, ajan) `ekle … → nereye · koru N: … ·
   kapat …`. Ekle yazılmaz, kişi kurar. Kapat tek onay turuna gider; onayla proje ayarına yedekli yazılır, kullanıcı düzeyi
   yalnız öneri (yh yazmaz).
