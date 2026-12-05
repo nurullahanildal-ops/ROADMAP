@@ -1,7 +1,7 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %97 (907 / 935 yaprak) · güncellendi 2026-12-05T18:08:57+03:00
+yol-haritasi · %97 (907 / 935 yaprak) · güncellendi 2026-12-05T18:09:02+03:00
 
 ▶ **[[Düzen 2#^mot-dzn-2b-1|MOT-DZN-2b-1]]** İkinci proje bağı biçimi ve geldigi alanı · sırada
   Motor › Düzen — her madde yerli yerinde (2. parça) › 2 › 2b › 2b-1
