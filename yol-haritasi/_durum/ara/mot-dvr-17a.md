@@ -1,3 +1,0 @@
-# Ara kayıt: MOT-DVR-17a
-- 07:22:14 kur_kullanici.py denetçiyi ~/.claude/agents'e kurar; tests/test_kur_kullanici.py yeni; 80 test OK (1 atlandı), ruff temiz, mypy koşamadı (os error 4551). Ajan taslağı: C:/Users/USER/AppData/Local/Temp/claude/s/894410297826/scratchpad/yh-de…
-sırada: .claude/agents/yh-denetci.md kişi onayıyla eklenir, test koşulur, yh bitti

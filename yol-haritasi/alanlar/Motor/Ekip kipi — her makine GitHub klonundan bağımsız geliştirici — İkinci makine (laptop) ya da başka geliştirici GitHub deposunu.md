@@ -28,17 +28,17 @@ Amaç: İkinci makine (laptop) ya da başka geliştirici GitHub deposunu klonlay
   - kaynak:: [[F-0067 GitHub ekip kipi makineler ref sahipliği]]
   - dosyalar:: .gitignore, .gitattributes, motor/yolharitasi/kalip.py, tests/test_ekip_durum.py
   - efor:: sonnet-medium
-  - [ ] **2a** `_durum/` izlenmez [id:: mot-ekp-2a] ^mot-ekp-2a
+  - [x] **2a** `_durum/` izlenmez [id:: mot-ekp-2a] ^mot-ekp-2a
     - kaynak:: [[F-0067 GitHub ekip kipi makineler ref sahipliği]]
     - efor:: sonnet-medium
     - oncelik:: P2
-    - dosyalar:: .gitignore, motor/yolharitasi/kalip.py, tests/test_ekip_durum.py
-    - soru:: _durum/ artık .gitignore'da; git'te izlenen eski dosyalar (olay günlüğü dahil ~46) izlemeden çıkarılsın mı, yeni proje kurulumu da (kurulum.py, listede yok) bunu yazsın mı? Dikkat: çıkarma commit'i birleşirken ana klasördeki bu dosyalar silinebilir; önce yedeklenip geri konmalı; onaylıyor musun?
-    - secenek:: İkisi de: yedekle, izlemeden çıkar, geri koy; kurulum.py de değişsin
-    - secenek:: Yalnız izlemeden çıkar (yedekli); kurulum sonraya ayrı iş
-    - secenek:: İzlenen dosyalar kalsın; yalnız yeni dosyalar yok sayılsın
-    - oneri:: İkisi de: yedekle, izlemeden çıkar, geri koy; kurulum.py de değişsin
-    - karar:: K-0310
+    - dosyalar:: .gitignore, motor/yolharitasi/kurulum.py, tests/test_ekip_durum.py, tests/test_bekci.py
+    - soru:: _durum/ artık izlenmediği için tests/test_bekci.py içindeki bir test düşüyor (taramada _durum/olaylar.jsonl bekliyor). Dosya maddenin listesinde yok; beklenen listeden o tek yol çıkarılsın mı?
+    - karar:: K-0320
+    - secenek:: O yolu testten çıkar; Roadmap.md beklentisi kalsın
+    - secenek:: Bekçi testi _durum/ dosyalarını yok sayılsa da taramayı sürdürsün
+    - oneri:: O yolu testten çıkar; Roadmap.md beklentisi kalsın
+    - kanit:: _durum/ .gitignore'da tek satır, izlenen dosyalar git rm --cached ile çıktı; kurulum.init yeni projede .gitignore'a _durum/ yazar (_durum_yok_say); test_bekci K-0320 ile _durum yolunu beklemez; test_ekip_durum 3 + gitignore/ls-files dokunan 28 modül 217 test OK (7 atlandı); ruff temiz; mypy 154 dosya temiz
   - [ ] **2b** Üretilen notlar [id:: mot-ekp-2b] [dependsOn:: mot-ekp-2a] ^mot-ekp-2b
     - kaynak:: [[F-0067 GitHub ekip kipi makineler ref sahipliği]]
     - efor:: sonnet-medium

@@ -6,17 +6,9 @@ __pycache__/
 .obsidian/workspace*.json
 .kilit
 .yolharitasi/
-yol-haritasi/_durum/baglam.json
-yol-haritasi/_durum/kos_canli.json
-yol-haritasi/_durum/harita.json
-yol-haritasi/_durum/harita.json.*.tmp
-yol-haritasi/_durum/kos_canli.json.*.tmp
+# makineye özel durum: git izlemez (MOT-EKP-2a)
+yol-haritasi/_durum/
 .obsidian/
 motor/.obsidian/
 .vscode/*.log
-yol-haritasi/_durum/kos_devret.log
-yol-haritasi/_durum/kos_yazi.json
-yol-haritasi/_durum/vsix/
-yol-haritasi/_durum/CANLI.md
-yol-haritasi/_durum/Harita.html
 .yh-is/

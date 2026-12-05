@@ -58,6 +58,19 @@ def _hafiza_satiri(ayar_yolu: Path, deger: str) -> None:
     not_yaz(ayar_yolu, satirlar)
 
 
+def _durum_yok_say(ayar: Ayar) -> Path | None:
+    """`_durum/` makineye özel, kökteki `.gitignore`a yazılır (K-0310). Kök dışı kasaya dokunulmaz, var olan satır kalır."""
+    if not ayar.durum_dizini.is_relative_to(ayar.kok):
+        return None
+    satir = ayar.durum_dizini.relative_to(ayar.kok).as_posix() + "/"
+    yol = ayar.kok / ".gitignore"
+    satirlar = yol.read_text(encoding="utf-8").splitlines() if yol.is_file() else []
+    if any(s.strip().lstrip("/") == satir for s in satirlar):
+        return None
+    not_yaz(yol, [*satirlar, satir])
+    return yol
+
+
 def init(kok: Path, ad: str = "", kod: str = "", sablon: str = "", kasa: str = ".", harita: str = "yol-haritasi") -> list[Path]:
     """Şablon verilmezse klasör içeriğinden seçilir (`katman.sablon_oner`: 3B / donanım projesi `donanim-3b`, MOT-BAS-15)."""
     kok = kok.resolve()
@@ -81,6 +94,9 @@ def init(kok: Path, ad: str = "", kod: str = "", sablon: str = "", kasa: str = "
         if not d.is_dir():
             d.mkdir(parents=True)
             olusan.append(d)
+    yok_say = _durum_yok_say(ayar)
+    if yok_say is not None:
+        olusan.append(yok_say)
     sab = sablon_oku(ayar.sablon)
     for kat in ayar.kategoriler:
         yol = ayar.harita / "kategoriler" / f"{kategori_not_adi(kat.ad)}.md"

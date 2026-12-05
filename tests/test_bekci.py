@@ -1,7 +1,7 @@
 """Bekçi (YAY-HER-2h, YAY-HER-5, F-0004): depoda belli bir projenin adı geçmez; yh kendi başına bir skill'dir.
 
 Kapsam: motor, test, skill, komut, belge, kök dosyalar, bağlayıcı klasörü ve örnek kasa (`yol-haritasi/`: madde
-notları, kararlar, Roadmap, `_durum` dahil; K-0020). Git'in yok saydığı dosya (ör. kişinin
+notları, kararlar, Roadmap; K-0020; `_durum/` git'te yok, MOT-EKP-2a). Git'in yok saydığı dosya (ör. kişinin
 `.claude/settings.local.json` izin listesi) depoya girmez; taranmaz.
 """
 
@@ -52,8 +52,8 @@ class BekciTesti(unittest.TestCase):
         for beklenen in ("motor", "tests", "skills", "docs", "yol-haritasi"):
             self.assertIn(beklenen, adlar)
         kasa = {p.relative_to(KOK).as_posix() for p in _dosyalar() if p.relative_to(KOK).parts[0] == "yol-haritasi"}
-        for beklenen in ("yol-haritasi/Roadmap.md", "yol-haritasi/_durum/olaylar.jsonl"):
-            self.assertIn(beklenen, kasa)  # kasa da taranır (YAY-HER-5)
+        # kasa da taranır (YAY-HER-5); `_durum/` makineye özel, git izlemez (MOT-EKP-2a, K-0320)
+        self.assertIn("yol-haritasi/Roadmap.md", kasa)
 
     def test_dosya_adinda_yok(self) -> None:
         kamu = gizlilik.kamu_kimligi(KOK)  # içerikteki gibi: açık kimlik metninin içindeki geçiş serbest (MOT-KOS-54)

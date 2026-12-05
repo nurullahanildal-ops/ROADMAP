@@ -1,3 +1,0 @@
-# Ara kayıt: MOT-DVR-23
-- 06:37:03 kod düzeltmesi iş ağacında: islem._ustleri_ac (yeniden açılan çocuk üstü açar), sira.kod_kapilari önbelleği (2000 madde süresi), test_kur kopuk HEAD, test_yarim_hepsi encoding, test_islem yeni test. YH_YAVAS_TEST=1: 227 testte yalnız test_…
-sırada: ana kasada MOT-HRT-48 üst kutusu [ ] olmalı (48b açık); araç izni reddedildi, kişiye soruldu; sonra test_dogrula ve bitti
