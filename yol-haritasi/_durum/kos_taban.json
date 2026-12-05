@@ -809,17 +809,6 @@
 "yol-haritasi/alanlar/Motor/Başlangıç hattı 20 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak.md": "b2a42e0e2602dbdfee30f7fa44f850fa641e985a",
 "yol-haritasi/alanlar/Motor/Plan yürütücü 20 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma.md": "8a1ae713e9e69afdeb0b0f83095954997fbe99a4"
 },
-"mot-ekp-1b": {
-"yol-haritasi/Roadmap.md": "cd46995d455b16d147939e6f9c97a2ec2350933b",
-"yol-haritasi/SIMDI.md": "52b833c75b1a909ad4842b8e8208d984fc4e6803",
-"yol-haritasi/_durum/Harita.html": "437bb636fa049f9d456fbd793b0287ef4aee2415",
-"yol-haritasi/_durum/ara/mot-kos-118.md": "37b32fc66ea89fcf9af402b8508b521ab25ae0e4",
-"yol-haritasi/_durum/limit.json": "a8a11db78ad69eae6c81f85eae16fd4406992429",
-"yol-haritasi/_durum/olaylar.jsonl": "94df29b2b59cf65c5f5eace1f6e3a4fd8b8a820c",
-"yol-haritasi/alanlar/Motor/Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu.md": "0874da0b8b91c520183fcc8b5f823d9b363bb815",
-"yol-haritasi/alanlar/Motor/Plan yürütücü 21 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma.md": "010507a26e7ae3480ee80d8f5c8999edfe415ae8",
-"yol-haritasi/sorunlar/S-0081 yh kos teşhis (dış) Kod hazır, 10 test geçiyor, da.md": "?0db58612015bd22f500d47472260c3e7bdbc1094"
-},
 "ekl-kur-7a": {
 "yol-haritasi/Bitiş.md": "ad256bd0522bd83b8ee66796e2875a37c5ec4df7",
 "yol-haritasi/Roadmap.md": "7a4bd9856abfc5c9698249e67bfc535d1c629bd0",
@@ -838,5 +827,12 @@
 "yol-haritasi/fikirler/F-0071 Devralmada bulgu güveni ve bağımsız denetim.md": "55a6f106ed04c912044c51403a1902a159a4cc77",
 "yol-haritasi/sorunlar/S-0082 Skill önerisi «mot-hrt» iş türü tekrarlıyor.md": "7099086af316a46e629ebfe85497058d0ee0ea7b",
 "yol-haritasi/kararlar/K-0307 «mot-hrt» iş türünde 5 iş skill'siz bitti.md": "?9b1a3e292c5c16215a27485986144ea206b7be96"
+},
+"mot-dzn-2b": {
+"yol-haritasi/00 Proje Tanıtımı.md": "c0b43e143a270b36ff01ebca01a15714dd0a6d8c",
+"yol-haritasi/SIMDI.md": "c7282969b10e4be7144e5ea84727e53d1f3f5690",
+"yol-haritasi/_durum/Harita.html": "42f34ab7d11b290ddc3b2feb4070e61de123364a",
+"yol-haritasi/_durum/olaylar.jsonl": "7c4a300e815f21a6cc31c1d34a13cd7f802555d7",
+"yol-haritasi/alanlar/Motor/Düzen — her madde yerli yerinde.md": "394aef9890a2b7722278e9d45358f97e69d8a115"
 }
 }
