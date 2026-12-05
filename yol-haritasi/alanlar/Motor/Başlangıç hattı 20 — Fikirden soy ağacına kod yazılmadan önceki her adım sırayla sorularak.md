@@ -21,7 +21,7 @@ efor: opus-high
   - sade:: Kurulan projede deneme izleri, eski koşu notu ve başka proje adları sorun çıkarmaz.
   - bulundu:: mot-bas-153
   - kanit:: test 8/8 (tests.test_kurulum_onlem_yarim) · ruff ve mypy temiz · ilgili testlerde kalan bekçi kırığı tabanda da var (değişmeyen eski karar notu)
-  - bulunan:: 0/1
+  - bulunan:: 1/1
 - [-] **157** Önlem: Uzak ajan istemi ssh stdin'inden 4 KB üstünde takılır [id:: mot-bas-157] ^mot-bas-157
   - oncelik:: P3
   - ders:: Uzak ajan istemi ssh stdin'inden 4 KB üstünde takılır

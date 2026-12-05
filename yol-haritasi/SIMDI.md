@@ -1,14 +1,14 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %95 (873 / 918 yaprak) · güncellendi 2026-12-05T08:00:13+03:00
+yol-haritasi · %95 (874 / 918 yaprak) · güncellendi 2026-12-05T08:00:59+03:00
 
-▶ **[[Plan yürütücü 20 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-116|MOT-KOS-116]]** Koşu bitince CANLI.md kapanır, 'Şimdi yürüyen' yazısı kalmaz · yapılıyor
-  Motor › Plan yürütücü (20. parça) › 116
+▶ **[[Sorgu 4 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-22|MOT-SRG-22]]** /yh-soru talimatı motorla uyuşmuyor: süzgeç düğümsüz teşhis sorusunu reddediyor, bulgu 'baslik' değil 'ozet' istiyor · yapılıyor
+  Motor › Sorgu (4. parça) › 22
 
 ## Sırada
 
-1. [[Plan yürütücü 20 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-116|MOT-KOS-116]] Koşu bitince CANLI.md kapanır, 'Şimdi yürüyen' yazısı kalmaz
+1. [[Sorgu 4 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-22|MOT-SRG-22]] /yh-soru talimatı motorla uyuşmuyor: süzgeç düğümsüz teşhis sorusunu reddediyor, bulgu 'baslik' değil 'ozet' istiyor
 2. [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-1b|MOT-DVR-1b]] Araç adayı
 3. [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-4a|MOT-DVR-4a]] Yan etki listesi
 4. [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-5a|MOT-DVR-5a]] Uçtan uca
@@ -47,4 +47,4 @@ yol-haritasi · %95 (873 / 918 yaprak) · güncellendi 2026-12-05T08:00:13+03:00
 - [[S-0086 Tam takım kırık 4 test düştü (54873a2e)]] (hata)
 - [[S-0088 yh kos teşhis (bağımlılık) MOT-KOS-119 kodu kendi]] (engel)
 
-Biten / iptal yaprak: 888
+Biten / iptal yaprak: 889

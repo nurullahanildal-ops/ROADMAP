@@ -84,10 +84,11 @@ kod: MOT-KOS
   - bulundu:: mot-prj-12
   - oncelik:: P3
   - kanit:: test 31/31 tests/test_istek.py tests/test_istek_uctan_uca.py tests/test_harita_iste.py · dosya: motor/yolharitasi/istek.py · ruff/mypy temiz
-- [/] **116** Koşu bitince CANLI.md kapanır, 'Şimdi yürüyen' yazısı kalmaz [id:: mot-kos-116] ^mot-kos-116
+- [x] **116** Koşu bitince CANLI.md kapanır, 'Şimdi yürüyen' yazısı kalmaz [id:: mot-kos-116] ^mot-kos-116
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/kos.py,tests/test_canli_notu_kapanis.py
   - sade:: Koşu bitince canlı not eski işi hâlâ yürüyor gibi göstermez.
   - kuyruk:: sonra
   - bulundu:: mot-bas-156
   - oncelik:: P3
+  - kanit:: test 949/949 (8 atlandı) etkilenen liste + tests/test_canli_notu_kapanis.py · dosya: motor/yolharitasi/kos.py · dosya: tests/test_canli_notu_kapanis.py · ruff temiz · mypy çalışmadı: Uygulama Denetimi engelledi (os error 4551)
