@@ -88,3 +88,5 @@
 - [[uvx mypy Uygulama Denetimine takılırsa modül olarak çalıştır]] — uvx --python 3.12 mypy motor: Failed to spawn, os error 4551
 - [[Yeni testte text=True alt süreç encoding'siz kalınca tam tak]] — tests.test_altsurec_kodlama düşer; kendi testleri yeşil olan iş tam takımda kırı
 - [[Ekip üye kipinde gece koşusu kendi yazdığı harita notlarına]] — Laptopta /yh-kos gece: DUR ekip: çalışma ağacı temiz değil; dal yh/gece-TARİH aç
+- [[pythonw görevinde git çağrıları ardı ardına cmd penceresi aç]] — yh-ekip-dinle görevi dakikada bir koşarken ekranda art arda git / cmd pencereler
+- [[ekip al sina ayrık iş ağacında yanıltıcı KIRIK verir]] — yh ekip al sina birleşik hâlde 3 test düşük der (test_kasa_temiz x2, test_kur gü
