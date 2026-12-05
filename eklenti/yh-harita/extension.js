@@ -138,7 +138,8 @@ function canliDurum(kok, simdi, yasiyor) {
   let md = "";
   try { md = fs.readFileSync(path.join(kok, ...DURUM, "CANLI.md"), "utf8"); } catch (e) { md = ""; }
   const sat = md.split(/\r?\n/);
-  const bas = /^# Şimdi yürüyen: (\S+)/.exec(sat[0] || "");
+  // MOT-BAS-158: kapanan koşunun notu "Son yürüyen"; canlı değilken "Şimdi yürüyen" kalmışsa da son yürüyen gösterilir
+  const bas = /^# (?:Şimdi|Son) yürüyen: (\S+)/.exec(sat[0] || "");
   const adimlar = [];
   sat.forEach((l) => { const x = ADIM_RE.exec(l); if (x) adimlar.push({ saat: x[1], arac: x[2], ayrinti: x[3] || "" }); });
   return {
@@ -902,7 +903,9 @@ function activate(context, vscode, calistir) {
     let sonuc;
     try { sonuc = { ok: true, ad: "Son adımlar (CANLI.md)", yol: path.join(DURUM.join("/"), "CANLI.md"), md: fs.readFileSync(path.join(k, ...DURUM, "CANLI.md"), "utf8") }; }
     catch (e) { sonuc = { ok: false, hata: "CANLI.md yok (koşu çalışmıyor)" }; }
-    panel.webview.postMessage({ canlimd: sonuc, canlidurum: canliDurum(k, Date.now() / 1000) });
+    const durum = canliDurum(k, Date.now() / 1000);
+    if (sonuc.ok && !durum.canli) sonuc.md = sonuc.md.replace(/^# Şimdi yürüyen:/, "# Son yürüyen:");
+    panel.webview.postMessage({ canlimd: sonuc, canlidurum: durum });
   };
   let kenarYeniden = () => {};
   // Bütün yenilemeler tek sıradan (uretSirasi): düğme sonrası, not değişimi, git değişimi, panel / pencere öne gelince.
