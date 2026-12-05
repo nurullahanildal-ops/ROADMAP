@@ -22,7 +22,8 @@ print("güncellendi: x")
 
 def _git(kok: Path, *argv: str) -> str:
     kimlik = ["-c", "user.name=t", "-c", "user.email=t@example.invalid", "-c", "commit.gpgsign=false"]
-    r = subprocess.run(["git", "-C", str(kok), *kimlik, *argv], check=True, capture_output=True, text=True)
+    r = subprocess.run(["git", "-C", str(kok), *kimlik, *argv], check=True, capture_output=True,
+                       text=True, encoding="utf-8", errors="replace")
     return r.stdout.strip()
 
 
