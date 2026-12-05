@@ -206,6 +206,214 @@ def profil(ayar: Ayar, zorla: bool = False) -> dict[str, Any]:
     return v
 
 
+# --- teknik envanter (MOT-DVR-7a, F-0069) ---
+
+KILIT_ADLARI = (
+    "package-lock.json",
+    "npm-shrinkwrap.json",
+    "yarn.lock",
+    "pnpm-lock.yaml",
+    "bun.lock",
+    "bun.lockb",
+    "uv.lock",
+    "poetry.lock",
+    "pdm.lock",
+    "Pipfile.lock",
+    "Cargo.lock",
+    "go.sum",
+    "composer.lock",
+    "Gemfile.lock",
+)
+KILIT_AILESI = {
+    "package.json": ("package-lock.json", "npm-shrinkwrap.json", "yarn.lock", "pnpm-lock.yaml", "bun.lock", "bun.lockb"),
+    "pyproject.toml": ("uv.lock", "poetry.lock", "pdm.lock", "Pipfile.lock"),
+    "Cargo.toml": ("Cargo.lock",),
+    "go.mod": ("go.sum",),
+}
+GIRIS_PY = frozenset({"main.py", "app.py", "server.py", "cli.py", "run.py"})
+GIRIS_JS = re.compile(r"^(?:src/)?(?:index|main|server|app)\.(?:[cm]?js|tsx?|jsx)$")
+ANA_BLOK = re.compile(r"""(?m)^if\s+__name__\s*==\s*['"]__main__['"]""")
+ENV_KOD = re.compile(
+    r"""(?:os\.environ(?:\.get\(|\[)\s*|os\.getenv\(\s*|\benv::var\(\s*|\bos\.(?:Getenv|LookupEnv)\(\s*|"""
+    r"""\b(?:process\.env|import\.meta\.env)\[\s*)['"]([A-Za-z_]\w*)['"]|\b(?:process\.env|import\.meta\.env)\.([A-Za-z_]\w*)"""
+)
+ENV_SATIR = re.compile(r"^\s*(?:export\s+)?([A-Z_][A-Z0-9_]*|[a-z_][a-z0-9_]*)\s*=(?!=)\s*(.*)$")
+ENV_ORNEK = re.compile(r"(?i)(example|sample|template|dist)")
+ENV_YERLESIK = frozenset({"MODE", "DEV", "PROD", "SSR", "BASE_URL"})  # import.meta.env'in kendi alanları
+
+
+def _metin(yol: Path, sinir: int = 400_000) -> str:
+    try:
+        if yol.stat().st_size > sinir:
+            return ""
+        return yol.read_text(encoding="utf-8-sig", errors="replace")
+    except OSError:
+        return ""
+
+
+def _toml(yol: Path) -> dict[str, Any]:
+    try:
+        return tomllib.loads(_metin(yol, 5_000_000))
+    except ValueError:
+        return {}
+
+
+def env_adlari(metin: str) -> list[str]:
+    """`.env` biçimli metinden yalnız değişken adları. Değer hiç döndürülmez; çok satırlı tırnaklı değerin ve PEM
+    bloğunun satırları ad sayılmaz."""
+    adlar: list[str] = []
+    tirnak = ""
+    pem = False
+    for s in metin.splitlines():
+        if pem:
+            pem = "-----END" not in s
+            continue
+        if tirnak:
+            if tirnak in s:
+                tirnak = ""
+            continue
+        m = ENV_SATIR.match(s)
+        if m and len(m.group(1)) <= 64:
+            adlar.append(m.group(1))
+            deger = m.group(2)
+            if deger[:1] in ("'", '"', "`") and deger[0] not in deger[1:]:
+                tirnak = deger[0]
+                continue
+        pem = "-----BEGIN" in s and "-----END" not in s
+    return list(dict.fromkeys(adlar))
+
+
+def _giris_noktalari(kok: Path, dosyalar: list[str]) -> list[str]:
+    bildirilen: list[str] = []
+    sezilen: list[str] = []
+    for g in dosyalar:
+        p = kok / g
+        ad = p.name
+        if ad == "package.json":
+            v = _oku_json(p)
+            if isinstance(v.get("main"), str):
+                bildirilen.append(f"{g} main: {v['main']}")
+            b = v.get("bin")
+            for k, h in (b.items() if isinstance(b, dict) else [("bin", b)] if isinstance(b, str) else []):
+                bildirilen.append(f"{g} bin {k}: {h}")
+            betik = v.get("scripts")
+            if isinstance(betik, dict):
+                bildirilen += [f"{g} scripts.{k}: {str(betik[k])[:60]}" for k in ("start", "dev", "serve") if k in betik]
+        elif ad == "pyproject.toml":
+            pr = _toml(p).get("project", {})
+            for tablo in ("scripts", "gui-scripts"):
+                bildirilen += [f"{g} {tablo} {k}: {h}" for k, h in dict(pr.get(tablo, {})).items()]
+        elif ad == "Procfile":
+            bildirilen += [f"{g} {s.strip()[:70]}" for s in _metin(p).splitlines() if re.match(r"^\w+:", s)]
+        elif ad == "Dockerfile":
+            bildirilen += [f"{g} {s.strip()[:70]}" for s in _metin(p).splitlines() if re.match(r"^(CMD|ENTRYPOINT)\b", s)]
+        elif ad in ("__main__.py", "manage.py", "wsgi.py", "asgi.py"):
+            sezilen.append(g)
+        elif ad.endswith(".py"):
+            if (ad in GIRIS_PY or "/" not in g) and ANA_BLOK.search(_metin(p)):
+                sezilen.append(g)
+        elif ad == "main.go":
+            if re.search(r"(?m)^package\s+main\b", _metin(p)):
+                sezilen.append(g)
+        elif g.endswith("src/main.rs") or GIRIS_JS.match(g):
+            sezilen.append(g)
+    return bildirilen + sezilen
+
+
+def _kilitli_surumler(kok: Path, kilitler: list[str]) -> dict[str, str]:
+    """ad → kilitteki sürüm; yalnız package-lock / uv / poetry / pdm / Cargo (ötekiler yalnız listelenir)."""
+    sonuc: dict[str, str] = {}
+    for g in kilitler:
+        ad = Path(g).name
+        if ad in ("package-lock.json", "npm-shrinkwrap.json"):
+            for k, v in dict(_oku_json(kok / g).get("packages", {})).items():
+                if k.startswith("node_modules/") and k.count("node_modules/") == 1 and isinstance(v, dict) and v.get("version"):
+                    sonuc.setdefault(k.removeprefix("node_modules/").lower(), str(v["version"]))
+        elif ad in ("uv.lock", "poetry.lock", "pdm.lock", "Cargo.lock"):
+            for paket in _toml(kok / g).get("package", []):
+                if paket.get("name") and paket.get("version"):
+                    sonuc.setdefault(str(paket["name"]).lower(), str(paket["version"]))
+    return sonuc
+
+
+def _bildirilen_surumler(kok: Path, dosyalar: list[str]) -> list[tuple[str, str, str]]:
+    """(manifest, ad, bildirilen aralık); çalışma zamanı sürümleri (python, node, go) dahil."""
+    sonuc: list[tuple[str, str, str]] = []
+
+    def pep508(g: str, satir: str) -> None:
+        m = re.match(r"^\s*([A-Za-z0-9][\w.-]*)\s*(?:\[[^\]]*\])?\s*([^;#]*)", satir)
+        if m:
+            sonuc.append((g, m.group(1).lower(), m.group(2).strip()))
+
+    for g in dosyalar:
+        p = kok / g
+        ad = p.name
+        if ad == "package.json":
+            v = _oku_json(p)
+            for tablo in ("dependencies", "devDependencies"):
+                sonuc += [(g, str(k).lower(), str(s)) for k, s in dict(v.get(tablo, {})).items()]
+            if node := dict(v.get("engines", {})).get("node"):
+                sonuc.append((g, "node", str(node)))
+        elif ad == "pyproject.toml":
+            v = _toml(p)
+            pr = v.get("project", {})
+            for s in pr.get("dependencies", []):
+                pep508(g, str(s))
+            if py := pr.get("requires-python"):
+                sonuc.append((g, "python", str(py)))
+            for k, s in dict(v.get("tool", {}).get("poetry", {}).get("dependencies", {})).items():
+                sonuc.append((g, str(k).lower(), str(s.get("version", "") if isinstance(s, dict) else s)))
+        elif re.fullmatch(r"requirements[\w.-]*\.txt", ad):
+            for s in _metin(p).splitlines():
+                if not s.lstrip().startswith(("#", "-")) and "://" not in s:
+                    pep508(g, s)
+        elif ad in (".nvmrc", ".node-version", ".python-version"):
+            if satir := _metin(p).strip().splitlines()[:1]:
+                sonuc.append((g, "python" if "python" in ad else "node", satir[0].strip()))
+        elif ad == "go.mod" and (m := re.search(r"(?m)^go\s+(\S+)", _metin(p))):
+            sonuc.append((g, "go", m.group(1)))
+    return sonuc
+
+
+def envanter(kok: Path, dosyalar: list[str], catilar: set[str]) -> dict[str, Any]:
+    """Teknik envanter, salt okuma, önbelleksiz. `dosyalar`: köke göreli proje dosyaları (testler hariç); `catilar`:
+    sürümü gösterilecek bağımlılık adları (çalışma zamanı her zaman gösterilir). Env değeri hiçbir alana girmez."""
+    kilitler = sorted(g for g in dosyalar if Path(g).name in KILIT_ADLARI)
+    kilitli = _kilitli_surumler(kok, kilitler)
+    bildirilen = _bildirilen_surumler(kok, dosyalar)
+    surumler: list[str] = []
+    for g, ad, aralik in bildirilen:
+        if ad in catilar or ad in ("python", "node", "go"):
+            kil = "" if ad in ("python", "node", "go") else kilitli.get(ad, "")
+            surumler.append(f"{ad} {aralik or '(sürümsüz)'}" + (f" → kilitte {kil}" if kil else "") + f" ({g})")
+    kilitsiz: list[str] = []
+    bagimli = {g for g, ad, _ in bildirilen if ad not in ("python", "node", "go")}
+    for g in sorted(bagimli):
+        aile = KILIT_AILESI.get(Path(g).name)
+        if aile is None:
+            continue
+        ustler = {u.as_posix() for u in Path(g).parents}  # çalışma alanı: kilit üst klasörde olabilir
+        if not any(Path(k).name in aile and Path(k).parent.as_posix() in ustler for k in kilitler):
+            kilitsiz.append(g)
+    env_dosya = sorted(g for g in dosyalar if re.match(r"(?i)^\.env(\.|$)|.+\.env$", Path(g).name))
+    tanimli: dict[str, list[str]] = {g: env_adlari(_metin(kok / g)) for g in env_dosya}
+    kullanilan: set[str] = set()
+    for g in dosyalar:
+        if Path(g).suffix.lower() in (".py", ".js", ".mjs", ".cjs", ".ts", ".tsx", ".jsx", ".rs", ".go", ".vue", ".svelte"):
+            kullanilan.update(a or b for a, b in ENV_KOD.findall(_metin(kok / g)))
+    kullanilan -= ENV_YERLESIK
+    ornek = {a for g, adlar in tanimli.items() if ENV_ORNEK.search(Path(g).name) for a in adlar}
+    return {
+        "giris": _giris_noktalari(kok, dosyalar),
+        "surumler": list(dict.fromkeys(surumler)),
+        "kilit": kilitler,
+        "kilitsiz": kilitsiz,
+        "env_dosyalari": env_dosya,
+        "env_adlari": sorted(kullanilan | {a for adlar in tanimli.values() for a in adlar}),
+        "env_ornekte_yok": sorted(kullanilan - ornek) if any(ENV_ORNEK.search(Path(g).name) for g in env_dosya) else [],
+    }
+
+
 # --- belge dizini ---
 
 
