@@ -88,11 +88,11 @@ Amaç: C diski ve projeler yalnız metadata ile envanterlenir, projeler yh'ye ba
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
   - kanit:: bicim.BILINEN_ALANLAR'a makine ve gerek eklendi; tests/test_dogrula_makine_alani.py + dogrula/bicim/tasi_proje/uzak_yuva_3a 50 test OK; ruff temiz, mypy 161 dosya temiz. Miras ve §32 dağılımı bu maddede yok (EKO-GIT-5a)
-- [?] **9** Çözüm: Skill önerisi: «eko-ksf» iş türü tekrarlıyor [id:: eko-ksf-9] ^eko-ksf-9
+- [ ] **9** Çözüm: Skill önerisi: «eko-ksf» iş türü tekrarlıyor [id:: eko-ksf-9] ^eko-ksf-9
   - oncelik:: P2
   - sorun:: S-0092
-  - soru:: «eko-ksf» iş türünde 5 iş skill'siz bitti. Bu tür için skill üretilsin mi?
-  - secenek:: Üret: skill-creator ile bu iş türü için proje skill'i kur
-  - secenek:: Gerek yok, skill'siz sürsün
-  - secenek:: Sonra sor
-  - oneri:: Üret: skill-creator ile bu iş türü için proje skill'i kur
+  - soru:: eko-ksf skill taslağı hazır. Lütfen aşağıdaki PowerShell komutunu çalıştırır mısın?\n\nNew-Item -ItemType Directory -Force '.claude\skills\eko-ksf' | Out-Null; Copy-Item 'yol-haritasi\_durum\skill-taslak\eko-ksf-SKILL.md' '.claude\skills\eko-ksf\SKILL.md'; onaylıyor musun?
+  - karar:: K-0334
+  - secenek:: Kopyaladım
+  - secenek:: Beklet
+  - oneri:: Kopyaladım
