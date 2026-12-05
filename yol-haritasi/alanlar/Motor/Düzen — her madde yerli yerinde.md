@@ -31,17 +31,21 @@ kod: MOT-DZN
     - oncelik:: P2
     - dosyalar:: motor/yolharitasi/tasi.py, motor/yolharitasi/proje.py, tests/test_tasi_proje.py
     - kanit:: test 60/60 (test_tasi_proje 8 yeni, test_tasi, test_proje, test_proje_yonlendir); ruff ve mypy temiz. proje.hedef_motor: --hedef <proje>:<alan> yalniz [[motor]] listesindeki yh kurulu projeye yazar (K-0283), degilse yazmaz, yh proje ekle / yh-kur onerir; iki haritada dogrula, bozulursa ikisi de geri alinir. Proje sinirini asan bagli dal reddedilir (baglar MOT-DZN-2b). Gercek motor projesinde deneme yapilmadi.
-  - [/] **2b** Projeler arası bağ ve kaynak izi [id:: mot-dzn-2b] [dependsOn:: mot-dzn-2a] ^mot-dzn-2b
+  - [?] **2b** Projeler arası bağ ve kaynak izi [id:: mot-dzn-2b] [dependsOn:: mot-dzn-2a] ^mot-dzn-2b
     - kaynak:: [[F-0063 Düzen her madde yerli yerinde (taşıma, sıra, gereklilik)]]
     - efor:: sonnet-medium
     - oncelik:: P2
     - dosyalar:: motor/yolharitasi/tasi.py, tests/test_tasi_proje.py
+    - soru:: MOT-DZN-2b: varsayılan ikinci:<proje>:<kod> bağı ve --bagli komut seçeneği için dosya listesi dışındaki cli.py, dogrula.py, bicim.py (ve testi) de değişmeli. Eklensin mi?
+    - secenek:: Üç dosya bu maddeye eklensin, madde tamamlansın
+    - secenek:: Kalan kısım ayrı maddeye ayrılsın, 2b yapılan kısımla kapansın
+    - oneri:: Üç dosya bu maddeye eklensin, madde tamamlansın
   - [ ] **2c** Motor ekleme ön koşulu [id:: mot-dzn-2c] [dependsOn:: mot-dzn-2b, mot-prj-1b] ^mot-dzn-2c
     - kaynak:: [[F-0063 Düzen her madde yerli yerinde (taşıma, sıra, gereklilik)]]
     - efor:: sonnet-medium
     - oncelik:: P3
     - dosyalar:: motor/yolharitasi/tasi.py, motor/yolharitasi/proje.py, tests/test_tasi_proje.py
-- [ ] **3** Sorgula L / M / N geçişleri [id:: mot-dzn-3] [dependsOn:: mot-dzn-1a] ^mot-dzn-3
+- [x] **3** Sorgula L / M / N geçişleri [id:: mot-dzn-3] [dependsOn:: mot-dzn-1a] ^mot-dzn-3
   - kaynak:: [[F-0063 Düzen her madde yerli yerinde (taşıma, sıra, gereklilik)]]
   - dosyalar:: motor/yolharitasi/sorgu_tara.py, motor/yolharitasi/sorgu_uygula.py, tests/test_sorgu_duzen.py
   - efor:: sonnet-medium
@@ -63,11 +67,12 @@ kod: MOT-DZN
     - oncelik:: P2
     - dosyalar:: motor/yolharitasi/sorgu_tara.py, tests/test_sorgu_duzen.py
     - kanit:: sorgu_tara.py gecis_n (N gereklilik): kaynaksız + kilometresiz + 30 gündür olaysız açık yaprak için havuz önerisi, aynı maddenin D bulgusu düşer; paketteki 10 test dosyası 102/102 OK, ruff temiz, mypy 152 dosya temiz; gerçek haritada henüz N bulgusu yok
-  - [ ] **3d** Uygula cevapları tasi / sirala / havuz [id:: mot-dzn-3d] [dependsOn:: mot-dzn-3c] ^mot-dzn-3d
+  - [x] **3d** Uygula cevapları tasi / sirala / havuz [id:: mot-dzn-3d] [dependsOn:: mot-dzn-3c] ^mot-dzn-3d
     - kaynak:: [[F-0063 Düzen her madde yerli yerinde (taşıma, sıra, gereklilik)]]
     - efor:: sonnet-medium
     - oncelik:: P2
     - dosyalar:: motor/yolharitasi/sorgu_uygula.py, tests/test_sorgu_duzen.py
+    - kanit:: sorgu_uygula.py duzen_uygula: L tasi[:[proje:]ALAN] (tasi.tasi), M sirala (iptal bağı sil / ortak dosyada eksik bağları ekle / ters bağda beklenen bloğu öne al), N havuz (onay:: havuz); kisi kaynaklı karar, düzeltme maddesi yok; paketteki 10 test dosyası 82/82 OK, ruff temiz, mypy 152 dosya temiz
 - [ ] **4** Oluşturma kapısı [id:: mot-dzn-4] [dependsOn:: mot-dzn-3] ^mot-dzn-4
   - kaynak:: [[F-0063 Düzen her madde yerli yerinde (taşıma, sıra, gereklilik)]]
   - dosyalar:: motor/yolharitasi/komutlar.py, motor/yolharitasi/fikir.py, tests/test_tasi_kapi.py

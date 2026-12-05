@@ -809,30 +809,30 @@
 "yol-haritasi/alanlar/Motor/Başlangıç hattı 20 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak.md": "b2a42e0e2602dbdfee30f7fa44f850fa641e985a",
 "yol-haritasi/alanlar/Motor/Plan yürütücü 20 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma.md": "8a1ae713e9e69afdeb0b0f83095954997fbe99a4"
 },
-"ekl-kur-7a": {
-"yol-haritasi/Bitiş.md": "ad256bd0522bd83b8ee66796e2875a37c5ec4df7",
-"yol-haritasi/Roadmap.md": "7a4bd9856abfc5c9698249e67bfc535d1c629bd0",
-"yol-haritasi/SIMDI.md": "6ccb1481feedc6f81153fde2d3476baccfe3fa0f",
-"yol-haritasi/_durum/Harita.html": "f3c56831005fa9b0dfe4cb6fc595c7cf6a798ae7",
-"yol-haritasi/_durum/kuyruk/001796432201392-0000.json": "-",
-"yol-haritasi/_durum/kuyruk/001796432201518-0001.json": "-",
-"yol-haritasi/_durum/kuyruk/001796432201642-0002.json": "-",
-"yol-haritasi/_durum/kuyruk/001796432201763-0003.json": "-",
-"yol-haritasi/_durum/olaylar.jsonl": "10ef468e89624786f5cc4bb8cf8866aba2853558",
-"yol-haritasi/alanlar/Eklenti/Eklenti ve kurulum 2 — Claude Code eklentisi ve komutlar kolayca kurulur, güncel kalır.md": "6c4e5c557144eefe2543ad8e44b43811b25ffb71",
-"yol-haritasi/alanlar/Motor/Harita — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol.md": "03d5fd83535dfdbc52bcf0b1d4137ad5606c6191",
-"yol-haritasi/fikirler/F-0068 Devralmada güven sınırı hedef repo talimatı veri, yıkıcı komut onaylı.md": "bc694f019633030f0439f550fc6b9c1977241457",
-"yol-haritasi/fikirler/F-0069 Devralma keşfi derinliği giriş noktası, sürüm, özellik durumu.md": "10d1ac1c09bb7c8c584c005039f8c852a7df437e",
-"yol-haritasi/fikirler/F-0070 Devralma analizi tazeliği ve derinlik profili.md": "5a3377d379bbcf0e351c13d5de7646c37b5bf7d4",
-"yol-haritasi/fikirler/F-0071 Devralmada bulgu güveni ve bağımsız denetim.md": "55a6f106ed04c912044c51403a1902a159a4cc77",
-"yol-haritasi/sorunlar/S-0082 Skill önerisi «mot-hrt» iş türü tekrarlıyor.md": "7099086af316a46e629ebfe85497058d0ee0ea7b",
-"yol-haritasi/kararlar/K-0307 «mot-hrt» iş türünde 5 iş skill'siz bitti.md": "?9b1a3e292c5c16215a27485986144ea206b7be96"
-},
-"mot-dzn-2b": {
+"mot-ekp-2a": {
 "yol-haritasi/00 Proje Tanıtımı.md": "c0b43e143a270b36ff01ebca01a15714dd0a6d8c",
-"yol-haritasi/SIMDI.md": "c7282969b10e4be7144e5ea84727e53d1f3f5690",
-"yol-haritasi/_durum/Harita.html": "42f34ab7d11b290ddc3b2feb4070e61de123364a",
-"yol-haritasi/_durum/olaylar.jsonl": "7c4a300e815f21a6cc31c1d34a13cd7f802555d7",
-"yol-haritasi/alanlar/Motor/Düzen — her madde yerli yerinde.md": "394aef9890a2b7722278e9d45358f97e69d8a115"
+"yol-haritasi/Roadmap.md": "a13020ee388b45f35bbc86df1d6127f069d59a9c",
+"yol-haritasi/SIMDI.md": "11abed25bedea6e874e3da39be57e56e92ecc60e",
+"yol-haritasi/_durum/Harita.html": "2c0ad3d7cda8fb333aeabc4953a0a281f39b3156",
+"yol-haritasi/_durum/olaylar.jsonl": "de9974e7d9b287a2c154733a3f023ba2acc3e526",
+"yol-haritasi/alanlar/Motor/Düzen — her madde yerli yerinde.md": "6fe5f7aa875a05a0bd55514882effc2a94b6f426",
+"yol-haritasi/alanlar/Motor/Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu.md": "645a4cfe8afc0b2c24cb66ae8293d2755fca31ab",
+"yol-haritasi/_durum/ara/mot-dzn-2b.md": "?62a41b07908d840a14ba167afc843142202768f5"
+},
+"mot-hrt-48b": {
+"yol-haritasi/Bitiş.md": "408ca49ac5eba5e22287f4a4f719ffb70512229b",
+"yol-haritasi/Roadmap.md": "1feffb1da1a69ded398e4e8ff7aeb458827b192f",
+"yol-haritasi/SIMDI.md": "818cb104dc6d97d398a1c3f88c5dc242c3c1c650",
+"yol-haritasi/_durum/Harita.html": "3a224967cbcf6bea3bce2c508867281bfd2efd32",
+"yol-haritasi/_durum/kos_taban.json": "ff430bf1c4034db267ae3e9e08b3f98079411a81",
+"yol-haritasi/_durum/limit.json": "bb90ff118bc12dde5d17cd82d26c2b9492411092",
+"yol-haritasi/_durum/olaylar.jsonl": "aefeb0b8be9c10100d450a94f3201dd255224122",
+"yol-haritasi/alanlar/Eklenti/Eklenti ve kurulum 2 — Claude Code eklentisi ve komutlar kolayca kurulur, güncel kalır.md": "a1073ba22063d710b49a58e9c31a1f89f42d0092",
+"yol-haritasi/alanlar/Motor/Düzen — her madde yerli yerinde.md": "2727a0fbcb8d9aab16733909ac0c5aa9fc5d0158",
+"yol-haritasi/alanlar/Motor/Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu.md": "645a4cfe8afc0b2c24cb66ae8293d2755fca31ab",
+"yol-haritasi/alanlar/Motor/Harita 11 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol.md": "801649fa23119a9da93e2ba42747bc94879d4144",
+"yol-haritasi/fikirler/F-0066 Sürüm kontrolü ve tek komutla güncelleme (yh surum yh guncelle).md": "050b2aeaa07bd0c212a7adde36589c2b47227855",
+"yol-haritasi/_durum/ara/mot-dzn-2b.md": "?62a41b07908d840a14ba167afc843142202768f5",
+"yol-haritasi/_durum/ara/mot-ekp-2a.md": "?f00cd339a0e8c54c05e19a00ebbde175a9ffe6ae"
 }
 }
