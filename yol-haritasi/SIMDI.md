@@ -1,7 +1,7 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %97 (908 / 936 yaprak) · güncellendi 2026-12-05T18:57:29+03:00
+yol-haritasi · %97 (909 / 936 yaprak) · güncellendi 2026-12-05T18:57:38+03:00
 
 ▶ **[[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-17a|MOT-DVR-17a]]** Ajan · sırada
   Motor › Devralma metodolojisi (2. parça) › 17 › 17a
@@ -15,7 +15,7 @@ yol-haritasi · %97 (908 / 936 yaprak) · güncellendi 2026-12-05T18:57:29+03:00
 5. [[Başlangıç hattı 20 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-161|MOT-BAS-161]] Uzak istem sınırı örnek testte 26 bayt payla geçiyor
 6. [[Düzen — her madde yerli yerinde#^mot-dzn-4a|MOT-DZN-4a]] Yeni maddede yer ve sıra denetimi
 7. [[Harita 12 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-51a|MOT-HRT-51a]] Ana oturumda taslağı .claude/skills/mot-hrt/SKILL.md'ye kopyala (K-0307; işçiye korunan yol; taslak: C:/Users/USER/AppData/Local/Temp/claude/s/267804146028/scratchpad/skills/mot-hrt/SKILL.md)
-8. [[Düzen 2#^mot-dzn-2b-1|MOT-DZN-2b-1]] İkinci proje bağı biçimi ve geldigi alanı
+8. [[Düzen 2#^mot-dzn-2b-2|MOT-DZN-2b-2]] Taşımada bağ kırma/koruma ve varsayılan ikinci bağ
 9. [[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-5a|MOT-EKP-5a]] Kod ve testler
 10. [[Plan yürütücü 23 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-119c|MOT-KOS-119c]] Gerçek laptopta tek uzak tam takım denemesi (ana oturum, ssh)
 
@@ -33,4 +33,4 @@ yol-haritasi · %97 (908 / 936 yaprak) · güncellendi 2026-12-05T18:57:29+03:00
 - [[S-0088 yh kos teşhis (bağımlılık) MOT-KOS-119 kodu kendi]] (engel)
 - [[S-0089 Skill önerisi «ekl-kur» iş türü tekrarlıyor]] (skill)
 
-Biten / iptal yaprak: 923
+Biten / iptal yaprak: 924
