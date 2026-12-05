@@ -8,6 +8,7 @@ import os
 import tempfile
 import webbrowser
 from collections.abc import Callable
+from html import escape
 from pathlib import Path
 from typing import Any
 
@@ -22,6 +23,29 @@ ACICI: Callable[[str], object] = webbrowser.open
 # korumada tanınmalıdır (MOT-HRT-45: mock'lanan modül özniteliği korumayı deliyordu, testler x.html açıyordu).
 _GERCEK: Callable[[str], object] = webbrowser.open
 _BETIK = '<script src="kokpit.js"></script>'
+_CEKMECE = '<div id="cekmece"></div>'  # Motorlar bölümü kokpitin (#kok) altına, bundan önce girer
+
+
+def motorlar_html(ozet: object) -> str:
+    """Salt okunur Motorlar bölümü (F-0062, MOT-PRJ-8): bağlı motor başına ilerleme, sıradaki iş, yarım ve soru.
+    Motor yoksa boş. Panelde aynı bölümü `extension.js` `motorBolumu` çizer."""
+    if not isinstance(ozet, list) or not ozet:
+        return ""
+    satirlar = []
+    for d in ozet:
+        ad = f"<b>{escape(str(d.get('ad', '')))}</b>"
+        if not d.get("kurulu"):
+            satirlar.append(f'<li>{ad} <span class="sade">{escape(str(d.get("hata") or "yh kurulu değil"))}</span></li>')
+            continue
+        y = max(0, min(100, int(d.get("yuzde") or 0)))
+        sira = f"sıradaki {d['imlec']} {d.get('imlec_baslik') or ''}".rstrip() if d.get("imlec") else "sırada iş yok"
+        ek = [sira, f"{len(d['yarim'])} yarım" if d.get("yarim") else "", f"{d['soru']} soru" if d.get("soru") else ""]
+        bag = f' · <a href="{escape(Path(d["harita"]).as_uri())}">harita</a>' if d.get("harita") else ""
+        satirlar.append(
+            f'<li>{ad} %{y} <progress max="100" value="{y}"></progress>'
+            f'<div class="sade">{escape(" · ".join(x for x in ek if x))}{bag}</div></li>'
+        )
+    return f'<div class="kutu"><h3>Motorlar</h3><ul>{"".join(satirlar)}</ul></div>'
 
 
 def html(veri: dict[str, Any], kaynak: Path = KAYNAK) -> str:
@@ -31,6 +55,8 @@ def html(veri: dict[str, Any], kaynak: Path = KAYNAK) -> str:
     js = json.dumps(veri, ensure_ascii=False).replace("</", r"<\/").replace("\u2028", r"\u2028").replace("\u2029", r"\u2029")
     if _BETIK not in sayfa:
         raise ValueError("harita.html'de kokpit.js satırı yok")
+    if bolum := motorlar_html(veri.get("motorlar")):
+        sayfa = sayfa.replace(_CEKMECE, f'<div id="motorlar">{bolum}</div>{_CEKMECE}', 1)
     gomulu = f'<script id="veri" type="application/json">{js}</script>\n<script>\n{betik}\n</script>'
     return sayfa.replace(_BETIK, gomulu, 1)
 

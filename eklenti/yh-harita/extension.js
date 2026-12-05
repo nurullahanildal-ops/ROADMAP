@@ -675,6 +675,8 @@ function sayfa(veri, ayar) {
     betik = "<script" + n + ">\n" + js + "\n</script>";
   }
   const gomulu = '<script id="veri" type="application/json">' + j + "</script>\n" + betik;
+  const bolum = motorBolumu(veri && veri.motorlar);
+  if (bolum) html = html.replace('<div id="cekmece"></div>', (c) => '<div id="motorlar">' + bolum + "</div>" + MOTOR_DINLE + c);
   html = html.replace('<script src="kokpit.js"></script>', () => gomulu);
   if (ayar && ayar.nonce) {
     html = html.replace(/<style>/g, () => "<style" + n + ">").replace(/<script>/g, () => "<script" + n + ">");
@@ -812,6 +814,26 @@ function kenarProjeler(liste) {
   return '<h4>Bağlı projeler</h4><ul class="projeler">' + li + "</ul>";
 }
 
+// Harita paneli Motorlar bölümü (MOT-PRJ-8): harita.json `motorlar` alanı, salt okunur; motor yoksa boş.
+// Dosya yedeğinde (Harita.html) aynı bölümü harita_sayfa.motorlar_html çizer.
+function motorBolumu(ozet) {
+  if (!Array.isArray(ozet) || !ozet.length) return "";
+  const li = ozet.map((d) => {
+    const ad = "<b>" + kacis(d.ad) + "</b>";
+    if (!d.kurulu) return "<li>" + ad + ' <span class="sade">' + kacis(d.hata || "yh kurulu değil") + "</span></li>";
+    const y = Math.max(0, Math.min(100, Math.trunc(Number(d.yuzde) || 0)));
+    const ek = [d.imlec ? ("sıradaki " + d.imlec + " " + (d.imlec_baslik || "")).trimEnd() : "sırada iş yok",
+      (d.yarim || []).length ? d.yarim.length + " yarım" : "",
+      d.soru ? d.soru + " soru" : ""].filter(Boolean).join(" · ");
+    return "<li>" + ad + " %" + y + ' <progress max="100" value="' + y + '"></progress><div class="sade">' + kacis(ek) + "</div></li>";
+  }).join("");
+  return '<div class="kutu"><h3>Motorlar</h3><ul>' + li + "</ul></div>";
+}
+
+// Panelde bölüm, kokpitten ayrı kapta durur; yeni veriyle birlikte gelen `motorbolum` iletisiyle yenilenir.
+const MOTOR_DINLE = "<script>window.addEventListener('message',function(e){var d=e.data||{},m=document.getElementById('motorlar');" +
+  "if(m&&typeof d.motorbolum==='string'&&m.innerHTML!==d.motorbolum)m.innerHTML=d.motorbolum;});</script>";
+
 // Kenar gövdesi: ilk açılışta sayfayla, sonra {govde} iletisiyle gider (sayfa yeniden yüklenmez: tık kaybolmaz, kaydırma kalır).
 function kenarGovde(veri, canli, projeler) {
   const p = (veri && veri.pano) || {};
@@ -934,8 +956,10 @@ function activate(context, vscode, calistir) {
   const gonder = () => {
     if (!panel) return;
     const k = kok();
+    const veri = jsonOku(path.join(k, ...DURUM, "harita.json")) || {};
     panel.webview.postMessage({
-      veri: jsonOku(path.join(k, ...DURUM, "harita.json")) || {},
+      veri,
+      motorbolum: motorBolumu(veri.motorlar),
       canli: canliKod(k, Date.now() / 1000),
       canlidurum: canliDurum(k, Date.now() / 1000),
       duzen: durum && durum.get ? durum.get("yh.duzen") || null : null, // panel düzeni (MOT-HRT-29b)
@@ -1310,4 +1334,4 @@ function activate(context, vscode, calistir) {
 
 function deactivate() {}
 
-module.exports = { projeIslemi, uzakKomutu, kosOzeti, projeKomutu, motorVar, projeOzet, kenarProjeler, dosyaYolu, uretSirasi, UZUN_SURE, otoYenileci,geriBaglar, geriOnbellekYeni, bagAdlari, bagCoz, kenarCanli, canliDurum, pidYasiyor, beyinIndeks, notAra, okuyucuYolu, notYolu, notSadelestir, notOku, KAYNAK, MOTOR, ozet, eskiMi, yenileKomutu, kenarSayfa, kacis, anlik, sonBakisFark, bildirimMetni, activate, deactivate, sayfa, csp, nonceUret, canliKod, bul, durumMetni, cevapKomutu, durKomutu, yenileUretKomutu, KOS_ISLEM, kosIslemKomutu, kosIslemOnay, duraklatKomutu, duraklatilanlar, isteKomutu, eylemKomutu, ikinciKomutu, ikinciKarar, planKomutu, planYolu, kosBaslatKomutu, kenarGovde, bugunTarih, pyBaslat, hesapEtiketi, hesapListe, hesapKomutu };
+module.exports = { motorBolumu, projeIslemi, uzakKomutu, kosOzeti, projeKomutu, motorVar, projeOzet, kenarProjeler, dosyaYolu, uretSirasi, UZUN_SURE, otoYenileci,geriBaglar, geriOnbellekYeni, bagAdlari, bagCoz, kenarCanli, canliDurum, pidYasiyor, beyinIndeks, notAra, okuyucuYolu, notYolu, notSadelestir, notOku, KAYNAK, MOTOR, ozet, eskiMi, yenileKomutu, kenarSayfa, kacis, anlik, sonBakisFark, bildirimMetni, activate, deactivate, sayfa, csp, nonceUret, canliKod, bul, durumMetni, cevapKomutu, durKomutu, yenileUretKomutu, KOS_ISLEM, kosIslemKomutu, kosIslemOnay, duraklatKomutu, duraklatilanlar, isteKomutu, eylemKomutu, ikinciKomutu, ikinciKarar, planKomutu, planYolu, kosBaslatKomutu, kenarGovde, bugunTarih, pyBaslat, hesapEtiketi, hesapListe, hesapKomutu };
