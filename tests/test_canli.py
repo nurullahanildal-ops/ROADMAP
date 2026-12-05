@@ -12,7 +12,7 @@ from pathlib import Path
 from typing import Any
 from unittest import mock
 
-from tests.canli import jsonl_oku, kasa_kopyala
+from tests.canli import gunluk_birlestir, jsonl_oku, kasa_kopyala
 from yolharitasi import olay
 from yolharitasi.dosya import gecici_sil
 
@@ -89,6 +89,16 @@ class KasaKopyaYarisTesti(unittest.TestCase):
             self.assertRaises(PermissionError),
         ):
             olay.yaz(self.durum, "deneme")
+
+    def test_arsivlenen_gunluk_birlesir(self) -> None:
+        # EKO-KSF-7: günlük arşive dönünce canlı dosya boş kalır; birleştirme eski olayları geri getirir.
+        olay.yaz(self.durum, "bitti", id="A-1")
+        olay.yaz(self.durum, "devir")
+        self.assertIsNotNone(olay.arsivle(self.durum, esik=0))
+        olay.yaz(self.durum, "deneme")
+        self.assertEqual([x["olay"] for x in gunluk_birlestir(self.durum, atla="devir")], ["bitti", "deneme"])
+        self.assertEqual([x["olay"] for x in olay.oku(self.durum)], ["bitti", "deneme"])
+        self.assertEqual(olay.parcalar(self.durum), [])
 
     def test_yarim_son_satir_atlanir(self) -> None:
         self.assertEqual(jsonl_oku('{"olay": "a"}\n{"olay": "b"}\n{"ola'), [{"olay": "a"}, {"olay": "b"}])
