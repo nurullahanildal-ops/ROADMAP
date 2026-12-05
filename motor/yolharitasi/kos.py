@@ -3502,8 +3502,18 @@ def ekip_bekler_mi(ayar: Ayar, p: str) -> bool:
 
 
 def ekip_bekle(ayar: Ayar, p: str, uyku: Callable[[float], None]) -> None:
-    from . import olay
+    """Ana makinede `[ekip] oto_al` açıksa önce bekleyen ekip dalları alınır (sınama + birleşim + push); bir dal
+    birleştiyse uyunmaz, zincir hemen yeniden seçilir."""
+    from . import ekip_kos, olay
 
+    try:
+        alinan = ekip_kos.oto_al(ayar)
+    except Exception as e:  # noqa: BLE001  oto al hatası bekleyişi bozmaz
+        alinan = [f"ekip oto al hatası: {type(e).__name__}: {e}"[:200]]
+    if alinan:
+        olay.yaz(ayar.durum_dizini, "kos_ekip_oto_al", satirlar=alinan[:10])
+    if any("birleşti" in s for s in alinan):
+        return
     olay.yaz(ayar.durum_dizini, "kos_ekip_bekle", neden=p[:200], sn=EKIP_BEKLE_SN)
     uyku(EKIP_BEKLE_SN)
 

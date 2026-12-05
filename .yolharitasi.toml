@@ -44,6 +44,10 @@ kademe = 1
 [kaynaklar]
 planlar = "docs/*.md"
 
+[ekip]
+# Kişi isteği 2026-12-06: ana makinenin (masaüstü) gece koşusu beklerken laptop dallarını sınar, geçeni birleştirip iter.
+oto_al = true
+
 [kos]
 limit_basta = true  # yeni sohbette her hesabın limiti bir kez okunur
 makineler = ["laptop"]  # kişi kararı 2026-12-04: uzak yuva açık (K-0274 "sonra açılır")

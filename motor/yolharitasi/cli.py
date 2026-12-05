@@ -698,6 +698,7 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
     """Y2 komutları: beyin, süzgeç, yeniden planlama, devir, dosya, bilgi, fikir."""
     from . import beyin, bilgi, devir, dosya, fikir, suzgec, yeniden
 
+    sonuc: Any  # dallar farklı tipte sonuç tutar (eko: TaramaSonucu, toplama-oneri: dict)
     if a.komut == "sor":
         if a.kisiye:
             r = suzgec.suz(ayar, a.kisiye, a.dugum, a.secenek, a.oneri, a.tur, a.konu, a.geri_donussuz)
@@ -845,9 +846,9 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
         print(_json.dumps(denetim, ensure_ascii=False) if a.json else ikinci_denetim.metin(denetim))
         return 1 if denetim["red"] else 0
     elif a.komut == "eko":
-        from . import envanter as _envanter
         import json as _json
 
+        from . import envanter as _envanter
         kok = Path(a.dizin) if a.dizin else Path("C:\\")
         sonuc = _envanter.tara(kok)
         if a.json:
