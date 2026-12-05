@@ -94,3 +94,5 @@
 - [[Fikir taslağında dosyalar üst maddede kalır, yaprağa geçmez]] — yh fikir yerlestir sonrası yapraklar için 'dosya listesi yok, tahmin de çıkmadı'
 - [[makine alanı uzak yuvada okunur ama yh dogrula tanımıyor]] — EKO dallarına makine:: yazınca yh dogrula 150 'bilinmeyen alan: makine' uyarısı 
 - [[Kendi haritası devir testi olay günlüğü arşivlenince düşer]] — test_devir.GercekOlaylarTesti.test_kendi_haritasi: IndexError list index out of 
+- [[Üye makinede ekip kapanış commit'i sürücüyü git ihlaliyle du]] — Laptop (ekip üye) koşusu MOT-EKP-5a bitince 'DUR git ihlali: HEAD hareket etti: 
+- [[Gece koşusu öbür makinenin sahipliğinde çıkar, iki makine ay]] — Masaüstü EKO gece koşusu 'EKO-KSF-1a başlatılamaz: MOT-EKP-5a ile aynı dosya, ba
