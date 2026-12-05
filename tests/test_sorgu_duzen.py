@@ -1,9 +1,11 @@
 from __future__ import annotations
 
 import unittest
+from datetime import datetime, timedelta
+from unittest import mock
 
 from tests.ornek import KasaTesti
-from yolharitasi import sorgu_paket, sorgu_tara
+from yolharitasi import olay, sorgu_paket, sorgu_tara
 
 SES = "alanlar/Backend-Çekirdek/Ses yolu.md"
 YABANCI = "Ajan kartlarında ajanlar ekranı görseli tıklanabilir"
@@ -161,6 +163,66 @@ class SiraTesti(KasaTesti):
         self._ekle(self._madde("9", "[dependsOn:: be-ses-10]"), self._madde("10"))
         _, cikti = sorgu_tara.calistir(self.ayar, self.harita())
         self.assertIn("M sıra: 1", cikti)
+
+
+class GereklilikTesti(KasaTesti):
+    def _madde(self, ek: str = "", kutu: str = " ") -> None:
+        satir = f"- [{kutu}] **6** Eski fikir [id:: be-ses-6] {ek} ^be-ses-6"
+        self.not_yaz(SES, self.not_metni(SES) + satir + "\n")
+
+    def _olay(self, gun: int, tur: str = "ekle", **veri: object) -> None:
+        zaman = (datetime.now().astimezone() - timedelta(days=gun)).isoformat(timespec="seconds")
+        with mock.patch.object(olay, "simdi", return_value=zaman):
+            olay.yaz(self.ayar.durum_dizini, tur, **(veri or {"id": "be-ses-6"}))
+
+    def _bul(self, gecis: str) -> list[dict[str, str]]:
+        bul = sorgu_tara.tara(self.ayar, self.harita())["bulgular"]
+        return [b for b in bul if b["gecis"] == gecis and "BE-SES-6 " in b["ozet"]]
+
+    def test_eski_amacsiz_kilometresiz_madde_havuz_onerisi(self) -> None:
+        self._madde()
+        self._olay(sorgu_tara.N_GUN + 5)
+        bul = self._bul("N")
+        self.assertEqual(len(bul), 1, bul)
+        self.assertIn(f"{sorgu_tara.N_GUN + 5} gündür dokunulmamış; havuza", bul[0]["ozet"])
+        self.assertTrue(sorgu_paket.kanit_gecerli(self.ayar, bul[0]["kanit"]))
+
+    def test_D_bulgusu_yinelenmez_ve_sayim_tutar(self) -> None:
+        self._madde()
+        once = sorgu_tara.tara(self.ayar, self.harita())["sayim"]["D"]
+        self.assertEqual(len(self._bul("D")), 1)
+        self._olay(90)
+        self.assertEqual(self._bul("D"), [])
+        s = sorgu_tara.tara(self.ayar, self.harita())
+        self.assertEqual(s["sayim"]["D"], once - 1)
+        self.assertEqual(s["sayim"]["N"], 1)
+
+    def test_izsiz_ve_yeni_dokunulmus_madde_bulgu_vermez(self) -> None:
+        self._madde()
+        self.assertEqual(self._bul("N"), [])
+        self._olay(90)
+        self._olay(1, "basla")
+        self.assertEqual(self._bul("N"), [])
+        self.assertEqual(len(self._bul("D")), 1)
+
+    def test_fikir_yerlestirme_olayi_dokunus_sayilir(self) -> None:
+        self._madde()
+        self._olay(90, "fikir_yerlesti", maddeler=["be-ses-6"])
+        self.assertEqual(len(self._bul("N")), 1)
+
+    def test_kaynakli_kilometreli_ve_bitmis_madde_atlanir(self) -> None:
+        taban = self.not_metni(SES)
+        self._olay(90)
+        for ek, kutu in (("\n  - kaynak:: [[R-1]]", " "), ("\n  - kilometre:: [[F1]]", " "), ("", "x")):
+            self.not_yaz(SES, taban)
+            self._madde(ek, kutu)
+            self.assertEqual(self._bul("N"), [], (ek, kutu))
+
+    def test_metin_ciktisinda_N_satiri(self) -> None:
+        self._madde()
+        self._olay(90)
+        _, cikti = sorgu_tara.calistir(self.ayar, self.harita())
+        self.assertIn("N gereklilik: 1", cikti)
 
 
 if __name__ == "__main__":
