@@ -136,6 +136,41 @@ class OluEnvanterTesti(KasaTesti):
         assert p is not None
         self.assertEqual(next(s["sayi"] for s in p["sayilar"] if s["tur"] == "olu_kod"), 2)
 
+    def test_dinamik_iz_guveni_dusurur(self) -> None:
+        self.dosya("motor/a.py", "def eski(): pass\nimport os\n")
+        self.dosya("motor/c.py", 'getattr(m, "eski")()\nos.getcwd()\n')
+        self.dosya("sablon/s.html", "{{ baska }}\n")
+        self.dosya("pyproject.toml", '[project.scripts]\nk = "tests.b:x"\n')
+        c, _ = self.sahte()
+        env = toplama_olu.envanter(self.ayar, c, lambda k: "/x")
+        b = {x["ad"]: x for x in env["bulgular"]}
+        self.assertEqual(b["eski"]["iz"], ["motor/c.py:1"])
+        self.assertEqual(b["eski"]["guven"], 20)
+        self.assertEqual(b["x"]["iz"], ["pyproject.toml:2"])
+        self.assertNotIn("iz", b["os"])  # dizge dışı düz kullanım iz değil
+        self.assertEqual(b["os"]["guven"], 90)
+        self.assertIn("1 tanesinin adı metin olarak", toplama_olu.kalemler(env)[0]["ozet"])
+
+    def test_dinamik_iz_dosya_ve_atlananlar(self) -> None:
+        def bulgu(tur: str, dosya: str, ad: str) -> dict[str, object]:
+            return {"dosya": dosya, "satir": 0, "tur": tur, "ad": ad, "guven": 100, "arac": "knip"}
+
+        self.dosya("src/olu.ts", 'const ad = "olu"\n')
+        self.dosya("manifest.json", '{"eklenti": "./src/olu"}\n')
+        self.dosya("package.json", '{"dependencies": {"lodash": "1"}}\n')
+        self.dosya("yol-haritasi/_durum/toplama.json", '{"ad": "yalniz"}\n')
+        self.dosya("NOTLAR.md", "yalniz\n")
+        b = [
+            bulgu("kullanılmayan dosya", "src/olu.ts", "src/olu.ts"),
+            bulgu("kullanılmayan bağımlılık", "package.json", "lodash"),
+            bulgu("kullanılmayan dışa aktarım", "src/a.ts", "yalniz"),
+        ]
+        toplama_olu.dinamik_iz(self.kok, b)
+        self.assertEqual(b[0]["iz"], ["manifest.json:1"])
+        self.assertEqual(b[0]["guven"], 60)
+        self.assertNotIn("iz", b[1])
+        self.assertNotIn("iz", b[2])
+
     def test_salt_okuma_kipinde_yazma_yok(self) -> None:
         a = self.ayar
         a.salt_okuma = True
