@@ -76,7 +76,7 @@ kod: MOT-KOS
   - sade:: Sayılı işle başlayan koşuda sonradan eklenen iş, kişinin seçtiği işleri dışarı atmasın
   - oncelik:: P3
   - kanit:: test 14/14 tests/test_hazirla.py · etkilenen liste 931 test OK (8 atlandı) · dosya: motor/yolharitasi/hazirla.py · ruff temiz · mypy çalışmadı: Uygulama Denetimi engelledi (os error 4551)
-- [ ] **115** Panel isteği: sorunun açık çözüm maddesi varsa ikinci madde açma, isteği ona bağla [id:: mot-kos-115] ^mot-kos-115
+- [/] **115** Panel isteği: sorunun açık çözüm maddesi varsa ikinci madde açma, isteği ona bağla [id:: mot-kos-115] ^mot-kos-115
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/istek.py,tests/test_istek.py
   - sade:: Aynı sorun için panelden istek gelince ikinci kopya iş açılmaz.

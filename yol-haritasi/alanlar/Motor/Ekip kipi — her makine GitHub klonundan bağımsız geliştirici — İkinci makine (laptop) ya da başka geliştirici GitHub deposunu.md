@@ -22,7 +22,7 @@ Amaç: İkinci makine (laptop) ya da başka geliştirici GitHub deposunu klonlay
     - efor:: sonnet-medium
     - oncelik:: P2
     - dosyalar:: motor/yolharitasi/ekip.py, motor/yolharitasi/sahiplik.py, tests/test_ekip_sahip.py
-    - bulunan:: 0/1
+    - bulunan:: 1/1
     - kanit:: ekip.bayat/devral (24 sa), sahiplik.engel/sec uzak sahiplik parametresi; paketteki 11 test dosyası OK (4 dosya 41 test + 7 dosya 257 test); uvx ruff check . temiz; mypy motor 151 dosya temiz. Not: uzak listeyi veren çağrı MOT-EKP-3'te, yh ekip devral komutu MOT-EKP-7'de
 - [ ] **2** Paylaşılan durum ayrımı [id:: mot-ekp-2] [dependsOn:: mot-ekp-1] ^mot-ekp-2
   - kaynak:: [[F-0067 GitHub ekip kipi makineler ref sahipliği]]
@@ -94,10 +94,11 @@ Amaç: İkinci makine (laptop) ya da başka geliştirici GitHub deposunu klonlay
     - efor:: sonnet-medium
     - oncelik:: P3
     - dosyalar:: README.md
-- [/] **7** yh ekip devral komutu [id:: mot-ekp-7] ^mot-ekp-7
+- [x] **7** yh ekip devral komutu [id:: mot-ekp-7] ^mot-ekp-7
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/cli.py,motor/yolharitasi/ekip.py,tests/test_ekip_sahip.py
   - sade:: Bayat sahipliği devralan komut terminalden çalışır
   - kuyruk:: sonra
   - bulundu:: mot-ekp-1b
   - oncelik:: P3
+  - kanit:: yh ekip devral <id> [--dal] [--zorla] eklendi (cli.py); test_ekip_sahip 19/19 OK, 2 yeni komut testi (bayat devralınır, taze yalnız --zorla ile); etkilenen testler 1140 adet OK, 5 atlandı; ruff temiz; mypy koşulamadı (Uygulama Denetimi, os error 4551). Test git yardımcısına stdin=DEVNULL eklendi: açık stdin'de hash-object --stdin takılıyordu
