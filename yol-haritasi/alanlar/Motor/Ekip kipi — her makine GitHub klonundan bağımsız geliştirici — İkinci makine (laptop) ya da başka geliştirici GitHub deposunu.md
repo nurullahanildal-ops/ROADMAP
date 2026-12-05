@@ -76,12 +76,13 @@ Amaç: İkinci makine (laptop) ya da başka geliştirici GitHub deposunu klonlay
   - dosyalar:: motor/yolharitasi/uzak_yuva.py, motor/yolharitasi/esdongu.py, motor/yolharitasi/ikinci.py, motor/yolharitasi/serit.py, motor/yolharitasi/denetci.py, motor/yolharitasi/yuva.py, motor/yolharitasi/sahiplik.py, motor/yolharitasi/kos.py, motor/yolharitasi/cli.py, eklenti/yh-harita/extension.js, harita/harita.html, tests/, docs/TASARIM.md
   - karar:: K-0321
   - efor:: sonnet-medium
-  - [/] **5a** Kod ve testler [id:: mot-ekp-5a] ^mot-ekp-5a
+  - [x] **5a** Kod ve testler [id:: mot-ekp-5a] ^mot-ekp-5a
     - kaynak:: [[F-0067 GitHub ekip kipi makineler ref sahipliği]]
     - efor:: sonnet-medium
     - oncelik:: P2
     - dosyalar:: motor/yolharitasi/uzak_yuva.py, motor/yolharitasi/esdongu.py, motor/yolharitasi/ikinci.py, motor/yolharitasi/serit.py, motor/yolharitasi/denetci.py, motor/yolharitasi/yuva.py, motor/yolharitasi/sahiplik.py, motor/yolharitasi/kos.py, motor/yolharitasi/cli.py, eklenti/yh-harita/extension.js, harita/harita.html, tests/
     - sade:: Ajan yuvası (uzak_yuva, `kos uzak`un ekip dışı yolu ikinci.uzak_baslat, yh ikinci --makine, şerit uzak yuvaları) ve testleri silinir; panel "Laptopta başlat" düğmesi kalır, ekip isteği gönderir (K-0323). `yuk_engeli` tam takım uzak için kalır (uzak.py'ye taşınır); yh uzak, uzak_ssh, uzak_kapi, makine.py kalır (K-0321)
+    - kanit:: test 103/103 (uzak+ekip); lint+mypy temiz; uzak_kapi UZAK_MODULLER güncellendi
   - [ ] **5b** Harita ve belge [id:: mot-ekp-5b] [dependsOn:: mot-ekp-5a] ^mot-ekp-5b
     - kaynak:: [[F-0067 GitHub ekip kipi makineler ref sahipliği]]
     - efor:: sonnet-low
