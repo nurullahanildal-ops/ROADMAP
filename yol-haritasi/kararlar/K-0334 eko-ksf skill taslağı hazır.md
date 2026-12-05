@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: kisi
 tarih: 2026-12-06
 dugum: eko-ksf-9
+uygulandi: 2026-12-06
 ---
 # K-0334 eko-ksf skill taslağı hazır. Lütfen aşağıdaki PowerShell komutunu çalıştırır mısın?\n\nNew-Item -ItemType Directory -Force '.claude\skills\eko-ksf' | Out-Null; Copy-Item 'yol-haritasi\_durum\skill-taslak\eko-ksf-SKILL.md' '.claude\skills\eko-ksf\SKILL.md'; onaylıyor musun?
 

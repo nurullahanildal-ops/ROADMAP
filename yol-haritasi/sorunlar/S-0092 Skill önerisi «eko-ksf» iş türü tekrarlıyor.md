@@ -3,7 +3,7 @@ tur: sorun
 id: S-0092
 madde: eko-ksf-3a
 sorun_turu: skill
-durum: acik
+durum: kapandi
 tarih: 2026-12-06
 cozum: eko-ksf-9
 ---
