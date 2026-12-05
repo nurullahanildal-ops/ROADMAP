@@ -1,14 +1,17 @@
-"""MOT-EKP-1a: uzak ref sahipliği — al / bırak / listele; çıplak depo üzerinde iki klonla yarış."""
+"""MOT-EKP-1a / 1b: uzak ref sahipliği — al / bırak / listele / devral, çakışma kuralı; çıplak depo + iki klon."""
 
 from __future__ import annotations
 
 import subprocess
 import tempfile
+import time
 import unittest
 from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime
 from pathlib import Path
 
-from yolharitasi import ekip
+from tests.ornek import KasaTesti
+from yolharitasi import ekip, islem, sahiplik
 from yolharitasi.hata import YhHata
 
 
@@ -78,6 +81,36 @@ class EkipSahipTesti(unittest.TestCase):
         self.assertTrue(ekip.birak(self.laptop, "mot-ekp-1a", zorla=True))
         self.assertEqual(ekip.liste(self.ana), [])
 
+    def test_bayat_olmayan_baskasinindan_devralinmaz(self) -> None:
+        ilk = ekip.al(self.ana, "mot-ekp-1a")
+        self.assertFalse(ekip.bayat(ilk))
+        with self.assertRaisesRegex(ekip.SahipVar, "başka makinenin: ana.*bayat değil"):
+            ekip.devral(self.laptop, "mot-ekp-1a")
+        self.assertEqual(ekip.liste(self.ana), [ilk])
+        zorla = ekip.devral(self.laptop, "mot-ekp-1a", zorla=True)
+        self.assertEqual((zorla.makine, zorla.dal), ("laptop", "yh/laptop/mot-ekp-1a"))
+        self.assertEqual(ekip.liste(self.ana), [zorla])
+
+    def test_kendi_sahipligi_tazelenir_dal_korunur(self) -> None:
+        ilk = ekip.al(self.ana, "mot-ekp-1a", dal="yh/ozel")
+        yeni = ekip.devral(self.ana, "mot-ekp-1a")
+        self.assertEqual((yeni.makine, yeni.dal), ("ana", "yh/ozel"))
+        self.assertNotEqual(yeni.sha, ilk.sha)
+        self.assertEqual(ekip.liste(self.laptop), [yeni])
+
+    def test_bayat_sahiplik_devralinir(self) -> None:
+        eski = '{"makine": "ana", "zaman": "2020-01-01T00:00:00+00:00", "dal": "yh/ana/mot-x"}'
+        git(self.ana, "config", "user.name", "t")
+        git(self.ana, "config", "user.email", "t@localhost")
+        sha = git(self.ana, "commit-tree", git(self.ana, "hash-object", "-t", "tree", "-w", "--stdin"), "-m", eski)
+        git(self.ana, "push", "--quiet", "origin", f"{sha}:{ekip.ONEK}mot-x")
+        self.assertTrue(ekip.bayat(ekip.liste(self.laptop)[0]))
+        self.assertEqual(ekip.devral(self.laptop, "MOT-X").makine, "laptop")
+
+    def test_sahipsiz_madde_devralinmaz(self) -> None:
+        with self.assertRaisesRegex(YhHata, "sahipli değil"):
+            ekip.devral(self.ana, "mot-yok")
+
     def test_ulasilamayan_uzak_sahipli_sayilmaz(self) -> None:
         git(self.ana, "remote", "set-url", "origin", str(self.uzak) + "-yok")
         with self.assertRaises(YhHata) as c:
@@ -90,6 +123,48 @@ class EkipSahipTesti(unittest.TestCase):
         for kotu in ("", "a/b", "../x", "a b", "*"):
             with self.assertRaisesRegex(YhHata, "geçersiz madde kimliği"):
                 ekip.al(self.ana, kotu)
+
+
+class UzakCakismaTesti(KasaTesti):
+    def uzak(self, id_: str, makine: str = "baska-makine", yas: float = 0) -> list[ekip.Sahiplik]:
+        zaman = datetime.fromtimestamp(time.time() - yas).astimezone().isoformat(timespec="seconds")
+        return [ekip.Sahiplik(id_, makine, zaman, "yh/d", "0" * 40)]
+
+    def engel(self, kod: str, uzak: list[ekip.Sahiplik], **kw: bool) -> str | None:
+        h = self.harita()
+        return sahiplik.engel(self.ayar, h, h.madde(kod), "A", uzak=uzak, **kw)
+
+    def test_uzakta_sahipli_madde_devral_bayragiyla_da_acilmaz(self) -> None:
+        u = self.uzak("be-ses-2")
+        for kw in ({}, {"devral": True}, {"cakisma_onayli": True}):
+            self.assertRegex(self.engel("be-ses-2", u, **kw) or "", "BE-SES-2 başka makinede sahipli.*baska-makine")
+
+    def test_ayni_alan_cakisir_farkli_alan_serbest(self) -> None:
+        u = self.uzak("be-ses-2")
+        self.assertRegex(self.engel("be-ses-3", u) or "", "BE-SES-2 ile aynı alan.*başka makinede sahipli")
+        self.assertIsNone(self.engel("ui-ajn-2b", u))
+        self.assertIsNone(self.engel("be-ses-3", u, cakisma_onayli=True))
+
+    def test_ortak_dosya_cakisir(self) -> None:
+        yeni = islem.ekle(self.ayar, "GUV-ONY", "Ses ayarını okur", alanlar={"dosyalar": "çekirdek/"})
+        self.assertRegex(self.engel(yeni, self.uzak("be-ses-3")) or "", "aynı dosya")
+
+    def test_kendi_makinesi_ve_haritada_olmayan_sayilmaz(self) -> None:
+        self.assertIsNone(self.engel("be-ses-2", self.uzak("be-ses-2", ekip.makine_adi(self.ayar.kok))))
+        self.assertIsNone(self.engel("be-ses-2", self.uzak("yok-yok-1")))
+
+    def test_bayat_sahiplik_engeller_ve_devral_onerir(self) -> None:
+        taze = self.engel("be-ses-2", self.uzak("be-ses-2", yas=ekip.BAYAT_SN - 60))
+        self.assertNotIn("yh ekip devral", taze or "")
+        bayat = self.engel("be-ses-2", self.uzak("be-ses-2", yas=ekip.BAYAT_SN + 60))
+        self.assertIn("yh ekip devral be-ses-2", bayat or "")
+
+    def test_sec_uzakta_sahipli_isi_gecer(self) -> None:
+        h = self.harita()
+        ilk, _ = sahiplik.sec(self.ayar, h, oturum="A")
+        assert ilk is not None
+        sonra, neden = sahiplik.sec(self.ayar, h, oturum="A", uzak=self.uzak(ilk.id))
+        self.assertTrue(sonra is None and neden or sonra is not None and sonra.id != ilk.id)
 
 
 if __name__ == "__main__":
