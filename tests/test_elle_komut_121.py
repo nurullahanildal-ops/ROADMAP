@@ -14,7 +14,8 @@ class KopyalaKomutuTesti(unittest.TestCase):
 
     def test_komut_powershell_bicimi(self) -> None:
         komut = elle_komut.kopyala_komutu("/c/Depo/yh/.yh-taslak/SKILL.md", "C:/Depo/yh/.claude/skills/a/SKILL.md")
-        satirlar = komut.splitlines()
+        self.assertEqual(len(komut.splitlines()), 1)  # EKL-KUR-11: soru alanı tek satır
+        satirlar = komut.split("; ")
         self.assertEqual(len(satirlar), 3)
         self.assertTrue(satirlar[0].startswith("New-Item -ItemType Directory -Force 'C:\\Depo\\yh\\.claude\\skills\\a'"))
         self.assertIn("Copy-Item -Force 'C:\\Depo\\yh\\.yh-taslak\\SKILL.md'", satirlar[1])
