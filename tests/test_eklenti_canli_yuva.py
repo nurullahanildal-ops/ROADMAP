@@ -1,0 +1,103 @@
+# ruff: noqa: E501
+"""Eklentinin canliDurum'u: MOT-HRT-49a (yuva listesi, sürücü aşaması, sağlık)."""
+import json
+import shutil
+import subprocess
+import tempfile
+import unittest
+from pathlib import Path
+from typing import Any
+
+EXT = Path(__file__).resolve().parent.parent / "eklenti" / "yh-harita" / "extension.js"
+NODE = shutil.which("node")
+SIMDI = 10000
+
+
+def durum(kayit: dict[str, Any], olu: tuple[int, ...] = (), simdi: int = SIMDI, notu: str = "") -> dict[str, Any]:
+    betik = ("const e=require(process.argv[1]);const olu=JSON.parse(process.argv[4]);"
+             "process.stdout.write(JSON.stringify(e.canliDurum(process.argv[2],Number(process.argv[3]),(p)=>!olu.includes(p))))")
+    with tempfile.TemporaryDirectory() as t:
+        d = Path(t) / "yol-haritasi" / "_durum"
+        d.mkdir(parents=True)
+        (d / "kos_canli.json").write_text(json.dumps(kayit), encoding="utf-8")
+        if notu:
+            (d / "CANLI.md").write_text(notu, encoding="utf-8")
+        r = subprocess.run([NODE or "node", "-e", betik, str(EXT), t, str(simdi), json.dumps(olu)],
+                           capture_output=True, encoding="utf-8", timeout=60)
+    assert r.returncode == 0, r.stderr
+    sonuc: dict[str, Any] = json.loads(r.stdout)
+    return sonuc
+
+
+def yuva(k: int, **ek: Any) -> dict[str, Any]:
+    return {"yuva": k, "id": f"a-{k}", "kod": f"A-{k}", "baslik": f"iş {k}", "model": "sonnet", "efor": "medium",
+            "hesap": "ana", "baslangic": SIMDI - 100, "adim": 0, "pid": 100 + k, "adimlar": [], **ek}
+
+
+def kayit(*yuvalar: dict[str, Any], **ek: Any) -> dict[str, Any]:
+    return {"surucu": {"pid": 1, "kip": "gece"}, "guncelleme": SIMDI - 5,
+            "yuvalar": {str(y["yuva"]): y for y in yuvalar}, **ek}
+
+
+@unittest.skipUnless(NODE, "node yok")
+class CanliYuvaTest(unittest.TestCase):
+    def test_yuva_listesi_ve_tekil_alanlar(self) -> None:
+        bir = yuva(1, adim=3, arac="Read", ayrinti="bir.py", arac_zaman=SIMDI - 30,
+                   adimlar=[{"saat": SIMDI - 30, "arac": "Read", "ayrinti": "bir.py"}])
+        iki = yuva(2, model="opus", makine="laptop", adim=4, arac="Bash", ayrinti="testler", arac_zaman=SIMDI - 10,
+                   adimlar=[{"saat": SIMDI - 10, "arac": "Bash", "ayrinti": "testler"}])
+        d = durum(kayit(iki, bir), notu="# Şimdi yürüyen: A-1 · A-2\n\n2 ajan çalışıyor\n")
+        self.assertEqual([a["kod"] for a in d["ajanlar"]], ["A-1", "A-2"])
+        a = d["ajanlar"][1]
+        self.assertEqual((a["baslik"], a["model"], a["efor"], a["hesap"], a["makine"], a["baslangic"], a["adim"]),
+                         ("iş 2", "opus", "medium", "ana", "laptop", SIMDI - 100, 4))
+        self.assertEqual((a["arac"], a["aracAyrinti"], a["aracZaman"]), ("Bash", "testler", SIMDI - 10))
+        self.assertRegex(a["adimlar"][0]["saat"], r"^\d\d:\d\d:\d\d$")
+        self.assertEqual((d["kod"], d["baslik"], d["adim"], d["son"]), ("A-1", "iş 1", 7, "Bash · testler"))
+        self.assertEqual([x["arac"] for x in d["adimlar"]], ["Read", "Bash"])
+
+    def test_sessizlik_ve_olu_surec(self) -> None:
+        d = durum(kayit(yuva(1, arac_zaman=SIMDI - 20), yuva(2, baslangic=SIMDI - 900, arac="Bash", arac_zaman=SIMDI - 700)))
+        self.assertEqual([a["saglik"]["durum"] for a in d["ajanlar"]], ["iyi", "sessiz"])
+        self.assertEqual((d["saglik"]["durum"], d["saglik"]["kod"], d["saglik"]["sessiz"], d["saglik"]["pidYasiyor"]),
+                         ("sessiz", "A-2", 700, True))
+        d = durum(kayit(yuva(1, baslangic=SIMDI - 900), yuva(2)), olu=(102,))
+        self.assertEqual([a["saglik"]["durum"] for a in d["ajanlar"]], ["sessiz", "surec_yok"])
+        self.assertEqual(d["saglik"]["durum"], "surec_yok")
+
+    def test_yuva_asamasi_takilma_sayilmaz(self) -> None:
+        d = durum(kayit(yuva(1, baslangic=SIMDI - 900, asama={"ad": "birlestirme", "metin": "birleştiriyor", "baslangic": SIMDI - 5})), olu=(101,))
+        self.assertEqual(d["ajanlar"][0]["asama"]["metin"], "birleştiriyor")
+        self.assertEqual(d["ajanlar"][0]["saglik"]["durum"], "iyi")
+
+    def test_ajan_arasi_surucu_asamasi(self) -> None:
+        d = durum(kayit(asama={"ad": "secim", "metin": "sıradaki seçiliyor", "baslangic": SIMDI - 3}))
+        self.assertEqual((d["canli"], d["ajanlar"], d["asama"]["ad"], d["saglik"]["durum"]), (True, [], "secim", "iyi"))
+        d = durum(kayit(tam_takim={"baslangic": SIMDI - 180, "sha": "x"}))
+        self.assertEqual((d["asama"]["metin"], d["tamTest"]["baslangic"]), ("tam test koşuyor", SIMDI - 180))
+        d = durum({"surucu": {"pid": 1}, "guncelleme": SIMDI - 700})
+        self.assertEqual((d["asama"], d["saglik"]["durum"]), (None, "sessiz"))
+
+    def test_limit_beklemesi_bayat_sayilmaz(self) -> None:
+        k = {"surucu": {"pid": 1}, "guncelleme": SIMDI - 7200,
+             "asama": {"ad": "limit", "metin": "limit bekleniyor 06:20", "baslangic": SIMDI - 7200, "bitis": SIMDI + 600}}
+        d = durum(k)
+        self.assertEqual((d["canli"], d["saglik"]["durum"]), (True, "iyi"))
+        self.assertFalse(durum(k, olu=(1,))["canli"])
+
+    def test_tek_madde_kipi(self) -> None:
+        k = {"surucu": {"pid": 1, "arac": "Edit", "ayrinti": "x.py", "arac_zaman": SIMDI - 4}, "guncelleme": SIMDI - 4,
+             "madde": {"id": "b", "kod": "B-1", "model": "opus", "adim": 2, "baslangic": SIMDI - 50}}
+        d = durum(k, notu="# Şimdi yürüyen: B-1\n\nbaşlık\n\n## Adımlar\n\n- 10:00:00 **Edit** · x.py\n")
+        self.assertEqual((d["kod"], d["adim"], len(d["ajanlar"])), ("B-1", 2, 1))
+        a = d["ajanlar"][0]
+        self.assertEqual((a["kod"], a["baslik"], a["adim"], a["arac"], a["saglik"]["durum"]), ("B-1", "başlık", 2, "Edit", "iyi"))
+        self.assertEqual(a["adimlar"][0]["saat"], "10:00:00")
+
+    def test_kosu_yoksa_bos(self) -> None:
+        d = durum(kayit(yuva(1)), olu=(1,), simdi=SIMDI + 9000)
+        self.assertEqual((d["canli"], d["ajanlar"], d["saglik"], d["asama"]), (False, [], None, None))
+
+
+if __name__ == "__main__":
+    unittest.main()

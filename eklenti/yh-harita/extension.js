@@ -124,6 +124,49 @@ function kosOzeti(kok) {
   return d;
 }
 
+// Çok ajanlı canlı veri (MOT-HRT-49a, F-0064): yuva listesi, sürücü aşaması ve sağlık. Paralel kipte işçi adımları
+// kos_canli.json "yuvalar"a yazılır (üst düzey madde.adim oradan beslenmez); tek madde kipinde liste tek ajandır.
+const SESSIZ_ESIK = 600; // sn: bu kadar olaysız (ya da araç sonucu gelmeden) geçen ajan "takılmış olabilir"
+function saatMetni(sn) {
+  const d = new Date(Number(sn) * 1000);
+  return Number(sn) ? [d.getHours(), d.getMinutes(), d.getSeconds()].map((x) => String(x).padStart(2, "0")).join(":") : "";
+}
+function asamaOzet(a) {
+  if (!a || typeof a !== "object" || !a.metin) return null;
+  return { ad: String(a.ad || ""), metin: String(a.metin), baslangic: Number(a.baslangic) || 0, bitis: Number(a.bitis) || 0 };
+}
+// pid: bilinmiyorsa 0 (pidYasiyor: null). Yuvada aşama varsa işçi dönmüş, iş sürücüdedir: sessizlik takılma sayılmaz.
+function saglikOzet(son, pid, asama, simdi, yasiyor) {
+  const sessiz = son ? Math.max(0, Math.floor(simdi - son)) : 0;
+  const yasar = pid ? !!yasiyor(pid) : null;
+  const durum = asama ? "iyi" : yasar === false ? "surec_yok" : sessiz >= SESSIZ_ESIK ? "sessiz" : "iyi";
+  return { durum, sessiz, pid, pidYasiyor: yasar };
+}
+function ajanOzet(y, simdi, yasiyor) {
+  const baslangic = Number(y.baslangic) || 0, aracZaman = Number(y.arac_zaman) || 0, aracBitti = Number(y.arac_bitti) || 0;
+  const asama = asamaOzet(y.asama);
+  return {
+    yuva: Number(y.yuva) || 0,
+    kod: String(y.kod || y.id || ""),
+    baslik: String(y.baslik || ""),
+    model: String(y.model || ""),
+    efor: String(y.efor || ""),
+    hesap: String(y.hesap || ""),
+    makine: String(y.makine || ""),
+    yer: String(y.yer || ""),
+    baslangic,
+    adim: Number(y.adim) || 0,
+    arac: String(y.arac || ""),
+    aracAyrinti: String(y.ayrinti || ""),
+    aracZaman,
+    aracBitti,
+    adimlar: (Array.isArray(y.adimlar) ? y.adimlar : []).filter((a) => a && typeof a === "object")
+      .map((a) => ({ saat: saatMetni(a.saat), zaman: Number(a.saat) || 0, arac: String(a.arac || ""), ayrinti: String(a.ayrinti || "") })),
+    asama,
+    saglik: saglikOzet(Math.max(baslangic, aracZaman, aracBitti), Number(y.pid) || 0, asama, simdi, yasiyor),
+  };
+}
+
 function canliDurum(kok, simdi, yasiyor) {
   yasiyor = yasiyor || pidYasiyor;
   const c = jsonOku(path.join(kok, ...DURUM, "kos_canli.json")) || {};
@@ -131,7 +174,11 @@ function canliDurum(kok, simdi, yasiyor) {
   const m = c.madde && typeof c.madde === "object" ? c.madde : null;
   const t = Number(c.guncelleme) || 0;
   const surucu = !!(s && yasiyor(Number(s.pid)));
-  const taze = t && simdi - t <= (s ? 3600 : 600); // sohbet içi madde (sürücüsüz) 10 dk sessizse bayat
+  let asama = asamaOzet(c.asama);
+  const tt = c.tam_takim && typeof c.tam_takim === "object" ? c.tam_takim : null; // arka plandaki tam test
+  const tamTest = tt ? { ad: "tam_test", metin: "tam test koşuyor", baslangic: Number(tt.baslangic) || 0, bitis: 0 } : null;
+  // sohbet içi madde (sürücüsüz) 10 dk sessizse bayat; bitişi ileride olan aşama (limit beklemesi) sessiz de olsa taze
+  const taze = (t && simdi - t <= (s ? 3600 : 600)) || !!(surucu && asama && asama.bitis > simdi);
   // Sürücü süreci yaşıyorsa madde kapansa da koşu canlı: işçi kapanıştan sonra tam testi koşarken bant
   // "çalışmıyor" yazıp kişiye koşu durdu sandırıyordu.
   const canli = !!((m && !m.kapandi && taze && (s ? surucu : true)) || (surucu && taze));
@@ -142,7 +189,28 @@ function canliDurum(kok, simdi, yasiyor) {
   const bas = /^# (?:Şimdi|Son) yürüyen: (\S+)/.exec(sat[0] || "");
   const adimlar = [];
   sat.forEach((l) => { const x = ADIM_RE.exec(l); if (x) adimlar.push({ saat: x[1], arac: x[2], ayrinti: x[3] || "" }); });
-  return {
+  const yuvalar = c.yuvalar && typeof c.yuvalar === "object" ? Object.keys(c.yuvalar).map((k) => c.yuvalar[k])
+    .filter((y) => y && typeof y === "object" && (y.kod || y.id)) : [];
+  let ajanlar = [];
+  if (canli && yuvalar.length) ajanlar = yuvalar.map((y) => ajanOzet(y, simdi, yasiyor)).sort((a, b) => a.yuva - b.yuva);
+  else if (canli && m && !m.kapandi) {
+    ajanlar = [ajanOzet(Object.assign({}, m, {
+      baslik: m.baslik || (bas ? (sat[2] || "").trim() : ""), adim: m.adim != null ? m.adim : adimlar.length,
+      arac: s && s.arac, ayrinti: s && s.ayrinti, arac_zaman: (s && s.arac_zaman) || t, arac_bitti: s && s.arac_bitti,
+      adimlar: [], pid: 0,
+    }), simdi, yasiyor)];
+    ajanlar[0].adimlar = adimlar.slice(-8).map((a) => Object.assign({ zaman: 0 }, a));
+    if (asama) { ajanlar[0].asama = asama; ajanlar[0].saglik.durum = "iyi"; }
+  }
+  if (!asama) asama = tamTest;
+  // Genel sağlık: ajan varsa en kötüsü; ajan arasında sürücünün kendi sessizliği (aşaması yoksa)
+  let saglik = null;
+  if (canli) {
+    const kotu = ajanlar.find((a) => a.saglik.durum === "surec_yok") || ajanlar.find((a) => a.saglik.durum === "sessiz");
+    if (ajanlar.length) saglik = Object.assign({ kod: (kotu || ajanlar[0]).kod }, (kotu || ajanlar[0]).saglik);
+    else saglik = Object.assign({ kod: "" }, saglikOzet(Math.max(t, Number(s && s.arac_zaman) || 0), Number(s && s.pid) || 0, asama, simdi, yasiyor));
+  }
+  const sonuc = {
     canli,
     surucu,
     kip: (s && s.kip) || "",
@@ -168,7 +236,25 @@ function canliDurum(kok, simdi, yasiyor) {
     // Uzak yuvada (laptop) yürüyen işler: bant "laptopta: KOD" gösterir
     uzak: canli && c.yuvalar && typeof c.yuvalar === "object" ? Object.keys(c.yuvalar).map((k) => c.yuvalar[k])
       .filter((y) => y && typeof y === "object" && y.makine && y.kod).map((y) => ({ makine: String(y.makine), kod: String(y.kod), baslangic: Number(y.baslangic) || 0 })) : [],
+    ajanlar,
+    asama, // sürücünün ajan arası işi: {ad, metin, baslangic, bitis}; yoksa null
+    tamTest,
+    saglik,
   };
+  // Paralel kip: tekil alanlar yuvalardan dolar ("0 adım" ve CANLI.md'nin "N ajan çalışıyor" satırı başlık olmasın)
+  if (canli && yuvalar.length) {
+    const ilk = ajanlar[0];
+    const son = ajanlar.reduce((a, b) => (b.aracZaman > a.aracZaman ? b : a));
+    Object.assign(sonuc, {
+      kod: ilk.kod, kapandi: false, baslik: ilk.baslik, model: ilk.model, efor: ilk.efor, yer: ilk.yer, baslangic: ilk.baslangic,
+      adim: ajanlar.reduce((n, a) => n + a.adim, 0),
+      son: son.arac ? son.arac + (son.aracAyrinti ? " · " + son.aracAyrinti : "") : "",
+      arac: son.arac, aracAyrinti: son.aracAyrinti, aracZaman: son.aracZaman, aracBitti: son.aracBitti,
+      adimlar: [].concat(...ajanlar.map((a) => a.adimlar)).sort((a, b) => a.zaman - b.zaman).slice(-8)
+        .map((a) => ({ saat: a.saat, arac: a.arac, ayrinti: a.ayrinti })),
+    });
+  }
+  return sonuc;
 }
 
 function mdler(dir, cikti) {
