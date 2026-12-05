@@ -5,14 +5,15 @@ kod: MOT-DVR
 ---
 # Devralma metodolojisi (2. parça)
 
-- [ ] **10** Devralma raporu [id:: mot-dvr-10] [dependsOn:: mot-dvr-6, mot-dvr-7, mot-dvr-8] ^mot-dvr-10
+- [x] **10** Devralma raporu [id:: mot-dvr-10] [dependsOn:: mot-dvr-6, mot-dvr-7, mot-dvr-8] ^mot-dvr-10
   - kaynak:: [[F-0069 Devralma keşfi derinliği giriş noktası, sürüm, özellik durumu]]
   - dosyalar:: motor/yolharitasi/bitis.py, skills/yh-kur/SKILL.md, tests/test_bitis.py
   - efor:: sonnet-medium
-  - [ ] **10a** Bitiş bölümü [id:: mot-dvr-10a] ^mot-dvr-10a
+  - [x] **10a** Bitiş bölümü [id:: mot-dvr-10a] ^mot-dvr-10a
     - kaynak:: [[F-0069 Devralma keşfi derinliği giriş noktası, sürüm, özellik durumu]]
     - efor:: sonnet-medium
     - oncelik:: P3
+    - kanit:: dosya: motor/yolharitasi/bitis.py, skills/yh-kur/SKILL.md, tests/test_bitis.py · bitiş kartına devralma raporu bölümü (yığın, giriş, özellik sınıfları, işletim riski, meçhul); unittest 'bitis' anan 26 test modülü: 228 test OK (2 atlandı); ruff temiz; mypy koşamadı: Uygulama Denetimi uvx mypy'yi engelledi (os error 4551)
 - [x] **11** Zincire HEAD [id:: mot-dvr-11] ^mot-dvr-11
   - kaynak:: [[F-0070 Devralma analizi tazeliği ve derinlik profili]]
   - dosyalar:: motor/yolharitasi/zincir.py, motor/yolharitasi/yarim_hepsi.py, tests/test_yarim_hepsi.py
