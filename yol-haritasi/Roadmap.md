@@ -3,22 +3,21 @@
 Kod üretir; asıl kaynak alan notları. Kişinin notu bloğun dışına.
 
 <!-- yh:roadmap -->
-**%88 bitti** (917 / 1038) · FAZ %30 · bitiş ~2 gün
+**%88 bitti** (918 / 1038) · FAZ %30 · bitiş ~2 gün
 
 **Kilometre taşları:** FAZ 0 Keşif ve ana plan %30 · FAZ 1 Ortak Git altyapısı %0 · FAZ 2 Laptop katılım kapısı %0 · FAZ 3 Ortak sözleşmeler ve çekirdek %0 · FAZ 4 Ortak beyin ve beceriler %0 · FAZ 5 Bilgi indeksi ve token %0 · FAZ 6 C diski ve fiziksel düzen %0 · FAZ 7 Profesyonel kokpit %0 · FAZ 8 VAREZ tam entegrasyon %0 · FAZ 9 Ortak doğrulama ve teslim %0 · v0.1 Özel yetenek reposu %88 · v1.0 Açık sürüm %75
 
 ▶ **Şimdi:** [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-17a|MOT-DVR-17a Ajan]] · Motor › Devralma metodolojisi (2. parça) › 17 › 17a
 **Sıradaki:** 2. [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-21|MOT-DVR-21]] · 3. [[Düzen — her madde yerli yerinde#^mot-dzn-6|MOT-DZN-6]] · 4. [[Başlangıç hattı 20 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-161|MOT-BAS-161]]
-**Bekleyen sorular (1):** [[Eklenti ve kurulum — Claude Code eklentisi, yh, kancalar, projeme kur#^ekl-kur-10|EKL-KUR-10]]
-**Açık sorunlar (5):** [[S-0081 yh kos teşhis (dış) Kod hazır, 10 test geçiyor, da|S-0081]] · [[S-0083 Skill önerisi «mot-dzn» iş türü tekrarlıyor|S-0083]] · [[S-0085 Skill önerisi «mot-dvr» iş türü tekrarlıyor|S-0085]] · [[S-0088 yh kos teşhis (bağımlılık) MOT-KOS-119 kodu kendi|S-0088]] · [[S-0089 Skill önerisi «ekl-kur» iş türü tekrarlıyor|S-0089]]
-**Bitiş:** en iyi ~1 gün · olası ~2 gün · kötü ~2 gün · güven orta (923 bitti kaydı, 14 gün)
+**Açık sorunlar (4):** [[S-0081 yh kos teşhis (dış) Kod hazır, 10 test geçiyor, da|S-0081]] · [[S-0083 Skill önerisi «mot-dzn» iş türü tekrarlıyor|S-0083]] · [[S-0085 Skill önerisi «mot-dvr» iş türü tekrarlıyor|S-0085]] · [[S-0088 yh kos teşhis (bağımlılık) MOT-KOS-119 kodu kendi|S-0088]]
+**Bitiş:** en iyi ~1 gün · olası ~2 gün · kötü ~2 gün · güven orta (924 bitti kaydı, 14 gün)
 
 ```mermaid
 flowchart TD
   P["yol-haritasi"]
   P --> K0["Ekosistem %2"]
   P --> K1["Motor %98"]
-  P --> K2["Eklenti %96"]
+  P --> K2["Eklenti %100"]
   P --> K3["Yayın · son evre %86"]
   M0(["FAZ 0 Keşif ve ana plan"])
   M1(["FAZ 1 Ortak Git altyapısı"])
@@ -383,14 +382,9 @@ flowchart TD
 - ~~[[Çok proje|Çok proje]]~~
 - ~~[[Çok proje 2|Çok proje (2. parça)]]~~
 
-### Eklenti
+### ~~Eklenti~~
 
-- -- **[[Eklenti ve kurulum — Claude Code eklentisi, yh, kancalar, projeme kur|Eklenti ve kurulum]]**
-  - ~~[[Eklenti ve kurulum — Claude Code eklentisi, yh, kancalar, projeme kur#^ekl-kur-1|1 Y4 Eklenti + /yh + yh-kur + keşif]]~~
-  - ~~[[Eklenti ve kurulum — Claude Code eklentisi, yh, kancalar, projeme kur#^ekl-kur-2|2 Y8 Kademe 2–3 sürücüler (VS Code döngüsü, gece operatörü) + ikinci projenin DEV → fikir hattı]]~~ (iptal)
-  - ~~[[Eklenti ve kurulum — Claude Code eklentisi, yh, kancalar, projeme kur#^ekl-kur-3|3 Çok proje / çok oturum: hangi kaldığımız yer (yer imi, seçim kuralı, ipucu, oturum başına [/], tam komut)]]~~
-  - ~~[[Eklenti ve kurulum — Claude Code eklentisi, yh, kancalar, projeme kur#^ekl-kur-4|4 Kod haritası src düzeni: PYTHONPATH kökü altındaki paketlerin içe aktarmaları çözülmüyor (motor/yolharitasi ← tests kenarı yok); son ek eşleşmesi]]~~
-  - ❓ [[Eklenti ve kurulum — Claude Code eklentisi, yh, kancalar, projeme kur#^ekl-kur-10|10 Çözüm: Skill önerisi: «ekl-kur» iş türü tekrarlıyor]]
+- ~~[[Eklenti ve kurulum — Claude Code eklentisi, yh, kancalar, projeme kur|Eklenti ve kurulum]]~~
 - ~~[[Eklenti ve kurulum 2 — Claude Code eklentisi ve komutlar kolayca kurulur, güncel kalır|Eklenti ve kurulum (2. parça)]]~~
 - ~~[[Eklenti ve kurulum 3 — Claude Code eklentisi, yh, kancalar, projeme kur|Eklenti ve kurulum (3. parça)]]~~
 

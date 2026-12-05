@@ -3,9 +3,10 @@ tur: sorun
 id: S-0089
 madde: ekl-kur-8a
 sorun_turu: skill
-durum: acik
+durum: kapali
 tarih: 2026-12-05
 cozum: ekl-kur-10
+kapanis: 2026-12-05
 ---
 # S-0089 Skill önerisi: «ekl-kur» iş türü tekrarlıyor
 
