@@ -11,8 +11,9 @@ Depo açık yayınlanmaz: öteki proje adı, e-posta, ev yolu depoda bulunabilir
   makinede yeni venv `python.exe` Uygulama Denetimi'ne takılıyor.
 - **Test:** `py -3.12 -m unittest discover -s tests -t .`; `uvx ruff check .` ve `uvx --python 3.12 mypy motor` temiz olmalı (düz `uvx mypy` Uygulama Denetimi'ne takılır).
 - **Satır sonu:** LF (`.gitattributes`). Write aracı CRLF yazabilir; kontrol et.
-- **Sınır:** commit ve push kişiye sorulur. Paket ya da eklenti kurulumu, ağdan indirme ve başka proje deposuna yazma da kişiye
-  sorulur. Kişinin Obsidian notlarının gövdesine kod dokunmaz.
+- **Commit / push:** iki makinede de otomatik (kişi kararı 2026-12-05, K-0322); `.claude/settings.json` bunları açar.
+  Force push, `--mirror` ve uzak dal silme yasak.
+- **Sınır:** paket ya da eklenti kurulumu, ağdan indirme ve başka proje deposuna yazma kişiye sorulur. Kişinin Obsidian notlarının gövdesine kod dokunmaz.
 - **Hafıza:** dersler `yol-haritasi/hafiza/` (`yh ders ekle`); BEYİN yalnız okunur, yazılmaz (K-0012). Hata çözülünce ya da yöntem
   oturunca ders yazılır.
 - **Kanıt:** test sonucu, commit, ölçüm uydurulmaz. Yarım iş yarım diye yazılır.

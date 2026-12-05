@@ -1,7 +1,7 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %96 (904 / 935 yaprak) · güncellendi 2026-12-05T17:21:37+03:00
+yol-haritasi · %96 (904 / 935 yaprak) · güncellendi 2026-12-05T17:23:51+03:00
 
 ▶ **[[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-17a|MOT-DVR-17a]]** Ajan · sırada
   Motor › Devralma metodolojisi (2. parça) › 17 › 17a

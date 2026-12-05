@@ -16,7 +16,7 @@ serbest = ["oteki_proje", "eposta", "ev_yolu"]
 korunan_yollar = [".claude/", "CLAUDE.md"]
 kisi_gereken_kategoriler = ["YAY"]
 otonom_kapsam = ["test", "kod", "dosya_adi", "sira", "kucuk_yeniden_plan", "kisi_fikri_yerlestir"]
-her_zaman_sor = ["push", "commit", "gizli", "CLAUDE.md", "silme", "kurulum", "indirme"]
+her_zaman_sor = ["gizli", "CLAUDE.md", "silme", "kurulum", "indirme"]
 
 [bitti]
 zaman_asimi = 900
@@ -58,3 +58,6 @@ tip = "uvx --python 3.12 mypy motor"
 
 [baglayicilar]
 hafiza = "yol-haritasi/hafiza"
+
+[commit]
+oto = true
