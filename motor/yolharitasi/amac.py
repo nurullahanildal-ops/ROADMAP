@@ -504,10 +504,11 @@ def _rota_cagrisi(rota: str, metin: str) -> bool:
 
 
 def _kirik(ki: set[str], ilgili: set[str], taban: dict[str, Any]) -> str:
-    """Taban testinde isteğe ait kırmızı: ilgili dosya kırık ya da kırmızı test adı isteğin köklerini taşıyor."""
+    """Taban testinde isteğe ait kırmızı: ilgili dosya kırık ya da kırmızı test adı isteğin köklerini taşıyor.
+    Kurulumu eksik komut ölçülmemiştir: kırık kanıtı sayılmaz."""
     gerek = 1 if len(ki) <= 2 else 2
     for ad, s in taban.get("sonuc", {}).items():
-        if s.get("ok"):
+        if s.get("ok") or s.get("eksik"):
             continue
         for d in s.get("dosyalar", []):
             if d in ilgili:
