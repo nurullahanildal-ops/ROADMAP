@@ -4,7 +4,8 @@
 sorun için ikinci madde olmaz. 62b: dış sorun (kurulum, hesap, kişinin işi; K-0203) madde açmaz, yeni teşhis ya da sorun
 yazmaz; yalnız tek satır "senden bekleyen" olarak anılır, madde sorun kapanana kadar bekler.
 62c: dolu dersin "Nasıl yakalanır" satırının testte / kodda karşılığı yoksa P1 önlem maddesi, aynı ders bir kez.
-62d: `baslangic` sorun + ders planını çalıştırıp `sira duzenle` ile sıralar; `yh kos devret` başında çağrılır."""
+62d: `baslangic` sorun + ders planını çalıştırıp `sira duzenle` ile sıralar; `yh kos devret` başında çağrılır.
+MOT-KOS-113: sınırlı koşuda hazırlık hedef maddeleri sınırın dışına itmez; `sinirli_baslangic` gerekirse sınırı büyütür."""
 
 from __future__ import annotations
 
@@ -218,3 +219,36 @@ def baslangic(ayar: Ayar) -> str:
     if dis:
         parca.append(dis)
     return "hazırlık: " + " · ".join(parca) if parca else ""
+
+
+def _kos_sirasi(ayar: Ayar) -> list[str]:
+    """Sürücünün alacağı işlerin sırası: kişi / onay kapısındaki madde tur harcamaz, sayılmaz."""
+    from . import sira
+
+    h = Harita.yukle(ayar)
+    return [k for k in sira.tam_sira(h) if sira.kapi(h, h.maddeler[k], otomatik=True) is None]
+
+
+def sinirli_baslangic(ayar: Ayar, azami: int) -> tuple[int, str]:
+    """`baslangic` + sınır koruması (MOT-KOS-113). Dönüş: (yeni sınır, çıktı).
+
+    Hazırlıktan önceki sıranın ilk `azami` maddesi sınırın içinde kalır: hazırlıkta açılan ya da öne alınan madde
+    onlardan sonraya düşerse sınır aynı kalır, önlerine girerse sınır sonuncusuna yetecek kadar büyür ve çıktıda yazar."""
+    try:
+        hedef = _kos_sirasi(ayar)[: max(azami, 0)]
+    except Exception as e:  # koruma kurulamazsa koşu yine başlar, ama bu söylenir
+        hedef, hata = [], f"sınır koruması atlandı: {type(e).__name__}"
+    else:
+        hata = ""
+    cikti = baslangic(ayar)
+    if hedef:
+        try:
+            yer = {k: i for i, k in enumerate(_kos_sirasi(ayar), 1)}
+        except Exception as e:
+            hata = f"sınır koruması atlandı: {type(e).__name__}"
+        else:
+            gereken = max((yer.get(k, 0) for k in hedef), default=0)
+            if gereken > azami:
+                ek = f"sınır {azami} → {gereken}: hazırlıkta açılan / öne alınan iş ilk {len(hedef)} maddenin önüne girdi"
+                return gereken, "\n".join(x for x in (cikti, ek) if x)
+    return azami, "\n".join(x for x in (cikti, hata) if x)
