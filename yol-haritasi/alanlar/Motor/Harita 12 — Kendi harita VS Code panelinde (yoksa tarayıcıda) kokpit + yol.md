@@ -16,11 +16,12 @@ kod: MOT-HRT
   - kaynak:: [[F-0064 Canlı koşu paneli her ajanın işi, modeli, aşaması ve zaman çizelgesi]]
   - dosyalar:: eklenti/yh-harita/extension.js, harita/kokpit.js, tests/test_eklenti_canli_yuva.py
   - efor:: sonnet-medium
-  - [ ] **50a** Çizelge [id:: mot-hrt-50a] ^mot-hrt-50a
+  - [x] **50a** Çizelge [id:: mot-hrt-50a] ^mot-hrt-50a
     - kaynak:: [[F-0064 Canlı koşu paneli her ajanın işi, modeli, aşaması ve zaman çizelgesi]]
     - efor:: sonnet-medium
     - oncelik:: P3
     - dosyalar:: eklenti/yh-harita/extension.js, harita/kokpit.js, tests/test_eklenti_canli_yuva.py
+    - kanit:: test 347/347 OK (3 atlandı), bağlı 48 dosya; tests.test_eklenti_canli_yuva 12/12; uvx ruff check . temiz; mypy koşulamadı (Uygulama Denetimi os error 4551), motor/ değişmedi. kosOzeti son 20 olayı döndürür, canlı/duran/duraklatılmış bantta 'Bu koşuda ne oldu' listesi
   - [ ] **50b** Gerçek deneme [id:: mot-hrt-50b] [dependsOn:: mot-hrt-50a] ^mot-hrt-50b
     - kaynak:: [[F-0064 Canlı koşu paneli her ajanın işi, modeli, aşaması ve zaman çizelgesi]]
     - efor:: sonnet-medium
