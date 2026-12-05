@@ -1,7 +1,7 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %96 (905 / 935 yaprak) · güncellendi 2026-12-05T18:02:47+03:00
+yol-haritasi · %96 (905 / 935 yaprak) · güncellendi 2026-12-05T18:02:53+03:00
 
 ▶ **[[Başlangıç hattı 20 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-163|MOT-BAS-163]]** Önlem: Tam takımda kendi haritası testi motor kaynaklı geçici durumdan da düşer · sırada
   Motor › Başlangıç hattı (20. parça) › 163
