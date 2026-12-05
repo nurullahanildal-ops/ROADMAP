@@ -65,6 +65,7 @@ YER_TUTUCU = frozenset(
 )
 EN_KISA = 4
 MASKE = "[öteki proje]"
+VARSAYILAN_HARITA = "yol-haritasi"  # `yh init` varsayılanı; her projede aynı, kimseyi tanıtmaz
 
 
 @dataclass(frozen=True)
@@ -193,6 +194,8 @@ def proje_adlari(kok: Path, gecici_dahil: bool | None = None) -> set[str]:
     t: set[str] = set()
     kendi = {kok.name.lower(), ana.name.lower()}
     yerimi_say = "oteki_proje" not in serbest(kok)  # serbestse yalnız elle liste (kişinin bilerek gizlediği) kalır
+    # MOT-PRJ-9: harita klasörü adı (varsayılan ve bu projeninki) yer imlerinden öteki proje adı sayılmaz
+    kasa_adlari = {VARSAYILAN_HARITA, _kasa(kok).name.lower()}
     for dizin in _ev_dizinleri():
         yerimi = dizin / "yerimleri.jsonl"
         if yerimi_say and yerimi.is_file():
@@ -206,7 +209,7 @@ def proje_adlari(kok: Path, gecici_dahil: bool | None = None) -> set[str]:
                 yol = Path(str(k.get("kok") or ""))
                 klasor = "" if ".yh-is" in yol.parts else yol.name  # iş ağacının klasör adı madde kodudur
                 for ad in (str(k.get("proje") or ""), klasor):
-                    if ad and not ad.lower().startswith("tmp"):
+                    if ad and not ad.lower().startswith("tmp") and ad.lower() not in kasa_adlari:
                         t.add(ad)
                 if k.get("kok") and Path(str(k["kok"])).resolve() in (kok, ana):
                     kendi.add(str(k.get("proje") or "").lower())
@@ -305,7 +308,7 @@ def _kasa(kok: Path) -> Path:
 
         return yukle(kok).harita
     except Exception:  # ayar yok / bozuk: varsayılan kasa adı
-        return kok / "yol-haritasi"
+        return kok / VARSAYILAN_HARITA
 
 
 def yazar_kararlari(kok: Path) -> set[str]:
