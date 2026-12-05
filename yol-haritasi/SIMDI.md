@@ -1,14 +1,14 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %95 (874 / 918 yaprak) · güncellendi 2026-12-05T08:00:59+03:00
+yol-haritasi · %95 (875 / 918 yaprak) · güncellendi 2026-12-05T08:04:39+03:00
 
-▶ **[[Sorgu 4 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-22|MOT-SRG-22]]** /yh-soru talimatı motorla uyuşmuyor: süzgeç düğümsüz teşhis sorusunu reddediyor, bulgu 'baslik' değil 'ozet' istiyor · yapılıyor
-  Motor › Sorgu (4. parça) › 22
+▶ **[[Çok proje 2#^mot-prj-13|MOT-PRJ-13]]** yh proje tara / ekle komutlarını belgele (TASARIM §14, skill kural 11, komut listesi) · yapılıyor
+  Motor › Çok proje (2. parça) › 13
 
 ## Sırada
 
-1. [[Sorgu 4 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-22|MOT-SRG-22]] /yh-soru talimatı motorla uyuşmuyor: süzgeç düğümsüz teşhis sorusunu reddediyor, bulgu 'baslik' değil 'ozet' istiyor
+1. [[Çok proje 2#^mot-prj-13|MOT-PRJ-13]] yh proje tara / ekle komutlarını belgele (TASARIM §14, skill kural 11, komut listesi)
 2. [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-1b|MOT-DVR-1b]] Araç adayı
 3. [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-4a|MOT-DVR-4a]] Yan etki listesi
 4. [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-5a|MOT-DVR-5a]] Uçtan uca
@@ -47,4 +47,4 @@ yol-haritasi · %95 (874 / 918 yaprak) · güncellendi 2026-12-05T08:00:59+03:00
 - [[S-0086 Tam takım kırık 4 test düştü (54873a2e)]] (hata)
 - [[S-0088 yh kos teşhis (bağımlılık) MOT-KOS-119 kodu kendi]] (engel)
 
-Biten / iptal yaprak: 889
+Biten / iptal yaprak: 890
