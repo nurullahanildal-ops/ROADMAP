@@ -1,4 +1,4 @@
-"""EKO-KSF-1a: Metadata tarayıcı — C diski ve projeler yalnız metadata ile envanterlenir.
+"""EKO-KSF-1: Metadata tarayıcı — C diski ve projeler yalnız metadata ile envanterlenir.
 
 Dizin ağacını salt okur; içerik açılmaz. Proje belirteci: .git, .yolharitasi.toml, CLAUDE.md.
 Junction / sembolik bağ görüldüğünde o dal atlanır (path traversal koruması).
@@ -130,16 +130,40 @@ def _tara_ic(dizin: Path, kalan: int, sonuc: TaramaSonucu) -> None:
             _tara_ic(alt, kalan - 1, sonuc)
 
 
+def ozet(sonuc: TaramaSonucu) -> dict[str, Any]:
+    """Tarama istatistikleri: toplam proje, işaretçi dağılımı, atlanan klasör sayısı."""
+    isaretler: dict[str, int] = {}
+    for p in sonuc.projeler:
+        for i in p.isaretler:
+            isaretler[i] = isaretler.get(i, 0) + 1
+    return {
+        "toplam": len(sonuc.projeler),
+        "isaretler": isaretler,
+        "atlanan": len(sonuc.atlanan),
+    }
+
+
+def ozet_metin(sonuc: TaramaSonucu) -> str:
+    """Tarama istatistiklerinin insan okunur özeti."""
+    o = ozet(sonuc)
+    parcalar = [f"toplam: {o['toplam']} proje"]
+    if o["isaretler"]:
+        dag = ", ".join(f"{i}={n}" for i, n in sorted(o["isaretler"].items()))
+        parcalar.append(f"işaretçi: {dag}")
+    if o["atlanan"]:
+        parcalar.append(f"atlanan: {o['atlanan']} klasör")
+    return " · ".join(parcalar)
+
+
 def metin(sonuc: TaramaSonucu) -> str:
-    """İnsan okunur özet."""
+    """İnsan okunur liste."""
     if not sonuc.projeler:
-        satir = "proje bulunamadı"
+        satirlar = ["proje bulunamadı"]
     else:
         satirlar = []
         for p in sonuc.projeler:
             isaret_str = " · ".join(p.isaretler) if p.isaretler else "—"
             satirlar.append(f"{p.ad} [{isaret_str}] ({p.oge_sayisi} öge)")
-        satir = "\n".join(satirlar)
     if sonuc.atlanan:
-        satir += f"\natlanan: {len(sonuc.atlanan)} klasör (junction/sembolik bağ ya da erişim engeli)"
-    return satir
+        satirlar.append(f"atlanan: {len(sonuc.atlanan)} klasör (junction/sembolik bağ ya da erişim engeli)")
+    return "\n".join(satirlar)
