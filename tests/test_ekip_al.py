@@ -35,6 +35,7 @@ class EkipAlTesti(EkipKurulum):
         def calistir(komut: str, dizin: Path) -> tuple[int, str]:
             gorulen.append(dizin)
             self.assertTrue((dizin / "laptop.txt").is_file())  # birleşik hâl
+            self.assertTrue(git(dizin, "branch", "--show-current").startswith("yh-sina/"), "dalsız HEAD değil")
             return 0, "Ran 3 tests in 0.1s\n\nOK\n"
 
         with mock.patch("yolharitasi.kos._test_komutu", return_value="py -m unittest"):
@@ -43,6 +44,7 @@ class EkipAlTesti(EkipKurulum):
         self.assertEqual(git(self.kok, "rev-parse", "HEAD"), once)
         self.assertFalse((self.kok / "laptop.txt").exists())
         self.assertFalse(gorulen[0].exists(), "geçici ağaç silindi")
+        self.assertEqual(git(self.kok, "branch", "--list", "yh-sina/*"), "", "geçici dal silindi")
 
     def test_birlestir_ana_dala_alir_notlari_uretir(self) -> None:
         k, dal = self.laptop_isi()

@@ -27,12 +27,17 @@ class KasaTemizTesti(unittest.TestCase):
     def test_ad_yok(self) -> None:
         kamu = gizlilik.kamu_kimligi(KOK)  # yazar adı istisnası (gizlilik.yazar_kararlari)
         for p in _dosyalar():
+            if p.parent.name == "_durum" and not p.is_file():
+                continue  # izlenmeyen durum dosyaları: yeni iş ağacında / klonda yoktur
             self.assertTrue(gizlilik.serbest_mi(p.name, YASAK, kamu), f"dosya adı: {p.name}")  # MOT-KOS-54
             self.assertTrue(gizlilik.serbest_mi(p.read_text(encoding="utf-8"), YASAK, kamu), f"içerik: {p.name}")
 
     def test_olay_gunlugu_okunur(self) -> None:
         # Tek anlık görüntü: koşu sırasında başka yh süreci satır ekleyebilir (MOT-CEK-7).
-        metin = (ayar_mod.yukle(KOK).durum_dizini / olay.GUNLUK).read_text(encoding="utf-8")
+        gunluk = ayar_mod.yukle(KOK).durum_dizini / olay.GUNLUK
+        if not gunluk.is_file():
+            self.skipTest("olay günlüğü izlenmiyor: yeni iş ağacında / klonda yok")
+        metin = gunluk.read_text(encoding="utf-8")
         ham = jsonl_oku(metin)  # bozuk tam satır varsa burada düşer; yazılmakta olan yarım son satır atlanır
         d = Path(tempfile.mkdtemp(prefix="yh-olay-"))
         try:
