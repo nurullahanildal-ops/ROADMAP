@@ -1818,7 +1818,10 @@ def _sonraki(
         return _dur(oturum_engeli + " · sahibi kapandıysa: yh kos sonraki --zorla")
     if m is None:
         soru = _bekleyen_soru(h)
-        acik = sum(1 for x in h.maddeler.values() if x.yaprak and h.etkin(x) not in BITMIS)
+        from .sira import dalda_mi, kapsam
+
+        dallar = kapsam(h)  # `[kos] yalniz`: kapsam bitince "plan bitti", dışındaki açık iş sayılmaz
+        acik = sum(1 for x in h.maddeler.values() if x.yaprak and h.etkin(x) not in BITMIS and dalda_mi(h, x, dallar))
         atlanan = _atlanan_sayi(h)
         if soru:
             return _dur(f"kişi: {soru} soru bekliyor · {atlanan} madde atlandı (yh sor bekleyen_sorular)")

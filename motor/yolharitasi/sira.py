@@ -297,12 +297,29 @@ def plansiz_dallar(h: Harita) -> list[str]:
     return kodlar
 
 
+def kapsam(h: Harita) -> list[str]:
+    """`[kos] yalniz`: koşunun yalnız alacağı kategori / alan kodları (kişi isteği 2026-12-05); boş = bütün proje."""
+    v = h.ayar.ham.get("kos", {}).get("yalniz", [])
+    v = [v] if isinstance(v, str) else v
+    return [str(x).strip().upper() for x in v if str(x).strip()] if isinstance(v, list) else []
+
+
+def kapsam_disi(h: Harita, m: Madde) -> str | None:
+    """Koşu kapsamı dışındaki madde için neden. `bekliyor:` ile başlar: `[/]` kalmışsa sürücü onu bırakıp yeniden seçer."""
+    dallar = kapsam(h)
+    if dalda_mi(h, m, dallar):
+        return None
+    return f"bekliyor: kapsam dışı ([kos] yalniz = {', '.join(dallar)})"
+
+
 def bekleme_nedeni(h: Harita, m: Madde, otomatik: bool = False, kapilar: bool = True) -> str | None:
-    """Madde sıraya giremiyorsa nedeni; girebiliyorsa None."""
+    """Madde sıraya giremiyorsa nedeni; girebiliyorsa None. Otomatik seçimde `[kos] yalniz` dışı madde girmez."""
     if m.cocuklar:
         return "üst madde (yapraklar çalışılır)"
     if m.kutu not in " /":
         return f"durum [{m.kutu}]"
+    if otomatik and (dis := kapsam_disi(h, m)):
+        return dis
     if h.dongude(m.id):
         return "döngüde"
     for a in h.atalar(m):

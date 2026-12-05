@@ -92,6 +92,17 @@ class SiraTesti(KasaTesti):
         self.assertIn("guv-ony-1", self.kimlikler(otomatik=False))
         self.assertNotIn("guv-ony-1", self.kimlikler(otomatik=True))
 
+    def test_kos_kapsami_yalniz_o_kategori(self) -> None:
+        h = self.harita()
+        h.ayar.ham["kos"] = {"yalniz": ["ui"]}  # kişi isteği 2026-12-05: koşu yalnız bir kategoriyi sürer
+        oto = [m.id for m in sirala(h, otomatik=True)]
+        self.assertTrue(oto)
+        self.assertTrue(all(i.startswith("ui-") for i in oto), oto)
+        dis = h.maddeler["be-ses-3"]
+        self.assertIn("kapsam dışı", bekleme_nedeni(h, dis, otomatik=True) or "")
+        self.assertNotIn("kapsam", bekleme_nedeni(h, dis, otomatik=False) or "")  # elle seçim kapsamdan etkilenmez
+        self.assertTrue(any(not i.startswith("ui-") for i in [m.id for m in sirala(h)]))
+
     def test_onay_kapiyi_acar(self) -> None:
         metin = self.not_metni("alanlar/Backend-Çekirdek/Ses yolu.md").replace(
             "  - dosyalar:: çekirdek/ses.py", "  - dosyalar:: çekirdek/ses.py\n  - onay:: kişi 2026-11-26"
