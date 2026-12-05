@@ -1770,12 +1770,18 @@ def _sonraki(
     oturum: str,
     grupla: int,
     zorla: bool,
+    ekip_deneme: int = 0,
 ) -> str:
     from . import islem
     from .sira import bekleme_nedeni, kapi
 
     if not zorla and (baska := baska_zincir(ayar, saat)):
         return _dur(baska + " · sahibi kapandıysa: yh kos sonraki --zorla")
+    if baslat and ekip_deneme == 0:  # MOT-EKP-3a: `uye` dal açacak; önceki iş commit'lenmiş olmalı
+        from .ekip_kos import on_kosul
+
+        if neden_t := on_kosul(ayar):
+            return _dur(neden_t)
     if dolu := limit_doldu(ayar, saat()):
         return limit_dur_metni(ayar, dolu)
     # sürücü: her madde yeni oturum, ana sohbetin bağlamı ilgisiz. Pencere bilinmiyorsa yüzde None: DEVRET yok (R-05)
@@ -1797,12 +1803,17 @@ def _sonraki(
 
     if kritik := sorgu.kritik_metni(ayar):  # MOT-SRG-1f: yanlış karar üstüne kod yazılmaz
         return _dur(f"sorgu: {kritik}")
-    from . import sahiplik
+    from . import ekip_kos, sahiplik
 
-    m, oturum_engeli = sahiplik.sec(ayar, h, otomatik=True, devral=zorla)  # EKL-KUR-3d: başka oturumun canlı [/] işi
+    uzak_s, ekip_rol = None, ekip_kos.rol(ayar.kok) if baslat else ""
+    if ekip_rol:  # MOT-EKP-3a: fetch, kapanmışların sahipliği kalkar, seçim başka makinelerin sahipliğini sayar
+        uzak_s, neden_e = ekip_kos.hazirla(ayar)
+        if neden_e:
+            return _dur(neden_e)
+    m, oturum_engeli = sahiplik.sec(ayar, h, otomatik=True, devral=zorla, uzak=uzak_s)  # EKL-KUR-3d
     if oturum_engeli and not zorla and sahiplik.kilitli_birak(ayar, h, saat=saat):  # koşu durmaz, kilitli iş soruya gider
         h = Harita.yukle(ayar)
-        m, oturum_engeli = sahiplik.sec(ayar, h, otomatik=True, devral=zorla)
+        m, oturum_engeli = sahiplik.sec(ayar, h, otomatik=True, devral=zorla, uzak=uzak_s)
     if oturum_engeli:
         return _dur(oturum_engeli + " · sahibi kapandıysa: yh kos sonraki --zorla")
     if m is None:
@@ -1820,7 +1831,7 @@ def _sonraki(
         islem._kutu(ayar, m.id, " ")
         olay.yaz(ayar.durum_dizini, "kos_geri_birakildi", id=m.id, neden=neden)
         h = Harita.yukle(ayar)
-        m, oturum_engeli = sahiplik.sec(ayar, h, otomatik=True, devral=zorla)
+        m, oturum_engeli = sahiplik.sec(ayar, h, otomatik=True, devral=zorla, uzak=uzak_s)
         if oturum_engeli:
             return _dur(oturum_engeli + " · sahibi kapandıysa: yh kos sonraki --zorla")
         if m is None:
@@ -1828,6 +1839,26 @@ def _sonraki(
         neden = kapi(h, m, otomatik=True) or bekleme_nedeni(h, m, otomatik=True)
     if neden:
         return _dur(f"{m.kod}: {neden}")
+    if ekip_rol:  # MOT-EKP-3a: uzak sahiplik; başka makine önce davrandıysa yeniden seç
+        from . import ekip
+
+        try:
+            ekip_kos.sahiplen(ayar, m.id, uzak_s or [])
+        except ekip.SahipVar:
+            if ekip_deneme + 1 >= ekip_kos.SECIM_DENEME:
+                return _dur(f"ekip: {ekip_kos.SECIM_DENEME} seçimde de başka makine önce davrandı")
+            return _sonraki(ayar, baslat, gozetimsiz, saat, baglam_denetle, oturum, grupla, zorla, ekip_deneme + 1)
+        except YhHata as hata_e:
+            return _dur(f"ekip: {m.kod} sahiplenilemedi: {hata_e}"[:240])
+        if ekip_rol == "uye":
+            try:
+                ekip_kos.dal_ac(ayar, m.id)
+            except YhHata as hata_d:
+                with contextlib.suppress(YhHata):
+                    ekip.birak(ayar.kok, m.id)
+                return _dur(str(hata_d)[:240])
+            h = Harita.yukle(ayar)  # dal değişti: harita o dalın notlarından
+            m = h.madde(m.id)
     if denemeler(ayar, m.id) >= DENEME_SINIRI:
         tdurum, _ = teshis_durumu(ayar, m.id)
         if tdurum == "yapildi":
@@ -2248,6 +2279,14 @@ def kaydet(
     2,5 M'de uyar, durdurma yok). İlk satır ve `model: … · efor: …` biçimi değişmez: sürücü onu okur."""
     tavan: list[str] = []
     sonuc = _kaydet(ayar, kimlik, ozet, kullanim, tavan, agacta)
+    from . import ekip_kos
+
+    if not agacta and ekip_kos.rol(ayar.kok):  # MOT-EKP-3b: commit, dal itilir, PR; dönen madde sahipliği bırakır
+        try:
+            m = Harita.yukle(ayar).madde(kimlik)
+            tavan += ekip_kos.kapat(ayar, m.id, str(m.kod), m.baslik, m.kutu)
+        except Exception as e:  # noqa: BLE001  kapanış kaydı bozmaz
+            tavan.append(f"UYARI ekip kapanışı olmadı: {e}"[:200])
     from . import olcum as olcum_mod
 
     try:  # MOT-KOS-64a: skill sağlığı eşiği aşıldıysa sorun + süzgeçli soru; hata kaydı bozmaz

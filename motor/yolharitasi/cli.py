@@ -385,9 +385,16 @@ def _ayristirici() -> argparse.ArgumentParser:
     alt.add_parser("guncelle", help="git pull --ff-only, kurulu skill / komut ve VS Code panelini yenile (proje gerekmez)")
     k = alt.add_parser("ag", help="sinir ağı: durum (bağ denetimi, ≤ 1 KB) | yay (geri bağ bloklarını yenile)")
     k.add_argument("eylem", choices=("durum", "yay"))
-    k = alt.add_parser("ekip", help="ekip kipi: devral = uzaktaki madde sahipliğini bu makineye yaz (MOT-EKP-7)")
-    k.add_argument("eylem", choices=("devral",))
-    k.add_argument("id")
+    k = alt.add_parser(
+        "ekip",
+        help="ekip kipi (F-0067): kip ana|uye|kapali (bu klonun rolü, MOT-EKP-3) · liste (uzak sahiplikler) · "
+        "devral ID (uzaktaki sahipliği bu makineye yaz, MOT-EKP-7) · al [sina|birlestir DAL] (ana makine, MOT-EKP-4a)",
+    )
+    k.add_argument("eylem", choices=("kip", "liste", "devral", "al"))
+    k.add_argument(
+        "id", nargs="?", default="", help="devral: madde kimliği · kip: ana | uye | kapali (boş = göster) · al: sina | birlestir"
+    )
+    k.add_argument("hedef", nargs="?", default="", help="al sina / birlestir: ekip dalı (ör. yh/laptop/mot-ekp-3a)")
     k.add_argument("--dal", default="", help="sahipliğe yazılacak dal (yoksa yh/<makine>/<id>)")
     k.add_argument("--zorla", action="store_true", help="bayat olmayan sahipliği de al (kişi söyler)")
     k = alt.add_parser("ara", help="canlı madde ara kaydı: yapılan (+ sıradaki adım); madde bitince silinir (MOT-KOS-52a)")
@@ -858,10 +865,31 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
         else:
             print(geribag.durum_metni(ayar))
     elif a.komut == "ekip":
-        from . import ekip
+        from . import ekip, ekip_kos
 
-        s = ekip.devral(ayar.kok, a.id, a.dal, zorla=a.zorla)
-        print(f"devralındı: {s.id.upper()} · makine {s.makine} · dal {s.dal}")
+        if a.eylem == "kip":
+            if a.id:
+                print(ekip_kos.rol_yaz(ayar.kok, a.id.lower()))
+            else:
+                print(f"ekip kipi: {ekip_kos.rol(ayar.kok) or 'kapalı'} · makine {ekip.makine_adi(ayar.kok)}")
+        elif a.eylem == "al":
+            if a.id in ("", "liste"):
+                print(ekip_kos.dallar_metni(ekip_kos.dallar(ayar)))
+            elif a.id in ("sina", "birlestir") and a.hedef:
+                print((ekip_kos.sina if a.id == "sina" else ekip_kos.birlestir)(ayar, a.hedef))
+            else:
+                raise YhHata("yh ekip al [sina|birlestir <dal>]")
+        elif a.eylem == "liste":
+            liste = ekip.liste(ayar.kok)
+            for s in liste:
+                print(f"{s.id.upper()} · makine {s.makine} · {s.zaman} · dal {s.dal}" + (" · bayat" if ekip.bayat(s) else ""))
+            if not liste:
+                print("uzakta sahiplik yok")
+        else:
+            if not a.id:
+                raise YhHata("yh ekip devral <id>")
+            s = ekip.devral(ayar.kok, a.id, a.dal, zorla=a.zorla)
+            print(f"devralındı: {s.id.upper()} · makine {s.makine} · dal {s.dal}")
     elif a.komut == "ara":
         from . import ara
 

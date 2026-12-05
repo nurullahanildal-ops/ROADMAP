@@ -1,0 +1,166 @@
+"""MOT-EKP-3a / 3b: `yh kos` ekip kipinde — çıplak depo + iki klon (ana, laptop): seçim uzak sahipliği sayar, laptop
+maddeyi kendi dalında yürütür, kapanışta dal itilir ve PR yolu yazılır, ana dalda kapanan maddenin sahipliği kalkar."""
+
+from __future__ import annotations
+
+import os
+import shutil
+import subprocess
+from pathlib import Path
+from unittest import mock
+
+from tests.ornek import KasaTesti
+from yolharitasi import ekip, ekip_kos, islem, kos
+from yolharitasi.ayar import Ayar, yukle
+from yolharitasi.harita import Harita
+
+
+def git(kok: Path, *argv: str) -> str:
+    r = subprocess.run(
+        ["git", "-C", str(kok), "-c", "user.name=t", "-c", "user.email=t@t", *argv],
+        capture_output=True, text=True, encoding="utf-8", check=True, stdin=subprocess.DEVNULL,
+    )
+    return r.stdout.strip()
+
+
+def paket_kodu(p: str) -> str:
+    assert p.startswith("PAKET "), p
+    return p.split()[1]
+
+
+class EkipKurulum(KasaTesti):
+    """Çıplak `origin` + ana klon (kasa, rol `ana`) + laptop klonu (rol `uye`); gh çağrılmaz."""
+
+    def setUp(self) -> None:
+        super().setUp()
+        ortam = mock.patch.dict(os.environ, {"GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t",
+                                             "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@t"})
+        ortam.start()
+        self.addCleanup(ortam.stop)
+        self.uzak = self._gecici / "uzak.git"
+        git(self._gecici, "init", "--quiet", "--bare", "-b", "main", str(self.uzak))
+        git(self.kok, "init", "--quiet", "-b", "main")
+        git(self.kok, "remote", "add", "origin", str(self.uzak))
+        git(self.kok, "config", "yh.makine", "ana")
+        ekip_kos.rol_yaz(self.kok, "ana")  # `.gitignore` (`_durum/`) + `.gitattributes` yazılır
+        git(self.kok, "add", "-A")
+        git(self.kok, "commit", "--quiet", "-m", "taban")
+        git(self.kok, "push", "--quiet", "origin", "main")
+        self.laptop = self._gecici / "laptop"
+        git(self._gecici, "clone", "--quiet", str(self.uzak), str(self.laptop))
+        git(self.laptop, "config", "yh.makine", "laptop")
+        ekip_kos.rol_yaz(self.laptop, "uye")
+        gh = mock.patch("yolharitasi.ekip_kos.shutil.which", return_value=None)  # gerçek gh çağrılmaz
+        gh.start()
+        self.addCleanup(gh.stop)
+
+    @property
+    def lap(self) -> Ayar:
+        return yukle(self.laptop)
+
+    def sahipler(self) -> dict[str, str]:
+        return {s.id: s.makine for s in ekip.liste(self.kok)}
+
+    def tearDown(self) -> None:
+        shutil.rmtree(self.laptop, ignore_errors=True)
+        super().tearDown()
+
+
+class EkipKosTesti(EkipKurulum):
+
+    def test_iki_makine_ayni_maddeyi_almaz(self) -> None:
+        a = paket_kodu(kos.sonraki(self.ayar))
+        b = paket_kodu(kos.sonraki(self.lap))
+        self.assertNotEqual(a, b)
+        self.assertEqual(self.sahipler(), {a.lower(): "ana", b.lower(): "laptop"})
+        self.assertEqual(git(self.kok, "rev-parse", "--abbrev-ref", "HEAD"), "main")  # ana dal açmaz
+        self.assertEqual(git(self.laptop, "rev-parse", "--abbrev-ref", "HEAD"), f"yh/laptop/{b.lower()}")
+
+    def test_baskasi_once_davranirsa_sonrakine_gecer(self) -> None:
+        ilk = paket_kodu(kos.sonraki(self.ayar, baslat=False))  # ana bakar, başlatmaz
+        gercek = ekip_kos.hazirla
+        cagri = iter([([], ""), None, None, None])
+
+        def eski_liste(ayar: Ayar) -> tuple[list[ekip.Sahiplik], str]:
+            v = next(cagri)
+            return v if v is not None else gercek(ayar)
+
+        ekip.al(self.laptop, ilk)  # laptop önce davrandı; ananın listesi eski (yarış)
+        with mock.patch("yolharitasi.ekip_kos.hazirla", side_effect=eski_liste):
+            ikinci = paket_kodu(kos.sonraki(self.ayar))
+        self.assertNotEqual(ikinci, ilk)
+        self.assertEqual(self.sahipler()[ikinci.lower()], "ana")
+
+    def test_kapanis_dal_itilir_sahiplik_birlesince_kalkar(self) -> None:
+        kod = paket_kodu(kos.sonraki(self.lap))
+        k = kod.lower()
+        dal = f"yh/laptop/{k}"
+        (self.laptop / "is.txt").write_text("iş\n", encoding="utf-8")
+        islem._kutu(self.lap, k, "x")
+        satirlar = ekip_kos.kapat(self.lap, k, kod, "deneme", "x")
+        self.assertIn(f"ekip: {dal} itildi", satirlar)
+        self.assertTrue(any("gh yok: PR'ı elle aç" in s for s in satirlar), satirlar)
+        self.assertIn(f"refs/heads/{dal}", git(self.uzak, "for-each-ref", "--format=%(refname)"))
+        self.assertIn(k, self.sahipler())  # PR birleşene dek sahiplik kalır
+        # ana makine PR'ı birleştirir ve iter; sonraki seçimde sahiplik kalkar
+        git(self.kok, "fetch", "--quiet", "origin")
+        git(self.kok, "merge", "--quiet", "--no-edit", f"origin/{dal}")
+        git(self.kok, "push", "--quiet", "origin", "main")
+        self.assertTrue(ekip_kos.kapali_mi(self.ayar, k))
+        liste, _ = ekip_kos.hazirla(self.ayar)
+        self.assertNotIn(k, [s.id for s in liste])
+        self.assertNotIn(k, self.sahipler())
+
+    def test_donen_madde_sahipligi_birakir(self) -> None:
+        kod = paket_kodu(kos.sonraki(self.lap))
+        self.assertEqual(ekip_kos.kapat(self.lap, kod.lower(), kod, "deneme", " "), [f"ekip: {kod} döndü, sahiplik bırakıldı"])
+        self.assertNotIn(kod.lower(), self.sahipler())
+
+    def test_uye_kirli_agacta_durur(self) -> None:
+        (self.laptop / "yarim.txt").write_text("x\n", encoding="utf-8")
+        p = kos.sonraki(self.lap)
+        self.assertTrue(p.startswith("DUR ekip: çalışma ağacı temiz değil"), p)
+        self.assertEqual(self.sahipler(), {})
+
+    def test_uye_paralel_yuvada_durur(self) -> None:
+        with mock.patch("yolharitasi.sahiplik.paralel_acik", return_value=True):
+            p = kos.sonraki(self.lap)
+        self.assertTrue(p.startswith("DUR ekip: üye kipinde paralel yuva desteklenmez"), p)
+        self.assertEqual(self.sahipler(), {})
+
+    def test_ikinci_is_oncekinin_ustune_ve_ana_dalla_birlesik(self) -> None:
+        ilk = paket_kodu(kos.sonraki(self.lap)).lower()
+        islem._kutu(self.lap, ilk, "x")
+        ekip_kos.kapat(self.lap, ilk, ilk.upper(), "bir", "x")
+        (self.kok / "ana.txt").write_text("ana\n", encoding="utf-8")  # bu arada ana dal ilerledi
+        git(self.kok, "add", "ana.txt")
+        git(self.kok, "commit", "--quiet", "-m", "ana ilerledi")
+        git(self.kok, "push", "--quiet", "origin", "main")
+        ikinci = paket_kodu(kos.sonraki(self.lap)).lower()
+        self.assertNotEqual(ikinci, ilk)
+        self.assertEqual(git(self.laptop, "rev-parse", "--abbrev-ref", "HEAD"), f"yh/laptop/{ikinci}")
+        self.assertTrue((self.laptop / "ana.txt").is_file())  # origin/main içeride
+        h = Harita.yukle(self.lap)
+        self.assertEqual(h.madde(ilk).kutu, "x")  # önceki iş içeride: yeniden seçilmez
+
+    def test_kip_kapaliyken_ag_yok(self) -> None:
+        ekip_kos.rol_yaz(self.kok, "kapali")
+        self.assertEqual(ekip_kos.rol(self.kok), "")
+        with mock.patch("yolharitasi.ekip_kos.hazirla") as h:
+            self.assertTrue(kos.sonraki(self.ayar).startswith("PAKET "))
+        h.assert_not_called()
+        self.assertEqual(self.sahipler(), {})
+
+    def test_cli_kip_ve_liste(self) -> None:
+        import io
+        from contextlib import redirect_stdout
+
+        from yolharitasi import cli
+
+        ekip.al(self.laptop, "ui-ajn-2")
+        cikti = io.StringIO()
+        with redirect_stdout(cikti):
+            self.assertEqual(cli.main(["--kok", str(self.kok), "ekip", "kip"]), 0)
+            self.assertEqual(cli.main(["--kok", str(self.kok), "ekip", "liste"]), 0)
+        self.assertIn("ekip kipi: ana · makine ana", cikti.getvalue())
+        self.assertIn("UI-AJN-2 · makine laptop", cikti.getvalue())

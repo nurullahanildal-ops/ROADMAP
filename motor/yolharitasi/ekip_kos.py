@@ -1,0 +1,347 @@
+"""MOT-EKP-3: `yh kos` ekip kipinde (F-0067). Her makine GitHub klonundan bağımsız iş alır, birbirini engellemez.
+
+Kip makineye özeldir: `git config yh.ekip ana|uye` (depoya girmez; `yh ekip kip`). Ayar yoksa koşu bit bit eskisi gibi.
+
+- Her seçimde (3a): `git fetch`; ana dalda kapanmış maddelerin sahiplikleri bırakılır (`temizle`); seçim uzak
+  sahiplikleri sayar (aynı madde, `sahiplik.cakisma` kuralı); seçilen madde `ekip.al` ile sahiplenilir, başka makine
+  önce davrandıysa sonrakine geçilir.
+- `uye` (laptop / başka geliştirici): madde `yh/<makine>/<id>` dalında yürür. Dal `origin/<ana>`'dan açılır; bu
+  makinenin birleşmemiş önceki işi varsa onun üstüne açılır ve `origin/<ana>` içine birleştirilir (üretilen notlar
+  MOT-EKP-2b sürücüsüyle çakışmaz).
+- Kapanış (3b): `uye` işi commit'ler, dalı iter, `gh pr create` açar (gh yoksa elle PR yolu yazılır). Sahiplik PR
+  birleşene dek kalır: madde ana dalda `[x]` görünce bir sonraki seçimde `temizle` bırakır (yoksa birleşmemiş madde
+  öbür makinece yeniden seçilirdi). Dönen madde (`[ ]` / `[?]`) hemen bırakılır.
+- `ana`: dal açmaz, ana dalda yürür; sahiplik kişi push edince `temizle` ile kalkar.
+"""
+
+from __future__ import annotations
+
+import re
+import shutil
+import subprocess
+from collections.abc import Callable
+from dataclasses import dataclass
+from pathlib import Path
+
+from . import ekip
+from .ayar import Ayar
+from .hata import YhHata
+
+ANAHTAR = "yh.ekip"
+ROLLER = ("ana", "uye")
+SECIM_DENEME = 5
+AG_ZAMANI = 120
+
+
+def _git(kok: Path, *argv: str, zaman: int = AG_ZAMANI) -> tuple[int, str, str]:
+    try:
+        r = subprocess.run(
+            ["git", "-C", str(kok), *argv], capture_output=True, text=True, encoding="utf-8", errors="replace",
+            stdin=subprocess.DEVNULL, timeout=zaman, check=False,
+        )
+    except subprocess.TimeoutExpired:
+        return 124, "", f"git {argv[0]} {zaman} sn'de bitmedi"
+    return r.returncode, r.stdout.strip(), r.stderr.strip()
+
+
+def rol(kok: Path) -> str:
+    """`ana` | `uye` | "" (kapalı)."""
+    d = _git(kok, "config", "--get", ANAHTAR, zaman=20)[1].lower()
+    return d if d in ROLLER else ""
+
+
+def rol_yaz(kok: Path, yeni: str) -> str:
+    if yeni in ("", "kapali", "kapalı"):
+        _git(kok, "config", "--local", "--unset", ANAHTAR, zaman=20)
+        return "ekip kipi kapalı: koşu eskisi gibi"
+    if yeni not in ROLLER:
+        raise YhHata(f"ekip kipi: ana | uye | kapali (verilen: {yeni})")
+    if _git(kok, "remote", "get-url", ekip.UZAK, zaman=20)[0] != 0:
+        raise YhHata(f"ekip kipi için `{ekip.UZAK}` uzak deposu gerekir (git remote add {ekip.UZAK} <url>)")
+    _git(kok, "config", "--local", ANAHTAR, yeni, zaman=20)
+    from . import ayar as ayar_modulu
+    from . import kurulum, uretilen
+
+    a = ayar_modulu.yukle(kok)
+    degisen = [".gitignore"] if kurulum._durum_yok_say(a) else []  # MOT-EKP-2a: eski kurulumda `_durum/` izlenmesin
+    degisen += [d for d in uretilen.kur(a) if not d.startswith("git config")]  # MOT-EKP-2b: sürücü bu klonda da
+    ne = "dal açmaz, ana dalda yürür" if yeni == "ana" else "her madde yh/<makine>/<id> dalında, kapanınca PR"
+    ek = f" · commit'le: {', '.join(degisen)}" if degisen else ""
+    if a.durum_dizini.is_relative_to(a.kok):
+        durum = a.durum_dizini.relative_to(a.kok).as_posix()
+        if _git(kok, "ls-files", "--", durum, zaman=20)[1]:
+            ek += f" · `_durum/` hâlâ izleniyor: git rm -r --cached --quiet {durum}"
+    return f"ekip kipi: {yeni} · makine {ekip.makine_adi(kok)} · {ne}{ek}"
+
+
+def ana_dal(ayar: Ayar) -> str:
+    from .birlestir import ana_dal as yerel
+
+    return yerel(ayar) or "main"
+
+
+def _uzak_ana(ayar: Ayar) -> str:
+    return f"{ekip.UZAK}/{ana_dal(ayar)}"
+
+
+def kapali_mi(ayar: Ayar, id_: str, ref: str = "") -> bool:
+    """Madde `ref`te (öntanım `origin/<ana>`) `[x]` ya da `[-]` mi: harita notlarında `^id` satırı."""
+    harita = ayar.harita.resolve().relative_to(ayar.kok.resolve()).as_posix()
+    if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", id_.lower()):
+        return False
+    desen = r"^[[:space:]]*- \[[xX-]\] .*\^" + id_.lower() + r"[[:space:]]*$"
+    kod, cikti, _ = _git(ayar.kok, "grep", "-l", "-i", "-E", desen, ref or _uzak_ana(ayar), "--", harita, zaman=60)
+    return kod == 0 and bool(cikti)
+
+
+def temizle(ayar: Ayar, liste: list[ekip.Sahiplik]) -> tuple[list[ekip.Sahiplik], list[str]]:
+    """Ana dalda kapanmış maddelerin sahiplikleri (hangi makinenin olursa olsun) bırakılır. Döner: kalanlar, notlar."""
+    kalan, notlar = [], []
+    for s in liste:
+        if kapali_mi(ayar, s.id):
+            try:
+                ekip.birak(ayar.kok, s.id, zorla=True)
+                notlar.append(f"ekip: {s.id.upper()} ana dalda kapanmış, sahipliği bırakıldı ({s.makine})")
+                continue
+            except YhHata as hata:
+                notlar.append(f"ekip: {s.id.upper()} sahipliği bırakılamadı: {hata}"[:200])
+        kalan.append(s)
+    return kalan, notlar
+
+
+def hazirla(ayar: Ayar) -> tuple[list[ekip.Sahiplik], str]:
+    """Seçim öncesi: fetch + temizlik + uzak sahiplik listesi. Döner: (liste, DUR nedeni ya da "")."""
+    kod, _, e = _git(ayar.kok, "fetch", "--quiet", "--prune", ekip.UZAK)
+    if kod != 0:
+        return [], f"ekip: `git fetch {ekip.UZAK}` olmadı, sahiplik doğrulanamaz: {e[:160]}"
+    try:
+        liste = ekip.liste(ayar.kok)
+    except YhHata as e2:
+        return [], f"ekip: sahiplik listesi okunamadı: {e2}"[:200]
+    liste, _ = temizle(ayar, liste)
+    return liste, ""
+
+
+def dal_adi(ayar: Ayar, id_: str) -> str:
+    return f"yh/{ekip.makine_adi(ayar.kok)}/{id_.lower()}"
+
+
+def _temiz_mi(kok: Path) -> bool:
+    return not _git(kok, "status", "--porcelain", "--untracked-files=normal", zaman=60)[1]
+
+
+def on_kosul(ayar: Ayar) -> str:
+    """`uye` seçimden önce: çalışma ağacı temiz olmalı (dal değişecek), paralel yuva kapalı olmalı (ana kökte dal
+    değişirken iş ağaçları birleşemez). Döner: DUR nedeni ya da ""."""
+    if rol(ayar.kok) != "uye":
+        return ""
+    from .sahiplik import paralel_acik
+
+    if paralel_acik(ayar):
+        return "ekip: üye kipinde paralel yuva desteklenmez; tek ajanla koş (yh kos hiz 1)"
+    if not _temiz_mi(ayar.kok):
+        return "ekip: çalışma ağacı temiz değil; önceki işi commit'le ya da geri al (dal açılamaz)"
+    return ""
+
+
+def sahiplen(ayar: Ayar, id_: str, liste: list[ekip.Sahiplik]) -> str:
+    """Maddeyi bu makineye yazar. Zaten bizimse zamanı tazeler. Başkası önce davrandıysa `ekip.SahipVar`."""
+    biz = ekip.makine_adi(ayar.kok)
+    dal = dal_adi(ayar, id_) if rol(ayar.kok) == "uye" else ana_dal(ayar)
+    if any(s.id == id_.lower() and s.makine == biz for s in liste):
+        return ekip.devral(ayar.kok, id_, dal).dal
+    return ekip.al(ayar.kok, id_, dal).dal
+
+
+def dal_ac(ayar: Ayar, id_: str) -> str:
+    """`uye`: maddenin dalına geçer. Bu makinenin birleşmemiş işi varsa onun üstüne, yoksa `origin/<ana>`'dan.
+    Döner: not satırı. Olmazsa `YhHata` (çalışma ağacı eski hâlinde kalır)."""
+    kok, dal, uzak = ayar.kok, dal_adi(ayar, id_), _uzak_ana(ayar)
+    if _git(kok, "rev-parse", "--abbrev-ref", "HEAD", zaman=20)[1] == dal:
+        return f"ekip: dal {dal} (sürüyor)"
+    taban_ici = _git(kok, "merge-base", "--is-ancestor", "HEAD", uzak, zaman=30)[0] == 0
+    taban = uzak if taban_ici else "HEAD"
+    kod, _, e = _git(kok, "switch", "--quiet", "-C", dal, taban, zaman=60)
+    if kod != 0:
+        raise YhHata(f"ekip: {dal} dalı açılamadı: {e[:200]}")
+    if taban_ici:
+        return f"ekip: dal {dal} ← {uzak}"
+    kod, _, e = _git(kok, "merge", "--quiet", "--no-edit", uzak, zaman=120)
+    if kod != 0:
+        _git(kok, "merge", "--abort", zaman=60)
+        raise YhHata(f"ekip: {uzak} önceki işin üstüne birleşmedi (çakışma): {e[:160]}; elle çöz")
+    return f"ekip: dal {dal} ← önceki iş + {uzak}"
+
+
+def _gh_pr(ayar: Ayar, dal: str, baslik: str, govde: str) -> str:
+    if not shutil.which("gh"):
+        return f"gh yok: PR'ı elle aç ({dal} → {ana_dal(ayar)})"
+    r = subprocess.run(
+        ["gh", "pr", "list", "--head", dal, "--state", "open", "--json", "url", "--jq", ".[0].url"],
+        cwd=ayar.kok, capture_output=True, text=True, encoding="utf-8", errors="replace", stdin=subprocess.DEVNULL,
+        timeout=AG_ZAMANI, check=False,
+    )
+    if r.returncode == 0 and r.stdout.strip():
+        return f"PR güncellendi: {r.stdout.strip()}"
+    r = subprocess.run(
+        ["gh", "pr", "create", "--base", ana_dal(ayar), "--head", dal, "--title", baslik, "--body", govde],
+        cwd=ayar.kok, capture_output=True, text=True, encoding="utf-8", errors="replace", stdin=subprocess.DEVNULL,
+        timeout=AG_ZAMANI, check=False,
+    )
+    if r.returncode != 0:
+        return f"PR açılamadı ({(r.stderr or r.stdout).strip()[:160]}); elle aç: {dal} → {ana_dal(ayar)}"
+    return f"PR açıldı: {r.stdout.strip().splitlines()[-1] if r.stdout.strip() else dal}"
+
+
+def kapat(ayar: Ayar, id_: str, kod: str, baslik: str, kutu: str) -> list[str]:
+    """Kayıttan sonra (3b). `kutu` maddenin son hâli. Döner: kişiye gösterilecek satırlar."""
+    r = rol(ayar.kok)
+    if not r:
+        return []
+    if kutu in (" ", "?"):  # döndü: başka makine alabilsin
+        try:
+            ekip.birak(ayar.kok, id_)
+            return [f"ekip: {kod} döndü, sahiplik bırakıldı"]
+        except YhHata as hata:
+            return [f"ekip: {kod} sahipliği bırakılamadı: {hata}"[:200]]
+    if kutu not in ("x", "-"):
+        return []
+    if r == "ana":
+        return [f"ekip: {kod} kapandı; sahiplik push edilince bir sonraki seçimde kalkar"]
+    dal = dal_adi(ayar, id_)
+    if _git(ayar.kok, "rev-parse", "--abbrev-ref", "HEAD", zaman=20)[1] != dal:
+        return [f"ekip: {kod} kapandı ama {dal} dalında değiliz; commit / PR yapılmadı"]
+    satirlar = []
+    _git(ayar.kok, "add", "-A", zaman=60)
+    if _git(ayar.kok, "diff", "--cached", "--quiet", zaman=60)[0] != 0:
+        k, _, e = _git(ayar.kok, "commit", "--quiet", "-m", f"yh ekip: {kod} {baslik}", zaman=120)
+        if k != 0:
+            return [f"ekip: {kod} commit olmadı: {e[:200]}"]
+        satirlar.append(f"ekip: {kod} commit'lendi ({dal})")
+    k, _, e = _git(ayar.kok, "push", "--quiet", "-u", ekip.UZAK, f"{dal}:{dal}")
+    if k != 0:
+        return [*satirlar, f"ekip: {dal} itilemedi: {e[:200]}; sonra: git push -u {ekip.UZAK} {dal}"]
+    satirlar.append(f"ekip: {dal} itildi")
+    govde = f"yh ekip kipi: {kod} {baslik}\n\nMakine: {ekip.makine_adi(ayar.kok)}. Ana makinede `yh ekip al` sınar."
+    satirlar.append("ekip: " + _gh_pr(ayar, dal, f"{kod} {baslik}", govde))
+    return satirlar
+
+
+# --- MOT-EKP-4a: ana makinede `yh ekip al`: açık ekip dalları, sınama, kişi onayıyla birleştirme ---------------------
+SINA_ZAMANI = 1800
+
+
+@dataclass
+class EkipDali:
+    dal: str  # uzak dal adı, ör. yh/laptop/mot-ekp-3a
+    commit: int  # ana dalda olmayan commit sayısı
+    son: str  # son commit iletisi
+    cakisma: list[str]  # sürücülerle birleşmede çakışan dosyalar (boş = temiz)
+
+
+def dallar(ayar: Ayar, getir: bool = True) -> list[EkipDali]:
+    """`origin/yh/*/*` dallarından ana dala henüz girmemiş olanlar."""
+    if getir:
+        kod, _, e = _git(ayar.kok, "fetch", "--quiet", "--prune", ekip.UZAK)
+        if kod != 0:
+            raise YhHata(f"ekip al: `git fetch {ekip.UZAK}` olmadı: {e[:160]}")
+    ana = ana_dal(ayar)
+    _, cikti, _ = _git(ayar.kok, "for-each-ref", "--format=%(refname:short)", f"refs/remotes/{ekip.UZAK}/yh/*/*")
+    sonuc = []
+    for ref in cikti.splitlines():
+        sayi = _git(ayar.kok, "rev-list", "--count", f"{ana}..{ref}", zaman=30)[1]
+        if not sayi.isdigit() or int(sayi) == 0:
+            continue
+        son = _git(ayar.kok, "log", "-1", "--format=%s", ref, zaman=30)[1]
+        kod, agac, _ = _git(ayar.kok, "merge-tree", "--write-tree", "--name-only", "--no-messages", ana, ref, zaman=60)
+        cakisma = agac.splitlines()[1:] if kod == 1 else ([] if kod == 0 else ["(sınanamadı)"])
+        sonuc.append(EkipDali(ref.split("/", 1)[1], int(sayi), son, cakisma))
+    return sonuc
+
+
+def dallar_metni(liste: list[EkipDali]) -> str:
+    if not liste:
+        return "ekip al: birleşmeyi bekleyen ekip dalı yok"
+    satirlar = [f"ekip al: {len(liste)} dal bekliyor"]
+    for d in liste:
+        durum = "temiz" if not d.cakisma else "ÇAKIŞMA: " + ", ".join(d.cakisma[:5])
+        satirlar.append(f"- {d.dal} · {d.commit} commit · {d.son[:80]} · {durum}")
+    satirlar.append("Sına: yh ekip al sina <dal> · birleştir (kişi onayıyla): yh ekip al birlestir <dal>")
+    return "\n".join(satirlar)
+
+
+def _bul(ayar: Ayar, dal: str) -> EkipDali:
+    for d in dallar(ayar):
+        if d.dal == dal:
+            return d
+    raise YhHata(f"ekip al: {dal} bekleyen ekip dalları arasında yok (yh ekip al)")
+
+
+def sina(ayar: Ayar, dal: str, calistir: Callable[[str, Path], tuple[int, str]] | None = None) -> str:
+    """Dal ana dala birleşmiş hâliyle geçici iş ağacında test edilir; ana kök değişmez."""
+    import tempfile
+
+    from .kos import _test_komutu, tam_takim_ozeti
+
+    d = _bul(ayar, dal)
+    if d.cakisma:
+        return f"ekip al: {dal} çakışıyor ({', '.join(d.cakisma[:5])}); önce laptopta {ana_dal(ayar)} ile birleştirilmeli"
+    komut = _test_komutu(ayar)
+    if not komut:
+        return f"ekip al: {dal} temiz birleşir; `[tarif] test` yok, test koşulmadı"
+    with tempfile.TemporaryDirectory(prefix="yh-ekip-al-", ignore_cleanup_errors=True) as gecici:
+        agac = Path(gecici) / "agac"
+        kod, _, e = _git(ayar.kok, "worktree", "add", "--quiet", "--detach", str(agac), ana_dal(ayar), zaman=300)
+        if kod != 0:
+            raise YhHata(f"ekip al: geçici iş ağacı açılamadı: {e[:200]}")
+        try:
+            kod, _, e = _git(agac, "merge", "--quiet", "--no-edit", f"{ekip.UZAK}/{dal}", zaman=300)
+            if kod != 0:
+                return f"ekip al: {dal} geçici ağaçta birleşmedi: {e[:200]}"
+            kod, cikti = (calistir or _komut_calistir)(komut, agac)
+        finally:
+            _git(ayar.kok, "worktree", "remove", "--force", str(agac), zaman=120)
+    oz = tam_takim_ozeti(cikti)
+    sonuc = "geçti" if kod == 0 else "KIRIK"
+    dusen = f" · düşen: {', '.join(oz['dusen'][:5])}" if oz.get("dusen") else ""
+    return f"ekip al: {dal} birleşik hâlde test {sonuc} · {oz['test']} test, {oz['basarisiz']} başarısız{dusen}"
+
+
+def _komut_calistir(komut: str, dizin: Path) -> tuple[int, str]:
+    import os
+
+    ortam = {**os.environ, "PYTHONPATH": str(dizin / "motor"), "PYTHONIOENCODING": "utf-8", "YH_TARAYICI": "0"}
+    try:
+        r = subprocess.run(
+            komut, cwd=dizin, shell=True, capture_output=True, text=True, encoding="utf-8", errors="replace",
+            stdin=subprocess.DEVNULL, timeout=SINA_ZAMANI, env=ortam, check=False,
+        )
+    except subprocess.TimeoutExpired:
+        return 124, f"zaman aşımı ({SINA_ZAMANI} sn)"
+    return r.returncode, r.stdout + r.stderr
+
+
+def birlestir(ayar: Ayar, dal: str) -> str:
+    """Kişi onayıyla (komutu kişi verir): ana dalda `merge --no-ff`, üretilen notlar yeniden yazılır ve commit'lenir.
+    Push kişiye kalır (`yh push`)."""
+    from . import gorunum
+
+    ana = ana_dal(ayar)
+    if _git(ayar.kok, "rev-parse", "--abbrev-ref", "HEAD", zaman=20)[1] != ana:
+        raise YhHata(f"ekip al: önce {ana} dalına geç")
+    if not _temiz_mi(ayar.kok):
+        raise YhHata("ekip al: çalışma ağacı temiz değil; önce commit'le")
+    d = _bul(ayar, dal)
+    if d.cakisma:
+        raise YhHata(f"ekip al: {dal} çakışıyor ({', '.join(d.cakisma[:5])}); birleştirilmedi")
+    kod, _, e = _git(ayar.kok, "merge", "--quiet", "--no-ff", "-m", f"yh ekip al: {dal}", f"{ekip.UZAK}/{dal}", zaman=300)
+    if kod != 0:
+        _git(ayar.kok, "merge", "--abort", zaman=60)
+        raise YhHata(f"ekip al: {dal} birleşmedi, geri alındı: {e[:200]}")
+    gorunum.uret(ayar)
+    _git(ayar.kok, "add", "-A", "--", ayar.harita.relative_to(ayar.kok).as_posix(), zaman=60)
+    ek = ""
+    if _git(ayar.kok, "diff", "--cached", "--quiet", zaman=30)[0] != 0:
+        _git(ayar.kok, "commit", "--quiet", "-m", "yh: harita notları (ekip al)", zaman=120)
+        ek = " · üretilen notlar yenilendi"
+    return f"ekip al: {dal} → {ana} birleşti ({d.commit} commit){ek} · push: yh push uygula (sahiplik push sonrası kalkar)"
