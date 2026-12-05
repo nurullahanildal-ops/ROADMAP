@@ -1,16 +1,15 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %96 (890 / 924 yaprak) · güncellendi 2026-12-05T09:07:39+03:00
+yol-haritasi · %96 (891 / 924 yaprak) · güncellendi 2026-12-05T09:16:42+03:00
 
-▶ **[[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-15b|MOT-DVR-15b]]** Güvene göre öneri · sırada
-  Motor › Devralma metodolojisi (2. parça) › 15 › 15b
+▶ **[[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-16a|MOT-DVR-16a]]** Tarjan · sırada
+  Motor › Devralma metodolojisi (2. parça) › 16 › 16a
 
 ## Sırada
 
-1. [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-15b|MOT-DVR-15b]] Güvene göre öneri
-2. [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-16a|MOT-DVR-16a]] Tarjan
-3. [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-18a|MOT-DVR-18a]] Davranış testi önce
+1. [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-16a|MOT-DVR-16a]] Tarjan
+2. [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-18a|MOT-DVR-18a]] Davranış testi önce
 
 ## Kişi kararı bekliyor
 
@@ -42,4 +41,4 @@ yol-haritasi · %96 (890 / 924 yaprak) · güncellendi 2026-12-05T09:07:39+03:00
 - [[S-0088 yh kos teşhis (bağımlılık) MOT-KOS-119 kodu kendi]] (engel)
 - [[S-0089 Skill önerisi «ekl-kur» iş türü tekrarlıyor]] (skill)
 
-Biten / iptal yaprak: 905
+Biten / iptal yaprak: 906

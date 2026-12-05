@@ -58,7 +58,7 @@ kod: MOT-DVR
     - oncelik:: P2
     - kanit:: test 166/166 (sorgu testleri, 2 yeni); dosya: motor/yolharitasi/sorgu_paket.py (guven 0–100, 80 altı belirsiz listesine; alan hiç yoksa geçer). ruff temiz; mypy koşamadı: Uygulama Denetimi engeli os error 4551
     - bulunan:: 1/1
-- [ ] **15** Ölü kod güvenli tarafta [id:: mot-dvr-15] ^mot-dvr-15
+- [x] **15** Ölü kod güvenli tarafta [id:: mot-dvr-15] ^mot-dvr-15
   - kaynak:: [[F-0071 Devralmada bulgu güveni ve bağımsız denetim]]
   - dosyalar:: motor/yolharitasi/toplama_olu.py, motor/yolharitasi/toplama_oneri.py, motor/yolharitasi/yarim.py, tests/test_toplama_olu.py
   - efor:: sonnet-medium
@@ -67,11 +67,12 @@ kod: MOT-DVR
     - efor:: sonnet-medium
     - oncelik:: P3
     - kanit:: test 35/35 (tests.test_toplama_olu, test_toplama_uygula, test_yarim_topla; 2 yeni test); dosya: motor/yolharitasi/toplama_olu.py (dinamik_iz: ad dizgede / yapılandırma-şablonda geçerse iz yazılır, güven 40 düşer). ruff temiz; mypy koşamadı: Uygulama Denetimi engeli os error 4551
-  - [ ] **15b** Güvene göre öneri [id:: mot-dvr-15b] [dependsOn:: mot-dvr-15a] ^mot-dvr-15b
+  - [x] **15b** Güvene göre öneri [id:: mot-dvr-15b] [dependsOn:: mot-dvr-15a] ^mot-dvr-15b
     - kaynak:: [[F-0071 Devralmada bulgu güveni ve bağımsız denetim]]
     - sade:: yüksek güven ve izsiz kalem arşivle_sil, öteki sor; TODO hasadına HACK eklenir
     - efor:: sonnet-medium
     - oncelik:: P3
+    - kanit:: test 54/54 (toplama_uygula, eklenti, yarim, toplama_oneri); önceki 478 testlik ilgili koşuda çıkan 2 eski beklenti düzeltildi; ruff temiz; mypy koşulamadı (Uygulama Denetimi os error 4551). ölü kod: güven>=80 ve izsiz arşivle_sil, öteki kişiye; TODO hasadına HACK
 - [ ] **16** Modül düzeyi döngü [id:: mot-dvr-16] ^mot-dvr-16
   - kaynak:: [[F-0071 Devralmada bulgu güveni ve bağımsız denetim]]
   - dosyalar:: motor/yolharitasi/mimari.py, tests/test_mimari.py
