@@ -11,14 +11,17 @@ MOT-BAS-10d ile girer.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Any
+from types import SimpleNamespace
+from typing import Any, cast
 
 from .ayar import Ayar
 from .bicim import not_ayristir, not_yaz
+from .harita import Harita
 from .hata import YhHata
 
 MERKEZ_GIREN = 5  # en az bu kadar modülün içe aktardığı modül "merkez"
 BUYUK_SATIR = 800  # bu satırın üstü "büyük modül"
+DONGU_SINIR = 5  # işaretlerde en çok bu kadar modül döngüsü
 YIGILMA = 0.7  # kod satırlarının bu oranından çoğu tek dalda: yığılma
 KONU = "mimari"
 
@@ -38,6 +41,7 @@ class Ozet:
     isaretler: list[str] = field(default_factory=list)
     kart: Any = None
     dongu_kaniti: dict[tuple[str, str], str] = field(default_factory=dict)  # döngü → içe aktarma `dosya:satır`
+    modul_donguleri: list[tuple[list[str], int, str]] = field(default_factory=list)  # (yol A…A, grup boyu, kanıt)
 
 
 def amac(ayar: Ayar) -> tuple[str, str]:
@@ -97,6 +101,7 @@ def ozet(ayar: Ayar) -> Ozet:
     o = Ozet(a, ak, str(kh.get("kaynak", "")), dallar, yonler, donguler, merkez, buyuk, sicak, kararlar)
     o.kart = mimari_karti(ayar)
     o.dongu_kaniti = {d: _dongu_kaniti(ayar, moduller, dal, d) for d in donguler}
+    o.modul_donguleri = _modul_donguleri(ayar, moduller, dal)
     o.isaretler = isaretler(o, KOK)
     return o
 
@@ -114,6 +119,43 @@ def _dongu_kaniti(ayar: Ayar, moduller: dict[str, Any], dal: dict[str, str], don
     return ""
 
 
+def _tarjan(kenar: dict[str, list[str]]) -> list[list[str]]:
+    """Güçlü bağlı döngü grupları: `harita.Harita`nın Tarjan'ı, madde ağı yerine verilen ağla."""
+    ag = SimpleNamespace(_dongu=None, _dongu_listesi=[], kenarlar=lambda: kenar)
+    Harita._dongu_hesapla(cast(Harita, ag))
+    return cast("list[list[str]]", ag._dongu_listesi)
+
+
+def _en_kisa_dongu(kenar: dict[str, list[str]], grup: list[str]) -> list[str]:
+    """Grubun ilk modülünden kendine dönen en kısa içe aktarma yolu (A, B, C, A)."""
+    bas, icinde = grup[0], set(grup)
+    kuyruk = [[bas]]
+    gorulen: set[str] = set()
+    for yol in kuyruk:  # kuyruk gezilirken büyür: genişlik öncelikli
+        for w in kenar[yol[-1]]:
+            if w == bas:
+                return [*yol, bas]
+            if w in icinde and w not in gorulen:
+                gorulen.add(w)
+                kuyruk.append([*yol, w])
+    return []
+
+
+def _modul_donguleri(ayar: Ayar, moduller: dict[str, Any], dal: dict[str, str]) -> list[tuple[list[str], int, str]]:
+    """Modül (dosya) içe aktarma ağındaki döngüler. İki dal arasındaki ikili döngü dal döngüsünde zaten var: yinelenmez."""
+    from .kesif import import_satiri
+
+    kenar = {g: sorted({h for h in v.get("import", []) if h in moduller and h != g}) for g, v in sorted(moduller.items())}
+    sonuc = []
+    for grup in sorted(_tarjan(kenar)):
+        if len(grup) == 2 and dal[grup[0]] != dal[grup[1]]:
+            continue
+        yol = _en_kisa_dongu(kenar, grup)
+        satir = import_satiri(ayar, yol[0], {yol[1]})
+        sonuc.append((yol, len(grup), f"{yol[0]}:{satir}" if satir else ""))
+    return sonuc
+
+
 def isaretler(o: Ozet, kok: str = ".") -> list[str]:
     """Kanıtlı işaretler: değerlendirmenin dayanağı. Hüküm değil; Claude amaçla tartıp öneriye çevirir."""
     st: list[str] = []
@@ -123,6 +165,11 @@ def isaretler(o: Ozet, kok: str = ".") -> list[str]:
         st.append(f"amaç {o.amac_kaynak[:-9]} tahmini: kişi doğrulamadan öneri kesinleşmez (yh yarim amac --sor, MOT-BAS-2b)")
     for x, y in o.donguler:
         st.append(f"döngü: {x} ↔ {y} birbirini içe aktarıyor (katman sınırı belirsiz)")
+    for yol, boy, kanit in o.modul_donguleri[:DONGU_SINIR]:
+        ek = f" (grupta {boy} modül)" if boy > len(yol) - 1 else ""
+        st.append(f"döngü (modül): {' → '.join(yol)}{ek}" + (f" · {kanit}" if kanit else ""))
+    if len(o.modul_donguleri) > DONGU_SINIR:
+        st.append(f"döngü (modül): {len(o.modul_donguleri) - DONGU_SINIR} grup daha")
     toplam = sum(s for _, _, s in o.dallar)
     if len(o.dallar) > 1 and toplam and o.dallar[0][2] / toplam > YIGILMA:
         y, _, s = o.dallar[0]
