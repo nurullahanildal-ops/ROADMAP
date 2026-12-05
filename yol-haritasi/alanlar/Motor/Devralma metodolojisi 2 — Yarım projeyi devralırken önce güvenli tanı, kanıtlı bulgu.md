@@ -96,14 +96,15 @@ kod: MOT-DVR
     - secenek:: Ben elle eklerim
     - secenek:: Eklenmesin, denetçi ajandan vazgeçilsin
     - oneri:: Ana oturum eklesin (izin veriyorum)
-- [ ] **18** Karakterizasyon testi kuralı [id:: mot-dvr-18] ^mot-dvr-18
+- [x] **18** Karakterizasyon testi kuralı [id:: mot-dvr-18] ^mot-dvr-18
   - kaynak:: [[F-0071 Devralmada bulgu güveni ve bağımsız denetim]]
   - dosyalar:: motor/yolharitasi/yenisira.py, skills/yh/reference/kos.md, tests/test_yenisira.py
   - efor:: sonnet-medium
-  - [ ] **18a** Davranış testi önce [id:: mot-dvr-18a] ^mot-dvr-18a
+  - [x] **18a** Davranış testi önce [id:: mot-dvr-18a] ^mot-dvr-18a
     - kaynak:: [[F-0071 Devralmada bulgu güveni ve bağımsız denetim]]
     - efor:: sonnet-medium
     - oncelik:: P3
+    - kanit:: test 291/291 (1 atlandı; test_yenisira + bağlı modüller) · ruff temiz · mypy 154 dosya temiz (uvx --from mypy python -m mypy) · dosya: motor/yolharitasi/yenisira.py, tests/test_yenisira.py, skills/yh/reference/kos.md
 - [ ] **19** Büyük işte bağımsız gözden geçirme [id:: mot-dvr-19] [dependsOn:: mot-dvr-17] ^mot-dvr-19
   - kaynak:: [[F-0071 Devralmada bulgu güveni ve bağımsız denetim]]
   - dosyalar:: motor/yolharitasi/kos.py, motor/yolharitasi/islem.py, tests/test_kos_denetim.py

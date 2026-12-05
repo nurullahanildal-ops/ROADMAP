@@ -1,14 +1,9 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %96 (893 / 925 yaprak) · güncellendi 2026-12-05T09:21:27+03:00
+yol-haritasi · %96 (894 / 925 yaprak) · güncellendi 2026-12-05T09:27:32+03:00
 
-▶ **[[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-18a|MOT-DVR-18a]]** Davranış testi önce · sırada
-  Motor › Devralma metodolojisi (2. parça) › 18 › 18a
-
-## Sırada
-
-1. [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-18a|MOT-DVR-18a]] Davranış testi önce
+▶ Sırada hazır madde yok.
 
 ## Kişi kararı bekliyor
 
@@ -40,4 +35,4 @@ yol-haritasi · %96 (893 / 925 yaprak) · güncellendi 2026-12-05T09:21:27+03:00
 - [[S-0088 yh kos teşhis (bağımlılık) MOT-KOS-119 kodu kendi]] (engel)
 - [[S-0089 Skill önerisi «ekl-kur» iş türü tekrarlıyor]] (skill)
 
-Biten / iptal yaprak: 908
+Biten / iptal yaprak: 909
