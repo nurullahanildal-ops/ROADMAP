@@ -79,6 +79,13 @@ def kapanmis(ayar: Ayar, oturum: str, olaylar: list[dict[str, Any]], saat: Calla
     return saat() - son > sn
 
 
+def oturum_kapat(ayar: Ayar, oturum: str, mid: str, neden: str) -> None:
+    """Oturumu dışarıdan kapanmış sayar (MOT-KOS-112: düşen uzak iş `SessionEnd` yazamaz); aynı oturum adı sonra yeniden
+    olay yazarsa açık sayılır."""
+    if oturum:
+        olay.yaz(ayar.durum_dizini, KAPANDI, oturum=oturum, id=mid or None, neden=neden)
+
+
 def _ortak_yol(a: list[str], b: list[str]) -> str | None:
     for x in a:
         xx = x.strip("/").lstrip("./")

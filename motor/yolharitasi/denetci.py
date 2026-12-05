@@ -294,7 +294,8 @@ def saglik_turu(
     ({tur, kod, neden, sonuc}).
 
     - ölü işçi: yuvanın işçi pid'i (yoksa yuvayı açan sürücü pid'i) yaşamıyor → yuva boşalır, madde `[ ]`.
-    - düşen uzak iş (MOT-KOS-104d, `uzak_turu`): işçi durdurulur, madde `paralel:: hayir` (yerelde tek başına).
+    - düşen uzak iş (MOT-KOS-104d, `uzak_turu`): işçi durdurulur, yuva oturumu kapanır, madde `paralel:: hayir`
+      (yerelde tek başına).
     - süresi aşan yuva: `YUVA_SURE` boyunca adım yok → işçi durdurulur, yuva boşalır, madde `[ ]`.
     - kilit artığı: sahibi ölü (ya da pid'siz ve eski) harita / arşiv kilidi silinir.
     - bayat iş ağacı: canlı yuvası olmayan, işareti eskimiş ağaç kalkar (commit'siz işi olan kalır); maddesi `[ ]`.
@@ -327,6 +328,8 @@ def saglik_turu(
         if k in dusen:
             _yerelde_tek(ayar, kod)  # durdurmadan önce: sürücü yeniden seçerken kural hazır olsun
             durdur(isci)
+            # MOT-KOS-112: sahiplik kilidi `oturum_sn` beklemeden açılır (durdurduktan sonra: geç olay kapanışı bozmasın)
+            sahiplik.oturum_kapat(ayar, str(yk.get("oturum") or ""), str(yk.get("id") or ""), dusen[k])
             if kod in korunan:  # yuvayı sürücünün kendi bitişi boşaltır
                 yasayan_yuva.add(kod)
                 kayit("uzak_dustu", kod, dusen[k], "işçi durduruldu, iş yerelde tek başına")
