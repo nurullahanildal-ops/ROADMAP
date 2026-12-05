@@ -1,7 +1,7 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %97 (911 / 936 yaprak) · güncellendi 2026-12-05T18:33:00+03:00
+yol-haritasi · %97 (911 / 936 yaprak) · güncellendi 2026-12-05T18:33:07+03:00
 
 ▶ **[[Düzen 2#^mot-dzn-2b-4|MOT-DZN-2b-4]]** Taşı komutuna --bagli seçeneği · sırada
   Motor › Düzen — her madde yerli yerinde (2. parça) › 2 › 2b › 2b-4
