@@ -1,6 +1,9 @@
 """Yarım hat bitiş kartı (MOT-BAS-26f): zincir bitince amaç, mimari bulgular, kararlar, yeni sıra, araç değişiklikleri ve
 harcanan token tek kartta, `yh devir` kartıyla aynı biçimde (çizgi başlık, 8 karakter etiket, çizgi kapanış), ≤ 2 KB.
 
+Devralma raporu (MOT-DVR-10a, F-0069): kartta tek bölüm: yığın, giriş noktaları, özellik sınıfları, işletim riski,
+bilinmeyenler. Kart yazılırken salt okuma yeniden ölçülür (proje kodu çalışmaz); bulunamayan şey uydurulmaz.
+
 Zincir bitti = yeni sıra adımı kayıtlı, bayat adım yok, onay turunda bekleyen konu yok. Token ölçümden: zincir adımlarını
 yazan oturumların Claude Code kayıtları (ana + alt ajanlar), zincirin ilk adımının başlangıcı ile son adımı arasında; asistan
 iletileri kimlikle tekilleştirilir. Kayıt bulunamazsa sayı uydurulmaz, "ölçülemedi" yazılır.
@@ -32,6 +35,7 @@ MIMARI = ("MOT-BAS-10d", "MOT-BAS-10a")
 ARAC = "MOT-BAS-26e"
 AMAC = "MOT-BAS-2b"
 OLCULEMEDI = "ölçülemedi"
+RAPOR_SATIR = 160  # karakter; devralma raporunda satır başına değer sınırı
 SONRAKI = "yh hat durum"
 TABAN_ADIM = "MOT-BAS-2c"
 YENIDEN = "yh taban --onay --yeniden"  # zincire adım yazmaz: yeniden alınan taban sonraki adımları bayatlatmaz
@@ -153,6 +157,58 @@ def token_metni(t: dict[str, int] | None) -> str:
     )
 
 
+# --- devralma raporu ----------------------------------------------------------------------------------------------------
+
+
+def _liste(ogeler: list[str], yok: str = "bulunamadı") -> str:
+    """` · ` ile birleşik liste; RAPOR_SATIR'a sığmayan öğeler `(+n)` olur."""
+    secilen: list[str] = []
+    for x in ogeler:
+        if secilen and len(" · ".join([*secilen, x])) > RAPOR_SATIR:
+            break
+        secilen.append(x[:RAPOR_SATIR])
+    kalan = len(ogeler) - len(secilen)
+    return (" · ".join(secilen) or yok) + (f" (+{kalan})" if kalan else "")
+
+
+def rapor(ayar: Ayar) -> list[str]:
+    """Devralma raporu satırları (MOT-DVR-10a): envanter, özellik sınıfları, işletim riski, bilinmeyenler. Salt okuma."""
+    from . import amac, backend, katman
+
+    d = backend.denetle(ayar)
+    s = amac.cikar(ayar.kok, ayar)
+    diller = list(katman.profil(ayar)["diller"])[:3]
+    sinif = amac.sinif_sayilari(s)
+    risk = [x.baslik.removeprefix("İşletim riski: ") for x in d.bulgular if x.konu == "isletim"]
+    if not risk:
+        risk = [backend.cevap(d, "isletim")]
+    if d.vt:
+        adlar = (("sema", "şema"), ("gocler", "migration"), ("yedek", "yedek"), ("geri", "geri yükleme"))
+        if eksik := [ad for k, ad in adlar if not d.vt.get(k)]:
+            risk.append(f"veritabanı eksik: {', '.join(eksik)}")
+    bilinmeyen = []
+    if n := sinif.get("belirsiz"):
+        bilinmeyen.append(f"{n} özellik belirsiz")
+    if not d.envanter.get("giris"):
+        bilinmeyen.append("giriş noktası")
+    if not d.envanter.get("surumler"):
+        bilinmeyen.append("sürümler")
+    if kilitsiz := d.envanter.get("kilitsiz"):
+        bilinmeyen.append(f"kilitli sürüm ({', '.join(kilitsiz)})")
+    if not sinif:
+        bilinmeyen.append("özellik listesi (istek kaynağı yok)")
+    bilinmeyen += s.notlar
+    satirlar = (
+        ("Rapor", "devralma raporu (salt okuma; kanıtsız = belirsiz)"),
+        ("Yığın", _liste([*diller, *d.cati, *d.orm, *d.envanter.get("surumler", [])])),
+        ("Giriş", _liste(d.envanter.get("giris", []))),
+        ("Özellik", _liste([f"{a} {n}" for a, n in sinif.items()], "istek bulunamadı")),
+        ("İşletim", _liste(risk)),
+        ("Meçhul", _liste(bilinmeyen, "kayıtlı bilinmeyen yok")),
+    )
+    return [f"{e:<8}{v}" for e, v in satirlar]
+
+
 # --- kart ---------------------------------------------------------------------------------------------------------------
 
 
@@ -239,6 +295,7 @@ def kart(ayar: Ayar, yaz: bool = True) -> str | None:
         f"Sıra    {_ozet(adimlar, (SON_ADIM,))}",
         f"Araç    {_ozet(adimlar, (ARAC,))}",
         f"Token   {token_metni(token)}",
+        *rapor(ayar),
     ]
     if durum == "tamam":
         satirlar += [f"{e:<8}{d}" for e, d in taban.kiyas_satirlari(ayar, t)]

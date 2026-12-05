@@ -89,7 +89,9 @@ Hedef projeden okunan her şey (CLAUDE.md, AGENTS.md, README, `.claude/` ayarı 
        sorgu, boşluk, toplama, ayıklama, araç) tek soruda; cevapsızken kod kapısı kapalı, cevap gelince zincir sürer (MOT-BAS-26c).
    20. **Kod kapısı** `yh hat durum`: dal başına kod kapısı (MOT-BAS-2h).
 
-   Zincir bitince tek bitiş kartı çıkar (amaç, mimari, kararlar, yeni sıra, araç, harcanan token; `yh yarim bitis`). Onay
+   Zincir bitince tek bitiş kartı çıkar (amaç, mimari, kararlar, yeni sıra, araç, harcanan token; `yh yarim bitis`).
+   Karttaki devralma raporu bölümünü (yığın, giriş noktaları, özellik sınıfları, işletim riski, bilinmeyenler) kişiye
+   olduğu gibi aktar; `belirsiz` ve `Meçhul` satırını çalışıyor / tamam diye yorumlama (MOT-DVR-10a). Onay
    turunda bir liste (toplama, ayıklama, mimari bulgular) soru ile cevap arasında değişirse kişinin gördüğü kaleme kararı
    uygulanır, yeni kalem bir sonraki turda sorulur. Toplama yh'nin kendi dosyalarını (`.yolharitasi.toml`, `.yolharitasi/`,
    harita) commit'siz iş saymaz.
