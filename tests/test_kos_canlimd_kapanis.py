@@ -2,15 +2,22 @@
 
 from __future__ import annotations
 
+import json
 import os
 import shutil
+import subprocess
 import tempfile
+import time
 import unittest
+from pathlib import Path
 from typing import Any
 from unittest import mock
 
 from tests.ornek import KasaTesti
 from yolharitasi import islem, kos, olay, yuva
+
+EXT = Path(__file__).resolve().parent.parent / "eklenti" / "yh-harita" / "extension.js"
+NODE = shutil.which("node")
 
 
 class KosCanliMdKapanisTesti(KasaTesti):
@@ -84,6 +91,57 @@ class KosCanliMdKapanisTesti(KasaTesti):
         self.assertEqual(self.ilk(), f"# Şimdi yürüyen: {a.kod} · {b.kod}")
         yuva.kapat(self.ayar, 1, lambda: 103.0)
         self.assertEqual(self.ilk(), f"# Şimdi yürüyen: {b.kod}")
+
+
+@unittest.skipUnless(NODE, "node yok")
+class EklentiBayatNotTesti(unittest.TestCase):
+    """MOT-KOS-114b: kos_canli.json yokken ya da bayatken CANLI.md canlı sayılmaz, "son yürüyen" gösterilir."""
+
+    BAYAT = "# Şimdi yürüyen: A-1\n\nBaşlık\n\nyer\n\n## Adımlar\n\n"
+
+    def setUp(self) -> None:
+        self.kok = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, self.kok, True)
+        self.d = self.kok / "yol-haritasi" / "_durum"
+        self.d.mkdir(parents=True)
+
+    def durum(self, notu: str, kayit: dict[str, Any] | None = None) -> tuple[dict[str, Any], str]:
+        (self.d / "CANLI.md").write_text(notu, encoding="utf-8")
+        if kayit is not None:
+            (self.d / "kos_canli.json").write_text(json.dumps(kayit), encoding="utf-8")
+        betik = ("const e=require(process.argv[1]),n=Number(process.argv[3]);const c=e.canliDurum(process.argv[2],n);"
+                 "process.stdout.write(JSON.stringify([c,e.kenarCanli(c,{},n)]))")
+        r = subprocess.run([NODE or "node", "-e", betik, str(EXT), str(self.kok), str(time.time())],
+                           capture_output=True, encoding="utf-8", timeout=60)
+        assert r.returncode == 0, r.stderr
+        c, kenar = json.loads(r.stdout)
+        return c, kenar
+
+    def test_json_yokken_kapanmis_not(self) -> None:
+        c, kenar = self.durum("# Son yürüyen: A-1 — bitti 10:05:00 (DUR kapı: kişi)\n\nBaşlık\n")
+        self.assertFalse(c["canli"])
+        self.assertEqual((c["sonKod"], c["sonSaat"], c["sonNeden"]), ("A-1", "10:05:00", "DUR kapı: kişi"))
+        self.assertIn("Son yürüyen: A-1 — bitti 10:05 (kapı: kişi)", kenar)
+
+    def test_bayat_dosya_canli_sayilmaz(self) -> None:
+        t = time.time()
+        c, kenar = self.durum(self.BAYAT, {"guncelleme": t - 99999, "surucu": {"pid": 999999}, "madde": {"kod": "A-1"}})
+        self.assertFalse(c["canli"])
+        self.assertEqual(c["sonKod"], "A-1")
+        self.assertIn("bayat", c["sonNeden"])
+        self.assertIn("Son yürüyen: A-1", kenar)
+
+    def test_paralel_kapanmis_notun_butun_kodlari(self) -> None:
+        c, _ = self.durum("# Son yürüyen: A-1 · A-2 — bitti 10:05:00 (yuva boşaldı)\n\nçalışan ajan yok\n")
+        self.assertEqual(c["sonKod"], "A-1 · A-2")
+
+    def test_canliyken_son_yuruyen_bos(self) -> None:
+        t = time.time()
+        kayit = {"guncelleme": t, "surucu": {"pid": os.getpid()}, "madde": {"kod": "A-1", "baslangic": t}}
+        c, kenar = self.durum(self.BAYAT, kayit)
+        self.assertTrue(c["canli"])
+        self.assertEqual(c["sonKod"], "")
+        self.assertNotIn("Son yürüyen", kenar)
 
 
 if __name__ == "__main__":
