@@ -1484,6 +1484,8 @@ aşarsa `yh kos kaydet` sonuna UYARI satırı yazar ve olaya `tavan` alanını k
   (yüzey), `sorgu_paket.py` (anlam paketi, süzme), `sorgu_tara.py` (11 geçiş; her biri `{gecis, onem, ozet, kanit}`, `sorgu` olayı). Kayıt `_durum/sorgu.json`.
 - **İki katman:** motor taraması (jeton harcamaz, A–K geçişleri, en çok 50 bulgu; MOT-SRG-1b) ve anlam incelemesi (≤ 4 KB paket, üç mercek,
   alt ajan; kanıtsız bulgu düşer, sıfır bulguda bir kez yeniden bakılır).
+- **Güven (MOT-DVR-14a, `sorgu_paket.py`):** ajan bulgusunda `guven` 0–100; güven eşiği 80. Altı sorun açmaz, `_durum/sorgu.json` `belirsiz`
+  listesine yazılır; `yh sorgula durum` sayısını gösterir (MOT-DVR-20). Alan hiç yoksa bulgu geçer.
 - **Düzeltme (MOT-SRG-1e, `sorgu_uygula.py`):** `yh sorgula uygula`. Mekanik yama yalnız G geçişi (kendine / olmayan maddeye bağ silinir). Anlam bulguları
   Etki (KRİTİK 4 … DÜŞÜK 1) × Belirsizlik (motor 1, yarım 2, ajan 3; bulgu `belirsizlik` taşırsa o) puanıyla sıralanır, en çok 5 soru, önerili seçenekle
   (`_durum/sorgu.json` `sorular`). Bulgu no `S-<6 hane>` kararlıdır. Karar kişinindir: `--cevap` olmadan karar yazılmaz; cevap `kisi` kaynaklı karar
