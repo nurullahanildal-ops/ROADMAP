@@ -5,12 +5,13 @@ kod: MOT-HRT
 ---
 # Harita (12. parça)
 
-- [ ] **49b** Kenar kokpit ve bant çizimi [id:: mot-hrt-49b] [dependsOn:: mot-hrt-49a] ^mot-hrt-49b
+- [x] **49b** Kenar kokpit ve bant çizimi [id:: mot-hrt-49b] [dependsOn:: mot-hrt-49a] ^mot-hrt-49b
   - ust:: mot-hrt-49
   - kaynak:: [[F-0064 Canlı koşu paneli her ajanın işi, modeli, aşaması ve zaman çizelgesi]]
   - efor:: sonnet-medium
   - oncelik:: P3
   - dosyalar:: eklenti/yh-harita/extension.js, harita/kokpit.js, tests/test_eklenti_canli_yuva.py
+  - kanit:: kokpit.js canliBantHtml + extension.js kenarCanli: ajan başına blok, ajan sayısı, sürücü aşaması, takılma uyarısı (çizim anında da hesaplanır, kenar 30 sn nabız). 391 test OK (3 atlandı), yeni 3 çizim testi dahil; ruff temiz; mypy motor temiz (154 dosya). Panelde gözle deneme yapılmadı (50b).
 - [ ] **50** Koşu zaman çizelgesi [id:: mot-hrt-50] [dependsOn:: mot-hrt-49] ^mot-hrt-50
   - kaynak:: [[F-0064 Canlı koşu paneli her ajanın işi, modeli, aşaması ve zaman çizelgesi]]
   - dosyalar:: eklenti/yh-harita/extension.js, harita/kokpit.js, tests/test_eklenti_canli_yuva.py

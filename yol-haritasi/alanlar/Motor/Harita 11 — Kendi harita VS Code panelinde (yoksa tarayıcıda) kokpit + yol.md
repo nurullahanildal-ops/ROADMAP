@@ -76,7 +76,7 @@ kod: MOT-HRT
     - oncelik:: P2
     - dosyalar:: motor/yolharitasi/yuva.py, motor/yolharitasi/kos.py, tests/test_kos_canli_yuva.py
     - kanit:: dal yh/is/MOT-HRT-48B commit 8d4112ca yaması (git apply, çakışmasız) ana ağaca alındı: kos.py, yuva.py, test_kos_canli_yuva.py; mot-hrt-48b listesi 937 test OK (8 atlandı); ruff temiz; mypy çalışmadı (Uygulama Denetimi uvx mypy'yi engelledi, os error 4551)
-- [ ] **49** Eklenti: çok ajanlı canlı bant [id:: mot-hrt-49] [dependsOn:: mot-hrt-48] ^mot-hrt-49
+- [x] **49** Eklenti: çok ajanlı canlı bant [id:: mot-hrt-49] [dependsOn:: mot-hrt-48] ^mot-hrt-49
   - kaynak:: [[F-0064 Canlı koşu paneli her ajanın işi, modeli, aşaması ve zaman çizelgesi]]
   - dosyalar:: eklenti/yh-harita/extension.js, harita/kokpit.js, tests/test_eklenti_canli_yuva.py
   - efor:: sonnet-medium

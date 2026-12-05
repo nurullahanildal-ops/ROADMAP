@@ -1,7 +1,7 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %93 (852 / 916 yaprak) · güncellendi 2026-12-05T06:54:53+03:00
+yol-haritasi · %93 (853 / 916 yaprak) · güncellendi 2026-12-05T06:57:59+03:00
 
 ▶ **[[Plan yürütücü 22 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-114a|MOT-KOS-114a]]** Motor: koşu bitince canlı not 'son yürüyen' olur (hazır kodu doğrula) · yapılıyor
   Motor › Plan yürütücü (22. parça) › 114 › 114a
@@ -16,7 +16,7 @@ yol-haritasi · %93 (852 / 916 yaprak) · güncellendi 2026-12-05T06:54:53+03:00
 6. [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-8a|MOT-DVR-8a]] Dokuz sınıf
 7. [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-15a|MOT-DVR-15a]] Dinamik iz
 8. [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-17a|MOT-DVR-17a]] Ajan
-9. [[Harita 12 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-49b|MOT-HRT-49b]] Kenar kokpit ve bant çizimi
+9. [[Harita 12 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-50a|MOT-HRT-50a]] Çizelge
 10. [[Başlangıç hattı 20 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-155|MOT-BAS-155]] Önlem: Skill önerisi maddesi .claude yazımında kişiye bağlı
 
 ## Kişi kararı bekliyor
@@ -41,4 +41,4 @@ yol-haritasi · %93 (852 / 916 yaprak) · güncellendi 2026-12-05T06:54:53+03:00
 - [[S-0085 Skill önerisi «mot-dvr» iş türü tekrarlıyor]] (skill)
 - [[S-0086 Tam takım kırık 4 test düştü (54873a2e)]] (hata)
 
-Biten / iptal yaprak: 867
+Biten / iptal yaprak: 868
