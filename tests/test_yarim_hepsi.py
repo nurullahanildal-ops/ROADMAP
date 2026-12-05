@@ -13,7 +13,7 @@ from pathlib import Path
 from unittest import mock
 
 from tests.ornek import KasaTesti, yavas
-from yolharitasi import kos, kurulum, onaytur, yarim, yarim_hepsi, zincir
+from yolharitasi import devir, kos, kurulum, onaytur, yarim, yarim_hepsi, zincir
 from yolharitasi.ayar import yukle
 from yolharitasi.cli import main
 from yolharitasi.dosya import gecici_sil
@@ -183,6 +183,7 @@ class ZincirTazelikKaydiTesti(KasaTesti):
 
     def commit(self, ad: str) -> str:
         g = ["git", "-c", "user.name=t", "-c", "user.email=t@t"]
+        (self.ayar.kok / ad).parent.mkdir(parents=True, exist_ok=True)
         (self.ayar.kok / ad).write_text(ad, encoding="utf-8")
         subprocess.run([*g, "add", ad], cwd=self.ayar.kok, check=True)
         subprocess.run([*g, "commit", "-q", "-m", ad], cwd=self.ayar.kok, check=True)
@@ -205,6 +206,45 @@ class ZincirTazelikKaydiTesti(KasaTesti):
         ikinci = self.commit("b.txt")
         self.assertEqual(self.kayit("MOT-BAS-2b", "onay turu K-0001", "cevap")["head"], ilk, "cevap projeyi okumaz")
         self.assertEqual(self.kayit("MOT-BAS-2b")["head"], ikinci, "yeniden koşan adım tazelenir")
+
+    def test_kesisen_adim_bayat_olur_devirde_tek_satir(self) -> None:
+        subprocess.run(["git", "init", "-q"], cwd=self.ayar.kok, check=True)
+        self.commit("a.txt")
+        for kod in ("MOT-BAS-2b", "MOT-BAS-10a", "MOT-BAS-2g"):
+            self.kayit(kod)
+        self.assertEqual(zincir.kod_bayatlari(self.ayar), {})
+
+        harita = self.ayar.harita.relative_to(self.ayar.kok).as_posix()
+        self.commit(f"{harita}/not.txt")
+        self.assertEqual(zincir.kod_bayatlari(self.ayar), {}, "harita commit'i analizi eskitmez")
+
+        self.commit("b.txt")
+        self.assertEqual(zincir.kod_bayatlari(self.ayar), {"MOT-BAS-10a": ["b.txt"]}, "amaç b.txt okumaz")
+        kart = devir.kart(self.ayar, yaz=False)
+        self.assertEqual(zincir.bayatlar(self.ayar), [], "yaz=False kayda dokunmaz")
+        satir = [s for s in kart.splitlines() if s.startswith("Analiz")]
+        self.assertEqual(len(satir), 1)
+        self.assertIn("1 yarım adım bayat", satir[0])
+        self.assertIn("b.txt", satir[0])
+
+        devir.kart(self.ayar)
+        self.assertEqual(zincir.bayatlar(self.ayar), ["MOT-BAS-10a"], "yalnız o adım; sonrakiler zincirlenmez")
+        self.assertIn("Analiz", devir.kart(self.ayar, yaz=False), "işaretlenen adım koşana kadar görünür")
+        self.kayit("MOT-BAS-10a")
+        self.assertEqual(zincir.kod_bayatlari(self.ayar), {})
+        self.assertNotIn("Analiz", devir.kart(self.ayar, yaz=False))
+
+        self.commit("README.md")
+        self.assertEqual(list(zincir.tazele(self.ayar)), ["MOT-BAS-2b", "MOT-BAS-10a"])
+
+    def test_bulunamayan_head_bayat_sayilir(self) -> None:
+        subprocess.run(["git", "init", "-q"], cwd=self.ayar.kok, check=True)
+        self.commit("a.txt")
+        self.kayit("MOT-BAS-10a")
+        v = zincir.oku(self.ayar)
+        v["adimlar"]["MOT-BAS-10a"]["head"] = "0" * 40
+        zincir.yaz(self.ayar, v)
+        self.assertEqual(zincir.tazele(self.ayar), {"MOT-BAS-10a": []})
 
     def test_git_yoksa_bos_head(self) -> None:
         with mock.patch.object(zincir.git, "_git", return_value=None):

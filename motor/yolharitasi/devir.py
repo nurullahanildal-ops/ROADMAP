@@ -408,6 +408,21 @@ def kosacaklari(ayar: Ayar, h: Harita) -> list[tuple[Madde, str]]:
     return sonuc
 
 
+def _analiz_satiri(ayar: Ayar, yaz: bool) -> str:
+    """MOT-DVR-11b: kod değiştiği için eskiyen yarım hat adımları, tek satır; yoksa boş. `yaz`: kayda da işler."""
+    from . import zincir
+    from .yarim import SIRA
+
+    bayat = zincir.tazele(ayar) if yaz and not ayar.salt_okuma else zincir.kod_bayatlari(ayar)
+    if not bayat:
+        return ""
+    adlar = ", ".join(ad for kod, _, ad in SIRA if kod in bayat)
+    dosyalar = sorted({d for ds in bayat.values() for d in ds})
+    ornek = f"değişen: {dosyalar[0]}" + (f" +{len(dosyalar) - 1}" if len(dosyalar) > 1 else "") if dosyalar else ""
+    neden = ornek or "kayıtlı commit bulunamadı"
+    return f"{len(bayat)} yarım adım bayat ({adlar}) · {neden} · yh yarim --hepsi"
+
+
 def kart(ayar: Ayar, baglam: int | None = None, model: str = "", yaz: bool = True, calisma: Path | str | None = None) -> str:
     """SONRAKİ ADIM kartı. `calisma`: kartın okunduğu dizin (yoksa cwd); proje kökü dışındaysa Yaz `/yh <proje>:<ID>`."""
     with olay.Kilit(ayar.durum_dizini):
@@ -531,6 +546,8 @@ def kart(ayar: Ayar, baglam: int | None = None, model: str = "", yaz: bool = Tru
         if el:
             senden.append(f"{len(el)} iş elinizi bekliyor (ilk: {el[0].kod} {el[0].baslik[:50]})")
         satirlar.append(f"Senden  {'; '.join(senden) if senden else 'hiçbir şey'}")
+        if bayat_satiri := _analiz_satiri(ayar, yaz):
+            satirlar.append(f"Analiz  {bayat_satiri}")
         from . import istek
 
         if cs := istek.cozumsuz_satiri(h):
