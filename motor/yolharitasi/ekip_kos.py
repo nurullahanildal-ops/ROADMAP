@@ -130,18 +130,54 @@ def _temiz_mi(kok: Path) -> bool:
     return not _git(kok, "status", "--porcelain", "--untracked-files=normal", zaman=60)[1]
 
 
+def kirli_yollar(kok: Path) -> list[str]:
+    """Commit'lenmemiş dosyalar (değişen, silinen, izlenmeyen; yok sayılanlar hariç), kök-göreli."""
+    degisen = _git(kok, "diff", "--name-only", "-z", "HEAD", zaman=60)[1]
+    yeni = _git(kok, "ls-files", "--others", "--exclude-standard", "-z", zaman=60)[1]
+    return sorted({y for y in f"{degisen}\0{yeni}".split("\0") if y.strip()})
+
+
+def yalniz_harita(ayar: Ayar, yollar: list[str]) -> bool:
+    """Bütün yollar harita notu mu (`yol-haritasi/**.md`): hazırlığın sıralaması, üretilen notlar, kişinin notu.
+    Bunlar işin dalına taşınır; kod değişikliği taşınmaz."""
+    try:
+        on = ayar.harita.resolve().relative_to(ayar.kok.resolve()).as_posix() + "/"
+    except ValueError:
+        return False
+    return all(y.startswith(on) and y.endswith(".md") for y in yollar)
+
+
 def on_kosul(ayar: Ayar) -> str:
-    """`uye` seçimden önce: çalışma ağacı temiz olmalı (dal değişecek), paralel yuva kapalı olmalı (ana kökte dal
-    değişirken iş ağaçları birleşemez). Döner: DUR nedeni ya da ""."""
+    """`uye` seçimden önce: çalışma ağacında harita notu dışında değişiklik olmamalı (dal değişecek), paralel yuva
+    kapalı olmalı (ana kökte dal değişirken iş ağaçları birleşemez). Döner: DUR nedeni ya da ""."""
     if rol(ayar.kok) != "uye":
         return ""
     from .sahiplik import paralel_acik
 
     if paralel_acik(ayar):
         return "ekip: üye kipinde paralel yuva desteklenmez; tek ajanla koş (yh kos hiz 1)"
-    if not _temiz_mi(ayar.kok):
+    if not yalniz_harita(ayar, kirli_yollar(ayar.kok)):
         return "ekip: çalışma ağacı temiz değil; önceki işi commit'le ya da geri al (dal açılamaz)"
     return ""
+
+
+def _sakla(kok: Path, id_: str) -> bool:
+    """Harita notu değişikliklerini dal değişimi için stash'e alır. Döner: saklandı mı."""
+    if not kirli_yollar(kok):
+        return False
+    kod, _, e = _git(kok, "stash", "push", "--include-untracked", "--quiet", "-m", f"yh ekip {id_}", zaman=60)
+    if kod != 0:
+        raise YhHata(f"ekip: harita notu değişiklikleri saklanamadı: {e[:200]}")
+    return True
+
+
+def _geri_al(kok: Path) -> str:
+    """Saklananı yeni dala geri koyar. Çakışırsa ağaç dalın hâline döner, değişiklik stash'te kalır (kayıp yok)."""
+    kod, _, e = _git(kok, "stash", "pop", "--quiet", zaman=60)
+    if kod == 0:
+        return ""
+    _git(kok, "reset", "--hard", "--quiet", zaman=60)
+    return f"; harita notu değişiklikleri çakıştı, stash'te kaldı (git stash list): {e[:120]}"
 
 
 def sahiplen(ayar: Ayar, id_: str, liste: list[ekip.Sahiplik]) -> str:
@@ -161,16 +197,21 @@ def dal_ac(ayar: Ayar, id_: str) -> str:
         return f"ekip: dal {dal} (sürüyor)"
     taban_ici = _git(kok, "merge-base", "--is-ancestor", "HEAD", uzak, zaman=30)[0] == 0
     taban = uzak if taban_ici else "HEAD"
+    sakli = _sakla(kok, id_)
     kod, _, e = _git(kok, "switch", "--quiet", "-C", dal, taban, zaman=60)
     if kod != 0:
+        if sakli:
+            _git(kok, "stash", "pop", "--quiet", zaman=60)
         raise YhHata(f"ekip: {dal} dalı açılamadı: {e[:200]}")
     if taban_ici:
-        return f"ekip: dal {dal} ← {uzak}"
+        return f"ekip: dal {dal} ← {uzak}" + (_geri_al(kok) if sakli else "")
     kod, _, e = _git(kok, "merge", "--quiet", "--no-edit", uzak, zaman=120)
     if kod != 0:
         _git(kok, "merge", "--abort", zaman=60)
+        if sakli:
+            _geri_al(kok)
         raise YhHata(f"ekip: {uzak} önceki işin üstüne birleşmedi (çakışma): {e[:160]}; elle çöz")
-    return f"ekip: dal {dal} ← önceki iş + {uzak}"
+    return f"ekip: dal {dal} ← önceki iş + {uzak}" + (_geri_al(kok) if sakli else "")
 
 
 def _gh_pr(ayar: Ayar, dal: str, baslik: str, govde: str) -> str:

@@ -2839,6 +2839,10 @@ def gece_dali(ayar: Ayar, saat: Callable[[], float] = time.time) -> str | None:
 
     if not ayar.ham.get("kos", {}).get("gece_dali", True) or _anlik(ayar) is None:
         return None
+    from . import ekip_kos
+
+    if ekip_kos.rol(ayar.kok) == "uye":  # üye her maddeyi kendi `yh/<makine>/<id>` dalında yürütür (F-0067)
+        return None
     rc, dal = _git(ayar, "rev-parse", "--abbrev-ref", "HEAD")
     if rc != 0:
         return None

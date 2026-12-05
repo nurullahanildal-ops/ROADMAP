@@ -122,6 +122,30 @@ class EkipKosTesti(EkipKurulum):
         self.assertTrue(p.startswith("DUR ekip: çalışma ağacı temiz değil"), p)
         self.assertEqual(self.sahipler(), {})
 
+    def test_uye_harita_notu_degisikligi_dala_tasinir(self) -> None:
+        """Hazırlığın sıralaması harita notlarına yazar; koşu buna takılmaz, değişiklik işin dalına geçer."""
+        yol = Path("yol-haritasi") / "alanlar" / "Güvenlik ve onay" / "Onay akışı.md"
+        ana_not = self.kok / yol  # ana aynı notun başını değiştirip itti: düz `switch` "would be overwritten" verir
+        ana_not.write_text(ana_not.read_text(encoding="utf-8").replace("# Onay akışı", "# Onay akışı (ana)"), encoding="utf-8")
+        git(self.kok, "commit", "--quiet", "-am", "ana notu")
+        git(self.kok, "push", "--quiet", "origin", "main")
+        not_ = self.laptop / yol
+        not_.write_text(not_.read_text(encoding="utf-8") + "\nkişinin notu\n", encoding="utf-8")
+        (self.laptop / "yol-haritasi" / "yeni not.md").write_text("yeni\n", encoding="utf-8")
+        p = kos.sonraki(self.lap)
+        self.assertTrue(p.startswith("PAKET "), p)
+        k = paket_kodu(p).lower()
+        self.assertEqual(git(self.laptop, "rev-parse", "--abbrev-ref", "HEAD"), f"yh/laptop/{k}")
+        metin = not_.read_text(encoding="utf-8")
+        self.assertIn("kişinin notu", metin)
+        self.assertIn("# Onay akışı (ana)", metin)
+        self.assertTrue((self.laptop / "yol-haritasi" / "yeni not.md").is_file())
+        self.assertEqual(git(self.laptop, "stash", "list"), "")
+
+    def test_uyede_gece_dali_acilmaz(self) -> None:
+        self.assertIsNone(kos.gece_dali(self.lap))
+        self.assertEqual(git(self.laptop, "rev-parse", "--abbrev-ref", "HEAD"), "main")
+
     def test_uye_paralel_yuvada_durur(self) -> None:
         with mock.patch("yolharitasi.sahiplik.paralel_acik", return_value=True):
             p = kos.sonraki(self.lap)

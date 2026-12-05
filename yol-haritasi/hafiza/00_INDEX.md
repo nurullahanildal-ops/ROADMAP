@@ -87,3 +87,4 @@
 - [[Bayat canlı not kenar panelde son yürüyen göstermiyor]] — Koşu durunca ya da kos_canli.json bayatlayınca kenar kokpit yalnız 'Koşu çalışmı
 - [[uvx mypy Uygulama Denetimine takılırsa modül olarak çalıştır]] — uvx --python 3.12 mypy motor: Failed to spawn, os error 4551
 - [[Yeni testte text=True alt süreç encoding'siz kalınca tam tak]] — tests.test_altsurec_kodlama düşer; kendi testleri yeşil olan iş tam takımda kırı
+- [[Ekip üye kipinde gece koşusu kendi yazdığı harita notlarına]] — Laptopta /yh-kos gece: DUR ekip: çalışma ağacı temiz değil; dal yh/gece-TARİH aç
