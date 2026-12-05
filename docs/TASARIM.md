@@ -1389,6 +1389,8 @@ Kod yazılmadan önce yapılacak her şey sırayla, Claude'un sorularıyla kurul
   (motor taraması + yarım modu), `paket --ajan --tur` (istem `_durum/sorgu_paket.md`), `bulgu --tur` (Claude'un JSON çıktısı
   `_durum/sorgu_ajan.md`; kanıtsız düşer), `uygula --tur` (mekanik yama; anlam soruları onay turuna `sorgu` konusu olarak).
   Kişi `/yh-sorgula` yazmaz. Yarım hatlı projede açık KRİTİK sorgu bulgusu kod kapısını kapalı tutar (`sira.yarim_kritik`).
+  **Bilinmeyenler** (MOT-DVR-12a): adım cevaplayamadığını çıktısına `bilinmeyen: …` satırı olarak yazar, zincir kaydı
+  saklar; devir kartı `Meçhul` satırında, onay turu sorusunun sonunda (cevap istemeden) listeler.
   **Tek komut** (MOT-BAS-46, K-0154): `yh yarim --hepsi` adımları `yarim.SIRA` sırasıyla, her birini kendi komutuyla koşar
   (`yarim_hepsi.py`). Kayıtlı ve bayat olmayan adım atlanır; yeniden koşunca kalan yerden sürer. Takılınca durur, adımı ve
   nedeni yazar (çıkış 1): komut hatası, yazılmayan zincir kaydı, ajan çıktısı bekleyen sorgu bulgusu, açık kritik güvenlik

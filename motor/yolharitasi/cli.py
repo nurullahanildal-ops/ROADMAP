@@ -1967,6 +1967,8 @@ def _calistir(a: argparse.Namespace, ayar: Ayar) -> int:
                 if not a.dugum and not a.tur:
                     raise YhHata("yh yarim amac --sor: --dugum <ID> ver (soru bir maddeye bağlanır)")
                 print(amac.sor(ayar, cikan, a.dugum or ""))
+                for n in cikan.notlar:
+                    print(f"bilinmeyen: {n}")
                 return 0
             print(amac.metin(cikan, a.dugum or ""))
             return 0
