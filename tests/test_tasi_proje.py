@@ -174,6 +174,20 @@ class IkinciBagAyristirmaTesti(ornek.KasaTesti):
         m = self.harita().madde("ui-ajn-1b")
         self.assertEqual(m.bagimli, ["ikinci:modelleyici:be-ses-6"])
 
+    def test_ikinci_bag_cozulemeyen_uyari(self) -> None:
+        self.not_yaz(
+            KAYNAK,
+            self.not_metni(KAYNAK).replace(
+                "[dependsOn:: be-ses-2] ^ui-ajn-1b",
+                "[dependsOn:: ikinci:BilinmeyenProje:BE-SES-2] ^ui-ajn-1b",
+            ),
+        )
+        bulgular = dogrula(self.ayar)
+        hatalar = [str(b) for b in bulgular if b.seviye == "hata"]
+        uyarilar = [str(b) for b in bulgular if b.seviye == "uyari"]
+        self.assertFalse(any("bilinmeyenproje" in h.lower() for h in hatalar))
+        self.assertTrue(any("bilinmeyenproje" in u.lower() for u in uyarilar))
+
     def test_geldigi_alani_bilinen(self) -> None:
         from yolharitasi.bicim import BILINEN_ALANLAR
 

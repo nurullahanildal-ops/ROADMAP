@@ -23,7 +23,7 @@ kod: MOT-DZN
   - sade:: Başka projeye taşınan maddenin bağları kopmaz, karşı projeyi gösteren bağa dönüşür.
   - oncelik:: P2
   - kanit:: tasi(bagli='kir'): ikinci: dönüşümü, geldigi:: ekleme, iki günlüğe olay, kaynak bağ güncelleme; 28 test OK, ruff+mypy temiz
-- [ ] **2b-3** Doğrulamada ikinci proje bağı uyarısı [id:: mot-dzn-2b-3] [dependsOn:: mot-dzn-2b-2] ^mot-dzn-2b-3
+- [x] **2b-3** Doğrulamada ikinci proje bağı uyarısı [id:: mot-dzn-2b-3] [dependsOn:: mot-dzn-2b-2] ^mot-dzn-2b-3
   - ust:: mot-dzn-2b
   - kabul:: dogrula ikinci: bağını hata saymaz, hedef proje/kod çözülmezse uyarı verir; test_tasi_proje'de uyarı testi geçer
   - boyut:: S
@@ -31,6 +31,7 @@ kod: MOT-DZN
   - dosyalar:: motor/yolharitasi/dogrula.py,tests/test_tasi_proje.py
   - sade:: Harita denetimi başka projeye giden bağı tanır, kopuksa uyarır.
   - oncelik:: P2
+  - kanit:: test_ikinci_bag_cozulemeyen_uyari geçti (30/30); lint + mypy temiz
 - [ ] **2b-4** Taşı komutuna --bagli seçeneği [id:: mot-dzn-2b-4] [dependsOn:: mot-dzn-2b-3] ^mot-dzn-2b-4
   - ust:: mot-dzn-2b
   - kabul:: yh tasi --bagli birlikte|kir komut satırından çalışır, varsayılan ikinci: bağıdır; test_tasi_proje'de komut testi geçer, ruff+mypy temiz
