@@ -28,7 +28,7 @@ kod: MOT-HRT
     - oncelik:: P3
     - dosyalar:: eklenti/yh-harita/extension.js, harita/kokpit.js, tests/test_eklenti_canli_yuva.py
     - kanit:: Gerçek koşuda (2026-12-05 07:32, 3 yuva) canliDurum/canliBantHtml/kenarCanli gerçek kayıtla çalıştı: '3 ajan çalışıyor', ajan başına model/efor/hesap/başlama/adım/son araç, 20 olaylık çizelge; headless Chrome görüntüsü C:/Users/USER/AppData/Local/Temp/claude/s/746343532493/scratchpad/bant.png (VS Code panelinde gözle bakılmadı). Adım sayısı işçinin kendi araç çağrısıyla tuttu (8. çağrıda 8, 9.da 9); olaylar.jsonl araç olayı tutmadığı için ondan karşılaştırılamadı. Canlı kayıtta başlık ve adım listesi boştu: sürücü 03:25'te başlamış, 48a 03:57'de gelmiş; güncel motorla yazılan 2 yuvalı kayıt yeni testte başlık + adım listesi veriyor. Bağlı 48 dosya 348 test OK (3 atlandı), tests.test_eklenti_canli_yuva 13/13, ruff temiz; mypy koşulamadı (os error 4551), motor/ değişmedi.
-    - bulunan:: 0/1
+    - bulunan:: 1/1
 - [?] **51a** Ana oturumda taslağı .claude/skills/mot-hrt/SKILL.md'ye kopyala (K-0307; işçiye korunan yol; taslak: C:/Users/USER/AppData/Local/Temp/claude/s/267804146028/scratchpad/skills/mot-hrt/SKILL.md) [id:: mot-hrt-51a] ^mot-hrt-51a
   - ust:: mot-hrt-51
   - efor:: sonnet-medium
@@ -50,9 +50,10 @@ kod: MOT-HRT
   - kuyruk:: sonra
   - bulundu:: mot-hrt-52
   - kanit:: test 1622 koştu, OK (9 atlandı): paketin test listesi; test_kos_canli_yuva 13/13 (yeni: alt madde yeniden açılınca iki üst de açılıyor); uvx ruff check . temiz; mypy Uygulama Denetimi'ne takıldı (os error 4551), koşulamadı
-- [ ] **54** Canlı bantta ajan blokları arasına ayraç [id:: mot-hrt-54] ^mot-hrt-54
+- [x] **54** Canlı bantta ajan blokları arasına ayraç [id:: mot-hrt-54] ^mot-hrt-54
   - efor:: sonnet-medium
   - dosyalar:: harita/harita.html
   - sade:: Birkaç ajan çalışırken panelde bloklar bitişik; hangi uyarı kimin zor seçiliyor
   - kuyruk:: sonra
   - bulundu:: mot-hrt-50b
+  - kanit:: Ajan blokları arasına üst çizgi ve 10px boşluk eklendi (harita/harita.html). Yeni test tests/test_harita_ajan_ayrac.py ile paket listesi birlikte 233 test OK, 2 atlandı; ruff temiz; mypy Uygulama Denetimi engeline takıldı (os error 4551), motor kodu değişmedi. Panelde gözle bakılmadı.
