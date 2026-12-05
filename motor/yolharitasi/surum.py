@@ -8,11 +8,13 @@ yapılmaz), proje gerekmez. Tek ağ işi günde bir `git ls-remote origin main` 
 
 from __future__ import annotations
 
+import contextlib
 import importlib.util
 import json
 import os
 import shutil
 import subprocess
+import sys
 import tempfile
 import time
 from pathlib import Path
@@ -61,11 +63,12 @@ def _ls_remote(depo: Path) -> str:
     return parcalar[0] if r.returncode == 0 and parcalar else ""
 
 
-def uzak_sha(depo: Path = DEPO, ev: Path | None = None, simdi: float | None = None) -> str:
-    """Uzak `main` sha'sı, günde en çok bir ağ denemesiyle; bilinmiyorsa "". Başarısız deneme de güne sayılır."""
-    if not (_git(depo, "remote", "get-url", DAL.split("/", 1)[0]) or "").strip():
-        return ""
-    simdi = time.time() if simdi is None else simdi
+def _uzak_var(depo: Path) -> bool:
+    return bool((_git(depo, "remote", "get-url", DAL.split("/", 1)[0]) or "").strip())
+
+
+def _onbellek(depo: Path, ev: Path | None, simdi: float) -> tuple[Path, dict[str, Any], str, str, bool]:
+    """(dosya, bütün önbellek, bu deponun anahtarı, kayıtlı sha, kayıt bir günden taze mi)."""
     yol = (ev or Path.home()) / ".yolharitasi" / "surum.json"
     try:
         onbellek = json.loads(yol.read_text(encoding="utf-8"))
@@ -78,7 +81,17 @@ def uzak_sha(depo: Path = DEPO, ev: Path | None = None, simdi: float | None = No
     sha, zaman = "", None
     if isinstance(kayit, dict):
         sha, zaman = str(kayit.get("sha") or ""), kayit.get("zaman")
-    if isinstance(zaman, (int, float)) and 0 <= simdi - zaman < ARALIK:
+    return yol, onbellek, anahtar, sha, isinstance(zaman, (int, float)) and 0 <= simdi - zaman < ARALIK
+
+
+def uzak_sha(depo: Path = DEPO, ev: Path | None = None, simdi: float | None = None, ag: bool = True) -> str:
+    """Uzak `main` sha'sı, günde en çok bir ağ denemesiyle; bilinmiyorsa "". Başarısız deneme de güne sayılır.
+    `ag` kapalıysa yalnız önbellek okunur (bayat olsa da)."""
+    if not _uzak_var(depo):
+        return ""
+    simdi = time.time() if simdi is None else simdi
+    yol, onbellek, anahtar, sha, taze = _onbellek(depo, ev, simdi)
+    if taze or not ag:
         return sha
     sha = _ls_remote(depo) or sha
     onbellek[anahtar] = {"zaman": simdi, "sha": sha}
@@ -94,7 +107,7 @@ def _iceriyor(depo: Path, sha: str) -> bool:
     return any(_git(depo, "merge-base", "--is-ancestor", sha, uc) is not None for uc in ("HEAD", DAL))
 
 
-def depo_katmani(depo: Path = DEPO, ev: Path | None = None) -> dict[str, str]:
+def depo_katmani(depo: Path = DEPO, ev: Path | None = None, ag: bool = True) -> dict[str, str]:
     """Yerel HEAD'in `origin/main`'e göre durumu (sayılar son fetch'e göre) + uzakta fetch edilmemiş commit var mı."""
     if not (_git(depo, "rev-parse", "--git-dir") or "").strip():
         return _katman("bilinmiyor", "git deposu değil")
@@ -103,7 +116,7 @@ def depo_katmani(depo: Path = DEPO, ev: Path | None = None) -> dict[str, str]:
         return _katman("bilinmiyor", f"{DAL} yok")
     geride, onde = int(sayi[0]), int(sayi[1])
     ayrinti = f"{DAL}: önde {onde} · geride {geride} (son fetch'e göre)"
-    uzak = uzak_sha(depo, ev)
+    uzak = uzak_sha(depo, ev, ag=ag)
     yeni = bool(uzak) and not _iceriyor(depo, uzak)
     if yeni:
         ayrinti += f" · uzakta fetch edilmemiş yeni commit var ({uzak[:7]})"
@@ -168,10 +181,10 @@ def vsix_katmani(depo: Path = DEPO, ev: Path | None = None) -> dict[str, str]:
     return _katman("guncel", ad)
 
 
-def denetle(depo: Path = DEPO, cl: Path | None = None, ev: Path | None = None) -> dict[str, Any]:
+def denetle(depo: Path = DEPO, cl: Path | None = None, ev: Path | None = None, ag: bool = True) -> dict[str, Any]:
     """{motor, katmanlar: {depo, kullanici, vsix}, eski}."""
     katmanlar = {
-        "depo": depo_katmani(depo, ev),
+        "depo": depo_katmani(depo, ev, ag),
         "kullanici": kullanici_katmani(depo, cl),
         "vsix": vsix_katmani(depo, ev),
     }
@@ -189,6 +202,35 @@ def metin(d: dict[str, Any]) -> str:
             satir += f" → {k['yap']}"
         satirlar.append(satir)
     return "\n".join(satirlar)
+
+
+def _arkada_yenile(depo: Path) -> None:
+    """`yh surum`u beklemeden başlatır: uzak bakışı yapılır, önbellek sonraki oturuma hazır olur."""
+    # yalnız CREATE_NO_WINDOW: DETACHED_PROCESS eklenirse yok sayılır ve pencere açılır
+    bayrak = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+    with contextlib.suppress(OSError):
+        subprocess.Popen(  # noqa: S603
+            [sys.executable, str(depo / "yh.py"), "surum"],
+            cwd=depo, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+            creationflags=bayrak, close_fds=True,
+        )
+
+
+def uyari(depo: Path = DEPO, cl: Path | None = None, ev: Path | None = None) -> str:
+    """Oturum başı satırı (EKL-KUR-9a): bir katman eskiyse tek satır, yoksa "". Ağ beklemez: önbellekten okur,
+    önbellek bayatsa arka planda yeniler."""
+    if _uzak_var(depo) and not _onbellek(depo, ev, time.time())[4]:
+        _arkada_yenile(depo)
+    d = denetle(depo, cl, ev, ag=False)
+    if not d["eski"]:
+        return ""
+    eski = [a for a, k in d["katmanlar"].items() if k["durum"] == "eski"]
+    geride = 0
+    if "depo" in eski:
+        sayi = (_git(depo, "rev-list", "--count", f"HEAD..{DAL}") or "").strip()
+        geride = int(sayi) if sayi.isdigit() else 0
+    neden = f"{geride} commit geride" if geride else ", ".join("yeni sürüm var" if a == "depo" else ADLAR[a] for a in eski)
+    return f"yh eski ({neden}): yh guncelle"
 
 
 def komut(json_ciktisi: bool = False) -> str:
