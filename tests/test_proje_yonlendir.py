@@ -205,6 +205,19 @@ class KaynakIziTesti(KasaTesti):
         self.assertIn(f"Motorlara açılan  {hedef.ad} {a.id}, {b.id}", kart)
         self.assertEqual(devir.motorlara_acilan([]), "")
 
+class BelgeTesti(unittest.TestCase):
+    """MOT-PRJ-13: `proje tara` / `proje ekle` tasarım, skill ve komut belgesinde anlatılır."""
+
+    def test_tara_ekle_belgelerde(self) -> None:
+        from pathlib import Path
+
+        kok = Path(__file__).resolve().parents[1]
+        for yol in ("docs/TASARIM.md", "skills/yh/SKILL.md", "commands/yh.md"):
+            metin = (kok / yol).read_text(encoding="utf-8")
+            for komut in ("yh proje tara", "yh proje ekle"):
+                self.assertIn(komut, metin, yol)
+        self.assertIn("proje liste|coz|tara|ekle", (kok / "skills/yh/SKILL.md").read_text(encoding="utf-8"))
+
 
 if __name__ == "__main__":
     unittest.main()

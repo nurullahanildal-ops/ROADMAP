@@ -666,6 +666,10 @@ Kişinin kararı: "CLAUDE.md'de olması gerekenler kalır, skill gerektiğinde o
 **Motorlar (F-0062):** sürücü proje başka depoları motor olarak kullanır; liste sürücü ayarında `[[motor]] ad / kok / takma`
 (K-0279; yh yalnız bu listedeki projenin harita kasasına yazar, K-0283).
 - `yh proje liste`: her motorun kurulu olup olmadığı, yüzdesi, imleci, yarım işi, açık sorusu; hiçbir motora yazmaz.
+- `yh proje tara [klasör] [--json]`: klasörün (yoksa sürücünün üst klasörü) her alt klasörü için git / CLAUDE.md / yh
+  durumu ve listede olup olmadığı; hiçbir yere yazmaz.
+- `yh proje ekle <yol> [--ad …] [--takma …]`: sürücü ayarına `[[motor]]` kaydı; motorun klasörüne dokunmaz. Hangi
+  klasörün ekleneceği kişinin seçimi.
 - Hedefe yönlendirme: skill ve `/yh`, `/yh-fikir` önce `yh proje coz "<metin>"` der. `hedef:` → fikir `yh fikir "…" --motor <ad>`
   ile, madde `yh --kok <hedef> ekle` ile hedefin haritasına açılır; geliştirme hedefin kendi kurallarıyla yürür. Sürücünün
   haritası değişmez; yalnız olay günlüğüne `motor_fikir` düşer, devir kartında "Motorlara açılan" satırı olur. Hedef kartta
