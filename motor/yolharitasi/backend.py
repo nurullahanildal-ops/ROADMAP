@@ -23,7 +23,7 @@ from .ayar import Ayar
 from .git import _git
 from .harita import Harita
 from .hata import YhHata
-from .katman import GIZLI_DESEN, _dosyalar, envanter, profil
+from .katman import GIZLI_DESEN, _dosyalar, envanter, isletim, profil
 
 KONULAR = (
     ("katman", "Katmanlar"),
@@ -32,6 +32,7 @@ KONULAR = (
     ("hata", "Hata"),
     ("test", "Test"),
     ("gizli", "Gizli bilgi"),
+    ("isletim", "İşletim riski"),
 )
 ANAHTAR_ON = "denetim:backend:"
 DOSYA_SINIR = 400_000  # bayt; üstündeki dosya taranmaz
@@ -584,6 +585,22 @@ def denetle(ayar: Ayar) -> Denetim:
                 yerler,
             )
         )
+    # --- işletim riski (MOT-DVR-7b): yalnız çalışan hizmette (backend) anlamlı; eksikler tek bulgu ---
+    if backend:
+        etiketler = None if izlenen is None else (_git(kok, "tag", "--list") or "").split()
+        iz = isletim(kok, tum, asil, etiketler)
+        if not (orm or db_kod):
+            iz.pop("yedek")  # veri yoksa yedek aranmaz
+        if eksik := [ad for ad, yer in iz.items() if not yer]:
+            b.append(
+                Bulgu(
+                    "isletim",
+                    "madde",
+                    f"İşletim riski: iz yok: {', '.join(eksik)}",
+                    "eksiği kur ya da bilerek yok diye yaz: log, hata izleme, CI, deploy, rollback, yedek, sürüm etiketi",
+                    anahtar=ANAHTAR_ON + "isletim:eksik",  # eksik listesi değişse de ikinci madde açılmaz
+                )
+            )
     for x in b:
         x.anahtar = x.anahtar or _anahtar(x.konu, re.sub(r"\d+", "", x.baslik))  # sayılar değişse de anahtar aynı
     env = envanter(kok, [g for g in mevcut if g not in test_kumesi], set(CATI) | set(ORM) | ARAYUZ_CATI)
@@ -592,7 +609,7 @@ def denetle(ayar: Ayar) -> Denetim:
 
 def cevap(d: Denetim, konu: str) -> str:
     bs = [x for x in d.bulgular if x.konu == konu]
-    if not d.backend and konu in ("katman", "veri", "api") and not bs:
+    if not d.backend and konu in ("katman", "veri", "api", "isletim") and not bs:
         return "uygulanmaz (backend yok)"
     if not bs:
         return "temiz"

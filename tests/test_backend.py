@@ -233,3 +233,35 @@ class BackendTesti(KasaTesti):
     def test_env_adlari_yalniz_ad(self) -> None:
         metin = "export A_B=1\n# C=2\n-----BEGIN KEY-----\nabc=\n-----END KEY-----\nMIIEvQIBAD=\nabc==\nz=3\n"
         self.assertEqual(katman.env_adlari(metin), ["A_B", "z"])
+
+    def test_isletim_riski_tek_bulgu(self) -> None:
+        d = backend.denetle(self.ayar)
+        bs = [b for b in d.bulgular if b.konu == "isletim"]
+        self.assertEqual(len(bs), 1, "eksikler tek bulgu")
+        for ad in ("log", "hata izleme", "CI", "deploy", "rollback", "yedek"):
+            self.assertIn(ad, bs[0].baslik)
+        self.assertIn("**İşletim riski:** 1 bulgu", backend.metin(d))
+
+    def test_isletim_izleri_varsa_temiz(self) -> None:
+        self.yaz("requirements.txt", "flask>=3\nsqlalchemy\nsentry-sdk[flask]\n")
+        self.yaz("app/gunluk.py", "import logging\n")
+        self.yaz(".github/workflows/ci.yml", "on: push\n")
+        self.yaz("Dockerfile", "FROM python:3.12\n")
+        self.yaz("docs/isletim.md", "# İşletim\n\n## Rollback\n")
+        self.yaz("scripts/yedek_al.sh", "pg_dump x\n")
+        if not (self.kok / ".git").exists():
+            self.git("init", "-q")
+        self.git("add", "-A")
+        self.git("commit", "-qm", "ilk")
+        d = backend.denetle(self.ayar)
+        bs = [b for b in d.bulgular if b.konu == "isletim"]
+        self.assertEqual([b.baslik for b in bs], ["İşletim riski: iz yok: sürüm etiketi"])
+        self.git("tag", "v0.1.0")
+        self.assertEqual(backend.cevap(backend.denetle(self.ayar), "isletim"), "temiz")
+
+    def test_isletim_backend_yoksa_uygulanmaz(self) -> None:
+        shutil.rmtree(self.kok / "app")
+        shutil.rmtree(self.kok / "tests")
+        (self.kok / "requirements.txt").unlink()
+        self.assertEqual(backend.cevap(backend.denetle(self.ayar), "isletim"), "uygulanmaz (backend yok)")
+
