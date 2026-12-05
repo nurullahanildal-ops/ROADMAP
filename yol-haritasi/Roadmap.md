@@ -3,13 +3,13 @@
 Kod üretir; asıl kaynak alan notları. Kişinin notu bloğun dışına.
 
 <!-- yh:roadmap -->
-**%88 bitti** (922 / 1038) · FAZ %40 · bitiş ~2 gün
+**%88 bitti** (923 / 1039) · FAZ %40 · bitiş ~2 gün
 
 **Kilometre taşları:** FAZ 0 Keşif ve ana plan %40 · FAZ 1 Ortak Git altyapısı %0 · FAZ 2 Laptop katılım kapısı %0 · FAZ 3 Ortak sözleşmeler ve çekirdek %0 · FAZ 4 Ortak beyin ve beceriler %0 · FAZ 5 Bilgi indeksi ve token %0 · FAZ 6 C diski ve fiziksel düzen %0 · FAZ 7 Profesyonel kokpit %0 · FAZ 8 VAREZ tam entegrasyon %0 · FAZ 9 Ortak doğrulama ve teslim %0 · v0.1 Özel yetenek reposu %88 · v1.0 Açık sürüm %75
 
 ▶ **Şimdi:** [[FAZ 0 Keşif ve ana plan — C diski ve projeler yalnız metadata ile envanterlenir#^eko-ksf-1a|EKO-KSF-1a Metadata tarayıcı]] · Ekosistem › FAZ 0 Keşif ve ana plan › 1 › 1a
 **Sıradaki:** 2. [[FAZ 0 Keşif ve ana plan — C diski ve projeler yalnız metadata ile envanterlenir#^eko-ksf-1b|EKO-KSF-1b]] · 3. [[FAZ 0 Keşif ve ana plan — C diski ve projeler yalnız metadata ile envanterlenir#^eko-ksf-2a|EKO-KSF-2a]] · 4. [[FAZ 0 Keşif ve ana plan — C diski ve projeler yalnız metadata ile envanterlenir#^eko-ksf-2b|EKO-KSF-2b]]
-**Açık sorunlar (2):** [[S-0081 yh kos teşhis (dış) Kod hazır, 10 test geçiyor, da|S-0081]] · [[S-0088 yh kos teşhis (bağımlılık) MOT-KOS-119 kodu kendi|S-0088]]
+**Açık sorunlar (3):** [[S-0081 yh kos teşhis (dış) Kod hazır, 10 test geçiyor, da|S-0081]] · [[S-0088 yh kos teşhis (bağımlılık) MOT-KOS-119 kodu kendi|S-0088]] · [[S-0091 Tam takım kırık 2 test düştü (43eaea76)|S-0091]]
 **Bitiş:** en iyi ~1 gün · olası ~2 gün · kötü ~2 gün · güven orta (928 bitti kaydı, 14 gün)
 
 ```mermaid
@@ -293,14 +293,15 @@ flowchart TD
     - ★ [[Düzen — her madde yerli yerinde#^mot-dzn-5b|5b Belge]] · sıra 12
     - ★ [[Düzen — her madde yerli yerinde#^mot-dzn-5c|5c Gerçek deneme]] · sıra 15
   - ~~[[Düzen — her madde yerli yerinde#^mot-dzn-6|6 Çözüm: Skill önerisi: «mot-dzn» iş türü tekrarlıyor]]~~
+  - [[Düzen — her madde yerli yerinde#^mot-dzn-7|7 Çözüm: Tam takım kırık: 2 test düştü (43eaea76)]] · sıra 9
 - **[[Düzen 2|Düzen — her madde yerli yerinde (2. parça)]]**
 - -- **[[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu|Ekip kipi — her makine GitHub klonundan bağımsız geliştirici]]**
   - ~~[[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-1|1 Ref sahipliği]]~~
   - ~~[[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-2|2 Paylaşılan durum ayrımı]]~~
   - ~~[[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-3|3 `yh kos --ekip`]]~~
   - ~~[[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-4|4 `yh ekip al`]]~~
-  - ★ [[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-5|5 SSH uzak ajan yuvasını sil; yh uzak ve tam takım uzak kalır]] · sıra 9
-    - ★ [[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-5a|5a Kod ve testler]] · sıra 9
+  - -- [[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-5|5 SSH uzak ajan yuvasını sil; yh uzak ve tam takım uzak kalır]] · sıra 16
+    - ~~[[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-5a|5a Kod ve testler]]~~
     - ★ [[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-5b|5b Harita ve belge]] · sıra 16
   - -- [[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-6|6 Laptop tarifi ve gerçek deneme]] · sıra —
     - ~~[[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-6a|6a Tarif]]~~

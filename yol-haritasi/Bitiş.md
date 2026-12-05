@@ -50,7 +50,7 @@ gantt
   Başlangıç hattı (20. parça) :a12, 2026-12-06, 1d
   Devralma metodolojisi (2. parça) :a13, 2026-12-06, 1d
   Düzen — her madde yerli yerinde :a14, 2026-12-06, 1d
-  Plan yürütücü (21. parça) :a15, 2026-12-06, 1d
-  Plan yürütücü (23. parça) :a16, after a15, 1d
-  Ekip kipi — her makine GitHub klonundan bağımsız geliştirici :a17, after a2, 1d
+  Ekip kipi — her makine GitHub klonundan bağımsız geliştirici :a15, after a2, 1d
+  Plan yürütücü (21. parça) :a16, 2026-12-06, 1d
+  Plan yürütücü (23. parça) :a17, after a16, 1d
 ```
