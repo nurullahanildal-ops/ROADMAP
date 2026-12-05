@@ -55,6 +55,16 @@ class MimariTesti(KasaTesti):
         self.assertIn("yh yarim mimari --fikir", cikti)
         self.assertLessEqual(len(cikti), 3072)
 
+    def test_graphify_varken_bulgu_bosalmaz(self) -> None:
+        """MOT-DVR-9a: graphify-out olsa da kendi ağımız kurulur; mimari bulgular aynı kalır."""
+        once = mimari.ozet(self.ayar)
+        self.yaz("graphify-out/graph.json", '{"nodes": [], "links": []}\n')
+        o = mimari.ozet(self.ayar)
+        self.assertEqual(o.kaynak, "stdlib")
+        self.assertEqual((o.dallar, o.yonler, o.donguler, o.merkez), (once.dallar, once.yonler, once.donguler, once.merkez))
+        self.assertEqual(o.donguler, [("api", "cekirdek")])
+        self.assertIn("döngü: api ↔ cekirdek", "\n".join(o.isaretler))
+
     def test_amac_karari_readme_tahmininden_once(self) -> None:
         k = bilgi.karar_yaz(self.ayar, "Proje ne için?", "Sesle bilgisayar kullanımı", "proje", "", "amac", "kisi")
         o = mimari.ozet(self.ayar)

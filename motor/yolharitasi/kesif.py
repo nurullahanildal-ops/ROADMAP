@@ -8,7 +8,6 @@ from __future__ import annotations
 
 import ast
 import contextlib
-import json
 import re
 import warnings
 from pathlib import Path
@@ -205,18 +204,11 @@ def import_satiri(ayar: Ayar, kaynak: str, hedefler: set[str]) -> int:
 
 
 def kod_haritasi(ayar: Ayar, zorla: bool = False) -> dict[str, Any]:
-    """Modüller ve içe aktarma ağı. `graphify-out/` varsa önce o okunur; yoksa stdlib asgari (ast + JS kalıbı).
+    """Modüller ve içe aktarma ağı: stdlib asgari (ast + JS kalıbı). `graphify-out/` olsa da kendi ağımız kurulur.
 
     Yalnız karması değişen dosyalar yeniden ayrıştırılır.
     """
     kok = ayar.kok
-    graf = kok / "graphify-out" / "graph.json"
-    if graf.is_file():
-        try:
-            v = json.loads(graf.read_text(encoding="utf-8"))
-            return {"kaynak": "graphify", "graf": v, "moduller": {}, "yenilenen": 0}
-        except ValueError:
-            pass
     yol = onbellek_dizini(ayar) / "kod-haritasi.json"
     eski = {} if zorla else _oku_json(yol).get("dosyalar", {})
     dosyalar = kod_dosyalari(kok)

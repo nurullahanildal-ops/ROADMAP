@@ -27,7 +27,7 @@ KONU = "mimari"
 class Ozet:
     amac: str
     amac_kaynak: str  # "karar K-…" · "README (tahmin)" · "README + pyproject.toml (tahmin)" · ""
-    kaynak: str  # kod haritası kaynağı: stdlib | graphify
+    kaynak: str  # kod haritası kaynağı: stdlib
     dallar: list[tuple[str, int, int]]  # (yol, dosya, satır)
     yonler: list[tuple[str, str, int]]  # (kaynak dal, hedef dal, içe aktarma sayısı)
     donguler: list[tuple[str, str]]
@@ -121,8 +121,6 @@ def isaretler(o: Ozet, kok: str = ".") -> list[str]:
         st.append("amaç yok: README / manifest / notlarda yok; önce amacı geri çıkar (MOT-BAS-2b), mimari amaca göre ölçülür")
     elif o.amac_kaynak.endswith("(tahmin)"):
         st.append(f"amaç {o.amac_kaynak[:-9]} tahmini: kişi doğrulamadan öneri kesinleşmez (yh yarim amac --sor, MOT-BAS-2b)")
-    if o.kaynak == "graphify":
-        st.append("kod haritası graphify-out'tan: dal yönleri burada sayılmadı; graphify sorgusuyla bak")
     for x, y in o.donguler:
         st.append(f"döngü: {x} ↔ {y} birbirini içe aktarıyor (katman sınırı belirsiz)")
     toplam = sum(s for _, _, s in o.dallar)
