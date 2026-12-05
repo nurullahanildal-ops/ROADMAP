@@ -195,7 +195,8 @@ def ayar_izleri(goreli: str, metin: str) -> list[Iz]:
 
 
 def tara(kok: Path) -> list[Acik]:
-    """Sınıf + ciddiyet başına bir açık, ciddiyet sırasıyla (kritik önce)."""
+    """Sınıf + ciddiyet başına bir açık, ciddiyet sırasıyla (kritik önce). Ciddiyet başlıktadır: aynı sınıfın iki grubu
+    kayıt anahtarında birbirine karışmaz."""
     gruplar: dict[tuple[str, str], list[str]] = {}
     for goreli, tur in dosyalar(kok):
         metin = _oku(kok / goreli)
@@ -204,6 +205,6 @@ def tara(kok: Path) -> list[Acik]:
             yerler = gruplar.setdefault((sinif, ciddiyet), [])
             if yer not in yerler:
                 yerler.append(yer)
-    sonuc = [Acik(c, f"Talimat taraması: {SINIFLAR[s][0]} ({len(y)} yer)", y, SINIFLAR[s][1])
+    sonuc = [Acik(c, f"Talimat taraması: {SINIFLAR[s][0]} ({len(y)} yer) · {c} grubu", y, SINIFLAR[s][1])
              for (s, c), y in gruplar.items()]
     return sorted(sonuc, key=lambda a: (CIDDIYETLER.index(a.ciddiyet), a.baslik))
