@@ -117,6 +117,40 @@ class BitisKartiTesti(KasaTesti):
         son = [k for k in olay.oku(self.ayar.durum_dizini) if k.get("olay") == "bitis_karti"][-1]
         self.assertEqual(son["token"], 3550)
 
+    def test_devralma_raporu_bolumu(self) -> None:
+        """MOT-DVR-10a: tek bölüm; yığın, giriş noktası, özellik sınıfı, işletim riski, bilinmeyenler."""
+        kok = self.ayar.kok
+        (kok / "requirements.txt").write_text("flask==3.0", encoding="utf-8")
+        satirlar = [
+            "from flask import Flask",
+            "app = Flask(__name__)",
+            "@app.route('/x')",
+            "def x():",
+            "    return 'x'",
+            "if __name__ == '__main__':",
+            "    app.run()",
+        ]
+        (kok / "app.py").write_text(chr(10).join(satirlar), encoding="utf-8")
+        (kok / "TODO.md").write_text("- [ ] fatura dışa aktarma ekranı", encoding="utf-8")
+        self.zincir_bitir()
+        metin = bitis.kart(self.ayar)
+        assert metin is not None
+        satir = {s[:8].strip(): s[8:] for s in metin.splitlines()[1:-1]}
+        etiket = list(satir)
+        i = etiket.index("Rapor")
+        self.assertEqual(etiket[i : i + 6], ["Rapor", "Yığın", "Giriş", "Özellik", "İşletim", "Meçhul"])
+        self.assertIn("Flask", satir["Yığın"])
+        self.assertIn("app.py", satir["Giriş"])
+        self.assertRegex(satir["Özellik"], r"(yapılmamış|belirsiz) [0-9]")
+        self.assertIn("iz yok:", satir["İşletim"])
+        self.assertIn("taban testi yok", satir["Meçhul"])
+        self.assertLessEqual(len(metin.encode("utf-8")), bitis.SINIR)
+
+    def test_rapor_bos_projede_uydurmaz(self) -> None:
+        satir = {s[:8].strip(): s[8:] for s in bitis.rapor(self.ayar)}
+        self.assertEqual(satir["Giriş"], "bulunamadı")
+        self.assertIn("giriş noktası", satir["Meçhul"])
+
     def test_uzun_ozetle_kart_2kb(self) -> None:
         self.zincir_bitir(ozet_ek=" " + "çok uzun özet ğüşiöç " * 60)
         metin = bitis.kart(self.ayar)
