@@ -79,3 +79,6 @@
 - [[Uzak ajan istemi ssh stdin'inden büyükte takılır; scp ile do]] — Uzak yuvada 2000 karakterlik istem 0.7 sn'de geçti, 3000+ karakter (~6 KB) istem
 - [[Koşu durunca CANLI.md eski kalıyor]] — Koşu DUR ile çıktı, kos_canli.json silindi ama CANLI.md 'Şimdi yürüyen' gösterdi
 - [[Testler TEMP'i yh-örnek klasörleriyle doldurdu]] — TEMP'te 80.860 yh-örnek-* klasörü, ~3 milyon dosya; disk doluyor, elle silmek sa
+- [[PowerShell -match Türkçe yerelde A-Z kümesi Ii harfini kaçır]] — Uzak süreç kapatma betiği base64 komut satırının yalnız ilk 38 karakterini yakal
+- [[Düşen uzak işin sahipliği oturumda kalır, sonraki koşu DUR v]] — Sağlık uzak işi düşürdükten sonra koşu 'başka oturumda sürüyor (oturum laptop-y)
+- [[Tekrar eden ret uzak  ssh özelliğinin son maddesi; sahte ssh]] — TASLAK: 3 kez: uzak / ssh özelliğinin son maddesi; sahte ssh testi gerçek makine hatalar

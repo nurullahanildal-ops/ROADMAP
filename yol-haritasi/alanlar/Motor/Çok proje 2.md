@@ -15,12 +15,13 @@ kod: MOT-PRJ
   - sade:: Başka projeye fikir açma ve hedef bulma komut satırından çalışsın
   - bulundu:: mot-prj-2c
   - kanit:: cli.py: yh proje coz <metin> coz_satir/--json (bulundu değilse çıkış 1); yh fikir <başlık> --motor <ad> proje.coz ile çözüp motor_fikir_ac çağırır, kurulu değilse yazmaz coz_satir /yh-kur önerir. tests/test_proje_yonlendir.py CliTesti 3 test; mot-prj-2d listesi 1038 test OK (skip 5); ruff + mypy temiz
-- [ ] **8** Harita sayfasında Motorlar bölümünü çiz [id:: mot-prj-8] ^mot-prj-8
+- [x] **8** Harita sayfasında Motorlar bölümünü çiz [id:: mot-prj-8] ^mot-prj-8
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/harita_sayfa.py,eklenti/yh-harita/extension.js,tests/test_eklenti_proje.py
   - sade:: Panel ve harita sayfası bağlı motorları ilerlemesiyle salt okunur gösterir
   - bulundu:: mot-prj-3a
   - oncelik:: P1
+  - kanit:: test 20/20 tests/test_eklenti_proje.py + tests/test_harita_sayfa.py; etkilenen takım 306 koştu OK (1 atlandı) · dosya: motor/yolharitasi/harita_sayfa.py · dosya: eklenti/yh-harita/extension.js · ruff/mypy temiz · panel gerçek VS Code'da elle denenmedi
 - [ ] **9** Yeni projede varsayılan harita klasörü öteki proje adı sayılıyor [id:: mot-prj-9] ^mot-prj-9
   - efor:: sonnet-medium
   - oncelik:: P1

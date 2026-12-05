@@ -63,7 +63,7 @@ kod: MOT-PRJ
     - oncelik:: P3
     - dosyalar:: motor/yolharitasi/gorunum.py, motor/yolharitasi/haritaveri.py, tests/test_proje_gorunum.py
     - kanit:: Roadmap.md'ye ayrı yh:motorlar bloğu (motor başına %, yarım, sıradaki, soru + motor Roadmap file: bağlantısı; kopya madde yok, motora yazılmaz) ve harita.json'a motorlar alanı; bozuk motor ayarı üretimi durdurmaz. tests.test_proje_gorunum 6 test OK; paket test listesi + test_proje 249 test OK (skip 1); ruff temiz; mypy 150 dosya temiz. Harita.html çizimi dosya sınırı dışında: yeni madde açıldı.
-    - bulunan:: 0/1
+    - bulunan:: 1/1
 - [x] **4** Eklenti proje seçici [id:: mot-prj-4] [dependsOn:: mot-prj-1a] ^mot-prj-4
   - kaynak:: [[F-0062 Çoklu proje sürücü projenin MOTORLAR dalı]]
   - dosyalar:: eklenti/yh-harita/extension.js, motor/yolharitasi/harita_sayfa.py, tests/test_eklenti_proje.py

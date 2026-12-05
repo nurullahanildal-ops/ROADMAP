@@ -26,7 +26,7 @@ kod: MOT-KOS
   - secenek:: Evet, laptop yuva 1 yap ve 20 KB istemle dene
   - secenek:: Hayır, ölçümü sonra elle yaparım; maddeyi ölçümsüz açık bırak
   - oneri:: Evet, laptop yuva 1 yap ve 20 KB istemle dene
-- [/] **118** Uzak iş hiç başlamadıysa sağlık 90 sn'de düşürsün ve uzakta kalan süreci kapatsın [id:: mot-kos-118] ^mot-kos-118
+- [?] **118** Uzak iş hiç başlamadıysa sağlık 90 sn'de düşürsün ve uzakta kalan süreci kapatsın [id:: mot-kos-118] ^mot-kos-118
   - kabul:: 1) Uzak yuvada adım 0 ve uzak iş ağacı yoksa (denetci uzak yoklaması) eşik 90 sn; iş başladıktan sonraki mevcut eşik değişmez. 2) İş düşürülünce uzakta o işin betik süreci (powershell, oturum adı / iş ağacı yolu komut satırında) kapatılır; yalnız yh betiği olduğu doğrulanan süreç. 3) Düşen iş 'başka oturumda sürüyor' diye koşuyu durdurmaz: sahiplik hemen bırakılır (bugün iki kez DUR MOT-BAS-153 ... laptop-y). 4) TDD: önce kırmızı test (sahte yoklama: adım 0 + ağaç yok → 90 sn'de düşer; ağaç var → düşmez; uzak kapatma çağrısı). 5) Ders. Push yok.
   - boyut:: S
   - efor:: sonnet-medium
@@ -34,6 +34,11 @@ kod: MOT-KOS
   - dosyalar:: motor/yolharitasi/denetci.py, motor/yolharitasi/uzak_yuva.py, tests/test_denetci_uzak_erken.py
   - kaynak:: kişi isteği 2026-12-04: laptop denetimi; uzak iş takıldığında 618 / 810 sn boşa gitti, laptopta 40 yetim powershell kaldı, koşu 20:20 ve 20:24'te DUR ile çıktı
   - sade:: Uzak bilgisayarda iş hiç başlamazsa 1,5 dakikada fark edilsin, geride süreç kalmasın.
+  - soru:: Uzak iş erken düşürme kodu hazır, testler geçti. Kapanmak için laptopta gerçek deneme gerekiyor; nasıl doğrulansın?
+  - secenek:: Birleşince ana oturum laptopta gerçek deneme koşsun
+  - secenek:: Sahte ssh testleri yeter, benim onayımla kapansın
+  - oneri:: Birleşince ana oturum laptopta gerçek deneme koşsun
+  - bulunan:: 0/1
 - [ ] **119** Sürücünün tam test takımı uzak makinede koşsun; ana makinenin işlemcisi ajanlara kalsın [id:: mot-kos-119] ^mot-kos-119
   - kabul:: 1) [kos] tam_takim_makine = "<ad>" açıksa sürücünün tam takımı (5 işte bir, commit'li HEAD) yh uzak yoluyla o makinede koşar; sonuç, düşen testler ve süre kos_tam_takim olayına aynı biçimde yazılır. 2) Makinenin Python komutu ayarla verilir (makineler.toml , varsayılan 'py -3'): laptopta 3.12 yok, 3.14 var. 3) Makine kapalı / ulaşılamaz / yük eşiği aşılmışsa yerelde koşar (bugünkü yol), neden olaya yazılır. 4) TDD: önce kırmızı test (sahte uzak çalıştırıcı). 5) Ölçüm: aynı HEAD'de yerel tam takım süresi ↔ laptop süresi yazılır (bugün yerel 243–1778 sn); uzak daha yavaşsa ayar kapalı bırakılır. Push yok.
   - boyut:: M
