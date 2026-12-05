@@ -47,7 +47,7 @@ efor: opus-high
   - kaynak:: ders Testler TEMP'i yh-örnek klasörleriyle doldurdu
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
-- [/] **160** Önlem: Uzak ajan istemi ssh stdin'inden büyükte takılır; scp ile dosya gönder [id:: mot-bas-160] ^mot-bas-160
+- [-] **160** Önlem: Uzak ajan istemi ssh stdin'inden büyükte takılır; scp ile dosya gönder [id:: mot-bas-160] ^mot-bas-160
   - oncelik:: P1
   - ders:: Uzak ajan istemi ssh stdin'inden büyükte takılır; scp ile do
   - kaynak:: ders Uzak ajan istemi ssh stdin'inden büyükte takılır; scp ile do
@@ -58,3 +58,4 @@ efor: opus-high
   - secenek:: SSH yolu silinene kadar scp gönderimini yine de yaz
   - oneri:: 160'ı da iptal et (K-0299 kapsamı)
   - karar:: K-0301
+  - iptal:: K-0301: kişi kararı, 160 da iptal; K-0299 SSH uzak yuva yolunu siliyor (MOT-BAS-157/158 gibi)

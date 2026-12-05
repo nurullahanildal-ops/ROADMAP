@@ -22,7 +22,7 @@ kod: MOT-PRJ
   - bulundu:: mot-prj-3a
   - oncelik:: P1
   - kanit:: test 20/20 tests/test_eklenti_proje.py + tests/test_harita_sayfa.py; etkilenen takım 306 koştu OK (1 atlandı) · dosya: motor/yolharitasi/harita_sayfa.py · dosya: eklenti/yh-harita/extension.js · ruff/mypy temiz · panel gerçek VS Code'da elle denenmedi
-- [ ] **9** Yeni projede varsayılan harita klasörü öteki proje adı sayılıyor [id:: mot-prj-9] ^mot-prj-9
+- [/] **9** Yeni projede varsayılan harita klasörü öteki proje adı sayılıyor [id:: mot-prj-9] ^mot-prj-9
   - efor:: sonnet-medium
   - oncelik:: P1
   - dosyalar:: motor/yolharitasi/gizlilik.py,tests/test_gizlilik.py

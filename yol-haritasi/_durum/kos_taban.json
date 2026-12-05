@@ -817,24 +817,12 @@
 "yol-haritasi/_durum/olaylar.jsonl": "2e7cc289807e0cd89398903535522121271ece38",
 "yol-haritasi/alanlar/Motor/Çok proje.md": "8bc31288c60dcee2f8a396e0490b4bfdd760115b"
 },
-"mot-bas-160": {
-"yol-haritasi/00 Proje Tanıtımı.md": "4e66198a2c90f3b1ca5e05de18ff203d03583e2e",
-"yol-haritasi/Bitiş.md": "9328bb8f3acf3a098915bf59f815fc159c2b8206",
-"yol-haritasi/Roadmap.md": "44ac7b25e2f962dd88c41950d177f6de04d685f3",
-"yol-haritasi/SIMDI.md": "da988e176c746a7f651306bd2b1b39f1fb42bfd4",
-"yol-haritasi/_durum/Harita.html": "00211831c62a2789c81be311533db9a9d8d17b3f",
-"yol-haritasi/_durum/kos_taban.json": "921420b0c5052031e37249cbf28d8f3b10decd06",
-"yol-haritasi/_durum/limit.json": "244d069f6f8b91d2b2a91a12d02c1b5f9a4e6c33",
-"yol-haritasi/_durum/olaylar.jsonl": "344bc12f67b4a1022cc7c327e08530d4c172881a",
-"yol-haritasi/alanlar/Motor/Başlangıç hattı 20 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak.md": "e72d4e0d812301a14a915f360857a0c0b2b9bd7d",
-"yol-haritasi/alanlar/Motor/Plan yürütücü 21 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma.md": "753454d68defdffc7ad70cca23f6bed6b77bcd97",
-"yol-haritasi/alanlar/Motor/Plan yürütücü 22 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma.md": "b00bbde8f71172a3df27b6c603b60fa64f01ee65",
-"yol-haritasi/alanlar/Motor/Çok proje 2.md": "d6829f07485b0d47f4b674522eb972965797f298",
-"yol-haritasi/hafiza/00_INDEX.md": "e6ff7e8b5f995cb8cf7a5dee35dacf091da9f0bf",
-"yol-haritasi/_durum/ara/mot-kos-118.md": "?8e86f7e94fa658e4150bc9c99e5532948908f8fc",
-"yol-haritasi/hafiza/Düşen uzak işin sahipliği oturumda kalır, sonraki koşu DUR v.md": "?06ef30d9b79d80023d515b64c59ee57c632d26d6",
-"yol-haritasi/hafiza/PowerShell -match Türkçe yerelde A-Z kümesi Ii harfini kaçır.md": "?9e23b803fa6f4dd6cf995a44712187b85598e4a7",
-"yol-haritasi/hafiza/Tekrar eden ret uzak  ssh özelliğinin son maddesi; sahte ssh.md": "?7de62198f550ca19f3b2fe75dabc843a4a346086",
-"yol-haritasi/kararlar/K-0301 uzak SSH yoluna scp ile dosya gönderme istiyor.md": "?15e9dfa7aae6722a186b25e01d5e05e7df2e8a4a"
+"mot-prj-9": {
+"yol-haritasi/00 Proje Tanıtımı.md": "c0b43e143a270b36ff01ebca01a15714dd0a6d8c",
+"yol-haritasi/Roadmap.md": "6a489a9d3fe017406911a149e4480f6eed5d7e5c",
+"yol-haritasi/SIMDI.md": "81c44f7f555035d4b434223b6f21ef88c1db382b",
+"yol-haritasi/_durum/Harita.html": "0ab0b0a0af9f460ef1ce3a08fbecb35f34a92028",
+"yol-haritasi/_durum/olaylar.jsonl": "13e88892fd81c63b404eab1805ceb45d1b914b11",
+"yol-haritasi/alanlar/Motor/Çok proje 2.md": "1cc6ebf7b7b4eef8c854697e659b97e695b45543"
 }
 }
