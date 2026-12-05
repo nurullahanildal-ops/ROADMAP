@@ -27,6 +27,7 @@ from .devir import baglam_oku as baglam_oku  # testler ve eski çağıranlar `ko
 from .dosya import gecici_sil
 from .harita import Harita
 from .hata import YhHata
+from .makine import Makine
 from .saglayici import BILESENLER as BILESENLER
 from .saglayici import HAFIF_ARACLAR as HAFIF_ARACLAR
 from .saglayici import LIMIT_ADI as LIMIT_ADI
@@ -901,6 +902,118 @@ def tam_takim_komutu(ayar: Ayar, gecici: Path, kok: Path | None = None) -> str |
     return [sys.executable, "-c", HAVUZ_KODU, str(n), u[0], str(liste)]
 
 
+# --- MOT-KOS-119: tam takım uzak makinede (`[kos] tam_takim_makine`); olmazsa yerelde, neden olaya -------------------
+UZAK_TAM_SURE = 2400  # uzak koşunun üst sınırı (sn): yerele dönüşe `TAM_TAKIM_SURE` içinde pay kalır
+UZAK_SONUC_DOSYASI = "uzak.json"  # geçici klasörde: koşunun nerede bittiği
+_OZET_KALIBI = r"^(FAIL: |ERROR: |Ran \d+ tests? in|FAILED|OK( |$))"
+
+
+def tam_takim_makinesi(ayar: Ayar, sorgu: Callable[..., Any] | None = None) -> tuple[Makine | None, str]:
+    """(makine, neden). Ayar yoksa (None, ""). Makine açık değil, ulaşılamıyor ya da yük eşiği aşılmışsa (None, neden)."""
+    from . import makine, uzak_ssh, uzak_yuva
+
+    ad = str(ayar.ham.get("kos", {}).get("tam_takim_makine") or "").strip()
+    if not ad:
+        return None, ""
+    sorgu = sorgu or uzak_ssh.calistir
+    try:
+        m = makine.yukle(ayar.ham).get(ad)
+        if m is None:
+            return None, f"{ad}: `[kos] makineler` ile açık değil"
+        if not m.cikti:
+            return None, f"{ad}: `cikti` klasörü tanımlı değil"
+        s = sorgu(m, "'YH|son|ok'", dizin=m.cikti)
+        if not s.tamam:
+            return None, f"{ad} ulaşılamadı: {uzak_ssh.hata_ozeti(s.hata, s.cikti, s.kod)}"
+        if engel := uzak_yuva.yuk_engeli(m, sorgu):
+            return None, f"{ad} meşgul: {engel}"
+    except YhHata as e:
+        return None, f"{ad}: {e}"[:200]
+    return m, ""
+
+
+def uzak_tam_takim_komutu(ayar: Ayar, m: Makine, hedef: Path, gece: bool) -> str:
+    """Uzak PowerShell'de tam takım. Kopyada motor varsa süreç havuzu, yoksa tarifin komutu; Python `m.python`."""
+    komut = _test_komutu(ayar)
+    u = _unittest_bicimi(komut)
+    if u and (hedef / "motor" / "yolharitasi" / "kos.py").is_file():
+        ic = f"from yolharitasi import kos; kos.uzak_havuz({tam_takim_paralel(ayar)}, '{u[1]}', '{u[2]}')"
+        kosu = f'{m.python} -c "{ic}"'
+    elif i := re.search(r"\s-m\s+(?:unittest|pytest)\b", komut):
+        kosu = m.python + komut[i.start() :]
+    else:
+        kosu = komut
+    return (
+        "[Console]::OutputEncoding=[System.Text.Encoding]::UTF8; "
+        "$env:PYTHONPATH=(Join-Path (Get-Location).Path 'motor'); $env:PYTHONIOENCODING='utf-8'; "
+        f"$env:YH_TARAYICI='0'; $env:{YAVAS_ORTAMI}='{1 if gece else 0}'; {kosu}"
+    )
+
+
+def uzak_havuz(n: int, bas_dizin: str, ust: str) -> None:
+    """Uzak makinede, HEAD kopyasının kökünde: bütün test modülleri süreç havuzunda (büyük dosya önce)."""
+    import tempfile
+
+    dosyalar = [p for p in Path(bas_dizin).rglob("test*.py") if "__pycache__" not in p.parts]
+    dosyalar.sort(key=lambda p: (-p.stat().st_size, p.as_posix()))
+    with tempfile.TemporaryDirectory(prefix="yh-liste-") as d:
+        liste = Path(d) / "moduller.txt"
+        liste.write_text("\n".join(_modul_adi(p.as_posix(), ust) for p in dosyalar) + "\n", encoding="utf-8")
+        bas = f'"{sys.executable}" -m unittest'
+        subprocess.run([sys.executable, "-c", HAVUZ_KODU, str(n), bas, str(liste)], check=False)
+
+
+def uzak_tam_takim_ciktisi(
+    m: Makine, hedef: Path, komut: str, git: Any = None, uzakta: Any = None, sorgu: Callable[..., Any] | None = None
+) -> str:
+    """Kopyanın HEAD'ini uzağa gönderip koşar; uzak günlükten yalnız özet ve düşen test satırlarını getirir.
+    Sonuç alınamazsa `YhHata`."""
+    from . import uzak, uzak_ssh
+
+    s = uzak.calistir(m, hedef, komut, zaman=UZAK_TAM_SURE, git=git, uzakta=uzakta)
+    if not s.tamam or not s.log:
+        neden = "; ".join(s.uyari[-1:] + s.son[-1:]) or "sonuç yok"
+        raise YhHata(f"uzak koşu başarısız (kod {s.kod}): {neden}"[:200])
+    yol = s.log.replace("'", "''")
+    betik = (
+        f"Get-Content -Encoding UTF8 -LiteralPath '{yol}' | Where-Object {{ $_ -cmatch '{_OZET_KALIBI}' }}"
+    )
+    r = (sorgu or uzak_ssh.calistir)(m, betik, dizin=m.cikti)
+    if not r.tamam or not tam_takim_ozeti(r.cikti)["test"]:
+        raise YhHata(f"uzak koşudan test sayısı alınamadı (günlük: {s.log})"[:200])
+    return str(r.cikti) + "\n"
+
+
+def uzak_kosucu_komutu(is_dosyasi: Path) -> list[str]:
+    motor = str(Path(__file__).resolve().parents[1])
+    ic = "import sys; sys.path.insert(0, sys.argv[1]); from yolharitasi import kos; kos.uzak_kosucu(sys.argv[2])"
+    return [sys.executable, "-c", ic, motor, str(is_dosyasi)]
+
+
+def uzak_kosucu(is_dosyasi: str) -> None:
+    """Arka plan süreci (çıktısı tam takım günlüğü): uzakta koşar; olmazsa aynı kopyada yerel komutu koşar."""
+    from . import ayar as ayar_modulu
+    from . import makine
+
+    veri = json.loads(Path(is_dosyasi).read_text(encoding="utf-8"))
+    hedef, ad = Path(veri["hedef"]), str(veri["makine"])
+    try:
+        a = ayar_modulu.yukle(Path(veri["kok"]))
+        m = makine.yukle(a.ham).get(ad)
+        if m is None:
+            raise YhHata("`[kos] makineler` ile açık değil")
+        cikti = uzak_tam_takim_ciktisi(m, hedef, uzak_tam_takim_komutu(a, m, hedef, bool(veri["gece"])))
+    except Exception as e:  # noqa: BLE001  uzaktaki her hata yerele döner
+        yer = {"makine": "yerel", "uzak_neden": f"{ad}: {e}"[:200]}
+        Path(veri["sonuc"]).write_text(json.dumps(yer, ensure_ascii=False), encoding="utf-8")
+        k = veri["yerel"]
+        subprocess.run(k, cwd=hedef, shell=isinstance(k, str), stderr=subprocess.STDOUT, check=False)
+        return
+    Path(veri["sonuc"]).write_text(json.dumps({"makine": ad}), encoding="utf-8")
+    sys.stdout.buffer.write(cikti.encode("utf-8"))
+    sys.stdout.flush()
+
+
 def tam_takim_ozeti(cikti: str) -> dict[str, Any]:
     """unittest / pytest çıktısından sayılar: test, başarısız, atlanan, düşen test adları (en çok 10)."""
     test = sum(int(x) for x in re.findall(r"^Ran (\d+) tests? in", cikti, re.M))
@@ -974,6 +1087,19 @@ def tam_takim_baslat(
     bayrak = 0x08000000 | 0x00000200 if os.name == "nt" else 0  # CREATE_NO_WINDOW | CREATE_NEW_PROCESS_GROUP
     parcalar = []
     k = tam_takim_komutu(ayar, gecici, hedef)
+    uzak_dosya = gecici / UZAK_SONUC_DOSYASI
+    secilen, neden = tam_takim_makinesi(ayar)
+    if secilen:
+        is_dosyasi = gecici / "uzak-is.json"
+        veri = {
+            "kok": str(ayar.kok), "hedef": str(hedef), "makine": secilen.ad, "gece": gece, "yerel": k,
+            "sonuc": str(uzak_dosya),
+        }
+        is_dosyasi.write_text(json.dumps(veri, ensure_ascii=False), encoding="utf-8")
+        k = uzak_kosucu_komutu(is_dosyasi)
+    elif neden:
+        yer = {"makine": "yerel", "uzak_neden": neden}
+        uzak_dosya.write_text(json.dumps(yer, ensure_ascii=False), encoding="utf-8")
     gunluk = gecici / "parca-1.log"
     with open(gunluk, "wb") as f:
         p = subprocess.Popen(
@@ -985,6 +1111,8 @@ def tam_takim_baslat(
         "gecici": str(gecici), "hedef": str(hedef), "sha": sha.strip(), "baslangic": saat(), "gece": gece,
         "parcalar": parcalar, "madde": madde, "temp": str(temp),
     }
+    if secilen or neden:
+        kayit["uzak_dosya"] = str(uzak_dosya)
     _tam_takim_kaydi(ayar).parent.mkdir(parents=True, exist_ok=True)
     _tam_takim_kaydi(ayar).write_text(json.dumps(kayit, ensure_ascii=False), encoding="utf-8")
     olay.yaz(ayar.durum_dizini, "kos_tam_takim_basla", sha=kayit["sha"], gece=gece, parca=len(parcalar))
@@ -1034,6 +1162,9 @@ def tam_takim_denetle(
         "sonuc": "zaman aşımı" if asim else ("kırık" if kirik else "geçti"), "sha": k.get("sha"), "sure": sure,
         "gece": k.get("gece"), **oz,
     }
+    if k.get("uzak_dosya"):  # MOT-KOS-119: nerede koştu; yerele döndüyse neden
+        with contextlib.suppress(OSError, ValueError):
+            sonuc.update(json.loads(Path(k["uzak_dosya"]).read_text(encoding="utf-8")))
     if kirik and not asim and oz["dusen"]:  # MOT-BAS-122: ağaçta geçiyorsa kırık commitsiz, kod düzeltme işi açılmaz
         from . import tam_takim_agac
 
@@ -1119,6 +1250,8 @@ def tam_takim_satiri(ayar: Ayar) -> str | None:
     ek = " · commitsiz: düşen testler ağaçta geçiyor, kod yazma; eksik dosyalar commit'e girsin" if son.get("commitsiz") else ""
     if son.get("artik"):
         ek += f" · TEMP artığı {son.get('artik')} öğe"
+    if son.get("makine"):
+        ek += f" · makine {son.get('makine')}" + (f" ({son.get('uzak_neden')})" if son.get("uzak_neden") else "")
     return (
         f"tam takım: {son.get('sonuc')} · {son.get('test')} test, {son.get('basarisiz')} başarısız, "
         f"{son.get('sure')} sn ({son.get('sha')}){ek}"

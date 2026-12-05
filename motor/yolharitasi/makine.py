@@ -12,6 +12,7 @@ hiç okunmaz (kapalıyken davranış bit bit aynı). Motor deposunda kişiye öz
     yuva = 1                      # uzakta en çok kaç yuva (öntanım 1)
     yetenek = ["gpu", "blender"]  # `makine::` / `gerek::` eşleşmesi için
     hesap = "ikinci"              # Claude hesabı adı (`[kos] hesaplar`); boş: yerelle aynı
+    python = "py -3.14"           # uzakta Python komutu (öntanım "py -3"); uzak tam takım bununla koşar
     [makine.yuk]                  # yük koruması eşikleri (hepsi isteğe bağlı)
     surec = ["blender.exe"]       # bu süreçler koşarken iş gitmez
     gpu_sicaklik = 80             # °C üstünde iş gitmez
@@ -31,7 +32,7 @@ from .hata import YhHata
 
 DOSYA_ADI = "makineler.toml"
 AD_BICIMI = re.compile(r"[a-z0-9][a-z0-9_-]*")
-_ALANLAR = {"ad", "ssh", "kok", "cikti", "yuva", "yetenek", "hesap", "yuk", "gizli_izin"}
+_ALANLAR = {"ad", "ssh", "kok", "cikti", "yuva", "yetenek", "hesap", "yuk", "gizli_izin", "python"}
 _YUK_ALANLARI = {"surec", "gpu_sicaklik", "pil_alti"}
 
 
@@ -55,6 +56,7 @@ class Makine:
     hesap: str = ""
     yuk: YukEsigi = field(default_factory=YukEsigi)
     gizli_izin: bool = False  # kişinin kalıcı onayı: gizli bilgi kapısı bu makineye karşı geçilir (105e, K-0273)
+    python: str = "py -3"  # uzakta Python komutu (MOT-KOS-119)
 
 
 def dosya_yolu(ev: Path | None = None) -> Path:
@@ -127,7 +129,18 @@ def _makine(t: Any, sira: int) -> Makine:
         hesap=_yazi(t, "hesap", ad),
         yuk=yuk,
         gizli_izin=_mantik(t.get("gizli_izin", False), ad, "gizli_izin"),
+        python=_python(t, ad),
     )
+
+
+def _python(t: dict[str, Any], ad: str) -> str:
+    """Uzak PowerShell komutuna aynen girer: boş, çift tırnak ve satır sonu olmaz."""
+    if "python" not in t:
+        return "py -3"
+    v = _yazi(t, "python", ad, zorunlu=True)
+    if any(c in v for c in '"\r\n'):
+        raise _hata(f"`{ad}`: `python` çift tırnak / satır sonu içeremez")
+    return v
 
 
 def acik_adlar(ham: dict[str, Any]) -> tuple[str, ...] | None:
