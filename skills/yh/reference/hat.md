@@ -518,7 +518,7 @@ Ağaca dökmeden (2d) sonra: `yh yarim mimari` salt okuma özet (≤ 3 KB), `--f
 
 - **Amaç:** kişinin `amac` kararı; yoksa en iyi MOT-BAS-2b adayı "<kaynaklar> (tahmin)" (kişi doğrulamadan öneri kesinleşmez,
   `yh yarim amac --sor`). İkisi de yoksa kart açılmaz: önce amaç.
-- **Özet:** kod haritasından (EKL-KUR-1f, `graphify-out` varsa o) dal başına dosya / satır, dallar arası içe aktarma yönleri,
+- **Özet:** kod haritasından (EKL-KUR-1f) dal başına dosya / satır, dallar arası içe aktarma yönleri,
   döngüler, merkez modül (≥ 5 giren), büyük modül (> 800 satır), sıcak noktalar, koddan okunan kararlar.
 - **İşaretler (kanıt, hüküm değil):** amaç yok / tahmin, döngü, yığılma (kodun > %70'i tek dalda), tanrı modül adayı (hem
   merkez hem büyük), katman yok (bütün kod kökte), test komutu yok.
@@ -572,7 +572,7 @@ API `uygulanmaz`, hata / test / gizli bilgi / SQL yine taranır.
   ör. dallar arası döngü) · denetimin büyük dediği (kökte dağınık kod, kanıtlı mimari kartı `cevap: kısmen | değil`). Gerisi
   küçük: doğrudan madde. Backend sorunu (gizli bilgi, SQL f-dizesi) her zaman engel + P0, kapıya girmez.
 - **Mimari bulguları (10a):** dallar arası döngü, tanrı modül adayı, kanıtlı kartın önerisi (`ice:: denetim:mimari:…`). Amaç,
-  yığılma, graphify işaretleri bulgu değil, bağlam.
+  yığılma işaretleri bulgu değil, bağlam.
 - **Tek turda soru:** `--uygula` bekleyen büyükleri tek karar maddesinde sorar (madde kodları + nedenleri). Claude önerisini
   `--oneri hepsi|hiçbiri|yalnız` ile verir (menü değil, gerekçeli). Kişi cevaplar: `yh cevap <karar> "hepsi"` / `"hiçbiri"` /
   `"<kod> <kod>"`; sonra `yh yarim bulgular --onay --dugum <ID>`: seçilene `onay::` (kapı açılır), ötekine iptal.
