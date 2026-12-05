@@ -58,8 +58,25 @@ def _olay(ayar: Ayar, ad: str, **veri: Any) -> None:
 def _kutu(ayar: Ayar, kimlik: str, yeni: str) -> None:
     h = _yukle(ayar)
     m = h.madde(kimlik)
+    onceki = m.kutu
     kutu_degistir(m.alan.satirlar, m, yeni)
     not_yaz(m.alan.yol, m.alan.satirlar)
+    if onceki in BITMIS and yeni not in BITMIS:
+        _ustleri_ac(ayar, m.id)
+
+
+def _ustleri_ac(ayar: Ayar, kimlik: str) -> None:
+    """Biten madde yeniden açılınca `[x]` üstleri de açılır (`_ustleri_kapat`ın tersi); iptal `[-]` üst kalır."""
+    neden = f"alt madde yeniden açıldı: {kimlik}"
+    while True:
+        u = _yukle(ayar).madde(kimlik).ust
+        if u is None:
+            return
+        if u.kutu == "x":
+            kutu_degistir(u.alan.satirlar, u, " ")
+            not_yaz(u.alan.yol, u.alan.satirlar)
+            _olay(ayar, "yeniden_acildi", id=u.id, neden=neden)
+        kimlik = u.id
 
 
 def _alan(ayar: Ayar, kimlik: str, ad: str, deger: str, coklu: bool = False) -> None:
