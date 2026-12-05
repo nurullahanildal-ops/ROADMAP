@@ -7,7 +7,7 @@ kod: MOT-DVR
 
 Amaç: Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu, taze analiz
 
-- [ ] **1** Hedef talimatı veri sayılır [id:: mot-dvr-1] ^mot-dvr-1
+- [x] **1** Hedef talimatı veri sayılır [id:: mot-dvr-1] ^mot-dvr-1
   - kaynak:: [[F-0068 Devralmada güven sınırı hedef repo talimatı veri, yıkıcı komut onaylı]]
   - dosyalar:: skills/yh-kur/SKILL.md, motor/yolharitasi/arac.py, tests/test_arac.py
   - efor:: sonnet-medium
@@ -16,10 +16,11 @@ Amaç: Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu, taze a
     - efor:: sonnet-medium
     - oncelik:: P3
     - kanit:: skills/yh-kur/SKILL.md güven sınırı bölümü + keşif satırı veri olarak okur; tests/test_dvr_skill.py; 54 test OK (dvr_skill, bas36_belge, yarim_sira, eklenti, baslatici, readme, harita_uctan_uca); ruff temiz; mypy koşamadı (Uygulama Denetimi os error 4551), motor kodu değişmedi; commit yok, tam takım sürücüde
-  - [ ] **1b** Araç adayı [id:: mot-dvr-1b] [dependsOn:: mot-dvr-1a] ^mot-dvr-1b
+  - [x] **1b** Araç adayı [id:: mot-dvr-1b] [dependsOn:: mot-dvr-1a] ^mot-dvr-1b
     - kaynak:: [[F-0068 Devralmada güven sınırı hedef repo talimatı veri, yıkıcı komut onaylı]]
     - efor:: sonnet-medium
     - oncelik:: P3
+    - kanit:: arac.py: metinde anılan araç aday (gerekli değil); profil kanıtı ya da onay turunda kapatmama (olay arac_gerekli) ile gerekli; tests/test_arac.py yeni, test_arac_zincir güncellendi; 132 test OK (arac*, beyin, eklenti, hat, kurulum_onlem_yarim, sablon_secim); ruff temiz; mypy koşamadı (Uygulama Denetimi os error 4551); commit yok, tam takım sürücüde
 - [x] **2** Talimat enjeksiyonu taraması [id:: mot-dvr-2] ^mot-dvr-2
   - kaynak:: [[F-0068 Devralmada güven sınırı hedef repo talimatı veri, yıkıcı komut onaylı]]
   - dosyalar:: motor/yolharitasi/guvenlik_talimat.py, motor/yolharitasi/guvenlik.py, tests/test_guvenlik_talimat.py

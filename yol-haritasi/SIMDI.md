@@ -1,14 +1,14 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %95 (878 / 918 yaprak) · güncellendi 2026-12-05T08:11:24+03:00
+yol-haritasi · %95 (879 / 920 yaprak) · güncellendi 2026-12-05T08:15:13+03:00
 
-▶ **[[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-1b|MOT-DVR-1b]]** Araç adayı · sırada
-  Motor › Devralma metodolojisi › 1 › 1b
+▶ **[[Devralma metodolojisi 3 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-24|MOT-DVR-24]]** Araç adayı kuralını belgele · sırada
+  Motor › Devralma metodolojisi (3. parça) › 24
 
 ## Sırada
 
-1. [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-1b|MOT-DVR-1b]] Araç adayı
+1. [[Devralma metodolojisi 3 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-24|MOT-DVR-24]] Araç adayı kuralını belgele
 2. [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-4a|MOT-DVR-4a]] Yan etki listesi
 3. [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-5a|MOT-DVR-5a]] Uçtan uca
 4. [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-9a|MOT-DVR-9a]] Kendi ağımız
@@ -31,6 +31,7 @@ yol-haritasi · %95 (878 / 918 yaprak) · güncellendi 2026-12-05T08:11:24+03:00
 - [[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-2a|MOT-EKP-2a]] _durum/ artık .gitignore'da; git'te izlenen eski dosyalar (olay günlüğü dahil ~46) izlemeden çıkarılsın mı, yeni proje kurulumu da (kurulum.py, listede yok) bunu yazsın mı? Dikkat: çıkarma commit'i birleşirken ana klasördeki bu dosyalar silinebilir; önce yedeklenip geri konmalı; onaylıyor musun?
 - [[Harita 12 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-51a|MOT-HRT-51a]] MOT-HRT-51a Hazır harita işi rehberi taslağını geçici klasörden kalıcı yerine taşı: bu iş korunan dosyaya dokunuyor (.claude/skills/mot-hrt/SKILL.md). Koşu bu işi şimdi yapsın mı; onaylıyor musun? (verilirse maddeye `onay:: kisi` yazılır); onaylıyor musun?
 - [[Plan yürütücü 21 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-119|MOT-KOS-119]] Uzak tam takım kodu hazır, sahte testler geçiyor; kapanış gerçek laptop denemesi istiyor, işçiye ağ yasak. Nasıl ilerlensin?
+- [[Eklenti ve kurulum — Claude Code eklentisi, yh, kancalar, projeme kur#^ekl-kur-10|EKL-KUR-10]] «ekl-kur» iş türünde 5 iş skill'siz bitti. Bu tür için skill üretilsin mi?
 
 ## Engelli
 
@@ -46,5 +47,6 @@ yol-haritasi · %95 (878 / 918 yaprak) · güncellendi 2026-12-05T08:11:24+03:00
 - [[S-0085 Skill önerisi «mot-dvr» iş türü tekrarlıyor]] (skill)
 - [[S-0086 Tam takım kırık 4 test düştü (54873a2e)]] (hata)
 - [[S-0088 yh kos teşhis (bağımlılık) MOT-KOS-119 kodu kendi]] (engel)
+- [[S-0089 Skill önerisi «ekl-kur» iş türü tekrarlıyor]] (skill)
 
-Biten / iptal yaprak: 893
+Biten / iptal yaprak: 894
