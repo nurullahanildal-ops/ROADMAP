@@ -9,7 +9,8 @@ oncelik: hemen
 merdiven: 2
 dogrulandi: evet
 maddeler: eko-ksf-1, eko-ksf-1a, eko-ksf-1b, eko-ksf-2, eko-ksf-2a, eko-ksf-2b, eko-ksf-3, eko-ksf-3a, eko-ksf-4, eko-ksf-4a
-ilerleme: 8/10
+ilerleme: 10/10
+uygulandi: 2026-12-06
 ---
 # F-0072 FAZ 0 Keşif ve ana plan: C diski metadata envanteri, proje kaydı, plan eşleme
 

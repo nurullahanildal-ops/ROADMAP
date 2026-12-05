@@ -50,15 +50,16 @@ Amaç: C diski ve projeler yalnız metadata ile envanterlenir, projeler yh'ye ba
     - oncelik:: P1
     - dosyalar:: .yolharitasi.toml
     - kanit:: yh proje ekle komutuyla Doublepc [[motor]] olarak .yolharitasi.toml dosyasına eklendi (../Doublepc); yh proje liste Doublepc %77 gösteriyor; 104 test OK
-- [ ] **4** Mevcut planların eşlenmesi [id:: eko-ksf-4] [dependsOn:: eko-ksf-3] ^eko-ksf-4
+- [x] **4** Mevcut planların eşlenmesi [id:: eko-ksf-4] [dependsOn:: eko-ksf-3] ^eko-ksf-4
   - kaynak:: [[F-0072 FAZ 0 Keşif ve ana plan C diski metadata envanteri, proje kaydı]]
   - dosyalar:: docs/TASARIM.md, yol-haritasi/rapor/
   - efor:: sonnet-medium
-  - [ ] **4a** Proje planları karşılaştırması [id:: eko-ksf-4a] ^eko-ksf-4a
+  - [x] **4a** Proje planları karşılaştırması [id:: eko-ksf-4a] ^eko-ksf-4a
     - kaynak:: [[F-0072 FAZ 0 Keşif ve ana plan C diski metadata envanteri, proje kaydı]]
     - efor:: sonnet-medium
     - oncelik:: P1
     - dosyalar:: docs/TASARIM.md, yol-haritasi/rapor/
+    - kanit:: dosya: yol-haritasi/rapor/plan-karsilastirmasi.md; Doublepc 10 alanı ekosistem fazlarına eşlendi; FAZ 2 için 3/4 ön koşul hazır; FAZ 8 için 5 açık madde; çakışma yok
 - [x] **5** Önlem: ekip al sina ayrık iş ağacında yanıltıcı KIRIK verir [id:: eko-ksf-5] ^eko-ksf-5
   - oncelik:: P1
   - ders:: ekip al sina ayrık iş ağacında yanıltıcı KIRIK verir
