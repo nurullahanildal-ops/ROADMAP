@@ -75,9 +75,10 @@ Amaç: C diski ve projeler yalnız metadata ile envanterlenir, projeler yh'ye ba
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
   - kanit:: test: tests.test_canli + tests.test_devir 20 test OK (1 atlama: iş ağacında kendi haritası yok); test_kendi_haritasi ana kasayla ayrıca OK; yeni test_arsivlenen_gunluk_birlesir; ruff + mypy temiz; dosyalar tests/canli.py, tests/test_devir.py, tests/test_canli.py
-- [ ] **8** Önlem: makine:: alanı uzak yuvada okunur ama yh dogrula tanımıyor [id:: eko-ksf-8] ^eko-ksf-8
+- [x] **8** Önlem: makine:: alanı uzak yuvada okunur ama yh dogrula tanımıyor [id:: eko-ksf-8] ^eko-ksf-8
   - oncelik:: P1
   - ders:: makine alanı uzak yuvada okunur ama yh dogrula tanımıyor
   - kaynak:: ders makine alanı uzak yuvada okunur ama yh dogrula tanımıyor
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
+  - kanit:: bicim.BILINEN_ALANLAR'a makine ve gerek eklendi; tests/test_dogrula_makine_alani.py + dogrula/bicim/tasi_proje/uzak_yuva_3a 50 test OK; ruff temiz, mypy 161 dosya temiz. Miras ve §32 dağılımı bu maddede yok (EKO-GIT-5a)
