@@ -68,13 +68,14 @@ kod: MOT-KOS
   - dosyalar:: motor/yolharitasi/denetci.py, motor/yolharitasi/sahiplik.py, tests/test_denetci.py
   - sade:: Uzak makinedeki iş düşünce madde bir saat kilitli kalmasın, koşu hemen sürebilsin
   - oncelik:: P3
-- [ ] **113** Sınırlı koşuda hazırlığın açtığı yeni madde hedef maddeleri dışarı itmesin [id:: mot-kos-113] ^mot-kos-113
+- [x] **113** Sınırlı koşuda hazırlığın açtığı yeni madde hedef maddeleri dışarı itmesin [id:: mot-kos-113] ^mot-kos-113
   - kabul:: devret --azami N öncesi sıranın ilk N maddesi koşu boyunca korunur; hazırlıkta açılan madde onlardan sonra gelir ya da sınır büyür ve bu çıktıda yazar (test)
   - boyut:: S
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/hazirla.py, motor/yolharitasi/kos.py, tests/test_hazirla.py
   - sade:: Sayılı işle başlayan koşuda sonradan eklenen iş, kişinin seçtiği işleri dışarı atmasın
   - oncelik:: P3
+  - kanit:: test 14/14 tests/test_hazirla.py · etkilenen liste 931 test OK (8 atlandı) · dosya: motor/yolharitasi/hazirla.py · ruff temiz · mypy çalışmadı: Uygulama Denetimi engelledi (os error 4551)
 - [ ] **115** Panel isteği: sorunun açık çözüm maddesi varsa ikinci madde açma, isteği ona bağla [id:: mot-kos-115] ^mot-kos-115
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/istek.py,tests/test_istek.py
