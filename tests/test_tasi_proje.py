@@ -95,12 +95,40 @@ class ProjeTasimaTesti(ornek.KasaTesti):
     def test_proje_siniri_asan_bag_reddedilir(self) -> None:
         once = self._dosyalar()
         with self.assertRaisesRegex(YhHata, "UI-AJN-1b -> be-ses-2"):
-            tasi.tasi(self.ayar, "ui-ajn-1b", "model:BE-SES")
+            tasi.tasi(self.ayar, "ui-ajn-1b", "model:BE-SES", bagli="birlikte")
         self.not_yaz(KAYNAK, self.not_metni(KAYNAK).replace("[id:: ui-ajn-2]", "[id:: ui-ajn-2] [dependsOn:: ui-ajn-1a]"))
         with self.assertRaisesRegex(YhHata, "UI-AJN-2 -> ui-ajn-1a"):
-            tasi.tasi(self.ayar, "ui-ajn-1a", "model:BE-SES")
+            tasi.tasi(self.ayar, "ui-ajn-1a", "model:BE-SES", bagli="birlikte")
         degisen = {p for p, b in self._dosyalar().items() if once.get(p) != b}
         self.assertEqual(degisen, {self.kok / "yol-haritasi" / KAYNAK})
+
+    def test_bagli_kir_asan_bag_ikinciye_donusur(self) -> None:
+        # ui-ajn-1b -> be-ses-2 (kaynak projede); bagli kir varsayılanı ile başarılı taşınır
+        r = tasi.tasi(self.ayar, "ui-ajn-1b", "model:BE-SES")
+        yeni_id = r.eslesme["ui-ajn-1b"]
+        hedef_m = self._hedef().madde(yeni_id)
+        self.assertEqual(hedef_m.bagimli, ["ikinci:örnek:be-ses-2"])
+
+    def test_bagli_kir_giris_baglari_guncellenir(self) -> None:
+        # ui-ajn-2 -> ui-ajn-1a; ui-ajn-1a taşındıktan sonra kaynak güncellenir
+        self.not_yaz(KAYNAK, self.not_metni(KAYNAK).replace("[id:: ui-ajn-2]", "[id:: ui-ajn-2] [dependsOn:: ui-ajn-1a]"))
+        r = tasi.tasi(self.ayar, "ui-ajn-1a", "model:BE-SES")
+        yeni_id = r.eslesme["ui-ajn-1a"]
+        kaynak_m = self.harita().madde("ui-ajn-2")
+        self.assertEqual(kaynak_m.bagimli, [f"ikinci:modelleyici:{yeni_id}"])
+
+    def test_geldigi_eklenir(self) -> None:
+        tasi.tasi(self.ayar, "ui-ajn-1a", "model:BE-SES")
+        m = self._hedef().madde("be-ses-6")
+        self.assertEqual(m.deger("geldigi"), "Örnek:UI-AJN-1a")
+
+    def test_iki_gunluge_olay(self) -> None:
+        tasi.tasi(self.ayar, "ui-ajn-1a", "model:BE-SES")
+        kaynak_kayit = [k for k in olay.oku(self.ayar.durum_dizini) if k["olay"] == "tasi"]
+        hedef_kayit = [k for k in olay.oku(yukle(self.motor).durum_dizini) if k["olay"] == "tasi"]
+        self.assertEqual(len(kaynak_kayit), 1)
+        self.assertEqual(len(hedef_kayit), 1)
+        self.assertEqual(hedef_kayit[0]["proje"], "Örnek")
 
     def test_hedef_bozulursa_iki_proje_de_geri_alinir(self) -> None:
         once = {p: b for p, b in self._dosyalar().items() if p.suffix == ".md"}
