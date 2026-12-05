@@ -90,3 +90,4 @@
 - [[Ekip üye kipinde gece koşusu kendi yazdığı harita notlarına]] — Laptopta /yh-kos gece: DUR ekip: çalışma ağacı temiz değil; dal yh/gece-TARİH aç
 - [[pythonw görevinde git çağrıları ardı ardına cmd penceresi aç]] — yh-ekip-dinle görevi dakikada bir koşarken ekranda art arda git / cmd pencereler
 - [[ekip al sina ayrık iş ağacında yanıltıcı KIRIK verir]] — yh ekip al sina birleşik hâlde 3 test düşük der (test_kasa_temiz x2, test_kur gü
+- [[Ekip panelleri ayrışır her makine yalnız kendi ağacını sayıy]] — Ana makine paneli 905 tamam / Koşu Durdu, laptop paneli 910 tamam / Koşu Canlı M
