@@ -1,11 +1,12 @@
 """Araç denetimi (MOT-BAS-26e, v2 MOT-BAS-71e / F-0037): proje analizine göre ekle / koru / kapat, tek onay turu.
 
 Yol tek: proje profili (`arac_sinyal.profil_cikar`) + envanter (`arac_envanter`, proje + kullanıcı düzeyi) + projenin
-kendi oturum kayıtlarından kullanım (`arac_kullanim`) + karar kuralı (`arac_karar`, K-0194). Kalem projenin yazısında
-(CLAUDE.md, README, AGENTS.md) anılıyorsa gerekli sayılır. Ekle önerisi sinyal tablosundandır (kategori başına en çok 2,
-kurulu olan önerilmez; yalnız metin, dosyaya yazılmaz). Kapat önerileri `arac_uygula` ile yedekli yazılır, ama kişi onayı
-olmadan değil: öneri onay turuna ertelenir, cevap gelince `onaytur` uygular. Yarım zincir (`denetle`) ve yeni projede skill
-aşaması (`hat.skill_tara`) aynı `tara`yı kullanır.
+kendi oturum kayıtlarından kullanım (`arac_kullanim`) + karar kuralı (`arac_karar`, K-0194). Kalemin projenin yazısında
+(CLAUDE.md, README, AGENTS.md) anılması onu gerekli yapmaz, yalnız aday yapar (MOT-DVR-1b: hedefin metni veridir);
+gerekliye kanıtla (profil sinyali) ya da kişi onayıyla (onay turunda adayı kapatmamak, olay `arac_gerekli`) geçer.
+Ekle önerisi sinyal tablosundandır (kategori başına en çok 2, kurulu olan önerilmez; yalnız metin, dosyaya yazılmaz). Kapat
+önerileri `arac_uygula` ile yedekli yazılır, ama kişi onayı olmadan değil: öneri onay turuna ertelenir, cevap gelince
+`onaytur` uygular. Yarım zincir (`denetle`) ve yeni projede skill aşaması (`hat.skill_tara`) aynı `tara`yı kullanır.
 """
 
 from __future__ import annotations
@@ -13,11 +14,12 @@ from __future__ import annotations
 import contextlib
 import json
 import re
+from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
-from . import onaytur
-from .arac_envanter import envanter, kurulu_adlar
+from . import olay, onaytur
+from .arac_envanter import Kalem, envanter, kurulu_adlar
 from .arac_karar import KAPAT, Karar, gerekli, karar_ver
 from .arac_kullanim import kullanim
 from .arac_sinyal import WEB, Profil, oner, profil_cikar
@@ -26,6 +28,8 @@ from .ayar import Ayar
 from .hata import YhHata
 
 YAZI_DOSYALARI = ("CLAUDE.md", "README.md", "AGENTS.md")
+ADAY_NOTU = "aday: proje metninde anılıyor, kanıt yok"
+ONAY_OLAYI = "arac_gerekli"
 WEB_ALTYAPI = ("react", "next", "vue", "svelte", "vite")
 EKLE = {"web": ("mcp", "playwright", "web arayüzü var, tarayıcıda deneme için")}
 
@@ -50,6 +54,21 @@ def _yazi(ayar: Ayar) -> str:
 def _anildi(ad: str, yazi: str) -> bool:
     kok = re.split(r"[@:]", ad)[0].lower()
     return bool(kok) and kok in yazi
+
+
+def _onayli(ayar: Ayar) -> set[tuple[str, str]]:
+    """Kişinin onay turunda gerekliye geçirdiği adaylar: (tür, ad)."""
+    return {(str(o.get("tur")), str(o.get("ad"))) for o in olay.oku(ayar.durum_dizini) if o.get("olay") == ONAY_OLAYI}
+
+
+def _karar(k: Kalem, profil: Profil, n: int | None, yazi: str, onayli: set[tuple[str, str]]) -> tuple[Karar, bool]:
+    """Kalemin kararı ve aday olup olmadığı. Metinde anılmak gerekliliği değiştirmez, yalnız nedene aday notu ekler."""
+    if (k.tur, k.ad) in onayli:
+        return replace(karar_ver(k, True, n), neden="kişi onayıyla gerekli"), False
+    karar = karar_ver(k, gerekli(k, profil), n)
+    if karar.gerekli is True or not (yazi and _anildi(k.ad, yazi)):
+        return karar, False
+    return replace(karar, neden=f"{karar.neden}; {ADAY_NOTU}"), True
 
 
 def _altyapi(ayar: Ayar) -> set[str]:
@@ -90,7 +109,7 @@ def profil_metni(p: Profil) -> str:
 
 
 def tara(ayar: Ayar, ev: Path | None = None, dizinler: list[Path] | None = None) -> dict[str, Any]:
-    """`{"profil", "kararlar", "kapat": [Aday], "koru": [(tür, ad)], "ekle": [(tür, ad, neden)]}`.
+    """`{"profil", "kararlar", "kapat": [Aday], "koru": [(tür, ad)], "aday": [(tür, ad)], "ekle": [(tür, ad, neden)]}`.
 
     `ev`: kullanıcı ev dizini (None: gerçek ev). `dizinler`: oturum kaydı dizinleri (None: `olcum.kayit_dizinleri`).
     Kayıt yoksa kullanım ölçülemez, kapat önerilmez (belirsiz → koru).
@@ -101,14 +120,18 @@ def tara(ayar: Ayar, ev: Path | None = None, dizinler: list[Path] | None = None)
     kalemler = envanter(ayar.kok, ev)
     sayim = kullanim(kalemler, kayit_dizinleri(ayar) if dizinler is None else dizinler)
     yazi = _yazi(ayar)
+    onayli = _onayli(ayar)
     kararlar: list[Karar] = []
+    adaylar: list[tuple[str, str]] = []
     for k, n in sayim:
-        gerek = True if yazi and _anildi(k.ad, yazi) else gerekli(k, profil)
-        kararlar.append(karar_ver(k, gerek, n))
+        karar, aday_mi = _karar(k, profil, n, yazi, onayli)
+        kararlar.append(karar)
+        if aday_mi:
+            adaylar.append((k.tur, k.ad))
     kapat = [a for k in kararlar if (a := k.aday) is not None]
     koru = [(k.kalem.tur, k.kalem.ad) for k in kararlar if k.karar != KAPAT]
     ekle = [(o.tur, o.ad, o.neden) for o in oner(profil, kurulu_adlar(kalemler))]
-    return {"profil": profil, "kararlar": kararlar, "kapat": kapat, "koru": koru, "ekle": ekle}
+    return {"profil": profil, "kararlar": kararlar, "kapat": kapat, "koru": koru, "aday": adaylar, "ekle": ekle}
 
 
 def _adlar(kararlar: list[Karar]) -> str:
@@ -153,6 +176,11 @@ def metin(r: dict[str, Any]) -> str:
     if isinstance(r.get("profil"), Profil):
         st.append(profil_metni(r["profil"]))
     st += [x for t in KATEGORI if (x := _kategori_satiri(t, r))]
+    if r.get("aday"):
+        adlar = ", ".join(f"{t} {a}" for t, a in r["aday"])
+        st.append(f"Aday (proje metninde anılıyor, kanıt yok; gerekli sayılmaz): {adlar}")
+    if any(ADAY_NOTU in a.neden for a in r["kapat"]):
+        st.append("Kapatma listesindeki adayı seçmezsen onayınla gerekli sayılır.")
     if r["ekle"]:
         st.append("Ekle önerileri yazılmaz: kurmak istersen sen kurarsın (yukarıdaki yere).")
     if r["kapat"]:
@@ -173,7 +201,7 @@ def denetle(ayar: Ayar, dugum: str) -> str:
 
 
 def cevapla(ayar: Ayar, hedef: str, cevap: str) -> str:
-    """Onay turu cevabı: seçilen kapat adayları yedekli yazılır."""
+    """Onay turu cevabı: seçilen kapat adayları yedekli yazılır; seçilmeyen metin adayı gerekliye geçer."""
     from . import arac_uygula as au
 
     try:
@@ -181,6 +209,10 @@ def cevapla(ayar: Ayar, hedef: str, cevap: str) -> str:
     except (ValueError, TypeError) as e:
         raise YhHata("araç önerisi okunamadı (onay kaydı bozuk)") from e
     secim = au.secim_coz(cevap, len(adaylar))
-    if not secim:
-        return "araç denetimi: hiçbiri kapatılmadı"
-    return au.ozet(au.uygula(ayar.kok, adaylar, secim))
+    sonuc = au.ozet(au.uygula(ayar.kok, adaylar, secim)) if secim else "araç denetimi: hiçbiri kapatılmadı"
+    onaylanan = [a for i, a in enumerate(adaylar) if i not in secim and ADAY_NOTU in a.neden]
+    for a in onaylanan:
+        olay.yaz(ayar.durum_dizini, ONAY_OLAYI, tur=a.tur, ad=a.ad, kanit=f"onay turu cevabı: {cevap.strip()}")
+    if onaylanan:
+        sonuc += " Gerekli sayıldı (onayınla): " + ", ".join(f"{a.tur} {a.ad}" for a in onaylanan) + "."
+    return sonuc
