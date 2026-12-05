@@ -23,6 +23,8 @@ SORU_GENEL = frozenset(
     kokler("nerede dursun nasıl neden hangi olsun olmalı yapalım yapılsın gerek kendi şimdi sonra var yok mu")
 )
 ORTAK_KONU_EN_AZ = 2
+# Konu değil kategori (/yh-fikir, /yh-soru): eşleşmede konu sayılmaz, sorusu maddesiz sorulabilir (MOT-SRG-22)
+MADDESIZ_KONULAR = ("fikir", "teshis")
 
 
 @dataclass
@@ -73,8 +75,8 @@ def onceki_karar(ayar: Ayar, h: Harita, soru: str, dugum: str = "", konu: str = 
             if en[0] < 2.0 or k.id > (en[1].id if en[1] else ""):
                 en = (2.0, k)
             continue
-        # "fikir" konu değil kategori: her fikir sorusu aynı konuya düşmesin, yalnız soru benzerliği
-        ayni_konu = konu and konu != "fikir" and k.konu and sade(konu) == sade(k.konu)
+        # kategori konu: her fikir / teşhis sorusu aynı karara düşmesin, yalnız soru benzerliği
+        ayni_konu = konu and konu not in MADDESIZ_KONULAR and k.konu and sade(konu) == sade(k.konu)
         puan = 1.0 if ayni_konu else benzerlik(soru, k.soru)
         if not ayni_konu and _ortak_konu(soru, k.soru) < ORTAK_KONU_EN_AZ:
             continue  # tek ortak konu sözcüğü (ör. "harita") ilgi sayılmaz
@@ -276,13 +278,13 @@ def suz(
             onaytur.ertele(ayar, toplanan.konu, soru, secenekler, oneri, "", konu)
             olay.yaz(ayar.durum_dizini, "soru", id=None, neden="onay turuna ertelendi (düğümsüz)")
             return Sonuc("SOR", soru.strip(), kaynak="onay turu", secenekler=secenekler, oneri=oneri)
-        if m is None and konu == "fikir":
+        if m is None and konu in MADDESIZ_KONULAR and not dugum:
             _soru_denetle(secenekler, oneri)
-            # /yh-fikir: henüz madde yok; soru aynı turda kişiye sorulur, cevap `yh karar … --konu fikir` olur
-            olay.yaz(ayar.durum_dizini, "soru", id=None, neden="fikir: maddesiz, aynı turda")
+            # /yh-fikir, /yh-soru: madde yok; soru aynı turda kişiye sorulur, cevap `yh karar … --konu <konu>` olur
+            olay.yaz(ayar.durum_dizini, "soru", id=None, neden=f"{konu}: maddesiz, aynı turda")
             return Sonuc("SOR", soru.strip(), secenekler=secenekler, oneri=oneri)
         if m is None:
-            raise YhHata("kişiye sorulacak soru bir maddeye bağlanmalı: --dugum <ID> (fikir sorusu: --konu fikir)")
+            raise YhHata("kişiye sorulacak soru bir maddeye bağlanmalı: --dugum <ID> (maddesiz: --konu fikir | teshis)")
         if m.kutu == "x":
             raise YhHata(f"{m.kod} bitmiş; soru için yeni madde ya da sorun açın")
         _soru_denetle(secenekler, oneri)

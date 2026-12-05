@@ -85,6 +85,37 @@ function duraklatilanlar(kok) {
   return sonuc;
 }
 
+// Zaman çizelgesi (MOT-HRT-50a, F-0064): olay adı -> sade metin; listede olmayan olay (iç kayıt) çizelgeye girmez.
+const OLAY_ADI = {
+  kos_sur_basla: "koşu başladı", basla: "işe başlandı", bitti: "iş bitti", bitti_reddi: "kapanış reddedildi",
+  kos_deneme: "deneme kapanmadı", kos_birlestir: "ana dala birleştirildi", kos_commit: "commit atıldı", kos_bol: "iş bölündü",
+  ekle: "yeni iş açıldı", iptal: "iş iptal edildi", soru: "sana soru soruldu", cevap: "soru cevaplandı", sorun: "sorun kaydedildi",
+  sorun_kapandi: "sorun kapandı", kos_teshis: "takılma teşhis edildi", kos_askiya: "işler askıya alındı",
+  kos_geri_birakildi: "iş geri bırakıldı", kos_limit_bekle: "limit bekleniyor", kos_tam_takim_basla: "tam test başladı",
+  kos_tam_takim: "tam test", kos_sur_bitti: "koşu bitti",
+};
+const CIZELGE_BOY = 20;
+function olayAdi(o) {
+  if (o.olay === "kos_birlestir" && o.durum !== "birlesti") return "birleştirilemedi";
+  if (o.olay === "kos_tam_takim") return "tam test: " + String(o.sonuc || "bitti");
+  return OLAY_ADI[o.olay];
+}
+// Son 20 olay: {saat, ad, id, yuva}. yuva olayda yoksa maddenin bu koşuda son görüldüğü yuvadan gelir (0: bilinmiyor).
+function cizelge(l) {
+  const yuvasi = {};
+  const sonuc = [];
+  l.forEach((o) => {
+    const id = String(o.id || "");
+    const m = /yuva-(\d+)$/.exec(String(o.oturum || ""));
+    const yuva = Number(o.yuva) || (m ? Number(m[1]) : 0);
+    if (id && yuva) yuvasi[id] = yuva;
+    if (!Object.prototype.hasOwnProperty.call(OLAY_ADI, o.olay)) return;
+    const t = Date.parse(String(o.zaman || ""));
+    sonuc.push({ saat: isNaN(t) ? "" : saatMetni(t / 1000), ad: olayAdi(o), id, yuva: yuva || yuvasi[id] || 0 });
+  });
+  return sonuc.slice(-CIZELGE_BOY);
+}
+
 // Koşu özeti (canlı bant sayaçları): olaylar.jsonl'de son `kos_sur_basla`dan bu yana biten iş, açılan iş, soru, sorun, tur;
 // koşu bittiyse bitiş zamanı ve nedeni. Dosyanın yalnız son 2 MB'ı okunur; değişmediyse (boy + zaman) önbellekten döner.
 let KOS_OZET = { anahtar: "", deger: null };
@@ -118,10 +149,54 @@ function kosOzeti(kok) {
       biten: l.filter((o) => o.olay === "bitti" && o.id).map((o) => String(o.id)),
       yeni: say("ekle"), soru: say("soru"), sorun: say("sorun"), tur: say("kos_sur_tur"),
       bitis: son ? String(son.zaman || "") : "", neden: son ? String(son.neden || "").replace(/^DUR\s+/, "") : "",
+      olaylar: cizelge(l),
     };
   }
   KOS_OZET = { anahtar: an, deger: d };
   return d;
+}
+
+// Çok ajanlı canlı veri (MOT-HRT-49a, F-0064): yuva listesi, sürücü aşaması ve sağlık. Paralel kipte işçi adımları
+// kos_canli.json "yuvalar"a yazılır (üst düzey madde.adim oradan beslenmez); tek madde kipinde liste tek ajandır.
+const SESSIZ_ESIK = 600; // sn: bu kadar olaysız (ya da araç sonucu gelmeden) geçen ajan "takılmış olabilir"
+function saatMetni(sn) {
+  const d = new Date(Number(sn) * 1000);
+  return Number(sn) ? [d.getHours(), d.getMinutes(), d.getSeconds()].map((x) => String(x).padStart(2, "0")).join(":") : "";
+}
+function asamaOzet(a) {
+  if (!a || typeof a !== "object" || !a.metin) return null;
+  return { ad: String(a.ad || ""), metin: String(a.metin), baslangic: Number(a.baslangic) || 0, bitis: Number(a.bitis) || 0 };
+}
+// pid: bilinmiyorsa 0 (pidYasiyor: null). Yuvada aşama varsa işçi dönmüş, iş sürücüdedir: sessizlik takılma sayılmaz.
+function saglikOzet(son, pid, asama, simdi, yasiyor) {
+  const sessiz = son ? Math.max(0, Math.floor(simdi - son)) : 0;
+  const yasar = pid ? !!yasiyor(pid) : null;
+  const durum = asama ? "iyi" : yasar === false ? "surec_yok" : sessiz >= SESSIZ_ESIK ? "sessiz" : "iyi";
+  return { durum, sessiz, pid, pidYasiyor: yasar };
+}
+function ajanOzet(y, simdi, yasiyor) {
+  const baslangic = Number(y.baslangic) || 0, aracZaman = Number(y.arac_zaman) || 0, aracBitti = Number(y.arac_bitti) || 0;
+  const asama = asamaOzet(y.asama);
+  return {
+    yuva: Number(y.yuva) || 0,
+    kod: String(y.kod || y.id || ""),
+    baslik: String(y.baslik || ""),
+    model: String(y.model || ""),
+    efor: String(y.efor || ""),
+    hesap: String(y.hesap || ""),
+    makine: String(y.makine || ""),
+    yer: String(y.yer || ""),
+    baslangic,
+    adim: Number(y.adim) || 0,
+    arac: String(y.arac || ""),
+    aracAyrinti: String(y.ayrinti || ""),
+    aracZaman,
+    aracBitti,
+    adimlar: (Array.isArray(y.adimlar) ? y.adimlar : []).filter((a) => a && typeof a === "object")
+      .map((a) => ({ saat: saatMetni(a.saat), zaman: Number(a.saat) || 0, arac: String(a.arac || ""), ayrinti: String(a.ayrinti || "") })),
+    asama,
+    saglik: saglikOzet(Math.max(baslangic, aracZaman, aracBitti), Number(y.pid) || 0, asama, simdi, yasiyor),
+  };
 }
 
 function canliDurum(kok, simdi, yasiyor) {
@@ -131,21 +206,54 @@ function canliDurum(kok, simdi, yasiyor) {
   const m = c.madde && typeof c.madde === "object" ? c.madde : null;
   const t = Number(c.guncelleme) || 0;
   const surucu = !!(s && yasiyor(Number(s.pid)));
-  const taze = t && simdi - t <= (s ? 3600 : 600); // sohbet içi madde (sürücüsüz) 10 dk sessizse bayat
+  let asama = asamaOzet(c.asama);
+  const tt = c.tam_takim && typeof c.tam_takim === "object" ? c.tam_takim : null; // arka plandaki tam test
+  const tamTest = tt ? { ad: "tam_test", metin: "tam test koşuyor", baslangic: Number(tt.baslangic) || 0, bitis: 0 } : null;
+  // sohbet içi madde (sürücüsüz) 10 dk sessizse bayat; bitişi ileride olan aşama (limit beklemesi) sessiz de olsa taze
+  const taze = (t && simdi - t <= (s ? 3600 : 600)) || !!(surucu && asama && asama.bitis > simdi);
   // Sürücü süreci yaşıyorsa madde kapansa da koşu canlı: işçi kapanıştan sonra tam testi koşarken bant
   // "çalışmıyor" yazıp kişiye koşu durdu sandırıyordu.
   const canli = !!((m && !m.kapandi && taze && (s ? surucu : true)) || (surucu && taze));
   let md = "";
   try { md = fs.readFileSync(path.join(kok, ...DURUM, "CANLI.md"), "utf8"); } catch (e) { md = ""; }
   const sat = md.split(/\r?\n/);
-  const bas = /^# Şimdi yürüyen: (\S+)/.exec(sat[0] || "");
+  // MOT-BAS-158: kapanan koşunun notu "Son yürüyen"; canlı değilken "Şimdi yürüyen" kalmışsa da son yürüyen gösterilir
+  const bas = /^# (?:Şimdi|Son) yürüyen: (\S+)/.exec(sat[0] || "");
+  // MOT-KOS-114b: canlı değilken (kayıt yok / bayat) notun anlattığı "son yürüyen"; paralel notta bütün kodlar
+  const son = /^# Son yürüyen: (.+?) — bitti (\d\d:\d\d:\d\d)(?: \((.*)\))?\s*$/.exec(sat[0] || "");
+  const kalan = /^# Şimdi yürüyen: (.+?)\s*$/.exec(sat[0] || "");
+  let sonYur = { kod: "", saat: "", neden: "" };
+  if (!canli && son) sonYur = { kod: son[1], saat: son[2], neden: son[3] || "" };
+  else if (!canli && kalan) sonYur = { kod: kalan[1], saat: "", neden: "koşu durdu (kayıt yok ya da bayat)" };
   const adimlar = [];
   sat.forEach((l) => { const x = ADIM_RE.exec(l); if (x) adimlar.push({ saat: x[1], arac: x[2], ayrinti: x[3] || "" }); });
-  return {
+  const yuvalar =c.yuvalar && typeof c.yuvalar === "object" ? Object.keys(c.yuvalar).map((k) => c.yuvalar[k])
+    .filter((y) => y && typeof y === "object" && (y.kod || y.id)) : [];
+  let ajanlar = [];
+  if (canli && yuvalar.length) ajanlar = yuvalar.map((y) => ajanOzet(y, simdi, yasiyor)).sort((a, b) => a.yuva - b.yuva);
+  else if (canli && m && !m.kapandi) {
+    ajanlar = [ajanOzet(Object.assign({}, m, {
+      baslik: m.baslik || (bas ? (sat[2] || "").trim() : ""), adim: m.adim != null ? m.adim : adimlar.length,
+      arac: s && s.arac, ayrinti: s && s.ayrinti, arac_zaman: (s && s.arac_zaman) || t, arac_bitti: s && s.arac_bitti,
+      adimlar: [], pid: 0,
+    }), simdi, yasiyor)];
+    ajanlar[0].adimlar = adimlar.slice(-8).map((a) => Object.assign({ zaman: 0 }, a));
+    if (asama) { ajanlar[0].asama = asama; ajanlar[0].saglik.durum = "iyi"; }
+  }
+  if (!asama) asama = tamTest;
+  // Genel sağlık: ajan varsa en kötüsü; ajan arasında sürücünün kendi sessizliği (aşaması yoksa)
+  let saglik = null;
+  if (canli) {
+    const kotu = ajanlar.find((a) => a.saglik.durum === "surec_yok") || ajanlar.find((a) => a.saglik.durum === "sessiz");
+    if (ajanlar.length) saglik = Object.assign({ kod: (kotu || ajanlar[0]).kod }, (kotu || ajanlar[0]).saglik);
+    else saglik = Object.assign({ kod: "" }, saglikOzet(Math.max(t, Number(s && s.arac_zaman) || 0), Number(s && s.pid) || 0, asama, simdi, yasiyor));
+  }
+  const sonuc = {
     canli,
     surucu,
     kip: (s && s.kip) || "",
     kod: (m && m.kod) || (bas ? bas[1] : ""),
+    sonKod: sonYur.kod, sonSaat: sonYur.saat, sonNeden: sonYur.neden,
     kapandi: !!(m && m.kapandi),
     baslik: bas ? (sat[2] || "").trim() : "",
     model: (m && m.model) || "",
@@ -167,7 +275,25 @@ function canliDurum(kok, simdi, yasiyor) {
     // Uzak yuvada (laptop) yürüyen işler: bant "laptopta: KOD" gösterir
     uzak: canli && c.yuvalar && typeof c.yuvalar === "object" ? Object.keys(c.yuvalar).map((k) => c.yuvalar[k])
       .filter((y) => y && typeof y === "object" && y.makine && y.kod).map((y) => ({ makine: String(y.makine), kod: String(y.kod), baslangic: Number(y.baslangic) || 0 })) : [],
+    ajanlar,
+    asama, // sürücünün ajan arası işi: {ad, metin, baslangic, bitis}; yoksa null
+    tamTest,
+    saglik,
   };
+  // Paralel kip: tekil alanlar yuvalardan dolar ("0 adım" ve CANLI.md'nin "N ajan çalışıyor" satırı başlık olmasın)
+  if (canli && yuvalar.length) {
+    const ilk = ajanlar[0];
+    const son = ajanlar.reduce((a, b) => (b.aracZaman > a.aracZaman ? b : a));
+    Object.assign(sonuc, {
+      kod: ilk.kod, kapandi: false, baslik: ilk.baslik, model: ilk.model, efor: ilk.efor, yer: ilk.yer, baslangic: ilk.baslangic,
+      adim: ajanlar.reduce((n, a) => n + a.adim, 0),
+      son: son.arac ? son.arac + (son.aracAyrinti ? " · " + son.aracAyrinti : "") : "",
+      arac: son.arac, aracAyrinti: son.aracAyrinti, aracZaman: son.aracZaman, aracBitti: son.aracBitti,
+      adimlar: [].concat(...ajanlar.map((a) => a.adimlar)).sort((a, b) => a.zaman - b.zaman).slice(-8)
+        .map((a) => ({ saat: a.saat, arac: a.arac, ayrinti: a.ayrinti })),
+    });
+  }
+  return sonuc;
 }
 
 function mdler(dir, cikti) {
@@ -609,6 +735,34 @@ function bugunTarih(d) {
 
 // Python başlatıcısı platforma göre (MOT-HRT-17): Windows'ta "py -3", Linux / Mac'te "python3".
 // Komut kurucular sürüm bayrağını ("-3.12") başa koyar; burada başlatıcıya göre çevrilir.
+// EKL-KUR-9b: sürüm durumunun tek kaynağı `yh surum --json` (surum.py); proje gerekmez, her klasörde çalışır.
+const SURUM_ILK = 1500; // ms: açılışı bekletmemek için ilk bakış ertelenir
+const SURUM_ARALIK = 6 * 60 * 60 * 1000; // uzak bakışı motor günde bire indirir
+const SURUM_ADI = { depo: "depo", kullanici: "skill / komutlar", vsix: "VS Code paneli" };
+function surumKomutu() {
+  return ["-3.12", "-m", "yolharitasi", "surum", "--json"];
+}
+function guncelleKomutu() {
+  return ["-3.12", "-m", "yolharitasi", "guncelle"];
+}
+// {eski, katmanlar: [{ad, ayrinti}] (yalnız eski olanlar)}; çıktı okunamazsa null.
+function surumOzet(ham) {
+  let d = null;
+  try { d = JSON.parse(String(ham)); } catch (e) { return null; }
+  if (!d || !d.katmanlar || typeof d.katmanlar !== "object") return null;
+  const l = Object.keys(d.katmanlar).filter((a) => d.katmanlar[a] && d.katmanlar[a].durum === "eski")
+    .map((a) => ({ ad: SURUM_ADI[a] || a, ayrinti: String(d.katmanlar[a].ayrinti || "") }));
+  return { eski: !!d.eski, katmanlar: l };
+}
+function surumMetni(s) {
+  return s.katmanlar.map((k) => k.ad + ": " + k.ayrinti).join("\n");
+}
+function kenarSurum(s) {
+  if (!s || !s.eski) return "";
+  return '<h4 class="uyari">⚠ yh eski</h4><ul>' + s.katmanlar.map((k) => "<li><b>" + kacis(k.ad) + '</b> <span class="sade">' + kacis(k.ayrinti) + "</span></li>").join("") +
+    '</ul><div class="pdug"><button class="pr" data-komut="guncelle">Güncelle</button></div>';
+}
+
 function pyBaslat(platform, args) {
   const a = Array.isArray(args) ? args.slice() : [];
   if (a.length && /^-3(\.\d+)?$/.test(a[0])) a.shift();
@@ -675,6 +829,8 @@ function sayfa(veri, ayar) {
     betik = "<script" + n + ">\n" + js + "\n</script>";
   }
   const gomulu = '<script id="veri" type="application/json">' + j + "</script>\n" + betik;
+  const bolum = motorBolumu(veri && veri.motorlar);
+  if (bolum) html = html.replace('<div id="cekmece"></div>', (c) => '<div id="motorlar">' + bolum + "</div>" + MOTOR_DINLE + c);
   html = html.replace('<script src="kokpit.js"></script>', () => gomulu);
   if (ayar && ayar.nonce) {
     html = html.replace(/<style>/g, () => "<style" + n + ">").replace(/<script>/g, () => "<script" + n + ">");
@@ -746,17 +902,57 @@ function sureMetni(sn) {
   const d = Math.floor(sn / 60);
   return d >= 60 ? Math.floor(d / 60) + " sa " + (d % 60) + " dk" : d ? d + " dk " + (sn % 60) + " sn" : sn + " sn";
 }
+// Çok ajanlı kenar (MOT-HRT-49b): her ajan ayrı blok, ajan arasında sürücü aşaması, sessizlikte takılma uyarısı.
+function kenarTakilma(sag, son, asama, simdi) {
+  sag = sag || {};
+  const sn = Math.max(Number(sag.sessiz) || 0, son ? Math.floor(simdi - son) : 0);
+  const yok = sag.durum === "surec_yok";
+  if (asama || (!yok && sag.durum !== "sessiz" && sn < SESSIZ_ESIK)) return "";
+  const surec = yok || sag.pidYasiyor === false ? "süreç yaşamıyor" : sag.pidYasiyor ? "süreç yaşıyor" : "süreç durumu bilinmiyor";
+  return '<div class="uyari" role="alert">⚠ Takılmış olabilir: ' + (sn >= 60 ? Math.floor(sn / 60) + " dk sessiz · " : "") + surec + "</div>";
+}
+function kenarAsama(a, simdi) {
+  if (!a || !a.metin) return "";
+  return "<div><b>Sürücü:</b> " + kacis(a.metin) + (a.baslangic ? " · " + sureMetni(simdi - a.baslangic) : "") + "</div>";
+}
+function kenarAdimlar(adimlar) {
+  const l = (adimlar || []).slice(-5).reverse().map((a) => "<li><code>" + kacis(a.saat) + "</code> <b>" + kacis(a.arac) + "</b>" + (a.ayrinti ? " " + kacis(a.ayrinti) : "") + "</li>").join("");
+  return l ? '<ol class="adim">' + l + "</ol>" : "";
+}
+function kenarAjan(a, simdi, genel) {
+  const ilkOncesi = !a.adim && !a.arac && !(a.adimlar || []).length;
+  const asama = a.asama || null;
+  const bilgi = [a.model ? "ajan " + a.model + (a.efor ? " · " + a.efor : "") : "", a.hesap ? "hesap " + a.hesap : "", a.makine || "",
+    a.baslangic ? "başladı " + saatMetni(a.baslangic).slice(0, 5) + " (" + sureMetni(simdi - a.baslangic) + ")" : "",
+    ilkOncesi ? "" : (a.adim || 0) + " adım"].filter(Boolean).join(" · ");
+  const son = a.arac ? "<div>son: <b>" + kacis(a.arac) + "</b>" + (a.aracAyrinti ? " " + kacis(a.aracAyrinti) : "") +
+    (a.aracZaman ? " · " + sureMetni(simdi - a.aracZaman) + " önce" : "") + "</div>" : "";
+  const bekle = ilkOncesi ? '<div class="sade">Adım bekleniyor… ' + kacis(asama ? asama.metin : "ajan başlatıldı, ilk araç henüz gelmedi") + "</div>" : "";
+  const ayniAsama = asama && genel && asama.metin === genel.metin;
+  return '<div class="ajan"><div class="canli"><span class="nabiz"></span><b>' + kacis(a.kod) + "</b> " + kacis(a.baslik || "") + '</div><div class="sade">' + kacis(bilgi) + "</div>" +
+    (ilkOncesi || ayniAsama ? "" : kenarAsama(asama, simdi)) + son +
+    kenarTakilma(a.saglik, Math.max(a.baslangic || 0, a.aracZaman || 0, a.aracBitti || 0), asama, simdi) +
+    (kenarAdimlar(a.adimlar) || bekle) + "</div>";
+}
 function kenarCanli(c, su, simdi) {
+  if (c && c.canli && Array.isArray(c.ajanlar) && (c.ajanlar.length || !c.kapandi)) {
+    const bit = c.kosu && Array.isArray(c.kosu.biten) ? c.kosu.biten.length : 0;
+    const ust = "<div><b>" + (c.ajanlar.length ? c.ajanlar.length + " ajan çalışıyor" : "Ajan arası") + "</b>" + (bit ? ' <span class="sade">· bu koşuda ' + bit + " iş bitti</span>" : "") + "</div>";
+    if (c.ajanlar.length) return ust + kenarAsama(c.asama, simdi) + c.ajanlar.map((a) => kenarAjan(a, simdi, c.asama)).join("");
+    return ust + (kenarAsama(c.asama, simdi) || '<div class="sade">Sürücü sıradaki işe hazırlanıyor.</div>') +
+      kenarTakilma(c.saglik, Math.max(Number(c.guncelleme) || 0, Number(c.aracZaman) || 0), c.asama, simdi);
+  }
   if (c && c.canli) {
     const bit = c.kosu && Array.isArray(c.kosu.biten) ? c.kosu.biten.length : 0;
     const bilgi = [c.model ? "ajan " + c.model : "", c.baslangic ? sureMetni(simdi - c.baslangic) : "", (c.adim || 0) + " adım", bit ? "bu koşuda " + bit + " iş bitti" : ""].filter(Boolean).join(" · ");
-    const ad = (c.adimlar || []).slice(-5).reverse().map((a) => "<li><code>" + kacis(a.saat) + "</code> <b>" + kacis(a.arac) + "</b>" + (a.ayrinti ? " " + kacis(a.ayrinti) : "") + "</li>").join("");
     return '<div class="canli"><span class="nabiz"></span><b>' + kacis(c.kod) + "</b> " + kacis(c.baslik || "") + '</div><div class="sade">' + kacis(bilgi) + "</div>" +
-      (ad ? '<ol class="adim">' + ad + "</ol>" : '<div class="sade">Adım bekleniyor…</div>');
+      (kenarAdimlar(c.adimlar) || (c.kapandi ? '<div class="sade">İş kapandı, ajan son denetimi yapıyor.</div>' : '<div class="sade">Adım bekleniyor…</div>'));
   }
   const sc = (su && su.son_cikis) || null;
   const neden = sc ? String(sc.neden || "").replace(/^DUR\s+/, "") : "";
-  return "<div>Koşu çalışmıyor</div>" + (neden ? '<div class="sade">Son çıkış' + (sc.zaman ? " " + kacis(String(sc.zaman).slice(11, 16)) : "") + ": " + kacis(neden) + "</div>" : "");
+  const sonY = c && c.sonKod ? '<div class="sade">Son yürüyen: ' + kacis(c.sonKod) + (c.sonSaat ? " — bitti " + kacis(c.sonSaat.slice(0, 5)) : "") +
+    (c.sonNeden ? " (" + kacis(String(c.sonNeden).replace(/^DUR\s+/, "")) + ")" : "") + "</div>" : "";
+  return "<div>Koşu çalışmıyor</div>" + sonY + (neden ?'<div class="sade">Son çıkış' + (sc.zaman ? " " + kacis(String(sc.zaman).slice(11, 16)) : "") + ": " + kacis(neden) + "</div>" : "");
 }
 
 // Çok proje (MOT-PRJ-4a, F-0062): sürücü ayarında [[motor]] varsa kenar panel bağlı projeleri listeler.
@@ -812,8 +1008,28 @@ function kenarProjeler(liste) {
   return '<h4>Bağlı projeler</h4><ul class="projeler">' + li + "</ul>";
 }
 
+// Harita paneli Motorlar bölümü (MOT-PRJ-8): harita.json `motorlar` alanı, salt okunur; motor yoksa boş.
+// Dosya yedeğinde (Harita.html) aynı bölümü harita_sayfa.motorlar_html çizer.
+function motorBolumu(ozet) {
+  if (!Array.isArray(ozet) || !ozet.length) return "";
+  const li = ozet.map((d) => {
+    const ad = "<b>" + kacis(d.ad) + "</b>";
+    if (!d.kurulu) return "<li>" + ad + ' <span class="sade">' + kacis(d.hata || "yh kurulu değil") + "</span></li>";
+    const y = Math.max(0, Math.min(100, Math.trunc(Number(d.yuzde) || 0)));
+    const ek = [d.imlec ? ("sıradaki " + d.imlec + " " + (d.imlec_baslik || "")).trimEnd() : "sırada iş yok",
+      (d.yarim || []).length ? d.yarim.length + " yarım" : "",
+      d.soru ? d.soru + " soru" : ""].filter(Boolean).join(" · ");
+    return "<li>" + ad + " %" + y + ' <progress max="100" value="' + y + '"></progress><div class="sade">' + kacis(ek) + "</div></li>";
+  }).join("");
+  return '<div class="kutu"><h3>Motorlar</h3><ul>' + li + "</ul></div>";
+}
+
+// Panelde bölüm, kokpitten ayrı kapta durur; yeni veriyle birlikte gelen `motorbolum` iletisiyle yenilenir.
+const MOTOR_DINLE = "<script>window.addEventListener('message',function(e){var d=e.data||{},m=document.getElementById('motorlar');" +
+  "if(m&&typeof d.motorbolum==='string'&&m.innerHTML!==d.motorbolum)m.innerHTML=d.motorbolum;});</script>";
+
 // Kenar gövdesi: ilk açılışta sayfayla, sonra {govde} iletisiyle gider (sayfa yeniden yüklenmez: tık kaybolmaz, kaydırma kalır).
-function kenarGovde(veri, canli, projeler) {
+function kenarGovde(veri, canli, projeler, surum) {
   const p = (veri && veri.pano) || {};
   const y = Number(p.bitis && p.bitis.yuzde != null ? p.bitis.yuzde : 0) || 0;
   const simdi = p.simdi || {};
@@ -823,14 +1039,14 @@ function kenarGovde(veri, canli, projeler) {
   // Tık: harita açılır, o işin tanımı Ayrıntı panelinde gösterilir
   const bag = (kod, ic) => '<a href="#" class="git" data-kod="' + kacis(kod) + '" title="Haritada aç: ' + kacis(kod) + '">' + ic + "</a>";
   const li = sira.map((m) => "<li>" + bag(m.kod, "<b>" + kacis(m.kod) + "</b> " + kacis(m.sade || m.baslik)) + "</li>").join("") || "<li>Sırada iş yok</li>";
-  return "<div><b>%" + y + '</b> tamam</div><div class="iz"><div class="cubuk" style="width:' + y + '%"></div></div>' +
+  return kenarSurum(surum) + "<div><b>%" + y + '</b> tamam</div><div class="iz"><div class="cubuk" style="width:' + y + '%"></div></div>' +
     "<h4>Çalışan ajan</h4>" + kenarCanli(canli, p.surucu, Date.now() / 1000) +
     "<h4>Şu anki iş</h4><div>" + (sade ? bag("burada", kacis(sade)) : "Şu an iş yok") + "</div>" +
     "<h4>Senden beklenen</h4><div>" + (bekle ? bekle + " iş seni bekliyor" : "Seni bekleyen yok") + "</div>" +
     "<h4>Sıradaki 3 iş</h4><ul>" + li + "</ul>" + kenarProjeler(projeler);
 }
 
-function kenarSayfa(veri, ayar, canli, projeler) {
+function kenarSayfa(veri, ayar, canli, projeler, surum) {
   const nonce = (ayar && ayar.nonce) || "";
   const n = nonce ? ' nonce="' + nonce + '"' : "";
   const kuralCsp = nonce ? '<meta http-equiv="Content-Security-Policy" content="' + csp(nonce, ayar.cspSource) + '">' : "";
@@ -844,10 +1060,11 @@ function kenarSayfa(veri, ayar, canli, projeler) {
     "button.ikincil:hover{background:var(--vscode-button-secondaryHoverBackground)}button:disabled{opacity:.6}.cubuk{transition:width .6s ease}" +
     "a.git{color:inherit;text-decoration:none;cursor:pointer}a.git:hover{text-decoration:underline;color:var(--vscode-textLink-foreground)}" +
     ".sade{opacity:.75;font-size:.92em}.canli{display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}.adim{padding-left:18px;margin:4px 0 0;font-size:.92em}" +
+    ".ajan{margin-top:8px}.uyari{color:var(--vscode-editorWarning-foreground,#d7a000);font-weight:600}" +
     "ul.projeler{list-style:none;padding-left:0}li.proje{margin:4px 0 6px}li.proje .iz,li.proje .cubuk{height:4px}.pdug{display:flex;gap:6px;margin-top:4px}button.pr{padding:2px 8px;font-size:.92em}" +
     ".nabiz{width:8px;height:8px;border-radius:50%;background:var(--vscode-testing-iconPassed,#2bd576);display:inline-block;animation:n 1.4s infinite}@keyframes n{50%{opacity:.25}}" +
     "</style></head><body>" +
-    '<div id="govde">' + kenarGovde(veri, canli, projeler) + "</div>" +
+    '<div id="govde">' + kenarGovde(veri, canli, projeler, surum) + "</div>" +
     '<div class="dugmeler"><button id="ac">Haritayı aç</button><button id="yenile" class="ikincil" title="Haritayı yeniden üretir (not değişince kendisi de yenilenir)">↻ Yenile</button></div>' +
     "<script" + n + ">const v=acquireVsCodeApi(),y=document.getElementById('yenile');document.getElementById('ac').addEventListener('click',()=>v.postMessage({komut:'ac'}));" +
     "document.addEventListener('click',(e)=>{const b=e.target.closest&&e.target.closest('button.pr');if(b){v.postMessage({komut:b.getAttribute('data-komut'),ad:b.getAttribute('data-ad')});return;}const a=e.target.closest&&e.target.closest('a.git');if(!a)return;e.preventDefault();v.postMessage({komut:'goster',kod:a.getAttribute('data-kod')});});" +
@@ -880,7 +1097,9 @@ function activate(context, vscode, calistir) {
     let sonuc;
     try { sonuc = { ok: true, ad: "Son adımlar (CANLI.md)", yol: path.join(DURUM.join("/"), "CANLI.md"), md: fs.readFileSync(path.join(k, ...DURUM, "CANLI.md"), "utf8") }; }
     catch (e) { sonuc = { ok: false, hata: "CANLI.md yok (koşu çalışmıyor)" }; }
-    panel.webview.postMessage({ canlimd: sonuc, canlidurum: canliDurum(k, Date.now() / 1000) });
+    const durum = canliDurum(k, Date.now() / 1000);
+    if (sonuc.ok && !durum.canli) sonuc.md = sonuc.md.replace(/^# Şimdi yürüyen:/, "# Son yürüyen:");
+    panel.webview.postMessage({ canlimd: sonuc, canlidurum: durum });
   };
   let kenarYeniden = () => {};
   // Bütün yenilemeler tek sıradan (uretSirasi): düğme sonrası, not değişimi, git değişimi, panel / pencere öne gelince.
@@ -920,12 +1139,31 @@ function activate(context, vscode, calistir) {
   if (vscode.window.onDidChangeWindowState) {
     context.subscriptions.push(vscode.window.onDidChangeWindowState((s) => { if (s && s.focused && panel) bayatsa(); }));
   }
-  const eklentiEski = eskiMi(BILGI); // kurulu panel depodakinden eskiyse durum çubuğu söyler
+  let surum = null; // son `yh surum --json` özeti: durum çubuğu, kenar paneli ve uyarı aynı veriyi gösterir
+  let surumYedek = false; // `yh surum` çalışmadı: yalnız kurulu panel yerel depoyla karşılaştırılır (MOT-HRT-18)
+  let eklentiEski = false;
+  let durumYenile = () => {};
+  const surumBak = () => {
+    calistir(kok() || BILGI.depo || require("os").homedir(), surumKomutu(), (err, out) => {
+      surum = err ? null : surumOzet(out);
+      surumYedek = !surum;
+      eklentiEski = surumYedek && !!eskiMi(BILGI);
+      durumYenile();
+      kenarYeniden();
+    });
+  };
+  let guncelleniyor = false;
   const eklentiGuncelle = () => {
-    if (!BILGI.depo) { vscode.window.showWarningMessage("yh: eklentinin kaynağı bilinmiyor; `yh kur --vsix` ile yeniden kur."); return; }
-    calistir(BILGI.depo, yenileKomutu(BILGI.depo), (err, out, errout) => {
-      if (err) { vscode.window.showWarningMessage("yh: eklenti güncellenemedi: " + String(errout || err.message).trim().slice(0, 200)); return; }
-      Promise.resolve(vscode.window.showInformationMessage && vscode.window.showInformationMessage("yh: eklenti güncellendi; pencereyi yeniden yükle.", "Yeniden yükle")).then((s) => {
+    if (surumYedek && !BILGI.depo) { vscode.window.showWarningMessage("yh: eklentinin kaynağı bilinmiyor; `yh kur --vsix` ile yeniden kur."); return; }
+    if (guncelleniyor) return;
+    guncelleniyor = true;
+    const cwd = BILGI.depo || kok() || require("os").homedir();
+    calistir(cwd, surumYedek ? yenileKomutu(BILGI.depo) : guncelleKomutu(), (err, out, errout) => {
+      guncelleniyor = false;
+      if (!surumYedek) surumBak();
+      // `yh guncelle` durma nedenini stdout'a yazar
+      if (err) { vscode.window.showWarningMessage("yh: güncellenemedi: " + String(out || errout || err.message).trim().slice(0, 300)); return; }
+      Promise.resolve(vscode.window.showInformationMessage && vscode.window.showInformationMessage("yh: güncellendi; pencereyi yeniden yükle.", "Yeniden yükle")).then((s) => {
         if (s === "Yeniden yükle") vscode.commands.executeCommand("workbench.action.reloadWindow");
       });
     }, undefined, { sure: UZUN_SURE });
@@ -934,8 +1172,10 @@ function activate(context, vscode, calistir) {
   const gonder = () => {
     if (!panel) return;
     const k = kok();
+    const veri = jsonOku(path.join(k, ...DURUM, "harita.json")) || {};
     panel.webview.postMessage({
-      veri: jsonOku(path.join(k, ...DURUM, "harita.json")) || {},
+      veri,
+      motorbolum: motorBolumu(veri.motorlar),
       canli: canliKod(k, Date.now() / 1000),
       canlidurum: canliDurum(k, Date.now() / 1000),
       duzen: durum && durum.get ? durum.get("yh.duzen") || null : null, // panel düzeni (MOT-HRT-29b)
@@ -962,11 +1202,14 @@ function activate(context, vscode, calistir) {
     sb.tooltip = "yh: Haritayı aç";
     const yenile = () => {
       const k = kok();
-      if (!k) { sb.hide(); return; }
+      const eski = !!(surum && surum.eski);
+      if (!k && !eski && !eklentiEski) { sb.hide(); return; }
       const veri = jsonOku(path.join(k, ...DURUM, "harita.json"));
       const canli = canliKod(k, Date.now() / 1000);
-      sb.text = durumMetni(veri, canli) + (eklentiEski ? " · ⚠ eklenti eski" : "");
-      if (eklentiEski) { sb.command = "yh.eklentiyiGuncelle"; sb.tooltip = "yh: kurulu harita paneli depodakinden eski; tıkla, güncellensin"; }
+      sb.text = durumMetni(veri, canli) + (eski ? " · ⚠ yh eski" : eklentiEski ? " · ⚠ eklenti eski" : "");
+      sb.command = eski || eklentiEski ? "yh.eklentiyiGuncelle" : "yh.haritayiAc";
+      sb.tooltip = eski ? "yh eski; tıkla, güncellensin\n" + surumMetni(surum)
+        : eklentiEski ? "yh: kurulu harita paneli depodakinden eski; tıkla, güncellensin" : "yh: Haritayı aç";
       sb.show();
       if (canli && !koşuBasi) koşuBasi = anlik(veri, "");
       if (!canli && koşuBasi) {
@@ -984,14 +1227,19 @@ function activate(context, vscode, calistir) {
       context.subscriptions.push(w);
     });
     context.subscriptions.push(sb);
+    durumYenile = yenile;
+    const ilkBakis = setTimeout(surumBak, SURUM_ILK), araliklar = setInterval(surumBak, SURUM_ARALIK);
+    [ilkBakis, araliklar].forEach((z) => { if (z.unref) z.unref(); });
+    context.subscriptions.push({ dispose: () => { clearTimeout(ilkBakis); clearInterval(araliklar); } });
   }
   const ac = () => {
     const k = kok();
     if (!k) { vscode.window.showWarningMessage("yh: açık klasör yok"); return; }
     if (panel) { panel.reveal(); gonder(); bayatsa(); return; }
-    if (eklentiEski && vscode.window.showWarningMessage) {
-      Promise.resolve(vscode.window.showWarningMessage("yh: kurulu harita paneli depodakinden eski.", "Yenile")).then((sec) => {
-        if (sec === "Yenile") eklentiGuncelle();
+    if (((surum && surum.eski) || eklentiEski) && vscode.window.showWarningMessage) {
+      const uyari = eklentiEski ? "yh: kurulu harita paneli depodakinden eski." : "yh eski: " + surum.katmanlar.map((x) => x.ad).join(", ");
+      Promise.resolve(vscode.window.showWarningMessage(uyari, "Güncelle")).then((sec) => {
+        if (sec === "Güncelle") eklentiGuncelle();
       });
     }
     // retainContextWhenHidden: sekme değişince sayfa baştan yüklenmez (açık okuyucu, kaydırma, yazılan cevap, seçim kalır)
@@ -1242,8 +1490,8 @@ function activate(context, vscode, calistir) {
       const veri = jsonOku(path.join(k, ...DURUM, "harita.json")) || {}, cd = canliDurum(k, Date.now() / 1000);
       if (tam || !kenarYuklu || !gorunum.webview.postMessage) {
         kenarYuklu = true;
-        gorunum.webview.html = kenarSayfa(veri, { nonce: nonceUret(), cspSource: gorunum.webview.cspSource || "" }, cd, projeler);
-      } else gorunum.webview.postMessage({ govde: kenarGovde(veri, cd, projeler) });
+        gorunum.webview.html = kenarSayfa(veri, { nonce: nonceUret(), cspSource: gorunum.webview.cspSource || "" }, cd, projeler, surum);
+      } else gorunum.webview.postMessage({ govde: kenarGovde(veri, cd, projeler, surum) });
     };
     const kenarYaz = () => { if (gorunum && !kenarZ) kenarZ = setTimeout(() => kenarCiz(false), 150); };
     const kenarBitti = () => { kenarCiz(false); if (gorunum && kenarYuklu && gorunum.webview.postMessage) gorunum.webview.postMessage({ yenilendi: true }); };
@@ -1285,6 +1533,7 @@ function activate(context, vscode, calistir) {
           if (m && m.komut === "ac") vscode.commands.executeCommand("yh.haritayiAc");
           if (m && m.komut === "yenile") elleUret(); // bitince kenarYeniden düğmeyi geri getirir (hata olsa da)
           if (m && m.komut === "goster") gosterGonder(m.kod); // kenardaki iş tıkı: harita açılır, işin tanımı gösterilir
+          if (m && m.komut === "guncelle") eklentiGuncelle();
           const pi = projeIslemi(m, projeler);
           if (pi) projeYap(pi);
         });
@@ -1302,6 +1551,10 @@ function activate(context, vscode, calistir) {
         context.subscriptions.push(w);
       });
     }
+    // Donmuş koşuda dosya değişmez: süreler ve takılma uyarısı için canlıyken 30 sn'de bir yeniden çizilir (MOT-HRT-49b)
+    const nabiz = setInterval(() => { if (gorunum && kok() && canliDurum(kok(), Date.now() / 1000).canli) kenarYaz(); }, 30000);
+    if (nabiz.unref) nabiz.unref();
+    context.subscriptions.push({ dispose: () => clearInterval(nabiz) });
   }
   context.subscriptions.push(vscode.commands.registerCommand("yh.eklentiyiGuncelle", eklentiGuncelle));
   context.subscriptions.push(vscode.commands.registerCommand("yh.yenile", () => elleUret()));
@@ -1310,4 +1563,4 @@ function activate(context, vscode, calistir) {
 
 function deactivate() {}
 
-module.exports = { projeIslemi, uzakKomutu, kosOzeti, projeKomutu, motorVar, projeOzet, kenarProjeler, dosyaYolu, uretSirasi, UZUN_SURE, otoYenileci,geriBaglar, geriOnbellekYeni, bagAdlari, bagCoz, kenarCanli, canliDurum, pidYasiyor, beyinIndeks, notAra, okuyucuYolu, notYolu, notSadelestir, notOku, KAYNAK, MOTOR, ozet, eskiMi, yenileKomutu, kenarSayfa, kacis, anlik, sonBakisFark, bildirimMetni, activate, deactivate, sayfa, csp, nonceUret, canliKod, bul, durumMetni, cevapKomutu, durKomutu, yenileUretKomutu, KOS_ISLEM, kosIslemKomutu, kosIslemOnay, duraklatKomutu, duraklatilanlar, isteKomutu, eylemKomutu, ikinciKomutu, ikinciKarar, planKomutu, planYolu, kosBaslatKomutu, kenarGovde, bugunTarih, pyBaslat, hesapEtiketi, hesapListe, hesapKomutu };
+module.exports = { motorBolumu, projeIslemi, uzakKomutu, kosOzeti, projeKomutu, motorVar, projeOzet, kenarProjeler, dosyaYolu, uretSirasi, UZUN_SURE, otoYenileci,geriBaglar, geriOnbellekYeni, bagAdlari, bagCoz, kenarCanli, canliDurum, pidYasiyor, beyinIndeks, notAra, okuyucuYolu, notYolu, notSadelestir, notOku, KAYNAK, MOTOR, ozet, eskiMi, yenileKomutu, kenarSayfa, kacis, anlik, sonBakisFark, bildirimMetni, activate, deactivate, sayfa, csp, nonceUret, canliKod, bul, durumMetni, cevapKomutu, durKomutu, yenileUretKomutu, KOS_ISLEM, kosIslemKomutu, kosIslemOnay, duraklatKomutu, duraklatilanlar, isteKomutu, eylemKomutu, ikinciKomutu, ikinciKarar, planKomutu, planYolu, kosBaslatKomutu, kenarGovde, bugunTarih, pyBaslat, hesapEtiketi, hesapListe, hesapKomutu, surumKomutu, guncelleKomutu, surumOzet, kenarSurum };

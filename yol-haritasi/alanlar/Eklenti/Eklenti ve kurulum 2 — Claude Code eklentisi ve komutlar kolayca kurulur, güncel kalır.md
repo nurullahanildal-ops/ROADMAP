@@ -44,3 +44,46 @@ Amaç: Claude Code eklentisi ve komutlar kolayca kurulur, güncel kalır.
     - kaynak:: [[F-0020 Araç denetimi projede gereksiz skill kanca MCP eklentiyi ölç]]
     - efor:: sonnet-medium
     - kanit:: test 1277 çalıştı, 2 hata önceden var (dosya adı K-0124 Varez); yeni test 2/2, ruff temiz; dosya: tests/test_arac_uctan_uca.py
+- [x] **7** `yh surum` [id:: ekl-kur-7] ^ekl-kur-7
+  - kaynak:: [[F-0066 Sürüm kontrolü ve tek komutla güncelleme (yh surum yh guncelle)]]
+  - dosyalar:: motor/yolharitasi/surum.py, motor/yolharitasi/cli.py, tests/test_surum.py
+  - efor:: sonnet-medium
+  - [x] **7a** Yerel katmanlar [id:: ekl-kur-7a] ^ekl-kur-7a
+    - kaynak:: [[F-0066 Sürüm kontrolü ve tek komutla güncelleme (yh surum yh guncelle)]]
+    - efor:: sonnet-medium
+    - oncelik:: P2
+    - dosyalar:: motor/yolharitasi/surum.py, motor/yolharitasi/cli.py, tests/test_surum.py
+    - kanit:: yh surum [--json] yerel katmanlar (motor, origin/main, skill/komut, VS Code paneli): motor/yolharitasi/surum.py, cli.py; paket test listesi + test_surum + test_cli_esleme 1112 test OK (5 atlandı); ruff ve mypy temiz
+  - [x] **7b** Uzak karşılaştırma [id:: ekl-kur-7b] [dependsOn:: ekl-kur-7a] ^ekl-kur-7b
+    - kaynak:: [[F-0066 Sürüm kontrolü ve tek komutla güncelleme (yh surum yh guncelle)]]
+    - efor:: sonnet-medium
+    - oncelik:: P2
+    - dosyalar:: motor/yolharitasi/surum.py, motor/yolharitasi/cli.py, tests/test_surum.py
+    - kanit:: yh surum uzak karşılaştırma: günde bir git ls-remote origin main (5 sn, önbellek ~/.yolharitasi/surum.json), ağ yoksa sessiz: motor/yolharitasi/surum.py, cli.py; paket test listesi + test_surum 1116 test OK (5 atlandı); ruff ve mypy temiz; gerçek GitHub'a karşı canlı deneme yapılmadı (geçici yerel uzakla sınandı)
+- [x] **8** `yh guncelle` [id:: ekl-kur-8] [dependsOn:: ekl-kur-7] ^ekl-kur-8
+  - kaynak:: [[F-0066 Sürüm kontrolü ve tek komutla güncelleme (yh surum yh guncelle)]]
+  - dosyalar:: motor/yolharitasi/surum.py, motor/yolharitasi/cli.py, tests/test_guncelle.py
+  - efor:: sonnet-medium
+  - [x] **8a** Güncelle [id:: ekl-kur-8a] ^ekl-kur-8a
+    - kaynak:: [[F-0066 Sürüm kontrolü ve tek komutla güncelleme (yh surum yh guncelle)]]
+    - efor:: sonnet-medium
+    - oncelik:: P3
+    - dosyalar:: motor/yolharitasi/surum.py, motor/yolharitasi/cli.py, tests/test_guncelle.py
+    - kanit:: yh guncelle eklendi (surum.py, cli.py); tests/test_guncelle.py + test_surum + test_surum_kanca 24 test OK; paket test listesi 1149 test OK (5 atlandı); ruff temiz; mypy (python -m mypy) 154 dosya temiz. Gerçek vsix kurulumu denenmedi (testte sahte code).
+- [x] **9** Her projede uyarı [id:: ekl-kur-9] [dependsOn:: ekl-kur-7] ^ekl-kur-9
+  - kaynak:: [[F-0066 Sürüm kontrolü ve tek komutla güncelleme (yh surum yh guncelle)]]
+  - dosyalar:: motor/yolharitasi/kanca.py, eklenti/yh-harita/extension.js, tests/test_surum_kanca.py, tests/test_eklenti_surum.py
+  - efor:: sonnet-medium
+  - [x] **9a** SessionStart satırı [id:: ekl-kur-9a] ^ekl-kur-9a
+    - kaynak:: [[F-0066 Sürüm kontrolü ve tek komutla güncelleme (yh surum yh guncelle)]]
+    - sade:: önbellekten (gerekirse arka planda yenileyerek) eskiyse tek satır; güncelse hiçbir şey
+    - efor:: sonnet-medium
+    - oncelik:: P3
+    - dosyalar:: motor/yolharitasi/kanca.py, motor/yolharitasi/surum.py, tests/test_surum_kanca.py, motor/yolharitasi/kos.py, motor/yolharitasi/yuva.py, tests/test_kos_canli_yuva.py
+    - kanit:: tests/test_surum_kanca.py + paket test listesi + test_surum: 424 test OK (1 atlandı); ruff düzeltmesi sonrası test_surum_kanca/test_surum/test_kanca/test_kanca_karsilama 32 OK, uvx ruff check . temiz. mypy KOŞULAMADI: uvx mypy Uygulama Denetimi'ne takıldı (os error 4551). Canlı kanca çıktısıyla satır görülmedi; satır birim testle doğrulandı.
+  - [x] **9b** Eklenti [id:: ekl-kur-9b] [dependsOn:: ekl-kur-9a] ^ekl-kur-9b
+    - kaynak:: [[F-0066 Sürüm kontrolü ve tek komutla güncelleme (yh surum yh guncelle)]]
+    - efor:: sonnet-medium
+    - oncelik:: P3
+    - dosyalar:: eklenti/yh-harita/extension.js, tests/test_eklenti_surum.py
+    - kanit:: eklenti/yh-harita/extension.js: durum çubuğu ve kenar paneli yh surum --json gösterir, Güncelle yh guncelle çalıştırır. paket test listesi + tests/test_eklenti_surum.py: 251 test OK; sonra noqa eklenip test_eklenti_surum/tazelik/harita_durum/sonbak/vsix yeniden koşuldu; ruff temiz. mypy KOŞULAMADI (uvx Uygulama Denetimi, os error 4551; Python motor kodu değişmedi). Gerçek VS Code'da denenmedi (sahte vscode + node). yh guncelle bu dalda yok: EKL-KUR-8A birleşince çalışır.

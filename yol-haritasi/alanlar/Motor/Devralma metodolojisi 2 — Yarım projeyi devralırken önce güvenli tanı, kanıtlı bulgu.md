@@ -1,0 +1,116 @@
+---
+tur: alan
+kategori: "[[Motor]]"
+kod: MOT-DVR
+---
+# Devralma metodolojisi (2. parça)
+
+- [x] **10** Devralma raporu [id:: mot-dvr-10] [dependsOn:: mot-dvr-6, mot-dvr-7, mot-dvr-8] ^mot-dvr-10
+  - kaynak:: [[F-0069 Devralma keşfi derinliği giriş noktası, sürüm, özellik durumu]]
+  - dosyalar:: motor/yolharitasi/bitis.py, skills/yh-kur/SKILL.md, tests/test_bitis.py
+  - efor:: sonnet-medium
+  - [x] **10a** Bitiş bölümü [id:: mot-dvr-10a] ^mot-dvr-10a
+    - kaynak:: [[F-0069 Devralma keşfi derinliği giriş noktası, sürüm, özellik durumu]]
+    - efor:: sonnet-medium
+    - oncelik:: P3
+    - kanit:: dosya: motor/yolharitasi/bitis.py, skills/yh-kur/SKILL.md, tests/test_bitis.py · bitiş kartına devralma raporu bölümü (yığın, giriş, özellik sınıfları, işletim riski, meçhul); unittest 'bitis' anan 26 test modülü: 228 test OK (2 atlandı); ruff temiz; mypy koşamadı: Uygulama Denetimi uvx mypy'yi engelledi (os error 4551)
+- [x] **11** Zincire HEAD [id:: mot-dvr-11] ^mot-dvr-11
+  - kaynak:: [[F-0070 Devralma analizi tazeliği ve derinlik profili]]
+  - dosyalar:: motor/yolharitasi/zincir.py, motor/yolharitasi/yarim_hepsi.py, tests/test_yarim_hepsi.py
+  - efor:: sonnet-medium
+  - [x] **11a** Kayıt [id:: mot-dvr-11a] ^mot-dvr-11a
+    - kaynak:: [[F-0070 Devralma analizi tazeliği ve derinlik profili]]
+    - sade:: adım kaydına HEAD sha ve adımın okuduğu yollar yazılır
+    - efor:: sonnet-medium
+    - oncelik:: P2
+    - kanit:: dosya: motor/yolharitasi/zincir.py, tests/test_yarim_hepsi.py · adım kaydına head + yollar; unittest zincir, yarim_hepsi, onaytur, sorgu_zincir, arac_zincir, yarim_uctan_uca: 57 test OK (2 atlandı); ruff ve mypy temiz
+  - [x] **11b** Bayat adım [id:: mot-dvr-11b] [dependsOn:: mot-dvr-11a] ^mot-dvr-11b
+    - kaynak:: [[F-0070 Devralma analizi tazeliği ve derinlik profili]]
+    - efor:: sonnet-medium
+    - oncelik:: P2
+    - kanit:: dosya: motor/yolharitasi/zincir.py, motor/yolharitasi/devir.py, motor/yolharitasi/yarim_hepsi.py, tests/test_yarim_hepsi.py · HEAD farkı adım yollarıyla kesişince yalnız o adım bayat, devirde tek Analiz satırı; unittest yarim_hepsi, zincir, devir*, onaytur, sorgu/arac zincir, yarim uçtan uca: 88 test OK (3 atlandı), bitis + kos_sonu_ozeti OK; ruff temiz; mypy koşamadı (Uygulama Denetimi uvx mypy'yi engelledi, os error 4551)
+- [x] **12** Bilinmeyenler kaydı [id:: mot-dvr-12] [dependsOn:: mot-dvr-11] ^mot-dvr-12
+  - kaynak:: [[F-0070 Devralma analizi tazeliği ve derinlik profili]]
+  - dosyalar:: motor/yolharitasi/zincir.py, motor/yolharitasi/devir.py, tests/test_devir.py
+  - efor:: sonnet-medium
+  - [x] **12a** Kayıt ve gösterim [id:: mot-dvr-12a] ^mot-dvr-12a
+    - kaynak:: [[F-0070 Devralma analizi tazeliği ve derinlik profili]]
+    - efor:: sonnet-medium
+    - oncelik:: P3
+    - kanit:: dosya: motor/yolharitasi/zincir.py, devir.py, onaytur.py, amac.py, cli.py, tests/test_devir.py, tests/test_onaytur.py, docs/TASARIM.md · adımın 'bilinmeyen:' satırları zincir kaydına geçer, devir kartında Meçhul satırı ve onay turu sorusunda listelenir; unittest devir/zincir/amac/onaytur anan 75 test modülü: 891 test OK (3 atlandı); ruff temiz; mypy koşamadı: Uygulama Denetimi uvx mypy'yi engelledi (os error 4551)
+- [x] **13** Derinlik profili [id:: mot-dvr-13] [dependsOn:: mot-dvr-11] ^mot-dvr-13
+  - kaynak:: [[F-0070 Devralma analizi tazeliği ve derinlik profili]]
+  - dosyalar:: motor/yolharitasi/yarim.py, motor/yolharitasi/yarim_hepsi.py, skills/yh-kur/SKILL.md, tests/test_yarim_hepsi.py
+  - efor:: sonnet-medium
+  - [x] **13a** Profiller [id:: mot-dvr-13a] ^mot-dvr-13a
+    - kaynak:: [[F-0070 Devralma analizi tazeliği ve derinlik profili]]
+    - efor:: sonnet-medium
+    - oncelik:: P3
+    - kanit:: dosya: motor/yolharitasi/yarim.py, yarim_hepsi.py, cli.py, onaytur.py, zincir.py, bitis.py, skills/yh-kur/SKILL.md, tests/test_yarim_hepsi.py, tests/test_yarim_uctan_uca.py, tests/test_yarim_dagnik_uctan_uca.py · --derinlik hizli/standart/tam; unittest ilgili 98 modül: 1071 OK (5 atlandı); sonra YH_YAVAS_TEST=1 yarim_hepsi + yarim_uctan_uca 27 OK, yarim_dagnik_uctan_uca + yarim_hepsi 20 OK; ruff temiz; mypy (python -m mypy) 154 dosya temiz; tam takım koşulmadı (sürücüde)
+- [x] **14** Güven alanı [id:: mot-dvr-14] ^mot-dvr-14
+  - kaynak:: [[F-0071 Devralmada bulgu güveni ve bağımsız denetim]]
+  - dosyalar:: motor/yolharitasi/sorgu_paket.py, motor/yolharitasi/bulgular.py, tests/test_sorgu_paket.py
+  - efor:: sonnet-medium
+  - [x] **14a** Sözleşme [id:: mot-dvr-14a] ^mot-dvr-14a
+    - kaynak:: [[F-0071 Devralmada bulgu güveni ve bağımsız denetim]]
+    - sade:: bulgu JSON'una guven 0–100; 80 altı sorun açmaz, belirsiz listesine gider
+    - efor:: sonnet-medium
+    - oncelik:: P2
+    - kanit:: test 166/166 (sorgu testleri, 2 yeni); dosya: motor/yolharitasi/sorgu_paket.py (guven 0–100, 80 altı belirsiz listesine; alan hiç yoksa geçer). ruff temiz; mypy koşamadı: Uygulama Denetimi engeli os error 4551
+    - bulunan:: 1/1
+- [x] **15** Ölü kod güvenli tarafta [id:: mot-dvr-15] ^mot-dvr-15
+  - kaynak:: [[F-0071 Devralmada bulgu güveni ve bağımsız denetim]]
+  - dosyalar:: motor/yolharitasi/toplama_olu.py, motor/yolharitasi/toplama_oneri.py, motor/yolharitasi/yarim.py, tests/test_toplama_olu.py
+  - efor:: sonnet-medium
+  - [x] **15a** Dinamik iz [id:: mot-dvr-15a] ^mot-dvr-15a
+    - kaynak:: [[F-0071 Devralmada bulgu güveni ve bağımsız denetim]]
+    - efor:: sonnet-medium
+    - oncelik:: P3
+    - kanit:: test 35/35 (tests.test_toplama_olu, test_toplama_uygula, test_yarim_topla; 2 yeni test); dosya: motor/yolharitasi/toplama_olu.py (dinamik_iz: ad dizgede / yapılandırma-şablonda geçerse iz yazılır, güven 40 düşer). ruff temiz; mypy koşamadı: Uygulama Denetimi engeli os error 4551
+  - [x] **15b** Güvene göre öneri [id:: mot-dvr-15b] [dependsOn:: mot-dvr-15a] ^mot-dvr-15b
+    - kaynak:: [[F-0071 Devralmada bulgu güveni ve bağımsız denetim]]
+    - sade:: yüksek güven ve izsiz kalem arşivle_sil, öteki sor; TODO hasadına HACK eklenir
+    - efor:: sonnet-medium
+    - oncelik:: P3
+    - kanit:: test 54/54 (toplama_uygula, eklenti, yarim, toplama_oneri); önceki 478 testlik ilgili koşuda çıkan 2 eski beklenti düzeltildi; ruff temiz; mypy koşulamadı (Uygulama Denetimi os error 4551). ölü kod: güven>=80 ve izsiz arşivle_sil, öteki kişiye; TODO hasadına HACK
+- [x] **16** Modül düzeyi döngü [id:: mot-dvr-16] ^mot-dvr-16
+  - kaynak:: [[F-0071 Devralmada bulgu güveni ve bağımsız denetim]]
+  - dosyalar:: motor/yolharitasi/mimari.py, tests/test_mimari.py
+  - efor:: sonnet-medium
+  - [x] **16a** Tarjan [id:: mot-dvr-16a] ^mot-dvr-16a
+    - kaynak:: [[F-0071 Devralmada bulgu güveni ve bağımsız denetim]]
+    - efor:: sonnet-medium
+    - oncelik:: P3
+    - kanit:: dosya: motor/yolharitasi/mimari.py, tests/test_mimari.py · harita.py Tarjan'ı modül içe aktarma ağına uygulandı, A→B→C→A işareti (sorgu bulgusuna girer); unittest mimari/sorgu_yarim/faktor_yarim anan modüller 192 OK (1 atlandı), 2 yeni test; ruff temiz; mypy koşamadı: Uygulama Denetimi os error 4551; tam takım koşulmadı (sürücüde)
+    - bulunan:: 1/1
+- [ ] **17** Salt okuma denetçi ajan [id:: mot-dvr-17] [dependsOn:: mot-dvr-14] ^mot-dvr-17
+  - kaynak:: [[F-0071 Devralmada bulgu güveni ve bağımsız denetim]]
+  - dosyalar:: .claude/agents/yh-denetci.md, kur_kullanici.py, motor/yolharitasi/sorgu_paket.py, tests/test_kur_kullanici.py
+  - efor:: sonnet-medium
+  - [ ] **17a** Ajan [id:: mot-dvr-17a] ^mot-dvr-17a
+    - kaynak:: [[F-0071 Devralmada bulgu güveni ve bağımsız denetim]]
+    - efor:: sonnet-medium
+    - oncelik:: P3
+    - soru:: Salt okuma denetçi ajan dosyası (.claude/agents/yh-denetci.md) korunan yolda; işçi yazamaz. Taslak hazır: C:/Users/USER/AppData/Local/Temp/claude/s/894410297826/scratchpad/yh-denetci.md (geçici klasör, yeniden başlatmada silinebilir). Kim eklesin?
+    - secenek:: Ana oturum eklesin (izin veriyorum)
+    - secenek:: Ben elle eklerim
+    - secenek:: Eklenmesin, denetçi ajandan vazgeçilsin
+    - oneri:: Ana oturum eklesin (izin veriyorum)
+    - karar:: K-0311
+- [x] **18** Karakterizasyon testi kuralı [id:: mot-dvr-18] ^mot-dvr-18
+  - kaynak:: [[F-0071 Devralmada bulgu güveni ve bağımsız denetim]]
+  - dosyalar:: motor/yolharitasi/yenisira.py, skills/yh/reference/kos.md, tests/test_yenisira.py
+  - efor:: sonnet-medium
+  - [x] **18a** Davranış testi önce [id:: mot-dvr-18a] ^mot-dvr-18a
+    - kaynak:: [[F-0071 Devralmada bulgu güveni ve bağımsız denetim]]
+    - efor:: sonnet-medium
+    - oncelik:: P3
+    - kanit:: test 291/291 (1 atlandı; test_yenisira + bağlı modüller) · ruff temiz · mypy 154 dosya temiz (uvx --from mypy python -m mypy) · dosya: motor/yolharitasi/yenisira.py, tests/test_yenisira.py, skills/yh/reference/kos.md
+- [ ] **19** Büyük işte bağımsız gözden geçirme [id:: mot-dvr-19] [dependsOn:: mot-dvr-17] ^mot-dvr-19
+  - kaynak:: [[F-0071 Devralmada bulgu güveni ve bağımsız denetim]]
+  - dosyalar:: motor/yolharitasi/kos.py, motor/yolharitasi/islem.py, tests/test_kos_denetim.py
+  - efor:: sonnet-medium
+  - [ ] **19a** Kapanış denetimi [id:: mot-dvr-19a] ^mot-dvr-19a
+    - kaynak:: [[F-0071 Devralmada bulgu güveni ve bağımsız denetim]]
+    - efor:: sonnet-medium
+    - oncelik:: P3

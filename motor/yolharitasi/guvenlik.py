@@ -10,8 +10,9 @@ Durum sorun kaydından türetilir, ayrı dosya tutulmaz:
 kalır, satıra `denetim:` olarak eklenir.
 
 Kurulum taraması (MOT-BAS-38a): başlangıç hattının `guvenlik` aşaması (şablonda `test`ten sonra) `yh guvenlik tara` ile
-kapanır. Tarama `backend.denetle`nin gizli bilgi, git ve SQL birleştirme bulgularını ciddiyetle `guvenlik` sorunu yapar;
-kritik açık aşamayı durdurur (`[!]` + P0 çözüm), ötekiler kayıt olarak kalır, iş sürer.
+kapanır. Tarama `backend.denetle`nin gizli bilgi, git ve SQL birleştirme bulguları ile hedefteki talimat enjeksiyonu
+izlerini (`guvenlik_talimat`, MOT-DVR-2b) ciddiyetle
+`guvenlik` sorunu yapar; kritik açık aşamayı durdurur (`[!]` + P0 çözüm), ötekiler kayıt olarak kalır, iş sürer.
 
 Yarım proje zinciri (MOT-BAS-38c): `yh guvenlik tara --tur` yarım hattın adımıdır (araç denetiminden sonra, boşluktan önce);
 açıklar kurulumun güvenlik adımı maddesine bağlanır, kritik açık yokken zincir kaydı yazılır, varken `yh yarim --hepsi` durur.
@@ -130,11 +131,13 @@ def _ciddiyet(b: Bulgu) -> str:
 
 
 def bulgular(ayar: Ayar) -> list[Acik]:
-    """yh taraması: `backend.denetle` gizli bilgi + git + SQL birleştirme bulguları, ciddiyet sırasıyla."""
+    """yh taraması: `backend.denetle` gizli bilgi + git + SQL birleştirme bulguları ile talimat enjeksiyonu kalıpları
+    (`guvenlik_talimat.tara`, MOT-DVR-2b), ciddiyet sırasıyla."""
+    from . import guvenlik_talimat
     from .backend import denetle
 
     sonuc = [Acik(c, b.baslik, b.kanit, b.oneri) for b in denetle(ayar).bulgular if (c := _ciddiyet(b))]
-    return _sirala(sonuc)
+    return _sirala(sonuc + guvenlik_talimat.tara(ayar.kok))
 
 
 def _sirala(liste: list[Acik]) -> list[Acik]:

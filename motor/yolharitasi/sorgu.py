@@ -83,12 +83,15 @@ def oneri(ayar: Ayar, h: Harita) -> str:
 
 
 def durum(ayar: Ayar) -> str:
-    bul = oku(ayar).get("bulgular", [])
+    veri = oku(ayar)
+    bul = veri.get("bulgular", [])
+    n_bel = len(veri.get("belirsiz", []))  # MOT-DVR-20: güven eşiği altında kalanlar sessizce kaybolmasın
+    ek = f" · belirsiz {n_bel} (güven < {sorgu_paket.GUVEN_ESIGI})" if n_bel else ""
     if not bul:
-        return "sorgu: kayıtlı bulgu yok"
+        return "sorgu: kayıtlı bulgu yok" + ek
     sayi = {o: sum(1 for b in bul if b.get("onem") == o) for o in sorgu_paket.ONEMLER}
     ozet = " · ".join(f"{o} {n}" for o, n in sayi.items() if n)
-    return f"sorgu: {len(bul)} bulgu · {ozet}"
+    return f"sorgu: {len(bul)} bulgu · {ozet}{ek}"
 
 
 def paket_metni(ayar: Ayar, h: Harita, ajan: bool = False) -> str:

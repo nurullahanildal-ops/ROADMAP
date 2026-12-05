@@ -1,7 +1,6 @@
 """Kasa temizliği (YAY-HER-2e, F-0004): örnek kasada kararlar, dersler, fikirler, Sözlük, devir ve
 olay günlüğü belli bir projenin adını taşımaz; motor günlüğü yine okur."""
 
-import shutil
 import tempfile
 import unittest
 from pathlib import Path
@@ -9,6 +8,7 @@ from pathlib import Path
 from tests.canli import jsonl_oku
 from yolharitasi import ayar as ayar_mod
 from yolharitasi import gizlilik, olay
+from yolharitasi.dosya import gecici_sil
 
 KOK = Path(__file__).resolve().parent.parent
 KASA = KOK / "yol-haritasi"
@@ -39,7 +39,7 @@ class KasaTemizTesti(unittest.TestCase):
             (d / olay.GUNLUK).write_text(metin[: metin.rfind("\n") + 1], encoding="utf-8", newline="\n")
             self.assertEqual(len(olay.oku(d)), len(ham))
         finally:
-            shutil.rmtree(d, ignore_errors=True)
+            gecici_sil(d)
 
     def test_hafiza_baglari_cozulur(self) -> None:
         indeks = (KASA / "hafiza" / "00_INDEX.md").read_text(encoding="utf-8")

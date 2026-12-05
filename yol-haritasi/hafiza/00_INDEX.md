@@ -76,3 +76,14 @@
 - [[Geçici deneme projesinin yer imi gerçek depoda gizlilik bulg]] — test_gizlilik ve commit düğmesi depo sözcüğünü (surucu) kişisel bilgi sayıyor; p
 - [[Skill önerisi maddesi .claude yazımında kişiye bağlı]] — 'skill' türü sorun tekrar tekrar açılıp kapanıyor (S-0055, S-0058, S-0064, S-007
 - [[Uzak ajan istemi ssh stdin'inden 4 KB üstünde takılır]] — Uzak yuvada iş dakikalarca 'çalışıyor' görünür, adım 0; laptopta iş ağacı yok, c
+- [[Uzak ajan istemi ssh stdin'inden büyükte takılır; scp ile do]] — Uzak yuvada 2000 karakterlik istem 0.7 sn'de geçti, 3000+ karakter (~6 KB) istem
+- [[Koşu durunca CANLI.md eski kalıyor]] — Koşu DUR ile çıktı, kos_canli.json silindi ama CANLI.md 'Şimdi yürüyen' gösterdi
+- [[Testler TEMP'i yh-örnek klasörleriyle doldurdu]] — TEMP'te 80.860 yh-örnek-* klasörü, ~3 milyon dosya; disk doluyor, elle silmek sa
+- [[PowerShell -match Türkçe yerelde A-Z kümesi Ii harfini kaçır]] — Uzak süreç kapatma betiği base64 komut satırının yalnız ilk 38 karakterini yakal
+- [[Düşen uzak işin sahipliği oturumda kalır, sonraki koşu DUR v]] — Sağlık uzak işi düşürdükten sonra koşu 'başka oturumda sürüyor (oturum laptop-y)
+- [[Tekrar eden ret uzak  ssh özelliğinin son maddesi; sahte ssh]] — TASLAK: 3 kez: uzak / ssh özelliğinin son maddesi; sahte ssh testi gerçek makine hatalar
+- [[Koşu yazma sınırı ana kökteki yabancı değişikliği maddeye ya]] — İş ağacında yürüyen madde kapanırken kos_genislet 37 konu dışı dosyayı dosyalar 
+- [[Tam takımda kendi haritası testi motor kaynaklı geçici durum]] — test_kendi_haritasi_temiz yalnız tam takım kopyasında düştü, sonra geçti: üst ma
+- [[Bayat canlı not kenar panelde son yürüyen göstermiyor]] — Koşu durunca ya da kos_canli.json bayatlayınca kenar kokpit yalnız 'Koşu çalışmı
+- [[uvx mypy Uygulama Denetimine takılırsa modül olarak çalıştır]] — uvx --python 3.12 mypy motor: Failed to spawn, os error 4551
+- [[Yeni testte text=True alt süreç encoding'siz kalınca tam tak]] — tests.test_altsurec_kodlama düşer; kendi testleri yeşil olan iş tam takımda kırı

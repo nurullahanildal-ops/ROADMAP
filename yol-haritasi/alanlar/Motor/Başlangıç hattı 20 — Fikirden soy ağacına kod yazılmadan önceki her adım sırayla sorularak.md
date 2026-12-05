@@ -6,12 +6,13 @@ efor: opus-high
 ---
 # Başlangıç hattı (20. parça)
 
-- [ ] **155** Önlem: Skill önerisi maddesi .claude yazımında kişiye bağlı [id:: mot-bas-155] ^mot-bas-155
+- [x] **155** Önlem: Skill önerisi maddesi .claude yazımında kişiye bağlı [id:: mot-bas-155] ^mot-bas-155
   - oncelik:: P2
   - ders:: Skill önerisi maddesi .claude yazımında kişiye bağlı
   - kaynak:: ders Skill önerisi maddesi .claude yazımında kişiye bağlı
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
+  - kanit:: 90ddcee6 yaması (dal yh/is/MOT-BAS-155) ana ağaca git apply ile alındı, çakışma yok; tests.test_skill_madde_155 3/3 OK; ilgili 350 test OK (skip 2); ruff temiz; mypy çalışmadı: uvx mypy Uygulama Denetimi engeli (os error 4551)
 - [x] **156** Yarım projeye kurulumda deneme kalıntısı, bayat CANLI.md ve öteki proje adı sızıntısı önlenir [id:: mot-bas-156] ^mot-bas-156
   - kabul:: 1) Geçici klasördeki deneme projesi gerçek ~/.yolharitasi/yerimleri.jsonl'e yer imi yazmaz; yer imi yazımı eski geçici kalıntıyı ayıklar (YH_EV verilmişse dokunmaz). 2) yh saglik: geçici yer imi kalıntısı, bayat CANLI.md ('Şimdi yürüyen' ama koşu yok ya da bayat) ve kasa notlarında öteki proje adı uyarısı (ad yazılmaz, dosya yazılır); yh-kur kurulum sonunda saglik koştuğu için kurulumda yakalanır. 3) karar_yaz soru / cevap / seçenek / gerekçedeki öteki proje adını maskeler. 4) Önce kırmızı test, sonra düzeltme; tam takım.
   - efor:: sonnet-medium
@@ -20,4 +21,57 @@ efor: opus-high
   - sade:: Kurulan projede deneme izleri, eski koşu notu ve başka proje adları sorun çıkarmaz.
   - bulundu:: mot-bas-153
   - kanit:: test 8/8 (tests.test_kurulum_onlem_yarim) · ruff ve mypy temiz · ilgili testlerde kalan bekçi kırığı tabanda da var (değişmeyen eski karar notu)
+  - bulunan:: 1/1
+- [-] **157** Önlem: Uzak ajan istemi ssh stdin'inden 4 KB üstünde takılır [id:: mot-bas-157] ^mot-bas-157
+  - oncelik:: P3
+  - ders:: Uzak ajan istemi ssh stdin'inden 4 KB üstünde takılır
+  - kaynak:: ders Uzak ajan istemi ssh stdin'inden 4 KB üstünde takılır
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium
+  - soru:: MOT-BAS-157: sahibi kapanmış, başka işleri kilitliyor; sahipliği zorla alalım mı?
+  - sorun:: S-0077
+  - secenek:: Şimdi yap
+  - secenek:: Bekle, sonra sor
+  - secenek:: Hayır, iptal
+  - oneri:: Şimdi yap
+  - karar:: K-0294
+  - iptal:: K-0299: ssh uzak yuva yolu ölü kod, yerini F-0067 GitHub ekip kipi (MOT-EKP) aldı
+- [x] **158** Önlem: Koşu durunca CANLI.md eski kalıyor [id:: mot-bas-158] ^mot-bas-158
+  - oncelik:: P1
+  - ders:: Koşu durunca CANLI.md eski kalıyor
+  - kaynak:: ders Koşu durunca CANLI.md eski kalıyor
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium
+  - kanit:: test 6/6 (yeni dosya test_canli_notu_158, iş ağacında) · ilgili modül testleri 252/252 · ruff ve mypy temiz
+- [x] **159** Önlem: Testler TEMP'i yh-örnek klasörleriyle doldurdu [id:: mot-bas-159] ^mot-bas-159
+  - oncelik:: P1
+  - ders:: Testler TEMP'i yh-örnek klasörleriyle doldurdu
+  - kaynak:: ders Testler TEMP'i yh-örnek klasörleriyle doldurdu
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium
+  - kanit:: test 309/309 · yeni test dosyası test_temp_artik_159 dahil hedef koşu test 32/32 · ruff temiz · mypy temiz
   - bulunan:: 0/1
+- [-] **160** Önlem: Uzak ajan istemi ssh stdin'inden büyükte takılır; scp ile dosya gönder [id:: mot-bas-160] ^mot-bas-160
+  - oncelik:: P1
+  - ders:: Uzak ajan istemi ssh stdin'inden büyükte takılır; scp ile do
+  - kaynak:: ders Uzak ajan istemi ssh stdin'inden büyükte takılır; scp ile do
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium
+  - soru:: MOT-BAS-160 uzak SSH yoluna scp ile dosya gönderme istiyor; K-0299 ise tüm SSH yolunu siliyor (MOT-BAS-157/158 iptal). 160 da iptal edilsin mi?
+  - secenek:: 160'ı da iptal et (K-0299 kapsamı)
+  - secenek:: SSH yolu silinene kadar scp gönderimini yine de yaz
+  - oneri:: 160'ı da iptal et (K-0299 kapsamı)
+  - karar:: K-0301
+  - iptal:: K-0301: kişi kararı, 160 da iptal; K-0299 SSH uzak yuva yolunu siliyor (MOT-BAS-157/158 gibi)
+- [ ] **161** Uzak istem sınırı örnek testte 26 bayt payla geçiyor [id:: mot-bas-161] ^mot-bas-161
+  - efor:: sonnet-medium
+  - dosyalar:: motor/yolharitasi/uzak_yuva.py,tests/test_uzak_yuva_3b.py
+  - sade:: Uzağa giden iş tarifi sınıra çok yakın; yol biraz uzayınca iş uzakta yürümüyor.
+  - bulundu:: mot-bas-159
+  - oncelik:: P3
+  - soru:: MOT-BAS-161 kodu ve testi hazır, ama kapanış gerçek ikinci makine denemesi istiyor (işçiye ağ yasak). ssh uzak yolu K-0299 ile ölü kod sayılmıştı. Nasıl kapansın?
+  - secenek:: Sahte makine testiyle yeterli say, kapat
+  - secenek:: Gerçek makinede ben deneyeceğim, sonra kapanır
+  - secenek:: Maddeyi iptal et (uzak yol ölü kod)
+  - oneri:: Sahte makine testiyle yeterli say, kapat
+  - karar:: K-0313

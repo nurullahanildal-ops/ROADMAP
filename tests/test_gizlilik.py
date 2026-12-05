@@ -7,7 +7,6 @@ okunur (git adı / e-postası, ev dizini, yer imlerindeki projeler, `~/.yolharit
 import io
 import json
 import os
-import shutil
 import subprocess
 import tempfile
 import unittest
@@ -16,6 +15,7 @@ from pathlib import Path
 from unittest import mock
 
 from yolharitasi import cli, gizlilik
+from yolharitasi.dosya import gecici_sil
 
 KOK = Path(__file__).resolve().parent.parent
 AT = "@"  # örnek adresler parçalı: bu dosya da pakette, gerçek denetime takılmasın
@@ -62,7 +62,7 @@ class SahteDepoTesti(unittest.TestCase):
             os.environ.pop("YH_EV", None)
         else:
             os.environ["YH_EV"] = self.eski_ev
-        shutil.rmtree(self.ust, ignore_errors=True)
+        gecici_sil(self.ust)
 
     def git(self, *a: str) -> None:
         subprocess.run(["git", "-C", str(self.kok), *a], check=True, capture_output=True)
@@ -120,6 +120,30 @@ class SahteDepoTesti(unittest.TestCase):
             f.write(json.dumps(satir) + "\n")
         self.yaz("motor/a.py", "AD = 'depo'\n")
         self.assertEqual(gizlilik.denetle(self.kok), [])
+
+    def yerimi_ekle(self, proje: str) -> None:
+        satir = {"proje": proje, "kok": str(self.ust / proje)}
+        with (self.ev / "yerimleri.jsonl").open("a", encoding="utf-8") as f:
+            f.write(json.dumps(satir) + "\n")
+
+    def test_varsayilan_harita_klasoru_oteki_proje_degil(self) -> None:
+        self.yerimi_ekle("yol-haritasi")  # MOT-PRJ-9: yh deposu yer imlerinde
+        self.yaz("motor/a.py", "HARITA = 'yol-haritasi'\n")
+        self.yaz("tests/yol-haritasi.md", "x\n")
+        self.assertEqual(gizlilik.denetle(self.kok), [])
+        self.assertNotIn("yol-haritasi", gizlilik.oteki_adlar(self.kok))
+        self.assertIn("mavibalina_kask", gizlilik.proje_adlari(self.kok))
+
+    def test_projenin_harita_klasoru_oteki_proje_degil(self) -> None:
+        self.yerimi_ekle("pusulakasa")
+        self.assertIn("pusulakasa", gizlilik.proje_adlari(self.kok))
+        self.yaz(".yolharitasi.toml", '[proje]\nad = "Depo"\nkod = "DEP"\nharita = "pusulakasa"\n')
+        self.assertNotIn("pusulakasa", gizlilik.proje_adlari(self.kok))
+
+    def test_elle_listedeki_harita_adi_yine_denetlenir(self) -> None:
+        (self.ev / "gizlilik.txt").write_text("yol-haritasi\n", encoding="utf-8")
+        self.yaz("motor/a.py", "HARITA = 'yol-haritasi'\n")
+        self.assertEqual(self.turler()["motor/a.py"], {"terim"})
 
     def acik_kimlik(self, ad: str = "Zorbalak Dener", **ek: object) -> None:
         adres = "https://github.com/zorbalak/depo"

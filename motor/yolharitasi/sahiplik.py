@@ -9,6 +9,9 @@
 
 Kapanmış oturum: `SessionEnd` kancası `oturum_kapandi` yazmış (sonra etkinlik yok) ya da son etkinliği (olay ya da Claude
 Code kaydının değişme zamanı) `[kos] oturum_sn`'den (3600) eski. Sahibi bilinmeyen eski `[/]` kapanmış sayılır.
+
+Ekip kipinde (MOT-EKP-1b) `engel` / `sec`'e verilen uzak sahiplikler (`ekip.liste`) de sayılır: başka makinenin sahip
+olduğu madde alınamaz, onunla çakışan madde başlamaz. Bayat sahiplik de engeller; önce `ekip.devral` ile alınır.
 """
 
 from __future__ import annotations
@@ -20,7 +23,7 @@ from collections.abc import Callable
 from datetime import datetime
 from typing import Any
 
-from . import olay
+from . import ekip, olay
 from .ayar import Ayar
 from .bicim import Madde
 from .harita import Harita
@@ -74,6 +77,13 @@ def kapanmis(ayar: Ayar, oturum: str, olaylar: list[dict[str, Any]], saat: Calla
         return True
     sn = int(ayar.ham.get("kos", {}).get("oturum_sn", 3600))
     return saat() - son > sn
+
+
+def oturum_kapat(ayar: Ayar, oturum: str, mid: str, neden: str) -> None:
+    """Oturumu dışarıdan kapanmış sayar (MOT-KOS-112: düşen uzak iş `SessionEnd` yazamaz); aynı oturum adı sonra yeniden
+    olay yazarsa açık sayılır."""
+    if oturum:
+        olay.yaz(ayar.durum_dizini, KAPANDI, oturum=oturum, id=mid or None, neden=neden)
 
 
 def _ortak_yol(a: list[str], b: list[str]) -> str | None:
@@ -160,10 +170,12 @@ def engel(
     saat: Callable[[], float] = time.time,
     devral: bool = False,
     cakisma_onayli: bool = False,
+    uzak: list[ekip.Sahiplik] | None = None,
 ) -> str | None:
     """`m` bu oturumda `[/]` olamazsa neden metni; olabilirse None (`m` zaten bu oturumunsa da None). `devral`: kişi
     "sahibi kapandı" diyor (`--devral` / `kos --zorla`): `m`'nin sahibi canlı görünse de devralınır. `cakisma_onayli`:
-    kişi canlı işle alan / dosya çakışmasını onayladı (`yh ikinci KOD --onay`, MOT-KOS-41a); oturum başına tek `[/]` kalır."""
+    kişi canlı işle alan / dosya çakışmasını onayladı (`yh ikinci KOD --onay`, MOT-KOS-41a); oturum başına tek `[/]` kalır.
+    `uzak`: ekip kipinde uzaktaki sahiplikler; `devral` / `cakisma_onayli` başka makinenin sahip olduğu `m`'yi açmaz."""
     sid = kimlik() if oturum is None else oturum
     olaylar = olay.oku(ayar.durum_dizini)
     s = sahipler(olaylar)
@@ -190,6 +202,40 @@ def engel(
             if kapanmis(ayar, sahip, olaylar, saat):
                 return f"{m.kod} başlatılamaz: {x.kod} ile {neden}; {x.kod} sahibi kapanmış, önce onu devral (yh basla {x.kod})"
             return f"{m.kod} başlatılamaz: {x.kod} ile {neden}, o iş başka oturumda sürüyor (oturum {sahip[:8]})"
+    if uzak:
+        return _uzak_engel(ayar, h, m, uzak, paralel, tahmin, saat, cakisma_onayli)
+    return None
+
+
+def _uzak_engel(
+    ayar: Ayar,
+    h: Harita,
+    m: Madde,
+    uzak: list[ekip.Sahiplik],
+    paralel: bool,
+    tahmin: dict[str, list[str]] | None,
+    saat: Callable[[], float],
+    cakisma_onayli: bool,
+) -> str | None:
+    """Başka makinelerin sahiplikleri. Bu makineninkiler yerel `[/]` kuralıyla zaten sayılır; yerel haritada olmayan
+    maddenin alanı / dosyaları bilinmez, yalnız kimliği karşılaştırılır."""
+    biz = ekip.makine_adi(ayar.kok)
+    maddeler = {x.id.lower(): x for x in h.maddeler.values()}
+    for s in uzak:
+        if s.makine == biz:
+            continue
+        x = maddeler.get(s.id)
+        if s.id == m.id.lower():
+            neden = f"{m.kod} başka makinede sahipli"
+        elif cakisma_onayli or x is None:
+            continue
+        else:
+            ortak = cakisma(m, x, ortak_dosyalar(ayar), paralel, tahmin)
+            if not ortak:
+                continue
+            neden = f"{m.kod} başlatılamaz: {x.kod} ile {ortak}, {x.kod} başka makinede sahipli"
+        ek = f"; bayat: önce devral (yh ekip devral {s.id})" if ekip.bayat(s, saat()) else ""
+        return f"{neden} (makine {s.makine or '?'}, {s.zaman or '?'}){ek}"
     return None
 
 
@@ -208,8 +254,40 @@ def devralinacak(ayar: Ayar, h: Harita, m: Madde, oturum: str | None = None) -> 
     return sahip if sahip != sid else None
 
 
+def kilitli_birak(
+    ayar: Ayar, h: Harita, oturum: str | None = None, saat: Callable[[], float] = time.time
+) -> list[str]:
+    """Sahibi kapanmış `[/]` yapraklar öteki işleri çakışma kapısında kilitler (iki sahipsiz madde birbirini bekler,
+    `--devral` çakışmayı geçmez). Koşu bunda durmaz: böyle madde `[?]` olur, zorla sahiplik kişiye soru gider
+    (`yh sor bekleyen_sorular`); sıra başka maddeyle sürer. Canlı oturumun işine ve bu oturumunkine dokunulmaz.
+    Dönüş: askıya alınan kodlar."""
+    from . import islem
+
+    sid = kimlik() if oturum is None else oturum
+    olaylar = olay.oku(ayar.durum_dizini)
+    s = sahipler(olaylar)
+    kodlar: list[str] = []
+    for x in yapilanlar(h):
+        sahip = s.get(x.id, "")
+        if sahip == sid or not kapanmis(ayar, sahip, olaylar, saat):
+            continue
+        islem._kutu(ayar, x.id, " ")
+        olay.yaz(ayar.durum_dizini, "kos_geri_birakildi", id=x.id, neden="sahibi kapanmış, çakışma kilidi")
+        islem.sorun(
+            ayar, x.id, f"{x.kod}: sahibi kapanmış, başka işleri kilitliyor; sahipliği zorla alalım mı?", "karar",
+            belirti="gözetimsiz koşu sahibi kapanmış [/] işte durmadı; sıradakine geçti",
+        )
+        kodlar.append(x.kod)
+    return kodlar
+
+
 def sec(
-    ayar: Ayar, h: Harita, otomatik: bool = False, oturum: str | None = None, devral: bool = False
+    ayar: Ayar,
+    h: Harita,
+    otomatik: bool = False,
+    oturum: str | None = None,
+    devral: bool = False,
+    uzak: list[ekip.Sahiplik] | None = None,
 ) -> tuple[Madde | None, str | None]:
     """ID'siz başlatma: bu oturumun `[/]` işi; yoksa sıradaki ilk madde ki bu oturum onu alabilir (başka oturumun canlı
     işi ya da onunla çakışan geçilir). Dönüş (madde, None) ya da (None, neden); sıra boşsa (None, None)."""
@@ -219,10 +297,10 @@ def sec(
     m = benim(ayar, h, sid) or imlec(h, otomatik)
     if m is None:
         return None, None
-    ilk = engel(ayar, h, m, sid, devral=devral)
+    ilk = engel(ayar, h, m, sid, devral=devral, uzak=uzak)
     if ilk is None:
         return m, None
     for x in sirala(h, otomatik):
-        if x.yaprak and engel(ayar, h, x, sid) is None:
+        if x.yaprak and engel(ayar, h, x, sid, uzak=uzak) is None:
             return x, None
     return None, ilk

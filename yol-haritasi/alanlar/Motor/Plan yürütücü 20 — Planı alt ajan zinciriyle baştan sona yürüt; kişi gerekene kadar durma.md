@@ -61,28 +61,34 @@ kod: MOT-KOS
   - oneri:: Onay: ajan SSH ile laptopta yeni boş deneme klasörüne kursun, sonra silsin
   - karar:: K-0275
   - kanit:: gerçek makine: laptop (sistem OpenSSH), geçici makine deneme111 kok <projeler>/yh-deneme-111: makine.kur → klasör+depo+updateInstead+bağlantı YAPILDI, ilk itme HEAD -> deneme111/master; uzak HEAD 5038b10 = yerel, status temiz, 27 öğe; ikinci kur 'uzak depoda commit var; itilmedi'; sonra uzak klasör silindi (Test-Path False), yerel remote kaldırıldı / kişi: K-0275
-- [ ] **112** Düşen uzak işin temizliği sahiplik kilidini de kapatsın [id:: mot-kos-112] ^mot-kos-112
+- [x] **112** Düşen uzak işin temizliği sahiplik kilidini de kapatsın [id:: mot-kos-112] ^mot-kos-112
   - kabul:: Sağlık denetimi uzak işi düşmüş sayınca o yuvanın oturumuna kapanış yazılır; yeni koşu maddeyi beklemeden devralır (test)
   - boyut:: S
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/denetci.py, motor/yolharitasi/sahiplik.py, tests/test_denetci.py
   - sade:: Uzak makinedeki iş düşünce madde bir saat kilitli kalmasın, koşu hemen sürebilsin
   - oncelik:: P3
-- [ ] **113** Sınırlı koşuda hazırlığın açtığı yeni madde hedef maddeleri dışarı itmesin [id:: mot-kos-113] ^mot-kos-113
+  - kanit:: test 338/338 (etkilenen liste + tests/test_denetci.py) · dosya: tests/test_denetci.py · dosya: motor/yolharitasi/denetci.py · dosya: motor/yolharitasi/sahiplik.py · ruff ve mypy (python -m mypy, 154 dosya) temiz
+- [x] **113** Sınırlı koşuda hazırlığın açtığı yeni madde hedef maddeleri dışarı itmesin [id:: mot-kos-113] ^mot-kos-113
   - kabul:: devret --azami N öncesi sıranın ilk N maddesi koşu boyunca korunur; hazırlıkta açılan madde onlardan sonra gelir ya da sınır büyür ve bu çıktıda yazar (test)
   - boyut:: S
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/hazirla.py, motor/yolharitasi/kos.py, tests/test_hazirla.py
   - sade:: Sayılı işle başlayan koşuda sonradan eklenen iş, kişinin seçtiği işleri dışarı atmasın
   - oncelik:: P3
-- [ ] **115** Panel isteği: sorunun açık çözüm maddesi varsa ikinci madde açma, isteği ona bağla [id:: mot-kos-115] ^mot-kos-115
+  - kanit:: test 14/14 tests/test_hazirla.py · etkilenen liste 931 test OK (8 atlandı) · dosya: motor/yolharitasi/hazirla.py · ruff temiz · mypy çalışmadı: Uygulama Denetimi engelledi (os error 4551)
+- [x] **115** Panel isteği: sorunun açık çözüm maddesi varsa ikinci madde açma, isteği ona bağla [id:: mot-kos-115] ^mot-kos-115
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/istek.py,tests/test_istek.py
   - sade:: Aynı sorun için panelden istek gelince ikinci kopya iş açılmaz.
   - bulundu:: mot-prj-12
-- [ ] **116** Koşu bitince CANLI.md kapanır, 'Şimdi yürüyen' yazısı kalmaz [id:: mot-kos-116] ^mot-kos-116
+  - oncelik:: P3
+  - kanit:: test 31/31 tests/test_istek.py tests/test_istek_uctan_uca.py tests/test_harita_iste.py · dosya: motor/yolharitasi/istek.py · ruff/mypy temiz
+- [x] **116** Koşu bitince CANLI.md kapanır, 'Şimdi yürüyen' yazısı kalmaz [id:: mot-kos-116] ^mot-kos-116
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/kos.py,tests/test_canli_notu_kapanis.py
   - sade:: Koşu bitince canlı not eski işi hâlâ yürüyor gibi göstermez.
   - kuyruk:: sonra
   - bulundu:: mot-bas-156
+  - oncelik:: P3
+  - kanit:: test 949/949 (8 atlandı) etkilenen liste + tests/test_canli_notu_kapanis.py · dosya: motor/yolharitasi/kos.py · dosya: tests/test_canli_notu_kapanis.py · ruff temiz · mypy çalışmadı: Uygulama Denetimi engelledi (os error 4551)

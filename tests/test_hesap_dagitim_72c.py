@@ -12,6 +12,7 @@ from pathlib import Path
 from tests.ornek import KasaTesti
 from yolharitasi import islem, kos, olay, yuva
 from yolharitasi.ayar import Ayar
+from yolharitasi.dosya import gecici_sil
 
 
 def g(kok: Path, *a: str) -> str:
@@ -26,7 +27,7 @@ class HesapDagitimTesti(KasaTesti):
         islem.alan_ac(self.ayar, "BE-HSP", "Hesap", "BE")
         self.a = self.ayar
         self.tmp = Path(tempfile.mkdtemp(prefix="yh72c-"))
-        self.addCleanup(shutil.rmtree, self.tmp, True)
+        self.addCleanup(gecici_sil, self.tmp)
         self.hd = []
         for ad in (".claude-a72c", ".claude-b72c"):
             d = self.tmp / ad

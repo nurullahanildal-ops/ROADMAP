@@ -26,6 +26,7 @@ kodda hazır araçlar iş yapar (vulture, knip, jscpd); yh envanter, kayıpsızl
 - Dal işi düz git, sorusuz: `merge --no-ff --no-edit -m`, ağa çıkmaz; uzak depo yokken de çalışır (K-0211, MOT-BAS-30a testi).
   git-town bırakıldı: imzasız exe Akıllı Uygulama Denetimi'ne takılıyor, kurulum çözmüyor.
 - Kokpitteki "Ana dala birleştir" düğmesi düz `git merge --no-ff` kalır (K-0130, K-0211).
+- Ölü kodda `arşivle ve sil` önerisi yalnız her bulgu güven ≥ 80 ve izsizse; öteki kalem kişiye sorulur.
 - Ölü kod silme grup başına tek commit, mesajda geri alma yolu; yalnız testler yeşilse.
 - Ölü ve kopya kod bulgusu haritaya madde olarak düşer; dal kalemi `ayikla` ile iki kez sorulmaz (36a).
 

@@ -14,6 +14,7 @@ from unittest import mock
 import kur_kullanici
 
 from yolharitasi import BICIM, goc
+from yolharitasi.dosya import gecici_sil
 from yolharitasi.hata import YhHata
 
 KOK = Path(__file__).resolve().parent.parent
@@ -37,6 +38,7 @@ KULLANICI_AYARI = (
 class KaldirTesti(unittest.TestCase):
     def setUp(self) -> None:
         self.d = Path(tempfile.mkdtemp(prefix="yh-kaldir-"))
+        self.addCleanup(gecici_sil, self.d)
         self.cl = self.d / ".claude"
 
     def _kur_kaldir(self, sor: object = None) -> tuple[dict[str, bytes | None], dict[str, bytes | None]]:
@@ -147,6 +149,7 @@ class GocTesti(unittest.TestCase):
 
     def test_goc_dosyada_once_bakar_sonra_yazar(self) -> None:
         d = Path(tempfile.mkdtemp(prefix="yh-goc-"))
+        self.addCleanup(gecici_sil, d)
         ayar = d / ".yolharitasi.toml"
         ayar.write_text('[proje]\nad = "x"\n', encoding="utf-8")
         self.assertEqual(goc.goc(d), (0, BICIM, False))
@@ -157,6 +160,7 @@ class GocTesti(unittest.TestCase):
 
     def test_cli_goc(self) -> None:
         d = Path(tempfile.mkdtemp(prefix="yh-goc-"))
+        self.addCleanup(gecici_sil, d)
         (d / ".yolharitasi.toml").write_text('[proje]\nad = "x"\n', encoding="utf-8")
         env = {**os.environ, "PYTHONPATH": str(KOK / "motor")}
         r = subprocess.run(

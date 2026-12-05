@@ -194,6 +194,11 @@ imaj yayını, veri gönderen `curl` / `wget` / `Invoke-RestMethod`, posta ve `s
 kalıp: `[kurallar] dis_eylem_kaliplari` (düzenli ifade listesi; yerleşiklere eklenir, çıkarmaz). Kanca yalnız kalıba uyanı
 tanır: dışa giden iş yine `tur:: dis_eylem` maddesi olarak yazılır.
 
+**Veri ve üretim komutu (MOT-DVR-3b, F-0068):** `DROP` / `TRUNCATE` (DB istemcisine giden), `migrate reset` / `fresh`,
+`db:drop` ve üretim işaretli komut (`--prod`, `--env=production`, `NODE_ENV=production`; yerel derleme / test / kurulum hariç)
+sürücü işçisinde aynı kapıdan, aynı tek onayla geçer. Elle sohbette yarım hatta tek onaya (`ask`) düşer (olay `veri_onay`).
+`-f dosya.sql` içeriği ve kod içinden atılan sorgu tanınmaz.
+
 **Profil:** `[kurallar] profil = "tam_otonom"` (tek tanınan değer; boş = kapalı). Kişi kategorisi kapısı kalkar, `her_zaman_sor`
 yerine profil listesi geçer (gizli bilgi, silme, dış eylem sözcükleri; listedeki commit kuralı korunur). Öbür sorularda öneri (yoksa
 ilk seçenek) `operator` kararı olarak yazılır ve iş sürer; öneri de seçenek de yoksa ya da madde dış eylemse otonom karar yazılmaz.
@@ -257,10 +262,19 @@ uzağa yalnız kod gider, sonuç geri döner. Ayrıntı: TASARIM §30.
   büyük dosya önce; sonuç satırı vermeyen modül kırık sayılır. Sürücü beklemez, işçinin ağacına dokunmaz. Koşu sonunda biriken iş varsa bir kez daha; gece kipinde sonuç beklenir, gece raporuna girer. Sonuç olay
   `kos_tam_takim` (test, başarısız, süre, sha) ve `yh kos durum` satırı. Kırıksa son işe `hata` sorunu açılır, çözüm
   maddesi zincire girer (aynı düşen liste ikinci kez açılmaz). `tam_takim_her = 0` kapatır; testlerde `YH_TAM_TAKIM=0`.
+  Takım ayrı boş bir TEMP ile koşar; tamamlanan koşuda içinde `yh…` / `tmp…` kalırsa olayda `artik`, durum satırında
+  `TEMP artığı` yazar ve son işe `hata` sorunu açılır (süren artık ikinci kez açılmaz).
 - Yavaş testler (K-0236): uykulu / yük / süre sınırlı testler `tests/ornek.py` `@yavas` ile işaretlenir, yalnız gece
   tam takımında (`YH_YAVAS_TEST=1`) koşar; işçi listesi, gündüz tam takımı ve elle koşu atlar. Yavaş testi değiştiren
   işçi onu `YH_YAVAS_TEST=1` ile koşar. Ölçüm 2026-12-03 (bu makine): seri tam takım 2210 test 893 sn; havuz (4)
   gündüz 194 sn, 0 düşen.
+
+## Davranış testi önce (MOT-DVR-18a)
+
+Testi olmayan Python modülüne dokunan düzeltme maddesi (kırık, `bulundu::`, `ice:: ayikla:…`), `yh yarim sira --uygula`
+ile iki alt maddeye ayrılır: önce davranış testi, sonra ona `dependsOn` bağlı düzeltme. Davranış testi turunda işçi yalnız
+test yazar; test düzeltmeden önceki kodda geçer, kaynak kod değişmez. Başlanmış (`[/]`) madde ve tanınmayan test komutu
+(unittest discover / pytest değil) bölünmez.
 
 ## Alt ajan sözleşmesi
 

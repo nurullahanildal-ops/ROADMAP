@@ -12,6 +12,7 @@
 - Limit: yeni iş başlamaz, yürüyenler biter, madde `[/]` kalır; bekleme açıksa sıfırlanınca sürer.
 - Sağlık turu (MOT-KOS-96, `denetci.saglik_turu`): koşu başında ve her `[kos] saglik_sn` (varsayılan 300; 0 kapalı)
   saniyede bir; ölü işçi / süresi aşan yuva / kilit artığı / bayat ağaç ve dal temizlenir. Yürüyen işler korunur.
+  Uzakta yürüyen iş varken aralık `[kos] uzak_saglik_sn`e iner (MOT-KOS-121; varsayılan 60, 0: kısalmaz).
 - Uzak yuva (MOT-KOS-104b, `uzak_yuva`): `[kos] makineler` açıksa yuva 2+ ikinci makineye dağılır; iş ağacındaki iş orada
   yürür, dalı geri çekilir, maddeyi ana makine kapatır. Uzakta başlayamayan iş yerelde yürür.
 Sürücü dışı koşuda (`paralel` = 1) bu modül hiç çağrılmaz."""
@@ -36,6 +37,7 @@ from .makine import Makine
 Calistir = Callable[[Ayar, str, str, str, int], tuple[int, str]]
 Saglik = Callable[[Ayar, set[str]], object]
 SAGLIK_SN = 300.0
+UZAK_SAGLIK_SN = 60.0
 
 
 def _saglik_araligi(ayar: Ayar) -> float:
@@ -44,6 +46,14 @@ def _saglik_araligi(ayar: Ayar) -> float:
         return float(ayar.ham.get("kos", {}).get("saglik_sn", SAGLIK_SN))
     except (AttributeError, TypeError, ValueError):
         return SAGLIK_SN
+
+
+def _uzak_saglik_araligi(ayar: Ayar) -> float:
+    """MOT-KOS-121: uzak iş yürürken turlar arası saniye (`[kos] uzak_saglik_sn`); 0 ya da eksi: kısalmaz."""
+    try:
+        return float(ayar.ham.get("kos", {}).get("uzak_saglik_sn", UZAK_SAGLIK_SN))
+    except (AttributeError, TypeError, ValueError):
+        return UZAK_SAGLIK_SN
 
 
 def _saglik(a: Ayar, canli: set[str]) -> object:
@@ -146,6 +156,7 @@ class Dongu:
         self.ayar = ayar
         self.saglik = saglik
         self.saglik_aralik = _saglik_araligi(ayar)
+        self.uzak_aralik = _uzak_saglik_araligi(ayar)
         self.saglik_son: float | None = None
         self.dosya_ajani = dosya_ajani
         self.calistir = calistir
@@ -345,15 +356,16 @@ class Dongu:
         elif kapandi and (m.kod in self.seri or _dal_var(ayar.kok, m.kod)):
             self.seri.discard(m.kod)  # tek başına yürüdü ve kapandı
             _eski_dal_sil(ayar.kok, m.kod)
-        degisen = (
-            kos.commit_yollari(ayar, m.id, kos.madde_degisenleri(ayar, m.id), sil=True) if self.oto else []
-        )
+        agacta = is_.wt is not None
+        degisen = kos.commit_yollari(ayar, m.id, kos.madde_degisenleri(ayar, m.id)) if self.oto else []
+        if agacta and not kos.yazi_kaydi(ayar, m.id):  # MOT-PRJ-14: iş dalda; ana kökteki fark başkasının
+            degisen = []
         ozet = kos._ozet(cikti) if rc == 0 else f"claude çıkış {rc}: {kos._ozet(cikti)}"
         if uzak_notu:
             ozet = f"{uzak_notu} · {ozet}"
         if sinir_notu:
             ozet = f"{sinir_notu} · {ozet}"
-        k = kos.kaydet(ayar, m.id, ozet, kos.kullanim_ayikla(cikti, ayrinti=True))
+        k = kos.kaydet(ayar, m.id, ozet, kos.kullanim_ayikla(cikti, ayrinti=True), agacta=agacta)
         if self.oto and k.startswith("TAMAM"):
             yollar = sorted(set(degisen) | set(koruma.kasa_yollari(ayar, koruma.degisenler(ayar))))
             kos.madde_commit(ayar, Harita.yukle(ayar).madde(m.id), yollar, "yh gece" if self.gece else "yh kos")
@@ -438,6 +450,12 @@ class Dongu:
         return ihlal
 
     # -- sağlık ------------------------------------------------------------------------------------------------------
+    def _aralik(self) -> float:
+        """Geçerli sağlık aralığı: uzakta yürüyen iş varsa kısası (MOT-KOS-121). Kapalı tur (<= 0) kapalı kalır."""
+        if self.uzak_aralik > 0 and any(i.makine is not None for i in self.calisan.values()):
+            return min(self.saglik_aralik, self.uzak_aralik)
+        return self.saglik_aralik
+
     def _saglik_turu(self) -> None:
         """MOT-KOS-96: aralık dolduysa sağlık turu. Yürüyen işlerin kodları korunur (yuvaları dokunulmaz; süresi aşmışsa
         yalnız işçisi durur, future biter, `_bitir` kaydeder). Tur hatası koşuyu düşürmez."""
@@ -446,7 +464,7 @@ class Dongu:
         if self.saglik is None or self.saglik_aralik <= 0:
             return
         simdi = self.saat()
-        if self.saglik_son is not None and simdi - self.saglik_son < self.saglik_aralik:
+        if self.saglik_son is not None and simdi - self.saglik_son < self._aralik():
             return
         self.saglik_son = simdi
         try:
@@ -456,8 +474,13 @@ class Dongu:
                 olay.yaz(self.ayar.durum_dizini, "saglik_hata", hata=str(e)[:200])
 
     def _bekleme(self) -> float | None:
-        """Yürüyen işler beklenirken uyanma aralığı: tur açıksa sağlık aralığı (tur iş sürerken de koşsun)."""
-        return self.saglik_aralik if self.saglik is not None and self.saglik_aralik > 0 else None
+        """Yürüyen işler beklenirken uyanma süresi: tur açıksa sıradaki tura kalan (tur iş sürerken de koşsun)."""
+        if self.saglik is None or self.saglik_aralik <= 0:
+            return None
+        aralik = self._aralik()
+        if self.saglik_son is None:
+            return aralik
+        return min(aralik, max(0.01, self.saglik_son + aralik - self.saat()))
 
     # -- döngü -------------------------------------------------------------------------------------------------------
     def calis(self) -> str:

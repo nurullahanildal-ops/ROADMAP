@@ -1,22 +1,37 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %96 (818 / 851 yaprak) · güncellendi 2026-12-04T21:38:03+03:00
+yol-haritasi · %96 (894 / 925 yaprak) · güncellendi 2026-12-05T15:41:36+03:00
 
-▶ **[[Çok proje#^mot-prj-1b|MOT-PRJ-1b]]** Projeler klasörünü tarama ve motor ekleme · yapılıyor
-  Motor › Çok proje › 1 › 1b
+▶ **[[Plan yürütücü 21 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-119|MOT-KOS-119]]** Sürücünün tam test takımı uzak makinede koşsun; ana makinenin işlemcisi ajanlara kalsın · sırada
+  Motor › Plan yürütücü (21. parça) › 119
 
 ## Sırada
 
-1. [[Çok proje#^mot-prj-1b|MOT-PRJ-1b]] Projeler klasörünü tarama ve motor ekleme
-2. [[Plan yürütücü 21 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-114|MOT-KOS-114]] Koşu durunca CANLI.md eski kalıyor; kişi koşunun sürdüğünü sanıyor
-3. [[Plan yürütücü 21 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-117|MOT-KOS-117]] Uzak yuva istemi stdin yerine dosyayla gitsin; 4 KB üstü istemde uzak betik takılıyor
-4. [[Plan yürütücü 21 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-118|MOT-KOS-118]] Uzak iş hiç başlamadıysa sağlık 90 sn'de düşürsün ve uzakta kalan süreci kapatsın
-5. [[Plan yürütücü 22 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-120|MOT-KOS-120]] Makine ayarında yuva = 0: makine yalnız test / yh uzak için açık, ajan yuvası almaz
-6. [[Çok proje 2#^mot-prj-8|MOT-PRJ-8]] Harita sayfasında Motorlar bölümünü çiz
-7. [[Çok proje 2#^mot-prj-9|MOT-PRJ-9]] Yeni projede varsayılan harita klasörü öteki proje adı sayılıyor
-8. [[Çok proje 2#^mot-prj-10|MOT-PRJ-10]] Hedef motor bulmada ünsüz yumuşaması
-9. [[Düzen — her madde yerli yerinde#^mot-dzn-1a|MOT-DZN-1a]] Madde ya da dal kesip hedef alanda yeni kimlikle yazma
-10. [[Başlangıç hattı 20 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-155|MOT-BAS-155]] Önlem: Skill önerisi maddesi .claude yazımında kişiye bağlı
+1. [[Plan yürütücü 21 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-119|MOT-KOS-119]] Sürücünün tam test takımı uzak makinede koşsun; ana makinenin işlemcisi ajanlara kalsın
+2. [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-23|MOT-DVR-23]] Çözüm: Tam takım kırık: 4 test düştü (54873a2e)
+3. [[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-2a|MOT-EKP-2a]] `_durum/` izlenmez
+4. [[Düzen — her madde yerli yerinde#^mot-dzn-2b|MOT-DZN-2b]] Projeler arası bağ ve kaynak izi
+5. [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-17a|MOT-DVR-17a]] Ajan
+6. [[Eklenti ve kurulum — Claude Code eklentisi, yh, kancalar, projeme kur#^ekl-kur-10|EKL-KUR-10]] Çözüm: Skill önerisi: «ekl-kur» iş türü tekrarlıyor
+7. [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-21|MOT-DVR-21]] Çözüm: Skill önerisi: «mot-dvr» iş türü tekrarlıyor
+8. [[Düzen — her madde yerli yerinde#^mot-dzn-6|MOT-DZN-6]] Çözüm: Skill önerisi: «mot-dzn» iş türü tekrarlıyor
+9. [[Başlangıç hattı 20 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-161|MOT-BAS-161]] Uzak istem sınırı örnek testte 26 bayt payla geçiyor
+10. [[Düzen — her madde yerli yerinde#^mot-dzn-4a|MOT-DZN-4a]] Yeni maddede yer ve sıra denetimi
 
-Biten / iptal yaprak: 826
+## Engelli
+
+- [[Plan yürütücü 21 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-118|MOT-KOS-118]] Uzak iş hiç başlamadıysa sağlık 90 sn'de düşürsün ve uzakta kalan süreci kapatsın · S-0080
+- [[Plan yürütücü 23 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-122|MOT-KOS-122]] Uzak tam takım ölçümü: aynı HEAD'de yerel ve laptop süresi · S-0088
+
+## Açık sorunlar
+
+- [[S-0081 yh kos teşhis (dış) Kod hazır, 10 test geçiyor, da]] (dis)
+- [[S-0082 Skill önerisi «mot-hrt» iş türü tekrarlıyor]] (skill)
+- [[S-0083 Skill önerisi «mot-dzn» iş türü tekrarlıyor]] (skill)
+- [[S-0085 Skill önerisi «mot-dvr» iş türü tekrarlıyor]] (skill)
+- [[S-0086 Tam takım kırık 4 test düştü (54873a2e)]] (hata)
+- [[S-0088 yh kos teşhis (bağımlılık) MOT-KOS-119 kodu kendi]] (engel)
+- [[S-0089 Skill önerisi «ekl-kur» iş türü tekrarlıyor]] (skill)
+
+Biten / iptal yaprak: 909

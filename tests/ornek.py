@@ -3,13 +3,13 @@
 from __future__ import annotations
 
 import os
-import shutil
 import tempfile
 import unittest
 from pathlib import Path
 from unittest import mock
 
 from yolharitasi.ayar import Ayar, yukle
+from yolharitasi.dosya import gecici_sil
 from yolharitasi.harita import Harita
 
 # MOT-KOS-92 (K-0236): uykulu / yük / süre sınırlı test yalnız gece koşar: gece tam takımı `YH_YAVAS_TEST=1` verir.
@@ -135,7 +135,7 @@ class KasaTesti(unittest.TestCase):
         self.addCleanup(limit.stop)
 
     def tearDown(self) -> None:
-        shutil.rmtree(self._gecici, ignore_errors=True)
+        gecici_sil(self._gecici)
 
     @property
     def ayar(self) -> Ayar:

@@ -5,6 +5,8 @@
 
 - `yikici_git(komut)`: kabuk komutunda paylaşılan ağacı geri alan / silen git çağrısı (kanca reddeder; tırnak ve heredoc
   içindeki metin taranmaz).
+- `dal_degistiren(komut)` + `yarim_hatta(ayar)`: yarım hatta düz dal değiştirme / `clean` tek onaya düşer (MOT-DVR-3a).
+- `veri_riskleri(komut)`: veri silen DB komutu ve üretim işaretli komut; dış eylem gibi tek onaylı (MOT-DVR-3b).
 - `nokta(ayar, neden)`: `git stash create` ile ağaca dokunmadan anlık commit, `refs/yh-koruma/<zaman>` adıyla (son 20).
 - `git_durumu` / `ihlal_izi`: işçiden önce / sonra stash sayısı ve HEAD reflog'u; yıkıcı git izi varsa nedeni.
 - `onceki_test(ayar)`: önceden var olan test hatası için HEAD'i geçici worktree'de dener (stash yerine).
@@ -19,15 +21,16 @@ from __future__ import annotations
 import contextlib
 import os
 import re
-import shutil
 import subprocess
 import tempfile
 import time
+from collections.abc import Iterator
 from pathlib import Path
 from typing import Any
 
 from .ayar import Ayar
 from .bicim import Madde
+from .dosya import gecici_sil
 
 KORUMA_REF = "refs/yh-koruma/"
 NOKTA_SINIRI = 20
@@ -83,8 +86,8 @@ def _ad(simge: str) -> str:
     return simge.lstrip("$(`").rstrip(")`")
 
 
-def yikici_git(komut: str) -> str | None:
-    """Paylaşılan çalışma ağacındaki başka işi geri alabilecek / silebilecek git çağrısının kısa adı; yoksa None."""
+def _git_cagrilari(komut: str) -> Iterator[tuple[list[str], str, list[str]]]:
+    """Komuttaki git çağrıları: (alt komuttan önceki genel seçenekler, alt komut, argümanlar)."""
     for k in _komutlar(komut):
         for i, s in enumerate(k):
             if s.startswith(('"', "'")) or _ad(s).replace("\\", "/").rsplit("/", 1)[-1] not in ("git", "git.exe"):
@@ -94,30 +97,196 @@ def yikici_git(komut: str) -> str | None:
                 j += 2 if _ad(k[j]) in ("-C", "-c") else 1
             if j >= len(k):
                 continue
-            alt, arg = _ad(k[j]), [_ad(x).strip("\"'") for x in k[j + 1 :]]
-            if alt == "stash" and (not arg or arg[0] not in ("list", "show", "create")):
-                return "git stash" + (f" {arg[0]}" if arg else "")
-            if "--autostash" in arg or any(_ad(x).lower().startswith(("rebase.autostash", "merge.autostash")) for x in k[:j]):
-                return f"git {alt} --autostash (gizli stash)"
-            if alt == "checkout-index" and {"-f", "--force"} & set(arg):
-                return "git checkout-index -f"
-            if alt == "read-tree" and "--reset" in arg:
-                return "git read-tree --reset"
-            if alt == "checkout":
-                yolsuz = [x for x in arg if not x.startswith("-")]
-                if {"-b", "-B", "--orphan"} & set(arg):
-                    continue  # yeni dal açmak dosyaya yazmaz
-                if "--" in arg or "." in yolsuz or len(yolsuz) >= 2 or {"-f", "--force", "-p", "--patch"} & set(arg):
-                    return "git checkout (dosya üstüne yazma)"
-            if alt == "restore" and not (set(arg) & {"--staged", "-S"} and not set(arg) & {"--worktree", "-W"}):
-                return "git restore"
-            if alt == "reset" and set(arg) & {"--hard", "--merge", "--keep"}:
-                return "git reset " + next(x for x in arg if x in ("--hard", "--merge", "--keep"))
-            if alt == "clean" and any(x == "--force" or (re.fullmatch(r"-[a-zA-Z]*f[a-zA-Z]*", x)) for x in arg):
-                return "git clean -f"
-            if alt == "switch" and set(arg) & {"--discard-changes", "-f", "--force"}:
-                return "git switch --discard-changes"
+            yield [_ad(x) for x in k[:j]], _ad(k[j]), [_ad(x).strip("\"'") for x in k[j + 1 :]]
+
+
+def yikici_git(komut: str) -> str | None:
+    """Paylaşılan çalışma ağacındaki başka işi geri alabilecek / silebilecek git çağrısının kısa adı; yoksa None."""
+    for genel, alt, arg in _git_cagrilari(komut):
+        if alt == "stash" and (not arg or arg[0] not in ("list", "show", "create")):
+            return "git stash" + (f" {arg[0]}" if arg else "")
+        if "--autostash" in arg or any(x.lower().startswith(("rebase.autostash", "merge.autostash")) for x in genel):
+            return f"git {alt} --autostash (gizli stash)"
+        if alt == "checkout-index" and {"-f", "--force"} & set(arg):
+            return "git checkout-index -f"
+        if alt == "read-tree" and "--reset" in arg:
+            return "git read-tree --reset"
+        if alt == "checkout":
+            yolsuz = [x for x in arg if not x.startswith("-")]
+            if {"-b", "-B", "--orphan"} & set(arg):
+                continue  # yeni dal açmak dosyaya yazmaz
+            if "--" in arg or "." in yolsuz or len(yolsuz) >= 2 or {"-f", "--force", "-p", "--patch"} & set(arg):
+                return "git checkout (dosya üstüne yazma)"
+        if alt == "restore" and not (set(arg) & {"--staged", "-S"} and not set(arg) & {"--worktree", "-W"}):
+            return "git restore"
+        if alt == "reset" and set(arg) & {"--hard", "--merge", "--keep"}:
+            return "git reset " + next(x for x in arg if x in ("--hard", "--merge", "--keep"))
+        if alt == "clean" and any(x == "--force" or (re.fullmatch(r"-[a-zA-Z]*f[a-zA-Z]*", x)) for x in arg):
+            return "git clean -f"
+        if alt == "switch" and set(arg) & {"--discard-changes", "-f", "--force"}:
+            return "git switch --discard-changes"
     return None
+
+
+def _hedefler(arg: list[str]) -> list[str]:
+    """Seçenek ve yönlendirme olmayan argümanlar (`2>&1`, `> dosya` hedef sayılmaz; tek `-` önceki daldır)."""
+    st: list[str] = []
+    atla = False
+    for x in arg:
+        if atla or "<" in x or ">" in x:
+            atla = not atla and x.endswith((">", "<"))
+        elif x == "-" or not x.startswith("-"):
+            st.append(x)
+    return st
+
+
+def dal_degistiren(komut: str) -> str | None:
+    """MOT-DVR-3a: `yikici_git`in geçirdiği ama çalışma ağacını başka hâle getirebilen düz git çağrısının kısa adı:
+    `checkout <dal|dosya>`, `switch <dal>`, kuru olmayan `clean`. Ağaca dokunmadan yeni dal açmak sayılmaz."""
+    for _, alt, arg in _git_cagrilari(komut):
+        if {"-h", "--help"} & set(arg):
+            continue
+        hedef = _hedefler(arg)
+        if alt in ("checkout", "switch"):
+            yeni = {"-b", "-B", "--orphan"} if alt == "checkout" else {"-c", "-C", "--create", "--force-create"}
+            if yeni & set(arg):
+                degisir = len(hedef) >= 2 or (alt == "switch" and "--orphan" in arg)  # başlangıç noktası verilmiş
+            else:
+                degisir = bool(hedef) or "--detach" in arg or (alt == "switch" and "--orphan" in arg)
+            if degisir:
+                return f"git {alt}"
+        if alt == "clean" and not any(x == "--dry-run" or re.fullmatch(r"-[a-zA-Z]*n[a-zA-Z]*", x) for x in arg):
+            return "git clean"
+    return None
+
+
+def yarim_hatta(ayar: Ayar) -> bool:
+    """Proje yarım hatta mı: kapanmamış `hat:: yarim` adım maddesi var."""
+    from .harita import Harita
+
+    return any(m.deger("hat") == "yarim" and m.kutu not in "x-" for m in Harita.yukle(ayar).maddeler.values())
+
+
+def yarim_nedeni(ad: str) -> str:
+    return (
+        f"yh koruma: proje yarım hatta; `{ad}` devralınan ağacı başka hâle getirir, kaydedilmemiş iş karışabilir ya da "
+        "silinebilir (F-0068). Onaysız çalışmaz; ağaca dokunmadan bakmak için `git show <dal>:<yol>`, `git log <dal>`, "
+        "`git diff <dal>`."
+    )
+
+
+# MOT-DVR-3b (F-0068): veri silen DB komutu ve üretim işaretli komut.
+_ARAC_KALIPLARI = (
+    ("migrate reset / fresh", r"\bmigrate(?::|\s+)(?:reset|fresh|refresh)(?![\w-])"),
+    ("db:drop / db:reset", r"(?<![\w-])db:(?:drop|reset|wipe)(?![\w-])"),
+    ("db reset", r"\b(?:supabase|sequelize(?:-cli)?)\s.*?\bdb[\s:](?:reset|drop)(?![\w-])"),
+    ("dropdb", r"^(?:\S*/)?dropdb(?:\.exe)?\s"),
+    ("manage.py flush", r"\bmanage\.py\s+(?:flush|reset_db)(?![\w-])"),
+    ("alembic downgrade base", r"\balembic(?:\.exe)?\s+downgrade\s+base(?![\w-])"),
+    ("prisma db push (veri kaybı)", r"\bprisma\s+db\s+push\s.*?--(?:force-reset|accept-data-loss)"),
+)
+_URETIM_RE = re.compile(
+    r"(?i)(?<!\S)(?:--prod(?:uction)?(?![\w-])"
+    r"|--(?:env|environment|stage|context|profile)(?:=|\s+)[\w.-]*(?<![a-z])prod(?:uction)?(?![a-z])"
+    r"|-var-file(?:=|\s+)\S*(?<![a-z])prod"
+    r"|(?:\$env:)?(?:NODE|RAILS|RACK|APP|FLASK|DJANGO|DEPLOY)_ENV\s*=\s*prod(?:uction)?(?![\w-]))"
+)
+# yerelde kalan işler: üretim kipinde derleme, test, paket kurma üretime dokunmaz
+_YEREL_RE = re.compile(
+    r"(?<![\w.-])(?:(?:npm|pnpm|yarn|bun)(?:\.cmd)?\s+(?:run\s+)?(?:build|test|lint|install|ci|i|add|prune|ls|audit)"
+    r"|(?:vite|next|ng|webpack|cargo|dotnet)\s+(?:build|test)|webpack|pip3?\s+install|composer\s+install)(?![\w-])"
+)
+_SQL_RE = re.compile(
+    r"(?i)\b(?:drop\s+(?:table|database|schema|(?:materialized\s+)?view|index|collection|keyspace|column|user|role)\b"
+    r"|truncate\s+(?:table\s+)?(?!table\b)[\w\"`\[]|dropDatabase\s*\(|flush(?:all|db)\b)|\.drop\s*\(\s*\)"
+)
+_DB_ISTEMCILERI = frozenset(
+    [
+        "psql", "mysql", "mariadb", "sqlite3", "sqlcmd", "invoke-sqlcmd", "mongo", "mongosh", "redis-cli", "cqlsh",
+        "clickhouse-client", "bq", "snowsql", "duckdb", "cockroach",
+    ]
+)
+_OKUYAN = frozenset(
+    [
+        "grep", "rg", "findstr", "select-string", "git", "gh", "echo", "printf", "cat", "sed", "awk", "ls", "which",
+        "where", "man", "yh",
+    ]
+)
+_KABUK_ADLARI = frozenset(["bash", "sh", "zsh", "pwsh", "powershell", "cmd"])
+_BELGE_RE = re.compile(r"<<-?\s*(['\"]?)(\w+)\1([^\n]*)\n(.*?)\n[ \t]*\2\b", re.S)
+
+
+def _program(simge: str) -> str:
+    return _ad(simge).strip("\"'").replace("\\", "/").rsplit("/", 1)[-1].lower().removesuffix(".exe")
+
+
+def _deyimler(komut: str) -> tuple[list[list[list[str]]], list[str]]:
+    """Komutu deyimlere (`;`, `&&`, `||`, satır), deyimi boru parçalarına böler; heredoc gövdeleri ayrı listede,
+    parçada `__belgeN__` simgesi yerini tutar."""
+    govdeler: list[str] = []
+
+    def al(a: re.Match[str]) -> str:
+        govdeler.append(a[4])
+        return f" __belge{len(govdeler) - 1}__ {a[3]}"
+
+    metin = _BELGE_RE.sub(al, komut.replace("\\\r\n", " ").replace("\\\n", " "))
+    deyimler: list[list[list[str]]] = [[[]]]
+    for s in _SIMGE_RE.findall(metin):
+        if s == "|":
+            deyimler[-1].append([])
+        elif s in _AYRAC:
+            deyimler.append([[]])
+        else:
+            deyimler[-1][-1].append(s)
+    return [d for d in ([p for p in d if p] for d in deyimler) if d], govdeler
+
+
+def _parca_riski(parca: list[str]) -> str | None:
+    """Tek komutta araç ya da üretim işareti. Boşluklu tırnaklı metin (mesaj, açıklama) taranmaz."""
+    simge = [s[1:-1] if s.startswith(('"', "'")) else s for s in parca if not (s.startswith(('"', "'")) and re.search(r"\s", s))]
+    if not simge or _program(simge[0]) in _OKUYAN or "yolharitasi" in simge[:4]:
+        return None
+    metin = " ".join(simge)
+    for ad, kalip in _ARAC_KALIPLARI:
+        if re.search(kalip, metin):
+            return ad
+    if (u := _URETIM_RE.search(metin)) and not _YEREL_RE.search(metin):
+        return f"üretim işaretli komut ({u[0].strip()})"
+    return None
+
+
+def veri_riskleri(komut: str, derinlik: int = 0) -> list[str | None]:
+    """MOT-DVR-3b: deyim başına veri silen DB komutu ya da üretim işaretli komutun kısa adı (temiz deyimde None).
+    SQL yalnız boruda bir DB istemcisi varken aranır (tırnak, boru ve heredoc içi dahil); `-f dosya.sql` içeriği okunmaz."""
+    sonuc: list[str | None] = []
+    deyimler, govdeler = _deyimler(komut)
+    for deyim in deyimler:
+        ad: str | None = None
+        ic: list[str | None] = []
+        istemci = False
+        ham: list[str] = []
+        for parca in deyim:
+            belge = [govdeler[int(a[1])] for s in parca if (a := re.fullmatch(r"__belge(\d+)__", s))]
+            ham += [*parca, *belge]
+            programlar = [_program(s) for s in parca]
+            if programlar[0] not in _OKUYAN:
+                istemci = istemci or bool(_DB_ISTEMCILERI & set(programlar))
+            ad = ad or _parca_riski(parca)
+            if _KABUK_ADLARI & set(programlar) and derinlik < 3:
+                for metin in [s[1:-1] for s in parca if s.startswith(('"', "'")) and re.search(r"\s", s)] + belge:
+                    ic += veri_riskleri(metin, derinlik + 1)
+        if not ad and istemci and (sql := _SQL_RE.search(" ".join(ham))):
+            ad = f"veri silen DB komutu ({' '.join(sql[0].split())})"
+        icteki = [x for x in ic if x]
+        sonuc += icteki or [ad]
+    return sonuc
+
+
+def veri_nedeni(ad: str) -> str:
+    return (
+        f"yh koruma: `{ad}` veriyi siler ya da üretime dokunur, geri alınamayabilir (F-0068). Dış eylem gibi kişinin tek "
+        "onayı olmadan çalışmaz."
+    )
 
 
 def red_nedeni(komut: str) -> str | None:
@@ -185,7 +354,7 @@ def onceki_test(ayar: Ayar, komut: str = "", zaman: int = 900) -> tuple[int, str
     hedef = gecici / "agac"
     rc, cikti = _git(ayar.kod_kok, "worktree", "add", "--detach", str(hedef), "HEAD", zaman=120)
     if rc != 0:
-        shutil.rmtree(gecici, ignore_errors=True)
+        gecici_sil(gecici)
         return 1, f"worktree açılamadı: {cikti[:300]}"
     try:
         ortam = dict(os.environ)
@@ -202,7 +371,7 @@ def onceki_test(ayar: Ayar, komut: str = "", zaman: int = 900) -> tuple[int, str
             durum, sonuc = 1, f"zaman aşımı ({zaman} sn)"
     finally:
         _git(ayar.kod_kok, "worktree", "remove", "--force", str(hedef), zaman=120)
-        shutil.rmtree(gecici, ignore_errors=True)
+        gecici_sil(gecici)
     hatalar = [s for s in sonuc.splitlines() if re.match(r"^(FAIL|ERROR):|^FAILED|^Ran \d+|^OK", s)]
     return durum, "\n".join(hatalar[-30:]) or sonuc[-1500:]
 

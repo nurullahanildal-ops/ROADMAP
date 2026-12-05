@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import sys
 import unittest
 from pathlib import Path
@@ -28,6 +29,12 @@ class YhSoruKomutTest(unittest.TestCase):
                    "yh sorgula bulgu --dosya", "=fikir", "/yh-fikir F-NNNN", "yh devir"]
         yer = [metin.index(a) for a in adimlar]
         self.assertEqual(yer, sorted(yer))
+
+    def test_bulgu_ornegi_suzgecin_istedigi_alani_yazar(self) -> None:
+        metin = DOSYA.read_text(encoding="utf-8")
+        ornek = next(s for s in metin.splitlines() if '"mercek": "teshis"' in s)
+        alanlar = json.loads(ornek.strip().strip("`."))
+        self.assertTrue({"mercek", "onem", "ozet", "kanit", "oneri"} <= set(alanlar), alanlar)
 
     def test_lf_satir_sonu(self) -> None:
         self.assertNotIn(b"\r\n", DOSYA.read_bytes())

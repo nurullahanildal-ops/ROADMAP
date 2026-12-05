@@ -34,7 +34,7 @@ class AgacTesti(KasaTesti):
         super().setUp()
         self.yaz("web/package.json", '{"license": "MIT", "dependencies": {"react": "^18"}, "scripts": {"test": "vitest"}}')
         self.yaz("web/app.js", "// TODO: giriş ekranı\nexport const a = 1;\n")
-        self.yaz("motor/ana.py", 'X = "# TODO: yorum değil"\n# FIXME bellek sızıntısı\n')
+        self.yaz("motor/ana.py", 'X = "# TODO: yorum değil"\n# FIXME bellek sızıntısı\n# HACK: gecici cozum\n# HACKATHON notu\n')
         self.yaz("motor/yardim.py", "def f():\n    return 1\n")
         self.yaz("kur.py", "print('kök')\n")
         self.yaz("paket/arac/pyproject.toml", '[project]\nname = "arac"\n')
@@ -80,7 +80,8 @@ class AgacTesti(KasaTesti):
         self.assertEqual(gitdal.kutu, " ", "tek [/]: en çok dosyalı commit'lenmemiş iş; öteki yarım iş not:: taşır")
         self.assertTrue(gitdal.alanlar["not"].startswith("yarım"))
         todo = [y.baslik for d in t.dallar for y in d.yapraklar if y.anahtar.startswith("yarim:todo:")]
-        self.assertEqual(sorted(todo), ["FIXME: bellek sızıntısı", "TODO: giriş ekranı"], "tırnak içi TODO sayılmaz")
+        beklenen = ["FIXME: bellek sızıntısı", "HACK: gecici cozum", "TODO: giriş ekranı"]
+        self.assertEqual(sorted(todo), beklenen, "tırnak içi TODO sayılmaz")
         konular = {k.konu: k.cevap for k in t.kararlar}
         self.assertEqual(konular["altyapi"], "React")
         self.assertIn("Python", konular["dil"])

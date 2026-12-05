@@ -5,13 +5,13 @@ from __future__ import annotations
 import contextlib
 import io
 import json
-import shutil
 import tempfile
 import unittest
 from pathlib import Path
 
 from tests.ornek import KasaTesti
 from yolharitasi import brandkit, brandkit_devir, hat, islem
+from yolharitasi.dosya import gecici_sil
 from yolharitasi.hata import YhHata
 
 # shadcn benzeri dış skill çıktısı: çıplak HSL üçlüleri, hsl(var()) kullanımı, .dark sınıfı
@@ -105,7 +105,7 @@ class DevirTesti(KasaTesti):
     def setUp(self) -> None:
         super().setUp()
         self.ev = Path(tempfile.mkdtemp(prefix="yh-ev-"))
-        self.addCleanup(shutil.rmtree, self.ev, True)
+        self.addCleanup(gecici_sil, self.ev)
 
     def _dis_cikti(self, css: str = DIS_CSS, tokens: object = DIS_TOKENS, brand: str = "# Marka\nton: sakin\n") -> Path:
         d = self.kok / "tasarim-dili"

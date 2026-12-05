@@ -1,4 +1,4 @@
-"""Çok proje: `[[motor]]` ayarı ve `yh proje liste` (MOT-PRJ-1a)."""
+"""Çok proje: `[[motor]]` ayarı ve `yh proje liste` (MOT-PRJ-1a); `yh proje tara` / `yh proje ekle` (MOT-PRJ-1b)."""
 
 from __future__ import annotations
 
@@ -6,6 +6,7 @@ import contextlib
 import io
 import json
 import unittest
+from pathlib import Path
 
 from tests import ornek
 from tests.ornek import KasaTesti
@@ -91,6 +92,103 @@ class ProjeListeTesti(KasaTesti):
             self.assertEqual(cli.main(["--kok", str(self.kok), "proje", "--json"]), 0)
         veri = json.loads(cikti.getvalue())
         self.assertEqual([d["ad"] for d in veri], ["Modelleyici", "Yalın", "Kayıp"])
+
+
+class ProjeTaraEkleTesti(KasaTesti):
+    """MOT-PRJ-1b: projeler klasörü taranır (salt okuma); motor yalnız sürücü ayarına eklenir."""
+
+    def setUp(self) -> None:
+        super().setUp()
+        self.motor = ornek.kur(self._gecici / "modelleyici")
+        (self.motor / ".git").mkdir()
+        self.yalin = self._gecici / "yalniz claude"
+        self.yalin.mkdir()
+        (self.yalin / "CLAUDE.md").write_text("# x\n", encoding="utf-8")
+        (self._gecici / ".gizli").mkdir()
+
+    def _cli(self, *arg: str) -> tuple[int, str]:
+        cikti = io.StringIO()
+        with contextlib.redirect_stdout(cikti):
+            kod = cli.main(["--kok", str(self.kok), "proje", *arg])
+        return kod, cikti.getvalue()
+
+    def _anlik(self) -> dict[Path, bytes]:
+        return {p: p.read_bytes() for p in self._gecici.rglob("*") if p.is_file()}
+
+    def test_tara_durumlar_ve_yazmaz(self) -> None:
+        once = self._anlik()
+        ds = {d["ad"]: d for d in proje.tara(self.ayar)}
+        self.assertEqual(self._anlik(), once, "tarama hiçbir dosyaya yazmaz")
+        self.assertEqual(sorted(ds), ["modelleyici", "proje kökü", "yalniz claude"], "gizli klasör atlanır")
+        m = ds["modelleyici"]
+        self.assertTrue(m["git"] and m["yh"])
+        self.assertIsNone(m["motor"])
+        self.assertTrue(ds["proje kökü"]["surucu"])
+        y = ds["yalniz claude"]
+        self.assertEqual((y["git"], y["claude"], y["yh"]), (False, True, False))
+
+    def test_tara_klasor_yok_hata(self) -> None:
+        with self.assertRaises(YhHata):
+            proje.tara(self.ayar, self._gecici / "yok")
+
+    def test_tara_bozuk_motor_ayari_durdurmaz(self) -> None:
+        t = self.kok / ".yolharitasi.toml"
+        t.write_text(t.read_text(encoding="utf-8") + '\n[[motor]]\nad = "Eksik"\n', encoding="utf-8", newline="\n")
+        self.assertEqual(len(proje.tara(self.ayar)), 3)
+
+    def test_ekle_goreli_takma_ve_motora_yazmaz(self) -> None:
+        once = {p: p.read_bytes() for p in self.motor.rglob("*") if p.is_file()}
+        d = proje.ekle(self.ayar, self.motor, "Modelleyici", ["model", 'tırnak"lı'])
+        self.assertEqual(d["kok"], "../modelleyici")
+        self.assertTrue(d["yh"])
+        self.assertEqual({p: p.read_bytes() for p in self.motor.rglob("*") if p.is_file()}, once, "motora yazılmaz")
+        ms = motorlar(self.ayar)
+        self.assertEqual([(m.ad, m.takma) for m in ms], [("Modelleyici", ("model", 'tırnak"lı'))])
+        self.assertEqual(ms[0].kok.resolve(), self.motor.resolve())
+        self.assertEqual(proje.tara(self.ayar)[0]["motor"], "Modelleyici")
+        self.assertNotIn("\r", (self.kok / ".yolharitasi.toml").read_bytes().decode("utf-8"))
+
+    def test_ekle_ad_varsayilan_klasor_ve_kurulu_degil(self) -> None:
+        d = proje.ekle(self.ayar, self.yalin)
+        self.assertEqual(d["ad"], "yalniz claude")
+        self.assertFalse(d["yh"])
+        self.assertIn("/yh-kur", proje.ekle_satir(d))
+        self.assertFalse((self.yalin / ".yolharitasi.toml").exists(), "kurulu olmayana yazılmaz")
+
+    def test_ekle_baska_ust_klasor_mutlak(self) -> None:
+        uzak = self._gecici / "derin" / "uzak"
+        uzak.mkdir(parents=True)
+        d = proje.ekle(self.ayar, uzak, "Uzak")
+        self.assertEqual(d["kok"], uzak.resolve().as_posix())
+        self.assertEqual(motorlar(self.ayar)[0].kok.resolve(), uzak.resolve())
+
+    def test_ekle_reddeder(self) -> None:
+        proje.ekle(self.ayar, self.motor, "Modelleyici")
+        metin = (self.kok / ".yolharitasi.toml").read_text(encoding="utf-8")
+        for yol, ad in ((self.motor, "Başka"), (self.yalin, "modelleyici"), (self.kok, "Ben"), (self._gecici / "yok", "")):
+            with self.subTest(yol=yol.name, ad=ad), self.assertRaises(YhHata):
+                proje.ekle(self.ayar, yol, ad)
+        self.assertEqual((self.kok / ".yolharitasi.toml").read_text(encoding="utf-8"), metin, "reddedilen yazmaz")
+
+    def test_cli_tara_ve_ekle(self) -> None:
+        kod, metin = self._cli("tara")
+        self.assertEqual(kod, 0)
+        self.assertIn("modelleyici · git · CLAUDE.md yok · yh kurulu", metin)
+        self.assertIn("proje kökü · git yok · CLAUDE.md yok · yh kurulu · sürücü (bu proje)", metin)
+        self.assertIn("yh proje ekle <yol>", metin)
+        kod, metin = self._cli("tara", str(self._gecici), "--json")
+        self.assertEqual(len(json.loads(metin)), 3)
+        kod, metin = self._cli("ekle", str(self.motor), "--ad", "Modelleyici", "--takma", "model")
+        self.assertEqual(kod, 0)
+        self.assertIn("motor eklendi: Modelleyici · ../modelleyici · takma: model", metin)
+        _, metin = self._cli("liste")
+        self.assertIn("Modelleyici (model) · %", metin)
+        _, metin = self._cli("tara")
+        self.assertIn("motor: Modelleyici", metin)
+        hata = io.StringIO()
+        with contextlib.redirect_stderr(hata), contextlib.redirect_stdout(io.StringIO()):
+            self.assertNotEqual(cli.main(["--kok", str(self.kok), "proje", "ekle"]), 0)
+        self.assertIn("yh proje ekle <yol>", hata.getvalue())
 
 
 if __name__ == "__main__":

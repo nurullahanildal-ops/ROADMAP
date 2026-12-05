@@ -4,6 +4,10 @@ Salt okuma: araçlar yalnız kodu okur; kod değişmez, silinmez (tek yazılan y
 Araç yoksa (uvx / npx) çalışmaz, kurmaz: Türkçe kurulum adımı söyler (30b). Ağdan indirme `uvx` / `npx` ilk çalışmasında olur:
 bu yüzden komut kişi isteğiyle çalışır, kendiliğinden değil.
 
+Dinamik iz (MOT-DVR-15a, F-0071): araçlar adla çağırmayı (getattr, entry_points, __all__, route, manifest, şablon, eklenti
+kaydı) göremez. Bulgunun adı kodda dizge içinde ya da yapılandırma / şablon dosyasında geçiyorsa bulguya `iz` (dosya:satır)
+yazılır ve güveni `IZ_DUSUS` düşer.
+
 Bulgular dosya başına gruplanır; kalem = dosya (kararlı no: yoldan). Ölü kod kişi onayı olmadan silinmez (F-0027).
 `calistir` sınama için değiştirilebilir: (argüman listesi, çalışma klasörü) → (çıkış kodu, stdout).
 """
@@ -40,6 +44,27 @@ _NE_TR = {
     "unreachable code": "erişilemeyen kod",
     "unsatisfiable": "hiç sağlanmayan koşul",
 }
+
+GUVEN_ESIGI = 80  # altındaki bulgu kendiliğinden silme önerisi almaz
+IZ_DUSUS = 40  # güven 100 olsa da eşiğin altına iner
+IZ_SINIRI = 5  # bulgu başına en çok bu kadar iz yeri
+IZ_BOYUT = 1_000_000  # bayt; daha büyük dosya üretilmiş sayılır, taranmaz
+# kodda yalnız dizge içi geçiş iz sayılır (düz kullanım aracın işi)
+IZ_KOD = (".py", ".js", ".jsx", ".mjs", ".cjs", ".ts", ".tsx")
+# yapılandırma / şablonda her sözcük iz sayılır
+IZ_METIN = (
+    ".toml", ".json", ".yaml", ".yml", ".ini", ".cfg", ".xml", ".html", ".htm", ".j2", ".jinja", ".jinja2", ".vue", ".svelte",
+)
+IZ_METIN_AD: frozenset[str] = frozenset({"entry_points.txt", "MANIFEST.in", "Procfile"})
+# `_durum`: yh'nin kendi envanteri bulgu adlarını taşır; `.yh-is`: iş ağacı kopyaları
+IZ_ATLA = ATLA | {"_durum", ".yh-is"}
+IZ_ATLA_AD: frozenset[str] = frozenset({"package-lock.json", "pnpm-lock.yaml"})
+IZSIZ_TUR: frozenset[str] = frozenset(
+    {"kullanılmayan bağımlılık", "kullanılmayan geliştirme bağımlılığı", "package.json'da olmayan bağımlılık",
+     "erişilemeyen kod", "hiç sağlanmayan koşul"}
+)
+_DIZGE = re.compile(r"""(["'`])((?:\\.|(?!\1)[^\\])*)\1""")
+_SOZCUK = re.compile(r"\w+")
 
 Calistir = Callable[[list[str], Path], tuple[int, str]]
 
@@ -119,6 +144,61 @@ def knip_oku(cikti: str) -> list[dict[str, Any]]:
     return bulgular
 
 
+def _iz_adi(b: dict[str, Any]) -> str:
+    """Bulgunun aranacak adı; iz aranmayan türde boş. Dosyada gövde adı (`index` ise klasörü), noktalı adda son parça."""
+    if b["tur"] in IZSIZ_TUR:
+        return ""
+    if b["tur"] == "kullanılmayan dosya":
+        yol = Path(b["dosya"])
+        ad = yol.name.split(".")[0]
+        if ad in ("index", "__init__"):
+            ad = yol.parent.name
+    else:
+        ad = str(b["ad"]).split(" as ")[-1].strip().split(".")[-1]
+    sozcukler = _SOZCUK.findall(ad)
+    # tireli dosya adı (`eski-sayfa`) tek sözcük değil: en uzun parça aranır (yanlış iz güvenli taraftadır)
+    return max(sozcukler, key=len) if sozcukler else ""
+
+
+def dinamik_iz(kok: Path, bulgular: list[dict[str, Any]]) -> None:
+    """Adı depoda metin olarak geçen bulguya `iz` yazar ve güvenini düşürür (yerinde değiştirir)."""
+    aranan: dict[str, list[dict[str, Any]]] = {}
+    for b in bulgular:
+        ad = _iz_adi(b)
+        if ad:
+            aranan.setdefault(ad, []).append(b)
+    if not aranan:
+        return
+    izler: dict[int, list[str]] = {}
+    for ust, dizinler, dosyalar in os.walk(kok):
+        dizinler[:] = sorted(d for d in dizinler if d not in IZ_ATLA)
+        for f in sorted(dosyalar):
+            kodda = f.endswith(IZ_KOD)
+            if f in IZ_ATLA_AD or not (kodda or f.endswith(IZ_METIN) or f in IZ_METIN_AD):
+                continue
+            yol = Path(ust) / f
+            try:
+                if yol.stat().st_size > IZ_BOYUT:
+                    continue
+                metni = yol.read_text(encoding="utf-8", errors="replace")
+            except OSError:
+                continue
+            goreli = yol.relative_to(kok).as_posix()
+            for no, satir in enumerate(metni.splitlines(), 1):
+                parca = " ".join(m[2] for m in _DIZGE.finditer(satir)) if kodda else satir
+                for ad in aranan.keys() & set(_SOZCUK.findall(parca)):
+                    for b in aranan[ad]:
+                        if b["tur"] == "kullanılmayan dosya" and b["dosya"] == goreli:
+                            continue
+                        yerler = izler.setdefault(id(b), [])
+                        if len(yerler) < IZ_SINIRI:
+                            yerler.append(f"{goreli}:{no}")
+    for b in bulgular:
+        if id(b) in izler:
+            b["iz"] = izler[id(b)]
+            b["guven"] = max(0, int(b["guven"]) - IZ_DUSUS)
+
+
 def envanter(
     ayar: Ayar,
     calistir: Calistir = _calistir,
@@ -162,6 +242,7 @@ def envanter(
             araclar.append({"ad": "knip", "durum": "calisti", "not": f"{len(b)} bulgu"})
         else:
             araclar.append({"ad": "knip", "durum": "hata", "not": f"çıkış kodu {rc}"})
+    dinamik_iz(kok, bulgular)
     return {"bulgular": bulgular, "araclar": araclar}
 
 
@@ -177,6 +258,9 @@ def kalemler(env: dict[str, Any]) -> list[dict[str, Any]]:
         for x in g:
             tur_say[x["tur"]] = tur_say.get(x["tur"], 0) + 1
         ozet = f"{len(g)} ölü kod bulgusu: " + ", ".join(f"{n} {t}" for t, n in sorted(tur_say.items()))
+        izli = sum(1 for x in g if x.get("iz"))
+        if izli:
+            ozet += f"; {izli} tanesinin adı metin olarak da geçiyor (güven düşük)"
         sonuc.append(
             {
                 "id": kalem_no("ok", dosya),
@@ -185,7 +269,11 @@ def kalemler(env: dict[str, Any]) -> list[dict[str, Any]]:
                 "ozet": ozet,
                 "oneri": "",
                 "neden": "",
-                "ayrinti": {"dosya": dosya, "sayi": len(g), "bulgular": g[:DOSYA_SINIRI]},
+                # izli ve en_az_guven bütün bulgulardan: `bulgular` kesik olsa da öneri doğru kalır
+                "ayrinti": {
+                    "dosya": dosya, "sayi": len(g), "izli": izli,
+                    "en_az_guven": min(int(x["guven"]) for x in g), "bulgular": g[:DOSYA_SINIRI],
+                },
             }
         )
     return sonuc

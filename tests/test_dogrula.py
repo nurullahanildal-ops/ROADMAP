@@ -12,6 +12,7 @@ from tests.ornek import KasaTesti
 from yolharitasi import bilgi, gorunum, kurulum
 from yolharitasi.ayar import yukle
 from yolharitasi.dogrula import dogrula
+from yolharitasi.dosya import gecici_sil
 from yolharitasi.harita import Harita
 
 KOK = Path(__file__).resolve().parent.parent
@@ -133,7 +134,7 @@ class InitTesti(unittest.TestCase):
             self.assertEqual(kurulum.init(d), [])
             self.assertEqual(hatalar(dogrula(yukle(d))), [])
         finally:
-            shutil.rmtree(d, ignore_errors=True)
+            gecici_sil(d)
 
     def test_init_hafiza_klasoru_ve_ayar_satiri(self) -> None:
         d = Path(tempfile.mkdtemp(prefix="yh-init-"))
@@ -146,7 +147,7 @@ class InitTesti(unittest.TestCase):
             bilgi.ders_yaz(ayar, "Deneme dersi", "belirti", "sebep", "çözüm")
             self.assertIn("[[Deneme dersi]]", indeks.read_text(encoding="utf-8"))
         finally:
-            shutil.rmtree(d, ignore_errors=True)
+            gecici_sil(d)
 
     def test_init_var_olan_ayara_satir_ekler_klasore_dokunmaz(self) -> None:
         d = Path(tempfile.mkdtemp(prefix="yh-init-"))
@@ -168,7 +169,7 @@ class InitTesti(unittest.TestCase):
             self.assertNotIn(b"\r\n", ayar_yolu.read_bytes())
             self.assertEqual(kurulum.init(d), [])
         finally:
-            shutil.rmtree(d, ignore_errors=True)
+            gecici_sil(d)
 
     def test_init_baglayicisiz_ayara_bolum_ekler(self) -> None:
         d = Path(tempfile.mkdtemp(prefix="yh-init-"))
@@ -181,7 +182,7 @@ class InitTesti(unittest.TestCase):
             self.assertEqual(yukle(d).ham["baglayicilar"], {"hafiza": "harita/hafiza"})
             self.assertTrue((d / "harita" / "hafiza" / "00_INDEX.md").is_file())
         finally:
-            shutil.rmtree(d, ignore_errors=True)
+            gecici_sil(d)
 
 
 class CliTesti(KasaTesti):

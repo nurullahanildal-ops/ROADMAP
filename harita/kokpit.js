@@ -295,13 +295,34 @@ function kosuCipleri(k, canli, simdi, v, uzak) {
   return '<div class="cb-sayac">' + (canli ? "" : '<span class="sade">Son koşu:</span> ') + l.join("") + uzakCipleri(uzak, simdi) + "</div>";
 }
 
+// Koşu zaman çizelgesi (MOT-HRT-50a): "Bu koşuda ne oldu" açılır listesi, en yeni üstte. Bant her adımda yeniden
+// çizildiği için kişinin açtığı liste CIZELGE_ACIK ile açık kalır.
+var CIZELGE_ACIK = false;
+if (typeof document !== "undefined") document.addEventListener("toggle", function (e) {
+  var t = /** @type {any} */ (e.target);
+  if (t && t.classList && t.classList.contains("cb-cizelge")) CIZELGE_ACIK = !!t.open;
+}, true);
+function cizelgeHtml(k, v) {
+  var l = (k && k.olaylar) || [];
+  if (!l.length) return "";
+  var kod = {};
+  ((v || {}).yol || []).forEach(function (m) { kod[String(m.kod).toLowerCase()] = m.kod; });
+  var satir = l.slice().reverse().map(function (o) {
+    var ad = o.id ? kod[o.id] || String(o.id).toUpperCase() : "";
+    return '<li><span class="saat">' + esc(o.saat) + "</span> " + esc(o.ad) + (ad ? " · " + ac("madde", ad, "<b>" + esc(ad) + "</b>") : "") +
+      (o.yuva ? ' <span class="sade">· yuva ' + Number(o.yuva) + "</span>" : "") + "</li>";
+  }).join("");
+  return '<details class="cb-cizelge"' + (CIZELGE_ACIK ? " open" : "") + "><summary>Bu koşuda ne oldu (" + l.length + ")</summary>" +
+    '<ol class="cb-olay" style="list-style:none;margin:4px 0 0;padding:0;font-size:12.5px">' + satir + "</ol></details>";
+}
+
 function duraklatBantHtml(kod, kip, v, c) {
   var hs = devamHesaplari(v);
   var gec = hs.length > 1 ? '<p class="sade">Hesapla devam et: ' + hs.map(function (h) { return hesapGec(h, kod, h, true); }).join(" ") + "</p>" : "";
   return '<section class="canlibant duraklatildi">' + bantUst(false, "<b>" + kip + " duraklatıldı:</b> " + ac("madde", kod, '<b class="kod">' + esc(kod) + "</b>"),
     '<button type="button" class="devam" data-kod="' + esc(kod) + '" data-vurgu="birincil" title="Duraklatmayı kaldırır; ara kayıttan sürer">▶ Devam et</button>') +
     kosuCipleri((c || {}).kosu, true, Date.now() / 1000, v) +
-    '<div class="cb-bilgi sade">İlerleme ara kayda yazıldı; başka iş yapılmıyor. Devam edince kaldığı yerden sürer.</div>' + gec + "</section>";
+    '<div class="cb-bilgi sade">İlerleme ara kayda yazıldı; başka iş yapılmıyor. Devam edince kaldığı yerden sürer.</div>' + gec + cizelgeHtml((c || {}).kosu, v) + "</section>";
 }
 
 // Bekleme bildirimi: ajanın son aracı başladı, sonucu gelmedi (test, lint, uzun komut). Bu sürede yeni adım yazılmaz;
@@ -318,6 +339,54 @@ function beklemeHtml(c, simdi) {
     '<div class="sade">Bitmesi bekleniyor; bu sırada yeni adım görünmez, koşu durmadı.</div></div>';
 }
 
+// Çok ajanlı bant (MOT-HRT-49b, F-0064): c.ajanlar'ın her biri ayrı blok; ajan arasında sürücünün aşaması görünür.
+// Sessizlik burada yeniden hesaplanır: donmuş koşuda dosya değişmez, eklentinin anlık sağlık değeri eskir.
+var SESSIZ_ESIK = 600; // sn: eklentinin eşiğiyle aynı
+function sureCip(bas, simdi) {
+  return '<span class="bsure" data-bas="' + Number(bas) + '">' + sure(simdi - bas) + "</span>";
+}
+function takilmaHtml(sag, son, asama, simdi) {
+  sag = sag || {};
+  var sn = Math.max(Number(sag.sessiz) || 0, son && simdi ? Math.floor(simdi - son) : 0);
+  var yok = sag.durum === "surec_yok";
+  if (asama || (!yok && sag.durum !== "sessiz" && sn < SESSIZ_ESIK)) return "";
+  var surec = yok || sag.pidYasiyor === false ? "süreç yaşamıyor" : sag.pidYasiyor ? "süreç yaşıyor" : "süreç durumu bilinmiyor";
+  return '<div class="bekleme takildi" role="alert"><b>⚠ Takılmış olabilir:</b> ' + (sn >= 60 ? Math.floor(sn / 60) + " dk sessiz · " : "") + surec + "</div>";
+}
+function asamaHtml(a, simdi) {
+  if (!a || !a.metin) return "";
+  return '<div class="cb-asama" role="status"><b>Sürücü:</b> ' + esc(a.metin) + (a.baslangic && simdi ? " · " + sureCip(a.baslangic, simdi) : "") + "</div>";
+}
+function adimListesi(adimlar) {
+  return (adimlar || []).slice(-6).reverse().map(function (a, i) {
+    return '<li class="' + (i ? "" : "yeni") + '"><span class="saat">' + esc(a.saat) + "</span> <b>" + esc(a.arac) + "</b>" + (a.ayrinti ? " " + esc(a.ayrinti) : "") + "</li>";
+  }).join("");
+}
+function ajanHtml(a, simdi, genel) {
+  var ilkOncesi = !a.adim && !a.arac && !(a.adimlar || []).length;
+  var asama = a.asama || null;
+  var bilgi = [a.model ? "ajan " + esc(a.model) + (a.efor ? " · " + esc(a.efor) : "") : "",
+    a.hesap ? "hesap " + esc(a.hesap) : "", a.makine ? "💻 " + esc(a.makine) : "",
+    a.baslangic ? "başladı " + saatYaz(new Date(a.baslangic * 1000).toISOString()) + (simdi ? " · süre: " + sureCip(a.baslangic, simdi) : "") : "",
+    ilkOncesi ? "" : (a.adim || 0) + " adım"].filter(Boolean).join(" · ");
+  var son = a.arac ? '<div class="cb-son">son: <b>' + esc(a.arac) + "</b>" + (a.aracAyrinti ? " " + esc(a.aracAyrinti) : "") +
+    (a.aracZaman && simdi ? " · " + sureCip(a.aracZaman, simdi) + " önce" : "") + "</div>" : "";
+  var ad = adimListesi(a.adimlar);
+  var ayniAsama = asama && genel && asama.metin === genel.metin;
+  var bekle = ilkOncesi ? '<p class="sade">Adım bekleniyor… ' + esc(asama ? asama.metin : "ajan başlatıldı, ilk araç henüz gelmedi") + "</p>" : "";
+  var dkl = a.kod ? ' <button type="button" class="duraklat" data-kod="' + esc(a.kod) + '" title="İşi hemen ara kayıtla bırakır; Devam et ile sürer">❚❚ Duraklat</button>' : "";
+  return '<div class="cb-ajan"><div class="cb-baslik">' + ac("madde", a.kod, '<b class="kod">' + esc(a.kod) + "</b>") + ' <span class="cb-ad">' + esc(a.baslik || "") + "</span>" + dkl + "</div>" +
+    '<div class="cb-bilgi sade">' + bilgi + "</div>" + (ilkOncesi || ayniAsama ? "" : asamaHtml(asama, simdi)) + son +
+    takilmaHtml(a.saglik, Math.max(a.baslangic || 0, a.aracZaman || 0, a.aracBitti || 0), asama, simdi) +
+    (asama ? "" : beklemeHtml(a, simdi)) + (ad ? '<ol class="cb-adim">' + ad + "</ol>" : bekle) + "</div>";
+}
+function ajanlarHtml(c, simdi) {
+  var l = c.ajanlar || [];
+  if (l.length) return asamaHtml(c.asama, simdi) + l.map(function (a) { return ajanHtml(a, simdi, c.asama); }).join("");
+  var son = Math.max(Number(c.guncelleme) || 0, Number(c.aracZaman) || 0);
+  return (asamaHtml(c.asama, simdi) || '<p class="sade">Ajan yok; sürücü sıradaki işe hazırlanıyor.</p>') + takilmaHtml(c.saglik, son, c.asama, simdi);
+}
+
 function canliBantHtml(c, su, simdi, v) {
   su = su || {};
   c = c || { canli: !!su.canli, kod: su.madde || "", adim: su.adim || 0, son: su.son || "", kip: su.kip || "", adimlar: [] };
@@ -330,15 +399,19 @@ function canliBantHtml(c, su, simdi, v) {
       (c.adim || 0) + " adım", c.son ? "son: " + esc(c.son) : ""].filter(Boolean).join(" · ");
     var dur = !c.surucu ? "" : c.durIstegi ? '<span class="durduruluyor cip" title="Eldeki iş bitince koşu duracak">Durduruluyor…</span>'
       : '<button type="button" class="durdur" data-vurgu="tehlike" title="Eldeki iş bitince koşuyu durdurur; yarıda kesmez">■ Durdur</button>';
-    var ad = (c.adimlar || []).slice(-6).reverse().map(function (a, i) {
-      return '<li class="' + (i ? "" : "yeni") + '"><span class="saat">' + esc(a.saat) + "</span> <b>" + esc(a.arac) + "</b>" + (a.ayrinti ? " " + esc(a.ayrinti) : "") + "</li>";
-    }).join("");
+    // Kapanan işin son denetimi (ajan listesi boş) eski tek iş görünümünde kalır
+    if (Array.isArray(c.ajanlar) && (c.ajanlar.length || !c.kapandi)) {
+      var n = c.ajanlar.length;
+      return '<section class="canlibant calisiyor" aria-live="polite">' + bantUst(true, "<b>" + kip + " çalışıyor:</b> " + (n ? n + " ajan çalışıyor" : "ajan arası"), uzakDugme(v) + dur) +
+        UZAK_DURUM + kosuCipleri(c.kosu, true, simdi, v, c.uzak) + ajanlarHtml(c, simdi) + cizelgeHtml(c.kosu, v) + "</section>";
+    }
+    var ad = adimListesi(c.adimlar);
     var dkl = c.kod && !c.kapandi ? '<button type="button" class="duraklat" data-kod="' + esc(c.kod) + '" title="İşi hemen ara kayıtla bırakır; Devam et ile sürer">❚❚ Duraklat</button>' : "";
     var ne = c.kapandi ? ' <span class="sade">· iş kapandı, ajan son denetimi yapıyor</span>' : "";
     var is = c.kod ? ac("madde", c.kod, '<b class="kod">' + esc(c.kod) + "</b>") + ' <span class="cb-ad">' + esc(c.baslik || "") + "</span>" + ne : '<span class="sade">sıradaki iş seçiliyor…</span>';
     return '<section class="canlibant calisiyor" aria-live="polite">' + bantUst(true, "<b>" + kip + " çalışıyor:</b> " + is, uzakDugme(v) + dkl + dur) +
       UZAK_DURUM + kosuCipleri(c.kosu, true, simdi, v, c.uzak) + '<div class="cb-bilgi sade">' + bilgi + "</div>" +
-      beklemeHtml(c, simdi) + (ad ? '<ol class="cb-adim">' + ad + "</ol>" : '<p class="sade">Adım bekleniyor…</p>') + "</section>";
+      beklemeHtml(c, simdi) + (ad ? '<ol class="cb-adim">' + ad + "</ol>" : c.kapandi ? "" : '<p class="sade">Adım bekleniyor…</p>') + cizelgeHtml(c.kosu, v) + "</section>";
   }
   var sc = su.son_cikis || null, neden = sc ? String(sc.neden || "").replace(/^DUR\s+/, "") : "";
   var saat = sc && sc.zaman ? String(sc.zaman).slice(11, 16) : "";
@@ -346,7 +419,7 @@ function canliBantHtml(c, su, simdi, v) {
     (c.kod ? (neden ? " · " : "") + "son iş " + esc(c.kod) : "");
   return '<section class="canlibant durdu">' + bantUst(false, "<b>" + kip + " çalışmıyor</b>", uzakDugme(v) +
     '<button type="button" class="kosbaslat" data-vurgu="birincil" title="/yh-kos ile aynı: koşu ayrı süreçte başlar, sıradaki işleri yürütür; sohbete yazınca eldeki iş bitip durur">▶ Koşuyu başlat</button>') +
-    UZAK_DURUM + kosuCipleri(c.kosu, false, simdi, v) + (bilgi2 ? '<div class="cb-bilgi sade">' + bilgi2 + "</div>" : "") + "</section>";
+    UZAK_DURUM + kosuCipleri(c.kosu, false, simdi, v) + (bilgi2 ? '<div class="cb-bilgi sade">' + bilgi2 + "</div>" : "") + cizelgeHtml(c.kosu, v) + "</section>";
 }
 
 // Sorun özet şeridi (MOT-KOS-55): veri sorunlar.ozet; `yh sorunlar --ozet` ile aynı sayılar. Kayıt yoksa şerit yok.

@@ -5,63 +5,75 @@ kod: MOT-DZN
 ---
 # Düzen — her madde yerli yerinde
 
-- [ ] **1** Taşıma çekirdeği: aynı projede alan değiştirme [id:: mot-dzn-1] ^mot-dzn-1
+- [x] **1** Taşıma çekirdeği: aynı projede alan değiştirme [id:: mot-dzn-1] ^mot-dzn-1
   - kaynak:: [[F-0063 Düzen her madde yerli yerinde (taşıma, sıra, gereklilik)]]
   - dosyalar:: motor/yolharitasi/tasi.py, motor/yolharitasi/cli.py, tests/test_tasi.py
   - efor:: sonnet-medium
-  - [ ] **1a** Madde ya da dal kesip hedef alanda yeni kimlikle yazma [id:: mot-dzn-1a] ^mot-dzn-1a
+  - [x] **1a** Madde ya da dal kesip hedef alanda yeni kimlikle yazma [id:: mot-dzn-1a] ^mot-dzn-1a
     - kaynak:: [[F-0063 Düzen her madde yerli yerinde (taşıma, sıra, gereklilik)]]
     - efor:: sonnet-medium
     - oncelik:: P2
     - dosyalar:: motor/yolharitasi/tasi.py, motor/yolharitasi/cli.py, tests/test_tasi.py
-  - [ ] **1b** Bağları yeniden yazma ve olay [id:: mot-dzn-1b] [dependsOn:: mot-dzn-1a] ^mot-dzn-1b
+    - kanit:: test 1081/1081 (etkilenen liste + test_tasi, 1086 koşu, 5 atlandı); sonraki cli.py değişken adı düzeltmesinden sonra test 21/21 (test_tasi, test_cli_esleme); ruff ve mypy temiz. Taşıma komutu yeni modülde; olay ve dış bağ yeniden yazımı MOT-DZN-1b, o zamana dek dışarıdan bağlı açık madde ya da açık sorun varsa taşıma reddedilir.
+  - [x] **1b** Bağları yeniden yazma ve olay [id:: mot-dzn-1b] [dependsOn:: mot-dzn-1a] ^mot-dzn-1b
     - kaynak:: [[F-0063 Düzen her madde yerli yerinde (taşıma, sıra, gereklilik)]]
     - efor:: sonnet-medium
     - oncelik:: P2
     - dosyalar:: motor/yolharitasi/tasi.py, tests/test_tasi.py
+    - kanit:: test 74/74 (test_tasi, test_cli_esleme, test_suzgec, test_toplama_oneri, test_toplama_uygula, test_yarim_topla); ruff ve mypy temiz; gerçek haritanın kopyasında MOT-DZN-3 -> MOT-BAS taşıması geri alınmadan geçti. tasi.py: dependsOn / bulundu / kaynak / ön bilgi / blok ref yeniden yazımı, tasi olayı, dogrula hata sayısı artarsa geri alma.
 - [ ] **2** Projeler arası taşıma [id:: mot-dzn-2] [dependsOn:: mot-dzn-1] ^mot-dzn-2
   - kaynak:: [[F-0063 Düzen her madde yerli yerinde (taşıma, sıra, gereklilik)]]
   - dosyalar:: motor/yolharitasi/tasi.py, motor/yolharitasi/proje.py, tests/test_tasi_proje.py
   - efor:: sonnet-medium
-  - [ ] **2a** Hedef projeyi çözme ve yazma sınırı [id:: mot-dzn-2a] ^mot-dzn-2a
+  - [x] **2a** Hedef projeyi çözme ve yazma sınırı [id:: mot-dzn-2a] ^mot-dzn-2a
     - kaynak:: [[F-0063 Düzen her madde yerli yerinde (taşıma, sıra, gereklilik)]]
     - efor:: sonnet-medium
     - oncelik:: P2
     - dosyalar:: motor/yolharitasi/tasi.py, motor/yolharitasi/proje.py, tests/test_tasi_proje.py
+    - kanit:: test 60/60 (test_tasi_proje 8 yeni, test_tasi, test_proje, test_proje_yonlendir); ruff ve mypy temiz. proje.hedef_motor: --hedef <proje>:<alan> yalniz [[motor]] listesindeki yh kurulu projeye yazar (K-0283), degilse yazmaz, yh proje ekle / yh-kur onerir; iki haritada dogrula, bozulursa ikisi de geri alinir. Proje sinirini asan bagli dal reddedilir (baglar MOT-DZN-2b). Gercek motor projesinde deneme yapilmadi.
   - [ ] **2b** Projeler arası bağ ve kaynak izi [id:: mot-dzn-2b] [dependsOn:: mot-dzn-2a] ^mot-dzn-2b
     - kaynak:: [[F-0063 Düzen her madde yerli yerinde (taşıma, sıra, gereklilik)]]
     - efor:: sonnet-medium
     - oncelik:: P2
     - dosyalar:: motor/yolharitasi/tasi.py, tests/test_tasi_proje.py
+    - soru:: MOT-DZN-2b: varsayılan ikinci:<proje>:<kod> bağı ve --bagli komut seçeneği için dosya listesi dışındaki cli.py, dogrula.py, bicim.py (ve testi) de değişmeli. Eklensin mi?
+    - secenek:: Üç dosya bu maddeye eklensin, madde tamamlansın
+    - secenek:: Kalan kısım ayrı maddeye ayrılsın, 2b yapılan kısımla kapansın
+    - oneri:: Üç dosya bu maddeye eklensin, madde tamamlansın
+    - karar:: K-0309
   - [ ] **2c** Motor ekleme ön koşulu [id:: mot-dzn-2c] [dependsOn:: mot-dzn-2b, mot-prj-1b] ^mot-dzn-2c
     - kaynak:: [[F-0063 Düzen her madde yerli yerinde (taşıma, sıra, gereklilik)]]
     - efor:: sonnet-medium
     - oncelik:: P3
     - dosyalar:: motor/yolharitasi/tasi.py, motor/yolharitasi/proje.py, tests/test_tasi_proje.py
-- [ ] **3** Sorgula L / M / N geçişleri [id:: mot-dzn-3] [dependsOn:: mot-dzn-1a] ^mot-dzn-3
+- [x] **3** Sorgula L / M / N geçişleri [id:: mot-dzn-3] [dependsOn:: mot-dzn-1a] ^mot-dzn-3
   - kaynak:: [[F-0063 Düzen her madde yerli yerinde (taşıma, sıra, gereklilik)]]
   - dosyalar:: motor/yolharitasi/sorgu_tara.py, motor/yolharitasi/sorgu_uygula.py, tests/test_sorgu_duzen.py
   - efor:: sonnet-medium
-  - [ ] **3a** L yanlış yer [id:: mot-dzn-3a] ^mot-dzn-3a
+  - [x] **3a** L yanlış yer [id:: mot-dzn-3a] ^mot-dzn-3a
     - kaynak:: [[F-0063 Düzen her madde yerli yerinde (taşıma, sıra, gereklilik)]]
     - efor:: sonnet-medium
     - oncelik:: P2
     - dosyalar:: motor/yolharitasi/sorgu_tara.py, tests/test_sorgu_duzen.py
-  - [ ] **3b** M sıra [id:: mot-dzn-3b] [dependsOn:: mot-dzn-3a] ^mot-dzn-3b
+    - kanit:: test 86/86 (paketteki 9 dosya + tests/test_sorgu_duzen 8 yeni; sonrasında yalnız docstring kısaldı, 35/35 yeniden), ruff ve mypy temiz. ölçüm: gerçek haritada L 2 bulgu / 51 açık yaprak (MOT-DZN-1b, 2b aday MOT-AG: kısa başlıkta yanlış alarm gibi, önem DÜŞÜK). dosya: motor/yolharitasi/sorgu_tara.py, tests/test_sorgu_duzen.py. Not: L, sayim'de yalnız bulgusu varsa görünür (A-K sözleşmesi bozulmadı); sorgula.md ve TASARIM §27 henüz L anlatmıyor (5b)
+  - [x] **3b** M sıra [id:: mot-dzn-3b] [dependsOn:: mot-dzn-3a] ^mot-dzn-3b
     - kaynak:: [[F-0063 Düzen her madde yerli yerinde (taşıma, sıra, gereklilik)]]
     - efor:: sonnet-medium
     - oncelik:: P2
     - dosyalar:: motor/yolharitasi/sorgu_tara.py, tests/test_sorgu_duzen.py
-  - [ ] **3c** N gereklilik [id:: mot-dzn-3c] [dependsOn:: mot-dzn-3b] ^mot-dzn-3c
+    - kanit:: sorgu_tara.py gecis_m (M sıra): bağsız ortak dosya, numara sırasına ters bağ, [-] maddeye bağ; paketteki 10 test dosyası 96/96 OK, ruff temiz, mypy 152 dosya temiz; gerçek haritada 29 M bulgusu
+  - [x] **3c** N gereklilik [id:: mot-dzn-3c] [dependsOn:: mot-dzn-3b] ^mot-dzn-3c
     - kaynak:: [[F-0063 Düzen her madde yerli yerinde (taşıma, sıra, gereklilik)]]
     - efor:: sonnet-medium
     - oncelik:: P2
     - dosyalar:: motor/yolharitasi/sorgu_tara.py, tests/test_sorgu_duzen.py
-  - [ ] **3d** Uygula cevapları tasi / sirala / havuz [id:: mot-dzn-3d] [dependsOn:: mot-dzn-3c] ^mot-dzn-3d
+    - kanit:: sorgu_tara.py gecis_n (N gereklilik): kaynaksız + kilometresiz + 30 gündür olaysız açık yaprak için havuz önerisi, aynı maddenin D bulgusu düşer; paketteki 10 test dosyası 102/102 OK, ruff temiz, mypy 152 dosya temiz; gerçek haritada henüz N bulgusu yok
+  - [x] **3d** Uygula cevapları tasi / sirala / havuz [id:: mot-dzn-3d] [dependsOn:: mot-dzn-3c] ^mot-dzn-3d
     - kaynak:: [[F-0063 Düzen her madde yerli yerinde (taşıma, sıra, gereklilik)]]
     - efor:: sonnet-medium
     - oncelik:: P2
     - dosyalar:: motor/yolharitasi/sorgu_uygula.py, tests/test_sorgu_duzen.py
+    - kanit:: sorgu_uygula.py duzen_uygula: L tasi[:[proje:]ALAN] (tasi.tasi), M sirala (iptal bağı sil / ortak dosyada eksik bağları ekle / ters bağda beklenen bloğu öne al), N havuz (onay:: havuz); kisi kaynaklı karar, düzeltme maddesi yok; paketteki 10 test dosyası 82/82 OK, ruff temiz, mypy 152 dosya temiz
 - [ ] **4** Oluşturma kapısı [id:: mot-dzn-4] [dependsOn:: mot-dzn-3] ^mot-dzn-4
   - kaynak:: [[F-0063 Düzen her madde yerli yerinde (taşıma, sıra, gereklilik)]]
   - dosyalar:: motor/yolharitasi/komutlar.py, motor/yolharitasi/fikir.py, tests/test_tasi_kapi.py
@@ -71,6 +83,11 @@ kod: MOT-DZN
     - efor:: sonnet-medium
     - oncelik:: P3
     - dosyalar:: motor/yolharitasi/komutlar.py, motor/yolharitasi/fikir.py, tests/test_tasi_kapi.py
+    - soru:: MOT-DZN-4a: yer/sıra denetimi fikir yerleştirmede hazır (6 yeni test geçti). 'yh ekle'ye bağlamak ve sonucu ekrana yazmak için dosya listesi dışındaki cli.py değişmeli. Eklensin mi?
+    - secenek:: cli.py bu maddeye eklensin, madde tamamlansın
+    - secenek:: yh ekle bağlantısı ayrı maddeye ayrılsın, 4a yapılan kısımla kapansın
+    - oneri:: cli.py bu maddeye eklensin, madde tamamlansın
+    - karar:: K-0316
 - [ ] **5** Tüm projeler tek tur [id:: mot-dzn-5] [dependsOn:: mot-dzn-2, mot-dzn-3] ^mot-dzn-5
   - kaynak:: [[F-0063 Düzen her madde yerli yerinde (taşıma, sıra, gereklilik)]]
   - dosyalar:: motor/yolharitasi/sorgu.py, skills/yh/reference/sorgula.md, docs/TASARIM.md, commands/
@@ -90,3 +107,12 @@ kod: MOT-DZN
     - efor:: sonnet-medium
     - oncelik:: P3
     - dosyalar:: yol-haritasi/hafiza/
+- [ ] **6** Çözüm: Skill önerisi: «mot-dzn» iş türü tekrarlıyor [id:: mot-dzn-6] ^mot-dzn-6
+  - oncelik:: P2
+  - sorun:: S-0083
+  - soru:: mot-dzn skill taslağı hazır, .claude korunan yol olduğu için kopyalamayı sen yapmalısın (PowerShell): New-Item -ItemType Directory -Force C:\Projeler\yol-haritasi\.claude\skills\mot-dzn; Copy-Item 'C:\Users\USER\AppData\Local\Temp\claude\s\475030741832\scratchpad\skills\mot-dzn\SKILL.md' C:\Projeler\yol-haritasi\.claude\skills\mot-dzn\SKILL.md — kopyaladın mı?
+  - karar:: K-0317
+  - secenek:: Kopyaladım, doğrulayıp maddeyi kapat
+  - secenek:: Ana oturum taslağı kopyalasın, onaylıyorum
+  - secenek:: Skill'den vazgeç, taslak atılsın
+  - oneri:: Kopyaladım, doğrulayıp maddeyi kapat

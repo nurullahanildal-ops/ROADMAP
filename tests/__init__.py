@@ -22,6 +22,11 @@ import os  # noqa: E402
 import tempfile  # noqa: E402
 
 os.environ["YH_EV"] = tempfile.mkdtemp(prefix="yh-ev-")
+import atexit  # noqa: E402
+
+from yolharitasi.dosya import gecici_sil  # noqa: E402
+
+atexit.register(gecici_sil, os.environ["YH_EV"])
 
 os.environ["YH_TARAYICI"] = "0"  # testler gerçek tarayıcı açmaz (MOT-HRT-4a); dışarıdan "1" gelse de ezilir
 os.environ["YH_TAM_TAKIM"] = "0"  # sahte sürücü koşuları arka planda gerçek tam takım doğurmaz (MOT-KOS-92)

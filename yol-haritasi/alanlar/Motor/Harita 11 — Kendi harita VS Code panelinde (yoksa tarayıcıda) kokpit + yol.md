@@ -44,3 +44,45 @@ kod: MOT-HRT
   - oneri:: Yol haritası + Ayrıntı ilk kart satırının hemen altına gelsin; Koşu sonu + İlerleme altına insin (sıra testi test_harita_yerlesim de güncellenir)
   - karar:: K-0247
   - kanit:: test 256/256 harita+eklenti testleri (test_harita_ekran tek başına 3 kez OK); dosya: harita/kokpit.js — K-0247: yol+ayrıntı ilk kart satırının altında, koşu sonu+ilerleme altta; test_harita_yerlesim sırası ve test_harita_metro_panel sürükleme kaynağı güncellendi; ruff temiz
+- [x] **47** Cevap tek basışta [id:: mot-hrt-47] ^mot-hrt-47
+  - kaynak:: [[F-0065 Soru cevabı panelde tek basışta gitsin]]
+  - dosyalar:: harita/harita.html, eklenti/yh-harita/extension.js, tests/test_harita_cevap_tek_basis.py
+  - efor:: sonnet-medium
+  - [x] **47a** Yeniden üret [id:: mot-hrt-47a] ^mot-hrt-47a
+    - kaynak:: [[F-0065 Soru cevabı panelde tek basışta gitsin]]
+    - efor:: sonnet-medium
+    - oncelik:: P1
+    - dosyalar:: harita/harita.html, eklenti/yh-harita/extension.js, tests/test_harita_cevap_tek_basis.py
+    - kanit:: test 309/309 (listeli takım + yeni test_harita_cevap_tek_basis, 2 atlandı, 4 beklenen hata). expectedFailure işaretleri sökülünce 4/4 kırmızı: düğme durumu yeniden çizimde sıfırlanıyor, cevap 2 kez gidiyor, bayat veri kartı geri getiriyor, işaretçi basılıyken çiziliyor. ruff, mypy temiz. Gerçek VS Code panelinde deneme yapılmadı (alt ajan, arayüz yok). 47b işaretleri kaldırır.
+  - [x] **47b** Düzelt [id:: mot-hrt-47b] [dependsOn:: mot-hrt-47a] ^mot-hrt-47b
+    - kaynak:: [[F-0065 Soru cevabı panelde tek basışta gitsin]]
+    - efor:: sonnet-medium
+    - oncelik:: P1
+    - dosyalar:: harita/harita.html, eklenti/yh-harita/extension.js, tests/test_harita_cevap_tek_basis.py
+    - kanit:: harita/harita.html: giden cevap yeniden çizimde korunur, bayat veri cevaplanan kartı geri getirmez, işaretçi basılıyken çizim ertelenir; 4 expectedFailure kaldırıldı, hata sınaması eklendi; mot-hrt-47b listesi + test_harita_cevap_tek_basis 309 test OK (2 atlandı); ruff ve mypy motor temiz; VS Code panelinde elle denenmedi
+- [x] **48** Motor: yuva adımları ve sürücü aşaması canlı kayda [id:: mot-hrt-48] ^mot-hrt-48
+  - kaynak:: [[F-0064 Canlı koşu paneli her ajanın işi, modeli, aşaması ve zaman çizelgesi]]
+  - dosyalar:: motor/yolharitasi/yuva.py, motor/yolharitasi/kos.py, tests/test_kos_canli_yuva.py
+  - efor:: sonnet-medium
+  - [x] **48a** Yuva adım halkası [id:: mot-hrt-48a] ^mot-hrt-48a
+    - kaynak:: [[F-0064 Canlı koşu paneli her ajanın işi, modeli, aşaması ve zaman çizelgesi]]
+    - efor:: sonnet-medium
+    - oncelik:: P2
+    - dosyalar:: motor/yolharitasi/yuva.py, motor/yolharitasi/kos.py, tests/test_kos_canli_yuva.py
+    - kanit:: test 916/916 (924 koştu, 8 atlandı: mot-hrt-48a listesi + yeni tests/test_kos_canli_yuva.py + test_harita_canlimd); son kos.py biçim düzeltmesinden sonra test 241/241 (7 modül); ruff, mypy motor temiz. yuva.py adımlar halkası son 8 + CANLI.md yuva bölümü; tek madde kipi aynı. VS Code panelinde denenmedi (MOT-HRT-49)
+  - [x] **48b** Sürücü aşaması [id:: mot-hrt-48b] [dependsOn:: mot-hrt-48a] ^mot-hrt-48b
+    - kaynak:: [[F-0064 Canlı koşu paneli her ajanın işi, modeli, aşaması ve zaman çizelgesi]]
+    - efor:: sonnet-medium
+    - oncelik:: P2
+    - dosyalar:: motor/yolharitasi/yuva.py, motor/yolharitasi/kos.py, tests/test_kos_canli_yuva.py
+    - kanit:: dal yh/is/MOT-HRT-48B commit 8d4112ca yaması (git apply, çakışmasız) ana ağaca alındı: kos.py, yuva.py, test_kos_canli_yuva.py; mot-hrt-48b listesi 937 test OK (8 atlandı); ruff temiz; mypy çalışmadı (Uygulama Denetimi uvx mypy'yi engelledi, os error 4551)
+- [x] **49** Eklenti: çok ajanlı canlı bant [id:: mot-hrt-49] [dependsOn:: mot-hrt-48] ^mot-hrt-49
+  - kaynak:: [[F-0064 Canlı koşu paneli her ajanın işi, modeli, aşaması ve zaman çizelgesi]]
+  - dosyalar:: eklenti/yh-harita/extension.js, harita/kokpit.js, tests/test_eklenti_canli_yuva.py
+  - efor:: sonnet-medium
+  - [x] **49a** `canliDurum` yuva listesi + aşama + sağlık [id:: mot-hrt-49a] ^mot-hrt-49a
+    - kaynak:: [[F-0064 Canlı koşu paneli her ajanın işi, modeli, aşaması ve zaman çizelgesi]]
+    - efor:: sonnet-medium
+    - oncelik:: P2
+    - dosyalar:: eklenti/yh-harita/extension.js, harita/kokpit.js, tests/test_eklenti_canli_yuva.py
+    - kanit:: test 342/342 (3 atlandı: mot-hrt-49a listesi + extension.js'e bağlı testler + yeni tests/test_eklenti_canli_yuva.py, 7 test); extension.js canliDurum: ajanlar (yuva listesi), asama, tamTest, saglik; paralel kipte tekil alanlar yuvalardan; ruff ve node --check temiz; mypy çalışmadı (Uygulama Denetimi uvx mypy'yi engelledi, os error 4551; motor değişmedi); kokpit.js değişmedi (ajan başına çizim MOT-HRT-49b); VS Code panelinde denenmedi

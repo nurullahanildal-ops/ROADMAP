@@ -5,6 +5,7 @@ Anlam: kalan açık bulgular Etki × Belirsizlik puanıyla sıralanır, ilk 5'i 
 Kişi cevabı `kisi` kaynaklı karar olur (`yerine` ile eskiyi anar); düzeltme gerekiyorsa `bulundu::` bağlı madde açılır.
 `fikir` cevabı (F-0055, MOT-SRG-14a) karar yazar, düzeltme maddesi yerine fikir kartı açar: amaç öneri, iç tarama bulgu kanıtı.
 Cevap yoksa karar yazılmaz: karar kişinindir.
+Düzen bulguları (L / M / N, MOT-DZN-3d): `tasi` / `sirala` / `havuz` cevabı mekanik uygulanır, düzeltme maddesi açılmaz.
 """
 
 from __future__ import annotations
@@ -13,9 +14,9 @@ import hashlib
 import re
 from typing import Any
 
-from . import bilgi, fikir, islem, olay, sorgu
+from . import bilgi, fikir, islem, olay, sorgu, tasi
 from .ayar import Ayar
-from .bicim import BAGIMLI_RE, BITMIS, not_ayristir, not_yaz
+from .bicim import BAGIMLI_RE, BITMIS, Madde, not_ayristir, not_yaz
 from .harita import Harita
 from .hata import YhHata
 from .sira import evre_degeri
@@ -26,6 +27,13 @@ BELIRSIZLIK = {"motor": 1, "yarim": 2}  # ajan mercekleri (amac, on-olum, varsay
 KORU = ("koru", "gerek yok", "yok")  # karar yazılır, düzeltme maddesi açılmaz
 ATLA = ("atla",)
 FIKIR = ("fikir",)  # karar + fikir kartı; çözüm tek iş değil, planlanır (MOT-SRG-14a)
+DUZEN = {"L": "tasi", "M": "sirala", "N": "havuz"}  # geçişin mekanik cevabı (MOT-DZN-3d); `öneri` de bunu uygular
+_DUZEN_CEVAP = re.compile(r"^(tasi|taşı|sirala|sırala|havuz)(?:(?:\s*:\s*|\s+)([^\s]+))?$", re.IGNORECASE)
+_ADAY_ALAN = re.compile(r"aday alan (\S+) \(puan")
+_ADAY_MOTOR = re.compile(r"aday motor (.+?) \(adı metinde")
+_IPTAL_BAG = re.compile(r"^(\S+) iptal edilmiş (\S+) maddesine bağlı")
+_TERS_BAG = re.compile(r"^(\S+) numara sırasına ters bağlı: sonraki numaralı (\S+) maddesini")
+_ORTAK_DOSYA = re.compile(r"^(\S+) sırasız olabilir: (\S+) ile aynı dosya")
 ONERI = {
     "A": "Birini seç, öteki kararı yerine geçen kararla kapat",
     "B": "Kararı gerçek yola göre güncelle",
@@ -37,6 +45,7 @@ ONERI = {
     "I": "Kararı küçük bir denemeyle sına",
     "J": "TASARIM ağacını / Durum satırını gerçek dizine göre düzelt",
     "K": "Kararı çürüyen varsayım olmadan yeniden değerlendir: yerine yeni karar yaz ya da koru",
+    **DUZEN,
 }
 _MADDE = re.compile(r"\b([A-Z]{2,5}-[A-Z]{2,5}-\d+[a-z]?)\b")
 _KARAR = re.compile(r"\b(K-\d+)\b")
@@ -202,6 +211,115 @@ def karar_sorusu(ozet: str) -> str:
     return _KIMLIK_EK.sub(_kimlik_cumlesi, ozet)
 
 
+def duzen_uygula(ayar: Ayar, b: dict[str, Any], no: str, eylem: str, hedef: str) -> str:
+    """Düzen bulgusuna `tasi` / `sirala` / `havuz` (MOT-DZN-3d): önce iş yapılır, sonra `kisi` kaynaklı karar yazılır.
+    İş yapılamazsa karar yazılmaz, bulgu açık kalır. Yalnız bu bulgu kapanır: aynı maddenin öteki sorunu düzelmedi."""
+    gecis, ozet = str(b.get("gecis")), str(b.get("ozet", ""))
+    if eylem != DUZEN[gecis]:
+        raise YhHata(f"{no}: {gecis} bulgusuna `{eylem}` uygulanmaz; cevap `{DUZEN[gecis]}`, koru, atla ya da metin")
+    if hedef and eylem != "tasi":
+        raise YhHata(f"{no}: `{eylem}` hedef almaz: {hedef}")
+    h = Harita.yukle(ayar)
+    kod = _dugum(ozet, h) if gecis != "L" else ozet.split(" ", 1)[0]
+    if not kod:
+        raise YhHata(f"{no}: bulgudaki madde haritada yok (yeniden tara: yh sorgula tara)")
+    m = h.madde(kod)
+    if eylem == "tasi":
+        kod, sonuc = _tasi_uygula(ayar, m, ozet, no, hedef)
+    elif eylem == "sirala":
+        sonuc = _sirala_uygula(ayar, m, ozet, no)
+    else:
+        with olay.Kilit(ayar.durum_dizini):
+            islem._alan(ayar, m.id, "onay", "havuz")
+        sonuc = f"{m.kod} havuzda (onay:: havuz)"
+    k = bilgi.karar_yaz(
+        ayar, f"{karar_sorusu(ozet).rstrip('?')}?", f"{eylem}: {sonuc}", dugum=kod, konu="sorgu", kaynak="kisi"
+    )
+    b["durum"] = "karar"
+    b["karar"] = k.id
+    olay.yaz(ayar.durum_dizini, "sorgu", eylem=eylem, bulgu=no, karar=k.id, id=kod.lower())
+    return f"{no}: {k.id} · {sonuc}"
+
+
+def _tasi_uygula(ayar: Ayar, m: Madde, ozet: str, no: str, hedef: str) -> tuple[str, str]:
+    """(kararın bağlanacağı madde kodu, sonuç). Hedef verilmezse bulgudaki aday alan; aday motorsa alan kişiden."""
+    if not hedef:
+        aday = _ADAY_ALAN.search(ozet)
+        if aday is None:
+            motor = _ADAY_MOTOR.search(ozet)
+            ad = motor[1] if motor else "<proje>"
+            raise YhHata(f'{no}: hedef alan belli değil; --cevap "{no}=tasi:{ad}:<ALAN>"')
+        hedef = aday[1]
+    yeni = tasi.tasi(ayar, m.id, hedef).eslesme[m.id]
+    # kaynakta kalan yönlendirme satırı `tasindi:: <proje>:<yeni kod>` taşır
+    proje, _, yeni_kod = str(Harita.yukle(ayar).madde(m.id).deger("tasindi")).rpartition(":")
+    if proje != ayar.ad:  # başka projeye: yeni kimlik burada yok, karar kaynaktaki yönlendirmeye bağlanır
+        return m.kod, f"{m.kod} taşındı: {proje}:{yeni_kod}"
+    return yeni, f"{m.kod} taşındı: {yeni_kod}"
+
+
+def _sirala_uygula(ayar: Ayar, m: Madde, ozet: str, no: str) -> str:
+    """M bulgusu: iptal maddeye bağ silinir; ortak dosyada eksik bağlar eklenir; numaraya ters bağda beklenen madde
+    dosyada öne alınır (kimlik ve bağ değişmez)."""
+    if e := _IPTAL_BAG.match(ozet):
+        with olay.Kilit(ayar.durum_dizini):
+            yamala(ayar, Harita.yukle(ayar), {"ozet": f"{m.kod} olmayan maddeye bağlı: {e[2].lower()}"})
+        return f"{m.kod}: iptal edilmiş {e[2]} bağı silindi"
+    if e := _TERS_BAG.match(ozet):
+        with olay.Kilit(ayar.durum_dizini):
+            tasindi = _one_al(Harita.yukle(ayar), m.kod, e[2])
+        return f"{e[2]} dosyada {m.kod} önüne alındı" if tasindi else f"{e[2]} dosyada zaten {m.kod} önünde"
+    if _ORTAK_DOSYA.match(ozet):
+        eklenen = _ortak_bagla(ayar, m.kod)
+        return f"{m.kod} bekliyor: {', '.join(eklenen)}" if eklenen else f"{m.kod}: eksik bağ kalmamış"
+    raise YhHata(f"{no}: bu sıra bulgusu mekanik uygulanamıyor; metinle cevapla")
+
+
+def _ortak_bagla(ayar: Ayar, kod: str) -> list[str]:
+    """`kod` için ortak dosyalı, bağsız her önceki maddeye bağ ekle (bulgu yalnız ilkini adıyla verir)."""
+    from . import sorgu_tara
+
+    eklenen: list[str] = []
+    with olay.Kilit(ayar.durum_dizini):
+        while True:
+            h = Harita.yukle(ayar)
+            bul = (_ORTAK_DOSYA.match(x["ozet"]) for x in sorgu_tara._bagsiz_ortak_dosya(ayar, h))
+            e = next((x for x in bul if x and x[1] == kod), None)
+            if e is None or e[2] in eklenen:
+                return eklenen
+            islem._bagimli(ayar, kod, h.madde(e[2]).id)
+            eklenen.append(e[2])
+
+
+def _blok_sonu(satirlar: list[str], m: Madde) -> int:
+    """Maddenin (alanları ve alt maddeleriyle) bloğundan sonraki ilk satır; sondaki boş satırlar bloğa girmez."""
+    son = m.satir + 1
+    for i in range(m.satir + 1, len(satirlar)):
+        s = satirlar[i]
+        if not s.strip():
+            continue
+        if len(s) - len(s.lstrip()) <= len(m.girinti_ham):
+            break
+        son = i + 1
+    return son
+
+
+def _one_al(h: Harita, kod: str, beklenen: str) -> bool:
+    """`beklenen` maddenin bloğunu aynı nottaki `kod` maddesinin önüne alır. Zaten öndeyse False."""
+    m, o = h.madde(kod), h.madde(beklenen)
+    if o.alan is not m.alan or o.ust is not m.ust:
+        raise YhHata(f"{o.kod} ile {m.kod} aynı üst altında değil (yeniden tara: yh sorgula tara)")
+    if o.satir < m.satir:
+        return False
+    satirlar = m.alan.satirlar
+    son = _blok_sonu(satirlar, o)
+    blok = satirlar[o.satir : son]
+    del satirlar[o.satir : son]
+    satirlar[m.satir : m.satir] = blok
+    not_yaz(m.alan.yol, satirlar)
+    return True
+
+
 def cevapla(ayar: Ayar, h: Harita, bulgular: list[dict[str, Any]], no: str, cevap: str) -> str:
     """Kişi cevabı: karar yaz (kaynak kisi), gerekirse `bulundu::` bağlı madde aç; bulguyu kapat. Tek satır sonuç."""
     b = next((x for x in bulgular if no_esit(x, no) and x.get("durum") is None), None)
@@ -219,6 +337,9 @@ def cevapla(ayar: Ayar, h: Harita, bulgular: list[dict[str, Any]], no: str, ceva
     ozet = str(b.get("ozet", ""))
     if cevap.lower() == "öneri":
         cevap = str(b.get("oneri") or ONERI.get(str(b.get("gecis")), "Düzelt, sonra yeniden tara"))
+    if str(b.get("gecis")) in DUZEN and (d := _DUZEN_CEVAP.match(cevap)):
+        eylem = d[1].lower().replace("ş", "s").replace("ı", "i")
+        return duzen_uygula(ayar, b, no, eylem, d[2] or "")
     dugum = _dugum(ozet, h)
     if cevap.lower() in FIKIR:
         return fikre(ayar, bulgular, b, no, dugum)
@@ -477,6 +598,7 @@ def calistir(ayar: Ayar, h: Harita, cevaplar: list[str] | None = None, tur: str 
         for s in veri["sorular"]:
             satir.append(f"  {s['no']} [{s['puan']}] {s['soru']}\n    önerili: {s['oneri']}")
         satir.append('cevap: yh sorgula uygula --cevap "S-xxxxxx=öneri|koru|atla|fikir|<metin>" (kişi karar verir)')
+        satir.append("düzen bulgusu (L / M / N): tasi[:[proje:]ALAN] | sirala | havuz mekanik uygulanır")
     elif not cevaplar:
         satir.append("anlam sorusu yok")
     kalan = sum(1 for b in bul if b.get("durum") is None) - len(veri["sorular"])

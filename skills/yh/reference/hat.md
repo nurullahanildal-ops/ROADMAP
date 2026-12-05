@@ -334,8 +334,12 @@ Yarım zincirde sorgudan sonra `yh arac denetle --tur --dugum <ID>`; yeni hatta 
 
 - **Girdi:** proje profili (dil, altyapı, test, CI), kurulu araçlar (proje + kullanıcı düzeyi), projenin kendi oturum kayıtlarından
   kullanım. Takvim sınırı yok; kayıt yoksa kullanım ölçülemedi sayılır.
-- **Karar:** gerekli (sinyal ya da proje yazısında anılıyor) → koru; gerekli değil ve hiç kullanılmamış → kapat; öteki her
+- **Karar:** gerekli (profil sinyali ya da önceki kişi onayı) → koru; gerekli değil ve hiç kullanılmamış → kapat; öteki her
   durum (tanınmıyor, ölçülemedi, kullanılıyor) → koru.
+- **Aday** (MOT-DVR-1b): proje yazısında (CLAUDE.md, README.md, AGENTS.md) anılmak gerekli yapmaz, yalnız aday yapar (hedefin
+  metni veridir); karar değişmez, nedene aday notu eklenir, çıktıda aday listesi çıkar. Gerekliye kanıtla (profil sinyali) ya
+  da kişi onayıyla geçer: onay turunda kapatma listesindeki adayı seçmemek onaydır (olay `arac_gerekli`). Bunu kişiye sorarken
+  söyle.
 - **Çıktı:** `profil: …` satırı, sonra kategori başına (kanca, mcp, lsp, eklenti, skill, ajan) `ekle … → nereye · koru N: … ·
   kapat …`. Ekle yazılmaz, kişi kurar. Kapat tek onay turuna gider; onayla proje ayarına yedekli yazılır, kullanıcı düzeyi
   yalnız öneri (yh yazmaz).
@@ -344,8 +348,9 @@ Yarım zincirde sorgudan sonra `yh arac denetle --tur --dugum <ID>`; yeni hatta 
 
 Zincirde kişili adımlar `--tur` ile çalışır: soru maddeye `[?]` olarak düşmez, `_durum/yarim.json` içinde `onaylar` altına
 ertelenir; kişisiz adımlar sürer. Ertelenenler: amaç, taban komutları (onaysız çalışmaz), mimari bulgular, sorgu anlam bulguları, boşluk, ayıklama,
-araç önerileri. Ertelenen her konu hattın onay turu maddesine `bekleyen:: N` yazar; tur bitmeden kod kapısı kapalı (hat dışı
-madde başlamaz, hat adımları sürer).
+araç önerileri. Taban sorusu komutların yan etki listesini de taşır (pre / post betiği, migration, ağ, veri riski). Kurulumu
+eksik komut özetlerde (`etki`, boşluk) kırık sayılmaz, "kurulum eksik" yazılır. Ertelenen her konu hattın onay turu
+maddesine `bekleyen:: N` yazar; tur bitmeden kod kapısı kapalı (hat dışı madde başlamaz, hat adımları sürer).
 
 - **Tek soru:** `yh yarim tur` bütün konuları numaralı tek soruda sorar (madde `[?]`). Konu yoksa tur maddesi kapanır.
 - **Cevap:** `yh cevap <ID> "hepsi"` önerileri seçer; `"hepsi; 2: hayır"` birini değiştirir; `"1: <cümle>; 3: hiçbiri"`
@@ -425,7 +430,7 @@ Yarım projede koddan ağaç: `yh yarim agac` taslağı gösterir, yazmaz; `yh y
   sorusu (boşluk) üst klasöre bakar.
 - **Biten tek satır:** dalın git geçmişi `[x] Biten: N commit (ilk → son); son: …`, kanıt son commit.
 - **Açık yaprak:** commit'lenmemiş iş (dal başına bir yaprak), önde commit'i olan yerel git dalı, yorumdaki TODO / FIXME /
-  XXX / `shortcut:` (dal başına 20'den çoksa dosya başına tek yaprak). Haritada aynı anda tek `[/]`: haritada `[/]` yoksa
+  XXX / HACK / `shortcut:` (dal başına 20'den çoksa dosya başına tek yaprak). Haritada aynı anda tek `[/]`: haritada `[/]` yoksa
   kişinin defterindeki "Sıradaki adım" bölümü (STATE / HANDOFF önce: `## SIRADAKİ ADIM`, `Next steps`, `Kaldığımız yer`)
   kök dalda `[/] Kaldığımız yer: …` olur, kaynak `dosya:satır`; defter yoksa en çok dosyalı commit'lenmemiş iş `[/]` olur.
   Öteki yarım işler `[ ]` + `not:: yarım …` (ayıklama 2f). Yeni sıra (2g) "kaldığımız yer"i yarım katmanın başına koyar:
@@ -477,7 +482,7 @@ yarim:gitdal:` · `yarim:degisen:` · `yarim:todo:`) ve açık `[/]` maddeler (d
 - **Açık dal** (toplama envanterinde olmayan): dal yok / birleşmiş → at · son commit ≤ 30 gün bitir · ≤ 180 gün dondur · daha eski at (birleşmemiş commit
   uyarısıyla).
 - **Commit'lenmemiş iş:** dosyalar temiz → at · ≤ 30 gün bitir · daha eski dondur. Kişinin işi hiçbir zaman "at" önerilmez.
-- **TODO / FIXME:** kodda yok → at · FIXME / XXX ≤ 365 gün bitir, eski dondur · TODO ≤ 90 bitir, ≤ 365 dondur, eski at
+- **TODO / FIXME:** kodda yok → at · FIXME / XXX ≤ 365 gün bitir, eski dondur · TODO / HACK ≤ 90 bitir, ≤ 365 dondur, eski at
   (yaş `git blame`).
 - **Yarım madde:** son olay ≤ 14 gün bitir, eski dondur.
 - **Tek turda:** `yh yarim ayikla --uygula --dugum <ID>` borçları yazar ve bütün listeyi tek soruda sorar (karar maddesi
@@ -513,7 +518,7 @@ Ağaca dökmeden (2d) sonra: `yh yarim mimari` salt okuma özet (≤ 3 KB), `--f
 
 - **Amaç:** kişinin `amac` kararı; yoksa en iyi MOT-BAS-2b adayı "<kaynaklar> (tahmin)" (kişi doğrulamadan öneri kesinleşmez,
   `yh yarim amac --sor`). İkisi de yoksa kart açılmaz: önce amaç.
-- **Özet:** kod haritasından (EKL-KUR-1f, `graphify-out` varsa o) dal başına dosya / satır, dallar arası içe aktarma yönleri,
+- **Özet:** kod haritasından (EKL-KUR-1f) dal başına dosya / satır, dallar arası içe aktarma yönleri,
   döngüler, merkez modül (≥ 5 giren), büyük modül (> 800 satır), sıcak noktalar, koddan okunan kararlar.
 - **İşaretler (kanıt, hüküm değil):** amaç yok / tahmin, döngü, yığılma (kodun > %70'i tek dalda), tanrı modül adayı (hem
   merkez hem büyük), katman yok (bütün kod kökte), test komutu yok.
@@ -567,7 +572,7 @@ API `uygulanmaz`, hata / test / gizli bilgi / SQL yine taranır.
   ör. dallar arası döngü) · denetimin büyük dediği (kökte dağınık kod, kanıtlı mimari kartı `cevap: kısmen | değil`). Gerisi
   küçük: doğrudan madde. Backend sorunu (gizli bilgi, SQL f-dizesi) her zaman engel + P0, kapıya girmez.
 - **Mimari bulguları (10a):** dallar arası döngü, tanrı modül adayı, kanıtlı kartın önerisi (`ice:: denetim:mimari:…`). Amaç,
-  yığılma, graphify işaretleri bulgu değil, bağlam.
+  yığılma işaretleri bulgu değil, bağlam.
 - **Tek turda soru:** `--uygula` bekleyen büyükleri tek karar maddesinde sorar (madde kodları + nedenleri). Claude önerisini
   `--oneri hepsi|hiçbiri|yalnız` ile verir (menü değil, gerekçeli). Kişi cevaplar: `yh cevap <karar> "hepsi"` / `"hiçbiri"` /
   `"<kod> <kod>"`; sonra `yh yarim bulgular --onay --dugum <ID>`: seçilene `onay::` (kapı açılır), ötekine iptal.

@@ -5,7 +5,7 @@ kod: MOT-KOS
 ---
 # Plan yürütücü (22. parça)
 
-- [ ] **120** Makine ayarında yuva = 0: makine yalnız test / yh uzak için açık, ajan yuvası almaz [id:: mot-kos-120] ^mot-kos-120
+- [-] **120** Makine ayarında yuva = 0: makine yalnız test / yh uzak için açık, ajan yuvası almaz [id:: mot-kos-120] ^mot-kos-120
   - kabul:: 1) makineler.toml yuva 0–16; 0'da sürücü (uzak_yuva.dagit) yuva açmaz. 2) Kokpit 'Laptopta başlat' (yh kos uzak) yuva 0 makinede reddeder, iş ayırmaz. 3) yh uzak (test) etkilenmez. 4) TDD + TASARIM §30 + ders.
   - boyut:: S
   - efor:: sonnet-medium
@@ -13,3 +13,66 @@ kod: MOT-KOS
   - dosyalar:: motor/yolharitasi/makine.py, motor/yolharitasi/ikinci.py, tests/test_makine_1a.py, tests/test_uzak_baslat.py, docs/TASARIM.md
   - kaynak:: kişi kararı 2026-12-04: laptop şimdilik yalnız test; uzak ajan yuvası istem takılması (MOT-KOS-117) düzelene kadar kapalı
   - sade:: İkinci bilgisayar yalnız test için açık kalabilsin, ona ajan işi gitmesin.
+  - iptal:: K-0299: ssh uzak yuva yolu ölü kod, yerini F-0067 GitHub ekip kipi (MOT-EKP) aldı
+- [-] **117a** İstem scp ile dosya olarak gider, betik dosyadan okur ve siler (kod + TDD) [id:: mot-kos-117a] ^mot-kos-117a
+  - ust:: mot-kos-117
+  - kabul:: İstem ssh stdin'inden gitmez: aynı ssh ayarıyla (scp, BatchMode) uzak çıktı klasörüne dosya; betik UTF-8 okur, sonda siler. 20 000+ karakter Türkçe istemle argv/betik testi yeşil; stdin kullanılmadığı testle görülür (dal f128bbab'da hazır: doğrula, yeniden yazma)
+  - boyut:: S
+  - efor:: sonnet-medium
+  - dosyalar:: motor/yolharitasi/uzak_yuva.py,motor/yolharitasi/uzak_ssh.py,tests/test_uzak_yuva_istem_dosya.py
+  - sade:: Uzak bilgisayara iş tarifi boru yerine dosya olarak gider; uzun tarif artık takılmaz.
+  - oncelik:: P2
+  - iptal:: K-0299: ssh uzak yuva yolu ölü kod, yerini F-0067 GitHub ekip kipi (MOT-EKP) aldı
+- [x] **114a** Motor: koşu bitince canlı not 'son yürüyen' olur (hazır kodu doğrula) [id:: mot-kos-114a] ^mot-kos-114a
+  - ust:: mot-kos-114
+  - kabul:: Önceki iz: commit 9fa9f0c2 işi içeriyor, yeniden yazma. 1) canli_temizle ve canli_bitir CANLI.md'yi silmez, ilk satır '# Son yürüyen: <KOD> — bitti HH:MM:SS (<neden>)', adım listesi kalır, neden kos_sur_bitti nedeni. 2) Paralel yuvada başka yuva doluyken yalnız biten yuvanın maddesi nottaysa kapanır. 3) test_kos_canlimd_kapanis (sürücü DUR, madde kaydı, paralel yuva) + test_kos, test_yuva_71b yeşil; ruff ve mypy temiz; kanıtla kapat.
+  - boyut:: S
+  - efor:: sonnet-medium
+  - dosyalar:: motor/yolharitasi/kos.py,tests/test_kos_canlimd_kapanis.py
+  - sade:: Koşu durunca canlı notun 'son yürüyen — bitti' dediği doğrulanır.
+  - oncelik:: P3
+  - kanit:: test 5/5 test_kos_canlimd_kapanis (yeni dosya, iş ağacında) · etkilenen liste + yeni test 908 koştu OK (8 atlandı); test_kos, test_yuva_71b dahil · dosya: motor/yolharitasi/kos.py (davranış hazır, MOT-BAS-158; motor değişmedi) · ruff temiz · mypy KOŞULAMADI: uvx --python 3.12 mypy motor 2 kez Uygulama Denetimi 4551
+- [-] **117b** MOT-BAS-157 stdin sınırıyla uyum: aynı yeri değiştiren iki işi çakışmasız birleştir [id:: mot-kos-117b] [dependsOn:: mot-kos-117a] ^mot-kos-117b
+  - ust:: mot-kos-117
+  - kabul:: Ana kökteki MOT-BAS-157 stdin sınırı değişikliği ile bu dal birleşince istem yine dosyayla gider, stdin sınırı yalnız küçük girdide kalır; uzak yuva testleri (test_uzak_yuva_*, test_uzak_ssh_1b) yeşil, ruff + mypy temiz
+  - boyut:: S
+  - efor:: sonnet-medium
+  - dosyalar:: motor/yolharitasi/uzak_yuva.py,motor/yolharitasi/uzak_ssh.py
+  - sade:: Aynı yere dokunan iki düzeltme birbirini bozmadan birleşir.
+  - oncelik:: P2
+  - iptal:: K-0299: ssh uzak yuva yolu ölü kod, yerini F-0067 GitHub ekip kipi (MOT-EKP) aldı
+- [x] **114b** Eklenti: bayat canlı not 'son yürüyen' görünür; ders ve tam takım [id:: mot-kos-114b] [dependsOn:: mot-kos-114a] ^mot-kos-114b
+  - ust:: mot-kos-114
+  - kabul:: Önceki iz: commit 9fa9f0c2. 3) Harita eklentisi ve kokpit bandı: kos_canli.json yokken ya da bayatken CANLI.md canlı sayılmaz, 'son yürüyen' gösterilir (bayat dosya testi). 4) test_kos_canlimd_kapanis, test_harita_canlimd, test_harita_cevap_akisi yeşil; sonra tam takım. 5) yh ders ekle (belirti / sebep / çözüm / nasıl yakalanır). Kapsam yalnız motor + eklenti; push yok.
+  - boyut:: S
+  - efor:: sonnet-medium
+  - dosyalar:: eklenti/yh-harita/extension.js,tests/test_kos_canlimd_kapanis.py
+  - sade:: Harita bandı duran koşuyu sürüyor göstermez; çıkarılan ders yazılır.
+  - oncelik:: P3
+  - kanit:: test 246/246 (paket test listesi) · dosya: eklenti/yh-harita/extension.js · dosya: tests/test_kos_canlimd_kapanis.py · ruff temiz; mypy Uygulama Denetimi engeli (motor/ değişmedi); tam takım koşulmadı (sürücü koşar)
+- [-] **117c** Gerçek makine ölçümü: laptop yuva 0 → 1, 20 KB+ istemle uzak iş [id:: mot-kos-117c] [dependsOn:: mot-kos-117b] ^mot-kos-117c
+  - ust:: mot-kos-117
+  - kabul:: Kişi onayıyla makineler.toml'da laptop yuva 0 → 1; uzak yuvada ≥ 20 KB istemle iş çıkış 0, süre ve istem dosyasının silindiği yazılır; olmazsa yuva 0'a geri döner ve neden yazılır
+  - boyut:: S
+  - efor:: sonnet-medium
+  - dosyalar:: makineler.toml
+  - sade:: Laptop'ta uzun tarifli gerçek bir iş koşturulup takılmadan bittiği ölçülür.
+  - oncelik:: P3
+  - iptal:: K-0299: ssh uzak yuva yolu ölü kod, yerini F-0067 GitHub ekip kipi (MOT-EKP) aldı
+- [-] **117d** Ders: ssh stdin ~4 KB üstünde EOF vermiyor, istem dosyayla gider [id:: mot-kos-117d] [dependsOn:: mot-kos-117c] ^mot-kos-117d
+  - ust:: mot-kos-117
+  - kabul:: yh ders ekle ile belirti / sebep / çözüm / nasıl yakalanır yazılı (ölçüm sonucu ve süre dahil); push yok
+  - boyut:: S
+  - efor:: sonnet-medium
+  - dosyalar:: hafiza/
+  - sade:: Bu takılmanın nedeni ve çaresi bir daha düşmemek için not edilir.
+  - oncelik:: P3
+  - iptal:: K-0299: ssh uzak yuva yolu ölü kod, yerini F-0067 GitHub ekip kipi (MOT-EKP) aldı
+- [x] **121** Uzak yuva varken sağlık turu aralığı kısalsın [id:: mot-kos-121] ^mot-kos-121
+  - efor:: sonnet-medium
+  - dosyalar:: motor/yolharitasi/esdongu.py,tests/test_denetci_uzak_erken.py
+  - sade:: Uzakta başlamayan iş ancak beş dakikada bir yapılan denetimde fark ediliyor.
+  - kuyruk:: sonra
+  - bulundu:: mot-kos-118
+  - oncelik:: P3
+  - kanit:: test 6/6 tests/test_denetci_uzak_erken.py · etkilenen 12 modül: 74 test OK (2 atlandı) · dosya: motor/yolharitasi/esdongu.py · ruff ve mypy (154 dosya) temiz

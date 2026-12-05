@@ -21,6 +21,7 @@ from yolharitasi import amac, bak, bosluk, git, kesif, yarim, yenisira
 from yolharitasi.ayar import yukle
 from yolharitasi.cli import main
 from yolharitasi.dogrula import dogrula
+from yolharitasi.dosya import gecici_sil
 from yolharitasi.harita import Harita
 
 STATE = """# kask — STATE
@@ -205,7 +206,7 @@ class TamZincirTesti(unittest.TestCase):
         from yolharitasi import kurulum
 
         self.d = Path(tempfile.mkdtemp(prefix="yh-zincir-"))
-        self.addCleanup(shutil.rmtree, self.d, True)
+        self.addCleanup(gecici_sil, self.d)
         ws = self.d / "ws"
         g = ["git", "-c", "user.name=t", "-c", "user.email=t@t"]
         (ws / "baska").mkdir(parents=True)
@@ -244,7 +245,7 @@ class TamZincirTesti(unittest.TestCase):
         from yolharitasi import onaytur, zincir
 
         ayar = yukle(self.kok)
-        kod, cikti = self.cli("yarim", "--hepsi")
+        kod, cikti = self.cli("yarim", "--hepsi", "--derinlik", "tam")  # küçük proje: öneri hızlı olurdu
         self.assertEqual(kod, 1, cikti)
         self.assertIn("sorgu_ajan.md yok", cikti, "ajan çıktısı gereken adımda takılır")
         (ayar.durum_dizini / "sorgu_ajan.md").write_text("[]\n", encoding="utf-8")

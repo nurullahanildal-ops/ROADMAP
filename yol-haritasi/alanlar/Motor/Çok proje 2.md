@@ -15,24 +15,27 @@ kod: MOT-PRJ
   - sade:: Başka projeye fikir açma ve hedef bulma komut satırından çalışsın
   - bulundu:: mot-prj-2c
   - kanit:: cli.py: yh proje coz <metin> coz_satir/--json (bulundu değilse çıkış 1); yh fikir <başlık> --motor <ad> proje.coz ile çözüp motor_fikir_ac çağırır, kurulu değilse yazmaz coz_satir /yh-kur önerir. tests/test_proje_yonlendir.py CliTesti 3 test; mot-prj-2d listesi 1038 test OK (skip 5); ruff + mypy temiz
-- [ ] **8** Harita sayfasında Motorlar bölümünü çiz [id:: mot-prj-8] ^mot-prj-8
+- [x] **8** Harita sayfasında Motorlar bölümünü çiz [id:: mot-prj-8] ^mot-prj-8
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/harita_sayfa.py,eklenti/yh-harita/extension.js,tests/test_eklenti_proje.py
   - sade:: Panel ve harita sayfası bağlı motorları ilerlemesiyle salt okunur gösterir
   - bulundu:: mot-prj-3a
   - oncelik:: P1
-- [ ] **9** Yeni projede varsayılan harita klasörü öteki proje adı sayılıyor [id:: mot-prj-9] ^mot-prj-9
+  - kanit:: test 20/20 tests/test_eklenti_proje.py + tests/test_harita_sayfa.py; etkilenen takım 306 koştu OK (1 atlandı) · dosya: motor/yolharitasi/harita_sayfa.py · dosya: eklenti/yh-harita/extension.js · ruff/mypy temiz · panel gerçek VS Code'da elle denenmedi
+- [x] **9** Yeni projede varsayılan harita klasörü öteki proje adı sayılıyor [id:: mot-prj-9] ^mot-prj-9
   - efor:: sonnet-medium
   - oncelik:: P1
   - dosyalar:: motor/yolharitasi/gizlilik.py,tests/test_gizlilik.py
   - sade:: Başka projede yh dosyaları yanlışlıkla kişisel bilgi sayılıp commit dışında kalmasın
   - bulundu:: mot-prj-6a
-- [ ] **10** Hedef motor bulmada ünsüz yumuşaması [id:: mot-prj-10] ^mot-prj-10
+  - kanit:: test 95/95 pakette listelenen 11 gizlilik/bekçi modülü + 22/22 tests.test_cli_esleme tests.test_uzak_2b tests.test_uzak_uctan_uca (iş ağacı motoru) · dosya: motor/yolharitasi/gizlilik.py · dosya: tests/test_gizlilik.py · ruff/mypy temiz
+- [x] **10** Hedef motor bulmada ünsüz yumuşaması [id:: mot-prj-10] ^mot-prj-10
   - efor:: sonnet-medium
   - oncelik:: P1
   - dosyalar:: motor/yolharitasi/proje.py,tests/test_proje_yonlendir.py
   - sade:: Kayıp projesine 'kayıba yaz' denince de hedef bulunsun
   - bulundu:: mot-prj-6a
+  - kanit:: py -3.12 -m unittest tests.test_proje tests.test_proje_yonlendir: 39 test OK (yeni: test_unsuz_yumusamasi, test_yumusama_yalniz_unlu_ekle); uvx ruff check . temiz; mypy motor 150 dosya temiz
 - [x] **11** Oto commit hatasında git uyarıları gerçek nedeni gizliyor [id:: mot-prj-11] ^mot-prj-11
   - efor:: sonnet-medium
   - oncelik:: P2
@@ -47,4 +50,12 @@ kod: MOT-PRJ
   - efor:: sonnet-medium
   - bulundu:: mot-prj-2c
   - kanit:: test 67/67 tests/test_proje.py tests/test_proje_yonlendir.py tests/test_proje_gorunum.py tests/test_eklenti_proje.py tests/test_skill_tur_bag_119.py tests/test_istek.py · dosya: .claude/skills/mot-prj/SKILL.md · yeni kod yok: S-0075 MOT-PRJ-7 ile kapandı (commit 7b0704e0), bu madde istek I-0015'ten doğan kopya; 88 satır, CR 0; kopya açılma hatası ayrı iş
-  - bulunan:: 0/1
+  - bulunan:: 1/1
+- [x] **13** yh proje tara / ekle komutlarını belgele (TASARIM §14, skill kural 11, komut listesi) [id:: mot-prj-13] ^mot-prj-13
+  - efor:: sonnet-low
+  - dosyalar:: docs/TASARIM.md,skills/yh/SKILL.md,commands/yh.md,tests/test_proje_yonlendir.py
+  - sade:: Yeni proje tarama ve motor ekleme komutları tasarım ve skill belgelerinde anlatılsın
+  - kuyruk:: sonra
+  - bulundu:: mot-prj-1b
+  - oncelik:: P3
+  - kanit:: test 526/526 paket test listesi + tests/test_proje + tests/test_komut_tek_kaynak (tests/test_proje_yonlendir.py BelgeTesti yeni) · dosya: docs/TASARIM.md · dosya: skills/yh/SKILL.md · dosya: commands/yh.md · ruff temiz; mypy koşulamadı (Uygulama Denetimi engeli, os error 4551), motor/ kodu değişmedi

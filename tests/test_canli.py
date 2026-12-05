@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import contextlib
 import os
-import shutil
 import tempfile
 import threading
 import unittest
@@ -15,6 +14,7 @@ from unittest import mock
 
 from tests.canli import jsonl_oku, kasa_kopyala
 from yolharitasi import olay
+from yolharitasi.dosya import gecici_sil
 
 
 class KasaKopyaYarisTesti(unittest.TestCase):
@@ -27,7 +27,7 @@ class KasaKopyaYarisTesti(unittest.TestCase):
             (self.kasa / f"n{i}.md").write_text("x" * 2000, encoding="utf-8")
 
     def tearDown(self) -> None:
-        shutil.rmtree(self.kok, ignore_errors=True)
+        gecici_sil(self.kok)
 
     def test_yazici_ile_yarista_dusmez(self) -> None:
         # Yazıcı kos sürücüsü gibi: kilit al, olay ekle; canlı durumu .tmp + os.replace ile yaz, .tmp'yi sil.
@@ -57,7 +57,7 @@ class KasaKopyaYarisTesti(unittest.TestCase):
                 kasa_kopyala(self.kasa, hedef)  # eski copytree + copy2 burada shutil.Error veriyordu
                 self.assertFalse(list(hedef.rglob("*.tmp")))
                 jsonl_oku((hedef / "_durum" / "olaylar.jsonl").read_text(encoding="utf-8"))
-                shutil.rmtree(hedef, ignore_errors=True)
+                gecici_sil(hedef)
         finally:
             dur.set()
             t.join()

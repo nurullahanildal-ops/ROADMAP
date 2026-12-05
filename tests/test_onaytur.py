@@ -5,9 +5,10 @@ import contextlib
 import io
 import sys
 import unittest
+from unittest import mock
 
 from tests.ornek import KasaTesti
-from yolharitasi import islem, kos, onaytur, sira, yarim, zincir
+from yolharitasi import bosluk, islem, kesif, kos, onaytur, sira, taban, yarim, zincir
 from yolharitasi.bicim import BITMIS
 from yolharitasi.cli import main
 from yolharitasi.hata import YhHata
@@ -56,6 +57,15 @@ class OnayTuruTesti(KasaTesti):
         self.yh("yarim", "amac", "--sor", "--tur")
         self.yh("yarim", "taban", "--tur", "--uygula")
 
+    def test_bilinmeyen_tur_sorusunda(self) -> None:
+        """MOT-DVR-12a: amaç adımının yazdığı bilinmeyen kayda geçer ve tek onay turu sorusunda listelenir."""
+        self.ertele_iki()
+        self.assertTrue(any(m.startswith(zincir.TABAN_YOK) for _, m in zincir.bilinmeyenler(self.ayar)))
+        self.yh("yarim", "tur", "--dugum", self.kurulum)
+        soru = self.tur().deger("soru") or ""
+        self.assertIn("Bilinmeyenler (cevap istemez): ", soru)
+        self.assertIn(zincir.TABAN_YOK, soru)
+
     def onceki_adimlari_kapat(self) -> None:
         """Kişisiz hat adımlarını kanıtla kapatır (zincir onay turuna kadar yürüdü)."""
         kodlar = [k.lower() for k, _, _ in yarim.SIRA]
@@ -93,6 +103,26 @@ class OnayTuruTesti(KasaTesti):
         self.assertIn("ertelendi", cikti)
         self.assertFalse(self.taban_calisti())
         self.assertEqual([k["konu"] for _, k in onaytur.bekleyenler(self.ayar)], ["taban"])
+
+    def test_taban_sorusu_yan_etkiyi_gosterir(self) -> None:
+        self.yh("yarim", "taban", "--tur", "--uygula")
+        self.assertNotIn("yan etki", onaytur.bekleyenler(self.ayar)[0][1]["soru"])
+        with (self.kok / ".yolharitasi.toml").open("a", encoding="utf-8", newline="\n") as f:
+            f.write("test = 'curl https://example.invalid/x'\n")
+        self.yh("yarim", "taban", "--tur", "--uygula")
+        sorular = [k["soru"] for _, k in onaytur.bekleyenler(self.ayar)]
+        self.assertTrue(any("yan etki (onaydan önce bak): test · ağ" in s for s in sorular), sorular)
+        self.assertFalse(self.taban_calisti())
+
+    def test_kurulum_eksik_ozetlerde_kirik_sayilmaz(self) -> None:
+        sonuc = {"test": {"ok": False, "eksik": "node_modules yok"}, "lint": {"ok": False}}
+        with mock.patch.object(kesif, "_oku_json", return_value={"sonuc": sonuc}), mock.patch.object(
+            kesif, "kod_haritasi", return_value={"moduller": {}}
+        ):
+            self.assertIn("önceden kırık: lint · kurulum eksik: test", kesif.etki(self.ayar, "a.py"))
+        with mock.patch.object(taban, "oku", return_value={"sonuc": sonuc}):
+            kanit = " ".join(k for a in bosluk.analiz(self.ayar).asamalar for k in a.kanit)
+        self.assertIn("kırık 1 (lint), kurulum eksik 1 (test)", kanit)
 
     def test_cevapsiz_onay_kod_kapisini_kapali_tutar(self) -> None:
         h = self.harita()

@@ -9,7 +9,7 @@ import subprocess
 import unittest
 
 from tests.ornek import KasaTesti
-from yolharitasi import backend
+from yolharitasi import backend, katman
 from yolharitasi.cli import main
 from yolharitasi.dogrula import dogrula
 from yolharitasi.hata import YhHata
@@ -198,3 +198,123 @@ class BackendTesti(KasaTesti):
         self.assertEqual(self.bul(d, "Testsiz uç nokta: 1/1").kanit, ["server.js:2 /giris"])
         self.assertEqual(self.bul(d, "Test komutu tanımsız").kanit, ["__tests__/sunucu.test.js"])
         self.assertFalse(any(b.konu == "katman" for b in d.bulgular), "tek uç nokta: katman şartı yok")
+
+    def test_envanter_giris_surum_kilit_env(self) -> None:
+        deger = "gizli" + "Deger9981"
+        self.yaz(
+            "web/package.json",
+            '{"main": "server.js", "scripts": {"start": "node server.js"},'
+            ' "dependencies": {"express": "^4.18.0"}, "engines": {"node": ">=20"}}',
+        )
+        self.yaz("web/package-lock.json", '{"packages": {"node_modules/express": {"version": "4.19.2"}}}')
+        self.yaz("web/server.js", "const a = process.env.API_URL\nconst b = process.env['PORT']\n")
+        self.yaz("pyproject.toml", '[project]\nrequires-python = ">=3.11"\n[project.scripts]\narac = "app.cli:main"\n')
+        self.yaz("manage.py", "import os\nos.getenv('DB_URL')\n")
+        self.yaz(".env", f'DB_URL={deger}\nOZEL="ilk\n{deger}=\nson"\n')
+        self.yaz(".env.example", "DB_URL=\nPORT=3000\n")
+        d = backend.denetle(self.ayar)
+        e = d.envanter
+        self.assertIn("web/package.json main: server.js", e["giris"])
+        self.assertIn('pyproject.toml scripts arac: app.cli:main', e["giris"])
+        self.assertIn("manage.py", e["giris"])
+        self.assertIn("express ^4.18.0 → kilitte 4.19.2 (web/package.json)", e["surumler"])
+        self.assertIn("flask >=3 (requirements.txt)", e["surumler"])
+        self.assertIn("python >=3.11 (pyproject.toml)", e["surumler"])
+        self.assertIn("node >=20 (web/package.json)", e["surumler"])
+        self.assertEqual(e["kilit"], ["web/package-lock.json"])
+        self.assertEqual(e["kilitsiz"], [])  # pyproject bağımlılıksız, requirements.txt kilit ailesi dışı
+        self.assertEqual(e["env_adlari"], ["API_URL", "DB_URL", "OZEL", "PORT"])
+        self.assertEqual(e["env_ornekte_yok"], ["API_URL"])
+        rapor = backend.metin(d)
+        for baslik in ("**Giriş noktaları:**", "**Sürümler:**", "**Lockfile:**", "**Env adları"):
+            self.assertIn(baslik, rapor)
+        self.assertNotIn(deger, rapor + repr(e))
+
+    def test_env_adlari_yalniz_ad(self) -> None:
+        metin = "export A_B=1\n# C=2\n-----BEGIN KEY-----\nabc=\n-----END KEY-----\nMIIEvQIBAD=\nabc==\nz=3\n"
+        self.assertEqual(katman.env_adlari(metin), ["A_B", "z"])
+
+    def test_isletim_riski_tek_bulgu(self) -> None:
+        d = backend.denetle(self.ayar)
+        bs = [b for b in d.bulgular if b.konu == "isletim"]
+        self.assertEqual(len(bs), 1, "eksikler tek bulgu")
+        for ad in ("log", "hata izleme", "CI", "deploy", "rollback", "yedek"):
+            self.assertIn(ad, bs[0].baslik)
+        self.assertIn("**İşletim riski:** 1 bulgu", backend.metin(d))
+
+    def test_isletim_izleri_varsa_temiz(self) -> None:
+        self.yaz("requirements.txt", "flask>=3\nsqlalchemy\nsentry-sdk[flask]\n")
+        self.yaz("app/gunluk.py", "import logging\n")
+        self.yaz(".github/workflows/ci.yml", "on: push\n")
+        self.yaz("Dockerfile", "FROM python:3.12\n")
+        self.yaz("docs/isletim.md", "# İşletim\n\n## Rollback\n")
+        self.yaz("scripts/yedek_al.sh", "pg_dump x\n")
+        if not (self.kok / ".git").exists():
+            self.git("init", "-q")
+        self.git("add", "-A")
+        self.git("commit", "-qm", "ilk")
+        d = backend.denetle(self.ayar)
+        bs = [b for b in d.bulgular if b.konu == "isletim"]
+        self.assertEqual([b.baslik for b in bs], ["İşletim riski: iz yok: sürüm etiketi"])
+        self.git("tag", "v0.1.0")
+        self.assertEqual(backend.cevap(backend.denetle(self.ayar), "isletim"), "temiz")
+
+    def test_isletim_backend_yoksa_uygulanmaz(self) -> None:
+        shutil.rmtree(self.kok / "app")
+        shutil.rmtree(self.kok / "tests")
+        (self.kok / "requirements.txt").unlink()
+        self.assertEqual(backend.cevap(backend.denetle(self.ayar), "isletim"), "uygulanmaz (backend yok)")
+
+    def test_veritabani_eksikleri_tek_bulgu(self) -> None:
+        d = backend.denetle(self.ayar)
+        bs = [b for b in d.bulgular if b.anahtar == "denetim:backend:veri:eksik"]
+        self.assertEqual(len(bs), 1)
+        self.assertIn("geri yükleme betiği", bs[0].baslik)
+        self.assertNotIn("yedek", bs[0].baslik, "backend'de yedek İşletim riski bulgusunda")
+        self.assertIn("**Veritabanı:** şema", backend.metin(d))
+
+    def test_veritabani_izleri_varsa_temiz(self) -> None:
+        self.yaz("db/schema.sql", "CREATE TABLE u (id int);\n")
+        self.yaz("migrations/001_ilk.sql", "CREATE TABLE u (id int);\n")
+        self.yaz("scripts/db_backup.sh", "pg_dump x\n")
+        self.yaz("scripts/db_restore.sh", "pg_restore x\n")
+        d = backend.denetle(self.ayar)
+        self.assertEqual([b.baslik for b in d.bulgular if b.baslik.startswith(("Veritabanı: iz", "Migration"))], [])
+        self.assertEqual(d.vt["sema"], "db/schema.sql")
+        self.assertEqual(d.vt["gocler"], ["migrations/001_ilk.sql"])
+        self.assertEqual(d.vt["geri"], "scripts/db_restore.sh")
+
+    def test_veritabani_backend_olmadan_yedek_de_aranir(self) -> None:
+        shutil.rmtree(self.kok / "app")
+        shutil.rmtree(self.kok / "tests")
+        (self.kok / "requirements.txt").unlink()
+        self.yaz("arac.py", 'import sqlite3\nc = sqlite3.connect("a")\n')
+        d = backend.denetle(self.ayar)
+        self.assertFalse(d.backend)
+        self.assertEqual(
+            [b.baslik for b in d.bulgular if b.konu == "veri"],
+            ["Veritabanı: iz yok: şema dosyası, migration zinciri, yedek betiği, geri yükleme betiği"],
+        )
+
+    def test_veritabani_yoksa_aranmaz(self) -> None:
+        shutil.rmtree(self.kok / "app")
+        shutil.rmtree(self.kok / "tests")
+        (self.kok / "requirements.txt").unlink()
+        d = backend.denetle(self.ayar)
+        self.assertEqual(d.vt, {})
+        self.assertNotIn("**Veritabanı:**", backend.metin(d))
+
+    def test_migration_zinciri_kopuk(self) -> None:
+        def rev(ad: str, onceki: str) -> None:
+            self.yaz(f"alembic/versions/{ad}.py", f'revision: str = "{ad}"\ndown_revision = {onceki}\n')
+
+        rev("a1", "None")
+        rev("b2", '"a1"')
+        self.assertEqual(backend.denetle(self.ayar).vt["kopuk"], [])
+        rev("c3", '"a1"')
+        rev("d4", '"yok9"')
+        d = backend.denetle(self.ayar)
+        kopuk = " | ".join(d.vt["kopuk"])
+        self.assertIn("önceki revizyon yok (yok9)", kopuk)
+        self.assertIn("3 uç (head)", kopuk)
+        self.assertEqual(len([b for b in d.bulgular if b.anahtar == "denetim:backend:veri:zincir"]), 1)

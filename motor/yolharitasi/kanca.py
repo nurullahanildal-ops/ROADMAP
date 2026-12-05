@@ -10,6 +10,7 @@ import json
 import os
 import re
 import sys
+import tempfile
 from pathlib import Path
 from typing import Any
 
@@ -76,6 +77,8 @@ def _karsilama_yeni(girdi: dict[str, Any]) -> dict[str, Any] | None:
     if os.environ.get("YH_KOS_SURUCU") or girdi.get("source", "startup") != "startup":
         return None
     bas = str(Path(str(girdi.get("cwd") or Path.cwd())).resolve()).lower()
+    if bas == str(Path(tempfile.gettempdir()).resolve()).lower():  # geçici klasörün kökü proje değil
+        return None
     if not _bir_kez("kur:" + bas):
         return None
     metin = (
@@ -121,7 +124,26 @@ def baslangic(girdi: dict[str, Any]) -> dict[str, Any] | None:
     cevap = None
     with contextlib.suppress(Exception):
         cevap = _cevap_baglami(girdi, "SessionStart")
-    return _birlestir(ana, cevap)
+    sonuc = _birlestir(ana, cevap)
+    with contextlib.suppress(Exception):  # sürüm bakışı açılışı asla bozmaz
+        sonuc = _surum_ekle(sonuc, girdi)
+    return sonuc
+
+
+def _surum_ekle(sonuc: dict[str, Any] | None, girdi: dict[str, Any]) -> dict[str, Any] | None:
+    """EKL-KUR-9a (F-0066): yeni sohbette, yh kurulu olsun olmasın her projede, yh eskiyse kişiye tek satır.
+    Yalnız gerçek SessionStart girdisinde (`hook_event_name`); sürücüde çalışmaz; bağlama eklenmez."""
+    if os.environ.get("YH_KOS_SURUCU") or girdi.get("source", "startup") != "startup":
+        return sonuc
+    if girdi.get("hook_event_name") != "SessionStart":
+        return sonuc
+    from . import surum
+
+    satir = surum.uyari()
+    if not satir:
+        return sonuc
+    onceki = (sonuc or {}).get("systemMessage")
+    return {**(sonuc or {}), "systemMessage": f"{onceki}\n{satir}" if onceki else satir}
 
 
 def _eski_soru(ayar: Any, h: Any) -> str:
@@ -412,7 +434,9 @@ def _dis_eylem_maddesi(ayar: Any) -> Any:
 
 def _dis_eylem_nedeni(kok: Path, komut: str) -> str | None:
     """MOT-KOS-100b: sürücünün işçisi dış eylem kalıbına uyan komutu onaysız çalıştıramaz. Kapalı kalır: ayar, kalıp ya da
-    onay okunamazsa komut reddedilir."""
+    onay okunamazsa komut reddedilir. MOT-DVR-3b: veri silen DB ve üretim işaretli komut aynı kapıdan, aynı tek onayla geçer."""
+    from . import koruma
+
     if os.environ.get("YH_KOS_SURUCU") != "1":
         return None
     try:
@@ -422,7 +446,9 @@ def _dis_eylem_nedeni(kok: Path, komut: str) -> str | None:
             raise ValueError("[kurallar] dis_eylem_kaliplari boş olmayan yazılardan liste olmalı")
         kaliplar = [re.compile(k) for k in (*DIS_EYLEM_KALIPLARI, *ek)]
         parcalar = _dis_parcalar(komut)
-        sayi = sum(1 for p in parcalar if any(k.search(p) for k in kaliplar))
+        dis = sum(1 for p in parcalar if any(k.search(p) for k in kaliplar))
+        veri = [x for x in koruma.veri_riskleri(komut) if x]
+        sayi = max(dis, len(veri))  # `npm publish --env=production` tek eylemdir
         if not sayi:
             return None
         m = _dis_eylem_maddesi(ayar)
@@ -436,16 +462,47 @@ def _dis_eylem_nedeni(kok: Path, komut: str) -> str | None:
                 return None
     except Exception as e:  # noqa: BLE001 — kapı okunamıyorsa açılmaz
         return f"yh: dış eylem kapısı denetlenemedi ({type(e).__name__}: {e}); komut çalışmaz."[:400]
+    if veri and not dis:
+        return (
+            f"{koruma.veri_nedeni(veri[0])} Dış eylem kapısı: komutu başka yoldan deneme; "
+            '`yh sor --kisiye "<hedef ve komut>" --dugum KOD` ile sor ve dur.'
+        )
     return (
         "yh: dış eylem (yayın, paylaşım, para, hesap, gönderim) kişi onayı olmadan çalışmaz (F-0057). Komutu başka "
         'yoldan deneme; `yh sor --kisiye "<hedef ve içerik>" --dugum KOD` ile sor ve dur.'
     )
 
 
+def _yarim_nedeni(kok: Path, komut: str) -> tuple[str, str, str] | None:
+    """MOT-DVR-3a/3b: yarım hatta düz dal değiştirme / `clean`, veri silen DB ve üretim işaretli komut. (karar, olay,
+    neden): elle sohbette kişiye tek onay (`ask`), sürücü işçisinde dal komutu red; işçinin veri komutu dış eylem
+    kapısında karara bağlanır. Harita okunamazsa yarım hat varsayılır: kapı kendiliğinden açılmaz."""
+    from . import koruma
+
+    surucu = os.environ.get("YH_KOS_SURUCU") == "1"
+    dal = koruma.dal_degistiren(komut)
+    veri = None if surucu else next((x for x in koruma.veri_riskleri(komut) if x), None)
+    if not dal and not veri:
+        return None
+    try:
+        if not koruma.yarim_hatta(yukle(kok)):
+            return None
+    except Exception:  # noqa: BLE001 — kapı okunamıyorsa açılmaz
+        pass
+    karar = "deny" if surucu else "ask"
+    nedenler = [koruma.yarim_nedeni(dal)] if dal else []
+    if veri:
+        nedenler.append(koruma.veri_nedeni(veri))
+    olay_adi = "git_red" if surucu else "git_onay" if dal else "veri_onay"
+    return karar, olay_adi, " ".join(nedenler)
+
+
 def git(girdi: dict[str, Any]) -> dict[str, Any] | None:
     """PreToolUse (Bash / PowerShell), MOT-KOS-50b (K-0141): yh projesinde paylaşılan çalışma ağacını geri alan ya da
     silen git komutu (stash, checkout --, restore, reset --hard, clean -f) reddedilir; güvenli yol söylenir.
-    MOT-KOS-100b: işçinin onaysız dış eylem komutu da burada reddedilir."""
+    MOT-KOS-100b: işçinin onaysız dış eylem komutu da burada reddedilir.
+    MOT-DVR-3a: yarım hatta düz `checkout` / `switch` / `clean` tek onaya düşer, işçide reddedilir.
+    MOT-DVR-3b: veri silen DB / üretim işaretli komut işçide dış eylem gibi tek onaylı, yarım hatta sohbette `ask`."""
     from . import koruma
 
     if girdi.get("tool_name") not in (None, "Bash", "PowerShell"):
@@ -455,9 +512,11 @@ def git(girdi: dict[str, Any]) -> dict[str, Any] | None:
     komut = ti.get("command") if isinstance(ti, dict) else None
     if kok is None or not isinstance(komut, str):
         return None
-    olay_adi, neden = "git_red", koruma.red_nedeni(komut)
+    karar, olay_adi, neden = "deny", "git_red", koruma.red_nedeni(komut)
     if not neden:
         olay_adi, neden = "dis_eylem_red", _dis_eylem_nedeni(kok, komut)
+    if not neden and (yarim := _yarim_nedeni(kok, komut)):  # en sonda: red varken onay sorulmaz
+        karar, olay_adi, neden = yarim
     if not neden:
         return None
     try:
@@ -467,7 +526,7 @@ def git(girdi: dict[str, Any]) -> dict[str, Any] | None:
     except Exception:  # noqa: BLE001 — olay yazılamasa da red geçerli
         pass
     return {
-        "hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny", "permissionDecisionReason": neden}
+        "hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": karar, "permissionDecisionReason": neden}
     }
 
 

@@ -112,6 +112,34 @@ class HazirlaTesti(KasaTesti):
         self.assertEqual(len(hazirla.dersleri_planla(self.ayar, uygula=False)), 1)
         self.assertEqual(len(self.harita().maddeler), n)
 
+    def _devret(self, azami: int) -> tuple[str, int, list[str]]:
+        from yolharitasi import kos
+
+        komutlar: list[list[str]] = []
+
+        def baslat(komut, gunluk):  # type: ignore[no-untyped-def]
+            komutlar.append(komut)
+            return 77
+
+        once = hazirla._kos_sirasi(self.ayar)[:azami]
+        s = kos.devret(self.ayar, azami=azami, baslat=baslat)
+        return s, int(komutlar[0][komutlar[0].index("--azami") + 1]), once
+
+    def test_sinirli_kosuda_hazirlik_hedefleri_disari_itmez(self) -> None:
+        self._sorun("be-ses-2", "çöktü", "engel", "hata")
+        s, azami, once = self._devret(1)
+        self.assertEqual(len(once), 1)
+        sonra = hazirla._kos_sirasi(self.ayar)
+        self.assertGreater(azami, 1, s)
+        self.assertLessEqual(set(once), set(sonra[:azami]))
+        self.assertIn(f"sınır 1 → {azami}", s)
+
+    def test_sinirli_kosuda_yeni_madde_yoksa_sinir_ayni(self) -> None:
+        hazirla.baslangic(self.ayar)  # ilk sıralama yapılmış olsun
+        s, azami, _ = self._devret(1)
+        self.assertEqual(azami, 1, s)
+        self.assertNotIn("sınır", s)
+
     def test_devret_baslangic_sorun_maddesi_acar_ve_siralar(self) -> None:
         from yolharitasi import kos
 

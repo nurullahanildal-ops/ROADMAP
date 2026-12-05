@@ -23,7 +23,7 @@ from .ayar import Ayar
 from .git import _git
 from .harita import Harita
 from .hata import YhHata
-from .katman import GIZLI_DESEN, _dosyalar, profil
+from .katman import GIZLI_DESEN, _dosyalar, envanter, isletim, profil, veritabani
 
 KONULAR = (
     ("katman", "Katmanlar"),
@@ -32,6 +32,7 @@ KONULAR = (
     ("hata", "Hata"),
     ("test", "Test"),
     ("gizli", "Gizli bilgi"),
+    ("isletim", "İşletim riski"),
 )
 ANAHTAR_ON = "denetim:backend:"
 DOSYA_SINIR = 400_000  # bayt; üstündeki dosya taranmaz
@@ -56,6 +57,8 @@ CATI = {
     "hono": "Hono",
     "@nestjs/core": "NestJS",
 }
+ARAYUZ_CATI = frozenset({"react", "vue", "svelte", "next", "nuxt", "@angular/core", "vite", "electron", "typescript"})
+ENVANTER_SATIR = 220  # karakter; rapor 3 KB, envanter bulguları dışarı itmesin
 ORM = {
     "sqlalchemy": "SQLAlchemy",
     "sqlmodel": "SQLModel",
@@ -169,8 +172,9 @@ class Denetim:
     rotalar: list[tuple[str, int, str, str]]  # (dosya, satır, yöntem, yol)
     katmanlar: dict[str, list[str]]  # katman → dosyalar
     bulgular: list[Bulgu]
-    kaynak: str  # kod haritası kaynağı
     taranan: int
+    envanter: dict[str, Any] = field(default_factory=dict)  # katman.envanter (MOT-DVR-7a)
+    vt: dict[str, Any] = field(default_factory=dict)  # katman.veritabani; boş = veritabanı yok (MOT-DVR-7c)
 
 
 def _yer(g: str, satir: int = 0) -> str:
@@ -422,6 +426,40 @@ def denetle(ayar: Ayar) -> Denetim:
             )
         )
     vt = [g for g in (izlenen or []) if g.lower().endswith(VT_UZANTI) and _proje_dosyasi(ayar, g)]
+    # --- veritabanı (MOT-DVR-7c): şema, migration zinciri, yedek / geri yükleme; eksikler tek bulgu ---
+    vtb: dict[str, Any] = {}
+    if orm or db_kod:
+        vtb = veritabani(kok, [g for g in tum if not SINAMA_YOL.search(g)], [g for g in asil if not SINAMA_YOL.search(g)])
+        eksik_vt = [] if vtb["sema"] else ["şema dosyası"]
+        # ORM'de göç klasörü hiç yoksa yukarıdaki göç bulgusu zaten söyler
+        if not vtb["gocler"] and not (orm and not goc):
+            eksik_vt.append("migration zinciri")
+        if not backend and not vtb["yedek"]:  # backend'de yedek İşletim riski bulgusunda
+            eksik_vt.append("yedek betiği")
+        if not vtb["geri"]:
+            eksik_vt.append("geri yükleme betiği")
+        if eksik_vt:
+            b.append(
+                Bulgu(
+                    "veri",
+                    "madde",
+                    f"Veritabanı: iz yok: {', '.join(eksik_vt)}",
+                    "şema ve migration depoda sürümlensin; yedek ve geri yükleme betikle yazılıp bir kez denensin",
+                    db_kod[:KANIT_SINIR] or ["manifest: " + ", ".join(orm)],
+                    anahtar=ANAHTAR_ON + "veri:eksik",  # eksik listesi değişse de ikinci madde açılmaz
+                )
+            )
+        if vtb["kopuk"]:
+            b.append(
+                Bulgu(
+                    "veri",
+                    "madde",
+                    f"Migration zinciri kopuk ({len(vtb['kopuk'])} kusur)",
+                    "önceki revizyonu geri getir ya da uçları birleştir (alembic merge heads)",
+                    vtb["kopuk"],
+                    anahtar=ANAHTAR_ON + "veri:zincir",
+                )
+            )
     if vt:
         b.append(
             Bulgu(
@@ -581,19 +619,70 @@ def denetle(ayar: Ayar) -> Denetim:
                 yerler,
             )
         )
+    # --- işletim riski (MOT-DVR-7b): yalnız çalışan hizmette (backend) anlamlı; eksikler tek bulgu ---
+    if backend:
+        etiketler = None if izlenen is None else (_git(kok, "tag", "--list") or "").split()
+        iz = isletim(kok, tum, asil, etiketler)
+        if not (orm or db_kod):
+            iz.pop("yedek")  # veri yoksa yedek aranmaz
+        if eksik := [ad for ad, yer in iz.items() if not yer]:
+            b.append(
+                Bulgu(
+                    "isletim",
+                    "madde",
+                    f"İşletim riski: iz yok: {', '.join(eksik)}",
+                    "eksiği kur ya da bilerek yok diye yaz: log, hata izleme, CI, deploy, rollback, yedek, sürüm etiketi",
+                    anahtar=ANAHTAR_ON + "isletim:eksik",  # eksik listesi değişse de ikinci madde açılmaz
+                )
+            )
     for x in b:
         x.anahtar = x.anahtar or _anahtar(x.konu, re.sub(r"\d+", "", x.baslik))  # sayılar değişse de anahtar aynı
-    return Denetim(backend, belirtiler, cati, orm, rotalar, katmanlar, b, str(kh.get("kaynak", "")), len(kod))
+    env = envanter(kok, [g for g in mevcut if g not in test_kumesi], set(CATI) | set(ORM) | ARAYUZ_CATI)
+    return Denetim(backend, belirtiler, cati, orm, rotalar, katmanlar, b, len(kod), env, vtb)
 
 
 def cevap(d: Denetim, konu: str) -> str:
     bs = [x for x in d.bulgular if x.konu == konu]
-    if not d.backend and konu in ("katman", "veri", "api") and not bs:
+    if not d.backend and konu in ("katman", "veri", "api", "isletim") and not bs:
         return "uygulanmaz (backend yok)"
     if not bs:
         return "temiz"
     s = sum(x.tur == "sorun" for x in bs)
     return f"{len(bs)} bulgu" + (f", {s} sorun" if s else "")
+
+
+def envanter_satirlari(env: dict[str, Any]) -> list[str]:
+    """Rapor satırları: giriş noktası, sürüm, lockfile, env adı (değer yok). Uzun liste `(+n)` ile kısalır."""
+
+    def kisa(ogeler: list[str]) -> str:
+        secilen: list[str] = []
+        for x in ogeler:
+            if secilen and len(" · ".join([*secilen, x])) > ENVANTER_SATIR:
+                break
+            secilen.append(x[:ENVANTER_SATIR])
+        kalan = len(ogeler) - len(secilen)
+        return (" · ".join(secilen) or "bulunamadı") + (f" (+{kalan})" if kalan else "")
+
+    kilit = kisa(env.get("kilit", []))
+    if env.get("kilitsiz"):
+        kilit += " · kilitsiz manifest: " + kisa(env["kilitsiz"])
+    st = [
+        f"**Giriş noktaları:** {kisa(env.get('giris', []))}",
+        f"**Sürümler:** {kisa(env.get('surumler', []))}",
+        f"**Lockfile:** {kilit}",
+        f"**Env adları (değer yazılmaz):** {kisa(env.get('env_adlari', []))}",
+    ]
+    if env.get("env_ornekte_yok"):
+        st.append(f"**Kodda okunup örnek env dosyasında olmayan:** {kisa(env['env_ornekte_yok'])}")
+    return st
+
+
+def veritabani_satiri(vt: dict[str, Any]) -> str:
+    yok = "bulunamadı"
+    return (
+        f"**Veritabanı:** şema {vt['sema'] or yok} · migration {len(vt['gocler']) or yok}"
+        f" · yedek {vt['yedek'] or yok} · geri yükleme {vt['geri'] or yok}"
+    )
 
 
 def metin(d: Denetim, yazildi: dict[str, Any] | None = None) -> str:
@@ -606,9 +695,11 @@ def metin(d: Denetim, yazildi: dict[str, Any] | None = None) -> str:
             + (" · " + " · ".join(d.belirtiler) if d.belirtiler else "")
             + "; hata, test, gizli bilgi, SQL yine tarandı"
         )
-    if d.kaynak == "graphify":
-        st.append("Kod haritası graphify-out'tan: katman içe aktarma yönleri sayılmadı")
     st.append(f"Taranan kod dosyası: {d.taranan}")
+    if d.envanter:
+        st += ["", *envanter_satirlari(d.envanter)]
+    if d.vt:
+        st.append(veritabani_satiri(d.vt))
     for k, ad in KONULAR:
         st.append("")
         st.append(f"**{ad}:** {cevap(d, k)}")

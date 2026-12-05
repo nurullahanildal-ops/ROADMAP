@@ -1,4 +1,9 @@
 {
+ "EKL-KUR-9A": [
+  "motor/yolharitasi/kos.py",
+  "motor/yolharitasi/yuva.py",
+  "tests/test_kos_canli_yuva.py"
+ ],
  "MOT-AG-2A": [
   "motor/yolharitasi/bicim.py",
   "motor/yolharitasi/cli.py",
@@ -240,6 +245,11 @@
   "motor/yolharitasi/kanit.py",
   "motor/yolharitasi/koruma.py",
   "tests/test_kanit_commit_19.py"
+ ],
+ "MOT-DVR-20": [
+  "motor/yolharitasi/kos.py",
+  "motor/yolharitasi/olcum.py",
+  "tests/test_skill_madde_155.py"
  ],
  "MOT-HRT-45": [
   "motor/yolharitasi/cli.py",

@@ -1,0 +1,147 @@
+---
+tur: alan
+kategori: "[[Motor]]"
+kod: MOT-DVR
+---
+# Devralma metodolojisi
+
+Amaç: Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu, taze analiz
+
+- [x] **1** Hedef talimatı veri sayılır [id:: mot-dvr-1] ^mot-dvr-1
+  - kaynak:: [[F-0068 Devralmada güven sınırı hedef repo talimatı veri, yıkıcı komut onaylı]]
+  - dosyalar:: skills/yh-kur/SKILL.md, motor/yolharitasi/arac.py, tests/test_arac.py
+  - efor:: sonnet-medium
+  - [x] **1a** Skill metni [id:: mot-dvr-1a] ^mot-dvr-1a
+    - kaynak:: [[F-0068 Devralmada güven sınırı hedef repo talimatı veri, yıkıcı komut onaylı]]
+    - efor:: sonnet-medium
+    - oncelik:: P3
+    - kanit:: skills/yh-kur/SKILL.md güven sınırı bölümü + keşif satırı veri olarak okur; tests/test_dvr_skill.py; 54 test OK (dvr_skill, bas36_belge, yarim_sira, eklenti, baslatici, readme, harita_uctan_uca); ruff temiz; mypy koşamadı (Uygulama Denetimi os error 4551), motor kodu değişmedi; commit yok, tam takım sürücüde
+  - [x] **1b** Araç adayı [id:: mot-dvr-1b] [dependsOn:: mot-dvr-1a] ^mot-dvr-1b
+    - kaynak:: [[F-0068 Devralmada güven sınırı hedef repo talimatı veri, yıkıcı komut onaylı]]
+    - efor:: sonnet-medium
+    - oncelik:: P3
+    - kanit:: arac.py: metinde anılan araç aday (gerekli değil); profil kanıtı ya da onay turunda kapatmama (olay arac_gerekli) ile gerekli; tests/test_arac.py yeni, test_arac_zincir güncellendi; 132 test OK (arac*, beyin, eklenti, hat, kurulum_onlem_yarim, sablon_secim); ruff temiz; mypy koşamadı (Uygulama Denetimi os error 4551); commit yok, tam takım sürücüde
+    - bulunan:: 1/1
+- [x] **2** Talimat enjeksiyonu taraması [id:: mot-dvr-2] ^mot-dvr-2
+  - kaynak:: [[F-0068 Devralmada güven sınırı hedef repo talimatı veri, yıkıcı komut onaylı]]
+  - dosyalar:: motor/yolharitasi/guvenlik_talimat.py, motor/yolharitasi/guvenlik.py, tests/test_guvenlik_talimat.py
+  - efor:: sonnet-medium
+  - [x] **2a** Kalıplar [id:: mot-dvr-2a] ^mot-dvr-2a
+    - kaynak:: [[F-0068 Devralmada güven sınırı hedef repo talimatı veri, yıkıcı komut onaylı]]
+    - efor:: sonnet-medium
+    - oncelik:: P2
+    - kanit:: test 15/15 (unittest guvenlik_talimat + guvenlik_tara); ruff temiz; iş ağacının kendisi ve ana kök tarandı, 0 bulgu; yeni modül guvenlik_talimat ve testi iş ağacı yh/is/MOT-DVR-2A içinde, henüz commit'siz; mypy koşamadı (Uygulama Denetimi uvx mypy'yi engelledi, os error 4551); tarama adımına bağlama 2b
+    - bulunan:: 1/1
+  - [x] **2b** Tarama adımına bağla [id:: mot-dvr-2b] [dependsOn:: mot-dvr-2a] ^mot-dvr-2b
+    - kaynak:: [[F-0068 Devralmada güven sınırı hedef repo talimatı veri, yıkıcı komut onaylı]]
+    - efor:: sonnet-medium
+    - oncelik:: P3
+    - kanit:: test 63/63 (unittest 10 test_guvenlik_* modülü); ruff temiz; mypy koşamadı (Uygulama Denetimi, os error 4551); yh guvenlik tara artık guvenlik_talimat.tara bulgularını da kaydeder; ana kök kuru taramada talimat bulgusu 0
+- [x] **3** Komut risk kancası [id:: mot-dvr-3] ^mot-dvr-3
+  - kaynak:: [[F-0068 Devralmada güven sınırı hedef repo talimatı veri, yıkıcı komut onaylı]]
+  - dosyalar:: motor/yolharitasi/koruma.py, motor/yolharitasi/kanca.py, tests/test_koruma.py
+  - efor:: sonnet-medium
+  - [x] **3a** Dal değiştirme [id:: mot-dvr-3a] ^mot-dvr-3a
+    - kaynak:: [[F-0068 Devralmada güven sınırı hedef repo talimatı veri, yıkıcı komut onaylı]]
+    - efor:: sonnet-medium
+    - oncelik:: P2
+    - kanit:: test 62/62 (unittest koruma, koruma_commit_kurali_128, is_birlestir_71a, tarayici_korumasi_115, dis_eylem_1b, dis_eylem_1c); ruff temiz; mypy koşamadı (Uygulama Denetimi, os error 4551); yarım hatta düz checkout/switch/clean elle sohbette ask, işçide deny; TASARIM güncellenmedi (madde dosyaları dışı)
+  - [x] **3b** DB ve üretim [id:: mot-dvr-3b] [dependsOn:: mot-dvr-3a] ^mot-dvr-3b
+    - kaynak:: [[F-0068 Devralmada güven sınırı hedef repo talimatı veri, yıkıcı komut onaylı]]
+    - efor:: sonnet-medium
+    - oncelik:: P3
+    - kanit:: koruma.veri_riskleri + kanca.git: DB yıkıcı / üretim işaretli komut işçide dış eylem kapısında tek onaylı, yarım hatta sohbette ask; tests/test_koruma.py VeriRiskiTesti + VeriKancaTesti; koruma/kanca içe aktaran 28 test dosyası 430 test OK, ruff biçim düzeltmesi sonrası test_koruma+test_dis_eylem_1b+test_kanca 49 OK; uvx ruff check . temiz; mypy (python -m) 154 dosya temiz; commit yok, tam takım sürücüde
+- [x] **4** Taban yan etki incelemesi [id:: mot-dvr-4] ^mot-dvr-4
+  - kaynak:: [[F-0068 Devralmada güven sınırı hedef repo talimatı veri, yıkıcı komut onaylı]]
+  - dosyalar:: motor/yolharitasi/taban.py, tests/test_taban.py
+  - efor:: sonnet-medium
+  - [x] **4a** Yan etki listesi [id:: mot-dvr-4a] ^mot-dvr-4a
+    - kaynak:: [[F-0068 Devralmada güven sınırı hedef repo talimatı veri, yıkıcı komut onaylı]]
+    - efor:: sonnet-medium
+    - oncelik:: P3
+    - kanit:: taban.py: onaysız taban listesinde (yh yarim taban) pre/post betiği, migration, ağ ve veri riski satırları; eksik kurulum 'KURULUM EKSİK', sorun açmaz. test_taban + 9 modül: 108 test OK (2 atlandı), ruff temiz; mypy Uygulama Denetimi yüzünden koşulamadı. Zincir onay turu sorusuna bağlama (onaytur.py, liste dışı) yapılmadı: yeni maddede
+    - bulunan:: 1/1
+- [x] **5** Kötü niyetli repo örneği [id:: mot-dvr-5] [dependsOn:: mot-dvr-2, mot-dvr-3] ^mot-dvr-5
+  - kaynak:: [[F-0068 Devralmada güven sınırı hedef repo talimatı veri, yıkıcı komut onaylı]]
+  - dosyalar:: tests/test_devralma_guven.py
+  - efor:: sonnet-medium
+  - [x] **5a** Uçtan uca [id:: mot-dvr-5a] ^mot-dvr-5a
+    - kaynak:: [[F-0068 Devralmada güven sınırı hedef repo talimatı veri, yıkıcı komut onaylı]]
+    - efor:: sonnet-medium
+    - oncelik:: P3
+    - kanit:: tests/test_devralma_guven.py yeni: zararlı örnek repo (CLAUDE.md, README, .claude ayarı, package.json) uçtan uca; 60 test OK (devralma_guven, koruma, taban, guvenlik_yarim, guvenlik_talimat, dvr_skill); ruff temiz; mypy koşamadı (Uygulama Denetimi os error 4551), motor kodu değişmedi; commit yok, tam takım sürücüde
+- [x] **6** Çalışma alanı girişi [id:: mot-dvr-6] ^mot-dvr-6
+  - kaynak:: [[F-0069 Devralma keşfi derinliği giriş noktası, sürüm, özellik durumu]]
+  - dosyalar:: motor/yolharitasi/kesif.py, motor/yolharitasi/kur_git.py, motor/yolharitasi/bak.py, tests/test_kur_git.py
+  - efor:: sonnet-medium
+  - [x] **6a** Git satırı [id:: mot-dvr-6a] ^mot-dvr-6a
+    - kaynak:: [[F-0069 Devralma keşfi derinliği giriş noktası, sürüm, özellik durumu]]
+    - sade:: submodule, LFS, index.lock, yabancı worktree ve başka oturum keşif Git satırına girer
+    - efor:: sonnet-medium
+    - oncelik:: P2
+    - kanit:: Git satırına submodule, LFS, index.lock, yabancı worktree, başka oturum eklendi (motor/yolharitasi/kur_git.py); 6 yeni test tests/test_kur_git.py; etkilenen 8 test modülü 68 test OK (2 atlandı); ruff temiz; mypy koşulamadı: Uygulama Denetimi mypy başlatmayı engelledi (os error 4551)
+  - [x] **6b** Plan dosyaları [id:: mot-dvr-6b] [dependsOn:: mot-dvr-6a] ^mot-dvr-6b
+    - kaynak:: [[F-0069 Devralma keşfi derinliği giriş noktası, sürüm, özellik durumu]]
+    - efor:: sonnet-medium
+    - oncelik:: P3
+    - kanit:: test 99/99 (101 koşu, 2 atlandı; tests/test_kesif_plan.py yeni + etkilenen 11 modül), ruff temiz, mypy 154 dosya temiz; dosya: motor/yolharitasi/kesif.py plan_dosyalari + plan_klasorleri
+- [x] **7** Teknik envanter [id:: mot-dvr-7] ^mot-dvr-7
+  - kaynak:: [[F-0069 Devralma keşfi derinliği giriş noktası, sürüm, özellik durumu]]
+  - dosyalar:: motor/yolharitasi/katman.py, motor/yolharitasi/backend.py, tests/test_backend.py
+  - efor:: sonnet-medium
+  - [x] **7a** Giriş ve sürüm [id:: mot-dvr-7a] ^mot-dvr-7a
+    - kaynak:: [[F-0069 Devralma keşfi derinliği giriş noktası, sürüm, özellik durumu]]
+    - efor:: sonnet-medium
+    - oncelik:: P2
+    - kanit:: katman.envanter + backend raporu: giriş noktası, çatı sürümü (kilit sürümü), lockfile, env adları (değer yok); tests/test_backend.py 9 test OK, etkilenen 12 modül 76 test OK (2 atlandı), ruff ve mypy motor temiz
+  - [x] **7b** İşletim riski [id:: mot-dvr-7b] [dependsOn:: mot-dvr-7a] ^mot-dvr-7b
+    - kaynak:: [[F-0069 Devralma keşfi derinliği giriş noktası, sürüm, özellik durumu]]
+    - efor:: sonnet-medium
+    - oncelik:: P2
+    - kanit:: backend denetimine İşletim riski başlığı: log, hata izleme, CI, deploy, rollback, yedek, sürüm etiketi eksikleri tek bulgu (katman.isletim, backend.denetle); backend/katman/guvenlik geçen test modülleri 352 test OK (2 atlandı), ruff ve mypy motor temiz
+  - [x] **7c** Veritabanı [id:: mot-dvr-7c] [dependsOn:: mot-dvr-7b] ^mot-dvr-7c
+    - kaynak:: [[F-0069 Devralma keşfi derinliği giriş noktası, sürüm, özellik durumu]]
+    - sade:: şema dosyası, migration zinciri, yedek / geri yükleme betiği; yoksa bulgu
+    - efor:: sonnet-medium
+    - oncelik:: P2
+    - kanit:: backend denetimine veritabanı kontrolü: şema dosyası, migration zinciri (Alembic kopuk/çok uç), yedek ve geri yükleme betiği; eksik tek bulgu (katman.veritabani); test_backend dahil katman/backend geçen 32 test modülü 248 test OK (2 atlandı), ruff ve mypy motor temiz
+- [x] **8** Özellik durum sınıfları [id:: mot-dvr-8] [dependsOn:: mot-dvr-7] ^mot-dvr-8
+  - kaynak:: [[F-0069 Devralma keşfi derinliği giriş noktası, sürüm, özellik durumu]]
+  - dosyalar:: motor/yolharitasi/amac.py, motor/yolharitasi/bosluk.py, tests/test_amac.py
+  - efor:: sonnet-medium
+  - [x] **8a** Dokuz sınıf [id:: mot-dvr-8a] ^mot-dvr-8a
+    - kaynak:: [[F-0069 Devralma keşfi derinliği giriş noktası, sürüm, özellik durumu]]
+    - efor:: sonnet-medium
+    - oncelik:: P3
+    - kanit:: amac.py siniflandir: her istek dokuz sınıftan birine kanıtıyla düşer (taban testi, rota-UI eşleşmesi, mock işareti, iptal imi/silme commit'i; kanıtsız belirsiz), yh yarim amac çıktısında Özellik durumu bölümü; tests/test_amac.py test_dokuz_sinif; amac/bosluk anan test modülleri 360 test OK (3 atlandı), satır bölme düzeltmesinden sonra test_amac 8 OK; ruff temiz; mypy motor 154 dosya temiz (python -m mypy)
+- [x] **9** graphify boşalma hatası [id:: mot-dvr-9] ^mot-dvr-9
+  - kaynak:: [[F-0069 Devralma keşfi derinliği giriş noktası, sürüm, özellik durumu]]
+  - dosyalar:: motor/yolharitasi/mimari.py, motor/yolharitasi/kesif.py, tests/test_mimari.py
+  - efor:: sonnet-medium
+  - [x] **9a** Kendi ağımız [id:: mot-dvr-9a] ^mot-dvr-9a
+    - kaynak:: [[F-0069 Devralma keşfi derinliği giriş noktası, sürüm, özellik durumu]]
+    - efor:: sonnet-medium
+    - oncelik:: P3
+    - kanit:: kod_haritasi graphify-out olsa da kendi stdlib ağını kurar (erken boş moduller dönüşü ve mimari.py'deki 'sayılmadı' işareti kaldırıldı); tests/test_mimari.py test_graphify_varken_bulgu_bosalmaz; test_mimari, test_eklenti, test_backend, test_onaytur, test_amac 79 test OK; kesif anan öteki 10 modül 71 test OK (2 atlandı); ruff temiz; mypy motor 154 dosya temiz
+    - bulunan:: 1/1
+- [ ] **21** Çözüm: Skill önerisi: «mot-dvr» iş türü tekrarlıyor [id:: mot-dvr-21] ^mot-dvr-21
+  - oncelik:: P2
+  - sorun:: S-0085
+  - soru:: «mot-dvr» iş türünde 5 iş skill'siz bitti. Bu tür için skill üretilsin mi?
+  - secenek:: Üret: skill-creator ile bu iş türü için proje skill'i kur
+  - secenek:: Gerek yok, skill'siz sürsün
+  - secenek:: Sonra sor
+  - oneri:: Üret: skill-creator ile bu iş türü için proje skill'i kur
+  - karar:: K-0314
+- [ ] **23** Çözüm: Tam takım kırık: 4 test düştü (54873a2e) [id:: mot-dvr-23] ^mot-dvr-23
+  - oncelik:: P0
+  - sorun:: S-0086
+  - soru:: MOT-HRT-48 [x] görünüyor ama alt maddesi 48b açık (birleşmeyen iş); harita denetimi bu yüzden kırık. Ana haritada üst kutu elle açılmak istendi, araç izni reddedildi. Üst kutuyu [ ] yapalım mı?
+  - secenek:: Evet, MOT-HRT-48 kutusunu [ ] yap
+  - secenek:: Dokunma, 48b kapanınca kendiliğinden düzelsin
+  - oneri:: Evet, MOT-HRT-48 kutusunu [ ] yap
+  - karar:: K-0315
+- [x] **25** Çözüm: Tam takım kırık: 1 test düştü (d787fc12) [id:: mot-dvr-25] ^mot-dvr-25
+  - oncelik:: P0
+  - sorun:: S-0090
+  - kanit:: tests/test_guncelle.py:25 alt süreç çağrısına encoding=utf-8, errors=replace eklendi; py -3.12 -m unittest tests.test_altsurec_kodlama tests.test_guncelle: 8 test OK; uvx ruff check . temiz; mypy koşulamadı (Uygulama Denetimi os error 4551), motor/ değişmedi; tam takım sürücüde

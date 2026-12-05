@@ -5,11 +5,13 @@ import shutil
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 from tests.canli import jsonl_oku, kasa_kopyala
 from tests.ornek import KasaTesti
-from yolharitasi import devir, islem, olay, suzgec
+from yolharitasi import devir, islem, olay, onaytur, suzgec, taban, zincir
 from yolharitasi.ayar import yukle
+from yolharitasi.dosya import gecici_sil
 
 KOK = Path(__file__).resolve().parent.parent
 
@@ -150,7 +152,39 @@ class GercekOlaylarTesti(unittest.TestCase):
             kanit = str([x for x in kayitlar if x["olay"] == "bitti"][-1].get("kanit", ""))[:60]
             self.assertTrue(f"· kanıt {kanit}" in satir(k, "Biten"), (kanit, satir(k, "Biten")))
         finally:
-            shutil.rmtree(d, ignore_errors=True)
+            gecici_sil(d)
+
+
+class BilinmeyenTesti(KasaTesti):
+    """MOT-DVR-12a: adımların yazdığı bilinmeyenler kayda geçer, devir kartında ve onay turunda listelenir."""
+
+    def test_kayit(self) -> None:
+        cikti = "## Rapor\n- bilinmeyen: giriş noktası\nbilinmeyen:  sürümler \n- bilinmeyen: giriş noktası\n"
+        zincir.kaydet(self.ayar, "MOT-BAS-10a", "g", cikti + "bilinmeyen bağımlılık: x\nbilinmeyen:\n")
+        self.assertEqual(zincir.oku(self.ayar)["adimlar"]["MOT-BAS-10a"]["bilinmeyen"], ["giriş noktası", "sürümler"])
+        zincir.kaydet(self.ayar, "MOT-BAS-10a", "onay turu K-0001", "cevap")
+        self.assertEqual(len(zincir.bilinmeyenler(self.ayar)), 2, "cevap kaydı bilinmeyeni silmez")
+        zincir.kaydet(self.ayar, "MOT-BAS-10a", "g", "temiz")
+        self.assertNotIn("bilinmeyen", zincir.oku(self.ayar)["adimlar"]["MOT-BAS-10a"])
+        self.assertEqual(zincir.bilinmeyenler(self.ayar), [])
+
+    def test_devir_karti(self) -> None:
+        self.assertEqual(satir(devir.kart(self.ayar, yaz=False), "Meçhul"), "")
+        zincir.kaydet(self.ayar, "MOT-BAS-10b", "g", "bilinmeyen: c\nbilinmeyen: d")
+        zincir.kaydet(self.ayar, "MOT-BAS-10a", "g", "bilinmeyen: a\nbilinmeyen: b")
+        s = satir(devir.kart(self.ayar, yaz=False), "Meçhul")
+        self.assertTrue(s.startswith("4 bilinmeyen: a; b; c (+1"), s)
+
+    def test_taban_kosunca_duser(self) -> None:
+        zincir.kaydet(self.ayar, "MOT-BAS-2b", "g", f"bilinmeyen: {zincir.TABAN_YOK}: x\nbilinmeyen: y")
+        with mock.patch.object(taban, "oku", return_value={"sonuc": "gecti"}):
+            self.assertEqual(zincir.bilinmeyenler(self.ayar), [("MOT-BAS-2b", "y")])
+
+    def test_onay_turu_metni(self) -> None:
+        konu = [("a", {"konu": "amac", "soru": "Amaç bu mu?"})]
+        metin = onaytur._metin(konu, ["giriş noktası", "sürümler"])
+        self.assertTrue(metin.endswith("Bilinmeyenler (cevap istemez): giriş noktası; sürümler"), metin)
+        self.assertNotIn("Bilinmeyenler", onaytur._metin(konu))
 
 
 if __name__ == "__main__":

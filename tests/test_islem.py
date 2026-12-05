@@ -8,6 +8,7 @@ from pathlib import Path
 
 from tests.ornek import KasaTesti
 from yolharitasi import islem, olay
+from yolharitasi.dosya import gecici_sil
 from yolharitasi.hata import YhHata
 from yolharitasi.kanit import _sha_gecerli, denetle
 
@@ -139,7 +140,7 @@ class BaslaBittiTesti(KasaTesti):
     def test_baska_depo_commit_kaniti(self) -> None:
         diger = self.kok.parent / "diger-depo"
         diger.mkdir()
-        self.addCleanup(shutil.rmtree, diger, True)
+        self.addCleanup(gecici_sil, diger)
 
         def git(*a: str) -> str:
             return subprocess.run(["git", "-C", str(diger), *a], capture_output=True, text=True,

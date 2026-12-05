@@ -4,7 +4,6 @@ import io
 import json
 import os
 import re
-import shutil
 import sys
 import tempfile
 import unittest
@@ -15,6 +14,7 @@ from unittest import mock
 from tests.ornek import KasaTesti
 from yolharitasi import beyin, islem, kanca, kesif, saglik
 from yolharitasi.cli import kaynak_bolumu
+from yolharitasi.dosya import gecici_sil
 
 KOK = Path(__file__).resolve().parent.parent
 
@@ -46,14 +46,14 @@ class KesifTesti(unittest.TestCase):
 
     def tearDown(self) -> None:
         self.ortam.stop()
-        shutil.rmtree(self.d, ignore_errors=True)
+        gecici_sil(self.d)
 
     def test_kesif_projeye_yazmaz(self) -> None:
         once = agac(self.proje)
         ozet = kesif.kesif(self.proje)
         self.assertEqual(agac(self.proje), once, "keşif projeye hiçbir dosya yazmadı")
         self.assertLessEqual(len(ozet.encode("utf-8")), 3072)
-        for parca in ("**Kimlik:**", "Python", "açık kutucuk 2", "TODO/FIXME 1", "CLAUDE.md", ".env", "ROADMAP.md"):
+        for parca in ("**Kimlik:**", "Python", "açık kutucuk 2", "TODO/FIXME/HACK 1", "CLAUDE.md", ".env", "ROADMAP.md"):
             self.assertIn(parca, ozet)
         self.assertNotIn("GIZLI=1", ozet, "gizli dosyanın içeriği okunmaz")
         self.assertTrue((self.ev / ".yolharitasi" / "onbellek" / "yarım_proje" / "kesif.json").is_file())
@@ -140,7 +140,7 @@ class SaglikTesti(KasaTesti):
 
     def test_ctx_yamasi_denetimi(self) -> None:
         ev = Path(tempfile.mkdtemp(prefix="yh-ev-"))
-        self.addCleanup(shutil.rmtree, ev, True)
+        self.addCleanup(gecici_sil, ev)
         self.assertEqual(saglik.ctx_yamasi(ev), [], "eklenti yoksa uyarı yok")
         r = ev / ".claude" / "plugins" / "cache" / "context-mode" / "context-mode" / "1.0.1" / "hooks" / "core" / "routing.mjs"
         r.parent.mkdir(parents=True)

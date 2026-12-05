@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import contextlib
 import io
-import shutil
 import tempfile
 import unittest
 from pathlib import Path
@@ -12,6 +11,7 @@ from pathlib import Path
 from yolharitasi import hat, islem, kurulum
 from yolharitasi.ayar import yukle
 from yolharitasi.cli import main
+from yolharitasi.dosya import gecici_sil
 from yolharitasi.harita import Harita
 from yolharitasi.hata import YhHata
 
@@ -19,7 +19,7 @@ from yolharitasi.hata import YhHata
 class VarsayilanAlanTesti(unittest.TestCase):
     def setUp(self) -> None:
         self.d = Path(tempfile.mkdtemp(prefix="yh-hat-alan-"))
-        self.addCleanup(shutil.rmtree, self.d, True)
+        self.addCleanup(gecici_sil, self.d)
         self.kok = self.d / "proje"
         self.kok.mkdir()
         kurulum.init(self.kok, "Sayaç", "SAY")

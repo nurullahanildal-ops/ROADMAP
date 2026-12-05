@@ -93,3 +93,18 @@ Amaç: Kendi harita: VS Code panelinde (yoksa tarayıcıda) kokpit + yol; nerede
   - oncelik:: P0
   - sorun:: S-0041
   - kanit:: test 2/2 yeni test_gonder_uctan_uca (geçici depo + yerel çıplak uzak: commit, birleştir, özel depo aç, push sırayla; gizli dosya uzağa gitmez; birleşmeden push kapalı); tam takım 1157 koşuldu, 2 hata önceden var (test_bekci, test_kasa_temiz K-0124); ruff + mypy temiz; dosya: tests/test_gonder_uctan_uca.py
+- [/] **51** Çözüm: Skill önerisi: «mot-hrt» iş türü tekrarlıyor [id:: mot-hrt-51] ^mot-hrt-51
+  - oncelik:: P2
+  - sorun:: S-0082
+  - soru:: «mot-hrt» iş türünde 5 iş skill'siz bitti. Bu tür için skill üretilsin mi?
+  - secenek:: Üret: skill-creator ile bu iş türü için proje skill'i kur
+  - secenek:: Gerek yok, skill'siz sürsün
+  - secenek:: Sonra sor
+  - oneri:: Üret: skill-creator ile bu iş türü için proje skill'i kur
+  - karar:: K-0307
+  - bulunan:: 0/1
+- [x] **52** Çözüm: Tam takım kırık: 2 test düştü (00e2c781) [id:: mot-hrt-52] ^mot-hrt-52
+  - oncelik:: P0
+  - sorun:: S-0087
+  - kanit:: test 33/33 (34 koştu, 1 atlandı: test_altsurec_kodlama, test_surum_kanca, test_yarim_hepsi, test_dogrula); uvx ruff check . temiz; mypy Uygulama Denetimi'ne takıldı (motor kodu değişmedi). Kodlama testi: iki test dosyasına encoding eklendi. Harita testi: 00e2c781 kopyasında 'üst madde [x] ama açık çocuğu var: MOT-HRT-48' yeniden üretildi, güncel haritada dogrula 0 hata; kök neden yeni madde olarak açıldı
+  - bulunan:: 1/1

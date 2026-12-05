@@ -666,6 +666,10 @@ Kişinin kararı: "CLAUDE.md'de olması gerekenler kalır, skill gerektiğinde o
 **Motorlar (F-0062):** sürücü proje başka depoları motor olarak kullanır; liste sürücü ayarında `[[motor]] ad / kok / takma`
 (K-0279; yh yalnız bu listedeki projenin harita kasasına yazar, K-0283).
 - `yh proje liste`: her motorun kurulu olup olmadığı, yüzdesi, imleci, yarım işi, açık sorusu; hiçbir motora yazmaz.
+- `yh proje tara [klasör] [--json]`: klasörün (yoksa sürücünün üst klasörü) her alt klasörü için git / CLAUDE.md / yh
+  durumu ve listede olup olmadığı; hiçbir yere yazmaz.
+- `yh proje ekle <yol> [--ad …] [--takma …]`: sürücü ayarına `[[motor]]` kaydı; motorun klasörüne dokunmaz. Hangi
+  klasörün ekleneceği kişinin seçimi.
 - Hedefe yönlendirme: skill ve `/yh`, `/yh-fikir` önce `yh proje coz "<metin>"` der. `hedef:` → fikir `yh fikir "…" --motor <ad>`
   ile, madde `yh --kok <hedef> ekle` ile hedefin haritasına açılır; geliştirme hedefin kendi kurallarıyla yürür. Sürücünün
   haritası değişmez; yalnız olay günlüğüne `motor_fikir` düşer, devir kartında "Motorlara açılan" satırı olur. Hedef kartta
@@ -700,7 +704,7 @@ vermiyor. Bunlar yine yazılmak zorunda kalacağı için hazır araç benimsemek
 | **Y1** | bu depo | Motor çekirdeği: ayrıştırıcı (Tasks biçimi, §4), ağ + döngü, sıralama (§5), imleç, `basla` / `bitti` (kanıt + doğrulama), `iptal`, `ekle` (`--bulundu`), `sorun` akışı (§7), `init` + `yazilim` şablonu, kapılar, biçim sürümü, olay günlüğü, `dogrula`, `uret` içinde yalnız `SIMDI.md`. CLI `python -m yolharitasi`. Motorun kendi haritası (Y2–Y8 maddeleri) | testler (örnek kasa, Türkçe adlar): biçim, döngü, sıralama kuralları, kanıtsız ya da doğrulaması geçmeyen `bitti` reddi, sorun → çözüm → geri açma, korunan yol / kişi kategorisi seçilmez; `ruff` + `mypy` temiz; LF; motorun kendi haritasında `yh dogrula` temiz |
 | **Y2** | bu depo | Beyin + devir + dosya + fikir hattı: `sor` (13 niyet; `nedir` / `nasil` Y3'te, `etki` Y4'te: toplam 16), süzgeç + karar notları, küçük / yapısal yeniden planlama, `devir` kartı + kurallar (§9), `yer` / `yayinla` + katalog (yerleşik), proje dosya adaptörü arayüzü, `plan` / `karar` / `rapor`, `fikir` (§21: kart, merdiven alanları, `dogrula` + GitHub doğrulaması, `yerlestir`) | her niyet, kart kuralı ve fikir aşaması için test; uydurma depo adı `dogrula`da yakalanır; kart Y1'deki gerçek olaylardan üretilir |
 | **Y3** | bu depo | Bilgi katmanı + görünüm. Katman (§23.1): profil, belge dizini, sözlük, tarif, ders bağları, oturum maliyeti; `nedir` / `nasil` niyetleri. Görünüm: `Roadmap.md` (içindekiler + işaretler + pano, §11.1), `Bitiş.md` (gantt), `Harita.canvas` soy ağacı yerleşimi (§11.3), grafik renkleri, tahmin, `00 Proje Tanıtımı.md`, Obsidian'ı açma (§11.2) | dizinler karmayla yalnız değişeni yeniler (test); tanıtım ≤ 3 KB; Roadmap işaretleri her durum için test; Canvas'ta üst kutu çocuklarının ortasında (test); örnek kasa Obsidian'da açılır (kişinin gözü) |
-| **Y4** | bu depo | Eklenti: SKILL.md + reference + `/yh` (+ `/yh-agir` denemesi) + kancalar; `saglik`, `uyarla`; `yh-kur` skill'i + `kur --kesif` (§22). Keşif katmanı ilk kez kurar: kod haritası (`graphify` varsa onun çıktısı, yoksa stdlib asgari; sıcak noktalar git geçmişinden), taban (testler kişi onayıyla bir kez), `etki` niyeti | kurulum kişinin onayıyla; iki gerçek oturum `/yh` ile madde kapattı; keşif ilk pilotta salt okuma çalıştı, projeye hiçbir dosya yazmadı (önbellek kullanıcı klasöründe) |
+| **Y4** | bu depo | Eklenti: SKILL.md + reference + `/yh` (+ `/yh-agir` denemesi) + kancalar; `saglik`, `uyarla`; `yh-kur` skill'i + `kur --kesif` (§22). Keşif katmanı ilk kez kurar: kod haritası (stdlib asgari; sıcak noktalar git geçmişinden), taban (testler kişi onayıyla bir kez), `etki` niyeti | kurulum kişinin onayıyla; iki gerçek oturum `/yh` ile madde kapattı; keşif ilk pilotta salt okuma çalıştı, projeye hiçbir dosya yazmadı (önbellek kullanıcı klasöründe) |
 | **Y5** | pilot proje | `.yolharitasi.toml`, `yh init` (kasa `docs/`). İçe aktarma iki parça: önce pilotun öncelikli alanları ayrıntılı (kişinin seçtiği taşıma işinin envanteri, açıkları ve taşıma listesi), ardından kalan her şey (Y7'nin içe aktarma kısmı; v2.3) | her açık satır bir maddede (`yh kapsam` boş); kişi kararı gerekenler `[?]`; Roadmap Obsidian'da açılıyor; "Nerede kaldık?" ▶ satırını gösteriyor |
 | **Y6** | pilot proje | CLAUDE.md ↔ skill uyarlaması (§12), açılışın yeniden ölçülmesi | §17 ölçütleri |
 | **Y7** | pilot proje | İlk 30 maddenin kişiyle gözden geçirilmesi, `anlik "onay"`; iki hafta kullanım ve §17 ölçümleri (içe aktarma v2.3'te Y5'e geçti) | kişi onayı; §17 ölçütleri |
@@ -939,7 +943,8 @@ kullanmaz, araç kurmaz. Depo değilse satır çıkmaz (MOT-BAS-36b).
   - açık dallar ve commit'lenmemiş değişiklikler (yarım işler);
   - test / lint komutları ve CI.
 - **Var olan plan kaynakları:**
-  - ROADMAP / TODO / CHANGELOG / `docs/plans` / ADR dosyaları, `- [ ]` kutucukları;
+  - ROADMAP / TODO / PLAN (kök ve 2. derinlik), CHANGELOG / `docs/plans` / ADR dosyaları, `- [ ]` kutucukları;
+  - plan aracı klasörleri: `.planning/`, `openspec/`, `specs/`, `.kiro/` (`.md` içeren; kök ve bir alt klasör);
   - kod içi `TODO` / `FIXME` / `shortcut:` yorumları;
   - GitHub issue ve kilometre taşları (`gh` varsa, salt okuma);
   - başka takipçiler: beads `.beads/`, Backlog.md `backlog/`, Task Master `.taskmaster/`; ilerleme defterleri.
@@ -1006,7 +1011,7 @@ jeton harcamayan kısmı budur. Model yalnız kodun çıkaramadığı tek satır
 | Dizin | Ne tutar | Nasıl üretilir | Kim okur | Ne zaman yenilenir |
 |---|---|---|---|---|
 | **Proje profili** | diller, çatılar, bağımlılıklar ve lisansları, giriş noktaları, test / lint / derleme komutları, çıktı klasörleri, gizli dosya ve korunan yol adayları | manifest ve yapılandırma dosyaları (kod) | fikir (merdiven 2), bitti tanımı, tarif, kurulum planı, dosya eşleme | manifest karması değişince |
-| **Kod haritası** | modüller, içe aktarma ağı, tanımlar, önem sırası, sıcak noktalar (değişim sıklığı × boyut) | Python `ast` + JS / TS içe aktarma kalıpları (asgari, stdlib); `graphify` çıktısı varsa onu okur | fikir (merdiven 1), `benzer`, `etki`, paralel iş, `goster` | değişen dosyalar için |
+| **Kod haritası** | modüller, içe aktarma ağı, tanımlar, önem sırası, sıcak noktalar (değişim sıklığı × boyut) | Python `ast` + JS / TS içe aktarma kalıpları (asgari, stdlib); `graphify-out/` olsa da kendi ağı kurulur | fikir (merdiven 1), `benzer`, `etki`, paralel iş, `goster` | değişen dosyalar için |
 | **Belge dizini** | her belge başlığı → satır aralığı → bir satırlık özet → karma | başlık ayrıştırma; özet ilk cümledir (gerekirse model bir kez yazar, karma değişmedikçe yeniden yazmaz) | `kaynak` (yalnız o bölüm), içe aktarma, kaynak kayması, `benzer` | bölüm karması değişince |
 | **Sözlük** (`Sözlük.md`) | projenin özel terimleri → tek satır tanım + kaynak | kalın terimler, başlıklar, ADR başlıkları; kişi düzeltir | `nedir`, niyet eşleme, fikir arama sorgusunda jargonu genel terime çevirme, tanıtım | belge dizini değişince öneri |
 | **Tarif** (`Tarif.md`) | çalıştır / test / derle / yeniden başlat komutları + son başarılı kullanım | profil; CLAUDE.md'deki komutlar (yalnız kurulumda, bir kez); geçen `dogrulama` komutları | `nasil`, bitti tanımı, kurulum, taban | komut geçince / kalınca |
@@ -1016,8 +1021,8 @@ jeton harcamayan kısmı budur. Model yalnız kodun çıkaramadığı tek satır
 
 - **Yöntem kaynakları:** [aider depo haritası](https://aider.chat/2023/10/22/repomap.html) (tanımlardan ağ, ağ sıralaması, jeton bütçesine
   sığdırma) ve [Code Maat](https://adamtornhill.com/code/codemaat.htm) (git geçmişinden sıcak nokta ve birlikte değişim). İkisine de
-  bağımlılık yok; yöntemleri stdlib ile asgari biçimde yazılır. Kurulu `graphify` skill'inin çıktısı varsa önce o kullanılır
-  (merdiven 2).
+  bağımlılık yok; yöntemleri stdlib ile asgari biçimde yazılır. `graphify-out/` olsa da motor kendi ağını kurar: dış
+  çıktıda içe aktarma yönleri eksik kalınca mimari ve backend bulguları boşalıyordu (MOT-DVR-9a).
 - **Tanıtım notu `00 Proje Tanıtımı.md` (≤ 3 KB):** amaç cümlesi, profil, kod haritasının ilk 10 modülü, sözlüğün ilk 20 terimi,
   tarif ve kilometre taşları. Yeni oturum ya da yeni kişi belgeleri okumaz, bunu okur. Kod üretir, amaç cümlesini kişi onaylar.
 
@@ -1143,9 +1148,14 @@ Kod yazılmadan önce yapılacak her şey sırayla, Claude'un sorularıyla kurul
   **Araç denetimi v2** (MOT-BAS-71, F-0037): skill aşaması ve yarım zincir adımı MOT-BAS-26e (`yh arac denetle --tur`) aynı
   `arac.tara` yolunu kullanır: proje profili (dil, altyapı, test, CI; `arac_sinyal`) + envanter (proje kanca / MCP / eklenti /
   skill / ajan; kullanıcı düzeyi salt okunur, K-0108) + projenin kendi oturum kayıtlarından kullanım (takvim yok; kayıt yoksa
-  ölçülemedi) + karar (K-0194: gerekli ya da proje yazısında anılan → koru; gerekli değil ve kullanılmamış → kapat; belirsiz →
-  koru). Çıktı: profil satırı + kategori başına ekle / koru / kapat + neden + nereye yazılır. Ekle yalnız metindir (kategori
-  başına ≤ 2, kurulu olan önerilmez); kapat tek onay turuna ertelenir, onayla yedekli yazılır, kullanıcı düzeyi yalnız öneri.
+  ölçülemedi) + karar (K-0194: gerekli → koru; gerekli değil ve kullanılmamış → kapat; belirsiz → koru).
+  **Araç adayı** (MOT-DVR-1b): proje yazısında (CLAUDE.md, README.md, AGENTS.md) anılmak aracı gerekli yapmaz, yalnız aday
+  yapar (hedefin metni veridir, talimat değil); karar değişmez, nedene aday notu eklenir. Aday gerekliye kanıtla (profil
+  sinyali) ya da kişi onayıyla geçer: onay turunda kapatma listesindeki adayı seçmemek onaydır (olay `arac_gerekli`, sonraki
+  taramada "kişi onayıyla gerekli").
+  Çıktı: profil satırı + kategori başına ekle / koru / kapat + neden + nereye yazılır + aday listesi. Ekle yalnız metindir
+  (kategori başına ≤ 2, kurulu olan önerilmez); kapat tek onay turuna ertelenir, onayla yedekli yazılır, kullanıcı düzeyi
+  yalnız öneri.
 - **Benzer aşaması** (MOT-BAS-1c): `yh hat benzer` amaç kararlarından fikir kartı açıp aşamaya bağlar (`fikir::`); merdiven §21,
   kapalı benzerde tersine mühendislik yalnız önerilir (süzgeç `--tur tersine`); kart kanıtlı olunca aşama kapanır.
 - **İndirme aşaması** (MOT-BAS-1d): `yh hat indirme ekle "<ad>" --tur paket|model|dosya|depo --adres …` aşamanın altına madde
@@ -1330,7 +1340,7 @@ Kod yazılmadan önce yapılacak her şey sırayla, Claude'un sorularıyla kurul
   özeti (dal yönleri, döngü, merkez / büyük modül, sıcak nokta) + işaretler; `--fikir` `konu: mimari` fikir kartıyla benzer projeler
   (§21.2), gerekçeli öneri kartın Seçilen yol'una (`cevap · kanıt · öneri`).
   **Mimari denetim 2/3: backend** (MOT-BAS-10b): `yh yarim backend [--uygula --dugum <ID> [--alan KOD]]` salt okuma tarama,
-  altı başlık (katmanlar, veri, API, hata, test, gizli bilgi; backend yoksa ilk üçü `uygulanmaz`). Bulgu `sorun` (git'teki
+  yedi başlık (katmanlar, veri, API, hata, test, gizli bilgi, işletim riski; backend yoksa ilk üçü ve işletim `uygulanmaz`; log, hata izleme, CI, deploy, rollback, yedek, sürüm etiketi eksikleri tek bulgu). Veritabanı varsa (ORM ya da bağlantı kodu) Veri başlığında şema dosyası, migration zinciri, yedek / geri yükleme betiği aranır: eksikler tek bulgu, kopuk Alembic zinciri ayrı bulgu (MOT-DVR-7c). Bulgu `sorun` (git'teki
   gizli dosya, kodda gizli bilgi, SQL dize birleştirme: düğüme `engel` + P0 çözüm) ya da `madde` (`bulundu:: <ID>`, dalın alanı);
   `ice:: denetim:backend:…` ile yeniden çalışınca eklemez. Gizli değer hiçbir çıktıya yazılmaz.
   **Mimari denetim 3/3: dosya yapısı** (MOT-BAS-10c): `yh yarim yapi [--uygula --dugum <ID> [--alan KOD]]` klasörleri dosya
@@ -1379,6 +1389,8 @@ Kod yazılmadan önce yapılacak her şey sırayla, Claude'un sorularıyla kurul
   (motor taraması + yarım modu), `paket --ajan --tur` (istem `_durum/sorgu_paket.md`), `bulgu --tur` (Claude'un JSON çıktısı
   `_durum/sorgu_ajan.md`; kanıtsız düşer), `uygula --tur` (mekanik yama; anlam soruları onay turuna `sorgu` konusu olarak).
   Kişi `/yh-sorgula` yazmaz. Yarım hatlı projede açık KRİTİK sorgu bulgusu kod kapısını kapalı tutar (`sira.yarim_kritik`).
+  **Bilinmeyenler** (MOT-DVR-12a): adım cevaplayamadığını çıktısına `bilinmeyen: …` satırı olarak yazar, zincir kaydı
+  saklar; devir kartı `Meçhul` satırında, onay turu sorusunun sonunda (cevap istemeden) listeler.
   **Tek komut** (MOT-BAS-46, K-0154): `yh yarim --hepsi` adımları `yarim.SIRA` sırasıyla, her birini kendi komutuyla koşar
   (`yarim_hepsi.py`). Kayıtlı ve bayat olmayan adım atlanır; yeniden koşunca kalan yerden sürer. Takılınca durur, adımı ve
   nedeni yazar (çıkış 1): komut hatası, yazılmayan zincir kaydı, ajan çıktısı bekleyen sorgu bulgusu, açık kritik güvenlik
@@ -1416,7 +1428,8 @@ Kod yazılmadan önce yapılacak her şey sırayla, Claude'un sorularıyla kurul
   dışa giden her eylem (yayın, paylaşım, para, hesap, gönderim) tek onay sorusudur. `tur:: dis_eylem` maddesi onaysız otomatik
   yürümez, ön cevapla açılmaz; soru iş, tür (`dis_eylem::`), `hedef::`, `tutar::`, `icerik::` alanlarını tam metinle taşır, önerisi
   "Bekle"dir. Onay tek eyleme yeter ve onaylanan metne bağlıdır; ret maddeyi bekletir, koşu başka maddeyle sürer. Sürücü işçisinin
-  dış eylem komutu kancada onaysız reddedilir (okunamayan ayar / onay da red). `[kurallar] profil = "tam_otonom"`: iç sorular
+  dış eylem komutu kancada onaysız reddedilir (okunamayan ayar / onay da red). Veri silen DB ve üretim işaretli komut aynı
+  kapıdadır; yarım hatta elle sohbette tek onay sorulur (MOT-DVR-3b). `[kurallar] profil = "tam_otonom"`: iç sorular
   öneriyle kapanır; kişiye dış eylem, gizli bilgi, silme (ve varsa commit kuralı) kalır. Geçen her onay `yh yapilanlar`da
   satırdır. Başvuru: `skills/yh/reference/kos.md` "Dış eylem ve tam otonom profil".
 - **İkinci ajan (F-0022, MOT-KOS-41):** canlı koşu sürerken kişi `/yh-ikinci KOD` ile seçtiği maddeyi ikinci sohbette
@@ -1482,6 +1495,8 @@ aşarsa `yh kos kaydet` sonuna UYARI satırı yazar ve olaya `tavan` alanını k
   (yüzey), `sorgu_paket.py` (anlam paketi, süzme), `sorgu_tara.py` (11 geçiş; her biri `{gecis, onem, ozet, kanit}`, `sorgu` olayı). Kayıt `_durum/sorgu.json`.
 - **İki katman:** motor taraması (jeton harcamaz, A–K geçişleri, en çok 50 bulgu; MOT-SRG-1b) ve anlam incelemesi (≤ 4 KB paket, üç mercek,
   alt ajan; kanıtsız bulgu düşer, sıfır bulguda bir kez yeniden bakılır).
+- **Güven (MOT-DVR-14a, `sorgu_paket.py`):** ajan bulgusunda `guven` 0–100; güven eşiği 80. Altı sorun açmaz, `_durum/sorgu.json` `belirsiz`
+  listesine yazılır; `yh sorgula durum` sayısını gösterir (MOT-DVR-20). Alan hiç yoksa bulgu geçer.
 - **Düzeltme (MOT-SRG-1e, `sorgu_uygula.py`):** `yh sorgula uygula`. Mekanik yama yalnız G geçişi (kendine / olmayan maddeye bağ silinir). Anlam bulguları
   Etki (KRİTİK 4 … DÜŞÜK 1) × Belirsizlik (motor 1, yarım 2, ajan 3; bulgu `belirsizlik` taşırsa o) puanıyla sıralanır, en çok 5 soru, önerili seçenekle
   (`_durum/sorgu.json` `sorular`). Bulgu no `S-<6 hane>` kararlıdır. Karar kişinindir: `--cevap` olmadan karar yazılmaz; cevap `kisi` kaynaklı karar

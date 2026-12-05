@@ -45,6 +45,18 @@ class ProjeCozTesti(KasaTesti):
         self.assertEqual(d["durum"], "yok")
         self.assertEqual(d["secenek"], ["Modelleyici", "Ses Motoru", "Kayıp"])
 
+    def test_unsuz_yumusamasi(self) -> None:
+        for metin in ("kayıba yaz", "KAYIBIN haritası", "kayıbı aç", "kayıbında ne var"):
+            d = self._coz(metin)
+            self.assertEqual(d.get("motor"), "Kayıp", metin)
+        for ad, sozcuk in (("ağaç", "ağaca"), ("umut", "umudun"), ("kaynak", "kaynağa"), ("renk", "rengi")):
+            self.assertTrue(proje._gecer_mi([sozcuk], ad), sozcuk)
+
+    def test_yumusama_yalniz_unlu_ekle(self) -> None:
+        for ad, sozcuk in (("kayıp", "kayıb"), ("kayıp", "kayıbda"), ("kayıp", "kayıblar"), ("at", "ada"), ("kaynak", "kaynaga")):
+            self.assertFalse(proje._gecer_mi([sozcuk], ad), sozcuk)
+        self.assertFalse(proje._gecer_mi(["kayıba", "motoru"], "kayıp motoru"))
+
     def test_cok_sozcuklu_ad(self) -> None:
         d = self._coz("ses motoruna karar yaz")
         self.assertEqual(d["motor"], "Ses Motoru")
@@ -192,6 +204,19 @@ class KaynakIziTesti(KasaTesti):
         kart = devir.kart(self.ayar, baglam=10, yaz=False)
         self.assertIn(f"Motorlara açılan  {hedef.ad} {a.id}, {b.id}", kart)
         self.assertEqual(devir.motorlara_acilan([]), "")
+
+class BelgeTesti(unittest.TestCase):
+    """MOT-PRJ-13: `proje tara` / `proje ekle` tasarım, skill ve komut belgesinde anlatılır."""
+
+    def test_tara_ekle_belgelerde(self) -> None:
+        from pathlib import Path
+
+        kok = Path(__file__).resolve().parents[1]
+        for yol in ("docs/TASARIM.md", "skills/yh/SKILL.md", "commands/yh.md"):
+            metin = (kok / yol).read_text(encoding="utf-8")
+            for komut in ("yh proje tara", "yh proje ekle"):
+                self.assertIn(komut, metin, yol)
+        self.assertIn("proje liste|coz|tara|ekle", (kok / "skills/yh/SKILL.md").read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

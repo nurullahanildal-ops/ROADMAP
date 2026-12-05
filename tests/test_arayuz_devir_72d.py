@@ -3,13 +3,13 @@ yeni hatta (istem) ve yarım hatta (yapı adımı) bağlama."""
 
 from __future__ import annotations
 
-import shutil
 import tempfile
 from pathlib import Path
 
 from tests.ornek import KasaTesti
 from yolharitasi import arayuz_iz as ai
 from yolharitasi import hat, islem, yapi
+from yolharitasi.dosya import gecici_sil
 from yolharitasi.hata import YhHata
 
 AGIR_CSS = ".hero { background: linear-gradient(135deg, #7c3aed, #3b82f6); }\n"
@@ -53,7 +53,7 @@ class DevirTesti(KasaTesti):
     def setUp(self) -> None:
         super().setUp()
         self.ev = Path(tempfile.mkdtemp(prefix="yh-ev-"))
-        self.addCleanup(shutil.rmtree, self.ev, True)
+        self.addCleanup(gecici_sil, self.ev)
 
     def _yaz(self, goreli: str, metin: str) -> None:
         p = self.kok / goreli

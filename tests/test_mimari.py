@@ -55,6 +55,33 @@ class MimariTesti(KasaTesti):
         self.assertIn("yh yarim mimari --fikir", cikti)
         self.assertLessEqual(len(cikti), 3072)
 
+    def test_graphify_varken_bulgu_bosalmaz(self) -> None:
+        """MOT-DVR-9a: graphify-out olsa da kendi ağımız kurulur; mimari bulgular aynı kalır."""
+        once = mimari.ozet(self.ayar)
+        self.yaz("graphify-out/graph.json", '{"nodes": [], "links": []}\n')
+        o = mimari.ozet(self.ayar)
+        self.assertEqual(o.kaynak, "stdlib")
+        self.assertEqual((o.dallar, o.yonler, o.donguler, o.merkez), (once.dallar, once.yonler, once.donguler, once.merkez))
+        self.assertEqual(o.donguler, [("api", "cekirdek")])
+        self.assertIn("döngü: api ↔ cekirdek", "\n".join(o.isaretler))
+
+    def test_modul_dongusu_uc_adimli(self) -> None:
+        """MOT-DVR-16a: aynı daldaki A→B→C→A, dal döngüsü olmasa da işaret olur."""
+        self.yaz("arayuz/a.py", "from arayuz import b\n")
+        self.yaz("arayuz/b.py", "X = 1\nfrom arayuz import c\n")
+        self.yaz("arayuz/c.py", "from arayuz import a\n")
+        o = mimari.ozet(self.ayar)
+        yol = ["arayuz/a.py", "arayuz/b.py", "arayuz/c.py", "arayuz/a.py"]
+        self.assertEqual(o.modul_donguleri, [(yol, 3, "arayuz/a.py:1")])
+        self.assertIn("döngü (modül): " + " → ".join(yol) + " · arayuz/a.py:1", o.isaretler)
+        self.assertEqual(o.donguler, [("api", "cekirdek")], "dal döngüsü değişmez")
+
+    def test_modul_dongusu_yoksa_ve_dallar_arasi_ikili_yinelenmez(self) -> None:
+        self.assertEqual(mimari.ozet(self.ayar).modul_donguleri, [])
+        self.yaz("api/geri.py", "from cekirdek import ileri\n")
+        self.yaz("cekirdek/ileri.py", "from api import geri\n")
+        self.assertEqual(mimari.ozet(self.ayar).modul_donguleri, [])
+
     def test_amac_karari_readme_tahmininden_once(self) -> None:
         k = bilgi.karar_yaz(self.ayar, "Proje ne için?", "Sesle bilgisayar kullanımı", "proje", "", "amac", "kisi")
         o = mimari.ozet(self.ayar)

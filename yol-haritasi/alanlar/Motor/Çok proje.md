@@ -5,7 +5,7 @@ kod: MOT-PRJ
 ---
 # Çok proje
 
-- [ ] **1** Motor kaydı ve tarama [id:: mot-prj-1] ^mot-prj-1
+- [x] **1** Motor kaydı ve tarama [id:: mot-prj-1] ^mot-prj-1
   - kaynak:: [[F-0062 Çoklu proje sürücü projenin MOTORLAR dalı]]
   - dosyalar:: motor/yolharitasi/proje.py, motor/yolharitasi/ayar.py, motor/yolharitasi/cli.py, tests/test_proje.py
   - efor:: sonnet-medium
@@ -15,12 +15,21 @@ kod: MOT-PRJ
     - oncelik:: P2
     - dosyalar:: motor/yolharitasi/proje.py, motor/yolharitasi/ayar.py, motor/yolharitasi/cli.py, tests/test_proje.py
     - kanit:: ayar.motorlar: [[motor]] ad/kok(göreli|mutlak)/takma, bozuk ve çift ad YhHata; proje.py: yh proje liste [--json] motor başına kurulu mu, %, imleç, yarım, açık soru; motor salt okunur yüklenir, yazılmaz (test). tests.test_proje 6 test + test_cli_esleme + test_yerimi: 23 test OK; ruff temiz; mypy 150 dosya temiz; gerçek depoda 'motor yok' çıktısı
-  - [/] **1b** Projeler klasörünü tarama ve motor ekleme [id:: mot-prj-1b] [dependsOn:: mot-prj-1a] ^mot-prj-1b
+  - [x] **1b** Projeler klasörünü tarama ve motor ekleme [id:: mot-prj-1b] [dependsOn:: mot-prj-1a] ^mot-prj-1b
     - kaynak:: [[F-0062 Çoklu proje sürücü projenin MOTORLAR dalı]]
     - efor:: sonnet-medium
-    - oncelik:: P1
-    - dosyalar:: motor/yolharitasi/proje.py, motor/yolharitasi/cli.py, tests/test_proje.py
+    - oncelik:: P3
+    - dosyalar:: motor/yolharitasi/proje.py, motor/yolharitasi/cli.py, tests/test_proje.py, motor/yolharitasi/dosya.py, motor/yolharitasi/koruma.py, motor/yolharitasi/kos.py, tests/__init__.py, tests/ornek.py, tests/test_amac.py, tests/test_arayuz_devir_72d.py, tests/test_arayuz_tara_72b.py, tests/test_bak.py, tests/test_brandkit_devir.py, tests/test_canli.py, tests/test_commit_kod_eksik_123.py, tests/test_devir.py, tests/test_dogrula.py, tests/test_eklenti.py, tests/test_eklenti_proje.py, tests/test_gizlilik.py, tests/test_gizlilik_gecici_yerimi_153.py, tests/test_gizlilik_is_agaci_70c.py, tests/test_gizlilik_serbest.py, tests/test_harita_cevap_akisi.py, tests/test_harita_hesap.py, tests/test_hat_varsayilan_alan.py, tests/test_hesap_dagitim_72c.py, tests/test_islem.py, tests/test_kaldir.py, tests/test_kasa_temiz.py, tests/test_kosu_dugmeleri.py, tests/test_sablon_3b.py, tests/test_sablon_icerik.py, tests/test_sablon_secim.py, tests/test_sablon_ticaret.py, tests/test_sablon_web.py, tests/test_yarim_dagnik_uctan_uca.py, tests/test_yarim_hepsi.py, tests/test_yarim_uctan_uca.py, tests/test_yerimi.py
     - paralel:: hayir
+    - soru:: MOT-PRJ-1b: sahibi kapanmış, başka işleri kilitliyor; sahipliği zorla alalım mı?
+    - sorun:: S-0078
+    - secenek:: Şimdi yap
+    - secenek:: Bekle, sonra sor
+    - secenek:: Hayır, iptal
+    - oneri:: Şimdi yap
+    - karar:: K-0293
+    - kanit:: test 14/14 tests/test_proje (8 yeni: tara salt okur/gizli atlar/bozuk ayar durdurmaz, ekle göreli-mutlak kök, takma, tırnak kaçışı, motora yazmaz, kurulu olmayana yazmaz, çift kök/ad/sürücü/yok klasör reddi, CLI tara/ekle/--json) · paket listesi 1063 test: 1062 OK, tek hata tests.test_kos_hedef iş ağacı tabanında yok (ana dalda MOT-PRJ-5a ile gelmiş) · dosya: motor/yolharitasi/proje.py motor/yolharitasi/cli.py tests/test_proje.py · ruff temiz, mypy 150 dosya temiz · komut adı yh motor ekle yerine yh proje ekle; belge işi MOT-PRJ-13
+    - bulunan:: 1/1
 - [x] **2** Hedefe yönlendirme [id:: mot-prj-2] [dependsOn:: mot-prj-1a] ^mot-prj-2
   - kaynak:: [[F-0062 Çoklu proje sürücü projenin MOTORLAR dalı]]
   - dosyalar:: motor/yolharitasi/proje.py, motor/yolharitasi/fikir.py, motor/yolharitasi/devir.py, skills/yh/, commands/, docs/TASARIM.md, tests/test_proje_yonlendir.py
@@ -54,7 +63,7 @@ kod: MOT-PRJ
     - oncelik:: P3
     - dosyalar:: motor/yolharitasi/gorunum.py, motor/yolharitasi/haritaveri.py, tests/test_proje_gorunum.py
     - kanit:: Roadmap.md'ye ayrı yh:motorlar bloğu (motor başına %, yarım, sıradaki, soru + motor Roadmap file: bağlantısı; kopya madde yok, motora yazılmaz) ve harita.json'a motorlar alanı; bozuk motor ayarı üretimi durdurmaz. tests.test_proje_gorunum 6 test OK; paket test listesi + test_proje 249 test OK (skip 1); ruff temiz; mypy 150 dosya temiz. Harita.html çizimi dosya sınırı dışında: yeni madde açıldı.
-    - bulunan:: 0/1
+    - bulunan:: 1/1
 - [x] **4** Eklenti proje seçici [id:: mot-prj-4] [dependsOn:: mot-prj-1a] ^mot-prj-4
   - kaynak:: [[F-0062 Çoklu proje sürücü projenin MOTORLAR dalı]]
   - dosyalar:: eklenti/yh-harita/extension.js, motor/yolharitasi/harita_sayfa.py, tests/test_eklenti_proje.py
@@ -99,7 +108,7 @@ kod: MOT-PRJ
     - karar:: K-0286
     - onay:: kişi 2026-12-04: Evet, yap: İki projede uçtan uca deneme (panelden, 2026-12-04) (K-0286)
     - kanit:: dosya: yol-haritasi/rapor/cok-proje-deneme.md; iki yeni projede (sürücü+motor) proje liste/coz, fikir --motor, motor_fikir izi, devir, uret motorlar bloğu, panel node ile gerçek JSON: hepsi tamam; motor salt okunur (sha1 aynı). Bulgular MOT-PRJ-9/10/11 açıldı. test 4 modül OK
-    - bulunan:: 1/3
+    - bulunan:: 3/3
 - [x] **7** Çözüm: Skill önerisi: «mot-prj» iş türü tekrarlıyor [id:: mot-prj-7] ^mot-prj-7
   - oncelik:: P2
   - sorun:: S-0075
@@ -110,3 +119,7 @@ kod: MOT-PRJ
   - secenek:: Maddeyi ertele (taslak Temp klasöründe, silinebilir)
   - oneri:: PowerShell komutunu çalıştırdım, ajan doğrulayıp kapatsın
   - kanit:: test 38/38 tests/test_proje.py tests/test_proje_yonlendir.py tests/test_proje_gorunum.py tests/test_eklenti_proje.py · dosya: .claude/skills/mot-prj/SKILL.md · commit 7b0704e0 (kişi onayıyla kopyalandı) · 88 satır, CR 0, andığı yollar var
+- [x] **14** Çözüm: Koşu yazma sınırını konu dışı dosyalarla kendiliğinden genişletiyor [id:: mot-prj-14] ^mot-prj-14
+  - oncelik:: P0
+  - sorun:: S-0079
+  - kanit:: test 1229 OK (skipped=8) kos/esdongu test dosyaları, 5 yeni tests/test_sinir_yabanci_14.py dahil · dosya: motor/yolharitasi/kos.py motor/yolharitasi/esdongu.py tests/test_sinir_yabanci_14.py · ruff temiz, mypy 150 dosya temiz · iş ağacında ana kök farkı maddeye yazılmaz/commit'lenmez; 8 üstü ya da yazı kaydında olmayan dosya genişletilmez · MOT-PRJ-1b'ye yazılmış 37 dosya haritada duruyor (geri alınmadı)

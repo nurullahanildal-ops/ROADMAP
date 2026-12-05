@@ -132,6 +132,11 @@ def _ayristirici() -> argparse.ArgumentParser:
         help="hattın bütün adımları sırayla; kayıtlı adım atlanır, takılınca durur (MOT-BAS-46)",
     )
     k.add_argument(
+        "--derinlik",
+        choices=("hizli", "standart", "tam"),
+        help="--hepsi profili; verilmezse kayıtlı, ilk koşuda proje boyutundan öneri (seçim onay turunda)",
+    )
+    k.add_argument(
         "--uygula",
         action="store_true",
         help="agac / backend / yapi / bulgular / ayikla / sira: haritaya yaz (yoksa yalnız göster)",
@@ -190,6 +195,11 @@ def _ayristirici() -> argparse.ArgumentParser:
     k = alt.add_parser("iptal")
     k.add_argument("id")
     k.add_argument("--neden", required=True)
+
+    k = alt.add_parser("tasi", help="madde ya da dalı başka alana yeni kimlikle taşır; kaynakta yönlendirme kalır")
+    k.add_argument("id")
+    k.add_argument("--hedef", required=True, help="[proje:]ALAN (alan kodu ya da not adı)")
+    k.add_argument("--sim", action="store_true", help="hiçbir dosyaya yazmaz, ne olacağını söyler")
 
     k = alt.add_parser("ekle", help="sıradaki boş numarayla madde")
     k.add_argument("alan", help="alan kodu ya da not adı ('-' = --ust'un alanı)")
@@ -337,10 +347,15 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("--yeni", default="", help="durum: kuyrukta | yapılıyor | çözüldü")
     k.add_argument("--kanit", default="")
     k.add_argument("--madde", default="")
-    k = alt.add_parser("proje", help="çok proje: liste ([[motor]] projeleri: kurulu mu, yüzde, imleç, yarım, soru)")
-    k.add_argument("eylem", choices=("liste", "coz"), nargs="?", default="liste")
-    k.add_argument("metin", nargs="*", default=[], help="coz: hedef motoru bulunacak metin (MOT-PRJ-2d)")
+    k = alt.add_parser("proje", help="çok proje: liste | coz <metin> | tara [klasör] | ekle <yol> ([[motor]] projeleri)")
+    k.add_argument("eylem", choices=("liste", "coz", "tara", "ekle"), nargs="?", default="liste")
+    k.add_argument(
+        "metin", nargs="*", default=[],
+        help="coz: hedef motoru bulunacak metin (MOT-PRJ-2d) · tara: klasör (yoksa sürücünün üst klasörü) · ekle: yol",
+    )
     k.add_argument("--json", action="store_true", help="makine okur biçim")
+    k.add_argument("--ad", default="", help="ekle: motor adı (yoksa klasör adı)")
+    k.add_argument("--takma", action="append", default=[], help="ekle: takma ad (birden çok kez verilebilir)")
     k = alt.add_parser("varsayim", help="varsayım: ekle <metin> --test … | sonuc V-NNNN dogrulandi|curudu --kanit … | liste")
     k.add_argument("eylem", choices=("ekle", "sonuc", "liste"))
     k.add_argument("arg", nargs="*", default=[], help="ekle: metin · sonuc: V-NNNN dogrulandi|curudu")
@@ -365,8 +380,16 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("--yakala", default="")
     k = alt.add_parser("kutu", help="bekleyen kişi sorularını bütün projelerden listele (ortak soru kutusu)")
     k.add_argument("--json", action="store_true")
+    k = alt.add_parser("surum", help="motor, depo, kurulu skill / komut ve VS Code paneli güncel mi (günde bir uzak bakışı)")
+    k.add_argument("--json", action="store_true")
+    alt.add_parser("guncelle", help="git pull --ff-only, kurulu skill / komut ve VS Code panelini yenile (proje gerekmez)")
     k = alt.add_parser("ag", help="sinir ağı: durum (bağ denetimi, ≤ 1 KB) | yay (geri bağ bloklarını yenile)")
     k.add_argument("eylem", choices=("durum", "yay"))
+    k = alt.add_parser("ekip", help="ekip kipi: devral = uzaktaki madde sahipliğini bu makineye yaz (MOT-EKP-7)")
+    k.add_argument("eylem", choices=("devral",))
+    k.add_argument("id")
+    k.add_argument("--dal", default="", help="sahipliğe yazılacak dal (yoksa yh/<makine>/<id>)")
+    k.add_argument("--zorla", action="store_true", help="bayat olmayan sahipliği de al (kişi söyler)")
     k = alt.add_parser("ara", help="canlı madde ara kaydı: yapılan (+ sıradaki adım); madde bitince silinir (MOT-KOS-52a)")
     k.add_argument("id")
     k.add_argument("yapilan")
@@ -765,6 +788,23 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
 
             print(_json.dumps(d, ensure_ascii=False) if a.json else proje.coz_satir(d))
             return 0 if d["durum"] == "bulundu" else 1
+        if a.eylem == "tara":  # MOT-PRJ-1b: alt klasörlerin git / CLAUDE.md / yh durumu; hiçbir yere yazmaz
+            if len(a.metin) > 1:
+                raise YhHata("yh proje tara [klasör]")
+            yer = Path(a.metin[0]) if a.metin else None
+            if a.json:
+                import json as _json
+
+                print(_json.dumps(proje.tara(ayar, yer), ensure_ascii=False, indent=2))
+            else:
+                print(proje.tara_metin(ayar, yer))
+            return 0
+        if a.eylem == "ekle":  # MOT-PRJ-1b: yalnız sürücü ayarına [[motor]]; motorun klasörüne dokunmaz
+            if len(a.metin) != 1:
+                raise YhHata("yh proje ekle <yol> [--ad …] [--takma …]")
+            d = proje.ekle(ayar, Path(a.metin[0]), a.ad, a.takma)
+            print(proje.ekle_satir(d))
+            return 0
         if a.json:
             print(proje.json_metin(ayar))
         else:
@@ -817,6 +857,11 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
             print(f"geri bağ: {geribag.guncelle(ayar)} not değişti")
         else:
             print(geribag.durum_metni(ayar))
+    elif a.komut == "ekip":
+        from . import ekip
+
+        s = ekip.devral(ayar.kok, a.id, a.dal, zorla=a.zorla)
+        print(f"devralındı: {s.id.upper()} · makine {s.makine} · dal {s.dal}")
     elif a.komut == "ara":
         from . import ara
 
@@ -1599,10 +1644,31 @@ def _yarim_hepsi_kurulmamis(kok: Path) -> int:
     return 1
 
 
+def _surum(a: argparse.Namespace) -> int:
+    """`yh surum [--json]`: sürüm katmanları, proje gerekmez (EKL-KUR-7a / 7b)."""
+    from . import surum
+
+    print(surum.komut(a.json))
+    return 0
+
+
+def _guncelle(a: argparse.Namespace) -> int:
+    """`yh guncelle`: tek komutla güncelleme, proje gerekmez (EKL-KUR-8a)."""
+    from . import surum
+
+    metin, kod = surum.guncelle_komutu()
+    print(metin)
+    return kod
+
+
 def calistir(argv: list[str]) -> int:
     a = _ayristirici().parse_args(argv)
     if (ayarsiz := AYARSIZ_KOMUTLAR.get(a.komut)) is not None:
         return ayarsiz(a)
+    if a.komut == "surum":
+        return _surum(a)
+    if a.komut == "guncelle":
+        return _guncelle(a)
     if a.komut == "yarim" and a.hepsi and (kurulmamis := _kurulmamis_kok(a)) is not None:
         return _yarim_hepsi_kurulmamis(kurulmamis)
     ayar = _ayar(a)
@@ -1660,10 +1726,12 @@ def _yarim_kayitli(a: argparse.Namespace, ayar: Ayar) -> int:
     from . import onaytur, zincir
 
     eylem = a.eylem
+    if a.derinlik and not a.hepsi:
+        raise YhHata("--derinlik yalnız yh yarim --hepsi ile")
     if a.hepsi:
         if eylem:
             raise YhHata("yh yarim --hepsi eylemsiz çalışır (adımları kendisi sırayla koşar)")
-        return _yarim_hepsi(ayar)
+        return _yarim_hepsi(ayar, a.derinlik or "")
     if not eylem:
         raise YhHata("yh yarim <eylem> ya da yh yarim --hepsi")
     if eylem == "bitis":
@@ -1692,11 +1760,11 @@ def _yarim_kayitli(a: argparse.Namespace, ayar: Ayar) -> int:
     return kod
 
 
-def _yarim_hepsi(ayar: Ayar) -> int:
+def _yarim_hepsi(ayar: Ayar, derinlik: str = "") -> int:
     """`yh yarim --hepsi` (MOT-BAS-46): hattın adımları sırayla, her biri kendi komutuyla; takılınca adım ve neden."""
     from . import bitis, yarim_hepsi
 
-    s = yarim_hepsi.yurut(ayar, lambda arg: calistir(["--kok", str(ayar.kok), *arg]))
+    s = yarim_hepsi.yurut(ayar, lambda arg: calistir(["--kok", str(ayar.kok), *arg]), derinlik)
     print(yarim_hepsi.metin(s, bitis.kart(ayar, yaz=False) if s.takilan is None else None))
     return 0 if s.takilan is None else 1
 
@@ -1906,6 +1974,8 @@ def _calistir(a: argparse.Namespace, ayar: Ayar) -> int:
                 if not a.dugum and not a.tur:
                     raise YhHata("yh yarim amac --sor: --dugum <ID> ver (soru bir maddeye bağlanır)")
                 print(amac.sor(ayar, cikan, a.dugum or ""))
+                for n in cikan.notlar:
+                    print(f"bilinmeyen: {n}")
                 return 0
             print(amac.metin(cikan, a.dugum or ""))
             return 0
@@ -2014,6 +2084,13 @@ def _calistir(a: argparse.Namespace, ayar: Ayar) -> int:
     elif a.komut == "iptal":
         m = islem.iptal(ayar, a.id, a.neden)
         print(f"[-] {m.kod}")
+    elif a.komut == "tasi":
+        from . import tasi
+
+        tasima = tasi.tasi(ayar, a.id, a.hedef, a.sim)
+        if a.sim:
+            print("sim: hiçbir dosyaya yazılmadı")
+        print("\n".join(tasima.satirlar))
     elif a.komut == "ekle":
         ad_listesi = ("kabul", "boyut", "efor", "oncelik", "kisi", "dosyalar", "dogrulama", "kaynak", "sade")
         alanlar = {x: getattr(a, x) for x in ad_listesi}

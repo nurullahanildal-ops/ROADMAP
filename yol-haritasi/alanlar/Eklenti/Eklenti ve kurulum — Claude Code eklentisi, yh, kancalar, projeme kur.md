@@ -72,3 +72,12 @@ Amaç: Claude Code eklentisi, /yh, kancalar, projeme kur (§12, §22; Y4).
   - bulundu:: [[Başlangıç hattı 3 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-10a|MOT-BAS-10a]]
   - kanit:: test test_eklenti 26/26 (yeni test_kod_haritasi_src_duzeni: motor/<paket> PYTHONPATH kökü adıyla import (from yh import ayar, import yh.alt.is_, import yh), tests -> motor kenarı, göreli import, __init__.py'siz ad alanı son ek eşleşmesi (src/ad/alani/mod.py <- alani.mod), iki kökte aynı ad belirsiz: kenar yok, paketsiz betik/json.py std adı çalmaz, kökten tam ad bozulmadı); tam takım 501/501; mutasyon 1/1 yakalandı (eski tam-ad haritası); ruff check + format (kendi dosyaları) + mypy temiz; yh dogrula 0 hata; gerçek depoda kod haritası tests->motor 269 kenar (önce 0), cli.py 44 import; dosya: motor/yolharitasi/kesif.py (_py_ad_haritasi), tests/test_eklenti.py; commit yok
   - sade:: Kod haritası, paketler arası bağlantıları doğru çözecek biçimde düzeltilir.
+- [ ] **10** Çözüm: Skill önerisi: «ekl-kur» iş türü tekrarlıyor [id:: ekl-kur-10] ^ekl-kur-10
+  - oncelik:: P2
+  - sorun:: S-0089
+  - soru:: «ekl-kur» iş türünde 5 iş skill'siz bitti. Bu tür için skill üretilsin mi?
+  - secenek:: Üret: skill-creator ile bu iş türü için proje skill'i kur
+  - secenek:: Gerek yok, skill'siz sürsün
+  - secenek:: Sonra sor
+  - oneri:: Üret: skill-creator ile bu iş türü için proje skill'i kur
+  - karar:: K-0319

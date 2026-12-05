@@ -41,6 +41,7 @@ KONU_ADI = {
     "ayikla": "ayıklama",
     "topla": "toplama",
     "arac": "araç önerileri",
+    "derinlik": "derinlik profili",
 }
 SECENEKLER = ["hepsi", "hepsi; <no>: <cevap>", "bekle"]
 HEPSI = frozenset({"hepsi", "tamam", "evet", "onay", "onayla", "olur", "tumu", "tamami"})
@@ -236,7 +237,7 @@ def konu_sayisi(sira: list[tuple[str, dict[str, Any]]]) -> int:
     return max(numarala(sira), default=0)
 
 
-def _metin(sira: list[tuple[str, dict[str, Any]]]) -> str:
+def _metin(sira: list[tuple[str, dict[str, Any]]], bilinmeyen: list[str] | None = None) -> str:
     nolar = numarala(sira)
     st = [
         f"Tek onay turu: {max(nolar)} konu. Hepsi önerildiği gibi: \"hepsi\"; birini değiştirmek: \"hepsi; 2: <cevap>\";"
@@ -249,6 +250,8 @@ def _metin(sira: list[tuple[str, dict[str, Any]]]) -> str:
         goruldu.add(i)
         oneri = k.get("oneri") or (k.get("secenekler") or [""])[0]
         st.append(f"{i}. {KONU_ADI[k['konu']]}: {k['soru']}" + (f" (öneri: {oneri})" if oneri else ""))
+    if bilinmeyen:  # MOT-DVR-12a: bilgi, numarasız; cevap istemez
+        st.append(f"Bilinmeyenler (cevap istemez): {'; '.join(bilinmeyen)}")
     return " | ".join(st)
 
 
@@ -284,7 +287,8 @@ def sor(ayar: Ayar, kurulum: str) -> str:
     _alanlari_sil(ayar, tm.id, {"soru", "secenek", "oneri", "karar"})
     jeton = _ETKIN.set(None)  # tur sorusunun kendisi ertelenmez
     try:
-        suz(ayar, _metin(sira), tm.kod, list(SECENEKLER), SECENEKLER[0], tur="plan", konu="onay_turu", geri_donussuz=True)
+        mechul = [m for _, m in zincir.bilinmeyenler(ayar)]
+        suz(ayar, _metin(sira, mechul), tm.kod, list(SECENEKLER), SECENEKLER[0], tur="plan", konu="onay_turu", geri_donussuz=True)
     finally:
         _ETKIN.reset(jeton)
     onaylar = _kayitlar(ayar)
@@ -327,6 +331,8 @@ def _uygula_konu(ayar: Ayar, k: dict[str, Any], cevap: str, kid: str) -> str:
     from .suzgec import _onay_mi
 
     konu = k["konu"]
+    if konu == "derinlik":
+        return _derinlik_cevapla(ayar, k, cevap)
     if konu == "taban":
         if not _onay_mi(cevap):
             k["onay"] = False
@@ -398,6 +404,28 @@ def yeniden_sor(ayar: Ayar, konu: str, dugum: str, sor_: Callable[[], Any]) -> i
 
 
 _YENIDEN: ContextVar[list[str] | None] = ContextVar("onaytur_yeniden", default=None)
+
+
+def _derinlik_cevapla(ayar: Ayar, k: dict[str, Any], cevap: str) -> str:
+    """Seçilen profil zincir kaydına yazılır (MOT-DVR-13a); büyük profilin eksik adımları sonraki `--hepsi`de koşar."""
+    from .yarim import PROFILLER
+
+    secim = next((w for w in sade(cevap).replace(",", " ").replace(".", " ").split() if w in PROFILLER), "")
+    if not secim:
+        raise YhHata(f"derinlik cevabı {' | '.join(PROFILLER)} olmalı: {cevap}")
+    v = zincir.oku(ayar)
+    v["derinlik"] = secim
+    zincir.yaz(ayar, v)
+    k["onay"] = True
+    return f"derinlik profili: {secim}"
+
+
+def derinlik_dusur(ayar: Ayar) -> None:
+    """Kişi profili komutta verdi: henüz sorulmamış derinlik konusu düşer."""
+    onaylar = _kayitlar(ayar)
+    kalan = {a: k for a, k in onaylar.items() if not (k.get("konu") == "derinlik" and k.get("durum") == "bekliyor")}
+    if len(kalan) != len(onaylar):
+        _kaydet(ayar, kalan)
 
 
 def _sorgu_cevapla(ayar: Ayar, no: str, cevap: str) -> str:
@@ -514,7 +542,10 @@ def taban_adimi(ayar: Ayar, yeniden: bool, uygula_: bool, dugum: str | None, ala
     if (v.get("sonuc") and not yeniden) or onayli(ayar, "taban") or not komut:
         return taban.calistir(ayar, True, yeniden, uygula_, dugum, alan)
     liste = " · ".join(f"{ad}: {k}" for ad, k in komut.items())
-    ertele(ayar, "taban", f"Taban komutları projede bir kez çalışsın mı? {liste}", ["evet", "hayır"], "evet", dugum=dugum or "")
+    soru = f"Taban komutları projede bir kez çalışsın mı? {liste}"
+    if etki := taban.yan_etkiler(ayar, komut):  # onay verilen yerde görünsün (F-0068)
+        soru += " · yan etki (onaydan önce bak): " + "; ".join(etki)
+    ertele(ayar, "taban", soru, ["evet", "hayır"], "evet", dugum=dugum or "")
     return f"taban: {len(komut)} komut kişi onayına ertelendi (çalışmadı); onay turunda sorulur, öteki adımlar sürer"
 
 

@@ -51,6 +51,26 @@
   "motor/yolharitasi/oneri.py",
   "motor/yolharitasi/toplama_oneri.py"
  ],
+ "MOT-BAS-157": [
+  "motor/yolharitasi/uzak_ssh.py",
+  "motor/yolharitasi/uzak.py",
+  "motor/yolharitasi/uzak_kapi.py"
+ ],
+ "MOT-BAS-158": [
+  "motor/yolharitasi/kos.py",
+  "motor/yolharitasi/duraklat.py",
+  "motor/yolharitasi/kapanis.py"
+ ],
+ "MOT-BAS-159": [
+  "motor/yolharitasi/koruma.py",
+  "motor/yolharitasi/dosya.py"
+ ],
+ "MOT-BAS-160": [
+  "motor/yolharitasi/uzak_ssh.py",
+  "motor/yolharitasi/uzak.py",
+  "motor/yolharitasi/uzak_kapi.py",
+  "motor/yolharitasi/uzak_yuva.py"
+ ],
  "MOT-BAS-71a": [
   "motor/yolharitasi/kanca.py"
  ],
@@ -162,6 +182,12 @@
  "MOT-PRJ-12": [
   "motor/yolharitasi/istek.py",
   "motor/yolharitasi/haritaveri.py"
+ ],
+ "MOT-PRJ-14": [
+  "motor/yolharitasi/kos.py",
+  "motor/yolharitasi/dosya_tahmin.py",
+  "motor/yolharitasi/paralel_sinir.py",
+  "motor/yolharitasi/koruma.py"
  ],
  "MOT-PRJ-7": [
   "motor/yolharitasi/oneri.py"
