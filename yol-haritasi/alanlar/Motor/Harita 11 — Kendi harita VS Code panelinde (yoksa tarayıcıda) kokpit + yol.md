@@ -80,8 +80,9 @@ kod: MOT-HRT
   - kaynak:: [[F-0064 Canlı koşu paneli her ajanın işi, modeli, aşaması ve zaman çizelgesi]]
   - dosyalar:: eklenti/yh-harita/extension.js, harita/kokpit.js, tests/test_eklenti_canli_yuva.py
   - efor:: sonnet-medium
-  - [ ] **49a** `canliDurum` yuva listesi + aşama + sağlık [id:: mot-hrt-49a] ^mot-hrt-49a
+  - [x] **49a** `canliDurum` yuva listesi + aşama + sağlık [id:: mot-hrt-49a] ^mot-hrt-49a
     - kaynak:: [[F-0064 Canlı koşu paneli her ajanın işi, modeli, aşaması ve zaman çizelgesi]]
     - efor:: sonnet-medium
     - oncelik:: P2
     - dosyalar:: eklenti/yh-harita/extension.js, harita/kokpit.js, tests/test_eklenti_canli_yuva.py
+    - kanit:: test 342/342 (3 atlandı: mot-hrt-49a listesi + extension.js'e bağlı testler + yeni tests/test_eklenti_canli_yuva.py, 7 test); extension.js canliDurum: ajanlar (yuva listesi), asama, tamTest, saglik; paralel kipte tekil alanlar yuvalardan; ruff ve node --check temiz; mypy çalışmadı (Uygulama Denetimi uvx mypy'yi engelledi, os error 4551; motor değişmedi); kokpit.js değişmedi (ajan başına çizim MOT-HRT-49b); VS Code panelinde denenmedi

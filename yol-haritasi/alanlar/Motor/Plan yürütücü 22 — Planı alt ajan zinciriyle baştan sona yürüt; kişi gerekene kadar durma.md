@@ -23,7 +23,7 @@ kod: MOT-KOS
   - sade:: Uzak bilgisayara iş tarifi boru yerine dosya olarak gider; uzun tarif artık takılmaz.
   - oncelik:: P2
   - iptal:: K-0299: ssh uzak yuva yolu ölü kod, yerini F-0067 GitHub ekip kipi (MOT-EKP) aldı
-- [ ] **114a** Motor: koşu bitince canlı not 'son yürüyen' olur (hazır kodu doğrula) [id:: mot-kos-114a] ^mot-kos-114a
+- [/] **114a** Motor: koşu bitince canlı not 'son yürüyen' olur (hazır kodu doğrula) [id:: mot-kos-114a] ^mot-kos-114a
   - ust:: mot-kos-114
   - kabul:: Önceki iz: commit 9fa9f0c2 işi içeriyor, yeniden yazma. 1) canli_temizle ve canli_bitir CANLI.md'yi silmez, ilk satır '# Son yürüyen: <KOD> — bitti HH:MM:SS (<neden>)', adım listesi kalır, neden kos_sur_bitti nedeni. 2) Paralel yuvada başka yuva doluyken yalnız biten yuvanın maddesi nottaysa kapanır. 3) test_kos_canlimd_kapanis (sürücü DUR, madde kaydı, paralel yuva) + test_kos, test_yuva_71b yeşil; ruff ve mypy temiz; kanıtla kapat.
   - boyut:: S
