@@ -85,6 +85,37 @@ function duraklatilanlar(kok) {
   return sonuc;
 }
 
+// Zaman çizelgesi (MOT-HRT-50a, F-0064): olay adı -> sade metin; listede olmayan olay (iç kayıt) çizelgeye girmez.
+const OLAY_ADI = {
+  kos_sur_basla: "koşu başladı", basla: "işe başlandı", bitti: "iş bitti", bitti_reddi: "kapanış reddedildi",
+  kos_deneme: "deneme kapanmadı", kos_birlestir: "ana dala birleştirildi", kos_commit: "commit atıldı", kos_bol: "iş bölündü",
+  ekle: "yeni iş açıldı", iptal: "iş iptal edildi", soru: "sana soru soruldu", cevap: "soru cevaplandı", sorun: "sorun kaydedildi",
+  sorun_kapandi: "sorun kapandı", kos_teshis: "takılma teşhis edildi", kos_askiya: "işler askıya alındı",
+  kos_geri_birakildi: "iş geri bırakıldı", kos_limit_bekle: "limit bekleniyor", kos_tam_takim_basla: "tam test başladı",
+  kos_tam_takim: "tam test", kos_sur_bitti: "koşu bitti",
+};
+const CIZELGE_BOY = 20;
+function olayAdi(o) {
+  if (o.olay === "kos_birlestir" && o.durum !== "birlesti") return "birleştirilemedi";
+  if (o.olay === "kos_tam_takim") return "tam test: " + String(o.sonuc || "bitti");
+  return OLAY_ADI[o.olay];
+}
+// Son 20 olay: {saat, ad, id, yuva}. yuva olayda yoksa maddenin bu koşuda son görüldüğü yuvadan gelir (0: bilinmiyor).
+function cizelge(l) {
+  const yuvasi = {};
+  const sonuc = [];
+  l.forEach((o) => {
+    const id = String(o.id || "");
+    const m = /yuva-(\d+)$/.exec(String(o.oturum || ""));
+    const yuva = Number(o.yuva) || (m ? Number(m[1]) : 0);
+    if (id && yuva) yuvasi[id] = yuva;
+    if (!Object.prototype.hasOwnProperty.call(OLAY_ADI, o.olay)) return;
+    const t = Date.parse(String(o.zaman || ""));
+    sonuc.push({ saat: isNaN(t) ? "" : saatMetni(t / 1000), ad: olayAdi(o), id, yuva: yuva || yuvasi[id] || 0 });
+  });
+  return sonuc.slice(-CIZELGE_BOY);
+}
+
 // Koşu özeti (canlı bant sayaçları): olaylar.jsonl'de son `kos_sur_basla`dan bu yana biten iş, açılan iş, soru, sorun, tur;
 // koşu bittiyse bitiş zamanı ve nedeni. Dosyanın yalnız son 2 MB'ı okunur; değişmediyse (boy + zaman) önbellekten döner.
 let KOS_OZET = { anahtar: "", deger: null };
@@ -118,6 +149,7 @@ function kosOzeti(kok) {
       biten: l.filter((o) => o.olay === "bitti" && o.id).map((o) => String(o.id)),
       yeni: say("ekle"), soru: say("soru"), sorun: say("sorun"), tur: say("kos_sur_tur"),
       bitis: son ? String(son.zaman || "") : "", neden: son ? String(son.neden || "").replace(/^DUR\s+/, "") : "",
+      olaylar: cizelge(l),
     };
   }
   KOS_OZET = { anahtar: an, deger: d };

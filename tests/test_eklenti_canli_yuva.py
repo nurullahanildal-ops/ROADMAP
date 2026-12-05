@@ -1,5 +1,5 @@
 # ruff: noqa: E501
-"""Eklentinin canliDurum'u: MOT-HRT-49a (yuva listesi, sürücü aşaması, sağlık)."""
+"""Eklentinin canliDurum'u: MOT-HRT-49a (yuva listesi, sürücü aşaması, sağlık), 50a (zaman çizelgesi)."""
 import json
 import shutil
 import subprocess
@@ -26,13 +26,16 @@ def ciz(d: dict[str, Any], simdi: int = SIMDI) -> tuple[str, str]:
     return bant, kenar
 
 
-def durum(kayit: dict[str, Any], olu: tuple[int, ...] = (), simdi: int = SIMDI, notu: str = "") -> dict[str, Any]:
+def durum(kayit: dict[str, Any], olu: tuple[int, ...] = (), simdi: int = SIMDI, notu: str = "",
+          olaylar: tuple[dict[str, Any], ...] = ()) -> dict[str, Any]:
     betik = ("const e=require(process.argv[1]);const olu=JSON.parse(process.argv[4]);"
              "process.stdout.write(JSON.stringify(e.canliDurum(process.argv[2],Number(process.argv[3]),(p)=>!olu.includes(p))))")
     with tempfile.TemporaryDirectory() as t:
         d = Path(t) / "yol-haritasi" / "_durum"
         d.mkdir(parents=True)
         (d / "kos_canli.json").write_text(json.dumps(kayit), encoding="utf-8")
+        if olaylar:
+            (d / "olaylar.jsonl").write_text("".join(json.dumps(o) + "\n" for o in olaylar), encoding="utf-8")
         if notu:
             (d / "CANLI.md").write_text(notu, encoding="utf-8")
         r = subprocess.run([NODE or "node", "-e", betik, str(EXT), t, str(simdi), json.dumps(olu)],
@@ -141,6 +144,31 @@ class CanliYuvaTest(unittest.TestCase):
         y = yuva(1, asama={"ad": "birlestirme", "metin": "birleştiriyor", "baslangic": SIMDI - 5})
         for h in ciz(durum(kayit(y))):
             self.assertIn("Adım bekleniyor… birleştiriyor", h)
+
+    def test_cizelge_son_kosunun_olaylari(self) -> None:
+        def o(olay: str, dk: int, **ek: Any) -> dict[str, Any]:
+            return {"zaman": f"2026-12-05T06:{dk:02d}:00", "olay": olay, **ek}
+
+        olaylar = (o("bitti", 0, id="eski-1"), o("kos_sur_basla", 1, kip="gece"), o("basla", 2, id="a-1", oturum="yuva-2"),
+                   o("kos_kaydet", 3, id="a-1"), o("bitti", 4, id="a-1"), o("kos_birlestir", 5, id="a-1", durum="cakisma", yuva=2),
+                   o("kos_tam_takim", 6, sonuc="kırık"))
+        d = durum(kayit(yuva(1)), olaylar=olaylar)
+        satir = d["kosu"]["olaylar"]
+        self.assertEqual([(x["saat"], x["ad"], x["id"], x["yuva"]) for x in satir], [
+            ("06:01:00", "koşu başladı", "", 0), ("06:02:00", "işe başlandı", "a-1", 2), ("06:04:00", "iş bitti", "a-1", 2),
+            ("06:05:00", "birleştirilemedi", "a-1", 2), ("06:06:00", "tam test: kırık", "", 0)])
+        bant = ciz(d)[0]
+        self.assertIn("Bu koşuda ne oldu (5)", bant)
+        self.assertIn("A-1", bant)
+        self.assertIn("yuva 2", bant)
+        self.assertLess(bant.index("tam test: kırık"), bant.index("koşu başladı"))  # en yeni üstte
+        self.assertIn("Bu koşuda ne oldu", ciz(durum(kayit(), olu=(1,), simdi=SIMDI + 9000, olaylar=olaylar))[0])  # duran bant
+
+    def test_cizelge_son_yirmi(self) -> None:
+        olaylar = ({"olay": "kos_sur_basla"},) + tuple({"olay": "ekle", "id": f"y-{i}"} for i in range(25))
+        satir = durum(kayit(yuva(1)), olaylar=olaylar)["kosu"]["olaylar"]
+        self.assertEqual((len(satir), satir[0]["id"], satir[-1]["id"]), (20, "y-5", "y-24"))
+        self.assertNotIn("Bu koşuda ne oldu", ciz(durum(kayit(yuva(1))))[0])
 
 
 if __name__ == "__main__":
