@@ -182,7 +182,7 @@ def profil(ayar: Ayar, zorla: bool = False) -> dict[str, Any]:
             if "tool" in v2 and "ruff" in v2["tool"]:
                 komutlar.setdefault("lint", "uvx ruff check .")
             if "tool" in v2 and "mypy" in v2["tool"]:
-                komutlar.setdefault("tip", "uvx mypy .")
+                komutlar.setdefault("tip", "uvx --from mypy python -m mypy .")
         elif m.name == "requirements.txt":
             bagimlilik += [
                 f"{g}:{s.strip()}" for s in m.read_text(encoding="utf-8").splitlines()[:30] if s.strip() and not s.startswith("#")
