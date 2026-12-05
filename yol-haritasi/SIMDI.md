@@ -1,9 +1,9 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %92 (848 / 914 yaprak) · güncellendi 2026-12-05T06:43:26+03:00
+yol-haritasi · %92 (849 / 914 yaprak) · güncellendi 2026-12-05T06:48:27+03:00
 
-▶ **[[Harita 11 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-48b|MOT-HRT-48b]]** Sürücü aşaması · sırada
+▶ **[[Harita 11 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-48b|MOT-HRT-48b]]** Sürücü aşaması · yapılıyor
   Motor › Harita (11. parça) › 48 › 48b
 
 ## Sırada
@@ -17,7 +17,7 @@ yol-haritasi · %92 (848 / 914 yaprak) · güncellendi 2026-12-05T06:43:26+03:00
 7. [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-15a|MOT-DVR-15a]] Dinamik iz
 8. [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-17a|MOT-DVR-17a]] Ajan
 9. [[Plan yürütücü 22 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-114a|MOT-KOS-114a]] Motor: koşu bitince canlı not 'son yürüyen' olur (hazır kodu doğrula)
-10. [[Eklenti ve kurulum 2 — Claude Code eklentisi ve komutlar kolayca kurulur, güncel kalır#^ekl-kur-9a|EKL-KUR-9a]] SessionStart satırı
+10. [[Başlangıç hattı 20 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-155|MOT-BAS-155]] Önlem: Skill önerisi maddesi .claude yazımında kişiye bağlı
 
 ## Kişi kararı bekliyor
 
@@ -41,4 +41,4 @@ yol-haritasi · %92 (848 / 914 yaprak) · güncellendi 2026-12-05T06:43:26+03:00
 - [[S-0085 Skill önerisi «mot-dvr» iş türü tekrarlıyor]] (skill)
 - [[S-0086 Tam takım kırık 4 test düştü (54873a2e)]] (hata)
 
-Biten / iptal yaprak: 863
+Biten / iptal yaprak: 864

@@ -73,12 +73,13 @@ Amaç: Claude Code eklentisi ve komutlar kolayca kurulur, güncel kalır.
   - kaynak:: [[F-0066 Sürüm kontrolü ve tek komutla güncelleme (yh surum yh guncelle)]]
   - dosyalar:: motor/yolharitasi/kanca.py, eklenti/yh-harita/extension.js, tests/test_surum_kanca.py, tests/test_eklenti_surum.py
   - efor:: sonnet-medium
-  - [ ] **9a** SessionStart satırı [id:: ekl-kur-9a] ^ekl-kur-9a
+  - [x] **9a** SessionStart satırı [id:: ekl-kur-9a] ^ekl-kur-9a
     - kaynak:: [[F-0066 Sürüm kontrolü ve tek komutla güncelleme (yh surum yh guncelle)]]
     - sade:: önbellekten (gerekirse arka planda yenileyerek) eskiyse tek satır; güncelse hiçbir şey
     - efor:: sonnet-medium
     - oncelik:: P3
-    - dosyalar:: motor/yolharitasi/kanca.py, motor/yolharitasi/surum.py, tests/test_surum_kanca.py
+    - dosyalar:: motor/yolharitasi/kanca.py, motor/yolharitasi/surum.py, tests/test_surum_kanca.py, motor/yolharitasi/kos.py, motor/yolharitasi/yuva.py, tests/test_kos_canli_yuva.py
+    - kanit:: tests/test_surum_kanca.py + paket test listesi + test_surum: 424 test OK (1 atlandı); ruff düzeltmesi sonrası test_surum_kanca/test_surum/test_kanca/test_kanca_karsilama 32 OK, uvx ruff check . temiz. mypy KOŞULAMADI: uvx mypy Uygulama Denetimi'ne takıldı (os error 4551). Canlı kanca çıktısıyla satır görülmedi; satır birim testle doğrulandı.
   - [ ] **9b** Eklenti [id:: ekl-kur-9b] [dependsOn:: ekl-kur-9a] ^ekl-kur-9b
     - kaynak:: [[F-0066 Sürüm kontrolü ve tek komutla güncelleme (yh surum yh guncelle)]]
     - efor:: sonnet-medium

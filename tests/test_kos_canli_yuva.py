@@ -2,8 +2,11 @@
 
 from __future__ import annotations
 
+import os
 import shutil
+import time
 import unittest
+from unittest import mock
 
 from tests.ornek import KasaTesti
 from yolharitasi import islem, kos, yuva
@@ -82,6 +85,66 @@ class YuvaAdimHalkasiTesti(KasaTesti):
         self.assertIn("## Adımlar", n)
         self.assertNotIn("## Yuva", n)
         self.assertNotIn("adimlar", kos.canli_oku(self.a)["madde"])
+
+    def test_surucu_kaydi_yoksa_asama_yazilmaz(self) -> None:
+        yuva.asama_yaz(self.a, "secim")
+        yuva.tam_takim_yaz(self.a, {"baslangic": 1.0, "sha": "abc"})
+        self.assertFalse(kos.canli_yolu(self.a).exists())
+
+    def test_surucu_asamasi_yazilir_ve_kalkar(self) -> None:
+        kos.canli_surucu(self.a, os.getpid(), lambda: 100.0)
+        with yuva.asama(self.a, "secim", lambda: 100.0):
+            self.assertEqual(
+                kos.canli_oku(self.a)["asama"], {"ad": "secim", "metin": "sıradaki seçiliyor", "baslangic": 100.0}
+            )
+            self.assertIn("sıradaki seçiliyor 3 dk", kos.canli_metni(self.a, lambda: 280.0))
+        self.assertNotIn("asama", kos.canli_oku(self.a))
+        self.assertIn("madde arası", kos.canli_metni(self.a, lambda: 280.0))
+
+    def test_secim_yalniz_surucu_surecinde(self) -> None:
+        gorulen: list[object] = []
+
+        def sahte(*_a: object) -> str:
+            gorulen.append(kos.canli_oku(self.a).get("asama"))
+            return "DUR deneme"
+
+        with mock.patch.object(kos, "_sonraki", sahte):
+            kos.canli_surucu(self.a, os.getpid() + 1)
+            kos.sonraki(self.a)
+            kos.canli_surucu(self.a, os.getpid())
+            kos.sonraki(self.a)
+        self.assertIsNone(gorulen[0])
+        self.assertEqual(gorulen[1]["ad"], "secim")  # type: ignore[index]
+        self.assertNotIn("asama", kos.canli_oku(self.a))
+
+    def test_limit_bekleme_asamasi(self) -> None:
+        kos.canli_surucu(self.a, os.getpid(), lambda: 100.0)
+        gorulen: list[dict[str, object]] = []
+        with mock.patch.object(kos, "hesap_dizinleri", lambda _a: ([], [])), mock.patch.object(kos, "_devir_karti"):
+            kos._limit_bekle(
+                self.a, ("five_hour", 5000.0), lambda _s: gorulen.append(kos.canli_oku(self.a)["asama"]), lambda: 100.0
+            )
+        saat = time.strftime("%H:%M", time.localtime(5000.0))
+        self.assertEqual(gorulen[0]["metin"], f"limit bekleniyor {saat}")
+        self.assertEqual(gorulen[0]["bitis"], 5000.0)
+        self.assertNotIn("asama", kos.canli_oku(self.a))
+
+    def test_tam_test_canli_kayitta(self) -> None:
+        kos.canli_surucu(self.a, os.getpid(), lambda: 100.0)
+        yuva.tam_takim_yaz(self.a, {"baslangic": 100.0, "sha": "abc", "hedef": "x"})
+        self.assertEqual(kos.canli_oku(self.a)["tam_takim"], {"baslangic": 100.0, "sha": "abc"})
+        self.assertIn("tam test koşuyor 3 dk", kos.canli_metni(self.a, lambda: 280.0))
+        yuva.tam_takim_yaz(self.a, None)
+        self.assertNotIn("tam_takim", kos.canli_oku(self.a))
+
+    def test_yuva_asamasi_satir_ve_notta_kapaninca_gider(self) -> None:
+        self.ac(1)
+        yuva.arac(self.a, 1, "Bash", "testler")
+        yuva.asama_yaz(self.a, "birlestirme", lambda: 100.0, k=1)
+        self.assertTrue(yuva.satirlar(self.a, lambda: 220.0)[0].endswith("birleştiriyor 2 dk"))
+        self.assertIn("Sürücü: birleştiriyor", self.notu())
+        yuva.kapat(self.a, 1)
+        self.assertNotIn("yuvalar", kos.canli_oku(self.a))
 
 
 if __name__ == "__main__":

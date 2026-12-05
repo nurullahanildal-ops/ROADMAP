@@ -8,7 +8,7 @@ merdiven: 1
 boyut: M
 dogrulandi: evet
 maddeler: ekl-kur-7, ekl-kur-7a, ekl-kur-7b, ekl-kur-8, ekl-kur-8a, ekl-kur-9, ekl-kur-9a, ekl-kur-9b
-ilerleme: 3/8
+ilerleme: 4/8
 ---
 # F-0066 Sürüm kontrolü ve tek komutla güncelleme (yh surum / yh guncelle)
 

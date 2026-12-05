@@ -981,6 +981,7 @@ def tam_takim_baslat(
     _tam_takim_kaydi(ayar).parent.mkdir(parents=True, exist_ok=True)
     _tam_takim_kaydi(ayar).write_text(json.dumps(kayit, ensure_ascii=False), encoding="utf-8")
     olay.yaz(ayar.durum_dizini, "kos_tam_takim_basla", sha=kayit["sha"], gece=gece, parca=len(parcalar))
+    _tam_takim_canli(ayar, saat)
     return kayit
 
 
@@ -1045,6 +1046,7 @@ def tam_takim_denetle(
         gecici_sil(temp)
     with contextlib.suppress(OSError):
         _tam_takim_kaydi(ayar).unlink()
+    _tam_takim_canli(ayar, saat)
     son_madde = son_madde or str(k.get("madde") or "")
     if artik and son_madde:
         onceki = [o for o in olay.oku(ayar.durum_dizini)[:-1] if o.get("olay") == "kos_tam_takim"]
@@ -1089,8 +1091,11 @@ def tam_takim_turu(
     if biriken >= n or (son and biriken > 0):
         tam_takim_baslat(ayar, gece, saat, son_madde)
     if son and gece:
-        while tam_takim_suruyor(ayar) and tam_takim_denetle(ayar, saat, canli) is None:
-            uyku(15)
+        from . import yuva
+
+        with yuva.asama(ayar, "tam_test", saat):  # MOT-HRT-48b: sürücü sonucu bekliyor
+            while tam_takim_suruyor(ayar) and tam_takim_denetle(ayar, saat, canli) is None:
+                uyku(15)
 
 
 def tam_takim_satiri(ayar: Ayar) -> str | None:
@@ -1329,7 +1334,21 @@ def canli_surucu(ayar: Ayar, pid: int, saat: Callable[[], float] = time.time, ki
     v = canli_oku(ayar)
     simdi = saat()
     v["surucu"] = {"pid": pid, "baslangic": simdi, "hesap": hesap_etiketi(), "kip": kip}
+    v.pop("asama", None)  # MOT-HRT-48b: önceki sürücüden kalan aşama
     _canli_kaydet(ayar, v, simdi)
+    _tam_takim_canli(ayar, saat)
+
+
+def _tam_takim_canli(ayar: Ayar, saat: Callable[[], float] = time.time) -> None:
+    """MOT-HRT-48b: arka plandaki tam testin durumu canlı kayda (sürücü kaydı yoksa dokunmaz)."""
+    from . import yuva
+
+    yuva.tam_takim_yaz(ayar, tam_takim_suruyor(ayar), saat)
+
+
+def _surucu_mu(ayar: Ayar) -> bool:
+    s = canli_oku(ayar).get("surucu")
+    return isinstance(s, dict) and s.get("pid") == os.getpid()
 
 
 def baska_zincir(ayar: Ayar, saat: Callable[[], float] = time.time, canli: Callable[[int], bool] | None = None) -> str | None:
@@ -1581,6 +1600,24 @@ def sonraki(
     maddeler `[?]`'ye alınıp atlanır, zincir başka hazır maddeyle sürer; DUR yalnız hazır madde kalmayınca.
     `grupla` > 1: aynı alan + aynı kademe + küçük (boyut S / boş) + ayrık dosyalı hazır maddeler tek pakette (en çok
     GRUP_SINIRI); uygun eş yoksa çıktı tek paketle aynıdır."""
+    if _surucu_mu(ayar):  # MOT-HRT-48b: seçim sürerken panel "sıradaki seçiliyor" görür
+        from . import yuva
+
+        with yuva.asama(ayar, "secim", saat):
+            return _sonraki(ayar, baslat, gozetimsiz, saat, baglam_denetle, oturum, grupla, zorla)
+    return _sonraki(ayar, baslat, gozetimsiz, saat, baglam_denetle, oturum, grupla, zorla)
+
+
+def _sonraki(
+    ayar: Ayar,
+    baslat: bool,
+    gozetimsiz: bool,
+    saat: Callable[[], float],
+    baglam_denetle: bool,
+    oturum: str,
+    grupla: int,
+    zorla: bool,
+) -> str:
     from . import islem
     from .sira import bekleme_nedeni, kapi
 
@@ -2211,15 +2248,18 @@ def canli_metni(ayar: Ayar, saat: Callable[[], float] = time.time, canli: Callab
     s = v.get("surucu")
     m = v.get("madde")
     durum = "sürücü canlı" if isinstance(s, dict) else "canlı kayıt"
+    from . import yuva
+
+    asamalar = "".join(f" · {a}" for a in yuva.asama_satirlari(ayar, saat()))
     if not isinstance(m, dict):
         if y := _yuva_satirlari(ayar, saat):
-            return durum + f" · {len(y)} yuva"
-        return durum + " · madde arası"
+            return durum + f" · {len(y)} yuva" + asamalar
+        return durum + (asamalar or " · madde arası")
     try:
         sure = _sure(saat() - float(m.get("baslangic") or saat()))
     except (TypeError, ValueError):
         sure = "?"
-    return f"{durum} · madde {m.get('kod') or m.get('id')} · {sure}"
+    return f"{durum} · madde {m.get('kod') or m.get('id')} · {sure}{asamalar}"
 
 
 ACIKLAMA_BASI = re.compile(r"^\s*durum:\s*bitti\s*[·:;,—–-]*\s*", re.I)
@@ -2895,9 +2935,13 @@ def _sur(
         from . import koruma as koruma_modulu
 
         def _yuva_calistir(a: Ayar, istem: str, mdl: str, efr: str, k: int) -> tuple[int, str]:
-            if calistir is claude_calistir:
-                return claude_calistir(a, istem, mdl, efr, k)
-            return calistir(a, istem, mdl, efr)
+            from . import yuva
+
+            ozgun = calistir is claude_calistir
+            sonuc = claude_calistir(a, istem, mdl, efr, k) if ozgun else calistir(a, istem, mdl, efr)
+            # MOT-HRT-48b: işçi döndü, sıra sürücüde; iş ağacındaki iş birleştirilir. Yuva kapanınca aşama gider.
+            yuva.asama_yaz(ayar, "birlestirme" if a.kod_kok != ayar.kod_kok else "kayit", saat, k=k)
+            return sonuc
 
         sonuc = esdongu.surdur(
             ayar, _yuva_calistir, azami, uyku, saat, bekle, bool(dal) or koruma_modulu.acik_mi(ayar), gece,
@@ -2930,6 +2974,9 @@ def _sur(
         koruma_ref = koruma.nokta(ayar, f"{m.kod} öncesi", saat())  # ağaca dokunmaz; kayıpta dönüş noktası
         with _ortam_gecici("YH_KOS_SURUCU", "1"):  # işçinin `yh bitti`si elle commit atmasın: commit'i sürücü atar
             rc, cikti = calistir(ayar, f"[ctx:atla]\n{p}\n\n{SOZLESME}", model, efor)
+        from . import yuva
+
+        yuva.asama_yaz(ayar, "kayit", saat)  # MOT-HRT-48b: işçi döndü; denetim, kayıt, commit sürücüde
         if ihlal := koruma.ihlal_izi(ayar, git_once):  # MOT-KOS-50b: kanca kaçırırsa da dur, kayıt yapma
             olay.yaz(ayar.durum_dizini, "kos_git_ihlal", id=m.id, iz=ihlal, ref=koruma_ref)
             sonuc = _dur(
@@ -2976,6 +3023,7 @@ def _sur(
         _kuyruk_uygula(ayar)  # madde arası: sohbetten gelen yazılar sırayla (MOT-KOS-32b)
         _istek_uygula(ayar)  # madde arası: panel istekleri ilgili alanda madde olur (MOT-KOS-37b)
         _cozulen_sorunlari_kapat(ayar)  # çözüm maddesi bittiği hâlde açık kalan sorun panelde kalmasın
+        yuva.asama_sil(ayar, "kayit", saat)
         if tm := re.search(r"model: (\w+) · efor: (\w+)", k):
             tekrar[m.id] = (tm.group(1), tm.group(2))
         if k.startswith("DUR"):
@@ -3232,7 +3280,10 @@ def _limit_bekle(ayar: Ayar, dolu: tuple[str, float | None], uyku: Callable[[flo
             ad, sifirla, et_bekle = o[0], o[1], et
     olay.yaz(ayar.durum_dizini, "kos_limit_bekle", limit=ad, sifirlanma=sifirla, hesap=et_bekle)
     _devir_karti(ayar)
-    uyku(max(0.0, (sifirla or 0) - saat()) + 5)
+    from . import yuva
+
+    with yuva.asama(ayar, "limit", saat, bitis=sifirla):  # MOT-HRT-48b
+        uyku(max(0.0, (sifirla or 0) - saat()) + 5)
     limit_yaz(ayar, {ad: {"utilization": 0.0, "resetsAt": None}}, saat(), et_bekle)
     if et_bekle != su:
         _hesap_gec(ayar, su, et_bekle, next(d for d, et in sira if et == et_bekle), ad)
