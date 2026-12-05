@@ -25,8 +25,14 @@ kod: MOT-DVR
   - sade:: Belgeler eski araç kuralını anlatıyor; yeni aday kuralı yazılmalı
   - bulundu:: mot-dvr-1b
   - kanit:: docs/TASARIM.md ve skills/yh/reference/hat.md araç adayı kuralına (MOT-DVR-1b, arac.py) göre güncellendi; paket test listesi + test_arac, test_arac_zincir: 358 test OK; uvx ruff check . temiz; mypy koşulmadı (yalnız belge); commit yok
-- [ ] **26** Yan etki listesi onay turu sorusuna ve kurulum eksik öteki özetlere bağlansın [id:: mot-dvr-26] ^mot-dvr-26
+- [x] **26** Yan etki listesi onay turu sorusuna ve kurulum eksik öteki özetlere bağlansın [id:: mot-dvr-26] ^mot-dvr-26
   - efor:: sonnet-low
   - dosyalar:: motor/yolharitasi/onaytur.py,motor/yolharitasi/kesif.py,motor/yolharitasi/bosluk.py,skills/yh/reference/hat.md,tests/test_onaytur.py
   - sade:: Zincirdeki onay sorusu yan etkileri de göstersin; eksik kurulum kırık sayılmasın
   - bulundu:: mot-dvr-4a
+  - kanit:: onaytur.taban_adimi sorusuna taban.yan_etkiler eklendi; kesif.etki ve bosluk 'kurulum eksik'i kırıktan ayırıyor; hat.md güncel. 21 dosyalık liste + test_taban: 211 test OK (3 atlandı), ruff temiz; mypy Uygulama Denetimi yüzünden koşulamadı
+- [ ] **27** İstek sınıflandırma kurulum eksik taban komutunu kırık saymasın [id:: mot-dvr-27] ^mot-dvr-27
+  - efor:: sonnet-medium
+  - dosyalar:: motor/yolharitasi/amac.py,tests/test_amac.py
+  - sade:: Eksik kurulum, istek listesinde bozuk özellik gibi görünmesin
+  - bulundu:: mot-dvr-26
