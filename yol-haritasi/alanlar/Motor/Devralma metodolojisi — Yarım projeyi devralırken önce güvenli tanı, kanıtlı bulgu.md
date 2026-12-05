@@ -124,7 +124,7 @@ Amaç: Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu, taze a
     - oncelik:: P3
     - kanit:: kod_haritasi graphify-out olsa da kendi stdlib ağını kurar (erken boş moduller dönüşü ve mimari.py'deki 'sayılmadı' işareti kaldırıldı); tests/test_mimari.py test_graphify_varken_bulgu_bosalmaz; test_mimari, test_eklenti, test_backend, test_onaytur, test_amac 79 test OK; kesif anan öteki 10 modül 71 test OK (2 atlandı); ruff temiz; mypy motor 154 dosya temiz
     - bulunan:: 1/1
-- [ ] **21** Çözüm: Skill önerisi: «mot-dvr» iş türü tekrarlıyor [id:: mot-dvr-21] ^mot-dvr-21
+- [x] **21** Çözüm: Skill önerisi: «mot-dvr» iş türü tekrarlıyor [id:: mot-dvr-21] ^mot-dvr-21
   - oncelik:: P2
   - sorun:: S-0085
   - soru:: mot-dvr skill taslağı hazır, .claude korunan yol. PowerShell'de çalıştır (son satır True yazmalı): New-Item -ItemType Directory -Force 'C:\Projeler\yol-haritasi\.claude\skills\mot-dvr' | Out-Null; Copy-Item -Force 'C:\Users\USER\AppData\Local\Temp\claude\s\736281682868\scratchpad\mot-dvr\SKILL.md' 'C:\Projeler\yol-haritasi\.claude\skills\mot-dvr\SKILL.md'; Test-Path 'C:\Projeler\yol-haritasi\.claude\skills\mot-dvr\SKILL.md'; onaylıyor musun?
@@ -133,6 +133,7 @@ Amaç: Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu, taze a
   - secenek:: Ana oturum yazsın
   - secenek:: Vazgeç, skill'siz sürsün
   - oneri:: Kopyaladım
+  - kanit:: kişi: K-0332 (ana oturum yazsın) · dosya: .claude/skills/mot-dvr/SKILL.md · dosya_geldi_mi True · andığı yollar var · LF · test 18/18 (test_dvr_skill, skill_saglik_64a, skill_tur_bag_119)
 - [x] **23** Çözüm: Tam takım kırık: 4 test düştü (54873a2e) [id:: mot-dvr-23] ^mot-dvr-23
   - oncelik:: P0
   - sorun:: S-0086

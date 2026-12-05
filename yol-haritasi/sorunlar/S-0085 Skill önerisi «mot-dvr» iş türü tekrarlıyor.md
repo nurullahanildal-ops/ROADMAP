@@ -3,9 +3,10 @@ tur: sorun
 id: S-0085
 madde: mot-dvr-14a
 sorun_turu: skill
-durum: acik
+durum: kapali
 tarih: 2026-12-05
 cozum: mot-dvr-21
+kapanis: 2026-12-05
 ---
 # S-0085 Skill önerisi: «mot-dvr» iş türü tekrarlıyor
 

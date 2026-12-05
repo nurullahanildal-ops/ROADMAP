@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: kisi
 tarih: 2026-12-05
 dugum: mot-dvr-21
+uygulandi: 2026-12-05
 ---
 # K-0332 mot-dvr skill taslağı hazır, .claude korunan yol. PowerShell'de çalıştır (son satır True yazmalı): New-Item -ItemType Directory -Force 'C:\Projeler\yol-haritasi\.claude\skills\mot-dvr' | Out-Null; Copy-Item -Force 'C:\Users\USER\AppData\Local\Temp\claude\s\736281682868\scratchpad\mot-dvr\SKILL.md' 'C:\Projeler\yol-haritasi\.claude\skills\mot-dvr\SKILL.md'; Test-Path 'C:\Projeler\yol-haritasi\.claude\skills\mot-dvr\SKILL.md'; onaylıyor musun?
 
