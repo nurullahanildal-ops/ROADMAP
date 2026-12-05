@@ -81,7 +81,7 @@ Amaç: İkinci makine (laptop) ya da başka geliştirici GitHub deposunu klonlay
     - efor:: sonnet-medium
     - oncelik:: P2
     - dosyalar:: motor/yolharitasi/uzak_yuva.py, motor/yolharitasi/esdongu.py, motor/yolharitasi/ikinci.py, motor/yolharitasi/serit.py, motor/yolharitasi/denetci.py, motor/yolharitasi/yuva.py, motor/yolharitasi/sahiplik.py, motor/yolharitasi/kos.py, motor/yolharitasi/cli.py, eklenti/yh-harita/extension.js, harita/harita.html, tests/
-    - sade:: Ajan yuvası (uzak_yuva, panel "Laptopta başlat", yh ikinci --makine, şerit uzak yuvaları) ve testleri silinir. `yuk_engeli` tam takım uzak için kalır (uzak.py'ye taşınır); yh uzak, uzak_ssh, uzak_kapi, makine.py kalır (K-0321)
+    - sade:: Ajan yuvası (uzak_yuva, `kos uzak`un ekip dışı yolu ikinci.uzak_baslat, yh ikinci --makine, şerit uzak yuvaları) ve testleri silinir; panel "Laptopta başlat" düğmesi kalır, ekip isteği gönderir (K-0323). `yuk_engeli` tam takım uzak için kalır (uzak.py'ye taşınır); yh uzak, uzak_ssh, uzak_kapi, makine.py kalır (K-0321)
   - [ ] **5b** Harita ve belge [id:: mot-ekp-5b] [dependsOn:: mot-ekp-5a] ^mot-ekp-5b
     - kaynak:: [[F-0067 GitHub ekip kipi makineler ref sahipliği]]
     - efor:: sonnet-low
@@ -118,3 +118,11 @@ Amaç: İkinci makine (laptop) ya da başka geliştirici GitHub deposunu klonlay
   - efor:: sonnet-medium
   - oncelik:: P2
   - kanit:: test 5/5 (test_ortam) + test_kur_hesap OK: ortam.py denetle (git + kimlik, Python 3.11+, uv, gh + giriş, Claude Code, skill-creator, VS Code, panel) ve kur (her eksik ayrı sorulur, pazar yoksa önce eklenir); kur_kullanici --ortam / --eksikleri-kur, kurulum sonunda denetim yazılır; yh-kur skill adım 3; gerçek koşu: ana hesap 1 eksik (genel git kimliği), ikinci hesap skill-creator eksik; tam takım 3265 test (12 atlandı): tek düşen test_readme (py -3.12 yazımı) düzeltildi, yeniden OK; ruff temiz; mypy 158 dosya temiz
+- [x] **9** Makineden makineye koşu başlatma ve iş alma sırası [id:: mot-ekp-9] ^mot-ekp-9
+  - kaynak:: kişi isteği 2026-12-05 ("buradan basınca laptop uzakta olsa bile koşu başlasın; tersi de; birinin aldığı sıra işlerini öteki almasın")
+  - karar:: K-0323
+  - dosyalar:: motor/yolharitasi/ekip_uzak.py, motor/yolharitasi/sahiplik.py, motor/yolharitasi/ekip_kos.py, motor/yolharitasi/kos.py, motor/yolharitasi/cli.py, motor/yolharitasi/haritaveri.py, harita/kokpit.js, tests/test_ekip_uzak.py, docs/TASARIM.md
+  - efor:: opus-high
+  - oncelik:: P1
+  - sade:: Panel düğmesi öteki makinede koşuyu GitHub üstünden başlatır (makine dakikada bir bakar); bir makinenin girdiği iş zincirine öteki girmez; ana biten işi hemen iter.
+  - kanit:: test 16/16 (test_ekip_uzak) + tam takım 3284 test OK (12 atlandı); ruff temiz; mypy 159 dosya temiz. ekip_uzak.py: istek_gonder (refs/yh/istek/<makine>, yalnız yoksa), dinle (isteği tüketir, kos devret; nabız refs/yh/nabiz; ekip_esler.json), gorev_kur (yh-ekip-dinle); sahiplik: zincir + bagimlilar uzak engeli, kendi zincirini sürdürme, P0 öne geçer; ana_it; ekipte gece dalı yok; panel düğmesi eş başına; dosya: docs/TASARIM.md §31; karar K-0323

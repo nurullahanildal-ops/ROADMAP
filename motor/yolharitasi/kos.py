@@ -2841,7 +2841,7 @@ def gece_dali(ayar: Ayar, saat: Callable[[], float] = time.time) -> str | None:
         return None
     from . import ekip_kos
 
-    if ekip_kos.rol(ayar.kok) == "uye":  # üye her maddeyi kendi `yh/<makine>/<id>` dalında yürütür (F-0067)
+    if ekip_kos.rol(ayar.kok):  # ekip (F-0067, K-0323): üye maddenin dalında, ana `main`'de yürütür ve iter
         return None
     rc, dal = _git(ayar, "rev-parse", "--abbrev-ref", "HEAD")
     if rc != 0:
@@ -3221,6 +3221,10 @@ def _sur(
         if oto and k.startswith("TAMAM"):
             yollar = sorted(set(degisen) | set(koruma.kasa_yollari(ayar, koruma.degisenler(ayar))))
             madde_commit(ayar, Harita.yukle(ayar).madde(m.id), yollar, "yh gece" if gece else "yh kos")
+            from . import ekip_kos
+
+            if itildi := ekip_kos.ana_it(ayar):  # K-0323: ana biten işi hemen iter; üye görür, sahiplik kalkar
+                olay.yaz(ayar.durum_dizini, "ekip_ana_it", id=m.id, sonuc=itildi[:200])
         olay.yaz(ayar.durum_dizini, "kos_sur_tur", id=m.id, sonuc=k.split(None, 1)[0])
         gorunum_yenile(ayar)  # MOT-HRT-38: madde bitince harita commit ve sıradaki işle güncel
         _kuyruk_uygula(ayar)  # madde arası: sohbetten gelen yazılar sırayla (MOT-KOS-32b)

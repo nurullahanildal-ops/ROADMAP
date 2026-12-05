@@ -651,13 +651,25 @@ def _dallar(h: Harita) -> list[dict[str, Any]]:
 def serit(ayar: Ayar, h: Harita, surucu: dict[str, Any]) -> dict[str, Any]:
     """Üst şerit: git dalı, dal seçicisi, renk anahtarı, gece sürücüsü hapı (canlı / durdu + yürüyen madde)."""
     makineler = _is_makineleri(ayar)
+    ekip_v = _ekip(ayar)
     return {
         "dal": git.dal(ayar.kok),
         "dallar": _dallar(h),
         "renkler": _renkler(h, surucu.get("madde") or ""),
         "surucu": {k: surucu.get(k) for k in ("canli", "madde", "adim", "son")},
-        **({"makineler": makineler} if makineler else {}),
+        **({"makineler": makineler} if makineler and not ekip_v else {}),
+        **({"ekip": ekip_v} if ekip_v else {}),
     }
+
+
+def _ekip(ayar: Ayar) -> dict[str, Any]:
+    """Ekip kipi (K-0323): bu makine ve eşleri (nabız önbelleğinden, ağa çıkmaz). Kip kapalıysa boş."""
+    from . import ekip, ekip_kos, ekip_uzak
+
+    r = ekip_kos.rol(ayar.kok)
+    if not r:
+        return {}
+    return {"rol": r, "makine": ekip.makine_adi(ayar.kok), "esler": list(ekip_uzak.esler(ayar.kok, ayar.harita).values())}
 
 
 def _is_makineleri(ayar: Ayar) -> list[str]:
