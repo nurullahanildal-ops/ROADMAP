@@ -1,14 +1,14 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %88 (924 / 1039 yaprak) · güncellendi 2026-12-06T01:59:41+03:00
+yol-haritasi · %89 (926 / 1039 yaprak) · güncellendi 2026-12-06T02:30:51+03:00
 
-▶ **[[FAZ 0 Keşif ve ana plan — C diski ve projeler yalnız metadata ile envanterlenir#^eko-ksf-1b|EKO-KSF-1b]]** Çıktı ve ölçüm · sırada
-  Ekosistem › FAZ 0 Keşif ve ana plan › 1 › 1b
+▶ **[[FAZ 0 Keşif ve ana plan — C diski ve projeler yalnız metadata ile envanterlenir#^eko-ksf-2b|EKO-KSF-2b]]** Sınıflandırma ve hedef önerisi · sırada
+  Ekosistem › FAZ 0 Keşif ve ana plan › 2 › 2b
 
 ## Sırada
 
-1. [[FAZ 0 Keşif ve ana plan — C diski ve projeler yalnız metadata ile envanterlenir#^eko-ksf-1b|EKO-KSF-1b]] Çıktı ve ölçüm
+1. [[FAZ 0 Keşif ve ana plan — C diski ve projeler yalnız metadata ile envanterlenir#^eko-ksf-2b|EKO-KSF-2b]] Sınıflandırma ve hedef önerisi
 2. [[Başlangıç hattı 20 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-161|MOT-BAS-161]] Uzak istem sınırı örnek testte 26 bayt payla geçiyor
 3. [[Düzen — her madde yerli yerinde#^mot-dzn-4a|MOT-DZN-4a]] Yeni maddede yer ve sıra denetimi
 4. [[Düzen — her madde yerli yerinde#^mot-dzn-7|MOT-DZN-7]] Çözüm: Tam takım kırık: 2 test düştü (43eaea76)
@@ -29,4 +29,4 @@ yol-haritasi · %88 (924 / 1039 yaprak) · güncellendi 2026-12-06T01:59:41+03:0
 - [[S-0088 yh kos teşhis (bağımlılık) MOT-KOS-119 kodu kendi]] (engel)
 - [[S-0091 Tam takım kırık 2 test düştü (43eaea76)]] (hata)
 
-Biten / iptal yaprak: 939
+Biten / iptal yaprak: 941
