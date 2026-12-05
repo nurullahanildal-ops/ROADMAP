@@ -5,7 +5,7 @@ kod: MOT-DZN
 ---
 # Düzen — her madde yerli yerinde (2. parça)
 
-- [ ] **2b-1** İkinci proje bağı biçimi ve geldigi alanı [id:: mot-dzn-2b-1] ^mot-dzn-2b-1
+- [x] **2b-1** İkinci proje bağı biçimi ve geldigi alanı [id:: mot-dzn-2b-1] ^mot-dzn-2b-1
   - ust:: mot-dzn-2b
   - kabul:: bicim.py ikinci:<proje>:<kod> bağını ve geldigi:: alanını tanır; test_tasi_proje'de ayrıştırma testi geçer
   - boyut:: S
@@ -13,6 +13,7 @@ kod: MOT-DZN
   - dosyalar:: motor/yolharitasi/bicim.py,tests/test_tasi_proje.py
   - sade:: Harita, başka projedeki maddeye verilen bağı ve maddenin nereden geldiğini okuyabilir.
   - oncelik:: P2
+  - kanit:: ikinci_bag_coz ve IKINCI_RE bicim.py'ye eklendi; geldigi BILINEN_ALANLAR'da; test_tasi_proje 11/11 OK, mypy+ruff temiz
 - [ ] **2b-2** Taşımada bağ kırma/koruma ve varsayılan ikinci bağ [id:: mot-dzn-2b-2] [dependsOn:: mot-dzn-2b-1] ^mot-dzn-2b-2
   - ust:: mot-dzn-2b
   - kabul:: yh/is/MOT-DZN-2B dalındaki ceb82522 işi (bagli birlikte|kir, geldigi::, iki günlüğe olay) main'e alınır; sınırı aşan bağ varsayılan olarak ikinci:<proje>:<kod> olur; test_tasi_proje geçer, ruff+mypy temiz

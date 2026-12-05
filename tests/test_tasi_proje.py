@@ -125,5 +125,42 @@ class ProjeTasimaTesti(ornek.KasaTesti):
             self.assertEqual(m.ad, "Modelleyici")
 
 
+class IkinciBagAyristirmaTesti(ornek.KasaTesti):
+    def test_ikinci_bag_coz(self) -> None:
+        from yolharitasi.bicim import ikinci_bag_coz
+
+        self.assertEqual(ikinci_bag_coz("ikinci:Modelleyici:BE-SES-6"), ("Modelleyici", "BE-SES-6"))
+        self.assertEqual(ikinci_bag_coz("ikinci:Ses Motoru:UI-AJN-1a"), ("Ses Motoru", "UI-AJN-1a"))
+        self.assertIsNone(ikinci_bag_coz("be-ses-2"))
+        self.assertIsNone(ikinci_bag_coz("ikinci:"))
+        self.assertIsNone(ikinci_bag_coz(""))
+
+    def test_ikinci_bag_dependson_ayrıstırılır(self) -> None:
+        self.not_yaz(
+            KAYNAK,
+            self.not_metni(KAYNAK).replace(
+                "[dependsOn:: be-ses-2] ^ui-ajn-1b",
+                "[dependsOn:: ikinci:Modelleyici:BE-SES-6] ^ui-ajn-1b",
+            ),
+        )
+        m = self.harita().madde("ui-ajn-1b")
+        self.assertEqual(m.bagimli, ["ikinci:modelleyici:be-ses-6"])
+
+    def test_geldigi_alani_bilinen(self) -> None:
+        from yolharitasi.bicim import BILINEN_ALANLAR
+
+        self.assertIn("geldigi", BILINEN_ALANLAR)
+        self.not_yaz(
+            KAYNAK,
+            self.not_metni(KAYNAK).replace(
+                "^ui-ajn-1a",
+                "^ui-ajn-1a\n    - geldigi:: Modelleyici:BE-SES-5",
+            ),
+        )
+        hatalar = {str(b) for b in dogrula(self.ayar) if b.seviye == "hata"}
+        self.assertFalse(any("geldigi" in h for h in hatalar))
+        self.assertEqual(self.harita().madde("ui-ajn-1a").deger("geldigi"), "Modelleyici:BE-SES-5")
+
+
 if __name__ == "__main__":
     unittest.main()

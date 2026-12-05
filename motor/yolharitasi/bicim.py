@@ -84,6 +84,7 @@ BILINEN_ALANLAR = frozenset(
         "deneme",
         "olcut",
         "sure",
+        "geldigi",
     }
 )
 
@@ -181,6 +182,15 @@ def link_adi(deger: str) -> str:
 
 BAG_ALANLARI = frozenset({"sorun", "karar", "bulundu"})
 _KOD_RE = re.compile(r"^[A-Za-z]+-[0-9][0-9A-Za-z-]*")
+IKINCI_RE = re.compile(r"^ikinci:(?P<proje>[^:]+):(?P<kod>[A-Za-z][A-Za-z0-9-]*)$", re.IGNORECASE)
+
+
+def ikinci_bag_coz(deger: str) -> tuple[str, str] | None:
+    """'ikinci:<proje>:<kod>' bağını çözer -> (proje, kod). Eşleşmezse None."""
+    m = IKINCI_RE.match(deger.strip())
+    if not m:
+        return None
+    return m.group("proje").strip(), m.group("kod")
 
 
 def bag_kimligi(ad: str, deger: str) -> str:
