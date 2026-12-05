@@ -84,6 +84,26 @@ silinir (kayıt `~/.claude/yh-kurulum.json`); `~/.claude` kurulum öncesine dön
 
 Ağır komutu ikinci bir Windows makinesinde koşturmak için `~/.yolharitasi/makineler.toml` dosyasına `[[makine]]` yaz, projede `[kos] makineler` ile aç; kapalıyken hiçbir şey değişmez. `yh uzak <makine> -- <komut>`: HEAD ayrı dala itilir, uzakta ayrı iş ağacında koşar, çıkış kodu ve günlük döner. Yalnız SSH anahtarı (parola yok); gizli bilgi bulunursa kişiye sorulmadan gitmez. Harita ve kayıt yalnız ana makinede kalır. Ayrıntı: `docs/TASARIM.md` §30.
 
+## İkinci makine: ekip kipi (F-0067)
+
+Laptop ya da başka geliştirici aynı haritada, ana makineyi beklemeden ve çakışmadan çalışır. Her makine kendi klonu,
+kendi Claude hesabı ve kendi işlemcisiyle koşar; uyum git ile olur (K-0321).
+
+1. yh'yi kur (yukarıdaki Kurulum), sonra makineyi denetle:
+   `py -3 "$HOME/.yol-haritasi/kur_kullanici.py" --eksikleri-kur` (Linux / macOS `python3`). git, Python, uv, gh ve girişi,
+   Claude Code, skill-creator eklentisi, VS Code paneli denetlenir; eksikler tek tek sorulup kurulur. İkinci Claude
+   hesabıyla çalışılacaksa `--hesap <dizin>` ekle.
+2. Projeyi GitHub'dan klonla.
+3. Makine adı ve rol: `git config yh.makine laptop`, `yh ekip kip uye`. Ana makinede bir kez `yh ekip kip ana`.
+4. Koş: `/yh-kos`. Her seçimde `git fetch`; madde `refs/yh/sahip/<id>` ile sahiplenilir (iki makine aynı maddeyi
+   alamaz). Üye makine işi `yh/<makine>/<id>` dalında yürütür; madde kapanınca commit, dal itilir, `gh pr create`.
+5. Ana makinede `yh ekip al`: bekleyen dallar ve çakışma durumu; `yh ekip al sina <dal>`: birleşik hâli geçici ağaçta
+   test; `yh ekip al birlestir <dal>`: ana dala alır, üretilen notları yeniler. Push kişiye sorulur. Sahiplik, madde ana
+   dalda `[x]` görününce kalkar.
+
+Harita notları birleşmede çakışmaz: `.gitattributes` üretilen notları ve alan notlarını yh birleştirme sürücüsüne bağlar
+(`yh ekip kip` sürücüyü klonun git ayarına yazar). `_durum/`, `.yolharitasi/`, `.yh-is/` makineye özeldir, git izlemez.
+
 ## Sürümler
 
 Değişiklikler ve sürüm düzeni: [CHANGELOG.md](CHANGELOG.md). Sürümler `vX.Y.Z` etiketiyle çıkar.

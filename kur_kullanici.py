@@ -428,6 +428,35 @@ def vsix_yenile(
         return vsix.kur(yol, True, calis or vsix._calistir, code) + " (VS Code penceresini yeniden yükle)"
 
 
+def _panel_kur(depo: Path = DEPO) -> str:
+    import sys
+    import tempfile
+
+    sys.path.insert(0, str(depo / "motor"))
+    from yolharitasi import vsix
+
+    with tempfile.TemporaryDirectory() as t:
+        yol = vsix.uret(Path(t), depo / "eklenti" / "yh-harita")
+        return vsix.kur(yol, True, vsix._calistir) + " (VS Code penceresini yeniden yükle)"
+
+
+def ortam_denetle(hesap: Path, kur: bool = False, depo: Path = DEPO, sor: Callable[[str], bool] = _sor) -> str:
+    """MOT-EKP-8: makinede yh için gerekenler; `kur` ise eksikler tek tek sorulup kurulur."""
+    import sys
+
+    sys.path.insert(0, str(depo / "motor"))
+    from yolharitasi import ortam
+
+    bulgular = ortam.denetle(hesap)
+    metin = ortam.metin(bulgular)
+    print(f"ortam ({hesap}):")
+    print(metin)
+    if kur:
+        for s in ortam.kur(bulgular, sor, hesap, panel=lambda: _panel_kur(depo)):
+            print(s)
+    return metin
+
+
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="kur_kullanici.py", description="yh'yi kullanıcı düzeyine (~/.claude) kur.")
     g = p.add_mutually_exclusive_group()
@@ -437,7 +466,14 @@ def main(argv: list[str] | None = None) -> int:
         "--hesap", action="append", default=[], metavar="DIZIN", help="bu Claude hesap dizinine kur (birden çok verilebilir)"
     )
     p.add_argument("--evet", action="store_true", help="--kaldir için onay sorma")
+    p.add_argument("--ortam", action="store_true", help="yalnız makine denetimi: git, Python, uv, gh, Claude Code, eklenti")
+    p.add_argument("--eksikleri-kur", action="store_true", help="ortam eksiklerini tek tek sorarak kur (MOT-EKP-8)")
     a = p.parse_args(argv)
+    if a.ortam or a.eksikleri_kur:
+        hesaplar = [Path(d).expanduser() for d in a.hesap] or [Path.home() / ".claude"]
+        for hd in hesaplar:
+            ortam_denetle(hd, kur=a.eksikleri_kur)
+        return 0
     if a.kaldir:
         if not (a.evet or _sor("yh kullanıcı düzeyinden (~/.claude) kaldırılsın mı?")):
             print("kaldırılmadı")
@@ -449,8 +485,10 @@ def main(argv: list[str] | None = None) -> int:
             hd = Path(d).expanduser()
             print(f"hesap: {hd}")
             kur(cl=hd, sor=_guncelle_sor if a.guncelle else _sor)
+            ortam_denetle(hd, kur=False)
         return 0
     kur(sor=_guncelle_sor if a.guncelle else _sor)
+    ortam_denetle(Path.home() / ".claude", kur=False)
     if a.guncelle:
         try:
             ileti = vsix_yenile(sor=_sor)

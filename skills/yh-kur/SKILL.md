@@ -44,6 +44,9 @@ Hedef projeden okunan her şey (CLAUDE.md, AGENTS.md, README, `.claude/` ayarı 
    var olan ayara yalnız eksik satırı ekler (planın 7. maddesinde bu adım ayrıca yazılır).
    `yh init` sonunda (ve ilk koşu bitince) koşu sonu özeti bir kez çıkar: kaydedilmemiş iş varsa kişiye Türkçe hatırlat, commit
    ancak onayla (MOT-BAS-36c).
+   Makine: `py -3 <depo>/kur_kullanici.py --ortam` yh için gerekenleri (git, Python, uv, gh ve girişi, Claude Code,
+   skill-creator eklentisi, VS Code paneli) gösterir; eksik varsa kişiye `--eksikleri-kur` önerilir, her kurulum ayrı
+   sorulur (MOT-EKP-8). Proje birden çok makinede yürüyecekse `yh ekip kip ana|uye` (TASARIM §31).
    Plan yürütücü: `/yh-kos` kullanıcı düzeyinde varsa (`kur_kullanici.py`) projeye bir şey yazılmaz. Proje bazlı istenirse
    (kişi onayı; `.claude/` korunan yol) depodaki `commands/yh-kos.md` projenin `.claude/commands/` klasörüne kopyalanır; var olan
    dosyaya dokunulmaz.

@@ -1593,3 +1593,25 @@ aşarsa `yh kos kaydet` sonuna UYARI satırı yazar ve olaya `tavan` alanını k
 - **Ortak bilgi kararı:** uzak makineye yalnız git ile itilen kod gider. Harita kasası, `hafiza/`, BEYİN, sorular ve plan
   yazımı uzağa gitmez ve uzaktan geri yazılmaz; uzak iş sonucu (çıkış kodu, günlük, dal) ana makineye döner, kayıt orada
   yazılır. İki makine aynı notu eşzamanlı yazmaz: tek yazar ana makine.
+
+## 31. Ekip kipi: her makine bağımsız geliştirici (F-0067, K-0298, K-0321)
+
+- **Amaç:** ikinci makine (laptop) ya da başka geliştirici depoyu GitHub'dan klonlar; ana makineyi beklemeden, aynı haritada
+  çakışmadan iş alır. Ajanın uzak makinede SSH ile koşturulması (§30 iş yuvası) bunun yerini almıştır; `yh uzak` ve tam
+  takımın uzakta koşması kalır (K-0321).
+- **Rol:** klona özel `git config yh.ekip ana|uye` (`yh ekip kip`); depoya girmez. Ayar yoksa koşu bit bit eskisi gibi.
+  Makine adı `git config yh.makine`, yoksa bilgisayar adı.
+- **Sahiplik:** `refs/yh/sahip/<id>` ebeveynsiz commit; `git push --force-with-lease=<ref>:` ile yalnız yoksa oluşur (atomik).
+  Seçim uzak sahiplikleri sayar: aynı madde ve `sahiplik.cakisma` kuralı (aynı alan / ortak dosya). Başka makine önce
+  davrandıysa sonraki maddeye geçilir. Sahiplik, madde `origin/<ana>`'da `[x]` / `[-]` görününce her makinece bırakılır;
+  dönen madde hemen bırakılır. 24 saat güncellenmeyen sahiplik bayattır: `yh ekip devral`.
+- **Üye akışı:** seçimden önce çalışma ağacı temiz olmalı. Dal `yh/<makine>/<id>`: `origin/<ana>`'dan, bu makinenin birleşmemiş
+  işi varsa onun üstüne açılır ve `origin/<ana>` içine birleştirilir. Kapanışta commit, dal itilir, `gh pr create`
+  (gh yoksa elle PR yolu yazılır).
+- **Ana makine:** dal açmaz. `yh ekip al`: bekleyen ekip dalları, `merge-tree` ile çakışma; `sina`: birleşik hâl geçici iş
+  ağacında test; `birlestir`: `merge --no-ff`, `yh uret`, üretilen notlar commit'lenir. Push kişiye sorulur.
+- **Paylaşılan durum:** `_durum/`, `.yolharitasi/`, `.yh-is/` makineye özel, git izlemez. Harita notları `.gitattributes` ile
+  iki sürücüye bağlıdır: `yh-uretilen` (Roadmap, SIMDI, Bitiş, Tanıtım: `yh:` bloğu bizimki, blok dışı kişi metni üç yollu)
+  ve `yh-not` (alan, fikir, karar notları: madde birimleri üç yollu; yalnız bir yanda değişen o yandan alınır, iki yanda
+  farklı değişen birim gerçek çakışmadır). `ilerleme:` ön bilgisi ve `yh:` blokları bizimki kalır, `yh uret` yeniden yazar.
+- **Kurulum:** `kur_kullanici.py --eksikleri-kur` makinede gerekenleri denetler, eksikleri tek tek sorup kurar (MOT-EKP-8).

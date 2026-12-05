@@ -88,6 +88,25 @@ First step: open Claude Code in your project and type "projeme kur" (unfinished 
 
 To run heavy commands on a second Windows machine, add a `[[makine]]` entry to `~/.yolharitasi/makineler.toml` and enable it with `[kos] makineler` in the project; when off, nothing changes. `yh uzak <machine> -- <command>`: HEAD is pushed to a separate branch, runs in its own worktree remotely, and the exit code and log come back. SSH key only (no passwords); anything that looks secret is never sent without asking you. The map and records stay on the main machine only. Details: `docs/TASARIM.md` section 30.
 
+## Second machine: team mode (F-0067)
+
+A laptop or another developer works on the same map without waiting for the main machine and without collisions. Each
+machine has its own clone, its own Claude account and its own CPU; coordination goes through git (K-0321).
+
+1. Install yh (Install above), then check the machine: `py -3 "$HOME/.yol-haritasi/kur_kullanici.py" --eksikleri-kur`
+   (Linux / macOS `python3`). git, Python, uv, gh and its login, Claude Code, the skill-creator plugin and the VS Code panel
+   are checked; each missing piece is asked about and installed. For a second Claude account add `--hesap <dir>`.
+2. Clone the project from GitHub.
+3. Machine name and role: `git config yh.makine laptop`, `yh ekip kip uye`. On the main machine once: `yh ekip kip ana`.
+4. Run `/yh-kos`. Every pick runs `git fetch`; the item is claimed with `refs/yh/sahip/<id>` (two machines never take the
+   same item). A member works on `yh/<machine>/<id>`; when the item closes it commits, pushes the branch, `gh pr create`.
+5. On the main machine `yh ekip al` lists waiting branches and conflicts; `yh ekip al sina <branch>` tests the merged state
+   in a temporary worktree; `yh ekip al birlestir <branch>` merges and regenerates the views. Push is asked. A claim is
+   released once the item shows `[x]` on the main branch.
+
+Map notes merge without conflicts: `.gitattributes` binds generated and area notes to yh merge drivers (`yh ekip kip`
+registers the drivers in the clone's git config). `_durum/`, `.yolharitasi/`, `.yh-is/` are machine-local and untracked.
+
 ## Releases
 
 Changes and versioning: [CHANGELOG.md](CHANGELOG.md) (Turkish). Releases are tagged `vX.Y.Z`.

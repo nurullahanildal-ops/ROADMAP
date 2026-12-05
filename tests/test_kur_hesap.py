@@ -36,7 +36,11 @@ class HesapKurTesti(unittest.TestCase):
     def test_hesap_bayragi_her_hesaba_komut_skill_kanca_kurar(self) -> None:
         eski, kur_kullanici._sor = kur_kullanici._sor, lambda soru: True  # input() beklemesin; yazma kancası onaylı
         self.addCleanup(setattr, kur_kullanici, "_sor", eski)
+        denetlenen: list[Path] = []
+        eski_o, kur_kullanici.ortam_denetle = kur_kullanici.ortam_denetle, lambda hd, kur=False: denetlenen.append(hd) or ""
+        self.addCleanup(setattr, kur_kullanici, "ortam_denetle", eski_o)  # gerçek program çağrılmasın (MOT-EKP-8)
         kur_kullanici.main(["--hesap", str(self.a), "--hesap", str(self.b)])
+        self.assertEqual(denetlenen, [self.a, self.b])  # her hesapta ortam denetimi de yazılır
         for d in (self.a, self.b):
             self.assertTrue((d / "commands" / "yh.md").is_file())
             self.assertTrue((d / "skills" / "yh" / "SKILL.md").is_file())
