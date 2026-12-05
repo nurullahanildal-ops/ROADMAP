@@ -108,12 +108,36 @@ def _ek_mi(kalan: str, derinlik: int = 3) -> bool:
     return any(kalan.startswith(e) and _ek_mi(kalan[len(e) :], derinlik - 1) for e in _EKLER)
 
 
+_UNLULER = "aeıioöuü"
+_YUMUSAMA = {"p": "b", "ç": "c", "t": "d", "k": "ğ"}
+
+
+def _yumusak_uyar(sozcuk: str, ad: str) -> bool:
+    """Ünsüz yumuşaması: "Kayıp" → "kayıba". Yalnız ünlüyle başlayan ek önünde; "nk" sonu g olur ("rengi").
+
+    Tek heceli adlar çoğunlukla yumuşamaz ("at" → "ata"); yanlış motora yazmamak için onlar ("nk" dışında) atlanır.
+    """
+    if ad.endswith("nk"):
+        yumusak = "g"
+    elif sum(c in _UNLULER for c in ad) > 1:
+        yumusak = _YUMUSAMA.get(ad[-1:], "")
+    else:
+        return False
+    govde = ad[:-1] + yumusak
+    if not yumusak or not sozcuk.startswith(govde):
+        return False
+    kalan = sozcuk[len(govde) :]
+    return kalan[:1] != "" and kalan[0] in _UNLULER and _ek_mi(kalan)
+
+
 def _sozcuk_uyar(sozcuk: str, ad: str, son: bool) -> bool:
     """Sözcük adı karşılıyor mu: tam eşit ya da (son sözcükse) ad + kesme işareti / Türkçe ek."""
     if sozcuk == ad:
         return True
-    if not son or not sozcuk.startswith(ad):
+    if not son:
         return False
+    if not sozcuk.startswith(ad):
+        return _yumusak_uyar(sozcuk, ad)
     kalan = sozcuk[len(ad) :]
     if kalan[:1] in ("'", "’"):
         return True

@@ -45,6 +45,18 @@ class ProjeCozTesti(KasaTesti):
         self.assertEqual(d["durum"], "yok")
         self.assertEqual(d["secenek"], ["Modelleyici", "Ses Motoru", "Kayıp"])
 
+    def test_unsuz_yumusamasi(self) -> None:
+        for metin in ("kayıba yaz", "KAYIBIN haritası", "kayıbı aç", "kayıbında ne var"):
+            d = self._coz(metin)
+            self.assertEqual(d.get("motor"), "Kayıp", metin)
+        for ad, sozcuk in (("ağaç", "ağaca"), ("umut", "umudun"), ("kaynak", "kaynağa"), ("renk", "rengi")):
+            self.assertTrue(proje._gecer_mi([sozcuk], ad), sozcuk)
+
+    def test_yumusama_yalniz_unlu_ekle(self) -> None:
+        for ad, sozcuk in (("kayıp", "kayıb"), ("kayıp", "kayıbda"), ("kayıp", "kayıblar"), ("at", "ada"), ("kaynak", "kaynaga")):
+            self.assertFalse(proje._gecer_mi([sozcuk], ad), sozcuk)
+        self.assertFalse(proje._gecer_mi(["kayıba", "motoru"], "kayıp motoru"))
+
     def test_cok_sozcuklu_ad(self) -> None:
         d = self._coz("ses motoruna karar yaz")
         self.assertEqual(d["motor"], "Ses Motoru")
