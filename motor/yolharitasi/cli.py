@@ -191,6 +191,11 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("id")
     k.add_argument("--neden", required=True)
 
+    k = alt.add_parser("tasi", help="madde ya da dalı başka alana yeni kimlikle taşır; kaynakta yönlendirme kalır")
+    k.add_argument("id")
+    k.add_argument("--hedef", required=True, help="[proje:]ALAN (alan kodu ya da not adı)")
+    k.add_argument("--sim", action="store_true", help="hiçbir dosyaya yazmaz, ne olacağını söyler")
+
     k = alt.add_parser("ekle", help="sıradaki boş numarayla madde")
     k.add_argument("alan", help="alan kodu ya da not adı ('-' = --ust'un alanı)")
     k.add_argument("baslik")
@@ -2036,6 +2041,13 @@ def _calistir(a: argparse.Namespace, ayar: Ayar) -> int:
     elif a.komut == "iptal":
         m = islem.iptal(ayar, a.id, a.neden)
         print(f"[-] {m.kod}")
+    elif a.komut == "tasi":
+        from . import tasi
+
+        tasima = tasi.tasi(ayar, a.id, a.hedef, a.sim)
+        if a.sim:
+            print("sim: hiçbir dosyaya yazılmadı")
+        print("\n".join(tasima.satirlar))
     elif a.komut == "ekle":
         ad_listesi = ("kabul", "boyut", "efor", "oncelik", "kisi", "dosyalar", "dogrulama", "kaynak", "sade")
         alanlar = {x: getattr(a, x) for x in ad_listesi}
