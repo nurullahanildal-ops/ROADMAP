@@ -8,7 +8,7 @@ kilometre: "[[FAZ 0 Keşif ve ana plan]]"
 
 Amaç: C diski ve projeler yalnız metadata ile envanterlenir, projeler yh'ye bağlanır, mevcut planlar eşlenir
 
-- [ ] **1** Envanter komutu [id:: eko-ksf-1] ^eko-ksf-1
+- [x] **1** Envanter komutu [id:: eko-ksf-1] ^eko-ksf-1
   - kaynak:: [[F-0072 FAZ 0 Keşif ve ana plan C diski metadata envanteri, proje kaydı]]
   - dosyalar:: motor/yolharitasi/envanter.py, motor/yolharitasi/cli.py, tests/test_envanter.py
   - efor:: sonnet-medium
@@ -18,11 +18,12 @@ Amaç: C diski ve projeler yalnız metadata ile envanterlenir, projeler yh'ye ba
     - oncelik:: P1
     - dosyalar:: motor/yolharitasi/envanter.py, motor/yolharitasi/cli.py, tests/test_envanter.py
     - kanit:: motor/yolharitasi/envanter.py + tests/test_envanter.py: 19 test OK; yh eko tara CLI komutu eklendi; ruff + mypy temiz
-  - [ ] **1b** Çıktı ve ölçüm [id:: eko-ksf-1b] [dependsOn:: eko-ksf-1a] ^eko-ksf-1b
+  - [x] **1b** Çıktı ve ölçüm [id:: eko-ksf-1b] [dependsOn:: eko-ksf-1a] ^eko-ksf-1b
     - kaynak:: [[F-0072 FAZ 0 Keşif ve ana plan C diski metadata envanteri, proje kaydı]]
     - efor:: sonnet-medium
     - oncelik:: P1
-    - dosyalar:: motor/yolharitasi/envanter.py, tests/test_envanter.py
+    - dosyalar:: motor/yolharitasi/envanter.py, tests/test_envanter.py, motor/yolharitasi/cli.py
+    - kanit:: envanter.py: ozet() + ozet_metin() eklendi; CLI --ozet ve --ozet --json bayrakları; 28 test OK (19→28); ruff + mypy temiz
 - [ ] **2** Masaüstü gerçek envanteri [id:: eko-ksf-2] [dependsOn:: eko-ksf-1] ^eko-ksf-2
   - kaynak:: [[F-0072 FAZ 0 Keşif ve ana plan C diski metadata envanteri, proje kaydı]]
   - dosyalar:: yol-haritasi/rapor/

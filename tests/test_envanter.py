@@ -1,4 +1,4 @@
-"""EKO-KSF-1a: Metadata tarayıcı — salt okuma, içerik açılmaz."""
+"""EKO-KSF-1: Metadata tarayıcı — salt okuma, içerik açılmaz."""
 
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ from pathlib import Path
 
 from tests.ornek import KasaTesti
 from yolharitasi import cli
-from yolharitasi.envanter import Proje, TaramaSonucu, metin, tara
+from yolharitasi.envanter import Proje, TaramaSonucu, metin, ozet, ozet_metin, tara
 
 
 def _proje_kur(kok: Path, ad: str, isaretler: tuple[str, ...] = (".git",)) -> Path:
@@ -133,6 +133,50 @@ class MetinTesti(unittest.TestCase):
         self.assertIn("atlanan", metin(s))
 
 
+class OzetTesti(unittest.TestCase):
+    def test_bos_ozet(self) -> None:
+        s = TaramaSonucu()
+        o = ozet(s)
+        self.assertEqual(o["toplam"], 0)
+        self.assertEqual(o["isaretler"], {})
+        self.assertEqual(o["atlanan"], 0)
+
+    def test_proje_sayisi(self) -> None:
+        p = Proje(ad="a", kok=Path("/tmp/a"), isaretler=(".git",), oge_sayisi=1, son_degisim=1.0)
+        s = TaramaSonucu(projeler=[p])
+        o = ozet(s)
+        self.assertEqual(o["toplam"], 1)
+        self.assertEqual(o["isaretler"][".git"], 1)
+
+    def test_isaretci_dagilimi(self) -> None:
+        p1 = Proje(ad="a", kok=Path("/tmp/a"), isaretler=(".git",), oge_sayisi=1, son_degisim=1.0)
+        p2 = Proje(ad="b", kok=Path("/tmp/b"), isaretler=(".git", "CLAUDE.md"), oge_sayisi=2, son_degisim=1.0)
+        s = TaramaSonucu(projeler=[p1, p2])
+        o = ozet(s)
+        self.assertEqual(o["isaretler"][".git"], 2)
+        self.assertEqual(o["isaretler"]["CLAUDE.md"], 1)
+        self.assertNotIn(".yolharitasi.toml", o["isaretler"])
+
+    def test_atlanan_sayisi(self) -> None:
+        s = TaramaSonucu(atlanan=["/tmp/a", "/tmp/b"])
+        o = ozet(s)
+        self.assertEqual(o["atlanan"], 2)
+
+    def test_ozet_metin_bos(self) -> None:
+        s = TaramaSonucu()
+        m = ozet_metin(s)
+        self.assertIn("0", m)
+        self.assertIn("proje", m)
+
+    def test_ozet_metin_dolu(self) -> None:
+        p = Proje(ad="a", kok=Path("/tmp/a"), isaretler=(".git",), oge_sayisi=1, son_degisim=1.0)
+        s = TaramaSonucu(projeler=[p], atlanan=["/tmp/x"])
+        m = ozet_metin(s)
+        self.assertIn("1", m)
+        self.assertIn(".git", m)
+        self.assertIn("atlanan", m)
+
+
 class EkoCliTesti(KasaTesti):
     def setUp(self) -> None:
         super().setUp()
@@ -172,3 +216,29 @@ class EkoCliTesti(KasaTesti):
         self.assertIsInstance(veri, list)
         self.assertEqual(len(veri), 1)
         self.assertEqual(veri[0]["ad"], "app")
+
+    def test_eko_tara_ozet(self) -> None:
+        p = self._tarama_kok / "demo"
+        p.mkdir()
+        (p / ".git").mkdir()
+        kod, cikti = self._calistir("eko", "tara", str(self._tarama_kok), "--ozet")
+        self.assertEqual(kod, 0)
+        self.assertIn("1", cikti)
+        self.assertIn("proje", cikti)
+
+    def test_eko_tara_ozet_bos(self) -> None:
+        kod, cikti = self._calistir("eko", "tara", str(self._tarama_kok), "--ozet")
+        self.assertEqual(kod, 0)
+        self.assertIn("0", cikti)
+
+    def test_eko_tara_ozet_json(self) -> None:
+        p = self._tarama_kok / "proj"
+        p.mkdir()
+        (p / ".git").mkdir()
+        kod, cikti = self._calistir("eko", "tara", str(self._tarama_kok), "--ozet", "--json")
+        self.assertEqual(kod, 0)
+        veri = json.loads(cikti)
+        self.assertIn("toplam", veri)
+        self.assertEqual(veri["toplam"], 1)
+        self.assertIn("isaretler", veri)
+        self.assertIn("atlanan", veri)

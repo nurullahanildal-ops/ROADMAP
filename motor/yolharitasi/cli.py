@@ -372,10 +372,11 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("--onay", action="store_true", help="UYARI'yı (aynı alan / ortak dosya / bağımlılık) kişi onayladı: başlat")
     k.add_argument("--kos", action="store_true", help="kokpit Ajan başlat: maddeyi öne al, koşuyu (/yh-kos gibi) başlat")
     k.add_argument("--json", action="store_true")
-    k = alt.add_parser("eko", help="ekosistem envanteri: tara [dizin] (EKO-KSF-1a)")
+    k = alt.add_parser("eko", help="ekosistem envanteri: tara [dizin] (EKO-KSF-1)")
     k.add_argument("eylem", choices=("tara",), nargs="?", default="tara")
     k.add_argument("dizin", nargs="?", default="", help="tara: kök dizin (yoksa C:\\)")
     k.add_argument("--json", action="store_true", help="makine okur biçim")
+    k.add_argument("--ozet", action="store_true", help="yalnız özet istatistik (toplam, işaretçi dağılımı, atlanan)")
     k = alt.add_parser("ders", help="projenin hafızasına ders yaz (BEYİN'e yazılmaz, K-0012)")
     k.add_argument("eylem", choices=("ekle", "doldur", "bekleyen", "tara"))
     k.add_argument("--yaz", action="store_true", help="tara: taslakları gerçekten aç (varsayılan kuru koşu)")
@@ -850,7 +851,13 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
         kok = Path(a.dizin) if a.dizin else Path("C:\\")
         sonuc = _envanter.tara(kok)
         if a.json:
-            print(_json.dumps([p.sozluk() for p in sonuc.projeler], ensure_ascii=False, indent=2))
+            o = _envanter.ozet(sonuc)
+            if getattr(a, "ozet", False):
+                print(_json.dumps(o, ensure_ascii=False))
+            else:
+                print(_json.dumps([p.sozluk() for p in sonuc.projeler], ensure_ascii=False, indent=2))
+        elif getattr(a, "ozet", False):
+            print(_envanter.ozet_metin(sonuc))
         else:
             print(_envanter.metin(sonuc))
         return 0
