@@ -76,13 +76,14 @@ kod: MOT-KOS
   - sade:: Sayılı işle başlayan koşuda sonradan eklenen iş, kişinin seçtiği işleri dışarı atmasın
   - oncelik:: P3
   - kanit:: test 14/14 tests/test_hazirla.py · etkilenen liste 931 test OK (8 atlandı) · dosya: motor/yolharitasi/hazirla.py · ruff temiz · mypy çalışmadı: Uygulama Denetimi engelledi (os error 4551)
-- [/] **115** Panel isteği: sorunun açık çözüm maddesi varsa ikinci madde açma, isteği ona bağla [id:: mot-kos-115] ^mot-kos-115
+- [x] **115** Panel isteği: sorunun açık çözüm maddesi varsa ikinci madde açma, isteği ona bağla [id:: mot-kos-115] ^mot-kos-115
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/istek.py,tests/test_istek.py
   - sade:: Aynı sorun için panelden istek gelince ikinci kopya iş açılmaz.
   - bulundu:: mot-prj-12
   - oncelik:: P3
-- [ ] **116** Koşu bitince CANLI.md kapanır, 'Şimdi yürüyen' yazısı kalmaz [id:: mot-kos-116] ^mot-kos-116
+  - kanit:: test 31/31 tests/test_istek.py tests/test_istek_uctan_uca.py tests/test_harita_iste.py · dosya: motor/yolharitasi/istek.py · ruff/mypy temiz
+- [/] **116** Koşu bitince CANLI.md kapanır, 'Şimdi yürüyen' yazısı kalmaz [id:: mot-kos-116] ^mot-kos-116
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/kos.py,tests/test_canli_notu_kapanis.py
   - sade:: Koşu bitince canlı not eski işi hâlâ yürüyor gibi göstermez.
