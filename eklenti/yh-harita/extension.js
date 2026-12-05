@@ -640,12 +640,9 @@ function isteKomutu(kok, c) {
 // maddeyi sıranın en önüne alır ve sürücü yoksa `kos devret --kip kos` ile koşuyu başlatır; sürüyorsa ilk boş yuvada alınır.
 // Uyarı varsa yalnız kişi onay kutusunu işaretlediyse `--onay` eklenir.
 const IKINCI_KOD = /^[A-Za-z0-9][A-Za-z0-9._-]*$/;
-const IKINCI_MAKINE = /^[a-z0-9][a-z0-9_-]*$/; // makine.AD_BICIMI
 function ikinciKomutu(kok, c) {
   if (!c || !IKINCI_KOD.test(String(c.kod || ""))) return null;
-  const mk = String(c.makine || "");
-  if (mk && !IKINCI_MAKINE.test(mk)) return null;
-  return ["-3.12", "-m", "yolharitasi", "--kok", kok, "ikinci", String(c.kod), ...(mk ? ["--makine", mk] : []), "--kos", ...(c.onay ? ["--onay"] : []), "--json"];
+  return ["-3.12", "-m", "yolharitasi", "--kok", kok, "ikinci", String(c.kod), "--kos", ...(c.onay ? ["--onay"] : []), "--json"];
 }
 function ikinciKarar(c, cikti) {
   let r = null;
@@ -667,11 +664,10 @@ function planYolu(cikti) {
   return m ? { yol: m[1].trim(), yeni: m[0].startsWith("açıldı") } : null;
 }
 
-// Canlı bantta Laptopta başlat: `yh kos uzak --makine AD --json`; motor boşta, çakışmasız işi seçer, makineye ayırır,
-// sürücü yoksa başlatır. Makine adı makine.AD_BICIMI'nden geçer.
+// Canlı bantta Laptopta başlat: ekip kipinde `yh kos uzak --makine AD --json` (K-0323); hedef makineye koşu isteği gönderir.
 function uzakKomutu(kok, c) {
   const mk = String((c && c.makine) || "");
-  if (mk && !IKINCI_MAKINE.test(mk)) return null;
+  if (mk && !/^[a-z0-9][a-z0-9_-]*$/.test(mk)) return null;
   return ["-3.12", "-m", "yolharitasi", "--kok", kok, "kos", "uzak", ...(mk ? ["--makine", mk] : []), "--json"];
 }
 

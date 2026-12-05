@@ -370,7 +370,6 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("id")
     k.add_argument("--denetle", action="store_true", help="yalnız denetim: red / uyarı yazar, başlatmaz")
     k.add_argument("--onay", action="store_true", help="UYARI'yı (aynı alan / ortak dosya / bağımlılık) kişi onayladı: başlat")
-    k.add_argument("--makine", default="", help="burada başlatma: maddeye makine:: yaz, sürücü yuvası alsın")
     k.add_argument("--kos", action="store_true", help="kokpit Ajan başlat: maddeyi öne al, koşuyu (/yh-kos gibi) başlat")
     k.add_argument("--json", action="store_true")
     k = alt.add_parser("ders", help="projenin hafızasına ders yaz (BEYİN'e yazılmaz, K-0012)")
@@ -830,22 +829,14 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
         from . import ikinci as ikinci_denetim
 
         if a.kos:  # kokpit Ajan başlat: terminal yok, madde canlı koşuda (sürücü yoksa kos devret --kip kos)
-            cikis, yazi, denetim = ikinci_denetim.kosa_ver(ayar, a.id, onay=a.onay, makine_adi=a.makine)
+            cikis, yazi, denetim = ikinci_denetim.kosa_ver(ayar, a.id, onay=a.onay)
             print(_json.dumps({**denetim, "cikis": cikis, "metin": yazi}, ensure_ascii=False) if a.json else yazi)
             return cikis
-        if not a.denetle:  # MOT-KOS-41a: denetim + bu oturumda başlat (--makine: sürücüye bırak, MOT-KOS-105a)
-            cikis, yazi, denetim = (
-                ikinci_denetim.makineye_ver(ayar, a.id, a.makine)
-                if a.makine
-                else ikinci_denetim.baslat(ayar, a.id, onay=a.onay)
-            )
+        if not a.denetle:  # MOT-KOS-41a: denetim + bu oturumda başlat
+            cikis, yazi, denetim = ikinci_denetim.baslat(ayar, a.id, onay=a.onay)
             print(_json.dumps({**denetim, "cikis": cikis}, ensure_ascii=False) if a.json else yazi)
             return cikis
-        denetim = (
-            ikinci_denetim.makine_denetle(ayar, a.id, a.makine)
-            if a.makine
-            else ikinci_denetim.denetle(Harita.yukle(ayar), a.id)
-        )
+        denetim = ikinci_denetim.denetle(Harita.yukle(ayar), a.id)
         print(_json.dumps(denetim, ensure_ascii=False) if a.json else ikinci_denetim.metin(denetim))
         return 1 if denetim["red"] else 0
     elif a.komut == "ders":
@@ -1187,22 +1178,17 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
             print(kos.dur_iste(ayar, kisi=a.kisi))
         elif a.eylem == "bekci":
             print(kos.bekci(ayar, azami=a.azami))
-        elif a.eylem == "uzak":  # kokpit "Laptopta başlat": boşta çakışmasız iş uzak yuvada
+        elif a.eylem == "uzak":  # kokpit "Laptopta başlat": ekip kipinde o makinede koşu başlatır (K-0323)
             import json as _json
 
-            from . import ekip_kos
-            from . import ikinci as ikinci_uzak
+            from . import ekip_kos, ekip_uzak
 
-            if ekip_kos.rol(ayar.kok):  # K-0323: ekip kipinde düğme o makinede koşu başlatır (GitHub isteği)
-                from . import ekip_uzak
-
-                hedef = a.makine or next(iter(ekip_uzak.esler(ayar.kok, ayar.harita)), "")
-                tamam, u_yazi = ekip_uzak.istek_gonder(ayar.kok, hedef, "gece") if hedef else (False, "eş makine yok")
-                u_sonuc = {"makine": hedef, "ekip": True, "red": [] if tamam else [u_yazi], "uyari": []}
-                u_cikis = 0 if tamam else 1
-                print(_json.dumps({**u_sonuc, "cikis": u_cikis, "metin": u_yazi}, ensure_ascii=False) if a.json else u_yazi)
-                return u_cikis
-            u_cikis, u_yazi, u_sonuc = ikinci_uzak.uzak_baslat(ayar, a.id, a.makine)
+            if not ekip_kos.rol(ayar.kok):
+                raise YhHata("kos uzak yalnız ekip kipinde çalışır (yh ekip kip ana|uye)")
+            hedef = a.makine or next(iter(ekip_uzak.esler(ayar.kok, ayar.harita)), "")
+            tamam, u_yazi = ekip_uzak.istek_gonder(ayar.kok, hedef, "gece") if hedef else (False, "eş makine yok")
+            u_sonuc = {"makine": hedef, "ekip": True, "red": [] if tamam else [u_yazi], "uyari": []}
+            u_cikis = 0 if tamam else 1
             print(_json.dumps({**u_sonuc, "cikis": u_cikis, "metin": u_yazi}, ensure_ascii=False) if a.json else u_yazi)
             return u_cikis
         elif a.eylem == "devret":

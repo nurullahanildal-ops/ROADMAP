@@ -163,23 +163,6 @@ class GizliIzin(unittest.TestCase):
             with self.assertRaisesRegex(YhHata, "dal itilemedi"):
                 uzak.calistir(izinli, Path("."), "py -V", git=git, uzakta=lambda *a: None)
 
-    def test_yuva_makine_izniyle_gecer(self):
-        from yolharitasi import uzak, uzak_yuva
-
-        ayar = mock.Mock()
-        izinli = Makine(ad="a", ssh="h", kok="D:/p", cikti="D:/c", gizli_izin=True)
-
-        def git(kok, *argv):
-            return (0, "x") if argv[0] in ("config", "remote") else (1, "push yok")
-
-        with mock.patch.object(uzak_yuva, "_git", side_effect=git), \
-                mock.patch.object(uzak, "gizli_tara", return_value=["x: içerik terim (satır 1)"]):
-            with self.assertRaisesRegex(uzak_yuva.UzakHazirDegil, "gizli bilgi"):
-                uzak_yuva._hazirla(ayar, M, Path("."), "d")
-            with self.assertRaisesRegex(uzak_yuva.UzakHazirDegil, "dal itilemedi"):
-                uzak_yuva._hazirla(ayar, izinli, Path("."), "d")
-
-
 if __name__ == "__main__":
     unittest.main()
 

@@ -830,10 +830,10 @@ body.ilk .pano>.panel:nth-child(2){animation-delay:.03s}body.ilk .pano>.panel:nt
     if (t.classList.contains("ikincibaslat")) { // Ajan başlat: eklenti denetler, maddeyi öne alır, koşuyu başlatır; sonuç ikincisonuc iletisiyle
       if (t.disabled) return;
       var ip = t.closest ? t.closest(".ikinci") : null, ik = ip ? ip.querySelector(".ikincionaykutu") : null;
-      var im = ip ? ip.querySelector(".ikincimakine") : null, ikd = t.getAttribute("data-kod");
+      var ikd = t.getAttribute("data-kod");
       if (!vs) { ikinciSon[ikd] = { ok: false, red: ["yalnız VS Code panelinde çalışır"], uyari: [] }; ikinciUygula(); return; }
       ikinciSon[ikd] = { bekliyor: true }; ikinciUygula();
-      vs.postMessage({ ikinci: { kod: ikd, onay: !!(ik && ik.checked), makine: im ? im.value : "" } });
+      vs.postMessage({ ikinci: { kod: ikd, onay: !!(ik && ik.checked) } });
       return;
     }
     if (t.classList.contains("uzakbaslat")) { // Laptopta başlat: motor boşta, çakışmasız işi seçer, makineye ayırır

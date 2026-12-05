@@ -116,3 +116,6 @@ kod: MOT-DZN
   - secenek:: Ana oturum taslağı kopyalasın, onaylıyorum
   - secenek:: Skill'den vazgeç, taslak atılsın
   - oneri:: Kopyaladım, doğrulayıp maddeyi kapat
+- [ ] **7** Çözüm: Tam takım kırık: 2 test düştü (43eaea76) [id:: mot-dzn-7] ^mot-dzn-7
+  - oncelik:: P0
+  - sorun:: S-0091

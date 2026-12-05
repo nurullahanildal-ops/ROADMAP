@@ -76,7 +76,7 @@ Amaç: İkinci makine (laptop) ya da başka geliştirici GitHub deposunu klonlay
   - dosyalar:: motor/yolharitasi/uzak_yuva.py, motor/yolharitasi/esdongu.py, motor/yolharitasi/ikinci.py, motor/yolharitasi/serit.py, motor/yolharitasi/denetci.py, motor/yolharitasi/yuva.py, motor/yolharitasi/sahiplik.py, motor/yolharitasi/kos.py, motor/yolharitasi/cli.py, eklenti/yh-harita/extension.js, harita/harita.html, tests/, docs/TASARIM.md
   - karar:: K-0321
   - efor:: sonnet-medium
-  - [ ] **5a** Kod ve testler [id:: mot-ekp-5a] ^mot-ekp-5a
+  - [/] **5a** Kod ve testler [id:: mot-ekp-5a] ^mot-ekp-5a
     - kaynak:: [[F-0067 GitHub ekip kipi makineler ref sahipliği]]
     - efor:: sonnet-medium
     - oncelik:: P2
