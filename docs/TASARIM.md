@@ -1416,7 +1416,8 @@ Kod yazılmadan önce yapılacak her şey sırayla, Claude'un sorularıyla kurul
   dışa giden her eylem (yayın, paylaşım, para, hesap, gönderim) tek onay sorusudur. `tur:: dis_eylem` maddesi onaysız otomatik
   yürümez, ön cevapla açılmaz; soru iş, tür (`dis_eylem::`), `hedef::`, `tutar::`, `icerik::` alanlarını tam metinle taşır, önerisi
   "Bekle"dir. Onay tek eyleme yeter ve onaylanan metne bağlıdır; ret maddeyi bekletir, koşu başka maddeyle sürer. Sürücü işçisinin
-  dış eylem komutu kancada onaysız reddedilir (okunamayan ayar / onay da red). `[kurallar] profil = "tam_otonom"`: iç sorular
+  dış eylem komutu kancada onaysız reddedilir (okunamayan ayar / onay da red). Veri silen DB ve üretim işaretli komut aynı
+  kapıdadır; yarım hatta elle sohbette tek onay sorulur (MOT-DVR-3b). `[kurallar] profil = "tam_otonom"`: iç sorular
   öneriyle kapanır; kişiye dış eylem, gizli bilgi, silme (ve varsa commit kuralı) kalır. Geçen her onay `yh yapilanlar`da
   satırdır. Başvuru: `skills/yh/reference/kos.md` "Dış eylem ve tam otonom profil".
 - **İkinci ajan (F-0022, MOT-KOS-41):** canlı koşu sürerken kişi `/yh-ikinci KOD` ile seçtiği maddeyi ikinci sohbette

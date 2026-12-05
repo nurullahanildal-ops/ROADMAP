@@ -434,7 +434,9 @@ def _dis_eylem_maddesi(ayar: Any) -> Any:
 
 def _dis_eylem_nedeni(kok: Path, komut: str) -> str | None:
     """MOT-KOS-100b: sürücünün işçisi dış eylem kalıbına uyan komutu onaysız çalıştıramaz. Kapalı kalır: ayar, kalıp ya da
-    onay okunamazsa komut reddedilir."""
+    onay okunamazsa komut reddedilir. MOT-DVR-3b: veri silen DB ve üretim işaretli komut aynı kapıdan, aynı tek onayla geçer."""
+    from . import koruma
+
     if os.environ.get("YH_KOS_SURUCU") != "1":
         return None
     try:
@@ -444,7 +446,9 @@ def _dis_eylem_nedeni(kok: Path, komut: str) -> str | None:
             raise ValueError("[kurallar] dis_eylem_kaliplari boş olmayan yazılardan liste olmalı")
         kaliplar = [re.compile(k) for k in (*DIS_EYLEM_KALIPLARI, *ek)]
         parcalar = _dis_parcalar(komut)
-        sayi = sum(1 for p in parcalar if any(k.search(p) for k in kaliplar))
+        dis = sum(1 for p in parcalar if any(k.search(p) for k in kaliplar))
+        veri = [x for x in koruma.veri_riskleri(komut) if x]
+        sayi = max(dis, len(veri))  # `npm publish --env=production` tek eylemdir
         if not sayi:
             return None
         m = _dis_eylem_maddesi(ayar)
@@ -458,33 +462,47 @@ def _dis_eylem_nedeni(kok: Path, komut: str) -> str | None:
                 return None
     except Exception as e:  # noqa: BLE001 — kapı okunamıyorsa açılmaz
         return f"yh: dış eylem kapısı denetlenemedi ({type(e).__name__}: {e}); komut çalışmaz."[:400]
+    if veri and not dis:
+        return (
+            f"{koruma.veri_nedeni(veri[0])} Dış eylem kapısı: komutu başka yoldan deneme; "
+            '`yh sor --kisiye "<hedef ve komut>" --dugum KOD` ile sor ve dur.'
+        )
     return (
         "yh: dış eylem (yayın, paylaşım, para, hesap, gönderim) kişi onayı olmadan çalışmaz (F-0057). Komutu başka "
         'yoldan deneme; `yh sor --kisiye "<hedef ve içerik>" --dugum KOD` ile sor ve dur.'
     )
 
 
-def _yarim_dal_nedeni(kok: Path, komut: str) -> tuple[str, str] | None:
-    """MOT-DVR-3a: yarım hatta düz dal değiştirme / `clean`. (karar, neden): elle sohbette kişiye tek onay (`ask`),
-    sürücü işçisinde red. Harita okunamazsa yarım hat varsayılır: kapı kendiliğinden açılmaz."""
+def _yarim_nedeni(kok: Path, komut: str) -> tuple[str, str, str] | None:
+    """MOT-DVR-3a/3b: yarım hatta düz dal değiştirme / `clean`, veri silen DB ve üretim işaretli komut. (karar, olay,
+    neden): elle sohbette kişiye tek onay (`ask`), sürücü işçisinde dal komutu red; işçinin veri komutu dış eylem
+    kapısında karara bağlanır. Harita okunamazsa yarım hat varsayılır: kapı kendiliğinden açılmaz."""
     from . import koruma
 
-    ad = koruma.dal_degistiren(komut)
-    if ad is None:
+    surucu = os.environ.get("YH_KOS_SURUCU") == "1"
+    dal = koruma.dal_degistiren(komut)
+    veri = None if surucu else next((x for x in koruma.veri_riskleri(komut) if x), None)
+    if not dal and not veri:
         return None
     try:
         if not koruma.yarim_hatta(yukle(kok)):
             return None
     except Exception:  # noqa: BLE001 — kapı okunamıyorsa açılmaz
         pass
-    return "deny" if os.environ.get("YH_KOS_SURUCU") == "1" else "ask", koruma.yarim_nedeni(ad)
+    karar = "deny" if surucu else "ask"
+    nedenler = [koruma.yarim_nedeni(dal)] if dal else []
+    if veri:
+        nedenler.append(koruma.veri_nedeni(veri))
+    olay_adi = "git_red" if surucu else "git_onay" if dal else "veri_onay"
+    return karar, olay_adi, " ".join(nedenler)
 
 
 def git(girdi: dict[str, Any]) -> dict[str, Any] | None:
     """PreToolUse (Bash / PowerShell), MOT-KOS-50b (K-0141): yh projesinde paylaşılan çalışma ağacını geri alan ya da
     silen git komutu (stash, checkout --, restore, reset --hard, clean -f) reddedilir; güvenli yol söylenir.
     MOT-KOS-100b: işçinin onaysız dış eylem komutu da burada reddedilir.
-    MOT-DVR-3a: yarım hatta düz `checkout` / `switch` / `clean` tek onaya düşer, işçide reddedilir."""
+    MOT-DVR-3a: yarım hatta düz `checkout` / `switch` / `clean` tek onaya düşer, işçide reddedilir.
+    MOT-DVR-3b: veri silen DB / üretim işaretli komut işçide dış eylem gibi tek onaylı, yarım hatta sohbette `ask`."""
     from . import koruma
 
     if girdi.get("tool_name") not in (None, "Bash", "PowerShell"):
@@ -497,9 +515,8 @@ def git(girdi: dict[str, Any]) -> dict[str, Any] | None:
     karar, olay_adi, neden = "deny", "git_red", koruma.red_nedeni(komut)
     if not neden:
         olay_adi, neden = "dis_eylem_red", _dis_eylem_nedeni(kok, komut)
-    if not neden and (yarim := _yarim_dal_nedeni(kok, komut)):  # en sonda: red varken onay sorulmaz
-        karar, neden = yarim
-        olay_adi = "git_red" if karar == "deny" else "git_onay"
+    if not neden and (yarim := _yarim_nedeni(kok, komut)):  # en sonda: red varken onay sorulmaz
+        karar, olay_adi, neden = yarim
     if not neden:
         return None
     try:
