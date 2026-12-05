@@ -22,6 +22,7 @@ Amaç: İkinci makine (laptop) ya da başka geliştirici GitHub deposunu klonlay
     - efor:: sonnet-medium
     - oncelik:: P2
     - dosyalar:: motor/yolharitasi/ekip.py, motor/yolharitasi/sahiplik.py, tests/test_ekip_sahip.py
+    - bulunan:: 0/1
 - [ ] **2** Paylaşılan durum ayrımı [id:: mot-ekp-2] [dependsOn:: mot-ekp-1] ^mot-ekp-2
   - kaynak:: [[F-0067 GitHub ekip kipi makineler ref sahipliği]]
   - dosyalar:: .gitignore, .gitattributes, motor/yolharitasi/kalip.py, tests/test_ekip_durum.py
@@ -87,3 +88,9 @@ Amaç: İkinci makine (laptop) ya da başka geliştirici GitHub deposunu klonlay
     - efor:: sonnet-medium
     - oncelik:: P3
     - dosyalar:: README.md
+- [ ] **7** yh ekip devral komutu [id:: mot-ekp-7] ^mot-ekp-7
+  - efor:: sonnet-medium
+  - dosyalar:: motor/yolharitasi/cli.py,motor/yolharitasi/ekip.py,tests/test_ekip_sahip.py
+  - sade:: Bayat sahipliği devralan komut terminalden çalışır
+  - kuyruk:: sonra
+  - bulundu:: mot-ekp-1b

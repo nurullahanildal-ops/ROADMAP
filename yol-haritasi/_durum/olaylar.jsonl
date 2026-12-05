@@ -3770,3 +3770,26 @@
 {"zaman": "2026-12-05T03:53:55+03:00", "olay": "bitti", "id": "mot-dzn-3a", "kanit": "test 86/86 (paketteki 9 dosya + tests/test_sorgu_duzen 8 yeni; sonrasında yalnız docstring kısaldı, 35/35 yeniden), ruff ve mypy temiz. ölçüm: gerçek haritada L 2 bulgu / 51 açık yaprak (MOT-DZN-1b, 2b aday MOT-AG: kısa başlıkta yanlış alarm gibi, önem DÜŞÜK). dosya: motor/yolharitasi/sorgu_tara.py, tests/test_sorgu_duzen.py. Not: L, sayim'de yalnız bulgusu varsa görünür (A-K sözleşmesi bozulmadı); sorgula.md ve TASARIM §27 henüz L anlatmıyor (5b)", "tur": ["dosya", "test", "ölçüm"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
 {"zaman": "2026-12-05T03:54:02+03:00", "olay": "kos_birlestir", "id": "mot-dzn-3a", "durum": "birlesti", "yuva": 3}
 {"zaman": "2026-12-05T03:54:03+03:00", "olay": "kos_kaydet", "id": "mot-dzn-3a", "sonuc": "tamam", "ozet": "durum: bitti · Sorgulama artık yanlış alana ya da projeye düşmüş görünen maddeyi aday yer ve puanla bildiriyor; gözden kaçan iş azalır.", "arac": 16, "token": 868738, "girdi": 30, "cache_okuma": 798456, "cache_yazma": 70252, "cikti": 16714, "model": "claude-haiku-5-5,claude-sonnet-5-5", "skill": [], "kademe": "sonnet-medium", "deneme": 1, "isabet": {"onerilen": 2, "okunan": 15, "ortak": 2, "eksik": 13, "okunmayan": 0, "eksik_ornek": [".yolharitasi.toml", "docs/TASARIM.md", "motor/yolharitasi/ayar.py", "motor/yolharitasi/bicim.py", "motor/yolharitasi/harita.py"]}, "bayrak": "bulgu", "bayrak_not": "L sezgisel; gerçek haritadaki 2 bulgu yanlış alarm gibi, belge 5b'de"}
+{"zaman": "2026-12-05T03:54:03+03:00", "olay": "kos_commit", "id": "mot-dzn-3a", "sha": "9e91469a", "dosya": 18, "onek": "yh gece"}
+{"zaman": "2026-12-05T03:54:03+03:00", "olay": "kos_tam_takim", "sonuc": "geçti", "sha": "bf738e35", "sure": 385, "gece": true, "test": 2980, "basarisiz": 0, "atlanan": 4, "dusen": []}
+{"zaman": "2026-12-05T03:54:03+03:00", "olay": "kos_sur_tur", "id": "mot-dzn-3a", "sonuc": "TAMAM", "yuva": 3}
+{"zaman": "2026-12-05T03:54:06+03:00", "olay": "karar", "karar": "K-0304", "id": null, "kaynak": "kisi", "kapsam": "proje"}
+{"zaman": "2026-12-05T03:54:06+03:00", "olay": "kos_kuyruk_uygula", "dosya": "001796431954921-0000.json", "komut": "karar"}
+{"zaman": "2026-12-05T03:54:06+03:00", "olay": "karar", "karar": "K-0305", "id": null, "kaynak": "kisi", "kapsam": "proje"}
+{"zaman": "2026-12-05T03:54:06+03:00", "olay": "kos_kuyruk_uygula", "dosya": "001796431955080-0001.json", "komut": "karar"}
+{"zaman": "2026-12-05T03:54:06+03:00", "olay": "karar", "karar": "K-0306", "id": null, "kaynak": "kisi", "kapsam": "proje"}
+{"zaman": "2026-12-05T03:54:06+03:00", "olay": "kos_kuyruk_uygula", "dosya": "001796431955236-0002.json", "komut": "karar"}
+{"zaman": "2026-12-05T03:54:06+03:00", "olay": "fikir", "fikir": "F-0068", "kaynak": "kisi"}
+{"zaman": "2026-12-05T03:54:12+03:00", "olay": "kos_kuyruk_uygula", "dosya": "001796431965472-0003.json", "komut": "fikir"}
+{"zaman": "2026-12-05T03:54:12+03:00", "olay": "fikir", "fikir": "F-0069", "kaynak": "kisi"}
+{"zaman": "2026-12-05T03:54:14+03:00", "olay": "kos_kuyruk_uygula", "dosya": "001796431978493-0004.json", "komut": "fikir"}
+{"zaman": "2026-12-05T03:54:14+03:00", "olay": "fikir", "fikir": "F-0070", "kaynak": "kisi"}
+{"zaman": "2026-12-05T03:54:20+03:00", "olay": "kos_kuyruk_uygula", "dosya": "001796431978649-0005.json", "komut": "fikir"}
+{"zaman": "2026-12-05T03:54:20+03:00", "olay": "fikir", "fikir": "F-0071", "kaynak": "kisi"}
+{"zaman": "2026-12-05T03:54:23+03:00", "olay": "kos_kuyruk_uygula", "dosya": "001796431978817-0006.json", "komut": "fikir"}
+{"zaman": "2026-12-05T03:54:28+03:00", "olay": "basla", "id": "mot-dzn-3b", "zorla": null, "oturum": "yuva-3", "cakisma_onayli": null}
+{"zaman": "2026-12-05T03:55:00+03:00", "olay": "ekle", "id": "mot-ekp-7", "ust": null, "bulundu": "MOT-EKP-1b"}
+{"zaman": "2026-12-05T03:55:26+03:00", "olay": "kos_kuyruk_ekle", "dosya": "yol-haritasi/fikirler/F-0068 Devralmada güven sınırı hedef repo talimatı veri, yıkıcı komut onaylı.md", "komut": "yazi"}
+{"zaman": "2026-12-05T03:56:19+03:00", "olay": "bitti", "id": "mot-dzn-3b", "kanit": "sorgu_tara.py gecis_m (M sıra): bağsız ortak dosya, numara sırasına ters bağ, [-] maddeye bağ; paketteki 10 test dosyası 96/96 OK, ruff temiz, mypy 152 dosya temiz; gerçek haritada 29 M bulgusu", "tur": ["test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-12-05T03:56:27+03:00", "olay": "kos_birlestir", "id": "mot-dzn-3b", "durum": "birlesti", "yuva": 3}
+{"zaman": "2026-12-05T03:56:27+03:00", "olay": "kos_kaydet", "id": "mot-dzn-3b", "sonuc": "tamam", "ozet": "durum: bitti · Sorgu artık yanlış sırayı da yakalıyor: aynı dosyaya sırasız yazacak, ters sırada ya da iptal işe bağlı maddeleri gösteriyor.", "arac": 11, "token": 487858, "girdi": 22, "cache_okuma": 432420, "cache_yazma": 55416, "cikti": 11137, "model": "claude-haiku-5-5,claude-sonnet-5-5", "skill": [], "kademe": "sonnet-medium", "deneme": 1, "isabet": {"onerilen": 7, "okunan": 11, "ortak": 6, "eksik": 5, "okunmayan": 1, "eksik_ornek": ["motor/yolharitasi/ayikla.py", "motor/yolharitasi/paralel_plan.py", "motor/yolharitasi/sahiplik.py", "motor/yolharitasi/sorgu_uygula.py", "tests/ornek.py"]}}
