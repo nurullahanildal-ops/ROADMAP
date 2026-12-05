@@ -28,6 +28,7 @@ Amaç: Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu, taze a
     - efor:: sonnet-medium
     - oncelik:: P2
     - kanit:: test 15/15 (unittest guvenlik_talimat + guvenlik_tara); ruff temiz; iş ağacının kendisi ve ana kök tarandı, 0 bulgu; yeni modül guvenlik_talimat ve testi iş ağacı yh/is/MOT-DVR-2A içinde, henüz commit'siz; mypy koşamadı (Uygulama Denetimi uvx mypy'yi engelledi, os error 4551); tarama adımına bağlama 2b
+    - bulunan:: 0/1
   - [ ] **2b** Tarama adımına bağla [id:: mot-dvr-2b] [dependsOn:: mot-dvr-2a] ^mot-dvr-2b
     - kaynak:: [[F-0068 Devralmada güven sınırı hedef repo talimatı veri, yıkıcı komut onaylı]]
     - efor:: sonnet-medium
@@ -36,10 +37,11 @@ Amaç: Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu, taze a
   - kaynak:: [[F-0068 Devralmada güven sınırı hedef repo talimatı veri, yıkıcı komut onaylı]]
   - dosyalar:: motor/yolharitasi/koruma.py, motor/yolharitasi/kanca.py, tests/test_koruma.py
   - efor:: sonnet-medium
-  - [ ] **3a** Dal değiştirme [id:: mot-dvr-3a] ^mot-dvr-3a
+  - [x] **3a** Dal değiştirme [id:: mot-dvr-3a] ^mot-dvr-3a
     - kaynak:: [[F-0068 Devralmada güven sınırı hedef repo talimatı veri, yıkıcı komut onaylı]]
     - efor:: sonnet-medium
     - oncelik:: P2
+    - kanit:: test 62/62 (unittest koruma, koruma_commit_kurali_128, is_birlestir_71a, tarayici_korumasi_115, dis_eylem_1b, dis_eylem_1c); ruff temiz; mypy koşamadı (Uygulama Denetimi, os error 4551); yarım hatta düz checkout/switch/clean elle sohbette ask, işçide deny; TASARIM güncellenmedi (madde dosyaları dışı)
   - [ ] **3b** DB ve üretim [id:: mot-dvr-3b] [dependsOn:: mot-dvr-3a] ^mot-dvr-3b
     - kaynak:: [[F-0068 Devralmada güven sınırı hedef repo talimatı veri, yıkıcı komut onaylı]]
     - efor:: sonnet-medium
