@@ -54,3 +54,28 @@ Amaç: C diski ve projeler yalnız metadata ile envanterlenir, projeler yh'ye ba
     - efor:: sonnet-medium
     - oncelik:: P1
     - dosyalar:: docs/TASARIM.md, yol-haritasi/rapor/
+- [x] **5** Önlem: ekip al sina ayrık iş ağacında yanıltıcı KIRIK verir [id:: eko-ksf-5] ^eko-ksf-5
+  - oncelik:: P1
+  - ders:: ekip al sina ayrık iş ağacında yanıltıcı KIRIK verir
+  - kaynak:: ders ekip al sina ayrık iş ağacında yanıltıcı KIRIK verir
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium
+  - kanit:: ekip al sina geçici ağacı geçici dalda açıyor (yh-sina/*, sonra silinir); test_kasa_temiz izlenmeyen _durum dosyası yokken düşmüyor. test_ekip_al, test_kasa_temiz, test_ekip_kos, test_ekip_gorunum, test_ekip_uzak, test_kur: 50 test OK; geçici dallı taze ağaçta test_kasa_temiz+test_kur 9 OK (1 atlandı); ruff ve mypy temiz
+- [/] **6** Önlem: Fikir taslağında dosyalar üst maddede kalır, yaprağa geçmez [id:: eko-ksf-6] ^eko-ksf-6
+  - oncelik:: P1
+  - ders:: Fikir taslağında dosyalar üst maddede kalır, yaprağa geçmez
+  - kaynak:: ders Fikir taslağında dosyalar üst maddede kalır, yaprağa geçmez
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium
+- [ ] **7** Önlem: Kendi haritası devir testi olay günlüğü arşivlenince düşer [id:: eko-ksf-7] ^eko-ksf-7
+  - oncelik:: P1
+  - ders:: Kendi haritası devir testi olay günlüğü arşivlenince düşer
+  - kaynak:: ders Kendi haritası devir testi olay günlüğü arşivlenince düşer
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium
+- [ ] **8** Önlem: makine:: alanı uzak yuvada okunur ama yh dogrula tanımıyor [id:: eko-ksf-8] ^eko-ksf-8
+  - oncelik:: P1
+  - ders:: makine alanı uzak yuvada okunur ama yh dogrula tanımıyor
+  - kaynak:: ders makine alanı uzak yuvada okunur ama yh dogrula tanımıyor
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium

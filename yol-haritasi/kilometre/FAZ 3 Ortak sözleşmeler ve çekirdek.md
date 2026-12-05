@@ -3,6 +3,7 @@ tur: kilometre
 sira: 4
 kapi: sirali
 dogrulama: py -3.12 -m unittest discover -s tests -t .
+ilerleme: 0/13
 ---
 # FAZ 3 Ortak sözleşmeler ve çekirdek
 

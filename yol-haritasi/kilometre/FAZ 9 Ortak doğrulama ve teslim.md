@@ -3,6 +3,7 @@ tur: kilometre
 sira: 6
 kapi: sirali
 dogrulama: py -3.12 -m unittest discover -s tests -t .
+ilerleme: 0/7
 ---
 # FAZ 9 Ortak doğrulama ve teslim
 

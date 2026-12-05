@@ -3,6 +3,7 @@ tur: kilometre
 sira: 5
 kapi: sirali
 dogrulama: py -3.12 -m unittest discover -s tests -t . -p "test_eko_[km]*.py"
+ilerleme: 0/7
 ---
 # FAZ 8 VAREZ tam entegrasyon
 

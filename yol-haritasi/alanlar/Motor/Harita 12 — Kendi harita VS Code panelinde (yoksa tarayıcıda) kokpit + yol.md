@@ -29,7 +29,7 @@ kod: MOT-HRT
     - dosyalar:: eklenti/yh-harita/extension.js, harita/kokpit.js, tests/test_eklenti_canli_yuva.py
     - kanit:: Gerçek koşuda (2026-12-05 07:32, 3 yuva) canliDurum/canliBantHtml/kenarCanli gerçek kayıtla çalıştı: '3 ajan çalışıyor', ajan başına model/efor/hesap/başlama/adım/son araç, 20 olaylık çizelge; headless Chrome görüntüsü C:/Users/USER/AppData/Local/Temp/claude/s/746343532493/scratchpad/bant.png (VS Code panelinde gözle bakılmadı). Adım sayısı işçinin kendi araç çağrısıyla tuttu (8. çağrıda 8, 9.da 9); olaylar.jsonl araç olayı tutmadığı için ondan karşılaştırılamadı. Canlı kayıtta başlık ve adım listesi boştu: sürücü 03:25'te başlamış, 48a 03:57'de gelmiş; güncel motorla yazılan 2 yuvalı kayıt yeni testte başlık + adım listesi veriyor. Bağlı 48 dosya 348 test OK (3 atlandı), tests.test_eklenti_canli_yuva 13/13, ruff temiz; mypy koşulamadı (os error 4551), motor/ değişmedi.
     - bulunan:: 1/1
-- [ ] **51a** Ana oturumda taslağı .claude/skills/mot-hrt/SKILL.md'ye kopyala (K-0307; işçiye korunan yol; taslak: C:/Users/USER/AppData/Local/Temp/claude/s/267804146028/scratchpad/skills/mot-hrt/SKILL.md) [id:: mot-hrt-51a] ^mot-hrt-51a
+- [x] **51a** Ana oturumda taslağı .claude/skills/mot-hrt/SKILL.md'ye kopyala (K-0307; işçiye korunan yol; taslak: C:/Users/USER/AppData/Local/Temp/claude/s/267804146028/scratchpad/skills/mot-hrt/SKILL.md) [id:: mot-hrt-51a] ^mot-hrt-51a
   - ust:: mot-hrt-51
   - efor:: sonnet-medium
   - oncelik:: P3
@@ -45,6 +45,7 @@ kod: MOT-HRT
   - oneri:: Evet, yap: Hazır harita işi rehberi taslağını geçici klasörden kalıcı…
   - karar:: K-0318
   - onay:: kişi 2026-12-05: Evet, yap: Hazır harita işi rehberi taslağını geçici klasörden kalıcı… (panelden, 2026-12-05) (K-0318)
+  - kanit:: taslak .claude/skills/mot-hrt/SKILL.md'ye kopyalandı (cmp aynı, CR 0, andığı 16 yol + işlev/satır denetlendi, var) · test 260/260 OK (paket listesi + test_skill_tur_bag_119, test_skill_madde_155, test_paket_skill_64c) · ruff temiz · dosya: .claude/skills/mot-hrt/SKILL.md
 - [x] **53** Yeniden açılan alt madde, kendiliğinden kapanan üst maddeyi açmıyor [id:: mot-hrt-53] ^mot-hrt-53
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/islem.py,motor/yolharitasi/kos.py,tests/test_kos_canli_yuva.py

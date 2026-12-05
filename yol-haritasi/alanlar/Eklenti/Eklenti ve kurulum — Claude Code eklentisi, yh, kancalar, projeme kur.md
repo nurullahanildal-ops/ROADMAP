@@ -75,9 +75,13 @@ Amaç: Claude Code eklentisi, /yh, kancalar, projeme kur (§12, §22; Y4).
 - [ ] **10** Çözüm: Skill önerisi: «ekl-kur» iş türü tekrarlıyor [id:: ekl-kur-10] ^ekl-kur-10
   - oncelik:: P2
   - sorun:: S-0089
-  - soru:: «ekl-kur» iş türünde 5 iş skill'siz bitti. Bu tür için skill üretilsin mi?
-  - secenek:: Üret: skill-creator ile bu iş türü için proje skill'i kur
-  - secenek:: Gerek yok, skill'siz sürsün
-  - secenek:: Sonra sor
-  - oneri:: Üret: skill-creator ile bu iş türü için proje skill'i kur
+  - soru:: ekl-kur skill taslağı hazır (C:\Users\USER\AppData\Local\Temp\yh-skill-ekl-kur\SKILL.md). .claude/ korunan yol: PowerShell'de şu komutu çalıştırıp son satırda True görün:; onaylıyor musun?
+  - secenek:: Kopyaladım (True gördüm)
+  - secenek:: Önce taslağı okuyup düzelteyim
+  - secenek:: Skill gereksiz, kopyalama
+  - oneri:: Kopyaladım (True gördüm)
+  - karar:: K-0330
+New-Item -ItemType Directory -Force 'C:\Projeler\yol-haritasi\.claude\skills\ekl-kur' | Out-Null
+Copy-Item -Force 'C:\Users\USER\AppData\Local\Temp\yh-skill-ekl-kur\SKILL.md' 'C:\Projeler\yol-haritasi\.claude\skills\ekl-kur\SKILL.md'
+Test-Path 'C:\Projeler\yol-haritasi\.claude\skills\ekl-kur\SKILL.md'
   - karar:: K-0319

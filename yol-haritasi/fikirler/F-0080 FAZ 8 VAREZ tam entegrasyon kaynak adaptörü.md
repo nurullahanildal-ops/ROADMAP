@@ -9,6 +9,7 @@ oncelik: hemen
 merdiven: 2
 dogrulandi: evet
 maddeler: eko-vrz-1, eko-vrz-1a, eko-vrz-2, eko-vrz-2a, eko-vrz-3, eko-vrz-3a, eko-vrz-3b, eko-vrz-4, eko-vrz-4a, eko-vrz-5, eko-vrz-5a, eko-vrz-6, eko-vrz-6a
+ilerleme: 0/13
 ---
 # F-0080 FAZ 8 VAREZ tam entegrasyon: kaynak adaptörü, model kataloğu, yönlendirme, Jarvis
 

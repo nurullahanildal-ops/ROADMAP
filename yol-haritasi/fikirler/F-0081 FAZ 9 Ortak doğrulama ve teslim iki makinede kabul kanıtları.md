@@ -9,6 +9,7 @@ oncelik: hemen
 merdiven: 1
 dogrulandi: evet
 maddeler: eko-dog-1, eko-dog-1a, eko-dog-2, eko-dog-2a, eko-dog-3, eko-dog-3a, eko-dog-4, eko-dog-4a, eko-dog-5, eko-dog-5a, eko-dog-5b, eko-dog-6, eko-dog-6a
+ilerleme: 0/13
 ---
 # F-0081 FAZ 9 Ortak doğrulama ve teslim: iki makinede kabul kanıtları
 

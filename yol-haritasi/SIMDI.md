@@ -1,10 +1,10 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %88 (912 / 1033 yaprak) · güncellendi 2026-12-05T21:46:17+03:00
+yol-haritasi · %88 (914 / 1037 yaprak) · güncellendi 2026-12-05T22:16:40+03:00
 
-▶ **[[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-17a|MOT-DVR-17a]]** Ajan · sırada
-  Motor › Devralma metodolojisi (2. parça) › 17 › 17a
+▶ **[[FAZ 0 Keşif ve ana plan — C diski ve projeler yalnız metadata ile envanterlenir#^eko-ksf-6|EKO-KSF-6]]** Önlem: Fikir taslağında dosyalar üst maddede kalır, yaprağa geçmez · yapılıyor
+  Ekosistem › FAZ 0 Keşif ve ana plan › 6
 
 ## Sırada
 
@@ -14,10 +14,10 @@ yol-haritasi · %88 (912 / 1033 yaprak) · güncellendi 2026-12-05T21:46:17+03:0
 4. [[Eklenti ve kurulum — Claude Code eklentisi, yh, kancalar, projeme kur#^ekl-kur-10|EKL-KUR-10]] Çözüm: Skill önerisi: «ekl-kur» iş türü tekrarlıyor
 5. [[Başlangıç hattı 20 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-161|MOT-BAS-161]] Uzak istem sınırı örnek testte 26 bayt payla geçiyor
 6. [[Düzen — her madde yerli yerinde#^mot-dzn-4a|MOT-DZN-4a]] Yeni maddede yer ve sıra denetimi
-7. [[Harita 12 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-51a|MOT-HRT-51a]] Ana oturumda taslağı .claude/skills/mot-hrt/SKILL.md'ye kopyala (K-0307; işçiye korunan yol; taslak: C:/Users/USER/AppData/Local/Temp/claude/s/267804146028/scratchpad/skills/mot-hrt/SKILL.md)
-8. [[FAZ 0 Keşif ve ana plan — C diski ve projeler yalnız metadata ile envanterlenir#^eko-ksf-1a|EKO-KSF-1a]] Metadata tarayıcı
-9. [[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-5a|MOT-EKP-5a]] Kod ve testler
-10. [[Düzen — her madde yerli yerinde#^mot-dzn-2c|MOT-DZN-2c]] Motor ekleme ön koşulu
+7. [[FAZ 0 Keşif ve ana plan — C diski ve projeler yalnız metadata ile envanterlenir#^eko-ksf-1a|EKO-KSF-1a]] Metadata tarayıcı
+8. [[FAZ 0 Keşif ve ana plan — C diski ve projeler yalnız metadata ile envanterlenir#^eko-ksf-6|EKO-KSF-6]] Önlem: Fikir taslağında dosyalar üst maddede kalır, yaprağa geçmez
+9. [[FAZ 0 Keşif ve ana plan — C diski ve projeler yalnız metadata ile envanterlenir#^eko-ksf-7|EKO-KSF-7]] Önlem: Kendi haritası devir testi olay günlüğü arşivlenince düşer
+10. [[FAZ 0 Keşif ve ana plan — C diski ve projeler yalnız metadata ile envanterlenir#^eko-ksf-8|EKO-KSF-8]] Önlem: makine:: alanı uzak yuvada okunur ama yh dogrula tanımıyor
 
 ## Engelli
 
@@ -33,4 +33,4 @@ yol-haritasi · %88 (912 / 1033 yaprak) · güncellendi 2026-12-05T21:46:17+03:0
 - [[S-0088 yh kos teşhis (bağımlılık) MOT-KOS-119 kodu kendi]] (engel)
 - [[S-0089 Skill önerisi «ekl-kur» iş türü tekrarlıyor]] (skill)
 
-Biten / iptal yaprak: 927
+Biten / iptal yaprak: 929
