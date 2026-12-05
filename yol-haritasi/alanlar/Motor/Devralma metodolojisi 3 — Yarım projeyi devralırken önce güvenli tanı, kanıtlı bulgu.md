@@ -44,8 +44,9 @@ kod: MOT-DVR
   - sade:: Eski graphify önceliğinden kalan ölü kod ve belge cümleleri güncellensin
   - bulundu:: mot-dvr-9a
   - kanit:: backend.py graphify satırı ve ölü Denetim.kaynak alanı silindi; TASARIM (Y4, kod haritası, yöntem kaynakları) ve hat.md 2 cümle kendi stdlib ağına göre güncel; paket test listesi + test_mimari 385 test OK; ruff temiz; mypy (uvx --from mypy python -m mypy motor) 154 dosya temiz
-- [ ] **29** Modül döngüsü haritaya bulgu olarak girsin [id:: mot-dvr-29] ^mot-dvr-29
+- [x] **29** Modül döngüsü haritaya bulgu olarak girsin [id:: mot-dvr-29] ^mot-dvr-29
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/bulgular.py,tests/test_bulgular.py
   - sade:: dosya düzeyindeki içe aktarma döngüsü yarım proje bulgularında da iş adayı olur
   - bulundu:: mot-dvr-16a
+  - kanit:: mimari_bulgulari modül (dosya) döngüsünü bulgu yapar; yeni test test_modul_dongusu_bulgu_olur; 11 test modülü 124 test OK (3 atlandı); ruff temiz; mypy koşulamadı (Uygulama Denetimi os error 4551)

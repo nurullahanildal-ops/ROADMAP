@@ -82,6 +82,7 @@ kod: MOT-DVR
     - efor:: sonnet-medium
     - oncelik:: P3
     - kanit:: dosya: motor/yolharitasi/mimari.py, tests/test_mimari.py · harita.py Tarjan'ı modül içe aktarma ağına uygulandı, A→B→C→A işareti (sorgu bulgusuna girer); unittest mimari/sorgu_yarim/faktor_yarim anan modüller 192 OK (1 atlandı), 2 yeni test; ruff temiz; mypy koşamadı: Uygulama Denetimi os error 4551; tam takım koşulmadı (sürücüde)
+    - bulunan:: 1/1
 - [ ] **17** Salt okuma denetçi ajan [id:: mot-dvr-17] [dependsOn:: mot-dvr-14] ^mot-dvr-17
   - kaynak:: [[F-0071 Devralmada bulgu güveni ve bağımsız denetim]]
   - dosyalar:: .claude/agents/yh-denetci.md, kur_kullanici.py, motor/yolharitasi/sorgu_paket.py, tests/test_kur_kullanici.py
