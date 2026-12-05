@@ -13,7 +13,7 @@ from pathlib import Path
 from unittest import mock
 
 from tests.ornek import KasaTesti, yavas
-from yolharitasi import devir, kos, kurulum, onaytur, yarim, yarim_hepsi, zincir
+from yolharitasi import bitis, devir, kos, kurulum, onaytur, yarim, yarim_hepsi, zincir
 from yolharitasi.ayar import yukle
 from yolharitasi.cli import main
 from yolharitasi.dosya import gecici_sil
@@ -108,6 +108,81 @@ class SahteKosuTesti(KasaTesti):
         self.assertNotIn("yh yarim --hepsi", kos.paket(self.ayar, h, baska))
 
 
+class DerinlikTesti(KasaTesti):
+    """MOT-DVR-13a: profil SIRA'nın alt kümesini koşar; öneri proje boyutundan, seçim onay turunda."""
+
+    dugum: str
+    kosulan: list[list[str]]
+    kosucu = SahteKosuTesti.kosucu
+
+    def setUp(self) -> None:
+        super().setUp()
+        self.dugum = yarim.kurulum_dugumu(self.ayar)
+        self.kosulan = []
+
+    def kutular(self) -> dict[str, str]:
+        h = Harita.yukle(self.ayar)
+        return {c.deger("asama"): c.kutu for c in h.madde(self.dugum).cocuklar if c.deger("hat") == "yarim"}
+
+    def kodla(self, sayi: int) -> None:
+        d = self.ayar.kod_kok / "src"
+        d.mkdir(parents=True, exist_ok=True)
+        for i in range(sayi):
+            (d / f"m{i}.py").write_text("X = 1\n", encoding="utf-8")
+
+    def test_profiller_sira_alt_kumesi(self) -> None:
+        for ad, kodlar in yarim.PROFILLER.items():
+            with self.subTest(profil=ad):
+                self.assertEqual(list(kodlar), [k for k in KODLAR if k in kodlar])
+        self.assertEqual(list(yarim.PROFILLER["tam"]), KODLAR)
+        self.assertLess(set(yarim.PROFILLER["hizli"]), set(yarim.PROFILLER["standart"]))
+
+    def test_her_profil_kendi_adimlarini_kosar(self) -> None:
+        for ad in ("hizli", "standart", "tam"):
+            with self.subTest(profil=ad):
+                zincir.yaz(self.ayar, {"adimlar": {}})
+                s = yarim_hepsi.yurut(self.ayar, self.kosucu(), ad)
+                self.assertIsNone(s.takilan)
+                self.assertEqual([a.kod for a in s.adimlar], list(yarim.PROFILLER[ad]))
+                self.assertNotIn(zincir.siradaki(self.ayar), set(yarim.PROFILLER[ad]) - set(yarim_hepsi.KAYITSIZ))
+
+    def test_secilen_profil_disi_madde_iptal_ve_kayit_kalici(self) -> None:
+        yarim_hepsi.yurut(self.ayar, self.kosucu(), "hizli")
+        kutu = self.kutular()
+        for k in KODLAR:
+            self.assertEqual(kutu[k.lower()], "x" if k in yarim.PROFILLER["hizli"] else "-", k)
+        s = yarim_hepsi.yurut(self.ayar, self.kosucu())
+        self.assertEqual(s.derinlik, "hizli", "bayraksız koşu kayıtlı profili sürdürür")
+        self.assertIn("derinlik hizli", yarim_hepsi.metin(s))
+        self.assertTrue(bitis.bitti_mi(zincir.oku(self.ayar)), "kısa profilde zincir kendi son adımıyla biter")
+
+    def test_kucuk_projede_oneri_onay_turuna(self) -> None:
+        self.kodla(2)
+        s = yarim_hepsi.yurut(self.ayar, self.kosucu())
+        self.assertEqual(s.derinlik, "hizli")
+        assert s.takilan is not None
+        self.assertEqual(s.takilan.kod, "MOT-BAS-26c")
+        konu = [k for _, k in onaytur.bekleyenler(self.ayar)]
+        self.assertEqual([(k["konu"], k["oneri"]) for k in konu], [("derinlik", "hizli")])
+        self.assertNotIn("-", self.kutular().values(), "seçim kesinleşmeden madde iptal edilmez")
+
+    def test_turda_buyuk_profil_secilirse_eksikler_kosar(self) -> None:
+        self.kodla(2)
+        yarim_hepsi.yurut(self.ayar, self.kosucu())
+        onaytur._derinlik_cevapla(self.ayar, {}, "tam")
+        self.assertEqual(zincir.oku(self.ayar)["derinlik"], "tam")
+        self.assertEqual(zincir.siradaki(self.ayar), "MOT-BAS-2a")
+        with self.assertRaises(YhHata):
+            onaytur._derinlik_cevapla(self.ayar, {}, "belki")
+
+    def test_oneri_boyuttan(self) -> None:
+        self.assertEqual(yarim.derinlik_onerisi(self.ayar)[0], "tam", "ölçülemeyen boyut")
+        self.kodla(yarim.HIZLI_SINIR + 1)
+        self.assertEqual(yarim.derinlik_onerisi(self.ayar)[0], "standart")
+        self.kodla(yarim.STANDART_SINIR + 1)
+        self.assertEqual(yarim.derinlik_onerisi(self.ayar)[0], "tam")
+
+
 @unittest.skipIf(shutil.which("git") is None, "git yok")
 @yavas
 class GercekKomutTesti(unittest.TestCase):
@@ -141,10 +216,26 @@ class GercekKomutTesti(unittest.TestCase):
             kod = main(["--kok", str(self.kok), *arg])
         return kod, out.getvalue()
 
+    def test_bayraksiz_kucuk_proje_hizli_biter(self) -> None:
+        kod, cikti = self.cli("yarim", "--hepsi")
+        self.assertEqual(kod, 1, cikti)
+        self.assertIn("derinlik hizli", cikti)
+        ayar = yukle(self.kok)
+        tur = onaytur.tur_maddesi(Harita.yukle(ayar), yarim.kurulum_dugumu(ayar))
+        self.assertEqual(self.cli("cevap", tur.kod, "hepsi")[0], 0)
+        kod, cikti = self.cli("yarim", "--hepsi")
+        self.assertEqual(kod, 0, cikti)
+        n = len(yarim.PROFILLER["hizli"])
+        self.assertIn(f"{n}/{n} adım", cikti)
+        self.assertIn("BİTİŞ KARTI", cikti)
+        h = Harita.yukle(ayar)
+        cocuk = h.madde(yarim.kurulum_dugumu(ayar)).cocuklar
+        self.assertEqual([c.kod for c in cocuk if c.deger("hat") == "yarim" and c.kutu not in "x-"], [])
+
     def test_tek_komut_hattin_sonuna(self) -> None:
         ayar = yukle(self.kok)
         self.assertFalse([n for n in Harita.yukle(ayar).notlar if n.kod], "yeni kurulum: alan yok")
-        kod, cikti = self.cli("yarim", "--hepsi")
+        kod, cikti = self.cli("yarim", "--hepsi", "--derinlik", "tam")  # küçük proje: öneri hızlı olurdu
         self.assertEqual(kod, 1, cikti)
         self.assertIn("amaç (MOT-BAS-2b): tamam · onay turuna ertelendi", cikti, "ağaçtan önce düğümsüz")
         self.assertIn("takıldı: sorgu bulguları (MOT-BAS-26d)", cikti)

@@ -1,6 +1,6 @@
 """Yarım hat zincir kaydı (MOT-BAS-26a): her adım girdi, çıktı ve özetini `_durum/yarim.json`a yazar, sonraki oradan okur.
 
-Kayıt `{"adimlar": {kod: {girdi, cikti, ozet, imza, zaman, basla, oturum, bayat, head, yollar, bilinmeyen}}}`.
+Kayıt `{"derinlik": profil, "adimlar": {kod: {girdi, cikti, ozet, imza, zaman, basla, oturum, bayat, head, yollar, bilinmeyen}}}`.
 Bir adım DEĞİŞEN çıktıyla yeniden yazılırsa (imza farklı) kanonik sırada ondan sonraki kayıtlı adımlar `bayat` olur;
 `siradaki` ilk eksik ya da bayat adımı verir, yani bayat adım yeniden sıraya girer. Amaç değişince mimari, boşluk ve
 yeni sıra da böyle bayatlar.
@@ -265,10 +265,18 @@ def onceki(ayar: Ayar, kod: str) -> dict[str, Any] | None:
     return None
 
 
+def profil_kodlari(v: dict[str, Any]) -> list[str]:
+    """Kayıttaki derinlik profilinin (`derinlik`, MOT-DVR-13a) adımları, kanonik sırada; profil yoksa hepsi."""
+    from .yarim import PROFILLER
+
+    return list(PROFILLER.get(str(v.get("derinlik") or ""), _kodlar()))
+
+
 def siradaki(ayar: Ayar) -> str | None:
-    """Kanonik sırada ilk eksik ya da bayat adımın kodu; hepsi tamsa None."""
-    adimlar = oku(ayar)["adimlar"]
-    for k in _kodlar():
+    """Profilin kanonik sırasında ilk eksik ya da bayat adımın kodu; hepsi tamsa None."""
+    v = oku(ayar)
+    adimlar = v["adimlar"]
+    for k in profil_kodlari(v):
         a = adimlar.get(k)
         if a is None or a.get("bayat"):
             return k

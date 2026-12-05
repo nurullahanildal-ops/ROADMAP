@@ -132,6 +132,11 @@ def _ayristirici() -> argparse.ArgumentParser:
         help="hattın bütün adımları sırayla; kayıtlı adım atlanır, takılınca durur (MOT-BAS-46)",
     )
     k.add_argument(
+        "--derinlik",
+        choices=("hizli", "standart", "tam"),
+        help="--hepsi profili; verilmezse kayıtlı, ilk koşuda proje boyutundan öneri (seçim onay turunda)",
+    )
+    k.add_argument(
         "--uygula",
         action="store_true",
         help="agac / backend / yapi / bulgular / ayikla / sira: haritaya yaz (yoksa yalnız göster)",
@@ -1721,10 +1726,12 @@ def _yarim_kayitli(a: argparse.Namespace, ayar: Ayar) -> int:
     from . import onaytur, zincir
 
     eylem = a.eylem
+    if a.derinlik and not a.hepsi:
+        raise YhHata("--derinlik yalnız yh yarim --hepsi ile")
     if a.hepsi:
         if eylem:
             raise YhHata("yh yarim --hepsi eylemsiz çalışır (adımları kendisi sırayla koşar)")
-        return _yarim_hepsi(ayar)
+        return _yarim_hepsi(ayar, a.derinlik or "")
     if not eylem:
         raise YhHata("yh yarim <eylem> ya da yh yarim --hepsi")
     if eylem == "bitis":
@@ -1753,11 +1760,11 @@ def _yarim_kayitli(a: argparse.Namespace, ayar: Ayar) -> int:
     return kod
 
 
-def _yarim_hepsi(ayar: Ayar) -> int:
+def _yarim_hepsi(ayar: Ayar, derinlik: str = "") -> int:
     """`yh yarim --hepsi` (MOT-BAS-46): hattın adımları sırayla, her biri kendi komutuyla; takılınca adım ve neden."""
     from . import bitis, yarim_hepsi
 
-    s = yarim_hepsi.yurut(ayar, lambda arg: calistir(["--kok", str(ayar.kok), *arg]))
+    s = yarim_hepsi.yurut(ayar, lambda arg: calistir(["--kok", str(ayar.kok), *arg]), derinlik)
     print(yarim_hepsi.metin(s, bitis.kart(ayar, yaz=False) if s.takilan is None else None))
     return 0 if s.takilan is None else 1
 

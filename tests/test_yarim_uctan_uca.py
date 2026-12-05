@@ -245,7 +245,7 @@ class TamZincirTesti(unittest.TestCase):
         from yolharitasi import onaytur, zincir
 
         ayar = yukle(self.kok)
-        kod, cikti = self.cli("yarim", "--hepsi")
+        kod, cikti = self.cli("yarim", "--hepsi", "--derinlik", "tam")  # küçük proje: öneri hızlı olurdu
         self.assertEqual(kod, 1, cikti)
         self.assertIn("sorgu_ajan.md yok", cikti, "ajan çıktısı gereken adımda takılır")
         (ayar.durum_dizini / "sorgu_ajan.md").write_text("[]\n", encoding="utf-8")
