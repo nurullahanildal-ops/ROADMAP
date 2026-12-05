@@ -1,7 +1,7 @@
 """MOT-HRT-47a: koşu sürerken soru kartındaki cevap tek basışta gitmiyor; hata sahte belge ile node'da yeniden üretilir.
 
 İleti dizisi: kart çizilir, cevaba basılır, aynı soruyu içeren yeni veri gelir, `cevapsonuc` gelir, bayat veri bir daha gelir.
-`expectedFailure` işaretli sınamalar bugünkü hatayı gösterir; düzeltme (MOT-HRT-47b) işaretleri kaldırır.
+Düzeltme MOT-HRT-47b: yoldaki / giden cevap yeniden çizimde korunur, işaretçi basılıyken çizim ertelenir.
 """
 # ruff: noqa: E501  (gömülü JS satırları uzun)
 import json
@@ -100,6 +100,14 @@ const c0 = sayac.kok, basilan = kartAl("C-3").dugme;
 olay("pointerdown", basilan);
 ileti({ veri: { n: 6, sorular: ["D-4", "C-3"] } });
 sonuc.basiliCizim = sayac.kok - c0;
+olay("pointerup", basilan); // bırakınca ertelenen veri çizilir
+sonuc.birakinca = sayac.kok - c0;
+// Hata sonucu: yeniden çizimde yazı kalır, düğme etkin
+olay("click", kartAl("C-3").dugme);
+ileti({ cevapsonuc: { kod: "C-3", ok: false, hata: "x" } });
+ileti({ veri: { n: 7, sorular: ["C-3"] } });
+const h = kartAl("C-3");
+sonuc.hata = { kapali: !!h.dugme.disabled, yazi: h.durum.textContent };
 console.log(JSON.stringify(sonuc));
 """
 
@@ -124,24 +132,24 @@ class CevapTekBasisTesti(unittest.TestCase):
         self.assertEqual(self.s["sonuc"], {"var": False}, "başarılı sonuç kartı düşürür")
         self.assertEqual(self.s["onay"], {"var": False})
 
-    @unittest.expectedFailure  # MOT-HRT-47b
     def test_yeniden_cizim_gonderiliyor_durumunu_korur(self) -> None:
         a = self.s["arada"]
         if a["var"] and not a["gizli"]:  # kart gizlenmediyse düğme "gidiyor" kalmalı
             self.assertEqual((a["kapali"], a["gidiyor"], a["yazi"]), (True, True, "gönderiliyor…"))
 
-    @unittest.expectedFailure  # MOT-HRT-47b
     def test_cevap_motora_bir_kez_gider(self) -> None:
         self.assertEqual(self.s["gonderim"], ["A-1"])
 
-    @unittest.expectedFailure  # MOT-HRT-47b
     def test_bayat_veri_cevaplanan_karti_geri_getirmez(self) -> None:
         b = self.s["bayat"]
         self.assertTrue(not b["var"] or b["gizli"], b)
 
-    @unittest.expectedFailure  # MOT-HRT-47b
     def test_isaretci_basiliyken_cizim_ertelenir(self) -> None:
         self.assertEqual(self.s["basiliCizim"], 0)
+        self.assertEqual(self.s["birakinca"], 1)
+
+    def test_hata_yazisi_yeniden_cizimde_kalir(self) -> None:
+        self.assertEqual(self.s["hata"], {"kapali": False, "yazi": "hata: x"})
 
 
 if __name__ == "__main__":

@@ -505,6 +505,31 @@ body.ilk .pano>.panel:nth-child(2){animation-delay:.03s}body.ilk .pano>.panel:nt
       });
     });
   }
+  // Yoldaki / giden cevap yeniden çizimde unutulmaz (MOT-HRT-47b): kod -> {durum: gidiyor | gitti | hata, yanit, hata, zaman}
+  var cevaplar = {};
+  function cevapUygula() {
+    Object.keys(cevaplar).forEach(function (kod) {
+      var c = cevaplar[kod], sec = String(kod).replace(/"/g, "");
+      var dugmeler = Array.prototype.slice.call(document.querySelectorAll('button.cevap[data-kod="' + sec + '"]'));
+      var yaz = function (m) { Array.prototype.forEach.call(document.querySelectorAll(".cevapdurum"), function (x) { if (x.getAttribute("data-kod") === kod) x.textContent = m; }); };
+      if (c.durum === "hata") { if (dugmeler.length) yaz("hata: " + c.hata); else delete cevaplar[kod]; return; }
+      if (c.durum === "gitti") { // bayat veri cevaplanan kartı geri getirmez; yeni veride yoksa (ya da 2 dk sonra) kayıt silinir
+        if (Date.now() - c.zaman > 120000) { delete cevaplar[kod]; return; }
+        var acik = Array.prototype.some.call(document.querySelectorAll(".sorular .soruKart"), function (k) { return k.getAttribute("data-kod") === kod; });
+        if (acik) { kartDusur(kod); return; }
+        var disarda = dugmeler.filter(function (b) { return !b.closest(".soruKart"); }); // kapı satırı: kart değil
+        if (!disarda.length) { delete cevaplar[kod]; return; }
+        disarda.forEach(function (b) { b.disabled = true; });
+        yaz("gönderildi");
+        return;
+      }
+      dugmeler.forEach(function (b) {
+        b.disabled = true;
+        if (b.getAttribute("data-yanit") === c.dugme) b.classList.add("gidiyor");
+      });
+      yaz("gönderiliyor…");
+    });
+  }
   var ilkCizim = true;
   function ciz(v) {
     var y0 = window.scrollY || 0, yz = yaziAl(), kay = kaydirAl(), od = odakAl();
@@ -512,6 +537,7 @@ body.ilk .pano>.panel:nth-child(2){animation-delay:.03s}body.ilk .pano>.panel:nt
     if (ilkCizim) { ilkCizim = false; document.body.classList.add("ilk"); setTimeout(function () { document.body.classList.remove("ilk"); }, 900); }
     document.getElementById("kok").innerHTML = window.yerlesimHtml(v, suz, canliD);
     yaziKoy(yz);
+    cevapUygula();
     sonbakUygula();
     yolCiz();
     isaretle();
@@ -525,7 +551,23 @@ body.ilk .pano>.panel:nth-child(2){animation-delay:.03s}body.ilk .pano>.panel:nt
   }
   // Aynı veri ikinci kez gelirse (izleyici + düğme sonrası) yeniden çizilmez: tık ve hover kaybolmaz; Yenile düğmesi yine geri gelir.
   var sonJson = "";
+  // İşaretçi bir düğmede basılıyken çizilmez: düğme yerinden oynarsa tık olayı hiç oluşmaz (MOT-HRT-47b)
+  var basili = 0, ertelenen = null;
+  function birak() {
+    basili = 0;
+    var v = ertelenen; ertelenen = null;
+    if (v) veriGeldi(v);
+  }
+  document.addEventListener("pointerdown", function (e) {
+    if (e.target && e.target.closest && e.target.closest("button, a, summary")) basili = Date.now();
+  });
+  ["pointerup", "pointercancel", "dragend"].forEach(function (t) {
+    document.addEventListener(t, function () { if (basili) setTimeout(birak, 0); }); // tık olayı önce işlensin
+  });
+  window.addEventListener("blur", function () { if (basili) birak(); });
   function veriGeldi(v) {
+    if (basili && Date.now() - basili < 10000) { ertelenen = v; return; } // bırakma kaçarsa 10 sn sonra çizim sürer
+    ertelenen = null;
     var j = JSON.stringify(v);
     if (j !== sonJson) { sonJson = j; ciz(v); }
     else { isaretle(); guncelYaz(); }
@@ -593,6 +635,7 @@ body.ilk .pano>.panel:nth-child(2){animation-delay:.03s}body.ilk .pano>.panel:nt
     var d = e.data || {};
     if (d.cevapsonuc) { // eklenti sonucu: başarılıysa kart düşer; hatada düğmeler geri açılır, hata yazılır
       var cs = d.cevapsonuc;
+      cevaplar[cs.kod] = cs.ok ? { durum: "gitti", zaman: Date.now() } : { durum: "hata", hata: cs.hata || "" };
       Array.prototype.forEach.call(document.querySelectorAll(".cevapdurum"), function (x) {
         if (x.getAttribute("data-kod") === cs.kod) x.textContent = cs.ok ? "gönderildi" : "hata: " + (cs.hata || "");
       });
@@ -647,7 +690,7 @@ body.ilk .pano>.panel:nth-child(2){animation-delay:.03s}body.ilk .pano>.panel:nt
     else if (t.classList.contains("f-dal")) suz.dal = t.value;
     else return;
     yolCiz();
-    if (t.tagName === "SELECT" && son) { document.getElementById("kok").innerHTML = window.yerlesimHtml(son, suz, canliD); sonbakUygula(); yolCiz(); durumUygula(); }
+    if (t.tagName === "SELECT" && son) { document.getElementById("kok").innerHTML = window.yerlesimHtml(son, suz, canliD); cevapUygula(); sonbakUygula(); yolCiz(); durumUygula(); }
   });
   document.addEventListener("click", function (e) {
     // Düğme / bağlantı içindeki alt öğeye (<b> kod, süre yazısı) tıklanınca da düğmenin kendisi sayılır
@@ -751,7 +794,7 @@ body.ilk .pano>.panel:nth-child(2){animation-delay:.03s}body.ilk .pano>.panel:nt
       Array.prototype.forEach.call(yer.querySelectorAll("button.cevap"), function (b) { b.disabled = true; });
       cv.classList.add("gidiyor");
       if (dsp) dsp.textContent = "gönderiliyor…";
-      if (vs) vs.postMessage({ cevap: { tur: cv.getAttribute("data-tur"), kod: kd, yanit: yanit, soz: soz } });
+      if (vs) { cevaplar[kd] = { durum: "gidiyor", dugme: cv.getAttribute("data-yanit") }; vs.postMessage({ cevap: { tur: cv.getAttribute("data-tur"), kod: kd, yanit: yanit, soz: soz } }); }
       else if (dsp) dsp.textContent = "yalnız VS Code panelinde cevaplanır";
       return;
     }
