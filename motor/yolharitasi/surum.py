@@ -1,4 +1,4 @@
-"""`yh surum`: sürüm katmanları (F-0066, EKL-KUR-7a / 7b).
+"""`yh surum`: sürüm katmanları (F-0066, EKL-KUR-7a / 7b). `yh guncelle`: tek komutla güncelleme (EKL-KUR-8a).
 
 Dört katman: motor (sürüm + kısa sha + commit tarihi), depo (`origin/main`'e göre önde / geride), kullanıcı skill /
 komutları (yh-kurulum.json + içerik farkı), VS Code paneli (kaynak.json özeti). Depoya dokunmaz (`fetch`
@@ -17,17 +17,20 @@ import subprocess
 import sys
 import tempfile
 import time
+from collections.abc import Callable
 from pathlib import Path
 from types import ModuleType
 from typing import Any
 
 from . import __version__, vsix
 from .git import _git
+from .hata import YhHata
 
 DEPO = Path(__file__).resolve().parents[2]
 DAL = "origin/main"
 ARALIK = 24 * 60 * 60
 ZAMAN_ASIMI = 5
+ADIM_ZAMAN_ASIMI = 120
 ADLAR = {"depo": "depo", "kullanici": "skill / komutlar", "vsix": "VS Code paneli"}
 
 
@@ -138,14 +141,22 @@ def _kur_kullanici(depo: Path) -> ModuleType | None:
     return modul
 
 
+def _hesap_dizini() -> Path:
+    return Path(os.environ.get("CLAUDE_CONFIG_DIR") or Path.home() / ".claude")
+
+
+def _kullanici_kurulu(cl: Path) -> bool:
+    return (cl / "commands" / "yh.md").is_file() or (cl / "skills" / "yh").is_dir()
+
+
 def kullanici_katmani(depo: Path = DEPO, cl: Path | None = None) -> dict[str, str]:
     """Kurulu skill / komutlar depodakiyle aynı mı (`CLAUDE_CONFIG_DIR`, yoksa `~/.claude`)."""
-    cl = cl or Path(os.environ.get("CLAUDE_CONFIG_DIR") or Path.home() / ".claude")
+    cl = cl or _hesap_dizini()
     kk = _kur_kullanici(depo)
     if kk is None:
         return _katman("bilinmiyor", "kur_kullanici.py yok")
     komut = f'{kk.baslatici()} "{(depo / "kur_kullanici.py").as_posix()}"'
-    if not ((cl / "commands" / "yh.md").is_file() or (cl / "skills" / "yh").is_dir()):
+    if not _kullanici_kurulu(cl):
         return _katman("yok", f"kurulu değil ({cl.as_posix()})", komut)
     kayit = kk.kayit_oku(cl)
     kayitli = f"kayıt: sürüm {kayit.get('surum', '?')}" if kayit else "kurulum kaydı yok"
@@ -236,3 +247,110 @@ def uyari(depo: Path = DEPO, cl: Path | None = None, ev: Path | None = None) -> 
 def komut(json_ciktisi: bool = False) -> str:
     d = denetle()
     return json.dumps(d, ensure_ascii=False) if json_ciktisi else metin(d)
+
+
+def _kos(argv: list[str], cwd: Path) -> tuple[int, str]:
+    """Güncelleme adımı: (çıkış kodu, birleşik çıktı). Soru sormaz (stdin kapalı), pencere açmaz."""
+    ortam = {**os.environ, "GIT_TERMINAL_PROMPT": "0", "GCM_INTERACTIVE": "never", "PYTHONIOENCODING": "utf-8"}
+    try:
+        r = subprocess.run(
+            argv, cwd=cwd, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, env=ortam,
+            timeout=ADIM_ZAMAN_ASIMI, check=False, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+        )
+    except (OSError, subprocess.TimeoutExpired) as e:
+        return 1, str(e)
+    return r.returncode, r.stdout.decode("utf-8", "replace").strip()
+
+
+def _son_satir(cikti: str) -> str:
+    satirlar = [s.strip() for s in cikti.splitlines() if s.strip()]
+    for s in satirlar:
+        if s.startswith(("fatal:", "error:")):
+            return s
+    return satirlar[-1] if satirlar else "çıktı yok"
+
+
+def _adim(ad: str, durum: str, ayrinti: str) -> dict[str, str]:
+    """durum: tamam | atlandi | durdu | hata."""
+    return {"ad": ad, "durum": durum, "ayrinti": ayrinti}
+
+
+def _cek(depo: Path) -> dict[str, str]:
+    """`git pull --ff-only`; izlenen dosyada yerel değişiklik ya da ayrık dal varsa durur."""
+    git = shutil.which("git")
+    if git is None or not (_git(depo, "rev-parse", "--git-dir") or "").strip():
+        return _adim("depo", "durdu", "git deposu değil")
+    kirli = _git(depo, "status", "--porcelain", "--untracked-files=no")
+    if kirli is None:
+        return _adim("depo", "durdu", "git status okunamadı")
+    if kirli.strip():
+        n = len(kirli.strip().splitlines())
+        return _adim("depo", "durdu", f"yerel değişiklik var ({n} dosya): önce commit et ya da geri al")
+    once = (_git(depo, "rev-parse", "--short", "HEAD") or "").strip()
+    kod, cikti = _kos([git, "-C", str(depo), "pull", "--ff-only"], depo)
+    if kod != 0:
+        sayi = (_git(depo, "rev-list", "--left-right", "--count", "@{upstream}...HEAD") or "").split()
+        if len(sayi) == 2 and int(sayi[0]) and int(sayi[1]):
+            return _adim("depo", "durdu", f"ayrık dal: önde {sayi[1]} · geride {sayi[0]}; elle birleştir (rebase / merge)")
+        return _adim("depo", "durdu", f"git pull --ff-only başarısız: {_son_satir(cikti)}")
+    sonra = (_git(depo, "rev-parse", "--short", "HEAD") or "").strip()
+    return _adim("depo", "tamam", "zaten güncel" if once == sonra else f"{once} → {sonra}")
+
+
+def _kullanici_adimi(depo: Path, cl: Path) -> dict[str, str]:
+    """`kur_kullanici --guncelle`, yeni çekilen kodla ayrı süreçte. Kurulu değilse kurmaz."""
+    ad = ADLAR["kullanici"]
+    betik = depo / "kur_kullanici.py"
+    if not betik.is_file():
+        return _adim(ad, "atlandi", "kur_kullanici.py yok")
+    if not _kullanici_kurulu(cl):
+        return _adim(ad, "atlandi", f"kurulu değil ({cl.as_posix()})")
+    kod, cikti = _kos([sys.executable, str(betik), "--hesap", str(cl), "--guncelle"], depo)
+    if kod != 0:
+        return _adim(ad, "hata", f"kur_kullanici --guncelle başarısız: {_son_satir(cikti)}")
+    n = sum(s.startswith(("yazıldı:", "güncellendi:", "kaldırıldı:")) for s in cikti.splitlines())
+    return _adim(ad, "tamam", f"{n} dosya değişti ({cl.as_posix()})" if n else f"değişen dosya yok ({cl.as_posix()})")
+
+
+def _vsix_adimi(depo: Path, ev: Path | None, calis: Callable[[list[str]], int] | None, code: str) -> dict[str, str]:
+    """`kur --vsix`: yalnız kurulu ve eski panel yeniden kurulur (`yh guncelle` demek onaydır)."""
+    ad = ADLAR["vsix"]
+    k = vsix_katmani(depo, ev)
+    if k["durum"] != "eski":
+        return _adim(ad, "atlandi", k["ayrinti"])
+    try:
+        with tempfile.TemporaryDirectory() as t:
+            yol = vsix.uret(Path(t), depo / "eklenti" / "yh-harita")
+            vsix.kur(yol, True, calis or vsix._calistir, code)
+    except (YhHata, OSError, ValueError, KeyError) as e:
+        return _adim(ad, "hata", str(e))
+    return _adim(ad, "tamam", "yeniden kuruldu (VS Code penceresini yeniden yükle)")
+
+
+def guncelle(
+    depo: Path = DEPO,
+    cl: Path | None = None,
+    ev: Path | None = None,
+    calis: Callable[[list[str]], int] | None = None,
+    code: str = "",
+) -> list[dict[str, str]]:
+    """`yh guncelle` (EKL-KUR-8a): depo → skill / komutlar → VS Code paneli. Depo adımı durursa gerisi yapılmaz."""
+    adimlar = [_cek(depo)]
+    if adimlar[0]["durum"] == "tamam":
+        adimlar.append(_kullanici_adimi(depo, cl or _hesap_dizini()))
+        adimlar.append(_vsix_adimi(depo, ev, calis, code))
+    return adimlar
+
+
+def guncelle_komutu(depo: Path = DEPO) -> tuple[str, int]:
+    """(metin, çıkış kodu): adım başına sonuç, ardından güncel kodla `yh surum`."""
+    adimlar = guncelle(depo)
+    durumlar = {"tamam": "tamam", "atlandi": "atlandı", "durdu": "durdu", "hata": "hata"}
+    satirlar = [f"{a['ad']}: {durumlar[a['durum']]} ({a['ayrinti']})" for a in adimlar]
+    kod = int(any(a["durum"] in ("durdu", "hata") for a in adimlar))
+    if adimlar[0]["durum"] == "durdu":
+        satirlar.append("güncelleme durdu: sonraki adımlar yapılmadı")
+    else:
+        surum_kodu, cikti = _kos([sys.executable, str(depo / "yh.py"), "surum"], depo)
+        satirlar += ["", cikti if surum_kodu == 0 else f"yh surum çalışmadı: {_son_satir(cikti)}"]
+    return "\n".join(satirlar), kod

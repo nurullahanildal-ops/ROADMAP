@@ -377,6 +377,7 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("--json", action="store_true")
     k = alt.add_parser("surum", help="motor, depo, kurulu skill / komut ve VS Code paneli güncel mi (günde bir uzak bakışı)")
     k.add_argument("--json", action="store_true")
+    alt.add_parser("guncelle", help="git pull --ff-only, kurulu skill / komut ve VS Code panelini yenile (proje gerekmez)")
     k = alt.add_parser("ag", help="sinir ağı: durum (bağ denetimi, ≤ 1 KB) | yay (geri bağ bloklarını yenile)")
     k.add_argument("eylem", choices=("durum", "yay"))
     k = alt.add_parser("ekip", help="ekip kipi: devral = uzaktaki madde sahipliğini bu makineye yaz (MOT-EKP-7)")
@@ -1646,12 +1647,23 @@ def _surum(a: argparse.Namespace) -> int:
     return 0
 
 
+def _guncelle(a: argparse.Namespace) -> int:
+    """`yh guncelle`: tek komutla güncelleme, proje gerekmez (EKL-KUR-8a)."""
+    from . import surum
+
+    metin, kod = surum.guncelle_komutu()
+    print(metin)
+    return kod
+
+
 def calistir(argv: list[str]) -> int:
     a = _ayristirici().parse_args(argv)
     if (ayarsiz := AYARSIZ_KOMUTLAR.get(a.komut)) is not None:
         return ayarsiz(a)
     if a.komut == "surum":
         return _surum(a)
+    if a.komut == "guncelle":
+        return _guncelle(a)
     if a.komut == "yarim" and a.hepsi and (kurulmamis := _kurulmamis_kok(a)) is not None:
         return _yarim_hepsi_kurulmamis(kurulmamis)
     ayar = _ayar(a)
