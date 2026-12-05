@@ -735,6 +735,34 @@ function bugunTarih(d) {
 
 // Python başlatıcısı platforma göre (MOT-HRT-17): Windows'ta "py -3", Linux / Mac'te "python3".
 // Komut kurucular sürüm bayrağını ("-3.12") başa koyar; burada başlatıcıya göre çevrilir.
+// EKL-KUR-9b: sürüm durumunun tek kaynağı `yh surum --json` (surum.py); proje gerekmez, her klasörde çalışır.
+const SURUM_ILK = 1500; // ms: açılışı bekletmemek için ilk bakış ertelenir
+const SURUM_ARALIK = 6 * 60 * 60 * 1000; // uzak bakışı motor günde bire indirir
+const SURUM_ADI = { depo: "depo", kullanici: "skill / komutlar", vsix: "VS Code paneli" };
+function surumKomutu() {
+  return ["-3.12", "-m", "yolharitasi", "surum", "--json"];
+}
+function guncelleKomutu() {
+  return ["-3.12", "-m", "yolharitasi", "guncelle"];
+}
+// {eski, katmanlar: [{ad, ayrinti}] (yalnız eski olanlar)}; çıktı okunamazsa null.
+function surumOzet(ham) {
+  let d = null;
+  try { d = JSON.parse(String(ham)); } catch (e) { return null; }
+  if (!d || !d.katmanlar || typeof d.katmanlar !== "object") return null;
+  const l = Object.keys(d.katmanlar).filter((a) => d.katmanlar[a] && d.katmanlar[a].durum === "eski")
+    .map((a) => ({ ad: SURUM_ADI[a] || a, ayrinti: String(d.katmanlar[a].ayrinti || "") }));
+  return { eski: !!d.eski, katmanlar: l };
+}
+function surumMetni(s) {
+  return s.katmanlar.map((k) => k.ad + ": " + k.ayrinti).join("\n");
+}
+function kenarSurum(s) {
+  if (!s || !s.eski) return "";
+  return '<h4 class="uyari">⚠ yh eski</h4><ul>' + s.katmanlar.map((k) => "<li><b>" + kacis(k.ad) + '</b> <span class="sade">' + kacis(k.ayrinti) + "</span></li>").join("") +
+    '</ul><div class="pdug"><button class="pr" data-komut="guncelle">Güncelle</button></div>';
+}
+
 function pyBaslat(platform, args) {
   const a = Array.isArray(args) ? args.slice() : [];
   if (a.length && /^-3(\.\d+)?$/.test(a[0])) a.shift();
@@ -1001,7 +1029,7 @@ const MOTOR_DINLE = "<script>window.addEventListener('message',function(e){var d
   "if(m&&typeof d.motorbolum==='string'&&m.innerHTML!==d.motorbolum)m.innerHTML=d.motorbolum;});</script>";
 
 // Kenar gövdesi: ilk açılışta sayfayla, sonra {govde} iletisiyle gider (sayfa yeniden yüklenmez: tık kaybolmaz, kaydırma kalır).
-function kenarGovde(veri, canli, projeler) {
+function kenarGovde(veri, canli, projeler, surum) {
   const p = (veri && veri.pano) || {};
   const y = Number(p.bitis && p.bitis.yuzde != null ? p.bitis.yuzde : 0) || 0;
   const simdi = p.simdi || {};
@@ -1011,14 +1039,14 @@ function kenarGovde(veri, canli, projeler) {
   // Tık: harita açılır, o işin tanımı Ayrıntı panelinde gösterilir
   const bag = (kod, ic) => '<a href="#" class="git" data-kod="' + kacis(kod) + '" title="Haritada aç: ' + kacis(kod) + '">' + ic + "</a>";
   const li = sira.map((m) => "<li>" + bag(m.kod, "<b>" + kacis(m.kod) + "</b> " + kacis(m.sade || m.baslik)) + "</li>").join("") || "<li>Sırada iş yok</li>";
-  return "<div><b>%" + y + '</b> tamam</div><div class="iz"><div class="cubuk" style="width:' + y + '%"></div></div>' +
+  return kenarSurum(surum) + "<div><b>%" + y + '</b> tamam</div><div class="iz"><div class="cubuk" style="width:' + y + '%"></div></div>' +
     "<h4>Çalışan ajan</h4>" + kenarCanli(canli, p.surucu, Date.now() / 1000) +
     "<h4>Şu anki iş</h4><div>" + (sade ? bag("burada", kacis(sade)) : "Şu an iş yok") + "</div>" +
     "<h4>Senden beklenen</h4><div>" + (bekle ? bekle + " iş seni bekliyor" : "Seni bekleyen yok") + "</div>" +
     "<h4>Sıradaki 3 iş</h4><ul>" + li + "</ul>" + kenarProjeler(projeler);
 }
 
-function kenarSayfa(veri, ayar, canli, projeler) {
+function kenarSayfa(veri, ayar, canli, projeler, surum) {
   const nonce = (ayar && ayar.nonce) || "";
   const n = nonce ? ' nonce="' + nonce + '"' : "";
   const kuralCsp = nonce ? '<meta http-equiv="Content-Security-Policy" content="' + csp(nonce, ayar.cspSource) + '">' : "";
@@ -1036,7 +1064,7 @@ function kenarSayfa(veri, ayar, canli, projeler) {
     "ul.projeler{list-style:none;padding-left:0}li.proje{margin:4px 0 6px}li.proje .iz,li.proje .cubuk{height:4px}.pdug{display:flex;gap:6px;margin-top:4px}button.pr{padding:2px 8px;font-size:.92em}" +
     ".nabiz{width:8px;height:8px;border-radius:50%;background:var(--vscode-testing-iconPassed,#2bd576);display:inline-block;animation:n 1.4s infinite}@keyframes n{50%{opacity:.25}}" +
     "</style></head><body>" +
-    '<div id="govde">' + kenarGovde(veri, canli, projeler) + "</div>" +
+    '<div id="govde">' + kenarGovde(veri, canli, projeler, surum) + "</div>" +
     '<div class="dugmeler"><button id="ac">Haritayı aç</button><button id="yenile" class="ikincil" title="Haritayı yeniden üretir (not değişince kendisi de yenilenir)">↻ Yenile</button></div>' +
     "<script" + n + ">const v=acquireVsCodeApi(),y=document.getElementById('yenile');document.getElementById('ac').addEventListener('click',()=>v.postMessage({komut:'ac'}));" +
     "document.addEventListener('click',(e)=>{const b=e.target.closest&&e.target.closest('button.pr');if(b){v.postMessage({komut:b.getAttribute('data-komut'),ad:b.getAttribute('data-ad')});return;}const a=e.target.closest&&e.target.closest('a.git');if(!a)return;e.preventDefault();v.postMessage({komut:'goster',kod:a.getAttribute('data-kod')});});" +
@@ -1111,12 +1139,31 @@ function activate(context, vscode, calistir) {
   if (vscode.window.onDidChangeWindowState) {
     context.subscriptions.push(vscode.window.onDidChangeWindowState((s) => { if (s && s.focused && panel) bayatsa(); }));
   }
-  const eklentiEski = eskiMi(BILGI); // kurulu panel depodakinden eskiyse durum çubuğu söyler
+  let surum = null; // son `yh surum --json` özeti: durum çubuğu, kenar paneli ve uyarı aynı veriyi gösterir
+  let surumYedek = false; // `yh surum` çalışmadı: yalnız kurulu panel yerel depoyla karşılaştırılır (MOT-HRT-18)
+  let eklentiEski = false;
+  let durumYenile = () => {};
+  const surumBak = () => {
+    calistir(kok() || BILGI.depo || require("os").homedir(), surumKomutu(), (err, out) => {
+      surum = err ? null : surumOzet(out);
+      surumYedek = !surum;
+      eklentiEski = surumYedek && !!eskiMi(BILGI);
+      durumYenile();
+      kenarYeniden();
+    });
+  };
+  let guncelleniyor = false;
   const eklentiGuncelle = () => {
-    if (!BILGI.depo) { vscode.window.showWarningMessage("yh: eklentinin kaynağı bilinmiyor; `yh kur --vsix` ile yeniden kur."); return; }
-    calistir(BILGI.depo, yenileKomutu(BILGI.depo), (err, out, errout) => {
-      if (err) { vscode.window.showWarningMessage("yh: eklenti güncellenemedi: " + String(errout || err.message).trim().slice(0, 200)); return; }
-      Promise.resolve(vscode.window.showInformationMessage && vscode.window.showInformationMessage("yh: eklenti güncellendi; pencereyi yeniden yükle.", "Yeniden yükle")).then((s) => {
+    if (surumYedek && !BILGI.depo) { vscode.window.showWarningMessage("yh: eklentinin kaynağı bilinmiyor; `yh kur --vsix` ile yeniden kur."); return; }
+    if (guncelleniyor) return;
+    guncelleniyor = true;
+    const cwd = BILGI.depo || kok() || require("os").homedir();
+    calistir(cwd, surumYedek ? yenileKomutu(BILGI.depo) : guncelleKomutu(), (err, out, errout) => {
+      guncelleniyor = false;
+      if (!surumYedek) surumBak();
+      // `yh guncelle` durma nedenini stdout'a yazar
+      if (err) { vscode.window.showWarningMessage("yh: güncellenemedi: " + String(out || errout || err.message).trim().slice(0, 300)); return; }
+      Promise.resolve(vscode.window.showInformationMessage && vscode.window.showInformationMessage("yh: güncellendi; pencereyi yeniden yükle.", "Yeniden yükle")).then((s) => {
         if (s === "Yeniden yükle") vscode.commands.executeCommand("workbench.action.reloadWindow");
       });
     }, undefined, { sure: UZUN_SURE });
@@ -1155,11 +1202,14 @@ function activate(context, vscode, calistir) {
     sb.tooltip = "yh: Haritayı aç";
     const yenile = () => {
       const k = kok();
-      if (!k) { sb.hide(); return; }
+      const eski = !!(surum && surum.eski);
+      if (!k && !eski && !eklentiEski) { sb.hide(); return; }
       const veri = jsonOku(path.join(k, ...DURUM, "harita.json"));
       const canli = canliKod(k, Date.now() / 1000);
-      sb.text = durumMetni(veri, canli) + (eklentiEski ? " · ⚠ eklenti eski" : "");
-      if (eklentiEski) { sb.command = "yh.eklentiyiGuncelle"; sb.tooltip = "yh: kurulu harita paneli depodakinden eski; tıkla, güncellensin"; }
+      sb.text = durumMetni(veri, canli) + (eski ? " · ⚠ yh eski" : eklentiEski ? " · ⚠ eklenti eski" : "");
+      sb.command = eski || eklentiEski ? "yh.eklentiyiGuncelle" : "yh.haritayiAc";
+      sb.tooltip = eski ? "yh eski; tıkla, güncellensin\n" + surumMetni(surum)
+        : eklentiEski ? "yh: kurulu harita paneli depodakinden eski; tıkla, güncellensin" : "yh: Haritayı aç";
       sb.show();
       if (canli && !koşuBasi) koşuBasi = anlik(veri, "");
       if (!canli && koşuBasi) {
@@ -1177,14 +1227,19 @@ function activate(context, vscode, calistir) {
       context.subscriptions.push(w);
     });
     context.subscriptions.push(sb);
+    durumYenile = yenile;
+    const ilkBakis = setTimeout(surumBak, SURUM_ILK), araliklar = setInterval(surumBak, SURUM_ARALIK);
+    [ilkBakis, araliklar].forEach((z) => { if (z.unref) z.unref(); });
+    context.subscriptions.push({ dispose: () => { clearTimeout(ilkBakis); clearInterval(araliklar); } });
   }
   const ac = () => {
     const k = kok();
     if (!k) { vscode.window.showWarningMessage("yh: açık klasör yok"); return; }
     if (panel) { panel.reveal(); gonder(); bayatsa(); return; }
-    if (eklentiEski && vscode.window.showWarningMessage) {
-      Promise.resolve(vscode.window.showWarningMessage("yh: kurulu harita paneli depodakinden eski.", "Yenile")).then((sec) => {
-        if (sec === "Yenile") eklentiGuncelle();
+    if (((surum && surum.eski) || eklentiEski) && vscode.window.showWarningMessage) {
+      const uyari = eklentiEski ? "yh: kurulu harita paneli depodakinden eski." : "yh eski: " + surum.katmanlar.map((x) => x.ad).join(", ");
+      Promise.resolve(vscode.window.showWarningMessage(uyari, "Güncelle")).then((sec) => {
+        if (sec === "Güncelle") eklentiGuncelle();
       });
     }
     // retainContextWhenHidden: sekme değişince sayfa baştan yüklenmez (açık okuyucu, kaydırma, yazılan cevap, seçim kalır)
@@ -1435,8 +1490,8 @@ function activate(context, vscode, calistir) {
       const veri = jsonOku(path.join(k, ...DURUM, "harita.json")) || {}, cd = canliDurum(k, Date.now() / 1000);
       if (tam || !kenarYuklu || !gorunum.webview.postMessage) {
         kenarYuklu = true;
-        gorunum.webview.html = kenarSayfa(veri, { nonce: nonceUret(), cspSource: gorunum.webview.cspSource || "" }, cd, projeler);
-      } else gorunum.webview.postMessage({ govde: kenarGovde(veri, cd, projeler) });
+        gorunum.webview.html = kenarSayfa(veri, { nonce: nonceUret(), cspSource: gorunum.webview.cspSource || "" }, cd, projeler, surum);
+      } else gorunum.webview.postMessage({ govde: kenarGovde(veri, cd, projeler, surum) });
     };
     const kenarYaz = () => { if (gorunum && !kenarZ) kenarZ = setTimeout(() => kenarCiz(false), 150); };
     const kenarBitti = () => { kenarCiz(false); if (gorunum && kenarYuklu && gorunum.webview.postMessage) gorunum.webview.postMessage({ yenilendi: true }); };
@@ -1478,6 +1533,7 @@ function activate(context, vscode, calistir) {
           if (m && m.komut === "ac") vscode.commands.executeCommand("yh.haritayiAc");
           if (m && m.komut === "yenile") elleUret(); // bitince kenarYeniden düğmeyi geri getirir (hata olsa da)
           if (m && m.komut === "goster") gosterGonder(m.kod); // kenardaki iş tıkı: harita açılır, işin tanımı gösterilir
+          if (m && m.komut === "guncelle") eklentiGuncelle();
           const pi = projeIslemi(m, projeler);
           if (pi) projeYap(pi);
         });
@@ -1507,4 +1563,4 @@ function activate(context, vscode, calistir) {
 
 function deactivate() {}
 
-module.exports = { motorBolumu, projeIslemi, uzakKomutu, kosOzeti, projeKomutu, motorVar, projeOzet, kenarProjeler, dosyaYolu, uretSirasi, UZUN_SURE, otoYenileci,geriBaglar, geriOnbellekYeni, bagAdlari, bagCoz, kenarCanli, canliDurum, pidYasiyor, beyinIndeks, notAra, okuyucuYolu, notYolu, notSadelestir, notOku, KAYNAK, MOTOR, ozet, eskiMi, yenileKomutu, kenarSayfa, kacis, anlik, sonBakisFark, bildirimMetni, activate, deactivate, sayfa, csp, nonceUret, canliKod, bul, durumMetni, cevapKomutu, durKomutu, yenileUretKomutu, KOS_ISLEM, kosIslemKomutu, kosIslemOnay, duraklatKomutu, duraklatilanlar, isteKomutu, eylemKomutu, ikinciKomutu, ikinciKarar, planKomutu, planYolu, kosBaslatKomutu, kenarGovde, bugunTarih, pyBaslat, hesapEtiketi, hesapListe, hesapKomutu };
+module.exports = { motorBolumu, projeIslemi, uzakKomutu, kosOzeti, projeKomutu, motorVar, projeOzet, kenarProjeler, dosyaYolu, uretSirasi, UZUN_SURE, otoYenileci,geriBaglar, geriOnbellekYeni, bagAdlari, bagCoz, kenarCanli, canliDurum, pidYasiyor, beyinIndeks, notAra, okuyucuYolu, notYolu, notSadelestir, notOku, KAYNAK, MOTOR, ozet, eskiMi, yenileKomutu, kenarSayfa, kacis, anlik, sonBakisFark, bildirimMetni, activate, deactivate, sayfa, csp, nonceUret, canliKod, bul, durumMetni, cevapKomutu, durKomutu, yenileUretKomutu, KOS_ISLEM, kosIslemKomutu, kosIslemOnay, duraklatKomutu, duraklatilanlar, isteKomutu, eylemKomutu, ikinciKomutu, ikinciKarar, planKomutu, planYolu, kosBaslatKomutu, kenarGovde, bugunTarih, pyBaslat, hesapEtiketi, hesapListe, hesapKomutu, surumKomutu, guncelleKomutu, surumOzet, kenarSurum };
