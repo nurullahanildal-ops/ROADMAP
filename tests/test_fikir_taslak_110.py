@@ -95,6 +95,20 @@ class YerlestirmeTesti(KasaTesti):
         self.assertEqual(kayit.bagimli, [kod["Kartta canlı durum"].id], "üst madde yalnız açık sonra ile")
         self.assertEqual(gunluk.deger("dosyalar"), "kayit.py")
 
+    def test_ust_dosyalari_listesiz_yapraga_gecer(self) -> None:
+        self.hazirla(
+            "## Yapı taslağı\n\nalan: UI-AJN\n"
+            "- 4 Kartta canlı durum | dosyalar: ui/ortak.py, `ui/tema/`\n"
+            "  - 4a Durum rengi\n"
+            "  - 4b Durum metni | dosyalar: ui/metin.py\n"
+        )
+        fikir.dogrula(self.ayar, "F-0001", getir=sahte_github)
+        fikir.yerlestir(self.ayar, "F-0001")
+        kod = {m.baslik: m for m in self.harita().maddeler.values() if m.alan.kod == "UI-AJN"}
+        self.assertEqual(kod["Durum rengi"].deger("dosyalar"), "ui/ortak.py, ui/tema/")
+        self.assertEqual(kod["Durum metni"].deger("dosyalar"), "ui/metin.py")
+        self.assertEqual(kod["Kartta canlı durum"].deger("dosyalar"), "ui/ortak.py, ui/tema/")
+
     def test_bozuk_sira_dogrulamada_eksik(self) -> None:
         self.hazirla("## Yapı taslağı\n\nalan: UI-AJN\n- 4 Kart\n  - 4a A | sonra: 7x\n  - 4b B\n")
         r = fikir.dogrula(self.ayar, "F-0001", getir=sahte_github)

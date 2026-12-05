@@ -22,7 +22,8 @@ Kartı doldur (Amaç, Kabul, Boyut gerekçesi, İç tarama, Dış tarama tablosu
 karar | not |`, Sorgular, Seçilen yol, Lisans, Yapı taslağı `alan: KAT-ALAN` + `- 1 başlık` / `  - 1a …`, Etki). Sorgulara proje kodu
 ya da kişisel bilgi koyma.
 
-Taslak satırı ekleri (MOT-BAS-110): `| sade: …` · `| dosyalar: a.py, b/` (kesin liste: paralel seçim ve yazma sınırı) ·
+Taslak satırı ekleri (MOT-BAS-110): `| sade: …` · `| dosyalar: a.py, b/` (kesin liste: paralel seçim ve yazma sınırı;
+listesi olmayan alt madde üst satırınkini alır) ·
 `| sonra: 1a, 2` (açık sıra) · `| paralel` (kardeş sırası yok). Alt maddeler varsayılan olarak bir önceki kardeşi bekler:
 dosyaları ayrı iki iş bağımsız değildir. Paralellik dallardan gelir: işi dosya sahipliğine göre üst maddelere (şerit) böl,
 dalın içi sıralı kalsın. `yh fikir yerlestir` dal başına eş zamanlı ajan ve hızlanmayı söyler; eşik altıysa
