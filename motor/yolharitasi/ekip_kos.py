@@ -19,6 +19,7 @@ from __future__ import annotations
 import re
 import shutil
 import subprocess
+import uuid
 from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
@@ -353,7 +354,9 @@ def sina(ayar: Ayar, dal: str, calistir: Callable[[str, Path], tuple[int, str]] 
         return f"ekip al: {dal} temiz birleşir; `[tarif] test` yok, test koşulmadı"
     with tempfile.TemporaryDirectory(prefix="yh-ekip-al-", ignore_cleanup_errors=True) as gecici:
         agac = Path(gecici) / "agac"
-        kod, _, e = _git(ayar.kok, "worktree", "add", "--quiet", "--detach", str(agac), ana_dal(ayar), zaman=300)
+        # Geçici dalda açılır: dalsız (detached) HEAD'den klon alan testler `git pull`da yanıltıcı düşer.
+        gecici_dal = f"yh-sina/{uuid.uuid4().hex[:12]}"
+        kod, _, e = _git(ayar.kok, "worktree", "add", "--quiet", "-b", gecici_dal, str(agac), ana_dal(ayar), zaman=300)
         if kod != 0:
             raise YhHata(f"ekip al: geçici iş ağacı açılamadı: {e[:200]}")
         try:
@@ -363,6 +366,7 @@ def sina(ayar: Ayar, dal: str, calistir: Callable[[str, Path], tuple[int, str]] 
             kod, cikti = (calistir or _komut_calistir)(komut, agac)
         finally:
             _git(ayar.kok, "worktree", "remove", "--force", str(agac), zaman=120)
+            _git(ayar.kok, "branch", "--quiet", "-D", gecici_dal, zaman=30)
     oz = tam_takim_ozeti(cikti)
     sonuc = "geçti" if kod == 0 else "KIRIK"
     dusen = f" · düşen: {', '.join(oz['dusen'][:5])}" if oz.get("dusen") else ""
