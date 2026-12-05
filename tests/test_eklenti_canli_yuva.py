@@ -1,5 +1,5 @@
 # ruff: noqa: E501
-"""Eklentinin canliDurum'u: MOT-HRT-49a (yuva listesi, sürücü aşaması, sağlık), 50a (zaman çizelgesi)."""
+"""Eklentinin canliDurum'u: MOT-HRT-49a (yuva listesi, sürücü aşaması, sağlık), 50a (zaman çizelgesi), 50b (motor kaydı)."""
 import json
 import shutil
 import subprocess
@@ -7,6 +7,10 @@ import tempfile
 import unittest
 from pathlib import Path
 from typing import Any
+
+from tests.ornek import KasaTesti
+from yolharitasi import islem, kos
+from yolharitasi import yuva as motor_yuva
 
 EXT = Path(__file__).resolve().parent.parent / "eklenti" / "yh-harita" / "extension.js"
 KOKPIT = EXT.parent.parent.parent / "harita" / "kokpit.js"
@@ -169,6 +173,38 @@ class CanliYuvaTest(unittest.TestCase):
         satir = durum(kayit(yuva(1)), olaylar=olaylar)["kosu"]["olaylar"]
         self.assertEqual((len(satir), satir[0]["id"], satir[-1]["id"]), (20, "y-5", "y-24"))
         self.assertNotIn("Bu koşuda ne oldu", ciz(durum(kayit(yuva(1))))[0])
+
+
+@unittest.skipUnless(NODE, "node yok")
+class MotorKaydiPanelTest(KasaTesti):
+    """MOT-HRT-50b: elle kurulmuş kayıt değil, motorun yazdığı 2 yuvalı canlı kayıt panelde okunur."""
+
+    def test_iki_yuva_adim_sayisi_arac_sayisiyla_tutar(self) -> None:
+        shutil.rmtree(self.ayar.harita / "alanlar")
+        islem.alan_ac(self.ayar, "BE-YUV", "Yuva", "BE")
+        kimlikler = [islem.ekle(self.ayar, "BE-YUV", f"İş {i}") for i in range(2)]
+        h = self.harita()
+        a = self.ayar
+        kos.canli_surucu(a, 1, lambda: float(SIMDI - 100))
+        for k, kimlik in enumerate(kimlikler, 1):
+            motor_yuva.ac(a, k, h.madde(kimlik), "sonnet", "medium", "iş ağacı", lambda: float(SIMDI - 100))
+        for k, n in ((1, 11), (2, 3)):
+            for i in range(n):
+                motor_yuva.arac(a, k, "Read", f"y{k}-{i}", lambda i=i: float(SIMDI - 50 + i))
+        betik = ("const e=require(process.argv[1]);"
+                 "process.stdout.write(JSON.stringify(e.canliDurum(process.argv[2],Number(process.argv[3]),()=>true)))")
+        kok = a.durum_dizini.parents[1]
+        r = subprocess.run([NODE or "node", "-e", betik, str(EXT), str(kok), str(SIMDI)],
+                           capture_output=True, encoding="utf-8", timeout=60)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        d = json.loads(r.stdout)
+        self.assertEqual([x["adim"] for x in d["ajanlar"]], [11, 3])
+        self.assertEqual([x["baslik"] for x in d["ajanlar"]], ["İş 0", "İş 1"])
+        self.assertEqual([len(x["adimlar"]) for x in d["ajanlar"]], [8, 3])
+        self.assertEqual((d["adim"], d["ajanlar"][0]["aracAyrinti"]), (14, "y1-10"))
+        for h_ in ciz(d):
+            for beklenen in ("2 ajan çalışıyor", "İş 0", "İş 1", "11 adım", "3 adım"):
+                self.assertIn(beklenen, h_)
 
 
 if __name__ == "__main__":
