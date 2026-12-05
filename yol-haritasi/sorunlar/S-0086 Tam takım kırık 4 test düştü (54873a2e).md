@@ -3,9 +3,11 @@ tur: sorun
 id: S-0086
 madde: mot-dvr-3a
 sorun_turu: hata
-durum: acik
+durum: kapali
 tarih: 2026-12-05
 cozum: mot-dvr-23
+kapanis: 2026-12-05
+ders: C:\Projeler\yol-haritasi\yol-haritasi\hafiza\Tekrar eden sorun tam takım kırık test düştü ( ).md
 ---
 # S-0086 Tam takım kırık: 4 test düştü (54873a2e)
 

@@ -133,7 +133,7 @@ Amaç: Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu, taze a
   - secenek:: Sonra sor
   - oneri:: Üret: skill-creator ile bu iş türü için proje skill'i kur
   - karar:: K-0314
-- [ ] **23** Çözüm: Tam takım kırık: 4 test düştü (54873a2e) [id:: mot-dvr-23] ^mot-dvr-23
+- [x] **23** Çözüm: Tam takım kırık: 4 test düştü (54873a2e) [id:: mot-dvr-23] ^mot-dvr-23
   - oncelik:: P0
   - sorun:: S-0086
   - soru:: MOT-HRT-48 [x] görünüyor ama alt maddesi 48b açık (birleşmeyen iş); harita denetimi bu yüzden kırık. Ana haritada üst kutu elle açılmak istendi, araç izni reddedildi. Üst kutuyu [ ] yapalım mı?
@@ -141,6 +141,7 @@ Amaç: Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu, taze a
   - secenek:: Dokunma, 48b kapanınca kendiliğinden düzelsin
   - oneri:: Evet, MOT-HRT-48 kutusunu [ ] yap
   - karar:: K-0315
+  - kanit:: test 3265/3265 tam takım (2026-12-05, 12 atlandı): turda tek düşen test_readme ae518e94'te düzeltildi, yeniden OK; 54873a2e'deki 4 düşüş artık yok. Neden (MOT-HRT-48 [x] / 48b açık) kendiliğinden kalktı: 48b [x]; K-0315'teki kutu açma gereksiz
 - [x] **25** Çözüm: Tam takım kırık: 1 test düştü (d787fc12) [id:: mot-dvr-25] ^mot-dvr-25
   - oncelik:: P0
   - sorun:: S-0090
