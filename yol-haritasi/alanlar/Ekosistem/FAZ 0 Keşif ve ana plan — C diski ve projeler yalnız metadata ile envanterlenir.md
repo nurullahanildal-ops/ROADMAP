@@ -28,11 +28,12 @@ Amaç: C diski ve projeler yalnız metadata ile envanterlenir, projeler yh'ye ba
   - kaynak:: [[F-0072 FAZ 0 Keşif ve ana plan C diski metadata envanteri, proje kaydı]]
   - dosyalar:: yol-haritasi/rapor/
   - efor:: sonnet-medium
-  - [ ] **2a** Tarama ve rapor [id:: eko-ksf-2a] ^eko-ksf-2a
+  - [x] **2a** Tarama ve rapor [id:: eko-ksf-2a] ^eko-ksf-2a
     - kaynak:: [[F-0072 FAZ 0 Keşif ve ana plan C diski metadata envanteri, proje kaydı]]
     - efor:: sonnet-medium
     - oncelik:: P1
     - dosyalar:: yol-haritasi/rapor/
+    - kanit:: dosya: yol-haritasi/rapor/c-diski-envanteri.md; yh eko tara C:\ 2 proje (Doublepc, yol-haritasi), atlanan 4 klasör
   - [ ] **2b** Sınıflandırma ve hedef önerisi [id:: eko-ksf-2b] [dependsOn:: eko-ksf-2a] ^eko-ksf-2b
     - kaynak:: [[F-0072 FAZ 0 Keşif ve ana plan C diski metadata envanteri, proje kaydı]]
     - efor:: sonnet-medium
