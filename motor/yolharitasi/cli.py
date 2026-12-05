@@ -379,6 +379,11 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("--json", action="store_true")
     k = alt.add_parser("ag", help="sinir ağı: durum (bağ denetimi, ≤ 1 KB) | yay (geri bağ bloklarını yenile)")
     k.add_argument("eylem", choices=("durum", "yay"))
+    k = alt.add_parser("ekip", help="ekip kipi: devral = uzaktaki madde sahipliğini bu makineye yaz (MOT-EKP-7)")
+    k.add_argument("eylem", choices=("devral",))
+    k.add_argument("id")
+    k.add_argument("--dal", default="", help="sahipliğe yazılacak dal (yoksa yh/<makine>/<id>)")
+    k.add_argument("--zorla", action="store_true", help="bayat olmayan sahipliği de al (kişi söyler)")
     k = alt.add_parser("ara", help="canlı madde ara kaydı: yapılan (+ sıradaki adım); madde bitince silinir (MOT-KOS-52a)")
     k.add_argument("id")
     k.add_argument("yapilan")
@@ -846,6 +851,11 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
             print(f"geri bağ: {geribag.guncelle(ayar)} not değişti")
         else:
             print(geribag.durum_metni(ayar))
+    elif a.komut == "ekip":
+        from . import ekip
+
+        s = ekip.devral(ayar.kok, a.id, a.dal, zorla=a.zorla)
+        print(f"devralındı: {s.id.upper()} · makine {s.makine} · dal {s.dal}")
     elif a.komut == "ara":
         from . import ara
 

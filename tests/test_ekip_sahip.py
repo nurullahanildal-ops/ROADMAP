@@ -2,21 +2,27 @@
 
 from __future__ import annotations
 
+import io
 import subprocess
 import tempfile
 import time
 import unittest
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import redirect_stderr, redirect_stdout
 from datetime import datetime
 from pathlib import Path
+from unittest import mock
 
 from tests.ornek import KasaTesti
-from yolharitasi import ekip, islem, sahiplik
+from yolharitasi import cli, ekip, islem, sahiplik
 from yolharitasi.hata import YhHata
 
 
 def git(kok: Path, *argv: str) -> str:
-    r = subprocess.run(["git", "-C", str(kok), *argv], capture_output=True, text=True, encoding="utf-8", check=True)
+    r = subprocess.run(
+        ["git", "-C", str(kok), *argv], capture_output=True, text=True, encoding="utf-8", check=True,
+        stdin=subprocess.DEVNULL,
+    )
     return r.stdout.strip()
 
 
@@ -118,6 +124,32 @@ class EkipSahipTesti(unittest.TestCase):
         self.assertNotIsInstance(c.exception, ekip.SahipVar)
         with self.assertRaises(YhHata):
             ekip.liste(self.ana)
+
+    def _komut(self, klon: Path, *argv: str) -> tuple[int, str]:
+        (klon / ".yolharitasi.toml").write_text('[proje]\nad = "p"\nkod = "P"\n', encoding="utf-8")
+        cikti = io.StringIO()
+        with redirect_stdout(cikti), redirect_stderr(cikti):
+            kod = cli.main(["--kok", str(klon), "ekip", "devral", *argv])
+        return kod, cikti.getvalue()
+
+    def test_komut_bayat_sahipligi_devralir(self) -> None:
+        with mock.patch.object(ekip, "datetime") as d:
+            d.now.return_value = datetime.fromtimestamp(time.time() - ekip.BAYAT_SN - 60)
+            ekip.al(self.ana, "mot-ekp-1a")
+        kod, cikti = self._komut(self.laptop, "MOT-EKP-1a")
+        self.assertEqual(kod, 0, cikti)
+        self.assertIn("devralındı: MOT-EKP-1A · makine laptop · dal yh/laptop/mot-ekp-1a", cikti)
+        self.assertEqual([s.makine for s in ekip.liste(self.ana)], ["laptop"])
+
+    def test_komut_taze_sahipligi_yalniz_zorla_alir(self) -> None:
+        ilk = ekip.al(self.ana, "mot-ekp-1a")
+        kod, cikti = self._komut(self.laptop, "mot-ekp-1a")
+        self.assertNotEqual(kod, 0)
+        self.assertIn("bayat değil", cikti)
+        self.assertEqual(ekip.liste(self.ana), [ilk])
+        kod, cikti = self._komut(self.laptop, "mot-ekp-1a", "--zorla", "--dal", "yh/ozel")
+        self.assertEqual(kod, 0, cikti)
+        self.assertEqual([(s.makine, s.dal) for s in ekip.liste(self.ana)], [("laptop", "yh/ozel")])
 
     def test_gecersiz_kimlik_red(self) -> None:
         for kotu in ("", "a/b", "../x", "a b", "*"):
