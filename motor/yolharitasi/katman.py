@@ -496,6 +496,73 @@ def isletim(kok: Path, dosyalar: list[str], kod: list[str], etiketler: list[str]
     return sonuc
 
 
+# --- veritabanı (MOT-DVR-7c, F-0069) ---
+
+SEMA_AD = re.compile(r"(?i)(^|/)((schema|structure|sema)[\w.-]*\.(sql|prisma|rb)|(db|drizzle)/schema\.[jt]s)$")
+SEMA_KOD = re.compile(
+    r"(?i:\bCREATE\s+TABLE\b)|\b__tablename__\s*=|\(models\.Model\)|\btable\s*=\s*True\b|"
+    r"\b(?:pgTable|mysqlTable|sqliteTable)\(|\bnew\s+(?:mongoose\.)?Schema\(|@Entity\(|\bsequelize\.define\("
+)
+GOC_YOL = re.compile(r"(?i)(^|/)(migrations?|migrate|alembic/versions|drizzle)/(.+/)?[^/]+\.(py|sql|[cm]?[jt]s|rb)$")
+GOC_DEGIL = frozenset({"__init__.py", "env.py"})
+VT_YEDEK_AD = re.compile(r"(?i)(^|/)[^/]*(backup|yedek|pg_dump|mysqldump|db[_-]?dump)" + BETIK_UZANTI)
+VT_YUKLE_AD = re.compile(r"(?i)(^|/)[^/]*(restore|geri[_-]?y[uü]kle|pg_restore)" + BETIK_UZANTI)
+VT_YEDEK_BASLIK = re.compile(r"(?im)^#{1,6}[^\n]*(backup|yedek)")
+VT_YUKLE_BASLIK = re.compile(r"(?im)^#{1,6}[^\n]*(restore|geri y[uü]kle)")
+REVIZYON = re.compile(r"""(?m)^revision\s*(?::[^=\n]+)?=\s*['"]([^'"]+)['"]""")
+ONCEKI_REVIZYON = re.compile(r"""(?m)^down_revision\s*(?::[^=\n]+)?=\s*(\([^)]*\)|\[[^\]]*\]|[^\n]+)""")
+
+
+def _zincir_kopuklari(kok: Path, gocler: list[str]) -> list[str]:
+    """Alembic revizyon zinciri, klasör başına: olmayan önceki revizyon ve birden çok uç (head)."""
+    klasorler: dict[str, dict[str, tuple[str, list[str]]]] = {}
+    for g in gocler:
+        if not g.endswith(".py"):
+            continue
+        m = _metin(kok / g)
+        r, o = REVIZYON.search(m), ONCEKI_REVIZYON.search(m)
+        if r and o:
+            onceki = re.findall(r"""['"]([^'"]+)['"]""", o.group(1).split("#")[0])
+            klasorler.setdefault(Path(g).parent.as_posix(), {})[r.group(1)] = (g, onceki)
+    kopuk: list[str] = []
+    for klasor, revler in sorted(klasorler.items()):
+        for g, onceki in revler.values():
+            kopuk += [f"{g}: önceki revizyon yok ({x})" for x in onceki if x not in revler]
+        gosterilen = {x for _, onceki in revler.values() for x in onceki}
+        uclar = sorted(g for r, (g, _) in revler.items() if r not in gosterilen)
+        if len(uclar) > 1:
+            kopuk.append(f"{klasor}: {len(uclar)} uç (head): " + ", ".join(Path(g).name for g in uclar))
+    return kopuk
+
+
+def veritabani(kok: Path, dosyalar: list[str], kod: list[str]) -> dict[str, Any]:
+    """Veritabanı izleri, salt okuma. `sema`, `yedek`, `geri`: ilk kanıt dosyası (boş = iz yok); `gocler`: migration
+    dosyaları; `kopuk`: Alembic zincir kusurları. `dosyalar`: test dışı proje dosyaları; `kod`: şema tanımı aranacak kaynaklar."""
+    gocler = [g for g in dosyalar if GOC_YOL.search(g) and Path(g).name not in GOC_DEGIL]
+
+    def ilk(ad: re.Pattern[str], baslik: re.Pattern[str]) -> str:
+        return next((g for g in dosyalar if ad.search(g)), "") or next(
+            (g for g in dosyalar if g.lower().endswith(".md") and baslik.search(_metin(kok / g))), ""
+        )
+
+    goc_kumesi = set(gocler)
+    sema = next((g for g in dosyalar if SEMA_AD.search(g)), "") or next(
+        (
+            g
+            for g in [*(d for d in dosyalar if d.lower().endswith(".sql")), *kod]
+            if g not in goc_kumesi and SEMA_KOD.search(_metin(kok / g))
+        ),
+        "",
+    )
+    return {
+        "sema": sema,
+        "gocler": gocler,
+        "kopuk": _zincir_kopuklari(kok, gocler),
+        "yedek": ilk(VT_YEDEK_AD, VT_YEDEK_BASLIK),
+        "geri": ilk(VT_YUKLE_AD, VT_YUKLE_BASLIK),
+    }
+
+
 # --- belge dizini ---
 
 

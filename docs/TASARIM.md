@@ -1330,7 +1330,7 @@ Kod yazılmadan önce yapılacak her şey sırayla, Claude'un sorularıyla kurul
   özeti (dal yönleri, döngü, merkez / büyük modül, sıcak nokta) + işaretler; `--fikir` `konu: mimari` fikir kartıyla benzer projeler
   (§21.2), gerekçeli öneri kartın Seçilen yol'una (`cevap · kanıt · öneri`).
   **Mimari denetim 2/3: backend** (MOT-BAS-10b): `yh yarim backend [--uygula --dugum <ID> [--alan KOD]]` salt okuma tarama,
-  yedi başlık (katmanlar, veri, API, hata, test, gizli bilgi, işletim riski; backend yoksa ilk üçü ve işletim `uygulanmaz`; log, hata izleme, CI, deploy, rollback, yedek, sürüm etiketi eksikleri tek bulgu). Bulgu `sorun` (git'teki
+  yedi başlık (katmanlar, veri, API, hata, test, gizli bilgi, işletim riski; backend yoksa ilk üçü ve işletim `uygulanmaz`; log, hata izleme, CI, deploy, rollback, yedek, sürüm etiketi eksikleri tek bulgu). Veritabanı varsa (ORM ya da bağlantı kodu) Veri başlığında şema dosyası, migration zinciri, yedek / geri yükleme betiği aranır: eksikler tek bulgu, kopuk Alembic zinciri ayrı bulgu (MOT-DVR-7c). Bulgu `sorun` (git'teki
   gizli dosya, kodda gizli bilgi, SQL dize birleştirme: düğüme `engel` + P0 çözüm) ya da `madde` (`bulundu:: <ID>`, dalın alanı);
   `ice:: denetim:backend:…` ile yeniden çalışınca eklemez. Gizli değer hiçbir çıktıya yazılmaz.
   **Mimari denetim 3/3: dosya yapısı** (MOT-BAS-10c): `yh yarim yapi [--uygula --dugum <ID> [--alan KOD]]` klasörleri dosya
