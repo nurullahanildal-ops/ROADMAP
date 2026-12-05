@@ -1,7 +1,7 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %94 (829 / 880 yaprak) · güncellendi 2026-12-05T03:51:10+03:00
+yol-haritasi · %94 (830 / 880 yaprak) · güncellendi 2026-12-05T03:53:58+03:00
 
 ▶ **[[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-1b|MOT-EKP-1b]]** Çakışma kuralına bağla · yapılıyor
   Motor › Ekip kipi — her makine GitHub klonundan bağımsız geliştirici › 1 › 1b
@@ -9,7 +9,7 @@ yol-haritasi · %94 (829 / 880 yaprak) · güncellendi 2026-12-05T03:51:10+03:00
 ## Sırada
 
 1. [[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-1b|MOT-EKP-1b]] Çakışma kuralına bağla
-2. [[Düzen — her madde yerli yerinde#^mot-dzn-3a|MOT-DZN-3a]] L yanlış yer
+2. [[Düzen — her madde yerli yerinde#^mot-dzn-3b|MOT-DZN-3b]] M sıra
 3. [[Harita 11 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-48a|MOT-HRT-48a]] Yuva adım halkası
 4. [[Eklenti ve kurulum 2 — Claude Code eklentisi ve komutlar kolayca kurulur, güncel kalır#^ekl-kur-7a|EKL-KUR-7a]] Yerel katmanlar
 5. [[Düzen — her madde yerli yerinde#^mot-dzn-1b|MOT-DZN-1b]] Bağları yeniden yazma ve olay
@@ -27,4 +27,4 @@ yol-haritasi · %94 (829 / 880 yaprak) · güncellendi 2026-12-05T03:51:10+03:00
 
 - [[S-0081 yh kos teşhis (dış) Kod hazır, 10 test geçiyor, da]] (dis)
 
-Biten / iptal yaprak: 844
+Biten / iptal yaprak: 845

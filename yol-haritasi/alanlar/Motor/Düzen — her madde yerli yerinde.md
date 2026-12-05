@@ -43,11 +43,12 @@ kod: MOT-DZN
   - kaynak:: [[F-0063 Düzen her madde yerli yerinde (taşıma, sıra, gereklilik)]]
   - dosyalar:: motor/yolharitasi/sorgu_tara.py, motor/yolharitasi/sorgu_uygula.py, tests/test_sorgu_duzen.py
   - efor:: sonnet-medium
-  - [ ] **3a** L yanlış yer [id:: mot-dzn-3a] ^mot-dzn-3a
+  - [x] **3a** L yanlış yer [id:: mot-dzn-3a] ^mot-dzn-3a
     - kaynak:: [[F-0063 Düzen her madde yerli yerinde (taşıma, sıra, gereklilik)]]
     - efor:: sonnet-medium
     - oncelik:: P2
     - dosyalar:: motor/yolharitasi/sorgu_tara.py, tests/test_sorgu_duzen.py
+    - kanit:: test 86/86 (paketteki 9 dosya + tests/test_sorgu_duzen 8 yeni; sonrasında yalnız docstring kısaldı, 35/35 yeniden), ruff ve mypy temiz. ölçüm: gerçek haritada L 2 bulgu / 51 açık yaprak (MOT-DZN-1b, 2b aday MOT-AG: kısa başlıkta yanlış alarm gibi, önem DÜŞÜK). dosya: motor/yolharitasi/sorgu_tara.py, tests/test_sorgu_duzen.py. Not: L, sayim'de yalnız bulgusu varsa görünür (A-K sözleşmesi bozulmadı); sorgula.md ve TASARIM §27 henüz L anlatmıyor (5b)
   - [ ] **3b** M sıra [id:: mot-dzn-3b] [dependsOn:: mot-dzn-3a] ^mot-dzn-3b
     - kaynak:: [[F-0063 Düzen her madde yerli yerinde (taşıma, sıra, gereklilik)]]
     - efor:: sonnet-medium
