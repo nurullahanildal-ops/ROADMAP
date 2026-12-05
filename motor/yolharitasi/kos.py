@@ -906,6 +906,27 @@ def tam_takim_ozeti(cikti: str) -> dict[str, Any]:
     return {"test": test, "basarisiz": basarisiz, "atlanan": atlanan, "dusen": adlar[:10]}
 
 
+def _ayri_temp() -> Path:
+    """Tam takımın boş TEMP'i. Adı kısa: testlerin yol uzunluğu payı dar (MAX_PATH, uzak istem sınırı)."""
+    import secrets
+    import tempfile
+
+    while True:
+        d = Path(tempfile.gettempdir()) / f"y{secrets.token_hex(2)}"
+        with contextlib.suppress(FileExistsError):
+            d.mkdir(mode=0o700)
+            return d
+
+
+def gecici_artiklari(dizin: Path) -> list[str]:
+    """Tam takımın ayrı TEMP'inde kalan test / motor klasör ve dosyaları (`yh…`, Python'un `tmp…` adları).
+    Araçların kendi önbellekleri sayılmaz."""
+    try:
+        return sorted(p.name for p in dizin.iterdir() if p.name.startswith(("yh", "tmp")))
+    except OSError:
+        return []
+
+
 def tam_takim_suruyor(ayar: Ayar) -> dict[str, Any] | None:
     try:
         return cast(dict[str, Any], json.loads(_tam_takim_kaydi(ayar).read_text(encoding="utf-8")))
@@ -936,6 +957,8 @@ def tam_takim_baslat(
     ortam = dict(os.environ, YH_TARAYICI="0", PYTHONIOENCODING="utf-8")
     ortam.pop("YH_KOS_SURUCU", None)
     ortam[YAVAS_ORTAMI] = "1" if gece else "0"
+    temp = _ayri_temp()  # koşu bitince içinde kalan, silinmeyen geçici klasördür
+    ortam.update(TEMP=str(temp), TMP=str(temp), TMPDIR=str(temp))
     kok = str(ayar.kod_kok)
     if ortam.get("PYTHONPATH"):  # canlı ağacı değil HEAD kopyasını içe aktarsın
         ortam["PYTHONPATH"] = ortam["PYTHONPATH"].replace(kok, str(hedef)).replace(kok.replace("\\", "/"), str(hedef))
@@ -953,7 +976,7 @@ def tam_takim_baslat(
     parcalar.append({"pid": p.pid, "gunluk": str(gunluk)})
     kayit = {
         "gecici": str(gecici), "hedef": str(hedef), "sha": sha.strip(), "baslangic": saat(), "gece": gece,
-        "parcalar": parcalar, "madde": madde,
+        "parcalar": parcalar, "madde": madde, "temp": str(temp),
     }
     _tam_takim_kaydi(ayar).parent.mkdir(parents=True, exist_ok=True)
     _tam_takim_kaydi(ayar).write_text(json.dumps(kayit, ensure_ascii=False), encoding="utf-8")
@@ -1009,13 +1032,32 @@ def tam_takim_denetle(
         with contextlib.suppress(Exception):
             if tam_takim_agac.agacta_gecer(ayar, oz["dusen"]):
                 sonuc.update(tam_takim_agac.commitsiz_bilgi(ayar))
+    # öldürülen / çöken koşu temizliğe varamaz: artık yalnız tamamlanan koşuda sayılır
+    temp = str(k.get("temp") or "")  # eski kayıtta yok
+    artik = [] if asim or coken or not temp else gecici_artiklari(Path(temp))
+    if artik:
+        sonuc.update(artik=len(artik), artik_ornek=artik[:5])
     olay.yaz(ayar.durum_dizini, "kos_tam_takim", **sonuc)
     _git(ayar.kod_kok, "worktree", "remove", "--force", str(k.get("hedef")), zaman=120)
     _git(ayar.kod_kok, "worktree", "prune", zaman=60)
     gecici_sil(str(k.get("gecici")))
+    if temp:
+        gecici_sil(temp)
     with contextlib.suppress(OSError):
         _tam_takim_kaydi(ayar).unlink()
     son_madde = son_madde or str(k.get("madde") or "")
+    if artik and son_madde:
+        onceki = [o for o in olay.oku(ayar.durum_dizini)[:-1] if o.get("olay") == "kos_tam_takim"]
+        if not (onceki and onceki[-1].get("artik")):  # süren artık ikinci kez sorun açmaz
+            from . import islem
+
+            try:
+                islem.sorun(
+                    ayar, son_madde, f"Tam takım TEMP'te artık bıraktı: {len(artik)} öğe ({sonuc['sha']})", "hata",
+                    belirti=", ".join(artik[:5])[:300],
+                )
+            except Exception as e:  # noqa: BLE001  sürücüyü durdurmaz
+                olay.yaz(ayar.durum_dizini, "kos_tam_takim_sorun_hata", neden=f"{type(e).__name__}: {e}"[:200])
     if kirik and son_madde and oz["dusen"] and not sonuc.get("commitsiz"):
         onceki = [
             o for o in olay.oku(ayar.durum_dizini)[:-1] if o.get("olay") == "kos_tam_takim" and o.get("sonuc") == "kırık"
@@ -1063,6 +1105,8 @@ def tam_takim_satiri(ayar: Ayar) -> str | None:
     if not son:
         return None
     ek = " · commitsiz: düşen testler ağaçta geçiyor, kod yazma; eksik dosyalar commit'e girsin" if son.get("commitsiz") else ""
+    if son.get("artik"):
+        ek += f" · TEMP artığı {son.get('artik')} öğe"
     return (
         f"tam takım: {son.get('sonuc')} · {son.get('test')} test, {son.get('basarisiz')} başarısız, "
         f"{son.get('sure')} sn ({son.get('sha')}){ek}"

@@ -10,6 +10,7 @@ import json
 import os
 import re
 import sys
+import tempfile
 from pathlib import Path
 from typing import Any
 
@@ -76,6 +77,8 @@ def _karsilama_yeni(girdi: dict[str, Any]) -> dict[str, Any] | None:
     if os.environ.get("YH_KOS_SURUCU") or girdi.get("source", "startup") != "startup":
         return None
     bas = str(Path(str(girdi.get("cwd") or Path.cwd())).resolve()).lower()
+    if bas == str(Path(tempfile.gettempdir()).resolve()).lower():  # geçici klasörün kökü proje değil
+        return None
     if not _bir_kez("kur:" + bas):
         return None
     metin = (
