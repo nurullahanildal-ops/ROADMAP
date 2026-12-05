@@ -1,7 +1,8 @@
 """`yh yarim --hepsi` (MOT-BAS-46, K-0154): yarım hattın bütün adımları `yarim.SIRA` sırasıyla tek komutla.
 
 Her adım kendi hat komutuyla çalışır (aynı zincir kaydı, aynı onay turu); kişili sorular `--tur` ile ertelenir, kişisiz adımlar
-sürer. Kayıtlı ve bayat olmayan adım atlanır: yeniden koşunca kalan yerden sürer. Takılınca durur, adımı ve nedeni yazar:
+sürer. Kayıtlı ve bayat olmayan adım atlanır: yeniden koşunca kalan yerden sürer; okuduğu dosyalar o günden beri commit'le
+değişen adım bayattır, yeniden koşar (MOT-DVR-11b). Takılınca durur, adımı ve nedeni yazar:
 komut hatası, yazılmayan zincir kaydı, ajan çıktısı bekleyen sorgu bulgusu, kişi cevabı bekleyen onay turu. Biten adımın
 `hat:: yarim` maddesi kapanır: kos bu maddeleri sürerken paketteki yol bu komuttur. Çıktı adım başına tek satır; ayrıntı
 zincir kaydında (`_durum/yarim.json`).
@@ -126,6 +127,7 @@ def yurut(ayar: Ayar, calistir: Calistir) -> Sonuc:
     from .yarim import SIRA
 
     kok = str(ayar.kok)
+    zincir.tazele(ayar)
     yapilan = {k for k, a in zincir.oku(ayar)["adimlar"].items() if not a.get("bayat")}
     adimlar: list[Adim] = []
     for kod, komut, ad in SIRA:

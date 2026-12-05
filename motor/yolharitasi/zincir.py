@@ -6,6 +6,8 @@ Bir adım DEĞİŞEN çıktıyla yeniden yazılırsa (imza farklı) kanonik sır
 yeni sıra da böyle bayatlar.
 `head` adım koşarken projenin HEAD sha'sı (git yoksa boş), `yollar` adımın okuduğu proje yolları (MOT-DVR-11a):
 `.` bütün proje, `/` ile biten klasör, ötekiler dosya; boş liste proje dosyası okumayan adım.
+HEAD ilerleyip `head..HEAD` farkındaki dosyalar adımın yollarıyla kesişirse yalnız o adım `bayat` olur ve kayda
+`degisen` (kesişen dosyalar) yazılır (MOT-DVR-11b). Harita klasörü proje dosyası sayılmaz; commit'lenmemiş iş bakılmaz.
 """
 
 from __future__ import annotations
@@ -23,6 +25,7 @@ from .ayar import AYAR_ADI, Ayar
 DOSYA = "yarim.json"
 SURE_BASI = time.time()  # bu komutun başlangıcı: adımın token penceresi buradan açılır (MOT-BAS-26f)
 OZET_SINIR = 400
+DEGISEN_SINIR = 20  # kayda yazılan kesişen dosya sayısı
 ESLEME = {  # `yh yarim <eylem>` -> SIRA kodu (agac: eylem verilmezse)
     "amac": "MOT-BAS-2b",
     "agac": "MOT-BAS-2d",
@@ -65,6 +68,60 @@ def okunan_yollar(kod: str) -> list[str]:
 def _head(ayar: Ayar) -> str:
     kok = getattr(ayar, "kod_kok", None)
     return (git._git(kok, "rev-parse", "HEAD") or "").strip() if kok else ""
+
+
+def _fark(ayar: Ayar, eski: str) -> list[str] | None:
+    """`eski..HEAD` arasında değişen proje dosyaları (köke göreli, harita klasörü hariç); sha bulunamıyorsa None."""
+    c = git._git(ayar.kod_kok, "diff", "--name-only", "--no-renames", "--relative", "-z", eski, "HEAD")
+    if c is None:
+        return None
+    harita = ayar.harita.relative_to(ayar.kok).as_posix() + "/" if ayar.harita.is_relative_to(ayar.kok) else ""
+    return [y for y in c.split("\0") if y and not (harita not in ("", "./") and y.startswith(harita))]
+
+
+def _kesisen(dosyalar: list[str], yollar: list[str]) -> list[str]:
+    return [d for d in dosyalar if any(y == "." or d == y or (y.endswith("/") and d.startswith(y)) for y in yollar)]
+
+
+def kod_bayatlari(ayar: Ayar) -> dict[str, list[str]]:
+    """Kod değiştiği için bayat adımlar (kanonik sırada) ve kesişen dosyalar; kayda yazmaz. Daha önce işaretlenenler de
+    döner. Kayıttaki sha depoda yoksa (geçmiş yeniden yazılmış) adım doğrulanamaz: bayat sayılır, dosya listesi boş."""
+    adimlar = oku(ayar)["adimlar"]
+    simdi = _head(ayar)
+    farklar: dict[str, list[str] | None] = {}
+    sonuc: dict[str, list[str]] = {}
+    for k in _kodlar():
+        a = adimlar.get(k)
+        if a is None:
+            continue
+        if a.get("bayat"):
+            if "degisen" in a:
+                sonuc[k] = list(a["degisen"])
+            continue
+        eski, yollar = a.get("head"), a.get("yollar")
+        if not simdi or not eski or not yollar or eski == simdi:
+            continue
+        if eski not in farklar:
+            farklar[eski] = _fark(ayar, eski)
+        dosyalar = farklar[eski]
+        if dosyalar is None:
+            sonuc[k] = []
+        elif kesisen := _kesisen(dosyalar, yollar):
+            sonuc[k] = kesisen
+    return sonuc
+
+
+def tazele(ayar: Ayar) -> dict[str, list[str]]:
+    """`kod_bayatlari` sonucunu kayda işler. Sonraki adımlar zincirleme bayatlamaz: yeniden koşan adımın çıktısı
+    değişirse `kaydet` bunu zaten yapar."""
+    bayat = kod_bayatlari(ayar)
+    v = oku(ayar)
+    yeni = [k for k in bayat if not v["adimlar"][k].get("bayat")]
+    for k in yeni:
+        v["adimlar"][k].update(bayat=True, degisen=bayat[k][:DEGISEN_SINIR])
+    if yeni:
+        yaz(ayar, v)
+    return bayat
 
 
 def adim_kodu(konu: str) -> str:
