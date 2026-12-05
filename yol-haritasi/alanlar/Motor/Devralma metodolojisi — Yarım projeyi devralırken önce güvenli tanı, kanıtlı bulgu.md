@@ -21,6 +21,7 @@ Amaç: Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu, taze a
     - efor:: sonnet-medium
     - oncelik:: P3
     - kanit:: arac.py: metinde anılan araç aday (gerekli değil); profil kanıtı ya da onay turunda kapatmama (olay arac_gerekli) ile gerekli; tests/test_arac.py yeni, test_arac_zincir güncellendi; 132 test OK (arac*, beyin, eklenti, hat, kurulum_onlem_yarim, sablon_secim); ruff temiz; mypy koşamadı (Uygulama Denetimi os error 4551); commit yok, tam takım sürücüde
+    - bulunan:: 1/1
 - [x] **2** Talimat enjeksiyonu taraması [id:: mot-dvr-2] ^mot-dvr-2
   - kaynak:: [[F-0068 Devralmada güven sınırı hedef repo talimatı veri, yıkıcı komut onaylı]]
   - dosyalar:: motor/yolharitasi/guvenlik_talimat.py, motor/yolharitasi/guvenlik.py, tests/test_guvenlik_talimat.py

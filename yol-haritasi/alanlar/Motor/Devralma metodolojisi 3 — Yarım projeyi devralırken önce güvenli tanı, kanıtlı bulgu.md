@@ -19,8 +19,9 @@ kod: MOT-DVR
   - kuyruk:: sonra
   - bulundu:: mot-dvr-2a
   - kanit:: test 119/119 (yeni tests/test_kanit.py dahil), ruff temiz; mypy Uygulama Denetimi engeli (os error 4551) yüzünden koşulamadı
-- [ ] **24** Araç adayı kuralını belgele [id:: mot-dvr-24] ^mot-dvr-24
+- [x] **24** Araç adayı kuralını belgele [id:: mot-dvr-24] ^mot-dvr-24
   - efor:: sonnet-low
   - dosyalar:: docs/TASARIM.md,skills/yh/reference/hat.md
   - sade:: Belgeler eski araç kuralını anlatıyor; yeni aday kuralı yazılmalı
   - bulundu:: mot-dvr-1b
+  - kanit:: docs/TASARIM.md ve skills/yh/reference/hat.md araç adayı kuralına (MOT-DVR-1b, arac.py) göre güncellendi; paket test listesi + test_arac, test_arac_zincir: 358 test OK; uvx ruff check . temiz; mypy koşulmadı (yalnız belge); commit yok
