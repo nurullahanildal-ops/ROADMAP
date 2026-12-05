@@ -835,13 +835,51 @@ function sureMetni(sn) {
   const d = Math.floor(sn / 60);
   return d >= 60 ? Math.floor(d / 60) + " sa " + (d % 60) + " dk" : d ? d + " dk " + (sn % 60) + " sn" : sn + " sn";
 }
+// Çok ajanlı kenar (MOT-HRT-49b): her ajan ayrı blok, ajan arasında sürücü aşaması, sessizlikte takılma uyarısı.
+function kenarTakilma(sag, son, asama, simdi) {
+  sag = sag || {};
+  const sn = Math.max(Number(sag.sessiz) || 0, son ? Math.floor(simdi - son) : 0);
+  const yok = sag.durum === "surec_yok";
+  if (asama || (!yok && sag.durum !== "sessiz" && sn < SESSIZ_ESIK)) return "";
+  const surec = yok || sag.pidYasiyor === false ? "süreç yaşamıyor" : sag.pidYasiyor ? "süreç yaşıyor" : "süreç durumu bilinmiyor";
+  return '<div class="uyari" role="alert">⚠ Takılmış olabilir: ' + (sn >= 60 ? Math.floor(sn / 60) + " dk sessiz · " : "") + surec + "</div>";
+}
+function kenarAsama(a, simdi) {
+  if (!a || !a.metin) return "";
+  return "<div><b>Sürücü:</b> " + kacis(a.metin) + (a.baslangic ? " · " + sureMetni(simdi - a.baslangic) : "") + "</div>";
+}
+function kenarAdimlar(adimlar) {
+  const l = (adimlar || []).slice(-5).reverse().map((a) => "<li><code>" + kacis(a.saat) + "</code> <b>" + kacis(a.arac) + "</b>" + (a.ayrinti ? " " + kacis(a.ayrinti) : "") + "</li>").join("");
+  return l ? '<ol class="adim">' + l + "</ol>" : "";
+}
+function kenarAjan(a, simdi, genel) {
+  const ilkOncesi = !a.adim && !a.arac && !(a.adimlar || []).length;
+  const asama = a.asama || null;
+  const bilgi = [a.model ? "ajan " + a.model + (a.efor ? " · " + a.efor : "") : "", a.hesap ? "hesap " + a.hesap : "", a.makine || "",
+    a.baslangic ? "başladı " + saatMetni(a.baslangic).slice(0, 5) + " (" + sureMetni(simdi - a.baslangic) + ")" : "",
+    ilkOncesi ? "" : (a.adim || 0) + " adım"].filter(Boolean).join(" · ");
+  const son = a.arac ? "<div>son: <b>" + kacis(a.arac) + "</b>" + (a.aracAyrinti ? " " + kacis(a.aracAyrinti) : "") +
+    (a.aracZaman ? " · " + sureMetni(simdi - a.aracZaman) + " önce" : "") + "</div>" : "";
+  const bekle = ilkOncesi ? '<div class="sade">Adım bekleniyor… ' + kacis(asama ? asama.metin : "ajan başlatıldı, ilk araç henüz gelmedi") + "</div>" : "";
+  const ayniAsama = asama && genel && asama.metin === genel.metin;
+  return '<div class="ajan"><div class="canli"><span class="nabiz"></span><b>' + kacis(a.kod) + "</b> " + kacis(a.baslik || "") + '</div><div class="sade">' + kacis(bilgi) + "</div>" +
+    (ilkOncesi || ayniAsama ? "" : kenarAsama(asama, simdi)) + son +
+    kenarTakilma(a.saglik, Math.max(a.baslangic || 0, a.aracZaman || 0, a.aracBitti || 0), asama, simdi) +
+    (kenarAdimlar(a.adimlar) || bekle) + "</div>";
+}
 function kenarCanli(c, su, simdi) {
+  if (c && c.canli && Array.isArray(c.ajanlar) && (c.ajanlar.length || !c.kapandi)) {
+    const bit = c.kosu && Array.isArray(c.kosu.biten) ? c.kosu.biten.length : 0;
+    const ust = "<div><b>" + (c.ajanlar.length ? c.ajanlar.length + " ajan çalışıyor" : "Ajan arası") + "</b>" + (bit ? ' <span class="sade">· bu koşuda ' + bit + " iş bitti</span>" : "") + "</div>";
+    if (c.ajanlar.length) return ust + kenarAsama(c.asama, simdi) + c.ajanlar.map((a) => kenarAjan(a, simdi, c.asama)).join("");
+    return ust + (kenarAsama(c.asama, simdi) || '<div class="sade">Sürücü sıradaki işe hazırlanıyor.</div>') +
+      kenarTakilma(c.saglik, Math.max(Number(c.guncelleme) || 0, Number(c.aracZaman) || 0), c.asama, simdi);
+  }
   if (c && c.canli) {
     const bit = c.kosu && Array.isArray(c.kosu.biten) ? c.kosu.biten.length : 0;
     const bilgi = [c.model ? "ajan " + c.model : "", c.baslangic ? sureMetni(simdi - c.baslangic) : "", (c.adim || 0) + " adım", bit ? "bu koşuda " + bit + " iş bitti" : ""].filter(Boolean).join(" · ");
-    const ad = (c.adimlar || []).slice(-5).reverse().map((a) => "<li><code>" + kacis(a.saat) + "</code> <b>" + kacis(a.arac) + "</b>" + (a.ayrinti ? " " + kacis(a.ayrinti) : "") + "</li>").join("");
     return '<div class="canli"><span class="nabiz"></span><b>' + kacis(c.kod) + "</b> " + kacis(c.baslik || "") + '</div><div class="sade">' + kacis(bilgi) + "</div>" +
-      (ad ? '<ol class="adim">' + ad + "</ol>" : '<div class="sade">Adım bekleniyor…</div>');
+      (kenarAdimlar(c.adimlar) || (c.kapandi ? '<div class="sade">İş kapandı, ajan son denetimi yapıyor.</div>' : '<div class="sade">Adım bekleniyor…</div>'));
   }
   const sc = (su && su.son_cikis) || null;
   const neden = sc ? String(sc.neden || "").replace(/^DUR\s+/, "") : "";
@@ -953,6 +991,7 @@ function kenarSayfa(veri, ayar, canli, projeler) {
     "button.ikincil:hover{background:var(--vscode-button-secondaryHoverBackground)}button:disabled{opacity:.6}.cubuk{transition:width .6s ease}" +
     "a.git{color:inherit;text-decoration:none;cursor:pointer}a.git:hover{text-decoration:underline;color:var(--vscode-textLink-foreground)}" +
     ".sade{opacity:.75;font-size:.92em}.canli{display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}.adim{padding-left:18px;margin:4px 0 0;font-size:.92em}" +
+    ".ajan{margin-top:8px}.uyari{color:var(--vscode-editorWarning-foreground,#d7a000);font-weight:600}" +
     "ul.projeler{list-style:none;padding-left:0}li.proje{margin:4px 0 6px}li.proje .iz,li.proje .cubuk{height:4px}.pdug{display:flex;gap:6px;margin-top:4px}button.pr{padding:2px 8px;font-size:.92em}" +
     ".nabiz{width:8px;height:8px;border-radius:50%;background:var(--vscode-testing-iconPassed,#2bd576);display:inline-block;animation:n 1.4s infinite}@keyframes n{50%{opacity:.25}}" +
     "</style></head><body>" +
@@ -1415,6 +1454,10 @@ function activate(context, vscode, calistir) {
         context.subscriptions.push(w);
       });
     }
+    // Donmuş koşuda dosya değişmez: süreler ve takılma uyarısı için canlıyken 30 sn'de bir yeniden çizilir (MOT-HRT-49b)
+    const nabiz = setInterval(() => { if (gorunum && kok() && canliDurum(kok(), Date.now() / 1000).canli) kenarYaz(); }, 30000);
+    if (nabiz.unref) nabiz.unref();
+    context.subscriptions.push({ dispose: () => clearInterval(nabiz) });
   }
   context.subscriptions.push(vscode.commands.registerCommand("yh.eklentiyiGuncelle", eklentiGuncelle));
   context.subscriptions.push(vscode.commands.registerCommand("yh.yenile", () => elleUret()));
