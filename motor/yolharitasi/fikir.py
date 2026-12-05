@@ -456,15 +456,17 @@ def adaylar(ayar: Ayar, k: Kart) -> list[tuple[float, str]]:
     return sorted((p for p in puanlar if p[0] > 0), key=lambda x: -x[0])[:3]
 
 
-def _yer_alanlari(k: Kart, t: TaslakMadde) -> dict[str, str]:
-    """Yerleşen maddenin alanları: kaynak + kartın taslak satırındaki `| sade:` (kurala uymuyorsa yazılmaz)."""
+def _yer_alanlari(k: Kart, t: TaslakMadde, ust_dosyalar: str = "") -> dict[str, str]:
+    """Yerleşen maddenin alanları: kaynak + kartın taslak satırındaki `| sade:` (kurala uymuyorsa yazılmaz).
+    Kendi `| dosyalar:` listesi olmayan alt madde üst satırınkini alır: koşu ve dal genişliği yaprağın alanını okur."""
     from . import sadesatir
 
     alanlar = {"kaynak": f"[[{k.yol.stem}]]"}
     if t.sade and not sadesatir.ihlal(sadesatir.temizle(t.sade)):
         alanlar["sade"] = t.sade
-    if t.dosyalar:  # MOT-BAS-110a: plan anında kesin liste (paralel seçim ve yazma sınırı)
-        alanlar["dosyalar"] = ", ".join(p.strip().strip("`") for p in t.dosyalar.split(",") if p.strip())
+    dosyalar = t.dosyalar or ust_dosyalar
+    if dosyalar:  # MOT-BAS-110a: plan anında kesin liste (paralel seçim ve yazma sınırı)
+        alanlar["dosyalar"] = ", ".join(p.strip().strip("`") for p in dosyalar.split(",") if p.strip())
     return alanlar
 
 
@@ -540,7 +542,7 @@ def yerlestir(ayar: Ayar, fid: str, alan: str = "", yapisal: bool = False) -> di
         ustler.append(ust)
         numara[t.numara] = ust
         for a in t.alt:
-            numara[a.numara] = ekle(ayar, None, a.baslik, ust=ust, alanlar=_yer_alanlari(k, a))
+            numara[a.numara] = ekle(ayar, None, a.baslik, ust=ust, alanlar=_yer_alanlari(k, a, t.dosyalar))
             eklenen.append(numara[a.numara])
     sira = _sira_bagla(ayar, k, maddeler, numara)
     h = Harita.yukle(ayar)
