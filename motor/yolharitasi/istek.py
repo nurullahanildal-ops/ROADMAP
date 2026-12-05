@@ -115,7 +115,8 @@ def satir(i: Istek) -> str:
 
 def uygula(ayar: Ayar) -> list[str]:
     """Madde arası (MOT-KOS-37b): kuyruktaki her istek ilgili alanda P0 madde olur, kaynağı istek, sıranın önüne girer;
-    istek `yapılıyor` olur. Hedef madde ya da alan olmalı; çözülemeyen istek kuyrukta kalır. Dönüş: açılan madde kodları."""
+    istek `yapılıyor` olur. Sorunun açık çözüm maddesi varsa yenisi açılmaz, istek ona bağlanır ve madde P0 olur
+    (MOT-KOS-115). Hedef madde ya da alan olmalı; çözülemeyen istek kuyrukta kalır. Dönüş: açılan madde kodları."""
     from . import islem, olay
     from .harita import Harita
     from .hata import YhHata
@@ -133,6 +134,11 @@ def uygula(ayar: Ayar) -> list[str]:
             if hedef_sorun.durum != "acik":
                 durum_ata(ayar, i.id, "çözüldü", kanit=f"dış engel kalktı: {hedef_sorun.id} kapandı")
             continue
+        if i.tur != "soru" and hedef_sorun is not None and hedef_sorun.durum == "acik":
+            cm = h.maddeler.get(hedef_sorun.cozum)
+            if cm is not None and not h.bitmis(cm.id):
+                _bagla(ayar, i, cm.id)
+                continue
         if hedef_madde is None and hedef_sorun is not None:
             hedef_madde = h.maddeler.get(hedef_sorun.madde)  # sorunun bağlı olduğu madde
         try:
@@ -156,12 +162,19 @@ def uygula(ayar: Ayar) -> list[str]:
     return acilan
 
 
-def _istek_maddesi(ayar: Ayar, m_kod: str) -> Istek | None:
+def _bagla(ayar: Ayar, i: Istek, kimlik: str) -> None:
+    """İsteği var olan çözüm maddesine bağlar; panel isteği sıranın önüne girsin diye madde P0 olur."""
+    from . import islem, olay
+
+    with olay.Kilit(ayar.durum_dizini):
+        islem._alan(ayar, kimlik, "oncelik", "P0")
+    durum_ata(ayar, i.id, "yapılıyor", madde=kimlik)
+    olay.yaz(ayar.durum_dizini, "istek_bagla", id=i.id, madde=kimlik)
+
+
+def _istek_maddeleri(ayar: Ayar, m_kod: str) -> list[Istek]:
     kod = m_kod.strip().lower()
-    for i in liste(ayar):
-        if i.madde.strip().lower() == kod and i.durum != "çözüldü":
-            return i
-    return None
+    return [i for i in liste(ayar) if i.madde.strip().lower() == kod and i.durum != "çözüldü"]
 
 
 def _soru_baglami(h: Harita, hedef: str) -> list[str]:
@@ -240,9 +253,10 @@ def baglam(ayar: Ayar, h: Harita, m: Madde) -> list[str]:
     hedef maddeyse son ret nedeni ve taslak ders. Alt ajan keşif okuması yapmasın."""
     from . import olay
 
-    i = _istek_maddesi(ayar, m.id)
-    if i is None:
+    acik = _istek_maddeleri(ayar, m.id)
+    if not acik:
         return []
+    i = acik[0]
     sonuc = [f"istek {i.id}: {i.tur} {i.hedef}" + (f" — {i.metin[:200]}" if i.metin else "")]
     sorun = h.sorunlar.get(i.hedef.strip().upper())
     hedef_id = sorun.madde if sorun is not None else i.hedef.strip().lower()
@@ -265,9 +279,9 @@ def baglam(ayar: Ayar, h: Harita, m: Madde) -> list[str]:
 
 
 def madde_bitti(ayar: Ayar, m_kod: str, kanit: str) -> list[str]:
-    """`yh bitti` sonrası (MOT-KOS-37c): maddeden doğan açık istek çözüldü olur, kanıt maddenin kanıtıdır."""
-    i = _istek_maddesi(ayar, m_kod)
-    if i is None:
-        return []
-    durum_ata(ayar, i.id, "çözüldü", kanit=kanit.strip() or f"madde {m_kod} bitti")
-    return [i.id]
+    """`yh bitti` sonrası (MOT-KOS-37c): maddeden doğan ya da ona bağlanan açık istekler çözüldü olur, kanıt maddenin
+    kanıtıdır."""
+    acik = _istek_maddeleri(ayar, m_kod)
+    for i in acik:
+        durum_ata(ayar, i.id, "çözüldü", kanit=kanit.strip() or f"madde {m_kod} bitti")
+    return [i.id for i in acik]

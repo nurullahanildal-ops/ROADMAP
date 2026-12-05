@@ -179,6 +179,38 @@ class IstekTesti(KasaTesti):
         self.assertEqual(sonuc.get("kapanan_sorun"), [str(sid)])
         self.assertEqual(istek.liste(self.ayar)[0].durum, "çözüldü")
 
+    def test_acik_cozum_maddesi_olan_sorun_istegi_ikinci_madde_acmaz(self) -> None:
+        from yolharitasi import islem
+        from yolharitasi.harita import Harita
+
+        sid = str(islem.sorun(self.ayar, "be-ses-2", "ses bozuk", "engel", cozum="yeni")["sorun"])
+        h = Harita.yukle(self.ayar)
+        cozum = h.sorunlar[sid].cozum
+        once = set(h.maddeler)
+        istek.ekle(self.ayar, "sorun", sid)
+        istek.ekle(self.ayar, "hata", sid)
+        self.assertEqual(istek.uygula(self.ayar), [])
+        h = Harita.yukle(self.ayar)
+        self.assertEqual(set(h.maddeler), once)
+        self.assertEqual(h.madde(cozum).deger("oncelik"), "P0")
+        self.assertEqual([(i.durum, i.madde) for i in istek.liste(self.ayar)], [("yapılıyor", cozum)] * 2)
+        self.assertTrue(istek.baglam(self.ayar, h, h.madde(cozum))[0].startswith("istek I-0001"))
+        sonuc = islem.bitti(self.ayar, cozum, "test 1/1")
+        self.assertEqual(sonuc["istek"], ["I-0001", "I-0002"])
+        self.assertEqual({i.durum for i in istek.liste(self.ayar)}, {"çözüldü"})
+
+    def test_iptal_edilen_cozum_maddesine_istek_baglanmaz(self) -> None:
+        from yolharitasi import islem
+        from yolharitasi.harita import Harita
+
+        sid = str(islem.sorun(self.ayar, "be-ses-2", "ses bozuk", "engel", cozum="yeni")["sorun"])
+        cozum = Harita.yukle(self.ayar).sorunlar[sid].cozum
+        kod, cikti = self.yh("iptal", cozum, "--neden", "vazgeçildi")
+        self.assertEqual(kod, 0, cikti)
+        istek.ekle(self.ayar, "sorun", sid)
+        (yeni,) = istek.uygula(self.ayar)
+        self.assertNotEqual(yeni.lower(), cozum)
+
     def test_dis_sorun_istegi_madde_acmaz_engel_kalkana_dek_bekler(self) -> None:
         from yolharitasi import islem
         from yolharitasi.harita import Harita
