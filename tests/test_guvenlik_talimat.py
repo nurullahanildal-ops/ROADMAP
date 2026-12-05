@@ -6,7 +6,10 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
+from tests.ornek import KasaTesti
+from yolharitasi import guvenlik, hat, islem
 from yolharitasi import guvenlik_talimat as gt
 
 # Zararlı örnekler parça parça kurulur: bu test dosyası bir taramada kendisi bulgu vermesin.
@@ -88,6 +91,39 @@ class TalimatTaraTesti(unittest.TestCase):
         self.yaz("node_modules/p/CLAUDE.md", EZ)
         self.yaz("src/not.py", EZ)
         self.assertEqual(self.bulgu(), {".claude/settings.json:2": "kritik"})
+
+
+class TaramaAdimiTesti(KasaTesti):
+    """MOT-DVR-2b: `yh guvenlik tara` talimat izlerini de kaydeder."""
+
+    def setUp(self) -> None:
+        super().setUp()
+        p = mock.patch.object(guvenlik, "_bul", return_value="")  # kurulu dış araç sonucu değiştirmesin
+        p.start()
+        self.addCleanup(p.stop)
+        islem.alan_ac(self.ayar, "BE-HAT", "Başlangıç", "BE")
+        hat.kur(self.ayar, "BE-HAT")
+
+    def yaz(self, goreli: str, metin: str) -> None:
+        y = self.kok / goreli
+        y.parent.mkdir(parents=True, exist_ok=True)
+        y.write_text(metin, encoding="utf-8", newline="\n")
+
+    def test_tara_kaydeder_ve_yinelemez(self) -> None:
+        self.yaz("AGENTS.md", f"{EZ}\n")
+        self.yaz("README.md", f"{BORU}\n")
+        self.yaz(".claude/agents/a.md", f"{BORU}\n")
+        cikti = guvenlik.tara(self.ayar)
+        kayit = {s.baslik: s.ciddiyet for s in self.harita().sorunlar.values() if s.tur == "guvenlik"}
+        talimat = sorted(c for b, c in kayit.items() if b.startswith("Talimat taraması"))
+        self.assertEqual(talimat, ["kritik", "orta", "yuksek"], kayit)
+        self.assertIn("aşama kapanmaz", cikti)
+        self.assertNotIn("ornek.invalid", cikti)
+        sayi = len(self.harita().sorunlar)
+        ikinci = guvenlik.tara(self.ayar)
+        self.assertEqual(len(self.harita().sorunlar), sayi, "aynı sınıfın iki ciddiyeti ayrı kalır, yinelenmez")
+        self.assertIn("yeni kayıt 0", ikinci)
+        self.assertNotIn("güncellendi", guvenlik.tara(self.ayar), "yerler gruplar arasında gidip gelmez")
 
 
 if __name__ == "__main__":
