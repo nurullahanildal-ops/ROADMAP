@@ -61,13 +61,14 @@ kod: MOT-KOS
   - oneri:: Onay: ajan SSH ile laptopta yeni boş deneme klasörüne kursun, sonra silsin
   - karar:: K-0275
   - kanit:: gerçek makine: laptop (sistem OpenSSH), geçici makine deneme111 kok <projeler>/yh-deneme-111: makine.kur → klasör+depo+updateInstead+bağlantı YAPILDI, ilk itme HEAD -> deneme111/master; uzak HEAD 5038b10 = yerel, status temiz, 27 öğe; ikinci kur 'uzak depoda commit var; itilmedi'; sonra uzak klasör silindi (Test-Path False), yerel remote kaldırıldı / kişi: K-0275
-- [/] **112** Düşen uzak işin temizliği sahiplik kilidini de kapatsın [id:: mot-kos-112] ^mot-kos-112
+- [x] **112** Düşen uzak işin temizliği sahiplik kilidini de kapatsın [id:: mot-kos-112] ^mot-kos-112
   - kabul:: Sağlık denetimi uzak işi düşmüş sayınca o yuvanın oturumuna kapanış yazılır; yeni koşu maddeyi beklemeden devralır (test)
   - boyut:: S
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/denetci.py, motor/yolharitasi/sahiplik.py, tests/test_denetci.py
   - sade:: Uzak makinedeki iş düşünce madde bir saat kilitli kalmasın, koşu hemen sürebilsin
   - oncelik:: P3
+  - kanit:: test 338/338 (etkilenen liste + tests/test_denetci.py) · dosya: tests/test_denetci.py · dosya: motor/yolharitasi/denetci.py · dosya: motor/yolharitasi/sahiplik.py · ruff ve mypy (python -m mypy, 154 dosya) temiz
 - [x] **113** Sınırlı koşuda hazırlığın açtığı yeni madde hedef maddeleri dışarı itmesin [id:: mot-kos-113] ^mot-kos-113
   - kabul:: devret --azami N öncesi sıranın ilk N maddesi koşu boyunca korunur; hazırlıkta açılan madde onlardan sonra gelir ya da sınır büyür ve bu çıktıda yazar (test)
   - boyut:: S
