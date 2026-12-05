@@ -375,6 +375,8 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("--yakala", default="")
     k = alt.add_parser("kutu", help="bekleyen kişi sorularını bütün projelerden listele (ortak soru kutusu)")
     k.add_argument("--json", action="store_true")
+    k = alt.add_parser("surum", help="motor, depo, kurulu skill / komut ve VS Code paneli güncel mi (ağsız)")
+    k.add_argument("--json", action="store_true")
     k = alt.add_parser("ag", help="sinir ağı: durum (bağ denetimi, ≤ 1 KB) | yay (geri bağ bloklarını yenile)")
     k.add_argument("eylem", choices=("durum", "yay"))
     k = alt.add_parser("ara", help="canlı madde ara kaydı: yapılan (+ sıradaki adım); madde bitince silinir (MOT-KOS-52a)")
@@ -1626,10 +1628,20 @@ def _yarim_hepsi_kurulmamis(kok: Path) -> int:
     return 1
 
 
+def _surum(a: argparse.Namespace) -> int:
+    """`yh surum [--json]`: yerel sürüm katmanları, proje gerekmez (EKL-KUR-7a)."""
+    from . import surum
+
+    print(surum.komut(a.json))
+    return 0
+
+
 def calistir(argv: list[str]) -> int:
     a = _ayristirici().parse_args(argv)
     if (ayarsiz := AYARSIZ_KOMUTLAR.get(a.komut)) is not None:
         return ayarsiz(a)
+    if a.komut == "surum":
+        return _surum(a)
     if a.komut == "yarim" and a.hepsi and (kurulmamis := _kurulmamis_kok(a)) is not None:
         return _yarim_hepsi_kurulmamis(kurulmamis)
     ayar = _ayar(a)
