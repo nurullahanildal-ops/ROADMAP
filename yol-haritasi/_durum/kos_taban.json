@@ -833,24 +833,11 @@
 "yol-haritasi/alanlar/Motor/Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu.md": "abbdacc741e5560786224a7062c0100b32f5d1cf",
 "yol-haritasi/_durum/ara/mot-bas-161.md": "?f1a03615620e40a77e3f335b90c156dcbd95b71b"
 },
-"mot-hrt-53": {
+"mot-kos-112": {
 "yol-haritasi/00 Proje Tanıtımı.md": "ed77006c8b1bccd2a3e3f3f129902e2e613446e8",
-"yol-haritasi/Bitiş.md": "52427c014b3fb1b5865f00a0bace4c6067219cbf",
-"yol-haritasi/Roadmap.md": "e7cca0dca86f3c65290ef6f90f8f27c883cb708d",
-"yol-haritasi/SIMDI.md": "9d88bc040ad5e179ad82f60d17791f7c4354a2e0",
-"yol-haritasi/_durum/Harita.html": "a529fcdb6b18c9436b2e75a8f0766a69e154d163",
-"yol-haritasi/_durum/ara/mot-kos-119.md": "0b453ef036c00c02e5905b454e523a9d29851c3a",
-"yol-haritasi/_durum/dosya_gercek.json": "c7eac858d3997966551455b5ccdea523e84bddd6",
-"yol-haritasi/_durum/kos_taban.json": "a73a40e042e48c1bc310a0a60dcf4c9fded27fa0",
-"yol-haritasi/_durum/limit.json": "ad5c4afc04f0c5788f3701fd534807e92412131f",
-"yol-haritasi/_durum/olaylar.jsonl": "f0ca45a0ef32d5aea55dcc55209541ee2a0486f3",
-"yol-haritasi/alanlar/Motor/Başlangıç hattı 20 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak.md": "8b7e5de91445be2388bacd246a865542352e55bd",
-"yol-haritasi/alanlar/Motor/Düzen — her madde yerli yerinde.md": "c63e1c33a57e987080a8e03b2d7c3fb0e0473998",
-"yol-haritasi/alanlar/Motor/Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu.md": "abbdacc741e5560786224a7062c0100b32f5d1cf",
-"yol-haritasi/alanlar/Motor/Harita 12 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol.md": "ea97d29e417cb03f21dfb77b132e1aab355772e3",
-"yol-haritasi/alanlar/Motor/Plan yürütücü 21 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma.md": "86a3776168a6b6ac86224f3c75f6efebdeaed2f9",
-"yol-haritasi/_durum/ara/mot-bas-161.md": "?f1a03615620e40a77e3f335b90c156dcbd95b71b",
-"yol-haritasi/_durum/ara/mot-dzn-4a.md": "?9942e79da90ef6605c82a254f9823f8035efb85f",
-"yol-haritasi/alanlar/Motor/Plan yürütücü 23 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma.md": "?18a2585d85f8508ea41430a625291aac32762093"
+"yol-haritasi/SIMDI.md": "2408867d4a65ce362ef94517e005417ac17b0b7e",
+"yol-haritasi/_durum/Harita.html": "ff24a775982a451172078e25ee1527e29e84cb6b",
+"yol-haritasi/_durum/olaylar.jsonl": "7493a9e3eaeaa9b9609ef410c99a1c7049bda5d7",
+"yol-haritasi/alanlar/Motor/Plan yürütücü 20 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma.md": "fd1f114e9f029df8836b4645e33610e1f67d4e45"
 }
 }

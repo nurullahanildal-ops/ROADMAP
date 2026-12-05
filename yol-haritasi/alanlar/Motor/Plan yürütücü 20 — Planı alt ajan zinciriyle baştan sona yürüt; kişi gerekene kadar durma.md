@@ -61,7 +61,7 @@ kod: MOT-KOS
   - oneri:: Onay: ajan SSH ile laptopta yeni boş deneme klasörüne kursun, sonra silsin
   - karar:: K-0275
   - kanit:: gerçek makine: laptop (sistem OpenSSH), geçici makine deneme111 kok <projeler>/yh-deneme-111: makine.kur → klasör+depo+updateInstead+bağlantı YAPILDI, ilk itme HEAD -> deneme111/master; uzak HEAD 5038b10 = yerel, status temiz, 27 öğe; ikinci kur 'uzak depoda commit var; itilmedi'; sonra uzak klasör silindi (Test-Path False), yerel remote kaldırıldı / kişi: K-0275
-- [ ] **112** Düşen uzak işin temizliği sahiplik kilidini de kapatsın [id:: mot-kos-112] ^mot-kos-112
+- [/] **112** Düşen uzak işin temizliği sahiplik kilidini de kapatsın [id:: mot-kos-112] ^mot-kos-112
   - kabul:: Sağlık denetimi uzak işi düşmüş sayınca o yuvanın oturumuna kapanış yazılır; yeni koşu maddeyi beklemeden devralır (test)
   - boyut:: S
   - efor:: sonnet-medium

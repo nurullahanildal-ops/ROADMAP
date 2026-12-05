@@ -107,4 +107,4 @@ Amaç: Kendi harita: VS Code panelinde (yoksa tarayıcıda) kokpit + yol; nerede
   - oncelik:: P0
   - sorun:: S-0087
   - kanit:: test 33/33 (34 koştu, 1 atlandı: test_altsurec_kodlama, test_surum_kanca, test_yarim_hepsi, test_dogrula); uvx ruff check . temiz; mypy Uygulama Denetimi'ne takıldı (motor kodu değişmedi). Kodlama testi: iki test dosyasına encoding eklendi. Harita testi: 00e2c781 kopyasında 'üst madde [x] ama açık çocuğu var: MOT-HRT-48' yeniden üretildi, güncel haritada dogrula 0 hata; kök neden yeni madde olarak açıldı
-  - bulunan:: 0/1
+  - bulunan:: 1/1
