@@ -165,7 +165,11 @@ def coz(ayar: Ayar, metin_: str) -> dict[str, Any]:
         return {"durum": "yok", "secenek": [m.ad for m in ms]}
     if len(eslesen) > 1:
         return {"durum": "belirsiz", "secenek": [m.ad for m in eslesen]}
-    m = eslesen[0]
+    return coz_motor(eslesen[0])
+
+
+def coz_motor(m: Motor) -> dict[str, Any]:
+    """Bulunan tek motorun yazılabilirlik durumu: `bulundu` ya da `kurulu-degil`."""
     d: dict[str, Any] = {"durum": "bulundu", "motor": m.ad, "kok": str(m.kok)}
     if not m.kok.is_dir():
         d.update(durum="kurulu-degil", hata="klasör yok", oneri=f"[[motor]] {m.ad} kökünü düzelt: {m.kok}")
@@ -184,6 +188,40 @@ def coz_satir(d: dict[str, Any]) -> str:
     if d["secenek"]:
         return "motor bulunamadı; seçenekler: " + " | ".join(d["secenek"])
     return 'motor yok: sürücü ayarına [[motor]] ad = "…" kok = "…" ekle'
+
+
+# --- MOT-DZN-2a: taşımanın hedef projesi ve yazma sınırı ------------------------------------------------------
+
+
+def hedef_motor(ayar: Ayar, ad: str) -> Motor | None:
+    """`--hedef <proje>:…` proje adını çöz. None: bu projenin kendisi. Yazılabilecek tek yer listedeki yh kurulu motor (K-0283).
+
+    Tam ad / takma / kod eşleşmesi önce gelir ("Ses", "Ses Motoru" gibi iç içe adlar belirsiz sayılmasın); yoksa `coz`.
+    Çözülemeyen, belirsiz ya da yh kurulu olmayan hedefte YhHata: hiçbir yere yazılmaz.
+    """
+    aranan = _kucuk(ad.strip())
+    if aranan in {_kucuk(x) for x in (ayar.ad, ayar.kod) if x}:
+        return None
+    ms = motorlar(ayar)
+    tam = [m for m in ms if aranan in {_kucuk(a) for a in (m.ad, *m.takma)}]
+    if len(tam) > 1:
+        d: dict[str, Any] = {"durum": "belirsiz", "secenek": [m.ad for m in tam]}
+    else:
+        d = coz_motor(tam[0]) if tam else coz(ayar, ad)
+    if d["durum"] == "belirsiz":
+        raise YhHata(f"hedef proje belirsiz: {ad.strip()}; seç: {' | '.join(d['secenek'])}")
+    if d["durum"] == "yok":
+        liste_ = f"; listedekiler: {' | '.join(d['secenek'])}" if d["secenek"] else "; motor listesi boş"
+        raise YhHata(
+            f"hedef proje motor listesinde yok (MOT-DZN-2a): {ad.strip()}{liste_}. "
+            "Hiçbir şey yazılmadı; önce `yh proje ekle <yol>` (kurulu değilse /yh-kur)"
+        )
+    m = next(x for x in ms if x.ad == d["motor"])
+    if m.kok.resolve() == ayar.kok.resolve():
+        return None
+    if d["durum"] == "kurulu-degil":
+        raise YhHata(f"hedef proje {m.ad}: {d['hata']}. Hiçbir şey yazılmadı; {d['oneri']}")
+    return m
 
 
 # --- MOT-PRJ-1b: projeler klasörünü tarama ve motor ekleme -------------------------------------------------------
