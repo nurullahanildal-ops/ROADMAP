@@ -375,7 +375,7 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("--yakala", default="")
     k = alt.add_parser("kutu", help="bekleyen kişi sorularını bütün projelerden listele (ortak soru kutusu)")
     k.add_argument("--json", action="store_true")
-    k = alt.add_parser("surum", help="motor, depo, kurulu skill / komut ve VS Code paneli güncel mi (ağsız)")
+    k = alt.add_parser("surum", help="motor, depo, kurulu skill / komut ve VS Code paneli güncel mi (günde bir uzak bakışı)")
     k.add_argument("--json", action="store_true")
     k = alt.add_parser("ag", help="sinir ağı: durum (bağ denetimi, ≤ 1 KB) | yay (geri bağ bloklarını yenile)")
     k.add_argument("eylem", choices=("durum", "yay"))
@@ -1629,7 +1629,7 @@ def _yarim_hepsi_kurulmamis(kok: Path) -> int:
 
 
 def _surum(a: argparse.Namespace) -> int:
-    """`yh surum [--json]`: yerel sürüm katmanları, proje gerekmez (EKL-KUR-7a)."""
+    """`yh surum [--json]`: sürüm katmanları, proje gerekmez (EKL-KUR-7a / 7b)."""
     from . import surum
 
     print(surum.komut(a.json))

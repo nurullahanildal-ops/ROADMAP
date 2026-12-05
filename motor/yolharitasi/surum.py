@@ -1,8 +1,9 @@
-"""`yh surum`: yerel sürüm katmanları (F-0066, EKL-KUR-7a).
+"""`yh surum`: sürüm katmanları (F-0066, EKL-KUR-7a / 7b).
 
 Dört katman: motor (sürüm + kısa sha + commit tarihi), depo (`origin/main`'e göre önde / geride), kullanıcı skill /
-komutları (yh-kurulum.json + içerik farkı), VS Code paneli (kaynak.json özeti). Salt okuma, ağ yok (`fetch`
-yapılmaz), proje gerekmez. Her katman: {durum: guncel | eski | yok | bilinmiyor, ayrinti, yap}.
+komutları (yh-kurulum.json + içerik farkı), VS Code paneli (kaynak.json özeti). Depoya dokunmaz (`fetch`
+yapılmaz), proje gerekmez. Tek ağ işi günde bir `git ls-remote origin main` (5 sn, önbellek
+`~/.yolharitasi/surum.json`); ağ yoksa sessiz. Her katman: {durum: guncel | eski | yok | bilinmiyor, ayrinti, yap}.
 """
 
 from __future__ import annotations
@@ -10,6 +11,10 @@ from __future__ import annotations
 import importlib.util
 import json
 import os
+import shutil
+import subprocess
+import tempfile
+import time
 from pathlib import Path
 from types import ModuleType
 from typing import Any
@@ -19,6 +24,8 @@ from .git import _git
 
 DEPO = Path(__file__).resolve().parents[2]
 DAL = "origin/main"
+ARALIK = 24 * 60 * 60
+ZAMAN_ASIMI = 5
 ADLAR = {"depo": "depo", "kullanici": "skill / komutlar", "vsix": "VS Code paneli"}
 
 
@@ -32,8 +39,63 @@ def motor(depo: Path = DEPO) -> dict[str, str]:
     return {"surum": __version__, "sha": sha, "tarih": tarih}
 
 
-def depo_katmani(depo: Path = DEPO) -> dict[str, str]:
-    """Yerel HEAD'in `origin/main`'e göre durumu (son fetch'e göre)."""
+def _ls_remote(depo: Path) -> str:
+    """Uzaktaki `main` sha'sı; ulaşılamazsa "". Kimlik sorusu sormaz."""
+    git = shutil.which("git")
+    if git is None:
+        return ""
+    uzak, dal = DAL.split("/", 1)
+    ortam = {**os.environ, "GIT_TERMINAL_PROMPT": "0", "GCM_INTERACTIVE": "never"}
+    # Çıktı boruya değil dosyaya: zaman aşımında git'in alt süreci boruyu açık tutup beklemeyi uzatmasın.
+    try:
+        with tempfile.TemporaryFile() as cikti:
+            r = subprocess.run(
+                [git, "-C", str(depo), "ls-remote", uzak, f"refs/heads/{dal}"],
+                stdin=subprocess.DEVNULL, stdout=cikti, stderr=subprocess.DEVNULL,
+                env=ortam, timeout=ZAMAN_ASIMI, check=False,
+            )
+            cikti.seek(0)
+            parcalar = cikti.read().decode("ascii", "replace").split()
+    except (OSError, subprocess.TimeoutExpired):
+        return ""
+    return parcalar[0] if r.returncode == 0 and parcalar else ""
+
+
+def uzak_sha(depo: Path = DEPO, ev: Path | None = None, simdi: float | None = None) -> str:
+    """Uzak `main` sha'sı, günde en çok bir ağ denemesiyle; bilinmiyorsa "". Başarısız deneme de güne sayılır."""
+    if not (_git(depo, "remote", "get-url", DAL.split("/", 1)[0]) or "").strip():
+        return ""
+    simdi = time.time() if simdi is None else simdi
+    yol = (ev or Path.home()) / ".yolharitasi" / "surum.json"
+    try:
+        onbellek = json.loads(yol.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        onbellek = {}
+    if not isinstance(onbellek, dict):
+        onbellek = {}
+    anahtar = depo.resolve().as_posix()
+    kayit = onbellek.get(anahtar)
+    sha, zaman = "", None
+    if isinstance(kayit, dict):
+        sha, zaman = str(kayit.get("sha") or ""), kayit.get("zaman")
+    if isinstance(zaman, (int, float)) and 0 <= simdi - zaman < ARALIK:
+        return sha
+    sha = _ls_remote(depo) or sha
+    onbellek[anahtar] = {"zaman": simdi, "sha": sha}
+    try:
+        yol.parent.mkdir(parents=True, exist_ok=True)
+        yol.write_text(json.dumps(onbellek, ensure_ascii=False), encoding="utf-8")
+    except OSError:
+        pass
+    return sha
+
+
+def _iceriyor(depo: Path, sha: str) -> bool:
+    return any(_git(depo, "merge-base", "--is-ancestor", sha, uc) is not None for uc in ("HEAD", DAL))
+
+
+def depo_katmani(depo: Path = DEPO, ev: Path | None = None) -> dict[str, str]:
+    """Yerel HEAD'in `origin/main`'e göre durumu (sayılar son fetch'e göre) + uzakta fetch edilmemiş commit var mı."""
     if not (_git(depo, "rev-parse", "--git-dir") or "").strip():
         return _katman("bilinmiyor", "git deposu değil")
     sayi = (_git(depo, "rev-list", "--left-right", "--count", f"{DAL}...HEAD") or "").split()
@@ -41,7 +103,11 @@ def depo_katmani(depo: Path = DEPO) -> dict[str, str]:
         return _katman("bilinmiyor", f"{DAL} yok")
     geride, onde = int(sayi[0]), int(sayi[1])
     ayrinti = f"{DAL}: önde {onde} · geride {geride} (son fetch'e göre)"
-    if geride:
+    uzak = uzak_sha(depo, ev)
+    yeni = bool(uzak) and not _iceriyor(depo, uzak)
+    if yeni:
+        ayrinti += f" · uzakta fetch edilmemiş yeni commit var ({uzak[:7]})"
+    if geride or yeni:
         return _katman("eski", ayrinti, f'git -C "{depo.as_posix()}" pull --ff-only')
     return _katman("guncel", ayrinti)
 
@@ -105,7 +171,7 @@ def vsix_katmani(depo: Path = DEPO, ev: Path | None = None) -> dict[str, str]:
 def denetle(depo: Path = DEPO, cl: Path | None = None, ev: Path | None = None) -> dict[str, Any]:
     """{motor, katmanlar: {depo, kullanici, vsix}, eski}."""
     katmanlar = {
-        "depo": depo_katmani(depo),
+        "depo": depo_katmani(depo, ev),
         "kullanici": kullanici_katmani(depo, cl),
         "vsix": vsix_katmani(depo, ev),
     }
