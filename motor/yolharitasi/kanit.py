@@ -8,6 +8,7 @@ import subprocess
 from collections.abc import Callable
 from pathlib import Path
 
+from . import is_agaci
 from .hata import YhHata
 
 SHA_RE = re.compile(r"\b[0-9a-f]{7,40}\b")
@@ -48,24 +49,39 @@ def _ek_at(yol: str) -> str:
     return re.sub(r"(?:#\S*|:\d+(?:-\d+)?)$", "", yol)
 
 
+def dosya_kokleri(kok: Path) -> list[Path]:
+    """`dosya:` yolunun arandığı kökler: önce `kok`, sonra işaretli iş ağaçları (MOT-DVR-22: yuvada yeni yazılan dosya ana
+    kökte henüz yoktur). Çalışma dizini bir iş ağacındaysa yalnız o ağaç; ana kökten çağrıda açık ağaçların hepsi."""
+    agaclar = [a for a in is_agaci.listele(kok) if is_agaci.isaret_oku(a) is not None]
+    cwd = Path.cwd().resolve()
+    icinde = [a for a in agaclar if cwd.is_relative_to(a.resolve())]
+    return [kok, *(icinde or agaclar)]
+
+
+def _var_olan(kokler: list[Path], yol: str) -> Path | None:
+    return next((k / yol for k in kokler if (k / yol).exists()), None)
+
+
 def dosya_bul(kok: Path, ilk: str, devam: str) -> Path | None:
     """Tırnaksız `dosya:` yolu. Adda boşluk olabilir (karar notları): ilk sözcük yoksa sonraki sözcükler eklenerek en uzun
     var olan yol aranır (`;` / `·` / satır sonuna dek). O da yoksa kimlik öneki kabul edilir: `kararlar/K-0071` klasörde
     `K-0071 …` ya da `K-0071.…` diye başlayan tek dosyaya çözülür."""
     sozcukler = [ilk, *DOSYA_SON_RE.split(devam, maxsplit=1)[0].split()]
+    kokler = dosya_kokleri(kok)
     for n in range(len(sozcukler), 0, -1):
         aday = " ".join(sozcukler[:n])
         sade = aday.rstrip(";,.)")
         for yol in (aday, sade, _ek_at(sade)):
-            if yol and (kok / yol).exists():
-                return kok / yol
+            if yol and (bulunan := _var_olan(kokler, yol)):
+                return bulunan
     yol = ilk.rstrip(";,.)")
-    ust = (kok / yol).parent
     ad = Path(yol).name
-    if ad and ust.is_dir():
-        uyan = [c for c in ust.iterdir() if c.name.startswith((f"{ad} ", f"{ad}."))]
-        if len(uyan) == 1:
-            return uyan[0]
+    for k in kokler:
+        ust = (k / yol).parent
+        if ad and ust.is_dir():
+            uyan = [c for c in ust.iterdir() if c.name.startswith((f"{ad} ", f"{ad}."))]
+            if len(uyan) == 1:
+                return uyan[0]
     return None
 
 
@@ -107,7 +123,7 @@ def denetle(kanit: str, kok: Path, fikir_durumu: Callable[[str], str] | None = N
     for m in DOSYA_RE.finditer(k):
         if m.group(1) or m.group(2):
             yol = (m.group(1) or m.group(2)).strip()
-            if not (kok / yol).exists():
+            if _var_olan(dosya_kokleri(kok), yol) is None:
                 raise YhHata(f"kanıt dosyası yok: {yol}")
         elif dosya_bul(kok, m.group(3), k[m.end(3) :]) is None:
             raise YhHata(f"kanıt dosyası yok: {m.group(3).rstrip(';,.)')}")
@@ -132,7 +148,7 @@ def dosya_yollari(kanit: str, kok: Path) -> list[Path]:
     sonuc: list[Path] = []
     for m in DOSYA_RE.finditer(kanit):
         if m.group(1) or m.group(2):
-            yol: Path | None = kok / (m.group(1) or m.group(2)).strip()
+            yol: Path | None = _var_olan(dosya_kokleri(kok), (m.group(1) or m.group(2)).strip())
         else:
             yol = dosya_bul(kok, m.group(3), kanit[m.end(3) :])
         if yol is not None and yol.exists() and yol not in sonuc:
