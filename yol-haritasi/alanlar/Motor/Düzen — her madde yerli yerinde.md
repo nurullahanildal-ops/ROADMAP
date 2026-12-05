@@ -9,11 +9,12 @@ kod: MOT-DZN
   - kaynak:: [[F-0063 Düzen her madde yerli yerinde (taşıma, sıra, gereklilik)]]
   - dosyalar:: motor/yolharitasi/tasi.py, motor/yolharitasi/cli.py, tests/test_tasi.py
   - efor:: sonnet-medium
-  - [/] **1a** Madde ya da dal kesip hedef alanda yeni kimlikle yazma [id:: mot-dzn-1a] ^mot-dzn-1a
+  - [x] **1a** Madde ya da dal kesip hedef alanda yeni kimlikle yazma [id:: mot-dzn-1a] ^mot-dzn-1a
     - kaynak:: [[F-0063 Düzen her madde yerli yerinde (taşıma, sıra, gereklilik)]]
     - efor:: sonnet-medium
     - oncelik:: P2
     - dosyalar:: motor/yolharitasi/tasi.py, motor/yolharitasi/cli.py, tests/test_tasi.py
+    - kanit:: test 1081/1081 (etkilenen liste + test_tasi, 1086 koşu, 5 atlandı); sonraki cli.py değişken adı düzeltmesinden sonra test 21/21 (test_tasi, test_cli_esleme); ruff ve mypy temiz. Taşıma komutu yeni modülde; olay ve dış bağ yeniden yazımı MOT-DZN-1b, o zamana dek dışarıdan bağlı açık madde ya da açık sorun varsa taşıma reddedilir.
   - [ ] **1b** Bağları yeniden yazma ve olay [id:: mot-dzn-1b] [dependsOn:: mot-dzn-1a] ^mot-dzn-1b
     - kaynak:: [[F-0063 Düzen her madde yerli yerinde (taşıma, sıra, gereklilik)]]
     - efor:: sonnet-medium

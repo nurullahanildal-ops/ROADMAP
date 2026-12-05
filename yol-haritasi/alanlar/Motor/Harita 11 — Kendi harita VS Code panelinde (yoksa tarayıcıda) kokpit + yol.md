@@ -64,7 +64,7 @@ kod: MOT-HRT
   - kaynak:: [[F-0064 Canlı koşu paneli her ajanın işi, modeli, aşaması ve zaman çizelgesi]]
   - dosyalar:: motor/yolharitasi/yuva.py, motor/yolharitasi/kos.py, tests/test_kos_canli_yuva.py
   - efor:: sonnet-medium
-  - [ ] **48a** Yuva adım halkası [id:: mot-hrt-48a] ^mot-hrt-48a
+  - [/] **48a** Yuva adım halkası [id:: mot-hrt-48a] ^mot-hrt-48a
     - kaynak:: [[F-0064 Canlı koşu paneli her ajanın işi, modeli, aşaması ve zaman çizelgesi]]
     - efor:: sonnet-medium
     - oncelik:: P2

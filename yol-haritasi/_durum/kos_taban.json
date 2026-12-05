@@ -809,18 +809,6 @@
 "yol-haritasi/alanlar/Motor/Başlangıç hattı 20 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak.md": "b2a42e0e2602dbdfee30f7fa44f850fa641e985a",
 "yol-haritasi/alanlar/Motor/Plan yürütücü 20 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma.md": "8a1ae713e9e69afdeb0b0f83095954997fbe99a4"
 },
-"mot-dzn-1a": {
-"yol-haritasi/Roadmap.md": "1d33fe7d632a678c42dee900e80a2b862c562aea",
-"yol-haritasi/SIMDI.md": "0aef6ee4210313dcf65f6407daf778d6bf903d16",
-"yol-haritasi/_durum/Harita.html": "71cf15097e2c2c541624f6cf381ad8c4ca59eb66",
-"yol-haritasi/_durum/kos_taban.json": "5fd2488e492f235fd0ef57eec70114ed94060bd0",
-"yol-haritasi/_durum/limit.json": "4b427eba4c9a9344d03f6a6f2ac7fd41ce9b6e44",
-"yol-haritasi/_durum/olaylar.jsonl": "658f0cb5808d7dd3cd9622f7689bde34da8806b5",
-"yol-haritasi/alanlar/Motor/Düzen — her madde yerli yerinde.md": "ab572cfd69097e454e5e9a891e53f324c65ff35b",
-"yol-haritasi/alanlar/Motor/Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu.md": "c90415b0e507f59492a09021e806a1d3f090c407",
-"yol-haritasi/alanlar/Motor/Plan yürütücü 21 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma.md": "0dcf5ce0a64fe5e1aec4200137be38d32cfffb13",
-"yol-haritasi/sorunlar/S-0080 Dal ana oturumda kapanmadan birleşip laptopta gerç.md": "?9689bb7e7bad112c0f7261e580aaa8c3e1b24a66"
-},
 "mot-ekp-1b": {
 "yol-haritasi/Roadmap.md": "cd46995d455b16d147939e6f9c97a2ec2350933b",
 "yol-haritasi/SIMDI.md": "52b833c75b1a909ad4842b8e8208d984fc4e6803",
@@ -831,5 +819,12 @@
 "yol-haritasi/alanlar/Motor/Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu.md": "0874da0b8b91c520183fcc8b5f823d9b363bb815",
 "yol-haritasi/alanlar/Motor/Plan yürütücü 21 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma.md": "010507a26e7ae3480ee80d8f5c8999edfe415ae8",
 "yol-haritasi/sorunlar/S-0081 yh kos teşhis (dış) Kod hazır, 10 test geçiyor, da.md": "?0db58612015bd22f500d47472260c3e7bdbc1094"
+},
+"mot-hrt-48a": {
+"yol-haritasi/00 Proje Tanıtımı.md": "c0b43e143a270b36ff01ebca01a15714dd0a6d8c",
+"yol-haritasi/SIMDI.md": "f0dc8b19283204b9fc074a0dc6a88bb36e39007e",
+"yol-haritasi/_durum/Harita.html": "55b98c5549bfdccb7818542ef50f64df592f695a",
+"yol-haritasi/_durum/olaylar.jsonl": "a21d8a38ae3c9ddab4f3ceddeb22c47098412185",
+"yol-haritasi/alanlar/Motor/Harita 11 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol.md": "d7ddc2731d3642cbca3beff23dc243da52f8ad1c"
 }
 }
