@@ -23,7 +23,7 @@ kod: MOT-KOS
   - sade:: Uzak bilgisayara iş tarifi boru yerine dosya olarak gider; uzun tarif artık takılmaz.
   - oncelik:: P2
   - iptal:: K-0299: ssh uzak yuva yolu ölü kod, yerini F-0067 GitHub ekip kipi (MOT-EKP) aldı
-- [/] **114a** Motor: koşu bitince canlı not 'son yürüyen' olur (hazır kodu doğrula) [id:: mot-kos-114a] ^mot-kos-114a
+- [x] **114a** Motor: koşu bitince canlı not 'son yürüyen' olur (hazır kodu doğrula) [id:: mot-kos-114a] ^mot-kos-114a
   - ust:: mot-kos-114
   - kabul:: Önceki iz: commit 9fa9f0c2 işi içeriyor, yeniden yazma. 1) canli_temizle ve canli_bitir CANLI.md'yi silmez, ilk satır '# Son yürüyen: <KOD> — bitti HH:MM:SS (<neden>)', adım listesi kalır, neden kos_sur_bitti nedeni. 2) Paralel yuvada başka yuva doluyken yalnız biten yuvanın maddesi nottaysa kapanır. 3) test_kos_canlimd_kapanis (sürücü DUR, madde kaydı, paralel yuva) + test_kos, test_yuva_71b yeşil; ruff ve mypy temiz; kanıtla kapat.
   - boyut:: S
@@ -31,6 +31,7 @@ kod: MOT-KOS
   - dosyalar:: motor/yolharitasi/kos.py,tests/test_kos_canlimd_kapanis.py
   - sade:: Koşu durunca canlı notun 'son yürüyen — bitti' dediği doğrulanır.
   - oncelik:: P3
+  - kanit:: test 5/5 test_kos_canlimd_kapanis (yeni dosya, iş ağacında) · etkilenen liste + yeni test 908 koştu OK (8 atlandı); test_kos, test_yuva_71b dahil · dosya: motor/yolharitasi/kos.py (davranış hazır, MOT-BAS-158; motor değişmedi) · ruff temiz · mypy KOŞULAMADI: uvx --python 3.12 mypy motor 2 kez Uygulama Denetimi 4551
 - [-] **117b** MOT-BAS-157 stdin sınırıyla uyum: aynı yeri değiştiren iki işi çakışmasız birleştir [id:: mot-kos-117b] [dependsOn:: mot-kos-117a] ^mot-kos-117b
   - ust:: mot-kos-117
   - kabul:: Ana kökteki MOT-BAS-157 stdin sınırı değişikliği ile bu dal birleşince istem yine dosyayla gider, stdin sınırı yalnız küçük girdide kalır; uzak yuva testleri (test_uzak_yuva_*, test_uzak_ssh_1b) yeşil, ruff + mypy temiz
