@@ -1,14 +1,14 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %95 (876 / 918 yaprak) · güncellendi 2026-12-05T08:08:00+03:00
+yol-haritasi · %95 (877 / 918 yaprak) · güncellendi 2026-12-05T08:09:00+03:00
 
-▶ **[[Çok proje 2#^mot-prj-13|MOT-PRJ-13]]** yh proje tara / ekle komutlarını belgele (TASARIM §14, skill kural 11, komut listesi) · yapılıyor
-  Motor › Çok proje (2. parça) › 13
+▶ **[[Eklenti ve kurulum 2 — Claude Code eklentisi ve komutlar kolayca kurulur, güncel kalır#^ekl-kur-8a|EKL-KUR-8a]]** Güncelle · yapılıyor
+  Eklenti › Eklenti ve kurulum (2. parça) › 8 › 8a
 
 ## Sırada
 
-1. [[Çok proje 2#^mot-prj-13|MOT-PRJ-13]] yh proje tara / ekle komutlarını belgele (TASARIM §14, skill kural 11, komut listesi)
+1. [[Eklenti ve kurulum 2 — Claude Code eklentisi ve komutlar kolayca kurulur, güncel kalır#^ekl-kur-8a|EKL-KUR-8a]] Güncelle
 2. [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-1b|MOT-DVR-1b]] Araç adayı
 3. [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-4a|MOT-DVR-4a]] Yan etki listesi
 4. [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-5a|MOT-DVR-5a]] Uçtan uca
@@ -47,4 +47,4 @@ yol-haritasi · %95 (876 / 918 yaprak) · güncellendi 2026-12-05T08:08:00+03:00
 - [[S-0086 Tam takım kırık 4 test düştü (54873a2e)]] (hata)
 - [[S-0088 yh kos teşhis (bağımlılık) MOT-KOS-119 kodu kendi]] (engel)
 
-Biten / iptal yaprak: 891
+Biten / iptal yaprak: 892

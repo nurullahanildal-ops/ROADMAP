@@ -29,7 +29,7 @@ kod: MOT-PRJ
     - oneri:: Şimdi yap
     - karar:: K-0293
     - kanit:: test 14/14 tests/test_proje (8 yeni: tara salt okur/gizli atlar/bozuk ayar durdurmaz, ekle göreli-mutlak kök, takma, tırnak kaçışı, motora yazmaz, kurulu olmayana yazmaz, çift kök/ad/sürücü/yok klasör reddi, CLI tara/ekle/--json) · paket listesi 1063 test: 1062 OK, tek hata tests.test_kos_hedef iş ağacı tabanında yok (ana dalda MOT-PRJ-5a ile gelmiş) · dosya: motor/yolharitasi/proje.py motor/yolharitasi/cli.py tests/test_proje.py · ruff temiz, mypy 150 dosya temiz · komut adı yh motor ekle yerine yh proje ekle; belge işi MOT-PRJ-13
-    - bulunan:: 0/1
+    - bulunan:: 1/1
 - [x] **2** Hedefe yönlendirme [id:: mot-prj-2] [dependsOn:: mot-prj-1a] ^mot-prj-2
   - kaynak:: [[F-0062 Çoklu proje sürücü projenin MOTORLAR dalı]]
   - dosyalar:: motor/yolharitasi/proje.py, motor/yolharitasi/fikir.py, motor/yolharitasi/devir.py, skills/yh/, commands/, docs/TASARIM.md, tests/test_proje_yonlendir.py
