@@ -1,22 +1,22 @@
 """Taşıma çekirdeği (F-0063, MOT-DZN-1a): madde ya da dalı kaynaktan keser, hedef alanda yeni kimlikle yazar.
 
 Kaynakta her taşınan maddenin yerinde yönlendirme satırı kalır: `[-]` ve `tasindi:: <proje>:<yeni kod>` (K-0289). Eski
-kimlik çözülmeye devam eder, numarası yeniden kullanılmaz. Dalın kendi içindeki `dependsOn` bağları yeni kimliklere
-yazılır. Dışarıdan gelen bağlar henüz yeniden yazılmaz (MOT-DZN-1b): açık bir madde ya da açık sorun dala bağlıysa
-taşıma reddedilir, hiçbir şey yazılmaz.
+kimlik çözülmeye devam eder, numarası yeniden kullanılmaz. Haritadaki bağlar (`dependsOn`, `bulundu::`, `kaynak::`, ön
+bilgideki madde alanları, blok ref'ler) yeni kimliklere yazılır (MOT-DZN-1b). Taşıma `tasi` olayı yazar; sonunda
+`yh dogrula` taşımadan öncekinden çok hata verirse bütün notlar eski haline döner.
 """
 
 from __future__ import annotations
 
 import re
 from dataclasses import dataclass, replace
+from pathlib import Path
 
 from . import islem, olay
 from .ayar import Ayar
 from .bicim import (
     ALAN_SATIRI_RE,
     BAGIMLI_RE,
-    BITMIS,
     BLOK_RE,
     GOREV_RE,
     KIMLIK_RE,
@@ -24,12 +24,18 @@ from .bicim import (
     Not,
     girinti_olc,
     kutu_degistir,
+    metin_oku,
     not_yaz,
+    on_bilgi,
 )
+from .dogrula import dogrula
 from .harita import Harita
 from .hata import YhHata
 
 _NUMARA = re.compile(r"\*\*[0-9][0-9a-z-]*\*\*\s*")
+_BLOK_REF = re.compile(r"\[\[(?P<not>[^\]\[|#]*)#\^(?P<id>[A-Za-z0-9-]+)(?P<takma>\|[^\]\[]*)?\]\]")
+_BAG_SATIRI = re.compile(r"^(?P<bas>[ \t]*[-*] (?:bulundu|kaynak):: *)(?P<deger>[A-Za-z0-9-]+)(?P<son>\s*)$")
+_ON_BAG = re.compile(r"^(?P<bas>(?:madde|cozum|dugum|bulundu|kaynak): *)(?P<deger>[A-Za-z0-9-]+)(?P<son>\s*)$")
 
 
 @dataclass
@@ -62,19 +68,12 @@ def _dal(m: Madde) -> list[Madde]:
     return sonuc
 
 
-def _denetle(h: Harita, dal: list[Madde]) -> None:
-    ids = {m.id for m in dal}
+def _denetle(dal: list[Madde]) -> None:
     for m in dal:
         if not m.id_satirda:
             raise YhHata(f"`[id:: …]` olmayan madde taşınamaz: {m.baslik[:40]} (yh dogrula)")
         if m.kutu == "/":
             raise YhHata(f"{m.kod} yapılıyor [/]: önce bitir ya da bırak")
-    bagli = sorted(x.kod for x in h.maddeler.values() if x.id not in ids and h.etkin(x) not in BITMIS and ids & set(x.bagimli))
-    if bagli:
-        raise YhHata(f"dışarıdan bağlı açık madde var: {', '.join(bagli)} (bağ yeniden yazımı MOT-DZN-1b)")
-    sorunlar = sorted(s.id for s in h.sorunlar.values() if s.durum == "acik" and (s.madde in ids or s.cozum in ids))
-    if sorunlar:
-        raise YhHata(f"dala bağlı açık sorun var: {', '.join(sorunlar)} (bağ yeniden yazımı MOT-DZN-1b)")
 
 
 def _yeni_kimlikler(ayar: Ayar, h: Harita, hedef: Not, dal: list[Madde]) -> dict[str, Madde]:
@@ -157,14 +156,99 @@ def _yonlendirme_satirlari(m: Madde, proje: str, yeni_kod: str) -> list[str]:
     return satirlar
 
 
+def _bicimli(eski_yazim: str, yeni_id: str) -> str:
+    """Eski bağ küçük harfli kimlikse yeni kimlik, değilse yeni kod (`BE-SES-6a`)."""
+    if eski_yazim == eski_yazim.lower():
+        return yeni_id
+    alan, _, numara = yeni_id.rpartition("-")
+    return f"{alan.upper()}-{numara}"
+
+
+def _bag_satiri(s: str, on: bool, eslesme: dict[str, str], notlar: dict[str, str]) -> str:
+    """Bir satırdaki eski kimlik bağlarını yeniye çevirir. `on`: satır ön bilgide. Düz metindeki kod anmaları kalır."""
+
+    def kimlik(d: str) -> str:
+        yeni = eslesme.get(d.lower())
+        if yeni is None:
+            return d
+        return _bicimli(d, yeni)
+
+    def bagimli(d: re.Match[str]) -> str:
+        ids = [x.strip() for x in d["deger"].split(",") if x.strip()]
+        if not any(x.lower() in eslesme for x in ids):
+            return d[0]
+        return f"[dependsOn:: {', '.join(kimlik(x) for x in ids)}]"
+
+    def ref(r: re.Match[str]) -> str:
+        eski = r["id"].lower()
+        if eski not in eslesme:
+            return r[0]
+        takma = r["takma"] or ""
+        if takma[1:].strip().lower() == eski:
+            takma = "|" + _bicimli(takma[1:].strip(), eslesme[eski])
+        return f"[[{notlar[eski]}#^{eslesme[eski]}{takma}]]"
+
+    s = _BLOK_REF.sub(ref, s)
+    if b := (_ON_BAG if on else _BAG_SATIRI).match(s):
+        s = b["bas"] + kimlik(b["deger"]) + b["son"]
+    if not on and GOREV_RE.match(s):
+        s = BAGIMLI_RE.sub(bagimli, s)
+    return s
+
+
+def _harita_notlari(ayar: Ayar) -> list[Path]:
+    return sorted(y for y in ayar.harita.rglob("*.md") if y.relative_to(ayar.harita).parts[0] != "_durum")
+
+
+def _baglari_yaz(ayar: Ayar, eslesme: dict[str, str], notlar: dict[str, str], yaz: bool) -> list[str]:
+    """Bütün haritada bağları yeniden yazar. Dönen: değişen (ya da `yaz` değilse değişecek) satırlar."""
+    degisen: list[str] = []
+    for yol in _harita_notlari(ayar):
+        satirlar = metin_oku(yol)[0]
+        govde = on_bilgi(satirlar)[1]
+        yeni = [_bag_satiri(s, i < govde, eslesme, notlar) for i, s in enumerate(satirlar)]
+        fark = [i for i, (e, y) in enumerate(zip(satirlar, yeni, strict=True)) if e != y]
+        if not fark:
+            continue
+        degisen.extend(f"bağ: {yol.relative_to(ayar.harita).as_posix()}:{i + 1}" for i in fark)
+        if yaz:
+            not_yaz(yol, yeni)
+    return degisen
+
+
+def _hatalar(ayar: Ayar) -> list[str]:
+    return [str(b) for b in dogrula(ayar) if b.seviye == "hata"]
+
+
+def _geri_al(ayar: Ayar, yedek: dict[Path, bytes]) -> None:
+    for yol in _harita_notlari(ayar):
+        if yol not in yedek:
+            yol.unlink()  # taşımanın açtığı devam notu
+    for yol, ham in yedek.items():
+        if not yol.is_file() or yol.read_bytes() != ham:
+            yol.write_bytes(ham)
+
+
 def tasi(ayar: Ayar, kimlik: str, hedef: str, sim: bool = False) -> Tasima:
     """`kimlik` maddesini (altıyla) `hedef` alanına yeni kimlikle taşır. `sim`: hiçbir dosyaya yazmaz."""
     alan = _hedef_alani(ayar, hedef)
     if sim:
         return _tasi(ayar, kimlik, alan, yaz=False)
     with olay.Kilit(ayar.durum_dizini):
-        sonuc = _tasi(ayar, kimlik, alan, yaz=True)
-        islem._ustleri_kapat(ayar, next(iter(sonuc.eslesme)))
+        once = _hatalar(ayar)
+        yedek = {y: y.read_bytes() for y in _harita_notlari(ayar)}
+        try:
+            sonuc = _tasi(ayar, kimlik, alan, yaz=True)
+            sonra = _hatalar(ayar)
+            if len(sonra) > len(once):
+                yeni = "; ".join([h for h in sonra if h not in once][:3])
+                raise YhHata(f"taşıma geri alındı, `yh dogrula` temiz değil: {yeni}")
+        except BaseException:
+            _geri_al(ayar, yedek)
+            raise
+        eski = next(iter(sonuc.eslesme))
+        islem._olay(ayar, "tasi", id=eski, yeni=sonuc.eslesme[eski], eslesme=sonuc.eslesme)
+        islem._ustleri_kapat(ayar, eski)
         return sonuc
 
 
@@ -179,7 +263,7 @@ def _tasi(ayar: Ayar, kimlik: str, alan: str, yaz: bool) -> Tasima:
     if yonlendirme_mi(kok):
         raise YhHata(f"{kok.kod} zaten taşınmış: {kok.deger('tasindi')}")
     dal = _dal(kok)
-    _denetle(h, dal)
+    _denetle(dal)
     yeni = _yeni_kimlikler(ayar, h, n, dal)
     blok = _hedef_blogu(dal, yeni)
 
@@ -193,8 +277,11 @@ def _tasi(ayar: Ayar, kimlik: str, alan: str, yaz: bool) -> Tasima:
     kodlar = {m.id: n.kod.upper() + yeni[m.id].id[len(n.kod) :] for m in dal}
     metin = [f"{m.kod} -> {kodlar[m.id]} [{m.kutu}] {m.baslik}" for m in dal]
     metin.append(f"hedef: {n.kod} ({n.yol.name}); kaynakta {len(dal)} yönlendirme satırı kalır")
-    sonuc = Tasima({m.id: yeni[m.id].id for m in dal}, metin, n)
+    eslesme = {m.id: yeni[m.id].id for m in dal}
+    notlar = dict.fromkeys(eslesme, n.yol.stem)
+    sonuc = Tasima(eslesme, metin, n)
     if not yaz:
+        metin.extend(_baglari_yaz(ayar, eslesme, notlar, yaz=False))
         return sonuc
 
     # Kaynak değişiklikleri satır numaraları kaymadan önce hesaplanır; önce hedef yazılır (yarıda kalırsa kayıp olmaz).
@@ -213,4 +300,5 @@ def _tasi(ayar: Ayar, kimlik: str, alan: str, yaz: bool) -> Tasima:
         for j in sorted(satir_isi, reverse=True):
             kaynak.satirlar[j : j + 1] = satir_isi[j]
         not_yaz(kaynak.yol, kaynak.satirlar)
+    metin.extend(_baglari_yaz(ayar, eslesme, notlar, yaz=True))
     return sonuc
