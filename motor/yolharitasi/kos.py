@@ -3125,6 +3125,7 @@ def _sur(
     olay.yaz(ayar.durum_dizini, "kos_sur_basla", kip=kip)  # yh yapilanlar aralığı (MOT-GOR-4a)
     sonuc = _dur("azami tur doldu")
     tekrar: dict[str, tuple[str, str]] = {}
+    ekip_beklenen = 0.0
     dal = gece_dali(ayar, saat) if dal_ac else None
     canli_surucu(ayar, os.getpid(), saat, kip)
     ilk_iz = iz()
@@ -3158,6 +3159,13 @@ def _sur(
             sonuc = _dur("dur isteği (kişi döndü)")
             break
         p = sonraki(ayar, gozetimsiz=True, saat=saat, baglam_denetle=False)
+        # öbür makine zinciri tutuyorsa gece koşusu çıkmaz, bekleyip yeniden seçer (tur saymaz, en çok 12 saat)
+        while p.startswith("DUR") and bekle and ekip_beklenen < EKIP_BEKLE_AZAMI_SN and ekip_bekler_mi(ayar, p):
+            if isaret.exists() and _kisi_isareti(isaret):
+                break
+            ekip_bekle(ayar, p, uyku)
+            ekip_beklenen += EKIP_BEKLE_SN
+            p = sonraki(ayar, gozetimsiz=True, saat=saat, baglam_denetle=False)
         if p.startswith("DUR limit") and bekle and (d := limit_doldu(ayar, saat())) and d[1]:
             _limit_bekle(ayar, d, uyku, saat)  # kayıt yok: madde [/] kalır, sıfırlanınca ilk o sürer
             continue
@@ -3468,6 +3476,36 @@ def _devir_karti(ayar: Ayar) -> None:
 
     with contextlib.suppress(Exception):  # kart yazılamasa da sürücü durumu kaybolmasın
         devir.kart(ayar)
+
+
+EKIP_BEKLE_SN = 300
+EKIP_BEKLE_AZAMI_SN = 12 * 3600
+
+
+def ekip_bekler_mi(ayar: Ayar, p: str) -> bool:
+    """Gece kipinde öbür makineyi beklemek doğru mu (kişi isteği 2026-12-06: iki makine aynı zinciri dönüşümlü sürer):
+    seçim başka makinenin sahipliğine takıldı ya da hazır iş yok ama başka makine canlı bir işi tutuyor."""
+    if "başka makinede sahipli" in p:
+        return True
+    if not p.startswith("DUR sırada hazır madde yok"):
+        return False
+    from . import ekip, ekip_kos
+
+    if not ekip_kos.rol(ayar.kok):
+        return False
+    try:
+        liste = ekip.liste(ayar.kok)
+    except YhHata:
+        return False
+    biz = ekip.makine_adi(ayar.kok)
+    return any(s.makine != biz and not ekip.bayat(s) for s in liste)
+
+
+def ekip_bekle(ayar: Ayar, p: str, uyku: Callable[[float], None]) -> None:
+    from . import olay
+
+    olay.yaz(ayar.durum_dizini, "kos_ekip_bekle", neden=p[:200], sn=EKIP_BEKLE_SN)
+    uyku(EKIP_BEKLE_SN)
 
 
 def _limit_bekle(ayar: Ayar, dolu: tuple[str, float | None], uyku: Callable[[float], None], saat: Callable[[], float]) -> None:

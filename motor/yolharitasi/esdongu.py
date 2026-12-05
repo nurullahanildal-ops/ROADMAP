@@ -164,6 +164,7 @@ class Dongu:
         self.uyku = uyku
         self.saat = saat
         self.bekle = bekle
+        self.ekip_beklenen = 0.0  # öbür makineyi bekleme toplamı (kos.EKIP_BEKLE_AZAMI_SN tavanı)
         self.oto = oto
         self.gece = gece
         self.dur_var = dur_var
@@ -536,6 +537,17 @@ class Dongu:
                     if d and d[1]:
                         kos._limit_bekle(self.ayar, d, self.uyku, self.saat)
                         continue
+                # öbür makine zinciri tutuyorsa gece koşusu çıkmaz, bekleyip yeniden seçer (en çok 12 saat)
+                if (
+                    son is not None
+                    and son.startswith("DUR")
+                    and self.bekle
+                    and self.ekip_beklenen < kos.EKIP_BEKLE_AZAMI_SN
+                    and kos.ekip_bekler_mi(self.ayar, son)
+                ):
+                    kos.ekip_bekle(self.ayar, son, self.uyku)
+                    self.ekip_beklenen += kos.EKIP_BEKLE_SN
+                    continue
                 return son or sonuc
 
 

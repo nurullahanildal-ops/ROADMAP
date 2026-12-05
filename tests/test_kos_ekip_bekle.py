@@ -1,0 +1,79 @@
+"""Gece koşusu öbür makineyi bekler (kişi isteği 2026-12-06): iki makine aynı zinciri dönüşümlü sürer."""
+
+from __future__ import annotations
+
+import subprocess
+import time
+import unittest
+from unittest import mock
+
+from tests.ornek import KasaTesti
+from yolharitasi import esdongu, kos
+
+SAHIPLI = "DUR EKO-KSF-1a başlatılamaz: MOT-EKP-5a ile aynı dosya (cli.py), MOT-EKP-5a başka makinede sahipli (laptop)"
+
+
+class EkipBekleTest(KasaTesti):
+    def test_sahipli_beklenir_digerleri_beklenmez(self) -> None:
+        self.assertTrue(kos.ekip_bekler_mi(self.ayar, SAHIPLI))
+        self.assertFalse(kos.ekip_bekler_mi(self.ayar, "DUR plan bitti"))
+        self.assertFalse(kos.ekip_bekler_mi(self.ayar, "DUR kişi: 2 soru bekliyor"))
+        # ekip kipi kapalı: hazır iş yoksa beklemek için neden yok
+        self.assertFalse(kos.ekip_bekler_mi(self.ayar, "DUR sırada hazır madde yok (3 açık yaprak)"))
+
+    def _sur(self, cevaplar: list[str], kip: str) -> tuple[str, list[float]]:
+        kalan = list(cevaplar)
+        uykular: list[float] = []
+
+        def sonraki(*_a: object, **_k: object) -> str:
+            return kalan.pop(0) if kalan else "DUR plan bitti"
+
+        with mock.patch.object(kos, "sonraki", side_effect=sonraki):
+            son = kos._sur(self.ayar, calistir=lambda *a: (0, ""), azami=3, uyku=uykular.append, dal_ac=False, kip=kip)
+        return son, uykular
+
+    def test_gece_kipi_sahiplide_bekler_sonra_surer(self) -> None:
+        son, uykular = self._sur([SAHIPLI, SAHIPLI], "gece")
+        self.assertEqual(son, "DUR plan bitti")
+        self.assertEqual(uykular, [kos.EKIP_BEKLE_SN, kos.EKIP_BEKLE_SN])
+
+    def test_kos_kipi_beklemez(self) -> None:
+        son, uykular = self._sur([SAHIPLI], "kos")
+        self.assertEqual(son, SAHIPLI)
+        self.assertEqual(uykular, [])
+
+    def test_bekleme_tavani(self) -> None:
+        with mock.patch.object(kos, "EKIP_BEKLE_AZAMI_SN", 2 * kos.EKIP_BEKLE_SN):
+            son, uykular = self._sur([SAHIPLI] * 5, "gece")
+        self.assertEqual(son, SAHIPLI)
+        self.assertEqual(len(uykular), 2)
+
+
+class EsDonguEkipBekleTest(KasaTesti):
+    def setUp(self) -> None:
+        super().setUp()
+        kok = self.ayar.kok
+        for argv in (["init", "-q", "-b", "main"], ["config", "user.email", "t@t"], ["config", "user.name", "t"]):
+            subprocess.run(["git", "-C", str(kok), *argv], check=True)
+        (kok / ".gitignore").write_text(".yh-is/\n.yh-yuva\n", encoding="utf-8")
+        subprocess.run(["git", "-C", str(kok), "add", "."], check=True)
+        subprocess.run(["git", "-C", str(kok), "commit", "-q", "-m", "ilk"], check=True)
+        self.ayar.ham.setdefault("kos", {})["paralel"] = 2
+
+    def test_paralel_dongu_de_bekler(self) -> None:
+        kalan = [SAHIPLI]
+        uykular: list[float] = []
+
+        def sonraki(*_a: object, **_k: object) -> str:
+            return kalan.pop(0) if kalan else "DUR plan bitti"
+
+        with mock.patch.object(kos, "sonraki", side_effect=sonraki):
+            son = esdongu.surdur(
+                self.ayar, lambda *a: (0, ""), 3, uykular.append, time.time, True, False, True, lambda: False
+            )
+        self.assertEqual(son, "DUR plan bitti")
+        self.assertEqual(uykular.count(kos.EKIP_BEKLE_SN), 1)
+
+
+if __name__ == "__main__":
+    unittest.main()
