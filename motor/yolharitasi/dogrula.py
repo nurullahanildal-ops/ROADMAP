@@ -110,8 +110,18 @@ def dogrula(ayar: Ayar, h: Harita | None = None) -> list[Bulgu]:
             if neden := h.devam_hatasi(m):
                 uyari(my, f"devam bağı kurulmadı: {neden}")
             for d in m.bagimli:
-                if d not in h.maddeler and not ikinci_bag_coz(d):
-                    hata(my, f"bilinmeyen bağımlılık: {d}")
+                if d not in h.maddeler:
+                    coz = ikinci_bag_coz(d)
+                    if not coz:
+                        hata(my, f"bilinmeyen bağımlılık: {d}")
+                    else:
+                        from . import proje as _prj
+                        from .hata import YhHata
+
+                        try:
+                            _prj.hedef_motor(ayar, coz[0])
+                        except YhHata:
+                            uyari(my, f"ikinci bağ projesi çözülemiyor: {coz[0]} ({d})")
             for ad in m.alanlar:
                 if ad not in BILINEN_ALANLAR:
                     uyari(my, f"bilinmeyen alan: {ad}")
