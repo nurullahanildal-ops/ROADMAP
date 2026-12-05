@@ -22,7 +22,6 @@ UZAK_MODULLER = frozenset(
     {
         "motor/yolharitasi/uzak.py",
         "motor/yolharitasi/uzak_ssh.py",
-        "motor/yolharitasi/uzak_yuva.py",
         "motor/yolharitasi/makine.py",
     }
 )

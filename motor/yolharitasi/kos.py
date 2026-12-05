@@ -910,7 +910,7 @@ _OZET_KALIBI = r"^(FAIL: |ERROR: |Ran \d+ tests? in|FAILED|OK( |$))"
 
 def tam_takim_makinesi(ayar: Ayar, sorgu: Callable[..., Any] | None = None) -> tuple[Makine | None, str]:
     """(makine, neden). Ayar yoksa (None, ""). Makine açık değil, ulaşılamıyor ya da yük eşiği aşılmışsa (None, neden)."""
-    from . import makine, uzak_ssh, uzak_yuva
+    from . import makine, uzak, uzak_ssh
 
     ad = str(ayar.ham.get("kos", {}).get("tam_takim_makine") or "").strip()
     if not ad:
@@ -925,7 +925,7 @@ def tam_takim_makinesi(ayar: Ayar, sorgu: Callable[..., Any] | None = None) -> t
         s = sorgu(m, "'YH|son|ok'", dizin=m.cikti)
         if not s.tamam:
             return None, f"{ad} ulaşılamadı: {uzak_ssh.hata_ozeti(s.hata, s.cikti, s.kod)}"
-        if engel := uzak_yuva.yuk_engeli(m, sorgu):
+        if engel := uzak.yuk_engeli(m, sorgu):
             return None, f"{ad} meşgul: {engel}"
     except YhHata as e:
         return None, f"{ad}: {e}"[:200]

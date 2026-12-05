@@ -1248,11 +1248,7 @@ function maddeAciklamaHtml(v, kodu) {
     if (a[x[0]] && a[x[0]].length) bag.push(x[1] + ": " + a[x[0]].map(function (r) { return oku(TUR[x[0]], r, esc(r)); }).join(", "));
   });
   if (bag.length) g += '<p class="sade">' + bag.join(" · ") + "</p>";
-  var mk = ((v.serit || {}).makineler) || [];
-  var sec = mk.length ? '<select class="ikincimakine" title="İşin yapılacağı makine"><option value="">bu makine</option>' + mk.map(function (a) {
-    return '<option value="' + esc(a) + '">' + esc(a) + "</option>";
-  }).join("") + "</select> " : "";
-  if (m.durum !== "x" && m.durum !== "-") g += '<p class="ikinci">' + sec + '<button type="button" class="ikincibaslat" data-kod="' + esc(m.kod) + '" data-vurgu="birincil" title="/yh-kos gibi: maddeyi sıranın önüne alır, koşuyu başlatır; koşu sürüyorsa ilk boş yuvada başlar. Canlı bantta izlenir.">Ajan başlat</button> ' +
+  if (m.durum !== "x" && m.durum !== "-") g += '<p class="ikinci"><button type="button" class="ikincibaslat" data-kod="' + esc(m.kod) + '" data-vurgu="birincil" title="/yh-kos gibi: maddeyi sıranın önüne alır, koşuyu başlatır; koşu sürüyorsa ilk boş yuvada başlar. Canlı bantta izlenir.">Ajan başlat</button> ' +
     '<label class="sade ikincionay" hidden><input type="checkbox" class="ikincionaykutu"> uyarıları gördüm, yine de başlat</label> <span class="ikincidurum sade" data-kod="' + esc(m.kod) + '" role="status"></span></p>';
   g += "<p>" + planDugme(m.kod) + "</p></div>";
   return g;

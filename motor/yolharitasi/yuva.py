@@ -162,30 +162,8 @@ def limit_tavani(ayar: Ayar, tavan: int, simdi: float | None = None, etiket: str
 
 
 def kota_notu(ayar: Ayar, simdi: float | None = None) -> str:
-    """MOT-KOS-104e: açık uzak makinelerin kota durumu; özellik kapalıysa boş. Süre sınırı ve paralel tavanı yerelle
-    ortaktır (K-0261); uzak makine yerel hesaplardan birini kullanıyorsa kota artmaz, ayrı hesabın limiti o hesaptan
-    okunur. Bozuk makine ayarı burada hata vermez (koşu açılışı verir)."""
-    from . import uzak_yuva
-    from .hata import YhHata
-
-    try:
-        makineler = {m.ad: m for m in uzak_yuva.dagit(ayar).values()}
-    except (YhHata, OSError):
-        return ""
-    if not makineler:
-        return ""
-    yerel = {kos.hesap_etiketi(), *(kos._etiket(d.name) for d in kos.hesap_dizinleri(ayar)[0])}
-    t = time.time() if simdi is None else simdi
-    parca = []
-    for ad, m in makineler.items():
-        et = uzak_yuva.hesap_etiketi(m)
-        if not et or et in yerel:
-            parca.append(f"uzak {ad}: aynı hesap, kota artmaz")
-        elif kos.limit_doldu(ayar, t, et):
-            parca.append(f"uzak {ad}: ayrı hesap {et} limiti dolu, yuva yerelde")
-        else:
-            parca.append(f"uzak {ad}: ayrı hesap {et}, limit o hesaptan")
-    return "; ".join(parca)
+    """SSH uzak ajan yuvası kaldırıldı (MOT-EKP-5a); tam takım uzak için `kos.tam_takim_makinesi` yeter."""
+    return ""
 
 
 def genislik_neden(ayar: Ayar) -> tuple[int, str]:

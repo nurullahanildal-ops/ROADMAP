@@ -12,9 +12,6 @@
 - Limit: yeni iş başlamaz, yürüyenler biter, madde `[/]` kalır; bekleme açıksa sıfırlanınca sürer.
 - Sağlık turu (MOT-KOS-96, `denetci.saglik_turu`): koşu başında ve her `[kos] saglik_sn` (varsayılan 300; 0 kapalı)
   saniyede bir; ölü işçi / süresi aşan yuva / kilit artığı / bayat ağaç ve dal temizlenir. Yürüyen işler korunur.
-  Uzakta yürüyen iş varken aralık `[kos] uzak_saglik_sn`e iner (MOT-KOS-121; varsayılan 60, 0: kısalmaz).
-- Uzak yuva (MOT-KOS-104b, `uzak_yuva`): `[kos] makineler` açıksa yuva 2+ ikinci makineye dağılır; iş ağacındaki iş orada
-  yürür, dalı geri çekilir, maddeyi ana makine kapatır. Uzakta başlayamayan iş yerelde yürür.
 Sürücü dışı koşuda (`paralel` = 1) bu modül hiç çağrılmaz."""
 
 from __future__ import annotations
@@ -28,16 +25,14 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from . import ayar as ayar_modulu
-from . import is_agaci, is_birlestir, kos, paralel_sinama, uzak_yuva, yuva
+from . import is_agaci, is_birlestir, kos, paralel_sinama, yuva
 from .ayar import Ayar
 from .bicim import BITMIS, Madde
 from .harita import Harita
-from .makine import Makine
 
 Calistir = Callable[[Ayar, str, str, str, int], tuple[int, str]]
 Saglik = Callable[[Ayar, set[str]], object]
 SAGLIK_SN = 300.0
-UZAK_SAGLIK_SN = 60.0
 
 
 def _saglik_araligi(ayar: Ayar) -> float:
@@ -46,14 +41,6 @@ def _saglik_araligi(ayar: Ayar) -> float:
         return float(ayar.ham.get("kos", {}).get("saglik_sn", SAGLIK_SN))
     except (AttributeError, TypeError, ValueError):
         return SAGLIK_SN
-
-
-def _uzak_saglik_araligi(ayar: Ayar) -> float:
-    """MOT-KOS-121: uzak iş yürürken turlar arası saniye (`[kos] uzak_saglik_sn`); 0 ya da eksi: kısalmaz."""
-    try:
-        return float(ayar.ham.get("kos", {}).get("uzak_saglik_sn", UZAK_SAGLIK_SN))
-    except (AttributeError, TypeError, ValueError):
-        return UZAK_SAGLIK_SN
 
 
 def _saglik(a: Ayar, canli: set[str]) -> object:
@@ -81,7 +68,6 @@ class Is:
     wt: Path | None
     ayar: Ayar
     hesap: str = ""  # MOT-KOS-72c: işçinin hesap etiketi (boş: tek hesap)
-    makine: Makine | None = None  # MOT-KOS-104b: işçinin koştuğu uzak makine (None: yerel)
     oturum: str = ""
 
 
@@ -156,7 +142,6 @@ class Dongu:
         self.ayar = ayar
         self.saglik = saglik
         self.saglik_aralik = _saglik_araligi(ayar)
-        self.uzak_aralik = _uzak_saglik_araligi(ayar)
         self.saglik_son: float | None = None
         self.dosya_ajani = dosya_ajani
         self.calistir = calistir
@@ -170,7 +155,6 @@ class Dongu:
         self.dur_var = dur_var
         self.bildir = bildir
         self.n = yuva.genislik(ayar)
-        self.uzaklar = uzak_yuva.dagit(ayar)  # MOT-KOS-104b: yuva → makine; özellik kapalıyken boş
         self.tekrar: dict[str, tuple[str, str]] = {}
         self.seri: set[str] = set()
         self.cakisan: dict[str, tuple[str, list[str]]] = {}  # MOT-KOS-93a: madde id → (önce commit'leyen kod, ortak yollar)
@@ -185,10 +169,7 @@ class Dongu:
 
         from .hata import YhHata
 
-        uzak = self.uzaklar.get(k)
-        if uzak and uzak.hesap and kos.limit_doldu(self.ayar, self.saat(), uzak_yuva.hesap_etiketi(uzak)):
-            uzak = None  # uzak hesabın limiti dolu: yuva yerelde yürür
-        oturum = yuva.oturum_adi(k, uzak.ad if uzak else "")
+        oturum = yuva.oturum_adi(k, "")
         try:
             with kos._ortam_gecici("CLAUDE_CODE_SESSION_ID", oturum):
                 p = kos.sonraki(self.ayar, gozetimsiz=True, saat=self.saat, baglam_denetle=False)
@@ -224,11 +205,9 @@ class Dongu:
             _bosalt(self.ayar, m.id)
             return "BEKLE seri iş tek başına yürür"
         yer = "sürücü" if wt is None else "iş ağacı"
-        yuva.ac(self.ayar, k, m, model, efor, yer, self.saat, makine=uzak.ad if uzak else "")
+        yuva.ac(self.ayar, k, m, model, efor, yer, self.saat, makine="")
         hd = yuva.hesap_ata(self.ayar, k, self.saat())
         is_ = Is(k, m, model, efor, p, wt, ayar_is, kos._etiket(hd.name) if hd else "", oturum=oturum)
-        if uzak and wt is not None:  # seri iş ana kökte yürür: uzağa gitmez
-            is_.makine, is_.hesap = uzak, uzak_yuva.hesap_etiketi(uzak)
         f = self.havuz.submit(self._isci, is_)
         self.calisan[f] = is_
         self.tur += 1
@@ -253,17 +232,6 @@ class Dongu:
     def _isci(self, is_: Is) -> tuple[int, str]:
         istem = f"[ctx:atla]\n{is_.paket}\n\n{kos.SOZLESME}"
         try:
-            if is_.makine is not None:
-                try:
-                    return uzak_yuva.calistir(
-                        is_.ayar, is_.makine, is_.madde.kod, istem, is_.model, is_.efor, is_.yuva
-                    )
-                except uzak_yuva.UzakHazirDegil as e:  # uzakta hiçbir şey başlamadı: iş yerelde yürür
-                    from . import olay
-
-                    olay.yaz(self.ayar.durum_dizini, "uzak_yerele", id=is_.madde.id, makine=is_.makine.ad, neden=str(e)[:200])
-                    hd = yuva.hesap_al(is_.yuva)
-                    is_.makine, is_.hesap = None, kos._etiket(hd.name) if hd else ""
             return self.calistir(is_.ayar, istem, is_.model, is_.efor, is_.yuva)
         except Exception as e:  # noqa: BLE001 - işçi çökmesi koşuyu düşürmemeli
             return 1, f"işçi hatası: {e}"
@@ -285,8 +253,6 @@ class Dongu:
             )
             yuva.kapat(ayar, is_.yuva, self.saat)  # madde `[/]`, iş ağacı yerinde kalır
             kime = yuva.baska_hesap_var(ayar, is_.hesap, self.saat()) if dolu and is_.hesap else None
-            if not kime and dolu and is_.makine and is_.hesap and not kos.limit_doldu(ayar, self.saat()):
-                kime = "yerel"  # MOT-KOS-104b: yalnız uzak hesap dolu: yuva yerelde sürer
             if kime:  # MOT-KOS-72c: öbür hesap boşta: bekleme yok, madde `[/]` kalır, yuva yeniden dolarken o hesaba geçer
                 olay.yaz(ayar.durum_dizini, "kos_hesap_gecis", kimden=is_.hesap, kime=kime, limit=dolu[0] if dolu else None,
                          yuva=is_.yuva)
@@ -322,9 +288,6 @@ class Dongu:
         from . import koruma, olay
 
         ayar, m = self.ayar, is_.madde
-        uzak_notu = ""
-        if is_.makine is not None and rc == 0:  # MOT-KOS-104b: uzakta yh yok: maddeyi ana makine kapatır
-            uzak_notu = uzak_yuva.madde_kapat(is_.ayar, m.id, cikti, is_.oturum)
         kapandi = Harita.yukle(ayar).etkin(Harita.yukle(ayar).madde(m.id)) in BITMIS
         sinir_notu = ""
         cakisan = self.cakisan.pop(m.id, None)
@@ -362,8 +325,6 @@ class Dongu:
         if agacta and not kos.yazi_kaydi(ayar, m.id):  # MOT-PRJ-14: iş dalda; ana kökteki fark başkasının
             degisen = []
         ozet = kos._ozet(cikti) if rc == 0 else f"claude çıkış {rc}: {kos._ozet(cikti)}"
-        if uzak_notu:
-            ozet = f"{uzak_notu} · {ozet}"
         if sinir_notu:
             ozet = f"{sinir_notu} · {ozet}"
         k = kos.kaydet(ayar, m.id, ozet, kos.kullanim_ayikla(cikti, ayrinti=True), agacta=agacta)
@@ -452,9 +413,7 @@ class Dongu:
 
     # -- sağlık ------------------------------------------------------------------------------------------------------
     def _aralik(self) -> float:
-        """Geçerli sağlık aralığı: uzakta yürüyen iş varsa kısası (MOT-KOS-121). Kapalı tur (<= 0) kapalı kalır."""
-        if self.uzak_aralik > 0 and any(i.makine is not None for i in self.calisan.values()):
-            return min(self.saglik_aralik, self.uzak_aralik)
+        """Geçerli sağlık aralığı. Kapalı tur (<= 0) kapalı kalır."""
         return self.saglik_aralik
 
     def _saglik_turu(self) -> None:

@@ -16,12 +16,13 @@ from __future__ import annotations
 
 import re
 import time
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
 from .hata import YhHata
-from .makine import AD_BICIMI, Makine
+from .makine import AD_BICIMI, Makine, YukEsigi
 
 DAL_ONEKI = "yh/uzak/"
 SON_SATIR = 15
@@ -279,3 +280,75 @@ def test_satiri(m: Makine, komut: str) -> str | None:
         f"uzak test ({m.ad}): yh uzak {m.ad} -- {komut.strip()} "
         "· yalnız commit'lenmiş HEAD gider; yazdığın test commit'siz kalırsa yerelde koş"
     )
+
+
+# --- Yük koruması (tam takım uzak için, `kos.tam_takim_makinesi`) -----------------------------------------------
+
+def _surec_adi(ad: str) -> str:
+    return ad.strip().lower().removesuffix(".exe")
+
+
+def yuk_betigi(e: YukEsigi) -> str:
+    """Yalnız eşiği tanımlı ölçümleri okuyan salt okur uzak betik; son satır `YH|son|ok`."""
+    satir = ["$ErrorActionPreference='Continue'"]
+    if e.surec:
+        satir.append("Get-Process | ForEach-Object { 'YH|surec|' + $_.ProcessName } | Sort-Object -Unique")
+    if e.gpu_sicaklik is not None:
+        satir.append(
+            "try{$g=& nvidia-smi --query-gpu=temperature.gpu --format=csv,noheader,nounits 2>$null;"
+            "if($LASTEXITCODE -eq 0){$g | ForEach-Object { 'YH|gpu|' + $_ }}}catch{}"
+        )
+    if e.pil_alti is not None:
+        satir.append(
+            "try{$b=@(Get-CimInstance Win32_Battery -ErrorAction Stop);if($b.Count -eq 0){'YH|pil|yok'}"
+            "else{$b | ForEach-Object { 'YH|pil|' + $_.EstimatedChargeRemaining }}}catch{}"
+        )
+    satir.append("'YH|son|ok'")
+    return "\n".join(satir)
+
+
+def yuk_karari(e: YukEsigi, cikti: str) -> str:
+    """`yuk_betigi` çıktısından karar. Dönüş: makine meşgulse neden (boş: iş gidebilir)."""
+    olcum: dict[str, list[str]] = {}
+    for s in cikti.splitlines():
+        p = s.strip().split("|", 2)
+        if len(p) == 3 and p[0] == "YH":
+            olcum.setdefault(p[1], []).append(p[2].strip())
+    if "son" not in olcum:
+        return "yük ölçümü tamamlanmadı"
+    if e.surec:
+        kosan = {_surec_adi(x) for x in olcum.get("surec", [])}
+        if not kosan:
+            return "süreç listesi okunamadı"
+        if var := [x for x in e.surec if _surec_adi(x) in kosan]:
+            return f"süreç koşuyor: {', '.join(var)}"
+    if e.gpu_sicaklik is not None:
+        isi = [int(x) for x in olcum.get("gpu", []) if x.isdigit()]
+        if not isi:
+            return "GPU sıcaklığı okunamadı"
+        if max(isi) > e.gpu_sicaklik:
+            return f"GPU sıcaklığı {max(isi)} °C > {e.gpu_sicaklik} °C"
+    if e.pil_alti is not None:
+        ham = olcum.get("pil", [])
+        if ham != ["yok"]:
+            pil = [int(x) for x in ham if x.isdigit()]
+            if not pil:
+                return "pil durumu okunamadı"
+            if min(pil) < e.pil_alti:
+                return f"pil %{min(pil)} < %{e.pil_alti}"
+    return ""
+
+
+def yuk_engeli(m: Makine, calistir: Callable[..., Any] | None = None) -> str:
+    """Yük koruması: eşik yoksa uzağa hiç sorulmaz."""
+    from . import uzak_ssh
+
+    if m.yuk == YukEsigi():
+        return ""
+    try:
+        s = (calistir or uzak_ssh.calistir)(m, yuk_betigi(m.yuk), dizin=m.cikti or None)
+    except YhHata as e:
+        return f"yük ölçülemedi: {e}"
+    if not s.tamam:
+        return f"yük ölçülemedi: {(s.hata or s.cikti or f'kod {s.kod}')[-160:]}"
+    return yuk_karari(m.yuk, s.cikti)
