@@ -36,12 +36,13 @@ def _tirnak(yol: str) -> str:
 def kopyala_komutu(kaynak: str | Path, hedef: str | Path) -> str:
     """Kişiye verilecek PowerShell komutu: hedef klasörü aç, kopyala, varlığını göster.
 
-    Satırlar `;` yerine ayrı satır: kişi bloğu olduğu gibi yapıştırır. Son satır `Test-Path` `True` yazmalı.
+    Tek satır, adımlar `;` ile: soru alanı (`soru::`) tek satırlıktır, çok satırlı komut alandan taşar ve panelde
+    görünmez (EKL-KUR-11). Son adım `Test-Path` `True` yazmalı.
     """
     k = windows_yolu(kaynak)
     h = windows_yolu(hedef)
     klasor = str(PureWindowsPath(h).parent)
-    return "\n".join(
+    return "; ".join(
         (
             f"New-Item -ItemType Directory -Force {_tirnak(klasor)} | Out-Null",
             f"Copy-Item -Force {_tirnak(k)} {_tirnak(h)}",
