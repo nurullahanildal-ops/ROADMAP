@@ -85,3 +85,4 @@
 - [[Koşu yazma sınırı ana kökteki yabancı değişikliği maddeye ya]] — İş ağacında yürüyen madde kapanırken kos_genislet 37 konu dışı dosyayı dosyalar 
 - [[Tam takımda kendi haritası testi motor kaynaklı geçici durum]] — test_kendi_haritasi_temiz yalnız tam takım kopyasında düştü, sonra geçti: üst ma
 - [[Bayat canlı not kenar panelde son yürüyen göstermiyor]] — Koşu durunca ya da kos_canli.json bayatlayınca kenar kokpit yalnız 'Koşu çalışmı
+- [[uvx mypy Uygulama Denetimine takılırsa modül olarak çalıştır]] — uvx --python 3.12 mypy motor: Failed to spawn, os error 4551

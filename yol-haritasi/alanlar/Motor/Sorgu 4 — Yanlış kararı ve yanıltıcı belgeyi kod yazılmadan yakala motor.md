@@ -35,7 +35,7 @@ kod: MOT-SRG
   - onay:: kişi 2026-12-03: Evet, yap: Hazır sorgu işi rehberi taslağını geçici klasörden kalıcı y… (panelden, 2026-12-03) (K-0250)
   - oncelik:: P3
   - kanit:: dosya: .claude/skills/mot-srg/SKILL.md taslaktan kopyalandı, cmp aynı, CR 0 · kişi onayı K-0250 · test 194/194 OK (paket listesi 20 dosya) · commit yok, sürücüye
-- [ ] **22** /yh-soru talimatı motorla uyuşmuyor: süzgeç düğümsüz teşhis sorusunu reddediyor, bulgu 'baslik' değil 'ozet' istiyor [id:: mot-srg-22] ^mot-srg-22
+- [/] **22** /yh-soru talimatı motorla uyuşmuyor: süzgeç düğümsüz teşhis sorusunu reddediyor, bulgu 'baslik' değil 'ozet' istiyor [id:: mot-srg-22] ^mot-srg-22
   - kabul:: yh sor --kisiye … --konu teshis düğümsüz SOR/CEVAP döner (suzgec.py:279-285); /yh-soru komut metni bulgu alanını 'ozet' yazar ya da motor 'baslik'ı da kabul eder; test
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/suzgec.py, motor/yolharitasi/sorgu_paket.py

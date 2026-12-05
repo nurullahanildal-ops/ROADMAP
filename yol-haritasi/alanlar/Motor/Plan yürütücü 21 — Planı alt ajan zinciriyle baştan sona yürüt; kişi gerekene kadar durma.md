@@ -35,7 +35,7 @@ kod: MOT-KOS
   - kaynak:: kişi isteği 2026-12-04: laptop denetimi; uzak iş takıldığında 618 / 810 sn boşa gitti, laptopta 40 yetim powershell kaldı, koşu 20:20 ve 20:24'te DUR ile çıktı
   - sade:: Uzak bilgisayarda iş hiç başlamazsa 1,5 dakikada fark edilsin, geride süreç kalmasın.
   - soru:: Dal ana oturumda kapanmadan birleşip laptopta gerçek deneme koşulsun mu?
-  - bulunan:: 0/1
+  - bulunan:: 1/1
   - karar:: K-0303
   - sorun:: S-0080
   - secenek:: Elle birleştir, ana oturum laptopta denesin, sonra kapansın

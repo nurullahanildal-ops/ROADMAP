@@ -68,10 +68,11 @@ kod: MOT-KOS
   - sade:: Bu takılmanın nedeni ve çaresi bir daha düşmemek için not edilir.
   - oncelik:: P3
   - iptal:: K-0299: ssh uzak yuva yolu ölü kod, yerini F-0067 GitHub ekip kipi (MOT-EKP) aldı
-- [/] **121** Uzak yuva varken sağlık turu aralığı kısalsın [id:: mot-kos-121] ^mot-kos-121
+- [x] **121** Uzak yuva varken sağlık turu aralığı kısalsın [id:: mot-kos-121] ^mot-kos-121
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/esdongu.py,tests/test_denetci_uzak_erken.py
   - sade:: Uzakta başlamayan iş ancak beş dakikada bir yapılan denetimde fark ediliyor.
   - kuyruk:: sonra
   - bulundu:: mot-kos-118
   - oncelik:: P3
+  - kanit:: test 6/6 tests/test_denetci_uzak_erken.py · etkilenen 12 modül: 74 test OK (2 atlandı) · dosya: motor/yolharitasi/esdongu.py · ruff ve mypy (154 dosya) temiz

@@ -1,7 +1,7 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %94 (872 / 918 yaprak) · güncellendi 2026-12-05T07:58:27+03:00
+yol-haritasi · %95 (873 / 918 yaprak) · güncellendi 2026-12-05T08:00:13+03:00
 
 ▶ **[[Plan yürütücü 20 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-116|MOT-KOS-116]]** Koşu bitince CANLI.md kapanır, 'Şimdi yürüyen' yazısı kalmaz · yapılıyor
   Motor › Plan yürütücü (20. parça) › 116
@@ -47,4 +47,4 @@ yol-haritasi · %94 (872 / 918 yaprak) · güncellendi 2026-12-05T07:58:27+03:00
 - [[S-0086 Tam takım kırık 4 test düştü (54873a2e)]] (hata)
 - [[S-0088 yh kos teşhis (bağımlılık) MOT-KOS-119 kodu kendi]] (engel)
 
-Biten / iptal yaprak: 887
+Biten / iptal yaprak: 888
