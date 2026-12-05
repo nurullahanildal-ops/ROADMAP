@@ -35,7 +35,7 @@ efor: opus-high
   - oneri:: Şimdi yap
   - karar:: K-0294
   - iptal:: K-0299: ssh uzak yuva yolu ölü kod, yerini F-0067 GitHub ekip kipi (MOT-EKP) aldı
-- [ ] **158** Önlem: Koşu durunca CANLI.md eski kalıyor [id:: mot-bas-158] ^mot-bas-158
+- [/] **158** Önlem: Koşu durunca CANLI.md eski kalıyor [id:: mot-bas-158] ^mot-bas-158
   - oncelik:: P1
   - ders:: Koşu durunca CANLI.md eski kalıyor
   - kaynak:: ders Koşu durunca CANLI.md eski kalıyor

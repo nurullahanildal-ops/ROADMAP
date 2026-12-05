@@ -1,14 +1,14 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %93 (824 / 879 yaprak) · güncellendi 2026-12-05T03:34:08+03:00
+yol-haritasi · %93 (825 / 879 yaprak) · güncellendi 2026-12-05T03:35:41+03:00
 
-▶ **[[Çok proje 2#^mot-prj-9|MOT-PRJ-9]]** Yeni projede varsayılan harita klasörü öteki proje adı sayılıyor · yapılıyor
-  Motor › Çok proje (2. parça) › 9
+▶ **[[Başlangıç hattı 20 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-158|MOT-BAS-158]]** Önlem: Koşu durunca CANLI.md eski kalıyor · yapılıyor
+  Motor › Başlangıç hattı (20. parça) › 158
 
 ## Sırada
 
-1. [[Çok proje 2#^mot-prj-9|MOT-PRJ-9]] Yeni projede varsayılan harita klasörü öteki proje adı sayılıyor
+1. [[Plan yürütücü 21 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-118|MOT-KOS-118]] Uzak iş hiç başlamadıysa sağlık 90 sn'de düşürsün ve uzakta kalan süreci kapatsın
 2. [[Başlangıç hattı 20 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-158|MOT-BAS-158]] Önlem: Koşu durunca CANLI.md eski kalıyor
 3. [[Başlangıç hattı 20 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-159|MOT-BAS-159]] Önlem: Testler TEMP'i yh-örnek klasörleriyle doldurdu
 4. [[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-1a|MOT-EKP-1a]] Al / bırak / listele
@@ -19,8 +19,4 @@ yol-haritasi · %93 (824 / 879 yaprak) · güncellendi 2026-12-05T03:34:08+03:00
 9. [[Başlangıç hattı 20 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-155|MOT-BAS-155]] Önlem: Skill önerisi maddesi .claude yazımında kişiye bağlı
 10. [[Plan yürütücü 21 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-119|MOT-KOS-119]] Sürücünün tam test takımı uzak makinede koşsun; ana makinenin işlemcisi ajanlara kalsın
 
-## Kişi kararı bekliyor
-
-- [[Plan yürütücü 21 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-118|MOT-KOS-118]] Uzak iş erken düşürme kodu hazır, testler geçti. Kapanmak için laptopta gerçek deneme gerekiyor; nasıl doğrulansın?
-
-Biten / iptal yaprak: 839
+Biten / iptal yaprak: 840

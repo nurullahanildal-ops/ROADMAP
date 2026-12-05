@@ -108,7 +108,7 @@ kod: MOT-PRJ
     - karar:: K-0286
     - onay:: kişi 2026-12-04: Evet, yap: İki projede uçtan uca deneme (panelden, 2026-12-04) (K-0286)
     - kanit:: dosya: yol-haritasi/rapor/cok-proje-deneme.md; iki yeni projede (sürücü+motor) proje liste/coz, fikir --motor, motor_fikir izi, devir, uret motorlar bloğu, panel node ile gerçek JSON: hepsi tamam; motor salt okunur (sha1 aynı). Bulgular MOT-PRJ-9/10/11 açıldı. test 4 modül OK
-    - bulunan:: 2/3
+    - bulunan:: 3/3
 - [x] **7** Çözüm: Skill önerisi: «mot-prj» iş türü tekrarlıyor [id:: mot-prj-7] ^mot-prj-7
   - oncelik:: P2
   - sorun:: S-0075

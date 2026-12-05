@@ -809,14 +809,6 @@
 "yol-haritasi/alanlar/Motor/Başlangıç hattı 20 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak.md": "b2a42e0e2602dbdfee30f7fa44f850fa641e985a",
 "yol-haritasi/alanlar/Motor/Plan yürütücü 20 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma.md": "8a1ae713e9e69afdeb0b0f83095954997fbe99a4"
 },
-"mot-prj-9": {
-"yol-haritasi/00 Proje Tanıtımı.md": "c0b43e143a270b36ff01ebca01a15714dd0a6d8c",
-"yol-haritasi/Roadmap.md": "6a489a9d3fe017406911a149e4480f6eed5d7e5c",
-"yol-haritasi/SIMDI.md": "81c44f7f555035d4b434223b6f21ef88c1db382b",
-"yol-haritasi/_durum/Harita.html": "0ab0b0a0af9f460ef1ce3a08fbecb35f34a92028",
-"yol-haritasi/_durum/olaylar.jsonl": "13e88892fd81c63b404eab1805ceb45d1b914b11",
-"yol-haritasi/alanlar/Motor/Çok proje 2.md": "1cc6ebf7b7b4eef8c854697e659b97e695b45543"
-},
 "mot-bas-158": {
 "yol-haritasi/00 Proje Tanıtımı.md": "c0b43e143a270b36ff01ebca01a15714dd0a6d8c",
 "yol-haritasi/Bitiş.md": "2df2bf75d23e13c29b504bb9892a192db288074e",
@@ -827,5 +819,14 @@
 "yol-haritasi/alanlar/Motor/Başlangıç hattı 20 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak.md": "bdd816166c5cc0b81bddc2592b2554aa67394bab",
 "yol-haritasi/hafiza/00_INDEX.md": "bf726b3ca8cafdace8873393bbba155eb2843955",
 "yol-haritasi/hafiza/Koşu yazma sınırı ana kökteki yabancı değişikliği maddeye ya.md": "?e6547c2b9b2d2a018fe0ed5be1afb0859285dd88"
+},
+"mot-kos-118": {
+"yol-haritasi/Roadmap.md": "74df60363847d71c0fd5f6b1a5adc024d936551e",
+"yol-haritasi/SIMDI.md": "b8cf2ee5987394cece2d9f52ae773583249d725a",
+"yol-haritasi/_durum/Harita.html": "8266bcb1911cff09a0a32522b3fa09490293c3fb",
+"yol-haritasi/_durum/olaylar.jsonl": "443b09eb0ce79aad536a2113c06564e0eca0aab4",
+"yol-haritasi/alanlar/Motor/Başlangıç hattı 20 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak.md": "bdd816166c5cc0b81bddc2592b2554aa67394bab",
+"yol-haritasi/alanlar/Motor/Plan yürütücü 21 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma.md": "ae2a43700758ffbc2d20884e236885da056e8c2c",
+"yol-haritasi/kararlar/K-0302 Uzak iş erken düşürme kodu hazır, testler geçti.md": "?b6d426fd4da9a416dc9425df95b0ffa7dac370b7"
 }
 }

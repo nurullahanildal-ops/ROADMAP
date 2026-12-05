@@ -3,14 +3,13 @@
 Kod üretir; asıl kaynak alan notları. Kişinin notu bloğun dışına.
 
 <!-- yh:roadmap -->
-**%93 bitti** (824 / 879) · v0.1 %88 · bitiş ~1 gün
+**%93 bitti** (825 / 879) · v0.1 %88 · bitiş ~1 gün
 
 **Kilometre taşları:** v0.1 Özel yetenek reposu %88 · v1.0 Açık sürüm %75
 
-▶ **Şimdi:** [[Çok proje 2#^mot-prj-9|MOT-PRJ-9 Yeni projede varsayılan harita klasörü öteki proje adı sayılıyor]] · Motor › Çok proje (2. parça) › 9
-**Sıradaki:** 2. [[Başlangıç hattı 20 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-158|MOT-BAS-158]] · 3. [[Başlangıç hattı 20 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-159|MOT-BAS-159]] · 4. [[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-1a|MOT-EKP-1a]]
-**Bekleyen sorular (1):** [[Plan yürütücü 21 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-118|MOT-KOS-118]]
-**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (835 bitti kaydı, 14 gün)
+▶ **Şimdi:** [[Başlangıç hattı 20 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-158|MOT-BAS-158 Önlem: Koşu durunca CANLI.md eski kalıyor]] · Motor › Başlangıç hattı (20. parça) › 158
+**Sıradaki:** 1. [[Plan yürütücü 21 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-118|MOT-KOS-118]] · 3. [[Başlangıç hattı 20 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-159|MOT-BAS-159]] · 4. [[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-1a|MOT-EKP-1a]]
+**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (836 bitti kaydı, 14 gün)
 
 ```mermaid
 flowchart TD
@@ -64,7 +63,7 @@ flowchart TD
   - ★ [[Başlangıç hattı 20 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-155|155 Önlem: Skill önerisi maddesi .claude yazımında kişiye bağlı]] · sıra 34
   - ~~[[Başlangıç hattı 20 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-156|156 Yarım projeye kurulumda deneme kalıntısı, bayat CANLI.md ve öteki proje adı sızıntısı önlenir]]~~
   - ~~[[Başlangıç hattı 20 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-157|157 Önlem: Uzak ajan istemi ssh stdin'inden 4 KB üstünde takılır]]~~ (iptal)
-  - ★ [[Başlangıç hattı 20 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-158|158 Önlem: Koşu durunca CANLI.md eski kalıyor]] · sıra 2
+  - ▶ **[[Başlangıç hattı 20 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-158|158 Önlem: Koşu durunca CANLI.md eski kalıyor]]** · sıra 2
   - ★ [[Başlangıç hattı 20 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-159|159 Önlem: Testler TEMP'i yh-örnek klasörleriyle doldurdu]] · sıra 3
   - ~~[[Başlangıç hattı 20 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-160|160 Önlem: Uzak ajan istemi ssh stdin'inden büyükte takılır; scp ile dosya gönder]]~~ (iptal)
 - ~~[[Beyin ve devir — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı|Beyin ve devir]]~~
@@ -162,12 +161,12 @@ flowchart TD
   - ★ [[Plan yürütücü 20 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-113|113 Sınırlı koşuda hazırlığın açtığı yeni madde hedef maddeleri dışarı itmesin]] · sıra 42
   - ★ [[Plan yürütücü 20 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-115|115 Panel isteği: sorunun açık çözüm maddesi varsa ikinci madde açma, isteği ona bağla]] · sıra 43
   - ★ [[Plan yürütücü 20 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-116|116 Koşu bitince CANLI.md kapanır, 'Şimdi yürüyen' yazısı kalmaz]] · sıra 44
-- **[[Plan yürütücü 21 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma|Plan yürütücü (21. parça)]]**
+- -- **[[Plan yürütücü 21 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma|Plan yürütücü (21. parça)]]**
   - ★ [[Plan yürütücü 21 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-114|114 Koşu durunca CANLI.md eski kalıyor; kişi koşunun sürdüğünü sanıyor]] · sıra 32
     - ★ [[Plan yürütücü 22 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-114a|114a Motor: koşu bitince canlı not 'son yürüyen' olur (hazır kodu doğrula)]] · sıra 32
     - ★ [[Plan yürütücü 22 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-114b|114b Eklenti: bayat canlı not 'son yürüyen' görünür; ders ve tam takım]] · sıra 45
   - ~~[[Plan yürütücü 21 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-117|117 Uzak yuva istemi stdin yerine dosyayla gitsin; 4 KB üstü istemde uzak betik takılıyor]]~~ (iptal)
-  - ❓ [[Plan yürütücü 21 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-118|118 Uzak iş hiç başlamadıysa sağlık 90 sn'de düşürsün ve uzakta kalan süreci kapatsın]]
+  - -- [[Plan yürütücü 21 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-118|118 Uzak iş hiç başlamadıysa sağlık 90 sn'de düşürsün ve uzakta kalan süreci kapatsın]] · sıra 1
   - ★ [[Plan yürütücü 21 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-119|119 Sürücünün tam test takımı uzak makinede koşsun; ana makinenin işlemcisi ajanlara kalsın]] · sıra 35
 - **[[Plan yürütücü 22 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma|Plan yürütücü (22. parça)]]**
   - ~~[[Plan yürütücü 22 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-120|120 Makine ayarında yuva = 0: makine yalnız test / yh uzak için açık, ajan yuvası almaz]]~~ (iptal)
@@ -191,7 +190,7 @@ flowchart TD
 - ~~[[Çok proje|Çok proje]]~~
 - -- **[[Çok proje 2|Çok proje (2. parça)]]**
   - ~~[[Çok proje 2#^mot-prj-8|8 Harita sayfasında Motorlar bölümünü çiz]]~~
-  - ▶ **[[Çok proje 2#^mot-prj-9|9 Yeni projede varsayılan harita klasörü öteki proje adı sayılıyor]]** · sıra 1
+  - ~~[[Çok proje 2#^mot-prj-9|9 Yeni projede varsayılan harita klasörü öteki proje adı sayılıyor]]~~
   - ~~[[Çok proje 2#^mot-prj-10|10 Hedef motor bulmada ünsüz yumuşaması]]~~
   - ~~[[Çok proje 2#^mot-prj-11|11 Oto commit hatasında git uyarıları gerçek nedeni gizliyor]]~~
   - ~~[[Çok proje 2#^mot-prj-12|12 İstek I-0015: sorun S-0075 için çözüm üret]]~~

@@ -22,12 +22,13 @@ kod: MOT-PRJ
   - bulundu:: mot-prj-3a
   - oncelik:: P1
   - kanit:: test 20/20 tests/test_eklenti_proje.py + tests/test_harita_sayfa.py; etkilenen takım 306 koştu OK (1 atlandı) · dosya: motor/yolharitasi/harita_sayfa.py · dosya: eklenti/yh-harita/extension.js · ruff/mypy temiz · panel gerçek VS Code'da elle denenmedi
-- [/] **9** Yeni projede varsayılan harita klasörü öteki proje adı sayılıyor [id:: mot-prj-9] ^mot-prj-9
+- [x] **9** Yeni projede varsayılan harita klasörü öteki proje adı sayılıyor [id:: mot-prj-9] ^mot-prj-9
   - efor:: sonnet-medium
   - oncelik:: P1
   - dosyalar:: motor/yolharitasi/gizlilik.py,tests/test_gizlilik.py
   - sade:: Başka projede yh dosyaları yanlışlıkla kişisel bilgi sayılıp commit dışında kalmasın
   - bulundu:: mot-prj-6a
+  - kanit:: test 95/95 pakette listelenen 11 gizlilik/bekçi modülü + 22/22 tests.test_cli_esleme tests.test_uzak_2b tests.test_uzak_uctan_uca (iş ağacı motoru) · dosya: motor/yolharitasi/gizlilik.py · dosya: tests/test_gizlilik.py · ruff/mypy temiz
 - [x] **10** Hedef motor bulmada ünsüz yumuşaması [id:: mot-prj-10] ^mot-prj-10
   - efor:: sonnet-medium
   - oncelik:: P1
