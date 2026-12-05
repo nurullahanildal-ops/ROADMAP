@@ -1,3 +1,8 @@
 * text=auto eol=lf
 *.png binary
 *.jpg binary
+/yol-haritasi/**/*.md merge=yh-not
+/yol-haritasi/Roadmap.md merge=yh-uretilen
+/yol-haritasi/SIMDI.md merge=yh-uretilen
+"/yol-haritasi/Bitiş.md" merge=yh-uretilen
+"/yol-haritasi/00 Proje Tanıtımı.md" merge=yh-uretilen

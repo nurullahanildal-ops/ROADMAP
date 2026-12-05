@@ -58,16 +58,22 @@ def _hafiza_satiri(ayar_yolu: Path, deger: str) -> None:
     not_yaz(ayar_yolu, satirlar)
 
 
+MAKINE_OZEL = (".yolharitasi/", ".yh-is/")  # kökteki önbellek ve iş ağaçları (MOT-EKP-3: üye klonu temiz kalsın)
+
+
 def _durum_yok_say(ayar: Ayar) -> Path | None:
-    """`_durum/` makineye özel, kökteki `.gitignore`a yazılır (K-0310). Kök dışı kasaya dokunulmaz, var olan satır kalır."""
-    if not ayar.durum_dizini.is_relative_to(ayar.kok):
-        return None
-    satir = ayar.durum_dizini.relative_to(ayar.kok).as_posix() + "/"
+    """Makineye özel yollar kökteki `.gitignore`a yazılır: `_durum/` (K-0310; kök dışı kasada yazılmaz) ve
+    `MAKINE_OZEL`. Var olan satır kalır; eksik yoksa dosyaya dokunulmaz."""
+    gerek = list(MAKINE_OZEL)
+    if ayar.durum_dizini.is_relative_to(ayar.kok):
+        gerek.insert(0, ayar.durum_dizini.relative_to(ayar.kok).as_posix() + "/")
     yol = ayar.kok / ".gitignore"
     satirlar = yol.read_text(encoding="utf-8").splitlines() if yol.is_file() else []
-    if any(s.strip().lstrip("/") == satir for s in satirlar):
+    var = {s.strip().lstrip("/") for s in satirlar}
+    eksik = [s for s in gerek if s not in var]
+    if not eksik:
         return None
-    not_yaz(yol, [*satirlar, satir])
+    not_yaz(yol, [*satirlar, *eksik])
     return yol
 
 
@@ -97,6 +103,10 @@ def init(kok: Path, ad: str = "", kod: str = "", sablon: str = "", kasa: str = "
     yok_say = _durum_yok_say(ayar)
     if yok_say is not None:
         olusan.append(yok_say)
+    from . import uretilen  # MOT-EKP-2b: üretilen notlar birleşmede çakışmaz
+
+    if any(s.startswith(".gitattributes") for s in uretilen.kur(ayar)):
+        olusan.append(ayar.kok / ".gitattributes")
     sab = sablon_oku(ayar.sablon)
     for kat in ayar.kategoriler:
         yol = ayar.harita / "kategoriler" / f"{kategori_not_adi(kat.ad)}.md"
