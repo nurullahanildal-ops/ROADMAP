@@ -29,7 +29,8 @@ Komut: `python3 <bu skill'in iki üst klasörü>/yh.py <komut>` (Windows: `py -3
     `hedef:` → fikir `yh fikir "<başlık>" --motor <ad>` (hedefin haritasına, kaynak izi sürücüde), madde
     `yh --kok <hedef kök> ekle …`; sürücünün haritasına yazılmaz, geliştirme hedefin kendi kurallarıyla. `yazılmaz` (yh kurulu
     değil) → hiçbir şey yazma, `/yh-kur` öner. `belirsiz` / `bulunamadı` → süzgeçli soru, seçenekler çıktıdaki motorlar.
-    Hedef yoksa ya da istek sürücünün kendisine aitse olağan akış. Motorlar: `yh proje liste`.
+    Hedef yoksa ya da istek sürücünün kendisine aitse olağan akış. Motorlar: `yh proje liste`. Listede olmayan proje:
+    `yh proje tara [klasör]` (salt okur), kişi seçerse `yh proje ekle <yol> [--ad …] [--takma …]` (yalnız sürücü ayarı).
 12. Oturum sonunda `yh devir` çıktısını **olduğu gibi** cevabın sonuna koy. Kartı kendin yazma.
 
 CLAUDE.md'deki kurallar (§8 onay, push, gizli dosya, korunan yollar) geçerlidir; burada tekrar edilmez.
@@ -44,6 +45,6 @@ CLAUDE.md'deki kurallar (§8 onay, push, gizli dosya, korunan yollar) geçerlidi
 
 `simdi` · `sira` · `goster <ID>` · `basla [ID]` · `bitti <ID> --kanit` · `iptal <ID> --neden` · `ekle` · `sorun` · `kapat <S-ID>` ·
 `cevap` · `bagla` · `oncelik` · `yeniden` / `uygula` · `hat kur|durum|bolum|skill|benzer|indirme` (başlangıç hattı, kod kapısı) · `kos sonraki|kaydet|durum|sur|devret|yurut|olcum` (plan yürütücü, `/yh-kos`, `reference/kos.md`) · `kilometre` · `faz ayir|uygula` (fazlı prompt, `reference/hat.md`) · `devir` · `yer <katman> <ID>` · `yayinla` · `plan` · `karar` · `rapor` ·
-`anlik` · `fikir …` · `proje liste|coz` (çok proje, kural 11) · `uret` · `ac` (harita paneli) · `katman` · `saglik [--cift]` · `dogrula`
+`anlik` · `fikir …` · `proje liste|coz|tara|ekle` (çok proje, kural 11) · `uret` · `ac` (harita paneli) · `katman` · `saglik [--cift]` · `dogrula`
 
 Ayrıntı yalnız gerekince: `reference/bicim.md` (madde biçimi), `siralama.md`, `beyin.md`, `devir.md`, `dosya.md`, `fikir.md`, `hat.md` (bütünü değil: `hat bolum [aşama]` yalnız o aşamayı verir, ≤ 4 KB), `kos.md`, `sorgula.md`, `topla.md` (dağınık dal / stash / yedek klasör toplama).
