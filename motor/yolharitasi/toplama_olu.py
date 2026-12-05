@@ -45,7 +45,8 @@ _NE_TR = {
     "unsatisfiable": "hiç sağlanmayan koşul",
 }
 
-IZ_DUSUS = 40  # güven 100 olsa da 80 eşiğinin altına iner
+GUVEN_ESIGI = 80  # altındaki bulgu kendiliğinden silme önerisi almaz
+IZ_DUSUS = 40  # güven 100 olsa da eşiğin altına iner
 IZ_SINIRI = 5  # bulgu başına en çok bu kadar iz yeri
 IZ_BOYUT = 1_000_000  # bayt; daha büyük dosya üretilmiş sayılır, taranmaz
 # kodda yalnız dizge içi geçiş iz sayılır (düz kullanım aracın işi)
@@ -268,7 +269,11 @@ def kalemler(env: dict[str, Any]) -> list[dict[str, Any]]:
                 "ozet": ozet,
                 "oneri": "",
                 "neden": "",
-                "ayrinti": {"dosya": dosya, "sayi": len(g), "bulgular": g[:DOSYA_SINIRI]},
+                # izli ve en_az_guven bütün bulgulardan: `bulgular` kesik olsa da öneri doğru kalır
+                "ayrinti": {
+                    "dosya": dosya, "sayi": len(g), "izli": izli,
+                    "en_az_guven": min(int(x["guven"]) for x in g), "bulgular": g[:DOSYA_SINIRI],
+                },
             }
         )
     return sonuc

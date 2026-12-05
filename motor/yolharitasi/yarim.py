@@ -1,7 +1,7 @@
 """Yarım proje hattı (MOT-BAS-2, TASARIM §25, §22.4): var olanı ağaca dökme (MOT-BAS-2d).
 
 `yh yarim agac` koddan ağaç taslağı çıkarır, yazmaz: klasör / manifestten ana dallar, git geçmişinden dal başına biten tek
-satır, açık yapraklar (commit'lenmemiş değişiklik, açık git dalı, kod içi TODO / FIXME) ve koddan okunan kararlar.
+satır, açık yapraklar (commit'lenmemiş değişiklik, açık git dalı, kod içi TODO / FIXME / HACK) ve koddan okunan kararlar.
 `--uygula` taslağı haritaya yazar: dal başına alan notu (`yol:` ön bilgisi), biten satır `[x]` (kanıt: son commit), açık iş
 yaprak (`[/]` ya da `[ ]`), kararlar `kaynak: kod` karar notu. Verilmiş karar süzgeçte aynı konuya CEVAP döner: kişiye
 sorulmaz. Her birim `ice:: yarim:…` anahtarı taşır; yeniden çalışınca yalnız eksik eklenir, kişinin aynı konudaki kararına
@@ -28,7 +28,7 @@ from .katman import DIL_UZANTI, MANIFESTLER, _dosyalar, profil
 from .metin import sade
 
 KOK = "."
-TODO_RE = re.compile(r"(?:#|//|/\*|<!--|--|;)\s*(TODO|FIXME|XXX|shortcut:)[\s:(-]*(.*)")
+TODO_RE = re.compile(r"(?:#|//|/\*|<!--|--|;)\s*(TODO|FIXME|XXX|HACK\b|shortcut:)[\s:(-]*(.*)")
 TODO_SINIR = 20  # dal başına; üstünde TODO'lar dosya başına tek yaprak olur (kayıpsız, dosya düzeyinde)
 DIL_ESIGI = 0.1  # dosyaların %10'undan azı olan dil karar sayılmaz
 BOL_ESIGI = 40  # bundan çok kod dosyalı dal alt klasörlerine bölünür (MOT-BAS-16)
@@ -403,7 +403,7 @@ def _liste(dosyalar: list[str], sinir: int = 8) -> str:
 
 
 def todolar(ayar: Ayar, g: str) -> list[tuple[int, str, str]]:
-    """(satır, tür, metin): yalnız yorumdaki TODO / FIXME / XXX / shortcut:."""
+    """(satır, tür, metin): yalnız yorumdaki TODO / FIXME / XXX / HACK / shortcut:."""
     try:
         metin = (ayar.kok / g).read_text(encoding="utf-8", errors="replace")
     except OSError:

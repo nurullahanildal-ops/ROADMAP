@@ -53,7 +53,7 @@ class KesifTesti(unittest.TestCase):
         ozet = kesif.kesif(self.proje)
         self.assertEqual(agac(self.proje), once, "keşif projeye hiçbir dosya yazmadı")
         self.assertLessEqual(len(ozet.encode("utf-8")), 3072)
-        for parca in ("**Kimlik:**", "Python", "açık kutucuk 2", "TODO/FIXME 1", "CLAUDE.md", ".env", "ROADMAP.md"):
+        for parca in ("**Kimlik:**", "Python", "açık kutucuk 2", "TODO/FIXME/HACK 1", "CLAUDE.md", ".env", "ROADMAP.md"):
             self.assertIn(parca, ozet)
         self.assertNotIn("GIZLI=1", ozet, "gizli dosyanın içeriği okunmaz")
         self.assertTrue((self.ev / ".yolharitasi" / "onbellek" / "yarım_proje" / "kesif.json").is_file())
