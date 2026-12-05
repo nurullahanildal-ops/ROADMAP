@@ -323,6 +323,9 @@ def git_durumu(ayar: Ayar) -> dict[str, Any]:
     return {"stash": len(s.splitlines()) if rc == 0 else -1, "reflog": r if rc2 == 0 else ""}
 
 
+EKIP_KAPANIS_ON = "commit: yh ekip: "
+
+
 def ihlal_izi(ayar: Ayar, once: dict[str, Any]) -> str | None:
     """İşçi sırasında stash sayısı değişti ya da HEAD hareket etti (checkout / reset / commit): kısa neden."""
     sonra = git_durumu(ayar)
@@ -332,6 +335,9 @@ def ihlal_izi(ayar: Ayar, once: dict[str, Any]) -> str | None:
         from .is_birlestir import surucu_birlesimi
 
         if surucu_birlesimi(ayar, once["reflog"]):  # MOT-KOS-71a: sürücünün kendi iş dalı birleşimi ihlal değil
+            return None
+        # ekip kapanışı (MOT-EKP-3b, `yh kos kaydet` → ekip_kos.kapat): üye madde dalına `yh ekip: KOD` commit'i atar
+        if surucu_birlesimi(ayar, once["reflog"], (EKIP_KAPANIS_ON,)):
             return None
         rc, s = _git(ayar.kod_kok, "reflog", "-n", "5", "--format=%gs")
         return f"HEAD hareket etti: {s.splitlines()[0][:80] if rc == 0 and s else '?'}"

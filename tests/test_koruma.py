@@ -278,6 +278,16 @@ class NoktaVeIzTesti(GitDepoTesti):
         git(self.kok, "stash", "-u", "-q")
         self.assertIn("stash", str(koruma.ihlal_izi(self.ayar, once)))
 
+    def test_ekip_kapanis_commiti_ihlal_degil(self) -> None:
+        a = self.izli()  # izli() kendi commit'ini atar: `once`dan önce
+        once = koruma.git_durumu(self.ayar)
+        a.write_text("ekip\n", encoding="utf-8")
+        git(self.kok, "commit", "-q", "-am", "yh ekip: MOT-EKP-5a Kod ve testler")
+        self.assertIsNone(koruma.ihlal_izi(self.ayar, once))  # MOT-EKP-3b kapanışı (üye madde dalı)
+        a.write_text("baska\n", encoding="utf-8")
+        git(self.kok, "commit", "-q", "-am", "işçi kendi commit'i")
+        self.assertIn("HEAD hareket etti", str(koruma.ihlal_izi(self.ayar, once)))
+
     def test_onceki_test_headi_dener_agaca_dokunmaz(self) -> None:
         (self.kok / "a.txt").write_text("iyi\n", encoding="utf-8")
         git(self.kok, "add", "a.txt")
