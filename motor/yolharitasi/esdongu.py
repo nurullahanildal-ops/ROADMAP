@@ -345,15 +345,16 @@ class Dongu:
         elif kapandi and (m.kod in self.seri or _dal_var(ayar.kok, m.kod)):
             self.seri.discard(m.kod)  # tek başına yürüdü ve kapandı
             _eski_dal_sil(ayar.kok, m.kod)
-        degisen = (
-            kos.commit_yollari(ayar, m.id, kos.madde_degisenleri(ayar, m.id), sil=True) if self.oto else []
-        )
+        agacta = is_.wt is not None
+        degisen = kos.commit_yollari(ayar, m.id, kos.madde_degisenleri(ayar, m.id)) if self.oto else []
+        if agacta and not kos.yazi_kaydi(ayar, m.id):  # MOT-PRJ-14: iş dalda; ana kökteki fark başkasının
+            degisen = []
         ozet = kos._ozet(cikti) if rc == 0 else f"claude çıkış {rc}: {kos._ozet(cikti)}"
         if uzak_notu:
             ozet = f"{uzak_notu} · {ozet}"
         if sinir_notu:
             ozet = f"{sinir_notu} · {ozet}"
-        k = kos.kaydet(ayar, m.id, ozet, kos.kullanim_ayikla(cikti, ayrinti=True))
+        k = kos.kaydet(ayar, m.id, ozet, kos.kullanim_ayikla(cikti, ayrinti=True), agacta=agacta)
         if self.oto and k.startswith("TAMAM"):
             yollar = sorted(set(degisen) | set(koruma.kasa_yollari(ayar, koruma.degisenler(ayar))))
             kos.madde_commit(ayar, Harita.yukle(ayar).madde(m.id), yollar, "yh gece" if self.gece else "yh kos")

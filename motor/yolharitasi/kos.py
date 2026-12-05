@@ -1398,7 +1398,7 @@ def _harita_goreli(ayar: Ayar) -> str:
         return "\0"
 
 
-def yazma_ihlali(ayar: Ayar, m: Madde) -> list[str]:
+def yazma_ihlali(ayar: Ayar, m: Madde, agacta: bool = False) -> list[str]:
     """Taban alındıktan sonra değişen, maddenin `dosyalar` listesi dışındaki dosyalar. Yeni test dosyası, motorun durum
     dosyaları (harita klasörü), editör klasörleri ve maddenin `x.py` dosyasının `test_x.py`si serbest. Taban ya da git yoksa
     boş."""
@@ -1429,17 +1429,27 @@ def yazma_ihlali(ayar: Ayar, m: Madde) -> list[str]:
         if ad in kendi_testi:
             continue  # maddenin modülünün mevcut test dosyası
         ihlal.append(yol)
+    if agacta:  # MOT-PRJ-14
+        kayit = set(yazi_kaydi(ayar, m.id) or [])
+        ihlal = [y for y in ihlal if y in kayit]
     return ihlal
+
+
+GENISLEME_SINIRI = 8  # MOT-PRJ-14: bundan çok liste dışı dosya maddenin işi sayılmaz, kendiliğinden eklenmez
 
 
 def _sinir_genislet(ayar: Ayar, m: Madde, ihlal: list[str]) -> list[str]:
     """MOT-KOS-91 (K-0234): yazma sınırı ihlali maddede bir kez otomatik genişletilir: liste dışı yazılan dosyalar
     `dosyalar::`a eklenir, `kos_genislet` olayı yazılır (dosya ipucu da bundan öğrenir). İkinci ihlal, korunan yol ya da
-    maddenin dosya listesi hiç yoksa genişletilmez (eski davranış: TEKRAR, sonra sorun). Dönüş: eklenen yollar."""
+    maddenin dosya listesi hiç yoksa genişletilmez (eski davranış: TEKRAR, sonra sorun). MOT-PRJ-14: `GENISLEME_SINIRI`
+    üstü toplu değişiklik ve (işçi yazı kaydı varsa) kayıtta olmayan dosya da genişletilmez. Dönüş: eklenen yollar."""
     from . import islem, olay
     from .sira import dosyalar, korunan_mu
 
     if not ihlal or not dosyalar(m) or any(korunan_mu(y, ayar.korunan) for y in ihlal):
+        return []
+    kayit = yazi_kaydi(ayar, m.id)
+    if len(ihlal) > GENISLEME_SINIRI or (kayit is not None and not set(ihlal) <= set(kayit)):
         return []
     if any(k.get("olay") == "kos_genislet" and k.get("id") == m.id for k in olay.oku(ayar.durum_dizini)):
         return []
@@ -1966,11 +1976,13 @@ def toplam_token(olcum: dict[str, Any]) -> int | None:
     return t + (c if isinstance(c, int) else 0)
 
 
-def kaydet(ayar: Ayar, kimlik: str, ozet: str = "", kullanim: dict[str, Any] | None = None) -> str:
+def kaydet(
+    ayar: Ayar, kimlik: str, ozet: str = "", kullanim: dict[str, Any] | None = None, agacta: bool = False
+) -> str:
     """`_kaydet` sonucu; deneme toplam token'ı `TOKEN_TAVANI`nı aştıysa sonuna ayrı satır UYARI (MOT-VRM-2d, K-0185:
     2,5 M'de uyar, durdurma yok). İlk satır ve `model: … · efor: …` biçimi değişmez: sürücü onu okur."""
     tavan: list[str] = []
-    sonuc = _kaydet(ayar, kimlik, ozet, kullanim, tavan)
+    sonuc = _kaydet(ayar, kimlik, ozet, kullanim, tavan, agacta)
     from . import olcum as olcum_mod
 
     try:  # MOT-KOS-64a: skill sağlığı eşiği aşıldıysa sorun + süzgeçli soru; hata kaydı bozmaz
@@ -1981,12 +1993,16 @@ def kaydet(ayar: Ayar, kimlik: str, ozet: str = "", kullanim: dict[str, Any] | N
     return sonuc + "".join(f"\n{u}" for u in tavan)
 
 
-def _kaydet(ayar: Ayar, kimlik: str, ozet: str, kullanim: dict[str, Any] | None, tavan: list[str]) -> str:
+def _kaydet(
+    ayar: Ayar, kimlik: str, ozet: str, kullanim: dict[str, Any] | None, tavan: list[str], agacta: bool = False
+) -> str:
     """Alt ajanın işini doğrular: madde kanıtla kapandıysa TAMAM. Değilse deneme sayılır (efor sonraki denemede +1,
     `devir.efor_sec`); ikinci başarısızlıkta TEŞHİS: sonraki paket teşhis turu, sonucu `_teshis_sonucu` işler (MOT-KOS-43).
     Teşhis bu sorun döngüsünde yapıldıysa engel sorunu açılır ve DUR. Soru açıldıysa ([?]) DUR.
     MOT-VRM-2a: olaya ölçümün yanında bu denemenin kademesi, sırası ve süresi (sn, canlı kayıttan) yazılır.
-    MOT-VRM-2d: toplam token tavanı aştıysa olaya `tavan` alanı, `tavan` listesine uyarı satırı."""
+    MOT-VRM-2d: toplam token tavanı aştıysa olaya `tavan` alanı, `tavan` listesine uyarı satırı.
+    `agacta` (MOT-PRJ-14): iş kendi iş ağacında yürüdü; ana kökteki fark başkasınındır, sınır denetimine yalnız işçi
+    yazı kaydındaki dosyalar girer."""
     from . import islem, olay
 
     h = Harita.yukle(ayar)
@@ -2035,16 +2051,17 @@ def _kaydet(ayar: Ayar, kimlik: str, ozet: str, kullanim: dict[str, Any] | None,
 
         with contextlib.suppress(Exception):  # MOT-KOS-52b: sürücü değişen dosyaları ara kayda mekanik yazar
             ara.mekanik(ayar, m.id, m.kod, yazi_kaydi(ayar, m.id) or [])
-    ihlal = yazma_ihlali(ayar, m) if durum in ("x", "/", " ") else []
+    ihlal = yazma_ihlali(ayar, m, agacta) if durum in ("x", "/", " ") else []
     if ihlal and (genis := _sinir_genislet(ayar, m, ihlal)):  # MOT-KOS-91 (K-0234): bir kez genişlet, yeniden denetle
         ozet = f"yazma sınırı genişletildi: {', '.join(genis[:8])}. {ozet}".strip()[:OZET_SINIRI * 2]
         h = Harita.yukle(ayar)
         m = h.madde(kimlik)
-        ihlal = yazma_ihlali(ayar, m)
+        ihlal = yazma_ihlali(ayar, m, agacta)
     if not ihlal and durum in ("x", "-"):
         v = _taban_oku(ayar)
         if v.pop(m.id, None) is not None:
             _taban_yaz(ayar, v)
+        yazi_kaydi(ayar, m.id, sil=True)
     if ihlal:
         dis = ", ".join(ihlal[:8]) + (f" (+{len(ihlal) - 8})" if len(ihlal) > 8 else "")
         ozet = f"yazma sınırı aşıldı, maddenin dosyaları dışında: {dis}. {ozet}".strip()[:OZET_SINIRI * 2]
@@ -2873,7 +2890,7 @@ def _sur(
             break
         # kaydet tabanı siler: önce al
         oto = bool(dal) or koruma.acik_mi(ayar)  # MOT-KOS-50e: gündüz koşusu da commit'ler (K-0139)
-        degisen = commit_yollari(ayar, m.id, madde_degisenleri(ayar, m.id), sil=True) if oto else []
+        degisen = commit_yollari(ayar, m.id, madde_degisenleri(ayar, m.id)) if oto else []
         ozet = _ozet(cikti) if rc == 0 else f"claude çıkış {rc}: {_ozet(cikti)}"
         k = kaydet(ayar, m.id, ozet, kullanim_ayikla(cikti, ayrinti=True))
         if oto and k.startswith("TAMAM"):
