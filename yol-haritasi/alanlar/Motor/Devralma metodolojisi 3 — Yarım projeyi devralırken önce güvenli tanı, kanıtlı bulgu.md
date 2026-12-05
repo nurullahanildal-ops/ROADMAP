@@ -31,8 +31,10 @@ kod: MOT-DVR
   - sade:: Zincirdeki onay sorusu yan etkileri de göstersin; eksik kurulum kırık sayılmasın
   - bulundu:: mot-dvr-4a
   - kanit:: onaytur.taban_adimi sorusuna taban.yan_etkiler eklendi; kesif.etki ve bosluk 'kurulum eksik'i kırıktan ayırıyor; hat.md güncel. 21 dosyalık liste + test_taban: 211 test OK (3 atlandı), ruff temiz; mypy Uygulama Denetimi yüzünden koşulamadı
-- [ ] **27** İstek sınıflandırma kurulum eksik taban komutunu kırık saymasın [id:: mot-dvr-27] ^mot-dvr-27
+  - bulunan:: 1/1
+- [x] **27** İstek sınıflandırma kurulum eksik taban komutunu kırık saymasın [id:: mot-dvr-27] ^mot-dvr-27
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/amac.py,tests/test_amac.py
   - sade:: Eksik kurulum, istek listesinde bozuk özellik gibi görünmesin
   - bulundu:: mot-dvr-26
+  - kanit:: amac._kirik eksik komutu atlar; test_dokuz_sinif'e kurulum eksik durumu eklendi; unittest test_amac test_amac_ayar_124 test_kesif_plan test_yarim_uctan_uca: 22 test OK (1 atlandı); ruff temiz; mypy koşmadı (Uygulama Denetimi os error 4551)
