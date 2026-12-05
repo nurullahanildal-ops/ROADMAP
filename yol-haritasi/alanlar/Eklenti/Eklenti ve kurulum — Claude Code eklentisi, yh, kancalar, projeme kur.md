@@ -72,15 +72,15 @@ Amaç: Claude Code eklentisi, /yh, kancalar, projeme kur (§12, §22; Y4).
   - bulundu:: [[Başlangıç hattı 3 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-10a|MOT-BAS-10a]]
   - kanit:: test test_eklenti 26/26 (yeni test_kod_haritasi_src_duzeni: motor/<paket> PYTHONPATH kökü adıyla import (from yh import ayar, import yh.alt.is_, import yh), tests -> motor kenarı, göreli import, __init__.py'siz ad alanı son ek eşleşmesi (src/ad/alani/mod.py <- alani.mod), iki kökte aynı ad belirsiz: kenar yok, paketsiz betik/json.py std adı çalmaz, kökten tam ad bozulmadı); tam takım 501/501; mutasyon 1/1 yakalandı (eski tam-ad haritası); ruff check + format (kendi dosyaları) + mypy temiz; yh dogrula 0 hata; gerçek depoda kod haritası tests->motor 269 kenar (önce 0), cli.py 44 import; dosya: motor/yolharitasi/kesif.py (_py_ad_haritasi), tests/test_eklenti.py; commit yok
   - sade:: Kod haritası, paketler arası bağlantıları doğru çözecek biçimde düzeltilir.
-- [/] **10** Çözüm: Skill önerisi: «ekl-kur» iş türü tekrarlıyor [id:: ekl-kur-10] ^ekl-kur-10
+- [?] **10** Çözüm: Skill önerisi: «ekl-kur» iş türü tekrarlıyor [id:: ekl-kur-10] ^ekl-kur-10
   - oncelik:: P2
   - sorun:: S-0089
-  - soru:: ekl-kur skill taslağı hazır (C:\Users\USER\AppData\Local\Temp\yh-skill-ekl-kur\SKILL.md). .claude/ korunan yol: PowerShell'de şu komutu çalıştırıp son satırda True görün:; onaylıyor musun?
-  - secenek:: Kopyaladım (True gördüm)
+  - soru:: ekl-kur skill dosyası yerine gelmedi (ilk soruda komut panelde görünmedi; 'Kopyaladım' dendi ama hedefte dosya yok). Bana kopyalama izni de verilmedi. PowerShell'de bu tek satırı çalıştır, son çıktı True olmalı: New-Item -ItemType Directory -Force 'C:\Projeler\yol-haritasi\.claude\skills\ekl-kur' | Out-Null; Copy-Item -Force 'C:\Users\USER\AppData\Local\Temp\yh-skill-ekl-kur\SKILL.md' 'C:\Projeler\yol-haritasi\.claude\skills\ekl-kur\SKILL.md'; Test-Path 'C:\Projeler\yol-haritasi\.claude\skills\ekl-kur\SKILL.md'
+  - karar:: K-0330
+  - secenek:: Çalıştırdım, True gördüm
   - secenek:: Önce taslağı okuyup düzelteyim
   - secenek:: Skill gereksiz, kopyalama
-  - oneri:: Kopyaladım (True gördüm)
-  - karar:: K-0330
+  - oneri:: Çalıştırdım, True gördüm
 New-Item -ItemType Directory -Force 'C:\Projeler\yol-haritasi\.claude\skills\ekl-kur' | Out-Null
 Copy-Item -Force 'C:\Users\USER\AppData\Local\Temp\yh-skill-ekl-kur\SKILL.md' 'C:\Projeler\yol-haritasi\.claude\skills\ekl-kur\SKILL.md'
 Test-Path 'C:\Projeler\yol-haritasi\.claude\skills\ekl-kur\SKILL.md'

@@ -1,23 +1,27 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %88 (914 / 1037 yaprak) · güncellendi 2026-12-05T22:16:50+03:00
+yol-haritasi · %88 (916 / 1037 yaprak) · güncellendi 2026-12-05T22:18:23+03:00
 
-▶ **[[FAZ 0 Keşif ve ana plan — C diski ve projeler yalnız metadata ile envanterlenir#^eko-ksf-6|EKO-KSF-6]]** Önlem: Fikir taslağında dosyalar üst maddede kalır, yaprağa geçmez · yapılıyor
-  Ekosistem › FAZ 0 Keşif ve ana plan › 6
+▶ **[[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-17a|MOT-DVR-17a]]** Ajan · sırada
+  Motor › Devralma metodolojisi (2. parça) › 17 › 17a
 
 ## Sırada
 
 1. [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-17a|MOT-DVR-17a]] Ajan
 2. [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-21|MOT-DVR-21]] Çözüm: Skill önerisi: «mot-dvr» iş türü tekrarlıyor
 3. [[Düzen — her madde yerli yerinde#^mot-dzn-6|MOT-DZN-6]] Çözüm: Skill önerisi: «mot-dzn» iş türü tekrarlıyor
-4. [[Eklenti ve kurulum — Claude Code eklentisi, yh, kancalar, projeme kur#^ekl-kur-10|EKL-KUR-10]] Çözüm: Skill önerisi: «ekl-kur» iş türü tekrarlıyor
-5. [[Başlangıç hattı 20 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-161|MOT-BAS-161]] Uzak istem sınırı örnek testte 26 bayt payla geçiyor
-6. [[Düzen — her madde yerli yerinde#^mot-dzn-4a|MOT-DZN-4a]] Yeni maddede yer ve sıra denetimi
-7. [[FAZ 0 Keşif ve ana plan — C diski ve projeler yalnız metadata ile envanterlenir#^eko-ksf-1a|EKO-KSF-1a]] Metadata tarayıcı
-8. [[FAZ 0 Keşif ve ana plan — C diski ve projeler yalnız metadata ile envanterlenir#^eko-ksf-6|EKO-KSF-6]] Önlem: Fikir taslağında dosyalar üst maddede kalır, yaprağa geçmez
-9. [[FAZ 0 Keşif ve ana plan — C diski ve projeler yalnız metadata ile envanterlenir#^eko-ksf-7|EKO-KSF-7]] Önlem: Kendi haritası devir testi olay günlüğü arşivlenince düşer
-10. [[FAZ 0 Keşif ve ana plan — C diski ve projeler yalnız metadata ile envanterlenir#^eko-ksf-8|EKO-KSF-8]] Önlem: makine:: alanı uzak yuvada okunur ama yh dogrula tanımıyor
+4. [[Başlangıç hattı 20 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-161|MOT-BAS-161]] Uzak istem sınırı örnek testte 26 bayt payla geçiyor
+5. [[Düzen — her madde yerli yerinde#^mot-dzn-4a|MOT-DZN-4a]] Yeni maddede yer ve sıra denetimi
+6. [[FAZ 0 Keşif ve ana plan — C diski ve projeler yalnız metadata ile envanterlenir#^eko-ksf-1a|EKO-KSF-1a]] Metadata tarayıcı
+7. [[FAZ 0 Keşif ve ana plan — C diski ve projeler yalnız metadata ile envanterlenir#^eko-ksf-8|EKO-KSF-8]] Önlem: makine:: alanı uzak yuvada okunur ama yh dogrula tanımıyor
+8. [[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-5a|MOT-EKP-5a]] Kod ve testler
+9. [[Düzen — her madde yerli yerinde#^mot-dzn-2c|MOT-DZN-2c]] Motor ekleme ön koşulu
+10. [[Plan yürütücü 23 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-119c|MOT-KOS-119c]] Gerçek laptopta tek uzak tam takım denemesi (ana oturum, ssh)
+
+## Kişi kararı bekliyor
+
+- [[Eklenti ve kurulum — Claude Code eklentisi, yh, kancalar, projeme kur#^ekl-kur-10|EKL-KUR-10]] ekl-kur skill dosyası yerine gelmedi (ilk soruda komut panelde görünmedi; 'Kopyaladım' dendi ama hedefte dosya yok). Bana kopyalama izni de verilmedi. PowerShell'de bu tek satırı çalıştır, son çıktı True olmalı: New-Item -ItemType Directory -Force 'C:\Projeler\yol-haritasi\.claude\skills\ekl-kur' | Out-Null; Copy-Item -Force 'C:\Users\USER\AppData\Local\Temp\yh-skill-ekl-kur\SKILL.md' 'C:\Projeler\yol-haritasi\.claude\skills\ekl-kur\SKILL.md'; Test-Path 'C:\Projeler\yol-haritasi\.claude\skills\ekl-kur\SKILL.md'
 
 ## Engelli
 
@@ -32,4 +36,4 @@ yol-haritasi · %88 (914 / 1037 yaprak) · güncellendi 2026-12-05T22:16:50+03:0
 - [[S-0088 yh kos teşhis (bağımlılık) MOT-KOS-119 kodu kendi]] (engel)
 - [[S-0089 Skill önerisi «ekl-kur» iş türü tekrarlıyor]] (skill)
 
-Biten / iptal yaprak: 929
+Biten / iptal yaprak: 931

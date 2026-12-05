@@ -61,18 +61,20 @@ Amaç: C diski ve projeler yalnız metadata ile envanterlenir, projeler yh'ye ba
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
   - kanit:: ekip al sina geçici ağacı geçici dalda açıyor (yh-sina/*, sonra silinir); test_kasa_temiz izlenmeyen _durum dosyası yokken düşmüyor. test_ekip_al, test_kasa_temiz, test_ekip_kos, test_ekip_gorunum, test_ekip_uzak, test_kur: 50 test OK; geçici dallı taze ağaçta test_kasa_temiz+test_kur 9 OK (1 atlandı); ruff ve mypy temiz
-- [/] **6** Önlem: Fikir taslağında dosyalar üst maddede kalır, yaprağa geçmez [id:: eko-ksf-6] ^eko-ksf-6
+- [x] **6** Önlem: Fikir taslağında dosyalar üst maddede kalır, yaprağa geçmez [id:: eko-ksf-6] ^eko-ksf-6
   - oncelik:: P1
   - ders:: Fikir taslağında dosyalar üst maddede kalır, yaprağa geçmez
   - kaynak:: ders Fikir taslağında dosyalar üst maddede kalır, yaprağa geçmez
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
-- [ ] **7** Önlem: Kendi haritası devir testi olay günlüğü arşivlenince düşer [id:: eko-ksf-7] ^eko-ksf-7
+  - kanit:: test 89/89 (fikir, taslak_110, yeni_alan, sadesatir, sorgu_duzen, surucu); yeni test test_ust_dosyalari_listesiz_yapraga_gecer; ruff ve mypy temiz; dosya: motor/yolharitasi/fikir.py
+- [x] **7** Önlem: Kendi haritası devir testi olay günlüğü arşivlenince düşer [id:: eko-ksf-7] ^eko-ksf-7
   - oncelik:: P1
   - ders:: Kendi haritası devir testi olay günlüğü arşivlenince düşer
   - kaynak:: ders Kendi haritası devir testi olay günlüğü arşivlenince düşer
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
+  - kanit:: test: tests.test_canli + tests.test_devir 20 test OK (1 atlama: iş ağacında kendi haritası yok); test_kendi_haritasi ana kasayla ayrıca OK; yeni test_arsivlenen_gunluk_birlesir; ruff + mypy temiz; dosyalar tests/canli.py, tests/test_devir.py, tests/test_canli.py
 - [ ] **8** Önlem: makine:: alanı uzak yuvada okunur ama yh dogrula tanımıyor [id:: eko-ksf-8] ^eko-ksf-8
   - oncelik:: P1
   - ders:: makine alanı uzak yuvada okunur ama yh dogrula tanımıyor
