@@ -13,7 +13,7 @@ kod: MOT-DVR
     - kaynak:: [[F-0069 Devralma keşfi derinliği giriş noktası, sürüm, özellik durumu]]
     - efor:: sonnet-medium
     - oncelik:: P3
-- [ ] **11** Zincire HEAD [id:: mot-dvr-11] ^mot-dvr-11
+- [x] **11** Zincire HEAD [id:: mot-dvr-11] ^mot-dvr-11
   - kaynak:: [[F-0070 Devralma analizi tazeliği ve derinlik profili]]
   - dosyalar:: motor/yolharitasi/zincir.py, motor/yolharitasi/yarim_hepsi.py, tests/test_yarim_hepsi.py
   - efor:: sonnet-medium
@@ -23,10 +23,11 @@ kod: MOT-DVR
     - efor:: sonnet-medium
     - oncelik:: P2
     - kanit:: dosya: motor/yolharitasi/zincir.py, tests/test_yarim_hepsi.py · adım kaydına head + yollar; unittest zincir, yarim_hepsi, onaytur, sorgu_zincir, arac_zincir, yarim_uctan_uca: 57 test OK (2 atlandı); ruff ve mypy temiz
-  - [ ] **11b** Bayat adım [id:: mot-dvr-11b] [dependsOn:: mot-dvr-11a] ^mot-dvr-11b
+  - [x] **11b** Bayat adım [id:: mot-dvr-11b] [dependsOn:: mot-dvr-11a] ^mot-dvr-11b
     - kaynak:: [[F-0070 Devralma analizi tazeliği ve derinlik profili]]
     - efor:: sonnet-medium
     - oncelik:: P2
+    - kanit:: dosya: motor/yolharitasi/zincir.py, motor/yolharitasi/devir.py, motor/yolharitasi/yarim_hepsi.py, tests/test_yarim_hepsi.py · HEAD farkı adım yollarıyla kesişince yalnız o adım bayat, devirde tek Analiz satırı; unittest yarim_hepsi, zincir, devir*, onaytur, sorgu/arac zincir, yarim uçtan uca: 88 test OK (3 atlandı), bitis + kos_sonu_ozeti OK; ruff temiz; mypy koşamadı (Uygulama Denetimi uvx mypy'yi engelledi, os error 4551)
 - [ ] **12** Bilinmeyenler kaydı [id:: mot-dvr-12] [dependsOn:: mot-dvr-11] ^mot-dvr-12
   - kaynak:: [[F-0070 Devralma analizi tazeliği ve derinlik profili]]
   - dosyalar:: motor/yolharitasi/zincir.py, motor/yolharitasi/devir.py, tests/test_devir.py

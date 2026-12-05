@@ -1,23 +1,23 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %92 (842 / 910 yaprak) · güncellendi 2026-12-05T04:34:44+03:00
+yol-haritasi · %92 (843 / 910 yaprak) · güncellendi 2026-12-05T06:22:23+03:00
 
-▶ **[[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-11b|MOT-DVR-11b]]** Bayat adım · sırada
-  Motor › Devralma metodolojisi (2. parça) › 11 › 11b
+▶ **[[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-14a|MOT-DVR-14a]]** Sözleşme · sırada
+  Motor › Devralma metodolojisi (2. parça) › 14 › 14a
 
 ## Sırada
 
-1. [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-11b|MOT-DVR-11b]] Bayat adım
-2. [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-14a|MOT-DVR-14a]] Sözleşme
-3. [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-2a|MOT-DVR-2a]] Kalıplar
-4. [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-3a|MOT-DVR-3a]] Dal değiştirme
-5. [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-6a|MOT-DVR-6a]] Git satırı
-6. [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-7c|MOT-DVR-7c]] Veritabanı
-7. [[Harita 11 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-48b|MOT-HRT-48b]] Sürücü aşaması
-8. [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-15a|MOT-DVR-15a]] Dinamik iz
-9. [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-1a|MOT-DVR-1a]] Skill metni
-10. [[Plan yürütücü 22 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-114a|MOT-KOS-114a]] Motor: koşu bitince canlı not 'son yürüyen' olur (hazır kodu doğrula)
+1. [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-14a|MOT-DVR-14a]] Sözleşme
+2. [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-2a|MOT-DVR-2a]] Kalıplar
+3. [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-3a|MOT-DVR-3a]] Dal değiştirme
+4. [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-6a|MOT-DVR-6a]] Git satırı
+5. [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-7c|MOT-DVR-7c]] Veritabanı
+6. [[Harita 11 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-48b|MOT-HRT-48b]] Sürücü aşaması
+7. [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-15a|MOT-DVR-15a]] Dinamik iz
+8. [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-1a|MOT-DVR-1a]] Skill metni
+9. [[Plan yürütücü 22 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-114a|MOT-KOS-114a]] Motor: koşu bitince canlı not 'son yürüyen' olur (hazır kodu doğrula)
+10. [[Eklenti ve kurulum 2 — Claude Code eklentisi ve komutlar kolayca kurulur, güncel kalır#^ekl-kur-9a|EKL-KUR-9a]] SessionStart satırı
 
 ## Kişi kararı bekliyor
 
@@ -37,4 +37,4 @@ yol-haritasi · %92 (842 / 910 yaprak) · güncellendi 2026-12-05T04:34:44+03:00
 - [[S-0083 Skill önerisi «mot-dzn» iş türü tekrarlıyor]] (skill)
 - [[S-0084 MOT-HRT-51a Hazır harita işi rehberi taslağını geç]] (karar)
 
-Biten / iptal yaprak: 857
+Biten / iptal yaprak: 858
