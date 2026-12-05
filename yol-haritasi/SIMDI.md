@@ -1,7 +1,7 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %89 (927 / 1039 yaprak) · güncellendi 2026-12-06T01:33:03+03:00
+yol-haritasi · %89 (928 / 1039 yaprak) · güncellendi 2026-12-06T01:40:40+03:00
 
 ▶ **[[Düzen — her madde yerli yerinde#^mot-dzn-7|MOT-DZN-7]]** Çözüm: Tam takım kırık: 2 test düştü (43eaea76) · sırada
   Motor › Düzen — her madde yerli yerinde › 7
@@ -9,7 +9,7 @@ yol-haritasi · %89 (927 / 1039 yaprak) · güncellendi 2026-12-06T01:33:03+03:0
 ## Sırada
 
 1. [[Düzen — her madde yerli yerinde#^mot-dzn-7|MOT-DZN-7]] Çözüm: Tam takım kırık: 2 test düştü (43eaea76)
-2. [[FAZ 0 Keşif ve ana plan — C diski ve projeler yalnız metadata ile envanterlenir#^eko-ksf-3a|EKO-KSF-3a]] Motor kaydı
+2. [[FAZ 0 Keşif ve ana plan — C diski ve projeler yalnız metadata ile envanterlenir#^eko-ksf-4a|EKO-KSF-4a]] Proje planları karşılaştırması
 3. [[Düzen — her madde yerli yerinde#^mot-dzn-2c|MOT-DZN-2c]] Motor ekleme ön koşulu
 4. [[Plan yürütücü 23 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-119c|MOT-KOS-119c]] Gerçek laptopta tek uzak tam takım denemesi (ana oturum, ssh)
 5. [[Başlangıç hattı 20 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-161|MOT-BAS-161]] Uzak istem sınırı örnek testte 26 bayt payla geçiyor
@@ -29,4 +29,4 @@ yol-haritasi · %89 (927 / 1039 yaprak) · güncellendi 2026-12-06T01:33:03+03:0
 - [[S-0088 yh kos teşhis (bağımlılık) MOT-KOS-119 kodu kendi]] (engel)
 - [[S-0091 Tam takım kırık 2 test düştü (43eaea76)]] (hata)
 
-Biten / iptal yaprak: 942
+Biten / iptal yaprak: 943
