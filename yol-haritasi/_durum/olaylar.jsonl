@@ -4067,3 +4067,12 @@
 {"zaman": "2026-12-05T06:25:11+03:00", "olay": "sorun", "sorun": "S-0085", "id": "mot-dvr-14a", "tur": "skill", "cozum_id": "mot-dvr-21", "neden": "Skill önerisi: «mot-dvr» iş türü tekrarlıyor", "sinif": null, "ciddiyet": null}
 {"zaman": "2026-12-05T06:25:12+03:00", "olay": "soru", "id": "mot-dvr-21", "neden": "kapsam dışı"}
 {"zaman": "2026-12-05T06:25:12+03:00", "olay": "skill_uretim_soru", "tur": "mot-dvr", "sorun": "S-0085", "id": "mot-dvr-14a", "sonuc": "SOR"}
+{"zaman": "2026-12-05T06:25:12+03:00", "olay": "kos_commit", "id": "mot-dvr-14a", "sha": "9c194ce8", "dosya": 13, "onek": "yh gece"}
+{"zaman": "2026-12-05T06:25:12+03:00", "olay": "kos_sur_tur", "id": "mot-dvr-14a", "sonuc": "TAMAM", "yuva": 1}
+{"zaman": "2026-12-05T06:25:26+03:00", "olay": "basla", "id": "mot-dvr-2a", "zorla": null, "oturum": "yuva-1", "cakisma_onayli": null}
+{"zaman": "2026-12-05T06:26:47+03:00", "olay": "bitti_reddi", "id": "mot-dvr-2a", "neden": "kanıt dosyası yok: motor/yolharitasi/guvenlik_talimat.py"}
+{"zaman": "2026-12-05T06:26:59+03:00", "olay": "bitti", "id": "mot-dvr-2a", "kanit": "test 15/15 (unittest guvenlik_talimat + guvenlik_tara); ruff temiz; iş ağacının kendisi ve ana kök tarandı, 0 bulgu; yeni modül guvenlik_talimat ve testi iş ağacı yh/is/MOT-DVR-2A içinde, henüz commit'siz; mypy koşamadı (Uygulama Denetimi uvx mypy'yi engelledi, os error 4551); tarama adımına bağlama 2b", "tur": ["test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-12-05T06:27:12+03:00", "olay": "ekle", "id": "mot-dvr-22", "ust": null, "bulundu": "MOT-DVR-2a"}
+{"zaman": "2026-12-05T06:27:20+03:00", "olay": "yazma_genisledi", "id": "mot-dvr-2a", "dosyalar": ["motor/yolharitasi/guvenlik_talimat.py"]}
+{"zaman": "2026-12-05T06:27:20+03:00", "olay": "kos_birlestir", "id": "mot-dvr-2a", "durum": "birlesti", "yuva": 1}
+{"zaman": "2026-12-05T06:27:21+03:00", "olay": "kos_kaydet", "id": "mot-dvr-2a", "sonuc": "tamam", "ozet": "durum: bitti · Devralınan projedeki tuzak talimatları tanıyan tarama kalıpları yazıldı; ajanı kandıran metinler artık yakalanabiliyor.", "arac": 13, "token": 524060, "girdi": 26, "cache_okuma": 479289, "cache_yazma": 44745, "cikti": 13247, "model": "claude-haiku-5-5,claude-sonnet-5-5", "skill": [], "kademe": "sonnet-medium", "deneme": 1, "isabet": {"onerilen": 1, "okunan": 9, "ortak": 1, "eksik": 8, "okunmayan": 0, "eksik_ornek": ["motor/yolharitasi/arac.py", "motor/yolharitasi/backend.py", "motor/yolharitasi/guvenlik.py", "motor/yolharitasi/kanit.py", "skills/yh-kur/SKILL.md"]}}

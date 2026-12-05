@@ -54,6 +54,7 @@ kod: MOT-DVR
     - efor:: sonnet-medium
     - oncelik:: P2
     - kanit:: test 166/166 (sorgu testleri, 2 yeni); dosya: motor/yolharitasi/sorgu_paket.py (guven 0–100, 80 altı belirsiz listesine; alan hiç yoksa geçer). ruff temiz; mypy koşamadı: Uygulama Denetimi engeli os error 4551
+    - bulunan:: 0/1
 - [ ] **15** Ölü kod güvenli tarafta [id:: mot-dvr-15] ^mot-dvr-15
   - kaynak:: [[F-0071 Devralmada bulgu güveni ve bağımsız denetim]]
   - dosyalar:: motor/yolharitasi/toplama_olu.py, motor/yolharitasi/toplama_oneri.py, motor/yolharitasi/yarim.py, tests/test_toplama_olu.py

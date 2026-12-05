@@ -8,7 +8,7 @@ boyut: L
 merdiven: 5
 dogrulandi: evet
 maddeler: mot-dvr-1, mot-dvr-1a, mot-dvr-1b, mot-dvr-2, mot-dvr-2a, mot-dvr-2b, mot-dvr-3, mot-dvr-3a, mot-dvr-3b, mot-dvr-4, mot-dvr-4a, mot-dvr-5, mot-dvr-5a
-ilerleme: 0/13
+ilerleme: 1/13
 ---
 # F-0068 Devralmada güven sınırı: hedef repo talimatı veri, yıkıcı komut onaylı
 
