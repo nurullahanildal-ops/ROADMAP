@@ -44,3 +44,41 @@ Amaç: Claude Code eklentisi ve komutlar kolayca kurulur, güncel kalır.
     - kaynak:: [[F-0020 Araç denetimi projede gereksiz skill kanca MCP eklentiyi ölç]]
     - efor:: sonnet-medium
     - kanit:: test 1277 çalıştı, 2 hata önceden var (dosya adı K-0124 Varez); yeni test 2/2, ruff temiz; dosya: tests/test_arac_uctan_uca.py
+- [ ] **7** `yh surum` [id:: ekl-kur-7] ^ekl-kur-7
+  - kaynak:: [[F-0066 Sürüm kontrolü ve tek komutla güncelleme (yh surum yh guncelle)]]
+  - dosyalar:: motor/yolharitasi/surum.py, motor/yolharitasi/cli.py, tests/test_surum.py
+  - efor:: sonnet-medium
+  - [ ] **7a** Yerel katmanlar [id:: ekl-kur-7a] ^ekl-kur-7a
+    - kaynak:: [[F-0066 Sürüm kontrolü ve tek komutla güncelleme (yh surum yh guncelle)]]
+    - efor:: sonnet-medium
+    - oncelik:: P2
+    - dosyalar:: motor/yolharitasi/surum.py, motor/yolharitasi/cli.py, tests/test_surum.py
+  - [ ] **7b** Uzak karşılaştırma [id:: ekl-kur-7b] [dependsOn:: ekl-kur-7a] ^ekl-kur-7b
+    - kaynak:: [[F-0066 Sürüm kontrolü ve tek komutla güncelleme (yh surum yh guncelle)]]
+    - efor:: sonnet-medium
+    - oncelik:: P2
+    - dosyalar:: motor/yolharitasi/surum.py, motor/yolharitasi/cli.py, tests/test_surum.py
+- [ ] **8** `yh guncelle` [id:: ekl-kur-8] [dependsOn:: ekl-kur-7] ^ekl-kur-8
+  - kaynak:: [[F-0066 Sürüm kontrolü ve tek komutla güncelleme (yh surum yh guncelle)]]
+  - dosyalar:: motor/yolharitasi/surum.py, motor/yolharitasi/cli.py, tests/test_guncelle.py
+  - efor:: sonnet-medium
+  - [ ] **8a** Güncelle [id:: ekl-kur-8a] ^ekl-kur-8a
+    - kaynak:: [[F-0066 Sürüm kontrolü ve tek komutla güncelleme (yh surum yh guncelle)]]
+    - efor:: sonnet-medium
+    - oncelik:: P3
+    - dosyalar:: motor/yolharitasi/surum.py, motor/yolharitasi/cli.py, tests/test_guncelle.py
+- [ ] **9** Her projede uyarı [id:: ekl-kur-9] [dependsOn:: ekl-kur-7] ^ekl-kur-9
+  - kaynak:: [[F-0066 Sürüm kontrolü ve tek komutla güncelleme (yh surum yh guncelle)]]
+  - dosyalar:: motor/yolharitasi/kanca.py, eklenti/yh-harita/extension.js, tests/test_surum_kanca.py, tests/test_eklenti_surum.py
+  - efor:: sonnet-medium
+  - [ ] **9a** SessionStart satırı [id:: ekl-kur-9a] ^ekl-kur-9a
+    - kaynak:: [[F-0066 Sürüm kontrolü ve tek komutla güncelleme (yh surum yh guncelle)]]
+    - sade:: önbellekten (gerekirse arka planda yenileyerek) eskiyse tek satır; güncelse hiçbir şey
+    - efor:: sonnet-medium
+    - oncelik:: P3
+    - dosyalar:: motor/yolharitasi/kanca.py, motor/yolharitasi/surum.py, tests/test_surum_kanca.py
+  - [ ] **9b** Eklenti [id:: ekl-kur-9b] [dependsOn:: ekl-kur-9a] ^ekl-kur-9b
+    - kaynak:: [[F-0066 Sürüm kontrolü ve tek komutla güncelleme (yh surum yh guncelle)]]
+    - efor:: sonnet-medium
+    - oncelik:: P3
+    - dosyalar:: eklenti/yh-harita/extension.js, tests/test_eklenti_surum.py

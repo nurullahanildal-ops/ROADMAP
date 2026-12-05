@@ -56,6 +56,21 @@
   "motor/yolharitasi/uzak.py",
   "motor/yolharitasi/uzak_kapi.py"
  ],
+ "MOT-BAS-158": [
+  "motor/yolharitasi/kos.py",
+  "motor/yolharitasi/duraklat.py",
+  "motor/yolharitasi/kapanis.py"
+ ],
+ "MOT-BAS-159": [
+  "motor/yolharitasi/koruma.py",
+  "motor/yolharitasi/dosya.py"
+ ],
+ "MOT-BAS-160": [
+  "motor/yolharitasi/uzak_ssh.py",
+  "motor/yolharitasi/uzak.py",
+  "motor/yolharitasi/uzak_kapi.py",
+  "motor/yolharitasi/uzak_yuva.py"
+ ],
  "MOT-BAS-71a": [
   "motor/yolharitasi/kanca.py"
  ],

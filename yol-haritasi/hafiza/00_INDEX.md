@@ -78,3 +78,4 @@
 - [[Uzak ajan istemi ssh stdin'inden 4 KB üstünde takılır]] — Uzak yuvada iş dakikalarca 'çalışıyor' görünür, adım 0; laptopta iş ağacı yok, c
 - [[Uzak ajan istemi ssh stdin'inden büyükte takılır; scp ile do]] — Uzak yuvada 2000 karakterlik istem 0.7 sn'de geçti, 3000+ karakter (~6 KB) istem
 - [[Koşu durunca CANLI.md eski kalıyor]] — Koşu DUR ile çıktı, kos_canli.json silindi ama CANLI.md 'Şimdi yürüyen' gösterdi
+- [[Testler TEMP'i yh-örnek klasörleriyle doldurdu]] — TEMP'te 80.860 yh-örnek-* klasörü, ~3 milyon dosya; disk doluyor, elle silmek sa

@@ -44,3 +44,40 @@ kod: MOT-HRT
   - oneri:: Yol haritası + Ayrıntı ilk kart satırının hemen altına gelsin; Koşu sonu + İlerleme altına insin (sıra testi test_harita_yerlesim de güncellenir)
   - karar:: K-0247
   - kanit:: test 256/256 harita+eklenti testleri (test_harita_ekran tek başına 3 kez OK); dosya: harita/kokpit.js — K-0247: yol+ayrıntı ilk kart satırının altında, koşu sonu+ilerleme altta; test_harita_yerlesim sırası ve test_harita_metro_panel sürükleme kaynağı güncellendi; ruff temiz
+- [ ] **47** Cevap tek basışta [id:: mot-hrt-47] ^mot-hrt-47
+  - kaynak:: [[F-0065 Soru cevabı panelde tek basışta gitsin]]
+  - dosyalar:: harita/harita.html, eklenti/yh-harita/extension.js, tests/test_harita_cevap_tek_basis.py
+  - efor:: sonnet-medium
+  - [ ] **47a** Yeniden üret [id:: mot-hrt-47a] ^mot-hrt-47a
+    - kaynak:: [[F-0065 Soru cevabı panelde tek basışta gitsin]]
+    - efor:: sonnet-medium
+    - oncelik:: P1
+    - dosyalar:: harita/harita.html, eklenti/yh-harita/extension.js, tests/test_harita_cevap_tek_basis.py
+  - [ ] **47b** Düzelt [id:: mot-hrt-47b] [dependsOn:: mot-hrt-47a] ^mot-hrt-47b
+    - kaynak:: [[F-0065 Soru cevabı panelde tek basışta gitsin]]
+    - efor:: sonnet-medium
+    - oncelik:: P1
+    - dosyalar:: harita/harita.html, eklenti/yh-harita/extension.js, tests/test_harita_cevap_tek_basis.py
+- [ ] **48** Motor: yuva adımları ve sürücü aşaması canlı kayda [id:: mot-hrt-48] ^mot-hrt-48
+  - kaynak:: [[F-0064 Canlı koşu paneli her ajanın işi, modeli, aşaması ve zaman çizelgesi]]
+  - dosyalar:: motor/yolharitasi/yuva.py, motor/yolharitasi/kos.py, tests/test_kos_canli_yuva.py
+  - efor:: sonnet-medium
+  - [ ] **48a** Yuva adım halkası [id:: mot-hrt-48a] ^mot-hrt-48a
+    - kaynak:: [[F-0064 Canlı koşu paneli her ajanın işi, modeli, aşaması ve zaman çizelgesi]]
+    - efor:: sonnet-medium
+    - oncelik:: P2
+    - dosyalar:: motor/yolharitasi/yuva.py, motor/yolharitasi/kos.py, tests/test_kos_canli_yuva.py
+  - [ ] **48b** Sürücü aşaması [id:: mot-hrt-48b] [dependsOn:: mot-hrt-48a] ^mot-hrt-48b
+    - kaynak:: [[F-0064 Canlı koşu paneli her ajanın işi, modeli, aşaması ve zaman çizelgesi]]
+    - efor:: sonnet-medium
+    - oncelik:: P2
+    - dosyalar:: motor/yolharitasi/yuva.py, motor/yolharitasi/kos.py, tests/test_kos_canli_yuva.py
+- [ ] **49** Eklenti: çok ajanlı canlı bant [id:: mot-hrt-49] [dependsOn:: mot-hrt-48] ^mot-hrt-49
+  - kaynak:: [[F-0064 Canlı koşu paneli her ajanın işi, modeli, aşaması ve zaman çizelgesi]]
+  - dosyalar:: eklenti/yh-harita/extension.js, harita/kokpit.js, tests/test_eklenti_canli_yuva.py
+  - efor:: sonnet-medium
+  - [ ] **49a** `canliDurum` yuva listesi + aşama + sağlık [id:: mot-hrt-49a] ^mot-hrt-49a
+    - kaynak:: [[F-0064 Canlı koşu paneli her ajanın işi, modeli, aşaması ve zaman çizelgesi]]
+    - efor:: sonnet-medium
+    - oncelik:: P2
+    - dosyalar:: eklenti/yh-harita/extension.js, harita/kokpit.js, tests/test_eklenti_canli_yuva.py

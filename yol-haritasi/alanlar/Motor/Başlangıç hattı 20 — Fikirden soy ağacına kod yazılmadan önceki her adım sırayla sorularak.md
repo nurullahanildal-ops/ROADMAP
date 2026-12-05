@@ -21,7 +21,7 @@ efor: opus-high
   - bulundu:: mot-bas-153
   - kanit:: test 8/8 (tests.test_kurulum_onlem_yarim) · ruff ve mypy temiz · ilgili testlerde kalan bekçi kırığı tabanda da var (değişmeyen eski karar notu)
   - bulunan:: 0/1
-- [ ] **157** Önlem: Uzak ajan istemi ssh stdin'inden 4 KB üstünde takılır [id:: mot-bas-157] ^mot-bas-157
+- [-] **157** Önlem: Uzak ajan istemi ssh stdin'inden 4 KB üstünde takılır [id:: mot-bas-157] ^mot-bas-157
   - oncelik:: P3
   - ders:: Uzak ajan istemi ssh stdin'inden 4 KB üstünde takılır
   - kaynak:: ders Uzak ajan istemi ssh stdin'inden 4 KB üstünde takılır
@@ -34,3 +34,22 @@ efor: opus-high
   - secenek:: Hayır, iptal
   - oneri:: Şimdi yap
   - karar:: K-0294
+  - iptal:: K-0299: ssh uzak yuva yolu ölü kod, yerini F-0067 GitHub ekip kipi (MOT-EKP) aldı
+- [ ] **158** Önlem: Koşu durunca CANLI.md eski kalıyor [id:: mot-bas-158] ^mot-bas-158
+  - oncelik:: P1
+  - ders:: Koşu durunca CANLI.md eski kalıyor
+  - kaynak:: ders Koşu durunca CANLI.md eski kalıyor
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium
+- [ ] **159** Önlem: Testler TEMP'i yh-örnek klasörleriyle doldurdu [id:: mot-bas-159] ^mot-bas-159
+  - oncelik:: P1
+  - ders:: Testler TEMP'i yh-örnek klasörleriyle doldurdu
+  - kaynak:: ders Testler TEMP'i yh-örnek klasörleriyle doldurdu
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium
+- [ ] **160** Önlem: Uzak ajan istemi ssh stdin'inden büyükte takılır; scp ile dosya gönder [id:: mot-bas-160] ^mot-bas-160
+  - oncelik:: P1
+  - ders:: Uzak ajan istemi ssh stdin'inden büyükte takılır; scp ile do
+  - kaynak:: ders Uzak ajan istemi ssh stdin'inden büyükte takılır; scp ile do
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium

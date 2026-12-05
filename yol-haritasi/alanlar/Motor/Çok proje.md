@@ -5,7 +5,7 @@ kod: MOT-PRJ
 ---
 # Çok proje
 
-- [ ] **1** Motor kaydı ve tarama [id:: mot-prj-1] ^mot-prj-1
+- [x] **1** Motor kaydı ve tarama [id:: mot-prj-1] ^mot-prj-1
   - kaynak:: [[F-0062 Çoklu proje sürücü projenin MOTORLAR dalı]]
   - dosyalar:: motor/yolharitasi/proje.py, motor/yolharitasi/ayar.py, motor/yolharitasi/cli.py, tests/test_proje.py
   - efor:: sonnet-medium
@@ -15,11 +15,11 @@ kod: MOT-PRJ
     - oncelik:: P2
     - dosyalar:: motor/yolharitasi/proje.py, motor/yolharitasi/ayar.py, motor/yolharitasi/cli.py, tests/test_proje.py
     - kanit:: ayar.motorlar: [[motor]] ad/kok(göreli|mutlak)/takma, bozuk ve çift ad YhHata; proje.py: yh proje liste [--json] motor başına kurulu mu, %, imleç, yarım, açık soru; motor salt okunur yüklenir, yazılmaz (test). tests.test_proje 6 test + test_cli_esleme + test_yerimi: 23 test OK; ruff temiz; mypy 150 dosya temiz; gerçek depoda 'motor yok' çıktısı
-  - [ ] **1b** Projeler klasörünü tarama ve motor ekleme [id:: mot-prj-1b] [dependsOn:: mot-prj-1a] ^mot-prj-1b
+  - [x] **1b** Projeler klasörünü tarama ve motor ekleme [id:: mot-prj-1b] [dependsOn:: mot-prj-1a] ^mot-prj-1b
     - kaynak:: [[F-0062 Çoklu proje sürücü projenin MOTORLAR dalı]]
     - efor:: sonnet-medium
     - oncelik:: P3
-    - dosyalar:: motor/yolharitasi/proje.py, motor/yolharitasi/cli.py, tests/test_proje.py
+    - dosyalar:: motor/yolharitasi/proje.py, motor/yolharitasi/cli.py, tests/test_proje.py, motor/yolharitasi/dosya.py, motor/yolharitasi/koruma.py, motor/yolharitasi/kos.py, tests/__init__.py, tests/ornek.py, tests/test_amac.py, tests/test_arayuz_devir_72d.py, tests/test_arayuz_tara_72b.py, tests/test_bak.py, tests/test_brandkit_devir.py, tests/test_canli.py, tests/test_commit_kod_eksik_123.py, tests/test_devir.py, tests/test_dogrula.py, tests/test_eklenti.py, tests/test_eklenti_proje.py, tests/test_gizlilik.py, tests/test_gizlilik_gecici_yerimi_153.py, tests/test_gizlilik_is_agaci_70c.py, tests/test_gizlilik_serbest.py, tests/test_harita_cevap_akisi.py, tests/test_harita_hesap.py, tests/test_hat_varsayilan_alan.py, tests/test_hesap_dagitim_72c.py, tests/test_islem.py, tests/test_kaldir.py, tests/test_kasa_temiz.py, tests/test_kosu_dugmeleri.py, tests/test_sablon_3b.py, tests/test_sablon_icerik.py, tests/test_sablon_secim.py, tests/test_sablon_ticaret.py, tests/test_sablon_web.py, tests/test_yarim_dagnik_uctan_uca.py, tests/test_yarim_hepsi.py, tests/test_yarim_uctan_uca.py, tests/test_yerimi.py
     - paralel:: hayir
     - soru:: MOT-PRJ-1b: sahibi kapanmış, başka işleri kilitliyor; sahipliği zorla alalım mı?
     - sorun:: S-0078
@@ -28,6 +28,8 @@ kod: MOT-PRJ
     - secenek:: Hayır, iptal
     - oneri:: Şimdi yap
     - karar:: K-0293
+    - kanit:: test 14/14 tests/test_proje (8 yeni: tara salt okur/gizli atlar/bozuk ayar durdurmaz, ekle göreli-mutlak kök, takma, tırnak kaçışı, motora yazmaz, kurulu olmayana yazmaz, çift kök/ad/sürücü/yok klasör reddi, CLI tara/ekle/--json) · paket listesi 1063 test: 1062 OK, tek hata tests.test_kos_hedef iş ağacı tabanında yok (ana dalda MOT-PRJ-5a ile gelmiş) · dosya: motor/yolharitasi/proje.py motor/yolharitasi/cli.py tests/test_proje.py · ruff temiz, mypy 150 dosya temiz · komut adı yh motor ekle yerine yh proje ekle; belge işi MOT-PRJ-13
+    - bulunan:: 0/1
 - [x] **2** Hedefe yönlendirme [id:: mot-prj-2] [dependsOn:: mot-prj-1a] ^mot-prj-2
   - kaynak:: [[F-0062 Çoklu proje sürücü projenin MOTORLAR dalı]]
   - dosyalar:: motor/yolharitasi/proje.py, motor/yolharitasi/fikir.py, motor/yolharitasi/devir.py, skills/yh/, commands/, docs/TASARIM.md, tests/test_proje_yonlendir.py
@@ -117,3 +119,6 @@ kod: MOT-PRJ
   - secenek:: Maddeyi ertele (taslak Temp klasöründe, silinebilir)
   - oneri:: PowerShell komutunu çalıştırdım, ajan doğrulayıp kapatsın
   - kanit:: test 38/38 tests/test_proje.py tests/test_proje_yonlendir.py tests/test_proje_gorunum.py tests/test_eklenti_proje.py · dosya: .claude/skills/mot-prj/SKILL.md · commit 7b0704e0 (kişi onayıyla kopyalandı) · 88 satır, CR 0, andığı yollar var
+- [ ] **14** Çözüm: Koşu yazma sınırını konu dışı dosyalarla kendiliğinden genişletiyor [id:: mot-prj-14] ^mot-prj-14
+  - oncelik:: P0
+  - sorun:: S-0079

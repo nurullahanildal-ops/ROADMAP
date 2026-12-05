@@ -1,0 +1,88 @@
+---
+tur: alan
+kategori: "[[Motor]]"
+kod: MOT-EKP
+---
+# Ekip kipi — her makine GitHub klonundan bağımsız geliştirici
+
+Amaç: İkinci makine (laptop) ya da başka geliştirici GitHub deposunu klonlayıp yh ile birbirini engellemeden iş alır, dalında yürütür, PR açar
+
+- [ ] **1** Ref sahipliği [id:: mot-ekp-1] ^mot-ekp-1
+  - kaynak:: [[F-0067 GitHub ekip kipi makineler ref sahipliği]]
+  - dosyalar:: motor/yolharitasi/ekip.py, motor/yolharitasi/sahiplik.py, tests/test_ekip_sahip.py
+  - efor:: sonnet-medium
+  - [ ] **1a** Al / bırak / listele [id:: mot-ekp-1a] ^mot-ekp-1a
+    - kaynak:: [[F-0067 GitHub ekip kipi makineler ref sahipliği]]
+    - efor:: sonnet-medium
+    - oncelik:: P2
+    - dosyalar:: motor/yolharitasi/ekip.py, tests/test_ekip_sahip.py
+  - [ ] **1b** Çakışma kuralına bağla [id:: mot-ekp-1b] [dependsOn:: mot-ekp-1a] ^mot-ekp-1b
+    - kaynak:: [[F-0067 GitHub ekip kipi makineler ref sahipliği]]
+    - efor:: sonnet-medium
+    - oncelik:: P2
+    - dosyalar:: motor/yolharitasi/ekip.py, motor/yolharitasi/sahiplik.py, tests/test_ekip_sahip.py
+- [ ] **2** Paylaşılan durum ayrımı [id:: mot-ekp-2] [dependsOn:: mot-ekp-1] ^mot-ekp-2
+  - kaynak:: [[F-0067 GitHub ekip kipi makineler ref sahipliği]]
+  - dosyalar:: .gitignore, .gitattributes, motor/yolharitasi/kalip.py, tests/test_ekip_durum.py
+  - efor:: sonnet-medium
+  - [ ] **2a** `_durum/` izlenmez [id:: mot-ekp-2a] ^mot-ekp-2a
+    - kaynak:: [[F-0067 GitHub ekip kipi makineler ref sahipliği]]
+    - efor:: sonnet-medium
+    - oncelik:: P2
+    - dosyalar:: .gitignore, motor/yolharitasi/kalip.py, tests/test_ekip_durum.py
+  - [ ] **2b** Üretilen notlar [id:: mot-ekp-2b] [dependsOn:: mot-ekp-2a] ^mot-ekp-2b
+    - kaynak:: [[F-0067 GitHub ekip kipi makineler ref sahipliği]]
+    - efor:: sonnet-medium
+    - oncelik:: P2
+    - dosyalar:: .gitattributes, motor/yolharitasi/kalip.py, tests/test_ekip_durum.py
+- [ ] **3** `yh kos --ekip` [id:: mot-ekp-3] [dependsOn:: mot-ekp-2] ^mot-ekp-3
+  - kaynak:: [[F-0067 GitHub ekip kipi makineler ref sahipliği]]
+  - dosyalar:: motor/yolharitasi/kos.py, motor/yolharitasi/ekip.py, motor/yolharitasi/cli.py, tests/test_ekip_kos.py
+  - efor:: sonnet-medium
+  - [ ] **3a** Seç-sahiplen-dal [id:: mot-ekp-3a] ^mot-ekp-3a
+    - kaynak:: [[F-0067 GitHub ekip kipi makineler ref sahipliği]]
+    - efor:: sonnet-medium
+    - oncelik:: P2
+    - dosyalar:: motor/yolharitasi/kos.py, motor/yolharitasi/ekip.py, motor/yolharitasi/cli.py, tests/test_ekip_kos.py
+  - [ ] **3b** Kapanış [id:: mot-ekp-3b] [dependsOn:: mot-ekp-3a] ^mot-ekp-3b
+    - kaynak:: [[F-0067 GitHub ekip kipi makineler ref sahipliği]]
+    - efor:: sonnet-medium
+    - oncelik:: P2
+    - dosyalar:: motor/yolharitasi/kos.py, motor/yolharitasi/ekip.py, tests/test_ekip_kos.py
+- [ ] **4** `yh ekip al` [id:: mot-ekp-4] [dependsOn:: mot-ekp-3] ^mot-ekp-4
+  - kaynak:: [[F-0067 GitHub ekip kipi makineler ref sahipliği]]
+  - dosyalar:: motor/yolharitasi/ekip.py, eklenti/yh-harita/extension.js, tests/test_ekip_al.py
+  - efor:: sonnet-medium
+  - [ ] **4a** PR listesi ve birleştirme önerisi [id:: mot-ekp-4a] ^mot-ekp-4a
+    - kaynak:: [[F-0067 GitHub ekip kipi makineler ref sahipliği]]
+    - efor:: sonnet-medium
+    - oncelik:: P3
+    - dosyalar:: motor/yolharitasi/ekip.py, eklenti/yh-harita/extension.js, tests/test_ekip_al.py
+- [ ] **5** SSH uzak yuva ölü kodunu sil [id:: mot-ekp-5] [dependsOn:: mot-ekp-3] ^mot-ekp-5
+  - kaynak:: [[F-0067 GitHub ekip kipi makineler ref sahipliği]]
+  - dosyalar:: motor/yolharitasi/uzak_yuva.py, motor/yolharitasi/uzak_ssh.py, motor/yolharitasi/uzak.py, motor/yolharitasi/uzak_kapi.py, motor/yolharitasi/makine.py, motor/yolharitasi/kos.py, motor/yolharitasi/cli.py, eklenti/yh-harita/extension.js, harita/harita.html, tests/, docs/TASARIM.md
+  - efor:: sonnet-medium
+  - [ ] **5a** Kod ve testler [id:: mot-ekp-5a] ^mot-ekp-5a
+    - kaynak:: [[F-0067 GitHub ekip kipi makineler ref sahipliği]]
+    - efor:: sonnet-medium
+    - oncelik:: P2
+    - dosyalar:: motor/yolharitasi/uzak_yuva.py, motor/yolharitasi/uzak_ssh.py, motor/yolharitasi/uzak.py, motor/yolharitasi/uzak_kapi.py, motor/yolharitasi/makine.py, motor/yolharitasi/kos.py, motor/yolharitasi/cli.py, eklenti/yh-harita/extension.js, harita/harita.html, tests/
+  - [ ] **5b** Harita ve belge [id:: mot-ekp-5b] [dependsOn:: mot-ekp-5a] ^mot-ekp-5b
+    - kaynak:: [[F-0067 GitHub ekip kipi makineler ref sahipliği]]
+    - efor:: sonnet-low
+    - oncelik:: P3
+    - dosyalar:: docs/TASARIM.md, yol-haritasi/
+- [ ] **6** Laptop tarifi ve gerçek deneme [id:: mot-ekp-6] [dependsOn:: mot-ekp-4, mot-ekp-5] ^mot-ekp-6
+  - kaynak:: [[F-0067 GitHub ekip kipi makineler ref sahipliği]]
+  - dosyalar:: README.md, docs/TASARIM.md
+  - efor:: sonnet-medium
+  - [ ] **6a** Tarif [id:: mot-ekp-6a] ^mot-ekp-6a
+    - kaynak:: [[F-0067 GitHub ekip kipi makineler ref sahipliği]]
+    - efor:: sonnet-medium
+    - oncelik:: P3
+    - dosyalar:: README.md, docs/TASARIM.md
+  - [ ] **6b** Gerçek deneme [id:: mot-ekp-6b] [dependsOn:: mot-ekp-6a] ^mot-ekp-6b
+    - kaynak:: [[F-0067 GitHub ekip kipi makineler ref sahipliği]]
+    - efor:: sonnet-medium
+    - oncelik:: P3
+    - dosyalar:: README.md

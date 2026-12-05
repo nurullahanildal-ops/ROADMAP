@@ -29,6 +29,30 @@
   ],
   "karma": "a2a28df94893"
  },
+ "MOT-BAS-158": {
+  "dosyalar": [
+   "motor/yolharitasi/kos.py",
+   "motor/yolharitasi/duraklat.py",
+   "motor/yolharitasi/kapanis.py"
+  ],
+  "karma": "f84a2804fea7"
+ },
+ "MOT-BAS-159": {
+  "dosyalar": [
+   "motor/yolharitasi/koruma.py",
+   "motor/yolharitasi/dosya.py"
+  ],
+  "karma": "124be9629b35"
+ },
+ "MOT-BAS-160": {
+  "dosyalar": [
+   "motor/yolharitasi/uzak_ssh.py",
+   "motor/yolharitasi/uzak.py",
+   "motor/yolharitasi/uzak_kapi.py",
+   "motor/yolharitasi/uzak_yuva.py"
+  ],
+  "karma": "f2439c7fc25d"
+ },
  "MOT-BEY-11": {
   "dosyalar": [
    "motor/yolharitasi/devir.py"

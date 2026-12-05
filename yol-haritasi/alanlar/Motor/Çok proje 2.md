@@ -48,3 +48,10 @@ kod: MOT-PRJ
   - bulundu:: mot-prj-2c
   - kanit:: test 67/67 tests/test_proje.py tests/test_proje_yonlendir.py tests/test_proje_gorunum.py tests/test_eklenti_proje.py tests/test_skill_tur_bag_119.py tests/test_istek.py · dosya: .claude/skills/mot-prj/SKILL.md · yeni kod yok: S-0075 MOT-PRJ-7 ile kapandı (commit 7b0704e0), bu madde istek I-0015'ten doğan kopya; 88 satır, CR 0; kopya açılma hatası ayrı iş
   - bulunan:: 0/1
+- [ ] **13** yh proje tara / ekle komutlarını belgele (TASARIM §14, skill kural 11, komut listesi) [id:: mot-prj-13] ^mot-prj-13
+  - efor:: sonnet-low
+  - dosyalar:: docs/TASARIM.md,skills/yh/SKILL.md,commands/yh.md,tests/test_proje_yonlendir.py
+  - sade:: Yeni proje tarama ve motor ekleme komutları tasarım ve skill belgelerinde anlatılsın
+  - kuyruk:: sonra
+  - bulundu:: mot-prj-1b
+  - oncelik:: P3
