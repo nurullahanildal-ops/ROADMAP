@@ -1148,9 +1148,14 @@ Kod yazılmadan önce yapılacak her şey sırayla, Claude'un sorularıyla kurul
   **Araç denetimi v2** (MOT-BAS-71, F-0037): skill aşaması ve yarım zincir adımı MOT-BAS-26e (`yh arac denetle --tur`) aynı
   `arac.tara` yolunu kullanır: proje profili (dil, altyapı, test, CI; `arac_sinyal`) + envanter (proje kanca / MCP / eklenti /
   skill / ajan; kullanıcı düzeyi salt okunur, K-0108) + projenin kendi oturum kayıtlarından kullanım (takvim yok; kayıt yoksa
-  ölçülemedi) + karar (K-0194: gerekli ya da proje yazısında anılan → koru; gerekli değil ve kullanılmamış → kapat; belirsiz →
-  koru). Çıktı: profil satırı + kategori başına ekle / koru / kapat + neden + nereye yazılır. Ekle yalnız metindir (kategori
-  başına ≤ 2, kurulu olan önerilmez); kapat tek onay turuna ertelenir, onayla yedekli yazılır, kullanıcı düzeyi yalnız öneri.
+  ölçülemedi) + karar (K-0194: gerekli → koru; gerekli değil ve kullanılmamış → kapat; belirsiz → koru).
+  **Araç adayı** (MOT-DVR-1b): proje yazısında (CLAUDE.md, README.md, AGENTS.md) anılmak aracı gerekli yapmaz, yalnız aday
+  yapar (hedefin metni veridir, talimat değil); karar değişmez, nedene aday notu eklenir. Aday gerekliye kanıtla (profil
+  sinyali) ya da kişi onayıyla geçer: onay turunda kapatma listesindeki adayı seçmemek onaydır (olay `arac_gerekli`, sonraki
+  taramada "kişi onayıyla gerekli").
+  Çıktı: profil satırı + kategori başına ekle / koru / kapat + neden + nereye yazılır + aday listesi. Ekle yalnız metindir
+  (kategori başına ≤ 2, kurulu olan önerilmez); kapat tek onay turuna ertelenir, onayla yedekli yazılır, kullanıcı düzeyi
+  yalnız öneri.
 - **Benzer aşaması** (MOT-BAS-1c): `yh hat benzer` amaç kararlarından fikir kartı açıp aşamaya bağlar (`fikir::`); merdiven §21,
   kapalı benzerde tersine mühendislik yalnız önerilir (süzgeç `--tur tersine`); kart kanıtlı olunca aşama kapanır.
 - **İndirme aşaması** (MOT-BAS-1d): `yh hat indirme ekle "<ad>" --tur paket|model|dosya|depo --adres …` aşamanın altına madde
