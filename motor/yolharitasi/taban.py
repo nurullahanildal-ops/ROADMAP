@@ -4,16 +4,20 @@ Kırmızılar ilk sorun kayıtlarıdır: komut başına bir sorun (düğüme `en
 komut için yeniden yazılmaz (`ice:: taban:<ad>:<karma>`). Ham çıktı yalnız önbellekte (git dışı) durur; harita notuna yalnız özet,
 kırmızı test adları ve dosya yolları girer. Taban bir kez alınır; yeniden almak `--yeniden` ister (kişi isteyince / kilometre
 taşında).
+
+Onaydan önce komutların yan etkisi listelenir (pre / post betiği, migration, ağ, veri riski; F-0068). Bağımlılığı kurulu
+olmayan projede kalan komut "önceden kırık" değil "kurulum eksik"tir: sorun açmaz.
 """
 
 from __future__ import annotations
 
+import json
 import re
 import subprocess
 from pathlib import Path
 from typing import Any
 
-from . import git, olay
+from . import git, koruma, olay
 from .ayar import Ayar
 from .harita import Harita
 from .hata import YhHata
@@ -49,6 +53,130 @@ def komutlar(ayar: Ayar) -> dict[str, str]:
         if es in SIRA and es not in sonuc:
             sonuc[es] = d["komut"]
     return {ad: sonuc[ad] for ad in SIRA if ad in sonuc}
+
+
+# --- yan etki listesi (MOT-DVR-4a, F-0068): komut metni ve çağırdığı package.json betikleri; hiçbir şey çalışmaz ----------
+
+BETIK_RE = re.compile(
+    r"(?<![\w.-])(npm|pnpm|yarn|bun)(?:\.cmd)?(?:\s+-{1,2}[\w=-]+)*\s+(?:(run|run-script)(?:\s+-{1,2}[\w=-]+)*\s+)?([\w:.-]+)"
+)
+GOC_RE = re.compile(
+    r"(?i)(?<![\w-])(?:migrate|makemigrations|migration:run|db:push|db:seed)(?![\w-])"
+    r"|\balembic\s+(?:upgrade|downgrade)\b|\bdrizzle-kit\s+push\b|\bprisma\s+db\s+(?:push|seed)\b"
+    r"|\bdotnet\s+ef\s+database\b|(?<![\w-])(?:flyway|liquibase)(?![\w-])"
+)
+AG_RE = re.compile(
+    r"(?i)(?<![\w.-])(?:curl|wget|iwr|irm|invoke-webrequest|invoke-restmethod|npx|bunx|uvx|pipx)(?:\.exe|\.cmd)?(?![\w.-])"
+    r"|(?<![\w.-])(?:npm|pnpm|yarn|bun)(?:\.cmd)?\s+(?:install|ci|i|add|publish|audit|dlx)(?![\w:-])"
+    r"|\bpip3?\s+(?:install|download)\b|\bpoetry\s+(?:install|add|update)\b|\bgo\s+(?:get|install|mod\s+download)\b"
+    r"|\bcargo\s+(?:install|fetch|update)\b|\bgit\s+(?:clone|fetch|pull|push)\b"
+    r"|\bdocker(?:-compose|\s+compose)?\s+(?:pull|push|up|run|build)\b|\b(?:apt-get|apt|brew|choco|winget)\s+install\b"
+    r"|\b(?:composer|bundle)\s+(?:install|require|update)\b|\bdotnet\s+restore\b"
+)
+KURMA = frozenset(("install", "ci", "i", "add"))
+KURMA_BETIKLERI = ("preinstall", "install", "postinstall", "prepare")
+PAROLA_RE = re.compile(r"(://[^/\s:@]+:)[^/\s@]+@")
+
+
+def _paket(kok: Path) -> dict[str, Any]:
+    try:
+        v = json.loads((kok / "package.json").read_text(encoding="utf-8-sig"))
+    except (OSError, ValueError):
+        return {}
+    return v if isinstance(v, dict) else {}
+
+
+def _betikler(komut: str, betikler: dict[str, Any], gorulen: set[str]) -> list[tuple[str, str]]:
+    """Komutun çalıştıracağı package.json betikleri (ad, gövde): pre / asıl / post, iç içe `npm run` dahil."""
+    st: list[tuple[str, str]] = []
+    for m in BETIK_RE.finditer(komut):
+        arac, run, ad = m.group(1), m.group(2), m.group(3)
+        if not run and ad in KURMA:
+            adlar: tuple[str, ...] = KURMA_BETIKLERI
+        else:
+            if not run and arac == "npm":
+                ad = {"t": "test", "tst": "test"}.get(ad, ad)
+                if ad not in ("test", "start", "stop", "restart"):
+                    continue
+            if ad not in betikler:
+                continue
+            adlar = (f"pre{ad}", ad, f"post{ad}")
+        for a in adlar:
+            govde = betikler.get(a)
+            if isinstance(govde, str) and a not in gorulen:
+                gorulen.add(a)
+                st.append((a, govde))
+                st += _betikler(govde, betikler, gorulen)
+    return st
+
+
+def _goster(komut: str) -> str:
+    t = PAROLA_RE.sub(r"\1***@", " ".join(komut.split()))
+    return t if len(t) <= 100 else t[:99] + "…"
+
+
+def yan_etkiler(ayar: Ayar, komutlar_: dict[str, str]) -> list[str]:
+    """Onaydan önce gösterilen liste: taban komutu başına pre / post betiği, migration, ağ kuran komut, veri riski."""
+    betikler = _paket(ayar.kod_kok).get("scripts")
+    betikler = betikler if isinstance(betikler, dict) else {}
+    st: list[str] = []
+    for ad, komut in komutlar_.items():
+        for yer, govde in [("komut", komut), *_betikler(komut, betikler, set())]:
+            turler = []
+            if yer.startswith(("pre", "post")) and yer != "prepare" or yer in KURMA_BETIKLERI:
+                turler.append("pre / post betiği")
+            if GOC_RE.search(govde):
+                turler.append("migration")
+            if AG_RE.search(govde):
+                turler.append("ağ")
+            if risk := next((x for x in koruma.veri_riskleri(govde) if x), None):
+                turler.append(f"veri riski: {risk}")
+            if turler:
+                st.append(f"{ad} · {', '.join(turler)} · {yer}: `{_goster(govde)}`")
+    return list(dict.fromkeys(st))
+
+
+# --- kurulum eksik (MOT-DVR-4a) ----------------------------------------------------------------------------------------
+
+PY_MODUL = re.compile(r"(?:ModuleNotFoundError: No module named |^\S*python[\w.]*(?:\.exe)?: No module named )'?([\w.]+)'?", re.M)
+JS_MODUL = re.compile(r"Cannot find (?:module|package) '((?![.\\/#~]|@/|[A-Za-z]:)[^'\n]+)'")
+ARAC_YOK = (
+    re.compile(r"'([^'\n]+)' is not recognized as an internal or external command"),
+    re.compile(r"'([^'\n]+)' i. ya da d.{1,2} komut"),
+    re.compile(r"(?:^|: )(?:line \d+: |\d+: )?([\w-][\w.-]*): (?:command )?not found\s*$", re.M),
+)
+
+
+def _yerel_modul(kok: Path, ad: str) -> bool:
+    ust = ad.split(".")[0]
+    return any(next(kok.glob(on + ust + son), None) is not None for on in ("", "*/", "*/*/") for son in ("", ".py"))
+
+
+def _node_kurulu_degil(komut: str, kok: Path) -> bool:
+    p = _paket(kok)
+    if not BETIK_RE.search(komut) or not (p.get("dependencies") or p.get("devDependencies")):
+        return False
+    for d in (kok, *kok.parents):
+        if (d / "node_modules").is_dir() or (d / ".pnp.cjs").is_file():
+            return False
+        if (d / ".git").exists():
+            break
+    return True
+
+
+def kurulum_eksigi(komut: str, cikti: str, kirmizi: list[str], kok: Path) -> str:
+    """Kalan komutun nedeni eksik kurulumsa kısa neden, değilse "". Eksik modül yalnız bütün kırmızıları açıklıyorsa
+    sayılır; projenin kendi modülü bulunamıyorsa bu gerçek kırıktır."""
+    if _node_kurulu_degil(komut, kok):
+        return "node_modules yok (bağımlılıklar kurulmamış)"
+    moduller = [m for m in PY_MODUL.findall(cikti) if not _yerel_modul(kok, m)] + JS_MODUL.findall(cikti)
+    if moduller and len(moduller) >= len(kirmizi) and "AssertionError" not in cikti:
+        return "bulunamayan paket: " + ", ".join(list(dict.fromkeys(moduller))[:GOSTER])
+    if not kirmizi:
+        for desen in ARAC_YOK:
+            if m := desen.search(cikti):
+                return f"bulunamayan araç: {m.group(1)}"
+    return ""
 
 
 def _calistir(komut: str, kok: Path, zaman_asimi: int) -> tuple[bool, str]:
@@ -137,11 +265,16 @@ def al(ayar: Ayar, onay: bool, yeniden: bool = False) -> dict[str, Any]:
     for ad, komut in komutlar(ayar).items():
         ok, cikti = _calistir(komut, ayar.kod_kok, ayar.zaman_asimi)
         sonuc[ad] = {"komut": komut, "ok": ok, "son": cikti[-SON:], **({} if ok else ayristir(ad, cikti, ayar.kok))}
+        if not ok and (eksik := kurulum_eksigi(komut, cikti, sonuc[ad]["kirmizi"], ayar.kod_kok)):
+            sonuc[ad]["eksik"] = eksik
     yeni: dict[str, Any] = {"zaman": olay.simdi(), "sonuc": sonuc}
     if c := git.son_commit(ayar.kok):
         yeni["sha"] = c["sha"]  # değişen dosyalar bu commit'ten bu yana sayılır
     if v.get("sonuc"):
-        yeni["ilk"] = v.get("ilk") or {k: v[k] for k in ("zaman", "sonuc", "sha") if k in v}
+        ilk = v.get("ilk") or {k: v[k] for k in ("zaman", "sonuc", "sha") if k in v}
+        # kurulum eksikken ölçülemeyen komutun ilk ölçümü, kurulumdan sonraki ilk gerçek sonuçtur
+        olculen = {a: sonuc[a] if s.get("eksik") and a in sonuc else s for a, s in ilk.get("sonuc", {}).items()}
+        yeni["ilk"] = {**ilk, "sonuc": olculen}
     if sonuc:
         _yaz_json(_yol(ayar), yeni)
     return yeni
@@ -165,7 +298,7 @@ def sorunlar_yaz(ayar: Ayar, v: dict[str, Any], dugum: str, alan: str | None = N
     degisti = False
     tarih = str(v.get("zaman", ""))[:16]
     for ad, s in v.get("sonuc", {}).items():
-        if s.get("ok"):
+        if s.get("ok") or s.get("eksik"):  # kurulum eksik: kırık ölçülmedi, "önceden var" sorunu açılmaz
             continue
         an = anahtar(ad, s["komut"])
         if an in var:
@@ -210,7 +343,7 @@ OTO_NOT = "çözüm maddesi bitti"  # `cozulenleri_kapat` kendi notu: kişinin g
 
 def _bulgular(s: dict[str, Any] | None) -> list[str] | None:
     """Komutun bulguları: None = koşulmadı, [] = geçti, kırmızılar; kırmızısı ayrışmayan kırık komut tek bulgu (BUTUN)."""
-    if s is None:
+    if s is None or s.get("eksik"):
         return None
     if s.get("ok"):
         return []
@@ -218,7 +351,9 @@ def _bulgular(s: dict[str, Any] | None) -> list[str] | None:
 
 
 def _durum(s: dict[str, Any] | None) -> str:
-    return "yok" if s is None else "geçti" if s.get("ok") else "KIRIK"
+    if s is None:
+        return "yok"
+    return "geçti" if s.get("ok") else "kurulum eksik" if s.get("eksik") else "KIRIK"
 
 
 def kiyas(ilk: dict[str, Any], son: dict[str, Any]) -> dict[str, Any]:
@@ -376,6 +511,8 @@ def metin(ayar: Ayar, v: dict[str, Any] | None, yazildi: dict[str, Any] | None =
             return "\n".join([*st, "build / test komutu bulunamadı: `.yolharitasi.toml` [tarif] ile ekle."])
         st.append("Çalışacak (proje kodu çalışır; kişi onayıyla `--onay`, bir kez):")
         st += [f"- {ad}: `{komut}`" for ad, komut in k.items()]
+        if etki := yan_etkiler(ayar, k):
+            st += ["", "Yan etki (onaydan önce bak, F-0068):", *(f"- {x}" for x in etki)]
         return "\n".join(st)
     if not v.get("sonuc"):
         return "\n".join([*st, "build / test komutu bulunamadı: `.yolharitasi.toml` [tarif] ile ekle; taban yazılmadı."])
@@ -385,6 +522,12 @@ def metin(ayar: Ayar, v: dict[str, Any] | None, yazildi: dict[str, Any] | None =
         if s.get("ok"):
             st.append(f"- {ad}: geçti · `{s['komut']}`")
             continue
+        if s.get("eksik"):
+            st.append(
+                f"- {ad}: KURULUM EKSİK (önceden kırık değil) · `{s['komut']}` · {s['eksik']} · kurulum kişinin onayıyla, "
+                "sonra `--onay --yeniden`"
+            )
+            continue
         k = s.get("kirmizi", [])
         satir = f"- {ad}: KIRIK (önceden var) · `{s['komut']}` · {s.get('ozet', '')}"
         if k:
@@ -392,7 +535,7 @@ def metin(ayar: Ayar, v: dict[str, Any] | None, yazildi: dict[str, Any] | None =
         if s.get("sorun"):
             satir += f" · {s['sorun']}"
         st.append(satir)
-    kirik = [ad for ad, s in v["sonuc"].items() if not s.get("ok")]
+    kirik = [ad for ad, s in v["sonuc"].items() if not s.get("ok") and not s.get("eksik")]
     if kiyasla and not v.get("eski") and (kiyas_ := kiyas_satirlari(ayar, v)):
         st += ["", "## Önce / sonra (ilk tabana göre, MOT-VRM-8a)", *(f"- {e}: {d}" for e, d in kiyas_)]
         st.append("Yarım hat bittiyse bitiş kartı: `yh yarim bitis`")
