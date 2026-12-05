@@ -1,7 +1,7 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %97 (908 / 935 yaprak) · güncellendi 2026-12-05T18:14:02+03:00
+yol-haritasi · %97 (908 / 935 yaprak) · güncellendi 2026-12-05T18:14:08+03:00
 
 ▶ **[[Düzen 2#^mot-dzn-2b-2|MOT-DZN-2b-2]]** Taşımada bağ kırma/koruma ve varsayılan ikinci bağ · sırada
   Motor › Düzen — her madde yerli yerinde (2. parça) › 2 › 2b › 2b-2
