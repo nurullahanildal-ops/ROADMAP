@@ -123,6 +123,7 @@ Amaç: Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu, taze a
     - efor:: sonnet-medium
     - oncelik:: P3
     - kanit:: kod_haritasi graphify-out olsa da kendi stdlib ağını kurar (erken boş moduller dönüşü ve mimari.py'deki 'sayılmadı' işareti kaldırıldı); tests/test_mimari.py test_graphify_varken_bulgu_bosalmaz; test_mimari, test_eklenti, test_backend, test_onaytur, test_amac 79 test OK; kesif anan öteki 10 modül 71 test OK (2 atlandı); ruff temiz; mypy motor 154 dosya temiz
+    - bulunan:: 1/1
 - [?] **21** Çözüm: Skill önerisi: «mot-dvr» iş türü tekrarlıyor [id:: mot-dvr-21] ^mot-dvr-21
   - oncelik:: P2
   - sorun:: S-0085
