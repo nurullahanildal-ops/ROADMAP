@@ -5,6 +5,7 @@
 
 - `yikici_git(komut)`: kabuk komutunda paylaşılan ağacı geri alan / silen git çağrısı (kanca reddeder; tırnak ve heredoc
   içindeki metin taranmaz).
+- `dal_degistiren(komut)` + `yarim_hatta(ayar)`: yarım hatta düz dal değiştirme / `clean` tek onaya düşer (MOT-DVR-3a).
 - `nokta(ayar, neden)`: `git stash create` ile ağaca dokunmadan anlık commit, `refs/yh-koruma/<zaman>` adıyla (son 20).
 - `git_durumu` / `ihlal_izi`: işçiden önce / sonra stash sayısı ve HEAD reflog'u; yıkıcı git izi varsa nedeni.
 - `onceki_test(ayar)`: önceden var olan test hatası için HEAD'i geçici worktree'de dener (stash yerine).
@@ -22,6 +23,7 @@ import re
 import subprocess
 import tempfile
 import time
+from collections.abc import Iterator
 from pathlib import Path
 from typing import Any
 
@@ -83,8 +85,8 @@ def _ad(simge: str) -> str:
     return simge.lstrip("$(`").rstrip(")`")
 
 
-def yikici_git(komut: str) -> str | None:
-    """Paylaşılan çalışma ağacındaki başka işi geri alabilecek / silebilecek git çağrısının kısa adı; yoksa None."""
+def _git_cagrilari(komut: str) -> Iterator[tuple[list[str], str, list[str]]]:
+    """Komuttaki git çağrıları: (alt komuttan önceki genel seçenekler, alt komut, argümanlar)."""
     for k in _komutlar(komut):
         for i, s in enumerate(k):
             if s.startswith(('"', "'")) or _ad(s).replace("\\", "/").rsplit("/", 1)[-1] not in ("git", "git.exe"):
@@ -94,30 +96,82 @@ def yikici_git(komut: str) -> str | None:
                 j += 2 if _ad(k[j]) in ("-C", "-c") else 1
             if j >= len(k):
                 continue
-            alt, arg = _ad(k[j]), [_ad(x).strip("\"'") for x in k[j + 1 :]]
-            if alt == "stash" and (not arg or arg[0] not in ("list", "show", "create")):
-                return "git stash" + (f" {arg[0]}" if arg else "")
-            if "--autostash" in arg or any(_ad(x).lower().startswith(("rebase.autostash", "merge.autostash")) for x in k[:j]):
-                return f"git {alt} --autostash (gizli stash)"
-            if alt == "checkout-index" and {"-f", "--force"} & set(arg):
-                return "git checkout-index -f"
-            if alt == "read-tree" and "--reset" in arg:
-                return "git read-tree --reset"
-            if alt == "checkout":
-                yolsuz = [x for x in arg if not x.startswith("-")]
-                if {"-b", "-B", "--orphan"} & set(arg):
-                    continue  # yeni dal açmak dosyaya yazmaz
-                if "--" in arg or "." in yolsuz or len(yolsuz) >= 2 or {"-f", "--force", "-p", "--patch"} & set(arg):
-                    return "git checkout (dosya üstüne yazma)"
-            if alt == "restore" and not (set(arg) & {"--staged", "-S"} and not set(arg) & {"--worktree", "-W"}):
-                return "git restore"
-            if alt == "reset" and set(arg) & {"--hard", "--merge", "--keep"}:
-                return "git reset " + next(x for x in arg if x in ("--hard", "--merge", "--keep"))
-            if alt == "clean" and any(x == "--force" or (re.fullmatch(r"-[a-zA-Z]*f[a-zA-Z]*", x)) for x in arg):
-                return "git clean -f"
-            if alt == "switch" and set(arg) & {"--discard-changes", "-f", "--force"}:
-                return "git switch --discard-changes"
+            yield [_ad(x) for x in k[:j]], _ad(k[j]), [_ad(x).strip("\"'") for x in k[j + 1 :]]
+
+
+def yikici_git(komut: str) -> str | None:
+    """Paylaşılan çalışma ağacındaki başka işi geri alabilecek / silebilecek git çağrısının kısa adı; yoksa None."""
+    for genel, alt, arg in _git_cagrilari(komut):
+        if alt == "stash" and (not arg or arg[0] not in ("list", "show", "create")):
+            return "git stash" + (f" {arg[0]}" if arg else "")
+        if "--autostash" in arg or any(x.lower().startswith(("rebase.autostash", "merge.autostash")) for x in genel):
+            return f"git {alt} --autostash (gizli stash)"
+        if alt == "checkout-index" and {"-f", "--force"} & set(arg):
+            return "git checkout-index -f"
+        if alt == "read-tree" and "--reset" in arg:
+            return "git read-tree --reset"
+        if alt == "checkout":
+            yolsuz = [x for x in arg if not x.startswith("-")]
+            if {"-b", "-B", "--orphan"} & set(arg):
+                continue  # yeni dal açmak dosyaya yazmaz
+            if "--" in arg or "." in yolsuz or len(yolsuz) >= 2 or {"-f", "--force", "-p", "--patch"} & set(arg):
+                return "git checkout (dosya üstüne yazma)"
+        if alt == "restore" and not (set(arg) & {"--staged", "-S"} and not set(arg) & {"--worktree", "-W"}):
+            return "git restore"
+        if alt == "reset" and set(arg) & {"--hard", "--merge", "--keep"}:
+            return "git reset " + next(x for x in arg if x in ("--hard", "--merge", "--keep"))
+        if alt == "clean" and any(x == "--force" or (re.fullmatch(r"-[a-zA-Z]*f[a-zA-Z]*", x)) for x in arg):
+            return "git clean -f"
+        if alt == "switch" and set(arg) & {"--discard-changes", "-f", "--force"}:
+            return "git switch --discard-changes"
     return None
+
+
+def _hedefler(arg: list[str]) -> list[str]:
+    """Seçenek ve yönlendirme olmayan argümanlar (`2>&1`, `> dosya` hedef sayılmaz; tek `-` önceki daldır)."""
+    st: list[str] = []
+    atla = False
+    for x in arg:
+        if atla or "<" in x or ">" in x:
+            atla = not atla and x.endswith((">", "<"))
+        elif x == "-" or not x.startswith("-"):
+            st.append(x)
+    return st
+
+
+def dal_degistiren(komut: str) -> str | None:
+    """MOT-DVR-3a: `yikici_git`in geçirdiği ama çalışma ağacını başka hâle getirebilen düz git çağrısının kısa adı:
+    `checkout <dal|dosya>`, `switch <dal>`, kuru olmayan `clean`. Ağaca dokunmadan yeni dal açmak sayılmaz."""
+    for _, alt, arg in _git_cagrilari(komut):
+        if {"-h", "--help"} & set(arg):
+            continue
+        hedef = _hedefler(arg)
+        if alt in ("checkout", "switch"):
+            yeni = {"-b", "-B", "--orphan"} if alt == "checkout" else {"-c", "-C", "--create", "--force-create"}
+            if yeni & set(arg):
+                degisir = len(hedef) >= 2 or (alt == "switch" and "--orphan" in arg)  # başlangıç noktası verilmiş
+            else:
+                degisir = bool(hedef) or "--detach" in arg or (alt == "switch" and "--orphan" in arg)
+            if degisir:
+                return f"git {alt}"
+        if alt == "clean" and not any(x == "--dry-run" or re.fullmatch(r"-[a-zA-Z]*n[a-zA-Z]*", x) for x in arg):
+            return "git clean"
+    return None
+
+
+def yarim_hatta(ayar: Ayar) -> bool:
+    """Proje yarım hatta mı: kapanmamış `hat:: yarim` adım maddesi var."""
+    from .harita import Harita
+
+    return any(m.deger("hat") == "yarim" and m.kutu not in "x-" for m in Harita.yukle(ayar).maddeler.values())
+
+
+def yarim_nedeni(ad: str) -> str:
+    return (
+        f"yh koruma: proje yarım hatta; `{ad}` devralınan ağacı başka hâle getirir, kaydedilmemiş iş karışabilir ya da "
+        "silinebilir (F-0068). Onaysız çalışmaz; ağaca dokunmadan bakmak için `git show <dal>:<yol>`, `git log <dal>`, "
+        "`git diff <dal>`."
+    )
 
 
 def red_nedeni(komut: str) -> str | None:

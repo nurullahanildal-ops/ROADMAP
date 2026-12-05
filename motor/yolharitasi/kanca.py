@@ -445,10 +445,27 @@ def _dis_eylem_nedeni(kok: Path, komut: str) -> str | None:
     )
 
 
+def _yarim_dal_nedeni(kok: Path, komut: str) -> tuple[str, str] | None:
+    """MOT-DVR-3a: yarım hatta düz dal değiştirme / `clean`. (karar, neden): elle sohbette kişiye tek onay (`ask`),
+    sürücü işçisinde red. Harita okunamazsa yarım hat varsayılır: kapı kendiliğinden açılmaz."""
+    from . import koruma
+
+    ad = koruma.dal_degistiren(komut)
+    if ad is None:
+        return None
+    try:
+        if not koruma.yarim_hatta(yukle(kok)):
+            return None
+    except Exception:  # noqa: BLE001 — kapı okunamıyorsa açılmaz
+        pass
+    return "deny" if os.environ.get("YH_KOS_SURUCU") == "1" else "ask", koruma.yarim_nedeni(ad)
+
+
 def git(girdi: dict[str, Any]) -> dict[str, Any] | None:
     """PreToolUse (Bash / PowerShell), MOT-KOS-50b (K-0141): yh projesinde paylaşılan çalışma ağacını geri alan ya da
     silen git komutu (stash, checkout --, restore, reset --hard, clean -f) reddedilir; güvenli yol söylenir.
-    MOT-KOS-100b: işçinin onaysız dış eylem komutu da burada reddedilir."""
+    MOT-KOS-100b: işçinin onaysız dış eylem komutu da burada reddedilir.
+    MOT-DVR-3a: yarım hatta düz `checkout` / `switch` / `clean` tek onaya düşer, işçide reddedilir."""
     from . import koruma
 
     if girdi.get("tool_name") not in (None, "Bash", "PowerShell"):
@@ -458,9 +475,12 @@ def git(girdi: dict[str, Any]) -> dict[str, Any] | None:
     komut = ti.get("command") if isinstance(ti, dict) else None
     if kok is None or not isinstance(komut, str):
         return None
-    olay_adi, neden = "git_red", koruma.red_nedeni(komut)
+    karar, olay_adi, neden = "deny", "git_red", koruma.red_nedeni(komut)
     if not neden:
         olay_adi, neden = "dis_eylem_red", _dis_eylem_nedeni(kok, komut)
+    if not neden and (yarim := _yarim_dal_nedeni(kok, komut)):  # en sonda: red varken onay sorulmaz
+        karar, neden = yarim
+        olay_adi = "git_red" if karar == "deny" else "git_onay"
     if not neden:
         return None
     try:
@@ -470,7 +490,7 @@ def git(girdi: dict[str, Any]) -> dict[str, Any] | None:
     except Exception:  # noqa: BLE001 — olay yazılamasa da red geçerli
         pass
     return {
-        "hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny", "permissionDecisionReason": neden}
+        "hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": karar, "permissionDecisionReason": neden}
     }
 
 
