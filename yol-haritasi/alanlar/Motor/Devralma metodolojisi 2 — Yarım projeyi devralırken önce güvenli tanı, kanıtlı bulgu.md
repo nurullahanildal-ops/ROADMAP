@@ -38,14 +38,15 @@ kod: MOT-DVR
     - efor:: sonnet-medium
     - oncelik:: P3
     - kanit:: dosya: motor/yolharitasi/zincir.py, devir.py, onaytur.py, amac.py, cli.py, tests/test_devir.py, tests/test_onaytur.py, docs/TASARIM.md · adımın 'bilinmeyen:' satırları zincir kaydına geçer, devir kartında Meçhul satırı ve onay turu sorusunda listelenir; unittest devir/zincir/amac/onaytur anan 75 test modülü: 891 test OK (3 atlandı); ruff temiz; mypy koşamadı: Uygulama Denetimi uvx mypy'yi engelledi (os error 4551)
-- [ ] **13** Derinlik profili [id:: mot-dvr-13] [dependsOn:: mot-dvr-11] ^mot-dvr-13
+- [x] **13** Derinlik profili [id:: mot-dvr-13] [dependsOn:: mot-dvr-11] ^mot-dvr-13
   - kaynak:: [[F-0070 Devralma analizi tazeliği ve derinlik profili]]
   - dosyalar:: motor/yolharitasi/yarim.py, motor/yolharitasi/yarim_hepsi.py, skills/yh-kur/SKILL.md, tests/test_yarim_hepsi.py
   - efor:: sonnet-medium
-  - [ ] **13a** Profiller [id:: mot-dvr-13a] ^mot-dvr-13a
+  - [x] **13a** Profiller [id:: mot-dvr-13a] ^mot-dvr-13a
     - kaynak:: [[F-0070 Devralma analizi tazeliği ve derinlik profili]]
     - efor:: sonnet-medium
     - oncelik:: P3
+    - kanit:: dosya: motor/yolharitasi/yarim.py, yarim_hepsi.py, cli.py, onaytur.py, zincir.py, bitis.py, skills/yh-kur/SKILL.md, tests/test_yarim_hepsi.py, tests/test_yarim_uctan_uca.py, tests/test_yarim_dagnik_uctan_uca.py · --derinlik hizli/standart/tam; unittest ilgili 98 modül: 1071 OK (5 atlandı); sonra YH_YAVAS_TEST=1 yarim_hepsi + yarim_uctan_uca 27 OK, yarim_dagnik_uctan_uca + yarim_hepsi 20 OK; ruff temiz; mypy (python -m mypy) 154 dosya temiz; tam takım koşulmadı (sürücüde)
 - [x] **14** Güven alanı [id:: mot-dvr-14] ^mot-dvr-14
   - kaynak:: [[F-0071 Devralmada bulgu güveni ve bağımsız denetim]]
   - dosyalar:: motor/yolharitasi/sorgu_paket.py, motor/yolharitasi/bulgular.py, tests/test_sorgu_paket.py

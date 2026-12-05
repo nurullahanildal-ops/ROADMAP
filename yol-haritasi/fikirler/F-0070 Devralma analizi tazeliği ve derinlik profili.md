@@ -8,7 +8,8 @@ boyut: M
 merdiven: 5
 dogrulandi: evet
 maddeler: mot-dvr-11, mot-dvr-11a, mot-dvr-11b, mot-dvr-12, mot-dvr-12a, mot-dvr-13, mot-dvr-13a
-ilerleme: 5/7
+ilerleme: 7/7
+uygulandi: 2026-12-05
 ---
 # F-0070 Devralma analizi tazeliği ve derinlik profili
 
