@@ -39,3 +39,9 @@ kod: MOT-HRT
   - secenek:: Bekle: .claude/skills/mot-hrt/SKILL.md için önce planı göster
   - secenek:: Hayır: Hazır harita işi rehberi taslağını geçici klasörd… yapılmasın
   - oneri:: Evet, yap: Hazır harita işi rehberi taslağını geçici klasörden kalıcı…
+- [ ] **53** Yeniden açılan alt madde, kendiliğinden kapanan üst maddeyi açmıyor [id:: mot-hrt-53] ^mot-hrt-53
+  - efor:: sonnet-medium
+  - dosyalar:: motor/yolharitasi/islem.py,motor/yolharitasi/kos.py,tests/test_kos_canli_yuva.py
+  - sade:: Birleşemeyen iş yeniden açılınca üstü bitmiş görünmeye devam ediyor ve tam takım kırılıyor
+  - kuyruk:: sonra
+  - bulundu:: mot-hrt-52

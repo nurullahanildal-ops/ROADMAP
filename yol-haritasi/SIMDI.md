@@ -1,7 +1,7 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %92 (850 / 914 yaprak) · güncellendi 2026-12-05T06:50:36+03:00
+yol-haritasi · %92 (851 / 916 yaprak) · güncellendi 2026-12-05T06:52:40+03:00
 
 ▶ **[[Harita 11 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-49a|MOT-HRT-49a]]** `canliDurum` yuva listesi + aşama + sağlık · sırada
   Motor › Harita (11. parça) › 49 › 49a
@@ -41,4 +41,4 @@ yol-haritasi · %92 (850 / 914 yaprak) · güncellendi 2026-12-05T06:50:36+03:00
 - [[S-0085 Skill önerisi «mot-dvr» iş türü tekrarlıyor]] (skill)
 - [[S-0086 Tam takım kırık 4 test düştü (54873a2e)]] (hata)
 
-Biten / iptal yaprak: 865
+Biten / iptal yaprak: 866
