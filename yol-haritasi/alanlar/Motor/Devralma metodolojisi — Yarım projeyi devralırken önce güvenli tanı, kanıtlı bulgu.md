@@ -65,7 +65,7 @@ Amaç: Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu, taze a
     - kaynak:: [[F-0068 Devralmada güven sınırı hedef repo talimatı veri, yıkıcı komut onaylı]]
     - efor:: sonnet-medium
     - oncelik:: P3
-- [ ] **6** Çalışma alanı girişi [id:: mot-dvr-6] ^mot-dvr-6
+- [x] **6** Çalışma alanı girişi [id:: mot-dvr-6] ^mot-dvr-6
   - kaynak:: [[F-0069 Devralma keşfi derinliği giriş noktası, sürüm, özellik durumu]]
   - dosyalar:: motor/yolharitasi/kesif.py, motor/yolharitasi/kur_git.py, motor/yolharitasi/bak.py, tests/test_kur_git.py
   - efor:: sonnet-medium
@@ -75,10 +75,11 @@ Amaç: Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu, taze a
     - efor:: sonnet-medium
     - oncelik:: P2
     - kanit:: Git satırına submodule, LFS, index.lock, yabancı worktree, başka oturum eklendi (motor/yolharitasi/kur_git.py); 6 yeni test tests/test_kur_git.py; etkilenen 8 test modülü 68 test OK (2 atlandı); ruff temiz; mypy koşulamadı: Uygulama Denetimi mypy başlatmayı engelledi (os error 4551)
-  - [ ] **6b** Plan dosyaları [id:: mot-dvr-6b] [dependsOn:: mot-dvr-6a] ^mot-dvr-6b
+  - [x] **6b** Plan dosyaları [id:: mot-dvr-6b] [dependsOn:: mot-dvr-6a] ^mot-dvr-6b
     - kaynak:: [[F-0069 Devralma keşfi derinliği giriş noktası, sürüm, özellik durumu]]
     - efor:: sonnet-medium
     - oncelik:: P3
+    - kanit:: test 99/99 (101 koşu, 2 atlandı; tests/test_kesif_plan.py yeni + etkilenen 11 modül), ruff temiz, mypy 154 dosya temiz; dosya: motor/yolharitasi/kesif.py plan_dosyalari + plan_klasorleri
 - [x] **7** Teknik envanter [id:: mot-dvr-7] ^mot-dvr-7
   - kaynak:: [[F-0069 Devralma keşfi derinliği giriş noktası, sürüm, özellik durumu]]
   - dosyalar:: motor/yolharitasi/katman.py, motor/yolharitasi/backend.py, tests/test_backend.py
