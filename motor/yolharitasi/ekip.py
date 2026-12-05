@@ -2,6 +2,7 @@
 
 `refs/yh/sahip/<id>` ebeveynsiz bir commit'i gösterir; commit iletisi JSON'dur (makine, zaman, dal). Ref
 `--force-with-lease=<ref>:` (beklenen değer boş = yalnız yoksa oluştur) ile itilir: iki makine aynı maddeyi alamaz.
+`BAYAT_SN`'den uzun süre güncellenmeyen sahiplik bayattır: `devral` ile alınır (MOT-EKP-1b).
 """
 
 from __future__ import annotations
@@ -11,6 +12,7 @@ import os
 import re
 import socket
 import subprocess
+import time
 import uuid
 from dataclasses import dataclass
 from datetime import datetime
@@ -21,6 +23,7 @@ from .hata import YhHata
 ONEK = "refs/yh/sahip/"
 UZAK = "origin"
 GIT_ZAMANI = 60
+BAYAT_SN = 24 * 3600
 _KIMLIK_RE = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 
 
@@ -115,27 +118,58 @@ def liste(kok: Path, uzak: str = UZAK) -> list[Sahiplik]:
         return _getir(kok, uzak, _uzak_refler(kok, uzak))
 
 
-def al(kok: Path, id_: str, dal: str = "", uzak: str = UZAK) -> Sahiplik:
-    """Maddeyi bu makine adına sahiplenir. Ref uzakta varsa `SahipVar`; uzağa ulaşılamazsa `YhHata`."""
-    k = _kimlik(id_)
-    ref = ONEK + k
+def bayat(s: Sahiplik, simdi: float | None = None) -> bool:
+    """Sahiplik `BAYAT_SN`'den uzun süredir güncellenmedi. Zamanı okunamayan sahiplik de bayattır."""
+    try:
+        z = datetime.fromisoformat(s.zaman).timestamp()
+    except ValueError:
+        return True
+    return (time.time() if simdi is None else simdi) - z > BAYAT_SN
+
+
+def _yeni(kok: Path, k: str, dal: str) -> Sahiplik:
+    """Bu makine adına, henüz itilmemiş sahiplik commit'i."""
     makine = makine_adi(kok)
     dal = dal or f"yh/{makine}/{k}"
     zaman = datetime.now().astimezone().isoformat(timespec="seconds")
     # `no`: aynı içerikli iki commit aynı sha olur ve ikinci itme "güncel" diye başarılı sayılırdı.
     ileti = json.dumps({"makine": makine, "zaman": zaman, "dal": dal, "no": uuid.uuid4().hex}, ensure_ascii=False)
     agac = _zorunlu(kok, "mktree")
-    sha = _zorunlu(kok, "commit-tree", agac, "-m", ileti)
-    kod, cikti, uyari = _git(kok, "push", "--quiet", f"--force-with-lease={ref}:", uzak, f"{sha}:{ref}")
+    return Sahiplik(k, makine, zaman, dal, _zorunlu(kok, "commit-tree", agac, "-m", ileti))
+
+
+def _it(kok: Path, uzak: str, s: Sahiplik, beklenen: str) -> Sahiplik:
+    """Sahipliği yalnız uzaktaki ref `beklenen` ise (boş = ref yok) iter; başkası öne geçtiyse `SahipVar`."""
+    ref = ONEK + s.id
+    kod, cikti, uyari = _git(kok, "push", "--quiet", f"--force-with-lease={ref}:{beklenen}", uzak, f"{s.sha}:{ref}")
     if kod == 0:
-        return Sahiplik(k, makine, zaman, dal, sha)
+        return s
     var = _uzak_refler(kok, uzak, ref)
+    if var.get(s.id) == s.sha:  # itme uzağa işlendi, yanıt yolda kayboldu
+        return s
+    if s.id not in var or var[s.id] == beklenen:
+        raise YhHata(f"ekip: {s.id.upper()} sahiplenilemedi: {uyari or cikti or kod}")
+    o = _getir(kok, uzak, {s.id: var[s.id]})[0]
+    raise SahipVar(f"ekip: {s.id.upper()} zaten sahipli: makine {o.makine or '?'}, {o.zaman or '?'}")
+
+
+def al(kok: Path, id_: str, dal: str = "", uzak: str = UZAK) -> Sahiplik:
+    """Maddeyi bu makine adına sahiplenir. Ref uzakta varsa `SahipVar`; uzağa ulaşılamazsa `YhHata`."""
+    return _it(kok, uzak, _yeni(kok, _kimlik(id_), dal), "")
+
+
+def devral(kok: Path, id_: str, dal: str = "", uzak: str = UZAK, zorla: bool = False) -> Sahiplik:
+    """Var olan sahipliği bu makineye yazar. Kendi sahipliğinde zamanı tazeler (dal korunur); başka makineninki
+    yalnız bayatsa ya da `zorla` ile alınır. Ref yoksa `YhHata`."""
+    k = _kimlik(id_)
+    var = _uzak_refler(kok, uzak, ONEK + k)
     if k not in var:
-        raise YhHata(f"ekip: {k.upper()} sahiplenilemedi: {uyari or cikti or kod}")
-    if var[k] == sha:  # itme uzağa işlendi, yanıt yolda kayboldu
-        return Sahiplik(k, makine, zaman, dal, sha)
-    s = _getir(kok, uzak, {k: var[k]})[0]
-    raise SahipVar(f"ekip: {k.upper()} zaten sahipli: makine {s.makine or '?'}, {s.zaman or '?'}")
+        raise YhHata(f"ekip: {k.upper()} sahipli değil; devralınacak bir şey yok")
+    eski = _getir(kok, uzak, {k: var[k]})[0]
+    benim = eski.makine == makine_adi(kok)
+    if not (benim or zorla or bayat(eski)):
+        raise SahipVar(f"ekip: {k.upper()} başka makinenin: {eski.makine or '?'}, {eski.zaman}; bayat değil")
+    return _it(kok, uzak, _yeni(kok, k, dal or (eski.dal if benim else "")), eski.sha)
 
 
 def birak(kok: Path, id_: str, uzak: str = UZAK, zorla: bool = False) -> bool:
