@@ -693,7 +693,7 @@ def metin(s: Sonuc, dugum: str = "", sinir: int = 6) -> str:
         st.append(f"**Yapılmış, istenmemiş (hiçbir istekte / amaçta geçmiyor):** {klasor}")
     if not s.istekler:
         st.append("- istek kaynağı yok (README özellik başlığı, ROADMAP / TODO / plan kutucuğu bulunamadı)")
-    st += [f"- not: {n}" for n in s.notlar]
+    st += [f"- bilinmeyen: {n}" for n in s.notlar]  # zincir kaydına geçer (MOT-DVR-12a)
     cikti = "\n".join(st)
     while len(cikti.encode("utf-8")) > CIKTI_SINIR:
         cikti = cikti[: len(cikti) - 100].rsplit("\n", 1)[0] + "\n- (kısaltıldı)"

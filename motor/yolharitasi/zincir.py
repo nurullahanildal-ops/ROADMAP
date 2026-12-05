@@ -1,6 +1,6 @@
 """Yarım hat zincir kaydı (MOT-BAS-26a): her adım girdi, çıktı ve özetini `_durum/yarim.json`a yazar, sonraki oradan okur.
 
-Kayıt `{"adimlar": {kod: {girdi, cikti, ozet, imza, zaman, basla, oturum, bayat, head, yollar}}}`.
+Kayıt `{"adimlar": {kod: {girdi, cikti, ozet, imza, zaman, basla, oturum, bayat, head, yollar, bilinmeyen}}}`.
 Bir adım DEĞİŞEN çıktıyla yeniden yazılırsa (imza farklı) kanonik sırada ondan sonraki kayıtlı adımlar `bayat` olur;
 `siradaki` ilk eksik ya da bayat adımı verir, yani bayat adım yeniden sıraya girer. Amaç değişince mimari, boşluk ve
 yeni sıra da böyle bayatlar.
@@ -8,6 +8,7 @@ yeni sıra da böyle bayatlar.
 `.` bütün proje, `/` ile biten klasör, ötekiler dosya; boş liste proje dosyası okumayan adım.
 HEAD ilerleyip `head..HEAD` farkındaki dosyalar adımın yollarıyla kesişirse yalnız o adım `bayat` olur ve kayda
 `degisen` (kesişen dosyalar) yazılır (MOT-DVR-11b). Harita klasörü proje dosyası sayılmaz; commit'lenmemiş iş bakılmaz.
+`bilinmeyen` adımın cevaplayamadığı şeyler (MOT-DVR-12a): çıktısındaki `bilinmeyen: …` satırları; yoksa alan yazılmaz.
 """
 
 from __future__ import annotations
@@ -15,6 +16,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 import time
 from pathlib import Path
 from typing import Any
@@ -26,6 +28,10 @@ DOSYA = "yarim.json"
 SURE_BASI = time.time()  # bu komutun başlangıcı: adımın token penceresi buradan açılır (MOT-BAS-26f)
 OZET_SINIR = 400
 DEGISEN_SINIR = 20  # kayda yazılan kesişen dosya sayısı
+BILINMEYEN_SINIR = 20  # adım başına kayda yazılan bilinmeyen sayısı
+BILINMEYEN_UZUNLUK = 160
+_BILINMEYEN = re.compile(r"^[ \t]*(?:[-*][ \t]+)?[Bb]ilinmeyen:[ \t]*(\S.*)$", re.MULTILINE)
+TABAN_YOK = "taban testi yok"  # amaç adımının bilinmeyeni; taban sonucu gelince düşer
 ESLEME = {  # `yh yarim <eylem>` -> SIRA kodu (agac: eylem verilmezse)
     "amac": "MOT-BAS-2b",
     "agac": "MOT-BAS-2d",
@@ -183,13 +189,35 @@ def ozet_cikar(cikti: str, kirpik: bool = False) -> str:
     return next((x.lstrip("#").strip() for x in temiz if x.lstrip("#").strip()), "")
 
 
+def bilinmeyen_cikar(cikti: str) -> list[str]:
+    """Çıktıdaki `bilinmeyen: …` satırlarının metinleri (yinelenen bir kez)."""
+    bulunan = (" ".join(m.split())[:BILINMEYEN_UZUNLUK] for m in _BILINMEYEN.findall(cikti))
+    return list(dict.fromkeys(bulunan))[:BILINMEYEN_SINIR]
+
+
+def bilinmeyenler(ayar: Ayar) -> list[tuple[str, str]]:
+    """Kayıtlı bilinmeyenler `(adım kodu, metin)`, kanonik sırada; aynı metin ilk adımında bir kez. Bayat adımınki de
+    kalır (adım yeniden koşunca yenilenir). Taban sonradan koştuysa "taban testi yok" artık sayılmaz."""
+    from . import taban
+
+    adimlar = oku(ayar)["adimlar"]
+    taban_var = bool(taban.oku(ayar).get("sonuc"))
+    sonuc: dict[str, str] = {}
+    for k in _kodlar():
+        for m in adimlar.get(k, {}).get("bilinmeyen", []):
+            if not (taban_var and m.startswith(TABAN_YOK)):
+                sonuc.setdefault(m, k)
+    return [(k, m) for m, k in sonuc.items()]
+
+
 def kaydet(
     ayar: Ayar, kod: str, girdi: str, cikti: str, ozet: str = "", bekliyor: bool = False, basla: float | None = None
 ) -> list[str]:
     """Adımı yazar. Çıktı öncekinden farklıysa sonraki kayıtlı adımlar bayatlar; bayatlayanların kodlarını döndürür.
     `bekliyor`: adımın kişi sorusu onay turuna ertelendi (MOT-BAS-26c); cevap uygulanınca yeniden yazılır, işaret düşer.
     `basla` (yoksa komutun başlangıcı) ve Claude Code oturumu da yazılır: bitiş kartı harcanan tokenı buradan ölçer.
-    Onay cevabının yeniden yazdığı kayıt (`girdi` "onay turu …") projeyi yeniden okumaz: eski `head` korunur."""
+    Onay cevabının yeniden yazdığı kayıt (`girdi` "onay turu …") projeyi yeniden okumaz: eski `head` ve bilinmeyenler
+    korunur."""
     kodlar = _kodlar()
     if kod not in kodlar:
         raise ValueError(f"bilinmeyen yarım adım: {kod}")
@@ -205,6 +233,9 @@ def kaydet(
                 adimlar[k]["bayat"] = True
                 bayatlayan.append(k)
     cevap = girdi.startswith("onay turu") and onceki is not None and "head" in onceki
+    mechul = bilinmeyen_cikar(cikti)
+    if cevap and onceki:
+        mechul = list(dict.fromkeys([*onceki.get("bilinmeyen", []), *mechul]))[:BILINMEYEN_SINIR]
     adimlar[kod] = {
         "girdi": girdi,
         "cikti": cikti[-OZET_SINIR * 4 :],
@@ -216,6 +247,7 @@ def kaydet(
         "bayat": False,
         "head": onceki["head"] if cevap and onceki else _head(ayar),
         "yollar": okunan_yollar(kod),
+        **({"bilinmeyen": mechul} if mechul else {}),
         **({"onay": "bekliyor"} if bekliyor else {}),
     }
     yaz(ayar, v)

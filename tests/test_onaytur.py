@@ -57,6 +57,15 @@ class OnayTuruTesti(KasaTesti):
         self.yh("yarim", "amac", "--sor", "--tur")
         self.yh("yarim", "taban", "--tur", "--uygula")
 
+    def test_bilinmeyen_tur_sorusunda(self) -> None:
+        """MOT-DVR-12a: amaç adımının yazdığı bilinmeyen kayda geçer ve tek onay turu sorusunda listelenir."""
+        self.ertele_iki()
+        self.assertTrue(any(m.startswith(zincir.TABAN_YOK) for _, m in zincir.bilinmeyenler(self.ayar)))
+        self.yh("yarim", "tur", "--dugum", self.kurulum)
+        soru = self.tur().deger("soru") or ""
+        self.assertIn("Bilinmeyenler (cevap istemez): ", soru)
+        self.assertIn(zincir.TABAN_YOK, soru)
+
     def onceki_adimlari_kapat(self) -> None:
         """Kişisiz hat adımlarını kanıtla kapatır (zincir onay turuna kadar yürüdü)."""
         kodlar = [k.lower() for k, _, _ in yarim.SIRA]

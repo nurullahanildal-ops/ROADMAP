@@ -423,6 +423,18 @@ def _analiz_satiri(ayar: Ayar, yaz: bool) -> str:
     return f"{len(bayat)} yarım adım bayat ({adlar}) · {neden} · yh yarim --hepsi"
 
 
+def _mechul_satiri(ayar: Ayar) -> str:
+    """MOT-DVR-12a: yarım hat adımlarının yazdığı bilinmeyenler, tek satır (ilk üçü, kalanı sayı); yoksa boş."""
+    from . import zincir
+
+    hepsi = [m for _, m in zincir.bilinmeyenler(ayar)]
+    if not hepsi:
+        return ""
+    ilk = "; ".join(m if len(m) <= 70 else m[:69] + "…" for m in hepsi[:3])
+    kalan = f" (+{len(hepsi) - 3}, tümü: _durum/{zincir.DOSYA})" if len(hepsi) > 3 else ""
+    return f"{len(hepsi)} bilinmeyen: {ilk}{kalan}"
+
+
 def kart(ayar: Ayar, baglam: int | None = None, model: str = "", yaz: bool = True, calisma: Path | str | None = None) -> str:
     """SONRAKİ ADIM kartı. `calisma`: kartın okunduğu dizin (yoksa cwd); proje kökü dışındaysa Yaz `/yh <proje>:<ID>`."""
     with olay.Kilit(ayar.durum_dizini):
@@ -548,6 +560,8 @@ def kart(ayar: Ayar, baglam: int | None = None, model: str = "", yaz: bool = Tru
         satirlar.append(f"Senden  {'; '.join(senden) if senden else 'hiçbir şey'}")
         if bayat_satiri := _analiz_satiri(ayar, yaz):
             satirlar.append(f"Analiz  {bayat_satiri}")
+        if mechul := _mechul_satiri(ayar):
+            satirlar.append(f"Meçhul  {mechul}")
         from . import istek
 
         if cs := istek.cozumsuz_satiri(h):

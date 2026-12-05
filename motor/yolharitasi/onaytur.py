@@ -236,7 +236,7 @@ def konu_sayisi(sira: list[tuple[str, dict[str, Any]]]) -> int:
     return max(numarala(sira), default=0)
 
 
-def _metin(sira: list[tuple[str, dict[str, Any]]]) -> str:
+def _metin(sira: list[tuple[str, dict[str, Any]]], bilinmeyen: list[str] | None = None) -> str:
     nolar = numarala(sira)
     st = [
         f"Tek onay turu: {max(nolar)} konu. Hepsi önerildiği gibi: \"hepsi\"; birini değiştirmek: \"hepsi; 2: <cevap>\";"
@@ -249,6 +249,8 @@ def _metin(sira: list[tuple[str, dict[str, Any]]]) -> str:
         goruldu.add(i)
         oneri = k.get("oneri") or (k.get("secenekler") or [""])[0]
         st.append(f"{i}. {KONU_ADI[k['konu']]}: {k['soru']}" + (f" (öneri: {oneri})" if oneri else ""))
+    if bilinmeyen:  # MOT-DVR-12a: bilgi, numarasız; cevap istemez
+        st.append(f"Bilinmeyenler (cevap istemez): {'; '.join(bilinmeyen)}")
     return " | ".join(st)
 
 
@@ -284,7 +286,8 @@ def sor(ayar: Ayar, kurulum: str) -> str:
     _alanlari_sil(ayar, tm.id, {"soru", "secenek", "oneri", "karar"})
     jeton = _ETKIN.set(None)  # tur sorusunun kendisi ertelenmez
     try:
-        suz(ayar, _metin(sira), tm.kod, list(SECENEKLER), SECENEKLER[0], tur="plan", konu="onay_turu", geri_donussuz=True)
+        mechul = [m for _, m in zincir.bilinmeyenler(ayar)]
+        suz(ayar, _metin(sira, mechul), tm.kod, list(SECENEKLER), SECENEKLER[0], tur="plan", konu="onay_turu", geri_donussuz=True)
     finally:
         _ETKIN.reset(jeton)
     onaylar = _kayitlar(ayar)
