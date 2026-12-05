@@ -24,6 +24,7 @@ from .kur_git import kesif_satirlari
 KOD_UZANTI = (".py", ".ts", ".tsx", ".js", ".mjs")
 JS_IMPORT = re.compile(r"""(?:import\s[^'"]*?from\s*|import\s*\(|require\s*\()\s*['"](\.{1,2}/[^'"]+)['"]""")
 PLAN_ADLARI = ("ROADMAP", "TODO", "CHANGELOG", "PLAN")
+PLAN_KLASORLERI = (".planning", "openspec", "specs", ".kiro")
 TAKIPCILER = {".beads": "beads", "backlog": "Backlog.md", ".taskmaster": "Task Master"}
 KURAL_DOSYALARI = ("CLAUDE.md", "AGENTS.md", ".cursor/rules", ".claude")
 
@@ -55,6 +56,46 @@ def gecici_ayar(kok: Path) -> Ayar:
         ham={"onbellek": {"yer": str(kullanici_onbellegi(kok))}},
         salt_okuma=True,
     )
+
+
+def _alt_klasorler(d: Path) -> list[Path]:
+    """Gizli ve atlanan klasörler ile bağlantılar dışındaki alt klasörler."""
+    try:
+        return sorted(
+            x for x in d.iterdir() if x.is_dir() and not x.is_symlink() and x.name not in ATLA and not x.name.startswith(".")
+        )
+    except OSError:
+        return []
+
+
+def plan_dosyalari(kok: Path) -> list[Path]:
+    """Kökte ve bir alt klasörde (2. derinlik) ROADMAP / TODO / PLAN … dosyaları; CHANGELOG yalnız kökte."""
+    sonuc: list[Path] = []
+    for d in (kok, *_alt_klasorler(kok)):
+        adlar = PLAN_ADLARI if d == kok else tuple(a for a in PLAN_ADLARI if a != "CHANGELOG")
+        try:
+            icerik = sorted(d.iterdir())
+        except OSError:
+            continue
+        for x in icerik:
+            # alt klasörde yalnız belge: `plan.py` gibi kod dosyası plan sayılmaz
+            if x.is_file() and x.name.upper().startswith(adlar) and (d == kok or x.suffix.lower() in (".md", ".txt", "")):
+                sonuc.append(x)
+    return sonuc
+
+
+def plan_klasorleri(kok: Path) -> list[tuple[Path, list[Path]]]:
+    """Plan aracı klasörleri (.planning, openspec, specs, .kiro), kökte ve bir alt klasörde; .md içermeyen sayılmaz."""
+    sonuc = []
+    for d in (kok, *_alt_klasorler(kok)):
+        for ad in PLAN_KLASORLERI:
+            k = d / ad
+            if not k.is_dir() or k.is_symlink():
+                continue
+            md = sorted(p for p in _dosyalar(k, 2000) if p.suffix.lower() == ".md" and not GIZLI_DESEN.search(p.name))
+            if md:
+                sonuc.append((k, md))
+    return sonuc
 
 
 def _git(kok: Path, *argv: str) -> str:
@@ -301,7 +342,11 @@ def kesif(kok: Path) -> str:
         f"**Komutlar:** {', '.join(f'{a}: `{k}`' for a, k in p['komutlar'].items()) or '—'}"
         + (" · CI var" if (kok / ".github" / "workflows").is_dir() else "")
     )
-    planlar = [x.name for x in kok.iterdir() if x.is_file() and any(x.name.upper().startswith(a) for a in PLAN_ADLARI)]
+    bulunan = [x.relative_to(kok).as_posix() for x in plan_dosyalari(kok)]
+    planlar = [a for a in bulunan if "/" not in a]
+    alttaki = [a for a in bulunan if "/" in a]
+    planlar += alttaki[:6] + ([f"+{len(alttaki) - 6} alt plan dosyası"] if len(alttaki) > 6 else [])
+    planlar += [f"{k.relative_to(kok).as_posix()}/ ({len(md)})" for k, md in plan_klasorleri(kok)[:6]]
     if (kok / "docs" / "plans").is_dir():
         planlar.append(f"docs/plans ({len(list((kok / 'docs' / 'plans').glob('*.md')))})")
     hepsi = _dosyalar(kok, 50000)

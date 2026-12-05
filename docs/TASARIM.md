@@ -939,7 +939,8 @@ kullanmaz, araç kurmaz. Depo değilse satır çıkmaz (MOT-BAS-36b).
   - açık dallar ve commit'lenmemiş değişiklikler (yarım işler);
   - test / lint komutları ve CI.
 - **Var olan plan kaynakları:**
-  - ROADMAP / TODO / CHANGELOG / `docs/plans` / ADR dosyaları, `- [ ]` kutucukları;
+  - ROADMAP / TODO / PLAN (kök ve 2. derinlik), CHANGELOG / `docs/plans` / ADR dosyaları, `- [ ]` kutucukları;
+  - plan aracı klasörleri: `.planning/`, `openspec/`, `specs/`, `.kiro/` (`.md` içeren; kök ve bir alt klasör);
   - kod içi `TODO` / `FIXME` / `shortcut:` yorumları;
   - GitHub issue ve kilometre taşları (`gh` varsa, salt okuma);
   - başka takipçiler: beads `.beads/`, Backlog.md `backlog/`, Task Master `.taskmaster/`; ilerleme defterleri.

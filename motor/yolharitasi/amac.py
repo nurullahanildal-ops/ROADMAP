@@ -7,8 +7,9 @@ CLAUDE.md / AGENTS.md ilk paragrafı, ilk anlamlı commit konusu. Aynı şeyi s�
 commit konularıyla örtüşme puanı artırır. Doğrulama `yh yarim amac --sor --dugum <ID>` ile kişiye gider (konu `amac`);
 kişinin cevabı `konu: amac` kararı olur, mimari özeti (MOT-BAS-10a) onu okur.
 
-Sapma listesi: istenen = README'nin özellik / plan / yapılacak başlıkları altındaki maddeler + ROADMAP / TODO / PLAN /
-docs/plans / defterlerdeki kutucuklar; yapılmış = commit konuları + izlenen dosya yolları. Kaba Türkçe kök eşlemesiyle
+Sapma listesi: istenen = README'nin özellik / plan / yapılacak başlıkları altındaki maddeler + ROADMAP / TODO / PLAN
+(kök ve 2. derinlik) / docs/plans / .planning, openspec, specs, .kiro / defterlerdeki kutucuklar;
+yapılmış = commit konuları + izlenen dosya yolları. Kaba Türkçe kök eşlemesiyle
 dört küme çıkar: istenmiş ama iz yok · işaretli [x] ama iz yok · açık [ ] ama iz var · yapılmış ama hiçbir istekte / amaçta
 geçmeyen kod klasörü. Salt okuma: projeye yazmaz; yalnız `--sor` haritadaki maddeye soru yazar.
 """
@@ -327,9 +328,8 @@ def _ortusme(a: set[str], b: set[str]) -> float:
 def _istek_dosyalari(kok: Path, haric: tuple[Path, ...]) -> list[tuple[Path, bool]]:
     """(dosya, defter mi). Defter (STATE / JOURNAL / günlük …) çoğunlukla yapılanın kaydıdır: README gibi okunur."""
     yollar = [kok / a for a in README_ADLARI]
-    for p in sorted(kok.iterdir()) if kok.is_dir() else []:
-        ust = p.stem.upper()
-        if p.is_file() and p.suffix.lower() in (".md", ".txt") and ust.startswith(kesif.PLAN_ADLARI) and ust[:9] != "CHANGELOG":
+    for p in kesif.plan_dosyalari(kok) if kok.is_dir() else []:
+        if p.suffix.lower() in (".md", ".txt") and not p.stem.upper().startswith("CHANGELOG"):
             yollar.append(p)
     for d in (kok / "docs" / "plans", kok / "docs" / "plan", kok / "plans"):
         if d.is_dir():
@@ -338,13 +338,16 @@ def _istek_dosyalari(kok: Path, haric: tuple[Path, ...]) -> list[tuple[Path, boo
 
     defter = defterler(kok)
     yollar += defter
+    # plan aracı klasörlerinde açıklayıcı madde çoktur: defter gibi okunur (kutucuk ve istek başlığı)
+    arac = [p for _, md in (kesif.plan_klasorleri(kok) if kok.is_dir() else []) for p in md[:40]]
+    yollar += arac
     gorulen: set[Path] = set()
     sonuc = []
     for p in yollar:
         if not p.is_file() or p in gorulen or any(p.resolve().is_relative_to(h) for h in haric):
             continue
         gorulen.add(p)
-        sonuc.append((p, p in defter))
+        sonuc.append((p, p in defter or p in arac))
     return sonuc
 
 
