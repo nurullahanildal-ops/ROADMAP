@@ -269,6 +269,13 @@ uzağa yalnız kod gider, sonuç geri döner. Ayrıntı: TASARIM §30.
   işçi onu `YH_YAVAS_TEST=1` ile koşar. Ölçüm 2026-12-03 (bu makine): seri tam takım 2210 test 893 sn; havuz (4)
   gündüz 194 sn, 0 düşen.
 
+## Davranış testi önce (MOT-DVR-18a)
+
+Testi olmayan Python modülüne dokunan düzeltme maddesi (kırık, `bulundu::`, `ice:: ayikla:…`), `yh yarim sira --uygula`
+ile iki alt maddeye ayrılır: önce davranış testi, sonra ona `dependsOn` bağlı düzeltme. Davranış testi turunda işçi yalnız
+test yazar; test düzeltmeden önceki kodda geçer, kaynak kod değişmez. Başlanmış (`[/]`) madde ve tanınmayan test komutu
+(unittest discover / pytest değil) bölünmez.
+
 ## Alt ajan sözleşmesi
 
 Aynısı `.claude/agents/yh-isci.md` gövdesinde (ikisi birlikte değişir); gece sürücüsü `kos.SOZLESME`yi kullanır.
