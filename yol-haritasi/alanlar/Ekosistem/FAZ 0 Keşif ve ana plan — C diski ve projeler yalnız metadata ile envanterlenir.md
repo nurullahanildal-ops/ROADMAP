@@ -12,11 +12,12 @@ Amaç: C diski ve projeler yalnız metadata ile envanterlenir, projeler yh'ye ba
   - kaynak:: [[F-0072 FAZ 0 Keşif ve ana plan C diski metadata envanteri, proje kaydı]]
   - dosyalar:: motor/yolharitasi/envanter.py, motor/yolharitasi/cli.py, tests/test_envanter.py
   - efor:: sonnet-medium
-  - [ ] **1a** Metadata tarayıcı [id:: eko-ksf-1a] ^eko-ksf-1a
+  - [x] **1a** Metadata tarayıcı [id:: eko-ksf-1a] ^eko-ksf-1a
     - kaynak:: [[F-0072 FAZ 0 Keşif ve ana plan C diski metadata envanteri, proje kaydı]]
     - efor:: sonnet-medium
     - oncelik:: P1
     - dosyalar:: motor/yolharitasi/envanter.py, motor/yolharitasi/cli.py, tests/test_envanter.py
+    - kanit:: motor/yolharitasi/envanter.py + tests/test_envanter.py: 19 test OK; yh eko tara CLI komutu eklendi; ruff + mypy temiz
   - [ ] **1b** Çıktı ve ölçüm [id:: eko-ksf-1b] [dependsOn:: eko-ksf-1a] ^eko-ksf-1b
     - kaynak:: [[F-0072 FAZ 0 Keşif ve ana plan C diski metadata envanteri, proje kaydı]]
     - efor:: sonnet-medium
