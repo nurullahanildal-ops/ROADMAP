@@ -1,0 +1,18 @@
+{
+ "adimlar": {
+  "MOT-BAS-10a": {
+   "girdi": "yarim mimari dugum=-",
+   "cikti": "`uvx mypy .` · tes · lisans: MIT\n\n**İşaretler:**\n- amaç ayar + docs/TASARIM.md:11 tahmini: kişi doğrulamadan öneri kesinleşmez (yh yarim amac --sor, MOT-BAS-2b)\n- döngü: . ↔ motor/yolharitasi birbirini içe aktarıyor (katman sınırı belirsiz)\n- döngü (modül): motor/yolharitasi/adlandir.py → motor/yolharitasi/harita.py → motor/yolharitasi/adlandir.py · motor/yolharitasi/adlandir.py:133\n- döngü (modül): motor/yolharitasi/ag.py → motor/yolharitasi/gorunum.py → motor/yolharitasi/haritaveri.py → motor/yolharitasi/kuyruk.py → motor/yolharitasi/cli.py → motor/yolharitasi/ag.py (grupta 103 modül) · motor/yolharitasi/ag.py:12\n- döngü (modül): motor/yolharitasi/makine.py → motor/yolharitasi/uzak_ssh.py → motor/yolharitasi/makine.py · motor/yolharitasi/makine.py:322\n- tanrı modül adayı: motor/yolharitasi/kos.py (3562 satır, çok modül buna bağlı)\n- tanrı modül adayı: motor/yolharitasi/hat.py (2952 satır, çok modül buna bağlı)\n- tanrı modül adayı: motor/yolharitasi/cli.py (2254 satır, çok modül buna bağlı)\n- tanrı modül adayı: motor/yolharitasi/islem.py (895 satır, çok modül buna bağlı)\n- tanrı modül adayı: motor/yolharitasi/katman.py (895 satır, çok modül buna bağlı)\n- tanrı modül adayı: motor/yolharitasi/haritaveri.py (877 satır, çok modül buna bağlı)\n- tanrı modül adayı: motor/yolharitasi/kanca.py (865 satır, çok modül buna bağlı)\n- tanrı modül adayı: motor/yolharitasi/yarim.py (801 satır, çok modül buna bağlı)\n\nSıradaki: daha iyi yöntem var mı (§21.2): yh yarim mimari --fikir (konu: mimari fikir kartı, özet İç tarama'ya)\nSıradaki (denetim 2/3): backend (MOT-BAS-10b): yh yarim backend\n",
+   "ozet": "Amaç: Kişi yeni bir projeye başlarken ya da yarım projede kaybolmuşken ona yol gösterir. (ayar + docs/TASARIM.md:11 (tahmin))",
+   "imza": "fc30640e1018",
+   "zaman": 1796451530,
+   "basla": 1796451529,
+   "oturum": "1bc8d10e-be91-4cec-a0eb-1a5136b52aa4",
+   "bayat": false,
+   "head": "e4bf13c2fdf3f10a18c4c70346370578849e6580",
+   "yollar": [
+    "."
+   ]
+  }
+ }
+}

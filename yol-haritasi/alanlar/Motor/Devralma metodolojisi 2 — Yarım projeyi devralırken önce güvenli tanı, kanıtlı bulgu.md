@@ -73,14 +73,15 @@ kod: MOT-DVR
     - efor:: sonnet-medium
     - oncelik:: P3
     - kanit:: test 54/54 (toplama_uygula, eklenti, yarim, toplama_oneri); önceki 478 testlik ilgili koşuda çıkan 2 eski beklenti düzeltildi; ruff temiz; mypy koşulamadı (Uygulama Denetimi os error 4551). ölü kod: güven>=80 ve izsiz arşivle_sil, öteki kişiye; TODO hasadına HACK
-- [ ] **16** Modül düzeyi döngü [id:: mot-dvr-16] ^mot-dvr-16
+- [x] **16** Modül düzeyi döngü [id:: mot-dvr-16] ^mot-dvr-16
   - kaynak:: [[F-0071 Devralmada bulgu güveni ve bağımsız denetim]]
   - dosyalar:: motor/yolharitasi/mimari.py, tests/test_mimari.py
   - efor:: sonnet-medium
-  - [ ] **16a** Tarjan [id:: mot-dvr-16a] ^mot-dvr-16a
+  - [x] **16a** Tarjan [id:: mot-dvr-16a] ^mot-dvr-16a
     - kaynak:: [[F-0071 Devralmada bulgu güveni ve bağımsız denetim]]
     - efor:: sonnet-medium
     - oncelik:: P3
+    - kanit:: dosya: motor/yolharitasi/mimari.py, tests/test_mimari.py · harita.py Tarjan'ı modül içe aktarma ağına uygulandı, A→B→C→A işareti (sorgu bulgusuna girer); unittest mimari/sorgu_yarim/faktor_yarim anan modüller 192 OK (1 atlandı), 2 yeni test; ruff temiz; mypy koşamadı: Uygulama Denetimi os error 4551; tam takım koşulmadı (sürücüde)
 - [ ] **17** Salt okuma denetçi ajan [id:: mot-dvr-17] [dependsOn:: mot-dvr-14] ^mot-dvr-17
   - kaynak:: [[F-0071 Devralmada bulgu güveni ve bağımsız denetim]]
   - dosyalar:: .claude/agents/yh-denetci.md, kur_kullanici.py, motor/yolharitasi/sorgu_paket.py, tests/test_kur_kullanici.py
