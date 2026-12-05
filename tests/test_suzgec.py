@@ -221,6 +221,15 @@ class SuzgecTesti(KasaTesti):
         with self.assertRaisesRegex(YhHata, "--dugum"):
             suzgec.suz(self.ayar, "Hangi renk?")
 
+    def test_teshis_sorusu_maddesiz(self) -> None:
+        r = suzgec.suz(self.ayar, "Yavaşlık neden büyüyor?", "", ["Paket", "Test"], "Paket", konu="teshis")
+        self.assertEqual(r.karar, "SOR")
+        bilgi.karar_yaz(self.ayar, "Yavaşlık neden büyüyor?", "Test", "proje", konu="teshis")
+        tekrar = suzgec.suz(self.ayar, "Yavaşlık neden büyüyor?", "", konu="teshis")
+        self.assertEqual((tekrar.karar, tekrar.metin), ("CEVAP", "Test"))
+        baska = suzgec.suz(self.ayar, "Hafıza hangi alana girsin?", "", ["A", "B"], "A", konu="teshis")
+        self.assertEqual(baska.karar, "SOR", "konu 'teshis' kategori: başka teşhis sorusu eski karara eşleşmez")
+
     def test_fikir_sorusu_maddesiz(self) -> None:
         once = {m.id: m.kutu for m in self.harita().maddeler.values()}
         r = suzgec.suz(self.ayar, "Fikrin boyutu ne?", "", ["M", "L"], "M", konu="fikir")
