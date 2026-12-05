@@ -23,7 +23,7 @@ from .ayar import Ayar
 from .git import _git
 from .harita import Harita
 from .hata import YhHata
-from .katman import GIZLI_DESEN, _dosyalar, profil
+from .katman import GIZLI_DESEN, _dosyalar, envanter, profil
 
 KONULAR = (
     ("katman", "Katmanlar"),
@@ -56,6 +56,8 @@ CATI = {
     "hono": "Hono",
     "@nestjs/core": "NestJS",
 }
+ARAYUZ_CATI = frozenset({"react", "vue", "svelte", "next", "nuxt", "@angular/core", "vite", "electron", "typescript"})
+ENVANTER_SATIR = 220  # karakter; rapor 3 KB, envanter bulguları dışarı itmesin
 ORM = {
     "sqlalchemy": "SQLAlchemy",
     "sqlmodel": "SQLModel",
@@ -171,6 +173,7 @@ class Denetim:
     bulgular: list[Bulgu]
     kaynak: str  # kod haritası kaynağı
     taranan: int
+    envanter: dict[str, Any] = field(default_factory=dict)  # katman.envanter (MOT-DVR-7a)
 
 
 def _yer(g: str, satir: int = 0) -> str:
@@ -583,7 +586,8 @@ def denetle(ayar: Ayar) -> Denetim:
         )
     for x in b:
         x.anahtar = x.anahtar or _anahtar(x.konu, re.sub(r"\d+", "", x.baslik))  # sayılar değişse de anahtar aynı
-    return Denetim(backend, belirtiler, cati, orm, rotalar, katmanlar, b, str(kh.get("kaynak", "")), len(kod))
+    env = envanter(kok, [g for g in mevcut if g not in test_kumesi], set(CATI) | set(ORM) | ARAYUZ_CATI)
+    return Denetim(backend, belirtiler, cati, orm, rotalar, katmanlar, b, str(kh.get("kaynak", "")), len(kod), env)
 
 
 def cevap(d: Denetim, konu: str) -> str:
@@ -594,6 +598,32 @@ def cevap(d: Denetim, konu: str) -> str:
         return "temiz"
     s = sum(x.tur == "sorun" for x in bs)
     return f"{len(bs)} bulgu" + (f", {s} sorun" if s else "")
+
+
+def envanter_satirlari(env: dict[str, Any]) -> list[str]:
+    """Rapor satırları: giriş noktası, sürüm, lockfile, env adı (değer yok). Uzun liste `(+n)` ile kısalır."""
+
+    def kisa(ogeler: list[str]) -> str:
+        secilen: list[str] = []
+        for x in ogeler:
+            if secilen and len(" · ".join([*secilen, x])) > ENVANTER_SATIR:
+                break
+            secilen.append(x[:ENVANTER_SATIR])
+        kalan = len(ogeler) - len(secilen)
+        return (" · ".join(secilen) or "bulunamadı") + (f" (+{kalan})" if kalan else "")
+
+    kilit = kisa(env.get("kilit", []))
+    if env.get("kilitsiz"):
+        kilit += " · kilitsiz manifest: " + kisa(env["kilitsiz"])
+    st = [
+        f"**Giriş noktaları:** {kisa(env.get('giris', []))}",
+        f"**Sürümler:** {kisa(env.get('surumler', []))}",
+        f"**Lockfile:** {kilit}",
+        f"**Env adları (değer yazılmaz):** {kisa(env.get('env_adlari', []))}",
+    ]
+    if env.get("env_ornekte_yok"):
+        st.append(f"**Kodda okunup örnek env dosyasında olmayan:** {kisa(env['env_ornekte_yok'])}")
+    return st
 
 
 def metin(d: Denetim, yazildi: dict[str, Any] | None = None) -> str:
@@ -609,6 +639,8 @@ def metin(d: Denetim, yazildi: dict[str, Any] | None = None) -> str:
     if d.kaynak == "graphify":
         st.append("Kod haritası graphify-out'tan: katman içe aktarma yönleri sayılmadı")
     st.append(f"Taranan kod dosyası: {d.taranan}")
+    if d.envanter:
+        st += ["", *envanter_satirlari(d.envanter)]
     for k, ad in KONULAR:
         st.append("")
         st.append(f"**{ad}:** {cevap(d, k)}")

@@ -9,7 +9,7 @@ import subprocess
 import unittest
 
 from tests.ornek import KasaTesti
-from yolharitasi import backend
+from yolharitasi import backend, katman
 from yolharitasi.cli import main
 from yolharitasi.dogrula import dogrula
 from yolharitasi.hata import YhHata
@@ -198,3 +198,38 @@ class BackendTesti(KasaTesti):
         self.assertEqual(self.bul(d, "Testsiz uç nokta: 1/1").kanit, ["server.js:2 /giris"])
         self.assertEqual(self.bul(d, "Test komutu tanımsız").kanit, ["__tests__/sunucu.test.js"])
         self.assertFalse(any(b.konu == "katman" for b in d.bulgular), "tek uç nokta: katman şartı yok")
+
+    def test_envanter_giris_surum_kilit_env(self) -> None:
+        deger = "gizli" + "Deger9981"
+        self.yaz(
+            "web/package.json",
+            '{"main": "server.js", "scripts": {"start": "node server.js"},'
+            ' "dependencies": {"express": "^4.18.0"}, "engines": {"node": ">=20"}}',
+        )
+        self.yaz("web/package-lock.json", '{"packages": {"node_modules/express": {"version": "4.19.2"}}}')
+        self.yaz("web/server.js", "const a = process.env.API_URL\nconst b = process.env['PORT']\n")
+        self.yaz("pyproject.toml", '[project]\nrequires-python = ">=3.11"\n[project.scripts]\narac = "app.cli:main"\n')
+        self.yaz("manage.py", "import os\nos.getenv('DB_URL')\n")
+        self.yaz(".env", f'DB_URL={deger}\nOZEL="ilk\n{deger}=\nson"\n')
+        self.yaz(".env.example", "DB_URL=\nPORT=3000\n")
+        d = backend.denetle(self.ayar)
+        e = d.envanter
+        self.assertIn("web/package.json main: server.js", e["giris"])
+        self.assertIn('pyproject.toml scripts arac: app.cli:main', e["giris"])
+        self.assertIn("manage.py", e["giris"])
+        self.assertIn("express ^4.18.0 → kilitte 4.19.2 (web/package.json)", e["surumler"])
+        self.assertIn("flask >=3 (requirements.txt)", e["surumler"])
+        self.assertIn("python >=3.11 (pyproject.toml)", e["surumler"])
+        self.assertIn("node >=20 (web/package.json)", e["surumler"])
+        self.assertEqual(e["kilit"], ["web/package-lock.json"])
+        self.assertEqual(e["kilitsiz"], [])  # pyproject bağımlılıksız, requirements.txt kilit ailesi dışı
+        self.assertEqual(e["env_adlari"], ["API_URL", "DB_URL", "OZEL", "PORT"])
+        self.assertEqual(e["env_ornekte_yok"], ["API_URL"])
+        rapor = backend.metin(d)
+        for baslik in ("**Giriş noktaları:**", "**Sürümler:**", "**Lockfile:**", "**Env adları"):
+            self.assertIn(baslik, rapor)
+        self.assertNotIn(deger, rapor + repr(e))
+
+    def test_env_adlari_yalniz_ad(self) -> None:
+        metin = "export A_B=1\n# C=2\n-----BEGIN KEY-----\nabc=\n-----END KEY-----\nMIIEvQIBAD=\nabc==\nz=3\n"
+        self.assertEqual(katman.env_adlari(metin), ["A_B", "z"])
