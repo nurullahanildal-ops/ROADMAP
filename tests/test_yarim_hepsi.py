@@ -178,6 +178,39 @@ if __name__ == "__main__":
     unittest.main()
 
 
+class ZincirTazelikKaydiTesti(KasaTesti):
+    """MOT-DVR-11a: adım kaydında HEAD sha ve adımın okuduğu yollar var."""
+
+    def commit(self, ad: str) -> str:
+        g = ["git", "-c", "user.name=t", "-c", "user.email=t@t"]
+        (self.ayar.kok / ad).write_text(ad, encoding="utf-8")
+        subprocess.run([*g, "add", ad], cwd=self.ayar.kok, check=True)
+        subprocess.run([*g, "commit", "-q", "-m", ad], cwd=self.ayar.kok, check=True)
+        c = subprocess.run([*g, "rev-parse", "HEAD"], cwd=self.ayar.kok, check=True, capture_output=True, text=True)
+        return c.stdout.strip()
+
+    def kayit(self, kod: str, girdi: str = "g", cikti: str = "c") -> dict[str, object]:
+        zincir.kaydet(self.ayar, kod, girdi, cikti)
+        return zincir.oku(self.ayar)["adimlar"][kod]
+
+    def test_head_ve_yollar(self) -> None:
+        subprocess.run(["git", "init", "-q"], cwd=self.ayar.kok, check=True)
+        ilk = self.commit("a.txt")
+        amac = self.kayit("MOT-BAS-2b")
+        self.assertEqual(amac["head"], ilk)
+        self.assertIn("README.md", amac["yollar"])  # type: ignore[arg-type]
+        self.assertNotIn(".", amac["yollar"])  # type: ignore[arg-type]
+        self.assertEqual(self.kayit("MOT-BAS-10a")["yollar"], ["."])
+        self.assertEqual(self.kayit("MOT-BAS-2g")["yollar"], [])
+        ikinci = self.commit("b.txt")
+        self.assertEqual(self.kayit("MOT-BAS-2b", "onay turu K-0001", "cevap")["head"], ilk, "cevap projeyi okumaz")
+        self.assertEqual(self.kayit("MOT-BAS-2b")["head"], ikinci, "yeniden koşan adım tazelenir")
+
+    def test_git_yoksa_bos_head(self) -> None:
+        with mock.patch.object(zincir.git, "_git", return_value=None):
+            self.assertEqual(self.kayit("MOT-BAS-10a")["head"], "")
+
+
 class KurulmamisKokTesti(unittest.TestCase):
     """MOT-BAS-67: ayarsız kökte `--hepsi` tek satır hata vermez; keşif yapar, `yh init` komutunu söyler, projeye yazmaz."""
 
