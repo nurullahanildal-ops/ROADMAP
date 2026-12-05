@@ -3167,7 +3167,8 @@ def devret(
         if canli(pid):
             return f"ZATEN SÜRÜYOR pid {pid} · günlük {devret_gunlugu(ayar)} (yh kos durum; takıldıysa --zorla)"
         olay.yaz(ayar.durum_dizini, "kos_sur_bitti", neden=f"ölü sürücü: pid {pid} yaşamıyor (devret yeniden başlattı)")
-    hazir = hazirla.baslangic(ayar)  # MOT-KOS-62d: sürücüden önce sorun + ders maddeleri, sonra sıra düzenle
+    # MOT-KOS-62d: sürücüden önce sorun + ders maddeleri, sonra sıra düzenle; MOT-KOS-113: hedef maddeler sınırda kalır
+    azami, hazir = hazirla.sinirli_baslangic(ayar, azami)
     komut = ["-m", "yolharitasi", "--kok", str(ayar.kok), "kos", "sur", "--kip", kip, "--azami", str(azami)]
     pid = (baslat or _surucu_baslat)(komut, devret_gunlugu(ayar))
     olay.yaz(ayar.durum_dizini, "kos_devret", pid=pid, azami=azami, kip=kip)
