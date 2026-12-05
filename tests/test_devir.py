@@ -10,6 +10,7 @@ from tests.canli import jsonl_oku, kasa_kopyala
 from tests.ornek import KasaTesti
 from yolharitasi import devir, islem, olay, suzgec
 from yolharitasi.ayar import yukle
+from yolharitasi.dosya import gecici_sil
 
 KOK = Path(__file__).resolve().parent.parent
 
@@ -150,7 +151,7 @@ class GercekOlaylarTesti(unittest.TestCase):
             kanit = str([x for x in kayitlar if x["olay"] == "bitti"][-1].get("kanit", ""))[:60]
             self.assertTrue(f"· kanıt {kanit}" in satir(k, "Biten"), (kanit, satir(k, "Biten")))
         finally:
-            shutil.rmtree(d, ignore_errors=True)
+            gecici_sil(d)
 
 
 if __name__ == "__main__":

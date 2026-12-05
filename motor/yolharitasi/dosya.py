@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import contextlib
 import hashlib
 import json
 import os
@@ -9,6 +10,7 @@ import re
 import shutil
 import sqlite3
 import subprocess
+import sys
 import tomllib
 from pathlib import Path
 from typing import Any, Protocol
@@ -19,6 +21,21 @@ from .hata import YhHata
 
 KATMANLAR = ("gecici", "arastirma", "is", "cikti", "vendor", "indirme")
 ONAYLI_TURLER = frozenset({"para", "fiziksel", "dis"})
+
+
+def gecici_sil(yol: str | os.PathLike[str]) -> None:
+    """Geçici klasörü siler, hata yükseltmez. git nesne dosyaları salt okunurdur; Windows'ta
+    rmtree(ignore_errors=True) onları sessizce bırakır ve TEMP dolar."""
+
+    def yazilabilir_yap(islev: Any, p: str, _hata: object) -> None:
+        with contextlib.suppress(OSError):
+            os.chmod(p, 0o700)
+            islev(p)
+
+    if sys.version_info >= (3, 12):
+        shutil.rmtree(yol, onexc=yazilabilir_yap)
+    else:
+        shutil.rmtree(yol, onerror=yazilabilir_yap)
 
 
 class DosyaMotoru(Protocol):

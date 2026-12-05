@@ -9,7 +9,6 @@ from __future__ import annotations
 import contextlib
 import io
 import os
-import shutil
 import tempfile
 import unittest
 from pathlib import Path
@@ -19,6 +18,7 @@ from yolharitasi import kesif, kurulum, yarim
 from yolharitasi.ayar import Kategori, yukle
 from yolharitasi.cli import main
 from yolharitasi.dogrula import dogrula
+from yolharitasi.dosya import gecici_sil
 from yolharitasi.ice import kategori_bul
 from yolharitasi.katman import sablon_oner
 
@@ -39,7 +39,7 @@ class SablonTesti(unittest.TestCase):
         self.addCleanup(yama.stop)
 
     def tearDown(self) -> None:
-        shutil.rmtree(self._gecici, ignore_errors=True)
+        gecici_sil(self._gecici)
 
     def yaz(self, goreli: str, metin: str = DUZ) -> None:
         y = self.kok / goreli

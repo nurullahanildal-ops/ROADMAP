@@ -51,6 +51,7 @@ createWebviewPanel:()=>({reveal(){},onDidDispose(){},webview:{set html(v){},post
 commands:{registerCommand:(a,f)=>{vscode.ac=f;}}};
 ext.activate({subscriptions:[]},vscode,(k,a,cb)=>{sira.push(["ara",a.slice(5,8)]);cb(null,"","");});
 vscode.ac();tut({hesap:{ad:".claude-ikinci",kod:"A-1"}});tut({hesap:{ad:"yok",kod:"A-1"}});
+fs.rmSync(ev,{recursive:true,force:true});
 console.log(JSON.stringify([sira,path.join(ev,".claude-x-ikinci")]));"""
         sira, dizin = json.loads(node(betik, str(EXT)))
         self.assertEqual(sira, [["ara", ["ara", "A-1", "hesap geçişi: .claude-ikinci hesabına geçildi"]], ["terminal", {"CLAUDE_CONFIG_DIR": dizin}, 'claude "/yh A-1"', False],

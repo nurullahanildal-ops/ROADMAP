@@ -23,6 +23,7 @@ from tests.ornek import yavas
 from yolharitasi import kurulum, onaytur, yarim
 from yolharitasi.ayar import AYAR_ADI, yukle
 from yolharitasi.cli import main
+from yolharitasi.dosya import gecici_sil
 from yolharitasi.harita import Harita
 
 SQL_KOD = 'def ara(db, q):\n    return db.execute("SELECT * FROM notlar WHERE metin LIKE \'%" + q + "%\'").fetchall()\n'
@@ -44,7 +45,7 @@ class DaginikYarimTesti(unittest.TestCase):
 
     def setUp(self) -> None:
         self.d = Path(tempfile.mkdtemp(prefix="yh-daginik-"))
-        self.addCleanup(shutil.rmtree, self.d, True)
+        self.addCleanup(gecici_sil, self.d)
         self.kok = self.d / "proje"
         (self.kok / "app" / "api").mkdir(parents=True)
         (self.kok / "README.md").write_text("# Not defteri\n\nKişi not yazar, etiketler, arar.\n", encoding="utf-8")

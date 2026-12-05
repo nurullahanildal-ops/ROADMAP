@@ -16,6 +16,7 @@ from tests.ornek import KasaTesti, yavas
 from yolharitasi import kos, kurulum, onaytur, yarim, yarim_hepsi, zincir
 from yolharitasi.ayar import yukle
 from yolharitasi.cli import main
+from yolharitasi.dosya import gecici_sil
 from yolharitasi.harita import Harita
 from yolharitasi.hata import YhHata
 
@@ -117,7 +118,7 @@ class GercekKomutTesti(unittest.TestCase):
         import tempfile
 
         self.d = Path(tempfile.mkdtemp(prefix="yh-hepsi-"))
-        self.addCleanup(shutil.rmtree, self.d, True)
+        self.addCleanup(gecici_sil, self.d)
         self.kok = self.d / "proje"
         (self.kok / "src").mkdir(parents=True)
         (self.kok / "README.md").write_text("# Sayaç\n\nKomut satırında gün sayan küçük araç.\n", encoding="utf-8")

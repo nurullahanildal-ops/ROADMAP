@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import shutil
 import tempfile
 import unittest
 from pathlib import Path
@@ -10,6 +9,7 @@ from pathlib import Path
 from yolharitasi import faktor, hat, islem, kurulum, sira
 from yolharitasi.ayar import SABLON_KOKU, sablon_oku, yukle
 from yolharitasi.dogrula import dogrula
+from yolharitasi.dosya import gecici_sil
 from yolharitasi.harita import Harita
 from yolharitasi.ice import kategori_bul
 
@@ -56,7 +56,7 @@ class IcerikSablonTesti(unittest.TestCase):
 class IcerikKurulumTesti(unittest.TestCase):
     def setUp(self) -> None:
         self.kok = Path(tempfile.mkdtemp(prefix="yh-icerik-"))
-        self.addCleanup(shutil.rmtree, self.kok, ignore_errors=True)
+        self.addCleanup(gecici_sil, self.kok)
 
     def test_kurulum_sablonu_yukler(self) -> None:
         kurulum.init(self.kok, sablon=AD)

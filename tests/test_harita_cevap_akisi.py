@@ -14,6 +14,7 @@ from pathlib import Path
 
 from tests.ornek import KasaTesti
 from yolharitasi import haritaveri, kos, olay, suzgec
+from yolharitasi.dosya import gecici_sil
 from yolharitasi.hata import YhHata
 
 KOK = Path(__file__).resolve().parent.parent
@@ -93,7 +94,7 @@ class CanliDurumTesti(unittest.TestCase):
 
     def setUp(self) -> None:
         self.kok = Path(tempfile.mkdtemp())
-        self.addCleanup(shutil.rmtree, self.kok, True)
+        self.addCleanup(gecici_sil, self.kok)
         self.d = self.kok / "yol-haritasi" / "_durum"
         self.d.mkdir(parents=True)
 

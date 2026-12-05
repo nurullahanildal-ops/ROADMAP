@@ -24,6 +24,7 @@ from .ayar import Ayar
 from .bicim import BITMIS, Madde
 from .devir import baglam_durumu, baglam_metni, efor_sec
 from .devir import baglam_oku as baglam_oku  # testler ve eski çağıranlar `kos.baglam_oku` kullanır
+from .dosya import gecici_sil
 from .harita import Harita
 from .hata import YhHata
 from .saglayici import BILESENLER as BILESENLER
@@ -928,7 +929,7 @@ def tam_takim_baslat(
     hedef = gecici / "agac"
     rc, cikti = _git(ayar.kod_kok, "worktree", "add", "--detach", str(hedef), "HEAD", zaman=120)
     if rc != 0:
-        shutil.rmtree(gecici, ignore_errors=True)
+        gecici_sil(gecici)
         olay.yaz(ayar.durum_dizini, "kos_tam_takim", sonuc="açılamadı", neden=cikti[:200])
         return None
     _, sha = _git(ayar.kod_kok, "rev-parse", "--short", "HEAD", zaman=30)
@@ -1011,7 +1012,7 @@ def tam_takim_denetle(
     olay.yaz(ayar.durum_dizini, "kos_tam_takim", **sonuc)
     _git(ayar.kod_kok, "worktree", "remove", "--force", str(k.get("hedef")), zaman=120)
     _git(ayar.kod_kok, "worktree", "prune", zaman=60)
-    shutil.rmtree(str(k.get("gecici")), ignore_errors=True)
+    gecici_sil(str(k.get("gecici")))
     with contextlib.suppress(OSError):
         _tam_takim_kaydi(ayar).unlink()
     son_madde = son_madde or str(k.get("madde") or "")

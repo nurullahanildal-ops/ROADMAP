@@ -9,6 +9,7 @@ from pathlib import Path
 from unittest import mock
 
 from yolharitasi import gizlilik
+from yolharitasi.dosya import gecici_sil
 
 
 def _git(yer: Path, *argv: str) -> None:
@@ -21,7 +22,7 @@ def _git(yer: Path, *argv: str) -> None:
 class IsAgaciKimlikTesti(unittest.TestCase):
     def setUp(self) -> None:
         self.d = Path(tempfile.mkdtemp(prefix="yh-70c-"))
-        self.addCleanup(shutil.rmtree, self.d, True)
+        self.addCleanup(gecici_sil, self.d)
         self.ana = self.d / "anaprojeadi"
         self.ana.mkdir()
         _git(self.ana, "init", "-q")

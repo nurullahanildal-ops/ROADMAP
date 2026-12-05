@@ -9,6 +9,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from yolharitasi.dosya import gecici_sil
+
 KOK = Path(__file__).resolve().parent.parent
 EXT = KOK / "eklenti" / "yh-harita" / "extension.js"
 NODE = shutil.which("node")
@@ -61,7 +63,7 @@ setTimeout(()=>{console.log(JSON.stringify({komutlar,kosu,soru}));},80);
 class EklentiProje(unittest.TestCase):
     def setUp(self) -> None:
         self.d = Path(tempfile.mkdtemp())
-        self.addCleanup(shutil.rmtree, self.d, True)
+        self.addCleanup(gecici_sil, self.d)
 
     def kos(self, ayar: str | None) -> dict:
         if ayar is not None:

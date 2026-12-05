@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import os
-import shutil
 import tempfile
 import unittest
 from pathlib import Path
@@ -10,6 +9,7 @@ from tests import ornek
 from tests.ornek import KasaTesti
 from yolharitasi import beyin, cli, islem, kanca, yerimi
 from yolharitasi.ayar import yukle
+from yolharitasi.dosya import gecici_sil
 from yolharitasi.harita import Harita
 from yolharitasi.hata import YhHata
 
@@ -26,8 +26,8 @@ class YerimiTesti(KasaTesti):
 
     def tearDown(self) -> None:
         os.environ["YH_EV"] = self.eski
-        shutil.rmtree(self.ev, ignore_errors=True)
-        shutil.rmtree(self.oteki.parent, ignore_errors=True)
+        gecici_sil(self.ev)
+        gecici_sil(self.oteki.parent)
         super().tearDown()
 
     def test_oteki_projedeki_yarim_is_gorunur(self) -> None:

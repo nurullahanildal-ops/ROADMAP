@@ -16,6 +16,7 @@ from unittest import mock
 from tests.ornek import KasaTesti
 from yolharitasi import amac, bak, mimari
 from yolharitasi.cli import main
+from yolharitasi.dosya import gecici_sil
 
 README = """# Kask
 
@@ -109,7 +110,7 @@ class AmacTesti(unittest.TestCase):
 
     def tearDown(self) -> None:
         self.ortam.stop()
-        shutil.rmtree(self.d, ignore_errors=True)
+        gecici_sil(self.d)
 
     def test_adaylar_tek_cumle_birlesme_agirlik(self) -> None:
         a = amac.adaylar(self.proje)

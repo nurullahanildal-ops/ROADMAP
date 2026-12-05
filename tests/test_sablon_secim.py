@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import os
-import shutil
 import tempfile
 import unittest
 from pathlib import Path
@@ -13,6 +12,7 @@ from yolharitasi import hat, kurulum, suzgec
 from yolharitasi.ayar import Ayar, sablon_oku, yukle
 from yolharitasi.bilgi import karar_yaz
 from yolharitasi.dogrula import dogrula
+from yolharitasi.dosya import gecici_sil
 from yolharitasi.harita import Harita
 
 
@@ -37,7 +37,7 @@ class OneriTesti(unittest.TestCase):
 class HatSorusuTesti(unittest.TestCase):
     def setUp(self) -> None:
         self.d = Path(tempfile.mkdtemp(prefix="yh-sablon-"))
-        self.addCleanup(shutil.rmtree, self.d, True)
+        self.addCleanup(gecici_sil, self.d)
         yama = mock.patch.dict(os.environ, {"CLAUDE_CODE_SESSION_ID": "", "YH_KOS_SURUCU": ""})
         yama.start()
         self.addCleanup(yama.stop)

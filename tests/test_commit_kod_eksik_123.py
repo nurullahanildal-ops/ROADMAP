@@ -6,7 +6,6 @@ kopyasında tam takım kırılır, çalışma ağacında geçer. Gerçek git dep
 
 from __future__ import annotations
 
-import shutil
 import subprocess
 import tempfile
 import unittest
@@ -16,12 +15,13 @@ from typing import Any, cast
 from unittest import mock
 
 from yolharitasi import koruma, olay
+from yolharitasi.dosya import gecici_sil
 
 
 class CommitKodEksik(unittest.TestCase):
     def setUp(self) -> None:
         self.kok = Path(tempfile.mkdtemp(prefix="yh-123-"))
-        self.addCleanup(shutil.rmtree, self.kok, True)
+        self.addCleanup(gecici_sil, self.kok)
         (self.kok / "motor" / "pk").mkdir(parents=True)
         (self.kok / "tests").mkdir()
         (self.kok / "durum").mkdir()

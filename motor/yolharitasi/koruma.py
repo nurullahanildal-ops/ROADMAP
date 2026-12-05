@@ -19,7 +19,6 @@ from __future__ import annotations
 import contextlib
 import os
 import re
-import shutil
 import subprocess
 import tempfile
 import time
@@ -28,6 +27,7 @@ from typing import Any
 
 from .ayar import Ayar
 from .bicim import Madde
+from .dosya import gecici_sil
 
 KORUMA_REF = "refs/yh-koruma/"
 NOKTA_SINIRI = 20
@@ -185,7 +185,7 @@ def onceki_test(ayar: Ayar, komut: str = "", zaman: int = 900) -> tuple[int, str
     hedef = gecici / "agac"
     rc, cikti = _git(ayar.kod_kok, "worktree", "add", "--detach", str(hedef), "HEAD", zaman=120)
     if rc != 0:
-        shutil.rmtree(gecici, ignore_errors=True)
+        gecici_sil(gecici)
         return 1, f"worktree açılamadı: {cikti[:300]}"
     try:
         ortam = dict(os.environ)
@@ -202,7 +202,7 @@ def onceki_test(ayar: Ayar, komut: str = "", zaman: int = 900) -> tuple[int, str
             durum, sonuc = 1, f"zaman aşımı ({zaman} sn)"
     finally:
         _git(ayar.kod_kok, "worktree", "remove", "--force", str(hedef), zaman=120)
-        shutil.rmtree(gecici, ignore_errors=True)
+        gecici_sil(gecici)
     hatalar = [s for s in sonuc.splitlines() if re.match(r"^(FAIL|ERROR):|^FAILED|^Ran \d+|^OK", s)]
     return durum, "\n".join(hatalar[-30:]) or sonuc[-1500:]
 

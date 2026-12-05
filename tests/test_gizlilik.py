@@ -7,7 +7,6 @@ okunur (git adı / e-postası, ev dizini, yer imlerindeki projeler, `~/.yolharit
 import io
 import json
 import os
-import shutil
 import subprocess
 import tempfile
 import unittest
@@ -16,6 +15,7 @@ from pathlib import Path
 from unittest import mock
 
 from yolharitasi import cli, gizlilik
+from yolharitasi.dosya import gecici_sil
 
 KOK = Path(__file__).resolve().parent.parent
 AT = "@"  # örnek adresler parçalı: bu dosya da pakette, gerçek denetime takılmasın
@@ -62,7 +62,7 @@ class SahteDepoTesti(unittest.TestCase):
             os.environ.pop("YH_EV", None)
         else:
             os.environ["YH_EV"] = self.eski_ev
-        shutil.rmtree(self.ust, ignore_errors=True)
+        gecici_sil(self.ust)
 
     def git(self, *a: str) -> None:
         subprocess.run(["git", "-C", str(self.kok), *a], check=True, capture_output=True)

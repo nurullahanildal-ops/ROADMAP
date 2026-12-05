@@ -6,19 +6,19 @@ imlerini varsayılan olarak öteki proje saydı, depo sözcüğü (surucu) kişi
 """
 
 import json
-import shutil
 import tempfile
 import unittest
 from pathlib import Path
 from unittest import mock
 
 from yolharitasi import gizlilik, islem
+from yolharitasi.dosya import gecici_sil
 
 
 class GeciciYerimiTesti(unittest.TestCase):
     def setUp(self) -> None:
         self.d = Path(tempfile.mkdtemp(prefix="yh-153-")).resolve()
-        self.addCleanup(shutil.rmtree, self.d, True)
+        self.addCleanup(gecici_sil, self.d)
         self.tmp = self.d / "sistemtmp"  # sistemin geçici dizini yerine
         self.deneme = self.tmp / "e2e" / "Surucu"  # uçtan uca denemenin geçici projesi
         self.gercek = self.d / "projeler" / "gercekdepo"  # geçici dizin dışında gerçek depo

@@ -4,13 +4,13 @@ from __future__ import annotations
 
 import contextlib
 import io
-import shutil
 import tempfile
 import unittest
 from pathlib import Path
 
 from tests.ornek import KasaTesti
 from yolharitasi import arayuz_iz as ai
+from yolharitasi.dosya import gecici_sil
 
 AGIR_CSS = """.hero {
   background: linear-gradient(135deg, #7c3aed, #3b82f6);
@@ -33,7 +33,7 @@ TEMIZ_CSS = """.btn {
 class TaraTesti(unittest.TestCase):
     def setUp(self) -> None:
         self.kok = Path(tempfile.mkdtemp(prefix="yh-iz-"))
-        self.addCleanup(shutil.rmtree, self.kok, True)
+        self.addCleanup(gecici_sil, self.kok)
 
     def _yaz(self, goreli: str, metin: str) -> Path:
         p = self.kok / goreli

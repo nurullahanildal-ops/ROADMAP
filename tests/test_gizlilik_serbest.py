@@ -8,7 +8,6 @@ Liste yoksa motor eskisi gibi korur. Git `user.name` denetimi listede yok, hep s
 """
 
 import json
-import shutil
 import tempfile
 import unittest
 from pathlib import Path
@@ -16,6 +15,7 @@ from unittest import mock
 
 from tests.ornek import KasaTesti
 from yolharitasi import bilgi, gizlilik, islem
+from yolharitasi.dosya import gecici_sil
 
 KOK = Path(__file__).resolve().parent.parent
 AT = "@"
@@ -27,7 +27,7 @@ class SerbestTesti(KasaTesti):
     def setUp(self) -> None:
         super().setUp()
         self.ev = Path(tempfile.mkdtemp(prefix="yh-serbest-ev-"))
-        self.addCleanup(shutil.rmtree, self.ev, True)
+        self.addCleanup(gecici_sil, self.ev)
         satir = {"proje": "Obursuzcuk", "kok": "D:/projeler/obursuzcuk"}
         (self.ev / "yerimleri.jsonl").write_text(json.dumps(satir) + "\n", encoding="utf-8")
         (self.ev / "gizlilik.txt").write_text("elleyazilan\n", encoding="utf-8")

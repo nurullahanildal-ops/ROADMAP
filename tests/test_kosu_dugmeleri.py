@@ -11,6 +11,7 @@ from unittest import mock
 
 from tests.ornek import KasaTesti
 from yolharitasi import haritaveri
+from yolharitasi.dosya import gecici_sil
 
 KOK = Path(__file__).resolve().parent.parent
 JS = KOK / "harita" / "kokpit.js"
@@ -70,7 +71,7 @@ class KosuDugmeleriTesti(KasaTesti):
         self.assertIn("zaten var", d["depo"]["neden"])
 
     def test_git_deposu_degilse_dortu_kapali(self) -> None:
-        shutil.rmtree(self.kok / ".git", ignore_errors=True)
+        gecici_sil(self.kok / ".git")
         with mock.patch("yolharitasi.birlestir._g", return_value=(128, "", "")):
             d = self.dugme()
         self.assertTrue(all(not x["acik"] for x in d.values()))

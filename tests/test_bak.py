@@ -12,6 +12,7 @@ from pathlib import Path
 from unittest import mock
 
 from yolharitasi import bak
+from yolharitasi.dosya import gecici_sil
 
 
 def agac(kok: Path) -> dict[str, int]:
@@ -60,7 +61,7 @@ class BakTesti(unittest.TestCase):
 
     def tearDown(self) -> None:
         self.ortam.stop()
-        shutil.rmtree(self.d, ignore_errors=True)
+        gecici_sil(self.d)
 
     def test_bak_projeye_yazmaz_yarim_isi_gosterir(self) -> None:
         once = agac(self.proje)
