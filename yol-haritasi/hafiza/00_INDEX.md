@@ -91,3 +91,6 @@
 - [[pythonw görevinde git çağrıları ardı ardına cmd penceresi aç]] — yh-ekip-dinle görevi dakikada bir koşarken ekranda art arda git / cmd pencereler
 - [[ekip al sina ayrık iş ağacında yanıltıcı KIRIK verir]] — yh ekip al sina birleşik hâlde 3 test düşük der (test_kasa_temiz x2, test_kur gü
 - [[Ekip panelleri ayrışır her makine yalnız kendi ağacını sayıy]] — Ana makine paneli 905 tamam / Koşu Durdu, laptop paneli 910 tamam / Koşu Canlı M
+- [[Fikir taslağında dosyalar üst maddede kalır, yaprağa geçmez]] — yh fikir yerlestir sonrası yapraklar için 'dosya listesi yok, tahmin de çıkmadı'
+- [[makine alanı uzak yuvada okunur ama yh dogrula tanımıyor]] — EKO dallarına makine:: yazınca yh dogrula 150 'bilinmeyen alan: makine' uyarısı 
+- [[Kendi haritası devir testi olay günlüğü arşivlenince düşer]] — test_devir.GercekOlaylarTesti.test_kendi_haritasi: IndexError list index out of 

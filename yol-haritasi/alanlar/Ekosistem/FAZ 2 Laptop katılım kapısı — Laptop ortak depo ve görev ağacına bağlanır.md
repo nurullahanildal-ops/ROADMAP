@@ -1,0 +1,60 @@
+---
+tur: alan
+kategori: "[[Ekosistem]]"
+kod: EKO-KTL
+kilometre: "[[FAZ 2 Laptop katılım kapısı]]"
+---
+# FAZ 2 Laptop katılım kapısı
+
+Amaç: Laptop ortak depo ve görev ağacına bağlanır; kapı geçmeden paralel geliştirme başlamaz
+
+- [ ] **1** Laptop hazırlığı [id:: eko-ktl-1] ^eko-ktl-1
+  - kaynak:: [[F-0074 FAZ 2 Laptop katılım kapısı ikinci bilgisayar aynı depoya ve aynı]]
+  - efor:: sonnet-medium
+  - [ ] **1a** Salt okunur denetim [id:: eko-ktl-1a] ^eko-ktl-1a
+    - kaynak:: [[F-0074 FAZ 2 Laptop katılım kapısı ikinci bilgisayar aynı depoya ve aynı]]
+    - dosyalar:: yol-haritasi/rapor/
+    - efor:: sonnet-medium
+    - oncelik:: P1
+  - [ ] **1b** Devir kartı üret [id:: eko-ktl-1b] [dependsOn:: eko-ktl-1a] ^eko-ktl-1b
+    - kaynak:: [[F-0074 FAZ 2 Laptop katılım kapısı ikinci bilgisayar aynı depoya ve aynı]]
+    - dosyalar:: yol-haritasi/rapor/, README.md
+    - efor:: sonnet-medium
+    - oncelik:: P1
+- [ ] **2** Laptop katılımı [id:: eko-ktl-2] [dependsOn:: eko-ktl-1] ^eko-ktl-2
+  - kaynak:: [[F-0074 FAZ 2 Laptop katılım kapısı ikinci bilgisayar aynı depoya ve aynı]]
+  - efor:: sonnet-medium
+  - [ ] **2a** Kurulum ve klon [id:: eko-ktl-2a] ^eko-ktl-2a
+    - kaynak:: [[F-0074 FAZ 2 Laptop katılım kapısı ikinci bilgisayar aynı depoya ve aynı]]
+    - efor:: sonnet-medium
+    - oncelik:: P1
+  - [ ] **2b** İlk bağımsız görev [id:: eko-ktl-2b] [dependsOn:: eko-ktl-2a] ^eko-ktl-2b
+    - kaynak:: [[F-0074 FAZ 2 Laptop katılım kapısı ikinci bilgisayar aynı depoya ve aynı]]
+    - efor:: sonnet-medium
+    - oncelik:: P1
+- [ ] **3** Kesin kabul kapısı [id:: eko-ktl-3] [dependsOn:: eko-ktl-2] ^eko-ktl-3
+  - kaynak:: [[F-0074 FAZ 2 Laptop katılım kapısı ikinci bilgisayar aynı depoya ve aynı]]
+  - efor:: sonnet-medium
+  - [ ] **3a** İki yönlü Git [id:: eko-ktl-3a] ^eko-ktl-3a
+    - kaynak:: [[F-0074 FAZ 2 Laptop katılım kapısı ikinci bilgisayar aynı depoya ve aynı]]
+    - dosyalar:: motor/yolharitasi/eko/kapi.py, tests/test_eko_kapi.py
+    - efor:: sonnet-medium
+    - oncelik:: P1
+  - [ ] **3b** Sahiplik yarışı ve merge [id:: eko-ktl-3b] [dependsOn:: eko-ktl-3a] ^eko-ktl-3b
+    - kaynak:: [[F-0074 FAZ 2 Laptop katılım kapısı ikinci bilgisayar aynı depoya ve aynı]]
+    - dosyalar:: motor/yolharitasi/eko/kapi.py, tests/test_eko_kapi.py
+    - efor:: sonnet-medium
+    - oncelik:: P1
+  - [ ] **3c** `yh eko kapi laptop` [id:: eko-ktl-3c] [dependsOn:: eko-ktl-3b] ^eko-ktl-3c
+    - kaynak:: [[F-0074 FAZ 2 Laptop katılım kapısı ikinci bilgisayar aynı depoya ve aynı]]
+    - dosyalar:: motor/yolharitasi/eko/kapi.py, motor/yolharitasi/cli.py, tests/test_eko_kapi.py
+    - efor:: sonnet-medium
+    - oncelik:: P1
+- [ ] **4** Paralel başlangıç [id:: eko-ktl-4] [dependsOn:: eko-ktl-3] ^eko-ktl-4
+  - kaynak:: [[F-0074 FAZ 2 Laptop katılım kapısı ikinci bilgisayar aynı depoya ve aynı]]
+  - efor:: sonnet-medium
+  - [ ] **4a** Paralel devir kartı [id:: eko-ktl-4a] ^eko-ktl-4a
+    - kaynak:: [[F-0074 FAZ 2 Laptop katılım kapısı ikinci bilgisayar aynı depoya ve aynı]]
+    - dosyalar:: yol-haritasi/rapor/
+    - efor:: sonnet-medium
+    - oncelik:: P1

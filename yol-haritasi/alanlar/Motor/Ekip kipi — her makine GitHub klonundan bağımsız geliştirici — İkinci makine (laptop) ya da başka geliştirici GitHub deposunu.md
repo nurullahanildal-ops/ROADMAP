@@ -98,7 +98,7 @@ Amaç: İkinci makine (laptop) ya da başka geliştirici GitHub deposunu klonlay
     - oncelik:: P3
     - dosyalar:: README.md, README.en.md, docs/TASARIM.md
     - kanit:: dosya: README.md (İkinci makine: ekip kipi), README.en.md eşi, docs/TASARIM.md §31; test_readme OK
-  - [ ] **6b** Gerçek deneme [id:: mot-ekp-6b] [dependsOn:: mot-ekp-6a] ^mot-ekp-6b
+  - [ ] **6b** Gerçek deneme [id:: mot-ekp-6b] [dependsOn:: mot-ekp-6a, eko-ktl-3c] ^mot-ekp-6b
     - kaynak:: [[F-0067 GitHub ekip kipi makineler ref sahipliği]]
     - efor:: sonnet-medium
     - oncelik:: P3

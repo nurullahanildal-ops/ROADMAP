@@ -1,7 +1,7 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %97 (912 / 936 yaprak) · güncellendi 2026-12-05T19:04:45+03:00
+yol-haritasi · %88 (912 / 1033 yaprak) · güncellendi 2026-12-05T21:46:17+03:00
 
 ▶ **[[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-17a|MOT-DVR-17a]]** Ajan · sırada
   Motor › Devralma metodolojisi (2. parça) › 17 › 17a
@@ -15,9 +15,9 @@ yol-haritasi · %97 (912 / 936 yaprak) · güncellendi 2026-12-05T19:04:45+03:00
 5. [[Başlangıç hattı 20 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-161|MOT-BAS-161]] Uzak istem sınırı örnek testte 26 bayt payla geçiyor
 6. [[Düzen — her madde yerli yerinde#^mot-dzn-4a|MOT-DZN-4a]] Yeni maddede yer ve sıra denetimi
 7. [[Harita 12 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-51a|MOT-HRT-51a]] Ana oturumda taslağı .claude/skills/mot-hrt/SKILL.md'ye kopyala (K-0307; işçiye korunan yol; taslak: C:/Users/USER/AppData/Local/Temp/claude/s/267804146028/scratchpad/skills/mot-hrt/SKILL.md)
-8. [[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-5a|MOT-EKP-5a]] Kod ve testler
-9. [[Düzen — her madde yerli yerinde#^mot-dzn-2c|MOT-DZN-2c]] Motor ekleme ön koşulu
-10. [[Plan yürütücü 23 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-119c|MOT-KOS-119c]] Gerçek laptopta tek uzak tam takım denemesi (ana oturum, ssh)
+8. [[FAZ 0 Keşif ve ana plan — C diski ve projeler yalnız metadata ile envanterlenir#^eko-ksf-1a|EKO-KSF-1a]] Metadata tarayıcı
+9. [[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-5a|MOT-EKP-5a]] Kod ve testler
+10. [[Düzen — her madde yerli yerinde#^mot-dzn-2c|MOT-DZN-2c]] Motor ekleme ön koşulu
 
 ## Engelli
 

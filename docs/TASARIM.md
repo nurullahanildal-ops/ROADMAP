@@ -1627,3 +1627,90 @@ aşarsa `yh kos kaydet` sonuna UYARI satırı yazar ve olaya `tavan` alanını k
   ve `yh-not` (alan, fikir, karar notları: madde birimleri üç yollu; yalnız bir yanda değişen o yandan alınır, iki yanda
   farklı değişen birim gerçek çakışmadır). `ilerleme:` ön bilgisi ve `yh:` blokları bizimki kalır, `yh uret` yeniden yazar.
 - **Kurulum:** `kur_kullanici.py --eksikleri-kur` makinede gerekenleri denetler, eksikleri tek tek sorup kurar (MOT-EKP-8).
+
+## 32. Ekosistem: Yol Haritası × VAREZ ŞİRKET (F-0072–F-0081, K-0324–K-0329)
+
+Ana ekosistem hedefi (kişi, 2026-12-05): bütün projeler, ajanlar, modeller ve iki Windows 11 bilgisayar tek beyin ve tek
+yürütme motoru altında toplanır. Bu bölüm plandır; kod, servis, taşıma ve remote değişikliği `/yh-kos` maddelerinde yapılır.
+Kategori `EKO`, FAZ başına bir fikir, bir alan, bir kilometre taşı.
+
+- **Katmanlar:**
+  - Yol Haritası = beyin: kayıt, plan, karar, grafik, indeks, koordinasyon, kokpit.
+  - VAREZ = yürütme: ajanlar, modeller, kaynak (arbiter), skills, MCP, hooks.
+  - Projeler kendi git depolarını korur. yh her projeye kurulmaz; projede yalnız hafif `.yolharitasi.toml` kimlik ve bağlantı bulunur.
+- **Çalışma merkezi (K-0327):** `C:\VAREZ-SIRKET\` git deposu değildir; kökte `.git` olmadığı denetlenir.
+  - `00-YOL-HARITASI\ROADMAP\` (bu depo)
+  - `01-VAREZ-MOTORU\` (varez.git)
+  - `02-PROJELER\<ad>\` (her biri kendi git'i)
+  - `04-INDEKS\` (makineye özel, git dışı)
+  - `80-SERVIS\gitea\`
+  - `03-ORTAK-VARLIKLAR` ve `90-YEDEKLER` kopya olmaz: README, R-104 `C:\VAREZ\20-ciktilar` ve `C:\VAREZ_BACKUPS`'ı gösterir.
+    Veri ve çıktı R-104 kökü `C:\VAREZ\`'de kalır.
+- **Beyin:**
+  - Genel beyin metni `eko/beyin/GENEL.md` (≤150 satır). `C:\VAREZ-SIRKET\CLAUDE.md` onu yalnız `@` ile içe aktarır;
+    üst dizin yükleme ve `@` resmî belgeyle doğrulanır (EKO-BYN-1a).
+  - Her projenin kökünde tek kanonik CLAUDE.md (şablon + `yh eko beyin denetle`). `~/.claude/CLAUDE.md` ile tekrar yok.
+  - BEYİN yalnız okunur (K-0012).
+- **Kayıtlar:** `yol-haritasi/eko/*.toml`, sürümlü şemayla tutulur (`bicim = 1`): projeler, ajanlar, skills, MCP, hooks,
+  modeller. Makineye özel yollar `~/.yolharitasi/makineler.toml`'da kalır. Kayıtta kişisel yol yok.
+- **Grafik:** `eko/grafik.json` `yh uret` ile üretilir, elle yazılmaz.
+  - Düğümler: ekosistem, proje, modül, dosya, ajan, skill, MCP, model, bilgisayar, görev, karar, sorun, sunucu, varlık.
+  - İlişkiler: bağımlıdır, üretir, tüketir, çağırır, test eder, sahiptir, yapılandırır, ortak kullanır, etkiler, çakışabilir.
+  - Tek sorun kimliği; etkilenen projede `yh fikir --motor` ile bağlı görev açılır.
+- **İndeks:**
+  - stdlib sqlite3, makineye özel, git dışı. Hash yalnız boyut ya da mtime değişince alınır; git diff ile artımlı yenilenir.
+  - Katmanlar: 0 ekosistem, 1 proje (`yh katman`), 2 modül, 3 dosya / sembol, 4 tam içerik.
+  - Okuma ölçümü PostToolUse hook günlüğünden gelir. Vektör veritabanı ancak ölçüm yetersiz derse değerlendirilir.
+- **Git (K-0326, K-0329):**
+  - Sağlayıcı arayüzü: `github` (gh, bugünkü davranış) ve `gitea` (REST v1, urllib; Forgejo da uyar). `[git] saglayici`
+    yoksa davranış bit bit aynı.
+  - Gitea masaüstünde Windows servisi (`sc.exe`): SQLite, HTTP 3000 ve yerleşik SSH 2222. Güvenlik duvarı yalnız laptop ve
+    yerel adrese açılır; port yönlendirme yok, internete açık değil. Forgejo 2024'te Windows desteğini bıraktığı için seçilmedi.
+  - GitHub push aynasıdır; sınırlı token'ı kişi bir kez Gitea'ya girer, token Git'e yazılmaz. `origin` en son ve kişi onayıyla
+    Gitea'ya döner (EKO-GIT-4d); eski URL `github` adıyla kalır.
+  - `refs/yh/*` (sahip, nabız, istek) Gitea'da yarış testiyle sınanır. Force push, `--mirror` ve uzak dal silme yok.
+  - Canlı `.git` klasörü Drive, Google One ya da Syncthing ile eşitlenmez; yedek `gitea dump` zip'idir.
+- **İki makine:**
+  - desktop (rol `ana`): entegrasyon ve ana dal.
+  - laptop (rol `uye`): kendi klonu, `yh/<makine>/<id>` dalı ve PR ile çalışır.
+  - Ekip seçimi `makine::` / `gerek::` alanına uyar (madde ya da üstü; EKO-GIT-5a). Bir makine düşerse öbürü sürer.
+- **C diski:**
+  - Önce yalnız metadata envanteri (içerik okunmaz). Manifest R-104 `tasima` biçimiyle uyumlu.
+  - Taşıma sırası: yedek → doğrula → robocopy → hash → yol düzelt → çalıştır → test → git log eşit.
+  - Eski kaynak yerinde kalır; silme her zaman ayrı kişi onayı. Junction ve symlink görülürse durulur; path traversal reddedilir.
+- **Model ve donanım:** VAREZ arbiter yeniden yazılmaz, adaptörle okunur. `eko/modeller.toml` sha256 ile tutulur; indirmeden
+  önce katalog sorgulanır. Laptop yerel kopya tutabilir. Sürekli servis yok.
+- **Kokpit (K-0328):**
+  - extension.js modüllere bölünür (build yok). Paneller sabit kimlik ve sürümlü şema (`panel.v1`) taşır; yerleşim göçü
+    eski düzeni bozmaz.
+  - 12 Türkçe sekme: Genel Bakış, Bilgisayarlar, Projeler, Ekosistem Haritası, Dosya Merkezi, Ajanlar ve Çıktılar,
+    İş Listesi, Git / Ortak Depolar, Bilgi ve Kararlar, Skills / MCP / Hooks, Modeller, Ayarlar.
+  - Paneller dockview ile, grafik cytoscape.js ile (ikisi MIT, sabit sürüm, gömülü), Dosya Merkezi VS Code TreeView ile yapılır.
+  - Ajan çıktıları R-104 `katalog.db` `dosya.ajan` ve koşu kayıtlarından okunur. Uzak dosya makine etiketiyle gösterilir.
+
+### Fazlar ve makine dağılımı
+
+Kilometre taşları sıralı kapılıdır (`kapi: sirali`): küçük `sira`lı kilometre bitmeden büyüğü başlamaz, eşit `sira`
+birbirini beklemez. Eski v0.1 ve v1.0 taşları `sira` 7 ve 8'e kaydı; görevleri silinmedi.
+
+| Faz | Alan | Fikir | sira | desktop | laptop |
+|---|---|---|---|---|---|
+| 0 Keşif ve ana plan | EKO-KSF | F-0072 | 1 | hepsi (salt okunur) | — |
+| 1 Ortak Git altyapısı | EKO-GIT | F-0073 | 2 | hepsi | — |
+| 2 Laptop katılım kapısı | EKO-KTL | F-0074 | 3 | 1, 4 | 2; 3 ikisi |
+| 3 Ortak sözleşmeler ve çekirdek | EKO-CKR | F-0075 | 4 | 1–3 | 4–5 |
+| 4 Ortak beyin ve beceriler | EKO-BYN | F-0076 | 5 | 1, 3 | 2, 4 |
+| 5 Bilgi indeksi ve token | EKO-IDX | F-0077 | 5 | 1–3, 5 | 4 |
+| 6 C diski ve fiziksel düzen | EKO-DSK | F-0078 | 5 | 2–4 | 1 |
+| 7 Profesyonel kokpit | EKO-KPT | F-0079 | 5 | 8 | 1–7 |
+| 8 VAREZ tam entegrasyon | EKO-VRZ | F-0080 | 5 | 1, 2, 3b, 4, 6 | 3a, 5 |
+| 9 Ortak doğrulama ve teslim | EKO-DOG | F-0081 | 6 | 6; 1–5 ikisi | 1–5 ikisi |
+
+- **Laptop kapısı:** EKO-GIT-7b katılım kartı şablonunu hazırlar. EKO-KTL-1b gerçek değerlerle kartı üretir; kartın ilk
+  satırı "LAPTOP KATILIMI HAZIR — İKİNCİ WINDOWS 11 BİLGİSAYARDA `/yh-kos` BAŞLAT." Laptopta `/yh-kos` bu noktada başlar
+  (EKO-KTL-2a). Paralel geliştirme EKO-KTL-3c (`yh eko kapi laptop`) geçip FAZ 2 kilometresi kapanınca açılır.
+- **Dosya kümeleri:** masaüstü `motor/yolharitasi/eko/*`, laptop `eklenti/` ve `harita/`. Ortak dosya (`cli.py`) için
+  `sahiplik.cakisma` iki makineye aynı anda vermez.
+- **Bağlar:** EKO-GIT-2a ← MOT-EKP-5a; MOT-EKP-6b ← EKO-KTL-3c; EKO-CKR-1b ← MOT-DZN-2c. EKO-IDX-1b, YAY-HER-13 ile aynı
+  ölçüm yöntemini kullanır (bağımlılık değil).
+- **Ekleme rehberi:** yeni proje, model, ajan ve özellik ekleme adımları EKO-DOG-6a ile buraya yazılır.

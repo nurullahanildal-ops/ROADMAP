@@ -22,6 +22,10 @@ her_zaman_sor = ["gizli", "CLAUDE.md", "silme", "kurulum", "indirme"]
 zaman_asimi = 900
 
 [[kategori]]
+kod = "EKO"
+ad = "Ekosistem"   # kişi kararı 2026-12-05 (K-0324): ana ekosistem hedefi, en üst öncelik
+
+[[kategori]]
 kod = "MOT"
 ad = "Motor"
 

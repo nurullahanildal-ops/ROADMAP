@@ -1,0 +1,104 @@
+---
+tur: alan
+kategori: "[[Ekosistem]]"
+kod: EKO-KPT
+kilometre: "[[FAZ 7 Profesyonel kokpit]]"
+---
+# FAZ 7 Profesyonel kokpit
+
+Amaç: 12 sekmeli, panel yerleşimli, iki makineyi gösteren, dosya ve çıktıları tek tıkla açan kokpit
+
+- [ ] **1** Gömülü kütüphaneler [id:: eko-kpt-1] ^eko-kpt-1
+  - kaynak:: [[F-0079 FAZ 7 Profesyonel kokpit 12 sekme, panel yerleşimi]]
+  - efor:: sonnet-medium
+  - [ ] **1a** dockview + cytoscape.js [id:: eko-kpt-1a] ^eko-kpt-1a
+    - kaynak:: [[F-0079 FAZ 7 Profesyonel kokpit 12 sekme, panel yerleşimi]]
+    - dosyalar:: eklenti/yh-harita/media/vendor/
+    - efor:: sonnet-medium
+    - oncelik:: P1
+- [ ] **2** Panel yerleşimi [id:: eko-kpt-2] [dependsOn:: eko-kpt-1] ^eko-kpt-2
+  - kaynak:: [[F-0079 FAZ 7 Profesyonel kokpit 12 sekme, panel yerleşimi]]
+  - efor:: sonnet-medium
+  - [ ] **2a** dockview yerleşimi [id:: eko-kpt-2a] ^eko-kpt-2a
+    - kaynak:: [[F-0079 FAZ 7 Profesyonel kokpit 12 sekme, panel yerleşimi]]
+    - dosyalar:: harita/kokpit.js, eklenti/yh-harita/src/panel/
+    - efor:: sonnet-medium
+    - oncelik:: P1
+  - [ ] **2b** Göç testi [id:: eko-kpt-2b] [dependsOn:: eko-kpt-2a] ^eko-kpt-2b
+    - kaynak:: [[F-0079 FAZ 7 Profesyonel kokpit 12 sekme, panel yerleşimi]]
+    - sade:: eski yerleşim JSON'u yeni sürümde açılır; yeni sekme bozmaz
+    - dosyalar:: eklenti/yh-harita/src/panel/, tests/test_eklenti_panel.py
+    - efor:: sonnet-medium
+    - oncelik:: P1
+- [ ] **3** Genel Bakış ve Bilgisayarlar [id:: eko-kpt-3] [dependsOn:: eko-kpt-2] ^eko-kpt-3
+  - kaynak:: [[F-0079 FAZ 7 Profesyonel kokpit 12 sekme, panel yerleşimi]]
+  - efor:: sonnet-medium
+  - [ ] **3a** İki makine canlı [id:: eko-kpt-3a] ^eko-kpt-3a
+    - kaynak:: [[F-0079 FAZ 7 Profesyonel kokpit 12 sekme, panel yerleşimi]]
+    - dosyalar:: harita/kokpit.js
+    - efor:: sonnet-medium
+    - oncelik:: P1
+  - [ ] **3b** Genel Bakış [id:: eko-kpt-3b] [dependsOn:: eko-kpt-3a] ^eko-kpt-3b
+    - kaynak:: [[F-0079 FAZ 7 Profesyonel kokpit 12 sekme, panel yerleşimi]]
+    - sade:: ilerleme, aktif projeler, biten / bekleyen, engeller, son commit, son olaylar
+    - dosyalar:: harita/kokpit.js
+    - efor:: sonnet-medium
+    - oncelik:: P1
+- [ ] **4** Projeler ve Ekosistem Haritası [id:: eko-kpt-4] [dependsOn:: eko-kpt-2] ^eko-kpt-4
+  - kaynak:: [[F-0079 FAZ 7 Profesyonel kokpit 12 sekme, panel yerleşimi]]
+  - efor:: sonnet-medium
+  - [ ] **4a** Proje kartları ve seçici [id:: eko-kpt-4a] ^eko-kpt-4a
+    - kaynak:: [[F-0079 FAZ 7 Profesyonel kokpit 12 sekme, panel yerleşimi]]
+    - sade:: kart alanları, aç / dosyalar / harita; seçim akışı o projeye yönlendirir
+    - dosyalar:: harita/kokpit.js
+    - efor:: sonnet-medium
+    - oncelik:: P1
+  - [ ] **4b** Ekosistem grafiği [id:: eko-kpt-4b] [dependsOn:: eko-kpt-4a] ^eko-kpt-4b
+    - kaynak:: [[F-0079 FAZ 7 Profesyonel kokpit 12 sekme, panel yerleşimi]]
+    - dosyalar:: harita/kokpit.js
+    - efor:: sonnet-medium
+    - oncelik:: P1
+- [ ] **5** Dosya Merkezi [id:: eko-kpt-5] [dependsOn:: eko-kpt-2] ^eko-kpt-5
+  - kaynak:: [[F-0079 FAZ 7 Profesyonel kokpit 12 sekme, panel yerleşimi]]
+  - efor:: sonnet-medium
+  - [ ] **5a** TreeView [id:: eko-kpt-5a] ^eko-kpt-5a
+    - kaynak:: [[F-0079 FAZ 7 Profesyonel kokpit 12 sekme, panel yerleşimi]]
+    - dosyalar:: eklenti/yh-harita/src/dosya/
+    - efor:: sonnet-medium
+    - oncelik:: P1
+  - [ ] **5b** Eylemler [id:: eko-kpt-5b] [dependsOn:: eko-kpt-5a] ^eko-kpt-5b
+    - kaynak:: [[F-0079 FAZ 7 Profesyonel kokpit 12 sekme, panel yerleşimi]]
+    - dosyalar:: eklenti/yh-harita/src/dosya/
+    - efor:: sonnet-medium
+    - oncelik:: P1
+- [ ] **6** Ajanlar ve çıktı kartları [id:: eko-kpt-6] [dependsOn:: eko-kpt-5] ^eko-kpt-6
+  - kaynak:: [[F-0079 FAZ 7 Profesyonel kokpit 12 sekme, panel yerleşimi]]
+  - efor:: sonnet-medium
+  - [ ] **6a** Çıktı kartı [id:: eko-kpt-6a] ^eko-kpt-6a
+    - kaynak:: [[F-0079 FAZ 7 Profesyonel kokpit 12 sekme, panel yerleşimi]]
+    - dosyalar:: eklenti/yh-harita/src/cikti/
+    - efor:: sonnet-medium
+    - oncelik:: P1
+  - [ ] **6b** Kişi işlem kartı [id:: eko-kpt-6b] [dependsOn:: eko-kpt-6a] ^eko-kpt-6b
+    - kaynak:: [[F-0079 FAZ 7 Profesyonel kokpit 12 sekme, panel yerleşimi]]
+    - sade:: dosya, klasör, ajan, makine, komut tek tık
+    - dosyalar:: eklenti/yh-harita/src/cikti/
+    - efor:: sonnet-medium
+    - oncelik:: P1
+- [ ] **7** Kalan sekmeler [id:: eko-kpt-7] [dependsOn:: eko-kpt-2] ^eko-kpt-7
+  - kaynak:: [[F-0079 FAZ 7 Profesyonel kokpit 12 sekme, panel yerleşimi]]
+  - efor:: sonnet-medium
+  - [ ] **7a** İş Listesi, Git / Ortak Depolar, Bilgi ve Kararlar, Skills / MCP / Hooks, Modeller, Ayarlar [id:: eko-kpt-7a] ^eko-kpt-7a
+    - kaynak:: [[F-0079 FAZ 7 Profesyonel kokpit 12 sekme, panel yerleşimi]]
+    - dosyalar:: harita/kokpit.js
+    - efor:: sonnet-medium
+    - oncelik:: P1
+- [ ] **8** Veri uçları [id:: eko-kpt-8] ^eko-kpt-8
+  - kaynak:: [[F-0079 FAZ 7 Profesyonel kokpit 12 sekme, panel yerleşimi]]
+  - efor:: sonnet-medium
+  - [ ] **8a** `yh eko … --json` [id:: eko-kpt-8a] ^eko-kpt-8a
+    - kaynak:: [[F-0079 FAZ 7 Profesyonel kokpit 12 sekme, panel yerleşimi]]
+    - sade:: proje, makine, grafik, dosya, çıktı, git; tek sürümlü şema; nabza CPU / GPU / RAM eklenir
+    - dosyalar:: motor/yolharitasi/haritaveri.py, motor/yolharitasi/cli.py, tests/test_eko_json.py
+    - efor:: sonnet-medium
+    - oncelik:: P1

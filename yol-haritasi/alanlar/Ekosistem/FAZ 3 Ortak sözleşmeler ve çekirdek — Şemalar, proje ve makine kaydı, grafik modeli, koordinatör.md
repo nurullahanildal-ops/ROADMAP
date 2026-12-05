@@ -1,0 +1,92 @@
+---
+tur: alan
+kategori: "[[Ekosistem]]"
+kod: EKO-CKR
+kilometre: "[[FAZ 3 Ortak sözleşmeler ve çekirdek]]"
+---
+# FAZ 3 Ortak sözleşmeler ve çekirdek
+
+Amaç: Şemalar, proje ve makine kaydı, grafik modeli, koordinatör, kokpit modül iskeleti
+
+- [ ] **1** Katalog çekirdeği [id:: eko-ckr-1] ^eko-ckr-1
+  - kaynak:: [[F-0075 FAZ 3 Ortak sözleşmeler ve çekirdek şema, katalog]]
+  - efor:: sonnet-medium
+  - [ ] **1a** Sürümlü şema [id:: eko-ckr-1a] ^eko-ckr-1a
+    - kaynak:: [[F-0075 FAZ 3 Ortak sözleşmeler ve çekirdek şema, katalog]]
+    - dosyalar:: motor/yolharitasi/eko/__init__.py, motor/yolharitasi/eko/sema.py, tests/test_eko_katalog.py
+    - efor:: sonnet-medium
+    - oncelik:: P1
+  - [ ] **1b** Proje kaydı [id:: eko-ckr-1b] [dependsOn:: eko-ckr-1a, mot-dzn-2c] ^eko-ckr-1b
+    - kaynak:: [[F-0075 FAZ 3 Ortak sözleşmeler ve çekirdek şema, katalog]]
+    - dosyalar:: motor/yolharitasi/eko/katalog.py, motor/yolharitasi/cli.py, tests/test_eko_katalog.py
+    - efor:: sonnet-medium
+    - oncelik:: P1
+  - [ ] **1c** Makine kaydı [id:: eko-ckr-1c] [dependsOn:: eko-ckr-1a] ^eko-ckr-1c
+    - kaynak:: [[F-0075 FAZ 3 Ortak sözleşmeler ve çekirdek şema, katalog]]
+    - dosyalar:: motor/yolharitasi/eko/katalog.py, tests/test_eko_katalog.py
+    - efor:: sonnet-medium
+    - oncelik:: P1
+  - [ ] **1d** Modül yalıtımı [id:: eko-ckr-1d] [dependsOn:: eko-ckr-1b] ^eko-ckr-1d
+    - kaynak:: [[F-0075 FAZ 3 Ortak sözleşmeler ve çekirdek şema, katalog]]
+    - sade:: bozuk kayıt ya da modül hatası tek modülde kalır, olay günlüğüne düşer
+    - dosyalar:: motor/yolharitasi/eko/katalog.py, tests/test_eko_katalog.py
+    - efor:: sonnet-medium
+    - oncelik:: P1
+- [ ] **2** Grafik veri modeli [id:: eko-ckr-2] [dependsOn:: eko-ckr-1] ^eko-ckr-2
+  - kaynak:: [[F-0075 FAZ 3 Ortak sözleşmeler ve çekirdek şema, katalog]]
+  - efor:: sonnet-medium
+  - [ ] **2a** Düğüm ve kenar [id:: eko-ckr-2a] ^eko-ckr-2a
+    - kaynak:: [[F-0075 FAZ 3 Ortak sözleşmeler ve çekirdek şema, katalog]]
+    - dosyalar:: motor/yolharitasi/eko/grafik.py, tests/test_eko_grafik.py
+    - efor:: sonnet-medium
+    - oncelik:: P1
+  - [ ] **2b** Etki sorgusu [id:: eko-ckr-2b] [dependsOn:: eko-ckr-2a] ^eko-ckr-2b
+    - kaynak:: [[F-0075 FAZ 3 Ortak sözleşmeler ve çekirdek şema, katalog]]
+    - dosyalar:: motor/yolharitasi/eko/grafik.py, motor/yolharitasi/cli.py, tests/test_eko_grafik.py
+    - efor:: sonnet-medium
+    - oncelik:: P1
+- [ ] **3** Koordinatör sözleşmesi [id:: eko-ckr-3] [dependsOn:: eko-ckr-1] ^eko-ckr-3
+  - kaynak:: [[F-0075 FAZ 3 Ortak sözleşmeler ve çekirdek şema, katalog]]
+  - efor:: sonnet-medium
+  - [ ] **3a** Görev dağıtım kuralı [id:: eko-ckr-3a] ^eko-ckr-3a
+    - kaynak:: [[F-0075 FAZ 3 Ortak sözleşmeler ve çekirdek şema, katalog]]
+    - dosyalar:: motor/yolharitasi/eko/koordinator.py, motor/yolharitasi/ekip.py, tests/test_eko_koord.py
+    - efor:: sonnet-medium
+    - oncelik:: P1
+  - [ ] **3b** Proje geçiş kartı [id:: eko-ckr-3b] [dependsOn:: eko-ckr-3a] ^eko-ckr-3b
+    - kaynak:: [[F-0075 FAZ 3 Ortak sözleşmeler ve çekirdek şema, katalog]]
+    - dosyalar:: motor/yolharitasi/eko/koordinator.py, motor/yolharitasi/cli.py, tests/test_eko_koord.py
+    - efor:: sonnet-medium
+    - oncelik:: P1
+- [ ] **4** Kokpit modül iskeleti [id:: eko-ckr-4] ^eko-ckr-4
+  - kaynak:: [[F-0075 FAZ 3 Ortak sözleşmeler ve çekirdek şema, katalog]]
+  - efor:: sonnet-medium
+  - [ ] **4a** extension.js bölünür [id:: eko-ckr-4a] ^eko-ckr-4a
+    - kaynak:: [[F-0075 FAZ 3 Ortak sözleşmeler ve çekirdek şema, katalog]]
+    - dosyalar:: eklenti/yh-harita/extension.js, eklenti/yh-harita/src/, eklenti/yh-harita/package.json
+    - efor:: sonnet-medium
+    - oncelik:: P1
+  - [ ] **4b** Panel kayıt defteri [id:: eko-ckr-4b] [dependsOn:: eko-ckr-4a] ^eko-ckr-4b
+    - kaynak:: [[F-0075 FAZ 3 Ortak sözleşmeler ve çekirdek şema, katalog]]
+    - dosyalar:: eklenti/yh-harita/src/, harita/kokpit.js
+    - efor:: sonnet-low
+    - oncelik:: P1
+  - [ ] **4c** 12 sekme kabuğu [id:: eko-ckr-4c] [dependsOn:: eko-ckr-4b] ^eko-ckr-4c
+    - kaynak:: [[F-0075 FAZ 3 Ortak sözleşmeler ve çekirdek şema, katalog]]
+    - sade:: Türkçe sekmeler; mevcut paneller yerlerine taşınır
+    - dosyalar:: harita/kokpit.js, harita/harita.html
+    - efor:: sonnet-medium
+    - oncelik:: P1
+  - [ ] **4d** Veri sözleşmesi [id:: eko-ckr-4d] [dependsOn:: eko-ckr-4c, eko-ckr-1a] ^eko-ckr-4d
+    - kaynak:: [[F-0075 FAZ 3 Ortak sözleşmeler ve çekirdek şema, katalog]]
+    - dosyalar:: eklenti/yh-harita/src/, harita/kokpit.js
+    - efor:: sonnet-medium
+    - oncelik:: P1
+- [ ] **5** Windows uyumluluk [id:: eko-ckr-5] [dependsOn:: eko-ckr-4] ^eko-ckr-5
+  - kaynak:: [[F-0075 FAZ 3 Ortak sözleşmeler ve çekirdek şema, katalog]]
+  - efor:: sonnet-medium
+  - [ ] **5a** Yol testleri [id:: eko-ckr-5a] ^eko-ckr-5a
+    - kaynak:: [[F-0075 FAZ 3 Ortak sözleşmeler ve çekirdek şema, katalog]]
+    - dosyalar:: tests/test_eko_windows.py
+    - efor:: sonnet-medium
+    - oncelik:: P1

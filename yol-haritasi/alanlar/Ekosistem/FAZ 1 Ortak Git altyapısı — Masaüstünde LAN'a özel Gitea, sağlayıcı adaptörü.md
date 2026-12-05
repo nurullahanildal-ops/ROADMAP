@@ -1,0 +1,108 @@
+---
+tur: alan
+kategori: "[[Ekosistem]]"
+kod: EKO-GIT
+kilometre: "[[FAZ 1 Ortak Git altyapısı]]"
+---
+# FAZ 1 Ortak Git altyapısı
+
+Amaç: Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü, GitHub aynası, laptop katılım paketi
+
+- [ ] **1** Makine kimliği [id:: eko-git-1] ^eko-git-1
+  - kaynak:: [[F-0073 FAZ 1 Ortak Git altyapısı Gitea sunucusu, sağlayıcı adaptörü]]
+  - efor:: sonnet-medium
+  - [ ] **1a** `desktop` kimliği [id:: eko-git-1a] ^eko-git-1a
+    - kaynak:: [[F-0073 FAZ 1 Ortak Git altyapısı Gitea sunucusu, sağlayıcı adaptörü]]
+    - dosyalar:: motor/yolharitasi/ekip.py, tests/test_ekip_sahip.py
+    - efor:: sonnet-medium
+    - oncelik:: P1
+- [ ] **2** Sağlayıcı adaptörü [id:: eko-git-2] [dependsOn:: eko-git-1] ^eko-git-2
+  - kaynak:: [[F-0073 FAZ 1 Ortak Git altyapısı Gitea sunucusu, sağlayıcı adaptörü]]
+  - efor:: sonnet-medium
+  - [ ] **2a** Ortak arayüz [id:: eko-git-2a] [dependsOn:: mot-ekp-5a] ^eko-git-2a
+    - kaynak:: [[F-0073 FAZ 1 Ortak Git altyapısı Gitea sunucusu, sağlayıcı adaptörü]]
+    - dosyalar:: motor/yolharitasi/saglayici.py, tests/test_saglayici.py
+    - efor:: sonnet-medium
+    - oncelik:: P1
+  - [ ] **2b** Çağrıları taşı [id:: eko-git-2b] [dependsOn:: eko-git-2a] ^eko-git-2b
+    - kaynak:: [[F-0073 FAZ 1 Ortak Git altyapısı Gitea sunucusu, sağlayıcı adaptörü]]
+    - dosyalar:: motor/yolharitasi/depo.py, motor/yolharitasi/ekip.py, motor/yolharitasi/ekip_kos.py, motor/yolharitasi/fikir.py, motor/yolharitasi/koruma.py, motor/yolharitasi/ortam.py, tests/test_saglayici.py
+    - efor:: sonnet-medium
+    - oncelik:: P1
+- [ ] **3** Gitea kurulumu [id:: eko-git-3] [dependsOn:: eko-git-1] ^eko-git-3
+  - kaynak:: [[F-0073 FAZ 1 Ortak Git altyapısı Gitea sunucusu, sağlayıcı adaptörü]]
+  - efor:: sonnet-medium
+  - [ ] **3a** Kurulum betiği (kuru önce) [id:: eko-git-3a] ^eko-git-3a
+    - kaynak:: [[F-0073 FAZ 1 Ortak Git altyapısı Gitea sunucusu, sağlayıcı adaptörü]]
+    - dosyalar:: araclar/gitea/
+    - efor:: sonnet-medium
+    - oncelik:: P1
+  - [ ] **3b** Güvenlik duvarı [id:: eko-git-3b] [dependsOn:: eko-git-3a] ^eko-git-3b
+    - kaynak:: [[F-0073 FAZ 1 Ortak Git altyapısı Gitea sunucusu, sağlayıcı adaptörü]]
+    - dosyalar:: araclar/gitea/
+    - efor:: opus-high
+    - oncelik:: P1
+  - [ ] **3c** Kur ve sağlık [id:: eko-git-3c] [dependsOn:: eko-git-3b] ^eko-git-3c
+    - kaynak:: [[F-0073 FAZ 1 Ortak Git altyapısı Gitea sunucusu, sağlayıcı adaptörü]]
+    - dosyalar:: motor/yolharitasi/eko/saglik.py, motor/yolharitasi/cli.py, tests/test_eko_saglik.py
+    - efor:: sonnet-medium
+    - oncelik:: P1
+- [ ] **4** Hesap, depo, ayna [id:: eko-git-4] [dependsOn:: eko-git-3] ^eko-git-4
+  - kaynak:: [[F-0073 FAZ 1 Ortak Git altyapısı Gitea sunucusu, sağlayıcı adaptörü]]
+  - efor:: sonnet-medium
+  - [ ] **4a** Hesap ve SSH anahtarları [id:: eko-git-4a] ^eko-git-4a
+    - kaynak:: [[F-0073 FAZ 1 Ortak Git altyapısı Gitea sunucusu, sağlayıcı adaptörü]]
+    - sade:: kişi hesabı, makine başına anahtar (desktop, laptop), özel depolar
+    - dosyalar:: docs/TASARIM.md
+    - efor:: sonnet-medium
+    - oncelik:: P1
+  - [ ] **4b** ROADMAP aktarımı [id:: eko-git-4b] [dependsOn:: eko-git-4a] ^eko-git-4b
+    - kaynak:: [[F-0073 FAZ 1 Ortak Git altyapısı Gitea sunucusu, sağlayıcı adaptörü]]
+    - dosyalar:: docs/TASARIM.md
+    - efor:: sonnet-medium
+    - oncelik:: P1
+  - [ ] **4c** GitHub push aynası [id:: eko-git-4c] [dependsOn:: eko-git-4b] ^eko-git-4c
+    - kaynak:: [[F-0073 FAZ 1 Ortak Git altyapısı Gitea sunucusu, sağlayıcı adaptörü]]
+    - dosyalar:: docs/TASARIM.md
+    - efor:: sonnet-medium
+    - oncelik:: P1
+  - [ ] **4d** Origin geçişi [id:: eko-git-4d] [dependsOn:: eko-git-4c] ^eko-git-4d
+    - kaynak:: [[F-0073 FAZ 1 Ortak Git altyapısı Gitea sunucusu, sağlayıcı adaptörü]]
+    - dosyalar:: .yolharitasi.toml, docs/TASARIM.md
+    - efor:: sonnet-medium
+    - oncelik:: P1
+- [ ] **5** Ekip kipi genişler [id:: eko-git-5] [dependsOn:: eko-git-2, eko-git-4] ^eko-git-5
+  - kaynak:: [[F-0073 FAZ 1 Ortak Git altyapısı Gitea sunucusu, sağlayıcı adaptörü]]
+  - efor:: sonnet-medium
+  - [ ] **5a** Makine uygunluğu [id:: eko-git-5a] ^eko-git-5a
+    - kaynak:: [[F-0073 FAZ 1 Ortak Git altyapısı Gitea sunucusu, sağlayıcı adaptörü]]
+    - dosyalar:: motor/yolharitasi/ekip.py, motor/yolharitasi/sahiplik.py, tests/test_ekip_kos.py
+    - efor:: sonnet-medium
+    - oncelik:: P1
+    - not:: makine dağılımı TASARIM §32 tablosunda; 5a: BILINEN_ALANLAR'a makine ve gerek eklenir (uzak_yuva okuyor, yh dogrula tanımıyor), makine:: üstten miras alınır, §32 dağılımı maddelere makine:: olarak yazılır
+  - [ ] **5b** Sahiplik ve PR Gitea'da [id:: eko-git-5b] [dependsOn:: eko-git-5a] ^eko-git-5b
+    - kaynak:: [[F-0073 FAZ 1 Ortak Git altyapısı Gitea sunucusu, sağlayıcı adaptörü]]
+    - dosyalar:: motor/yolharitasi/ekip_kos.py, tests/test_ekip_kos.py
+    - efor:: sonnet-medium
+    - oncelik:: P1
+- [ ] **6** Yedek [id:: eko-git-6] [dependsOn:: eko-git-3] ^eko-git-6
+  - kaynak:: [[F-0073 FAZ 1 Ortak Git altyapısı Gitea sunucusu, sağlayıcı adaptörü]]
+  - efor:: sonnet-medium
+  - [ ] **6a** Dump görevi [id:: eko-git-6a] ^eko-git-6a
+    - kaynak:: [[F-0073 FAZ 1 Ortak Git altyapısı Gitea sunucusu, sağlayıcı adaptörü]]
+    - dosyalar:: araclar/gitea/
+    - efor:: sonnet-medium
+    - oncelik:: P1
+- [ ] **7** Laptop katılım paketi [id:: eko-git-7] [dependsOn:: eko-git-4, eko-git-5] ^eko-git-7
+  - kaynak:: [[F-0073 FAZ 1 Ortak Git altyapısı Gitea sunucusu, sağlayıcı adaptörü]]
+  - efor:: sonnet-medium
+  - [ ] **7a** Katılım denetimi [id:: eko-git-7a] ^eko-git-7a
+    - kaynak:: [[F-0073 FAZ 1 Ortak Git altyapısı Gitea sunucusu, sağlayıcı adaptörü]]
+    - dosyalar:: kur_kullanici.py, motor/yolharitasi/ortam.py, tests/test_kur_kullanici.py
+    - efor:: sonnet-medium
+    - oncelik:: P1
+  - [ ] **7b** Katılım devir kartı şablonu [id:: eko-git-7b] [dependsOn:: eko-git-7a] ^eko-git-7b
+    - kaynak:: [[F-0073 FAZ 1 Ortak Git altyapısı Gitea sunucusu, sağlayıcı adaptörü]]
+    - dosyalar:: README.md, motor/yolharitasi/eko/katilim.py, tests/test_eko_katilim.py
+    - efor:: sonnet-medium
+    - oncelik:: P1
