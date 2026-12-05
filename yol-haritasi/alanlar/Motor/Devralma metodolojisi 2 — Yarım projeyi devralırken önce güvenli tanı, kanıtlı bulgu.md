@@ -54,7 +54,7 @@ kod: MOT-DVR
     - efor:: sonnet-medium
     - oncelik:: P2
     - kanit:: test 166/166 (sorgu testleri, 2 yeni); dosya: motor/yolharitasi/sorgu_paket.py (guven 0–100, 80 altı belirsiz listesine; alan hiç yoksa geçer). ruff temiz; mypy koşamadı: Uygulama Denetimi engeli os error 4551
-    - bulunan:: 0/1
+    - bulunan:: 1/1
 - [ ] **15** Ölü kod güvenli tarafta [id:: mot-dvr-15] ^mot-dvr-15
   - kaynak:: [[F-0071 Devralmada bulgu güveni ve bağımsız denetim]]
   - dosyalar:: motor/yolharitasi/toplama_olu.py, motor/yolharitasi/toplama_oneri.py, motor/yolharitasi/yarim.py, tests/test_toplama_olu.py
@@ -81,10 +81,15 @@ kod: MOT-DVR
   - kaynak:: [[F-0071 Devralmada bulgu güveni ve bağımsız denetim]]
   - dosyalar:: .claude/agents/yh-denetci.md, kur_kullanici.py, motor/yolharitasi/sorgu_paket.py, tests/test_kur_kullanici.py
   - efor:: sonnet-medium
-  - [ ] **17a** Ajan [id:: mot-dvr-17a] ^mot-dvr-17a
+  - [?] **17a** Ajan [id:: mot-dvr-17a] ^mot-dvr-17a
     - kaynak:: [[F-0071 Devralmada bulgu güveni ve bağımsız denetim]]
     - efor:: sonnet-medium
     - oncelik:: P3
+    - soru:: Salt okuma denetçi ajan dosyası (.claude/agents/yh-denetci.md) korunan yolda; işçi yazamaz. Taslak hazır: C:/Users/USER/AppData/Local/Temp/claude/s/894410297826/scratchpad/yh-denetci.md (geçici klasör, yeniden başlatmada silinebilir). Kim eklesin?
+    - secenek:: Ana oturum eklesin (izin veriyorum)
+    - secenek:: Ben elle eklerim
+    - secenek:: Eklenmesin, denetçi ajandan vazgeçilsin
+    - oneri:: Ana oturum eklesin (izin veriyorum)
 - [ ] **18** Karakterizasyon testi kuralı [id:: mot-dvr-18] ^mot-dvr-18
   - kaynak:: [[F-0071 Devralmada bulgu güveni ve bağımsız denetim]]
   - dosyalar:: motor/yolharitasi/yenisira.py, skills/yh/reference/kos.md, tests/test_yenisira.py

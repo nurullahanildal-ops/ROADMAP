@@ -809,18 +809,6 @@
 "yol-haritasi/alanlar/Motor/Başlangıç hattı 20 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak.md": "b2a42e0e2602dbdfee30f7fa44f850fa641e985a",
 "yol-haritasi/alanlar/Motor/Plan yürütücü 20 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma.md": "8a1ae713e9e69afdeb0b0f83095954997fbe99a4"
 },
-"mot-bas-155": {
-"yol-haritasi/Roadmap.md": "42d99be95adf57acc9566d334ff74fb204ec8395",
-"yol-haritasi/SIMDI.md": "2c1c93ebf58ae6808a28676ca8f2d3e12c1f6f8a",
-"yol-haritasi/_durum/Harita.html": "45bb94ee2172771e21fd63d0215c030b0eb554ea",
-"yol-haritasi/_durum/kos_taban.json": "1c970b9c112934514c6a8567651b49d3656fab62",
-"yol-haritasi/_durum/limit.json": "272723f2a801afd1f078d0277a60028e3eae392f",
-"yol-haritasi/_durum/olaylar.jsonl": "6cd2dbb75cd117977985df53f16fba7aeeaaa872",
-"yol-haritasi/alanlar/Eklenti/Eklenti ve kurulum 2 — Claude Code eklentisi ve komutlar kolayca kurulur, güncel kalır.md": "51d72f9d4a3e94f6bf11262f7dee2851037453a8",
-"yol-haritasi/alanlar/Motor/Başlangıç hattı 20 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak.md": "41339cc8207d2292e00b97d4b1f7d567b007bdf7",
-"yol-haritasi/alanlar/Motor/Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu.md": "4dffec79319cf34bf8029f331456864e4f916fe0",
-"yol-haritasi/_durum/ara/ekl-kur-7b.md": "?94741272d2a7cbf50cebae0c6157db5e0084ca4f"
-},
 "mot-hrt-51": {
 "yol-haritasi/Roadmap.md": "46642eceeb5dd3e2189f7111edbcf5954aade603",
 "yol-haritasi/SIMDI.md": "54de3409f9929b5559b2880a9a91a5a7b541c118",
@@ -830,5 +818,35 @@
 "yol-haritasi/alanlar/Motor/Düzen — her madde yerli yerinde.md": "b366c164ed1ba862b8d7925d0c9569ade5b81ef3",
 "yol-haritasi/alanlar/Motor/Harita — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol.md": "2e874728c2ff007019946fdd58b17bc2021a5b62",
 "yol-haritasi/_durum/ara/mot-dzn-6.md": "?31adc93b13df7009805caf824d51fb11bcb1496d"
+},
+"mot-kos-119": {
+"yol-haritasi/Roadmap.md": "5334ca2dbcb06073b1ad575472a9f16dbe94f5b0",
+"yol-haritasi/SIMDI.md": "6ee9b58f637bb5ad005fba3d5624e219f49f6d1a",
+"yol-haritasi/_durum/Harita.html": "e156cfc4676e1e45527890d89c94c99bd318bcc4",
+"yol-haritasi/_durum/limit.json": "d997e5f7147c7db2712b0d21041de7b570db0f08",
+"yol-haritasi/_durum/olaylar.jsonl": "493060dcb92be23b7b280926ae7beead2314c589",
+"yol-haritasi/alanlar/Motor/Başlangıç hattı 20 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak.md": "de1f455f8f524465391f29f51867d48b5c4a4697",
+"yol-haritasi/alanlar/Motor/Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu.md": "4be948ca395a1aabd22df318122716e932082bfb",
+"yol-haritasi/alanlar/Motor/Plan yürütücü 21 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma.md": "7183981bb0ea8e4226ff85a992d362735f8d03a5",
+"yol-haritasi/_durum/ara/mot-dvr-17a.md": "?eb90fbb163237dd4bb0f110ae1e3bb781a0bc0f0"
+},
+"mot-dvr-22": {
+"motor/yolharitasi/kos.py": "ec5c1ff625a00f4369256a908ffb4265329ad21c",
+"motor/yolharitasi/olcum.py": "0acbc8b563e1d76f57fe1db54ca77df40df5f4f8",
+"yol-haritasi/00 Proje Tanıtımı.md": "32b3385e90d7eeb4065d5f2cd21b4b8445c9e645",
+"yol-haritasi/Bitiş.md": "06e97e2a3e7d9939e37702a309beb63a57abec08",
+"yol-haritasi/Roadmap.md": "d0dcd8e5edf018e7b055588868d8bcfceb25d576",
+"yol-haritasi/SIMDI.md": "4b886a386499c2c5d52c4ad84d56100a9190307b",
+"yol-haritasi/_durum/Harita.html": "7d7b9a3b78898bb7bd5eacee3b697a8899543a88",
+"yol-haritasi/_durum/ara/MOT-BAS-155.md": "-",
+"yol-haritasi/_durum/kos_taban.json": "862be4df985628723ca01a8f8a7e8f430ae77f99",
+"yol-haritasi/_durum/limit.json": "57627babdf86b617bdf3d5ada851412f6d75abce",
+"yol-haritasi/_durum/olaylar.jsonl": "4ac466779a89f9e2a13cf49a5145aebe51047eab",
+"yol-haritasi/alanlar/Motor/Başlangıç hattı 20 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak.md": "14448af9a01cfe5f87c8192a18a0785ab268377e",
+"yol-haritasi/alanlar/Motor/Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu.md": "4be948ca395a1aabd22df318122716e932082bfb",
+"yol-haritasi/alanlar/Motor/Devralma metodolojisi 3 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu.md": "cdd8e451571ebab90a2f9f4aedc8e8aa9c465f69",
+"yol-haritasi/alanlar/Motor/Plan yürütücü 21 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma.md": "7183981bb0ea8e4226ff85a992d362735f8d03a5",
+"tests/test_skill_madde_155.py": "?55aa21c6b5471a19025995327c317569f5ff3b4b",
+"yol-haritasi/_durum/ara/mot-dvr-17a.md": "?eb90fbb163237dd4bb0f110ae1e3bb781a0bc0f0"
 }
 }

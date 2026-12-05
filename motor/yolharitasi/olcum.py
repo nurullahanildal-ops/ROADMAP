@@ -305,6 +305,38 @@ def uretim_adaylari(kayit: list[dict[str, Any]]) -> list[tuple[str, int]]:
     return sorted((t, d["sayi"]) for t, d in tekrar_turleri(kayit).items() if d["sayi"] >= URETIM_EN_AZ)
 
 
+# MOT-BAS-155 (ders: Skill önerisi maddesi .claude yazımında kişiye bağlı): skill çözüm maddesi `.claude/skills` yazar
+_SKILL_MADDESI = re.compile(r"^Çözüm: Skill (önerisi|sağlığı): «([^»]+)»")
+
+
+def skill_maddesi(baslik: str) -> tuple[str, str] | None:
+    """Skill sorunundan doğan çözüm maddesi: (`önerisi` | `sağlığı`, iş türü ya da skill adı); başka madde None."""
+    m = _SKILL_MADDESI.match(baslik.strip())
+    return (m.group(1), m.group(2)) if m else None
+
+
+def skill_paket_satiri(ayar: Ayar, baslik: str) -> str:
+    """Skill maddesinin paket satırı: skill zaten varsa (commit durumu ile) yeniden yazılmaz; yoksa ya da güncellenecekse
+    taslak geçici klasöre yazılır, kopyalamayı kişi PowerShell komutuyla yapar. Skill maddesi değilse boş."""
+    from .koruma import _git
+
+    bulunan = skill_maddesi(baslik)
+    if bulunan is None:
+        return ""
+    tur, ad = bulunan
+    yol = f".claude/skills/{ad}/SKILL.md"
+    var = (ayar.kok / yol).is_file()
+    if var and tur == "önerisi":
+        rc, durum = _git(ayar.kok, "status", "--porcelain", "--", yol)
+        izli, _ = _git(ayar.kok, "ls-files", "--error-unmatch", "--", yol)
+        commit = "commit'li" if rc == 0 and izli == 0 and not durum.strip() else "commit'siz"
+        return f"skill var: {yol} ({commit}) · yeniden yazma; içeriğini ve andığı yolları doğrula, `yh bitti`"
+    return (
+        f"skill yazımı: {yol} korunan yol · taslağı geçici klasöre yaz, andığı yolları denetle, kopyalamayı kişiye "
+        "PowerShell komutuyla `yh sor` (elle_komut.kopyala_komutu); dönüşte dosya_geldi_mi ile doğrula, `yh bitti`"
+    )
+
+
 def uretim_oner(ayar: Ayar, kayit: list[dict[str, Any]] | None = None) -> list[str]:
     """Her aday iş türü için `skill` türü sorun açar ve süzgeçli soru sorar: "bu iş türü için skill üretilsin mi?".
     Skill'i kendisi üretmez: üretimi kişi onayıyla ana oturum skill-creator ile yapar. Döner: kişiye gösterilecek satırlar."""

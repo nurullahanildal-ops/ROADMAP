@@ -29,7 +29,7 @@ Amaç: Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu, taze a
     - efor:: sonnet-medium
     - oncelik:: P2
     - kanit:: test 15/15 (unittest guvenlik_talimat + guvenlik_tara); ruff temiz; iş ağacının kendisi ve ana kök tarandı, 0 bulgu; yeni modül guvenlik_talimat ve testi iş ağacı yh/is/MOT-DVR-2A içinde, henüz commit'siz; mypy koşamadı (Uygulama Denetimi uvx mypy'yi engelledi, os error 4551); tarama adımına bağlama 2b
-    - bulunan:: 0/1
+    - bulunan:: 1/1
   - [x] **2b** Tarama adımına bağla [id:: mot-dvr-2b] [dependsOn:: mot-dvr-2a] ^mot-dvr-2b
     - kaynak:: [[F-0068 Devralmada güven sınırı hedef repo talimatı veri, yıkıcı komut onaylı]]
     - efor:: sonnet-medium

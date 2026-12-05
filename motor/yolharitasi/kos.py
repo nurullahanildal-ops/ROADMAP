@@ -258,9 +258,13 @@ ANA_OTURUM = "yürüt: bu sohbet (korunan yol: işçiye kapalı, ana oturum yaza
 
 def ana_oturum_gerekir(ayar: Ayar, m: Madde) -> bool:
     """MOT-BAS-120: `dosyalar::` korunan yola (ör. `.claude/skills`) dokunan madde, onaylı olsa da alt ajana gitmez:
-    işçiye korunan yol yasak, auto mod yazımı reddeder (MOT-KOS-88, MOT-BAS-119b). İşi ana oturum yapar."""
+    işçiye korunan yol yasak, auto mod yazımı reddeder (MOT-KOS-88, MOT-BAS-119b). İşi ana oturum yapar.
+    MOT-BAS-155: skill çözüm maddesi `dosyalar::` taşımasa da `.claude/skills` yazar; o da ana oturumda."""
+    from .olcum import skill_maddesi
     from .sira import dosyalar, korunan_mu
 
+    if skill_maddesi(m.baslik):
+        return True
     return any(korunan_mu(d, ayar.korunan) for d in dosyalar(m))
 
 
@@ -588,6 +592,9 @@ def paket(ayar: Ayar, h: Harita, m: Madde, oturum: str = "") -> str:
     ]
     from . import koruma
     from .yarim import KURULUM_ANAHTAR
+
+    if skill_satiri := olcum_mod.skill_paket_satiri(ayar, m.baslik):  # MOT-BAS-155
+        st.append(skill_satiri)
 
     if m.deger("hat") == "yarim" or KURULUM_ANAHTAR in m.alanlar.get("ice", []):  # MOT-BAS-46: kos yarım hattı böyle sürer
         st.append(

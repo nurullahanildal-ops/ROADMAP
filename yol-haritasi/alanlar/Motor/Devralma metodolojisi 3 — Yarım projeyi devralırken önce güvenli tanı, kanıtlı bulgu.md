@@ -5,15 +5,17 @@ kod: MOT-DVR
 ---
 # Devralma metodolojisi (3. parça)
 
-- [ ] **20** Belirsiz sorgu bulgusu görünür olsun [id:: mot-dvr-20] ^mot-dvr-20
+- [x] **20** Belirsiz sorgu bulgusu görünür olsun [id:: mot-dvr-20] ^mot-dvr-20
   - efor:: sonnet-medium
-  - dosyalar:: motor/yolharitasi/sorgu.py,skills/yh/reference/sorgula.md,docs/TASARIM.md,tests/test_sorgu.py
+  - dosyalar:: motor/yolharitasi/sorgu.py, skills/yh/reference/sorgula.md, docs/TASARIM.md, tests/test_sorgu.py, motor/yolharitasi/kos.py, motor/yolharitasi/olcum.py
   - sade:: sorgu durumu belirsiz sayısını gösterir; başvuru ve tasarım güven eşiğini anlatır
   - kuyruk:: sonra
   - bulundu:: mot-dvr-14a
-- [ ] **22** İş ağacında yeni dosya kanıtı reddediliyor [id:: mot-dvr-22] ^mot-dvr-22
+  - kanit:: bağlı test listesi 435/435 OK (tests.test_sorgu 2 yeni test); uvx ruff check . temiz; mypy koşamadı: Uygulama Denetimi engeli os error 4551. sorgu.py durum() belirsiz sayısını ve eşiği yazar; sorgula.md ve TASARIM §27 güven eşiği 80'i anlatır
+- [x] **22** İş ağacında yeni dosya kanıtı reddediliyor [id:: mot-dvr-22] ^mot-dvr-22
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/kanit.py,tests/test_kanit.py
   - sade:: paralel koşuda yeni yazılan dosya bitiş kanıtında kabul edilmiyor
   - kuyruk:: sonra
   - bulundu:: mot-dvr-2a
+  - kanit:: test 119/119 (yeni tests/test_kanit.py dahil), ruff temiz; mypy Uygulama Denetimi engeli (os error 4551) yüzünden koşulamadı
