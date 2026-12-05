@@ -809,15 +809,6 @@
 "yol-haritasi/alanlar/Motor/Başlangıç hattı 20 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak.md": "b2a42e0e2602dbdfee30f7fa44f850fa641e985a",
 "yol-haritasi/alanlar/Motor/Plan yürütücü 20 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma.md": "8a1ae713e9e69afdeb0b0f83095954997fbe99a4"
 },
-"mot-kos-118": {
-"yol-haritasi/Roadmap.md": "74df60363847d71c0fd5f6b1a5adc024d936551e",
-"yol-haritasi/SIMDI.md": "b8cf2ee5987394cece2d9f52ae773583249d725a",
-"yol-haritasi/_durum/Harita.html": "8266bcb1911cff09a0a32522b3fa09490293c3fb",
-"yol-haritasi/_durum/olaylar.jsonl": "443b09eb0ce79aad536a2113c06564e0eca0aab4",
-"yol-haritasi/alanlar/Motor/Başlangıç hattı 20 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak.md": "bdd816166c5cc0b81bddc2592b2554aa67394bab",
-"yol-haritasi/alanlar/Motor/Plan yürütücü 21 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma.md": "ae2a43700758ffbc2d20884e236885da056e8c2c",
-"yol-haritasi/kararlar/K-0302 Uzak iş erken düşürme kodu hazır, testler geçti.md": "?b6d426fd4da9a416dc9425df95b0ffa7dac370b7"
-},
 "mot-bas-159": {
 "yol-haritasi/00 Proje Tanıtımı.md": "28796dafd0722cbfde9ab123ba50e54e6e4e999d",
 "yol-haritasi/SIMDI.md": "38fe057d6abe33132fafec68861ff3c58c68b546",
@@ -826,15 +817,16 @@
 "yol-haritasi/_durum/olaylar.jsonl": "8b50294a5eaf7d974c42941b0ae0e0489c5f72ae",
 "yol-haritasi/alanlar/Motor/Başlangıç hattı 20 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak.md": "d85343794a3d857f46a4f96ac82a3ea1bd278f01"
 },
-"mot-kos-118#teshis": {
-"yol-haritasi/Roadmap.md": "540ead2ffd37fa392b0c39785a74053e9b0a6507",
-"yol-haritasi/SIMDI.md": "a3c806ae5931cd200eac29a78588ceb1309de5f7",
-"yol-haritasi/_durum/Harita.html": "476e4268b9dfd96a0dbc2aec344713e8c6bb2199",
-"yol-haritasi/_durum/ara/mot-kos-118.md": "95affdb359e00d291a0a354e5d2200d4b2f9b62a",
-"yol-haritasi/_durum/cevap_iletildi.json": "ec0db34efb0dba1bc7e4c1718059b234fad3cb5f",
-"yol-haritasi/_durum/kos_taban.json": "d3819e6a7fae27755d6ae785e392d2ffbafe347b",
-"yol-haritasi/_durum/limit.json": "d834d086c7bdf2851e43079c7f217abca76f9f1e",
-"yol-haritasi/_durum/olaylar.jsonl": "fe8e8e14abe4b1e58f5c2f69a3db0e7307491afd",
-"yol-haritasi/alanlar/Motor/Başlangıç hattı 20 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak.md": "d85343794a3d857f46a4f96ac82a3ea1bd278f01"
+"mot-dzn-1a": {
+"yol-haritasi/Roadmap.md": "1d33fe7d632a678c42dee900e80a2b862c562aea",
+"yol-haritasi/SIMDI.md": "0aef6ee4210313dcf65f6407daf778d6bf903d16",
+"yol-haritasi/_durum/Harita.html": "71cf15097e2c2c541624f6cf381ad8c4ca59eb66",
+"yol-haritasi/_durum/kos_taban.json": "5fd2488e492f235fd0ef57eec70114ed94060bd0",
+"yol-haritasi/_durum/limit.json": "4b427eba4c9a9344d03f6a6f2ac7fd41ce9b6e44",
+"yol-haritasi/_durum/olaylar.jsonl": "658f0cb5808d7dd3cd9622f7689bde34da8806b5",
+"yol-haritasi/alanlar/Motor/Düzen — her madde yerli yerinde.md": "ab572cfd69097e454e5e9a891e53f324c65ff35b",
+"yol-haritasi/alanlar/Motor/Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu.md": "c90415b0e507f59492a09021e806a1d3f090c407",
+"yol-haritasi/alanlar/Motor/Plan yürütücü 21 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma.md": "0dcf5ce0a64fe5e1aec4200137be38d32cfffb13",
+"yol-haritasi/sorunlar/S-0080 Dal ana oturumda kapanmadan birleşip laptopta gerç.md": "?9689bb7e7bad112c0f7261e580aaa8c3e1b24a66"
 }
 }

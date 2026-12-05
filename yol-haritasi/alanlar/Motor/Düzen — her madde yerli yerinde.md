@@ -9,7 +9,7 @@ kod: MOT-DZN
   - kaynak:: [[F-0063 Düzen her madde yerli yerinde (taşıma, sıra, gereklilik)]]
   - dosyalar:: motor/yolharitasi/tasi.py, motor/yolharitasi/cli.py, tests/test_tasi.py
   - efor:: sonnet-medium
-  - [ ] **1a** Madde ya da dal kesip hedef alanda yeni kimlikle yazma [id:: mot-dzn-1a] ^mot-dzn-1a
+  - [/] **1a** Madde ya da dal kesip hedef alanda yeni kimlikle yazma [id:: mot-dzn-1a] ^mot-dzn-1a
     - kaynak:: [[F-0063 Düzen her madde yerli yerinde (taşıma, sıra, gereklilik)]]
     - efor:: sonnet-medium
     - oncelik:: P2
