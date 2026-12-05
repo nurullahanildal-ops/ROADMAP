@@ -60,15 +60,16 @@ Amaç: Claude Code eklentisi ve komutlar kolayca kurulur, güncel kalır.
     - oncelik:: P2
     - dosyalar:: motor/yolharitasi/surum.py, motor/yolharitasi/cli.py, tests/test_surum.py
     - kanit:: yh surum uzak karşılaştırma: günde bir git ls-remote origin main (5 sn, önbellek ~/.yolharitasi/surum.json), ağ yoksa sessiz: motor/yolharitasi/surum.py, cli.py; paket test listesi + test_surum 1116 test OK (5 atlandı); ruff ve mypy temiz; gerçek GitHub'a karşı canlı deneme yapılmadı (geçici yerel uzakla sınandı)
-- [ ] **8** `yh guncelle` [id:: ekl-kur-8] [dependsOn:: ekl-kur-7] ^ekl-kur-8
+- [x] **8** `yh guncelle` [id:: ekl-kur-8] [dependsOn:: ekl-kur-7] ^ekl-kur-8
   - kaynak:: [[F-0066 Sürüm kontrolü ve tek komutla güncelleme (yh surum yh guncelle)]]
   - dosyalar:: motor/yolharitasi/surum.py, motor/yolharitasi/cli.py, tests/test_guncelle.py
   - efor:: sonnet-medium
-  - [/] **8a** Güncelle [id:: ekl-kur-8a] ^ekl-kur-8a
+  - [x] **8a** Güncelle [id:: ekl-kur-8a] ^ekl-kur-8a
     - kaynak:: [[F-0066 Sürüm kontrolü ve tek komutla güncelleme (yh surum yh guncelle)]]
     - efor:: sonnet-medium
     - oncelik:: P3
     - dosyalar:: motor/yolharitasi/surum.py, motor/yolharitasi/cli.py, tests/test_guncelle.py
+    - kanit:: yh guncelle eklendi (surum.py, cli.py); tests/test_guncelle.py + test_surum + test_surum_kanca 24 test OK; paket test listesi 1149 test OK (5 atlandı); ruff temiz; mypy (python -m mypy) 154 dosya temiz. Gerçek vsix kurulumu denenmedi (testte sahte code).
 - [x] **9** Her projede uyarı [id:: ekl-kur-9] [dependsOn:: ekl-kur-7] ^ekl-kur-9
   - kaynak:: [[F-0066 Sürüm kontrolü ve tek komutla güncelleme (yh surum yh guncelle)]]
   - dosyalar:: motor/yolharitasi/kanca.py, eklenti/yh-harita/extension.js, tests/test_surum_kanca.py, tests/test_eklenti_surum.py
