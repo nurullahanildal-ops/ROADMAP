@@ -71,6 +71,26 @@ SIRA: tuple[tuple[str, str, str], ...] = (
 )
 
 
+_HIZLI = ("MOT-BAS-2a", "MOT-BAS-2b", "MOT-BAS-2c", "MOT-BAS-38c", "MOT-BAS-26c", "MOT-BAS-2h")
+_STANDART_DISI = ("MOT-SRG-1b", "MOT-SRG-1c", "MOT-BAS-26d", "MOT-SRG-1e", "MOT-BAS-26e")  # sorgu zinciri, araç denetimi
+# MOT-DVR-13a: derinlik profili -> koşulan adımlar. Alt kümeler SIRA'dan süzülür: sıra ve komut tek yerde.
+PROFILLER: dict[str, tuple[str, ...]] = {
+    "hizli": tuple(k for k, _, _ in SIRA if k in _HIZLI),
+    "standart": tuple(k for k, _, _ in SIRA if k not in _STANDART_DISI),
+    "tam": tuple(k for k, _, _ in SIRA),
+}
+HIZLI_SINIR = 30  # kod dosyası sayısı: bu kadara kadar hızlı
+STANDART_SINIR = 200  # bu kadara kadar standart, üstü tam
+
+
+def derinlik_onerisi(ayar: Ayar) -> tuple[str, int]:
+    """Keşif boyutundan (kod dosyası sayısı) profil önerisi. Kod dosyası bulunamazsa boyut ölçülemez: tam."""
+    n = sum(1 for p in _dosyalar(ayar.kod_kok) if p.suffix.lower() in DIL_UZANTI)
+    if not n or n > STANDART_SINIR:
+        return "tam", n
+    return ("hizli" if n <= HIZLI_SINIR else "standart"), n
+
+
 def sonraki_adim(kod: str) -> str:
     """`kod` adımından sonraki adım: "<ad> (<kod>): <komut>"; son adımdan sonrası boş."""
     kodlar = [k for k, _, _ in SIRA]

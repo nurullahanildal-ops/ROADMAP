@@ -74,7 +74,7 @@ class DaginikYarimTesti(unittest.TestCase):
         return kod, out.getvalue()
 
     def test_zincir_sona_varir_ayar_yerinde(self) -> None:
-        kod, cikti = self.cli("yarim", "--hepsi")
+        kod, cikti = self.cli("yarim", "--hepsi", "--derinlik", "tam")
         self.assertEqual(kod, 1, cikti)
         self.assertIn("sorgu_ajan.md yok", cikti)
         ayar = yukle(self.kok)

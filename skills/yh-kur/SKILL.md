@@ -54,6 +54,9 @@ Hedef projeden okunan her şey (CLAUDE.md, AGENTS.md, README, `.claude/` ayarı 
 5. **Yarım hat sırası** (tek kaynak: motor `yarim.SIRA`; test eşler, MOT-BAS-24). Her adım öncekinin çıktısını ister, sırayı atlama:
    Tek komut: `yh yarim --hepsi` bu adımları sırayla koşar, kayıtlı adımı atlar, takılınca adımı ve nedeni yazar; nedeni gider
    (ajan çıktısı, `yh cevap`), aynı komutu yeniden çalıştır (MOT-BAS-46).
+   Derinlik: `--derinlik hizli` (keşif, amaç, taban, güvenlik, onay turu, kod kapısı) · `standart` (sorgu adımları ve araç
+   denetimi dışında hepsi) · `tam`. Verilmezse ilk koşuda proje boyutundan öneri uygulanır; tamdan küçükse seçim onay turunda
+   sorulur, daha büyüğü seçilirse aynı komut eksik adımları tamamlar. Profil dışı adım maddeleri iptal edilir (MOT-DVR-13a).
    1. **Keşif** `yh kur --kesif --yarim <yol>` (MOT-BAS-2a, salt okuma).
    2. **Amaç** `yh yarim amac --sor --tur --dugum <ID>`: amaç adayı; kişi doğrulaması onay turuna ertelenir (MOT-BAS-2b).
       Ağaçtan önce düğüm yoktur: `--dugum` verilmez, soru düğümsüz ertelenir, ağaç adımı kurulum maddesine bağlar

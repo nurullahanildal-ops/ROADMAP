@@ -6,6 +6,11 @@ değişen adım bayattır, yeniden koşar (MOT-DVR-11b). Takılınca durur, adı
 komut hatası, yazılmayan zincir kaydı, ajan çıktısı bekleyen sorgu bulgusu, kişi cevabı bekleyen onay turu. Biten adımın
 `hat:: yarim` maddesi kapanır: kos bu maddeleri sürerken paketteki yol bu komuttur. Çıktı adım başına tek satır; ayrıntı
 zincir kaydında (`_durum/yarim.json`).
+
+Derinlik profili (MOT-DVR-13a): `--derinlik hizli | standart | tam` yalnız `yarim.PROFILLER` alt kümesini koşar, seçim
+kayda yazılır. Verilmemişse kayıttaki geçerlidir. İlk koşuda kayıt da yoksa keşif boyutundan öneri çıkar; öneri tamdan
+küçükse o profille koşulur ve seçim onay turuna sorulur: daha büyüğü seçilirse sonraki koşu eksik adımları tamamlar.
+Kesinleşen profilin dışında kalan adım maddeleri nedeniyle iptal edilir.
 """
 
 from __future__ import annotations
@@ -44,6 +49,44 @@ class Sonuc:
     adimlar: list[Adim]
     takilan: Adim | None = None
     sonra: str = ""
+    derinlik: str = "tam"
+
+
+def _derinlik(ayar: Ayar, secim: str) -> tuple[str, int]:
+    """Koşunun profili; ikinci değer, öneri onay turuna sorulacaksa kod dosyası sayısı, yoksa 0."""
+    from . import onaytur
+    from .yarim import derinlik_onerisi
+
+    v = zincir.oku(ayar)
+    if secim:
+        onaytur.derinlik_dusur(ayar)
+        v = zincir.oku(ayar)
+    elif v.get("derinlik"):
+        return str(v["derinlik"]), 0
+    n = 0
+    if not secim:
+        # profil kaydı olmayan yarıdaki zincir (eski kayıt) daraltılmaz
+        secim, n = ("tam", 0) if v["adimlar"] else derinlik_onerisi(ayar)
+    v["derinlik"] = secim
+    zincir.yaz(ayar, v)
+    return secim, n if secim != "tam" else 0
+
+
+def _derinlik_sor(ayar: Ayar, oneri: str, n: int) -> None:
+    from . import onaytur
+    from .yarim import PROFILLER
+
+    soru = (
+        f"Devralma derinliği: projede {n} kod dosyası, hat `{oneri}` profiliyle ({len(PROFILLER[oneri])} adım) koşuyor. "
+        f"Hangisi kalsın? Daha büyüğü seçilirse eksik adımlar sonraki koşuda tamamlanır."
+    )
+    onaytur.ertele(ayar, "derinlik", soru, list(PROFILLER), oneri)
+
+
+def _derinlik_acik(ayar: Ayar) -> bool:
+    from . import onaytur
+
+    return any(k.get("konu") == "derinlik" for _, k in onaytur.bekleyenler(ayar))
 
 
 def kurulum(ayar: Ayar) -> str:
@@ -96,9 +139,10 @@ def _kos(calistir: Calistir, arg: list[str]) -> tuple[int, str, str]:
 
 
 def adim_maddelerini_kapat(ayar: Ayar, yapilan: set[str]) -> list[str]:
-    """Kurulumun `hat:: yarim` çocuklarından adımı biteni kanıtla kapatır (sırayla; bağımlılık açıksa orada durur)."""
+    """Kurulumun `hat:: yarim` çocuklarından adımı biteni kanıtla kapatır (sırayla; bağımlılık açıksa orada durur).
+    Kesinleşen derinlik profilinin dışındaki adımın maddesi iptal edilir (MOT-DVR-13a)."""
     from . import islem
-    from .yarim import SIRA
+    from .yarim import PROFILLER, SIRA
 
     dugum = kurulum(ayar)
     if not dugum:
@@ -107,11 +151,17 @@ def adim_maddelerini_kapat(ayar: Ayar, yapilan: set[str]) -> list[str]:
     cocuk = {c.deger("asama"): c for c in h.madde(dugum).cocuklar if c.deger("hat") == "yarim"}
     yol = (ayar.durum_dizini / zincir.DOSYA).relative_to(ayar.kok).as_posix()
     kapanan: list[str] = []
+    derinlik = str(zincir.oku(ayar).get("derinlik") or "tam")
+    kesin = not _derinlik_acik(ayar)
     for kod, _, ad in SIRA:
         m = cocuk.get(kod.lower())
-        if m is None or kod not in yapilan:
+        disi = kod not in PROFILLER[derinlik]
+        if m is None or (kod not in yapilan and not (disi and kesin)):
             continue
         if Harita.yukle(ayar).madde(m.id).kutu in BITMIS:
+            continue
+        if kod not in yapilan:
+            islem.iptal(ayar, m.id, f"derinlik profili {derinlik}: adım koşulmaz")
             continue
         try:
             islem.bitti(ayar, m.id, f"dosya: {yol} · {KOMUT}: {ad} ({kod}) tamam")
@@ -121,8 +171,19 @@ def adim_maddelerini_kapat(ayar: Ayar, yapilan: set[str]) -> list[str]:
     return kapanan
 
 
-def yurut(ayar: Ayar, calistir: Calistir) -> Sonuc:
-    """Hattı baştan sona yürütür; ilk takılmada durur."""
+def yurut(ayar: Ayar, calistir: Calistir, derinlik: str = "") -> Sonuc:
+    """Profilin adımlarını sırayla yürütür; ilk takılmada durur."""
+    from .yarim import PROFILLER
+
+    secim, sorulacak = _derinlik(ayar, derinlik)
+    if sorulacak:
+        _derinlik_sor(ayar, secim, sorulacak)
+    s = _yurut(ayar, calistir, PROFILLER[secim])
+    s.derinlik = secim
+    return s
+
+
+def _yurut(ayar: Ayar, calistir: Calistir, profil: tuple[str, ...]) -> Sonuc:
     from . import onaytur
     from .yarim import SIRA
 
@@ -131,6 +192,8 @@ def yurut(ayar: Ayar, calistir: Calistir) -> Sonuc:
     yapilan = {k for k, a in zincir.oku(ayar)["adimlar"].items() if not a.get("bayat")}
     adimlar: list[Adim] = []
     for kod, komut, ad in SIRA:
+        if kod not in profil:
+            continue
         kayit = zincir.oku(ayar)["adimlar"].get(kod)
         if kod not in KAYITSIZ and kayit and not kayit.get("bayat"):
             adimlar.append(Adim(kod, ad, "atlandı", "kayıtlı" + (" · onay turunda" if kayit.get("onay") else "")))
@@ -174,9 +237,11 @@ def yurut(ayar: Ayar, calistir: Calistir) -> Sonuc:
 
 
 def metin(s: Sonuc, kart: str | None = None) -> str:
-    from .yarim import SIRA
+    from .yarim import PROFILLER, SIRA
 
-    st = [f"yarım hat --hepsi: {len(s.adimlar)}/{len(SIRA)} adım"]
+    toplam = len(PROFILLER[s.derinlik])
+    ek_ = "" if toplam == len(SIRA) else f" · derinlik {s.derinlik} ({toplam}/{len(SIRA)}; hepsi: {KOMUT} --derinlik tam)"
+    st = [f"yarım hat --hepsi: {len(s.adimlar)}/{toplam} adım{ek_}"]
     for i, a in enumerate(s.adimlar, 1):
         ek = f" · {a.not_}" if a.not_ and a is not s.takilan else ""  # takılanın nedeni bir kez, sonda
         st.append(f"{i:2}. {a.ad} ({a.kod}): {a.durum}{ek}")
@@ -185,7 +250,7 @@ def metin(s: Sonuc, kart: str | None = None) -> str:
         if s.sonra:
             st.append(f"sonra: {s.sonra}")
     else:
-        st.append("hat bitti: bütün adımlar sırayla koştu")
+        st.append(f"hat bitti: {'bütün' if toplam == len(SIRA) else 'profilin bütün'} adımları sırayla koştu")
     if kart:
         st.append(kart)
     return "\n".join(st)

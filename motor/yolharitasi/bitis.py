@@ -31,6 +31,7 @@ from .devir import CIZGI
 SINIR = 2048  # bayt (UTF-8)
 DOSYA = "bitis.md"
 SON_ADIM = "MOT-BAS-2g"  # yeni sıra: zincirin içerik veren son adımı (sonrası onay turu ve kod kapısı)
+KAYITSIZ = ("MOT-BAS-2a", "MOT-BAS-26c", "MOT-BAS-2h")  # zincire yazılmayan adımlar
 MIMARI = ("MOT-BAS-10d", "MOT-BAS-10a")
 ARAC = "MOT-BAS-26e"
 AMAC = "MOT-BAS-2b"
@@ -41,9 +42,15 @@ TABAN_ADIM = "MOT-BAS-2c"
 YENIDEN = "yh taban --onay --yeniden"  # zincire adım yazmaz: yeniden alınan taban sonraki adımları bayatlatmaz
 
 
+def son_adim(v: dict[str, Any]) -> str:
+    """Zinciri bitiren kayıtlı adım: yeni sıra; derinlik profili onu koşmuyorsa profilin son kayıtlı adımı (MOT-DVR-13a)."""
+    kodlar = zincir.profil_kodlari(v)
+    return SON_ADIM if SON_ADIM in kodlar else [k for k in kodlar if k not in KAYITSIZ][-1]
+
+
 def bitti_mi(v: dict[str, Any]) -> bool:
     adimlar = v.get("adimlar") or {}
-    if SON_ADIM not in adimlar:
+    if son_adim(v) not in adimlar:
         return False
     if any(a.get("bayat") or a.get("onay") == "bekliyor" for a in adimlar.values()):
         return False
@@ -61,8 +68,8 @@ def engel(v: dict[str, Any]) -> str:
         parca.append(f"kişi onayı bekliyor ({', '.join(bekleyen or sorular)}): yh yarim tur")
     if bayat:
         parca.append(f"bayat adım ({', '.join(bayat)}): yeniden çalıştır")
-    if SON_ADIM not in adimlar:
-        parca.append(f"son adım yok ({SON_ADIM})")
+    if son_adim(v) not in adimlar:
+        parca.append(f"son adım yok ({son_adim(v)})")
     return "; ".join(parca) or "bilinmiyor"
 
 
@@ -283,8 +290,8 @@ def kart(ayar: Ayar, yaz: bool = True) -> str | None:
     if sid := os.environ.get("CLAUDE_CODE_SESSION_ID", ""):
         oturumlar.append(sid)
     token = token_olc(ayar, oturumlar, bas, son) if oturumlar and bas else None
-    kodlar = zincir._kodlar()
-    kaydedilir = [k for k in kodlar if k not in ("MOT-BAS-2a", "MOT-BAS-26c", "MOT-BAS-2h")]
+    kodlar = zincir.profil_kodlari(v)
+    kaydedilir = [k for k in kodlar if k not in KAYITSIZ]
     eksik = [k for k in kaydedilir if k not in adimlar]
     satirlar = [
         CIZGI.replace("─" * 14, "BİTİŞ KARTI ", 1).ljust(62, "─"),
