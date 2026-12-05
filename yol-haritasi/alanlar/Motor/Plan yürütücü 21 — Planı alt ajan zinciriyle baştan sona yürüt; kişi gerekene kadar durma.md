@@ -43,18 +43,18 @@ kod: MOT-KOS
   - oneri:: Elle birleştir, ana oturum laptopta denesin, sonra kapansın
   - sorun:: S-0081
   - bekle:: ana oturumun dalı elle birleştirip laptop-y açıkken gerçek uzak deneme yapması (K-0303)
-- [ ] **119** Sürücünün tam test takımı uzak makinede koşsun; ana makinenin işlemcisi ajanlara kalsın [id:: mot-kos-119] ^mot-kos-119
+- [/] **119** Sürücünün tam test takımı uzak makinede koşsun; ana makinenin işlemcisi ajanlara kalsın [id:: mot-kos-119] ^mot-kos-119
   - kabul:: 1) [kos] tam_takim_makine = "<ad>" açıksa sürücünün tam takımı (5 işte bir, commit'li HEAD) yh uzak yoluyla o makinede koşar; sonuç, düşen testler ve süre kos_tam_takim olayına aynı biçimde yazılır. 2) Makinenin Python komutu ayarla verilir (makineler.toml , varsayılan 'py -3'): laptopta 3.12 yok, 3.14 var. 3) Makine kapalı / ulaşılamaz / yük eşiği aşılmışsa yerelde koşar (bugünkü yol), neden olaya yazılır. 4) TDD: önce kırmızı test (sahte uzak çalıştırıcı). 5) Ölçüm: aynı HEAD'de yerel tam takım süresi ↔ laptop süresi yazılır (bugün yerel 243–1778 sn); uzak daha yavaşsa ayar kapalı bırakılır. Push yok.
   - boyut:: M
   - efor:: sonnet-medium
   - oncelik:: P0
-  - dosyalar:: motor/yolharitasi/kos.py, motor/yolharitasi/makine.py, tests/test_tam_takim_uzak.py
+  - dosyalar:: motor/yolharitasi/kos.py, motor/yolharitasi/makine.py, tests/test_tam_takim_uzak.py, .gitignore, motor/yolharitasi/kurulum.py
   - kaynak:: kişi isteği 2026-12-04: laptopu yalnız test için kullanma kararı; yh uzak laptop 16 test 7.4 sn (gönderme dahil) çalışıyor; tam takım yerelde 4–30 dk, 3 ajanla yarışıyor
   - sade:: Uzun tam test turu ikinci bilgisayarda koşsun, ana bilgisayar ajanlara kalsın.
   - soru:: Uzak tam takım kodu hazır, sahte testler geçiyor; kapanış gerçek laptop denemesi istiyor, işçiye ağ yasak. Nasıl ilerlensin?
   - secenek:: Gerçek laptopta deneme ve süre ölçümüne izin veriyorum (laptopa deneme dalı gönderilir)
   - secenek:: Şimdilik sahte testle kapat, ayar kapalı kalsın; gerçek deneme ölçüm maddesinde yapılsın
   - oneri:: Gerçek laptopta deneme ve süre ölçümüne izin veriyorum (laptopa deneme dalı gönderilir)
-  - bulunan:: 0/1
+  - bulunan:: 0/2
   - sorun:: S-0088
   - karar:: K-0312

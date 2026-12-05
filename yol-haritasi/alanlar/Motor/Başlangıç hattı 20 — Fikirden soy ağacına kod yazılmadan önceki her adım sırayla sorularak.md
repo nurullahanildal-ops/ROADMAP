@@ -75,3 +75,15 @@ efor: opus-high
   - secenek:: Maddeyi iptal et (uzak yol ölü kod)
   - oneri:: Sahte makine testiyle yeterli say, kapat
   - karar:: K-0313
+- [ ] **162** Önlem: PowerShell -match Türkçe yerelde A-Z kümesi I/i harfini kaçırır [id:: mot-bas-162] ^mot-bas-162
+  - oncelik:: P1
+  - ders:: PowerShell -match Türkçe yerelde A-Z kümesi Ii harfini kaçır
+  - kaynak:: ders PowerShell -match Türkçe yerelde A-Z kümesi Ii harfini kaçır
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium
+- [ ] **163** Önlem: Tam takımda kendi haritası testi motor kaynaklı geçici durumdan da düşer [id:: mot-bas-163] ^mot-bas-163
+  - oncelik:: P1
+  - ders:: Tam takımda kendi haritası testi motor kaynaklı geçici durum
+  - kaynak:: ders Tam takımda kendi haritası testi motor kaynaklı geçici durum
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium

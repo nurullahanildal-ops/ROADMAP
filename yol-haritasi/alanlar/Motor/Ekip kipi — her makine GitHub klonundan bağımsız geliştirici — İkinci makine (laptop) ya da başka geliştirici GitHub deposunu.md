@@ -24,7 +24,7 @@ Amaç: İkinci makine (laptop) ya da başka geliştirici GitHub deposunu klonlay
     - dosyalar:: motor/yolharitasi/ekip.py, motor/yolharitasi/sahiplik.py, tests/test_ekip_sahip.py
     - bulunan:: 1/1
     - kanit:: ekip.bayat/devral (24 sa), sahiplik.engel/sec uzak sahiplik parametresi; paketteki 11 test dosyası OK (4 dosya 41 test + 7 dosya 257 test); uvx ruff check . temiz; mypy motor 151 dosya temiz. Not: uzak listeyi veren çağrı MOT-EKP-3'te, yh ekip devral komutu MOT-EKP-7'de
-- [ ] **2** Paylaşılan durum ayrımı [id:: mot-ekp-2] [dependsOn:: mot-ekp-1] ^mot-ekp-2
+- [x] **2** Paylaşılan durum ayrımı [id:: mot-ekp-2] [dependsOn:: mot-ekp-1] ^mot-ekp-2
   - kaynak:: [[F-0067 GitHub ekip kipi makineler ref sahipliği]]
   - dosyalar:: .gitignore, .gitattributes, motor/yolharitasi/kalip.py, tests/test_ekip_durum.py
   - efor:: sonnet-medium
@@ -39,57 +39,65 @@ Amaç: İkinci makine (laptop) ya da başka geliştirici GitHub deposunu klonlay
     - secenek:: Bekçi testi _durum/ dosyalarını yok sayılsa da taramayı sürdürsün
     - oneri:: O yolu testten çıkar; Roadmap.md beklentisi kalsın
     - kanit:: _durum/ .gitignore'da tek satır, izlenen dosyalar git rm --cached ile çıktı; kurulum.init yeni projede .gitignore'a _durum/ yazar (_durum_yok_say); test_bekci K-0320 ile _durum yolunu beklemez; test_ekip_durum 3 + gitignore/ls-files dokunan 28 modül 217 test OK (7 atlandı); ruff temiz; mypy 154 dosya temiz
-  - [ ] **2b** Üretilen notlar [id:: mot-ekp-2b] [dependsOn:: mot-ekp-2a] ^mot-ekp-2b
+  - [x] **2b** Üretilen notlar [id:: mot-ekp-2b] [dependsOn:: mot-ekp-2a] ^mot-ekp-2b
     - kaynak:: [[F-0067 GitHub ekip kipi makineler ref sahipliği]]
     - efor:: sonnet-medium
     - oncelik:: P2
-    - dosyalar:: .gitattributes, motor/yolharitasi/kalip.py, tests/test_ekip_durum.py
-- [ ] **3** `yh kos --ekip` [id:: mot-ekp-3] [dependsOn:: mot-ekp-2] ^mot-ekp-3
+    - dosyalar:: .gitattributes, motor/yolharitasi/birlesim_surucu.py, motor/yolharitasi/uretilen.py, motor/yolharitasi/kurulum.py, tests/test_ekip_durum.py
+    - kanit:: test 15/15 (test_ekip_durum): birlesim_surucu.py yh-uretilen (yh blok içi bizimki, kişi metni üç yollu) + yh-not (madde birimleri üç yollu, birim içi satır satır, ilerleme bizimki); uretilen.kur .gitattributes + yerel git config, init de yazar; iki dal çakışmasız, aynı alanda yan yana iki madde temiz, sürücüsüz çakışır, merge-tree sürücüyü kullanır; tam takım 3265 test (12 atlandı): tek düşen test_readme (py -3.12 yazımı) düzeltildi, yeniden OK; ruff temiz; mypy 158 dosya temiz
+- [x] **3** `yh kos --ekip` [id:: mot-ekp-3] [dependsOn:: mot-ekp-2] ^mot-ekp-3
   - kaynak:: [[F-0067 GitHub ekip kipi makineler ref sahipliği]]
   - dosyalar:: motor/yolharitasi/kos.py, motor/yolharitasi/ekip.py, motor/yolharitasi/cli.py, tests/test_ekip_kos.py
   - efor:: sonnet-medium
-  - [ ] **3a** Seç-sahiplen-dal [id:: mot-ekp-3a] ^mot-ekp-3a
+  - [x] **3a** Seç-sahiplen-dal [id:: mot-ekp-3a] ^mot-ekp-3a
     - kaynak:: [[F-0067 GitHub ekip kipi makineler ref sahipliği]]
     - efor:: sonnet-medium
     - oncelik:: P2
-    - dosyalar:: motor/yolharitasi/kos.py, motor/yolharitasi/ekip.py, motor/yolharitasi/cli.py, tests/test_ekip_kos.py
-  - [ ] **3b** Kapanış [id:: mot-ekp-3b] [dependsOn:: mot-ekp-3a] ^mot-ekp-3b
+    - dosyalar:: motor/yolharitasi/kos.py, motor/yolharitasi/ekip_kos.py, motor/yolharitasi/kurulum.py, motor/yolharitasi/cli.py, tests/test_ekip_kos.py, tests/test_ekip_durum.py
+    - kanit:: test 9/9 (test_ekip_kos, çıplak depo + iki klon): yh ekip kip ana|uye; fetch + kapanmış sahiplik temizliği; seçim uzak sahiplikleri sayar; ekip.al, SahipVar'da yeniden seç; uye yh/<makine>/<id> dalı (önceki işin üstüne + origin/main); temiz ağaç ve paralel kapalı koşulu; init .yolharitasi/ .yh-is/ yok sayar; kip yoksa ağ yok; tam takım 3265 test (12 atlandı): tek düşen test_readme (py -3.12 yazımı) düzeltildi, yeniden OK; ruff temiz; mypy 158 dosya temiz
+  - [x] **3b** Kapanış [id:: mot-ekp-3b] [dependsOn:: mot-ekp-3a] ^mot-ekp-3b
     - kaynak:: [[F-0067 GitHub ekip kipi makineler ref sahipliği]]
     - efor:: sonnet-medium
     - oncelik:: P2
-    - dosyalar:: motor/yolharitasi/kos.py, motor/yolharitasi/ekip.py, tests/test_ekip_kos.py
-- [ ] **4** `yh ekip al` [id:: mot-ekp-4] [dependsOn:: mot-ekp-3] ^mot-ekp-4
+    - dosyalar:: motor/yolharitasi/kos.py, motor/yolharitasi/ekip_kos.py, tests/test_ekip_kos.py
+    - kanit:: test 9/9 (test_ekip_kos): kapat kos.kaydet'e bağlı; uye commit + dal push + gh pr create (gh yoksa elle yol); sahiplik PR birleşene dek kalır, ana dalda [x] görünce temizle bırakır (F-0067 'kapanışta silinir' yerine: yoksa birleşmemiş madde yeniden seçilirdi); dönen madde hemen bırakır; tam takım 3265 test (12 atlandı): tek düşen test_readme (py -3.12 yazımı) düzeltildi, yeniden OK; ruff temiz; mypy 158 dosya temiz
+- [x] **4** `yh ekip al` [id:: mot-ekp-4] [dependsOn:: mot-ekp-3] ^mot-ekp-4
   - kaynak:: [[F-0067 GitHub ekip kipi makineler ref sahipliği]]
   - dosyalar:: motor/yolharitasi/ekip.py, eklenti/yh-harita/extension.js, tests/test_ekip_al.py
   - efor:: sonnet-medium
-  - [ ] **4a** PR listesi ve birleştirme önerisi [id:: mot-ekp-4a] ^mot-ekp-4a
+  - [x] **4a** PR listesi ve birleştirme önerisi [id:: mot-ekp-4a] ^mot-ekp-4a
     - kaynak:: [[F-0067 GitHub ekip kipi makineler ref sahipliği]]
     - efor:: sonnet-medium
     - oncelik:: P3
-    - dosyalar:: motor/yolharitasi/ekip.py, eklenti/yh-harita/extension.js, tests/test_ekip_al.py
-- [ ] **5** SSH uzak yuva ölü kodunu sil [id:: mot-ekp-5] [dependsOn:: mot-ekp-3] ^mot-ekp-5
+    - dosyalar:: motor/yolharitasi/ekip_kos.py, motor/yolharitasi/cli.py, tests/test_ekip_al.py
+    - kanit:: test 5/5 (test_ekip_al): yh ekip al (bekleyen dallar + merge-tree çakışma), al sina <dal> (birleşik hâl geçici ağaçta test, ana kök değişmez), al birlestir <dal> (merge --no-ff + yh uret + notlar commit, push kişiye); panel düğmesi YOK, extension.js'e dokunulmadı; tam takım 3265 test (12 atlandı): tek düşen test_readme (py -3.12 yazımı) düzeltildi, yeniden OK; ruff temiz; mypy 158 dosya temiz
+- [ ] **5** SSH uzak ajan yuvasını sil; yh uzak ve tam takım uzak kalır [id:: mot-ekp-5] [dependsOn:: mot-ekp-3] ^mot-ekp-5
   - kaynak:: [[F-0067 GitHub ekip kipi makineler ref sahipliği]]
-  - dosyalar:: motor/yolharitasi/uzak_yuva.py, motor/yolharitasi/uzak_ssh.py, motor/yolharitasi/uzak.py, motor/yolharitasi/uzak_kapi.py, motor/yolharitasi/makine.py, motor/yolharitasi/kos.py, motor/yolharitasi/cli.py, eklenti/yh-harita/extension.js, harita/harita.html, tests/, docs/TASARIM.md
+  - dosyalar:: motor/yolharitasi/uzak_yuva.py, motor/yolharitasi/esdongu.py, motor/yolharitasi/ikinci.py, motor/yolharitasi/serit.py, motor/yolharitasi/denetci.py, motor/yolharitasi/yuva.py, motor/yolharitasi/sahiplik.py, motor/yolharitasi/kos.py, motor/yolharitasi/cli.py, eklenti/yh-harita/extension.js, harita/harita.html, tests/, docs/TASARIM.md
+  - karar:: K-0321
   - efor:: sonnet-medium
   - [ ] **5a** Kod ve testler [id:: mot-ekp-5a] ^mot-ekp-5a
     - kaynak:: [[F-0067 GitHub ekip kipi makineler ref sahipliği]]
     - efor:: sonnet-medium
     - oncelik:: P2
-    - dosyalar:: motor/yolharitasi/uzak_yuva.py, motor/yolharitasi/uzak_ssh.py, motor/yolharitasi/uzak.py, motor/yolharitasi/uzak_kapi.py, motor/yolharitasi/makine.py, motor/yolharitasi/kos.py, motor/yolharitasi/cli.py, eklenti/yh-harita/extension.js, harita/harita.html, tests/
+    - dosyalar:: motor/yolharitasi/uzak_yuva.py, motor/yolharitasi/esdongu.py, motor/yolharitasi/ikinci.py, motor/yolharitasi/serit.py, motor/yolharitasi/denetci.py, motor/yolharitasi/yuva.py, motor/yolharitasi/sahiplik.py, motor/yolharitasi/kos.py, motor/yolharitasi/cli.py, eklenti/yh-harita/extension.js, harita/harita.html, tests/
+    - sade:: Ajan yuvası (uzak_yuva, panel "Laptopta başlat", yh ikinci --makine, şerit uzak yuvaları) ve testleri silinir. `yuk_engeli` tam takım uzak için kalır (uzak.py'ye taşınır); yh uzak, uzak_ssh, uzak_kapi, makine.py kalır (K-0321)
   - [ ] **5b** Harita ve belge [id:: mot-ekp-5b] [dependsOn:: mot-ekp-5a] ^mot-ekp-5b
     - kaynak:: [[F-0067 GitHub ekip kipi makineler ref sahipliği]]
     - efor:: sonnet-low
     - oncelik:: P3
+    - sade:: MOT-KOS-118, 123, MOT-BAS-161 ve S-0081 K-0321 ile [-] (yuvaya özgü); F-0060 kartına "ajan yuvası F-0067 ile değişti, yh uzak kaldı"; TASARIM §30 yalnız yh uzak + tam takım uzak
     - dosyalar:: docs/TASARIM.md, yol-haritasi/
-- [ ] **6** Laptop tarifi ve gerçek deneme [id:: mot-ekp-6] [dependsOn:: mot-ekp-4, mot-ekp-5] ^mot-ekp-6
+- [ ] **6** Laptop tarifi ve gerçek deneme [id:: mot-ekp-6] [dependsOn:: mot-ekp-4, mot-ekp-8] ^mot-ekp-6
   - kaynak:: [[F-0067 GitHub ekip kipi makineler ref sahipliği]]
   - dosyalar:: README.md, docs/TASARIM.md
   - efor:: sonnet-medium
-  - [ ] **6a** Tarif [id:: mot-ekp-6a] ^mot-ekp-6a
+  - [x] **6a** Tarif [id:: mot-ekp-6a] ^mot-ekp-6a
     - kaynak:: [[F-0067 GitHub ekip kipi makineler ref sahipliği]]
     - efor:: sonnet-medium
     - oncelik:: P3
-    - dosyalar:: README.md, docs/TASARIM.md
+    - dosyalar:: README.md, README.en.md, docs/TASARIM.md
+    - kanit:: dosya: README.md (İkinci makine: ekip kipi), README.en.md eşi, docs/TASARIM.md §31; test_readme OK
   - [ ] **6b** Gerçek deneme [id:: mot-ekp-6b] [dependsOn:: mot-ekp-6a] ^mot-ekp-6b
     - kaynak:: [[F-0067 GitHub ekip kipi makineler ref sahipliği]]
     - efor:: sonnet-medium
@@ -103,3 +111,10 @@ Amaç: İkinci makine (laptop) ya da başka geliştirici GitHub deposunu klonlay
   - bulundu:: mot-ekp-1b
   - oncelik:: P3
   - kanit:: yh ekip devral <id> [--dal] [--zorla] eklendi (cli.py); test_ekip_sahip 19/19 OK, 2 yeni komut testi (bayat devralınır, taze yalnız --zorla ile); etkilenen testler 1140 adet OK, 5 atlandı; ruff temiz; mypy koşulamadı (Uygulama Denetimi, os error 4551). Test git yardımcısına stdin=DEVNULL eklendi: açık stdin'de hash-object --stdin takılıyordu
+- [x] **8** Tam kurulum: yh'nin makinede gerekenleri denetlenir, eksikler onayla kurulur [id:: mot-ekp-8] ^mot-ekp-8
+  - sade:: Yeni makinede tek komut yh için gerekenleri (git, Python, uv, gh ve girişi, Claude Code, skill-creator eklentisi, VS Code paneli, git kimliği) gösterir, eksikleri tek tek sorup kurar.
+  - kaynak:: kişi isteği 2026-12-05 (laptop kurulumu)
+  - dosyalar:: motor/yolharitasi/ortam.py, kur_kullanici.py, skills/yh-kur/SKILL.md, tests/test_ortam.py, tests/test_kur_hesap.py
+  - efor:: sonnet-medium
+  - oncelik:: P2
+  - kanit:: test 5/5 (test_ortam) + test_kur_hesap OK: ortam.py denetle (git + kimlik, Python 3.11+, uv, gh + giriş, Claude Code, skill-creator, VS Code, panel) ve kur (her eksik ayrı sorulur, pazar yoksa önce eklenir); kur_kullanici --ortam / --eksikleri-kur, kurulum sonunda denetim yazılır; yh-kur skill adım 3; gerçek koşu: ana hesap 1 eksik (genel git kimliği), ikinci hesap skill-creator eksik; tam takım 3265 test (12 atlandı): tek düşen test_readme (py -3.12 yazımı) düzeltildi, yeniden OK; ruff temiz; mypy 158 dosya temiz
