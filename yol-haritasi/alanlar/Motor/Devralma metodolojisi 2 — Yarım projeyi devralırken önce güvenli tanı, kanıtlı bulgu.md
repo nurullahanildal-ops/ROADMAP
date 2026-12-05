@@ -17,11 +17,12 @@ kod: MOT-DVR
   - kaynak:: [[F-0070 Devralma analizi tazeliği ve derinlik profili]]
   - dosyalar:: motor/yolharitasi/zincir.py, motor/yolharitasi/yarim_hepsi.py, tests/test_yarim_hepsi.py
   - efor:: sonnet-medium
-  - [ ] **11a** Kayıt [id:: mot-dvr-11a] ^mot-dvr-11a
+  - [x] **11a** Kayıt [id:: mot-dvr-11a] ^mot-dvr-11a
     - kaynak:: [[F-0070 Devralma analizi tazeliği ve derinlik profili]]
     - sade:: adım kaydına HEAD sha ve adımın okuduğu yollar yazılır
     - efor:: sonnet-medium
     - oncelik:: P2
+    - kanit:: dosya: motor/yolharitasi/zincir.py, tests/test_yarim_hepsi.py · adım kaydına head + yollar; unittest zincir, yarim_hepsi, onaytur, sorgu_zincir, arac_zincir, yarim_uctan_uca: 57 test OK (2 atlandı); ruff ve mypy temiz
   - [ ] **11b** Bayat adım [id:: mot-dvr-11b] [dependsOn:: mot-dvr-11a] ^mot-dvr-11b
     - kaynak:: [[F-0070 Devralma analizi tazeliği ve derinlik profili]]
     - efor:: sonnet-medium
