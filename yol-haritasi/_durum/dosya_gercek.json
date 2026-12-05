@@ -1,4 +1,9 @@
 {
+ "EKL-KUR-9A": [
+  "motor/yolharitasi/kos.py",
+  "motor/yolharitasi/yuva.py",
+  "tests/test_kos_canli_yuva.py"
+ ],
  "MOT-AG-2A": [
   "motor/yolharitasi/bicim.py",
   "motor/yolharitasi/cli.py",

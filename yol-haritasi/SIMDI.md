@@ -1,14 +1,14 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %92 (849 / 914 yaprak) · güncellendi 2026-12-05T06:48:27+03:00
+yol-haritasi · %92 (850 / 914 yaprak) · güncellendi 2026-12-05T06:50:36+03:00
 
-▶ **[[Harita 11 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-48b|MOT-HRT-48b]]** Sürücü aşaması · yapılıyor
-  Motor › Harita (11. parça) › 48 › 48b
+▶ **[[Harita 11 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-49a|MOT-HRT-49a]]** `canliDurum` yuva listesi + aşama + sağlık · sırada
+  Motor › Harita (11. parça) › 49 › 49a
 
 ## Sırada
 
-1. [[Harita 11 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-48b|MOT-HRT-48b]] Sürücü aşaması
+1. [[Harita 11 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-49a|MOT-HRT-49a]] `canliDurum` yuva listesi + aşama + sağlık
 2. [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-1a|MOT-DVR-1a]] Skill metni
 3. [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-2b|MOT-DVR-2b]] Tarama adımına bağla
 4. [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-3b|MOT-DVR-3b]] DB ve üretim
@@ -41,4 +41,4 @@ yol-haritasi · %92 (849 / 914 yaprak) · güncellendi 2026-12-05T06:48:27+03:00
 - [[S-0085 Skill önerisi «mot-dvr» iş türü tekrarlıyor]] (skill)
 - [[S-0086 Tam takım kırık 4 test düştü (54873a2e)]] (hata)
 
-Biten / iptal yaprak: 864
+Biten / iptal yaprak: 865
