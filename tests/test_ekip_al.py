@@ -67,3 +67,59 @@ class EkipAlTesti(EkipKurulum):
         with redirect_stdout(cikti):
             self.assertEqual(cli.main(["--kok", str(self.kok), "ekip", "al"]), 0)
         self.assertIn(dal, cikti.getvalue())
+
+
+class EkipOtoAlTesti(EkipAlTesti):
+    """Kişi isteği 2026-12-06: ana makinenin gece koşusu beklerken ekip dallarını sınayıp birleştirir ve iter."""
+
+    test_liste_temiz_dal = None  # type: ignore[assignment]
+    test_sina_ana_koke_dokunmaz = None  # type: ignore[assignment]
+    test_birlestir_ana_dala_alir_notlari_uretir = None  # type: ignore[assignment]
+    test_birlestir_kirli_agacta_reddeder = None  # type: ignore[assignment]
+    test_cli_al = None  # type: ignore[assignment]
+
+    def ac(self) -> None:
+        t = self.kok / ".yolharitasi.toml"
+        t.write_text(t.read_text(encoding="utf-8") + "\n[ekip]\noto_al = true\n", encoding="utf-8")
+        git(self.kok, "commit", "--quiet", "-am", "oto al açık")
+
+    def al(self, rc: int = 0) -> tuple[list[str], list[Path]]:
+        gorulen: list[Path] = []
+
+        def calistir(komut: str, dizin: Path) -> tuple[int, str]:
+            gorulen.append(dizin)
+            return rc, "Ran 3 tests in 0.1s\n\nOK\n" if rc == 0 else "Ran 3 tests in 0.1s\n\nFAILED (failures=1)\n"
+
+        with mock.patch("yolharitasi.kos._test_komutu", return_value="py -m unittest"):
+            return ekip_kos.oto_al(self.ayar, calistir), gorulen
+
+    def test_kapaliyken_hicbir_sey_yapmaz(self) -> None:
+        self.laptop_isi()
+        self.assertEqual(self.al()[0], [])
+
+    def test_sinar_birlestirir_iter(self) -> None:
+        self.ac()
+        k, dal = self.laptop_isi()
+        satirlar, gorulen = self.al()
+        self.assertEqual(len(gorulen), 1)
+        self.assertTrue(any(f"{dal} → main birleşti" in s for s in satirlar), satirlar)
+        self.assertIn("ekip al: main itildi", satirlar)
+        self.assertEqual(self.harita().madde(k).kutu, "x")
+        self.assertEqual(git(self.kok, "rev-parse", "HEAD"), git(self.kok, "rev-parse", "origin/main"))
+        self.assertEqual(ekip_kos.dallar(self.ayar), [])
+
+    def test_kirik_dal_birlesmez_bir_kez_denenir(self) -> None:
+        self.ac()
+        _, dal = self.laptop_isi()
+        once = git(self.kok, "rev-parse", "HEAD")
+        satirlar, gorulen = self.al(rc=1)
+        self.assertTrue(any("KIRIK" in s for s in satirlar), satirlar)
+        self.assertEqual(git(self.kok, "rev-parse", "HEAD"), once)
+        self.assertEqual(self.al(rc=1), ([], []))  # aynı uç commit yeniden sınanmaz
+        self.assertEqual([d.dal for d in ekip_kos.dallar(self.ayar)], [dal])  # kişiye kaldı
+
+    def test_kirli_agacta_dokunmaz(self) -> None:
+        self.ac()
+        self.laptop_isi()
+        (self.kok / "yarim.txt").write_text("x\n", encoding="utf-8")
+        self.assertEqual(self.al(), ([], []))

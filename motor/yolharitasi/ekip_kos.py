@@ -411,3 +411,57 @@ def birlestir(ayar: Ayar, dal: str) -> str:
         _git(ayar.kok, "commit", "--quiet", "-m", "yh: harita notları (ekip al)", zaman=120)
         ek = " · üretilen notlar yenilendi"
     return f"ekip al: {dal} → {ana} birleşti ({d.commit} commit){ek} · push: yh push uygula (sahiplik push sonrası kalkar)"
+
+
+def oto_al_acik(ayar: Ayar) -> bool:
+    """`[ekip] oto_al = true` (kişi isteği 2026-12-06): ana makinenin gece koşusu bekleme turlarında ekip dallarını alır."""
+    return bool(ayar.ham.get("ekip", {}).get("oto_al")) and rol(ayar.kok) == "ana"
+
+
+def oto_al(ayar: Ayar, calistir: Callable[[str, Path], tuple[int, str]] | None = None) -> list[str]:
+    """Ana makine gece koşusunda öbür makineyi beklerken: bekleyen ekip dalları sınanır, geçen birleştirilir ve ana dal
+    itilir (sahiplik sonraki seçimde kalkar, zincir ana dalda ilerler). Çakışan / kırık dal kişiye kalır; aynı uç commit
+    bir daha sınanmaz (`ekip_oto_al_red`). Harita notu dışında kirli ağaçta hiçbir şey yapılmaz. Döner: olay satırları."""
+    from . import olay
+
+    if not oto_al_acik(ayar):
+        return []
+    ana = ana_dal(ayar)
+    if _git(ayar.kok, "rev-parse", "--abbrev-ref", "HEAD", zaman=20)[1] != ana:
+        return []
+    kirli = kirli_yollar(ayar.kok)
+    if kirli and not yalniz_harita(ayar, kirli):
+        return []
+    try:
+        liste = dallar(ayar)
+    except YhHata as e:
+        return [str(e)[:200]]
+    reddedilen = {(k.get("dal"), k.get("uc")) for k in olay.oku(ayar.durum_dizini) if k.get("olay") == "ekip_oto_al_red"}
+    satirlar: list[str] = []
+    for d in liste:
+        uc = _git(ayar.kok, "rev-parse", f"{ekip.UZAK}/{d.dal}", zaman=20)[1]
+        if (d.dal, uc) in reddedilen:
+            continue
+        if d.cakisma:
+            neden = f"ekip al: {d.dal} çakışıyor ({', '.join(d.cakisma[:5])}); kişiye kaldı"
+        else:
+            s = sina(ayar, d.dal, calistir)
+            neden = "" if (" test geçti " in s or "test koşulmadı" in s) else s
+        if neden:
+            olay.yaz(ayar.durum_dizini, "ekip_oto_al_red", dal=d.dal, uc=uc, neden=neden[:200])
+            satirlar.append(neden[:200])
+            continue
+        kirli = kirli_yollar(ayar.kok)
+        if kirli:  # yalnız harita notu (yukarıda bakıldı): birleşimden önce commit'lenir
+            _git(ayar.kok, "add", "-A", "--", *kirli, zaman=60)
+            _git(ayar.kok, "commit", "--quiet", "-m", "yh: harita notları (ekip oto al öncesi)", zaman=120)
+        try:
+            satirlar.append(birlestir(ayar, d.dal).split(" · push:")[0])
+        except YhHata as e:
+            olay.yaz(ayar.durum_dizini, "ekip_oto_al_red", dal=d.dal, uc=uc, neden=str(e)[:200])
+            satirlar.append(str(e)[:200])
+            continue
+        kod, _, hata = _git(ayar.kok, "push", "--quiet", ekip.UZAK, f"{ana}:{ana}", zaman=120)
+        satirlar.append(f"ekip al: {ana} itildi" if kod == 0 else f"ekip al: {ana} itilemedi: {hata[:160]}")
+        olay.yaz(ayar.durum_dizini, "ekip_oto_al", dal=d.dal, uc=uc, itildi=kod == 0)
+    return satirlar

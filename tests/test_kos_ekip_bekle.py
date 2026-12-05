@@ -42,6 +42,15 @@ class EkipBekleTest(KasaTesti):
         self.assertEqual(son, SAHIPLI)
         self.assertEqual(uykular, [])
 
+    def test_dal_birlesince_uyumaz(self) -> None:
+        uykular: list[float] = []
+        with mock.patch("yolharitasi.ekip_kos.oto_al", return_value=["ekip al: yh/laptop/x → main birleşti (1 commit)"]):
+            kos.ekip_bekle(self.ayar, SAHIPLI, uykular.append)
+        self.assertEqual(uykular, [])
+        with mock.patch("yolharitasi.ekip_kos.oto_al", side_effect=RuntimeError("ağ yok")):
+            kos.ekip_bekle(self.ayar, SAHIPLI, uykular.append)  # oto al hatası bekleyişi bozmaz
+        self.assertEqual(uykular, [kos.EKIP_BEKLE_SN])
+
     def test_bekleme_tavani(self) -> None:
         with mock.patch.object(kos, "EKIP_BEKLE_AZAMI_SN", 2 * kos.EKIP_BEKLE_SN):
             son, uykular = self._sur([SAHIPLI] * 5, "gece")
