@@ -138,6 +138,74 @@ class YarimHatKancaTesti(KasaTesti):
             self.assertEqual(self._karar("git switch main"), "ask")
 
 
+class VeriRiskiTesti(unittest.TestCase):
+    def test_veri_silen_ve_uretim_komutu_yakalanir(self) -> None:
+        for k in (
+            'psql -c "DROP TABLE kisi"',
+            "mysql db -e 'truncate table log'",
+            'echo "drop database x;" | psql',
+            "psql <<EOF\nDROP SCHEMA public CASCADE;\nEOF",
+            'docker exec db psql -U a -c "TRUNCATE kisi"',
+            'bash -c "npx prisma migrate reset"',
+            'mongosh --eval "db.dropDatabase()"',
+            "redis-cli FLUSHALL",
+            "php artisan migrate:fresh",
+            "rails db:drop",
+            "dropdb uygulama",
+            "py -3.12 manage.py flush",
+            "vercel deploy --prod",
+            "NODE_ENV=production node tohum.js",
+            "$env:RAILS_ENV='production'; rake gorev",
+            "kubectl --context=acme-prod delete pod x",
+            "terraform apply -var-file=prod.tfvars",
+        ):
+            self.assertTrue(any(koruma.veri_riskleri(k)), k)
+
+    def test_okuma_ve_yerel_is_gecer(self) -> None:
+        for k in (
+            'grep -rn "DROP TABLE" src',
+            "grep db:drop Rakefile",
+            "rg psql docs",
+            'git commit -m "DROP TABLE göçü"',
+            'yh ara K "migrate reset koşulmadı"',
+            'psql -c "select * from kisi"',
+            "npx prisma migrate dev",
+            "npm run build -- --prod",
+            "NODE_ENV=production npm run build",
+            "npm install --production",
+            "node x.js --env=product",
+            "truncate -s 0 gunluk.txt",
+        ):
+            self.assertFalse(any(koruma.veri_riskleri(k)), k)
+
+
+class VeriKancaTesti(KasaTesti):
+    def _karar(self, komut: str, surucu: bool = False) -> str | None:
+        with mock.patch.dict(os.environ, {"YH_KOS_SURUCU": "1" if surucu else ""}):
+            c = kanca.git({"tool_name": "Bash", "tool_input": {"command": komut}, "cwd": str(self.kok)})
+        return None if c is None else c["hookSpecificOutput"]["permissionDecision"]
+
+    def test_sohbette_yalniz_yarim_hatta_onay_isciye_red(self) -> None:
+        self.assertIsNone(self._karar("npx prisma migrate reset"))
+        self.assertEqual(self._karar("npx prisma migrate reset", surucu=True), "deny")
+        yarim.kurulum_dugumu(self.ayar)
+        self.assertEqual(self._karar("npx prisma migrate reset"), "ask")
+        self.assertEqual(self._karar("npx prisma migrate reset && git stash"), "deny")
+        self.assertIn("veri_onay", {k.get("olay") for k in olay.oku(self.ayar.durum_dizini)})
+
+    def test_onayli_dis_eylem_tek_veri_komutuna_yeter(self) -> None:
+        m = mock.Mock(id="x")
+        with (
+            mock.patch.object(kanca, "_dis_eylem_maddesi", return_value=m),
+            mock.patch("yolharitasi.onaytur.dis_onay_kullan", return_value=True) as kullan,
+        ):
+            self.assertEqual(self._karar("rails db:drop && rails db:reset", surucu=True), "deny")
+            kullan.assert_not_called()
+            self.assertIsNone(self._karar("npm publish --env=production", surucu=True))
+            self.assertIsNone(self._karar('psql -c "drop table a"', surucu=True))
+            self.assertEqual(kullan.call_count, 2)
+
+
 class HataMetniTesti(unittest.TestCase):
     UYARI = "warning: in the working copy of 'a%d.py', LF will be replaced by CRLF the next time Git touches it"
 
