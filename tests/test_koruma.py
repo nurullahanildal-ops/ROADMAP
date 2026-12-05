@@ -12,7 +12,7 @@ from pathlib import Path
 from unittest import mock
 
 from tests.ornek import KasaTesti
-from yolharitasi import islem, kanca, koruma, kos, olay
+from yolharitasi import islem, kanca, koruma, kos, olay, yarim
 
 
 def git(kok: Path, *a: str) -> str:
@@ -74,6 +74,68 @@ class YikiciGitTesti(unittest.TestCase):
         neden = koruma.red_nedeni("git stash -q")
         self.assertIsNotNone(neden)
         self.assertIn("yh kos onceki-test", str(neden))
+
+
+class DalDegistirenTesti(unittest.TestCase):
+    def test_duz_dal_degistirme_ve_clean_yakalanir(self) -> None:
+        for k in (
+            "git checkout main",
+            "git checkout -",
+            "git checkout -q eski-dal 2>&1 | tail -3",
+            "git checkout motor/kos.py",
+            "git checkout --detach",
+            "git checkout -t origin/x",
+            "git checkout -b yeni main",
+            "git -C /c/x switch main",
+            "git switch -",
+            "git switch -c yeni main",
+            "git switch --orphan bos",
+            "cd x && git clean -d",
+            "git clean -i",
+        ):
+            self.assertIsNotNone(koruma.dal_degistiren(k), k)
+
+    def test_agaci_degistirmeyen_gecer(self) -> None:
+        for k in (
+            "git checkout -b yeni-dal",
+            "git checkout -b yeni-dal 2>&1",
+            "git checkout -b yeni-dal > cikti.txt",
+            "git switch -c yeni-dal",
+            "git switch --help",
+            "git checkout",
+            "git clean -n",
+            "git clean -nd",
+            "git clean --dry-run",
+            "git branch -a",
+            "git show main:motor/kos.py",
+            'git commit -m "git checkout main"',
+        ):
+            self.assertIsNone(koruma.dal_degistiren(k), k)
+
+
+class YarimHatKancaTesti(KasaTesti):
+    def _karar(self, komut: str, surucu: bool = False) -> str | None:
+        with mock.patch.dict(os.environ, {"YH_KOS_SURUCU": "1" if surucu else ""}):
+            c = kanca.git({"tool_name": "Bash", "tool_input": {"command": komut}, "cwd": str(self.kok)})
+        return None if c is None else c["hookSpecificOutput"]["permissionDecision"]
+
+    def test_yarim_hat_yokken_dal_degistirme_serbest(self) -> None:
+        self.assertIsNone(self._karar("git checkout main"))
+        self.assertIsNone(self._karar("git switch main", surucu=True))
+
+    def test_yarim_hatta_kisiye_onay_isciye_red(self) -> None:
+        yarim.kurulum_dugumu(self.ayar)
+        self.assertEqual(self._karar("git checkout main"), "ask")
+        self.assertEqual(self._karar("git switch main", surucu=True), "deny")
+        self.assertEqual(self._karar("git clean -d"), "ask")
+        self.assertEqual(self._karar("git checkout main && git stash"), "deny")
+        self.assertIsNone(self._karar("git status"))
+        olaylar = {k.get("olay") for k in olay.oku(self.ayar.durum_dizini)}
+        self.assertLessEqual({"git_onay", "git_red"}, olaylar)
+
+    def test_harita_okunamazsa_kapi_acilmaz(self) -> None:
+        with mock.patch.object(koruma, "yarim_hatta", side_effect=OSError("bozuk")):
+            self.assertEqual(self._karar("git switch main"), "ask")
 
 
 class HataMetniTesti(unittest.TestCase):
