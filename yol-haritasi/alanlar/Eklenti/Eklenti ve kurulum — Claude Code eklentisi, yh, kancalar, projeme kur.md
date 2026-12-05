@@ -75,12 +75,13 @@ Amaç: Claude Code eklentisi, /yh, kancalar, projeme kur (§12, §22; Y4).
 - [?] **10** Çözüm: Skill önerisi: «ekl-kur» iş türü tekrarlıyor [id:: ekl-kur-10] ^ekl-kur-10
   - oncelik:: P2
   - sorun:: S-0089
-  - soru:: ekl-kur skill dosyası yerine gelmedi (ilk soruda komut panelde görünmedi; 'Kopyaladım' dendi ama hedefte dosya yok). Bana kopyalama izni de verilmedi. PowerShell'de bu tek satırı çalıştır, son çıktı True olmalı: New-Item -ItemType Directory -Force 'C:\Projeler\yol-haritasi\.claude\skills\ekl-kur' | Out-Null; Copy-Item -Force 'C:\Users\USER\AppData\Local\Temp\yh-skill-ekl-kur\SKILL.md' 'C:\Projeler\yol-haritasi\.claude\skills\ekl-kur\SKILL.md'; Test-Path 'C:\Projeler\yol-haritasi\.claude\skills\ekl-kur\SKILL.md'
+  - soru:: ekl-kur skill dosyası yerine gelmedi (ilk soruda komut panelde görünmedi; 'Kopyaladım' dendi ama hedefte dosya yok). Bana kopyalama izni de verilmedi. PowerShell'de bu tek satırı çalıştır, son çıktı True olmalı: New-Item -ItemType Directory -Force 'C:\Projeler\yol-haritasi\.claude\skills\ekl-kur' | Out-Null; Copy-Item -Force 'C:\Users\USER\AppData\Local\Temp\yh-skill-ekl-kur\SKILL.md' 'C:\Projeler\yol-haritasi\.claude\skills\ekl-kur\SKILL.md'; Test-Path 'C:\Projeler\yol-haritasi\.claude\skills\ekl-kur\SKILL.md'; onaylıyor musun?
   - karar:: K-0330
   - secenek:: Çalıştırdım, True gördüm
   - secenek:: Önce taslağı okuyup düzelteyim
   - secenek:: Skill gereksiz, kopyalama
   - oneri:: Çalıştırdım, True gördüm
+  - bulunan:: 1/1
 New-Item -ItemType Directory -Force 'C:\Projeler\yol-haritasi\.claude\skills\ekl-kur' | Out-Null
 Copy-Item -Force 'C:\Users\USER\AppData\Local\Temp\yh-skill-ekl-kur\SKILL.md' 'C:\Projeler\yol-haritasi\.claude\skills\ekl-kur\SKILL.md'
 Test-Path 'C:\Projeler\yol-haritasi\.claude\skills\ekl-kur\SKILL.md'

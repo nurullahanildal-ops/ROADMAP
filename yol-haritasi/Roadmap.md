@@ -3,7 +3,7 @@
 Kod üretir; asıl kaynak alan notları. Kişinin notu bloğun dışına.
 
 <!-- yh:roadmap -->
-**%88 bitti** (916 / 1037) · FAZ %30 · bitiş ~2 gün
+**%88 bitti** (917 / 1038) · FAZ %30 · bitiş ~2 gün
 
 **Kilometre taşları:** FAZ 0 Keşif ve ana plan %30 · FAZ 1 Ortak Git altyapısı %0 · FAZ 2 Laptop katılım kapısı %0 · FAZ 3 Ortak sözleşmeler ve çekirdek %0 · FAZ 4 Ortak beyin ve beceriler %0 · FAZ 5 Bilgi indeksi ve token %0 · FAZ 6 C diski ve fiziksel düzen %0 · FAZ 7 Profesyonel kokpit %0 · FAZ 8 VAREZ tam entegrasyon %0 · FAZ 9 Ortak doğrulama ve teslim %0 · v0.1 Özel yetenek reposu %88 · v1.0 Açık sürüm %75
 
@@ -11,7 +11,7 @@ Kod üretir; asıl kaynak alan notları. Kişinin notu bloğun dışına.
 **Sıradaki:** 2. [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-21|MOT-DVR-21]] · 3. [[Düzen — her madde yerli yerinde#^mot-dzn-6|MOT-DZN-6]] · 4. [[Başlangıç hattı 20 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-161|MOT-BAS-161]]
 **Bekleyen sorular (1):** [[Eklenti ve kurulum — Claude Code eklentisi, yh, kancalar, projeme kur#^ekl-kur-10|EKL-KUR-10]]
 **Açık sorunlar (5):** [[S-0081 yh kos teşhis (dış) Kod hazır, 10 test geçiyor, da|S-0081]] · [[S-0083 Skill önerisi «mot-dzn» iş türü tekrarlıyor|S-0083]] · [[S-0085 Skill önerisi «mot-dvr» iş türü tekrarlıyor|S-0085]] · [[S-0088 yh kos teşhis (bağımlılık) MOT-KOS-119 kodu kendi|S-0088]] · [[S-0089 Skill önerisi «ekl-kur» iş türü tekrarlıyor|S-0089]]
-**Bitiş:** en iyi ~1 gün · olası ~2 gün · kötü ~2 gün · güven orta (922 bitti kaydı, 14 gün)
+**Bitiş:** en iyi ~1 gün · olası ~2 gün · kötü ~2 gün · güven orta (923 bitti kaydı, 14 gün)
 
 ```mermaid
 flowchart TD
@@ -392,6 +392,7 @@ flowchart TD
   - ~~[[Eklenti ve kurulum — Claude Code eklentisi, yh, kancalar, projeme kur#^ekl-kur-4|4 Kod haritası src düzeni: PYTHONPATH kökü altındaki paketlerin içe aktarmaları çözülmüyor (motor/yolharitasi ← tests kenarı yok); son ek eşleşmesi]]~~
   - ❓ [[Eklenti ve kurulum — Claude Code eklentisi, yh, kancalar, projeme kur#^ekl-kur-10|10 Çözüm: Skill önerisi: «ekl-kur» iş türü tekrarlıyor]]
 - ~~[[Eklenti ve kurulum 2 — Claude Code eklentisi ve komutlar kolayca kurulur, güncel kalır|Eklenti ve kurulum (2. parça)]]~~
+- ~~[[Eklenti ve kurulum 3 — Claude Code eklentisi, yh, kancalar, projeme kur|Eklenti ve kurulum (3. parça)]]~~
 
 ### Yayın (son evre)
 
