@@ -1,23 +1,23 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %93 (860 / 916 yaprak) · güncellendi 2026-12-05T07:17:50+03:00
+yol-haritasi · %93 (861 / 916 yaprak) · güncellendi 2026-12-05T07:20:42+03:00
 
-▶ **[[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-15a|MOT-DVR-15a]]** Dinamik iz · sırada
-  Motor › Devralma metodolojisi (2. parça) › 15 › 15a
+▶ **[[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-17a|MOT-DVR-17a]]** Ajan · sırada
+  Motor › Devralma metodolojisi (2. parça) › 17 › 17a
 
 ## Sırada
 
-1. [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-15a|MOT-DVR-15a]] Dinamik iz
-2. [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-17a|MOT-DVR-17a]] Ajan
-3. [[Başlangıç hattı 20 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-155|MOT-BAS-155]] Önlem: Skill önerisi maddesi .claude yazımında kişiye bağlı
-4. [[Plan yürütücü 21 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-119|MOT-KOS-119]] Sürücünün tam test takımı uzak makinede koşsun; ana makinenin işlemcisi ajanlara kalsın
-5. [[Devralma metodolojisi 3 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-20|MOT-DVR-20]] Belirsiz sorgu bulgusu görünür olsun
-6. [[Devralma metodolojisi 3 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-22|MOT-DVR-22]] İş ağacında yeni dosya kanıtı reddediliyor
-7. [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-1b|MOT-DVR-1b]] Araç adayı
-8. [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-4a|MOT-DVR-4a]] Yan etki listesi
-9. [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-5a|MOT-DVR-5a]] Uçtan uca
-10. [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-9a|MOT-DVR-9a]] Kendi ağımız
+1. [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-17a|MOT-DVR-17a]] Ajan
+2. [[Başlangıç hattı 20 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-155|MOT-BAS-155]] Önlem: Skill önerisi maddesi .claude yazımında kişiye bağlı
+3. [[Plan yürütücü 21 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-119|MOT-KOS-119]] Sürücünün tam test takımı uzak makinede koşsun; ana makinenin işlemcisi ajanlara kalsın
+4. [[Devralma metodolojisi 3 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-20|MOT-DVR-20]] Belirsiz sorgu bulgusu görünür olsun
+5. [[Devralma metodolojisi 3 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-22|MOT-DVR-22]] İş ağacında yeni dosya kanıtı reddediliyor
+6. [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-10a|MOT-DVR-10a]] Bitiş bölümü
+7. [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-12a|MOT-DVR-12a]] Kayıt ve gösterim
+8. [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-13a|MOT-DVR-13a]] Profiller
+9. [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-15b|MOT-DVR-15b]] Güvene göre öneri
+10. [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-16a|MOT-DVR-16a]] Tarjan
 
 ## Kişi kararı bekliyor
 
@@ -41,4 +41,4 @@ yol-haritasi · %93 (860 / 916 yaprak) · güncellendi 2026-12-05T07:17:50+03:00
 - [[S-0085 Skill önerisi «mot-dvr» iş türü tekrarlıyor]] (skill)
 - [[S-0086 Tam takım kırık 4 test düştü (54873a2e)]] (hata)
 
-Biten / iptal yaprak: 875
+Biten / iptal yaprak: 876

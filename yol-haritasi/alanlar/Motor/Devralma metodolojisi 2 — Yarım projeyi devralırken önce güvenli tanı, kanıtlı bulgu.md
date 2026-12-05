@@ -59,10 +59,11 @@ kod: MOT-DVR
   - kaynak:: [[F-0071 Devralmada bulgu güveni ve bağımsız denetim]]
   - dosyalar:: motor/yolharitasi/toplama_olu.py, motor/yolharitasi/toplama_oneri.py, motor/yolharitasi/yarim.py, tests/test_toplama_olu.py
   - efor:: sonnet-medium
-  - [ ] **15a** Dinamik iz [id:: mot-dvr-15a] ^mot-dvr-15a
+  - [x] **15a** Dinamik iz [id:: mot-dvr-15a] ^mot-dvr-15a
     - kaynak:: [[F-0071 Devralmada bulgu güveni ve bağımsız denetim]]
     - efor:: sonnet-medium
     - oncelik:: P3
+    - kanit:: test 35/35 (tests.test_toplama_olu, test_toplama_uygula, test_yarim_topla; 2 yeni test); dosya: motor/yolharitasi/toplama_olu.py (dinamik_iz: ad dizgede / yapılandırma-şablonda geçerse iz yazılır, güven 40 düşer). ruff temiz; mypy koşamadı: Uygulama Denetimi engeli os error 4551
   - [ ] **15b** Güvene göre öneri [id:: mot-dvr-15b] [dependsOn:: mot-dvr-15a] ^mot-dvr-15b
     - kaynak:: [[F-0071 Devralmada bulgu güveni ve bağımsız denetim]]
     - sade:: yüksek güven ve izsiz kalem arşivle_sil, öteki sor; TODO hasadına HACK eklenir
