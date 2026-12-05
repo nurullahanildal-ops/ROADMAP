@@ -77,11 +77,15 @@ kod: MOT-DZN
   - kaynak:: [[F-0063 Düzen her madde yerli yerinde (taşıma, sıra, gereklilik)]]
   - dosyalar:: motor/yolharitasi/komutlar.py, motor/yolharitasi/fikir.py, tests/test_tasi_kapi.py
   - efor:: sonnet-medium
-  - [ ] **4a** Yeni maddede yer ve sıra denetimi [id:: mot-dzn-4a] ^mot-dzn-4a
+  - [?] **4a** Yeni maddede yer ve sıra denetimi [id:: mot-dzn-4a] ^mot-dzn-4a
     - kaynak:: [[F-0063 Düzen her madde yerli yerinde (taşıma, sıra, gereklilik)]]
     - efor:: sonnet-medium
     - oncelik:: P3
     - dosyalar:: motor/yolharitasi/komutlar.py, motor/yolharitasi/fikir.py, tests/test_tasi_kapi.py
+    - soru:: MOT-DZN-4a: yer/sıra denetimi fikir yerleştirmede hazır (6 yeni test geçti). 'yh ekle'ye bağlamak ve sonucu ekrana yazmak için dosya listesi dışındaki cli.py değişmeli. Eklensin mi?
+    - secenek:: cli.py bu maddeye eklensin, madde tamamlansın
+    - secenek:: yh ekle bağlantısı ayrı maddeye ayrılsın, 4a yapılan kısımla kapansın
+    - oneri:: cli.py bu maddeye eklensin, madde tamamlansın
 - [ ] **5** Tüm projeler tek tur [id:: mot-dzn-5] [dependsOn:: mot-dzn-2, mot-dzn-3] ^mot-dzn-5
   - kaynak:: [[F-0063 Düzen her madde yerli yerinde (taşıma, sıra, gereklilik)]]
   - dosyalar:: motor/yolharitasi/sorgu.py, skills/yh/reference/sorgula.md, docs/TASARIM.md, commands/

@@ -246,6 +246,11 @@
   "motor/yolharitasi/koruma.py",
   "tests/test_kanit_commit_19.py"
  ],
+ "MOT-DVR-20": [
+  "motor/yolharitasi/kos.py",
+  "motor/yolharitasi/olcum.py",
+  "tests/test_skill_madde_155.py"
+ ],
  "MOT-HRT-45": [
   "motor/yolharitasi/cli.py",
   "motor/yolharitasi/esdongu.py",

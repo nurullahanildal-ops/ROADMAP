@@ -94,7 +94,7 @@ Amaç: İkinci makine (laptop) ya da başka geliştirici GitHub deposunu klonlay
     - efor:: sonnet-medium
     - oncelik:: P3
     - dosyalar:: README.md
-- [ ] **7** yh ekip devral komutu [id:: mot-ekp-7] ^mot-ekp-7
+- [/] **7** yh ekip devral komutu [id:: mot-ekp-7] ^mot-ekp-7
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/cli.py,motor/yolharitasi/ekip.py,tests/test_ekip_sahip.py
   - sade:: Bayat sahipliği devralan komut terminalden çalışır
