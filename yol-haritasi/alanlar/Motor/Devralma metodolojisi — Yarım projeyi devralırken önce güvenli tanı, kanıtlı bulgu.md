@@ -35,7 +35,7 @@ Amaç: Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu, taze a
     - efor:: sonnet-medium
     - oncelik:: P3
     - kanit:: test 63/63 (unittest 10 test_guvenlik_* modülü); ruff temiz; mypy koşamadı (Uygulama Denetimi, os error 4551); yh guvenlik tara artık guvenlik_talimat.tara bulgularını da kaydeder; ana kök kuru taramada talimat bulgusu 0
-- [ ] **3** Komut risk kancası [id:: mot-dvr-3] ^mot-dvr-3
+- [x] **3** Komut risk kancası [id:: mot-dvr-3] ^mot-dvr-3
   - kaynak:: [[F-0068 Devralmada güven sınırı hedef repo talimatı veri, yıkıcı komut onaylı]]
   - dosyalar:: motor/yolharitasi/koruma.py, motor/yolharitasi/kanca.py, tests/test_koruma.py
   - efor:: sonnet-medium
@@ -44,10 +44,11 @@ Amaç: Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu, taze a
     - efor:: sonnet-medium
     - oncelik:: P2
     - kanit:: test 62/62 (unittest koruma, koruma_commit_kurali_128, is_birlestir_71a, tarayici_korumasi_115, dis_eylem_1b, dis_eylem_1c); ruff temiz; mypy koşamadı (Uygulama Denetimi, os error 4551); yarım hatta düz checkout/switch/clean elle sohbette ask, işçide deny; TASARIM güncellenmedi (madde dosyaları dışı)
-  - [ ] **3b** DB ve üretim [id:: mot-dvr-3b] [dependsOn:: mot-dvr-3a] ^mot-dvr-3b
+  - [x] **3b** DB ve üretim [id:: mot-dvr-3b] [dependsOn:: mot-dvr-3a] ^mot-dvr-3b
     - kaynak:: [[F-0068 Devralmada güven sınırı hedef repo talimatı veri, yıkıcı komut onaylı]]
     - efor:: sonnet-medium
     - oncelik:: P3
+    - kanit:: koruma.veri_riskleri + kanca.git: DB yıkıcı / üretim işaretli komut işçide dış eylem kapısında tek onaylı, yarım hatta sohbette ask; tests/test_koruma.py VeriRiskiTesti + VeriKancaTesti; koruma/kanca içe aktaran 28 test dosyası 430 test OK, ruff biçim düzeltmesi sonrası test_koruma+test_dis_eylem_1b+test_kanca 49 OK; uvx ruff check . temiz; mypy (python -m) 154 dosya temiz; commit yok, tam takım sürücüde
 - [ ] **4** Taban yan etki incelemesi [id:: mot-dvr-4] ^mot-dvr-4
   - kaynak:: [[F-0068 Devralmada güven sınırı hedef repo talimatı veri, yıkıcı komut onaylı]]
   - dosyalar:: motor/yolharitasi/taban.py, tests/test_taban.py
