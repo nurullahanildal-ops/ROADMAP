@@ -172,7 +172,6 @@ class Denetim:
     rotalar: list[tuple[str, int, str, str]]  # (dosya, satır, yöntem, yol)
     katmanlar: dict[str, list[str]]  # katman → dosyalar
     bulgular: list[Bulgu]
-    kaynak: str  # kod haritası kaynağı
     taranan: int
     envanter: dict[str, Any] = field(default_factory=dict)  # katman.envanter (MOT-DVR-7a)
     vt: dict[str, Any] = field(default_factory=dict)  # katman.veritabani; boş = veritabanı yok (MOT-DVR-7c)
@@ -639,7 +638,7 @@ def denetle(ayar: Ayar) -> Denetim:
     for x in b:
         x.anahtar = x.anahtar or _anahtar(x.konu, re.sub(r"\d+", "", x.baslik))  # sayılar değişse de anahtar aynı
     env = envanter(kok, [g for g in mevcut if g not in test_kumesi], set(CATI) | set(ORM) | ARAYUZ_CATI)
-    return Denetim(backend, belirtiler, cati, orm, rotalar, katmanlar, b, str(kh.get("kaynak", "")), len(kod), env, vtb)
+    return Denetim(backend, belirtiler, cati, orm, rotalar, katmanlar, b, len(kod), env, vtb)
 
 
 def cevap(d: Denetim, konu: str) -> str:
@@ -696,8 +695,6 @@ def metin(d: Denetim, yazildi: dict[str, Any] | None = None) -> str:
             + (" · " + " · ".join(d.belirtiler) if d.belirtiler else "")
             + "; hata, test, gizli bilgi, SQL yine tarandı"
         )
-    if d.kaynak == "graphify":
-        st.append("Kod haritası graphify-out'tan: katman içe aktarma yönleri sayılmadı")
     st.append(f"Taranan kod dosyası: {d.taranan}")
     if d.envanter:
         st += ["", *envanter_satirlari(d.envanter)]
