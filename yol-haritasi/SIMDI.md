@@ -1,7 +1,7 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %95 (875 / 918 yaprak) · güncellendi 2026-12-05T08:04:39+03:00
+yol-haritasi · %95 (876 / 918 yaprak) · güncellendi 2026-12-05T08:08:00+03:00
 
 ▶ **[[Çok proje 2#^mot-prj-13|MOT-PRJ-13]]** yh proje tara / ekle komutlarını belgele (TASARIM §14, skill kural 11, komut listesi) · yapılıyor
   Motor › Çok proje (2. parça) › 13
@@ -47,4 +47,4 @@ yol-haritasi · %95 (875 / 918 yaprak) · güncellendi 2026-12-05T08:04:39+03:00
 - [[S-0086 Tam takım kırık 4 test düştü (54873a2e)]] (hata)
 - [[S-0088 yh kos teşhis (bağımlılık) MOT-KOS-119 kodu kendi]] (engel)
 
-Biten / iptal yaprak: 890
+Biten / iptal yaprak: 891

@@ -69,7 +69,7 @@ Amaç: Claude Code eklentisi ve komutlar kolayca kurulur, güncel kalır.
     - efor:: sonnet-medium
     - oncelik:: P3
     - dosyalar:: motor/yolharitasi/surum.py, motor/yolharitasi/cli.py, tests/test_guncelle.py
-- [ ] **9** Her projede uyarı [id:: ekl-kur-9] [dependsOn:: ekl-kur-7] ^ekl-kur-9
+- [x] **9** Her projede uyarı [id:: ekl-kur-9] [dependsOn:: ekl-kur-7] ^ekl-kur-9
   - kaynak:: [[F-0066 Sürüm kontrolü ve tek komutla güncelleme (yh surum yh guncelle)]]
   - dosyalar:: motor/yolharitasi/kanca.py, eklenti/yh-harita/extension.js, tests/test_surum_kanca.py, tests/test_eklenti_surum.py
   - efor:: sonnet-medium
@@ -80,8 +80,9 @@ Amaç: Claude Code eklentisi ve komutlar kolayca kurulur, güncel kalır.
     - oncelik:: P3
     - dosyalar:: motor/yolharitasi/kanca.py, motor/yolharitasi/surum.py, tests/test_surum_kanca.py, motor/yolharitasi/kos.py, motor/yolharitasi/yuva.py, tests/test_kos_canli_yuva.py
     - kanit:: tests/test_surum_kanca.py + paket test listesi + test_surum: 424 test OK (1 atlandı); ruff düzeltmesi sonrası test_surum_kanca/test_surum/test_kanca/test_kanca_karsilama 32 OK, uvx ruff check . temiz. mypy KOŞULAMADI: uvx mypy Uygulama Denetimi'ne takıldı (os error 4551). Canlı kanca çıktısıyla satır görülmedi; satır birim testle doğrulandı.
-  - [ ] **9b** Eklenti [id:: ekl-kur-9b] [dependsOn:: ekl-kur-9a] ^ekl-kur-9b
+  - [x] **9b** Eklenti [id:: ekl-kur-9b] [dependsOn:: ekl-kur-9a] ^ekl-kur-9b
     - kaynak:: [[F-0066 Sürüm kontrolü ve tek komutla güncelleme (yh surum yh guncelle)]]
     - efor:: sonnet-medium
     - oncelik:: P3
     - dosyalar:: eklenti/yh-harita/extension.js, tests/test_eklenti_surum.py
+    - kanit:: eklenti/yh-harita/extension.js: durum çubuğu ve kenar paneli yh surum --json gösterir, Güncelle yh guncelle çalıştırır. paket test listesi + tests/test_eklenti_surum.py: 251 test OK; sonra noqa eklenip test_eklenti_surum/tazelik/harita_durum/sonbak/vsix yeniden koşuldu; ruff temiz. mypy KOŞULAMADI (uvx Uygulama Denetimi, os error 4551; Python motor kodu değişmedi). Gerçek VS Code'da denenmedi (sahte vscode + node). yh guncelle bu dalda yok: EKL-KUR-8A birleşince çalışır.
