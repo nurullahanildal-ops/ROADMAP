@@ -20,7 +20,7 @@ Amaç: Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu, taze a
     - kaynak:: [[F-0068 Devralmada güven sınırı hedef repo talimatı veri, yıkıcı komut onaylı]]
     - efor:: sonnet-medium
     - oncelik:: P3
-- [ ] **2** Talimat enjeksiyonu taraması [id:: mot-dvr-2] ^mot-dvr-2
+- [x] **2** Talimat enjeksiyonu taraması [id:: mot-dvr-2] ^mot-dvr-2
   - kaynak:: [[F-0068 Devralmada güven sınırı hedef repo talimatı veri, yıkıcı komut onaylı]]
   - dosyalar:: motor/yolharitasi/guvenlik_talimat.py, motor/yolharitasi/guvenlik.py, tests/test_guvenlik_talimat.py
   - efor:: sonnet-medium
@@ -30,10 +30,11 @@ Amaç: Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu, taze a
     - oncelik:: P2
     - kanit:: test 15/15 (unittest guvenlik_talimat + guvenlik_tara); ruff temiz; iş ağacının kendisi ve ana kök tarandı, 0 bulgu; yeni modül guvenlik_talimat ve testi iş ağacı yh/is/MOT-DVR-2A içinde, henüz commit'siz; mypy koşamadı (Uygulama Denetimi uvx mypy'yi engelledi, os error 4551); tarama adımına bağlama 2b
     - bulunan:: 0/1
-  - [ ] **2b** Tarama adımına bağla [id:: mot-dvr-2b] [dependsOn:: mot-dvr-2a] ^mot-dvr-2b
+  - [x] **2b** Tarama adımına bağla [id:: mot-dvr-2b] [dependsOn:: mot-dvr-2a] ^mot-dvr-2b
     - kaynak:: [[F-0068 Devralmada güven sınırı hedef repo talimatı veri, yıkıcı komut onaylı]]
     - efor:: sonnet-medium
     - oncelik:: P3
+    - kanit:: test 63/63 (unittest 10 test_guvenlik_* modülü); ruff temiz; mypy koşamadı (Uygulama Denetimi, os error 4551); yh guvenlik tara artık guvenlik_talimat.tara bulgularını da kaydeder; ana kök kuru taramada talimat bulgusu 0
 - [ ] **3** Komut risk kancası [id:: mot-dvr-3] ^mot-dvr-3
   - kaynak:: [[F-0068 Devralmada güven sınırı hedef repo talimatı veri, yıkıcı komut onaylı]]
   - dosyalar:: motor/yolharitasi/koruma.py, motor/yolharitasi/kanca.py, tests/test_koruma.py
