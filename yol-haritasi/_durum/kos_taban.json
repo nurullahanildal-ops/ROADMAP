@@ -809,14 +809,6 @@
 "yol-haritasi/alanlar/Motor/Başlangıç hattı 20 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak.md": "b2a42e0e2602dbdfee30f7fa44f850fa641e985a",
 "yol-haritasi/alanlar/Motor/Plan yürütücü 20 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma.md": "8a1ae713e9e69afdeb0b0f83095954997fbe99a4"
 },
-"mot-prj-14": {
-"yol-haritasi/SIMDI.md": "e5a31a48fdef0de51aa28dfed9f5bfacc820589c",
-"yol-haritasi/_durum/Harita.html": "e69cb7bde56d1de1a30f9c762d353c6af6795802",
-"yol-haritasi/_durum/dosya_ajan.json": "ce3200be6e4205bcedd2803e4a29dbe1da3ada94",
-"yol-haritasi/_durum/dosya_tahmin.json": "432f4e36eb41df19439a38800d02f02c635c97f4",
-"yol-haritasi/_durum/olaylar.jsonl": "2e7cc289807e0cd89398903535522121271ece38",
-"yol-haritasi/alanlar/Motor/Çok proje.md": "8bc31288c60dcee2f8a396e0490b4bfdd760115b"
-},
 "mot-prj-9": {
 "yol-haritasi/00 Proje Tanıtımı.md": "c0b43e143a270b36ff01ebca01a15714dd0a6d8c",
 "yol-haritasi/Roadmap.md": "6a489a9d3fe017406911a149e4480f6eed5d7e5c",
@@ -824,5 +816,16 @@
 "yol-haritasi/_durum/Harita.html": "0ab0b0a0af9f460ef1ce3a08fbecb35f34a92028",
 "yol-haritasi/_durum/olaylar.jsonl": "13e88892fd81c63b404eab1805ceb45d1b914b11",
 "yol-haritasi/alanlar/Motor/Çok proje 2.md": "1cc6ebf7b7b4eef8c854697e659b97e695b45543"
+},
+"mot-bas-158": {
+"yol-haritasi/00 Proje Tanıtımı.md": "c0b43e143a270b36ff01ebca01a15714dd0a6d8c",
+"yol-haritasi/Bitiş.md": "2df2bf75d23e13c29b504bb9892a192db288074e",
+"yol-haritasi/Roadmap.md": "434d647579c21634cb5574b6f088d4ba0c4ec09e",
+"yol-haritasi/SIMDI.md": "e15cba692d93ef550605fd2380ba5811f5b19516",
+"yol-haritasi/_durum/Harita.html": "16b54da97443ddae4fe852e4b56c3a7d0ba6d2ac",
+"yol-haritasi/_durum/olaylar.jsonl": "5dc51d84d9bf804652e6a7b4d6b3adbc8b10437c",
+"yol-haritasi/alanlar/Motor/Başlangıç hattı 20 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak.md": "bdd816166c5cc0b81bddc2592b2554aa67394bab",
+"yol-haritasi/hafiza/00_INDEX.md": "bf726b3ca8cafdace8873393bbba155eb2843955",
+"yol-haritasi/hafiza/Koşu yazma sınırı ana kökteki yabancı değişikliği maddeye ya.md": "?e6547c2b9b2d2a018fe0ed5be1afb0859285dd88"
 }
 }
