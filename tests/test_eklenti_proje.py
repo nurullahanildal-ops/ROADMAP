@@ -9,6 +9,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from yolharitasi import harita_sayfa
 from yolharitasi.dosya import gecici_sil
 
 KOK = Path(__file__).resolve().parent.parent
@@ -59,6 +60,24 @@ setTimeout(()=>{console.log(JSON.stringify({komutlar,kosu,soru}));},80);
 """
 
 
+class HaritaSayfasiMotorlar(unittest.TestCase):
+    """Harita.html yedeğinde salt okunur Motorlar bölümü (MOT-PRJ-8)."""
+
+    def test_bolum_cizilir(self) -> None:
+        yol = str(Path(tempfile.gettempdir()) / "m" / "Roadmap.md")
+        s = harita_sayfa.html({"motorlar": [{**LISTE[0], "harita": yol}, LISTE[1]]})
+        b = s[s.index('<div id="motorlar">') : s.index('<div id="cekmece">')]
+        for parca in ("<h3>Motorlar</h3>", "<b>Modelleyici</b> %42", 'value="42"', "sıradaki MOD-A-1 Göz &lt;kenarı&gt;",
+                      "1 yarım", "2 soru", "yh kurulu değil (/yh-kur)", f'href="{Path(yol).as_uri()}"'):
+            self.assertIn(parca, b)
+        self.assertNotIn("<kenarı>", b)
+        self.assertNotIn("<button", b, "salt okunur")
+
+    def test_motor_yoksa_iz_yok(self) -> None:
+        for veri in ({}, {"motorlar": []}):
+            self.assertNotIn('<div id="motorlar">', harita_sayfa.html(veri))
+
+
 @unittest.skipUnless(NODE, "node yok")
 class EklentiProje(unittest.TestCase):
     def setUp(self) -> None:
@@ -81,6 +100,16 @@ class EklentiProje(unittest.TestCase):
     def test_bos_liste_bolum_yok(self) -> None:
         out = node("const e=require(process.argv[1]);console.log(JSON.stringify([e.kenarProjeler([]),e.kenarProjeler(null)]))", str(EXT))
         self.assertEqual(json.loads(out), ["", ""])
+
+    def test_panel_motorlar_bolumu(self) -> None:
+        kod = ("const e=require(process.argv[1]);const l=JSON.parse(process.argv[2]);"
+               "console.log(JSON.stringify([e.motorBolumu(l),e.sayfa({motorlar:l},{nonce:'N'}),e.sayfa({motorlar:[]}),e.motorBolumu(null)]))")
+        bolum, dolu, bos, yok = json.loads(node(kod, str(EXT), json.dumps(LISTE, ensure_ascii=False)))
+        self.assertEqual(bolum, harita_sayfa.motorlar_html(LISTE), "panel ile Harita.html aynı bölümü çizer")
+        self.assertIn('<div id="motorlar">' + bolum + "</div>", dolu)
+        self.assertIn('<script nonce="N">window.addEventListener', dolu)
+        self.assertNotIn('<div id="motorlar">', bos)
+        self.assertEqual(yok, "")
 
     def test_motor_yoksa_komut_calismaz(self) -> None:
         for ayar in (None, 'ad = "tek"\n', '# [[motor]] yorum\n'):
