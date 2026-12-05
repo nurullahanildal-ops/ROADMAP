@@ -44,7 +44,7 @@ class AracZinciriTesti(KasaTesti):
         (self.kok / "CLAUDE.md").write_text("# Örnek\n\nBlender eklentisi kullanılır.\n", encoding="utf-8", newline="\n")
         ayar = arac_uygula.ayar_yolu(self.kok)
         ayar.parent.mkdir(parents=True, exist_ok=True)
-        # blender: yazıda anılıyor → gerekli; postgres: tablo tanır, profil gerektirmez, kullanılmamış → kapat;
+        # blender: yazıda anılıyor → yalnız aday (MOT-DVR-1b); postgres: tablo tanır, profil gerektirmez, kullanılmamış → kapat;
         # bilinmez: tablo tanımıyor → belirsiz → koru
         eklenti = {"blender@x": True, "postgres@y": True, "bilinmez@z": True}
         ayar.write_text(json.dumps({"enabledPlugins": eklenti}), encoding="utf-8")
@@ -74,7 +74,8 @@ class AracZinciriTesti(KasaTesti):
         self.assertEqual([a.ad for a in r["kapat"]], ["postgres@y"])
         self.assertEqual(r["koru"], [("eklenti", "blender@x"), ("eklenti", "bilinmez@z")])
         nedenler = {k.kalem.ad: k.neden for k in r["kararlar"]}
-        self.assertIn("proje gerektiriyor", nedenler["blender@x"])
+        self.assertIn(arac.ADAY_NOTU, nedenler["blender@x"])
+        self.assertEqual(r["aday"], [("eklenti", "blender@x")])
         self.assertIn("belirsiz", nedenler["bilinmez@z"])
         ekle = [(t, a) for t, a, _ in r["ekle"]]
         self.assertIn(("mcp", "playwright"), ekle)
@@ -101,8 +102,8 @@ class AracZinciriTesti(KasaTesti):
         self.assertIn(".mcp.json", m)
         self.assertIn(".claude/skills/<ad>/SKILL.md", m)
         eklenti = next(s for s in satir if s.startswith("- eklenti:"))
-        self.assertIn("gerekli (blender@x)", eklenti)
-        self.assertIn("1 belirsiz", eklenti)
+        self.assertIn("2 belirsiz", eklenti)
+        self.assertIn("gerekli sayılmaz): eklenti blender@x", m)
         self.assertIn("kapat eklenti postgres@y (proje gerektirmiyor ve hiç kullanılmamış)", eklenti)
         self.assertIn("1. eklenti postgres@y", m)
 
@@ -145,7 +146,7 @@ class AracZinciriTesti(KasaTesti):
         soru = self.yh("yarim", "tur")
         self.assertIn("araç önerileri", soru)
         soru = str(self.tur().deger("soru"))
-        for parca in ("postgres@y", "profil: dil", "playwright", "gerekli (blender@x)"):
+        for parca in ("postgres@y", "profil: dil", "playwright", "gerekli sayılmaz): eklenti blender@x"):
             self.assertIn(parca, soru)
 
     def test_onaysiz_ayara_yazilmaz_onayla_yazilir_yedekli(self) -> None:
@@ -162,7 +163,8 @@ class AracZinciriTesti(KasaTesti):
         self.assertEqual(zincir.onay_bekleyenler(self.ayar), [])
 
     def test_kapat_yoksa_kisiye_sorulmaz(self) -> None:
-        (self.kok / "CLAUDE.md").write_text("blender ve postgres kullanılır\n", encoding="utf-8", newline="\n")
+        ayar = arac_uygula.ayar_yolu(self.kok)
+        ayar.write_text(json.dumps({"enabledPlugins": {"bilinmez@z": True}}), encoding="utf-8")
         cikti = self.yh("arac", "denetle", "--tur")
         self.assertIn("kişi onayı gerekmez", cikti)
         self.assertIn("profil: dil", cikti)
