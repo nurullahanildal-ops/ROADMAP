@@ -19,6 +19,7 @@ from .harita import Harita
 SINIR = 4096  # bayt (UTF-8)
 YUK_SAYISI = 8
 ONEMLER = ("KRİTİK", "YÜKSEK", "ORTA", "DÜŞÜK")
+GUVEN_ESIGI = 80  # MOT-DVR-14a: altındaki ajan bulgusu sorun açmaz, belirsiz listesine gider
 MERCEKLER = {
     "amac": "Amaç ↔ karar: karar ya da madde proje amacına hizmet ediyor mu? Amaçla çelişen ya da amaca bağlanmayan var mı?",
     "on-olum": "Ön-ölüm: proje 6 ay sonra battı. Bu kararlardan hangisi en olası sebep? Neden?",
@@ -138,7 +139,9 @@ def ajan_istemi(paket_metni: str) -> str:
         "Sen bağımsız bir denetçisin. Yalnız aşağıdaki paketi bil; projeyi sana savunan yok.\n"
         "Üç mercekle (amac, on-olum, varsayim) yanlış kararı ve yanıltıcı belgeyi ara. Dosya yazma, soru sorma.\n"
         'Çıktı yalnız JSON liste: [{"mercek": "...", "onem": "KRİTİK|YÜKSEK|ORTA|DÜŞÜK", "ozet": "...", '
-        '"kanit": "dosya:satır", "oneri": "..."}]. Kanıtı (dosya:satır) olmayan bulgu atılır. Bulgu yoksa [].\n\n' + paket_metni
+        '"kanit": "dosya:satır", "oneri": "...", "guven": 0}]. Kanıtı (dosya:satır) olmayan bulgu atılır. Bulgu yoksa [].\n'
+        f"guven: bulgunun gerçek olduğuna güvenin, 0–100 sayı; {GUVEN_ESIGI} altı sorun açmaz, belirsiz listesine gider.\n\n"
+        + paket_metni
     )
 
 
@@ -215,14 +218,50 @@ def suz(ayar: Ayar, ham: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], li
     return kabul, dusen
 
 
+def guvenli_mi(b: dict[str, Any]) -> bool:
+    """`guven` 0–100 ve eşik üstü. Alan hiç yoksa geçer (eski çıktı, teşhis bulgusu); okunamayan değer geçmez."""
+    if "guven" not in b:
+        return True
+    g = b["guven"]
+    return isinstance(g, int | float) and not isinstance(g, bool) and GUVEN_ESIGI <= g <= 100
+
+
+def _belirsiz_yaz(ayar: Ayar, kabul: list[dict[str, Any]], belirsiz: list[dict[str, Any]]) -> None:
+    """`_durum/sorgu.json` `belirsiz` listesi: tekil ekle; sonradan güvenle kabul edilen listeden çıkar."""
+    from . import sorgu  # tembel: sorgu bu modülü içe alır
+    from .sorgu_uygula import bulgu_no
+
+    veri = sorgu.oku(ayar)
+    eski = veri.get("belirsiz", [])
+    atla = {bulgu_no(b) for b in kabul}
+    liste = [b for no, b in {bulgu_no(b): b for b in [*eski, *belirsiz]}.items() if no not in atla]
+    if liste != eski:
+        veri["belirsiz"] = liste
+        sorgu.yaz(ayar, veri)
+
+
 def incele(ayar: Ayar, ham: list[dict[str, Any]], ikinci_tur: list[dict[str, Any]] | None = None) -> dict[str, Any]:
-    """Ajan bulgularını süz. Süzülmüş sıfır bulgu ve ikinci tur verilmemişse `yeniden_bak` işareti döner (bir kez)."""
-    kabul, dusen = suz(ayar, ham)
+    """Ajan bulgularını süz. Güveni eşik altı olan kabul edilmez, `belirsiz` listesine yazılır. Süzülmüş sıfır bulgu
+    (belirsiz de yok) ve ikinci tur verilmemişse `yeniden_bak` işareti döner (bir kez)."""
+
+    def ayir(liste: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], list[dict[str, Any]], list[tuple[dict[str, Any], str]]]:
+        gecen, d = suz(ayar, liste)
+        return [b for b in gecen if guvenli_mi(b)], [b for b in gecen if not guvenli_mi(b)], d
+
+    kabul, belirsiz, dusen = ayir(ham)
     yeniden = False
     if not kabul:
         if ikinci_tur is None:
-            yeniden = True
+            yeniden = not belirsiz
         else:
-            kabul, d2 = suz(ayar, ikinci_tur)
+            kabul, b2, d2 = ayir(ikinci_tur)
+            belirsiz += b2
             dusen += d2
-    return {"bulgular": kabul, "dusen": [{"ozet": b.get("ozet", ""), "neden": n} for b, n in dusen], "yeniden_bak": yeniden}
+    _belirsiz_yaz(ayar, kabul, belirsiz)
+    dusen += [(b, f"güven {b.get('guven')} (eşik {GUVEN_ESIGI}): belirsiz listesine") for b in belirsiz]
+    return {
+        "bulgular": kabul,
+        "belirsiz": belirsiz,
+        "dusen": [{"ozet": b.get("ozet", ""), "neden": n} for b, n in dusen],
+        "yeniden_bak": yeniden,
+    }
