@@ -146,6 +146,19 @@ def mimari_bulgulari(ayar: Ayar) -> list[Bulgu]:
                 anahtar=_anahtar(f"dongu-{'-'.join(sorted((x, y)))}"),
             )
         )
+    # MOT-DVR-29: dosya düzeyi döngü; anahtar grubun ilk modülüne bağlı (en kısa yol değişse de madde yinelenmez)
+    for yol, boy, kanit in o.modul_donguleri[: mimari.DONGU_SINIR]:
+        grup = f" (grupta {boy} modül)" if boy > len(yol) - 1 else ""
+        ozet = hashlib.sha1(yol[0].encode("utf-8")).hexdigest()[:8]
+        b.append(
+            Bulgu(
+                f"Modül döngüsü: {' → '.join(yol)}{grup}",
+                "içe aktarmayı tek yöne çevir: ortak parçayı ayrı modüle al ya da arayüzle kır"
+                + (f" (içe aktarma: {kanit})" if kanit else ""),
+                list(dict.fromkeys(yol)),
+                anahtar=_anahtar(f"modul-dongu-{ozet}-{yol[0]}"),
+            )
+        )
     merkez = {g for g, _, _ in o.merkez}
     for g, s in o.buyuk:
         if g in merkez:

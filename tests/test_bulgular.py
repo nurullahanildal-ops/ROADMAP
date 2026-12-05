@@ -192,6 +192,25 @@ class BulgularTesti(KasaTesti):
         self.assertIn("0 onay", cikti)
         self.assertTrue(all(m.kutu == "-" for m in self.denetim_maddeleri() if m.deger("kisi") == "karar" and m.id != km.id))
 
+    def test_modul_dongusu_bulgu_olur(self) -> None:
+        """MOT-DVR-29: aynı daldaki dosya döngüsü küçük iş adayı; ikinci uygulamada yinelenmez."""
+        self.yaz("README.md", "# x\n")
+        self.yaz("paket/__init__.py", "")
+        self.yaz("paket/a.py", "from paket import b\n")
+        self.yaz("paket/b.py", "from paket import a\n")
+        ad = "Modül döngüsü: paket/a.py → paket/b.py → paket/a.py"
+        b = next(x for x in bulgular.mimari_bulgulari(self.ayar) if x.baslik == ad)
+        self.assertEqual(b.dosyalar, ["paket/a.py", "paket/b.py"])
+        self.assertIn("içe aktarma: paket/a.py:1", b.oneri)
+        t = next(x for x in bulgular.taslak(self.ayar, "be-ses-2") if x["baslik"] == ad)
+        self.assertEqual((t["kaynak"], t["tur"], t["var"]), ("mimari", "küçük", False))
+        bulgular.uygula(self.ayar, "be-ses-2")
+        bulgular.uygula(self.ayar, "be-ses-2")
+        m = [x for x in self.denetim_maddeleri() if x.baslik == ad]
+        self.assertEqual(len(m), 1)
+        self.assertIsNone(m[0].deger("kisi"))
+        self.assertIn("paket/a.py:1", m[0].deger("not"))
+
     def test_yapi_ve_backend_uygula_ortak_olcut(self) -> None:
         """Tek başına `yh yarim yapi --uygula` da aynı ölçütü kullanır (iki alana dokunan küçük bulgu büyür)."""
         self.yaz("test/test_a.py", "def test_a():\n    pass\n")
