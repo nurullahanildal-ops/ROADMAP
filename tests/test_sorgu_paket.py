@@ -4,7 +4,7 @@ import json
 import unittest
 
 from tests.ornek import KasaTesti
-from yolharitasi import bilgi, sorgu_paket
+from yolharitasi import bilgi, sorgu, sorgu_paket
 
 
 class SorguPaketTesti(KasaTesti):
@@ -89,6 +89,34 @@ class SorguPaketTesti(KasaTesti):
         self.assertEqual(len(r["dusen"]), 5)
         self.assertFalse(r["yeniden_bak"])
 
+    def test_dusuk_guven_sorun_acmaz_belirsize_gider(self) -> None:
+        kanit = "yol-haritasi/alanlar/Backend-Çekirdek/Ses yolu.md:3"
+        taban = {"mercek": "amac", "onem": "KRİTİK", "kanit": kanit}
+        ham = [
+            {**taban, "ozet": "sağlam", "guven": 80},
+            {**taban, "ozet": "zayıf", "guven": 79},
+            {**taban, "ozet": "okunmaz", "guven": "çok"},
+            {**taban, "ozet": "taşkın", "guven": 140},
+        ]
+        metin = sorgu.bulgu_kaydet(self.ayar, json.dumps(ham))
+        veri = sorgu.oku(self.ayar)
+        self.assertEqual([b["ozet"] for b in veri["bulgular"]], ["sağlam"])
+        self.assertEqual([b["ozet"] for b in veri["belirsiz"]], ["zayıf", "okunmaz", "taşkın"])
+        self.assertEqual([b["ozet"] for b in sorgu.kritik_acik(self.ayar)], ["sağlam"])
+        self.assertIn("belirsiz listesine", metin)
+
+    def test_belirsiz_tekil_ve_guvenle_gelince_cikar(self) -> None:
+        kanit = "yol-haritasi/alanlar/Backend-Çekirdek/Ses yolu.md:3"
+        zayif = {"mercek": "amac", "onem": "KRİTİK", "ozet": "zayıf", "kanit": kanit, "guven": 40}
+        r = sorgu_paket.incele(self.ayar, [zayif])
+        self.assertFalse(r["yeniden_bak"])
+        sorgu_paket.incele(self.ayar, [zayif])
+        self.assertEqual(len(sorgu.oku(self.ayar)["belirsiz"]), 1)
+        self.assertEqual(sorgu.kritik_acik(self.ayar), [])
+        sorgu.bulgu_kaydet(self.ayar, json.dumps([{**zayif, "guven": 95}]))
+        veri = sorgu.oku(self.ayar)
+        self.assertEqual((len(veri["bulgular"]), veri["belirsiz"]), (1, []))
+
     def test_sifir_bulguda_bir_kez_yeniden_bak(self) -> None:
         r = sorgu_paket.incele(self.ayar, [])
         self.assertTrue(r["yeniden_bak"])
@@ -105,6 +133,7 @@ class SorguPaketTesti(KasaTesti):
         i = sorgu_paket.ajan_istemi("PAKET")
         self.assertIn("PAKET", i)
         self.assertIn("dosya:satır", i)
+        self.assertIn('"guven"', i)
 
 
 if __name__ == "__main__":
