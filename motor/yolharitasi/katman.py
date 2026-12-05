@@ -414,6 +414,88 @@ def envanter(kok: Path, dosyalar: list[str], catilar: set[str]) -> dict[str, Any
     }
 
 
+# --- işletim riski (MOT-DVR-7b, F-0069) ---
+
+LOG_KUTUPHANE = ("structlog", "loguru", "winston", "pino", "bunyan", "log4js", "morgan", "serilog", "tracing")
+LOG_KOD = re.compile(
+    r"""(?m)^\s*(?:import\s+logging\b|from\s+logging\b|use\s+(?:log|tracing)::)|\blogging\.getLogger\(|"log/slog\""""
+)
+IZLEME_KUTUPHANE = (
+    "sentry",
+    "@sentry/",
+    "rollbar",
+    "bugsnag",
+    "@bugsnag/",
+    "honeybadger",
+    "ddtrace",
+    "dd-trace",
+    "newrelic",
+    "opentelemetry",
+    "@opentelemetry/",
+    "elastic-apm",
+)
+CI_DOSYA = (
+    ".gitlab-ci.yml",
+    "azure-pipelines.yml",
+    "bitbucket-pipelines.yml",
+    "Jenkinsfile",
+    ".drone.yml",
+    ".woodpecker.yml",
+    ".circleci/config.yml",
+)
+DEPLOY_YOL = re.compile(
+    r"(?i)(^|/)(Dockerfile|(docker-)?compose[\w.-]*\.ya?ml|Procfile|fly\.toml|vercel\.json|netlify\.toml|render\.yaml|"
+    r"serverless\.ya?ml|app\.yaml|[^/]*deploy[^/]*\.(sh|ps1|py|js|ts|ya?ml))$|(^|/)(k8s|kubernetes|helm)/|\.tf$"
+)
+BETIK_UZANTI = r"[^/]*\.(sh|ps1|py|js|ts|sql|bat|cmd|ya?ml|md)$"
+GERI_AD = re.compile(r"(?i)(^|/)[^/]*(rollback|geri[_-]?al)" + BETIK_UZANTI)
+YEDEK_AD = re.compile(r"(?i)(^|/)[^/]*(backup|restore|yedek|pg_dump)" + BETIK_UZANTI)
+GERI_BASLIK = re.compile(r"(?im)^#{1,6}[^\n]*(rollback|roll back|geri al)")
+YEDEK_BASLIK = re.compile(r"(?im)^#{1,6}[^\n]*(backup|restore|yedek)")
+
+
+def isletim(kok: Path, dosyalar: list[str], kod: list[str], etiketler: list[str] | None) -> dict[str, str]:
+    """İşletim izleri, salt okuma: ad → ilk kanıt (dosya, bağımlılık, etiket); boş = iz yok. `dosyalar`: köke göreli
+    proje dosyaları; `kod`: log çağrısı aranacak kaynaklar; `etiketler`: git etiketleri, None = git yok (aranmaz)."""
+    bagimli = [(ad, g) for g, ad, _ in _bildirilen_surumler(kok, dosyalar)]
+
+    def kutuphane(adlar: tuple[str, ...]) -> str:
+        for ad, g in bagimli:
+            if any(ad == a or ad.startswith(a if a.endswith("/") else a + "-") for a in adlar):
+                return f"{ad} ({g})"
+        return ""
+
+    def yol(desen: re.Pattern[str]) -> str:
+        return next((g for g in dosyalar if desen.search(g)), "")
+
+    def baslik(desen: re.Pattern[str]) -> str:
+        return next((g for g in dosyalar if g.lower().endswith(".md") and desen.search(_metin(kok / g))), "")
+
+    # nokta klasörleri proje dosyası listesine girmez: CI doğrudan diskten
+    akislar = sorted(p.relative_to(kok).as_posix() for p in kok.glob(".github/workflows/*.y*ml"))
+    ci = next(iter(akislar), "") or next((d for d in CI_DOSYA if (kok / d).is_file()), "")
+    betik = ""
+    for g in dosyalar:
+        if Path(g).name == "package.json":
+            s = _oku_json(kok / g).get("scripts")
+            if isinstance(s, dict) and any(str(a).startswith("deploy") for a in s):
+                betik = f"{g} scripts.deploy"
+                break
+    deploy = yol(DEPLOY_YOL) or betik or next((a for a in akislar if re.search(r"(?i)deploy|release", Path(a).name)), "")
+    geri = yol(GERI_AD) or baslik(GERI_BASLIK) or next((a for a in akislar if "rollback" in _metin(kok / a).lower()), "")
+    sonuc = {
+        "log": kutuphane(LOG_KUTUPHANE) or next((g for g in kod if LOG_KOD.search(_metin(kok / g))), ""),
+        "hata izleme": kutuphane(IZLEME_KUTUPHANE),
+        "CI": ci,
+        "deploy": deploy,
+        "rollback": geri,
+        "yedek": yol(YEDEK_AD) or baslik(YEDEK_BASLIK),
+    }
+    if etiketler is not None:
+        sonuc["sürüm etiketi"] = etiketler[0] if etiketler else ""
+    return sonuc
+
+
 # --- belge dizini ---
 
 
