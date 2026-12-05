@@ -35,13 +35,14 @@ efor: opus-high
   - oneri:: Şimdi yap
   - karar:: K-0294
   - iptal:: K-0299: ssh uzak yuva yolu ölü kod, yerini F-0067 GitHub ekip kipi (MOT-EKP) aldı
-- [/] **158** Önlem: Koşu durunca CANLI.md eski kalıyor [id:: mot-bas-158] ^mot-bas-158
+- [x] **158** Önlem: Koşu durunca CANLI.md eski kalıyor [id:: mot-bas-158] ^mot-bas-158
   - oncelik:: P1
   - ders:: Koşu durunca CANLI.md eski kalıyor
   - kaynak:: ders Koşu durunca CANLI.md eski kalıyor
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
-- [ ] **159** Önlem: Testler TEMP'i yh-örnek klasörleriyle doldurdu [id:: mot-bas-159] ^mot-bas-159
+  - kanit:: test 6/6 (yeni dosya test_canli_notu_158, iş ağacında) · ilgili modül testleri 252/252 · ruff ve mypy temiz
+- [/] **159** Önlem: Testler TEMP'i yh-örnek klasörleriyle doldurdu [id:: mot-bas-159] ^mot-bas-159
   - oncelik:: P1
   - ders:: Testler TEMP'i yh-örnek klasörleriyle doldurdu
   - kaynak:: ders Testler TEMP'i yh-örnek klasörleriyle doldurdu
