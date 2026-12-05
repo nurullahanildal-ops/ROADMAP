@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import contextlib
 import io
+import json
 import sys
 from pathlib import Path
 
@@ -156,6 +157,67 @@ class TabanTesti(KasaTesti):
         self.assertEqual(a["kirmizi"], ["pkg/a.py:1"], "var olmayan dosya kırmızı sayılmaz")
         self.assertEqual(a["ozet"], "Found 2 errors in 2 files (checked 3 source files)")
         self.assertEqual(taban.ayristir("build", "derleyici yok\n", kok)["ozet"], "derleyici yok")
+
+    def tarifle(self, satirlar: str) -> None:
+        ayar = (self.kok / ".yolharitasi.toml").read_text(encoding="utf-8")
+        ayar = ayar[: ayar.index("[tarif]")] + "[tarif]\n" + satirlar
+        (self.kok / ".yolharitasi.toml").write_text(ayar, encoding="utf-8", newline="\n")
+
+    def test_yan_etki_listesi(self) -> None:
+        betikler = {
+            "pretest": "prisma migrate deploy",
+            "test": "npm run veri && jest",
+            "posttest": "node temizle.js",
+            "veri": "curl https://ornek.invalid/x -o v.json",
+            "lint": "eslint .",
+            "dev": "npm install",
+        }
+        self.yaz("package.json", json.dumps({"scripts": betikler}))
+        sil = 'npm ci && psql postgres://a:gizli@h/db -c "DROP TABLE x"'
+        self.tarifle(f"test = 'npm test'\nlint = 'npm run lint'\nbuild = '{sil}'\n")
+        cikti = taban.calistir(self.ayar, False, False, False, None, None)
+        self.assertIn("Yan etki (onaydan önce bak", cikti)
+        self.assertIn("test · pre / post betiği, migration · pretest: `prisma migrate deploy`", cikti)
+        self.assertIn("test · pre / post betiği · posttest:", cikti)
+        self.assertIn("test · ağ · veri: `curl", cikti)
+        self.assertIn("build · ağ, veri riski", cikti)
+        self.assertIn("a:***@h", cikti)
+        etki = taban.yan_etkiler(self.ayar, taban.komutlar(self.ayar))
+        self.assertFalse([x for x in etki if x.startswith("lint") or "gizli" in x or "dev:" in x])
+
+    def test_yan_etkisiz_komutta_liste_yok(self) -> None:
+        self.assertNotIn("Yan etki", taban.calistir(self.ayar, False, False, False, None, None))
+
+    def test_kurulum_eksik_onceden_kirik_degil(self) -> None:
+        self.yaz("tests/test_a.py", "import yok_boyle_paket_yh\n")
+        self.tarifle(f"test = '''\"{PY}\" -m unittest discover -s tests -t .'''\n")
+        cikti = taban.calistir(self.ayar, True, False, True, "be-ses-2", None)
+        self.assertIn("- test: KURULUM EKSİK (önceden kırık değil)", cikti)
+        self.assertIn("yok_boyle_paket_yh", cikti)
+        self.assertIn("Yazıldı: 0 sorun", cikti)
+        self.assertNotIn("KIRIK", cikti)
+        self.assertEqual(self.sorun_notlari(), [])
+        self.yaz("tests/test_a.py", TESTLER)  # kurulum tamam: ilk gerçek ölçüm kıyas tabanı olur
+        v = taban.al(self.ayar, True, yeniden=True)
+        self.assertNotIn("eksik", v["ilk"]["sonuc"]["test"])
+        self.assertEqual(taban.kiyas(v["ilk"], v)["yeni"], [])
+
+    def test_kurulum_eksigi_ayrimi(self) -> None:
+        kok = self.kok
+        yerel = "ModuleNotFoundError: No module named 'pkg.yok'"
+        self.assertEqual(taban.kurulum_eksigi("t", yerel, ["a"], kok), "", "projenin kendi modülü gerçek kırık")
+        dis = "ModuleNotFoundError: No module named 'yok_paket'"
+        self.assertEqual(taban.kurulum_eksigi("t", dis, ["a", "b"], kok), "", "öteki kırmızıyı açıklamaz")
+        self.assertIn("yok_paket", taban.kurulum_eksigi("t", dis, ["a"], kok))
+        self.assertIn("react", taban.kurulum_eksigi("t", "Error: Cannot find module 'react'", [], kok))
+        self.assertEqual(taban.kurulum_eksigi("t", "Error: Cannot find module './yerel'", [], kok), "")
+        for c in ("'jest' is not recognized as an internal or external command,", "sh: 1: jest: not found"):
+            self.assertIn("jest", taban.kurulum_eksigi("jest", c, [], kok))
+        self.yaz("package.json", json.dumps({"devDependencies": {"jest": "1"}}))
+        self.assertIn("node_modules", taban.kurulum_eksigi("npm test", "hata", [], kok))
+        self.assertEqual(taban.kurulum_eksigi("make", "hata", [], kok), "")
+        (kok / "node_modules").mkdir()
+        self.assertEqual(taban.kurulum_eksigi("npm test", "hata", [], kok), "")
 
     def test_komut_esleme(self) -> None:
         ayar = (self.kok / ".yolharitasi.toml").read_text(encoding="utf-8")
