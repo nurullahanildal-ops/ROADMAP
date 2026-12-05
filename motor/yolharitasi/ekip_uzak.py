@@ -1,0 +1,241 @@
+"""Ekip kipinde makineden makineye koşu başlatma (K-0323). Kanal GitHub: makineler aynı ağda olmasa da olur.
+
+- `istek_gonder(kok, hedef, kip)`: `refs/yh/istek/<hedef>` ref'ine başlatma isteği iter (yalnız yoksa; atomik).
+- `dinle(ayar)`: her makinede görev (dakikada bir) çağırır. Kendine gelen isteği siler (tüketir) ve koşuyu başlatır
+  (`kos devret --kip`); koşu zaten sürüyorsa yalnız not düşer. Ardından nabzını (`refs/yh/nabiz/<makine>`: koşu
+  çalışıyor mu, kip, zaman) durum değişince ya da 10 dakikada bir iter, öteki makinelerin nabzını yerel önbelleğe
+  (`_durum/ekip_esler.json`) yazar. Panel düğmesi ("Laptopta başlat" / "Ana bilgisayarda başlat") bu önbellekten çizilir.
+- `gorev_kur(ayar, onay)`: Windows görevi `yh-ekip-dinle` (dakikada bir, pencere açmadan `pythonw yh.py ekip dinle`).
+
+İstek yalnız kip taşır (`gece` | `kos`); komut taşımaz: uzaktan keyfi komut çalışmaz. Ref biçimi `ekip.py` sahipliğiyle
+aynı: boş ağaçlı commit, iletisi JSON.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import subprocess
+import sys
+import time
+import uuid
+from collections.abc import Callable
+from datetime import datetime
+from pathlib import Path
+from typing import Any
+
+from . import ekip
+from .ayar import Ayar
+from .hata import YhHata
+
+ISTEK = "refs/yh/istek/"
+NABIZ = "refs/yh/nabiz/"
+KIPLER = ("gece", "kos")
+NABIZ_SN = 600  # durum değişmese de bu sürede bir nabız itilir
+CEVRIMICI_SN = 180  # nabzı bundan yeni makine "açık" sayılır (görev dakikada bir)
+ESLER = "ekip_esler.json"
+SON_NABIZ = "ekip_nabiz.json"
+GOREV = "yh-ekip-dinle"
+
+
+def _zaman() -> str:
+    return datetime.now().astimezone().isoformat(timespec="seconds")
+
+
+def _commit(kok: Path, veri: dict[str, Any]) -> str:
+    ileti = json.dumps({**veri, "no": uuid.uuid4().hex}, ensure_ascii=False)
+    return ekip._zorunlu(kok, "commit-tree", ekip._zorunlu(kok, "mktree"), "-m", ileti)
+
+
+def _refler(kok: Path, onek: str) -> dict[str, str]:
+    """Ad → uzaktaki commit (`onek` altındaki ref'ler)."""
+    s: dict[str, str] = {}
+    for satir in ekip._zorunlu(kok, "ls-remote", ekip.UZAK, onek + "*").splitlines():
+        sha, _, ref = satir.partition("\t")
+        if ref.startswith(onek):
+            s[ref[len(onek) :]] = sha
+    return s
+
+
+def _oku(kok: Path, onek: str, refler: dict[str, str]) -> dict[str, dict[str, Any]]:
+    eksik = [onek + k for k, sha in refler.items() if ekip._git(kok, "cat-file", "-e", sha)[0] != 0]
+    if eksik:
+        ekip._zorunlu(kok, "fetch", "--quiet", "--no-tags", "--no-write-fetch-head", ekip.UZAK, *eksik)
+    s: dict[str, dict[str, Any]] = {}
+    for ad, sha in refler.items():
+        try:
+            v = json.loads(ekip._zorunlu(kok, "cat-file", "commit", sha).partition("\n\n")[2])
+        except ValueError:
+            v = {}
+        s[ad] = {**(v if isinstance(v, dict) else {}), "sha": sha}
+    return s
+
+
+def _makine(ad: str) -> str:
+    k = ad.strip().lower()
+    if not ekip._KIMLIK_RE.fullmatch(k.replace("_", "-")):
+        raise YhHata(f"ekip: geçersiz makine adı: {ad!r}")
+    return k
+
+
+def istek_gonder(kok: Path, hedef: str, kip: str = "gece") -> tuple[bool, str]:
+    """Hedef makineye başlatma isteği. Döner: (gönderildi mi, kişiye metin). Bekleyen istek varsa üstüne yazılmaz."""
+    from . import ekip_kos
+
+    if not ekip_kos.rol(kok):
+        return False, "ekip kipi kapalı (yh ekip kip ana|uye)"
+    if kip not in KIPLER:
+        raise YhHata(f"ekip baslat: kip {kip!r} yok ({' | '.join(KIPLER)})")
+    hedef, biz = _makine(hedef), ekip.makine_adi(kok)
+    if hedef == biz:
+        return False, f"{hedef} bu makine; koşuyu burada başlat (/yh-kos)"
+    ref = ISTEK + hedef
+    var = _refler(kok, ISTEK)
+    if hedef in var:
+        o = _oku(kok, ISTEK, {hedef: var[hedef]})[hedef]
+        return False, f"{hedef}: bekleyen istek var ({o.get('isteyen', '?')}, {o.get('zaman', '?')}); makine açılınca başlar"
+    sha = _commit(kok, {"isteyen": biz, "kip": kip, "zaman": _zaman()})
+    kod, cikti, e = ekip._git(kok, "push", "--quiet", f"--force-with-lease={ref}:", ekip.UZAK, f"{sha}:{ref}")
+    if kod != 0:
+        return False, f"{hedef}: istek gönderilemedi: {(e or cikti)[:200]}"
+    es = esler(kok).get(hedef)
+    ek = "" if es and es.get("acik") else " (makine şu an kapalı görünüyor; açılınca başlar)"
+    return True, f"{hedef}: başlatma isteği gönderildi (kip {kip}); makine açıksa ~1 dakikada başlar{ek}"
+
+
+def _tuket(kok: Path, ad: str, sha: str) -> bool:
+    """İsteği siler; yalnız okunan istekse (arada değiştiyse başkası tüketmiş / yenisi gelmiş sayılır)."""
+    ref = ISTEK + ad
+    return ekip._git(kok, "push", "--quiet", f"--force-with-lease={ref}:{sha}", ekip.UZAK, f":{ref}")[0] == 0
+
+
+def _kosu(ayar: Ayar, canli: Callable[[int], bool]) -> tuple[bool, str]:
+    """Bu makinede koşu sürücüsü yaşıyor mu, kipi."""
+    from . import olay
+
+    son = next(
+        (o for o in reversed(olay.oku(ayar.durum_dizini)) if o.get("olay") in ("kos_devret", "kos_sur_bitti")), None
+    )
+    if son and son.get("olay") == "kos_devret" and canli(int(son.get("pid") or 0)):
+        return True, str(son.get("kip") or "gece")
+    return False, ""
+
+
+def _nabiz(ayar: Ayar, kosu: bool, kip: str, saat: Callable[[], float]) -> str:
+    """Nabzı gerekiyorsa iter: durum değiştiyse ya da `NABIZ_SN` geçtiyse."""
+    from . import ekip_kos
+
+    kok, biz = ayar.kok, ekip.makine_adi(ayar.kok)
+    yol = ayar.durum_dizini / SON_NABIZ
+    durum = {"kosu": kosu, "kip": kip, "rol": ekip_kos.rol(kok)}
+    try:
+        once = json.loads(yol.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        once = {}
+    if once.get("durum") == durum and saat() - float(once.get("saat") or 0) < NABIZ_SN:
+        return ""
+    ref = NABIZ + biz
+    sha = _commit(kok, {**durum, "makine": biz, "zaman": _zaman()})
+    kod, _, e = ekip._git(kok, "push", "--quiet", "--force", ekip.UZAK, f"{sha}:{ref}")  # yalnız kendi nabız ref'i
+    if kod != 0:
+        return f"nabız itilemedi: {e[:120]}"
+    yol.parent.mkdir(parents=True, exist_ok=True)
+    yol.write_text(json.dumps({"durum": durum, "saat": saat()}), encoding="utf-8")
+    return "nabız"
+
+
+def _esleri_yaz(ayar: Ayar, saat: Callable[[], float]) -> dict[str, dict[str, Any]]:
+    biz = ekip.makine_adi(ayar.kok)
+    s: dict[str, dict[str, Any]] = {}
+    for ad, v in _oku(ayar.kok, NABIZ, _refler(ayar.kok, NABIZ)).items():
+        if ad == biz:
+            continue
+        try:
+            yas = saat() - datetime.fromisoformat(str(v.get("zaman"))).timestamp()
+        except ValueError:
+            yas = float("inf")
+        s[ad] = {
+            "makine": ad, "zaman": v.get("zaman"), "kosu": bool(v.get("kosu")), "kip": v.get("kip") or "",
+            "rol": v.get("rol") or "", "acik": yas < CEVRIMICI_SN,
+        }
+    yol = ayar.durum_dizini / ESLER
+    yol.parent.mkdir(parents=True, exist_ok=True)
+    yol.write_text(json.dumps({"saat": saat(), "esler": s}, ensure_ascii=False), encoding="utf-8")
+    return s
+
+
+def esler(kok: Path, harita: Path | None = None, saat: Callable[[], float] = time.time) -> dict[str, dict[str, Any]]:
+    """Öteki makineler (önbellekten, ağa çıkmaz). `acik` önbellek yaşı da hesaba katılarak yeniden hesaplanır."""
+    from .ayar import yukle
+
+    try:
+        dizin = (harita or yukle(kok).harita) / "_durum"
+        v = json.loads((dizin / ESLER).read_text(encoding="utf-8"))
+    except (OSError, ValueError, YhHata):
+        return {}
+    s: dict[str, dict[str, Any]] = {}
+    for ad, e in (v.get("esler") or {}).items():
+        try:
+            yas = saat() - datetime.fromisoformat(str(e.get("zaman"))).timestamp()
+        except ValueError:
+            yas = float("inf")
+        s[ad] = {**e, "acik": yas < CEVRIMICI_SN}
+    return s
+
+
+def dinle(
+    ayar: Ayar,
+    baslat: Callable[[Ayar, str], str] | None = None,
+    canli: Callable[[int], bool] | None = None,
+    saat: Callable[[], float] = time.time,
+) -> str:
+    """Görevin tek turu. Çıktı tek satır (görev günlüğü)."""
+    from . import ekip_kos, kos, olay
+
+    if not ekip_kos.rol(ayar.kok):
+        return "ekip kipi kapalı"
+    canli = canli or kos.yasiyor
+    biz = ekip.makine_adi(ayar.kok)
+    parca: list[str] = []
+    try:
+        var = _refler(ayar.kok, ISTEK)
+        if biz in var:
+            o = _oku(ayar.kok, ISTEK, {biz: var[biz]})[biz]
+            if _tuket(ayar.kok, biz, var[biz]):
+                kip = o.get("kip") if o.get("kip") in KIPLER else "gece"
+                if _kosu(ayar, canli)[0]:
+                    parca.append(f"istek ({o.get('isteyen', '?')}): koşu zaten sürüyor")
+                else:
+                    cikti = (baslat or (lambda a, k: kos.devret(a, kip=k)))(ayar, str(kip))
+                    parca.append(f"istek ({o.get('isteyen', '?')}): {cikti.splitlines()[0][:160] if cikti else 'başlatıldı'}")
+                olay.yaz(ayar.durum_dizini, "ekip_uzak_istek", isteyen=o.get("isteyen"), kip=kip, sonuc=parca[-1][:200])
+        kosu, kip_s = _kosu(ayar, canli)
+        if n := _nabiz(ayar, kosu, kip_s, saat):
+            parca.append(n)
+        es = _esleri_yaz(ayar, saat)
+        parca.append("eşler: " + (", ".join(f"{a} {'açık' if e['acik'] else 'kapalı'}" for a, e in es.items()) or "yok"))
+    except YhHata as e:
+        parca.append(f"ağ: {e}"[:200])
+    return " · ".join(parca)
+
+
+def gorev_komutu(kok: Path) -> list[str]:
+    """Görevin çalıştıracağı komut: pencere açmayan `pythonw` + depo `yh.py`."""
+    py = Path(sys.executable)
+    pyw = py.with_name("pythonw.exe")
+    calistir = str(pyw if pyw.is_file() else py)
+    yh = Path(__file__).resolve().parents[2] / "yh.py"
+    return [calistir, str(yh), "--kok", str(kok), "ekip", "dinle"]
+
+
+def gorev_kur(ayar: Ayar, onay: bool = False, calistir: Callable[[list[str]], int] | None = None) -> str:
+    """Windows görevi `yh-ekip-dinle`: dakikada bir `ekip dinle`. `onay` yoksa yalnız ne yapılacağını gösterir."""
+    if os.name != "nt":
+        return "görev yalnız Windows'ta kurulur; başka sistemde cron: `* * * * * " + " ".join(gorev_komutu(ayar.kok)) + "`"
+    komut = gorev_komutu(ayar.kok)
+    tr = " ".join(f'"{p}"' if " " in p else p for p in komut)
+    schtasks = ["schtasks", "/Create", "/F", "/TN", GOREV, "/SC", "MINUTE", "/MO", "1", "/TR", tr]
+    if not onay:
+        return f"kurulacak görev {GOREV} (dakikada bir): {tr}\nonaylamak için: yh ekip dinle --kur --onay"
+    kod = (calistir or (lambda k: subprocess.run(k, capture_output=True, check=False).returncode))(schtasks)  # noqa: S603
+    return f"görev {GOREV} kuruldu (dakikada bir)" if kod == 0 else f"görev kurulamadı (schtasks çıkış {kod})"

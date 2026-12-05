@@ -221,6 +221,7 @@ def _uzak_engel(
     maddenin alanı / dosyaları bilinmez, yalnız kimliği karşılaştırılır."""
     biz = ekip.makine_adi(ayar.kok)
     maddeler = {x.id.lower(): x for x in h.maddeler.values()}
+    zm, gerek = zincir(m), bagimlilar(h, m)
     for s in uzak:
         if s.makine == biz:
             continue
@@ -229,6 +230,10 @@ def _uzak_engel(
             neden = f"{m.kod} başka makinede sahipli"
         elif cakisma_onayli or x is None:
             continue
+        elif zm != m.id.lower() and zincir(x) == zm:
+            neden = f"{m.kod} başlatılamaz: {x.kod} ile aynı sıra zinciri ({zm.upper()}), zincir başka makinede"
+        elif s.id in gerek:
+            neden = f"{m.kod} başlatılamaz: {x.kod} işine bağlı, o iş başka makinede"
         else:
             ortak = cakisma(m, x, ortak_dosyalar(ayar), paralel, tahmin)
             if not ortak:
@@ -237,6 +242,28 @@ def _uzak_engel(
         ek = f"; bayat: önce devral (yh ekip devral {s.id})" if ekip.bayat(s, saat()) else ""
         return f"{neden} (makine {s.makine or '?'}, {s.zaman or '?'}){ek}"
     return None
+
+
+def zincir(m: Madde) -> str:
+    """Maddenin sıra zinciri (K-0323): `ust::` alanı, yoksa üst maddesi; üstü yoksa kendisi. Aynı zincirin maddeleri
+    sırayla tek makinede yürür: biri zincire girince öteki o zincirden iş almaz."""
+    u = (m.deger("ust") or "").strip().lower()
+    return u or (m.ust.id if m.ust else m.id).lower()
+
+
+def bagimlilar(h: Harita, m: Madde) -> set[str]:
+    """`m`'nin geçişli bağımlılıkları (`dependsOn`), küçük harf kimlik."""
+    gorulen: set[str] = set()
+    yigin = [b.lower() for b in m.bagimli]
+    while yigin:
+        k = yigin.pop()
+        if k in gorulen:
+            continue
+        gorulen.add(k)
+        x = h.maddeler.get(k) or next((y for y in h.maddeler.values() if y.id.lower() == k), None)
+        if x is not None:
+            yigin.extend(b.lower() for b in x.bagimli)
+    return gorulen
 
 
 def _tahmin(ayar: Ayar) -> dict[str, list[str]]:
@@ -294,7 +321,17 @@ def sec(
     from .sira import imlec, sirala
 
     sid = kimlik() if oturum is None else oturum
-    m = benim(ayar, h, sid) or imlec(h, otomatik)
+    m = benim(ayar, h, sid)
+    bas = imlec(h, otomatik) if m is None and uzak else None
+    if m is None and uzak and not (bas and bas.deger("oncelik") == "P0"):  # ekip (K-0323): önce kendi zincirin; P0 öne geçer
+        biz = ekip.makine_adi(ayar.kok)
+        maddeler = {x.id.lower(): x for x in h.maddeler.values()}
+        bizim = {zincir(x) for s in uzak if s.makine == biz and (x := maddeler.get(s.id)) is not None}
+        bizim -= {s.id for s in uzak if s.makine == biz}  # zinciri olmayan tek madde kendi kendine zincir sayılmaz
+        for x in sirala(h, otomatik) if bizim else ():
+            if x.yaprak and x.kutu == " " and zincir(x) in bizim and engel(ayar, h, x, sid, uzak=uzak) is None:
+                return x, None
+    m = m or imlec(h, otomatik)
     if m is None:
         return None, None
     ilk = engel(ayar, h, m, sid, devral=devral, uzak=uzak)

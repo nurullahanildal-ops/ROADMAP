@@ -214,6 +214,27 @@ def dal_ac(ayar: Ayar, id_: str) -> str:
     return f"ekip: dal {dal} ← önceki iş + {uzak}" + (_geri_al(kok) if sakli else "")
 
 
+def ana_it(ayar: Ayar) -> str:
+    """`ana` `main`'deyse: uzaktaki ana dal birleştirilir (üretilen notlar sürücüyle), sonra itilir (zorlamasız,
+    K-0322). Döner: not; rol / dal uymazsa "". Çakışmada birleştirme geri alınır, itme yapılmaz."""
+    if rol(ayar.kok) != "ana":
+        return ""
+    kok, ana = ayar.kok, ana_dal(ayar)
+    if _git(kok, "rev-parse", "--abbrev-ref", "HEAD", zaman=20)[1] != ana:
+        return ""
+    kod, _, e = _git(kok, "fetch", "--quiet", ekip.UZAK, ana)
+    if kod != 0:
+        return f"ekip: fetch olmadı, itilmedi: {e[:160]}"
+    uzak = f"{ekip.UZAK}/{ana}"
+    if _git(kok, "merge-base", "--is-ancestor", uzak, "HEAD", zaman=30)[0] != 0:
+        kod, _, e = _git(kok, "merge", "--quiet", "--no-edit", uzak, zaman=120)
+        if kod != 0:
+            _git(kok, "merge", "--abort", zaman=60)
+            return f"ekip: {uzak} birleşmedi (çakışma), itilmedi: {e[:160]}"
+    kod, _, e = _git(kok, "push", "--quiet", ekip.UZAK, f"{ana}:{ana}")
+    return f"ekip: {ana} itildi" if kod == 0 else f"ekip: {ana} itilemedi: {e[:160]}"
+
+
 def _gh_pr(ayar: Ayar, dal: str, baslik: str, govde: str) -> str:
     if not shutil.which("gh"):
         return f"gh yok: PR'ı elle aç ({dal} → {ana_dal(ayar)})"
@@ -248,7 +269,7 @@ def kapat(ayar: Ayar, id_: str, kod: str, baslik: str, kutu: str) -> list[str]:
     if kutu not in ("x", "-"):
         return []
     if r == "ana":
-        return [f"ekip: {kod} kapandı; sahiplik push edilince bir sonraki seçimde kalkar"]
+        return [f"ekip: {kod} kapandı; commit'ten sonra main itilir, sahiplik sonraki seçimde kalkar"]
     dal = dal_adi(ayar, id_)
     if _git(ayar.kok, "rev-parse", "--abbrev-ref", "HEAD", zaman=20)[1] != dal:
         return [f"ekip: {kod} kapandı ama {dal} dalında değiliz; commit / PR yapılmadı"]

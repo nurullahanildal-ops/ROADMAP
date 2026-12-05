@@ -267,11 +267,24 @@ function saatYaz(z) { var t = Date.parse(String(z || "")); if (isNaN(t)) return 
 // Koşu sayaçları (eklentinin kosOzeti'nden): biten iş, açılan iş, soru, süre. canli: süre canlı sayar.
 // Laptopta başlat: açık uzak makine varsa (serit.makineler) düğme; motor boşta, çakışmasız işi seçip makineye ayırır.
 function uzakDugme(v) {
+  var ek = ((v || {}).serit || {}).ekip;
+  if (ek) return ekipDugmeleri(ek);
   var mk = (((v || {}).serit || {}).makineler || [])[0];
   if (!mk) return "";
   var ad = mk === "laptop" ? "Laptopta başlat" : esc(mk) + " makinesinde başlat";
   return '<button type="button" class="uzakbaslat" data-makine="' + esc(mk) + '" title="Boşta, çakışmasız ilk işi koşunun ' + esc(mk) +
     ' yuvasında başlatır; iş o makineye ayrılır, yerel ajan almaz">💻 ' + ad + "</button>";
+}
+// Ekip kipi (K-0323): her eş makine için "orada başlat" düğmesi; istek GitHub üstünden gider, makine dakikada bir bakar.
+function ekipAdi(mk) { return mk === "laptop" ? "Laptopta" : mk === "ana" ? "Ana bilgisayarda" : esc(mk) + " makinesinde"; }
+function ekipDugmeleri(ek) {
+  return (ek.esler || []).map(function (e) {
+    var durum = e.kosu ? "koşu çalışıyor" : e.acik ? "açık, koşu yok" : "kapalı görünüyor (açılınca başlar)";
+    var son = e.zaman ? " · son sinyal " + saatYaz(e.zaman) : "";
+    return '<button type="button" class="uzakbaslat" data-makine="' + esc(e.makine) + '"' + (e.kosu ? " disabled" : "") +
+      ' title="' + esc(e.makine) + ": " + durum + son + '. GitHub üstünden başlatma isteği gider; eş makine işleri sahiplik ve sıra zinciriyle ayrı alır">' +
+      (e.acik ? "🟢 " : "⚪ ") + ekipAdi(e.makine) + (e.kosu ? " çalışıyor" : " başlat") + "</button>";
+  }).join("");
 }
 function uzakCipleri(uzak, simdi) {
   return (uzak || []).map(function (y) {
@@ -1336,7 +1349,7 @@ if (typeof document !== "undefined" && document.addEventListener) {
   });
 }
 
-if (typeof module !== "undefined") module.exports = { gezintiYeni: gezintiYeni, gezintiBagla: gezintiBagla, gezintiGeri: gezintiGeri, gezintiIleri: gezintiIleri, gezintiSonuc: gezintiSonuc, komutlarHtml: komutlarHtml, sekmeYap: sekmeYap, yerlesimHtml: yerlesimHtml, buradaKod: buradaKod, PANELLER: PANELLER, panelGenislik: panelGenislik, metroAgacHtml: metroAgacHtml, maddeAciklamaHtml: maddeAciklamaHtml, canliBantHtml: canliBantHtml, beklemeHtml: beklemeHtml, sorunBaslik: sorunBaslik, soruTemiz: soruTemiz, cevaplananHtml: cevaplananHtml, beyinVarYap: beyinVarYap, ustSerit: ustSerit, mdCiz: mdCiz, bagSlug: bagSlug, bolumeKay: bolumeKay, araSonucHtml: araSonucHtml, okuyucuHtml: okuyucuHtml, geriHtml: geriHtml, sonBakisHtml: sonBakisHtml, suzgecHtml: suzgecHtml, kokpitHtml: kokpitHtml, yolHtml: yolHtml, metroHtml: metroHtml, metroHatHtml: metroHatHtml, hatCekmeceHtml: hatCekmeceHtml, metroCekmeceHtml: metroCekmeceHtml, cekmeceHtml: cekmeceHtml, toplamaPanel: toplamaPanel, esc: esc, dosyaBagla: dosyaBagla, dosyaAc: dosyaAc, kosuSonu: kosuSonu, maddeHtml: maddeHtml, hatAdi: hatAdi };
+if (typeof module !== "undefined") module.exports = { uzakDugme: uzakDugme, gezintiYeni: gezintiYeni, gezintiBagla: gezintiBagla, gezintiGeri: gezintiGeri, gezintiIleri: gezintiIleri, gezintiSonuc: gezintiSonuc, komutlarHtml: komutlarHtml, sekmeYap: sekmeYap, yerlesimHtml: yerlesimHtml, buradaKod: buradaKod, PANELLER: PANELLER, panelGenislik: panelGenislik, metroAgacHtml: metroAgacHtml, maddeAciklamaHtml: maddeAciklamaHtml, canliBantHtml: canliBantHtml, beklemeHtml: beklemeHtml, sorunBaslik: sorunBaslik, soruTemiz: soruTemiz, cevaplananHtml: cevaplananHtml, beyinVarYap: beyinVarYap, ustSerit: ustSerit, mdCiz: mdCiz, bagSlug: bagSlug, bolumeKay: bolumeKay, araSonucHtml: araSonucHtml, okuyucuHtml: okuyucuHtml, geriHtml: geriHtml, sonBakisHtml: sonBakisHtml, suzgecHtml: suzgecHtml, kokpitHtml: kokpitHtml, yolHtml: yolHtml, metroHtml: metroHtml, metroHatHtml: metroHatHtml, hatCekmeceHtml: hatCekmeceHtml, metroCekmeceHtml: metroCekmeceHtml, cekmeceHtml: cekmeceHtml, toplamaPanel: toplamaPanel, esc: esc, dosyaBagla: dosyaBagla, dosyaAc: dosyaAc, kosuSonu: kosuSonu, maddeHtml: maddeHtml, hatAdi: hatAdi };
 if (typeof window !== "undefined") {
   // Sayfa betikleri bu adları window üzerinden çağırır; w: tipli olmayan window (yeni genel ad açılmaz).
   (function (w) {

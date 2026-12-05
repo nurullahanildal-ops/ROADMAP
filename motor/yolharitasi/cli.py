@@ -388,15 +388,19 @@ def _ayristirici() -> argparse.ArgumentParser:
     k = alt.add_parser(
         "ekip",
         help="ekip kipi (F-0067): kip ana|uye|kapali (bu klonun rolü, MOT-EKP-3) · liste (uzak sahiplikler) · "
-        "devral ID (uzaktaki sahipliği bu makineye yaz, MOT-EKP-7) · al [sina|birlestir DAL] (ana makine, MOT-EKP-4a)",
+        "devral ID (uzaktaki sahipliği bu makineye yaz, MOT-EKP-7) · al [sina|birlestir DAL] (ana makine, MOT-EKP-4a) · "
+        "baslat MAKINE (o makinede koşu başlat, GitHub üstünden; K-0323) · dinle [--kur] (istekleri al, nabız; görev)",
     )
-    k.add_argument("eylem", choices=("kip", "liste", "devral", "al"))
+    k.add_argument("eylem", choices=("kip", "liste", "devral", "al", "baslat", "dinle"))
     k.add_argument(
         "id", nargs="?", default="", help="devral: madde kimliği · kip: ana | uye | kapali (boş = göster) · al: sina | birlestir"
     )
     k.add_argument("hedef", nargs="?", default="", help="al sina / birlestir: ekip dalı (ör. yh/laptop/mot-ekp-3a)")
     k.add_argument("--dal", default="", help="sahipliğe yazılacak dal (yoksa yh/<makine>/<id>)")
     k.add_argument("--zorla", action="store_true", help="bayat olmayan sahipliği de al (kişi söyler)")
+    k.add_argument("--kip", choices=("gece", "kos"), default="gece", help="baslat: uzak koşunun kipi (varsayılan gece)")
+    k.add_argument("--kur", action="store_true", help="dinle: Windows görevi yh-ekip-dinle (dakikada bir)")
+    k.add_argument("--onay", action="store_true", help="dinle --kur: kişi onayı; yoksa yalnız gösterir")
     k = alt.add_parser("ara", help="canlı madde ara kaydı: yapılan (+ sıradaki adım); madde bitince silinir (MOT-KOS-52a)")
     k.add_argument("id")
     k.add_argument("yapilan")
@@ -885,6 +889,18 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
                 print(f"{s.id.upper()} · makine {s.makine} · {s.zaman} · dal {s.dal}" + (" · bayat" if ekip.bayat(s) else ""))
             if not liste:
                 print("uzakta sahiplik yok")
+        elif a.eylem == "baslat":
+            from . import ekip_uzak
+
+            if not a.id:
+                raise YhHata("yh ekip baslat <makine> [--kip gece|kos]")
+            tamam, metin_ = ekip_uzak.istek_gonder(ayar.kok, a.id, a.kip)
+            print(metin_)
+            return 0 if tamam else 1
+        elif a.eylem == "dinle":
+            from . import ekip_uzak
+
+            print(ekip_uzak.gorev_kur(ayar, a.onay) if a.kur else ekip_uzak.dinle(ayar))
         else:
             if not a.id:
                 raise YhHata("yh ekip devral <id>")
@@ -1170,8 +1186,18 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
         elif a.eylem == "uzak":  # kokpit "Laptopta başlat": boşta çakışmasız iş uzak yuvada
             import json as _json
 
+            from . import ekip_kos
             from . import ikinci as ikinci_uzak
 
+            if ekip_kos.rol(ayar.kok):  # K-0323: ekip kipinde düğme o makinede koşu başlatır (GitHub isteği)
+                from . import ekip_uzak
+
+                hedef = a.makine or next(iter(ekip_uzak.esler(ayar.kok, ayar.harita)), "")
+                tamam, u_yazi = ekip_uzak.istek_gonder(ayar.kok, hedef, "gece") if hedef else (False, "eş makine yok")
+                u_sonuc = {"makine": hedef, "ekip": True, "red": [] if tamam else [u_yazi], "uyari": []}
+                u_cikis = 0 if tamam else 1
+                print(_json.dumps({**u_sonuc, "cikis": u_cikis, "metin": u_yazi}, ensure_ascii=False) if a.json else u_yazi)
+                return u_cikis
             u_cikis, u_yazi, u_sonuc = ikinci_uzak.uzak_baslat(ayar, a.id, a.makine)
             print(_json.dumps({**u_sonuc, "cikis": u_cikis, "metin": u_yazi}, ensure_ascii=False) if a.json else u_yazi)
             return u_cikis

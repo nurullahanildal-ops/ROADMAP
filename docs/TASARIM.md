@@ -1594,7 +1594,7 @@ aşarsa `yh kos kaydet` sonuna UYARI satırı yazar ve olaya `tavan` alanını k
   yazımı uzağa gitmez ve uzaktan geri yazılmaz; uzak iş sonucu (çıkış kodu, günlük, dal) ana makineye döner, kayıt orada
   yazılır. İki makine aynı notu eşzamanlı yazmaz: tek yazar ana makine.
 
-## 31. Ekip kipi: her makine bağımsız geliştirici (F-0067, K-0298, K-0321)
+## 31. Ekip kipi: her makine bağımsız geliştirici (F-0067, K-0298, K-0321, K-0323)
 
 - **Amaç:** ikinci makine (laptop) ya da başka geliştirici depoyu GitHub'dan klonlar; ana makineyi beklemeden, aynı haritada
   çakışmadan iş alır. Ajanın uzak makinede SSH ile koşturulması (§30 iş yuvası) bunun yerini almıştır; `yh uzak` ve tam
@@ -1605,11 +1605,23 @@ aşarsa `yh kos kaydet` sonuna UYARI satırı yazar ve olaya `tavan` alanını k
   Seçim uzak sahiplikleri sayar: aynı madde ve `sahiplik.cakisma` kuralı (aynı alan / ortak dosya). Başka makine önce
   davrandıysa sonraki maddeye geçilir. Sahiplik, madde `origin/<ana>`'da `[x]` / `[-]` görününce her makinece bırakılır;
   dönen madde hemen bırakılır. 24 saat güncellenmeyen sahiplik bayattır: `yh ekip devral`.
-- **Üye akışı:** seçimden önce çalışma ağacı temiz olmalı. Dal `yh/<makine>/<id>`: `origin/<ana>`'dan, bu makinenin birleşmemiş
+- **Sıra zinciri (K-0323):** zincir = `ust::` alanı, yoksa üst madde; üstü olmayan madde kendi başınadır. Başka makinenin
+  sahip olduğu maddenin zinciri ve ona geçişli bağlı (`dependsOn`) maddeler bu makineye kapanır. Sahip makine önce kendi
+  zincirinin sıradaki işini alır (birleşmemiş işinin üstüne yürür); sırada P0 iş varsa o öne geçer.
+- **Üye akışı:** seçimden önce çalışma ağacında harita notu (`yol-haritasi/**.md`) dışında değişiklik olmamalı; hazırlığın
+  notlara yazdığı sıralama stash'le işin dalına taşınır (çakışırsa stash'te kalır). Dal `yh/<makine>/<id>`: `origin/<ana>`'dan, bu makinenin birleşmemiş
   işi varsa onun üstüne açılır ve `origin/<ana>` içine birleştirilir. Kapanışta commit, dal itilir, `gh pr create`
   (gh yoksa elle PR yolu yazılır).
-- **Ana makine:** dal açmaz. `yh ekip al`: bekleyen ekip dalları, `merge-tree` ile çakışma; `sina`: birleşik hâl geçici iş
-  ağacında test; `birlestir`: `merge --no-ff`, `yh uret`, üretilen notlar commit'lenir. Push kişiye sorulur.
+- **Ana makine:** dal açmaz (ekip kipinde gece dalı da açılmaz). Biten her madde commit'lenir, `origin/<ana>` birleştirilip
+  zorlamasız itilir (K-0322, K-0323): üye biteni hemen görür, sahiplik kalkar. `yh ekip al`: bekleyen ekip dalları,
+  `merge-tree` ile çakışma; `sina`: birleşik hâl geçici iş ağacında test; `birlestir`: `merge --no-ff`, `yh uret`,
+  üretilen notlar commit'lenir.
+- **Uzaktan başlatma (K-0323):** panel düğmesi ("Laptopta başlat" / "Ana bilgisayarda başlat", `yh ekip baslat MAKINE`)
+  `refs/yh/istek/<makine>` ref'ini yalnız yoksa iter. Her makinede `yh-ekip-dinle` görevi (dakikada bir, `yh ekip dinle`;
+  kurulum `yh ekip dinle --kur --onay`) isteği okuyup siler, koşu yoksa `kos devret --kip` ile başlatır; nabzını
+  (`refs/yh/nabiz/<makine>`: koşu, kip, zaman) durum değişince ya da 10 dakikada bir iter, eşlerin nabzını
+  `_durum/ekip_esler.json`'a yazar (panel buradan çizer; 3 dakikadan eski nabız "kapalı"). Kanal GitHub olduğundan makineler
+  aynı ağda olmak zorunda değil. İstek yalnız kip taşır, komut taşımaz.
 - **Paylaşılan durum:** `_durum/`, `.yolharitasi/`, `.yh-is/` makineye özel, git izlemez. Harita notları `.gitattributes` ile
   iki sürücüye bağlıdır: `yh-uretilen` (Roadmap, SIMDI, Bitiş, Tanıtım: `yh:` bloğu bizimki, blok dışı kişi metni üç yollu)
   ve `yh-not` (alan, fikir, karar notları: madde birimleri üç yollu; yalnız bir yanda değişen o yandan alınır, iki yanda
