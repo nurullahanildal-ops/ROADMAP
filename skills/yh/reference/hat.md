@@ -348,8 +348,9 @@ Yarım zincirde sorgudan sonra `yh arac denetle --tur --dugum <ID>`; yeni hatta 
 
 Zincirde kişili adımlar `--tur` ile çalışır: soru maddeye `[?]` olarak düşmez, `_durum/yarim.json` içinde `onaylar` altına
 ertelenir; kişisiz adımlar sürer. Ertelenenler: amaç, taban komutları (onaysız çalışmaz), mimari bulgular, sorgu anlam bulguları, boşluk, ayıklama,
-araç önerileri. Ertelenen her konu hattın onay turu maddesine `bekleyen:: N` yazar; tur bitmeden kod kapısı kapalı (hat dışı
-madde başlamaz, hat adımları sürer).
+araç önerileri. Taban sorusu komutların yan etki listesini de taşır (pre / post betiği, migration, ağ, veri riski). Kurulumu
+eksik komut özetlerde (`etki`, boşluk) kırık sayılmaz, "kurulum eksik" yazılır. Ertelenen her konu hattın onay turu
+maddesine `bekleyen:: N` yazar; tur bitmeden kod kapısı kapalı (hat dışı madde başlamaz, hat adımları sürer).
 
 - **Tek soru:** `yh yarim tur` bütün konuları numaralı tek soruda sorar (madde `[?]`). Konu yoksa tur maddesi kapanır.
 - **Cevap:** `yh cevap <ID> "hepsi"` önerileri seçer; `"hepsi; 2: hayır"` birini değiştirir; `"1: <cümle>; 3: hiçbiri"`
