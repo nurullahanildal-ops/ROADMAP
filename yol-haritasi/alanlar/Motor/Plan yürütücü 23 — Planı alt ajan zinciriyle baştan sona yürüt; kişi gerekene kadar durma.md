@@ -37,8 +37,10 @@ kod: MOT-KOS
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/kos.py,tests/test_tam_takim_uzak.py
   - sade:: Gerçek ikinci bilgisayarda bir kez denenip uzak testin çalıştığı görülsün.
+  - oncelik:: P3
 - [ ] **123** Uzak yuva testleri tam takım yükünde kararsız: 3 test düşüyor, tek başına 13/13 [id:: mot-kos-123] ^mot-kos-123
   - efor:: sonnet-medium
   - dosyalar:: tests/test_uzak_yuva_3b.py,tests/test_uzak_uctan_uca.py
   - sade:: Üç test yalnız toplu koşuda başarısız oluyor; sağlamlaştırılmalı
   - bulundu:: mot-kos-119
+  - oncelik:: P3
