@@ -42,12 +42,14 @@ efor: opus-high
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
   - kanit:: test 6/6 (yeni dosya test_canli_notu_158, iş ağacında) · ilgili modül testleri 252/252 · ruff ve mypy temiz
-- [/] **159** Önlem: Testler TEMP'i yh-örnek klasörleriyle doldurdu [id:: mot-bas-159] ^mot-bas-159
+- [x] **159** Önlem: Testler TEMP'i yh-örnek klasörleriyle doldurdu [id:: mot-bas-159] ^mot-bas-159
   - oncelik:: P1
   - ders:: Testler TEMP'i yh-örnek klasörleriyle doldurdu
   - kaynak:: ders Testler TEMP'i yh-örnek klasörleriyle doldurdu
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
+  - kanit:: test 309/309 · yeni test dosyası test_temp_artik_159 dahil hedef koşu test 32/32 · ruff temiz · mypy temiz
+  - bulunan:: 0/1
 - [-] **160** Önlem: Uzak ajan istemi ssh stdin'inden büyükte takılır; scp ile dosya gönder [id:: mot-bas-160] ^mot-bas-160
   - oncelik:: P1
   - ders:: Uzak ajan istemi ssh stdin'inden büyükte takılır; scp ile do
@@ -60,3 +62,8 @@ efor: opus-high
   - oneri:: 160'ı da iptal et (K-0299 kapsamı)
   - karar:: K-0301
   - iptal:: K-0301: kişi kararı, 160 da iptal; K-0299 SSH uzak yuva yolunu siliyor (MOT-BAS-157/158 gibi)
+- [ ] **161** Uzak istem sınırı örnek testte 26 bayt payla geçiyor [id:: mot-bas-161] ^mot-bas-161
+  - efor:: sonnet-medium
+  - dosyalar:: motor/yolharitasi/uzak_yuva.py,tests/test_uzak_yuva_3b.py
+  - sade:: Uzağa giden iş tarifi sınıra çok yakın; yol biraz uzayınca iş uzakta yürümüyor.
+  - bulundu:: mot-bas-159

@@ -17,7 +17,7 @@ Amaç: İkinci makine (laptop) ya da başka geliştirici GitHub deposunu klonlay
     - oncelik:: P2
     - dosyalar:: motor/yolharitasi/ekip.py, tests/test_ekip_sahip.py
     - kanit:: motor/yolharitasi/ekip.py (al/birak/liste); py -3.12 -m unittest tests.test_ekip_sahip: 7 test OK (çıplak depo + iki klon yarışı 5 tur); modül tarayan 7 test dosyası: 25 test OK; uvx ruff check . temiz; mypy motor 151 dosya temiz
-  - [ ] **1b** Çakışma kuralına bağla [id:: mot-ekp-1b] [dependsOn:: mot-ekp-1a] ^mot-ekp-1b
+  - [/] **1b** Çakışma kuralına bağla [id:: mot-ekp-1b] [dependsOn:: mot-ekp-1a] ^mot-ekp-1b
     - kaynak:: [[F-0067 GitHub ekip kipi makineler ref sahipliği]]
     - efor:: sonnet-medium
     - oncelik:: P2
