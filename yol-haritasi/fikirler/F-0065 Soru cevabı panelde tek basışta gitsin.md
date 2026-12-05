@@ -9,7 +9,8 @@ boyut: S
 oncelik: hemen
 dogrulandi: evet
 maddeler: mot-hrt-47, mot-hrt-47a, mot-hrt-47b
-ilerleme: 1/3
+ilerleme: 3/3
+uygulandi: 2026-12-05
 ---
 # F-0065 Soru cevabı panelde tek basışta gitsin
 

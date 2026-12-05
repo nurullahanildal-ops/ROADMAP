@@ -44,7 +44,7 @@ kod: MOT-HRT
   - oneri:: Yol haritası + Ayrıntı ilk kart satırının hemen altına gelsin; Koşu sonu + İlerleme altına insin (sıra testi test_harita_yerlesim de güncellenir)
   - karar:: K-0247
   - kanit:: test 256/256 harita+eklenti testleri (test_harita_ekran tek başına 3 kez OK); dosya: harita/kokpit.js — K-0247: yol+ayrıntı ilk kart satırının altında, koşu sonu+ilerleme altta; test_harita_yerlesim sırası ve test_harita_metro_panel sürükleme kaynağı güncellendi; ruff temiz
-- [ ] **47** Cevap tek basışta [id:: mot-hrt-47] ^mot-hrt-47
+- [x] **47** Cevap tek basışta [id:: mot-hrt-47] ^mot-hrt-47
   - kaynak:: [[F-0065 Soru cevabı panelde tek basışta gitsin]]
   - dosyalar:: harita/harita.html, eklenti/yh-harita/extension.js, tests/test_harita_cevap_tek_basis.py
   - efor:: sonnet-medium
@@ -54,11 +54,12 @@ kod: MOT-HRT
     - oncelik:: P1
     - dosyalar:: harita/harita.html, eklenti/yh-harita/extension.js, tests/test_harita_cevap_tek_basis.py
     - kanit:: test 309/309 (listeli takım + yeni test_harita_cevap_tek_basis, 2 atlandı, 4 beklenen hata). expectedFailure işaretleri sökülünce 4/4 kırmızı: düğme durumu yeniden çizimde sıfırlanıyor, cevap 2 kez gidiyor, bayat veri kartı geri getiriyor, işaretçi basılıyken çiziliyor. ruff, mypy temiz. Gerçek VS Code panelinde deneme yapılmadı (alt ajan, arayüz yok). 47b işaretleri kaldırır.
-  - [ ] **47b** Düzelt [id:: mot-hrt-47b] [dependsOn:: mot-hrt-47a] ^mot-hrt-47b
+  - [x] **47b** Düzelt [id:: mot-hrt-47b] [dependsOn:: mot-hrt-47a] ^mot-hrt-47b
     - kaynak:: [[F-0065 Soru cevabı panelde tek basışta gitsin]]
     - efor:: sonnet-medium
     - oncelik:: P1
     - dosyalar:: harita/harita.html, eklenti/yh-harita/extension.js, tests/test_harita_cevap_tek_basis.py
+    - kanit:: harita/harita.html: giden cevap yeniden çizimde korunur, bayat veri cevaplanan kartı geri getirmez, işaretçi basılıyken çizim ertelenir; 4 expectedFailure kaldırıldı, hata sınaması eklendi; mot-hrt-47b listesi + test_harita_cevap_tek_basis 309 test OK (2 atlandı); ruff ve mypy motor temiz; VS Code panelinde elle denenmedi
 - [ ] **48** Motor: yuva adımları ve sürücü aşaması canlı kayda [id:: mot-hrt-48] ^mot-hrt-48
   - kaynak:: [[F-0064 Canlı koşu paneli her ajanın işi, modeli, aşaması ve zaman çizelgesi]]
   - dosyalar:: motor/yolharitasi/yuva.py, motor/yolharitasi/kos.py, tests/test_kos_canli_yuva.py
