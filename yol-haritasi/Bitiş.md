@@ -23,7 +23,7 @@ gantt
   dateFormat YYYY-MM-DD
   axisFormat %d.%m
   section FAZ 0 Keşif ve ana plan
-  FAZ 0 Keşif ve ana plan :a0, 2026-12-05, 1d
+  FAZ 0 Keşif ve ana plan :a0, 2026-12-06, 1d
   section FAZ 1 Ortak Git altyapısı
   FAZ 1 Ortak Git altyapısı :a1, after a0, 1d
   section FAZ 2 Laptop katılım kapısı
@@ -47,10 +47,10 @@ gantt
   section v1.0 Açık sürüm
   Herkese açık sürüm :a11, after a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10, 1d
   section Kilometre taşı yok
-  Başlangıç hattı (20. parça) :a12, 2026-12-05, 1d
-  Devralma metodolojisi (2. parça) :a13, 2026-12-05, 1d
-  Düzen — her madde yerli yerinde :a14, 2026-12-05, 1d
-  Plan yürütücü (21. parça) :a15, 2026-12-05, 1d
+  Başlangıç hattı (20. parça) :a12, 2026-12-06, 1d
+  Devralma metodolojisi (2. parça) :a13, 2026-12-06, 1d
+  Düzen — her madde yerli yerinde :a14, 2026-12-06, 1d
+  Plan yürütücü (21. parça) :a15, 2026-12-06, 1d
   Plan yürütücü (23. parça) :a16, after a15, 1d
   Ekip kipi — her makine GitHub klonundan bağımsız geliştirici :a17, after a2, 1d
 ```
