@@ -3,15 +3,15 @@
 Kod üretir; asıl kaynak alan notları. Kişinin notu bloğun dışına.
 
 <!-- yh:roadmap -->
-**%95 bitti** (881 / 921) · v0.1 %88 · bitiş ~1 gün
+**%95 bitti** (882 / 922) · v0.1 %88 · bitiş ~1 gün
 
 **Kilometre taşları:** v0.1 Özel yetenek reposu %88 · v1.0 Açık sürüm %75
 
-▶ **Şimdi:** [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-4a|MOT-DVR-4a Yan etki listesi]] · Motor › Devralma metodolojisi › 4 › 4a
+▶ **Şimdi:** [[Devralma metodolojisi 3 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-26|MOT-DVR-26 Yan etki listesi onay turu sorusuna ve kurulum eksik öteki özetlere bağlansın]] · Motor › Devralma metodolojisi (3. parça) › 26
 **Sıradaki:** 2. [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-5a|MOT-DVR-5a]] · 3. [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-9a|MOT-DVR-9a]] · 4. [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-10a|MOT-DVR-10a]]
 **Bekleyen sorular (11):** [[Başlangıç hattı 20 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-161|MOT-BAS-161]] · [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-21|MOT-DVR-21]] · [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-23|MOT-DVR-23]] · [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-17a|MOT-DVR-17a]] · [[Düzen — her madde yerli yerinde#^mot-dzn-2b|MOT-DZN-2b]] · [[Düzen — her madde yerli yerinde#^mot-dzn-4a|MOT-DZN-4a]] · [[Düzen — her madde yerli yerinde#^mot-dzn-6|MOT-DZN-6]] · [[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-2a|MOT-EKP-2a]]
 **Açık sorunlar (8):** [[S-0081 yh kos teşhis (dış) Kod hazır, 10 test geçiyor, da|S-0081]] · [[S-0082 Skill önerisi «mot-hrt» iş türü tekrarlıyor|S-0082]] · [[S-0083 Skill önerisi «mot-dzn» iş türü tekrarlıyor|S-0083]] · [[S-0084 MOT-HRT-51a Hazır harita işi rehberi taslağını geç|S-0084]] · [[S-0085 Skill önerisi «mot-dvr» iş türü tekrarlıyor|S-0085]] · [[S-0086 Tam takım kırık 4 test düştü (54873a2e)|S-0086]] · [[S-0088 yh kos teşhis (bağımlılık) MOT-KOS-119 kodu kendi|S-0088]] · [[S-0089 Skill önerisi «ekl-kur» iş türü tekrarlıyor|S-0089]]
-**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (894 bitti kaydı, 14 gün)
+**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (895 bitti kaydı, 14 gün)
 
 ```mermaid
 flowchart TD
@@ -79,8 +79,7 @@ flowchart TD
   - ~~[[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-1|1 Hedef talimatı veri sayılır]]~~
   - ~~[[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-2|2 Talimat enjeksiyonu taraması]]~~
   - ~~[[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-3|3 Komut risk kancası]]~~
-  - ★ [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-4|4 Taban yan etki incelemesi]] · sıra 1
-    - ▶ **[[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-4a|4a Yan etki listesi]]** · sıra 1
+  - ~~[[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-4|4 Taban yan etki incelemesi]]~~
   - ★ [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-5|5 Kötü niyetli repo örneği]] · sıra 2
     - ★ [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-5a|5a Uçtan uca]] · sıra 2
   - ~~[[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-6|6 Çalışma alanı girişi]]~~
@@ -111,7 +110,11 @@ flowchart TD
     - ★ [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-18a|18a Davranış testi önce]] · sıra 9
   - ★ [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-19|19 Büyük işte bağımsız gözden geçirme]] · sıra —
     - ★ [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-19a|19a Kapanış denetimi]] · sıra —
-- ~~[[Devralma metodolojisi 3 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu|Devralma metodolojisi (3. parça)]]~~
+- -- **[[Devralma metodolojisi 3 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu|Devralma metodolojisi (3. parça)]]**
+  - ~~[[Devralma metodolojisi 3 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-20|20 Belirsiz sorgu bulgusu görünür olsun]]~~
+  - ~~[[Devralma metodolojisi 3 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-22|22 İş ağacında yeni dosya kanıtı reddediliyor]]~~
+  - ~~[[Devralma metodolojisi 3 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-24|24 Araç adayı kuralını belgele]]~~
+  - ▶ **[[Devralma metodolojisi 3 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-26|26 Yan etki listesi onay turu sorusuna ve kurulum eksik öteki özetlere bağlansın]]** · sıra 1
 - -- **[[Düzen — her madde yerli yerinde|Düzen — her madde yerli yerinde]]**
   - ~~[[Düzen — her madde yerli yerinde#^mot-dzn-1|1 Taşıma çekirdeği: aynı projede alan değiştirme]]~~
   - -- [[Düzen — her madde yerli yerinde#^mot-dzn-2|2 Projeler arası taşıma]] · sıra —

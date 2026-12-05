@@ -25,3 +25,8 @@ kod: MOT-DVR
   - sade:: Belgeler eski araç kuralını anlatıyor; yeni aday kuralı yazılmalı
   - bulundu:: mot-dvr-1b
   - kanit:: docs/TASARIM.md ve skills/yh/reference/hat.md araç adayı kuralına (MOT-DVR-1b, arac.py) göre güncellendi; paket test listesi + test_arac, test_arac_zincir: 358 test OK; uvx ruff check . temiz; mypy koşulmadı (yalnız belge); commit yok
+- [ ] **26** Yan etki listesi onay turu sorusuna ve kurulum eksik öteki özetlere bağlansın [id:: mot-dvr-26] ^mot-dvr-26
+  - efor:: sonnet-low
+  - dosyalar:: motor/yolharitasi/onaytur.py,motor/yolharitasi/kesif.py,motor/yolharitasi/bosluk.py,skills/yh/reference/hat.md,tests/test_onaytur.py
+  - sade:: Zincirdeki onay sorusu yan etkileri de göstersin; eksik kurulum kırık sayılmasın
+  - bulundu:: mot-dvr-4a

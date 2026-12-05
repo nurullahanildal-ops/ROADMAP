@@ -51,14 +51,16 @@ Amaç: Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu, taze a
     - efor:: sonnet-medium
     - oncelik:: P3
     - kanit:: koruma.veri_riskleri + kanca.git: DB yıkıcı / üretim işaretli komut işçide dış eylem kapısında tek onaylı, yarım hatta sohbette ask; tests/test_koruma.py VeriRiskiTesti + VeriKancaTesti; koruma/kanca içe aktaran 28 test dosyası 430 test OK, ruff biçim düzeltmesi sonrası test_koruma+test_dis_eylem_1b+test_kanca 49 OK; uvx ruff check . temiz; mypy (python -m) 154 dosya temiz; commit yok, tam takım sürücüde
-- [ ] **4** Taban yan etki incelemesi [id:: mot-dvr-4] ^mot-dvr-4
+- [x] **4** Taban yan etki incelemesi [id:: mot-dvr-4] ^mot-dvr-4
   - kaynak:: [[F-0068 Devralmada güven sınırı hedef repo talimatı veri, yıkıcı komut onaylı]]
   - dosyalar:: motor/yolharitasi/taban.py, tests/test_taban.py
   - efor:: sonnet-medium
-  - [ ] **4a** Yan etki listesi [id:: mot-dvr-4a] ^mot-dvr-4a
+  - [x] **4a** Yan etki listesi [id:: mot-dvr-4a] ^mot-dvr-4a
     - kaynak:: [[F-0068 Devralmada güven sınırı hedef repo talimatı veri, yıkıcı komut onaylı]]
     - efor:: sonnet-medium
     - oncelik:: P3
+    - kanit:: taban.py: onaysız taban listesinde (yh yarim taban) pre/post betiği, migration, ağ ve veri riski satırları; eksik kurulum 'KURULUM EKSİK', sorun açmaz. test_taban + 9 modül: 108 test OK (2 atlandı), ruff temiz; mypy Uygulama Denetimi yüzünden koşulamadı. Zincir onay turu sorusuna bağlama (onaytur.py, liste dışı) yapılmadı: yeni maddede
+    - bulunan:: 0/1
 - [ ] **5** Kötü niyetli repo örneği [id:: mot-dvr-5] [dependsOn:: mot-dvr-2, mot-dvr-3] ^mot-dvr-5
   - kaynak:: [[F-0068 Devralmada güven sınırı hedef repo talimatı veri, yıkıcı komut onaylı]]
   - dosyalar:: tests/test_devralma_guven.py
