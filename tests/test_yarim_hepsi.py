@@ -187,7 +187,10 @@ class ZincirTazelikKaydiTesti(KasaTesti):
         (self.ayar.kok / ad).write_text(ad, encoding="utf-8")
         subprocess.run([*g, "add", ad], cwd=self.ayar.kok, check=True)
         subprocess.run([*g, "commit", "-q", "-m", ad], cwd=self.ayar.kok, check=True)
-        c = subprocess.run([*g, "rev-parse", "HEAD"], cwd=self.ayar.kok, check=True, capture_output=True, text=True)
+        c = subprocess.run(
+            [*g, "rev-parse", "HEAD"], cwd=self.ayar.kok, check=True,
+            capture_output=True, text=True, encoding="utf-8", errors="replace",
+        )
         return c.stdout.strip()
 
     def kayit(self, kod: str, girdi: str = "g", cikti: str = "c") -> dict[str, object]:
