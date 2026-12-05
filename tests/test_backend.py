@@ -265,3 +265,56 @@ class BackendTesti(KasaTesti):
         (self.kok / "requirements.txt").unlink()
         self.assertEqual(backend.cevap(backend.denetle(self.ayar), "isletim"), "uygulanmaz (backend yok)")
 
+    def test_veritabani_eksikleri_tek_bulgu(self) -> None:
+        d = backend.denetle(self.ayar)
+        bs = [b for b in d.bulgular if b.anahtar == "denetim:backend:veri:eksik"]
+        self.assertEqual(len(bs), 1)
+        self.assertIn("geri yükleme betiği", bs[0].baslik)
+        self.assertNotIn("yedek", bs[0].baslik, "backend'de yedek İşletim riski bulgusunda")
+        self.assertIn("**Veritabanı:** şema", backend.metin(d))
+
+    def test_veritabani_izleri_varsa_temiz(self) -> None:
+        self.yaz("db/schema.sql", "CREATE TABLE u (id int);\n")
+        self.yaz("migrations/001_ilk.sql", "CREATE TABLE u (id int);\n")
+        self.yaz("scripts/db_backup.sh", "pg_dump x\n")
+        self.yaz("scripts/db_restore.sh", "pg_restore x\n")
+        d = backend.denetle(self.ayar)
+        self.assertEqual([b.baslik for b in d.bulgular if b.baslik.startswith(("Veritabanı: iz", "Migration"))], [])
+        self.assertEqual(d.vt["sema"], "db/schema.sql")
+        self.assertEqual(d.vt["gocler"], ["migrations/001_ilk.sql"])
+        self.assertEqual(d.vt["geri"], "scripts/db_restore.sh")
+
+    def test_veritabani_backend_olmadan_yedek_de_aranir(self) -> None:
+        shutil.rmtree(self.kok / "app")
+        shutil.rmtree(self.kok / "tests")
+        (self.kok / "requirements.txt").unlink()
+        self.yaz("arac.py", 'import sqlite3\nc = sqlite3.connect("a")\n')
+        d = backend.denetle(self.ayar)
+        self.assertFalse(d.backend)
+        self.assertEqual(
+            [b.baslik for b in d.bulgular if b.konu == "veri"],
+            ["Veritabanı: iz yok: şema dosyası, migration zinciri, yedek betiği, geri yükleme betiği"],
+        )
+
+    def test_veritabani_yoksa_aranmaz(self) -> None:
+        shutil.rmtree(self.kok / "app")
+        shutil.rmtree(self.kok / "tests")
+        (self.kok / "requirements.txt").unlink()
+        d = backend.denetle(self.ayar)
+        self.assertEqual(d.vt, {})
+        self.assertNotIn("**Veritabanı:**", backend.metin(d))
+
+    def test_migration_zinciri_kopuk(self) -> None:
+        def rev(ad: str, onceki: str) -> None:
+            self.yaz(f"alembic/versions/{ad}.py", f'revision: str = "{ad}"\ndown_revision = {onceki}\n')
+
+        rev("a1", "None")
+        rev("b2", '"a1"')
+        self.assertEqual(backend.denetle(self.ayar).vt["kopuk"], [])
+        rev("c3", '"a1"')
+        rev("d4", '"yok9"')
+        d = backend.denetle(self.ayar)
+        kopuk = " | ".join(d.vt["kopuk"])
+        self.assertIn("önceki revizyon yok (yok9)", kopuk)
+        self.assertIn("3 uç (head)", kopuk)
+        self.assertEqual(len([b for b in d.bulgular if b.anahtar == "denetim:backend:veri:zincir"]), 1)

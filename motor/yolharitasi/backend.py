@@ -23,7 +23,7 @@ from .ayar import Ayar
 from .git import _git
 from .harita import Harita
 from .hata import YhHata
-from .katman import GIZLI_DESEN, _dosyalar, envanter, isletim, profil
+from .katman import GIZLI_DESEN, _dosyalar, envanter, isletim, profil, veritabani
 
 KONULAR = (
     ("katman", "Katmanlar"),
@@ -175,6 +175,7 @@ class Denetim:
     kaynak: str  # kod haritası kaynağı
     taranan: int
     envanter: dict[str, Any] = field(default_factory=dict)  # katman.envanter (MOT-DVR-7a)
+    vt: dict[str, Any] = field(default_factory=dict)  # katman.veritabani; boş = veritabanı yok (MOT-DVR-7c)
 
 
 def _yer(g: str, satir: int = 0) -> str:
@@ -426,6 +427,40 @@ def denetle(ayar: Ayar) -> Denetim:
             )
         )
     vt = [g for g in (izlenen or []) if g.lower().endswith(VT_UZANTI) and _proje_dosyasi(ayar, g)]
+    # --- veritabanı (MOT-DVR-7c): şema, migration zinciri, yedek / geri yükleme; eksikler tek bulgu ---
+    vtb: dict[str, Any] = {}
+    if orm or db_kod:
+        vtb = veritabani(kok, [g for g in tum if not SINAMA_YOL.search(g)], [g for g in asil if not SINAMA_YOL.search(g)])
+        eksik_vt = [] if vtb["sema"] else ["şema dosyası"]
+        # ORM'de göç klasörü hiç yoksa yukarıdaki göç bulgusu zaten söyler
+        if not vtb["gocler"] and not (orm and not goc):
+            eksik_vt.append("migration zinciri")
+        if not backend and not vtb["yedek"]:  # backend'de yedek İşletim riski bulgusunda
+            eksik_vt.append("yedek betiği")
+        if not vtb["geri"]:
+            eksik_vt.append("geri yükleme betiği")
+        if eksik_vt:
+            b.append(
+                Bulgu(
+                    "veri",
+                    "madde",
+                    f"Veritabanı: iz yok: {', '.join(eksik_vt)}",
+                    "şema ve migration depoda sürümlensin; yedek ve geri yükleme betikle yazılıp bir kez denensin",
+                    db_kod[:KANIT_SINIR] or ["manifest: " + ", ".join(orm)],
+                    anahtar=ANAHTAR_ON + "veri:eksik",  # eksik listesi değişse de ikinci madde açılmaz
+                )
+            )
+        if vtb["kopuk"]:
+            b.append(
+                Bulgu(
+                    "veri",
+                    "madde",
+                    f"Migration zinciri kopuk ({len(vtb['kopuk'])} kusur)",
+                    "önceki revizyonu geri getir ya da uçları birleştir (alembic merge heads)",
+                    vtb["kopuk"],
+                    anahtar=ANAHTAR_ON + "veri:zincir",
+                )
+            )
     if vt:
         b.append(
             Bulgu(
@@ -604,7 +639,7 @@ def denetle(ayar: Ayar) -> Denetim:
     for x in b:
         x.anahtar = x.anahtar or _anahtar(x.konu, re.sub(r"\d+", "", x.baslik))  # sayılar değişse de anahtar aynı
     env = envanter(kok, [g for g in mevcut if g not in test_kumesi], set(CATI) | set(ORM) | ARAYUZ_CATI)
-    return Denetim(backend, belirtiler, cati, orm, rotalar, katmanlar, b, str(kh.get("kaynak", "")), len(kod), env)
+    return Denetim(backend, belirtiler, cati, orm, rotalar, katmanlar, b, str(kh.get("kaynak", "")), len(kod), env, vtb)
 
 
 def cevap(d: Denetim, konu: str) -> str:
@@ -643,6 +678,14 @@ def envanter_satirlari(env: dict[str, Any]) -> list[str]:
     return st
 
 
+def veritabani_satiri(vt: dict[str, Any]) -> str:
+    yok = "bulunamadı"
+    return (
+        f"**Veritabanı:** şema {vt['sema'] or yok} · migration {len(vt['gocler']) or yok}"
+        f" · yedek {vt['yedek'] or yok} · geri yükleme {vt['geri'] or yok}"
+    )
+
+
 def metin(d: Denetim, yazildi: dict[str, Any] | None = None) -> str:
     st = ["# Mimari denetim 2/3: backend (MOT-BAS-10b)", ""]
     if d.backend:
@@ -658,6 +701,8 @@ def metin(d: Denetim, yazildi: dict[str, Any] | None = None) -> str:
     st.append(f"Taranan kod dosyası: {d.taranan}")
     if d.envanter:
         st += ["", *envanter_satirlari(d.envanter)]
+    if d.vt:
+        st.append(veritabani_satiri(d.vt))
     for k, ad in KONULAR:
         st.append("")
         st.append(f"**{ad}:** {cevap(d, k)}")
