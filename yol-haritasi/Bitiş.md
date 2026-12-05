@@ -18,14 +18,13 @@ gantt
   Herkese açık sürüm :a1, after a0, 1d
   section Kilometre taşı yok
   Başlangıç hattı (20. parça) :a2, 2026-12-05, 1d
-  Başlangıç hattı (21. parça) :a3, 2026-12-05, 1d
-  Devralma metodolojisi :a4, 2026-12-05, 1d
-  Devralma metodolojisi (2. parça) :a5, 2026-12-05, 1d
-  Düzen — her madde yerli yerinde :a6, 2026-12-05, 1d
-  Düzen — her madde yerli yerinde (2. parça) :a7, 2026-12-05, 1d
-  Ekip kipi — her makine GitHub klonundan bağımsız geliştirici :a8, 2026-12-05, 1d
-  Harita (12. parça) :a9, 2026-12-05, 1d
-  Plan yürütücü (21. parça) :a10, 2026-12-05, 1d
-  Plan yürütücü (23. parça) :a11, after a10, 1d
-  Eklenti ve kurulum :a12, 2026-12-05, 1d
+  Devralma metodolojisi :a3, 2026-12-05, 1d
+  Devralma metodolojisi (2. parça) :a4, 2026-12-05, 1d
+  Düzen — her madde yerli yerinde :a5, 2026-12-05, 1d
+  Düzen — her madde yerli yerinde (2. parça) :a6, 2026-12-05, 1d
+  Ekip kipi — her makine GitHub klonundan bağımsız geliştirici :a7, 2026-12-05, 1d
+  Harita (12. parça) :a8, 2026-12-05, 1d
+  Plan yürütücü (21. parça) :a9, 2026-12-05, 1d
+  Plan yürütücü (23. parça) :a10, after a9, 1d
+  Eklenti ve kurulum :a11, 2026-12-05, 1d
 ```
