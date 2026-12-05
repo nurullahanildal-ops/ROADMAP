@@ -4,8 +4,11 @@ import unittest
 from datetime import datetime, timedelta
 from unittest import mock
 
-from tests.ornek import KasaTesti
-from yolharitasi import olay, sorgu_paket, sorgu_tara
+from tests.ornek import KasaTesti, kur
+from yolharitasi import bilgi, olay, sorgu, sorgu_paket, sorgu_tara, sorgu_uygula
+from yolharitasi.ayar import yukle
+from yolharitasi.harita import Harita
+from yolharitasi.hata import YhHata
 
 SES = "alanlar/Backend-Çekirdek/Ses yolu.md"
 YABANCI = "Ajan kartlarında ajanlar ekranı görseli tıklanabilir"
@@ -223,6 +226,107 @@ class GereklilikTesti(KasaTesti):
         self._olay(90)
         _, cikti = sorgu_tara.calistir(self.ayar, self.harita())
         self.assertIn("N gereklilik: 1", cikti)
+
+
+class UygulaTesti(KasaTesti):
+    def _ekle(self, *satirlar: str) -> None:
+        self.not_yaz(SES, self.not_metni(SES) + "\n".join(satirlar) + "\n")
+
+    def _bulgu(self, gecis: str, parca: str = "") -> str:
+        sorgu_tara.calistir(self.ayar, self.harita())
+        bul = sorgu.oku(self.ayar)["bulgular"]
+        return sorgu_uygula.bulgu_no(next(b for b in bul if b["gecis"] == gecis and parca in b["ozet"]))
+
+    def _cevap(self, no: str, cevap: str) -> str:
+        return sorgu_uygula.calistir(self.ayar, self.harita(), [f"{no}={cevap}"])
+
+    def _kayit(self, no: str) -> dict[str, str]:
+        return next(b for b in sorgu.oku(self.ayar)["bulgular"] if sorgu_uygula.no_esit(b, no))
+
+    def test_tasi_aday_alana_tasir_ve_kisi_karari_yazar(self) -> None:
+        self._ekle(f"- [ ] **6** {YABANCI} [id:: be-ses-6] ^be-ses-6")
+        no = self._bulgu("L")
+        cikti = self._cevap(no, "tasi")
+        h = self.harita()
+        self.assertEqual(h.madde("be-ses-6").kutu, "-")
+        yeni = next(m for m in h.maddeler.values() if m.baslik.startswith(YABANCI) and m.kutu == " ")
+        self.assertEqual(yeni.alan.kod, "UI-AJN")
+        self.assertIn(f"BE-SES-6 taşındı: {yeni.kod}", cikti)
+        k = bilgi.kararlar_bul(self.ayar, self._kayit(no)["karar"])
+        self.assertEqual((k.kaynak, k.dugum.lower()), ("kisi", yeni.id))
+        self.assertNotIn("madde", self._kayit(no))
+
+    def test_tasi_verilen_alana(self) -> None:
+        self._ekle(f"- [ ] **6** {YABANCI} [id:: be-ses-6] ^be-ses-6")
+        self._cevap(self._bulgu("L"), "tasi:GUV-ONY")
+        yeni = [m for m in self.harita().maddeler.values() if m.baslik.startswith(YABANCI) and m.kutu == " "]
+        self.assertEqual([m.alan.kod for m in yeni], ["GUV-ONY"])
+
+    def test_oneri_cevabi_mekanik_uygulanir(self) -> None:
+        self._ekle(f"- [ ] **6** {YABANCI} [id:: be-ses-6] ^be-ses-6")
+        self._cevap(self._bulgu("L"), "öneri")
+        self.assertEqual(self.harita().madde("be-ses-6").kutu, "-")
+
+    def test_motor_adayinda_hedefsiz_tasi_bulguyu_acik_birakir(self) -> None:
+        YanlisYerTesti._motor(self, "Pusula")  # type: ignore[arg-type]
+        self._ekle("- [ ] **6** Pusula'nın rapor çıktısı düzeltilir [id:: be-ses-6] ^be-ses-6")
+        no = self._bulgu("L")
+        once = len(bilgi.kararlar(self.ayar))
+        with self.assertRaisesRegex(YhHata, "tasi:Pusula:<ALAN>"):
+            self._cevap(no, "tasi")
+        self.assertIsNone(self._kayit(no).get("durum"))
+        self.assertEqual(len(bilgi.kararlar(self.ayar)), once)
+
+    def test_tasi_baska_projeye(self) -> None:
+        YanlisYerTesti._motor(self, "Pusula")  # type: ignore[arg-type]
+        hedef = kur(self._gecici / "Pusula")
+        self._ekle("- [ ] **6** Pusula'nın rapor çıktısı düzeltilir [id:: be-ses-6] ^be-ses-6")
+        no = self._bulgu("L")
+        cikti = self._cevap(no, "tasi:Pusula:GUV-ONY")
+        self.assertIn("BE-SES-6 taşındı: Pusula:GUV-ONY-2", cikti)
+        self.assertIn("guv-ony-2", Harita.yukle(yukle(hedef)).maddeler)
+        self.assertEqual(bilgi.kararlar_bul(self.ayar, self._kayit(no)["karar"]).dugum.lower(), "be-ses-6")
+
+    def test_havuz_maddeyi_havuza_alir(self) -> None:
+        self._ekle("- [ ] **6** Eski fikir [id:: be-ses-6] ^be-ses-6")
+        zaman = (datetime.now().astimezone() - timedelta(days=90)).isoformat(timespec="seconds")
+        with mock.patch.object(olay, "simdi", return_value=zaman):
+            olay.yaz(self.ayar.durum_dizini, "ekle", id="be-ses-6")
+        no = self._bulgu("N")
+        self._cevap(no, "havuz")
+        self.assertEqual(self.harita().madde("be-ses-6").deger("onay"), "havuz")
+        self.assertEqual(self._kayit(no)["durum"], "karar")
+
+    def test_sirala_ortak_dosyada_butun_eksik_baglari_ekler(self) -> None:
+        self._ekle(*(SiraTesti._madde(n, dosya="motor/a.py") for n in ("6", "7", "8")))
+        self._cevap(self._bulgu("M", "BE-SES-8 sırasız"), "sirala")
+        self.assertEqual(sorted(self.harita().madde("be-ses-8").bagimli), ["be-ses-6", "be-ses-7"])
+
+    def test_sirala_iptal_maddeye_bagi_siler(self) -> None:
+        self._ekle(SiraTesti._madde("6", kutu="-"), SiraTesti._madde("7", "[dependsOn:: be-ses-6, be-ses-2]"))
+        self._cevap(self._bulgu("M", "iptal edilmiş"), "sırala")
+        self.assertEqual(self.harita().madde("be-ses-7").bagimli, ["be-ses-2"])
+
+    def test_sirala_ters_bagda_beklenen_maddeyi_one_alir(self) -> None:
+        self._ekle(
+            SiraTesti._madde("9", "[dependsOn:: be-ses-10]"),
+            SiraTesti._madde("10", dosya="motor/b.py"),
+            SiraTesti._madde("10a", girinti="  "),
+        )
+        self._cevap(self._bulgu("M", "numara sırasına ters"), "sirala")
+        h = self.harita()
+        dokuz, on = h.madde("be-ses-9"), h.madde("be-ses-10")
+        self.assertLess(on.satir, dokuz.satir)
+        self.assertEqual(dokuz.bagimli, ["be-ses-10"])
+        self.assertEqual(on.deger("dosyalar"), "motor/b.py")
+        self.assertEqual([c.id for c in on.cocuklar], ["be-ses-10a"])
+
+    def test_gecise_uymayan_eylem_reddedilir(self) -> None:
+        self._ekle(SiraTesti._madde("9", "[dependsOn:: be-ses-10]"), SiraTesti._madde("10"))
+        no = self._bulgu("M")
+        with self.assertRaisesRegex(YhHata, "uygulanmaz"):
+            self._cevap(no, "havuz")
+        self.assertIsNone(self._kayit(no).get("durum"))
 
 
 if __name__ == "__main__":
