@@ -748,7 +748,11 @@ function ustSerit(v, z) {
   var renk = (s.renkler || []).map(function (r) {
     return '<span class="renk r-' + esc(r.kod) + (Number(r.sayi) ? "" : " sifir") + '"><i></i>' + esc(r.ad) + " <b>" + r.sayi + "</b></span>";
   }).join("");
-  var hap = '<span class="hap canlihap ' + (su.canli ? "canli" : "durdu") + '" role="button" tabindex="0" title="' + esc(su.son ? "Son adım: " + su.son + " · tıkla: son adımlar" : "Koşu · tıkla: son adımlar") + '">' + (su.kip === "gece" ? "Gece koşusu: " : "Koşu: ") + (su.canli ? "Canlı" : "Durdu") + (su.madde ? " · " + esc(su.madde) : "") + (su.adim ? " · " + su.adim + " adım" : "") + "</span>";
+  var hap = '<span class="hap canlihap ' + (su.canli ? "canli" : "durdu") + '" role="button" tabindex="0" title="' + esc(su.son ? "Son adım: " + su.son + " · tıkla: son adımlar" : "Koşu · tıkla: son adımlar") + '">' + (su.kip === "gece" ? "Gece koşusu: " : "Koşu: ") + (su.canli ? "Canlı" : "Durdu") + (su.makine ? " · " + ekipAdi(su.makine) : "") + (su.madde ? " · " + esc(su.madde) : "") + (su.adim ? " · " + su.adim + " adım" : "") + "</span>";
+  // Ekip kipi: öteki makinede bitmiş ama bu ağaçta henüz açık maddeler (ana dal / birleşmeyi bekleyen dallar) sayıya
+  // katıldı; kaçının PR'da beklediği ayrıca yazılır (iki makinenin paneli aynı sayıyı gösterir).
+  var ort = (s.ekip || {}).ortak || {};
+  if (ort.pr) hap += '<span class="hap sade" title="' + esc("Birleşmeyi bekleyen dallar: " + (ort.dallar || []).join(", ")) + '">PR bekliyor ' + ort.pr + "</span>";
   var ara = '<input type="search" class="f-q" placeholder="Ara: kimlik, başlık ya da not" aria-label="Ara" value="' + esc(f.q || "") + '">';
   var kodsec = '<label class="kodsec"><input type="checkbox" class="kodsec"> Kodları göster</label>';
   return '<header class="ust">' + dal + ara + sec("f-durum", "Durum", "Tüm durumlar", f.durum || "", durumlar) +

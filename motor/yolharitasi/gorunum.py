@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
 from typing import Any
 
@@ -167,6 +168,21 @@ def _motorlar_yaz(ayar: Ayar) -> None:
     blok_yaz(r, "motorlar", motorlar_md(ozet), [f"# Roadmap · {ayar.ad}", ""])
 
 
+_DAMGA_RE = re.compile(r" · güncellendi \S+$")
+
+
+def _simdi_yaz(yol: Path, satirlar: list[str]) -> None:
+    """SIMDI.md'yi yalnız içerik değiştiyse yazar: tek fark "güncellendi" damgasıysa dosyaya dokunmaz. Her commit
+    sonrası panelin `uret`i yalnız damgayı değiştirip ağacı kirletiyordu (`yh ekip al` temiz ağaç ister)."""
+    try:
+        eski = yol.read_text(encoding="utf-8").split("\n")
+    except OSError:
+        eski = []
+    if [_DAMGA_RE.sub("", x) for x in eski] == [_DAMGA_RE.sub("", x) for x in [*satirlar, ""]]:
+        return
+    not_yaz(yol, satirlar)
+
+
 def uret(ayar: Ayar, otomatik: bool = False, maddeler: bool = False) -> list[Path]:
     """SIMDI.md + Roadmap.md + Bitiş.md + Harita.canvas + 00 Proje Tanıtımı.md (§11.4) + `_durum/harita.json` (F-0012;
     okuma kipinde yazılmaz). Hattın `maddeler` aşaması başladıysa (MOT-BAS-1g) Harita.canvas alt dal seviyesini her
@@ -176,7 +192,7 @@ def uret(ayar: Ayar, otomatik: bool = False, maddeler: bool = False) -> list[Pat
     with olay.Kilit(ayar.durum_dizini):
         h = Harita.yukle(ayar)
         yol = ayar.harita / "SIMDI.md"
-        not_yaz(yol, simdi_md(h, otomatik).split("\n"))
+        _simdi_yaz(yol, simdi_md(h, otomatik).split("\n"))
         veri = haritaveri.yaz(ayar, h, otomatik)
         yedek = ayar.durum_dizini / harita_sayfa.DOSYA
         if veri and yedek.is_file():  # MOT-HRT-5b: yedek sayfa daha önce açıldıysa panelle birlikte yenilenir

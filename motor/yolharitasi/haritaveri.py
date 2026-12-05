@@ -565,13 +565,19 @@ def ayrinti(ayar: Ayar, h: Harita, kararlar: list[dict[str, Any]], dersler: list
 
 
 def veri(ayar: Ayar, h: Harita, otomatik: bool = False) -> dict[str, Any]:
-    # Harita bu çağrıda değişmez: kilometre bilgisi (her sıra / kapı sorgusunda baştan hesaplanır) bir kez hesaplanır.
-    bilgi = h.kilometre_bilgi()
-    h.kilometre_bilgi = lambda: bilgi  # type: ignore[method-assign]
-    try:
-        return _veri(ayar, h, otomatik)
-    finally:
-        del h.kilometre_bilgi
+    from . import ekip_gorunum
+
+    # Ekip kipi: öteki makinede bitmiş (origin/<ana> ya da bekleyen ekip dalı) maddeler panelde de bitmiş görünür;
+    # iki makinenin paneli aynı sayıyı gösterir. Kaplama yalnız bu veri üretilirken geçerli, notlara yazılmaz.
+    kap = ekip_gorunum.kaplama(ayar, h)
+    with ekip_gorunum.uygula(h, kap):
+        # Harita bu çağrıda değişmez: kilometre bilgisi (her sıra / kapı sorgusunda baştan hesaplanır) bir kez hesaplanır.
+        bilgi = h.kilometre_bilgi()
+        h.kilometre_bilgi = lambda: bilgi  # type: ignore[method-assign]
+        try:
+            return _veri(ayar, h, otomatik, kap)
+        finally:
+            del h.kilometre_bilgi
 
 
 def _canli_kod(ayar: Ayar | None) -> str:
@@ -624,8 +630,10 @@ def _renkler(h: Harita, canli: str) -> list[dict[str, Any]]:
             continue
         if m.kutu == "x":
             sayi["tamam"] += 1
+        elif canli and m.kod == canli:  # yürüyen madde (eşte yürüyorsa bu ağaçta hâlâ `[ ]` olabilir)
+            sayi["devam"] += 1
         elif m.kutu == "/":
-            sayi["devam" if m.kod == canli else "yarim"] += 1
+            sayi["yarim"] += 1
         elif m.kutu == "?":
             sayi["soru"] += 1
         elif m.kutu == "!":
@@ -648,15 +656,23 @@ def _dallar(h: Harita) -> list[dict[str, Any]]:
     return [{"ad": ad, **d, **({"evre": evre[ad]} if ad in evre else {})} for ad, d in sonuc.items()]
 
 
-def serit(ayar: Ayar, h: Harita, surucu: dict[str, Any]) -> dict[str, Any]:
-    """Üst şerit: git dalı, dal seçicisi, renk anahtarı, gece sürücüsü hapı (canlı / durdu + yürüyen madde)."""
+def serit(ayar: Ayar, h: Harita, surucu: dict[str, Any], kap: dict[str, str] | None = None) -> dict[str, Any]:
+    """Üst şerit: git dalı, dal seçicisi, renk anahtarı, gece sürücüsü hapı (canlı / durdu + yürüyen madde).
+    Ekip kipinde bu makinede koşu yoksa koşusu süren eşin koşusu gösterilir (`makine` ile); iki panel aynı hapı görür."""
+    from . import ekip_gorunum
+
     makineler = _is_makineleri(ayar)
     ekip_v = _ekip(ayar)
+    su = {k: surucu.get(k) for k in ("canli", "kip", "madde", "adim", "son")}
+    if not su["canli"] and (es := ekip_gorunum.es_kosu(ayar)):
+        su = {"canli": True, "kip": es["kip"], "madde": es["madde"], "adim": es["adim"], "son": "", "makine": es["makine"]}
+    if ekip_v and kap:
+        ekip_v["ortak"] = ekip_gorunum.ozet(kap)
     return {
         "dal": git.dal(ayar.kok),
         "dallar": _dallar(h),
-        "renkler": _renkler(h, surucu.get("madde") or ""),
-        "surucu": {k: surucu.get(k) for k in ("canli", "madde", "adim", "son")},
+        "renkler": _renkler(h, su.get("madde") or ""),
+        "surucu": su,
         **({"makineler": makineler} if makineler and not ekip_v else {}),
         **({"ekip": ekip_v} if ekip_v else {}),
     }
@@ -813,9 +829,9 @@ def alt_serit(ayar: Ayar, kararlar: list[dict[str, Any]], zaman: list[dict[str, 
     }
 
 
-def durum_cubugu(p: dict[str, Any]) -> dict[str, Any]:
-    """VS Code durum çubuğu satırı: yüzde, yürüyen madde, bekleyen soru sayısı (+ hazır metin)."""
-    yuzde, madde, soru = p["bitis"]["yuzde"], p["surucu"]["madde"], p["kisiden"]["sayi"]
+def durum_cubugu(p: dict[str, Any], su: dict[str, Any] | None = None) -> dict[str, Any]:
+    """VS Code durum çubuğu satırı: yüzde, yürüyen madde (ekipte eşinki de), bekleyen soru sayısı (+ hazır metin)."""
+    yuzde, madde, soru = p["bitis"]["yuzde"], (su or p["surucu"])["madde"], p["kisiden"]["sayi"]
     parca = [f"%{yuzde}"]
     if madde:
         parca.append(madde)
@@ -844,20 +860,21 @@ def motorlar(ayar: Ayar) -> list[dict[str, Any]]:
     return ozet
 
 
-def _veri(ayar: Ayar, h: Harita, otomatik: bool) -> dict[str, Any]:
+def _veri(ayar: Ayar, h: Harita, otomatik: bool, kap: dict[str, str] | None = None) -> dict[str, Any]:
     olaylar = olay.oku(ayar.durum_dizini)
     sor = sorunlar(ayar, h, olaylar)
     kar = karar_listesi(ayar, h)
     p = pano(ayar, h, otomatik)
     zaman = zaman_cizelgesi(h, olaylar)
+    s = serit(ayar, h, p["surucu"], kap or {})
     return {
         "bicim": VERI_BICIMI,
         "proje": ayar.ad,
         "uretildi": olay.simdi(),
         "pano": p,
-        "serit": serit(ayar, h, p["surucu"]),
+        "serit": s,
         "alt_serit": alt_serit(ayar, kar, zaman),
-        "durum_cubugu": durum_cubugu(p),
+        "durum_cubugu": durum_cubugu(p, s["surucu"]),
         "yol": yol_listesi(h, ayar),
         "saglik": _saglik(olaylar),
         "sorunlar": sor,

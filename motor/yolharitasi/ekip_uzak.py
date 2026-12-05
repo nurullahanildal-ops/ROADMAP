@@ -5,7 +5,8 @@
   (`kos devret --kip`); koşu zaten sürüyorsa yalnız not düşer. Ardından nabzını (`refs/yh/nabiz/<makine>`: koşu
   çalışıyor mu, kip, zaman) durum değişince ya da 10 dakikada bir iter, öteki makinelerin nabzını yerel önbelleğe
   (`_durum/ekip_esler.json`) yazar. Panel düğmesi ("Laptopta başlat" / "Ana bilgisayarda başlat") bu önbellekten çizilir.
-- `gorev_kur(ayar, onay)`: Windows görevi `yh-ekip-dinle` (dakikada bir, pencere açmadan `pythonw yh.py ekip dinle`).
+- `gorev_kur(ayar, onay)`: Windows görevi `yh-ekip-dinle` (dakikada bir, pencere açmadan:
+  `conhost --headless python yh.py ekip dinle`).
 
 İstek yalnız kip taşır (`gece` | `kos`); komut taşımaz: uzaktan keyfi komut çalışmaz. Ref biçimi `ekip.py` sahipliğiyle
 aynı: boş ağaçlı commit, iletisi JSON.
@@ -32,7 +33,7 @@ ISTEK = "refs/yh/istek/"
 NABIZ = "refs/yh/nabiz/"
 KIPLER = ("gece", "kos")
 NABIZ_SN = 600  # durum değişmese de bu sürede bir nabız itilir
-CEVRIMICI_SN = 180  # nabzı bundan yeni makine "açık" sayılır (görev dakikada bir)
+CEVRIMICI_SN = NABIZ_SN + 180  # nabzı bundan yeni makine "açık" sayılır (durum değişmezse nabız NABIZ_SN'de bir gelir)
 ESLER = "ekip_esler.json"
 SON_NABIZ = "ekip_nabiz.json"
 GOREV = "yh-ekip-dinle"
@@ -121,13 +122,23 @@ def _kosu(ayar: Ayar, canli: Callable[[int], bool]) -> tuple[bool, str]:
     return False, ""
 
 
+def _yuruyen(ayar: Ayar, kosu: bool) -> tuple[str, int]:
+    """Koşu sürüyorsa yürüyen madde kodu ve adım sayısı (`kos_canli.json`); panel hapı eşte de bunu gösterir."""
+    from . import kos
+
+    m = kos.canli_oku(ayar).get("madde") if kosu else None
+    return (str(m.get("kod") or ""), int(m.get("adim") or 0)) if isinstance(m, dict) else ("", 0)
+
+
 def _nabiz(ayar: Ayar, kosu: bool, kip: str, saat: Callable[[], float]) -> str:
-    """Nabzı gerekiyorsa iter: durum değiştiyse ya da `NABIZ_SN` geçtiyse."""
+    """Nabzı gerekiyorsa iter: durum (koşu, kip, rol, yürüyen madde) değiştiyse ya da `NABIZ_SN` geçtiyse.
+    Adım sayısı durum sayılmaz (her adımda itilmesin); madde değişince ya da süre dolunca gider."""
     from . import ekip_kos
 
     kok, biz = ayar.kok, ekip.makine_adi(ayar.kok)
     yol = ayar.durum_dizini / SON_NABIZ
-    durum = {"kosu": kosu, "kip": kip, "rol": ekip_kos.rol(kok)}
+    madde, adim = _yuruyen(ayar, kosu)
+    durum = {"kosu": kosu, "kip": kip, "rol": ekip_kos.rol(kok), "madde": madde}
     try:
         once = json.loads(yol.read_text(encoding="utf-8"))
     except (OSError, ValueError):
@@ -135,7 +146,7 @@ def _nabiz(ayar: Ayar, kosu: bool, kip: str, saat: Callable[[], float]) -> str:
     if once.get("durum") == durum and saat() - float(once.get("saat") or 0) < NABIZ_SN:
         return ""
     ref = NABIZ + biz
-    sha = _commit(kok, {**durum, "makine": biz, "zaman": _zaman()})
+    sha = _commit(kok, {**durum, "adim": adim, "makine": biz, "zaman": _zaman()})
     kod, _, e = ekip._git(kok, "push", "--quiet", "--force", ekip.UZAK, f"{sha}:{ref}")  # yalnız kendi nabız ref'i
     if kod != 0:
         return f"nabız itilemedi: {e[:120]}"
@@ -156,7 +167,8 @@ def _esleri_yaz(ayar: Ayar, saat: Callable[[], float]) -> dict[str, dict[str, An
             yas = float("inf")
         s[ad] = {
             "makine": ad, "zaman": v.get("zaman"), "kosu": bool(v.get("kosu")), "kip": v.get("kip") or "",
-            "rol": v.get("rol") or "", "acik": yas < CEVRIMICI_SN,
+            "rol": v.get("rol") or "", "madde": v.get("madde") or "", "adim": int(v.get("adim") or 0),
+            "acik": yas < CEVRIMICI_SN,
         }
     yol = ayar.durum_dizini / ESLER
     yol.parent.mkdir(parents=True, exist_ok=True)
@@ -181,6 +193,35 @@ def esler(kok: Path, harita: Path | None = None, saat: Callable[[], float] = tim
             yas = float("inf")
         s[ad] = {**e, "acik": yas < CEVRIMICI_SN}
     return s
+
+
+def _uzak_dallar(kok: Path) -> str:
+    return ekip._git(kok, "for-each-ref", "--format=%(objectname) %(refname)", f"refs/remotes/{ekip.UZAK}/")[1]
+
+
+def _getir(ayar: Ayar) -> bool:
+    """Uzak dalları getirir (ana dal + ekip dalları; ağdaki tek iş budur, GitHub'da ücretsiz). Değişti mi?"""
+    once = _uzak_dallar(ayar.kok)
+    kod, _, e = ekip._git(ayar.kok, "fetch", "--quiet", "--prune", ekip.UZAK)
+    if kod != 0:
+        raise YhHata(f"fetch: {e[:120]}")
+    return _uzak_dallar(ayar.kok) != once
+
+
+def _panel_tazele(ayar: Ayar) -> bool:
+    """`_durum/harita.json`'u yeniler: panel öteki makinenin bitirdiğini ve koşusunu görür. Kilit meşgulse atlar."""
+    from . import haritaveri, olay
+    from .harita import Harita
+
+    try:
+        with olay.Kilit(ayar.durum_dizini, bekle=5.0):
+            return haritaveri.yaz(ayar, Harita.yukle(ayar)) is not None
+    except (YhHata, OSError, TimeoutError):
+        return False
+
+
+def _es_ozu(es: dict[str, dict[str, Any]]) -> list[tuple[Any, ...]]:
+    return sorted((a, e.get("acik"), e.get("kosu"), e.get("madde"), e.get("adim")) for a, e in es.items())
 
 
 def dinle(
@@ -212,7 +253,11 @@ def dinle(
         kosu, kip_s = _kosu(ayar, canli)
         if n := _nabiz(ayar, kosu, kip_s, saat):
             parca.append(n)
+        es_once = esler(ayar.kok, ayar.harita, saat)
         es = _esleri_yaz(ayar, saat)
+        degisti = _getir(ayar) | (_es_ozu(es) != _es_ozu(es_once))
+        if degisti and _panel_tazele(ayar):
+            parca.append("panel tazelendi")
         parca.append("eşler: " + (", ".join(f"{a} {'açık' if e['acik'] else 'kapalı'}" for a, e in es.items()) or "yok"))
     except YhHata as e:
         parca.append(f"ağ: {e}"[:200])
@@ -220,12 +265,15 @@ def dinle(
 
 
 def gorev_komutu(kok: Path) -> list[str]:
-    """Görevin çalıştıracağı komut: pencere açmayan `pythonw` + depo `yh.py`."""
+    """Görevin çalıştıracağı komut. Windows: `conhost --headless python.exe yh.py`: süreç penceresiz (gizli) bir
+    konsol alır, `git` / `gh` çocukları da onu paylaşır. `pythonw` konsolsuzdur: eski kodla her çocuk pencere açardı."""
     py = Path(sys.executable)
-    pyw = py.with_name("pythonw.exe")
-    calistir = str(pyw if pyw.is_file() else py)
+    if py.name.lower() == "pythonw.exe" and py.with_name("python.exe").is_file():
+        py = py.with_name("python.exe")
     yh = Path(__file__).resolve().parents[2] / "yh.py"
-    return [calistir, str(yh), "--kok", str(kok), "ekip", "dinle"]
+    komut = [str(py), str(yh), "--kok", str(kok), "ekip", "dinle"]
+    conhost = Path(os.environ.get("WINDIR", r"C:\Windows")) / "System32" / "conhost.exe"
+    return [str(conhost), "--headless", *komut] if os.name == "nt" and conhost.is_file() else komut
 
 
 def gorev_kur(ayar: Ayar, onay: bool = False, calistir: Callable[[list[str]], int] | None = None) -> str:

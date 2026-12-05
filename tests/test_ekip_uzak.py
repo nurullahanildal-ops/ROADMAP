@@ -5,8 +5,10 @@ from __future__ import annotations
 
 import io
 import json
+import os
 import shutil
 import subprocess
+import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
 from unittest import mock
@@ -101,6 +103,15 @@ class UzakBaslatTesti(EkipKurulum):
             self.assertIn("kuruldu", ekip_uzak.gorev_kur(self.ayar, True, lambda k: kayit.append(k) or 0))
         self.assertEqual(kayit[0][:6], ["schtasks", "/Create", "/F", "/TN", ekip_uzak.GOREV, "/SC"])
         self.assertTrue(kayit[0][-1].endswith("ekip dinle"))
+
+    @unittest.skipUnless(os.name == "nt", "yalnız Windows")
+    def test_gorev_gizli_konsolla_calisir(self) -> None:
+        """pythonw konsolsuzdur, her git çocuğu pencere açar: görev conhost --headless + python.exe ile koşar."""
+        komut = ekip_uzak.gorev_komutu(self.ayar.kok)
+        self.assertEqual(Path(komut[0]).name.lower(), "conhost.exe")
+        self.assertEqual(komut[1], "--headless")
+        self.assertNotEqual(Path(komut[2]).name.lower(), "pythonw.exe")
+        self.assertEqual(komut[-2:], ["ekip", "dinle"])
 
     def test_panel_dugmesi_cli_json_ekipte_istek_gonderir(self) -> None:
         cikti = io.StringIO()
