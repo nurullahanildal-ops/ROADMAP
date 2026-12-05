@@ -31,7 +31,7 @@ kod: MOT-DZN
     - oncelik:: P2
     - dosyalar:: motor/yolharitasi/tasi.py, motor/yolharitasi/proje.py, tests/test_tasi_proje.py
     - kanit:: test 60/60 (test_tasi_proje 8 yeni, test_tasi, test_proje, test_proje_yonlendir); ruff ve mypy temiz. proje.hedef_motor: --hedef <proje>:<alan> yalniz [[motor]] listesindeki yh kurulu projeye yazar (K-0283), degilse yazmaz, yh proje ekle / yh-kur onerir; iki haritada dogrula, bozulursa ikisi de geri alinir. Proje sinirini asan bagli dal reddedilir (baglar MOT-DZN-2b). Gercek motor projesinde deneme yapilmadi.
-  - [/] **2b** Projeler arası bağ ve kaynak izi [id:: mot-dzn-2b] [dependsOn:: mot-dzn-2a] ^mot-dzn-2b
+  - [x] **2b** Projeler arası bağ ve kaynak izi [id:: mot-dzn-2b] [dependsOn:: mot-dzn-2a] ^mot-dzn-2b
     - kaynak:: [[F-0063 Düzen her madde yerli yerinde (taşıma, sıra, gereklilik)]]
     - efor:: sonnet-medium
     - oncelik:: P2

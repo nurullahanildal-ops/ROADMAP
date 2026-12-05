@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: kisi
 tarih: 2026-12-05
 dugum: mot-dzn-2b
+uygulandi: 2026-12-05
 ---
 # K-0309 MOT-DZN-2b: varsayılan ikinci:<proje>:<kod> bağı ve --bagli komut seçeneği için dosya listesi dışındaki cli.py, dogrula.py, bicim.py (ve testi) de değişmeli. Eklensin mi?
 
