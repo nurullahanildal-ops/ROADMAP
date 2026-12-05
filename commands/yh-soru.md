@@ -13,7 +13,7 @@ Plan mode'da (salt okuma):
 1. **Teşhis özeti:** `yh teshis "<şikâyet>"` (jeton harcamaz, en çok 4 KB). Her ölçünün kanıt satırı `· satır N, M` ile günlük satırını verir;
    konuyla ilgili ölçüler önde. Komut yoksa `yh kos olcum` ile yetin ve bunu planda yaz. Ham günlüğü okuma.
 2. **Kök neden:** özetten kök neden adaylarını çıkar. Her aday JSON bulgu:
-   `{"mercek": "teshis", "onem": "...", "baslik": "...", "kanit": "olaylar.jsonl:<satır>", "oneri": "..."}`.
+   `{"mercek": "teshis", "onem": "...", "ozet": "...", "kanit": "olaylar.jsonl:<satır>", "oneri": "..."}`.
    Kanıt tek satır: özetteki satır numarasından biri (`olaylar.jsonl:11`). Kanıtı olmayan aday yazılmaz; tahmin bulgu değildir. Belirti ile kök nedeni ayır (yavaşlık belirti, büyüyen paket kök neden).
 3. **Soru turu:** kanıtın çözmediği noktalar ve çözüm seçimi için en çok 4 soru, her biri en çok 3 seçenek, önerilen önde.
    Her soru önce süzgeçten: `yh sor --kisiye "<soru>" --secenek a --secenek b --oneri a --konu teshis`.

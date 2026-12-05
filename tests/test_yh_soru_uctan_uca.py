@@ -57,7 +57,6 @@ def bulgu(kanit: str) -> dict[str, object]:
     return {
         "mercek": "teshis",
         "onem": "YÜKSEK",
-        "baslik": "Kapanmayan denemeler iş başına süreyi şişiriyor",
         "ozet": "Kapanmayan denemeler iş başına süreyi şişiriyor; plan erimiyor",
         "kanit": kanit,
         "oneri": "Kapanmayan denemenin nedenini koşudan önce yakala",
