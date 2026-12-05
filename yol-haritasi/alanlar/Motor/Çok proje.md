@@ -119,6 +119,6 @@ kod: MOT-PRJ
   - secenek:: Maddeyi ertele (taslak Temp klasöründe, silinebilir)
   - oneri:: PowerShell komutunu çalıştırdım, ajan doğrulayıp kapatsın
   - kanit:: test 38/38 tests/test_proje.py tests/test_proje_yonlendir.py tests/test_proje_gorunum.py tests/test_eklenti_proje.py · dosya: .claude/skills/mot-prj/SKILL.md · commit 7b0704e0 (kişi onayıyla kopyalandı) · 88 satır, CR 0, andığı yollar var
-- [ ] **14** Çözüm: Koşu yazma sınırını konu dışı dosyalarla kendiliğinden genişletiyor [id:: mot-prj-14] ^mot-prj-14
+- [/] **14** Çözüm: Koşu yazma sınırını konu dışı dosyalarla kendiliğinden genişletiyor [id:: mot-prj-14] ^mot-prj-14
   - oncelik:: P0
   - sorun:: S-0079

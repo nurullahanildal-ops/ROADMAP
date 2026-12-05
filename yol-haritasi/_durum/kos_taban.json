@@ -808,5 +808,28 @@
 "yol-haritasi/_durum/olaylar.jsonl": "8b61ed42493c52ef0cad650140911352ac63ec33",
 "yol-haritasi/alanlar/Motor/Başlangıç hattı 20 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak.md": "b2a42e0e2602dbdfee30f7fa44f850fa641e985a",
 "yol-haritasi/alanlar/Motor/Plan yürütücü 20 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma.md": "8a1ae713e9e69afdeb0b0f83095954997fbe99a4"
+},
+"mot-prj-14": {
+"yol-haritasi/SIMDI.md": "e5a31a48fdef0de51aa28dfed9f5bfacc820589c",
+"yol-haritasi/_durum/Harita.html": "e69cb7bde56d1de1a30f9c762d353c6af6795802",
+"yol-haritasi/_durum/dosya_ajan.json": "ce3200be6e4205bcedd2803e4a29dbe1da3ada94",
+"yol-haritasi/_durum/dosya_tahmin.json": "432f4e36eb41df19439a38800d02f02c635c97f4",
+"yol-haritasi/_durum/olaylar.jsonl": "2e7cc289807e0cd89398903535522121271ece38",
+"yol-haritasi/alanlar/Motor/Çok proje.md": "8bc31288c60dcee2f8a396e0490b4bfdd760115b"
+},
+"mot-kos-118": {
+"yol-haritasi/00 Proje Tanıtımı.md": "c0b43e143a270b36ff01ebca01a15714dd0a6d8c",
+"yol-haritasi/Roadmap.md": "f331cb79dbc3f101036f4087b6f2859abbd492f7",
+"yol-haritasi/SIMDI.md": "2f33411d9b03254db672d8ba29cd52cbe89c1a1d",
+"yol-haritasi/_durum/Harita.html": "bdf91ebaa50c1129583a808e5aa692cec176c4de",
+"yol-haritasi/_durum/dosya_ajan.json": "ce3200be6e4205bcedd2803e4a29dbe1da3ada94",
+"yol-haritasi/_durum/dosya_tahmin.json": "432f4e36eb41df19439a38800d02f02c635c97f4",
+"yol-haritasi/_durum/kos_taban.json": "8da134705249683a2e4cfbef21bd7acab9b16380",
+"yol-haritasi/_durum/limit.json": "66abf9de6dbae4192d2c2e6a8673d056c23d1406",
+"yol-haritasi/_durum/olaylar.jsonl": "51e86b390d636f02fecaa1abc732cb5a6d34f5d8",
+"yol-haritasi/alanlar/Motor/Başlangıç hattı 20 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak.md": "d02832c850b8285cf5a89260d0910a4332db8284",
+"yol-haritasi/alanlar/Motor/Harita 11 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol.md": "58a2d15624163874945d1c848a74c6a0fb951a1d",
+"yol-haritasi/alanlar/Motor/Plan yürütücü 21 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma.md": "04755a2ad0e834860ae2226f42b1ed095994888b",
+"yol-haritasi/alanlar/Motor/Çok proje.md": "8bc31288c60dcee2f8a396e0490b4bfdd760115b"
 }
 }

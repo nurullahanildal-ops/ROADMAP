@@ -48,11 +48,12 @@ kod: MOT-HRT
   - kaynak:: [[F-0065 Soru cevabı panelde tek basışta gitsin]]
   - dosyalar:: harita/harita.html, eklenti/yh-harita/extension.js, tests/test_harita_cevap_tek_basis.py
   - efor:: sonnet-medium
-  - [ ] **47a** Yeniden üret [id:: mot-hrt-47a] ^mot-hrt-47a
+  - [x] **47a** Yeniden üret [id:: mot-hrt-47a] ^mot-hrt-47a
     - kaynak:: [[F-0065 Soru cevabı panelde tek basışta gitsin]]
     - efor:: sonnet-medium
     - oncelik:: P1
     - dosyalar:: harita/harita.html, eklenti/yh-harita/extension.js, tests/test_harita_cevap_tek_basis.py
+    - kanit:: test 309/309 (listeli takım + yeni test_harita_cevap_tek_basis, 2 atlandı, 4 beklenen hata). expectedFailure işaretleri sökülünce 4/4 kırmızı: düğme durumu yeniden çizimde sıfırlanıyor, cevap 2 kez gidiyor, bayat veri kartı geri getiriyor, işaretçi basılıyken çiziliyor. ruff, mypy temiz. Gerçek VS Code panelinde deneme yapılmadı (alt ajan, arayüz yok). 47b işaretleri kaldırır.
   - [ ] **47b** Düzelt [id:: mot-hrt-47b] [dependsOn:: mot-hrt-47a] ^mot-hrt-47b
     - kaynak:: [[F-0065 Soru cevabı panelde tek basışta gitsin]]
     - efor:: sonnet-medium

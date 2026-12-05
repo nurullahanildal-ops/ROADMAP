@@ -26,7 +26,7 @@ kod: MOT-KOS
   - secenek:: Evet, laptop yuva 1 yap ve 20 KB istemle dene
   - secenek:: Hayır, ölçümü sonra elle yaparım; maddeyi ölçümsüz açık bırak
   - oneri:: Evet, laptop yuva 1 yap ve 20 KB istemle dene
-- [ ] **118** Uzak iş hiç başlamadıysa sağlık 90 sn'de düşürsün ve uzakta kalan süreci kapatsın [id:: mot-kos-118] ^mot-kos-118
+- [/] **118** Uzak iş hiç başlamadıysa sağlık 90 sn'de düşürsün ve uzakta kalan süreci kapatsın [id:: mot-kos-118] ^mot-kos-118
   - kabul:: 1) Uzak yuvada adım 0 ve uzak iş ağacı yoksa (denetci uzak yoklaması) eşik 90 sn; iş başladıktan sonraki mevcut eşik değişmez. 2) İş düşürülünce uzakta o işin betik süreci (powershell, oturum adı / iş ağacı yolu komut satırında) kapatılır; yalnız yh betiği olduğu doğrulanan süreç. 3) Düşen iş 'başka oturumda sürüyor' diye koşuyu durdurmaz: sahiplik hemen bırakılır (bugün iki kez DUR MOT-BAS-153 ... laptop-y). 4) TDD: önce kırmızı test (sahte yoklama: adım 0 + ağaç yok → 90 sn'de düşer; ağaç var → düşmez; uzak kapatma çağrısı). 5) Ders. Push yok.
   - boyut:: S
   - efor:: sonnet-medium

@@ -183,6 +183,12 @@
   "motor/yolharitasi/istek.py",
   "motor/yolharitasi/haritaveri.py"
  ],
+ "MOT-PRJ-14": [
+  "motor/yolharitasi/kos.py",
+  "motor/yolharitasi/dosya_tahmin.py",
+  "motor/yolharitasi/paralel_sinir.py",
+  "motor/yolharitasi/koruma.py"
+ ],
  "MOT-PRJ-7": [
   "motor/yolharitasi/oneri.py"
  ],
