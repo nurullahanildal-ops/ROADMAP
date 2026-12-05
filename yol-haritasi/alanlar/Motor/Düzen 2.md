@@ -14,14 +14,15 @@ kod: MOT-DZN
   - sade:: Harita, başka projedeki maddeye verilen bağı ve maddenin nereden geldiğini okuyabilir.
   - oncelik:: P2
   - kanit:: ikinci_bag_coz ve IKINCI_RE bicim.py'ye eklendi; geldigi BILINEN_ALANLAR'da; test_tasi_proje 11/11 OK, mypy+ruff temiz
-- [ ] **2b-2** Taşımada bağ kırma/koruma ve varsayılan ikinci bağ [id:: mot-dzn-2b-2] [dependsOn:: mot-dzn-2b-1] ^mot-dzn-2b-2
+- [x] **2b-2** Taşımada bağ kırma/koruma ve varsayılan ikinci bağ [id:: mot-dzn-2b-2] [dependsOn:: mot-dzn-2b-1] ^mot-dzn-2b-2
   - ust:: mot-dzn-2b
   - kabul:: yh/is/MOT-DZN-2B dalındaki ceb82522 işi (bagli birlikte|kir, geldigi::, iki günlüğe olay) main'e alınır; sınırı aşan bağ varsayılan olarak ikinci:<proje>:<kod> olur; test_tasi_proje geçer, ruff+mypy temiz
   - boyut:: M
   - efor:: sonnet-medium
-  - dosyalar:: motor/yolharitasi/tasi.py,tests/test_tasi_proje.py
+  - dosyalar:: motor/yolharitasi/tasi.py, tests/test_tasi_proje.py, motor/yolharitasi/dogrula.py
   - sade:: Başka projeye taşınan maddenin bağları kopmaz, karşı projeyi gösteren bağa dönüşür.
   - oncelik:: P2
+  - kanit:: tasi(bagli='kir'): ikinci: dönüşümü, geldigi:: ekleme, iki günlüğe olay, kaynak bağ güncelleme; 28 test OK, ruff+mypy temiz
 - [ ] **2b-3** Doğrulamada ikinci proje bağı uyarısı [id:: mot-dzn-2b-3] [dependsOn:: mot-dzn-2b-2] ^mot-dzn-2b-3
   - ust:: mot-dzn-2b
   - kabul:: dogrula ikinci: bağını hata saymaz, hedef proje/kod çözülmezse uyarı verir; test_tasi_proje'de uyarı testi geçer

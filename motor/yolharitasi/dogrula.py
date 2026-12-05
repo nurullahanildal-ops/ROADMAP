@@ -7,7 +7,7 @@ from dataclasses import dataclass
 
 from . import BICIM, bolunme, olay, sadesatir
 from .ayar import Ayar
-from .bicim import ALAN_SATIRI_RE, BILINEN_ALANLAR, BITMIS, KUTULAR, Madde, link_adi
+from .bicim import ALAN_SATIRI_RE, BILINEN_ALANLAR, BITMIS, KUTULAR, Madde, ikinci_bag_coz, link_adi
 from .harita import Harita
 
 ALAN_KOD_RE = re.compile(r"^[A-Z0-9ÇĞİÖŞÜ]+(-[A-Z0-9ÇĞİÖŞÜ]+)+$")
@@ -110,7 +110,7 @@ def dogrula(ayar: Ayar, h: Harita | None = None) -> list[Bulgu]:
             if neden := h.devam_hatasi(m):
                 uyari(my, f"devam bağı kurulmadı: {neden}")
             for d in m.bagimli:
-                if d not in h.maddeler:
+                if d not in h.maddeler and not ikinci_bag_coz(d):
                     hata(my, f"bilinmeyen bağımlılık: {d}")
             for ad in m.alanlar:
                 if ad not in BILINEN_ALANLAR:
