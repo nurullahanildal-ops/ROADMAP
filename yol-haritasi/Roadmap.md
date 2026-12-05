@@ -3,14 +3,14 @@
 Kod üretir; asıl kaynak alan notları. Kişinin notu bloğun dışına.
 
 <!-- yh:roadmap -->
-**%91 bitti** (834 / 909) · v0.1 %88 · bitiş ~1 gün
+**%91 bitti** (835 / 910) · v0.1 %88 · bitiş ~1 gün
 
 **Kilometre taşları:** v0.1 Özel yetenek reposu %88 · v1.0 Açık sürüm %75
 
 ▶ **Şimdi:** [[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-1b|MOT-EKP-1b Çakışma kuralına bağla]] · Motor › Ekip kipi — her makine GitHub klonundan bağımsız geliştirici › 1 › 1b
-**Sıradaki:** 1. [[Harita — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-51|MOT-HRT-51]] · 3. [[Eklenti ve kurulum 2 — Claude Code eklentisi ve komutlar kolayca kurulur, güncel kalır#^ekl-kur-7a|EKL-KUR-7a]] · 4. [[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-2a|MOT-EKP-2a]]
-**Açık sorunlar (2):** [[S-0081 yh kos teşhis (dış) Kod hazır, 10 test geçiyor, da|S-0081]] · [[S-0082 Skill önerisi «mot-hrt» iş türü tekrarlıyor|S-0082]]
-**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~2 gün · güven orta (845 bitti kaydı, 14 gün)
+**Sıradaki:** 1. [[Düzen — her madde yerli yerinde#^mot-dzn-6|MOT-DZN-6]] · 2. [[Harita — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-51|MOT-HRT-51]] · 4. [[Eklenti ve kurulum 2 — Claude Code eklentisi ve komutlar kolayca kurulur, güncel kalır#^ekl-kur-7a|EKL-KUR-7a]]
+**Açık sorunlar (3):** [[S-0081 yh kos teşhis (dış) Kod hazır, 10 test geçiyor, da|S-0081]] · [[S-0082 Skill önerisi «mot-hrt» iş türü tekrarlıyor|S-0082]] · [[S-0083 Skill önerisi «mot-dzn» iş türü tekrarlıyor|S-0083]]
+**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~2 gün · güven orta (846 bitti kaydı, 14 gün)
 
 ```mermaid
 flowchart TD
@@ -91,9 +91,9 @@ flowchart TD
   - ★ [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-6|6 Çalışma alanı girişi]] · sıra 14
     - ★ [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-6a|6a Git satırı]] · sıra 14
     - ★ [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-6b|6b Plan dosyaları]] · sıra 27
-  - ★ [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-7|7 Teknik envanter]] · sıra 5
-    - ★ [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-7a|7a Giriş ve sürüm]] · sıra 5
-    - ★ [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-7b|7b İşletim riski]] · sıra 8
+  - ★ [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-7|7 Teknik envanter]] · sıra 6
+    - ★ [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-7a|7a Giriş ve sürüm]] · sıra 6
+    - ★ [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-7b|7b İşletim riski]] · sıra 9
     - ★ [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-7c|7c Veritabanı]] · sıra 15
   - ★ [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-8|8 Özellik durum sınıfları]] · sıra 28
     - ★ [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-8a|8a Dokuz sınıf]] · sıra 28
@@ -102,8 +102,8 @@ flowchart TD
 - **[[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu|Devralma metodolojisi (2. parça)]]**
   - ★ [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-10|10 Devralma raporu]] · sıra 48
     - ★ [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-10a|10a Bitiş bölümü]] · sıra 48
-  - ★ [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-11|11 Zincire HEAD]] · sıra 9
-    - ★ [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-11a|11a Kayıt]] · sıra 9
+  - ★ [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-11|11 Zincire HEAD]] · sıra 10
+    - ★ [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-11a|11a Kayıt]] · sıra 10
     - ★ [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-11b|11b Bayat adım]] · sıra 16
   - ★ [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-12|12 Bilinmeyenler kaydı]] · sıra 49
     - ★ [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-12a|12a Kayıt ve gösterim]] · sıra 49
@@ -124,8 +124,8 @@ flowchart TD
     - ★ [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-19a|19a Kapanış denetimi]] · sıra 54
 - -- **[[Düzen — her madde yerli yerinde|Düzen — her madde yerli yerinde]]**
   - ~~[[Düzen — her madde yerli yerinde#^mot-dzn-1|1 Taşıma çekirdeği: aynı projede alan değiştirme]]~~
-  - ★ [[Düzen — her madde yerli yerinde#^mot-dzn-2|2 Projeler arası taşıma]] · sıra 10
-    - ★ [[Düzen — her madde yerli yerinde#^mot-dzn-2a|2a Hedef projeyi çözme ve yazma sınırı]] · sıra 10
+  - -- [[Düzen — her madde yerli yerinde#^mot-dzn-2|2 Projeler arası taşıma]] · sıra 18
+    - ~~[[Düzen — her madde yerli yerinde#^mot-dzn-2a|2a Hedef projeyi çözme ve yazma sınırı]]~~
     - ★ [[Düzen — her madde yerli yerinde#^mot-dzn-2b|2b Projeler arası bağ ve kaynak izi]] · sıra 18
     - ★ [[Düzen — her madde yerli yerinde#^mot-dzn-2c|2c Motor ekleme ön koşulu]] · sıra 31
   - -- [[Düzen — her madde yerli yerinde#^mot-dzn-3|3 Sorgula L / M / N geçişleri]] · sıra 19
@@ -139,15 +139,16 @@ flowchart TD
     - ★ [[Düzen — her madde yerli yerinde#^mot-dzn-5a|5a Sorgula düzen turu]] · sıra 32
     - ★ [[Düzen — her madde yerli yerinde#^mot-dzn-5b|5b Belge]] · sıra 33
     - ★ [[Düzen — her madde yerli yerinde#^mot-dzn-5c|5c Gerçek deneme]] · sıra 56
+  - ★ [[Düzen — her madde yerli yerinde#^mot-dzn-6|6 Çözüm: Skill önerisi: «mot-dzn» iş türü tekrarlıyor]] · sıra 1
 - -- **[[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu|Ekip kipi — her makine GitHub klonundan bağımsız geliştirici]]**
-  - -- [[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-1|1 Ref sahipliği]] · sıra 2
+  - -- [[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-1|1 Ref sahipliği]] · sıra 3
     - ~~[[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-1a|1a Al / bırak / listele]]~~
-    - ▶ **[[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-1b|1b Çakışma kuralına bağla]]** · sıra 2
-  - ★ [[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-2|2 Paylaşılan durum ayrımı]] · sıra 4
-    - ★ [[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-2a|2a `_durum/` izlenmez]] · sıra 4
-    - ★ [[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-2b|2b Üretilen notlar]] · sıra 6
-  - ★ [[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-3|3 `yh kos --ekip`]] · sıra 7
-    - ★ [[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-3a|3a Seç-sahiplen-dal]] · sıra 7
+    - ▶ **[[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-1b|1b Çakışma kuralına bağla]]** · sıra 3
+  - ★ [[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-2|2 Paylaşılan durum ayrımı]] · sıra 5
+    - ★ [[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-2a|2a `_durum/` izlenmez]] · sıra 5
+    - ★ [[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-2b|2b Üretilen notlar]] · sıra 7
+  - ★ [[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-3|3 `yh kos --ekip`]] · sıra 8
+    - ★ [[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-3a|3a Seç-sahiplen-dal]] · sıra 8
     - ★ [[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-3b|3b Kapanış]] · sıra 11
   - ★ [[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-4|4 `yh ekip al`]] · sıra 34
     - ★ [[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-4a|4a PR listesi ve birleştirme önerisi]] · sıra 34
@@ -164,7 +165,7 @@ flowchart TD
   - ~~[[Harita — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-3|3 VS Code eklentisi: düz JS, derleme ve npm bağımlılığı yok (K-0071)]]~~
   - ~~[[Harita — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-4|4 İlk kurulum yönlendirmesi (K-0073)]]~~
   - ~~[[Harita — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-39|39 Çözüm: yh kos teşhis (hata): İş, beklediği dört işin (33a, 33b, 33d, 33e) bitmesini bekledi; dördü de artık kapalı, madde "hazı]]~~
-  - ★ [[Harita — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-51|51 Çözüm: Skill önerisi: «mot-hrt» iş türü tekrarlıyor]] · sıra 1
+  - ★ [[Harita — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-51|51 Çözüm: Skill önerisi: «mot-hrt» iş türü tekrarlıyor]] · sıra 2
 - ~~[[Harita 2 — Projenin her ayrıntısını tek panelde görmek nerede kaldık|Harita (2. parça)]]~~
 - ~~[[Harita 3 — Projenin her ayrıntısını tek panelde görmek nerede kaldık|Harita (3. parça)]]~~
 - ~~[[Harita 4 — Projenin her ayrıntısını tek panelde görmek nerede kaldık|Harita (4. parça)]]~~
@@ -257,8 +258,8 @@ flowchart TD
 - -- **[[Eklenti ve kurulum 2 — Claude Code eklentisi ve komutlar kolayca kurulur, güncel kalır|Eklenti ve kurulum (2. parça)]]**
   - ~~[[Eklenti ve kurulum 2 — Claude Code eklentisi ve komutlar kolayca kurulur, güncel kalır#^ekl-kur-5|5 Kurulum güncel tutar: depoda olmayan komut ve skill kaldırılır, eski sürüm sorularak güncellenir]]~~
   - ~~[[Eklenti ve kurulum 2 — Claude Code eklentisi ve komutlar kolayca kurulur, güncel kalır#^ekl-kur-6|6 Araç envanteri: proje, kullanıcı ve eklenti skill / komut / kanca / MCP / eklenti listesi, salt okuma (yh arac)]]~~
-  - -- [[Eklenti ve kurulum 2 — Claude Code eklentisi ve komutlar kolayca kurulur, güncel kalır#^ekl-kur-7|7 `yh surum`]] · sıra 3
-    - -- [[Eklenti ve kurulum 2 — Claude Code eklentisi ve komutlar kolayca kurulur, güncel kalır#^ekl-kur-7a|7a Yerel katmanlar]] · sıra 3
+  - -- [[Eklenti ve kurulum 2 — Claude Code eklentisi ve komutlar kolayca kurulur, güncel kalır#^ekl-kur-7|7 `yh surum`]] · sıra 4
+    - -- [[Eklenti ve kurulum 2 — Claude Code eklentisi ve komutlar kolayca kurulur, güncel kalır#^ekl-kur-7a|7a Yerel katmanlar]] · sıra 4
     - ★ [[Eklenti ve kurulum 2 — Claude Code eklentisi ve komutlar kolayca kurulur, güncel kalır#^ekl-kur-7b|7b Uzak karşılaştırma]] · sıra 23
   - ★ [[Eklenti ve kurulum 2 — Claude Code eklentisi ve komutlar kolayca kurulur, güncel kalır#^ekl-kur-8|8 `yh guncelle`]] · sıra 68
     - ★ [[Eklenti ve kurulum 2 — Claude Code eklentisi ve komutlar kolayca kurulur, güncel kalır#^ekl-kur-8a|8a Güncelle]] · sıra 68

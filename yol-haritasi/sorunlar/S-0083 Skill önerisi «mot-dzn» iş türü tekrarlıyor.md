@@ -11,3 +11,8 @@ cozum: mot-dzn-6
 
 - Madde: [[Düzen — her madde yerli yerinde#^mot-dzn-1b|MOT-DZN-1b]]
 - Belirti: 5 iş skill'siz bitti (eşik: 5); aynı tür işe özel skill süreyi kısaltabilir
+
+<!-- yh:baglar -->
+## Bağlar (yh üretti)
+- Maddeler: [[Düzen — her madde yerli yerinde#^mot-dzn-6|MOT-DZN-6]]
+<!-- /yh:baglar -->

@@ -25,11 +25,12 @@ kod: MOT-DZN
   - kaynak:: [[F-0063 Düzen her madde yerli yerinde (taşıma, sıra, gereklilik)]]
   - dosyalar:: motor/yolharitasi/tasi.py, motor/yolharitasi/proje.py, tests/test_tasi_proje.py
   - efor:: sonnet-medium
-  - [ ] **2a** Hedef projeyi çözme ve yazma sınırı [id:: mot-dzn-2a] ^mot-dzn-2a
+  - [x] **2a** Hedef projeyi çözme ve yazma sınırı [id:: mot-dzn-2a] ^mot-dzn-2a
     - kaynak:: [[F-0063 Düzen her madde yerli yerinde (taşıma, sıra, gereklilik)]]
     - efor:: sonnet-medium
     - oncelik:: P2
     - dosyalar:: motor/yolharitasi/tasi.py, motor/yolharitasi/proje.py, tests/test_tasi_proje.py
+    - kanit:: test 60/60 (test_tasi_proje 8 yeni, test_tasi, test_proje, test_proje_yonlendir); ruff ve mypy temiz. proje.hedef_motor: --hedef <proje>:<alan> yalniz [[motor]] listesindeki yh kurulu projeye yazar (K-0283), degilse yazmaz, yh proje ekle / yh-kur onerir; iki haritada dogrula, bozulursa ikisi de geri alinir. Proje sinirini asan bagli dal reddedilir (baglar MOT-DZN-2b). Gercek motor projesinde deneme yapilmadi.
   - [ ] **2b** Projeler arası bağ ve kaynak izi [id:: mot-dzn-2b] [dependsOn:: mot-dzn-2a] ^mot-dzn-2b
     - kaynak:: [[F-0063 Düzen her madde yerli yerinde (taşıma, sıra, gereklilik)]]
     - efor:: sonnet-medium
@@ -95,7 +96,7 @@ kod: MOT-DZN
     - efor:: sonnet-medium
     - oncelik:: P3
     - dosyalar:: yol-haritasi/hafiza/
-- [?] **6** Çözüm: Skill önerisi: «mot-dzn» iş türü tekrarlıyor [id:: mot-dzn-6] ^mot-dzn-6
+- [ ] **6** Çözüm: Skill önerisi: «mot-dzn» iş türü tekrarlıyor [id:: mot-dzn-6] ^mot-dzn-6
   - oncelik:: P2
   - sorun:: S-0083
   - soru:: «mot-dzn» iş türünde 5 iş skill'siz bitti. Bu tür için skill üretilsin mi?
@@ -103,3 +104,4 @@ kod: MOT-DZN
   - secenek:: Gerek yok, skill'siz sürsün
   - secenek:: Sonra sor
   - oneri:: Üret: skill-creator ile bu iş türü için proje skill'i kur
+  - karar:: K-0308
