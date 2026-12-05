@@ -257,6 +257,8 @@ uzağa yalnız kod gider, sonuç geri döner. Ayrıntı: TASARIM §30.
   büyük dosya önce; sonuç satırı vermeyen modül kırık sayılır. Sürücü beklemez, işçinin ağacına dokunmaz. Koşu sonunda biriken iş varsa bir kez daha; gece kipinde sonuç beklenir, gece raporuna girer. Sonuç olay
   `kos_tam_takim` (test, başarısız, süre, sha) ve `yh kos durum` satırı. Kırıksa son işe `hata` sorunu açılır, çözüm
   maddesi zincire girer (aynı düşen liste ikinci kez açılmaz). `tam_takim_her = 0` kapatır; testlerde `YH_TAM_TAKIM=0`.
+  Takım ayrı boş bir TEMP ile koşar; tamamlanan koşuda içinde `yh…` / `tmp…` kalırsa olayda `artik`, durum satırında
+  `TEMP artığı` yazar ve son işe `hata` sorunu açılır (süren artık ikinci kez açılmaz).
 - Yavaş testler (K-0236): uykulu / yük / süre sınırlı testler `tests/ornek.py` `@yavas` ile işaretlenir, yalnız gece
   tam takımında (`YH_YAVAS_TEST=1`) koşar; işçi listesi, gündüz tam takımı ve elle koşu atlar. Yavaş testi değiştiren
   işçi onu `YH_YAVAS_TEST=1` ile koşar. Ölçüm 2026-12-03 (bu makine): seri tam takım 2210 test 893 sn; havuz (4)
