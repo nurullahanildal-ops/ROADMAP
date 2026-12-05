@@ -1,8 +1,11 @@
 """Yarım hat zincir kaydı (MOT-BAS-26a): her adım girdi, çıktı ve özetini `_durum/yarim.json`a yazar, sonraki oradan okur.
 
-Kayıt `{"adimlar": {kod: {girdi, cikti, ozet, imza, zaman, basla, oturum, bayat}}}`. Bir adım DEĞİŞEN çıktıyla yeniden
-yazılırsa (imza farklı) kanonik sırada ondan sonraki kayıtlı adımlar `bayat` olur; `siradaki` ilk eksik ya da bayat adımı
-verir, yani bayat adım yeniden sıraya girer. Amaç değişince mimari, boşluk ve yeni sıra da böyle bayatlar.
+Kayıt `{"adimlar": {kod: {girdi, cikti, ozet, imza, zaman, basla, oturum, bayat, head, yollar}}}`.
+Bir adım DEĞİŞEN çıktıyla yeniden yazılırsa (imza farklı) kanonik sırada ondan sonraki kayıtlı adımlar `bayat` olur;
+`siradaki` ilk eksik ya da bayat adımı verir, yani bayat adım yeniden sıraya girer. Amaç değişince mimari, boşluk ve
+yeni sıra da böyle bayatlar.
+`head` adım koşarken projenin HEAD sha'sı (git yoksa boş), `yollar` adımın okuduğu proje yolları (MOT-DVR-11a):
+`.` bütün proje, `/` ile biten klasör, ötekiler dosya; boş liste proje dosyası okumayan adım.
 """
 
 from __future__ import annotations
@@ -14,7 +17,8 @@ import time
 from pathlib import Path
 from typing import Any
 
-from .ayar import Ayar
+from . import git
+from .ayar import AYAR_ADI, Ayar
 
 DOSYA = "yarim.json"
 SURE_BASI = time.time()  # bu komutun başlangıcı: adımın token penceresi buradan açılır (MOT-BAS-26f)
@@ -40,6 +44,27 @@ SORGU = {  # `yh sorgula <eylem> --tur` -> SIRA kodu (MOT-BAS-26d)
     "uygula": "MOT-SRG-1e",
 }
 KONU_ADIM = {"sorgu": SORGU["uygula"], "arac": "MOT-BAS-26e"}  # onay turu konusu -> cevabı uygulanınca yeniden yazılan adım
+
+
+AMAC_ADIMI = ESLEME["amac"]  # girdisi belge ve manifest; ötekiler (aşağıdaki hariç) bütün projeyi okur
+PROJE_OKUMAYAN = (ESLEME["sira"], ESLEME["tur"])  # yalnız harita ve onay kayıtlarından çalışır
+
+
+def okunan_yollar(kod: str) -> list[str]:
+    """Adımın okuduğu proje yolları (köke göreli)."""
+    if kod in PROJE_OKUMAYAN:
+        return []
+    if kod != AMAC_ADIMI:
+        return ["."]
+    from .amac import NOT_ADLARI, README_ADLARI
+
+    manifest = ("pyproject.toml", "package.json", "Cargo.toml")
+    return [AYAR_ADI, *README_ADLARI, *manifest, *NOT_ADLARI, "ROADMAP.md", "TODO.md", "PLAN.md", "docs/"]
+
+
+def _head(ayar: Ayar) -> str:
+    kok = getattr(ayar, "kod_kok", None)
+    return (git._git(kok, "rev-parse", "HEAD") or "").strip() if kok else ""
 
 
 def adim_kodu(konu: str) -> str:
@@ -106,7 +131,8 @@ def kaydet(
 ) -> list[str]:
     """Adımı yazar. Çıktı öncekinden farklıysa sonraki kayıtlı adımlar bayatlar; bayatlayanların kodlarını döndürür.
     `bekliyor`: adımın kişi sorusu onay turuna ertelendi (MOT-BAS-26c); cevap uygulanınca yeniden yazılır, işaret düşer.
-    `basla` (yoksa komutun başlangıcı) ve Claude Code oturumu da yazılır: bitiş kartı harcanan tokenı buradan ölçer."""
+    `basla` (yoksa komutun başlangıcı) ve Claude Code oturumu da yazılır: bitiş kartı harcanan tokenı buradan ölçer.
+    Onay cevabının yeniden yazdığı kayıt (`girdi` "onay turu …") projeyi yeniden okumaz: eski `head` korunur."""
     kodlar = _kodlar()
     if kod not in kodlar:
         raise ValueError(f"bilinmeyen yarım adım: {kod}")
@@ -121,6 +147,7 @@ def kaydet(
             if k in adimlar and not adimlar[k].get("bayat"):
                 adimlar[k]["bayat"] = True
                 bayatlayan.append(k)
+    cevap = girdi.startswith("onay turu") and onceki is not None and "head" in onceki
     adimlar[kod] = {
         "girdi": girdi,
         "cikti": cikti[-OZET_SINIR * 4 :],
@@ -130,6 +157,8 @@ def kaydet(
         "basla": int(SURE_BASI if basla is None else basla),
         **({"oturum": sid} if (sid := os.environ.get("CLAUDE_CODE_SESSION_ID", "")) else {}),
         "bayat": False,
+        "head": onceki["head"] if cevap and onceki else _head(ayar),
+        "yollar": okunan_yollar(kod),
         **({"onay": "bekliyor"} if bekliyor else {}),
     }
     yaz(ayar, v)
