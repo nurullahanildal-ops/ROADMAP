@@ -183,6 +183,55 @@ class YeniSiraTesti(KasaTesti):
         kod, cikti = self.cli("yarim", "sira")
         self.assertIn("Yarım proje dalı yok", cikti)
 
+    def _testsiz_kur(self) -> None:
+        """be-mot-5 (borç) ve be-mot-2 (yarım, düzeltme değil) testsiz modüle, be-mot-6 testli modüle dokunur."""
+        for yol, metin in (
+            ("motor/yalin.py", "x = 1\n"),
+            ("motor/testli.py", "x = 1\n"),
+            ("tests/test_testli.py", "from motor import testli\n"),
+        ):
+            p = self.kok / yol
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_text(metin, encoding="utf-8", newline="\n")
+        m = MOTOR
+        for no, dosya in ((5, "motor/yalin.py"), (6, "motor/testli.py"), (2, "motor/yalin.py")):
+            m = m.replace(f"^be-mot-{no}\n", f"^be-mot-{no}\n  - dosyalar:: {dosya}\n")
+        self.not_yaz(YOL, m)
+
+    def test_davranis_testi_once(self) -> None:
+        self._testsiz_kur()
+        once = self.not_metni(YOL)
+        _, onizleme = self.cli("yarim", "sira", "--dugum", "guv-ony-1")
+        self.assertIn("Davranış testi eklenecek: BE-MOT-5 (testsiz: motor/yalin.py)", onizleme)
+        self.assertEqual(onizleme.count("Davranış testi eklenecek"), 1)
+        self.assertEqual(self.not_metni(YOL), once)
+        kod, cikti = self.cli("yarim", "sira", "--uygula", "--dugum", "guv-ony-1")
+        self.assertEqual(kod, 0, cikti)
+        self.assertIn("Davranış testi alt maddesi eklendi: 1 düzeltme", cikti)
+        h = self.harita()
+        test, duzeltme = h.maddeler["be-mot-5"].cocuklar
+        self.assertTrue(test.baslik.startswith("Davranış testi önce"))
+        self.assertEqual(test.deger("dosyalar"), "tests/test_yalin.py")
+        self.assertEqual(test.deger("oncelik"), "P2")
+        self.assertEqual(duzeltme.bagimli, [test.id])
+        self.assertEqual(duzeltme.deger("dosyalar"), "motor/yalin.py")
+        self.assertIsNone(sira.bekleme_nedeni(h, test))
+        self.assertIn("bekliyor", str(sira.bekleme_nedeni(h, duzeltme)))
+        self.assertFalse(h.maddeler["be-mot-6"].cocuklar)
+        self.assertFalse(h.maddeler["be-mot-2"].cocuklar)
+        self.assertEqual([b for b in dogrula(self.ayar) if b.seviye == "hata"], [])
+        metin = self.not_metni(YOL)
+        self.cli("yarim", "sira", "--uygula", "--dugum", "guv-ony-1")
+        self.assertEqual(self.not_metni(YOL), metin)
+
+    def test_davranis_testi_taninmayan_komut(self) -> None:
+        self._testsiz_kur()
+        t = self.kok / ".yolharitasi.toml"
+        t.write_text(t.read_text(encoding="utf-8") + '\n[tarif]\ntest = "npm test"\n', encoding="utf-8", newline="\n")
+        r = yenisira.uygula(self.ayar, "guv-ony-1")
+        self.assertEqual(r["testli"], [])
+        self.assertFalse(self.harita().maddeler["be-mot-5"].cocuklar)
+
     def test_dugum_gerekli(self) -> None:
         with self.assertRaises(YhHata):
             yenisira.calistir(self.ayar, None, True)

@@ -12,14 +12,19 @@ Girdi haritadır (2c taban sorunları, 2d yarım yaprakları, 2f ayıklama karar
 Sıraya girmeyenler katmana girmez: başlangıç hattı maddeleri (`hat::` / `asama::`), kişi bekleyen (`kisi::` onaysız), havuz,
 `[?] [!] [-]` üstün altındakiler, düğüm ve ataları. Kişinin (ya da başka adımın) yazdığı önceliğe dokunulmaz; katmanla çelişen
 öncelik (yarımda P2 / P3, yeni dalda P0 / P1) "dokunulmadı" diye listelenir. Yeniden çalışınca yazacak bir şey kalmaz.
+
+Davranış testi önce (MOT-DVR-18a): testi olmayan Python modülüne dokunan, başlanmamış düzeltme maddesi (kırık, `bulundu::`,
+`ice:: ayikla:…`) iki alt maddeye ayrılır: davranış testi, sonra ona `dependsOn` bağlı düzeltme. `--uygula` yazar.
 """
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
+from pathlib import PurePosixPath
 from typing import Any
 
-from . import olay, sira
+from . import ic_onarim, kos, olay, sira
 from .bicim import BITMIS, Madde
 from .harita import Harita
 from .hata import YhHata
@@ -29,6 +34,8 @@ AD = {"kirik": "kırık", "yarim": "yarım", "var": "var olan dal", "yeni": "yen
 YAZ = {"yarim": "P1", "yeni": "P3"}
 CELISEN = {"yarim": ("P2", "P3"), "yeni": ("P0", "P1")}
 NEDEN = "yeni sıra (MOT-BAS-2g): önce kırık, sonra en çok iş açan yarım, en son yeni dal"
+DAVRANIS_ON = "davranis:"
+DAVRANIS_KABUL = "mevcut davranış testle sabitlenir; test düzeltmeden önceki kodda geçer, kaynak kod değişmez"
 SONRAKI = "dal başına kod kapısı (MOT-BAS-2h): yh hat durum"
 
 
@@ -101,6 +108,78 @@ def siniflar(h: Harita, dugum: str | None = None) -> list[Satir]:
     return sonuc
 
 
+def _test_yolu_mu(yol: str) -> bool:
+    p = PurePosixPath(yol)
+    return "tests" in p.parts or p.name.startswith("test_") or p.name.endswith("_test.py")
+
+
+def _testsiz_moduller(ayar: Any, m: Madde, komut: str) -> list[str]:
+    """Maddenin dosyalarından, hiçbir testin doğrudan bağlı olmadığı var olan Python modülleri."""
+    sonuc = []
+    for y in sira.dosyalar(m):
+        y = y.removeprefix("./")
+        p = PurePosixPath(y)
+        if p.suffix != ".py" or p.name == "__init__.py" or _test_yolu_mu(y) or not (ayar.kod_kok / y).is_file():
+            continue
+        if not kos.etkilenen_testler(ayar, [y], komut):
+            sonuc.append(y)
+    return sonuc
+
+
+def davranis_adaylari(h: Harita, liste: list[Satir]) -> list[tuple[Satir, list[str]]]:
+    """Davranış testi isteyen düzeltme maddeleri ve testsiz modülleri. Test komutu tanınmıyorsa bağ ölçülemez: boş."""
+    komut = kos._test_komutu(h.ayar)
+    if not (kos._unittest_bicimi(komut) or re.search(r"\bpytest\b", komut)):
+        return []
+    sonuc = []
+    for s in liste:
+        m = h.maddeler[s.id]
+        ice = str(m.deger("ice") or "")
+        duzeltme = s.katman == "kirik" or m.deger("bulundu") or ice.startswith("ayikla:")
+        if not duzeltme or m.kutu != " " or ice.startswith(DAVRANIS_ON) or ic_onarim.kuyrukta(m):
+            continue
+        if moduller := _testsiz_moduller(h.ayar, m, komut):
+            sonuc.append((s, moduller))
+    return sonuc
+
+
+def _davranis_ekle(ayar: Any, kimlik: str, moduller: list[str]) -> str:
+    """Düzeltmenin altına davranış testi ve ona bağlı düzeltme alt maddesi. Tek alt madde yetmez: test bitince üst madde
+    kendiliğinden kapanır, düzeltme kaybolurdu."""
+    from . import islem
+
+    m = Harita.yukle(ayar).madde(kimlik)
+    u = kos._unittest_bicimi(kos._test_komutu(ayar))
+    dizin = u[1].removeprefix("./").rstrip("/") if u else "tests"
+    testler = dict.fromkeys(f"{dizin}/test_{PurePosixPath(y).stem}.py" for y in moduller)
+
+    def tasi(*adlar: str) -> dict[str, str]:
+        return {a: v for a in adlar if (v := m.deger(a))}
+
+    ortak = tasi("oncelik", "efor")
+    test = islem.ekle(
+        ayar,
+        None,
+        f"Davranış testi önce: {', '.join(moduller)}",
+        ust=m.id,
+        alanlar={**ortak, "kabul": DAVRANIS_KABUL, "dosyalar": ", ".join(testler), "ice": f"{DAVRANIS_ON}{m.id}:test"},
+    )
+    islem.ekle(
+        ayar,
+        None,
+        f"Düzeltme: {m.baslik}",
+        ust=m.id,
+        bagimli=[test],
+        alanlar={
+            **ortak,
+            **tasi("kabul", "boyut", "dogrulama", "kisi", "onay", "not"),
+            "dosyalar": ", ".join(sira.dosyalar(m)),
+            "ice": f"{DAVRANIS_ON}{m.id}:duzeltme",
+        },
+    )
+    return test
+
+
 def uygula(ayar: Any, dugum: str) -> dict[str, Any]:
     """Önceliksiz yarıma P1, önceliksiz yeni dala P3 yazar (`yh ayarla` gibi günlüğe nedenle). Var olana dokunmaz."""
     from . import yeniden
@@ -109,6 +188,8 @@ def uygula(ayar: Any, dugum: str) -> dict[str, Any]:
     dm = h.madde(dugum)
     if not yarim_dali_var(h):
         raise YhHata("yarım proje dalı yok (kaynak_tur: yarim): önce yh yarim agac --uygula")
+    testli = [_davranis_ekle(ayar, s.id, moduller) for s, moduller in davranis_adaylari(h, siniflar(h, dm.id))]
+    h = Harita.yukle(ayar)
     liste = siniflar(h, dm.id)
     yazilan = [s for s in liste if s.yazilacak]
     for s in yazilan:
@@ -116,7 +197,7 @@ def uygula(ayar: Any, dugum: str) -> dict[str, Any]:
         yeniden.ayarla(ayar, s.id, "oncelik", s.yazilacak, f"{NEDEN} ({AD[s.katman]}; düğüm {dm.kod})")
     say = {k: sum(s.katman == k for s in liste) for k in KATMANLAR}
     olay.yaz(ayar.durum_dizini, "yarim_sira", dugum=dm.id, yazilan=len(yazilan), **say)
-    return {"yazilan": yazilan, "liste": liste}
+    return {"yazilan": yazilan, "liste": liste, "testli": testli}
 
 
 def _uygulanmis(h: Harita, liste: list[Satir]) -> Harita:
@@ -127,7 +208,7 @@ def _uygulanmis(h: Harita, liste: list[Satir]) -> Harita:
     return h
 
 
-def metin(liste: list[Satir], h: Harita, yazildi: list[Satir] | None = None) -> str:
+def metin(liste: list[Satir], h: Harita, yazildi: list[Satir] | None = None, testli: int = 0) -> str:
     st = ["# Yeni sıra (MOT-BAS-2g)", ""]
     say = " · ".join(f"{AD[k]} {n}" for k in KATMANLAR if (n := sum(s.katman == k for s in liste))) or "—"
     st.append(f"**Açık iş:** {len(liste)} ({say}) · kural: önce kırık, sonra en çok iş açan yarım, en son yeni dal")
@@ -144,6 +225,11 @@ def metin(liste: list[Satir], h: Harita, yazildi: list[Satir] | None = None) -> 
     if len(liste) > 40:
         st.append(f"- … {len(liste) - 40} iş daha")
     st.append("")
+    if testli:
+        st.append(f"Davranış testi alt maddesi eklendi: {testli} düzeltme (MOT-DVR-18a)")
+    elif yazildi is None and yarim_dali_var(h):
+        for s, moduller in davranis_adaylari(h, liste):
+            st.append(f"Davranış testi eklenecek: {s.kod} (testsiz: {', '.join(moduller)})")
     if not yarim_dali_var(h):
         st.append("Yarım proje dalı yok (kaynak_tur: yarim): önce yh yarim agac --uygula; yazılmaz.")
     elif yazildi is None:
@@ -163,4 +249,4 @@ def calistir(ayar: Any, dugum: str | None, uygula_: bool) -> str:
         raise YhHata("--dugum <ID> gerekli (yeni sıranın kurulduğu madde)")
     r = uygula(ayar, dugum)
     h = Harita.yukle(ayar)
-    return metin(siniflar(h, dugum), h, r["yazilan"])
+    return metin(siniflar(h, dugum), h, r["yazilan"], len(r["testli"]))
