@@ -76,7 +76,7 @@ Amaç: Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu, taze a
     - kaynak:: [[F-0069 Devralma keşfi derinliği giriş noktası, sürüm, özellik durumu]]
     - efor:: sonnet-medium
     - oncelik:: P3
-- [ ] **7** Teknik envanter [id:: mot-dvr-7] ^mot-dvr-7
+- [x] **7** Teknik envanter [id:: mot-dvr-7] ^mot-dvr-7
   - kaynak:: [[F-0069 Devralma keşfi derinliği giriş noktası, sürüm, özellik durumu]]
   - dosyalar:: motor/yolharitasi/katman.py, motor/yolharitasi/backend.py, tests/test_backend.py
   - efor:: sonnet-medium
@@ -90,11 +90,12 @@ Amaç: Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu, taze a
     - efor:: sonnet-medium
     - oncelik:: P2
     - kanit:: backend denetimine İşletim riski başlığı: log, hata izleme, CI, deploy, rollback, yedek, sürüm etiketi eksikleri tek bulgu (katman.isletim, backend.denetle); backend/katman/guvenlik geçen test modülleri 352 test OK (2 atlandı), ruff ve mypy motor temiz
-  - [ ] **7c** Veritabanı [id:: mot-dvr-7c] [dependsOn:: mot-dvr-7b] ^mot-dvr-7c
+  - [x] **7c** Veritabanı [id:: mot-dvr-7c] [dependsOn:: mot-dvr-7b] ^mot-dvr-7c
     - kaynak:: [[F-0069 Devralma keşfi derinliği giriş noktası, sürüm, özellik durumu]]
     - sade:: şema dosyası, migration zinciri, yedek / geri yükleme betiği; yoksa bulgu
     - efor:: sonnet-medium
     - oncelik:: P2
+    - kanit:: backend denetimine veritabanı kontrolü: şema dosyası, migration zinciri (Alembic kopuk/çok uç), yedek ve geri yükleme betiği; eksik tek bulgu (katman.veritabani); test_backend dahil katman/backend geçen 32 test modülü 248 test OK (2 atlandı), ruff ve mypy motor temiz
 - [ ] **8** Özellik durum sınıfları [id:: mot-dvr-8] [dependsOn:: mot-dvr-7] ^mot-dvr-8
   - kaynak:: [[F-0069 Devralma keşfi derinliği giriş noktası, sürüm, özellik durumu]]
   - dosyalar:: motor/yolharitasi/amac.py, motor/yolharitasi/bosluk.py, tests/test_amac.py
