@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: kisi
 tarih: 2026-12-05
 dugum: mot-dvr-17a
+uygulandi: 2026-12-05
 ---
 # K-0311 Salt okuma denetçi ajan dosyası (.claude/agents/yh-denetci.md) korunan yolda; işçi yazamaz. Taslak hazır: C:/Users/USER/AppData/Local/Temp/claude/s/894410297826/scratchpad/yh-denetci.md (geçici klasör, yeniden başlatmada silinebilir). Kim eklesin?
 

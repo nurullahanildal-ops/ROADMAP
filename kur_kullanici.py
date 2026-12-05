@@ -102,6 +102,9 @@ def beklenen(depo: Path = DEPO, py: str | None = None) -> dict[str, str]:
         sonuc[f"commands/{p.name}"] = p.read_text(encoding="utf-8").replace(
             "`yh` skill'ini izle", f"`yh` skill'ini izle (komut: `{yh}`)"
         )
+    denetci = depo / ".claude" / "agents" / "yh-denetci.md"  # MOT-DVR-17a: salt okuma denetçi her projede
+    if denetci.is_file():
+        sonuc["agents/yh-denetci.md"] = denetci.read_text(encoding="utf-8")
     return sonuc
 
 

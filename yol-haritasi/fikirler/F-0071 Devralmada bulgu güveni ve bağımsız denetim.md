@@ -8,7 +8,7 @@ boyut: L
 merdiven: 5
 dogrulandi: evet
 maddeler: mot-dvr-14, mot-dvr-14a, mot-dvr-15, mot-dvr-15a, mot-dvr-15b, mot-dvr-16, mot-dvr-16a, mot-dvr-17, mot-dvr-17a, mot-dvr-18, mot-dvr-18a, mot-dvr-19, mot-dvr-19a
-ilerleme: 9/13
+ilerleme: 11/13
 ---
 # F-0071 Devralmada bulgu güveni ve bağımsız denetim
 

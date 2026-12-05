@@ -24,6 +24,8 @@ BILINEN_ALANLAR = frozenset(
         "evre",
         "boyut",
         "efor",
+        "makine",
+        "gerek",
         "kisi",
         "oncelik",
         "soru",

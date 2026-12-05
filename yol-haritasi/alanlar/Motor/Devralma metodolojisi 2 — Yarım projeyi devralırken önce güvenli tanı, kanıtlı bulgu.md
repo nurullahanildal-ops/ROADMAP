@@ -83,11 +83,11 @@ kod: MOT-DVR
     - oncelik:: P3
     - kanit:: dosya: motor/yolharitasi/mimari.py, tests/test_mimari.py · harita.py Tarjan'ı modül içe aktarma ağına uygulandı, A→B→C→A işareti (sorgu bulgusuna girer); unittest mimari/sorgu_yarim/faktor_yarim anan modüller 192 OK (1 atlandı), 2 yeni test; ruff temiz; mypy koşamadı: Uygulama Denetimi os error 4551; tam takım koşulmadı (sürücüde)
     - bulunan:: 1/1
-- [ ] **17** Salt okuma denetçi ajan [id:: mot-dvr-17] [dependsOn:: mot-dvr-14] ^mot-dvr-17
+- [x] **17** Salt okuma denetçi ajan [id:: mot-dvr-17] [dependsOn:: mot-dvr-14] ^mot-dvr-17
   - kaynak:: [[F-0071 Devralmada bulgu güveni ve bağımsız denetim]]
   - dosyalar:: .claude/agents/yh-denetci.md, kur_kullanici.py, motor/yolharitasi/sorgu_paket.py, tests/test_kur_kullanici.py
   - efor:: sonnet-medium
-  - [ ] **17a** Ajan [id:: mot-dvr-17a] ^mot-dvr-17a
+  - [x] **17a** Ajan [id:: mot-dvr-17a] ^mot-dvr-17a
     - kaynak:: [[F-0071 Devralmada bulgu güveni ve bağımsız denetim]]
     - efor:: sonnet-medium
     - oncelik:: P3
@@ -97,6 +97,7 @@ kod: MOT-DVR
     - secenek:: Eklenmesin, denetçi ajandan vazgeçilsin
     - oneri:: Ana oturum eklesin (izin veriyorum)
     - karar:: K-0311
+    - kanit:: K-0311 (kişi: ana oturum eklesin) gereği yh/is/MOT-DVR-17A farkı (kur_kullanici.py + tests/test_kur_kullanici.py) çalışma ağacına uygulandı, taslak .claude/agents/yh-denetci.md (tools: Read, Grep, Glob; LF) eklendi; tests.test_kur_kullanici 3/3 OK (araç testi artık atlanmıyor), kur_kullanici'yı kullanan 9 test modülü 84 test OK, ruff temiz, mypy motor temiz (161 dosya)
 - [x] **18** Karakterizasyon testi kuralı [id:: mot-dvr-18] ^mot-dvr-18
   - kaynak:: [[F-0071 Devralmada bulgu güveni ve bağımsız denetim]]
   - dosyalar:: motor/yolharitasi/yenisira.py, skills/yh/reference/kos.md, tests/test_yenisira.py
