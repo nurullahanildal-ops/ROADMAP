@@ -75,5 +75,93 @@ class YanlisYerTesti(KasaTesti):
         self.assertIn("L yanlış yer: 1", cikti)
 
 
+class SiraTesti(KasaTesti):
+    def _ekle(self, *satirlar: str) -> None:
+        self.not_yaz(SES, self.not_metni(SES) + "\n".join(satirlar) + "\n")
+
+    def _m(self) -> list[dict[str, str]]:
+        return [b for b in sorgu_tara.tara(self.ayar, self.harita())["bulgular"] if b["gecis"] == "M"]
+
+    @staticmethod
+    def _madde(no: str, ek: str = "", dosya: str = "", kutu: str = " ", girinti: str = "") -> str:
+        satir = f"{girinti}- [{kutu}] **{no}** İş {no} [id:: be-ses-{no}] {ek} ^be-ses-{no}"
+        return satir + (f"\n{girinti}  - dosyalar:: {dosya}" if dosya else "")
+
+    def test_sirali_harita_bulgu_vermez(self) -> None:
+        s = sorgu_tara.tara(self.ayar, self.harita())
+        self.assertNotIn("M", s["sayim"])
+
+    def test_ortak_dosya_bagsiz_madde_basina_tek_bulgu(self) -> None:
+        self._ekle(*(self._madde(n, dosya="motor/a.py") for n in ("6", "7", "8")))
+        bul = self._m()
+        self.assertEqual(len(bul), 2, bul)
+        ozet = " | ".join(b["ozet"] for b in bul)
+        self.assertIn("BE-SES-7 sırasız olabilir: BE-SES-6 ile aynı dosya (motor/a.py)", ozet)
+        self.assertIn("(+1 madde daha)", ozet)
+        self.assertTrue(all(sorgu_paket.kanit_gecerli(self.ayar, b["kanit"]) for b in bul))
+
+    def test_klasor_icindeki_dosya_ortaktir(self) -> None:
+        self._ekle(self._madde("6", dosya="motor/"), self._madde("7", dosya="motor/a.py"))
+        self.assertEqual(len(self._m()), 1)
+
+    def test_dolayli_bag_yeter(self) -> None:
+        self._ekle(
+            self._madde("6", dosya="motor/a.py"),
+            self._madde("7", "[dependsOn:: be-ses-6]"),
+            self._madde("8", "[dependsOn:: be-ses-7]", "motor/a.py"),
+        )
+        self.assertEqual(self._m(), [])
+
+    def test_ust_maddenin_bagi_alt_maddeleri_kapsar(self) -> None:
+        self._ekle(
+            self._madde("6"),
+            self._madde("6a", dosya="motor/a.py", girinti="  "),
+            self._madde("7", "[dependsOn:: be-ses-6]"),
+            self._madde("7a", dosya="motor/a.py", girinti="  "),
+        )
+        self.assertEqual(self._m(), [])
+
+    def test_ortak_ayari_ve_bitmis_madde_sayilmaz(self) -> None:
+        t = self.kok / ".yolharitasi.toml"
+        ek = '\n[paralel]\nortak = ["docs/b.md"]\n'
+        t.write_text(t.read_text(encoding="utf-8") + ek, encoding="utf-8", newline="\n")
+        self._ekle(
+            self._madde("6", dosya="docs/b.md, motor/a.py", kutu="x"),
+            self._madde("7", dosya="docs/b.md, motor/a.py"),
+            self._madde("8", dosya="docs/b.md"),
+        )
+        self.assertEqual(self._m(), [])
+
+    def test_numara_sirasina_ters_bag(self) -> None:
+        self._ekle(self._madde("9", "[dependsOn:: be-ses-10]"), self._madde("10"))
+        bul = self._m()
+        self.assertEqual(len(bul), 1, bul)
+        self.assertIn("BE-SES-9 numara sırasına ters bağlı: sonraki numaralı BE-SES-10", bul[0]["ozet"])
+
+    def test_sirali_ve_bitmis_hedefli_bag_ters_sayilmaz(self) -> None:
+        self._ekle(
+            self._madde("9", "[dependsOn:: be-ses-11]"),
+            self._madde("10", "[dependsOn:: be-ses-9]"),
+            self._madde("11", kutu="x"),
+        )
+        self.assertEqual(self._m(), [])
+
+    def test_iptal_maddeye_bag(self) -> None:
+        self._ekle(
+            self._madde("6", kutu="-") + "\n  - tasindi:: UI-AJN-9",
+            self._madde("7", "[dependsOn:: be-ses-6]"),
+            self._madde("8", "[dependsOn:: be-ses-6]", kutu="x"),
+        )
+        bul = self._m()
+        self.assertEqual(len(bul), 1, bul)
+        self.assertEqual(bul[0]["onem"], "ORTA")
+        self.assertIn("BE-SES-7 iptal edilmiş BE-SES-6 maddesine bağlı (taşınmış: UI-AJN-9)", bul[0]["ozet"])
+
+    def test_metin_ciktisinda_M_satiri(self) -> None:
+        self._ekle(self._madde("9", "[dependsOn:: be-ses-10]"), self._madde("10"))
+        _, cikti = sorgu_tara.calistir(self.ayar, self.harita())
+        self.assertIn("M sıra: 1", cikti)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -3,7 +3,7 @@
 A çelişen karar · B kod ↔ karar · C CLAUDE.md ↔ harita · D amaçsız madde · E test edilemez kabul ·
 F yinelenen açık madde · G bayat bağ · H kilometre sırası ters bağımlılık · I denemesiz riskli karar ·
 J TASARIM ↔ gerçek dizin · K çürüyen varsayıma dayanan karar (MOT-SRG-11b).
-Düzen geçişi (MOT-DZN-3a, F-0063): L yanlış yer; `sayim`de yalnız bulgusu varsa görünür.
+Düzen geçişleri (F-0063): L yanlış yer (MOT-DZN-3a), M sıra (MOT-DZN-3b); `sayim`de yalnız bulgusu varsa görünür.
 Her bulgu `{gecis, onem, ozet, kanit}`; kanıt `dosya:satır` (kök'e göreli). En çok 50 bulgu, önem sırasıyla; taşan sayılır.
 """
 
@@ -15,7 +15,7 @@ from collections import Counter
 from pathlib import Path
 from typing import Any
 
-from . import bilgi, metin, olay, proje, sorgu_paket
+from . import bilgi, metin, olay, proje, sahiplik, sira, sorgu_paket
 from .ayar import Ayar
 from .bicim import BITMIS, Madde, Not, not_ayristir
 from .harita import Harita
@@ -36,7 +36,7 @@ GECISLER = {
     "J": "TASARIM ↔ gerçek dizin",
     "K": "çürüyen varsayıma dayanan karar",
 }
-DUZEN_GECISLERI = {"L": "yanlış yer"}  # F-0063: haritanın düzeni
+DUZEN_GECISLERI = {"L": "yanlış yer", "M": "sıra"}  # F-0063: haritanın düzeni
 L_ESIK = 0.6  # aday alan, maddenin köklerinin (ağırlıklı) en az bu kadarını karşılamalı
 L_FARK = 0.35  # ve kendi alanından en az bu kadar yüksek olmalı ("belirgin daha çok")
 L_ORTAK = 4  # en az bu kadar ortak kök; daha kısa metin yargılanmaz
@@ -486,12 +486,85 @@ def gecis_l(ayar: Ayar, h: Harita, kararlar: list[bilgi.Karar]) -> list[dict[str
     return sonuc
 
 
+def _numara_sirasi(numara: str) -> list[tuple[int, int, str]]:
+    """Doğal sıra anahtarı: 2 < 10, 1 < 1a < 1b."""
+    return [(0, int(p), "") if p.isdigit() else (1, 0, p) for p in re.findall(r"\d+|[^\W\d_]+", numara)]
+
+
+def _beklenenler(h: Harita, m: Madde) -> set[str]:
+    """m başlamadan bitmesi gereken maddeler: kendisinin ve atalarının bağımlılıkları, zincirleme (üst maddeye bağ
+    alt maddelerini de bekletir)."""
+    gorulen: set[str] = set()
+    yigin = [d for x in (m, *h.atalar(m)) for d in x.bagimli]
+    while yigin:
+        o = h.maddeler.get(yigin.pop())
+        if o is None or o.id in gorulen:
+            continue
+        gorulen.add(o.id)
+        yigin += [c.id for c in o.cocuklar]
+        yigin += [d for x in (o, *h.atalar(o)) for d in x.bagimli]
+    return gorulen
+
+
+def _bagsiz_ortak_dosya(ayar: Ayar, h: Harita) -> list[dict[str, Any]]:
+    """Aynı dosyaya yazacak, aralarında doğrudan ya da dolaylı bağ olmayan açık yapraklar. Madde başına tek bulgu:
+    çift sayısı kadar bulgu listeyi boğar. `[paralel] ortak` dosyaları sayılmaz."""
+    atla = {p.replace("\\", "/").strip("/").lstrip("./") for p in sahiplik.ortak_dosyalar(ayar)}
+    onceki: list[tuple[Madde, list[str], set[str]]] = []
+    sonuc = []
+    for m in _acik_yaprak(h):
+        yollar = [p for p in sira.dosyalar(m) if p.strip("/").lstrip("./") not in atla]
+        if not yollar:
+            continue
+        bekler = _beklenenler(h, m)
+        cakisan = []
+        for x, x_yollar, x_bekler in onceki:
+            yol = sahiplik._ortak_yol(yollar, x_yollar)
+            if yol and x.id not in bekler and m.id not in x_bekler:
+                cakisan.append((x, yol))
+        onceki.append((m, yollar, bekler))
+        if cakisan:
+            x, yol = cakisan[0]
+            fazla = f" (+{len(cakisan) - 1} madde daha)" if len(cakisan) > 1 else ""
+            ozet = f"{m.kod} sırasız olabilir: {x.kod} ile aynı dosya ({yol}), aralarında bağ yok{fazla}"
+            sonuc.append(_b("M", "DÜŞÜK", ozet, _madde_kanit(ayar, m)))
+    return sonuc
+
+
+def gecis_m(ayar: Ayar, h: Harita, kararlar: list[bilgi.Karar]) -> list[dict[str, Any]]:
+    """Sıra (MOT-DZN-3b): açık maddenin `[-]` maddeye bağı; aynı üst altındaki açık maddelerde numara sırasına ters
+    bağ; ortak `dosyalar::` yolu olup aralarında bağ olmayan açık maddeler."""
+    sonuc = []
+    for m in h.maddeler.values():
+        if h.etkin(m) in (*BITMIS, "-"):
+            continue
+        for d in m.bagimli:
+            o = h.maddeler.get(d)
+            if o is None or o is m:  # G geçişinin işi
+                continue
+            durum = h.etkin(o)
+            if durum == "-":
+                yeni = o.deger("tasindi")
+                ek = f" (taşınmış: {yeni})" if yeni else ""
+                sonuc.append(_b("M", "ORTA", f"{m.kod} iptal edilmiş {o.kod} maddesine bağlı{ek}", _madde_kanit(ayar, m)))
+            elif (
+                durum not in BITMIS
+                and o.alan is m.alan
+                and o.ust is m.ust
+                and m.numara
+                and _numara_sirasi(o.numara) > _numara_sirasi(m.numara)
+            ):
+                ozet = f"{m.kod} numara sırasına ters bağlı: sonraki numaralı {o.kod} maddesini bekliyor"
+                sonuc.append(_b("M", "DÜŞÜK", ozet, _madde_kanit(ayar, m)))
+    return sonuc + _bagsiz_ortak_dosya(ayar, h)
+
+
 GECIS_FONKSIYONLARI = (gecis_a, gecis_b, gecis_c, gecis_d, gecis_e, gecis_f, gecis_g, gecis_h, gecis_i, gecis_j, gecis_k)
-DUZEN_FONKSIYONLARI = (gecis_l,)
+DUZEN_FONKSIYONLARI = (gecis_l, gecis_m)
 
 
 def tara(ayar: Ayar, h: Harita) -> dict[str, Any]:
-    """11 geçiş + düzen geçişi. {bulgular (≤ 50, önem sıralı), toplam, tasan, sayim {geçiş: n}}. Geçersiz kanıtlı bulgu atılır."""
+    """11 geçiş + düzen geçişleri. {bulgular (≤ 50, önem sıralı), toplam, tasan, sayim {geçiş: n}}; kanıtsız atılır."""
     kararlar = bilgi.kararlar(ayar)
     tum: list[dict[str, Any]] = []
     sayim: dict[str, int] = {}
@@ -504,8 +577,8 @@ def tara(ayar: Ayar, h: Harita) -> dict[str, Any]:
         if bul:
             sayim[harf] = len(bul)
             tum += bul
-    sira = {o: i for i, o in enumerate(sorgu_paket.ONEMLER)}
-    tum.sort(key=lambda b: (sira[b["onem"]], b["gecis"], b["kanit"], b["ozet"]))
+    derece = {o: i for i, o in enumerate(sorgu_paket.ONEMLER)}
+    tum.sort(key=lambda b: (derece[b["onem"]], b["gecis"], b["kanit"], b["ozet"]))
     secilen = tum[:EN_COK]
     for b in secilen:
         b["mercek"] = "motor"
