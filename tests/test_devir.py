@@ -7,7 +7,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from tests.canli import jsonl_oku, kasa_kopyala
+from tests.canli import gunluk_birlestir, kasa_kopyala
 from tests.ornek import KasaTesti
 from yolharitasi import devir, islem, olay, onaytur, suzgec, taban, zincir
 from yolharitasi.ayar import yukle
@@ -141,9 +141,7 @@ class GercekOlaylarTesti(unittest.TestCase):
             shutil.copy2(KOK / ".yolharitasi.toml", d / ".yolharitasi.toml")
             # Canlı kasa: koşu sırasında başka yh süreci yazabilir (MOT-CEK-7); kopya yarışa dayanıklı.
             kasa_kopyala(KOK / "yol-haritasi", d / "yol-haritasi")
-            g = d / "yol-haritasi" / "_durum" / "olaylar.jsonl"
-            kayitlar = [x for x in jsonl_oku(g.read_text(encoding="utf-8")) if x["olay"] != "devir"]
-            g.write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in kayitlar), encoding="utf-8")
+            kayitlar = gunluk_birlestir(d / "yol-haritasi" / "_durum", atla="devir")
             k = devir.kart(yukle(d), baglam=30, model="opus", yaz=False)
             son = [x for x in kayitlar if x["olay"] == "bitti"][-1]["id"]
             self.assertIn(son, satir(k, "Biten").lower(), (son, satir(k, "Biten")))

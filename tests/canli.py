@@ -15,6 +15,8 @@ import time
 from pathlib import Path
 from typing import Any
 
+from yolharitasi import olay
+
 GECICI = (".kilit", "*.tmp")
 
 
@@ -46,3 +48,16 @@ def jsonl_oku(metin: str) -> list[dict[str, Any]]:
     satirlar = metin.split("\n")
     tam = satirlar[:-1]  # son parça ya boş ya yarım satır
     return [json.loads(s) for s in tam if s.strip()]
+
+
+def gunluk_birlestir(durum_dizini: Path, atla: str) -> list[dict[str, Any]]:
+    """Kasa kopyasında arşiv + canlı günlüğü tek canlı dosyada toplar, `atla` türündeki olayları ayıklar.
+
+    Canlı günlük eşiği aşınca arşive döner (R-14); yalnız canlı dosyayı okuyan test o anda olayları bulamaz.
+    Yalnız kopyada çağrılır: arşiv parçaları silinir.
+    """
+    kayitlar = [x for x in olay.oku(durum_dizini) if x["olay"] != atla]
+    metin = "".join(json.dumps(x, ensure_ascii=False) + "\n" for x in kayitlar)
+    (durum_dizini / olay.GUNLUK).write_text(metin, encoding="utf-8")
+    shutil.rmtree(durum_dizini / olay.ARSIV, ignore_errors=True)
+    return kayitlar
