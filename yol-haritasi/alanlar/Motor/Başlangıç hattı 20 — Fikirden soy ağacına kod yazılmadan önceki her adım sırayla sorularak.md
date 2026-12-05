@@ -82,9 +82,10 @@ efor: opus-high
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
   - kanit:: test 3/3 · dosya: tests/test_ps_cmatch_onlem_162.py
-- [ ] **163** Önlem: Tam takımda kendi haritası testi motor kaynaklı geçici durumdan da düşer [id:: mot-bas-163] ^mot-bas-163
+- [x] **163** Önlem: Tam takımda kendi haritası testi motor kaynaklı geçici durumdan da düşer [id:: mot-bas-163] ^mot-bas-163
   - oncelik:: P1
   - ders:: Tam takımda kendi haritası testi motor kaynaklı geçici durum
   - kaynak:: ders Tam takımda kendi haritası testi motor kaynaklı geçici durum
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
+  - kanit:: test 2/2 · dosya: tests/test_dogrula_mot_bas_163.py

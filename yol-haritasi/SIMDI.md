@@ -1,23 +1,23 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %96 (905 / 935 yaprak) · güncellendi 2026-12-05T18:02:53+03:00
+yol-haritasi · %96 (906 / 935 yaprak) · güncellendi 2026-12-05T18:06:30+03:00
 
-▶ **[[Başlangıç hattı 20 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-163|MOT-BAS-163]]** Önlem: Tam takımda kendi haritası testi motor kaynaklı geçici durumdan da düşer · sırada
-  Motor › Başlangıç hattı (20. parça) › 163
+▶ **[[Başlangıç hattı 21 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-164|MOT-BAS-164]]** Önlem: uvx mypy Uygulama Denetimine takılırsa modül olarak çalıştır · sırada
+  Motor › Başlangıç hattı (21. parça) › 164
 
 ## Sırada
 
-1. [[Başlangıç hattı 20 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-163|MOT-BAS-163]] Önlem: Tam takımda kendi haritası testi motor kaynaklı geçici durumdan da düşer
-2. [[Başlangıç hattı 21 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-164|MOT-BAS-164]] Önlem: uvx mypy Uygulama Denetimine takılırsa modül olarak çalıştır
-3. [[Düzen 2#^mot-dzn-2b-1|MOT-DZN-2b-1]] İkinci proje bağı biçimi ve geldigi alanı
-4. [[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-5a|MOT-EKP-5a]] Kod ve testler
-5. [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-17a|MOT-DVR-17a]] Ajan
-6. [[Plan yürütücü 23 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-119c|MOT-KOS-119c]] Gerçek laptopta tek uzak tam takım denemesi (ana oturum, ssh)
-7. [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-21|MOT-DVR-21]] Çözüm: Skill önerisi: «mot-dvr» iş türü tekrarlıyor
-8. [[Düzen — her madde yerli yerinde#^mot-dzn-6|MOT-DZN-6]] Çözüm: Skill önerisi: «mot-dzn» iş türü tekrarlıyor
-9. [[Eklenti ve kurulum — Claude Code eklentisi, yh, kancalar, projeme kur#^ekl-kur-10|EKL-KUR-10]] Çözüm: Skill önerisi: «ekl-kur» iş türü tekrarlıyor
-10. [[Başlangıç hattı 20 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-161|MOT-BAS-161]] Uzak istem sınırı örnek testte 26 bayt payla geçiyor
+1. [[Başlangıç hattı 21 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-164|MOT-BAS-164]] Önlem: uvx mypy Uygulama Denetimine takılırsa modül olarak çalıştır
+2. [[Düzen 2#^mot-dzn-2b-1|MOT-DZN-2b-1]] İkinci proje bağı biçimi ve geldigi alanı
+3. [[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-5a|MOT-EKP-5a]] Kod ve testler
+4. [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-17a|MOT-DVR-17a]] Ajan
+5. [[Plan yürütücü 23 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-119c|MOT-KOS-119c]] Gerçek laptopta tek uzak tam takım denemesi (ana oturum, ssh)
+6. [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-21|MOT-DVR-21]] Çözüm: Skill önerisi: «mot-dvr» iş türü tekrarlıyor
+7. [[Düzen — her madde yerli yerinde#^mot-dzn-6|MOT-DZN-6]] Çözüm: Skill önerisi: «mot-dzn» iş türü tekrarlıyor
+8. [[Eklenti ve kurulum — Claude Code eklentisi, yh, kancalar, projeme kur#^ekl-kur-10|EKL-KUR-10]] Çözüm: Skill önerisi: «ekl-kur» iş türü tekrarlıyor
+9. [[Başlangıç hattı 20 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-161|MOT-BAS-161]] Uzak istem sınırı örnek testte 26 bayt payla geçiyor
+10. [[Düzen — her madde yerli yerinde#^mot-dzn-4a|MOT-DZN-4a]] Yeni maddede yer ve sıra denetimi
 
 ## Engelli
 
@@ -33,4 +33,4 @@ yol-haritasi · %96 (905 / 935 yaprak) · güncellendi 2026-12-05T18:02:53+03:00
 - [[S-0088 yh kos teşhis (bağımlılık) MOT-KOS-119 kodu kendi]] (engel)
 - [[S-0089 Skill önerisi «ekl-kur» iş türü tekrarlıyor]] (skill)
 
-Biten / iptal yaprak: 920
+Biten / iptal yaprak: 921
