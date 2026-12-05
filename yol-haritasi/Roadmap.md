@@ -3,14 +3,14 @@
 Kod üretir; asıl kaynak alan notları. Kişinin notu bloğun dışına.
 
 <!-- yh:roadmap -->
-**%94 bitti** (832 / 881) · v0.1 %88 · bitiş ~1 gün
+**%94 bitti** (833 / 882) · v0.1 %88 · bitiş ~1 gün
 
 **Kilometre taşları:** v0.1 Özel yetenek reposu %88 · v1.0 Açık sürüm %75
 
-▶ **Şimdi:** [[Düzen — her madde yerli yerinde#^mot-dzn-3c|MOT-DZN-3c N gereklilik]] · Motor › Düzen — her madde yerli yerinde › 3 › 3c
-**Sıradaki:** 1. [[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-1b|MOT-EKP-1b]] · 3. [[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-2a|MOT-EKP-2a]] · 4. [[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-2b|MOT-EKP-2b]]
-**Açık sorunlar (1):** [[S-0081 yh kos teşhis (dış) Kod hazır, 10 test geçiyor, da|S-0081]]
-**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (843 bitti kaydı, 14 gün)
+▶ **Şimdi:** [[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-1b|MOT-EKP-1b Çakışma kuralına bağla]] · Motor › Ekip kipi — her makine GitHub klonundan bağımsız geliştirici › 1 › 1b
+**Sıradaki:** 1. [[Harita — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-51|MOT-HRT-51]] · 3. [[Eklenti ve kurulum 2 — Claude Code eklentisi ve komutlar kolayca kurulur, güncel kalır#^ekl-kur-7a|EKL-KUR-7a]] · 4. [[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-2a|MOT-EKP-2a]]
+**Açık sorunlar (2):** [[S-0081 yh kos teşhis (dış) Kod hazır, 10 test geçiyor, da|S-0081]] · [[S-0082 Skill önerisi «mot-hrt» iş türü tekrarlıyor|S-0082]]
+**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (844 bitti kaydı, 14 gün)
 
 ```mermaid
 flowchart TD
@@ -83,10 +83,10 @@ flowchart TD
     - ★ [[Düzen — her madde yerli yerinde#^mot-dzn-2a|2a Hedef projeyi çözme ve yazma sınırı]] · sıra 9
     - ★ [[Düzen — her madde yerli yerinde#^mot-dzn-2b|2b Projeler arası bağ ve kaynak izi]] · sıra 10
     - ★ [[Düzen — her madde yerli yerinde#^mot-dzn-2c|2c Motor ekleme ön koşulu]] · sıra 16
-  - -- [[Düzen — her madde yerli yerinde#^mot-dzn-3|3 Sorgula L / M / N geçişleri]] · sıra 2
+  - -- [[Düzen — her madde yerli yerinde#^mot-dzn-3|3 Sorgula L / M / N geçişleri]] · sıra 11
     - ~~[[Düzen — her madde yerli yerinde#^mot-dzn-3a|3a L yanlış yer]]~~
     - ~~[[Düzen — her madde yerli yerinde#^mot-dzn-3b|3b M sıra]]~~
-    - ▶ **[[Düzen — her madde yerli yerinde#^mot-dzn-3c|3c N gereklilik]]** · sıra 2
+    - ~~[[Düzen — her madde yerli yerinde#^mot-dzn-3c|3c N gereklilik]]~~
     - ★ [[Düzen — her madde yerli yerinde#^mot-dzn-3d|3d Uygula cevapları tasi / sirala / havuz]] · sıra 11
   - ★ [[Düzen — her madde yerli yerinde#^mot-dzn-4|4 Oluşturma kapısı]] · sıra 31
     - ★ [[Düzen — her madde yerli yerinde#^mot-dzn-4a|4a Yeni maddede yer ve sıra denetimi]] · sıra 31
@@ -95,15 +95,15 @@ flowchart TD
     - ★ [[Düzen — her madde yerli yerinde#^mot-dzn-5b|5b Belge]] · sıra 18
     - ★ [[Düzen — her madde yerli yerinde#^mot-dzn-5c|5c Gerçek deneme]] · sıra 32
 - -- **[[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu|Ekip kipi — her makine GitHub klonundan bağımsız geliştirici]]**
-  - -- [[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-1|1 Ref sahipliği]] · sıra 1
+  - -- [[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-1|1 Ref sahipliği]] · sıra 2
     - ~~[[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-1a|1a Al / bırak / listele]]~~
-    - -- [[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-1b|1b Çakışma kuralına bağla]] · sıra 1
-  - ★ [[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-2|2 Paylaşılan durum ayrımı]] · sıra 3
-    - ★ [[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-2a|2a `_durum/` izlenmez]] · sıra 3
-    - ★ [[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-2b|2b Üretilen notlar]] · sıra 4
-  - ★ [[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-3|3 `yh kos --ekip`]] · sıra 5
-    - ★ [[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-3a|3a Seç-sahiplen-dal]] · sıra 5
-    - ★ [[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-3b|3b Kapanış]] · sıra 6
+    - ▶ **[[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-1b|1b Çakışma kuralına bağla]]** · sıra 2
+  - ★ [[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-2|2 Paylaşılan durum ayrımı]] · sıra 4
+    - ★ [[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-2a|2a `_durum/` izlenmez]] · sıra 4
+    - ★ [[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-2b|2b Üretilen notlar]] · sıra 5
+  - ★ [[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-3|3 `yh kos --ekip`]] · sıra 6
+    - ★ [[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-3a|3a Seç-sahiplen-dal]] · sıra 6
+    - ★ [[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-3b|3b Kapanış]] · sıra 7
   - ★ [[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-4|4 `yh ekip al`]] · sıra 19
     - ★ [[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-4a|4a PR listesi ve birleştirme önerisi]] · sıra 19
   - ★ [[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-5|5 SSH uzak yuva ölü kodunu sil]] · sıra 12
@@ -113,7 +113,13 @@ flowchart TD
     - ★ [[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-6a|6a Tarif]] · sıra 21
     - ★ [[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-6b|6b Gerçek deneme]] · sıra 33
   - ★ [[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-7|7 yh ekip devral komutu]] · sıra 29
-- ~~[[Harita — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol|Harita]]~~
+- -- **[[Harita — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol|Harita]]**
+  - ~~[[Harita — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-1|1 Tek veri dosyası: pano, yol, sorunlar, dersler, kararlar, zaman çizelgesi tek dosyada (F-0012)]]~~
+  - ~~[[Harita — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-2|2 Harita sayfası: düz HTML + JS, kokpit + yol, ağsız (K-0072)]]~~
+  - ~~[[Harita — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-3|3 VS Code eklentisi: düz JS, derleme ve npm bağımlılığı yok (K-0071)]]~~
+  - ~~[[Harita — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-4|4 İlk kurulum yönlendirmesi (K-0073)]]~~
+  - ~~[[Harita — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-39|39 Çözüm: yh kos teşhis (hata): İş, beklediği dört işin (33a, 33b, 33d, 33e) bitmesini bekledi; dördü de artık kapalı, madde "hazı]]~~
+  - ★ [[Harita — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-51|51 Çözüm: Skill önerisi: «mot-hrt» iş türü tekrarlıyor]] · sıra 1
 - ~~[[Harita 2 — Projenin her ayrıntısını tek panelde görmek nerede kaldık|Harita (2. parça)]]~~
 - ~~[[Harita 3 — Projenin her ayrıntısını tek panelde görmek nerede kaldık|Harita (3. parça)]]~~
 - ~~[[Harita 4 — Projenin her ayrıntısını tek panelde görmek nerede kaldık|Harita (4. parça)]]~~
@@ -206,8 +212,8 @@ flowchart TD
 - -- **[[Eklenti ve kurulum 2 — Claude Code eklentisi ve komutlar kolayca kurulur, güncel kalır|Eklenti ve kurulum (2. parça)]]**
   - ~~[[Eklenti ve kurulum 2 — Claude Code eklentisi ve komutlar kolayca kurulur, güncel kalır#^ekl-kur-5|5 Kurulum güncel tutar: depoda olmayan komut ve skill kaldırılır, eski sürüm sorularak güncellenir]]~~
   - ~~[[Eklenti ve kurulum 2 — Claude Code eklentisi ve komutlar kolayca kurulur, güncel kalır#^ekl-kur-6|6 Araç envanteri: proje, kullanıcı ve eklenti skill / komut / kanca / MCP / eklenti listesi, salt okuma (yh arac)]]~~
-  - ★ [[Eklenti ve kurulum 2 — Claude Code eklentisi ve komutlar kolayca kurulur, güncel kalır#^ekl-kur-7|7 `yh surum`]] · sıra 7
-    - ★ [[Eklenti ve kurulum 2 — Claude Code eklentisi ve komutlar kolayca kurulur, güncel kalır#^ekl-kur-7a|7a Yerel katmanlar]] · sıra 7
+  - -- [[Eklenti ve kurulum 2 — Claude Code eklentisi ve komutlar kolayca kurulur, güncel kalır#^ekl-kur-7|7 `yh surum`]] · sıra 3
+    - -- [[Eklenti ve kurulum 2 — Claude Code eklentisi ve komutlar kolayca kurulur, güncel kalır#^ekl-kur-7a|7a Yerel katmanlar]] · sıra 3
     - ★ [[Eklenti ve kurulum 2 — Claude Code eklentisi ve komutlar kolayca kurulur, güncel kalır#^ekl-kur-7b|7b Uzak karşılaştırma]] · sıra 15
   - ★ [[Eklenti ve kurulum 2 — Claude Code eklentisi ve komutlar kolayca kurulur, güncel kalır#^ekl-kur-8|8 `yh guncelle`]] · sıra 42
     - ★ [[Eklenti ve kurulum 2 — Claude Code eklentisi ve komutlar kolayca kurulur, güncel kalır#^ekl-kur-8a|8a Güncelle]] · sıra 42

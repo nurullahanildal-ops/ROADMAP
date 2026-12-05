@@ -93,7 +93,7 @@ Amaç: Kendi harita: VS Code panelinde (yoksa tarayıcıda) kokpit + yol; nerede
   - oncelik:: P0
   - sorun:: S-0041
   - kanit:: test 2/2 yeni test_gonder_uctan_uca (geçici depo + yerel çıplak uzak: commit, birleştir, özel depo aç, push sırayla; gizli dosya uzağa gitmez; birleşmeden push kapalı); tam takım 1157 koşuldu, 2 hata önceden var (test_bekci, test_kasa_temiz K-0124); ruff + mypy temiz; dosya: tests/test_gonder_uctan_uca.py
-- [?] **51** Çözüm: Skill önerisi: «mot-hrt» iş türü tekrarlıyor [id:: mot-hrt-51] ^mot-hrt-51
+- [ ] **51** Çözüm: Skill önerisi: «mot-hrt» iş türü tekrarlıyor [id:: mot-hrt-51] ^mot-hrt-51
   - oncelik:: P2
   - sorun:: S-0082
   - soru:: «mot-hrt» iş türünde 5 iş skill'siz bitti. Bu tür için skill üretilsin mi?
@@ -101,3 +101,4 @@ Amaç: Kendi harita: VS Code panelinde (yoksa tarayıcıda) kokpit + yol; nerede
   - secenek:: Gerek yok, skill'siz sürsün
   - secenek:: Sonra sor
   - oneri:: Üret: skill-creator ile bu iş türü için proje skill'i kur
+  - karar:: K-0307

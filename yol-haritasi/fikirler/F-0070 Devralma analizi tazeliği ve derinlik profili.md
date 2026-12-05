@@ -1,11 +1,12 @@
 ---
 tur: fikir
 id: F-0070
-durum: taslak
+durum: kanitli
 kaynak: kisi
 tarih: 2026-12-05
 boyut: M
 merdiven: 5
+dogrulandi: evet
 ---
 # F-0070 Devralma analizi tazeliği ve derinlik profili
 

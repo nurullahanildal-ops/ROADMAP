@@ -48,7 +48,7 @@ Amaç: Claude Code eklentisi ve komutlar kolayca kurulur, güncel kalır.
   - kaynak:: [[F-0066 Sürüm kontrolü ve tek komutla güncelleme (yh surum yh guncelle)]]
   - dosyalar:: motor/yolharitasi/surum.py, motor/yolharitasi/cli.py, tests/test_surum.py
   - efor:: sonnet-medium
-  - [ ] **7a** Yerel katmanlar [id:: ekl-kur-7a] ^ekl-kur-7a
+  - [/] **7a** Yerel katmanlar [id:: ekl-kur-7a] ^ekl-kur-7a
     - kaynak:: [[F-0066 Sürüm kontrolü ve tek komutla güncelleme (yh surum yh guncelle)]]
     - efor:: sonnet-medium
     - oncelik:: P2

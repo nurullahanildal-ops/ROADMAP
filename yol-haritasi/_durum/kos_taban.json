@@ -820,15 +820,23 @@
 "yol-haritasi/alanlar/Motor/Plan yürütücü 21 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma.md": "010507a26e7ae3480ee80d8f5c8999edfe415ae8",
 "yol-haritasi/sorunlar/S-0081 yh kos teşhis (dış) Kod hazır, 10 test geçiyor, da.md": "?0db58612015bd22f500d47472260c3e7bdbc1094"
 },
-"mot-dzn-3c": {
-"yol-haritasi/00 Proje Tanıtımı.md": "c0b43e143a270b36ff01ebca01a15714dd0a6d8c",
-"yol-haritasi/SIMDI.md": "147d221589c0064cba01da49087b878d804f04c3",
-"yol-haritasi/_durum/Harita.html": "9de6ebe96442efd13519d1e1fea6d2346424a576",
-"yol-haritasi/_durum/olaylar.jsonl": "a98ac69256d36ebfa158189caf4a978bf519ad7e",
-"yol-haritasi/alanlar/Motor/Düzen — her madde yerli yerinde.md": "45603d0108d0bff40d718b72013de88371a85958",
-"yol-haritasi/fikirler/F-0068 Devralmada güven sınırı hedef repo talimatı veri, yıkıcı komut onaylı.md": "3084eb0a56aa79db14203e15ccae521534c1ac83",
-"yol-haritasi/fikirler/F-0069 Devralma keşfi derinliği giriş noktası, sürüm, özellik durumu.md": "78544b75209732e271946cc4e352d9f4628875b3",
-"yol-haritasi/fikirler/F-0070 Devralma analizi tazeliği ve derinlik profili.md": "91579612bc96c7dd42924df3e340de25420657ec",
-"yol-haritasi/fikirler/F-0071 Devralmada bulgu güveni ve bağımsız denetim.md": "0b70658392e15990cc27813a8115311e6c5f1253"
+"ekl-kur-7a": {
+"yol-haritasi/Bitiş.md": "ad256bd0522bd83b8ee66796e2875a37c5ec4df7",
+"yol-haritasi/Roadmap.md": "7a4bd9856abfc5c9698249e67bfc535d1c629bd0",
+"yol-haritasi/SIMDI.md": "6ccb1481feedc6f81153fde2d3476baccfe3fa0f",
+"yol-haritasi/_durum/Harita.html": "f3c56831005fa9b0dfe4cb6fc595c7cf6a798ae7",
+"yol-haritasi/_durum/kuyruk/001796432201392-0000.json": "-",
+"yol-haritasi/_durum/kuyruk/001796432201518-0001.json": "-",
+"yol-haritasi/_durum/kuyruk/001796432201642-0002.json": "-",
+"yol-haritasi/_durum/kuyruk/001796432201763-0003.json": "-",
+"yol-haritasi/_durum/olaylar.jsonl": "10ef468e89624786f5cc4bb8cf8866aba2853558",
+"yol-haritasi/alanlar/Eklenti/Eklenti ve kurulum 2 — Claude Code eklentisi ve komutlar kolayca kurulur, güncel kalır.md": "6c4e5c557144eefe2543ad8e44b43811b25ffb71",
+"yol-haritasi/alanlar/Motor/Harita — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol.md": "03d5fd83535dfdbc52bcf0b1d4137ad5606c6191",
+"yol-haritasi/fikirler/F-0068 Devralmada güven sınırı hedef repo talimatı veri, yıkıcı komut onaylı.md": "bc694f019633030f0439f550fc6b9c1977241457",
+"yol-haritasi/fikirler/F-0069 Devralma keşfi derinliği giriş noktası, sürüm, özellik durumu.md": "10d1ac1c09bb7c8c584c005039f8c852a7df437e",
+"yol-haritasi/fikirler/F-0070 Devralma analizi tazeliği ve derinlik profili.md": "5a3377d379bbcf0e351c13d5de7646c37b5bf7d4",
+"yol-haritasi/fikirler/F-0071 Devralmada bulgu güveni ve bağımsız denetim.md": "55a6f106ed04c912044c51403a1902a159a4cc77",
+"yol-haritasi/sorunlar/S-0082 Skill önerisi «mot-hrt» iş türü tekrarlıyor.md": "7099086af316a46e629ebfe85497058d0ee0ea7b",
+"yol-haritasi/kararlar/K-0307 «mot-hrt» iş türünde 5 iş skill'siz bitti.md": "?9b1a3e292c5c16215a27485986144ea206b7be96"
 }
 }

@@ -1,11 +1,12 @@
 ---
 tur: fikir
 id: F-0071
-durum: taslak
+durum: kanitli
 kaynak: kisi
 tarih: 2026-12-05
 boyut: L
 merdiven: 5
+dogrulandi: evet
 ---
 # F-0071 Devralmada bulgu güveni ve bağımsız denetim
 

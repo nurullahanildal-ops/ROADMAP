@@ -3811,3 +3811,23 @@
 {"zaman": "2026-12-05T03:57:45+03:00", "olay": "sorun", "sorun": "S-0082", "id": "mot-hrt-48a", "tur": "skill", "cozum_id": "mot-hrt-51", "neden": "Skill önerisi: «mot-hrt» iş türü tekrarlıyor", "sinif": null, "ciddiyet": null}
 {"zaman": "2026-12-05T03:57:45+03:00", "olay": "soru", "id": "mot-hrt-51", "neden": "kapsam dışı"}
 {"zaman": "2026-12-05T03:57:45+03:00", "olay": "skill_uretim_soru", "tur": "mot-hrt", "sorun": "S-0082", "id": "mot-hrt-48a", "sonuc": "SOR"}
+{"zaman": "2026-12-05T03:57:46+03:00", "olay": "kos_commit", "id": "mot-hrt-48a", "sha": "0b631191", "dosya": 21, "onek": "yh gece"}
+{"zaman": "2026-12-05T03:57:46+03:00", "olay": "kos_sur_tur", "id": "mot-hrt-48a", "sonuc": "TAMAM", "yuva": 2}
+{"zaman": "2026-12-05T03:57:53+03:00", "olay": "fikir_dogrula", "fikir": "F-0068", "durum": "kanitli", "eksik": 0, "dogrulanmadi": false}
+{"zaman": "2026-12-05T03:57:54+03:00", "olay": "karar", "karar": "K-0307", "id": "mot-hrt-51", "kaynak": "kisi", "kapsam": "madde"}
+{"zaman": "2026-12-05T03:57:54+03:00", "olay": "cevap", "id": "mot-hrt-51", "karar": "K-0307", "ayni": null}
+{"zaman": "2026-12-05T03:58:00+03:00", "olay": "kos_kuyruk_uygula", "dosya": "001796432201392-0000.json", "komut": "fikir"}
+{"zaman": "2026-12-05T03:58:02+03:00", "olay": "fikir_dogrula", "fikir": "F-0069", "durum": "kanitli", "eksik": 0, "dogrulanmadi": false}
+{"zaman": "2026-12-05T03:58:06+03:00", "olay": "kos_kuyruk_uygula", "dosya": "001796432201518-0001.json", "komut": "fikir"}
+{"zaman": "2026-12-05T03:58:07+03:00", "olay": "fikir_dogrula", "fikir": "F-0070", "durum": "kanitli", "eksik": 0, "dogrulanmadi": false}
+{"zaman": "2026-12-05T03:58:12+03:00", "olay": "kos_kuyruk_uygula", "dosya": "001796432201642-0002.json", "komut": "fikir"}
+{"zaman": "2026-12-05T03:58:14+03:00", "olay": "fikir_dogrula", "fikir": "F-0071", "durum": "kanitli", "eksik": 0, "dogrulanmadi": false}
+{"zaman": "2026-12-05T03:58:17+03:00", "olay": "kos_kuyruk_uygula", "dosya": "001796432201763-0003.json", "komut": "fikir"}
+{"zaman": "2026-12-05T03:58:23+03:00", "olay": "basla", "id": "ekl-kur-7a", "zorla": null, "oturum": "yuva-2", "cakisma_onayli": null}
+{"zaman": "2026-12-05T03:58:32+03:00", "olay": "kos_kuyruk_ekle", "dosya": "001796432312664-0000.json", "komut": "fikir"}
+{"zaman": "2026-12-05T03:58:32+03:00", "olay": "kos_kuyruk_ekle", "dosya": "001796432312798-0001.json", "komut": "fikir"}
+{"zaman": "2026-12-05T03:58:32+03:00", "olay": "kos_kuyruk_ekle", "dosya": "001796432312923-0002.json", "komut": "fikir"}
+{"zaman": "2026-12-05T03:58:33+03:00", "olay": "kos_kuyruk_ekle", "dosya": "001796432313050-0003.json", "komut": "fikir"}
+{"zaman": "2026-12-05T03:58:59+03:00", "olay": "bitti", "id": "mot-dzn-3c", "kanit": "sorgu_tara.py gecis_n (N gereklilik): kaynaksız + kilometresiz + 30 gündür olaysız açık yaprak için havuz önerisi, aynı maddenin D bulgusu düşer; paketteki 10 test dosyası 102/102 OK, ruff temiz, mypy 152 dosya temiz; gerçek haritada henüz N bulgusu yok", "tur": ["test"], "dogrulama": 0, "komutlar": null, "sonuclar": null}
+{"zaman": "2026-12-05T03:59:06+03:00", "olay": "kos_birlestir", "id": "mot-dzn-3c", "durum": "birlesti", "yuva": 3}
+{"zaman": "2026-12-05T03:59:06+03:00", "olay": "kos_kaydet", "id": "mot-dzn-3c", "sonuc": "tamam", "ozet": "durum: bitti · Sorgulama artık amacı yazılmamış, uzun süredir el sürülmeyen açık işleri bulup rafa kaldırmayı öneriyor.", "arac": 24, "token": 811122, "girdi": 28, "cache_okuma": 740099, "cache_yazma": 70995, "cikti": 15923, "model": "claude-haiku-5-5,claude-sonnet-5-5", "skill": [], "kademe": "sonnet-medium", "deneme": 1, "isabet": {"onerilen": 8, "okunan": 13, "ortak": 6, "eksik": 7, "okunmayan": 2, "eksik_ornek": ["motor/yolharitasi/fikir.py", "motor/yolharitasi/komutlar.py", "motor/yolharitasi/olay.py", "motor/yolharitasi/saglik.py", "skills/yh/reference/sorgula.md"]}}

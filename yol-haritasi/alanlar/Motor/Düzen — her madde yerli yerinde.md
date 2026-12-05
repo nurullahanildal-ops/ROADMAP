@@ -55,11 +55,12 @@ kod: MOT-DZN
     - oncelik:: P2
     - dosyalar:: motor/yolharitasi/sorgu_tara.py, tests/test_sorgu_duzen.py
     - kanit:: sorgu_tara.py gecis_m (M sıra): bağsız ortak dosya, numara sırasına ters bağ, [-] maddeye bağ; paketteki 10 test dosyası 96/96 OK, ruff temiz, mypy 152 dosya temiz; gerçek haritada 29 M bulgusu
-  - [/] **3c** N gereklilik [id:: mot-dzn-3c] [dependsOn:: mot-dzn-3b] ^mot-dzn-3c
+  - [x] **3c** N gereklilik [id:: mot-dzn-3c] [dependsOn:: mot-dzn-3b] ^mot-dzn-3c
     - kaynak:: [[F-0063 Düzen her madde yerli yerinde (taşıma, sıra, gereklilik)]]
     - efor:: sonnet-medium
     - oncelik:: P2
     - dosyalar:: motor/yolharitasi/sorgu_tara.py, tests/test_sorgu_duzen.py
+    - kanit:: sorgu_tara.py gecis_n (N gereklilik): kaynaksız + kilometresiz + 30 gündür olaysız açık yaprak için havuz önerisi, aynı maddenin D bulgusu düşer; paketteki 10 test dosyası 102/102 OK, ruff temiz, mypy 152 dosya temiz; gerçek haritada henüz N bulgusu yok
   - [ ] **3d** Uygula cevapları tasi / sirala / havuz [id:: mot-dzn-3d] [dependsOn:: mot-dzn-3c] ^mot-dzn-3d
     - kaynak:: [[F-0063 Düzen her madde yerli yerinde (taşıma, sıra, gereklilik)]]
     - efor:: sonnet-medium

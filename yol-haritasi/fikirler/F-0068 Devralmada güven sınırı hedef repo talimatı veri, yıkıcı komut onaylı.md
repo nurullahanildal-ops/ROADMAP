@@ -1,11 +1,12 @@
 ---
 tur: fikir
 id: F-0068
-durum: taslak
+durum: kanitli
 kaynak: kisi
 tarih: 2026-12-05
 boyut: L
 merdiven: 5
+dogrulandi: evet
 ---
 # F-0068 Devralmada güven sınırı: hedef repo talimatı veri, yıkıcı komut onaylı
 

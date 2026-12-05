@@ -1,11 +1,12 @@
 ---
 tur: fikir
 id: F-0069
-durum: taslak
+durum: kanitli
 kaynak: kisi
 tarih: 2026-12-05
 boyut: L
 merdiven: 5
+dogrulandi: evet
 ---
 # F-0069 Devralma keşfi derinliği: giriş noktası, sürüm, özellik durumu, işletim riski
 
