@@ -124,7 +124,26 @@ def baslangic(girdi: dict[str, Any]) -> dict[str, Any] | None:
     cevap = None
     with contextlib.suppress(Exception):
         cevap = _cevap_baglami(girdi, "SessionStart")
-    return _birlestir(ana, cevap)
+    sonuc = _birlestir(ana, cevap)
+    with contextlib.suppress(Exception):  # sürüm bakışı açılışı asla bozmaz
+        sonuc = _surum_ekle(sonuc, girdi)
+    return sonuc
+
+
+def _surum_ekle(sonuc: dict[str, Any] | None, girdi: dict[str, Any]) -> dict[str, Any] | None:
+    """EKL-KUR-9a (F-0066): yeni sohbette, yh kurulu olsun olmasın her projede, yh eskiyse kişiye tek satır.
+    Yalnız gerçek SessionStart girdisinde (`hook_event_name`); sürücüde çalışmaz; bağlama eklenmez."""
+    if os.environ.get("YH_KOS_SURUCU") or girdi.get("source", "startup") != "startup":
+        return sonuc
+    if girdi.get("hook_event_name") != "SessionStart":
+        return sonuc
+    from . import surum
+
+    satir = surum.uyari()
+    if not satir:
+        return sonuc
+    onceki = (sonuc or {}).get("systemMessage")
+    return {**(sonuc or {}), "systemMessage": f"{onceki}\n{satir}" if onceki else satir}
 
 
 def _eski_soru(ayar: Any, h: Any) -> str:
