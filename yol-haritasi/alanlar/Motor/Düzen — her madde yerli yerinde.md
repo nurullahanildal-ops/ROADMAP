@@ -107,7 +107,7 @@ kod: MOT-DZN
     - efor:: sonnet-medium
     - oncelik:: P3
     - dosyalar:: yol-haritasi/hafiza/
-- [ ] **6** Çözüm: Skill önerisi: «mot-dzn» iş türü tekrarlıyor [id:: mot-dzn-6] ^mot-dzn-6
+- [x] **6** Çözüm: Skill önerisi: «mot-dzn» iş türü tekrarlıyor [id:: mot-dzn-6] ^mot-dzn-6
   - oncelik:: P2
   - sorun:: S-0083
   - soru:: mot-dzn skill taslağı hazır, .claude korunan yol olduğu için kopyalamayı sen yapmalısın (PowerShell): New-Item -ItemType Directory -Force C:\Projeler\yol-haritasi\.claude\skills\mot-dzn; Copy-Item 'C:\Users\USER\AppData\Local\Temp\claude\s\475030741832\scratchpad\skills\mot-dzn\SKILL.md' C:\Projeler\yol-haritasi\.claude\skills\mot-dzn\SKILL.md — kopyaladın mı?
@@ -116,3 +116,4 @@ kod: MOT-DZN
   - secenek:: Ana oturum taslağı kopyalasın, onaylıyorum
   - secenek:: Skill'den vazgeç, taslak atılsın
   - oneri:: Kopyaladım, doğrulayıp maddeyi kapat
+  - kanit:: dosya:.claude/skills/mot-dzn/SKILL.md commit 34d3417e · andığı dosya ve adlar var, CR 0 · test_tasi+test_tasi_proje+test_sorgu_duzen 64/64 · ruff ve mypy temiz

@@ -127,12 +127,12 @@ Amaç: Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu, taze a
 - [ ] **21** Çözüm: Skill önerisi: «mot-dvr» iş türü tekrarlıyor [id:: mot-dvr-21] ^mot-dvr-21
   - oncelik:: P2
   - sorun:: S-0085
-  - soru:: «mot-dvr» iş türünde 5 iş skill'siz bitti. Bu tür için skill üretilsin mi?
-  - secenek:: Üret: skill-creator ile bu iş türü için proje skill'i kur
-  - secenek:: Gerek yok, skill'siz sürsün
-  - secenek:: Sonra sor
-  - oneri:: Üret: skill-creator ile bu iş türü için proje skill'i kur
-  - karar:: K-0314
+  - soru:: mot-dvr skill taslağı hazır, .claude korunan yol. PowerShell'de çalıştır (son satır True yazmalı): New-Item -ItemType Directory -Force 'C:\Projeler\yol-haritasi\.claude\skills\mot-dvr' | Out-Null; Copy-Item -Force 'C:\Users\USER\AppData\Local\Temp\claude\s\736281682868\scratchpad\mot-dvr\SKILL.md' 'C:\Projeler\yol-haritasi\.claude\skills\mot-dvr\SKILL.md'; Test-Path 'C:\Projeler\yol-haritasi\.claude\skills\mot-dvr\SKILL.md'; onaylıyor musun?
+  - karar:: K-0332
+  - secenek:: Kopyaladım
+  - secenek:: Ana oturum yazsın
+  - secenek:: Vazgeç, skill'siz sürsün
+  - oneri:: Kopyaladım
 - [x] **23** Çözüm: Tam takım kırık: 4 test düştü (54873a2e) [id:: mot-dvr-23] ^mot-dvr-23
   - oncelik:: P0
   - sorun:: S-0086

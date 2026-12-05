@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: kisi
 tarih: 2026-12-05
 dugum: mot-dzn-6
+uygulandi: 2026-12-05
 ---
 # K-0317 mot-dzn skill taslağı hazır, .claude korunan yol olduğu için kopyalamayı sen yapmalısın (PowerShell): New-Item -ItemType Directory -Force C:\Projeler\yol-haritasi\.claude\skills\mot-dzn; Copy-Item 'C:\Users\USER\AppData\Local\Temp\claude\s\475030741832\scratchpad\skills\mot-dzn\SKILL.md' C:\Projeler\yol-haritasi\.claude\skills\mot-dzn\SKILL.md — kopyaladın mı?
 
