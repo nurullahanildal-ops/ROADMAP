@@ -1,7 +1,7 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %96 (906 / 935 yaprak) · güncellendi 2026-12-05T18:06:30+03:00
+yol-haritasi · %96 (906 / 935 yaprak) · güncellendi 2026-12-05T18:06:35+03:00
 
 ▶ **[[Başlangıç hattı 21 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-164|MOT-BAS-164]]** Önlem: uvx mypy Uygulama Denetimine takılırsa modül olarak çalıştır · sırada
   Motor › Başlangıç hattı (21. parça) › 164
