@@ -24,7 +24,7 @@ Amaç: C diski ve projeler yalnız metadata ile envanterlenir, projeler yh'ye ba
     - oncelik:: P1
     - dosyalar:: motor/yolharitasi/envanter.py, tests/test_envanter.py, motor/yolharitasi/cli.py
     - kanit:: envanter.py: ozet() + ozet_metin() eklendi; CLI --ozet ve --ozet --json bayrakları; 28 test OK (19→28); ruff + mypy temiz
-- [ ] **2** Masaüstü gerçek envanteri [id:: eko-ksf-2] [dependsOn:: eko-ksf-1] ^eko-ksf-2
+- [x] **2** Masaüstü gerçek envanteri [id:: eko-ksf-2] [dependsOn:: eko-ksf-1] ^eko-ksf-2
   - kaynak:: [[F-0072 FAZ 0 Keşif ve ana plan C diski metadata envanteri, proje kaydı]]
   - dosyalar:: yol-haritasi/rapor/
   - efor:: sonnet-medium
@@ -34,11 +34,12 @@ Amaç: C diski ve projeler yalnız metadata ile envanterlenir, projeler yh'ye ba
     - oncelik:: P1
     - dosyalar:: yol-haritasi/rapor/
     - kanit:: dosya: yol-haritasi/rapor/c-diski-envanteri.md; yh eko tara C:\ 2 proje (Doublepc, yol-haritasi), atlanan 4 klasör
-  - [ ] **2b** Sınıflandırma ve hedef önerisi [id:: eko-ksf-2b] [dependsOn:: eko-ksf-2a] ^eko-ksf-2b
+  - [x] **2b** Sınıflandırma ve hedef önerisi [id:: eko-ksf-2b] [dependsOn:: eko-ksf-2a] ^eko-ksf-2b
     - kaynak:: [[F-0072 FAZ 0 Keşif ve ana plan C diski metadata envanteri, proje kaydı]]
     - efor:: sonnet-medium
     - oncelik:: P1
     - dosyalar:: yol-haritasi/rapor/
+    - kanit:: dosya: yol-haritasi/rapor/siniflandirma-hedef.md; 2 proje siniflandirildi, C:\VAREZ-SIRKET hedef yapisiyla eslendi; tasima EKO-DSK fazina birakildi
 - [ ] **3** Projeleri bağla [id:: eko-ksf-3] [dependsOn:: eko-ksf-2] ^eko-ksf-3
   - kaynak:: [[F-0072 FAZ 0 Keşif ve ana plan C diski metadata envanteri, proje kaydı]]
   - dosyalar:: .yolharitasi.toml
