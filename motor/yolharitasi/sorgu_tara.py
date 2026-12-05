@@ -3,6 +3,7 @@
 A çelişen karar · B kod ↔ karar · C CLAUDE.md ↔ harita · D amaçsız madde · E test edilemez kabul ·
 F yinelenen açık madde · G bayat bağ · H kilometre sırası ters bağımlılık · I denemesiz riskli karar ·
 J TASARIM ↔ gerçek dizin · K çürüyen varsayıma dayanan karar (MOT-SRG-11b).
+Düzen geçişi (MOT-DZN-3a, F-0063): L yanlış yer; `sayim`de yalnız bulgusu varsa görünür.
 Her bulgu `{gecis, onem, ozet, kanit}`; kanıt `dosya:satır` (kök'e göreli). En çok 50 bulgu, önem sırasıyla; taşan sayılır.
 """
 
@@ -10,13 +11,15 @@ from __future__ import annotations
 
 import os
 import re
+from collections import Counter
 from pathlib import Path
 from typing import Any
 
-from . import bilgi, olay, sorgu_paket
+from . import bilgi, metin, olay, proje, sorgu_paket
 from .ayar import Ayar
-from .bicim import BITMIS, Madde, not_ayristir
+from .bicim import BITMIS, Madde, Not, not_ayristir
 from .harita import Harita
+from .hata import YhHata
 
 EN_COK = 50
 RISKLI_ANIM = 5  # I geçişi: haritada bu kadar anılan karar yük taşır
@@ -33,6 +36,11 @@ GECISLER = {
     "J": "TASARIM ↔ gerçek dizin",
     "K": "çürüyen varsayıma dayanan karar",
 }
+DUZEN_GECISLERI = {"L": "yanlış yer"}  # F-0063: haritanın düzeni
+L_ESIK = 0.6  # aday alan, maddenin köklerinin (ağırlıklı) en az bu kadarını karşılamalı
+L_FARK = 0.35  # ve kendi alanından en az bu kadar yüksek olmalı ("belirgin daha çok")
+L_ORTAK = 4  # en az bu kadar ortak kök; daha kısa metin yargılanmaz
+L_BUYUK = 15  # alanda her bu kadar madde için sözcüğün geçmesi gereken madde sayısı bir artar
 _YOL = re.compile(r"`((?:[\w.\-]+/)+[\w.\-]+\.(?:py|md|json|toml|jsonl))`")
 _MADDE_KOD = re.compile(r"\b([A-Z]{2,5}-[A-Z]{2,5}-\d+[a-z]?)\b")
 # vb / vs yalnız küçük harf: "VS Code" kısaltması belirsiz sözcük değil
@@ -409,11 +417,81 @@ def gecis_k(ayar: Ayar, h: Harita, kararlar: list[bilgi.Karar]) -> list[dict[str
     return sonuc
 
 
+def _madde_kokleri(m: Madde) -> set[str]:
+    return metin.kokler(" ".join([m.baslik, *m.alanlar.get("sade", [])]))
+
+
+def _not_giris_kokleri(n: Not) -> set[str]:
+    """Alan notunun adı ve ilk maddeden önceki düz yazısı (amaç)."""
+    son = min((m.satir for m in n.maddeler), default=len(n.satirlar))
+    return metin.kokler(" ".join([n.baslik, *n.satirlar[n.govde_basi : son]]))
+
+
+def _aday_motor(ayar: Ayar, yazi: str) -> str | None:
+    """Metinde tek bir başka motorun adı / takması geçiyorsa adı. Bozuk `[[motor]]` ayarı taramayı durdurmaz."""
+    try:
+        d = proje.coz(ayar, yazi)
+    except YhHata:
+        return None
+    if "motor" not in d or Path(d["kok"]).resolve() == ayar.kok.resolve():
+        return None
+    return str(d["motor"])
+
+
+def gecis_l(ayar: Ayar, h: Harita, kararlar: list[bilgi.Karar]) -> list[dict[str, Any]]:
+    """Yanlış yer (MOT-DZN-3a): açık yaprak maddenin başlık + `sade::` metni başka bir alanla belirgin daha çok eşleşiyor,
+    ya da kendi alanıyla zayıf eşleşirken metinde başka bir motor geçiyor. Özet aday yeri ve puanları taşır.
+
+    Puan: maddenin köklerinden alanda (adı, amacı, öteki maddeleri) geçenlerin ağırlıklı oranı; çok alanda geçen kök
+    az ağırlık alır.
+    """
+    gruplar: dict[str, list[Not]] = {}  # aynı kodlu notlar (devam notu) tek alandır
+    for n in h.notlar:
+        gruplar.setdefault(n.kod or str(n.yol), []).append(n)
+    alan_adi = list(gruplar)
+    sira = {n.yol: i for i, ns in enumerate(gruplar.values()) for n in ns}
+    giris = [set().union(*map(_not_giris_kokleri, ns)) for ns in gruplar.values()]
+    sayac = [Counter(k for n in ns for m in n.maddeler for k in _madde_kokleri(m)) for ns in gruplar.values()]
+    # büyük alanda tek tük geçen sözcük alanın konusu sayılmaz: büyük alan her metni karşılamasın
+    esik = [1 + sum(len(n.maddeler) for n in ns) // L_BUYUK for ns in gruplar.values()]
+    profil = [g | {k for k, n in c.items() if n >= e} for g, c, e in zip(giris, sayac, esik, strict=True)]
+    yayginlik = Counter(k for p in profil for k in p)
+    sonuc = []
+    for m in _acik_yaprak(h):
+        sozcukler = _madde_kokleri(m)
+        if len(sozcukler) < L_ORTAK:
+            continue
+        agirlik = {k: 1 / max(1, yayginlik[k]) for k in sozcukler}
+        toplam = sum(agirlik.values())
+        ben = sira[m.alan.yol]
+        # maddenin kendi sözcükleri kendi alanına puan yazmaz; üst maddelerinin sözcükleri yazar
+        kendi_profil = giris[ben] | {k for k in sozcukler if sayac[ben][k] - 1 >= esik[ben]}
+        kendi_profil = kendi_profil.union(*map(_madde_kokleri, h.atalar(m)))
+        kendi = sum(agirlik[k] for k in sozcukler & kendi_profil) / toplam
+        adaylar = [
+            (sum(agirlik[k] for k in sozcukler & p) / toplam, i)
+            for i, p in enumerate(profil)
+            if i != ben and len(sozcukler & p) >= L_ORTAK
+        ]
+        puan, i = max(adaylar, key=lambda a: (a[0], -a[1]), default=(0.0, -1))
+        motor = _aday_motor(ayar, " ".join([m.baslik, *m.alanlar.get("sade", [])]))
+        if motor and kendi < L_ESIK:
+            ozet = f"{m.kod} yanlış yerde olabilir: aday motor {motor} (adı metinde; kendi alanı puanı {kendi:.2f})"
+        elif puan >= L_ESIK and puan - kendi >= L_FARK:
+            ad = alan_adi[i] if gruplar[alan_adi[i]][0].kod else gruplar[alan_adi[i]][0].baslik
+            ozet = f"{m.kod} yanlış yerde olabilir: aday alan {ad} (puan {puan:.2f}, kendi {kendi:.2f})"
+        else:
+            continue
+        sonuc.append(_b("L", "DÜŞÜK", ozet, _madde_kanit(ayar, m)))
+    return sonuc
+
+
 GECIS_FONKSIYONLARI = (gecis_a, gecis_b, gecis_c, gecis_d, gecis_e, gecis_f, gecis_g, gecis_h, gecis_i, gecis_j, gecis_k)
+DUZEN_FONKSIYONLARI = (gecis_l,)
 
 
 def tara(ayar: Ayar, h: Harita) -> dict[str, Any]:
-    """11 geçişi yürüt. {bulgular (≤ 50, önem sıralı), toplam, tasan, sayim {geçiş: n}}. Geçersiz kanıtlı bulgu atılır."""
+    """11 geçiş + düzen geçişi. {bulgular (≤ 50, önem sıralı), toplam, tasan, sayim {geçiş: n}}. Geçersiz kanıtlı bulgu atılır."""
     kararlar = bilgi.kararlar(ayar)
     tum: list[dict[str, Any]] = []
     sayim: dict[str, int] = {}
@@ -421,6 +499,11 @@ def tara(ayar: Ayar, h: Harita) -> dict[str, Any]:
         bul = [b for b in f(ayar, h, kararlar) if sorgu_paket.kanit_gecerli(ayar, b["kanit"])]
         sayim[harf] = len(bul)
         tum += bul
+    for harf, f in zip(DUZEN_GECISLERI, DUZEN_FONKSIYONLARI, strict=True):
+        bul = [b for b in f(ayar, h, kararlar) if sorgu_paket.kanit_gecerli(ayar, b["kanit"])]
+        if bul:
+            sayim[harf] = len(bul)
+            tum += bul
     sira = {o: i for i, o in enumerate(sorgu_paket.ONEMLER)}
     tum.sort(key=lambda b: (sira[b["onem"]], b["gecis"], b["kanit"], b["ozet"]))
     secilen = tum[:EN_COK]
@@ -444,7 +527,8 @@ def calistir(ayar: Ayar, h: Harita) -> tuple[dict[str, Any], str]:
     sorgu.yaz(ayar, veri)
     olay.yaz(ayar.durum_dizini, "sorgu", eylem="tara", toplam=s["toplam"], tasan=s["tasan"], sayim=s["sayim"])
     satir = [f"sorgula tara: {s['toplam']} bulgu" + (f" (ilk {EN_COK} kayıtta, taşan {s['tasan']})" if s["tasan"] else "")]
-    satir += [f"  {harf} {ad}: {s['sayim'][harf]}" for harf, ad in GECISLER.items()]
+    adlar = {**GECISLER, **DUZEN_GECISLERI}
+    satir += [f"  {harf} {ad}: {s['sayim'][harf]}" for harf, ad in adlar.items() if harf in s["sayim"]]
     satir += [f"- {b['onem']} [{b['gecis']}] {b['ozet']} ({b['kanit']})" for b in s["bulgular"][:10]]
     if len(s["bulgular"]) > 10:
         satir.append(f"  … {len(s['bulgular']) - 10} bulgu daha: yh sorgula durum, _durum/sorgu.json")
