@@ -63,7 +63,7 @@ efor: opus-high
   - oneri:: 160'ı da iptal et (K-0299 kapsamı)
   - karar:: K-0301
   - iptal:: K-0301: kişi kararı, 160 da iptal; K-0299 SSH uzak yuva yolunu siliyor (MOT-BAS-157/158 gibi)
-- [?] **161** Uzak istem sınırı örnek testte 26 bayt payla geçiyor [id:: mot-bas-161] ^mot-bas-161
+- [ ] **161** Uzak istem sınırı örnek testte 26 bayt payla geçiyor [id:: mot-bas-161] ^mot-bas-161
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/uzak_yuva.py,tests/test_uzak_yuva_3b.py
   - sade:: Uzağa giden iş tarifi sınıra çok yakın; yol biraz uzayınca iş uzakta yürümüyor.
@@ -74,3 +74,4 @@ efor: opus-high
   - secenek:: Gerçek makinede ben deneyeceğim, sonra kapanır
   - secenek:: Maddeyi iptal et (uzak yol ölü kod)
   - oneri:: Sahte makine testiyle yeterli say, kapat
+  - karar:: K-0313

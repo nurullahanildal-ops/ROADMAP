@@ -1,23 +1,23 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %96 (894 / 925 yaprak) · güncellendi 2026-12-05T09:27:32+03:00
+yol-haritasi · %96 (894 / 925 yaprak) · güncellendi 2026-12-05T15:41:36+03:00
 
-▶ Sırada hazır madde yok.
+▶ **[[Plan yürütücü 21 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-119|MOT-KOS-119]]** Sürücünün tam test takımı uzak makinede koşsun; ana makinenin işlemcisi ajanlara kalsın · sırada
+  Motor › Plan yürütücü (21. parça) › 119
 
-## Kişi kararı bekliyor
+## Sırada
 
-- [[Başlangıç hattı 20 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-161|MOT-BAS-161]] MOT-BAS-161 kodu ve testi hazır, ama kapanış gerçek ikinci makine denemesi istiyor (işçiye ağ yasak). ssh uzak yolu K-0299 ile ölü kod sayılmıştı. Nasıl kapansın?
-- [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-21|MOT-DVR-21]] «mot-dvr» iş türünde 5 iş skill'siz bitti. Bu tür için skill üretilsin mi?
-- [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-23|MOT-DVR-23]] MOT-HRT-48 [x] görünüyor ama alt maddesi 48b açık (birleşmeyen iş); harita denetimi bu yüzden kırık. Ana haritada üst kutu elle açılmak istendi, araç izni reddedildi. Üst kutuyu [ ] yapalım mı?
-- [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-17a|MOT-DVR-17a]] Salt okuma denetçi ajan dosyası (.claude/agents/yh-denetci.md) korunan yolda; işçi yazamaz. Taslak hazır: C:/Users/USER/AppData/Local/Temp/claude/s/894410297826/scratchpad/yh-denetci.md (geçici klasör, yeniden başlatmada silinebilir). Kim eklesin?
-- [[Düzen — her madde yerli yerinde#^mot-dzn-2b|MOT-DZN-2b]] MOT-DZN-2b: varsayılan ikinci:<proje>:<kod> bağı ve --bagli komut seçeneği için dosya listesi dışındaki cli.py, dogrula.py, bicim.py (ve testi) de değişmeli. Eklensin mi?
-- [[Düzen — her madde yerli yerinde#^mot-dzn-4a|MOT-DZN-4a]] MOT-DZN-4a: yer/sıra denetimi fikir yerleştirmede hazır (6 yeni test geçti). 'yh ekle'ye bağlamak ve sonucu ekrana yazmak için dosya listesi dışındaki cli.py değişmeli. Eklensin mi?
-- [[Düzen — her madde yerli yerinde#^mot-dzn-6|MOT-DZN-6]] mot-dzn skill taslağı hazır, .claude korunan yol olduğu için kopyalamayı sen yapmalısın (PowerShell): New-Item -ItemType Directory -Force C:\Projeler\yol-haritasi\.claude\skills\mot-dzn; Copy-Item 'C:\Users\USER\AppData\Local\Temp\claude\s\475030741832\scratchpad\skills\mot-dzn\SKILL.md' C:\Projeler\yol-haritasi\.claude\skills\mot-dzn\SKILL.md — kopyaladın mı?
-- [[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-2a|MOT-EKP-2a]] _durum/ artık .gitignore'da; git'te izlenen eski dosyalar (olay günlüğü dahil ~46) izlemeden çıkarılsın mı, yeni proje kurulumu da (kurulum.py, listede yok) bunu yazsın mı? Dikkat: çıkarma commit'i birleşirken ana klasördeki bu dosyalar silinebilir; önce yedeklenip geri konmalı; onaylıyor musun?
-- [[Harita 12 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-51a|MOT-HRT-51a]] MOT-HRT-51a Hazır harita işi rehberi taslağını geçici klasörden kalıcı yerine taşı: bu iş korunan dosyaya dokunuyor (.claude/skills/mot-hrt/SKILL.md). Koşu bu işi şimdi yapsın mı; onaylıyor musun? (verilirse maddeye `onay:: kisi` yazılır); onaylıyor musun?
-- [[Plan yürütücü 21 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-119|MOT-KOS-119]] Uzak tam takım kodu hazır, sahte testler geçiyor; kapanış gerçek laptop denemesi istiyor, işçiye ağ yasak. Nasıl ilerlensin?
-- [[Eklenti ve kurulum — Claude Code eklentisi, yh, kancalar, projeme kur#^ekl-kur-10|EKL-KUR-10]] «ekl-kur» iş türünde 5 iş skill'siz bitti. Bu tür için skill üretilsin mi?
+1. [[Plan yürütücü 21 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-119|MOT-KOS-119]] Sürücünün tam test takımı uzak makinede koşsun; ana makinenin işlemcisi ajanlara kalsın
+2. [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-23|MOT-DVR-23]] Çözüm: Tam takım kırık: 4 test düştü (54873a2e)
+3. [[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-2a|MOT-EKP-2a]] `_durum/` izlenmez
+4. [[Düzen — her madde yerli yerinde#^mot-dzn-2b|MOT-DZN-2b]] Projeler arası bağ ve kaynak izi
+5. [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-17a|MOT-DVR-17a]] Ajan
+6. [[Eklenti ve kurulum — Claude Code eklentisi, yh, kancalar, projeme kur#^ekl-kur-10|EKL-KUR-10]] Çözüm: Skill önerisi: «ekl-kur» iş türü tekrarlıyor
+7. [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-21|MOT-DVR-21]] Çözüm: Skill önerisi: «mot-dvr» iş türü tekrarlıyor
+8. [[Düzen — her madde yerli yerinde#^mot-dzn-6|MOT-DZN-6]] Çözüm: Skill önerisi: «mot-dzn» iş türü tekrarlıyor
+9. [[Başlangıç hattı 20 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-161|MOT-BAS-161]] Uzak istem sınırı örnek testte 26 bayt payla geçiyor
+10. [[Düzen — her madde yerli yerinde#^mot-dzn-4a|MOT-DZN-4a]] Yeni maddede yer ve sıra denetimi
 
 ## Engelli
 
@@ -29,7 +29,6 @@ yol-haritasi · %96 (894 / 925 yaprak) · güncellendi 2026-12-05T09:27:32+03:00
 - [[S-0081 yh kos teşhis (dış) Kod hazır, 10 test geçiyor, da]] (dis)
 - [[S-0082 Skill önerisi «mot-hrt» iş türü tekrarlıyor]] (skill)
 - [[S-0083 Skill önerisi «mot-dzn» iş türü tekrarlıyor]] (skill)
-- [[S-0084 MOT-HRT-51a Hazır harita işi rehberi taslağını geç]] (karar)
 - [[S-0085 Skill önerisi «mot-dvr» iş türü tekrarlıyor]] (skill)
 - [[S-0086 Tam takım kırık 4 test düştü (54873a2e)]] (hata)
 - [[S-0088 yh kos teşhis (bağımlılık) MOT-KOS-119 kodu kendi]] (engel)

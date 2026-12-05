@@ -43,7 +43,7 @@ kod: MOT-KOS
   - oneri:: Elle birleştir, ana oturum laptopta denesin, sonra kapansın
   - sorun:: S-0081
   - bekle:: ana oturumun dalı elle birleştirip laptop-y açıkken gerçek uzak deneme yapması (K-0303)
-- [?] **119** Sürücünün tam test takımı uzak makinede koşsun; ana makinenin işlemcisi ajanlara kalsın [id:: mot-kos-119] ^mot-kos-119
+- [ ] **119** Sürücünün tam test takımı uzak makinede koşsun; ana makinenin işlemcisi ajanlara kalsın [id:: mot-kos-119] ^mot-kos-119
   - kabul:: 1) [kos] tam_takim_makine = "<ad>" açıksa sürücünün tam takımı (5 işte bir, commit'li HEAD) yh uzak yoluyla o makinede koşar; sonuç, düşen testler ve süre kos_tam_takim olayına aynı biçimde yazılır. 2) Makinenin Python komutu ayarla verilir (makineler.toml , varsayılan 'py -3'): laptopta 3.12 yok, 3.14 var. 3) Makine kapalı / ulaşılamaz / yük eşiği aşılmışsa yerelde koşar (bugünkü yol), neden olaya yazılır. 4) TDD: önce kırmızı test (sahte uzak çalıştırıcı). 5) Ölçüm: aynı HEAD'de yerel tam takım süresi ↔ laptop süresi yazılır (bugün yerel 243–1778 sn); uzak daha yavaşsa ayar kapalı bırakılır. Push yok.
   - boyut:: M
   - efor:: sonnet-medium
@@ -57,3 +57,4 @@ kod: MOT-KOS
   - oneri:: Gerçek laptopta deneme ve süre ölçümüne izin veriyorum (laptopa deneme dalı gönderilir)
   - bulunan:: 0/1
   - sorun:: S-0088
+  - karar:: K-0312

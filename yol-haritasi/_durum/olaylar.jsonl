@@ -4501,3 +4501,34 @@
 {"zaman": "2026-12-05T09:27:34+03:00", "olay": "yazma_genisledi", "id": "mot-dvr-18a", "dosyalar": ["motor/yolharitasi/yenisira.py", "skills/yh/reference/kos.md", "tests/test_yenisira.py"]}
 {"zaman": "2026-12-05T09:27:35+03:00", "olay": "kos_birlestir", "id": "mot-dvr-18a", "durum": "birlesti", "yuva": 1}
 {"zaman": "2026-12-05T09:27:35+03:00", "olay": "kos_kaydet", "id": "mot-dvr-18a", "sonuc": "tamam", "ozet": "durum: bitti · Testi olmayan koda dokunan düzeltmeden önce mevcut davranışı sabitleyen test adımı açılıyor; düzeltme onu bekliyor.", "arac": 16, "token": 819142, "girdi": 30, "cache_okuma": 748869, "cache_yazma": 70243, "cikti": 12959, "model": "claude-haiku-5-5,claude-sonnet-5-5", "skill": [], "kademe": "sonnet-medium", "deneme": 1, "isabet": {"onerilen": 3, "okunan": 18, "ortak": 3, "eksik": 15, "okunmayan": 0, "eksik_ornek": [".yolharitasi.toml", "docs/TASARIM.md", "motor/yolharitasi/ayar.py", "motor/yolharitasi/bicim.py", "motor/yolharitasi/bulgular.py"]}}
+{"zaman": "2026-12-05T09:27:36+03:00", "olay": "kos_commit", "id": "mot-dvr-18a", "sha": "5e7ba53a", "dosya": 10, "onek": "yh gece"}
+{"zaman": "2026-12-05T09:27:36+03:00", "olay": "kos_tam_takim", "sonuc": "geçti", "sha": "3f3f10de", "sure": 364, "gece": true, "test": 3216, "basarisiz": 0, "atlanan": 4, "dusen": []}
+{"zaman": "2026-12-05T09:27:36+03:00", "olay": "kos_sur_tur", "id": "mot-dvr-18a", "sonuc": "TAMAM", "yuva": 1}
+{"zaman": "2026-12-05T09:27:42+03:00", "olay": "kos_sur_bitti", "neden": "DUR kişi: 11 soru bekliyor · 9 madde atlandı (yh sor bekleyen_sorular)"}
+{"zaman": "2026-12-05T09:27:48+03:00", "olay": "kos_tam_takim_basla", "sha": "5e7ba53a", "gece": true, "parca": 1}
+{"zaman": "2026-12-05T09:33:03+03:00", "olay": "kos_tam_takim", "sonuc": "geçti", "sha": "5e7ba53a", "sure": 315, "gece": true, "test": 3218, "basarisiz": 0, "atlanan": 4, "dusen": []}
+{"zaman": "2026-12-05T14:53:14+03:00", "olay": "karar", "karar": "K-0309", "id": "mot-dzn-2b", "kaynak": "kisi", "kapsam": "madde"}
+{"zaman": "2026-12-05T14:53:14+03:00", "olay": "cevap", "id": "mot-dzn-2b", "karar": "K-0309", "ayni": null}
+{"zaman": "2026-12-05T14:53:28+03:00", "olay": "karar", "karar": "K-0310", "id": "mot-ekp-2a", "kaynak": "kisi", "kapsam": "madde"}
+{"zaman": "2026-12-05T14:53:28+03:00", "olay": "cevap", "id": "mot-ekp-2a", "karar": "K-0310", "ayni": null}
+{"zaman": "2026-12-05T14:54:26+03:00", "olay": "karar", "karar": "K-0311", "id": "mot-dvr-17a", "kaynak": "kisi", "kapsam": "madde"}
+{"zaman": "2026-12-05T14:54:26+03:00", "olay": "cevap", "id": "mot-dvr-17a", "karar": "K-0311", "ayni": null}
+{"zaman": "2026-12-05T14:54:41+03:00", "olay": "karar", "karar": "K-0312", "id": "mot-kos-119", "kaynak": "kisi", "kapsam": "madde"}
+{"zaman": "2026-12-05T14:54:41+03:00", "olay": "cevap", "id": "mot-kos-119", "karar": "K-0312", "ayni": null}
+{"zaman": "2026-12-05T14:55:14+03:00", "olay": "karar", "karar": "K-0313", "id": "mot-bas-161", "kaynak": "kisi", "kapsam": "madde"}
+{"zaman": "2026-12-05T14:55:14+03:00", "olay": "cevap", "id": "mot-bas-161", "karar": "K-0313", "ayni": null}
+{"zaman": "2026-12-05T14:55:29+03:00", "olay": "karar", "karar": "K-0314", "id": "mot-dvr-21", "kaynak": "kisi", "kapsam": "madde"}
+{"zaman": "2026-12-05T14:55:30+03:00", "olay": "cevap", "id": "mot-dvr-21", "karar": "K-0314", "ayni": null}
+{"zaman": "2026-12-05T14:56:07+03:00", "olay": "karar", "karar": "K-0315", "id": "mot-dvr-23", "kaynak": "kisi", "kapsam": "madde"}
+{"zaman": "2026-12-05T14:56:07+03:00", "olay": "cevap", "id": "mot-dvr-23", "karar": "K-0315", "ayni": null}
+{"zaman": "2026-12-05T14:56:25+03:00", "olay": "karar", "karar": "K-0316", "id": "mot-dzn-4a", "kaynak": "kisi", "kapsam": "madde"}
+{"zaman": "2026-12-05T14:56:25+03:00", "olay": "cevap", "id": "mot-dzn-4a", "karar": "K-0316", "ayni": null}
+{"zaman": "2026-12-05T15:40:50+03:00", "olay": "karar", "karar": "K-0317", "id": "mot-dzn-6", "kaynak": "kisi", "kapsam": "madde"}
+{"zaman": "2026-12-05T15:40:50+03:00", "olay": "cevap", "id": "mot-dzn-6", "karar": "K-0317", "ayni": null}
+{"zaman": "2026-12-05T15:41:06+03:00", "olay": "karar", "karar": "K-0318", "id": "mot-hrt-51a", "kaynak": "kisi", "kapsam": "madde"}
+{"zaman": "2026-12-05T15:41:07+03:00", "olay": "sorun_kapandi", "sorun": "S-0084", "id": "mot-hrt-51a", "not_": "karar K-0318", "ders": null}
+{"zaman": "2026-12-05T15:41:07+03:00", "olay": "cevap", "id": "mot-hrt-51a", "karar": "K-0318", "ayni": null}
+{"zaman": "2026-12-05T15:41:07+03:00", "olay": "yeniden_kucuk", "id": "mot-hrt-51a", "islem": "ayarla:onay", "deger": "kişi 2026-12-05: Evet, yap: Hazır harita işi rehberi taslağını geçici klasörden kalıcı… (panelden, 2026-12-05) (K-0318)", "neden": "kapı cevabı K-0318"}
+{"zaman": "2026-12-05T15:41:07+03:00", "olay": "kapi_onay", "id": "mot-hrt-51a", "karar": "K-0318"}
+{"zaman": "2026-12-05T15:41:19+03:00", "olay": "karar", "karar": "K-0319", "id": "ekl-kur-10", "kaynak": "kisi", "kapsam": "madde"}
+{"zaman": "2026-12-05T15:41:19+03:00", "olay": "cevap", "id": "ekl-kur-10", "karar": "K-0319", "ayni": null}

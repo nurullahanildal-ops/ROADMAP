@@ -87,7 +87,7 @@ kod: MOT-DVR
   - kaynak:: [[F-0071 Devralmada bulgu güveni ve bağımsız denetim]]
   - dosyalar:: .claude/agents/yh-denetci.md, kur_kullanici.py, motor/yolharitasi/sorgu_paket.py, tests/test_kur_kullanici.py
   - efor:: sonnet-medium
-  - [?] **17a** Ajan [id:: mot-dvr-17a] ^mot-dvr-17a
+  - [ ] **17a** Ajan [id:: mot-dvr-17a] ^mot-dvr-17a
     - kaynak:: [[F-0071 Devralmada bulgu güveni ve bağımsız denetim]]
     - efor:: sonnet-medium
     - oncelik:: P3
@@ -96,6 +96,7 @@ kod: MOT-DVR
     - secenek:: Ben elle eklerim
     - secenek:: Eklenmesin, denetçi ajandan vazgeçilsin
     - oneri:: Ana oturum eklesin (izin veriyorum)
+    - karar:: K-0311
 - [x] **18** Karakterizasyon testi kuralı [id:: mot-dvr-18] ^mot-dvr-18
   - kaynak:: [[F-0071 Devralmada bulgu güveni ve bağımsız denetim]]
   - dosyalar:: motor/yolharitasi/yenisira.py, skills/yh/reference/kos.md, tests/test_yenisira.py

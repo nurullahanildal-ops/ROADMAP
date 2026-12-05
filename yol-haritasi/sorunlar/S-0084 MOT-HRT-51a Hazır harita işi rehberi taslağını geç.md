@@ -3,8 +3,9 @@ tur: sorun
 id: S-0084
 madde: mot-hrt-51a
 sorun_turu: karar
-durum: acik
+durum: kapali
 tarih: 2026-12-05
+kapanis: 2026-12-05
 ---
 # S-0084 MOT-HRT-51a Hazır harita işi rehberi taslağını geçici klasörden kalıcı yerine taşı: bu iş korunan dosyaya dokunuyor (.claude/skills/mot-hrt/SKILL.md). Koşu bu işi şimdi yapsın mı; onaylıyor musun? (verilirse maddeye `onay:: kisi` yazılır)
 

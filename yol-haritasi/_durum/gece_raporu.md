@@ -1,21 +1,359 @@
-Bekleyen soru: 0
+Bekleyen soru: 11 · toplam bekleme 1 gün · en eski MOT-DZN-2b 5 saat · ilk: MOT-BAS-161: MOT-BAS-161 kodu ve testi hazır, ama kapanış gerçek ikinci makine denemesi istiyor (işçiye ağ yasak). ssh uzak yolu K-0299 ile ölü kod sayılmıştı. Nasıl kapansın?
 
 # Gece raporu
 
-- Çıkış: DUR dur isteği (kişi döndü)
-- Biten (1): MOT-PRJ-1b
-  - MOT-PRJ-1b: yazma sınırı genişletildi: motor/yolharitasi/dosya.py, motor/yolharitasi/koruma.py, motor/yolharitasi/kos.py, tests/__init__.py, tests/ornek.py, tests/test_amac
-- Kapanmayan: -
-- Kişi için askıya alınan: -
-- Limit .claude · 5 saat %13 (sıfırlanma 06:20) · hafta %35 (sıfırlanma 09.12 01:00)
-- Limit .claude-ikinci · 5 saat %0 (sıfırlanma 07:20) · hafta %99 (sıfırlanma 07.12 03:00)
-- Ölçüm MOT-PRJ-1b: 34 araç çağrısı · 1730543 girdi token'ı (yeni 70 · önbellek okuma 1668333 · önbellek yazma 62140 · çıktı 20520 · claude-haiku-5-5,claude-opus-5-5)
+- Çıkış: DUR kişi: 11 soru bekliyor · 9 madde atlandı (yh sor bekleyen_sorular)
+- Biten (76): MOT-HRT-47a, MOT-HRT-47b, MOT-PRJ-8, MOT-BAS-160, MOT-PRJ-10, MOT-PRJ-14, MOT-PRJ-9, MOT-BAS-158, MOT-EKP-1a, MOT-BAS-159, MOT-DZN-1a, MOT-DZN-3a, MOT-DZN-3b, MOT-HRT-48a, MOT-DZN-3c, MOT-DZN-1b, MOT-DZN-2a, MOT-EKP-1b, EKL-KUR-7a, MOT-DZN-3d, EKL-KUR-7b, MOT-DVR-7a, MOT-DVR-7b, MOT-DVR-11a, MOT-DVR-11b, MOT-DVR-14a, MOT-DVR-2a, MOT-DVR-3a, MOT-DVR-6a, MOT-DVR-7c, EKL-KUR-9a, MOT-HRT-48b, MOT-HRT-52, MOT-HRT-49a, MOT-HRT-49b, MOT-HRT-50a, MOT-KOS-114a, MOT-DVR-1a, MOT-DVR-2b, MOT-DVR-3b, MOT-DVR-6b, MOT-DVR-8a, MOT-DVR-15a, MOT-BAS-155, MOT-DVR-20, MOT-DVR-22, MOT-HRT-50b, MOT-HRT-53, MOT-HRT-54, MOT-KOS-113, MOT-EKP-7, MOT-KOS-115, MOT-KOS-114b, MOT-KOS-112, MOT-KOS-121, MOT-KOS-116, MOT-SRG-22, EKL-KUR-9b, MOT-PRJ-13, EKL-KUR-8a, MOT-DVR-1b, MOT-DVR-24, MOT-DVR-25, MOT-DVR-4a, MOT-DVR-26, MOT-DVR-27, MOT-DVR-5a, MOT-DVR-9a, MOT-DVR-28, MOT-DVR-10a, MOT-DVR-12a, MOT-DVR-13a, MOT-DVR-15b, MOT-DVR-16a, MOT-DVR-29, MOT-DVR-18a
+  - MOT-HRT-47a: Cevabın tek basışta gitmeme hatası testle yeniden üretildi; düzeltmenin neyi sağlaması gerektiği artık belli.
+  - MOT-HRT-47b: Soru cevabı artık tek basışta gidiyor; ekran yenilense de cevaplanan kart geri gelmiyor, düğme durumu korunuyor.
+  - MOT-PRJ-8: Harita sayfası ve panel artık bağlı projeleri ilerleme, sıradaki iş ve soru sayısıyla salt okunur gösteriyor.
+  - MOT-PRJ-10: Artık "kayıba yaz" gibi harfi yumuşayan söylemlerde de doğru proje bulunuyor; tek heceli adlar yanlış eşleşmesin diye dışarıda.
+  - MOT-PRJ-14: Koşu artık başkasının değişikliklerini işe mal edip yazma sınırını kendiliğinden büyütmüyor.
+  - MOT-PRJ-9: Yeni projede varsayılan harita klasörü artık kişisel bilgi sanılmıyor; harita dosyaları commit dışında kalmayacak.
+  - MOT-BAS-158: Koşu durunca canlı not artık "son yürüyen" ve bitiş nedenini gösteriyor; kişi koşuyu hâlâ sürüyor sanmayacak.
+  - MOT-EKP-1a: İki makinenin aynı işi almasını önleyen ortak depo kilidi kuruldu: iş alınır, bırakılır ve kimde olduğu listelenir.
+  - MOT-BAS-159: Testler artık ayrı boş geçici klasörde koşuyor; silinmeyen artık kalırsa yakalanıp düzeltme işi açılıyor.
+  - MOT-DZN-1a: Yanlış yere yazılmış iş artık tek komutla doğru bölüme taşınıyor; eski yerinde yeni adresi gösteren iz kalıyor.
+  - MOT-DZN-3a: Sorgulama artık yanlış alana ya da projeye düşmüş görünen maddeyi aday yer ve puanla bildiriyor; gözden kaçan iş azalır.
+  - MOT-DZN-3b: Sorgu artık yanlış sırayı da yakalıyor: aynı dosyaya sırasız yazacak, ters sırada ya da iptal işe bağlı maddeleri gösteriyor.
+  - MOT-HRT-48a: Paralel koşuda her ajanın son adımları artık saklanıyor ve canlı notta ajan başına ayrı bölümde görünüyor.
+  - MOT-DZN-3c: Sorgulama artık amacı yazılmamış, uzun süredir el sürülmeyen açık işleri bulup rafa kaldırmayı öneriyor.
+  - MOT-DZN-1b: Taşınan işe verilen bütün bağlar artık yeni yerine yönleniyor; taşıma kayda geçiyor, harita bozulursa geri alınıyor.
+  - MOT-DZN-2a: Madde artık listedeki başka bir projeye taşınabiliyor; hedef uygun değilse ya da dışarıya bağı varsa hiçbir şey taşınmıyor
+  - MOT-EKP-1b: Başka bilgisayarın aldığı işle çakışan iş artık başlatılmayacak şekilde kural hazır; bir gün güncellenmeyen sahiplik devralınabiliyor.
+  - EKL-KUR-7a: Tek komutla motor, depo, kurulu komutlar ve editör panelinin güncel olup olmadığı, eskiyse ne yapılacağı görülüyor.
+  - MOT-DZN-3d: Yanlış yer, sıra ve gereksiz iş uyarıları artık tek cevapla kendiliğinden düzeltiliyor; karar da kişi adına kaydediliyor.
+  - EKL-KUR-7b: Artık günde bir GitHub'a bakılıyor; yeni sürüm varsa "eski" uyarısı çıkıyor, internet yoksa sessizce yerel denetim sürüyor.
+  - MOT-DVR-7a: Devralınan projede raporda artık nereden çalıştığı, kullandığı sürümler, sürüm kilidi ve gereken ayar adları değersiz görünüyor.
+  - MOT-DVR-7b: Devralınan projede kayıt, hata izleme, yayın, geri alma, yedek ve sürüm eksikleri artık tek uyarıda görünür.
+  - MOT-DVR-11a: Analiz adımları artık hangi sürümde ve hangi dosyalara bakarak koştuğunu kaydediyor; eskiyen analiz bulunabilecek.
+  - MOT-DVR-11b: Kod değişince eskiyen proje analizi artık kendiliğinden anlaşılıyor, yeniden sıraya giriyor ve devir kartında tek satırla görünüyor.
+  - MOT-DVR-14a: Güveni 80'in altındaki denetim bulgusu artık iş açmıyor, ayrı belirsiz listesinde bekliyor; tip denetimi bu makinede engellendi.
+  - MOT-DVR-2a: Devralınan projedeki tuzak talimatları tanıyan tarama kalıpları yazıldı; ajanı kandıran metinler artık yakalanabiliyor.
+  - MOT-DVR-3a: Yarım devralınan projede dal değiştirme ve temizlik artık onaysız çalışmıyor; kaydedilmemiş iş korunuyor.
+  - MOT-DVR-6a: Proje keşfi artık alt depo, büyük dosya deposu, takılı kilit, başka çalışma kopyası ve açık olabilecek oturumları da gösteriyor.
+  - MOT-DVR-7c: Yarım proje taraması artık veritabanı yapısını, geçiş zincirini, yedek ve geri yükleme eksiklerini bulup bildiriyor.
+  - EKL-KUR-9a: yazma sınırı genişletildi: motor/yolharitasi/kos.py, motor/yolharitasi/yuva.py, tests/test_kos_canli_yuva.py. durum: bitti · Yeni sohbet açılınca araç eskiyse t
+  - MOT-HRT-48b: Panel artık sürücünün o an ne yaptığını gösteriyor: sıradaki işi seçiyor, kayıt yapıyor, birleştiriyor, test bekliyor ya da limit bekliyor
+  - MOT-HRT-52: Kırık iki testin biri düzeltildi, öteki artık geçiyor; kök nedeni yeni iş olarak kaydedildi.
+  - MOT-HRT-49a: Panel verisi artık her ajanın işini, adımlarını, sürücünün o an ne yaptığını ve takılma şüphesini veriyor; ekran çizimi sırada.
+  - MOT-HRT-49b: Panel artık çalışan her ajanı ayrı gösteriyor; ajan arasında yapılan iş ve takılma şüphesi de görünüyor.
+  - MOT-HRT-50a: Panelde artık "Bu koşuda ne oldu" listesi var: koşunun son 20 olayı saat, iş ve yuva ile görülüyor.
+  - MOT-KOS-114a: Koşu bitince canlı notun "son yürüyen" olarak kaldığı testle doğrulandı; tip denetimi bu makinede engellendiği için koşulamadı.
+  - MOT-DVR-1a: Başka projeye kurulumda o projenin yazdıkları artık emir sayılmıyor; yıkıcı komut kişinin açık onayını bekliyor.
+  - MOT-DVR-2b: Devralınan projede ajanı yönlendirmeye çalışan gizli talimatlar artık güvenlik taramasında yakalanıp kayda geçiyor.
+  - MOT-DVR-3b: Veritabanı silen ve canlı sisteme dokunan komutlar artık onaysız çalışmıyor; yanlışlıkla veri kaybı riski azaldı.
+  - MOT-DVR-6b: Yarım projede diğer plan araçlarının klasörleri ve alt klasörlerdeki yapılacak listeleri de artık bulunup okunuyor.
+  - MOT-DVR-8a: Yarım projede her istek artık kanıtıyla dokuz durumdan birine ayrılıyor; kanıtı olmayana belirsiz deniyor.
+  - MOT-DVR-15a: Silinecek görünen kodun adı başka yerde metin olarak geçiyorsa artık güveni düşüyor; yanlışlıkla silme riski azaldı.
+  - MOT-BAS-155: Skill maddeleri artık alt ajana gitmiyor, ana oturumda yapılıyor; paket de skill'in zaten var mı yoksa taslak mı yazılacağını söylüyor. Testler g
+  - MOT-DVR-20: yazma sınırı genişletildi: motor/yolharitasi/kos.py, motor/yolharitasi/olcum.py. durum: bitti · Güveni düşük bulgular artık sorgu özetinde sayılıyor, gözden kaç
+  - MOT-DVR-22: Paralel koşuda yeni yazılan dosya artık bitiş kanıtında kabul ediliyor, madde boş yere reddedilmiyor; tip denetimi koşulamadı.
+  - MOT-HRT-50b: Panel 3 ajanlı gerçek koşuda doğru gösterdi, adım sayısı tuttu; motorun kaydını okuyan yeni test eklendi.
+  - MOT-HRT-53: Birleşemeyen iş yeniden açılınca üstündeki başlıklar da artık açılıyor; harita yanlışlıkla bitmiş görünmüyor.
+  - MOT-HRT-54: Canlı panelde ajan blokları arasına çizgi ve boşluk kondu; hangi uyarının hangi ajana ait olduğu artık kolay seçiliyor.
+  - MOT-KOS-113: Sayılı koşuda sonradan açılan iş artık seçilen işleri dışarı atmıyor; gerekirse sınır büyüyor ve ekrana yazılıyor.
+  - MOT-EKP-7: Başka makinede bayatlayan işi artık terminalden tek komutla devralabiliyorsun; takılan test de düzeldi (tip denetimi engellendi)
+  - MOT-KOS-115: Panelden gelen istek, sorunun açık çözüm işi varsa ona bağlanıyor; kopya iş açılmıyor, o iş öne alınıyor.
+  - MOT-KOS-114b: Koşu durunca kenar panel artık son yürüyen işi ve bitiş nedenini gösteriyor; eskimiş not sürüyor sanılmıyor. Ders yazıldı.
+  - MOT-KOS-112: Uzak makinedeki iş düşünce maddenin kilidi hemen açılıyor; yeni koşu bir saat beklemeden işi devralabiliyor.
+  - MOT-KOS-121: Uzakta iş yürürken denetim artık 5 dakika yerine dakikada bir yapılıyor; takılan iş daha erken fark ediliyor.
+  - MOT-KOS-116: Koşu bitince ya da hatayla durunca canlı not artık eski işi yürüyor göstermiyor; tip denetimi çalışamadı.
+  - MOT-SRG-22: Teşhis soruları artık işe bağlanmadan sorulabiliyor, bulgu örneği doğru alanı yazıyor; tip denetimi engellendiği için koşulamadı
+  - EKL-KUR-9b: Panel ve alt çubuk eski sürümü gösterir, Güncelle düğmesi yeniler; kişi eski kurulumla çalıştığını hemen fark eder.
+  - MOT-PRJ-13: Yeni proje tarama ve motor ekleme komutları artık tasarım ve yardım belgelerinde anlatılıyor, unutulmaları testle önlendi.
+  - EKL-KUR-8a: Tek komutla güncelleme geldi: yeni sürümü çeker, kurulu parçaları yeniler; yerel değişiklik varsa durur.
+  - MOT-DVR-1b: Proje yazısında adı geçen araç artık yalnız aday; kanıt ya da onayınız olmadan gerekli sayılmıyor.
+  - MOT-DVR-24: Belgeler yeni kuralı anlatıyor: proje yazısında adı geçen araç artık kendiliğinden gerekli sayılmıyor, kanıt ya da onay gerekiyor.
+  - MOT-DVR-25: Tam testi bozan tek hata giderildi; bir testteki Türkçe karakter okuma ayarı eklendi.
+  - MOT-DVR-4a: Onaydan önce komutların gizli etkileri listeleniyor, eksik kurulum kırık sayılmıyor; onay turu bağlantısı yeni işte.
+  - MOT-DVR-26: Onay sorusu artık komutların yan etkilerini gösteriyor; eksik kurulum özetlerde kırık sayılmıyor.
+  - MOT-DVR-27: Kurulumu eksik proje artık istek listesinde bozuk özellik gibi görünmüyor; testler geçti, tip denetimi bu makinede çalışmadı.
+  - MOT-DVR-5a: Zararlı talimatlı örnek projede taramanın durduğu, riskli komutların kişisiz çalışmadığı baştan sona sınandı.
+  - MOT-DVR-9a: Projede hazır kod grafiği olsa da mimari analiz artık boş kalmıyor; kendi bağlantı ağını kurup bulguları gösteriyor.
+  - MOT-DVR-28: Eski dış kod haritasına öncelik veren artık satır ve cümleler silindi; belgeler artık gerçek davranışı anlatıyor.
+  - MOT-DVR-10a: Devralma bitiş kartı artık yığını, giriş noktalarını, özellik durumunu, işletim riskini ve bilinmeyenleri tek bölümde gösteriyor
+  - MOT-DVR-12a: Yarım projede adımların cevaplayamadığı şeyler artık kaydediliyor; devir kartında ve onay sorusunda görünüyor, kaybolmuyor.
+  - MOT-DVR-13a: Küçük projede devralma artık 20 yerine kısa adımla koşabiliyor; öneri boyuttan gelir, son seçim onay sorusunda sizin.
+  - MOT-DVR-15b: Kuşkulu ölü kod artık silinmeye önerilmeyip sana soruluyor; geçici çözüm notları da toplanıyor. Tip denetimi engellendi.
+  - MOT-DVR-16a: Dosyaların birbirini halka halinde çağırması artık analizde görünüyor
+  - MOT-DVR-29: Birbirini içe aktaran dosya döngüleri artık yarım projede iş adayı olarak listeye giriyor, aynı iş iki kez açılmıyor.
+  - MOT-DVR-18a: Testi olmayan koda dokunan düzeltmeden önce mevcut davranışı sabitleyen test adımı açılıyor; düzeltme onu bekliyor.
+- Kapanmayan: MOT-HRT-51, MOT-KOS-118, MOT-KOS-122
+- Kişi için askıya alınan: MOT-HRT-51a
+- Limit .claude · 5 saat %69 (sıfırlanma 11:20) · hafta %56 (sıfırlanma 09.12 01:00)
+- Limit .claude-ikinci · 5 saat %0 (sıfırlandı) · hafta %99 (sıfırlanma 07.12 03:00) · bayat (okundu 05.12 03:37)
+- Tam takım (c3a8a04e): kırık · 2955 test, 2 başarısız, 350 sn
+- Tam takım (bf738e35): geçti · 2980 test, 0 başarısız, 385 sn
+- Tam takım (7527e6e4): kırık · 3021 test, 1 başarısız, 363 sn
+- Tam takım (7dae9564): kırık · 3055 test, 1 başarısız, 565 sn
+- Tam takım (54873a2e): kırık · 3066 test, 4 başarısız, 421 sn
+- Tam takım (00e2c781): kırık · 3090 test, 2 başarısız, 431 sn
+- Tam takım (922d7146): kırık · 3113 test, 1 başarısız, 388 sn
+- Tam takım (ec1433cb): kırık · 3127 test, 1 başarısız, 495 sn
+- Tam takım (34a5b86e): geçti · 3138 test, 0 başarısız, 431 sn
+- Tam takım (f5fdabea): kırık · 3147 test, 2 başarısız, 398 sn
+- Tam takım (a9957040): kırık · 3164 test, 1 başarısız, 469 sn
+- Tam takım (d787fc12): kırık · 3184 test, 1 başarısız, 478 sn
+- Tam takım (22008bed): kırık · 3194 test, 1 başarısız, 362 sn
+- Tam takım (f2a03f17): geçti · 3200 test, 0 başarısız, 535 sn
+- Tam takım (3f3f10de): geçti · 3216 test, 0 başarısız, 364 sn
+- Tam takım (5e7ba53a): geçti · 3218 test, 0 başarısız, 315 sn
+- Ölçüm MOT-BAS-160: 9 araç çağrısı · 269658 girdi token'ı (yeni 14 · önbellek okuma 225250 · önbellek yazma 44394 · çıktı 3653 · claude-haiku-5-5,claude-sonnet-5-5)
+- Ölçüm MOT-HRT-47a: 14 araç çağrısı · 576192 girdi token'ı (yeni 26 · önbellek okuma 521837 · önbellek yazma 54329 · çıktı 9900 · claude-haiku-5-5,claude-sonnet-5-5)
+- Ölçüm MOT-HRT-47b: 7 araç çağrısı · 267219 girdi token'ı (yeni 14 · önbellek okuma 222922 · önbellek yazma 44283 · çıktı 6648 · claude-haiku-5-5,claude-sonnet-5-5)
+- Ölçüm MOT-KOS-118: 22 araç çağrısı · 1698155 girdi token'ı (yeni 38 · önbellek okuma 1586448 · önbellek yazma 111669 · çıktı 33215 · claude-haiku-5-5,claude-sonnet-5-5)
+- Ölçüm MOT-PRJ-8: 11 araç çağrısı · 579301 girdi token'ı (yeni 24 · önbellek okuma 524229 · önbellek yazma 55048 · çıktı 8627 · claude-haiku-5-5,claude-sonnet-5-5)
+- Ölçüm MOT-BAS-160: 4 araç çağrısı · 150212 girdi token'ı (yeni 10 · önbellek okuma 120981 · önbellek yazma 29221 · çıktı 1477 · claude-haiku-5-5,claude-sonnet-5-5)
+- Ölçüm MOT-PRJ-10: 8 araç çağrısı · 136931 girdi token'ı (yeni 10 · önbellek okuma 112344 · önbellek yazma 24577 · çıktı 3268 · claude-haiku-5-5,claude-sonnet-5-5)
+- Ölçüm MOT-PRJ-14: 13 araç çağrısı · 572791 girdi token'ı (yeni 24 · önbellek okuma 507673 · önbellek yazma 65094 · çıktı 12363 · claude-haiku-5-5,claude-sonnet-5-5)
+- Ölçüm MOT-PRJ-9: 16 araç çağrısı · 586439 girdi token'ı (yeni 26 · önbellek okuma 537182 · önbellek yazma 49231 · çıktı 7632 · claude-haiku-5-5,claude-sonnet-5-5)
+- Ölçüm MOT-KOS-118: 7 araç çağrısı · 190280 girdi token'ı (yeni 12 · önbellek okuma 162076 · önbellek yazma 28192 · çıktı 2502 · claude-haiku-5-5,claude-sonnet-5-5)
+- Ölçüm MOT-KOS-118: 8 araç çağrısı · 223929 girdi token'ı (yeni 18 · önbellek okuma 203643 · önbellek yazma 20268 · çıktı 2460 · claude-haiku-5-5,claude-opus-5-5)
+- Ölçüm MOT-BAS-158: 20 araç çağrısı · 793793 girdi token'ı (yeni 32 · önbellek okuma 737533 · önbellek yazma 56228 · çıktı 10170 · claude-haiku-5-5,claude-sonnet-5-5)
+- Ölçüm MOT-EKP-1a: 9 araç çağrısı · 260118 girdi token'ı (yeni 16 · önbellek okuma 223223 · önbellek yazma 36879 · çıktı 8797 · claude-haiku-5-5,claude-sonnet-5-5)
+- Ölçüm MOT-KOS-118: 6 araç çağrısı · 166468 girdi token'ı (yeni 14 · önbellek okuma 147708 · önbellek yazma 18746 · çıktı 1722 · claude-haiku-5-5,claude-opus-5-5)
+- Ölçüm MOT-KOS-118: 6 araç çağrısı · 179524 girdi token'ı (yeni 14 · önbellek okuma 158546 · önbellek yazma 20964 · çıktı 1739 · claude-haiku-5-5,claude-opus-5-5)
+- Ölçüm MOT-BAS-159: 22 araç çağrısı · 1364735 girdi token'ı (yeni 42 · önbellek okuma 1281688 · önbellek yazma 83005 · çıktı 19744 · claude-haiku-5-5,claude-sonnet-5-5)
+- Ölçüm MOT-DZN-1a: 27 araç çağrısı · 1689016 girdi token'ı (yeni 44 · önbellek okuma 1597760 · önbellek yazma 91212 · çıktı 22940 · claude-haiku-5-5,claude-sonnet-5-5)
+- Ölçüm MOT-DZN-3a: 16 araç çağrısı · 868738 girdi token'ı (yeni 30 · önbellek okuma 798456 · önbellek yazma 70252 · çıktı 16714 · claude-haiku-5-5,claude-sonnet-5-5)
+- Ölçüm MOT-DZN-3b: 11 araç çağrısı · 487858 girdi token'ı (yeni 22 · önbellek okuma 432420 · önbellek yazma 55416 · çıktı 11137 · claude-haiku-5-5,claude-sonnet-5-5)
+- Ölçüm MOT-HRT-48a: 14 araç çağrısı · 703478 girdi token'ı (yeni 26 · önbellek okuma 637647 · önbellek yazma 65805 · çıktı 11529 · claude-haiku-5-5,claude-sonnet-5-5)
+- Ölçüm MOT-DZN-3c: 24 araç çağrısı · 811122 girdi token'ı (yeni 28 · önbellek okuma 740099 · önbellek yazma 70995 · çıktı 15923 · claude-haiku-5-5,claude-sonnet-5-5)
+- Ölçüm MOT-DZN-1b: 14 araç çağrısı · 531008 girdi token'ı (yeni 20 · önbellek okuma 462376 · önbellek yazma 68612 · çıktı 13268 · claude-haiku-5-5,claude-sonnet-5-5)
+- Ölçüm MOT-DZN-2a: 12 araç çağrısı · 632608 girdi token'ı (yeni 22 · önbellek okuma 558774 · önbellek yazma 73812 · çıktı 17058 · claude-haiku-5-5,claude-sonnet-5-5)
+- Ölçüm MOT-EKP-1b: 12 araç çağrısı · 168606 girdi token'ı (yeni 6 · önbellek okuma 165589 · önbellek yazma 3011 · çıktı 643 · claude-haiku-5-5,claude-sonnet-5-5)
+- Ölçüm MOT-DZN-2b: 11 araç çağrısı · 470008 girdi token'ı (yeni 20 · önbellek okuma 410650 · önbellek yazma 59338 · çıktı 13202 · claude-haiku-5-5,claude-sonnet-5-5)
+- Ölçüm EKL-KUR-7a: 11 araç çağrısı · 476802 girdi token'ı (yeni 22 · önbellek okuma 421402 · önbellek yazma 55378 · çıktı 10457 · claude-haiku-5-5,claude-sonnet-5-5)
+- Ölçüm MOT-DZN-3d: 16 araç çağrısı · 950150 girdi token'ı (yeni 26 · önbellek okuma 860179 · önbellek yazma 89945 · çıktı 18585 · claude-haiku-5-5,claude-sonnet-5-5)
+- Ölçüm MOT-EKP-2a: 9 araç çağrısı · 306083 girdi token'ı (yeni 18 · önbellek okuma 269378 · önbellek yazma 36687 · çıktı 5384 · claude-haiku-5-5,claude-sonnet-5-5)
+- Ölçüm MOT-BAS-155: 13 araç çağrısı · 660668 girdi token'ı (yeni 26 · önbellek okuma 596144 · önbellek yazma 64498 · çıktı 8984 · claude-haiku-5-5,claude-sonnet-5-5)
+- Ölçüm MOT-HRT-48b: 14 araç çağrısı · 660575 girdi token'ı (yeni 22 · önbellek okuma 580616 · önbellek yazma 79937 · çıktı 14455 · claude-haiku-5-5,claude-sonnet-5-5)
+- Ölçüm EKL-KUR-7b: 6 araç çağrısı · 227405 girdi token'ı (yeni 14 · önbellek okuma 192685 · önbellek yazma 34706 · çıktı 7308 · claude-haiku-5-5,claude-sonnet-5-5)
+- Ölçüm MOT-DZN-6: 11 araç çağrısı · 499158 girdi token'ı (yeni 22 · önbellek okuma 439925 · önbellek yazma 59211 · çıktı 8171 · claude-haiku-5-5,claude-sonnet-5-5)
+- Ölçüm MOT-HRT-51: 15 araç çağrısı · 534638 girdi token'ı (yeni 26 · önbellek okuma 482874 · önbellek yazma 51738 · çıktı 9599 · claude-haiku-5-5,claude-sonnet-5-5)
+- Ölçüm MOT-DVR-7a: 11 araç çağrısı · 466079 girdi token'ı (yeni 20 · önbellek okuma 402123 · önbellek yazma 63936 · çıktı 14274 · claude-haiku-5-5,claude-sonnet-5-5)
+- Ölçüm MOT-DVR-7b: 17 araç çağrısı · 864256 girdi token'ı (yeni 30 · önbellek okuma 790842 · önbellek yazma 73384 · çıktı 13827 · claude-haiku-5-5,claude-sonnet-5-5)
+- Ölçüm MOT-DVR-11a: 17 araç çağrısı · 818937 girdi token'ı (yeni 34 · önbellek okuma 761497 · önbellek yazma 57406 · çıktı 9972 · claude-haiku-5-5,claude-sonnet-5-5)
+- Ölçüm MOT-DVR-11b: 10 araç çağrısı · 428830 girdi token'ı (yeni 20 · önbellek okuma 371697 · önbellek yazma 57113 · çıktı 9331 · claude-haiku-5-5,claude-sonnet-5-5)
+- Ölçüm MOT-DVR-14a: 21 araç çağrısı · 833688 girdi token'ı (yeni 32 · önbellek okuma 765382 · önbellek yazma 68274 · çıktı 14117 · claude-haiku-5-5,claude-sonnet-5-5)
+- Ölçüm MOT-DVR-2a: 13 araç çağrısı · 524060 girdi token'ı (yeni 26 · önbellek okuma 479289 · önbellek yazma 44745 · çıktı 13247 · claude-haiku-5-5,claude-sonnet-5-5)
+- Ölçüm MOT-DVR-3a: 13 araç çağrısı · 631212 girdi token'ı (yeni 26 · önbellek okuma 569652 · önbellek yazma 61534 · çıktı 12024 · claude-haiku-5-5,claude-sonnet-5-5)
+- Ölçüm MOT-DVR-23: 19 araç çağrısı · 857375 girdi token'ı (yeni 40 · önbellek okuma 797872 · önbellek yazma 59463 · çıktı 13876 · claude-haiku-5-5,claude-sonnet-5-5)
+- Ölçüm MOT-DVR-6a: 14 araç çağrısı · 593915 girdi token'ı (yeni 24 · önbellek okuma 532565 · önbellek yazma 61326 · çıktı 13752 · claude-haiku-5-5,claude-sonnet-5-5)
+- Ölçüm MOT-DVR-7c: 7 araç çağrısı · 274417 girdi token'ı (yeni 14 · önbellek okuma 227008 · önbellek yazma 47395 · çıktı 10104 · claude-haiku-5-5,claude-sonnet-5-5)
+- Ölçüm EKL-KUR-9a: 13 araç çağrısı · 456699 girdi token'ı (yeni 20 · önbellek okuma 403718 · önbellek yazma 52961 · çıktı 12203 · claude-haiku-5-5,claude-sonnet-5-5)
+- Ölçüm MOT-HRT-48b: 7 araç çağrısı · 198818 girdi token'ı (yeni 16 · önbellek okuma 176047 · önbellek yazma 22755 · çıktı 2064 · claude-haiku-5-5,claude-opus-5-5)
+- Ölçüm MOT-HRT-52: 12 araç çağrısı · 389294 girdi token'ı (yeni 26 · önbellek okuma 357970 · önbellek yazma 31298 · çıktı 5390 · claude-haiku-5-5,claude-sonnet-5-5)
+- Ölçüm MOT-HRT-49a: 12 araç çağrısı · 607809 girdi token'ı (yeni 22 · önbellek okuma 540349 · önbellek yazma 67438 · çıktı 12202 · claude-haiku-5-5,claude-sonnet-5-5)
+- Ölçüm MOT-HRT-49b: 22 araç çağrısı · 714239 girdi token'ı (yeni 22 · önbellek okuma 632769 · önbellek yazma 81448 · çıktı 14639 · claude-haiku-5-5,claude-sonnet-5-5)
+- Ölçüm MOT-HRT-50a: 15 araç çağrısı · 854594 girdi token'ı (yeni 28 · önbellek okuma 782931 · önbellek yazma 71635 · çıktı 10981 · claude-haiku-5-5,claude-sonnet-5-5)
+- Ölçüm MOT-KOS-114a: 10 araç çağrısı · 416175 girdi token'ı (yeni 18 · önbellek okuma 368914 · önbellek yazma 47243 · çıktı 7452 · claude-haiku-5-5,claude-sonnet-5-5)
+- Ölçüm MOT-DVR-1a: 10 araç çağrısı · 292529 girdi token'ı (yeni 18 · önbellek okuma 256739 · önbellek yazma 35772 · çıktı 4438 · claude-haiku-5-5,claude-sonnet-5-5)
+- Ölçüm MOT-DVR-2b: 8 araç çağrısı · 389293 girdi token'ı (yeni 18 · önbellek okuma 339267 · önbellek yazma 50008 · çıktı 7567 · claude-haiku-5-5,claude-sonnet-5-5)
+- Ölçüm MOT-DVR-3b: 14 araç çağrısı · 696094 girdi token'ı (yeni 28 · önbellek okuma 634072 · önbellek yazma 61994 · çıktı 15262 · claude-haiku-5-5,claude-sonnet-5-5)
+- Ölçüm MOT-DVR-6b: 10 araç çağrısı · 389546 girdi token'ı (yeni 22 · önbellek okuma 350384 · önbellek yazma 39140 · çıktı 8126 · claude-haiku-5-5,claude-sonnet-5-5)
+- Ölçüm MOT-DVR-8a: 14 araç çağrısı · 583167 girdi token'ı (yeni 22 · önbellek okuma 511137 · önbellek yazma 72008 · çıktı 15042 · claude-haiku-5-5,claude-sonnet-5-5)
+- Ölçüm MOT-DVR-15a: 14 araç çağrısı · 531803 girdi token'ı (yeni 26 · önbellek okuma 484286 · önbellek yazma 47491 · çıktı 9337 · claude-haiku-5-5,claude-sonnet-5-5)
+- Ölçüm MOT-DVR-17a: 12 araç çağrısı · 488754 girdi token'ı (yeni 26 · önbellek okuma 446638 · önbellek yazma 42090 · çıktı 7725 · claude-haiku-5-5,claude-sonnet-5-5)
+- Ölçüm MOT-BAS-155: 8 araç çağrısı · 216547 girdi token'ı (yeni 18 · önbellek okuma 197987 · önbellek yazma 18542 · çıktı 2139 · claude-haiku-5-5,claude-opus-5-5)
+- Ölçüm MOT-DVR-20: 7 araç çağrısı · 272681 girdi token'ı (yeni 16 · önbellek okuma 239468 · önbellek yazma 33197 · çıktı 4310 · claude-haiku-5-5,claude-sonnet-5-5)
+- Ölçüm MOT-DVR-22: 7 araç çağrısı · 294491 girdi token'ı (yeni 16 · önbellek okuma 254757 · önbellek yazma 39718 · çıktı 6885 · claude-haiku-5-5,claude-sonnet-5-5)
+- Ölçüm MOT-BAS-161: 10 araç çağrısı · 473727 girdi token'ı (yeni 22 · önbellek okuma 426575 · önbellek yazma 47130 · çıktı 8335 · claude-haiku-5-5,claude-sonnet-5-5)
+- Ölçüm MOT-DZN-4a: 18 araç çağrısı · 1086280 girdi token'ı (yeni 32 · önbellek okuma 1004177 · önbellek yazma 82071 · çıktı 16263 · claude-haiku-5-5,claude-sonnet-5-5)
+- Ölçüm MOT-KOS-119: 28 araç çağrısı · 731232 girdi token'ı (yeni 16 · önbellek okuma 725250 · önbellek yazma 5966 · çıktı 3236 · claude-haiku-5-5,claude-sonnet-5-5)
+- Ölçüm MOT-HRT-50b: 17 araç çağrısı · 796033 girdi token'ı (yeni 30 · önbellek okuma 736070 · önbellek yazma 59933 · çıktı 9883 · claude-haiku-5-5,claude-sonnet-5-5)
+- Ölçüm MOT-HRT-53: 14 araç çağrısı · 429271 girdi token'ı (yeni 24 · önbellek okuma 389554 · önbellek yazma 39693 · çıktı 5976 · claude-haiku-5-5,claude-sonnet-5-5)
+- Ölçüm MOT-HRT-54: 8 araç çağrısı · 298767 girdi token'ı (yeni 18 · önbellek okuma 266213 · önbellek yazma 32536 · çıktı 3066 · claude-haiku-5-5,claude-sonnet-5-5)
+- Ölçüm MOT-KOS-113: 13 araç çağrısı · 583496 girdi token'ı (yeni 24 · önbellek okuma 527759 · önbellek yazma 55713 · çıktı 8108 · claude-haiku-5-5,claude-sonnet-5-5)
+- Ölçüm MOT-EKP-7: 17 araç çağrısı · 681472 girdi token'ı (yeni 32 · önbellek okuma 635861 · önbellek yazma 45579 · çıktı 7532 · claude-haiku-5-5,claude-sonnet-5-5)
+- Ölçüm MOT-KOS-115: 8 araç çağrısı · 332252 girdi token'ı (yeni 16 · önbellek okuma 290651 · önbellek yazma 41585 · çıktı 6073 · claude-haiku-5-5,claude-sonnet-5-5)
+- Ölçüm MOT-KOS-122: 4 araç çağrısı · 131215 girdi token'ı (yeni 10 · önbellek okuma 109295 · önbellek yazma 21910 · çıktı 1660 · claude-haiku-5-5,claude-sonnet-5-5)
+- Ölçüm MOT-KOS-122: 3 araç çağrısı · 86660 girdi token'ı (yeni 8 · önbellek okuma 70847 · önbellek yazma 15805 · çıktı 1314 · claude-haiku-5-5,claude-opus-5-5)
+- Ölçüm MOT-KOS-114b: 26 araç çağrısı · 926600 girdi token'ı (yeni 34 · önbellek okuma 863986 · önbellek yazma 62580 · çıktı 11095 · claude-haiku-5-5,claude-sonnet-5-5)
+- Ölçüm MOT-KOS-112: 11 araç çağrısı · 162438 girdi token'ı (yeni 6 · önbellek okuma 161106 · önbellek yazma 1326 · çıktı 530 · claude-haiku-5-5,claude-sonnet-5-5)
+- Ölçüm MOT-KOS-121: 17 araç çağrısı · 733052 girdi token'ı (yeni 28 · önbellek okuma 674296 · önbellek yazma 58728 · çıktı 9776 · claude-haiku-5-5,claude-sonnet-5-5)
+- Ölçüm MOT-KOS-116: 15 araç çağrısı · 615822 girdi token'ı (yeni 24 · önbellek okuma 555441 · önbellek yazma 60357 · çıktı 10600 · claude-haiku-5-5,claude-sonnet-5-5)
+- Ölçüm MOT-SRG-22: 7 araç çağrısı · 343637 girdi token'ı (yeni 16 · önbellek okuma 298808 · önbellek yazma 44813 · çıktı 5029 · claude-haiku-5-5,claude-sonnet-5-5)
+- Ölçüm EKL-KUR-9b: 12 araç çağrısı · 612635 girdi token'ı (yeni 22 · önbellek okuma 544107 · önbellek yazma 68506 · çıktı 13898 · claude-haiku-5-5,claude-sonnet-5-5)
+- Ölçüm MOT-PRJ-13: 17 araç çağrısı · 395116 girdi token'ı (yeni 18 · önbellek okuma 349461 · önbellek yazma 45637 · çıktı 5149 · claude-haiku-5-5,claude-sonnet-5-5)
+- Ölçüm EKL-KUR-8a: 14 araç çağrısı · 517177 girdi token'ı (yeni 22 · önbellek okuma 464131 · önbellek yazma 53024 · çıktı 13116 · claude-haiku-5-5,claude-sonnet-5-5)
+- Ölçüm MOT-DVR-1b: 11 araç çağrısı · 607952 girdi token'ı (yeni 24 · önbellek okuma 544515 · önbellek yazma 63413 · çıktı 11785 · claude-haiku-5-5,claude-sonnet-5-5)
+- Ölçüm MOT-DVR-24: 6 araç çağrısı · 221823 girdi token'ı (yeni 14 · önbellek okuma 190293 · önbellek yazma 31516 · çıktı 3377 · claude-haiku-5-5,claude-sonnet-5-5)
+- Ölçüm MOT-DVR-25: 9 araç çağrısı · 244186 girdi token'ı (yeni 20 · önbellek okuma 223753 · önbellek yazma 20413 · çıktı 2732 · claude-haiku-5-5,claude-sonnet-5-5)
+- Ölçüm MOT-DVR-4a: 18 araç çağrısı · 917403 girdi token'ı (yeni 26 · önbellek okuma 828215 · önbellek yazma 89162 · çıktı 19082 · claude-haiku-5-5,claude-sonnet-5-5)
+- Ölçüm MOT-DVR-26: 16 araç çağrısı · 838043 girdi token'ı (yeni 28 · önbellek okuma 772559 · önbellek yazma 65456 · çıktı 8000 · claude-haiku-5-5,claude-sonnet-5-5)
+- Ölçüm MOT-DVR-27: 8 araç çağrısı · 257777 girdi token'ı (yeni 16 · önbellek okuma 227206 · önbellek yazma 30555 · çıktı 3198 · claude-haiku-5-5,claude-sonnet-5-5)
+- Ölçüm MOT-DVR-5a: 12 araç çağrısı · 435184 girdi token'ı (yeni 18 · önbellek okuma 376888 · önbellek yazma 58278 · çıktı 6290 · claude-haiku-5-5,claude-sonnet-5-5)
+- Ölçüm MOT-DVR-9a: 15 araç çağrısı · 560514 girdi token'ı (yeni 30 · önbellek okuma 520119 · önbellek yazma 40365 · çıktı 6872 · claude-haiku-5-5,claude-sonnet-5-5)
+- Ölçüm MOT-DVR-28: 8 araç çağrısı · 314774 girdi token'ı (yeni 18 · önbellek okuma 279660 · önbellek yazma 35096 · çıktı 3972 · claude-haiku-5-5,claude-sonnet-5-5)
+- Ölçüm MOT-DVR-10a: 20 araç çağrısı · 1053127 girdi token'ı (yeni 34 · önbellek okuma 973542 · önbellek yazma 79551 · çıktı 10476 · claude-haiku-5-5,claude-sonnet-5-5)
+- Ölçüm MOT-DVR-12a: 16 araç çağrısı · 938964 girdi token'ı (yeni 32 · önbellek okuma 862640 · önbellek yazma 76292 · çıktı 14511 · claude-haiku-5-5,claude-sonnet-5-5)
+- Ölçüm MOT-DVR-13a: 20 araç çağrısı · 1406921 girdi token'ı (yeni 36 · önbellek okuma 1305502 · önbellek yazma 101383 · çıktı 22451 · claude-haiku-5-5,claude-sonnet-5-5)
+- Ölçüm MOT-DVR-15b: 17 araç çağrısı · 770626 girdi token'ı (yeni 28 · önbellek okuma 700615 · önbellek yazma 69983 · çıktı 10458 · claude-haiku-5-5,claude-sonnet-5-5)
+- Ölçüm MOT-DVR-16a: 12 araç çağrısı · 550991 girdi token'ı (yeni 26 · önbellek okuma 504495 · önbellek yazma 46470 · çıktı 8214 · claude-haiku-5-5,claude-sonnet-5-5)
+- Ölçüm MOT-DVR-29: 10 araç çağrısı · 242407 girdi token'ı (yeni 14 · önbellek okuma 207138 · önbellek yazma 35255 · çıktı 4233 · claude-haiku-5-5,claude-sonnet-5-5)
+- Ölçüm MOT-DVR-18a: 16 araç çağrısı · 819142 girdi token'ı (yeni 30 · önbellek okuma 748869 · önbellek yazma 70243 · çıktı 12959 · claude-haiku-5-5,claude-sonnet-5-5)
+- Bayrak MOT-BAS-160: uyum — MOT-BAS-160 [-]; scp önlemi gereksiz, K-0299
+- Bayrak MOT-HRT-47a: bulgu — gerçek panelde deneme yapılmadı; 47b beklenen-hata işaretlerini kaldırmalı
+- Bayrak MOT-KOS-118: uyum — sürücü kapanmamış dalı birleştirmiyor, ana oturumda elle birleştirilmeli
+- Bayrak MOT-PRJ-14: bulgu — MOT-PRJ-1b listesinde ve commit'inde 37 yabancı dosya duruyor
+- Bayrak MOT-BAS-159: bulgu — uzak istem sınırı payı 26 bayt (MOT-BAS-161); geçici kök artık yeni proje sanılm
+- Bayrak MOT-DZN-3a: bulgu — L sezgisel; gerçek haritadaki 2 bulgu yanlış alarm gibi, belge 5b'de
+- Bayrak MOT-DZN-2a: uyum — 2b: sınır aşan bağlı dal şimdilik reddediliyor; hedef günlüğüne olay yok
+- Bayrak MOT-EKP-1b: uyum — uzak liste çağrısı EKP-3'te bağlanmalı; devral komutu MOT-EKP-7
+- Bayrak MOT-DZN-2b: uyum — tasi.py'de sınır aşan bağ ve çok köklü taşıma değişti
+- Bayrak MOT-DZN-3d: uyum — ters numaralı bağda sirala yalnız dosya sırasını değiştirir, bağ kalır
+- Bayrak MOT-EKP-2a: uyum — kurulum.py listede yok (kalip.py ders modülü); rm --cached birleşimi ana kökte `
+- Bayrak MOT-HRT-51: uyum — taslak geçici klasörde, silinmeden kopyalanmalı; skill eval koşulmadı
+- Bayrak MOT-DVR-11b: uyum — tip denetimi koşamadı: Uygulama Denetimi mypy'yi engelledi
+- Bayrak MOT-DVR-14a: uyum — mypy koşamadı (Uygulama Denetimi); güven alanı hiç yoksa bulgu geçer
+- Bayrak MOT-DVR-3a: uyum — mypy engellendi, koşmadı; TASARIM notu eklenmedi
+- Bayrak EKL-KUR-9a: uyum — yh guncelle henüz yok (EKL-KUR-8); mypy Uygulama Denetimi yüzünden koşulamadı
+- Bayrak MOT-HRT-48b: uyum — mypy koşmadı (Uygulama Denetimi engelledi); 937 test ve ruff temiz
+- Bayrak MOT-HRT-52: bulgu — yeniden açılan alt iş üstünü açmıyor: MOT-HRT-53
+- Bayrak MOT-HRT-50a: bulgu — mypy Uygulama Denetimi'ne takıldı, koşulamadı; motor değişmedi
+- Bayrak MOT-KOS-114a: bulgu — mypy 4551 ile engelli, koşulamadı; 114 dalındaki 9fa9f0c2 birleşmemiş
+- Bayrak MOT-DVR-8a: uyum — tasarım belgesine dokuz sınıf notu işlenmedi (maddenin dosyası değil)
+- Bayrak MOT-BAS-155: uyum — mypy koşulamadı; yama commit'siz ana ağaçta (kos.py, olcum.py, yeni test)
+- Bayrak MOT-DVR-22: uyum — mypy Uygulama Denetimi'ne takıldı; sürücü tip denetimini koşsun
+- Bayrak MOT-BAS-161: uyum — gerçek paket 4 KB'ı aşar, uzak yol K-0299 ile ölü kod
+- Bayrak MOT-HRT-50b: bulgu — sürücü eski kodda; yeniden başlayana dek başlık ve adım listesi boş
+- Bayrak MOT-KOS-113: uyum — mypy Uygulama Denetimi'ne takıldı, tip denetimi çalışmadı
+- Bayrak MOT-EKP-7: uyum — mypy bu makinede Uygulama Denetimi'ne takıldı, koşulamadı
+- Bayrak MOT-KOS-122: bulgu — 119 birleşmeden kos bu maddeyi yeniden vermesin
+- Bayrak MOT-KOS-114b: uyum — mypy engelli, tam takım koşulmadı; eski iz commit'i dalda yoktu
+- Bayrak MOT-KOS-121: uyum — 118 dalında aynı adlı test dosyası var; SSH kopması da artık erken düşürür
+- Bayrak EKL-KUR-9b: uyum — Güncelle, EKL-KUR-8A birleşince çalışır; mypy koşulamadı
+- Bayrak MOT-DVR-1b: uyum — belgeler eski: MOT-DVR-24; mypy engellendi, koşmadı
+- Bayrak MOT-DVR-25: bulgu — tam takım kırılması 8. kez; paket kuralı ya da kapı gerek
+- Bayrak MOT-DVR-4a: uyum — onay turu sorusu ve öteki özetler MOT-DVR-26'da; mypy engellendi, koşmadı
+- Bayrak MOT-DVR-9a: uyum — graphify kalıntıları (backend, belgeler) için MOT-DVR-28 açıldı
+- Bayrak MOT-DVR-12a: uyum — liste dışı onaytur/amac/cli değişti; mypy engelli, koşmadı
+- Bayrak MOT-DVR-13a: uyum — bayraksız koşu küçük projede kısa hat; 2 uçtan uca teste tam eklendi
+- Bayrak MOT-DVR-15b: uyum — mypy Uygulama Denetimi'ne takılıp koşulamadı
+- Bayrak MOT-DVR-16a: bulgu — depoda 103 dosyalık döngü; işlev içi import da sayılıyor
 - İlk oturum: sıradaki MOT-HRT-6 · 189241 girdi token'ı
+- Commit: 2713e6e5 MOT-HRT-47a
+- Commit: 0b4e1046 MOT-HRT-47b
+- Commit: 9c3ecf71 MOT-PRJ-8
+- Commit: 8c127883 MOT-BAS-160
+- Commit: c3a8a04e MOT-PRJ-10
+- Commit: 23d8a178 MOT-PRJ-14
+- Commit: b43c846e MOT-PRJ-9
+- Commit: e492861f MOT-BAS-158
+- Commit: 102c01ec MOT-EKP-1a
+- Commit: bf738e35 MOT-BAS-159
+- Commit: 1cf26221 MOT-DZN-1a
+- Commit: 9e91469a MOT-DZN-3a
+- Commit: 115d71dc MOT-DZN-3b
+- Commit: 0b631191 MOT-HRT-48a
+- Commit: 7527e6e4 MOT-DZN-3c
+- Commit: 53ee2b79 MOT-DZN-1b
+- Commit: 24ddcdb3 MOT-DZN-2a
+- Commit: 6edc1f7b MOT-EKP-1b
+- Commit: 7dae9564 MOT-DZN-3d
+- Commit: 56829891 EKL-KUR-7b
+- Commit: 889684c9 MOT-DVR-7a
+- Commit: 74ca4629 MOT-DVR-7b
+- Commit: 52d1e0cc MOT-DVR-11a
+- Commit: 54873a2e MOT-DVR-11b
+- Commit: 9c194ce8 MOT-DVR-14a
+- Commit: 507ba85e MOT-DVR-2a
+- Commit: 147a8f9c MOT-DVR-3a
+- Commit: 50911304 MOT-DVR-6a
+- Commit: 00e2c781 MOT-DVR-7c
+- Commit: eebfd1c4 EKL-KUR-9a
+- Commit: 0fb1d321 MOT-HRT-48b
+- Commit: 1080eda2 MOT-HRT-52
+- Commit: 4c85e1d8 MOT-HRT-49a
+- Commit: 922d7146 MOT-HRT-49b
+- Commit: ae98dc2f MOT-HRT-50a
+- Commit: 8aad8752 MOT-KOS-114a
+- Commit: 4f4ec589 MOT-DVR-1a
+- Commit: 4659dcf8 MOT-DVR-2b
+- Commit: ec1433cb MOT-DVR-3b
+- Commit: 9a492970 MOT-DVR-6b
+- Commit: 3fb4a3ca MOT-DVR-8a
+- Commit: d6540455 MOT-DVR-15a
+- Commit: 34a5b86e MOT-DVR-20
+- Commit: 5aff0fe2 MOT-HRT-50b
+- Commit: 6dc50e4a MOT-HRT-53
+- Commit: faba3b62 MOT-HRT-54
+- Commit: f5fdabea MOT-KOS-113
+- Commit: ee8dadff MOT-EKP-7
+- Commit: 71cf6cc1 MOT-KOS-115
+- Commit: 9efaa7d6 MOT-KOS-114b
+- Commit: c7b962de MOT-KOS-112
+- Commit: a9957040 MOT-KOS-121
+- Commit: 39b93737 MOT-KOS-116
+- Commit: 77cf0539 MOT-SRG-22
+- Commit: 1d3e4032 EKL-KUR-9b
+- Commit: b366c850 MOT-PRJ-13
+- Commit: d787fc12 EKL-KUR-8a
+- Commit: 1fa739ca MOT-DVR-1b
+- Commit: 0bc42031 MOT-DVR-24
+- Commit: cb62b738 MOT-DVR-25
+- Commit: 6b496034 MOT-DVR-4a
+- Commit: 22008bed MOT-DVR-26
+- Commit: 2dfc91d8 MOT-DVR-27
+- Commit: 9716049c MOT-DVR-5a
+- Commit: 65d331a4 MOT-DVR-9a
+- Commit: 97f64c1b MOT-DVR-28
+- Commit: f2a03f17 MOT-DVR-10a
+- Commit: 76e79c75 MOT-DVR-12a
+- Commit: bedbadd7 MOT-DVR-13a
+- Commit: e4bf13c2 MOT-DVR-15b
+- Commit: d700ac28 MOT-DVR-16a
+- Commit: 3f3f10de MOT-DVR-29
+- Commit: 5e7ba53a MOT-DVR-18a
+- Commit atılamadı: EKL-KUR-7a: fatal: pathspec 'yol-haritasi/_durum/kuyruk/001796432201392-0000.json' did not match any files
+- Commit atılamadı: MOT-BAS-155: fatal: pathspec 'yol-haritasi/_durum/ara/ekl-kur-7b.md' did not match any files
+- Commit atılamadı: MOT-DVR-22: fatal: pathspec 'yol-haritasi/_durum/ara/MOT-BAS-155.md' did not match any files
 
-## Commit'lenmemiş değişiklikler
+## Yolda çıkanlar
 
-- Projeler klasörünü tarama ve motor ekleme: 37 dosya commit'lenmemiş. Ne yapmalı: Bakıp commit'le ya da geri al. (MOT-PRJ-1b)
+- Uzak bilgisayarda iş hiç başlamazsa 1,5 dakikada fark edilsin, geride süreç kalm: kanıt reddedildi (kanıt dosyası yok: tests/test_denetci_uzak_erken.py). Ne yapmalı: Kanıtı düzeltip yeniden kapat. (MOT-KOS-118)
+- Koşuda sorun açıldı: Dal ana oturumda kapanmadan birleşip laptopta gerçek deneme koşulsun mu? Ne yapmalı: Sorunu çöz ya da kapat. (MOT-KOS-118)
+- Koşuda sorun açıldı: yh kos teşhis (dış): Kod hazır, 10 test geçiyor, dal gece dalına çakışmasız birl Ne yapmalı: Sorunu çöz ya da kapat. (MOT-KOS-118)
+- Koşuda sorun açıldı: Skill önerisi: «mot-hrt» iş türü tekrarlıyor Ne yapmalı: Sorunu çöz ya da kapat. (MOT-HRT-48a)
+- Koşuda sorun açıldı: Skill önerisi: «mot-dzn» iş türü tekrarlıyor Ne yapmalı: Sorunu çöz ya da kapat. (MOT-DZN-1b)
+- Projeler arası bağ ve kaynak izi: kişiden cevap bekleniyor. Ne yapmalı: Soruyu cevapla. (MOT-DZN-2b)
+- Yerel katmanlar: commit atılamadı (fatal: pathspec 'yol-haritasi/_durum/kuyruk/001796432201392-). Ne yapmalı: Elle commit'le. (EKL-KUR-7a)
+- `_durum/` izlenmez: kişiden cevap bekleniyor. Ne yapmalı: Soruyu cevapla. (MOT-EKP-2a)
+- Çözüm: Skill önerisi: «mot-dzn» iş türü tekrarlıyor: kişiden cevap bekleniyor. Ne yapmalı: Soruyu cevapla. (MOT-DZN-6)
+- Koşuda sorun açıldı: MOT-HRT-51a Hazır harita işi rehberi taslağını geçici klasörden kalıcı yerine ta Ne yapmalı: Sorunu çöz ya da kapat. (MOT-HRT-51a)
+- Koşuda sorun açıldı: Skill önerisi: «mot-dvr» iş türü tekrarlıyor Ne yapmalı: Sorunu çöz ya da kapat. (MOT-DVR-14a)
+- Koşuda sorun açıldı: Tam takım kırık: 4 test düştü (54873a2e) Ne yapmalı: Sorunu çöz ya da kapat. (MOT-DVR-3a)
+- Çözüm: Tam takım kırık: 4 test düştü (54873a2e): kişiden cevap bekleniyor. Ne yapmalı: Soruyu cevapla. (MOT-DVR-23)
+- Koşuda sorun açıldı: Tam takım kırık: 2 test düştü (00e2c781) Ne yapmalı: Sorunu çöz ya da kapat. (MOT-HRT-48b)
+- Ajan: kişiden cevap bekleniyor. Ne yapmalı: Soruyu cevapla. (MOT-DVR-17a)
+- Derse karşı önlem koda ya da teste girer.: commit atılamadı (fatal: pathspec 'yol-haritasi/_durum/ara/ekl-kur-7b.md' did ). Ne yapmalı: Elle commit'le. (MOT-BAS-155)
+- paralel koşuda yeni yazılan dosya bitiş kanıtında kabul edilmiyor: commit atılamadı (fatal: pathspec 'yol-haritasi/_durum/ara/MOT-BAS-155.md' did). Ne yapmalı: Elle commit'le. (MOT-DVR-22)
+- Uzağa giden iş tarifi sınıra çok yakın; yol biraz uzayınca iş uzakta yürümüyor.: kanıt reddedildi (uzak / ssh özelliğinin son maddesi; sahte ssh testi gerçek m). Ne yapmalı: Kanıtı düzeltip yeniden kapat. (MOT-BAS-161)
+- Uzağa giden iş tarifi sınıra çok yakın; yol biraz uzayınca iş uzakta yürümüyor.: kişiden cevap bekleniyor. Ne yapmalı: Soruyu cevapla. (MOT-BAS-161)
+- Yeni maddede yer ve sıra denetimi: kişiden cevap bekleniyor. Ne yapmalı: Soruyu cevapla. (MOT-DZN-4a)
+- Uzun tam test turu ikinci bilgisayarda koşsun, ana bilgisayar ajanlara kalsın.: kanıt reddedildi (uzak / ssh özelliğinin son maddesi; sahte ssh testi gerçek m). Ne yapmalı: Kanıtı düzeltip yeniden kapat. (MOT-KOS-119)
+- Uzun tam test turu ikinci bilgisayarda koşsun, ana bilgisayar ajanlara kalsın.: kişiden cevap bekleniyor. Ne yapmalı: Soruyu cevapla. (MOT-KOS-119)
+- Koşuda sorun açıldı: yh kos teşhis (bağımlılık): MOT-KOS-119 kodu kendi dalında commit'li ama ana dal Ne yapmalı: Sorunu çöz ya da kapat. (MOT-KOS-122)
+- Koşuda sorun açıldı: Skill önerisi: «ekl-kur» iş türü tekrarlıyor Ne yapmalı: Sorunu çöz ya da kapat. (EKL-KUR-8a)
+- Koşuda sorun açıldı: Tam takım kırık: 1 test düştü (d787fc12) Ne yapmalı: Sorunu çöz ya da kapat. (MOT-DVR-24)
 
 ## Sabah: kişiye sorular (tek tur)
 
-Bekleyen soru yok.
+11 soru (8 alan) · ortanca cevap süresi 8 dk (64 cevap)
+## Başlangıç hattı (20. parça)
+- MOT-BAS-161: MOT-BAS-161 kodu ve testi hazır, ama kapanış gerçek ikinci makine denemesi istiyor (işçiye ağ yasak). ssh uzak yolu K-0299 ile ölü kod sayılmıştı. Nasıl kapansın? · bekliyor: 2 saat
+  seçenek: Sahte makine testiyle yeterli say, kapat (öneri) | Gerçek makinede ben deneyeceğim, sonra kapanır | Maddeyi iptal et (uzak yol ölü kod)
+## Devralma metodolojisi
+- MOT-DVR-21: «mot-dvr» iş türünde 5 iş skill'siz bitti. Bu tür için skill üretilsin mi? · bekliyor: 3 saat
+  seçenek: Üret: skill-creator ile bu iş türü için proje skill'i kur (öneri) | Gerek yok, skill'siz sürsün | Sonra sor
+- MOT-DVR-23: MOT-HRT-48 [x] görünüyor ama alt maddesi 48b açık (birleşmeyen iş); harita denetimi bu yüzden kırık. Ana haritada üst kutu elle açılmak istendi, araç izni reddedildi. Üst kutuyu [ ] yapalım mı? · bekliyor: 2 saat
+  seçenek: Evet, MOT-HRT-48 kutusunu [ ] yap (öneri) | Dokunma, 48b kapanınca kendiliğinden düzelsin
+## Devralma metodolojisi (2. parça)
+- MOT-DVR-17a: Salt okuma denetçi ajan dosyası (.claude/agents/yh-denetci.md) korunan yolda; işçi yazamaz. Taslak hazır: C:/Users/USER/AppData/Local/Temp/claude/s/894410297826/scratchpad/yh-denetci.md (geçici klasör, yeniden başlatmada silinebilir). Kim eklesin? · bekliyor: 2 saat
+  seçenek: Ana oturum eklesin (izin veriyorum) (öneri) | Ben elle eklerim | Eklenmesin, denetçi ajandan vazgeçilsin
+## Düzen — her madde yerli yerinde
+- MOT-DZN-2b: MOT-DZN-2b: varsayılan ikinci:<proje>:<kod> bağı ve --bagli komut seçeneği için dosya listesi dışındaki cli.py, dogrula.py, bicim.py (ve testi) de değişmeli. Eklensin mi? · bekliyor: 5 saat
+  seçenek: Üç dosya bu maddeye eklensin, madde tamamlansın (öneri) | Kalan kısım ayrı maddeye ayrılsın, 2b yapılan kısımla kapansın
+- MOT-DZN-4a: MOT-DZN-4a: yer/sıra denetimi fikir yerleştirmede hazır (6 yeni test geçti). 'yh ekle'ye bağla …

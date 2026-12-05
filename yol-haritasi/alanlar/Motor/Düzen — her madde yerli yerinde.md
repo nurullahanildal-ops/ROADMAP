@@ -31,7 +31,7 @@ kod: MOT-DZN
     - oncelik:: P2
     - dosyalar:: motor/yolharitasi/tasi.py, motor/yolharitasi/proje.py, tests/test_tasi_proje.py
     - kanit:: test 60/60 (test_tasi_proje 8 yeni, test_tasi, test_proje, test_proje_yonlendir); ruff ve mypy temiz. proje.hedef_motor: --hedef <proje>:<alan> yalniz [[motor]] listesindeki yh kurulu projeye yazar (K-0283), degilse yazmaz, yh proje ekle / yh-kur onerir; iki haritada dogrula, bozulursa ikisi de geri alinir. Proje sinirini asan bagli dal reddedilir (baglar MOT-DZN-2b). Gercek motor projesinde deneme yapilmadi.
-  - [?] **2b** Projeler arası bağ ve kaynak izi [id:: mot-dzn-2b] [dependsOn:: mot-dzn-2a] ^mot-dzn-2b
+  - [ ] **2b** Projeler arası bağ ve kaynak izi [id:: mot-dzn-2b] [dependsOn:: mot-dzn-2a] ^mot-dzn-2b
     - kaynak:: [[F-0063 Düzen her madde yerli yerinde (taşıma, sıra, gereklilik)]]
     - efor:: sonnet-medium
     - oncelik:: P2
@@ -40,6 +40,7 @@ kod: MOT-DZN
     - secenek:: Üç dosya bu maddeye eklensin, madde tamamlansın
     - secenek:: Kalan kısım ayrı maddeye ayrılsın, 2b yapılan kısımla kapansın
     - oneri:: Üç dosya bu maddeye eklensin, madde tamamlansın
+    - karar:: K-0309
   - [ ] **2c** Motor ekleme ön koşulu [id:: mot-dzn-2c] [dependsOn:: mot-dzn-2b, mot-prj-1b] ^mot-dzn-2c
     - kaynak:: [[F-0063 Düzen her madde yerli yerinde (taşıma, sıra, gereklilik)]]
     - efor:: sonnet-medium
@@ -77,7 +78,7 @@ kod: MOT-DZN
   - kaynak:: [[F-0063 Düzen her madde yerli yerinde (taşıma, sıra, gereklilik)]]
   - dosyalar:: motor/yolharitasi/komutlar.py, motor/yolharitasi/fikir.py, tests/test_tasi_kapi.py
   - efor:: sonnet-medium
-  - [?] **4a** Yeni maddede yer ve sıra denetimi [id:: mot-dzn-4a] ^mot-dzn-4a
+  - [ ] **4a** Yeni maddede yer ve sıra denetimi [id:: mot-dzn-4a] ^mot-dzn-4a
     - kaynak:: [[F-0063 Düzen her madde yerli yerinde (taşıma, sıra, gereklilik)]]
     - efor:: sonnet-medium
     - oncelik:: P3
@@ -86,6 +87,7 @@ kod: MOT-DZN
     - secenek:: cli.py bu maddeye eklensin, madde tamamlansın
     - secenek:: yh ekle bağlantısı ayrı maddeye ayrılsın, 4a yapılan kısımla kapansın
     - oneri:: cli.py bu maddeye eklensin, madde tamamlansın
+    - karar:: K-0316
 - [ ] **5** Tüm projeler tek tur [id:: mot-dzn-5] [dependsOn:: mot-dzn-2, mot-dzn-3] ^mot-dzn-5
   - kaynak:: [[F-0063 Düzen her madde yerli yerinde (taşıma, sıra, gereklilik)]]
   - dosyalar:: motor/yolharitasi/sorgu.py, skills/yh/reference/sorgula.md, docs/TASARIM.md, commands/
@@ -105,11 +107,11 @@ kod: MOT-DZN
     - efor:: sonnet-medium
     - oncelik:: P3
     - dosyalar:: yol-haritasi/hafiza/
-- [?] **6** Çözüm: Skill önerisi: «mot-dzn» iş türü tekrarlıyor [id:: mot-dzn-6] ^mot-dzn-6
+- [ ] **6** Çözüm: Skill önerisi: «mot-dzn» iş türü tekrarlıyor [id:: mot-dzn-6] ^mot-dzn-6
   - oncelik:: P2
   - sorun:: S-0083
   - soru:: mot-dzn skill taslağı hazır, .claude korunan yol olduğu için kopyalamayı sen yapmalısın (PowerShell): New-Item -ItemType Directory -Force C:\Projeler\yol-haritasi\.claude\skills\mot-dzn; Copy-Item 'C:\Users\USER\AppData\Local\Temp\claude\s\475030741832\scratchpad\skills\mot-dzn\SKILL.md' C:\Projeler\yol-haritasi\.claude\skills\mot-dzn\SKILL.md — kopyaladın mı?
-  - karar:: K-0308
+  - karar:: K-0317
   - secenek:: Kopyaladım, doğrulayıp maddeyi kapat
   - secenek:: Ana oturum taslağı kopyalasın, onaylıyorum
   - secenek:: Skill'den vazgeç, taslak atılsın

@@ -124,7 +124,7 @@ Amaç: Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu, taze a
     - oncelik:: P3
     - kanit:: kod_haritasi graphify-out olsa da kendi stdlib ağını kurar (erken boş moduller dönüşü ve mimari.py'deki 'sayılmadı' işareti kaldırıldı); tests/test_mimari.py test_graphify_varken_bulgu_bosalmaz; test_mimari, test_eklenti, test_backend, test_onaytur, test_amac 79 test OK; kesif anan öteki 10 modül 71 test OK (2 atlandı); ruff temiz; mypy motor 154 dosya temiz
     - bulunan:: 1/1
-- [?] **21** Çözüm: Skill önerisi: «mot-dvr» iş türü tekrarlıyor [id:: mot-dvr-21] ^mot-dvr-21
+- [ ] **21** Çözüm: Skill önerisi: «mot-dvr» iş türü tekrarlıyor [id:: mot-dvr-21] ^mot-dvr-21
   - oncelik:: P2
   - sorun:: S-0085
   - soru:: «mot-dvr» iş türünde 5 iş skill'siz bitti. Bu tür için skill üretilsin mi?
@@ -132,13 +132,15 @@ Amaç: Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu, taze a
   - secenek:: Gerek yok, skill'siz sürsün
   - secenek:: Sonra sor
   - oneri:: Üret: skill-creator ile bu iş türü için proje skill'i kur
-- [?] **23** Çözüm: Tam takım kırık: 4 test düştü (54873a2e) [id:: mot-dvr-23] ^mot-dvr-23
+  - karar:: K-0314
+- [ ] **23** Çözüm: Tam takım kırık: 4 test düştü (54873a2e) [id:: mot-dvr-23] ^mot-dvr-23
   - oncelik:: P0
   - sorun:: S-0086
   - soru:: MOT-HRT-48 [x] görünüyor ama alt maddesi 48b açık (birleşmeyen iş); harita denetimi bu yüzden kırık. Ana haritada üst kutu elle açılmak istendi, araç izni reddedildi. Üst kutuyu [ ] yapalım mı?
   - secenek:: Evet, MOT-HRT-48 kutusunu [ ] yap
   - secenek:: Dokunma, 48b kapanınca kendiliğinden düzelsin
   - oneri:: Evet, MOT-HRT-48 kutusunu [ ] yap
+  - karar:: K-0315
 - [x] **25** Çözüm: Tam takım kırık: 1 test düştü (d787fc12) [id:: mot-dvr-25] ^mot-dvr-25
   - oncelik:: P0
   - sorun:: S-0090

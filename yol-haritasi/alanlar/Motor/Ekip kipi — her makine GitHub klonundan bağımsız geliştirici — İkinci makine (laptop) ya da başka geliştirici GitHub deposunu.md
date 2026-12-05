@@ -28,7 +28,7 @@ Amaç: İkinci makine (laptop) ya da başka geliştirici GitHub deposunu klonlay
   - kaynak:: [[F-0067 GitHub ekip kipi makineler ref sahipliği]]
   - dosyalar:: .gitignore, .gitattributes, motor/yolharitasi/kalip.py, tests/test_ekip_durum.py
   - efor:: sonnet-medium
-  - [?] **2a** `_durum/` izlenmez [id:: mot-ekp-2a] ^mot-ekp-2a
+  - [ ] **2a** `_durum/` izlenmez [id:: mot-ekp-2a] ^mot-ekp-2a
     - kaynak:: [[F-0067 GitHub ekip kipi makineler ref sahipliği]]
     - efor:: sonnet-medium
     - oncelik:: P2
@@ -38,6 +38,7 @@ Amaç: İkinci makine (laptop) ya da başka geliştirici GitHub deposunu klonlay
     - secenek:: Yalnız izlemeden çıkar (yedekli); kurulum sonraya ayrı iş
     - secenek:: İzlenen dosyalar kalsın; yalnız yeni dosyalar yok sayılsın
     - oneri:: İkisi de: yedekle, izlemeden çıkar, geri koy; kurulum.py de değişsin
+    - karar:: K-0310
   - [ ] **2b** Üretilen notlar [id:: mot-ekp-2b] [dependsOn:: mot-ekp-2a] ^mot-ekp-2b
     - kaynak:: [[F-0067 GitHub ekip kipi makineler ref sahipliği]]
     - efor:: sonnet-medium
