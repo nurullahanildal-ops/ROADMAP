@@ -134,3 +134,7 @@ Amaç: Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu, taze a
   - secenek:: Evet, MOT-HRT-48 kutusunu [ ] yap
   - secenek:: Dokunma, 48b kapanınca kendiliğinden düzelsin
   - oneri:: Evet, MOT-HRT-48 kutusunu [ ] yap
+- [x] **25** Çözüm: Tam takım kırık: 1 test düştü (d787fc12) [id:: mot-dvr-25] ^mot-dvr-25
+  - oncelik:: P0
+  - sorun:: S-0090
+  - kanit:: tests/test_guncelle.py:25 alt süreç çağrısına encoding=utf-8, errors=replace eklendi; py -3.12 -m unittest tests.test_altsurec_kodlama tests.test_guncelle: 8 test OK; uvx ruff check . temiz; mypy koşulamadı (Uygulama Denetimi os error 4551), motor/ değişmedi; tam takım sürücüde

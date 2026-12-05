@@ -1,7 +1,7 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %95 (880 / 920 yaprak) · güncellendi 2026-12-05T08:19:24+03:00
+yol-haritasi · %95 (881 / 921 yaprak) · güncellendi 2026-12-05T08:20:16+03:00
 
 ▶ **[[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-4a|MOT-DVR-4a]]** Yan etki listesi · sırada
   Motor › Devralma metodolojisi › 4 › 4a
@@ -48,4 +48,4 @@ yol-haritasi · %95 (880 / 920 yaprak) · güncellendi 2026-12-05T08:19:24+03:00
 - [[S-0088 yh kos teşhis (bağımlılık) MOT-KOS-119 kodu kendi]] (engel)
 - [[S-0089 Skill önerisi «ekl-kur» iş türü tekrarlıyor]] (skill)
 
-Biten / iptal yaprak: 895
+Biten / iptal yaprak: 896
