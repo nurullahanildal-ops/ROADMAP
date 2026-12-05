@@ -1,23 +1,23 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %94 (870 / 918 yaprak) · güncellendi 2026-12-05T07:53:12+03:00
+yol-haritasi · %94 (871 / 918 yaprak) · güncellendi 2026-12-05T07:57:13+03:00
 
 ▶ **[[Plan yürütücü 20 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-112|MOT-KOS-112]]** Düşen uzak işin temizliği sahiplik kilidini de kapatsın · yapılıyor
   Motor › Plan yürütücü (20. parça) › 112
 
 ## Sırada
 
-1. [[Plan yürütücü 23 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-122|MOT-KOS-122]] Uzak tam takım ölçümü: aynı HEAD'de yerel ve laptop süresi
-2. [[Plan yürütücü 20 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-112|MOT-KOS-112]] Düşen uzak işin temizliği sahiplik kilidini de kapatsın
-3. [[Plan yürütücü 20 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-116|MOT-KOS-116]] Koşu bitince CANLI.md kapanır, 'Şimdi yürüyen' yazısı kalmaz
-4. [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-1b|MOT-DVR-1b]] Araç adayı
-5. [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-4a|MOT-DVR-4a]] Yan etki listesi
-6. [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-5a|MOT-DVR-5a]] Uçtan uca
-7. [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-9a|MOT-DVR-9a]] Kendi ağımız
-8. [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-10a|MOT-DVR-10a]] Bitiş bölümü
-9. [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-12a|MOT-DVR-12a]] Kayıt ve gösterim
-10. [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-13a|MOT-DVR-13a]] Profiller
+1. [[Plan yürütücü 20 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-112|MOT-KOS-112]] Düşen uzak işin temizliği sahiplik kilidini de kapatsın
+2. [[Plan yürütücü 20 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-116|MOT-KOS-116]] Koşu bitince CANLI.md kapanır, 'Şimdi yürüyen' yazısı kalmaz
+3. [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-1b|MOT-DVR-1b]] Araç adayı
+4. [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-4a|MOT-DVR-4a]] Yan etki listesi
+5. [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-5a|MOT-DVR-5a]] Uçtan uca
+6. [[Devralma metodolojisi — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-9a|MOT-DVR-9a]] Kendi ağımız
+7. [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-10a|MOT-DVR-10a]] Bitiş bölümü
+8. [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-12a|MOT-DVR-12a]] Kayıt ve gösterim
+9. [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-13a|MOT-DVR-13a]] Profiller
+10. [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-15b|MOT-DVR-15b]] Güvene göre öneri
 
 ## Kişi kararı bekliyor
 
@@ -35,6 +35,7 @@ yol-haritasi · %94 (870 / 918 yaprak) · güncellendi 2026-12-05T07:53:12+03:00
 ## Engelli
 
 - [[Plan yürütücü 21 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-118|MOT-KOS-118]] Uzak iş hiç başlamadıysa sağlık 90 sn'de düşürsün ve uzakta kalan süreci kapatsın · S-0080
+- [[Plan yürütücü 23 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-122|MOT-KOS-122]] Uzak tam takım ölçümü: aynı HEAD'de yerel ve laptop süresi · S-0088
 
 ## Açık sorunlar
 
@@ -44,5 +45,6 @@ yol-haritasi · %94 (870 / 918 yaprak) · güncellendi 2026-12-05T07:53:12+03:00
 - [[S-0084 MOT-HRT-51a Hazır harita işi rehberi taslağını geç]] (karar)
 - [[S-0085 Skill önerisi «mot-dvr» iş türü tekrarlıyor]] (skill)
 - [[S-0086 Tam takım kırık 4 test düştü (54873a2e)]] (hata)
+- [[S-0088 yh kos teşhis (bağımlılık) MOT-KOS-119 kodu kendi]] (engel)
 
-Biten / iptal yaprak: 885
+Biten / iptal yaprak: 886

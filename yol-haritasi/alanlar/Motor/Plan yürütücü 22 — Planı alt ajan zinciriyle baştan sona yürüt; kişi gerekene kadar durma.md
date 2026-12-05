@@ -41,7 +41,7 @@ kod: MOT-KOS
   - sade:: Aynı yere dokunan iki düzeltme birbirini bozmadan birleşir.
   - oncelik:: P2
   - iptal:: K-0299: ssh uzak yuva yolu ölü kod, yerini F-0067 GitHub ekip kipi (MOT-EKP) aldı
-- [ ] **114b** Eklenti: bayat canlı not 'son yürüyen' görünür; ders ve tam takım [id:: mot-kos-114b] [dependsOn:: mot-kos-114a] ^mot-kos-114b
+- [x] **114b** Eklenti: bayat canlı not 'son yürüyen' görünür; ders ve tam takım [id:: mot-kos-114b] [dependsOn:: mot-kos-114a] ^mot-kos-114b
   - ust:: mot-kos-114
   - kabul:: Önceki iz: commit 9fa9f0c2. 3) Harita eklentisi ve kokpit bandı: kos_canli.json yokken ya da bayatken CANLI.md canlı sayılmaz, 'son yürüyen' gösterilir (bayat dosya testi). 4) test_kos_canlimd_kapanis, test_harita_canlimd, test_harita_cevap_akisi yeşil; sonra tam takım. 5) yh ders ekle (belirti / sebep / çözüm / nasıl yakalanır). Kapsam yalnız motor + eklenti; push yok.
   - boyut:: S
@@ -49,6 +49,7 @@ kod: MOT-KOS
   - dosyalar:: eklenti/yh-harita/extension.js,tests/test_kos_canlimd_kapanis.py
   - sade:: Harita bandı duran koşuyu sürüyor göstermez; çıkarılan ders yazılır.
   - oncelik:: P3
+  - kanit:: test 246/246 (paket test listesi) · dosya: eklenti/yh-harita/extension.js · dosya: tests/test_kos_canlimd_kapanis.py · ruff temiz; mypy Uygulama Denetimi engeli (motor/ değişmedi); tam takım koşulmadı (sürücü koşar)
 - [-] **117c** Gerçek makine ölçümü: laptop yuva 0 → 1, 20 KB+ istemle uzak iş [id:: mot-kos-117c] [dependsOn:: mot-kos-117b] ^mot-kos-117c
   - ust:: mot-kos-117
   - kabul:: Kişi onayıyla makineler.toml'da laptop yuva 0 → 1; uzak yuvada ≥ 20 KB istemle iş çıkış 0, süre ve istem dosyasının silindiği yazılır; olmazsa yuva 0'a geri döner ve neden yazılır

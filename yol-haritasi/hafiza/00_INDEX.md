@@ -84,3 +84,4 @@
 - [[Tekrar eden ret uzak  ssh özelliğinin son maddesi; sahte ssh]] — TASLAK: 3 kez: uzak / ssh özelliğinin son maddesi; sahte ssh testi gerçek makine hatalar
 - [[Koşu yazma sınırı ana kökteki yabancı değişikliği maddeye ya]] — İş ağacında yürüyen madde kapanırken kos_genislet 37 konu dışı dosyayı dosyalar 
 - [[Tam takımda kendi haritası testi motor kaynaklı geçici durum]] — test_kendi_haritasi_temiz yalnız tam takım kopyasında düştü, sonra geçti: üst ma
+- [[Bayat canlı not kenar panelde son yürüyen göstermiyor]] — Koşu durunca ya da kos_canli.json bayatlayınca kenar kokpit yalnız 'Koşu çalışmı
