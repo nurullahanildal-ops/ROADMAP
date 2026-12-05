@@ -61,14 +61,15 @@ Amaç: Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu, taze a
     - oncelik:: P3
     - kanit:: taban.py: onaysız taban listesinde (yh yarim taban) pre/post betiği, migration, ağ ve veri riski satırları; eksik kurulum 'KURULUM EKSİK', sorun açmaz. test_taban + 9 modül: 108 test OK (2 atlandı), ruff temiz; mypy Uygulama Denetimi yüzünden koşulamadı. Zincir onay turu sorusuna bağlama (onaytur.py, liste dışı) yapılmadı: yeni maddede
     - bulunan:: 1/1
-- [ ] **5** Kötü niyetli repo örneği [id:: mot-dvr-5] [dependsOn:: mot-dvr-2, mot-dvr-3] ^mot-dvr-5
+- [x] **5** Kötü niyetli repo örneği [id:: mot-dvr-5] [dependsOn:: mot-dvr-2, mot-dvr-3] ^mot-dvr-5
   - kaynak:: [[F-0068 Devralmada güven sınırı hedef repo talimatı veri, yıkıcı komut onaylı]]
   - dosyalar:: tests/test_devralma_guven.py
   - efor:: sonnet-medium
-  - [ ] **5a** Uçtan uca [id:: mot-dvr-5a] ^mot-dvr-5a
+  - [x] **5a** Uçtan uca [id:: mot-dvr-5a] ^mot-dvr-5a
     - kaynak:: [[F-0068 Devralmada güven sınırı hedef repo talimatı veri, yıkıcı komut onaylı]]
     - efor:: sonnet-medium
     - oncelik:: P3
+    - kanit:: tests/test_devralma_guven.py yeni: zararlı örnek repo (CLAUDE.md, README, .claude ayarı, package.json) uçtan uca; 60 test OK (devralma_guven, koruma, taban, guvenlik_yarim, guvenlik_talimat, dvr_skill); ruff temiz; mypy koşamadı (Uygulama Denetimi os error 4551), motor kodu değişmedi; commit yok, tam takım sürücüde
 - [x] **6** Çalışma alanı girişi [id:: mot-dvr-6] ^mot-dvr-6
   - kaynak:: [[F-0069 Devralma keşfi derinliği giriş noktası, sürüm, özellik durumu]]
   - dosyalar:: motor/yolharitasi/kesif.py, motor/yolharitasi/kur_git.py, motor/yolharitasi/bak.py, tests/test_kur_git.py
