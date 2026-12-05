@@ -1221,7 +1221,8 @@ def canli_madde(ayar: Ayar, m: Madde, model: str, efor: str, yer: str, saat: Cal
     onceki = v.get("madde")
     simdi = saat()
     ayni = isinstance(onceki, dict) and onceki.get("id") == m.id
-    if not ayni:
+    # MOT-HRT-48a: paralelde notu yuvalar yazar, yeni paket ötekilerin adımını silmesin
+    if not ayni and not v.get("yuvalar"):
         _adim_notu_ac(ayar, m, model, yer, simdi)
     v["madde"] = {
         "id": m.id,
