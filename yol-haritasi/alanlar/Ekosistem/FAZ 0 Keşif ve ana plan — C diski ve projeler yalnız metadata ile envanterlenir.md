@@ -96,6 +96,7 @@ Amaç: C diski ve projeler yalnız metadata ile envanterlenir, projeler yh'ye ba
   - secenek:: Kopyaladım
   - secenek:: Beklet
   - oneri:: Kopyaladım
-- [ ] **19** Çözüm: Tam takım kırık: 4 test düştü (e212fb9e) [id:: eko-ksf-19] ^eko-ksf-19
+- [x] **19** Çözüm: Tam takım kırık: 4 test düştü (e212fb9e) [id:: eko-ksf-19] ^eko-ksf-19
   - oncelik:: P0
   - sorun:: S-0097
+  - kanit:: commit e0eb13b9: dogrula.py sira döngüsel importu fonksiyon içine alındı (kök neden; 3 test buradan düşüyordu, test_kur tek başına geçiyor) · test tests/test_ice_aktarma_dongu.py · tam takım 3398 test 0 başarısız

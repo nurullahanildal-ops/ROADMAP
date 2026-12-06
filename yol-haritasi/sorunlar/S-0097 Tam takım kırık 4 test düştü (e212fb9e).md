@@ -3,9 +3,11 @@ tur: sorun
 id: S-0097
 madde: eko-ksf-18
 sorun_turu: hata
-durum: acik
+durum: kapali
 tarih: 2026-12-07
 cozum: eko-ksf-19
+kapanis: 2026-12-07
+ders: C:\Projeler\yol-haritasi\yol-haritasi\hafiza\Tekrar eden sorun tam takım kırık test düştü ( ).md
 ---
 # S-0097 Tam takım kırık: 4 test düştü (e212fb9e)
 
