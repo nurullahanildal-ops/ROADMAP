@@ -379,7 +379,34 @@ def kullanilmis_kimlikler(ayar: Ayar, h: Harita) -> set[str]:
             v = kayit.get(anahtar)
             if isinstance(v, str):
                 k.add(v)
-    return k
+    return k | _dal_kimlikleri(ayar)
+
+
+def _dal_kimlikleri(ayar: Ayar) -> set[str]:
+    """HEAD'e alınmamış `yh/*` dallarındaki (yerel ve getirilmiş uzak) madde kimlikleri (EKO-KSF-15).
+
+    Ağa çıkmaz: yalnız son `fetch` ile gelen refler. git yoksa ya da depo değilse boş küme.
+    """
+
+    def git(*argv: str) -> str:
+        try:
+            r = subprocess.run(
+                ["git", "-C", str(ayar.harita), *argv], capture_output=True, text=True, encoding="utf-8",
+                errors="replace", check=False, timeout=30, stdin=subprocess.DEVNULL,
+            )
+        except (OSError, subprocess.TimeoutExpired):
+            return ""
+        return r.stdout  # `grep` eşleşme yoksa 1 döner; çıktı zaten boştur
+
+    refler = [
+        ref
+        for ref in git("for-each-ref", "--no-merged", "HEAD", "--format=%(refname)", "refs/heads", "refs/remotes").split()
+        if "/yh/" in ref
+    ]
+    if not refler:
+        return set()
+    cikti = git("grep", "-h", "-I", "-E", r"\[id:: [^]]+\]", *refler, "--", ".")
+    return set(re.findall(r"\[id:: ([^\]\s]+)\]", cikti))
 
 
 def _numara(ust: Madde | None, sira: int) -> str:

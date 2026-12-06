@@ -65,12 +65,13 @@ kilometre: "[[FAZ 0 Keşif ve ana plan]]"
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
   - kanit:: kur.py, birlesim_surucu.py, tekrar_kos.py main'de stdout/stderr UTF-8; eski kur.py --help cp1252'de UnicodeEncodeError verdi (yinelendi), yeni tests/test_cp1252_giris.py 2 test OK; bağlı 51 test OK; ruff temiz, mypy motor temiz (165 dosya)
-- [ ] **15** Önlem: yh ekle, laptop'un main'e alınmamış dalındaki madde kodunu yeniden verdi [id:: eko-ksf-15] ^eko-ksf-15
+- [x] **15** Önlem: yh ekle, laptop'un main'e alınmamış dalındaki madde kodunu yeniden verdi [id:: eko-ksf-15] ^eko-ksf-15
   - oncelik:: P1
   - ders:: yh ekle, laptop'un main'e alınmamış dalındaki madde kodunu y
   - kaynak:: ders yh ekle, laptop'un main'e alınmamış dalındaki madde kodunu y
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
+  - kanit:: kullanilmis_kimlikler artık HEAD'e alınmamış yh/* dallarındaki kodları da sayıyor (islem.py _dal_kimlikleri, ağsız). Yeni tests/test_kimlik_dal_ksf15.py (2 test) + test_islem 26 OK; ice/yarim/tasi bağlı testler 230 OK (4 atlandı); ruff ve mypy temiz
 - [ ] **16** Önlem: İki makinede aynı anda devret aynı ders önlem maddelerini aynı kodlarla iki kez açtı [id:: eko-ksf-16] ^eko-ksf-16
   - oncelik:: P1
   - ders:: İki makinede aynı anda devret aynı ders önlem maddelerini ay
