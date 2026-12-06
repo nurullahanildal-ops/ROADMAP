@@ -1620,6 +1620,8 @@ aşarsa `yh kos kaydet` sonuna UYARI satırı yazar ve olaya `tavan` alanını k
   koşu yoksa: ana dal `origin/<ana>`'nın gerisindeyse `--ff-only` ileri sarılır; üye, birleşmiş `yh/<makine>/*` dalında
   boştaysa ana dala döner; ana makine `oto_al`'ı koşu beklemeden de çalıştırır, 10 dakika dokunulmamış harita notlarını
   commit'ler, ileride olan ana dalı iter (`ana_it`, zorlamasız). Harita notu dışında kirli ağaca, birleşme ortasına dokunmaz.
+  Tur `dinle`'den ayrı süreçte koşar (`yh ekip esitle`, kilitli): dal sınaması nabzı bekletmez. Tur başına en çok bir dal
+  sınanır; birleşimden önce ağaç ve koşu yeniden denetlenir (kişinin yeni kodu notla commit'lenmez, koşu başladıysa durulur).
 - **Uzaktan başlatma (K-0323):** panel düğmesi ("Laptopta başlat" / "Ana bilgisayarda başlat", `yh ekip baslat MAKINE`)
   `refs/yh/istek/<makine>` ref'ini yalnız yoksa iter. Her makinede `yh-ekip-dinle` görevi (dakikada bir, `yh ekip dinle`;
   kurulum `yh ekip dinle --kur --onay`) isteği okuyup siler, koşu yoksa `kos devret --kip` ile başlatır; nabzını

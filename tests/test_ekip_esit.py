@@ -108,6 +108,37 @@ class EkipEsitTesti(EkipKurulum):
         git(self.kok, "push", "--quiet", "origin", "main")
         git(self.laptop, "pull", "--quiet", "--ff-only")
         uc = self.ana_ilerlet()
-        satir = ekip_uzak.dinle(self.lap, baslat=lambda a, k: "", canli=lambda p: False)
+        satir = ekip_uzak.dinle(
+            self.lap, baslat=lambda a, k: "", canli=lambda p: False,
+            esitle=lambda a: " · ".join(ekip_esit.tur(a, kosu=False)),
+        )
         self.assertIn("ileri sarıldı", satir)
         self.assertEqual(git(self.laptop, "rev-parse", "HEAD"), uc)
+
+    def test_dinle_esitlemeyi_ayri_surecte_baslatir(self) -> None:
+        self.ac(self.kok)
+        with mock.patch.object(ekip_esit, "arka_baslat", return_value="") as arka:
+            ekip_uzak.dinle(self.ayar, baslat=lambda a, k: "", canli=lambda p: False)
+            self.assertEqual(arka.call_count, 1)
+            with mock.patch.object(ekip_uzak, "_kosu", return_value=(True, "gece")):
+                ekip_uzak.dinle(self.ayar, baslat=lambda a, k: "", canli=lambda p: True)
+            self.assertEqual(arka.call_count, 1)  # koşu sürerken başlatılmaz
+
+    def test_arka_baslat_esitle_komutunu_acar(self) -> None:
+        with mock.patch("yolharitasi.ekip_esit.subprocess.Popen") as popen:
+            self.assertEqual(ekip_esit.arka_baslat(self.ayar), "")
+        komut = popen.call_args.args[0]
+        self.assertEqual(komut[-2:], ["ekip", "esitle"])
+
+    def test_cli_esitle(self) -> None:
+        import io
+        from contextlib import redirect_stdout
+
+        from yolharitasi import cli
+
+        self.ac(self.kok)
+        git(self.kok, "push", "--quiet", "origin", "main")
+        cikti = io.StringIO()
+        with redirect_stdout(cikti), mock.patch.object(ekip_kos, "oto_al", return_value=[]):
+            self.assertEqual(cli.main(["--kok", str(self.kok), "ekip", "esitle"]), 0)
+        self.assertIn("eşitleme: yapılacak iş yok", cikti.getvalue())

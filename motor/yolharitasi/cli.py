@@ -399,7 +399,7 @@ def _ayristirici() -> argparse.ArgumentParser:
         "devral ID (uzaktaki sahipliği bu makineye yaz, MOT-EKP-7) · al [sina|birlestir DAL] (ana makine, MOT-EKP-4a) · "
         "baslat MAKINE (o makinede koşu başlat, GitHub üstünden; K-0323) · dinle [--kur] (istekleri al, nabız; görev)",
     )
-    k.add_argument("eylem", choices=("kip", "liste", "devral", "al", "baslat", "dinle"))
+    k.add_argument("eylem", choices=("kip", "liste", "devral", "al", "baslat", "dinle", "esitle"))
     k.add_argument(
         "id", nargs="?", default="", help="devral: madde kimliği · kip: ana | uye | kapali (boş = göster) · al: sina | birlestir"
     )
@@ -928,6 +928,10 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
             from . import ekip_uzak
 
             print(ekip_uzak.gorev_kur(ayar, a.onay) if a.kur else ekip_uzak.dinle(ayar))
+        elif a.eylem == "esitle":
+            from . import ekip_esit
+
+            print(ekip_esit.komut(ayar))
         else:
             if not a.id:
                 raise YhHata("yh ekip devral <id>")

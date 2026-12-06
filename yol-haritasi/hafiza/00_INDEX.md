@@ -98,3 +98,5 @@
 - [[Gece koşusu öbür makinenin sahipliğinde çıkar, iki makine ay]] — Masaüstü EKO gece koşusu 'EKO-KSF-1a başlatılamaz: MOT-EKP-5a ile aynı dosya, ba
 - [[Yavaş testler gündüz koşusunda görünmez]] — Tam takım kırık: 4 test düştü (S-0095); hepsi YH_YAVAS_TEST ile koşan yavaş test
 - [[Skill kopyası kişiye uzun PowerShell komutuyla verilmez]] — EKO-GIT-8: kişiye verilen New-Item/Copy-Item komutu hiçbir şey yazmadı, .claude/
+- [[Uzun süren otomatik iş paylaşılan ağaçta kirliliği her adımd]] — ekip oto_al dakikalarca dal sınarken kişi kod yazarsa, sonraki dalın öncesinde b
+- [[uvx mypy exe Uygulama Denetimi'ne takılırsa python -m mypy]] — uvx --python 3.12 mypy motor: Failed to spawn mypy, Uygulama Denetimi ilkesi bu 
