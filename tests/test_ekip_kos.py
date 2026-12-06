@@ -228,3 +228,29 @@ class EkipKosTesti(EkipKurulum):
             self.assertEqual(cli.main(["--kok", str(self.kok), "ekip", "liste"]), 0)
         self.assertIn("ekip kipi: ana · makine ana", cikti.getvalue())
         self.assertIn("UI-AJN-2 · makine laptop", cikti.getvalue())
+
+    def test_makine_siniri_uye_alamaz(self) -> None:
+        """makine:: ana olan madde üye makinede engelleniyor; ust'taki makine:: çocuğa miras kalır."""
+        from yolharitasi.sahiplik import _makine_siniri, engel
+
+        yol = "alanlar/UI-UX/Ajanlar ekranı.md"
+        metin = self.not_metni(yol)
+        metin = metin.replace(
+            "- [ ] **1** Tüm ajanlar kart olarak sıralanır [id:: ui-ajn-1] ^ui-ajn-1\n",
+            "- [ ] **1** Tüm ajanlar kart olarak sıralanır [id:: ui-ajn-1] ^ui-ajn-1\n  - makine:: ana\n",
+        )
+        self.not_yaz(yol, metin)
+        # laptop haritasına da yaz
+        (self.laptop / "yol-haritasi" / yol).write_text(metin, encoding="utf-8", newline="\n")
+        h_lap = Harita.yukle(self.lap)
+        m_1b = h_lap.madde("ui-ajn-1b")
+        # üstten miras: 1b'nin ust'u 1, makine:: ana orada
+        self.assertEqual(_makine_siniri(m_1b), "ana")
+        # laptop (uye) engelleniyor
+        neden = engel(self.lap, h_lap, m_1b)
+        self.assertIsNotNone(neden)
+        self.assertIn("makine:: ana", neden or "")
+        # ana makine (rol ana) engellenmez
+        h_ana = Harita.yukle(self.ayar)
+        m_1b_ana = h_ana.madde("ui-ajn-1b")
+        self.assertIsNone(engel(self.ayar, h_ana, m_1b_ana))

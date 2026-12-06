@@ -1,7 +1,7 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %90 (953 / 1056 yaprak) · güncellendi 2026-12-07T01:31:03+03:00
+yol-haritasi · %90 (954 / 1056 yaprak) · güncellendi 2026-12-07T01:57:58+03:00
 
 ▶ **[[Düzen — her madde yerli yerinde#^mot-dzn-7|MOT-DZN-7]]** Çözüm: Tam takım kırık: 2 test düştü (43eaea76) · sırada
   Motor › Düzen — her madde yerli yerinde › 7
@@ -9,7 +9,7 @@ yol-haritasi · %90 (953 / 1056 yaprak) · güncellendi 2026-12-07T01:31:03+03:0
 ## Sırada
 
 1. [[Düzen — her madde yerli yerinde#^mot-dzn-7|MOT-DZN-7]] Çözüm: Tam takım kırık: 2 test düştü (43eaea76)
-2. [[FAZ 1 Ortak Git altyapısı — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-5a|EKO-GIT-5a]] Makine uygunluğu
+2. [[FAZ 1 Ortak Git altyapısı — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-5b|EKO-GIT-5b]] Sahiplik ve PR Gitea'da
 3. [[Verim ve güvence 6 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-21a|MOT-VRM-21a]] Windows: TEMP kısa yol (RUNNER~1) ↔ uzun yol karşılaştırması
 4. [[Verim ve güvence 6 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-21b|MOT-VRM-21b]] Araç testleri koşucudaki kurulu araçlardan yalıtılsın
 5. [[Verim ve güvence 6 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-21c|MOT-VRM-21c]] Linux: tam takım alt süreci ve Windows'a bağlı kod
@@ -29,4 +29,4 @@ yol-haritasi · %90 (953 / 1056 yaprak) · güncellendi 2026-12-07T01:31:03+03:0
 - [[S-0091 Tam takım kırık 2 test düştü (43eaea76)]] (hata)
 - [[S-0096 Gitea kurulum klasörü izinleri daraltılmıyor, serv]] (guvenlik)
 
-Biten / iptal yaprak: 969
+Biten / iptal yaprak: 970

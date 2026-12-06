@@ -11,6 +11,7 @@ Amaç: Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü, GitHub aynası,
 - [x] **1** Makine kimliği [id:: eko-git-1] ^eko-git-1
   - kaynak:: [[F-0073 FAZ 1 Ortak Git altyapısı Gitea sunucusu, sağlayıcı adaptörü]]
   - efor:: sonnet-medium
+  - makine:: ana
   - [x] **1a** `desktop` kimliği [id:: eko-git-1a] ^eko-git-1a
     - kaynak:: [[F-0073 FAZ 1 Ortak Git altyapısı Gitea sunucusu, sağlayıcı adaptörü]]
     - dosyalar:: motor/yolharitasi/ekip.py, tests/test_ekip_sahip.py
@@ -20,6 +21,7 @@ Amaç: Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü, GitHub aynası,
 - [x] **2** Sağlayıcı adaptörü [id:: eko-git-2] [dependsOn:: eko-git-1] ^eko-git-2
   - kaynak:: [[F-0073 FAZ 1 Ortak Git altyapısı Gitea sunucusu, sağlayıcı adaptörü]]
   - efor:: sonnet-medium
+  - makine:: ana
   - [x] **2a** Ortak arayüz [id:: eko-git-2a] [dependsOn:: mot-ekp-5a] ^eko-git-2a
     - kaynak:: [[F-0073 FAZ 1 Ortak Git altyapısı Gitea sunucusu, sağlayıcı adaptörü]]
     - dosyalar:: motor/yolharitasi/saglayici.py, tests/test_saglayici.py
@@ -40,6 +42,7 @@ Amaç: Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü, GitHub aynası,
 - [x] **3** Gitea kurulumu [id:: eko-git-3] [dependsOn:: eko-git-1] ^eko-git-3
   - kaynak:: [[F-0073 FAZ 1 Ortak Git altyapısı Gitea sunucusu, sağlayıcı adaptörü]]
   - efor:: sonnet-medium
+  - makine:: ana
   - [x] **3a** Kurulum betiği (kuru önce) [id:: eko-git-3a] ^eko-git-3a
     - kaynak:: [[F-0073 FAZ 1 Ortak Git altyapısı Gitea sunucusu, sağlayıcı adaptörü]]
     - dosyalar:: araclar/gitea/
@@ -61,6 +64,7 @@ Amaç: Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü, GitHub aynası,
 - [x] **4** Hesap, depo, ayna [id:: eko-git-4] [dependsOn:: eko-git-3] ^eko-git-4
   - kaynak:: [[F-0073 FAZ 1 Ortak Git altyapısı Gitea sunucusu, sağlayıcı adaptörü]]
   - efor:: sonnet-medium
+  - makine:: ana
   - [x] **4a** Hesap ve SSH anahtarları [id:: eko-git-4a] ^eko-git-4a
     - kaynak:: [[F-0073 FAZ 1 Ortak Git altyapısı Gitea sunucusu, sağlayıcı adaptörü]]
     - sade:: kişi hesabı, makine başına anahtar (desktop, laptop), özel depolar
@@ -89,12 +93,14 @@ Amaç: Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü, GitHub aynası,
 - [ ] **5** Ekip kipi genişler [id:: eko-git-5] [dependsOn:: eko-git-2, eko-git-4] ^eko-git-5
   - kaynak:: [[F-0073 FAZ 1 Ortak Git altyapısı Gitea sunucusu, sağlayıcı adaptörü]]
   - efor:: sonnet-medium
-  - [ ] **5a** Makine uygunluğu [id:: eko-git-5a] ^eko-git-5a
+  - makine:: ana
+  - [x] **5a** Makine uygunluğu [id:: eko-git-5a] ^eko-git-5a
     - kaynak:: [[F-0073 FAZ 1 Ortak Git altyapısı Gitea sunucusu, sağlayıcı adaptörü]]
     - dosyalar:: motor/yolharitasi/ekip.py, motor/yolharitasi/sahiplik.py, tests/test_ekip_kos.py
     - efor:: sonnet-medium
     - oncelik:: P1
     - not:: makine dağılımı TASARIM §32 tablosunda; 5a: BILINEN_ALANLAR'a makine ve gerek eklenir (uzak_yuva okuyor, yh dogrula tanımıyor), makine:: üstten miras alınır, §32 dağılımı maddelere makine:: olarak yazılır
+    - kanit:: 39/39 tests.test_ekip_kos + tests.test_ekip_sahip · sahiplik.py: _makine_siniri() ust zinciri okur, engel() makine:: kontrolü ekip kipinde; test_ekip_kos: test_makine_siniri_uye_alamaz; EKO-GIT 1-7 makine:: ana; ruff/mypy 165 dosya temiz
   - [ ] **5b** Sahiplik ve PR Gitea'da [id:: eko-git-5b] [dependsOn:: eko-git-5a] ^eko-git-5b
     - kaynak:: [[F-0073 FAZ 1 Ortak Git altyapısı Gitea sunucusu, sağlayıcı adaptörü]]
     - dosyalar:: motor/yolharitasi/ekip_kos.py, tests/test_ekip_kos.py
@@ -103,6 +109,7 @@ Amaç: Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü, GitHub aynası,
 - [x] **6** Yedek [id:: eko-git-6] [dependsOn:: eko-git-3] ^eko-git-6
   - kaynak:: [[F-0073 FAZ 1 Ortak Git altyapısı Gitea sunucusu, sağlayıcı adaptörü]]
   - efor:: sonnet-medium
+  - makine:: ana
   - [x] **6a** Dump görevi [id:: eko-git-6a] ^eko-git-6a
     - kaynak:: [[F-0073 FAZ 1 Ortak Git altyapısı Gitea sunucusu, sağlayıcı adaptörü]]
     - dosyalar:: araclar/gitea/
@@ -112,6 +119,7 @@ Amaç: Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü, GitHub aynası,
 - [ ] **7** Laptop katılım paketi [id:: eko-git-7] [dependsOn:: eko-git-4, eko-git-5] ^eko-git-7
   - kaynak:: [[F-0073 FAZ 1 Ortak Git altyapısı Gitea sunucusu, sağlayıcı adaptörü]]
   - efor:: sonnet-medium
+  - makine:: ana
   - [ ] **7a** Katılım denetimi [id:: eko-git-7a] ^eko-git-7a
     - kaynak:: [[F-0073 FAZ 1 Ortak Git altyapısı Gitea sunucusu, sağlayıcı adaptörü]]
     - dosyalar:: kur_kullanici.py, motor/yolharitasi/ortam.py, tests/test_kur_kullanici.py
