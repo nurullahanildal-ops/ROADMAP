@@ -11,3 +11,8 @@ kilometre: "[[FAZ 1 Ortak Git altyapısı]]"
   - efor:: sonnet-medium
   - oncelik:: P2
   - sade:: Testler GitHub kotasına bağlı kalmasın, kendi bilgisayarımızdaki Gitea'da koşsun
+  - soru:: Yerel CI için masaüstüne Gitea Actions runner kurulsun mu? Şu an Gitea servisi de kurulu değil (3000 portu kapalı); runner depo kodunu doğrudan bu bilgisayarda çalıştırır; onaylıyor musun?
+  - secenek:: Şimdilik kurma, CI GitHub'da kalsın (depo açık, dakika ücretsiz)
+  - secenek:: Kur: önce Gitea, sonra act_runner (indirme ve kurulum onaylı)
+  - oneri:: Şimdilik kurma, CI GitHub'da kalsın (depo açık, dakika ücretsiz)
+  - karar:: K-0340

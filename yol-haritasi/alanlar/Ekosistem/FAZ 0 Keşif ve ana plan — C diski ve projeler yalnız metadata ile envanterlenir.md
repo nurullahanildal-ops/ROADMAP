@@ -96,3 +96,6 @@ Amaç: C diski ve projeler yalnız metadata ile envanterlenir, projeler yh'ye ba
   - secenek:: Kopyaladım
   - secenek:: Beklet
   - oneri:: Kopyaladım
+- [ ] **19** Çözüm: Tam takım kırık: 4 test düştü (e212fb9e) [id:: eko-ksf-19] ^eko-ksf-19
+  - oncelik:: P0
+  - sorun:: S-0097
