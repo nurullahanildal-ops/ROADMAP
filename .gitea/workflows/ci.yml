@@ -1,0 +1,36 @@
+# Yerel Gitea Actions CI (EKO-GIT-10): GitHub dakika kotasına bağlı değil.
+# Runner: masaüstünde act_runner, host kipi, etiket "windows:host". Python 3.12 ve uv makinede kurulu olmalı.
+# Gitea bu klasörü görünce .github/workflows'u koşmaz; GitHub da bu klasörü okumaz.
+# pull_request tetiklemesi yok: host kipinde depo kodu doğrudan masaüstünde çalışır.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: windows · Python 3.12
+    runs-on: windows
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Testler (unittest)
+        shell: powershell
+        run: py -3.12 -m unittest discover -s tests -t .
+
+      - name: Çalışma ağacı değişmedi
+        shell: powershell
+        run: if (git status --porcelain) { git status --porcelain; exit 1 }
+
+      - name: Lint (ruff)
+        shell: powershell
+        run: uvx ruff check .
+
+      - name: Tip (mypy)
+        shell: powershell
+        run: uvx --python 3.12 mypy motor
