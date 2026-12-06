@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: kisi
 tarih: 2026-12-07
 dugum: eko-git-2b
+uygulandi: 2026-12-07
 ---
 # K-0339 EKO-GIT-2b çağrıları taşımak için sağlayıcı modülüne (motor/yolharitasi/saglayici.py) ek gerekiyor: gh çağrısı, ek git ortamı, uzak adı. Bu dosya maddenin listesinde yok. Yazılabilsin mi?
 

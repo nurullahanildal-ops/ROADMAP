@@ -17,7 +17,7 @@ Amaç: Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü, GitHub aynası,
     - efor:: sonnet-medium
     - oncelik:: P1
     - kanit:: ekip.py: makine_rolu() + EKIP_ANAHTAR/ROLLER eklendi; test_ekip_sahip.py: MakineKimlikTesti 5 test; 24/24 OK
-- [ ] **2** Sağlayıcı adaptörü [id:: eko-git-2] [dependsOn:: eko-git-1] ^eko-git-2
+- [x] **2** Sağlayıcı adaptörü [id:: eko-git-2] [dependsOn:: eko-git-1] ^eko-git-2
   - kaynak:: [[F-0073 FAZ 1 Ortak Git altyapısı Gitea sunucusu, sağlayıcı adaptörü]]
   - efor:: sonnet-medium
   - [x] **2a** Ortak arayüz [id:: eko-git-2a] [dependsOn:: mot-ekp-5a] ^eko-git-2a
@@ -26,9 +26,9 @@ Amaç: Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü, GitHub aynası,
     - efor:: sonnet-medium
     - oncelik:: P1
     - kanit:: test 44/44 tests.test_saglayici (8 yeni) · ruff/mypy temiz · GitSaglayici protokolü, GithubSaglayici, GiteaSaglayici, saglayici_oku, saglayici_olustur, git_calistir eklendi
-  - [ ] **2b** Çağrıları taşı [id:: eko-git-2b] [dependsOn:: eko-git-2a] ^eko-git-2b
+  - [x] **2b** Çağrıları taşı [id:: eko-git-2b] [dependsOn:: eko-git-2a] ^eko-git-2b
     - kaynak:: [[F-0073 FAZ 1 Ortak Git altyapısı Gitea sunucusu, sağlayıcı adaptörü]]
-    - dosyalar:: motor/yolharitasi/depo.py, motor/yolharitasi/ekip.py, motor/yolharitasi/ekip_kos.py, motor/yolharitasi/fikir.py, motor/yolharitasi/koruma.py, motor/yolharitasi/ortam.py, tests/test_saglayici.py
+    - dosyalar:: motor/yolharitasi/depo.py, motor/yolharitasi/ekip.py, motor/yolharitasi/ekip_kos.py, motor/yolharitasi/fikir.py, motor/yolharitasi/koruma.py, motor/yolharitasi/ortam.py, tests/test_saglayici.py, motor/yolharitasi/saglayici.py
     - efor:: sonnet-medium
     - oncelik:: P1
     - soru:: EKO-GIT-2b çağrıları taşımak için sağlayıcı modülüne (motor/yolharitasi/saglayici.py) ek gerekiyor: gh çağrısı, ek git ortamı, uzak adı. Bu dosya maddenin listesinde yok. Yazılabilsin mi?
@@ -36,6 +36,7 @@ Amaç: Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü, GitHub aynası,
     - secenek:: Yalnız listedeki dosyalar: git çağrıları mevcut adaptöre geçsin, gh ve origin ayrı maddeye kalsın
     - oneri:: saglayici.py maddenin dosyalarına eklensin, taşıma tam yapılsın
     - karar:: K-0339
+    - kanit:: 25/25 test_saglayici (1 yeni) · test_ekip_sahip/kos/koruma OK · ruff/mypy 165 dosya temiz · saglayici.py ek_ortam; ekip/ekip_kos/koruma _git() git_calistir'e geçti
 - [x] **3** Gitea kurulumu [id:: eko-git-3] [dependsOn:: eko-git-1] ^eko-git-3
   - kaynak:: [[F-0073 FAZ 1 Ortak Git altyapısı Gitea sunucusu, sağlayıcı adaptörü]]
   - efor:: sonnet-medium

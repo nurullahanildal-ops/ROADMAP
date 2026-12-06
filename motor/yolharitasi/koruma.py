@@ -31,6 +31,7 @@ from typing import Any
 from .ayar import Ayar
 from .bicim import Madde
 from .dosya import gecici_sil
+from .saglayici import git_calistir as _git_calistir
 
 KORUMA_REF = "refs/yh-koruma/"
 NOKTA_SINIRI = 20
@@ -50,14 +51,9 @@ _NEDEN_RE = re.compile(r"^(?:fatal|error):|^nothing (?:added )?to commit|^no cha
 
 
 def _git(kok: Path, *a: str, zaman: int = 60) -> tuple[int, str]:
-    try:
-        r = subprocess.run(["git", *a], cwd=kok, capture_output=True, timeout=zaman)
-    except (OSError, subprocess.SubprocessError) as e:
-        return 1, str(e)
-    cikti = r.stdout.decode("utf-8", errors="replace").strip()
-    uyari = r.stderr.decode("utf-8", errors="replace").strip()
-    if r.returncode != 0:
-        return r.returncode, hata_metni(uyari, cikti)
+    kod, cikti, uyari = _git_calistir(kok, *a, zaman=zaman)
+    if kod != 0:
+        return kod, hata_metni(uyari, cikti)
     return 0, cikti or uyari
 
 

@@ -8,10 +8,8 @@
 from __future__ import annotations
 
 import json
-import os
 import re
 import socket
-import subprocess
 import time
 import uuid
 from dataclasses import dataclass
@@ -19,6 +17,7 @@ from datetime import datetime
 from pathlib import Path
 
 from .hata import YhHata
+from .saglayici import git_calistir as _git_calistir
 
 ONEK = "refs/yh/sahip/"
 UZAK = "origin"
@@ -42,24 +41,17 @@ class Sahiplik:
     sha: str
 
 
+_EK_ORTAM = {
+    "GIT_AUTHOR_NAME": "yh",
+    "GIT_AUTHOR_EMAIL": "yh@localhost",
+    "GIT_COMMITTER_NAME": "yh",
+    "GIT_COMMITTER_EMAIL": "yh@localhost",
+}
+
+
 def _git(kok: Path, *argv: str) -> tuple[int, str, str]:
     # Sahiplik commit'i kişinin git kimliğini taşımaz; taze klonda kimlik ayarı da gerekmez.
-    ortam = {
-        **os.environ,
-        "GIT_TERMINAL_PROMPT": "0",
-        "GIT_AUTHOR_NAME": "yh",
-        "GIT_AUTHOR_EMAIL": "yh@localhost",
-        "GIT_COMMITTER_NAME": "yh",
-        "GIT_COMMITTER_EMAIL": "yh@localhost",
-    }
-    try:
-        r = subprocess.run(
-            ["git", "-C", str(kok), *argv], capture_output=True, text=True, encoding="utf-8", errors="replace",
-            check=False, timeout=GIT_ZAMANI, stdin=subprocess.DEVNULL, env=ortam,
-        )
-    except (OSError, subprocess.TimeoutExpired) as e:
-        return 1, "", str(e)
-    return r.returncode, r.stdout.strip(), r.stderr.strip()
+    return _git_calistir(kok, *argv, zaman=GIT_ZAMANI, ek_ortam=_EK_ORTAM)
 
 
 def _zorunlu(kok: Path, *argv: str) -> str:
