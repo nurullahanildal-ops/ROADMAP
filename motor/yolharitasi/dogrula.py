@@ -48,6 +48,20 @@ def _silinen_dosyalar(ayar: Ayar, h: Harita, uyari: Callable[[str, str], None]) 
             uyari(yer, f"dosyası silinmiş açık madde: {m.kod} ({', '.join(yok)}){ek} (iptal adayı: yh iptal {m.kod} --neden …)")
 
 
+def _cift_karar(ayar: Ayar, hata: Callable[[str, str], None]) -> None:
+    """EKO-KSF-18: iki makine ayrı dalda aynı K numarasını verirse birleşme sonrası iki dosya kalır."""
+    from . import bilgi
+
+    d = bilgi.klasor(ayar, "karar")
+    adlar: dict[str, list[str]] = {}
+    for y in sorted(d.glob("K-*.md")) if d.is_dir() else []:
+        if m := re.match(r"K-\d+", y.name):
+            adlar.setdefault(m[0], []).append(y.name)
+    for kid, dosyalar in adlar.items():
+        if len(dosyalar) > 1:
+            hata(d.name, f"karar numarası iki kez: {kid} ({' · '.join(dosyalar)})")
+
+
 def dogrula(ayar: Ayar, h: Harita | None = None) -> list[Bulgu]:
     h = h or Harita.yukle(ayar)
     b: list[Bulgu] = []
@@ -173,6 +187,7 @@ def dogrula(ayar: Ayar, h: Harita | None = None) -> list[Bulgu]:
 
     for kimlik, yol in h.kopyalar:
         hata(str(yol.relative_to(ayar.harita)).replace("\\", "/"), f"kimlik iki kez: {kimlik}")
+    _cift_karar(ayar, hata)
 
     from . import sahiplik
 

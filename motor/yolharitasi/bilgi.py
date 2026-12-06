@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+import subprocess
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
@@ -39,14 +40,42 @@ def klasor(ayar: Ayar, tur: str) -> Path:
     return (ayar.kok / str(ad)) if ad else ayar.harita / varsayilan
 
 
-def _sonraki(klasor_yolu: Path, onek: str) -> str:
+def _sonraki(klasor_yolu: Path, onek: str, ek_adlar: list[str] | None = None) -> str:
+    adlar = [y.name for y in klasor_yolu.glob(f"{onek}-*.md")] if klasor_yolu.is_dir() else []
     en = 0
-    if klasor_yolu.is_dir():
-        for y in klasor_yolu.glob(f"{onek}-*.md"):
-            m = re.match(rf"{onek}-(\d+)", y.name)
-            if m:
-                en = max(en, int(m.group(1)))
+    for ad in adlar + (ek_adlar or []):
+        m = re.match(rf"{onek}-(\d+)", ad)
+        if m:
+            en = max(en, int(m.group(1)))
     return f"{onek}-{en + 1:04d}"
+
+
+def _dal_dosyalari(kok: Path, klasor_yolu: Path) -> list[str]:
+    """HEAD'e alınmamış `yh/*` ve uzak dallardaki klasör dosya adları (EKO-KSF-18: iki makine aynı K numarasını vermesin).
+
+    Ağa çıkmaz: yalnız son `fetch` ile gelen refler. git yoksa, depo değilse ya da klasör depo dışındaysa boş.
+    """
+    if not klasor_yolu.is_relative_to(kok):
+        return []
+    yol = klasor_yolu.relative_to(kok).as_posix()
+
+    def git(*argv: str) -> list[str]:
+        try:
+            r = subprocess.run(
+                ["git", "-C", str(kok), "-c", "core.quotepath=false", *argv], capture_output=True, text=True,
+                encoding="utf-8", errors="replace", check=False, timeout=30, stdin=subprocess.DEVNULL,
+            )
+        except (OSError, subprocess.TimeoutExpired):
+            return []
+        return r.stdout.splitlines()
+
+    refler = git("for-each-ref", "--no-merged", "HEAD", "--format=%(refname)", "refs/heads", "refs/remotes")
+    return [
+        satir.rsplit("/", 1)[-1]
+        for ref in refler
+        if "/yh/" in ref or ref.startswith("refs/remotes/")
+        for satir in git("ls-tree", "-r", "--name-only", ref, "--", yol)
+    ]
 
 
 def kararlar(ayar: Ayar) -> list[Karar]:
@@ -103,7 +132,7 @@ def karar_yaz(
     soru, cevap, gerekce = (gizlilik.maskele(x, adlar) for x in (soru, cevap, gerekce))
     secenekler = [gizlilik.maskele(x, adlar) for x in secenekler or []]
     d = klasor(ayar, "karar")
-    kid = _sonraki(d, "K")
+    kid = _sonraki(d, "K", _dal_dosyalari(ayar.kok, d))
     on = adlandir.ONAY_RE.match(soru.strip())
     ad = adlandir.karar_adi(kid, soru.strip(), adlandir.madde_basligi(ayar, on[1]) if on else "")
     yol = d / f"{_kimliksiz(ayar, ad)}.md"

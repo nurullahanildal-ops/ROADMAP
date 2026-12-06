@@ -231,10 +231,12 @@ def ana_it(ayar: Ayar) -> str:
         return f"ekip: fetch olmadı, itilmedi: {e[:160]}"
     uzak = f"{ekip.UZAK}/{ana}"
     if _git(kok, "merge-base", "--is-ancestor", uzak, "HEAD", zaman=30)[0] != 0:
-        kod, _, e = _git(kok, "merge", "--quiet", "--no-edit", uzak, zaman=120)
+        kod, c, e = _git(kok, "merge", "--quiet", "--no-edit", uzak, zaman=120)
         if kod != 0:
+            dosyalar = _git(kok, "-c", "core.quotepath=false", "diff", "--name-only", "--diff-filter=U", zaman=30)[1]
             _git(kok, "merge", "--abort", zaman=60)
-            return f"ekip: {uzak} birleşmedi (çakışma), itilmedi: {e[:160]}"
+            ayrinti = ", ".join(dosyalar.splitlines()[:5]) or e or c
+            return f"ekip: {uzak} birleşmedi (çakışma), itilmedi: {ayrinti[:160]}"
     kod, _, e = _git(kok, "push", "--quiet", ekip.UZAK, f"{ana}:{ana}")
     return f"ekip: {ana} itildi" if kod == 0 else f"ekip: {ana} itilemedi: {e[:160]}"
 

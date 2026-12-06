@@ -86,9 +86,10 @@ kilometre: "[[FAZ 0 Keşif ve ana plan]]"
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
   - kanit:: test 342/342 (1 atlandı) dogrula + git modülünü kullanan testler; yh dogrula artık dosyası silinmiş açık maddeyi uyarıyor; dosya: motor/yolharitasi/dogrula.py
-- [ ] **18** Önlem: Laptop dalı main ile çakışınca sürücü boş iletiyle durdu, K-0337 iki karara verilmişti [id:: eko-ksf-18] ^eko-ksf-18
+- [x] **18** Önlem: Laptop dalı main ile çakışınca sürücü boş iletiyle durdu, K-0337 iki karara verilmişti [id:: eko-ksf-18] ^eko-ksf-18
   - oncelik:: P1
   - ders:: Laptop dalı main ile çakışınca sürücü boş iletiyle durdu, K-
   - kaynak:: ders Laptop dalı main ile çakışınca sürücü boş iletiyle durdu, K-
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
+  - kanit:: karar numarası artık alınmamış yh/* ve uzak dallardaki K'leri de sayıyor (bilgi.py); yh dogrula çift K numarasını hata verir; ana_it çakışmada dosyayı yazar (dal_ac 29c952e7'de düzelmişti). Yeni tests/test_karar_no_ksf18.py + test_ekip_kos; bilgi/dogrula/ekip_kos bağlı 893 test OK (1 atlandı); ruff ve mypy motor temiz

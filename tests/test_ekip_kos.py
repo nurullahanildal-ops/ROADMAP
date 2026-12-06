@@ -133,6 +133,17 @@ class EkipKosTesti(EkipKurulum):
         self.assertIn("(çakışma): c.txt; elle çöz", str(h.exception))
         self.assertEqual(git(self.laptop, "status", "--porcelain"), "")  # birleştirme geri alındı
 
+    def test_ana_it_cakismada_dosyayi_soyler(self) -> None:
+        git(self.laptop, "config", "yh.makine", "laptop")
+        (self.laptop / "c.txt").write_text("laptop\n", encoding="utf-8")
+        git(self.laptop, "add", "c.txt")
+        git(self.laptop, "commit", "--quiet", "-m", "laptop işi")
+        git(self.laptop, "push", "--quiet", "origin", "main")
+        (self.kok / "c.txt").write_text("ana\n", encoding="utf-8")
+        git(self.kok, "add", "c.txt")
+        git(self.kok, "commit", "--quiet", "-m", "ana işi")
+        self.assertIn("itilmedi: c.txt", ekip_kos.ana_it(self.ayar))
+
     def test_uye_kirli_agacta_durur(self) -> None:
         (self.laptop / "yarim.txt").write_text("x\n", encoding="utf-8")
         p = kos.sonraki(self.lap)
