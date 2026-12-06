@@ -72,3 +72,7 @@ hafiza = "yol-haritasi/hafiza"
 
 [commit]
 oto = true
+
+[[motor]]
+ad = "Doublepc"
+kok = "../Doublepc"

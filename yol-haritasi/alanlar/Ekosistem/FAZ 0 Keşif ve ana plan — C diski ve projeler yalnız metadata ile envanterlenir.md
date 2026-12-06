@@ -40,15 +40,16 @@ Amaç: C diski ve projeler yalnız metadata ile envanterlenir, projeler yh'ye ba
     - oncelik:: P1
     - dosyalar:: yol-haritasi/rapor/
     - kanit:: dosya: yol-haritasi/rapor/siniflandirma-hedef.md; 2 proje siniflandirildi, C:\VAREZ-SIRKET hedef yapisiyla eslendi; tasima EKO-DSK fazina birakildi
-- [ ] **3** Projeleri bağla [id:: eko-ksf-3] [dependsOn:: eko-ksf-2] ^eko-ksf-3
+- [x] **3** Projeleri bağla [id:: eko-ksf-3] [dependsOn:: eko-ksf-2] ^eko-ksf-3
   - kaynak:: [[F-0072 FAZ 0 Keşif ve ana plan C diski metadata envanteri, proje kaydı]]
   - dosyalar:: .yolharitasi.toml
   - efor:: sonnet-medium
-  - [ ] **3a** Motor kaydı [id:: eko-ksf-3a] ^eko-ksf-3a
+  - [x] **3a** Motor kaydı [id:: eko-ksf-3a] ^eko-ksf-3a
     - kaynak:: [[F-0072 FAZ 0 Keşif ve ana plan C diski metadata envanteri, proje kaydı]]
     - efor:: sonnet-medium
     - oncelik:: P1
     - dosyalar:: .yolharitasi.toml
+    - kanit:: yh proje ekle komutuyla Doublepc [[motor]] olarak .yolharitasi.toml dosyasına eklendi (../Doublepc); yh proje liste Doublepc %77 gösteriyor; 104 test OK
 - [ ] **4** Mevcut planların eşlenmesi [id:: eko-ksf-4] [dependsOn:: eko-ksf-3] ^eko-ksf-4
   - kaynak:: [[F-0072 FAZ 0 Keşif ve ana plan C diski metadata envanteri, proje kaydı]]
   - dosyalar:: docs/TASARIM.md, yol-haritasi/rapor/
