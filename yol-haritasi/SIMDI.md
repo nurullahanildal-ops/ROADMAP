@@ -1,18 +1,18 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %90 (953 / 1057 yaprak) · güncellendi 2026-12-07T01:50:32+03:00
+yol-haritasi · %90 (954 / 1057 yaprak) · güncellendi 2026-12-07T02:11:23+03:00
 
-▶ **[[FAZ 1 Ortak Git altyapısı — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-2b|EKO-GIT-2b]]** Çağrıları taşı · sırada
-  Ekosistem › FAZ 1 Ortak Git altyapısı › 2 › 2b
+▶ **[[FAZ 1 Ortak Git altyapısı 2 — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-10|EKO-GIT-10]]** Gitea Actions runner: CI yerelde koşsun · sırada
+  Ekosistem › FAZ 1 Ortak Git altyapısı (2. parça) › 10
 
 ## Sırada
 
-1. [[FAZ 1 Ortak Git altyapısı — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-2b|EKO-GIT-2b]] Çağrıları taşı
-2. [[FAZ 1 Ortak Git altyapısı 2 — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-10|EKO-GIT-10]] Gitea Actions runner: CI yerelde koşsun
-3. [[Başlangıç hattı 20 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-161|MOT-BAS-161]] Uzak istem sınırı örnek testte 26 bayt payla geçiyor
-4. [[Düzen — her madde yerli yerinde#^mot-dzn-4a|MOT-DZN-4a]] Yeni maddede yer ve sıra denetimi
-5. [[Düzen — her madde yerli yerinde#^mot-dzn-7|MOT-DZN-7]] Çözüm: Tam takım kırık: 2 test düştü (43eaea76)
+1. [[FAZ 1 Ortak Git altyapısı 2 — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-10|EKO-GIT-10]] Gitea Actions runner: CI yerelde koşsun
+2. [[Başlangıç hattı 20 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-161|MOT-BAS-161]] Uzak istem sınırı örnek testte 26 bayt payla geçiyor
+3. [[Düzen — her madde yerli yerinde#^mot-dzn-4a|MOT-DZN-4a]] Yeni maddede yer ve sıra denetimi
+4. [[Düzen — her madde yerli yerinde#^mot-dzn-7|MOT-DZN-7]] Çözüm: Tam takım kırık: 2 test düştü (43eaea76)
+5. [[FAZ 1 Ortak Git altyapısı — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-5a|EKO-GIT-5a]] Makine uygunluğu
 6. [[Verim ve güvence 6 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-21a|MOT-VRM-21a]] Windows: TEMP kısa yol (RUNNER~1) ↔ uzun yol karşılaştırması
 7. [[Verim ve güvence 6 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-21b|MOT-VRM-21b]] Araç testleri koşucudaki kurulu araçlardan yalıtılsın
 8. [[Verim ve güvence 6 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-21c|MOT-VRM-21c]] Linux: tam takım alt süreci ve Windows'a bağlı kod
@@ -29,4 +29,4 @@ yol-haritasi · %90 (953 / 1057 yaprak) · güncellendi 2026-12-07T01:50:32+03:0
 - [[S-0091 Tam takım kırık 2 test düştü (43eaea76)]] (hata)
 - [[S-0096 Gitea kurulum klasörü izinleri daraltılmıyor, serv]] (guvenlik)
 
-Biten / iptal yaprak: 969
+Biten / iptal yaprak: 970
