@@ -1688,6 +1688,19 @@ Kategori `EKO`, FAZ başına bir fikir, bir alan, bir kilometre taşı.
     ile tüm dallar ve etiketler; ardından `refs/yh/*` ayrıca `git push gitea 'refs/yh/*:refs/yh/*'` ile itilir. Force
     push yok; iki tarafta `main` SHA ve toplam ref sayısı eşit olmalı. `origin` değişmez (GitHub'da kalır); Gitea
     `gitea` adıyla ikinci uzak olarak eklenir (`git remote add gitea git@gitea:<kullanici>/yol-haritasi.git`).
+  - **GitHub push aynası (EKO-GIT-4c):** Gitea, her push sonrasında içeriği GitHub'a otomatik iletir; GitHub yedek
+    aynasıdır. Kurulum: GitHub'da `repo` kapsamlı PAT oluşturulur (ince token, `contents:write` + `metadata:read`);
+    Gitea UI → Depo Ayarları → Aynalar → Push Aynası → `https://github.com/<kullanici>/yol-haritasi.git`, kullanıcı
+    adı ve token girilir. Token Gitea veritabanında tutulur, `.git/config`'e ya da ortam değişkenine yazılmaz.
+    Senkronizasyon aralığı 8 saat (ya da el ile "Şimdi Eşitle"). Force push ve dal silme Gitea push aynası
+    tarafından reddedilir (Git sunucu kancası: `update` kancası `--force`'u engeller). Ayna başarısız olursa Gitea
+    UI'da kırmızı rozet çıkar; yerel çalışma etkilenmez. Doğrulama: `git ls-remote origin` ile `git ls-remote gitea`
+    `main` SHA'sı eşit olmalı.
+  - **Origin geçişi (EKO-GIT-4d):** EKO-GIT-4c doğrulandıktan (ayna çalışıyor, SHA eşit) sonra her iki makinede
+    sırayla: `git remote rename origin github` → `git remote rename gitea origin`. Gitea birincil uzak, GitHub
+    yedek ayna olur; klon URL'si değişmez, `~/.ssh/config` host takma adı çözer. `.yolharitasi.toml`'e
+    `[git] saglayici = "gitea"` eklenir. Doğrulama: `git remote -v` → `origin` Gitea SSH URL'si,
+    `github` GitHub HTTPS URL'si; `git ls-remote origin main` Gitea'ya ulaşır.
 - **İki makine:**
   - desktop (rol `ana`): entegrasyon ve ana dal.
   - laptop (rol `uye`): kendi klonu, `yh/<makine>/<id>` dalı ve PR ile çalışır.

@@ -66,6 +66,10 @@ opus = 200000
 sonnet = 200000
 haiku = 200000
 
+[git]
+# Kişi onayıyla 2026-12-06 (EKO-GIT-4d): origin → Gitea, eski GitHub URL'si `github` adıyla kalır.
+saglayici = "gitea"
+
 [tarif]
 test = "py -3.12 -m unittest discover -s tests -t ."
 lint = "uvx ruff check ."

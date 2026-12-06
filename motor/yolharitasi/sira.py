@@ -225,17 +225,36 @@ def plan_dallari(h: Harita, k: Madde) -> list[str]:
     return kodlar or dal_listesi(k)
 
 
+_BASLANGIC_PLANI = "_sira_baslangic_plani"
+_AKTIF_KOD_KAPILAR = "_sira_aktif_kod_kapilar"
+
+
 def baslangic_plani(h: Harita) -> list[str]:
     """Kod başladıysa planlı dallar: bütün projenin (dalsız) hattı onayla kapandı ve planı biliniyor; sonuç kapanmış her
     hattın planı + hat alanları. Kod başlamadıysa, yalnız dal hatları kapandıysa (yarım proje, MOT-BAS-2h) ya da plan
     bilinmiyorsa boş: yeni dal kapısı uygulanmaz."""
+    if _BASLANGIC_PLANI in vars(h):
+        return list(vars(h)[_BASLANGIC_PLANI])
     kapanan = [k for k in h.maddeler.values() if k.deger("kapi") == "kod" and h.etkin(k) == "x"]
     if not any(not dal_listesi(k) and plan_dallari(h, k) for k in kapanan):
+        vars(h)[_BASLANGIC_PLANI] = []
         return []
     plan: list[str] = []
     for k in kapanan:
         plan += [p for p in [*plan_dallari(h, k), (k.alan.kod or "").upper()] if p and p not in plan]
-    return plan
+    vars(h)[_BASLANGIC_PLANI] = plan
+    return list(plan)
+
+
+def _aktif_kod_kapilar(h: Harita) -> list[tuple[Madde, list[str]]]:
+    """Aktif (bitmemiş) `kapi:: kod` maddelerini (madde, dallar) listesi; harita başına önbellekli."""
+    if _AKTIF_KOD_KAPILAR in vars(h):
+        return vars(h)[_AKTIF_KOD_KAPILAR]  # type: ignore[no-any-return]
+    sonuc: list[tuple[Madde, list[str]]] = [
+        (k, dal_listesi(k)) for k in h.maddeler.values() if k.deger("kapi") == "kod" and h.etkin(k) not in BITMIS
+    ]
+    vars(h)[_AKTIF_KOD_KAPILAR] = sonuc
+    return sonuc
 
 
 _KRITIK = "_sira_yarim_kritik"
@@ -272,10 +291,7 @@ def kod_kapisi(h: Harita, m: Madde) -> str | None:
         return f"kod kapısı: onay turu cevapsız ({tur.kod})"
     if kritik := yarim_kritik(h):  # yarım hat (MOT-BAS-26d): açık KRİTİK sorgu bulgusu üstüne kod yazılmaz
         return f"kod kapısı: {kritik}"
-    for k in h.maddeler.values():
-        if k.deger("kapi") != "kod" or h.etkin(k) in BITMIS:
-            continue
-        dallar = dal_listesi(k)
+    for k, dallar in _aktif_kod_kapilar(h):
         if not dalda_mi(h, m, dallar):
             continue
         yer = f"{', '.join(dallar)} dalı " if dallar else ""

@@ -197,3 +197,77 @@ class LimitSorguTest(unittest.TestCase):
         self.assertEqual(o["CLAUDE_CONFIG_DIR"], str(Path("/h/.claude-b")))
         self.assertEqual(o["A"], "1")
         self.assertNotIn("CLAUDE_CONFIG_DIR", saglayici.limit_sorgu_ortami(None, {}))
+
+
+class GitSaglayiciTest(unittest.TestCase):
+    """EKO-GIT-2a: Git sağlayıcı arayüzü."""
+
+    def setUp(self) -> None:
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.kok = Path(self.tmp.name)
+
+    def _toml_yaz(self, icerik: str) -> None:
+        (self.kok / ".yolharitasi.toml").write_text(icerik, encoding="utf-8")
+
+    def test_saglayici_olustur_turler(self) -> None:
+        self.assertIsInstance(saglayici.saglayici_olustur("gitea"), saglayici.GiteaSaglayici)
+        self.assertIsInstance(saglayici.saglayici_olustur("github"), saglayici.GithubSaglayici)
+        self.assertIsInstance(saglayici.saglayici_olustur(""), saglayici.GithubSaglayici)
+        self.assertIsInstance(saglayici.saglayici_olustur("bilinmeyen"), saglayici.GithubSaglayici)
+
+    def test_saglayici_oku_toml(self) -> None:
+        self.assertEqual(saglayici.saglayici_oku(self.kok), "")
+        self._toml_yaz('[git]\nsaglayici = "gitea"\n')
+        self.assertEqual(saglayici.saglayici_oku(self.kok), "gitea")
+        self._toml_yaz('[git]\nsaglayici = "github"\n')
+        self.assertEqual(saglayici.saglayici_oku(self.kok), "github")
+        self._toml_yaz('[proje]\nad = "x"\n')
+        self.assertEqual(saglayici.saglayici_oku(self.kok), "")
+
+    def test_saglayici_oku_bozuk_toml(self) -> None:
+        self._toml_yaz("bozuk [toml")
+        self.assertEqual(saglayici.saglayici_oku(self.kok), "")
+
+    def test_git_calistir_subprocess(self) -> None:
+        with mock.patch("subprocess.run") as mr:
+            mr.return_value = mock.Mock(returncode=0, stdout="cikti\n", stderr="")
+            kod, cikti, hata = saglayici.git_calistir(self.kok, "status")
+        self.assertEqual(kod, 0)
+        self.assertEqual(cikti, "cikti")
+        self.assertEqual(hata, "")
+        args = mr.call_args[0][0]
+        self.assertEqual(args[0], "git")
+        self.assertIn("-C", args)
+        self.assertIn("status", args)
+
+    def test_git_calistir_hata_kodu(self) -> None:
+        with mock.patch("subprocess.run") as mr:
+            mr.return_value = mock.Mock(returncode=1, stdout="", stderr="hata mesajı")
+            kod, _, hata = saglayici.git_calistir(self.kok, "push")
+        self.assertEqual(kod, 1)
+        self.assertEqual(hata, "hata mesajı")
+
+    def test_git_calistir_timeout(self) -> None:
+        import subprocess as _sp
+        with mock.patch("subprocess.run", side_effect=_sp.TimeoutExpired(["git"], 1)):
+            kod, _, hata = saglayici.git_calistir(self.kok, "fetch")
+        self.assertEqual(kod, 1)
+        self.assertIn("zaman", hata)
+
+    def test_git_calistir_ayarsiz_github_gibi(self) -> None:
+        """Ayar yoksa GithubSaglayici (mevcut davranış) devreye girer."""
+        with mock.patch("subprocess.run") as mr:
+            mr.return_value = mock.Mock(returncode=0, stdout="", stderr="")
+            saglayici.git_calistir(self.kok, "log", "--oneline")
+        self.assertTrue(mr.called)
+        env = mr.call_args[1]["env"]
+        self.assertEqual(env.get("GIT_TERMINAL_PROMPT"), "0")
+
+    def test_git_calistir_toml_gitea(self) -> None:
+        self._toml_yaz('[git]\nsaglayici = "gitea"\n')
+        with mock.patch("subprocess.run") as mr:
+            mr.return_value = mock.Mock(returncode=0, stdout="ok", stderr="")
+            kod, cikti, _ = saglayici.git_calistir(self.kok, "remote", "-v")
+        self.assertEqual(kod, 0)
+        self.assertEqual(cikti, "ok")

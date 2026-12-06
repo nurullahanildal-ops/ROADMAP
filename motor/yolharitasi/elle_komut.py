@@ -33,12 +33,29 @@ def _tirnak(yol: str) -> str:
     return "'" + yol.replace("'", "''") + "'"
 
 
+_SKILLS_YOLU = re.compile(r"[/\\]\.claude[/\\]skills[/\\]", re.IGNORECASE)
+
+
+def skills_hedefi_mi(hedef: str | Path) -> bool:
+    """.claude/skills altına yazma hedefi mi?
+
+    Bu hedef için kişiye PS komutu verilmez; ana oturum doğrudan kopyalar (ders EKO-KSF-10).
+    """
+    return bool(_SKILLS_YOLU.search(str(hedef)))
+
+
 def kopyala_komutu(kaynak: str | Path, hedef: str | Path) -> str:
     """Kişiye verilecek PowerShell komutu: hedef klasörü aç, kopyala, varlığını göster.
 
     Tek satır, adımlar `;` ile: soru alanı (`soru::`) tek satırlıktır, çok satırlı komut alandan taşar ve panelde
     görünmez (EKL-KUR-11). Son adım `Test-Path` `True` yazmalı.
+
+    `.claude/skills` hedefi için ValueError: bu yola kişiye komut verilmez, ana oturum kopyalar (EKO-KSF-10).
     """
+    if skills_hedefi_mi(hedef):
+        raise ValueError(
+            f".claude/skills hedefine kişiye komut verilmez; ana oturum kopyalar: {hedef}"
+        )
     k = windows_yolu(kaynak)
     h = windows_yolu(hedef)
     klasor = str(PureWindowsPath(h).parent)

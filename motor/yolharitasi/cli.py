@@ -854,9 +854,9 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
                 print(f"bilinmeyen hedef: {hedef} (desteklenen: git)")
                 return 1
             from .eko import saglik as _eko_saglik
-            s = _eko_saglik.git_saglik()
-            print(_eko_saglik.metin(s))
-            return 0 if s.temiz else 1
+            gs = _eko_saglik.git_saglik()
+            print(_eko_saglik.metin(gs))
+            return 0 if gs.temiz else 1
         from . import envanter as _envanter
         kok = Path(a.dizin) if a.dizin else Path("C:\\")
         sonuc = _envanter.tara(kok)

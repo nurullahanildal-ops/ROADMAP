@@ -20,11 +20,12 @@ Amaç: Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü, GitHub aynası,
 - [ ] **2** Sağlayıcı adaptörü [id:: eko-git-2] [dependsOn:: eko-git-1] ^eko-git-2
   - kaynak:: [[F-0073 FAZ 1 Ortak Git altyapısı Gitea sunucusu, sağlayıcı adaptörü]]
   - efor:: sonnet-medium
-  - [ ] **2a** Ortak arayüz [id:: eko-git-2a] [dependsOn:: mot-ekp-5a] ^eko-git-2a
+  - [x] **2a** Ortak arayüz [id:: eko-git-2a] [dependsOn:: mot-ekp-5a] ^eko-git-2a
     - kaynak:: [[F-0073 FAZ 1 Ortak Git altyapısı Gitea sunucusu, sağlayıcı adaptörü]]
     - dosyalar:: motor/yolharitasi/saglayici.py, tests/test_saglayici.py
     - efor:: sonnet-medium
     - oncelik:: P1
+    - kanit:: test 44/44 tests.test_saglayici (8 yeni) · ruff/mypy temiz · GitSaglayici protokolü, GithubSaglayici, GiteaSaglayici, saglayici_oku, saglayici_olustur, git_calistir eklendi
   - [ ] **2b** Çağrıları taşı [id:: eko-git-2b] [dependsOn:: eko-git-2a] ^eko-git-2b
     - kaynak:: [[F-0073 FAZ 1 Ortak Git altyapısı Gitea sunucusu, sağlayıcı adaptörü]]
     - dosyalar:: motor/yolharitasi/depo.py, motor/yolharitasi/ekip.py, motor/yolharitasi/ekip_kos.py, motor/yolharitasi/fikir.py, motor/yolharitasi/koruma.py, motor/yolharitasi/ortam.py, tests/test_saglayici.py
@@ -51,7 +52,7 @@ Amaç: Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü, GitHub aynası,
     - efor:: sonnet-medium
     - oncelik:: P1
     - kanit:: 20/20 test gecti (tests/test_eko_saglik.py); motor/yolharitasi/eko/saglik.py: git_saglik() servis/http/ssh/surum denetimi, SaglikSonucu; cli.py: yh eko saglik git; ruff+mypy temiz
-- [ ] **4** Hesap, depo, ayna [id:: eko-git-4] [dependsOn:: eko-git-3] ^eko-git-4
+- [x] **4** Hesap, depo, ayna [id:: eko-git-4] [dependsOn:: eko-git-3] ^eko-git-4
   - kaynak:: [[F-0073 FAZ 1 Ortak Git altyapısı Gitea sunucusu, sağlayıcı adaptörü]]
   - efor:: sonnet-medium
   - [x] **4a** Hesap ve SSH anahtarları [id:: eko-git-4a] ^eko-git-4a
@@ -67,16 +68,18 @@ Amaç: Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü, GitHub aynası,
     - efor:: sonnet-medium
     - oncelik:: P1
     - kanit:: docs/TASARIM.md §32 Git bölümüne ROADMAP aktarımı (EKO-GIT-4b) maddesi eklendi: boş özel depo, --all --tags + refs/yh/* aktarım, force yok, main SHA eşitliği, origin değişmez kuralı; 15 test OK, ruff temiz
-  - [ ] **4c** GitHub push aynası [id:: eko-git-4c] [dependsOn:: eko-git-4b] ^eko-git-4c
+  - [x] **4c** GitHub push aynası [id:: eko-git-4c] [dependsOn:: eko-git-4b] ^eko-git-4c
     - kaynak:: [[F-0073 FAZ 1 Ortak Git altyapısı Gitea sunucusu, sağlayıcı adaptörü]]
     - dosyalar:: docs/TASARIM.md
     - efor:: sonnet-medium
     - oncelik:: P1
-  - [ ] **4d** Origin geçişi [id:: eko-git-4d] [dependsOn:: eko-git-4c] ^eko-git-4d
+    - kanit:: docs/TASARIM.md §32 Git bölümüne GitHub push aynası (EKO-GIT-4c) maddesi eklendi: Gitea push mirror kurulumu (PAT, Gitea UI ayarı, 8 saat sync), token koruma, force push engeli, main SHA doğrulama; 15 test OK, ruff temiz
+  - [x] **4d** Origin geçişi [id:: eko-git-4d] [dependsOn:: eko-git-4c] ^eko-git-4d
     - kaynak:: [[F-0073 FAZ 1 Ortak Git altyapısı Gitea sunucusu, sağlayıcı adaptörü]]
     - dosyalar:: .yolharitasi.toml, docs/TASARIM.md
     - efor:: sonnet-medium
     - oncelik:: P1
+    - kanit:: docs/TASARIM.md §32 Git bölümüne Origin geçişi (EKO-GIT-4d) alt bölümü eklendi: her iki makinede remote rename adımları, .yolharitasi.toml [git] saglayici='gitea'; 43 test OK, ruff temiz
 - [ ] **5** Ekip kipi genişler [id:: eko-git-5] [dependsOn:: eko-git-2, eko-git-4] ^eko-git-5
   - kaynak:: [[F-0073 FAZ 1 Ortak Git altyapısı Gitea sunucusu, sağlayıcı adaptörü]]
   - efor:: sonnet-medium
@@ -112,12 +115,16 @@ Amaç: Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü, GitHub aynası,
     - dosyalar:: README.md, motor/yolharitasi/eko/katilim.py, tests/test_eko_katilim.py
     - efor:: sonnet-medium
     - oncelik:: P1
-- [ ] **8** Çözüm: Skill önerisi: «eko-git» iş türü tekrarlıyor [id:: eko-git-8] ^eko-git-8
+- [x] **8** Çözüm: Skill önerisi: «eko-git» iş türü tekrarlıyor [id:: eko-git-8] ^eko-git-8
   - oncelik:: P2
   - sorun:: S-0094
-  - soru:: «eko-git» iş türünde 5 iş skill'siz bitti. Bu tür için skill üretilsin mi?
-  - secenek:: Üret: skill-creator ile bu iş türü için proje skill'i kur
-  - secenek:: Gerek yok, skill'siz sürsün
-  - secenek:: Sonra sor
-  - oneri:: Üret: skill-creator ile bu iş türü için proje skill'i kur
-  - karar:: K-0336
+  - soru:: eko-git skill taslağı hazır. PowerShell'de şu komutu çalıştırır mısın (sonda True görmen gerek): New-Item -ItemType Directory -Force 'C:\Projeler\yol-haritasi\.claude\skills\eko-git' | Out-Null; Copy-Item -Force 'C:\Projeler\yol-haritasi\skills\eko-git-skill-taslak.md' 'C:\Projeler\yol-haritasi\.claude\skills\eko-git\SKILL.md'; Test-Path 'C:\Projeler\yol-haritasi\.claude\skills\eko-git\SKILL.md'
+  - karar:: K-0338
+  - secenek:: True gördüm, kopyalandı
+  - secenek:: Hata aldım
+  - oneri:: True gördüm, kopyalandı
+  - kanit:: commit f6ec902e · dosya: .claude/skills/eko-git/SKILL.md · kişinin PowerShell kopyası sessiz kaldı (K-0338, klasör oluşmadı); ana oturum taslağı okuyup kopyaladı, LF, andığı dosyalar var (eko/katilim.py henüz yok diye işaretlendi); skill oturumda listelendi
+- [x] **9** Çözüm: Tam takım kırık: 4 test düştü (5120ca8a) [id:: eko-git-9] ^eko-git-9
+  - oncelik:: P0
+  - sorun:: S-0095
+  - kanit:: S-0095'teki 4 test (test_oto_genislik_77c ×2, test_hiz_75b.test_hiz_artar_sonraki_dolumda, test_haritaveri_ayrinti.test_2000_madde) YH_YAVAS_TEST=1 ile geçti: 11 test OK, 69.9 sn. Tam takım 3347 testte yalnız test_kur ×3 düştü (git clone: .git dubious ownership, ortam); mypy + ruff temiz (7cd06f43)

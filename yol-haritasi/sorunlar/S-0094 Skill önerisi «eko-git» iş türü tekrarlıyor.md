@@ -3,9 +3,10 @@ tur: sorun
 id: S-0094
 madde: eko-git-4a
 sorun_turu: skill
-durum: acik
+durum: kapali
 tarih: 2026-12-06
 cozum: eko-git-8
+kapanis: 2026-12-06
 ---
 # S-0094 Skill önerisi: «eko-git» iş türü tekrarlıyor
 
