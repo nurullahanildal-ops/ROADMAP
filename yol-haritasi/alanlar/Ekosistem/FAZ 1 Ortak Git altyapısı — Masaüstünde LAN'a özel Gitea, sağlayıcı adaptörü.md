@@ -146,9 +146,8 @@ Amaç: Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü, GitHub aynası,
 - [ ] **11** Çözüm: Skill sağlığı: «eko-git» eşik aştı [id:: eko-git-11] ^eko-git-11
   - oncelik:: P2
   - sorun:: S-0098
-  - soru:: «eko-git» skill'i kullanılan işlerde ortalama 2940351 token, skill'siz işlerin 3,0 katı. Bu skill güncellensin mi?
-  - secenek:: Güncelle: skill-creator eval ile ölç, açıklamayı ve talimatı düzelt
-  - secenek:: Olduğu gibi kalsın
-  - secenek:: Bu projede kullanma
-  - oneri:: Güncelle: skill-creator eval ile ölç, açıklamayı ve talimatı düzelt
-  - karar:: K-0344
+  - soru:: eko-git SKILL.md taslagi hazir (58 satir, eski 90). PowerShell'de su komutu calistirir misin (sonda True gormen gerek): Copy-Item -Force 'C:\Projeler\yol-haritasi\skills\eko-git-skill-taslak.md' 'C:\Projeler\yol-haritasi\.claude\skills\eko-git\SKILL.md'; Test-Path 'C:\Projeler\yol-haritasi\.claude\skills\eko-git\SKILL.md'
+  - karar:: K-0345
+  - secenek:: True gordum, kopyalandi
+  - secenek:: Hata aldim
+  - oneri:: True gordum, kopyalandi
