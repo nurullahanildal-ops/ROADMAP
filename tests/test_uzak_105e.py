@@ -100,9 +100,22 @@ class UzakCli(unittest.TestCase):
     def test_uzak_komut_ust_komutu_ezmez(self):
         from yolharitasi import cli
 
-        a = cli._ayristirici().parse_args(["uzak", "ikinci", "--ad", "x", "--", "py", "-3", "-V"])
+        a = cli._ayristir(["uzak", "ikinci", "--ad", "x", "--", "py", "-3", "-V"])
         self.assertEqual(a.komut, "uzak")
         self.assertEqual(a.uzak_komut, ["py", "-3", "-V"])
+
+    def test_311_uyumu_fazla_arguman_yine_hata(self):
+        """_ayristir 3.11 farkını kapatırken gerçekten fazla argümanı yutmaz (3.11 ve 3.12'de aynı)."""
+        import contextlib
+        import io
+
+        from yolharitasi import cli
+
+        self.assertEqual(cli._ayristir(["kos", "plan", "--serit", "UI-1", "--tavan", "2"]).id, "UI-1")
+        with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+            cli._ayristir(["kos", "plan", "UI-1", "fazla"])
+        with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+            cli._ayristir(["ekip", "liste", "--yok-boyle-secenek"])
 
 
 class UzakUrl(unittest.TestCase):

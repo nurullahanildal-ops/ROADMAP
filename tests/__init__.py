@@ -28,6 +28,14 @@ from yolharitasi.dosya import gecici_sil  # noqa: E402
 
 atexit.register(gecici_sil, os.environ["YH_EV"])
 
+# Çıktı UTF-8: yh ve kur_kullanici.py girişleri stdout'u UTF-8 yapar; testler işlevleri doğrudan çağırınca bu adım
+# atlanıyor ve cp1252 konsolda (GitHub Windows koşucusu) Türkçe print UnicodeEncodeError veriyordu. Önceden hangi
+# testin cli.main çağırdığına göre değişen, sıraya bağlı kırmızı da böylece kalkar.
+for _akis in (sys.stdout, sys.stderr):
+    _rc = getattr(_akis, "reconfigure", None)
+    if _rc is not None:
+        _rc(encoding="utf-8")
+
 os.environ["YH_TARAYICI"] = "0"  # testler gerçek tarayıcı açmaz (MOT-HRT-4a); dışarıdan "1" gelse de ezilir
 os.environ["YH_TAM_TAKIM"] = "0"  # sahte sürücü koşuları arka planda gerçek tam takım doğurmaz (MOT-KOS-92)
 

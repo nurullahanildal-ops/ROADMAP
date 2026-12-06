@@ -912,8 +912,9 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
                 raise YhHata("yh ekip al [sina|birlestir <dal>]")
         elif a.eylem == "liste":
             liste = ekip.liste(ayar.kok)
-            for s in liste:
-                print(f"{s.id.upper()} · makine {s.makine} · {s.zaman} · dal {s.dal}" + (" · bayat" if ekip.bayat(s) else ""))
+            for sp in liste:
+                bayat = " · bayat" if ekip.bayat(sp) else ""
+                print(f"{sp.id.upper()} · makine {sp.makine} · {sp.zaman} · dal {sp.dal}{bayat}")
             if not liste:
                 print("uzakta sahiplik yok")
         elif a.eylem == "baslat":
@@ -935,8 +936,8 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
         else:
             if not a.id:
                 raise YhHata("yh ekip devral <id>")
-            s = ekip.devral(ayar.kok, a.id, a.dal, zorla=a.zorla)
-            print(f"devralındı: {s.id.upper()} · makine {s.makine} · dal {s.dal}")
+            sh = ekip.devral(ayar.kok, a.id, a.dal, zorla=a.zorla)
+            print(f"devralındı: {sh.id.upper()} · makine {sh.makine} · dal {sh.dal}")
     elif a.komut == "ara":
         from . import ara
 
@@ -1741,8 +1742,25 @@ def _guncelle(a: argparse.Namespace) -> int:
     return kod
 
 
+def _ayristir(argv: list[str]) -> argparse.Namespace:
+    """Komut satırını ayrıştırır; Python 3.11 argparse farkını kapatır (3.12 düzeltti).
+
+    3.11'de `nargs='?'` / `'*'` konumlu argüman, seçeneklerden önce boş eşlenir; sonra gelen değer "unrecognized"
+    sayılır. Belgedeki iki biçim böyle kırılıyordu: `yh kos plan --serit <dal>` ve `yh uzak <makine> --ad x -- <komut>`.
+    """
+    p = _ayristirici()
+    a, kalan = p.parse_known_args(argv)
+    if kalan and a.komut == "uzak" and not a.uzak_komut and kalan[0] == "--":
+        a.uzak_komut, kalan = kalan[1:], []
+    elif kalan and a.komut == "kos" and not a.id and len(kalan) == 1 and not kalan[0].startswith("-"):
+        a.id, kalan = kalan[0], []
+    if kalan:
+        p.error(f"unrecognized arguments: {' '.join(kalan)}")
+    return a
+
+
 def calistir(argv: list[str]) -> int:
-    a = _ayristirici().parse_args(argv)
+    a = _ayristir(argv)
     if (ayarsiz := AYARSIZ_KOMUTLAR.get(a.komut)) is not None:
         return ayarsiz(a)
     if a.komut == "surum":

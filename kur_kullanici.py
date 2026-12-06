@@ -13,6 +13,7 @@ import json
 import os
 import re
 import shutil
+import sys
 from collections.abc import Callable
 from pathlib import Path
 from typing import Any
@@ -461,6 +462,11 @@ def ortam_denetle(hesap: Path, kur: bool = False, depo: Path = DEPO, sor: Callab
 
 
 def main(argv: list[str] | None = None) -> int:
+    # Türkçe çıktı cp1252 gibi kod sayfalı konsolda UnicodeEncodeError vermesin (yh cli.main ile aynı).
+    for akis in (sys.stdout, sys.stderr):
+        reconfigure = getattr(akis, "reconfigure", None)
+        if reconfigure is not None:
+            reconfigure(encoding="utf-8")
     p = argparse.ArgumentParser(prog="kur_kullanici.py", description="yh'yi kullanıcı düzeyine (~/.claude) kur.")
     g = p.add_mutually_exclusive_group()
     g.add_argument("--kaldir", action="store_true", help="yh'yi kaldır: kullanıcı klasörü kurulum öncesine döner")

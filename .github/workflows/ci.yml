@@ -1,35 +1,38 @@
-# Her push ve pull request'te testler, ruff ve mypy Windows ile Ubuntu'da çalışır (YAY-HER-1h).
-# Yerel komutlarla aynı: py -3.12 -m unittest discover -s tests -t . · uvx ruff check . · uvx mypy motor
+# main'e push'ta, pull request'te ve elle tetiklemede testler, ruff ve mypy Windows ile Ubuntu'da çalışır (YAY-HER-1h).
+# Yerel komutlarla aynı: py -3.12 -m unittest discover -s tests -t . · uvx ruff check . · uvx --python 3.12 mypy motor
+# Dal push'ları tetiklemez: dal ya PR'la sınanır ya main'e alınınca. Böylece aynı iş iki kez koşmaz.
 name: CI
 
 on:
   push:
+    branches: [main]
   pull_request:
   workflow_dispatch:
 
 permissions:
   contents: read
 
+# main'de her push sonuna kadar koşar (yeni push eskisini iptal etmez); PR'da yalnız son push sınanır.
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   test:
     name: ${{ matrix.os }} · Python ${{ matrix.python }}
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 20
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
         os: [windows-latest, ubuntu-latest]
         python: ["3.11", "3.12"]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           fetch-depth: 0
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: ${{ matrix.python }}
 
