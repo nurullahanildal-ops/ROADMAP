@@ -8,12 +8,17 @@ akışını yürütür. Koşu yoksa:
 - Ana: yalnız harita notları değişmiş ve `SAKIN_SN` boyunca dokunulmamışsa commit'lenir (kişi Obsidian'da yazarken
   araya girilmez); ana dal uzaktan ilerideyse itilir (`ekip_kos.ana_it`, zorlamasız).
 
+`dinle` turu bunu ayrı süreçte başlatır (`arka_baslat`, `yh ekip esitle`): dal sınaması dakikalar sürer, nabız ve
+uzak istek beklemesin. Tur başına en çok bir ekip dalı sınanır; çakışan tur kilitle (`KILIT`) hemen çıkar.
+
 Açma: `[ekip] oto_esitle = true`. Ağaçta harita notu dışında değişiklik varken, birleşme / rebase ortasında, ana
 makine ana dalda değilken dokunulmaz. Force push yok.
 """
 
 from __future__ import annotations
 
+import os
+import subprocess
 import time
 from collections.abc import Callable
 from pathlib import Path
@@ -86,6 +91,12 @@ def _notlari_commitle(ayar: Ayar, kirli: list[str], saat: Callable[[], float]) -
     return f"{ONEK}: harita notları commit'lendi ({len(kirli)} dosya)" if kod == 0 else f"{ONEK}: commit olmadı: {e[:160]}"
 
 
+def _kosu_var(ayar: Ayar) -> bool:
+    from . import ekip_uzak, kos
+
+    return ekip_uzak._kosu(ayar, kos.yasiyor)[0]
+
+
 def _tur(ayar: Ayar, saat: Callable[[], float]) -> list[str]:
     kok, rol, ana = ayar.kok, ekip_kos.rol(ayar.kok), ekip_kos.ana_dal(ayar)
     if _ortada(kok):
@@ -102,7 +113,7 @@ def _tur(ayar: Ayar, saat: Callable[[], float]) -> list[str]:
         satir.append(s)
     if rol != "ana":
         return satir
-    satir += ekip_kos.oto_al(ayar)  # kapalıysa []
+    satir += ekip_kos.oto_al(ayar, en_cok=1, dur=lambda: _kosu_var(ayar))  # kapalıysa []
     kirli = ekip_kos.kirli_yollar(kok)
     if kirli and ekip_kos.yalniz_harita(ayar, kirli) and (s := _notlari_commitle(ayar, kirli, saat)):
         satir.append(s)
@@ -128,3 +139,27 @@ def tur(ayar: Ayar, kosu: bool, saat: Callable[[], float] = time.time) -> list[s
     if satir:
         olay.yaz(ayar.durum_dizini, "ekip_esitle", satirlar=satir[:10])
     return satir
+
+
+def arka_baslat(ayar: Ayar) -> str:
+    """`yh ekip esitle`'yi penceresiz, beklemeden başlatır (dinle görevininkiyle aynı yol). Döner: tek satır not."""
+    from . import ekip_uzak
+
+    komut = [*ekip_uzak.gorev_komutu(ayar.kok)[:-1], "esitle"]  # ... ekip dinle -> ... ekip esitle
+    ek: dict[str, object] = {"start_new_session": True}
+    if os.name == "nt":  # kos.py ile aynı: gizli konsol çocuklara (git) miras kalır, pencere açılmaz
+        ek = {"creationflags": subprocess.CREATE_NEW_PROCESS_GROUP | subprocess.CREATE_NO_WINDOW}
+    try:
+        subprocess.Popen(  # noqa: S603  sabit komut: bu depo yh.py
+            komut, cwd=ayar.kok, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+            close_fds=True, **ek,  # type: ignore[call-overload]
+        )
+    except OSError as e:
+        return f"{ONEK}: başlatılamadı: {e}"[:200]
+    return ""
+
+
+def komut(ayar: Ayar) -> str:
+    """`yh ekip esitle`: tek tur, bu makinede koşu varsa hiçbir şey yapmaz."""
+    satir = tur(ayar, _kosu_var(ayar))
+    return " · ".join(satir) if satir else f"{ONEK}: yapılacak iş yok"

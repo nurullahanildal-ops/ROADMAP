@@ -132,3 +132,37 @@ class EkipOtoAlTesti(EkipAlTesti):
         self.laptop_isi()
         (self.kok / "yarim.txt").write_text("x\n", encoding="utf-8")
         self.assertEqual(self.al(), ([], []))
+
+    def test_sinama_sirasinda_kod_kirlenirse_birlestirmez(self) -> None:
+        self.ac()
+        self.laptop_isi()
+        once = git(self.kok, "rev-parse", "HEAD")
+
+        def calistir(komut: str, dizin: Path) -> tuple[int, str]:
+            (self.kok / "yarim.py").write_text("x = 1\n", encoding="utf-8")  # kişi bu arada kod yazdı
+            return 0, "Ran 3 tests in 0.1s\n\nOK\n"
+
+        with mock.patch("yolharitasi.kos._test_komutu", return_value="py -m unittest"):
+            satirlar = ekip_kos.oto_al(self.ayar, calistir)
+        self.assertIn("ekip al: ağaçta kod değişikliği var, birleştirilmedi", satirlar)
+        self.assertEqual(git(self.kok, "rev-parse", "HEAD"), once)
+        self.assertIn("yarim.py", git(self.kok, "status", "--porcelain"))  # commit'lenmedi
+
+    def test_dur_birlesimden_once_durdurur(self) -> None:
+        self.ac()
+        self.laptop_isi()
+        once = git(self.kok, "rev-parse", "HEAD")
+        with mock.patch("yolharitasi.kos._test_komutu", return_value="py -m unittest"):
+            satirlar = ekip_kos.oto_al(self.ayar, lambda k, d: (0, "Ran 3 tests in 0.1s\n\nOK\n"), dur=lambda: True)
+        self.assertIn("ekip al: durdu (bu makinede koşu başladı)", satirlar)
+        self.assertEqual(git(self.kok, "rev-parse", "HEAD"), once)
+
+    def test_en_cok_bir_dal_sinanir(self) -> None:
+        self.ac()
+        self.laptop_isi()
+        self.laptop_isi()  # ikinci iş birincinin üstünde: iki dal bekler
+        self.assertEqual(len(ekip_kos.dallar(self.ayar)), 2)
+        gorulen: list[Path] = []
+        with mock.patch("yolharitasi.kos._test_komutu", return_value="py -m unittest"):
+            ekip_kos.oto_al(self.ayar, lambda k, d: (gorulen.append(d), (1, "FAILED (failures=1)\n"))[1], en_cok=1)
+        self.assertEqual(len(gorulen), 1)
