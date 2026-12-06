@@ -271,3 +271,12 @@ class GitSaglayiciTest(unittest.TestCase):
             kod, cikti, _ = saglayici.git_calistir(self.kok, "remote", "-v")
         self.assertEqual(kod, 0)
         self.assertEqual(cikti, "ok")
+
+    def test_git_calistir_ek_ortam(self) -> None:
+        with mock.patch("subprocess.run") as mr:
+            mr.return_value = mock.Mock(returncode=0, stdout="", stderr="")
+            saglayici.git_calistir(self.kok, "commit", ek_ortam={"GIT_AUTHOR_NAME": "yh", "GIT_AUTHOR_EMAIL": "yh@localhost"})
+        env = mr.call_args[1]["env"]
+        self.assertEqual(env.get("GIT_AUTHOR_NAME"), "yh")
+        self.assertEqual(env.get("GIT_AUTHOR_EMAIL"), "yh@localhost")
+        self.assertEqual(env.get("GIT_TERMINAL_PROMPT"), "0")

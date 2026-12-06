@@ -322,19 +322,24 @@ GIT_ZAMANI = 60
 class GitSaglayici(Protocol):
     """Git işlemleri için ortak arayüz; `github` ve `gitea` uygulamaları bu protokolü karşılar."""
 
-    def git_calistir(self, kok: Path, *argv: str, zaman: int = GIT_ZAMANI) -> tuple[int, str, str]: ...
+    def git_calistir(
+        self, kok: Path, *argv: str, zaman: int = GIT_ZAMANI, ek_ortam: dict[str, str] | None = None
+    ) -> tuple[int, str, str]: ...
 
 
 class SubprocSaglayici:
     """Subprocess ile git komutu çalıştırır (hem github hem gitea için ortak taban)."""
 
-    def git_calistir(self, kok: Path, *argv: str, zaman: int = GIT_ZAMANI) -> tuple[int, str, str]:
+    def git_calistir(
+        self, kok: Path, *argv: str, zaman: int = GIT_ZAMANI, ek_ortam: dict[str, str] | None = None
+    ) -> tuple[int, str, str]:
+        ortam = {**os.environ, "GIT_TERMINAL_PROMPT": "0", **(ek_ortam or {})}
         try:
             r = subprocess.run(
                 ["git", "-C", str(kok), *argv],
                 capture_output=True, text=True, encoding="utf-8", errors="replace",
                 check=False, timeout=zaman, stdin=subprocess.DEVNULL,
-                env={**os.environ, "GIT_TERMINAL_PROMPT": "0"},
+                env=ortam,
             )
         except subprocess.TimeoutExpired as e:
             return 1, "", f"zaman aşımı: {e}"
@@ -373,9 +378,12 @@ def saglayici_olustur(tur: str) -> SubprocSaglayici:
     return _SAGLAYICI_TURLERI.get(tur, GithubSaglayici)()
 
 
-def git_calistir(kok: Path, *argv: str, zaman: int = GIT_ZAMANI) -> tuple[int, str, str]:
+def git_calistir(
+    kok: Path, *argv: str, zaman: int = GIT_ZAMANI, ek_ortam: dict[str, str] | None = None
+) -> tuple[int, str, str]:
     """`[git] saglayici` ile yapılandırılmış sağlayıcı üzerinden git komutu çalıştırır.
 
     Ayar yoksa `GithubSaglayici` (mevcut davranış) devreye girer; davranış bit bit aynıdır.
+    `ek_ortam` verilirse temel ortama eklenir (örn. commit kimliği için GIT_AUTHOR_NAME).
     """
-    return saglayici_olustur(saglayici_oku(kok)).git_calistir(kok, *argv, zaman=zaman)
+    return saglayici_olustur(saglayici_oku(kok)).git_calistir(kok, *argv, zaman=zaman, ek_ortam=ek_ortam)

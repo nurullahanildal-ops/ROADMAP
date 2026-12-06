@@ -27,6 +27,7 @@ from pathlib import Path
 from . import ekip
 from .ayar import Ayar
 from .hata import YhHata
+from .saglayici import git_calistir as _git_calistir
 
 ANAHTAR = "yh.ekip"
 ROLLER = ("ana", "uye")
@@ -35,14 +36,7 @@ AG_ZAMANI = 120
 
 
 def _git(kok: Path, *argv: str, zaman: int = AG_ZAMANI) -> tuple[int, str, str]:
-    try:
-        r = subprocess.run(
-            ["git", "-C", str(kok), *argv], capture_output=True, text=True, encoding="utf-8", errors="replace",
-            stdin=subprocess.DEVNULL, timeout=zaman, check=False,
-        )
-    except subprocess.TimeoutExpired:
-        return 124, "", f"git {argv[0]} {zaman} sn'de bitmedi"
-    return r.returncode, r.stdout.strip(), r.stderr.strip()
+    return _git_calistir(kok, *argv, zaman=zaman)
 
 
 def rol(kok: Path) -> str:
