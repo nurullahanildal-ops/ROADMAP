@@ -206,12 +206,15 @@ def dal_ac(ayar: Ayar, id_: str) -> str:
         raise YhHata(f"ekip: {dal} dalı açılamadı: {e[:200]}")
     if taban_ici:
         return f"ekip: dal {dal} ← {uzak}" + (_geri_al(kok) if sakli else "")
-    kod, _, e = _git(kok, "merge", "--quiet", "--no-edit", uzak, zaman=120)
+    kod, c, e = _git(kok, "merge", "--quiet", "--no-edit", uzak, zaman=120)
     if kod != 0:
+        # Çakışan dosyalar stdout'a düşer; stderr çoğu kez boş (laptop 2026-12-06: "(çakışma): ; elle çöz").
+        dosyalar = _git(kok, "-c", "core.quotepath=false", "diff", "--name-only", "--diff-filter=U", zaman=30)[1]
         _git(kok, "merge", "--abort", zaman=60)
         if sakli:
             _geri_al(kok)
-        raise YhHata(f"ekip: {uzak} önceki işin üstüne birleşmedi (çakışma): {e[:160]}; elle çöz")
+        ayrinti = ", ".join(dosyalar.splitlines()[:5]) or e or c
+        raise YhHata(f"ekip: {uzak} önceki işin üstüne birleşmedi (çakışma): {ayrinti[:200]}; elle çöz")
     return f"ekip: dal {dal} ← önceki iş + {uzak}" + (_geri_al(kok) if sakli else "")
 
 

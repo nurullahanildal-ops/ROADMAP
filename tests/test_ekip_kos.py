@@ -13,6 +13,7 @@ from tests.ornek import KasaTesti
 from yolharitasi import ekip, ekip_kos, islem, kos
 from yolharitasi.ayar import Ayar, yukle
 from yolharitasi.harita import Harita
+from yolharitasi.hata import YhHata
 
 
 def git(kok: Path, *argv: str) -> str:
@@ -115,6 +116,22 @@ class EkipKosTesti(EkipKurulum):
         kod = paket_kodu(kos.sonraki(self.lap))
         self.assertEqual(ekip_kos.kapat(self.lap, kod.lower(), kod, "deneme", " "), [f"ekip: {kod} döndü, sahiplik bırakıldı"])
         self.assertNotIn(kod.lower(), self.sahipler())
+
+    def test_dal_ac_cakismada_dosyayi_soyler(self) -> None:
+        """Laptop 2026-12-06: önceki iş origin/main ile çakışınca ileti "(çakışma): ; elle çöz" boş kalıyordu."""
+        git(self.laptop, "switch", "--quiet", "-c", "yh/laptop/eski")
+        (self.laptop / "c.txt").write_text("laptop\n", encoding="utf-8")
+        git(self.laptop, "add", "c.txt")
+        git(self.laptop, "commit", "--quiet", "-m", "laptop işi")
+        (self.kok / "c.txt").write_text("ana\n", encoding="utf-8")
+        git(self.kok, "add", "c.txt")
+        git(self.kok, "commit", "--quiet", "-m", "ana işi")
+        git(self.kok, "push", "--quiet", "origin", "main")
+        git(self.laptop, "fetch", "--quiet", "origin")
+        with self.assertRaises(YhHata) as h:
+            ekip_kos.dal_ac(self.lap, "yeni-1")
+        self.assertIn("(çakışma): c.txt; elle çöz", str(h.exception))
+        self.assertEqual(git(self.laptop, "status", "--porcelain"), "")  # birleştirme geri alındı
 
     def test_uye_kirli_agacta_durur(self) -> None:
         (self.laptop / "yarim.txt").write_text("x\n", encoding="utf-8")
