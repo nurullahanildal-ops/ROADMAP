@@ -1694,6 +1694,11 @@ Kategori `EKO`, FAZ başına bir fikir, bir alan, bir kilometre taşı.
     tarafından reddedilir (Git sunucu kancası: `update` kancası `--force`'u engeller). Ayna başarısız olursa Gitea
     UI'da kırmızı rozet çıkar; yerel çalışma etkilenmez. Doğrulama: `git ls-remote origin` ile `git ls-remote gitea`
     `main` SHA'sı eşit olmalı.
+  - **Origin geçişi (EKO-GIT-4d):** EKO-GIT-4c doğrulandıktan (ayna çalışıyor, SHA eşit) sonra her iki makinede
+    sırayla: `git remote rename origin github` → `git remote rename gitea origin`. Gitea birincil uzak, GitHub
+    yedek ayna olur; klon URL'si değişmez, `~/.ssh/config` host takma adı çözer. `.yolharitasi.toml`'e
+    `[git] saglayici = "gitea"` eklenir. Doğrulama: `git remote -v` → `origin` Gitea SSH URL'si,
+    `github` GitHub HTTPS URL'si; `git ls-remote origin main` Gitea'ya ulaşır.
 - **İki makine:**
   - desktop (rol `ana`): entegrasyon ve ana dal.
   - laptop (rol `uye`): kendi klonu, `yh/<makine>/<id>` dalı ve PR ile çalışır.

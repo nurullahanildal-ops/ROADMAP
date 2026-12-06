@@ -51,7 +51,7 @@ Amaç: Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü, GitHub aynası,
     - efor:: sonnet-medium
     - oncelik:: P1
     - kanit:: 20/20 test gecti (tests/test_eko_saglik.py); motor/yolharitasi/eko/saglik.py: git_saglik() servis/http/ssh/surum denetimi, SaglikSonucu; cli.py: yh eko saglik git; ruff+mypy temiz
-- [ ] **4** Hesap, depo, ayna [id:: eko-git-4] [dependsOn:: eko-git-3] ^eko-git-4
+- [x] **4** Hesap, depo, ayna [id:: eko-git-4] [dependsOn:: eko-git-3] ^eko-git-4
   - kaynak:: [[F-0073 FAZ 1 Ortak Git altyapısı Gitea sunucusu, sağlayıcı adaptörü]]
   - efor:: sonnet-medium
   - [x] **4a** Hesap ve SSH anahtarları [id:: eko-git-4a] ^eko-git-4a
@@ -73,11 +73,12 @@ Amaç: Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü, GitHub aynası,
     - efor:: sonnet-medium
     - oncelik:: P1
     - kanit:: docs/TASARIM.md §32 Git bölümüne GitHub push aynası (EKO-GIT-4c) maddesi eklendi: Gitea push mirror kurulumu (PAT, Gitea UI ayarı, 8 saat sync), token koruma, force push engeli, main SHA doğrulama; 15 test OK, ruff temiz
-  - [ ] **4d** Origin geçişi [id:: eko-git-4d] [dependsOn:: eko-git-4c] ^eko-git-4d
+  - [x] **4d** Origin geçişi [id:: eko-git-4d] [dependsOn:: eko-git-4c] ^eko-git-4d
     - kaynak:: [[F-0073 FAZ 1 Ortak Git altyapısı Gitea sunucusu, sağlayıcı adaptörü]]
     - dosyalar:: .yolharitasi.toml, docs/TASARIM.md
     - efor:: sonnet-medium
     - oncelik:: P1
+    - kanit:: docs/TASARIM.md §32 Git bölümüne Origin geçişi (EKO-GIT-4d) alt bölümü eklendi: her iki makinede remote rename adımları, .yolharitasi.toml [git] saglayici='gitea'; 43 test OK, ruff temiz
 - [ ] **5** Ekip kipi genişler [id:: eko-git-5] [dependsOn:: eko-git-2, eko-git-4] ^eko-git-5
   - kaynak:: [[F-0073 FAZ 1 Ortak Git altyapısı Gitea sunucusu, sağlayıcı adaptörü]]
   - efor:: sonnet-medium
