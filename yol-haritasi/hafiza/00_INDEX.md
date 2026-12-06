@@ -104,3 +104,6 @@
 - [[Python 3.11 argparse opsiyonel konumlu seçenekten sonra gelirse u]] — 3.11'de 'yh kos plan --serit UI-1' ve 'yh uzak m --ad x -- komut' SystemExit 2 (
 - [[Testte cp1252 çıktı Türkçe print UnicodeEncodeError, sıraya]] — GitHub Windows koşucusunda (cp1252) kur_kullanici testleri UnicodeEncodeError 'c
 - [[yh ekle, laptop'un main'e alınmamış dalındaki madde kodunu y]] — yh ekle FAZ 1'e EKO-GIT-9 verdi; EKO-GIT-9 laptop dalında (yh/laptop/eko-git-9) 
+- [[Laptop dalı main ile çakışınca sürücü boş iletiyle durdu, K-]] — Laptop koşusu 'DUR ekip: origin/main önceki işin üstüne birleşmedi (çakışma): ; 
+- [[İki makinede aynı anda devret aynı ders önlem maddelerini ay]] — Masaüstü ve laptop 00:27'de devret edince ikisi de EKO-KSF-12..15'i ayrı ayrı ek
+- [[Kişi kararı kodu silince ona bağlı açık madde ve sorun açık]] — S-0081 / MOT-KOS-118 [!] iki gün 'senden bekleyen' olarak her devrette yazıldı; 

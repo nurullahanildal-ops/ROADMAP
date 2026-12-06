@@ -51,21 +51,43 @@ kilometre: "[[FAZ 0 Keşif ve ana plan]]"
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
   - kanit:: test 324/324; dosya: motor/yolharitasi/ci.py; dosya: tests/test_ci_kirmizi.py
-- [ ] **13** Önlem: Python 3.11 argparse: '?'/'*' konumlu seçenekten sonra gelirse unrecognized [id:: eko-ksf-13] ^eko-ksf-13
+- [x] **13** Önlem: Python 3.11 argparse: '?'/'*' konumlu seçenekten sonra gelirse unrecognized [id:: eko-ksf-13] ^eko-ksf-13
   - oncelik:: P1
   - ders:: Python 3.11 argparse opsiyonel konumlu seçenekten sonra gelirse u
   - kaynak:: ders Python 3.11 argparse opsiyonel konumlu seçenekten sonra gelirse u
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
-- [ ] **14** Önlem: Testte cp1252 çıktı: Türkçe print UnicodeEncodeError, sıraya bağlı kırmızı [id:: eko-ksf-14] ^eko-ksf-14
+  - kanit:: cli._Ayristirici: 3.11'de seçenekten sonraki '?'/'*' konumlu bütün alt komutlarda ayrışır (kos/uzak özel yaması kalktı). Yeni tests/test_argparse_311.py tüm alt komutları tarar; test_argparse_311 + test_uzak_105e 26 OK (py 3.11 ve 3.12); cli kullanan 27 test modülü py 3.11 433 OK; ruff ve mypy (3.11, 3.12) temiz
+- [x] **14** Önlem: Testte cp1252 çıktı: Türkçe print UnicodeEncodeError, sıraya bağlı kırmızı [id:: eko-ksf-14] ^eko-ksf-14
   - oncelik:: P1
   - ders:: Testte cp1252 çıktı Türkçe print UnicodeEncodeError, sıraya
   - kaynak:: ders Testte cp1252 çıktı Türkçe print UnicodeEncodeError, sıraya
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
-- [ ] **15** Önlem: yh ekle, laptop'un main'e alınmamış dalındaki madde kodunu yeniden verdi [id:: eko-ksf-15] ^eko-ksf-15
+  - kanit:: kur.py, birlesim_surucu.py, tekrar_kos.py main'de stdout/stderr UTF-8; eski kur.py --help cp1252'de UnicodeEncodeError verdi (yinelendi), yeni tests/test_cp1252_giris.py 2 test OK; bağlı 51 test OK; ruff temiz, mypy motor temiz (165 dosya)
+- [x] **15** Önlem: yh ekle, laptop'un main'e alınmamış dalındaki madde kodunu yeniden verdi [id:: eko-ksf-15] ^eko-ksf-15
   - oncelik:: P1
   - ders:: yh ekle, laptop'un main'e alınmamış dalındaki madde kodunu y
   - kaynak:: ders yh ekle, laptop'un main'e alınmamış dalındaki madde kodunu y
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium
+  - kanit:: kullanilmis_kimlikler artık HEAD'e alınmamış yh/* dallarındaki kodları da sayıyor (islem.py _dal_kimlikleri, ağsız). Yeni tests/test_kimlik_dal_ksf15.py (2 test) + test_islem 26 OK; ice/yarim/tasi bağlı testler 230 OK (4 atlandı); ruff ve mypy temiz
+- [x] **16** Önlem: İki makinede aynı anda devret aynı ders önlem maddelerini aynı kodlarla iki kez açtı [id:: eko-ksf-16] ^eko-ksf-16
+  - oncelik:: P1
+  - ders:: İki makinede aynı anda devret aynı ders önlem maddelerini ay
+  - kaynak:: ders İki makinede aynı anda devret aynı ders önlem maddelerini ay
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium
+  - kanit:: hazirla.dersleri_planla ekip üyesinde (yh.ekip=uye) ders maddesi açmaz; test_ders_maddesini_ekip_uyesi_acmaz_ana_acar; hazirla'ya bağlı 8 test dosyası 84 test OK; ruff ve mypy motor temiz
+- [ ] **17** Önlem: Kişi kararı kodu silince ona bağlı açık madde ve sorun açık kaldı [id:: eko-ksf-17] ^eko-ksf-17
+  - oncelik:: P1
+  - ders:: Kişi kararı kodu silince ona bağlı açık madde ve sorun açık
+  - kaynak:: ders Kişi kararı kodu silince ona bağlı açık madde ve sorun açık
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium
+- [ ] **18** Önlem: Laptop dalı main ile çakışınca sürücü boş iletiyle durdu, K-0337 iki karara verilmişti [id:: eko-ksf-18] ^eko-ksf-18
+  - oncelik:: P1
+  - ders:: Laptop dalı main ile çakışınca sürücü boş iletiyle durdu, K-
+  - kaynak:: ders Laptop dalı main ile çakışınca sürücü boş iletiyle durdu, K-
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium

@@ -30,8 +30,25 @@ def _otomatik(a: argparse.Namespace) -> bool:
     return bool(getattr(a, "otomatik", False)) or os.environ.get("YH_OTOMATIK") == "1"
 
 
+class _Ayristirici(argparse.ArgumentParser):
+    """Python 3.11 argparse farkını bütün alt komutlarda kapatır (3.12 düzeltti; alt ayrıştırıcılar sınıfı devralır).
+
+    3.11 `nargs='?'` / `'*'` konumluyu seçeneklerden önce boş eşler; sonra gelen değer "unrecognized" olur.
+    Önde hâlâ seçenek varken boş eşleşen konumlular ertelenir.
+    """
+
+    if sys.version_info < (3, 12):
+
+        def _match_arguments_partial(self, actions, arg_strings_pattern):  # type: ignore[no-untyped-def]
+            sayilar = super()._match_arguments_partial(actions, arg_strings_pattern)
+            if "O" in arg_strings_pattern:
+                while sayilar and sayilar[-1] == 0 and actions[len(sayilar) - 1].nargs in ("?", "*"):
+                    sayilar.pop()
+            return sayilar
+
+
 def _ayristirici() -> argparse.ArgumentParser:
-    p = argparse.ArgumentParser(prog="yh", description="yol haritası motoru")
+    p = _Ayristirici(prog="yh", description="yol haritası motoru")
     p.add_argument("--kok", help="proje kökü (.yolharitasi.toml olan klasör)")
     p.add_argument("--surum", action="version", version=__version__)
     alt = p.add_subparsers(dest="komut", required=True)
@@ -1747,20 +1764,8 @@ def _guncelle(a: argparse.Namespace) -> int:
 
 
 def _ayristir(argv: list[str]) -> argparse.Namespace:
-    """Komut satırını ayrıştırır; Python 3.11 argparse farkını kapatır (3.12 düzeltti).
-
-    3.11'de `nargs='?'` / `'*'` konumlu argüman, seçeneklerden önce boş eşlenir; sonra gelen değer "unrecognized"
-    sayılır. Belgedeki iki biçim böyle kırılıyordu: `yh kos plan --serit <dal>` ve `yh uzak <makine> --ad x -- <komut>`.
-    """
-    p = _ayristirici()
-    a, kalan = p.parse_known_args(argv)
-    if kalan and a.komut == "uzak" and not a.uzak_komut and kalan[0] == "--":
-        a.uzak_komut, kalan = kalan[1:], []
-    elif kalan and a.komut == "kos" and not a.id and len(kalan) == 1 and not kalan[0].startswith("-"):
-        a.id, kalan = kalan[0], []
-    if kalan:
-        p.error(f"unrecognized arguments: {' '.join(kalan)}")
-    return a
+    """Komut satırını ayrıştırır; Python 3.11 farkını `_Ayristirici` kapatır."""
+    return _ayristirici().parse_args(argv)
 
 
 def calistir(argv: list[str]) -> int:

@@ -192,6 +192,10 @@ def birlestir(ata: str, biz: str, onlar: str, kip: str = "uretilen") -> tuple[st
 
 
 def main(argv: list[str]) -> int:
+    for akis in (sys.stdout, sys.stderr):  # cp1252 konsolda Türkçe print UnicodeEncodeError vermesin
+        reconfigure = getattr(akis, "reconfigure", None)
+        if reconfigure is not None:
+            reconfigure(encoding="utf-8")
     if len(argv) != 4 or argv[0] not in KIPLER:
         print("kullanım: birlesim_surucu.py uretilen|not %O %A %B", file=sys.stderr)
         return 2

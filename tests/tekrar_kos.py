@@ -37,6 +37,10 @@ def bir_kos(no: int, cikti: Path) -> tuple[bool, list[str], float]:
 
 
 def main(argv: list[str]) -> int:
+    for akis in (sys.stdout, sys.stderr):  # cp1252 konsolda Türkçe print UnicodeEncodeError vermesin
+        reconfigure = getattr(akis, "reconfigure", None)
+        if reconfigure is not None:
+            reconfigure(encoding="utf-8")
     n = int(argv[1]) if len(argv) > 1 else 23
     cikti = Path(argv[2]) if len(argv) > 2 else Path(tempfile.mkdtemp(prefix="yh-tekrar-kos-"))
     cikti.mkdir(parents=True, exist_ok=True)
