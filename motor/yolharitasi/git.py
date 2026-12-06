@@ -54,6 +54,17 @@ def kapsa(kok: Path, argv: tuple[str, ...]) -> tuple[list[str], str]:
     return yeni, on if alt == "status" else ""
 
 
+def silinmis(kok: Path, yollar: set[str]) -> set[str]:
+    """Verilen proje yollarından diskte olmayan ve geçmişte bir commit'in sildiği / taşıdığı olanlar.
+    Hiç var olmamış yol (maddenin yazacağı yeni dosya) sayılmaz."""
+    yok = {y for y in yollar if not (kok / y).exists()}
+    if not yok or shutil.which("git") is None:
+        return set()
+    argv = ["-c", "core.quotepath=off", "log", "--no-renames", "--diff-filter=D", "--name-only", "--relative"]
+    cikti = _calistir(kok, [*argv, "--pretty=format:", "--", *sorted(yok)])
+    return yok & set((cikti or "").splitlines())
+
+
 def _git(kok: Path, *argv: str) -> str | None:
     if shutil.which("git") is None:
         return None

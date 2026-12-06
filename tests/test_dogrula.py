@@ -51,6 +51,36 @@ class DogrulaTesti(KasaTesti):
         ):
             self.assertIn(parca, h)
 
+    def test_dosyasi_silinen_acik_madde_uyarilir(self) -> None:
+        """EKO-KSF-17: silinen dosyaya bağlı açık madde uyarılır; henüz yazılmamış dosya sayılmaz."""
+
+        def git(*a: str) -> None:
+            ayar = ["-c", "user.name=t", "-c", "user.email=t@t", "-c", "commit.gpgsign=false"]
+            subprocess.run(["git", "-C", str(self.ayar.kok), *ayar, *a], check=True, capture_output=True)
+
+        git("init", "-q")
+        eski = self.ayar.kok / "eski_yuva.py"
+        eski.write_text("x = 1\n", encoding="utf-8")
+        git("add", "eski_yuva.py")
+        git("commit", "-qm", "ekle")
+        self.not_yaz(
+            "alanlar/UI-UX/Silme.md",
+            '---\ntur: alan\nkod: UI-SIL\nkategori: "[[UI-UX]]"\n---\n# Silme\n\n'
+            "- [ ] **1** bağlı [id:: ui-sil-1] ^ui-sil-1\n  - dosyalar:: eski_yuva.py\n"
+            "- [ ] **2** yeni dosya [id:: ui-sil-2] ^ui-sil-2\n  - dosyalar:: yeni_dosya.py\n"
+            "- [-] **3** iptal [id:: ui-sil-3] ^ui-sil-3\n  - dosyalar:: eski_yuva.py\n",
+        )
+
+        def uyarilar() -> list[str]:
+            return [b.mesaj for b in dogrula(self.ayar) if b.mesaj.startswith("dosyası silinmiş")]
+
+        self.assertEqual(uyarilar(), [])
+        git("rm", "-q", "eski_yuva.py")
+        git("commit", "-qm", "sil")
+        u = uyarilar()
+        self.assertEqual(len(u), 1, u)
+        self.assertIn("UI-SIL-1 (eski_yuva.py)", u[0])
+
     def test_buyuk_not_siniri_tek_kok_istisnasi(self) -> None:
         """K-0055: 8 KB üstü not, tek kök maddeliyse uyarı yok; iki kök maddeliyse var."""
         baslik = '---\ntur: alan\nkod: UI-BYK\nkategori: "[[UI-UX]]"\n---\n# Büyük\n\n'

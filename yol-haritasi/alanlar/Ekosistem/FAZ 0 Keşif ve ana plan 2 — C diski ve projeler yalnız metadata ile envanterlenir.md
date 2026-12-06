@@ -79,12 +79,13 @@ kilometre: "[[FAZ 0 Keşif ve ana plan]]"
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
   - kanit:: hazirla.dersleri_planla ekip üyesinde (yh.ekip=uye) ders maddesi açmaz; test_ders_maddesini_ekip_uyesi_acmaz_ana_acar; hazirla'ya bağlı 8 test dosyası 84 test OK; ruff ve mypy motor temiz
-- [ ] **17** Önlem: Kişi kararı kodu silince ona bağlı açık madde ve sorun açık kaldı [id:: eko-ksf-17] ^eko-ksf-17
+- [x] **17** Önlem: Kişi kararı kodu silince ona bağlı açık madde ve sorun açık kaldı [id:: eko-ksf-17] ^eko-ksf-17
   - oncelik:: P1
   - ders:: Kişi kararı kodu silince ona bağlı açık madde ve sorun açık
   - kaynak:: ders Kişi kararı kodu silince ona bağlı açık madde ve sorun açık
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
+  - kanit:: test 342/342 (1 atlandı) dogrula + git modülünü kullanan testler; yh dogrula artık dosyası silinmiş açık maddeyi uyarıyor; dosya: motor/yolharitasi/dogrula.py
 - [ ] **18** Önlem: Laptop dalı main ile çakışınca sürücü boş iletiyle durdu, K-0337 iki karara verilmişti [id:: eko-ksf-18] ^eko-ksf-18
   - oncelik:: P1
   - ders:: Laptop dalı main ile çakışınca sürücü boş iletiyle durdu, K-

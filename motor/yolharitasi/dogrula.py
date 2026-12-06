@@ -3,9 +3,10 @@
 from __future__ import annotations
 
 import re
+from collections.abc import Callable
 from dataclasses import dataclass
 
-from . import BICIM, bolunme, olay, sadesatir
+from . import BICIM, bolunme, git, olay, sadesatir, sira
 from .ayar import Ayar
 from .bicim import ALAN_SATIRI_RE, BILINEN_ALANLAR, BITMIS, KUTULAR, Madde, ikinci_bag_coz, link_adi
 from .harita import Harita
@@ -33,6 +34,18 @@ def _tasindi(m: Madde) -> bool:
             return True
         x = x.ust
     return False
+
+
+def _silinen_dosyalar(ayar: Ayar, h: Harita, uyari: Callable[[str, str], None]) -> None:
+    """EKO-KSF-17: silme kararı sonrası dosyası kalmayan açık madde (ve açık sorunu) iptal adayıdır."""
+    acik = {m.id: (m, sira.dosyalar(m)) for m in h.maddeler.values() if m.yaprak and m.kutu not in BITMIS}
+    silinen = git.silinmis(ayar.kok, {y for _, ds in acik.values() for y in ds})
+    for m, ds in acik.values():
+        if yok := [y for y in ds if y in silinen]:
+            sorunlar = [s.id.upper() for s in h.sorunlar.values() if s.madde == m.id and s.durum == "acik"]
+            ek = f" · açık sorun: {', '.join(sorunlar)}" if sorunlar else ""
+            yer = str(m.alan.yol.relative_to(ayar.harita)).replace("\\", "/")
+            uyari(yer, f"dosyası silinmiş açık madde: {m.kod} ({', '.join(yok)}){ek} (iptal adayı: yh iptal {m.kod} --neden …)")
 
 
 def dogrula(ayar: Ayar, h: Harita | None = None) -> list[Bulgu]:
@@ -195,6 +208,7 @@ def dogrula(ayar: Ayar, h: Harita | None = None) -> list[Bulgu]:
             uyari(".yolharitasi.toml", f"alan ana dala bağlı değil: {k} (yh anadal oner)")
         for dk, ak in anadal.fazla(ayar, h):
             uyari(".yolharitasi.toml", f"ana dal {dk}: haritada olmayan alan {ak}")
+    _silinen_dosyalar(ayar, h, uyari)
     if sade_eksik:
         uyari("harita", f"sade:: eksik {sade_eksik} açık madde (yh sade eksik; yh sade yaz <ID> \"düz cümle\")")
     from . import geribag
