@@ -4,7 +4,7 @@ Kendi başına bir Claude skill'i: yol haritası skill'i ve motoru. Amaç: kişi
 kaybolmuşken ona yol göstermek. Doğru plan, doğru analiz, doğru soru; dosya düzeni, projenin ana haritası, kişi uyurken ilerleyen
 plan; benzerlerini bularak mimariye yardım, araştırmayla fikir geliştirme, büyük yarım projelerde token tasarrufu. Tasarımın tek
 kaynağı `docs/TASARIM.md`; tamamı okunmaz, işin gerektirdiği bölüm (§) okunur. Motor kodu belli bir projeye bağlanmaz.
-Depo açık yayınlanmaz: öteki proje adı, e-posta, ev yolu depoda bulunabilir (`[gizlilik] serbest`, kişi kararı 2026-12-04).
+Depo açık (GitHub, 2026-12-06, K-0337): öteki proje adı, e-posta, ev yolu depoda bulunabilir (`[gizlilik] serbest`, K-0292); gizli anahtar, token, şifre asla commit edilmez.
 
 - **Dil:** belgeler ve kullanıcıya görünen metin Türkçe, düz ve kısa.
 - **Python:** yalnız standart kitaplık, 3.11+. Çalıştırma: `py -3.12 -m yolharitasi …` (`motor/` PYTHONPATH'te). Venv yok: bu

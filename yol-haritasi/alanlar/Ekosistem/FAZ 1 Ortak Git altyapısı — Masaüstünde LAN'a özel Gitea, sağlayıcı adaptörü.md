@@ -119,11 +119,11 @@ Amaç: Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü, GitHub aynası,
   - oncelik:: P2
   - sorun:: S-0094
   - soru:: eko-git skill taslağı hazır. PowerShell'de şu komutu çalıştırır mısın (sonda True görmen gerek): New-Item -ItemType Directory -Force 'C:\Projeler\yol-haritasi\.claude\skills\eko-git' | Out-Null; Copy-Item -Force 'C:\Projeler\yol-haritasi\skills\eko-git-skill-taslak.md' 'C:\Projeler\yol-haritasi\.claude\skills\eko-git\SKILL.md'; Test-Path 'C:\Projeler\yol-haritasi\.claude\skills\eko-git\SKILL.md'
-  - karar:: K-0337
+  - karar:: K-0338
   - secenek:: True gördüm, kopyalandı
   - secenek:: Hata aldım
   - oneri:: True gördüm, kopyalandı
-  - kanit:: commit f6ec902e · dosya: .claude/skills/eko-git/SKILL.md · kişinin PowerShell kopyası sessiz kaldı (K-0337, klasör oluşmadı); ana oturum taslağı okuyup kopyaladı, LF, andığı dosyalar var (eko/katilim.py henüz yok diye işaretlendi); skill oturumda listelendi
+  - kanit:: commit f6ec902e · dosya: .claude/skills/eko-git/SKILL.md · kişinin PowerShell kopyası sessiz kaldı (K-0338, klasör oluşmadı); ana oturum taslağı okuyup kopyaladı, LF, andığı dosyalar var (eko/katilim.py henüz yok diye işaretlendi); skill oturumda listelendi
 - [x] **9** Çözüm: Tam takım kırık: 4 test düştü (5120ca8a) [id:: eko-git-9] ^eko-git-9
   - oncelik:: P0
   - sorun:: S-0095

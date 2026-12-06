@@ -22,3 +22,28 @@ efor: sonnet-medium
     - efor:: sonnet-medium
     - oncelik:: P3
     - kanit:: soruyas.bekleyenler/hatirlatma/toplam_metni; kanca açılışında 2 günden eski soru satırı (bağlam + görünen), kos.rapor_yaz başlığında toplam bekleme + en eski; tests/test_soru_hatirlat_20b.py 5 test + test_soru_yas, test_kanca, test_kos: 216 test OK; ruff ve mypy temiz
+- [ ] **21** CI yeşil: takım GitHub koşucularında geçsin [id:: mot-vrm-21] ^mot-vrm-21
+  - kabul:: GitHub Actions'ta 4 işin hepsi yeşil (ubuntu+windows × 3.11+3.12); kanıt run linki. 2026-12-06 run 47679257327: ubuntu 15, windows-3.12 24 kırmızı; yerelde (Windows tr, 3.11 cp1252 + 3.12) 3354 OK
+  - efor:: sonnet-medium
+  - oncelik:: P1
+  - sade:: Testler yalnız bizim bilgisayarda değil, GitHub'ın temiz makinelerinde de geçsin
+  - [ ] **21a** Windows: TEMP kısa yol (RUNNER~1) ↔ uzun yol karşılaştırması [id:: mot-vrm-21a] ^mot-vrm-21a
+    - kabul:: test_cizim, test_depo, test_dogrula, test_fikir, test_hat, test_son_skill, test_test_secimi_92 (uzun liste) koşucuda geçer: yollar resolve() ile ya da kısa adı açılmış TEMP ile karşılaştırılır; yerelde TEMP=C:/PROGRA~1 benzeri kısa yolla sınanır
+    - efor:: sonnet-medium
+    - oncelik:: P1
+    - sade:: Aynı klasörün kısa ve uzun adı testte farklı sayılmasın
+  - [ ] **21b** Araç testleri koşucudaki kurulu araçlardan yalıtılsın [id:: mot-vrm-21b] ^mot-vrm-21b
+    - kabul:: test_arac, test_arac_zincir, test_proje_yonlendir, test_kanit_commit_19, test_yh_soru_uctan_uca, test_gizlilik(klasör kökü) koşucuda geçer: PATH / kurulu eklenti / ev dizini sahtelenir, gerçek makineye bakılmaz
+    - efor:: sonnet-medium
+    - oncelik:: P1
+    - sade:: Araç testleri makinede ne kurulu olduğuna göre değişmesin
+  - [ ] **21c** Linux: tam takım alt süreci ve Windows'a bağlı kod [id:: mot-vrm-21c] ^mot-vrm-21c
+    - kabul:: ubuntu'da test_tam_takim_agac_122, test_tam_takim_uzak, test_temp_artik_159, test_test_secimi_92 ('tam takım bitmedi'), test_ekip_uzak (WindowsPath NotImplementedError), test_esdongu_71c (madde yok) geçer
+    - efor:: sonnet-medium
+    - oncelik:: P1
+    - sade:: Linux'ta da arka plan test koşusu bitsin, Windows'a özgü kod çökmesin
+  - [ ] **21d** Linux: kur_kullanici hesap 'eski' sayımı [id:: mot-vrm-21d] ^mot-vrm-21d
+    - kabul:: ubuntu'da test_kur_hesap (2) ve test_kur_yazma_kancasi geçer: kurulumdan hemen sonra '0 eksik, 0 eski' (koşucuda 8 eski çıkıyor; python3 ↔ py yer tutucu ya da satır sonu farkı şüphesi)
+    - efor:: sonnet-medium
+    - oncelik:: P1
+    - sade:: Linux'ta yeni kurulan dosyalar yanlışlıkla eski sayılmasın

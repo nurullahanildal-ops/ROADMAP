@@ -3,7 +3,7 @@
 - Tarih: 2026-12-06
 
 ## Belirti
-EKO-GIT-8: kişiye verilen New-Item/Copy-Item komutu hiçbir şey yazmadı, .claude/skills/eko-git oluşmadı (K-0337); eko-ksf'de de kopyayı ana oturum yaptı (K-0334)
+EKO-GIT-8: kişiye verilen New-Item/Copy-Item komutu hiçbir şey yazmadı, .claude/skills/eko-git oluşmadı (K-0338); eko-ksf'de de kopyayı ana oturum yaptı (K-0334)
 
 ## Sebep
 İşçi korunan .claude/skills yoluna yazamıyor; uzun tek satır komut panel cevabında kesiliyor ve kişi çıktısız sonucu doğrulayamıyor

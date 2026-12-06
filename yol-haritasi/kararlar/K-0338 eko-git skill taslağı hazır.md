@@ -1,13 +1,13 @@
 ---
 tur: karar
-id: K-0337
+id: K-0338
 kapsam: madde
 kaynak: kisi
 tarih: 2026-12-06
 dugum: eko-git-8
 uygulandi: 2026-12-06
 ---
-# K-0337 eko-git skill taslağı hazır. PowerShell'de şu komutu çalıştırır mısın (sonda True görmen gerek): New-Item -ItemType Directory -Force 'C:\Projeler\yol-haritasi\.claude\skills\eko-git' | Out-Null; Copy-Item -Force 'C:\Projeler\yol-haritasi\skills\eko-git-skill-taslak.md' 'C:\Projeler\yol-haritasi\.claude\skills\eko-git\SKILL.md'; Test-Path 'C:\Projeler\yol-haritasi\.claude\skills\eko-git\SKILL.md'
+# K-0338 eko-git skill taslağı hazır. PowerShell'de şu komutu çalıştırır mısın (sonda True görmen gerek): New-Item -ItemType Directory -Force 'C:\Projeler\yol-haritasi\.claude\skills\eko-git' | Out-Null; Copy-Item -Force 'C:\Projeler\yol-haritasi\skills\eko-git-skill-taslak.md' 'C:\Projeler\yol-haritasi\.claude\skills\eko-git\SKILL.md'; Test-Path 'C:\Projeler\yol-haritasi\.claude\skills\eko-git\SKILL.md'
 
 - Soru: eko-git skill taslağı hazır. PowerShell'de şu komutu çalıştırır mısın (sonda True görmen gerek): New-Item -ItemType Directory -Force 'C:\Projeler\yol-haritasi\.claude\skills\eko-git' | Out-Null; Copy-Item -Force 'C:\Projeler\yol-haritasi\skills\eko-git-skill-taslak.md' 'C:\Projeler\yol-haritasi\.claude\skills\eko-git\SKILL.md'; Test-Path 'C:\Projeler\yol-haritasi\.claude\skills\eko-git\SKILL.md'
 - Cevap: Hiç bir şey yazmadı (panelden, 2026-12-06)
