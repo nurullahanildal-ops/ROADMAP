@@ -22,8 +22,10 @@ kilometre: "[[FAZ 1 Ortak Git altyapısı]]"
   - dosyalar:: motor/yolharitasi/saglayici.py,motor/yolharitasi/ekip_kos.py,tests/test_saglayici.py
   - sade:: Gitea ve GitHub PR kodu tek sağlayıcı dosyasında toplanır
   - bulundu:: eko-git-5b
+  - oncelik:: P3
 - [ ] **13** Gerçek Gitea'da ref yarışı ve PR denemesi [id:: eko-git-13] ^eko-git-13
   - efor:: sonnet-medium
   - dosyalar:: docs/TASARIM.md
   - sade:: Kurulu Gitea'da iki makineyle sahiplik yarışı ve PR açma denenir
   - bulundu:: eko-git-5b
+  - oncelik:: P3

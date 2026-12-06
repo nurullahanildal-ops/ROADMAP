@@ -461,6 +461,32 @@ def ortam_denetle(hesap: Path, kur: bool = False, depo: Path = DEPO, sor: Callab
     return metin
 
 
+def katilim_denetle(
+    kur: bool = False, istendi: bool = False, depo: Path = DEPO, sor: Callable[[str], bool] = _sor
+) -> str:
+    """EKO-GIT-7a: laptop katılım adımları. Önce salt okunur denetim; `kur` ise eksikler tek tek sorulur.
+
+    `istendi` (--katilim) yoksa yalnız üye klonda çalışır; ayarsız klonda `kur` önce sorar, ana makinede sormaz.
+    """
+    import sys
+
+    sys.path.insert(0, str(depo / "motor"))
+    from yolharitasi import ortam
+
+    if not istendi:
+        rol = ortam.ekip_rolu(depo)
+        if rol != "uye" and not (kur and not rol and sor("Bu makine ikinci (laptop, üye) makine olarak katılacak mı?")):
+            return ""
+    bulgular = ortam.katilim_denetle(depo)
+    metin = ortam.metin(bulgular)
+    print(f"laptop katılımı ({depo}):")
+    print(metin)
+    if kur:
+        for s in ortam.kur(bulgular, sor):
+            print(s)
+    return metin
+
+
 def main(argv: list[str] | None = None) -> int:
     # Türkçe çıktı cp1252 gibi kod sayfalı konsolda UnicodeEncodeError vermesin (yh cli.main ile aynı).
     for akis in (sys.stdout, sys.stderr):
@@ -477,11 +503,15 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--evet", action="store_true", help="--kaldir için onay sorma")
     p.add_argument("--ortam", action="store_true", help="yalnız makine denetimi: git, Python, uv, gh, Claude Code, eklenti")
     p.add_argument("--eksikleri-kur", action="store_true", help="ortam eksiklerini tek tek sorarak kur (MOT-EKP-8)")
+    p.add_argument(
+        "--katilim", action="store_true", help="laptop katılım denetimi: Gitea SSH, yh.makine, ekip kipi (EKO-GIT-7a)"
+    )
     a = p.parse_args(argv)
-    if a.ortam or a.eksikleri_kur:
+    if a.ortam or a.eksikleri_kur or a.katilim:
         hesaplar = [Path(d).expanduser() for d in a.hesap] or [Path.home() / ".claude"]
         for hd in hesaplar:
             ortam_denetle(hd, kur=a.eksikleri_kur)
+        katilim_denetle(kur=a.eksikleri_kur, istendi=a.katilim)
         return 0
     if a.kaldir:
         if not (a.evet or _sor("yh kullanıcı düzeyinden (~/.claude) kaldırılsın mı?")):

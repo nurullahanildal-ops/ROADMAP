@@ -107,7 +107,7 @@ Amaç: Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü, GitHub aynası,
     - efor:: sonnet-medium
     - oncelik:: P1
     - kanit:: test 100/100 tests.test_ekip_al/esit/kos/uzak/gorunum, test_kos_ekip_bekle, test_saglayici · ruff/mypy temiz · dosya: motor/yolharitasi/ekip_kos.py · üye PR'ı ve yh ekip al PR listesi Gitea REST (sahte yerel sunucuyla), sahip/istek ref yarışı çıplak depoyla; gerçek Gitea sınanmadı (kişi kuracak), nabız ref'i yarış testinde yok (makine başına tek yazar)
-    - bulunan:: 0/1
+    - bulunan:: 0/2
 - [x] **6** Yedek [id:: eko-git-6] [dependsOn:: eko-git-3] ^eko-git-6
   - kaynak:: [[F-0073 FAZ 1 Ortak Git altyapısı Gitea sunucusu, sağlayıcı adaptörü]]
   - efor:: sonnet-medium
@@ -122,11 +122,12 @@ Amaç: Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü, GitHub aynası,
   - kaynak:: [[F-0073 FAZ 1 Ortak Git altyapısı Gitea sunucusu, sağlayıcı adaptörü]]
   - efor:: sonnet-medium
   - makine:: ana
-  - [ ] **7a** Katılım denetimi [id:: eko-git-7a] ^eko-git-7a
+  - [x] **7a** Katılım denetimi [id:: eko-git-7a] ^eko-git-7a
     - kaynak:: [[F-0073 FAZ 1 Ortak Git altyapısı Gitea sunucusu, sağlayıcı adaptörü]]
     - dosyalar:: kur_kullanici.py, motor/yolharitasi/ortam.py, tests/test_kur_kullanici.py
     - efor:: sonnet-medium
     - oncelik:: P1
+    - kanit:: test 15/15 tests/test_kur_kullanici.py tests/test_ortam.py · kur_kullanici etkilenen 101/101 · dosya: motor/yolharitasi/ortam.py kur_kullanici.py · ruff/mypy temiz · ana makinede --katilim salt okunur koştu · gerçek laptop katılımı ve gerçek Gitea SSH denenmedi: kişi kuracak
   - [ ] **7b** Katılım devir kartı şablonu [id:: eko-git-7b] [dependsOn:: eko-git-7a] ^eko-git-7b
     - kaynak:: [[F-0073 FAZ 1 Ortak Git altyapısı Gitea sunucusu, sağlayıcı adaptörü]]
     - dosyalar:: README.md, motor/yolharitasi/eko/katilim.py, tests/test_eko_katilim.py
