@@ -3,9 +3,10 @@ tur: sorun
 id: S-0095
 madde: eko-git-4b
 sorun_turu: hata
-durum: acik
+durum: kapali
 tarih: 2026-12-06
 cozum: eko-git-9
+kapanis: 2026-12-06
 ---
 # S-0095 Tam takım kırık: 4 test düştü (5120ca8a)
 

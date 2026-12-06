@@ -121,6 +121,7 @@ Amaç: Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü, GitHub aynası,
   - secenek:: Sonra sor
   - oneri:: Üret: skill-creator ile bu iş türü için proje skill'i kur
   - karar:: K-0336
-- [/] **9** Çözüm: Tam takım kırık: 4 test düştü (5120ca8a) [id:: eko-git-9] ^eko-git-9
+- [x] **9** Çözüm: Tam takım kırık: 4 test düştü (5120ca8a) [id:: eko-git-9] ^eko-git-9
   - oncelik:: P0
   - sorun:: S-0095
+  - kanit:: S-0095'teki 4 test (test_oto_genislik_77c ×2, test_hiz_75b.test_hiz_artar_sonraki_dolumda, test_haritaveri_ayrinti.test_2000_madde) YH_YAVAS_TEST=1 ile geçti: 11 test OK, 69.9 sn. Tam takım 3347 testte yalnız test_kur ×3 düştü (git clone: .git dubious ownership, ortam); mypy + ruff temiz (7cd06f43)
