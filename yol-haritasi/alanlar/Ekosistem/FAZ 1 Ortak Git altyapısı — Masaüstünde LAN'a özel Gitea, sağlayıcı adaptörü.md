@@ -26,11 +26,15 @@ Amaç: Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü, GitHub aynası,
     - efor:: sonnet-medium
     - oncelik:: P1
     - kanit:: test 44/44 tests.test_saglayici (8 yeni) · ruff/mypy temiz · GitSaglayici protokolü, GithubSaglayici, GiteaSaglayici, saglayici_oku, saglayici_olustur, git_calistir eklendi
-  - [ ] **2b** Çağrıları taşı [id:: eko-git-2b] [dependsOn:: eko-git-2a] ^eko-git-2b
+  - [?] **2b** Çağrıları taşı [id:: eko-git-2b] [dependsOn:: eko-git-2a] ^eko-git-2b
     - kaynak:: [[F-0073 FAZ 1 Ortak Git altyapısı Gitea sunucusu, sağlayıcı adaptörü]]
     - dosyalar:: motor/yolharitasi/depo.py, motor/yolharitasi/ekip.py, motor/yolharitasi/ekip_kos.py, motor/yolharitasi/fikir.py, motor/yolharitasi/koruma.py, motor/yolharitasi/ortam.py, tests/test_saglayici.py
     - efor:: sonnet-medium
     - oncelik:: P1
+    - soru:: EKO-GIT-2b çağrıları taşımak için sağlayıcı modülüne (motor/yolharitasi/saglayici.py) ek gerekiyor: gh çağrısı, ek git ortamı, uzak adı. Bu dosya maddenin listesinde yok. Yazılabilsin mi?
+    - secenek:: saglayici.py maddenin dosyalarına eklensin, taşıma tam yapılsın
+    - secenek:: Yalnız listedeki dosyalar: git çağrıları mevcut adaptöre geçsin, gh ve origin ayrı maddeye kalsın
+    - oneri:: saglayici.py maddenin dosyalarına eklensin, taşıma tam yapılsın
 - [x] **3** Gitea kurulumu [id:: eko-git-3] [dependsOn:: eko-git-1] ^eko-git-3
   - kaynak:: [[F-0073 FAZ 1 Ortak Git altyapısı Gitea sunucusu, sağlayıcı adaptörü]]
   - efor:: sonnet-medium
@@ -94,14 +98,15 @@ Amaç: Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü, GitHub aynası,
     - dosyalar:: motor/yolharitasi/ekip_kos.py, tests/test_ekip_kos.py
     - efor:: sonnet-medium
     - oncelik:: P1
-- [ ] **6** Yedek [id:: eko-git-6] [dependsOn:: eko-git-3] ^eko-git-6
+- [x] **6** Yedek [id:: eko-git-6] [dependsOn:: eko-git-3] ^eko-git-6
   - kaynak:: [[F-0073 FAZ 1 Ortak Git altyapısı Gitea sunucusu, sağlayıcı adaptörü]]
   - efor:: sonnet-medium
-  - [ ] **6a** Dump görevi [id:: eko-git-6a] ^eko-git-6a
+  - [x] **6a** Dump görevi [id:: eko-git-6a] ^eko-git-6a
     - kaynak:: [[F-0073 FAZ 1 Ortak Git altyapısı Gitea sunucusu, sağlayıcı adaptörü]]
     - dosyalar:: araclar/gitea/
     - efor:: sonnet-medium
     - oncelik:: P1
+    - kanit:: test 37/37 tests/test_gitea_dump.py tests/test_gitea_kur.py tests/test_gitea_duvar.py · dosya: araclar/gitea/dump.ps1 · PS ParseFile 0 hata, kuru mod koştu · ruff/mypy temiz · gerçek görev kaydı ve gerçek dump yapılmadı: kişi kuracak (dump.ps1 -Kur)
 - [ ] **7** Laptop katılım paketi [id:: eko-git-7] [dependsOn:: eko-git-4, eko-git-5] ^eko-git-7
   - kaynak:: [[F-0073 FAZ 1 Ortak Git altyapısı Gitea sunucusu, sağlayıcı adaptörü]]
   - efor:: sonnet-medium
