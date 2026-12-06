@@ -3,9 +3,10 @@ tur: sorun
 id: S-0096
 madde: eko-git-6a
 sorun_turu: guvenlik
-durum: acik
+durum: kapali
 tarih: 2026-12-07
 ciddiyet: orta
+kapanis: 2026-12-07
 ---
 # S-0096 Gitea kurulum klasörü izinleri daraltılmıyor, servis LocalSystem
 
