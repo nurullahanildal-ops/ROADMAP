@@ -3,7 +3,7 @@ tur: kilometre
 sira: 2
 kapi: sirali
 dogrulama: py -3 yh.py eko saglik git
-ilerleme: 16/21
+ilerleme: 17/21
 ---
 # FAZ 1 Ortak Git altyapısı
 

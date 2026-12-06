@@ -118,7 +118,7 @@ Amaç: Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü, GitHub aynası,
     - efor:: sonnet-medium
     - oncelik:: P1
     - kanit:: test 37/37 tests/test_gitea_dump.py tests/test_gitea_kur.py tests/test_gitea_duvar.py · dosya: araclar/gitea/dump.ps1 · PS ParseFile 0 hata, kuru mod koştu · ruff/mypy temiz · gerçek görev kaydı ve gerçek dump yapılmadı: kişi kuracak (dump.ps1 -Kur)
-- [ ] **7** Laptop katılım paketi [id:: eko-git-7] [dependsOn:: eko-git-4, eko-git-5] ^eko-git-7
+- [x] **7** Laptop katılım paketi [id:: eko-git-7] [dependsOn:: eko-git-4, eko-git-5] ^eko-git-7
   - kaynak:: [[F-0073 FAZ 1 Ortak Git altyapısı Gitea sunucusu, sağlayıcı adaptörü]]
   - efor:: sonnet-medium
   - makine:: ana
@@ -128,11 +128,12 @@ Amaç: Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü, GitHub aynası,
     - efor:: sonnet-medium
     - oncelik:: P1
     - kanit:: test 15/15 tests/test_kur_kullanici.py tests/test_ortam.py · kur_kullanici etkilenen 101/101 · dosya: motor/yolharitasi/ortam.py kur_kullanici.py · ruff/mypy temiz · ana makinede --katilim salt okunur koştu · gerçek laptop katılımı ve gerçek Gitea SSH denenmedi: kişi kuracak
-  - [ ] **7b** Katılım devir kartı şablonu [id:: eko-git-7b] [dependsOn:: eko-git-7a] ^eko-git-7b
+  - [x] **7b** Katılım devir kartı şablonu [id:: eko-git-7b] [dependsOn:: eko-git-7a] ^eko-git-7b
     - kaynak:: [[F-0073 FAZ 1 Ortak Git altyapısı Gitea sunucusu, sağlayıcı adaptörü]]
     - dosyalar:: README.md, motor/yolharitasi/eko/katilim.py, tests/test_eko_katilim.py
     - efor:: sonnet-medium
     - oncelik:: P1
+    - kanit:: test 5/5 tests/test_eko_katilim.py · etkilenen testlerle 178 test OK (3 atlandı) · ruff/mypy temiz · dosya: motor/yolharitasi/eko/katilim.py · şablon yalnız Python işlevi, CLI yok; gerçek değerli kart EKO-KTL-1b, laptop kurulumunu kişi yapacak
 - [x] **8** Çözüm: Skill önerisi: «eko-git» iş türü tekrarlıyor [id:: eko-git-8] ^eko-git-8
   - oncelik:: P2
   - sorun:: S-0094
