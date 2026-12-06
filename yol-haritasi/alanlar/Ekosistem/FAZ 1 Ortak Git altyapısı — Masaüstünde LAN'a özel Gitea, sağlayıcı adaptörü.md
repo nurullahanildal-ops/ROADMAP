@@ -39,11 +39,12 @@ Amaç: Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü, GitHub aynası,
     - efor:: sonnet-medium
     - oncelik:: P1
     - kanit:: 13/13 test gecti; araclar/gitea/kur.ps1: kuru mod varsayilan, -Kur ile gercek kurulum; sabit surum+SHA256, C:\VAREZ-SIRKET\80-SERVIS\gitea\, app.ini SQLite/3000/2222/kayit-kapali, sc.exe delayed-auto
-  - [ ] **3b** Güvenlik duvarı [id:: eko-git-3b] [dependsOn:: eko-git-3a] ^eko-git-3b
+  - [x] **3b** Güvenlik duvarı [id:: eko-git-3b] [dependsOn:: eko-git-3a] ^eko-git-3b
     - kaynak:: [[F-0073 FAZ 1 Ortak Git altyapısı Gitea sunucusu, sağlayıcı adaptörü]]
     - dosyalar:: araclar/gitea/
     - efor:: opus-high
     - oncelik:: P1
+    - kanit:: 16/16 test gecti (tests/test_gitea_duvar.py). araclar/gitea/guvenlik-duvari.ps1: gelen TCP 3000/2222 yalniz 10.77.0.2 + yerel/loopback (New-NetFirewallRule RemoteAddress dar kapsam), Windows default-deny'e dayanir (acik Block yok: Block Allow'u yener, izinli kaynagi keserdi), mevcut genis izin kurali taramasi+uyari (Get-NetFirewallPortFilter), -Kaldir ile geri alma; kuru mod varsayilan, -Kur onayli; port yonlendirme yok. PS 5.1 ParseFile OK (ASCII, LF).
   - [ ] **3c** Kur ve sağlık [id:: eko-git-3c] [dependsOn:: eko-git-3b] ^eko-git-3c
     - kaynak:: [[F-0073 FAZ 1 Ortak Git altyapısı Gitea sunucusu, sağlayıcı adaptörü]]
     - dosyalar:: motor/yolharitasi/eko/saglik.py, motor/yolharitasi/cli.py, tests/test_eko_saglik.py

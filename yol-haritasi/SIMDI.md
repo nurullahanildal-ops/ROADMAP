@@ -1,7 +1,7 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %89 (933 / 1041 yaprak) · güncellendi 2026-12-06T03:08:29+03:00
+yol-haritasi · %89 (934 / 1041 yaprak) · güncellendi 2026-12-06T03:18:08+03:00
 
 ▶ **[[Düzen — her madde yerli yerinde#^mot-dzn-7|MOT-DZN-7]]** Çözüm: Tam takım kırık: 2 test düştü (43eaea76) · sırada
   Motor › Düzen — her madde yerli yerinde › 7
@@ -9,7 +9,7 @@ yol-haritasi · %89 (933 / 1041 yaprak) · güncellendi 2026-12-06T03:08:29+03:0
 ## Sırada
 
 1. [[Düzen — her madde yerli yerinde#^mot-dzn-7|MOT-DZN-7]] Çözüm: Tam takım kırık: 2 test düştü (43eaea76)
-2. [[FAZ 1 Ortak Git altyapısı — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-3b|EKO-GIT-3b]] Güvenlik duvarı
+2. [[FAZ 1 Ortak Git altyapısı — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-3c|EKO-GIT-3c]] Kur ve sağlık
 3. [[FAZ 1 Ortak Git altyapısı — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-2a|EKO-GIT-2a]] Ortak arayüz
 4. [[Düzen — her madde yerli yerinde#^mot-dzn-2c|MOT-DZN-2c]] Motor ekleme ön koşulu
 5. [[Plan yürütücü 23 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-119c|MOT-KOS-119c]] Gerçek laptopta tek uzak tam takım denemesi (ana oturum, ssh)
@@ -30,4 +30,4 @@ yol-haritasi · %89 (933 / 1041 yaprak) · güncellendi 2026-12-06T03:08:29+03:0
 - [[S-0088 yh kos teşhis (bağımlılık) MOT-KOS-119 kodu kendi]] (engel)
 - [[S-0091 Tam takım kırık 2 test düştü (43eaea76)]] (hata)
 
-Biten / iptal yaprak: 948
+Biten / iptal yaprak: 949
