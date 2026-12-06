@@ -200,16 +200,34 @@ def dal_ac(ayar: Ayar, id_: str) -> str:
         raise YhHata(f"ekip: {dal} dalı açılamadı: {e[:200]}")
     if taban_ici:
         return f"ekip: dal {dal} ← {uzak}" + (_geri_al(kok) if sakli else "")
-    kod, c, e = _git(kok, "merge", "--quiet", "--no-edit", uzak, zaman=120)
-    if kod != 0:
-        # Çakışan dosyalar stdout'a düşer; stderr çoğu kez boş (laptop 2026-12-06: "(çakışma): ; elle çöz").
-        dosyalar = _git(kok, "-c", "core.quotepath=false", "diff", "--name-only", "--diff-filter=U", zaman=30)[1]
-        _git(kok, "merge", "--abort", zaman=60)
-        if sakli:
-            _geri_al(kok)
-        ayrinti = ", ".join(dosyalar.splitlines()[:5]) or e or c
-        raise YhHata(f"ekip: {uzak} önceki işin üstüne birleşmedi (çakışma): {ayrinti[:200]}; elle çöz")
+    _birlestir(kok, uzak, sakli, "önceki işin üstüne")
     return f"ekip: dal {dal} ← önceki iş + {uzak}" + (_geri_al(kok) if sakli else "")
+
+
+def _birlestir(kok: Path, uzak: str, sakli: bool, yer: str) -> None:
+    """`uzak` HEAD'e birleşir. Çakışmada birleştirme geri alınır, saklanan geri konur, `YhHata` çakışan dosyaları söyler."""
+    kod, c, e = _git(kok, "merge", "--quiet", "--no-edit", uzak, zaman=120)
+    if kod == 0:
+        return
+    # Çakışan dosyalar stdout'a düşer; stderr çoğu kez boş (laptop 2026-12-06: "(çakışma): ; elle çöz").
+    dosyalar = _git(kok, "-c", "core.quotepath=false", "diff", "--name-only", "--diff-filter=U", zaman=30)[1]
+    _git(kok, "merge", "--abort", zaman=60)
+    if sakli:
+        _geri_al(kok)
+    ayrinti = ", ".join(dosyalar.splitlines()[:5]) or e or c
+    raise YhHata(f"ekip: {uzak} {yer} birleşmedi (çakışma): {ayrinti[:200]}; elle çöz")
+
+
+def uye_esitle(ayar: Ayar) -> str:
+    """Üye seçimi yerel haritayla yapar; ana makine bir maddeyi kapatıp itince sahiplik kalkar ama yerel harita bunu
+    görmez, bitmiş iş yeniden seçilir (2026-12-07). `origin/<ana>` bu dala birleşir; harita notu değişiklikleri
+    saklanıp geri konur. Döner: not ("" = zaten içeride). Çakışmada `YhHata`, ağaç eski hâlinde kalır."""
+    kok, uzak = ayar.kok, _uzak_ana(ayar)
+    if _git(kok, "merge-base", "--is-ancestor", uzak, "HEAD", zaman=30)[0] == 0:
+        return ""
+    sakli = _sakla(kok, "esitle")
+    _birlestir(kok, uzak, sakli, "yerel dala")
+    return f"ekip: {uzak} yerel dala birleşti" + (_geri_al(kok) if sakli else "")
 
 
 def ana_it(ayar: Ayar) -> str:
