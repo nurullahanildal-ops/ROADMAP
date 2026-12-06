@@ -8,14 +8,15 @@ kilometre: "[[FAZ 1 Ortak Git altyapısı]]"
 
 Amaç: Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü, GitHub aynası, laptop katılım paketi
 
-- [ ] **1** Makine kimliği [id:: eko-git-1] ^eko-git-1
+- [x] **1** Makine kimliği [id:: eko-git-1] ^eko-git-1
   - kaynak:: [[F-0073 FAZ 1 Ortak Git altyapısı Gitea sunucusu, sağlayıcı adaptörü]]
   - efor:: sonnet-medium
-  - [ ] **1a** `desktop` kimliği [id:: eko-git-1a] ^eko-git-1a
+  - [x] **1a** `desktop` kimliği [id:: eko-git-1a] ^eko-git-1a
     - kaynak:: [[F-0073 FAZ 1 Ortak Git altyapısı Gitea sunucusu, sağlayıcı adaptörü]]
     - dosyalar:: motor/yolharitasi/ekip.py, tests/test_ekip_sahip.py
     - efor:: sonnet-medium
     - oncelik:: P1
+    - kanit:: ekip.py: makine_rolu() + EKIP_ANAHTAR/ROLLER eklendi; test_ekip_sahip.py: MakineKimlikTesti 5 test; 24/24 OK
 - [ ] **2** Sağlayıcı adaptörü [id:: eko-git-2] [dependsOn:: eko-git-1] ^eko-git-2
   - kaynak:: [[F-0073 FAZ 1 Ortak Git altyapısı Gitea sunucusu, sağlayıcı adaptörü]]
   - efor:: sonnet-medium

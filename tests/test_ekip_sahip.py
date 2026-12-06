@@ -157,6 +157,44 @@ class EkipSahipTesti(unittest.TestCase):
                 ekip.al(self.ana, kotu)
 
 
+class MakineKimlikTesti(unittest.TestCase):
+    def setUp(self) -> None:
+        self._gecici = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)
+        self.addCleanup(self._gecici.cleanup)
+        kok = Path(self._gecici.name)
+        self.uzak = kok / "uzak.git"
+        git(kok, "init", "--quiet", "--bare", str(self.uzak))
+        self.desktop = kok / "desktop"
+        git(kok, "clone", "--quiet", str(self.uzak), str(self.desktop))
+        git(self.desktop, "config", "yh.makine", "desktop")
+        git(self.desktop, "config", "yh.ekip", "ana")
+        self.laptop = kok / "laptop"
+        git(kok, "clone", "--quiet", str(self.uzak), str(self.laptop))
+        git(self.laptop, "config", "yh.makine", "laptop")
+        git(self.laptop, "config", "yh.ekip", "uye")
+
+    def test_makine_adi_config_okunur(self) -> None:
+        self.assertEqual(ekip.makine_adi(self.desktop), "desktop")
+        self.assertEqual(ekip.makine_adi(self.laptop), "laptop")
+
+    def test_makine_rolu_ana_uye(self) -> None:
+        self.assertEqual(ekip.makine_rolu(self.desktop), "ana")
+        self.assertEqual(ekip.makine_rolu(self.laptop), "uye")
+
+    def test_makine_rolu_ayarsiz_bos(self) -> None:
+        kok = Path(self._gecici.name) / "yeni"
+        git(Path(self._gecici.name), "clone", "--quiet", str(self.uzak), str(kok))
+        self.assertEqual(ekip.makine_rolu(kok), "")
+
+    def test_makine_rolu_gecersiz_deger_bos(self) -> None:
+        git(self.desktop, "config", "yh.ekip", "bilinmeyen")
+        self.assertEqual(ekip.makine_rolu(self.desktop), "")
+
+    def test_desktop_ana_makinedir(self) -> None:
+        self.assertEqual(ekip.makine_rolu(self.desktop), "ana")
+        self.assertIn(ekip.makine_rolu(self.desktop), ekip.EKIP_ROLLER)
+
+
 class UzakCakismaTesti(KasaTesti):
     def uzak(self, id_: str, makine: str = "baska-makine", yas: float = 0) -> list[ekip.Sahiplik]:
         zaman = datetime.fromtimestamp(time.time() - yas).astimezone().isoformat(timespec="seconds")
