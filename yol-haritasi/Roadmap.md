@@ -10,7 +10,7 @@ Kod üretir; asıl kaynak alan notları. Kişinin notu bloğun dışına.
 ▶ **Şimdi:** [[FAZ 1 Ortak Git altyapısı — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-8|EKO-GIT-8 Çözüm: Skill önerisi: «eko-git» iş türü tekrarlıyor]] · Ekosistem › FAZ 1 Ortak Git altyapısı › 8
 **Sıradaki:** 2. [[Düzen — her madde yerli yerinde#^mot-dzn-7|MOT-DZN-7]] · 3. [[FAZ 1 Ortak Git altyapısı — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-2a|EKO-GIT-2a]] · 4. [[FAZ 1 Ortak Git altyapısı — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-2b|EKO-GIT-2b]]
 **Açık sorunlar (4):** [[S-0081 yh kos teşhis (dış) Kod hazır, 10 test geçiyor, da|S-0081]] · [[S-0088 yh kos teşhis (bağımlılık) MOT-KOS-119 kodu kendi|S-0088]] · [[S-0091 Tam takım kırık 2 test düştü (43eaea76)|S-0091]] · [[S-0094 Skill önerisi «eko-git» iş türü tekrarlıyor|S-0094]]
-**Bitiş:** en iyi ~3 gün · olası ~5 gün · kötü ~7 gün · güven orta (25 bitti kaydı, 14 gün)
+**Bitiş:** en iyi ~4 gün · olası ~5 gün · kötü ~7 gün · güven orta (25 bitti kaydı, 14 gün)
 
 ```mermaid
 flowchart TD

@@ -114,15 +114,15 @@ Amaç: Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü, GitHub aynası,
     - dosyalar:: README.md, motor/yolharitasi/eko/katilim.py, tests/test_eko_katilim.py
     - efor:: sonnet-medium
     - oncelik:: P1
-- [ ] **8** Çözüm: Skill önerisi: «eko-git» iş türü tekrarlıyor [id:: eko-git-8] ^eko-git-8
+- [x] **8** Çözüm: Skill önerisi: «eko-git» iş türü tekrarlıyor [id:: eko-git-8] ^eko-git-8
   - oncelik:: P2
   - sorun:: S-0094
-  - soru:: «eko-git» iş türünde 5 iş skill'siz bitti. Bu tür için skill üretilsin mi?
-  - secenek:: Üret: skill-creator ile bu iş türü için proje skill'i kur
-  - secenek:: Gerek yok, skill'siz sürsün
-  - secenek:: Sonra sor
-  - oneri:: Üret: skill-creator ile bu iş türü için proje skill'i kur
-  - karar:: K-0336
+  - soru:: eko-git skill taslağı hazır. PowerShell'de şu komutu çalıştırır mısın (sonda True görmen gerek): New-Item -ItemType Directory -Force 'C:\Projeler\yol-haritasi\.claude\skills\eko-git' | Out-Null; Copy-Item -Force 'C:\Projeler\yol-haritasi\skills\eko-git-skill-taslak.md' 'C:\Projeler\yol-haritasi\.claude\skills\eko-git\SKILL.md'; Test-Path 'C:\Projeler\yol-haritasi\.claude\skills\eko-git\SKILL.md'
+  - karar:: K-0337
+  - secenek:: True gördüm, kopyalandı
+  - secenek:: Hata aldım
+  - oneri:: True gördüm, kopyalandı
+  - kanit:: commit f6ec902e · dosya: .claude/skills/eko-git/SKILL.md · kişinin PowerShell kopyası sessiz kaldı (K-0337, klasör oluşmadı); ana oturum taslağı okuyup kopyaladı, LF, andığı dosyalar var (eko/katilim.py henüz yok diye işaretlendi); skill oturumda listelendi
 - [x] **9** Çözüm: Tam takım kırık: 4 test düştü (5120ca8a) [id:: eko-git-9] ^eko-git-9
   - oncelik:: P0
   - sorun:: S-0095

@@ -1,7 +1,7 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %90 (940 / 1043 yaprak) · güncellendi 2026-12-06T18:02:20+03:00
+yol-haritasi · %90 (940 / 1043 yaprak) · güncellendi 2026-12-06T20:02:44+03:00
 
 ▶ **[[FAZ 1 Ortak Git altyapısı — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-8|EKO-GIT-8]]** Çözüm: Skill önerisi: «eko-git» iş türü tekrarlıyor · sırada
   Ekosistem › FAZ 1 Ortak Git altyapısı › 8
