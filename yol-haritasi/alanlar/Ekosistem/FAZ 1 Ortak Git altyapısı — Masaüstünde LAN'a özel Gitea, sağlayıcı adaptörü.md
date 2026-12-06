@@ -54,17 +54,19 @@ Amaç: Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü, GitHub aynası,
 - [ ] **4** Hesap, depo, ayna [id:: eko-git-4] [dependsOn:: eko-git-3] ^eko-git-4
   - kaynak:: [[F-0073 FAZ 1 Ortak Git altyapısı Gitea sunucusu, sağlayıcı adaptörü]]
   - efor:: sonnet-medium
-  - [ ] **4a** Hesap ve SSH anahtarları [id:: eko-git-4a] ^eko-git-4a
+  - [x] **4a** Hesap ve SSH anahtarları [id:: eko-git-4a] ^eko-git-4a
     - kaynak:: [[F-0073 FAZ 1 Ortak Git altyapısı Gitea sunucusu, sağlayıcı adaptörü]]
     - sade:: kişi hesabı, makine başına anahtar (desktop, laptop), özel depolar
     - dosyalar:: docs/TASARIM.md
     - efor:: sonnet-medium
     - oncelik:: P1
-  - [ ] **4b** ROADMAP aktarımı [id:: eko-git-4b] [dependsOn:: eko-git-4a] ^eko-git-4b
+    - kanit:: docs/TASARIM.md §32 Git bölümüne Hesap ve SSH (EKO-GIT-4a) + Özel depolar maddeleri eklendi: tek kişi hesabı, makine başına Ed25519 anahtar (~/.ssh/id_gitea_desktop / laptop), SSH config host takma adı, remote URL formatı, özel depo görünürlüğü; 15 test OK, ruff temiz
+  - [x] **4b** ROADMAP aktarımı [id:: eko-git-4b] [dependsOn:: eko-git-4a] ^eko-git-4b
     - kaynak:: [[F-0073 FAZ 1 Ortak Git altyapısı Gitea sunucusu, sağlayıcı adaptörü]]
     - dosyalar:: docs/TASARIM.md
     - efor:: sonnet-medium
     - oncelik:: P1
+    - kanit:: docs/TASARIM.md §32 Git bölümüne ROADMAP aktarımı (EKO-GIT-4b) maddesi eklendi: boş özel depo, --all --tags + refs/yh/* aktarım, force yok, main SHA eşitliği, origin değişmez kuralı; 15 test OK, ruff temiz
   - [ ] **4c** GitHub push aynası [id:: eko-git-4c] [dependsOn:: eko-git-4b] ^eko-git-4c
     - kaynak:: [[F-0073 FAZ 1 Ortak Git altyapısı Gitea sunucusu, sağlayıcı adaptörü]]
     - dosyalar:: docs/TASARIM.md
@@ -110,3 +112,11 @@ Amaç: Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü, GitHub aynası,
     - dosyalar:: README.md, motor/yolharitasi/eko/katilim.py, tests/test_eko_katilim.py
     - efor:: sonnet-medium
     - oncelik:: P1
+- [?] **8** Çözüm: Skill önerisi: «eko-git» iş türü tekrarlıyor [id:: eko-git-8] ^eko-git-8
+  - oncelik:: P2
+  - sorun:: S-0094
+  - soru:: «eko-git» iş türünde 5 iş skill'siz bitti. Bu tür için skill üretilsin mi?
+  - secenek:: Üret: skill-creator ile bu iş türü için proje skill'i kur
+  - secenek:: Gerek yok, skill'siz sürsün
+  - secenek:: Sonra sor
+  - oneri:: Üret: skill-creator ile bu iş türü için proje skill'i kur
