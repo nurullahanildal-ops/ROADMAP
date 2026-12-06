@@ -9,7 +9,7 @@ Kod üretir; asıl kaynak alan notları. Kişinin notu bloğun dışına.
 
 ▶ **Şimdi:** [[FAZ 1 Ortak Git altyapısı — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-11|EKO-GIT-11 Çözüm: Skill sağlığı: «eko-git» eşik aştı]] · Ekosistem › FAZ 1 Ortak Git altyapısı › 11
 **Sıradaki:** 2. [[Düzen — her madde yerli yerinde#^mot-dzn-7|MOT-DZN-7]] · 3. [[FAZ 1 Ortak Git altyapısı — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-5b|EKO-GIT-5b]] · 4. [[FAZ 1 Ortak Git altyapısı — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-7a|EKO-GIT-7a]]
-**Açık sorunlar (4):** [[S-0088 yh kos teşhis (bağımlılık) MOT-KOS-119 kodu kendi|S-0088]] · [[S-0091 Tam takım kırık 2 test düştü (43eaea76)|S-0091]] · [[S-0096 Gitea kurulum klasörü izinleri daraltılmıyor, serv|S-0096]] · [[S-0098 Skill sağlığı «eko-git» eşik aştı|S-0098]]
+**Açık sorunlar (3):** [[S-0088 yh kos teşhis (bağımlılık) MOT-KOS-119 kodu kendi|S-0088]] · [[S-0091 Tam takım kırık 2 test düştü (43eaea76)|S-0091]] · [[S-0098 Skill sağlığı «eko-git» eşik aştı|S-0098]]
 **Bitiş:** en iyi ~4 gün · olası ~5 gün · kötü ~7 gün · güven orta (31 bitti kaydı, 14 gün)
 
 ```mermaid
