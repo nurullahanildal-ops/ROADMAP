@@ -112,7 +112,7 @@ Amaç: Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü, GitHub aynası,
     - dosyalar:: README.md, motor/yolharitasi/eko/katilim.py, tests/test_eko_katilim.py
     - efor:: sonnet-medium
     - oncelik:: P1
-- [?] **8** Çözüm: Skill önerisi: «eko-git» iş türü tekrarlıyor [id:: eko-git-8] ^eko-git-8
+- [ ] **8** Çözüm: Skill önerisi: «eko-git» iş türü tekrarlıyor [id:: eko-git-8] ^eko-git-8
   - oncelik:: P2
   - sorun:: S-0094
   - soru:: «eko-git» iş türünde 5 iş skill'siz bitti. Bu tür için skill üretilsin mi?
@@ -120,3 +120,7 @@ Amaç: Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü, GitHub aynası,
   - secenek:: Gerek yok, skill'siz sürsün
   - secenek:: Sonra sor
   - oneri:: Üret: skill-creator ile bu iş türü için proje skill'i kur
+  - karar:: K-0336
+- [/] **9** Çözüm: Tam takım kırık: 4 test düştü (5120ca8a) [id:: eko-git-9] ^eko-git-9
+  - oncelik:: P0
+  - sorun:: S-0095
