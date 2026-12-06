@@ -3,19 +3,20 @@
 Kod üretir; asıl kaynak alan notları. Kişinin notu bloğun dışına.
 
 <!-- yh:roadmap -->
-**%89 bitti** (928 / 1039) · FAZ %90 · bitiş ~2 gün
+**%89 bitti** (929 / 1040) · FAZ %90 · bitiş ~2 gün
 
 **Kilometre taşları:** FAZ 0 Keşif ve ana plan %90 · FAZ 1 Ortak Git altyapısı %0 · FAZ 2 Laptop katılım kapısı %0 · FAZ 3 Ortak sözleşmeler ve çekirdek %0 · FAZ 4 Ortak beyin ve beceriler %0 · FAZ 5 Bilgi indeksi ve token %0 · FAZ 6 C diski ve fiziksel düzen %0 · FAZ 7 Profesyonel kokpit %0 · FAZ 8 VAREZ tam entegrasyon %0 · FAZ 9 Ortak doğrulama ve teslim %0 · v0.1 Özel yetenek reposu %88 · v1.0 Açık sürüm %75
 
-▶ **Şimdi:** [[FAZ 0 Keşif ve ana plan — C diski ve projeler yalnız metadata ile envanterlenir#^eko-ksf-4a|EKO-KSF-4a Proje planları karşılaştırması]] · Ekosistem › FAZ 0 Keşif ve ana plan › 4 › 4a
-**Sıradaki:** 1. [[Başlangıç hattı 20 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-161|MOT-BAS-161]] · 2. [[Düzen — her madde yerli yerinde#^mot-dzn-4a|MOT-DZN-4a]] · 3. [[Düzen — her madde yerli yerinde#^mot-dzn-7|MOT-DZN-7]]
-**Açık sorunlar (3):** [[S-0081 yh kos teşhis (dış) Kod hazır, 10 test geçiyor, da|S-0081]] · [[S-0088 yh kos teşhis (bağımlılık) MOT-KOS-119 kodu kendi|S-0088]] · [[S-0091 Tam takım kırık 2 test düştü (43eaea76)|S-0091]]
+▶ **Şimdi:** [[Başlangıç hattı 20 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-161|MOT-BAS-161 Uzak istem sınırı örnek testte 26 bayt payla geçiyor]] · Motor › Başlangıç hattı (20. parça) › 161
+**Sıradaki:** 2. [[Düzen — her madde yerli yerinde#^mot-dzn-4a|MOT-DZN-4a]] · 3. [[Düzen — her madde yerli yerinde#^mot-dzn-7|MOT-DZN-7]] · 4. [[Düzen — her madde yerli yerinde#^mot-dzn-2c|MOT-DZN-2c]]
+**Bekleyen sorular (1):** [[FAZ 0 Keşif ve ana plan — C diski ve projeler yalnız metadata ile envanterlenir#^eko-ksf-9|EKO-KSF-9]]
+**Açık sorunlar (4):** [[S-0081 yh kos teşhis (dış) Kod hazır, 10 test geçiyor, da|S-0081]] · [[S-0088 yh kos teşhis (bağımlılık) MOT-KOS-119 kodu kendi|S-0088]] · [[S-0091 Tam takım kırık 2 test düştü (43eaea76)|S-0091]] · [[S-0092 Skill önerisi «eko-ksf» iş türü tekrarlıyor|S-0092]]
 **Bitiş:** en iyi ~1 gün · olası ~2 gün · kötü ~2 gün · güven orta (928 bitti kaydı, 14 gün)
 
 ```mermaid
 flowchart TD
   P["yol-haritasi"]
-  P --> K0["Ekosistem %8"]
+  P --> K0["Ekosistem %9"]
   P --> K1["Motor %98"]
   P --> K2["Eklenti %100"]
   P --> K3["Yayın · son evre %86"]
@@ -241,7 +242,7 @@ flowchart TD
   - ~~[[Başlangıç hattı 20 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-158|158 Önlem: Koşu durunca CANLI.md eski kalıyor]]~~
   - ~~[[Başlangıç hattı 20 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-159|159 Önlem: Testler TEMP'i yh-örnek klasörleriyle doldurdu]]~~
   - ~~[[Başlangıç hattı 20 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-160|160 Önlem: Uzak ajan istemi ssh stdin'inden büyükte takılır; scp ile dosya gönder]]~~ (iptal)
-  - ★ [[Başlangıç hattı 20 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-161|161 Uzak istem sınırı örnek testte 26 bayt payla geçiyor]] · sıra 1
+  - ▶ **[[Başlangıç hattı 20 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-161|161 Uzak istem sınırı örnek testte 26 bayt payla geçiyor]]** · sıra 1
   - ~~[[Başlangıç hattı 20 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-162|162 Önlem: PowerShell -match Türkçe yerelde A-Z kümesi I/i harfini kaçırır]]~~
   - ~~[[Başlangıç hattı 20 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-163|163 Önlem: Tam takımda kendi haritası testi motor kaynaklı geçici durumdan da düşer]]~~
 - ~~[[Başlangıç hattı 21 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak|Başlangıç hattı (21. parça)]]~~
@@ -403,5 +404,5 @@ flowchart TD
 
 Salt okunur; maddeler her motorun kendi haritasında. Değiştirmek için: `yh --kok <motor> …`.
 
-- **Doublepc** · %44 (52 / 116) · yarım yok · sıradaki ALT-ENGEL-1b Katalog + çağırıcı + ilk eylemler (ses köprüsü kuralı K-0061 · 0 soru · [harita](<file:///C:/Projeler/Doublepc/yol-haritasi/Roadmap.md>)
+Motor yok: sürücü ayarına `[[motor]] ad = "…" kok = "…"` ekle.
 <!-- /yh:motorlar -->
