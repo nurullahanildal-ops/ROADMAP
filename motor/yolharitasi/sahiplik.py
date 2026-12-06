@@ -162,6 +162,17 @@ def benim(ayar: Ayar, h: Harita, oturum: str | None = None) -> Madde | None:
     return next((x for x in yapilanlar(h) if s.get(x.id, "") == sid), None)
 
 
+def _makine_siniri(m: Madde) -> str | None:
+    """Maddenin `makine::` alanı; yoksa ust zincirinde aranır (EKO-GIT-5a)."""
+    cur: Madde | None = m
+    while cur is not None:
+        v = cur.deger("makine")
+        if v:
+            return v.strip()
+        cur = cur.ust
+    return None
+
+
 def engel(
     ayar: Ayar,
     h: Harita,
@@ -196,7 +207,14 @@ def engel(
                 return f"{m.kod} başlatılamaz: {x.kod} ile {neden}; {x.kod} sahibi kapanmış, önce onu devral (yh basla {x.kod})"
             return f"{m.kod} başlatılamaz: {x.kod} ile {neden}, o iş başka oturumda sürüyor (oturum {sahip[:8]})"
     if uzak:
-        return _uzak_engel(ayar, h, m, uzak, paralel, tahmin, saat, cakisma_onayli)
+        uzak_neden = _uzak_engel(ayar, h, m, uzak, paralel, tahmin, saat, cakisma_onayli)
+        if uzak_neden:
+            return uzak_neden
+    rol = ekip.makine_rolu(ayar.kok)
+    if rol:
+        sinir = _makine_siniri(m)
+        if sinir and sinir != rol:
+            return f"{m.kod} bu makinenin değil: makine:: {sinir} gerekiyor (bu makine {rol})"
     return None
 
 
