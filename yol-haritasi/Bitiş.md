@@ -52,4 +52,5 @@ gantt
   Ekip kipi — her makine GitHub klonundan bağımsız geliştirici :a15, after a2, 1d
   Plan yürütücü (21. parça) :a16, 2026-12-06, 1d
   Plan yürütücü (23. parça) :a17, after a16, 1d
+  Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı (6. parça) :a18, 2026-12-06, 1d
 ```
