@@ -1,23 +1,23 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %90 (940 / 1043 yaprak) · güncellendi 2026-12-06T20:02:44+03:00
+yol-haritasi · %90 (941 / 1043 yaprak) · güncellendi 2026-12-06T20:07:27+03:00
 
-▶ **[[FAZ 1 Ortak Git altyapısı — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-8|EKO-GIT-8]]** Çözüm: Skill önerisi: «eko-git» iş türü tekrarlıyor · sırada
-  Ekosistem › FAZ 1 Ortak Git altyapısı › 8
+▶ **[[Düzen — her madde yerli yerinde#^mot-dzn-7|MOT-DZN-7]]** Çözüm: Tam takım kırık: 2 test düştü (43eaea76) · sırada
+  Motor › Düzen — her madde yerli yerinde › 7
 
 ## Sırada
 
-1. [[FAZ 1 Ortak Git altyapısı — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-8|EKO-GIT-8]] Çözüm: Skill önerisi: «eko-git» iş türü tekrarlıyor
-2. [[Düzen — her madde yerli yerinde#^mot-dzn-7|MOT-DZN-7]] Çözüm: Tam takım kırık: 2 test düştü (43eaea76)
-3. [[FAZ 1 Ortak Git altyapısı — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-2a|EKO-GIT-2a]] Ortak arayüz
-4. [[FAZ 1 Ortak Git altyapısı — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-6a|EKO-GIT-6a]] Dump görevi
-5. [[Düzen — her madde yerli yerinde#^mot-dzn-2c|MOT-DZN-2c]] Motor ekleme ön koşulu
-6. [[Plan yürütücü 23 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-119c|MOT-KOS-119c]] Gerçek laptopta tek uzak tam takım denemesi (ana oturum, ssh)
-7. [[Başlangıç hattı 20 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-161|MOT-BAS-161]] Uzak istem sınırı örnek testte 26 bayt payla geçiyor
-8. [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-19a|MOT-DVR-19a]] Kapanış denetimi
-9. [[Düzen — her madde yerli yerinde#^mot-dzn-4a|MOT-DZN-4a]] Yeni maddede yer ve sıra denetimi
-10. [[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-5b|MOT-EKP-5b]] Harita ve belge
+1. [[Düzen — her madde yerli yerinde#^mot-dzn-7|MOT-DZN-7]] Çözüm: Tam takım kırık: 2 test düştü (43eaea76)
+2. [[FAZ 1 Ortak Git altyapısı — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-2a|EKO-GIT-2a]] Ortak arayüz
+3. [[FAZ 1 Ortak Git altyapısı — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-6a|EKO-GIT-6a]] Dump görevi
+4. [[Düzen — her madde yerli yerinde#^mot-dzn-2c|MOT-DZN-2c]] Motor ekleme ön koşulu
+5. [[Plan yürütücü 23 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-119c|MOT-KOS-119c]] Gerçek laptopta tek uzak tam takım denemesi (ana oturum, ssh)
+6. [[Başlangıç hattı 20 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-161|MOT-BAS-161]] Uzak istem sınırı örnek testte 26 bayt payla geçiyor
+7. [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-19a|MOT-DVR-19a]] Kapanış denetimi
+8. [[Düzen — her madde yerli yerinde#^mot-dzn-4a|MOT-DZN-4a]] Yeni maddede yer ve sıra denetimi
+9. [[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-5b|MOT-EKP-5b]] Harita ve belge
+10. [[Plan yürütücü 23 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-123|MOT-KOS-123]] Uzak yuva testleri tam takım yükünde kararsız: 3 test düşüyor, tek başına 13/13
 
 ## Engelli
 
@@ -29,6 +29,5 @@ yol-haritasi · %90 (940 / 1043 yaprak) · güncellendi 2026-12-06T20:02:44+03:0
 - [[S-0081 yh kos teşhis (dış) Kod hazır, 10 test geçiyor, da]] (dis)
 - [[S-0088 yh kos teşhis (bağımlılık) MOT-KOS-119 kodu kendi]] (engel)
 - [[S-0091 Tam takım kırık 2 test düştü (43eaea76)]] (hata)
-- [[S-0094 Skill önerisi «eko-git» iş türü tekrarlıyor]] (skill)
 
-Biten / iptal yaprak: 955
+Biten / iptal yaprak: 956

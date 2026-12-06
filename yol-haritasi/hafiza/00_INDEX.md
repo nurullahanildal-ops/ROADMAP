@@ -97,3 +97,4 @@
 - [[Üye makinede ekip kapanış commit'i sürücüyü git ihlaliyle du]] — Laptop (ekip üye) koşusu MOT-EKP-5a bitince 'DUR git ihlali: HEAD hareket etti: 
 - [[Gece koşusu öbür makinenin sahipliğinde çıkar, iki makine ay]] — Masaüstü EKO gece koşusu 'EKO-KSF-1a başlatılamaz: MOT-EKP-5a ile aynı dosya, ba
 - [[Yavaş testler gündüz koşusunda görünmez]] — Tam takım kırık: 4 test düştü (S-0095); hepsi YH_YAVAS_TEST ile koşan yavaş test
+- [[Skill kopyası kişiye uzun PowerShell komutuyla verilmez]] — EKO-GIT-8: kişiye verilen New-Item/Copy-Item komutu hiçbir şey yazmadı, .claude/
