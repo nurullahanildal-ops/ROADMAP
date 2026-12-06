@@ -77,4 +77,6 @@ Lint + tip (her madde sonunda):
 ```
 uvx ruff check .
 uvx --python 3.12 mypy motor
+# yukarıdaki os error 4551 verirse (Uygulama Denetimi mypy.exe'yi engeller):
+uvx --python 3.12 --from mypy python -m mypy motor
 ```
