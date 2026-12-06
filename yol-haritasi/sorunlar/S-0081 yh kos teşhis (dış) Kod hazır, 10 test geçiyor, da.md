@@ -3,9 +3,10 @@ tur: sorun
 id: S-0081
 madde: mot-kos-118
 sorun_turu: dis
-durum: acik
+durum: kapali
 tarih: 2026-12-05
 sinif: dis
+kapanis: 2026-12-07
 ---
 # S-0081 yh kos teşhis (dış): Kod hazır, 10 test geçiyor, dal gece dalına çakışmasız birleşiyor. Kişi K-0303 ile kapanışı ana otu
 

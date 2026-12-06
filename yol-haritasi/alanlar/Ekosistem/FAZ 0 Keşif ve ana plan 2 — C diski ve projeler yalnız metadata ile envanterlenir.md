@@ -44,3 +44,28 @@ kilometre: "[[FAZ 0 Keşif ve ana plan]]"
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
   - kanit:: dosya: .claude/skills/eko-ksf/SKILL.md; mypy: Success no issues found in 164 source files
+- [x] **12** Önlem: GitHub Actions kotası doldu, CI haftalarca kırmızı kaldı fark edilmedi [id:: eko-ksf-12] ^eko-ksf-12
+  - oncelik:: P1
+  - ders:: GitHub Actions kotası doldu, CI haftalarca kırmızı kaldı far
+  - kaynak:: ders GitHub Actions kotası doldu, CI haftalarca kırmızı kaldı far
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium
+  - kanit:: test 324/324; dosya: motor/yolharitasi/ci.py; dosya: tests/test_ci_kirmizi.py
+- [ ] **13** Önlem: Python 3.11 argparse: '?'/'*' konumlu seçenekten sonra gelirse unrecognized [id:: eko-ksf-13] ^eko-ksf-13
+  - oncelik:: P1
+  - ders:: Python 3.11 argparse opsiyonel konumlu seçenekten sonra gelirse u
+  - kaynak:: ders Python 3.11 argparse opsiyonel konumlu seçenekten sonra gelirse u
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium
+- [ ] **14** Önlem: Testte cp1252 çıktı: Türkçe print UnicodeEncodeError, sıraya bağlı kırmızı [id:: eko-ksf-14] ^eko-ksf-14
+  - oncelik:: P1
+  - ders:: Testte cp1252 çıktı Türkçe print UnicodeEncodeError, sıraya
+  - kaynak:: ders Testte cp1252 çıktı Türkçe print UnicodeEncodeError, sıraya
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium
+- [ ] **15** Önlem: yh ekle, laptop'un main'e alınmamış dalındaki madde kodunu yeniden verdi [id:: eko-ksf-15] ^eko-ksf-15
+  - oncelik:: P1
+  - ders:: yh ekle, laptop'un main'e alınmamış dalındaki madde kodunu y
+  - kaynak:: ders yh ekle, laptop'un main'e alınmamış dalındaki madde kodunu y
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium
