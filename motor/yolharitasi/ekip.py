@@ -25,6 +25,8 @@ UZAK = "origin"
 GIT_ZAMANI = 60
 BAYAT_SN = 24 * 3600
 _KIMLIK_RE = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
+EKIP_ANAHTAR = "yh.ekip"
+EKIP_ROLLER = ("ana", "uye")
 
 
 class SahipVar(YhHata):
@@ -78,6 +80,12 @@ def makine_adi(kok: Path) -> str:
     """`git config yh.makine`, yoksa bilgisayar adı; dal adında kullanılabilecek biçimde."""
     ham = _git(kok, "config", "--get", "yh.makine")[1] or socket.gethostname()
     return re.sub(r"[^a-z0-9_-]+", "-", ham.lower()).strip("-") or "makine"
+
+
+def makine_rolu(kok: Path) -> str:
+    """`ana` | `uye` | "" (kapalı); `git config yh.ekip`."""
+    d = _git(kok, "config", "--get", EKIP_ANAHTAR)[1].lower()
+    return d if d in EKIP_ROLLER else ""
 
 
 def _uzak_refler(kok: Path, uzak: str, desen: str = ONEK + "*") -> dict[str, str]:
