@@ -11,11 +11,13 @@ import os
 import re
 import shlex
 import shutil
+import subprocess
 import sys
+import tomllib
 from collections.abc import Iterator
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any
+from typing import Any, Protocol
 
 from .olcum import skill_adi
 
@@ -308,3 +310,72 @@ def oturum_ortami(hesap: Path | None, temel: dict[str, str] | None = None) -> di
     if hesap is not None:
         ortam["CLAUDE_CONFIG_DIR"] = str(hesap)
     return ortam
+
+
+# ---------------------------------------------------------------------------
+# Git sağlayıcı arayüzü (EKO-GIT-2a)
+# ---------------------------------------------------------------------------
+
+GIT_ZAMANI = 60
+
+
+class GitSaglayici(Protocol):
+    """Git işlemleri için ortak arayüz; `github` ve `gitea` uygulamaları bu protokolü karşılar."""
+
+    def git_calistir(self, kok: Path, *argv: str, zaman: int = GIT_ZAMANI) -> tuple[int, str, str]: ...
+
+
+class SubprocSaglayici:
+    """Subprocess ile git komutu çalıştırır (hem github hem gitea için ortak taban)."""
+
+    def git_calistir(self, kok: Path, *argv: str, zaman: int = GIT_ZAMANI) -> tuple[int, str, str]:
+        try:
+            r = subprocess.run(
+                ["git", "-C", str(kok), *argv],
+                capture_output=True, text=True, encoding="utf-8", errors="replace",
+                check=False, timeout=zaman, stdin=subprocess.DEVNULL,
+                env={**os.environ, "GIT_TERMINAL_PROMPT": "0"},
+            )
+        except subprocess.TimeoutExpired as e:
+            return 1, "", f"zaman aşımı: {e}"
+        except OSError as e:
+            return 1, "", str(e)
+        return r.returncode, r.stdout.strip(), r.stderr.strip()
+
+
+class GithubSaglayici(SubprocSaglayici):
+    """GitHub sağlayıcısı (gh, bugünkü davranış)."""
+
+
+class GiteaSaglayici(SubprocSaglayici):
+    """Gitea sağlayıcısı (REST v1, urllib; Forgejo da uyar) — subprocess tabanı, REST genişletme sonraki madde."""
+
+
+_SAGLAYICI_TURLERI: dict[str, type[SubprocSaglayici]] = {
+    "github": GithubSaglayici,
+    "gitea": GiteaSaglayici,
+}
+
+
+def saglayici_oku(kok: Path) -> str:
+    """`[git] saglayici` değeri `.yolharitasi.toml`'dan; ayar yoksa ya da okunamazsa boş dizi."""
+    try:
+        yol = kok / ".yolharitasi.toml"
+        if yol.is_file():
+            return str(tomllib.loads(yol.read_text("utf-8")).get("git", {}).get("saglayici", ""))
+    except Exception:
+        pass
+    return ""
+
+
+def saglayici_olustur(tur: str) -> SubprocSaglayici:
+    """Tür adına göre git sağlayıcısı üretir; bilinmeyen ya da boş tur için `GithubSaglayici` döner."""
+    return _SAGLAYICI_TURLERI.get(tur, GithubSaglayici)()
+
+
+def git_calistir(kok: Path, *argv: str, zaman: int = GIT_ZAMANI) -> tuple[int, str, str]:
+    """`[git] saglayici` ile yapılandırılmış sağlayıcı üzerinden git komutu çalıştırır.
+
+    Ayar yoksa `GithubSaglayici` (mevcut davranış) devreye girer; davranış bit bit aynıdır.
+    """
+    return saglayici_olustur(saglayici_oku(kok)).git_calistir(kok, *argv, zaman=zaman)

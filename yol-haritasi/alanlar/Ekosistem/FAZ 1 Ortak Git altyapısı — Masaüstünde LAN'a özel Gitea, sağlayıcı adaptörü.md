@@ -20,11 +20,12 @@ Amaç: Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü, GitHub aynası,
 - [ ] **2** Sağlayıcı adaptörü [id:: eko-git-2] [dependsOn:: eko-git-1] ^eko-git-2
   - kaynak:: [[F-0073 FAZ 1 Ortak Git altyapısı Gitea sunucusu, sağlayıcı adaptörü]]
   - efor:: sonnet-medium
-  - [ ] **2a** Ortak arayüz [id:: eko-git-2a] [dependsOn:: mot-ekp-5a] ^eko-git-2a
+  - [x] **2a** Ortak arayüz [id:: eko-git-2a] [dependsOn:: mot-ekp-5a] ^eko-git-2a
     - kaynak:: [[F-0073 FAZ 1 Ortak Git altyapısı Gitea sunucusu, sağlayıcı adaptörü]]
     - dosyalar:: motor/yolharitasi/saglayici.py, tests/test_saglayici.py
     - efor:: sonnet-medium
     - oncelik:: P1
+    - kanit:: test 44/44 tests.test_saglayici (8 yeni) · ruff/mypy temiz · GitSaglayici protokolü, GithubSaglayici, GiteaSaglayici, saglayici_oku, saglayici_olustur, git_calistir eklendi
   - [ ] **2b** Çağrıları taşı [id:: eko-git-2b] [dependsOn:: eko-git-2a] ^eko-git-2b
     - kaynak:: [[F-0073 FAZ 1 Ortak Git altyapısı Gitea sunucusu, sağlayıcı adaptörü]]
     - dosyalar:: motor/yolharitasi/depo.py, motor/yolharitasi/ekip.py, motor/yolharitasi/ekip_kos.py, motor/yolharitasi/fikir.py, motor/yolharitasi/koruma.py, motor/yolharitasi/ortam.py, tests/test_saglayici.py
