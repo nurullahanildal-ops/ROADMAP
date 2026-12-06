@@ -98,3 +98,7 @@
 - [[Gece koşusu öbür makinenin sahipliğinde çıkar, iki makine ay]] — Masaüstü EKO gece koşusu 'EKO-KSF-1a başlatılamaz: MOT-EKP-5a ile aynı dosya, ba
 - [[Uzun süren otomatik iş paylaşılan ağaçta kirliliği her adımd]] — ekip oto_al dakikalarca dal sınarken kişi kod yazarsa, sonraki dalın öncesinde b
 - [[uvx mypy exe Uygulama Denetimi'ne takılırsa python -m mypy]] — uvx --python 3.12 mypy motor: Failed to spawn mypy, Uygulama Denetimi ilkesi bu 
+- [[GitHub Actions kotası doldu, CI haftalarca kırmızı kaldı far]] — 2026-12-05'ten beri her run 1-2 sn'de failure, adım yok; ondan önce de 29 Kasım'
+- [[Python 3.11 argparse opsiyonel konumlu seçenekten sonra gelirse u]] — 3.11'de 'yh kos plan --serit UI-1' ve 'yh uzak m --ad x -- komut' SystemExit 2 (
+- [[Testte cp1252 çıktı Türkçe print UnicodeEncodeError, sıraya]] — GitHub Windows koşucusunda (cp1252) kur_kullanici testleri UnicodeEncodeError 'c
+- [[yh ekle, laptop'un main'e alınmamış dalındaki madde kodunu y]] — yh ekle FAZ 1'e EKO-GIT-9 verdi; EKO-GIT-9 laptop dalında (yh/laptop/eko-git-9) 
