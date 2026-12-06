@@ -196,7 +196,7 @@ class TamTakimKopyaTesti(KasaTesti):
         self.fail("tam takım bitmedi")
 
     def test_gunduz_gecer_yavaslar_atlanir_kopya_kalkar(self) -> None:
-        (self.kok / "tests" / "test_ok0.py").write_text("raise SystemExit('commit edilmemiş değişiklik')\n")
+        (self.kok / "tests" / "test_ok0.py").write_text("raise SystemExit('commit edilmemiş değişiklik')\n", encoding="utf-8")
         k = kos.tam_takim_baslat(self.ayar, gece=False, madde="mot-x-1")
         assert k is not None
         self.assertEqual(len(k["parcalar"]), 1, "tek havuz sureci")
