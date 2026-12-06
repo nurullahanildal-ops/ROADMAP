@@ -86,6 +86,10 @@ def kur(kaynak: str | None = None, hedef: Path = VARSAYILAN_HEDEF, guncelle: boo
 
 
 def main(argv: list[str] | None = None) -> int:
+    for akis in (sys.stdout, sys.stderr):  # cp1252 konsolda Türkçe print UnicodeEncodeError vermesin
+        reconfigure = getattr(akis, "reconfigure", None)
+        if reconfigure is not None:
+            reconfigure(encoding="utf-8")
     p = argparse.ArgumentParser(prog="kur.py", description="yh'yi repodan kullanıcı düzeyine kur ya da güncelle.")
     p.add_argument("--kaynak", help="repo adresi ya da yolu (varsayılan: bu klonun origin adresi)")
     p.add_argument("--hedef", type=Path, default=VARSAYILAN_HEDEF, help=f"kurulum klasörü (varsayılan {VARSAYILAN_HEDEF})")
