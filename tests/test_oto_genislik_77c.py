@@ -72,7 +72,7 @@ class OtoGenislikTesti(KasaTesti):
         (a.kod_kok / dosya).parent.mkdir(parents=True, exist_ok=True)
         (a.kod_kok / dosya).write_text(f"{m.kod}\n", encoding="utf-8")
         with self.bitti_kilidi:  # Windows: olay.Kilit bırakılırken bekleyen okuyucu unlink'i düşürür (ayrı iş)
-            islem.bitti(a, m.id, "test 1/1")
+            islem.bitti(self.a, m.id, "test 1/1")
         with self.kilit:
             self.ayni_anda -= 1
             self.biten += 1
