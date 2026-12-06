@@ -67,11 +67,12 @@ Amaç: Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü, GitHub aynası,
     - efor:: sonnet-medium
     - oncelik:: P1
     - kanit:: docs/TASARIM.md §32 Git bölümüne ROADMAP aktarımı (EKO-GIT-4b) maddesi eklendi: boş özel depo, --all --tags + refs/yh/* aktarım, force yok, main SHA eşitliği, origin değişmez kuralı; 15 test OK, ruff temiz
-  - [ ] **4c** GitHub push aynası [id:: eko-git-4c] [dependsOn:: eko-git-4b] ^eko-git-4c
+  - [x] **4c** GitHub push aynası [id:: eko-git-4c] [dependsOn:: eko-git-4b] ^eko-git-4c
     - kaynak:: [[F-0073 FAZ 1 Ortak Git altyapısı Gitea sunucusu, sağlayıcı adaptörü]]
     - dosyalar:: docs/TASARIM.md
     - efor:: sonnet-medium
     - oncelik:: P1
+    - kanit:: docs/TASARIM.md §32 Git bölümüne GitHub push aynası (EKO-GIT-4c) maddesi eklendi: Gitea push mirror kurulumu (PAT, Gitea UI ayarı, 8 saat sync), token koruma, force push engeli, main SHA doğrulama; 15 test OK, ruff temiz
   - [ ] **4d** Origin geçişi [id:: eko-git-4d] [dependsOn:: eko-git-4c] ^eko-git-4d
     - kaynak:: [[F-0073 FAZ 1 Ortak Git altyapısı Gitea sunucusu, sağlayıcı adaptörü]]
     - dosyalar:: .yolharitasi.toml, docs/TASARIM.md
