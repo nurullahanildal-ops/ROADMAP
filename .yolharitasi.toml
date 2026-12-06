@@ -47,6 +47,10 @@ planlar = "docs/*.md"
 [ekip]
 # Kişi isteği 2026-12-06: ana makinenin (masaüstü) gece koşusu beklerken laptop dallarını sınar, geçeni birleştirip iter.
 oto_al = true
+# Kişi isteği 2026-12-06: iki makine `ekip dinle` turunda (dakikada bir) kendiliğinden eşitlenir: geride kalan ana dal
+# ileri sarılır, laptop birleşmiş iş dalından ana dala döner; masaüstü koşu yokken de laptop dallarını alır,
+# 10 dk dokunulmamış harita notlarını commit'leyip iter (ekip_esit.py).
+oto_esitle = true
 
 [kos]
 limit_basta = true  # yeni sohbette her hesabın limiti bir kez okunur

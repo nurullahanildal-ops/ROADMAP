@@ -1616,6 +1616,10 @@ aşarsa `yh kos kaydet` sonuna UYARI satırı yazar ve olaya `tavan` alanını k
   zorlamasız itilir (K-0322, K-0323): üye biteni hemen görür, sahiplik kalkar. `yh ekip al`: bekleyen ekip dalları,
   `merge-tree` ile çakışma; `sina`: birleşik hâl geçici iş ağacında test; `birlestir`: `merge --no-ff`, `yh uret`,
   üretilen notlar commit'lenir.
+- **Kendiliğinden eşitleme (`[ekip] oto_esitle`, kişi isteği 2026-12-06):** `yh ekip dinle` her turda, bu makinede
+  koşu yoksa: ana dal `origin/<ana>`'nın gerisindeyse `--ff-only` ileri sarılır; üye, birleşmiş `yh/<makine>/*` dalında
+  boştaysa ana dala döner; ana makine `oto_al`'ı koşu beklemeden de çalıştırır, 10 dakika dokunulmamış harita notlarını
+  commit'ler, ileride olan ana dalı iter (`ana_it`, zorlamasız). Harita notu dışında kirli ağaca, birleşme ortasına dokunmaz.
 - **Uzaktan başlatma (K-0323):** panel düğmesi ("Laptopta başlat" / "Ana bilgisayarda başlat", `yh ekip baslat MAKINE`)
   `refs/yh/istek/<makine>` ref'ini yalnız yoksa iter. Her makinede `yh-ekip-dinle` görevi (dakikada bir, `yh ekip dinle`;
   kurulum `yh ekip dinle --kur --onay`) isteği okuyup siler, koşu yoksa `kos devret --kip` ile başlatır; nabzını

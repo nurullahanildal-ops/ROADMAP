@@ -4,7 +4,8 @@
 - `dinle(ayar)`: her makinede görev (dakikada bir) çağırır. Kendine gelen isteği siler (tüketir) ve koşuyu başlatır
   (`kos devret --kip`); koşu zaten sürüyorsa yalnız not düşer. Ardından nabzını (`refs/yh/nabiz/<makine>`: koşu
   çalışıyor mu, kip, zaman) durum değişince ya da 10 dakikada bir iter, öteki makinelerin nabzını yerel önbelleğe
-  (`_durum/ekip_esler.json`) yazar. Panel düğmesi ("Laptopta başlat" / "Ana bilgisayarda başlat") bu önbellekten çizilir.
+  (`_durum/ekip_esler.json`) yazar; `[ekip] oto_esitle` açıksa iki makineyi eşitler (`ekip_esit`).
+  Panel düğmesi ("Laptopta başlat" / "Ana bilgisayarda başlat") bu önbellekten çizilir.
 - `gorev_kur(ayar, onay)`: Windows görevi `yh-ekip-dinle` (dakikada bir, pencere açmadan:
   `conhost --headless python yh.py ekip dinle`).
 
@@ -231,7 +232,7 @@ def dinle(
     saat: Callable[[], float] = time.time,
 ) -> str:
     """Görevin tek turu. Çıktı tek satır (görev günlüğü)."""
-    from . import ekip_kos, kos, olay
+    from . import ekip_esit, ekip_kos, kos, olay
 
     if not ekip_kos.rol(ayar.kok):
         return "ekip kipi kapalı"
@@ -256,6 +257,12 @@ def dinle(
         es_once = esler(ayar.kok, ayar.harita, saat)
         es = _esleri_yaz(ayar, saat)
         degisti = _getir(ayar) | (_es_ozu(es) != _es_ozu(es_once))
+        try:
+            esit = ekip_esit.tur(ayar, kosu, saat)
+        except Exception as e:  # noqa: BLE001  eşitleme hatası dinleyi (istek, nabız) bozmaz
+            esit = [f"eşitleme hatası: {type(e).__name__}: {e}"[:200]]
+        parca += esit
+        degisti |= bool(esit)
         if degisti and _panel_tazele(ayar):
             parca.append("panel tazelendi")
         parca.append("eşler: " + (", ".join(f"{a} {'açık' if e['acik'] else 'kapalı'}" for a, e in es.items()) or "yok"))
