@@ -96,3 +96,4 @@
 - [[Kendi haritası devir testi olay günlüğü arşivlenince düşer]] — test_devir.GercekOlaylarTesti.test_kendi_haritasi: IndexError list index out of 
 - [[Üye makinede ekip kapanış commit'i sürücüyü git ihlaliyle du]] — Laptop (ekip üye) koşusu MOT-EKP-5a bitince 'DUR git ihlali: HEAD hareket etti: 
 - [[Gece koşusu öbür makinenin sahipliğinde çıkar, iki makine ay]] — Masaüstü EKO gece koşusu 'EKO-KSF-1a başlatılamaz: MOT-EKP-5a ile aynı dosya, ba
+- [[Yavaş testler gündüz koşusunda görünmez]] — Tam takım kırık: 4 test düştü (S-0095); hepsi YH_YAVAS_TEST ile koşan yavaş test
