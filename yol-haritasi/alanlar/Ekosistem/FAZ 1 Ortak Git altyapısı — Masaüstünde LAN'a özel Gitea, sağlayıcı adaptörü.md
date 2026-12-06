@@ -33,11 +33,12 @@ Amaç: Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü, GitHub aynası,
 - [ ] **3** Gitea kurulumu [id:: eko-git-3] [dependsOn:: eko-git-1] ^eko-git-3
   - kaynak:: [[F-0073 FAZ 1 Ortak Git altyapısı Gitea sunucusu, sağlayıcı adaptörü]]
   - efor:: sonnet-medium
-  - [ ] **3a** Kurulum betiği (kuru önce) [id:: eko-git-3a] ^eko-git-3a
+  - [x] **3a** Kurulum betiği (kuru önce) [id:: eko-git-3a] ^eko-git-3a
     - kaynak:: [[F-0073 FAZ 1 Ortak Git altyapısı Gitea sunucusu, sağlayıcı adaptörü]]
     - dosyalar:: araclar/gitea/
     - efor:: sonnet-medium
     - oncelik:: P1
+    - kanit:: 13/13 test gecti; araclar/gitea/kur.ps1: kuru mod varsayilan, -Kur ile gercek kurulum; sabit surum+SHA256, C:\VAREZ-SIRKET\80-SERVIS\gitea\, app.ini SQLite/3000/2222/kayit-kapali, sc.exe delayed-auto
   - [ ] **3b** Güvenlik duvarı [id:: eko-git-3b] [dependsOn:: eko-git-3a] ^eko-git-3b
     - kaynak:: [[F-0073 FAZ 1 Ortak Git altyapısı Gitea sunucusu, sağlayıcı adaptörü]]
     - dosyalar:: araclar/gitea/
