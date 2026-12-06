@@ -1678,6 +1678,10 @@ Kategori `EKO`, FAZ başına bir fikir, bir alan, bir kilometre taşı.
     SSH config host takma adı IP'yi makineden makineye çözer (desktop'ta `localhost`, laptop'ta desktop LAN IP'si).
     Public key Gitea UI → Settings → SSH Keys; özel anahtar Git'e yazılmaz, klona dokunmaz.
   - **Özel depolar:** görünürlük `private`; kayıt kapalı olduğu için yalnız hesap sahibi erişir.
+  - **ROADMAP aktarımı (EKO-GIT-4b):** Gitea'da boş özel depo oluşturulur (`yol-haritasi`). `git push gitea --all --tags`
+    ile tüm dallar ve etiketler; ardından `refs/yh/*` ayrıca `git push gitea 'refs/yh/*:refs/yh/*'` ile itilir. Force
+    push yok; iki tarafta `main` SHA ve toplam ref sayısı eşit olmalı. `origin` değişmez (GitHub'da kalır); Gitea
+    `gitea` adıyla ikinci uzak olarak eklenir (`git remote add gitea git@gitea:<kullanici>/yol-haritasi.git`).
 - **İki makine:**
   - desktop (rol `ana`): entegrasyon ve ana dal.
   - laptop (rol `uye`): kendi klonu, `yh/<makine>/<id>` dalı ve PR ile çalışır.

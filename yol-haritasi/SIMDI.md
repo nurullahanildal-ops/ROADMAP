@@ -1,7 +1,7 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %89 (936 / 1041 yaprak) · güncellendi 2026-12-06T03:40:07+03:00
+yol-haritasi · %89 (937 / 1042 yaprak) · güncellendi 2026-12-06T05:53:14+03:00
 
 ▶ **[[Düzen — her madde yerli yerinde#^mot-dzn-7|MOT-DZN-7]]** Çözüm: Tam takım kırık: 2 test düştü (43eaea76) · sırada
   Motor › Düzen — her madde yerli yerinde › 7
@@ -9,8 +9,8 @@ yol-haritasi · %89 (936 / 1041 yaprak) · güncellendi 2026-12-06T03:40:07+03:0
 ## Sırada
 
 1. [[Düzen — her madde yerli yerinde#^mot-dzn-7|MOT-DZN-7]] Çözüm: Tam takım kırık: 2 test düştü (43eaea76)
-2. [[FAZ 1 Ortak Git altyapısı — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-4b|EKO-GIT-4b]] ROADMAP aktarımı
-3. [[FAZ 1 Ortak Git altyapısı — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-2a|EKO-GIT-2a]] Ortak arayüz
+2. [[FAZ 1 Ortak Git altyapısı — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-2a|EKO-GIT-2a]] Ortak arayüz
+3. [[FAZ 1 Ortak Git altyapısı — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-4c|EKO-GIT-4c]] GitHub push aynası
 4. [[FAZ 1 Ortak Git altyapısı — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-6a|EKO-GIT-6a]] Dump görevi
 5. [[Düzen — her madde yerli yerinde#^mot-dzn-2c|MOT-DZN-2c]] Motor ekleme ön koşulu
 6. [[Plan yürütücü 23 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-119c|MOT-KOS-119c]] Gerçek laptopta tek uzak tam takım denemesi (ana oturum, ssh)
@@ -18,6 +18,10 @@ yol-haritasi · %89 (936 / 1041 yaprak) · güncellendi 2026-12-06T03:40:07+03:0
 8. [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-19a|MOT-DVR-19a]] Kapanış denetimi
 9. [[Düzen — her madde yerli yerinde#^mot-dzn-4a|MOT-DZN-4a]] Yeni maddede yer ve sıra denetimi
 10. [[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-5b|MOT-EKP-5b]] Harita ve belge
+
+## Kişi kararı bekliyor
+
+- [[FAZ 1 Ortak Git altyapısı — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-8|EKO-GIT-8]] «eko-git» iş türünde 5 iş skill'siz bitti. Bu tür için skill üretilsin mi?
 
 ## Engelli
 
@@ -29,5 +33,6 @@ yol-haritasi · %89 (936 / 1041 yaprak) · güncellendi 2026-12-06T03:40:07+03:0
 - [[S-0081 yh kos teşhis (dış) Kod hazır, 10 test geçiyor, da]] (dis)
 - [[S-0088 yh kos teşhis (bağımlılık) MOT-KOS-119 kodu kendi]] (engel)
 - [[S-0091 Tam takım kırık 2 test düştü (43eaea76)]] (hata)
+- [[S-0094 Skill önerisi «eko-git» iş türü tekrarlıyor]] (skill)
 
-Biten / iptal yaprak: 951
+Biten / iptal yaprak: 952
