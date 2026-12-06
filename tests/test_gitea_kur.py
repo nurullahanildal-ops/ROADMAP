@@ -56,6 +56,12 @@ class TestGiteaKurBetik(unittest.TestCase):
         # İndirme ve servis kaydı için onay fonksiyonu çağrılmalı
         self.assertIn('Onayla', self.icerik)
 
+    def test_kurulum_klasoru_erisimi_daraltilir(self):
+        # S-0096: miras izinle yonetici olmayan kullanici SYSTEM olarak calisan gitea.exe'yi degistirebilirdi
+        self.assertIn('icacls $KURULUM_KOK /inheritance:r', self.icerik)
+        self.assertIn("'*S-1-5-18:(OI)(CI)F' '*S-1-5-32-544:(OI)(CI)F'", self.icerik)
+        self.assertLess(self.icerik.index('/inheritance:r'), self.icerik.index('Copy-Item'))
+
     def test_sha256_dogrulama_var(self):
         self.assertIn('Get-FileHash', self.icerik)
         self.assertIn('SHA256', self.icerik)

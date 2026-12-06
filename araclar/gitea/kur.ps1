@@ -83,6 +83,15 @@ foreach ($d in @($KURULUM_KOK, $CONF_DIZIN, $VERI_KOK, $DEPO_KOK, $LOG_DIZIN)) {
     Adim "mkdir $d" { New-Item -ItemType Directory -Force -Path $d | Out-Null }
 }
 
+# gitea.exe SYSTEM olarak calisir (servis + gunluk dump gorevi). C:\ altindan miras izinle yonetici olmayan
+# kullanici exe'yi degistirip SYSTEM yetkisi alabilir (S-0096). Miras kesilir; yalniz SYSTEM ve Administrators.
+# SID: S-1-5-18 SYSTEM, S-1-5-32-544 Administrators.
+Yaz White "`n1b. Erisim daraltilacak: $KURULUM_KOK (miras yok; SYSTEM + Administrators tam)"
+Adim "icacls $KURULUM_KOK /inheritance:r" {
+    icacls $KURULUM_KOK /inheritance:r /grant:r '*S-1-5-18:(OI)(CI)F' '*S-1-5-32-544:(OI)(CI)F' | Out-Null
+    if ($LASTEXITCODE -ne 0) { throw "icacls basarisiz: $KURULUM_KOK" }
+}
+
 # ── 2. Indirme ────────────────────────────────────────────────────────────────
 $gecici = "$env:TEMP\gitea-$GITEA_SURUMU-windows.exe"
 Yaz White "`n2. Indirme:"
