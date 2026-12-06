@@ -1840,6 +1840,15 @@ def _sonraki(
         if m is None:
             return _dur("sırada hazır madde yok")
         neden = kapi(h, m, otomatik=True) or bekleme_nedeni(h, m, otomatik=True)
+    if ekip_rol == "uye" and ekip_kos.kapali_mi(ayar, m.id):
+        # Ana dalda kapanmış ama yerel haritada açık: harita eski (2026-12-07). Eşitle, yeniden seç.
+        if ekip_deneme + 1 >= ekip_kos.SECIM_DENEME:
+            return _dur(f"ekip: {m.kod} {ekip_kos.ana_dal(ayar)} dalında kapalı, yerel harita eşitlenemedi")
+        try:
+            ekip_kos.uye_esitle(ayar)
+        except YhHata as hata_s:
+            return _dur(str(hata_s)[:240])
+        return _sonraki(ayar, baslat, gozetimsiz, saat, baglam_denetle, oturum, grupla, zorla, ekip_deneme + 1)
     if neden:
         return _dur(f"{m.kod}: {neden}")
     if ekip_rol:  # MOT-EKP-3a: uzak sahiplik; başka makine önce davrandıysa yeniden seç

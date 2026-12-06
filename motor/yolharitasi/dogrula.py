@@ -6,7 +6,7 @@ import re
 from collections.abc import Callable
 from dataclasses import dataclass
 
-from . import BICIM, bolunme, git, olay, sadesatir, sira
+from . import BICIM, bolunme, git, olay, sadesatir
 from .ayar import Ayar
 from .bicim import ALAN_SATIRI_RE, BILINEN_ALANLAR, BITMIS, KUTULAR, Madde, ikinci_bag_coz, link_adi
 from .harita import Harita
@@ -38,7 +38,9 @@ def _tasindi(m: Madde) -> bool:
 
 def _silinen_dosyalar(ayar: Ayar, h: Harita, uyari: Callable[[str, str], None]) -> None:
     """EKO-KSF-17: silme kararı sonrası dosyası kalmayan açık madde (ve açık sorunu) iptal adayıdır."""
-    acik = {m.id: (m, sira.dosyalar(m)) for m in h.maddeler.values() if m.yaprak and m.kutu not in BITMIS}
+    from . import sira  # modül başında değil: sira → evre → dogrula döngüsü taze süreçte ImportError verir
+
+    acik ={m.id: (m, sira.dosyalar(m)) for m in h.maddeler.values() if m.yaprak and m.kutu not in BITMIS}
     silinen = git.silinmis(ayar.kok, {y for _, ds in acik.values() for y in ds})
     for m, ds in acik.values():
         if yok := [y for y in ds if y in silinen]:
