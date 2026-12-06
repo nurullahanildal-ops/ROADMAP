@@ -133,6 +133,18 @@ class EkipKosTesti(EkipKurulum):
         self.assertIn("(çakışma): c.txt; elle çöz", str(h.exception))
         self.assertEqual(git(self.laptop, "status", "--porcelain"), "")  # birleştirme geri alındı
 
+    def test_uye_ana_dalda_kapanani_yeniden_secmez(self) -> None:
+        """2026-12-07: üye seçimi yerel haritayla yapıyordu; ana maddeyi kapatıp itince sahiplik kalkıyor, laptop haritasında
+        madde hâlâ `[ ]` göründüğü için bitmiş iş yeniden seçiliyordu. Önce origin/main yerel dala birleşir."""
+        a = paket_kodu(kos.sonraki(self.ayar))
+        islem._kutu(self.ayar, a.lower(), "x")
+        git(self.kok, "add", "-A")
+        git(self.kok, "commit", "--quiet", "-m", f"ana: {a} kapandı")
+        git(self.kok, "push", "--quiet", "origin", "main")
+        b = paket_kodu(kos.sonraki(self.lap))
+        self.assertNotEqual(b, a)
+        self.assertEqual(Harita.yukle(self.lap).madde(a.lower()).kutu, "x")  # laptop haritası eşitlendi
+
     def test_uye_kirli_agacta_durur(self) -> None:
         (self.laptop / "yarim.txt").write_text("x\n", encoding="utf-8")
         p = kos.sonraki(self.lap)
