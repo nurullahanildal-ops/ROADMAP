@@ -3,14 +3,19 @@ maddeyi kendi dalında yürütür, kapanışta dal itilir ve PR yolu yazılır, 
 
 from __future__ import annotations
 
+import json
 import os
 import shutil
 import subprocess
+import threading
+from concurrent.futures import ThreadPoolExecutor
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from typing import Any
 from unittest import mock
 
 from tests.ornek import KasaTesti
-from yolharitasi import ekip, ekip_kos, islem, kos
+from yolharitasi import ekip, ekip_kos, ekip_uzak, islem, kos
 from yolharitasi.ayar import Ayar, yukle
 from yolharitasi.harita import Harita
 from yolharitasi.hata import YhHata
@@ -254,3 +259,117 @@ class EkipKosTesti(EkipKurulum):
         h_ana = Harita.yukle(self.ayar)
         m_1b_ana = h_ana.madde("ui-ajn-1b")
         self.assertIsNone(engel(self.ayar, h_ana, m_1b_ana))
+
+
+class SahteGitea(BaseHTTPRequestHandler):
+    """Yerel sahte Gitea: PR listesi ve PR açma (REST v1 biçimi)."""
+
+    def log_message(self, format: str, *args: Any) -> None:
+        pass
+
+    def _yanit(self, kod: int, govde: object, ek: dict[str, str] | None = None) -> None:
+        ham = json.dumps(govde).encode("utf-8")
+        self.send_response(kod)
+        for ad, deger in {"Content-Type": "application/json", "Content-Length": str(len(ham)), **(ek or {})}.items():
+            self.send_header(ad, deger)
+        self.end_headers()
+        self.wfile.write(ham)
+
+    def do_GET(self) -> None:
+        s: Any = self.server
+        s.istekler.append(("GET", self.path, self.headers.get("Authorization")))
+        if s.yonlendir:
+            self._yanit(302, {}, {"Location": "/baska"})
+            return
+        self._yanit(200, s.prler if self.path.endswith("page=1") else [])
+
+    def do_POST(self) -> None:
+        s: Any = self.server
+        veri = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+        s.istekler.append(("POST", self.path, self.headers.get("Authorization")))
+        pr = {"head": {"ref": veri["head"]}, "base": {"ref": veri["base"]}, "html_url": f"http://g/pulls/{len(s.prler) + 1}"}
+        s.prler.append(pr)
+        self._yanit(201, pr)
+
+
+class GiteaEkipTesti(EkipKurulum):
+
+    def setUp(self) -> None:
+        super().setUp()
+        self.sunucu: Any = ThreadingHTTPServer(("127.0.0.1", 0), SahteGitea)
+        self.sunucu.prler, self.sunucu.istekler, self.sunucu.yonlendir = [], [], False
+        threading.Thread(target=self.sunucu.serve_forever, daemon=True).start()
+        self.addCleanup(self.sunucu.server_close)
+        self.addCleanup(self.sunucu.shutdown)
+        ortam = mock.patch.dict(os.environ, {"GITEA_TOKEN": "deneme-degeri",
+                                             "GITEA_URL": f"http://127.0.0.1:{self.sunucu.server_port}"})
+        ortam.start()
+        self.addCleanup(ortam.stop)
+        yama = mock.patch("yolharitasi.ekip_kos.saglayici_oku", return_value="gitea")
+        yama.start()
+        self.addCleanup(yama.stop)
+
+    def _uye_kapatir(self) -> tuple[str, list[str]]:
+        kod = paket_kodu(kos.sonraki(self.lap))
+        k = kod.lower()
+        (self.laptop / "is.txt").write_text("iş\n", encoding="utf-8")
+        islem._kutu(self.lap, k, "x")
+        return k, ekip_kos.kapat(self.lap, k, kod, "deneme", "x")
+
+    def test_uye_pr_gitea_ile_acilir_ve_ekip_al_okur(self) -> None:
+        k, satirlar = self._uye_kapatir()
+        self.assertIn("ekip: PR açıldı: http://g/pulls/1", satirlar)
+        yontem, yol, yetki = self.sunucu.istekler[-1]
+        self.assertEqual((yontem, yetki), ("POST", "token deneme-degeri"))
+        self.assertTrue(yol.endswith("/uzak/pulls") and yol.startswith("/api/v1/repos/"), yol)
+        liste = ekip_kos.dallar(self.ayar)
+        self.assertEqual([(d.dal, d.pr) for d in liste], [(f"yh/laptop/{k}", "http://g/pulls/1")])
+        self.assertIn("· PR http://g/pulls/1", ekip_kos.dallar_metni(liste))
+        # ikinci kez: açık PR varsa yenisi açılmaz
+        self.assertEqual(ekip_kos._gitea_pr(self.lap, f"yh/laptop/{k}", "b", "g"), "PR güncellendi: http://g/pulls/1")
+        self.assertEqual(len(self.sunucu.prler), 1)
+
+    def test_token_yoksa_elle_pr_yolu_ve_dallar_yine_listelenir(self) -> None:
+        with mock.patch.dict(os.environ, {"GITEA_TOKEN": ""}):
+            k, satirlar = self._uye_kapatir()
+            self.assertIn(f"ekip: yh/laptop/{k} itildi", satirlar)
+            self.assertTrue(any("PR açılamadı (GITEA_TOKEN" in s and "elle aç" in s for s in satirlar), satirlar)
+            self.assertIn("PR okunamadı (GITEA_TOKEN", ekip_kos.dallar_metni(ekip_kos.dallar(self.ayar)))
+        self.assertEqual(self.sunucu.istekler, [])
+
+    def test_yonlendirme_izlenmez(self) -> None:
+        self.sunucu.yonlendir = True
+        metin = ekip_kos._gitea_pr(self.lap, "yh/laptop/x", "b", "g")
+        self.assertIn("Gitea HTTP 302", metin)
+        self.assertNotIn("deneme-degeri", metin)
+        self.assertEqual(len(self.sunucu.istekler), 1)
+
+
+class RefYarisTesti(EkipKurulum):
+    """`refs/yh/*` yarışı: iki klon aynı anda iter, yalnız biri kazanır. Uzak burada çıplak depodur, Gitea değil."""
+
+    def _yarisi_kos(self, is_: Any) -> list[bool]:
+        kapi = threading.Barrier(2)
+
+        def tek(kok: Path) -> bool:
+            kapi.wait(timeout=60)
+            return bool(is_(kok))
+
+        with ThreadPoolExecutor(2) as havuz:
+            return list(havuz.map(tek, [self.kok, self.laptop]))
+
+    def test_sahip_ref_yarisinda_tek_kazanan(self) -> None:
+        def al(kok: Path) -> bool:
+            try:
+                ekip.al(kok, kimlik)
+            except YhHata:  # SahipVar ya da uzakta ref kilidi
+                return False
+            return True
+
+        for kimlik in ("yaris-1", "yaris-2", "yaris-3"):
+            self.assertEqual(sorted(self._yarisi_kos(al)), [False, True], kimlik)
+        self.assertEqual(set(self.sahipler()), {"yaris-1", "yaris-2", "yaris-3"})
+
+    def test_istek_ref_yarisinda_tek_kazanan(self) -> None:
+        sonuc = self._yarisi_kos(lambda kok: ekip_uzak.istek_gonder(kok, "hedef")[0])
+        self.assertEqual(sorted(sonuc), [False, True])
