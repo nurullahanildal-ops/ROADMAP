@@ -51,12 +51,13 @@ kilometre: "[[FAZ 0 Keşif ve ana plan]]"
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
   - kanit:: test 324/324; dosya: motor/yolharitasi/ci.py; dosya: tests/test_ci_kirmizi.py
-- [ ] **13** Önlem: Python 3.11 argparse: '?'/'*' konumlu seçenekten sonra gelirse unrecognized [id:: eko-ksf-13] ^eko-ksf-13
+- [x] **13** Önlem: Python 3.11 argparse: '?'/'*' konumlu seçenekten sonra gelirse unrecognized [id:: eko-ksf-13] ^eko-ksf-13
   - oncelik:: P1
   - ders:: Python 3.11 argparse opsiyonel konumlu seçenekten sonra gelirse u
   - kaynak:: ders Python 3.11 argparse opsiyonel konumlu seçenekten sonra gelirse u
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
+  - kanit:: cli._Ayristirici: 3.11'de seçenekten sonraki '?'/'*' konumlu bütün alt komutlarda ayrışır (kos/uzak özel yaması kalktı). Yeni tests/test_argparse_311.py tüm alt komutları tarar; test_argparse_311 + test_uzak_105e 26 OK (py 3.11 ve 3.12); cli kullanan 27 test modülü py 3.11 433 OK; ruff ve mypy (3.11, 3.12) temiz
 - [ ] **14** Önlem: Testte cp1252 çıktı: Türkçe print UnicodeEncodeError, sıraya bağlı kırmızı [id:: eko-ksf-14] ^eko-ksf-14
   - oncelik:: P1
   - ders:: Testte cp1252 çıktı Türkçe print UnicodeEncodeError, sıraya
