@@ -1061,11 +1061,13 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
                 raise YhHata("--sahipsiz yalnız `yh commit uygula` ile")
             print(gonder.metin(gonder.oner(ayar, Harita.yukle(ayar))))
     elif a.komut == "push":
-        from . import push
+        from . import ci, push
 
         if a.eylem == "uygula":
             try:
                 print(push.uygula(ayar))
+                for kirmizi in ci.uyarilar(ayar):  # yeni run henüz sonuçsuz: önceki kırmızı burada görülür
+                    print(f"Uyarı: {kirmizi}")
             finally:
                 _istek_panel_yenile(ayar, a)
         else:
@@ -1310,7 +1312,9 @@ def _y4(a: argparse.Namespace, ayar: Ayar) -> int:
         print(_json.dumps(v, ensure_ascii=False, indent=1) if a.json else yapilanlar.ozet(v, yol), end="")
         return 0
     if a.komut == "saglik":
-        uyarilar = saglik.saglik(ayar, a.cift)
+        from . import ci
+
+        uyarilar = saglik.saglik(ayar, a.cift) + ci.uyarilar(ayar)
         print("\n".join(f"- {u}" for u in uyarilar) if uyarilar else "saglik: temiz")
     elif a.komut == "uyarla":
         hedef = Path(a.claude_md) if a.claude_md else None
