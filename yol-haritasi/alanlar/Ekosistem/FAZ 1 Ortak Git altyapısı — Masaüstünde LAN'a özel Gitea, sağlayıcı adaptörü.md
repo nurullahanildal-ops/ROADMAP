@@ -54,12 +54,13 @@ Amaç: Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü, GitHub aynası,
 - [ ] **4** Hesap, depo, ayna [id:: eko-git-4] [dependsOn:: eko-git-3] ^eko-git-4
   - kaynak:: [[F-0073 FAZ 1 Ortak Git altyapısı Gitea sunucusu, sağlayıcı adaptörü]]
   - efor:: sonnet-medium
-  - [ ] **4a** Hesap ve SSH anahtarları [id:: eko-git-4a] ^eko-git-4a
+  - [x] **4a** Hesap ve SSH anahtarları [id:: eko-git-4a] ^eko-git-4a
     - kaynak:: [[F-0073 FAZ 1 Ortak Git altyapısı Gitea sunucusu, sağlayıcı adaptörü]]
     - sade:: kişi hesabı, makine başına anahtar (desktop, laptop), özel depolar
     - dosyalar:: docs/TASARIM.md
     - efor:: sonnet-medium
     - oncelik:: P1
+    - kanit:: docs/TASARIM.md §32 Git bölümüne Hesap ve SSH (EKO-GIT-4a) + Özel depolar maddeleri eklendi: tek kişi hesabı, makine başına Ed25519 anahtar (~/.ssh/id_gitea_desktop / laptop), SSH config host takma adı, remote URL formatı, özel depo görünürlüğü; 15 test OK, ruff temiz
   - [ ] **4b** ROADMAP aktarımı [id:: eko-git-4b] [dependsOn:: eko-git-4a] ^eko-git-4b
     - kaynak:: [[F-0073 FAZ 1 Ortak Git altyapısı Gitea sunucusu, sağlayıcı adaptörü]]
     - dosyalar:: docs/TASARIM.md

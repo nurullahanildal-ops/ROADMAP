@@ -1670,6 +1670,14 @@ Kategori `EKO`, FAZ başına bir fikir, bir alan, bir kilometre taşı.
     Gitea'ya döner (EKO-GIT-4d); eski URL `github` adıyla kalır.
   - `refs/yh/*` (sahip, nabız, istek) Gitea'da yarış testiyle sınanır. Force push, `--mirror` ve uzak dal silme yok.
   - Canlı `.git` klasörü Drive, Google One ya da Syncthing ile eşitlenmez; yedek `gitea dump` zip'idir.
+  - **Hesap ve SSH (EKO-GIT-4a):** Gitea'da tek kişi hesabı; kayıt kapalı (app.ini). API token'ı `GITEA_TOKEN` ortam
+    değişkeninde ya da Windows Kimlik Yöneticisi'nde; token Git remote'a yazılmaz. SSH anahtarı makine başına bir adet,
+    Ed25519: desktop `~/.ssh/id_gitea_desktop`, laptop `~/.ssh/id_gitea_laptop`. Her makinenin `~/.ssh/config`:
+    `Host gitea` → `HostName <desktop-LAN-IP-ya-da-localhost>`, `Port 2222`, `User git`, `BatchMode yes`,
+    `IdentityFile ~/.ssh/id_gitea_<makine>`. Remote URL her iki makinede aynı: `git@gitea:<kullanici>/yol-haritasi.git`;
+    SSH config host takma adı IP'yi makineden makineye çözer (desktop'ta `localhost`, laptop'ta desktop LAN IP'si).
+    Public key Gitea UI → Settings → SSH Keys; özel anahtar Git'e yazılmaz, klona dokunmaz.
+  - **Özel depolar:** görünürlük `private`; kayıt kapalı olduğu için yalnız hesap sahibi erişir.
 - **İki makine:**
   - desktop (rol `ana`): entegrasyon ve ana dal.
   - laptop (rol `uye`): kendi klonu, `yh/<makine>/<id>` dalı ve PR ile çalışır.
