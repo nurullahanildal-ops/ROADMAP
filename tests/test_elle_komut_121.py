@@ -1,4 +1,4 @@
-"""MOT-BAS-121: kişiye verilen kopyalama komutu PowerShell sözdiziminde (ders önlemi)."""
+"""MOT-BAS-121 ve EKO-KSF-10: kişiye verilen kopyalama komutu PowerShell sözdiziminde; .claude/skills hedefi yasak."""
 
 import tempfile
 import unittest
@@ -13,13 +13,13 @@ class KopyalaKomutuTesti(unittest.TestCase):
         self.assertEqual(elle_komut.windows_yolu("C:/Depo/x"), "C:\\Depo\\x")
 
     def test_komut_powershell_bicimi(self) -> None:
-        komut = elle_komut.kopyala_komutu("/c/Depo/yh/.yh-taslak/SKILL.md", "C:/Depo/yh/.claude/skills/a/SKILL.md")
+        komut = elle_komut.kopyala_komutu("/c/Depo/yh/.yh-taslak/SKILL.md", "C:/Depo/yh/hedef/a/SKILL.md")
         self.assertEqual(len(komut.splitlines()), 1)  # EKL-KUR-11: soru alanı tek satır
         satirlar = komut.split("; ")
         self.assertEqual(len(satirlar), 3)
-        self.assertTrue(satirlar[0].startswith("New-Item -ItemType Directory -Force 'C:\\Depo\\yh\\.claude\\skills\\a'"))
+        self.assertTrue(satirlar[0].startswith("New-Item -ItemType Directory -Force 'C:\\Depo\\yh\\hedef\\a'"))
         self.assertIn("Copy-Item -Force 'C:\\Depo\\yh\\.yh-taslak\\SKILL.md'", satirlar[1])
-        self.assertEqual(satirlar[2], "Test-Path 'C:\\Depo\\yh\\.claude\\skills\\a\\SKILL.md'")
+        self.assertEqual(satirlar[2], "Test-Path 'C:\\Depo\\yh\\hedef\\a\\SKILL.md'")
 
     def test_uretilen_komutta_bash_kalintisi_yok(self) -> None:
         komut = elle_komut.kopyala_komutu("/c/a b/x.md", "/c/hedef/y.md")
@@ -32,6 +32,19 @@ class KopyalaKomutuTesti(unittest.TestCase):
     def test_tek_tirnak_kacar(self) -> None:
         komut = elle_komut.kopyala_komutu("C:/a/o'n.md", "C:/b/o'n.md")
         self.assertIn("'C:\\a\\o''n.md'", komut)
+
+
+class SkillsHedefiTesti(unittest.TestCase):
+    def test_skills_yoluna_komut_verilmez(self) -> None:
+        """EKO-KSF-10: .claude/skills hedefine kişiye PS komutu üretilmez."""
+        with self.assertRaises(ValueError):
+            elle_komut.kopyala_komutu("C:/taslak/SKILL.md", "C:/proje/.claude/skills/eko-git/SKILL.md")
+
+    def test_skills_hedefi_mi(self) -> None:
+        self.assertTrue(elle_komut.skills_hedefi_mi("C:\\proje\\.claude\\skills\\eko-git\\SKILL.md"))
+        self.assertTrue(elle_komut.skills_hedefi_mi("C:/proje/.claude/skills/eko-git/SKILL.md"))
+        self.assertFalse(elle_komut.skills_hedefi_mi("C:/proje/.claude/agents/SKILL.md"))
+        self.assertFalse(elle_komut.skills_hedefi_mi("C:/proje/skills/eko-git/SKILL.md"))
 
 
 class DosyaGeldiMiTesti(unittest.TestCase):

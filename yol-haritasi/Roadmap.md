@@ -3,19 +3,19 @@
 Kod üretir; asıl kaynak alan notları. Kişinin notu bloğun dışına.
 
 <!-- yh:roadmap -->
-**%90 bitti** (941 / 1044) · FAZ %92 · bitiş ~5 gün
+**%90 bitti** (942 / 1045) · FAZ %92 · bitiş ~5 gün
 
 **Kilometre taşları:** FAZ 0 Keşif ve ana plan %92 · FAZ 1 Ortak Git altyapısı %58 · FAZ 2 Laptop katılım kapısı %0 · FAZ 3 Ortak sözleşmeler ve çekirdek %0 · FAZ 4 Ortak beyin ve beceriler %0 · FAZ 5 Bilgi indeksi ve token %0 · FAZ 6 C diski ve fiziksel düzen %0 · FAZ 7 Profesyonel kokpit %0 · FAZ 8 VAREZ tam entegrasyon %0 · FAZ 9 Ortak doğrulama ve teslim %0 · v0.1 Özel yetenek reposu %88 · v1.0 Açık sürüm %75
 
 ▶ **Şimdi:** [[Düzen — her madde yerli yerinde#^mot-dzn-7|MOT-DZN-7 Çözüm: Tam takım kırık: 2 test düştü (43eaea76)]] · Motor › Düzen — her madde yerli yerinde › 7
-**Sıradaki:** 2. [[FAZ 0 Keşif ve ana plan 2 — C diski ve projeler yalnız metadata ile envanterlenir#^eko-ksf-10|EKO-KSF-10]] · 3. [[Düzen — her madde yerli yerinde#^mot-dzn-2c|MOT-DZN-2c]] · 4. [[Düzen — her madde yerli yerinde#^mot-dzn-5a|MOT-DZN-5a]]
+**Sıradaki:** 2. [[FAZ 0 Keşif ve ana plan 2 — C diski ve projeler yalnız metadata ile envanterlenir#^eko-ksf-11|EKO-KSF-11]] · 3. [[Düzen — her madde yerli yerinde#^mot-dzn-2c|MOT-DZN-2c]] · 4. [[Düzen — her madde yerli yerinde#^mot-dzn-5a|MOT-DZN-5a]]
 **Açık sorunlar (3):** [[S-0081 yh kos teşhis (dış) Kod hazır, 10 test geçiyor, da|S-0081]] · [[S-0088 yh kos teşhis (bağımlılık) MOT-KOS-119 kodu kendi|S-0088]] · [[S-0091 Tam takım kırık 2 test düştü (43eaea76)|S-0091]]
-**Bitiş:** en iyi ~4 gün · olası ~5 gün · kötü ~7 gün · güven orta (26 bitti kaydı, 14 gün)
+**Bitiş:** en iyi ~3 gün · olası ~5 gün · kötü ~7 gün · güven orta (27 bitti kaydı, 14 gün)
 
 ```mermaid
 flowchart TD
   P["yol-haritasi"]
-  P --> K0["Ekosistem %20"]
+  P --> K0["Ekosistem %21"]
   P --> K1["Motor %98"]
   P --> K2["Eklenti %100"]
   P --> K3["Yayın · son evre %86"]
@@ -63,8 +63,9 @@ flowchart TD
 ### Ekosistem
 
 - ~~[[FAZ 0 Keşif ve ana plan — C diski ve projeler yalnız metadata ile envanterlenir|FAZ 0 Keşif ve ana plan]]~~
-- **[[FAZ 0 Keşif ve ana plan 2 — C diski ve projeler yalnız metadata ile envanterlenir|FAZ 0 Keşif ve ana plan (2. parça)]]**
-  - ★ [[FAZ 0 Keşif ve ana plan 2 — C diski ve projeler yalnız metadata ile envanterlenir#^eko-ksf-10|10 Önlem: Skill kopyası kişiye uzun PowerShell komutuyla verilmez]] · sıra 2
+- -- **[[FAZ 0 Keşif ve ana plan 2 — C diski ve projeler yalnız metadata ile envanterlenir|FAZ 0 Keşif ve ana plan (2. parça)]]**
+  - ~~[[FAZ 0 Keşif ve ana plan 2 — C diski ve projeler yalnız metadata ile envanterlenir#^eko-ksf-10|10 Önlem: Skill kopyası kişiye uzun PowerShell komutuyla verilmez]]~~
+  - ★ [[FAZ 0 Keşif ve ana plan 2 — C diski ve projeler yalnız metadata ile envanterlenir#^eko-ksf-11|11 Önlem: uvx mypy exe Uygulama Denetimi'ne takılırsa python -m mypy]] · sıra 2
 - -- **[[FAZ 1 Ortak Git altyapısı — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü|FAZ 1 Ortak Git altyapısı]]**
   - ~~[[FAZ 1 Ortak Git altyapısı — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-1|1 Makine kimliği]]~~
   - [[FAZ 1 Ortak Git altyapısı — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-2|2 Sağlayıcı adaptörü]] · sıra —

@@ -30,9 +30,16 @@ kilometre: "[[FAZ 0 Keşif ve ana plan]]"
   - dosyalar:: yol-haritasi/sorunlar/S-0092 Skill önerisi «eko-ksf» iş türü tekrarlıyor.md
   - sade:: Skill sorununu çözüldü olarak işaretle ve ana görevi kapat.
   - kanit:: dosya: yol-haritasi/sorunlar/S-0092 Skill önerisi «eko-ksf» iş türü tekrarlıyor.md durum:kapandi
-- [ ] **10** Önlem: Skill kopyası kişiye uzun PowerShell komutuyla verilmez [id:: eko-ksf-10] ^eko-ksf-10
+- [x] **10** Önlem: Skill kopyası kişiye uzun PowerShell komutuyla verilmez [id:: eko-ksf-10] ^eko-ksf-10
   - oncelik:: P1
   - ders:: Skill kopyası kişiye uzun PowerShell komutuyla verilmez
   - kaynak:: ders Skill kopyası kişiye uzun PowerShell komutuyla verilmez
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium
+  - kanit:: elle_komut.py: skills_hedefi_mi+kopyala_komutu guard; test_elle_komut_121.py: 2 yeni test; 8/8 OK
+- [ ] **11** Önlem: uvx mypy exe Uygulama Denetimi'ne takılırsa python -m mypy [id:: eko-ksf-11] ^eko-ksf-11
+  - oncelik:: P1
+  - ders:: uvx mypy exe Uygulama Denetimi'ne takılırsa python -m mypy
+  - kaynak:: ders uvx mypy exe Uygulama Denetimi'ne takılırsa python -m mypy
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
