@@ -3,7 +3,8 @@
 (sorunun `cozum` alanı, maddenin `sorun::` alanı ya da bekleyen istek) yenisi açılmaz; çalıştırma tekrarında aynı
 sorun için ikinci madde olmaz. 62b: dış sorun (kurulum, hesap, kişinin işi; K-0203) madde açmaz, yeni teşhis ya da sorun
 yazmaz; yalnız tek satır "senden bekleyen" olarak anılır, madde sorun kapanana kadar bekler.
-62c: dolu dersin "Nasıl yakalanır" satırının testte / kodda karşılığı yoksa P1 önlem maddesi, aynı ders bir kez.
+62c: dolu dersin "Nasıl yakalanır" satırının testte / kodda karşılığı yoksa P1 önlem maddesi, aynı ders bir kez; ders maddesini
+ekip üyesi makine açmaz, ana makine açar (EKO-KSF-16).
 62d: `baslangic` sorun + ders planını çalıştırıp `sira duzenle` ile sıralar; `yh kos devret` başında çağrılır.
 MOT-KOS-113: sınırlı koşuda hazırlık hedef maddeleri sınırın dışına itmez; `sinirli_baslangic` gerekirse sınırı büyütür."""
 
@@ -145,8 +146,13 @@ def dersleri_planla(ayar: Ayar, uygula: bool = True) -> list[Plan]:
     """Dolu (taslak olmayan) dersin yakalama satırı testte / kodda karşılıksızsa P1 önlem maddesi açar.
 
     Aynı ders için `ders::` alanlı madde (açık ya da bitmiş) varsa yenisi açılmaz. Yakalama satırı olmayan ders atlanır.
+    Ekip üyesi makine (`git config yh.ekip uye`) ders maddesi açmaz: ders kaydı iki klonda aynı, ikisi de açarsa
+    madde ikilenir; ana makine açar, üye ana daldan alır (EKO-KSF-16).
     """
-    from . import islem, kalip
+    from . import ekip, islem, kalip
+
+    if ekip.makine_rolu(ayar.kok) == "uye":
+        return []
 
     kok = ayar.baglayici("hafiza")
     if kok is None or not kok.is_dir():

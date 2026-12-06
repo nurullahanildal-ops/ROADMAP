@@ -72,12 +72,13 @@ kilometre: "[[FAZ 0 Keşif ve ana plan]]"
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
   - kanit:: kullanilmis_kimlikler artık HEAD'e alınmamış yh/* dallarındaki kodları da sayıyor (islem.py _dal_kimlikleri, ağsız). Yeni tests/test_kimlik_dal_ksf15.py (2 test) + test_islem 26 OK; ice/yarim/tasi bağlı testler 230 OK (4 atlandı); ruff ve mypy temiz
-- [ ] **16** Önlem: İki makinede aynı anda devret aynı ders önlem maddelerini aynı kodlarla iki kez açtı [id:: eko-ksf-16] ^eko-ksf-16
+- [x] **16** Önlem: İki makinede aynı anda devret aynı ders önlem maddelerini aynı kodlarla iki kez açtı [id:: eko-ksf-16] ^eko-ksf-16
   - oncelik:: P1
   - ders:: İki makinede aynı anda devret aynı ders önlem maddelerini ay
   - kaynak:: ders İki makinede aynı anda devret aynı ders önlem maddelerini ay
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
+  - kanit:: hazirla.dersleri_planla ekip üyesinde (yh.ekip=uye) ders maddesi açmaz; test_ders_maddesini_ekip_uyesi_acmaz_ana_acar; hazirla'ya bağlı 8 test dosyası 84 test OK; ruff ve mypy motor temiz
 - [ ] **17** Önlem: Kişi kararı kodu silince ona bağlı açık madde ve sorun açık kaldı [id:: eko-ksf-17] ^eko-ksf-17
   - oncelik:: P1
   - ders:: Kişi kararı kodu silince ona bağlı açık madde ve sorun açık

@@ -1,7 +1,9 @@
 from __future__ import annotations
 
+from unittest import mock
+
 from tests.ornek import KasaTesti
-from yolharitasi import hazirla, islem
+from yolharitasi import ekip, hazirla, islem
 
 
 class HazirlaTesti(KasaTesti):
@@ -111,6 +113,18 @@ class HazirlaTesti(KasaTesti):
         n = len(self.harita().maddeler)
         self.assertEqual(len(hazirla.dersleri_planla(self.ayar, uygula=False)), 1)
         self.assertEqual(len(self.harita().maddeler), n)
+
+    def test_ders_maddesini_ekip_uyesi_acmaz_ana_acar(self) -> None:
+        """İki makine aynı dersi ayrı ayrı planlayınca aynı kodlu madde iki kez açılıyordu (EKO-KSF-16)."""
+        self._ders("ders-bir", "gözle")
+        n = len(self.harita().maddeler)
+        with mock.patch.object(ekip, "makine_rolu", return_value="uye"):
+            self.assertEqual(hazirla.dersleri_planla(self.ayar), [])
+            self.assertEqual(hazirla.dersleri_planla(self.ayar, uygula=False), [])
+        self.assertEqual(len(self.harita().maddeler), n)
+        with mock.patch.object(ekip, "makine_rolu", return_value="ana"):
+            self.assertEqual([p.sorun for p in hazirla.dersleri_planla(self.ayar)], ["ders-bir"])
+        self.assertEqual(len(self.harita().maddeler), n + 1)
 
     def _devret(self, azami: int) -> tuple[str, int, list[str]]:
         from yolharitasi import kos
