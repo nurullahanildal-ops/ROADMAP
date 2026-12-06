@@ -30,3 +30,9 @@ kilometre: "[[FAZ 0 Keşif ve ana plan]]"
   - dosyalar:: yol-haritasi/sorunlar/S-0092 Skill önerisi «eko-ksf» iş türü tekrarlıyor.md
   - sade:: Skill sorununu çözüldü olarak işaretle ve ana görevi kapat.
   - kanit:: dosya: yol-haritasi/sorunlar/S-0092 Skill önerisi «eko-ksf» iş türü tekrarlıyor.md durum:kapandi
+- [ ] **10** Önlem: Skill kopyası kişiye uzun PowerShell komutuyla verilmez [id:: eko-ksf-10] ^eko-ksf-10
+  - oncelik:: P1
+  - ders:: Skill kopyası kişiye uzun PowerShell komutuyla verilmez
+  - kaynak:: ders Skill kopyası kişiye uzun PowerShell komutuyla verilmez
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium
