@@ -96,3 +96,5 @@
 - [[Kendi haritası devir testi olay günlüğü arşivlenince düşer]] — test_devir.GercekOlaylarTesti.test_kendi_haritasi: IndexError list index out of 
 - [[Üye makinede ekip kapanış commit'i sürücüyü git ihlaliyle du]] — Laptop (ekip üye) koşusu MOT-EKP-5a bitince 'DUR git ihlali: HEAD hareket etti: 
 - [[Gece koşusu öbür makinenin sahipliğinde çıkar, iki makine ay]] — Masaüstü EKO gece koşusu 'EKO-KSF-1a başlatılamaz: MOT-EKP-5a ile aynı dosya, ba
+- [[Uzun süren otomatik iş paylaşılan ağaçta kirliliği her adımd]] — ekip oto_al dakikalarca dal sınarken kişi kod yazarsa, sonraki dalın öncesinde b
+- [[uvx mypy exe Uygulama Denetimi'ne takılırsa python -m mypy]] — uvx --python 3.12 mypy motor: Failed to spawn mypy, Uygulama Denetimi ilkesi bu 

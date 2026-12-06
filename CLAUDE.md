@@ -9,7 +9,8 @@ Depo açık yayınlanmaz: öteki proje adı, e-posta, ev yolu depoda bulunabilir
 - **Dil:** belgeler ve kullanıcıya görünen metin Türkçe, düz ve kısa.
 - **Python:** yalnız standart kitaplık, 3.11+. Çalıştırma: `py -3.12 -m yolharitasi …` (`motor/` PYTHONPATH'te). Venv yok: bu
   makinede yeni venv `python.exe` Uygulama Denetimi'ne takılıyor.
-- **Test:** `py -3.12 -m unittest discover -s tests -t .`; `uvx ruff check .` ve `uvx --python 3.12 mypy motor` temiz olmalı (düz `uvx mypy` Uygulama Denetimi'ne takılır).
+- **Test:** `py -3.12 -m unittest discover -s tests -t .`; `uvx ruff check .` ve `uvx --python 3.12 mypy motor` temiz olmalı (düz `uvx mypy` Uygulama Denetimi'ne takılır; o da takılırsa
+  `uvx --python 3.12 --from mypy python -m mypy motor`).
 - **Satır sonu:** LF (`.gitattributes`). Write aracı CRLF yazabilir; kontrol et.
 - **Commit / push:** iki makinede de otomatik (kişi kararı 2026-12-05, K-0322); `.claude/settings.json` bunları açar.
   Force push, `--mirror` ve uzak dal silme yasak.

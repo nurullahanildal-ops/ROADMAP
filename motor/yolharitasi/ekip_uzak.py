@@ -230,8 +230,9 @@ def dinle(
     baslat: Callable[[Ayar, str], str] | None = None,
     canli: Callable[[int], bool] | None = None,
     saat: Callable[[], float] = time.time,
+    esitle: Callable[[Ayar], str] | None = None,
 ) -> str:
-    """Görevin tek turu. Çıktı tek satır (görev günlüğü)."""
+    """Görevin tek turu. Çıktı tek satır (görev günlüğü). `esitle`: eşitleme turu (varsayılan ayrı süreç)."""
     from . import ekip_esit, ekip_kos, kos, olay
 
     if not ekip_kos.rol(ayar.kok):
@@ -257,12 +258,14 @@ def dinle(
         es_once = esler(ayar.kok, ayar.harita, saat)
         es = _esleri_yaz(ayar, saat)
         degisti = _getir(ayar) | (_es_ozu(es) != _es_ozu(es_once))
-        try:
-            esit = ekip_esit.tur(ayar, kosu, saat)
-        except Exception as e:  # noqa: BLE001  eşitleme hatası dinleyi (istek, nabız) bozmaz
-            esit = [f"eşitleme hatası: {type(e).__name__}: {e}"[:200]]
-        parca += esit
-        degisti |= bool(esit)
+        if not kosu and ekip_esit.acik(ayar):
+            try:
+                esit = (esitle or ekip_esit.arka_baslat)(ayar)
+            except Exception as e:  # noqa: BLE001  eşitleme hatası dinleyi (istek, nabız) bozmaz
+                esit = f"eşitleme hatası: {type(e).__name__}: {e}"[:200]
+            if esit:
+                parca.append(esit)
+                degisti = True
         if degisti and _panel_tazele(ayar):
             parca.append("panel tazelendi")
         parca.append("eşler: " + (", ".join(f"{a} {'açık' if e['acik'] else 'kapalı'}" for a, e in es.items()) or "yok"))

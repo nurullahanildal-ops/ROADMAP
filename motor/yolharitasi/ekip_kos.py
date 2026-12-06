@@ -421,10 +421,18 @@ def oto_al_acik(ayar: Ayar) -> bool:
     return bool(ayar.ham.get("ekip", {}).get("oto_al")) and rol(ayar.kok) == "ana"
 
 
-def oto_al(ayar: Ayar, calistir: Callable[[str, Path], tuple[int, str]] | None = None) -> list[str]:
+def oto_al(
+    ayar: Ayar,
+    calistir: Callable[[str, Path], tuple[int, str]] | None = None,
+    en_cok: int = 0,
+    dur: Callable[[], bool] | None = None,
+) -> list[str]:
     """Ana makine gece koşusunda öbür makineyi beklerken: bekleyen ekip dalları sınanır, geçen birleştirilir ve ana dal
     itilir (sahiplik sonraki seçimde kalkar, zincir ana dalda ilerler). Çakışan / kırık dal kişiye kalır; aynı uç commit
-    bir daha sınanmaz (`ekip_oto_al_red`). Harita notu dışında kirli ağaçta hiçbir şey yapılmaz. Döner: olay satırları."""
+    bir daha sınanmaz (`ekip_oto_al_red`). Harita notu dışında kirli ağaçta hiçbir şey yapılmaz; sınama sürerken ağaç
+    kod değişikliğiyle kirlenirse birleşim yapılmaz (kişinin yarım işi "harita notu" diye commit'lenmez).
+    `en_cok` > 0: en çok bu kadar dal sınanır. `dur()` doğruysa (ör. bu makinede koşu başladı) birleşimden önce durulur.
+    Döner: olay satırları."""
     from . import olay
 
     if not oto_al_acik(ayar):
@@ -447,10 +455,14 @@ def oto_al(ayar: Ayar, calistir: Callable[[str, Path], tuple[int, str]] | None =
     )
     reddedilen = {a for a, n in red_sayisi.items() if n >= OTO_AL_DENEME}
     satirlar: list[str] = []
+    sinanan = 0
     for d in liste:
         uc = _git(ayar.kok, "rev-parse", f"{ekip.UZAK}/{d.dal}", zaman=20)[1]
         if (d.dal, uc) in reddedilen:
             continue
+        if en_cok and sinanan >= en_cok:
+            break
+        sinanan += 1
         if d.cakisma:
             neden = f"ekip al: {d.dal} çakışıyor ({', '.join(d.cakisma[:5])}); kişiye kaldı"
         else:
@@ -460,8 +472,14 @@ def oto_al(ayar: Ayar, calistir: Callable[[str, Path], tuple[int, str]] | None =
             olay.yaz(ayar.durum_dizini, "ekip_oto_al_red", dal=d.dal, uc=uc, neden=neden[:200])
             satirlar.append(neden[:200])
             continue
+        if dur and dur():
+            satirlar.append("ekip al: durdu (bu makinede koşu başladı)")
+            break
         kirli = kirli_yollar(ayar.kok)
-        if kirli:  # yalnız harita notu (yukarıda bakıldı): birleşimden önce commit'lenir
+        if kirli and not yalniz_harita(ayar, kirli):
+            satirlar.append("ekip al: ağaçta kod değişikliği var, birleştirilmedi")
+            break
+        if kirli:  # yalnız harita notu: birleşimden önce commit'lenir
             _git(ayar.kok, "add", "-A", "--", *kirli, zaman=60)
             _git(ayar.kok, "commit", "--quiet", "-m", "yh: harita notları (ekip oto al öncesi)", zaman=120)
         try:
