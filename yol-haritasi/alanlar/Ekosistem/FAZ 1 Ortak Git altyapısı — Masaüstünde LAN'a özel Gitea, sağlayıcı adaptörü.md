@@ -143,3 +143,11 @@ Amaç: Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü, GitHub aynası,
   - oncelik:: P0
   - sorun:: S-0095
   - kanit:: S-0095'teki 4 test (test_oto_genislik_77c ×2, test_hiz_75b.test_hiz_artar_sonraki_dolumda, test_haritaveri_ayrinti.test_2000_madde) YH_YAVAS_TEST=1 ile geçti: 11 test OK, 69.9 sn. Tam takım 3347 testte yalnız test_kur ×3 düştü (git clone: .git dubious ownership, ortam); mypy + ruff temiz (7cd06f43)
+- [?] **11** Çözüm: Skill sağlığı: «eko-git» eşik aştı [id:: eko-git-11] ^eko-git-11
+  - oncelik:: P2
+  - sorun:: S-0097
+  - soru:: «eko-git» skill'i kullanılan işlerde ortalama 2940351 token, skill'siz işlerin 3,0 katı. Bu skill güncellensin mi?
+  - secenek:: Güncelle: skill-creator eval ile ölç, açıklamayı ve talimatı düzelt
+  - secenek:: Olduğu gibi kalsın
+  - secenek:: Bu projede kullanma
+  - oneri:: Güncelle: skill-creator eval ile ölç, açıklamayı ve talimatı düzelt
