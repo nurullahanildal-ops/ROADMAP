@@ -372,9 +372,9 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("--onay", action="store_true", help="UYARI'yı (aynı alan / ortak dosya / bağımlılık) kişi onayladı: başlat")
     k.add_argument("--kos", action="store_true", help="kokpit Ajan başlat: maddeyi öne al, koşuyu (/yh-kos gibi) başlat")
     k.add_argument("--json", action="store_true")
-    k = alt.add_parser("eko", help="ekosistem envanteri: tara [dizin] (EKO-KSF-1)")
-    k.add_argument("eylem", choices=("tara",), nargs="?", default="tara")
-    k.add_argument("dizin", nargs="?", default="", help="tara: kök dizin (yoksa C:\\)")
+    k = alt.add_parser("eko", help="ekosistem envanteri: tara [dizin] · saglik git (EKO-KSF-1, EKO-GIT-3c)")
+    k.add_argument("eylem", choices=("tara", "saglik"), nargs="?", default="tara")
+    k.add_argument("dizin", nargs="?", default="", help="tara: kök dizin (yoksa C:\\) · saglik: hedef (git)")
     k.add_argument("--json", action="store_true", help="makine okur biçim")
     k.add_argument("--ozet", action="store_true", help="yalnız özet istatistik (toplam, işaretçi dağılımı, atlanan)")
     k = alt.add_parser("ders", help="projenin hafızasına ders yaz (BEYİN'e yazılmaz, K-0012)")
@@ -848,6 +848,15 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
     elif a.komut == "eko":
         import json as _json
 
+        if getattr(a, "eylem", "tara") == "saglik":
+            hedef = getattr(a, "dizin", "") or "git"
+            if hedef != "git":
+                print(f"bilinmeyen hedef: {hedef} (desteklenen: git)")
+                return 1
+            from .eko import saglik as _eko_saglik
+            s = _eko_saglik.git_saglik()
+            print(_eko_saglik.metin(s))
+            return 0 if s.temiz else 1
         from . import envanter as _envanter
         kok = Path(a.dizin) if a.dizin else Path("C:\\")
         sonuc = _envanter.tara(kok)
