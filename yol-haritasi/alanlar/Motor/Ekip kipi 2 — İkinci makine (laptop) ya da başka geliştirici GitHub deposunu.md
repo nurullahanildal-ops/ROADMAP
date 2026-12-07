@@ -50,7 +50,7 @@ kod: MOT-EKP
   - sade:: Telefondan verilen cevap iki bilgisayarda ayrı karar olmasın, laptop koşusu durmasın
   - bulundu:: mot-kos-125
   - oncelik:: P3
-- [ ] **17** Sürekli koşuda laptop dalları da alınsın: oto_al yalnız sürücü beklerken çalışıyor, sürekli kipte hiç beklemediği için laptop işleri ana dala girmiyor (son oto_al 04:22, MOT-VRM-30 bekledi) [id:: mot-ekp-17] ^mot-ekp-17
+- [ ] **17** Sürekli koşuda laptop dalları da alınsın: oto_al yalnız sürücü beklerken çalışıyor, sürekli kipte hiç beklemediği için laptop işleri ana dala girmiyor (son oto_al 04:22, MOT-VRM-30 bekledi) [id:: mot-ekp-17] [dependsOn:: mot-bey-13b] ^mot-ekp-17
   - efor:: sonnet-medium
   - sade:: Laptopun bitirdiği işler masaüstü durmadan da ana dala girsin
   - bulundu:: mot-kos-128a

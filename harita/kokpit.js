@@ -1,5 +1,5 @@
 // @ts-check
-// Kokpit: harita.json'dan altı kutu (F-0012, MOT-HRT-2a). Düz JS, ağsız, bağımlılıksız.
+// Kokpit: harita.json'dan kutular ve sekmeler (F-0012, MOT-HRT-2a, EKO-KPT-7a). Düz JS, ağsız, bağımlılıksız.
 // kokpitHtml(veri) saf işlevdir (DOM'a dokunmaz): node ile sınanır, sayfa ve VS Code paneli aynısını kullanır.
 "use strict";
 
@@ -729,6 +729,89 @@ function kokpitHtml(veri) {
   return '<div class="kokpit">' + basla(v) + [kaldik(p, v), sirada(p), beklenen(p, v), sorunlar(v), toplamaPanel(v), kosuSonu(p), hatalar(v), bitis(p)].join("") + "</div>";
 }
 
+// EKO-KPT-7a: altı sekme. Her işlev saf; verisi olmayan sekme boş döner ve listeye girmez.
+var SEKME_EN_COK = 30;
+
+function sekmeListe(satirlar, sayi) {
+  var fazla = (sayi === undefined ? satirlar.length : sayi) - Math.min(satirlar.length, SEKME_EN_COK);
+  return liste(satirlar.slice(0, SEKME_EN_COK)) + (fazla > 0 ? '<p class="sade">+ ' + fazla + " tane daha</p>" : "");
+}
+
+function sekmeKutu(baslik, bolumler) {
+  // kartSar kullanılmaz: sekme zaten tam listedir, "Detaylar" düğmesi gerekmez
+  return kutu("", baslik, '<div class="kgovde">' + bolumler.join("") + "</div>");
+}
+
+function sekmeBolum(ad, satirlar, sayi) {
+  var n = sayi === undefined ? satirlar.length : sayi;
+  return "<h4>" + esc(ad) + " (" + n + ")</h4>" + (satirlar.length ? sekmeListe(satirlar, n) : '<p class="sade">Yok.</p>');
+}
+
+function islerPanel(v) {
+  var yol = v.yol || [], ustler = {};
+  if (!yol.length) return "";
+  yol.forEach(function (m) { if (m.ust) ustler[m.ust] = true; });
+  var yaprak = yol.filter(function (m) { return !ustler[m.kod]; });
+  return sekmeKutu("İş Listesi", ["/", "y", "?", "!", " "].map(function (d) {
+    var l = yaprak.filter(function (m) { return durumAnahtar(m) === d; });
+    return l.length ? sekmeBolum(DURUMAD[d], l.map(kod)) : "";
+  }).concat('<p class="sade">Biten ve iptal edilenler yol haritasında.</p>'));
+}
+
+function depolarPanel(v) {
+  var s = v.serit || {}, c = (v.pano || {}).commitlenmemis, motorlar = v.motorlar || [];
+  if (!c && !s.dal) return "";
+  c = c || {};
+  var son = c.son_commit;
+  return sekmeKutu("Git / Ortak Depolar", [
+    gitSatiri(s),
+    son ? '<p>Son commit: <b class="kod">' + esc(son.sha) + "</b> " + esc(son.konu) + "</p>" : '<p class="sade">Commit yok.</p>',
+    sekmeBolum("Commit'lenmemiş dosyalar", (c.dosyalar || []).map(function (y) { return dosyaAc(y); }), c.sayi || 0),
+    sekmeBolum("Bağlı projeler", motorlar.map(function (m) {
+      return "<b>" + esc(m.ad) + '</b> <span class="sade">' + esc(m.kok) + (m.kurulu ? "" : " · " + esc(m.hata || "kurulu değil")) + "</span>";
+    }))
+  ]);
+}
+
+function bilgiPanel(v) {
+  var k = v.kararlar || [], s = v.sorunlar || {}, d = s.dersler || [];
+  if (!k.length && !d.length) return "";
+  return sekmeKutu("Bilgi ve Kararlar", [
+    sekmeBolum("Kararlar", k.map(function (x) {
+      return ac("karar", x.id, "<b>" + esc(x.id) + "</b>") + " " + esc(String(x.soru || "").slice(0, 90)) +
+        '<div class="sade">' + (x.cevap ? "Cevap: " + esc(cevapTemiz(x.cevap).slice(0, 90)) : "Cevap bekliyor") + "</div>";
+    })),
+    sekmeBolum("Dersler", d.map(function (x) { return ac("ders", x.baslik, esc(String(x.baslik || "").slice(0, 90))); }), s.ders_sayi || d.length)
+  ]);
+}
+
+function araclarPanel(v) {
+  var a = v.araclar || [];
+  if (!a.length) return "";
+  return sekmeKutu("Skills / MCP / Hooks", [["skill", "Skill'ler"], ["mcp", "MCP sunucuları"], ["kanca", "Kancalar (hooks)"], ["eklenti", "Eklentiler"], ["ajan", "Ajanlar"]].map(function (t) {
+    return sekmeBolum(t[1], a.filter(function (x) { return x.tur === t[0]; }).map(function (x) {
+      return (x.yol ? dosyaAc(x.yol, esc(x.ad)) : esc(x.ad)) + ' <span class="sade">' + (x.olay ? esc(x.olay) + " · " : "") + (x.kapsam === "proje" ? "proje" : "kullanıcı") + "</span>";
+    }));
+  }));
+}
+
+function modellerPanel(v) {
+  var m = v.modeller || {}, k = m.kademeler || [];
+  if (!k.length) return "";
+  return sekmeKutu("Modeller", [liste(k.map(function (x) {
+    var ek = (x.kademe === m.varsayilan ? " · varsayılan" : "") + (x.kademe === m.buyuk ? " · büyük iş" : "");
+    return "<b>" + esc(x.model) + "</b> · efor " + esc(x.efor) + '<span class="sade">' + ek + "</span>";
+  }))]);
+}
+
+function ayarlarPanel(v) {
+  var a = v.ayarlar || [];
+  if (!a.length) return "";
+  return sekmeKutu("Ayarlar", [liste(a.map(function (x) { return "<b>" + esc(x.ad) + ":</b> " + esc(x.deger); }))]);
+}
+
+var YENI_SEKMELER = [["isler", islerPanel], ["depolar", depolarPanel], ["bilgi", bilgiPanel], ["araclar", araclarPanel], ["modeller", modellerPanel], ["ayarlar", ayarlarPanel]];
+
 // Yerleşim (MOT-HRT-16a; MOT-HRT-27a: Pano / Komutlar sekmesi): tek sayfa; üst şerit, son bakış bandı, altı kart tek satır, ortada metro + sağ ayrıntı, alt şerit (sekme yok).
 // BEYİN düğmesi (MOT-HRT-22b): ek kasa ayarlıysa görünür; panel iletisinden {beyin:true} gelince açılır.
 var BEYIN_VAR = false;
@@ -944,6 +1027,236 @@ if (typeof document !== "undefined" && document.addEventListener) {
 
 // Genel Bakış (EKO-KPT-3b): ilerleme, aktif projeler, biten / bekleyen, engeller, son commit, son olaylar. Hepsi
 // hazır veriden; ilerleme verisi (pano.bitis) yoksa panel yok (boş döner), sayı uydurulmaz.
+// (Aşağıdaki Genel Bakış'tan önce: Ekosistem grafiği.)
+
+// Ekosistem grafiği (EKO-KPT-4b): proje > dal > alan bileşik düğümleri, kenar "önce biten → bekleyen". Veri harita.json
+// (yol, ayrinti.bagimli, sorunlar, motorlar). Çizim cytoscape ile yalnız VS Code panelinde; süzgeç ve görünüm kalır.
+var GRAF = { durum: "acik", dal: "", secili: "", yer: {}, gorunum: null, veri: null, cy: null, izle: null };
+var GRAF_DURUM = [["acik", "Açık işler"], ["etki", "Sorunlu ve etkilenen"], ["tum", "Tüm işler"]];
+function grafikSec(durum, dal) {
+  GRAF.durum = GRAF_DURUM.some(function (x) { return x[0] === durum; }) ? durum : "acik";
+  GRAF.dal = String(dal || "");
+  GRAF.gorunum = null; // süzülen küme ekrana yeniden sığdırılır
+}
+// Kenar yönünde (ters: geriye) ulaşılan bütün düğümler; başlangıçtakiler girmez, döngü takılmaz.
+function grafikUlas(kenarlar, idler, ters) {
+  var komsu = {}, gorulen = {}, sira = idler.slice(), l = [];
+  kenarlar.forEach(function (k) {
+    var a = ters ? k.hedef : k.kaynak;
+    (komsu[a] = komsu[a] || []).push(ters ? k.kaynak : k.hedef);
+  });
+  idler.forEach(function (id) { gorulen[id] = true; });
+  for (var i = 0; i < sira.length; i++) (komsu[sira[i]] || []).forEach(function (x) {
+    if (!gorulen[x]) { gorulen[x] = true; sira.push(x); l.push(x); }
+  });
+  return l;
+}
+function grafikAg(v) {
+  v = v || {};
+  var dugumler = [], kenarlar = [], var_ = {}, ay = v.ayrinti || {};
+  (v.yol || []).forEach(function (m) {
+    var id = String(m.kod || "").toLowerCase();
+    if (!id || var_[id]) return;
+    var_[id] = { id: id, kod: m.kod, baslik: m.baslik, durum: m.durum, dal: m.ana || m.alan || "", alan: m.alan || "", ust: String(m.ust || "").toLowerCase() };
+    dugumler.push(var_[id]);
+  });
+  dugumler.forEach(function (d) {
+    ((ay[d.kod] || {}).bagimli || []).forEach(function (b) {
+      var k = String(b).toLowerCase();
+      if (var_[k]) kenarlar.push({ kaynak: k, hedef: d.id, tur: "bagimli" });
+    });
+    if (var_[d.ust]) kenarlar.push({ kaynak: d.id, hedef: d.ust, tur: "ust" }); // üst iş, parçası bitince biter
+  });
+  // Sorun etkisi: açık sorunlu ya da engelli iş ve onu (zincirle) bekleyen açık işler
+  var kok = {};
+  ((v.sorunlar || {}).acik || []).forEach(function (s) {
+    var id = String((s.madde || {}).kod || "").toLowerCase();
+    if (var_[id]) kok[id] = true;
+  });
+  dugumler.forEach(function (d) { if (d.durum === "!") kok[d.id] = true; });
+  var acikKenar = kenarlar.filter(function (k) { var d = var_[k.hedef].durum; return d !== "x" && d !== "-"; });
+  Object.keys(kok).forEach(function (id) { var_[id].sorun = true; });
+  grafikUlas(acikKenar, Object.keys(kok), false).forEach(function (id) { var_[id].etkilenen = true; });
+  return { dugumler: dugumler, kenarlar: kenarlar };
+}
+// Süzülmüş cytoscape öğeleri. Yerleşim burada hesaplanır (preset): alan kutuları yan yana, kutu içinde sütun = bağımlılık derinliği.
+function grafikOgeler(v) {
+  var ag = grafikAg(v);
+  var secilen = ag.dugumler.filter(function (d) {
+    if (GRAF.dal && d.dal !== GRAF.dal) return false;
+    if (GRAF.durum === "tum") return true;
+    if (GRAF.durum === "etki") return !!(d.sorun || d.etkilenen);
+    return d.durum !== "x" && d.durum !== "-";
+  });
+  var var_ = {};
+  secilen.forEach(function (d) { var_[d.id] = d; });
+  var kenarlar = ag.kenarlar.filter(function (k) { return var_[k.kaynak] && var_[k.hedef]; });
+  var onceki = {}, derin = {};
+  kenarlar.forEach(function (k) { if (var_[k.kaynak].alan === var_[k.hedef].alan) (onceki[k.hedef] = onceki[k.hedef] || []).push(k.kaynak); });
+  function derinlik(id) {
+    if (derin[id] === undefined) {
+      derin[id] = 0; // döngüde geri dönüş 0 sayılır
+      derin[id] = (onceki[id] || []).reduce(function (n, x) { return Math.max(n, derinlik(x) + 1); }, 0);
+    }
+    return derin[id];
+  }
+  var alanlar = {}, sira = [];
+  secilen.forEach(function (d) {
+    var a = d.dal + "|" + d.alan;
+    if (!alanlar[a]) { alanlar[a] = []; sira.push(a); }
+    alanlar[a].push(d);
+  });
+  var ogeler = [], dallar = {}, x = 0, y = 0, satir = 0;
+  if (secilen.length) ogeler.push({ data: { id: "p:", etiket: String((v || {}).proje || "bu proje") }, classes: "kume" });
+  sira.sort().forEach(function (a) {
+    var l = alanlar[a], dal = l[0].dal, alan = l[0].alan, ust = "d:" + dal;
+    if (!dallar[dal]) { dallar[dal] = true; ogeler.push({ data: { id: ust, etiket: dal, parent: "p:" }, classes: "kume" }); }
+    if (alan !== dal) { ust = "a:" + a; ogeler.push({ data: { id: ust, etiket: alan, parent: "d:" + dal }, classes: "kume" }); }
+    var sutun = {}, bas = {}, top = 0, genis = 0, yuksek = 0;
+    var yer = l.map(function (d) {
+      var s = derinlik(d.id), n = sutun[s] || 0;
+      sutun[s] = n + 1;
+      return { d: d, s: s, n: n };
+    });
+    // Uzun sütun 8 satırda bölünür; sonraki derinlikler sağa kayar
+    Object.keys(sutun).map(Number).sort(function (p, q) { return p - q; }).forEach(function (s) { bas[s] = top; top += Math.ceil(sutun[s] / 8); });
+    yer.forEach(function (z) {
+      z.px = (bas[z.s] + Math.floor(z.n / 8)) * 130; z.py = (z.n % 8) * 55;
+      genis = Math.max(genis, z.px); yuksek = Math.max(yuksek, z.py);
+    });
+    if (x && x + genis > 1800) { x = 0; y += satir + 120; satir = 0; }
+    yer.forEach(function (z) {
+      var d = z.d;
+      ogeler.push({
+        data: { id: d.id, etiket: d.kod, kod: d.kod, parent: ust },
+        position: { x: x + z.px, y: y + z.py },
+        classes: [d.durum === "x" || d.durum === "-" ? "biten" : d.durum === "/" ? "suren" : d.durum === "?" ? "soru" : "",
+          d.sorun ? "sorun" : d.etkilenen ? "etkilenen" : ""].join(" ").trim()
+      });
+    });
+    x += genis + 200; satir = Math.max(satir, yuksek);
+  });
+  var m = (v || {}).motorlar || [];
+  if (m.length && !GRAF.dal && GRAF.durum !== "etki") {
+    ogeler.push({ data: { id: "m:", etiket: "Bağlı projeler" }, classes: "kume" });
+    m.forEach(function (o, i) {
+      ogeler.push({ data: { id: "m:" + o.ad, etiket: o.ad + (o.kurulu ? " %" + Math.trunc(Number(o.yuzde) || 0) : ""), parent: "m:" },
+        position: { x: -260, y: i * 70 }, classes: "proje" });
+    });
+  }
+  kenarlar.forEach(function (k) {
+    ogeler.push({ data: { id: k.tur + ":" + k.kaynak + ">" + k.hedef, source: k.kaynak, target: k.hedef }, classes: k.tur });
+  });
+  return ogeler;
+}
+// Seçilen işin bağlıları: önce bitmesi gerekenler ve onu bekleyenler (zincirin tamamı, süzgeçten bağımsız).
+function grafikBaglar(v, id) {
+  var ag = grafikAg(v), var_ = {};
+  ag.dugumler.forEach(function (d) { var_[d.id] = d; });
+  var al = function (ters) { return grafikUlas(ag.kenarlar, [id], ters).map(function (x) { return var_[x]; }); };
+  return var_[id] ? { madde: var_[id], once: al(true), sonra: al(false) } : null;
+}
+function grafikBilgi(v, id) {
+  var b = id && grafikBaglar(v, id);
+  if (!b) return '<p class="sade">Bir düğüme tıkla: bağlı işler burada görünür.</p>';
+  var parca = function (ad, l) {
+    return "<h4>" + ad + " (" + l.length + ")</h4>" + liste(l.slice(0, 12).map(kod)) + (l.length > 12 ? '<p class="sade">+' + (l.length - 12) + " iş daha</p>" : "");
+  };
+  return "<p>" + kod(b.madde) + "</p>" + parca("Önce bitmesi gereken", b.once) + parca("Bunu bekleyen", b.sonra);
+}
+function grafikPanel(v) {
+  if (!((v || {}).yol || []).length) return "";
+  var ag = grafikAg(v), dallar = [];
+  ag.dugumler.forEach(function (d) { if (dallar.indexOf(d.dal) < 0) dallar.push(d.dal); });
+  if (dallar.indexOf(GRAF.dal) < 0) GRAF.dal = "";
+  var secenek = function (deger, ad, secili) { return '<option value="' + esc(deger) + '"' + (deger === secili ? " selected" : "") + ">" + esc(ad) + "</option>"; };
+  var sorunlu = ag.dugumler.filter(function (d) { return d.sorun; });
+  var etkilenen = ag.dugumler.filter(function (d) { return d.etkilenen; }).length;
+  var g = '<p><select class="grafdurum" aria-label="Grafikte gösterilen işler">' +
+    GRAF_DURUM.map(function (x) { return secenek(x[0], x[1], GRAF.durum); }).join("") + "</select> " +
+    '<select class="grafdal" aria-label="Grafikte gösterilen dal">' + secenek("", "Tüm dallar", GRAF.dal) +
+    dallar.map(function (d) { return secenek(d, d, GRAF.dal); }).join("") + "</select> " +
+    '<button type="button" class="grafsigdir" title="Grafiği ekrana sığdırır">Sığdır</button></p>' +
+    "<p>Sorun etkisi: " + sorunlu.length + " sorunlu iş, onları bekleyen " + etkilenen + " iş.</p>" + liste(sorunlu.slice(0, 5).map(kod)) +
+    '<div class="ekograf"><p class="sade">Grafik çizilemedi: çizim kütüphanesi bu sayfada yüklü değil.</p></div>' +
+    '<div class="grafbilgi">' + grafikBilgi(v, GRAF.secili) + "</div>";
+  return kutu("grafikkutu", "Ekosistem Haritası", g);
+}
+// cytoscape CSS değişkeni okumaz: tema renkleri çizim anında çözülür.
+function grafikStil(el) {
+  var s = getComputedStyle(el), al = function (ad, yoksa) { return s.getPropertyValue(ad).trim() || yoksa; };
+  var yazi = al("--yh-yazi", "#888"), kenar = al("--yh-kenar", "#999"), kart = al("--yh-kart", "#ddd");
+  return [
+    { selector: "node", style: { label: "data(etiket)", color: yazi, "font-size": 11, "text-valign": "center", "text-halign": "center",
+      shape: "round-rectangle", width: 112, height: 30, "background-color": kart, "border-width": 1, "border-color": kenar } },
+    { selector: "node.kume", style: { "text-valign": "top", "background-opacity": 0.08, "font-size": 14 } },
+    { selector: "node.biten", style: { opacity: 0.55 } },
+    { selector: "node.suren", style: { "border-width": 3, "border-color": "#2f80ed" } },
+    { selector: "node.soru", style: { "border-width": 3, "border-color": "#9b59b6" } },
+    { selector: "node.etkilenen", style: { "border-width": 3, "border-color": "#e69500" } },
+    { selector: "node.sorun", style: { "border-width": 4, "border-color": "#d9363e" } },
+    { selector: "edge", style: { width: 1, "line-color": kenar, "target-arrow-color": kenar, "target-arrow-shape": "triangle", "curve-style": "bezier" } },
+    { selector: "edge.ust", style: { "line-style": "dashed" } },
+    { selector: ".soluk", style: { opacity: 0.12 } }
+  ];
+}
+function grafikVurgula(cy) {
+  var b = GRAF.secili && grafikBaglar(GRAF.veri, GRAF.secili);
+  cy.elements().removeClass("soluk");
+  if (!b || !cy.getElementById(GRAF.secili).length) return;
+  var acik = {};
+  [b.madde].concat(b.once, b.sonra).forEach(function (d) { acik[d.id] = true; });
+  cy.nodes().not(".kume").forEach(function (n) { if (!acik[n.id()]) n.addClass("soluk"); });
+  cy.edges().forEach(function (k) { if (!acik[k.source().id()] || !acik[k.target().id()]) k.addClass("soluk"); });
+}
+// Her yeniden çizimden sonra çağrılır; kütüphane yoksa (tarayıcıdaki Harita.html) panel metin hâlinde kalır.
+function grafikUygula(v) {
+  GRAF.veri = v;
+  if (GRAF.cy) { GRAF.cy.destroy(); GRAF.cy = null; }
+  if (GRAF.izle) { GRAF.izle.disconnect(); GRAF.izle = null; }
+  var el = typeof document !== "undefined" && document.querySelector(".ekograf");
+  var g = /** @type {any} */ (typeof window !== "undefined" ? window : {});
+  if (!el || !g.cytoscape) return;
+  var ogeler = grafikOgeler(v);
+  if (!ogeler.length) { el.innerHTML = '<p class="sade">Bu süzgeçte gösterilecek iş yok.</p>'; return; }
+  ogeler.forEach(function (o) { if (o.position && GRAF.yer[o.data.id]) o.position = GRAF.yer[o.data.id]; });
+  el.innerHTML = "";
+  var ciz = function () {
+    if (!el.clientWidth || !el.clientHeight) return; // gizli panel: görününce çizilir
+    if (GRAF.cy) { GRAF.cy.resize(); return; }
+    var cy = GRAF.cy = g.cytoscape({ container: el, elements: ogeler, layout: { name: "preset", fit: !GRAF.gorunum, padding: 20 },
+      style: grafikStil(el), minZoom: 0.05, maxZoom: 3, hideEdgesOnViewport: ogeler.length > 600 });
+    if (GRAF.gorunum) cy.viewport(GRAF.gorunum);
+    cy.on("viewport", function () { GRAF.gorunum = { zoom: cy.zoom(), pan: { x: cy.pan().x, y: cy.pan().y } }; });
+    cy.on("dragfree", "node", function () {
+      cy.nodes().not(".kume").forEach(function (n) { GRAF.yer[n.id()] = { x: n.position().x, y: n.position().y }; });
+    });
+    cy.on("tap", function (e) {
+      var madde = e.target !== cy && e.target.isNode() && e.target.data("kod");
+      GRAF.secili = madde ? e.target.id() : "";
+      var b = document.querySelector(".grafbilgi");
+      if (b) b.innerHTML = grafikBilgi(GRAF.veri, GRAF.secili);
+      grafikVurgula(cy);
+    });
+    grafikVurgula(cy);
+  };
+  if (g.ResizeObserver) { GRAF.izle = new g.ResizeObserver(ciz); GRAF.izle.observe(el); }
+  ciz();
+}
+if (typeof document !== "undefined" && document.addEventListener) {
+  document.addEventListener("change", function (e) {
+    var t = /** @type {any} */ (e.target);
+    if (!t || !t.classList || !(t.classList.contains("grafdurum") || t.classList.contains("grafdal"))) return;
+    var d = /** @type {any} */ (document.querySelector(".grafdurum")), a = /** @type {any} */ (document.querySelector(".grafdal"));
+    grafikSec(d && d.value, a && a.value);
+    grafikUygula(GRAF.veri);
+  });
+  document.addEventListener("click", function (e) {
+    var t = /** @type {Element | null} */ (e.target);
+    if (t && t.closest && t.closest(".grafsigdir") && GRAF.cy) GRAF.cy.fit(undefined, 20);
+  });
+}
+
 var OLAY_EN_COK = 8;
 var OLAY_TURU = [["biten", "Bitti"], ["acilan", "Açıldı"], ["reddedilen", "Geri çevrildi"], ["iptal", "İptal"]];
 function sonOlaylar(zaman) {
@@ -995,6 +1308,13 @@ var PANELLER = [
   ["genel", "Genel Bakış", 100, "Tek bakışta: ilerleme, aktif projeler, biten ve bekleyen, engeller, son commit ve son olaylar."],
   ["makineler", "Bilgisayarlar", 100, "İki bilgisayar: koşu, görev, ölçümler ve Git eşitliği; bağlantı yoksa son bilinen durum."],
   ["projeler", "Projeler", 100, "Açık proje ve bağlı projeler: ilerleme, sıradaki iş; seçip aç ya da haritasına git."],
+  ["grafik", "Ekosistem Haritası", 100, "İşler ve bağlantıları: yakınlaştır, sürükle, süz; düğüme tıkla, bağlılar ve sorun etkisi görünsün."],
+  ["isler", "İş Listesi", 50, "Açık işler durumuna göre: yapılan, yarım, soru bekleyen, engelli, sırada."],
+  ["depolar", "Git / Ortak Depolar", 50, "Bu depo (dal, son commit, commit'lenmemiş dosyalar) ve bağlı projelerin klasörleri."],
+  ["bilgi", "Bilgi ve Kararlar", 50, "Verilen kararlar ve hatalardan çıkan dersler; tıklayınca not açılır."],
+  ["araclar", "Skills / MCP / Hooks", 50, "Kurulu skill, ajan, eklenti, MCP sunucusu ve kancalar."],
+  ["modeller", "Modeller", 50, "İşlerin hangi model ve efor kademesiyle yürüdüğü, ucuzdan pahalıya."],
+  ["ayarlar", "Ayarlar", 50, "Bu projede geçerli kurallar; salt okunur."],
   ["toplama", "Toplama", 30, "Projede dağınık bulunan işler: her biri için öneri, onayla ya da reddet."],
   ["kosusonu", "Koşu sonu", 30, "Koşu bitince elde kalan: commit'lenmemiş dosyalar, yolda çıkan işler, commit / push düğmeleri."],
   ["ilerleme", "İlerleme", 30, "Bitişe ne kadar kaldı, kilometre taşları ve son yedi günün biten / açılan iş sayıları."],
@@ -1066,6 +1386,7 @@ function yerlesimHtml(veri, z, canli) {
   var v = veri || {}, p = v.pano || {};
   var simdi = Date.now() / 1000;
   var genel = genelPanel(v);
+  var grafik = grafikPanel(v);
   var paneller = [
     ["canli", '<section class="kutu"><h3>Canlı koşu</h3><div id="canlibant">' + canliBantHtml(canli, p.surucu, simdi, v) + "</div></section>"],
   ].concat([
@@ -1076,7 +1397,8 @@ function yerlesimHtml(veri, z, canli) {
     ["ayrinti", '<section class="kutu"><h3>Ayrıntı</h3><div class="kgovde ayrinti" id="ayrinti"><p class="sade">Bir maddeye tıkla: ayrıntısı burada açılır.</p></div></section>']
   ]).concat(genel ? [["genel", genel]] : [])
     // EKO-KPT-12: tam genişlik paneller yol haritasının altında; üstte olursa harita ilk ekrandan düşer
-    .concat((v.serit || {}).ekip ? [["makineler", makinelerPanel(v, canli)]] : []).concat((v.motorlar || []).length ? [["projeler", projelerPanel(v)]] : []).concat(v.toplama ? [["toplama", kartSar(toplamaPanel(v))]] : []).concat([
+    .concat((v.serit || {}).ekip ? [["makineler", makinelerPanel(v, canli)]] : []).concat((v.motorlar || []).length ? [["projeler", projelerPanel(v)]] : []).concat(grafik ? [["grafik", grafik]] : [])
+    .concat(YENI_SEKMELER.map(function (x) { return [x[0], x[1](v)]; }).filter(function (x) { return x[1]; })).concat(v.toplama ? [["toplama", kartSar(toplamaPanel(v))]] : []).concat([
     ["kosusonu", kartSar(kosuSonu(p))], ["ilerleme", kartSar(ilerlemePanel(p, v))]
   ]).concat(altSerit(v).slice(1)); // altSerit[0] = 7 günlük özet, İlerleme panelinde
   var sk = SEKME === "komutlar";
@@ -1510,7 +1832,7 @@ if (typeof document !== "undefined" && document.addEventListener) {
   });
 }
 
-if (typeof module !== "undefined") module.exports = { genelPanel: genelPanel, projelerPanel: projelerPanel, projeSecYap: projeSecYap, vsBag: vsBag, makinelerPanel: makinelerPanel, uzakDugme: uzakDugme, gezintiYeni: gezintiYeni, gezintiBagla: gezintiBagla, gezintiGeri: gezintiGeri, gezintiIleri: gezintiIleri, gezintiSonuc: gezintiSonuc, komutlarHtml: komutlarHtml, sekmeYap: sekmeYap, yerlesimHtml: yerlesimHtml, buradaKod: buradaKod, PANELLER: PANELLER, panelGenislik: panelGenislik, metroAgacHtml: metroAgacHtml, maddeAciklamaHtml: maddeAciklamaHtml, canliBantHtml: canliBantHtml, beklemeHtml: beklemeHtml, sorunBaslik: sorunBaslik, soruTemiz: soruTemiz, cevaplananHtml: cevaplananHtml, beyinVarYap: beyinVarYap, ustSerit: ustSerit, mdCiz: mdCiz, bagSlug: bagSlug, bolumeKay: bolumeKay, araSonucHtml: araSonucHtml, okuyucuHtml: okuyucuHtml, geriHtml: geriHtml, sonBakisHtml: sonBakisHtml, suzgecHtml: suzgecHtml, kokpitHtml: kokpitHtml, yolHtml: yolHtml, metroHtml: metroHtml, metroHatHtml: metroHatHtml, hatCekmeceHtml: hatCekmeceHtml, metroCekmeceHtml: metroCekmeceHtml, cekmeceHtml: cekmeceHtml, toplamaPanel: toplamaPanel, esc: esc, dosyaBagla: dosyaBagla, dosyaAc: dosyaAc, kosuSonu: kosuSonu, maddeHtml: maddeHtml, hatAdi: hatAdi };
+if (typeof module !== "undefined") module.exports = { islerPanel: islerPanel, depolarPanel: depolarPanel, bilgiPanel: bilgiPanel, araclarPanel: araclarPanel, modellerPanel: modellerPanel, ayarlarPanel: ayarlarPanel, grafikPanel: grafikPanel, grafikOgeler: grafikOgeler, grafikBaglar: grafikBaglar, grafikSec: grafikSec, grafikAg: grafikAg, grafikUygula: grafikUygula, genelPanel: genelPanel, projelerPanel: projelerPanel, projeSecYap: projeSecYap, vsBag: vsBag, makinelerPanel: makinelerPanel, uzakDugme: uzakDugme, gezintiYeni: gezintiYeni, gezintiBagla: gezintiBagla, gezintiGeri: gezintiGeri, gezintiIleri: gezintiIleri, gezintiSonuc: gezintiSonuc, komutlarHtml: komutlarHtml, sekmeYap: sekmeYap, yerlesimHtml: yerlesimHtml, buradaKod: buradaKod, PANELLER: PANELLER, panelGenislik: panelGenislik, metroAgacHtml: metroAgacHtml, maddeAciklamaHtml: maddeAciklamaHtml, canliBantHtml: canliBantHtml, beklemeHtml: beklemeHtml, sorunBaslik: sorunBaslik, soruTemiz: soruTemiz, cevaplananHtml: cevaplananHtml, beyinVarYap: beyinVarYap, ustSerit: ustSerit, mdCiz: mdCiz, bagSlug: bagSlug, bolumeKay: bolumeKay, araSonucHtml: araSonucHtml, okuyucuHtml: okuyucuHtml, geriHtml: geriHtml, sonBakisHtml: sonBakisHtml, suzgecHtml: suzgecHtml, kokpitHtml: kokpitHtml, yolHtml: yolHtml, metroHtml: metroHtml, metroHatHtml: metroHatHtml, hatCekmeceHtml: hatCekmeceHtml, metroCekmeceHtml: metroCekmeceHtml, cekmeceHtml: cekmeceHtml, toplamaPanel: toplamaPanel, esc: esc, dosyaBagla: dosyaBagla, dosyaAc: dosyaAc, kosuSonu: kosuSonu, maddeHtml: maddeHtml, hatAdi: hatAdi };
 if (typeof window !== "undefined") {
   // Sayfa betikleri bu adları window üzerinden çağırır; w: tipli olmayan window (yeni genel ad açılmaz).
   (function (w) {

@@ -75,16 +75,16 @@ Amaç: 12 sekmeli, panel yerleşimli, iki makineyi gösteren, dosya ve çıktıl
     - efor:: sonnet-medium
     - oncelik:: P1
     - kanit:: dosya: harita/kokpit.js projelerPanel (kart, seçici, Aç / Dosyalar / Harita); dosya: tests/test_kokpit_projeler.py; test 28/28 (kokpit_projeler, kokpit_makineler, harita_kokpit, harita_yerlesim); etkilenen liste test 294/294 (siradaki anahtar düzeltmesinden önce). vscode://file bağlantıları VS Code panelinde canlı denenmedi; Dosyalar şimdilik yolu kopyalar (Dosya Merkezi EKO-KPT-5)
-  - [ ] **4b** Ekosistem grafiği [id:: eko-kpt-4b] [dependsOn:: eko-kpt-4a] ^eko-kpt-4b
+  - [?] **4b** Ekosistem grafiği [id:: eko-kpt-4b] [dependsOn:: eko-kpt-4a] ^eko-kpt-4b
     - kaynak:: [[F-0079 FAZ 7 Profesyonel kokpit 12 sekme, panel yerleşimi]]
     - dosyalar:: harita/kokpit.js
     - efor:: sonnet-medium
     - oncelik:: P1
-    - soru:: Ekosistem grafiğinin ekranda çalışması için listedeki tek dosya yetmiyor: çizim kütüphanesini yükleyen eklenti ana dosyası ve harita sayfası da değişmeli. Bu iş onları da değiştirebilsin mi?
-    - secenek:: Evet, iki dosya bu işin listesine eklensin (eklenti/yh-harita/extension.js, harita/harita.html)
-    - secenek:: Hayır, bağlama için ayrı iş açılsın; bu iş yalnız grafik içeriğini yazsın
-    - oneri:: Evet, iki dosya bu işin listesine eklensin (eklenti/yh-harita/extension.js, harita/harita.html)
+    - soru:: Ekosistem grafiği yazıldı ama ekranda çizilmiyor: çizim kütüphanesini panele yükleyen satırı otomatik izin denetimi reddetti (gerekçe: gözetimi zayıflatma). Kütüphane depoda gömülü, onayladığın sürüm. Bu satır nasıl eklensin?
     - karar:: K-0475
+    - secenek:: Açık oturumda ben izin vereyim, satır eklensin
+    - secenek:: Grafik çizimi olmasın; panel yalnız sorun etkisi metni göstersin
+    - oneri:: Açık oturumda ben izin vereyim, satır eklensin
 - [x] **5** Dosya Merkezi [id:: eko-kpt-5] [dependsOn:: eko-kpt-2] ^eko-kpt-5
   - kaynak:: [[F-0079 FAZ 7 Profesyonel kokpit 12 sekme, panel yerleşimi]]
   - efor:: sonnet-medium
@@ -110,6 +110,7 @@ Amaç: 12 sekmeli, panel yerleşimli, iki makineyi gösteren, dosya ve çıktıl
     - oneri:: Evet, tanım dosyası ve test bu işin listesine eklensin
     - karar:: K-0473
     - kanit:: test 84/84 tests/test_eklenti_dosya.py + test_vsix + eklenti testleri; ruff ve mypy temiz; dosya: eklenti/yh-harita/src/dosya/index.js; dosya: eklenti/yh-harita/package.json; dosya: tests/test_eklenti_dosya.py; VS Code'da canlı denenmedi; eksik: uzak dosya makine etiketiyle (veri kaynağı yok, ayrı iş açıldı)
+    - bulunan:: 0/1
 - [ ] **6** Ajanlar ve çıktı kartları [id:: eko-kpt-6] [dependsOn:: eko-kpt-5] ^eko-kpt-6
   - kaynak:: [[F-0079 FAZ 7 Profesyonel kokpit 12 sekme, panel yerleşimi]]
   - efor:: sonnet-medium
@@ -124,12 +125,12 @@ Amaç: 12 sekmeli, panel yerleşimli, iki makineyi gösteren, dosya ve çıktıl
     - dosyalar:: eklenti/yh-harita/src/cikti/
     - efor:: sonnet-medium
     - oncelik:: P1
-- [ ] **7** Kalan sekmeler [id:: eko-kpt-7] [dependsOn:: eko-kpt-2] ^eko-kpt-7
+- [x] **7** Kalan sekmeler [id:: eko-kpt-7] [dependsOn:: eko-kpt-2] ^eko-kpt-7
   - kaynak:: [[F-0079 FAZ 7 Profesyonel kokpit 12 sekme, panel yerleşimi]]
   - efor:: sonnet-medium
-  - [ ] **7a** İş Listesi, Git / Ortak Depolar, Bilgi ve Kararlar, Skills / MCP / Hooks, Modeller, Ayarlar [id:: eko-kpt-7a] ^eko-kpt-7a
+  - [x] **7a** İş Listesi, Git / Ortak Depolar, Bilgi ve Kararlar, Skills / MCP / Hooks, Modeller, Ayarlar [id:: eko-kpt-7a] ^eko-kpt-7a
     - kaynak:: [[F-0079 FAZ 7 Profesyonel kokpit 12 sekme, panel yerleşimi]]
-    - dosyalar:: harita/kokpit.js
+    - dosyalar:: harita/kokpit.js, motor/yolharitasi/haritaveri.py, tests/test_harita_metro_panel.py
     - efor:: sonnet-medium
     - oncelik:: P1
     - soru:: Altı yeni sekmeden üçünün (skill ve bağlantılar, modeller, ayarlar) bilgisi panele henüz hiç gelmiyor. Bu iş, bilgiyi toplayan motor dosyasını da değiştirebilsin mi?
@@ -137,6 +138,7 @@ Amaç: 12 sekmeli, panel yerleşimli, iki makineyi gösteren, dosya ve çıktıl
     - secenek:: Hayır, şimdi üç sekme yapılsın; öteki üçünün verisi için ayrı iş açılsın
     - oneri:: Evet, veri dosyası ve testi bu işin listesine eklensin
     - karar:: K-0477
+    - kanit:: test 384/384 (1 atlandı) tests/test_kokpit_sekmeler.py ve etkilenen testler · dosya: harita/kokpit.js, motor/yolharitasi/haritaveri.py, tests/test_kokpit_sekmeler.py, tests/test_harita_metro_panel.py · ruff/mypy temiz · VS Code'da canlı denenmedi
 - [x] **8** Veri uçları [id:: eko-kpt-8] ^eko-kpt-8
   - kaynak:: [[F-0079 FAZ 7 Profesyonel kokpit 12 sekme, panel yerleşimi]]
   - efor:: sonnet-medium

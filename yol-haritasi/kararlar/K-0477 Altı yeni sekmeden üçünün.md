@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: kisi
 tarih: 2026-12-08
 dugum: eko-kpt-7a
+uygulandi: 2026-12-08
 ---
 # K-0477 Altı yeni sekmeden üçünün (skill ve bağlantılar, modeller, ayarlar) bilgisi panele henüz hiç gelmiyor. Bu iş, bilgiyi toplayan motor dosyasını da değiştirebilsin mi?
 

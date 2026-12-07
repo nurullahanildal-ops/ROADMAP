@@ -15,4 +15,5 @@ uygulandi: 2026-12-05
 <!-- yh:baglar -->
 ## Bağlar (yh üretti)
 - Maddeler: [[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-9|MOT-EKP-9]]
+- Kararlar: [[K-0299 SSH uzak yuva ölü kodu ne kadar temizlensin]], [[K-0321 İkinci bilgisayar hangi yolla kullanılsın]]
 <!-- /yh:baglar -->

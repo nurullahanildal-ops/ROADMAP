@@ -32,6 +32,7 @@ Amaç: başka biri yh'yi kurup kendi projesinde yol bulabilsin; herkese açık s
     - boyut:: M
     - dosyalar:: motor/yolharitasi/dosya.py, motor/yolharitasi/saglik.py, baglayicilar/
     - iptal:: F-0004 ile YAY-HER-2'ye taşındı (kişi: ikinci proje şimdi tamamen çıkar)
+    - bulunan:: 0/1
   - [x] **1d** Gizlilik denetimi: yayın paketinde proje adı, kişisel yol, e-posta, kullanıcı adı yok; denetim testi yayından önce çalışır [id:: yay-her-1d] ^yay-her-1d
     - kabul:: denetim testi pakette 0 bulgu
     - boyut:: S

@@ -37,7 +37,7 @@ kod: MOT-BEY
 - [ ] **13** Bekleyen soruları vekil cevaplar [id:: mot-bey-13] [dependsOn:: mot-bey-12] ^mot-bey-13
   - kaynak:: [[F-0084 Vekil sorular kişi yerine cevaplanır]]
   - efor:: sonnet-medium
-  - [ ] **13a** `yh vekil` geçişi [id:: mot-bey-13a] ^mot-bey-13a
+  - [ ] **13a** `yh vekil` geçişi [id:: mot-bey-13a] [dependsOn:: eko-ktl-3c] ^mot-bey-13a
     - kaynak:: [[F-0084 Vekil sorular kişi yerine cevaplanır]]
     - dosyalar:: motor/yolharitasi/vekil.py, motor/yolharitasi/cli.py, tests/test_vekil.py
     - efor:: sonnet-medium

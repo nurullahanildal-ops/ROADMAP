@@ -34,3 +34,9 @@ kilometre: "[[FAZ 7 Profesyonel kokpit]]"
   - dosyalar:: eklenti/yh-harita/src/dosya/,motor/yolharitasi/haritaveri.py,tests/test_eklenti_dosya.py
   - sade:: Öteki bilgisayardaki dosyalar listede makine adıyla görünsün ve açılsın.
   - bulundu:: eko-kpt-5b
+- [ ] **14** Yeni altı sekme panel yerleşiminde sekme olarak gruplansın, yükseklik yetsin [id:: eko-kpt-14] ^eko-kpt-14
+  - efor:: sonnet-medium
+  - dosyalar:: eklenti/yh-harita/src/panel/dock.js,tests/test_dock_panel.py
+  - sade:: Altı yeni bölüm VS Code panelinde alt alta sıkışabilir; yan yana sekme olsunlar
+  - kuyruk:: sonra
+  - bulundu:: eko-kpt-7a
