@@ -69,9 +69,10 @@ yalniz = ["MOT", "EKL", "YAY"]
 
 [kos.makine.ana]
 # Kişi isteği 2026-12-07 ("yh-kos durmasın; ana bilgisayarın işi ana bilgisayarda"): EKO kişi sorusunda kalınca masaüstü
-# boşta duruyordu. Masaüstü EKO'ya ek olarak ekip altyapısını (MOT-EKP: iki makine eşitleme, birleşme) alır; bu iş ana
-# makinede birleşir. Geri almak için bu tabloyu sil (masaüstü yine yalnız [kos] yalniz = EKO alır).
-yalniz = ["EKO", "MOT-EKP"]
+# boşta duruyordu, dar kuyruk her boşalışta koşu duruyordu. Masaüstü bütün projeden iş alır (boş liste = hepsi); EKO
+# yalnız burada koşar çünkü laptop EKO almaz. İki makinenin aynı işe / aynı alan notuna girmesini sahiplik kuralı önler,
+# karar / sorun numarası makineye göre ayrıldı (MOT-EKP-11). Geri almak için bu tabloyu sil (masaüstü yine yalnız EKO).
+yalniz = []
 
 [kos.pencere_tahmin]
 opus = 200000
