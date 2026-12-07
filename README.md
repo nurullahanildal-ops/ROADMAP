@@ -106,6 +106,7 @@ Harita notları birleşmede çakışmaz: `.gitattributes` üretilen notları ve 
 
 Depo LAN'daki Gitea'dan klonlanacaksa laptop için devir kartı şablonu `motor/yolharitasi/eko/katilim.py` içindedir
 (`katilim_karti`): Gitea adresi, SSH anahtarı, kurulumlar, klon, rol, test komutları ve ilk görevler tek kartta.
+Gerçek değerli, bu laptopa göre doldurulmuş kart: `yol-haritasi/rapor/laptop-katilim-karti.md`.
 Katılım adımlarını klonun içinde `py -3 kur_kullanici.py --katilim` salt okuyarak denetler.
 
 ## Sürümler

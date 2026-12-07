@@ -9,7 +9,7 @@ oncelik: hemen
 merdiven: 1
 dogrulandi: evet
 maddeler: eko-ktl-1, eko-ktl-1a, eko-ktl-1b, eko-ktl-2, eko-ktl-2a, eko-ktl-2b, eko-ktl-3, eko-ktl-3a, eko-ktl-3b, eko-ktl-3c, eko-ktl-4, eko-ktl-4a
-ilerleme: 1/12
+ilerleme: 3/12
 ---
 # F-0074 FAZ 2 Laptop katılım kapısı: ikinci bilgisayar aynı depoya ve aynı görev ağacına bağlanır
 
