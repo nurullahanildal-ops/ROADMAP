@@ -24,7 +24,7 @@ kilometre: "[[FAZ 1 Ortak Git altyapısı]]"
   - karar:: K-0368
   - onay:: kişi 2026-12-07: Evet, yap: Start-ScheduledTask Gitea-Gunluk-Dump sonrası yedek zip oluşur ya da… (panelden, 2026-12-07) (K-0368)
   - kanit:: CodeIntegrity/Operational 3077+3033 (2026-12-07 10:49): SYSTEM altinda gitea.exe yuklemesi engelli; dump gorevi kayitli degildi, oturum yonetici degil, Start-ScheduledTask denenemedi. dump.ps1 gorevi kisi oturumu + Interactive + Highest'a tasindi (gitea-baslat gibi), guvenlik ayari degismedi; kuru calistirma + ParseFile 0 hata; test 34/34 test_gitea_dump+test_gitea_kur · ruff/mypy temiz. Kisi uygulayacak: yonetici PS'de dump.ps1 -Kur, sonra Start-ScheduledTask Gitea-Gunluk-Dump, zip C:\VAREZ_BACKUPS\gitea
-- [?] **20** Kurulu Gitea'ya git@10.77.0.1 ayarını uygula (gitea durdur, kur.ps1 -Kur, başlat) ve laptop'tan SSH klonu dene [id:: eko-git-20] ^eko-git-20
+- [ ] **20** Kurulu Gitea'ya git@10.77.0.1 ayarını uygula (gitea durdur, kur.ps1 -Kur, başlat) ve laptop'tan SSH klonu dene [id:: eko-git-20] ^eko-git-20
   - efor:: sonnet-medium
   - dosyalar:: araclar/gitea/kur.ps1
   - sade:: Yeni adres ayarı çalışan sunucuya uygulanır ve laptop'tan klon denenir
@@ -37,3 +37,4 @@ kilometre: "[[FAZ 1 Ortak Git altyapısı]]"
   - secenek:: Bilgisayarı yeniden başlattım (Gitea ayarı yüklenir, yedek görevi kurulmaz)
   - secenek:: Şimdilik kalsın: git@ yerine USER@ ile sürsün
   - oneri:: Yaptım: yönetici PowerShell'de komutları koştum
+  - karar:: K-0375

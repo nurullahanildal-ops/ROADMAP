@@ -556,16 +556,17 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("--json", action="store_true", help="uzak: makine okur çıktı")
     k = alt.add_parser("sorgula", help="yanlış kararı kod yazılmadan yakala (§27)")
     k.add_argument(
-        "eylem", choices=("tara", "yarim", "paket", "bulgu", "uygula", "durum", "kayma"), nargs="?", default="durum"
+        "eylem", choices=("tara", "yarim", "paket", "bulgu", "uygula", "duzen", "durum", "kayma"), nargs="?", default="durum"
     )
     k.add_argument("--ajan", action="store_true", help="paket: alt ajan istemi olarak ver")
+    k.add_argument("--tum", action="store_true", help="duzen: bu proje ve [[motor]] projeleri tek turda (MOT-DZN-5a)")
     k.add_argument("--dosya", default="", help="bulgu: ajan çıktısı dosyası (yoksa stdin)")
     k.add_argument("--ikinci", default="", help="bulgu: ikinci tur çıktı dosyası")
     k.add_argument(
         "--cevap",
         action="append",
         default=[],
-        help='uygula: kişi cevabı "S-xxxxxx=öneri|koru|atla|<metin>"; kayma: "KY-xxxxxx=belge|kod|koru" (MOT-SRG-10c)',
+        help='uygula / duzen: kişi cevabı "S-xxxxxx=öneri|koru|atla|<metin>"; kayma: "KY-xxxxxx=belge|kod|koru" (MOT-SRG-10c)',
     )
     k.add_argument(
         "--tur",
@@ -1178,7 +1179,8 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
         if a.eylem == "bulgu":
             girdi = Path(a.dosya).read_text(encoding="utf-8") if a.dosya else sys.stdin.read()
         ikinci = Path(a.ikinci).read_text(encoding="utf-8") if a.ikinci else None
-        print(sorgu.calistir(ayar, Harita.yukle(ayar), a.eylem, ajan=a.ajan, girdi=girdi, ikinci=ikinci, cevaplar=a.cevap))
+        h = Harita.yukle(ayar)
+        print(sorgu.calistir(ayar, h, a.eylem, ajan=a.ajan, girdi=girdi, ikinci=ikinci, cevaplar=a.cevap, tum=a.tum))
     elif a.komut == "durum-satiri":
         from . import kos
 

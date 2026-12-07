@@ -2,17 +2,20 @@
 
 Eylemler: tara (motor taraması, MOT-SRG-1b), yarim (yarım proje modu, MOT-SRG-1d),
 paket (≤ 4 KB anlam paketi + ajan istemi), bulgu (ajan çıktısını süz ve kaydet),
-uygula (düzeltme, MOT-SRG-1e), durum (kayıt özeti). Kayıt: `_durum/sorgu.json`.
+uygula (düzeltme, MOT-SRG-1e), duzen (L / M / N turu, bu proje ve motorlar, MOT-DZN-5a), durum (kayıt özeti).
+Kayıt: `_durum/sorgu.json`.
 """
 
 from __future__ import annotations
 
+import dataclasses
 import json
 from typing import Any
 
 from . import sorgu_paket
-from .ayar import Ayar
+from .ayar import AYAR_ADI, Ayar, motorlar, yukle
 from .harita import Harita
+from .hata import YhHata
 
 EYLEMLER = ("tara", "yarim", "paket", "bulgu", "uygula", "durum")
 ENGELLI: dict[str, str] = {}  # henüz yazılmamış eylemler → hangi madde
@@ -153,13 +156,114 @@ def zincir_bulgusu(ayar: Ayar, ikinci: str | None = None) -> str:
     """Zincirde bulgu adımı: `_durum/sorgu_ajan.md` ajan çıktısını süzüp kaydeder."""
     dosya = ayar.durum_dizini / AJAN_DOSYA
     if not dosya.is_file():
-        from .hata import YhHata
-
         raise YhHata(
             f"sorgula bulgu --tur: {_durum_yolu(ayar, AJAN_DOSYA)} yok; önce {_durum_yolu(ayar, PAKET_DOSYA)} istemini yanıtla,"
             " JSON çıktıyı oraya yaz (bulgu yoksa [])"
         )
     return bulgu_kaydet(ayar, dosya.read_text(encoding="utf-8"), ikinci)
+
+
+def _duzen_kaydi(ayar: Ayar, h: Harita) -> dict[str, Any]:
+    """Projenin sorgu kaydı, düzen (L / M / N) bulguları taze taranmış; cevaplılar cevabını korur. Diske yazmaz."""
+    from . import bilgi, sorgu_tara, sorgu_uygula
+
+    kararlar = bilgi.kararlar(ayar)
+    yeni = [
+        {**b, "mercek": "motor"}
+        for f in sorgu_tara.DUZEN_FONKSIYONLARI
+        for b in f(ayar, h, kararlar)
+        if sorgu_paket.kanit_gecerli(ayar, b["kanit"])
+    ]
+    veri = oku(ayar)
+    eski = veri.get("bulgular", [])
+    sorgu_uygula.durumu_tasi(eski, yeni)
+    veri["bulgular"] = [b for b in eski if b.get("mercek") != "motor" or b.get("gecis") not in sorgu_uygula.DUZEN] + yeni
+    return veri
+
+
+def _duzen_projeleri(ayar: Ayar) -> tuple[list[tuple[str, Ayar]], list[str]]:
+    """[(önek, ayar)]: bu proje (önek boş) ve yh kurulu motorlar; ikinci değer atlananların satırları."""
+    projeler: list[tuple[str, Ayar]] = [("", ayar)]
+    atlanan: list[str] = []
+    gorulen = {ayar.kok.resolve()}
+    for m in motorlar(ayar):
+        if m.kok.resolve() in gorulen:
+            continue
+        gorulen.add(m.kok.resolve())
+        if not (m.kok / AYAR_ADI).is_file():
+            atlanan.append(f"  atlandı {m.ad}: " + ("yh kurulu değil (/yh-kur)" if m.kok.is_dir() else "klasör yok"))
+            continue
+        try:
+            projeler.append((m.ad, yukle(m.kok)))
+        except (OSError, YhHata, ValueError) as e:
+            atlanan.append(f"  atlandı {m.ad}: ayar okunamadı: {e}")
+    return projeler, atlanan
+
+
+def _duzen_cevapla(ayar: Ayar, cevaplar: list[str]) -> list[str]:
+    """`[proje:]S-xxxxxx=cevap`: cevap, bulgunun ait olduğu projede uygulanır (motor listesi dışına yazılmaz, K-0283)."""
+    from . import sorgu_uygula
+    from .proje import hedef_motor
+
+    kayitlar: dict[str, tuple[Ayar, dict[str, Any]]] = {}
+    satir: list[str] = []
+    for c in cevaplar:
+        hedef, _, metin = c.partition("=")
+        ad, _, no = hedef.strip().rpartition(":")
+        m = hedef_motor(ayar, ad) if ad else None
+        onek = m.ad if m else ""
+        if onek not in kayitlar:
+            oa = yukle(m.kok) if m else ayar
+            kayitlar[onek] = (oa, _duzen_kaydi(oa, Harita.yukle(oa)))
+        oa, veri = kayitlar[onek]
+        sonuc = sorgu_uygula.cevapla(oa, Harita.yukle(oa), veri["bulgular"], no, metin)
+        yaz(oa, veri)  # her cevaptan sonra: sonraki cevap hata verirse uygulanan kaybolmasın
+        satir.append(f"{onek}:{sonuc}" if onek else sonuc)
+    return satir
+
+
+def duzen(ayar: Ayar, tum: bool = False, cevaplar: list[str] | None = None) -> str:
+    """Düzen turu (MOT-DZN-5a): L / M / N taraması, tek soru listesi; `tum` ile motorlar da taranır.
+
+    Tarama hiçbir projeye yazmaz; kayıt yalnız cevap uygulanan projede güncellenir.
+    """
+    from . import sorgu_uygula
+
+    satir = _duzen_cevapla(ayar, cevaplar) if cevaplar else []
+    projeler, atlanan = _duzen_projeleri(ayar) if tum else ([("", ayar)], [])
+    sorular: list[dict[str, Any]] = []
+    sayim: list[str] = []
+    acik_toplam = 0
+    for onek, oa in projeler:
+        oa = dataclasses.replace(oa, salt_okuma=True)
+        try:
+            veri = _duzen_kaydi(oa, Harita.yukle(oa))
+        except (OSError, YhHata, ValueError) as e:
+            if not onek:
+                raise
+            atlanan.append(f"  atlandı {onek}: harita okunamadı: {e}")
+            continue
+        acik = [b for b in veri["bulgular"] if b.get("gecis") in sorgu_uygula.DUZEN and b.get("durum") is None]
+        acik_toplam += len(acik)
+        sayim.append(f"{onek or ayar.ad} {len(acik)}")
+        for s in sorgu_uygula.sorular(acik):
+            sorular.append({**s, "no": f"{onek}:{s['no']}" if onek else s["no"]})
+    sorular.sort(key=lambda s: -s["puan"])  # kararlı: eşit puanda bu proje önde
+    secilen = sorular[: sorgu_uygula.EN_COK_SORU]
+    satir.append(f"düzen turu: {acik_toplam} açık bulgu ({' · '.join(sayim)})")
+    satir += atlanan
+    if not secilen:
+        return "\n".join(satir)
+    for s in secilen:
+        satir.append(f"  {s['no']} [{s['puan']}] {s['soru']}\n    önerili: {s['oneri']}")
+    if acik_toplam > len(secilen):
+        satir.append(f"  … {acik_toplam - len(secilen)} bulgu daha sırada (cevaplayınca gelir)")
+    bayrak = " --tum" if tum else ""
+    satir.append(
+        f'cevap: yh sorgula duzen{bayrak} --cevap "[proje:]S-xxxxxx=tasi[:[proje:]ALAN]|sirala|havuz|öneri|koru|atla"'
+        " (kişi karar verir)"
+    )
+    return "\n".join(satir)
 
 
 def calistir(
@@ -172,6 +276,7 @@ def calistir(
     ikinci: str | None = None,
     cevaplar: list[str] | None = None,
     tur: str | None = None,
+    tum: bool = False,
 ) -> str:
     """`tur` (yarım hat kurulum düğümü, MOT-BAS-26d): zincir kipi. tara yarım modunu da çalıştırır, paket istemi dosyaya
     yazar, bulgu dosyadan okur, uygula anlam sorularını tek onay turuna erteler."""
@@ -196,6 +301,8 @@ def calistir(
         from . import sorgu_uygula
 
         return sorgu_uygula.calistir(ayar, h, cevaplar, tur)
+    if eylem == "duzen":
+        return duzen(ayar, tum, cevaplar)
     if eylem == "paket":
         return zincir_paketi(ayar, h) if tur else paket_metni(ayar, h, ajan)
     if eylem == "bulgu":

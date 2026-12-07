@@ -94,11 +94,12 @@ kod: MOT-DZN
   - kaynak:: [[F-0063 Düzen her madde yerli yerinde (taşıma, sıra, gereklilik)]]
   - dosyalar:: motor/yolharitasi/sorgu.py, skills/yh/reference/sorgula.md, docs/TASARIM.md, commands/
   - efor:: sonnet-medium
-  - [ ] **5a** Sorgula düzen turu [id:: mot-dzn-5a] ^mot-dzn-5a
+  - [x] **5a** Sorgula düzen turu [id:: mot-dzn-5a] ^mot-dzn-5a
     - kaynak:: [[F-0063 Düzen her madde yerli yerinde (taşıma, sıra, gereklilik)]]
     - efor:: sonnet-medium
     - oncelik:: P2
     - dosyalar:: motor/yolharitasi/sorgu.py, motor/yolharitasi/cli.py, tests/test_sorgu_duzen.py
+    - kanit:: test 56/56 (test_sorgu, test_sorgu_duzen, test_cli_esleme); önceki etkilenen koşu 1396 testte tek hata test_sorgu EYLEMLER beklentisiydi, giderildi; ruff ve mypy temiz; gerçek haritada duzen --tum taraması 91 açık bulgu, cevap uygulanmadı
   - [ ] **5b** Belge [id:: mot-dzn-5b] [dependsOn:: mot-dzn-5a] ^mot-dzn-5b
     - kaynak:: [[F-0063 Düzen her madde yerli yerinde (taşıma, sıra, gereklilik)]]
     - efor:: sonnet-low

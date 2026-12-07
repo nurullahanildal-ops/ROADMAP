@@ -1,11 +1,13 @@
 from __future__ import annotations
 
+import contextlib
+import io
 import unittest
 from datetime import datetime, timedelta
 from unittest import mock
 
 from tests.ornek import KasaTesti, kur
-from yolharitasi import bilgi, olay, sorgu, sorgu_paket, sorgu_tara, sorgu_uygula
+from yolharitasi import bilgi, cli, olay, sorgu, sorgu_paket, sorgu_tara, sorgu_uygula
 from yolharitasi.ayar import yukle
 from yolharitasi.harita import Harita
 from yolharitasi.hata import YhHata
@@ -327,6 +329,80 @@ class UygulaTesti(KasaTesti):
         with self.assertRaisesRegex(YhHata, "uygulanmaz"):
             self._cevap(no, "havuz")
         self.assertIsNone(self._kayit(no).get("durum"))
+
+
+class DuzenTuruTesti(KasaTesti):
+    SATIR = f"- [ ] **6** {YABANCI} [id:: be-ses-6] ^be-ses-6\n"
+
+    def setUp(self) -> None:
+        super().setUp()
+        self.motor = kur(self._gecici / "Pusula")
+        (self._gecici / "bos").mkdir()
+        t = self.kok / ".yolharitasi.toml"
+        t.write_text(
+            t.read_text(encoding="utf-8")
+            + '\n[[motor]]\nad = "Pusula"\nkok = "../Pusula"\n\n[[motor]]\nad = "Boş"\nkok = "../bos"\n',
+            encoding="utf-8",
+            newline="\n",
+        )
+
+    def _boz(self, kok) -> None:  # type: ignore[no-untyped-def]
+        y = kok / "yol-haritasi" / SES
+        y.write_text(y.read_text(encoding="utf-8") + self.SATIR, encoding="utf-8", newline="\n")
+
+    def _dosyalar(self) -> dict[object, bytes]:
+        return {p: p.read_bytes() for p in self._gecici.rglob("*") if p.is_file()}
+
+    def _nolar(self, metin: str) -> list[str]:
+        return [s.split()[0] for s in metin.splitlines() if s.startswith("  ") and "S-" in s.split()[0]]
+
+    def test_tum_iki_projeyi_tek_listede_verir_ve_yazmaz(self) -> None:
+        self._boz(self.kok)
+        self._boz(self.motor)
+        once = self._dosyalar()
+        metin = sorgu.duzen(self.ayar, tum=True)
+        self.assertEqual(self._dosyalar(), once)
+        nolar = self._nolar(metin)
+        self.assertEqual([n.startswith("Pusula:") for n in nolar], [False, True])
+        self.assertIn("atlandı Boş: yh kurulu değil", metin)
+        self.assertIn("2 açık bulgu", metin)
+
+    def test_tum_yoksa_yalniz_bu_proje(self) -> None:
+        self._boz(self.motor)
+        metin = sorgu.duzen(self.ayar)
+        self.assertIn("0 açık bulgu", metin)
+        self.assertNotIn("Pusula", metin)
+
+    def test_motor_cevabi_motorda_uygulanir(self) -> None:
+        self._boz(self.motor)
+        no = self._nolar(sorgu.duzen(self.ayar, tum=True))[0]
+        surucu = (self.kok / "yol-haritasi" / SES).read_bytes()
+        metin = sorgu.duzen(self.ayar, tum=True, cevaplar=[f"{no}=tasi"])
+        h = Harita.yukle(yukle(self.motor))
+        self.assertEqual(h.madde("be-ses-6").kutu, "-")
+        self.assertIn("Pusula:S-", metin)
+        self.assertIn("0 açık bulgu", metin)
+        self.assertEqual((self.kok / "yol-haritasi" / SES).read_bytes(), surucu)
+
+    def test_koru_cevabi_yeniden_sorulmaz(self) -> None:
+        self._boz(self.kok)
+        no = self._nolar(sorgu.duzen(self.ayar))[0]
+        sorgu.duzen(self.ayar, cevaplar=[f"{no}=koru"])
+        self.assertIn("0 açık bulgu", sorgu.duzen(self.ayar))
+
+    def test_listede_olmayan_projeye_cevap_yazmaz(self) -> None:
+        once = self._dosyalar()
+        with self.assertRaisesRegex(YhHata, "motor listesinde yok"):
+            sorgu.duzen(self.ayar, cevaplar=["Yabancı:S-000000=koru"])
+        self.assertEqual(self._dosyalar(), once)
+
+    def test_komut_satiri(self) -> None:
+        self._boz(self.motor)
+        cikti = io.StringIO()
+        with contextlib.redirect_stdout(cikti):
+            kod = cli.main(["--kok", str(self.kok), "sorgula", "duzen", "--tum"])
+        self.assertEqual(kod, 0)
+        self.assertIn("Pusula:S-", cikti.getvalue())
 
 
 if __name__ == "__main__":
