@@ -62,5 +62,18 @@ class TestGiteaDumpBetik(unittest.TestCase):
         for yasak in ('Set-RuleOption', 'CiPolicy', 'VerifiedAndReputablePolicyState', 'Set-MpPreference'):
             self.assertNotIn(yasak, self.icerik)
 
+    def test_dump_sirasinda_gitea_durur_ve_geri_baslar(self):
+        # EKO-GIT-23: calisan Gitea queues/common/LOCK dosyasini kilitler, dump cikis 1 verir.
+        dur = self.icerik.index('Stop-Process')
+        dump = self.icerik.index('& $EXE dump')
+        son = self.icerik.index('} finally {')
+        basla = self.icerik.index('Start-ScheduledTask -TaskName $SUNUCU_GOREV')
+        self.assertLess(dur, dump)
+        self.assertLess(dump, son)
+        self.assertLess(son, basla)
+        self.assertIn('$_.Path -eq $EXE', self.icerik)
+        self.assertIn("$SUNUCU_GOREV = 'gitea-baslat'", self.icerik)
+
+
 if __name__ == '__main__':
     unittest.main()

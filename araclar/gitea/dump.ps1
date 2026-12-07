@@ -3,6 +3,8 @@
     Gunluk "gitea dump" yedegi ve Gorev Zamanlayici kaydi.
 .DESCRIPTION
     Parametresiz mod KURUdur (dry-run): hicbir sey degistirilmez, yalniz gosterilir.
+    Gitea calisirken data\queues altindaki LOCK dosyasi kilitlidir ve dump duser (EKO-GIT-23): yedek suresince
+    Gitea durdurulur, sonuc ne olursa olsun yeniden baslatilir. Zaten kapaliysa kapali birakilir.
     Eski yedekler OTOMATIK SILINMEZ; disk azalinca uyari yazilir, silme kisinin isidir.
     Drive'a yalniz C:\VAREZ_BACKUPS\gitea\ altindaki bitmis zip dosyalari kopyalanir;
     canli .git ve veri klasoru ve .gecici alt klasoru esitlenmez.
@@ -36,6 +38,7 @@ $YEDEK_KOK   = 'C:\VAREZ_BACKUPS\gitea'
 $GECICI      = "$YEDEK_KOK\.gecici"
 $GUNLUK      = "$YEDEK_KOK\dump.log"
 $GOREV_ADI   = 'Gitea-Gunluk-Dump'
+$SUNUCU_GOREV = 'gitea-baslat'
 $kullanici   = [Security.Principal.WindowsIdentity]::GetCurrent().Name
 $SAAT        = '03:30'
 $UYARI_GB    = 20
@@ -83,11 +86,27 @@ if ($Calistir) {
     $ad = "gitea-dump-$(Get-Date -Format 'yyyyMMdd-HHmmss').zip"
     $taslak = "$GECICI\$ad"
 
-    # PS 5.1: yerel programin stderr ciktisi 'Stop' kipinde hata sayilir.
-    $ErrorActionPreference = 'Continue'
-    $cikti = & $EXE dump --config $CONF --work-path $KURULUM_KOK --tempdir $GECICI --type zip --file $taslak 2>&1
-    $kod = $LASTEXITCODE
-    $ErrorActionPreference = 'Stop'
+    $calisan = @(Get-Process -Name gitea -ErrorAction SilentlyContinue | Where-Object { $_.Path -eq $EXE })
+    try {
+        if ($calisan.Count -gt 0) {
+            Kaydet "Gitea yedek icin durduruluyor"
+            $calisan | Stop-Process -Force -PassThru | Wait-Process -Timeout 30
+        }
+        # PS 5.1: yerel programin stderr ciktisi 'Stop' kipinde hata sayilir.
+        $ErrorActionPreference = 'Continue'
+        $cikti = & $EXE dump --config $CONF --work-path $KURULUM_KOK --tempdir $GECICI --type zip --file $taslak 2>&1
+        $kod = $LASTEXITCODE
+        $ErrorActionPreference = 'Stop'
+    } finally {
+        if ($calisan.Count -gt 0) {
+            # Gorev hala 'Running' iken baslatma istegi yok sayilir (MultipleInstances IgnoreNew).
+            for ($i = 0; $i -lt 30 -and (Get-ScheduledTask -TaskName $SUNUCU_GOREV).State -eq 'Running'; $i++) {
+                Start-Sleep -Seconds 1
+            }
+            Start-ScheduledTask -TaskName $SUNUCU_GOREV
+            Kaydet "Gitea yeniden baslatildi (gorev: $SUNUCU_GOREV)"
+        }
+    }
 
     if ($kod -ne 0) {
         Kaydet "HATA: gitea dump cikis kodu $kod. $($cikti | Select-Object -Last 3)"

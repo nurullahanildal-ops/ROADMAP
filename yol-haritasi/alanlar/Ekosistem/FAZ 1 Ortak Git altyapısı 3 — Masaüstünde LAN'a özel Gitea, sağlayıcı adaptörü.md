@@ -24,7 +24,7 @@ kilometre: "[[FAZ 1 Ortak Git altyapısı]]"
   - karar:: K-0368
   - onay:: kişi 2026-12-07: Evet, yap: Start-ScheduledTask Gitea-Gunluk-Dump sonrası yedek zip oluşur ya da… (panelden, 2026-12-07) (K-0368)
   - kanit:: CodeIntegrity/Operational 3077+3033 (2026-12-07 10:49): SYSTEM altinda gitea.exe yuklemesi engelli; dump gorevi kayitli degildi, oturum yonetici degil, Start-ScheduledTask denenemedi. dump.ps1 gorevi kisi oturumu + Interactive + Highest'a tasindi (gitea-baslat gibi), guvenlik ayari degismedi; kuru calistirma + ParseFile 0 hata; test 34/34 test_gitea_dump+test_gitea_kur · ruff/mypy temiz. Kisi uygulayacak: yonetici PS'de dump.ps1 -Kur, sonra Start-ScheduledTask Gitea-Gunluk-Dump, zip C:\VAREZ_BACKUPS\gitea
-  - bulunan:: 0/1
+  - bulunan:: 1/1
 - [?] **20** Kurulu Gitea'ya git@10.77.0.1 ayarını uygula (gitea durdur, kur.ps1 -Kur, başlat) ve laptop'tan SSH klonu dene [id:: eko-git-20] [dependsOn:: eko-git-24] ^eko-git-20
   - efor:: sonnet-medium
   - dosyalar:: araclar/gitea/kur.ps1
@@ -47,12 +47,13 @@ kilometre: "[[FAZ 1 Ortak Git altyapısı]]"
   - efor:: sonnet-medium
   - bulundu:: eko-git-20
   - kanit:: dosya: yol-haritasi/alanlar/Ekosistem/FAZ 1 Ortak Git altyapısı 3 — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü.md — EKO-GIT-20'ye 3 seçenek (gerekçe + sonuç), öneri ilkte, soru hâlâ [?]; kod değişmedi, test koşulmadı
-- [ ] **23** İstek I-0017: hata EKO-GIT-19 için çözüm üret [id:: eko-git-23] ^eko-git-23
+- [x] **23** İstek I-0017: hata EKO-GIT-19 için çözüm üret [id:: eko-git-23] ^eko-git-23
   - oncelik:: P0
   - kaynak:: istek I-0017
   - sade:: Panelden gelen hata isteği çözülür.
   - efor:: sonnet-medium
   - bulundu:: eko-git-19
+  - kanit:: test 37/37 tests/test_gitea_dump.py + test_gitea_kur.py · ruff temiz · PS ParseFile 0 hata · sebep dump.log: queues/common/LOCK çalışan Gitea'da kilitli; dump.ps1 yedek süresince durdurup geri başlatır · kurulu kopya güncellenmedi, gerçek yedek denenmedi: kişi uygulayacak
 - [x] **24** İstek I-0018: hata EKO-GIT-20 için çözüm üret [id:: eko-git-24] ^eko-git-24
   - oncelik:: P0
   - kaynak:: istek I-0018
@@ -60,3 +61,14 @@ kilometre: "[[FAZ 1 Ortak Git altyapısı]]"
   - efor:: sonnet-medium
   - bulundu:: eko-git-20
   - kanit:: kur.ps1 -Kur -YalnizAyar kipi eklendi (app.ini [server] satırları + Gitea yeniden başlatma + geri okuma). Kök neden: K-0375'te verilen komutlarda kur.ps1 yoktu, yalnız yeniden başlatma yapıldı. test 53/53 test_gitea_kur+dump+duvar · PS ayrıştırma 0 hata · Sunucu-Ayarla örnek satırlarda 4/4 · ruff/mypy temiz. Gerçek makinede koşulmadı: kişi uygulayacak (EKO-GIT-20)
+- [?] **25** Kurulu günlük Gitea yedeğini güncelle ve bir kez dene (yönetici: dump.ps1 -Kur) [id:: eko-git-25] ^eko-git-25
+  - efor:: sonnet-medium
+  - dosyalar:: araclar/gitea/dump.ps1
+  - sade:: Düzeltilen yedek betiği masaüstüne kurulur ve yedek alındığı görülür
+  - kuyruk:: sonra
+  - bulundu:: eko-git-23
+  - soru:: Masaüstünde yönetici PowerShell'de koş: powershell -ExecutionPolicy Bypass -File C:\Projeler\yol-haritasi\araclar\gitea\dump.ps1 -Kur ; sonra Start-ScheduledTask -TaskName Gitea-Gunluk-Dump (Gitea kısa süre kapanıp açılır). C:\VAREZ_BACKUPS\gitea\dump.log'da TAMAM satırı çıktı mı?
+  - secenek:: TAMAM satırı çıktı
+  - secenek:: HATA satırı çıktı (metni yazacağım)
+  - secenek:: Şimdilik kalsın, yedek alınmasın
+  - oneri:: TAMAM satırı çıktı

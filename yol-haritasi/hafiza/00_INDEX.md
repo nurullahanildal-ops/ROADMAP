@@ -111,3 +111,4 @@
 - [[Zamanlamaya bağlı test yavaş makinede kırılır]] — test_oto_genislik_77c masaüstünde geçti, laptop gece tam takımında her seferinde
 - [[Güvenlik duvarı kuralı geri döngü adresini reddeder]] — New-NetFirewallRule -RemoteAddress 127.0.0.1/::1 ile: 'Belirtilmeyen, çok noktay
 - [[PowerShell modül cmdlet'i betiğin hata ayarını görmez]] — New-NetFirewallRule hata verdi ama $ErrorActionPreference='Stop' olan betik sürd
+- [[Çalışan Gitea'da gitea dump LOCK dosyasında düşer]] — gitea dump cikis kodu 1: Failed to include data directory: open ...\data\queues\
