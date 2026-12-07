@@ -26,6 +26,12 @@ class TestGiteaDuvarBetik(unittest.TestCase):
         self.assertNotIn('::1', satir)
         self.assertNotIn('YEREL', satir)
 
+    def test_kural_hatasi_betigi_durdurur(self):
+        # NetSecurity cmdlet'leri $ErrorActionPreference'ı görmez: hata verip "TAMAMLANDI" yazılıyordu (2026-12-07).
+        blok = self.icerik.split('New-NetFirewallRule `', 1)[1].split('}', 1)[0]
+        self.assertIn('-ErrorAction Stop', blok)
+        self.assertIn('kural yazilmadi', self.icerik)
+
     def test_http_port_3000(self):
         self.assertIn('3000', self.icerik)
 

@@ -64,7 +64,7 @@ function MevcutuKaldir {
     $var = Get-NetFirewallRule -DisplayName $ad -ErrorAction SilentlyContinue
     if ($var) {
         Adim "Mevcut kural siliniyor: $ad" {
-            Remove-NetFirewallRule -DisplayName $ad
+            Remove-NetFirewallRule -DisplayName $ad -ErrorAction Stop
         }
     }
 }
@@ -151,7 +151,21 @@ foreach ($p in $PORTLAR) {
             -LocalPort $p.Port `
             -RemoteAddress $IZINLI `
             -Profile Any `
-            -Description "$($p.Aciklama) -- yalniz laptop + yerel" | Out-Null
+            -Description "$($p.Aciklama) -- yalniz laptop" `
+            -ErrorAction Stop | Out-Null
+    }
+}
+
+# -- 3b. Dogrulama -------------------------------------------------------------
+# NetSecurity cmdlet'leri betigin $ErrorActionPreference ayarini gormez: hata verip yine de
+# "TAMAMLANDI" yazilabiliyordu (2026-12-07). Kurallar gercekten var mi, bakilir.
+if ($Kur) {
+    foreach ($p in $PORTLAR) {
+        $izinAd = "$($p.Ad)-izin"
+        if (-not (Get-NetFirewallRule -DisplayName $izinAd -ErrorAction SilentlyContinue)) {
+            Yaz Red "HATA: kural yazilmadi: $izinAd"
+            exit 1
+        }
     }
 }
 
@@ -161,7 +175,7 @@ if ($Kur) {
     Yaz Green "=== GUVENLIK DUVARI TAMAMLANDI ==="
     Yaz Green "  Kurallari gor : Get-NetFirewallRule -Group '$KURAL_GRUP'"
     Yaz Green "  Kaldir        : .\guvenlik-duvari.ps1 -Kur -Kaldir"
-    Yaz Green "  Erisim        : yalniz $LAPTOP_IP + yerel (loopback)"
+    Yaz Green "  Erisim        : yalniz $LAPTOP_IP (yerel erisim kuralsiz acik)"
 } else {
     Yaz Magenta "=== KURU CALISTIRMA TAMAMLANDI ==="
     Yaz Magenta "  Yukaridaki kurallar gercek uygulamada yazilacak."
