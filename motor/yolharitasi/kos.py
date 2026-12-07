@@ -1702,6 +1702,7 @@ def _sinir_genislet(ayar: Ayar, m: Madde, ihlal: list[str]) -> list[str]:
 
 
 KISI_KAPILARI = ("kapı: kişi", "kapı: korunan yol")
+ELLE_KAPI = "kapı: kişi (elle oturum)"  # sira.kapi(otomatik=True) metni
 
 
 def askiya_al(ayar: Ayar) -> list[str]:
@@ -1848,6 +1849,20 @@ def _sonraki(
             ekip_kos.uye_esitle(ayar)
         except YhHata as hata_s:
             return _dur(str(hata_s)[:240])
+        return _sonraki(ayar, baslat, gozetimsiz, saat, baglam_denetle, oturum, grupla, zorla, ekip_deneme + 1)
+    if neden == ELLE_KAPI and m.kutu == "/" and ekip_deneme + 1 < ekip_kos.SECIM_DENEME:
+        # 2026-12-07: `[/]` kalmış elle oturumlu madde her seçimde dönüp gece koşusunu DUR ile bitiriyor, alanını (ekipte
+        # öbür makineyi de) kilitliyordu. Seçim kişinin canlı oturumundaki işi zaten atlar; buraya gelen sahipsiz ya da
+        # bizimdir: geri bırak, sahipliği kaldır, sıra başka maddeyle sürsün. Madde elle oturuma kalır.
+        from . import olay
+
+        islem._kutu(ayar, m.id, " ")
+        olay.yaz(ayar.durum_dizini, "kos_geri_birakildi", id=m.id, neden=neden)
+        if ekip_rol:
+            from . import ekip
+
+            with contextlib.suppress(YhHata):
+                ekip.birak(ayar.kok, m.id)
         return _sonraki(ayar, baslat, gozetimsiz, saat, baglam_denetle, oturum, grupla, zorla, ekip_deneme + 1)
     if neden:
         return _dur(f"{m.kod}: {neden}")

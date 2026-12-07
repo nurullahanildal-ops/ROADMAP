@@ -90,3 +90,24 @@ Amaç: Şemalar, proje ve makine kaydı, grafik modeli, koordinatör, kokpit mod
     - dosyalar:: tests/test_eko_windows.py
     - efor:: sonnet-medium
     - oncelik:: P1
+- [ ] **6** Harita ROADMAP'te: kod kökü ile harita kökü ayrılır [id:: eko-ckr-6] ^eko-ckr-6
+  - kaynak:: [[F-0082 yh-kur hâlâ projeye tam yh kuruyor]]
+  - efor:: sonnet-medium
+  - [ ] **6a** Ayar ayrımı [id:: eko-ckr-6a] ^eko-ckr-6a
+    - kaynak:: [[F-0082 yh-kur hâlâ projeye tam yh kuruyor]]
+    - dosyalar:: motor/yolharitasi/ayar.py, motor/yolharitasi/kurulum.py, tests/test_ayar.py
+    - efor:: sonnet-medium
+    - oncelik:: P2
+  - [ ] **6b** Kök varsayımı kalkar [id:: eko-ckr-6b] [dependsOn:: eko-ckr-6a] ^eko-ckr-6b
+    - kaynak:: [[F-0082 yh-kur hâlâ projeye tam yh kuruyor]]
+    - dosyalar:: motor/yolharitasi/
+    - efor:: sonnet-medium
+    - oncelik:: P2
+  - [ ] **6c** İki depoya commit [id:: eko-ckr-6c] [dependsOn:: eko-ckr-6b] ^eko-ckr-6c
+    - kaynak:: [[F-0082 yh-kur hâlâ projeye tam yh kuruyor]]
+    - dosyalar:: motor/yolharitasi/git.py, motor/yolharitasi/kos.py, motor/yolharitasi/ekip_kos.py, motor/yolharitasi/kanca.py
+    - efor:: sonnet-medium
+    - oncelik:: P2
+- [ ] **7** yh-kur kaydol akışı [id:: eko-ckr-7] [dependsOn:: eko-ckr-6] ^eko-ckr-7
+  - kaynak:: [[F-0082 yh-kur hâlâ projeye tam yh kuruyor]]
+  - efor:: sonnet-medium

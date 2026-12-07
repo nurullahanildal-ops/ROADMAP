@@ -107,3 +107,5 @@
 - [[Laptop dalı main ile çakışınca sürücü boş iletiyle durdu, K-]] — Laptop koşusu 'DUR ekip: origin/main önceki işin üstüne birleşmedi (çakışma): ; 
 - [[İki makinede aynı anda devret aynı ders önlem maddelerini ay]] — Masaüstü ve laptop 00:27'de devret edince ikisi de EKO-KSF-12..15'i ayrı ayrı ek
 - [[Kişi kararı kodu silince ona bağlı açık madde ve sorun açık]] — S-0081 / MOT-KOS-118 [!] iki gün 'senden bekleyen' olarak her devrette yazıldı; 
+- [[SYSTEM olarak çalışan servis klasörü miras izin almaz]] — Gitea kur.ps1 kurulum klasörü C:\ altından miras izin aldı; yönetici olmayan kul
+- [[Zamanlamaya bağlı test yavaş makinede kırılır]] — test_oto_genislik_77c masaüstünde geçti, laptop gece tam takımında her seferinde

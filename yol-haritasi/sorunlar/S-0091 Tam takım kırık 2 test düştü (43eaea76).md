@@ -3,9 +3,10 @@ tur: sorun
 id: S-0091
 madde: mot-dzn-2b-2
 sorun_turu: hata
-durum: acik
+durum: kapali
 tarih: 2026-12-05
 cozum: mot-dzn-7
+kapanis: 2026-12-07
 ---
 # S-0091 Tam takım kırık: 2 test düştü (43eaea76)
 

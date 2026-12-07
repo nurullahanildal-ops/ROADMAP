@@ -52,11 +52,16 @@ class DenetciKurulumTesti(unittest.TestCase):
         self.assertTrue(baska.is_file(), "başka ajana dokunulmaz")
 
 
+def _ssh_mi(komut: list[str]) -> bool:
+    """ortam ssh'i uzak_ssh.ssh_komutu() ile başlatır: Windows'ta sistem OpenSSH'nin tam yolu."""
+    return Path(komut[0]).stem.lower() == "ssh"
+
+
 def sahte_calistir(ayarlar: dict[str, str], ssh_kodu: int = 0, kayit: list[list[str]] | None = None) -> ortam.Calistir:
     def calistir(komut: list[str], env: dict[str, str] | None = None) -> tuple[int, str]:
         if kayit is not None:
             kayit.append(komut)
-        if komut[0] == "ssh":
+        if _ssh_mi(komut):
             return ssh_kodu, "" if ssh_kodu == 0 else "Permission denied (publickey)."
         if "--get" in komut:
             deger = ayarlar.get(komut[-1], "")
@@ -101,7 +106,7 @@ class KatilimDenetimiTesti(unittest.TestCase):
         calistir = sahte_calistir({"yh.makine": "laptop", "yh.ekip": "uye"}, kayit=kayit)
         b = ortam.katilim_denetle(self.depo, calistir, self.ev)
         self.assertTrue(all(x.tamam for x in b), ortam.metin(b))
-        ssh = next(k for k in kayit if k[0] == "ssh")
+        ssh = next(k for k in kayit if _ssh_mi(k))
         self.assertIn("StrictHostKeyChecking=yes", ssh)
 
     def test_yanlis_port_ve_ssh_reddi(self) -> None:
