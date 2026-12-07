@@ -26,6 +26,15 @@ def _ayar(a: argparse.Namespace) -> Ayar:
     return yukle(Path(a.kok) if a.kok else None)
 
 
+def _kapi_satirlari(denetim: dict[str, Any]) -> list[str]:
+    """Oluşturma kapısının (MOT-DZN-4a) ekrana yazılan sonucu; bulgu ve taşıma yoksa boş."""
+    satirlar = [f"  yer kapısı: taşındı {eski} → {yeni}" for eski, yeni in denetim["eslesme"].items()]
+    satirlar += [f"  yer / sıra: {ozet}" for ozet in denetim["bulgular"]]
+    if denetim["soru"] == "SOR":
+        satirlar.append("  tek soru kişiye soruldu")
+    return satirlar
+
+
 def _otomatik(a: argparse.Namespace) -> bool:
     return bool(getattr(a, "otomatik", False)) or os.environ.get("YH_OTOMATIK") == "1"
 
@@ -1594,6 +1603,8 @@ def _fikir(a: argparse.Namespace, ayar: Ayar, fikir: Any) -> int:
                     f"sıra bağı: kardeş {s['kardeş']}, açık {s['açık']}"
                     + (f", atlanan {s['atlanan']} (döngü / soy)" if s.get("atlanan") else "")
                 )
+            for satir in _kapi_satirlari(r["denetim"]):  # MOT-DZN-4a
+                print(satir)
             for kod, ip in r.get("dosya_ipucu", {}).items():
                 print(f"  {kod}: {ip}")
             for g in r.get("genislik", []):  # MOT-BAS-112a
@@ -2218,10 +2229,15 @@ def _calistir(a: argparse.Namespace, ayar: Ayar) -> int:
             if ic_onarim.dolu(Harita.yukle(ayar)):
                 alanlar["kuyruk"] = ic_onarim.KUYRUK
         kimlik = islem.ekle(ayar, None if a.alan == "-" else a.alan, a.baslik, a.ust, bag, a.bulundu, alanlar)
+        from . import fikir
+
+        denetim = fikir.kapi(ayar, [kimlik], kendi_tasi=False)  # MOT-DZN-4a: alan elle seçildi, taşınmaz
         h = Harita.yukle(ayar)
         m = h.madde(kimlik)
         neden = bekleme_nedeni(h, m)
         print(f"+ {m.kod} {m.baslik}" + (f" · {neden}" if neden else " · hazır"))
+        for satir in _kapi_satirlari(denetim):
+            print(satir)
         from . import dosya_tahmin
 
         ip = dosya_tahmin.ipucu(ayar, h, m)  # MOT-KOS-68b: dosya listesi yoksa tahmin söylenir

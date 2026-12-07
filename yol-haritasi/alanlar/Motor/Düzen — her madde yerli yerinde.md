@@ -74,20 +74,21 @@ kod: MOT-DZN
     - oncelik:: P2
     - dosyalar:: motor/yolharitasi/sorgu_uygula.py, tests/test_sorgu_duzen.py
     - kanit:: sorgu_uygula.py duzen_uygula: L tasi[:[proje:]ALAN] (tasi.tasi), M sirala (iptal bağı sil / ortak dosyada eksik bağları ekle / ters bağda beklenen bloğu öne al), N havuz (onay:: havuz); kisi kaynaklı karar, düzeltme maddesi yok; paketteki 10 test dosyası 82/82 OK, ruff temiz, mypy 152 dosya temiz
-- [ ] **4** Oluşturma kapısı [id:: mot-dzn-4] [dependsOn:: mot-dzn-3] ^mot-dzn-4
+- [x] **4** Oluşturma kapısı [id:: mot-dzn-4] [dependsOn:: mot-dzn-3] ^mot-dzn-4
   - kaynak:: [[F-0063 Düzen her madde yerli yerinde (taşıma, sıra, gereklilik)]]
   - dosyalar:: motor/yolharitasi/komutlar.py, motor/yolharitasi/fikir.py, tests/test_tasi_kapi.py
   - efor:: sonnet-medium
-  - [ ] **4a** Yeni maddede yer ve sıra denetimi [id:: mot-dzn-4a] ^mot-dzn-4a
+  - [x] **4a** Yeni maddede yer ve sıra denetimi [id:: mot-dzn-4a] ^mot-dzn-4a
     - kaynak:: [[F-0063 Düzen her madde yerli yerinde (taşıma, sıra, gereklilik)]]
     - efor:: sonnet-medium
     - oncelik:: P3
-    - dosyalar:: motor/yolharitasi/komutlar.py, motor/yolharitasi/fikir.py, tests/test_tasi_kapi.py
+    - dosyalar:: motor/yolharitasi/komutlar.py, motor/yolharitasi/fikir.py, tests/test_tasi_kapi.py, motor/yolharitasi/cli.py
     - soru:: MOT-DZN-4a: yer/sıra denetimi fikir yerleştirmede hazır (6 yeni test geçti). 'yh ekle'ye bağlamak ve sonucu ekrana yazmak için dosya listesi dışındaki cli.py değişmeli. Eklensin mi?
     - secenek:: cli.py bu maddeye eklensin, madde tamamlansın
     - secenek:: yh ekle bağlantısı ayrı maddeye ayrılsın, 4a yapılan kısımla kapansın
     - oneri:: cli.py bu maddeye eklensin, madde tamamlansın
     - karar:: K-0316
+    - kanit:: Önceki izin (7f543b9e) fikir.kapi değişikliği ana ağaca alındı; yh ekle ve fikir yerlestir kapıya bağlı, sonucu ekrana yazar (K-0316). unittest: mot-dzn-4a listesi + test_tasi_kapi 183 OK, ekle/yerlestir testleri 279 OK; ruff ve mypy temiz.
 - [ ] **5** Tüm projeler tek tur [id:: mot-dzn-5] [dependsOn:: mot-dzn-2, mot-dzn-3] ^mot-dzn-5
   - kaynak:: [[F-0063 Düzen her madde yerli yerinde (taşıma, sıra, gereklilik)]]
   - dosyalar:: motor/yolharitasi/sorgu.py, skills/yh/reference/sorgula.md, docs/TASARIM.md, commands/

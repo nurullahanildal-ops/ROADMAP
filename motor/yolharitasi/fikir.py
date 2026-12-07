@@ -10,14 +10,14 @@ import re
 import urllib.error
 import urllib.request
 from collections.abc import Callable
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import date
 from pathlib import Path
 from typing import Any
 
 from . import adlandir, olay
 from .ayar import Ayar
-from .bicim import not_ayristir, not_yaz
+from .bicim import BITMIS, Madde, Not, not_ayristir, not_yaz
 from .bilgi import karar_yaz, klasor
 from .harita import Harita
 from .hata import YhHata
@@ -513,6 +513,94 @@ def _alan_hazirla(ayar: Ayar, k: Kart, secilen: str) -> str:
     return kod
 
 
+def _kapi_gorunumu(h: Harita, gizle: set[str], disari: str = "") -> Harita:
+    """Haritanın denetim görünümü: `gizle` maddeleri alan profiline katılmaz (yeni maddeler birbirini doğrulamasın);
+    `disari` kodlu alanın profili boşaltılır. Dosyalara dokunmaz."""
+    from .tasi import _kendi_satirlari
+
+    def sade(n: Not) -> Not:
+        if disari and n.kod == disari:
+            return replace(n, satirlar=[], maddeler=[])
+        satirlar = list(n.satirlar)
+        for m in n.maddeler:
+            if m.id in gizle:
+                for j in _kendi_satirlari(m):
+                    satirlar[j] = ""
+        return replace(n, satirlar=satirlar, maddeler=[m for m in n.maddeler if m.id not in gizle])
+
+    g = Harita(h.ayar)
+    g.__dict__.update(h.__dict__)
+    g.notlar = [sade(n) for n in h.notlar]
+    return g
+
+
+def _kapi_yer(ayar: Ayar, h: Harita, m: Madde, yeni: set[str]) -> tuple[str, str]:
+    """Yeni yaprağın L bulgusu: (özet, tek güçlü aday alan). Aday motorsa ya da aday alan çıkınca bir başkası da güçlü
+    kalıyorsa aday boş döner."""
+    from . import sorgu_tara
+    from .sorgu_uygula import _ADAY_ALAN
+
+    def bak(disari: str) -> str:
+        g = _kapi_gorunumu(h, yeni - {m.id}, disari)
+        bulgular = sorgu_tara.gecis_l(ayar, g, [])
+        return next((b["ozet"] for b in bulgular if b["ozet"].split(" ", 1)[0] == m.kod), "")
+
+    ozet = bak("")
+    aday = _ADAY_ALAN.search(ozet)
+    if aday is None or _ADAY_ALAN.search(bak(aday[1])):
+        return ozet, ""
+    return ozet, aday[1]
+
+
+def kapi(ayar: Ayar, kimlikler: list[str], kendi_tasi: bool) -> dict[str, Any]:
+    """Oluşturma kapısı (MOT-DZN-4a, K-0290): yalnız yeni maddeler L (yer) ve M (sıra) denetiminden geçer.
+
+    `kendi_tasi` (kişinin fikri, alanı kişi seçmedi): yeni dalın bütün açık yaprakları aynı tek güçlü adayı gösteriyorsa
+    dal kendisi taşınır (`tasi` olayı günlüğe yazar). Kalan bulgular tek soruda toplanır.
+    Dönüş: `eslesme` (eski -> yeni kimlik), `bulgular` (soruya giden özetler), `soru` (süzgeç kararı; bulgu yoksa boş).
+    """
+    from . import sorgu_tara, suzgec, tasi
+
+    h = Harita.yukle(ayar)
+    maddeler = [h.madde(k) for k in kimlikler]
+    yeni = {m.id for m in maddeler}
+    eslesme: dict[str, str] = {}
+    bulgular: list[tuple[str, str]] = []  # (madde kimliği, özet)
+    for kok in (m for m in maddeler if m.ust is None or m.ust.id not in yeni):
+        h = Harita.yukle(ayar)
+        yapraklar = [
+            m for m in (h.madde(i) for i in kimlikler if i not in eslesme)
+            if m.yaprak and h.etkin(m) not in (*BITMIS, "-") and (m.id == kok.id or kok.id in {a.id for a in h.atalar(m)})
+        ]
+        yerler = [(m, *_kapi_yer(ayar, h, m, yeni)) for m in yapraklar]
+        hedefler = {aday for _, _, aday in yerler}
+        if kendi_tasi and len(hedefler) == 1 and "" not in hedefler:
+            try:
+                eslesme.update(tasi.tasi(ayar, kok.id, next(iter(hedefler))).eslesme)
+                continue
+            except YhHata as e:  # taşınamadı: soruya düşer, yerleştirme yarıda kalmaz
+                bulgular.append((kok.id, f"{h.madde(kok.id).kod} taşınamadı: {e}"))
+        bulgular.extend((m.id, ozet) for m, ozet, _ in yerler if ozet)
+
+    h = Harita.yukle(ayar)
+    simdiki = {eslesme.get(i, i) for i in yeni}
+    kodlar = {h.madde(i).kod: i for i in simdiki}
+    for b in sorgu_tara.gecis_m(ayar, h, []):
+        anilan = [k for k in re.findall(r"[\w-]+", b["ozet"]) if k in kodlar]
+        if anilan:
+            bulgular.append((kodlar[anilan[0]], b["ozet"]))
+
+    soru = ""
+    if bulgular:
+        metin = f"Yeni maddelerde yer / sıra: {'; '.join(o for _, o in bulgular)}. Ne yapılsın?"
+        secenekler = ["Bulgudaki taşıma / sıra düzeltmesi yapılsın", "Maddeler böyle kalsın"]
+        # taşıma kimlik değiştirir: otonom profil de kendisi karar vermez, tek soru kişiye gider
+        soru = suzgec.suz(ayar, metin, bulgular[0][0], secenekler, secenekler[0], geri_donussuz=True).karar
+    if eslesme or bulgular:
+        olay.yaz(ayar.durum_dizini, "yer_kapisi", tasinan=eslesme, bulgu=len(bulgular))
+    return {"eslesme": eslesme, "bulgular": [o for _, o in bulgular], "soru": soru}
+
+
 def yerlestir(ayar: Ayar, fid: str, alan: str = "", yapisal: bool = False) -> dict[str, Any]:
     """Kişinin fikri ve yapısal değilse en iyi aday otomatik; değilse öneri (fikir `[?]` olur)."""
     from .islem import ekle
@@ -545,6 +633,9 @@ def yerlestir(ayar: Ayar, fid: str, alan: str = "", yapisal: bool = False) -> di
             numara[a.numara] = ekle(ayar, None, a.baslik, ust=ust, alanlar=_yer_alanlari(k, a, t.dosyalar))
             eklenen.append(numara[a.numara])
     sira = _sira_bagla(ayar, k, maddeler, numara)
+    denetim = kapi(ayar, eklenen, kendi_tasi=kisi_fikri and not alan)
+    eklenen = [denetim["eslesme"].get(e, e) for e in eklenen]
+    ustler = [denetim["eslesme"].get(u, u) for u in ustler]
     h = Harita.yukle(ayar)
     kodlar = [h.madde(e).kod for e in eklenen]
     _durum_yaz(k, "yerlesti", maddeler=", ".join(eklenen))
@@ -571,6 +662,7 @@ def yerlestir(ayar: Ayar, fid: str, alan: str = "", yapisal: bool = False) -> di
         "alan_acildi": acilan,
         "maddeler": kodlar,
         "siralanan": len(duzen["yazilan"]),
+        "denetim": denetim,
     }
 
 
