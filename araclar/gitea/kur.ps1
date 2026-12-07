@@ -5,11 +5,14 @@
 .DESCRIPTION
     Varsayilan mod KURUdur (dry-run): hicbir sey degistirilmez, yalniz gosterilir.
     Gercek kurulum icin: .\kur.ps1 -Kur
+    Kurulu makinede yalniz baslatici gorevi icin: .\kur.ps1 -Kur -YalnizBaslatici
 .PARAMETER Kur
     Gercek kurulum; her adim icin onay istenir.
+.PARAMETER YalnizBaslatici
+    Indirme, kopyalama ve app.ini atlanir (SECRET_KEY ezilmez); yalniz baslat.ps1 + gorev kurulur.
 #>
 
-param([switch]$Kur)
+param([switch]$Kur, [switch]$YalnizBaslatici)
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
@@ -31,8 +34,10 @@ $DEPO_KOK        = "$VERI_KOK\repos"
 $LOG_DIZIN       = "$KURULUM_KOK\log"
 $HTTP_PORT       = 3000
 $SSH_PORT        = 2222
-$SERVIS_ADI      = 'gitea'
-$SERVIS_GORUNEN  = 'Gitea — LAN Git servisi'
+$SERVIS_ADI      = 'gitea'    # eski servis (EKO-GIT-16: SYSTEM altinda 4551); varsa kaldirilir
+$GOREV_ADI       = 'gitea-baslat'
+$BASLATICI_KAYNAK = Join-Path $PSScriptRoot 'baslat.ps1'
+$BASLATICI       = "$KURULUM_KOK\baslat.ps1"
 # ──────────────────────────────────────────────────────────────────────────────
 
 function Yaz { param($renk, $mesaj) Write-Host $mesaj -ForegroundColor $renk }
@@ -84,14 +89,18 @@ foreach ($d in @($KURULUM_KOK, $CONF_DIZIN, $VERI_KOK, $DEPO_KOK, $LOG_DIZIN)) {
     Adim "mkdir $d" { New-Item -ItemType Directory -Force -Path $d | Out-Null }
 }
 
-# gitea.exe SYSTEM olarak calisir (servis + gunluk dump gorevi). C:\ altindan miras izinle yonetici olmayan
-# kullanici exe'yi degistirip SYSTEM yetkisi alabilir (S-0096). Miras kesilir; yalniz SYSTEM ve Administrators.
+# gitea.exe yukseltilmis calisir (baslatici gorevi; gunluk dump gorevi SYSTEM). C:\ altindan miras izinle yonetici
+# olmayan kullanici exe'yi / baslat.ps1'i degistirip yetki alabilir (S-0096). Miras kesilir; yalniz SYSTEM ve Administrators.
 # SID: S-1-5-18 SYSTEM, S-1-5-32-544 Administrators.
 Yaz White "`n1b. Erisim daraltilacak: $KURULUM_KOK (miras yok; SYSTEM + Administrators tam)"
 Adim "icacls $KURULUM_KOK /inheritance:r" {
     icacls $KURULUM_KOK /inheritance:r /grant:r '*S-1-5-18:(OI)(CI)F' '*S-1-5-32-544:(OI)(CI)F' | Out-Null
     if ($LASTEXITCODE -ne 0) { throw "icacls basarisiz: $KURULUM_KOK" }
 }
+
+if ($YalnizBaslatici) {
+    Yaz White "`n2-4. Atlandi (-YalnizBaslatici): indirme, kopyalama, app.ini"
+} else {
 
 # ── 2. Indirme ────────────────────────────────────────────────────────────────
 $gecici = "$env:TEMP\gitea-$GITEA_SURUMU-windows.exe"
@@ -171,42 +180,58 @@ Adim "app.ini yaz" {
     Yaz Yellow "    UYARI: app.ini icerisindeki SECRET_KEY degerini degistir."
 }
 
-# ── 5. sc.exe servisi ─────────────────────────────────────────────────────────
-Yaz White "`n5. Windows servisi kaydedilecek:"
-Yaz Gray  "     Ad       : $SERVIS_ADI"
-Yaz Gray  "     Baslatma : delayed-auto"
-Yaz Gray  "     binPath  : `"$EXE web --config $CONF`""
+}  # -YalnizBaslatici sonu
+
+# ── 5. Baslatici gorevi ───────────────────────────────────────────────────────
+# EKO-GIT-16: Windows servisi (SYSTEM) Uygulama Denetimi'ne takiliyor (sc.exe start 4551); guvenlik ayari
+# degistirilmez. Kisinin yonetici oturumunda gitea.exe calisiyor: gorev oturum acilisinda bu kullanici adina,
+# yukseltilmis (sifre saklanmaz) baslat.ps1'i kosar. baslat.ps1 korunan koke kopyalanir: yonetici olmayan
+# kullanici yukseltilmis calisan betigi degistiremez (S-0096).
+$kullanici = [Security.Principal.WindowsIdentity]::GetCurrent().Name
+Yaz White "`n5. Oturum acilisinda baslatici gorevi kaydedilecek:"
+Yaz Gray  "     Gorev    : $GOREV_ADI (tetik: $kullanici oturum acinca, en yuksek yetki)"
+Yaz Gray  "     Betik    : $BASLATICI_KAYNAK  -->  $BASLATICI"
+Yaz Gray  "     Eski servis '$SERVIS_ADI' varsa durdurulup silinir"
 
 if ($Kur) {
-    Onayla "Windows servisi kaydedilsin mi?"
-    Adim "Mevcut servisi kaldir (varsa)" {
-        $durum = sc.exe query $SERVIS_ADI 2>&1
+    Onayla "Baslatici gorevi kaydedilsin, eski '$SERVIS_ADI' servisi (varsa) silinsin mi?"
+    Adim "Eski servisi kaldir (varsa)" {
+        sc.exe query $SERVIS_ADI 2>&1 | Out-Null
         if ($LASTEXITCODE -eq 0) {
-            Yaz Yellow "    Mevcut servis durduruluyor ve siliniyor..."
+            Yaz Yellow "    Eski servis durduruluyor ve siliniyor..."
             sc.exe stop $SERVIS_ADI 2>&1 | Out-Null
             Start-Sleep -Seconds 2
             sc.exe delete $SERVIS_ADI | Out-Null
-            Start-Sleep -Seconds 1
         }
     }
-    Adim "sc.exe create" {
-        sc.exe create $SERVIS_ADI `
-            binPath= "`"$EXE`" web --config `"$CONF`"" `
-            start= delayed-auto `
-            DisplayName= $SERVIS_GORUNEN
-        sc.exe description $SERVIS_ADI $SERVIS_GORUNEN
+    Adim "baslat.ps1 kopyala" {
+        if (-not (Test-Path $BASLATICI_KAYNAK)) { throw "baslat.ps1 yok: $BASLATICI_KAYNAK" }
+        Copy-Item -Path $BASLATICI_KAYNAK -Destination $BASLATICI -Force
+    }
+    Adim "Register-ScheduledTask $GOREV_ADI" {
+        $eylem = New-ScheduledTaskAction -Execute 'powershell.exe' `
+            -Argument "-NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$BASLATICI`"" `
+            -WorkingDirectory $KURULUM_KOK
+        $tetik = New-ScheduledTaskTrigger -AtLogOn -User $kullanici
+        $kimlik = New-ScheduledTaskPrincipal -UserId $kullanici -LogonType Interactive -RunLevel Highest
+        $ayar = New-ScheduledTaskSettingsSet -ExecutionTimeLimit ([TimeSpan]::Zero) `
+            -RestartCount 3 -RestartInterval (New-TimeSpan -Minutes 1) `
+            -MultipleInstances IgnoreNew -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries
+        Register-ScheduledTask -TaskName $GOREV_ADI -Action $eylem -Trigger $tetik `
+            -Principal $kimlik -Settings $ayar -Force | Out-Null
     }
 } else {
-    Adim "sc.exe create $SERVIS_ADI ... start= delayed-auto" {}
+    Adim "Eski servisi kaldir + baslat.ps1 kopyala + Register-ScheduledTask $GOREV_ADI (AtLogOn)" {}
 }
 
 # ── 6. Ozet ───────────────────────────────────────────────────────────────────
 Yaz White ""
 if ($Kur) {
     Yaz Green "═══ KURULUM TAMAMLANDI ═══"
-    Yaz Green "  Servisi baslat : sc.exe start $SERVIS_ADI"
-    Yaz Green "  Servis durumu  : sc.exe query $SERVIS_ADI"
-    Yaz Green "  Gitea adresi   : http://localhost:$HTTP_PORT/"
+    Yaz Green "  Simdi baslat   : Start-ScheduledTask -TaskName $GOREV_ADI"
+    Yaz Green "  Gorev durumu   : Get-ScheduledTask -TaskName $GOREV_ADI"
+    Yaz Green "  Baslatici log  : $LOG_DIZIN\baslat.log"
+    Yaz Green "  Dogrula        : http://localhost:$HTTP_PORT/api/v1/version  (200)"
     Yaz Yellow "  Unutma: app.ini icerisindeki SECRET_KEY degerini degistir."
 } else {
     Yaz Magenta "═══ KURU CALISTIRMA TAMAMLANDI ═══"

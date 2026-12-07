@@ -59,7 +59,7 @@ kilometre: "[[FAZ 1 Ortak Git altyapısı]]"
   - bulundu:: eko-git-12
   - oncelik:: P3
   - kanit:: test 32/32 tests/test_saglayici.py (önce 30; YH_KOS_SURUCU açık ve kapalı) · dosya: tests/test_saglayici.py · ruff/mypy temiz
-- [ ] **16** Gitea servisi Uygulama Denetimi'ne takılıyor: kalıcı açılış yolu [id:: eko-git-16] ^eko-git-16
+- [/] **16** Gitea servisi Uygulama Denetimi'ne takılıyor: kalıcı açılış yolu [id:: eko-git-16] ^eko-git-16
   - kabul:: sc.exe start 4551 verdi, gitea.exe elle web komutuyla çalışıyor; güvenlik ayarı değişmez; başlatıcı PATH'e Git bash'i ekler (SCRIPT_TYPE uyarısı), ilk kurulumda gitea migrate koşar; yeniden açılışta /api/v1/version 200
   - efor:: sonnet-medium
   - oncelik:: P1

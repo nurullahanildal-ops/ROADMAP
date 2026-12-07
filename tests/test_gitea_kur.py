@@ -46,11 +46,32 @@ class TestGiteaKurBetik(unittest.TestCase):
 
     def test_kuru_mod_varsayilan(self):
         # -Kur parametresi olmadan kuru çalışır
-        self.assertIn('param([switch]$Kur)', self.icerik)
+        self.assertIn('param([switch]$Kur', self.icerik)
         self.assertIn('KURU', self.icerik)
 
-    def test_sc_exe_delayed_auto(self):
-        self.assertIn('delayed-auto', self.icerik)
+    def test_servis_yerine_oturum_gorevi(self):
+        # EKO-GIT-16: SYSTEM servisi Uygulama Denetimi'ne takiliyor (4551); oturumda yukseltilmis gorev
+        self.assertNotIn('sc.exe create', self.icerik)
+        self.assertIn('sc.exe delete $SERVIS_ADI', self.icerik)
+        self.assertIn('New-ScheduledTaskTrigger -AtLogOn -User $kullanici', self.icerik)
+        self.assertIn('-LogonType Interactive -RunLevel Highest', self.icerik)
+        self.assertIn('-ExecutionTimeLimit ([TimeSpan]::Zero)', self.icerik)
+        self.assertNotIn("-UserId 'SYSTEM'", self.icerik)
+
+    def test_baslatici_korunan_koke_kopyalanir(self):
+        # Yukseltilmis kosan betik yonetici olmayanin yazamadigi kokte olmali; kopya daraltmadan sonra
+        self.assertIn('$BASLATICI       = "$KURULUM_KOK\\baslat.ps1"', self.icerik)
+        self.assertIn('-File `"$BASLATICI`"', self.icerik)
+        self.assertLess(self.icerik.index('/inheritance:r'),
+                        self.icerik.index('Copy-Item -Path $BASLATICI_KAYNAK'))
+
+    def test_yalniz_baslatici_app_ini_ezmez(self):
+        self.assertIn('param([switch]$Kur, [switch]$YalnizBaslatici)', self.icerik)
+        atla = self.icerik.index('if ($YalnizBaslatici) {')
+        son = self.icerik.index('}  # -YalnizBaslatici sonu')
+        for adim in ('Invoke-WebRequest', 'Copy-Item -Path $gecici', 'Set-Content -Path $CONF'):
+            self.assertTrue(atla < self.icerik.index(adim) < son, adim)
+
 
     def test_kullanici_onay_isteniyor(self):
         # İndirme ve servis kaydı için onay fonksiyonu çağrılmalı
@@ -72,3 +93,38 @@ class TestGiteaKurBetik(unittest.TestCase):
     def test_sha256_dogrulama_var(self):
         self.assertIn('Get-FileHash', self.icerik)
         self.assertIn('SHA256', self.icerik)
+
+
+class TestGiteaBaslatici(unittest.TestCase):
+    """EKO-GIT-16: araclar/gitea/baslat.ps1."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.icerik = pathlib.Path('araclar/gitea/baslat.ps1').read_text(encoding='utf-8')
+
+    def test_git_bash_path_e_eklenir(self):
+        self.assertIn("'Git\\bin'", self.icerik)
+        self.assertIn("'bash.exe'", self.icerik)
+        self.assertIn('$env:PATH = "$gitBin;$env:PATH"', self.icerik)
+
+    def test_ilk_kurulumda_migrate(self):
+        self.assertIn('if (-not (Test-Path $SQLITE_DB))', self.icerik)
+        self.assertIn('& $EXE migrate --config $CONF', self.icerik)
+        self.assertLess(self.icerik.index('migrate --config'), self.icerik.index("@('web'"))
+
+    def test_tek_ornek(self):
+        self.assertIn('Where-Object { $_.Path -eq $EXE }', self.icerik)
+        self.assertLess(self.icerik.index('zaten calisiyor'), self.icerik.index("@('web'"))
+
+    def test_web_bekler_ve_cikis_kodunu_verir(self):
+        # Gorevin yeniden deneme ayari gitea cikis koduna bakar
+        self.assertIn('-PassThru -Wait', self.icerik)
+        self.assertIn('exit $surec.ExitCode', self.icerik)
+
+    def test_guvenlik_ayarina_dokunmaz(self):
+        for yasak in ('Set-MpPreference', 'CiTool', 'Set-ExecutionPolicy', 'VerifiedAndReputable'):
+            self.assertNotIn(yasak, self.icerik)
+
+    def test_ascii(self):
+        # PowerShell 5.1 BOM'suz dosyayi ANSI okur
+        self.assertTrue(self.icerik.isascii())
