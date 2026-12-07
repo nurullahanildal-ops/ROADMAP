@@ -38,6 +38,7 @@ Amaç: Laptop ortak depo ve görev ağacına bağlanır; kapı geçmeden paralel
     - oneri:: Depo açılınca kartı laptopta ben uygularım
     - karar:: K-0423
     - sorun:: S-0117
+    - oturum:: elle
   - [ ] **2b** İlk bağımsız görev [id:: eko-ktl-2b] [dependsOn:: eko-ktl-2a] ^eko-ktl-2b
     - kaynak:: [[F-0074 FAZ 2 Laptop katılım kapısı ikinci bilgisayar aynı depoya ve aynı]]
     - efor:: sonnet-medium

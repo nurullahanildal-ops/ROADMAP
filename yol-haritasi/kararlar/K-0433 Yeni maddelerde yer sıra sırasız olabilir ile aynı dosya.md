@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: kisi
 tarih: 2026-12-07
 dugum: eko-git-29
+uygulandi: 2026-12-07
 ---
 # K-0433 Yeni maddelerde yer / sıra: EKO-KTL-5 sırasız olabilir: EKO-GIT-29 ile aynı dosya (.yolharitasi.toml), aralarında bağ yok; EKO-VRZ-1a sırasız olabilir: EKO-GIT-29 ile aynı dosya (.yolharitasi.toml), aralarında bağ yok (+1 madde daha); MOT-KOS-122 sırasız olabilir: EKO-GIT-29 ile aynı dosya (.yolharitasi.toml), aralarında bağ yok (+2 madde daha). Ne yapılsın?
 

@@ -1,7 +1,7 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %96 (1018 / 1050 yaprak) · güncellendi 2026-12-07T23:16:44+03:00
+yol-haritasi · %97 (1019 / 1050 yaprak) · güncellendi 2026-12-07T23:27:37+03:00
 
 ▶ **[[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-2a|EKO-KTL-2a]]** Kurulum ve klon · sırada
   Ekosistem › FAZ 2 Laptop katılım kapısı › 2 › 2a
@@ -11,11 +11,10 @@ yol-haritasi · %96 (1018 / 1050 yaprak) · güncellendi 2026-12-07T23:16:44+03:
 1. [[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-2a|EKO-KTL-2a]] Kurulum ve klon
 2. [[Plan yürütücü 23 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-119c|MOT-KOS-119c]] Gerçek laptopta tek uzak tam takım denemesi (ana oturum, ssh)
 3. [[FAZ 1 Ortak Git altyapısı 2 — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-10|EKO-GIT-10]] Gitea Actions runner: CI yerelde koşsun
-4. [[FAZ 1 Ortak Git altyapısı 4 — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-29|EKO-GIT-29]] Bu makinenin [eko] ayarına lan_ip, laptop_ip, gitea_klasor, klon_klasoru, yh_adres, ilk_gorevler yazılsın; dump.ps1 klasör sabiti de ayardan okunsun
-5. [[FAZ 7 Profesyonel kokpit — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-1a|EKO-KPT-1a]] dockview + cytoscape.js
-6. [[FAZ 7 Profesyonel kokpit — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-8a|EKO-KPT-8a]] `yh eko … --json`
-7. [[Ekip kipi 2 — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-16|MOT-EKP-16]] Panel cevabı yalnız sorunun sahibi makinede karara dönüşsün; öteki makine kopya karar açmasın, kapsam dışı (EKO) notuna yazmasın (bugün laptop K-0420, K-0430, K-0440 kopyalarını açtı, dal çakıştı)
-8. [[Verim ve güvence 7 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-30|MOT-VRM-30]] İşçi test listesine depo tarayıcı testler (test_altsurec_kodlama) her .py işinde eklensin; sözleşmeye text=True + encoding kuralı
+4. [[FAZ 7 Profesyonel kokpit — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-1a|EKO-KPT-1a]] dockview + cytoscape.js
+5. [[FAZ 7 Profesyonel kokpit — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-8a|EKO-KPT-8a]] `yh eko … --json`
+6. [[Ekip kipi 2 — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-16|MOT-EKP-16]] Panel cevabı yalnız sorunun sahibi makinede karara dönüşsün; öteki makine kopya karar açmasın, kapsam dışı (EKO) notuna yazmasın (bugün laptop K-0420, K-0430, K-0440 kopyalarını açtı, dal çakıştı)
+7. [[Verim ve güvence 7 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-30|MOT-VRM-30]] İşçi test listesine depo tarayıcı testler (test_altsurec_kodlama) her .py işinde eklensin; sözleşmeye text=True + encoding kuralı
 
 ## Engelli
 
@@ -27,4 +26,4 @@ yol-haritasi · %96 (1018 / 1050 yaprak) · güncellendi 2026-12-07T23:16:44+03:
 - [[S-0088 yh kos teşhis (bağımlılık) MOT-KOS-119 kodu kendi]] (engel)
 - [[S-0111 yh kos teşhis (dış) Düzeltme (CI süre sınırı 30'da]] (dis)
 
-Biten / iptal yaprak: 1040
+Biten / iptal yaprak: 1041

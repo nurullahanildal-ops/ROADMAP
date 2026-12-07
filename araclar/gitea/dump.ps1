@@ -18,19 +18,56 @@
     Gorevi siler; yedeklere dokunmaz. -Kur olmadan yalniz gosterir.
 .PARAMETER Calistir
     Yedegi simdi alir (Gorev Zamanlayici bunu cagirir).
+.PARAMETER KurulumKok
+    Gitea kurulum klasoru; verilmezse .yolharitasi.toml [eko] gitea_klasor. Gorev kaydi bu degeri
+    arguman olarak tasir: yukseltilmis kopya ayar dosyasi okumaz.
 #>
 
 param(
     [switch]$Kur,
     [switch]$Kaldir,
-    [switch]$Calistir
+    [switch]$Calistir,
+    [string]$KurulumKok,
+    [string]$AyarYolu
 )
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
+# Kisiye ozel deger betikte durmaz: parametre ya da depo kokundeki .yolharitasi.toml [eko] (K-0403).
+function Eko-Oku {
+    param([string]$yol, [string]$anahtar)
+    if (-not (Test-Path -LiteralPath $yol)) { return '' }
+    $bolum = ''
+    foreach ($s in Get-Content -LiteralPath $yol -Encoding UTF8) {
+        if ($s -match '^\s*\[([^\]]+)\]') { $bolum = $Matches[1] }
+        elseif ($bolum -ceq 'eko' -and $s -cmatch ('^\s*' + $anahtar + '\s*=\s*(?:''([^'']*)''|"([^"\\]*)")')) {
+            return "$($Matches[1])$($Matches[2])"
+        }
+    }
+    return ''
+}
+
+# Deger yoksa kuru modda yer tutucu kalir, gercek uygulamada durur. Bicimsiz deger her modda durur.
+function Eko-Deger {
+    param([string]$verilen, [string]$anahtar, [string]$desen)
+    $deger = $verilen
+    if (-not $deger) { $deger = Eko-Oku $AyarYolu $anahtar }
+    if (-not $deger) {
+        if ($Kur -or $Calistir) { throw "Ayar yok: $anahtar (.yolharitasi.toml [eko] ya da betik parametresi)" }
+        return "<$anahtar>"
+    }
+    if ($deger -cnotmatch $desen -or $deger -eq '0.0.0.0') { throw "Gecersiz ayar: $anahtar = $deger" }
+    return $deger
+}
+
+if (-not $AyarYolu) { $AyarYolu = Join-Path $PSScriptRoot '..\..\.yolharitasi.toml' }
+# kur.ps1 ile ayni desen: surucu koku ve 'gitea' gecmeyen klasor kabul edilmez.
+$KLASOR_DESENI = '^[A-Za-z]:(\\[A-Za-z0-9_-][A-Za-z0-9 _.-]*)*\\[A-Za-z0-9_-]*[Gg][Ii][Tt][Ee][Aa][A-Za-z0-9_-]*$'
+
 # -- Sabitler (yollar kur.ps1 ile ayni) ----------------------------------------
-$KURULUM_KOK = 'C:\VAREZ-SIRKET\80-SERVIS\gitea'
+# Gorevi kaldirmak klasor istemez; yedek alma ve kurulum klasor yoksa durur.
+$KURULUM_KOK = if ($Kaldir) { '' } else { Eko-Deger $KurulumKok 'gitea_klasor' $KLASOR_DESENI }
 $EXE         = "$KURULUM_KOK\gitea.exe"
 $CONF        = "$KURULUM_KOK\custom\conf\app.ini"
 $GOREV_BETIK = "$KURULUM_KOK\dump.ps1"
@@ -172,7 +209,7 @@ icacls $GOREV_BETIK /inheritance:r /grant:r '*S-1-5-18:F' '*S-1-5-32-544:F' '*S-
 if ($LASTEXITCODE -ne 0) { throw "icacls basarisiz: $GOREV_BETIK" }
 
 $eylem = New-ScheduledTaskAction -Execute 'powershell.exe' `
-    -Argument "-NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$GOREV_BETIK`" -Calistir" `
+    -Argument "-NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$GOREV_BETIK`" -Calistir -KurulumKok `"$KURULUM_KOK`"" `
     -WorkingDirectory $KURULUM_KOK
 $tetik = New-ScheduledTaskTrigger -Daily -At $SAAT
 # EKO-GIT-19: SYSTEM hesabi degil; gitea-baslat gibi kisi oturumu + Highest (kur.ps1 adim 5).

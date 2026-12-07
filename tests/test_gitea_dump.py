@@ -1,7 +1,12 @@
 """EKO-GIT-6a: araclar/gitea/dump.ps1 yapı doğrulama testleri."""
 
 import pathlib
+import subprocess
+import tempfile
+import tomllib
 import unittest
+
+from yolharitasi.eko.katilim import degerler_oku
 
 BETIK = pathlib.Path('araclar/gitea/dump.ps1')
 
@@ -73,6 +78,37 @@ class TestGiteaDumpBetik(unittest.TestCase):
         self.assertLess(son, basla)
         self.assertIn('$_.Path -eq $EXE', self.icerik)
         self.assertIn("$SUNUCU_GOREV = 'gitea-baslat'", self.icerik)
+
+    def test_klasor_ayardan(self):
+        # EKO-GIT-29: klasor betikte sabit degil; gorev kaydi degeri arguman olarak tasir.
+        self.assertNotIn('VAREZ-SIRKET', self.icerik)
+        self.assertIn("Eko-Deger $KurulumKok 'gitea_klasor' $KLASOR_DESENI", self.icerik)
+        self.assertIn('-Calistir -KurulumKok `"$KURULUM_KOK`"', self.icerik)
+
+    def test_kuru_mod_klasoru_ayardan_okur(self):
+        with tempfile.TemporaryDirectory() as gecici:
+            ayar = pathlib.Path(gecici) / 'ayar.toml'
+            klasor = str(pathlib.PureWindowsPath('D:/servis/gitea'))
+            ayar.write_text(f"[eko]\ngitea_klasor = '{klasor}'\n", encoding='utf-8')
+            sonuc = self._kos('-AyarYolu', str(ayar))
+            self.assertEqual(sonuc.returncode, 0, sonuc.stderr)
+            self.assertIn(r'D:\servis\gitea\dump.ps1', sonuc.stdout)
+            # Ayar yoksa yedek alma durur; hicbir sey yazilmadan
+            yok = self._kos('-AyarYolu', str(ayar) + '.yok', '-Calistir')
+            self.assertNotEqual(yok.returncode, 0)
+            self.assertIn('Ayar yok: gitea_klasor', yok.stderr)
+
+    def test_depo_ayari_dolu(self):
+        with open('.yolharitasi.toml', 'rb') as f:
+            eko = tomllib.load(f)['eko']
+        for anahtar in ('lan_ip', 'laptop_ip', 'gitea_klasor', 'klon_klasoru', 'yh_adres', 'ilk_gorevler'):
+            self.assertTrue(eko.get(anahtar), anahtar)
+        degerler_oku(pathlib.Path('.'))  # bicim denetimi
+
+    @staticmethod
+    def _kos(*arg):
+        return subprocess.run(['powershell', '-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass',
+                               '-File', str(BETIK), *arg], capture_output=True, text=True, errors='replace', timeout=60)
 
 
 if __name__ == '__main__':
