@@ -95,6 +95,21 @@ class UzakBaslatTesti(EkipKurulum):
         ekip_uzak.dinle(self.lap, canli=lambda p: False)
         self.assertNotIn("nabız", ekip_uzak.dinle(self.lap, canli=lambda p: False).split(" · "))
 
+    def test_nabiz_olcumu_ese_ulasir(self) -> None:
+        olcum = {"cpu_yuzde": 12, "ram": {"toplam_mb": 16000, "kullanilan_mb": 8000}, "gpu": []}
+        with mock.patch("yolharitasi.haritaveri.olcum_al", return_value=olcum) as al:
+            ekip_uzak.dinle(self.lap, canli=lambda p: False)
+            ekip_uzak.dinle(self.lap, canli=lambda p: False)  # durum aynı: ne ölçer ne iter
+            self.assertEqual(al.call_count, 1)
+            ekip_uzak.dinle(self.ayar, canli=lambda p: False)
+        self.assertEqual(ekip_uzak.esler(self.kok)["laptop"]["olcum"], olcum)
+
+    def test_olcumsuz_eski_nabiz_none(self) -> None:
+        sha = ekip_uzak._commit(self.laptop, {"makine": "laptop", "zaman": ekip_uzak._zaman()})
+        git(self.laptop, "push", "--quiet", "origin", f"{sha}:{ekip_uzak.NABIZ}laptop")
+        ekip_uzak.dinle(self.ayar, canli=lambda p: False)
+        self.assertIsNone(ekip_uzak.esler(self.kok)["laptop"]["olcum"])
+
     def test_gorev_onaysiz_kurulmaz(self) -> None:
         kayit: list[list[str]] = []
         with mock.patch("yolharitasi.ekip_uzak.os.name", "nt"):

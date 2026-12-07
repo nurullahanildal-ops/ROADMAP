@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: kisi
 tarih: 2026-12-07
 dugum: eko-kpt-9
+uygulandi: 2026-12-07
 ---
 # K-0451 Yeni maddelerde yer / sıra: EKO-KPT-9 sırasız olabilir: EKO-CKR-6b ile aynı dosya (motor/yolharitasi/ekip_uzak.py), aralarında bağ yok. Ne yapılsın?
 

@@ -40,3 +40,12 @@ kod: MOT-KOS
   - secenek:: Bulgudaki taşıma / sıra düzeltmesi yapılsın
   - secenek:: Maddeler böyle kalsın
   - oneri:: Bulgudaki taşıma / sıra düzeltmesi yapılsın
+- [?] **130** 'Koşu dışında, açık oturumda' cevabı maddeyi elle oturum saysın [id:: mot-kos-130] ^mot-kos-130
+  - efor:: sonnet-medium
+  - dosyalar:: motor/yolharitasi/sira.py,tests/test_sira.py
+  - sade:: Kişi 'bu iş koşu dışında yapılsın' dediği halde madde yine gece işçisine veriliyor.
+  - bulundu:: eko-kpt-1a
+  - soru:: Yeni maddelerde yer / sıra: MOT-KOS-130 sırasız olabilir: EKO-CKR-6b ile aynı dosya (motor/yolharitasi/sira.py), aralarında bağ yok (+1 madde daha). Ne yapılsın?
+  - secenek:: Bulgudaki taşıma / sıra düzeltmesi yapılsın
+  - secenek:: Maddeler böyle kalsın
+  - oneri:: Bulgudaki taşıma / sıra düzeltmesi yapılsın

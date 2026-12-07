@@ -3,7 +3,8 @@
 - `istek_gonder(kok, hedef, kip)`: `refs/yh/istek/<hedef>` ref'ine başlatma isteği iter (yalnız yoksa; atomik).
 - `dinle(ayar)`: her makinede görev (dakikada bir) çağırır. Kendine gelen isteği siler (tüketir) ve koşuyu başlatır
   (`kos devret --kip`); koşu zaten sürüyorsa yalnız not düşer. Ardından nabzını (`refs/yh/nabiz/<makine>`: koşu
-  çalışıyor mu, kip, zaman) durum değişince ya da 10 dakikada bir iter, öteki makinelerin nabzını yerel önbelleğe
+  çalışıyor mu, kip, zaman, CPU / GPU / RAM ölçümü) durum değişince ya da 10 dakikada bir iter,
+  öteki makinelerin nabzını yerel önbelleğe
   (`_durum/ekip_esler.json`) yazar; `[ekip] oto_esitle` açıksa iki makineyi eşitler (`ekip_esit`).
   Panel düğmesi ("Laptopta başlat" / "Ana bilgisayarda başlat") bu önbellekten çizilir.
 - `gorev_kur(ayar, onay)`: Windows görevi `yh-ekip-dinle` (dakikada bir, pencere açmadan:
@@ -133,8 +134,8 @@ def _yuruyen(ayar: Ayar, kosu: bool) -> tuple[str, int]:
 
 def _nabiz(ayar: Ayar, kosu: bool, kip: str, saat: Callable[[], float]) -> str:
     """Nabzı gerekiyorsa iter: durum (koşu, kip, rol, yürüyen madde) değiştiyse ya da `NABIZ_SN` geçtiyse.
-    Adım sayısı durum sayılmaz (her adımda itilmesin); madde değişince ya da süre dolunca gider."""
-    from . import ekip_kos
+    Adım sayısı ve ölçüm durum sayılmaz (her turda itilmesin); madde değişince ya da süre dolunca gider."""
+    from . import ekip_kos, haritaveri
 
     kok, biz = ayar.kok, ekip.makine_adi(ayar.kok)
     yol = ayar.durum_dizini / SON_NABIZ
@@ -147,7 +148,7 @@ def _nabiz(ayar: Ayar, kosu: bool, kip: str, saat: Callable[[], float]) -> str:
     if once.get("durum") == durum and saat() - float(once.get("saat") or 0) < NABIZ_SN:
         return ""
     ref = NABIZ + biz
-    sha = _commit(kok, {**durum, "adim": adim, "makine": biz, "zaman": _zaman()})
+    sha = _commit(kok, {**durum, "adim": adim, "olcum": haritaveri.olcum_al(), "makine": biz, "zaman": _zaman()})
     kod, _, e = ekip._git(kok, "push", "--quiet", "--force", ekip.UZAK, f"{sha}:{ref}")  # yalnız kendi nabız ref'i
     if kod != 0:
         return f"nabız itilemedi: {e[:120]}"
@@ -169,6 +170,7 @@ def _esleri_yaz(ayar: Ayar, saat: Callable[[], float]) -> dict[str, dict[str, An
         s[ad] = {
             "makine": ad, "zaman": v.get("zaman"), "kosu": bool(v.get("kosu")), "kip": v.get("kip") or "",
             "rol": v.get("rol") or "", "madde": v.get("madde") or "", "adim": int(v.get("adim") or 0),
+            "olcum": v["olcum"] if isinstance(v.get("olcum"), dict) else None,  # eski motorun nabzında yok
             "acik": yas < CEVRIMICI_SN,
         }
     yol = ayar.durum_dizini / ESLER

@@ -11,7 +11,7 @@ Amaç: 12 sekmeli, panel yerleşimli, iki makineyi gösteren, dosya ve çıktıl
 - [ ] **1** Gömülü kütüphaneler [id:: eko-kpt-1] ^eko-kpt-1
   - kaynak:: [[F-0079 FAZ 7 Profesyonel kokpit 12 sekme, panel yerleşimi]]
   - efor:: sonnet-medium
-  - [ ] **1a** dockview + cytoscape.js [id:: eko-kpt-1a] ^eko-kpt-1a
+  - [!] **1a** dockview + cytoscape.js [id:: eko-kpt-1a] ^eko-kpt-1a
     - kaynak:: [[F-0079 FAZ 7 Profesyonel kokpit 12 sekme, panel yerleşimi]]
     - dosyalar:: eklenti/yh-harita/media/vendor/
     - efor:: sonnet-medium
@@ -21,6 +21,9 @@ Amaç: 12 sekmeli, panel yerleşimli, iki makineyi gösteren, dosya ve çıktıl
     - secenek:: Dosyaları ben indirip eklenti/yh-harita/media/vendor/ altına koyayım
     - oneri:: Koşu dışında, açık oturumda Claude indirsin (ağ izni yalnız bu iş)
     - karar:: K-0449
+    - sorun:: S-0119
+    - bekle:: açık oturumda ağ izniyle dockview ve cytoscape.js'in `eklenti/yh-harita/media/vendor/` klasörüne indirilmesi
+    - bulunan:: 0/1
 - [ ] **2** Panel yerleşimi [id:: eko-kpt-2] [dependsOn:: eko-kpt-1] ^eko-kpt-2
   - kaynak:: [[F-0079 FAZ 7 Profesyonel kokpit 12 sekme, panel yerleşimi]]
   - efor:: sonnet-medium
@@ -108,10 +111,10 @@ Amaç: 12 sekmeli, panel yerleşimli, iki makineyi gösteren, dosya ve çıktıl
     - efor:: sonnet-medium
     - oncelik:: P1
     - kanit:: test 1451/1451 (7 atlandı), tests/test_eko_json.py 8/8; ruff ve mypy temiz; dosya: motor/yolharitasi/haritaveri.py (eko_veri, olcum_al), motor/yolharitasi/cli.py (eko veri). Nabza ölçüm ekleme bu maddede yapılmadı: dosya sınırı dışında, EKO-KPT-9'a alındı
-    - bulunan:: 0/1
-- [ ] **9** Nabza CPU / GPU / RAM ölçümü ekle [id:: eko-kpt-9] ^eko-kpt-9
+    - bulunan:: 1/1
+- [x] **9** Nabza CPU / GPU / RAM ölçümü ekle [id:: eko-kpt-9] ^eko-kpt-9
   - efor:: sonnet-medium
-  - dosyalar:: motor/yolharitasi/ekip_uzak.py,tests/test_ekip_uzak.py
+  - dosyalar:: motor/yolharitasi/ekip_uzak.py, tests/test_ekip_uzak.py, eklenti/yh-harita/media/vendor/SURUMLER.md, eklenti/yh-harita/media/vendor/cytoscape.LICENSE, eklenti/yh-harita/media/vendor/cytoscape.min.js, eklenti/yh-harita/media/vendor/dockview-core.LICENSE.md, eklenti/yh-harita/media/vendor/dockview-core.min.js
   - sade:: Öteki makinenin işlemci, ekran kartı ve bellek doluluğu da görünsün
   - bulundu:: eko-kpt-8a
   - soru:: Yeni maddelerde yer / sıra: EKO-KPT-9 sırasız olabilir: EKO-CKR-6b ile aynı dosya (motor/yolharitasi/ekip_uzak.py), aralarında bağ yok. Ne yapılsın?
@@ -120,3 +123,4 @@ Amaç: 12 sekmeli, panel yerleşimli, iki makineyi gösteren, dosya ve çıktıl
   - oneri:: Bulgudaki taşıma / sıra düzeltmesi yapılsın
   - karar:: K-0451
   - oncelik:: P3
+  - kanit:: dosya: motor/yolharitasi/ekip_uzak.py, tests/test_ekip_uzak.py; test 82/82 (5 ekip dosyası + test_eko_json), test_ekip_uzak 19/19; ruff ve mypy temiz
