@@ -1,7 +1,7 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %97 (1000 / 1025 yaprak) · güncellendi 2026-12-07T21:10:11+03:00
+yol-haritasi · %97 (1001 / 1025 yaprak) · güncellendi 2026-12-07T21:10:54+03:00
 
 ▶ **[[Plan yürütücü 23 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-119c|MOT-KOS-119c]]** Gerçek laptopta tek uzak tam takım denemesi (ana oturum, ssh) · sırada
   Motor › Plan yürütücü (23. parça) › 119 › 119c
@@ -10,14 +10,13 @@ yol-haritasi · %97 (1000 / 1025 yaprak) · güncellendi 2026-12-07T21:10:11+03:
 
 1. [[Plan yürütücü 23 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-119c|MOT-KOS-119c]] Gerçek laptopta tek uzak tam takım denemesi (ana oturum, ssh)
 2. [[FAZ 1 Ortak Git altyapısı 2 — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-10|EKO-GIT-10]] Gitea Actions runner: CI yerelde koşsun
-3. [[FAZ 1 Ortak Git altyapısı 3 — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-25|EKO-GIT-25]] Kurulu günlük Gitea yedeğini güncelle ve bir kez dene (yönetici: dump.ps1 -Kur)
-4. [[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-1a|EKO-KTL-1a]] Salt okunur denetim
-5. [[Verim ve güvence 6 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-21e|MOT-VRM-21e]] GitHub Actions Windows koşusu yeşil: run linki kanıt
-6. [[Verim ve güvence 6 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-22|MOT-VRM-22]] Tam takım sonucu geç okununca sahte zaman aşımı
-7. [[Verim ve güvence 7 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-25|MOT-VRM-25]] Tam takım süresi ve kırık oranı: yavaş ve yinelenen testleri ayıkla
-8. [[FAZ 1 Ortak Git altyapısı 4 — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-27|EKO-GIT-27]] Sorgu düzeltmesi: Ekosistem kararları (K-0324, K-0325, TASARIM §32) genel yol haritası motorunu te
-9. [[Başlangıç hattı 21 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-165|MOT-BAS-165]] Sorgu düzeltmesi: Motor bulgusu 'yarım proje koşusunu tek komutla başlatan akış yok' yanlış: `yh y
-10. [[Plan yürütücü 23 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-125|MOT-KOS-125]] Sorun bildiren panel cevabı (takıldı, hata verdi) onay sayılmasın
+3. [[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-1a|EKO-KTL-1a]] Salt okunur denetim
+4. [[Verim ve güvence 6 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-21e|MOT-VRM-21e]] GitHub Actions Windows koşusu yeşil: run linki kanıt
+5. [[Verim ve güvence 6 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-22|MOT-VRM-22]] Tam takım sonucu geç okununca sahte zaman aşımı
+6. [[Verim ve güvence 7 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-25|MOT-VRM-25]] Tam takım süresi ve kırık oranı: yavaş ve yinelenen testleri ayıkla
+7. [[FAZ 1 Ortak Git altyapısı 4 — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-27|EKO-GIT-27]] Sorgu düzeltmesi: Ekosistem kararları (K-0324, K-0325, TASARIM §32) genel yol haritası motorunu te
+8. [[Başlangıç hattı 21 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-165|MOT-BAS-165]] Sorgu düzeltmesi: Motor bulgusu 'yarım proje koşusunu tek komutla başlatan akış yok' yanlış: `yh y
+9. [[Plan yürütücü 23 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-125|MOT-KOS-125]] Sorun bildiren panel cevabı (takıldı, hata verdi) onay sayılmasın
 
 ## Kişi kararı bekliyor
 
@@ -31,4 +30,4 @@ yol-haritasi · %97 (1000 / 1025 yaprak) · güncellendi 2026-12-07T21:10:11+03:
 
 - [[S-0088 yh kos teşhis (bağımlılık) MOT-KOS-119 kodu kendi]] (engel)
 
-Biten / iptal yaprak: 1022
+Biten / iptal yaprak: 1023

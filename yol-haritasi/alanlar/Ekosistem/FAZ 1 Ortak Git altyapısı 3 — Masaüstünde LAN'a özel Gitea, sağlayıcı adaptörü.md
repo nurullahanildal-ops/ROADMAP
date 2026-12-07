@@ -55,7 +55,7 @@ kilometre: "[[FAZ 1 Ortak Git altyapısı]]"
   - efor:: sonnet-medium
   - bulundu:: eko-git-19
   - kanit:: test 37/37 tests/test_gitea_dump.py + test_gitea_kur.py · ruff temiz · PS ParseFile 0 hata · sebep dump.log: queues/common/LOCK çalışan Gitea'da kilitli; dump.ps1 yedek süresince durdurup geri başlatır · kurulu kopya güncellenmedi, gerçek yedek denenmedi: kişi uygulayacak
-  - bulunan:: 0/1
+  - bulunan:: 1/1
 - [x] **24** İstek I-0018: hata EKO-GIT-20 için çözüm üret [id:: eko-git-24] ^eko-git-24
   - oncelik:: P0
   - kaynak:: istek I-0018
@@ -63,7 +63,7 @@ kilometre: "[[FAZ 1 Ortak Git altyapısı]]"
   - efor:: sonnet-medium
   - bulundu:: eko-git-20
   - kanit:: kur.ps1 -Kur -YalnizAyar kipi eklendi (app.ini [server] satırları + Gitea yeniden başlatma + geri okuma). Kök neden: K-0375'te verilen komutlarda kur.ps1 yoktu, yalnız yeniden başlatma yapıldı. test 53/53 test_gitea_kur+dump+duvar · PS ayrıştırma 0 hata · Sunucu-Ayarla örnek satırlarda 4/4 · ruff/mypy temiz. Gerçek makinede koşulmadı: kişi uygulayacak (EKO-GIT-20)
-- [ ] **25** Kurulu günlük Gitea yedeğini güncelle ve bir kez dene (yönetici: dump.ps1 -Kur) [id:: eko-git-25] ^eko-git-25
+- [x] **25** Kurulu günlük Gitea yedeğini güncelle ve bir kez dene (yönetici: dump.ps1 -Kur) [id:: eko-git-25] ^eko-git-25
   - efor:: sonnet-medium
   - dosyalar:: araclar/gitea/dump.ps1
   - sade:: Düzeltilen yedek betiği masaüstüne kurulur ve yedek alındığı görülür
@@ -76,5 +76,5 @@ kilometre: "[[FAZ 1 Ortak Git altyapısı]]"
   - oneri:: TAMAM satırı çıktı
   - karar:: K-0393
   - oncelik:: P3
-  - kanit:: 2026-12-07 elle oturum: K-0393 cevabı komut değil hata metniydi (soru metnindeki "; sonra Start-ScheduledTask" yapıştırılınca PowerShell sonra kelimesini komut sandı; dump.ps1 -Kur kısmı koştu, görev başlamadı). Elle oturum Start-ScheduledTask Gitea-Gunluk-Dump koştu (K-0368 onayı): dump.log 20:41:13 Gitea yedek için durduruluyor / 20:41:16 yeniden başlatıldı / TAMAM gitea-dump-20261207-204113.zip (308 girdi, 148092 bayt); LastTaskResult 0; /api/v1/version 200 (1.22.6). Kabul karşılandı.
+  - kanit:: kurulu dump.ps1 depodakiyle aynı · görev 2026-12-07 20:41 sonuç 0 · dump.log TAMAM gitea-dump-20261207-204113.zip (308 girdi, 148092 bayt) · test 33/33 test_gitea_dump test_suzgec
   - bulunan:: 1/1

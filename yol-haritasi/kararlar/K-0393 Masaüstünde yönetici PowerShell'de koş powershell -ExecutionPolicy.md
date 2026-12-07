@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: kisi
 tarih: 2026-12-07
 dugum: eko-git-25
+uygulandi: 2026-12-07
 ---
 # K-0393 Masaüstünde yönetici PowerShell'de koş: powershell -ExecutionPolicy Bypass -File C:\Projeler\yol-haritasi\araclar\gitea\dump.ps1 -Kur ; sonra Start-ScheduledTask -TaskName Gitea-Gunluk-Dump (Gitea kısa süre kapanıp açılır). C:\VAREZ_BACKUPS\gitea\dump.log'da TAMAM satırı çıktı mı?
 
