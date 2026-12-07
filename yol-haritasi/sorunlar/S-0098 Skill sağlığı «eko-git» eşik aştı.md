@@ -3,9 +3,10 @@ tur: sorun
 id: S-0098
 madde: eko-git-5a
 sorun_turu: skill
-durum: acik
+durum: kapali
 tarih: 2026-12-07
 cozum: eko-git-11
+kapanis: 2026-12-07
 ---
 # S-0098 Skill sağlığı: «eko-git» eşik aştı
 

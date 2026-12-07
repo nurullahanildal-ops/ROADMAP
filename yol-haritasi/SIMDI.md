@@ -1,7 +1,7 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %89 (963 / 1073 yaprak) · güncellendi 2026-12-07T10:36:00+03:00
+yol-haritasi · %89 (964 / 1074 yaprak) · güncellendi 2026-12-07T10:36:45+03:00
 
 ▶ **[[FAZ 1 Ortak Git altyapısı 2 — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-13|EKO-GIT-13]]** Gerçek Gitea'da ref yarışı ve PR denemesi · yapılıyor
   Ekosistem › FAZ 1 Ortak Git altyapısı (2. parça) › 13
@@ -28,4 +28,4 @@ yol-haritasi · %89 (963 / 1073 yaprak) · güncellendi 2026-12-07T10:36:00+03:0
 - [[S-0088 yh kos teşhis (bağımlılık) MOT-KOS-119 kodu kendi]] (engel)
 - [[S-0098 Skill sağlığı «eko-git» eşik aştı]] (skill)
 
-Biten / iptal yaprak: 979
+Biten / iptal yaprak: 980
