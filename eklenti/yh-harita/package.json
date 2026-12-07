@@ -10,7 +10,8 @@
   "activationEvents": [
     "onCommand:yh.haritayiAc",
     "workspaceContains:yol-haritasi/_durum/harita.json",
-    "onView:yh.kenar"
+    "onView:yh.kenar",
+    "onView:yh.dosyalar"
   ],
   "contributes": {
     "configuration": {
@@ -50,6 +51,10 @@
           "type": "webview",
           "id": "yh.kenar",
           "name": "Kokpit"
+        },
+        {
+          "id": "yh.dosyalar",
+          "name": "Dosyalar"
         }
       ]
     },
@@ -65,8 +70,64 @@
       {
         "command": "yh.eklentiyiGuncelle",
         "title": "yh: Eklentiyi güncelle"
+      },
+      {
+        "command": "yh.dosya.proje",
+        "title": "yh: Proje seç",
+        "icon": "$(root-folder)"
+      },
+      {
+        "command": "yh.dosya.ara",
+        "title": "yh: Dosya ara",
+        "icon": "$(search)"
+      },
+      {
+        "command": "yh.dosya.tur",
+        "title": "yh: Tür filtresi",
+        "icon": "$(filter)"
+      },
+      {
+        "command": "yh.dosya.gorunum",
+        "title": "yh: Görünüm seç",
+        "icon": "$(list-ordered)"
+      },
+      {
+        "command": "yh.dosya.yenile",
+        "title": "yh: Dosyaları yenile",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "yh.dosya.ac",
+        "title": "Aç"
+      },
+      {
+        "command": "yh.dosya.konum",
+        "title": "Konumunu göster"
+      },
+      {
+        "command": "yh.dosya.kopyala",
+        "title": "Yolunu kopyala"
       }
     ],
+    "menus": {
+      "view/item/context": [
+        { "command": "yh.dosya.ac", "when": "view == yh.dosyalar && viewItem == yhDosya", "group": "yh@1" },
+        { "command": "yh.dosya.konum", "when": "view == yh.dosyalar", "group": "yh@2" },
+        { "command": "yh.dosya.kopyala", "when": "view == yh.dosyalar", "group": "yh@3" }
+      ],
+      "commandPalette": [
+        { "command": "yh.dosya.ac", "when": "false" },
+        { "command": "yh.dosya.konum", "when": "false" },
+        { "command": "yh.dosya.kopyala", "when": "false" }
+      ],
+      "view/title": [
+        { "command": "yh.dosya.proje", "when": "view == yh.dosyalar", "group": "navigation@1" },
+        { "command": "yh.dosya.ara", "when": "view == yh.dosyalar", "group": "navigation@2" },
+        { "command": "yh.dosya.tur", "when": "view == yh.dosyalar", "group": "navigation@3" },
+        { "command": "yh.dosya.gorunum", "when": "view == yh.dosyalar", "group": "navigation@4" },
+        { "command": "yh.dosya.yenile", "when": "view == yh.dosyalar", "group": "navigation@5" }
+      ]
+    },
     "walkthroughs": [
       {
         "id": "yh.baslarken",

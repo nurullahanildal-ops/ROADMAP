@@ -29,3 +29,8 @@ kilometre: "[[FAZ 7 Profesyonel kokpit]]"
   - oneri:: Bulgudaki taşıma / sıra düzeltmesi yapılsın
   - karar:: K-0469
   - kanit:: test 4/4 tests/test_harita_ekran.py (tarayıcıda koştu, önce 1 hata: metro 1576 > 1000) · test 307/307 ilgili dosyalar · dosya: harita/kokpit.js · ruff/mypy temiz · VS Code'da canlı denenmedi
+- [ ] **13** Dosya Merkezi: uzak dosya makine etiketiyle [id:: eko-kpt-13] ^eko-kpt-13
+  - efor:: sonnet-medium
+  - dosyalar:: eklenti/yh-harita/src/dosya/,motor/yolharitasi/haritaveri.py,tests/test_eklenti_dosya.py
+  - sade:: Öteki bilgisayardaki dosyalar listede makine adıyla görünsün ve açılsın.
+  - bulundu:: eko-kpt-5b
