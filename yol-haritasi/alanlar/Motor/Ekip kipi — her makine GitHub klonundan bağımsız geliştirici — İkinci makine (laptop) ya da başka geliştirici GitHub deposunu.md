@@ -139,3 +139,4 @@ Amaç: İkinci makine (laptop) ya da başka geliştirici GitHub deposunu klonlay
   - oneri:: Üret: skill-creator ile bu iş türü için proje skill'i kur
   - karar:: K-0373
   - kanit:: dosya:.claude/skills/mot-ekp/SKILL.md · andığı modül, test ve işlev adları denetlendi · ekip testleri 129/129 OK · CR=0 · skill-creator eval koşulmadı
+  - bulunan:: 1/1

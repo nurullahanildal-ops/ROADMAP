@@ -317,7 +317,7 @@ def skill_maddesi(baslik: str) -> tuple[str, str] | None:
 
 def skill_paket_satiri(ayar: Ayar, baslik: str) -> str:
     """Skill maddesinin paket satırı: skill zaten varsa (commit durumu ile) yeniden yazılmaz; yoksa ya da güncellenecekse
-    taslak geçici klasöre yazılır, kopyalamayı kişi PowerShell komutuyla yapar. Skill maddesi değilse boş."""
+    ana oturum doğrudan yazar, kişiye kopyalama komutu verilmez (EKO-KSF-10). Skill maddesi değilse boş."""
     from .koruma import _git
 
     bulunan = skill_maddesi(baslik)
@@ -332,8 +332,8 @@ def skill_paket_satiri(ayar: Ayar, baslik: str) -> str:
         commit = "commit'li" if rc == 0 and izli == 0 and not durum.strip() else "commit'siz"
         return f"skill var: {yol} ({commit}) · yeniden yazma; içeriğini ve andığı yolları doğrula, `yh bitti`"
     return (
-        f"skill yazımı: {yol} korunan yol · taslağı geçici klasöre yaz, andığı yolları denetle, kopyalamayı kişiye "
-        "PowerShell komutuyla `yh sor` (elle_komut.kopyala_komutu); dönüşte dosya_geldi_mi ile doğrula, `yh bitti`"
+        f"skill yazımı: {yol} korunan yol · ana oturum doğrudan yazar, andığı yolları denetle, `yh bitti`; kişiye "
+        "kopyalama komutu verme · yazım reddedilirse dolanma, `yh sor` ile izin iste"
     )
 
 

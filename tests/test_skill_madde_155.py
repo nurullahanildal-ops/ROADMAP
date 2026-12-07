@@ -32,14 +32,17 @@ class SkillPaketi(KasaTesti):
         kimlik = ["-c", "user.name=t", "-c", "user.email=t@example.invalid"]
         subprocess.run(["git", "-C", str(self.ayar.kok), *kimlik, *arg], check=True, capture_output=True)
 
-    def test_oneri_maddesi_ana_oturumda_ve_kopyalama_yolu(self) -> None:
+    def test_oneri_maddesi_ana_oturumda_ve_kopyalama_komutu_yok(self) -> None:
         kimlik = self._madde()
         m = self.harita().madde(kimlik)
         self.assertTrue(kos.ana_oturum_gerekir(self.ayar, m))
         metin = self._paket(kimlik)
         self.assertIn(kos.ANA_OTURUM, metin)
         self.assertIn("skill yazımı: .claude/skills/be-ses/SKILL.md", metin)
-        self.assertIn("PowerShell", metin)
+        self.assertIn("ana oturum doğrudan yazar", metin)
+        self.assertIn("kopyalama komutu verme", metin)
+        self.assertNotIn("PowerShell", metin)
+        self.assertNotIn("kopyala_komutu", metin)
 
     def test_kurulu_skill_yeniden_yazdirilmaz(self) -> None:
         kimlik = self._madde()

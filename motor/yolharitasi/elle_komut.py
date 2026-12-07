@@ -1,6 +1,7 @@
 """Kişiye elle verilen kopyalama komutu (MOT-BAS-121, ders: kopyalama komutu PowerShell sözdiziminde olmalı).
 
-Korunan yola (`.claude/`, `CLAUDE.md`) yazım reddedilince dosyayı kişi kopyalar. Kişinin kabuğu PowerShell: bash biçimi
+Korunan yola (`.claude/`, `CLAUDE.md`) yazım reddedilince dosyayı kişi kopyalar;
+`.claude/skills` hariç (EKO-KSF-10). Kişinin kabuğu PowerShell: bash biçimi
 (`mkdir -p`, `&&`, `/c/...` yolu) orada çalışmaz ya da sessizce başka yere yazar. Bu modül komutu PowerShell biçiminde
 üretir ve sonuna `Test-Path` koyar (kişi `True` görmeli); kişi "yaptım" deyince `dosya_geldi_mi` ile denetlenir.
 """

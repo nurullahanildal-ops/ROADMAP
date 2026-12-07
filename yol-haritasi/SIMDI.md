@@ -1,7 +1,7 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %90 (978 / 1086 yaprak) · güncellendi 2026-12-07T17:50:05+03:00
+yol-haritasi · %90 (979 / 1087 yaprak) · güncellendi 2026-12-07T17:51:35+03:00
 
 ▶ **[[FAZ 1 Ortak Git altyapısı 2 — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-10|EKO-GIT-10]]** Gitea Actions runner: CI yerelde koşsun · sırada
   Ekosistem › FAZ 1 Ortak Git altyapısı (2. parça) › 10
@@ -15,7 +15,7 @@ yol-haritasi · %90 (978 / 1086 yaprak) · güncellendi 2026-12-07T17:50:05+03:0
 5. [[Verim ve güvence 6 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-22|MOT-VRM-22]] Tam takım sonucu geç okununca sahte zaman aşımı
 6. [[Düzen — her madde yerli yerinde#^mot-dzn-2c|MOT-DZN-2c]] Motor ekleme ön koşulu
 7. [[Plan yürütücü 23 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-119c|MOT-KOS-119c]] Gerçek laptopta tek uzak tam takım denemesi (ana oturum, ssh)
-8. [[Ekip kipi 2 — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-13|MOT-EKP-13]] Paketteki skill yazımı talimatı eski: kişiye kopyalama komutu istiyor
+8. [[Ekip kipi 2 — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-14|MOT-EKP-14]] Koşu belgesi ve eski ders skill dosyası için hâlâ kopyalama komutu anlatıyor
 9. [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-19a|MOT-DVR-19a]] Kapanış denetimi
 10. [[Plan yürütücü 23 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-124|MOT-KOS-124]] Elle oturum kalıbı 'ayrı bir Claude oturumu' cevabını tanısın
 
@@ -31,4 +31,4 @@ yol-haritasi · %90 (978 / 1086 yaprak) · güncellendi 2026-12-07T17:50:05+03:0
 
 - [[S-0088 yh kos teşhis (bağımlılık) MOT-KOS-119 kodu kendi]] (engel)
 
-Biten / iptal yaprak: 996
+Biten / iptal yaprak: 997
