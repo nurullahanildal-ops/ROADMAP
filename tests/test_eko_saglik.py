@@ -1,10 +1,16 @@
 """EKO-GIT-3c: motor/yolharitasi/eko/saglik.py birim testleri."""
 
 import json
+import tempfile
 import unittest
+from pathlib import Path
 from unittest.mock import MagicMock, patch
 
+from yolharitasi.ayar import eko_oku
 from yolharitasi.eko import saglik as eko_saglik
+from yolharitasi.hata import YhHata
+
+EKO = '[eko]\ngitea_adres = "http://localhost:3000"\nssh_port = 2222\ngitea_servis = "gitea"\n'
 
 
 class TestServisDurum(unittest.TestCase):
@@ -114,12 +120,58 @@ class TestGitSaglik(unittest.TestCase):
         ssh: str = "OK",
     ) -> eko_saglik.SaglikSonucu:
         with (
+            tempfile.TemporaryDirectory() as d,
             patch.object(eko_saglik, "_servis_durum", return_value=servis),
             patch.object(eko_saglik, "_http_durum", return_value=http),
             patch.object(eko_saglik, "_surum_al", return_value=surum),
             patch.object(eko_saglik, "_ssh_ls_remote", return_value=ssh),
         ):
-            return eko_saglik.git_saglik()
+            Path(d, ".yolharitasi.toml").write_text(EKO, encoding="utf-8")
+            return eko_saglik.git_saglik(Path(d))
+
+    def test_ayar_yoksa_aga_cikmaz(self):
+        with tempfile.TemporaryDirectory() as d, patch.object(eko_saglik, "_http_durum") as http:
+            self.assertRaises(YhHata, eko_saglik.git_saglik, Path(d))
+        http.assert_not_called()
+
+    def test_servis_adi_yoksa_denetlenmez(self):
+        with tempfile.TemporaryDirectory() as d:
+            Path(d, ".yolharitasi.toml").write_text(
+                EKO.replace('gitea_servis = "gitea"\n', ""), encoding="utf-8"
+            )
+            with (
+                patch.object(eko_saglik, "_servis_durum") as servis,
+                patch.object(eko_saglik, "_http_durum", return_value="200 OK"),
+                patch.object(eko_saglik, "_surum_al", return_value="1"),
+                patch.object(eko_saglik, "_ssh_ls_remote", return_value="OK"),
+            ):
+                s = eko_saglik.git_saglik(Path(d))
+        servis.assert_not_called()
+        self.assertTrue(s.temiz)
+        self.assertEqual(s.servis, "denetlenmiyor")
+
+    def test_adres_ve_port_ayardan(self):
+        with tempfile.TemporaryDirectory() as d:
+            Path(d, ".yolharitasi.toml").write_text(
+                '[eko]\ngitea_adres = "http://ornek:8080/"\nssh_port = 2200\n', encoding="utf-8"
+            )
+            with (
+                patch.object(eko_saglik, "_servis_durum", return_value="çalışıyor"),
+                patch.object(eko_saglik, "_http_durum", return_value="200 OK") as http,
+                patch.object(eko_saglik, "_surum_al", return_value="1"),
+                patch.object(eko_saglik, "_ssh_ls_remote", return_value="OK") as ssh,
+            ):
+                eko_saglik.git_saglik(Path(d))
+        http.assert_called_once_with("http://ornek:8080")
+        ssh.assert_called_once_with("ornek", 2200)
+
+    def test_gecersiz_deger_reddedilir(self):
+        for satir in ('gitea_adres = "file:///c:/x"', 'gitea_adres = "http://-oX"', 'ssh_port = "22"',
+                      'katilim_makine = "a b"'):
+            with self.subTest(satir), tempfile.TemporaryDirectory() as d:
+                Path(d, ".yolharitasi.toml").write_text(f"[eko]\n{satir}\n", encoding="utf-8")
+                with self.assertRaises(YhHata):
+                    eko_oku(Path(d))
 
     def test_hepsi_ok_temiz(self):
         s = self._mock_saglik()

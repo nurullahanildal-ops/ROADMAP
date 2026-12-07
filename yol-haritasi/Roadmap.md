@@ -3,21 +3,21 @@
 Kod üretir; asıl kaynak alan notları. Kişinin notu bloğun dışına.
 
 <!-- yh:roadmap -->
-**%97 bitti** (1005 / 1027) · FAZ %94 · bitiş ~2 gün
+**%97 bitti** (1006 / 1029) · FAZ %94 · bitiş ~2 gün
 
 **Kilometre taşları:** ~~FAZ 0 Keşif ve ana plan~~ · FAZ 1 Ortak Git altyapısı %94 · FAZ 2 Laptop katılım kapısı %22 · FAZ 3 Ortak sözleşmeler ve çekirdek %0 · FAZ 4 Ortak beyin ve beceriler %0 · FAZ 5 Bilgi indeksi ve token %0 · FAZ 6 C diski ve fiziksel düzen %0 · FAZ 7 Profesyonel kokpit %0 · FAZ 8 VAREZ tam entegrasyon %0 · FAZ 9 Ortak doğrulama ve teslim %0 · v0.1 Özel yetenek reposu %88 · v1.0 Açık sürüm %75
 
 ▶ **Şimdi:** [[Plan yürütücü 23 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-119c|MOT-KOS-119c Gerçek laptopta tek uzak tam takım denemesi (ana oturum, ssh)]] · Motor › Plan yürütücü (23. parça) › 119 › 119c
-**Sıradaki:** 2. [[FAZ 1 Ortak Git altyapısı 2 — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-10|EKO-GIT-10]] · 3. [[Verim ve güvence 7 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-25|MOT-VRM-25]] · 4. [[FAZ 1 Ortak Git altyapısı 4 — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-27|EKO-GIT-27]]
-**Bekleyen sorular (3):** [[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-2a|EKO-KTL-2a]] · [[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-5|EKO-KTL-5]] · [[Verim ve güvence 7 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-27|MOT-VRM-27]]
-**Açık sorunlar (2):** [[S-0088 yh kos teşhis (bağımlılık) MOT-KOS-119 kodu kendi|S-0088]] · [[S-0111 yh kos teşhis (dış) Düzeltme (CI süre sınırı 30'da|S-0111]]
-**Bitiş:** en iyi ~1 gün · olası ~2 gün · kötü ~2 gün · güven orta (982 bitti kaydı, 14 gün)
+**Sıradaki:** 2. [[FAZ 1 Ortak Git altyapısı 2 — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-10|EKO-GIT-10]] · 3. [[Başlangıç hattı 21 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-165|MOT-BAS-165]] · 4. [[Plan yürütücü 23 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-125|MOT-KOS-125]]
+**Bekleyen sorular (6):** [[FAZ 1 Ortak Git altyapısı 4 — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-28|EKO-GIT-28]] · [[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-2a|EKO-KTL-2a]] · [[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-5|EKO-KTL-5]] · [[Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-28|MOT-VRM-28]] · [[Verim ve güvence 7 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-25|MOT-VRM-25]] · [[Verim ve güvence 7 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-27|MOT-VRM-27]]
+**Açık sorunlar (3):** [[S-0088 yh kos teşhis (bağımlılık) MOT-KOS-119 kodu kendi|S-0088]] · [[S-0111 yh kos teşhis (dış) Düzeltme (CI süre sınırı 30'da|S-0111]] · [[S-0113 Skill önerisi «mot-vrm» iş türü tekrarlıyor|S-0113]]
+**Bitiş:** en iyi ~1 gün · olası ~2 gün · kötü ~2 gün · güven orta (983 bitti kaydı, 14 gün)
 
 ```mermaid
 flowchart TD
   P["yol-haritasi"]
   P --> K0["Ekosistem %87"]
-  P --> K1["Motor %99"]
+  P --> K1["Motor %98"]
   P --> K2["Eklenti %100"]
   P --> K3["Yayın · son evre %86"]
   M0(["FAZ 0 Keşif ve ana plan ✓"])
@@ -79,7 +79,8 @@ flowchart TD
 - ~~[[FAZ 1 Ortak Git altyapısı 3 — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü|FAZ 1 Ortak Git altyapısı (3. parça)]]~~
 - -- **[[FAZ 1 Ortak Git altyapısı 4 — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü|FAZ 1 Ortak Git altyapısı (4. parça)]]**
   - ~~[[FAZ 1 Ortak Git altyapısı 4 — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-26|26 İstek I-0020: hata EKO-GIT-25 için çözüm üret]]~~
-  - ★ [[FAZ 1 Ortak Git altyapısı 4 — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-27|27 Sorgu düzeltmesi: Ekosistem kararları (K-0324, K-0325, TASARIM §32) genel yol haritası motorunu te]] · sıra 4
+  - ~~[[FAZ 1 Ortak Git altyapısı 4 — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-27|27 Sorgu düzeltmesi: Ekosistem kararları (K-0324, K-0325, TASARIM §32) genel yol haritası motorunu te]]~~
+  - ❓ [[FAZ 1 Ortak Git altyapısı 4 — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-28|28 Katılım kartı ve Gitea betiklerindeki kalan kişiye özel sabitler ayara taşınsın (klasör, GitHub adresi, ilk görevler, LAN IP)]]
 - -- **[[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır|FAZ 2 Laptop katılım kapısı]]**
   - ~~[[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-1|1 Laptop hazırlığı]]~~
   - ★ [[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-2|2 Laptop katılımı]] · sıra —
@@ -243,7 +244,7 @@ flowchart TD
 - ~~[[Başlangıç hattı 20 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak|Başlangıç hattı (20. parça)]]~~
 - -- **[[Başlangıç hattı 21 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak|Başlangıç hattı (21. parça)]]**
   - ~~[[Başlangıç hattı 21 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-164|164 Önlem: uvx mypy Uygulama Denetimine takılırsa modül olarak çalıştır]]~~
-  - ★ [[Başlangıç hattı 21 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-165|165 Sorgu düzeltmesi: Motor bulgusu 'yarım proje koşusunu tek komutla başlatan akış yok' yanlış: `yh y]] · sıra 5
+  - ★ [[Başlangıç hattı 21 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-165|165 Sorgu düzeltmesi: Motor bulgusu 'yarım proje koşusunu tek komutla başlatan akış yok' yanlış: `yh y]] · sıra 3
 - ~~[[Beyin ve devir — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı|Beyin ve devir]]~~
 - ~~[[Beyin ve devir 2 — Sorgulama beyni, devir kartı ve dosya yeri düzeni|Beyin ve devir (2. parça)]]~~
 - ~~[[Beyin ve devir 3 — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı|Beyin ve devir (3. parça)]]~~
@@ -314,7 +315,7 @@ flowchart TD
   - ⛔ [[Plan yürütücü 23 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-122|122 Uzak tam takım ölçümü: aynı HEAD'de yerel ve laptop süresi]] · sıra — · S-0088
   - ~~[[Plan yürütücü 23 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-123|123 Uzak yuva testleri tam takım yükünde kararsız: 3 test düşüyor, tek başına 13/13]]~~ (iptal)
   - ~~[[Plan yürütücü 23 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-124|124 Elle oturum kalıbı 'ayrı bir Claude oturumu' cevabını tanısın]]~~
-  - ★ [[Plan yürütücü 23 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-125|125 Sorun bildiren panel cevabı (takıldı, hata verdi) onay sayılmasın]] · sıra 6
+  - ★ [[Plan yürütücü 23 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-125|125 Sorun bildiren panel cevabı (takıldı, hata verdi) onay sayılmasın]] · sıra 4
   - ~~[[Plan yürütücü 23 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-126|126 Koşu başvurusu ve makine örneği silinen uzak yuva alanlarını anlatıyor]]~~
   - ~~[[Plan yürütücü 23 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-127|127 Ssh isteyen madde ana sohbet yerine ağsız işçiye veriliyor]]~~
 - ~~[[Sinir ağı — Bir iş bitince bütün notlar ve durum dosyaları senkron; madde|Sinir ağı]]~~
@@ -322,7 +323,11 @@ flowchart TD
 - ~~[[Sorgu 2 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor|Sorgu (2. parça)]]~~
 - ~~[[Sorgu 3 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor|Sorgu (3. parça)]]~~
 - ~~[[Sorgu 4 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor|Sorgu (4. parça)]]~~
-- ~~[[Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test|Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı]]~~
+- -- **[[Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test|Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı]]**
+  - ~~[[Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-1|1 Aşama 0 — güvenli başlangıç ve test izolasyonu (R-10)]]~~
+  - ~~[[Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-2|2 Aşama 1 — ölçüm altyapısı ve token verisi (R-01, R-17, R-02; R-08 ertelendi)]]~~
+  - ~~[[Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-3|3 Aşama 2 — gereksiz başlangıç bağlamını azaltma (R-03, R-04)]]~~
+  - ❓ [[Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-28|28 Çözüm: Skill önerisi: «mot-vrm» iş türü tekrarlıyor]]
 - ~~[[Verim ve güvence 2 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test|Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı (2. parça)]]~~
 - ~~[[Verim ve güvence 3 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test|Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı (3. parça)]]~~
 - ~~[[Verim ve güvence 4 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test|Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı (4. parça)]]~~
@@ -339,7 +344,7 @@ flowchart TD
   - ~~[[Verim ve güvence 6 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-23|23 İstek I-0019: hata MOT-VRM-21c için çözüm üret]]~~ (iptal)
 - -- **[[Verim ve güvence 7 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test|Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı (7. parça)]]**
   - ~~[[Verim ve güvence 7 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-24|24 Kendi kabul ölçütü olan üst madde, çocukları bitince kanıtsız kendiliğinden kapanmasın]]~~
-  - ★ [[Verim ve güvence 7 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-25|25 Tam takım süresi ve kırık oranı: yavaş ve yinelenen testleri ayıkla]] · sıra 3
+  - ❓ [[Verim ve güvence 7 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-25|25 Tam takım süresi ve kırık oranı: yavaş ve yinelenen testleri ayıkla]]
   - ~~[[Verim ve güvence 7 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-26|26 Kanıt bekleyen üst madde haritada ve sırada bitmiş görünmesin]]~~
   - ❓ [[Verim ve güvence 7 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-27|27 Kanıt bekleyen üst için günlük kaydı geri gelsin, ölü dal temizlensin]]
 - ~~[[Çekirdek — motorun çekirdeği|Çekirdek]]~~

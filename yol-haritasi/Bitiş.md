@@ -1,11 +1,11 @@
 # Bitiş
 
 Bugünden son kilometre taşına kalan alanlar. Olası ~2 gün (en iyi ~1 gün, kötü ~2 gün).
-Güven: orta (982 bitti kaydı, 14 gün). Varsayım: boyut S / M / L = 1 / 2 / 4 oturum.
+Güven: orta (983 bitti kaydı, 14 gün). Varsayım: boyut S / M / L = 1 / 2 / 4 oturum.
 
 **Kilometre taşları:**
 - ~~FAZ 0 Keşif ve ana plan~~: 25 / 25 madde · bitti (sıra 1, sıralı)
-- FAZ 1 Ortak Git altyapısı: 35 / 37 madde · kalan ~1 gün (sıra 2, sıralı)
+- FAZ 1 Ortak Git altyapısı: 36 / 38 madde · kalan ~1 gün (sıra 2, sıralı)
 - FAZ 2 Laptop katılım kapısı: 2 / 9 madde · kalan ~1 gün (sıra 3)
 - v0.1 Özel yetenek reposu: 30 / 34 madde · kalan ~1 gün (sıra 7)
 - v1.0 Açık sürüm: 3 / 4 madde · kalan ~1 gün (sıra 8)
@@ -43,6 +43,7 @@ gantt
   Başlangıç hattı (21. parça) :a13, 2026-12-07, 1d
   Ekip kipi — her makine GitHub klonundan bağımsız geliştirici :a14, after a2, 1d
   Plan yürütücü (23. parça) :a15, 2026-12-07, 1d
-  Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı (6. parça) :a16, 2026-12-07, 1d
-  Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı (7. parça) :a17, 2026-12-07, 1d
+  Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı :a16, 2026-12-07, 1d
+  Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı (6. parça) :a17, 2026-12-07, 1d
+  Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı (7. parça) :a18, 2026-12-07, 1d
 ```

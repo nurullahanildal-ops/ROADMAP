@@ -20,12 +20,17 @@ efor: sonnet-medium
   - karar:: K-0405
   - kanit:: test 1432/1432 geçti (8 atlandı), ruff ve mypy temiz; yeni testler test_islem.py: kabullü üst açık kalır, bitti ile kapanır
   - bulunan:: 1/1
-- [ ] **25** Tam takım süresi ve kırık oranı: yavaş ve yinelenen testleri ayıkla [id:: mot-vrm-25] ^mot-vrm-25
+- [?] **25** Tam takım süresi ve kırık oranı: yavaş ve yinelenen testleri ayıkla [id:: mot-vrm-25] ^mot-vrm-25
   - kabul:: Ölçüm: en yavaş 30 test ve yinelenen kapsam listesi; tam takım süresi 2026-12-07 ölçümünden (521 sn, 3492 test) en az %30 kısalır; son 10 tam takım koşusunun kırık oranı raporlanır; davranış kapsamı düşmez (silinen test için gerekçe)
   - boyut:: M
   - efor:: sonnet-medium
   - oncelik:: P1
   - sade:: Testler daha kısa sürsün, koşu her maddeden sonra dakikalarca beklemesin
+  - soru:: MOT-VRM-25 için test sürelerini ölçmek tam takımı bir kez koşmayı gerektiriyor; otomatik izin bunu reddetti. Ölçüm koşusuna izin veriyor musun?
+  - secenek:: Geçici kopyada bir kez ölçüm koşusuna izin ver
+  - secenek:: Ölçmeden yalnız paralel sayısını 4'ten 8'e çıkarıp sürücü koşusuyla sına
+  - secenek:: Maddeyi ertele
+  - oneri:: Geçici kopyada bir kez ölçüm koşusuna izin ver
 - [x] **26** Kanıt bekleyen üst madde haritada ve sırada bitmiş görünmesin [id:: mot-vrm-26] ^mot-vrm-26
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/harita.py,tests/test_islem.py

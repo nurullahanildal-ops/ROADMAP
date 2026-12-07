@@ -256,6 +256,43 @@ def ana_kok_bul(kok: Path) -> Path | None:
     return ana if ana != kok and (ana / AYAR_ADI).is_file() else None
 
 
+@dataclass(frozen=True)
+class EkoAyar:
+    """`[eko]`: isteğe bağlı ekosistem paketi (K-0403). Öntanım yok; yazılmayan değer None."""
+
+    gitea_adres: str | None = None
+    ssh_port: int | None = None
+    katilim_makine: str | None = None
+    gitea_servis: str | None = None
+
+
+def eko_oku(kok: Path) -> EkoAyar:
+    """`kok` içindeki `[eko]`; dosya ya da bölüm yoksa boş. Değerler ssh / http çağrısına gittiği için denetlenir."""
+    try:
+        with (kok / AYAR_ADI).open("rb") as f:
+            ham = tomllib.load(f).get("eko", {})
+    except FileNotFoundError:
+        return EkoAyar()
+    except (OSError, tomllib.TOMLDecodeError) as e:
+        raise YhHata(f"{AYAR_ADI} okunamadı: {e}") from e
+    adres, port, makine = ham.get("gitea_adres"), ham.get("ssh_port"), ham.get("katilim_makine")
+    if adres is not None and not re.fullmatch(r"https?://[A-Za-z0-9][A-Za-z0-9.-]*(:\d{1,5})?/?", str(adres)):
+        raise YhHata("[eko] gitea_adres http(s)://ad[:port] biçiminde olmalı")
+    if port is not None and not (type(port) is int and 0 < port < 65536):
+        raise YhHata("[eko] ssh_port 1-65535 arası tam sayı olmalı")
+    if makine is not None and not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]*", str(makine)):
+        raise YhHata("[eko] katilim_makine yalnız harf, rakam, - ve _ içerebilir")
+    servis = ham.get("gitea_servis")
+    if servis is not None and not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]*", str(servis)):
+        raise YhHata("[eko] gitea_servis yalnız harf, rakam, - ve _ içerebilir")
+    return EkoAyar(
+        None if adres is None else str(adres).rstrip("/"),
+        port,
+        None if makine is None else str(makine),
+        None if servis is None else str(servis),
+    )
+
+
 def yukle(kok: Path | None = None) -> Ayar:
     if kok is None:
         ortam = os.environ.get("YH_KOK")

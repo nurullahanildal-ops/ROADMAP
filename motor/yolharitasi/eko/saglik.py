@@ -6,12 +6,12 @@ import json
 import subprocess
 import urllib.error
 import urllib.request
+from pathlib import Path
 from typing import NamedTuple
+from urllib.parse import urlsplit
 
-GITEA_SERVIS = "gitea"
-GITEA_HTTP = "http://localhost:3000"
-GITEA_SSH_HOST = "localhost"
-GITEA_SSH_PORT = 2222
+from ..ayar import eko_oku
+from ..hata import YhHata
 
 
 class SaglikSonucu(NamedTuple):
@@ -26,7 +26,7 @@ def _servis_durum(isim: str) -> str:
     try:
         c = subprocess.run(
             ["sc.exe", "query", isim],
-            capture_output=True, text=True, timeout=5,
+            capture_output=True, text=True, errors="replace", timeout=5,
         )
         if "RUNNING" in c.stdout:
             return "çalışıyor"
@@ -69,14 +69,17 @@ def _ssh_ls_remote(host: str, port: int, zaman_asimi: int = 5) -> str:
         return f"hata: {e}"
 
 
-def git_saglik() -> SaglikSonucu:
-    """Gitea kurulumunu denetler: servis, HTTP 200, SSH ls-remote, sürüm."""
-    servis = _servis_durum(GITEA_SERVIS)
-    http = _http_durum(GITEA_HTTP)
-    surum = _surum_al(f"{GITEA_HTTP}/api/v1/version")
-    ssh = _ssh_ls_remote(GITEA_SSH_HOST, GITEA_SSH_PORT)
+def git_saglik(kok: Path) -> SaglikSonucu:
+    """Gitea kurulumunu denetler: servis, HTTP 200, SSH ls-remote, sürüm. Adres ve port `[eko]`'dan."""
+    eko = eko_oku(kok)
+    if eko.gitea_adres is None or eko.ssh_port is None:
+        raise YhHata("ekosistem ayarı yok: .yolharitasi.toml [eko] gitea_adres ve ssh_port yaz")
+    servis = _servis_durum(eko.gitea_servis) if eko.gitea_servis else "denetlenmiyor"
+    http = _http_durum(eko.gitea_adres)
+    surum = _surum_al(f"{eko.gitea_adres}/api/v1/version")
+    ssh = _ssh_ls_remote(urlsplit(eko.gitea_adres).hostname or "", eko.ssh_port)
     temiz = (
-        servis == "çalışıyor"
+        (eko.gitea_servis is None or servis == "çalışıyor")
         and http.startswith("200")
         and surum != "bilinmiyor"
         and ssh == "OK"
