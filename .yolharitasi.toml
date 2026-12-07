@@ -63,8 +63,9 @@ yalniz = ["EKO"]
 
 [kos.makine.laptop]
 # Kişi isteği 2026-12-07: FAZ 1 EKO-GIT maddeleri sırayla gider ve masaüstü yürütürken laptop boş bekliyordu;
-# laptop Ekosistem'e ek Motor maddelerini de alır. Masaüstü yalnız EKO'da kalır. Geri almak için bu tabloyu sil.
-yalniz = ["EKO", "MOT"]
+# laptop Ekosistem dışındaki maddeleri alır (kişi isteği 2026-12-07, ikinci). Masaüstü yalnız EKO'da kalır.
+# Geri almak için bu tabloyu sil.
+yalniz = ["MOT", "EKL", "YAY"]
 
 [kos.pencere_tahmin]
 opus = 200000

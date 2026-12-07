@@ -50,6 +50,9 @@ class SahteDepoTesti(unittest.TestCase):
         self.ev.mkdir()
         self.eski_ev = os.environ.get("YH_EV")
         os.environ["YH_EV"] = str(self.ev)
+        # ev dizini: gerçek kullanıcının yol haritası verisi ve araçları teste girmesin (MOT-VRM-21b)
+        self._yama_ev = mock.patch.object(Path, "home", return_value=self.ev)
+        self._yama_ev.start()
         self.git("init", "-q")
         self.git("config", "user.name", "Zorbalak Dener")
         self.git("config", "user.email", GIT_EPOSTA)
@@ -58,6 +61,7 @@ class SahteDepoTesti(unittest.TestCase):
         (self.ev / "yerimleri.jsonl").write_text(json.dumps(satir) + "\n", encoding="utf-8")
 
     def tearDown(self) -> None:
+        self._yama_ev.stop()
         if self.eski_ev is None:
             os.environ.pop("YH_EV", None)
         else:

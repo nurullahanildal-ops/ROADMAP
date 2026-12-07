@@ -96,3 +96,35 @@ kilometre: "[[FAZ 1 Ortak Git altyapısı]]"
   - kuyruk:: sonra
   - bulundu:: eko-git-13
   - kanit:: docs/TASARIM.md §32 laptop git kimliği adımları eklendi; test 329/329 · ruff/mypy temiz; gerçek anahtar/SSH kurulumu yapılmadı, kişi uygulayacak
+- [ ] **11a** SKILL.md doğrula ve taslağı temizle [id:: eko-git-11a] [dependsOn:: eko-git-11b] ^eko-git-11a
+  - ust:: eko-git-11
+  - kabul:: diff taslak↔kurulu boş; yol-haritasi/_durum/skill-taslak/eko-git-SKILL.md silinmiş
+  - boyut:: S
+  - efor:: sonnet-medium
+  - dosyalar:: yol-haritasi/_durum/skill-taslak/eko-git-SKILL.md,.claude/skills/eko-git/SKILL.md
+  - sade:: Yeni skill kılavuzunun doğru kurulduğunu doğrula ve artık gerekmeyen taslak dosyasını sil.
+  - oncelik:: P3
+  - soru:: EKO-GIT-11a Yeni skill kılavuzunun doğru kurulduğunu doğrula ve artık gerekmeyen taslak dosyasını sil: bu iş korunan dosyaya dokunuyor (.claude/skills/eko-git/SKILL.md). Koşu bu işi şimdi yapsın mı; onaylıyor musun? (verilirse maddeye `onay:: kisi` yazılır); onaylıyor musun?
+  - sorun:: S-0103
+  - secenek:: Evet, yap: diff taslak↔kurulu boş
+  - secenek:: Bekle: .claude/skills/eko-git/SKILL.md için önce planı göster
+  - secenek:: Hayır: Yeni skill kılavuzunun doğru kurulduğunu doğrula… yapılmasın
+  - oneri:: Evet, yap: diff taslak↔kurulu boş
+  - karar:: K-0371
+  - onay:: kişi 2026-12-07: Evet, yap: diff taslak↔kurulu boş (panelden, 2026-12-07) (K-0371)
+- [x] **11b** Kullanıcı skill kopyasını güncelle [id:: eko-git-11b] [dependsOn:: eko-git-11c] ^eko-git-11b
+  - ust:: eko-git-11
+  - kabul:: yh saglik 'kurulu kopyası güncel değil' uyarısı yok; kur_kullanici.durum() eski listesi boş
+  - boyut:: S
+  - efor:: sonnet-medium
+  - dosyalar:: kur_kullanici.py
+  - sade:: Kullanıcının makinesindeki skill kılavuzu kopyasını, güncel sürümle yenile.
+  - kanit:: kur_kullanici.py --guncelle: saglik uyarısı yok; dosya: kur_kullanici.py
+- [x] **11c** S-0098 kapat [id:: eko-git-11c] ^eko-git-11c
+  - ust:: eko-git-11
+  - kabul:: yh sorunlar çıktısında S-0098 yok; eko-git skill sağlıkta eşik aşmıyor
+  - boyut:: S
+  - efor:: sonnet-medium
+  - dosyalar:: kur_kullanici.py
+  - sade:: Skill kılavuzu güncellendi ve sorun çözüldü; uyarının kapalı olduğunu işaretle.
+  - kanit:: kur_kullanici.py --guncelle: 1 güncellendi (kos.md); dosya: kur_kullanici.py
