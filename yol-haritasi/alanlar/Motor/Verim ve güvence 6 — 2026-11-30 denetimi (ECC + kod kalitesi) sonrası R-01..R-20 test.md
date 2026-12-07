@@ -52,18 +52,21 @@ efor: sonnet-medium
     - oncelik:: P1
     - sade:: Linux'ta yeni kurulan dosyalar yanlışlıkla eski sayılmasın
     - iptal:: Kişi 2026-12-07: iki bilgisayar da Windows, Linux kullanılmayacak; Linux testi / düzeltmesi yapılmaz, CI yalnız Windows (K-0050 Ubuntu kısmı kalkar)
-  - [ ] **21e** GitHub Actions Windows koşusu yeşil: run linki kanıt [id:: mot-vrm-21e] ^mot-vrm-21e
+  - [!] **21e** GitHub Actions Windows koşusu yeşil: run linki kanıt [id:: mot-vrm-21e] ^mot-vrm-21e
     - kabul:: main'e push sonrası CI'da windows × 3.11 ve 3.12 işleri yeşil; kanıt run linki (gh run view)
     - efor:: sonnet-medium
     - oncelik:: P1
     - sade:: Testler GitHub'ın Windows makinelerinde de geçtiği linkle gösterilir
-- [ ] **22** Tam takım sonucu geç okununca sahte zaman aşımı [id:: mot-vrm-22] ^mot-vrm-22
+    - sorun:: S-0111
+    - bekle:: sürücünün commit + push'u, ardından windows × 3.11 ve 3.12 işlerinin yeşil olduğu CI koşusu (gh run view linki)
+- [x] **22** Tam takım sonucu geç okununca sahte zaman aşımı [id:: mot-vrm-22] ^mot-vrm-22
   - kabul:: tam_takim_denetle: parça süreçleri ölüyse süre aşımı sayılmaz, sonuç günlükten okunur; sure günlük dosyasının son yazılma anından hesaplanır; süreç canlı ve süre aşıldıysa eskisi gibi zaman aşımı; test: ölü pid + eski başlangıç = 'kırık'/'geçti', canlı pid + eski başlangıç = 'zaman aşımı'
   - boyut:: S
   - efor:: sonnet-medium
   - oncelik:: P1
   - dosyalar:: motor/yolharitasi/kos.py,tests/test_kos_tam_takim.py
   - sade:: Koşu durup sonra açılınca biten testler yanlışlıkla 'zaman aşımı' görünüyor
+  - kanit:: kos.py tam_takim_denetle: süre aşımı yalnız canlı süreçte; ölü süreçte sure günlük mtime'ından. tests/test_kos_tam_takim.py 3 test OK; etkilenen testler 1103 OK (9 atlandı); ruff temiz; mypy motor 167 dosya sorunsuz
 - [-] **23** İstek I-0019: hata MOT-VRM-21c için çözüm üret [id:: mot-vrm-23] ^mot-vrm-23
   - oncelik:: P0
   - kaynak:: istek I-0019

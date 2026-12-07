@@ -1173,10 +1173,20 @@ def tam_takim_denetle(
     if not k:
         return None
     canli = canli or olay.pid_canli
-    asim = saat() - float(k.get("baslangic") or 0) > TAM_TAKIM_SURE
+    baslangic = float(k.get("baslangic") or 0)
     yasayan = [p for p in k.get("parcalar", []) if canli(int(p["pid"]))]
+    # süre aşımı yalnız süren koşuda: bitmiş koşu geç okunabilir (sürücü durup sonra açılır)
+    asim = bool(yasayan) and saat() - baslangic > TAM_TAKIM_SURE
     if yasayan and not asim:
         return None
+    bitis = saat()
+    if not yasayan:  # bitiş anı: günlüğe son yazılma
+        yazilma = []
+        for p in k.get("parcalar", []):
+            with contextlib.suppress(OSError):
+                yazilma.append(Path(p["gunluk"]).stat().st_mtime)
+        if yazilma:
+            bitis = min(bitis, max(yazilma))
     for p in yasayan:  # süre aşıldı: durdur
         with contextlib.suppress(OSError, subprocess.SubprocessError):
             if os.name == "nt":
@@ -1196,7 +1206,7 @@ def tam_takim_denetle(
     if coken:
         oz["basarisiz"] += len(coken)
         oz["dusen"] = (oz["dusen"] + coken)[:10]
-    sure = round(saat() - float(k.get("baslangic") or 0))
+    sure = max(0, round(bitis - baslangic))
     kirik = bool(oz["basarisiz"]) or asim or not oz["test"]
     sonuc = {
         "sonuc": "zaman aşımı" if asim else ("kırık" if kirik else "geçti"), "sha": k.get("sha"), "sure": sure,

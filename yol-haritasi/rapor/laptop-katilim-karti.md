@@ -79,12 +79,12 @@ Sına (ilk bağlantıda parmak izini doğrula; masaüstü açık ve aynı ağda 
 
 ## 3. Klon
 
-    git clone git@gitea:varez/yol-haritasi.git "C:\Projeler\yol-haritasi"
-    cd "C:\Projeler\yol-haritasi"
+    git clone git@gitea:varez/yol-haritasi.git "C:\VAREZ-SIRKET\00-YOL-HARITASI\ROADMAP"
+    cd "C:\VAREZ-SIRKET\00-YOL-HARITASI\ROADMAP"
     git config user.name "VAREZ"
     git config user.email "varez.3d.company@gmail.com"
 
-Klon zaten varsa yeniden klonlama: `git remote set-url origin git@gitea:varez/yol-haritasi.git`
+Klon zaten varsa yeniden klonlama ve taşıma (K-0342): `git remote set-url origin git@gitea:varez/yol-haritasi.git`
 
 ## 4. Makine adı ve rol
 
