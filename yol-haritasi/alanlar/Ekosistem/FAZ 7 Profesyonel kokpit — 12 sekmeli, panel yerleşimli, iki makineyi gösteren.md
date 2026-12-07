@@ -144,7 +144,7 @@ Amaç: 12 sekmeli, panel yerleşimli, iki makineyi gösteren, dosya ve çıktıl
   - karar:: K-0451
   - oncelik:: P3
   - kanit:: dosya: motor/yolharitasi/ekip_uzak.py, tests/test_ekip_uzak.py; test 82/82 (5 ekip dosyası + test_eko_json), test_ekip_uzak 19/19; ruff ve mypy temiz
-- [ ] **11** Çözüm: Skill önerisi: «eko-kpt» iş türü tekrarlıyor [id:: eko-kpt-11] ^eko-kpt-11
+- [x] **11** Çözüm: Skill önerisi: «eko-kpt» iş türü tekrarlıyor [id:: eko-kpt-11] ^eko-kpt-11
   - oncelik:: P2
   - sorun:: S-0121
   - soru:: «eko-kpt» iş türünde 5 iş skill'siz bitti. Bu tür için skill üretilsin mi?
@@ -153,3 +153,4 @@ Amaç: 12 sekmeli, panel yerleşimli, iki makineyi gösteren, dosya ve çıktıl
   - secenek:: Sonra sor
   - oneri:: Üret: skill-creator ile bu iş türü için proje skill'i kur
   - karar:: K-0463
+  - kanit:: dosya: .claude/skills/eko-kpt/SKILL.md · test 30/30 (skill'de anılan 7 kokpit test dosyası) · ölçüm: anılan yolların tümü depoda var, CR 0; skill-creator eval koşulmadı

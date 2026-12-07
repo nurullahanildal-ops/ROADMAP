@@ -3,9 +3,10 @@ tur: sorun
 id: S-0121
 madde: eko-kpt-4a
 sorun_turu: skill
-durum: acik
+durum: kapali
 tarih: 2026-12-08
 cozum: eko-kpt-11
+kapanis: 2026-12-08
 ---
 # S-0121 Skill önerisi: «eko-kpt» iş türü tekrarlıyor
 
