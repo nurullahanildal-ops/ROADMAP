@@ -536,7 +536,7 @@ def _ayristirici() -> argparse.ArgumentParser:
         " ağacında hazırlık + test aynı anda (MOT-KOS-78b); hiz 1|2|3|oto: ajan sayısı, koşuda sonraki dolumda (MOT-KOS-75b)",
     )
     k.add_argument("id", nargs="?", default="")
-    k.add_argument("--azami", type=int, default=100, help="sur: en çok kaç madde")
+    k.add_argument("--azami", type=int, default=10000, help="sur: en çok kaç madde (MOT-KOS-128c: kişi durdurana kadar)")
     k.add_argument("--kip", choices=("kos", "gece"), default="gece", help="sur / devret: kos (dal yok) | gece (dal, bekler)")
     k.add_argument("--kisi", action="store_true", help="dur: gece kipini de durdur (madde arası, eldeki kesilmez)")
     k.add_argument("--ozet", default="", help="kaydet: alt ajanın ≤ 5 satırlık sonucu")
@@ -1270,7 +1270,7 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
                 raise YhHata("kos kaydet <ID> [--ozet …]")
             print(kos.kaydet(ayar, a.id, a.ozet))
         elif a.eylem == "sur":
-            print(kos.sur(ayar, azami=a.azami, kip=a.kip))
+            print(kos.sur(ayar, azami=a.azami, kip=a.kip, tazele=kos.kurulum_tazele, surekli=a.kip == "gece"))  # MOT-KOS-128
             print(kos.rapor_yolu(ayar).read_text(encoding="utf-8"))
         else:
             print(kos.durum_metni(ayar))
