@@ -1,7 +1,7 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %89 (970 / 1080 yaprak) · güncellendi 2026-12-07T12:58:50+03:00
+yol-haritasi · %89 (971 / 1081 yaprak) · güncellendi 2026-12-07T17:15:08+03:00
 
 ▶ **[[FAZ 1 Ortak Git altyapısı 2 — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-10|EKO-GIT-10]]** Gitea Actions runner: CI yerelde koşsun · sırada
   Ekosistem › FAZ 1 Ortak Git altyapısı (2. parça) › 10
@@ -27,4 +27,4 @@ yol-haritasi · %89 (970 / 1080 yaprak) · güncellendi 2026-12-07T12:58:50+03:0
 
 - [[S-0088 yh kos teşhis (bağımlılık) MOT-KOS-119 kodu kendi]] (engel)
 
-Biten / iptal yaprak: 986
+Biten / iptal yaprak: 987

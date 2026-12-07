@@ -30,10 +30,10 @@ kilometre: "[[FAZ 1 Ortak Git altyapısı]]"
   - sade:: Yeni adres ayarı çalışan sunucuya uygulanır ve laptop'tan klon denenir
   - kuyruk:: sonra
   - bulundu:: eko-git-17
-  - soru:: Gitea ayarı yönetici yetkisi ve laptop istiyor. Yönetici PowerShell'de sırayla: Stop-Process -Name gitea ; powershell -ExecutionPolicy Bypass -File C:\Projeler\yol-haritasi\araclar\gitea\kur.ps1 -Kur ; Start-ScheduledTask -TaskName gitea-baslat. Sonra laptopta: git clone ssh://git@10.77.0.1:2222/<sahip>/<depo>.git . Sonuç ne?
-  - secenek:: Uyguladım, laptop'tan klon çalıştı
-  - secenek:: Uyguladım ama klon hata verdi (hatayı yazacağım)
-  - secenek:: Laptop yanımda olunca yapacağım, şimdilik atla
-  - oneri:: Uyguladım, laptop'tan klon çalıştı
-  - karar:: K-0369
+  - soru:: Laptop klonu hata verdi dedin, hata metni lazım. Not: bu makinede gitea 12:10'dan beri yeniden başlamamış görünüyor (ayar yüklenmemiş olabilir) ve girişsiz hiç depo görünmüyor (klonlanacak depo yok ya da gizli). Laptopta git clone komutunun yazdığı hata ne? Aşağıdan seç ya da metni aynen yaz; onaylıyor musun?
+  - karar:: K-0370
   - oncelik:: P3
+  - secenek:: Repository not found / depo yok
+  - secenek:: Permission denied (publickey)
+  - secenek:: Bağlantı kurulamadı (timed out / refused)
+  - oneri:: Repository not found / depo yok

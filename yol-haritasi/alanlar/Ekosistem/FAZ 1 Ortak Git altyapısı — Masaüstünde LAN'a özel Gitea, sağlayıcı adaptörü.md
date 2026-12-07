@@ -157,3 +157,7 @@ Amaç: Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü, GitHub aynası,
   - secenek:: Alma, eski skill kalsın
   - oneri:: Koşu kapalıyken elle oturumda Claude alsın
   - kanit:: commit 2d38557c (laptop dalı origin/main'de) + yerel birleştirme 2a3e7e2b · test 3444/3444 OK (12 atlandı) masaüstü birleşik tam takım · ruff/mypy temiz (167 dosya) · eko-git SKILL.md 58 satır
+- [x] **21** Çözüm: Tam takım kırık: 1 test düştü (bf1c567a) [id:: eko-git-21] ^eko-git-21
+  - oncelik:: P0
+  - sorun:: S-0102
+  - kanit:: test 26/26 test_altsurec_kodlama + test_gitea_kur · ruff/mypy temiz · test_gitea_kur.py subprocess.run'a encoding/errors eklendi
