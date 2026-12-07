@@ -29,7 +29,7 @@ kilometre: "[[FAZ 1 Ortak Git altyapısı]]"
   - oncelik:: P3
   - kanit:: test 132/132 (paket listesi + saglayici/ekip_kos kullanan testler) · dosya: motor/yolharitasi/saglayici.py · motor/yolharitasi/ekip_kos.py · tests/test_saglayici.py · ruff/mypy temiz · gerçek gh/Gitea sunucusu denenmedi (sahte sunucu ve mock)
   - bulunan:: 2/2
-- [?] **13** Gerçek Gitea'da ref yarışı ve PR denemesi [id:: eko-git-13] ^eko-git-13
+- [/] **13** Gerçek Gitea'da ref yarışı ve PR denemesi [id:: eko-git-13] ^eko-git-13
   - efor:: sonnet-medium
   - dosyalar:: docs/TASARIM.md
   - sade:: Kurulu Gitea'da iki makineyle sahiplik yarışı ve PR açma denenir
@@ -40,6 +40,7 @@ kilometre: "[[FAZ 1 Ortak Git altyapısı]]"
   - secenek:: Gitea'yı, hesabı ve anahtarı ben kuracağım; sonra deneme elle oturumda yapılsın
   - secenek:: Gerçek deneme şimdilik yapılmasın, sahte sunucu testleri yeterli
   - oneri:: Kurulum yardımıyla birlikte elle oturumda yapalım (kurulum onayı o oturumda)
+  - karar:: K-0364
 - [x] **14** Ekip PR testleri sağlayıcıya göre güncellenir, ekip_kos geçici adları kalkar [id:: eko-git-14] ^eko-git-14
   - efor:: sonnet-medium
   - dosyalar:: tests/test_ekip_kos.py,motor/yolharitasi/ekip_kos.py
