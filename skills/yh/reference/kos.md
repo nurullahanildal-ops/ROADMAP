@@ -154,7 +154,7 @@ kişinin açık izin verdiği sohbette yapılır (yayın, ağ, geri alınmaz iş
 denetimi; F-0040) proje bitmeden ya da kişi `yh evre ac son` demeden kos'a girmez: onay, cevap ya da istek kapıyı açmaz; kapı
 kapalıyken `[/]` kalanı devir kartı `[ ]`'e çevirir; denetimin sorusu, istemi ve kapanışı da kapıyı bekler (TASARIM §5). Bağlam ≥ `[kos] baglam_esigi` (varsayılan %70) durma değil devirdir: `DEVRET` → `yh kos devret`
 (aynı anda tek sürücü: kayıttaki sürücü yaşıyorsa `ZATEN SÜRÜYOR`; pid ölmüşse kayıt kapanır, yeniden başlar; takıldıysa
-`--zorla`). Sürücü ortamında `YH_KOS_SURUCU=1`, ana oturum kimliği yok.
+(canlı kayıt `oturum_sn` + 30 dk yazılmadı, limit beklemiyor) eski süreç kapatılır, yenisi başlar: `--zorla` gerekmez). Sürücü ortamında `YH_KOS_SURUCU=1`, ana oturum kimliği yok.
 
 Tek zincir (MOT-KOS-30): iki hesap ya da sohbet + sürücü aynı maddeyi yapmasın diye `kos sonraki` önce `kos_canli.json`a bakar.
 Yaşayan sürücü bu süreç değilse `DUR zincir gece sürücüsünde (pid …, hesap …)`; kaydedilmemiş taze madde başka hesabın
