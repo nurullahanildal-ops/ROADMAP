@@ -39,6 +39,7 @@ class Sahiplik:
     zaman: str  # ISO 8601, saat dilimli
     dal: str
     sha: str
+    terk: str = ""  # "" | alan | madde: sahibi bırakmış (`ekip_terk.isaretle`)
 
 
 _EK_ORTAM = {
@@ -170,6 +171,11 @@ def devral(kok: Path, id_: str, dal: str = "", uzak: str = UZAK, zorla: bool = F
     if not (benim or zorla or bayat(eski)):
         raise SahipVar(f"ekip: {k.upper()} başka makinenin: {eski.makine or '?'}, {eski.zaman}; bayat değil")
     return _it(kok, uzak, _yeni(kok, k, dal or (eski.dal if benim else "")), eski.sha)
+
+
+def yerine_gec(kok: Path, s: Sahiplik, dal: str = "", uzak: str = UZAK) -> Sahiplik:
+    """Bırakılmış sahipliği bu makineye yazar; sahibi bu arada tazelediyse `SahipVar` (üstüne yazılmaz)."""
+    return _it(kok, uzak, _yeni(kok, s.id, dal), s.sha)
 
 
 def birak(kok: Path, id_: str, uzak: str = UZAK, zorla: bool = False) -> bool:

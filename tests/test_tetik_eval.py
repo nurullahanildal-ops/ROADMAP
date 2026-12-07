@@ -35,7 +35,7 @@ def _sonuc(*satir: tuple[str, bool, bool]) -> dict[str, object]:
 
 
 class KumeTesti(unittest.TestCase):
-    def test_uc_kume_gecerli_ve_kaynagi_var(self) -> None:
+    def test_kumeler_gecerli_ve_kaynagi_var(self) -> None:
         for ad, kaynak in tetik.KAYNAK.items():
             with self.subTest(ad=ad):
                 self.assertTrue((KOK / kaynak).is_file(), kaynak)
@@ -62,7 +62,7 @@ class KumeTesti(unittest.TestCase):
         cikti = io.StringIO()
         with contextlib.redirect_stdout(cikti):
             self.assertEqual(tetik.main(["--kume-denetle"]), 0)
-        self.assertEqual(len(cikti.getvalue().splitlines()), 3)
+        self.assertEqual(len(cikti.getvalue().splitlines()), len(tetik.KAYNAK))
         self.assertIn("yh-kos: 10 tetiklemeli + 10 tetiklememeli", cikti.getvalue())
 
 
