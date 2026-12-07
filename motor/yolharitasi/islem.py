@@ -333,7 +333,7 @@ def _bitti_kontrol(ayar: Ayar, kimlik: str, kanit: str) -> tuple[Madde, list[str
     if m.deger("alinti"):  # MOT-BAS-74: sorgu düzeltmesi kaynak düzelmeden kapanmaz
         from .sorgu_uygula import kapanis_engeli
 
-        engel = kapanis_engeli(ayar, m.id, str(m.deger("alinti")))
+        engel = kapanis_engeli(ayar, m.id, str(m.deger("alinti")), kanit)
         if engel:
             _olay(ayar, "bitti_reddi", id=m.id, neden=engel)
             raise YhHata(f"{m.kod} kapatılamaz: {engel}")

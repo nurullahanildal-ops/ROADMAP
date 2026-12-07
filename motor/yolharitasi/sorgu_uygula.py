@@ -500,20 +500,38 @@ def birlestir(ayar: Ayar, kimlik: str, alinti: str, no: str) -> str:
     return "birleşti, yeniden açıldı"
 
 
-def kapanis_engeli(ayar: Ayar, kimlik: str, alinti: str) -> str:
+def yanlis_bulgu_kaniti(ayar: Ayar, kanit: str, alinti: str) -> bool:
+    """K-0425: bulgu yanlışsa gösterdiği doğru satır değişmez. Kanıt bunu açıkça söyler (`bulgu yanlış`), tam geçen
+    `test n/n` verir ve var olan iki dosya gösterir: alıntılanandan başka bir düzeltme dosyası ile onun testi."""
+    if not re.search(r"bulgu yanlış", kanit, re.IGNORECASE):
+        return False
+    sayilar = re.findall(r"\btest\s+(\d+)\s*/\s*(\d+)", kanit, re.IGNORECASE)
+    if not sayilar or any(a != b or int(b) == 0 for a, b in sayilar):
+        return False
+    alintilanan = alinti.rsplit("#", 1)[0].rsplit(":", 1)[0]
+    yollar = [y.replace("\\", "/").rstrip(".,;)") for y in re.findall(r"dosya:\s*([^\s,;]+)", kanit)]
+    var = [y for y in yollar if y != alintilanan and _satirlar(ayar, y) is not None]
+    testler = [y for y in var if y.rsplit("/", 1)[-1].startswith("test_")]
+    return bool(testler) and len(var) > len(testler)
+
+
+def kapanis_engeli(ayar: Ayar, kimlik: str, alinti: str, kanit: str = "") -> str:
     """Düzeltme maddesi kapanabilir mi (K-0202): alıntılanan satır aynen duruyor VE bulgu son taramada hâlâ bu maddeye
     bağlıysa hayır. Engel yoksa boş. `.jsonl` olay günlüğü alıntısı muaf (K-0246): günlük yalnız eklenir, eski satır
-    hiç değişmez; kaynak düzelse de alıntı durur ve madde sonsuza dek kapanamazdı."""
+    hiç değişmez; kaynak düzelse de alıntı durur ve madde sonsuza dek kapanamazdı. Yanlış bulgu da muaf (K-0425)."""
     if not alinti or alinti.rsplit("#", 1)[0].rsplit(":", 1)[0].lower().endswith(".jsonl"):
         return ""
     if not alinti_duruyor(ayar, alinti):
         return ""
     if not any(str(b.get("madde", "")).lower() == kimlik.lower() for b in sorgu.oku(ayar).get("bulgular", [])):
         return ""
+    if yanlis_bulgu_kaniti(ayar, kanit, alinti):
+        return ""
     yer = alinti.rsplit("#", 1)[0]
     return (
         f"alıntılanan kaynak satır değişmedi ({yer}) ve bulgu son taramada duruyor; "
-        "kaynağı düzelt ya da yeniden tara (yh sorgula), sonra kapat (K-0202)"
+        "kaynağı düzelt ya da yeniden tara (yh sorgula), sonra kapat (K-0202); "
+        "bulgu yanlışsa kanıta `bulgu yanlış`, `test n/n`, `dosya: <düzeltme>`, `dosya: <testi>` yaz (K-0425)"
     )
 
 

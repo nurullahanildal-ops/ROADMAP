@@ -88,13 +88,22 @@ def _bayt(metin: str) -> int:
     return len(metin.encode("utf-8"))
 
 
+def _acik_bulgu(h: Harita, b: dict[str, Any]) -> bool:
+    """Bulgu pakete girer mi (MOT-BAS-165, K-0399): cevapsızsa ya da düzeltme maddesi hâlâ açıksa. Cevaplanmış, işi
+    bitmiş bulgu bayattır; pakete girerse ajana eski KRİTİK'i güncel diye gösterir."""
+    if b.get("durum") is None:
+        return True
+    m = h.maddeler.get(str(b.get("madde", "")).lower())
+    return m is not None and h.etkin(m) not in BITMIS
+
+
 def paket(ayar: Ayar, h: Harita, bulgular: list[dict[str, Any]] | None = None) -> str:
     """≤ 4 KB anlam paketi: amaç, yük taşıyan seçim, motor bulguları (önemli önce), mercekler. Sığmazsa düşük öncelik atılır."""
     ham_amac = str(ayar.ham.get("proje", {}).get("amac", "") or "(amaç yazılmamış)")
     amac = _kes(ham_amac, 700)
     yuk = yuk_tasiyan(ayar, h)
     sira = {o: i for i, o in enumerate(ONEMLER)}
-    guncel = [b for b in bulgular or [] if kanit_dosyasi_var(ayar, str(b.get("kanit", "")))]  # bayat bulgu düşer
+    guncel = [b for b in bulgular or [] if kanit_dosyasi_var(ayar, str(b.get("kanit", ""))) and _acik_bulgu(h, b)]
     bul = sorted(guncel, key=lambda b: sira.get(str(b.get("onem")), 9))
     merceker = "\n".join(f"- {ad}: {m}" for ad, m in MERCEKLER.items())
 

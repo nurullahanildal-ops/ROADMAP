@@ -13,7 +13,7 @@ efor: opus-high
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
   - kanit:: test 1/1 · dosya: tests/test_katman_mypy_164.py · ruff temiz · mypy 158 dosya temiz
-- [ ] **165** Sorgu düzeltmesi: Motor bulgusu 'yarım proje koşusunu tek komutla başlatan akış yok' yanlış: `yh y [id:: mot-bas-165] ^mot-bas-165
+- [x] **165** Sorgu düzeltmesi: Motor bulgusu 'yarım proje koşusunu tek komutla başlatan akış yok' yanlış: `yh y [id:: mot-bas-165] ^mot-bas-165
   - efor:: sonnet-medium
   - bulundu:: mot-bas-46
   - alinti:: motor/yolharitasi/cli.py:1851#0b8d9277
@@ -24,3 +24,4 @@ efor: opus-high
   - secenek:: Madde iptal edilsin, paket düzeltmesi commit'te kalsın
   - oneri:: Kapı düzelsin: 'bulgu yanlıştı, düzeltme başka dosyada ve testli' durumu kapanabilsin
   - karar:: K-0425
+  - kanit:: bulgu yanlış; paket bayat bulguyu artık almıyor, kapı K-0425'e göre düzeldi. dosya: motor/yolharitasi/sorgu_paket.py, dosya: motor/yolharitasi/sorgu_uygula.py, dosya: tests/test_sorgu_paket_bayat_165.py, test 157/157

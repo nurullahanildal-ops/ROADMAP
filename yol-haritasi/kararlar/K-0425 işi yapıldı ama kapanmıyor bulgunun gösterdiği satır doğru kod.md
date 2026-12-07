@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: kisi
 tarih: 2026-12-07
 dugum: mot-bas-165
+uygulandi: 2026-12-07
 ---
 # K-0425 MOT-BAS-165 işi yapıldı ama kapanmıyor: bulgunun gösterdiği satır doğru kod, değişmesi gerekmiyor; kapanış kuralı (K-0202) ise satır değişmeden kapatmıyor. Ne yapalım?
 
