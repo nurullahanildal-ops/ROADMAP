@@ -14,3 +14,9 @@ kod: MOT-EKP
   - kaynak:: kişi isteği 2026-12-07: koşu başlamıyorsa denetim ve zorla otomatik olsun
   - sade:: Koşu takılırsa ya da öteki makine işi bıraktıysa sistem bunu kendisi çözer
   - kanit:: test 533/533 (tests/test_ekip_terk.py ve ekip, kos, sahiplik testleri) · dosya: motor/yolharitasi/ekip_terk.py · ruff/mypy temiz
+- [ ] **11** İki makine aynı karar ve sorun numarasını veriyor [id:: mot-ekp-11] ^mot-ekp-11
+  - kabul:: Ekip kipinde K-/S- numarası makineler arasında çakışmaz (ör. üye makine numarayı origin/<ana> + kendi birleşmemiş dallarının en büyüğünden sonra alır ya da makine önekli/aralıklı numara); 2026-12-07 olayı (laptop K-0363/K-0364 ve S-0100/S-0101'i ana ile aynı numarayla açtı, birleşmede notlar çakıştı, laptop koşusu durdu) testle yeniden üretilir ve geçer
+  - boyut:: M
+  - efor:: sonnet-medium
+  - oncelik:: P1
+  - sade:: Laptop ile masaüstü aynı karar numarasını verince birleşme çakışıp laptop koşusu duruyor

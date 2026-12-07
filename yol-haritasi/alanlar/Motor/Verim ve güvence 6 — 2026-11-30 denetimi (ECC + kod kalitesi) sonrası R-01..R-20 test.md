@@ -49,3 +49,10 @@ efor: sonnet-medium
     - efor:: sonnet-medium
     - oncelik:: P1
     - sade:: Linux'ta yeni kurulan dosyalar yanlışlıkla eski sayılmasın
+- [ ] **22** Tam takım sonucu geç okununca sahte zaman aşımı [id:: mot-vrm-22] ^mot-vrm-22
+  - kabul:: tam_takim_denetle: parça süreçleri ölüyse süre aşımı sayılmaz, sonuç günlükten okunur; sure günlük dosyasının son yazılma anından hesaplanır; süreç canlı ve süre aşıldıysa eskisi gibi zaman aşımı; test: ölü pid + eski başlangıç = 'kırık'/'geçti', canlı pid + eski başlangıç = 'zaman aşımı'
+  - boyut:: S
+  - efor:: sonnet-medium
+  - oncelik:: P1
+  - dosyalar:: motor/yolharitasi/kos.py,tests/test_kos_tam_takim.py
+  - sade:: Koşu durup sonra açılınca biten testler yanlışlıkla 'zaman aşımı' görünüyor
