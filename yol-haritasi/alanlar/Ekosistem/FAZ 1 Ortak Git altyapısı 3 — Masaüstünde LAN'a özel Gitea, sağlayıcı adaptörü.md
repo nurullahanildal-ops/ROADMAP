@@ -34,7 +34,15 @@ kilometre: "[[FAZ 1 Ortak Git altyapısı]]"
   - kanit:: 2026-12-07 elle oturum (K-0370 "Repository not found" sonrası): laptopta ~/.ssh hiç yoktu (anahtarsız klon olamazdı). Laptopta ~/.ssh/gitea_varez (ed25519) üretildi, varez hesabına "laptop-gitea" anahtarı eklendi (API, id 2), laptop ~/.ssh/config'e `Host gitea` (10.77.0.1:2222) yazıldı. Ölçüm: 10.77.0.1:3000 ve :2222 laptoptan açık; `ssh -p 2222 USER@10.77.0.1` "successfully authenticated", `git@` "Permission denied (publickey)"; `git clone ssh://USER@10.77.0.1:2222/varez/yh-deneme.git` geçti (e17223f), `git ls-remote gitea:varez/yh-deneme.git` geçti. API ssh_url hâlâ `USER@localhost`: yeni app.ini (git, 10.77.0.1) çalışan Gitea'ya yüklenmemiş; Gitea 12:10:48'den beri yeniden başlamamış, kurulum klasörü yönetici olmayan oturuma kapalı (app.ini okunamıyor).
   - soru:: 'Komutları koştum' dedin ama Gitea hâlâ 12:10'da açılan süreçle çalışıyor, yeni ayar yüklenmedi (git@ girişi reddediliyor). En kolayı: masaüstünü yeniden başlat. Ne yapalım?
   - karar:: K-0375
-  - secenek:: Masaüstünü yeniden başlattım
-  - secenek:: Komutlar hata verdi (hata metnini yazacağım)
-  - secenek:: Şimdilik kalsın: git@ yerine USER@ ile sürsün
-  - oneri:: Masaüstünü yeniden başlattım
+  - oneri:: Masaüstünü yeniden başlattım — en az uğraş, Gitea oturum açılınca kendiliğinden kalkar; yeni ayar dosyaya yazıldıysa git@ açılır, yazılmadıysa aynı kalır ve kurulum yeniden koşulur
+  - secenek:: Masaüstünü yeniden başlattım — en az uğraş, Gitea oturum açılınca kendiliğinden kalkar; yeni ayar dosyaya yazıldıysa git@ açılır, yazılmadıysa aynı kalır ve kurulum yeniden koşulur
+  - secenek:: Komutları yeniden koştum ya da hata aldım (metni yazacağım) — yönetici PowerShell ile Gitea durdur, kur.ps1 -Kur, başlat; ayarın yazılıp yazılmadığı hemen görülür, daha çok el işi
+  - secenek:: Şimdilik kalsın, USER@ ile sürsün — laptoptan klon bununla geçti, iş gerekmez; sunucunun gösterdiği klon adresi localhost kalır, adres elle yazılır
+  - bulunan:: 1/1
+- [x] **22** İstek I-0016: soru EKO-GIT-20 için öneri seçeneklerini zenginleştir (cevabı kişi verir) [id:: eko-git-22] ^eko-git-22
+  - oncelik:: P0
+  - kaynak:: istek I-0016
+  - sade:: Soru için Claude öneri hazırlar, karar kişide kalır.
+  - efor:: sonnet-medium
+  - bulundu:: eko-git-20
+  - kanit:: dosya: yol-haritasi/alanlar/Ekosistem/FAZ 1 Ortak Git altyapısı 3 — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü.md — EKO-GIT-20'ye 3 seçenek (gerekçe + sonuç), öneri ilkte, soru hâlâ [?]; kod değişmedi, test koşulmadı
