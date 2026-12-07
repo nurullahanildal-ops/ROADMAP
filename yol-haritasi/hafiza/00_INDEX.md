@@ -109,3 +109,4 @@
 - [[Kişi kararı kodu silince ona bağlı açık madde ve sorun açık]] — S-0081 / MOT-KOS-118 [!] iki gün 'senden bekleyen' olarak her devrette yazıldı; 
 - [[SYSTEM olarak çalışan servis klasörü miras izin almaz]] — Gitea kur.ps1 kurulum klasörü C:\ altından miras izin aldı; yönetici olmayan kul
 - [[Zamanlamaya bağlı test yavaş makinede kırılır]] — test_oto_genislik_77c masaüstünde geçti, laptop gece tam takımında her seferinde
+- [[Güvenlik duvarı kuralı geri döngü adresini reddeder]] — New-NetFirewallRule -RemoteAddress 127.0.0.1/::1 ile: 'Belirtilmeyen, çok noktay
