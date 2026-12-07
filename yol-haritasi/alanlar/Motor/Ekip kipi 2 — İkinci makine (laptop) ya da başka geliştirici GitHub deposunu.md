@@ -45,3 +45,7 @@ kod: MOT-EKP
   - efor:: sonnet-medium
   - bulundu:: mot-ekp-11
   - kanit:: test 345/345 (3 atlandı; ekip, kos, koruma ve ilgili modüller) · ruff/mypy temiz · dosya: tests/test_ekip_kos.py
+- [ ] **16** Panel cevabı yalnız sorunun sahibi makinede karara dönüşsün; öteki makine kopya karar açmasın, kapsam dışı (EKO) notuna yazmasın (bugün laptop K-0420, K-0430, K-0440 kopyalarını açtı, dal çakıştı) [id:: mot-ekp-16] ^mot-ekp-16
+  - efor:: sonnet-medium
+  - sade:: Telefondan verilen cevap iki bilgisayarda ayrı karar olmasın, laptop koşusu durmasın
+  - bulundu:: mot-kos-125

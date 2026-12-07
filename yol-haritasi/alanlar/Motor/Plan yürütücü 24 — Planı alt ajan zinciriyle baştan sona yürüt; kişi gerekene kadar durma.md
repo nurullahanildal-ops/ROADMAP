@@ -10,7 +10,7 @@ kod: MOT-KOS
   - oncelik:: P0
   - kaynak:: kişi isteği 2026-12-07
   - sade:: Koşu tek komutla başlar, sen durdurana kadar sürer, kurulum kendiliğinden güncellenir
-  - [?] **128a** Sürekli koşu: soru, sorgu, hazır iş yokluğunda çıkmaz, 5 dk bekleyip yeniden seçer; yalnız dur --kisi ve sert hata durdurur [id:: mot-kos-128a] ^mot-kos-128a
+  - [x] **128a** Sürekli koşu: soru, sorgu, hazır iş yokluğunda çıkmaz, 5 dk bekleyip yeniden seçer; yalnız dur --kisi ve sert hata durdurur [id:: mot-kos-128a] ^mot-kos-128a
     - kabul:: gece kipinde DUR kişi / hazır madde yok / sorgu / başka oturum için sürücü çıkmaz (sıralı ve paralel döngü); git ihlali, duraklatma, bulunamayan madde durdurur; dur --kisi bekleyişi keser; test
     - efor:: sonnet-medium
     - oncelik:: P0
@@ -20,7 +20,9 @@ kod: MOT-KOS
     - secenek:: Bulgudaki taşıma / sıra düzeltmesi yapılsın
     - secenek:: Maddeler böyle kalsın
     - oneri:: Bulgudaki taşıma / sıra düzeltmesi yapılsın
-  - [?] **128b** Her seçimden sonra eski yh kurulumu (kur_kullanici --guncelle) iki hesapta kendiliğinden tazelenir; iki makinede de [id:: mot-kos-128b] ^mot-kos-128b
+    - karar:: K-0435
+    - kanit:: dosya: motor/yolharitasi/kos.py bosta_bekler_mi / bosta_bekle / SERT_DUR, _sur surekli; motor/yolharitasi/esdongu.py surekli; kos durum 'bekliyor (…)'; tests/test_kos_surekli_128.py 10 test (soru + boş sıra + plan bitti bekler, kişi dur keser, sert hata bekletmez, surekli kapalı eski sözleşme, paralel döngü de bekler); tam takım 3538 test OK (12 atlandı), ruff + mypy temiz
+  - [ ] **128b** Her seçimden sonra eski yh kurulumu (kur_kullanici --guncelle) iki hesapta kendiliğinden tazelenir; iki makinede de [id:: mot-kos-128b] ^mot-kos-128b
     - kabul:: sürücü her PAKET seçiminden ve bekleyişten sonra kurulum_uyarilari eski/eksik hesap verirse o hesapta kur_kullanici --guncelle koşar, olay kurulum_tazele; yalnız CLI sürücüsü (testler gerçek eve dokunmaz); [kos] kurulum_tazele = false kapatır; test
     - efor:: sonnet-medium
     - oncelik:: P0
@@ -30,7 +32,8 @@ kod: MOT-KOS
     - secenek:: Bulgudaki taşıma / sıra düzeltmesi yapılsın
     - secenek:: Maddeler böyle kalsın
     - oneri:: Bulgudaki taşıma / sıra düzeltmesi yapılsın
-  - [?] **128c** /yh-kos tek komut: boş = sürekli koşu, dur = kişi durdurur; gündüz kipi komuttan kalkar [id:: mot-kos-128c] ^mot-kos-128c
+    - karar:: K-0437
+  - [ ] **128c** /yh-kos tek komut: boş = sürekli koşu, dur = kişi durdurur; gündüz kipi komuttan kalkar [id:: mot-kos-128c] ^mot-kos-128c
     - kabul:: commands/yh-kos.md: boş -> yh kos devret --kip gece, dur -> yh kos dur --kisi, durum, hiz; devret azami öntanımı yüksek; reference/kos.md uyumlu
     - efor:: sonnet-low
     - oncelik:: P0
@@ -40,3 +43,4 @@ kod: MOT-KOS
     - secenek:: Bulgudaki taşıma / sıra düzeltmesi yapılsın
     - secenek:: Maddeler böyle kalsın
     - oneri:: Bulgudaki taşıma / sıra düzeltmesi yapılsın
+    - karar:: K-0439

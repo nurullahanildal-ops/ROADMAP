@@ -138,8 +138,13 @@ class Dongu:
         bildir: Callable[[str, str], object] | None,
         dosya_ajani: Callable[[Ayar], object] | None = None,
         saglik: Saglik | None = None,
+        tazele: Callable[[Ayar], object] | None = None,
+        surekli: bool = False,
     ) -> None:
         self.ayar = ayar
+        self.tazele = tazele  # MOT-KOS-128b: seçimden sonra eski yh kurulumu tazelenir (yalnız CLI sürücüsü verir)
+        self.surekli = surekli  # MOT-KOS-128a: gece kipi kişi durdurana kadar sürer (CLI sürücüsü açar)
+        self.bosta_neden: str | None = None  # MOT-KOS-128a: boşta bekleyişin son nedeni
         self.saglik = saglik
         self.saglik_aralik = _saglik_araligi(ayar)
         self.saglik_son: float | None = None
@@ -182,6 +187,11 @@ class Dongu:
             return kos._dur(f"başlatılamadı: {e}"[:300])
         if not p.startswith("PAKET "):
             return p
+        if self.bosta_neden is not None:
+            self.bosta_neden = None
+            kos.bekleyis_bitti(self.ayar)
+        if self.tazele is not None:
+            kos.tazele_cagir(self.ayar, self.tazele)  # önceki commit ve ekip çekişi kurulumu eskitmiş olabilir
         kod = p.split(None, 2)[1]
         mm = re.search(r"model: (\w+) · efor: (\w+)", p)
         model, efor = (mm.group(1), mm.group(2)) if mm else ("sonnet", "medium")
@@ -507,6 +517,12 @@ class Dongu:
                     kos.ekip_bekle(self.ayar, son, self.uyku)
                     self.ekip_beklenen += kos.EKIP_BEKLE_SN
                     continue
+                # MOT-KOS-128a: gece kipi kişi durdurana kadar sürer; soru / sorgu / hazır iş yokken bekleyip yeniden seçer
+                if son is not None and self.bekle and self.surekli and kos.bosta_bekler_mi(son):
+                    self.bosta_neden = kos.bosta_bekle(self.ayar, son, self.uyku, self.bosta_neden)
+                    if self.tazele is not None:
+                        kos.tazele_cagir(self.ayar, self.tazele)
+                    continue
                 return son or sonuc
 
 
@@ -529,12 +545,14 @@ def surdur(
     bildir: Callable[[str, str], object] | None = None,
     dosya_ajani: Callable[[Ayar], object] | None = None,
     saglik: Saglik | None = None,
+    tazele: Callable[[Ayar], object] | None = None,
+    surekli: bool = False,
 ) -> str:
     """Eşzamanlı döngü; dönüş `DUR <neden>` (sürücüyle aynı sözleşme). `dosya_ajani` verilmezse ucuz ajan turu (76b),
     `saglik` verilmezse `denetci.saglik_turu` (MOT-KOS-96)."""
     d = Dongu(
         ayar, calistir, azami, uyku, saat, bekle, oto, gece, dur_var, bildir, dosya_ajani or _dosya_ajani,
-        saglik or _saglik,
+        saglik or _saglik, tazele, surekli,
     )
     with kos._ortam_gecici("YH_KOS_SURUCU", "1"), contextlib.suppress(KeyboardInterrupt):
         return d.calis()

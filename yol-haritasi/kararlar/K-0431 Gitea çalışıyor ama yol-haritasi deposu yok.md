@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: kisi
 tarih: 2026-12-07
 dugum: eko-ktl-5
+uygulandi: 2026-12-07
 ---
 # K-0431 Gitea çalışıyor ama varez/yol-haritasi deposu yok, masaüstünde 'gitea' SSH takma adı da tanımlı değil. İşçi ağ/push yapamaz, ~/.ssh'ye yazamaz. Depo açma, ana dalı gönderme ve SSH ayarı (iki makine, docs/TASARIM.md §32) nasıl yapılsın?
 

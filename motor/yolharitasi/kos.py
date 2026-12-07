@@ -2544,6 +2544,8 @@ def canli_metni(ayar: Ayar, saat: Callable[[], float] = time.time, canli: Callab
     if not isinstance(m, dict):
         if y := _yuva_satirlari(ayar, saat):
             return durum + f" · {len(y)} yuva" + asamalar
+        if b := v.get("bekliyor"):  # MOT-KOS-128a: sürekli koşu boşta bekliyor, kapanmadı
+            return durum + f" · bekliyor ({str(b)[:120]}), 5 dk'da bir yeniden bakar" + asamalar
         return durum + (asamalar or " · madde arası")
     try:
         sure = _sure(saat() - float(m.get("baslangic") or saat()))
@@ -2599,6 +2601,31 @@ def kurulum_uyarilari(ayar: Ayar) -> list[str]:
         return kur_kullanici.hesap_uyarilari(depo, uygun or None)
     finally:
         sys.path.remove(str(depo))
+
+
+_ESKI_KURULUM = re.compile(r"hesapta yh eksik / eski \((.+?)\): ")
+
+
+def kurulum_tazele(ayar: Ayar) -> list[str]:
+    """MOT-KOS-128b (kişi isteği 2026-12-07): eski / eksik yh kurulumu olan her hesapta `kur_kullanici --guncelle`
+    (ayrı süreç, soru sormaz). Sürücü her seçimden sonra çağırır; iki makinede de kendi hesapları güncellenir, öbür
+    makineden çekilen kod da kapsanır. Hiç kurulmamış hesaba kurmaz. `[kos] kurulum_tazele = false` kapatır.
+    Dönüş: hesap başına sonuç satırı; bir şey yapıldıysa `kurulum_tazele` olayı."""
+    from . import olay, surum
+
+    if ayar.ham.get("kos", {}).get("kurulum_tazele", True) is False:
+        return []
+    depo = Path(__file__).resolve().parents[2]
+    satirlar: list[str] = []
+    for u in kurulum_uyarilari(ayar):
+        m = _ESKI_KURULUM.match(u)
+        if m is None:
+            continue
+        adim = surum._kullanici_adimi(depo, Path(m.group(1)))
+        satirlar.append(f"{adim['durum']}: {adim['ayrinti']}"[:200])
+    if satirlar:
+        olay.yaz(ayar.durum_dizini, "kurulum_tazele", satirlar=satirlar)
+    return satirlar
 
 
 def durum_metni(ayar: Ayar, saat: Callable[[], float] = time.time, canli: Callable[[int], bool] | None = None) -> str:
@@ -3329,8 +3356,12 @@ def _sur(
     baslat: Callable[[list[str], Path], int] | None = None,
     bildir: Callable[[str, str], object] | None = None,
     kip: str = "gece",
+    tazele: Callable[[Ayar], object] | None = None,
+    surekli: bool = False,
 ) -> str:
     """Gece sürücüsü: sonraki -> claude -p -> kaydet döngüsü. Dönüş `DUR <neden>`; neden olaya da yazılır.
+    `tazele` (MOT-KOS-128b): her seçimden sonra çağrılır; CLI `kurulum_tazele` verir (eski yh kurulumu kendiliğinden yenilenir).
+    `surekli` (MOT-KOS-128a): gece kipinde soru / sorgu / hazır iş yokken çıkmaz, bekleyip yeniden seçer; CLI açar.
     `dal_ac`: iş gece dalında yürür, her TAMAM madde tek commit (MOT-KOS-13, K-0036); push yok.
     `kip` (MOT-KOS-36a): `gece` = gece dalı, limitte bekler, dur isteğini yok sayar; `kos` = dal yok, limitte durur,
     dur isteğinde eldeki maddeyi bitirip durur; `dur --kisi` gece kipini de madde arasında durdurur. İkisi de rapor yazar."""
@@ -3380,20 +3411,36 @@ def _sur(
 
         sonuc = esdongu.surdur(
             ayar, _yuva_calistir, azami, uyku, saat, bekle, bool(dal) or koruma_modulu.acik_mi(ayar), gece,
-            lambda: isaret.exists() and (not gece or _kisi_isareti(isaret)), bildir,
+            lambda: isaret.exists() and (not gece or _kisi_isareti(isaret)), bildir, tazele=tazele, surekli=surekli,
         )
     for tur in range(0 if paralel else azami):
         if isaret.exists() and (not gece or _kisi_isareti(isaret)):  # madde arası: eldeki bitti, yenisi başlamaz
             sonuc = _dur("dur isteği (kişi döndü)")
             break
         p = sonraki(ayar, gozetimsiz=True, saat=saat, baglam_denetle=False)
-        # öbür makine zinciri tutuyorsa gece koşusu çıkmaz, bekleyip yeniden seçer (tur saymaz, en çok 12 saat)
-        while p.startswith("DUR") and bekle and ekip_beklenen < EKIP_BEKLE_AZAMI_SN and ekip_bekler_mi(ayar, p):
+        # öbür makine zinciri tutuyorsa gece koşusu çıkmaz, bekleyip yeniden seçer (tur saymaz, en çok 12 saat).
+        # MOT-KOS-128a: gece kipi kişi durdurana kadar sürer; soru / sorgu / hazır iş yokluğunda da bekleyip yeniden seçer.
+        bosta_neden: str | None = None
+        while p.startswith("DUR") and bekle and (
+            (ekip_beklenen < EKIP_BEKLE_AZAMI_SN and ekip_bekler_mi(ayar, p)) or (surekli and bosta_bekler_mi(p))
+        ):
             if isaret.exists() and _kisi_isareti(isaret):
                 break
-            ekip_bekle(ayar, p, uyku)
-            ekip_beklenen += EKIP_BEKLE_SN
+            if ekip_beklenen < EKIP_BEKLE_AZAMI_SN and ekip_bekler_mi(ayar, p):
+                ekip_bekle(ayar, p, uyku)
+                ekip_beklenen += EKIP_BEKLE_SN
+            else:
+                bosta_neden = bosta_bekle(ayar, p, uyku, bosta_neden)
+            if tazele is not None:
+                tazele_cagir(ayar, tazele)  # öbür makineden çekilen kod da kurulumu eskitir
             p = sonraki(ayar, gozetimsiz=True, saat=saat, baglam_denetle=False)
+        if p.startswith("DUR") and isaret.exists() and _kisi_isareti(isaret):
+            sonuc = _dur("dur isteği (kişi döndü)")
+            break
+        if bosta_neden is not None:
+            bekleyis_bitti(ayar)
+        if tazele is not None and p.startswith("PAKET "):
+            tazele_cagir(ayar, tazele)  # önceki maddenin commit'i ve ekip çekişi kurulumu eskitmiş olabilir
         if p.startswith("DUR limit") and bekle and (d := limit_doldu(ayar, saat())) and d[1]:
             _limit_bekle(ayar, d, uyku, saat)  # kayıt yok: madde [/] kalır, sıfırlanınca ilk o sürer
             continue
@@ -3809,6 +3856,62 @@ def ekip_bekle(ayar: Ayar, p: str, uyku: Callable[[float], None]) -> None:
     if _surucu_mu(ayar):  # bekleyen sürücü takılmış sayılmasın
         _canli_kaydet(ayar, canli_oku(ayar), time.time())
     uyku(EKIP_BEKLE_SN)
+
+
+# MOT-KOS-128a: bu çıkışlar kişi kararı ya da kurtarma ister; sürekli koşu da durur. Ötekilerde bekleyip yeniden seçer.
+SERT_DUR = (
+    "git ihlali", "paket maddesi bulunamadı", "duraklatıldı", "kesildi", "motor kodu değişti", "başlatılamadı",
+    "dur isteği",
+)
+
+
+def bosta_bekler_mi(p: str) -> bool:
+    """Kişi isteği 2026-12-07 (MOT-KOS-128a): gece kipi kişi durdurana kadar sürer. Soru bekliyor, sorgu, hazır iş yok,
+    başka oturumdaki madde gibi `DUR` çıkışlarında sürücü kapanmaz; bekler, yeniden seçer. Limit kendi yolunda bekler."""
+    return p.startswith("DUR") and not p.startswith("DUR limit") and not any(s in p for s in SERT_DUR)
+
+
+def bosta_bekle(ayar: Ayar, p: str, uyku: Callable[[float], None], onceki: str | None) -> str:
+    """Boşta bekleyiş: neden değişince bir olay (`kos_bosta_bekle`), ana makinede ekip dalları alınır, canlı kayıt
+    tazelenir (bekçi takılı saymasın), `EKIP_BEKLE_SN` uyunur. Dönüş: bu bekleyişin nedeni (sonraki çağrıya `onceki`)."""
+    from . import ekip_kos, olay
+
+    neden = p[4:].strip()[:200] if p.startswith("DUR ") else p[:200]
+    if neden != onceki:
+        olay.yaz(ayar.durum_dizini, "kos_bosta_bekle", neden=neden, sn=EKIP_BEKLE_SN)
+    if ekip_kos.rol(ayar.kok):
+        try:
+            alinan = ekip_kos.oto_al(ayar)
+        except Exception as e:  # noqa: BLE001  oto al hatası bekleyişi bozmaz
+            alinan = [f"ekip oto al hatası: {type(e).__name__}: {e}"[:200]]
+        if alinan:
+            olay.yaz(ayar.durum_dizini, "kos_ekip_oto_al", satirlar=alinan[:10])
+        if any("birleşti" in s for s in alinan):
+            return neden
+    if _surucu_mu(ayar):
+        v = canli_oku(ayar)
+        v["bekliyor"] = neden
+        _canli_kaydet(ayar, v, time.time())
+    uyku(EKIP_BEKLE_SN)
+    return neden
+
+
+def bekleyis_bitti(ayar: Ayar) -> None:
+    """Boşta bekleyiş bitti: canlı kayıttaki `bekliyor` silinir (durum satırı yeniden maddeyi gösterir)."""
+    v = canli_oku(ayar)
+    if v.pop("bekliyor", None) is not None:
+        _canli_kaydet(ayar, v, time.time())
+
+
+def tazele_cagir(ayar: Ayar, tazele: Callable[[Ayar], object]) -> None:
+    """Kurulum tazeleme koşuyu hiçbir zaman düşürmez (MOT-KOS-128b)."""
+    from . import olay
+
+    try:
+        tazele(ayar)
+    except Exception as e:  # noqa: BLE001
+        with contextlib.suppress(OSError):
+            olay.yaz(ayar.durum_dizini, "kurulum_tazele_hata", hata=f"{type(e).__name__}: {e}"[:300])
 
 
 def _limit_bekle(ayar: Ayar, dolu: tuple[str, float | None], uyku: Callable[[float], None], saat: Callable[[], float]) -> None:

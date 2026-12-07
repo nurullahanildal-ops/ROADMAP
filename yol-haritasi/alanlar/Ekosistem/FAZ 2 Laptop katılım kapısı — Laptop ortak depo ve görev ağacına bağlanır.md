@@ -23,7 +23,7 @@ Amaç: Laptop ortak depo ve görev ağacına bağlanır; kapı geçmeden paralel
     - efor:: sonnet-medium
     - oncelik:: P1
     - kanit:: kart yol-haritasi/rapor/laptop-katilim-karti.md (gerçek değerler, ilk satır BASLIK, <…> yer tutucu yok) + README bağlantısı · 183 test OK (3 atlandı), ruff temiz · AÇIK ön koşul: varez/yol-haritasi Gitea'da yok (EKO-KTL-5), kartta yazılı; kart laptopta uygulanmadı
-    - bulunan:: 0/1
+    - bulunan:: 1/1
 - [ ] **2** Laptop katılımı [id:: eko-ktl-2] [dependsOn:: eko-ktl-1] ^eko-ktl-2
   - kaynak:: [[F-0074 FAZ 2 Laptop katılım kapısı ikinci bilgisayar aynı depoya ve aynı]]
   - efor:: sonnet-medium
