@@ -99,3 +99,7 @@ Amaç: 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20: test çalı
   - oneri:: Üret: skill-creator ile bu iş türü için proje skill'i kur
   - karar:: K-0427
   - kanit:: ölçüm skill yazıldı, andığı yollar denetlendi (eksik 0, CR 0) · dosya: .claude/skills/mot-vrm/SKILL.md
+- [x] **29** Çözüm: Tam takım kırık: 1 test düştü (a281b39f) [id:: mot-vrm-29] ^mot-vrm-29
+  - oncelik:: P0
+  - sorun:: S-0115
+  - kanit:: test 29/29 tests.test_altsurec_kodlama tests.test_gitea_kur · test_gitea_kur.py:54 text=True yanına encoding='utf-8' (EKO-GIT-28 geri getirmişti) · ruff temiz

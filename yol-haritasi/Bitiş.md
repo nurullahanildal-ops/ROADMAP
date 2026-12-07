@@ -42,5 +42,6 @@ gantt
   section Kilometre taşı yok
   Ekip kipi — her makine GitHub klonundan bağımsız geliştirici :a13, after a2, 1d
   Plan yürütücü (23. parça) :a14, 2026-12-07, 1d
-  Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı (6. parça) :a15, 2026-12-07, 1d
+  Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı :a15, 2026-12-07, 1d
+  Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı (6. parça) :a16, 2026-12-07, 1d
 ```
