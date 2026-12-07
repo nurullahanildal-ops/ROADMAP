@@ -43,7 +43,7 @@ kod: MOT-KOS
   - oneri:: Bulgudaki taşıma / sıra düzeltmesi yapılsın
   - karar:: K-0455
   - kanit:: test 130/130 (etkilenen test modülleri, 2 yeni havuz testi tests/test_sorgu_duzen.py) · dosya: motor/yolharitasi/sorgu_tara.py · ruff/mypy temiz
-- [ ] **130** 'Koşu dışında, açık oturumda' cevabı maddeyi elle oturum saysın [id:: mot-kos-130] ^mot-kos-130
+- [x] **130** 'Koşu dışında, açık oturumda' cevabı maddeyi elle oturum saysın [id:: mot-kos-130] ^mot-kos-130
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/sira.py,tests/test_sira.py
   - sade:: Kişi 'bu iş koşu dışında yapılsın' dediği halde madde yine gece işçisine veriliyor.
@@ -53,3 +53,4 @@ kod: MOT-KOS
   - secenek:: Maddeler böyle kalsın
   - oneri:: Bulgudaki taşıma / sıra düzeltmesi yapılsın
   - karar:: K-0457
+  - kanit:: test 17/17 tests/test_sira.py · test 320/320 etkilenen testler · dosya: motor/yolharitasi/sira.py · ruff/mypy temiz

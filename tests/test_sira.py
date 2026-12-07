@@ -37,6 +37,17 @@ class ElleOturumKalibiTesti(unittest.TestCase):
         self.assertFalse(elle_oturum_mu("Ayrı bir dal aç ve işi bu gece aynı oturumda bitir"))
 
 
+    def test_kosu_disinda_acik_oturumda(self) -> None:
+        # MOT-KOS-130, K-0449 cevabı: madde ağı yasak gece işçisine yeniden verilmişti
+        k0449 = "Koşu dışında, açık oturumda Claude indirsin (ağ izni yalnız bu iş) (panelden, 2026-12-07)"
+        self.assertTrue(elle_oturum_mu(k0449))
+        self.assertTrue(elle_oturum_mu("kişi 2026-12-07: " + k0449))
+        self.assertTrue(elle_oturum_mu("Bunu koşunun dışında yapalım"))
+        self.assertTrue(elle_oturum_mu("Açık bir oturumda indir"))
+        self.assertFalse(elle_oturum_mu("Koşu dışındaki dosyalara dokunma"))
+        self.assertFalse(elle_oturum_mu("Açık kalan oturum kapansın"))
+
+
 class SiraTesti(KasaTesti):
     def kimlikler(self, otomatik: bool = False) -> list[str]:
         return [m.id for m in sirala(self.harita(), otomatik)]
