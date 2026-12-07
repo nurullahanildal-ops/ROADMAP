@@ -19,6 +19,8 @@ _RET_ONEK = ("ret", "hayir", "olmaz", "bekle", "simdilik degil", "iptal")
 _ELLE_IZ = ("acik izin", "gece yapilmaz")
 # "ayrı oturum" ve araya en çok 3 kelime girmiş hali ("ayrı bir Claude oturumu", K-0346); noktalama aşılmaz
 _ELLE_OTURUM = re.compile(r"\bayri(?:\s+[\w'’-]+){0,3}?\s+oturum")
+# "koşu dışında, açık oturumda …" (MOT-KOS-130, K-0449); "koşu dışındaki …" nesne anlatır, sayılmaz
+_ELLE_KOSU_DISI = re.compile(r"\bkosu(?:nun)?\s+disinda\b|\bacik\s+(?:[\w'’-]+\s+)?oturumda\b")
 # "ben uygularım / kartı ben yaparım" (MOT-KOS-128e, K-0423): "ben" + en çok 2 kelime + birinci tekil iş fiili
 _ELLE_BEN = re.compile(r"\bben(?:\s+[\w'’-]+){0,2}?\s+(?:uygula|yap|kos|kur|halled|calistir)(?!m[ae])\w*[iu]m\b")
 _ONAY_ONEK = re.compile(r"^\s*kisi\s+\d{4}-\d{2}-\d{2}(?:\s+panelden)?\s*:?\s*")
@@ -39,10 +41,11 @@ def onay_cevabi_mi(cevap: str) -> bool:
 
 
 def elle_oturum_mu(metin: str) -> bool:
-    """Cevap "ayrı oturumda açık izinle" ya da "ben uygularım" gibi işi gözetimsiz sürücüden (kos) dışarıda tutuyor mu
+    """Cevap "ayrı oturumda açık izinle", "koşu dışında, açık oturumda" ya da "ben uygularım" gibi işi
+    gözetimsiz sürücüden (kos) dışarıda tutuyor mu
     (S-0032, MOT-KOS-128e)."""
     s = sade(metin)
-    return any(iz in s for iz in _ELLE_IZ) or _ELLE_OTURUM.search(s) is not None or _ELLE_BEN.search(s) is not None
+    return any(iz in s for iz in _ELLE_IZ) or any(k.search(s) for k in (_ELLE_OTURUM, _ELLE_KOSU_DISI, _ELLE_BEN))
 
 
 def _onay_cevabi(v: str) -> str:
