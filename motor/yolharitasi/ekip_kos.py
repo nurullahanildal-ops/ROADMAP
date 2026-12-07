@@ -125,8 +125,10 @@ def hazirla(ayar: Ayar) -> tuple[list[ekip.Sahiplik], str]:
         liste = ekip.liste(ayar.kok)
     except YhHata as e2:
         return [], f"ekip: sahiplik listesi okunamadı: {e2}"[:200]
+    from . import ekip_terk
+
     liste, _ = temizle(ayar, liste)
-    return liste, ""
+    return ekip_terk.isaretle(ayar, liste), ""
 
 
 def dal_adi(ayar: Ayar, id_: str) -> str:
@@ -193,7 +195,13 @@ def sahiplen(ayar: Ayar, id_: str, liste: list[ekip.Sahiplik]) -> str:
     dal = dal_adi(ayar, id_) if rol(ayar.kok) == "uye" else ana_dal(ayar)
     if any(s.id == id_.lower() and s.makine == biz for s in liste):
         return ekip.devral(ayar.kok, id_, dal).dal
-    return ekip.al(ayar.kok, id_, dal).dal
+    eski = next((s for s in liste if s.id == id_.lower() and s.terk == "madde"), None)
+    yeni = ekip.yerine_gec(ayar.kok, eski, dal) if eski else ekip.al(ayar.kok, id_, dal)
+    if terk := [f"{s.id} ({s.makine}, {s.terk})" for s in liste if s.terk]:
+        from . import olay
+
+        olay.yaz(ayar.durum_dizini, "ekip_terk", id=id_, devralindi=bool(eski), birakilan=terk[:10])
+    return yeni.dal
 
 
 def dal_ac(ayar: Ayar, id_: str) -> str:

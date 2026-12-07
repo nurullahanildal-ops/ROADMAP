@@ -1761,6 +1761,12 @@ def sonraki(
     return p
 
 
+def _engel_eki(neden: str) -> str:
+    if "başka makinede" in neden:  # `--zorla` uzak sahipliği zaten geçmez; ekip_terk kendiliğinden bakar
+        return " · o makinenin koşusu durduysa kendiliğinden geçilir"
+    return " · sahibi kapandıysa: yh kos sonraki --zorla"
+
+
 def _sonraki(
     ayar: Ayar,
     baslat: bool,
@@ -1815,7 +1821,7 @@ def _sonraki(
         h = Harita.yukle(ayar)
         m, oturum_engeli = sahiplik.sec(ayar, h, otomatik=True, devral=zorla, uzak=uzak_s)
     if oturum_engeli:
-        return _dur(oturum_engeli + " · sahibi kapandıysa: yh kos sonraki --zorla")
+        return _dur(oturum_engeli + _engel_eki(oturum_engeli))
     if m is None:
         soru = _bekleyen_soru(h)
         from .sira import dalda_mi, kapsam
@@ -1836,7 +1842,7 @@ def _sonraki(
         h = Harita.yukle(ayar)
         m, oturum_engeli = sahiplik.sec(ayar, h, otomatik=True, devral=zorla, uzak=uzak_s)
         if oturum_engeli:
-            return _dur(oturum_engeli + " · sahibi kapandıysa: yh kos sonraki --zorla")
+            return _dur(oturum_engeli + _engel_eki(oturum_engeli))
         if m is None:
             return _dur("sırada hazır madde yok")
         neden = kapi(h, m, otomatik=True) or bekleme_nedeni(h, m, otomatik=True)
@@ -3368,6 +3374,59 @@ def yasiyor(pid: int) -> bool:
     return True
 
 
+def surec_dogumu(pid: int) -> float | None:
+    """Sürecin başlama zamanı (yalnız Windows; bilinmiyorsa None). Pid yeniden kullanılmış mı diye bakılır."""
+    if os.name != "nt" or pid <= 0:
+        return None
+    import ctypes
+    from ctypes import wintypes
+
+    k = ctypes.windll.kernel32
+    tut = k.OpenProcess(0x1000, False, pid)  # PROCESS_QUERY_LIMITED_INFORMATION
+    if not tut:
+        return None
+    try:
+        z = [wintypes.FILETIME() for _ in range(4)]
+        if not k.GetProcessTimes(tut, *(ctypes.byref(x) for x in z)):
+            return None
+        return float(((z[0].dwHighDateTime << 32) + z[0].dwLowDateTime) / 1e7 - 11644473600)
+    finally:
+        k.CloseHandle(tut)
+
+
+def _agac_oldur(pid: int) -> None:
+    with contextlib.suppress(OSError, subprocess.SubprocessError):
+        subprocess.run(["taskkill", "/F", "/T", "/PID", str(pid)], capture_output=True, timeout=30)
+
+
+TAKILI_PAY_SN = 1800  # işçi süresi (`[kos] oturum_sn`) dolduktan sonra sürücüye tanınan pay
+DOGUM_PAY_SN = 120
+
+
+def takili(ayar: Ayar, kayit: dict[str, Any], saat: Callable[[], float] = time.time,
+           dogum: Callable[[int], float | None] = surec_dogumu) -> str:
+    """Pid'i yaşayan sürücü gerçekten çalışıyor mu. `baska`: pid artık başka sürecin (sürücü ölmüş); `takildi`: canlı
+    kayıt işçi süresi + paydan uzun süredir yazılmadı, limit / duraklatma da yok; "" = çalışıyor. Sürecin kimliği
+    doğrulanamıyorsa "" (yanlış süreç kapatılmaz)."""
+    d = dogum(int(kayit.get("pid") or 0))
+    try:
+        basladi = datetime.fromisoformat(str(kayit.get("zaman"))).timestamp()
+    except ValueError:
+        return ""
+    if d is None:
+        return ""
+    if abs(d - basladi) > DOGUM_PAY_SN:
+        return "baska"
+    from . import duraklat
+
+    if duraklat.duraklatildi_mi(ayar):  # kişi duraklattı: sessizlik beklenir
+        return ""
+    v, simdi = canli_oku(ayar), saat()
+    a = v.get("asama")
+    son = max(basladi, float(v.get("guncelleme") or 0), float(a.get("bitis") or 0) if isinstance(a, dict) else 0.0)  # type: ignore[arg-type]
+    return "takildi" if simdi - son > int(ayar.ham.get("kos", {}).get("oturum_sn", 3600)) + TAKILI_PAY_SN else ""
+
+
 def devret(
     ayar: Ayar,
     azami: int = 100,
@@ -3375,18 +3434,28 @@ def devret(
     baslat: Callable[[list[str], Path], int] | None = None,
     canli: Callable[[int], bool] = yasiyor,
     kip: str = "gece",
+    dogum: Callable[[int], float | None] = surec_dogumu,
+    oldur: Callable[[int], None] = _agac_oldur,
 ) -> str:
     """K-0024: bağlam eşiğinde zincir durmaz; gece sürücüsü (`kos sur`) ayrı süreçte başlar. Aynı anda tek sürücü;
-    kayıttaki sürücü ölmüşse (çöktü, bilgisayar kapandı) `--zorla` gerekmez (MOT-KOS-20c)."""
+    kayıttaki sürücü ölmüşse (çöktü, bilgisayar kapandı) `--zorla` gerekmez (MOT-KOS-20c); takılmışsa da gerekmez:
+    eski süreç kapatılır, yenisi başlar."""
     from . import hazirla, olay
 
     olaylar = olay.oku(ayar.durum_dizini)
     son = next((o for o in reversed(olaylar) if o.get("olay") in ("kos_devret", "kos_sur_bitti")), None)
     if son and son.get("olay") == "kos_devret" and not zorla:
         pid = int(son.get("pid") or 0)
-        if canli(pid):
-            return f"ZATEN SÜRÜYOR pid {pid} · günlük {devret_gunlugu(ayar)} (yh kos durum; takıldıysa --zorla)"
-        olay.yaz(ayar.durum_dizini, "kos_sur_bitti", neden=f"ölü sürücü: pid {pid} yaşamıyor (devret yeniden başlattı)")
+        hal = takili(ayar, son, dogum=dogum) if canli(pid) else "yok"
+        if hal == "takildi":
+            oldur(pid)
+        if not hal or (hal == "takildi" and canli(pid)):
+            bek = olaylar[-1] if olaylar[-1].get("olay") == "kos_ekip_bekle" else {}
+            ek = f" · bekliyor: {str(bek.get('neden')).removeprefix('DUR ')}" if bek else ""
+            ek += " · takılmış, kapatılamadı" if hal else ""
+            return f"ZATEN SÜRÜYOR pid {pid} · günlük {devret_gunlugu(ayar)} (yh kos durum){ek}"
+        ne = "takılmıştı, kapatıldı" if hal == "takildi" else "yaşamıyor"
+        olay.yaz(ayar.durum_dizini, "kos_sur_bitti", neden=f"ölü sürücü: pid {pid} {ne} (devret yeniden başlattı)")
     # MOT-KOS-62d: sürücüden önce sorun + ders maddeleri, sonra sıra düzenle; MOT-KOS-113: hedef maddeler sınırda kalır
     azami, hazir = hazirla.sinirli_baslangic(ayar, azami)
     komut = ["-m", "yolharitasi", "--kok", str(ayar.kok), "kos", "sur", "--kip", kip, "--azami", str(azami)]
@@ -3421,7 +3490,7 @@ def bekci(
         return "BAŞLATMADI: son koşu gece kipi değil"
     if son.get("olay") == "kos_devret":
         pid = int(son.get("pid") or 0)
-        if canli(pid):
+        if canli(pid) and not takili(ayar, son):
             return f"SÜRÜYOR pid {pid}"
     else:
         neden = str(son.get("neden", ""))
@@ -3494,7 +3563,7 @@ EKIP_BEKLE_AZAMI_SN = 12 * 3600
 def ekip_bekler_mi(ayar: Ayar, p: str) -> bool:
     """Gece kipinde öbür makineyi beklemek doğru mu (kişi isteği 2026-12-06: iki makine aynı zinciri dönüşümlü sürer):
     seçim başka makinenin sahipliğine takıldı ya da hazır iş yok ama başka makine canlı bir işi tutuyor."""
-    if "başka makinede sahipli" in p:
+    if "başka makinede" in p:  # sahipli madde, sıra zinciri ya da bağımlılık
         return True
     if not p.startswith("DUR sırada hazır madde yok"):
         return False
@@ -3524,6 +3593,8 @@ def ekip_bekle(ayar: Ayar, p: str, uyku: Callable[[float], None]) -> None:
     if any("birleşti" in s for s in alinan):
         return
     olay.yaz(ayar.durum_dizini, "kos_ekip_bekle", neden=p[:200], sn=EKIP_BEKLE_SN)
+    if _surucu_mu(ayar):  # bekleyen sürücü takılmış sayılmasın
+        _canli_kaydet(ayar, canli_oku(ayar), time.time())
     uyku(EKIP_BEKLE_SN)
 
 

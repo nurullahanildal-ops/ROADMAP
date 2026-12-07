@@ -234,7 +234,7 @@ def _uzak_engel(
     maddeler = {x.id.lower(): x for x in h.maddeler.values()}
     zm, gerek = zincir(m), bagimlilar(h, m)
     for s in uzak:
-        if s.makine == biz:
+        if s.makine == biz or s.terk == "madde":
             continue
         x = maddeler.get(s.id)
         if s.id == m.id.lower():
@@ -245,6 +245,8 @@ def _uzak_engel(
             neden = f"{m.kod} başlatılamaz: {x.kod} ile aynı sıra zinciri ({zm.upper()}), zincir başka makinede"
         elif s.id in gerek:
             neden = f"{m.kod} başlatılamaz: {x.kod} işine bağlı, o iş başka makinede"
+        elif s.terk:  # öteki makinede koşu yok: aynı alan / dosya bu makineyi bekletmez
+            continue
         else:
             ortak = cakisma(m, x, ortak_dosyalar(ayar), paralel, tahmin)
             if not ortak:
