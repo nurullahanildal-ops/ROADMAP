@@ -100,11 +100,12 @@ kod: MOT-DZN
     - oncelik:: P2
     - dosyalar:: motor/yolharitasi/sorgu.py, motor/yolharitasi/cli.py, tests/test_sorgu_duzen.py
     - kanit:: test 56/56 (test_sorgu, test_sorgu_duzen, test_cli_esleme); önceki etkilenen koşu 1396 testte tek hata test_sorgu EYLEMLER beklentisiydi, giderildi; ruff ve mypy temiz; gerçek haritada duzen --tum taraması 91 açık bulgu, cevap uygulanmadı
-  - [ ] **5b** Belge [id:: mot-dzn-5b] [dependsOn:: mot-dzn-5a] ^mot-dzn-5b
+  - [x] **5b** Belge [id:: mot-dzn-5b] [dependsOn:: mot-dzn-5a] ^mot-dzn-5b
     - kaynak:: [[F-0063 Düzen her madde yerli yerinde (taşıma, sıra, gereklilik)]]
     - efor:: sonnet-low
     - oncelik:: P3
     - dosyalar:: docs/TASARIM.md, skills/yh/reference/sorgula.md, commands/
+    - kanit:: Düzen turu belgelendi: skills/yh/reference/sorgula.md, TASARIM §27, commands/yh-sorgula.md (koda göre) · test 328/328 OK · ruff temiz · CR 0
   - [ ] **5c** Gerçek deneme [id:: mot-dzn-5c] [dependsOn:: mot-dzn-5b] ^mot-dzn-5c
     - kaynak:: [[F-0063 Düzen her madde yerli yerinde (taşıma, sıra, gereklilik)]]
     - efor:: sonnet-medium

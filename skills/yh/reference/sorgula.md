@@ -4,7 +4,7 @@ Amaç: yanlış kararı, projeyi yanlış yönlendiren markdown'ı ve eksik soru
 
 | komut | iş | durum |
 |---|---|---|
-| `yh sorgula tara` | motor taraması, 11 geçiş (A–K), jeton harcamaz; A çelişen karar · B kod↔karar · C CLAUDE.md↔harita · D amaçsız madde · E test edilemez kabul · F yinelenen madde · G bayat bağ · H ters kilometre bağı · I denemesiz riskli karar · J TASARIM §3 ağacı / Durum satırı↔gerçek dizin · K çürüyen varsayıma dayanan karar / madde; en çok 50 bulgu + taşan sayısı | var |
+| `yh sorgula tara` | motor taraması, 11 geçiş (A–K), jeton harcamaz; A çelişen karar · B kod↔karar · C CLAUDE.md↔harita · D amaçsız madde · E test edilemez kabul · F yinelenen madde · G bayat bağ · H ters kilometre bağı · I denemesiz riskli karar · J TASARIM §3 ağacı / Durum satırı↔gerçek dizin · K çürüyen varsayıma dayanan karar / madde; ardından düzen geçişleri L–N (aşağıda); en çok 50 bulgu + taşan sayısı | var |
 | `yh sorgula yarim` | takma ad (K-0168; ana giriş `yh yarim mimari` → `backend` → `yapi`): yarım proje modu (1d): `yh yarim agac --uygula` (2d) yapılmışsa MOT-BAS-10'un 3 sorusu: mimari (10a) · backend (10b) · dosya yapısı (10c); bulgular `mercek: yarim`, kanıtsız düşer; ağaç yoksa çalışmaz |
 | `yh sorgula paket [--ajan]` | ≤ 4 KB anlam paketi; `--ajan` ile alt ajan istemi | var |
 | `yh sorgula bulgu [--dosya f] [--ikinci f]` | ajan çıktısını süz, kaydet; sıfır bulguda bir kez `YENİDEN BAK` | var |
@@ -19,6 +19,27 @@ Amaç: yanlış kararı, projeyi yanlış yönlendiren markdown'ı ve eksik soru
 - Mercekler: amaç ↔ karar, ön-ölüm, yük taşıyan varsayım. Alt ajan salt okur, yazmaz, soru sormaz.
 - Yük taşıyan seçim: projenin ADR / karar belgeleri girer (`adr/`, `decisions/`, `kararlar/` klasörü ya da `adr-001.md`; proje çapında yh kararı kadar puan). Durumu superseded / deprecated / rejected olan belge girmez. `hat:: yarim` adımları (yh'nin kendi iş adımı, projenin kararı değil) girmez.
 - Plan mode: inceleme salt okuma; yazım onaydan sonra.
+
+## Düzen turu: L / M / N (F-0063)
+
+`yh sorgula tara` içinde koşar; sayımda yalnız bulgu varsa görünür.
+
+| geçiş | bulgu (önem) | cevap | uygulanan |
+|---|---|---|---|
+| L yanlış yer | açık yaprağın başlık + `sade::` metni başka alanla belirgin daha çok eşleşiyor, ya da kendi alanı zayıfken başka bir motorun adı geçiyor (DÜŞÜK) | `tasi[:[proje:]ALAN]` | `yh tasi`; hedef yazılmazsa aday alan, aday motorsa `tasi:<proje>:<ALAN>` gerekir |
+| M sıra | iptal maddeye bağ (ORTA); numara sırasına ters bağ, ortak `dosyalar::` yolu olup bağsız maddeler (DÜŞÜK) | `sirala` | iptal bağ silinir; eksik bağ eklenir; beklenen madde dosyada öne alınır (kimlik değişmez) |
+| N gereklilik | kaynağı ve kilometre taşı olmayan, 30 gündür olayı olmayan açık yaprak (DÜŞÜK); aynı maddenin D bulgusunu kapsar | `havuz` | `onay:: havuz` |
+
+`öneri` cevabı da geçişin mekanik cevabını uygular. Önce iş yapılır, sonra `kisi` kaynaklı karar yazılır; iş yapılamazsa
+karar yok, bulgu açık kalır. Düzeltme maddesi açılmaz.
+
+### Taşıma: `yh tasi <ID> --hedef [proje:]ALAN [--sim]`
+
+- Madde ya da dal hedefte yeni kimlik alır; kaynakta `[-]` + `tasindi:: <proje>:<yeni kod>` yönlendirme satırı kalır,
+  eski numara yeniden kullanılmaz. Harita içi bağlar yeni kimliğe yazılır.
+- Başka proje yalnız `[[motor]]` listesindeki yh kurulu projedir. `--bagli kir` (öntanım): sınırı aşan bağ
+  `ikinci:<proje>:<kod>` olur; `--bagli birlikte`: sınırı aşan bağ varsa ret.
+- `yh dogrula` hatası artarsa notlar eski haline döner. `--sim` yazmaz.
 
 ## Tetikleme (MOT-SRG-1f)
 

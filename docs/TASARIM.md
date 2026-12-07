@@ -1501,6 +1501,9 @@ aşarsa `yh kos kaydet` sonuna UYARI satırı yazar ve olaya `tavan` alanını k
   Etki (KRİTİK 4 … DÜŞÜK 1) × Belirsizlik (motor 1, yarım 2, ajan 3; bulgu `belirsizlik` taşırsa o) puanıyla sıralanır, en çok 5 soru, önerili seçenekle
   (`_durum/sorgu.json` `sorular`). Bulgu no `S-<6 hane>` kararlıdır. Karar kişinindir: `--cevap` olmadan karar yazılmaz; cevap `kisi` kaynaklı karar
   olur (eski karar anılırsa `yerine K-…`), `koru` / `atla` dışında düzeltme maddesi `bulundu::` bağıyla açılır.
+- **Düzen turu (F-0063, `sorgu_tara.py`, `tasi.py`):** `tara` A–K'den sonra L (yanlış yer), M (sıra), N (gereklilik) geçişlerini
+  koşar. Cevapları `tasi[:[proje:]ALAN]` / `sirala` / `havuz` mekanik uygulanır, düzeltme maddesi açılmaz. Taşıma
+  (`yh tasi`) yeni kimlik verir, kaynakta `tasindi::` yönlendirmesi bırakır (K-0289). Ayrıntı `reference/sorgula.md`.
 - **Varsayım kaydı (F-0047, `varsayim.py`):** `_durum/varsayimlar.json`; varsayım merceği bulgusu kayda düşer (tekil), çürüyen
   varsayımın dayananı K geçişi bulgusu olur (MOT-SRG-11b).
 - **Tetikleme / yarım proje modu:** MOT-SRG-1d (var), 1f (var: açık KRİTİK bulgu `yh kos sonraki`yi `DUR sorgu` ile tutar, `kos.py` `sorgu.kritik_metni`; kapanış engeli `yh hat kapanis`).

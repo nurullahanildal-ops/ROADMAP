@@ -11,4 +11,5 @@ argument-hint: "[boş = tara + incele | durum]"
 2. `yh sorgula paket --ajan`: ≤ 4 KB paket ve istem. Alt ajan (bilgi asimetrisi için) yalnız bu istemle bakar; çıktısı JSON liste.
 3. `yh sorgula bulgu --dosya <ajan çıktısı>`: kanıtsız bulgu düşer. `YENİDEN BAK` çıktısı varsa bir kez daha incele (`--ikinci`).
 4. `yh sorgula uygula`: mekanik bulgu yamalanır, anlam bulgusu en çok 5 soru olur (süzgeçten, önerili seçenek).
+   Düzen bulgusu (L yanlış yer / M sıra / N gereklilik) cevabı `tasi[:[proje:]ALAN]` / `sirala` / `havuz` mekanik uygulanır.
 5. Kişiye kısa: bulgu sayısı (önem başına), sorulanlar, yamalananlar. KRİTİK açıksa söyle.
