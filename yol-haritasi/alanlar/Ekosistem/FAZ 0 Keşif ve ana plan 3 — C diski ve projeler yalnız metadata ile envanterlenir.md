@@ -20,3 +20,9 @@ kilometre: "[[FAZ 0 Keşif ve ana plan]]"
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
   - kanit:: test 10/10 tests/test_gitea_dump.py · önlem 56b8dbf8 ile kodda: araclar/gitea/dump.ps1 yedekte Gitea'yı durdurur, finally'de geri başlatır; test_dump_sirasinda_gitea_durur_ve_geri_baslar bunu denetler; bu maddede yeni kod yok
+- [ ] **22** Önlem: Projeler arası taşıma fikir bağlı maddede geri alınıyor [id:: eko-ksf-22] ^eko-ksf-22
+  - oncelik:: P1
+  - ders:: Projeler arası taşıma fikir bağlı maddede geri alınıyor
+  - kaynak:: ders Projeler arası taşıma fikir bağlı maddede geri alınıyor
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium

@@ -244,9 +244,10 @@ ayrı bir bayrak istemez, sürücü ayarı kendisi okur. N > 1 iken sürücü N 
 
 ## Uzak makine (F-0060, MOT-KOS-102–105)
 
-Kapalı varsayılan. Açmak: kişinin `~/.yolharitasi/makineler.toml` dosyasında `[[makine]]` (ad, ssh, kok, cikti, yuva,
-yetenek, hesap, `[makine.yuk]`), projede `[kos] makineler`. Komut: `yh uzak <makine> -- <komut>` (HEAD `yh/uzak/<ad>` dalına,
+Kapalı varsayılan. Açmak: kişinin `~/.yolharitasi/makineler.toml` dosyasında `[[makine]]` (ad, ssh, kok, cikti,
+yetenek, python, `[makine.yuk]`), projede `[kos] makineler`. Komut: `yh uzak <makine> -- <komut>` (HEAD `yh/uzak/<ad>` dalına,
 uzakta ayrı iş ağacı, günlük `<çıktı>/<ad>.log`). Gizli bilgi bulunursa itilmez, kişiye sorulur (`--gizli-izin`).
+Uzakta ajan koşmaz (ikinci makinede ajan işi ekip kipi, K-0321).
 Yalnız anahtarla SSH (`BatchMode`), uzak kabuk PowerShell (`-EncodedCommand`). Harita, kayıt ve hafıza yalnız ana makinede;
 uzağa yalnız kod gider, sonuç geri döner. Ayrıntı: TASARIM §30.
 
@@ -276,6 +277,21 @@ Testi olmayan Python modülüne dokunan düzeltme maddesi (kırık, `bulundu::`,
 ile iki alt maddeye ayrılır: önce davranış testi, sonra ona `dependsOn` bağlı düzeltme. Davranış testi turunda işçi yalnız
 test yazar; test düzeltmeden önceki kodda geçer, kaynak kod değişmez. Başlanmış (`[/]`) madde ve tanınmayan test komutu
 (unittest discover / pytest değil) bölünmez.
+
+## Büyük iş kapanış denetimi (MOT-DVR-19a)
+
+`yh bitti`, maddenin ya da bir üstünün `boyut::`u L / XL ise doğrulama komutlarından sonra, kapatmadan önce diff'i salt
+okuma denetçiye (`claude -p`, `yh-denetci` ajanı, yalnız Read / Grep / Glob) verir. İncelenen: commit'lenmemiş fark
+(`dosyalar::` yolları, yoksa bütün ağaç; yeni dosyalar dahil, harita kasası hariç), ilk 60 000 karakter istemde, kalanı
+denetçi dosyadan okur. Fark yoksa (ör. önce commit edildi) denetim atlanır (`denetim_atlandi`).
+
+- **Madde açık kalır:** güveni ≥ 80 (ya da güven alanı olmayan) ve `dosya:satır` kanıtı dosyada duran bulgu varsa; `borc`
+  türünde `<KOD> kapanis-denetimi` sorunu açılır. Düzelt, yeniden `yh bitti`; temiz geçiş sorunu kapatır.
+- **Denetçi sonuç vermezse** (zaman aşımı, `claude` yok, JSON liste yok) madde yine kapanmaz.
+- **Ayarlar (`[kos]`):** `kapanis_denetimi` (öntanım `true`; `false` kapatır), `denetim_model` (`sonnet`),
+  `denetim_sn` (540).
+- **Süre:** `yh bitti` denetçiyi bekler, en çok `denetim_sn`. Komutu çağıran aracın zaman aşımı bundan uzun olmalı
+  (Bash aracında 600 000 ms). Gerçek denetçi koşusunun süresi henüz ölçülmedi.
 
 ## Alt ajan sözleşmesi
 

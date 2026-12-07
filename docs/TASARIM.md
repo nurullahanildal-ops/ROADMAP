@@ -262,6 +262,9 @@ yalnız sahibi kapanınca (`SessionEnd` kancası `oturum_kapandi` yazdı ya da `
 4. Büyük ya da riskli yaprakta (`boyut:: L`, `kisi`, korunan yol) önce uygulama planını maddeye yazar. Bu plan süzgeçten geçer:
    otonom kapsamdaysa iş sürer, değilse soru olur.
 5. İşi yapar, `yh bitti <ID> --kanit "…"` der. Doğrulama komutu çalışır; geçmezse madde kapanmaz.
+   Büyük iş (kendisi ya da üstü `boyut:: L` / `XL`) ayrıca salt okuma denetçiden geçer (MOT-DVR-19a): kanıtlı, güveni
+   ≥ 80 bulgu varsa ya da denetçi sonuç vermezse kapanmaz. Ayar: `[kos] kapanis_denetimi` (öntanım açık),
+   `denetim_model` (`sonnet`), `denetim_sn` (540; `yh bitti` en çok bu kadar bekler). Ayrıntı: `skills/yh/reference/kos.md`.
 6. Bağlam ve alan izin veriyorsa aynı alanda sıradaki yaprağa geçer.
 7. Sonunda `yh devir` kartını cevaba koyar (§9).
 
