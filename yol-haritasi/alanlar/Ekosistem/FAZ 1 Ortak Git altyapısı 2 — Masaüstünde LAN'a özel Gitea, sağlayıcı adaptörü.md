@@ -29,7 +29,7 @@ kilometre: "[[FAZ 1 Ortak Git altyapısı]]"
   - oncelik:: P3
   - kanit:: test 132/132 (paket listesi + saglayici/ekip_kos kullanan testler) · dosya: motor/yolharitasi/saglayici.py · motor/yolharitasi/ekip_kos.py · tests/test_saglayici.py · ruff/mypy temiz · gerçek gh/Gitea sunucusu denenmedi (sahte sunucu ve mock)
   - bulunan:: 2/2
-- [/] **13** Gerçek Gitea'da ref yarışı ve PR denemesi [id:: eko-git-13] ^eko-git-13
+- [x] **13** Gerçek Gitea'da ref yarışı ve PR denemesi [id:: eko-git-13] ^eko-git-13
   - efor:: sonnet-medium
   - dosyalar:: docs/TASARIM.md
   - sade:: Kurulu Gitea'da iki makineyle sahiplik yarışı ve PR açma denenir
@@ -41,6 +41,7 @@ kilometre: "[[FAZ 1 Ortak Git altyapısı]]"
   - secenek:: Gerçek deneme şimdilik yapılmasın, sahte sunucu testleri yeterli
   - oneri:: Kurulum yardımıyla birlikte elle oturumda yapalım (kurulum onayı o oturumda)
   - karar:: K-0364
+  - kanit:: ölçüm gerçek Gitea 1.22.6 (masaüstü 10.77.0.1): aynı makinede 2 klon 20 eşzamanlı tur tek kazanan (11/9), 0 çift, 0 hata; masaüstü HTTP + laptop SSH iki makine 3 koşu 60 madde: her maddede tek sahip, uzak ref kazananla aynı, 0 hata, kayan gecikmeli koşuda kesişme 4-5. tur (masaüstü 5, laptop 10); birak: sahip olmayan SahipVar, sahibi siler; PR: pr_ac açtı #1, ikinci çağrı aynı PR, acik_prler doğru · commit 38376d14 (duvar düzeltmesi) · yeni işler EKO-GIT-16/17/18
 - [x] **14** Ekip PR testleri sağlayıcıya göre güncellenir, ekip_kos geçici adları kalkar [id:: eko-git-14] ^eko-git-14
   - efor:: sonnet-medium
   - dosyalar:: tests/test_ekip_kos.py,motor/yolharitasi/ekip_kos.py
@@ -57,3 +58,28 @@ kilometre: "[[FAZ 1 Ortak Git altyapısı]]"
   - bulundu:: eko-git-12
   - oncelik:: P3
   - kanit:: test 32/32 tests/test_saglayici.py (önce 30; YH_KOS_SURUCU açık ve kapalı) · dosya: tests/test_saglayici.py · ruff/mypy temiz
+- [ ] **16** Gitea servisi Uygulama Denetimi'ne takılıyor: kalıcı açılış yolu [id:: eko-git-16] ^eko-git-16
+  - kabul:: sc.exe start 4551 verdi, gitea.exe elle web komutuyla çalışıyor; güvenlik ayarı değişmez; başlatıcı PATH'e Git bash'i ekler (SCRIPT_TYPE uyarısı), ilk kurulumda gitea migrate koşar; yeniden açılışta /api/v1/version 200
+  - efor:: sonnet-medium
+  - oncelik:: P1
+  - kisi:: el
+  - dosyalar:: araclar/gitea/kur.ps1
+  - sade:: Gitea servis olarak açılmıyor; bilgisayar açılınca kendiliğinden başlaması sağlanır
+  - kuyruk:: sonra
+  - bulundu:: eko-git-13
+- [ ] **17** kur.ps1 app.ini: SSH kullanıcısı git, adres LAN IP [id:: eko-git-17] ^eko-git-17
+  - kabul:: BUILTIN_SSH_SERVER_USER = git; DOMAIN/SSH_DOMAIN/ROOT_URL 10.77.0.1; ssh://git@10.77.0.1:2222/... ile klon geçer (bugün kullanıcı adı bu makinenin Windows hesabı, adres localhost)
+  - efor:: sonnet-low
+  - oncelik:: P2
+  - dosyalar:: araclar/gitea/kur.ps1,tests/test_gitea_kur.py
+  - sade:: Laptop'un Gitea'ya bağlanırken yazdığı kullanıcı adı ve adres düzeltilir
+  - kuyruk:: sonra
+  - bulundu:: eko-git-13
+- [ ] **18** Gitea'ya git itmesinin kimlik yolu laptop katılımına yazılır [id:: eko-git-18] ^eko-git-18
+  - kabul:: katılım adımlarında: laptop SSH anahtarı üretir, Gitea hesabına eklenir, uzak ssh://git@10.77.0.1:2222; GITEA_TOKEN yalnız PR API için (git itmesi bu anahtarı kullanmaz)
+  - efor:: sonnet-low
+  - oncelik:: P2
+  - dosyalar:: docs/TASARIM.md
+  - sade:: Laptop'un Gitea'ya kendini nasıl tanıtacağı katılım adımlarına eklenir
+  - kuyruk:: sonra
+  - bulundu:: eko-git-13

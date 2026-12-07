@@ -1,7 +1,7 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %89 (965 / 1074 yaprak) · güncellendi 2026-12-07T10:57:28+03:00
+yol-haritasi · %89 (965 / 1077 yaprak) · güncellendi 2026-12-07T11:16:22+03:00
 
 ▶ **[[FAZ 1 Ortak Git altyapısı 2 — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-13|EKO-GIT-13]]** Gerçek Gitea'da ref yarışı ve PR denemesi · yapılıyor
   Ekosistem › FAZ 1 Ortak Git altyapısı (2. parça) › 13
@@ -18,6 +18,10 @@ yol-haritasi · %89 (965 / 1074 yaprak) · güncellendi 2026-12-07T10:57:28+03:0
 8. [[Verim ve güvence 6 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-21d|MOT-VRM-21d]] Linux: kur_kullanici hesap 'eski' sayımı
 9. [[Düzen — her madde yerli yerinde#^mot-dzn-2c|MOT-DZN-2c]] Motor ekleme ön koşulu
 10. [[Plan yürütücü 23 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-119c|MOT-KOS-119c]] Gerçek laptopta tek uzak tam takım denemesi (ana oturum, ssh)
+
+## Kişi onayı bekliyor (kapı)
+
+- [[FAZ 1 Ortak Git altyapısı 2 — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-16|EKO-GIT-16]] Gitea servisi Uygulama Denetimi'ne takılıyor: kalıcı açılış yolu · kapı: kişi (el)
 
 ## Engelli
 
