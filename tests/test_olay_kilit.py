@@ -5,7 +5,6 @@ from __future__ import annotations
 import contextlib
 import tempfile
 import threading
-import time
 import unittest
 from pathlib import Path
 
@@ -32,10 +31,8 @@ class GercekOkuyucuTest(unittest.TestCase):
                 k.__exit__(None, None, None)
             finally:
                 okuyucu.close()
-            t0 = time.monotonic()
-            with Kilit(Path(d), bekle=2):
+            with Kilit(Path(d), bekle=2):  # alamazsa `bekle` dolunca YhHata verir: ayrıca süre sınırı gerekmez
                 pass
-            self.assertLess(time.monotonic() - t0, 2)
 
     def test_eszamanli_yazicilar_ve_okuyucular(self) -> None:
         with tempfile.TemporaryDirectory() as d:

@@ -3,16 +3,12 @@
 from __future__ import annotations
 
 import json
-import os
 import time
 
 from tests.ornek import KasaTesti, yavas
 from yolharitasi import haritaveri, islem
 from yolharitasi.ayar import yukle
 from yolharitasi.harita import Harita
-
-# Paylaşımlı CI makinesi (GitHub Actions CI=true) yavaş ve oynak: süre sınırı orada 3 kat; yerelde 2 s.
-SURE_SINIRI = 6.0 if os.environ.get("CI") else 2.0
 
 
 class AyrintiTesti(KasaTesti):
@@ -43,11 +39,13 @@ class OlcekTesti(KasaTesti):
         yol = self.kok / "yol-haritasi" / "alanlar" / "UI" / "Büyük.md"
         yol.write_text("\n".join(satirlar) + "\n", encoding="utf-8", newline="\n")
         ayar = yukle(self.kok)
+        t = time.perf_counter()
         h = Harita.yukle(ayar)
+        taban = time.perf_counter() - t  # aynı makinede aynı kasayı okuma süresi: sınır buna bağıl
         t = time.perf_counter()
         v = haritaveri.veri(ayar, h)
         sure = time.perf_counter() - t
         boyut = len(json.dumps(v, ensure_ascii=False, indent=1).encode("utf-8"))
         self.assertGreaterEqual(len(v["ayrinti"]), 2000)
         self.assertLessEqual(boyut, 2 * 1024 * 1024, boyut)
-        self.assertLessEqual(sure, SURE_SINIRI, sure)
+        self.assertLessEqual(sure, taban * 50 + 2.0, (taban, sure))
