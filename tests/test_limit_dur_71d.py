@@ -29,11 +29,44 @@ class LimitDurTesti(_Taban):
         self.kaydet("uyku", "-")
         self.saat_t += sn
 
+    def limit_doldur(self) -> None:
+        kos.limit_yaz(self.a, {"five_hour": {"utilization": 100.0, "resetsAt": self.saat_t + 1000}}, self.saat_t)
+
+    def olay_bekle(self, olay: str, haric: str, sure: float = 60.0) -> None:
+        """Sabit uyku yerine (MOT-KOS-119c: laptop tam takımında yük altında öbür yuva 0,3 sn'de başlamadı):
+        `haric` dışındaki bir işin `olay` kaydı düşene dek bekler."""
+        son = time.monotonic() + sure
+        while time.monotonic() < son:
+            with self.kilit:
+                if any(e == olay and k != haric for e, k in self.olaylar):
+                    return
+            time.sleep(0.02)
+        raise AssertionError(f"{sure} sn içinde `{olay}` yok: {self.olaylar}")
+
+    def tetik_fn(self, tetik):  # type: ignore[no-untyped-def]
+        """x işi öbür yuva başlayınca `tetik`i (limit / dur) çeker; öbür iş tetik çekilene dek yürür (eldeki iş)."""
+
+        def is_fn(a: Ayar, m: object) -> None:
+            kod = m.kod  # type: ignore[attr-defined]
+            if m.alanlar["dosyalar"][0].startswith("motor/zz_a"):  # type: ignore[attr-defined]
+                self.olay_bekle("basla", kod)  # öbür yuva da başlasın
+                tetik()
+                self.kaydet("tetik", kod)
+            else:
+                self.olay_bekle("tetik", kod)  # tetik çekildiğinde hâlâ yürüyor
+            time.sleep(0.1)
+
+        return is_fn
+
     def yurut(self, is_fn, bekle: bool = False, kip: str = "gece") -> str:  # type: ignore[no-untyped-def]
         def calistir(a: Ayar, istem: str, mdl: str, efr: str, k: int) -> tuple[int, str]:
             m = next(x for x in self.harita().maddeler.values() if f"PAKET {x.kod} " in istem or f"PAKET {x.kod}\n" in istem)
             self.kaydet("basla", m.kod)
-            is_fn(a, m)
+            try:
+                is_fn(a, m)
+            except BaseException as e:  # düşen yuvanın nedeni test iletisinde görünsün
+                self.kaydet("hata", f"{m.kod}: {e!r}"[:300])
+                raise
             dosya = m.alanlar["dosyalar"][0].split(",")[0].strip()
             (a.kod_kok / dosya).parent.mkdir(parents=True, exist_ok=True)
             with (a.kod_kok / dosya).open("a", encoding="utf-8") as f:
@@ -54,18 +87,11 @@ class LimitDurTesti(_Taban):
         x = self.ekle("motor/zz_a.py")
         y = self.ekle("motor/zz_b.py")
         z = self.ekle("motor/zz_c.py")
-        kx, ky, kz = (self.harita().madde(i).kod for i in (x, y, z))
+        _, ky, kz = (self.harita().madde(i).kod for i in (x, y, z))
 
-        def is_fn(a: Ayar, m: object) -> None:
-            if m.kod == kx:  # type: ignore[attr-defined]
-                time.sleep(0.3)  # öbür yuva da başlasın
-                kos.limit_yaz(self.a, {"five_hour": {"utilization": 100.0, "resetsAt": self.saat_t + 1000}}, self.saat_t)
-            else:
-                time.sleep(0.9)  # limit yazıldığında hâlâ yürüyor
-
-        son = self.yurut(is_fn, bekle=True)
+        son = self.yurut(self.tetik_fn(self.limit_doldur), bekle=True)
         h = self.harita()
-        self.assertEqual([h.madde(i).kutu for i in (x, y, z)], ["x", "x", "x"], son)
+        self.assertEqual([h.madde(i).kutu for i in (x, y, z)], ["x", "x", "x"], (son, self.olaylar))
         o = self.olaylar
         self.assertLess(o.index(("bitti", ky)), o.index(("uyku", "-")))  # eldeki iş bitti, sonra bekleme
         self.assertLess(o.index(("uyku", "-")), o.index(("basla", kz)))  # üçüncü iş ancak sıfırlanınca açıldı
@@ -78,17 +104,10 @@ class LimitDurTesti(_Taban):
         y = self.ekle("motor/zz_b.py")
         z = self.ekle("motor/zz_c.py")
 
-        def is_fn(a: Ayar, m: object) -> None:
-            if m.alanlar["dosyalar"][0].startswith("motor/zz_a"):  # type: ignore[attr-defined]
-                time.sleep(0.3)
-                kos.limit_yaz(self.a, {"five_hour": {"utilization": 100.0, "resetsAt": self.saat_t + 1000}}, self.saat_t)
-            else:
-                time.sleep(0.9)
-
-        son = self.yurut(is_fn, kip="kos")
+        son = self.yurut(self.tetik_fn(self.limit_doldur), kip="kos")
         self.assertTrue(son.startswith("DUR limit"), son)
         h = self.harita()
-        self.assertEqual([h.madde(i).kutu for i in (x, y)], ["x", "x"])
+        self.assertEqual([h.madde(i).kutu for i in (x, y)], ["x", "x"], (son, self.olaylar))
         self.assertNotEqual(h.madde(z).kutu, "x")
         self.assertEqual(self.uykular, [])
         self.assertEqual(yuva.liste(self.a), [])
@@ -99,16 +118,10 @@ class LimitDurTesti(_Taban):
         z = self.ekle("motor/zz_c.py")
         t = self.ekle("motor/zz_d.py")
 
-        def is_fn(a: Ayar, m: object) -> None:
-            if m.alanlar["dosyalar"][0].startswith("motor/zz_a"):  # type: ignore[attr-defined]
-                time.sleep(0.2)
-                kos.dur_iste(self.a)  # `yh kos dur`: öbür yuva hâlâ yürürken
-            time.sleep(0.6)
-
-        son = self.yurut(is_fn, kip="kos")
+        son = self.yurut(self.tetik_fn(lambda: kos.dur_iste(self.a)), kip="kos")  # `yh kos dur`: öbür yuva yürürken
         self.assertTrue(son.startswith("DUR dur isteği"), son)
         h = self.harita()
-        self.assertEqual([h.madde(i).kutu for i in (x, y)], ["x", "x"])  # yürüyenler bitti
+        self.assertEqual([h.madde(i).kutu for i in (x, y)], ["x", "x"], (son, self.olaylar))  # yürüyenler bitti
         self.assertNotIn("x", [h.madde(i).kutu for i in (z, t)])  # yeni iş açılmadı
         self.assertEqual(sum(1 for e, _ in self.olaylar if e == "basla"), 2)
 
@@ -118,20 +131,17 @@ class LimitDurTesti(_Taban):
         z = self.ekle("motor/zz_c.py")
         kok = str(self.a.kok)
 
-        def is_fn(a: Ayar, m: object) -> None:
-            if m.alanlar["dosyalar"][0].startswith("motor/zz_a"):  # type: ignore[attr-defined]
-                time.sleep(0.2)
-                with mock.patch.dict(os.environ, {}, clear=False):
-                    os.environ.pop("YH_KOS_SURUCU", None)
-                    os.environ.pop("CLAUDE_CODE_SESSION_ID", None)
-                    cikti = kanca.istek({"cwd": kok, "prompt": "dur bakalım"})  # kişi yazdı
-                self.assertIn("dur isteği", str(cikti))
-            time.sleep(0.6)
+        def kisi_yazdi() -> None:
+            with mock.patch.dict(os.environ, {}, clear=False):
+                os.environ.pop("YH_KOS_SURUCU", None)
+                os.environ.pop("CLAUDE_CODE_SESSION_ID", None)
+                cikti = kanca.istek({"cwd": kok, "prompt": "dur bakalım"})
+            self.assertIn("dur isteği", str(cikti))
 
-        son = self.yurut(is_fn, kip="kos")
+        son = self.yurut(self.tetik_fn(kisi_yazdi), kip="kos")
         self.assertTrue(son.startswith("DUR dur isteği"), (son, self.olaylar))
         h = self.harita()
-        self.assertEqual([h.madde(i).kutu for i in (x, y)], ["x", "x"])
+        self.assertEqual([h.madde(i).kutu for i in (x, y)], ["x", "x"], (son, self.olaylar))
         self.assertNotEqual(h.madde(z).kutu, "x")
 
     def test_yuva_oturumunun_istemi_dur_istegi_yazmaz(self) -> None:

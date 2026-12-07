@@ -9,15 +9,15 @@ hiç okunmaz (kapalıyken davranış bit bit aynı). Motor deposunda kişiye öz
     ssh = "kullanici@ana-bilgisayar"  # zorunlu: `ssh` hedefi (yalnız anahtar)
     kok = "D:/proje"              # zorunlu: uzakta proje kopyası kökü
     cikti = "D:/cikti"            # uzak çıktı / log klasörü (öntanım: yok)
-    yuva = 1                      # uzakta en çok kaç yuva (öntanım 1)
     yetenek = ["gpu", "blender"]  # `makine::` / `gerek::` eşleşmesi için
-    hesap = "ikinci"              # Claude hesabı adı (`[kos] hesaplar`); boş: yerelle aynı
     python = "py -3.14"           # uzakta Python komutu (öntanım "py -3"); uzak tam takım bununla koşar
     [makine.yuk]                  # yük koruması eşikleri (hepsi isteğe bağlı)
     surec = ["blender.exe"]       # bu süreçler koşarken iş gitmez
     gpu_sicaklik = 80             # °C üstünde iş gitmez
     pil_alti = 20                 # % altında iş gitmez
     # gizli_izin = true           # kişinin kalıcı onayı: gizli bilgi kapısı bu makineye karşı geçilir (öntanım false)
+
+Uzakta ajan koşmaz (K-0321). Eski dosyalardaki `yuva` / `hesap` hata vermez, hiçbir yerde kullanılmaz.
 """
 
 from __future__ import annotations
@@ -51,9 +51,9 @@ class Makine:
     ssh: str
     kok: str
     cikti: str = ""
-    yuva: int = 1  # 0: ajan yuvası yok, makine yalnız `yh uzak` (test / komut) için açık
+    yuva: int = 1  # eski alan (K-0321): okunur, kullanılmaz
     yetenek: tuple[str, ...] = ()
-    hesap: str = ""
+    hesap: str = ""  # eski alan (K-0321): okunur, kullanılmaz
     yuk: YukEsigi = field(default_factory=YukEsigi)
     gizli_izin: bool = False  # kişinin kalıcı onayı: gizli bilgi kapısı bu makineye karşı geçilir (105e, K-0273)
     python: str = "py -3"  # uzakta Python komutu (MOT-KOS-119)
