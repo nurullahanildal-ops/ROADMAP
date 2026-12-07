@@ -52,7 +52,7 @@ class TestGiteaKurBetik(unittest.TestCase):
             betik = pathlib.Path(gecici) / 'sina.ps1'
             betik.write_text(kod, encoding='utf-8-sig')
             sonuc = subprocess.run(['powershell', '-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass',
-                                    '-File', str(betik)], capture_output=True, text=True, errors='replace',
+                                    '-File', str(betik)], capture_output=True, text=True, encoding='utf-8', errors='replace',
                                    timeout=60, check=True)
         self.assertEqual(sonuc.stdout.splitlines(), [
             '192.0.2.10', 'D:\\servis\\gitea', '<laptop_ip>', 'ret', 'ret', 'ret', 'ret', 'ret', 'ayar yok'])
