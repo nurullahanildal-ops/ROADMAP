@@ -42,7 +42,7 @@ kilometre: "[[FAZ 1 Ortak Git altyapısı]]"
   - oneri:: Kurulum yardımıyla birlikte elle oturumda yapalım (kurulum onayı o oturumda)
   - karar:: K-0364
   - kanit:: ölçüm gerçek Gitea 1.22.6 (masaüstü 10.77.0.1): aynı makinede 2 klon 20 eşzamanlı tur tek kazanan (11/9), 0 çift, 0 hata; masaüstü HTTP + laptop SSH iki makine 3 koşu 60 madde: her maddede tek sahip, uzak ref kazananla aynı, 0 hata, kayan gecikmeli koşuda kesişme 4-5. tur (masaüstü 5, laptop 10); birak: sahip olmayan SahipVar, sahibi siler; PR: pr_ac açtı #1, ikinci çağrı aynı PR, acik_prler doğru · commit 38376d14 (duvar düzeltmesi) · yeni işler EKO-GIT-16/17/18
-  - bulunan:: 0/3
+  - bulunan:: 1/3
 - [x] **14** Ekip PR testleri sağlayıcıya göre güncellenir, ekip_kos geçici adları kalkar [id:: eko-git-14] ^eko-git-14
   - efor:: sonnet-medium
   - dosyalar:: tests/test_ekip_kos.py,motor/yolharitasi/ekip_kos.py
@@ -59,7 +59,7 @@ kilometre: "[[FAZ 1 Ortak Git altyapısı]]"
   - bulundu:: eko-git-12
   - oncelik:: P3
   - kanit:: test 32/32 tests/test_saglayici.py (önce 30; YH_KOS_SURUCU açık ve kapalı) · dosya: tests/test_saglayici.py · ruff/mypy temiz
-- [ ] **16** Gitea servisi Uygulama Denetimi'ne takılıyor: kalıcı açılış yolu [id:: eko-git-16] ^eko-git-16
+- [x] **16** Gitea servisi Uygulama Denetimi'ne takılıyor: kalıcı açılış yolu [id:: eko-git-16] ^eko-git-16
   - kabul:: sc.exe start 4551 verdi, gitea.exe elle web komutuyla çalışıyor; güvenlik ayarı değişmez; başlatıcı PATH'e Git bash'i ekler (SCRIPT_TYPE uyarısı), ilk kurulumda gitea migrate koşar; yeniden açılışta /api/v1/version 200
   - efor:: sonnet-medium
   - oncelik:: P1
@@ -68,12 +68,15 @@ kilometre: "[[FAZ 1 Ortak Git altyapısı]]"
   - sade:: Gitea servis olarak açılmıyor; bilgisayar açılınca kendiliğinden başlaması sağlanır
   - kuyruk:: sonra
   - bulundu:: eko-git-13
-  - soru:: EKO-GIT-16: yönetici PowerShell'de kur.ps1 -Kur -YalnizBaslatici koşup, elle açık gitea'yı kapatıp yeniden başlattıktan sonra http://localhost:3000/api/v1/version 200 döndü mü?
-  - secenek:: 200 döndü, gitea görevle açıldı
-  - secenek:: Görev de 4551 / hata verdi (baslat.log ekli)
-  - secenek:: Henüz koşmadım, sonra
-  - oneri:: 200 döndü, gitea görevle açıldı
-  - karar:: K-0366
+  - soru:: Panele 'gitea yeniden başlatmada güvenlik duvarına takıldı' yazdın. Ölçümde bu bilgisayarda Gitea açılıştan 32 sn sonra kendiliğinden başlamış ve cevap veriyor (200); Gitea için engel kaydı yok. Takılan neydi?
+  - karar:: K-0367
+  - onay:: kişi 2026-12-07 panelden: gitea yeniden başlatmada güvenlik duvarına takıldı
+  - secenek:: Sorun kalmadı, Gitea açılıyor: maddeyi kapat
+  - secenek:: Laptoptan 10.77.0.1:3000 açılmıyor
+  - secenek:: Açılışta ekrana engel uyarısı çıktı (uyarıdaki dosya adını yazacağım)
+  - oneri:: Sorun kalmadı, Gitea açılıyor: maddeyi kapat
+  - kanit:: commit ef3a9ee9 · test 23/23 test_gitea_kur · ruff/mypy temiz · ölçüm 2026-12-07: açılış 12:10:16, görev 12:10:39, gitea 12:10:48, api 200 (localhost ve 10.77.0.1) · kişi K-0366: 200 döndü, K-0367: sorun kalmadı, kapat
+  - bulunan:: 0/2
 - [ ] **17** kur.ps1 app.ini: SSH kullanıcısı git, adres LAN IP [id:: eko-git-17] ^eko-git-17
   - kabul:: BUILTIN_SSH_SERVER_USER = git; DOMAIN/SSH_DOMAIN/ROOT_URL 10.77.0.1; ssh://git@10.77.0.1:2222/... ile klon geçer (bugün kullanıcı adı bu makinenin Windows hesabı, adres localhost)
   - efor:: sonnet-low

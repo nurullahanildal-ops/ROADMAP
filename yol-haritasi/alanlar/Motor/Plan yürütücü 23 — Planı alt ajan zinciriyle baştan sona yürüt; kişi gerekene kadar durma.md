@@ -52,3 +52,10 @@ kod: MOT-KOS
   - kuyruk:: sonra
   - bulundu:: eko-git-10
   - oncelik:: P3
+- [ ] **125** Sorun bildiren panel cevabı (takıldı, hata verdi) onay sayılmasın [id:: mot-kos-125] ^mot-kos-125
+  - efor:: sonnet-medium
+  - dosyalar:: motor/yolharitasi/sira.py,tests/test_sira.py
+  - sade:: Kişi panele bir şeyin takıldığını yazınca bu onay gibi sayılmaz
+  - kuyruk:: sonra
+  - bulundu:: eko-git-16
+  - oncelik:: P3
