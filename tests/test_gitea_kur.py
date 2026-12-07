@@ -110,7 +110,8 @@ class TestGiteaKurBetik(unittest.TestCase):
             "'[security]','SECRET_KEY = ornek','DOMAIN = kalir') "
             "([ordered]@{BUILTIN_SSH_SERVER_USER='git'; DOMAIN='10.77.0.1'})")
         sonuc = subprocess.run(['powershell', '-NoProfile', '-NonInteractive', '-Command', kod],
-                               capture_output=True, text=True, timeout=60, check=True)
+                               capture_output=True, text=True, encoding='utf-8', errors='replace',
+                               timeout=60, check=True)
         self.assertEqual(sonuc.stdout.splitlines(), [
             '[server]', 'BUILTIN_SSH_SERVER_USER = git', 'DOMAIN = 10.77.0.1', 'HTTP_PORT = 3000', '',
             '[security]', 'SECRET_KEY = ornek', 'DOMAIN = kalir'])
