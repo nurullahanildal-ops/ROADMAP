@@ -26,7 +26,7 @@ efor: sonnet-medium
   - efor:: sonnet-medium
   - oncelik:: P1
   - sade:: Testler daha kısa sürsün, koşu her maddeden sonra dakikalarca beklemesin
-- [?] **26** Kanıt bekleyen üst madde haritada ve sırada bitmiş görünmesin [id:: mot-vrm-26] ^mot-vrm-26
+- [ ] **26** Kanıt bekleyen üst madde haritada ve sırada bitmiş görünmesin [id:: mot-vrm-26] ^mot-vrm-26
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/harita.py,tests/test_islem.py
   - sade:: Kendi ölçütü olan üst iş kanıt verilene kadar ekranda ve sırada bitmiş sayılmasın
@@ -36,3 +36,4 @@ efor: sonnet-medium
   - secenek:: Bulgudaki taşıma / sıra düzeltmesi yapılsın
   - secenek:: Maddeler böyle kalsın
   - oneri:: Bulgudaki taşıma / sıra düzeltmesi yapılsın
+  - karar:: K-0415

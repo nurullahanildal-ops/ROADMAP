@@ -11,11 +11,12 @@ Amaç: Laptop ortak depo ve görev ağacına bağlanır; kapı geçmeden paralel
 - [ ] **1** Laptop hazırlığı [id:: eko-ktl-1] ^eko-ktl-1
   - kaynak:: [[F-0074 FAZ 2 Laptop katılım kapısı ikinci bilgisayar aynı depoya ve aynı]]
   - efor:: sonnet-medium
-  - [ ] **1a** Salt okunur denetim [id:: eko-ktl-1a] ^eko-ktl-1a
+  - [x] **1a** Salt okunur denetim [id:: eko-ktl-1a] ^eko-ktl-1a
     - kaynak:: [[F-0074 FAZ 2 Laptop katılım kapısı ikinci bilgisayar aynı depoya ve aynı]]
     - dosyalar:: yol-haritasi/rapor/
     - efor:: sonnet-medium
     - oncelik:: P1
+    - kanit:: ölçüm: yh makine denetle laptop 7 hazır, 1 eksik (claude 2.1.191 < 2.1.336), 2026-12-07
   - [ ] **1b** Devir kartı üret [id:: eko-ktl-1b] [dependsOn:: eko-ktl-1a] ^eko-ktl-1b
     - kaynak:: [[F-0074 FAZ 2 Laptop katılım kapısı ikinci bilgisayar aynı depoya ve aynı]]
     - dosyalar:: yol-haritasi/rapor/, README.md
