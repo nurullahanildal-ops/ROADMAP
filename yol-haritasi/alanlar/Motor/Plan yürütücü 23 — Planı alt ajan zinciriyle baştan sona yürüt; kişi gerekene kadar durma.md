@@ -55,7 +55,7 @@ kod: MOT-KOS
   - bulundu:: mot-kos-119
   - oncelik:: P3
   - iptal:: K-0321: SSH uzak ajan yuvası silindi, testleri de yok
-- [ ] **124** Elle oturum kalıbı 'ayrı bir Claude oturumu' cevabını tanısın [id:: mot-kos-124] ^mot-kos-124
+- [x] **124** Elle oturum kalıbı 'ayrı bir Claude oturumu' cevabını tanısın [id:: mot-kos-124] ^mot-kos-124
   - kabul:: elle_oturum_mu araya kelime giren 'ayrı ... oturum' cevaplarını (K-0346 metni) True döner; test eklenir; mevcut _ELLE_IZ testleri geçer
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/sira.py,tests/test_sira.py
@@ -63,6 +63,7 @@ kod: MOT-KOS
   - kuyruk:: sonra
   - bulundu:: eko-git-10
   - oncelik:: P3
+  - kanit:: test 300/300 etkilenen testler (test_sira + test_elle_oturum 20/20) · dosya: motor/yolharitasi/sira.py · ruff/mypy temiz
 - [ ] **125** Sorun bildiren panel cevabı (takıldı, hata verdi) onay sayılmasın [id:: mot-kos-125] ^mot-kos-125
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/sira.py,tests/test_sira.py

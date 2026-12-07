@@ -3,7 +3,19 @@ from __future__ import annotations
 import unittest
 
 from tests.ornek import KasaTesti
-from yolharitasi.sira import bekleme_nedeni, imlec, sirala
+from yolharitasi.sira import bekleme_nedeni, elle_oturum_mu, imlec, sirala
+
+
+class ElleOturumKalibiTesti(unittest.TestCase):
+    def test_araya_kelime_giren_ayri_oturum(self) -> None:
+        # K-0346 cevabı: araya "bir Claude" girince madde gece koşusuna düşmüştü
+        k0346 = "Yönetici PowerShell'de ayrı bir Claude oturumu açarım, kurulumu birlikte yaparız (panelden, 2026-12-07)"
+        self.assertTrue(elle_oturum_mu(k0346))
+        self.assertTrue(elle_oturum_mu("kişi 2026-12-07: " + k0346))
+        self.assertTrue(elle_oturum_mu("Ayrı oturumda yap"))
+        self.assertFalse(elle_oturum_mu("Bunu ayrıca bu oturumda yap"))
+        self.assertFalse(elle_oturum_mu("Ayrı dosya olsun, oturum açınca bakarım"))
+        self.assertFalse(elle_oturum_mu("Ayrı bir dal aç ve işi bu gece aynı oturumda bitir"))
 
 
 class SiraTesti(KasaTesti):

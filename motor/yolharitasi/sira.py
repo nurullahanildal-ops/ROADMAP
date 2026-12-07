@@ -16,7 +16,9 @@ ONCELIK_ELLE = {"P2": 0, None: 1, "P3": 2}
 
 
 _RET_ONEK = ("ret", "hayir", "olmaz", "bekle", "simdilik degil", "iptal")
-_ELLE_IZ = ("ayri oturum", "acik izin", "gece yapilmaz")
+_ELLE_IZ = ("acik izin", "gece yapilmaz")
+# "ayrı oturum" ve araya en çok 3 kelime girmiş hali ("ayrı bir Claude oturumu", K-0346); noktalama aşılmaz
+_ELLE_OTURUM = re.compile(r"\bayri(?:\s+[\w'’-]+){0,3}?\s+oturum")
 _ONAY_ONEK = re.compile(r"^\s*kisi\s+\d{4}-\d{2}-\d{2}(?:\s+panelden)?\s*:?\s*")
 
 
@@ -37,7 +39,7 @@ def onay_cevabi_mi(cevap: str) -> bool:
 def elle_oturum_mu(metin: str) -> bool:
     """Cevap "ayrı oturumda açık izinle" gibi işi gözetimsiz sürücüden (kos) dışarıda tutuyor mu (S-0032)."""
     s = sade(metin)
-    return any(iz in s for iz in _ELLE_IZ)
+    return any(iz in s for iz in _ELLE_IZ) or _ELLE_OTURUM.search(s) is not None
 
 
 def _onay_cevabi(v: str) -> str:
