@@ -7,8 +7,11 @@
     Drive'a yalniz C:\VAREZ_BACKUPS\gitea\ altindaki bitmis zip dosyalari kopyalanir;
     canli .git ve veri klasoru ve .gecici alt klasoru esitlenmez.
     Zip icinde app.ini (SECRET_KEY) ve veritabani vardir: gizli dosya gibi davran.
+    Gorev SYSTEM degil, kuran kisinin oturumunda en yuksek yetkiyle kosar (EKO-GIT-19): SYSTEM altinda
+    gitea.exe Uygulama Denetimi'ne takiliyor (CodeIntegrity 3077, servis 4551; EKO-GIT-16). Guvenlik ayari
+    degistirilmez. Sifre saklanmaz; gorev yalniz kisi oturum acikken kosar, kacan saat oturum acilinca kosar.
 .PARAMETER Kur
-    Gunluk gorevi kaydeder (yonetici gerekir, onay ister).
+    Gunluk gorevi kaydeder (yonetici gerekir, onay ister). Kuran kisinin oturumunda yukseltilmis kosar.
 .PARAMETER Kaldir
     Gorevi siler; yedeklere dokunmaz. -Kur olmadan yalniz gosterir.
 .PARAMETER Calistir
@@ -33,6 +36,7 @@ $YEDEK_KOK   = 'C:\VAREZ_BACKUPS\gitea'
 $GECICI      = "$YEDEK_KOK\.gecici"
 $GUNLUK      = "$YEDEK_KOK\dump.log"
 $GOREV_ADI   = 'Gitea-Gunluk-Dump'
+$kullanici   = [Security.Principal.WindowsIdentity]::GetCurrent().Name
 $SAAT        = '03:30'
 $UYARI_GB    = 20
 # ------------------------------------------------------------------------------
@@ -124,7 +128,8 @@ if (-not $Kur) {
     Yaz Magenta "=== KURU CALISTIRMA (dry-run) ==="
     Yaz Cyan "  [KURU] Yedek klasoru : $YEDEK_KOK"
     Yaz Cyan "  [KURU] Betik kopyasi : $GOREV_BETIK"
-    Yaz Cyan "  [KURU] Gorev         : $GOREV_ADI, her gun $SAAT, SYSTEM"
+    Yaz Cyan "  [KURU] Gorev         : $GOREV_ADI, her gun $SAAT, $kullanici oturumunda en yuksek yetki"
+    Yaz Cyan "  [KURU] Neden SYSTEM degil: gitea.exe SYSTEM altinda Uygulama Denetimi'ne takiliyor (4551)"
     Yaz Cyan "  [KURU] Disk uyarisi  : bos alan $UYARI_GB GB altinda; otomatik silme yok"
     Yaz Magenta "  Gercek kurulum icin: .\dump.ps1 -Kur"
     exit 0
@@ -135,23 +140,28 @@ if (-not (Test-Path $EXE)) { throw "Once Gitea kurulmali: $EXE" }
 
 Onayla "$YEDEK_KOK olusturulsun ve erisimi daraltilsin mi?"
 New-Item -ItemType Directory -Force -Path $GECICI | Out-Null
-# SID: S-1-5-18 SYSTEM, S-1-5-32-544 Administrators. Kuran kisi yalniz okur.
+# SID: S-1-5-18 SYSTEM, S-1-5-32-544 Administrators. Kuran kisi yalniz okur; gorev yukseltilmis
+# (Highest) kosar, yazma Administrators uyeliginden gelir.
 $kisi = [Security.Principal.WindowsIdentity]::GetCurrent().User.Value
 icacls $YEDEK_KOK /inheritance:r /grant:r '*S-1-5-18:(OI)(CI)F' '*S-1-5-32-544:(OI)(CI)F' "*${kisi}:(OI)(CI)RX" | Out-Null
 if ($LASTEXITCODE -ne 0) { throw "icacls basarisiz: $YEDEK_KOK" }
 
-Onayla "$GOREV_ADI gorevi (her gun $SAAT, SYSTEM) kaydedilsin mi?"
-# SYSTEM'in calistirdigi kopyayi yalniz yonetici degistirebilmeli.
+Onayla "$GOREV_ADI gorevi (her gun $SAAT, $kullanici oturumunda yukseltilmis) kaydedilsin mi?"
+# Yukseltilmis calisan kopyayi yalniz yonetici degistirebilmeli (S-0096).
 Copy-Item -Path $PSCommandPath -Destination $GOREV_BETIK -Force
 icacls $GOREV_BETIK /inheritance:r /grant:r '*S-1-5-18:F' '*S-1-5-32-544:F' '*S-1-5-32-545:RX' | Out-Null
 if ($LASTEXITCODE -ne 0) { throw "icacls basarisiz: $GOREV_BETIK" }
 
 $eylem = New-ScheduledTaskAction -Execute 'powershell.exe' `
-    -Argument "-NoProfile -NonInteractive -ExecutionPolicy Bypass -File `"$GOREV_BETIK`" -Calistir"
+    -Argument "-NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$GOREV_BETIK`" -Calistir" `
+    -WorkingDirectory $KURULUM_KOK
 $tetik = New-ScheduledTaskTrigger -Daily -At $SAAT
-$kimlik = New-ScheduledTaskPrincipal -UserId 'SYSTEM' -LogonType ServiceAccount -RunLevel Highest
-$ayar = New-ScheduledTaskSettingsSet -StartWhenAvailable -MultipleInstances IgnoreNew
+# EKO-GIT-19: SYSTEM hesabi degil; gitea-baslat gibi kisi oturumu + Highest (kur.ps1 adim 5).
+$kimlik = New-ScheduledTaskPrincipal -UserId $kullanici -LogonType Interactive -RunLevel Highest
+$ayar = New-ScheduledTaskSettingsSet -StartWhenAvailable -MultipleInstances IgnoreNew `
+    -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries
 Register-ScheduledTask -TaskName $GOREV_ADI -Action $eylem -Trigger $tetik `
     -Principal $kimlik -Settings $ayar -Force | Out-Null
 Yaz Green "Gorev kaydedildi. Simdi denemek icin: Start-ScheduledTask -TaskName $GOREV_ADI"
-Yaz Green "Sonuc: $GUNLUK"
+Yaz Green "Sonuc: $GUNLUK (TAMAM satiri + $YEDEK_KOK altinda zip)"
+Yaz Green "Takilirsa: Get-ScheduledTaskInfo -TaskName $GOREV_ADI (LastTaskResult) ve CodeIntegrity/Operational 3077"

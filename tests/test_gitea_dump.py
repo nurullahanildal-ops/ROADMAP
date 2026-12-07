@@ -47,5 +47,20 @@ class TestGiteaDumpBetik(unittest.TestCase):
         self.assertEqual(self.icerik.count('/inheritance:r'), 2)
 
 
+    def test_gorev_kisi_oturumunda_yukseltilmis(self):
+        # EKO-GIT-19: SYSTEM altinda gitea.exe Uygulama Denetimi'ne takiliyor (3077/4551); guvenlik ayari degismez.
+        kayit = self.icerik[self.icerik.index('New-ScheduledTaskPrincipal'):]
+        satir = kayit.splitlines()[0]
+        self.assertIn('-UserId $kullanici', satir)
+        self.assertIn('-LogonType Interactive', satir)
+        self.assertIn('-RunLevel Highest', satir)
+        self.assertNotIn('ServiceAccount', self.icerik)
+        self.assertNotIn("-UserId 'SYSTEM'", self.icerik)
+        self.assertIn('-StartWhenAvailable', self.icerik)
+        self.assertIn('-WindowStyle Hidden', self.icerik)
+        # Guvenlik ayarina dokunulmaz
+        for yasak in ('Set-RuleOption', 'CiPolicy', 'VerifiedAndReputablePolicyState', 'Set-MpPreference'):
+            self.assertNotIn(yasak, self.icerik)
+
 if __name__ == '__main__':
     unittest.main()

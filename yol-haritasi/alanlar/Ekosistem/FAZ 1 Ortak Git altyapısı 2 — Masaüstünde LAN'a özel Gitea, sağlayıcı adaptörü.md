@@ -76,7 +76,7 @@ kilometre: "[[FAZ 1 Ortak Git altyapısı]]"
   - secenek:: Açılışta ekrana engel uyarısı çıktı (uyarıdaki dosya adını yazacağım)
   - oneri:: Sorun kalmadı, Gitea açılıyor: maddeyi kapat
   - kanit:: commit ef3a9ee9 · test 23/23 test_gitea_kur · ruff/mypy temiz · ölçüm 2026-12-07: açılış 12:10:16, görev 12:10:39, gitea 12:10:48, api 200 (localhost ve 10.77.0.1) · kişi K-0366: 200 döndü, K-0367: sorun kalmadı, kapat
-  - bulunan:: 0/2
+  - bulunan:: 1/2
 - [x] **17** kur.ps1 app.ini: SSH kullanıcısı git, adres LAN IP [id:: eko-git-17] ^eko-git-17
   - kabul:: BUILTIN_SSH_SERVER_USER = git; DOMAIN/SSH_DOMAIN/ROOT_URL 10.77.0.1; ssh://git@10.77.0.1:2222/... ile klon geçer (bugün kullanıcı adı bu makinenin Windows hesabı, adres localhost)
   - efor:: sonnet-low

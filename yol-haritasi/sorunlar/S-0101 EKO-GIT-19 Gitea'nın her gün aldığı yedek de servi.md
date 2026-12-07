@@ -3,8 +3,9 @@ tur: sorun
 id: S-0101
 madde: eko-git-19
 sorun_turu: karar
-durum: acik
+durum: kapali
 tarih: 2026-12-07
+kapanis: 2026-12-07
 ---
 # S-0101 EKO-GIT-19 Gitea'nın her gün aldığı yedek de servis gibi engellenebilir; denenip gerekirse düzeltilir: bu iş senin onayını istiyor (el). Koşu bu işi şimdi yapsın mı; onaylıyor musun? (verilirse maddeye `onay:: kisi` yazılır)
 
