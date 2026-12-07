@@ -8,10 +8,10 @@ kilometre: "[[FAZ 7 Profesyonel kokpit]]"
 
 Amaç: 12 sekmeli, panel yerleşimli, iki makineyi gösteren, dosya ve çıktıları tek tıkla açan kokpit
 
-- [ ] **1** Gömülü kütüphaneler [id:: eko-kpt-1] ^eko-kpt-1
+- [x] **1** Gömülü kütüphaneler [id:: eko-kpt-1] ^eko-kpt-1
   - kaynak:: [[F-0079 FAZ 7 Profesyonel kokpit 12 sekme, panel yerleşimi]]
   - efor:: sonnet-medium
-  - [!] **1a** dockview + cytoscape.js [id:: eko-kpt-1a] ^eko-kpt-1a
+  - [x] **1a** dockview + cytoscape.js [id:: eko-kpt-1a] ^eko-kpt-1a
     - kaynak:: [[F-0079 FAZ 7 Profesyonel kokpit 12 sekme, panel yerleşimi]]
     - dosyalar:: eklenti/yh-harita/media/vendor/
     - efor:: sonnet-medium
@@ -24,6 +24,7 @@ Amaç: 12 sekmeli, panel yerleşimli, iki makineyi gösteren, dosya ve çıktıl
     - sorun:: S-0119
     - bekle:: açık oturumda ağ izniyle dockview ve cytoscape.js'in `eklenti/yh-harita/media/vendor/` klasörüne indirilmesi
     - bulunan:: 0/1
+    - kanit:: dosya: eklenti/yh-harita/media/vendor/SURUMLER.md · ölçüm 2026-12-07 açık oturum (K-0449): dockview-core 8.11.1 (dist/dockview-core.min.js 575457 bayt) ve cytoscape 3.35.0 (dist/cytoscape.min.js 442752 bayt) npm registry tarball'ından, npm dist.integrity sha512 2/2 doğrulandı; MIT lisans metinleri yanında; 4 dosyanın SHA256'sı SURUMLER.md'de; kaynak değiştirilmedi
 - [ ] **2** Panel yerleşimi [id:: eko-kpt-2] [dependsOn:: eko-kpt-1] ^eko-kpt-2
   - kaynak:: [[F-0079 FAZ 7 Profesyonel kokpit 12 sekme, panel yerleşimi]]
   - efor:: sonnet-medium
