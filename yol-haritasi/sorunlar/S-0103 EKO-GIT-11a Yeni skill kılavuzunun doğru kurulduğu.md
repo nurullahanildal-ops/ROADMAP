@@ -11,3 +11,8 @@ kapanis: 2026-12-07
 
 - Madde: [[FAZ 1 Ortak Git altyapısı 2 — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-11a|EKO-GIT-11a]]
 - Belirti: gözetimsiz koşu kapı: korunan yol (.claude/skills/eko-git/SKILL.md) nedeniyle atladı
+
+<!-- yh:baglar -->
+## Bağlar (yh üretti)
+- Maddeler: [[FAZ 1 Ortak Git altyapısı 2 — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-11a|EKO-GIT-11a]]
+<!-- /yh:baglar -->
