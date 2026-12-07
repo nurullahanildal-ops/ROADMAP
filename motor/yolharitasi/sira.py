@@ -22,8 +22,8 @@ _ELLE_OTURUM = re.compile(r"\bayri(?:\s+[\w'’-]+){0,3}?\s+oturum")
 _ONAY_ONEK = re.compile(r"^\s*kisi\s+\d{4}-\d{2}-\d{2}(?:\s+panelden)?\s*:?\s*")
 
 
-# Olumsuz sonuç bildiren cevap (MOT-KOS-40): "Düzende sorun var", "hâlâ bozuk" onay değildir
-_OLUMSUZ_IZ = ("sorun var", "bozuk", "olmadi", "calismiyor")
+# Olumsuz sonuç bildiren cevap (MOT-KOS-40, MOT-KOS-125): "Düzende sorun var", "takıldı", "hata verdi" onay değildir
+_OLUMSUZ_IZ = ("sorun var", "bozuk", "olmadi", "calismiyor", "takildi", "hata verdi", "hata aldi", "coktu")
 _OLUMLU_ONEK = ("evet", "simdi yap", "tamam", "onay")
 
 
