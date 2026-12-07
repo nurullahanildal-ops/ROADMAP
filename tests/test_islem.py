@@ -109,11 +109,13 @@ class BaslaBittiTesti(KasaTesti):
         islem.bitti(self.ayar, "be-ses-2", "test 7/7")
         r = islem.bitti(self.ayar, "ui-ajn-1b", "ölçüm: 12/12 görsel")
         self.assertEqual(r["ust"], [])
-        self.assertEqual(self.harita().madde("ui-ajn-1").kutu, " ")
-        self.assertIn("kanit_bekliyor", [k["olay"] for k in olay.oku(self.ayar.durum_dizini)])
+        h = self.harita()
+        u = h.madde("ui-ajn-1")
+        self.assertEqual((u.kutu, h.etkin(u), h.bitmis(u.id)), (" ", " ", False), "MOT-VRM-26: haritada ve sırada açık")
         islem.bitti(self.ayar, "ui-ajn-1", "test 3/3")
         m = self.harita().madde("ui-ajn-1")
         self.assertEqual((m.kutu, m.deger("kanit")), ("x", "test 3/3"))
+        self.assertTrue(self.harita().bitmis("ui-ajn-1"))
 
     def test_kabullu_ust_son_cocuk_iptal_acik_kalir(self) -> None:
         self._kabul_ekle()

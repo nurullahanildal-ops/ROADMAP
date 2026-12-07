@@ -179,7 +179,8 @@ class Harita:
         return sonuc
 
     def etkin(self, m: Madde) -> str:
-        """Üst madde durumu çocuklardan çıkar: hepsi bitmişse biter (TASARIM §4)."""
+        """Üst madde durumu çocuklardan çıkar: hepsi bitmişse biter (TASARIM §4).
+        Kendi `kabul::` ölçütü olan üst, kanıtsızken bitmiş sayılmaz (MOT-VRM-26)."""
         anahtar = id(m)
         if anahtar in self._etkin:
             return self._etkin[anahtar]
@@ -187,7 +188,10 @@ class Harita:
             sonuc = m.kutu
         else:
             ks = [self.etkin(c) for c in m.cocuklar]
-            if all(k in BITMIS for k in ks):
+            bekliyor = m.kutu not in BITMIS and bool(m.deger("kabul")) and not m.deger("kanit")
+            if all(k in BITMIS for k in ks) and bekliyor:
+                sonuc = m.kutu
+            elif all(k in BITMIS for k in ks):
                 sonuc = "x" if "x" in ks else "-"
             elif m.kutu in "?!-":
                 sonuc = m.kutu

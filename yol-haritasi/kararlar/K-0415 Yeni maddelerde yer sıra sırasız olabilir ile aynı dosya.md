@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: kisi
 tarih: 2026-12-07
 dugum: mot-vrm-26
+uygulandi: 2026-12-07
 ---
 # K-0415 Yeni maddelerde yer / sıra: MOT-VRM-26 sırasız olabilir: EKO-CKR-6b ile aynı dosya (motor/yolharitasi/harita.py), aralarında bağ yok. Ne yapılsın?
 
