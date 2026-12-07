@@ -9,7 +9,7 @@ Düzen gerçek denemesi (MOT-DZN-5c, 2026-12-07, haritanın ve yh-ornek'in geçi
 kaynak:: bağı taşınan satırla hedefe aynen gidiyor, fikir notu hedef kasada yok; sim hedefte dogrula koşmuyor. Birim testindeki maddelerde fikir bağı yok
 
 ## Çözüm
-Açık: düzeltme ayrı maddede. Kaynak bağını ikinci proje biçimine çevirmek ya da fikir notunu hedefe almak gerekir
+Düzeltildi (MOT-DZN-8): kaynak bağı hedefte `ikinci:yol-haritasi:F-…` biçimine çevriliyor, --sim aynı satırı söylüyor. Gerçek deneme (2026-12-07, K-0387): fikir bağlı deneme maddesi MOT-DZN-9, yh-ornek BE-CEK-2'ye taşındı; iki projede dogrula 0 hata, kaynakta yönlendirme satırı, hedefte geldigi::. yh-ornek motor listesine yalnız taşıma süresince eklendi, sonra ayar eski haline döndü
 
 ## Nasıl yakalanır
 Taşıma testinde kaynak:: [[F-…]] taşıyan madde kullan; yeni özelliği gerçek haritanın kopyasında dene (USERPROFILE ve [[motor]] geçici klasöre)

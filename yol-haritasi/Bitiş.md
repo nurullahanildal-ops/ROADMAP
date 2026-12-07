@@ -1,7 +1,7 @@
 # Bitiş
 
 Bugünden son kilometre taşına kalan alanlar. Olası ~2 gün (en iyi ~1 gün, kötü ~2 gün).
-Güven: orta (968 bitti kaydı, 14 gün). Varsayım: boyut S / M / L = 1 / 2 / 4 oturum.
+Güven: orta (969 bitti kaydı, 14 gün). Varsayım: boyut S / M / L = 1 / 2 / 4 oturum.
 
 **Kilometre taşları:**
 - FAZ 0 Keşif ve ana plan: 24 / 25 madde · kalan ~1 gün (sıra 1, sıralı)
@@ -49,8 +49,7 @@ gantt
   section v1.0 Açık sürüm
   Herkese açık sürüm :a13, after a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12, 1d
   section Kilometre taşı yok
-  Düzen — her madde yerli yerinde :a14, 2026-12-07, 1d
-  Ekip kipi — her makine GitHub klonundan bağımsız geliştirici :a15, after a3, 1d
-  Plan yürütücü (23. parça) :a16, 2026-12-07, 1d
-  Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı (6. parça) :a17, 2026-12-07, 1d
+  Ekip kipi — her makine GitHub klonundan bağımsız geliştirici :a14, after a3, 1d
+  Plan yürütücü (23. parça) :a15, 2026-12-07, 1d
+  Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı (6. parça) :a16, 2026-12-07, 1d
 ```

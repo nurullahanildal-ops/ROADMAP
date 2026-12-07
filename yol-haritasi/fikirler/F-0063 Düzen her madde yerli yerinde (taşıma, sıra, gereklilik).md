@@ -8,7 +8,8 @@ boyut: XL
 merdiven: 5
 dogrulandi: hayir
 maddeler: mot-dzn-1, mot-dzn-1a, mot-dzn-1b, mot-dzn-2, mot-dzn-2a, mot-dzn-2b, mot-dzn-2c, mot-dzn-3, mot-dzn-3a, mot-dzn-3b, mot-dzn-3c, mot-dzn-3d, mot-dzn-4, mot-dzn-4a, mot-dzn-5, mot-dzn-5a, mot-dzn-5b, mot-dzn-5c
-ilerleme: 16/18
+ilerleme: 18/18
+uygulandi: 2026-12-07
 ---
 # F-0063 Düzen: her madde yerli yerinde (taşıma, sıra, gereklilik)
 

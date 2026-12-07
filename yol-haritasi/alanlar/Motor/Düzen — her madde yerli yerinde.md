@@ -90,7 +90,7 @@ kod: MOT-DZN
     - oneri:: cli.py bu maddeye eklensin, madde tamamlansın
     - karar:: K-0316
     - kanit:: Önceki izin (7f543b9e) fikir.kapi değişikliği ana ağaca alındı; yh ekle ve fikir yerlestir kapıya bağlı, sonucu ekrana yazar (K-0316). unittest: mot-dzn-4a listesi + test_tasi_kapi 183 OK, ekle/yerlestir testleri 279 OK; ruff ve mypy temiz.
-- [ ] **5** Tüm projeler tek tur [id:: mot-dzn-5] [dependsOn:: mot-dzn-2, mot-dzn-3] ^mot-dzn-5
+- [x] **5** Tüm projeler tek tur [id:: mot-dzn-5] [dependsOn:: mot-dzn-2, mot-dzn-3] ^mot-dzn-5
   - kaynak:: [[F-0063 Düzen her madde yerli yerinde (taşıma, sıra, gereklilik)]]
   - dosyalar:: motor/yolharitasi/sorgu.py, skills/yh/reference/sorgula.md, docs/TASARIM.md, commands/
   - efor:: sonnet-medium
@@ -106,7 +106,7 @@ kod: MOT-DZN
     - oncelik:: P3
     - dosyalar:: docs/TASARIM.md, skills/yh/reference/sorgula.md, commands/
     - kanit:: Düzen turu belgelendi: skills/yh/reference/sorgula.md, TASARIM §27, commands/yh-sorgula.md (koda göre) · test 328/328 OK · ruff temiz · CR 0
-  - [ ] **5c** Gerçek deneme [id:: mot-dzn-5c] [dependsOn:: mot-dzn-5b] ^mot-dzn-5c
+  - [x] **5c** Gerçek deneme [id:: mot-dzn-5c] [dependsOn:: mot-dzn-5b] ^mot-dzn-5c
     - kaynak:: [[F-0063 Düzen her madde yerli yerinde (taşıma, sıra, gereklilik)]]
     - efor:: sonnet-medium
     - oncelik:: P3
@@ -118,6 +118,7 @@ kod: MOT-DZN
     - oneri:: Düzeltmeden sonra bu haritadan yh-ornek'e bir madde gerçekten taşınsın
     - karar:: K-0387
     - bulunan:: 1/1
+    - kanit:: Gerçek taşıma (K-0387): MOT-DZN-9 -> yh-ornek BE-CEK-2, --sim ile aynı sonuç, dogrula iki projede 0 hata · test 74/74 (test_tasi, test_tasi_proje, test_sorgu_duzen) · ayar dosyası eski haline döndü · rapor hafiza dersinde
 - [x] **6** Çözüm: Skill önerisi: «mot-dzn» iş türü tekrarlıyor [id:: mot-dzn-6] ^mot-dzn-6
   - oncelik:: P2
   - sorun:: S-0083

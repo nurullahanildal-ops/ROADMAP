@@ -55,3 +55,5 @@ kod: MOT-DZN
   - oneri:: Bulgudaki taşıma / sıra düzeltmesi yapılsın
   - karar:: K-0383
   - kanit:: test 74/74 (test_tasi, test_tasi_proje, test_sorgu_duzen) · ruff ve mypy temiz · fikir/karar bağlı madde taşındı, iki projede dogrula hatası artmadı, --sim ile gerçek aynı satırlar ve aynı hedef not (geçici örnek kasada)
+- [-] **9** Deneme: projeler arası taşınan örnek madde [id:: mot-dzn-9] ^mot-dzn-9
+  - tasindi:: yh-ornek:BE-CEK-2

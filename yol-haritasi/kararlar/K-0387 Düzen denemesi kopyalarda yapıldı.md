@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: kisi
 tarih: 2026-12-07
 dugum: mot-dzn-5c
+uygulandi: 2026-12-07
 ---
 # K-0387 Düzen denemesi kopyalarda yapıldı; fikirden doğan maddeler başka projeye taşınamıyor (düzeltme maddesi açıldı). Gerçek bir projeler arası taşıma denemesi nasıl olsun?
 
