@@ -11,3 +11,8 @@ cozum: eko-kpt-11
 
 - Madde: [[FAZ 7 Profesyonel kokpit — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-4a|EKO-KPT-4a]]
 - Belirti: 5 iş skill'siz bitti (eşik: 5); aynı tür işe özel skill süreyi kısaltabilir
+
+<!-- yh:baglar -->
+## Bağlar (yh üretti)
+- Maddeler: [[FAZ 7 Profesyonel kokpit — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-11|EKO-KPT-11]]
+<!-- /yh:baglar -->

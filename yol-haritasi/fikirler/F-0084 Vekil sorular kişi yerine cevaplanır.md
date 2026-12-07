@@ -1,10 +1,11 @@
 ---
 tur: fikir
 id: F-0084
-durum: taslak
+durum: arastiriliyor
 kaynak: kisi
 tarih: 2026-12-07
 boyut: L
+merdiven: 1
 ---
 # F-0084 Vekil: sorular kişi yerine cevaplanır, kişiye yalnız kritik ve düz dilli soru
 
@@ -18,7 +19,8 @@ Kişi yalnız yön verir. İki makinedeki ajanlar birbirine ve kişiye gelen iç
 2. Kişiye giden soru madde kodu, dosya yolu, uzantı, komut ya da kod terimi taşırsa süzgeç reddeder ("düz dille yaz").
 3. Bekleyen soru kutusundaki 105 sorudan (yol-haritasi 76, Doublepc 20, BukalemunColors 9) kritik olmayanlar tek geçişte cevaplanır; kalan kritikler düz dile çevrilir.
 4. Vekil kararları devir kartında ve `yh yapilanlar`'da "senin yerine verdiğim kararlar" olarak görünür; kişi değiştirirse yeni karar eskisini geçer.
-5. Testler, `uvx ruff check .`, `uvx --python 3.12 mypy motor` temiz.
+5. Sorular her madde geçişinde kontrol edilip cevaplanır; kritik olmayan soruların çoğu sıfır tokenle (motor kodu) kapanır, model yalnız önerisiz sorularda ve en ucuz kademede çağrılır; geçiş başına token ölçülür.
+6. Testler, `uvx ruff check .`, `uvx --python 3.12 mypy motor` temiz.
 
 ## Boyut gerekçesi
 
@@ -60,12 +62,16 @@ Dış kod yok.
 
 alan: MOT-BEY
 
-- 1 Kişi düzeyi vekil ayarı | sade: `~/.yolharitasi/kisi.toml` `[vekil] acik = true`; projede `[kurallar] profil` yoksa her projede geçerli, proje kendi ayarıyla kapatabilir | dosyalar: motor/yolharitasi/ayar.py, tests/test_ayar.py
-- 2 Kritiklik ölçütü | sade: kişiye yalnız proje amacını / kapsamını değiştiren, para / hesap / dışa yayın, gizli bilgi, geri alınamaz silme sorusu gider; gerisi vekil kararı (önceki karar, yoksa öneri), kaynak `vekil`, gerekçesiyle. İç plan soruları (`geri_donussuz` yer / sıra, kapanış, risk, onay turu) vekile düşer | sonra: 1 | dosyalar: motor/yolharitasi/suzgec.py, motor/yolharitasi/bilgi.py, motor/yolharitasi/fikir.py, tests/test_suzgec.py
-- 3 Düz dil kapısı | sade: kişiye giden soruda madde kodu, dosya yolu, uzantı, komut, kod terimi varsa süzgeç reddeder; telefon / panel / kutu düz metni gösterir. Kalıp: ne oluyor, neden sana soruyorum, seçenekler | sonra: 2 | dosyalar: motor/yolharitasi/suzgec.py, motor/yolharitasi/kanal.py, tests/test_suzgec.py
-- 4 Bekleyen soruları vekil temizler | sade: `yh vekil`: açık `[?]` maddeler ve kutu kayıtları (tüm projeler) tek geçiş; kritik olmayan cevaplanır, kritik olan düz dile çevrilip kalır; koşu her tur başında çağırır (iki makine birbirine gelen soruyu cevaplar) | sonra: 3 | dosyalar: motor/yolharitasi/vekil.py, motor/yolharitasi/cli.py, motor/yolharitasi/kos.py, tests/test_vekil.py
-- 5 Claude tarafı talimat | sade: `yh`, `yh-kos`, `yh-fikir` skill'leri ve `yh-isci` ajanı AskUserQuestion'dan önce vekil gibi düşünür, yalnız süzgeç SOR + kritik dediğinde düz dille sorar; küresel `~/.claude/CLAUDE.md`'ye kısa kural (yh olmayan projeler de) | sonra: 2 | dosyalar: skills/, commands/, agents/
-- 6 Görünürlük ve geri dönüş | sade: devir kartı ve `yh yapilanlar`'da "senin yerine verdiğim kararlar" kısa listesi; kişi değiştirirse yeni karar eskisini geçer | sonra: 4 | dosyalar: motor/yolharitasi/devir.py, motor/yolharitasi/yapilanlar.py, tests/test_devir.py
+- 1 Kural: kim karar verir, kime ne sorulur
+  - 1a Kişi düzeyi vekil ayarı | sade: `~/.yolharitasi/kisi.toml` `[vekil] acik = true`; projede `[kurallar] profil` yoksa her projede geçerli, proje kendi ayarıyla kapatabilir | dosyalar: motor/yolharitasi/ayar.py, tests/test_ayar.py
+  - 1b Kritiklik ölçütü | sade: kişiye yalnız proje amacını / kapsamını değiştiren, para / hesap / dışa yayın, gizli bilgi, geri alınamaz silme sorusu gider; gerisi vekil kararı (önceki karar, yoksa öneri), kaynak `vekil`, gerekçesiyle; iç plan soruları (`geri_donussuz` yer / sıra, kapanış, risk, onay turu) vekile düşer | sonra: 1a | dosyalar: motor/yolharitasi/suzgec.py, motor/yolharitasi/bilgi.py, motor/yolharitasi/fikir.py, tests/test_suzgec.py
+  - 1c Düz dil kapısı | sade: kişiye giden soruda madde kodu, dosya yolu, uzantı, komut, kod terimi varsa süzgeç reddeder; telefon / panel / kutu düz metni gösterir; kalıp: ne oluyor, neden sana soruyorum, seçenekler | sonra: 1b | dosyalar: motor/yolharitasi/suzgec.py, motor/yolharitasi/kanal.py, tests/test_suzgec.py
+- 2 Bekleyen soruları vekil cevaplar | sonra: 1
+  - 2a `yh vekil` geçişi | sade: açık `[?]` maddeler ve kutu kayıtları (tüm projeler) tek geçiş; kritik olmayan cevaplanır, kritik olan düz dile çevrilip kalır; ilk koşuda bekleyen 105 soru temizlenir | dosyalar: motor/yolharitasi/vekil.py, motor/yolharitasi/cli.py, tests/test_vekil.py
+  - 2b Her madde geçişinde en az tokenle vekil | sade: sürücü her madde geçişinde bekleyen soruları (iki makine, ortak harita) tarar; katman 1 sıfır token: önceki karar ya da öneri varsa ve soru kritik değilse motor kodu cevaplar, model çağrılmaz; katman 2: yalnız önerisiz karar sorusu en ucuz modele (Haiku, düşük efor) gider, girdi yalnız soru + seçenekler + proje amacı, dosya okunmaz; katman 3: kritik soru kişiye düz dille; geçiş başına harcanan token olaya yazılır | sonra: 2a | dosyalar: motor/yolharitasi/vekil.py, motor/yolharitasi/surucu.py, motor/yolharitasi/kos.py, tests/test_vekil.py
+- 3 Claude tarafı ve görünürlük | sonra: 1
+  - 3a Skill, ajan ve küresel kural | sade: `yh`, `yh-kos`, `yh-fikir` skill'leri ve `yh-isci` ajanı AskUserQuestion'dan önce vekil gibi düşünür, yalnız süzgeç SOR + kritik dediğinde düz dille sorar; küresel `~/.claude/CLAUDE.md`'ye kısa kural (yh olmayan projeler de) | dosyalar: skills/, commands/, agents/
+  - 3b Senin yerine verdiğim kararlar | sade: devir kartı ve `yh yapilanlar`'da vekil kararlarının kısa listesi; kişi değiştirirse yeni karar eskisini geçer | sonra: 3a | dosyalar: motor/yolharitasi/devir.py, motor/yolharitasi/yapilanlar.py, tests/test_devir.py
 
 ## Etki
 

@@ -47,7 +47,7 @@ Amaç: 12 sekmeli, panel yerleşimli, iki makineyi gösteren, dosya ve çıktıl
     - efor:: sonnet-medium
     - oncelik:: P1
     - kanit:: test 14/14 (tests/test_eklenti_panel.py 5 göç sınaması + test_dock_panel, test_altsurec_kodlama, test_harita_webview), ruff ve mypy temiz; dosya: tests/test_eklenti_panel.py, eklenti/yh-harita/src/panel/dock.js
-- [ ] **3** Genel Bakış ve Bilgisayarlar [id:: eko-kpt-3] [dependsOn:: eko-kpt-2] ^eko-kpt-3
+- [x] **3** Genel Bakış ve Bilgisayarlar [id:: eko-kpt-3] [dependsOn:: eko-kpt-2] ^eko-kpt-3
   - kaynak:: [[F-0079 FAZ 7 Profesyonel kokpit 12 sekme, panel yerleşimi]]
   - efor:: sonnet-medium
   - [x] **3a** İki makine canlı [id:: eko-kpt-3a] ^eko-kpt-3a
@@ -57,12 +57,13 @@ Amaç: 12 sekmeli, panel yerleşimli, iki makineyi gösteren, dosya ve çıktıl
     - oncelik:: P1
     - kanit:: test 290/290 (etkilenen liste) + test 4/4 yeni Bilgisayarlar paneli sınaması, ruff temiz; dosya: harita/kokpit.js; eksik: bu makinenin CPU/GPU/RAM ölçümü ve Git ileri/geri sayısı panel verisinde yok (ayrı iş açıldı), eş makinede ajan listesi nabızda yok; ekranda gözle bakılmadı
     - bulunan:: 0/1
-  - [ ] **3b** Genel Bakış [id:: eko-kpt-3b] [dependsOn:: eko-kpt-3a] ^eko-kpt-3b
+  - [x] **3b** Genel Bakış [id:: eko-kpt-3b] [dependsOn:: eko-kpt-3a] ^eko-kpt-3b
     - kaynak:: [[F-0079 FAZ 7 Profesyonel kokpit 12 sekme, panel yerleşimi]]
     - sade:: ilerleme, aktif projeler, biten / bekleyen, engeller, son commit, son olaylar
     - dosyalar:: harita/kokpit.js
     - efor:: sonnet-medium
     - oncelik:: P1
+    - kanit:: test 4/4 (tests.test_kokpit_genel) · dosya: harita/kokpit.js · dosya: tests/test_kokpit_genel.py · ruff ve mypy temiz · ekran testindeki metro hatası HEAD temiz kopyada da aynı (1576px)
 - [ ] **4** Projeler ve Ekosistem Haritası [id:: eko-kpt-4] [dependsOn:: eko-kpt-2] ^eko-kpt-4
   - kaynak:: [[F-0079 FAZ 7 Profesyonel kokpit 12 sekme, panel yerleşimi]]
   - efor:: sonnet-medium
@@ -81,7 +82,7 @@ Amaç: 12 sekmeli, panel yerleşimli, iki makineyi gösteren, dosya ve çıktıl
 - [ ] **5** Dosya Merkezi [id:: eko-kpt-5] [dependsOn:: eko-kpt-2] ^eko-kpt-5
   - kaynak:: [[F-0079 FAZ 7 Profesyonel kokpit 12 sekme, panel yerleşimi]]
   - efor:: sonnet-medium
-  - [?] **5a** TreeView [id:: eko-kpt-5a] ^eko-kpt-5a
+  - [ ] **5a** TreeView [id:: eko-kpt-5a] ^eko-kpt-5a
     - kaynak:: [[F-0079 FAZ 7 Profesyonel kokpit 12 sekme, panel yerleşimi]]
     - dosyalar:: eklenti/yh-harita/src/dosya/
     - efor:: sonnet-medium
@@ -90,6 +91,7 @@ Amaç: 12 sekmeli, panel yerleşimli, iki makineyi gösteren, dosya ve çıktıl
     - secenek:: Evet, iki dosya bu işin listesine eklensin
     - secenek:: Bağlama ayrı bir iş olarak açılsın
     - oneri:: Evet, iki dosya bu işin listesine eklensin
+    - karar:: K-0461
   - [ ] **5b** Eylemler [id:: eko-kpt-5b] [dependsOn:: eko-kpt-5a] ^eko-kpt-5b
     - kaynak:: [[F-0079 FAZ 7 Profesyonel kokpit 12 sekme, panel yerleşimi]]
     - dosyalar:: eklenti/yh-harita/src/dosya/
@@ -140,7 +142,7 @@ Amaç: 12 sekmeli, panel yerleşimli, iki makineyi gösteren, dosya ve çıktıl
   - karar:: K-0451
   - oncelik:: P3
   - kanit:: dosya: motor/yolharitasi/ekip_uzak.py, tests/test_ekip_uzak.py; test 82/82 (5 ekip dosyası + test_eko_json), test_ekip_uzak 19/19; ruff ve mypy temiz
-- [?] **11** Çözüm: Skill önerisi: «eko-kpt» iş türü tekrarlıyor [id:: eko-kpt-11] ^eko-kpt-11
+- [ ] **11** Çözüm: Skill önerisi: «eko-kpt» iş türü tekrarlıyor [id:: eko-kpt-11] ^eko-kpt-11
   - oncelik:: P2
   - sorun:: S-0121
   - soru:: «eko-kpt» iş türünde 5 iş skill'siz bitti. Bu tür için skill üretilsin mi?
@@ -148,3 +150,4 @@ Amaç: 12 sekmeli, panel yerleşimli, iki makineyi gösteren, dosya ve çıktıl
   - secenek:: Gerek yok, skill'siz sürsün
   - secenek:: Sonra sor
   - oneri:: Üret: skill-creator ile bu iş türü için proje skill'i kur
+  - karar:: K-0463
