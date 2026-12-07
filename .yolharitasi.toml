@@ -61,6 +61,11 @@ yalniz = ["EKO"]
 # Bağlam penceresi: kesin değer için baglam_token; yoksa model adına göre tahmin (yüzde "tahmin" diye işaretlenir).
 # baglam_token = 1000000
 
+[kos.makine.laptop]
+# Kişi isteği 2026-12-07: FAZ 1 EKO-GIT maddeleri sırayla gider ve masaüstü yürütürken laptop boş bekliyordu;
+# laptop Ekosistem'e ek Motor maddelerini de alır. Masaüstü yalnız EKO'da kalır. Geri almak için bu tabloyu sil.
+yalniz = ["EKO", "MOT"]
+
 [kos.pencere_tahmin]
 opus = 200000
 sonnet = 200000

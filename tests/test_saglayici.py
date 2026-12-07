@@ -14,7 +14,7 @@ class SaglayiciTest(unittest.TestCase):
         self.ev = Path(self.tmp.name)
 
     def _env(self, **kw: str):
-        e = {k: v for k, v in os.environ.items() if k != "CLAUDE_CONFIG_DIR"}
+        e = {k: v for k, v in os.environ.items() if k not in ("CLAUDE_CONFIG_DIR", "YH_KOS_SURUCU")}
         e.update(kw)
         return mock.patch.dict(os.environ, e, clear=True), mock.patch.object(Path, "home", return_value=self.ev)
 
@@ -59,6 +59,30 @@ class SaglayiciTest(unittest.TestCase):
         with a, b:
             self.assertEqual(saglayici.tum_ayar_dizinleri(), [self.ev / ".claude", self.ev / ".claude-x-ikinci"])
 
+    def test_kanca_girdisi_ve_oturum(self) -> None:
+        import io
+
+        class _G:
+            def __init__(self, b: bytes) -> None:
+                self.buffer = io.BytesIO(b)
+
+        for ham, beklenen in ((b'{"session_id": "s1"}', {"session_id": "s1"}), (b"", {}), (b"[1]", {}), (b"{bozuk", {})):
+            with mock.patch("sys.stdin", _G(ham)):
+                self.assertEqual(saglayici.kanca_girdisi_oku(), beklenen)
+        with mock.patch.dict(os.environ, {"CLAUDE_CODE_SESSION_ID": "env1"}):
+            self.assertEqual(saglayici.oturum_kimligi({}), "env1")
+            self.assertEqual(saglayici.oturum_kimligi({"session_id": "s"}), "s")
+            self.assertEqual(saglayici.oturum_kimligi({}, False), "")
+
+    def test_alt_oturum_ve_karsilandi_yolu(self) -> None:
+        a, b = self._env()
+        with a, b:
+            self.assertFalse(saglayici.alt_oturum_mu())
+            self.assertEqual(saglayici.karsilandi_yolu(), self.ev / ".claude" / "yh-karsilandi.json")
+        a, b = self._env(YH_KOS_SURUCU="1")
+        with a, b:
+            self.assertTrue(saglayici.alt_oturum_mu())
+
 
 class OturumBaslatmaTest(unittest.TestCase):
     def test_claude_komutu_oncelik(self) -> None:
@@ -92,34 +116,6 @@ class OturumBaslatmaTest(unittest.TestCase):
         o = saglayici.oturum_ortami(Path("/h/.claude-b"), {"A": "1"})
         self.assertEqual(o["CLAUDE_CONFIG_DIR"], str(Path("/h/.claude-b")))
         self.assertNotIn("CLAUDE_CONFIG_DIR", saglayici.oturum_ortami(None, {}))
-
-
-if __name__ == "__main__":
-    unittest.main()
-
-    def test_kanca_girdisi_ve_oturum(self) -> None:
-        import io
-
-        class _G:
-            def __init__(self, b: bytes) -> None:
-                self.buffer = io.BytesIO(b)
-
-        for ham, beklenen in ((b'{"session_id": "s1"}', {"session_id": "s1"}), (b"", {}), (b"[1]", {}), (b"{bozuk", {})):
-            with mock.patch("sys.stdin", _G(ham)):
-                self.assertEqual(saglayici.kanca_girdisi_oku(), beklenen)
-        with mock.patch.dict(os.environ, {"CLAUDE_CODE_SESSION_ID": "env1"}):
-            self.assertEqual(saglayici.oturum_kimligi({}), "env1")
-            self.assertEqual(saglayici.oturum_kimligi({"session_id": "s"}), "s")
-            self.assertEqual(saglayici.oturum_kimligi({}, False), "")
-
-    def test_alt_oturum_ve_karsilandi_yolu(self) -> None:
-        a, b = self._env()
-        with a, b:
-            self.assertFalse(saglayici.alt_oturum_mu())
-            self.assertEqual(saglayici.karsilandi_yolu(), self.ev / ".claude" / "yh-karsilandi.json")
-        a, b = self._env(YH_KOS_SURUCU="1")
-        with a, b:
-            self.assertTrue(saglayici.alt_oturum_mu())
 
 
 class AyiklamaTest(unittest.TestCase):
@@ -280,3 +276,45 @@ class GitSaglayiciTest(unittest.TestCase):
         self.assertEqual(env.get("GIT_AUTHOR_NAME"), "yh")
         self.assertEqual(env.get("GIT_AUTHOR_EMAIL"), "yh@localhost")
         self.assertEqual(env.get("GIT_TERMINAL_PROMPT"), "0")
+
+
+class PrSaglayiciTest(unittest.TestCase):
+    """EKO-GIT-12: PR işlemleri sağlayıcıda. Gerçek `gh` / ağ çağrılmaz."""
+
+    def _ac(self, tur: str) -> str:
+        return saglayici.saglayici_olustur(tur).pr_ac(Path("."), "origin", "main", "yh/m/x", "b", "g")
+
+    def test_github_gh_yoksa_elle_yol(self) -> None:
+        with mock.patch("shutil.which", return_value=None), mock.patch("subprocess.run") as mr:
+            self.assertEqual(self._ac(""), "gh yok: PR'ı elle aç (yh/m/x → main)")
+        mr.assert_not_called()
+
+    def test_github_acik_pr_varsa_yenisi_acilmaz(self) -> None:
+        with mock.patch("shutil.which", return_value="gh"), mock.patch("subprocess.run") as mr:
+            mr.return_value = mock.Mock(returncode=0, stdout="http://h/pull/1\n", stderr="")
+            self.assertEqual(self._ac("github"), "PR güncellendi: http://h/pull/1")
+        self.assertEqual(mr.call_count, 1)
+
+    def test_github_pr_acar_ve_hatayi_bildirir(self) -> None:
+        yok = mock.Mock(returncode=0, stdout="", stderr="")
+        with mock.patch("shutil.which", return_value="gh"), mock.patch("subprocess.run") as mr:
+            mr.side_effect = [yok, mock.Mock(returncode=0, stdout="http://h/pull/2\n", stderr="")]
+            self.assertEqual(self._ac("github"), "PR açıldı: http://h/pull/2")
+            self.assertEqual(mr.call_args[0][0][:5], ["gh", "pr", "create", "--base", "main"])
+            mr.side_effect = [yok, mock.Mock(returncode=1, stdout="", stderr="olmadı")]
+            self.assertEqual(self._ac("github"), "PR açılamadı (olmadı); elle aç: yh/m/x → main")
+
+    def test_github_pr_listesi_okumaz(self) -> None:
+        self.assertIsNone(saglayici.saglayici_olustur("github").acik_prler(Path("."), "origin", "main"))
+
+    def test_gitea_adres_yoksa_elle_yol_ve_istek_yok(self) -> None:
+        git_yok = mock.patch.object(saglayici.GiteaSaglayici, "git_calistir", return_value=(1, "", ""))
+        with mock.patch.dict(os.environ, {"GITEA_URL": ""}), git_yok, mock.patch("urllib.request.build_opener") as ac:
+            metin = self._ac("gitea")
+        self.assertIn("PR açılamadı (Gitea adresi yok", metin)
+        self.assertIn("elle aç: yh/m/x → main", metin)
+        ac.assert_not_called()
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import fnmatch
+import functools
 import re
+from pathlib import Path
 
 from . import evre, olay
 from .bicim import BITMIS, Madde
@@ -313,9 +315,24 @@ def plansiz_dallar(h: Harita) -> list[str]:
     return kodlar
 
 
+@functools.lru_cache(maxsize=8)
+def _makine_ad(kok: str) -> str:
+    from .ekip import makine_adi
+
+    return makine_adi(Path(kok))
+
+
 def kapsam(h: Harita) -> list[str]:
-    """`[kos] yalniz`: koşunun yalnız alacağı kategori / alan kodları (kişi isteği 2026-12-05); boş = bütün proje."""
-    v = h.ayar.ham.get("kos", {}).get("yalniz", [])
+    """`[kos] yalniz`: koşunun yalnız alacağı kategori / alan kodları (kişi isteği 2026-12-05); boş = bütün proje.
+    `[kos.makine.<ad>] yalniz` o makinede bunun yerine geçer (`git config yh.makine`; kişi isteği 2026-12-07: laptop
+    EKO alanı boşalmadan Motor işi alsın). Makine tablosu yoksa git'e sorulmaz."""
+    kos = h.ayar.ham.get("kos", {})
+    v = kos.get("yalniz", [])
+    makineler = kos.get("makine", {})
+    if isinstance(makineler, dict) and makineler:
+        ozel = makineler.get(_makine_ad(str(h.ayar.kok)), {})
+        if isinstance(ozel, dict) and "yalniz" in ozel:
+            v = ozel["yalniz"]
     v = [v] if isinstance(v, str) else v
     return [str(x).strip().upper() for x in v if str(x).strip()] if isinstance(v, list) else []
 
