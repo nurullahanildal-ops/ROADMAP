@@ -1,20 +1,20 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %97 (1040 / 1071 yaprak) · güncellendi 2026-12-08T01:46:01+03:00
+yol-haritasi · %97 (1042 / 1071 yaprak) · güncellendi 2026-12-08T02:32:40+03:00
 
-▶ **[[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-2a|EKO-KTL-2a]]** Kurulum ve klon · sırada
-  Ekosistem › FAZ 2 Laptop katılım kapısı › 2 › 2a
+▶ **[[Plan yürütücü 23 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-119c|MOT-KOS-119c]]** Gerçek laptopta tek uzak tam takım denemesi (ana oturum, ssh) · sırada
+  Motor › Plan yürütücü (23. parça) › 119 › 119c
 
 ## Sırada
 
-1. [[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-2a|EKO-KTL-2a]] Kurulum ve klon
-2. [[Plan yürütücü 23 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-119c|MOT-KOS-119c]] Gerçek laptopta tek uzak tam takım denemesi (ana oturum, ssh)
-3. [[FAZ 1 Ortak Git altyapısı 2 — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-10|EKO-GIT-10]] Gitea Actions runner: CI yerelde koşsun
-4. [[Beyin ve devir 3 — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı#^mot-bey-14a|MOT-BEY-14a]] Skill, ajan ve küresel kural
+1. [[Plan yürütücü 23 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-119c|MOT-KOS-119c]] Gerçek laptopta tek uzak tam takım denemesi (ana oturum, ssh)
+2. [[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-2a|EKO-KTL-2a]] Kurulum ve klon
+3. [[Beyin ve devir 3 — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı#^mot-bey-14a|MOT-BEY-14a]] Skill, ajan ve küresel kural
+4. [[FAZ 1 Ortak Git altyapısı 2 — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-10|EKO-GIT-10]] Gitea Actions runner: CI yerelde koşsun
 5. [[FAZ 7 Profesyonel kokpit 2 — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-13|EKO-KPT-13]] Dosya Merkezi: uzak dosya makine etiketiyle
 6. [[FAZ 7 Profesyonel kokpit 2 — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-14|EKO-KPT-14]] Yeni altı sekme panel yerleşiminde sekme olarak gruplansın, yükseklik yetsin
-7. [[Ekip kipi 2 — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-16|MOT-EKP-16]] Panel cevabı yalnız sorunun sahibi makinede karara dönüşsün; öteki makine kopya karar açmasın, kapsam dışı (EKO) notuna yazmasın (bugün laptop K-0420, K-0430, K-0440 kopyalarını açtı, dal çakıştı)
+7. [[Beyin ve devir 3 — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı#^mot-bey-15|MOT-BEY-15]] Vekil kararını çağıranlar doğru anlatsın ve uygulasın
 8. [[Sorgu 4 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-23|MOT-SRG-23]] Sorgu taraması şablon sorularında kimliği farklı kararları çelişki saymasın; düzen kaydı kaynağı kisi olmasın
 
 ## Kişi kararı bekliyor
@@ -36,4 +36,4 @@ yol-haritasi · %97 (1040 / 1071 yaprak) · güncellendi 2026-12-08T01:46:01+03:
 - [[S-0123 YAY-HER-18 Sorgu düzeltmesi Paketteki tek YÜKSEK m]] (karar)
 - [[S-0125 Skill önerisi «mot-bey» iş türü tekrarlıyor]] (skill)
 
-Biten / iptal yaprak: 1063
+Biten / iptal yaprak: 1065
