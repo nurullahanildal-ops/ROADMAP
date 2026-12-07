@@ -5,7 +5,7 @@ from __future__ import annotations
 import unittest
 
 from tests.ornek import KasaTesti
-from yolharitasi import suzgec
+from yolharitasi import islem, kos, olay, suzgec
 from yolharitasi.sira import elle_oturum_mu, kapi, onay_cevabi_mi, sirala
 
 NOT = "alanlar/Backend-Çekirdek/Ses yolu.md"
@@ -52,6 +52,19 @@ class ElleOturumTesti(KasaTesti):
         self.onay_yaz("  - onay:: kişi 2026-11-28 panelden: onay\n  - oturum:: elle")
         self.assertIn("be-ses-3", self.kimlikler(otomatik=False))
         self.assertNotIn("be-ses-3", self.kimlikler(otomatik=True))
+
+    def test_yuruyen_elle_madde_kosuyu_durdurmaz(self) -> None:
+        # 2026-12-07: `[/]` kalmış elle oturumlu madde (EKO-GIT-10) gece koşusunu "DUR kapı: kişi (elle oturum)" ile bitirdi
+        # cevaplı (karar::) madde askıya alınmaz: bırakılınca `[ ]` kalır, elle oturum alır
+        self.onay_yaz("  - onay:: kişi 2026-11-28 panelden: onay\n  - oturum:: elle\n  - karar:: K-0001")
+        islem.basla(self.ayar, "be-ses-3")
+        p = kos.sonraki(self.ayar)
+        self.assertNotIn("elle oturum", p)
+        self.assertEqual(self.harita().madde("be-ses-3").kutu, " ")
+        birakilan = [o for o in olay.oku(self.ayar.durum_dizini) if o.get("olay") == "kos_geri_birakildi"]
+        self.assertEqual([o["id"] for o in birakilan], ["be-ses-3"])
+        self.assertNotIn("be-ses-3", self.kimlikler(otomatik=True))  # koşu yeniden almaz; elle oturum alır
+        self.assertIn("be-ses-3", self.kimlikler(otomatik=False))
 
     def test_siniflayici(self) -> None:
         self.assertFalse(onay_cevabi_mi("Bekle, sonra sor"))

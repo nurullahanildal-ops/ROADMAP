@@ -21,6 +21,8 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 
+from . import uzak_ssh
+
 PAZAR = "claude-plugins-official"
 PAZAR_KAYNAK = "anthropics/claude-plugins-official"
 SKILL_CREATOR = f"skill-creator@{PAZAR}"
@@ -196,14 +198,14 @@ def katilim_denetle(depo: Path, calistir: Calistir = _calistir, ev: Path | None 
 
     if blok:
         # StrictHostKeyChecking=yes: denetim known_hosts'a yazmaz.
-        kod, c = calistir(["ssh", "-T", "-o", "BatchMode=yes", "-o", "StrictHostKeyChecking=yes",
+        kod, c = calistir([uzak_ssh.ssh_komutu(), "-T", "-o", "BatchMode=yes", "-o", "StrictHostKeyChecking=yes",
                            "-o", "ConnectTimeout=5", GITEA_HOST], None)
         tamam = kod == 0
         ayrinti = "SSH girişi var" if tamam else (c.strip().splitlines() or [f"çıkış {kod}"])[-1][:120]
     else:
         tamam, ayrinti = False, "denenmedi (Host gitea yok)"
     b.append(Bulgu("Gitea erişimi", tamam, ayrinti, elle="" if tamam else (
-        f"ssh -T {GITEA_HOST} (ilk bağlantıda parmak izini doğrulayıp onayla; masaüstü açık ve aynı ağda olmalı)"
+        f"Elle dene: ssh -T {GITEA_HOST} (ilk bağlantıda parmak izini doğrulayıp onayla; masaüstü açık ve aynı ağda olmalı)"
     )))
 
     kod, c = calistir(["git", "-C", str(depo), "config", "--get", "yh.makine"], None)
