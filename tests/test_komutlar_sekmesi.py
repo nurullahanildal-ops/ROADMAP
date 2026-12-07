@@ -31,9 +31,9 @@ class VeriTest(unittest.TestCase):
             self.assertTrue(c["ne"], c["ad"])
             self.assertTrue(c["zaman"], c["ad"])
 
-    def test_yedi_tarif_ve_yarim_proje_sirasi(self) -> None:
+    def test_alti_tarif_ve_yarim_proje_sirasi(self) -> None:
         t = {x["anahtar"]: x for x in komutlar.komutlar()["tarifler"]}
-        self.assertEqual(set(t), {"yeni", "yarim", "gunduz", "gece", "fikir", "sorgu", "yayin"})
+        self.assertEqual(set(t), {"yeni", "yarim", "kos", "fikir", "sorgu", "yayin"})
         self.assertEqual([a["komut"] for a in t["yarim"]["adimlar"]], ["/yh-kur", "/yh sorular", "/yh-kos"])
         self.assertNotIn("/yh-sorgula", [a["komut"] for a in t["yarim"]["adimlar"]])
 
@@ -43,8 +43,8 @@ class VeriTest(unittest.TestCase):
         self.assertEqual(s("yarim", kurulu=False), 0)
         self.assertEqual(s("yarim", kurulu=True, soru=2), 1)
         self.assertEqual(s("yarim", kurulu=True, soru=0), 2)
-        self.assertEqual(s("gece", canli=True), 1)
-        self.assertEqual(s("gece", canli=False), 0)
+        self.assertEqual(s("kos", canli=True), 1)
+        self.assertEqual(s("kos", canli=False), 0)
 
 
 @unittest.skipUnless(NODE, "node yok")
@@ -56,7 +56,7 @@ class SekmeTest(unittest.TestCase):
             self.assertIn(c["ad"], h)
             self.assertIn(c["zaman"], h)
         self.assertIn("Tarifler", h)
-        self.assertEqual(h.count('aria-current="step"'), 7)  # tarif başına bir sıradaki adım
+        self.assertEqual(h.count('aria-current="step"'), 6)  # tarif başına bir sıradaki adım
         self.assertIn('data-metin="/yh sorular"', h)
         self.assertIn("sıradaki", h)
 

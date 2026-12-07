@@ -23,7 +23,7 @@ class KomutYukuTesti(unittest.TestCase):
                     self.assertRegex(paragraf, KOSUL, f"{ad}: kos.md yalnız DUR / hata dalında anılır: {paragraf[:80]}")
 
     def test_varsayilan_yol_tek_komutla_tarifli(self) -> None:
-        self.assertIn("yh kos devret --kip kos", (KOK / "commands" / "yh-kos.md").read_text(encoding="utf-8"))
+        self.assertIn("yh kos devret --kip gece", (KOK / "commands" / "yh-kos.md").read_text(encoding="utf-8"))
         for ad in KOMUTLAR:
             self.assertIn("yh kos devret --kip gece", (KOK / "commands" / ad).read_text(encoding="utf-8"))
 

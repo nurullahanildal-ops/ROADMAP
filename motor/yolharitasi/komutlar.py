@@ -34,15 +34,11 @@ TARIFLER: list[tuple[str, str, list[tuple[str, str]]]] = [
         ("/yh sorular", "zincir kendiliğinden sorular getirir; cevaplarsın"),
         ("/yh-kos", "kalan işleri yürütür (/yh-sorgula gerekmez)"),
     ]),
-    ("gunduz", "Gündüz koşusu", [
-        ("/yh-kos", "koşuyu başlatır"),
+    ("kos", "Koşu", [  # MOT-KOS-128c: tek komut; gündüz / gece ayrımı yok
+        ("/yh-kos", "koşuyu başlatır; sen durdurana kadar sürer"),
         ("/yh-kos durum", "nerede olduğuna bakarsın"),
+        ("/yh-kos dur", "eldeki iş bitince durdurursun"),
         ("/yh-yapilanlar", "biten işleri sade dille okursun"),
-    ]),
-    ("gece", "Gece koşusu", [
-        ("/yh-kos gece", "gece dalında başlatır, limitte bekler"),
-        ("/yh-kos durum", "sabah ne olduğuna bakarsın"),
-        ("/yh-yapilanlar tum", "başından beri yapılanları okursun"),
     ]),
     ("fikir", "Fikir", [
         ("/yh-fikir <not>", "fikri alır, soruları sorar"),
@@ -132,7 +128,7 @@ def siradaki(anahtar: str, kurulu: bool, soru: int, canli: bool) -> int:
     """Tarifte sıradaki adımın sırası (0'dan). Kurulmamışsa ilk adım; bekleyen soru varsa `sorular`; koşu canlıysa `durum`."""
     if anahtar in ("yeni", "yarim"):
         return 0 if not kurulu else 1 if soru else 2
-    if anahtar in ("gunduz", "gece"):
+    if anahtar == "kos":
         return 1 if canli else 0
     if anahtar == "fikir":
         return 1 if soru else 0

@@ -403,7 +403,7 @@ function ajanlarHtml(c, simdi) {
 function canliBantHtml(c, su, simdi, v) {
   su = su || {};
   c = c || { canli: !!su.canli, kod: su.madde || "", adim: su.adim || 0, son: su.son || "", kip: su.kip || "", adimlar: [] };
-  var kip = (c.kip || su.kip) === "gece" ? "Gece koşusu" : "Koşu";
+  var kip = "Koşu"; // MOT-KOS-128c: tek kip
   var dk = (c.duraklatilan || [])[0];
   if (dk && dk.kod) return duraklatBantHtml(dk.kod, kip, v, c);
   if (c.canli) {
@@ -748,7 +748,7 @@ function ustSerit(v, z) {
   var renk = (s.renkler || []).map(function (r) {
     return '<span class="renk r-' + esc(r.kod) + (Number(r.sayi) ? "" : " sifir") + '"><i></i>' + esc(r.ad) + " <b>" + r.sayi + "</b></span>";
   }).join("");
-  var hap = '<span class="hap canlihap ' + (su.canli ? "canli" : "durdu") + '" role="button" tabindex="0" title="' + esc(su.son ? "Son adım: " + su.son + " · tıkla: son adımlar" : "Koşu · tıkla: son adımlar") + '">' + (su.kip === "gece" ? "Gece koşusu: " : "Koşu: ") + (su.canli ? "Canlı" : "Durdu") + (su.makine ? " · " + ekipAdi(su.makine) : "") + (su.madde ? " · " + esc(su.madde) : "") + (su.adim ? " · " + su.adim + " adım" : "") + "</span>";
+  var hap = '<span class="hap canlihap ' + (su.canli ? "canli" : "durdu") + '" role="button" tabindex="0" title="' + esc(su.son ? "Son adım: " + su.son + " · tıkla: son adımlar" : "Koşu · tıkla: son adımlar") + '">' + "Koşu: " + (su.canli ? "Canlı" : "Durdu") + (su.makine ? " · " + ekipAdi(su.makine) : "") + (su.madde ? " · " + esc(su.madde) : "") + (su.adim ? " · " + su.adim + " adım" : "") + "</span>";
   // Ekip kipi: öteki makinede bitmiş ama bu ağaçta henüz açık maddeler (ana dal / birleşmeyi bekleyen dallar) sayıya
   // katıldı; kaçının PR'da beklediği ayrıca yazılır (iki makinenin paneli aynı sayıyı gösterir).
   var ort = (s.ekip || {}).ortak || {};

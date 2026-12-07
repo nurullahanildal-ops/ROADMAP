@@ -167,16 +167,16 @@ class SadeDenetimTesti(KasaTesti):
                 self.assertIn(ifade.lower(), m.lower(), (ad, ifade))
 
     def test_komut_sadelesmesi(self) -> None:
-        """MOT-HRT-27b: gece ve tum asıl komutun argümanı; eski adlar takma ad olarak yeni adı gösterir."""
+        """MOT-HRT-27b / MOT-KOS-128c: tum asıl komutun argümanı, koşu tek kip; eski adlar takma ad olarak yeni adı gösterir."""
         from pathlib import Path
 
         kok = Path(__file__).resolve().parent.parent / "commands"
         kos = (kok / "yh-kos.md").read_text(encoding="utf-8")
         self.assertIn("--kip gece", kos)
-        self.assertIn("gece", kos.split("argument-hint:")[1].splitlines()[0])
+        self.assertIn("dur", kos.split("argument-hint:")[1].splitlines()[0])  # MOT-KOS-128c: tek kip, dur kişide
         yap = (kok / "yh-yapilanlar.md").read_text(encoding="utf-8")
         self.assertIn("tum", yap.split("argument-hint:")[1].splitlines()[0])
-        for eski, yeni in (("yh-gece.md", "/yh-kos gece"), ("yh-tumyapilanlar.md", "/yh-yapilanlar tum")):
+        for eski, yeni in (("yh-gece.md", "/yh-kos"), ("yh-tumyapilanlar.md", "/yh-yapilanlar tum")):
             self.assertIn(yeni, (kok / eski).read_text(encoding="utf-8"), eski)
 
 

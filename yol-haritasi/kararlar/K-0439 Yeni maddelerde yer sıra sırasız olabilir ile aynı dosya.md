@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: kisi
 tarih: 2026-12-07
 dugum: mot-kos-128c
+uygulandi: 2026-12-07
 ---
 # K-0439 Yeni maddelerde yer / sıra: MOT-KOS-128c sırasız olabilir: EKO-KTL-3c ile aynı dosya (motor/yolharitasi/cli.py), aralarında bağ yok (+11 madde daha). Ne yapılsın?
 
