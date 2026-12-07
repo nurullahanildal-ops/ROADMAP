@@ -59,7 +59,7 @@ kilometre: "[[FAZ 1 Ortak Git altyapısı]]"
   - bulundu:: eko-git-12
   - oncelik:: P3
   - kanit:: test 32/32 tests/test_saglayici.py (önce 30; YH_KOS_SURUCU açık ve kapalı) · dosya: tests/test_saglayici.py · ruff/mypy temiz
-- [?] **16** Gitea servisi Uygulama Denetimi'ne takılıyor: kalıcı açılış yolu [id:: eko-git-16] ^eko-git-16
+- [ ] **16** Gitea servisi Uygulama Denetimi'ne takılıyor: kalıcı açılış yolu [id:: eko-git-16] ^eko-git-16
   - kabul:: sc.exe start 4551 verdi, gitea.exe elle web komutuyla çalışıyor; güvenlik ayarı değişmez; başlatıcı PATH'e Git bash'i ekler (SCRIPT_TYPE uyarısı), ilk kurulumda gitea migrate koşar; yeniden açılışta /api/v1/version 200
   - efor:: sonnet-medium
   - oncelik:: P1
@@ -73,6 +73,7 @@ kilometre: "[[FAZ 1 Ortak Git altyapısı]]"
   - secenek:: Görev de 4551 / hata verdi (baslat.log ekli)
   - secenek:: Henüz koşmadım, sonra
   - oneri:: 200 döndü, gitea görevle açıldı
+  - karar:: K-0366
 - [ ] **17** kur.ps1 app.ini: SSH kullanıcısı git, adres LAN IP [id:: eko-git-17] ^eko-git-17
   - kabul:: BUILTIN_SSH_SERVER_USER = git; DOMAIN/SSH_DOMAIN/ROOT_URL 10.77.0.1; ssh://git@10.77.0.1:2222/... ile klon geçer (bugün kullanıcı adı bu makinenin Windows hesabı, adres localhost)
   - efor:: sonnet-low
