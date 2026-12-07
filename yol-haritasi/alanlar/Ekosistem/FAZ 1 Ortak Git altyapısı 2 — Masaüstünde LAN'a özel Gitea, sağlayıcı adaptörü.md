@@ -42,6 +42,7 @@ kilometre: "[[FAZ 1 Ortak Git altyapısı]]"
   - oneri:: Kurulum yardımıyla birlikte elle oturumda yapalım (kurulum onayı o oturumda)
   - karar:: K-0364
   - kanit:: ölçüm gerçek Gitea 1.22.6 (masaüstü 10.77.0.1): aynı makinede 2 klon 20 eşzamanlı tur tek kazanan (11/9), 0 çift, 0 hata; masaüstü HTTP + laptop SSH iki makine 3 koşu 60 madde: her maddede tek sahip, uzak ref kazananla aynı, 0 hata, kayan gecikmeli koşuda kesişme 4-5. tur (masaüstü 5, laptop 10); birak: sahip olmayan SahipVar, sahibi siler; PR: pr_ac açtı #1, ikinci çağrı aynı PR, acik_prler doğru · commit 38376d14 (duvar düzeltmesi) · yeni işler EKO-GIT-16/17/18
+  - bulunan:: 0/3
 - [x] **14** Ekip PR testleri sağlayıcıya göre güncellenir, ekip_kos geçici adları kalkar [id:: eko-git-14] ^eko-git-14
   - efor:: sonnet-medium
   - dosyalar:: tests/test_ekip_kos.py,motor/yolharitasi/ekip_kos.py

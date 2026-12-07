@@ -107,7 +107,7 @@ Amaç: Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü, GitHub aynası,
     - efor:: sonnet-medium
     - oncelik:: P1
     - kanit:: test 100/100 tests.test_ekip_al/esit/kos/uzak/gorunum, test_kos_ekip_bekle, test_saglayici · ruff/mypy temiz · dosya: motor/yolharitasi/ekip_kos.py · üye PR'ı ve yh ekip al PR listesi Gitea REST (sahte yerel sunucuyla), sahip/istek ref yarışı çıplak depoyla; gerçek Gitea sınanmadı (kişi kuracak), nabız ref'i yarış testinde yok (makine başına tek yazar)
-    - bulunan:: 1/2
+    - bulunan:: 2/2
 - [x] **6** Yedek [id:: eko-git-6] [dependsOn:: eko-git-3] ^eko-git-6
   - kaynak:: [[F-0073 FAZ 1 Ortak Git altyapısı Gitea sunucusu, sağlayıcı adaptörü]]
   - efor:: sonnet-medium

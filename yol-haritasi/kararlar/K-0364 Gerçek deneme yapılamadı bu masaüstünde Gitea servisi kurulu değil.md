@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: kisi
 tarih: 2026-12-07
 dugum: eko-git-13
+uygulandi: 2026-12-07
 ---
 # K-0364 Gerçek deneme yapılamadı: bu masaüstünde Gitea servisi kurulu değil, erişim anahtarı (GITEA_TOKEN) ve gitea uzağı da yok. Ayrıca gece koşusunda ağ yasak. Bu iş nasıl ilerlesin?
 
