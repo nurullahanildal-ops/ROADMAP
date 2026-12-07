@@ -19,10 +19,10 @@ kilometre: "[[FAZ 1 Ortak Git altyapısı]]"
   - alinti:: motor/yolharitasi/eko/saglik.py:11#36d78a22
   - oncelik:: P3
   - kanit:: test 75/75 (test_eko_katilim, test_eko_saglik, test_kur_kullanici, test_ortam, test_cli_esleme, test_gizlilik) · ruff/mypy temiz · Gitea adresi, SSH portu, katılım makinesi, hizmet adı .yolharitasi.toml [eko]'dan, öntanımsız; bölüm yoksa uygulanmaz · yh eko saglik git çıkış 0: http 200, ssh OK, sürüm 1.22.6, servis denetlenmiyor
-  - bulunan:: 0/1
-- [ ] **28** Katılım kartı ve Gitea betiklerindeki kalan kişiye özel sabitler ayara taşınsın (klasör, GitHub adresi, ilk görevler, LAN IP) [id:: eko-git-28] ^eko-git-28
+  - bulunan:: 1/1
+- [x] **28** Katılım kartı ve Gitea betiklerindeki kalan kişiye özel sabitler ayara taşınsın (klasör, GitHub adresi, ilk görevler, LAN IP) [id:: eko-git-28] ^eko-git-28
   - efor:: sonnet-medium
-  - dosyalar:: motor/yolharitasi/eko/katilim.py,araclar/gitea/kur.ps1,araclar/gitea/guvenlik-duvari.ps1
+  - dosyalar:: motor/yolharitasi/eko/katilim.py, araclar/gitea/kur.ps1, araclar/gitea/guvenlik-duvari.ps1, tests/test_eko_katilim.py, tests/test_gitea_duvar.py, tests/test_gitea_kur.py
   - sade:: Başka birinin bilgisayarında da çalışsın diye kalan kişisel değerler ayardan okunsun
   - kuyruk:: sonra
   - bulundu:: eko-git-27
@@ -32,3 +32,14 @@ kilometre: "[[FAZ 1 Ortak Git altyapısı]]"
   - oneri:: Bulgudaki taşıma / sıra düzeltmesi yapılsın
   - karar:: K-0417
   - oncelik:: P3
+  - kanit:: test 53/53 tests/test_eko_katilim.py tests/test_gitea_duvar.py tests/test_gitea_kur.py · ruff/mypy temiz · PS ParseFile 0 hata · gerçek kurulum yapılmadı, kişi uygulayacak
+- [?] **29** Bu makinenin [eko] ayarına lan_ip, laptop_ip, gitea_klasor, klon_klasoru, yh_adres, ilk_gorevler yazılsın; dump.ps1 klasör sabiti de ayardan okunsun [id:: eko-git-29] ^eko-git-29
+  - efor:: sonnet-medium
+  - dosyalar:: .yolharitasi.toml,araclar/gitea/dump.ps1,tests/test_gitea_dump.py
+  - sade:: Bu bilgisayarın Gitea değerleri ayar dosyasına yazılsın, yedek betiği de oradan okusun
+  - kuyruk:: sonra
+  - bulundu:: eko-git-28
+  - soru:: Yeni maddelerde yer / sıra: EKO-KTL-5 sırasız olabilir: EKO-GIT-29 ile aynı dosya (.yolharitasi.toml), aralarında bağ yok; EKO-VRZ-1a sırasız olabilir: EKO-GIT-29 ile aynı dosya (.yolharitasi.toml), aralarında bağ yok (+1 madde daha); MOT-KOS-122 sırasız olabilir: EKO-GIT-29 ile aynı dosya (.yolharitasi.toml), aralarında bağ yok (+2 madde daha). Ne yapılsın?
+  - secenek:: Bulgudaki taşıma / sıra düzeltmesi yapılsın
+  - secenek:: Maddeler böyle kalsın
+  - oneri:: Bulgudaki taşıma / sıra düzeltmesi yapılsın

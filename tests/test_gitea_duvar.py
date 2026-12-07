@@ -16,8 +16,9 @@ class TestGiteaDuvarBetik(unittest.TestCase):
         self.assertTrue(BETIK.exists())
 
     def test_laptop_ip_izinli(self):
-        # Yalnız laptop (10.77.0.2) + yerel erişebilmeli
-        self.assertIn('10.77.0.2', self.icerik)
+        # Yalnız laptop + yerel erişebilmeli; adres parametreden ya da [eko] ayarından (EKO-GIT-28)
+        self.assertIn("Eko-Deger $LaptopIp 'laptop_ip' $IP_DESENI", self.icerik)
+        self.assertNotIn('10.77.', self.icerik)
 
     def test_loopback_kurala_yazilmaz(self):
         # New-NetFirewallRule -RemoteAddress geri döngü adresini reddeder (0x80070057); yerel trafik zaten süzülmez.

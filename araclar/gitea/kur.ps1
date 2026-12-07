@@ -9,6 +9,12 @@
     Kurulu makinede yalniz adres ayari icin: .\kur.ps1 -Kur -YalnizAyar
 .PARAMETER Kur
     Gercek kurulum; her adim icin onay istenir.
+.PARAMETER LanIp
+    Laptop'un baglandigi masaustu adresi; verilmezse [eko] lan_ip.
+.PARAMETER KurulumKok
+    Kurulum klasoru (son parcasinda 'gitea' gecer); verilmezse [eko] gitea_klasor.
+.PARAMETER AyarYolu
+    Okunacak .yolharitasi.toml; verilmezse depo kokundeki.
 .PARAMETER YalnizBaslatici
     Indirme, kopyalama ve app.ini atlanir (SECRET_KEY ezilmez); yalniz baslat.ps1 + gorev kurulur.
 .PARAMETER YalnizAyar
@@ -16,10 +22,43 @@
     Gitea yeniden baslatilir ve satirlar dosyadan geri okunarak dogrulanir.
 #>
 
-param([switch]$Kur, [switch]$YalnizBaslatici, [switch]$YalnizAyar)
+param([switch]$Kur, [switch]$YalnizBaslatici, [switch]$YalnizAyar,
+      [string]$LanIp, [string]$KurulumKok, [string]$AyarYolu)
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
+
+# Kisiye ozel deger betikte durmaz: parametre ya da depo kokundeki .yolharitasi.toml [eko] (K-0403).
+function Eko-Oku {
+    param([string]$yol, [string]$anahtar)
+    if (-not (Test-Path -LiteralPath $yol)) { return '' }
+    $bolum = ''
+    foreach ($s in Get-Content -LiteralPath $yol -Encoding UTF8) {
+        if ($s -match '^\s*\[([^\]]+)\]') { $bolum = $Matches[1] }
+        elseif ($bolum -ceq 'eko' -and $s -cmatch ('^\s*' + $anahtar + '\s*=\s*(?:''([^'']*)''|"([^"\\]*)")')) {
+            return "$($Matches[1])$($Matches[2])"
+        }
+    }
+    return ''
+}
+
+# Deger yoksa kuru modda yer tutucu kalir, gercek uygulamada durur. Bicimsiz deger her modda durur.
+function Eko-Deger {
+    param([string]$verilen, [string]$anahtar, [string]$desen)
+    $deger = $verilen
+    if (-not $deger) { $deger = Eko-Oku $AyarYolu $anahtar }
+    if (-not $deger) {
+        if ($Kur) { throw "Ayar yok: $anahtar (.yolharitasi.toml [eko] ya da betik parametresi)" }
+        return "<$anahtar>"
+    }
+    if ($deger -cnotmatch $desen -or $deger -eq '0.0.0.0') { throw "Gecersiz ayar: $anahtar = $deger" }
+    return $deger
+}
+
+if (-not $AyarYolu) { $AyarYolu = Join-Path $PSScriptRoot '..\..\.yolharitasi.toml' }
+$IP_DESENI = '^((25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)\.){3}(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)$'
+# Klasorun mirasi kesilir (icacls): surucu koku ve 'gitea' gecmeyen klasor kabul edilmez.
+$KLASOR_DESENI = '^[A-Za-z]:(\\[A-Za-z0-9_-][A-Za-z0-9 _.-]*)*\\[A-Za-z0-9_-]*[Gg][Ii][Tt][Ee][Aa][A-Za-z0-9_-]*$'
 
 # ── Sabitler ──────────────────────────────────────────────────────────────────
 $GITEA_SURUMU    = '1.22.6'
@@ -28,7 +67,7 @@ $GITEA_SURUMU    = '1.22.6'
 #   (dl.gitea.com/gitea/1.22.6/ ayni dosyayi verir.) Surum degisirse bu deger de degisir.
 $GITEA_SHA256    = '8ad9571723ffb703aba7310ce05ada26851b97234aad89d79b4ba8eec7f400ba'
 $INDIRME_URL     = "https://dl.gitea.com/gitea/$GITEA_SURUMU/gitea-$GITEA_SURUMU-windows-4.0-amd64.exe"
-$KURULUM_KOK     = 'C:\VAREZ-SIRKET\80-SERVIS\gitea'
+$KURULUM_KOK     = Eko-Deger $KurulumKok 'gitea_klasor' $KLASOR_DESENI
 $EXE             = "$KURULUM_KOK\gitea.exe"
 $CONF_DIZIN      = "$KURULUM_KOK\custom\conf"
 $CONF            = "$CONF_DIZIN\app.ini"
@@ -38,7 +77,7 @@ $DEPO_KOK        = "$VERI_KOK\repos"
 $LOG_DIZIN       = "$KURULUM_KOK\log"
 $HTTP_PORT       = 3000
 $SSH_PORT        = 2222
-$LAN_IP          = '10.77.0.1'   # laptop'un baglandigi adres
+$LAN_IP          = Eko-Deger $LanIp 'lan_ip' $IP_DESENI   # laptop'un baglandigi adres
 $SSH_KULLANICI   = 'git'         # yazilmazsa Gitea'yi calistiran Windows hesabi olur
 $SERVIS_ADI      = 'gitea'    # eski servis (EKO-GIT-16: SYSTEM altinda 4551); varsa kaldirilir
 $GOREV_ADI       = 'gitea-baslat'

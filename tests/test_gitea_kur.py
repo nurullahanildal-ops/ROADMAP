@@ -3,6 +3,7 @@
 import pathlib
 import shutil
 import subprocess
+import tempfile
 import unittest
 
 BETIK = pathlib.Path('araclar/gitea/kur.ps1')
@@ -23,8 +24,38 @@ class TestGiteaKurBetik(unittest.TestCase):
     def test_sha256_sabiti_var(self):
         self.assertIn('GITEA_SHA256', self.icerik)
 
-    def test_kurulum_yolu_dogru(self):
-        self.assertIn(r'C:\VAREZ-SIRKET\80-SERVIS\gitea', self.icerik)
+    def test_kisiye_ozel_sabit_yok(self):
+        # EKO-GIT-28: klasör ve LAN adresi parametreden ya da [eko] ayarından gelir
+        self.assertNotIn('VAREZ', self.icerik)
+        self.assertNotIn('10.77.', self.icerik)
+        self.assertIn("Eko-Deger $KurulumKok 'gitea_klasor'", self.icerik)
+        self.assertIn("Eko-Deger $LanIp 'lan_ip'", self.icerik)
+
+    @unittest.skipUnless(shutil.which('powershell'), 'powershell yok')
+    def test_ayar_okuma_ve_bicim_denetimi(self):
+        # Yalnız okuma bölümü koşulur; betiğin geri kalanı çalışmaz
+        bolum = self.icerik[self.icerik.index('function Eko-Oku'):self.icerik.index('# ── Sabitler')]
+        bolum = bolum.replace('if (-not $AyarYolu) { $AyarYolu = Join-Path', '$null = (Join-Path')
+        bolum = bolum.replace(r"$PSScriptRoot '..\..\.yolharitasi.toml' }", "'a' 'b')")
+        with tempfile.TemporaryDirectory() as gecici:
+            ayar = pathlib.Path(gecici) / 'ayar.toml'
+            ayar.write_text("[baska]\nlan_ip = \"192.0.2.1\"\n[eko]\nlan_ip = \"192.0.2.10\"\n"
+                            "gitea_klasor = 'D:\\servis\\gitea'\n", encoding='utf-8')
+            kod = f"$Kur = $false; $AyarYolu = '{ayar}'\n" + bolum + (
+                "Eko-Deger '' 'lan_ip' $IP_DESENI\n"
+                "Eko-Deger '' 'gitea_klasor' $KLASOR_DESENI\n"
+                "Eko-Deger '' 'laptop_ip' $IP_DESENI\n"
+                "foreach ($k in 'C:\\', 'C:\\Windows', 'C:\\gitea\\..') {\n"
+                "  try { Eko-Deger $k 'gitea_klasor' $KLASOR_DESENI } catch { 'ret' } }\n"
+                "foreach ($i in 'Any', '0.0.0.0') { try { Eko-Deger $i 'lan_ip' $IP_DESENI } catch { 'ret' } }\n"
+                "$Kur = $true; try { Eko-Deger '' 'laptop_ip' $IP_DESENI } catch { 'ayar yok' }")
+            betik = pathlib.Path(gecici) / 'sina.ps1'
+            betik.write_text(kod, encoding='utf-8-sig')
+            sonuc = subprocess.run(['powershell', '-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass',
+                                    '-File', str(betik)], capture_output=True, text=True, errors='replace',
+                                   timeout=60, check=True)
+        self.assertEqual(sonuc.stdout.splitlines(), [
+            '192.0.2.10', 'D:\\servis\\gitea', '<laptop_ip>', 'ret', 'ret', 'ret', 'ret', 'ret', 'ayar yok'])
 
     def test_http_port_3000(self):
         self.assertIn('HTTP_PORT', self.icerik)
@@ -68,7 +99,7 @@ class TestGiteaKurBetik(unittest.TestCase):
                         self.icerik.index('Copy-Item -Path $BASLATICI_KAYNAK'))
 
     def test_yalniz_baslatici_app_ini_ezmez(self):
-        self.assertIn('param([switch]$Kur, [switch]$YalnizBaslatici, [switch]$YalnizAyar)', self.icerik)
+        self.assertIn('param([switch]$Kur, [switch]$YalnizBaslatici, [switch]$YalnizAyar,', self.icerik)
         atla = self.icerik.index('if ($YalnizBaslatici) {')
         son = self.icerik.index('}  # -YalnizBaslatici sonu')
         for adim in ('Invoke-WebRequest', 'Copy-Item -Path $gecici', 'Set-Content -Path $CONF'):
@@ -93,8 +124,8 @@ class TestGiteaKurBetik(unittest.TestCase):
         self.assertEqual(len(m.group(1)), 64)
 
     def test_ssh_kullanicisi_ve_lan_adresi(self):
-        # EKO-GIT-17: ssh://git@10.77.0.1:2222/...
-        for satir in ("$LAN_IP          = '10.77.0.1'", "$SSH_KULLANICI   = 'git'",
+        # EKO-GIT-17: ssh://git@<lan_ip>:2222/...
+        for satir in ("$SSH_KULLANICI   = 'git'",
                       'BUILTIN_SSH_SERVER_USER = $SSH_KULLANICI', 'SSH_DOMAIN         = $LAN_IP',
                       'DOMAIN             = $LAN_IP', 'ROOT_URL           = http://${LAN_IP}:$HTTP_PORT/'):
             self.assertIn(satir, self.icerik)

@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: kisi
 tarih: 2026-12-07
 dugum: eko-git-28
+uygulandi: 2026-12-07
 ---
 # K-0417 Yeni maddelerde yer / sıra: EKO-CKR-6b sırasız olabilir: EKO-GIT-28 ile aynı dosya (motor/yolharitasi/), aralarında bağ yok (+11 madde daha). Ne yapılsın?
 
