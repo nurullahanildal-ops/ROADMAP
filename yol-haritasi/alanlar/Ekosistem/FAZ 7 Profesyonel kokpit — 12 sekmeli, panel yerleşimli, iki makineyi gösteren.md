@@ -64,6 +64,7 @@ Amaç: 12 sekmeli, panel yerleşimli, iki makineyi gösteren, dosya ve çıktıl
     - efor:: sonnet-medium
     - oncelik:: P1
     - kanit:: test 4/4 (tests.test_kokpit_genel) · dosya: harita/kokpit.js · dosya: tests/test_kokpit_genel.py · ruff ve mypy temiz · ekran testindeki metro hatası HEAD temiz kopyada da aynı (1576px)
+    - bulunan:: 0/1
 - [ ] **4** Projeler ve Ekosistem Haritası [id:: eko-kpt-4] [dependsOn:: eko-kpt-2] ^eko-kpt-4
   - kaynak:: [[F-0079 FAZ 7 Profesyonel kokpit 12 sekme, panel yerleşimi]]
   - efor:: sonnet-medium
@@ -82,9 +83,9 @@ Amaç: 12 sekmeli, panel yerleşimli, iki makineyi gösteren, dosya ve çıktıl
 - [ ] **5** Dosya Merkezi [id:: eko-kpt-5] [dependsOn:: eko-kpt-2] ^eko-kpt-5
   - kaynak:: [[F-0079 FAZ 7 Profesyonel kokpit 12 sekme, panel yerleşimi]]
   - efor:: sonnet-medium
-  - [ ] **5a** TreeView [id:: eko-kpt-5a] ^eko-kpt-5a
+  - [x] **5a** TreeView [id:: eko-kpt-5a] ^eko-kpt-5a
     - kaynak:: [[F-0079 FAZ 7 Profesyonel kokpit 12 sekme, panel yerleşimi]]
-    - dosyalar:: eklenti/yh-harita/src/dosya/
+    - dosyalar:: eklenti/yh-harita/src/dosya/, eklenti/yh-harita/extension.js, eklenti/yh-harita/package.json, tests/test_eklenti_dosya.py
     - efor:: sonnet-medium
     - oncelik:: P1
     - soru:: Dosya listesi hazır, ama ekranda görünmesi için listede olmayan iki eklenti dosyası (ana dosya ve tanım dosyası) da değişmeli. Bu iş onları da değiştirebilsin mi?
@@ -92,6 +93,7 @@ Amaç: 12 sekmeli, panel yerleşimli, iki makineyi gösteren, dosya ve çıktıl
     - secenek:: Bağlama ayrı bir iş olarak açılsın
     - oneri:: Evet, iki dosya bu işin listesine eklensin
     - karar:: K-0461
+    - kanit:: test 3/3 tests/test_eklenti_dosya.py; eklenti + vsix testleri 207/207; ruff ve mypy temiz; dosya: eklenti/yh-harita/src/dosya/index.js
   - [ ] **5b** Eylemler [id:: eko-kpt-5b] [dependsOn:: eko-kpt-5a] ^eko-kpt-5b
     - kaynak:: [[F-0079 FAZ 7 Profesyonel kokpit 12 sekme, panel yerleşimi]]
     - dosyalar:: eklenti/yh-harita/src/dosya/

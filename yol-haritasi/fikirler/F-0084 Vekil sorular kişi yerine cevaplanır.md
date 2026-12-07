@@ -1,11 +1,14 @@
 ---
 tur: fikir
 id: F-0084
-durum: arastiriliyor
+durum: yerlesti
 kaynak: kisi
 tarih: 2026-12-07
 boyut: L
 merdiven: 1
+dogrulandi: evet
+maddeler: mot-bey-12, mot-bey-12a, mot-bey-12b, mot-bey-12c, mot-bey-13, mot-bey-13a, mot-bey-13b, mot-bey-14, mot-bey-14a, mot-bey-14b
+ilerleme: 0/10
 ---
 # F-0084 Vekil: sorular kişi yerine cevaplanır, kişiye yalnız kritik ve düz dilli soru
 
@@ -76,3 +79,8 @@ alan: MOT-BEY
 ## Etki
 
 Kutuda bekleyen 105 soru büyük ölçüde kalkar; koşu iç sorularda durmaz. Kişi yalnız yön değiştiren soruyla karşılaşır. Başka projelerin haritasına (Doublepc, BukalemunColors) vekil cevabı ve küresel CLAUDE.md'ye kural yazılır: kişinin "tüm projelerde" isteği bu onaydır.
+
+<!-- yh:baglar -->
+## Bağlar (yh üretti)
+- Maddeler: [[Beyin ve devir 3 — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı#^mot-bey-12a|MOT-BEY-12a]], [[Beyin ve devir 3 — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı#^mot-bey-12b|MOT-BEY-12b]], [[Beyin ve devir 3 — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı#^mot-bey-12c|MOT-BEY-12c]], [[Beyin ve devir 3 — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı#^mot-bey-12|MOT-BEY-12]], [[Beyin ve devir 3 — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı#^mot-bey-13a|MOT-BEY-13a]], [[Beyin ve devir 3 — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı#^mot-bey-13b|MOT-BEY-13b]], [[Beyin ve devir 3 — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı#^mot-bey-13|MOT-BEY-13]], [[Beyin ve devir 3 — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı#^mot-bey-14a|MOT-BEY-14a]], [[Beyin ve devir 3 — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı#^mot-bey-14b|MOT-BEY-14b]], [[Beyin ve devir 3 — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı#^mot-bey-14|MOT-BEY-14]]
+<!-- /yh:baglar -->

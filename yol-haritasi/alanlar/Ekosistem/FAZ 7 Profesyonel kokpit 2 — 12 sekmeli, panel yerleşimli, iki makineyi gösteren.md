@@ -16,7 +16,8 @@ kilometre: "[[FAZ 7 Profesyonel kokpit]]"
   - secenek:: Maddeler böyle kalsın
   - oneri:: Bulgudaki taşıma / sıra düzeltmesi yapılsın
   - karar:: K-0465
-- [?] **12** Ekran testi: yol haritası ilk ekranda değil [id:: eko-kpt-12] ^eko-kpt-12
+  - oncelik:: P3
+- [ ] **12** Ekran testi: yol haritası ilk ekranda değil [id:: eko-kpt-12] ^eko-kpt-12
   - efor:: sonnet-medium
   - dosyalar:: harita/kokpit.js,tests/test_harita_ekran.py
   - sade:: Üstteki yeni paneller yol haritasını ilk ekranın altına itiyor
@@ -25,3 +26,4 @@ kilometre: "[[FAZ 7 Profesyonel kokpit]]"
   - secenek:: Bulgudaki taşıma / sıra düzeltmesi yapılsın
   - secenek:: Maddeler böyle kalsın
   - oneri:: Bulgudaki taşıma / sıra düzeltmesi yapılsın
+  - karar:: K-0469

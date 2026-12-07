@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: kisi
 tarih: 2026-12-08
 dugum: eko-kpt-5a
+uygulandi: 2026-12-08
 ---
 # K-0461 Dosya listesi hazır, ama ekranda görünmesi için listede olmayan iki eklenti dosyası (ana dosya ve tanım dosyası) da değişmeli. Bu iş onları da değiştirebilsin mi?
 
