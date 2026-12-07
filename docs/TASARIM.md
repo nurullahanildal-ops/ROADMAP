@@ -1604,7 +1604,10 @@ aşarsa `yh kos kaydet` sonuna UYARI satırı yazar ve olaya `tavan` alanını k
 - **Sahiplik:** `refs/yh/sahip/<id>` ebeveynsiz commit; `git push --force-with-lease=<ref>:` ile yalnız yoksa oluşur (atomik).
   Seçim uzak sahiplikleri sayar: aynı madde ve `sahiplik.cakisma` kuralı (aynı alan / ortak dosya). Başka makine önce
   davrandıysa sonraki maddeye geçilir. Sahiplik, madde `origin/<ana>`'da `[x]` / `[-]` görününce her makinece bırakılır;
-  dönen madde hemen bırakılır. 24 saat güncellenmeyen sahiplik bayattır: `yh ekip devral`.
+  dönen madde hemen bırakılır. 24 saat güncellenmeyen sahiplik bayattır.
+- **Bırakılmış iş (kişi isteği 2026-12-07, `ekip_terk.py`):** kişiye `--zorla` sorulmaz. Sahip makinenin nabzında koşu yoksa
+  (ya da nabız 1 saattir susmuşsa) 30 dakikadan eski sahipliğin aynı alan / dosya engeli kalkar, madde öteki makinede kalır.
+  2 saat iz yoksa ya da sahiplik bayatsa madde devralınır. İtilmiş ama birleşmemiş dalı olan iş hiç açılmaz.
 - **Sıra zinciri (K-0323):** zincir = `ust::` alanı, yoksa üst madde; üstü olmayan madde kendi başınadır. Başka makinenin
   sahip olduğu maddenin zinciri ve ona geçişli bağlı (`dependsOn`) maddeler bu makineye kapanır. Sahip makine önce kendi
   zincirinin sıradaki işini alır (birleşmemiş işinin üstüne yürür); sırada P0 iş varsa o öne geçer.
