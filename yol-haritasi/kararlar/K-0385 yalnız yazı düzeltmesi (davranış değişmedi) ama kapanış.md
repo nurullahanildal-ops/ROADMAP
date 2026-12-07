@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: kisi
 tarih: 2026-12-07
 dugum: mot-kos-126
+uygulandi: 2026-12-07
 ---
 # K-0385 MOT-KOS-126 yalnız yazı düzeltmesi (davranış değişmedi) ama kapanış, uzak özelliğin son maddesi diye gerçek ikinci makinede deneme istiyor; işçiye ağ yasak. Nasıl kapansın?
 

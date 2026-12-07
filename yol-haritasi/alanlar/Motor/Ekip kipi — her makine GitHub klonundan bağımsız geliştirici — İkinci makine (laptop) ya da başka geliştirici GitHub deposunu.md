@@ -90,7 +90,7 @@ Amaç: İkinci makine (laptop) ya da başka geliştirici GitHub deposunu klonlay
     - sade:: MOT-KOS-118, 123, MOT-BAS-161 ve S-0081 K-0321 ile [-] (yuvaya özgü); F-0060 kartına "ajan yuvası F-0067 ile değişti, yh uzak kaldı"; TASARIM §30 yalnız yh uzak + tam takım uzak
     - dosyalar:: docs/TASARIM.md, yol-haritasi/
     - kanit:: MOT-KOS-118, MOT-KOS-123, MOT-BAS-161 [-] (K-0321), S-0081 kapali; F-0060 kartına not; TASARIM §30 yalnız yh uzak + tam takım uzak; 15 test dosyası 324 test OK, ruff ve mypy temiz
-    - bulunan:: 0/1
+    - bulunan:: 1/1
 - [ ] **6** Laptop tarifi ve gerçek deneme [id:: mot-ekp-6] [dependsOn:: mot-ekp-4, mot-ekp-8] ^mot-ekp-6
   - kaynak:: [[F-0067 GitHub ekip kipi makineler ref sahipliği]]
   - dosyalar:: README.md, docs/TASARIM.md

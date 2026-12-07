@@ -70,7 +70,7 @@ kod: MOT-KOS
   - kuyruk:: sonra
   - bulundu:: eko-git-16
   - oncelik:: P3
-- [ ] **126** Koşu başvurusu ve makine örneği silinen uzak yuva alanlarını anlatıyor [id:: mot-kos-126] ^mot-kos-126
+- [x] **126** Koşu başvurusu ve makine örneği silinen uzak yuva alanlarını anlatıyor [id:: mot-kos-126] ^mot-kos-126
   - efor:: sonnet-medium
   - dosyalar:: skills/yh/reference/kos.md,motor/yolharitasi/makine.py
   - sade:: İkinci makine tarifinde artık işe yaramayan iki ayar hâlâ yazılı
@@ -81,6 +81,7 @@ kod: MOT-KOS
   - secenek:: İkinci makinede yh makine denetle çalıştırıp sonucu ben yazacağım
   - oneri:: Gerçek makine denemesi gerekmez, test kanıtıyla kapansın
   - karar:: K-0385
+  - kanit:: kişi: K-0385 (gerçek makine denemesi gerekmez) · test 393/393 (paket listesi) · dosya: skills/yh/reference/kos.md · dosya: motor/yolharitasi/makine.py · ruff/mypy temiz
 - [ ] **127** Ssh isteyen madde ana sohbet yerine ağsız işçiye veriliyor [id:: mot-kos-127] ^mot-kos-127
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/kos.py

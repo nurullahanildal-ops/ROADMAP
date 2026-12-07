@@ -1,7 +1,7 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %90 (992 / 1097 yaprak) · güncellendi 2026-12-07T20:10:19+03:00
+yol-haritasi · %90 (993 / 1097 yaprak) · güncellendi 2026-12-07T20:15:28+03:00
 
 ▶ **[[Verim ve güvence 6 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-23|MOT-VRM-23]]** İstek I-0019: hata MOT-VRM-21c için çözüm üret · sırada
   Motor › Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı (6. parça) › 23
@@ -10,11 +10,11 @@ yol-haritasi · %90 (992 / 1097 yaprak) · güncellendi 2026-12-07T20:10:19+03:0
 
 1. [[Verim ve güvence 6 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-23|MOT-VRM-23]] İstek I-0019: hata MOT-VRM-21c için çözüm üret
 2. [[FAZ 1 Ortak Git altyapısı 2 — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-10|EKO-GIT-10]] Gitea Actions runner: CI yerelde koşsun
-3. [[Plan yürütücü 23 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-126|MOT-KOS-126]] Koşu başvurusu ve makine örneği silinen uzak yuva alanlarını anlatıyor
-4. [[FAZ 0 Keşif ve ana plan 3 — C diski ve projeler yalnız metadata ile envanterlenir#^eko-ksf-22|EKO-KSF-22]] Önlem: Projeler arası taşıma fikir bağlı maddede geri alınıyor
-5. [[Verim ve güvence 6 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-21d|MOT-VRM-21d]] Linux: kur_kullanici hesap 'eski' sayımı
-6. [[Verim ve güvence 6 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-22|MOT-VRM-22]] Tam takım sonucu geç okununca sahte zaman aşımı
-7. [[Plan yürütücü 23 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-124|MOT-KOS-124]] Elle oturum kalıbı 'ayrı bir Claude oturumu' cevabını tanısın
+3. [[FAZ 0 Keşif ve ana plan 3 — C diski ve projeler yalnız metadata ile envanterlenir#^eko-ksf-22|EKO-KSF-22]] Önlem: Projeler arası taşıma fikir bağlı maddede geri alınıyor
+4. [[Verim ve güvence 6 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-21d|MOT-VRM-21d]] Linux: kur_kullanici hesap 'eski' sayımı
+5. [[Verim ve güvence 6 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-22|MOT-VRM-22]] Tam takım sonucu geç okununca sahte zaman aşımı
+6. [[Plan yürütücü 23 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-124|MOT-KOS-124]] Elle oturum kalıbı 'ayrı bir Claude oturumu' cevabını tanısın
+7. [[Plan yürütücü 23 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-125|MOT-KOS-125]] Sorun bildiren panel cevabı (takıldı, hata verdi) onay sayılmasın
 
 ## Kişi kararı bekliyor
 
@@ -31,4 +31,4 @@ yol-haritasi · %90 (992 / 1097 yaprak) · güncellendi 2026-12-07T20:10:19+03:0
 - [[S-0088 yh kos teşhis (bağımlılık) MOT-KOS-119 kodu kendi]] (engel)
 - [[S-0109 MOT-KOS-119c Gerçek ikinci bilgisayarda bir kez de]] (karar)
 
-Biten / iptal yaprak: 1011
+Biten / iptal yaprak: 1012
