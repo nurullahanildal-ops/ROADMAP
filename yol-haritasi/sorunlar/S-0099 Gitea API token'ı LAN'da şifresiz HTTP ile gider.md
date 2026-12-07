@@ -3,9 +3,10 @@ tur: sorun
 id: S-0099
 madde: eko-git-5b
 sorun_turu: guvenlik
-durum: acik
+durum: kapali
 tarih: 2026-12-07
 ciddiyet: dusuk
+kapanis: 2026-12-07
 ---
 # S-0099 Gitea API token'ı LAN'da şifresiz HTTP ile gider
 
