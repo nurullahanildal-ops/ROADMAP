@@ -3,8 +3,9 @@ tur: sorun
 id: S-0109
 madde: mot-kos-119c
 sorun_turu: karar
-durum: acik
+durum: kapali
 tarih: 2026-12-07
+kapanis: 2026-12-07
 ---
 # S-0109 MOT-KOS-119c Gerçek ikinci bilgisayarda bir kez denenip uzak testin çalıştığı görülsün: bu iş senin onayını istiyor (elle oturum). Koşu bu işi şimdi yapsın mı; onaylıyor musun? (verilirse maddeye `onay:: kisi` yazılır)
 

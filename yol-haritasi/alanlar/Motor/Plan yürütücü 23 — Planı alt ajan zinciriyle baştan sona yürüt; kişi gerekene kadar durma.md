@@ -30,7 +30,7 @@ kod: MOT-KOS
   - dosyalar:: motor/yolharitasi/kos.py,tests/test_tam_takim_uzak.py
   - sade:: Uzun test turu ikinci bilgisayarda koşar; o kapalıysa eskisi gibi burada koşar.
   - kanit:: test 14/14 tests/test_tam_takim_uzak.py · ölçüm: etkilenen 1109 test OK (9 atlanan) · dosya: motor/yolharitasi/kos.py · ruff/mypy temiz
-- [?] **119c** Gerçek laptopta tek uzak tam takım denemesi (ana oturum, ssh) [id:: mot-kos-119c] [dependsOn:: mot-kos-119b] ^mot-kos-119c
+- [ ] **119c** Gerçek laptopta tek uzak tam takım denemesi (ana oturum, ssh) [id:: mot-kos-119c] [dependsOn:: mot-kos-119b] ^mot-kos-119c
   - oturum:: elle
   - kanit:: 2026-12-07 elle oturum ölçümü: masaüstünden Windows OpenSSH ile laptop girişi çalışıyor (ssh laptop hostname -> Nurullah), ama SSH oturumunda py -3.12 "Program py.exe failed to run: Erişim engellendi" (laptop Uygulama Denetimi SSH oturumunda Python başlatmayı engelliyor); uzak tam takım bu yüzden yerelde koşuyor. Git Bash ssh.exe aynı anahtarla reddediliyor, motor Windows OpenSSH kullanmalı. İki işçi denemesi (sonnet, opus-high) 3600 sn zaman aşımına düştü.
   - ust:: mot-kos-119
@@ -47,7 +47,9 @@ kod: MOT-KOS
   - secenek:: Bekle: önce elle oturum işini ben yapayım
   - secenek:: Hayır: Gerçek ikinci bilgisayarda bir kez denenip uzak t… yapılmasın
   - oneri:: Evet, yap: Ana oturumda koşulur (ssh gerekir, ağsız işçiye verilmez
-  - bulunan:: 0/1
+  - bulunan:: 1/1
+  - karar:: K-0389
+  - onay:: kişi 2026-12-07: Evet, yap: Ana oturumda koşulur (ssh gerekir, ağsız işçiye verilmez (panelden, 2026-12-07) (K-0389)
 - [-] **123** Uzak yuva testleri tam takım yükünde kararsız: 3 test düşüyor, tek başına 13/13 [id:: mot-kos-123] ^mot-kos-123
   - efor:: sonnet-medium
   - dosyalar:: tests/test_uzak_yuva_3b.py,tests/test_uzak_uctan_uca.py
@@ -83,9 +85,9 @@ kod: MOT-KOS
   - oneri:: Gerçek makine denemesi gerekmez, test kanıtıyla kapansın
   - karar:: K-0385
   - kanit:: kişi: K-0385 (gerçek makine denemesi gerekmez) · test 393/393 (paket listesi) · dosya: skills/yh/reference/kos.md · dosya: motor/yolharitasi/makine.py · ruff/mypy temiz
-- [ ] **127** Ssh isteyen madde ana sohbet yerine ağsız işçiye veriliyor [id:: mot-kos-127] ^mot-kos-127
+- [x] **127** Ssh isteyen madde ana sohbet yerine ağsız işçiye veriliyor [id:: mot-kos-127] ^mot-kos-127
   - efor:: sonnet-medium
-  - dosyalar:: motor/yolharitasi/kos.py
+  - dosyalar:: motor/yolharitasi/kos.py, .github/workflows/ci.yml
   - sade:: İkinci bilgisayara bağlanmayı gerektiren iş, bağlanamayan yardımcıya verilmesin.
   - kuyruk:: sonra
   - bulundu:: mot-kos-119c
@@ -95,3 +97,4 @@ kod: MOT-KOS
   - oneri:: Bulgudaki taşıma / sıra düzeltmesi yapılsın
   - karar:: K-0379
   - oncelik:: P3
+  - kanit:: test 1059/1059 paket listesi (9 atlandı) · dosya: motor/yolharitasi/kos.py · dosya: tests/test_ana_oturum_127.py · ruff/mypy temiz

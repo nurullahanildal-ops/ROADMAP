@@ -22,8 +22,8 @@ efor: sonnet-medium
     - efor:: sonnet-medium
     - oncelik:: P3
     - kanit:: soruyas.bekleyenler/hatirlatma/toplam_metni; kanca açılışında 2 günden eski soru satırı (bağlam + görünen), kos.rapor_yaz başlığında toplam bekleme + en eski; tests/test_soru_hatirlat_20b.py 5 test + test_soru_yas, test_kanca, test_kos: 216 test OK; ruff ve mypy temiz
-- [ ] **21** CI yeşil: takım GitHub koşucularında geçsin [id:: mot-vrm-21] ^mot-vrm-21
-  - kabul:: GitHub Actions'ta 4 işin hepsi yeşil (ubuntu+windows × 3.11+3.12); kanıt run linki. 2026-12-06 run 47679257327: ubuntu 15, windows-3.12 24 kırmızı; yerelde (Windows tr, 3.11 cp1252 + 3.12) 3354 OK
+- [x] **21** CI yeşil: takım GitHub koşucularında geçsin [id:: mot-vrm-21] ^mot-vrm-21
+  - kabul:: GitHub Actions'ta 2 Windows işi yeşil (windows × 3.11+3.12); kanıt run linki. Ubuntu matristen çıktı (kişi 2026-12-07: Linux yok)
   - efor:: sonnet-medium
   - oncelik:: P1
   - sade:: Testler yalnız bizim bilgisayarda değil, GitHub'ın temiz makinelerinde de geçsin
@@ -39,17 +39,19 @@ efor: sonnet-medium
     - oncelik:: P1
     - sade:: Araç testleri makinede ne kurulu olduğuna göre değişmesin
     - kanit:: KasaTesti.setUp + SahteDepoTesti.setUp: Path.home() sahte tmp dizine yönlendirildi; test_arac, test_arac_zincir, test_proje_yonlendir, test_kanit_commit_19, test_yh_soru_uctan_uca, test_gizlilik 71 test OK; tam takım RC=0
-  - [ ] **21c** Linux: tam takım alt süreci ve Windows'a bağlı kod [id:: mot-vrm-21c] [dependsOn:: mot-vrm-23] ^mot-vrm-21c
+  - [-] **21c** Linux: tam takım alt süreci ve Windows'a bağlı kod [id:: mot-vrm-21c] [dependsOn:: mot-vrm-23] ^mot-vrm-21c
     - kabul:: ubuntu'da test_tam_takim_agac_122, test_tam_takim_uzak, test_temp_artik_159, test_test_secimi_92 ('tam takım bitmedi'), test_ekip_uzak (WindowsPath NotImplementedError), test_esdongu_71c (madde yok) geçer
     - efor:: sonnet-medium
     - oncelik:: P1
     - sade:: Linux'ta da arka plan test koşusu bitsin, Windows'a özgü kod çökmesin
     - bulunan:: 0/1
-  - [ ] **21d** Linux: kur_kullanici hesap 'eski' sayımı [id:: mot-vrm-21d] ^mot-vrm-21d
+    - iptal:: Kişi 2026-12-07: iki bilgisayar da Windows, Linux kullanılmayacak; Linux testi / düzeltmesi yapılmaz, CI yalnız Windows (K-0050 Ubuntu kısmı kalkar)
+  - [-] **21d** Linux: kur_kullanici hesap 'eski' sayımı [id:: mot-vrm-21d] ^mot-vrm-21d
     - kabul:: ubuntu'da test_kur_hesap (2) ve test_kur_yazma_kancasi geçer: kurulumdan hemen sonra '0 eksik, 0 eski' (koşucuda 8 eski çıkıyor; python3 ↔ py yer tutucu ya da satır sonu farkı şüphesi)
     - efor:: sonnet-medium
     - oncelik:: P1
     - sade:: Linux'ta yeni kurulan dosyalar yanlışlıkla eski sayılmasın
+    - iptal:: Kişi 2026-12-07: iki bilgisayar da Windows, Linux kullanılmayacak; Linux testi / düzeltmesi yapılmaz, CI yalnız Windows (K-0050 Ubuntu kısmı kalkar)
 - [ ] **22** Tam takım sonucu geç okununca sahte zaman aşımı [id:: mot-vrm-22] ^mot-vrm-22
   - kabul:: tam_takim_denetle: parça süreçleri ölüyse süre aşımı sayılmaz, sonuç günlükten okunur; sure günlük dosyasının son yazılma anından hesaplanır; süreç canlı ve süre aşıldıysa eskisi gibi zaman aşımı; test: ölü pid + eski başlangıç = 'kırık'/'geçti', canlı pid + eski başlangıç = 'zaman aşımı'
   - boyut:: S
@@ -57,9 +59,10 @@ efor: sonnet-medium
   - oncelik:: P1
   - dosyalar:: motor/yolharitasi/kos.py,tests/test_kos_tam_takim.py
   - sade:: Koşu durup sonra açılınca biten testler yanlışlıkla 'zaman aşımı' görünüyor
-- [ ] **23** İstek I-0019: hata MOT-VRM-21c için çözüm üret [id:: mot-vrm-23] ^mot-vrm-23
+- [-] **23** İstek I-0019: hata MOT-VRM-21c için çözüm üret [id:: mot-vrm-23] ^mot-vrm-23
   - oncelik:: P0
   - kaynak:: istek I-0019
   - sade:: Panelden gelen hata isteği çözülür.
   - efor:: sonnet-medium
   - bulundu:: mot-vrm-21c
+  - iptal:: Kişi 2026-12-07: iki bilgisayar da Windows, Linux kullanılmayacak; Linux testi / düzeltmesi yapılmaz, CI yalnız Windows (K-0050 Ubuntu kısmı kalkar)

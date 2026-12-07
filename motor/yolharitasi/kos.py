@@ -257,7 +257,47 @@ def _tekrar_kademe(ayar: Ayar, h: Harita, m: Madde) -> tuple[str, str, str]:
 ANA_OTURUM = "yürüt: bu sohbet (korunan yol: işçiye kapalı, ana oturum yazar)"
 
 
+ANA_SSH = "yürüt: bu sohbet (ssh / elle oturum: işçide ağ yok, ana oturum yapar)"
+_SSH_IZ = re.compile(r"\bssh gerek(?:ir|tirir|iyor)\b|\(ana oturum,\s*ssh\)|ağsız işçiye verilmez", re.IGNORECASE)
+
+
+def ssh_gerekir(m: Madde) -> bool:
+    """MOT-KOS-127: başlığı ya da `kabul::` metni ssh istediğini söyleyen madde. İşçiye ağ yasak, ssh yapamaz."""
+    return bool(_SSH_IZ.search(" ".join([m.baslik, *m.alanlar.get("kabul", [])])))
+
+
+def _ssh_elle_isaretle(ayar: Ayar) -> None:
+    """MOT-KOS-127: gözetimsiz sürücünün sırasındaki ssh maddesi `oturum:: elle` olur; elle oturum kapısı onu işçiye
+    vermez, kişiye soru olarak bırakır."""
+    from . import islem, olay
+    from .sira import bekleme_nedeni, elle_oturum
+
+    h = Harita.yukle(ayar)
+    adaylar = [
+        m.id
+        for m in h.maddeler.values()
+        if ssh_gerekir(m) and not elle_oturum(m) and bekleme_nedeni(h, m, otomatik=True, kapilar=False) is None
+    ]
+    for kimlik in adaylar:
+        islem._alan(ayar, kimlik, "oturum", "elle")
+        olay.yaz(ayar.durum_dizini, "kos_ssh_elle", id=kimlik)
+
+
+def ana_oturum_satiri(ayar: Ayar, m: Madde) -> str:
+    """Maddeyi ana oturum yapmak zorundaysa `yürüt:` satırı, değilse boş."""
+    from .sira import elle_oturum
+
+    if ssh_gerekir(m) or elle_oturum(m):
+        return ANA_SSH
+    return ANA_OTURUM if _korunan_yazar(ayar, m) else ""
+
+
 def ana_oturum_gerekir(ayar: Ayar, m: Madde) -> bool:
+    """MOT-KOS-127: ssh isteyen ya da elle oturumlu madde de alt ajana gitmez."""
+    return bool(ana_oturum_satiri(ayar, m))
+
+
+def _korunan_yazar(ayar: Ayar, m: Madde) -> bool:
     """MOT-BAS-120: `dosyalar::` korunan yola (ör. `.claude/skills`) dokunan madde, onaylı olsa da alt ajana gitmez:
     işçiye korunan yol yasak, auto mod yazımı reddeder (MOT-KOS-88, MOT-BAS-119b). İşi ana oturum yapar.
     MOT-BAS-155: skill çözüm maddesi `dosyalar::` taşımasa da `.claude/skills` yazar; o da ana oturumda."""
@@ -269,12 +309,12 @@ def ana_oturum_gerekir(ayar: Ayar, m: Madde) -> bool:
     return any(korunan_mu(d, ayar.korunan) for d in dosyalar(m))
 
 
-def yurut_satiri(model: str, efor: str, oturum: str = "", kucuk: bool = False, ana: bool = False) -> str:
+def yurut_satiri(model: str, efor: str, oturum: str = "", kucuk: bool = False, ana: bool | str = False) -> str:
     """K-0024: model bu sohbetinkiyle aynıysa madde sohbette yapılır (alt ajan yok, token tasarrufu); değilse alt ajan.
     MOT-KOS-24: küçük madde (tahmini ≤ KUCUK_ARAC araç) model ne olursa olsun sohbette yapılır: zincir sabit maliyeti 6–11 KB.
-    MOT-BAS-120: `ana` (korunan yola dokunan madde) her zaman bu sohbette."""
+    MOT-BAS-120: `ana` (ana oturum zorunlu) her zaman bu sohbette; metinse `yürüt:` satırının kendisi."""
     if ana:
-        return ANA_OTURUM
+        return ana if isinstance(ana, str) else ANA_OTURUM
     if oturum and (kucuk or oturum.lower() == model):
         return "yürüt: bu sohbet"
     return f"yürüt: alt ajan · model: {model} · efor: {efor}"
@@ -301,7 +341,7 @@ def yurut(ayar: Ayar, kimlik: str, oturum: str) -> str:
     h = Harita.yukle(ayar)
     m = h.madde(kimlik)
     model, efor = model_efor(efor_sec(ayar, h, m).kademe)
-    return f"{m.kod} {yurut_satiri(model, efor, oturum, kucuk_mu(ayar, m), ana_oturum_gerekir(ayar, m))}"
+    return f"{m.kod} {yurut_satiri(model, efor, oturum, kucuk_mu(ayar, m), ana_oturum_satiri(ayar, m))}"
 
 
 def _kaynak_baglari(h: Harita, m: Madde) -> list[str]:
@@ -585,7 +625,7 @@ def paket(ayar: Ayar, h: Harita, m: Madde, oturum: str = "") -> str:
     st = [
         f"PAKET {m.kod}",
         f"model: {model} · efor: {efor} ({e.neden})",
-        yurut_satiri(model, efor, oturum, kucuk_mu(ayar, m), ana_oturum_gerekir(ayar, m)),
+        yurut_satiri(model, efor, oturum, kucuk_mu(ayar, m), ana_oturum_satiri(ayar, m)),
         f"görev: {m.baslik}",
         paket_skill_satiri(ayar, m.baslik, dosyalar(m), m.id, frozenset(olcum_mod.is_turu(k) for k in h.maddeler)),
         f"yer: {h.yol_adi(m)} · not: {m.alan.yol.relative_to(ayar.kok).as_posix()}#^{m.blok or m.id}",
@@ -1800,6 +1840,8 @@ def _sonraki(
         )
     from . import suzgec
 
+    if baslat and gozetimsiz and not oturum:  # MOT-KOS-127: sürücünün işçisinde ağ yok
+        _ssh_elle_isaretle(ayar)
     suzgec.olumsuz_cevap_uygula(ayar)  # MOT-KOS-40: son kişi cevabı olumsuzsa eski onayla alınmaz, yeniden sorulur
     askiya_al(ayar)  # MOT-KOS-35a: sohbet koşusu da kişi kapısında durmaz; `gozetimsiz` yalnız eski imza
 
@@ -1955,7 +1997,7 @@ def grup_esleri(ayar: Ayar, h: Harita, m: Madde, en_cok: int) -> list[Madde]:
     from .sira import bekleme_nedeni, dosyalar, kapi, sirala
 
     def kucuk(x: Madde) -> bool:
-        return x.deger("boyut") in (None, "", "S") and bool(dosyalar(x))
+        return x.deger("boyut") in (None, "", "S") and bool(dosyalar(x)) and not ssh_gerekir(x)
 
     if en_cok < 1 or not kucuk(m) or bol_nedeni(ayar, m):
         return []

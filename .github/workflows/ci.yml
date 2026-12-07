@@ -1,4 +1,5 @@
-# main'e push'ta, pull request'te ve elle tetiklemede testler, ruff ve mypy Windows ile Ubuntu'da çalışır (YAY-HER-1h).
+# main'e push'ta, pull request'te ve elle tetiklemede testler, ruff ve mypy Windows'ta çalışır (YAY-HER-1h).
+# Ubuntu matristen çıktı: iki bilgisayar da Windows, Linux kullanılmıyor (kişi kararı 2026-12-07).
 # Yerel komutlarla aynı: py -3.12 -m unittest discover -s tests -t . · uvx ruff check . · uvx --python 3.12 mypy motor
 # Dal push'ları tetiklemez: dal ya PR'la sınanır ya main'e alınınca. Böylece aynı iş iki kez koşmaz.
 name: CI
@@ -25,7 +26,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, ubuntu-latest]
+        os: [windows-latest]
         python: ["3.11", "3.12"]
     steps:
       - uses: actions/checkout@v5

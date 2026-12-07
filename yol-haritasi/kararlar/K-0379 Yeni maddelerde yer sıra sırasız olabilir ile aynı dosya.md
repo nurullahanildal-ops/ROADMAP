@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: kisi
 tarih: 2026-12-07
 dugum: mot-kos-127
+uygulandi: 2026-12-07
 ---
 # K-0379 Yeni maddelerde yer / sıra: MOT-KOS-127 sırasız olabilir: EKO-CKR-6b ile aynı dosya (motor/yolharitasi/kos.py), aralarında bağ yok (+2 madde daha). Ne yapılsın?
 
