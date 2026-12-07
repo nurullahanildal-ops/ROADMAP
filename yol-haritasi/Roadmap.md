@@ -3,14 +3,14 @@
 Kod üretir; asıl kaynak alan notları. Kişinin notu bloğun dışına.
 
 <!-- yh:roadmap -->
-**%97 bitti** (997 / 1023) · FAZ %89 · bitiş ~2 gün
+**%97 bitti** (998 / 1024) · FAZ %89 · bitiş ~2 gün
 
 **Kilometre taşları:** ~~FAZ 0 Keşif ve ana plan~~ · FAZ 1 Ortak Git altyapısı %89 · FAZ 2 Laptop katılım kapısı %0 · FAZ 3 Ortak sözleşmeler ve çekirdek %0 · FAZ 4 Ortak beyin ve beceriler %0 · FAZ 5 Bilgi indeksi ve token %0 · FAZ 6 C diski ve fiziksel düzen %0 · FAZ 7 Profesyonel kokpit %0 · FAZ 8 VAREZ tam entegrasyon %0 · FAZ 9 Ortak doğrulama ve teslim %0 · v0.1 Özel yetenek reposu %88 · v1.0 Açık sürüm %75
 
 ▶ **Şimdi:** [[Verim ve güvence 7 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-24|MOT-VRM-24 Kendi kabul ölçütü olan üst madde, çocukları bitince kanıtsız kendiliğinden kapanmasın]] · Motor › Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı (7. parça) › 24
 **Sıradaki:** 2. [[Plan yürütücü 23 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-119c|MOT-KOS-119c]] · 3. [[FAZ 1 Ortak Git altyapısı 2 — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-10|EKO-GIT-10]] · 4. [[FAZ 1 Ortak Git altyapısı 3 — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-20|EKO-GIT-20]]
 **Açık sorunlar (1):** [[S-0088 yh kos teşhis (bağımlılık) MOT-KOS-119 kodu kendi|S-0088]]
-**Bitiş:** en iyi ~1 gün · olası ~2 gün · kötü ~2 gün · güven orta (974 bitti kaydı, 14 gün)
+**Bitiş:** en iyi ~1 gün · olası ~2 gün · kötü ~2 gün · güven orta (975 bitti kaydı, 14 gün)
 
 ```mermaid
 flowchart TD

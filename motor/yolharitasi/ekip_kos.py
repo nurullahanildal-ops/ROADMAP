@@ -131,7 +131,7 @@ def _temiz_mi(kok: Path) -> bool:
 
 def kirli_yollar(kok: Path) -> list[str]:
     """Commit'lenmemiş dosyalar (değişen, silinen, izlenmeyen; yok sayılanlar hariç), kök-göreli."""
-    degisen = _git(kok, "diff", "--name-only", "-z", "HEAD", zaman=60)[1]
+    degisen = _git(kok, "diff", "--name-only", "--no-renames", "-z", "HEAD", zaman=60)[1]
     yeni = _git(kok, "ls-files", "--others", "--exclude-standard", "-z", zaman=60)[1]
     return sorted({y for y in f"{degisen}\0{yeni}".split("\0") if y.strip()})
 
@@ -146,16 +146,46 @@ def yalniz_harita(ayar: Ayar, yollar: list[str]) -> bool:
     return all(y.startswith(on) and y.endswith(".md") for y in yollar)
 
 
+def _dal_maddesi(ayar: Ayar) -> str:
+    """HEAD bu makinenin madde dalıysa (`yh/<makine>/<id>`) madde kimliği, değilse ""."""
+    dal = _git(ayar.kok, "rev-parse", "--abbrev-ref", "HEAD", zaman=20)[1]
+    on = dal_adi(ayar, "")
+    return dal[len(on):] if dal.startswith(on) else ""
+
+
+def yarim_is(ayar: Ayar) -> bool:
+    """Ağaçtaki değişiklik bu makinenin yarım işi mi: HEAD kendi madde dalı ve o madde `[/]` (zaman aşımı, kesilen
+    sürücü; I-0021)."""
+    from .harita import Harita
+
+    m = Harita.yukle(ayar).maddeler.get(_dal_maddesi(ayar))
+    return m is not None and m.kutu == "/"
+
+
+def _yarimi_ayir(ayar: Ayar) -> str:
+    """Dal değişecekken harita notu dışındaki yarım işi adlı stash'e alır, geri koymaz. Döner: not eki ya da ""."""
+    yollar = [y for y in kirli_yollar(ayar.kok) if not yalniz_harita(ayar, [y])]
+    if not yollar:
+        return ""
+    ad = f"yh yarim {_dal_maddesi(ayar)}"
+    kod, _, e = _git(ayar.kok, "stash", "push", "--include-untracked", "--quiet", "-m", ad, "--",
+                     *(f":(literal){y}" for y in yollar), zaman=60)
+    if kod != 0:
+        raise YhHata(f"ekip: yarım iş saklanamadı: {e[:200]}")
+    return f"; yarım iş stash'te: {ad} (git stash list)"
+
+
 def on_kosul(ayar: Ayar) -> str:
-    """`uye` seçimden önce: çalışma ağacında harita notu dışında değişiklik olmamalı (dal değişecek), paralel yuva
-    kapalı olmalı (ana kökte dal değişirken iş ağaçları birleşemez). Döner: DUR nedeni ya da ""."""
+    """`uye` seçimden önce: çalışma ağacında harita notu dışında değişiklik olmamalı (dal değişecek; kendi `[/]`
+    maddesinin dalındaki yarım iş sayılmaz), paralel yuva kapalı olmalı (ana kökte dal değişirken iş ağaçları
+    birleşemez). Döner: DUR nedeni ya da ""."""
     if rol(ayar.kok) != "uye":
         return ""
     from .sahiplik import paralel_acik
 
     if paralel_acik(ayar):
         return "ekip: üye kipinde paralel yuva desteklenmez; tek ajanla koş (yh kos hiz 1)"
-    if not yalniz_harita(ayar, kirli_yollar(ayar.kok)):
+    if not yalniz_harita(ayar, kirli_yollar(ayar.kok)) and not yarim_is(ayar):
         return "ekip: çalışma ağacı temiz değil; önceki işi commit'le ya da geri al (dal açılamaz)"
     return ""
 
@@ -202,16 +232,17 @@ def dal_ac(ayar: Ayar, id_: str) -> str:
         return f"ekip: dal {dal} (sürüyor)"
     taban_ici = _git(kok, "merge-base", "--is-ancestor", "HEAD", uzak, zaman=30)[0] == 0
     taban = uzak if taban_ici else "HEAD"
+    ayrilan = _yarimi_ayir(ayar)  # başka maddeye geçiliyor: yarım kod yeni dala taşınmaz
     sakli = _sakla(kok, id_)
     kod, _, e = _git(kok, "switch", "--quiet", "-C", dal, taban, zaman=60)
     if kod != 0:
-        if sakli:
+        for _ in range(sakli + bool(ayrilan)):
             _git(kok, "stash", "pop", "--quiet", zaman=60)
         raise YhHata(f"ekip: {dal} dalı açılamadı: {e[:200]}")
     if taban_ici:
-        return f"ekip: dal {dal} ← {uzak}" + (_geri_al(kok) if sakli else "")
+        return f"ekip: dal {dal} ← {uzak}" + (_geri_al(kok) if sakli else "") + ayrilan
     _birlestir(kok, uzak, sakli, "önceki işin üstüne")
-    return f"ekip: dal {dal} ← önceki iş + {uzak}" + (_geri_al(kok) if sakli else "")
+    return f"ekip: dal {dal} ← önceki iş + {uzak}" + (_geri_al(kok) if sakli else "") + ayrilan
 
 
 def _birlestir(kok: Path, uzak: str, sakli: bool, yer: str) -> None:

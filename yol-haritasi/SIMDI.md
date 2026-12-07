@@ -1,7 +1,7 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %97 (997 / 1023 yaprak) · güncellendi 2026-12-07T20:49:42+03:00
+yol-haritasi · %97 (998 / 1024 yaprak) · güncellendi 2026-12-07T20:56:54+03:00
 
 ▶ **[[Verim ve güvence 7 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-24|MOT-VRM-24]]** Kendi kabul ölçütü olan üst madde, çocukları bitince kanıtsız kendiliğinden kapanmasın · sırada
   Motor › Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı (7. parça) › 24
@@ -27,4 +27,4 @@ yol-haritasi · %97 (997 / 1023 yaprak) · güncellendi 2026-12-07T20:49:42+03:0
 
 - [[S-0088 yh kos teşhis (bağımlılık) MOT-KOS-119 kodu kendi]] (engel)
 
-Biten / iptal yaprak: 1019
+Biten / iptal yaprak: 1020

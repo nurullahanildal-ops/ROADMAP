@@ -117,6 +117,46 @@ class EkipKosTesti(EkipKurulum):
         self.assertNotIn(k, [s.id for s in liste])
         self.assertNotIn(k, self.sahipler())
 
+    def _yarim_birak(self) -> str:
+        """Zaman aşımı: madde `[/]`, motor kodu commit'siz, yeni sürücü başlıyor (I-0021)."""
+        k = paket_kodu(kos.sonraki(self.lap)).lower()
+        (self.laptop / "motor").mkdir(exist_ok=True)
+        (self.laptop / "motor" / "yarim.py").write_text("x = 1\n", encoding="utf-8")
+        return k
+
+    def test_yarim_is_ayni_dalda_surer(self) -> None:
+        k = self._yarim_birak()
+        self.assertEqual(ekip_kos.on_kosul(self.lap), "")
+        self.assertEqual(paket_kodu(kos.sonraki(self.lap)).lower(), k)
+        self.assertEqual(git(self.laptop, "rev-parse", "--abbrev-ref", "HEAD"), f"yh/laptop/{k}")
+        self.assertTrue((self.laptop / "motor" / "yarim.py").exists())
+
+    def test_yarim_is_baska_dala_tasinmaz_adli_stashte_kalir(self) -> None:
+        k = self._yarim_birak()
+        ekip_kos.dal_ac(self.lap, "baska")
+        self.assertFalse((self.laptop / "motor" / "yarim.py").exists())
+        self.assertIn(f"yh yarim {k}", git(self.laptop, "stash", "list"))
+        self.assertEqual(Harita.yukle(self.lap).madde(k).kutu, "/")  # harita notu yeni dala taşındı
+
+    def test_kapali_maddenin_dalinda_kirli_agac_durdurur(self) -> None:
+        k = self._yarim_birak()
+        islem._kutu(self.lap, k, " ")
+        self.assertIn("temiz değil", ekip_kos.on_kosul(self.lap))
+
+    def test_kod_izi_commitsiz_degisikligi_saymaz(self) -> None:
+        motor = self.laptop / "motor"
+        motor.mkdir(exist_ok=True)
+        (motor / "a.py").write_text("x = 1\n", encoding="utf-8")
+        git(self.laptop, "add", "motor")
+        git(self.laptop, "commit", "--quiet", "-m", "motor")
+        ilk = kos.kod_izi(motor)
+        (motor / "a.py").write_text("x = 2\n", encoding="utf-8")
+        (motor / "b.py").write_text("y = 1\n", encoding="utf-8")
+        self.assertEqual(kos.kod_izi(motor), ilk)
+        git(self.laptop, "add", "motor")
+        git(self.laptop, "commit", "--quiet", "-m", "motor 2")
+        self.assertNotEqual(kos.kod_izi(motor), ilk)
+
     def test_donen_madde_sahipligi_birakir(self) -> None:
         kod = paket_kodu(kos.sonraki(self.lap))
         self.assertEqual(ekip_kos.kapat(self.lap, kod.lower(), kod, "deneme", " "), [f"ekip: {kod} döndü, sahiplik bırakıldı"])

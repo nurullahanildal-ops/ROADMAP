@@ -1619,7 +1619,9 @@ aşarsa `yh kos kaydet` sonuna UYARI satırı yazar ve olaya `tavan` alanını k
   sahip olduğu maddenin zinciri ve ona geçişli bağlı (`dependsOn`) maddeler bu makineye kapanır. Sahip makine önce kendi
   zincirinin sıradaki işini alır (birleşmemiş işinin üstüne yürür); sırada P0 iş varsa o öne geçer.
 - **Üye akışı:** seçimden önce çalışma ağacında harita notu (`yol-haritasi/**.md`) dışında değişiklik olmamalı; hazırlığın
-  notlara yazdığı sıralama stash'le işin dalına taşınır (çakışırsa stash'te kalır). Dal `yh/<makine>/<id>`: `origin/<ana>`'dan, bu makinenin birleşmemiş
+  notlara yazdığı sıralama stash'le işin dalına taşınır (çakışırsa stash'te kalır). Kendi `[/]` maddesinin dalındaki yarım
+  iş (zaman aşımı, kesilen sürücü) sayılmaz: aynı maddede sürer; başka dala geçilirse `yh yarim <id>` adlı stash'te
+  kalır. Sürücü yalnız HEAD'deki motor değişince yeniden başlar, commit'lenmemiş değişiklikle değil. Dal `yh/<makine>/<id>`: `origin/<ana>`'dan, bu makinenin birleşmemiş
   işi varsa onun üstüne açılır ve `origin/<ana>` içine birleştirilir. Kapanışta commit, dal itilir, `gh pr create`
   (gh yoksa elle PR yolu yazılır).
 - **Ana makine:** dal açmaz (ekip kipinde gece dalı da açılmaz). Biten her madde commit'lenir, `origin/<ana>` birleştirilip

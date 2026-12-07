@@ -21,6 +21,7 @@ kod: MOT-EKP
   - oncelik:: P1
   - sade:: Laptop ile masaüstü aynı karar numarasını verince birleşme çakışıp laptop koşusu duruyor
   - kanit:: dosya: tests/test_ekip_numara.py
+  - bulunan:: 1/1
 - [x] **13** Paketteki skill yazımı talimatı eski: kişiye kopyalama komutu istiyor [id:: mot-ekp-13] ^mot-ekp-13
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/olcum.py, motor/yolharitasi/elle_komut.py, tests/test_skill_madde_155.py
@@ -37,3 +38,10 @@ kod: MOT-EKP
   - bulundu:: mot-ekp-13
   - oncelik:: P3
   - kanit:: test 263/263 OK (8 dosya) · ruff/mypy temiz · dosya:skills/yh/reference/kos.md
+- [x] **15** İstek I-0021: hata MOT-EKP-11 için çözüm üret [id:: mot-ekp-15] ^mot-ekp-15
+  - oncelik:: P0
+  - kaynak:: istek I-0021
+  - sade:: Panelden gelen hata isteği çözülür.
+  - efor:: sonnet-medium
+  - bulundu:: mot-ekp-11
+  - kanit:: test 345/345 (3 atlandı; ekip, kos, koruma ve ilgili modüller) · ruff/mypy temiz · dosya: tests/test_ekip_kos.py

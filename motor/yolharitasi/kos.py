@@ -3249,12 +3249,19 @@ def _ortam_gecici(ad: str, deger: str) -> Iterator[None]:
             os.environ[ad] = eski
 
 
-def kod_izi() -> str:
-    """Motor kodunun izi (dosya adı, boyut, değişme zamanı): sürücü başlarken ve her tur sonunda karşılaştırır (MOT-KOS-20b)."""
+def kod_izi(dizin: Path | None = None) -> str:
+    """Motor kodunun izi: sürücü başlarken ve her tur sonunda karşılaştırır (MOT-KOS-20b). Git deposunda HEAD'deki
+    motor ağacı: commit'lenmemiş yarım iş sürücüyü yeniden başlatmaz (I-0021). Depo değilse dosya adı, boyut, zaman."""
     import hashlib
 
+    from .ekip_kos import _git as git_kok
+
+    dizin = dizin or Path(__file__).resolve().parent
+    kod, agac, _ = git_kok(dizin, "rev-parse", "HEAD:./", zaman=20)
+    if kod == 0:
+        return agac
     h = hashlib.sha1()  # noqa: S324
-    for f in sorted(Path(__file__).resolve().parent.glob("*.py")):
+    for f in sorted(dizin.glob("*.py")):
         st = f.stat()
         h.update(f"{f.name}:{st.st_size}:{st.st_mtime_ns}\n".encode())
     return h.hexdigest()
