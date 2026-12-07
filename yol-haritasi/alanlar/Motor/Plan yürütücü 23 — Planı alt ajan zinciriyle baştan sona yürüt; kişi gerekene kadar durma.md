@@ -44,3 +44,11 @@ kod: MOT-KOS
   - sade:: Üç test yalnız toplu koşuda başarısız oluyor; sağlamlaştırılmalı
   - bulundu:: mot-kos-119
   - oncelik:: P3
+- [ ] **124** Elle oturum kalıbı 'ayrı bir Claude oturumu' cevabını tanısın [id:: mot-kos-124] ^mot-kos-124
+  - kabul:: elle_oturum_mu araya kelime giren 'ayrı ... oturum' cevaplarını (K-0346 metni) True döner; test eklenir; mevcut _ELLE_IZ testleri geçer
+  - efor:: sonnet-medium
+  - dosyalar:: motor/yolharitasi/sira.py,tests/test_sira.py
+  - sade:: Kişi 'ayrı bir oturumda birlikte kurarız' deyince gece koşusu o işi almasın
+  - kuyruk:: sonra
+  - bulundu:: eko-git-10
+  - oncelik:: P3

@@ -150,9 +150,9 @@ Amaç: Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü, GitHub aynası,
 - [ ] **11** Çözüm: Skill sağlığı: «eko-git» eşik aştı [id:: eko-git-11] ^eko-git-11
   - oncelik:: P2
   - sorun:: S-0098
-  - soru:: «eko-git» skill'i kullanılan işlerde ortalama 2940351 token, skill'siz işlerin 3,0 katı. Bu skill güncellensin mi?
-  - secenek:: Güncelle: skill-creator eval ile ölç, açıklamayı ve talimatı düzelt
-  - secenek:: Olduğu gibi kalsın
-  - secenek:: Bu projede kullanma
-  - oneri:: Güncelle: skill-creator eval ile ölç, açıklamayı ve talimatı düzelt
-  - karar:: K-0344
+  - soru:: EKO-GIT-11 işi laptop dalında hazır ama ana dalda yok. Dal ana dala alınsın mı? (Dal testi 19/19 geçti; birleşik tam test süre sınırında kesildi; token tasarrufu ölçülmedi. Alma komutu: yh ekip al birlestir yh/laptop/eko-git-11, önce çalışma ağacı commit'li olmalı.); onaylıyor musun?
+  - karar:: K-0348
+  - secenek:: Önce birleşik tam testi koş, geçerse al
+  - secenek:: Ana dala al
+  - secenek:: Alma, eski skill kalsın
+  - oneri:: Önce birleşik tam testi koş, geçerse al
