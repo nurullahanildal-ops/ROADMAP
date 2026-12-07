@@ -25,6 +25,11 @@ SORU_GENEL = frozenset(
 ORTAK_KONU_EN_AZ = 2
 # Konu değil kategori (/yh-fikir, /yh-soru): eşleşmede konu sayılmaz, sorusu maddesiz sorulabilir (MOT-SRG-22)
 MADDESIZ_KONULAR = ("fikir", "teshis")
+# Yapıştırılacak komutun satırına karışan Türkçe bağlaç komut sanılır (EKO-GIT-26)
+_CMDLET = r"\b[A-Z][a-z]+-[A-Z][A-Za-z]+\b"
+_KOMUT = re.compile(_CMDLET + r"|\.ps1\b|(?i:\bpowershell\b)|\b(?:git|yh|py|ssh|uvx) +-{0,2}[a-z]")
+_BAGLAC = r"(?i:daha sonra|sonrasında|sonra|ardından|peşinden)"
+_KARISIK = re.compile(rf"(?:;|&&) *{_BAGLAC}\b|\b{_BAGLAC}:? +{_CMDLET}")
 
 
 @dataclass
@@ -86,6 +91,16 @@ def onceki_karar(ayar: Ayar, h: Harita, soru: str, dugum: str = "", konu: str = 
 
 
 KALIP_SECENEK = ["Şimdi yap", "Bekle, sonra sor", "Hayır, iptal"]
+
+
+def _komut_denetle(soru: str) -> None:
+    for satir in soru.splitlines():
+        k = _KARISIK.search(satir)
+        if k and (_KOMUT.search(satir[: k.start()]) or _KOMUT.search(satir[k.start() :])):
+            raise YhHata(
+                f"komut satırına Türkçe bağlaç karışmış ('{k.group().strip()}'): kişi yapıştırınca kabuk onu komut sanar; "
+                "açıklamayı komuttan önce yaz, komutları yalnız ';' ile bağla"
+            )
 
 
 def _soru_denetle(secenekler: list[str], oneri: str) -> None:
@@ -222,6 +237,7 @@ def suz(
     geri_donussuz: bool = False,
 ) -> Sonuc:
     """Claude kişiye sormadan önce çağırır. SOR ise madde [?] olur, iş başka maddeyle sürer."""
+    _komut_denetle(soru)
     secenekler = [s.strip() for s in (secenekler or []) if s.strip()]
     if len(secenekler) > 3:
         raise YhHata("en çok 3 seçenek (önerilen önde)")

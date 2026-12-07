@@ -113,3 +113,4 @@
 - [[PowerShell modül cmdlet'i betiğin hata ayarını görmez]] — New-NetFirewallRule hata verdi ama $ErrorActionPreference='Stop' olan betik sürd
 - [[Çalışan Gitea'da gitea dump LOCK dosyasında düşer]] — gitea dump cikis kodu 1: Failed to include data directory: open ...\data\queues\
 - [[Projeler arası taşıma fikir bağlı maddede geri alınıyor]] — Düzen gerçek denemesi (MOT-DZN-5c, 2026-12-07, haritanın ve yh-ornek'in geçici k
+- [[Kişiye verilen komut satırına Türkçe açıklama karışmasın]] — Soru metninde '-Kur ; sonra Start-ScheduledTask' yapıştırılınca PowerShell 'sonr

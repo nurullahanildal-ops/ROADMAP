@@ -25,6 +25,20 @@ class SuzgecTesti(KasaTesti):
         with self.assertRaises(YhHata):
             suzgec.suz(self.ayar, "a?", "ui-ajn-2b", ["1", "2", "3", "4"])
 
+    def test_komut_satirina_turkce_baglac_reddedilir(self) -> None:
+        for soru in (
+            "Koş: powershell -File dump.ps1 -Kur ; sonra Start-ScheduledTask -TaskName X. TAMAM çıktı mı?",
+            "git pull && ardından yh durum koş; oldu mu?",
+            "Önce dump.ps1 -Kur koş sonra Start-ScheduledTask -TaskName X; oldu mu?",
+        ):
+            with self.assertRaisesRegex(YhHata, "bağlaç", msg=soru):
+                suzgec.suz(self.ayar, soru, "ui-ajn-2b", ["evet", "hayır"], "evet")
+        for soru in (
+            "Bu iş uzun; sonra yapalım mı?",
+            "Şunu koş: dump.ps1 -Kur; Start-ScheduledTask -TaskName X. Sonra günlükte TAMAM çıktı mı?",
+        ):
+            suzgec._komut_denetle(soru)
+
     def test_cevap_karar_olur_ikinci_kez_sorulmaz(self) -> None:
         suzgec.suz(self.ayar, "Liste kaç gün tutulsun?", "ui-ajn-2b", ["7 gün", "30 gün"], "7 gün")
         r = suzgec.cevap(self.ayar, "ui-ajn-2b", "7 gün", kapsam="alan")

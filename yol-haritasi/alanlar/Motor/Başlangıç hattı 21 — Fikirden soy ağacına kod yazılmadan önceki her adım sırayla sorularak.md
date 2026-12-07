@@ -17,3 +17,4 @@ efor: opus-high
   - efor:: sonnet-medium
   - bulundu:: mot-bas-46
   - alinti:: motor/yolharitasi/cli.py:1851#0b8d9277
+  - oncelik:: P3
