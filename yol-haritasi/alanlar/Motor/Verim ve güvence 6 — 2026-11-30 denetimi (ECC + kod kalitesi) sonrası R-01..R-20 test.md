@@ -33,7 +33,7 @@ efor: sonnet-medium
     - oncelik:: P1
     - sade:: Aynı klasörün kısa ve uzun adı testte farklı sayılmasın
     - kanit:: test 123/123 OK; tests/test_kisayol_temp_21a.py: 4 test geci, 8.3 kisa yol YH-ORM~1 resolve edilir; dosya: tests/ornek.py
-  - [ ] **21b** Araç testleri koşucudaki kurulu araçlardan yalıtılsın [id:: mot-vrm-21b] ^mot-vrm-21b
+  - [/] **21b** Araç testleri koşucudaki kurulu araçlardan yalıtılsın [id:: mot-vrm-21b] ^mot-vrm-21b
     - kabul:: test_arac, test_arac_zincir, test_proje_yonlendir, test_kanit_commit_19, test_yh_soru_uctan_uca, test_gizlilik(klasör kökü) koşucuda geçer: PATH / kurulu eklenti / ev dizini sahtelenir, gerçek makineye bakılmaz
     - efor:: sonnet-medium
     - oncelik:: P1

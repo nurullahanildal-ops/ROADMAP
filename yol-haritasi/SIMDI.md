@@ -1,10 +1,10 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %89 (967 / 1076 yaprak) · güncellendi 2026-12-07T10:54:35+03:00
+yol-haritasi · %89 (967 / 1076 yaprak) · güncellendi 2026-12-07T10:55:05+03:00
 
-▶ **[[FAZ 1 Ortak Git altyapısı 2 — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-13|EKO-GIT-13]]** Gerçek Gitea'da ref yarışı ve PR denemesi · sırada
-  Ekosistem › FAZ 1 Ortak Git altyapısı (2. parça) › 13
+▶ **[[Verim ve güvence 6 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-21b|MOT-VRM-21b]]** Araç testleri koşucudaki kurulu araçlardan yalıtılsın · yapılıyor
+  Motor › Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı (6. parça) › 21 › 21b
 
 ## Sırada
 
