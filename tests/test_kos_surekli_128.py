@@ -84,6 +84,26 @@ class SurekliSurTest(KasaTesti):
         self.assertEqual(len(hatalar), 2)
 
 
+class EngeldeSurerTest(KasaTesti):
+    def test_sorunla_kapanan_madde_kosuyu_durdurmaz_sert_cikis_durdurur(self) -> None:
+        a = self.ayar
+        kimlik = next(iter(self.harita().maddeler))
+        m = self.harita().madde(kimlik)
+        k = f"DUR {m.kod}: 2 deneme kapanmadı, teşhis satırı tanınmadı; sorun açıldı (yh sorunlar)"
+        self.assertFalse(kos.engelde_surer(a, kimlik, k))  # madde [!] değil: eski davranış
+        from yolharitasi import islem
+
+        islem.sorun(a, kimlik, "yh kos: 2 deneme kapanmadı", "engel", belirti="deneme")
+        self.assertEqual(self.harita().madde(kimlik).kutu, "!")
+        self.assertTrue(kos.engelde_surer(a, kimlik, k))
+        self.assertTrue(any(o.get("olay") == "kos_engel_atla" for o in olay.oku(a.durum_dizini)))
+        self.assertFalse(kos.engelde_surer(a, kimlik, f"DUR git ihlali: {m.kod} işçisi sırasında HEAD hareket etti"))
+
+    def test_git_birlesim_gecici_dosyasi_denetim_disi(self) -> None:
+        self.assertTrue(any(s in "/.merge_file_C7KLVq" for s in kos.DENETIM_DISI))
+        self.assertFalse(any(s in "/motor/yolharitasi/kos.py" for s in kos.DENETIM_DISI))
+
+
 class EsDonguSurekliTest(KasaTesti):
     def setUp(self) -> None:
         super().setUp()

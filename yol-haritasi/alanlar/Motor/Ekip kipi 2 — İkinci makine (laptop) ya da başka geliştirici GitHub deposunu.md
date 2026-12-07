@@ -49,3 +49,4 @@ kod: MOT-EKP
   - efor:: sonnet-medium
   - sade:: Telefondan verilen cevap iki bilgisayarda ayrı karar olmasın, laptop koşusu durmasın
   - bulundu:: mot-kos-125
+  - oncelik:: P3

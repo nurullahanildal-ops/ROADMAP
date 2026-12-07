@@ -1324,7 +1324,10 @@ def tam_takim_satiri(ayar: Ayar) -> str | None:
 TABAN_DOSYASI = "kos_taban.json"
 ADIM_NOTU = "CANLI.md"  # Obsidian'da açık durur: yürüyen maddenin adımları (kod yazar, model okumaz: token yok)
 ADIM_SINIRI = 60  # not küçük kalsın: son N adım
-DENETIM_DISI = (".obsidian/", ".vscode/", "__pycache__/", ".git/", ".yolharitasi/", "kos_canli.json", ADIM_NOTU)
+# `/.merge_file_`: git birleşiminin (ekip oto al) geçici dosyaları; işçi yazmadı (S-0117, MOT-KOS-128d)
+DENETIM_DISI = (
+    ".obsidian/", ".vscode/", "__pycache__/", ".git/", ".yolharitasi/", "kos_canli.json", ADIM_NOTU, "/.merge_file_",
+)
 
 
 def _anlik(ayar: Ayar) -> dict[str, str] | None:
@@ -3523,6 +3526,9 @@ def _sur(
             if Harita.yukle(ayar).madde(m.id).kutu == "?":
                 _bildir(ayar, bildir, "yh: soru açıldı", f"{m.kod}: {k[:150]}")
                 continue  # soru: madde [?] kalır, zincir başka hazır maddeyle sürer (MOT-KOS-19)
+            if surekli and engelde_surer(ayar, m.id, k):
+                _bildir(ayar, bildir, "yh: madde engellendi", f"{m.kod}: {k[:150]}")
+                continue  # MOT-KOS-128d: sorunla kapanan madde [!] kalır, sürekli koşu sıradakiyle sürer
             sonuc = k
             break
         dur_var = isaret.exists() and (not gece or _kisi_isareti(isaret))
@@ -3869,6 +3875,16 @@ def bosta_bekler_mi(p: str) -> bool:
     """Kişi isteği 2026-12-07 (MOT-KOS-128a): gece kipi kişi durdurana kadar sürer. Soru bekliyor, sorgu, hazır iş yok,
     başka oturumdaki madde gibi `DUR` çıkışlarında sürücü kapanmaz; bekler, yeniden seçer. Limit kendi yolunda bekler."""
     return p.startswith("DUR") and not p.startswith("DUR limit") and not any(s in p for s in SERT_DUR)
+
+
+def engelde_surer(ayar: Ayar, kimlik: str, k: str) -> bool:
+    """MOT-KOS-128d: madde sorunla kapandı (`[!]`, sorun açıldı) ve çıkış sert değil: sürekli koşu durmaz, olay yazar."""
+    from . import olay
+
+    if any(s in k for s in SERT_DUR) or Harita.yukle(ayar).madde(kimlik).kutu != "!":
+        return False
+    olay.yaz(ayar.durum_dizini, "kos_engel_atla", id=kimlik, neden=k[4:204])
+    return True
 
 
 def bosta_bekle(ayar: Ayar, p: str, uyku: Callable[[float], None], onceki: str | None) -> str:

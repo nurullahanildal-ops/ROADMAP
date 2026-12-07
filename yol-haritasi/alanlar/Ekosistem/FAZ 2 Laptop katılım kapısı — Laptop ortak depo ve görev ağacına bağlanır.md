@@ -27,7 +27,7 @@ Amaç: Laptop ortak depo ve görev ağacına bağlanır; kapı geçmeden paralel
 - [ ] **2** Laptop katılımı [id:: eko-ktl-2] [dependsOn:: eko-ktl-1] ^eko-ktl-2
   - kaynak:: [[F-0074 FAZ 2 Laptop katılım kapısı ikinci bilgisayar aynı depoya ve aynı]]
   - efor:: sonnet-medium
-  - [ ] **2a** Kurulum ve klon [id:: eko-ktl-2a] [dependsOn:: eko-ktl-5] ^eko-ktl-2a
+  - [!] **2a** Kurulum ve klon [id:: eko-ktl-2a] [dependsOn:: eko-ktl-5] ^eko-ktl-2a
     - kabul:: Yeni makinede ROADMAP klonu C:\VAREZ-SIRKET\00-YOL-HARITASI\ROADMAP\ altına; var olan klon taşınmaz (FAZ 6, K-0342)
     - kaynak:: [[F-0074 FAZ 2 Laptop katılım kapısı ikinci bilgisayar aynı depoya ve aynı]]
     - efor:: sonnet-medium
@@ -37,6 +37,7 @@ Amaç: Laptop ortak depo ve görev ağacına bağlanır; kapı geçmeden paralel
     - secenek:: Depo açılınca ana oturum SSH ile uygulasın
     - oneri:: Depo açılınca kartı laptopta ben uygularım
     - karar:: K-0423
+    - sorun:: S-0117
   - [ ] **2b** İlk bağımsız görev [id:: eko-ktl-2b] [dependsOn:: eko-ktl-2a] ^eko-ktl-2b
     - kaynak:: [[F-0074 FAZ 2 Laptop katılım kapısı ikinci bilgisayar aynı depoya ve aynı]]
     - efor:: sonnet-medium

@@ -292,6 +292,9 @@ class Dongu:
             if Harita.yukle(ayar).madde(m.id).kutu == "?":
                 kos._bildir(ayar, self.bildir, "yh: soru açıldı", f"{m.kod}: {k[:150]}")
                 return
+            if self.surekli and kos.engelde_surer(ayar, m.id, k):
+                kos._bildir(ayar, self.bildir, "yh: madde engellendi", f"{m.kod}: {k[:150]}")
+                return  # MOT-KOS-128d: sorunla kapanan madde [!] kalır, sürekli koşu sürer
             self.durdur = k
 
     def _kaydet(self, is_: Is, rc: int, cikti: str) -> str:

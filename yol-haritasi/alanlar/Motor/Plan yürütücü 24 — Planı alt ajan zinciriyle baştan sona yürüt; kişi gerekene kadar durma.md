@@ -46,3 +46,15 @@ kod: MOT-KOS
     - oneri:: Bulgudaki taşıma / sıra düzeltmesi yapılsın
     - karar:: K-0439
     - kanit:: dosya: commands/yh-kos.md (boş = sürekli, dur = yh kos dur --kisi), commands/yh-gece.md takma ad, komutlar.py tek 'Koşu' tarifi, harita/kokpit.js tek 'Koşu' etiketi, cli --azami 10000, skills/yh/reference/kos.md sürekli koşu bölümü; test_komutlar_sekmesi, test_yapilanlar, test_eklenti, test_komut_yuku güncellendi; tam takım 3538 test OK (12 atlandı), ruff + mypy temiz
+  - [x] **128d** Sürekli koşu sorunla kapanan maddede de durmaz; git birleşim geçici dosyası teşhiste işçi dosyası sayılmaz [id:: mot-kos-128d] ^mot-kos-128d
+    - kabul:: sürekli kipte [!] madde (sorun açıldı) koşuyu durdurmaz: olay kos_engel_atla + bildirim, sıradakiyle sürer (sıralı + paralel); sert çıkış yine durdurur; DENETIM_DISI /.merge_file_ içerir; test
+    - efor:: sonnet-medium
+    - oncelik:: P0
+    - dosyalar:: motor/yolharitasi/kos.py,motor/yolharitasi/esdongu.py,tests/test_kos_surekli_128.py
+    - sade:: Takılan iş koşuyu durdurmaz, koşu sıradaki işe geçer
+    - soru:: Yeni maddelerde yer / sıra: MOT-KOS-128d sırasız olabilir: EKO-CKR-6b ile aynı dosya (motor/yolharitasi/kos.py), aralarında bağ yok (+2 madde daha). Ne yapılsın?
+    - secenek:: Bulgudaki taşıma / sıra düzeltmesi yapılsın
+    - secenek:: Maddeler böyle kalsın
+    - oneri:: Bulgudaki taşıma / sıra düzeltmesi yapılsın
+    - karar:: K-0445
+    - kanit:: dosya: motor/yolharitasi/kos.py engelde_surer + DENETIM_DISI '/.merge_file_' (S-0117: EKO-KTL-2a teşhisi git birleşim geçici dosyalarını işçi yazdı sandı); esdongu.py aynı; tests/test_kos_surekli_128.py 12 test OK; koşu döngüsü ve teşhis testleri (28 dosya) OK; ruff + mypy temiz. Tam takım bu küçük değişiklikten sonra koşulmadı (önceki 3538 OK)
