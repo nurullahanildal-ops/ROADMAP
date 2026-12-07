@@ -68,7 +68,7 @@ class TestGiteaKurBetik(unittest.TestCase):
                         self.icerik.index('Copy-Item -Path $BASLATICI_KAYNAK'))
 
     def test_yalniz_baslatici_app_ini_ezmez(self):
-        self.assertIn('param([switch]$Kur, [switch]$YalnizBaslatici)', self.icerik)
+        self.assertIn('param([switch]$Kur, [switch]$YalnizBaslatici, [switch]$YalnizAyar)', self.icerik)
         atla = self.icerik.index('if ($YalnizBaslatici) {')
         son = self.icerik.index('}  # -YalnizBaslatici sonu')
         for adim in ('Invoke-WebRequest', 'Copy-Item -Path $gecici', 'Set-Content -Path $CONF'):
@@ -119,6 +119,23 @@ class TestGiteaKurBetik(unittest.TestCase):
     def test_sha256_dogrulama_var(self):
         self.assertIn('Get-FileHash', self.icerik)
         self.assertIn('SHA256', self.icerik)
+
+    def test_yalniz_ayar_indirme_ve_gorev_kaydi_yapmaz(self):
+        self.assertIn("[switch]$YalnizAyar", self.icerik)
+        atla = self.icerik.index("2-3. Atlandi (-YalnizAyar)")
+        self.assertLess(atla, self.icerik.index("Invoke-WebRequest"))
+        dal = self.icerik.index("# ── 4b.")
+        son = self.icerik.index("# ── 5. Baslatici")
+        self.assertLess(self.icerik.index('Adim "app.ini yaz'), dal)
+        govde = self.icerik[dal:son]
+        self.assertIn("exit 0", govde)
+        self.assertNotIn("Register-ScheduledTask", govde)
+
+    def test_yalniz_ayar_yeniden_baslatir_ve_dogrular(self):
+        govde = self.icerik[self.icerik.index("# ── 4b."):self.icerik.index("# ── 5. Baslatici")]
+        self.assertLess(govde.index("Stop-Process"), govde.index("Start-ScheduledTask -TaskName"))
+        self.assertIn("app.ini'de satir yok", govde)
+        self.assertIn("/api/v1/version", govde)
 
 
 class TestGiteaBaslatici(unittest.TestCase):

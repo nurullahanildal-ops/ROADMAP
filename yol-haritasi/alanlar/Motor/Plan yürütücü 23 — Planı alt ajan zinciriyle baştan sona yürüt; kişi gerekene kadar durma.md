@@ -30,14 +30,24 @@ kod: MOT-KOS
   - dosyalar:: motor/yolharitasi/kos.py,tests/test_tam_takim_uzak.py
   - sade:: Uzun test turu ikinci bilgisayarda koşar; o kapalıysa eskisi gibi burada koşar.
   - kanit:: test 14/14 tests/test_tam_takim_uzak.py · ölçüm: etkilenen 1109 test OK (9 atlanan) · dosya: motor/yolharitasi/kos.py · ruff/mypy temiz
-- [ ] **119c** Gerçek laptopta tek uzak tam takım denemesi (ana oturum, ssh) [id:: mot-kos-119c] [dependsOn:: mot-kos-119b] ^mot-kos-119c
+- [?] **119c** Gerçek laptopta tek uzak tam takım denemesi (ana oturum, ssh) [id:: mot-kos-119c] [dependsOn:: mot-kos-119b] ^mot-kos-119c
+  - oturum:: elle
+  - kanit:: 2026-12-07 elle oturum ölçümü: masaüstünden Windows OpenSSH ile laptop girişi çalışıyor (ssh laptop hostname -> Nurullah), ama SSH oturumunda py -3.12 "Program py.exe failed to run: Erişim engellendi" (laptop Uygulama Denetimi SSH oturumunda Python başlatmayı engelliyor); uzak tam takım bu yüzden yerelde koşuyor. Git Bash ssh.exe aynı anahtarla reddediliyor, motor Windows OpenSSH kullanmalı. İki işçi denemesi (sonnet, opus-high) 3600 sn zaman aşımına düştü.
   - ust:: mot-kos-119
   - kabul:: Ana oturumda koşulur (ssh gerekir, ağsız işçiye verilmez; izin K-0312: laptopa deneme dalı gönderilir, origin'e push yok): python = 'py -3.14' ile bir gerçek uzak tam takım biter ve kos_tam_takim olayında sonuç, düşen testler, süre görülür; çıkan hata testle düzeltilir; süre karşılaştırması ve ayarın açık / kapalı kararı MOT-KOS-122'de.
   - boyut:: S
   - efor:: sonnet-medium
-  - dosyalar:: motor/yolharitasi/kos.py,tests/test_tam_takim_uzak.py
+  - dosyalar:: motor/yolharitasi/kos.py, tests/test_tam_takim_uzak.py, tests/test_limit_dur_71d.py
   - sade:: Gerçek ikinci bilgisayarda bir kez denenip uzak testin çalıştığı görülsün.
   - oncelik:: P3
+  - sorun:: S-0107
+  - soru:: MOT-KOS-119c Gerçek ikinci bilgisayarda bir kez denenip uzak testin çalıştığı görülsün: bu iş senin onayını istiyor (elle oturum). Koşu bu işi şimdi yapsın mı; onaylıyor musun? (verilirse maddeye `onay:: kisi` yazılır); onaylıyor musun?
+  - sorun:: S-0109
+  - secenek:: Evet, yap: Ana oturumda koşulur (ssh gerekir, ağsız işçiye verilmez
+  - secenek:: Bekle: önce elle oturum işini ben yapayım
+  - secenek:: Hayır: Gerçek ikinci bilgisayarda bir kez denenip uzak t… yapılmasın
+  - oneri:: Evet, yap: Ana oturumda koşulur (ssh gerekir, ağsız işçiye verilmez
+  - bulunan:: 0/1
 - [-] **123** Uzak yuva testleri tam takım yükünde kararsız: 3 test düşüyor, tek başına 13/13 [id:: mot-kos-123] ^mot-kos-123
   - efor:: sonnet-medium
   - dosyalar:: tests/test_uzak_yuva_3b.py,tests/test_uzak_uctan_uca.py
@@ -66,3 +76,14 @@ kod: MOT-KOS
   - sade:: İkinci makine tarifinde artık işe yaramayan iki ayar hâlâ yazılı
   - bulundu:: mot-ekp-5b
   - oncelik:: P3
+- [ ] **127** Ssh isteyen madde ana sohbet yerine ağsız işçiye veriliyor [id:: mot-kos-127] ^mot-kos-127
+  - efor:: sonnet-medium
+  - dosyalar:: motor/yolharitasi/kos.py
+  - sade:: İkinci bilgisayara bağlanmayı gerektiren iş, bağlanamayan yardımcıya verilmesin.
+  - kuyruk:: sonra
+  - bulundu:: mot-kos-119c
+  - soru:: Yeni maddelerde yer / sıra: MOT-KOS-127 sırasız olabilir: EKO-CKR-6b ile aynı dosya (motor/yolharitasi/kos.py), aralarında bağ yok (+2 madde daha). Ne yapılsın?
+  - secenek:: Bulgudaki taşıma / sıra düzeltmesi yapılsın
+  - secenek:: Maddeler böyle kalsın
+  - oneri:: Bulgudaki taşıma / sıra düzeltmesi yapılsın
+  - karar:: K-0379

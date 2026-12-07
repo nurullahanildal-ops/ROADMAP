@@ -44,6 +44,7 @@ efor: sonnet-medium
     - efor:: sonnet-medium
     - oncelik:: P1
     - sade:: Linux'ta da arka plan test koşusu bitsin, Windows'a özgü kod çökmesin
+    - bulunan:: 0/1
   - [ ] **21d** Linux: kur_kullanici hesap 'eski' sayımı [id:: mot-vrm-21d] ^mot-vrm-21d
     - kabul:: ubuntu'da test_kur_hesap (2) ve test_kur_yazma_kancasi geçer: kurulumdan hemen sonra '0 eksik, 0 eski' (koşucuda 8 eski çıkıyor; python3 ↔ py yer tutucu ya da satır sonu farkı şüphesi)
     - efor:: sonnet-medium
@@ -56,3 +57,9 @@ efor: sonnet-medium
   - oncelik:: P1
   - dosyalar:: motor/yolharitasi/kos.py,tests/test_kos_tam_takim.py
   - sade:: Koşu durup sonra açılınca biten testler yanlışlıkla 'zaman aşımı' görünüyor
+- [ ] **23** İstek I-0019: hata MOT-VRM-21c için çözüm üret [id:: mot-vrm-23] ^mot-vrm-23
+  - oncelik:: P0
+  - kaynak:: istek I-0019
+  - sade:: Panelden gelen hata isteği çözülür.
+  - efor:: sonnet-medium
+  - bulundu:: mot-vrm-21c

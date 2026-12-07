@@ -6,13 +6,17 @@
     Varsayilan mod KURUdur (dry-run): hicbir sey degistirilmez, yalniz gosterilir.
     Gercek kurulum icin: .\kur.ps1 -Kur
     Kurulu makinede yalniz baslatici gorevi icin: .\kur.ps1 -Kur -YalnizBaslatici
+    Kurulu makinede yalniz adres ayari icin: .\kur.ps1 -Kur -YalnizAyar
 .PARAMETER Kur
     Gercek kurulum; her adim icin onay istenir.
 .PARAMETER YalnizBaslatici
     Indirme, kopyalama ve app.ini atlanir (SECRET_KEY ezilmez); yalniz baslat.ps1 + gorev kurulur.
+.PARAMETER YalnizAyar
+    Indirme, kopyalama ve gorev kaydi atlanir; kurulu app.ini'nin [server] adres satirlari yazilir,
+    Gitea yeniden baslatilir ve satirlar dosyadan geri okunarak dogrulanir.
 #>
 
-param([switch]$Kur, [switch]$YalnizBaslatici)
+param([switch]$Kur, [switch]$YalnizBaslatici, [switch]$YalnizAyar)
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
@@ -78,6 +82,8 @@ function Sunucu-Ayarla {
     if (-not $bulundu) { throw "app.ini icinde [server] bolumu yok." }
 }
 
+if ($YalnizAyar -and $YalnizBaslatici) { throw "-YalnizAyar ve -YalnizBaslatici birlikte verilmez." }
+
 # ── 0. On kontrol ─────────────────────────────────────────────────────────────
 if (-not $Kur) {
     Yaz Magenta "═══ KURU CALISTIRMA (dry-run) ═══"
@@ -122,6 +128,10 @@ if ($YalnizBaslatici) {
     Yaz White "`n2-4. Atlandi (-YalnizBaslatici): indirme, kopyalama, app.ini"
 } else {
 
+if ($YalnizAyar) {
+    Yaz White "`n2-3. Atlandi (-YalnizAyar): indirme, kopyalama"
+} else {
+
 # ── 2. Indirme ────────────────────────────────────────────────────────────────
 $gecici = "$env:TEMP\gitea-$GITEA_SURUMU-windows.exe"
 Yaz White "`n2. Indirme:"
@@ -150,6 +160,8 @@ if ($Kur) {
 Yaz White "`n3. gitea.exe kopyalanacak:"
 Yaz Gray  "     $gecici  -->  $EXE"
 Adim "Kopyala" { Copy-Item -Path $gecici -Destination $EXE -Force }
+
+}  # -YalnizAyar degilse sonu
 
 # ── 4. app.ini ────────────────────────────────────────────────────────────────
 Yaz White "`n4. app.ini yazilacak: $CONF"
@@ -196,14 +208,16 @@ INSTALL_LOCK = true
 SECRET_KEY   = DEGISTIR_RASTGELE_UZUN_DEGER
 "@
 
+$ayarlar = [ordered]@{
+    BUILTIN_SSH_SERVER_USER = $SSH_KULLANICI
+    SSH_DOMAIN              = $LAN_IP
+    DOMAIN                  = $LAN_IP
+    ROOT_URL                = "http://${LAN_IP}:$HTTP_PORT/"
+}
+
 Adim "app.ini yaz (varsa yalniz [server] adres satirlari)" {
+    if ($YalnizAyar -and -not (Test-Path $CONF)) { throw "app.ini yok: $CONF (once tam kurulum: .\kur.ps1 -Kur)" }
     if (Test-Path $CONF) {
-        $ayarlar = [ordered]@{
-            BUILTIN_SSH_SERVER_USER = $SSH_KULLANICI
-            SSH_DOMAIN              = $LAN_IP
-            DOMAIN                  = $LAN_IP
-            ROOT_URL                = "http://${LAN_IP}:$HTTP_PORT/"
-        }
         $yeni = Sunucu-Ayarla (Get-Content -Path $CONF -Encoding UTF8) $ayarlar
         Set-Content -Path $CONF -Value $yeni -Encoding UTF8
     } else {
@@ -213,6 +227,40 @@ Adim "app.ini yaz (varsa yalniz [server] adres satirlari)" {
 }
 
 }  # -YalnizBaslatici sonu
+
+# ── 4b. Yalniz ayar: yeniden baslat + dogrula ─────────────────────────────────
+# Gitea app.ini'yi yalniz acilista okur; yazmak yetmez, yeniden baslatmak da yazmaz (EKO-GIT-24).
+if ($YalnizAyar) {
+    Yaz White "`n4b. Gitea yeniden baslatilacak (gorev: $GOREV_ADI) ve ayar dogrulanacak"
+    Adim "Gitea'yi durdur" {
+        Get-Process -Name gitea -ErrorAction SilentlyContinue | Where-Object { $_.Path -eq $EXE } |
+            Stop-Process -Force -PassThru | Wait-Process -Timeout 30
+        # Gorev hala 'Running' iken baslatma istegi yok sayilir (MultipleInstances IgnoreNew).
+        for ($i = 0; $i -lt 30 -and (Get-ScheduledTask -TaskName $GOREV_ADI).State -eq 'Running'; $i++) {
+            Start-Sleep -Seconds 1
+        }
+    }
+    Adim "Start-ScheduledTask $GOREV_ADI" { Start-ScheduledTask -TaskName $GOREV_ADI }
+    Adim "app.ini satirlarini geri oku" {
+        $okunan = Get-Content -Path $CONF -Encoding UTF8
+        foreach ($a in $ayarlar.Keys) {
+            $desen = '^\s*' + $a + '\s*=\s*' + [regex]::Escape($ayarlar[$a]) + '\s*$'
+            if (-not ($okunan -cmatch $desen)) { throw "app.ini'de satir yok: $a = $($ayarlar[$a])" }
+            Yaz Green "    $a = $($ayarlar[$a])"
+        }
+    }
+    Adim "Gitea yanit veriyor mu" {
+        $surum = $null
+        for ($i = 0; $i -lt 30 -and -not $surum; $i++) {
+            Start-Sleep -Seconds 2
+            try { $surum = (Invoke-RestMethod -Uri "http://localhost:$HTTP_PORT/api/v1/version").version } catch { }
+        }
+        if (-not $surum) { throw "Gitea 60 sn icinde yanit vermedi; bak: $LOG_DIZIN\baslat.log" }
+        Yaz Green "    Gitea $surum calisiyor"
+    }
+    if ($Kur) { Yaz Green "`n=== AYAR UYGULANDI: SSH kullanicisi artik '$SSH_KULLANICI' ===" }
+    exit 0
+}
 
 # ── 5. Baslatici gorevi ───────────────────────────────────────────────────────
 # EKO-GIT-16: Windows servisi (SYSTEM) Uygulama Denetimi'ne takiliyor (sc.exe start 4551); guvenlik ayari
