@@ -29,7 +29,7 @@ kilometre: "[[FAZ 1 Ortak Git altyapısı]]"
   - oncelik:: P3
   - kanit:: test 132/132 (paket listesi + saglayici/ekip_kos kullanan testler) · dosya: motor/yolharitasi/saglayici.py · motor/yolharitasi/ekip_kos.py · tests/test_saglayici.py · ruff/mypy temiz · gerçek gh/Gitea sunucusu denenmedi (sahte sunucu ve mock)
   - bulunan:: 2/2
-- [?] **13** Gerçek Gitea'da ref yarışı ve PR denemesi [id:: eko-git-13] ^eko-git-13
+- [ ] **13** Gerçek Gitea'da ref yarışı ve PR denemesi [id:: eko-git-13] ^eko-git-13
   - efor:: sonnet-medium
   - dosyalar:: docs/TASARIM.md
   - sade:: Kurulu Gitea'da iki makineyle sahiplik yarışı ve PR açma denenir
@@ -40,6 +40,7 @@ kilometre: "[[FAZ 1 Ortak Git altyapısı]]"
   - secenek:: Gitea'yı, hesabı ve anahtarı ben kuracağım; sonra deneme elle oturumda yapılsın
   - secenek:: Gerçek deneme şimdilik yapılmasın, sahte sunucu testleri yeterli
   - oneri:: Kurulum yardımıyla birlikte elle oturumda yapalım (kurulum onayı o oturumda)
+  - karar:: K-0365
 - [x] **14** Ekip PR testleri sağlayıcıya göre güncellenir, ekip_kos geçici adları kalkar [id:: eko-git-14] ^eko-git-14
   - efor:: sonnet-medium
   - dosyalar:: tests/test_ekip_kos.py,motor/yolharitasi/ekip_kos.py
@@ -63,6 +64,15 @@ kilometre: "[[FAZ 1 Ortak Git altyapısı]]"
   - efor:: sonnet-medium
   - dosyalar:: yol-haritasi/_durum/skill-taslak/eko-git-SKILL.md,.claude/skills/eko-git/SKILL.md
   - sade:: Yeni skill kılavuzunun doğru kurulduğunu doğrula ve artık gerekmeyen taslak dosyasını sil.
+  - oncelik:: P3
+  - soru:: EKO-GIT-11a Yeni skill kılavuzunun doğru kurulduğunu doğrula ve artık gerekmeyen taslak dosyasını sil: bu iş korunan dosyaya dokunuyor (.claude/skills/eko-git/SKILL.md). Koşu bu işi şimdi yapsın mı; onaylıyor musun? (verilirse maddeye `onay:: kisi` yazılır); onaylıyor musun?
+  - sorun:: S-0100
+  - secenek:: Evet, yap: diff taslak↔kurulu boş
+  - secenek:: Bekle: .claude/skills/eko-git/SKILL.md için önce planı göster
+  - secenek:: Hayır: Yeni skill kılavuzunun doğru kurulduğunu doğrula… yapılmasın
+  - oneri:: Evet, yap: diff taslak↔kurulu boş
+  - karar:: K-0363
+  - onay:: kişi 2026-12-07: Evet, yap: diff taslak↔kurulu boş (panelden, 2026-12-07) (K-0363)
 - [x] **11b** Kullanıcı skill kopyasını güncelle [id:: eko-git-11b] [dependsOn:: eko-git-11c] ^eko-git-11b
   - ust:: eko-git-11
   - kabul:: yh saglik 'kurulu kopyası güncel değil' uyarısı yok; kur_kullanici.durum() eski listesi boş

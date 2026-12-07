@@ -27,11 +27,12 @@ efor: sonnet-medium
   - efor:: sonnet-medium
   - oncelik:: P1
   - sade:: Testler yalnız bizim bilgisayarda değil, GitHub'ın temiz makinelerinde de geçsin
-  - [ ] **21a** Windows: TEMP kısa yol (RUNNER~1) ↔ uzun yol karşılaştırması [id:: mot-vrm-21a] ^mot-vrm-21a
+  - [x] **21a** Windows: TEMP kısa yol (RUNNER~1) ↔ uzun yol karşılaştırması [id:: mot-vrm-21a] ^mot-vrm-21a
     - kabul:: test_cizim, test_depo, test_dogrula, test_fikir, test_hat, test_son_skill, test_test_secimi_92 (uzun liste) koşucuda geçer: yollar resolve() ile ya da kısa adı açılmış TEMP ile karşılaştırılır; yerelde TEMP=C:/PROGRA~1 benzeri kısa yolla sınanır
     - efor:: sonnet-medium
     - oncelik:: P1
     - sade:: Aynı klasörün kısa ve uzun adı testte farklı sayılmasın
+    - kanit:: test 123/123 OK; tests/test_kisayol_temp_21a.py: 4 test geci, 8.3 kisa yol YH-ORM~1 resolve edilir; dosya: tests/ornek.py
   - [ ] **21b** Araç testleri koşucudaki kurulu araçlardan yalıtılsın [id:: mot-vrm-21b] ^mot-vrm-21b
     - kabul:: test_arac, test_arac_zincir, test_proje_yonlendir, test_kanit_commit_19, test_yh_soru_uctan_uca, test_gizlilik(klasör kökü) koşucuda geçer: PATH / kurulu eklenti / ev dizini sahtelenir, gerçek makineye bakılmaz
     - efor:: sonnet-medium

@@ -15,5 +15,5 @@ kapanis: 2026-12-07
 
 <!-- yh:baglar -->
 ## Bağlar (yh üretti)
-- Maddeler: [[FAZ 1 Ortak Git altyapısı 2 — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-10|EKO-GIT-10]]
+- Maddeler: [[FAZ 1 Ortak Git altyapısı 2 — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-10|EKO-GIT-10]], [[FAZ 1 Ortak Git altyapısı 2 — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-11a|EKO-GIT-11a]]
 <!-- /yh:baglar -->

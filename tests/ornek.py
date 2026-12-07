@@ -123,7 +123,7 @@ def kur(hedef: Path) -> Path:
 
 class KasaTesti(unittest.TestCase):
     def setUp(self) -> None:
-        self._gecici = Path(tempfile.mkdtemp(prefix="yh-örnek-"))
+        self._gecici = Path(tempfile.mkdtemp(prefix="yh-örnek-")).resolve()  # 8.3 kısa yol (ör. RUNNER~1) açılır
         self.kok = kur(self._gecici / "proje kökü")
         # Claude Code içinden koşulan testler gerçek oturumun bağlamını okumasın (devir.baglam_oku)
         yama = mock.patch.dict(os.environ, {"CLAUDE_CODE_SESSION_ID": "", "YH_KOS_SURUCU": ""})
