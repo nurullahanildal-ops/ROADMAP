@@ -6,6 +6,7 @@ kaynak: kisi
 tarih: 2026-12-05
 dugum: mot-ekp-5
 konu: fikir
+uygulandi: 2026-12-07
 ---
 # K-0321 İkinci bilgisayar hangi yolla kullanılsın; K-0299'daki tam SSH silme geçerli mi?
 

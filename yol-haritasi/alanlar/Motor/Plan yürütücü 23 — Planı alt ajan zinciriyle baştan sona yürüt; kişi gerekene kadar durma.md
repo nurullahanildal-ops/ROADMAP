@@ -38,12 +38,13 @@ kod: MOT-KOS
   - dosyalar:: motor/yolharitasi/kos.py,tests/test_tam_takim_uzak.py
   - sade:: Gerçek ikinci bilgisayarda bir kez denenip uzak testin çalıştığı görülsün.
   - oncelik:: P3
-- [ ] **123** Uzak yuva testleri tam takım yükünde kararsız: 3 test düşüyor, tek başına 13/13 [id:: mot-kos-123] ^mot-kos-123
+- [-] **123** Uzak yuva testleri tam takım yükünde kararsız: 3 test düşüyor, tek başına 13/13 [id:: mot-kos-123] ^mot-kos-123
   - efor:: sonnet-medium
   - dosyalar:: tests/test_uzak_yuva_3b.py,tests/test_uzak_uctan_uca.py
   - sade:: Üç test yalnız toplu koşuda başarısız oluyor; sağlamlaştırılmalı
   - bulundu:: mot-kos-119
   - oncelik:: P3
+  - iptal:: K-0321: SSH uzak ajan yuvası silindi, testleri de yok
 - [ ] **124** Elle oturum kalıbı 'ayrı bir Claude oturumu' cevabını tanısın [id:: mot-kos-124] ^mot-kos-124
   - kabul:: elle_oturum_mu araya kelime giren 'ayrı ... oturum' cevaplarını (K-0346 metni) True döner; test eklenir; mevcut _ELLE_IZ testleri geçer
   - efor:: sonnet-medium
@@ -59,3 +60,8 @@ kod: MOT-KOS
   - kuyruk:: sonra
   - bulundu:: eko-git-16
   - oncelik:: P3
+- [ ] **126** Koşu başvurusu ve makine örneği silinen uzak yuva alanlarını anlatıyor [id:: mot-kos-126] ^mot-kos-126
+  - efor:: sonnet-medium
+  - dosyalar:: skills/yh/reference/kos.md,motor/yolharitasi/makine.py
+  - sade:: İkinci makine tarifinde artık işe yaramayan iki ayar hâlâ yazılı
+  - bulundu:: mot-ekp-5b

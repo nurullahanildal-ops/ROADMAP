@@ -63,7 +63,7 @@ efor: opus-high
   - oneri:: 160'ı da iptal et (K-0299 kapsamı)
   - karar:: K-0301
   - iptal:: K-0301: kişi kararı, 160 da iptal; K-0299 SSH uzak yuva yolunu siliyor (MOT-BAS-157/158 gibi)
-- [ ] **161** Uzak istem sınırı örnek testte 26 bayt payla geçiyor [id:: mot-bas-161] ^mot-bas-161
+- [-] **161** Uzak istem sınırı örnek testte 26 bayt payla geçiyor [id:: mot-bas-161] ^mot-bas-161
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/uzak_yuva.py,tests/test_uzak_yuva_3b.py
   - sade:: Uzağa giden iş tarifi sınıra çok yakın; yol biraz uzayınca iş uzakta yürümüyor.
@@ -75,6 +75,7 @@ efor: opus-high
   - secenek:: Maddeyi iptal et (uzak yol ölü kod)
   - oneri:: Sahte makine testiyle yeterli say, kapat
   - karar:: K-0313
+  - iptal:: K-0321: SSH uzak ajan yuvası silindi, uzak istem yok
 - [x] **162** Önlem: PowerShell -match Türkçe yerelde A-Z kümesi I/i harfini kaçırır [id:: mot-bas-162] ^mot-bas-162
   - oncelik:: P1
   - ders:: PowerShell -match Türkçe yerelde A-Z kümesi Ii harfini kaçır

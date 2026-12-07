@@ -13,6 +13,8 @@ uygulandi: 2026-12-04
 ---
 # F-0060 Uzak makine desteği: komutları ve iş yuvalarını SSH ile ikinci makineye dağıt
 
+> Ajan yuvası F-0067 ile değişti, `yh uzak` kaldı (K-0321).
+
 ## Amaç
 
 yh koşusu ağır komutları ve sonra tam ajan iş yuvalarını SSH ile erişilen ikinci bir Windows makinesine dağıtır; seçim, harita ve kayıt yalnız ana makinede kalır, çakışma kuralı değişmez, özellik kapalıyken davranış aynıdır.

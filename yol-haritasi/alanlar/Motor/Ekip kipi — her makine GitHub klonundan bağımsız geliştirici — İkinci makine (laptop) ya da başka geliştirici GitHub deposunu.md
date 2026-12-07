@@ -71,7 +71,7 @@ Amaç: İkinci makine (laptop) ya da başka geliştirici GitHub deposunu klonlay
     - oncelik:: P3
     - dosyalar:: motor/yolharitasi/ekip_kos.py, motor/yolharitasi/cli.py, tests/test_ekip_al.py
     - kanit:: test 5/5 (test_ekip_al): yh ekip al (bekleyen dallar + merge-tree çakışma), al sina <dal> (birleşik hâl geçici ağaçta test, ana kök değişmez), al birlestir <dal> (merge --no-ff + yh uret + notlar commit, push kişiye); panel düğmesi YOK, extension.js'e dokunulmadı; tam takım 3265 test (12 atlandı): tek düşen test_readme (py -3.12 yazımı) düzeltildi, yeniden OK; ruff temiz; mypy 158 dosya temiz
-- [ ] **5** SSH uzak ajan yuvasını sil; yh uzak ve tam takım uzak kalır [id:: mot-ekp-5] [dependsOn:: mot-ekp-3] ^mot-ekp-5
+- [x] **5** SSH uzak ajan yuvasını sil; yh uzak ve tam takım uzak kalır [id:: mot-ekp-5] [dependsOn:: mot-ekp-3] ^mot-ekp-5
   - kaynak:: [[F-0067 GitHub ekip kipi makineler ref sahipliği]]
   - dosyalar:: motor/yolharitasi/uzak_yuva.py, motor/yolharitasi/esdongu.py, motor/yolharitasi/ikinci.py, motor/yolharitasi/serit.py, motor/yolharitasi/denetci.py, motor/yolharitasi/yuva.py, motor/yolharitasi/sahiplik.py, motor/yolharitasi/kos.py, motor/yolharitasi/cli.py, eklenti/yh-harita/extension.js, harita/harita.html, tests/, docs/TASARIM.md
   - karar:: K-0321
@@ -83,12 +83,14 @@ Amaç: İkinci makine (laptop) ya da başka geliştirici GitHub deposunu klonlay
     - dosyalar:: motor/yolharitasi/uzak_yuva.py, motor/yolharitasi/esdongu.py, motor/yolharitasi/ikinci.py, motor/yolharitasi/serit.py, motor/yolharitasi/denetci.py, motor/yolharitasi/yuva.py, motor/yolharitasi/sahiplik.py, motor/yolharitasi/kos.py, motor/yolharitasi/cli.py, eklenti/yh-harita/extension.js, harita/harita.html, tests/
     - sade:: Ajan yuvası (uzak_yuva, `kos uzak`un ekip dışı yolu ikinci.uzak_baslat, yh ikinci --makine, şerit uzak yuvaları) ve testleri silinir; panel "Laptopta başlat" düğmesi kalır, ekip isteği gönderir (K-0323). `yuk_engeli` tam takım uzak için kalır (uzak.py'ye taşınır); yh uzak, uzak_ssh, uzak_kapi, makine.py kalır (K-0321)
     - kanit:: test 103/103 (uzak+ekip); lint+mypy temiz; uzak_kapi UZAK_MODULLER güncellendi
-  - [ ] **5b** Harita ve belge [id:: mot-ekp-5b] [dependsOn:: mot-ekp-5a] ^mot-ekp-5b
+  - [x] **5b** Harita ve belge [id:: mot-ekp-5b] [dependsOn:: mot-ekp-5a] ^mot-ekp-5b
     - kaynak:: [[F-0067 GitHub ekip kipi makineler ref sahipliği]]
     - efor:: sonnet-low
     - oncelik:: P3
     - sade:: MOT-KOS-118, 123, MOT-BAS-161 ve S-0081 K-0321 ile [-] (yuvaya özgü); F-0060 kartına "ajan yuvası F-0067 ile değişti, yh uzak kaldı"; TASARIM §30 yalnız yh uzak + tam takım uzak
     - dosyalar:: docs/TASARIM.md, yol-haritasi/
+    - kanit:: MOT-KOS-118, MOT-KOS-123, MOT-BAS-161 [-] (K-0321), S-0081 kapali; F-0060 kartına not; TASARIM §30 yalnız yh uzak + tam takım uzak; 15 test dosyası 324 test OK, ruff ve mypy temiz
+    - bulunan:: 0/1
 - [ ] **6** Laptop tarifi ve gerçek deneme [id:: mot-ekp-6] [dependsOn:: mot-ekp-4, mot-ekp-8] ^mot-ekp-6
   - kaynak:: [[F-0067 GitHub ekip kipi makineler ref sahipliği]]
   - dosyalar:: README.md, docs/TASARIM.md
@@ -127,3 +129,11 @@ Amaç: İkinci makine (laptop) ya da başka geliştirici GitHub deposunu klonlay
   - oncelik:: P1
   - sade:: Panel düğmesi öteki makinede koşuyu GitHub üstünden başlatır (makine dakikada bir bakar); bir makinenin girdiği iş zincirine öteki girmez; ana biten işi hemen iter.
   - kanit:: test 16/16 (test_ekip_uzak) + tam takım 3284 test OK (12 atlandı); ruff temiz; mypy 159 dosya temiz. ekip_uzak.py: istek_gonder (refs/yh/istek/<makine>, yalnız yoksa), dinle (isteği tüketir, kos devret; nabız refs/yh/nabiz; ekip_esler.json), gorev_kur (yh-ekip-dinle); sahiplik: zincir + bagimlilar uzak engeli, kendi zincirini sürdürme, P0 öne geçer; ana_it; ekipte gece dalı yok; panel düğmesi eş başına; dosya: docs/TASARIM.md §31; karar K-0323
+- [?] **12** Çözüm: Skill önerisi: «mot-ekp» iş türü tekrarlıyor [id:: mot-ekp-12] ^mot-ekp-12
+  - oncelik:: P2
+  - sorun:: S-0105
+  - soru:: «mot-ekp» iş türünde 5 iş skill'siz bitti. Bu tür için skill üretilsin mi?
+  - secenek:: Üret: skill-creator ile bu iş türü için proje skill'i kur
+  - secenek:: Gerek yok, skill'siz sürsün
+  - secenek:: Sonra sor
+  - oneri:: Üret: skill-creator ile bu iş türü için proje skill'i kur

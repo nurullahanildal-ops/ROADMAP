@@ -56,6 +56,6 @@ kod: MOT-KOS
   - secenek:: Gerçek laptopta deneme ve süre ölçümüne izin veriyorum (laptopa deneme dalı gönderilir)
   - secenek:: Şimdilik sahte testle kapat, ayar kapalı kalsın; gerçek deneme ölçüm maddesinde yapılsın
   - oneri:: Gerçek laptopta deneme ve süre ölçümüne izin veriyorum (laptopa deneme dalı gönderilir)
-  - bulunan:: 0/2
+  - bulunan:: 0/1
   - sorun:: S-0088
   - karar:: K-0312
