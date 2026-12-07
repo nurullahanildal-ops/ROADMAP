@@ -25,6 +25,7 @@ Amaç: Laptop ortak depo ve görev ağacına bağlanır; kapı geçmeden paralel
   - kaynak:: [[F-0074 FAZ 2 Laptop katılım kapısı ikinci bilgisayar aynı depoya ve aynı]]
   - efor:: sonnet-medium
   - [ ] **2a** Kurulum ve klon [id:: eko-ktl-2a] ^eko-ktl-2a
+    - kabul:: Yeni makinede ROADMAP klonu C:\VAREZ-SIRKET\00-YOL-HARITASI\ROADMAP\ altına; var olan klon taşınmaz (FAZ 6, K-0342)
     - kaynak:: [[F-0074 FAZ 2 Laptop katılım kapısı ikinci bilgisayar aynı depoya ve aynı]]
     - efor:: sonnet-medium
     - oncelik:: P1
