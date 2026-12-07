@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: kisi
 tarih: 2026-12-07
 dugum: eko-git-11a
+uygulandi: 2026-12-07
 ---
 # K-0371 EKO-GIT-11a Yeni skill kılavuzunun doğru kurulduğunu doğrula ve artık gerekmeyen taslak dosyasını sil: bu iş korunan dosyaya dokunuyor (.claude/skills/eko-git/SKILL.md). Koşu bu işi şimdi yapsın mı; onaylıyor musun? (verilirse maddeye `onay:: kisi` yazılır); onaylıyor musun?
 

@@ -96,7 +96,7 @@ kilometre: "[[FAZ 1 Ortak Git altyapısı]]"
   - kuyruk:: sonra
   - bulundu:: eko-git-13
   - kanit:: docs/TASARIM.md §32 laptop git kimliği adımları eklendi; test 329/329 · ruff/mypy temiz; gerçek anahtar/SSH kurulumu yapılmadı, kişi uygulayacak
-- [ ] **11a** SKILL.md doğrula ve taslağı temizle [id:: eko-git-11a] [dependsOn:: eko-git-11b] ^eko-git-11a
+- [x] **11a** SKILL.md doğrula ve taslağı temizle [id:: eko-git-11a] [dependsOn:: eko-git-11b] ^eko-git-11a
   - ust:: eko-git-11
   - kabul:: diff taslak↔kurulu boş; yol-haritasi/_durum/skill-taslak/eko-git-SKILL.md silinmiş
   - boyut:: S
@@ -112,6 +112,7 @@ kilometre: "[[FAZ 1 Ortak Git altyapısı]]"
   - oneri:: Evet, yap: diff taslak↔kurulu boş
   - karar:: K-0371
   - onay:: kişi 2026-12-07: Evet, yap: diff taslak↔kurulu boş (panelden, 2026-12-07) (K-0371)
+  - kanit:: test 249/249 (paket listesi) · kurulu .claude/skills/eko-git/SKILL.md 58 satır, cf2321dd ile fark yok, K-0345 kişi kopyaladı · taslak yol-haritasi/_durum/skill-taslak/eko-git-SKILL.md ve skills/eko-git-skill-taslak.md bu makinede yok; bu yüzden taslak↔kurulu diff koşulamadı · dosya değişmedi
 - [x] **11b** Kullanıcı skill kopyasını güncelle [id:: eko-git-11b] [dependsOn:: eko-git-11c] ^eko-git-11b
   - ust:: eko-git-11
   - kabul:: yh saglik 'kurulu kopyası güncel değil' uyarısı yok; kur_kullanici.durum() eski listesi boş
