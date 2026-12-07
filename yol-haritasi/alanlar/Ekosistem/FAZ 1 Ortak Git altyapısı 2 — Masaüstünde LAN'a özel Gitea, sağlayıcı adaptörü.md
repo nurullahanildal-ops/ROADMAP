@@ -28,7 +28,7 @@ kilometre: "[[FAZ 1 Ortak Git altyapısı]]"
   - bulundu:: eko-git-5b
   - oncelik:: P3
   - kanit:: test 132/132 (paket listesi + saglayici/ekip_kos kullanan testler) · dosya: motor/yolharitasi/saglayici.py · motor/yolharitasi/ekip_kos.py · tests/test_saglayici.py · ruff/mypy temiz · gerçek gh/Gitea sunucusu denenmedi (sahte sunucu ve mock)
-  - bulunan:: 1/2
+  - bulunan:: 2/2
 - [?] **13** Gerçek Gitea'da ref yarışı ve PR denemesi [id:: eko-git-13] ^eko-git-13
   - efor:: sonnet-medium
   - dosyalar:: docs/TASARIM.md
@@ -48,10 +48,11 @@ kilometre: "[[FAZ 1 Ortak Git altyapısı]]"
   - bulundu:: eko-git-12
   - oncelik:: P3
   - kanit:: test 97/97 tests/test_ekip_al tests/test_ekip_esit tests/test_ekip_kos tests/test_ekip_uzak tests/test_kos_ekip_bekle tests/test_saglayici · dosya: motor/yolharitasi/ekip_kos.py tests/test_ekip_kos.py · geçici adlar (shutil import, _gitea_pr) kalktı · ruff/mypy temiz
-- [ ] **15** test_saglayici'de hiç koşmayan iki test sınıf içine alınır [id:: eko-git-15] ^eko-git-15
+- [x] **15** test_saglayici'de hiç koşmayan iki test sınıf içine alınır [id:: eko-git-15] ^eko-git-15
   - efor:: sonnet-medium
   - dosyalar:: tests/test_saglayici.py
   - sade:: Dosya sonuna yanlış girintiyle yazılmış iki test hiç çalışmıyor
   - kuyruk:: sonra
   - bulundu:: eko-git-12
   - oncelik:: P3
+  - kanit:: test 32/32 tests/test_saglayici.py (önce 30; YH_KOS_SURUCU açık ve kapalı) · dosya: tests/test_saglayici.py · ruff/mypy temiz

@@ -14,7 +14,7 @@ class SaglayiciTest(unittest.TestCase):
         self.ev = Path(self.tmp.name)
 
     def _env(self, **kw: str):
-        e = {k: v for k, v in os.environ.items() if k != "CLAUDE_CONFIG_DIR"}
+        e = {k: v for k, v in os.environ.items() if k not in ("CLAUDE_CONFIG_DIR", "YH_KOS_SURUCU")}
         e.update(kw)
         return mock.patch.dict(os.environ, e, clear=True), mock.patch.object(Path, "home", return_value=self.ev)
 
@@ -59,6 +59,30 @@ class SaglayiciTest(unittest.TestCase):
         with a, b:
             self.assertEqual(saglayici.tum_ayar_dizinleri(), [self.ev / ".claude", self.ev / ".claude-x-ikinci"])
 
+    def test_kanca_girdisi_ve_oturum(self) -> None:
+        import io
+
+        class _G:
+            def __init__(self, b: bytes) -> None:
+                self.buffer = io.BytesIO(b)
+
+        for ham, beklenen in ((b'{"session_id": "s1"}', {"session_id": "s1"}), (b"", {}), (b"[1]", {}), (b"{bozuk", {})):
+            with mock.patch("sys.stdin", _G(ham)):
+                self.assertEqual(saglayici.kanca_girdisi_oku(), beklenen)
+        with mock.patch.dict(os.environ, {"CLAUDE_CODE_SESSION_ID": "env1"}):
+            self.assertEqual(saglayici.oturum_kimligi({}), "env1")
+            self.assertEqual(saglayici.oturum_kimligi({"session_id": "s"}), "s")
+            self.assertEqual(saglayici.oturum_kimligi({}, False), "")
+
+    def test_alt_oturum_ve_karsilandi_yolu(self) -> None:
+        a, b = self._env()
+        with a, b:
+            self.assertFalse(saglayici.alt_oturum_mu())
+            self.assertEqual(saglayici.karsilandi_yolu(), self.ev / ".claude" / "yh-karsilandi.json")
+        a, b = self._env(YH_KOS_SURUCU="1")
+        with a, b:
+            self.assertTrue(saglayici.alt_oturum_mu())
+
 
 class OturumBaslatmaTest(unittest.TestCase):
     def test_claude_komutu_oncelik(self) -> None:
@@ -92,34 +116,6 @@ class OturumBaslatmaTest(unittest.TestCase):
         o = saglayici.oturum_ortami(Path("/h/.claude-b"), {"A": "1"})
         self.assertEqual(o["CLAUDE_CONFIG_DIR"], str(Path("/h/.claude-b")))
         self.assertNotIn("CLAUDE_CONFIG_DIR", saglayici.oturum_ortami(None, {}))
-
-
-if __name__ == "__main__":
-    unittest.main()
-
-    def test_kanca_girdisi_ve_oturum(self) -> None:
-        import io
-
-        class _G:
-            def __init__(self, b: bytes) -> None:
-                self.buffer = io.BytesIO(b)
-
-        for ham, beklenen in ((b'{"session_id": "s1"}', {"session_id": "s1"}), (b"", {}), (b"[1]", {}), (b"{bozuk", {})):
-            with mock.patch("sys.stdin", _G(ham)):
-                self.assertEqual(saglayici.kanca_girdisi_oku(), beklenen)
-        with mock.patch.dict(os.environ, {"CLAUDE_CODE_SESSION_ID": "env1"}):
-            self.assertEqual(saglayici.oturum_kimligi({}), "env1")
-            self.assertEqual(saglayici.oturum_kimligi({"session_id": "s"}), "s")
-            self.assertEqual(saglayici.oturum_kimligi({}, False), "")
-
-    def test_alt_oturum_ve_karsilandi_yolu(self) -> None:
-        a, b = self._env()
-        with a, b:
-            self.assertFalse(saglayici.alt_oturum_mu())
-            self.assertEqual(saglayici.karsilandi_yolu(), self.ev / ".claude" / "yh-karsilandi.json")
-        a, b = self._env(YH_KOS_SURUCU="1")
-        with a, b:
-            self.assertTrue(saglayici.alt_oturum_mu())
 
 
 class AyiklamaTest(unittest.TestCase):
@@ -318,3 +314,7 @@ class PrSaglayiciTest(unittest.TestCase):
         self.assertIn("PR açılamadı (Gitea adresi yok", metin)
         self.assertIn("elle aç: yh/m/x → main", metin)
         ac.assert_not_called()
+
+
+if __name__ == "__main__":
+    unittest.main()
