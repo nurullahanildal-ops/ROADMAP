@@ -62,6 +62,13 @@ class TestGiteaKurBetik(unittest.TestCase):
         self.assertIn("'*S-1-5-18:(OI)(CI)F' '*S-1-5-32-544:(OI)(CI)F'", self.icerik)
         self.assertLess(self.icerik.index('/inheritance:r'), self.icerik.index('Copy-Item'))
 
+    def test_sha256_dolu(self):
+        # EKO-GIT-10: bos ozetle -Kur cikar; 1.22.6 Windows exe resmi ozeti yazili
+        import re
+        m = re.search(r"\$GITEA_SHA256\s*=\s*'([0-9a-f]*)'", self.icerik)
+        self.assertIsNotNone(m)
+        self.assertEqual(len(m.group(1)), 64)
+
     def test_sha256_dogrulama_var(self):
         self.assertIn('Get-FileHash', self.icerik)
         self.assertIn('SHA256', self.icerik)
