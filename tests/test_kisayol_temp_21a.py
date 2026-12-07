@@ -21,6 +21,8 @@ def _kisa_yol(uzun: Path) -> Path | None:
         ["cmd", "/c", f"for %I in ({uzun}) do @echo %~sI"],
         capture_output=True,
         text=True,
+        encoding="utf-8",
+        errors="replace",
     )
     kisa = r.stdout.strip()
     if kisa and Path(kisa) != uzun:
