@@ -103,4 +103,4 @@ Amaç: 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20: test çalı
   - oncelik:: P0
   - sorun:: S-0115
   - kanit:: test 29/29 tests.test_altsurec_kodlama tests.test_gitea_kur · test_gitea_kur.py:54 text=True yanına encoding='utf-8' (EKO-GIT-28 geri getirmişti) · ruff temiz
-  - bulunan:: 0/1
+  - bulunan:: 1/1

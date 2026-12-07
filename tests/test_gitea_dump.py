@@ -108,7 +108,8 @@ class TestGiteaDumpBetik(unittest.TestCase):
     @staticmethod
     def _kos(*arg):
         return subprocess.run(['powershell', '-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass',
-                               '-File', str(BETIK), *arg], capture_output=True, text=True, errors='replace', timeout=60)
+                               '-File', str(BETIK), *arg], capture_output=True, text=True, encoding='utf-8',
+                              errors='replace', timeout=60)
 
 
 if __name__ == '__main__':

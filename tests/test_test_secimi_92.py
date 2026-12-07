@@ -92,6 +92,32 @@ class TestSecimiTesti(KasaTesti):
         self.assertEqual(kos.komut_satirlari(a, _madde("src/a.js")), ["test: npm test", mock.ANY])
 
 
+class AltSurecKodlamaEkleTesti(KasaTesti):
+    """MOT-VRM-30: .py dosyası olan her işte test_altsurec_kodlama listeye kendiliğinden eklenir."""
+
+    def setUp(self) -> None:
+        super().setUp()
+        t = self.kok / ".yolharitasi.toml"
+        t.write_text(t.read_text(encoding="utf-8") + TARIF, encoding="utf-8", newline="\n")
+        d = self.kok / "tests"
+        d.mkdir()
+        (d / "__init__.py").write_text("", encoding="utf-8")
+        (d / "test_altsurec_kodlama.py").write_text("import unittest\n", encoding="utf-8")
+        (d / "test_baglisiz.py").write_text("from yolharitasi import kos\n", encoding="utf-8")
+
+    def test_py_dosyasinda_tarayici_eklenir(self) -> None:
+        sonuc = kos.etkilenen_testler(self.ayar, ["motor/yolharitasi/kos.py"])
+        self.assertIn("tests/test_altsurec_kodlama.py", sonuc)
+
+    def test_md_dosyasinda_tarayici_eklenmez(self) -> None:
+        sonuc = kos.etkilenen_testler(self.ayar, ["docs/readme.md"])
+        self.assertNotIn("tests/test_altsurec_kodlama.py", sonuc)
+
+    def test_tarayici_zaten_seciliyse_tekrar_eklenmez(self) -> None:
+        sonuc = kos.etkilenen_testler(self.ayar, ["tests/test_altsurec_kodlama.py"])
+        self.assertEqual(sonuc.count("tests/test_altsurec_kodlama.py"), 1)
+
+
 class TamTakimTesti(KasaTesti):
     def test_sayac_son_baslangictan_beri_kapanan_isi_sayar(self) -> None:
         d = self.ayar.durum_dizini
