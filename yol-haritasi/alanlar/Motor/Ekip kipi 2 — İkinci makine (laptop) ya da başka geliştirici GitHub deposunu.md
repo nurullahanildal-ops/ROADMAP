@@ -45,15 +45,17 @@ kod: MOT-EKP
   - efor:: sonnet-medium
   - bulundu:: mot-ekp-11
   - kanit:: test 345/345 (3 atlandı; ekip, kos, koruma ve ilgili modüller) · ruff/mypy temiz · dosya: tests/test_ekip_kos.py
-- [ ] **16** Panel cevabı yalnız sorunun sahibi makinede karara dönüşsün; öteki makine kopya karar açmasın, kapsam dışı (EKO) notuna yazmasın (bugün laptop K-0420, K-0430, K-0440 kopyalarını açtı, dal çakıştı) [id:: mot-ekp-16] ^mot-ekp-16
+- [x] **16** Panel cevabı yalnız sorunun sahibi makinede karara dönüşsün; öteki makine kopya karar açmasın, kapsam dışı (EKO) notuna yazmasın (bugün laptop K-0420, K-0430, K-0440 kopyalarını açtı, dal çakıştı) [id:: mot-ekp-16] ^mot-ekp-16
   - efor:: sonnet-medium
   - sade:: Telefondan verilen cevap iki bilgisayarda ayrı karar olmasın, laptop koşusu durmasın
   - bulundu:: mot-kos-125
   - oncelik:: P3
-- [ ] **17** Sürekli koşuda laptop dalları da alınsın: oto_al yalnız sürücü beklerken çalışıyor, sürekli kipte hiç beklemediği için laptop işleri ana dala girmiyor (son oto_al 04:22, MOT-VRM-30 bekledi) [id:: mot-ekp-17] [dependsOn:: mot-bey-13b] ^mot-ekp-17
+  - kanit:: test 27/27 (EkipCevapTesti 4/4 + test_suzgec 23/23) · ruff/mypy temiz · dosya:motor/yolharitasi/suzgec.py
+- [x] **17** Sürekli koşuda laptop dalları da alınsın: oto_al yalnız sürücü beklerken çalışıyor, sürekli kipte hiç beklemediği için laptop işleri ana dala girmiyor (son oto_al 04:22, MOT-VRM-30 bekledi) [id:: mot-ekp-17] ^mot-ekp-17
   - efor:: sonnet-medium
   - sade:: Laptopun bitirdiği işler masaüstü durmadan da ana dala girsin
   - bulundu:: mot-kos-128a
   - kabul:: ana makinede sürekli koşu her madde commit'inden sonra (ya da her N maddede) oto_al'ı çağırır; birleşmeyen dal çakışmada atlanır, olay ekip_oto_al_red yazılır, koşu durmaz; test: sahte laptop dalı bekleyişsiz koşuda ana dala girer
   - dosyalar:: motor/yolharitasi/kos.py,motor/yolharitasi/ekip_kos.py,tests/test_ekip_kos.py
   - oncelik:: P3
+  - kanit:: test 1/1 geçti (SurekliOtoAlTest) · ruff/mypy temiz · dosya:motor/yolharitasi/kos.py · dosya:tests/test_ekip_kos.py

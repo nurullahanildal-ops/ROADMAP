@@ -441,6 +441,12 @@ def suz(
         kutu_degistir(satirlar, m, "?")
         not_yaz(m.alan.yol, satirlar)
         soru_alanlari_yaz(ayar, m.id, soru.strip(), secenekler, oneri)
+        # EKP-16: ekip kipinde soruyu soran makineyi işaretle (cevap yalnız bu makinede karara dönüşür)
+        from . import ekip as _ekip
+        if _ekip.makine_rolu(ayar.kok):
+            mm = Harita.yukle(ayar).madde(m.id)
+            alan_yaz(mm.alan.satirlar, mm, "soru_makine", _ekip.makine_adi(ayar.kok))
+            not_yaz(mm.alan.yol, mm.alan.satirlar)
         olay.yaz(ayar.durum_dizini, "soru", id=m.id, neden=f"her_zaman_sor: {zorunlu}" if zorunlu else "kapsam dışı")
         return Sonuc("SOR", soru.strip(), secenekler=secenekler, oneri=oneri)
 
@@ -455,6 +461,13 @@ def cevap(ayar: Ayar, kimlik: str, cevap_metni: str, kapsam: str = "madde", konu
         m = h.madde(kimlik)
         if m.kutu != "?":
             raise YhHata(f"{m.kod} kişi kararı beklemiyor [{m.kutu}]")
+        # EKP-16: ekip kipinde sorunun sahibi makine değilse karar açılmaz
+        soru_mak = str(m.deger("soru_makine") or "")
+        if soru_mak:
+            from . import ekip as _ekip
+            if _ekip.makine_rolu(ayar.kok) and soru_mak != _ekip.makine_adi(ayar.kok):
+                olay.yaz(ayar.durum_dizini, "cevap_atla", id=m.id, soru_makine=soru_mak)
+                raise YhHata(f"{m.kod} sorusunun sahibi {soru_mak}; bu makinede karar açılmaz (ekip kipi)")
         soru = m.deger("soru") or m.baslik
         konu = konu or str(m.deger("konu") or "")
         k = karar_yaz(ayar, soru, cevap_metni, kapsam, m.id, konu, "kisi", m.alanlar.get("secenek", []))
@@ -561,7 +574,7 @@ def kapi_cevabi_uygula(ayar: Ayar, kimlikler: set[str] | None = None) -> list[st
 
 
 # Sistemin kendi yazdığı alanlar madde içeriği değişikliği sayılmaz (cevap / onay yazmak imzayı bozmasın)
-_IMZA_DISI = {"onay", "onay_kullanildi", "karar", "soru", "oneri", "secenek", "kanit", "sade", "efor"}
+_IMZA_DISI = {"onay", "onay_kullanildi", "karar", "soru", "oneri", "secenek", "kanit", "sade", "efor", "soru_makine"}
 
 
 def madde_imza(m: Any) -> str:
