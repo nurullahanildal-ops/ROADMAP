@@ -1686,6 +1686,13 @@ Kategori `EKO`, FAZ başına bir fikir, bir alan, bir kilometre taşı.
     `IdentityFile ~/.ssh/id_gitea_<makine>`. Remote URL her iki makinede aynı: `git@gitea:<kullanici>/yol-haritasi.git`;
     SSH config host takma adı IP'yi makineden makineye çözer (desktop'ta `localhost`, laptop'ta desktop LAN IP'si).
     Public key Gitea UI → Settings → SSH Keys; özel anahtar Git'e yazılmaz, klona dokunmaz.
+  - **Laptop katılımında git kimliği (EKO-GIT-18):** sırayla:
+    1. Laptop kendi SSH anahtarını üretir: `ssh-keygen -t ed25519 -f "$HOME\.ssh\id_gitea_laptop"`.
+    2. `.pub` içeriği Gitea hesabına eklenir (Settings → SSH Keys).
+    3. Uzak `ssh://git@10.77.0.1:2222/<kullanici>/yol-haritasi.git` adresine gider; `~/.ssh/config`'te `Host gitea`
+       (`HostName 10.77.0.1`, `Port 2222`) varsa kısa yazımı `git@gitea:<kullanici>/yol-haritasi.git` aynı yeredir.
+
+    `GITEA_TOKEN` yalnız PR API'si içindir; git itmesi ve çekmesi token'ı değil bu SSH anahtarını kullanır.
   - **Özel depolar:** görünürlük `private`; kayıt kapalı olduğu için yalnız hesap sahibi erişir.
   - **ROADMAP aktarımı (EKO-GIT-4b):** Gitea'da boş özel depo oluşturulur (`yol-haritasi`). `git push gitea --all --tags`
     ile tüm dallar ve etiketler; ardından `refs/yh/*` ayrıca `git push gitea 'refs/yh/*:refs/yh/*'` ile itilir. Force

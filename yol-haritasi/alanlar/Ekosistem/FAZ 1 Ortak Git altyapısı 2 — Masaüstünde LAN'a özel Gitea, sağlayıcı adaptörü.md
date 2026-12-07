@@ -42,7 +42,7 @@ kilometre: "[[FAZ 1 Ortak Git altyapısı]]"
   - oneri:: Kurulum yardımıyla birlikte elle oturumda yapalım (kurulum onayı o oturumda)
   - karar:: K-0364
   - kanit:: ölçüm gerçek Gitea 1.22.6 (masaüstü 10.77.0.1): aynı makinede 2 klon 20 eşzamanlı tur tek kazanan (11/9), 0 çift, 0 hata; masaüstü HTTP + laptop SSH iki makine 3 koşu 60 madde: her maddede tek sahip, uzak ref kazananla aynı, 0 hata, kayan gecikmeli koşuda kesişme 4-5. tur (masaüstü 5, laptop 10); birak: sahip olmayan SahipVar, sahibi siler; PR: pr_ac açtı #1, ikinci çağrı aynı PR, acik_prler doğru · commit 38376d14 (duvar düzeltmesi) · yeni işler EKO-GIT-16/17/18
-  - bulunan:: 2/3
+  - bulunan:: 3/3
 - [x] **14** Ekip PR testleri sağlayıcıya göre güncellenir, ekip_kos geçici adları kalkar [id:: eko-git-14] ^eko-git-14
   - efor:: sonnet-medium
   - dosyalar:: tests/test_ekip_kos.py,motor/yolharitasi/ekip_kos.py
@@ -87,7 +87,7 @@ kilometre: "[[FAZ 1 Ortak Git altyapısı]]"
   - bulundu:: eko-git-13
   - kanit:: test 42/42 tests.test_gitea_kur + test_gitea_duvar · ruff/mypy temiz · PS sözdizimi 0 hata · kurulu app.ini ezilmiyor, yalnız [server] adres satırları · gerçek makineye uygulanmadı, SSH klon denenmedi: kişi uygulayacak
   - bulunan:: 0/1
-- [ ] **18** Gitea'ya git itmesinin kimlik yolu laptop katılımına yazılır [id:: eko-git-18] ^eko-git-18
+- [x] **18** Gitea'ya git itmesinin kimlik yolu laptop katılımına yazılır [id:: eko-git-18] ^eko-git-18
   - kabul:: katılım adımlarında: laptop SSH anahtarı üretir, Gitea hesabına eklenir, uzak ssh://git@10.77.0.1:2222; GITEA_TOKEN yalnız PR API için (git itmesi bu anahtarı kullanmaz)
   - efor:: sonnet-low
   - oncelik:: P2
@@ -95,3 +95,4 @@ kilometre: "[[FAZ 1 Ortak Git altyapısı]]"
   - sade:: Laptop'un Gitea'ya kendini nasıl tanıtacağı katılım adımlarına eklenir
   - kuyruk:: sonra
   - bulundu:: eko-git-13
+  - kanit:: docs/TASARIM.md §32 laptop git kimliği adımları eklendi; test 329/329 · ruff/mypy temiz; gerçek anahtar/SSH kurulumu yapılmadı, kişi uygulayacak
