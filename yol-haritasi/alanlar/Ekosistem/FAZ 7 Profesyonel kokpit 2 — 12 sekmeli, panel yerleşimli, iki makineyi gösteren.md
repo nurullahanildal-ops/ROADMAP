@@ -17,7 +17,7 @@ kilometre: "[[FAZ 7 Profesyonel kokpit]]"
   - oneri:: Bulgudaki taşıma / sıra düzeltmesi yapılsın
   - karar:: K-0465
   - oncelik:: P3
-- [ ] **12** Ekran testi: yol haritası ilk ekranda değil [id:: eko-kpt-12] ^eko-kpt-12
+- [x] **12** Ekran testi: yol haritası ilk ekranda değil [id:: eko-kpt-12] ^eko-kpt-12
   - efor:: sonnet-medium
   - dosyalar:: harita/kokpit.js,tests/test_harita_ekran.py
   - sade:: Üstteki yeni paneller yol haritasını ilk ekranın altına itiyor
@@ -27,3 +27,4 @@ kilometre: "[[FAZ 7 Profesyonel kokpit]]"
   - secenek:: Maddeler böyle kalsın
   - oneri:: Bulgudaki taşıma / sıra düzeltmesi yapılsın
   - karar:: K-0469
+  - kanit:: test 4/4 tests/test_harita_ekran.py (tarayıcıda koştu, önce 1 hata: metro 1576 > 1000) · test 307/307 ilgili dosyalar · dosya: harita/kokpit.js · ruff/mypy temiz · VS Code'da canlı denenmedi

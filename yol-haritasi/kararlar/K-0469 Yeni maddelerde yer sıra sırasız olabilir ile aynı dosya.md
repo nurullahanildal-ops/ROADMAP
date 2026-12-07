@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: kisi
 tarih: 2026-12-08
 dugum: eko-kpt-12
+uygulandi: 2026-12-08
 ---
 # K-0469 Yeni maddelerde yer / sıra: EKO-KPT-12 sırasız olabilir: EKO-KPT-4b ile aynı dosya (harita/kokpit.js), aralarında bağ yok (+2 madde daha). Ne yapılsın?
 

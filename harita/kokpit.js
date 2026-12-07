@@ -984,14 +984,14 @@ function genelPanel(v) {
 /** @type {Array<[string, string, number, string]>} [kimlik, başlık, varsayılan genişlik %, açıklama] */
 var PANELLER = [
   ["canli", "Canlı koşu", 100, "Şu an çalışan ajan: hangi işte, kaç adımda, test bekliyorsa ne kadar sürdüğü."],
-  ["makineler", "Bilgisayarlar", 100, "İki bilgisayar: koşu, görev, ölçümler ve Git eşitliği; bağlantı yoksa son bilinen durum."],
-  ["projeler", "Projeler", 100, "Açık proje ve bağlı projeler: ilerleme, sıradaki iş; seçip aç ya da haritasına git."],
   ["beklenen", "Senden beklenen", 30, "Cevabını ya da onayını bekleyen sorular; cevaplayınca iş sürer."],
   ["durum", "Nerede kaldık, sırada ne var", 35, "Son biten iş, şimdi yapılan ve sıradaki beş iş."],
   ["sorunlar", "Sorunlar ve dersler", 35, "İşi durduran açık sorunlar; altta geri çevrilen işler ve hatalardan çıkan dersler."],
   ["yol", "Yol haritası", 70, "Bütün işler dal dal; bir işe tıklayınca ayrıntısı yandaki panelde açılır."],
   ["ayrinti", "Ayrıntı", 30, "Yol haritasında seçilen işin açıklaması, durumu ve bağlı kararları."],
   ["genel", "Genel Bakış", 100, "Tek bakışta: ilerleme, aktif projeler, biten ve bekleyen, engeller, son commit ve son olaylar."],
+  ["makineler", "Bilgisayarlar", 100, "İki bilgisayar: koşu, görev, ölçümler ve Git eşitliği; bağlantı yoksa son bilinen durum."],
+  ["projeler", "Projeler", 100, "Açık proje ve bağlı projeler: ilerleme, sıradaki iş; seçip aç ya da haritasına git."],
   ["toplama", "Toplama", 30, "Projede dağınık bulunan işler: her biri için öneri, onayla ya da reddet."],
   ["kosusonu", "Koşu sonu", 30, "Koşu bitince elde kalan: commit'lenmemiş dosyalar, yolda çıkan işler, commit / push düğmeleri."],
   ["ilerleme", "İlerleme", 30, "Bitişe ne kadar kaldı, kilometre taşları ve son yedi günün biten / açılan iş sayıları."],
@@ -1065,13 +1065,15 @@ function yerlesimHtml(veri, z, canli) {
   var genel = genelPanel(v);
   var paneller = [
     ["canli", '<section class="kutu"><h3>Canlı koşu</h3><div id="canlibant">' + canliBantHtml(canli, p.surucu, simdi, v) + "</div></section>"],
-  ].concat((v.serit || {}).ekip ? [["makineler", makinelerPanel(v, canli)]] : []).concat((v.motorlar || []).length ? [["projeler", projelerPanel(v)]] : []).concat([
+  ].concat([
     ["beklenen", kartSar(beklenen(p, v))], ["durum", kartSar(durumPanel(p, v))],
     ["sorunlar", kartSar(sorunPanel(v))],
     // K-0247: yol + ayrıntı ilk kart satırının hemen altında; yoksa ilk ekrana sığmaz
     ["yol", '<section class="kutu"><h3>Yol haritası</h3><div class="kgovde metro-kolon" id="yol"></div></section>'],
     ["ayrinti", '<section class="kutu"><h3>Ayrıntı</h3><div class="kgovde ayrinti" id="ayrinti"><p class="sade">Bir maddeye tıkla: ayrıntısı burada açılır.</p></div></section>']
-  ]).concat(genel ? [["genel", genel]] : []).concat(v.toplama ? [["toplama", kartSar(toplamaPanel(v))]] : []).concat([
+  ]).concat(genel ? [["genel", genel]] : [])
+    // EKO-KPT-12: tam genişlik paneller yol haritasının altında; üstte olursa harita ilk ekrandan düşer
+    .concat((v.serit || {}).ekip ? [["makineler", makinelerPanel(v, canli)]] : []).concat((v.motorlar || []).length ? [["projeler", projelerPanel(v)]] : []).concat(v.toplama ? [["toplama", kartSar(toplamaPanel(v))]] : []).concat([
     ["kosusonu", kartSar(kosuSonu(p))], ["ilerleme", kartSar(ilerlemePanel(p, v))]
   ]).concat(altSerit(v).slice(1)); // altSerit[0] = 7 günlük özet, İlerleme panelinde
   var sk = SEKME === "komutlar";

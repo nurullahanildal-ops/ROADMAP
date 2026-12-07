@@ -64,7 +64,7 @@ Amaç: 12 sekmeli, panel yerleşimli, iki makineyi gösteren, dosya ve çıktıl
     - efor:: sonnet-medium
     - oncelik:: P1
     - kanit:: test 4/4 (tests.test_kokpit_genel) · dosya: harita/kokpit.js · dosya: tests/test_kokpit_genel.py · ruff ve mypy temiz · ekran testindeki metro hatası HEAD temiz kopyada da aynı (1576px)
-    - bulunan:: 0/1
+    - bulunan:: 1/1
 - [ ] **4** Projeler ve Ekosistem Haritası [id:: eko-kpt-4] [dependsOn:: eko-kpt-2] ^eko-kpt-4
   - kaynak:: [[F-0079 FAZ 7 Profesyonel kokpit 12 sekme, panel yerleşimi]]
   - efor:: sonnet-medium
