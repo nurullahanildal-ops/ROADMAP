@@ -3403,8 +3403,19 @@ def _sur(
         if p.startswith("DUR limit") and bekle and (d := limit_doldu(ayar, saat())) and d[1]:
             _limit_bekle(ayar, d, uyku, saat)  # kayıt yok: madde [/] kalır, sıfırlanınca ilk o sürer
             continue
+        # MOT-KOS-128a: gece kipinde hazır iş yoksa çıkmaz, 5 dk bekleyip yeniden seçer
+        def _dur_var_fn() -> bool:
+            return isaret.exists() and (not gece or _kisi_isareti(isaret))
+
+        while _surekli_bekler_mi(gece, p):
+            if _hazir_yok_bekle(ayar, p, _dur_var_fn, uyku):
+                break
+            p = sonraki(ayar, gozetimsiz=True, saat=saat, baglam_denetle=False)
+            if p.startswith("DUR limit") and bekle and (d := limit_doldu(ayar, saat())) and d[1]:
+                _limit_bekle(ayar, d, uyku, saat)
+                p = sonraki(ayar, gozetimsiz=True, saat=saat, baglam_denetle=False)
         if p.startswith("DUR"):
-            sonuc = p
+            sonuc = _dur("dur isteği (kişi döndü)") if isaret.exists() and _kisi_isareti(isaret) else p
             break
         kod = p.split(None, 2)[1] if p.startswith("PAKET ") else ""
         mm = re.search(r"model: (\w+) · efor: (\w+)", p)
@@ -3777,6 +3788,8 @@ def _devir_karti(ayar: Ayar) -> None:
 
 EKIP_BEKLE_SN = 300
 EKIP_BEKLE_AZAMI_SN = 12 * 3600
+HAZIR_YOK_BEKLE_SN = 300  # MOT-KOS-128a: hazır iş yoksa bekle (sn)
+_KESME_ARALIK = 5.0  # _hazir_yok_bekle dur --kisi denetim aralığı (sn)
 
 
 def ekip_bekler_mi(ayar: Ayar, p: str) -> bool:
@@ -3815,6 +3828,25 @@ def ekip_bekle(ayar: Ayar, p: str, uyku: Callable[[float], None]) -> None:
     if _surucu_mu(ayar):  # bekleyen sürücü takılmış sayılmasın
         _canli_kaydet(ayar, canli_oku(ayar), time.time())
     uyku(EKIP_BEKLE_SN)
+
+
+def _surekli_bekler_mi(gece: bool, neden: str) -> bool:
+    """MOT-KOS-128a: gece kipinde hazır iş yoksa sürücü çıkmaz; limit ve ekip bekleme ayrı ele alınır."""
+    return gece and not (neden.startswith("DUR limit") or "başka makinede" in neden)
+
+
+def _hazir_yok_bekle(ayar: Ayar, neden: str, dur_var: Callable[[], bool], uyku: Callable[[float], None]) -> bool:
+    """MOT-KOS-128a: 5 dk bekler, her _KESME_ARALIK sn dur --kisi denetler. True: dur --kisi geldi."""
+    from . import olay
+
+    olay.yaz(ayar.durum_dizini, "kos_hazir_yok_bekle", neden=neden[:200], sn=HAZIR_YOK_BEKLE_SN)
+    kalan = float(HAZIR_YOK_BEKLE_SN)
+    while kalan > 0:
+        if dur_var():
+            return True
+        uyku(min(_KESME_ARALIK, kalan))
+        kalan -= _KESME_ARALIK
+    return False
 
 
 def _limit_bekle(ayar: Ayar, dolu: tuple[str, float | None], uyku: Callable[[float], None], saat: Callable[[], float]) -> None:

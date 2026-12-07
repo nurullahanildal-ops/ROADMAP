@@ -507,6 +507,10 @@ class Dongu:
                     kos.ekip_bekle(self.ayar, son, self.uyku)
                     self.ekip_beklenen += kos.EKIP_BEKLE_SN
                     continue
+                # MOT-KOS-128a: gece kipinde hazır iş yoksa çıkmaz, 5 dk bekleyip yeniden seçer
+                if son is not None and kos._surekli_bekler_mi(self.gece, son):
+                    kos._hazir_yok_bekle(self.ayar, son, self.dur_var, self.uyku)
+                    continue
                 return son or sonuc
 
 
