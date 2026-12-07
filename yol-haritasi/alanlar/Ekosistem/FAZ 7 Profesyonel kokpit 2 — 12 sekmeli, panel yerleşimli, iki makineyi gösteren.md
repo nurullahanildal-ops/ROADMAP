@@ -6,7 +6,7 @@ kilometre: "[[FAZ 7 Profesyonel kokpit]]"
 ---
 # FAZ 7 Profesyonel kokpit (2. parça)
 
-- [ ] **10** Bilgisayarlar paneline bu makinenin ölçümü ve Git ileri / geri sayısı [id:: eko-kpt-10] ^eko-kpt-10
+- [x] **10** Bilgisayarlar paneline bu makinenin ölçümü ve Git ileri / geri sayısı [id:: eko-kpt-10] ^eko-kpt-10
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/haritaveri.py,harita/kokpit.js,tests/test_kokpit_makineler.py
   - sade:: kendi bilgisayarının ölçümleri ve uzakla commit farkı da panelde görünsün
@@ -17,6 +17,7 @@ kilometre: "[[FAZ 7 Profesyonel kokpit]]"
   - oneri:: Bulgudaki taşıma / sıra düzeltmesi yapılsın
   - karar:: K-0465
   - oncelik:: P3
+  - kanit:: test 428/428 (1 atlandı) .yolharitasi/testler/eko-kpt-10.txt · test 43/43 tests/test_kokpit_makineler.py ve ekip/eko testleri · dosya: motor/yolharitasi/haritaveri.py, harita/kokpit.js, tests/test_kokpit_makineler.py · ruff/mypy temiz · VS Code'da canlı denenmedi
 - [x] **12** Ekran testi: yol haritası ilk ekranda değil [id:: eko-kpt-12] ^eko-kpt-12
   - efor:: sonnet-medium
   - dosyalar:: harita/kokpit.js,tests/test_harita_ekran.py

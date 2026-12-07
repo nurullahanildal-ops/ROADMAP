@@ -683,13 +683,26 @@ def serit(ayar: Ayar, h: Harita, surucu: dict[str, Any], kap: dict[str, str] | N
 
 
 def _ekip(ayar: Ayar) -> dict[str, Any]:
-    """Ekip kipi (K-0323): bu makine ve eşleri (nabız önbelleğinden, ağa çıkmaz). Kip kapalıysa boş."""
+    """Ekip kipi (K-0323): bu makine (anlık ölçüm, uzakla commit farkı) ve eşleri (nabız önbelleğinden, ağa çıkmaz).
+    Kip kapalıysa boş."""
     from . import ekip, ekip_kos, ekip_uzak
 
     r = ekip_kos.rol(ayar.kok)
     if not r:
         return {}
-    return {"rol": r, "makine": ekip.makine_adi(ayar.kok), "esler": list(ekip_uzak.esler(ayar.kok, ayar.harita).values())}
+    return {
+        "rol": r, "makine": ekip.makine_adi(ayar.kok), "esler": list(ekip_uzak.esler(ayar.kok, ayar.harita).values()),
+        "olcum": olcum_al(), **_uzak_fark(ayar),
+    }
+
+
+def _uzak_fark(ayar: Ayar) -> dict[str, int | None]:
+    """Uzak dalla commit farkı (son `fetch`e göre; ağa çıkmaz, uzak dal yoksa None)."""
+    fark = (git._git(ayar.kok, "rev-list", "--left-right", "--count", "@{upstream}...HEAD") or "").split()
+    return {
+        "geride": int(fark[0]) if len(fark) == 2 else None,
+        "ileride": int(fark[1]) if len(fark) == 2 else None,
+    }
 
 
 def _is_makineleri(ayar: Ayar) -> list[str]:
@@ -1056,13 +1069,11 @@ def _eko_cikti(ayar: Ayar, h: Harita) -> dict[str, Any]:
 def _eko_git(ayar: Ayar, h: Harita) -> dict[str, Any]:
     """Dal, son commit, commit'lenmemişler, uzakla fark (son `fetch`e göre; ağa çıkmaz, uzak dal yoksa None)."""
     degisen = git.commitlenmemis(ayar.kok)
-    fark = (git._git(ayar.kok, "rev-list", "--left-right", "--count", "@{upstream}...HEAD") or "").split()
     return {
         "dal": git.dal(ayar.kok),
         "son_commit": git.son_commit(ayar.kok),
         "commitlenmemis": {"sayi": len(degisen), "liste": degisen[:EKO_DOSYA_EN_COK]},
-        "geride": int(fark[0]) if len(fark) == 2 else None,
-        "ileride": int(fark[1]) if len(fark) == 2 else None,
+        **_uzak_fark(ayar),
     }
 
 

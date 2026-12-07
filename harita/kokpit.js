@@ -855,10 +855,13 @@ function makineKarti(m) {
     (m.acik && tamZaman(m.zaman) ? '<p class="sade">Son sinyal ' + tamZaman(m.zaman) + "</p>" : "") + "</div>";
 }
 function gitSatiri(s) {
-  var o = (s.ekip || {}).ortak;
+  var ek = s.ekip || {}, o = ek.ortak;
   var es = !o ? "" : o.sayi ? " · öteki makinede biten " + Number(o.sayi) + " iş bu ağaçta henüz yok" + (o.pr ? " (" + Number(o.pr) + " tanesi dalda bekliyor)" : "")
-    : " · eşit";
-  return '<p class="gitsenkron">Git: dal ' + esc(s.dal || "?") + es + "</p>";
+    : " · biten işler eşit";
+  var fark = typeof ek.ileride === "number" && typeof ek.geride === "number"
+    ? " · uzağa göre " + ek.ileride + " commit ileride, " + ek.geride + " commit geride (son çekmeye göre)"
+    : " · uzakla commit farkı: ölçüm yok";
+  return '<p class="gitsenkron">Git: dal ' + esc(s.dal || "?") + fark + es + "</p>";
 }
 // Ekip kipi kapalıysa panel yok (boş döner). canli: eklentinin canliDurum'u (yalnız bu makinenin ajanları).
 function makinelerPanel(v, canli) {

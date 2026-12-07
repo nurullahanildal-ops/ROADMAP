@@ -56,7 +56,7 @@ Amaç: 12 sekmeli, panel yerleşimli, iki makineyi gösteren, dosya ve çıktıl
     - efor:: sonnet-medium
     - oncelik:: P1
     - kanit:: test 290/290 (etkilenen liste) + test 4/4 yeni Bilgisayarlar paneli sınaması, ruff temiz; dosya: harita/kokpit.js; eksik: bu makinenin CPU/GPU/RAM ölçümü ve Git ileri/geri sayısı panel verisinde yok (ayrı iş açıldı), eş makinede ajan listesi nabızda yok; ekranda gözle bakılmadı
-    - bulunan:: 0/1
+    - bulunan:: 1/1
   - [x] **3b** Genel Bakış [id:: eko-kpt-3b] [dependsOn:: eko-kpt-3a] ^eko-kpt-3b
     - kaynak:: [[F-0079 FAZ 7 Profesyonel kokpit 12 sekme, panel yerleşimi]]
     - sade:: ilerleme, aktif projeler, biten / bekleyen, engeller, son commit, son olaylar
