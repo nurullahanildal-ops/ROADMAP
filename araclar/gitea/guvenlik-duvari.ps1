@@ -28,8 +28,9 @@ $ErrorActionPreference = 'Stop'
 
 # -- Sabitler ------------------------------------------------------------------
 $LAPTOP_IP   = '10.77.0.2'
-$YEREL       = @('127.0.0.1', '::1')
-$IZINLI      = @($LAPTOP_IP) + $YEREL   # gelen baglantiya izin verilen kaynaklar
+# Yerel erisim (127.0.0.1 / ::1) kurala yazilmaz: Windows guvenlik duvari geri dongu trafigini suzmez ve
+# New-NetFirewallRule -RemoteAddress geri dongu adresini reddeder (HRESULT 0x80070057, 2026-12-07).
+$IZINLI      = @($LAPTOP_IP)   # gelen baglantiya izin verilen kaynaklar
 $HTTP_PORT   = 3000
 $SSH_PORT    = 2222
 $KURAL_GRUP  = 'Gitea LAN'

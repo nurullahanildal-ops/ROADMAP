@@ -19,8 +19,12 @@ class TestGiteaDuvarBetik(unittest.TestCase):
         # Yalnız laptop (10.77.0.2) + yerel erişebilmeli
         self.assertIn('10.77.0.2', self.icerik)
 
-    def test_yerel_loopback_izinli(self):
-        self.assertIn('127.0.0.1', self.icerik)
+    def test_loopback_kurala_yazilmaz(self):
+        # New-NetFirewallRule -RemoteAddress geri döngü adresini reddeder (0x80070057); yerel trafik zaten süzülmez.
+        satir = next(s for s in self.icerik.splitlines() if s.startswith('$IZINLI'))
+        self.assertNotIn('127.0.0.1', satir)
+        self.assertNotIn('::1', satir)
+        self.assertNotIn('YEREL', satir)
 
     def test_http_port_3000(self):
         self.assertIn('3000', self.icerik)
