@@ -42,7 +42,7 @@ kilometre: "[[FAZ 1 Ortak Git altyapısı]]"
   - oneri:: Kurulum yardımıyla birlikte elle oturumda yapalım (kurulum onayı o oturumda)
   - karar:: K-0364
   - kanit:: ölçüm gerçek Gitea 1.22.6 (masaüstü 10.77.0.1): aynı makinede 2 klon 20 eşzamanlı tur tek kazanan (11/9), 0 çift, 0 hata; masaüstü HTTP + laptop SSH iki makine 3 koşu 60 madde: her maddede tek sahip, uzak ref kazananla aynı, 0 hata, kayan gecikmeli koşuda kesişme 4-5. tur (masaüstü 5, laptop 10); birak: sahip olmayan SahipVar, sahibi siler; PR: pr_ac açtı #1, ikinci çağrı aynı PR, acik_prler doğru · commit 38376d14 (duvar düzeltmesi) · yeni işler EKO-GIT-16/17/18
-  - bulunan:: 1/3
+  - bulunan:: 2/3
 - [x] **14** Ekip PR testleri sağlayıcıya göre güncellenir, ekip_kos geçici adları kalkar [id:: eko-git-14] ^eko-git-14
   - efor:: sonnet-medium
   - dosyalar:: tests/test_ekip_kos.py,motor/yolharitasi/ekip_kos.py
@@ -77,7 +77,7 @@ kilometre: "[[FAZ 1 Ortak Git altyapısı]]"
   - oneri:: Sorun kalmadı, Gitea açılıyor: maddeyi kapat
   - kanit:: commit ef3a9ee9 · test 23/23 test_gitea_kur · ruff/mypy temiz · ölçüm 2026-12-07: açılış 12:10:16, görev 12:10:39, gitea 12:10:48, api 200 (localhost ve 10.77.0.1) · kişi K-0366: 200 döndü, K-0367: sorun kalmadı, kapat
   - bulunan:: 0/2
-- [ ] **17** kur.ps1 app.ini: SSH kullanıcısı git, adres LAN IP [id:: eko-git-17] ^eko-git-17
+- [x] **17** kur.ps1 app.ini: SSH kullanıcısı git, adres LAN IP [id:: eko-git-17] ^eko-git-17
   - kabul:: BUILTIN_SSH_SERVER_USER = git; DOMAIN/SSH_DOMAIN/ROOT_URL 10.77.0.1; ssh://git@10.77.0.1:2222/... ile klon geçer (bugün kullanıcı adı bu makinenin Windows hesabı, adres localhost)
   - efor:: sonnet-low
   - oncelik:: P2
@@ -85,6 +85,8 @@ kilometre: "[[FAZ 1 Ortak Git altyapısı]]"
   - sade:: Laptop'un Gitea'ya bağlanırken yazdığı kullanıcı adı ve adres düzeltilir
   - kuyruk:: sonra
   - bulundu:: eko-git-13
+  - kanit:: test 42/42 tests.test_gitea_kur + test_gitea_duvar · ruff/mypy temiz · PS sözdizimi 0 hata · kurulu app.ini ezilmiyor, yalnız [server] adres satırları · gerçek makineye uygulanmadı, SSH klon denenmedi: kişi uygulayacak
+  - bulunan:: 0/1
 - [ ] **18** Gitea'ya git itmesinin kimlik yolu laptop katılımına yazılır [id:: eko-git-18] ^eko-git-18
   - kabul:: katılım adımlarında: laptop SSH anahtarı üretir, Gitea hesabına eklenir, uzak ssh://git@10.77.0.1:2222; GITEA_TOKEN yalnız PR API için (git itmesi bu anahtarı kullanmaz)
   - efor:: sonnet-low

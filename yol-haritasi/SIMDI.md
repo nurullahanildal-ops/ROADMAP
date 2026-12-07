@@ -1,7 +1,7 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %89 (967 / 1079 yaprak) · güncellendi 2026-12-07T12:30:52+03:00
+yol-haritasi · %89 (968 / 1080 yaprak) · güncellendi 2026-12-07T12:32:40+03:00
 
 ▶ **[[FAZ 1 Ortak Git altyapısı 2 — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-10|EKO-GIT-10]]** Gitea Actions runner: CI yerelde koşsun · sırada
   Ekosistem › FAZ 1 Ortak Git altyapısı (2. parça) › 10
@@ -17,11 +17,11 @@ yol-haritasi · %89 (967 / 1079 yaprak) · güncellendi 2026-12-07T12:30:52+03:0
 7. [[Verim ve güvence 6 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-21d|MOT-VRM-21d]] Linux: kur_kullanici hesap 'eski' sayımı
 8. [[Düzen — her madde yerli yerinde#^mot-dzn-2c|MOT-DZN-2c]] Motor ekleme ön koşulu
 9. [[Plan yürütücü 23 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-119c|MOT-KOS-119c]] Gerçek laptopta tek uzak tam takım denemesi (ana oturum, ssh)
-10. [[FAZ 1 Ortak Git altyapısı 2 — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-17|EKO-GIT-17]] kur.ps1 app.ini: SSH kullanıcısı git, adres LAN IP
+10. [[FAZ 1 Ortak Git altyapısı 2 — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-18|EKO-GIT-18]] Gitea'ya git itmesinin kimlik yolu laptop katılımına yazılır
 
-## Kişi onayı bekliyor (kapı)
+## Kişi kararı bekliyor
 
-- [[FAZ 1 Ortak Git altyapısı 3 — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-19|EKO-GIT-19]] Gitea günlük yedek görevi (dump.ps1, SYSTEM) Uygulama Denetimi'ne takılıyor mu: dene, takılırsa kişi oturumuna taşı · kapı: kişi (el)
+- [[FAZ 1 Ortak Git altyapısı 3 — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-19|EKO-GIT-19]] EKO-GIT-19 Gitea'nın her gün aldığı yedek de servis gibi engellenebilir; denenip gerekirse düzeltilir: bu iş senin onayını istiyor (el). Koşu bu işi şimdi yapsın mı; onaylıyor musun? (verilirse maddeye `onay:: kisi` yazılır); onaylıyor musun?
 
 ## Engelli
 
@@ -30,5 +30,6 @@ yol-haritasi · %89 (967 / 1079 yaprak) · güncellendi 2026-12-07T12:30:52+03:0
 ## Açık sorunlar
 
 - [[S-0088 yh kos teşhis (bağımlılık) MOT-KOS-119 kodu kendi]] (engel)
+- [[S-0101 EKO-GIT-19 Gitea'nın her gün aldığı yedek de servi]] (karar)
 
-Biten / iptal yaprak: 983
+Biten / iptal yaprak: 984

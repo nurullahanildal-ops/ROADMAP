@@ -34,6 +34,8 @@ $DEPO_KOK        = "$VERI_KOK\repos"
 $LOG_DIZIN       = "$KURULUM_KOK\log"
 $HTTP_PORT       = 3000
 $SSH_PORT        = 2222
+$LAN_IP          = '10.77.0.1'   # laptop'un baglandigi adres
+$SSH_KULLANICI   = 'git'         # yazilmazsa Gitea'yi calistiran Windows hesabi olur
 $SERVIS_ADI      = 'gitea'    # eski servis (EKO-GIT-16: SYSTEM altinda 4551); varsa kaldirilir
 $GOREV_ADI       = 'gitea-baslat'
 $BASLATICI_KAYNAK = Join-Path $PSScriptRoot 'baslat.ps1'
@@ -56,6 +58,24 @@ function Onayla {
     param([string]$soru)
     $yanit = Read-Host "`n$soru [e/h]"
     if ($yanit -notmatch '^[eE]') { throw "Kullanici iptali." }
+}
+
+# Kurulu app.ini ezilmez (SECRET_KEY ve Gitea'nin yazdigi anahtarlar kalir); yalniz [server] adres satirlari yenilenir.
+function Sunucu-Ayarla {
+    param([string[]]$satirlar, [System.Collections.IDictionary]$ayarlar)
+    $bolum = ''
+    $bulundu = $false
+    foreach ($s in $satirlar) {
+        if ($s -match '^\s*\[(.+)\]\s*$') { $bolum = $Matches[1] }
+        # [A-Z] kullanma: tr-TR kulturunde -match 'I' harfini araliga almaz
+        elseif ($bolum -eq 'server' -and $s -match '^\s*([^=]+?)\s*=' -and $ayarlar.Contains($Matches[1])) { continue }
+        $s
+        if ($s -match '^\s*\[server\]\s*$') {
+            $bulundu = $true
+            foreach ($a in $ayarlar.Keys) { "$a = $($ayarlar[$a])" }
+        }
+    }
+    if (-not $bulundu) { throw "app.ini icinde [server] bolumu yok." }
 }
 
 # ── 0. On kontrol ─────────────────────────────────────────────────────────────
@@ -142,9 +162,10 @@ RUN_MODE = prod
 HTTP_PORT          = $HTTP_PORT
 SSH_PORT           = $SSH_PORT
 START_SSH_SERVER   = true
-SSH_DOMAIN         = localhost
-DOMAIN             = localhost
-ROOT_URL           = http://localhost:$HTTP_PORT/
+BUILTIN_SSH_SERVER_USER = $SSH_KULLANICI
+SSH_DOMAIN         = $LAN_IP
+DOMAIN             = $LAN_IP
+ROOT_URL           = http://${LAN_IP}:$HTTP_PORT/
 DISABLE_SSH        = false
 
 [database]
@@ -175,9 +196,20 @@ INSTALL_LOCK = true
 SECRET_KEY   = DEGISTIR_RASTGELE_UZUN_DEGER
 "@
 
-Adim "app.ini yaz" {
-    Set-Content -Path $CONF -Value $APP_INI -Encoding UTF8
-    Yaz Yellow "    UYARI: app.ini icerisindeki SECRET_KEY degerini degistir."
+Adim "app.ini yaz (varsa yalniz [server] adres satirlari)" {
+    if (Test-Path $CONF) {
+        $ayarlar = [ordered]@{
+            BUILTIN_SSH_SERVER_USER = $SSH_KULLANICI
+            SSH_DOMAIN              = $LAN_IP
+            DOMAIN                  = $LAN_IP
+            ROOT_URL                = "http://${LAN_IP}:$HTTP_PORT/"
+        }
+        $yeni = Sunucu-Ayarla (Get-Content -Path $CONF -Encoding UTF8) $ayarlar
+        Set-Content -Path $CONF -Value $yeni -Encoding UTF8
+    } else {
+        Set-Content -Path $CONF -Value $APP_INI -Encoding UTF8
+        Yaz Yellow "    UYARI: app.ini icerisindeki SECRET_KEY degerini degistir."
+    }
 }
 
 }  # -YalnizBaslatici sonu

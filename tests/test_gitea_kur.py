@@ -1,6 +1,8 @@
 """EKO-GIT-3a: araclar/gitea/kur.ps1 yapı doğrulama testleri."""
 
 import pathlib
+import shutil
+import subprocess
 import unittest
 
 BETIK = pathlib.Path('araclar/gitea/kur.ps1')
@@ -89,6 +91,29 @@ class TestGiteaKurBetik(unittest.TestCase):
         m = re.search(r"\$GITEA_SHA256\s*=\s*'([0-9a-f]*)'", self.icerik)
         self.assertIsNotNone(m)
         self.assertEqual(len(m.group(1)), 64)
+
+    def test_ssh_kullanicisi_ve_lan_adresi(self):
+        # EKO-GIT-17: ssh://git@10.77.0.1:2222/...
+        for satir in ("$LAN_IP          = '10.77.0.1'", "$SSH_KULLANICI   = 'git'",
+                      'BUILTIN_SSH_SERVER_USER = $SSH_KULLANICI', 'SSH_DOMAIN         = $LAN_IP',
+                      'DOMAIN             = $LAN_IP', 'ROOT_URL           = http://${LAN_IP}:$HTTP_PORT/'):
+            self.assertIn(satir, self.icerik)
+        self.assertNotIn('DOMAIN             = localhost', self.icerik)
+
+    @unittest.skipUnless(shutil.which('powershell'), 'powershell yok')
+    def test_kurulu_app_ini_gizli_anahtar_korunur(self):
+        # Yalniz islev kosulur; betigin geri kalani calismaz
+        bas = self.icerik.index('function Sunucu-Ayarla')
+        islev = self.icerik[bas:self.icerik.index('# ── 0. On kontrol')]
+        kod = ''.join(s for s in islev.splitlines(True) if not s.startswith('#')) + (
+            "Sunucu-Ayarla @('[server]','DOMAIN = localhost','HTTP_PORT = 3000','',"
+            "'[security]','SECRET_KEY = ornek','DOMAIN = kalir') "
+            "([ordered]@{BUILTIN_SSH_SERVER_USER='git'; DOMAIN='10.77.0.1'})")
+        sonuc = subprocess.run(['powershell', '-NoProfile', '-NonInteractive', '-Command', kod],
+                               capture_output=True, text=True, timeout=60, check=True)
+        self.assertEqual(sonuc.stdout.splitlines(), [
+            '[server]', 'BUILTIN_SSH_SERVER_USER = git', 'DOMAIN = 10.77.0.1', 'HTTP_PORT = 3000', '',
+            '[security]', 'SECRET_KEY = ornek', 'DOMAIN = kalir'])
 
     def test_sha256_dogrulama_var(self):
         self.assertIn('Get-FileHash', self.icerik)
