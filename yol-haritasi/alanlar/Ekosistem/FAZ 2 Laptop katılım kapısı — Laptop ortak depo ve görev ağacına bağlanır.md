@@ -67,7 +67,7 @@ Amaç: Laptop ortak depo ve görev ağacına bağlanır; kapı geçmeden paralel
     - dosyalar:: yol-haritasi/rapor/
     - efor:: sonnet-medium
     - oncelik:: P1
-- [ ] **5** Ortak depoyu Gitea'da aç ve aktar (varez/yol-haritasi) [id:: eko-ktl-5] ^eko-ktl-5
+- [x] **5** Ortak depoyu Gitea'da aç ve aktar (varez/yol-haritasi) [id:: eko-ktl-5] ^eko-ktl-5
   - kabul:: git ls-remote git@gitea:varez/yol-haritasi.git main laptoptan ve masaüstünden satır döndürür
   - efor:: sonnet-medium
   - oncelik:: P1
@@ -80,3 +80,4 @@ Amaç: Laptop ortak depo ve görev ağacına bağlanır; kapı geçmeden paralel
   - secenek:: Ben yaparım: Gitea'da boş depoyu açar, iki makinede SSH ayarını ve ilk push'u yaparım
   - secenek:: Şimdilik Gitea'ya geçme, laptop GitHub deposundan bağlansın
   - oneri:: Etkileşimli bir Claude oturumu adım adım yapsın (onaylarımla, Gitea girişi bende)
+  - kanit:: ölçüm 2026-12-07 22:4x etkileşimli oturum (K-0431): Gitea API ile varez/yol-haritasi (özel, boş) açıldı 201; masaüstü anahtarı ~/.ssh/gitea_masaustu Gitea'ya kaydedildi (id 3), ~/.ssh/config Host gitea (10.77.0.1:2222, User git); git remote gitea + git push gitea main; git ls-remote git@gitea:varez/yol-haritasi.git main masaüstünden ve laptoptan 1 satır (23bda4d6 refs/heads/main). origin GitHub kaldı; gitea uzak dalı elle push ile güncellenir.

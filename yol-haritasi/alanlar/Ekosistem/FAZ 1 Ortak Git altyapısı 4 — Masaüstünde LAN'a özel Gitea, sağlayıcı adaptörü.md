@@ -45,3 +45,4 @@ kilometre: "[[FAZ 1 Ortak Git altyapısı]]"
   - secenek:: Maddeler böyle kalsın
   - oneri:: Bulgudaki taşıma / sıra düzeltmesi yapılsın
   - karar:: K-0433
+  - oncelik:: P3

@@ -62,3 +62,4 @@ efor: sonnet-medium
   - efor:: sonnet-medium
   - sade:: Aynı kodlama hatası 11 kez tam takımda yakalandı; işçi kendi testinde görsün
   - bulundu:: mot-vrm-29
+  - oncelik:: P3
