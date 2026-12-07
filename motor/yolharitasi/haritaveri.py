@@ -11,6 +11,7 @@ import contextlib
 import json
 import os
 import re
+import subprocess
 import sys
 import time
 from datetime import date, datetime, timedelta
@@ -27,6 +28,9 @@ from .hata import YhHata
 from .sira import acar, acilanlar, bekleme_nedeni, havuzda, imlec, kapi, sirala
 
 VERI_BICIMI = 1
+EKO_SEMA = 1  # `yh eko veri --json` şeması (EKO-KPT-8a); alan silinir ya da anlamı değişirse artar
+EKO_DOSYA_EN_COK = 200
+CPU_ORNEK_SN = 0.2
 DOSYA = "harita.json"
 SIRADAKI = 5
 ATLANAN_EN_COK = 5  # her sorunun altında en çok kaç atlanan bağlı madde adı yazılır
@@ -903,3 +907,178 @@ def yaz(ayar: Ayar, h: Harita, otomatik: bool = False) -> Path | None:
         with contextlib.suppress(OSError):
             gecici.unlink()
     return hedef
+
+
+def _cpu_sayac() -> tuple[int, int] | None:
+    """(boşta, toplam) işlemci sayacı; okunamazsa None."""
+    if sys.platform == "win32":
+        import ctypes
+
+        bos, cekirdek, kullanici = ctypes.c_ulonglong(), ctypes.c_ulonglong(), ctypes.c_ulonglong()
+        if not ctypes.windll.kernel32.GetSystemTimes(ctypes.byref(bos), ctypes.byref(cekirdek), ctypes.byref(kullanici)):
+            return None
+        return bos.value, cekirdek.value + kullanici.value  # çekirdek süresi boşta süresini içerir
+    try:
+        d = [int(x) for x in Path("/proc/stat").read_text(encoding="ascii").splitlines()[0].split()[1:9]]
+    except (OSError, ValueError, IndexError):
+        return None
+    return sum(d[3:5]), sum(d)
+
+
+def _cpu_yuzde() -> int | None:
+    once = _cpu_sayac()
+    time.sleep(CPU_ORNEK_SN)
+    sonra = _cpu_sayac()
+    if once is None or sonra is None or sonra[1] <= once[1]:
+        return None
+    return max(0, min(100, round(100 * (1 - (sonra[0] - once[0]) / (sonra[1] - once[1])))))
+
+
+def _ram() -> dict[str, int] | None:
+    """Bellek (MB): toplam ve kullanılan; okunamazsa None."""
+    if sys.platform == "win32":
+        import ctypes
+
+        class Durum(ctypes.Structure):
+            _fields_ = [("boy", ctypes.c_ulong), ("yuk", ctypes.c_ulong)] + [
+                (ad, ctypes.c_ulonglong) for ad in ("toplam", "bos", "t_takas", "b_takas", "t_sanal", "b_sanal", "ek")
+            ]
+
+        d = Durum()
+        d.boy = ctypes.sizeof(d)
+        if not ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(d)):
+            return None
+        toplam, bos = int(d.toplam), int(d.bos)
+    else:
+        try:
+            satirlar = Path("/proc/meminfo").read_text(encoding="ascii").splitlines()
+            kb = {s.split(":")[0]: int(s.split()[1]) for s in satirlar}
+            toplam, bos = kb["MemTotal"] * 1024, kb["MemAvailable"] * 1024
+        except (OSError, ValueError, KeyError, IndexError):
+            return None
+    return {"toplam_mb": toplam >> 20, "kullanilan_mb": (toplam - bos) >> 20}
+
+
+def _gpu() -> list[dict[str, Any]]:
+    """Ekran kartları (`nvidia-smi`); araç yoksa ya da yanıt vermezse boş."""
+    try:
+        r = subprocess.run(
+            ["nvidia-smi", "--query-gpu=name,utilization.gpu,memory.used,memory.total", "--format=csv,noheader,nounits"],
+            capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=5, check=False,
+        )
+    except (OSError, subprocess.SubprocessError):
+        return []
+    if r.returncode != 0:
+        return []
+
+    def say(x: str) -> int | None:
+        return int(x) if x.isdigit() else None  # "[N/A]" olabilir
+
+    sonuc = []
+    for satir in r.stdout.splitlines():
+        p = [x.strip() for x in satir.split(",")]
+        if len(p) == 4:
+            sonuc.append({"ad": p[0], "yuzde": say(p[1]), "kullanilan_mb": say(p[2]), "toplam_mb": say(p[3])})
+    return sonuc
+
+
+def olcum_al() -> dict[str, Any]:
+    """Bu makinenin anlık CPU / GPU / RAM ölçümü; ölçülemeyen alan None (GPU: boş liste), sayı uydurulmaz."""
+    return {"cpu_yuzde": _cpu_yuzde(), "ram": _ram(), "gpu": _gpu()}
+
+
+def _eko_proje(ayar: Ayar, h: Harita) -> dict[str, Any]:
+    return {"ad": ayar.ad, "kok": str(ayar.kok), "ilerleme": sayilar(h), "motorlar": motorlar(ayar)}
+
+
+def _eko_makine(ayar: Ayar, h: Harita) -> dict[str, Any]:
+    """Bu makine (anlık ölçüm) ve eşleri (nabız önbelleğinden, ağa çıkmaz; nabızda ölçüm yoksa None)."""
+    from . import ekip, ekip_uzak
+
+    return {
+        "bu": {"makine": ekip.makine_adi(ayar.kok), "olcum": olcum_al(), "surucu": _surucu(ayar)},
+        "esler": [{**e, "olcum": e.get("olcum")} for e in ekip_uzak.esler(ayar.kok, ayar.harita).values()],
+    }
+
+
+def _eko_grafik(ayar: Ayar, h: Harita) -> dict[str, Any]:
+    """Madde ağı: düğümler, `ust` (parça) ve `bagimli` (önce o biter) kenarları."""
+    dugumler, kenarlar = [], []
+    for m in h.maddeler.values():
+        dugumler.append({"id": m.id, "kod": m.kod, "baslik": m.baslik, "alan": m.alan.kod, "bitti": m.kutu in BITMIS})
+        if m.ust is not None:
+            kenarlar.append({"kaynak": m.ust.id, "hedef": m.id, "tur": "ust"})
+        kenarlar += [{"kaynak": b, "hedef": m.id, "tur": "bagimli"} for b in m.bagimli if b in h.maddeler]
+    return {"dugumler": dugumler, "kenarlar": kenarlar}
+
+
+def _eko_dosya(ayar: Ayar, h: Harita) -> dict[str, Any]:
+    """Açık işlerin dosyaları ve commit'lenmemiş dosyalar; `tam` yol tek tıkla açmak içindir."""
+    sahip: dict[str, list[str]] = {}
+    for m in h.maddeler.values():
+        if m.kutu not in BITMIS:
+            for d in (x.strip() for v in m.alanlar.get("dosyalar", []) for x in v.split(",")):
+                if d:
+                    sahip.setdefault(d, []).append(m.kod)
+    degisen = set(git.commitlenmemis(ayar.kok))
+    hepsi = sorted(degisen) + sorted(set(sahip) - degisen)
+    return {
+        "sayi": len(hepsi),
+        "liste": [
+            {"yol": d, "tam": str(ayar.kok / d), "var": (ayar.kok / d).exists(), "degisti": d in degisen,
+             "maddeler": sahip.get(d, [])}
+            for d in hepsi[:EKO_DOSYA_EN_COK]
+        ],
+    }
+
+
+def _eko_cikti(ayar: Ayar, h: Harita) -> dict[str, Any]:
+    """Ajan çıktıları (`_durum` altındaki rapor, ara kayıt, ekran görüntüsü); en yeni önce, içerik okunmaz."""
+    kok = ayar.durum_dizini
+    bulunan: list[tuple[float, int, Path]] = []
+    for desen in ("*.md", "*.log", "Harita.html", "ara/*", "ekran/*"):
+        for y in kok.glob(desen):
+            with contextlib.suppress(OSError):
+                st = y.stat()
+                if y.is_file():
+                    bulunan.append((st.st_mtime, st.st_size, y))
+    bulunan.sort(key=lambda b: b[0], reverse=True)
+    return {
+        "sayi": len(bulunan),
+        "liste": [
+            {"ad": y.relative_to(kok).as_posix(), "tam": str(y), "boy": boy,
+             "degisim": datetime.fromtimestamp(zaman).astimezone().isoformat(timespec="seconds")}
+            for zaman, boy, y in bulunan[:EKO_DOSYA_EN_COK]
+        ],
+    }
+
+
+def _eko_git(ayar: Ayar, h: Harita) -> dict[str, Any]:
+    """Dal, son commit, commit'lenmemişler, uzakla fark (son `fetch`e göre; ağa çıkmaz, uzak dal yoksa None)."""
+    degisen = git.commitlenmemis(ayar.kok)
+    fark = (git._git(ayar.kok, "rev-list", "--left-right", "--count", "@{upstream}...HEAD") or "").split()
+    return {
+        "dal": git.dal(ayar.kok),
+        "son_commit": git.son_commit(ayar.kok),
+        "commitlenmemis": {"sayi": len(degisen), "liste": degisen[:EKO_DOSYA_EN_COK]},
+        "geride": int(fark[0]) if len(fark) == 2 else None,
+        "ileride": int(fark[1]) if len(fark) == 2 else None,
+    }
+
+
+EKO_BOLUMLER = {
+    "proje": _eko_proje, "makine": _eko_makine, "grafik": _eko_grafik,
+    "dosya": _eko_dosya, "cikti": _eko_cikti, "git": _eko_git,
+}
+
+
+def eko_veri(ayar: Ayar, h: Harita, bolum: str = "") -> dict[str, Any]:
+    """Kokpit veri ucu (EKO-KPT-8a): tek sürümlü şema; `bolum` boşsa hepsi. Salt okunur."""
+    if bolum and bolum not in EKO_BOLUMLER:
+        raise YhHata(f"bilinmeyen bölüm: {bolum} (desteklenen: {', '.join(EKO_BOLUMLER)})")
+    return {
+        "sema": EKO_SEMA,
+        "uretildi": olay.simdi(),
+        **{ad: f(ayar, h) for ad, f in EKO_BOLUMLER.items() if not bolum or ad == bolum},
+    }
+

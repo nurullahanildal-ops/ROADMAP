@@ -5,7 +5,7 @@ kod: MOT-KOS
 ---
 # Plan yürütücü (24. parça)
 
-- [x] **128** Tek komutlu sürekli koşu: kişi durdurana kadar durmaz, eski yh kurulumu kendiliğinden tazelenir [id:: mot-kos-128] ^mot-kos-128
+- [ ] **128** Tek komutlu sürekli koşu: kişi durdurana kadar durmaz, eski yh kurulumu kendiliğinden tazelenir [id:: mot-kos-128] ^mot-kos-128
   - efor:: sonnet-medium
   - oncelik:: P0
   - kaynak:: kişi isteği 2026-12-07

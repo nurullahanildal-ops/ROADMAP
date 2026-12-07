@@ -9,7 +9,7 @@ oncelik: hemen
 merdiven: 3
 dogrulandi: hayir
 maddeler: eko-kpt-1, eko-kpt-1a, eko-kpt-2, eko-kpt-2a, eko-kpt-2b, eko-kpt-3, eko-kpt-3a, eko-kpt-3b, eko-kpt-4, eko-kpt-4a, eko-kpt-4b, eko-kpt-5, eko-kpt-5a, eko-kpt-5b, eko-kpt-6, eko-kpt-6a, eko-kpt-6b, eko-kpt-7, eko-kpt-7a, eko-kpt-8, eko-kpt-8a
-ilerleme: 0/21
+ilerleme: 2/21
 ---
 # F-0079 FAZ 7 Profesyonel kokpit: 12 sekme, panel yerleşimi, dosya merkezi, ajan çıktıları
 

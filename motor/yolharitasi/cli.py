@@ -398,9 +398,10 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("--onay", action="store_true", help="UYARI'yı (aynı alan / ortak dosya / bağımlılık) kişi onayladı: başlat")
     k.add_argument("--kos", action="store_true", help="kokpit Ajan başlat: maddeyi öne al, koşuyu (/yh-kos gibi) başlat")
     k.add_argument("--json", action="store_true")
-    k = alt.add_parser("eko", help="ekosistem envanteri: tara [dizin] · saglik git (EKO-KSF-1, EKO-GIT-3c)")
-    k.add_argument("eylem", choices=("tara", "saglik"), nargs="?", default="tara")
-    k.add_argument("dizin", nargs="?", default="", help="tara: kök dizin (yoksa C:\\) · saglik: hedef (git)")
+    k = alt.add_parser("eko", help="ekosistem: tara [dizin] · saglik git · veri [bölüm] (EKO-KSF-1, EKO-GIT-3c, EKO-KPT-8a)")
+    k.add_argument("eylem", choices=("tara", "saglik", "veri"), nargs="?", default="tara")
+    k.add_argument("dizin", nargs="?", default="",
+                   help="tara: kök dizin (yoksa C:\\) · saglik: hedef (git) · veri: proje|makine|grafik|dosya|cikti|git")
     k.add_argument("--json", action="store_true", help="makine okur biçim")
     k.add_argument("--ozet", action="store_true", help="yalnız özet istatistik (toplam, işaretçi dağılımı, atlanan)")
     k = alt.add_parser("ders", help="projenin hafızasına ders yaz (BEYİN'e yazılmaz, K-0012)")
@@ -875,7 +876,12 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
     elif a.komut == "eko":
         import json as _json
 
-        if getattr(a, "eylem", "tara") == "saglik":
+        if a.eylem == "veri":  # her zaman JSON: kokpit okur
+            from . import haritaveri as _haritaveri
+            veri = _haritaveri.eko_veri(ayar, Harita.yukle(ayar), a.dizin)
+            print(_json.dumps(veri, ensure_ascii=False))
+            return 0
+        if a.eylem == "saglik":
             hedef = getattr(a, "dizin", "") or "git"
             if hedef != "git":
                 print(f"bilinmeyen hedef: {hedef} (desteklenen: git)")

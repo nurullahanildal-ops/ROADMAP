@@ -16,6 +16,11 @@ Amaç: 12 sekmeli, panel yerleşimli, iki makineyi gösteren, dosya ve çıktıl
     - dosyalar:: eklenti/yh-harita/media/vendor/
     - efor:: sonnet-medium
     - oncelik:: P1
+    - soru:: EKO-KPT-1a iki kütüphaneyi (dockview, cytoscape.js) internetten indirmeyi gerektiriyor; indirme K-0328 ile onaylı ama koşu işçisine ağ yasak. Dosyaları kim indirsin?
+    - secenek:: Koşu dışında, açık oturumda Claude indirsin (ağ izni yalnız bu iş)
+    - secenek:: Dosyaları ben indirip eklenti/yh-harita/media/vendor/ altına koyayım
+    - oneri:: Koşu dışında, açık oturumda Claude indirsin (ağ izni yalnız bu iş)
+    - karar:: K-0449
 - [ ] **2** Panel yerleşimi [id:: eko-kpt-2] [dependsOn:: eko-kpt-1] ^eko-kpt-2
   - kaynak:: [[F-0079 FAZ 7 Profesyonel kokpit 12 sekme, panel yerleşimi]]
   - efor:: sonnet-medium
@@ -93,12 +98,24 @@ Amaç: 12 sekmeli, panel yerleşimli, iki makineyi gösteren, dosya ve çıktıl
     - dosyalar:: harita/kokpit.js
     - efor:: sonnet-medium
     - oncelik:: P1
-- [ ] **8** Veri uçları [id:: eko-kpt-8] ^eko-kpt-8
+- [x] **8** Veri uçları [id:: eko-kpt-8] ^eko-kpt-8
   - kaynak:: [[F-0079 FAZ 7 Profesyonel kokpit 12 sekme, panel yerleşimi]]
   - efor:: sonnet-medium
-  - [ ] **8a** `yh eko … --json` [id:: eko-kpt-8a] ^eko-kpt-8a
+  - [x] **8a** `yh eko … --json` [id:: eko-kpt-8a] ^eko-kpt-8a
     - kaynak:: [[F-0079 FAZ 7 Profesyonel kokpit 12 sekme, panel yerleşimi]]
     - sade:: proje, makine, grafik, dosya, çıktı, git; tek sürümlü şema; nabza CPU / GPU / RAM eklenir
     - dosyalar:: motor/yolharitasi/haritaveri.py, motor/yolharitasi/cli.py, tests/test_eko_json.py
     - efor:: sonnet-medium
     - oncelik:: P1
+    - kanit:: test 1451/1451 (7 atlandı), tests/test_eko_json.py 8/8; ruff ve mypy temiz; dosya: motor/yolharitasi/haritaveri.py (eko_veri, olcum_al), motor/yolharitasi/cli.py (eko veri). Nabza ölçüm ekleme bu maddede yapılmadı: dosya sınırı dışında, EKO-KPT-9'a alındı
+    - bulunan:: 0/1
+- [ ] **9** Nabza CPU / GPU / RAM ölçümü ekle [id:: eko-kpt-9] ^eko-kpt-9
+  - efor:: sonnet-medium
+  - dosyalar:: motor/yolharitasi/ekip_uzak.py,tests/test_ekip_uzak.py
+  - sade:: Öteki makinenin işlemci, ekran kartı ve bellek doluluğu da görünsün
+  - bulundu:: eko-kpt-8a
+  - soru:: Yeni maddelerde yer / sıra: EKO-KPT-9 sırasız olabilir: EKO-CKR-6b ile aynı dosya (motor/yolharitasi/ekip_uzak.py), aralarında bağ yok. Ne yapılsın?
+  - secenek:: Bulgudaki taşıma / sıra düzeltmesi yapılsın
+  - secenek:: Maddeler böyle kalsın
+  - oneri:: Bulgudaki taşıma / sıra düzeltmesi yapılsın
+  - karar:: K-0451
