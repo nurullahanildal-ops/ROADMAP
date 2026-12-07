@@ -5,7 +5,7 @@ kod: MOT-KOS
 ---
 # Plan yürütücü (25. parça)
 
-- [ ] **128e** Kişinin 'ben uygularım / ben yaparım' cevabı maddeyi işçiye açmasın: elle oturum sayılsın [id:: mot-kos-128e] ^mot-kos-128e
+- [x] **128e** Kişinin 'ben uygularım / ben yaparım' cevabı maddeyi işçiye açmasın: elle oturum sayılsın [id:: mot-kos-128e] ^mot-kos-128e
   - ust:: mot-kos-128
   - kabul:: sira.elle_oturum_mu yeni kalıp: 'ben' + en çok 2 kelime + (uygula|yap|kos|kur|halled|calistir) fiili; suzgec.cevap: cevap elle_oturum_mu ise maddeye oturum:: elle yazılır (kutu [ ] olsa da sürücü almaz). Kaynak: K-0423 'kartı laptopta ben uygularım' cevabı EKO-KTL-2a'yı işçiye verdi. Test: 'Depo açılınca kartı laptopta ben uygularım', 'Ben yaparım' elle; 'evet yap', 'Onay: yap', 'Uygula (öneri)', 'ben de istiyorum, yapılsın' elle değil; cevap sonrası oturum:: elle yazılı ve sira.kapi(otomatik=True) 'kapı: kişi (elle oturum)'
   - efor:: sonnet-medium
@@ -17,6 +17,7 @@ kod: MOT-KOS
   - secenek:: Maddeler böyle kalsın
   - oneri:: Bulgudaki taşıma / sıra düzeltmesi yapılsın
   - karar:: K-0447
+  - kanit:: test 668/668 etkilenen test listesi (tests/test_kos_surekli_128.py dahil, 14/14) · dosya: motor/yolharitasi/sira.py · dosya: motor/yolharitasi/suzgec.py · ruff/mypy temiz
 - [?] **128f** Kişinin 'ben uygularım' cevabı maddeyi işçiye açmasın: elle oturum sayılsın [id:: mot-kos-128f] ^mot-kos-128f
   - ust:: mot-kos-128
   - kabul:: sira.elle_oturum_mu: 'ben' + en çok 2 kelime + uygula/yap/kos/kur/halled/calistir fiili elle sayılır; suzgec.cevap: cevap elle ise maddeye oturum:: elle yazılır. Kaynak K-0423 (EKO-KTL-2a işçiye gitti). Test: 'kartı laptopta ben uygularım', 'Ben yaparım' elle; 'evet yap', 'Onay: yap', 'Uygula (öneri)' elle değil; cevap sonrası sira.kapi(otomatik=True) elle oturum kapısı

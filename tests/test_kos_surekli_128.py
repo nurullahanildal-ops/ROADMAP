@@ -10,7 +10,7 @@ from pathlib import Path
 from unittest import mock
 
 from tests.ornek import KasaTesti
-from yolharitasi import esdongu, kos, olay
+from yolharitasi import esdongu, kos, olay, sira, suzgec
 
 SORU = "DUR kişi: 2 soru bekliyor · 0 madde atlandı (yh sor bekleyen_sorular)"
 BOS = "DUR sırada hazır madde yok (8 açık yaprak kapı / bekleme arkasında)"
@@ -162,6 +162,27 @@ class KurulumTazeleTest(KasaTesti):
         a.ham.setdefault("kos", {})["kurulum_tazele"] = False
         with mock.patch.object(kos, "kurulum_uyarilari", side_effect=AssertionError("çağrılmamalı")):
             self.assertEqual(kos.kurulum_tazele(a), [])
+
+
+class BenYaparimTest(KasaTesti):
+    """MOT-KOS-128e (K-0423): "ben uygularım / ben yaparım" cevabı maddeyi işçiye açmaz."""
+
+    def test_kalip(self) -> None:
+        for c in ("Depo açılınca kartı laptopta ben uygularım", "Ben yaparım", "Ben kendim kuracağım"):
+            self.assertTrue(sira.elle_oturum_mu(c), c)
+        for c in ("evet yap", "Onay: yap", "Uygula (öneri)", "ben de istiyorum, yapılsın", "ben yapmayacağım"):
+            self.assertFalse(sira.elle_oturum_mu(c), c)
+
+    def test_cevap_oturum_elle_yazar_surucu_almaz(self) -> None:
+        suzgec.suz(self.ayar, "Kartı kim uygulasın?", dugum="be-ses-2", geri_donussuz=True,
+                   secenekler=["Sürücü uygulasın", "Kartı ben uygularım"], oneri="Sürücü uygulasın")
+        suzgec.cevap(self.ayar, "be-ses-2", "Depo açılınca kartı laptopta ben uygularım")
+        h = self.harita()
+        m = h.madde("be-ses-2")
+        self.assertEqual(m.kutu, " ")
+        self.assertEqual(m.deger("oturum"), "elle")
+        self.assertTrue(m.deger("karar"))
+        self.assertEqual(sira.kapi(h, m, otomatik=True), "kapı: kişi (elle oturum)")
 
 
 class CliBaglantiTest(unittest.TestCase):

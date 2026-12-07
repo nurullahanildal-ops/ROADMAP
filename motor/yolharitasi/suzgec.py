@@ -315,6 +315,7 @@ def suz(
 def cevap(ayar: Ayar, kimlik: str, cevap_metni: str, kapsam: str = "madde", konu: str = "") -> dict[str, Any]:
     """Kişinin cevabı: karar notu olur, madde [?] -> [ ], açık `karar` sorunu kapanır."""
     from .islem import _sorun_kapat
+    from .sira import elle_oturum_mu
 
     with olay.Kilit(ayar.durum_dizini):
         h = Harita.yukle(ayar)
@@ -336,6 +337,10 @@ def cevap(ayar: Ayar, kimlik: str, cevap_metni: str, kapsam: str = "madde", konu
             alan_yaz(mm.alan.satirlar, mm, "karar", k.id)
             kutu_degistir(mm.alan.satirlar, mm, " ")
             not_yaz(mm.alan.yol, mm.alan.satirlar)
+            if elle_oturum_mu(cevap_metni):  # MOT-KOS-128e: işi kişi yapacak; kutu açılsa da sürücü almaz
+                mm = Harita.yukle(ayar).madde(mid)  # üstteki yazma satır numaralarını kaydırdı
+                alan_yaz(mm.alan.satirlar, mm, "oturum", "elle")
+                not_yaz(mm.alan.yol, mm.alan.satirlar)
             h = Harita.yukle(ayar)
             for s in list(h.sorunlar.values()):
                 if s.durum == "acik" and s.madde == mid and s.tur == "karar":
