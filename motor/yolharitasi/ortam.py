@@ -4,6 +4,9 @@ Denetlenen: git, Python 3.11+, uv (`uvx`: ruff / mypy tarifleri), GitHub CLI ve 
 skill-creator eklentisi (skill üretimi ve ölçümü, K-0319), VS Code ve yh harita paneli, git kimliği. Her eksik için
 kurulum komutu yazılır; `kur` her birini ayrı sorar (kurulum kişiye sorulur, CLAUDE.md sınırı). Giriş gerektiren
 adım (gh auth login, claude girişi) etkileşimlidir: komutu yazılır, çalıştırılmaz.
+
+EKO-GIT-7a: laptop katılımı (`katilim_denetle`): SSH anahtarı, `~/.ssh/config` `Host gitea`, Gitea erişimi,
+`yh.makine laptop`, `yh ekip kip uye`. Denetim salt okur (TASARIM §32 "Hesap ve SSH").
 """
 
 from __future__ import annotations
@@ -22,6 +25,9 @@ PAZAR = "claude-plugins-official"
 PAZAR_KAYNAK = "anthropics/claude-plugins-official"
 SKILL_CREATOR = f"skill-creator@{PAZAR}"
 ZAMAN = 60
+KATILIM_MAKINE = "laptop"
+GITEA_HOST = "gitea"
+GITEA_PORT = "2222"
 
 
 @dataclass
@@ -131,6 +137,85 @@ def denetle(hesap: Path | None = None, calistir: Calistir = _calistir, ev: Path 
     if kod == 0:
         var = panel_kurulu(ev)
         b.append(Bulgu("yh harita paneli", var, "kurulu" if var else "yok", None if var else ["yh-vsix"], zorunlu=False))
+    return b
+
+
+def _ssh_blogu(yapi: Path, host: str = GITEA_HOST) -> dict[str, str]:
+    """`~/.ssh/config` içinde `Host <host>` bloğunun ayarları (anahtarlar küçük harf); yoksa boş."""
+    try:
+        satirlar = yapi.read_text(encoding="utf-8-sig", errors="replace").splitlines()
+    except OSError:
+        return {}
+    blok: dict[str, str] = {}
+    icinde = False
+    for s in satirlar:
+        m = re.match(r"\s*([A-Za-z]+)(?:\s*=\s*|\s+)(.+?)\s*$", s)
+        if not m:
+            continue
+        ad, deger = m.group(1).lower(), m.group(2).strip('"')
+        if ad in ("host", "match"):
+            icinde = ad == "host" and host in deger.split()
+        elif icinde:
+            blok.setdefault(ad, deger)
+    return blok
+
+
+def ekip_rolu(depo: Path, calistir: Calistir = _calistir) -> str:
+    """Klonun `git config yh.ekip` değeri; ayar yoksa ""."""
+    kod, c = calistir(["git", "-C", str(depo), "config", "--get", "yh.ekip"], None)
+    return c.strip().lower() if kod == 0 else ""
+
+
+def katilim_denetle(depo: Path, calistir: Calistir = _calistir, ev: Path | None = None) -> list[Bulgu]:
+    """EKO-GIT-7a: ikinci makinenin (laptop) katılım adımları. Hiçbir şey yazmaz; ana makinede uygulanmaz."""
+    rol = ekip_rolu(depo, calistir)
+    if rol == "ana":
+        return [Bulgu("laptop katılımı", True, "bu klon ana makine; katılım adımları uygulanmaz")]
+    ssh = (ev or Path.home()) / ".ssh"
+    anahtar = ssh / f"id_gitea_{KATILIM_MAKINE}"
+    b: list[Bulgu] = []
+
+    var = anahtar.is_file() and anahtar.with_name(anahtar.name + ".pub").is_file()
+    b.append(Bulgu("Gitea SSH anahtarı", var, str(anahtar) if var else f"yok ({anahtar})", elle="" if var else (
+        f'ssh-keygen -t ed25519 -f "{anahtar}" -C gitea-{KATILIM_MAKINE}; '
+        f"{anahtar.name}.pub içeriğini Gitea › Settings › SSH Keys'e ekle"
+    )))
+
+    blok = _ssh_blogu(ssh / "config")
+    eksik = [ad for ad, tamam in (
+        ("HostName", bool(blok.get("hostname"))),
+        (f"Port {GITEA_PORT}", blok.get("port") == GITEA_PORT),
+        ("User git", blok.get("user") == "git"),
+        (f"IdentityFile {anahtar.name}", blok.get("identityfile", "").replace("\\", "/").endswith("/" + anahtar.name)),
+    ) if not tamam]
+    ayrinti = "Host gitea tamam" if not eksik else ("eksik: " + ", ".join(eksik) if blok else "Host gitea yok")
+    b.append(Bulgu("SSH ayarı (Host gitea)", not eksik, ayrinti, elle="" if not eksik else (
+        f'{ssh / "config"} dosyasına: Host {GITEA_HOST} / HostName <masaüstü LAN IP> / Port {GITEA_PORT} / User git / '
+        f"BatchMode yes / IdentityFile ~/.ssh/{anahtar.name}"
+    )))
+
+    if blok:
+        # StrictHostKeyChecking=yes: denetim known_hosts'a yazmaz.
+        kod, c = calistir(["ssh", "-T", "-o", "BatchMode=yes", "-o", "StrictHostKeyChecking=yes",
+                           "-o", "ConnectTimeout=5", GITEA_HOST], None)
+        tamam = kod == 0
+        ayrinti = "SSH girişi var" if tamam else (c.strip().splitlines() or [f"çıkış {kod}"])[-1][:120]
+    else:
+        tamam, ayrinti = False, "denenmedi (Host gitea yok)"
+    b.append(Bulgu("Gitea erişimi", tamam, ayrinti, elle="" if tamam else (
+        f"ssh -T {GITEA_HOST} (ilk bağlantıda parmak izini doğrulayıp onayla; masaüstü açık ve aynı ağda olmalı)"
+    )))
+
+    kod, c = calistir(["git", "-C", str(depo), "config", "--get", "yh.makine"], None)
+    makine = c.strip() if kod == 0 else ""
+    tamam = makine == KATILIM_MAKINE
+    b.append(Bulgu("makine adı (yh.makine)", tamam, makine or "ayarsız",
+                   None if tamam else ["git", "-C", str(depo), "config", "yh.makine", KATILIM_MAKINE]))
+
+    tamam = rol == "uye"
+    b.append(Bulgu("ekip kipi (üye)", tamam, rol or "kapalı", None if tamam else [
+        sys.executable, str(depo / "yh.py"), "--kok", str(depo), "ekip", "kip", "uye"
+    ]))
     return b
 
 

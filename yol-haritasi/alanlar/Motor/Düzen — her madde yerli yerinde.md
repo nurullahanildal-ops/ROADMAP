@@ -117,6 +117,7 @@ kod: MOT-DZN
   - secenek:: Skill'den vazgeç, taslak atılsın
   - oneri:: Kopyaladım, doğrulayıp maddeyi kapat
   - kanit:: dosya:.claude/skills/mot-dzn/SKILL.md commit 34d3417e · andığı dosya ve adlar var, CR 0 · test_tasi+test_tasi_proje+test_sorgu_duzen 64/64 · ruff ve mypy temiz
-- [ ] **7** Çözüm: Tam takım kırık: 2 test düştü (43eaea76) [id:: mot-dzn-7] ^mot-dzn-7
+- [x] **7** Çözüm: Tam takım kırık: 2 test düştü (43eaea76) [id:: mot-dzn-7] ^mot-dzn-7
   - oncelik:: P0
   - sorun:: S-0091
+  - kanit:: test_kasa_temiz 3/3 OK (masaüstü canlı ağaç, 2026-12-07); kök neden EKO-KSF-5'te düzeldi (izlenmeyen _durum dosyası yokken düşmüyor). Laptop'taki öteki kırık (test_oto_genislik_77c) 076cb659 ile düzeldi

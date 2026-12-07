@@ -9,7 +9,8 @@ oncelik: hemen
 merdiven: 3
 dogrulandi: hayir
 maddeler: eko-git-1, eko-git-1a, eko-git-2, eko-git-2a, eko-git-2b, eko-git-3, eko-git-3a, eko-git-3b, eko-git-3c, eko-git-4, eko-git-4a, eko-git-4b, eko-git-4c, eko-git-4d, eko-git-5, eko-git-5a, eko-git-5b, eko-git-6, eko-git-6a, eko-git-7, eko-git-7a, eko-git-7b
-ilerleme: 17/22
+ilerleme: 22/22
+uygulandi: 2026-12-07
 ---
 # F-0073 FAZ 1 Ortak Git altyapısı: Gitea sunucusu, sağlayıcı adaptörü, GitHub aynası
 

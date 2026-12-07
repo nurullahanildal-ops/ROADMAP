@@ -75,3 +75,16 @@ Amaç: Manifestli, hash doğrulamalı, geri alınabilir, onaylı taşıma ile C:
     - dosyalar:: yol-haritasi/rapor/
     - efor:: sonnet-medium
     - oncelik:: P1
+- [ ] **5** Harita geçişi [id:: eko-dsk-5] [dependsOn:: eko-dsk-1, eko-ckr-7] ^eko-dsk-5
+  - kaynak:: [[F-0083 Eski düzenli projelerin haritası ROADMAP'e taşınır]]
+  - efor:: sonnet-medium
+  - [ ] **5a** Geçiş planı [id:: eko-dsk-5a] ^eko-dsk-5a
+    - kaynak:: [[F-0083 Eski düzenli projelerin haritası ROADMAP'e taşınır]]
+    - dosyalar:: motor/yolharitasi/proje.py, tests/test_proje_gecis.py
+    - efor:: sonnet-medium
+    - oncelik:: P3
+  - [ ] **5b** Onaylı geçiş [id:: eko-dsk-5b] [dependsOn:: eko-dsk-5a] ^eko-dsk-5b
+    - kaynak:: [[F-0083 Eski düzenli projelerin haritası ROADMAP'e taşınır]]
+    - dosyalar:: motor/yolharitasi/proje.py, tests/test_proje_gecis.py
+    - efor:: sonnet-medium
+    - oncelik:: P3

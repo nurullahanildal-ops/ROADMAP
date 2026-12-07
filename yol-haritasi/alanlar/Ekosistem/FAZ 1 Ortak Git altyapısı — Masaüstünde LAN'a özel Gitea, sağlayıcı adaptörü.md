@@ -90,7 +90,7 @@ Amaç: Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü, GitHub aynası,
     - efor:: sonnet-medium
     - oncelik:: P1
     - kanit:: docs/TASARIM.md §32 Git bölümüne Origin geçişi (EKO-GIT-4d) alt bölümü eklendi: her iki makinede remote rename adımları, .yolharitasi.toml [git] saglayici='gitea'; 43 test OK, ruff temiz
-- [ ] **5** Ekip kipi genişler [id:: eko-git-5] [dependsOn:: eko-git-2, eko-git-4] ^eko-git-5
+- [x] **5** Ekip kipi genişler [id:: eko-git-5] [dependsOn:: eko-git-2, eko-git-4] ^eko-git-5
   - kaynak:: [[F-0073 FAZ 1 Ortak Git altyapısı Gitea sunucusu, sağlayıcı adaptörü]]
   - efor:: sonnet-medium
   - makine:: ana
@@ -101,11 +101,13 @@ Amaç: Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü, GitHub aynası,
     - oncelik:: P1
     - not:: makine dağılımı TASARIM §32 tablosunda; 5a: BILINEN_ALANLAR'a makine ve gerek eklenir (uzak_yuva okuyor, yh dogrula tanımıyor), makine:: üstten miras alınır, §32 dağılımı maddelere makine:: olarak yazılır
     - kanit:: 39/39 tests.test_ekip_kos + tests.test_ekip_sahip · sahiplik.py: _makine_siniri() ust zinciri okur, engel() makine:: kontrolü ekip kipinde; test_ekip_kos: test_makine_siniri_uye_alamaz; EKO-GIT 1-7 makine:: ana; ruff/mypy 165 dosya temiz
-  - [ ] **5b** Sahiplik ve PR Gitea'da [id:: eko-git-5b] [dependsOn:: eko-git-5a] ^eko-git-5b
+  - [x] **5b** Sahiplik ve PR Gitea'da [id:: eko-git-5b] [dependsOn:: eko-git-5a] ^eko-git-5b
     - kaynak:: [[F-0073 FAZ 1 Ortak Git altyapısı Gitea sunucusu, sağlayıcı adaptörü]]
     - dosyalar:: motor/yolharitasi/ekip_kos.py, tests/test_ekip_kos.py
     - efor:: sonnet-medium
     - oncelik:: P1
+    - kanit:: test 100/100 tests.test_ekip_al/esit/kos/uzak/gorunum, test_kos_ekip_bekle, test_saglayici · ruff/mypy temiz · dosya: motor/yolharitasi/ekip_kos.py · üye PR'ı ve yh ekip al PR listesi Gitea REST (sahte yerel sunucuyla), sahip/istek ref yarışı çıplak depoyla; gerçek Gitea sınanmadı (kişi kuracak), nabız ref'i yarış testinde yok (makine başına tek yazar)
+    - bulunan:: 0/2
 - [x] **6** Yedek [id:: eko-git-6] [dependsOn:: eko-git-3] ^eko-git-6
   - kaynak:: [[F-0073 FAZ 1 Ortak Git altyapısı Gitea sunucusu, sağlayıcı adaptörü]]
   - efor:: sonnet-medium
@@ -116,20 +118,22 @@ Amaç: Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü, GitHub aynası,
     - efor:: sonnet-medium
     - oncelik:: P1
     - kanit:: test 37/37 tests/test_gitea_dump.py tests/test_gitea_kur.py tests/test_gitea_duvar.py · dosya: araclar/gitea/dump.ps1 · PS ParseFile 0 hata, kuru mod koştu · ruff/mypy temiz · gerçek görev kaydı ve gerçek dump yapılmadı: kişi kuracak (dump.ps1 -Kur)
-- [ ] **7** Laptop katılım paketi [id:: eko-git-7] [dependsOn:: eko-git-4, eko-git-5] ^eko-git-7
+- [x] **7** Laptop katılım paketi [id:: eko-git-7] [dependsOn:: eko-git-4, eko-git-5] ^eko-git-7
   - kaynak:: [[F-0073 FAZ 1 Ortak Git altyapısı Gitea sunucusu, sağlayıcı adaptörü]]
   - efor:: sonnet-medium
   - makine:: ana
-  - [ ] **7a** Katılım denetimi [id:: eko-git-7a] ^eko-git-7a
+  - [x] **7a** Katılım denetimi [id:: eko-git-7a] ^eko-git-7a
     - kaynak:: [[F-0073 FAZ 1 Ortak Git altyapısı Gitea sunucusu, sağlayıcı adaptörü]]
     - dosyalar:: kur_kullanici.py, motor/yolharitasi/ortam.py, tests/test_kur_kullanici.py
     - efor:: sonnet-medium
     - oncelik:: P1
-  - [ ] **7b** Katılım devir kartı şablonu [id:: eko-git-7b] [dependsOn:: eko-git-7a] ^eko-git-7b
+    - kanit:: test 15/15 tests/test_kur_kullanici.py tests/test_ortam.py · kur_kullanici etkilenen 101/101 · dosya: motor/yolharitasi/ortam.py kur_kullanici.py · ruff/mypy temiz · ana makinede --katilim salt okunur koştu · gerçek laptop katılımı ve gerçek Gitea SSH denenmedi: kişi kuracak
+  - [x] **7b** Katılım devir kartı şablonu [id:: eko-git-7b] [dependsOn:: eko-git-7a] ^eko-git-7b
     - kaynak:: [[F-0073 FAZ 1 Ortak Git altyapısı Gitea sunucusu, sağlayıcı adaptörü]]
     - dosyalar:: README.md, motor/yolharitasi/eko/katilim.py, tests/test_eko_katilim.py
     - efor:: sonnet-medium
     - oncelik:: P1
+    - kanit:: test 5/5 tests/test_eko_katilim.py · etkilenen testlerle 178 test OK (3 atlandı) · ruff/mypy temiz · dosya: motor/yolharitasi/eko/katilim.py · şablon yalnız Python işlevi, CLI yok; gerçek değerli kart EKO-KTL-1b, laptop kurulumunu kişi yapacak
 - [x] **8** Çözüm: Skill önerisi: «eko-git» iş türü tekrarlıyor [id:: eko-git-8] ^eko-git-8
   - oncelik:: P2
   - sorun:: S-0094

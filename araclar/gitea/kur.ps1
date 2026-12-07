@@ -16,9 +16,10 @@ $ErrorActionPreference = 'Stop'
 
 # ── Sabitler ──────────────────────────────────────────────────────────────────
 $GITEA_SURUMU    = '1.22.6'
-# DIKKAT: SHA256'yi resmi sayfadan doldur:
-#   https://dl.gitea.com/gitea/1.22.6/gitea-1.22.6-windows-4.0-amd64.exe.sha256
-$GITEA_SHA256    = ''
+# SHA256 resmi surum dosyasindan (2026-12-07, kisi onayi K-0347):
+#   https://github.com/go-gitea/gitea/releases/download/v1.22.6/gitea-1.22.6-windows-4.0-amd64.exe.sha256
+#   (dl.gitea.com/gitea/1.22.6/ ayni dosyayi verir.) Surum degisirse bu deger de degisir.
+$GITEA_SHA256    = '8ad9571723ffb703aba7310ce05ada26851b97234aad89d79b4ba8eec7f400ba'
 $INDIRME_URL     = "https://dl.gitea.com/gitea/$GITEA_SURUMU/gitea-$GITEA_SURUMU-windows-4.0-amd64.exe"
 $KURULUM_KOK     = 'C:\VAREZ-SIRKET\80-SERVIS\gitea'
 $EXE             = "$KURULUM_KOK\gitea.exe"

@@ -104,6 +104,10 @@ kendi Claude hesabı ve kendi işlemcisiyle koşar; uyum git ile olur (K-0321).
 Harita notları birleşmede çakışmaz: `.gitattributes` üretilen notları ve alan notlarını yh birleştirme sürücüsüne bağlar
 (`yh ekip kip` sürücüyü klonun git ayarına yazar). `_durum/`, `.yolharitasi/`, `.yh-is/` makineye özeldir, git izlemez.
 
+Depo LAN'daki Gitea'dan klonlanacaksa laptop için devir kartı şablonu `motor/yolharitasi/eko/katilim.py` içindedir
+(`katilim_karti`): Gitea adresi, SSH anahtarı, kurulumlar, klon, rol, test komutları ve ilk görevler tek kartta.
+Katılım adımlarını klonun içinde `py -3 kur_kullanici.py --katilim` salt okuyarak denetler.
+
 ## Sürümler
 
 Değişiklikler ve sürüm düzeni: [CHANGELOG.md](CHANGELOG.md). Sürümler `vX.Y.Z` etiketiyle çıkar.
