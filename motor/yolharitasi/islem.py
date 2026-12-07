@@ -667,11 +667,14 @@ def kategori_not_adi(ad: str) -> str:
 
 def _sorun_no(ayar: Ayar, h: Harita) -> str:
     en = 0
-    for sid in list(h.sorunlar) + [str(k.get("sorun", "")) for k in olay.oku(ayar.durum_dizini)]:
-        m = re.fullmatch(r"S-(\d+)", sid)
+    from . import bilgi
+
+    dalda = bilgi._dal_dosyalari(ayar.kok, ayar.harita / "sorunlar")  # MOT-EKP-11: birleşmemiş dallardaki sorunlar
+    for sid in list(h.sorunlar) + [str(k.get("sorun", "")) for k in olay.oku(ayar.durum_dizini)] + dalda:
+        m = re.match(r"S-(\d+)", sid)
         if m:
             en = max(en, int(m.group(1)))
-    return f"S-{en + 1:04d}"
+    return f"S-{bilgi.sonraki_no(ayar.kok, en):04d}"
 
 
 def _on_ayarla(yol: Path, anahtar: str, deger: str) -> None:

@@ -1,7 +1,7 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %89 (975 / 1085 yaprak) · güncellendi 2026-12-07T17:31:04+03:00
+yol-haritasi · %89 (976 / 1085 yaprak) · güncellendi 2026-12-07T17:37:59+03:00
 
 ▶ **[[FAZ 1 Ortak Git altyapısı 2 — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-10|EKO-GIT-10]]** Gitea Actions runner: CI yerelde koşsun · sırada
   Ekosistem › FAZ 1 Ortak Git altyapısı (2. parça) › 10
@@ -11,13 +11,13 @@ yol-haritasi · %89 (975 / 1085 yaprak) · güncellendi 2026-12-07T17:31:04+03:0
 1. [[FAZ 1 Ortak Git altyapısı 2 — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-10|EKO-GIT-10]] Gitea Actions runner: CI yerelde koşsun
 2. [[Başlangıç hattı 20 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-161|MOT-BAS-161]] Uzak istem sınırı örnek testte 26 bayt payla geçiyor
 3. [[Düzen — her madde yerli yerinde#^mot-dzn-4a|MOT-DZN-4a]] Yeni maddede yer ve sıra denetimi
-4. [[Ekip kipi 2 — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-11|MOT-EKP-11]] İki makine aynı karar ve sorun numarasını veriyor
-5. [[Verim ve güvence 6 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-21c|MOT-VRM-21c]] Linux: tam takım alt süreci ve Windows'a bağlı kod
-6. [[Verim ve güvence 6 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-21d|MOT-VRM-21d]] Linux: kur_kullanici hesap 'eski' sayımı
-7. [[Verim ve güvence 6 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-22|MOT-VRM-22]] Tam takım sonucu geç okununca sahte zaman aşımı
-8. [[Düzen — her madde yerli yerinde#^mot-dzn-2c|MOT-DZN-2c]] Motor ekleme ön koşulu
-9. [[Plan yürütücü 23 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-119c|MOT-KOS-119c]] Gerçek laptopta tek uzak tam takım denemesi (ana oturum, ssh)
-10. [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-19a|MOT-DVR-19a]] Kapanış denetimi
+4. [[Verim ve güvence 6 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-21c|MOT-VRM-21c]] Linux: tam takım alt süreci ve Windows'a bağlı kod
+5. [[Verim ve güvence 6 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-21d|MOT-VRM-21d]] Linux: kur_kullanici hesap 'eski' sayımı
+6. [[Verim ve güvence 6 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-22|MOT-VRM-22]] Tam takım sonucu geç okununca sahte zaman aşımı
+7. [[Düzen — her madde yerli yerinde#^mot-dzn-2c|MOT-DZN-2c]] Motor ekleme ön koşulu
+8. [[Plan yürütücü 23 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-119c|MOT-KOS-119c]] Gerçek laptopta tek uzak tam takım denemesi (ana oturum, ssh)
+9. [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-19a|MOT-DVR-19a]] Kapanış denetimi
+10. [[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-5b|MOT-EKP-5b]] Harita ve belge
 
 ## Kişi kararı bekliyor
 
@@ -31,4 +31,4 @@ yol-haritasi · %89 (975 / 1085 yaprak) · güncellendi 2026-12-07T17:31:04+03:0
 
 - [[S-0088 yh kos teşhis (bağımlılık) MOT-KOS-119 kodu kendi]] (engel)
 
-Biten / iptal yaprak: 991
+Biten / iptal yaprak: 992

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import re
 import subprocess
+import zlib
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
@@ -40,14 +41,34 @@ def klasor(ayar: Ayar, tur: str) -> Path:
     return (ayar.kok / str(ad)) if ad else ayar.harita / varsayilan
 
 
-def _sonraki(klasor_yolu: Path, onek: str, ek_adlar: list[str] | None = None) -> str:
+def sonraki_no(kok: Path, en: int) -> int:
+    """`en`den büyük, bu makineye ayrılmış ilk K / S numarası (MOT-EKP-11). Ekip kipi kapalıysa `en + 1`.
+
+    Dallara bakmak yetmez: iki makine birbirinin itilmemiş kaydını göremez. Bu yüzden `ana` tek numara alır; `uye` çift
+    numaraların makine adından seçilen beşte birini (sonu 0, 2, 4, 6 ya da 8). İki üye aynı rakama düşerse
+    `git config yh.numara <rakam>` ile ayrılır.
+    """
+    from . import ekip
+
+    rol = ekip.makine_rolu(kok)
+    if not rol:
+        return en + 1
+    adim, kalan = 2, 1
+    if rol == "uye":
+        elle = ekip._git(kok, "config", "--get", "yh.numara")[1]
+        adim = 10
+        kalan = int(elle) if elle in ("0", "2", "4", "6", "8") else 2 * (zlib.crc32(ekip.makine_adi(kok).encode()) % 5)
+    return en + 1 + (kalan - en - 1) % adim
+
+
+def _sonraki(kok: Path, klasor_yolu: Path, onek: str, ek_adlar: list[str] | None = None) -> str:
     adlar = [y.name for y in klasor_yolu.glob(f"{onek}-*.md")] if klasor_yolu.is_dir() else []
     en = 0
     for ad in adlar + (ek_adlar or []):
         m = re.match(rf"{onek}-(\d+)", ad)
         if m:
             en = max(en, int(m.group(1)))
-    return f"{onek}-{en + 1:04d}"
+    return f"{onek}-{sonraki_no(kok, en):04d}"
 
 
 def _dal_dosyalari(kok: Path, klasor_yolu: Path) -> list[str]:
@@ -132,7 +153,7 @@ def karar_yaz(
     soru, cevap, gerekce = (gizlilik.maskele(x, adlar) for x in (soru, cevap, gerekce))
     secenekler = [gizlilik.maskele(x, adlar) for x in secenekler or []]
     d = klasor(ayar, "karar")
-    kid = _sonraki(d, "K", _dal_dosyalari(ayar.kok, d))
+    kid = _sonraki(ayar.kok, d, "K", _dal_dosyalari(ayar.kok, d))
     on = adlandir.ONAY_RE.match(soru.strip())
     ad = adlandir.karar_adi(kid, soru.strip(), adlandir.madde_basligi(ayar, on[1]) if on else "")
     yol = d / f"{_kimliksiz(ayar, ad)}.md"
