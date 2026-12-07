@@ -56,6 +56,13 @@ kalmaz (her oturum taze). `TEKRAR`da model / efor `kaydet` çıktısındaki değ
 
 - Durur: plan bitti, kişi bekliyor, kapı / engel, teşhis sonrası da kapanmayan ya da teşhisi tanınmayan madde, limit (çıkış ≠ 0 + "usage/rate limit"; madde `[/]` kalır),
   `--azami` tur. Neden son satırda `DUR …` ve olaya yazılır; `yh kos durum` "son çıkış" olarak gösterir.
+- Sürekli koşu (MOT-KOS-128, kişi isteği 2026-12-07): `/yh-kos` tek komut, CLI sürücüsü gece kipinde `surekli` açar. Soru,
+  sorgu, hazır iş yok, plan bitti, başka oturumdaki madde gibi `DUR`larda çıkmaz: `kos_bosta_bekle` olayı (neden değişince),
+  ana makinede ekip dalları alınır, 5 dk uyur, yeniden seçer; `kos durum` "bekliyor (…)" der. Durduran yalnız `yh kos dur --kisi`
+  ve sert çıkışlar (`kos.SERT_DUR`: git ihlali, bulunamayan madde, duraklatma, motor kodu değişti → kendini yeniden başlatır).
+  Her seçimden ve bekleyişten sonra `kos.kurulum_tazele`: eski / eksik yh kurulumu olan hesapta `kur_kullanici --guncelle`
+  (olay `kurulum_tazele`; hata koşuyu düşürmez, `kurulum_tazele_hata`); `[kos] kurulum_tazele = false` kapatır. Her makinenin
+  sürücüsü kendi hesaplarını tazeler; ekip çekişiyle gelen kod da kapsanır. `--azami` öntanımı 10000.
 - Kullanım limiti (MOT-KOS-12): sürücü `claude -p --output-format stream-json --verbose` çalıştırır, `rate_limit_event`
   satırlarından `five_hour` / `seven_day` (`utilization`, `resetsAt`) okur, `_durum/limit.json`a yazar. `kos sonraki`, biri
   `[kos] limit_esigi` (varsayılan %99) ve sıfırlanmamışken `DUR limit: 5 saat | hafta … sıfırlanma <saat>` verir. `kos sur`

@@ -5,7 +5,7 @@ kod: MOT-KOS
 ---
 # Plan yürütücü (24. parça)
 
-- [ ] **128** Tek komutlu sürekli koşu: kişi durdurana kadar durmaz, eski yh kurulumu kendiliğinden tazelenir [id:: mot-kos-128] ^mot-kos-128
+- [x] **128** Tek komutlu sürekli koşu: kişi durdurana kadar durmaz, eski yh kurulumu kendiliğinden tazelenir [id:: mot-kos-128] ^mot-kos-128
   - efor:: sonnet-medium
   - oncelik:: P0
   - kaynak:: kişi isteği 2026-12-07
@@ -34,7 +34,7 @@ kod: MOT-KOS
     - oneri:: Bulgudaki taşıma / sıra düzeltmesi yapılsın
     - karar:: K-0437
     - kanit:: dosya: motor/yolharitasi/kos.py kurulum_tazele + tazele_cagir (her PAKET seçimi ve bekleyiş sonrası, hata koşuyu düşürmez), esdongu.py, cli.py kos sur tazele=kos.kurulum_tazele; [kos] kurulum_tazele=false kapatır; kurulmamış hesaba kurmaz; tests/test_kos_surekli_128.py KurulumTazeleTest 2 test; tam takım 3538 test OK (12 atlandı), ruff + mypy temiz. Gerçek iki makine denemesi: commit sonrası koşu başlayınca kurulum_tazele olayı ile görülecek
-  - [ ] **128c** /yh-kos tek komut: boş = sürekli koşu, dur = kişi durdurur; gündüz kipi komuttan kalkar [id:: mot-kos-128c] ^mot-kos-128c
+  - [x] **128c** /yh-kos tek komut: boş = sürekli koşu, dur = kişi durdurur; gündüz kipi komuttan kalkar [id:: mot-kos-128c] ^mot-kos-128c
     - kabul:: commands/yh-kos.md: boş -> yh kos devret --kip gece, dur -> yh kos dur --kisi, durum, hiz; devret azami öntanımı yüksek; reference/kos.md uyumlu
     - efor:: sonnet-low
     - oncelik:: P0
@@ -45,3 +45,4 @@ kod: MOT-KOS
     - secenek:: Maddeler böyle kalsın
     - oneri:: Bulgudaki taşıma / sıra düzeltmesi yapılsın
     - karar:: K-0439
+    - kanit:: dosya: commands/yh-kos.md (boş = sürekli, dur = yh kos dur --kisi), commands/yh-gece.md takma ad, komutlar.py tek 'Koşu' tarifi, harita/kokpit.js tek 'Koşu' etiketi, cli --azami 10000, skills/yh/reference/kos.md sürekli koşu bölümü; test_komutlar_sekmesi, test_yapilanlar, test_eklenti, test_komut_yuku güncellendi; tam takım 3538 test OK (12 atlandı), ruff + mypy temiz
