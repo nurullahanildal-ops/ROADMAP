@@ -13,3 +13,10 @@ kilometre: "[[FAZ 0 Keşif ve ana plan]]"
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
   - kanit:: test 10/10
+- [x] **21** Önlem: Çalışan Gitea'da gitea dump LOCK dosyasında düşer [id:: eko-ksf-21] ^eko-ksf-21
+  - oncelik:: P1
+  - ders:: Çalışan Gitea'da gitea dump LOCK dosyasında düşer
+  - kaynak:: ders Çalışan Gitea'da gitea dump LOCK dosyasında düşer
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium
+  - kanit:: test 10/10 tests/test_gitea_dump.py · önlem 56b8dbf8 ile kodda: araclar/gitea/dump.ps1 yedekte Gitea'yı durdurur, finally'de geri başlatır; test_dump_sirasinda_gitea_durur_ve_geri_baslar bunu denetler; bu maddede yeni kod yok

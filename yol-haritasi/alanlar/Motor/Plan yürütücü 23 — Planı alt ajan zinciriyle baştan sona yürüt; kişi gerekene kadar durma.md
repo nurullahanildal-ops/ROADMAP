@@ -87,3 +87,4 @@ kod: MOT-KOS
   - secenek:: Maddeler böyle kalsın
   - oneri:: Bulgudaki taşıma / sıra düzeltmesi yapılsın
   - karar:: K-0379
+  - oncelik:: P3

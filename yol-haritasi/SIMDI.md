@@ -1,7 +1,7 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %90 (988 / 1094 yaprak) · güncellendi 2026-12-07T19:41:45+03:00
+yol-haritasi · %90 (989 / 1095 yaprak) · güncellendi 2026-12-07T19:42:39+03:00
 
 ▶ **[[Verim ve güvence 6 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-23|MOT-VRM-23]]** İstek I-0019: hata MOT-VRM-21c için çözüm üret · sırada
   Motor › Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı (6. parça) › 23
@@ -31,4 +31,4 @@ yol-haritasi · %90 (988 / 1094 yaprak) · güncellendi 2026-12-07T19:41:45+03:0
 - [[S-0088 yh kos teşhis (bağımlılık) MOT-KOS-119 kodu kendi]] (engel)
 - [[S-0109 MOT-KOS-119c Gerçek ikinci bilgisayarda bir kez de]] (karar)
 
-Biten / iptal yaprak: 1006
+Biten / iptal yaprak: 1007

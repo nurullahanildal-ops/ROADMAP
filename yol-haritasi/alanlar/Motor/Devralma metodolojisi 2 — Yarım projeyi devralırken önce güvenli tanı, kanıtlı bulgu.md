@@ -116,3 +116,4 @@ kod: MOT-DVR
     - efor:: sonnet-medium
     - oncelik:: P3
     - kanit:: test 7/7 (tests.test_kos_denetim) · test 321/321 (islem, kos, bolunme, hat, bitis, onaytur, yarim_hepsi; 2 atlandı) · ruff temiz · mypy motor temiz (167 dosya) · gerçek claude ile denetçi koşusu denenmedi · dosya: motor/yolharitasi/kos.py, motor/yolharitasi/islem.py, tests/test_kos_denetim.py
+    - bulunan:: 0/1
