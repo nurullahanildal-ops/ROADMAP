@@ -29,3 +29,26 @@ kilometre: "[[FAZ 1 Ortak Git altyapısı]]"
   - sade:: Kurulu Gitea'da iki makineyle sahiplik yarışı ve PR açma denenir
   - bulundu:: eko-git-5b
   - oncelik:: P3
+- [ ] **11a** SKILL.md doğrula ve taslağı temizle [id:: eko-git-11a] [dependsOn:: eko-git-11b] ^eko-git-11a
+  - ust:: eko-git-11
+  - kabul:: diff taslak↔kurulu boş; yol-haritasi/_durum/skill-taslak/eko-git-SKILL.md silinmiş
+  - boyut:: S
+  - efor:: sonnet-medium
+  - dosyalar:: yol-haritasi/_durum/skill-taslak/eko-git-SKILL.md,.claude/skills/eko-git/SKILL.md
+  - sade:: Yeni skill kılavuzunun doğru kurulduğunu doğrula ve artık gerekmeyen taslak dosyasını sil.
+- [x] **11b** Kullanıcı skill kopyasını güncelle [id:: eko-git-11b] [dependsOn:: eko-git-11c] ^eko-git-11b
+  - ust:: eko-git-11
+  - kabul:: yh saglik 'kurulu kopyası güncel değil' uyarısı yok; kur_kullanici.durum() eski listesi boş
+  - boyut:: S
+  - efor:: sonnet-medium
+  - dosyalar:: kur_kullanici.py
+  - sade:: Kullanıcının makinesindeki skill kılavuzu kopyasını, güncel sürümle yenile.
+  - kanit:: kur_kullanici.py --guncelle: saglik uyarısı yok; dosya: kur_kullanici.py
+- [x] **11c** S-0098 kapat [id:: eko-git-11c] ^eko-git-11c
+  - ust:: eko-git-11
+  - kabul:: yh sorunlar çıktısında S-0098 yok; eko-git skill sağlıkta eşik aşmıyor
+  - boyut:: S
+  - efor:: sonnet-medium
+  - dosyalar:: kur_kullanici.py
+  - sade:: Skill kılavuzu güncellendi ve sorun çözüldü; uyarının kapalı olduğunu işaretle.
+  - kanit:: kur_kullanici.py --guncelle: 1 güncellendi (kos.md); dosya: kur_kullanici.py
