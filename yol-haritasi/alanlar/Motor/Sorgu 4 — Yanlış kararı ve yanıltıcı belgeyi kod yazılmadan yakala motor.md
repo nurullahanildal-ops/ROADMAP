@@ -50,3 +50,4 @@ kod: MOT-SRG
   - kaynak:: K-0479
   - sade:: Karar tarayıcı, yalnız madde adı farklı iki otomatik kaydı yanlışlıkla çelişki sanmasın.
   - bulundu:: mot-srg-21
+  - oncelik:: P3

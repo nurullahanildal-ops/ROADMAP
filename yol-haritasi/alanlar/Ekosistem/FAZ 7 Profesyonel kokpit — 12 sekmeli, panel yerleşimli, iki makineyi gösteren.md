@@ -114,11 +114,15 @@ Amaç: 12 sekmeli, panel yerleşimli, iki makineyi gösteren, dosya ve çıktıl
 - [ ] **6** Ajanlar ve çıktı kartları [id:: eko-kpt-6] [dependsOn:: eko-kpt-5] ^eko-kpt-6
   - kaynak:: [[F-0079 FAZ 7 Profesyonel kokpit 12 sekme, panel yerleşimi]]
   - efor:: sonnet-medium
-  - [ ] **6a** Çıktı kartı [id:: eko-kpt-6a] ^eko-kpt-6a
+  - [?] **6a** Çıktı kartı [id:: eko-kpt-6a] ^eko-kpt-6a
     - kaynak:: [[F-0079 FAZ 7 Profesyonel kokpit 12 sekme, panel yerleşimi]]
     - dosyalar:: eklenti/yh-harita/src/cikti/
     - efor:: sonnet-medium
     - oncelik:: P1
+    - soru:: Çıktı kartı listedeki tek klasörle ekranda görünmez: eklentinin ana ve tanım dosyası, ajan çıktılarını okuyan motor dosyası ve testler de değişmeli. Bu iş onları da değiştirebilsin mi?
+    - secenek:: Evet, bu dosyalar işin listesine eklensin (katalog yolu ayardan okunur)
+    - secenek:: Yalnız eklenti dosyaları eklensin; kart şimdilik koşu kayıtlarını göstersin, katalog ayrı iş olsun
+    - oneri:: Evet, bu dosyalar işin listesine eklensin (katalog yolu ayardan okunur)
   - [ ] **6b** Kişi işlem kartı [id:: eko-kpt-6b] [dependsOn:: eko-kpt-6a] ^eko-kpt-6b
     - kaynak:: [[F-0079 FAZ 7 Profesyonel kokpit 12 sekme, panel yerleşimi]]
     - sade:: dosya, klasör, ajan, makine, komut tek tık
@@ -139,6 +143,7 @@ Amaç: 12 sekmeli, panel yerleşimli, iki makineyi gösteren, dosya ve çıktıl
     - oneri:: Evet, veri dosyası ve testi bu işin listesine eklensin
     - karar:: K-0477
     - kanit:: test 384/384 (1 atlandı) tests/test_kokpit_sekmeler.py ve etkilenen testler · dosya: harita/kokpit.js, motor/yolharitasi/haritaveri.py, tests/test_kokpit_sekmeler.py, tests/test_harita_metro_panel.py · ruff/mypy temiz · VS Code'da canlı denenmedi
+    - bulunan:: 0/1
 - [x] **8** Veri uçları [id:: eko-kpt-8] ^eko-kpt-8
   - kaynak:: [[F-0079 FAZ 7 Profesyonel kokpit 12 sekme, panel yerleşimi]]
   - efor:: sonnet-medium

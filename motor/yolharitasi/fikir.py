@@ -595,7 +595,9 @@ def kapi(ayar: Ayar, kimlikler: list[str], kendi_tasi: bool) -> dict[str, Any]:
         metin = f"Yeni maddelerde yer / sıra: {'; '.join(o for _, o in bulgular)}. Ne yapılsın?"
         secenekler = ["Bulgudaki taşıma / sıra düzeltmesi yapılsın", "Maddeler böyle kalsın"]
         # taşıma kimlik değiştirir: otonom profil de kendisi karar vermez, tek soru kişiye gider
-        soru = suzgec.suz(ayar, metin, bulgular[0][0], secenekler, secenekler[0], geri_donussuz=True).karar
+        # vekil taşımayı uygulamaz: "yapılsın" yazıp yapmamak yanlış kayıt olur
+        oneri = secenekler[1] if ayar.vekil else secenekler[0]
+        soru = suzgec.suz(ayar, metin, bulgular[0][0], secenekler, oneri, tur="yer", geri_donussuz=True).karar
     if eslesme or bulgular:
         olay.yaz(ayar.durum_dizini, "yer_kapisi", tasinan=eslesme, bulgu=len(bulgular))
     return {"eslesme": eslesme, "bulgular": [o for _, o in bulgular], "soru": soru}

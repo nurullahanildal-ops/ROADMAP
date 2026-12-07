@@ -8,7 +8,7 @@ boyut: L
 merdiven: 1
 dogrulandi: evet
 maddeler: mot-bey-12, mot-bey-12a, mot-bey-12b, mot-bey-12c, mot-bey-13, mot-bey-13a, mot-bey-13b, mot-bey-14, mot-bey-14a, mot-bey-14b
-ilerleme: 1/10
+ilerleme: 2/10
 ---
 # F-0084 Vekil: sorular kişi yerine cevaplanır, kişiye yalnız kritik ve düz dilli soru
 
