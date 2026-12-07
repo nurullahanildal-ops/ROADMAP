@@ -67,7 +67,7 @@ Amaç: Laptop ortak depo ve görev ağacına bağlanır; kapı geçmeden paralel
     - dosyalar:: yol-haritasi/rapor/
     - efor:: sonnet-medium
     - oncelik:: P1
-- [?] **5** Ortak depoyu Gitea'da aç ve aktar (varez/yol-haritasi) [id:: eko-ktl-5] ^eko-ktl-5
+- [ ] **5** Ortak depoyu Gitea'da aç ve aktar (varez/yol-haritasi) [id:: eko-ktl-5] ^eko-ktl-5
   - kabul:: git ls-remote git@gitea:varez/yol-haritasi.git main laptoptan ve masaüstünden satır döndürür
   - efor:: sonnet-medium
   - oncelik:: P1
@@ -75,7 +75,7 @@ Amaç: Laptop ortak depo ve görev ağacına bağlanır; kapı geçmeden paralel
   - sade:: Laptopun bağlanacağı ortak depo yerel sunucuda henüz yok; açılıp proje oraya aktarılmalı.
   - bulundu:: eko-ktl-1b
   - soru:: Gitea çalışıyor ama varez/yol-haritasi deposu yok, masaüstünde 'gitea' SSH takma adı da tanımlı değil. İşçi ağ/push yapamaz, ~/.ssh'ye yazamaz. Depo açma, ana dalı gönderme ve SSH ayarı (iki makine, docs/TASARIM.md §32) nasıl yapılsın?
-  - karar:: K-0419
+  - karar:: K-0430
   - secenek:: Etkileşimli bir Claude oturumu adım adım yapsın (onaylarımla, Gitea girişi bende)
   - secenek:: Ben yaparım: Gitea'da boş depoyu açar, iki makinede SSH ayarını ve ilk push'u yaparım
   - secenek:: Şimdilik Gitea'ya geçme, laptop GitHub deposundan bağlansın

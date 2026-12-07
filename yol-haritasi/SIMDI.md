@@ -1,22 +1,18 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %98 (1010 / 1030 yaprak) · güncellendi 2026-12-07T22:15:44+03:00
+yol-haritasi · %98 (1011 / 1030 yaprak) · güncellendi 2026-12-07T22:31:55+03:00
 
-▶ **[[Plan yürütücü 23 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-119c|MOT-KOS-119c]]** Gerçek laptopta tek uzak tam takım denemesi (ana oturum, ssh) · sırada
-  Motor › Plan yürütücü (23. parça) › 119 › 119c
+▶ **[[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-5|EKO-KTL-5]]** Ortak depoyu Gitea'da aç ve aktar (varez/yol-haritasi) · sırada
+  Ekosistem › FAZ 2 Laptop katılım kapısı › 5
 
 ## Sırada
 
-1. [[Plan yürütücü 23 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-119c|MOT-KOS-119c]] Gerçek laptopta tek uzak tam takım denemesi (ana oturum, ssh)
-2. [[FAZ 1 Ortak Git altyapısı 2 — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-10|EKO-GIT-10]] Gitea Actions runner: CI yerelde koşsun
-3. [[Verim ve güvence 7 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-27|MOT-VRM-27]] Kanıt bekleyen üst için günlük kaydı geri gelsin, ölü dal temizlensin
-4. [[Plan yürütücü 23 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-125|MOT-KOS-125]] Sorun bildiren panel cevabı (takıldı, hata verdi) onay sayılmasın
-
-## Kişi kararı bekliyor
-
-- [[FAZ 1 Ortak Git altyapısı 4 — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-29|EKO-GIT-29]] Yeni maddelerde yer / sıra: EKO-KTL-5 sırasız olabilir: EKO-GIT-29 ile aynı dosya (.yolharitasi.toml), aralarında bağ yok; EKO-VRZ-1a sırasız olabilir: EKO-GIT-29 ile aynı dosya (.yolharitasi.toml), aralarında bağ yok (+1 madde daha); MOT-KOS-122 sırasız olabilir: EKO-GIT-29 ile aynı dosya (.yolharitasi.toml), aralarında bağ yok (+2 madde daha). Ne yapılsın?
-- [[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-5|EKO-KTL-5]] Gitea çalışıyor ama varez/yol-haritasi deposu yok, masaüstünde 'gitea' SSH takma adı da tanımlı değil. İşçi ağ/push yapamaz, ~/.ssh'ye yazamaz. Depo açma, ana dalı gönderme ve SSH ayarı (iki makine, docs/TASARIM.md §32) nasıl yapılsın?
+1. [[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-5|EKO-KTL-5]] Ortak depoyu Gitea'da aç ve aktar (varez/yol-haritasi)
+2. [[Plan yürütücü 23 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-119c|MOT-KOS-119c]] Gerçek laptopta tek uzak tam takım denemesi (ana oturum, ssh)
+3. [[FAZ 1 Ortak Git altyapısı 4 — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-29|EKO-GIT-29]] Bu makinenin [eko] ayarına lan_ip, laptop_ip, gitea_klasor, klon_klasoru, yh_adres, ilk_gorevler yazılsın; dump.ps1 klasör sabiti de ayardan okunsun
+4. [[FAZ 1 Ortak Git altyapısı 2 — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-10|EKO-GIT-10]] Gitea Actions runner: CI yerelde koşsun
+5. [[Verim ve güvence 7 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-27|MOT-VRM-27]] Kanıt bekleyen üst için günlük kaydı geri gelsin, ölü dal temizlensin
 
 ## Engelli
 
@@ -28,4 +24,4 @@ yol-haritasi · %98 (1010 / 1030 yaprak) · güncellendi 2026-12-07T22:15:44+03:
 - [[S-0088 yh kos teşhis (bağımlılık) MOT-KOS-119 kodu kendi]] (engel)
 - [[S-0111 yh kos teşhis (dış) Düzeltme (CI süre sınırı 30'da]] (dis)
 
-Biten / iptal yaprak: 1032
+Biten / iptal yaprak: 1033

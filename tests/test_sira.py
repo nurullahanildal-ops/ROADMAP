@@ -3,7 +3,26 @@ from __future__ import annotations
 import unittest
 
 from tests.ornek import KasaTesti
-from yolharitasi.sira import bekleme_nedeni, elle_oturum_mu, imlec, sirala
+from yolharitasi.sira import bekleme_nedeni, elle_oturum_mu, imlec, onay_cevabi_mi, sirala
+
+
+class OnayPanelSorunTesti(unittest.TestCase):
+    """MOT-KOS-125: Sorun bildiren panel cevabı onay sayılmasın."""
+
+    def test_takildi_onay_degil(self) -> None:
+        self.assertFalse(onay_cevabi_mi("Takıldı, geçemiyor"))
+        self.assertFalse(onay_cevabi_mi("kişi 2026-12-07: takıldım"))
+        self.assertFalse(onay_cevabi_mi("panel takıldı kaldı"))
+
+    def test_hata_verdi_onay_degil(self) -> None:
+        self.assertFalse(onay_cevabi_mi("Hata verdi, açılmıyor"))
+        self.assertFalse(onay_cevabi_mi("kişi 2026-12-07: hata aldı"))
+        self.assertFalse(onay_cevabi_mi("çöktü"))
+
+    def test_olumlu_onek_hata_ile_onay_sayilir(self) -> None:
+        # "Evet, hata verdi ama düzelttim" → olumlu önek → onay
+        self.assertTrue(onay_cevabi_mi("Evet, hata verdi ama düzelttim"))
+        self.assertTrue(onay_cevabi_mi("Tamam, takıldığı yeri atlayalım"))
 
 
 class ElleOturumKalibiTesti(unittest.TestCase):

@@ -34,7 +34,7 @@ kilometre: "[[FAZ 1 Ortak Git altyapısı]]"
   - oncelik:: P3
   - kanit:: test 53/53 tests/test_eko_katilim.py tests/test_gitea_duvar.py tests/test_gitea_kur.py · ruff/mypy temiz · PS ParseFile 0 hata · gerçek kurulum yapılmadı, kişi uygulayacak
   - bulunan:: 0/1
-- [?] **29** Bu makinenin [eko] ayarına lan_ip, laptop_ip, gitea_klasor, klon_klasoru, yh_adres, ilk_gorevler yazılsın; dump.ps1 klasör sabiti de ayardan okunsun [id:: eko-git-29] ^eko-git-29
+- [ ] **29** Bu makinenin [eko] ayarına lan_ip, laptop_ip, gitea_klasor, klon_klasoru, yh_adres, ilk_gorevler yazılsın; dump.ps1 klasör sabiti de ayardan okunsun [id:: eko-git-29] ^eko-git-29
   - efor:: sonnet-medium
   - dosyalar:: .yolharitasi.toml,araclar/gitea/dump.ps1,tests/test_gitea_dump.py
   - sade:: Bu bilgisayarın Gitea değerleri ayar dosyasına yazılsın, yedek betiği de oradan okusun
@@ -44,3 +44,4 @@ kilometre: "[[FAZ 1 Ortak Git altyapısı]]"
   - secenek:: Bulgudaki taşıma / sıra düzeltmesi yapılsın
   - secenek:: Maddeler böyle kalsın
   - oneri:: Bulgudaki taşıma / sıra düzeltmesi yapılsın
+  - karar:: K-0440
