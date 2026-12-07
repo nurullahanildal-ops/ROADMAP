@@ -6,7 +6,7 @@ efor: sonnet-medium
 ---
 # Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı (7. parça)
 
-- [ ] **24** Kendi kabul ölçütü olan üst madde, çocukları bitince kanıtsız kendiliğinden kapanmasın [id:: mot-vrm-24] ^mot-vrm-24
+- [x] **24** Kendi kabul ölçütü olan üst madde, çocukları bitince kanıtsız kendiliğinden kapanmasın [id:: mot-vrm-24] ^mot-vrm-24
   - kabul:: islem._ustleri_kapat: üst maddede kabul:: varsa ve kanit:: yoksa kutu x yazılmaz, 'kanıt bekliyor' kalır; test: çocukları iptal/bitti olan kabullü üst açık kalır, kabulsüz üst eskisi gibi kapanır
   - boyut:: S
   - efor:: sonnet-medium
@@ -18,9 +18,21 @@ efor: sonnet-medium
   - secenek:: Maddeler böyle kalsın
   - oneri:: Bulgudaki taşıma / sıra düzeltmesi yapılsın
   - karar:: K-0405
+  - kanit:: test 1432/1432 geçti (8 atlandı), ruff ve mypy temiz; yeni testler test_islem.py: kabullü üst açık kalır, bitti ile kapanır
+  - bulunan:: 0/1
 - [ ] **25** Tam takım süresi ve kırık oranı: yavaş ve yinelenen testleri ayıkla [id:: mot-vrm-25] ^mot-vrm-25
   - kabul:: Ölçüm: en yavaş 30 test ve yinelenen kapsam listesi; tam takım süresi 2026-12-07 ölçümünden (521 sn, 3492 test) en az %30 kısalır; son 10 tam takım koşusunun kırık oranı raporlanır; davranış kapsamı düşmez (silinen test için gerekçe)
   - boyut:: M
   - efor:: sonnet-medium
   - oncelik:: P1
   - sade:: Testler daha kısa sürsün, koşu her maddeden sonra dakikalarca beklemesin
+- [?] **26** Kanıt bekleyen üst madde haritada ve sırada bitmiş görünmesin [id:: mot-vrm-26] ^mot-vrm-26
+  - efor:: sonnet-medium
+  - dosyalar:: motor/yolharitasi/harita.py,tests/test_islem.py
+  - sade:: Kendi ölçütü olan üst iş kanıt verilene kadar ekranda ve sırada bitmiş sayılmasın
+  - kuyruk:: sonra
+  - bulundu:: mot-vrm-24
+  - soru:: Yeni maddelerde yer / sıra: MOT-VRM-26 sırasız olabilir: EKO-CKR-6b ile aynı dosya (motor/yolharitasi/harita.py), aralarında bağ yok. Ne yapılsın?
+  - secenek:: Bulgudaki taşıma / sıra düzeltmesi yapılsın
+  - secenek:: Maddeler böyle kalsın
+  - oneri:: Bulgudaki taşıma / sıra düzeltmesi yapılsın

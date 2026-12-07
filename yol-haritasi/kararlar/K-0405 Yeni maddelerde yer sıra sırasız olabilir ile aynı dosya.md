@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: kisi
 tarih: 2026-12-07
 dugum: mot-vrm-24
+uygulandi: 2026-12-07
 ---
 # K-0405 Yeni maddelerde yer / sıra: MOT-VRM-24 sırasız olabilir: EKO-CKR-6b ile aynı dosya (motor/yolharitasi/islem.py), aralarında bağ yok. Ne yapılsın?
 

@@ -96,6 +96,31 @@ class BaslaBittiTesti(KasaTesti):
         with self.assertRaisesRegex(YhHata, "üst madde"):
             islem.bitti(self.ayar, "ui-ajn-2", "test 1/1")
 
+    def _kabul_ekle(self) -> None:
+        h = self.harita()
+        u = h.madde("ui-ajn-1")
+        islem._alan(self.ayar, u.id, "kabul", "uçtan uca ölçüm")
+
+    def test_kabullu_ust_kanitsiz_kapanmaz(self) -> None:
+        """MOT-VRM-24: kendi kabulü olan üst, çocukları bitince açık kalır; `yh bitti` ile kapanır."""
+        self._kabul_ekle()
+        with self.assertRaisesRegex(YhHata, "üst madde"):
+            islem.bitti(self.ayar, "ui-ajn-1", "test 1/1")
+        islem.bitti(self.ayar, "be-ses-2", "test 7/7")
+        r = islem.bitti(self.ayar, "ui-ajn-1b", "ölçüm: 12/12 görsel")
+        self.assertEqual(r["ust"], [])
+        self.assertEqual(self.harita().madde("ui-ajn-1").kutu, " ")
+        self.assertIn("kanit_bekliyor", [k["olay"] for k in olay.oku(self.ayar.durum_dizini)])
+        islem.bitti(self.ayar, "ui-ajn-1", "test 3/3")
+        m = self.harita().madde("ui-ajn-1")
+        self.assertEqual((m.kutu, m.deger("kanit")), ("x", "test 3/3"))
+
+    def test_kabullu_ust_son_cocuk_iptal_acik_kalir(self) -> None:
+        self._kabul_ekle()
+        islem.bitti(self.ayar, "be-ses-2", "test 7/7")
+        islem.iptal(self.ayar, "ui-ajn-1b", "gerek yok")
+        self.assertEqual(self.harita().madde("ui-ajn-1").kutu, " ")
+
     def test_kisi_kapisi_ture_gore_bitti(self) -> None:
         """MOT-BAS-9: `kisi::` maddesi onaysız kapanmaz; `[ ]` da `[/]` da; el kişinin beyanıyla, karar onayla."""
         with self.assertRaisesRegex(YhHata, "kişi:: el"):
@@ -298,6 +323,8 @@ class DevamNotuTesti(KasaTesti):
         self.assertEqual([b for b in bulgular if "devam" in b or "8 KB" in b or "numara" in b], [])
         islem.bitti(self.ayar, "be-ses-2a-1", "test 1/1")
         islem.bitti(self.ayar, "be-ses-2b", "test 1/1")
+        self.assertEqual(self.harita().madde("be-ses-2").kutu, " ", "kabullü 2a kanıt bekliyor")
+        islem.bitti(self.ayar, "be-ses-2a", "test 1/1")
         self.assertEqual(self.harita().madde("be-ses-2").kutu, "x", "devam notundaki çocuklar bitince üst biter")
 
     def test_kirik_bag_uyarilir_dongu_baglanmaz(self) -> None:
