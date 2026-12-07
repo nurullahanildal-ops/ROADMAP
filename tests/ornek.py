@@ -125,6 +125,12 @@ class KasaTesti(unittest.TestCase):
     def setUp(self) -> None:
         self._gecici = Path(tempfile.mkdtemp(prefix="yh-örnek-")).resolve()  # 8.3 kısa yol (ör. RUNNER~1) açılır
         self.kok = kur(self._gecici / "proje kökü")
+        # ev dizini: PATH, kurulu eklenti ve kişisel veriler gerçek makineden gelmesin (MOT-VRM-21b)
+        _ev = self._gecici / ".home"
+        _ev.mkdir()
+        yama_ev = mock.patch.object(Path, "home", return_value=_ev)
+        yama_ev.start()
+        self.addCleanup(yama_ev.stop)
         # Claude Code içinden koşulan testler gerçek oturumun bağlamını okumasın (devir.baglam_oku)
         yama = mock.patch.dict(os.environ, {"CLAUDE_CODE_SESSION_ID": "", "YH_KOS_SURUCU": ""})
         yama.start()
