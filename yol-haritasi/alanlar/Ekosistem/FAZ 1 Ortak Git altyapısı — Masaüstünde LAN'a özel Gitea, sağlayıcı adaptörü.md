@@ -107,7 +107,7 @@ Amaç: Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü, GitHub aynası,
     - efor:: sonnet-medium
     - oncelik:: P1
     - kanit:: test 100/100 tests.test_ekip_al/esit/kos/uzak/gorunum, test_kos_ekip_bekle, test_saglayici · ruff/mypy temiz · dosya: motor/yolharitasi/ekip_kos.py · üye PR'ı ve yh ekip al PR listesi Gitea REST (sahte yerel sunucuyla), sahip/istek ref yarışı çıplak depoyla; gerçek Gitea sınanmadı (kişi kuracak), nabız ref'i yarış testinde yok (makine başına tek yazar)
-    - bulunan:: 0/2
+    - bulunan:: 1/2
 - [x] **6** Yedek [id:: eko-git-6] [dependsOn:: eko-git-3] ^eko-git-6
   - kaynak:: [[F-0073 FAZ 1 Ortak Git altyapısı Gitea sunucusu, sağlayıcı adaptörü]]
   - efor:: sonnet-medium
@@ -147,12 +147,12 @@ Amaç: Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü, GitHub aynası,
   - oncelik:: P0
   - sorun:: S-0095
   - kanit:: S-0095'teki 4 test (test_oto_genislik_77c ×2, test_hiz_75b.test_hiz_artar_sonraki_dolumda, test_haritaveri_ayrinti.test_2000_madde) YH_YAVAS_TEST=1 ile geçti: 11 test OK, 69.9 sn. Tam takım 3347 testte yalnız test_kur ×3 düştü (git clone: .git dubious ownership, ortam); mypy + ruff temiz (7cd06f43)
-- [ ] **11** Çözüm: Skill sağlığı: «eko-git» eşik aştı [id:: eko-git-11] ^eko-git-11
+- [?] **11** Çözüm: Skill sağlığı: «eko-git» eşik aştı [id:: eko-git-11] ^eko-git-11
   - oncelik:: P2
   - sorun:: S-0098
-  - soru:: EKO-GIT-11 işi laptop dalında hazır ama ana dalda yok. Dal ana dala alınsın mı? (Dal testi 19/19 geçti; birleşik tam test süre sınırında kesildi; token tasarrufu ölçülmedi. Alma komutu: yh ekip al birlestir yh/laptop/eko-git-11, önce çalışma ağacı commit'li olmalı.); onaylıyor musun?
+  - soru:: EKO-GIT-11: birleşik tam test geçti (3434 test, ruff ve mypy temiz). Dal henüz alınmadı: harita notunda çakışma var ve gece koşusu açık. Alma, MOT-EKP-10 commitlerini de getirir. Koşu durunca PowerShell: git -C C:\Projeler\yol-haritasi merge -X ours --no-ff -m "yh ekip al: eko-git-11" origin/yh/laptop/eko-git-11 (çakışan not satırlarında ana dal kalır). Nasıl alınsın?
   - karar:: K-0348
-  - secenek:: Önce birleşik tam testi koş, geçerse al
-  - secenek:: Ana dala al
+  - secenek:: Koşu kapalıyken elle oturumda Claude alsın
+  - secenek:: Komutu kendim çalıştırdım
   - secenek:: Alma, eski skill kalsın
-  - oneri:: Önce birleşik tam testi koş, geçerse al
+  - oneri:: Koşu kapalıyken elle oturumda Claude alsın

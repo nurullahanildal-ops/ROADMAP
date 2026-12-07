@@ -280,3 +280,41 @@ class GitSaglayiciTest(unittest.TestCase):
         self.assertEqual(env.get("GIT_AUTHOR_NAME"), "yh")
         self.assertEqual(env.get("GIT_AUTHOR_EMAIL"), "yh@localhost")
         self.assertEqual(env.get("GIT_TERMINAL_PROMPT"), "0")
+
+
+class PrSaglayiciTest(unittest.TestCase):
+    """EKO-GIT-12: PR işlemleri sağlayıcıda. Gerçek `gh` / ağ çağrılmaz."""
+
+    def _ac(self, tur: str) -> str:
+        return saglayici.saglayici_olustur(tur).pr_ac(Path("."), "origin", "main", "yh/m/x", "b", "g")
+
+    def test_github_gh_yoksa_elle_yol(self) -> None:
+        with mock.patch("shutil.which", return_value=None), mock.patch("subprocess.run") as mr:
+            self.assertEqual(self._ac(""), "gh yok: PR'ı elle aç (yh/m/x → main)")
+        mr.assert_not_called()
+
+    def test_github_acik_pr_varsa_yenisi_acilmaz(self) -> None:
+        with mock.patch("shutil.which", return_value="gh"), mock.patch("subprocess.run") as mr:
+            mr.return_value = mock.Mock(returncode=0, stdout="http://h/pull/1\n", stderr="")
+            self.assertEqual(self._ac("github"), "PR güncellendi: http://h/pull/1")
+        self.assertEqual(mr.call_count, 1)
+
+    def test_github_pr_acar_ve_hatayi_bildirir(self) -> None:
+        yok = mock.Mock(returncode=0, stdout="", stderr="")
+        with mock.patch("shutil.which", return_value="gh"), mock.patch("subprocess.run") as mr:
+            mr.side_effect = [yok, mock.Mock(returncode=0, stdout="http://h/pull/2\n", stderr="")]
+            self.assertEqual(self._ac("github"), "PR açıldı: http://h/pull/2")
+            self.assertEqual(mr.call_args[0][0][:5], ["gh", "pr", "create", "--base", "main"])
+            mr.side_effect = [yok, mock.Mock(returncode=1, stdout="", stderr="olmadı")]
+            self.assertEqual(self._ac("github"), "PR açılamadı (olmadı); elle aç: yh/m/x → main")
+
+    def test_github_pr_listesi_okumaz(self) -> None:
+        self.assertIsNone(saglayici.saglayici_olustur("github").acik_prler(Path("."), "origin", "main"))
+
+    def test_gitea_adres_yoksa_elle_yol_ve_istek_yok(self) -> None:
+        git_yok = mock.patch.object(saglayici.GiteaSaglayici, "git_calistir", return_value=(1, "", ""))
+        with mock.patch.dict(os.environ, {"GITEA_URL": ""}), git_yok, mock.patch("urllib.request.build_opener") as ac:
+            metin = self._ac("gitea")
+        self.assertIn("PR açılamadı (Gitea adresi yok", metin)
+        self.assertIn("elle aç: yh/m/x → main", metin)
+        ac.assert_not_called()

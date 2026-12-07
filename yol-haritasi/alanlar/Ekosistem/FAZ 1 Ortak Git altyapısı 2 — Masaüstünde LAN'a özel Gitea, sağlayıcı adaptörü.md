@@ -21,15 +21,28 @@ kilometre: "[[FAZ 1 Ortak Git altyapısı]]"
   - oturum:: elle
   - onay:: kişi 2026-12-07: Evet, yap: Masaüstünde act_runner kurulu (kişi onayıyla) (panelden, 2026-12-07) (K-0347)
   - bulunan:: 0/1
-- [ ] **12** Gitea PR işlemleri sağlayıcı adaptörüne taşınır [id:: eko-git-12] ^eko-git-12
+- [x] **12** Gitea PR işlemleri sağlayıcı adaptörüne taşınır [id:: eko-git-12] ^eko-git-12
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/saglayici.py,motor/yolharitasi/ekip_kos.py,tests/test_saglayici.py
   - sade:: Gitea ve GitHub PR kodu tek sağlayıcı dosyasında toplanır
   - bulundu:: eko-git-5b
   - oncelik:: P3
+  - kanit:: test 132/132 (paket listesi + saglayici/ekip_kos kullanan testler) · dosya: motor/yolharitasi/saglayici.py · motor/yolharitasi/ekip_kos.py · tests/test_saglayici.py · ruff/mypy temiz · gerçek gh/Gitea sunucusu denenmedi (sahte sunucu ve mock)
 - [ ] **13** Gerçek Gitea'da ref yarışı ve PR denemesi [id:: eko-git-13] ^eko-git-13
   - efor:: sonnet-medium
   - dosyalar:: docs/TASARIM.md
   - sade:: Kurulu Gitea'da iki makineyle sahiplik yarışı ve PR açma denenir
   - bulundu:: eko-git-5b
   - oncelik:: P3
+- [ ] **14** Ekip PR testleri sağlayıcıya göre güncellenir, ekip_kos geçici adları kalkar [id:: eko-git-14] ^eko-git-14
+  - efor:: sonnet-medium
+  - dosyalar:: tests/test_ekip_kos.py,motor/yolharitasi/ekip_kos.py
+  - sade:: Taşıma sonrası eski testler için bırakılan iki geçici bağlantı temizlenir
+  - kuyruk:: sonra
+  - bulundu:: eko-git-12
+- [ ] **15** test_saglayici'de hiç koşmayan iki test sınıf içine alınır [id:: eko-git-15] ^eko-git-15
+  - efor:: sonnet-medium
+  - dosyalar:: tests/test_saglayici.py
+  - sade:: Dosya sonuna yanlış girintiyle yazılmış iki test hiç çalışmıyor
+  - kuyruk:: sonra
+  - bulundu:: eko-git-12

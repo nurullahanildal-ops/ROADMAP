@@ -13,38 +13,29 @@ Kip makineye özeldir: `git config yh.ekip ana|uye` (depoya girmez; `yh ekip kip
   öbür makinece yeniden seçilirdi). Dönen madde (`[ ]` / `[?]`) hemen bırakılır.
 - `ana`: dal açmaz, ana dalda yürür; sahiplik kişi push edince `temizle` ile kalkar.
 - `[git] saglayici = "gitea"` (EKO-GIT-5b): PR `gh` yerine Gitea REST v1 ile açılır ve `yh ekip al` açık PR listesini
-  okur. Adres yalnız makineye özeldir (`git config yh.giteaurl` ya da `GITEA_URL`; depodaki ayardan okunmaz, token
-  başka yere gönderilemesin), token `GITEA_TOKEN` ortam değişkenindedir. Yönlendirme ve vekil sunucu izlenmez.
+  okur. PR kodu ve Gitea adres / token kuralı `saglayici.py`'dedir (EKO-GIT-12).
 """
 
 from __future__ import annotations
 
-import json
-import os
 import re
-import shutil
+import shutil  # noqa: F401  (test_ekip_kos `ekip_kos.shutil.which` yamalar)
 import subprocess
-import urllib.error
-import urllib.parse
-import urllib.request
 import uuid
 from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any
 
 from . import ekip
 from .ayar import Ayar
 from .hata import YhHata
 from .saglayici import git_calistir as _git_calistir
-from .saglayici import saglayici_oku
+from .saglayici import saglayici_oku, saglayici_olustur
 
 ANAHTAR = "yh.ekip"
 ROLLER = ("ana", "uye")
 SECIM_DENEME = 5
 AG_ZAMANI = 120
-GITEA_SAYFA = 50
-GITEA_EN_COK_SAYFA = 10
 
 
 def _git(kok: Path, *argv: str, zaman: int = AG_ZAMANI) -> tuple[int, str, str]:
@@ -265,94 +256,12 @@ def ana_it(ayar: Ayar) -> str:
     return f"ekip: {ana} itildi" if kod == 0 else f"ekip: {ana} itilemedi: {e[:160]}"
 
 
-def _gh_pr(ayar: Ayar, dal: str, baslik: str, govde: str) -> str:
-    if not shutil.which("gh"):
-        return f"gh yok: PR'ı elle aç ({dal} → {ana_dal(ayar)})"
-    r = subprocess.run(
-        ["gh", "pr", "list", "--head", dal, "--state", "open", "--json", "url", "--jq", ".[0].url"],
-        cwd=ayar.kok, capture_output=True, text=True, encoding="utf-8", errors="replace", stdin=subprocess.DEVNULL,
-        timeout=AG_ZAMANI, check=False,
-    )
-    if r.returncode == 0 and r.stdout.strip():
-        return f"PR güncellendi: {r.stdout.strip()}"
-    r = subprocess.run(
-        ["gh", "pr", "create", "--base", ana_dal(ayar), "--head", dal, "--title", baslik, "--body", govde],
-        cwd=ayar.kok, capture_output=True, text=True, encoding="utf-8", errors="replace", stdin=subprocess.DEVNULL,
-        timeout=AG_ZAMANI, check=False,
-    )
-    if r.returncode != 0:
-        return f"PR açılamadı ({(r.stderr or r.stdout).strip()[:160]}); elle aç: {dal} → {ana_dal(ayar)}"
-    return f"PR açıldı: {r.stdout.strip().splitlines()[-1] if r.stdout.strip() else dal}"
+def _pr_ac(ayar: Ayar, dal: str, baslik: str, govde: str) -> str:
+    saglayici = saglayici_olustur(saglayici_oku(ayar.kok))
+    return saglayici.pr_ac(ayar.kok, ekip.UZAK, ana_dal(ayar), dal, baslik, govde)
 
 
-class _Yonlendirme(urllib.request.HTTPRedirectHandler):
-    """Yönlendirme izlenmez: urllib `Authorization` başlığını yeni adrese de taşır."""
-
-    def redirect_request(self, *a: Any, **k: Any) -> None:
-        return None
-
-
-def _gitea_depo(ayar: Ayar) -> tuple[str, str]:
-    """(API'nin depo adresi, token). Eksikse `YhHata`."""
-    taban = os.environ.get("GITEA_URL", "") or _git(ayar.kok, "config", "--get", "yh.giteaurl", zaman=20)[1]
-    if not re.match(r"https?://[^/]", taban):
-        raise YhHata("Gitea adresi yok: git config yh.giteaurl http://<sunucu>:3000")
-    token = os.environ.get("GITEA_TOKEN", "").strip()
-    if not token:
-        raise YhHata("GITEA_TOKEN ortam değişkeni yok")
-    uzak = _git(ayar.kok, "remote", "get-url", ekip.UZAK, zaman=20)[1]
-    m = re.search(r"([^/:\\]+)[/\\]([^/\\]+?)(?:\.git)?/?$", uzak)
-    if not m:
-        raise YhHata(f"{ekip.UZAK} adresinden sahip/depo çıkmadı")
-    return f"{taban.rstrip('/')}/api/v1/repos/{urllib.parse.quote(m[1])}/{urllib.parse.quote(m[2])}", token
-
-
-def _gitea_istek(url: str, token: str, veri: dict[str, str] | None = None) -> Any:
-    """`veri` varsa POST, yoksa GET. Olmazsa `YhHata` (token iletiye girmez)."""
-    istek = urllib.request.Request(
-        url, data=None if veri is None else json.dumps(veri).encode("utf-8"),
-        headers={"Authorization": f"token {token}", "Content-Type": "application/json", "Accept": "application/json"},
-    )
-    acici = urllib.request.build_opener(urllib.request.ProxyHandler({}), _Yonlendirme())
-    try:
-        with acici.open(istek, timeout=30) as yanit:
-            return json.loads(yanit.read().decode("utf-8"))
-    except urllib.error.HTTPError as e:
-        e.close()
-        raise YhHata(f"Gitea HTTP {e.code}") from None
-    except (OSError, ValueError) as e:
-        raise YhHata(f"Gitea'ya ulaşılamadı: {str(e)[:120]}") from None
-
-
-def _gitea_acik_prler(ayar: Ayar) -> dict[str, str]:
-    """Ana dala açık PR'lar: dal adı → PR adresi."""
-    depo, token = _gitea_depo(ayar)
-    sonuc: dict[str, str] = {}
-    for sayfa in range(1, GITEA_EN_COK_SAYFA + 1):
-        liste = _gitea_istek(f"{depo}/pulls?state=open&limit={GITEA_SAYFA}&page={sayfa}", token)
-        if not isinstance(liste, list):
-            raise YhHata("Gitea PR listesi beklenen biçimde değil")
-        if not liste:  # sunucu sayfa boyunu kısabilir: yalnız boş sayfa sondur
-            break
-        for pr in liste:
-            try:
-                if pr["base"]["ref"] == ana_dal(ayar):
-                    sonuc[str(pr["head"]["ref"])] = str(pr["html_url"])
-            except (KeyError, TypeError):
-                continue
-    return sonuc
-
-
-def _gitea_pr(ayar: Ayar, dal: str, baslik: str, govde: str) -> str:
-    try:
-        var = _gitea_acik_prler(ayar).get(dal)
-        if var:
-            return f"PR güncellendi: {var}"
-        depo, token = _gitea_depo(ayar)
-        yeni = _gitea_istek(f"{depo}/pulls", token, {"head": dal, "base": ana_dal(ayar), "title": baslik, "body": govde})
-        return f"PR açıldı: {yeni.get('html_url', dal) if isinstance(yeni, dict) else dal}"
-    except YhHata as hata:
-        return f"PR açılamadı ({str(hata)[:160]}); elle aç: {dal} → {ana_dal(ayar)}"
+_gitea_pr = _pr_ac  # test_ekip_kos bu adla çağırır (sağlayıcı ayardan seçilir)
 
 
 def kapat(ayar: Ayar, id_: str, kod: str, baslik: str, kutu: str) -> list[str]:
@@ -385,8 +294,7 @@ def kapat(ayar: Ayar, id_: str, kod: str, baslik: str, kutu: str) -> list[str]:
         return [*satirlar, f"ekip: {dal} itilemedi: {e[:200]}; sonra: git push -u {ekip.UZAK} {dal}"]
     satirlar.append(f"ekip: {dal} itildi")
     govde = f"yh ekip kipi: {kod} {baslik}\n\nMakine: {ekip.makine_adi(ayar.kok)}. Ana makinede `yh ekip al` sınar."
-    pr_ac = _gitea_pr if saglayici_oku(ayar.kok) == "gitea" else _gh_pr
-    satirlar.append("ekip: " + pr_ac(ayar, dal, f"{kod} {baslik}", govde))
+    satirlar.append("ekip: " + _pr_ac(ayar, dal, f"{kod} {baslik}", govde))
     return satirlar
 
 
@@ -400,7 +308,7 @@ class EkipDali:
     commit: int  # ana dalda olmayan commit sayısı
     son: str  # son commit iletisi
     cakisma: list[str]  # sürücülerle birleşmede çakışan dosyalar (boş = temiz)
-    pr: str = ""  # yalnız gitea: PR adresi, "yok" ya da okunamama nedeni
+    pr: str = ""  # yalnız PR listesi okuyan sağlayıcı (gitea): PR adresi, "yok" ya da okunamama nedeni
 
 
 def dallar(ayar: Ayar, getir: bool = True) -> list[EkipDali]:
@@ -420,18 +328,20 @@ def dallar(ayar: Ayar, getir: bool = True) -> list[EkipDali]:
         kod, agac, _ = _git(ayar.kok, "merge-tree", "--write-tree", "--name-only", "--no-messages", ana, ref, zaman=60)
         cakisma = agac.splitlines()[1:] if kod == 1 else ([] if kod == 0 else ["(sınanamadı)"])
         sonuc.append(EkipDali(ref.split("/", 1)[1], int(sayi), son, cakisma))
-    if sonuc and saglayici_oku(ayar.kok) == "gitea":
+    if sonuc:
         _pr_ekle(ayar, sonuc)
     return sonuc
 
 
 def _pr_ekle(ayar: Ayar, liste: list[EkipDali]) -> None:
-    """Gitea'nın açık PR listesi dallara işlenir. Liste okunamazsa dallar yine gösterilir."""
+    """Sağlayıcının açık PR listesi dallara işlenir. Liste okunamazsa dallar yine gösterilir."""
     try:
-        prler = _gitea_acik_prler(ayar)
+        prler = saglayici_olustur(saglayici_oku(ayar.kok)).acik_prler(ayar.kok, ekip.UZAK, ana_dal(ayar))
     except YhHata as hata:
         for d in liste:
             d.pr = f"okunamadı ({str(hata)[:100]})"
+        return
+    if prler is None:
         return
     for d in liste:
         d.pr = prler.get(d.dal, "yok")

@@ -1,7 +1,7 @@
 """Sağlayıcı sınırı (MOT-VRM-6b-1): Claude'a bağlı dosya yerleri tek yerde.
 
 Ayar dizini, oturum kaydı yolu ve hesap etiketi burada. Başka modül `~/.claude` ya da `CLAUDE_CONFIG_DIR` bilmez, buraya sorar.
-Salt okuma; yalnız standart kitaplık.
+Claude tarafı salt okumadır. Git sağlayıcısı (dosyanın sonu) git komutu çalıştırır ve PR açar; yalnız standart kitaplık.
 """
 
 from __future__ import annotations
@@ -14,11 +14,15 @@ import shutil
 import subprocess
 import sys
 import tomllib
+import urllib.error
+import urllib.parse
+import urllib.request
 from collections.abc import Iterator
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, Protocol
 
+from .hata import YhHata
 from .olcum import skill_adi
 
 VARSAYILAN_DIZIN = ".claude"
@@ -317,6 +321,9 @@ def oturum_ortami(hesap: Path | None, temel: dict[str, str] | None = None) -> di
 # ---------------------------------------------------------------------------
 
 GIT_ZAMANI = 60
+PR_ZAMANI = 120
+GITEA_SAYFA = 50
+GITEA_EN_COK_SAYFA = 10
 
 
 class GitSaglayici(Protocol):
@@ -325,6 +332,10 @@ class GitSaglayici(Protocol):
     def git_calistir(
         self, kok: Path, *argv: str, zaman: int = GIT_ZAMANI, ek_ortam: dict[str, str] | None = None
     ) -> tuple[int, str, str]: ...
+
+    def pr_ac(self, kok: Path, uzak: str, ana: str, dal: str, baslik: str, govde: str) -> str: ...
+
+    def acik_prler(self, kok: Path, uzak: str, ana: str) -> dict[str, str] | None: ...
 
 
 class SubprocSaglayici:
@@ -349,14 +360,109 @@ class SubprocSaglayici:
 
 
 class GithubSaglayici(SubprocSaglayici):
-    """GitHub sağlayıcısı (gh, bugünkü davranış)."""
+    """GitHub sağlayıcısı: PR `gh` ile."""
+
+    def pr_ac(self, kok: Path, uzak: str, ana: str, dal: str, baslik: str, govde: str) -> str:
+        """`dal` → `ana` PR'ı; açık PR varsa yenisi açılmaz. Döner: kişiye gösterilecek satır."""
+        if not shutil.which("gh"):
+            return f"gh yok: PR'ı elle aç ({dal} → {ana})"
+        r = self._gh(kok, "pr", "list", "--head", dal, "--state", "open", "--json", "url", "--jq", ".[0].url")
+        if r.returncode == 0 and r.stdout.strip():
+            return f"PR güncellendi: {r.stdout.strip()}"
+        r = self._gh(kok, "pr", "create", "--base", ana, "--head", dal, "--title", baslik, "--body", govde)
+        if r.returncode != 0:
+            return f"PR açılamadı ({(r.stderr or r.stdout).strip()[:160]}); elle aç: {dal} → {ana}"
+        return f"PR açıldı: {r.stdout.strip().splitlines()[-1] if r.stdout.strip() else dal}"
+
+    def acik_prler(self, kok: Path, uzak: str, ana: str) -> dict[str, str] | None:
+        """GitHub'da PR listesi okunmaz (`yh ekip al` yalnız dalları gösterir)."""
+        return None
+
+    def _gh(self, kok: Path, *argv: str) -> subprocess.CompletedProcess[str]:
+        return subprocess.run(
+            ["gh", *argv],
+            cwd=kok, capture_output=True, text=True, encoding="utf-8", errors="replace", stdin=subprocess.DEVNULL,
+            timeout=PR_ZAMANI, check=False,
+        )
+
+
+class _Yonlendirme(urllib.request.HTTPRedirectHandler):
+    """Yönlendirme izlenmez: urllib `Authorization` başlığını yeni adrese de taşır."""
+
+    def redirect_request(self, *a: Any, **k: Any) -> None:
+        return None
+
+
+def _gitea_istek(url: str, token: str, veri: dict[str, str] | None = None) -> Any:
+    """`veri` varsa POST, yoksa GET. Olmazsa `YhHata` (token iletiye girmez)."""
+    istek = urllib.request.Request(
+        url, data=None if veri is None else json.dumps(veri).encode("utf-8"),
+        headers={"Authorization": f"token {token}", "Content-Type": "application/json", "Accept": "application/json"},
+    )
+    acici = urllib.request.build_opener(urllib.request.ProxyHandler({}), _Yonlendirme())
+    try:
+        with acici.open(istek, timeout=30) as yanit:
+            return json.loads(yanit.read().decode("utf-8"))
+    except urllib.error.HTTPError as e:
+        e.close()
+        raise YhHata(f"Gitea HTTP {e.code}") from None
+    except (OSError, ValueError) as e:
+        raise YhHata(f"Gitea'ya ulaşılamadı: {str(e)[:120]}") from None
 
 
 class GiteaSaglayici(SubprocSaglayici):
-    """Gitea sağlayıcısı (REST v1, urllib; Forgejo da uyar) — subprocess tabanı, REST genişletme sonraki madde."""
+    """Gitea sağlayıcısı (REST v1, urllib; Forgejo da uyar).
+
+    Adres yalnız makineye özeldir (`git config yh.giteaurl` ya da `GITEA_URL`; depodaki ayardan okunmaz, token başka
+    yere gönderilemesin), token `GITEA_TOKEN` ortam değişkenindedir. Yönlendirme ve vekil sunucu izlenmez.
+    """
+
+    def pr_ac(self, kok: Path, uzak: str, ana: str, dal: str, baslik: str, govde: str) -> str:
+        """`dal` → `ana` PR'ı; açık PR varsa yenisi açılmaz. Döner: kişiye gösterilecek satır."""
+        try:
+            var = self.acik_prler(kok, uzak, ana).get(dal)
+            if var:
+                return f"PR güncellendi: {var}"
+            depo, token = self._depo(kok, uzak)
+            yeni = _gitea_istek(f"{depo}/pulls", token, {"head": dal, "base": ana, "title": baslik, "body": govde})
+            return f"PR açıldı: {yeni.get('html_url', dal) if isinstance(yeni, dict) else dal}"
+        except YhHata as hata:
+            return f"PR açılamadı ({str(hata)[:160]}); elle aç: {dal} → {ana}"
+
+    def acik_prler(self, kok: Path, uzak: str, ana: str) -> dict[str, str]:
+        """Ana dala açık PR'lar: dal adı → PR adresi. Okunamazsa `YhHata`."""
+        depo, token = self._depo(kok, uzak)
+        sonuc: dict[str, str] = {}
+        for sayfa in range(1, GITEA_EN_COK_SAYFA + 1):
+            liste = _gitea_istek(f"{depo}/pulls?state=open&limit={GITEA_SAYFA}&page={sayfa}", token)
+            if not isinstance(liste, list):
+                raise YhHata("Gitea PR listesi beklenen biçimde değil")
+            if not liste:  # sunucu sayfa boyunu kısabilir: yalnız boş sayfa sondur
+                break
+            for pr in liste:
+                try:
+                    if pr["base"]["ref"] == ana:
+                        sonuc[str(pr["head"]["ref"])] = str(pr["html_url"])
+                except (KeyError, TypeError):
+                    continue
+        return sonuc
+
+    def _depo(self, kok: Path, uzak: str) -> tuple[str, str]:
+        """(API'nin depo adresi, token). Eksikse `YhHata`."""
+        taban = os.environ.get("GITEA_URL", "") or self.git_calistir(kok, "config", "--get", "yh.giteaurl", zaman=20)[1]
+        if not re.match(r"https?://[^/]", taban):
+            raise YhHata("Gitea adresi yok: git config yh.giteaurl http://<sunucu>:3000")
+        token = os.environ.get("GITEA_TOKEN", "").strip()
+        if not token:
+            raise YhHata("GITEA_TOKEN ortam değişkeni yok")
+        adres = self.git_calistir(kok, "remote", "get-url", uzak, zaman=20)[1]
+        m = re.search(r"([^/:\\]+)[/\\]([^/\\]+?)(?:\.git)?/?$", adres)
+        if not m:
+            raise YhHata(f"{uzak} adresinden sahip/depo çıkmadı")
+        return f"{taban.rstrip('/')}/api/v1/repos/{urllib.parse.quote(m[1])}/{urllib.parse.quote(m[2])}", token
 
 
-_SAGLAYICI_TURLERI: dict[str, type[SubprocSaglayici]] = {
+_SAGLAYICI_TURLERI: dict[str, type[GithubSaglayici] | type[GiteaSaglayici]] = {
     "github": GithubSaglayici,
     "gitea": GiteaSaglayici,
 }
@@ -373,7 +479,7 @@ def saglayici_oku(kok: Path) -> str:
     return ""
 
 
-def saglayici_olustur(tur: str) -> SubprocSaglayici:
+def saglayici_olustur(tur: str) -> GithubSaglayici | GiteaSaglayici:
     """Tür adına göre git sağlayıcısı üretir; bilinmeyen ya da boş tur için `GithubSaglayici` döner."""
     return _SAGLAYICI_TURLERI.get(tur, GithubSaglayici)()
 
