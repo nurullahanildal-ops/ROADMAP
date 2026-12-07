@@ -1,12 +1,12 @@
 # Bitiş
 
-Bugünden son kilometre taşına kalan alanlar. Olası ~2 gün (en iyi ~1 gün, kötü ~2 gün).
-Güven: orta (989 bitti kaydı, 14 gün). Varsayım: boyut S / M / L = 1 / 2 / 4 oturum.
+Bugünden son kilometre taşına kalan alanlar. Olası ~6 gün (en iyi ~4 gün, kötü ~1 hafta).
+Güven: orta (38 bitti kaydı, 14 gün). Varsayım: boyut S / M / L = 1 / 2 / 4 oturum.
 
 **Kilometre taşları:**
 - ~~FAZ 0 Keşif ve ana plan~~: 25 / 25 madde · bitti (sıra 1, sıralı)
 - FAZ 1 Ortak Git altyapısı: 37 / 39 madde · kalan ~1 gün (sıra 2, sıralı)
-- FAZ 2 Laptop katılım kapısı: 2 / 9 madde · kalan ~1 gün (sıra 3)
+- FAZ 2 Laptop katılım kapısı: 3 / 9 madde · kalan ~1 gün (sıra 3)
 - v0.1 Özel yetenek reposu: 30 / 34 madde · kalan ~1 gün (sıra 7)
 - v1.0 Açık sürüm: 3 / 4 madde · kalan ~1 gün (sıra 8)
 
@@ -44,5 +44,4 @@ gantt
   Plan yürütücü (23. parça) :a14, 2026-12-07, 1d
   Plan yürütücü (24. parça) :a15, 2026-12-07, 1d
   Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı (6. parça) :a16, 2026-12-07, 1d
-  Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı (7. parça) :a17, 2026-12-07, 1d
 ```

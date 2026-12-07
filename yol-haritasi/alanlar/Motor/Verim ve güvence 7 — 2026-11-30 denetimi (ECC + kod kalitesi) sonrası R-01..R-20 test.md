@@ -58,8 +58,9 @@ efor: sonnet-medium
   - karar:: K-0421
   - oncelik:: P3
   - kanit:: test 1432/1432 (8 atlandı) .yolharitasi/testler/mot-vrm-27.txt listesi · dosya: motor/yolharitasi/islem.py · dosya: tests/test_islem.py · ruff/mypy temiz
-- [ ] **30** İşçi test listesine depo tarayıcı testler (test_altsurec_kodlama) her .py işinde eklensin; sözleşmeye text=True + encoding kuralı [id:: mot-vrm-30] ^mot-vrm-30
+- [x] **30** İşçi test listesine depo tarayıcı testler (test_altsurec_kodlama) her .py işinde eklensin; sözleşmeye text=True + encoding kuralı [id:: mot-vrm-30] ^mot-vrm-30
   - efor:: sonnet-medium
   - sade:: Aynı kodlama hatası 11 kez tam takımda yakalandı; işçi kendi testinde görsün
   - bulundu:: mot-vrm-29
   - oncelik:: P3
+  - kanit:: test 17/17 tests.test_test_secimi_92 tests.test_altsurec_kodlama · dosya: motor/yolharitasi/kos.py · dosya: tests/test_test_secimi_92.py · dosya: skills/yh/reference/kos.md · ruff/mypy temiz

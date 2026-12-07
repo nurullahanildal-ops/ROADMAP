@@ -763,10 +763,13 @@ def etkilenen_testler(ayar: Ayar, yollar: list[str], komut: str = "") -> list[st
     goreli = {t: t.relative_to(kok).as_posix() for t in testler}
     secili: set[str] = set()
     adaylar = []
+    py_dosya_var = False
     for y in yollar:
         y = y.strip().strip("`").replace("\\", "/").lstrip("./")
         if not y or y.endswith("/") or any(c in y for c in "*?[") or (kok / y).is_dir():
             continue
+        if y.endswith(".py"):
+            py_dosya_var = True
         if y in goreli.values():
             secili.add(y)
         else:
@@ -781,6 +784,9 @@ def etkilenen_testler(ayar: Ayar, yollar: list[str], komut: str = "") -> list[st
                 continue
             if any(_bagli_mi(metin, y) for y in adaylar):
                 secili.add(g)
+    _TARAYICI = "tests/test_altsurec_kodlama.py"
+    if py_dosya_var and _TARAYICI in goreli.values() and _TARAYICI not in secili:
+        secili.add(_TARAYICI)
     return sorted(secili)
 
 

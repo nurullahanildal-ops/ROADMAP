@@ -259,6 +259,8 @@ uzağa yalnız kod gider, sonuç geri döner. Ayrıntı: TASARIM §30.
   Uzun liste `.yolharitasi/testler/<id>.txt`'e yazılır, komut `$(cat …)` ile okur. Biçim: `-m unittest discover -s …`
   ya da `pytest`; başka komutta tarifin komutu aynen kalır. İşçi yazdığı / değiştirdiği testi ve dokunduğu başka modülün
   testini listeye ekler. Dolaylı kırık tam takımda çıkar.
+  `.py` dosyası içeren işlerde `test_altsurec_kodlama` listeye kendiliğinden eklenir (MOT-VRM-30); `text=True` /
+  `universal_newlines=True` olan alt süreç çağrısında `encoding='utf-8'` verilmeli (`errors='replace'` eklenmesi önerilir).
 - Tam takım sürücüde: her `[kos] tam_takim_her` (varsayılan 5) kanıtla kapanan işte bir, madde commit'inden sonra HEAD
   geçici worktree'de, arka planda koşar: süreç havuzu, her modül ayrı süreç, aynı anda `[kos] tam_takim_paralel` (yoksa çekirdeğin yarısı, 4–8),
   büyük dosya önce; sonuç satırı vermeyen modül kırık sayılır. Sürücü beklemez, işçinin ağacına dokunmaz. Koşu sonunda biriken iş varsa bir kez daha; gece kipinde sonuç beklenir, gece raporuna girer. Sonuç olay
