@@ -1,7 +1,7 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %97 (1007 / 1029 yaprak) · güncellendi 2026-12-07T22:10:08+03:00
+yol-haritasi · %97 (1008 / 1029 yaprak) · güncellendi 2026-12-07T22:11:25+03:00
 
 ▶ **[[Plan yürütücü 23 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-119c|MOT-KOS-119c]]** Gerçek laptopta tek uzak tam takım denemesi (ana oturum, ssh) · sırada
   Motor › Plan yürütücü (23. parça) › 119 › 119c
@@ -10,10 +10,9 @@ yol-haritasi · %97 (1007 / 1029 yaprak) · güncellendi 2026-12-07T22:10:08+03:
 
 1. [[Plan yürütücü 23 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-119c|MOT-KOS-119c]] Gerçek laptopta tek uzak tam takım denemesi (ana oturum, ssh)
 2. [[FAZ 1 Ortak Git altyapısı 2 — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-10|EKO-GIT-10]] Gitea Actions runner: CI yerelde koşsun
-3. [[Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-28|MOT-VRM-28]] Çözüm: Skill önerisi: «mot-vrm» iş türü tekrarlıyor
-4. [[Verim ve güvence 7 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-27|MOT-VRM-27]] Kanıt bekleyen üst için günlük kaydı geri gelsin, ölü dal temizlensin
-5. [[FAZ 1 Ortak Git altyapısı 4 — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-28|EKO-GIT-28]] Katılım kartı ve Gitea betiklerindeki kalan kişiye özel sabitler ayara taşınsın (klasör, GitHub adresi, ilk görevler, LAN IP)
-6. [[Başlangıç hattı 21 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-165|MOT-BAS-165]] Sorgu düzeltmesi: Motor bulgusu 'yarım proje koşusunu tek komutla başlatan akış yok' yanlış: `yh y
+3. [[FAZ 1 Ortak Git altyapısı 4 — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-28|EKO-GIT-28]] Katılım kartı ve Gitea betiklerindeki kalan kişiye özel sabitler ayara taşınsın (klasör, GitHub adresi, ilk görevler, LAN IP)
+4. [[Başlangıç hattı 21 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-165|MOT-BAS-165]] Sorgu düzeltmesi: Motor bulgusu 'yarım proje koşusunu tek komutla başlatan akış yok' yanlış: `yh y
+5. [[Verim ve güvence 7 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-27|MOT-VRM-27]] Kanıt bekleyen üst için günlük kaydı geri gelsin, ölü dal temizlensin
 
 ## Kişi kararı bekliyor
 
@@ -28,6 +27,5 @@ yol-haritasi · %97 (1007 / 1029 yaprak) · güncellendi 2026-12-07T22:10:08+03:
 
 - [[S-0088 yh kos teşhis (bağımlılık) MOT-KOS-119 kodu kendi]] (engel)
 - [[S-0111 yh kos teşhis (dış) Düzeltme (CI süre sınırı 30'da]] (dis)
-- [[S-0113 Skill önerisi «mot-vrm» iş türü tekrarlıyor]] (skill)
 
-Biten / iptal yaprak: 1029
+Biten / iptal yaprak: 1030

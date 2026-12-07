@@ -60,7 +60,7 @@
 - [[Miras alınan test sınıfına eklenen test alt sınıfta da koşar]] — Yeni test kendi dosyasında yeşil, tam testte başka dosyanın alt sınıfında belirl
 - [[Kişiye verilen kopyalama komutu PowerShell sözdiziminde olma]] — Korunan yola (.claude/skills) yazım auto modda reddedildi; kişiye mkdir -p && cp
 - [[Tam takım parçası sonuç satırı vermeden ölürse geçti sayılma]] — Arka plan test koşusunda bir parça çöktü (UTF-8 olmayan test dosyası), özet yaln
-- [[Tekrar eden ret alıntılanan kaynak satır değişmedi (  ) ve b]] — TASLAK: 3 kez: alıntılanan kaynak satır değişmedi ( : ) ve bulgu son taramada duruyor; k
+- [[Tekrar eden ret alıntılanan kaynak satır değişmedi (  ) ve b]] — 3 kez: alıntılanan kaynak satır değişmedi ( : ) ve bulgu son taramada duruyor; k
 - [[Tam takım kırığı commitsiz düzeltmeden]] — Tam takım commit kopyasında test düşürüyor, çalışma ağacında aynı testler geçiyo
 - [[Tam takım kırık test commit'li, kodu commit dışı]] — Sürücünün tam takımı bir commit'te çok test düşürür; güncel çalışma ağacında ayn
 - [[Tekrar eden sorun tam takım kırık test düştü ( )]] — 3 kez: tam takım kırık: test düştü ( ) (ilk 2026-12-03, son 2026-12-03). Örnek m

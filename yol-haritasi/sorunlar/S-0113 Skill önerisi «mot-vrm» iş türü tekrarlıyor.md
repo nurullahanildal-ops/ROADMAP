@@ -3,9 +3,10 @@ tur: sorun
 id: S-0113
 madde: mot-vrm-22
 sorun_turu: skill
-durum: acik
+durum: kapali
 tarih: 2026-12-07
 cozum: mot-vrm-28
+kapanis: 2026-12-07
 ---
 # S-0113 Skill önerisi: «mot-vrm» iş türü tekrarlıyor
 

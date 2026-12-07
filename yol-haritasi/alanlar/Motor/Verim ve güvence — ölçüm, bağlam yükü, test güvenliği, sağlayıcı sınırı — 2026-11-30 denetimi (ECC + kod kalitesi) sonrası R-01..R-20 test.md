@@ -89,7 +89,7 @@ Amaç: 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20: test çalı
     - dosyalar:: commands/yh-kos.md, commands/yh-gece.md, tests/test_komut_yuku.py
     - sade:: Koşu komutu yalnız gereken talimatı taşır; büyük dosya ancak sorun çıkınca okunur.
     - kanit:: test 30/30 (yeni tests/test_komut_yuku.py 3 test + test_eklenti) · ölçüm: /yh-kos ve /yh-gece varsayılan yolunda talimatla okunan reference 21204 bayt -> 0 (dosya boyutu; token etkisi benchmarkla doğrulanmadı); kurulum artık iki komuta yh yolunu ekliyor · dosya: commands/yh-kos.md · dosya: commands/yh-gece.md (kurulu ~/.claude kopyası kur_kullanici --guncelle ile kişi onayıyla yenilenir)
-- [ ] **28** Çözüm: Skill önerisi: «mot-vrm» iş türü tekrarlıyor [id:: mot-vrm-28] ^mot-vrm-28
+- [x] **28** Çözüm: Skill önerisi: «mot-vrm» iş türü tekrarlıyor [id:: mot-vrm-28] ^mot-vrm-28
   - oncelik:: P2
   - sorun:: S-0113
   - soru:: «mot-vrm» iş türünde 5 iş skill'siz bitti. Bu tür için skill üretilsin mi?
@@ -98,3 +98,4 @@ Amaç: 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20: test çalı
   - secenek:: Sonra sor
   - oneri:: Üret: skill-creator ile bu iş türü için proje skill'i kur
   - karar:: K-0427
+  - kanit:: ölçüm skill yazıldı, andığı yollar denetlendi (eksik 0, CR 0) · dosya: .claude/skills/mot-vrm/SKILL.md
