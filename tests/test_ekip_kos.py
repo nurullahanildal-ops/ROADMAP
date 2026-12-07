@@ -56,7 +56,7 @@ class EkipKurulum(KasaTesti):
         git(self._gecici, "clone", "--quiet", str(self.uzak), str(self.laptop))
         git(self.laptop, "config", "yh.makine", "laptop")
         ekip_kos.rol_yaz(self.laptop, "uye")
-        gh = mock.patch("yolharitasi.ekip_kos.shutil.which", return_value=None)  # gerçek gh çağrılmaz
+        gh = mock.patch("yolharitasi.saglayici.shutil.which", return_value=None)  # gerçek gh çağrılmaz
         gh.start()
         self.addCleanup(gh.stop)
 
@@ -326,7 +326,7 @@ class GiteaEkipTesti(EkipKurulum):
         self.assertEqual([(d.dal, d.pr) for d in liste], [(f"yh/laptop/{k}", "http://g/pulls/1")])
         self.assertIn("· PR http://g/pulls/1", ekip_kos.dallar_metni(liste))
         # ikinci kez: açık PR varsa yenisi açılmaz
-        self.assertEqual(ekip_kos._gitea_pr(self.lap, f"yh/laptop/{k}", "b", "g"), "PR güncellendi: http://g/pulls/1")
+        self.assertEqual(ekip_kos._pr_ac(self.lap, f"yh/laptop/{k}", "b", "g"), "PR güncellendi: http://g/pulls/1")
         self.assertEqual(len(self.sunucu.prler), 1)
 
     def test_token_yoksa_elle_pr_yolu_ve_dallar_yine_listelenir(self) -> None:
@@ -339,7 +339,7 @@ class GiteaEkipTesti(EkipKurulum):
 
     def test_yonlendirme_izlenmez(self) -> None:
         self.sunucu.yonlendir = True
-        metin = ekip_kos._gitea_pr(self.lap, "yh/laptop/x", "b", "g")
+        metin = ekip_kos._pr_ac(self.lap, "yh/laptop/x", "b", "g")
         self.assertIn("Gitea HTTP 302", metin)
         self.assertNotIn("deneme-degeri", metin)
         self.assertEqual(len(self.sunucu.istekler), 1)

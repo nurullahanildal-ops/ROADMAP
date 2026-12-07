@@ -19,7 +19,6 @@ Kip makineye özeldir: `git config yh.ekip ana|uye` (depoya girmez; `yh ekip kip
 from __future__ import annotations
 
 import re
-import shutil  # noqa: F401  (test_ekip_kos `ekip_kos.shutil.which` yamalar)
 import subprocess
 import uuid
 from collections.abc import Callable
@@ -259,9 +258,6 @@ def ana_it(ayar: Ayar) -> str:
 def _pr_ac(ayar: Ayar, dal: str, baslik: str, govde: str) -> str:
     saglayici = saglayici_olustur(saglayici_oku(ayar.kok))
     return saglayici.pr_ac(ayar.kok, ekip.UZAK, ana_dal(ayar), dal, baslik, govde)
-
-
-_gitea_pr = _pr_ac  # test_ekip_kos bu adla çağırır (sağlayıcı ayardan seçilir)
 
 
 def kapat(ayar: Ayar, id_: str, kod: str, baslik: str, kutu: str) -> list[str]:
