@@ -1,10 +1,10 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %89 (966 / 1078 yaprak) · güncellendi 2026-12-07T11:31:27+03:00
+yol-haritasi · %89 (966 / 1078 yaprak) · güncellendi 2026-12-07T11:32:05+03:00
 
-▶ **[[FAZ 1 Ortak Git altyapısı 2 — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-16|EKO-GIT-16]]** Gitea servisi Uygulama Denetimi'ne takılıyor: kalıcı açılış yolu · yapılıyor
-  Ekosistem › FAZ 1 Ortak Git altyapısı (2. parça) › 16
+▶ **[[FAZ 1 Ortak Git altyapısı 2 — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-10|EKO-GIT-10]]** Gitea Actions runner: CI yerelde koşsun · sırada
+  Ekosistem › FAZ 1 Ortak Git altyapısı (2. parça) › 10
 
 ## Sırada
 
@@ -19,9 +19,9 @@ yol-haritasi · %89 (966 / 1078 yaprak) · güncellendi 2026-12-07T11:31:27+03:0
 9. [[Plan yürütücü 23 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-119c|MOT-KOS-119c]] Gerçek laptopta tek uzak tam takım denemesi (ana oturum, ssh)
 10. [[FAZ 1 Ortak Git altyapısı 2 — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-17|EKO-GIT-17]] kur.ps1 app.ini: SSH kullanıcısı git, adres LAN IP
 
-## Kişi onayı bekliyor (kapı)
+## Kişi kararı bekliyor
 
-- [[FAZ 1 Ortak Git altyapısı 2 — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-16|EKO-GIT-16]] Gitea servisi Uygulama Denetimi'ne takılıyor: kalıcı açılış yolu · kapı: kişi (el)
+- [[FAZ 1 Ortak Git altyapısı 2 — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-16|EKO-GIT-16]] EKO-GIT-16: yönetici PowerShell'de kur.ps1 -Kur -YalnizBaslatici koşup, elle açık gitea'yı kapatıp yeniden başlattıktan sonra http://localhost:3000/api/v1/version 200 döndü mü?
 
 ## Engelli
 
