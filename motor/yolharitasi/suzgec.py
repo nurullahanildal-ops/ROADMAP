@@ -31,6 +31,57 @@ _KOMUT = re.compile(_CMDLET + r"|\.ps1\b|(?i:\bpowershell\b)|\b(?:git|yh|py|ssh|
 _BAGLAC = r"(?i:daha sonra|sonrasında|sonra|ardından|peşinden)"
 _KARISIK = re.compile(rf"(?:;|&&) *{_BAGLAC}\b|\b{_BAGLAC}:? +{_CMDLET}")
 
+# MOT-BEY-12c düz dil kapısı: kişi kod bilmez; sırayla aranır, kutu metninde aynı sırayla temizlenir
+_UZANTI = r"(?:py|js|ts|md|toml|jsonl?|html|css|ps1|sh|bat|ya?ml|txt|exe)"
+_KOD_IZLERI = (
+    ("dosya yolu", re.compile(r"(?:\b[A-Za-z]:\\|~/|\.{1,2}/)[\w./\\-]*\w|\b[A-Za-z_][\w.-]*/(?:[\w.-]+/[\w./-]*|[\w-]+\.\w+)")),
+    ("dosya adı / uzantı", re.compile(rf"(?<![\w.])[\w.-]*\.{_UZANTI}\b")),
+    ("madde / kayıt kodu", re.compile(r"\b(?:[A-Za-zÇĞİÖŞÜ]{2,4}-[A-Za-zÇĞİÖŞÜ]{2,4}-\d+[a-z]?|[KFS]-\d{4})\b")),
+    ("komut", _KOMUT),
+    ("kod terimi", re.compile(
+        r"`|::|\w+\(\)|(?<![\w-])--[a-z][\w-]+|\b[A-Za-z0-9]+_\w+\b"
+        r"|(?i:\b(?:commit|push|merge|rebase|branch|stash|worktree|refactor|mypy|ruff)\b)"
+    )),
+)
+
+
+def kod_izi(metin: str) -> str | None:
+    """Metinde kod bilmeyenin anlamayacağı ilk iz ('madde / kayıt kodu: MOT-BEY-1'); düz dilse None."""
+    for ad, desen in _KOD_IZLERI:
+        bulunan = desen.search(metin)
+        if bulunan:
+            return f"{ad}: {bulunan.group().strip()}"
+    return None
+
+
+def duz_metin(metin: str) -> str:
+    """Motorun kendi kurduğu sorunun telefon / panel / kutu görünümü: kodlar atılır, dosya adları "bir dosya" olur."""
+    if kod_izi(metin) is None:
+        return metin
+    t = re.sub(r" *\([^()]*::[^()]*\)", "", metin)
+    for ad, desen in _KOD_IZLERI:
+        if ad.startswith("dosya"):
+            t = desen.sub("bir dosya", t)
+        elif ad.startswith("madde"):
+            t = desen.sub("", t)
+    t = re.sub(r"\w+\(\)|::|`", "", t)
+    t = re.sub(r"\( *\)", "", t)
+    t = re.sub(r" +([,.:;?!])", r"\1", re.sub(r" {2,}", " ", t))
+    return t.strip(" :;,") or metin
+
+
+def _duz_denetle(ayar: Ayar, soru: str, secenekler: list[str], konu: str, m: Any) -> None:
+    """Vekil açıkken kişiye giden soru ve seçenekleri düz dilde olmalı. Muaf: motorun kurduğu onay turu ve onaylanan
+    şeyin tam metnini taşıyan dış eylem sorusu (MOT-KOS-100c)."""
+    from .sira import dis_eylem
+
+    if not ayar.vekil or konu == "onay_turu" or (m is not None and dis_eylem(m)):
+        return
+    for metin in (soru, *secenekler):
+        iz = kod_izi(metin)
+        if iz:
+            raise YhHata(f"düz dille yaz ({iz}): kişi kod bilmez; ne oluyor, neden ona soruyorsun, seçenekler")
+
 
 @dataclass
 class Sonuc:
@@ -278,7 +329,12 @@ def kutuya_yaz(ayar: Ayar, kimlik: str, soru: str, secenekler: list[str], oneri:
         if not soru.strip() and dis_eylem(m):  # MOT-KOS-100c: telefona onaylanan şeyin tam metni gider
             soru = str(m.deger("soru") or "")
         metin = soru.strip() or f"{m.kod} {_kisa(m.deger('sade') or m.baslik, 90)}: koşu bu işi yapsın mı; onaylıyor musun?"
-        return kutu.ekle(ayar.kok.name, ayar.kok, metin, sik[:2], sik[0], madde=m.kod, ajan="yh")
+        sik = sik[:2]
+        if ayar.vekil and not dis_eylem(m):  # MOT-BEY-12c: motorun kurduğu soru kutuya düz dille girer
+            metin = duz_metin(metin)
+            sade_sik = [duz_metin(x) for x in sik]
+            sik = sade_sik if len(set(sade_sik)) == 2 else sik
+        return kutu.ekle(ayar.kok.name, ayar.kok, metin, sik, sik[0], madde=m.kod, ajan="yh")
     except Exception as e:  # noqa: BLE001  kutu soruyu düşürmez
         olay.yaz(ayar.durum_dizini, "kutu_hata", id=kimlik or None, hata=str(e)[:120])
         return None
@@ -371,6 +427,7 @@ def suz(
             return Sonuc("SOR", soru.strip(), kaynak="onay turu", secenekler=secenekler, oneri=oneri)
         if m is None and konu in MADDESIZ_KONULAR and not dugum:
             _soru_denetle(secenekler, oneri)
+            _duz_denetle(ayar, soru, secenekler, konu, None)
             # /yh-fikir, /yh-soru: madde yok; soru aynı turda kişiye sorulur, cevap `yh karar … --konu <konu>` olur
             olay.yaz(ayar.durum_dizini, "soru", id=None, neden=f"{konu}: maddesiz, aynı turda")
             return Sonuc("SOR", soru.strip(), secenekler=secenekler, oneri=oneri)
@@ -379,6 +436,7 @@ def suz(
         if m.kutu == "x":
             raise YhHata(f"{m.kod} bitmiş; soru için yeni madde ya da sorun açın")
         _soru_denetle(secenekler, oneri)
+        _duz_denetle(ayar, soru, secenekler, konu, m)
         satirlar = m.alan.satirlar
         kutu_degistir(satirlar, m, "?")
         not_yaz(m.alan.yol, satirlar)

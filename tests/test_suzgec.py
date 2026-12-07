@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 import os
 import tempfile
 import unittest
@@ -8,7 +9,7 @@ from typing import Any
 from unittest import mock
 
 from tests.ornek import KasaTesti
-from yolharitasi import bilgi, olay, suzgec, yeniden
+from yolharitasi import bilgi, kanal, olay, suzgec, yeniden
 from yolharitasi.hata import YhHata
 from yolharitasi.sira import kapi
 
@@ -344,9 +345,42 @@ class VekilTesti(KasaTesti):
         r = self.sor("Liste kaç gün tutulsun?", geri_donussuz=True)
         self.assertEqual((r.karar, r.metin), ("OTONOM", "30 gün"))
 
+    def test_duz_dil_kapisi_kodlu_soruyu_reddeder(self) -> None:
+        for soru in (
+            "MOT-BEY-12c silinsin mi?",
+            "motor/yolharitasi/suzgec silinsin mi?",
+            "suzgec.py silinsin mi?",
+            "K-0001 kararı silinsin mi?",
+            "git pull koştun mu?",
+            "`kayit` alanı silinsin mi?",
+            "Son commit silinsin mi?",
+        ):
+            with self.assertRaisesRegex(YhHata, "düz dille yaz", msg=soru):
+                self.sor(soru)
+        with self.assertRaisesRegex(YhHata, "düz dille yaz"):
+            suzgec.suz(self.ayar, "Eski kayıtlar silinsin mi?", "ui-ajn-2b", ["sil_hepsi", "kalsın"], "kalsın")
+        self.assertNotEqual(self.harita().madde("ui-ajn-2b").kutu, "?")
+        for soru in ("Eski kayıtlar ve/veya yedekler 10/12 tarihinde silinsin mi?", "Ekran / ses kaydı silinsin mi?"):
+            self.assertIsNone(suzgec.kod_izi(soru), soru)
+
+    def test_kutu_ve_telefon_duz_metin_gosterir(self) -> None:
+        kayit = suzgec.kutuya_yaz(
+            self.ayar, "ui-ajn-2b", "UI-AJN-2b liste: korunan dosyaya dokunuyor (motor/a/b.py). Yapılsın mı? (`onay:: kisi`)",
+            ["Evet, yap", "Bekle: b.py planı"], "Evet, yap",
+        )
+        assert kayit is not None
+        self.assertIsNone(suzgec.kod_izi(kayit["soru"]), kayit["soru"])
+        self.assertEqual(kayit["secenekler"], ["Evet, yap", "Bekle: bir dosya planı"])
+        ham = {"kimlik": "s1", "soru": "MOT-BEY-1 liste kalsın mı?", "secenekler": ["evet", "hayır"], "oneri": "evet"}
+        with mock.patch.object(kanal, "kanal_komut", return_value="x"), mock.patch.object(kanal.subprocess, "run") as run:
+            run.return_value.returncode = 0
+            self.assertTrue(kanal.gonder(self.ayar, ham))
+        self.assertEqual(json.loads(run.call_args.kwargs["input"])["soru"], "liste kalsın mı?")
+
     def test_vekil_kapaliyken_sorulur(self) -> None:
         self.kisi.unlink()
         self.assertEqual(self.sor("Liste kaç gün tutulsun?").karar, "SOR")
+        self.assertEqual(self.sor("suzgec.py kalsın mı?").karar, "SOR", "kapı yalnız vekil açıkken")
 
 
 if __name__ == "__main__":
