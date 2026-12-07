@@ -33,11 +33,12 @@ efor: sonnet-medium
     - oncelik:: P1
     - sade:: Aynı klasörün kısa ve uzun adı testte farklı sayılmasın
     - kanit:: test 123/123 OK; tests/test_kisayol_temp_21a.py: 4 test geci, 8.3 kisa yol YH-ORM~1 resolve edilir; dosya: tests/ornek.py
-  - [/] **21b** Araç testleri koşucudaki kurulu araçlardan yalıtılsın [id:: mot-vrm-21b] ^mot-vrm-21b
+  - [x] **21b** Araç testleri koşucudaki kurulu araçlardan yalıtılsın [id:: mot-vrm-21b] ^mot-vrm-21b
     - kabul:: test_arac, test_arac_zincir, test_proje_yonlendir, test_kanit_commit_19, test_yh_soru_uctan_uca, test_gizlilik(klasör kökü) koşucuda geçer: PATH / kurulu eklenti / ev dizini sahtelenir, gerçek makineye bakılmaz
     - efor:: sonnet-medium
     - oncelik:: P1
     - sade:: Araç testleri makinede ne kurulu olduğuna göre değişmesin
+    - kanit:: KasaTesti.setUp + SahteDepoTesti.setUp: Path.home() sahte tmp dizine yönlendirildi; test_arac, test_arac_zincir, test_proje_yonlendir, test_kanit_commit_19, test_yh_soru_uctan_uca, test_gizlilik 71 test OK; tam takım RC=0
   - [ ] **21c** Linux: tam takım alt süreci ve Windows'a bağlı kod [id:: mot-vrm-21c] ^mot-vrm-21c
     - kabul:: ubuntu'da test_tam_takim_agac_122, test_tam_takim_uzak, test_temp_artik_159, test_test_secimi_92 ('tam takım bitmedi'), test_ekip_uzak (WindowsPath NotImplementedError), test_esdongu_71c (madde yok) geçer
     - efor:: sonnet-medium
