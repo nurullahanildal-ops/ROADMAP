@@ -28,9 +28,12 @@ kod: MOT-EKP
   - kuyruk:: sonra
   - bulundu:: mot-ekp-12
   - kanit:: test 38/38 OK (7 dosya) · ruff/mypy temiz · dosya:motor/yolharitasi/olcum.py
-- [ ] **14** Koşu belgesi ve eski ders skill dosyası için hâlâ kopyalama komutu anlatıyor [id:: mot-ekp-14] ^mot-ekp-14
+  - bulunan:: 1/1
+- [x] **14** Koşu belgesi ve eski ders skill dosyası için hâlâ kopyalama komutu anlatıyor [id:: mot-ekp-14] ^mot-ekp-14
   - efor:: sonnet-low
   - dosyalar:: skills/yh/reference/kos.md,yol-haritasi/hafiza/Skill önerisi maddesi .claude yazımında kişiye bağlı.md
   - sade:: Belge ve eski ders, skill işinde kişiden kopyalama istiyor; yeni kurala göre düzeltilmeli.
   - kuyruk:: sonra
   - bulundu:: mot-ekp-13
+  - oncelik:: P3
+  - kanit:: test 263/263 OK (8 dosya) · ruff/mypy temiz · dosya:skills/yh/reference/kos.md

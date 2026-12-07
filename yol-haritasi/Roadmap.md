@@ -3,7 +3,7 @@
 Kod üretir; asıl kaynak alan notları. Kişinin notu bloğun dışına.
 
 <!-- yh:roadmap -->
-**%90 bitti** (979 / 1087) · FAZ %93 · bitiş ~2 gün
+**%90 bitti** (980 / 1087) · FAZ %93 · bitiş ~2 gün
 
 **Kilometre taşları:** ~~FAZ 0 Keşif ve ana plan~~ · FAZ 1 Ortak Git altyapısı %93 · FAZ 2 Laptop katılım kapısı %0 · FAZ 3 Ortak sözleşmeler ve çekirdek %0 · FAZ 4 Ortak beyin ve beceriler %0 · FAZ 5 Bilgi indeksi ve token %0 · FAZ 6 C diski ve fiziksel düzen %0 · FAZ 7 Profesyonel kokpit %0 · FAZ 8 VAREZ tam entegrasyon %0 · FAZ 9 Ortak doğrulama ve teslim %0 · v0.1 Özel yetenek reposu %88 · v1.0 Açık sürüm %75
 
@@ -11,7 +11,7 @@ Kod üretir; asıl kaynak alan notları. Kişinin notu bloğun dışına.
 **Sıradaki:** 2. [[Düzen — her madde yerli yerinde#^mot-dzn-4a|MOT-DZN-4a]] · 3. [[Verim ve güvence 6 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-21c|MOT-VRM-21c]] · 4. [[Verim ve güvence 6 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-21d|MOT-VRM-21d]]
 **Bekleyen sorular (1):** [[FAZ 1 Ortak Git altyapısı 3 — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-20|EKO-GIT-20]]
 **Açık sorunlar (1):** [[S-0088 yh kos teşhis (bağımlılık) MOT-KOS-119 kodu kendi|S-0088]]
-**Bitiş:** en iyi ~1 gün · olası ~2 gün · kötü ~2 gün · güven orta (956 bitti kaydı, 14 gün)
+**Bitiş:** en iyi ~1 gün · olası ~2 gün · kötü ~2 gün · güven orta (957 bitti kaydı, 14 gün)
 
 ```mermaid
 flowchart TD
@@ -259,8 +259,8 @@ flowchart TD
   - ~~[[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-16|16 Modül düzeyi döngü]]~~
   - ~~[[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-17|17 Salt okuma denetçi ajan]]~~
   - ~~[[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-18|18 Karakterizasyon testi kuralı]]~~
-  - ★ [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-19|19 Büyük işte bağımsız gözden geçirme]] · sıra 11
-    - ★ [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-19a|19a Kapanış denetimi]] · sıra 11
+  - ★ [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-19|19 Büyük işte bağımsız gözden geçirme]] · sıra 10
+    - ★ [[Devralma metodolojisi 2 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu#^mot-dvr-19a|19a Kapanış denetimi]] · sıra 10
 - ~~[[Devralma metodolojisi 3 — Yarım projeyi devralırken önce güvenli tanı, kanıtlı bulgu|Devralma metodolojisi (3. parça)]]~~
 - -- **[[Düzen — her madde yerli yerinde|Düzen — her madde yerli yerinde]]**
   - ~~[[Düzen — her madde yerli yerinde#^mot-dzn-1|1 Taşıma çekirdeği: aynı projede alan değiştirme]]~~
@@ -274,7 +274,7 @@ flowchart TD
   - ★ [[Düzen — her madde yerli yerinde#^mot-dzn-5|5 Tüm projeler tek tur]] · sıra 7
     - ★ [[Düzen — her madde yerli yerinde#^mot-dzn-5a|5a Sorgula düzen turu]] · sıra 7
     - ★ [[Düzen — her madde yerli yerinde#^mot-dzn-5b|5b Belge]] · sıra 8
-    - ★ [[Düzen — her madde yerli yerinde#^mot-dzn-5c|5c Gerçek deneme]] · sıra 12
+    - ★ [[Düzen — her madde yerli yerinde#^mot-dzn-5c|5c Gerçek deneme]] · sıra 11
   - ~~[[Düzen — her madde yerli yerinde#^mot-dzn-6|6 Çözüm: Skill önerisi: «mot-dzn» iş türü tekrarlıyor]]~~
   - ~~[[Düzen — her madde yerli yerinde#^mot-dzn-7|7 Çözüm: Tam takım kırık: 2 test düştü (43eaea76)]]~~
 - **[[Düzen 2|Düzen — her madde yerli yerinde (2. parça)]]**
@@ -291,11 +291,7 @@ flowchart TD
   - ~~[[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-8|8 Tam kurulum: yh'nin makinede gerekenleri denetlenir, eksikler onayla kurulur]]~~
   - ~~[[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-9|9 Makineden makineye koşu başlatma ve iş alma sırası]]~~
   - ~~[[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-12|12 Çözüm: Skill önerisi: «mot-ekp» iş türü tekrarlıyor]]~~
-- -- **[[Ekip kipi 2 — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu|Ekip kipi — her makine GitHub klonundan bağımsız geliştirici (2. parça)]]**
-  - ~~[[Ekip kipi 2 — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-10|10 Bırakılmış iş ve takılan sürücü kendiliğinden geçilir]]~~
-  - ~~[[Ekip kipi 2 — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-11|11 İki makine aynı karar ve sorun numarasını veriyor]]~~
-  - ~~[[Ekip kipi 2 — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-13|13 Paketteki skill yazımı talimatı eski: kişiye kopyalama komutu istiyor]]~~
-  - ★ [[Ekip kipi 2 — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-14|14 Koşu belgesi ve eski ders skill dosyası için hâlâ kopyalama komutu anlatıyor]] · sıra 10
+- ~~[[Ekip kipi 2 — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu|Ekip kipi — her makine GitHub klonundan bağımsız geliştirici (2. parça)]]~~
 - ~~[[Harita — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol|Harita]]~~
 - ~~[[Harita 2 — Projenin her ayrıntısını tek panelde görmek nerede kaldık|Harita (2. parça)]]~~
 - ~~[[Harita 3 — Projenin her ayrıntısını tek panelde görmek nerede kaldık|Harita (3. parça)]]~~
@@ -340,9 +336,9 @@ flowchart TD
 - **[[Plan yürütücü 23 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma|Plan yürütücü (23. parça)]]**
   - ⛔ [[Plan yürütücü 23 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-122|122 Uzak tam takım ölçümü: aynı HEAD'de yerel ve laptop süresi]] · sıra — · S-0088
   - ~~[[Plan yürütücü 23 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-123|123 Uzak yuva testleri tam takım yükünde kararsız: 3 test düşüyor, tek başına 13/13]]~~ (iptal)
-  - ★ [[Plan yürütücü 23 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-124|124 Elle oturum kalıbı 'ayrı bir Claude oturumu' cevabını tanısın]] · sıra 13
-  - ★ [[Plan yürütücü 23 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-125|125 Sorun bildiren panel cevabı (takıldı, hata verdi) onay sayılmasın]] · sıra 14
-  - ★ [[Plan yürütücü 23 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-126|126 Koşu başvurusu ve makine örneği silinen uzak yuva alanlarını anlatıyor]] · sıra 15
+  - ★ [[Plan yürütücü 23 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-124|124 Elle oturum kalıbı 'ayrı bir Claude oturumu' cevabını tanısın]] · sıra 12
+  - ★ [[Plan yürütücü 23 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-125|125 Sorun bildiren panel cevabı (takıldı, hata verdi) onay sayılmasın]] · sıra 13
+  - ★ [[Plan yürütücü 23 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-126|126 Koşu başvurusu ve makine örneği silinen uzak yuva alanlarını anlatıyor]] · sıra 14
 - ~~[[Sinir ağı — Bir iş bitince bütün notlar ve durum dosyaları senkron; madde|Sinir ağı]]~~
 - ~~[[Sorgu — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor|Sorgu]]~~
 - ~~[[Sorgu 2 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor|Sorgu (2. parça)]]~~

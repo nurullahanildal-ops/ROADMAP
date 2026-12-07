@@ -9,7 +9,7 @@
 .claude/ işçiye kapalı korunan yol; madde kişinin kopyalaması olmadan kapanamıyor
 
 ## Çözüm
-Taslağı geçici klasöre yaz, andığı yolları denetle, kişiye PowerShell kopyalama komutuyla yh sor; dönüşte dosya varlığı ve içeriği doğrulanıp yh bitti
+Güncel kural (EKO-KSF-10): ana oturum .claude/skills/<ad>/SKILL.md dosyasını doğrudan yazar, andığı yolları denetler, yh bitti. Kişiye kopyalama komutu verilmez; yazım reddedilirse dolanma, yh sor ile izin iste. Eski yol (taslak + kişinin PowerShell ile kopyalaması) geçersiz
 
 ## Nasıl yakalanır
 Madde 'Skill önerisi' ise önce .claude/skills/<ad>/SKILL.md var mı ve commit'li mi bak; varsa yeniden yazma

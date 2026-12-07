@@ -26,9 +26,10 @@ ayrıca bağlam ölçümü bozulur). Model paketten kesin uygulanır; efor "en i
    `yh bitti`), sonucu tek satır yaz (`<KOD> bitti: <ne yapıldı, ne kazandırdı>`, sözleşmedeki açıklama kuralı;
    kişi her biten madde için bunu görür) ve 3'e geç; `kaydet --ozet` aynı açıklamayı `durum: bitti · …` biçiminde alır.
    `yürüt: bu sohbet (korunan yol: …)`: madde korunan yola (`.claude/`, `CLAUDE.md`) dokunuyor; işçiye verme, ana
-   oturum yazar (MOT-BAS-120). Yazım yine reddedilir de dosyayı kişi kopyalarsa komut PowerShell biçiminde verilir
-   (`mkdir -p`, `&&`, `/c/` yolu yok): `elle_komut.kopyala_komutu(kaynak, hedef)`; kişi "yaptım" deyince
-   `elle_komut.dosya_geldi_mi` ile denetle (MOT-BAS-121).
+   oturum yazar (MOT-BAS-120). `.claude/skills` yazımında kişiye kopyalama komutu verilmez; reddedilirse dolanma,
+   `yh sor` ile izin iste (EKO-KSF-10). Öteki korunan yolda yazım reddedilir de dosyayı kişi kopyalarsa komut
+   PowerShell biçiminde verilir (`mkdir -p`, `&&`, `/c/` yolu yok): `elle_komut.kopyala_komutu(kaynak, hedef)`;
+   kişi "yaptım" deyince `elle_komut.dosya_geldi_mi` ile denetle (MOT-BAS-121).
    `yürüt: alt ajan` → Agent: `model` = paketteki model, `effort` = paketteki
    efor (kişi `/yh-kos` yazdı: açık istek), `subagent_type` `yh-isci`, istem = `[ctx:atla]` + paketin tamamı, başka bir şey
    değil. Sözleşme `.claude/agents/yh-isci.md` sistem isteminde (MOT-KOS-4), istemde tekrarlanmaz; yh-isci'de Agent aracı
