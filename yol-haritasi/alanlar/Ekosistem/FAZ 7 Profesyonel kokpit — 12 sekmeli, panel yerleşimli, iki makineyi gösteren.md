@@ -75,11 +75,15 @@ Amaç: 12 sekmeli, panel yerleşimli, iki makineyi gösteren, dosya ve çıktıl
     - efor:: sonnet-medium
     - oncelik:: P1
     - kanit:: dosya: harita/kokpit.js projelerPanel (kart, seçici, Aç / Dosyalar / Harita); dosya: tests/test_kokpit_projeler.py; test 28/28 (kokpit_projeler, kokpit_makineler, harita_kokpit, harita_yerlesim); etkilenen liste test 294/294 (siradaki anahtar düzeltmesinden önce). vscode://file bağlantıları VS Code panelinde canlı denenmedi; Dosyalar şimdilik yolu kopyalar (Dosya Merkezi EKO-KPT-5)
-  - [ ] **4b** Ekosistem grafiği [id:: eko-kpt-4b] [dependsOn:: eko-kpt-4a] ^eko-kpt-4b
+  - [?] **4b** Ekosistem grafiği [id:: eko-kpt-4b] [dependsOn:: eko-kpt-4a] ^eko-kpt-4b
     - kaynak:: [[F-0079 FAZ 7 Profesyonel kokpit 12 sekme, panel yerleşimi]]
     - dosyalar:: harita/kokpit.js
     - efor:: sonnet-medium
     - oncelik:: P1
+    - soru:: Ekosistem grafiğinin ekranda çalışması için listedeki tek dosya yetmiyor: çizim kütüphanesini yükleyen eklenti ana dosyası ve harita sayfası da değişmeli. Bu iş onları da değiştirebilsin mi?
+    - secenek:: Evet, iki dosya bu işin listesine eklensin (eklenti/yh-harita/extension.js, harita/harita.html)
+    - secenek:: Hayır, bağlama için ayrı iş açılsın; bu iş yalnız grafik içeriğini yazsın
+    - oneri:: Evet, iki dosya bu işin listesine eklensin (eklenti/yh-harita/extension.js, harita/harita.html)
 - [ ] **5** Dosya Merkezi [id:: eko-kpt-5] [dependsOn:: eko-kpt-2] ^eko-kpt-5
   - kaynak:: [[F-0079 FAZ 7 Profesyonel kokpit 12 sekme, panel yerleşimi]]
   - efor:: sonnet-medium
@@ -94,11 +98,15 @@ Amaç: 12 sekmeli, panel yerleşimli, iki makineyi gösteren, dosya ve çıktıl
     - oneri:: Evet, iki dosya bu işin listesine eklensin
     - karar:: K-0461
     - kanit:: test 3/3 tests/test_eklenti_dosya.py; eklenti + vsix testleri 207/207; ruff ve mypy temiz; dosya: eklenti/yh-harita/src/dosya/index.js
-  - [ ] **5b** Eylemler [id:: eko-kpt-5b] [dependsOn:: eko-kpt-5a] ^eko-kpt-5b
+  - [?] **5b** Eylemler [id:: eko-kpt-5b] [dependsOn:: eko-kpt-5a] ^eko-kpt-5b
     - kaynak:: [[F-0079 FAZ 7 Profesyonel kokpit 12 sekme, panel yerleşimi]]
     - dosyalar:: eklenti/yh-harita/src/dosya/
     - efor:: sonnet-medium
     - oncelik:: P1
+    - soru:: Dosya listesinde sağ tıkla 'aç, konumunu göster, yolunu kopyala' çıkması için eklentinin tanım dosyası ve testi de değişmeli. Bu iş onları da değiştirebilsin mi?
+    - secenek:: Evet, tanım dosyası ve test bu işin listesine eklensin
+    - secenek:: Hayır, sağ tık yerine dosyaya tıklayınca seçim kutusu açılsın
+    - oneri:: Evet, tanım dosyası ve test bu işin listesine eklensin
 - [ ] **6** Ajanlar ve çıktı kartları [id:: eko-kpt-6] [dependsOn:: eko-kpt-5] ^eko-kpt-6
   - kaynak:: [[F-0079 FAZ 7 Profesyonel kokpit 12 sekme, panel yerleşimi]]
   - efor:: sonnet-medium
@@ -116,11 +124,15 @@ Amaç: 12 sekmeli, panel yerleşimli, iki makineyi gösteren, dosya ve çıktıl
 - [ ] **7** Kalan sekmeler [id:: eko-kpt-7] [dependsOn:: eko-kpt-2] ^eko-kpt-7
   - kaynak:: [[F-0079 FAZ 7 Profesyonel kokpit 12 sekme, panel yerleşimi]]
   - efor:: sonnet-medium
-  - [ ] **7a** İş Listesi, Git / Ortak Depolar, Bilgi ve Kararlar, Skills / MCP / Hooks, Modeller, Ayarlar [id:: eko-kpt-7a] ^eko-kpt-7a
+  - [?] **7a** İş Listesi, Git / Ortak Depolar, Bilgi ve Kararlar, Skills / MCP / Hooks, Modeller, Ayarlar [id:: eko-kpt-7a] ^eko-kpt-7a
     - kaynak:: [[F-0079 FAZ 7 Profesyonel kokpit 12 sekme, panel yerleşimi]]
     - dosyalar:: harita/kokpit.js
     - efor:: sonnet-medium
     - oncelik:: P1
+    - soru:: Altı yeni sekmeden üçünün (skill ve bağlantılar, modeller, ayarlar) bilgisi panele henüz hiç gelmiyor. Bu iş, bilgiyi toplayan motor dosyasını da değiştirebilsin mi?
+    - secenek:: Evet, veri dosyası ve testi bu işin listesine eklensin
+    - secenek:: Hayır, şimdi üç sekme yapılsın; öteki üçünün verisi için ayrı iş açılsın
+    - oneri:: Evet, veri dosyası ve testi bu işin listesine eklensin
 - [x] **8** Veri uçları [id:: eko-kpt-8] ^eko-kpt-8
   - kaynak:: [[F-0079 FAZ 7 Profesyonel kokpit 12 sekme, panel yerleşimi]]
   - efor:: sonnet-medium

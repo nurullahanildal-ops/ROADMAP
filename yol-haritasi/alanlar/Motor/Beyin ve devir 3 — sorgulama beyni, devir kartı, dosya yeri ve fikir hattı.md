@@ -18,11 +18,12 @@ kod: MOT-BEY
 - [ ] **12** Kural: kim karar verir, kime ne sorulur [id:: mot-bey-12] ^mot-bey-12
   - kaynak:: [[F-0084 Vekil sorular kişi yerine cevaplanır]]
   - efor:: sonnet-medium
-  - [ ] **12a** Kişi düzeyi vekil ayarı [id:: mot-bey-12a] ^mot-bey-12a
+  - [x] **12a** Kişi düzeyi vekil ayarı [id:: mot-bey-12a] ^mot-bey-12a
     - kaynak:: [[F-0084 Vekil sorular kişi yerine cevaplanır]]
     - dosyalar:: motor/yolharitasi/ayar.py, tests/test_ayar.py
     - efor:: sonnet-medium
     - oncelik:: P2
+    - kanit:: dosya: tests/test_ayar.py; test 48/48 (test_ayar + ayar testleri); paket listesi 728 testte tek hata test_ayar'daydı, düzeltildi; ruff ve mypy temiz
   - [ ] **12b** Kritiklik ölçütü [id:: mot-bey-12b] [dependsOn:: mot-bey-12a] ^mot-bey-12b
     - kaynak:: [[F-0084 Vekil sorular kişi yerine cevaplanır]]
     - dosyalar:: motor/yolharitasi/suzgec.py, motor/yolharitasi/bilgi.py, motor/yolharitasi/fikir.py, tests/test_suzgec.py
@@ -45,6 +46,7 @@ kod: MOT-BEY
     - secenek:: Maddeler böyle kalsın
     - oneri:: Bulgudaki taşıma / sıra düzeltmesi yapılsın
     - karar:: K-0471
+    - oncelik:: P3
   - [ ] **13b** Her madde geçişinde en az tokenle vekil [id:: mot-bey-13b] [dependsOn:: mot-bey-13a] ^mot-bey-13b
     - kaynak:: [[F-0084 Vekil sorular kişi yerine cevaplanır]]
     - dosyalar:: motor/yolharitasi/vekil.py, motor/yolharitasi/surucu.py, motor/yolharitasi/kos.py, tests/test_vekil.py
