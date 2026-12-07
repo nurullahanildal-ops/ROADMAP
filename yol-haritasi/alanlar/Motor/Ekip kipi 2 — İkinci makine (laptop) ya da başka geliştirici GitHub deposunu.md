@@ -51,10 +51,11 @@ kod: MOT-EKP
   - bulundu:: mot-kos-125
   - oncelik:: P3
   - kanit:: test 27/27 (EkipCevapTesti 4/4 + test_suzgec 23/23) · ruff/mypy temiz · dosya:motor/yolharitasi/suzgec.py
-- [ ] **17** Sürekli koşuda laptop dalları da alınsın: oto_al yalnız sürücü beklerken çalışıyor, sürekli kipte hiç beklemediği için laptop işleri ana dala girmiyor (son oto_al 04:22, MOT-VRM-30 bekledi) [id:: mot-ekp-17] ^mot-ekp-17
+- [x] **17** Sürekli koşuda laptop dalları da alınsın: oto_al yalnız sürücü beklerken çalışıyor, sürekli kipte hiç beklemediği için laptop işleri ana dala girmiyor (son oto_al 04:22, MOT-VRM-30 bekledi) [id:: mot-ekp-17] ^mot-ekp-17
   - efor:: sonnet-medium
   - sade:: Laptopun bitirdiği işler masaüstü durmadan da ana dala girsin
   - bulundu:: mot-kos-128a
   - kabul:: ana makinede sürekli koşu her madde commit'inden sonra (ya da her N maddede) oto_al'ı çağırır; birleşmeyen dal çakışmada atlanır, olay ekip_oto_al_red yazılır, koşu durmaz; test: sahte laptop dalı bekleyişsiz koşuda ana dala girer
   - dosyalar:: motor/yolharitasi/kos.py,motor/yolharitasi/ekip_kos.py,tests/test_ekip_kos.py
   - oncelik:: P3
+  - kanit:: test 1/1 geçti (SurekliOtoAlTest) · ruff/mypy temiz · dosya:motor/yolharitasi/kos.py · dosya:tests/test_ekip_kos.py

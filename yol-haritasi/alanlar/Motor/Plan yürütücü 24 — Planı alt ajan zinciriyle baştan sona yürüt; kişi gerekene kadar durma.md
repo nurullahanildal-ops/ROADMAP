@@ -22,7 +22,7 @@ kod: MOT-KOS
     - oneri:: Bulgudaki taşıma / sıra düzeltmesi yapılsın
     - karar:: K-0435
     - kanit:: dosya: motor/yolharitasi/kos.py bosta_bekler_mi / bosta_bekle / SERT_DUR, _sur surekli; motor/yolharitasi/esdongu.py surekli; kos durum 'bekliyor (…)'; tests/test_kos_surekli_128.py 10 test (soru + boş sıra + plan bitti bekler, kişi dur keser, sert hata bekletmez, surekli kapalı eski sözleşme, paralel döngü de bekler); tam takım 3538 test OK (12 atlandı), ruff + mypy temiz
-    - bulunan:: 0/1
+    - bulunan:: 1/1
   - [x] **128b** Her seçimden sonra eski yh kurulumu (kur_kullanici --guncelle) iki hesapta kendiliğinden tazelenir; iki makinede de [id:: mot-kos-128b] ^mot-kos-128b
     - kabul:: sürücü her PAKET seçiminden ve bekleyişten sonra kurulum_uyarilari eski/eksik hesap verirse o hesapta kur_kullanici --guncelle koşar, olay kurulum_tazele; yalnız CLI sürücüsü (testler gerçek eve dokunmaz); [kos] kurulum_tazele = false kapatır; test
     - efor:: sonnet-medium

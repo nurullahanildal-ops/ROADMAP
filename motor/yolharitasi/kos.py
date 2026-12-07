@@ -3520,6 +3520,12 @@ def _sur(
 
             if itildi := ekip_kos.ana_it(ayar):  # K-0323: ana biten işi hemen iter; üye görür, sahiplik kalkar
                 olay.yaz(ayar.durum_dizini, "ekip_ana_it", id=m.id, sonuc=itildi[:200])
+            try:  # MOT-EKP-17: sürekli koşu da her commit'ten sonra laptop dallarını alır
+                alinan = ekip_kos.oto_al(ayar)
+            except Exception as e:  # noqa: BLE001
+                alinan = [f"ekip oto al hatası: {type(e).__name__}: {e}"[:200]]
+            if alinan:
+                olay.yaz(ayar.durum_dizini, "kos_ekip_oto_al", satirlar=alinan[:10])
         olay.yaz(ayar.durum_dizini, "kos_sur_tur", id=m.id, sonuc=k.split(None, 1)[0])
         gorunum_yenile(ayar)  # MOT-HRT-38: madde bitince harita commit ve sıradaki işle güncel
         _kuyruk_uygula(ayar)  # madde arası: sohbetten gelen yazılar sırayla (MOT-KOS-32b)

@@ -462,3 +462,48 @@ class EkipCevapTesti(EkipKurulum):
         self._laptop_a_sync()
         rc = suzgec.cevap(self.lap, "ui-ajn-2b", "evet")
         self.assertIn("karar", rc)
+
+
+class SurekliOtoAlTest(EkipKurulum):
+    """MOT-EKP-17: sürekli koşu her commit'ten sonra oto_al çağırır."""
+
+    def test_surekli_kosu_committen_sonra_laptop_dalini_alir(self) -> None:
+        from yolharitasi import olay as olay_mod
+
+        # laptop bir iş kapatıp dalı origin'e iter
+        lap_kod = paket_kodu(kos.sonraki(self.lap))
+        k = lap_kod.lower()
+        (self.laptop / "is.txt").write_text("iş\n", encoding="utf-8")
+        islem._kutu(self.lap, k, "x")
+        ekip_kos.kapat(self.lap, k, lap_kod, "deneme", "x")
+
+        # oto_al ayarını aç ve commit'le (commit'lenmemiş toml kirli_yollar'ı tetikler, oto_al erken döner)
+        t = self.kok / ".yolharitasi.toml"
+        t.write_text(t.read_text(encoding="utf-8") + "\n[ekip]\noto_al = true\n", encoding="utf-8", newline="\n")
+        git(self.kok, "add", ".yolharitasi.toml")
+        git(self.kok, "commit", "--quiet", "-m", "ekip oto_al ac")
+        git(self.kok, "push", "--quiet", "origin", "main")
+        a = self.ayar  # yeniden yükle
+
+        # ana makinede laptop'ın almadığı bir madde seç
+        h = Harita.yukle(a)
+        ana_m = next(m for m in h.maddeler.values() if m.id != k)
+        paket_str = f"PAKET {ana_m.kod} model: sonnet · efor: medium\n{ana_m.baslik}"
+        kalan = [paket_str]
+
+        def uyku(sn: float) -> None:  # surekli modda "DUR plan bitti" sonsuz döngü yapar; ilk uyku dur sinyali gönderir
+            kos.dur_iste(a, kisi=True)
+
+        with (
+            mock.patch.object(kos, "sonraki", side_effect=lambda *_a, **_k: kalan.pop(0) if kalan else "DUR plan bitti"),
+            mock.patch.object(kos, "kaydet", return_value="TAMAM model: sonnet · efor: medium"),
+            mock.patch.object(kos, "madde_commit", return_value=None),
+            mock.patch.object(kos, "gorunum_yenile"),
+            mock.patch.object(kos, "_test_komutu", return_value=""),  # sina test komutu çalıştırmasın
+        ):
+            kos._sur(a, calistir=lambda *_a: (0, ""), azami=3, uyku=uyku, dal_ac=False, kip="gece", surekli=True)
+
+        olaylar = olay_mod.oku(a.durum_dizini)
+        oto_al_ev = [o for o in olaylar if o.get("olay") == "kos_ekip_oto_al"]
+        self.assertEqual(len(oto_al_ev), 1)
+        self.assertTrue(any("birleşti" in s for s in oto_al_ev[0].get("satirlar", [])))
