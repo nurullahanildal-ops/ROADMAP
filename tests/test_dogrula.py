@@ -180,7 +180,7 @@ class InitTesti(unittest.TestCase):
             gecici_sil(d)
 
     def test_init_var_olan_ayara_satir_ekler_klasore_dokunmaz(self) -> None:
-        d = Path(tempfile.mkdtemp(prefix="yh-init-"))
+        d = Path(tempfile.mkdtemp(prefix="yh-init-")).resolve()  # CI TEMP kısa yol (RUNNER~1)
         try:
             kurulum.init(d, ad="Deneme", kod="DN")
             ayar_yolu = d / ".yolharitasi.toml"

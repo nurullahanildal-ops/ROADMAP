@@ -77,6 +77,10 @@ class KatilimDenetimiTesti(unittest.TestCase):
         self.addCleanup(gecici.cleanup)
         self.ev = Path(gecici.name)
         self.depo = self.ev / "depo"
+        self.depo.mkdir()
+        (self.depo / ".yolharitasi.toml").write_text(
+            '[eko]\nssh_port = 2222\nkatilim_makine = "laptop"\n', encoding="utf-8"
+        )
         self.ssh = self.ev / ".ssh"
         self.ssh.mkdir()
 
@@ -115,6 +119,12 @@ class KatilimDenetimiTesti(unittest.TestCase):
         self.assertEqual(b["SSH ayarı (Host gitea)"].ayrinti, "eksik: Port 2222")
         self.assertFalse(b["Gitea erişimi"].tamam)
         self.assertIn("Permission denied", b["Gitea erişimi"].ayrinti)
+
+    def test_eko_ayari_yoksa_uygulanmaz(self) -> None:
+        (self.depo / ".yolharitasi.toml").unlink()
+        b = ortam.katilim_denetle(self.depo, sahte_calistir({}), self.ev)
+        self.assertEqual([(x.tamam, x.komut) for x in b], [(True, None)])
+        self.assertIn("ekosistem ayarı yok", b[0].ayrinti)
 
     def test_ana_makineye_dokunmaz(self) -> None:
         b = ortam.katilim_denetle(self.depo, sahte_calistir({"yh.ekip": "ana"}), self.ev)

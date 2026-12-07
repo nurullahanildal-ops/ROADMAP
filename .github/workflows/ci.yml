@@ -22,7 +22,8 @@ jobs:
   test:
     name: ${{ matrix.os }} · Python ${{ matrix.python }}
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 30
+    # Windows koşucusunda tam takım 24-30 dk sürüyor; 30 dk sınırı işi bitmeden kesiyordu (MOT-VRM-21e).
+    timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:

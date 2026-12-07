@@ -83,6 +83,12 @@ haiku = 200000
 # Kişi onayıyla 2026-12-06 (EKO-GIT-4d): origin → Gitea, eski GitHub URL'si `github` adıyla kalır.
 saglayici = "gitea"
 
+[eko]
+# İsteğe bağlı ekosistem paketi (K-0403): öntanım yok, bölüm silinirse Gitea sağlık denetimi ve laptop katılımı kapalı.
+gitea_adres = "http://localhost:3000"
+ssh_port = 2222
+katilim_makine = "laptop"
+
 [tarif]
 test = "py -3.12 -m unittest discover -s tests -t ."
 lint = "uvx ruff check ."

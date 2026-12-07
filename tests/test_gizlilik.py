@@ -43,7 +43,7 @@ class GercekPaketTesti(unittest.TestCase):
 
 class SahteDepoTesti(unittest.TestCase):
     def setUp(self) -> None:
-        self.ust = Path(tempfile.mkdtemp(prefix="yh-gizli-"))
+        self.ust = Path(tempfile.mkdtemp(prefix="yh-gizli-")).resolve()  # CI TEMP kısa yol (RUNNER~1)
         self.kok = self.ust / "depo"
         self.kok.mkdir()
         self.ev = self.ust / "ev"

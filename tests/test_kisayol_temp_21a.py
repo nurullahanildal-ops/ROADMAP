@@ -47,7 +47,7 @@ class KisaYolMockTesti(unittest.TestCase):
 
     def _gecici_olustur_ve_kisa_bul(self) -> tuple[Path, Path] | None:
         """Gerçek uzun yollu bir temp dir + 8.3 kısa yol çifti döner; desteklenmiyorsa None."""
-        d = Path(tempfile.mkdtemp(prefix="yh-ormnek-"))
+        d = Path(tempfile.mkdtemp(prefix="yh-ormnek-")).resolve()  # TEMP kısa yolsa da "uzun" uzun olsun
         kisa = _kisa_yol(d)
         if kisa is None:
             from yolharitasi.dosya import gecici_sil

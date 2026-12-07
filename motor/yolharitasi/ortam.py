@@ -6,7 +6,8 @@ kurulum komutu yazılır; `kur` her birini ayrı sorar (kurulum kişiye sorulur,
 adım (gh auth login, claude girişi) etkileşimlidir: komutu yazılır, çalıştırılmaz.
 
 EKO-GIT-7a: laptop katılımı (`katilim_denetle`): SSH anahtarı, `~/.ssh/config` `Host gitea`, Gitea erişimi,
-`yh.makine laptop`, `yh ekip kip uye`. Denetim salt okur (TASARIM §32 "Hesap ve SSH").
+`yh.makine`, `yh ekip kip uye`. Denetim salt okur (TASARIM §32 "Hesap ve SSH"). Makine adı ve SSH portu
+`.yolharitasi.toml` `[eko]` bölümünden gelir; yoksa katılım adımları uygulanmaz (K-0403).
 """
 
 from __future__ import annotations
@@ -22,14 +23,14 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from . import uzak_ssh
+from .ayar import eko_oku
+from .hata import YhHata
 
 PAZAR = "claude-plugins-official"
 PAZAR_KAYNAK = "anthropics/claude-plugins-official"
 SKILL_CREATOR = f"skill-creator@{PAZAR}"
 ZAMAN = 60
-KATILIM_MAKINE = "laptop"
 GITEA_HOST = "gitea"
-GITEA_PORT = "2222"
 
 
 @dataclass
@@ -173,26 +174,33 @@ def katilim_denetle(depo: Path, calistir: Calistir = _calistir, ev: Path | None 
     rol = ekip_rolu(depo, calistir)
     if rol == "ana":
         return [Bulgu("laptop katılımı", True, "bu klon ana makine; katılım adımları uygulanmaz")]
+    try:
+        eko = eko_oku(depo)
+    except YhHata as e:
+        return [Bulgu("laptop katılımı", False, str(e), elle=".yolharitasi.toml [eko] bölümünü düzelt")]
+    if eko.katilim_makine is None or eko.ssh_port is None:
+        return [Bulgu("laptop katılımı", True, "ekosistem ayarı yok ([eko] katilim_makine, ssh_port); uygulanmaz")]
+    makine_adi, port = eko.katilim_makine, str(eko.ssh_port)
     ssh = (ev or Path.home()) / ".ssh"
-    anahtar = ssh / f"id_gitea_{KATILIM_MAKINE}"
+    anahtar = ssh / f"id_gitea_{makine_adi}"
     b: list[Bulgu] = []
 
     var = anahtar.is_file() and anahtar.with_name(anahtar.name + ".pub").is_file()
     b.append(Bulgu("Gitea SSH anahtarı", var, str(anahtar) if var else f"yok ({anahtar})", elle="" if var else (
-        f'ssh-keygen -t ed25519 -f "{anahtar}" -C gitea-{KATILIM_MAKINE}; '
+        f'ssh-keygen -t ed25519 -f "{anahtar}" -C gitea-{makine_adi}; '
         f"{anahtar.name}.pub içeriğini Gitea › Settings › SSH Keys'e ekle"
     )))
 
     blok = _ssh_blogu(ssh / "config")
     eksik = [ad for ad, tamam in (
         ("HostName", bool(blok.get("hostname"))),
-        (f"Port {GITEA_PORT}", blok.get("port") == GITEA_PORT),
+        (f"Port {port}", blok.get("port") == port),
         ("User git", blok.get("user") == "git"),
         (f"IdentityFile {anahtar.name}", blok.get("identityfile", "").replace("\\", "/").endswith("/" + anahtar.name)),
     ) if not tamam]
     ayrinti = "Host gitea tamam" if not eksik else ("eksik: " + ", ".join(eksik) if blok else "Host gitea yok")
     b.append(Bulgu("SSH ayarı (Host gitea)", not eksik, ayrinti, elle="" if not eksik else (
-        f'{ssh / "config"} dosyasına: Host {GITEA_HOST} / HostName <masaüstü LAN IP> / Port {GITEA_PORT} / User git / '
+        f'{ssh / "config"} dosyasına: Host {GITEA_HOST} / HostName <masaüstü LAN IP> / Port {port} / User git / '
         f"BatchMode yes / IdentityFile ~/.ssh/{anahtar.name}"
     )))
 
@@ -210,9 +218,9 @@ def katilim_denetle(depo: Path, calistir: Calistir = _calistir, ev: Path | None 
 
     kod, c = calistir(["git", "-C", str(depo), "config", "--get", "yh.makine"], None)
     makine = c.strip() if kod == 0 else ""
-    tamam = makine == KATILIM_MAKINE
+    tamam = makine == makine_adi
     b.append(Bulgu("makine adı (yh.makine)", tamam, makine or "ayarsız",
-                   None if tamam else ["git", "-C", str(depo), "config", "yh.makine", KATILIM_MAKINE]))
+                   None if tamam else ["git", "-C", str(depo), "config", "yh.makine", makine_adi]))
 
     tamam = rol == "uye"
     b.append(Bulgu("ekip kipi (üye)", tamam, rol or "kapalı", None if tamam else [

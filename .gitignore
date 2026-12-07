@@ -12,3 +12,6 @@ yol-haritasi/_durum/
 motor/.obsidian/
 .vscode/*.log
 .yh-is/
+
+# Windows aygıt adı: Git Bash'te "> NUL" / UserKnownHostsFile=NUL gerçek dosya yaratır
+/NUL
