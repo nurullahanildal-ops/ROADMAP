@@ -411,6 +411,11 @@ Claude kişiye soru sormadan önce soruyu süzgece verir:
   etiketli), en altta "Diğer" (kişi kendi cevabını yazar). Tıklanan soru hemen listeden düşer. Maddeyi açmayan cevap ("Bekle",
   "Hayır") karar olur, madde `[?]` kalır ama soru "Senden beklenen" sayısından çıkar, "Cevapladıkların" listesine geçer; oradan
   cevap değiştirilebilir. Aynı maddeye yeni soru gelince yeniden sayılır (MOT-HRT-28a).
+- **Vekil (F-0084):** kişi ayarı `~/.yolharitasi/kisi.toml` `[vekil] acik = true` (`yh vekil ac`, makine başına; depo tek başına
+  açamaz). Yeni kritik olmayan soru süzgeçte, kutuda bekleyen soru sürücünün her madde seçiminde ve limit bekleyişinde önerilen
+  seçenekle cevaplanır (`vekil.py`, `yh vekil`; model çağrılmaz, karar `kaynak: vekil`). Kişiye kalır: amaç / kapsam, para /
+  hesap / yayın, gizli bilgi, silme, kişi ve korunan yol kapısı, izin denetiminin durdurduğu iş, "ben yaparım" cevabı, hat
+  aşaması onayı, vekilin bir kez cevaplayıp yeniden gelen sorusu. Ekip kipinde soruyu soran makine, işaretsizse ana cevaplar.
 - **Soru turu:** bekleyen sorular alana göre gruplanır ve tek seferde sorulur. Oturum başında ya da kişi "benden ne bekliyorsun?"
   deyince gelir.
 - **Karar hafızası:** her cevap `kararlar/K-NNNN.md` olur; içinde soru, cevap, tarih ve kapsam (madde / alan / proje / bütün
@@ -1634,6 +1639,9 @@ aşarsa `yh kos kaydet` sonuna UYARI satırı yazar ve olaya `tavan` alanını k
   commit'ler, ileride olan ana dalı iter (`ana_it`, zorlamasız). Harita notu dışında kirli ağaca, birleşme ortasına dokunmaz.
   Tur `dinle`'den ayrı süreçte koşar (`yh ekip esitle`, kilitli): dal sınaması nabzı bekletmez. Tur başına en çok bir dal
   sınanır; birleşimden önce ağaç ve koşu yeniden denetlenir (kişinin yeni kodu notla commit'lenmez, koşu başladıysa durulur).
+- **Boşta ve limitte (2026-12-08):** boşta bekleyen üye her turda `origin/<ana>`'yı dalına alır, yeni commit geldiyse beklemeden
+  yeniden seçer (`ekip_kos.bosta_esitle`; kod değişikliği olan ağaca dokunmaz). Limit bekleyişi 5 dakikalık parçalardır: arada
+  `oto_al`, vekil geçişi ve Durdur denetimi. Nabız `bekliyor` taşır (limit / soru / iş yok): panel boşta koşuyu "çalışıyor" göstermez.
 - **Uzaktan başlatma (K-0323):** panel düğmesi ("Laptopta başlat" / "Ana bilgisayarda başlat", `yh ekip baslat MAKINE`)
   `refs/yh/istek/<makine>` ref'ini yalnız yoksa iter. Her makinede `yh-ekip-dinle` görevi (dakikada bir, `yh ekip dinle`;
   kurulum `yh ekip dinle --kur --onay`) isteği okuyup siler, koşu yoksa `kos devret --kip` ile başlatır; nabzını
@@ -1643,7 +1651,7 @@ aşarsa `yh kos kaydet` sonuna UYARI satırı yazar ve olaya `tavan` alanını k
 - **Paylaşılan durum:** `_durum/`, `.yolharitasi/`, `.yh-is/` makineye özel, git izlemez. Harita notları `.gitattributes` ile
   iki sürücüye bağlıdır: `yh-uretilen` (Roadmap, SIMDI, Bitiş, Tanıtım: `yh:` bloğu bizimki, blok dışı kişi metni üç yollu)
   ve `yh-not` (alan, fikir, karar notları: madde birimleri üç yollu; yalnız bir yanda değişen o yandan alınır, iki yanda
-  farklı değişen birim gerçek çakışmadır). `ilerleme:` ön bilgisi ve `yh:` blokları bizimki kalır, `yh uret` yeniden yazar.
+  farklı değişen birim gerçek çakışmadır; kutu işareti ile başlık ayrı karşılaştırılır, `bulunan::` sayacı bizimki kalır). `ilerleme:` ön bilgisi ve `yh:` blokları bizimki kalır, `yh uret` yeniden yazar.
 - **Kurulum:** `kur_kullanici.py --eksikleri-kur` makinede gerekenleri denetler, eksikleri tek tek sorup kurar (MOT-EKP-8).
 
 ## 32. Ekosistem: Yol Haritası × VAREZ ŞİRKET (F-0072–F-0081, K-0324–K-0329)

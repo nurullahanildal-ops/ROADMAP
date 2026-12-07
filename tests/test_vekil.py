@@ -1,0 +1,146 @@
+"""MOT-BEY-13: bekleyen soruları vekil cevaplar; boşta duran üye eşitlenir, limit bekleyişi sağır kalmaz."""
+
+from __future__ import annotations
+
+import os
+import tempfile
+from pathlib import Path
+from unittest import mock
+
+from tests.ornek import KasaTesti
+from tests.test_ekip_kos import EkipKurulum, git
+from yolharitasi import bilgi, ekip_kos, ekip_uzak, kos, kutu, suzgec, vekil
+from yolharitasi.ayar import Ayar, yukle
+from yolharitasi.bicim import alan_yaz, kutu_degistir, not_yaz
+from yolharitasi.harita import Harita
+
+ID = "ui-ajn-2b"
+
+
+def soru_koy(ayar: Ayar, soru: str, secenekler: tuple[str, ...] = ("7 gün", "30 gün"), **alanlar: str) -> None:
+    """Süzgeçten geçmeden `[?]` olmuş soru (vekil açılmadan önce sorulmuş gibi)."""
+    m = Harita.yukle(ayar).madde(ID)
+    kutu_degistir(m.alan.satirlar, m, "?")
+    not_yaz(m.alan.yol, m.alan.satirlar)
+    suzgec.soru_alanlari_yaz(ayar, ID, soru, list(secenekler), secenekler[0])
+    for ad, deger in alanlar.items():
+        m = Harita.yukle(ayar).madde(ID)
+        alan_yaz(m.alan.satirlar, m, ad, deger)
+        not_yaz(m.alan.yol, m.alan.satirlar)
+
+
+class _Ev:
+    def ev_kur(self) -> None:
+        ev = tempfile.TemporaryDirectory(prefix="yh-ev-")
+        self.addCleanup(ev.cleanup)  # type: ignore[attr-defined]
+        yama = mock.patch.dict(os.environ, {"YH_EV": ev.name})
+        yama.start()
+        self.addCleanup(yama.stop)  # type: ignore[attr-defined]
+        self.kisi = Path(ev.name) / "kisi.toml"
+
+
+class VekilGecisTesti(_Ev, KasaTesti):
+    def setUp(self) -> None:
+        super().setUp()
+        self.ev_kur()
+        self.assertIn("vekil açıldı", vekil.ac())
+
+    def test_bekleyen_soru_cevaplanir_kutu_kapanir(self) -> None:
+        soru_koy(self.ayar, "Liste kaç gün tutulsun?")
+        self.assertEqual(len(kutu.bekleyenler()), 1)
+        s = vekil.gecis(self.ayar)
+        self.assertEqual(len(s["cevaplanan"]), 1, s)
+        m = self.harita().madde(ID)
+        self.assertEqual(m.kutu, " ")
+        k = bilgi.kararlar_bul(self.ayar, str(m.deger("karar")))
+        self.assertEqual((k.kaynak, k.cevap), ("vekil", "7 gün"))
+        self.assertEqual(kutu.bekleyenler(), [])
+        # aynı soru yeniden gelirse sonsuz dönmez, kişiye kalır
+        soru_koy(self.ayar, "Liste kaç gün tutulsun?")
+        self.assertEqual(vekil.gecis(self.ayar)["cevaplanan"], [])
+
+    def test_kisiye_kalanlar(self) -> None:
+        for soru, sec in (
+            ("Eski kayıtlar silinsin mi?", ("Evet", "Hayır")),
+            ("Satırı otomatik izin denetimi reddetti. Nasıl eklensin?", ("Yine de eklensin", "Eklenmesin")),
+            ("Kartı kim uygulasın?", ("Kartı ben uygularım", "Sürücü uygulasın")),
+            ("Eski kayıtlar ne olsun?", ("Kalıcı olarak silinsin", "Kalsın")),
+            ("Şimdi yapılsın mı?", ("Bekle, sonra", "Yapılsın")),
+            (f"Koşu bu işi yapsın mı? ({suzgec.KAPI_SORUSU})", ("Evet, yap", "Hayır")),
+        ):
+            with self.subTest(soru=soru):
+                soru_koy(self.ayar, soru, sec)
+                s = vekil.gecis(self.ayar)
+                self.assertEqual(s["cevaplanan"], [], s)
+                self.assertIn("UI-AJN-2b", dict(s["kalan"]))
+                self.assertEqual(self.harita().madde(ID).kutu, "?")
+
+    def test_kisi_kapisi_ve_hat_kisinin(self) -> None:
+        for alan in ({"kisi": "hesap"}, {"hat": "yarim"}):
+            soru_koy(self.ayar, "Liste kaç gün tutulsun?", **alan)
+            self.assertEqual(vekil.gecis(self.ayar)["cevaplanan"], [], alan)
+
+    def test_yer_sorusu_tasima_demez(self) -> None:
+        soru_koy(self.ayar, "Yeni maddelerde yer / sıra: gizlilik.py ile aynı dosya. Ne yapılsın?",
+                 ("Bulgudaki taşıma / sıra düzeltmesi yapılsın", vekil.YER_KALSIN))
+        self.assertIn(vekil.YER_KALSIN, vekil.gecis(self.ayar)["cevaplanan"][0][1])
+
+    def test_surucu_secimde_cevaplar_kapaliyken_cevaplamaz(self) -> None:
+        soru_koy(self.ayar, "Liste kaç gün tutulsun?")
+        self.kisi.unlink()
+        self.assertIn("kapalı", vekil.komut(yukle(self.kok)))
+        kos.sonraki(yukle(self.kok))
+        self.assertEqual(self.harita().madde(ID).kutu, "?")
+        vekil.ac()
+        kos.sonraki(yukle(self.kok), zorla=True)
+        self.assertNotEqual(self.harita().madde(ID).kutu, "?")
+
+
+class EkipVekilTesti(_Ev, EkipKurulum):
+    def setUp(self) -> None:
+        super().setUp()
+        self.ev_kur()
+        vekil.ac()
+
+    def test_soruyu_sahibi_cevaplar(self) -> None:
+        soru_koy(self.lap, "Liste kaç gün tutulsun?")
+        self.assertEqual(vekil.gecis(self.lap)["cevaplanan"], [], "işaretsiz soru ana makinenin")
+        soru_koy(self.lap, "Liste kaç gün tutulsun?", soru_makine="laptop")
+        self.assertEqual(len(vekil.gecis(self.lap)["cevaplanan"]), 1)
+
+    def test_bosta_uye_ana_dali_alir(self) -> None:
+        self.assertFalse(ekip_kos.bosta_esitle(self.lap), "yeni bir şey yok")
+        (self.kok / "yeni.txt").write_text("x\n", encoding="utf-8")
+        git(self.kok, "add", "yeni.txt")
+        git(self.kok, "commit", "--quiet", "-m", "ana iş")
+        git(self.kok, "push", "--quiet", "origin", "main")
+        (self.laptop / "kod.py").write_text("yarım\n", encoding="utf-8")
+        self.assertFalse(ekip_kos.bosta_esitle(self.lap), "kod değişikliği olan ağaca dokunulmaz")
+        (self.laptop / "kod.py").unlink()
+        uykular: list[float] = []
+        kos.bosta_bekle(self.lap, "DUR kişi: 2 soru bekliyor", uykular.append, None)
+        self.assertTrue((self.laptop / "yeni.txt").is_file())
+        self.assertEqual(uykular, [], "yeni iş geldi: beklemeden yeniden seçer")
+        self.assertFalse(ekip_kos.bosta_esitle(self.ayar), "ana makinede çalışmaz")
+
+    def test_limit_beklerken_dur_gorulur_soru_cevaplanir(self) -> None:
+        soru_koy(self.ayar, "Liste kaç gün tutulsun?")
+        uykular: list[float] = []
+
+        def uyku(sn: float) -> None:
+            uykular.append(sn)
+            if len(uykular) == 2:
+                kos.dur_iste(self.ayar, kisi=True)
+
+        self.assertFalse(kos._limit_uyku(self.ayar, 9999, uyku, lambda: 0.0))
+        self.assertEqual(uykular, [kos.EKIP_BEKLE_SN] * 2)
+        self.assertNotEqual(self.harita().madde(ID).kutu, "?")
+
+    def test_nabiz_bosta_nedeni(self) -> None:
+        for canli, beklenen in (
+            ({"asama": {"ad": "limit"}}, "limit"), ({"bekliyor": "kişi: 2 soru bekliyor"}, "soru"),
+            ({"bekliyor": "plan bitti"}, "iş yok"), ({"madde": {"kod": "X"}}, ""),
+        ):
+            with mock.patch.object(kos, "canli_oku", return_value=canli):
+                self.assertEqual(ekip_uzak._bekliyor(self.ayar, True), beklenen)
+                self.assertEqual(ekip_uzak._bekliyor(self.ayar, False), "")

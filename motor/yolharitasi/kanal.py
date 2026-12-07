@@ -13,13 +13,14 @@ from typing import Any
 from . import kutu, olay
 from .ayar import Ayar, kanal_komut
 from .hata import YhHata
+from .suzgec import duz_metin
 
 ZAMAN_ASIMI = 30
 
 
 def ntfy_metni(kayit: dict[str, Any]) -> str:
     """Telefon iletisi: soru, öneri, numaralı şıklar ve cevap komutu (bağlayıcısız yedek)."""
-    satirlar = [str(kayit.get("soru", ""))]
+    satirlar = [str(kayit.get("soru", "")), "Bu karar senin; seçenekler aşağıda."]
     oneri = str(kayit.get("oneri", "") or "")
     if oneri:
         satirlar.append(f"Öneri: {oneri}")
@@ -44,6 +45,11 @@ def _ntfy_yedek(ayar: Ayar, kayit: dict[str, Any]) -> bool:
 
 def gonder(ayar: Ayar, kayit: dict[str, Any]) -> bool:
     """Kaydı kanal komutuna yollar. Gönderildiyse True; komut yok ya da hata varsa False (hata olaya yazılır)."""
+    if ayar.vekil:  # MOT-BEY-12c: telefona düz metin gider; kutudaki kayıt (ve cevap eşleşmesi) değişmez
+        sik = [duz_metin(str(x)) for x in kayit.get("secenekler") or []]
+        kayit = {**kayit, "soru": duz_metin(str(kayit.get("soru", ""))), "secenekler": sik}
+        if kayit.get("oneri"):
+            kayit["oneri"] = duz_metin(str(kayit["oneri"]))
     try:
         komut = kanal_komut(ayar.ham)
     except YhHata as e:

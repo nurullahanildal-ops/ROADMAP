@@ -28,6 +28,8 @@ from pathlib import Path
 
 BLOK = re.compile(r"(<!-- yh:([\w-]+)[^>]*-->)(.*?)(<!-- /yh:\2 -->)", re.S)
 KUTU = re.compile(r"^(\s*)- \[.\] (.*)$")
+KUTU_PARCA = re.compile(r"^(\s*- \[)(.)(\].*)$", re.S)
+SAYAC = re.compile(r"^\s*- bulunan:: ")
 KIMLIK = re.compile(r"\^([\w-]+)\s*$|\[id:: *([\w-]+)\]")
 URETILEN_ANAHTAR = ("ilerleme",)
 KIPLER = ("uretilen", "not")
@@ -106,6 +108,28 @@ def _satir_birlestir(bv: str | None, ov: str, tv: str, a: str) -> str:
     if bv is None:
         raise Cakisma(a)
     b, o, t = (x.splitlines(keepends=True) for x in (bv, ov, tv))
+    if not a.startswith("madde:"):
+        return "".join(_satirlar(b, o, t, a))
+    # `bulunan::` sayacını kod yazar: karşılaştırmaya girmez, bizimki (yoksa onlarınki) kalır
+    sayac = next((s for x in (o, t) for s in x if SAYAC.match(s)), "")
+    b, o, t = ([s for s in x if not SAYAC.match(s)] for x in (b, o, t))
+    # kutu bir yanda kapandı, başlık / bağ öbür yanda değişti: kutu işareti ayrı karşılaştırılır
+    kb, ko, kt = (KUTU_PARCA.match(x[0]) for x in (b, o, t))
+    if not (kb and ko and kt):
+        raise Cakisma(a)
+    bas = "".join(_satirlar(list(kb.groups()), list(ko.groups()), list(kt.groups()), a))
+    govde = _satirlar(b[1:], o[1:], t[1:], a)
+    if sayac and govde and not govde[-1].endswith("\n"):
+        govde[-1] += "\n"
+    return bas + "".join(govde) + sayac
+
+
+def _satirlar(b: list[str], o: list[str], t: list[str], a: str) -> list[str]:
+    """Üç yollu: yalnız bir yan değiştiyse o yan; ikisi de değiştiyse eşit uzunlukta satır satır."""
+    if o == t or t == b:
+        return o
+    if o == b:
+        return t
     if not len(b) == len(o) == len(t):
         raise Cakisma(a)
     sonuc = []
@@ -116,7 +140,7 @@ def _satir_birlestir(bv: str | None, ov: str, tv: str, a: str) -> str:
             sonuc.append(ts)
         else:
             raise Cakisma(a)
-    return "".join(sonuc)
+    return sonuc
 
 
 def birim_birlestir(ata: str, biz: str, onlar: str) -> str:

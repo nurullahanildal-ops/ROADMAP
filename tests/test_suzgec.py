@@ -1,9 +1,15 @@
 from __future__ import annotations
 
+import json
+import os
+import tempfile
 import unittest
+from pathlib import Path
+from typing import Any
+from unittest import mock
 
 from tests.ornek import KasaTesti
-from yolharitasi import bilgi, olay, suzgec, yeniden
+from yolharitasi import bilgi, kanal, olay, suzgec, yeniden
 from yolharitasi.hata import YhHata
 from yolharitasi.sira import kapi
 
@@ -288,6 +294,93 @@ class YenidenTesti(KasaTesti):
         from yolharitasi.dogrula import dogrula
 
         self.assertEqual([b.mesaj for b in dogrula(self.ayar) if b.seviye == "hata"], [])
+
+
+class VekilTesti(KasaTesti):
+    def setUp(self) -> None:
+        super().setUp()
+        ev = tempfile.TemporaryDirectory(prefix="yh-ev-")
+        self.addCleanup(ev.cleanup)
+        yama = mock.patch.dict(os.environ, {"YH_EV": ev.name})
+        yama.start()
+        self.addCleanup(yama.stop)
+        self.kisi = Path(ev.name) / "kisi.toml"
+        self.kisi.write_text("[vekil]\nacik = true\n", encoding="utf-8")
+
+    def sor(self, soru: str, **ek: Any) -> suzgec.Sonuc:
+        return suzgec.suz(self.ayar, soru, "ui-ajn-2b", ["7 gün", "30 gün"], "7 gün", **ek)
+
+    def test_ic_soru_vekil_karari_olur(self) -> None:
+        r = self.sor("Liste kaç gün tutulsun?")
+        self.assertEqual((r.karar, r.metin), ("OTONOM", "7 gün"))
+        k = bilgi.kararlar_bul(self.ayar, r.kaynak)
+        self.assertEqual((k.kaynak, k.cevap), ("vekil", "7 gün"))
+        self.assertIn("- Gerekçe: vekil:", k.yol.read_text(encoding="utf-8"))
+        m = self.harita().madde("ui-ajn-2b")
+        self.assertNotEqual(m.kutu, "?")
+        self.assertEqual(m.deger("karar"), k.id)
+
+    def test_geri_donussuz_ic_plan_sorusu_vekile_duser(self) -> None:
+        for tur, soru in (("kapanis", "Plan bitti mi, kod başlasın mı?"), ("yer", "gizlilik.py ile aynı dosya. Ne yapılsın?")):
+            self.assertEqual(self.sor(soru, tur=tur, geri_donussuz=True).karar, "OTONOM", soru)
+
+    def test_kritik_soru_kisiye_gider(self) -> None:
+        for soru, ek in (
+            ("API anahtarı depoya yazılsın mı?", {}),
+            ("Eski kayıtlar silinsin mi?", {}),
+            ("Ücretli plana geçilsin mi?", {}),
+            ("Projenin amacı bu yöne mi dönsün?", {}),
+            ("Model indirilsin mi?", {"tur": "indirme", "geri_donussuz": True}),
+            ("Kime hizmet edecek?", {"konu": "amac"}),
+            ("git pull koştun mu?", {}),
+        ):
+            self.assertIsNotNone(suzgec.kritik(self.ayar, soru, ek.get("tur", ""), ek.get("konu", "")), soru)
+        self.assertEqual(self.sor("Eski kayıtlar silinsin mi?").karar, "SOR")
+        self.assertEqual(self.harita().madde("ui-ajn-2b").kutu, "?")
+        # [?] maddeye gelen ikinci soru vekilce cevaplanıp ilkini cevaplanmış göstermez
+        self.assertEqual(self.sor("Liste kaç gün tutulsun?").karar, "SOR")
+
+    def test_kisinin_proje_karari_oneriden_once(self) -> None:
+        bilgi.karar_yaz(self.ayar, "Liste kaç gün tutulsun?", "30 gün", "proje")
+        r = self.sor("Liste kaç gün tutulsun?", geri_donussuz=True)
+        self.assertEqual((r.karar, r.metin), ("OTONOM", "30 gün"))
+
+    def test_duz_dil_kapisi_kodlu_soruyu_reddeder(self) -> None:
+        for soru in (
+            "MOT-BEY-12c silinsin mi?",
+            "motor/yolharitasi/suzgec silinsin mi?",
+            "suzgec.py silinsin mi?",
+            "K-0001 kararı silinsin mi?",
+            "git pull koştun mu?",
+            "`kayit` alanı silinsin mi?",
+            "Son commit silinsin mi?",
+        ):
+            with self.assertRaisesRegex(YhHata, "düz dille yaz", msg=soru):
+                self.sor(soru)
+        with self.assertRaisesRegex(YhHata, "düz dille yaz"):
+            suzgec.suz(self.ayar, "Eski kayıtlar silinsin mi?", "ui-ajn-2b", ["sil_hepsi", "kalsın"], "kalsın")
+        self.assertNotEqual(self.harita().madde("ui-ajn-2b").kutu, "?")
+        for soru in ("Eski kayıtlar ve/veya yedekler 10/12 tarihinde silinsin mi?", "Ekran / ses kaydı silinsin mi?"):
+            self.assertIsNone(suzgec.kod_izi(soru), soru)
+
+    def test_kutu_ve_telefon_duz_metin_gosterir(self) -> None:
+        kayit = suzgec.kutuya_yaz(
+            self.ayar, "ui-ajn-2b", "UI-AJN-2b liste: korunan dosyaya dokunuyor (motor/a/b.py). Yapılsın mı? (`onay:: kisi`)",
+            ["Evet, yap", "Bekle: b.py planı"], "Evet, yap",
+        )
+        assert kayit is not None
+        self.assertIsNone(suzgec.kod_izi(kayit["soru"]), kayit["soru"])
+        self.assertEqual(kayit["secenekler"], ["Evet, yap", "Bekle: bir dosya planı"])
+        ham = {"kimlik": "s1", "soru": "MOT-BEY-1 liste kalsın mı?", "secenekler": ["evet", "hayır"], "oneri": "evet"}
+        with mock.patch.object(kanal, "kanal_komut", return_value="x"), mock.patch.object(kanal.subprocess, "run") as run:
+            run.return_value.returncode = 0
+            self.assertTrue(kanal.gonder(self.ayar, ham))
+        self.assertEqual(json.loads(run.call_args.kwargs["input"])["soru"], "liste kalsın mı?")
+
+    def test_vekil_kapaliyken_sorulur(self) -> None:
+        self.kisi.unlink()
+        self.assertEqual(self.sor("Liste kaç gün tutulsun?").karar, "SOR")
+        self.assertEqual(self.sor("suzgec.py kalsın mı?").karar, "SOR", "kapı yalnız vekil açıkken")
 
 
 if __name__ == "__main__":

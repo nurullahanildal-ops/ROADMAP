@@ -15,3 +15,63 @@ kod: MOT-BEY
   - bulundu:: yay-her-16a
   - oncelik:: P3
   - kanit:: test: py -3.12 -m unittest tests.test_devir tests.test_devir_tazelik tests.test_devir_yolda_132 tests.test_haritaveri tests.test_yh_soru_komut 43/43; ruff ve mypy temiz; gerçek haritada kart (yaz=False): Senden 1 işi sen koşacaksın (YAY-HER-16a py -3.12 tests/e2e/tetik_olc.py)
+- [x] **12** Kural: kim karar verir, kime ne sorulur [id:: mot-bey-12] ^mot-bey-12
+  - kaynak:: [[F-0084 Vekil sorular kişi yerine cevaplanır]]
+  - efor:: sonnet-medium
+  - [x] **12a** Kişi düzeyi vekil ayarı [id:: mot-bey-12a] ^mot-bey-12a
+    - kaynak:: [[F-0084 Vekil sorular kişi yerine cevaplanır]]
+    - dosyalar:: motor/yolharitasi/ayar.py, tests/test_ayar.py
+    - efor:: sonnet-medium
+    - oncelik:: P2
+    - kanit:: dosya: tests/test_ayar.py; test 48/48 (test_ayar + ayar testleri); paket listesi 728 testte tek hata test_ayar'daydı, düzeltildi; ruff ve mypy temiz
+  - [x] **12b** Kritiklik ölçütü [id:: mot-bey-12b] [dependsOn:: mot-bey-12a] ^mot-bey-12b
+    - kaynak:: [[F-0084 Vekil sorular kişi yerine cevaplanır]]
+    - dosyalar:: motor/yolharitasi/suzgec.py, motor/yolharitasi/bilgi.py, motor/yolharitasi/fikir.py, tests/test_suzgec.py
+    - efor:: sonnet-medium
+    - oncelik:: P2
+    - kanit:: dosya: tests/test_suzgec.py; test 28/28 (tests.test_suzgec); paket listesi 856/856 test OK; ruff ve mypy temiz
+    - bulunan:: 0/1
+  - [x] **12c** Düz dil kapısı [id:: mot-bey-12c] [dependsOn:: mot-bey-12b] ^mot-bey-12c
+    - kaynak:: [[F-0084 Vekil sorular kişi yerine cevaplanır]]
+    - dosyalar:: motor/yolharitasi/suzgec.py, motor/yolharitasi/kanal.py, tests/test_suzgec.py
+    - efor:: sonnet-medium
+    - oncelik:: P2
+    - kanit:: test 519/519 (bağlı dosyalar + test_kanal_2a/2b/2c); ruff temiz; mypy temiz; dosya: motor/yolharitasi/suzgec.py, motor/yolharitasi/kanal.py, tests/test_suzgec.py
+- [ ] **13** Bekleyen soruları vekil cevaplar [id:: mot-bey-13] [dependsOn:: mot-bey-12] ^mot-bey-13
+  - kaynak:: [[F-0084 Vekil sorular kişi yerine cevaplanır]]
+  - efor:: sonnet-medium
+  - [ ] **13a** `yh vekil` geçişi [id:: mot-bey-13a] [dependsOn:: eko-ktl-3c] ^mot-bey-13a
+    - kaynak:: [[F-0084 Vekil sorular kişi yerine cevaplanır]]
+    - dosyalar:: motor/yolharitasi/vekil.py, motor/yolharitasi/cli.py, tests/test_vekil.py
+    - efor:: sonnet-medium
+    - soru:: Yeni maddelerde yer / sıra: MOT-BEY-13a sırasız olabilir: EKO-KTL-3c ile aynı dosya (motor/yolharitasi/cli.py), aralarında bağ yok; MOT-EKP-17 sırasız olabilir: MOT-BEY-13b ile aynı dosya (motor/yolharitasi/kos.py), aralarında bağ yok; MOT-KOS-119c sırasız olabilir: MOT-BEY-13b ile aynı dosya (motor/yolharitasi/kos.py), aralarında bağ yok (+1 madde daha). Ne yapılsın?
+    - secenek:: Bulgudaki taşıma / sıra düzeltmesi yapılsın
+    - secenek:: Maddeler böyle kalsın
+    - oneri:: Bulgudaki taşıma / sıra düzeltmesi yapılsın
+    - karar:: K-0471
+    - oncelik:: P3
+  - [ ] **13b** Her madde geçişinde en az tokenle vekil [id:: mot-bey-13b] [dependsOn:: mot-bey-13a] ^mot-bey-13b
+    - kaynak:: [[F-0084 Vekil sorular kişi yerine cevaplanır]]
+    - dosyalar:: motor/yolharitasi/vekil.py, motor/yolharitasi/surucu.py, motor/yolharitasi/kos.py, tests/test_vekil.py
+    - efor:: sonnet-medium
+    - oncelik:: P3
+- [ ] **14** Claude tarafı ve görünürlük [id:: mot-bey-14] [dependsOn:: mot-bey-12] ^mot-bey-14
+  - kaynak:: [[F-0084 Vekil sorular kişi yerine cevaplanır]]
+  - efor:: sonnet-medium
+  - [ ] **14a** Skill, ajan ve küresel kural [id:: mot-bey-14a] ^mot-bey-14a
+    - kaynak:: [[F-0084 Vekil sorular kişi yerine cevaplanır]]
+    - dosyalar:: skills/, commands/, agents/
+    - efor:: sonnet-medium
+    - oncelik:: P3
+  - [ ] **14b** Senin yerine verdiğim kararlar [id:: mot-bey-14b] [dependsOn:: mot-bey-14a] ^mot-bey-14b
+    - kaynak:: [[F-0084 Vekil sorular kişi yerine cevaplanır]]
+    - dosyalar:: motor/yolharitasi/devir.py, motor/yolharitasi/yapilanlar.py, tests/test_devir.py
+    - efor:: sonnet-medium
+    - oncelik:: P3
+- [ ] **15** Vekil kararını çağıranlar doğru anlatsın ve uygulasın [id:: mot-bey-15] ^mot-bey-15
+  - efor:: sonnet-medium
+  - dosyalar:: motor/yolharitasi/hat.py,motor/yolharitasi/hat_plan.py,tests/test_hat_vekil.py
+  - sade:: Vekil cevabı kişi cevabı gibi görünmesin, onay adımları onunla ilerlesin.
+  - kuyruk:: sonra
+  - bulundu:: mot-bey-12b
+  - oncelik:: P3

@@ -14,6 +14,7 @@ from typing import Any
 from .hata import YhHata
 
 AYAR_ADI = ".yolharitasi.toml"
+KISI_AYAR_ADI = "kisi.toml"  # kişi düzeyi: `~/.yolharitasi/kisi.toml` (F-0084)
 SABLON_KOKU = Path(__file__).resolve().parent.parent.parent / "sablonlar"
 
 # Model ve efor kademeleri (K-0175): ayar yoksa bunlar geçer. Sıra ucuzdan pahalıya; tekrar denemede bir sonrakine çıkılır.
@@ -141,6 +142,7 @@ class Ayar:
     profil: str = ""  # `[kurallar] profil`: boş ya da `tam_otonom`
     salt_okuma: bool = False  # okuma komutları durum / önbellek / imleç yazmaz (başka proje, YH_SALT_OKUMA)
     is_agaci: Path | None = None  # MOT-KOS-70b: `.yh-yuva` işaretli iş ağacı kökü; doğruysa `kok` ana kök (kasa) olur
+    vekil: bool = False  # kişi düzeyi vekil açık ve proje kapatmamış (MOT-BEY-12a)
 
     @property
     def kod_kok(self) -> Path:
@@ -293,6 +295,30 @@ def eko_oku(kok: Path) -> EkoAyar:
     )
 
 
+def _vekil_acik(ham: dict[str, Any], dosya: str) -> bool | None:
+    """`[vekil] acik`: yazılmamışsa None; true / false dışında değer hata."""
+    bolum = ham.get("vekil", {})
+    if not isinstance(bolum, dict):
+        raise YhHata(f"{dosya}: [vekil] tablo olmalı")
+    deger = bolum.get("acik")
+    if deger is None or isinstance(deger, bool):
+        return deger
+    raise YhHata(f"{dosya}: [vekil] acik true ya da false olmalı")
+
+
+def kisi_vekil() -> bool:
+    """Kişi düzeyi `kisi.toml` `[vekil] acik`; dosya yoksa kapalı. `YH_EV` (testler) kullanıcı dizininin yerine geçer."""
+    ev = os.environ.get("YH_EV")
+    yol = (Path(ev) if ev else Path.home() / ".yolharitasi") / KISI_AYAR_ADI
+    try:
+        ham = tomllib.loads(yol.read_text(encoding="utf-8-sig"))  # utf-8-sig: Not Defteri BOM yazabilir
+    except FileNotFoundError:
+        return False
+    except (OSError, ValueError) as e:
+        raise YhHata(f"{yol} okunamadı: {e}") from e
+    return _vekil_acik(ham, str(yol)) is True
+
+
 def yukle(kok: Path | None = None) -> Ayar:
     if kok is None:
         ortam = os.environ.get("YH_KOK")
@@ -347,6 +373,10 @@ def yukle(kok: Path | None = None) -> Ayar:
         kisi_gereken = []
         her_zaman_sor = [*TAM_OTONOM_SOR, *(k for k in her_zaman_sor if "commit" in k.lower())]
 
+    # proje yalnız kapatabilir: klonlanan depo, açmamış kişinin yerine cevap verdiremez
+    proje_vekil = _vekil_acik(ham, AYAR_ADI)
+    vekil = not profil and proje_vekil is not False and kisi_vekil()
+
     kasa = kok / str(proje.get("kasa", "."))
     efor = ham.get("efor", sablon.get("efor", {}))
     if not isinstance(efor, dict):
@@ -375,6 +405,7 @@ def yukle(kok: Path | None = None) -> Ayar:
         ham=ham,
         salt_okuma=_salt_okuma(kok, agac),
         is_agaci=agac,
+        vekil=vekil,
     )
 
 

@@ -138,7 +138,7 @@ def karar_yaz(
     kapsam: str = "madde",
     dugum: str = "",
     konu: str = "",
-    kaynak: str = "kisi",
+    kaynak: str = "kisi",  # kisi | operator (otonom profil / kapsam) | vekil (MOT-BEY-12b) | kod
     secenekler: list[str] | None = None,
     gerekce: str = "",
     imza: str = "",

@@ -18,7 +18,7 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
-from . import beyin, cizim, devir, git, kalip, komutlar, makine, olay, toplama
+from . import arac_envanter, beyin, cizim, devir, git, kalip, komutlar, makine, olay, toplama
 from .ayar import Ayar
 from .bicim import BITMIS, Madde
 from .bilgi import kararlar as bilgi_kararlar
@@ -683,13 +683,26 @@ def serit(ayar: Ayar, h: Harita, surucu: dict[str, Any], kap: dict[str, str] | N
 
 
 def _ekip(ayar: Ayar) -> dict[str, Any]:
-    """Ekip kipi (K-0323): bu makine ve eşleri (nabız önbelleğinden, ağa çıkmaz). Kip kapalıysa boş."""
+    """Ekip kipi (K-0323): bu makine (anlık ölçüm, uzakla commit farkı) ve eşleri (nabız önbelleğinden, ağa çıkmaz).
+    Kip kapalıysa boş."""
     from . import ekip, ekip_kos, ekip_uzak
 
     r = ekip_kos.rol(ayar.kok)
     if not r:
         return {}
-    return {"rol": r, "makine": ekip.makine_adi(ayar.kok), "esler": list(ekip_uzak.esler(ayar.kok, ayar.harita).values())}
+    return {
+        "rol": r, "makine": ekip.makine_adi(ayar.kok), "esler": list(ekip_uzak.esler(ayar.kok, ayar.harita).values()),
+        "olcum": olcum_al(), **_uzak_fark(ayar),
+    }
+
+
+def _uzak_fark(ayar: Ayar) -> dict[str, int | None]:
+    """Uzak dalla commit farkı (son `fetch`e göre; ağa çıkmaz, uzak dal yoksa None)."""
+    fark = (git._git(ayar.kok, "rev-list", "--left-right", "--count", "@{upstream}...HEAD") or "").split()
+    return {
+        "geride": int(fark[0]) if len(fark) == 2 else None,
+        "ileride": int(fark[1]) if len(fark) == 2 else None,
+    }
 
 
 def _is_makineleri(ayar: Ayar) -> list[str]:
@@ -864,6 +877,48 @@ def motorlar(ayar: Ayar) -> list[dict[str, Any]]:
     return ozet
 
 
+def araclar(ayar: Ayar, ev: Path | None = None) -> list[dict[str, str]]:
+    """Skills / MCP / Hooks sekmesi (EKO-KPT-7a): kurulu kalemler. Kanca komutu yazılmaz (gizli değer taşıyabilir),
+    yalnız olay adı; dosya yolu yalnız depo içindeyse verilir. `ev`: kullanıcı ev dizini (boşsa gerçek ev)."""
+    sonuc = []
+    for k in arac_envanter.envanter(ayar.kok, ev):
+        yol = k.kaynak.relative_to(ayar.kok).as_posix() if k.kaynak.is_relative_to(ayar.kok) and k.kapsam == "proje" else ""
+        olay_adi = k.ayrinti.split(":", 1)[0] if k.tur == "kanca" else ""
+        sonuc.append({"tur": k.tur, "ad": k.ad, "kapsam": k.kapsam, "olay": olay_adi, "yol": yol})
+    return sonuc
+
+
+def modeller(ayar: Ayar) -> dict[str, Any]:
+    """Modeller sekmesi: kademeler (ucuzdan pahalıya), görünen model adı, varsayılan ve büyük iş kademesi."""
+    k = ayar.kademe
+    return {
+        "kademeler": [
+            {"kademe": x, "model": k.ad(x.rsplit("-", 1)[0]), "efor": x.rsplit("-", 1)[1]} for x in k.sira
+        ],
+        "varsayilan": k.varsayilan,
+        "buyuk": k.buyuk,
+    }
+
+
+def ayarlar(ayar: Ayar) -> list[dict[str, str]]:
+    """Ayarlar sekmesi: seçilmiş alanlar. Ham ayar dosyası verilmez (adres, anahtar sızmasın)."""
+    def yaz_(x: Any) -> str:
+        return ", ".join(str(i) for i in x) if isinstance(x, list) else str(x or "")
+
+    satirlar = (
+        ("Proje", ayar.ad),
+        ("Otonomi profili", ayar.profil or "olağan"),
+        ("Vekil", "açık" if ayar.vekil else "kapalı"),
+        ("Koşunun aldığı dallar", yaz_(ayar.ham.get("kos", {}).get("yalniz")) or "hepsi"),
+        ("Git sağlayıcı", yaz_(ayar.ham.get("git", {}).get("saglayici")) or "ayarlı değil"),
+        ("Korunan yollar", yaz_(ayar.korunan) or "yok"),
+        ("Her zaman sorulur", yaz_(ayar.her_zaman_sor) or "yok"),
+        ("Kişi gereken dallar", yaz_(ayar.kisi_gereken) or "yok"),
+        ("Bitti komutu zaman aşımı", f"{ayar.zaman_asimi} sn"),
+    )
+    return [{"ad": a, "deger": d} for a, d in satirlar]
+
+
 def _veri(ayar: Ayar, h: Harita, otomatik: bool, kap: dict[str, str] | None = None) -> dict[str, Any]:
     olaylar = olay.oku(ayar.durum_dizini)
     sor = sorunlar(ayar, h, olaylar)
@@ -889,6 +944,9 @@ def _veri(ayar: Ayar, h: Harita, otomatik: bool, kap: dict[str, str] | None = No
         "ayrinti": ayrinti(ayar, h, kar, sor["dersler"]),
         "komutlar": komutlar.komutlar(bool(h.maddeler), int(p["kisiden"].get("sayi") or 0), bool(p["surucu"].get("canli"))),
         "motorlar": motorlar(ayar),
+        "araclar": araclar(ayar),
+        "modeller": modeller(ayar),
+        "ayarlar": ayarlar(ayar),
     }
 
 
@@ -1056,13 +1114,11 @@ def _eko_cikti(ayar: Ayar, h: Harita) -> dict[str, Any]:
 def _eko_git(ayar: Ayar, h: Harita) -> dict[str, Any]:
     """Dal, son commit, commit'lenmemişler, uzakla fark (son `fetch`e göre; ağa çıkmaz, uzak dal yoksa None)."""
     degisen = git.commitlenmemis(ayar.kok)
-    fark = (git._git(ayar.kok, "rev-list", "--left-right", "--count", "@{upstream}...HEAD") or "").split()
     return {
         "dal": git.dal(ayar.kok),
         "son_commit": git.son_commit(ayar.kok),
         "commitlenmemis": {"sayi": len(degisen), "liste": degisen[:EKO_DOSYA_EN_COK]},
-        "geride": int(fark[0]) if len(fark) == 2 else None,
-        "ileride": int(fark[1]) if len(fark) == 2 else None,
+        **_uzak_fark(ayar),
     }
 
 

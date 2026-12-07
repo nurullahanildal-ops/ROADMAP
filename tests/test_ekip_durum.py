@@ -180,6 +180,16 @@ class SurucuBirimTesti(unittest.TestCase):
         self.assertFalse(temiz)
         self.assertIn("<<<<<<< biz", sonuc)
 
+    def test_kutu_ve_bag_ayri_yanda_sayac_cakismaz(self) -> None:
+        """2026-12-08: laptop maddeyi kapattı, masaüstü aynı satıra bağ ekledi; `bulunan::` sayacı iki yanda farklıydı."""
+        ata = "# A\n- [ ] **1** bir [id:: a-1] ^a-1\n  - efor:: s\n"
+        biz = "# A\n- [ ] **1** bir [id:: a-1] [dependsOn:: b-2] ^a-1\n  - efor:: s\n  - bulunan:: 1/1\n"
+        onlar = "# A\n- [x] **1** bir [id:: a-1] ^a-1\n  - efor:: s\n  - kanit:: test 1/1\n  - bulunan:: 0/1\n"
+        self.assertEqual(birlesim_surucu.birlestir(ata, biz, onlar, "not"), (
+            "# A\n- [x] **1** bir [id:: a-1] [dependsOn:: b-2] ^a-1\n  - efor:: s\n  - kanit:: test 1/1\n  - bulunan:: 1/1\n",
+            True,
+        ))
+
     def test_onlarda_yeni_madde_oncul_arkasina(self) -> None:
         ata = "# A\n- [ ] **1** bir ^a-1\n- [ ] **3** uc ^a-3\n"
         biz = "# A\n- [x] **1** bir ^a-1\n- [ ] **3** uc ^a-3\n"

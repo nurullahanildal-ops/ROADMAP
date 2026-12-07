@@ -84,13 +84,13 @@ class MetroAgacTesti(unittest.TestCase):
 class PanelTesti(unittest.TestCase):
     def test_her_bolum_gizlenir_ve_surukenir(self) -> None:
         h = js("yerlesimHtml", VERI, {}, None)
-        for id_ in ("canli", "beklenen", "durum", "sorunlar", "kosusonu", "ilerleme", "yol", "ayrinti", "kararlar", "gece"):
+        for id_ in ("canli", "beklenen", "durum", "sorunlar", "kosusonu", "ilerleme", "yol", "ayrinti", "kararlar", "gece", "grafik", "isler"):
             with self.subTest(id_):
                 self.assertIn(f'data-panel="{id_}" style="width:calc(', h)
                 self.assertIn(f'class="pgizle" data-panel="{id_}"', h)
                 self.assertIn(f'class="panelgoster" data-panel="{id_}" checked', h)
-        self.assertEqual(h.count('<h3 class="ph" draggable="true"'), 10)
-        self.assertEqual(h.count('class="paciklama"'), 10, "her panelin başlık altı açıklaması var")
+        self.assertEqual(h.count('<h3 class="ph" draggable="true"'), 12)
+        self.assertEqual(h.count('class="paciklama"'), 12,"her panelin başlık altı açıklaması var")
         self.assertIn("Düzeni sıfırla", h)
 
     def test_genislik_satiri_doldurur(self) -> None:

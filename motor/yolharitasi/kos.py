@@ -1875,6 +1875,10 @@ def _sonraki(
     if baslat and gozetimsiz and not oturum:  # MOT-KOS-127: sürücünün işçisinde ağ yok
         _ssh_elle_isaretle(ayar)
     suzgec.olumsuz_cevap_uygula(ayar)  # MOT-KOS-40: son kişi cevabı olumsuzsa eski onayla alınmaz, yeniden sorulur
+    if baslat:  # MOT-BEY-13: bekleyen kritik olmayan sorular her seçimde, modelsiz cevaplanır
+        from . import vekil
+
+        vekil.surucu_gecisi(ayar)
     askiya_al(ayar)  # MOT-KOS-35a: sohbet koşusu da kişi kapısında durmaz; `gozetimsiz` yalnız eski imza
 
     suzgec.onden_uygula(ayar)  # MOT-KOS-34b: ön cevaplı kişi kapıları süzgeçten CEVAP alır, madde beklemeye düşmez
@@ -3914,12 +3918,17 @@ def bosta_bekle(ayar: Ayar, p: str, uyku: Callable[[float], None], onceki: str |
             alinan = [f"ekip oto al hatası: {type(e).__name__}: {e}"[:200]]
         if alinan:
             olay.yaz(ayar.durum_dizini, "kos_ekip_oto_al", satirlar=alinan[:10])
-        if any("birleşti" in s for s in alinan):
-            return neden
+        if any("birleşti" in s for s in alinan) or ekip_kos.bosta_esitle(ayar):
+            return neden  # yeni iş gelmiş olabilir: beklemeden yeniden seç
     if _surucu_mu(ayar):
         v = canli_oku(ayar)
         v["bekliyor"] = neden
         _canli_kaydet(ayar, v, time.time())
+        from . import yuva
+
+        with yuva.asama(ayar, "bosta"):  # panel "ajan arası" değil "boşta" göstersin
+            uyku(EKIP_BEKLE_SN)
+        return neden
     uyku(EKIP_BEKLE_SN)
     return neden
 
@@ -3940,6 +3949,31 @@ def tazele_cagir(ayar: Ayar, tazele: Callable[[Ayar], object]) -> None:
     except Exception as e:  # noqa: BLE001
         with contextlib.suppress(OSError):
             olay.yaz(ayar.durum_dizini, "kurulum_tazele_hata", hata=f"{type(e).__name__}: {e}"[:300])
+
+
+def _limit_uyku(ayar: Ayar, sn: float, uyku: Callable[[float], None], saat: Callable[[], float]) -> bool:
+    """Limit bekleyişi. Ekip kipinde parça parça: arada öbür makinenin dalları alınır, bekleyen sorular modelsiz
+    cevaplanır, kişinin Durdur'u görülür (2026-12-08: masaüstü limitte saatlerce sağır kaldı). Ekip yoksa tek uyku.
+    Döner: süre doldu mu (False = kişi durdurdu)."""
+    from . import ekip_kos, olay, vekil
+
+    if not ekip_kos.rol(ayar.kok):
+        uyku(sn)
+        return True
+    bitis, isaret = saat() + sn, dur_isareti(ayar)
+    while sn > 0 and saat() < bitis:
+        if isaret.exists() and _kisi_isareti(isaret):
+            return False
+        vekil.surucu_gecisi(ayar)
+        try:
+            alinan = ekip_kos.oto_al(ayar)
+        except Exception as e:  # noqa: BLE001  oto al hatası bekleyişi bozmaz
+            alinan = [f"ekip oto al hatası: {type(e).__name__}: {e}"[:200]]
+        if alinan:
+            olay.yaz(ayar.durum_dizini, "kos_ekip_oto_al", satirlar=alinan[:10])
+        uyku(min(sn, EKIP_BEKLE_SN))
+        sn -= EKIP_BEKLE_SN
+    return True
 
 
 def _limit_bekle(ayar: Ayar, dolu: tuple[str, float | None], uyku: Callable[[float], None], saat: Callable[[], float]) -> None:
@@ -3966,7 +4000,8 @@ def _limit_bekle(ayar: Ayar, dolu: tuple[str, float | None], uyku: Callable[[flo
     from . import yuva
 
     with yuva.asama(ayar, "limit", saat, bitis=sifirla):  # MOT-HRT-48b
-        uyku(max(0.0, (sifirla or 0) - saat()) + 5)
+        if not _limit_uyku(ayar, max(0.0, (sifirla or 0) - saat()) + 5, uyku, saat):
+            return  # kişi durdurdu: limit dolu kalır, sürücü döngüsü dur isteğini görür
     limit_yaz(ayar, {ad: {"utilization": 0.0, "resetsAt": None}}, saat(), et_bekle)
     if et_bekle != su:
         _hesap_gec(ayar, su, et_bekle, next(d for d, et in sira if et == et_bekle), ad)

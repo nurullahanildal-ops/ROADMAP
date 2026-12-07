@@ -5,6 +5,9 @@ import shutil
 import subprocess
 import unittest
 from pathlib import Path
+from unittest import mock
+
+from yolharitasi import ekip, ekip_kos, ekip_uzak, haritaveri
 
 KOKPIT = Path(__file__).resolve().parents[1] / "harita" / "kokpit.js"
 
@@ -44,6 +47,19 @@ class MakinelerPaneli(unittest.TestCase):
             self.assertIn(parca, h)
         self.assertNotIn("Bağlantı yok", h)
 
+    def test_bu_makine_olcumu_ve_commit_farki(self) -> None:
+        veri = json.loads(json.dumps(VERI))
+        veri["serit"]["ekip"].update(
+            ileride=3, geride=0, olcum={"cpu_yuzde": 55, "ram": None, "gpu": []},
+        )
+        h = self.js("k.makinelerPanel(v,null)", veri)
+        self.assertIn("CPU %55", h)
+        self.assertIn("3 commit ileride, 0 commit geride", h)
+
+    def test_uzak_dal_yoksa_fark_uydurulmaz(self) -> None:
+        h = self.js("k.makinelerPanel(v,null)", VERI)
+        self.assertIn("uzakla commit farkı: ölçüm yok", h)
+
     def test_baglanti_yoksa_son_bilinen_durum(self) -> None:
         veri = json.loads(json.dumps(VERI))
         veri["serit"]["ekip"]["esler"][0].update(acik=False, olcum=None)
@@ -51,6 +67,13 @@ class MakinelerPaneli(unittest.TestCase):
         self.assertIn("Bağlantı yok. Son bilinen durum (", h)
         self.assertIn("AAA-1", h)
         self.assertIn("CPU / GPU / RAM: ölçüm yok", h)
+
+    def test_bosta_duran_kosu_calisiyor_gorunmez(self) -> None:
+        veri = json.loads(json.dumps(VERI))
+        veri["serit"]["ekip"]["esler"][0].update(acik=True, kosu=True, madde="", bekliyor="limit")
+        self.assertIn("Koşu açık, boşta: limit", self.js("k.makinelerPanel(v,null)", veri))
+        canli = "{canli:true,surucu:true,ajanlar:[],asama:{ad:'bosta',metin:'cevap bekliyor'}}"
+        self.assertIn("Koşu açık, boşta: cevap bekliyor", self.js(f"k.makinelerPanel(v,{canli})", veri))
 
     def test_bu_makinenin_ajanlari(self) -> None:
         canli = "{canli:true,kod:'BBB-2',adim:3,ajanlar:[{kod:'BBB-2',model:'sonnet'}]}"
@@ -61,6 +84,25 @@ class MakinelerPaneli(unittest.TestCase):
         self.assertIn('data-panel="makineler"', self.js("k.yerlesimHtml(v,{},null)", VERI))
         tek = {**VERI, "serit": {"dal": "main"}}
         self.assertNotIn('class="kutu panel p-makineler', self.js("k.yerlesimHtml(v,{},null)", tek))
+
+
+class EkipVerisi(unittest.TestCase):
+    def veri(self, git_cikti: str | None) -> dict:
+        olcum = {"cpu_yuzde": 7, "ram": None, "gpu": []}
+        with mock.patch.object(ekip_kos, "rol", return_value="ana"), \
+                mock.patch.object(ekip, "makine_adi", return_value="ana"), \
+                mock.patch.object(ekip_uzak, "esler", return_value={}), \
+                mock.patch.object(haritaveri, "olcum_al", return_value=olcum), \
+                mock.patch.object(haritaveri.git, "_git", return_value=git_cikti):
+            return haritaveri._ekip(mock.Mock())
+
+    def test_olcum_ve_fark(self) -> None:
+        v = self.veri("2\t5\n")
+        self.assertEqual((v["olcum"]["cpu_yuzde"], v["geride"], v["ileride"]), (7, 2, 5))
+
+    def test_uzak_dal_yok(self) -> None:
+        v = self.veri(None)
+        self.assertEqual((v["geride"], v["ileride"]), (None, None))
 
 
 if __name__ == "__main__":
