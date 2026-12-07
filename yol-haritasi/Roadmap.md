@@ -3,15 +3,15 @@
 Kod üretir; asıl kaynak alan notları. Kişinin notu bloğun dışına.
 
 <!-- yh:roadmap -->
-**%96 bitti** (1024 / 1056) · FAZ %97 · bitiş ~2 gün
+**%97 bitti** (1025 / 1056) · FAZ %97 · bitiş ~6 gün
 
 **Kilometre taşları:** ~~FAZ 0 Keşif ve ana plan~~ · FAZ 1 Ortak Git altyapısı %97 · FAZ 2 Laptop katılım kapısı %33 · FAZ 3 Ortak sözleşmeler ve çekirdek %0 · FAZ 4 Ortak beyin ve beceriler %0 · FAZ 5 Bilgi indeksi ve token %0 · FAZ 6 C diski ve fiziksel düzen %0 · FAZ 7 Profesyonel kokpit %21 · FAZ 8 VAREZ tam entegrasyon %0 · FAZ 9 Ortak doğrulama ve teslim %0 · v0.1 Özel yetenek reposu %88 · v1.0 Açık sürüm %75
 
-▶ **Şimdi:** [[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-2a|EKO-KTL-2a Kurulum ve klon]] · Ekosistem › FAZ 2 Laptop katılım kapısı › 2 › 2a
-**Sıradaki:** 2. [[Plan yürütücü 23 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-119c|MOT-KOS-119c]] · 3. [[FAZ 1 Ortak Git altyapısı 2 — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-10|EKO-GIT-10]] · 4. [[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-2b|EKO-KTL-2b]]
+▶ **Şimdi:** [[Plan yürütücü 23 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-119c|MOT-KOS-119c Gerçek laptopta tek uzak tam takım denemesi (ana oturum, ssh)]] · Motor › Plan yürütücü (23. parça) › 119 › 119c
+**Sıradaki:** 2. [[FAZ 7 Profesyonel kokpit — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-2a|EKO-KPT-2a]] · 3. [[FAZ 7 Profesyonel kokpit — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-2b|EKO-KPT-2b]] · 4. [[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-2a|EKO-KTL-2a]]
 **Bekleyen sorular (3):** [[Plan yürütücü 25 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-128f|MOT-KOS-128f]] · [[Plan yürütücü 25 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-129|MOT-KOS-129]] · [[Plan yürütücü 25 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-130|MOT-KOS-130]]
 **Açık sorunlar (2):** [[S-0088 yh kos teşhis (bağımlılık) MOT-KOS-119 kodu kendi|S-0088]] · [[S-0111 yh kos teşhis (dış) Düzeltme (CI süre sınırı 30'da|S-0111]]
-**Bitiş:** en iyi ~1 gün · olası ~2 gün · kötü ~2 gün · güven orta (999 bitti kaydı, 14 gün)
+**Bitiş:** en iyi ~4 gün · olası ~6 gün · kötü ~1 hafta · güven orta (40 bitti kaydı, 14 gün)
 
 ```mermaid
 flowchart TD
@@ -68,7 +68,7 @@ flowchart TD
 - ~~[[FAZ 0 Keşif ve ana plan 3 — C diski ve projeler yalnız metadata ile envanterlenir|FAZ 0 Keşif ve ana plan (3. parça)]]~~
 - ~~[[FAZ 1 Ortak Git altyapısı — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü|FAZ 1 Ortak Git altyapısı]]~~
 - -- **[[FAZ 1 Ortak Git altyapısı 2 — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü|FAZ 1 Ortak Git altyapısı (2. parça)]]**
-  - ★ [[FAZ 1 Ortak Git altyapısı 2 — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-10|10 Gitea Actions runner: CI yerelde koşsun]] · sıra 3
+  - [[FAZ 1 Ortak Git altyapısı 2 — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-10|10 Gitea Actions runner: CI yerelde koşsun]] · sıra 19
   - ~~[[FAZ 1 Ortak Git altyapısı 2 — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-12|12 Gitea PR işlemleri sağlayıcı adaptörüne taşınır]]~~
   - ~~[[FAZ 1 Ortak Git altyapısı 2 — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-13|13 Gerçek Gitea'da ref yarışı ve PR denemesi]]~~
   - ~~[[FAZ 1 Ortak Git altyapısı 2 — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-14|14 Ekip PR testleri sağlayıcıya göre güncellenir, ekip_kos geçici adları kalkar]]~~
@@ -80,35 +80,35 @@ flowchart TD
 - ~~[[FAZ 1 Ortak Git altyapısı 4 — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü|FAZ 1 Ortak Git altyapısı (4. parça)]]~~
 - -- **[[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır|FAZ 2 Laptop katılım kapısı]]**
   - ~~[[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-1|1 Laptop hazırlığı]]~~
-  - ★ [[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-2|2 Laptop katılımı]] · sıra 1
-    - ▶ **[[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-2a|2a Kurulum ve klon]]** · sıra 1
-    - ★ [[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-2b|2b İlk bağımsız görev]] · sıra 4
-  - ★ [[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-3|3 Kesin kabul kapısı]] · sıra 7
-    - ★ [[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-3a|3a İki yönlü Git]] · sıra 7
-    - ★ [[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-3b|3b Sahiplik yarışı ve merge]] · sıra 8
-    - ★ [[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-3c|3c `yh eko kapi laptop`]] · sıra 9
-  - ★ [[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-4|4 Paralel başlangıç]] · sıra 15
-    - ★ [[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-4a|4a Paralel devir kartı]] · sıra 15
+  - [[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-2|2 Laptop katılımı]] · sıra 4
+    - [[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-2a|2a Kurulum ve klon]] · sıra 4
+    - [[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-2b|2b İlk bağımsız görev]] · sıra 5
+  - [[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-3|3 Kesin kabul kapısı]] · sıra 6
+    - [[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-3a|3a İki yönlü Git]] · sıra 6
+    - [[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-3b|3b Sahiplik yarışı ve merge]] · sıra 7
+    - [[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-3c|3c `yh eko kapi laptop`]] · sıra 8
+  - [[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-4|4 Paralel başlangıç]] · sıra 14
+    - [[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-4a|4a Paralel devir kartı]] · sıra 14
   - ~~[[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-5|5 Ortak depoyu Gitea'da aç ve aktar (varez/yol-haritasi)]]~~
 - **[[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör|FAZ 3 Ortak sözleşmeler ve çekirdek]]**
-  - ★ [[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-1|1 Katalog çekirdeği]] · sıra —
-    - ★ [[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-1a|1a Sürümlü şema]] · sıra —
-    - ★ [[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-1b|1b Proje kaydı]] · sıra —
-    - ★ [[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-1c|1c Makine kaydı]] · sıra —
-    - ★ [[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-1d|1d Modül yalıtımı]] · sıra —
-  - ★ [[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-2|2 Grafik veri modeli]] · sıra —
-    - ★ [[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-2a|2a Düğüm ve kenar]] · sıra —
-    - ★ [[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-2b|2b Etki sorgusu]] · sıra —
-  - ★ [[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-3|3 Koordinatör sözleşmesi]] · sıra —
-    - ★ [[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-3a|3a Görev dağıtım kuralı]] · sıra —
-    - ★ [[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-3b|3b Proje geçiş kartı]] · sıra —
-  - ★ [[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-4|4 Kokpit modül iskeleti]] · sıra —
-    - ★ [[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-4a|4a extension.js bölünür]] · sıra —
-    - ★ [[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-4b|4b Panel kayıt defteri]] · sıra —
-    - ★ [[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-4c|4c 12 sekme kabuğu]] · sıra —
-    - ★ [[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-4d|4d Veri sözleşmesi]] · sıra —
-  - ★ [[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-5|5 Windows uyumluluk]] · sıra —
-    - ★ [[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-5a|5a Yol testleri]] · sıra —
+  - [[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-1|1 Katalog çekirdeği]] · sıra —
+    - [[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-1a|1a Sürümlü şema]] · sıra —
+    - [[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-1b|1b Proje kaydı]] · sıra —
+    - [[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-1c|1c Makine kaydı]] · sıra —
+    - [[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-1d|1d Modül yalıtımı]] · sıra —
+  - [[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-2|2 Grafik veri modeli]] · sıra —
+    - [[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-2a|2a Düğüm ve kenar]] · sıra —
+    - [[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-2b|2b Etki sorgusu]] · sıra —
+  - [[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-3|3 Koordinatör sözleşmesi]] · sıra —
+    - [[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-3a|3a Görev dağıtım kuralı]] · sıra —
+    - [[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-3b|3b Proje geçiş kartı]] · sıra —
+  - [[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-4|4 Kokpit modül iskeleti]] · sıra —
+    - [[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-4a|4a extension.js bölünür]] · sıra —
+    - [[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-4b|4b Panel kayıt defteri]] · sıra —
+    - [[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-4c|4c 12 sekme kabuğu]] · sıra —
+    - [[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-4d|4d Veri sözleşmesi]] · sıra —
+  - [[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-5|5 Windows uyumluluk]] · sıra —
+    - [[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-5a|5a Yol testleri]] · sıra —
   - [[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-6|6 Harita ROADMAP'te: kod kökü ile harita kökü ayrılır]] · sıra —
     - [[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-6a|6a Ayar ayrımı]] · sıra —
     - [[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-6b|6b Kök varsayımı kalkar]] · sıra —
@@ -120,101 +120,101 @@ flowchart TD
     - [[FAZ 3 Ortak sözleşmeler ve çekirdek 2 — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-7c|7c Eski düzen uyarısı]] · sıra —
 - **[[FAZ 3 Ortak sözleşmeler ve çekirdek 2 — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör|FAZ 3 Ortak sözleşmeler ve çekirdek (2. parça)]]**
 - **[[FAZ 4 Ortak beyin ve beceriler — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri|FAZ 4 Ortak beyin ve beceriler]]**
-  - ★ [[FAZ 4 Ortak beyin ve beceriler — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-1|1 Beyin modeli]] · sıra —
-    - ★ [[FAZ 4 Ortak beyin ve beceriler — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-1a|1a Genel beyin]] · sıra —
-    - ★ [[FAZ 4 Ortak beyin ve beceriler — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-1b|1b Proje beyni şablonu ve denetim]] · sıra —
-    - ★ [[FAZ 4 Ortak beyin ve beceriler — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-1c|1c Proje beyinlerini güncelle]] · sıra —
-  - ★ [[FAZ 4 Ortak beyin ve beceriler — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-2|2 Skills / MCP / Hooks kataloğu]] · sıra —
-    - ★ [[FAZ 4 Ortak beyin ve beceriler — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-2a|2a Envanter]] · sıra —
-    - ★ [[FAZ 4 Ortak beyin ve beceriler — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-2b|2b Yineleme]] · sıra —
-    - ★ [[FAZ 4 Ortak beyin ve beceriler — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-2c|2c Ajan → beceri eşlemesi]] · sıra —
-  - ★ [[FAZ 4 Ortak beyin ve beceriler — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-3|3 Hafıza ve ders kapsamı]] · sıra —
-    - ★ [[FAZ 4 Ortak beyin ve beceriler — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-3a|3a Kapsam genişler]] · sıra —
-  - ★ [[FAZ 4 Ortak beyin ve beceriler — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-4|4 Hooks merkezi]] · sıra —
-    - ★ [[FAZ 4 Ortak beyin ve beceriler — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-4a|4a Olay-hook eşlemesi]] · sıra —
+  - [[FAZ 4 Ortak beyin ve beceriler — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-1|1 Beyin modeli]] · sıra —
+    - [[FAZ 4 Ortak beyin ve beceriler — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-1a|1a Genel beyin]] · sıra —
+    - [[FAZ 4 Ortak beyin ve beceriler — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-1b|1b Proje beyni şablonu ve denetim]] · sıra —
+    - [[FAZ 4 Ortak beyin ve beceriler — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-1c|1c Proje beyinlerini güncelle]] · sıra —
+  - [[FAZ 4 Ortak beyin ve beceriler — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-2|2 Skills / MCP / Hooks kataloğu]] · sıra —
+    - [[FAZ 4 Ortak beyin ve beceriler — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-2a|2a Envanter]] · sıra —
+    - [[FAZ 4 Ortak beyin ve beceriler — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-2b|2b Yineleme]] · sıra —
+    - [[FAZ 4 Ortak beyin ve beceriler — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-2c|2c Ajan → beceri eşlemesi]] · sıra —
+  - [[FAZ 4 Ortak beyin ve beceriler — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-3|3 Hafıza ve ders kapsamı]] · sıra —
+    - [[FAZ 4 Ortak beyin ve beceriler — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-3a|3a Kapsam genişler]] · sıra —
+  - [[FAZ 4 Ortak beyin ve beceriler — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-4|4 Hooks merkezi]] · sıra —
+    - [[FAZ 4 Ortak beyin ve beceriler — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-4a|4a Olay-hook eşlemesi]] · sıra —
 - **[[FAZ 5 Bilgi indeksi ve token — Değişim algılayan katmanlı indeks, hata bağlamı, okuma ölçümü|FAZ 5 Bilgi indeksi ve token]]**
-  - ★ [[FAZ 5 Bilgi indeksi ve token — Değişim algılayan katmanlı indeks, hata bağlamı, okuma ölçümü#^eko-idx-1|1 Taban ölçüm]] · sıra —
-    - ★ [[FAZ 5 Bilgi indeksi ve token — Değişim algılayan katmanlı indeks, hata bağlamı, okuma ölçümü#^eko-idx-1a|1a Okuma ölçümü]] · sıra —
-    - ★ [[FAZ 5 Bilgi indeksi ve token — Değişim algılayan katmanlı indeks, hata bağlamı, okuma ölçümü#^eko-idx-1b|1b Taban]] · sıra —
-  - ★ [[FAZ 5 Bilgi indeksi ve token — Değişim algılayan katmanlı indeks, hata bağlamı, okuma ölçümü#^eko-idx-2|2 Metadata / hash indeksi]] · sıra —
-    - ★ [[FAZ 5 Bilgi indeksi ve token — Değişim algılayan katmanlı indeks, hata bağlamı, okuma ölçümü#^eko-idx-2a|2a İlk indeks]] · sıra —
-    - ★ [[FAZ 5 Bilgi indeksi ve token — Değişim algılayan katmanlı indeks, hata bağlamı, okuma ölçümü#^eko-idx-2b|2b Artımlı]] · sıra —
-    - ★ [[FAZ 5 Bilgi indeksi ve token — Değişim algılayan katmanlı indeks, hata bağlamı, okuma ölçümü#^eko-idx-2c|2c Modül ve import haritası]] · sıra —
-    - ★ [[FAZ 5 Bilgi indeksi ve token — Değişim algılayan katmanlı indeks, hata bağlamı, okuma ölçümü#^eko-idx-2d|2d Sembol indeksi]] · sıra —
-  - ★ [[FAZ 5 Bilgi indeksi ve token — Değişim algılayan katmanlı indeks, hata bağlamı, okuma ölçümü#^eko-idx-3|3 Katmanlı bağlam]] · sıra —
-    - ★ [[FAZ 5 Bilgi indeksi ve token — Değişim algılayan katmanlı indeks, hata bağlamı, okuma ölçümü#^eko-idx-3a|3a 0–4 katman]] · sıra —
-    - ★ [[FAZ 5 Bilgi indeksi ve token — Değişim algılayan katmanlı indeks, hata bağlamı, okuma ölçümü#^eko-idx-3b|3b Hata bağlamı]] · sıra —
-  - ★ [[FAZ 5 Bilgi indeksi ve token — Değişim algılayan katmanlı indeks, hata bağlamı, okuma ölçümü#^eko-idx-4|4 Büyük ağaç ve uç durum testleri]] · sıra —
-    - ★ [[FAZ 5 Bilgi indeksi ve token — Değişim algılayan katmanlı indeks, hata bağlamı, okuma ölçümü#^eko-idx-4a|4a 100k dosya]] · sıra —
-  - ★ [[FAZ 5 Bilgi indeksi ve token — Değişim algılayan katmanlı indeks, hata bağlamı, okuma ölçümü#^eko-idx-5|5 Tasarruf karşılaştırması]] · sıra —
-    - ★ [[FAZ 5 Bilgi indeksi ve token — Değişim algılayan katmanlı indeks, hata bağlamı, okuma ölçümü#^eko-idx-5a|5a Gerçek karşılaştırma]] · sıra —
+  - [[FAZ 5 Bilgi indeksi ve token — Değişim algılayan katmanlı indeks, hata bağlamı, okuma ölçümü#^eko-idx-1|1 Taban ölçüm]] · sıra —
+    - [[FAZ 5 Bilgi indeksi ve token — Değişim algılayan katmanlı indeks, hata bağlamı, okuma ölçümü#^eko-idx-1a|1a Okuma ölçümü]] · sıra —
+    - [[FAZ 5 Bilgi indeksi ve token — Değişim algılayan katmanlı indeks, hata bağlamı, okuma ölçümü#^eko-idx-1b|1b Taban]] · sıra —
+  - [[FAZ 5 Bilgi indeksi ve token — Değişim algılayan katmanlı indeks, hata bağlamı, okuma ölçümü#^eko-idx-2|2 Metadata / hash indeksi]] · sıra —
+    - [[FAZ 5 Bilgi indeksi ve token — Değişim algılayan katmanlı indeks, hata bağlamı, okuma ölçümü#^eko-idx-2a|2a İlk indeks]] · sıra —
+    - [[FAZ 5 Bilgi indeksi ve token — Değişim algılayan katmanlı indeks, hata bağlamı, okuma ölçümü#^eko-idx-2b|2b Artımlı]] · sıra —
+    - [[FAZ 5 Bilgi indeksi ve token — Değişim algılayan katmanlı indeks, hata bağlamı, okuma ölçümü#^eko-idx-2c|2c Modül ve import haritası]] · sıra —
+    - [[FAZ 5 Bilgi indeksi ve token — Değişim algılayan katmanlı indeks, hata bağlamı, okuma ölçümü#^eko-idx-2d|2d Sembol indeksi]] · sıra —
+  - [[FAZ 5 Bilgi indeksi ve token — Değişim algılayan katmanlı indeks, hata bağlamı, okuma ölçümü#^eko-idx-3|3 Katmanlı bağlam]] · sıra —
+    - [[FAZ 5 Bilgi indeksi ve token — Değişim algılayan katmanlı indeks, hata bağlamı, okuma ölçümü#^eko-idx-3a|3a 0–4 katman]] · sıra —
+    - [[FAZ 5 Bilgi indeksi ve token — Değişim algılayan katmanlı indeks, hata bağlamı, okuma ölçümü#^eko-idx-3b|3b Hata bağlamı]] · sıra —
+  - [[FAZ 5 Bilgi indeksi ve token — Değişim algılayan katmanlı indeks, hata bağlamı, okuma ölçümü#^eko-idx-4|4 Büyük ağaç ve uç durum testleri]] · sıra —
+    - [[FAZ 5 Bilgi indeksi ve token — Değişim algılayan katmanlı indeks, hata bağlamı, okuma ölçümü#^eko-idx-4a|4a 100k dosya]] · sıra —
+  - [[FAZ 5 Bilgi indeksi ve token — Değişim algılayan katmanlı indeks, hata bağlamı, okuma ölçümü#^eko-idx-5|5 Tasarruf karşılaştırması]] · sıra —
+    - [[FAZ 5 Bilgi indeksi ve token — Değişim algılayan katmanlı indeks, hata bağlamı, okuma ölçümü#^eko-idx-5a|5a Gerçek karşılaştırma]] · sıra —
 - **[[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir|FAZ 6 C diski ve fiziksel düzen]]**
-  - ★ [[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-1|1 Manifest motoru]] · sıra —
-    - ★ [[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-1a|1a Manifest]] · sıra —
-    - ★ [[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-1b|1b Doğrula-kopyala-karşılaştır]] · sıra —
-    - ★ [[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-1c|1c Junction / symlink kapısı]] · sıra —
-  - ★ [[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-2|2 Çalışma merkezi iskeleti]] · sıra —
-    - ★ [[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-2a|2a C:\VAREZ-SIRKET\]] · sıra —
-  - ★ [[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-3|3 Onaylı taşıma dalgaları]] · sıra —
-    - ★ [[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-3a|3a Mutlak yol etkisi]] · sıra —
-    - ★ [[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-3b|3b Dalga 1 küçük depolar]] · sıra —
-    - ★ [[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-3c|3c Dalga 2 Varez Şirket → 01-VAREZ-MOTORU]] · sıra —
-    - ★ [[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-3d|3d Dalga 3 ROADMAP → 00-YOL-HARITASI\ROADMAP]] · sıra —
-    - ★ [[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-3e|3e Ortak varlıklar ve referanslar]] · sıra —
-  - ★ [[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-4|4 Eski kaynak]] · sıra —
-    - ★ [[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-4a|4a Onaylı temizlik listesi]] · sıra —
+  - [[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-1|1 Manifest motoru]] · sıra —
+    - [[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-1a|1a Manifest]] · sıra —
+    - [[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-1b|1b Doğrula-kopyala-karşılaştır]] · sıra —
+    - [[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-1c|1c Junction / symlink kapısı]] · sıra —
+  - [[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-2|2 Çalışma merkezi iskeleti]] · sıra —
+    - [[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-2a|2a C:\VAREZ-SIRKET\]] · sıra —
+  - [[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-3|3 Onaylı taşıma dalgaları]] · sıra —
+    - [[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-3a|3a Mutlak yol etkisi]] · sıra —
+    - [[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-3b|3b Dalga 1 küçük depolar]] · sıra —
+    - [[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-3c|3c Dalga 2 Varez Şirket → 01-VAREZ-MOTORU]] · sıra —
+    - [[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-3d|3d Dalga 3 ROADMAP → 00-YOL-HARITASI\ROADMAP]] · sıra —
+    - [[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-3e|3e Ortak varlıklar ve referanslar]] · sıra —
+  - [[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-4|4 Eski kaynak]] · sıra —
+    - [[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-4a|4a Onaylı temizlik listesi]] · sıra —
   - [[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-5|5 Harita geçişi]] · sıra —
     - [[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-5a|5a Geçiş planı]] · sıra —
     - [[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-5b|5b Onaylı geçiş]] · sıra —
 - -- **[[FAZ 7 Profesyonel kokpit — 12 sekmeli, panel yerleşimli, iki makineyi gösteren|FAZ 7 Profesyonel kokpit]]**
   - ~~[[FAZ 7 Profesyonel kokpit — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-1|1 Gömülü kütüphaneler]]~~
-  - ★ [[FAZ 7 Profesyonel kokpit — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-2|2 Panel yerleşimi]] · sıra 5
-    - ★ [[FAZ 7 Profesyonel kokpit — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-2a|2a dockview yerleşimi]] · sıra 5
-    - ★ [[FAZ 7 Profesyonel kokpit — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-2b|2b Göç testi]] · sıra 6
-  - ★ [[FAZ 7 Profesyonel kokpit — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-3|3 Genel Bakış ve Bilgisayarlar]] · sıra 11
-    - ★ [[FAZ 7 Profesyonel kokpit — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-3a|3a İki makine canlı]] · sıra 11
-    - ★ [[FAZ 7 Profesyonel kokpit — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-3b|3b Genel Bakış]] · sıra 16
-  - ★ [[FAZ 7 Profesyonel kokpit — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-4|4 Projeler ve Ekosistem Haritası]] · sıra 12
-    - ★ [[FAZ 7 Profesyonel kokpit — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-4a|4a Proje kartları ve seçici]] · sıra 12
-    - ★ [[FAZ 7 Profesyonel kokpit — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-4b|4b Ekosistem grafiği]] · sıra 17
-  - ★ [[FAZ 7 Profesyonel kokpit — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-5|5 Dosya Merkezi]] · sıra 10
-    - ★ [[FAZ 7 Profesyonel kokpit — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-5a|5a TreeView]] · sıra 10
-    - ★ [[FAZ 7 Profesyonel kokpit — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-5b|5b Eylemler]] · sıra 13
-  - ★ [[FAZ 7 Profesyonel kokpit — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-6|6 Ajanlar ve çıktı kartları]] · sıra 14
-    - ★ [[FAZ 7 Profesyonel kokpit — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-6a|6a Çıktı kartı]] · sıra 14
-    - ★ [[FAZ 7 Profesyonel kokpit — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-6b|6b Kişi işlem kartı]] · sıra 18
-  - ★ [[FAZ 7 Profesyonel kokpit — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-7|7 Kalan sekmeler]] · sıra 19
-    - ★ [[FAZ 7 Profesyonel kokpit — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-7a|7a İş Listesi, Git / Ortak Depolar, Bilgi ve Kararlar, Skills / MCP / Hooks, Modeller, Ayarlar]] · sıra 19
+  - [[FAZ 7 Profesyonel kokpit — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-2|2 Panel yerleşimi]] · sıra 2
+    - [[FAZ 7 Profesyonel kokpit — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-2a|2a dockview yerleşimi]] · sıra 2
+    - [[FAZ 7 Profesyonel kokpit — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-2b|2b Göç testi]] · sıra 3
+  - [[FAZ 7 Profesyonel kokpit — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-3|3 Genel Bakış ve Bilgisayarlar]] · sıra 10
+    - [[FAZ 7 Profesyonel kokpit — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-3a|3a İki makine canlı]] · sıra 10
+    - [[FAZ 7 Profesyonel kokpit — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-3b|3b Genel Bakış]] · sıra 15
+  - [[FAZ 7 Profesyonel kokpit — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-4|4 Projeler ve Ekosistem Haritası]] · sıra 11
+    - [[FAZ 7 Profesyonel kokpit — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-4a|4a Proje kartları ve seçici]] · sıra 11
+    - [[FAZ 7 Profesyonel kokpit — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-4b|4b Ekosistem grafiği]] · sıra 16
+  - [[FAZ 7 Profesyonel kokpit — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-5|5 Dosya Merkezi]] · sıra 9
+    - [[FAZ 7 Profesyonel kokpit — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-5a|5a TreeView]] · sıra 9
+    - [[FAZ 7 Profesyonel kokpit — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-5b|5b Eylemler]] · sıra 12
+  - [[FAZ 7 Profesyonel kokpit — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-6|6 Ajanlar ve çıktı kartları]] · sıra 13
+    - [[FAZ 7 Profesyonel kokpit — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-6a|6a Çıktı kartı]] · sıra 13
+    - [[FAZ 7 Profesyonel kokpit — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-6b|6b Kişi işlem kartı]] · sıra 17
+  - [[FAZ 7 Profesyonel kokpit — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-7|7 Kalan sekmeler]] · sıra 18
+    - [[FAZ 7 Profesyonel kokpit — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-7a|7a İş Listesi, Git / Ortak Depolar, Bilgi ve Kararlar, Skills / MCP / Hooks, Modeller, Ayarlar]] · sıra 18
   - ~~[[FAZ 7 Profesyonel kokpit — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-8|8 Veri uçları]]~~
   - ~~[[FAZ 7 Profesyonel kokpit — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-9|9 Nabza CPU / GPU / RAM ölçümü ekle]]~~
 - **[[FAZ 8 VAREZ tam entegrasyon — Arbiter, model kataloğu, kaynak tabanlı yönlendirme|FAZ 8 VAREZ tam entegrasyon]]**
-  - ★ [[FAZ 8 VAREZ tam entegrasyon — Arbiter, model kataloğu, kaynak tabanlı yönlendirme#^eko-vrz-1|1 VAREZ haritasına devret]] · sıra —
-    - ★ [[FAZ 8 VAREZ tam entegrasyon — Arbiter, model kataloğu, kaynak tabanlı yönlendirme#^eko-vrz-1a|1a Motor fikirleri]] · sıra —
-  - ★ [[FAZ 8 VAREZ tam entegrasyon — Arbiter, model kataloğu, kaynak tabanlı yönlendirme#^eko-vrz-2|2 Kaynak adaptörü]] · sıra —
-    - ★ [[FAZ 8 VAREZ tam entegrasyon — Arbiter, model kataloğu, kaynak tabanlı yönlendirme#^eko-vrz-2a|2a Arbiter okuma]] · sıra —
-  - ★ [[FAZ 8 VAREZ tam entegrasyon — Arbiter, model kataloğu, kaynak tabanlı yönlendirme#^eko-vrz-3|3 Model kataloğu]] · sıra —
-    - ★ [[FAZ 8 VAREZ tam entegrasyon — Arbiter, model kataloğu, kaynak tabanlı yönlendirme#^eko-vrz-3a|3a Tarayıcı]] · sıra —
-    - ★ [[FAZ 8 VAREZ tam entegrasyon — Arbiter, model kataloğu, kaynak tabanlı yönlendirme#^eko-vrz-3b|3b Katalog ve yineleme]] · sıra —
-  - ★ [[FAZ 8 VAREZ tam entegrasyon — Arbiter, model kataloğu, kaynak tabanlı yönlendirme#^eko-vrz-4|4 Kaynak tabanlı yönlendirme]] · sıra —
-    - ★ [[FAZ 8 VAREZ tam entegrasyon — Arbiter, model kataloğu, kaynak tabanlı yönlendirme#^eko-vrz-4a|4a Dağıtım]] · sıra —
-  - ★ [[FAZ 8 VAREZ tam entegrasyon — Arbiter, model kataloğu, kaynak tabanlı yönlendirme#^eko-vrz-5|5 Jarvis köprüsü]] · sıra —
-    - ★ [[FAZ 8 VAREZ tam entegrasyon — Arbiter, model kataloğu, kaynak tabanlı yönlendirme#^eko-vrz-5a|5a Jarvis → yh]] · sıra —
-  - ★ [[FAZ 8 VAREZ tam entegrasyon — Arbiter, model kataloğu, kaynak tabanlı yönlendirme#^eko-vrz-6|6 Çapraz proje sorun yürütme]] · sıra —
-    - ★ [[FAZ 8 VAREZ tam entegrasyon — Arbiter, model kataloğu, kaynak tabanlı yönlendirme#^eko-vrz-6a|6a Tek sorun, bağlı doğrulama]] · sıra —
+  - [[FAZ 8 VAREZ tam entegrasyon — Arbiter, model kataloğu, kaynak tabanlı yönlendirme#^eko-vrz-1|1 VAREZ haritasına devret]] · sıra —
+    - [[FAZ 8 VAREZ tam entegrasyon — Arbiter, model kataloğu, kaynak tabanlı yönlendirme#^eko-vrz-1a|1a Motor fikirleri]] · sıra —
+  - [[FAZ 8 VAREZ tam entegrasyon — Arbiter, model kataloğu, kaynak tabanlı yönlendirme#^eko-vrz-2|2 Kaynak adaptörü]] · sıra —
+    - [[FAZ 8 VAREZ tam entegrasyon — Arbiter, model kataloğu, kaynak tabanlı yönlendirme#^eko-vrz-2a|2a Arbiter okuma]] · sıra —
+  - [[FAZ 8 VAREZ tam entegrasyon — Arbiter, model kataloğu, kaynak tabanlı yönlendirme#^eko-vrz-3|3 Model kataloğu]] · sıra —
+    - [[FAZ 8 VAREZ tam entegrasyon — Arbiter, model kataloğu, kaynak tabanlı yönlendirme#^eko-vrz-3a|3a Tarayıcı]] · sıra —
+    - [[FAZ 8 VAREZ tam entegrasyon — Arbiter, model kataloğu, kaynak tabanlı yönlendirme#^eko-vrz-3b|3b Katalog ve yineleme]] · sıra —
+  - [[FAZ 8 VAREZ tam entegrasyon — Arbiter, model kataloğu, kaynak tabanlı yönlendirme#^eko-vrz-4|4 Kaynak tabanlı yönlendirme]] · sıra —
+    - [[FAZ 8 VAREZ tam entegrasyon — Arbiter, model kataloğu, kaynak tabanlı yönlendirme#^eko-vrz-4a|4a Dağıtım]] · sıra —
+  - [[FAZ 8 VAREZ tam entegrasyon — Arbiter, model kataloğu, kaynak tabanlı yönlendirme#^eko-vrz-5|5 Jarvis köprüsü]] · sıra —
+    - [[FAZ 8 VAREZ tam entegrasyon — Arbiter, model kataloğu, kaynak tabanlı yönlendirme#^eko-vrz-5a|5a Jarvis → yh]] · sıra —
+  - [[FAZ 8 VAREZ tam entegrasyon — Arbiter, model kataloğu, kaynak tabanlı yönlendirme#^eko-vrz-6|6 Çapraz proje sorun yürütme]] · sıra —
+    - [[FAZ 8 VAREZ tam entegrasyon — Arbiter, model kataloğu, kaynak tabanlı yönlendirme#^eko-vrz-6a|6a Tek sorun, bağlı doğrulama]] · sıra —
 - **[[FAZ 9 Ortak doğrulama ve teslim — Bütün kabul koşulları gerçek iki makinede kanıtlanır|FAZ 9 Ortak doğrulama ve teslim]]**
-  - ★ [[FAZ 9 Ortak doğrulama ve teslim — Bütün kabul koşulları gerçek iki makinede kanıtlanır#^eko-dog-1|1 Git ve ekip]] · sıra —
-    - ★ [[FAZ 9 Ortak doğrulama ve teslim — Bütün kabul koşulları gerçek iki makinede kanıtlanır#^eko-dog-1a|1a Gerçek iki makine]] · sıra —
-  - ★ [[FAZ 9 Ortak doğrulama ve teslim — Bütün kabul koşulları gerçek iki makinede kanıtlanır#^eko-dog-2|2 Ekosistem]] · sıra —
-    - ★ [[FAZ 9 Ortak doğrulama ve teslim — Bütün kabul koşulları gerçek iki makinede kanıtlanır#^eko-dog-2a|2a Proje geçişi, hata etkisi, yinelenmezlik, model ve kaynak]] · sıra —
-  - ★ [[FAZ 9 Ortak doğrulama ve teslim — Bütün kabul koşulları gerçek iki makinede kanıtlanır#^eko-dog-3|3 Kokpit gözle]] · sıra —
-    - ★ [[FAZ 9 Ortak doğrulama ve teslim — Bütün kabul koşulları gerçek iki makinede kanıtlanır#^eko-dog-3a|3a Kişi kontrolü]] · sıra —
-  - ★ [[FAZ 9 Ortak doğrulama ve teslim — Bütün kabul koşulları gerçek iki makinede kanıtlanır#^eko-dog-4|4 Bilgi ve token]] · sıra —
-    - ★ [[FAZ 9 Ortak doğrulama ve teslim — Bütün kabul koşulları gerçek iki makinede kanıtlanır#^eko-dog-4a|4a Ölçüm raporu]] · sıra —
-  - ★ [[FAZ 9 Ortak doğrulama ve teslim — Bütün kabul koşulları gerçek iki makinede kanıtlanır#^eko-dog-5|5 Dosya sistemi ve yedek]] · sıra —
-    - ★ [[FAZ 9 Ortak doğrulama ve teslim — Bütün kabul koşulları gerçek iki makinede kanıtlanır#^eko-dog-5a|5a C diski denetimi]] · sıra —
-    - ★ [[FAZ 9 Ortak doğrulama ve teslim — Bütün kabul koşulları gerçek iki makinede kanıtlanır#^eko-dog-5b|5b Yedekten geri yükleme]] · sıra —
-  - ★ [[FAZ 9 Ortak doğrulama ve teslim — Bütün kabul koşulları gerçek iki makinede kanıtlanır#^eko-dog-6|6 Teslim]] · sıra —
-    - ★ [[FAZ 9 Ortak doğrulama ve teslim — Bütün kabul koşulları gerçek iki makinede kanıtlanır#^eko-dog-6a|6a Teslim raporu ve ekleme rehberi]] · sıra —
+  - [[FAZ 9 Ortak doğrulama ve teslim — Bütün kabul koşulları gerçek iki makinede kanıtlanır#^eko-dog-1|1 Git ve ekip]] · sıra —
+    - [[FAZ 9 Ortak doğrulama ve teslim — Bütün kabul koşulları gerçek iki makinede kanıtlanır#^eko-dog-1a|1a Gerçek iki makine]] · sıra —
+  - [[FAZ 9 Ortak doğrulama ve teslim — Bütün kabul koşulları gerçek iki makinede kanıtlanır#^eko-dog-2|2 Ekosistem]] · sıra —
+    - [[FAZ 9 Ortak doğrulama ve teslim — Bütün kabul koşulları gerçek iki makinede kanıtlanır#^eko-dog-2a|2a Proje geçişi, hata etkisi, yinelenmezlik, model ve kaynak]] · sıra —
+  - [[FAZ 9 Ortak doğrulama ve teslim — Bütün kabul koşulları gerçek iki makinede kanıtlanır#^eko-dog-3|3 Kokpit gözle]] · sıra —
+    - [[FAZ 9 Ortak doğrulama ve teslim — Bütün kabul koşulları gerçek iki makinede kanıtlanır#^eko-dog-3a|3a Kişi kontrolü]] · sıra —
+  - [[FAZ 9 Ortak doğrulama ve teslim — Bütün kabul koşulları gerçek iki makinede kanıtlanır#^eko-dog-4|4 Bilgi ve token]] · sıra —
+    - [[FAZ 9 Ortak doğrulama ve teslim — Bütün kabul koşulları gerçek iki makinede kanıtlanır#^eko-dog-4a|4a Ölçüm raporu]] · sıra —
+  - [[FAZ 9 Ortak doğrulama ve teslim — Bütün kabul koşulları gerçek iki makinede kanıtlanır#^eko-dog-5|5 Dosya sistemi ve yedek]] · sıra —
+    - [[FAZ 9 Ortak doğrulama ve teslim — Bütün kabul koşulları gerçek iki makinede kanıtlanır#^eko-dog-5a|5a C diski denetimi]] · sıra —
+    - [[FAZ 9 Ortak doğrulama ve teslim — Bütün kabul koşulları gerçek iki makinede kanıtlanır#^eko-dog-5b|5b Yedekten geri yükleme]] · sıra —
+  - [[FAZ 9 Ortak doğrulama ve teslim — Bütün kabul koşulları gerçek iki makinede kanıtlanır#^eko-dog-6|6 Teslim]] · sıra —
+    - [[FAZ 9 Ortak doğrulama ve teslim — Bütün kabul koşulları gerçek iki makinede kanıtlanır#^eko-dog-6a|6a Teslim raporu ve ekleme rehberi]] · sıra —
 
 ### Motor
 
@@ -256,9 +256,9 @@ flowchart TD
   - ~~[[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-3|3 `yh kos --ekip`]]~~
   - ~~[[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-4|4 `yh ekip al`]]~~
   - ~~[[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-5|5 SSH uzak ajan yuvasını sil; yh uzak ve tam takım uzak kalır]]~~
-  - -- [[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-6|6 Laptop tarifi ve gerçek deneme]] · sıra 21
+  - -- [[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-6|6 Laptop tarifi ve gerçek deneme]] · sıra 20
     - ~~[[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-6a|6a Tarif]]~~
-    - ★ [[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-6b|6b Gerçek deneme]] · sıra 21
+    - [[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-6b|6b Gerçek deneme]] · sıra 20
   - ~~[[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-7|7 yh ekip devral komutu]]~~
   - ~~[[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-8|8 Tam kurulum: yh'nin makinede gerekenleri denetlenir, eksikler onayla kurulur]]~~
   - ~~[[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-9|9 Makineden makineye koşu başlatma ve iş alma sırası]]~~
@@ -269,8 +269,8 @@ flowchart TD
   - ~~[[Ekip kipi 2 — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-13|13 Paketteki skill yazımı talimatı eski: kişiye kopyalama komutu istiyor]]~~
   - ~~[[Ekip kipi 2 — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-14|14 Koşu belgesi ve eski ders skill dosyası için hâlâ kopyalama komutu anlatıyor]]~~
   - ~~[[Ekip kipi 2 — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-15|15 İstek I-0021: hata MOT-EKP-11 için çözüm üret]]~~
-  - ★ [[Ekip kipi 2 — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-16|16 Panel cevabı yalnız sorunun sahibi makinede karara dönüşsün; öteki makine kopya karar açmasın, kapsam dışı (EKO) notuna yazmasın (bugün laptop K-0420, K-0430, K-0440 kopyalarını açtı, dal çakıştı)]] · sıra 22
-  - ★ [[Ekip kipi 2 — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-17|17 Sürekli koşuda laptop dalları da alınsın: oto_al yalnız sürücü beklerken çalışıyor, sürekli kipte hiç beklemediği için laptop işleri ana dala girmiyor (son oto_al 04:22, MOT-VRM-30 bekledi)]] · sıra 20
+  - ~~[[Ekip kipi 2 — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-16|16 Panel cevabı yalnız sorunun sahibi makinede karara dönüşsün; öteki makine kopya karar açmasın, kapsam dışı (EKO) notuna yazmasın (bugün laptop K-0420, K-0430, K-0440 kopyalarını açtı, dal çakıştı)]]~~
+  - [[Ekip kipi 2 — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-17|17 Sürekli koşuda laptop dalları da alınsın: oto_al yalnız sürücü beklerken çalışıyor, sürekli kipte hiç beklemediği için laptop işleri ana dala girmiyor (son oto_al 04:22, MOT-VRM-30 bekledi)]] · sıra 21
 - ~~[[Harita — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol|Harita]]~~
 - ~~[[Harita 2 — Projenin her ayrıntısını tek panelde görmek nerede kaldık|Harita (2. parça)]]~~
 - ~~[[Harita 3 — Projenin her ayrıntısını tek panelde görmek nerede kaldık|Harita (3. parça)]]~~
@@ -307,10 +307,10 @@ flowchart TD
   - ~~[[Plan yürütücü 21 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-114|114 Koşu durunca CANLI.md eski kalıyor; kişi koşunun sürdüğünü sanıyor]]~~
   - ~~[[Plan yürütücü 21 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-117|117 Uzak yuva istemi stdin yerine dosyayla gitsin; 4 KB üstü istemde uzak betik takılıyor]]~~ (iptal)
   - ~~[[Plan yürütücü 21 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-118|118 Uzak iş hiç başlamadıysa sağlık 90 sn'de düşürsün ve uzakta kalan süreci kapatsın]]~~ (iptal)
-  - -- [[Plan yürütücü 21 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-119|119 Sürücünün tam test takımı uzak makinede koşsun; ana makinenin işlemcisi ajanlara kalsın]] · sıra 2
+  - -- [[Plan yürütücü 21 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-119|119 Sürücünün tam test takımı uzak makinede koşsun; ana makinenin işlemcisi ajanlara kalsın]] · sıra 1
     - ~~[[Plan yürütücü 23 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-119a|119a Uzak makinenin Python komutu ayarı ana dala alınsın]]~~
     - ~~[[Plan yürütücü 23 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-119b|119b Tam takım uzakta koşsun, olmazsa yerelde: kod ana dala alınsın]]~~
-    - ★ [[Plan yürütücü 23 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-119c|119c Gerçek laptopta tek uzak tam takım denemesi (ana oturum, ssh)]] · sıra 2
+    - ▶ **[[Plan yürütücü 23 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-119c|119c Gerçek laptopta tek uzak tam takım denemesi (ana oturum, ssh)]]** · sıra 1
 - ~~[[Plan yürütücü 22 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma|Plan yürütücü (22. parça)]]~~
 - -- **[[Plan yürütücü 23 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma|Plan yürütücü (23. parça)]]**
   - ⛔ [[Plan yürütücü 23 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-122|122 Uzak tam takım ölçümü: aynı HEAD'de yerel ve laptop süresi]] · sıra — · S-0088
@@ -327,9 +327,7 @@ flowchart TD
     - ~~[[Plan yürütücü 24 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-128d|128d Sürekli koşu sorunla kapanan maddede de durmaz; git birleşim geçici dosyası teşhiste işçi dosyası sayılmaz]]~~
     - ~~[[Plan yürütücü 25 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-128e|128e Kişinin 'ben uygularım / ben yaparım' cevabı maddeyi işçiye açmasın: elle oturum sayılsın]]~~
     - ❓ [[Plan yürütücü 25 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-128f|128f Kişinin 'ben uygularım' cevabı maddeyi işçiye açmasın: elle oturum sayılsın]]
-- **[[Plan yürütücü 25 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma|Plan yürütücü (25. parça)]]**
-  - ❓ [[Plan yürütücü 25 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-129|129 Sıra denetimi havuzdaki maddeleri saymasın: yeni madde havuzdaki işle 'sırasız olabilir' sorusu almasın]]
-  - ❓ [[Plan yürütücü 25 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-130|130 'Koşu dışında, açık oturumda' cevabı maddeyi elle oturum saysın]]
+- ~~[[Plan yürütücü 25 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma|Plan yürütücü (25. parça)]]~~
 - ~~[[Sinir ağı — Bir iş bitince bütün notlar ve durum dosyaları senkron; madde|Sinir ağı]]~~
 - ~~[[Sorgu — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor|Sorgu]]~~
 - ~~[[Sorgu 2 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor|Sorgu (2. parça)]]~~
@@ -388,13 +386,13 @@ flowchart TD
 - -- **[[Herkese açık sürüm 5 — başka biri yh'yi kurup kendi projesinde yol bulabilsin|Herkese açık sürüm (5. parça)]]**
   - -- [[Herkese açık sürüm 5 — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-12|12 Gerçek ikinci projede yarım hat baştan sona denenir]] · sıra —
     - ~~[[Herkese açık sürüm 5 — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-12a|12a Kopyada onay turu 'hepsi' cevabıyla bitirilir, hat 20/20 tamamlanır, ilk devir kartı alınır]]~~
-    - ★ [[Herkese açık sürüm 5 — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-12b|12b Deneme kaydı: sorulan soru sayısı, takılan adımlar, bulunan hatalar madde olarak bağlanır]] · sıra —
+    - [[Herkese açık sürüm 5 — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-12b|12b Deneme kaydı: sorulan soru sayısı, takılan adımlar, bulunan hatalar madde olarak bağlanır]] · sıra —
   - [[Herkese açık sürüm 5 — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-13|13 Token tasarrufu ikinci projede gerçek sayımla ölçülür]] · sıra —
   - ~~[[Herkese açık sürüm 5 — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-14|14 Bekçi öteki projenin adını depo dışındaki listeden arasın]]~~ (iptal)
   - ~~[[Herkese açık sürüm 5 — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-15|15 Sorgu düzeltmesi: Amacın yarısının dayandığı en riskli varsayım (gerçek projede çalışma) 'harita b]]~~
-  - ★ [[Herkese açık sürüm 5 — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-16|16 yh skill'lerini gerçek Claude ile sına]] · sıra —
-    - ★ [[Herkese açık sürüm 5 — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-16a|16a Tetik eval kümesi ve skill-creator ölçümü, rapor]] · sıra —
-    - ★ [[Herkese açık sürüm 5 — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-16b|16b Uçtan uca durum sınaması betiği, elle çalışır]] · sıra —
+  - [[Herkese açık sürüm 5 — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-16|16 yh skill'lerini gerçek Claude ile sına]] · sıra —
+    - [[Herkese açık sürüm 5 — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-16a|16a Tetik eval kümesi ve skill-creator ölçümü, rapor]] · sıra —
+    - [[Herkese açık sürüm 5 — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-16b|16b Uçtan uca durum sınaması betiği, elle çalışır]] · sıra —
 - ~~[[Herkese açık sürüm 6 — başka biri yh'yi kurup kendi projesinde yol bulabilsin|Herkese açık sürüm (6. parça)]]~~
 
 <!-- /yh:roadmap -->
@@ -404,5 +402,5 @@ flowchart TD
 
 Salt okunur; maddeler her motorun kendi haritasında. Değiştirmek için: `yh --kok <motor> …`.
 
-- **Doublepc** · %44 (52 / 116) · yarım yok · sıradaki ALT-ENGEL-1b Katalog + çağırıcı + ilk eylemler (ses köprüsü kuralı K-0061 · 0 soru · [harita](<file:///C:/Projeler/Doublepc/yol-haritasi/Roadmap.md>)
+- **Doublepc** · %77 (28 / 36) · yarım yok · sıradaki ALT-UZAK-1a ~/.ssh/config laptop girdisi + Remote-SSH eklentisi · 0 soru · [harita](<file:///C:/Projeler/Doublepc/yol-haritasi/Roadmap.md>)
 <!-- /yh:motorlar -->

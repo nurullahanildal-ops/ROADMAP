@@ -74,7 +74,7 @@ kod: MOT-KOS
   - bulundu:: eko-git-16
   - oncelik:: P3
   - kanit:: test 16/16 tests/test_sira.py · dosya: motor/yolharitasi/sira.py · ruff temiz · mypy onceki-hata
-  - bulunan:: 0/1
+  - bulunan:: 1/1
 - [x] **126** Koşu başvurusu ve makine örneği silinen uzak yuva alanlarını anlatıyor [id:: mot-kos-126] ^mot-kos-126
   - efor:: sonnet-medium
   - dosyalar:: skills/yh/reference/kos.md,motor/yolharitasi/makine.py

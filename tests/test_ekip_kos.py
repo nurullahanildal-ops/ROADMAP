@@ -15,7 +15,7 @@ from typing import Any
 from unittest import mock
 
 from tests.ornek import KasaTesti
-from yolharitasi import ekip, ekip_kos, ekip_uzak, islem, kos
+from yolharitasi import ekip, ekip_kos, ekip_uzak, islem, kos, suzgec
 from yolharitasi.ayar import Ayar, yukle
 from yolharitasi.harita import Harita
 from yolharitasi.hata import YhHata
@@ -413,3 +413,52 @@ class RefYarisTesti(EkipKurulum):
     def test_istek_ref_yarisinda_tek_kazanan(self) -> None:
         sonuc = self._yarisi_kos(lambda kok: ekip_uzak.istek_gonder(kok, "hedef")[0])
         self.assertEqual(sorted(sonuc), [False, True])
+
+
+class EkipCevapTesti(EkipKurulum):
+    """MOT-EKP-16: panel cevabı yalnız sorunun sahibi makinede karara dönüşür."""
+
+    def _soru_sor(self) -> None:
+        """Ana makinede ui-ajn-2b maddesini [?] yap, soru_makine:: ana yaz."""
+        suzgec.suz(self.ayar, "Test sorusu?", "ui-ajn-2b", ["evet", "hayır"], "evet")
+
+    def _laptop_a_sync(self) -> None:
+        """Ana makinenin haritasındaki değişen dosyayı laptop klonuna kopyala (git pull simülasyonu)."""
+        m = Harita.yukle(self.ayar).madde("ui-ajn-2b")
+        yol = m.alan.yol
+        goreli = yol.relative_to(self.kok)
+        hedef = self.laptop / goreli
+        hedef.parent.mkdir(parents=True, exist_ok=True)
+        hedef.write_bytes(yol.read_bytes())
+
+    def test_soru_makine_yazilir(self) -> None:
+        self._soru_sor()
+        m = Harita.yukle(self.ayar).madde("ui-ajn-2b")
+        self.assertEqual(m.kutu, "?")
+        self.assertEqual(str(m.deger("soru_makine")), "ana")
+
+    def test_laptop_cevap_veremez(self) -> None:
+        self._soru_sor()
+        self._laptop_a_sync()
+        with self.assertRaisesRegex(YhHata, "sorusunun sahibi ana"):
+            suzgec.cevap(self.lap, "ui-ajn-2b", "evet")
+
+    def test_ana_makine_cevap_verir(self) -> None:
+        self._soru_sor()
+        rc = suzgec.cevap(self.ayar, "ui-ajn-2b", "evet")
+        self.assertIn("karar", rc)
+        m = Harita.yukle(self.ayar).madde("ui-ajn-2b")
+        self.assertEqual(m.kutu, " ")
+
+    def test_soru_makine_yoksa_her_makine_cevaplayabilir(self) -> None:
+        """Eski maddeler (soru_makine:: olmayan) her makinede cevaplanabilir; geriye dönük uyum."""
+        from yolharitasi.bicim import kutu_degistir, not_yaz
+
+        h = Harita.yukle(self.ayar)
+        m = h.madde("ui-ajn-2b")
+        satirlar = m.alan.satirlar
+        kutu_degistir(satirlar, m, "?")
+        not_yaz(m.alan.yol, satirlar)
+        self._laptop_a_sync()
+        rc = suzgec.cevap(self.lap, "ui-ajn-2b", "evet")
+        self.assertIn("karar", rc)
