@@ -41,3 +41,17 @@ kod: MOT-DZN
   - sade:: Kişi taşırken bağların birlikte mi gideceğini yoksa kopacağını komutta seçebilir.
   - oncelik:: P2
   - kanit:: cli.py'ye --bagli choices=(birlikte|kir) default=kir eklendi, a.bagli tasi.tasi'ye iletildi; test_bagli_komut_satirindan_calisir eklendi; 17/17 test OK, ruff+mypy temiz
+- [x] **8** Projeler arası taşımada kaynak fikir bağı taşımayı düşürmesin; --sim bunu önceden söylesin [id:: mot-dzn-8] ^mot-dzn-8
+  - kabul:: kaynak:: [[F-…]] taşıyan madde yh kurulu hedefe taşınır, iki projede dogrula temiz; --sim ile gerçek aynı sonucu ve aynı hedef notu söyler
+  - efor:: sonnet-medium
+  - oncelik:: P2
+  - dosyalar:: motor/yolharitasi/tasi.py,tests/test_tasi_proje.py
+  - sade:: Fikirden doğan işler de başka projeye taşınabilsin
+  - kuyruk:: sonra
+  - bulundu:: mot-dzn-5c
+  - soru:: Yeni maddelerde yer / sıra: MOT-DZN-8 sırasız olabilir: EKO-CKR-6b ile aynı dosya (motor/yolharitasi/tasi.py), aralarında bağ yok. Ne yapılsın?
+  - secenek:: Bulgudaki taşıma / sıra düzeltmesi yapılsın
+  - secenek:: Maddeler böyle kalsın
+  - oneri:: Bulgudaki taşıma / sıra düzeltmesi yapılsın
+  - karar:: K-0383
+  - kanit:: test 74/74 (test_tasi, test_tasi_proje, test_sorgu_duzen) · ruff ve mypy temiz · fikir/karar bağlı madde taşındı, iki projede dogrula hatası artmadı, --sim ile gerçek aynı satırlar ve aynı hedef not (geçici örnek kasada)

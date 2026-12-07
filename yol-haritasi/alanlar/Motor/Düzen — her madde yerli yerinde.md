@@ -111,6 +111,13 @@ kod: MOT-DZN
     - efor:: sonnet-medium
     - oncelik:: P3
     - dosyalar:: yol-haritasi/hafiza/
+    - soru:: Düzen denemesi kopyalarda yapıldı; fikirden doğan maddeler başka projeye taşınamıyor (düzeltme maddesi açıldı). Gerçek bir projeler arası taşıma denemesi nasıl olsun?
+    - secenek:: Düzeltmeden sonra bu haritadan yh-ornek'e bir madde gerçekten taşınsın
+    - secenek:: Kopyadaki deneme yeterli, 5c bu raporla kapansın
+    - secenek:: Düzeltmeden sonra bu haritadan Doublepc'ye ait bir madde gerçekten taşınsın
+    - oneri:: Düzeltmeden sonra bu haritadan yh-ornek'e bir madde gerçekten taşınsın
+    - karar:: K-0387
+    - bulunan:: 1/1
 - [x] **6** Çözüm: Skill önerisi: «mot-dzn» iş türü tekrarlıyor [id:: mot-dzn-6] ^mot-dzn-6
   - oncelik:: P2
   - sorun:: S-0083

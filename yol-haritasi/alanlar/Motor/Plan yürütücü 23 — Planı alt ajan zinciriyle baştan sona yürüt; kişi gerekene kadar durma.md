@@ -76,6 +76,11 @@ kod: MOT-KOS
   - sade:: İkinci makine tarifinde artık işe yaramayan iki ayar hâlâ yazılı
   - bulundu:: mot-ekp-5b
   - oncelik:: P3
+  - soru:: MOT-KOS-126 yalnız yazı düzeltmesi (davranış değişmedi) ama kapanış, uzak özelliğin son maddesi diye gerçek ikinci makinede deneme istiyor; işçiye ağ yasak. Nasıl kapansın?
+  - secenek:: Gerçek makine denemesi gerekmez, test kanıtıyla kapansın
+  - secenek:: İkinci makinede yh makine denetle çalıştırıp sonucu ben yazacağım
+  - oneri:: Gerçek makine denemesi gerekmez, test kanıtıyla kapansın
+  - karar:: K-0385
 - [ ] **127** Ssh isteyen madde ana sohbet yerine ağsız işçiye veriliyor [id:: mot-kos-127] ^mot-kos-127
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/kos.py

@@ -147,6 +147,48 @@ class ProjeTasimaTesti(ornek.KasaTesti):
             tasi.tasi(self.ayar, "ui-ajn-1a", "model:BE-SES")
         self.assertEqual({p: b for p, b in self._dosyalar().items() if p.suffix == ".md"}, once)
 
+    def _fikir_bagli(self) -> str:
+        """ui-ajn-1a'ya fikir, karar ve dış belge bağı ekler; fikir ve karar notu yalnız kaynak kasada."""
+        for ad in ("fikirler", "kararlar"):
+            (self.kok / "yol-haritasi" / ad).mkdir(exist_ok=True)
+        self.not_yaz("fikirler/F-0001 Fikir.md", "---\ntur: fikir\n---\n# Fikir\n")
+        self.not_yaz("kararlar/K-0001 Karar.md", "---\ntur: karar\n---\n# Karar\n")
+        ek = "".join(
+            f"\n    - {x}" for x in ("kaynak:: [[F-0001 Fikir]]", "karar:: [[K-0001 Karar]]", "kaynak:: [[plan#Giriş]]")
+        )
+        self.not_yaz(KAYNAK, self.not_metni(KAYNAK).replace("^ui-ajn-1a", "^ui-ajn-1a" + ek))
+        return "ui-ajn-1a"
+
+    def test_not_bagli_madde_tasinir_ve_sim_ayni_sonucu_soyler(self) -> None:
+        kimlik = self._fikir_bagli()
+        once = (self._hatalar(self.kok), self._hatalar(self.motor))
+        dosyalar = self._dosyalar()
+        sim = tasi.tasi(self.ayar, kimlik, "model:BE-SES", sim=True)
+        self.assertEqual(self._dosyalar(), dosyalar)
+        r = tasi.tasi(self.ayar, kimlik, "model:BE-SES")
+        self.assertEqual((sim.eslesme, sim.satirlar, sim.hedef.yol), (r.eslesme, r.satirlar, r.hedef.yol))
+        m = self._hedef().madde(r.eslesme[kimlik])
+        self.assertEqual(m.alanlar["kaynak"], ["ikinci:Örnek:F-0001", "[[plan#Giriş]]"])
+        self.assertEqual(m.deger("karar"), "ikinci:Örnek:K-0001")
+        self.assertEqual((self._hatalar(self.kok), self._hatalar(self.motor)), once)
+
+    def test_birlikte_not_bagini_simde_de_reddeder(self) -> None:
+        kimlik = self._fikir_bagli()
+        once = self._dosyalar()
+        for sim in (True, False):
+            with self.assertRaisesRegex(YhHata, "not bağı"):
+                tasi.tasi(self.ayar, kimlik, "model:BE-SES", sim=sim, bagli="birlikte")
+        self.assertEqual({p: b for p, b in self._dosyalar().items() if p in once}, once)
+
+    def test_dolu_hedefte_sim_ayni_devam_notunu_soyler(self) -> None:
+        with mock.patch.object(tasi.islem, "DEVAM_SINIRI", 1):
+            dosyalar = self._dosyalar()
+            sim = tasi.tasi(self.ayar, "ui-ajn-1a", "model:BE-SES", sim=True)
+            self.assertEqual(self._dosyalar(), dosyalar)
+            r = tasi.tasi(self.ayar, "ui-ajn-1a", "model:BE-SES")
+        self.assertNotIn(sim.hedef.yol, dosyalar)
+        self.assertEqual((sim.hedef.yol, sim.satirlar), (r.hedef.yol, r.satirlar))
+
     def test_salt_okunur_ayar_baska_projeye_yazmaz(self) -> None:
         oa = dataclasses.replace(self.ayar, salt_okuma=True)
         with self.assertRaisesRegex(YhHata, "salt okunur"):

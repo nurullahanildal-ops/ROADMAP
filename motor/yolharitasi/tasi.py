@@ -9,7 +9,8 @@ Projeler arası taşıma (MOT-DZN-2a): `--hedef <proje>:ALAN` yalnız `[[motor]]
 kasasına o projenin ayarıyla yazar (K-0283); iki haritada da `dogrula` denetlenir. `--bagli kir` (varsayılan): proje
 sınırını aşan giden bağlar `ikinci:<kaynak-proje>:<kod>` biçimine dönüşür, kaynak haritadaki gelen bağlar
 `ikinci:<hedef-proje>:<kod>` olur; taşınan kökün altına `geldigi::` eklenir (MOT-DZN-2b). `--bagli birlikte`: sınırı
-aşan bağ varsa ret.
+aşan bağ varsa ret. Taşınan maddenin fikir / sorun / karar notu bağı (`kaynak:: [[F-…]]`) kaynak kasada kalır; hedefte
+`ikinci:<kaynak-proje>:F-0001` düz değeri olur (MOT-DZN-8). Dış belge bağı (`kaynak:: [[belge#bölüm]]`) değişmez.
 """
 
 from __future__ import annotations
@@ -19,7 +20,7 @@ import re
 from dataclasses import dataclass, replace
 from pathlib import Path
 
-from . import islem, olay, proje
+from . import adlandir, islem, olay, proje
 from .ayar import Ayar, yukle
 from .bicim import (
     ALAN_SATIRI_RE,
@@ -31,6 +32,7 @@ from .bicim import (
     Not,
     girinti_olc,
     kutu_degistir,
+    link_adi,
     metin_oku,
     not_yaz,
     on_bilgi,
@@ -42,6 +44,8 @@ from .hata import YhHata
 _NUMARA = re.compile(r"\*\*[0-9][0-9a-z-]*\*\*\s*")
 _BLOK_REF = re.compile(r"\[\[(?P<not>[^\]\[|#]*)#\^(?P<id>[A-Za-z0-9-]+)(?P<takma>\|[^\]\[]*)?\]\]")
 _BAG_SATIRI = re.compile(r"^(?P<bas>[ \t]*[-*] (?:bulundu|kaynak):: *)(?P<deger>[A-Za-z0-9-]+)(?P<son>\s*)$")
+_NOT_BAGI = re.compile(r"^(?P<bas>[ \t]*[-*] (?P<ad>sorun|karar|kaynak):: *)(?P<deger>\[\[.*\]\])(?P<son>\s*)$")
+_YH_NOT = re.compile(r"^[FKS]-\d{4}")
 _ON_BAG = re.compile(r"^(?P<bas>(?:madde|cozum|dugum|bulundu|kaynak): *)(?P<deger>[A-Za-z0-9-]+)(?P<son>\s*)$")
 
 
@@ -108,6 +112,18 @@ def _sinir_denetle(h: Harita, dal: list[Madde], bagli: str = "birlikte") -> set[
         if asan:
             raise YhHata(f"proje sınırını aşan bağ var, taşınmadı (MOT-DZN-2b): {', '.join(asan[:5])}")
     return {d for ds in cikis.values() for d in ds}
+
+
+def _not_bagi(s: str, proje: str) -> str | None:
+    """Kaynak kasadaki nota giden bağ satırının hedef projedeki hali; çevrilecek bağ yoksa None."""
+    b = _NOT_BAGI.match(s)
+    if b is None:
+        return None
+    ad = link_adi(b["deger"])
+    kod = _YH_NOT.match(ad)
+    if kod is None and b["ad"] == "kaynak":
+        return None  # dış belge bağı
+    return f"{b['bas']}ikinci:{proje}:{kod[0] if kod else ad}{b['son']}"
 
 
 def _dal(m: Madde) -> list[Madde]:
@@ -203,6 +219,22 @@ def _hedef_blogu(
             alt = birim if birim == "\t" and fazla else " " * fazla
             satirlar.append(girinti + alt + s.lstrip())
     return satirlar
+
+
+def _devam_adi(h: Harita, kaynak: Not, gerek: int) -> Not:
+    """`islem._devam_notu`nun seçeceği not, hiçbir şey yazmadan (`--sim` gerçekle aynı notu söylesin)."""
+    kardes = [x for x in h.notlar if x.kod.lower() == kaynak.kod.lower() and x.yol.parent == kaynak.yol.parent]
+    for x in kardes:
+        if x is not kaynak and islem._bayt(x.satirlar) + gerek <= islem.DEVAM_SINIRI:
+            return x
+    hat = adlandir.ayir(kaynak.yol.stem)[0]
+    amac = adlandir.amac_oku(kaynak.satirlar) or next(
+        (adlandir.amac_oku(x.satirlar) for x in kardes if adlandir.amac_oku(x.satirlar)), ""
+    )
+    sira = 2
+    while any(adlandir.ayir(p.stem)[:2] == (hat, sira) for p in kaynak.yol.parent.glob("*.md")):
+        sira += 1
+    return replace(kaynak, yol=kaynak.yol.parent / f"{adlandir.alan_adi(hat, sira, amac)}.md")
 
 
 def _kaynak_baglarini_guncelle(ayar: Ayar, ikinci: dict[str, str], yaz: bool) -> list[str]:
@@ -371,13 +403,21 @@ def _tasi(ayar: Ayar, kimlik: str, hd: _Hedef, yaz: bool, bagli: str = "kir") ->
     )
     geldigi = f"{ayar.ad}:{kok.kod}" if hd.dis and bagli == "kir" else None
     blok = _hedef_blogu(dal, yeni, eslesme_ext=eslesme_ext or None, geldigi=geldigi)
+    not_baglari: list[str] = []
+    if hd.dis:
+        for i, s in enumerate(blok):
+            if (cevrik := _not_bagi(s, ayar.ad)) is not None:
+                not_baglari.append(f"not-bağı: {s.strip()[2:]} -> {cevrik.split(':: ', 1)[1].strip()}")
+                blok[i] = cevrik
+        if not_baglari and bagli == "birlikte":
+            raise YhHata(f"proje sınırını aşan not bağı var, taşınmadı (--bagli kir): {', '.join(not_baglari[:5])}")
     eslesme = {m.id: yeni[m.id].id for m in dal}
 
     boyut = islem._bayt(n.satirlar) + islem._bayt(blok)
     if n.maddeler and boyut > islem.DEVAM_SINIRI:
         gerek = islem._bayt(blok)
-        if yaz:
-            n = islem._devam_notu(hh, n, gerek)  # dolu not: dal devam notuna kök olarak gider (MOT-BAS-7)
+        # dolu not: dal devam notuna kök olarak gider (MOT-BAS-7)
+        n = (islem._devam_notu if yaz else _devam_adi)(hh, n, gerek)
 
     notlar = dict.fromkeys(eslesme, n.yol.stem)  # dolu notta hedef devam notu
     if hd.dis:  # hedef haritada yalnız taşınan blok yazılır; dal içi bağlar burada çevrilir (dependsOn zaten yeni)
@@ -389,6 +429,7 @@ def _tasi(ayar: Ayar, kimlik: str, hd: _Hedef, yaz: bool, bagli: str = "kir") ->
     metin = [f"{m.kod} -> {kodlar[m.id]} [{m.kutu}] {m.baslik}" for m in dal]
     yer = f"{hd.proje}:{n.kod}" if hd.dis else n.kod
     metin.append(f"hedef: {yer} ({n.yol.name}); kaynakta {len(dal)} yönlendirme satırı kalır")
+    metin.extend(not_baglari)
     sonuc = Tasima(eslesme, metin, n)
     if not yaz:
         if not hd.dis:
