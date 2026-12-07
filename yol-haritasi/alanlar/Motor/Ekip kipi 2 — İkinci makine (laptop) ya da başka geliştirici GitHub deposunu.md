@@ -21,3 +21,9 @@ kod: MOT-EKP
   - oncelik:: P1
   - sade:: Laptop ile masaüstü aynı karar numarasını verince birleşme çakışıp laptop koşusu duruyor
   - kanit:: dosya: tests/test_ekip_numara.py
+- [ ] **13** Paketteki skill yazımı talimatı eski: kişiye kopyalama komutu istiyor [id:: mot-ekp-13] ^mot-ekp-13
+  - efor:: sonnet-medium
+  - dosyalar:: motor/yolharitasi/olcum.py,motor/yolharitasi/elle_komut.py
+  - sade:: Skill işinde talimat kişiden dosya kopyalamasını istiyor; ana oturum yazmalı.
+  - kuyruk:: sonra
+  - bulundu:: mot-ekp-12

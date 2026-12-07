@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: kisi
 tarih: 2026-12-07
 dugum: mot-ekp-12
+uygulandi: 2026-12-07
 ---
 # K-0373 «mot-ekp» iş türünde 5 iş skill'siz bitti. Bu tür için skill üretilsin mi?
 

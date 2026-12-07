@@ -129,7 +129,7 @@ Amaç: İkinci makine (laptop) ya da başka geliştirici GitHub deposunu klonlay
   - oncelik:: P1
   - sade:: Panel düğmesi öteki makinede koşuyu GitHub üstünden başlatır (makine dakikada bir bakar); bir makinenin girdiği iş zincirine öteki girmez; ana biten işi hemen iter.
   - kanit:: test 16/16 (test_ekip_uzak) + tam takım 3284 test OK (12 atlandı); ruff temiz; mypy 159 dosya temiz. ekip_uzak.py: istek_gonder (refs/yh/istek/<makine>, yalnız yoksa), dinle (isteği tüketir, kos devret; nabız refs/yh/nabiz; ekip_esler.json), gorev_kur (yh-ekip-dinle); sahiplik: zincir + bagimlilar uzak engeli, kendi zincirini sürdürme, P0 öne geçer; ana_it; ekipte gece dalı yok; panel düğmesi eş başına; dosya: docs/TASARIM.md §31; karar K-0323
-- [ ] **12** Çözüm: Skill önerisi: «mot-ekp» iş türü tekrarlıyor [id:: mot-ekp-12] ^mot-ekp-12
+- [x] **12** Çözüm: Skill önerisi: «mot-ekp» iş türü tekrarlıyor [id:: mot-ekp-12] ^mot-ekp-12
   - oncelik:: P2
   - sorun:: S-0105
   - soru:: «mot-ekp» iş türünde 5 iş skill'siz bitti. Bu tür için skill üretilsin mi?
@@ -138,3 +138,4 @@ Amaç: İkinci makine (laptop) ya da başka geliştirici GitHub deposunu klonlay
   - secenek:: Sonra sor
   - oneri:: Üret: skill-creator ile bu iş türü için proje skill'i kur
   - karar:: K-0373
+  - kanit:: dosya:.claude/skills/mot-ekp/SKILL.md · andığı modül, test ve işlev adları denetlendi · ekip testleri 129/129 OK · CR=0 · skill-creator eval koşulmadı

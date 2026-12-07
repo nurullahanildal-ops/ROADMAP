@@ -65,3 +65,4 @@ kod: MOT-KOS
   - dosyalar:: skills/yh/reference/kos.md,motor/yolharitasi/makine.py
   - sade:: İkinci makine tarifinde artık işe yaramayan iki ayar hâlâ yazılı
   - bulundu:: mot-ekp-5b
+  - oncelik:: P3

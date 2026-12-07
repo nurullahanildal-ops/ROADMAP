@@ -3,9 +3,10 @@ tur: sorun
 id: S-0105
 madde: mot-ekp-5b
 sorun_turu: skill
-durum: acik
+durum: kapali
 tarih: 2026-12-07
 cozum: mot-ekp-12
+kapanis: 2026-12-07
 ---
 # S-0105 Skill önerisi: «mot-ekp» iş türü tekrarlıyor
 
