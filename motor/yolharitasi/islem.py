@@ -223,6 +223,7 @@ def bitti(ayar: Ayar, kimlik: str, kanit: str) -> dict[str, Any]:
             with olay.Kilit(ayar.durum_dizini):
                 _olay(ayar, "bitti_reddi", id=m.id, neden=f"doğrulama geçmedi: {komut}")
             raise YhHata(f"doğrulama geçmedi, madde kapanmadı: {komut}\n{cikti}")
+    _kapanis_denetimi(ayar, m)  # MOT-DVR-19a: büyük iş ikinci gözden geçer (kilit dışında)
     with olay.Kilit(ayar.durum_dizini):
         m2, komutlar2, _t, iz2 = _bitti_kontrol(ayar, kimlik, kanit)
         if iz2 != iz:
@@ -231,6 +232,53 @@ def bitti(ayar: Ayar, kimlik: str, kanit: str) -> dict[str, Any]:
             raise YhHata(f"{m.kod} kapatılamaz: {neden}")
         m = m2
         return _bitti_kapat(ayar, m, kanit, turler, komutlar, sonuclar)
+
+
+DENETIM_ETIKETI = "kapanis-denetimi"
+
+
+def _kapanis_denetimi(ayar: Ayar, m: Madde) -> None:
+    """L / XL madde: diff salt okuma denetçiye gider. Güven ≥ 80 bulgu varsa madde açık kalır, sorun açılır;
+    denetçi koşamazsa da kapanmaz. Temiz geçişte önceki denetim sorunları kapanır."""
+    from . import kos
+
+    if not kos.denetim_gerekli(ayar, m):
+        return
+    diff = kos.denetim_diff(ayar, m)
+    if not diff:
+        with olay.Kilit(ayar.durum_dizini):
+            _olay(ayar, "denetim_atlandi", id=m.id, neden="incelenecek fark yok")
+        return
+    kok = kos.denetim_koku(ayar, m.kod)
+    rc, cikti = kos.denetci_calistir(ayar, kos.denetim_istemi(m, diff), kok)
+    bulgular = kos.denetim_bulgulari(cikti, kok) if rc == 0 else None
+    if bulgular is None:
+        neden = f"denetçi sonuç vermedi (çıkış {rc}): {cikti.strip()[-200:]}"
+        with olay.Kilit(ayar.durum_dizini):
+            _olay(ayar, "bitti_reddi", id=m.id, neden=neden)
+        raise YhHata(f"{m.kod} kapatılamaz: {neden}\n(kapatmak için ayar: [kos] kapanis_denetimi = false)")
+    acik = [
+        s for s in _yukle(ayar).sorunlar.values()
+        if s.durum == "acik" and s.madde == m.id and s.baslik.startswith(f"{m.kod} {DENETIM_ETIKETI}")
+    ]
+    if not bulgular:
+        for s in acik:
+            kapat(ayar, s.id, not_="yeniden denetim temiz")
+        with olay.Kilit(ayar.durum_dizini):
+            _olay(ayar, "denetim_temiz", id=m.id)
+        return
+    satirlar = [f"{b['kanit']} (güven {b.get('guven', '-')}): {' '.join(str(b['ozet']).split())}" for b in bulgular]
+    if acik:
+        sid = acik[0].id
+    else:
+        sid = sorun(
+            ayar, m.id, f"{m.kod} {DENETIM_ETIKETI}: {len(bulgular)} bulgu", "borc",
+            belirti=" · ".join(satirlar)[:600], kanit=str(bulgular[0]["kanit"]),
+        )["sorun"]
+    neden = f"denetçi {len(bulgular)} bulgu verdi ({sid})"
+    with olay.Kilit(ayar.durum_dizini):
+        _olay(ayar, "bitti_reddi", id=m.id, neden=neden)
+    raise YhHata(f"{m.kod} kapatılamaz: {neden}; düzeltip yeniden `yh bitti`\n" + "\n".join(satirlar))
 
 
 def _bitti_kontrol(ayar: Ayar, kimlik: str, kanit: str) -> tuple[Madde, list[str], list[str], str]:

@@ -50,3 +50,13 @@ kod: MOT-DVR
   - sade:: dosya düzeyindeki içe aktarma döngüsü yarım proje bulgularında da iş adayı olur
   - bulundu:: mot-dvr-16a
   - kanit:: mimari_bulgulari modül (dosya) döngüsünü bulgu yapar; yeni test test_modul_dongusu_bulgu_olur; 11 test modülü 124 test OK (3 atlandı); ruff temiz; mypy koşulamadı (Uygulama Denetimi os error 4551)
+- [?] **30** Belge: büyük iş kapanış denetimi (kural, ayarlar, süre) [id:: mot-dvr-30] ^mot-dvr-30
+  - efor:: sonnet-low
+  - dosyalar:: docs/TASARIM.md,skills/yh/reference/kos.md
+  - sade:: Büyük işlerin ikinci gözden geçirme kuralı belgelere yazılır
+  - kuyruk:: sonra
+  - bulundu:: mot-dvr-19a
+  - soru:: Yeni maddelerde yer / sıra: MOT-DVR-30 sırasız olabilir: EKO-DSK-2a ile aynı dosya (docs/TASARIM.md), aralarında bağ yok (+1 madde daha). Ne yapılsın?
+  - secenek:: Bulgudaki taşıma / sıra düzeltmesi yapılsın
+  - secenek:: Maddeler böyle kalsın
+  - oneri:: Bulgudaki taşıma / sıra düzeltmesi yapılsın

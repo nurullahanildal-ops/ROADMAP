@@ -107,11 +107,12 @@ kod: MOT-DVR
     - efor:: sonnet-medium
     - oncelik:: P3
     - kanit:: test 291/291 (1 atlandı; test_yenisira + bağlı modüller) · ruff temiz · mypy 154 dosya temiz (uvx --from mypy python -m mypy) · dosya: motor/yolharitasi/yenisira.py, tests/test_yenisira.py, skills/yh/reference/kos.md
-- [ ] **19** Büyük işte bağımsız gözden geçirme [id:: mot-dvr-19] [dependsOn:: mot-dvr-17] ^mot-dvr-19
+- [x] **19** Büyük işte bağımsız gözden geçirme [id:: mot-dvr-19] [dependsOn:: mot-dvr-17] ^mot-dvr-19
   - kaynak:: [[F-0071 Devralmada bulgu güveni ve bağımsız denetim]]
   - dosyalar:: motor/yolharitasi/kos.py, motor/yolharitasi/islem.py, tests/test_kos_denetim.py
   - efor:: sonnet-medium
-  - [ ] **19a** Kapanış denetimi [id:: mot-dvr-19a] ^mot-dvr-19a
+  - [x] **19a** Kapanış denetimi [id:: mot-dvr-19a] ^mot-dvr-19a
     - kaynak:: [[F-0071 Devralmada bulgu güveni ve bağımsız denetim]]
     - efor:: sonnet-medium
     - oncelik:: P3
+    - kanit:: test 7/7 (tests.test_kos_denetim) · test 321/321 (islem, kos, bolunme, hat, bitis, onaytur, yarim_hepsi; 2 atlandı) · ruff temiz · mypy motor temiz (167 dosya) · gerçek claude ile denetçi koşusu denenmedi · dosya: motor/yolharitasi/kos.py, motor/yolharitasi/islem.py, tests/test_kos_denetim.py

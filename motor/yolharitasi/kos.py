@@ -2701,6 +2701,132 @@ def hedef_ortami(temel: dict[str, str]) -> dict[str, str]:
     return ortam
 
 
+# MOT-DVR-19a (F-0071): büyük iş kapanmadan salt okuma denetçi (`yh-denetci`) diff'i bağımsız gözle inceler.
+DENETIM_BOYUTLARI = ("L", "XL")
+DENETIM_AJANI = "yh-denetci"
+DENETIM_ARACLARI = "Read,Grep,Glob"
+DENETIM_DIFF_SINIRI = 60_000
+
+
+def denetim_gerekli(ayar: Ayar, m: Any) -> bool:
+    """Maddenin ya da bir üstünün `boyut::`u L / XL ise True (bölünen büyük işin yaprağı da büyük iştir).
+    `[kos] kapanis_denetimi = false` kapatır."""
+    if not bool(ayar.ham.get("kos", {}).get("kapanis_denetimi", True)):
+        return False
+    while m is not None:
+        if m.deger("boyut") in DENETIM_BOYUTLARI:
+            return True
+        m = m.ust
+    return False
+
+
+def denetim_koku(ayar: Ayar, kod: str) -> Path:
+    """Diff'in okunacağı ağaç: maddenin iş ağacı varsa o (paralel koşu), yoksa kod kökü."""
+    from . import is_agaci
+
+    wt = is_agaci.yol(ayar.kod_kok, kod)
+    return wt if wt.is_dir() else ayar.kod_kok
+
+
+def denetim_diff(ayar: Ayar, m: Any) -> str:
+    """Maddenin commit'lenmemiş farkı: `dosyalar::` yolları (yoksa bütün ağaç), harita kasası hariç, yeni dosyalar dahil.
+    Git yoksa ya da fark yoksa boş."""
+    from .sira import dosyalar
+
+    kok = denetim_koku(ayar, m.kod)
+    yollar = [y.replace("\\", "/") for y in dosyalar(m)] or ["."]
+    harita = _harita_goreli(ayar).rstrip("/")
+    if harita:
+        yollar.append(f":(exclude){harita}")
+
+    def git(*argv: str) -> tuple[int, str]:
+        r = subprocess.run(  # noqa: S603
+            ["git", "-C", str(kok), "-c", "core.quotepath=false", *argv],
+            capture_output=True, text=True, encoding="utf-8", errors="replace", check=False,
+        )
+        return r.returncode, r.stdout
+
+    rc, fark = git("diff", "HEAD", "--no-ext-diff", "--", *yollar)
+    if rc != 0:
+        return ""
+    parca = [fark]
+    rc, yeni = git("ls-files", "--others", "--exclude-standard", "-z", "--", *yollar)
+    for ad in (y for y in yeni.split("\0") if y and rc == 0):
+        try:
+            metin = (kok / ad).read_text(encoding="utf-8")
+        except (OSError, UnicodeDecodeError):
+            continue  # ikili dosya incelenmez
+        parca.append(f"yeni dosya: {ad}\n" + "".join(f"+{s}\n" for s in metin.splitlines()))
+    return "\n".join(p for p in parca if p.strip())
+
+
+def denetim_istemi(m: Any, diff: str) -> str:
+    kesik = len(diff) > DENETIM_DIFF_SINIRI
+    return (
+        f"Kapanış denetimi: {m.kod} {m.baslik}\n"
+        f"kabul: {m.deger('kabul') or '-'}\n"
+        "Aşağıdaki diff'te hata, gerileme ve yanıltıcı belge ara. Yalnız JSON liste döndür, bulgu yoksa [].\n"
+        '[{"ozet": "...", "kanit": "dosya:satır", "oneri": "...", "guven": 0}]\n'
+        + ("Diff kesildi; kalan değişiklikleri dosyalardan oku.\n" if kesik else "")
+        + f"\n<diff>\n{diff[:DENETIM_DIFF_SINIRI]}\n</diff>\n"
+    )
+
+
+def denetci_calistir(ayar: Ayar, istem: str, kok: Path) -> tuple[int, str]:
+    """Salt okuma `claude -p` oturumu: `yh-denetci` ajanı, yalnız Read / Grep / Glob."""
+    model = str(ayar.ham.get("kos", {}).get("denetim_model", "sonnet"))
+    komut = [*claude_komutu(ayar), "-p", "--agent", DENETIM_AJANI, "--model", model]
+    komut += ["--strict-mcp-config", "--disable-slash-commands", "--tools", DENETIM_ARACLARI]
+    sn = int(ayar.ham.get("kos", {}).get("denetim_sn", 540))
+    try:
+        r = subprocess.run(  # noqa: S603
+            komut, input=istem, capture_output=True, text=True, encoding="utf-8", errors="replace",
+            cwd=kok, env=hedef_ortami(oturum_ortami(hesap_sec(ayar))), timeout=sn, check=False,
+        )
+    except subprocess.TimeoutExpired:
+        return 124, f"zaman aşımı ({sn} sn)"
+    except OSError as e:
+        return 127, f"claude başlatılamadı: {e}"
+    return r.returncode, r.stdout or r.stderr
+
+
+def denetim_bulgulari(cikti: str, kok: Path) -> list[dict[str, Any]] | None:
+    """Denetçi çıktısından kapanışı tutan bulgular: güven ≥ 80 ve `dosya:satır` kanıtı dosyada var.
+    Çıktıda JSON liste yoksa None."""
+    from .sorgu_paket import guvenli_mi
+
+    coz = json.JSONDecoder()
+    liste: list[Any] | None = None
+    i = cikti.find("[")
+    while i >= 0:
+        try:
+            veri, son = coz.raw_decode(cikti, i)
+        except ValueError:
+            i = cikti.find("[", i + 1)
+            continue
+        if isinstance(veri, list) and all(isinstance(b, dict) for b in veri):
+            liste = veri
+        i = cikti.find("[", son)
+    if liste is None:
+        return None
+
+    def kanitli(b: dict[str, Any]) -> bool:
+        yol, _, satir = str(b.get("kanit", "")).strip().rpartition(":")
+        satir = satir.split("-")[0]
+        if not yol or not satir.isdigit():
+            return False
+        dosya = (kok / yol).resolve()
+        if not dosya.is_relative_to(kok.resolve()):
+            return False
+        try:
+            n = len(dosya.read_text(encoding="utf-8").splitlines())
+        except (OSError, UnicodeDecodeError):
+            return False
+        return 1 <= int(satir) <= n
+
+    return [b for b in liste if str(b.get("ozet", "")).strip() and guvenli_mi(b) and kanitli(b)]
+
+
 def claude_calistir(ayar: Ayar, istem: str, model: str, efor: str, yuva: int | None = None) -> tuple[int, str]:
     """Yeni bir `claude -p` oturumu: istem stdin'den, model ve efor paketten. `[kos] hesaplar` varsa seçili hesabın
     `CLAUDE_CONFIG_DIR`iyle başlar. `[kos] hafif` (varsayılan true) hafif bayrakları ekler."""

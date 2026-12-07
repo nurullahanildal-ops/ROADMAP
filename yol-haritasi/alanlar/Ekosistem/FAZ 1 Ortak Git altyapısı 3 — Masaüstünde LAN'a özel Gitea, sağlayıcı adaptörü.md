@@ -54,6 +54,7 @@ kilometre: "[[FAZ 1 Ortak Git altyapısı]]"
   - efor:: sonnet-medium
   - bulundu:: eko-git-19
   - kanit:: test 37/37 tests/test_gitea_dump.py + test_gitea_kur.py · ruff temiz · PS ParseFile 0 hata · sebep dump.log: queues/common/LOCK çalışan Gitea'da kilitli; dump.ps1 yedek süresince durdurup geri başlatır · kurulu kopya güncellenmedi, gerçek yedek denenmedi: kişi uygulayacak
+  - bulunan:: 0/1
 - [x] **24** İstek I-0018: hata EKO-GIT-20 için çözüm üret [id:: eko-git-24] ^eko-git-24
   - oncelik:: P0
   - kaynak:: istek I-0018
