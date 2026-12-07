@@ -25,20 +25,28 @@ Amaç: 12 sekmeli, panel yerleşimli, iki makineyi gösteren, dosya ve çıktıl
     - bekle:: açık oturumda ağ izniyle dockview ve cytoscape.js'in `eklenti/yh-harita/media/vendor/` klasörüne indirilmesi
     - bulunan:: 0/1
     - kanit:: dosya: eklenti/yh-harita/media/vendor/SURUMLER.md · ölçüm 2026-12-07 açık oturum (K-0449): dockview-core 8.11.1 (dist/dockview-core.min.js 575457 bayt) ve cytoscape 3.35.0 (dist/cytoscape.min.js 442752 bayt) npm registry tarball'ından, npm dist.integrity sha512 2/2 doğrulandı; MIT lisans metinleri yanında; 4 dosyanın SHA256'sı SURUMLER.md'de; kaynak değiştirilmedi
-- [ ] **2** Panel yerleşimi [id:: eko-kpt-2] [dependsOn:: eko-kpt-1] ^eko-kpt-2
+- [x] **2** Panel yerleşimi [id:: eko-kpt-2] [dependsOn:: eko-kpt-1] ^eko-kpt-2
   - kaynak:: [[F-0079 FAZ 7 Profesyonel kokpit 12 sekme, panel yerleşimi]]
   - efor:: sonnet-medium
-  - [ ] **2a** dockview yerleşimi [id:: eko-kpt-2a] ^eko-kpt-2a
+  - [x] **2a** dockview yerleşimi [id:: eko-kpt-2a] ^eko-kpt-2a
     - kaynak:: [[F-0079 FAZ 7 Profesyonel kokpit 12 sekme, panel yerleşimi]]
     - dosyalar:: harita/kokpit.js, eklenti/yh-harita/src/panel/
     - efor:: sonnet-medium
     - oncelik:: P1
-  - [ ] **2b** Göç testi [id:: eko-kpt-2b] [dependsOn:: eko-kpt-2a] ^eko-kpt-2b
+    - soru:: Yeni panel düzenini ekrana bağlamak için listede olmayan iki dosya (eklentinin ana dosyası ve harita sayfası) da değişmeli. Bu iş onları da değiştirebilsin mi?
+    - secenek:: Evet, iki dosya bu işin listesine eklensin
+    - secenek:: Bağlama ayrı bir iş olarak açılsın
+    - secenek:: dockview'den vazgeç, bugünkü panel düzeni geliştirilsin
+    - oneri:: Evet, iki dosya bu işin listesine eklensin
+    - karar:: K-0459
+    - kanit:: test 292/292 (tests/test_dock_panel.py + etkilenen liste), ruff temiz; headless Chrome: 10 panel dockview bölmesinde, gizle 9 / aç 10 / sıfırla 10, düzen kaydedildi, CSP ihlali 0; dosya: eklenti/yh-harita/src/panel/dock.js
+  - [x] **2b** Göç testi [id:: eko-kpt-2b] [dependsOn:: eko-kpt-2a] ^eko-kpt-2b
     - kaynak:: [[F-0079 FAZ 7 Profesyonel kokpit 12 sekme, panel yerleşimi]]
     - sade:: eski yerleşim JSON'u yeni sürümde açılır; yeni sekme bozmaz
     - dosyalar:: eklenti/yh-harita/src/panel/, tests/test_eklenti_panel.py
     - efor:: sonnet-medium
     - oncelik:: P1
+    - kanit:: test 14/14 (tests/test_eklenti_panel.py 5 göç sınaması + test_dock_panel, test_altsurec_kodlama, test_harita_webview), ruff ve mypy temiz; dosya: tests/test_eklenti_panel.py, eklenti/yh-harita/src/panel/dock.js
 - [ ] **3** Genel Bakış ve Bilgisayarlar [id:: eko-kpt-3] [dependsOn:: eko-kpt-2] ^eko-kpt-3
   - kaynak:: [[F-0079 FAZ 7 Profesyonel kokpit 12 sekme, panel yerleşimi]]
   - efor:: sonnet-medium

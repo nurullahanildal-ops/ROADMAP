@@ -18,7 +18,7 @@ kod: MOT-KOS
   - oneri:: Bulgudaki taşıma / sıra düzeltmesi yapılsın
   - karar:: K-0447
   - kanit:: test 668/668 etkilenen test listesi (tests/test_kos_surekli_128.py dahil, 14/14) · dosya: motor/yolharitasi/sira.py · dosya: motor/yolharitasi/suzgec.py · ruff/mypy temiz
-- [?] **128f** Kişinin 'ben uygularım' cevabı maddeyi işçiye açmasın: elle oturum sayılsın [id:: mot-kos-128f] ^mot-kos-128f
+- [-] **128f** Kişinin 'ben uygularım' cevabı maddeyi işçiye açmasın: elle oturum sayılsın [id:: mot-kos-128f] ^mot-kos-128f
   - ust:: mot-kos-128
   - kabul:: sira.elle_oturum_mu: 'ben' + en çok 2 kelime + uygula/yap/kos/kur/halled/calistir fiili elle sayılır; suzgec.cevap: cevap elle ise maddeye oturum:: elle yazılır. Kaynak K-0423 (EKO-KTL-2a işçiye gitti). Test: 'kartı laptopta ben uygularım', 'Ben yaparım' elle; 'evet yap', 'Onay: yap', 'Uygula (öneri)' elle değil; cevap sonrası sira.kapi(otomatik=True) elle oturum kapısı
   - efor:: sonnet-medium
@@ -29,7 +29,8 @@ kod: MOT-KOS
   - secenek:: Bulgudaki taşıma / sıra düzeltmesi yapılsın
   - secenek:: Maddeler böyle kalsın
   - oneri:: Bulgudaki taşıma / sıra düzeltmesi yapılsın
-- [?] **129** Sıra denetimi havuzdaki maddeleri saymasın: yeni madde havuzdaki işle 'sırasız olabilir' sorusu almasın [id:: mot-kos-129] ^mot-kos-129
+  - iptal:: MOT-KOS-128e'nin kopyası (kuyruğa iki kez girdi); 128e 9f5819be ile bitti
+- [x] **129** Sıra denetimi havuzdaki maddeleri saymasın: yeni madde havuzdaki işle 'sırasız olabilir' sorusu almasın [id:: mot-kos-129] ^mot-kos-129
   - kabul:: sorgu_tara._bagsiz_ortak_dosya (M geçişi) ve yh ekle 'yer / sıra' denetimi sira.havuzda(h, m) olan maddeleri (alan durum: havuz ya da onay:: havuz) aday ve karşı taraf olarak atlar; iptal / bitmiş zaten dışarıda. Kaynak: MOT-KOS-128a..d ve 128e eklenirken EKO-CKR-6b (FAZ 3, havuz, dosyalar motor/yolharitasi/) yüzünden her seferinde soru açıldı (K-0405, K-0415, K-0433, K-0439, K-0445). Test: havuzdaki madde ile aynı dosyayı yazan yeni madde bulgu / soru almaz; havuz dışı iki madde eskisi gibi bulgu alır
   - boyut:: S
   - efor:: sonnet-medium
@@ -40,7 +41,9 @@ kod: MOT-KOS
   - secenek:: Bulgudaki taşıma / sıra düzeltmesi yapılsın
   - secenek:: Maddeler böyle kalsın
   - oneri:: Bulgudaki taşıma / sıra düzeltmesi yapılsın
-- [?] **130** 'Koşu dışında, açık oturumda' cevabı maddeyi elle oturum saysın [id:: mot-kos-130] ^mot-kos-130
+  - karar:: K-0455
+  - kanit:: test 130/130 (etkilenen test modülleri, 2 yeni havuz testi tests/test_sorgu_duzen.py) · dosya: motor/yolharitasi/sorgu_tara.py · ruff/mypy temiz
+- [ ] **130** 'Koşu dışında, açık oturumda' cevabı maddeyi elle oturum saysın [id:: mot-kos-130] ^mot-kos-130
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/sira.py,tests/test_sira.py
   - sade:: Kişi 'bu iş koşu dışında yapılsın' dediği halde madde yine gece işçisine veriliyor.
@@ -49,3 +52,4 @@ kod: MOT-KOS
   - secenek:: Bulgudaki taşıma / sıra düzeltmesi yapılsın
   - secenek:: Maddeler böyle kalsın
   - oneri:: Bulgudaki taşıma / sıra düzeltmesi yapılsın
+  - karar:: K-0457
