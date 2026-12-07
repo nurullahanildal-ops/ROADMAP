@@ -874,6 +874,71 @@ function makinelerPanel(v, canli) {
   return kutu("makinelerkutu", "Bilgisayarlar", liste.map(makineKarti).join("") + gitSatiri(s));
 }
 
+// Projeler (EKO-KPT-4a): açık proje ve bağlı motorlar (veri.motorlar) kart kart. Seçici yalnız seçilen projenin kartını
+// bırakır. "Aç" ve "Harita" vscode://file bağlantısıdır (VS Code paneli de tarayıcı da açar); eklentiye ileti gerekmez.
+var PROJE = ""; // seçili projenin adı; "" = tümü (yeniden çizimde kalır)
+function projeSecYap(ad) { PROJE = String(ad || ""); }
+function vsBag(yol, klasor) {
+  var parca = [];
+  String(yol).replace(/\\/g, "/").split("/").forEach(function (x) {
+    if (x === "..") parca.pop();
+    else if (x && x !== ".") parca.push(x);
+  });
+  var u = encodeURI(parca.join("/")).replace(/#/g, "%23").replace(/\?/g, "%3F");
+  return "vscode://file/" + u + (klasor ? "/?windowId=_blank" : "");
+}
+function projeKarti(d, secili) {
+  var ic = "<h4>" + esc(d.ad) + (d.bu ? ' <span class="sade">(açık proje)</span>' : "") + "</h4>";
+  if (!d.kurulu) ic += '<p class="sade">' + esc(d.hata || "yh kurulu değil") + "</p>";
+  else {
+    var y = Math.max(0, Math.min(100, Math.trunc(Number(d.yuzde) || 0)));
+    ic += "<p>%" + y + ' <progress max="100" value="' + y + '"></progress> ' + Number(d.biten || 0) + " / " + Number(d.toplam || 0) + " iş</p>" +
+      "<p>" + (d.imlec ? "Sıradaki: <b>" + esc(d.imlec) + "</b> " + esc(d.imlec_baslik || "") : "Sırada iş yok") + "</p>" +
+      '<p class="sade">' + (d.yarim || []).length + " yarım · " + Number(d.soru || 0) + " soru</p>";
+  }
+  var dugme = "";
+  if (d.bu) dugme = '<button type="button" class="projeharita" title="Yol haritası paneline git">Harita</button>';
+  else if (d.kok && d.hata !== "klasör yok") {
+    dugme = '<a class="projeac" href="' + esc(vsBag(d.kok, true)) + '" title="Projeyi yeni VS Code penceresinde açar">Aç</a> ' +
+      '<button type="button" class="kopyala" data-metin="' + esc(d.kok) + '" title="Proje klasörünün yolunu panoya kopyalar">Dosyalar: yolu kopyala</button>' +
+      (d.harita ? ' <a class="projeharitaac" href="' + esc(vsBag(d.harita, false)) + '" title="O projenin yol haritasını açar">Harita</a>' : "");
+  }
+  return '<div class="projekart" data-proje="' + esc(d.ad) + '"' + (secili && secili !== d.ad ? " hidden" : "") + ">" + ic +
+    (dugme ? '<p class="pdug">' + dugme + "</p>" : "") + "</div>";
+}
+// Bağlı motor yoksa panel yok (boş döner): tek projede seçilecek bir şey yoktur.
+function projelerPanel(v) {
+  var m = (v || {}).motorlar || [];
+  if (!m.length) return "";
+  var biten = 0, toplam = 0, p = v.pano || {}, su = ((v.serit || {}).dallar) || [];
+  su.forEach(function (d) { biten += Number(d.biten) || 0; toplam += Number(d.toplam) || 0; });
+  var sonraki = (p.siradaki || [])[0] || {};
+  var yarim = (v.yol || []).filter(function (x) { return x.yarim; });
+  var liste = [{ ad: v.proje || "bu proje", bu: true, kurulu: true, yuzde: toplam ? Math.floor(100 * biten / toplam) : 0, biten: biten, toplam: toplam,
+    imlec: sonraki.kod, imlec_baslik: sonraki.sade || sonraki.baslik, yarim: yarim, soru: (p.kisiden || {}).sayi }].concat(m);
+  var secili = liste.some(function (d) { return d.ad === PROJE; }) ? PROJE : "";
+  var sec = '<select class="projesec" aria-label="Proje seç"><option value="">Tüm projeler</option>' + liste.map(function (d) {
+    return '<option value="' + esc(d.ad) + '"' + (d.ad === secili ? " selected" : "") + ">" + esc(d.ad) + "</option>";
+  }).join("") + "</select>";
+  return kutu("projelerkutu", "Projeler", sec + liste.map(function (d) { return projeKarti(d, secili); }).join(""));
+}
+if (typeof document !== "undefined" && document.addEventListener) {
+  document.addEventListener("change", function (e) {
+    var t = /** @type {any} */ (e.target);
+    if (!t || !t.classList || !t.classList.contains("projesec")) return;
+    projeSecYap(t.value);
+    Array.prototype.forEach.call(document.querySelectorAll(".projekart"), function (k) {
+      k.hidden = !!PROJE && k.getAttribute("data-proje") !== PROJE;
+    });
+  });
+  document.addEventListener("click", function (e) {
+    var t = /** @type {Element | null} */ (e.target);
+    if (!t || !t.closest || !t.closest(".projeharita")) return;
+    var yol = document.querySelector('.panel[data-panel="yol"]');
+    if (yol) yol.scrollIntoView({ block: "start" });
+  });
+}
+
 // Paneller (MOT-HRT-29b): her bölüm bir panel. Başlıktan basılı tutup sürüklenir (yer değişir), sağ alt köşeden
 // boyutlanır, × ile gizlenir; "Paneller" menüsünden geri açılır. Varsayılan genişlik satırın yüzdesi.
 // Dördüncü öğe: başlığın altındaki tek satırlık açıklama (panel ne ile ilgili).
@@ -882,6 +947,7 @@ function makinelerPanel(v, canli) {
 var PANELLER = [
   ["canli", "Canlı koşu", 100, "Şu an çalışan ajan: hangi işte, kaç adımda, test bekliyorsa ne kadar sürdüğü."],
   ["makineler", "Bilgisayarlar", 100, "İki bilgisayar: koşu, görev, ölçümler ve Git eşitliği; bağlantı yoksa son bilinen durum."],
+  ["projeler", "Projeler", 100, "Açık proje ve bağlı projeler: ilerleme, sıradaki iş; seçip aç ya da haritasına git."],
   ["beklenen", "Senden beklenen", 30, "Cevabını ya da onayını bekleyen sorular; cevaplayınca iş sürer."],
   ["durum", "Nerede kaldık, sırada ne var", 35, "Son biten iş, şimdi yapılan ve sıradaki beş iş."],
   ["sorunlar", "Sorunlar ve dersler", 35, "İşi durduran açık sorunlar; altta geri çevrilen işler ve hatalardan çıkan dersler."],
@@ -959,7 +1025,7 @@ function yerlesimHtml(veri, z, canli) {
   var simdi = Date.now() / 1000;
   var paneller = [
     ["canli", '<section class="kutu"><h3>Canlı koşu</h3><div id="canlibant">' + canliBantHtml(canli, p.surucu, simdi, v) + "</div></section>"],
-  ].concat((v.serit || {}).ekip ? [["makineler", makinelerPanel(v, canli)]] : []).concat([
+  ].concat((v.serit || {}).ekip ? [["makineler", makinelerPanel(v, canli)]] : []).concat((v.motorlar || []).length ? [["projeler", projelerPanel(v)]] : []).concat([
     ["beklenen", kartSar(beklenen(p, v))], ["durum", kartSar(durumPanel(p, v))],
     ["sorunlar", kartSar(sorunPanel(v))],
     // K-0247: yol + ayrıntı ilk kart satırının hemen altında; yoksa ilk ekrana sığmaz
@@ -1399,7 +1465,7 @@ if (typeof document !== "undefined" && document.addEventListener) {
   });
 }
 
-if (typeof module !== "undefined") module.exports = { makinelerPanel: makinelerPanel, uzakDugme: uzakDugme, gezintiYeni: gezintiYeni, gezintiBagla: gezintiBagla, gezintiGeri: gezintiGeri, gezintiIleri: gezintiIleri, gezintiSonuc: gezintiSonuc, komutlarHtml: komutlarHtml, sekmeYap: sekmeYap, yerlesimHtml: yerlesimHtml, buradaKod: buradaKod, PANELLER: PANELLER, panelGenislik: panelGenislik, metroAgacHtml: metroAgacHtml, maddeAciklamaHtml: maddeAciklamaHtml, canliBantHtml: canliBantHtml, beklemeHtml: beklemeHtml, sorunBaslik: sorunBaslik, soruTemiz: soruTemiz, cevaplananHtml: cevaplananHtml, beyinVarYap: beyinVarYap, ustSerit: ustSerit, mdCiz: mdCiz, bagSlug: bagSlug, bolumeKay: bolumeKay, araSonucHtml: araSonucHtml, okuyucuHtml: okuyucuHtml, geriHtml: geriHtml, sonBakisHtml: sonBakisHtml, suzgecHtml: suzgecHtml, kokpitHtml: kokpitHtml, yolHtml: yolHtml, metroHtml: metroHtml, metroHatHtml: metroHatHtml, hatCekmeceHtml: hatCekmeceHtml, metroCekmeceHtml: metroCekmeceHtml, cekmeceHtml: cekmeceHtml, toplamaPanel: toplamaPanel, esc: esc, dosyaBagla: dosyaBagla, dosyaAc: dosyaAc, kosuSonu: kosuSonu, maddeHtml: maddeHtml, hatAdi: hatAdi };
+if (typeof module !== "undefined") module.exports = { projelerPanel: projelerPanel, projeSecYap: projeSecYap, vsBag: vsBag, makinelerPanel: makinelerPanel, uzakDugme: uzakDugme, gezintiYeni: gezintiYeni, gezintiBagla: gezintiBagla, gezintiGeri: gezintiGeri, gezintiIleri: gezintiIleri, gezintiSonuc: gezintiSonuc, komutlarHtml: komutlarHtml, sekmeYap: sekmeYap, yerlesimHtml: yerlesimHtml, buradaKod: buradaKod, PANELLER: PANELLER, panelGenislik: panelGenislik, metroAgacHtml: metroAgacHtml, maddeAciklamaHtml: maddeAciklamaHtml, canliBantHtml: canliBantHtml, beklemeHtml: beklemeHtml, sorunBaslik: sorunBaslik, soruTemiz: soruTemiz, cevaplananHtml: cevaplananHtml, beyinVarYap: beyinVarYap, ustSerit: ustSerit, mdCiz: mdCiz, bagSlug: bagSlug, bolumeKay: bolumeKay, araSonucHtml: araSonucHtml, okuyucuHtml: okuyucuHtml, geriHtml: geriHtml, sonBakisHtml: sonBakisHtml, suzgecHtml: suzgecHtml, kokpitHtml: kokpitHtml, yolHtml: yolHtml, metroHtml: metroHtml, metroHatHtml: metroHatHtml, hatCekmeceHtml: hatCekmeceHtml, metroCekmeceHtml: metroCekmeceHtml, cekmeceHtml: cekmeceHtml, toplamaPanel: toplamaPanel, esc: esc, dosyaBagla: dosyaBagla, dosyaAc: dosyaAc, kosuSonu: kosuSonu, maddeHtml: maddeHtml, hatAdi: hatAdi };
 if (typeof window !== "undefined") {
   // Sayfa betikleri bu adları window üzerinden çağırır; w: tipli olmayan window (yeni genel ad açılmaz).
   (function (w) {

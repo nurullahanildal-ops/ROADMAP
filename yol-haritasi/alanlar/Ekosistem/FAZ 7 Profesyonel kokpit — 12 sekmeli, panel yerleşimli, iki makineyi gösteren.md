@@ -56,6 +56,7 @@ Amaç: 12 sekmeli, panel yerleşimli, iki makineyi gösteren, dosya ve çıktıl
     - efor:: sonnet-medium
     - oncelik:: P1
     - kanit:: test 290/290 (etkilenen liste) + test 4/4 yeni Bilgisayarlar paneli sınaması, ruff temiz; dosya: harita/kokpit.js; eksik: bu makinenin CPU/GPU/RAM ölçümü ve Git ileri/geri sayısı panel verisinde yok (ayrı iş açıldı), eş makinede ajan listesi nabızda yok; ekranda gözle bakılmadı
+    - bulunan:: 0/1
   - [ ] **3b** Genel Bakış [id:: eko-kpt-3b] [dependsOn:: eko-kpt-3a] ^eko-kpt-3b
     - kaynak:: [[F-0079 FAZ 7 Profesyonel kokpit 12 sekme, panel yerleşimi]]
     - sade:: ilerleme, aktif projeler, biten / bekleyen, engeller, son commit, son olaylar
@@ -65,12 +66,13 @@ Amaç: 12 sekmeli, panel yerleşimli, iki makineyi gösteren, dosya ve çıktıl
 - [ ] **4** Projeler ve Ekosistem Haritası [id:: eko-kpt-4] [dependsOn:: eko-kpt-2] ^eko-kpt-4
   - kaynak:: [[F-0079 FAZ 7 Profesyonel kokpit 12 sekme, panel yerleşimi]]
   - efor:: sonnet-medium
-  - [ ] **4a** Proje kartları ve seçici [id:: eko-kpt-4a] ^eko-kpt-4a
+  - [x] **4a** Proje kartları ve seçici [id:: eko-kpt-4a] ^eko-kpt-4a
     - kaynak:: [[F-0079 FAZ 7 Profesyonel kokpit 12 sekme, panel yerleşimi]]
     - sade:: kart alanları, aç / dosyalar / harita; seçim akışı o projeye yönlendirir
     - dosyalar:: harita/kokpit.js
     - efor:: sonnet-medium
     - oncelik:: P1
+    - kanit:: dosya: harita/kokpit.js projelerPanel (kart, seçici, Aç / Dosyalar / Harita); dosya: tests/test_kokpit_projeler.py; test 28/28 (kokpit_projeler, kokpit_makineler, harita_kokpit, harita_yerlesim); etkilenen liste test 294/294 (siradaki anahtar düzeltmesinden önce). vscode://file bağlantıları VS Code panelinde canlı denenmedi; Dosyalar şimdilik yolu kopyalar (Dosya Merkezi EKO-KPT-5)
   - [ ] **4b** Ekosistem grafiği [id:: eko-kpt-4b] [dependsOn:: eko-kpt-4a] ^eko-kpt-4b
     - kaynak:: [[F-0079 FAZ 7 Profesyonel kokpit 12 sekme, panel yerleşimi]]
     - dosyalar:: harita/kokpit.js
@@ -138,3 +140,11 @@ Amaç: 12 sekmeli, panel yerleşimli, iki makineyi gösteren, dosya ve çıktıl
   - karar:: K-0451
   - oncelik:: P3
   - kanit:: dosya: motor/yolharitasi/ekip_uzak.py, tests/test_ekip_uzak.py; test 82/82 (5 ekip dosyası + test_eko_json), test_ekip_uzak 19/19; ruff ve mypy temiz
+- [?] **11** Çözüm: Skill önerisi: «eko-kpt» iş türü tekrarlıyor [id:: eko-kpt-11] ^eko-kpt-11
+  - oncelik:: P2
+  - sorun:: S-0121
+  - soru:: «eko-kpt» iş türünde 5 iş skill'siz bitti. Bu tür için skill üretilsin mi?
+  - secenek:: Üret: skill-creator ile bu iş türü için proje skill'i kur
+  - secenek:: Gerek yok, skill'siz sürsün
+  - secenek:: Sonra sor
+  - oneri:: Üret: skill-creator ile bu iş türü için proje skill'i kur
