@@ -54,3 +54,5 @@ kod: MOT-EKP
   - efor:: sonnet-medium
   - sade:: Laptopun bitirdiği işler masaüstü durmadan da ana dala girsin
   - bulundu:: mot-kos-128a
+  - kabul:: ana makinede sürekli koşu her madde commit'inden sonra (ya da her N maddede) oto_al'ı çağırır; birleşmeyen dal çakışmada atlanır, olay ekip_oto_al_red yazılır, koşu durmaz; test: sahte laptop dalı bekleyişsiz koşuda ana dala girer
+  - dosyalar:: motor/yolharitasi/kos.py,motor/yolharitasi/ekip_kos.py,tests/test_ekip_kos.py

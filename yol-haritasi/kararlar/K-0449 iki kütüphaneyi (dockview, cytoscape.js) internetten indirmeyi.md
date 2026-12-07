@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: kisi
 tarih: 2026-12-07
 dugum: eko-kpt-1a
+uygulandi: 2026-12-08
 ---
 # K-0449 EKO-KPT-1a iki kütüphaneyi (dockview, cytoscape.js) internetten indirmeyi gerektiriyor; indirme K-0328 ile onaylı ama koşu işçisine ağ yasak. Dosyaları kim indirsin?
 
