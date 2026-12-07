@@ -86,7 +86,7 @@ kilometre: "[[FAZ 1 Ortak Git altyapısı]]"
   - kuyruk:: sonra
   - bulundu:: eko-git-13
   - kanit:: test 42/42 tests.test_gitea_kur + test_gitea_duvar · ruff/mypy temiz · PS sözdizimi 0 hata · kurulu app.ini ezilmiyor, yalnız [server] adres satırları · gerçek makineye uygulanmadı, SSH klon denenmedi: kişi uygulayacak
-  - bulunan:: 0/1
+  - bulunan:: 1/1
 - [x] **18** Gitea'ya git itmesinin kimlik yolu laptop katılımına yazılır [id:: eko-git-18] ^eko-git-18
   - kabul:: katılım adımlarında: laptop SSH anahtarı üretir, Gitea hesabına eklenir, uzak ssh://git@10.77.0.1:2222; GITEA_TOKEN yalnız PR API için (git itmesi bu anahtarı kullanmaz)
   - efor:: sonnet-low

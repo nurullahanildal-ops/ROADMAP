@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: kisi
 tarih: 2026-12-07
 dugum: eko-git-20
+uygulandi: 2026-12-07
 ---
 # K-0413 Gitea yeni ayarla yeniden başlamış görünüyor. Son deneme laptopta: PowerShell'e yalnız şu satırı yapıştır: git ls-remote ssh://git@gitea/varez/yh-deneme.git — Ne çıktı?
 
