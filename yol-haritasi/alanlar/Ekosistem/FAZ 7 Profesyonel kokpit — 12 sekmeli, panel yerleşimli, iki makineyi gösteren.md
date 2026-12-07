@@ -3,6 +3,7 @@ tur: alan
 kategori: "[[Ekosistem]]"
 kod: EKO-KPT
 kilometre: "[[FAZ 7 Profesyonel kokpit]]"
+durum: havuz
 ---
 # FAZ 7 Profesyonel kokpit
 

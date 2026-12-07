@@ -3,6 +3,7 @@ tur: alan
 kategori: "[[Ekosistem]]"
 kod: EKO-DSK
 kilometre: "[[FAZ 6 C diski ve fiziksel düzen]]"
+durum: havuz
 ---
 # FAZ 6 C diski ve fiziksel düzen
 

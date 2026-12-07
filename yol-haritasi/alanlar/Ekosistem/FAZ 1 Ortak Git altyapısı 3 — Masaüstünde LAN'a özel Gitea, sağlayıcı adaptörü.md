@@ -25,7 +25,7 @@ kilometre: "[[FAZ 1 Ortak Git altyapısı]]"
   - onay:: kişi 2026-12-07: Evet, yap: Start-ScheduledTask Gitea-Gunluk-Dump sonrası yedek zip oluşur ya da… (panelden, 2026-12-07) (K-0368)
   - kanit:: CodeIntegrity/Operational 3077+3033 (2026-12-07 10:49): SYSTEM altinda gitea.exe yuklemesi engelli; dump gorevi kayitli degildi, oturum yonetici degil, Start-ScheduledTask denenemedi. dump.ps1 gorevi kisi oturumu + Interactive + Highest'a tasindi (gitea-baslat gibi), guvenlik ayari degismedi; kuru calistirma + ParseFile 0 hata; test 34/34 test_gitea_dump+test_gitea_kur · ruff/mypy temiz. Kisi uygulayacak: yonetici PS'de dump.ps1 -Kur, sonra Start-ScheduledTask Gitea-Gunluk-Dump, zip C:\VAREZ_BACKUPS\gitea
   - bulunan:: 1/1
-- [ ] **20** Kurulu Gitea'ya git@10.77.0.1 ayarını uygula (gitea durdur, kur.ps1 -Kur, başlat) ve laptop'tan SSH klonu dene [id:: eko-git-20] [dependsOn:: eko-git-24] ^eko-git-20
+- [?] **20** Kurulu Gitea'ya git@10.77.0.1 ayarını uygula (gitea durdur, kur.ps1 -Kur, başlat) ve laptop'tan SSH klonu dene [id:: eko-git-20] [dependsOn:: eko-git-24] ^eko-git-20
   - efor:: sonnet-medium
   - dosyalar:: araclar/gitea/kur.ps1
   - sade:: Yeni adres ayarı çalışan sunucuya uygulanır ve laptop'tan klon denenir
@@ -33,13 +33,14 @@ kilometre: "[[FAZ 1 Ortak Git altyapısı]]"
   - bulundu:: eko-git-17
   - oncelik:: P3
   - kanit:: 2026-12-07 elle oturum (K-0370 "Repository not found" sonrası): laptopta ~/.ssh hiç yoktu (anahtarsız klon olamazdı). Laptopta ~/.ssh/gitea_varez (ed25519) üretildi, varez hesabına "laptop-gitea" anahtarı eklendi (API, id 2), laptop ~/.ssh/config'e `Host gitea` (10.77.0.1:2222) yazıldı. Ölçüm: 10.77.0.1:3000 ve :2222 laptoptan açık; `ssh -p 2222 USER@10.77.0.1` "successfully authenticated", `git@` "Permission denied (publickey)"; `git clone ssh://USER@10.77.0.1:2222/varez/yh-deneme.git` geçti (e17223f), `git ls-remote gitea:varez/yh-deneme.git` geçti. API ssh_url hâlâ `USER@localhost`: yeni app.ini (git, 10.77.0.1) çalışan Gitea'ya yüklenmemiş; Gitea 12:10:48'den beri yeniden başlamamış, kurulum klasörü yönetici olmayan oturuma kapalı (app.ini okunamıyor).
-  - soru:: Ayar dosyaya hiç yazılmamıştı (verdiğimiz komutlarda kurulum betiği yoktu). Masaüstünde yönetici PowerShell'de tek komut koş: powershell -ExecutionPolicy Bypass -File C:\Projeler\yol-haritasi\araclar\gitea\kur.ps1 -Kur -YalnizAyar . Sonrasında SSH kullanıcısı git olur: laptopta ~/.ssh/config 'Host gitea' altında User git yazmalı. Sonuç ne?
+  - soru:: Gitea yeni ayarla yeniden başlamış görünüyor. Son deneme laptopta: PowerShell'e yalnız şu satırı yapıştır: git ls-remote ssh://git@gitea/varez/yh-deneme.git — Ne çıktı?
   - karar:: K-0391
   - bulunan:: 2/2
-  - secenek:: Koştum, AYAR UYGULANDI yazdı
-  - secenek:: Hata verdi (metni yazacağım)
-  - secenek:: Şimdilik kalsın, USER@ ile sürsün
-  - oneri:: Koştum, AYAR UYGULANDI yazdı
+  - kanit:: 2026-12-07 20:45 elle oturum: kişi kur.ps1 -Kur -YalnizAyar koştu; API ssh_url = ssh://git@10.77.0.1:2222/varez/yh-deneme.git; laptop ~/.ssh/config Host gitea User git yapıldı; laptoptan git ls-remote gitea:varez/yh-deneme.git HEAD -> e17223f (git@ ile geçti). Kabul karşılandı.
+  - secenek:: Uzun bir kod ve HEAD yazan satır çıktı
+  - secenek:: Hata çıktı (metni yazacağım)
+  - secenek:: Laptopa şu an erişemiyorum, kalsın
+  - oneri:: Uzun bir kod ve HEAD yazan satır çıktı
 - [x] **22** İstek I-0016: soru EKO-GIT-20 için öneri seçeneklerini zenginleştir (cevabı kişi verir) [id:: eko-git-22] ^eko-git-22
   - oncelik:: P0
   - kaynak:: istek I-0016
@@ -74,3 +75,5 @@ kilometre: "[[FAZ 1 Ortak Git altyapısı]]"
   - secenek:: Şimdilik kalsın, yedek alınmasın
   - oneri:: TAMAM satırı çıktı
   - karar:: K-0393
+  - oncelik:: P3
+  - kanit:: 2026-12-07 elle oturum: K-0393 cevabı komut değil hata metniydi (soru metnindeki "; sonra Start-ScheduledTask" yapıştırılınca PowerShell sonra kelimesini komut sandı; dump.ps1 -Kur kısmı koştu, görev başlamadı). Elle oturum Start-ScheduledTask Gitea-Gunluk-Dump koştu (K-0368 onayı): dump.log 20:41:13 Gitea yedek için durduruluyor / 20:41:16 yeniden başlatıldı / TAMAM gitea-dump-20261207-204113.zip (308 girdi, 148092 bayt); LastTaskResult 0; /api/v1/version 200 (1.22.6). Kabul karşılandı.

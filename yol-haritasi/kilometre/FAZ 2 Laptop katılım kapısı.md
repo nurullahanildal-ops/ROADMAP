@@ -1,7 +1,7 @@
 ---
 tur: kilometre
 sira: 3
-kapi: sirali
+kapi: serbest
 dogrulama: py -3 yh.py eko kapi laptop
 ilerleme: 0/8
 ---

@@ -3,6 +3,7 @@ tur: alan
 kategori: "[[Ekosistem]]"
 kod: EKO-DOG
 kilometre: "[[FAZ 9 Ortak doğrulama ve teslim]]"
+durum: havuz
 ---
 # FAZ 9 Ortak doğrulama ve teslim
 

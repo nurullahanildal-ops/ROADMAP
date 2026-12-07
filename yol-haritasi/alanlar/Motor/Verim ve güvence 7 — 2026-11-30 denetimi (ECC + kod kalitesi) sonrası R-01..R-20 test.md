@@ -1,0 +1,26 @@
+---
+tur: alan
+kategori: "[[Motor]]"
+kod: MOT-VRM
+efor: sonnet-medium
+---
+# Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı (7. parça)
+
+- [ ] **24** Kendi kabul ölçütü olan üst madde, çocukları bitince kanıtsız kendiliğinden kapanmasın [id:: mot-vrm-24] ^mot-vrm-24
+  - kabul:: islem._ustleri_kapat: üst maddede kabul:: varsa ve kanit:: yoksa kutu x yazılmaz, 'kanıt bekliyor' kalır; test: çocukları iptal/bitti olan kabullü üst açık kalır, kabulsüz üst eskisi gibi kapanır
+  - boyut:: S
+  - efor:: sonnet-medium
+  - oncelik:: P1
+  - dosyalar:: motor/yolharitasi/islem.py
+  - sade:: Alt işler bitince ana iş, kendi şartı kanıtlanmadan bitti sayılmasın
+  - soru:: Yeni maddelerde yer / sıra: MOT-VRM-24 sırasız olabilir: EKO-CKR-6b ile aynı dosya (motor/yolharitasi/islem.py), aralarında bağ yok. Ne yapılsın?
+  - secenek:: Bulgudaki taşıma / sıra düzeltmesi yapılsın
+  - secenek:: Maddeler böyle kalsın
+  - oneri:: Bulgudaki taşıma / sıra düzeltmesi yapılsın
+  - karar:: K-0405
+- [ ] **25** Tam takım süresi ve kırık oranı: yavaş ve yinelenen testleri ayıkla [id:: mot-vrm-25] ^mot-vrm-25
+  - kabul:: Ölçüm: en yavaş 30 test ve yinelenen kapsam listesi; tam takım süresi 2026-12-07 ölçümünden (521 sn, 3492 test) en az %30 kısalır; son 10 tam takım koşusunun kırık oranı raporlanır; davranış kapsamı düşmez (silinen test için gerekçe)
+  - boyut:: M
+  - efor:: sonnet-medium
+  - oncelik:: P1
+  - sade:: Testler daha kısa sürsün, koşu her maddeden sonra dakikalarca beklemesin

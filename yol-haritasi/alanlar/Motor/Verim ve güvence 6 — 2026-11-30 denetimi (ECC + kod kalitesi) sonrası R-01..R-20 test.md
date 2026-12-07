@@ -22,7 +22,7 @@ efor: sonnet-medium
     - efor:: sonnet-medium
     - oncelik:: P3
     - kanit:: soruyas.bekleyenler/hatirlatma/toplam_metni; kanca açılışında 2 günden eski soru satırı (bağlam + görünen), kos.rapor_yaz başlığında toplam bekleme + en eski; tests/test_soru_hatirlat_20b.py 5 test + test_soru_yas, test_kanca, test_kos: 216 test OK; ruff ve mypy temiz
-- [x] **21** CI yeşil: takım GitHub koşucularında geçsin [id:: mot-vrm-21] ^mot-vrm-21
+- [ ] **21** CI yeşil: takım GitHub koşucularında geçsin [id:: mot-vrm-21] ^mot-vrm-21
   - kabul:: GitHub Actions'ta 2 Windows işi yeşil (windows × 3.11+3.12); kanıt run linki. Ubuntu matristen çıktı (kişi 2026-12-07: Linux yok)
   - efor:: sonnet-medium
   - oncelik:: P1
@@ -52,6 +52,11 @@ efor: sonnet-medium
     - oncelik:: P1
     - sade:: Linux'ta yeni kurulan dosyalar yanlışlıkla eski sayılmasın
     - iptal:: Kişi 2026-12-07: iki bilgisayar da Windows, Linux kullanılmayacak; Linux testi / düzeltmesi yapılmaz, CI yalnız Windows (K-0050 Ubuntu kısmı kalkar)
+  - [ ] **21e** GitHub Actions Windows koşusu yeşil: run linki kanıt [id:: mot-vrm-21e] ^mot-vrm-21e
+    - kabul:: main'e push sonrası CI'da windows × 3.11 ve 3.12 işleri yeşil; kanıt run linki (gh run view)
+    - efor:: sonnet-medium
+    - oncelik:: P1
+    - sade:: Testler GitHub'ın Windows makinelerinde de geçtiği linkle gösterilir
 - [ ] **22** Tam takım sonucu geç okununca sahte zaman aşımı [id:: mot-vrm-22] ^mot-vrm-22
   - kabul:: tam_takim_denetle: parça süreçleri ölüyse süre aşımı sayılmaz, sonuç günlükten okunur; sure günlük dosyasının son yazılma anından hesaplanır; süreç canlı ve süre aşıldıysa eskisi gibi zaman aşımı; test: ölü pid + eski başlangıç = 'kırık'/'geçti', canlı pid + eski başlangıç = 'zaman aşımı'
   - boyut:: S

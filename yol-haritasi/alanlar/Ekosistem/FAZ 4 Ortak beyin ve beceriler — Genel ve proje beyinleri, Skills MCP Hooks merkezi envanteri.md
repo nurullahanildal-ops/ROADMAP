@@ -3,6 +3,7 @@ tur: alan
 kategori: "[[Ekosistem]]"
 kod: EKO-BYN
 kilometre: "[[FAZ 4 Ortak beyin ve beceriler]]"
+durum: havuz
 ---
 # FAZ 4 Ortak beyin ve beceriler
 

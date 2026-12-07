@@ -3,6 +3,7 @@ tur: alan
 kategori: "[[Ekosistem]]"
 kod: EKO-IDX
 kilometre: "[[FAZ 5 Bilgi indeksi ve token]]"
+durum: havuz
 ---
 # FAZ 5 Bilgi indeksi ve token
 

@@ -3,6 +3,7 @@ tur: alan
 kategori: "[[Ekosistem]]"
 kod: EKO-CKR
 kilometre: "[[FAZ 3 Ortak sözleşmeler ve çekirdek]]"
+durum: havuz
 ---
 # FAZ 3 Ortak sözleşmeler ve çekirdek (2. parça)
 
