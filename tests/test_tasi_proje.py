@@ -161,6 +161,19 @@ class ProjeTasimaTesti(ornek.KasaTesti):
             self.assertEqual(m.ad, "Modelleyici")
 
 
+class BosMotorListesiTesti(ornek.KasaTesti):
+    def test_tasi_neyin_eklenecegini_soyler_ve_yazmaz(self) -> None:
+        """MOT-DZN-2c: `[[motor]]` yokken `yh tasi` başka projeye yazmaz, `yh proje ekle` der."""
+        once = {p: p.read_bytes() for p in self._gecici.rglob("*") if p.is_file()}
+        hata = io.StringIO()
+        with contextlib.redirect_stderr(hata):
+            kod = cli.main(["--kok", str(self.kok), "tasi", "ui-ajn-1a", "--hedef", "model:BE-SES"])
+        self.assertNotEqual(kod, 0)
+        for parca in ("motor listesi boş", "yh proje ekle <yol>", "/yh-kur"):
+            self.assertIn(parca, hata.getvalue())
+        self.assertEqual({p: p.read_bytes() for p in self._gecici.rglob("*") if p.is_file()}, once)
+
+
 class IkinciBagAyristirmaTesti(ornek.KasaTesti):
     def test_ikinci_bag_coz(self) -> None:
         from yolharitasi.bicim import ikinci_bag_coz

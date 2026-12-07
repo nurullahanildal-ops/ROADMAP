@@ -21,7 +21,7 @@ kod: MOT-DZN
     - oncelik:: P2
     - dosyalar:: motor/yolharitasi/tasi.py, tests/test_tasi.py
     - kanit:: test 74/74 (test_tasi, test_cli_esleme, test_suzgec, test_toplama_oneri, test_toplama_uygula, test_yarim_topla); ruff ve mypy temiz; gerçek haritanın kopyasında MOT-DZN-3 -> MOT-BAS taşıması geri alınmadan geçti. tasi.py: dependsOn / bulundu / kaynak / ön bilgi / blok ref yeniden yazımı, tasi olayı, dogrula hata sayısı artarsa geri alma.
-- [ ] **2** Projeler arası taşıma [id:: mot-dzn-2] [dependsOn:: mot-dzn-1] ^mot-dzn-2
+- [x] **2** Projeler arası taşıma [id:: mot-dzn-2] [dependsOn:: mot-dzn-1] ^mot-dzn-2
   - kaynak:: [[F-0063 Düzen her madde yerli yerinde (taşıma, sıra, gereklilik)]]
   - dosyalar:: motor/yolharitasi/tasi.py, motor/yolharitasi/proje.py, tests/test_tasi_proje.py
   - efor:: sonnet-medium
@@ -41,11 +41,12 @@ kod: MOT-DZN
     - secenek:: Kalan kısım ayrı maddeye ayrılsın, 2b yapılan kısımla kapansın
     - oneri:: Üç dosya bu maddeye eklensin, madde tamamlansın
     - karar:: K-0309
-  - [ ] **2c** Motor ekleme ön koşulu [id:: mot-dzn-2c] [dependsOn:: mot-dzn-2b, mot-prj-1b] ^mot-dzn-2c
+  - [x] **2c** Motor ekleme ön koşulu [id:: mot-dzn-2c] [dependsOn:: mot-dzn-2b, mot-prj-1b] ^mot-dzn-2c
     - kaynak:: [[F-0063 Düzen her madde yerli yerinde (taşıma, sıra, gereklilik)]]
     - efor:: sonnet-medium
     - oncelik:: P3
     - dosyalar:: motor/yolharitasi/tasi.py, motor/yolharitasi/proje.py, tests/test_tasi_proje.py
+    - kanit:: test 71/71 (test_proje, test_proje_yonlendir, test_tasi, test_tasi_proje; 1 yeni: boş motor listesi); ruff ve mypy temiz. Davranış 2a'da hazırdı (proje.hedef_motor: 'motor listesi boş' + 'yh proje ekle <yol>' + /yh-kur, hiçbir yere yazmaz); eksik olan test eklendi, kaynak kod değişmedi. dosya: tests/test_tasi_proje.py
 - [x] **3** Sorgula L / M / N geçişleri [id:: mot-dzn-3] [dependsOn:: mot-dzn-1a] ^mot-dzn-3
   - kaynak:: [[F-0063 Düzen her madde yerli yerinde (taşıma, sıra, gereklilik)]]
   - dosyalar:: motor/yolharitasi/sorgu_tara.py, motor/yolharitasi/sorgu_uygula.py, tests/test_sorgu_duzen.py
