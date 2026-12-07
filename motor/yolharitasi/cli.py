@@ -881,7 +881,7 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
                 print(f"bilinmeyen hedef: {hedef} (desteklenen: git)")
                 return 1
             from .eko import saglik as _eko_saglik
-            gs = _eko_saglik.git_saglik()
+            gs = _eko_saglik.git_saglik(ayar.kok)
             print(_eko_saglik.metin(gs))
             return 0 if gs.temiz else 1
         from . import envanter as _envanter

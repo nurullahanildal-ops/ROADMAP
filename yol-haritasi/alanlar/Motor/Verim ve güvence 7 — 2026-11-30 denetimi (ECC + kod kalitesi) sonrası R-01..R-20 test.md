@@ -45,8 +45,8 @@ efor: sonnet-medium
   - oneri:: Bulgudaki taşıma / sıra düzeltmesi yapılsın
   - karar:: K-0415
   - kanit:: test 477/477 (etkilenen 482, 5 atlandı); ruff temiz, mypy 167 dosya temiz; test_kabullu_ust_kanitsiz_kapanmaz açık kalmayı doğrular; kanit_bekliyor günlük kaydı artık düşmüyor, testteki beklentisi kaldırıldı: MOT-VRM-27
-  - bulunan:: 0/1
-- [ ] **27** Kanıt bekleyen üst için günlük kaydı geri gelsin, ölü dal temizlensin [id:: mot-vrm-27] ^mot-vrm-27
+  - bulunan:: 1/1
+- [x] **27** Kanıt bekleyen üst için günlük kaydı geri gelsin, ölü dal temizlensin [id:: mot-vrm-27] ^mot-vrm-27
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/islem.py,tests/test_islem.py
   - sade:: Ana iş kanıt beklemeye geçince günlüğe yine not düşülsün
@@ -57,3 +57,4 @@ efor: sonnet-medium
   - oneri:: Bulgudaki taşıma / sıra düzeltmesi yapılsın
   - karar:: K-0421
   - oncelik:: P3
+  - kanit:: test 1432/1432 (8 atlandı) .yolharitasi/testler/mot-vrm-27.txt listesi · dosya: motor/yolharitasi/islem.py · dosya: tests/test_islem.py · ruff/mypy temiz

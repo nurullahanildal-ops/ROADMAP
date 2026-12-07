@@ -107,8 +107,11 @@ class BaslaBittiTesti(KasaTesti):
         with self.assertRaisesRegex(YhHata, "üst madde"):
             islem.bitti(self.ayar, "ui-ajn-1", "test 1/1")
         islem.bitti(self.ayar, "be-ses-2", "test 7/7")
+        self.assertNotIn("kanit_bekliyor", [k["olay"] for k in olay.oku(self.ayar.durum_dizini)])
         r = islem.bitti(self.ayar, "ui-ajn-1b", "ölçüm: 12/12 görsel")
         self.assertEqual(r["ust"], [])
+        kayit = [k["id"] for k in olay.oku(self.ayar.durum_dizini) if k["olay"] == "kanit_bekliyor"]
+        self.assertEqual(kayit, ["ui-ajn-1"], "MOT-VRM-27: bekleyiş günlüğe düşer")
         h = self.harita()
         u = h.madde("ui-ajn-1")
         self.assertEqual((u.kutu, h.etkin(u), h.bitmis(u.id)), (" ", " ", False), "MOT-VRM-26: haritada ve sırada açık")
@@ -122,6 +125,7 @@ class BaslaBittiTesti(KasaTesti):
         islem.bitti(self.ayar, "be-ses-2", "test 7/7")
         islem.iptal(self.ayar, "ui-ajn-1b", "gerek yok")
         self.assertEqual(self.harita().madde("ui-ajn-1").kutu, " ")
+        self.assertEqual(olay.oku(self.ayar.durum_dizini)[-1]["olay"], "kanit_bekliyor")
 
     def test_kisi_kapisi_ture_gore_bitti(self) -> None:
         """MOT-BAS-9: `kisi::` maddesi onaysız kapanmaz; `[ ]` da `[/]` da; el kişinin beyanıyla, karar onayla."""

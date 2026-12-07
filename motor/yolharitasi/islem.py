@@ -106,22 +106,18 @@ def _kanit_bekliyor(m: Madde) -> bool:
     return bool(m.cocuklar) and m.kutu not in BITMIS and bool(m.deger("kabul")) and not m.deger("kanit")
 
 
-def _alt_kanit_bekliyor(m: Madde) -> bool:
-    return _kanit_bekliyor(m) or any(_alt_kanit_bekliyor(c) for c in m.cocuklar)
-
-
 def _ustleri_kapat(ayar: Ayar, kimlik: str) -> list[str]:
     """Çocukların hepsi bitince üst madde kendiliğinden biter (kutucuk yazılır).
-    Kanıt bekleyen üst (ya da altında böylesi olan) açık kalır; `yh bitti` ile kapanır."""
+    Kanıt bekleyen üst `etkin`de açık sayılır (MOT-VRM-26): günlüğe yazılır, `yh bitti` ile kapanır."""
     kapanan: list[str] = []
     while True:
         h = _yukle(ayar)
         m = h.madde(kimlik)
         u = m.ust
-        if u is None or u.kutu in BITMIS or h.etkin(u) not in BITMIS:
+        if u is None or u.kutu in BITMIS:
             return kapanan
-        if _alt_kanit_bekliyor(u):
-            if _kanit_bekliyor(u):
+        if h.etkin(u) not in BITMIS:
+            if _kanit_bekliyor(u) and all(h.etkin(c) in BITMIS for c in u.cocuklar):
                 _olay(ayar, "kanit_bekliyor", id=u.id)
             return kapanan
         kutu_degistir(u.alan.satirlar, u, "x")
@@ -299,7 +295,7 @@ def _bitti_kontrol(ayar: Ayar, kimlik: str, kanit: str) -> tuple[Madde, list[str
     h = _yukle(ayar)
     m = h.madde(kimlik)
     if not m.yaprak:
-        acik = [c.kod for c in m.cocuklar if h.etkin(c) not in BITMIS or _alt_kanit_bekliyor(c)]
+        acik = [c.kod for c in m.cocuklar if h.etkin(c) not in BITMIS]
         if acik or not _kanit_bekliyor(m):
             raise YhHata(f"{m.kod} üst madde; çocukları bitince kendiliğinden biter (açık: {', '.join(acik)})")
     if m.kutu not in " /":
