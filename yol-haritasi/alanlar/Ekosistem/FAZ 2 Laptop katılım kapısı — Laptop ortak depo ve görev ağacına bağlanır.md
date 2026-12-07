@@ -27,7 +27,7 @@ Amaç: Laptop ortak depo ve görev ağacına bağlanır; kapı geçmeden paralel
 - [ ] **2** Laptop katılımı [id:: eko-ktl-2] [dependsOn:: eko-ktl-1] ^eko-ktl-2
   - kaynak:: [[F-0074 FAZ 2 Laptop katılım kapısı ikinci bilgisayar aynı depoya ve aynı]]
   - efor:: sonnet-medium
-  - [?] **2a** Kurulum ve klon [id:: eko-ktl-2a] ^eko-ktl-2a
+  - [ ] **2a** Kurulum ve klon [id:: eko-ktl-2a] [dependsOn:: eko-ktl-5] ^eko-ktl-2a
     - kabul:: Yeni makinede ROADMAP klonu C:\VAREZ-SIRKET\00-YOL-HARITASI\ROADMAP\ altına; var olan klon taşınmaz (FAZ 6, K-0342)
     - kaynak:: [[F-0074 FAZ 2 Laptop katılım kapısı ikinci bilgisayar aynı depoya ve aynı]]
     - efor:: sonnet-medium
@@ -36,6 +36,7 @@ Amaç: Laptop ortak depo ve görev ağacına bağlanır; kapı geçmeden paralel
     - secenek:: Depo açılınca kartı laptopta ben uygularım
     - secenek:: Depo açılınca ana oturum SSH ile uygulasın
     - oneri:: Depo açılınca kartı laptopta ben uygularım
+    - karar:: K-0423
   - [ ] **2b** İlk bağımsız görev [id:: eko-ktl-2b] [dependsOn:: eko-ktl-2a] ^eko-ktl-2b
     - kaynak:: [[F-0074 FAZ 2 Laptop katılım kapısı ikinci bilgisayar aynı depoya ve aynı]]
     - efor:: sonnet-medium
@@ -73,7 +74,9 @@ Amaç: Laptop ortak depo ve görev ağacına bağlanır; kapı geçmeden paralel
   - dosyalar:: .yolharitasi.toml,docs/TASARIM.md
   - sade:: Laptopun bağlanacağı ortak depo yerel sunucuda henüz yok; açılıp proje oraya aktarılmalı.
   - bulundu:: eko-ktl-1b
-  - soru:: Yeni maddelerde yer / sıra: EKO-DSK-2a sırasız olabilir: EKO-KTL-5 ile aynı dosya (docs/TASARIM.md), aralarında bağ yok; EKO-VRZ-1a sırasız olabilir: EKO-KTL-5 ile aynı dosya (.yolharitasi.toml), aralarında bağ yok; MOT-KOS-122 sırasız olabilir: EKO-KTL-5 ile aynı dosya (.yolharitasi.toml), aralarında bağ yok (+1 madde daha). Ne yapılsın?
-  - secenek:: Bulgudaki taşıma / sıra düzeltmesi yapılsın
-  - secenek:: Maddeler böyle kalsın
-  - oneri:: Bulgudaki taşıma / sıra düzeltmesi yapılsın
+  - soru:: Gitea çalışıyor ama varez/yol-haritasi deposu yok, masaüstünde 'gitea' SSH takma adı da tanımlı değil. İşçi ağ/push yapamaz, ~/.ssh'ye yazamaz. Depo açma, ana dalı gönderme ve SSH ayarı (iki makine, docs/TASARIM.md §32) nasıl yapılsın?
+  - karar:: K-0419
+  - secenek:: Etkileşimli bir Claude oturumu adım adım yapsın (onaylarımla, Gitea girişi bende)
+  - secenek:: Ben yaparım: Gitea'da boş depoyu açar, iki makinede SSH ayarını ve ilk push'u yaparım
+  - secenek:: Şimdilik Gitea'ya geçme, laptop GitHub deposundan bağlansın
+  - oneri:: Etkileşimli bir Claude oturumu adım adım yapsın (onaylarımla, Gitea girişi bende)

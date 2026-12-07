@@ -260,7 +260,7 @@ uzağa yalnız kod gider, sonuç geri döner. Ayrıntı: TASARIM §30.
   ya da `pytest`; başka komutta tarifin komutu aynen kalır. İşçi yazdığı / değiştirdiği testi ve dokunduğu başka modülün
   testini listeye ekler. Dolaylı kırık tam takımda çıkar.
 - Tam takım sürücüde: her `[kos] tam_takim_her` (varsayılan 5) kanıtla kapanan işte bir, madde commit'inden sonra HEAD
-  geçici worktree'de, arka planda koşar: süreç havuzu, her modül ayrı süreç, aynı anda `[kos] tam_takim_paralel` (4),
+  geçici worktree'de, arka planda koşar: süreç havuzu, her modül ayrı süreç, aynı anda `[kos] tam_takim_paralel` (yoksa çekirdeğin yarısı, 4–8),
   büyük dosya önce; sonuç satırı vermeyen modül kırık sayılır. Sürücü beklemez, işçinin ağacına dokunmaz. Koşu sonunda biriken iş varsa bir kez daha; gece kipinde sonuç beklenir, gece raporuna girer. Sonuç olay
   `kos_tam_takim` (test, başarısız, süre, sha) ve `yh kos durum` satırı. Kırıksa son işe `hata` sorunu açılır, çözüm
   maddesi zincire girer (aynı düşen liste ikinci kez açılmaz). `tam_takim_her = 0` kapatır; testlerde `YH_TAM_TAKIM=0`.

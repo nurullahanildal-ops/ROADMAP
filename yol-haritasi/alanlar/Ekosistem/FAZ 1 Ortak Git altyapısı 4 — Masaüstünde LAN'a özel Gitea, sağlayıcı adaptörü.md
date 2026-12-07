@@ -20,7 +20,7 @@ kilometre: "[[FAZ 1 Ortak Git altyapısı]]"
   - oncelik:: P3
   - kanit:: test 75/75 (test_eko_katilim, test_eko_saglik, test_kur_kullanici, test_ortam, test_cli_esleme, test_gizlilik) · ruff/mypy temiz · Gitea adresi, SSH portu, katılım makinesi, hizmet adı .yolharitasi.toml [eko]'dan, öntanımsız; bölüm yoksa uygulanmaz · yh eko saglik git çıkış 0: http 200, ssh OK, sürüm 1.22.6, servis denetlenmiyor
   - bulunan:: 0/1
-- [?] **28** Katılım kartı ve Gitea betiklerindeki kalan kişiye özel sabitler ayara taşınsın (klasör, GitHub adresi, ilk görevler, LAN IP) [id:: eko-git-28] ^eko-git-28
+- [ ] **28** Katılım kartı ve Gitea betiklerindeki kalan kişiye özel sabitler ayara taşınsın (klasör, GitHub adresi, ilk görevler, LAN IP) [id:: eko-git-28] ^eko-git-28
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/eko/katilim.py,araclar/gitea/kur.ps1,araclar/gitea/guvenlik-duvari.ps1
   - sade:: Başka birinin bilgisayarında da çalışsın diye kalan kişisel değerler ayardan okunsun
@@ -30,3 +30,5 @@ kilometre: "[[FAZ 1 Ortak Git altyapısı]]"
   - secenek:: Bulgudaki taşıma / sıra düzeltmesi yapılsın
   - secenek:: Maddeler böyle kalsın
   - oneri:: Bulgudaki taşıma / sıra düzeltmesi yapılsın
+  - karar:: K-0417
+  - oncelik:: P3

@@ -67,7 +67,7 @@ class UzakKomut(KasaTesti):
         with mock.patch.object(kos, "_test_komutu", lambda a: "py -3.12 -m unittest discover -s tests -t ."):
             k = kos.uzak_tam_takim_komutu(self.ayar, M, self.kok, gece=False)
         self.assertIn("py -3.14 -c ", k)
-        self.assertIn("kos.uzak_havuz(4, 'tests', '.')", k)
+        self.assertIn("kos.uzak_havuz(0, 'tests', '.')", k)  # ayarsız: uzak makine kendi sayısını seçer
         self.assertLess(len(k), 1000)
 
     def test_ozet_gunlukten_suzulur(self) -> None:

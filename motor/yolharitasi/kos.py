@@ -679,7 +679,15 @@ def paket(ayar: Ayar, h: Harita, m: Madde, oturum: str = "") -> str:
 
 # --- MOT-KOS-92 (K-0236): işçi yalnız etkilenen testleri koşar; tam takım sürücüde, N işte bir, ayrı kopyada ---
 TAM_TAKIM_HER = 5  # `[kos] tam_takim_her`: kaç TAMAM işte bir tam takım (0 = kapalı)
-TAM_TAKIM_PARALEL = 4  # `[kos] tam_takim_paralel`: tam takımda aynı anda koşan test modülü (unittest biçiminde; 1 = tek süreç)
+
+
+def _paralel_varsayilani(cekirdek: int | None) -> int:
+    """Çekirdeğin yarısı, 4 ile 8 arası (MOT-VRM-25: 16 çekirdekte 4 süreç 311 sn, 8 süreç 205 sn)."""
+    return max(4, min(8, (cekirdek or 0) // 2))
+
+
+# `[kos] tam_takim_paralel`: tam takımda aynı anda koşan test modülü (unittest biçiminde; 1 = tek süreç)
+TAM_TAKIM_PARALEL = _paralel_varsayilani(os.cpu_count())
 TAM_TAKIM_SURE = 3600  # tek tam takım koşusunun üst sınırı (sn)
 YAVAS_ORTAMI = "YH_YAVAS_TEST"  # "1": `@yavas` (uykulu yük) testler de koşar (gece tam takımı); başka değerde atlanır
 ETKILENEN_SINIRI = 360  # paketteki test komutu bu karakteri geçerse modül listesi dosyaya yazılır
@@ -911,9 +919,14 @@ HAVUZ_KODU = (
 )
 
 
+def _ayarli_paralel(ayar: Ayar) -> int:
+    """Tarifte yazan sayı; yoksa 0 (koşan makine kendi varsayılanını seçer)."""
+    v = ayar.ham.get("kos", {}).get("tam_takim_paralel")
+    return int(v) if isinstance(v, int) and v > 0 else 0
+
+
 def tam_takim_paralel(ayar: Ayar) -> int:
-    v = ayar.ham.get("kos", {}).get("tam_takim_paralel", TAM_TAKIM_PARALEL)
-    return int(v) if isinstance(v, int) and v > 0 else TAM_TAKIM_PARALEL
+    return _ayarli_paralel(ayar) or TAM_TAKIM_PARALEL
 
 
 def tam_takim_modulleri(ayar: Ayar, kok: Path | None = None) -> list[str]:
@@ -977,7 +990,7 @@ def uzak_tam_takim_komutu(ayar: Ayar, m: Makine, hedef: Path, gece: bool) -> str
     komut = _test_komutu(ayar)
     u = _unittest_bicimi(komut)
     if u and (hedef / "motor" / "yolharitasi" / "kos.py").is_file():
-        ic = f"from yolharitasi import kos; kos.uzak_havuz({tam_takim_paralel(ayar)}, '{u[1]}', '{u[2]}')"
+        ic = f"from yolharitasi import kos; kos.uzak_havuz({_ayarli_paralel(ayar)}, '{u[1]}', '{u[2]}')"
         kosu = f'{m.python} -c "{ic}"'
     elif i := re.search(r"\s-m\s+(?:unittest|pytest)\b", komut):
         kosu = m.python + komut[i.start() :]
@@ -1000,7 +1013,7 @@ def uzak_havuz(n: int, bas_dizin: str, ust: str) -> None:
         liste = Path(d) / "moduller.txt"
         liste.write_text("\n".join(_modul_adi(p.as_posix(), ust) for p in dosyalar) + "\n", encoding="utf-8")
         bas = f'"{sys.executable}" -m unittest'
-        subprocess.run([sys.executable, "-c", HAVUZ_KODU, str(n), bas, str(liste)], check=False)
+        subprocess.run([sys.executable, "-c", HAVUZ_KODU, str(n or TAM_TAKIM_PARALEL), bas, str(liste)], check=False)
 
 
 def uzak_tam_takim_ciktisi(

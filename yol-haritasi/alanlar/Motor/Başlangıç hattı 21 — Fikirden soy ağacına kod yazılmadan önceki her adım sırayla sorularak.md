@@ -18,3 +18,9 @@ efor: opus-high
   - bulundu:: mot-bas-46
   - alinti:: motor/yolharitasi/cli.py:1851#0b8d9277
   - oncelik:: P3
+  - soru:: MOT-BAS-165 işi yapıldı ama kapanmıyor: bulgunun gösterdiği satır doğru kod, değişmesi gerekmiyor; kapanış kuralı (K-0202) ise satır değişmeden kapatmıyor. Ne yapalım?
+  - secenek:: Kapı düzelsin: 'bulgu yanlıştı, düzeltme başka dosyada ve testli' durumu kapanabilsin
+  - secenek:: Yalnız bu bulgu sorgu kaydından elle kapatılsın, kural aynı kalsın
+  - secenek:: Madde iptal edilsin, paket düzeltmesi commit'te kalsın
+  - oneri:: Kapı düzelsin: 'bulgu yanlıştı, düzeltme başka dosyada ve testli' durumu kapanabilsin
+  - karar:: K-0425

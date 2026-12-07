@@ -115,3 +115,4 @@
 - [[Projeler arası taşıma fikir bağlı maddede geri alınıyor]] — Düzen gerçek denemesi (MOT-DZN-5c, 2026-12-07, haritanın ve yh-ornek'in geçici k
 - [[Kişiye verilen komut satırına Türkçe açıklama karışmasın]] — Soru metninde '-Kur ; sonra Start-ScheduledTask' yapıştırılınca PowerShell 'sonr
 - [[Üye sürücü kendi yarım işini kirli ağaç sayıp duruyor]] — İşçi zaman aşımı sonrası 'motor kodu değişti' yeniden başlatması, ardından 'DUR 
+- [[Tam takım süreç sayısı çekirdeğe göre]] — Tam takım 400-520 sn, koşu her turda bekliyor

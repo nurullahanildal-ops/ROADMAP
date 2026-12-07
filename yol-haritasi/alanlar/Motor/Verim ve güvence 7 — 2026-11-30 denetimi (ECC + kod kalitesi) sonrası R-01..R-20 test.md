@@ -20,7 +20,7 @@ efor: sonnet-medium
   - karar:: K-0405
   - kanit:: test 1432/1432 geçti (8 atlandı), ruff ve mypy temiz; yeni testler test_islem.py: kabullü üst açık kalır, bitti ile kapanır
   - bulunan:: 1/1
-- [?] **25** Tam takım süresi ve kırık oranı: yavaş ve yinelenen testleri ayıkla [id:: mot-vrm-25] ^mot-vrm-25
+- [x] **25** Tam takım süresi ve kırık oranı: yavaş ve yinelenen testleri ayıkla [id:: mot-vrm-25] ^mot-vrm-25
   - kabul:: Ölçüm: en yavaş 30 test ve yinelenen kapsam listesi; tam takım süresi 2026-12-07 ölçümünden (521 sn, 3492 test) en az %30 kısalır; son 10 tam takım koşusunun kırık oranı raporlanır; davranış kapsamı düşmez (silinen test için gerekçe)
   - boyut:: M
   - efor:: sonnet-medium
@@ -31,6 +31,8 @@ efor: sonnet-medium
   - secenek:: Ölçmeden yalnız paralel sayısını 4'ten 8'e çıkarıp sürücü koşusuyla sına
   - secenek:: Maddeyi ertele
   - oneri:: Geçici kopyada bir kez ölçüm koşusuna izin ver
+  - karar:: K-0429
+  - kanit:: Geçici kopyada ölçüm (K-0429): gece kipi 8 süreç 3520 test 272 sn (taban 521 sn, %48 kısa); gündüz 4 süreç 311, 8 süreç 205 sn; test hatası yok (5 modülde 0 test, çıkış 5). Varsayılan süreç sayısı çekirdeğe göre 4-8. En yavaş 30, yinelenen 5 çift (silinen yok), son 10 koşu 5 kırık (%50): docs/OLCUM-TEST-SURESI.md. 4 ilgili test modülü 35 test OK, ruff ve mypy temiz.
 - [x] **26** Kanıt bekleyen üst madde haritada ve sırada bitmiş görünmesin [id:: mot-vrm-26] ^mot-vrm-26
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/harita.py,tests/test_islem.py
@@ -44,7 +46,7 @@ efor: sonnet-medium
   - karar:: K-0415
   - kanit:: test 477/477 (etkilenen 482, 5 atlandı); ruff temiz, mypy 167 dosya temiz; test_kabullu_ust_kanitsiz_kapanmaz açık kalmayı doğrular; kanit_bekliyor günlük kaydı artık düşmüyor, testteki beklentisi kaldırıldı: MOT-VRM-27
   - bulunan:: 0/1
-- [?] **27** Kanıt bekleyen üst için günlük kaydı geri gelsin, ölü dal temizlensin [id:: mot-vrm-27] ^mot-vrm-27
+- [ ] **27** Kanıt bekleyen üst için günlük kaydı geri gelsin, ölü dal temizlensin [id:: mot-vrm-27] ^mot-vrm-27
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/islem.py,tests/test_islem.py
   - sade:: Ana iş kanıt beklemeye geçince günlüğe yine not düşülsün
@@ -53,3 +55,5 @@ efor: sonnet-medium
   - secenek:: Bulgudaki taşıma / sıra düzeltmesi yapılsın
   - secenek:: Maddeler böyle kalsın
   - oneri:: Bulgudaki taşıma / sıra düzeltmesi yapılsın
+  - karar:: K-0421
+  - oncelik:: P3
