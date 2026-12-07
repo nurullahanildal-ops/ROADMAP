@@ -50,11 +50,12 @@ Amaç: 12 sekmeli, panel yerleşimli, iki makineyi gösteren, dosya ve çıktıl
 - [ ] **3** Genel Bakış ve Bilgisayarlar [id:: eko-kpt-3] [dependsOn:: eko-kpt-2] ^eko-kpt-3
   - kaynak:: [[F-0079 FAZ 7 Profesyonel kokpit 12 sekme, panel yerleşimi]]
   - efor:: sonnet-medium
-  - [ ] **3a** İki makine canlı [id:: eko-kpt-3a] ^eko-kpt-3a
+  - [x] **3a** İki makine canlı [id:: eko-kpt-3a] ^eko-kpt-3a
     - kaynak:: [[F-0079 FAZ 7 Profesyonel kokpit 12 sekme, panel yerleşimi]]
     - dosyalar:: harita/kokpit.js
     - efor:: sonnet-medium
     - oncelik:: P1
+    - kanit:: test 290/290 (etkilenen liste) + test 4/4 yeni Bilgisayarlar paneli sınaması, ruff temiz; dosya: harita/kokpit.js; eksik: bu makinenin CPU/GPU/RAM ölçümü ve Git ileri/geri sayısı panel verisinde yok (ayrı iş açıldı), eş makinede ajan listesi nabızda yok; ekranda gözle bakılmadı
   - [ ] **3b** Genel Bakış [id:: eko-kpt-3b] [dependsOn:: eko-kpt-3a] ^eko-kpt-3b
     - kaynak:: [[F-0079 FAZ 7 Profesyonel kokpit 12 sekme, panel yerleşimi]]
     - sade:: ilerleme, aktif projeler, biten / bekleyen, engeller, son commit, son olaylar
@@ -78,11 +79,15 @@ Amaç: 12 sekmeli, panel yerleşimli, iki makineyi gösteren, dosya ve çıktıl
 - [ ] **5** Dosya Merkezi [id:: eko-kpt-5] [dependsOn:: eko-kpt-2] ^eko-kpt-5
   - kaynak:: [[F-0079 FAZ 7 Profesyonel kokpit 12 sekme, panel yerleşimi]]
   - efor:: sonnet-medium
-  - [ ] **5a** TreeView [id:: eko-kpt-5a] ^eko-kpt-5a
+  - [?] **5a** TreeView [id:: eko-kpt-5a] ^eko-kpt-5a
     - kaynak:: [[F-0079 FAZ 7 Profesyonel kokpit 12 sekme, panel yerleşimi]]
     - dosyalar:: eklenti/yh-harita/src/dosya/
     - efor:: sonnet-medium
     - oncelik:: P1
+    - soru:: Dosya listesi hazır, ama ekranda görünmesi için listede olmayan iki eklenti dosyası (ana dosya ve tanım dosyası) da değişmeli. Bu iş onları da değiştirebilsin mi?
+    - secenek:: Evet, iki dosya bu işin listesine eklensin
+    - secenek:: Bağlama ayrı bir iş olarak açılsın
+    - oneri:: Evet, iki dosya bu işin listesine eklensin
   - [ ] **5b** Eylemler [id:: eko-kpt-5b] [dependsOn:: eko-kpt-5a] ^eko-kpt-5b
     - kaynak:: [[F-0079 FAZ 7 Profesyonel kokpit 12 sekme, panel yerleşimi]]
     - dosyalar:: eklenti/yh-harita/src/dosya/

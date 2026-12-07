@@ -826,6 +826,54 @@ function kartSar(k) {
   return k.replace(/<\/h3>/, '</h3><div class="kgovde">').replace(/<\/section>$/, '</div><button type="button" class="detaylar">Detaylar →</button></section>');
 }
 
+// Bilgisayarlar (EKO-KPT-3a): bu makine ve eşleri. Eş bilgisi nabızdan (serit.ekip.esler); bağlantı yoksa son bilinen
+// durum ve zamanı yazılır. Veride olmayan ölçüm "ölçüm yok" görünür, sayı uydurulmaz.
+function tamZaman(z) {
+  var t = Date.parse(String(z || ""));
+  if (isNaN(t)) return "";
+  var d = new Date(t);
+  return ("0" + d.getDate()).slice(-2) + "." + ("0" + (d.getMonth() + 1)).slice(-2) + " " + saatYaz(z);
+}
+function olcumHtml(o) {
+  if (!o) return '<p class="sade">CPU / GPU / RAM: ölçüm yok</p>';
+  function yuzde(x) { return x === null || x === undefined ? "ölçüm yok" : "%" + Math.round(Number(x)); }
+  function gb(mb) { return (Number(mb) / 1024).toFixed(1); }
+  var r = o.ram, g = o.gpu || [];
+  return "<p>CPU " + yuzde(o.cpu_yuzde) + " · RAM " + (r ? gb(r.kullanilan_mb) + " / " + gb(r.toplam_mb) + " GB" : "ölçüm yok") + " · GPU " +
+    (g.length ? g.map(function (x) { return esc(x.ad) + " " + yuzde(x.yuzde); }).join(", ") : "ölçüm yok") + "</p>";
+}
+function makineKarti(m) {
+  return '<div class="makine ' + (m.acik ? "acik" : "kapali") + '" data-makine="' + esc(m.ad) + '"><h4>' + (m.acik ? "🟢 " : "⚪ ") + esc(m.ad) +
+    (m.bu ? ' <span class="sade">(bu bilgisayar)</span>' : "") + "</h4>" +
+    (m.acik ? "" : '<p class="sade">Bağlantı yok. Son bilinen durum' + (tamZaman(m.zaman) ? " (" + tamZaman(m.zaman) + ")" : " (zamanı bilinmiyor)") + ":</p>") +
+    "<p>" + (m.kosu ? "Koşu çalışıyor" : "Koşu yok") + (m.proje ? " · proje " + esc(m.proje) : "") +
+    (m.madde ? " · görev " + ac("madde", m.madde, "<b>" + esc(m.madde) + "</b>") + (m.adim ? " · " + Number(m.adim) + " adım" : "") : "") + "</p>" +
+    (m.ajanlar.length ? "<p>Ajanlar: " + m.ajanlar.map(function (a) {
+      return esc(a.kod || "?") + (a.model ? " (" + esc(a.model) + ")" : "");
+    }).join(", ") + "</p>" : "") +
+    olcumHtml(m.olcum) +
+    (m.acik && tamZaman(m.zaman) ? '<p class="sade">Son sinyal ' + tamZaman(m.zaman) + "</p>" : "") + "</div>";
+}
+function gitSatiri(s) {
+  var o = (s.ekip || {}).ortak;
+  var es = !o ? "" : o.sayi ? " · öteki makinede biten " + Number(o.sayi) + " iş bu ağaçta henüz yok" + (o.pr ? " (" + Number(o.pr) + " tanesi dalda bekliyor)" : "")
+    : " · eşit";
+  return '<p class="gitsenkron">Git: dal ' + esc(s.dal || "?") + es + "</p>";
+}
+// Ekip kipi kapalıysa panel yok (boş döner). canli: eklentinin canliDurum'u (yalnız bu makinenin ajanları).
+function makinelerPanel(v, canli) {
+  var s = (v || {}).serit || {}, ek = s.ekip;
+  if (!ek) return "";
+  var su = ((v.pano || {}).surucu) || {}, c = canli || {};
+  var kosu = canli ? !!c.canli : !!su.canli;
+  var liste = [{ ad: ek.makine, bu: true, acik: true, kosu: kosu, proje: v.proje, madde: kosu ? c.kod || su.madde : "",
+    adim: kosu ? c.adim || su.adim : 0, ajanlar: kosu ? c.ajanlar || [] : [], olcum: ek.olcum, zaman: v.uretildi }]
+    .concat((ek.esler || []).map(function (e) {
+      return { ad: e.makine, acik: !!e.acik, kosu: !!e.kosu, proje: v.proje, madde: e.madde, adim: e.adim, ajanlar: [], olcum: e.olcum, zaman: e.zaman };
+    }));
+  return kutu("makinelerkutu", "Bilgisayarlar", liste.map(makineKarti).join("") + gitSatiri(s));
+}
+
 // Paneller (MOT-HRT-29b): her bölüm bir panel. Başlıktan basılı tutup sürüklenir (yer değişir), sağ alt köşeden
 // boyutlanır, × ile gizlenir; "Paneller" menüsünden geri açılır. Varsayılan genişlik satırın yüzdesi.
 // Dördüncü öğe: başlığın altındaki tek satırlık açıklama (panel ne ile ilgili).
@@ -833,6 +881,7 @@ function kartSar(k) {
 /** @type {Array<[string, string, number, string]>} [kimlik, başlık, varsayılan genişlik %, açıklama] */
 var PANELLER = [
   ["canli", "Canlı koşu", 100, "Şu an çalışan ajan: hangi işte, kaç adımda, test bekliyorsa ne kadar sürdüğü."],
+  ["makineler", "Bilgisayarlar", 100, "İki bilgisayar: koşu, görev, ölçümler ve Git eşitliği; bağlantı yoksa son bilinen durum."],
   ["beklenen", "Senden beklenen", 30, "Cevabını ya da onayını bekleyen sorular; cevaplayınca iş sürer."],
   ["durum", "Nerede kaldık, sırada ne var", 35, "Son biten iş, şimdi yapılan ve sıradaki beş iş."],
   ["sorunlar", "Sorunlar ve dersler", 35, "İşi durduran açık sorunlar; altta geri çevrilen işler ve hatalardan çıkan dersler."],
@@ -910,12 +959,13 @@ function yerlesimHtml(veri, z, canli) {
   var simdi = Date.now() / 1000;
   var paneller = [
     ["canli", '<section class="kutu"><h3>Canlı koşu</h3><div id="canlibant">' + canliBantHtml(canli, p.surucu, simdi, v) + "</div></section>"],
+  ].concat((v.serit || {}).ekip ? [["makineler", makinelerPanel(v, canli)]] : []).concat([
     ["beklenen", kartSar(beklenen(p, v))], ["durum", kartSar(durumPanel(p, v))],
     ["sorunlar", kartSar(sorunPanel(v))],
     // K-0247: yol + ayrıntı ilk kart satırının hemen altında; yoksa ilk ekrana sığmaz
     ["yol", '<section class="kutu"><h3>Yol haritası</h3><div class="kgovde metro-kolon" id="yol"></div></section>'],
     ["ayrinti", '<section class="kutu"><h3>Ayrıntı</h3><div class="kgovde ayrinti" id="ayrinti"><p class="sade">Bir maddeye tıkla: ayrıntısı burada açılır.</p></div></section>']
-  ].concat(v.toplama ? [["toplama", kartSar(toplamaPanel(v))]] : []).concat([
+  ]).concat(v.toplama ? [["toplama", kartSar(toplamaPanel(v))]] : []).concat([
     ["kosusonu", kartSar(kosuSonu(p))], ["ilerleme", kartSar(ilerlemePanel(p, v))]
   ]).concat(altSerit(v).slice(1)); // altSerit[0] = 7 günlük özet, İlerleme panelinde
   var sk = SEKME === "komutlar";
@@ -1349,7 +1399,7 @@ if (typeof document !== "undefined" && document.addEventListener) {
   });
 }
 
-if (typeof module !== "undefined") module.exports = { uzakDugme: uzakDugme, gezintiYeni: gezintiYeni, gezintiBagla: gezintiBagla, gezintiGeri: gezintiGeri, gezintiIleri: gezintiIleri, gezintiSonuc: gezintiSonuc, komutlarHtml: komutlarHtml, sekmeYap: sekmeYap, yerlesimHtml: yerlesimHtml, buradaKod: buradaKod, PANELLER: PANELLER, panelGenislik: panelGenislik, metroAgacHtml: metroAgacHtml, maddeAciklamaHtml: maddeAciklamaHtml, canliBantHtml: canliBantHtml, beklemeHtml: beklemeHtml, sorunBaslik: sorunBaslik, soruTemiz: soruTemiz, cevaplananHtml: cevaplananHtml, beyinVarYap: beyinVarYap, ustSerit: ustSerit, mdCiz: mdCiz, bagSlug: bagSlug, bolumeKay: bolumeKay, araSonucHtml: araSonucHtml, okuyucuHtml: okuyucuHtml, geriHtml: geriHtml, sonBakisHtml: sonBakisHtml, suzgecHtml: suzgecHtml, kokpitHtml: kokpitHtml, yolHtml: yolHtml, metroHtml: metroHtml, metroHatHtml: metroHatHtml, hatCekmeceHtml: hatCekmeceHtml, metroCekmeceHtml: metroCekmeceHtml, cekmeceHtml: cekmeceHtml, toplamaPanel: toplamaPanel, esc: esc, dosyaBagla: dosyaBagla, dosyaAc: dosyaAc, kosuSonu: kosuSonu, maddeHtml: maddeHtml, hatAdi: hatAdi };
+if (typeof module !== "undefined") module.exports = { makinelerPanel: makinelerPanel, uzakDugme: uzakDugme, gezintiYeni: gezintiYeni, gezintiBagla: gezintiBagla, gezintiGeri: gezintiGeri, gezintiIleri: gezintiIleri, gezintiSonuc: gezintiSonuc, komutlarHtml: komutlarHtml, sekmeYap: sekmeYap, yerlesimHtml: yerlesimHtml, buradaKod: buradaKod, PANELLER: PANELLER, panelGenislik: panelGenislik, metroAgacHtml: metroAgacHtml, maddeAciklamaHtml: maddeAciklamaHtml, canliBantHtml: canliBantHtml, beklemeHtml: beklemeHtml, sorunBaslik: sorunBaslik, soruTemiz: soruTemiz, cevaplananHtml: cevaplananHtml, beyinVarYap: beyinVarYap, ustSerit: ustSerit, mdCiz: mdCiz, bagSlug: bagSlug, bolumeKay: bolumeKay, araSonucHtml: araSonucHtml, okuyucuHtml: okuyucuHtml, geriHtml: geriHtml, sonBakisHtml: sonBakisHtml, suzgecHtml: suzgecHtml, kokpitHtml: kokpitHtml, yolHtml: yolHtml, metroHtml: metroHtml, metroHatHtml: metroHatHtml, hatCekmeceHtml: hatCekmeceHtml, metroCekmeceHtml: metroCekmeceHtml, cekmeceHtml: cekmeceHtml, toplamaPanel: toplamaPanel, esc: esc, dosyaBagla: dosyaBagla, dosyaAc: dosyaAc, kosuSonu: kosuSonu, maddeHtml: maddeHtml, hatAdi: hatAdi };
 if (typeof window !== "undefined") {
   // Sayfa betikleri bu adları window üzerinden çağırır; w: tipli olmayan window (yeni genel ad açılmaz).
   (function (w) {
