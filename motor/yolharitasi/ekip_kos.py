@@ -271,6 +271,23 @@ def uye_esitle(ayar: Ayar) -> str:
     return f"ekip: {uzak} yerel dala birleşti" + (_geri_al(kok) if sakli else "")
 
 
+def bosta_esitle(ayar: Ayar) -> bool:
+    """Boşta bekleyen üye ana dalı alır: eski haritayla beklerse çoktan cevaplanmış soruyu açık sanır, yeni işi görmez
+    (laptop 2026-12-08, 11 commit geride boş durdu). Kod değişikliği olan ağaca dokunulmaz. Döner: yeni commit geldi mi."""
+    from . import olay
+
+    if rol(ayar.kok) != "uye" or not yalniz_harita(ayar, kirli_yollar(ayar.kok)):
+        return False
+    try:
+        kod, _, e = _git(ayar.kok, "fetch", "--quiet", ekip.UZAK)
+        s, hata = (uye_esitle(ayar), "") if kod == 0 else ("", f"fetch olmadı: {e}")
+    except YhHata as e2:
+        s, hata = "", str(e2)
+    if s or hata:
+        olay.yaz(ayar.durum_dizini, "ekip_bosta_esitle", sonuc=(s or hata)[:200])
+    return bool(s)
+
+
 def ana_it(ayar: Ayar) -> str:
     """`ana` `main`'deyse: uzaktaki ana dal birleştirilir (üretilen notlar sürücüyle), sonra itilir (zorlamasız,
     K-0322). Döner: not; rol / dal uymazsa "". Çakışmada birleştirme geri alınır, itme yapılmaz."""

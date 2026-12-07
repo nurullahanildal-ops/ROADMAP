@@ -415,6 +415,8 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("--yakala", default="")
     k = alt.add_parser("kutu", help="bekleyen kişi sorularını bütün projelerden listele (ortak soru kutusu)")
     k.add_argument("--json", action="store_true")
+    k = alt.add_parser("vekil", help="bekleyen kritik olmayan soruları önerilen seçenekle cevapla (ac: bu makinede aç)")
+    k.add_argument("eylem", nargs="?", choices=["ac"])
     k = alt.add_parser("surum", help="motor, depo, kurulu skill / komut ve VS Code paneli güncel mi (günde bir uzak bakışı)")
     k.add_argument("--json", action="store_true")
     alt.add_parser("guncelle", help="git pull --ff-only, kurulu skill / komut ve VS Code panelini yenile (proje gerekmez)")
@@ -776,6 +778,10 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
             print(sonmadde.sor(ayar) if a.alt == "sor" else sonmadde.denetim_durumu(ayar, a.alan))
         else:
             print(guvenlik.liste(Harita.yukle(ayar), a.durum))
+    elif a.komut == "vekil":
+        from . import vekil
+
+        print(vekil.ac() if a.eylem == "ac" else vekil.komut(ayar))
     elif a.komut == "cevap" and a.onden:
         ro = suzgec.onden_yaz(ayar, a.id, a.cevap)
         print(f"{ro['karar']} · {ro['madde']} ön cevap yazıldı")
