@@ -1,7 +1,7 @@
 # Bitiş
 
 Bugünden son kilometre taşına kalan alanlar. Olası ~8 hafta (en iyi ~6 hafta, kötü ~12 hafta).
-Güven: düşük (yalnız 0 bitti kaydı; varsayılan 2 oturum/gün). Varsayım: boyut S / M / L = 1 / 2 / 4 oturum.
+Güven: düşük (yalnız 1 bitti kaydı; varsayılan 2 oturum/gün). Varsayım: boyut S / M / L = 1 / 2 / 4 oturum.
 
 **Kilometre taşları:**
 - ~~FAZ 0 Keşif ve ana plan~~: 22 / 22 madde · bitti (sıra 1, sıralı)
