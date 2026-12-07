@@ -3,8 +3,10 @@ tur: sorun
 id: S-0117
 madde: eko-ktl-2a
 sorun_turu: engel
-durum: acik
+durum: kapali
 tarih: 2026-12-07
+kapanis: 2026-12-07
+ders: C:\Projeler\yol-haritasi\yol-haritasi\hafiza\Tekrar eden sorun yh kos deneme kapanmadı.md
 ---
 # S-0117 yh kos: 2 deneme kapanmadı
 
