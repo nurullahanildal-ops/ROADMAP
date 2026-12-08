@@ -52,13 +52,14 @@ efor: sonnet-medium
     - oncelik:: P1
     - sade:: Linux'ta yeni kurulan dosyalar yanlışlıkla eski sayılmasın
     - iptal:: Kişi 2026-12-07: iki bilgisayar da Windows, Linux kullanılmayacak; Linux testi / düzeltmesi yapılmaz, CI yalnız Windows (K-0050 Ubuntu kısmı kalkar)
-  - [ ] **21e** GitHub Actions Windows koşusu yeşil: run linki kanıt [id:: mot-vrm-21e] ^mot-vrm-21e
+  - [x] **21e** GitHub Actions Windows koşusu yeşil: run linki kanıt [id:: mot-vrm-21e] ^mot-vrm-21e
     - kabul:: main'e push sonrası CI'da windows × 3.11 ve 3.12 işleri yeşil; kanıt run linki (gh run view)
     - efor:: sonnet-medium
     - oncelik:: P1
     - sade:: Testler GitHub'ın Windows makinelerinde de geçtiği linkle gösterilir
     - sorun:: S-0111
     - bekle:: sürücünün commit + push'u, ardından windows × 3.11 ve 3.12 işlerinin yeşil olduğu CI koşusu (gh run view linki)
+    - kanit:: ölçüm: CI run https://github.com/nurullahanildal-ops/ROADMAP/actions/runs/47957229295 windows-latest Python 3.12 success, Python 3.11 success (2 iş, f20e9706)
 - [x] **22** Tam takım sonucu geç okununca sahte zaman aşımı [id:: mot-vrm-22] ^mot-vrm-22
   - kabul:: tam_takim_denetle: parça süreçleri ölüyse süre aşımı sayılmaz, sonuç günlükten okunur; sure günlük dosyasının son yazılma anından hesaplanır; süreç canlı ve süre aşıldıysa eskisi gibi zaman aşımı; test: ölü pid + eski başlangıç = 'kırık'/'geçti', canlı pid + eski başlangıç = 'zaman aşımı'
   - boyut:: S
