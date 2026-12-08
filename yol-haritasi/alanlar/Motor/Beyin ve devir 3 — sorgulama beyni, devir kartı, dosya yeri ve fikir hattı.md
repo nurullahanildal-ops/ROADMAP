@@ -58,7 +58,7 @@ kod: MOT-BEY
 - [ ] **14** Claude tarafı ve görünürlük [id:: mot-bey-14] [dependsOn:: mot-bey-12] ^mot-bey-14
   - kaynak:: [[F-0084 Vekil sorular kişi yerine cevaplanır]]
   - efor:: sonnet-medium
-  - [ ] **14a** Skill, ajan ve küresel kural [id:: mot-bey-14a] ^mot-bey-14a
+  - [/] **14a** Skill, ajan ve küresel kural [id:: mot-bey-14a] ^mot-bey-14a
     - kaynak:: [[F-0084 Vekil sorular kişi yerine cevaplanır]]
     - dosyalar:: skills/, commands/, agents/
     - efor:: sonnet-medium
@@ -75,3 +75,19 @@ kod: MOT-BEY
   - kuyruk:: sonra
   - bulundu:: mot-bey-12b
   - oncelik:: P3
+- [?] **17** Koşu işçisinin paket sözleşmesi vekil cevabında durmasın [id:: mot-bey-17] ^mot-bey-17
+  - efor:: sonnet-medium
+  - dosyalar:: motor/yolharitasi/kos.py,tests/test_vekil_skill.py
+  - sade:: Gece çalışan yardımcı, sorusu onun yerine cevaplanınca durmayıp işe devam etsin.
+  - kuyruk:: sonra
+  - bulundu:: mot-bey-14a
+  - soru:: Yeni maddelerde yer / sıra: MOT-BEY-17 sırasız olabilir: MOT-BEY-13b ile aynı dosya (motor/yolharitasi/kos.py), aralarında bağ yok; MOT-EKP-17 sırasız olabilir: MOT-BEY-17 ile aynı dosya (motor/yolharitasi/kos.py), aralarında bağ yok. Ne yapılsın?
+  - secenek:: Bulgudaki taşıma / sıra düzeltmesi yapılsın
+  - secenek:: Maddeler böyle kalsın
+  - oneri:: Bulgudaki taşıma / sıra düzeltmesi yapılsın
+- [ ] **18** Vekil kuralı küresel CLAUDE.md ve yh-isci ajanına da yazılsın [id:: mot-bey-18] ^mot-bey-18
+  - efor:: sonnet-medium
+  - dosyalar:: .claude/agents/yh-isci.md,~/.claude/CLAUDE.md
+  - sade:: Gereksiz soru sormama kuralı yol haritası kullanmayan projelerde de geçerli olsun.
+  - kuyruk:: sonra
+  - bulundu:: mot-bey-14a

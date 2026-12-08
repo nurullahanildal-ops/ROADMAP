@@ -1,10 +1,10 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %97 (1040 / 1071 yaprak) · güncellendi 2026-12-08T01:46:01+03:00
+yol-haritasi · %96 (1040 / 1073 yaprak) · güncellendi 2026-12-08T01:54:22+03:00
 
-▶ **[[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-2a|EKO-KTL-2a]]** Kurulum ve klon · sırada
-  Ekosistem › FAZ 2 Laptop katılım kapısı › 2 › 2a
+▶ **[[Beyin ve devir 3 — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı#^mot-bey-14a|MOT-BEY-14a]]** Skill, ajan ve küresel kural · yapılıyor
+  Motor › Beyin ve devir (3. parça) › 14 › 14a
 
 ## Sırada
 
@@ -22,6 +22,7 @@ yol-haritasi · %97 (1040 / 1071 yaprak) · güncellendi 2026-12-08T01:46:01+03:
 - [[FAZ 7 Profesyonel kokpit — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-4b|EKO-KPT-4b]] Ekosistem grafiği yazıldı ama ekranda çizilmiyor: çizim kütüphanesini panele yükleyen satırı otomatik izin denetimi reddetti (gerekçe: gözetimi zayıflatma). Kütüphane depoda gömülü, onayladığın sürüm. Bu satır nasıl eklensin?
 - [[FAZ 7 Profesyonel kokpit — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-6a|EKO-KPT-6a]] Çıktı kartı listedeki tek klasörle ekranda görünmez: eklentinin ana ve tanım dosyası, ajan çıktılarını okuyan motor dosyası ve testler de değişmeli. Bu iş onları da değiştirebilsin mi?
 - [[Beyin ve devir — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı#^mot-bey-16|MOT-BEY-16]] «mot-bey» iş türünde 5 iş skill'siz bitti. Bu tür için skill üretilsin mi?
+- [[Beyin ve devir 3 — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı#^mot-bey-17|MOT-BEY-17]] Yeni maddelerde yer / sıra: MOT-BEY-17 sırasız olabilir: MOT-BEY-13b ile aynı dosya (motor/yolharitasi/kos.py), aralarında bağ yok; MOT-EKP-17 sırasız olabilir: MOT-BEY-17 ile aynı dosya (motor/yolharitasi/kos.py), aralarında bağ yok. Ne yapılsın?
 - [[Herkese açık sürüm 6 — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-18|YAY-HER-18]] YAY-HER-18 Sorgu düzeltmesi: Paketteki tek YÜKSEK motor bulgusu yanlış alarm. K-0409 ile K-0411 birb…: bu alandaki işler senin onayınla yürür. Koşu bu işi şimdi yapsın mı; onaylıyor musun? (verilirse maddeye `onay:: kisi` yazılır); onaylıyor musun?
 
 ## Engelli
