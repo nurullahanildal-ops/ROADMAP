@@ -1,7 +1,7 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %98 (1084 / 1096 yaprak) · güncellendi 2026-12-08T22:42:28+03:00
+yol-haritasi · %98 (1085 / 1097 yaprak) · güncellendi 2026-12-08T23:16:07+03:00
 
 ▶ **[[Plan yürütücü 23 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-119c|MOT-KOS-119c]]** Gerçek laptopta tek uzak tam takım denemesi (ana oturum, ssh) · sırada
   Motor › Plan yürütücü (23. parça) › 119 › 119c
@@ -12,10 +12,6 @@ yol-haritasi · %98 (1084 / 1096 yaprak) · güncellendi 2026-12-08T22:42:28+03:
 2. [[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-3c|EKO-KTL-3c]] `yh eko kapi laptop`
 3. [[FAZ 1 Ortak Git altyapısı 2 — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-10|EKO-GIT-10]] Gitea Actions runner: CI yerelde koşsun
 
-## Kişi kararı bekliyor
-
-- [[Plan yürütücü 25 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-119e|MOT-KOS-119e]] Yeni maddelerde yer / sıra: MOT-KOS-119e sırasız olabilir: EKO-KTL-3c ile aynı dosya (motor/yolharitasi/cli.py), aralarında bağ yok (+2 madde daha). Ne yapılsın?
-
 ## Engelli
 
 - [[Plan yürütücü 23 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-122|MOT-KOS-122]] Uzak tam takım ölçümü: aynı HEAD'de yerel ve laptop süresi · S-0088
@@ -24,4 +20,4 @@ yol-haritasi · %98 (1084 / 1096 yaprak) · güncellendi 2026-12-08T22:42:28+03:
 
 - [[S-0088 yh kos teşhis (bağımlılık) MOT-KOS-119 kodu kendi]] (engel)
 
-Biten / iptal yaprak: 1108
+Biten / iptal yaprak: 1109
