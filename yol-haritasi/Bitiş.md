@@ -41,5 +41,6 @@ gantt
   section Kilometre taşı yok
   Beyin ve devir (3. parça) :a12, after a1, 1d
   Ekip kipi — her makine GitHub klonundan bağımsız geliştirici :a13, after a1, 1d
-  Plan yürütücü (23. parça) :a14, 2026-12-08, 1d
+  Plan yürütücü (26. parça) :a14, 2026-12-08, 1d
+  Plan yürütücü (23. parça) :a15, after a14, 1d
 ```

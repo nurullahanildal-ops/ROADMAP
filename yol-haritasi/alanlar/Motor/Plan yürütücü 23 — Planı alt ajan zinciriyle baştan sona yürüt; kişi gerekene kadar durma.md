@@ -30,7 +30,7 @@ kod: MOT-KOS
   - dosyalar:: motor/yolharitasi/kos.py,tests/test_tam_takim_uzak.py
   - sade:: Uzun test turu ikinci bilgisayarda koşar; o kapalıysa eskisi gibi burada koşar.
   - kanit:: test 14/14 tests/test_tam_takim_uzak.py · ölçüm: etkilenen 1109 test OK (9 atlanan) · dosya: motor/yolharitasi/kos.py · ruff/mypy temiz
-- [ ] **119c** Gerçek laptopta tek uzak tam takım denemesi (ana oturum, ssh) [id:: mot-kos-119c] [dependsOn:: mot-kos-119b] ^mot-kos-119c
+- [ ] **119c** Gerçek laptopta tek uzak tam takım denemesi (ana oturum, ssh) [id:: mot-kos-119c] [dependsOn:: mot-kos-119b, mot-kos-119d] ^mot-kos-119c
   - oturum:: elle
   - kanit:: 2026-12-07 elle oturum ölçümü: masaüstünden Windows OpenSSH ile laptop girişi çalışıyor (ssh laptop hostname -> Nurullah), ama SSH oturumunda py -3.12 "Program py.exe failed to run: Erişim engellendi" (laptop Uygulama Denetimi SSH oturumunda Python başlatmayı engelliyor); uzak tam takım bu yüzden yerelde koşuyor. Git Bash ssh.exe aynı anahtarla reddediliyor, motor Windows OpenSSH kullanmalı. İki işçi denemesi (sonnet, opus-high) 3600 sn zaman aşımına düştü.
   - ust:: mot-kos-119
