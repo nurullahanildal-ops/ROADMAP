@@ -3,7 +3,7 @@
 Kod üretir; asıl kaynak alan notları. Kişinin notu bloğun dışına.
 
 <!-- yh:roadmap -->
-**%98 bitti** (1080 / 1096) · FAZ %97 · bitiş ~1 gün
+**%98 bitti** (1081 / 1096) · FAZ %97 · bitiş ~1 gün
 
 **Kilometre taşları:** ~~FAZ 0 Keşif ve ana plan~~ · FAZ 1 Ortak Git altyapısı %97 · FAZ 2 Laptop katılım kapısı %72 · FAZ 3 Ortak sözleşmeler ve çekirdek %0 · FAZ 4 Ortak beyin ve beceriler %0 · FAZ 5 Bilgi indeksi ve token %0 · FAZ 6 C diski ve fiziksel düzen %0 · ~~FAZ 7 Profesyonel kokpit~~ · FAZ 8 VAREZ tam entegrasyon %0 · FAZ 9 Ortak doğrulama ve teslim %0 · v0.1 Özel yetenek reposu %88 · v1.0 Açık sürüm %75
 
@@ -11,7 +11,7 @@ Kod üretir; asıl kaynak alan notları. Kişinin notu bloğun dışına.
 **Sıradaki:** 2. [[Plan yürütücü 23 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-119c|MOT-KOS-119c]] · 3. [[FAZ 1 Ortak Git altyapısı 2 — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-10|EKO-GIT-10]] · 4. [[Beyin ve devir 3 — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı#^mot-bey-13b|MOT-BEY-13b]]
 **Bekleyen sorular (3):** [[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-3c|EKO-KTL-3c]] · [[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-7|EKO-KTL-7]] · [[Plan yürütücü 25 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-119e|MOT-KOS-119e]]
 **Açık sorunlar (2):** [[S-0088 yh kos teşhis (bağımlılık) MOT-KOS-119 kodu kendi|S-0088]] · [[S-0145 Skill önerisi «eko-ktl» iş türü tekrarlıyor|S-0145]]
-**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~2 gün · güven orta (1037 bitti kaydı, 14 gün)
+**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~2 gün · güven orta (1038 bitti kaydı, 14 gün)
 
 ```mermaid
 flowchart TD
@@ -315,11 +315,7 @@ flowchart TD
 - ~~[[Sorgu — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor|Sorgu]]~~
 - ~~[[Sorgu 2 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor|Sorgu (2. parça)]]~~
 - ~~[[Sorgu 3 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor|Sorgu (3. parça)]]~~
-- -- **[[Sorgu 4 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor|Sorgu (4. parça)]]**
-  - ~~[[Sorgu 4 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-20|20 Teşhis bulgusu sorgula kaydına girsin: teshis merceği süzgeçte, kanıt olaylar.jsonl satırı; teşhis özeti satır numarası versin, test_yh_soru_uctan_uca expectedFailure kalksın]]~~
-  - ~~[[Sorgu 4 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-22|22 /yh-soru talimatı motorla uyuşmuyor: süzgeç düğümsüz teşhis sorusunu reddediyor, bulgu 'baslik' değil 'ozet' istiyor]]~~
-  - ~~[[Sorgu 4 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-23|23 Sorgu taraması şablon sorularında kimliği farklı kararları çelişki saymasın; düzen kaydı kaynağı kisi olmasın]]~~
-  - [[Sorgu 4 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-24|24 Sorgu düzeltmesi: Paketteki tek YÜKSEK motor bulgusu yanlış alarm. K-0409 ile K-0411 birbiriyle çe]] · sıra 5
+- ~~[[Sorgu 4 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor|Sorgu (4. parça)]]~~
 - ~~[[Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test|Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı]]~~
 - ~~[[Verim ve güvence 2 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test|Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı (2. parça)]]~~
 - ~~[[Verim ve güvence 3 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test|Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı (3. parça)]]~~

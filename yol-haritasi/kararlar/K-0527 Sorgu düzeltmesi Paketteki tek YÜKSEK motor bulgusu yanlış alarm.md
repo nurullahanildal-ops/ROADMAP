@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: kisi
 tarih: 2026-12-08
 dugum: mot-srg-24
+uygulandi: 2026-12-08
 ---
 # K-0527 YAY-HER-18 Sorgu düzeltmesi: Paketteki tek YÜKSEK motor bulgusu yanlış alarm. K-0409 ile K-0411 birb…: bu alandaki işler senin onayınla yürür. Koşu bu işi şimdi yapsın mı; onaylıyor musun? (verilirse maddeye `onay:: kisi` yazılır); onaylıyor musun?
 

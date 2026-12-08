@@ -28,6 +28,12 @@ class SorguTaraTesti(KasaTesti):
         self.assertEqual(s["sayim"]["A"], 1)
         self.assertTrue(any(b["gecis"] == "A" and b["onem"] == "YÜKSEK" for b in s["bulgular"]))
 
+    def test_sablon_soru_farkli_madde_celiski_degil_A(self) -> None:
+        soru = "{} maddesi iptal edilmiş maddesine bağlı; bağ ne olsun?"
+        bilgi.karar_yaz(self.ayar, soru.format("YAY-HER-1"), "bağı kaldır", kapsam="proje", konu="bayat-bag")
+        bilgi.karar_yaz(self.ayar, soru.format("YAY-HER-2"), "bağı koru", kapsam="proje", konu="bayat-bag")
+        self.assertEqual(sorgu_tara.tara(self.ayar, self.harita())["sayim"]["A"], 0)
+
     def test_riskli_karar_I(self) -> None:
         k = bilgi.karar_yaz(self.ayar, "Veritabanı?", "sqlite", kapsam="proje")
         self.assertEqual(sorgu_tara.tara(self.ayar, self.harita())["sayim"]["I"], 0)  # anılmayan karar riskli değil
