@@ -2696,7 +2696,8 @@ SOZLESME = (
     'koşar), kanıtla kapat: `yh bitti <ID> --kanit "…"`. Kanıt uydurulmaz.\n'
     "- Yasak: commit, push, ağ, paket kurulumu, korunan yollar, maddenin dosyaları dışına yazma, başka ajan başlatma, "
     'kişiye soru (gerekirse `yh sor --kisiye "<soru>" --dugum <ID> --secenek "<A>" --secenek "<B>" [--secenek "<C>"] '
-    '--oneri "<A>"` ve dur; seçenekler bu sorunun gerçek cevapları, kalıp "Şimdi yap / Bekle" değil; kişi kendi '
+    '--oneri "<A>"`; `OTONOM` / `CEVAP` gelirse durma, o cevapla sür; yalnız `SOR` gelirse dur. Vekil kuralı: '
+    "`beyin.md`; seçenekler bu sorunun gerçek cevapları, kalıp \"Şimdi yap / Bekle\" değil; kişi kendi "
     "cevabını ayrıca yazabilir).\n"
     "- Git: `git stash` (list / show dışında), `git checkout -- …`, `git restore`, `git reset --hard`, `git clean -f` "
     "yasak: ağaç paylaşılır, başka işi siler (K-0141). Önceden var olan test hatası için `yh kos onceki-test`.\n"

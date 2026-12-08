@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: kisi
 tarih: 2026-12-08
 dugum: mot-bey-17
+uygulandi: 2026-12-08
 ---
 # K-0525 Yeni maddelerde yer / sıra: MOT-BEY-17 sırasız olabilir: MOT-BEY-13b ile aynı dosya (motor/yolharitasi/kos.py), aralarında bağ yok; MOT-EKP-17 sırasız olabilir: MOT-BEY-17 ile aynı dosya (motor/yolharitasi/kos.py), aralarında bağ yok. Ne yapılsın?
 

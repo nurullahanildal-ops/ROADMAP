@@ -118,3 +118,6 @@
 - [[Tam takım süreç sayısı çekirdeğe göre]] — Tam takım 400-520 sn, koşu her turda bekliyor
 - [[Tekrar eden ret kanıttaki dosya oto commit'e girmiyor ; madd]] — 3 kez: kanıttaki dosya oto commit'e girmiyor: ; maddeye ekle (yh ayarla dosyalar
 - [[Dış sorun düzeltmesi bir makinede kalınca kanıt CI koşusu hi]] — Teşhis 'dış' sorunu açık kalır: düzeltme hazır ama yeni CI koşusu ve run linki y
+- [[Kanit dosyasi depo disindaysa (~.claude) dosya olarak goster]] — yh bitti --kanit 'dosya: ~/.claude/CLAUDE.md' -> 'kanit dosyasi yok'
+- [[Skill açıklaması modül adı yerine paket kodu üzerinden tetik]] — Skill token ortalaması skill'siz işlerin 5× üstünde çıktı (S-0140); description 
+- [[Ana sürücü boşta uzak ana dalı almazsa elle kapanan maddeyi]] — Masaüstü gece sürücüsü 'MOT-VRM-21e: 2 deneme kapanmadı' diye 1 saat bekledi; ma

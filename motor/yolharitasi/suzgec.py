@@ -467,20 +467,51 @@ def suz(
         return Sonuc("SOR", soru.strip(), secenekler=secenekler, oneri=oneri)
 
 
-def _kutuyu_kapat(ayar: Ayar, kod: str, metin: str) -> None:
-    """Vekilin cevapladığı maddenin ortak kutudaki (telefon) kaydı da kapanır; kutu hatası cevabı bozmaz."""
+def kutu_bayat_kapat(ayar: Ayar) -> int:
+    """Bu projenin ortak kutudaki (telefon) kayıtlarından maddesi artık soru beklemeyenler (`[?]` değil) kapanır:
+    kişi haritadan cevap verince ya da madde başka yoldan kapanınca kayıt bayat kalıyordu (2026-12-08: masaüstü
+    kutusunda 126 bayat soru). Haritada bulunmayan madde kodu (fikir sürücüsü kaydı) dokunulmaz. Döner: kapanan sayı."""
+    from . import kutu
+
+    h = Harita.yukle(ayar)
+    anahtar, kapanan = kutu._anahtar(ayar.kok), 0
+    for k in kutu.bekleyenler():
+        kod = str(k.get("madde", ""))
+        if not kod or kutu._anahtar(str(k.get("kok", ""))) != anahtar:
+            continue
+        m = h.maddeler.get(kod.strip().lower())
+        if m is None or m.kutu == "?":
+            continue
+        try:
+            kutu.kapat(str(k["kimlik"]), f"harita: {m.kod} artık soru beklemiyor [{m.kutu}]", kaynak="harita")
+            kapanan += 1
+        except YhHata:
+            pass
+    return kapanan
+
+
+def _kutuyu_kapat(ayar: Ayar, kod: str, metin: str, atla: str = "") -> None:
+    """Cevaplanan maddenin ortak kutudaki (telefon) kaydı da kapanır (vekil ya da kişi); kutu hatası cevabı bozmaz."""
     from . import kutu
 
     try:
         for k in kutu.bekleyenler():
-            if k.get("madde") == kod and kutu._anahtar(str(k.get("kok", ""))) == kutu._anahtar(ayar.kok):
-                kutu.kapat(str(k["kimlik"]), metin)
+            ayni_kok = kutu._anahtar(str(k.get("kok", ""))) == kutu._anahtar(ayar.kok)
+            if k.get("madde") == kod and k.get("kimlik") != atla and ayni_kok:
+                kutu.kapat(str(k["kimlik"]), metin, kaynak="harita")
     except (OSError, YhHata) as e:
         olay.yaz(ayar.durum_dizini, "kutu_hata", id=kod, hata=str(e)[:120])
 
 
 def cevap(
-    ayar: Ayar, kimlik: str, cevap_metni: str, kapsam: str = "madde", konu: str = "", kaynak: str = "kisi", gerekce: str = ""
+    ayar: Ayar,
+    kimlik: str,
+    cevap_metni: str,
+    kapsam: str = "madde",
+    konu: str = "",
+    kaynak: str = "kisi",
+    gerekce: str = "",
+    kutu_kimlik: str = "",
 ) -> dict[str, Any]:
     """Kişinin cevabı: karar notu olur, madde [?] -> [ ], açık `karar` sorunu kapanır. `kaynak` vekil ise (MOT-BEY-13)
     yalnız bu madde açılır; kişi kapısı açılmaz (`kapi_cevabi_uygula` yalnız kişi kararına bakar)."""
@@ -528,8 +559,7 @@ def cevap(
                     h = Harita.yukle(ayar)
         olay.yaz(ayar.durum_dizini, "cevap", id=m.id, karar=k.id, ayni=ayni or None)
         kodlar = [Harita.yukle(ayar).madde(i).kod for i in ayni]
-    if kaynak == VEKIL:
-        _kutuyu_kapat(ayar, m.kod, cevap_metni)
+    _kutuyu_kapat(ayar, m.kod, cevap_metni, kutu_kimlik)  # kutudan gelen cevap kendi kaydını kendisi kapatır
     kapi_cevabi_uygula(ayar, {m.id, *ayni})
     sonuc: dict[str, Any] = {"karar": k.id, "madde": m.kod, "kapanan_sorun": kapanan, "ayni_soru": kodlar}
     from . import onaytur
@@ -550,6 +580,9 @@ def kutu_cevap(kimlik: str, girdi: str, kanal: str = "") -> dict[str, Any]:
     if k is None:
         raise YhHata(f"kutu: {kimlik} yok")
     if k.get("durum") != kutu.DURUM_BEKLIYOR:
+        if k.get("kaynak") == "harita":  # haritadan cevaplanıp kapanmıştı: geç gelen telefon cevabı hata değil
+            return {"kimlik": kimlik, "cevap": str(k.get("cevap", "")), "kok": str(k.get("kok", "")), "kanal": kanal,
+                    "zaten": True}
         raise YhHata(f"kutu: {kimlik} zaten kapalı")
     metin = kutu.coz(k, girdi)
     kok = Path(str(k.get("kok", "")))
@@ -560,11 +593,12 @@ def kutu_cevap(kimlik: str, girdi: str, kanal: str = "") -> dict[str, Any]:
     ayar = ayarmod.yukle(kok)
     # sürücü sorusunun `madde`si sürücü kimliğidir (FS-…, haritada yok, MOT-BAS-136c): cevap yalnız kutuya yazılır
     if madde and not re.fullmatch(r"FS-\d+", madde) and Harita.yukle(ayar).madde(madde).kutu == "?":
-        rc = cevap(ayar, madde, metin)
+        rc = cevap(ayar, madde, metin, kutu_kimlik=kimlik)
         sonuc.update(rc)
         sonuc["acildi"] = bool(rc.get("acildi", True))
     olay.yaz(ayar.durum_dizini, "kutu_cevap", id=madde or None, kutu=kimlik, kanal=kanal or None)
-    kutu.kapat(kimlik, metin)
+    if (son := kutu.bul(kimlik)) is not None and son.get("durum") == kutu.DURUM_BEKLIYOR:  # cevap() kapatmış olabilir
+        kutu.kapat(kimlik, metin)
     return sonuc
 
 

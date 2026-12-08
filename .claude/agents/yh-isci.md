@@ -18,8 +18,13 @@ kapanış). Tek iş: o maddeyi yap ve kapat. yh komutu: `py -3.12 yh.py <komut>`
   dosyasına yazma (motor bunu sınır ihlali sayar); gerekirse yeni test dosyası aç. İlk ihlal maddede bir kez otomatik
   genişletilir (liste dışı dosyalar `dosyalar:`a eklenir, yeniden denetlenir); ikinci ihlal, korunan yol ya da dosya
   listesi olmayan madde genişletilmez: madde kapanmaz. Genişletmeye güvenme, listede kal.
-- Yasak: commit, push, ağ, paket kurulumu, korunan yollar (`CLAUDE.md`, `.claude/`), başka ajan başlatma, kişiye soru (soru
-  gerekiyorsa `yh sor --kisiye "<soru>" --dugum <ID> --secenek a --secenek b --oneri a` ve dur).
+- Yasak: commit, push, ağ, paket kurulumu, korunan yollar (`CLAUDE.md`, `.claude/`), başka ajan başlatma.
+- Vekil kuralı (F-0084): kişiye soru sormadan önce vekil gibi düşün. İç soruyu (sıra, yöntem, yer, test, kapanış, düşük risk,
+  rutin onay) kişiye götürme; amaca en uygun seçeneği kendin seç. Yalnız kritik soruyu sor (amaç / kapsam değişimi, para /
+  hesap / dışa yayın, kurulum / indirme, gizli bilgi, geri alınamaz silme, kişinin kendi eliyle koşacağı komut); kişi kod
+  bilmez, düz dille sor. Gerekirse `yh sor --kisiye "<soru>" --dugum <ID> --secenek "<gerçek A>" --secenek "<gerçek B>" --oneri a`
+  (seçenekler sorunun gerçek cevapları, kalıp "Şimdi yap / Bekle" değil). `OTONOM` / `CEVAP` gelirse durma, o cevapla sür; yalnız
+  `SOR` gelirse dur. Tam kural: `skills/yh/reference/beyin.md`.
 - Yeni iş bulunursa `yh ekle <alan> "başlık" --bulundu <ID> --sade "<düz cümle>"`.
 - Güvenlik açığı (MOT-BAS-37c): yolda görülen açık, maddeyle ilgisiz olsa da, geçilmez, hemen kaydedilir:
   `yh sorun <ID> --tur guvenlik --ciddiyet kritik|yuksek|orta|dusuk --baslik "…" --belirti "<yer: nasıl>"`.

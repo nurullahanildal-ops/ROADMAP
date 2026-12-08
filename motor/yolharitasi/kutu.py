@@ -133,8 +133,9 @@ def bul(kimlik: str) -> dict[str, Any] | None:
     return next((k for k in oku() if k["kimlik"] == kimlik), None)
 
 
-def kapat(kimlik: str, cevap: str = "") -> dict[str, Any]:
-    """Bekleyen soruyu kapatır (cevap metniyle); yoksa ya da zaten kapalıysa YhHata."""
+def kapat(kimlik: str, cevap: str = "", kaynak: str = "") -> dict[str, Any]:
+    """Bekleyen soruyu kapatır (cevap metniyle); yoksa ya da zaten kapalıysa YhHata. `kaynak` "harita": soru
+    kutudan değil haritadan cevaplandı (sonradan gelen telefon cevabı hata vermez, `suzgec.kutu_cevap`)."""
     with _kilit():
         kayitlar = oku()
         for k in kayitlar:
@@ -143,6 +144,8 @@ def kapat(kimlik: str, cevap: str = "") -> dict[str, Any]:
                     raise YhHata(f"kutu: {kimlik} zaten kapalı")
                 k["durum"] = DURUM_KAPANDI
                 k["cevap"] = cevap
+                if kaynak:
+                    k["kaynak"] = kaynak
                 k["kapanis"] = datetime.now().isoformat(timespec="seconds")
                 _yaz(kayitlar)
                 return k
