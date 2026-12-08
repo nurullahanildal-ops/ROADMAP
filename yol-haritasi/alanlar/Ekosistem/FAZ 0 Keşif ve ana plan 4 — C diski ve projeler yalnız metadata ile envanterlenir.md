@@ -20,12 +20,14 @@ kilometre: "[[FAZ 0 Keşif ve ana plan]]"
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
   - kanit:: dosya: motor/yolharitasi/eko/kapi.py; dosya: tests/test_eko_kapi.py; test 14/14 (tests.test_eko_kapi); süzgeç bellekte @'siz eski hale alınınca test_dokuz_madde_gecer düştü; ruff ve mypy temiz
-- [ ] **33** Önlem: Test klonunda git kimliği yok: CI'da birleştirme commit'i düşer [id:: eko-ksf-33] ^eko-ksf-33
+- [x] **33** Önlem: Test klonunda git kimliği yok: CI'da birleştirme commit'i düşer [id:: eko-ksf-33] ^eko-ksf-33
   - oncelik:: P1
   - ders:: Test klonunda git kimliği yok CI'da birleştirme commit'i düş
   - kaynak:: ders Test klonunda git kimliği yok CI'da birleştirme commit'i düş
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
+  - dosyalar:: tests/__init__.py,tests/test_git_yalitimi.py
+  - kanit:: test 2/2 tests.test_git_yalitimi; git kullanan 101 test dosyası tek tek yeşil; ruff ve mypy temiz; dosya: tests/__init__.py; dosya: tests/test_git_yalitimi.py
 - [ ] **34** Önlem: Dal birleşmedi engeli: yama ana dalda eşdeğerse sahte [id:: eko-ksf-34] ^eko-ksf-34
   - oncelik:: P1
   - ders:: Dal birleşmedi engeli yama ana dalda eşdeğerse sahte
