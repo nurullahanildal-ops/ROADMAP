@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: kisi
 tarih: 2026-12-08
 dugum: eko-ktl-2b
+uygulandi: 2026-12-08
 ---
 # K-0543 EKO-KTL-2b laptopta yapılır: /yh-kos ile EKO-KTL-3a sahiplenilir, dalda commit, push, PR. Alt ajan bunu yapamaz (commit, push, ağ yasak). Nasıl ilerlesin?
 

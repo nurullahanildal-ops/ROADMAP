@@ -21,12 +21,13 @@ kod: MOT-KOS
   - karar:: K-0545
   - kanit:: test 23/23 tests/test_tam_takim_uzak.py · test 1224/1224 paket listesi (skipped=9) · dosya: motor/yolharitasi/uzak.py · dosya: motor/yolharitasi/kos.py · ruff temiz; mypy bu oturumda koşamadı (Uygulama Denetimi mypy DLL'ini engelledi) · yerel PowerShell uçtan uca duman: iş yaz + görev eylemi + git worktree + sonuç okundu · görev kaydı laptopta yapılmadı (kişi onayı, MOT-KOS-119e)
   - bulunan:: 0/1
-- [ ] **131** Koşu iki makinede kişi durdurana dek sürer (2026-12-08 duruş analizi) [id:: mot-kos-131] ^mot-kos-131
+- [x] **131** Koşu iki makinede kişi durdurana dek sürer (2026-12-08 duruş analizi) [id:: mot-kos-131] ^mot-kos-131
   - kabul:: 3 günlük olay günlüğündeki duruş sebepleri tek tek giderilir; her biri testle
   - efor:: opus-high
   - oncelik:: P0
   - kaynak:: 2026-12-08 kişi isteği: iki bilgisayarda koşu basit şeyler için durmadan sonuna kadar gitsin
   - sade:: Koşu basit sebeplerle durmasın, iki bilgisayar da boş kalmasın
+  - kanit:: test 3703/3703 tam takım OK (18 atlanan) · commit 7ffa3774 27f19173 7acb9b25 8fce80c2 c2cd067e 764e88ce · 6/6 alt madde (131a-f) · ruff/mypy temiz
   - [x] **131a** Panel, Ajan başlat ve fikir yürütücü sürücüyü gece kipinde açar [id:: mot-kos-131a] ^mot-kos-131a
     - kabul:: 29 'dur isteği (kişi döndü)' duruşunun 22'si kos kipinde açılan sürücülerdendi; kosBaslatKomutu, ikinci.kosa_ver, surucu.kos_adimi --kip gece verir
     - efor:: opus-high
