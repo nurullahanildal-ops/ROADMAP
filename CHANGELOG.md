@@ -20,6 +20,10 @@ sürüm numarası: [Semantic Versioning](https://semver.org/).
 
 ### Eklendi
 
+- Harita paneli sekmelere ayrıldı (MOT-HRT-55): Pano'da canlı koşu, senden beklenen, nerede kaldık, sorunlar, yol haritası
+  ve ayrıntı birlikte; Genel bakış, Projeler, İşler ve kararlar, Araçlar ve Komutlar ayrı sekmede, paneller tam boy okunur.
+  Sekmeler okla gezilir, son açılan sekme saklanır. Ekosistem Haritası artık çizilir (cytoscape panele yükleniyor), eklenti
+  güncellenince panel eski betiği önbellekten almaz.
 - Yarım hatta tek onay turu (MOT-BAS-26c): kişili adımlar `--tur` ile sorusunu erteler, `yh yarim tur` amaç, taban
   komutları, bulgular, boşluk ve ayıklama onaylarını tek soruda sorar; cevapsızken kod kapısı kapalı, cevap gelince zincir sürer.
 - Yarım hatta sorgu kendiliğinden (MOT-BAS-26d): mimari bulgulardan sonra `yh sorgula tara | paket | bulgu | uygula --tur`

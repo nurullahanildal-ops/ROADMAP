@@ -68,12 +68,18 @@ class YerlesimGocu(unittest.TestCase):
             self.assertEqual(self.ac(duzen)["bolme"], ["yol", "durum", "ajan", "yeni"])
 
     def test_dockview_kaydina_yeni_sekme_eklenir_kalkan_atilir(self):
-        r = self.ac({"gizli": {}, "dock": {"paneller": ["durum", "eski", "yol", "ajan"]}})
+        r = self.ac({"gizli": {}, "dockSurum": 2, "dock": {"paneller": ["durum", "eski", "yol", "ajan"]}})
         self.assertEqual(r["bolme"], ["durum", "yol", "ajan", "yeni"])
         self.assertEqual(r["eklenen"], [["yeni", "below"]])  # kayıtlı dizilim yeniden kurulmaz
 
+    def test_eski_surum_dock_kaydi_yeniden_dizilir(self):
+        """MOT-HRT-55: sekmeler öncesi (sürümsüz) dockview kaydı bütün panelleri taşır; yeni Pano düzeni sıfırdan kurulur."""
+        r = self.ac({"gizli": {}, "dock": {"paneller": ["durum", "eski", "yol", "ajan"]}})
+        self.assertEqual(r["bolme"], ["yol", "durum", "ajan", "yeni"])
+        self.assertEqual(r["eklenen"][0], ["yol", ""])
+
     def test_yarida_patlayan_kayit_panel_kaybettirmez(self):
-        r = self.ac({"sira": ["durum"], "gizli": {}, "dock": {"paneller": ["yol", "ajan"], "boz": True}})
+        r = self.ac({"sira": ["durum"], "gizli": {}, "dockSurum": 2, "dock": {"paneller": ["yol", "ajan"], "boz": True}})
         self.assertEqual(r["bolme"], ["durum", "yol", "ajan", "yeni"])
         self.assertEqual(r["gizli"], [])
 

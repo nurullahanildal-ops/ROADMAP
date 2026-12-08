@@ -74,24 +74,57 @@ class Yerlesim(unittest.TestCase):
     def test_metin_kacirilir(self) -> None:
         self.assertNotIn("<b>?", self.html())
 
-    def test_sayfada_tek_sekme_komutlar(self) -> None:
-        """Pano tek sayfa kalır; yalnız Pano / Komutlar sekmesi (MOT-HRT-27a) vardır, başka sekme yok."""
+    def test_sekmeler_tek_tanimdan(self) -> None:
+        """MOT-HRT-55 (kişi kararı 2026-12-08, MOT-HRT-27a'nın "tek sayfa"sını değiştirir): paneller sekmelere dağılır;
+        sekme listesi tek tablodan (SEKMELER) gelir, her panelin bir sekmesi vardır, Pano ve Komutlar her zaman durur."""
         s = (KOK / "harita" / "harita.html").read_text(encoding="utf-8")
         k = (KOK / "harita" / "kokpit.js").read_text(encoding="utf-8")
-        self.assertIn('[["pano", "Pano"], ["komutlar", "Komutlar"]]', k)
         self.assertEqual(k.count('role="tab"'), 1)
+        kod = (
+            "const k=require(process.argv[1]);const ids=k.SEKMELER.map(x=>x[0]);"
+            "process.stdout.write(JSON.stringify({ids,yetim:k.PANELLER.filter(p=>!ids.includes(p[4])).map(p=>p[0]),"
+            "pano:k.PANELLER.filter(p=>p[4]==='pano').map(p=>p[0])}))"
+        )
+        c = subprocess.run([NODE, "-e", kod, str(JS)], capture_output=True, text=True, encoding="utf-8", check=True)
+        r = json.loads(c.stdout)
+        self.assertEqual(r["ids"][0], "pano")
+        self.assertEqual(r["ids"][-1], "komutlar")
+        self.assertEqual(r["yetim"], [])
+        self.assertEqual(r["pano"], ["canli", "beklenen", "durum", "sorunlar", "yol", "ayrinti"])
         self.assertIn("yerlesimHtml(v, suz, canliD)", s)
         self.assertIn(".pano{display:flex;flex-wrap:wrap", s)  # MOT-HRT-29b: paneller akışta, yüzde genişlik
         self.assertIn("@media(max-width:900px){.pano>.panel{width:100%!important}}", s)
 
+    def test_sekme_secimi_ve_bos_sekme(self) -> None:
+        """MOT-HRT-55: seçili sekmenin gövdesi açık, ötekiler gizli; paneli olmayan sekme çubukta yok;
+        bilinmeyen ya da görünmeyen sekme seçilirse Pano açılır. Pano dışı panelde "Detaylar →" olmaz."""
+        kod = (
+            "const k=require(process.argv[1]);const v=JSON.parse(require('fs').readFileSync(0,'utf8'));const o={};"
+            "for(const s of ['genel','yok','araclar']){k.sekmeYap(s);o[s]=k.yerlesimHtml(v,{},null);}k.sekmeYap('pano');"
+            "process.stdout.write(JSON.stringify(o))"
+        )
+        r = json.loads(subprocess.run([NODE, "-e", kod, str(JS)], input=json.dumps(VERI), capture_output=True, text=True,
+                                      encoding="utf-8", check=True).stdout)
+        g = r["genel"]
+        self.assertIn('data-sekme-govde="pano" id="panoSekme" hidden', g)
+        self.assertIn('id="sekme-govde-genel" class="sekmegovde" data-sekme-govde="genel">', g)
+        self.assertIn('data-sekme="genel" aria-selected="true" tabindex="0"', g)
+        self.assertIn('id="pano-genel"', g)
+        genel_govde = g[g.index('id="pano-genel"'):]
+        self.assertNotIn("Detaylar →", genel_govde.split("data-sekme-govde=")[0])
+        self.assertIn('data-sekme-govde="pano" id="panoSekme">', r["yok"])  # bilinmeyen ad: Pano
+        if 'data-sekme="araclar"' not in r["araclar"]:  # Araçlar paneli verisi yoksa sekme de yok, Pano açılır
+            self.assertIn('data-sekme-govde="pano" id="panoSekme">', r["araclar"])
+
     def test_16a_tek_sayfa_bolgeleri(self) -> None:
+        """Bölgelerin sırası korunur; MOT-HRT-55'dan beri İlerleme / Gece "Genel bakış" sekmesinde, Pano'dan sonra."""
         h = self.html()
         parcalar = (
             'class="ust"', 'id="sonbak"', 'id="pano"', 'data-panel="canli" style', 'data-panel="beklenen" style',
             'data-panel="sorunlar" style', 'id="yol"', 'id="ayrinti"', 'data-panel="ilerleme" style', 'data-panel="gece" style')
         sira = [h.index(x) for x in parcalar]
         self.assertEqual(sira, sorted(sira))
-        self.assertEqual(h.count("Detaylar →"), 5)
+        self.assertEqual(h.count("Detaylar →"), 3)  # MOT-HRT-55: yalnız Pano kartlarında; öteki sekmede panel tam boy
         for ad in ("Son 7 gün", "İlerleme", "Sorunlar ve dersler", "Nerede kaldık, sırada ne var", "Kararlar",
                    "Gece raporu ve limitler"):
             self.assertIn(ad, h)

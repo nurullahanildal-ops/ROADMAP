@@ -11,7 +11,7 @@ EKLENTI = KOK / "eklenti" / "yh-harita"
 
 SAYFA = r"""
 const e = require(process.argv[1]);
-const a = { nonce: "N1", cspSource: "x:", kokpitUri: "k.js", dockUri: "v.js", dockPanelUri: "d.js" };
+const a = { nonce: "N1", cspSource: "x:", kokpitUri: "k.js", dockUri: "v.js", dockPanelUri: "d.js", grafUri: "c.js" };
 console.log(JSON.stringify([e.sayfa({}, a), e.sayfa({}, { nonce: "N1", kokpitUri: "k.js" })]));
 """
 
@@ -54,12 +54,12 @@ class DockPanel(unittest.TestCase):
 
     def test_sayfa_betikleri_nonce_ile_sirali(self):
         dolu, bos = self.kos(SAYFA, EKLENTI / "extension.js")
-        yerler = [dolu.index(x) for x in ('src="k.js"', 'src="v.js"', "delete document.createElement", 'src="d.js"', "function duzenUygula")]
+        yerler = [dolu.index(x) for x in ('src="k.js"', 'src="v.js"', 'src="c.js"', "delete document.createElement", 'src="d.js"', "function duzenUygula")]
         self.assertEqual(yerler, sorted(yerler))
         self.assertIn('<script nonce="N1" src="v.js">', dolu)
         self.assertIn("e.setAttribute('nonce','N1')", dolu)
         self.assertNotIn("delete document.createElement", bos)
-        for ad in ("media/vendor/dockview-core.min.js", "src/panel/dock.js"):
+        for ad in ("media/vendor/dockview-core.min.js", "media/vendor/cytoscape.min.js", "src/panel/dock.js"):
             self.assertTrue((EKLENTI / ad).is_file(), ad)
 
     def test_gizle_ac_sifirla_dar_ekran(self):

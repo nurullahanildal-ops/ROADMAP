@@ -128,7 +128,8 @@ class WebviewKurallari(unittest.TestCase):
             if 'type="application/json"' in e:
                 continue
             self.assertIn('nonce="' + nonce + '"', e, e)
-        self.assertIn('src="vscode-webview://x/kokpit.js"', h)  # yerel dosya asWebviewUri ile
+        # yerel dosya asWebviewUri ile; MOT-HRT-55: dosya damgası önbelleği deler (güncellemede eski betik gelmez)
+        self.assertRegex(h, r'src="vscode-webview://x/kokpit\.js\?v=\d+"')
         self.assertEqual([Path(k).name for k in o["kokler"]], ["harita", "media", "src"])
 
     def test_nonce_her_acilista_yeni(self):
