@@ -4,7 +4,7 @@ id: K-0527
 kapsam: madde
 kaynak: kisi
 tarih: 2026-12-08
-dugum: yay-her-18
+dugum: mot-srg-24
 ---
 # K-0527 YAY-HER-18 Sorgu düzeltmesi: Paketteki tek YÜKSEK motor bulgusu yanlış alarm. K-0409 ile K-0411 birb…: bu alandaki işler senin onayınla yürür. Koşu bu işi şimdi yapsın mı; onaylıyor musun? (verilirse maddeye `onay:: kisi` yazılır); onaylıyor musun?
 
@@ -14,5 +14,5 @@ dugum: yay-her-18
 
 <!-- yh:baglar -->
 ## Bağlar (yh üretti)
-- Maddeler: [[Herkese açık sürüm 6 — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-18|YAY-HER-18]]
+- Maddeler: [[Sorgu 4 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-24|MOT-SRG-24]]
 <!-- /yh:baglar -->

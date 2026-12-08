@@ -123,3 +123,6 @@
 - [[Ana sürücü boşta uzak ana dalı almazsa elle kapanan maddeyi]] — Masaüstü gece sürücüsü 'MOT-VRM-21e: 2 deneme kapanmadı' diye 1 saat bekledi; ma
 - [[Alt süreçle geçici klasöre yazan test kendi TEMP'ini vermeli]] — Tam takım TEMP'te yh-uzak artığı bıraktı
 - [[Sağlayıcı Gitea ama origin GitHub kalınca Gitea ana dalı ger]] — Gitea main 41 commit geride; laptop ls-remote eski main döndürdü; ekip sahiplik 
+- [[Panelden açılan koşu kişi yazınca duruyordu (kos kipi)]] — 3 günde 29 'DUR dur isteği (kişi döndü)'; koşu gece başlatıldı sanılırken herhan
+- [[İki makine aynı kapı sorusunu ayrı numarayla yazınca laptop]] — ekip_oto_al_red: yh/laptop/mot-bey-17 ve -18 Beyin ve devir 3 notunda çakışıyor;
+- [[Canlı depoyu klonlayan test ayrık HEAD'li tam takımda dalsız]] — test_guncelle_kurulumu_kaynaktan_ceker 9 kez yalnız tam takımda düştü, ağaçta ge

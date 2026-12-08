@@ -1,7 +1,7 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %98 (1074 / 1091 yaprak) · güncellendi 2026-12-08T19:33:09+03:00
+yol-haritasi · %98 (1075 / 1091 yaprak) · güncellendi 2026-12-08T19:34:05+03:00
 
 ▶ **[[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-3a|EKO-KTL-3a]]** İki yönlü Git · sırada
   Ekosistem › FAZ 2 Laptop katılım kapısı › 3 › 3a
@@ -11,6 +11,8 @@ yol-haritasi · %98 (1074 / 1091 yaprak) · güncellendi 2026-12-08T19:33:09+03:
 1. [[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-3a|EKO-KTL-3a]] İki yönlü Git
 2. [[Plan yürütücü 23 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-119c|MOT-KOS-119c]] Gerçek laptopta tek uzak tam takım denemesi (ana oturum, ssh)
 3. [[FAZ 1 Ortak Git altyapısı 2 — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-10|EKO-GIT-10]] Gitea Actions runner: CI yerelde koşsun
+4. [[Beyin ve devir 3 — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı#^mot-bey-13b|MOT-BEY-13b]] Her madde geçişinde en az tokenle vekil
+5. [[Sorgu 4 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-24|MOT-SRG-24]] Sorgu düzeltmesi: Paketteki tek YÜKSEK motor bulgusu yanlış alarm. K-0409 ile K-0411 birbiriyle çe
 
 ## Kişi kararı bekliyor
 
@@ -24,4 +26,4 @@ yol-haritasi · %98 (1074 / 1091 yaprak) · güncellendi 2026-12-08T19:33:09+03:
 
 - [[S-0088 yh kos teşhis (bağımlılık) MOT-KOS-119 kodu kendi]] (engel)
 
-Biten / iptal yaprak: 1097
+Biten / iptal yaprak: 1099

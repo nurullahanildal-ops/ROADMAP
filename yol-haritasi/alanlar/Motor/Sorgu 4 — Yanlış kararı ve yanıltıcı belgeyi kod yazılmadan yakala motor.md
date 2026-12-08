@@ -52,3 +52,16 @@ kod: MOT-SRG
   - bulundu:: mot-srg-21
   - oncelik:: P3
   - kanit:: 156 test geçti; şablon soruda madde kimliği farklı iki kayıt A bulgusu üretmiyor; düzen kaydı kaynak::sorgu yazıyor
+- [ ] **24** Sorgu düzeltmesi: Paketteki tek YÜKSEK motor bulgusu yanlış alarm. K-0409 ile K-0411 birbiriyle çe [id:: mot-srg-24] ^mot-srg-24
+  - efor:: sonnet-medium
+  - bulundu:: yay-her-1c
+  - alinti:: motor/yolharitasi/sorgu_tara.py:136#61546170
+  - soru:: YAY-HER-18 Sorgu düzeltmesi: Paketteki tek YÜKSEK motor bulgusu yanlış alarm. K-0409 ile K-0411 birb…: bu alandaki işler senin onayınla yürür. Koşu bu işi şimdi yapsın mı; onaylıyor musun? (verilirse maddeye `onay:: kisi` yazılır); onaylıyor musun?
+  - sorun:: S-0123
+  - secenek:: Evet, yap: Sorgu düzeltmesi: Paketteki tek YÜKSEK motor bulgusu yanlış…
+  - secenek:: Bekle: önce öbür işler bitsin, sonra sor
+  - secenek:: Hayır: Sorgu düzeltmesi: Paketteki tek YÜKSEK motor bulg… yapılmasın
+  - oneri:: Evet, yap: Sorgu düzeltmesi: Paketteki tek YÜKSEK motor bulgusu yanlış…
+  - karar:: K-0527
+  - onay:: kişi 2026-12-08: Evet, yap: Sorgu düzeltmesi: Paketteki tek YÜKSEK motor bulgusu yanlış alarm (K-0527)
+  - oncelik:: P3
