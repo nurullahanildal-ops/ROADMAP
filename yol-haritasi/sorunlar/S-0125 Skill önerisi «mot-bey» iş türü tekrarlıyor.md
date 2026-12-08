@@ -3,9 +3,10 @@ tur: sorun
 id: S-0125
 madde: mot-bey-12b
 sorun_turu: skill
-durum: acik
+durum: kapali
 tarih: 2026-12-08
 cozum: mot-bey-16
+kapanis: 2026-12-08
 ---
 # S-0125 Skill önerisi: «mot-bey» iş türü tekrarlıyor
 

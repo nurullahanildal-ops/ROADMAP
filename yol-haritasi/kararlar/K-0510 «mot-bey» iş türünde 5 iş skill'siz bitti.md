@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: kisi
 tarih: 2026-12-08
 dugum: mot-bey-16
+uygulandi: 2026-12-08
 ---
 # K-0510 «mot-bey» iş türünde 5 iş skill'siz bitti. Bu tür için skill üretilsin mi?
 
