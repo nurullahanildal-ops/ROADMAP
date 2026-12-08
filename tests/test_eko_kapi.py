@@ -128,11 +128,10 @@ class Rapor(IkiKlon):
         gercek = kapi.yerel_git(self.b)
 
         def calistir(*argv: str) -> tuple[int, str, str]:
-            for a in argv:
-                self.assertRegex(a, rf"\A(?:{kapi._GUVENLI.pattern})\Z")  # gerçek süzgeçle aynı (git@ dahil)
+            kapi.uzak_arguman_dogrula(argv)  # süzgeç yazıldığı gibi argümana: sahte adres çevrilmeden önce
             if argv == ("remote", "get-url", "origin"):
                 return 0, url, ""
-            return gercek(*argv)
+            return gercek(*("origin" if a == url else a for a in argv))
 
         return calistir
 
@@ -145,10 +144,7 @@ class Rapor(IkiKlon):
             # Sahte Gitea adresi push'ta yerel çıplak depoya döner.
             return gercek(*(str(self.ortak) if a.startswith("git@gitea:") else a for a in argv))
 
-        def laptop(*argv: str) -> tuple[int, str, str]:
-            ic = self._ssh_gibi(laptop_url)
-            return ic(*("origin" if a == laptop_url else a for a in argv))
-
+        laptop = self._ssh_gibi(laptop_url)
         return kapi.kapi_raporu(masaustu, laptop, self.a, "laptop", iz="deneme")
 
     def _gorev_birlestir(self) -> None:
@@ -158,6 +154,11 @@ class Rapor(IkiKlon):
         _git(self.a, "merge", "--no-ff", "-m", "yh ekip al: yh/laptop/is", "yh/laptop/is")
         _git(self.a, "push", "origin", "main")
         _git(self.b, "pull", "origin", "main")
+
+    def test_sahte_laptop_gercek_suzgec_kadar_siki(self) -> None:
+        url = "git@gitea:v/de po.git"
+        with self.assertRaises(YhHata):
+            self._ssh_gibi(url)("push", url, "HEAD:refs/yh/kapi/x")
 
     def test_dokuz_madde_gecer(self) -> None:
         self._gorev_birlestir()

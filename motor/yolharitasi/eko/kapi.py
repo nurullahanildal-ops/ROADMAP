@@ -60,6 +60,13 @@ def yerel_git(kok: Path) -> Git:
     return calistir
 
 
+def uzak_arguman_dogrula(argv: tuple[str, ...]) -> None:
+    """Uzak kabuğa gidecek git argümanlarının süzgeci; testteki sahte makine de bunu çağırır, kopyalamaz."""
+    for a in argv:
+        if not _GUVENLI.fullmatch(a):
+            raise YhHata(f"uzak git argümanı güvenli değil: {a}")
+
+
 def ssh_git(hedef: str, klon: str) -> Git:
     """`hedef` makinesindeki `klon` deposunda git çalıştırır."""
     hedef_dogrula(hedef)
@@ -67,9 +74,7 @@ def ssh_git(hedef: str, klon: str) -> Git:
         raise YhHata(f"klon yolunda tırnak olamaz: {klon}")
 
     def calistir(*argv: str) -> tuple[int, str, str]:
-        for a in argv:
-            if not _GUVENLI.fullmatch(a):
-                raise YhHata(f"uzak git argümanı güvenli değil: {a}")
+        uzak_arguman_dogrula(argv)
         komut = f'git -C "{klon}" ' + " ".join(argv)
         try:
             c = subprocess.run(
