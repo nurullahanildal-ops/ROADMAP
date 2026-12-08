@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: kisi
 tarih: 2026-12-08
 dugum: eko-ktl-3c
+uygulandi: 2026-12-08
 ---
 # K-0559 EKO-KTL-3c komutu hazır, gerçek iki makinede koşulması kaldı. Koşu laptopa SSH ile bağlanır ve Gitea'ya geçici sınama ref'leri iter (sonra siler); alt ajana ağ yasak. Nasıl koşulsun?
 
