@@ -808,10 +808,21 @@ function csp(nonce, cspSource) {
     "font-src " + k].join("; ");
 }
 
-// ayar: {nonce, cspSource, kokpitUri}; yoksa (sınama / eski çağrı) betik gömülür, CSP yazılmaz.
+// dockview (EKO-KPT-2a): kütüphane stilini <style> öğesiyle kendi ekler; yüklenirken o öğeye nonce verilir (CSP).
+function dockBetikleri(ayar) {
+  if (!ayar || !ayar.dockUri || !ayar.dockPanelUri) return "";
+  const n = ' nonce="' + ayar.nonce + '"';
+  return "<script" + n + ">(function(){var o=document.createElement.bind(document);document.createElement=function(a,b){var e=o(a,b);" +
+    "if(String(a).toLowerCase()==='style')e.setAttribute('nonce','" + ayar.nonce + "');return e;};})();</script>" +
+    "<script" + n + ' src="' + ayar.dockUri + '"></script>' +
+    "<script" + n + ">delete document.createElement;</script>" +
+    "<script" + n + ' src="' + ayar.dockPanelUri + '"></script>';
+}
+
+// ayar: {nonce, cspSource, kokpitUri, dockUri, dockPanelUri}; yoksa (sınama / eski çağrı) betik gömülür, CSP yazılmaz.
 /**
  * @param {any} veri harita.json içeriği
- * @param {{nonce?: string, cspSource?: string, kokpitUri?: string}} [ayar]
+ * @param {{nonce?: string, cspSource?: string, kokpitUri?: string, dockUri?: string, dockPanelUri?: string}} [ayar]
  * @returns {string} panel HTML'i
  */
 function sayfa(veri, ayar) {
@@ -824,7 +835,7 @@ function sayfa(veri, ayar) {
     const js = fs.readFileSync(path.join(KAYNAK, "kokpit.js"), "utf8").replace(/<\/script/g, "<\\/script");
     betik = "<script" + n + ">\n" + js + "\n</script>";
   }
-  const gomulu = '<script id="veri" type="application/json">' + j + "</script>\n" + betik;
+  const gomulu = '<script id="veri" type="application/json">' + j + "</script>\n" + betik + dockBetikleri(ayar);
   const bolum = motorBolumu(veri && veri.motorlar);
   if (bolum) html = html.replace('<div id="cekmece"></div>', (c) => '<div id="motorlar">' + bolum + "</div>" + MOTOR_DINLE + c);
   html = html.replace('<script src="kokpit.js"></script>', () => gomulu);
@@ -1240,14 +1251,19 @@ function activate(context, vscode, calistir) {
     }
     // retainContextWhenHidden: sekme değişince sayfa baştan yüklenmez (açık okuyucu, kaydırma, yazılan cevap, seçim kalır)
     const secenek = { enableScripts: true, retainContextWhenHidden: true };
-    if (vscode.Uri && vscode.Uri.file) secenek.localResourceRoots = [vscode.Uri.file(KAYNAK)];
+    if (vscode.Uri && vscode.Uri.file) secenek.localResourceRoots = [KAYNAK, path.join(__dirname, "media"), path.join(__dirname, "src")].map((d) => vscode.Uri.file(d));
     panel = vscode.window.createWebviewPanel("yhHarita", "yh Harita", vscode.ViewColumn.Beside, secenek);
     const simdiki = jsonOku(path.join(k, ...DURUM, "harita.json")) || {};
     sonbak = sonBakisFark(simdiki, durum ? durum.get("yh.sonBakis") : null);
     if (durum) durum.update("yh.sonBakis", anlik(simdiki, new Date().toISOString().slice(0, 16).replace("T", " ")));
     const wv = panel.webview;
     const ayar = { nonce: nonceUret(), cspSource: wv.cspSource || "" };
-    if (wv.asWebviewUri && vscode.Uri && vscode.Uri.file) ayar.kokpitUri = String(wv.asWebviewUri(vscode.Uri.file(path.join(KAYNAK, "kokpit.js"))));
+    if (wv.asWebviewUri && vscode.Uri && vscode.Uri.file) {
+      const uri = (...p) => String(wv.asWebviewUri(vscode.Uri.file(path.join(...p))));
+      ayar.kokpitUri = uri(KAYNAK, "kokpit.js");
+      ayar.dockUri = uri(__dirname, "media", "vendor", "dockview-core.min.js");
+      ayar.dockPanelUri = uri(__dirname, "src", "panel", "dock.js");
+    }
     wv.html = sayfa(jsonOku(path.join(k, ...DURUM, "harita.json")) || {}, ayar);
     if (panel.webview.onDidReceiveMessage) panel.webview.onDidReceiveMessage((m) => {
       if (m && m.hazir) { // sayfa betiği yüklendi: ilk ileti kaybolmasın, kenardan bekleyen tık gitsin
@@ -1551,6 +1567,13 @@ function activate(context, vscode, calistir) {
     const nabiz = setInterval(() => { if (gorunum && kok() && canliDurum(kok(), Date.now() / 1000).canli) kenarYaz(); }, 30000);
     if (nabiz.unref) nabiz.unref();
     context.subscriptions.push({ dispose: () => clearInterval(nabiz) });
+  }
+  if (vscode.window.createTreeView && vscode.EventEmitter) { // Dosya Merkezi (EKO-KPT-5a): açık proje + bağlı projeler
+    require("./src/dosya").kaydet(context, vscode, () => new Promise((coz) => {
+      const k = kok(), acik = k ? [{ ad: path.basename(k), kok: k }] : [];
+      if (!k || !motorVar(k)) { coz(acik); return; }
+      calistir(k, projeKomutu(k), (err, out) => coz(acik.concat((err ? null : projeOzet(out)) || [])));
+    }));
   }
   context.subscriptions.push(vscode.commands.registerCommand("yh.eklentiyiGuncelle", eklentiGuncelle));
   context.subscriptions.push(vscode.commands.registerCommand("yh.yenile", () => elleUret()));
