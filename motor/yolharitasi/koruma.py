@@ -320,10 +320,39 @@ def git_durumu(ayar: Ayar) -> dict[str, Any]:
 
 
 EKIP_KAPANIS_ON = "commit: yh ekip: "
+# Yalnız ileri giden HEAD hareketleri: çalışma ağacından iş almaz (reset / checkout / rebase / amend burada yok).
+ILERI_ON = ("commit: ", "commit (merge): ", "commit (initial): ", "merge ")
 
 
-def ihlal_izi(ayar: Ayar, once: dict[str, Any]) -> str | None:
-    """İşçi sırasında stash sayısı değişti ya da HEAD hareket etti (checkout / reset / commit): kısa neden."""
+def _isci_dosyasi(yol: str, isci: set[str]) -> bool:
+    return yol in isci or any(yol.startswith(d.rstrip("/") + "/") for d in isci)
+
+
+def yan_commit(ayar: Ayar, once_reflog: str, isci: set[str]) -> list[str] | None:
+    """İşçi sürerken başka oturumun (kişinin sohbeti, ders, skill notu) düz ileri commit'i mi (2026-12-08: koşu bu yüzden
+    üç kez "git ihlali" ile durdu). Koşul: işçinin dosya bilgisi var, bütün yeni reflog girdileri commit / birleşim, eski
+    HEAD yenisinin atası, değişen yolların hiçbiri işçinin yazdığı ya da bildirdiği dosya değil. Öyleyse reflog konuları,
+    değilse None (işçinin kendi commit'i yine ihlal)."""
+    from .is_birlestir import yeni_reflog
+
+    isci = {y.strip().replace("\\", "/") for y in isci if y.strip()}
+    if not isci or not once_reflog:
+        return None
+    yeni = yeni_reflog(ayar, once_reflog)
+    if not yeni or not all(a.startswith(ILERI_ON) for a in yeni):
+        return None
+    eski = once_reflog.split()[0]
+    if _git(ayar.kod_kok, "merge-base", "--is-ancestor", eski, "HEAD")[0] != 0:
+        return None
+    rc, s = _git(ayar.kod_kok, "diff", "--name-only", "--no-renames", eski, "HEAD")
+    if rc != 0 or any(_isci_dosyasi(y, isci) for y in s.splitlines() if y.strip()):
+        return None
+    return yeni
+
+
+def ihlal_izi(ayar: Ayar, once: dict[str, Any], isci: set[str] | None = None) -> str | None:
+    """İşçi sırasında stash sayısı değişti ya da HEAD hareket etti (checkout / reset / commit): kısa neden. `isci`:
+    işçinin yazdığı / bildirdiği dosyalar; verilirse başka oturumun bu dosyalara dokunmayan ileri commit'i ihlal değil."""
     sonra = git_durumu(ayar)
     if once.get("stash", -1) >= 0 and sonra["stash"] >= 0 and sonra["stash"] != once["stash"]:
         return f"stash sayısı {once['stash']} → {sonra['stash']}"
@@ -334,6 +363,11 @@ def ihlal_izi(ayar: Ayar, once: dict[str, Any]) -> str | None:
             return None
         # ekip kapanışı (MOT-EKP-3b, `yh kos kaydet` → ekip_kos.kapat): üye madde dalına `yh ekip: KOD` commit'i atar
         if surucu_birlesimi(ayar, once["reflog"], (EKIP_KAPANIS_ON,)):
+            return None
+        if isci and (yan := yan_commit(ayar, once["reflog"], isci)):
+            from . import olay
+
+            olay.yaz(ayar.durum_dizini, "kos_yan_commit", commitler=[a[:80] for a in yan[:5]])
             return None
         rc, s = _git(ayar.kod_kok, "reflog", "-n", "5", "--format=%gs")
         return f"HEAD hareket etti: {s.splitlines()[0][:80] if rc == 0 and s else '?'}"

@@ -288,6 +288,33 @@ class NoktaVeIzTesti(GitDepoTesti):
         git(self.kok, "commit", "-q", "-am", "işçi kendi commit'i")
         self.assertIn("HEAD hareket etti", str(koruma.ihlal_izi(self.ayar, once)))
 
+    def test_yan_oturumun_ilgisiz_commiti_ihlal_degil(self) -> None:
+        a = self.izli()
+        once = koruma.git_durumu(self.ayar)
+        a.write_text("işçi yazıyor\n", encoding="utf-8")  # işçinin commit'lenmemiş işi
+        (self.kok / "ders.md").write_text("ders\n", encoding="utf-8")
+        git(self.kok, "add", "ders.md")
+        git(self.kok, "commit", "-q", "-m", "yh: 1 ders")  # kişinin sohbeti araya commit attı
+        self.assertIsNone(koruma.ihlal_izi(self.ayar, once, {"a.txt"}))
+        self.assertTrue(any(k.get("olay") == "kos_yan_commit" for k in olay.oku(self.ayar.durum_dizini)))
+        self.assertIn("HEAD hareket etti", str(koruma.ihlal_izi(self.ayar, once)), "işçi dosyası bilinmiyorsa eskisi gibi")
+
+    def test_isci_dosyasina_dokunan_commit_ihlal(self) -> None:
+        a = self.izli()
+        once = koruma.git_durumu(self.ayar)
+        a.write_text("işçi commit'i\n", encoding="utf-8")
+        git(self.kok, "commit", "-q", "-am", "işçi kendi commit'i")
+        self.assertIn("HEAD hareket etti", str(koruma.ihlal_izi(self.ayar, once, {"a.txt"})))
+
+    def test_geri_reset_yan_commit_sayilmaz(self) -> None:
+        self.izli()
+        (self.kok / "b.txt").write_text("b\n", encoding="utf-8")
+        git(self.kok, "add", "b.txt")
+        git(self.kok, "commit", "-q", "-m", "b")
+        once = koruma.git_durumu(self.ayar)
+        git(self.kok, "reset", "-q", "--hard", "HEAD~1")
+        self.assertIn("HEAD hareket etti", str(koruma.ihlal_izi(self.ayar, once, {"a.txt"})))
+
     def test_onceki_test_headi_dener_agaca_dokunmaz(self) -> None:
         (self.kok / "a.txt").write_text("iyi\n", encoding="utf-8")
         git(self.kok, "add", "a.txt")

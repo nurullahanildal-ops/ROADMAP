@@ -108,19 +108,23 @@ def birlestir(ayar: Ayar, kod: str) -> dict[str, Any]:
     return {"kod": kod, "durum": "birlesti", "dal": dal, "sha": sha[:10]}
 
 
-def surucu_birlesimi(ayar: Ayar, once_reflog: str, onekler: tuple[str, ...] = ()) -> bool:
-    """İhlal izi için: `once_reflog` (`<sha> <ad>`) sonrası HEAD hareketlerinin hepsi sürücü birleşimi ya da geri alması mı.
-    `onekler` verilirse kabul edilen reflog önekleri onlardır (ekip kapanış commit'i gibi)."""
+def yeni_reflog(ayar: Ayar, once_reflog: str) -> list[str] | None:
+    """`once_reflog` (`<sha> <ad>`) sonrası HEAD reflog girdilerinin konuları (yeniden eskiye); bulunamazsa None."""
     rc, s = _g(ayar.kod_kok, "reflog", "-n", "30", "--format=%H|%gs")
     if rc != 0 or not once_reflog:
-        return False
+        return None
     once = once_reflog.split()[0]
-    yeni = []
+    yeni: list[str] = []
     for satir in s.splitlines():
         h, _, ad = satir.partition("|")
         if h == once:
-            break
+            return yeni
         yeni.append(ad)
-    else:
-        return False
-    return bool(yeni) and all(a.startswith(onekler or (REFLOG_ON, "revert:")) for a in yeni)
+    return None
+
+
+def surucu_birlesimi(ayar: Ayar, once_reflog: str, onekler: tuple[str, ...] = ()) -> bool:
+    """İhlal izi için: `once_reflog` (`<sha> <ad>`) sonrası HEAD hareketlerinin hepsi sürücü birleşimi ya da geri alması mı.
+    `onekler` verilirse kabul edilen reflog önekleri onlardır (ekip kapanış commit'i gibi)."""
+    yeni = yeni_reflog(ayar, once_reflog)
+    return bool(yeni) and all(a.startswith(onekler or (REFLOG_ON, "revert:")) for a in yeni or ())

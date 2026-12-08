@@ -49,7 +49,7 @@ kod: MOT-KOS
     - kaynak:: 2026-12-08 duruş analizi (olaylar.jsonl, iki makine)
     - sade:: Koşu çökerse ya da limitte durursa iki bilgisayarda da kendiliğinden yeniden başlasın
     - kanit:: test 22/22 tests.test_ekip_uzak (bekçi çağrılır / canlıyken çağrılmaz / ayar kapalı / dur isteğinde başlatmaz) · tam takım 3703 OK · ruff/mypy temiz
-  - [ ] **131c** Başka oturumun işçi dosyasına dokunmayan ileri commit'i git ihlali sayılmaz [id:: mot-kos-131c] ^mot-kos-131c
+  - [x] **131c** Başka oturumun işçi dosyasına dokunmayan ileri commit'i git ihlali sayılmaz [id:: mot-kos-131c] ^mot-kos-131c
     - kabul:: 3 günde 3 'DUR git ihlali' (ders, skill commit'i); yalnız commit/birleşim, eski HEAD ata, değişen yol işçi yazı kaydında ya da dosyalar:: içinde değilse ihlal değil; reset/stash/işçi commit'i yine durdurur
     - efor:: opus-high
     - oncelik:: P0
@@ -62,6 +62,7 @@ kod: MOT-KOS
     - oneri:: Bulgudaki taşıma / sıra düzeltmesi yapılsın
     - soru_makine:: ana
     - karar:: K-0549
+    - kanit:: test 40/40 tests.test_koruma tests.test_is_birlestir_71a (yan commit geçer, işçi commit'i ve geri reset ihlal) · tam takım 3703 OK · ruff/mypy temiz
   - [ ] **131d** Kapı sorusunu ekipte yalnız ana yazar; aynı soru iki numarayla birleşmeyi kırmaz [id:: mot-kos-131d] ^mot-kos-131d
     - kabul:: MOT-BEY-17/18 laptop dalları: iki makine aynı maddeye S-0130/S-0131 ile aynı soruyu yazdı, yh-not sürücüsü çakıştı; askiya_al üyede boş döner, birim_birlestir numarasız eşit birimde bizimkini alır
     - efor:: opus-high
