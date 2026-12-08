@@ -398,10 +398,11 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("--onay", action="store_true", help="UYARI'yı (aynı alan / ortak dosya / bağımlılık) kişi onayladı: başlat")
     k.add_argument("--kos", action="store_true", help="kokpit Ajan başlat: maddeyi öne al, koşuyu (/yh-kos gibi) başlat")
     k.add_argument("--json", action="store_true")
-    k = alt.add_parser("eko", help="ekosistem: tara [dizin] · saglik git · veri [bölüm] (EKO-KSF-1, EKO-GIT-3c, EKO-KPT-8a)")
-    k.add_argument("eylem", choices=("tara", "saglik", "veri"), nargs="?", default="tara")
+    k = alt.add_parser("eko", help="ekosistem: tara [dizin] · saglik git · veri [bölüm] · kapi <makine>")  # EKO-KTL-3c
+    k.add_argument("eylem", choices=("tara", "saglik", "veri", "kapi"), nargs="?", default="tara")
     k.add_argument("dizin", nargs="?", default="",
-                   help="tara: kök dizin (yoksa C:\\) · saglik: hedef (git) · veri: proje|makine|grafik|dosya|cikti|git")
+                   help="tara: kök dizin (yoksa C:\\) · saglik: hedef (git) · veri: proje|makine|grafik|dosya|cikti|git"
+                   " · kapi: makine adı")
     k.add_argument("--json", action="store_true", help="makine okur biçim")
     k.add_argument("--ozet", action="store_true", help="yalnız özet istatistik (toplam, işaretçi dağılımı, atlanan)")
     k = alt.add_parser("ders", help="projenin hafızasına ders yaz (BEYİN'e yazılmaz, K-0012)")
@@ -887,6 +888,25 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
             veri = _haritaveri.eko_veri(ayar, Harita.yukle(ayar), a.dizin)
             print(_json.dumps(veri, ensure_ascii=False))
             return 0
+        if a.eylem == "kapi":
+            import time as _time
+
+            from . import makine as _makine
+            from .eko import kapi as _eko_kapi
+
+            ad = a.dizin or "laptop"
+            m = _makine.oku(_makine.dosya_yolu()).get(ad)
+            if m is None:
+                raise YhHata(f"makineler.toml'da makine yok: {ad}")
+            sonuc = _eko_kapi.kapi_raporu(
+                _eko_kapi.yerel_git(ayar.kok), _eko_kapi.ssh_git(m.ssh, m.kok), ayar.kok, ad
+            )
+            rapor = _eko_kapi.rapor_metni(sonuc, ad, _time.strftime("%Y-%m-%d %H:%M"))
+            kanit = ayar.harita / "rapor" / f"eko-kapi-{ad}.md"
+            kanit.parent.mkdir(parents=True, exist_ok=True)
+            kanit.write_text(rapor, encoding="utf-8", newline="\n")
+            print(rapor + f"kanıt dosyası: {kanit.relative_to(ayar.kok).as_posix()}")
+            return 0 if _eko_kapi.gecti(sonuc) else 1
         if a.eylem == "saglik":
             hedef = getattr(a, "dizin", "") or "git"
             if hedef != "git":

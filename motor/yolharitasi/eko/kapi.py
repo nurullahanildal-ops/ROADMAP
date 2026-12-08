@@ -1,4 +1,4 @@
-"""EKO-KTL-3a / 3b: laptop kabul kapısı (F-0074 kabul 3-8).
+"""EKO-KTL-3a / 3b / 3c: laptop kabul kapısı (F-0074 kabul 1-9).
 
 `iki_yonlu_git` iki makinede aynı denetimi yürütür. Makine, `git` argümanlarını alıp (kod, çıktı, hata) veren bir
 çağrıdır: yerelde `yerel_git`, laptopta `ssh_git`.
@@ -16,6 +16,8 @@
 - çakışmalı merge: iki makine aynı notu farklı yazar (dosyasız çakışma üretmenin yolu `git notes`); masaüstü geçici bir
   iş ağacında ekibin birleştirmesini (`ekip_kos._birlestir`) koşar. Birleştirme geri alınmalı, ana ağaç, HEAD ve
   `origin/main` değişmemeli.
+
+`kapi_raporu` (3c, `yh eko kapi <makine>`): dokuz maddeyi sırayla yürütür; `rapor_metni` kanıt dosyasının gövdesi.
 """
 
 from __future__ import annotations
@@ -31,6 +33,7 @@ from typing import NamedTuple
 
 from ..ekip_kos import _birlestir
 from ..hata import YhHata
+from ..ortam import GITEA_HOST
 from ..saglayici import git_calistir
 from ..uzak_ssh import hedef_dogrula, ssh_komutu
 
@@ -39,8 +42,9 @@ Git = Callable[..., tuple[int, str, str]]
 ONEK = "refs/yh/kapi/"
 GOREV_AGACI = "yol-haritasi/alanlar"
 ZAMAN = 60
-# Uzak kabuk cmd ya da PowerShell olabilir: kaçış isteyen karakter taşıyan argüman gönderilmez.
-_GUVENLI = re.compile(r"[A-Za-z0-9._/:=-]+")
+# Uzak kabuk cmd ya da PowerShell olabilir: kaçış isteyen karakter taşıyan argüman gönderilmez. `@` sözcük içinde
+# (git@gitea:… push adresi) iki kabukta da düz yazıdır; `+` refspec ve --force-with-lease için.
+_GUVENLI = re.compile(r"[A-Za-z0-9._/:=+-][A-Za-z0-9._/:=+@-]*")
 
 
 class Kontrol(NamedTuple):
@@ -92,9 +96,12 @@ def _aktarim(ad: str, gonderen: Git, alan: Git, ref: str) -> Kontrol:
         sha = _iste(gonderen, "commit-tree", agac, "-m", ref)
         _iste(gonderen, "push", "origin", f"{sha}:{ref}")
         try:
-            _iste(alan, "fetch", "origin", ref)
-            gelen = _iste(alan, "rev-parse", "FETCH_HEAD")
+            # FETCH_HEAD değil adlı ref: makinenin kendi eşitleme görevi (`yh ekip dinle`, dakikada bir fetch) aynı anda
+            # FETCH_HEAD'i yeniden yazabiliyor (gerçek deneme 2026-12-08: "ambiguous argument 'FETCH_HEAD'").
+            _iste(alan, "fetch", "origin", f"+{ref}:{ref}")
+            gelen = _iste(alan, "rev-parse", ref)
         finally:
+            alan("update-ref", "-d", ref)
             gonderen("push", "origin", f":{ref}")
     except YhHata as e:
         return Kontrol(ad, False, str(e))
@@ -121,8 +128,26 @@ def iki_yonlu_git(masaustu: Git, laptop: Git, iz: str = "") -> list[Kontrol]:
         _aktarim("masaüstü push, laptop pull", masaustu, laptop, f"{ONEK}{iz}/masaustu"),
         _aktarim("laptop push, masaüstü pull", laptop, masaustu, f"{ONEK}{iz}/laptop"),
         _esit("origin/main aynı", masaustu, laptop, "origin/main", adlar, cek=True),
-        _esit("görev ağacı aynı", masaustu, laptop, f"HEAD:{GOREV_AGACI}", adlar),
+        _gorev_agaci(masaustu, laptop, adlar),
     ]
+
+
+def _gorev_agaci(a: Git, b: Git, adlar: tuple[str, str]) -> Kontrol:
+    """Ortak dalın görev ağacı iki makinede aynı ve iki makine de onun gerisinde değil. HEAD ağacı karşılaştırılmaz:
+    laptop kendi iş dalında (yarım iş, önde commit) çalışırken de aynı ağaca bağlıdır; geride kalan makine kalır."""
+    ad = "görev ağacı aynı"
+    try:
+        agaclar, geride = [], []
+        for m, git in zip(adlar, (a, b), strict=True):
+            agaclar.append(_iste(git, "rev-parse", f"origin/main:{GOREV_AGACI}"))
+            if git("merge-base", "--is-ancestor", "origin/main", "HEAD")[0] != 0:
+                geride.append(m)
+    except YhHata as e:
+        return Kontrol(ad, False, str(e))
+    ayrinti = ", ".join(f"{m} {d[:8]}" for m, d in zip(adlar, agaclar, strict=True))
+    if geride:
+        ayrinti += "; ortak dalın gerisinde: " + ", ".join(geride)
+    return Kontrol(ad, agaclar[0] == agaclar[1] and not geride, ayrinti)
 
 
 def _ayni_anda(a: Git, a_ref: str, b: Git, b_ref: str, iz: str) -> list[tuple[str, int, str]]:
@@ -240,3 +265,79 @@ def sahiplik_ve_merge(masaustu: Git, laptop: Git, kok: Path, iz: str = "") -> li
         _paralel(masaustu, laptop, f"{ONEK}{iz}"),
         _cakisma(masaustu, laptop, kok, iz),
     ]
+
+
+def _tek_uzak(git: Git, url: str) -> Git:
+    """Sınama ref'leri yalnız ortak depoya gider: `origin`in ek push adresi (yansı) varsa yarış iki depoda ayrışır."""
+
+    def calistir(*argv: str) -> tuple[int, str, str]:
+        if url and argv[0] == "push":
+            argv = tuple(url if a == "origin" else a for a in argv)
+        return git(*argv)
+
+    return calistir
+
+
+def _adres(git: Git) -> str:
+    kod, cikti, _ = git("remote", "get-url", "origin")
+    return cikti.strip() if kod == 0 else ""
+
+
+def _erisim(laptop: Git, url: str) -> Kontrol:
+    ad = "laptop Gitea'ya SSH ile erişir"
+    if not url.startswith(f"git@{GITEA_HOST}:"):
+        return Kontrol(ad, False, f"origin Gitea SSH adresi değil: {url or 'okunamadı'}")
+    try:
+        sha = _iste(laptop, "ls-remote", "origin", "refs/heads/main").partition("\t")[0]
+    except YhHata as e:
+        return Kontrol(ad, False, str(e))
+    return Kontrol(ad, bool(sha), f"main {sha[:8]}" if sha else "main dalı yok")
+
+
+def _ilk_gorev(masaustu: Git, makine: str) -> Kontrol:
+    ad = "laptopun bağımsız görevi birleşti"
+    kod, cikti, hata = masaustu("log", "--merges", "--format=%h %s", f"--grep=^yh ekip al: yh/{makine}/", "origin/main")
+    satirlar = cikti.strip().splitlines()
+    if kod != 0 or not satirlar:
+        return Kontrol(ad, False, hata[:200] or f"origin/main'de yh/{makine}/ birleşmesi yok")
+    return Kontrol(ad, True, f"{len(satirlar)} birleşme, son: {satirlar[0]}")
+
+
+def _birlikte(ad: str, parcalar: list[Kontrol]) -> Kontrol:
+    ayrinti = "; ".join(f"{p.ad}: {p.ayrinti}" for p in parcalar)
+    return Kontrol(ad, all(p.gecti for p in parcalar), ayrinti)
+
+
+def kapi_raporu(masaustu: Git, laptop: Git, kok: Path, makine: str, iz: str = "") -> list[Kontrol]:
+    """F-0074'ün dokuz kabul maddesi, aynı sırayla."""
+    iz = iz or secrets.token_hex(4)
+    ortak, uzaktaki = _adres(masaustu), _adres(laptop)
+    erisim = _erisim(laptop, uzaktaki)
+    klon = Kontrol(
+        "laptop klonunun uzağı ortak Gitea deposu",
+        uzaktaki.startswith(f"git@{GITEA_HOST}:") and uzaktaki == ortak,
+        f"masaüstü {ortak or 'okunamadı'}, laptop {uzaktaki or 'okunamadı'}",
+    )
+    a, b = _tek_uzak(masaustu, ortak), _tek_uzak(laptop, uzaktaki)
+    it, cek, ana, agac = iki_yonlu_git(a, b, iz)
+    return [
+        erisim,
+        klon,
+        it,
+        cek,
+        _birlikte("görev ağacı iki makinede aynı", [ana, agac]),
+        *sahiplik_ve_merge(a, b, kok, iz),
+        _ilk_gorev(masaustu, makine),
+    ]
+
+
+def gecti(sonuc: list[Kontrol]) -> bool:
+    return bool(sonuc) and all(k.gecti for k in sonuc)
+
+
+def rapor_metni(sonuc: list[Kontrol], makine: str, tarih: str) -> str:
+    toplam = sum(k.gecti for k in sonuc)
+    satirlar = [f"{i}. {'geçti' if k.gecti else 'KALDI'} · {k.ad} · {k.ayrinti}" for i, k in enumerate(sonuc, 1)]
+    durum = "GEÇTİ" if gecti(sonuc) else "KALDI"
+    bas = [f"# Katılım kapısı: {makine} · {tarih}", "", f"Sonuç: {durum} ({toplam}/{len(sonuc)})", ""]
+    return "\n".join(bas + satirlar) + "\n"
