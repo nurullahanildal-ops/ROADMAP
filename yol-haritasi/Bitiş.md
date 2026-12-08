@@ -45,7 +45,8 @@ gantt
   Beyin ve devir :a14, 2026-12-08, 1d
   Beyin ve devir (3. parça) :a15, after a1, 1d
   Ekip kipi — her makine GitHub klonundan bağımsız geliştirici :a16, after a1, 1d
-  Plan yürütücü (23. parça) :a17, 2026-12-08, 1d
-  Sorgu (4. parça) :a18, 2026-12-08, 1d
-  Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı (6. parça) :a19, 2026-12-08, 1d
+  Harita (13. parça) :a17, 2026-12-08, 1d
+  Plan yürütücü (23. parça) :a18, 2026-12-08, 1d
+  Sorgu (4. parça) :a19, 2026-12-08, 1d
+  Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı (6. parça) :a20, 2026-12-08, 1d
 ```

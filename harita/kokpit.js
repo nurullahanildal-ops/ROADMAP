@@ -1058,30 +1058,30 @@ function grafikUlas(kenarlar, idler, ters) {
 }
 function grafikAg(v) {
   v = v || {};
-  var dugumler = [], kenarlar = [], var_ = {}, ay = v.ayrinti || {};
+  var dugumler = [], kenarlar = [], gorunen = {}, ay = v.ayrinti || {};
   (v.yol || []).forEach(function (m) {
     var id = String(m.kod || "").toLowerCase();
-    if (!id || var_[id]) return;
-    var_[id] = { id: id, kod: m.kod, baslik: m.baslik, durum: m.durum, dal: m.ana || m.alan || "", alan: m.alan || "", ust: String(m.ust || "").toLowerCase() };
-    dugumler.push(var_[id]);
+    if (!id || gorunen[id]) return;
+    gorunen[id] = { id: id, kod: m.kod, baslik: m.baslik, durum: m.durum, dal: m.ana || m.alan || "", alan: m.alan || "", ust: String(m.ust || "").toLowerCase() };
+    dugumler.push(gorunen[id]);
   });
   dugumler.forEach(function (d) {
     ((ay[d.kod] || {}).bagimli || []).forEach(function (b) {
       var k = String(b).toLowerCase();
-      if (var_[k]) kenarlar.push({ kaynak: k, hedef: d.id, tur: "bagimli" });
+      if (gorunen[k]) kenarlar.push({ kaynak: k, hedef: d.id, tur: "bagimli" });
     });
-    if (var_[d.ust]) kenarlar.push({ kaynak: d.id, hedef: d.ust, tur: "ust" }); // üst iş, parçası bitince biter
+    if (gorunen[d.ust]) kenarlar.push({ kaynak: d.id, hedef: d.ust, tur: "ust" }); // üst iş, parçası bitince biter
   });
   // Sorun etkisi: açık sorunlu ya da engelli iş ve onu (zincirle) bekleyen açık işler
   var kok = {};
   ((v.sorunlar || {}).acik || []).forEach(function (s) {
     var id = String((s.madde || {}).kod || "").toLowerCase();
-    if (var_[id]) kok[id] = true;
+    if (gorunen[id]) kok[id] = true;
   });
   dugumler.forEach(function (d) { if (d.durum === "!") kok[d.id] = true; });
-  var acikKenar = kenarlar.filter(function (k) { var d = var_[k.hedef].durum; return d !== "x" && d !== "-"; });
-  Object.keys(kok).forEach(function (id) { var_[id].sorun = true; });
-  grafikUlas(acikKenar, Object.keys(kok), false).forEach(function (id) { var_[id].etkilenen = true; });
+  var acikKenar = kenarlar.filter(function (k) { var d = gorunen[k.hedef].durum; return d !== "x" && d !== "-"; });
+  Object.keys(kok).forEach(function (id) { gorunen[id].sorun = true; });
+  grafikUlas(acikKenar, Object.keys(kok), false).forEach(function (id) { gorunen[id].etkilenen = true; });
   return { dugumler: dugumler, kenarlar: kenarlar };
 }
 // Süzülmüş cytoscape öğeleri. Yerleşim burada hesaplanır (preset): alan kutuları yan yana, kutu içinde sütun = bağımlılık derinliği.
@@ -1093,11 +1093,11 @@ function grafikOgeler(v) {
     if (GRAF.durum === "etki") return !!(d.sorun || d.etkilenen);
     return d.durum !== "x" && d.durum !== "-";
   });
-  var var_ = {};
-  secilen.forEach(function (d) { var_[d.id] = d; });
-  var kenarlar = ag.kenarlar.filter(function (k) { return var_[k.kaynak] && var_[k.hedef]; });
+  var gorunen = {};
+  secilen.forEach(function (d) { gorunen[d.id] = d; });
+  var kenarlar = ag.kenarlar.filter(function (k) { return gorunen[k.kaynak] && gorunen[k.hedef]; });
   var onceki = {}, derin = {};
-  kenarlar.forEach(function (k) { if (var_[k.kaynak].alan === var_[k.hedef].alan) (onceki[k.hedef] = onceki[k.hedef] || []).push(k.kaynak); });
+  kenarlar.forEach(function (k) { if (gorunen[k.kaynak].alan === gorunen[k.hedef].alan) (onceki[k.hedef] = onceki[k.hedef] || []).push(k.kaynak); });
   function derinlik(id) {
     if (derin[id] === undefined) {
       derin[id] = 0; // döngüde geri dönüş 0 sayılır
@@ -1156,10 +1156,10 @@ function grafikOgeler(v) {
 }
 // Seçilen işin bağlıları: önce bitmesi gerekenler ve onu bekleyenler (zincirin tamamı, süzgeçten bağımsız).
 function grafikBaglar(v, id) {
-  var ag = grafikAg(v), var_ = {};
-  ag.dugumler.forEach(function (d) { var_[d.id] = d; });
-  var al = function (ters) { return grafikUlas(ag.kenarlar, [id], ters).map(function (x) { return var_[x]; }); };
-  return var_[id] ? { madde: var_[id], once: al(true), sonra: al(false) } : null;
+  var ag = grafikAg(v), gorunen = {};
+  ag.dugumler.forEach(function (d) { gorunen[d.id] = d; });
+  var al = function (ters) { return grafikUlas(ag.kenarlar, [id], ters).map(function (x) { return gorunen[x]; }); };
+  return gorunen[id] ? { madde: gorunen[id], once: al(true), sonra: al(false) } : null;
 }
 function grafikBilgi(v, id) {
   var b = id && grafikBaglar(v, id);
@@ -1302,29 +1302,51 @@ function genelPanel(v) {
 // boyutlanır, × ile gizlenir; "Paneller" menüsünden geri açılır. Varsayılan genişlik satırın yüzdesi.
 // Dördüncü öğe: başlığın altındaki tek satırlık açıklama (panel ne ile ilgili).
 // Birleşenler: Nerede kaldık + Sırada = "durum"; Sorunlar + Yolda çıkan hatalar = "sorunlar"; Bitiş + 7 günlük özet = "ilerleme".
-/** @type {Array<[string, string, number, string]>} [kimlik, başlık, varsayılan genişlik %, açıklama] */
+// Beşinci öğe: panelin sekmesi (MOT-HRT-55).
+/** @type {Array<[string, string, number, string, string]>} [kimlik, başlık, varsayılan genişlik %, açıklama, sekme] */
 var PANELLER = [
-  ["canli", "Canlı koşu", 100, "Şu an çalışan ajan: hangi işte, kaç adımda, test bekliyorsa ne kadar sürdüğü."],
-  ["beklenen", "Senden beklenen", 30, "Cevabını ya da onayını bekleyen sorular; cevaplayınca iş sürer."],
-  ["durum", "Nerede kaldık, sırada ne var", 35, "Son biten iş, şimdi yapılan ve sıradaki beş iş."],
-  ["sorunlar", "Sorunlar ve dersler", 35, "İşi durduran açık sorunlar; altta geri çevrilen işler ve hatalardan çıkan dersler."],
-  ["yol", "Yol haritası", 70, "Bütün işler dal dal; bir işe tıklayınca ayrıntısı yandaki panelde açılır."],
-  ["ayrinti", "Ayrıntı", 30, "Yol haritasında seçilen işin açıklaması, durumu ve bağlı kararları."],
-  ["genel", "Genel Bakış", 100, "Tek bakışta: ilerleme, aktif projeler, biten ve bekleyen, engeller, son commit ve son olaylar."],
-  ["makineler", "Bilgisayarlar", 100, "İki bilgisayar: koşu, görev, ölçümler ve Git eşitliği; bağlantı yoksa son bilinen durum."],
-  ["projeler", "Projeler", 100, "Açık proje ve bağlı projeler: ilerleme, sıradaki iş; seçip aç ya da haritasına git."],
-  ["grafik", "Ekosistem Haritası", 100, "İşler ve bağlantıları: yakınlaştır, sürükle, süz; düğüme tıkla, bağlılar ve sorun etkisi görünsün."],
-  ["isler", "İş Listesi", 50, "Açık işler durumuna göre: yapılan, yarım, soru bekleyen, engelli, sırada."],
-  ["depolar", "Git / Ortak Depolar", 50, "Bu depo (dal, son commit, commit'lenmemiş dosyalar) ve bağlı projelerin klasörleri."],
-  ["bilgi", "Bilgi ve Kararlar", 50, "Verilen kararlar ve hatalardan çıkan dersler; tıklayınca not açılır."],
-  ["araclar", "Skills / MCP / Hooks", 50, "Kurulu skill, ajan, eklenti, MCP sunucusu ve kancalar."],
-  ["modeller", "Modeller", 50, "İşlerin hangi model ve efor kademesiyle yürüdüğü, ucuzdan pahalıya."],
-  ["ayarlar", "Ayarlar", 50, "Bu projede geçerli kurallar; salt okunur."],
-  ["toplama", "Toplama", 30, "Projede dağınık bulunan işler: her biri için öneri, onayla ya da reddet."],
-  ["kosusonu", "Koşu sonu", 30, "Koşu bitince elde kalan: commit'lenmemiş dosyalar, yolda çıkan işler, commit / push düğmeleri."],
-  ["ilerleme", "İlerleme", 30, "Bitişe ne kadar kaldı, kilometre taşları ve son yedi günün biten / açılan iş sayıları."],
-  ["kararlar", "Kararlar", 50, "Sorulara verilen cevaplar; her biri bir karar notu olarak saklanır."],
-  ["gece", "Gece raporu ve limitler", 50, "Son gece koşusunun özeti ve hesapların kullanım limitleri."]];
+  ["canli", "Canlı koşu", 100, "Şu an çalışan ajan: hangi işte, kaç adımda, test bekliyorsa ne kadar sürdüğü.", "pano"],
+  ["beklenen", "Senden beklenen", 30, "Cevabını ya da onayını bekleyen sorular; cevaplayınca iş sürer.", "pano"],
+  ["durum", "Nerede kaldık, sırada ne var", 35, "Son biten iş, şimdi yapılan ve sıradaki beş iş.", "pano"],
+  ["sorunlar", "Sorunlar ve dersler", 35, "İşi durduran açık sorunlar; altta geri çevrilen işler ve hatalardan çıkan dersler.", "pano"],
+  ["yol", "Yol haritası", 70, "Bütün işler dal dal; bir işe tıklayınca ayrıntısı yandaki panelde açılır.", "pano"],
+  ["ayrinti", "Ayrıntı", 30, "Yol haritasında seçilen işin açıklaması, durumu ve bağlı kararları.", "pano"],
+  ["genel", "Genel Bakış", 60, "Tek bakışta: ilerleme, aktif projeler, biten ve bekleyen, engeller, son commit ve son olaylar.", "genel"],
+  ["ilerleme", "İlerleme", 40, "Bitişe ne kadar kaldı, kilometre taşları ve son yedi günün biten / açılan iş sayıları.", "genel"],
+  ["makineler", "Bilgisayarlar", 100, "İki bilgisayar: koşu, görev, ölçümler ve Git eşitliği; bağlantı yoksa son bilinen durum.", "genel"],
+  ["gece", "Gece raporu ve limitler", 50, "Son gece koşusunun özeti ve hesapların kullanım limitleri.", "genel"],
+  ["kosusonu", "Koşu sonu", 50, "Koşu bitince elde kalan: commit'lenmemiş dosyalar, yolda çıkan işler, commit / push düğmeleri.", "genel"],
+  ["projeler", "Projeler", 50, "Açık proje ve bağlı projeler: ilerleme, sıradaki iş; seçip aç ya da haritasına git.", "projeler"],
+  ["depolar", "Git / Ortak Depolar", 50, "Bu depo (dal, son commit, commit'lenmemiş dosyalar) ve bağlı projelerin klasörleri.", "projeler"],
+  ["grafik", "Ekosistem Haritası", 100, "İşler ve bağlantıları: yakınlaştır, sürükle, süz; düğüme tıkla, bağlılar ve sorun etkisi görünsün.", "projeler"],
+  ["isler", "İş Listesi", 50, "Açık işler durumuna göre: yapılan, yarım, soru bekleyen, engelli, sırada.", "isler"],
+  ["toplama", "Toplama", 50, "Projede dağınık bulunan işler: her biri için öneri, onayla ya da reddet.", "isler"],
+  ["kararlar", "Kararlar", 50, "Sorulara verilen cevaplar; her biri bir karar notu olarak saklanır.", "isler"],
+  ["bilgi", "Bilgi ve Kararlar", 50, "Verilen kararlar ve hatalardan çıkan dersler; tıklayınca not açılır.", "isler"],
+  ["araclar", "Skills / MCP / Hooks", 50, "Kurulu skill, ajan, eklenti, MCP sunucusu ve kancalar.", "araclar"],
+  ["modeller", "Modeller", 50, "İşlerin hangi model ve efor kademesiyle yürüdüğü, ucuzdan pahalıya.", "araclar"],
+  ["ayarlar", "Ayarlar", 100, "Bu projede geçerli kurallar; salt okunur.", "araclar"]];
+
+// Sekmeler (MOT-HRT-55): en çok bakılan ve birlikte kullanılan paneller Pano'da; ötekiler konusuna göre ayrı
+// sekmede, her biri tam boy okunur. Panel yoksa sekme de görünmez (Komutlar her zaman var).
+/** @type {Array<[string, string, string]>} [kimlik, başlık, açıklama] */
+var SEKMELER = [
+  ["pano", "Pano", "Canlı koşu, senden beklenen, sıradaki iş, sorunlar ve yol haritası"],
+  ["genel", "Genel bakış", "İlerleme, iki bilgisayar, gece raporu ve koşu sonu"],
+  ["projeler", "Projeler", "Bağlı projeler, Git depoları ve ekosistem haritası"],
+  ["isler", "İşler ve kararlar", "İş listesi, toplama, kararlar ve dersler"],
+  ["araclar", "Araçlar", "Skill, MCP, kanca, model ve ayarlar"],
+  ["komutlar", "Komutlar", "Komutlar ve adım adım tarifler"]];
+
+/**
+ * @param {string} id panel kimliği
+ * @returns {string} panelin sekmesi
+ */
+function panelSekme(id) {
+  var s = "pano";
+  PANELLER.forEach(function (x) { if (x[0] === id) s = x[4] || "pano"; });
+  return s;
+}
 
 function panelAciklama(id) {
   var a = "";
@@ -1343,6 +1365,8 @@ function panelGenislik(p) { var y = Number(p) || 100; return "calc(" + y + "% - 
 function panelYap(id, html) {
   var gen = 100;
   PANELLER.forEach(function (x) { if (x[0] === id) gen = x[2]; });
+  // Pano dışındaki sekmede panel tam boy okunur: "Detaylar →" (Pano'daki Ayrıntı'ya yazar) gerekmez
+  if (panelSekme(id) !== "pano") html = html.replace('<button type="button" class="detaylar">Detaylar →</button>', "");
   return html.replace(/^<section class="kutu([^"]*)"/, '<section class="kutu panel p-' + id + '$1" data-panel="' + id + '" style="width:' + panelGenislik(gen) + '"')
     .replace(/<h3>/, '<h3 class="ph" draggable="true" title="Basılı tut, sürükle: yerini değiştir">')
     .replace(/<\/h3>/, '<button type="button" class="pgizle" data-panel="' + id + '" title="Paneli gizle" aria-label="Paneli gizle">×</button></h3>' +
@@ -1351,15 +1375,25 @@ function panelYap(id, html) {
 
 function panelMenuHtml() {
   return '<span class="panelsec"><button type="button" class="panelmenu-ac" aria-haspopup="true" title="Panelleri göster / gizle">Paneller</button>' +
-    '<div class="panelmenu" hidden>' + PANELLER.map(function (x) {
-      return '<label><input type="checkbox" class="panelgoster" data-panel="' + x[0] + '" checked> ' + esc(x[1]) + "</label>";
+    '<div class="panelmenu" hidden>' + SEKMELER.map(function (s) {
+      var l = PANELLER.filter(function (x) { return (x[4] || "pano") === s[0]; });
+      return l.length ? '<div class="pm-grup">' + esc(s[1]) + "</div>" + l.map(function (x) {
+        return '<label><input type="checkbox" class="panelgoster" data-panel="' + x[0] + '" checked> ' + esc(x[1]) + "</label>";
+      }).join("") : "";
     }).join("") + '<button type="button" class="duzen-sifirla">Düzeni sıfırla</button></div></span>';
 }
 
 // Komutlar sekmesi (MOT-HRT-27a): komut, ne yapar, ne zaman; tarifler adım adım, sıradaki adım vurgulu, kopyala düğmesi.
+// Seçili sekme (MOT-HRT-55): bilinmeyen ad Pano'ya düşer.
 var SEKME = "pano";
-/** @param {string} ad "komutlar" ya da öteki ("pano") */
-function sekmeYap(ad) { SEKME = ad === "komutlar" ? "komutlar" : "pano"; }
+/**
+ * @param {string} ad sekme kimliği (SEKMELER)
+ * @returns {string} geçerli sekme
+ */
+function sekmeYap(ad) {
+  SEKME = SEKMELER.some(function (s) { return s[0] === ad; }) ? ad : "pano";
+  return SEKME;
+}
 function kopyaDugme(metin) {
   return '<button type="button" class="kopyala" data-metin="' + esc(metin) + '" title="Komutu panoya kopyala">Kopyala</button>';
 }
@@ -1406,13 +1440,24 @@ function yerlesimHtml(veri, z, canli) {
     .concat(YENI_SEKMELER.map(function (x) { return [x[0], x[1](v)]; }).filter(function (x) { return x[1]; })).concat(v.toplama ? [["toplama", kartSar(toplamaPanel(v))]] : []).concat([
     ["kosusonu", kartSar(kosuSonu(p))], ["ilerleme", kartSar(ilerlemePanel(p, v))]
   ]).concat(altSerit(v).slice(1)); // altSerit[0] = 7 günlük özet, İlerleme panelinde
-  var sk = SEKME === "komutlar";
-  var sekmeler = '<nav class="sekmeler" role="tablist">' + [["pano", "Pano"], ["komutlar", "Komutlar"]].map(function (x) {
-    return '<button type="button" role="tab" class="sekme" data-sekme="' + x[0] + '" aria-selected="' + (SEKME === x[0]) + '">' + x[1] + "</button>";
+  // MOT-HRT-55: paneller sekmelerine dağılır; paneli olmayan sekme görünmez, seçili sekme yoksa Pano açılır
+  var grup = {};
+  paneller.forEach(function (x) { var s = panelSekme(x[0]); (grup[s] = grup[s] || []).push(x); });
+  var gorunen = SEKMELER.filter(function (s) { return s[0] === "pano" || s[0] === "komutlar" || (grup[s[0]] || []).length; });
+  var secili = gorunen.some(function (s) { return s[0] === SEKME; }) ? SEKME : "pano";
+  var sekmeler = '<nav class="sekmeler" role="tablist" aria-label="Harita sekmeleri">' + gorunen.map(function (x) {
+    var on = secili === x[0];
+    return '<button type="button" role="tab" class="sekme" id="sekme-' + x[0] + '" data-sekme="' + x[0] + '" aria-selected="' + on +
+      '" tabindex="' + (on ? "0" : "-1") + '" title="' + esc(x[2]) + '">' + esc(x[1]) + "</button>";
   }).join("") + "</nav>";
-  return ustSerit(v, z) + sekmeler + '<div id="komutlar" class="sekmegovde"' + (sk ? "" : " hidden") + ">" + komutlarHtml(v) + "</div>" +
-    '<div id="panoSekme"' + (sk ? " hidden" : "") + '><div id="sonbak"></div>' + basla(v) + '<div class="pano" id="pano">' +
-    paneller.map(function (x) { return panelYap(x[0], x[1]); }).join("") + "</div></div>";
+  function govde(id) { return (grup[id] || []).map(function (x) { return panelYap(x[0], x[1]); }).join(""); }
+  var oteki = gorunen.filter(function (s) { return s[0] !== "pano" && s[0] !== "komutlar"; }).map(function (s) {
+    return '<div role="tabpanel" aria-labelledby="sekme-' + s[0] + '" id="sekme-govde-' + s[0] + '" class="sekmegovde" data-sekme-govde="' + s[0] + '"' +
+      (secili === s[0] ? "" : " hidden") + '><div class="pano" id="pano-' + s[0] + '">' + govde(s[0]) + "</div></div>";
+  }).join("");
+  return ustSerit(v, z) + sekmeler + '<div role="tabpanel" data-sekme-govde="komutlar" id="komutlar" class="sekmegovde"' + (secili === "komutlar" ? "" : " hidden") + ">" + komutlarHtml(v) + "</div>" +
+    '<div role="tabpanel" aria-labelledby="sekme-pano" data-sekme-govde="pano" id="panoSekme"' + (secili === "pano" ? "" : " hidden") + '><div id="sonbak"></div>' + basla(v) +
+    '<div class="pano" id="pano">' + govde("pano") + "</div></div>" + oteki;
 }
 
 // Yol (MOT-HRT-2b): alan başına bir dal şeridi; ilerleme, Buradasın, biten dallar katlı.
@@ -1837,7 +1882,7 @@ if (typeof document !== "undefined" && document.addEventListener) {
   });
 }
 
-if (typeof module !== "undefined") module.exports = { islerPanel: islerPanel, depolarPanel: depolarPanel, bilgiPanel: bilgiPanel, araclarPanel: araclarPanel, modellerPanel: modellerPanel, ayarlarPanel: ayarlarPanel, grafikPanel: grafikPanel, grafikOgeler: grafikOgeler, grafikBaglar: grafikBaglar, grafikSec: grafikSec, grafikAg: grafikAg, grafikUygula: grafikUygula, genelPanel: genelPanel, projelerPanel: projelerPanel, projeSecYap: projeSecYap, vsBag: vsBag, makinelerPanel: makinelerPanel, uzakDugme: uzakDugme, gezintiYeni: gezintiYeni, gezintiBagla: gezintiBagla, gezintiGeri: gezintiGeri, gezintiIleri: gezintiIleri, gezintiSonuc: gezintiSonuc, komutlarHtml: komutlarHtml, sekmeYap: sekmeYap, yerlesimHtml: yerlesimHtml, buradaKod: buradaKod, PANELLER: PANELLER, panelGenislik: panelGenislik, metroAgacHtml: metroAgacHtml, maddeAciklamaHtml: maddeAciklamaHtml, canliBantHtml: canliBantHtml, beklemeHtml: beklemeHtml, sorunBaslik: sorunBaslik, soruTemiz: soruTemiz, cevaplananHtml: cevaplananHtml, beyinVarYap: beyinVarYap, ustSerit: ustSerit, mdCiz: mdCiz, bagSlug: bagSlug, bolumeKay: bolumeKay, araSonucHtml: araSonucHtml, okuyucuHtml: okuyucuHtml, geriHtml: geriHtml, sonBakisHtml: sonBakisHtml, suzgecHtml: suzgecHtml, kokpitHtml: kokpitHtml, yolHtml: yolHtml, metroHtml: metroHtml, metroHatHtml: metroHatHtml, hatCekmeceHtml: hatCekmeceHtml, metroCekmeceHtml: metroCekmeceHtml, cekmeceHtml: cekmeceHtml, toplamaPanel: toplamaPanel, esc: esc, dosyaBagla: dosyaBagla, dosyaAc: dosyaAc, kosuSonu: kosuSonu, maddeHtml: maddeHtml, hatAdi: hatAdi };
+if (typeof module !== "undefined") module.exports = { islerPanel: islerPanel, depolarPanel: depolarPanel, bilgiPanel: bilgiPanel, araclarPanel: araclarPanel, modellerPanel: modellerPanel, ayarlarPanel: ayarlarPanel, grafikPanel: grafikPanel, grafikOgeler: grafikOgeler, grafikBaglar: grafikBaglar, grafikSec: grafikSec, grafikAg: grafikAg, grafikUygula: grafikUygula, genelPanel: genelPanel, projelerPanel: projelerPanel, projeSecYap: projeSecYap, vsBag: vsBag, makinelerPanel: makinelerPanel, uzakDugme: uzakDugme, gezintiYeni: gezintiYeni, gezintiBagla: gezintiBagla, gezintiGeri: gezintiGeri, gezintiIleri: gezintiIleri, gezintiSonuc: gezintiSonuc, komutlarHtml: komutlarHtml, sekmeYap: sekmeYap, SEKMELER: SEKMELER, panelSekme: panelSekme, yerlesimHtml: yerlesimHtml, buradaKod: buradaKod, PANELLER: PANELLER, panelGenislik: panelGenislik, metroAgacHtml: metroAgacHtml, maddeAciklamaHtml: maddeAciklamaHtml, canliBantHtml: canliBantHtml, beklemeHtml: beklemeHtml, sorunBaslik: sorunBaslik, soruTemiz: soruTemiz, cevaplananHtml: cevaplananHtml, beyinVarYap: beyinVarYap, ustSerit: ustSerit, mdCiz: mdCiz, bagSlug: bagSlug, bolumeKay: bolumeKay, araSonucHtml: araSonucHtml, okuyucuHtml: okuyucuHtml, geriHtml: geriHtml, sonBakisHtml: sonBakisHtml, suzgecHtml: suzgecHtml, kokpitHtml: kokpitHtml, yolHtml: yolHtml, metroHtml: metroHtml, metroHatHtml: metroHatHtml, hatCekmeceHtml: hatCekmeceHtml, metroCekmeceHtml: metroCekmeceHtml, cekmeceHtml: cekmeceHtml, toplamaPanel: toplamaPanel, esc: esc, dosyaBagla: dosyaBagla, dosyaAc: dosyaAc, kosuSonu: kosuSonu, maddeHtml: maddeHtml, hatAdi: hatAdi };
 if (typeof window !== "undefined") {
   // Sayfa betikleri bu adları window üzerinden çağırır; w: tipli olmayan window (yeni genel ad açılmaz).
   (function (w) {

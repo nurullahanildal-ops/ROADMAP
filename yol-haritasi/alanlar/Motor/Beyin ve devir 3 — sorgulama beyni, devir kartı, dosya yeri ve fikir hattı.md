@@ -75,7 +75,7 @@ kod: MOT-BEY
   - kuyruk:: sonra
   - bulundu:: mot-bey-12b
   - oncelik:: P3
-- [?] **17** Koşu işçisinin paket sözleşmesi vekil cevabında durmasın [id:: mot-bey-17] ^mot-bey-17
+- [ ] **17** Koşu işçisinin paket sözleşmesi vekil cevabında durmasın [id:: mot-bey-17] ^mot-bey-17
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/kos.py,tests/test_vekil_skill.py
   - sade:: Gece çalışan yardımcı, sorusu onun yerine cevaplanınca durmayıp işe devam etsin.
@@ -85,6 +85,7 @@ kod: MOT-BEY
   - secenek:: Bulgudaki taşıma / sıra düzeltmesi yapılsın
   - secenek:: Maddeler böyle kalsın
   - oneri:: Bulgudaki taşıma / sıra düzeltmesi yapılsın
+  - karar:: K-0525
 - [ ] **18** Vekil kuralı küresel CLAUDE.md ve yh-isci ajanına da yazılsın [id:: mot-bey-18] ^mot-bey-18
   - efor:: sonnet-medium
   - dosyalar:: .claude/agents/yh-isci.md,~/.claude/CLAUDE.md

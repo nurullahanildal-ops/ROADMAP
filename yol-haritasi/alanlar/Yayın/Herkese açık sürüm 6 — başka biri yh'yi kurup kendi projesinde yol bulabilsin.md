@@ -12,7 +12,7 @@ kaynak: "[[00 Proje Tanıtımı]]"
   - efor:: sonnet-medium
   - alinti:: .yolharitasi.toml:50#e0fdbf54
   - iptal:: Yanlış alana düştü (son evre: proje bitene kadar bekliyordu); Motor/Plan yürütücü altına P0 olarak taşındı
-- [?] **18** Sorgu düzeltmesi: Paketteki tek YÜKSEK motor bulgusu yanlış alarm. K-0409 ile K-0411 birbiriyle çe [id:: yay-her-18] ^yay-her-18
+- [ ] **18** Sorgu düzeltmesi: Paketteki tek YÜKSEK motor bulgusu yanlış alarm. K-0409 ile K-0411 birbiriyle çe [id:: yay-her-18] ^yay-her-18
   - efor:: sonnet-medium
   - bulundu:: yay-her-1c
   - alinti:: motor/yolharitasi/sorgu_tara.py:136#61546170
@@ -22,3 +22,5 @@ kaynak: "[[00 Proje Tanıtımı]]"
   - secenek:: Bekle: önce öbür işler bitsin, sonra sor
   - secenek:: Hayır: Sorgu düzeltmesi: Paketteki tek YÜKSEK motor bulg… yapılmasın
   - oneri:: Evet, yap: Sorgu düzeltmesi: Paketteki tek YÜKSEK motor bulgusu yanlış…
+  - karar:: K-0527
+  - onay:: kişi 2026-12-08: Evet, yap: Sorgu düzeltmesi: Paketteki tek YÜKSEK motor bulgusu yanlış alarm (K-0527)

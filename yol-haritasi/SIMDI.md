@@ -1,7 +1,7 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %97 (1042 / 1073 yaprak) · güncellendi 2026-12-08T03:48:18+03:00
+yol-haritasi · %97 (1042 / 1074 yaprak) · güncellendi 2026-12-08T04:19:43+03:00
 
 ▶ **[[Beyin ve devir 3 — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı#^mot-bey-14a|MOT-BEY-14a]]** Skill, ajan ve küresel kural · yapılıyor
   Motor › Beyin ve devir (3. parça) › 14 › 14a
@@ -9,21 +9,19 @@ yol-haritasi · %97 (1042 / 1073 yaprak) · güncellendi 2026-12-08T03:48:18+03:
 ## Sırada
 
 1. [[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-2a|EKO-KTL-2a]] Kurulum ve klon
-2. [[Plan yürütücü 23 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-119c|MOT-KOS-119c]] Gerçek laptopta tek uzak tam takım denemesi (ana oturum, ssh)
-3. [[FAZ 1 Ortak Git altyapısı 2 — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-10|EKO-GIT-10]] Gitea Actions runner: CI yerelde koşsun
-4. [[Beyin ve devir 3 — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı#^mot-bey-14a|MOT-BEY-14a]] Skill, ajan ve küresel kural
-5. [[Beyin ve devir 3 — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı#^mot-bey-15|MOT-BEY-15]] Vekil kararını çağıranlar doğru anlatsın ve uygulasın
-6. [[FAZ 7 Profesyonel kokpit 2 — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-13|EKO-KPT-13]] Dosya Merkezi: uzak dosya makine etiketiyle
-7. [[FAZ 7 Profesyonel kokpit 2 — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-14|EKO-KPT-14]] Yeni altı sekme panel yerleşiminde sekme olarak gruplansın, yükseklik yetsin
-8. [[Sorgu 4 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-23|MOT-SRG-23]] Sorgu taraması şablon sorularında kimliği farklı kararları çelişki saymasın; düzen kaydı kaynağı kisi olmasın
+2. [[FAZ 7 Profesyonel kokpit — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-6a|EKO-KPT-6a]] Çıktı kartı
+3. [[FAZ 7 Profesyonel kokpit — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-4b|EKO-KPT-4b]] Ekosistem grafiği
+4. [[Harita 13 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-55|MOT-HRT-55]] Harita panelleri sekmelere ayrılsın: Pano sık kullanılanları tutar, ötekiler konu sekmesinde tam boy
+5. [[Plan yürütücü 23 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-119c|MOT-KOS-119c]] Gerçek laptopta tek uzak tam takım denemesi (ana oturum, ssh)
+6. [[FAZ 1 Ortak Git altyapısı 2 — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-10|EKO-GIT-10]] Gitea Actions runner: CI yerelde koşsun
+7. [[Beyin ve devir 3 — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı#^mot-bey-17|MOT-BEY-17]] Koşu işçisinin paket sözleşmesi vekil cevabında durmasın
+8. [[Beyin ve devir 3 — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı#^mot-bey-14a|MOT-BEY-14a]] Skill, ajan ve küresel kural
+9. [[Beyin ve devir 3 — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı#^mot-bey-15|MOT-BEY-15]] Vekil kararını çağıranlar doğru anlatsın ve uygulasın
+10. [[FAZ 7 Profesyonel kokpit 2 — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-13|EKO-KPT-13]] Dosya Merkezi: uzak dosya makine etiketiyle
 
 ## Kişi kararı bekliyor
 
-- [[FAZ 7 Profesyonel kokpit — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-4b|EKO-KPT-4b]] Ekosistem grafiği yazıldı ama ekranda çizilmiyor: çizim kütüphanesini panele yükleyen satırı otomatik izin denetimi reddetti (gerekçe: gözetimi zayıflatma). Kütüphane depoda gömülü, onayladığın sürüm. Bu satır nasıl eklensin?
-- [[FAZ 7 Profesyonel kokpit — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-6a|EKO-KPT-6a]] Çıktı kartı listedeki tek klasörle ekranda görünmez: eklentinin ana ve tanım dosyası, ajan çıktılarını okuyan motor dosyası ve testler de değişmeli. Bu iş onları da değiştirebilsin mi?
 - [[Beyin ve devir — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı#^mot-bey-16|MOT-BEY-16]] «mot-bey» iş türünde 5 iş skill'siz bitti. Bu tür için skill üretilsin mi?
-- [[Beyin ve devir 3 — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı#^mot-bey-17|MOT-BEY-17]] Yeni maddelerde yer / sıra: MOT-BEY-17 sırasız olabilir: MOT-BEY-13b ile aynı dosya (motor/yolharitasi/kos.py), aralarında bağ yok; MOT-EKP-17 sırasız olabilir: MOT-BEY-17 ile aynı dosya (motor/yolharitasi/kos.py), aralarında bağ yok. Ne yapılsın?
-- [[Herkese açık sürüm 6 — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-18|YAY-HER-18]] YAY-HER-18 Sorgu düzeltmesi: Paketteki tek YÜKSEK motor bulgusu yanlış alarm. K-0409 ile K-0411 birb…: bu alandaki işler senin onayınla yürür. Koşu bu işi şimdi yapsın mı; onaylıyor musun? (verilirse maddeye `onay:: kisi` yazılır); onaylıyor musun?
 
 ## Engelli
 
@@ -34,7 +32,6 @@ yol-haritasi · %97 (1042 / 1073 yaprak) · güncellendi 2026-12-08T03:48:18+03:
 
 - [[S-0088 yh kos teşhis (bağımlılık) MOT-KOS-119 kodu kendi]] (engel)
 - [[S-0111 yh kos teşhis (dış) Düzeltme (CI süre sınırı 30'da]] (dis)
-- [[S-0123 YAY-HER-18 Sorgu düzeltmesi Paketteki tek YÜKSEK m]] (karar)
 - [[S-0125 Skill önerisi «mot-bey» iş türü tekrarlıyor]] (skill)
 
 Biten / iptal yaprak: 1065

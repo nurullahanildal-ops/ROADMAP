@@ -815,14 +815,16 @@ function dockBetikleri(ayar) {
   return "<script" + n + ">(function(){var o=document.createElement.bind(document);document.createElement=function(a,b){var e=o(a,b);" +
     "if(String(a).toLowerCase()==='style')e.setAttribute('nonce','" + ayar.nonce + "');return e;};})();</script>" +
     "<script" + n + ' src="' + ayar.dockUri + '"></script>' +
+    // MOT-HRT-55: Ekosistem Haritası çizimi (cytoscape) de yüklenir; yoksa grafik "kütüphane yüklü değil" der
+    (ayar.grafUri ? "<script" + n + ' src="' + ayar.grafUri + '"></script>' : "") +
     "<script" + n + ">delete document.createElement;</script>" +
     "<script" + n + ' src="' + ayar.dockPanelUri + '"></script>';
 }
 
-// ayar: {nonce, cspSource, kokpitUri, dockUri, dockPanelUri}; yoksa (sınama / eski çağrı) betik gömülür, CSP yazılmaz.
+// ayar: {nonce, cspSource, kokpitUri, dockUri, dockPanelUri, grafUri}; yoksa (sınama / eski çağrı) betik gömülür, CSP yazılmaz.
 /**
  * @param {any} veri harita.json içeriği
- * @param {{nonce?: string, cspSource?: string, kokpitUri?: string, dockUri?: string, dockPanelUri?: string}} [ayar]
+ * @param {{nonce?: string, cspSource?: string, kokpitUri?: string, dockUri?: string, dockPanelUri?: string, grafUri?: string}} [ayar]
  * @returns {string} panel HTML'i
  */
 function sayfa(veri, ayar) {
@@ -1259,10 +1261,17 @@ function activate(context, vscode, calistir) {
     const wv = panel.webview;
     const ayar = { nonce: nonceUret(), cspSource: wv.cspSource || "" };
     if (wv.asWebviewUri && vscode.Uri && vscode.Uri.file) {
-      const uri = (...p) => String(wv.asWebviewUri(vscode.Uri.file(path.join(...p))));
+      // MOT-HRT-55: dosya damgası adrese girer; eklenti güncellenince webview önbelleği eski betiği vermez
+      const uri = (...p) => {
+        const y = path.join(...p);
+        let v = "";
+        try { v = "?v=" + Math.floor(fs.statSync(y).mtimeMs); } catch (e) { /* dosya yok: damgasız */ }
+        return String(wv.asWebviewUri(vscode.Uri.file(y))) + v;
+      };
       ayar.kokpitUri = uri(KAYNAK, "kokpit.js");
       ayar.dockUri = uri(__dirname, "media", "vendor", "dockview-core.min.js");
       ayar.dockPanelUri = uri(__dirname, "src", "panel", "dock.js");
+      ayar.grafUri = uri(__dirname, "media", "vendor", "cytoscape.min.js");
     }
     wv.html = sayfa(jsonOku(path.join(k, ...DURUM, "harita.json")) || {}, ayar);
     if (panel.webview.onDidReceiveMessage) panel.webview.onDidReceiveMessage((m) => {
