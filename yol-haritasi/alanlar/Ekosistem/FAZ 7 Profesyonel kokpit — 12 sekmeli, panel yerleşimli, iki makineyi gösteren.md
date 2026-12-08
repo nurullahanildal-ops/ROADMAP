@@ -112,7 +112,7 @@ Amaç: 12 sekmeli, panel yerleşimli, iki makineyi gösteren, dosya ve çıktıl
     - oneri:: Evet, tanım dosyası ve test bu işin listesine eklensin
     - karar:: K-0473
     - kanit:: test 84/84 tests/test_eklenti_dosya.py + test_vsix + eklenti testleri; ruff ve mypy temiz; dosya: eklenti/yh-harita/src/dosya/index.js; dosya: eklenti/yh-harita/package.json; dosya: tests/test_eklenti_dosya.py; VS Code'da canlı denenmedi; eksik: uzak dosya makine etiketiyle (veri kaynağı yok, ayrı iş açıldı)
-    - bulunan:: 0/1
+    - bulunan:: 1/1
 - [x] **6** Ajanlar ve çıktı kartları [id:: eko-kpt-6] [dependsOn:: eko-kpt-5] ^eko-kpt-6
   - kaynak:: [[F-0079 FAZ 7 Profesyonel kokpit 12 sekme, panel yerleşimi]]
   - efor:: sonnet-medium

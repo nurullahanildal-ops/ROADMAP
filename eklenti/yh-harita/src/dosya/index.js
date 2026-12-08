@@ -36,10 +36,28 @@ function kaydet(context, vscode, projeler) {
       }
       if (!durum.proje) return [];
       const kok = durum.proje.kok;
-      if (oge) return oge.klasor ? agac.listele(kok, oge.yol) : [];
-      return duz() ? agac.sec(agac.tara(kok).dosyalar, durum) : agac.listele(kok, "");
+      if (oge) return oge.dosyalar || (oge.klasor ? agac.listele(kok, oge.yol) : []);
+      // Öteki makine (EKO-KPT-13): ağaçta makine başına bir grup; arama / tür süzmesinde listenin sonunda.
+      if (durum.sira !== "agac") return agac.sec(agac.tara(kok).dosyalar, durum); // uzak dosyanın boyu / zamanı yok
+      const uzak = agac.uzakDosyalar(kok);
+      if (duz()) return agac.sec(agac.tara(kok).dosyalar, durum).concat(agac.sec(uzak, durum));
+      const gruplar = [...new Set(uzak.map((d) => d.makine))].map((m) => ({
+        ad: "Öteki makine: " + m, yol: "", tam: "yh-uzak:" + m, klasor: true, dosyalar: uzak.filter((d) => d.makine === m),
+      }));
+      return agac.listele(kok, "").concat(gruplar);
     },
     getTreeItem(d) {
+      if (d.makine || d.dosyalar) {
+        const u = new vscode.TreeItem(d.ad, d.klasor ? vscode.TreeItemCollapsibleState.Collapsed : vscode.TreeItemCollapsibleState.None);
+        u.id = d.tam;
+        u.tooltip = d.klasor ? "Ana dala henüz girmemiş dosyalar" : d.makine + " · " + d.tam;
+        u.contextValue = d.klasor ? "yhUzakGrup" : "yhUzakDosya";
+        if (!d.klasor) {
+          u.description = d.makine + " · " + d.yol;
+          u.command = { command: "yh.dosya.ac", title: "Aç", arguments: [d] };
+        }
+        return u;
+      }
       const t = new vscode.TreeItem(d.ad, d.klasor ? vscode.TreeItemCollapsibleState.Collapsed : vscode.TreeItemCollapsibleState.None);
       t.id = d.tam;
       t.tooltip = d.tam;
@@ -59,7 +77,8 @@ function kaydet(context, vscode, projeler) {
   // Eylemler (EKO-KPT-5b): sağ tıklanan ya da seçili öğe; yol her seferinde seçili projenin köküne karşı yeniden çözülür.
   const eylem = (is) => async (oge) => {
     const d = oge || (gorunum.selection && gorunum.selection[0]);
-    if (!d) return;
+    if (!d || d.dosyalar) return;
+    if (d.makine) { await is(null, d); return; }
     const tam = durum.proje && agac.coz(durum.proje.kok, d.tam);
     if (!tam) { await vscode.window.showWarningMessage("Dosya bulunamadı ya da proje dışında: " + d.tam); return; }
     await is(tam, d);
@@ -67,10 +86,15 @@ function kaydet(context, vscode, projeler) {
 
   const komutlar = {
     "yh.dosya.ac": eylem(async (tam, d) => {
-      if (!d.klasor) await vscode.commands.executeCommand("vscode.open", vscode.Uri.file(tam));
+      if (d.klasor) return;
+      const y = d.makine ? durum.proje && agac.uzakKopya(durum.proje.kok, d) : tam;
+      if (!y) { await vscode.window.showWarningMessage("Uzak dosya okunamadı: " + d.makine + " · " + d.yol); return; }
+      await vscode.commands.executeCommand("vscode.open", vscode.Uri.file(y));
     }),
-    "yh.dosya.konum": eylem((tam) => vscode.commands.executeCommand("revealFileInOS", vscode.Uri.file(tam))),
-    "yh.dosya.kopyala": eylem((tam) => vscode.env.clipboard.writeText(tam)),
+    "yh.dosya.konum": eylem((tam, d) => d.makine
+      ? vscode.window.showWarningMessage("Dosya " + d.makine + " makinesinde; bu diskte konumu yok.")
+      : vscode.commands.executeCommand("revealFileInOS", vscode.Uri.file(tam))),
+    "yh.dosya.kopyala": eylem((tam, d) => vscode.env.clipboard.writeText(d.makine ? d.tam : tam)),
     "yh.dosya.proje": async () => {
       const s = await sor((await kokListesi()).map((p) => ({ label: p.ad, description: p.kok, proje: p })), "Proje seç");
       if (!s) return;
