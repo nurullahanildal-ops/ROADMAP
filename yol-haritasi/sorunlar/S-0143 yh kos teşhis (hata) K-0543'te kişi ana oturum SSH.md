@@ -3,10 +3,11 @@ tur: sorun
 id: S-0143
 madde: eko-ktl-2b
 sorun_turu: engel
-durum: acik
+durum: kapali
 tarih: 2026-12-08
 sinif: hata
 cozum: eko-ktl-6
+kapanis: 2026-12-08
 ---
 # S-0143 yh kos teşhis (hata): K-0543'te kişi "ana oturum SSH ile laptopta yürütsün" dedi ama sürücü bu kararı görmüyor, maddeyi 
 

@@ -266,6 +266,23 @@ def ssh_gerekir(m: Madde) -> bool:
     return bool(_SSH_IZ.search(" ".join([m.baslik, *m.alanlar.get("kabul", [])])))
 
 
+_KARAR_ANA = re.compile(r"\bana oturum(?:da)?\b[^.;]*\b(?:yürüt|yap|koş)(?!ma)", re.IGNORECASE)
+
+
+def karar_ana_oturum(ayar: Ayar, m: Madde) -> bool:
+    """EKO-KTL-6: maddeye uygulanan son kararın cevabı işi ana oturuma veriyor ("ana oturum … yürütsün")."""
+    from .bilgi import klasor
+
+    kid = (m.alanlar.get("karar") or [""])[-1].strip().upper()
+    if not re.fullmatch(r"K-\d+", kid):
+        return False
+    for yol in klasor(ayar, "karar").glob(f"{kid} *.md"):
+        for satir in yol.read_text(encoding="utf-8").splitlines():
+            if satir.startswith("- Cevap:"):
+                return bool(_KARAR_ANA.search(satir))
+    return False
+
+
 def _ssh_elle_isaretle(ayar: Ayar) -> None:
     """MOT-KOS-127: gözetimsiz sürücünün sırasındaki ssh maddesi `oturum:: elle` olur; elle oturum kapısı onu işçiye
     vermez, kişiye soru olarak bırakır."""
@@ -276,7 +293,9 @@ def _ssh_elle_isaretle(ayar: Ayar) -> None:
     adaylar = [
         m.id
         for m in h.maddeler.values()
-        if ssh_gerekir(m) and not elle_oturum(m) and bekleme_nedeni(h, m, otomatik=True, kapilar=False) is None
+        if not elle_oturum(m)
+        and bekleme_nedeni(h, m, otomatik=True, kapilar=False) is None
+        and (ssh_gerekir(m) or karar_ana_oturum(ayar, m))
     ]
     for kimlik in adaylar:
         islem._alan(ayar, kimlik, "oturum", "elle")
@@ -287,7 +306,7 @@ def ana_oturum_satiri(ayar: Ayar, m: Madde) -> str:
     """Maddeyi ana oturum yapmak zorundaysa `yürüt:` satırı, değilse boş."""
     from .sira import elle_oturum
 
-    if ssh_gerekir(m) or elle_oturum(m):
+    if ssh_gerekir(m) or elle_oturum(m) or karar_ana_oturum(ayar, m):
         return ANA_SSH
     return ANA_OTURUM if _korunan_yazar(ayar, m) else ""
 

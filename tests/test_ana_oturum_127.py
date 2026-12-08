@@ -8,7 +8,7 @@ import tempfile
 from unittest import mock
 
 from tests.ornek import KasaTesti
-from yolharitasi import islem, kos
+from yolharitasi import bilgi, islem, kos
 from yolharitasi.harita import Harita
 
 
@@ -61,3 +61,18 @@ class SshMaddesiTesti(KasaTesti):
         for metin in ("Deneme için ssh gerekir", "SSH gerektirir", "İkinci makine (ana oturum, ssh)"):
             kimlik = islem.ekle(self.ayar, "BE-SH", metin, alanlar={"kabul": "test"})
             self.assertTrue(kos.ssh_gerekir(self.madde(kimlik)), metin)
+
+    def test_karar_cevabi_ana_oturuma_yonlendirir(self) -> None:
+        for cevap, beklenen in (
+            ("Ana oturum SSH ile laptopta yürütsün (panelden)", True),
+            ("Ana oturum yapmasın, alt ajan yazsın", False),
+            ("Laptopta /yh-kos'u ben başlatırım", False),
+        ):
+            kimlik = islem.ekle(self.ayar, "BE-SH", f"İş: {cevap}", alanlar={"kabul": "test", "dosyalar": "motor/c.py"})
+            k = bilgi.karar_yaz(self.ayar, "Nasıl ilerlesin?", cevap, "madde", kimlik)
+            islem._alan(self.ayar, kimlik, "karar", k.id)
+            self.assertEqual(kos.karar_ana_oturum(self.ayar, self.madde(kimlik)), beklenen, cevap)
+            self.assertEqual(kos.ana_oturum_gerekir(self.ayar, self.madde(kimlik)), beklenen, cevap)
+            kos._ssh_elle_isaretle(self.ayar)
+            self.assertEqual(self.madde(kimlik).deger("oturum") == "elle", beklenen, cevap)
+
