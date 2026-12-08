@@ -3,7 +3,7 @@ tur: kilometre
 sira: 1
 kapi: sirali
 dogrulama: py -3.12 -m unittest discover -s tests -t . -p "test_envanter*.py"
-ilerleme: 25/25
+ilerleme: 26/26
 durum: dogrulama
 ---
 # FAZ 0 Keşif ve ana plan

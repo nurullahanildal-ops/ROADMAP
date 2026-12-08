@@ -27,3 +27,10 @@ kilometre: "[[FAZ 0 Keşif ve ana plan]]"
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
   - kanit:: test 21/21 tests/test_tasi_proje.py · önlem dd8120cc ile kodda: tasi.py not bağını ikinci:<proje>:F-… yapar; test_not_bagli_madde_tasinir_ve_sim_ayni_sonucu_soyler bunu denetler; bu maddede yeni kod yok
+- [x] **23** Önlem: Dış sorun düzeltmesi bir makinede kalınca kanıt CI koşusu hiç gelmez [id:: eko-ksf-23] ^eko-ksf-23
+  - oncelik:: P1
+  - ders:: Dış sorun düzeltmesi bir makinede kalınca kanıt CI koşusu hi
+  - kaynak:: ders Dış sorun düzeltmesi bir makinede kalınca kanıt CI koşusu hi
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium
+  - kanit:: test 137/137 geçti (tests/test_hazirla.py + hazirla'yı kullanan modüller); ruff ve mypy temiz; dosya: motor/yolharitasi/hazirla.py, tests/test_hazirla.py; CI bekleyen dış sorunda 'senden bekleyen' satırı itilmemiş commit / commit'siz dosya sayısını söyler

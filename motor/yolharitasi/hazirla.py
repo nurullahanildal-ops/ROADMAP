@@ -13,7 +13,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
-from . import istek, olay
+from . import git, istek, olay
 from .ayar import Ayar
 from .harita import Harita, Sorun
 
@@ -94,13 +94,41 @@ def dis_bekleyenler(ayar: Ayar) -> list[Sorun]:
     return sonuc
 
 
+_CI = re.compile(r"\bCI\b|\brun link")
+
+
+def yerelde_kalan(ayar: Ayar) -> str:
+    """CI ana dala gitmeyen işi koşmaz (EKO-KSF-23): itilmemiş commit / commit'siz dosya sayısı; yoksa boş. Ağa çıkmaz.
+
+    Harita notları sayılmaz: koşu onları sürekli değiştirir."""
+    disi = ["--", ".", f":(exclude){ayar.harita.relative_to(ayar.kok).as_posix()}"]
+    commit = ""
+    for taban in ("origin/main", "@{upstream}"):  # ekip dalı itilmiş olsa da ana dalda değilse CI yok
+        c = git._git(ayar.kok, "rev-list", "--count", f"{taban}..HEAD", *disi)
+        if c is not None:
+            commit = c.strip()
+            break
+    else:
+        return ""  # uzak dal yok: CI de yok
+    dosya = len((git._git(ayar.kok, "status", "--porcelain", *disi) or "").splitlines())
+    parca = [f"{commit} itilmemiş commit"] if commit != "0" else []
+    if dosya:
+        parca.append(f"{dosya} commit'siz dosya")
+    return ", ".join(parca)
+
+
 def dis_satiri(ayar: Ayar) -> str:
     """Tek satır hatırlatma; bekleyen dış sorun yoksa boş."""
     d = dis_bekleyenler(ayar)
     if not d:
         return ""
     ilk = "; ".join(f"{s.id} {s.baslik}" for s in d[:2]) + (f" (+{len(d) - 2})" if len(d) > 2 else "")
-    return f"senden bekleyen: {ilk} · madde bekler, yeni sorun açılmaz"
+    satir = f"senden bekleyen: {ilk} · madde bekler, yeni sorun açılmaz"
+    ci = [s.id for s in d if _CI.search(s.yol.read_text(encoding="utf-8"))]
+    yerel = yerelde_kalan(ayar) if ci else ""
+    if yerel:
+        satir += f" · {', '.join(ci[:3])}: {yerel} yalnız bu bilgisayarda; main'e gitmeden CI koşmaz"
+    return satir
 
 
 _YAKALA_JETON = re.compile(r"`([^`]+)`|\b(test_\w+)|\b([\w/.-]+\.py)")
