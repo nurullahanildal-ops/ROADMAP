@@ -129,7 +129,7 @@ class WebviewKurallari(unittest.TestCase):
                 continue
             self.assertIn('nonce="' + nonce + '"', e, e)
         self.assertIn('src="vscode-webview://x/kokpit.js"', h)  # yerel dosya asWebviewUri ile
-        self.assertEqual([Path(k).name for k in o["kokler"]], ["harita"])
+        self.assertEqual([Path(k).name for k in o["kokler"]], ["harita", "media", "src"])
 
     def test_nonce_her_acilista_yeni(self):
         e = KOK / "eklenti" / "yh-harita" / "extension.js"
