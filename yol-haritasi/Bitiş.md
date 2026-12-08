@@ -6,7 +6,7 @@ Güven: orta (50 bitti kaydı, 14 gün). Varsayım: boyut S / M / L = 1 / 2 / 4 
 **Kilometre taşları:**
 - ~~FAZ 0 Keşif ve ana plan~~: 33 / 33 madde · bitti (sıra 1, sıralı)
 - FAZ 1 Ortak Git altyapısı: 38 / 39 madde · kalan ~1 gün (sıra 2, sıralı)
-- FAZ 2 Laptop katılım kapısı: 8 / 11 madde · kalan ~1 gün (sıra 3)
+- FAZ 2 Laptop katılım kapısı: 9 / 11 madde · kalan ~1 gün (sıra 3)
 - ~~FAZ 7 Profesyonel kokpit~~: 21 / 21 madde · bitti (sıra 5)
 - v0.1 Özel yetenek reposu: 30 / 34 madde · kalan ~1 gün (sıra 7)
 - v1.0 Açık sürüm: 3 / 4 madde · kalan ~1 gün (sıra 8)

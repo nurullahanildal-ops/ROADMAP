@@ -199,6 +199,22 @@ function ajanOzet(y, simdi, yasiyor) {
   };
 }
 
+// Motorun "ZATEN SÜRÜYOR" diye doğruladığı sürücü: bilgisayar uyuyup uyanınca kayıt bayat kalsa da bant canlı gösterir.
+let dogrulananPid = 0;
+
+// Koşuyu başlat sonucu düz dille. Koşu zaten açıksa neden ilerlemediği yazılır (`kos_canli.json` `bekliyor`).
+function baslatMetni(kok, out) {
+  const s = String(out || "").trim().split(/\r?\n/)[0];
+  const z = /^ZATEN SÜRÜYOR pid (\d+)/.exec(s);
+  if (!z) return /^DEVREDİLDİ/.test(s) ? "Koşu başladı" : s.slice(0, 200) || "Koşu başladı";
+  if (/takılmış/.test(s)) return "Koşu takılmış, kapatılamadı; bilgisayarı yeniden başlatıp yine dene";
+  dogrulananPid = Number(z[1]);
+  const c = jsonOku(path.join(kok, ...DURUM, "kos_canli.json")) || {};
+  const soru = /(\d+) soru bekliyor/.exec(String(c.bekliyor || ""));
+  if (soru) return "Koşu zaten açık; " + soru[1] + " soruya cevap bekliyor";
+  return "Koşu zaten açık" + (c.asama && c.asama.ad === "bosta" ? "; hazır iş yok, yeni iş gelince kendisi alır" : "");
+}
+
 function canliDurum(kok, simdi, yasiyor) {
   yasiyor = yasiyor || pidYasiyor;
   const c = jsonOku(path.join(kok, ...DURUM, "kos_canli.json")) || {};
@@ -210,7 +226,7 @@ function canliDurum(kok, simdi, yasiyor) {
   const tt = c.tam_takim && typeof c.tam_takim === "object" ? c.tam_takim : null; // arka plandaki tam test
   const tamTest = tt ? { ad: "tam_test", metin: "tam test koşuyor", baslangic: Number(tt.baslangic) || 0, bitis: 0 } : null;
   // sohbet içi madde (sürücüsüz) 10 dk sessizse bayat; bitişi ileride olan aşama (limit beklemesi) sessiz de olsa taze
-  const taze = (t && simdi - t <= (s ? 3600 : 600)) || !!(surucu && asama && asama.bitis > simdi);
+  const taze = (t && simdi - t <= (s ? 3600 : 600)) || !!(surucu && ((asama && asama.bitis > simdi) || Number(s.pid) === dogrulananPid));
   // Sürücü süreci yaşıyorsa madde kapansa da koşu canlı: işçi kapanıştan sonra tam testi koşarken bant
   // "çalışmıyor" yazıp kişiye koşu durdu sandırıyordu.
   const canli = !!((m && !m.kapandi && taze && (s ? surucu : true)) || (surucu && taze));
@@ -1457,9 +1473,9 @@ function activate(context, vscode, calistir) {
       }
       if (m && m.kosbaslat) { // Canlı bant: Koşuyu başlat (/yh-kos ile aynı); bant izleyiciyle canlıya döner
         calistir(k, kosBaslatKomutu(k), (err, out, errout) => {
-          const s = err ? komutHatasi(err, out, errout) : String(out).trim().split(/\r?\n/)[0].slice(0, 200);
+          const s = err ? komutHatasi(err, out, errout) : baslatMetni(k, out);
           if (err) vscode.window.showWarningMessage("yh: koşu başlatılamadı: " + s);
-          bantSonuc("kosbaslat", !err, err ? "Koşu başlatılamadı: " + s : s || "Koşu başladı");
+          bantSonuc("kosbaslat", !err, err ? "Koşu başlatılamadı: " + s : s);
           canliHafif(); yenileGonder(); kenarYeniden();
         }, undefined, { sure: UZUN_SURE });
         return;
@@ -1724,4 +1740,4 @@ function activate(context, vscode, calistir) {
 
 function deactivate() {}
 
-module.exports = { kenarBeklenen, motorBolumu, projeIslemi, uzakKomutu, kosOzeti, projeKomutu, motorVar, projeOzet, kenarProjeler, dosyaYolu, uretSirasi, UZUN_SURE, otoYenileci,geriBaglar, geriOnbellekYeni, bagAdlari, bagCoz, kenarCanli, canliDurum, pidYasiyor, beyinIndeks, notAra, okuyucuYolu, notYolu, notSadelestir, notOku, KAYNAK, MOTOR, ozet, eskiMi, yenileKomutu, kenarSayfa, kacis, anlik, sonBakisFark, bildirimMetni, activate, deactivate, sayfa, csp, nonceUret, canliKod, bul, durumMetni, cevapKomutu, durKomutu, yenileUretKomutu, KOS_ISLEM, kosIslemKomutu, kosIslemOnay, duraklatKomutu, duraklatilanlar, isteKomutu, eylemKomutu, ikinciKomutu, ikinciKarar, planKomutu, planYolu, kosBaslatKomutu, kenarGovde, bugunTarih, pyBaslat, hesapEtiketi, hesapListe, hesapKomutu, surumKomutu, guncelleKomutu, surumOzet, kenarSurum };
+module.exports = { baslatMetni, kenarBeklenen, motorBolumu, projeIslemi, uzakKomutu, kosOzeti, projeKomutu, motorVar, projeOzet, kenarProjeler, dosyaYolu, uretSirasi, UZUN_SURE, otoYenileci,geriBaglar, geriOnbellekYeni, bagAdlari, bagCoz, kenarCanli, canliDurum, pidYasiyor, beyinIndeks, notAra, okuyucuYolu, notYolu, notSadelestir, notOku, KAYNAK, MOTOR, ozet, eskiMi, yenileKomutu, kenarSayfa, kacis, anlik, sonBakisFark, bildirimMetni, activate, deactivate, sayfa, csp, nonceUret, canliKod, bul, durumMetni, cevapKomutu, durKomutu, yenileUretKomutu, KOS_ISLEM, kosIslemKomutu, kosIslemOnay, duraklatKomutu, duraklatilanlar, isteKomutu, eylemKomutu, ikinciKomutu, ikinciKarar, planKomutu, planYolu, kosBaslatKomutu, kenarGovde, bugunTarih, pyBaslat, hesapEtiketi, hesapListe, hesapKomutu, surumKomutu, guncelleKomutu, surumOzet, kenarSurum, otoGuncelleKarar, komutHatasi, vekilKomutu, kisiVekil };

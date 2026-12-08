@@ -1,7 +1,7 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %98 (1083 / 1096 yaprak) · güncellendi 2026-12-08T20:51:36+03:00
+yol-haritasi · %98 (1084 / 1096 yaprak) · güncellendi 2026-12-08T22:42:28+03:00
 
 ▶ **[[Plan yürütücü 23 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-119c|MOT-KOS-119c]]** Gerçek laptopta tek uzak tam takım denemesi (ana oturum, ssh) · sırada
   Motor › Plan yürütücü (23. parça) › 119 › 119c
@@ -9,12 +9,11 @@ yol-haritasi · %98 (1083 / 1096 yaprak) · güncellendi 2026-12-08T20:51:36+03:
 ## Sırada
 
 1. [[Plan yürütücü 23 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-119c|MOT-KOS-119c]] Gerçek laptopta tek uzak tam takım denemesi (ana oturum, ssh)
-2. [[FAZ 1 Ortak Git altyapısı 2 — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-10|EKO-GIT-10]] Gitea Actions runner: CI yerelde koşsun
+2. [[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-3c|EKO-KTL-3c]] `yh eko kapi laptop`
+3. [[FAZ 1 Ortak Git altyapısı 2 — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-10|EKO-GIT-10]] Gitea Actions runner: CI yerelde koşsun
 
 ## Kişi kararı bekliyor
 
-- [[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-3c|EKO-KTL-3c]] EKO-KTL-3c komutu hazır, gerçek iki makinede koşulması kaldı. Koşu laptopa SSH ile bağlanır ve Gitea'ya geçici sınama ref'leri iter (sonra siler); alt ajana ağ yasak. Nasıl koşulsun?
-- [[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-7|EKO-KTL-7]] «eko-ktl» iş türünde 5 iş skill'siz bitti. Bu tür için skill üretilsin mi?
 - [[Plan yürütücü 25 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-119e|MOT-KOS-119e]] Yeni maddelerde yer / sıra: MOT-KOS-119e sırasız olabilir: EKO-KTL-3c ile aynı dosya (motor/yolharitasi/cli.py), aralarında bağ yok (+2 madde daha). Ne yapılsın?
 
 ## Engelli
@@ -24,6 +23,5 @@ yol-haritasi · %98 (1083 / 1096 yaprak) · güncellendi 2026-12-08T20:51:36+03:
 ## Açık sorunlar
 
 - [[S-0088 yh kos teşhis (bağımlılık) MOT-KOS-119 kodu kendi]] (engel)
-- [[S-0145 Skill önerisi «eko-ktl» iş türü tekrarlıyor]] (skill)
 
-Biten / iptal yaprak: 1107
+Biten / iptal yaprak: 1108
