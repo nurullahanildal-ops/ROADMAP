@@ -679,6 +679,17 @@ def indirme_ekle(ayar: Ayar, ad: str, tur: str, adres: str) -> str:
     return str(kod)
 
 
+def _onay_kaynagi(ayar: Ayar, kid: str) -> str:
+    """Kanit etiketi: vekil onayında 'kişi (vekil)', kişi onayında 'kişi'."""
+    from .bilgi import kararlar_bul
+
+    try:
+        k = kararlar_bul(ayar, kid)
+    except Exception:
+        return "kişi"
+    return "kişi (vekil)" if k.kaynak == "vekil" else "kişi"
+
+
 def _onayli(ayar: Ayar, m: Any) -> bool:
     from .bilgi import kararlar_bul
     from .metin import sade
@@ -966,7 +977,7 @@ def dal_sor(ayar: Ayar) -> str:
     if not liste:
         raise YhHata("dal önerisi yok: yh hat dallar ekle --sablon, sonra projeye göre ekle")
     kodlar = _dal_kodlari(h, asama)
-    suz(
+    sonuc = suz(
         ayar,
         "Ana dallar şunlar olsun mu: " + "; ".join(_dal_satiri(c) for c in liste) + "?",
         str(asama.kod),
@@ -978,6 +989,8 @@ def dal_sor(ayar: Ayar) -> str:
     with olay.Kilit(ayar.durum_dizini):
         mm = Harita.yukle(ayar).madde(asama.id)
         alan_yaz(mm.alan.satirlar, mm, "dallar", kodlar)
+        if sonuc.karar == "OTONOM":
+            alan_yaz(mm.alan.satirlar, mm, "karar", sonuc.kaynak)
         not_yaz(mm.alan.yol, mm.alan.satirlar)
     return f"{asama.kod} [?] onay sorusu kişiye: {len(liste)} dal ({kodlar})"
 
@@ -1102,10 +1115,10 @@ def dal_uygula(ayar: Ayar) -> str:
             ayar = yukle(ayar.kok)
         var = next((n for n in Harita.yukle(ayar).notlar if (n.kod or "").upper() == kod), None)
         if var is not None:
-            kanit = f"kişi: onay {kid} · alan var {var.yol.name}"
+            kanit = f"{_onay_kaynagi(ayar, kid)}: onay {kid} · alan var {var.yol.name}"
         else:
             yol = alan_ac(ayar, kod, _dal_adi(c), kat, amac=str(c.deger("amac") or ""))
-            kanit = f"kişi: onay {kid} · alan {yol.relative_to(ayar.harita).as_posix()}"
+            kanit = f"{_onay_kaynagi(ayar, kid)}: onay {kid} · alan {yol.relative_to(ayar.harita).as_posix()}"
         bitti(ayar, c.id, kanit)
         acilan.append(kod)
     return f"{asama.kod} dallar: {len(acilan)} alan ({', '.join(acilan)}); aşama kapandı (yh hat durum)"
@@ -1661,7 +1674,7 @@ def maddeler_sor(ayar: Ayar) -> str:
         parcalar.append(f"{m.numara} {kisa_ad(m.baslik, 50)}{ic}")
     kaynak = f" · plan kaynağı: {len(bagli)} madde ({', '.join(sorted({b for _, b in bagli}))})" if bagli else ""
     genislik = dal_genisligi(ayar, Harita.yukle(ayar), alt)  # MOT-BAS-112a: kişi onaylarken ajan sayısını görür
-    suz(
+    sonuc = suz(
         ayar,
         f"{kod} alt dalları ve maddeleri şunlar olsun mu: "
         + " · ".join(parcalar)
@@ -1677,6 +1690,8 @@ def maddeler_sor(ayar: Ayar) -> str:
     with olay.Kilit(ayar.durum_dizini):
         mm = Harita.yukle(ayar).madde(c.id)
         alan_yaz(mm.alan.satirlar, mm, "imza", _imza(n))
+        if sonuc.karar == "OTONOM":
+            alan_yaz(mm.alan.satirlar, mm, "karar", sonuc.kaynak)
         not_yaz(mm.alan.yol, mm.alan.satirlar)
     url = _gorunum_yenile(ayar).resolve().as_uri()
     alt_s, madde_s = _sayim(n)
@@ -1698,7 +1713,7 @@ def maddeler_kapat(ayar: Ayar, ac: bool = True) -> str:
     if durum != "onay":
         raise YhHata(f"{c.deger('altdal')} onaylı değil ({durum}): yh hat maddeler")
     alt, madde = _sayim(_dal_notu(h, str(c.deger("altdal"))))
-    bitti(ayar, c.id, f"kişi: onay {kid} · {c.deger('altdal')} {alt} alt dal, {madde} madde")
+    bitti(ayar, c.id, f"{_onay_kaynagi(ayar, kid)}: onay {kid} · {c.deger('altdal')} {alt} alt dal, {madde} madde")
     sayfa = _gorunum_yenile(ayar)
     url = sayfa.resolve().as_uri()
     h = Harita.yukle(ayar)
@@ -1964,7 +1979,7 @@ def duzen_sor(ayar: Ayar) -> str:
     var = (ayar.kok / "CLAUDE.md").is_file()
     hedef = "var olan CLAUDE.md'ye yalnız yh bloğu eklensin" if var else "CLAUDE.md taslaktaki gibi yazılsın"
     klasorler = ", ".join(f"{c.deger('klasor')}/" for c in liste)
-    suz(
+    sonuc = suz(
         ayar,
         f"Dosya düzeni şu olsun mu: klasörler {klasorler}; {hedef} (taslak {t.deger('taslak')}, {len(govde)} satır)?",
         str(asama.kod),
@@ -1977,6 +1992,8 @@ def duzen_sor(ayar: Ayar) -> str:
         hh = Harita.yukle(ayar)
         mm = hh.madde(asama.id)
         alan_yaz(mm.alan.satirlar, mm, "imza", _duzen_imzasi(ayar, hh, mm))
+        if sonuc.karar == "OTONOM":
+            alan_yaz(mm.alan.satirlar, mm, "karar", sonuc.kaynak)
         not_yaz(mm.alan.yol, mm.alan.satirlar)
     return f"{asama.kod} [?] onay sorusu kişiye: {len(liste)} klasör, CLAUDE.md taslağı {len(govde)} satır"
 
@@ -1998,12 +2015,12 @@ def duzen_uygula(ayar: Ayar) -> str:
     for c in _klasor_cocuklari(h, asama):
         hedef = ayar.kok / str(c.deger("klasor"))
         if hedef.is_dir():
-            kanit = f"kişi: onay {kid} · klasör vardı {c.deger('klasor')}/"
+            kanit = f"{_onay_kaynagi(ayar, kid)}: onay {kid} · klasör vardı {c.deger('klasor')}/"
         else:
             hedef.mkdir(parents=True)
             (hedef / ".gitkeep").write_bytes(b"")
             acilan += 1
-            kanit = f"kişi: onay {kid} · klasör açıldı {c.deger('klasor')}/"
+            kanit = f"{_onay_kaynagi(ayar, kid)}: onay {kid} · klasör açıldı {c.deger('klasor')}/"
         bitti(ayar, c.id, kanit)
     claude = ayar.kok / "CLAUDE.md"
     if claude.is_file():
@@ -2012,7 +2029,7 @@ def duzen_uygula(ayar: Ayar) -> str:
     else:
         claude.write_text("\n".join(govde) + "\n", encoding="utf-8", newline="\n")
         ne = f"CLAUDE.md yazıldı ({len(govde)} satır)"
-    bitti(ayar, t.id, f"kişi: onay {kid} · {ne}")
+    bitti(ayar, t.id, f"{_onay_kaynagi(ayar, kid)}: onay {kid} · {ne}")
     return f"{asama.kod} duzen: {acilan} klasör açıldı, {ne}; aşama kapandı (yh hat durum)"
 
 
@@ -2187,7 +2204,7 @@ def test_sor(ayar: Ayar, alan: str = "") -> str:
     maddeler, _ = _bitti_maddeleri(ayar, asama)
     komutlar = ", ".join(f"{c.deger('tarif')}: `{c.deger('komut')}`" for c in liste)
     test_yok = "" if any(c.deger("tarif") == "test" for c in liste) else " (test komutu yok)"
-    suz(
+    sonuc = suz(
         ayar,
         f"Test stratejisi şu olsun mu: komutlar {komutlar}{test_yok}; bitti tanımı {len(maddeler)} madde; kanıt "
         f"{' · '.join(KANIT_BICIMI)}; ilk kod maddesi test iskeleti {yer} alanında (komutlar geçince kapanır)?",
@@ -2204,6 +2221,8 @@ def test_sor(ayar: Ayar, alan: str = "") -> str:
         hh = Harita.yukle(ayar)
         mm = hh.madde(asama.id)
         alan_yaz(mm.alan.satirlar, mm, "imza", _test_imzasi(hh, mm, _bitti_maddeleri(ayar, mm)[0]))
+        if sonuc.karar == "OTONOM":
+            alan_yaz(mm.alan.satirlar, mm, "karar", sonuc.kaynak)
         not_yaz(mm.alan.yol, mm.alan.satirlar)
     return f"{asama.kod} [?] onay sorusu kişiye: {len(liste)} komut, bitti tanımı {len(maddeler)} madde, iskelet {yer}"
 
@@ -2289,7 +2308,7 @@ def test_uygula(ayar: Ayar) -> str:
         iskelet = str(var.kod)
         ne.append(f"iskelet vardı {iskelet}")
     for c in liste:
-        bitti(ayar, c.id, f"kişi: onay {kid} · [tarif] {c.deger('tarif')} yazıldı · iskelet {iskelet}")
+        bitti(ayar, c.id, f"{_onay_kaynagi(ayar, kid)}: onay {kid} · [tarif] {c.deger('tarif')} yazıldı · iskelet {iskelet}")
     return f"{asama.kod} test: {', '.join(ne)}; aşama kapandı (yh hat durum)"
 
 
@@ -2515,7 +2534,7 @@ def hesap_sor(ayar: Ayar) -> str:
     else:
         kalem = "hesap / ücretli servis yok"
     env = f"gizli adlar {', '.join(adlar)} .env'de (git dışı), .env.example'a yalnız ad" if adlar else "gizli bilgi yok"
-    suz(
+    sonuc = suz(
         ayar,
         f"Hesap ve lisans şu olsun mu: {kalem}; {env}; lisans {lis.deger('lisans')}?",
         str(asama.kod),
@@ -2528,6 +2547,8 @@ def hesap_sor(ayar: Ayar) -> str:
         hh = Harita.yukle(ayar)
         mm = hh.madde(asama.id)
         alan_yaz(mm.alan.satirlar, mm, "imza", _hesap_imzasi(hh, mm))
+        if sonuc.karar == "OTONOM":
+            alan_yaz(mm.alan.satirlar, mm, "karar", sonuc.kaynak)
         not_yaz(mm.alan.yol, mm.alan.satirlar)
     return (
         f"{asama.kod} [?] onay sorusu kişiye: {len(liste)} kalem, {len(ucretli)} ücretli, {len(adlar)} gizli ad, "
@@ -2584,7 +2605,7 @@ def hesap_uygula(ayar: Ayar) -> str:
             alanlar={"iskelet": "lisans", "lisans": lisans},
         )
         ne.append(f"LICENSE maddesi {Harita.yukle(ayar).madde(kimlik).kod}")
-    kanit = f"kişi: onay {kid} · " + " · ".join(ne)
+    kanit = f"{_onay_kaynagi(ayar, kid)}: onay {kid} · " + " · ".join(ne)
     for c in [*liste, lis]:
         bitti(ayar, c.id, kanit)
     return f"{asama.kod} hesap: {', '.join(ne)}; aşama kapandı (yh hat durum)"
@@ -2921,11 +2942,13 @@ def kapanis_sor(ayar: Ayar) -> str:
         f"Plan bitti mi, kod başlasın mı: {len(k.asamalar)} aşama tamam; kod ağacı {acik} açık madde ({alanlar}); "
         f"yh dogrula {k.hata} hata, {k.uyari} uyarı; yh kapsam boş. Onaylanırsa kod kapısı açılır."
     )
-    suz(ayar, soru, str(k.asama.kod), ["onayla", "değiştir"], "onayla", tur="kapanis", geri_donussuz=True)
+    sonuc = suz(ayar, soru, str(k.asama.kod), ["onayla", "değiştir"], "onayla", tur="kapanis", geri_donussuz=True)
     with olay.Kilit(ayar.durum_dizini):
         hh = Harita.yukle(ayar)
         mm = hh.madde(k.asama.id)
         alan_yaz(mm.alan.satirlar, mm, "imza", _kapanis_imzasi(hh, mm))
+        if sonuc.karar == "OTONOM":
+            alan_yaz(mm.alan.satirlar, mm, "karar", sonuc.kaynak)
         not_yaz(mm.alan.yol, mm.alan.satirlar)
     return f"{k.asama.kod} [?] onay sorusu kişiye: {acik} açık madde, {len(k.alanlar)} alan"
 
@@ -2945,7 +2968,8 @@ def kapanis_uygula(ayar: Ayar) -> str:
     k = kapanis_ozeti(ayar)
     if k.engeller:
         raise YhHata("plan kapanmaz (onaydan sonra): " + "; ".join(k.engeller))
-    _alan_koy(ayar, asama.id, "onay", f"kişi {kid} {date.today().isoformat()}")
+    kaynagi = _onay_kaynagi(ayar, kid)
+    _alan_koy(ayar, asama.id, "onay", f"{kaynagi} {kid} {date.today().isoformat()}")
     acik = sum(a for _, a, _ in k.alanlar)
-    bitti(ayar, asama.id, f"kişi: onay {kid} · yh dogrula {k.hata} hata · yh kapsam boş · {acik} açık madde")
+    bitti(ayar, asama.id, f"{kaynagi}: onay {kid} · yh dogrula {k.hata} hata · yh kapsam boş · {acik} açık madde")
     return f"{asama.kod} plan kapandı (onay {kid}); kod kapısı AÇIK (yh hat durum)"
