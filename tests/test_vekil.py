@@ -152,6 +152,21 @@ class EkipVekilTesti(_Ev, EkipKurulum):
         self.assertTrue((self.kok / "elle.txt").is_file())
         self.assertEqual(git(self.kok, "rev-parse", "HEAD"), git(self.kok, "rev-parse", "origin/main"), "itildi")
 
+    def test_kapanmadi_beklerken_elle_kapanan_madde_gorulur(self) -> None:
+        # ders: sürücü "2 deneme kapanmadı" beklerken madde başka oturumda kapatılıp itilmişti
+        git(self.laptop, "fetch", "--quiet", "origin")
+        git(self.laptop, "checkout", "--quiet", "-B", "elle", "origin/main")
+        m = Harita.yukle(self.lap).madde(ID)
+        kutu_degistir(m.alan.satirlar, m, "x")
+        not_yaz(m.alan.yol, m.alan.satirlar)
+        git(self.laptop, "commit", "--quiet", "-am", "elle kapatma")
+        git(self.laptop, "push", "--quiet", "origin", "elle:main")
+        self.assertNotEqual(self.harita().madde(ID).kutu, "x", "yerel harita henüz eski")
+        uykular: list[float] = []
+        kos.bosta_bekle(self.ayar, "DUR UI-AJN-2b: 2 deneme kapanmadı", uykular.append, None)
+        self.assertEqual(self.harita().madde(ID).kutu, "x")
+        self.assertEqual(uykular, [], "yeni commit geldi: uyumadan yeniden seçer")
+
     def test_limit_beklerken_dur_gorulur_soru_cevaplanir(self) -> None:
         soru_koy(self.ayar, "Liste kaç gün tutulsun?")
         uykular: list[float] = []

@@ -34,12 +34,13 @@ kilometre: "[[FAZ 0 Keşif ve ana plan]]"
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
   - kanit:: test 137/137 geçti (tests/test_hazirla.py + hazirla'yı kullanan modüller); ruff ve mypy temiz; dosya: motor/yolharitasi/hazirla.py, tests/test_hazirla.py; CI bekleyen dış sorunda 'senden bekleyen' satırı itilmemiş commit / commit'siz dosya sayısını söyler
-- [ ] **24** Önlem: Ana sürücü boşta uzak ana dalı almazsa elle kapanan maddeyi açık sanar [id:: eko-ksf-24] ^eko-ksf-24
+- [x] **24** Önlem: Ana sürücü boşta uzak ana dalı almazsa elle kapanan maddeyi açık sanar [id:: eko-ksf-24] ^eko-ksf-24
   - oncelik:: P1
   - ders:: Ana sürücü boşta uzak ana dalı almazsa elle kapanan maddeyi
   - kaynak:: ders Ana sürücü boşta uzak ana dalı almazsa elle kapanan maddeyi
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
+  - kanit:: test 19/19 geçti (tests/test_vekil.py + tests/test_kos_ekip_bekle.py); önlem kodu commit 69b586eb (ekip_kos._ana_bosta_al); yeni test '2 deneme kapanmadı' bekleyişinde elle kapanan maddenin alındığını sınar, bosta_esitle devre dışıyken kırılıyor; ruff ve mypy temiz; dosya: tests/test_vekil.py
 - [ ] **25** Önlem: Skill açıklaması modül adı yerine paket kodu üzerinden tetiklenmeli [id:: eko-ksf-25] ^eko-ksf-25
   - oncelik:: P1
   - ders:: Skill açıklaması modül adı yerine paket kodu üzerinden tetik
