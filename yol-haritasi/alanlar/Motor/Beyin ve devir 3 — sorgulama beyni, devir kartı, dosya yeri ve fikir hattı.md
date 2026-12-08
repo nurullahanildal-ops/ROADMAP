@@ -37,7 +37,7 @@ kod: MOT-BEY
     - efor:: sonnet-medium
     - oncelik:: P2
     - kanit:: test 519/519 (bağlı dosyalar + test_kanal_2a/2b/2c); ruff temiz; mypy temiz; dosya: motor/yolharitasi/suzgec.py, motor/yolharitasi/kanal.py, tests/test_suzgec.py
-- [ ] **13** Bekleyen soruları vekil cevaplar [id:: mot-bey-13] [dependsOn:: mot-bey-12] ^mot-bey-13
+- [x] **13** Bekleyen soruları vekil cevaplar [id:: mot-bey-13] [dependsOn:: mot-bey-12] ^mot-bey-13
   - kaynak:: [[F-0084 Vekil sorular kişi yerine cevaplanır]]
   - efor:: sonnet-medium
   - [x] **13a** `yh vekil` geçişi [id:: mot-bey-13a] ^mot-bey-13a
@@ -52,11 +52,12 @@ kod: MOT-BEY
     - karar:: K-0471
     - oncelik:: P3
     - kanit:: commit 086e8353 (laptop, yh/laptop/mot-bey-13a, ana dala birleşik) · dosya: motor/yolharitasi/vekil.py · yh vekil [ac] komutu cli.py, sürücü her seçimde vekil.surucu_gecisi çağırır (kos.py) · test tests.test_vekil OK
-  - [ ] **13b** Her madde geçişinde en az tokenle vekil [id:: mot-bey-13b] [dependsOn:: mot-bey-13a] ^mot-bey-13b
+  - [x] **13b** Her madde geçişinde en az tokenle vekil [id:: mot-bey-13b] [dependsOn:: mot-bey-13a] ^mot-bey-13b
     - kaynak:: [[F-0084 Vekil sorular kişi yerine cevaplanır]]
     - dosyalar:: motor/yolharitasi/vekil.py, motor/yolharitasi/surucu.py, motor/yolharitasi/kos.py, tests/test_vekil.py
     - efor:: sonnet-medium
     - oncelik:: P3
+    - kanit:: test 21/21 (tests.test_vekil) · test 66/66 (test_ayar test_hat_vekil test_suzgec test_vekil_skill test_yapilanlar) · dosya: motor/yolharitasi/vekil.py · ruff ve mypy temiz · paket listesi (113 dosya) 600 sn sınırında durduruldu, tam takım sürücüde
 - [x] **14** Claude tarafı ve görünürlük [id:: mot-bey-14] [dependsOn:: mot-bey-12] ^mot-bey-14
   - kaynak:: [[F-0084 Vekil sorular kişi yerine cevaplanır]]
   - efor:: sonnet-medium
