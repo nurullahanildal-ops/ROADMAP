@@ -41,9 +41,10 @@ kilometre: "[[FAZ 0 Keşif ve ana plan]]"
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
   - kanit:: test 19/19 geçti (tests/test_vekil.py + tests/test_kos_ekip_bekle.py); önlem kodu commit 69b586eb (ekip_kos._ana_bosta_al); yeni test '2 deneme kapanmadı' bekleyişinde elle kapanan maddenin alındığını sınar, bosta_esitle devre dışıyken kırılıyor; ruff ve mypy temiz; dosya: tests/test_vekil.py
-- [ ] **25** Önlem: Skill açıklaması modül adı yerine paket kodu üzerinden tetiklenmeli [id:: eko-ksf-25] ^eko-ksf-25
+- [x] **25** Önlem: Skill açıklaması modül adı yerine paket kodu üzerinden tetiklenmeli [id:: eko-ksf-25] ^eko-ksf-25
   - oncelik:: P1
   - ders:: Skill açıklaması modül adı yerine paket kodu üzerinden tetik
   - kaynak:: ders Skill açıklaması modül adı yerine paket kodu üzerinden tetik
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
+  - kanit:: test 392/392 geçti (2 atlandı; olcum'a bağlı testler + yeni tests/test_skill_tetik_25.py); skill yazım paket satırı paket kodu tetik kuralını taşır; ruff ve mypy temiz; dosya: tests/test_skill_tetik_25.py

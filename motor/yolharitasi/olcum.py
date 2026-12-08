@@ -333,7 +333,8 @@ def skill_paket_satiri(ayar: Ayar, baslik: str) -> str:
         return f"skill var: {yol} ({commit}) · yeniden yazma; içeriğini ve andığı yolları doğrula, `yh bitti`"
     return (
         f"skill yazımı: {yol} korunan yol · ana oturum doğrudan yazar, andığı yolları denetle, `yh bitti`; kişiye "
-        "kopyalama komutu verme · yazım reddedilirse dolanma, `yh sor` ile izin iste"
+        "kopyalama komutu verme · yazım reddedilirse dolanma, `yh sor` ile izin iste · description yalnız paket kodu "
+        f"kalıbıyla tetikler (`{ad.upper()}-`), modül / dosya adı tetik yazılmaz; CLAUDE.md kuralı tekrarlanmaz"
     )
 
 
