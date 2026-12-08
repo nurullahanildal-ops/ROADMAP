@@ -23,6 +23,11 @@ class GiteaCiTest(unittest.TestCase):
         self.assertNotIn("-latest", self.metin)
         self.assertNotIn("pull_request:", self.metin)
 
+    def test_checkout_node20(self) -> None:
+        # act_runner 0.2.11 node24 eylemini koşamaz: checkout@v5 ilk run'da 13 sn'de düştü (EKO-GIT-10).
+        self.assertIn("uses: actions/checkout@v4\n", self.metin)
+        self.assertNotIn("checkout@v5", self.metin)
+
 
 if __name__ == "__main__":
     unittest.main()
