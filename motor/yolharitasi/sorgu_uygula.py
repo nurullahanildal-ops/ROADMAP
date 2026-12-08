@@ -233,7 +233,7 @@ def duzen_uygula(ayar: Ayar, b: dict[str, Any], no: str, eylem: str, hedef: str)
             islem._alan(ayar, m.id, "onay", "havuz")
         sonuc = f"{m.kod} havuzda (onay:: havuz)"
     k = bilgi.karar_yaz(
-        ayar, f"{karar_sorusu(ozet).rstrip('?')}?", f"{eylem}: {sonuc}", dugum=kod, konu="sorgu", kaynak="kisi"
+        ayar, f"{karar_sorusu(ozet).rstrip('?')}?", f"{eylem}: {sonuc}", dugum=kod, konu="sorgu", kaynak="sorgu"
     )
     b["durum"] = "karar"
     b["karar"] = k.id
