@@ -3,9 +3,10 @@ tur: sorun
 id: S-0141
 madde: eko-kpt-13
 sorun_turu: hata
-durum: acik
+durum: kapali
 tarih: 2026-12-08
 cozum: eko-kpt-16
+kapanis: 2026-12-08
 ---
 # S-0141 Tam takım TEMP'te artık bıraktı: 1 öğe (21e615b3)
 

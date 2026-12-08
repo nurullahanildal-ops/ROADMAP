@@ -121,3 +121,4 @@
 - [[Kanit dosyasi depo disindaysa (~.claude) dosya olarak goster]] — yh bitti --kanit 'dosya: ~/.claude/CLAUDE.md' -> 'kanit dosyasi yok'
 - [[Skill açıklaması modül adı yerine paket kodu üzerinden tetik]] — Skill token ortalaması skill'siz işlerin 5× üstünde çıktı (S-0140); description 
 - [[Ana sürücü boşta uzak ana dalı almazsa elle kapanan maddeyi]] — Masaüstü gece sürücüsü 'MOT-VRM-21e: 2 deneme kapanmadı' diye 1 saat bekledi; ma
+- [[Alt süreçle geçici klasöre yazan test kendi TEMP'ini vermeli]] — Tam takım TEMP'te yh-uzak artığı bıraktı

@@ -155,8 +155,12 @@ class UzakDosyaTest(unittest.TestCase):
                 git("update-ref", "refs/remotes/origin/yh/" + ref, "HEAD")
                 git("checkout", "-q", "main")
                 git("branch", "-q", "-D", "gecici")
-            r = subprocess.run([NODE, "-e", UZAK, DOSYA.as_posix(), str(kok)], capture_output=True, encoding="utf-8")
-            self.assertEqual(r.returncode, 0, r.stderr)
+            # uzak kopya os.tmpdir()/yh-uzak altına yazılır: node'a ayrı TEMP verilir, gerçek TEMP'te artık kalmaz
+            with tempfile.TemporaryDirectory() as temp:
+                r = subprocess.run([NODE, "-e", UZAK, DOSYA.as_posix(), str(kok)], capture_output=True, encoding="utf-8",
+                                   env={**os.environ, "TEMP": temp, "TMP": temp, "TMPDIR": temp})
+                self.assertEqual(r.returncode, 0, r.stderr)
+                self.assertTrue(Path(temp, "yh-uzak", "laptop").is_dir())
             v = json.loads(r.stdout)
         self.assertEqual(v["grup"], ["Öteki makine: laptop"])
         self.assertEqual(v["dosyalar"], ["yeni ışık.md"])
