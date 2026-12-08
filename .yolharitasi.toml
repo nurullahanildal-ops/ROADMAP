@@ -103,6 +103,8 @@ tip = "uvx --python 3.12 mypy motor"
 
 [baglayicilar]
 hafiza = "yol-haritasi/hafiza"
+# Çıktı kartı ajan dosyalarını buradan salt okur (VAREZ R-104, EKO-KPT-15). Dosya olmayan makinede kart yalnız koşu kayıtlarını gösterir.
+katalog = 'C:\VAREZ\99-sistem\katalog.db'
 
 [commit]
 oto = true

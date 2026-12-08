@@ -11,8 +11,3 @@ kapanis: 2026-12-08
 
 - Madde: [[Beyin ve devir 3 — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı#^mot-bey-18|MOT-BEY-18]]
 - Belirti: gözetimsiz koşu kapı: korunan yol (.claude/agents/yh-isci.md) nedeniyle atladı
-
-<!-- yh:baglar -->
-## Bağlar (yh üretti)
-- Maddeler: [[Beyin ve devir 3 — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı#^mot-bey-18|MOT-BEY-18]]
-<!-- /yh:baglar -->
