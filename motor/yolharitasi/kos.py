@@ -926,6 +926,16 @@ def tam_takim_sayaci(ayar: Ayar, olaylar: list[dict[str, Any]] | None = None) ->
     return n
 
 
+# Windows'ta dışarıdan öldürülen süreç çıkışları: DBG_TERMINATE_PROCESS (0x40010004), STATUS_CONTROL_C_EXIT (0xC000013A).
+KESILME_CIKISLARI = (1073807364, 3221225786)
+
+
+def tam_takim_kesildi(dusen: list[str]) -> bool:
+    """2026-12-08: oturum kapanınca test süreçleri öldürüldü, 892 testlik yarım koşu "kırık 422" diye kaydedildi. Sonuçsuz
+    modüllerin çıkışı öldürülme koduysa koşu kesilmiştir: kırık sayılmaz, sorun açılmaz (sonraki tur yeniden koşar)."""
+    return any(f"(sonuçsuz, çıkış {c})" in d for d in dusen for c in KESILME_CIKISLARI)
+
+
 # Süreç havuzu: her test modülü ayrı süreçte, aynı anda en çok N; çıktılar sırayla tek günlüğe. Sonuç satırı vermeyen
 # modül (çöktü) `ERROR: <modül> (sonuçsuz …)` + `FAILED (errors=1)` yazar: özet kırık sayar.
 HAVUZ_KODU = (
@@ -1246,9 +1256,11 @@ def tam_takim_denetle(
         oz["basarisiz"] += len(coken)
         oz["dusen"] = (oz["dusen"] + coken)[:10]
     sure = max(0, round(bitis - baslangic))
-    kirik = bool(oz["basarisiz"]) or asim or not oz["test"]
+    kesildi = not asim and tam_takim_kesildi(oz["dusen"])
+    kirik = (bool(oz["basarisiz"]) or asim or not oz["test"]) and not kesildi
     sonuc = {
-        "sonuc": "zaman aşımı" if asim else ("kırık" if kirik else "geçti"), "sha": k.get("sha"), "sure": sure,
+        "sonuc": "zaman aşımı" if asim else "kesildi" if kesildi else ("kırık" if kirik else "geçti"), "sha": k.get("sha"),
+        "sure": sure,
         "gece": k.get("gece"), **oz,
     }
     if k.get("uzak_dosya"):  # MOT-KOS-119: nerede koştu; yerele döndüyse neden
@@ -1800,11 +1812,15 @@ ELLE_KAPI = "kapı: kişi (elle oturum)"  # sira.kapi(otomatik=True) metni
 def askiya_al(ayar: Ayar) -> list[str]:
     """Koşu (sohbet de gece de) soruda durmaz: kişi / korunan yol / kişi kategorisi kapısında bekleyen hazır maddeler
     `[?]` olur (soru kişiye, sabah `yh sor bekleyen_sorular`). Yürüyen `[/]` madde korunur. Cevaplanmış (`karar::`)
-    madde yeniden sorulmaz. Dönüş: askıya alınan kodlar."""
-    from . import islem
+    madde yeniden sorulmaz. Ekip kipinde kapı sorusunu yalnız ana makine yazar (2026-12-08: iki makine aynı maddeye ayrı
+    S-/K- numaralı aynı soruyu yazıyor, laptop dalı not çakışmasıyla birleşmiyordu); üyede kapıdaki madde zaten seçilmez,
+    soru ana dal üstünden gelir. Dönüş: askıya alınan kodlar."""
+    from . import ekip_kos, islem
     from .sira import bekleme_nedeni, kapi
     from .suzgec import eksik_doldur, kapi_sorusu, soru_alanlari_yaz
 
+    if ekip_kos.rol(ayar.kok) == "uye":
+        return []
     h = Harita.yukle(ayar)
     adaylar = []  # yürüyen `[/]` madde aday olamaz (kutu " " şart): askıya yalnız o korunur, öbürleri alınır
     for m in h.maddeler.values():
@@ -1923,10 +1939,13 @@ def _sonraki(
         return _dur(oturum_engeli + _engel_eki(oturum_engeli))
     if m is None:
         soru = _bekleyen_soru(h)
-        from .sira import dalda_mi, kapsam
+        from .sira import dalda_mi, havuzda, kapsam
 
         dallar = kapsam(h)  # `[kos] yalniz`: kapsam bitince "plan bitti", dışındaki açık iş sayılmaz
-        acik = sum(1 for x in h.maddeler.values() if x.yaprak and h.etkin(x) not in BITMIS and dalda_mi(h, x, dallar))
+        acik = sum(  # havuzdaki (henüz plana alınmamış) yaprak sayılmaz: 2026-12-08 "82 açık" derken gerçek 18'di
+            1 for x in h.maddeler.values()
+            if x.yaprak and h.etkin(x) not in BITMIS and dalda_mi(h, x, dallar) and not havuzda(h, x)
+        )
         atlanan = _atlanan_sayi(h)
         if soru:
             return _dur(f"kişi: {soru} soru bekliyor · {atlanan} madde atlandı (yh sor bekleyen_sorular)")
@@ -3500,7 +3519,10 @@ def _sur(
         from . import yuva
 
         yuva.asama_yaz(ayar, "kayit", saat)  # MOT-HRT-48b: işçi döndü; denetim, kayıt, commit sürücüde
-        if ihlal := koruma.ihlal_izi(ayar, git_once):  # MOT-KOS-50b: kanca kaçırırsa da dur, kayıt yapma
+        from .sira import dosyalar as _bildirilen
+
+        isci_dosya = {*(yazi_kaydi(ayar, m.id) or []), *_bildirilen(m)}  # başka oturumun ilgisiz commit'i durdurmaz
+        if ihlal := koruma.ihlal_izi(ayar, git_once, isci_dosya):  # MOT-KOS-50b: kanca kaçırırsa da dur, kayıt yapma
             olay.yaz(ayar.durum_dizini, "kos_git_ihlal", id=m.id, iz=ihlal, ref=koruma_ref)
             sonuc = _dur(
                 f"git ihlali: {m.kod} işçisi sırasında {ihlal}; madde [/] kalır, çalışma ağacının önceki hâli "

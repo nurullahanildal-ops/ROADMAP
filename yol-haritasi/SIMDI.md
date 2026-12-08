@@ -1,20 +1,22 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %98 (1067 / 1085 yaprak) · güncellendi 2026-12-08T14:58:52+03:00
+yol-haritasi · %98 (1067 / 1087 yaprak) · güncellendi 2026-12-08T19:31:49+03:00
 
-▶ **[[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-2b|EKO-KTL-2b]]** İlk bağımsız görev · sırada
-  Ekosistem › FAZ 2 Laptop katılım kapısı › 2 › 2b
+▶ **[[Plan yürütücü 26 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-131b|MOT-KOS-131b]]** ekip dinle turu bekçilik yapar: ölü ya da limitte duran gece koşusu dirilir · sırada
+  Motor › Plan yürütücü (26. parça) › 131 › 131b
 
 ## Sırada
 
-1. [[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-2b|EKO-KTL-2b]] İlk bağımsız görev
-2. [[Plan yürütücü 23 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-119c|MOT-KOS-119c]] Gerçek laptopta tek uzak tam takım denemesi (ana oturum, ssh)
-3. [[FAZ 1 Ortak Git altyapısı 2 — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-10|EKO-GIT-10]] Gitea Actions runner: CI yerelde koşsun
+1. [[Plan yürütücü 26 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-131b|MOT-KOS-131b]] ekip dinle turu bekçilik yapar: ölü ya da limitte duran gece koşusu dirilir
+2. [[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-2b|EKO-KTL-2b]] İlk bağımsız görev
+3. [[Plan yürütücü 23 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-119c|MOT-KOS-119c]] Gerçek laptopta tek uzak tam takım denemesi (ana oturum, ssh)
+4. [[FAZ 1 Ortak Git altyapısı 2 — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-10|EKO-GIT-10]] Gitea Actions runner: CI yerelde koşsun
 
 ## Kişi kararı bekliyor
 
 - [[Plan yürütücü 25 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-119e|MOT-KOS-119e]] Yeni maddelerde yer / sıra: MOT-KOS-119e sırasız olabilir: EKO-KTL-3c ile aynı dosya (motor/yolharitasi/cli.py), aralarında bağ yok (+2 madde daha). Ne yapılsın?
+- [[Plan yürütücü 26 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-131a|MOT-KOS-131a]] Yeni maddelerde yer / sıra: MOT-KOS-131a sırasız olabilir: EKO-KTL-3c ile aynı dosya (motor/yolharitasi/cli.py), aralarında bağ yok (+3 madde daha). Ne yapılsın?
 
 ## Engelli
 

@@ -241,14 +241,25 @@ def _es_ozu(es: dict[str, dict[str, Any]]) -> list[tuple[Any, ...]]:
     return sorted((a, e.get("acik"), e.get("kosu"), e.get("madde"), e.get("adim"), e.get("bekliyor")) for a, e in es.items())
 
 
+BEKCI_AZAMI = 10000  # `yh kos devret` varsayılanı: kişi durdurana kadar
+
+
+def bekci_acik(ayar: Ayar) -> bool:
+    """`ekip dinle` turu bekçilik de yapar mı (`[kos] bekci`, varsayılan açık). Bekçi yalnız gece koşusunu, kişi kararı
+    istemeyen çıkıştan sonra (çökme, limit, tur sınırı) ve hazır iş varken yeniden başlatır; kişinin durdurduğu koşu durur."""
+    return ayar.ham.get("kos", {}).get("bekci", True) is not False
+
+
 def dinle(
     ayar: Ayar,
     baslat: Callable[[Ayar, str], str] | None = None,
     canli: Callable[[int], bool] | None = None,
     saat: Callable[[], float] = time.time,
     esitle: Callable[[Ayar], str] | None = None,
+    bekci: Callable[[Ayar], str] | None = None,
 ) -> str:
-    """Görevin tek turu. Çıktı tek satır (görev günlüğü). `esitle`: eşitleme turu (varsayılan ayrı süreç)."""
+    """Görevin tek turu. Çıktı tek satır (görev günlüğü). `esitle`: eşitleme turu (varsayılan ayrı süreç). `bekci`:
+    sürücü yoksa çağrılır (varsayılan `kos.bekci`; `[kos] bekci = false` kapatır)."""
     from . import ekip_esit, ekip_kos, kos, olay
 
     if not ekip_kos.rol(ayar.kok):
@@ -269,6 +280,11 @@ def dinle(
                     parca.append(f"istek ({o.get('isteyen', '?')}): {cikti.splitlines()[0][:160] if cikti else 'başlatıldı'}")
                 olay.yaz(ayar.durum_dizini, "ekip_uzak_istek", isteyen=o.get("isteyen"), kip=kip, sonuc=parca[-1][:200])
         kosu, kip_s = _kosu(ayar, canli)
+        if not kosu and bekci_acik(ayar):  # 2026-12-08: ayrı bekçi görevi yoktu; ölü / limitte duran gece koşusu dirilir
+            b = (bekci or (lambda a: kos.bekci(a, azami=BEKCI_AZAMI)))(ayar)
+            if b.startswith("BAŞLATILDI"):
+                parca.append(f"bekçi: {b.splitlines()[0][:160]}")
+                kosu, kip_s = _kosu(ayar, canli)
         if n := _nabiz(ayar, kosu, kip_s, saat):
             parca.append(n)
         es_once = esler(ayar.kok, ayar.harita, saat)

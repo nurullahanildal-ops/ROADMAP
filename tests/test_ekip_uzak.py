@@ -91,6 +91,31 @@ class UzakBaslatTesti(EkipKurulum):
         self.assertIn("koşu zaten sürüyor", satir)
         self.assertFalse(ref_var(self.uzak, "refs/yh/istek/laptop"))
 
+    def test_surucu_yoksa_bekci_cagrilir_suruyorsa_cagrilmaz(self) -> None:
+        cagri: list[str] = []
+        yanit = "BAŞLATILDI DEVREDİLDİ pid 9"
+        satir = ekip_uzak.dinle(self.lap, canli=lambda p: False, bekci=lambda a: cagri.append("b") or yanit)
+        self.assertEqual(cagri, ["b"])
+        self.assertIn("bekçi: BAŞLATILDI", satir)
+        olay.yaz(self.lap.durum_dizini, "kos_devret", pid=4242, kip="gece")
+        ekip_uzak.dinle(self.lap, canli=lambda p: p == 4242, bekci=lambda a: cagri.append("c") or "")
+        self.assertEqual(cagri, ["b"], "canlı sürücü varken bekçi çağrılmaz")
+
+    def test_bekci_ayari_kapaliysa_cagrilmaz(self) -> None:
+        lap = self.lap  # özellik her çağrıda yeni Ayar verir
+        lap.ham.setdefault("kos", {})["bekci"] = False
+        cagri: list[str] = []
+        satir = ekip_uzak.dinle(lap, canli=lambda p: False, bekci=lambda a: cagri.append("b") or "BAŞLATILDI x")
+        self.assertEqual(cagri, [])
+        self.assertNotIn("bekçi", satir)
+
+    def test_gercek_bekci_kisinin_durdurdugu_kosuyu_baslatmaz(self) -> None:
+        olay.yaz(self.lap.durum_dizini, "kos_devret", pid=4242, kip="gece")
+        olay.yaz(self.lap.durum_dizini, "kos_sur_bitti", neden="DUR dur isteği (kişi döndü)")
+        satir = ekip_uzak.dinle(self.lap, canli=lambda p: False)
+        self.assertNotIn("bekçi", satir)
+        self.assertEqual(olay.oku(self.lap.durum_dizini)[-1].get("olay") != "kos_devret", True)
+
     def test_nabiz_degismeden_tekrar_itilmez(self) -> None:
         ekip_uzak.dinle(self.lap, canli=lambda p: False)
         self.assertNotIn("nabız", ekip_uzak.dinle(self.lap, canli=lambda p: False).split(" · "))

@@ -868,7 +868,7 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
 
         from . import ikinci as ikinci_denetim
 
-        if a.kos:  # kokpit Ajan başlat: terminal yok, madde canlı koşuda (sürücü yoksa kos devret --kip kos)
+        if a.kos:  # kokpit Ajan başlat: terminal yok, madde canlı koşuda (sürücü yoksa kos devret --kip gece)
             cikis, yazi, denetim = ikinci_denetim.kosa_ver(ayar, a.id, onay=a.onay)
             print(_json.dumps({**denetim, "cikis": cikis, "metin": yazi}, ensure_ascii=False) if a.json else yazi)
             return cikis
