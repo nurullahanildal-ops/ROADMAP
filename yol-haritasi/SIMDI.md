@@ -1,7 +1,7 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %98 (1062 / 1080 yaprak) · güncellendi 2026-12-08T07:25:04+03:00
+yol-haritasi · %98 (1063 / 1081 yaprak) · güncellendi 2026-12-08T07:26:52+03:00
 
 ▶ **[[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-2a|EKO-KTL-2a]]** Kurulum ve klon · sırada
   Ekosistem › FAZ 2 Laptop katılım kapısı › 2 › 2a
@@ -20,4 +20,4 @@ yol-haritasi · %98 (1062 / 1080 yaprak) · güncellendi 2026-12-08T07:25:04+03:
 
 - [[S-0088 yh kos teşhis (bağımlılık) MOT-KOS-119 kodu kendi]] (engel)
 
-Biten / iptal yaprak: 1085
+Biten / iptal yaprak: 1086

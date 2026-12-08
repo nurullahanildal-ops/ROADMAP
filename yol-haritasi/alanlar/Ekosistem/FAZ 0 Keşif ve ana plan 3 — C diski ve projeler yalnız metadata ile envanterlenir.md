@@ -48,3 +48,10 @@ kilometre: "[[FAZ 0 Keşif ve ana plan]]"
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
   - kanit:: test 392/392 geçti (2 atlandı; olcum'a bağlı testler + yeni tests/test_skill_tetik_25.py); skill yazım paket satırı paket kodu tetik kuralını taşır; ruff ve mypy temiz; dosya: tests/test_skill_tetik_25.py
+- [x] **26** Önlem: Alt süreçle geçici klasöre yazan test kendi TEMP'ini vermeli [id:: eko-ksf-26] ^eko-ksf-26
+  - oncelik:: P1
+  - ders:: Alt süreçle geçici klasöre yazan test kendi TEMP'ini vermeli
+  - kaynak:: ders Alt süreçle geçici klasöre yazan test kendi TEMP'ini vermeli
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium
+  - kanit:: dosya: tests/test_altsurec_temp.py · test 3/3 · karşı sınama: EKO-KPT-16 öncesi test dosyasıyla koruma kırmızı (1 hata) · ruff temiz
