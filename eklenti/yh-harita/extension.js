@@ -637,7 +637,7 @@ function isteKomutu(kok, c) {
 }
 
 // Ajan başlat: terminal yok, `/yh-kos` gibi. Düğme `yh ikinci KOD --kos --json` çağırır: motor denetler (red / uyarı),
-// maddeyi sıranın en önüne alır ve sürücü yoksa `kos devret --kip kos` ile koşuyu başlatır; sürüyorsa ilk boş yuvada alınır.
+// maddeyi sıranın en önüne alır ve sürücü yoksa `kos devret --kip gece` ile koşuyu başlatır; sürüyorsa ilk boş yuvada alınır.
 // Uyarı varsa yalnız kişi onay kutusunu işaretlediyse `--onay` eklenir.
 const IKINCI_KOD = /^[A-Za-z0-9][A-Za-z0-9._-]*$/;
 function ikinciKomutu(kok, c) {

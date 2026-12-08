@@ -76,9 +76,10 @@ kilometre: "[[FAZ 0 Keşif ve ana plan]]"
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
   - kanit:: önlem commit c2cd067e (MOT-KOS-131d: ekipte kapı sorusunu yalnız ana yazar; birlesim_surucu numarasız eşit birimde bizimkini alır); test 48/48 tests.test_suzgec tests.test_ekip_durum
-- [ ] **30** Önlem: Panelden açılan koşu kişi yazınca duruyordu (kos kipi) [id:: eko-ksf-30] ^eko-ksf-30
+- [x] **30** Önlem: Panelden açılan koşu kişi yazınca duruyordu (kos kipi) [id:: eko-ksf-30] ^eko-ksf-30
   - oncelik:: P1
   - ders:: Panelden açılan koşu kişi yazınca duruyordu (kos kipi)
   - kaynak:: ders Panelden açılan koşu kişi yazınca duruyordu (kos kipi)
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
+  - kanit:: test 57/57; dosya: tests/test_baslatici_kipi.py
