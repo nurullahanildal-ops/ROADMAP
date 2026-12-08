@@ -28,9 +28,10 @@ kilometre: "[[FAZ 0 Keşif ve ana plan]]"
   - efor:: sonnet-medium
   - dosyalar:: tests/__init__.py,tests/test_git_yalitimi.py
   - kanit:: test 2/2 tests.test_git_yalitimi; git kullanan 101 test dosyası tek tek yeşil; ruff ve mypy temiz; dosya: tests/__init__.py; dosya: tests/test_git_yalitimi.py
-- [ ] **34** Önlem: Dal birleşmedi engeli: yama ana dalda eşdeğerse sahte [id:: eko-ksf-34] ^eko-ksf-34
+- [x] **34** Önlem: Dal birleşmedi engeli: yama ana dalda eşdeğerse sahte [id:: eko-ksf-34] ^eko-ksf-34
   - oncelik:: P1
   - ders:: Dal birleşmedi engeli yama ana dalda eşdeğerse sahte
   - kaynak:: ders Dal birleşmedi engeli yama ana dalda eşdeğerse sahte
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
+  - kanit:: test 224/224 · dosya: motor/yolharitasi/kos.py

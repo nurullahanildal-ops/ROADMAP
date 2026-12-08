@@ -1430,6 +1430,46 @@ class KosTesti(KasaTesti):
         self.assertIsNone(kos.teshis_ayikla("teşhis: bilinmez · neden: x"))
         self.assertIsNone(kos.teshis_ayikla("durum: kapanmadı"))
 
+    def _is_dali(self, esdeger: bool) -> str:
+        """`yh/is/X-1` dalı; `esdeger` ise yaması ana dala ayrı commit'le (ata ilişkisi olmadan) girer."""
+        self._git("init", "-q", "-b", "main")
+        self._git("config", "user.email", "t@t")
+        self._git("config", "user.name", "t")
+        (self.ayar.kok / "a.txt").write_text("a", encoding="utf-8")
+        self._git("add", "a.txt")
+        self._git("commit", "-qm", "taban")
+        self._git("switch", "-qc", "yh/is/XY-KOS-1")
+        (self.ayar.kok / "b.txt").write_text("b", encoding="utf-8")
+        self._git("add", "b.txt")
+        self._git("commit", "-qm", "is")
+        self._git("switch", "-q", "main")
+        if esdeger:
+            self._git("cherry-pick", "--no-commit", "yh/is/XY-KOS-1")
+            self._git("commit", "-qm", "ayni yama, ayri commit")
+        return "teşhis: bağımlılık · neden: XY-KOS-1 kodu kendi dalında ama ana dala birleşmedi"
+
+    def test_teshis_bayat_dal_sahte_engel_acmaz(self) -> None:
+        satir = self._is_dali(esdeger=True)
+        self._teshise_kadar()
+        k = kos.kaydet(self.ayar, self.bir, satir)
+        self.assertIn("sahte engel: yh/is/XY-KOS-1", k)
+        self.assertEqual([s for s in self.harita().sorunlar.values() if s.madde == self.bir], [])
+        self.assertEqual(kos.denemeler(self.ayar, self.bir), 0)
+        self.assertIn("zaten kaydedildi", kos.kaydet(self.ayar, self.bir, satir), "çift kayıt yeniden işlenmez")
+        p = kos.sonraki(self.ayar)
+        self.assertTrue(p.startswith(f"PAKET {self.kod(self.bir)}") and "engel sahte" in p, p)
+        for _ in range(2):
+            kos.kaydet(self.ayar, self.bir, "durum: kapanmadı")
+            p = kos.sonraki(self.ayar)
+        self.assertIn("Maddeyi YAPMA", p)
+        self.assertIn("çözüm maddesi", kos.kaydet(self.ayar, self.bir, satir), "ikinci kez olağan yol: döngü olmaz")
+
+    def test_teshis_birlesmemis_dal_gercek_engel(self) -> None:
+        satir = self._is_dali(esdeger=False)
+        self._teshise_kadar()
+        self.assertIn("çözüm maddesi", kos.kaydet(self.ayar, self.bir, satir))
+        self._sorun()
+
     def test_teshis_hata_cozum_maddesi_acar_zincir_surer(self) -> None:
         self._teshise_kadar()
         k = kos.kaydet(self.ayar, self.bir, "teşhis: hata · neden: ayrıştırıcı boş satırda çöküyor")

@@ -216,7 +216,7 @@ def denemeler(ayar: Ayar, kimlik: str) -> int:
             continue
         if k.get("olay") == "kos_deneme":
             n += 1
-        elif k.get("olay") == "sorun_kapandi":
+        elif k.get("olay") in ("sorun_kapandi", "kos_bayat_dal"):
             n = 0  # sorun çözüldü: madde taze denemeyle başlar
     return n
 
@@ -537,7 +537,7 @@ def _deneme_ozetleri(ayar: Ayar, kimlik: str) -> list[str]:
     for k in olay.oku(ayar.durum_dizini):
         if k.get("id") != kimlik:
             continue
-        if k.get("olay") == "sorun_kapandi":
+        if k.get("olay") in ("sorun_kapandi", "kos_bayat_dal"):
             ozet = []
         elif k.get("olay") == "kos_deneme":
             ozet.append(" ".join(str(k.get("ozet") or "-").split())[:200])
@@ -556,6 +556,8 @@ def teshis_durumu(ayar: Ayar, kimlik: str) -> tuple[str, bool]:
         o = k.get("olay")
         if o == "sorun_kapandi":
             durum, son = "", False
+        elif o == "kos_bayat_dal":
+            durum = ""  # `son` kalır: aynı turun ikinci kaydı (işçi + sürücü) yeniden işlenmez
         elif o == "kos_teshis_paket":
             durum, son = "bekliyor", False
         elif o == "kos_teshis":
@@ -2387,6 +2389,27 @@ def _bagla_hedefi(h: Harita, m: Madde, deger: str) -> Madde | None:
     return d
 
 
+_BIRLESMEDI_DESENI = re.compile(r"birleşme(?:di|miş|m[ei]ş|yen)|ana dal(?:da)? (?:henüz )?yok", re.IGNORECASE)
+_KOD_DESENI = re.compile(r"\b[A-Z]{2,}(?:-[A-Z0-9]+)*-\d+[a-z]*\b")
+
+
+def _bayat_dallar(ayar: Ayar, m: Madde, neden: str) -> list[str]:
+    """EKO-KSF-34: neden "dal birleşmedi" diyor ama adı geçen işlerin dalı ana dalda eşdeğer yamayla duruyorsa o dallar.
+    Adı geçen dallardan biri bile gerçekten birleşmemişse (ya da hiç dal yoksa) boş: engel gerçek sayılır. Madde başına
+    bir kez: aynı teşhis yinelenirse olağan yol işler (döngü olmasın)."""
+    from . import birlestir, is_agaci, is_birlestir, olay
+
+    if not _BIRLESMEDI_DESENI.search(neden):
+        return []
+    if any(k.get("olay") == "kos_bayat_dal" and k.get("id") == m.id for k in olay.oku(ayar.durum_dizini)):
+        return []
+    kodlar = list(dict.fromkeys(_KOD_DESENI.findall(neden))) or [str(m.kod)]
+    ana = birlestir.ana_dal(ayar) or "HEAD"
+    var = ("rev-parse", "-q", "--verify")
+    dallar = [d for d in map(is_agaci.dal, kodlar) if is_birlestir._g(ayar.kok, *var, f"refs/heads/{d}")[0] == 0]
+    return dallar if dallar and all(is_birlestir.yama_esdeger(ayar.kok, ana, d) for d in dallar) else []
+
+
 def _teshis_sonucu(ayar: Ayar, h: Harita, m: Madde, ozet: str, olcum: dict[str, object]) -> str:
     """Teşhis turunun sonucu (MOT-KOS-43): sınıf sorun kaydına yazılır, işlem motorca: kapı = kişiye soru ([?]),
     bağımlılık = bagla (çözüm o madde), büyük = bölmeye alınır, dış = dış bekleme, hata = P0 çözüm maddesi. Tanınmazsa
@@ -2416,6 +2439,17 @@ def _teshis_sonucu(ayar: Ayar, h: Harita, m: Madde, ozet: str, olcum: dict[str, 
         return _dur(f"{m.kod}: {n} deneme kapanmadı, {engel}; sorun açıldı (yh sorunlar)")
     assert t is not None
     sinif, neden = t["sinif"], t["neden"] or "neden yazılmadı"
+    if sinif in ("bagimlilik", "hata") and (bayat := _bayat_dallar(ayar, m, neden)):
+        from . import ara
+
+        yaz(sinif, "bayat_dal")
+        olay.yaz(ayar.durum_dizini, "kos_bayat_dal", id=m.id, dallar=bayat)  # deneme sayacı sıfırlanır
+        ad = ", ".join(bayat)
+        ara.ekle(
+            ayar, str(m.kod), str(m.kod), f"engel sahte: {ad} bayat, yaması ana dalda eşdeğer (git cherry)",
+            sirada="dalı birleşmemiş sayma, işi ana daldaki kodla sürdür",
+        )
+        return f"TEŞHİS {m.kod} sahte engel: {ad} yaması ana dalda · sorun açılmadı · zincir sürer"
     hedef = _bagla_hedefi(h, m, t.get("bagla", "")) if sinif == "bagimlilik" else None
     not_ = ""
     if (sinif == "bagimlilik" and hedef is None) or (sinif == "buyuk" and not m.yaprak):
@@ -2531,7 +2565,9 @@ def _kaydet(
     if bolme:
         return bolme
     tdurum, tson = teshis_durumu(ayar, m.id)
-    if tson and h.etkin(m) not in BITMIS:  # aynı teşhis turunun ikinci kaydı (işçi + sürücü): yeniden işlenmez
+    # aynı teşhis turunun ikinci kaydı (işçi + sürücü): yeniden işlenmez. Sahte engelden sonra (`tdurum` boş) yalnız
+    # teşhis satırı yinelenmiş sayılır; sonraki denemenin kaydı sayaca girer (EKO-KSF-34)
+    if tson and h.etkin(m) not in BITMIS and (tdurum or teshis_ayikla(" ".join(ozet.split()))):
         return f"TEŞHİS {m.kod}: zaten kaydedildi (yh sorunlar)"
     if tdurum == "bekliyor":
         if h.etkin(m) not in BITMIS and m.kutu != "?":
