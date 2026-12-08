@@ -511,13 +511,13 @@ def _beklenenler(h: Harita, m: Madde) -> set[str]:
 
 def _bagsiz_ortak_dosya(ayar: Ayar, h: Harita) -> list[dict[str, Any]]:
     """Aynı dosyaya yazacak, aralarında doğrudan ya da dolaylı bağ olmayan açık yapraklar. Madde başına tek bulgu:
-    çift sayısı kadar bulgu listeyi boğar. `[paralel] ortak` dosyaları sayılmaz."""
+    çift sayısı kadar bulgu listeyi boğar. `[paralel] ortak` dosyaları ve havuzdaki (dondurulmuş) maddeler sayılmaz."""
     atla = {p.replace("\\", "/").strip("/").lstrip("./") for p in sahiplik.ortak_dosyalar(ayar)}
     onceki: list[tuple[Madde, list[str], set[str]]] = []
     sonuc = []
     for m in _acik_yaprak(h):
         yollar = [p for p in sira.dosyalar(m) if p.strip("/").lstrip("./") not in atla]
-        if not yollar:
+        if not yollar or sira.havuzda(h, m):
             continue
         bekler = _beklenenler(h, m)
         cakisan = []
@@ -536,10 +536,11 @@ def _bagsiz_ortak_dosya(ayar: Ayar, h: Harita) -> list[dict[str, Any]]:
 
 def gecis_m(ayar: Ayar, h: Harita, kararlar: list[bilgi.Karar]) -> list[dict[str, Any]]:
     """Sıra (MOT-DZN-3b): açık maddenin `[-]` maddeye bağı; aynı üst altındaki açık maddelerde numara sırasına ters
-    bağ; ortak `dosyalar::` yolu olup aralarında bağ olmayan açık maddeler."""
+    bağ; ortak `dosyalar::` yolu olup aralarında bağ olmayan açık maddeler. Havuzdaki madde iki tarafta da atlanır
+    (iptal hedefli bağda yalnız bağlı madde)."""
     sonuc = []
     for m in h.maddeler.values():
-        if h.etkin(m) in (*BITMIS, "-"):
+        if h.etkin(m) in (*BITMIS, "-") or sira.havuzda(h, m):
             continue
         for d in m.bagimli:
             o = h.maddeler.get(d)
@@ -552,6 +553,7 @@ def gecis_m(ayar: Ayar, h: Harita, kararlar: list[bilgi.Karar]) -> list[dict[str
                 sonuc.append(_b("M", "ORTA", f"{m.kod} iptal edilmiş {o.kod} maddesine bağlı{ek}", _madde_kanit(ayar, m)))
             elif (
                 durum not in BITMIS
+                and not sira.havuzda(h, o)
                 and o.alan is m.alan
                 and o.ust is m.ust
                 and m.numara

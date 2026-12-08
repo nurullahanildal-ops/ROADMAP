@@ -139,6 +139,23 @@ class SiraTesti(KasaTesti):
         )
         self.assertEqual(self._m(), [])
 
+    def test_havuzdaki_madde_iki_tarafta_da_sayilmaz(self) -> None:
+        havuz = "\n  - onay:: havuz"
+        self._ekle(
+            self._madde("6", dosya="motor/a.py") + havuz,
+            self._madde("7", dosya="motor/a.py"),
+            self._madde("8", dosya="motor/b.py"),
+            self._madde("9", "[dependsOn:: be-ses-10]", "motor/b.py") + havuz,
+            self._madde("10") + havuz,
+        )
+        self.assertEqual(self._m(), [])
+
+    def test_havuz_alanindaki_maddeler_sayilmaz(self) -> None:
+        self._ekle(*(self._madde(n, dosya="motor/a.py") for n in ("6", "7")))
+        self.assertEqual(len(self._m()), 1)
+        self.not_yaz(SES, self.not_metni(SES).replace("tur: alan\n", "tur: alan\ndurum: havuz\n", 1))
+        self.assertEqual(self._m(), [])
+
     def test_numara_sirasina_ters_bag(self) -> None:
         self._ekle(self._madde("9", "[dependsOn:: be-ses-10]"), self._madde("10"))
         bul = self._m()
