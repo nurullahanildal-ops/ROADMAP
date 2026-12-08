@@ -9,7 +9,7 @@ Kod üretir; asıl kaynak alan notları. Kişinin notu bloğun dışına.
 
 ▶ **Şimdi:** [[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-2a|EKO-KTL-2a Kurulum ve klon]] · Ekosistem › FAZ 2 Laptop katılım kapısı › 2 › 2a
 **Sıradaki:** 2. [[FAZ 7 Profesyonel kokpit — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-6a|EKO-KPT-6a]] · 3. [[Plan yürütücü 23 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-119c|MOT-KOS-119c]] · 4. [[FAZ 1 Ortak Git altyapısı 2 — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-10|EKO-GIT-10]]
-**Açık sorunlar (2):** [[S-0088 yh kos teşhis (bağımlılık) MOT-KOS-119 kodu kendi|S-0088]] · [[S-0111 yh kos teşhis (dış) Düzeltme (CI süre sınırı 30'da|S-0111]]
+**Açık sorunlar (1):** [[S-0088 yh kos teşhis (bağımlılık) MOT-KOS-119 kodu kendi|S-0088]]
 **Bitiş:** en iyi ~1 gün · olası ~2 gün · kötü ~2 gün · güven orta (1018 bitti kaydı, 14 gün)
 
 ```mermaid
@@ -181,8 +181,8 @@ flowchart TD
 - -- **[[FAZ 7 Profesyonel kokpit 2 — 12 sekmeli, panel yerleşimli, iki makineyi gösteren|FAZ 7 Profesyonel kokpit (2. parça)]]**
   - ~~[[FAZ 7 Profesyonel kokpit 2 — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-10|10 Bilgisayarlar paneline bu makinenin ölçümü ve Git ileri / geri sayısı]]~~
   - ~~[[FAZ 7 Profesyonel kokpit 2 — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-12|12 Ekran testi: yol haritası ilk ekranda değil]]~~
-  - ★ [[FAZ 7 Profesyonel kokpit 2 — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-13|13 Dosya Merkezi: uzak dosya makine etiketiyle]] · sıra 14
-  - ★ [[FAZ 7 Profesyonel kokpit 2 — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-14|14 Yeni altı sekme panel yerleşiminde sekme olarak gruplansın, yükseklik yetsin]] · sıra 15
+  - ★ [[FAZ 7 Profesyonel kokpit 2 — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-13|13 Dosya Merkezi: uzak dosya makine etiketiyle]] · sıra 15
+  - ★ [[FAZ 7 Profesyonel kokpit 2 — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-14|14 Yeni altı sekme panel yerleşiminde sekme olarak gruplansın, yükseklik yetsin]] · sıra 16
 - **[[FAZ 8 VAREZ tam entegrasyon — Arbiter, model kataloğu, kaynak tabanlı yönlendirme|FAZ 8 VAREZ tam entegrasyon]]**
   - ★ [[FAZ 8 VAREZ tam entegrasyon — Arbiter, model kataloğu, kaynak tabanlı yönlendirme#^eko-vrz-1|1 VAREZ haritasına devret]] · sıra —
     - ★ [[FAZ 8 VAREZ tam entegrasyon — Arbiter, model kataloğu, kaynak tabanlı yönlendirme#^eko-vrz-1a|1a Motor fikirleri]] · sıra —
@@ -244,9 +244,7 @@ flowchart TD
   - ★ [[Beyin ve devir 3 — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı#^mot-bey-13|13 Bekleyen soruları vekil cevaplar]] · sıra 11
     - ★ [[Beyin ve devir 3 — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı#^mot-bey-13a|13a `yh vekil` geçişi]] · sıra 11
     - ★ [[Beyin ve devir 3 — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı#^mot-bey-13b|13b Her madde geçişinde en az tokenle vekil]] · sıra 12
-  - -- [[Beyin ve devir 3 — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı#^mot-bey-14|14 Claude tarafı ve görünürlük]] · sıra 16
-    - ~~[[Beyin ve devir 3 — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı#^mot-bey-14a|14a Skill, ajan ve küresel kural]]~~
-    - ★ [[Beyin ve devir 3 — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı#^mot-bey-14b|14b Senin yerine verdiğim kararlar]] · sıra 16
+  - ~~[[Beyin ve devir 3 — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı#^mot-bey-14|14 Claude tarafı ve görünürlük]]~~
   - ★ [[Beyin ve devir 3 — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı#^mot-bey-15|15 Vekil kararını çağıranlar doğru anlatsın ve uygulasın]] · sıra 17
   - ★ [[Beyin ve devir 3 — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı#^mot-bey-17|17 Koşu işçisinin paket sözleşmesi vekil cevabında durmasın]] · sıra 5
   - ★ [[Beyin ve devir 3 — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı#^mot-bey-18|18 Vekil kuralı küresel CLAUDE.md ve yh-isci ajanına da yazılsın]] · sıra —
@@ -335,12 +333,12 @@ flowchart TD
 - **[[Verim ve güvence 5 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test|Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı (5. parça)]]**
 - -- **[[Verim ve güvence 6 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test|Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı (6. parça)]]**
   - ~~[[Verim ve güvence 6 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-20|20 Kişiyi bekleme süresi]]~~
-  - -- [[Verim ve güvence 6 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-21|21 CI yeşil: takım GitHub koşucularında geçsin]] · sıra —
+  - -- [[Verim ve güvence 6 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-21|21 CI yeşil: takım GitHub koşucularında geçsin]] · sıra 14
     - ~~[[Verim ve güvence 6 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-21a|21a Windows: TEMP kısa yol (RUNNER~1) ↔ uzun yol karşılaştırması]]~~
     - ~~[[Verim ve güvence 6 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-21b|21b Araç testleri koşucudaki kurulu araçlardan yalıtılsın]]~~
     - ~~[[Verim ve güvence 6 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-21c|21c Linux: tam takım alt süreci ve Windows'a bağlı kod]]~~ (iptal)
     - ~~[[Verim ve güvence 6 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-21d|21d Linux: kur_kullanici hesap 'eski' sayımı]]~~ (iptal)
-    - ⛔ [[Verim ve güvence 6 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-21e|21e GitHub Actions Windows koşusu yeşil: run linki kanıt]] · sıra — · S-0111
+    - ★ [[Verim ve güvence 6 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-21e|21e GitHub Actions Windows koşusu yeşil: run linki kanıt]] · sıra 14
   - ~~[[Verim ve güvence 6 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-22|22 Tam takım sonucu geç okununca sahte zaman aşımı]]~~
   - ~~[[Verim ve güvence 6 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-23|23 İstek I-0019: hata MOT-VRM-21c için çözüm üret]]~~ (iptal)
 - ~~[[Verim ve güvence 7 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test|Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı (7. parça)]]~~
