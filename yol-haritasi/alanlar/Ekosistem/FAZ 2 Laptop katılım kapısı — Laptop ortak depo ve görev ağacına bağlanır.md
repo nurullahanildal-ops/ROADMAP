@@ -78,6 +78,7 @@ Amaç: Laptop ortak depo ve görev ağacına bağlanır; kapı geçmeden paralel
     - secenek:: Komutu ben koşarım
     - oneri:: Ana oturum 'yh eko kapi laptop' koşsun (laptop açık)
     - soru_makine:: ana
+    - makine:: ana
 - [ ] **4** Paralel başlangıç [id:: eko-ktl-4] [dependsOn:: eko-ktl-3] ^eko-ktl-4
   - kaynak:: [[F-0074 FAZ 2 Laptop katılım kapısı ikinci bilgisayar aynı depoya ve aynı]]
   - efor:: sonnet-medium

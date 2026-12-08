@@ -28,6 +28,7 @@ Amaç: Genel ve proje beyinleri, Skills/MCP/Hooks merkezi envanteri, ajan başı
     - dosyalar:: yol-haritasi/rapor/
     - efor:: sonnet-medium
     - oncelik:: P1
+    - makine:: ana
 - [ ] **2** Skills / MCP / Hooks kataloğu [id:: eko-byn-2] ^eko-byn-2
   - kaynak:: [[F-0076 FAZ 4 Ortak beyin ve beceriler genel beyin, proje beyinleri]]
   - efor:: sonnet-medium

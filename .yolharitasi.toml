@@ -66,6 +66,9 @@ yalniz = ["EKO"]
 # laptop Ekosistem dışındaki maddeleri alır (kişi isteği 2026-12-07, ikinci). Masaüstü yalnız EKO'da kalır.
 # Geri almak için bu tabloyu sil.
 yalniz = ["MOT", "EKL", "YAY"]
+# Kişi isteği 2026-12-08 (MOT-KOS-132): kapsamında alınabilir iş kalmayınca laptop boş beklemez, bütün projeden uygun işi
+# ödünç alır. Masaüstüne özgü maddede `makine:: ana` yazar, laptop onu almaz. Kapatmak için satırı sil.
+bosta_hepsi = true
 
 [kos.makine.ana]
 # Kişi isteği 2026-12-07 ("yh-kos durmasın; ana bilgisayarın işi ana bilgisayarda"): EKO kişi sorusunda kalınca masaüstü

@@ -354,3 +354,15 @@ def sec(
         if x.yaprak and engel(ayar, h, x, sid, uzak=uzak) is None:
             return x, None
     return None, ilk
+
+
+def odunc_sec(ayar: Ayar, h: Harita, uzak: list[ekip.Sahiplik] | None = None) -> Madde | None:
+    """Kapsamında alınabilir iş kalmayan makinenin ödünç işi (MOT-KOS-132); ayar kapalıysa ya da uygun iş yoksa None.
+    Yalnız kapsam genişler: `makine::`, uzak sahiplik, sıra zinciri, bağımlılık, alan / dosya çakışması `sec` ile aynı;
+    canlı sahipten devralma yok."""
+    from .sira import genis_kapsam, odunc_acik
+
+    if not odunc_acik(h):
+        return None
+    with genis_kapsam():
+        return sec(ayar, h, otomatik=True, uzak=uzak)[0]

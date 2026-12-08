@@ -25,6 +25,7 @@ Amaç: Arbiter, model kataloğu, kaynak tabanlı yönlendirme, Jarvis köprüsü
     - dosyalar:: motor/yolharitasi/eko/kaynak.py, tests/test_eko_kaynak.py
     - efor:: sonnet-medium
     - oncelik:: P1
+    - makine:: ana
 - [ ] **3** Model kataloğu [id:: eko-vrz-3] [dependsOn:: eko-vrz-1] ^eko-vrz-3
   - kaynak:: [[F-0080 FAZ 8 VAREZ tam entegrasyon kaynak adaptörü]]
   - efor:: sonnet-medium

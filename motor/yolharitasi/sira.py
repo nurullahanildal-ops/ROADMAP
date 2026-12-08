@@ -2,10 +2,14 @@
 
 from __future__ import annotations
 
+import contextlib
 import fnmatch
 import functools
 import re
+from collections.abc import Iterator
+from contextvars import ContextVar
 from pathlib import Path
+from typing import Any
 
 from . import evre, olay
 from .bicim import BITMIS, Madde
@@ -330,25 +334,55 @@ def _makine_ad(kok: str) -> str:
     return makine_adi(Path(kok))
 
 
+def _makine_ayari(h: Harita) -> dict[str, Any]:
+    """Bu makinenin `[kos.makine.<ad>]` tablosu; hiç makine tablosu yoksa git'e sorulmaz."""
+    makineler = h.ayar.ham.get("kos", {}).get("makine", {})
+    if not isinstance(makineler, dict) or not makineler:
+        return {}
+    ozel = makineler.get(_makine_ad(str(h.ayar.kok)), {})
+    return ozel if isinstance(ozel, dict) else {}
+
+
+_GENIS: ContextVar[bool] = ContextVar("yh_genis_kapsam", default=False)
+
+
+@contextlib.contextmanager
+def genis_kapsam(acik: bool = True) -> Iterator[None]:
+    """Ödünç seçim (MOT-KOS-132): blok içinde `[kos] yalniz` sayılmaz; öbür kapılar ve sahiplik kuralları aynen."""
+    onceki = _GENIS.set(acik)
+    try:
+        yield
+    finally:
+        _GENIS.reset(onceki)
+
+
+def odunc_acik(h: Harita) -> bool:
+    """`[kos.makine.<ad>] bosta_hepsi = true`: kapsamında alınabilir iş kalmayan makine bütün projeden iş alır."""
+    return _makine_ayari(h).get("bosta_hepsi") is True and bool(kapsam(h))
+
+
+def _odunc_suruyor(h: Harita, m: Madde) -> bool:
+    """Bu makinenin ödünç başlattığı (`kos_odunc`, yerel günlük) `[/]` madde bitene kadar kapsam içi sayılır."""
+    if m.kutu != "/" or not odunc_acik(h):
+        return False
+    return any(k.get("olay") == "kos_odunc" and k.get("id") == m.id for k in olay.oku(h.ayar.durum_dizini))
+
+
 def kapsam(h: Harita) -> list[str]:
     """`[kos] yalniz`: koşunun yalnız alacağı kategori / alan kodları (kişi isteği 2026-12-05); boş = bütün proje.
     `[kos.makine.<ad>] yalniz` o makinede bunun yerine geçer (`git config yh.makine`; kişi isteği 2026-12-07: laptop
     EKO alanı boşalmadan Motor işi alsın). Makine tablosu yoksa git'e sorulmaz."""
-    kos = h.ayar.ham.get("kos", {})
-    v = kos.get("yalniz", [])
-    makineler = kos.get("makine", {})
-    if isinstance(makineler, dict) and makineler:
-        ozel = makineler.get(_makine_ad(str(h.ayar.kok)), {})
-        if isinstance(ozel, dict) and "yalniz" in ozel:
-            v = ozel["yalniz"]
+    v = _makine_ayari(h).get("yalniz", h.ayar.ham.get("kos", {}).get("yalniz", []))
     v = [v] if isinstance(v, str) else v
     return [str(x).strip().upper() for x in v if str(x).strip()] if isinstance(v, list) else []
 
 
 def kapsam_disi(h: Harita, m: Madde) -> str | None:
     """Koşu kapsamı dışındaki madde için neden. `bekliyor:` ile başlar: `[/]` kalmışsa sürücü onu bırakıp yeniden seçer."""
+    if _GENIS.get():
+        return None
     dallar = kapsam(h)
-    if dalda_mi(h, m, dallar):
+    if dalda_mi(h, m, dallar) or _odunc_suruyor(h, m):
         return None
     return f"bekliyor: kapsam dışı ([kos] yalniz = {', '.join(dallar)})"
 
