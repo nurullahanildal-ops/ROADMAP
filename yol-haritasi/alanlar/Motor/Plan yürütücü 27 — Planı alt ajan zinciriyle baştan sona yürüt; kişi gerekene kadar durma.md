@@ -43,3 +43,11 @@ kod: MOT-KOS
   - soru_makine:: ana
   - karar:: K-0555
   - kanit:: test 2072/2072 (etkilenen 197 dosya + tests.test_kos_odunc 11 test; ayrıca 11 yavaş test atlandı) · ruff/mypy temiz · dosya: tests/test_kos_odunc.py · dosya: motor/yolharitasi/sahiplik.py · dosya: .yolharitasi.toml · makine:: ana 10 açık Ekosistem maddesine yazıldı (GIT-10, KTL-3c, DSK-2/3/4/5b, DOG-1/5, BYN-1c, VRZ-2a) · gerçek iki makinede koşulmadı (çıplak depo + iki yerel klon)
+- [ ] **134** ekip al KIRIK: düşen testin hata satırları saklansın; test_iki_yuva_ayni_anda_cakisan_beklemede havuzlu takımda kararsız [id:: mot-kos-134] ^mot-kos-134
+  - kabul:: 1) ekip_kos.sina KIRIK sonucunda düşen her testin FAIL/ERROR bloğu (en çok ~40 satır) ekip_oto_al_red olayına ve durum dizininde bir günlük dosyasına yazılır; test (sahte çalıştırıcı). 2) test_esdongu_71c.EsDonguTesti.test_iki_yuva_ayni_anda_cakisan_beklemede havuzlu tam takımda (kos.uzak_havuz) kararsız: 2026-12-08/09 ekip al'da 4 kez düştü, seri takımda ve 36 paralel tekli koşuda geçti. Nedeni bulunur (yük altında havuz eşzamanlılığı; MOT-KOS-80/83 notları), test ya da kod düzeltilir; 71c+77a+esdongu modülleri havuzla 5 tur 0 kırmızı.
+  - boyut:: S
+  - efor:: opus-high
+  - oncelik:: P1
+  - dosyalar:: motor/yolharitasi/ekip_kos.py,tests/test_esdongu_71c.py,motor/yolharitasi/esdongu.py,tests/test_ekip_kos.py
+  - kaynak:: 2026-12-09 ana oturum: ekip al eko-ktl-4a / mot-ekp-6b / mot-kos-132 bu testle reddedildi, ayrıntı kaybolmuştu
+  - sade:: Ekip dalı testte kırılınca nedeni kaybolmasın; ara sıra yanlış alarm veren test düzelsin

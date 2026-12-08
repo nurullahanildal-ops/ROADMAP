@@ -16,7 +16,7 @@ kaynak: "[[00 Proje Tanıtımı]]"
   - soru:: Yarım hat denemesi (Varez Modelleme Agent kopyası) 20 adımın 19'unu geçti, son adım tek onay turu: 12 konu (amaç cümlesi, taban testi, 5 sorgu bulgusu, 2 araç önerisi, boşluk, toplama, ayıklama). Kopyada nasıl cevaplayayım? Asıl projeye dokunulmaz; onaylıyor musun?
   - sorun:: S-0050
   - karar:: K-0191
-  - onay:: kişi 2026-11-30: Evet, yap: yol haritası bitince ikinci projenin kopyasında yh yarim --hepsi kişi… (panelden, 2026-11-30) (K-0183)
+  - onay:: kisi
   - secenek:: Hepsi önerildiği gibi (hepsi)
   - secenek:: Hepsi önerildiği gibi ama taban testi çalışmasın (hepsi; 2: hayır)
   - secenek:: Konuları tek tek ben cevaplayacağım
@@ -55,13 +55,14 @@ kaynak: "[[00 Proje Tanıtımı]]"
     - secenek:: Hayır: Denemede kaç soru soruldu, nerede takıldı, hangi… yapılmasın
     - oneri:: Evet, yap: rapor dosyasında: kişiye sorulan soru sayısı (olaylar.jsonl sayımı),…
     - karar:: K-0276
-    - onay:: kişi 2026-12-04: Evet, yap: rapor dosyasında: kişiye sorulan soru sayısı (olaylar.jsonl sayımı),… (panelden, 2026-12-04) (K-0276)
+    - onay:: kisi
 - [ ] **13** Token tasarrufu ikinci projede gerçek sayımla ölçülür [id:: yay-her-13] [dependsOn:: yay-her-12] ^yay-her-13
   - kabul:: ikinci projede 3 soru türü (nerede kaldık, dosya yeri, karar) motorlu ve motorsuz; oturumun gerçek girdi token sayısıyla; sonuç K-0071'e yazılır
   - efor:: sonnet-medium
   - kaynak:: K-0170
   - sade:: Token tasarrufu iddiası gerçek bir projede gerçek sayımla doğrulanır.
   - oncelik:: P3
+  - onay:: kisi
 - [-] **14** Bekçi öteki projenin adını depo dışındaki listeden arasın [id:: yay-her-14] ^yay-her-14
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/gizlilik.py, tests/test_bekci.py, tests/test_amac.py, tests/test_devir.py, tests/test_sablon_3b.py, tests/test_sorun.py, tests/test_sorun_guvenlik.py, tests/test_yarim_uctan_uca.py
@@ -84,7 +85,7 @@ kaynak: "[[00 Proje Tanıtımı]]"
 - [ ] **16** yh skill'lerini gerçek Claude ile sına [id:: yay-her-16] ^yay-her-16
   - kaynak:: [[F-0050 yh skill'lerini gerçek Claude ile sına]]
   - efor:: sonnet-medium
-  - [ ] **16a** Tetik eval kümesi ve skill-creator ölçümü, rapor [id:: yay-her-16a] ^yay-her-16a
+  - [-] **16a** Tetik eval kümesi ve skill-creator ölçümü, rapor [id:: yay-her-16a] ^yay-her-16a
     - kaynak:: [[F-0050 yh skill'lerini gerçek Claude ile sına]]
     - efor:: opus-high
     - sade:: Hangi isteklerde yh'nin devreye girmesi gerektiği gerçek Claude ile ölçülür.
@@ -98,6 +99,7 @@ kaynak: "[[00 Proje Tanıtımı]]"
     - secenek:: Ajan koşsun: claude -p için izin kuralı ekleyeceğim
     - oneri:: Ben koşarım: py -3.12 tests/e2e/tetik_olc.py (3 tekrar, 187 çağrı); rapor dolunca madde kapansın
     - bulunan:: 1/1
+    - iptal:: kişi kararı 2026-12-09: gerçek Claude ile tetik ölçümü kapsam dışı
   - [ ] **16b** Uçtan uca durum sınaması betiği, elle çalışır [id:: yay-her-16b] ^yay-her-16b
     - kaynak:: [[F-0050 yh skill'lerini gerçek Claude ile sına]]
     - efor:: sonnet-medium
@@ -109,5 +111,5 @@ kaynak: "[[00 Proje Tanıtımı]]"
     - secenek:: Hayır: Geçici projede üç istek verilir, yh kayıtlarının… yapılmasın
     - oneri:: Evet, yap: Geçici projede üç istek verilir, yh kayıtlarının doğru deği…
     - karar:: K-0210
-    - onay:: kişi 2026-12-01: Evet, yap: Geçici projede üç istek verilir, yh kayıtlarının doğru deği… (panelden, 2026-12-01) (K-0210)
+    - onay:: kisi
     - oncelik:: P0

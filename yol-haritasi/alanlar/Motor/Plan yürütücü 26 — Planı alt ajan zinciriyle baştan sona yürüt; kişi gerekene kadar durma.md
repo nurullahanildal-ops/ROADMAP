@@ -20,7 +20,7 @@ kod: MOT-KOS
   - soru_makine:: ana
   - karar:: K-0545
   - kanit:: test 23/23 tests/test_tam_takim_uzak.py · test 1224/1224 paket listesi (skipped=9) · dosya: motor/yolharitasi/uzak.py · dosya: motor/yolharitasi/kos.py · ruff temiz; mypy bu oturumda koşamadı (Uygulama Denetimi mypy DLL'ini engelledi) · yerel PowerShell uçtan uca duman: iş yaz + görev eylemi + git worktree + sonuç okundu · görev kaydı laptopta yapılmadı (kişi onayı, MOT-KOS-119e)
-  - bulunan:: 0/1
+  - bulunan:: 1/1
 - [x] **131** Koşu iki makinede kişi durdurana dek sürer (2026-12-08 duruş analizi) [id:: mot-kos-131] ^mot-kos-131
   - kabul:: 3 günlük olay günlüğündeki duruş sebepleri tek tek giderilir; her biri testle
   - efor:: opus-high

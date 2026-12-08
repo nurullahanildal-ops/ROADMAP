@@ -345,7 +345,7 @@ def gorev_tetik_betigi(m: Makine, no: str, bekle: float) -> str:
         "$s=Join-Path $d ('sonuc-'+$no+'.txt');$t=Join-Path $d ('sonuc-'+$no+'.tmp');$k=Join-Path $d 'kosuyor'\n"
         f"$c=schtasks /Run /TN {_ps(GOREV_ADI)} 2>&1\n"
         f"if ($LASTEXITCODE -ne 0) {{ Say kod {_GOREV_YOK}; "
-        f"Say hata ('gorev baslatilamadi ({GOREV_ADI} kayitli mi, kisi onayiyla bir kez kurulur): '"
+        f"Say hata ('gorev baslatilamadi ({GOREV_ADI} kayitli mi; kisi onayiyla bir kez: yh makine gorev-kur {m.ad} --onay): '"
         "+(($c | Select-Object -First 1) -as [string])); "
         "return }\n"
         "$t0=Get-Date;$basladi=$false\n"

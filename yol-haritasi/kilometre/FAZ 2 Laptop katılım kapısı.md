@@ -3,8 +3,8 @@ tur: kilometre
 sira: 3
 kapi: serbest
 dogrulama: py -3 yh.py eko kapi laptop
-ilerleme: 11/11
-durum: dogrulama
+ilerleme: 11/12
+durum: kal
 ---
 # FAZ 2 Laptop katılım kapısı
 

@@ -128,3 +128,5 @@
 - [[Canlı depoyu klonlayan test ayrık HEAD'li tam takımda dalsız]] — test_guncelle_kurulumu_kaynaktan_ceker 9 kez yalnız tam takımda düştü, ağaçta ge
 - [[Eklenti testinde kendiliğinden komut gerçek yh komutunu koşa]] — Sahte VS Code ile yapılan eklenti testi (gerçek yhCalistir) otomatik güncellemey
 - [[Sahte uzak makine gerçek süzgeçten gevşek olunca hata testte]] — EKO-KTL-3c testleri geçti, gerçek laptop denemesinde 4 madde 'uzak git argümanı 
+- [[act_runner 0.2.11 node24 eylemini koşamaz]] — Gitea Actions ilk run 13 sn'de düştü; act önbelleğinde actions/checkout action.y
+- [[Test klonunda git kimliği yok CI'da birleştirme commit'i düş]] — GitHub Actions'ta test_guncelle 2 test kırmızı: unable to auto-detect email addr

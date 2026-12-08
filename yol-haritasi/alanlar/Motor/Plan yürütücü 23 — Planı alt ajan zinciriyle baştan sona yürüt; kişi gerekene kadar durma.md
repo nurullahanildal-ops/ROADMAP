@@ -30,9 +30,9 @@ kod: MOT-KOS
   - dosyalar:: motor/yolharitasi/kos.py,tests/test_tam_takim_uzak.py
   - sade:: Uzun test turu ikinci bilgisayarda koşar; o kapalıysa eskisi gibi burada koşar.
   - kanit:: test 14/14 tests/test_tam_takim_uzak.py · ölçüm: etkilenen 1109 test OK (9 atlanan) · dosya: motor/yolharitasi/kos.py · ruff/mypy temiz
-- [ ] **119c** Gerçek laptopta tek uzak tam takım denemesi (ana oturum, ssh) [id:: mot-kos-119c] [dependsOn:: mot-kos-119b, mot-kos-119d] ^mot-kos-119c
+- [x] **119c** Gerçek laptopta tek uzak tam takım denemesi (ana oturum, ssh) [id:: mot-kos-119c] [dependsOn:: mot-kos-119b, mot-kos-119d] ^mot-kos-119c
   - oturum:: elle
-  - kanit:: 2026-12-07 elle oturum ölçümü: masaüstünden Windows OpenSSH ile laptop girişi çalışıyor (ssh laptop hostname -> Nurullah), ama SSH oturumunda py -3.12 "Program py.exe failed to run: Erişim engellendi" (laptop Uygulama Denetimi SSH oturumunda Python başlatmayı engelliyor); uzak tam takım bu yüzden yerelde koşuyor. Git Bash ssh.exe aynı anahtarla reddediliyor, motor Windows OpenSSH kullanmalı. İki işçi denemesi (sonnet, opus-high) 3600 sn zaman aşımına düştü.
+  - kanit:: gerçek laptop uzak tam takım (2026-12-09 01:35-01:45, ana oturum): kos.uzak_tam_takim_ciktisi ssh tetik + 'yh-uzak-takim' zamanlanmış görev (kişi onayıyla kaydedildi, Interactive only, LIMITED), python 3.14; HEAD 56e92ece; 3769 test, 1 başarısız, 8 atlandı, 596 sn; kos_tam_takim olayı yazıldı (makine laptop). Düşen test_seri_ile_oto_olcum yük altında ham duvar saati karşılaştırmasıydı, düzeltildi: commit 0f15ba13 (test 2/2 YH_YAVAS_TEST=1). Süre karşılaştırması MOT-KOS-122'de
   - ust:: mot-kos-119
   - kabul:: Ana oturumda koşulur (ssh gerekir, ağsız işçiye verilmez; izin K-0312: laptopa deneme dalı gönderilir, origin'e push yok): python = 'py -3.14' ile bir gerçek uzak tam takım biter ve kos_tam_takim olayında sonuç, düşen testler, süre görülür; çıkan hata testle düzeltilir; süre karşılaştırması ve ayarın açık / kapalı kararı MOT-KOS-122'de.
   - boyut:: S

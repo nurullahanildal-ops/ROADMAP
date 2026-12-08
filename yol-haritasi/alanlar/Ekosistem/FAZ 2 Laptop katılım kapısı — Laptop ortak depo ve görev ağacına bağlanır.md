@@ -120,3 +120,4 @@ Amaç: Laptop ortak depo ve görev ağacına bağlanır; kapı geçmeden paralel
   - soru_makine:: ana
   - karar:: K-0557
   - kanit:: dosya: .claude/skills/eko-ktl/SKILL.md · ölçüm: andığı 11 yol var, CR 0 · skill-creator eval koşulmadı
+  - bulunan:: 0/1

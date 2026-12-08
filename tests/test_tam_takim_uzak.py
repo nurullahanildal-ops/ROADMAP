@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import contextlib
+import io
 import json
 import re
 import subprocess
@@ -13,7 +15,7 @@ from typing import Any
 from unittest import mock
 
 from tests.ornek import KasaTesti
-from yolharitasi import kos, makine, olay, uzak, uzak_ssh
+from yolharitasi import cli, kos, makine, olay, uzak, uzak_ssh
 from yolharitasi.hata import YhHata
 
 PY = sys.executable
@@ -319,6 +321,38 @@ class GorevYolu(unittest.TestCase):
             self.assertIn("YH|kod|126", ps(uzak.gorev_yaz_betigi(m, "n2", bt)))
             (g / "kosuyor").write_text("999999", encoding="utf-8")
             self.assertIn("YH|yazildi|1", ps(uzak.gorev_yaz_betigi(m, "n3", bt)))
+
+
+class GorevKurKomutu(KasaTesti):
+    """MOT-KOS-119e: `yh makine gorev-kur <ad> [--onay]` (gerçek ssh yok)."""
+
+    def _kos(self, *ek: str) -> tuple[int, str, list[str]]:
+        giden: list[str] = []
+
+        def sorgu(m: makine.Makine, bt: str, **kw: Any) -> uzak_ssh.Sonuc:
+            giden.append(bt)
+            return uzak_ssh.Sonuc(0, "YH|kayit|tamam", "")
+
+        cikti = io.StringIO()
+        with (
+            mock.patch.object(makine, "oku", return_value={"laptop": M}),
+            mock.patch.object(uzak_ssh, "calistir", sorgu),
+            contextlib.redirect_stdout(cikti),
+        ):
+            kod = cli.main(["--kok", str(self.kok), "makine", "gorev-kur", "laptop", *ek])
+        return kod, cikti.getvalue(), giden
+
+    def test_onaysiz_yalniz_plan(self) -> None:
+        kod, cikti, giden = self._kos()
+        self.assertEqual((kod, giden), (0, []))
+        self.assertIn("--onay", cikti)
+        self.assertIn(uzak.GOREV_ADI, cikti)
+
+    def test_onayla_bir_kez_kaydeder(self) -> None:
+        kod, cikti, giden = self._kos("--onay")
+        self.assertEqual((kod, len(giden)), (0, 1))
+        self.assertIn("schtasks /Create", giden[0])
+        self.assertIn("kayıtlı", cikti)
 
 
 if __name__ == "__main__":
