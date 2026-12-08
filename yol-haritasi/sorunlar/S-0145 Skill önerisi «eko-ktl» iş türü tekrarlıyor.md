@@ -11,3 +11,8 @@ cozum: eko-ktl-7
 
 - Madde: [[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-3b|EKO-KTL-3b]]
 - Belirti: 5 iş skill'siz bitti (eşik: 5); aynı tür işe özel skill süreyi kısaltabilir
+
+<!-- yh:baglar -->
+## Bağlar (yh üretti)
+- Maddeler: [[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-7|EKO-KTL-7]]
+<!-- /yh:baglar -->

@@ -68,11 +68,16 @@ Amaç: Laptop ortak depo ve görev ağacına bağlanır; kapı geçmeden paralel
     - efor:: sonnet-medium
     - oncelik:: P1
     - kanit:: test 10/10 (tests.test_altsurec_kodlama + tests.test_eko_kapi: çıplak depo + iki yerel klon; sahiplik yarışı, paralel, çakışmalı merge), ruff ve mypy temiz · dosya: motor/yolharitasi/eko/kapi.py · dosya: tests/test_eko_kapi.py · gerçek iki makinede koşulmadı (ağ alt ajana yasak); gerçek rapor EKO-KTL-3c'de
-  - [ ] **3c** `yh eko kapi laptop` [id:: eko-ktl-3c] [dependsOn:: eko-ktl-3b] ^eko-ktl-3c
+  - [?] **3c** `yh eko kapi laptop` [id:: eko-ktl-3c] [dependsOn:: eko-ktl-3b] ^eko-ktl-3c
     - kaynak:: [[F-0074 FAZ 2 Laptop katılım kapısı ikinci bilgisayar aynı depoya ve aynı]]
     - dosyalar:: motor/yolharitasi/eko/kapi.py, motor/yolharitasi/cli.py, tests/test_eko_kapi.py
     - efor:: sonnet-medium
     - oncelik:: P1
+    - soru:: EKO-KTL-3c komutu hazır, gerçek iki makinede koşulması kaldı. Koşu laptopa SSH ile bağlanır ve Gitea'ya geçici sınama ref'leri iter (sonra siler); alt ajana ağ yasak. Nasıl koşulsun?
+    - secenek:: Ana oturum 'yh eko kapi laptop' koşsun (laptop açık)
+    - secenek:: Komutu ben koşarım
+    - oneri:: Ana oturum 'yh eko kapi laptop' koşsun (laptop açık)
+    - soru_makine:: ana
 - [ ] **4** Paralel başlangıç [id:: eko-ktl-4] [dependsOn:: eko-ktl-3] ^eko-ktl-4
   - kaynak:: [[F-0074 FAZ 2 Laptop katılım kapısı ikinci bilgisayar aynı depoya ve aynı]]
   - efor:: sonnet-medium

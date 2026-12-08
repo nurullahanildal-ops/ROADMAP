@@ -62,12 +62,13 @@ kilometre: "[[FAZ 0 Keşif ve ana plan]]"
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
   - kanit:: dosya: motor/yolharitasi/eko/saglik.py · dosya: tests/test_eko_saglik_uzak.py · test 30/30 (test_eko_saglik + test_eko_saglik_uzak) · ruff temiz · mypy koşulamadı: Uygulama Denetimi mypy DLL'ini engelledi
-- [ ] **28** Önlem: Canlı depoyu klonlayan test ayrık HEAD'li tam takımda dalsız kalır [id:: eko-ksf-28] ^eko-ksf-28
+- [x] **28** Önlem: Canlı depoyu klonlayan test ayrık HEAD'li tam takımda dalsız kalır [id:: eko-ksf-28] ^eko-ksf-28
   - oncelik:: P1
   - ders:: Canlı depoyu klonlayan test ayrık HEAD'li tam takımda dalsız
   - kaynak:: ders Canlı depoyu klonlayan test ayrık HEAD'li tam takımda dalsız
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
+  - kanit:: önlem commit 764e88ce (tests/test_kur.py setUp: klondan sonra git switch -C main); test 6/6 ayrık HEAD'li, HEAD'e denk dalı olmayan geçici klonda; karşı deneme: aynı klonda önlem satırı çıkarılınca test_guncelle_kurulumu_kaynaktan_ceker beklendiği gibi düştü
 - [ ] **29** Önlem: İki makine aynı kapı sorusunu ayrı numarayla yazınca laptop dalı birleşmez [id:: eko-ksf-29] ^eko-ksf-29
   - oncelik:: P1
   - ders:: İki makine aynı kapı sorusunu ayrı numarayla yazınca laptop
