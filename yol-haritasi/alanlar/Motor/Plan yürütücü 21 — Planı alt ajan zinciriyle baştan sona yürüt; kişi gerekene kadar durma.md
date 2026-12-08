@@ -44,7 +44,7 @@ kod: MOT-KOS
   - sorun:: S-0081
   - bekle:: ana oturumun dalı elle birleştirip laptop-y açıkken gerçek uzak deneme yapması (K-0303)
   - iptal:: K-0321 (kişi, 2026-12-05): SSH ajan yuvası (uzak_yuva) ve testleri silindi; bu madde yalnız o kodu değiştiriyordu, dal yh/is/MOT-KOS-118 artık uygulanamaz. Ekip kipi ana yol.
-- [/] **119** Sürücünün tam test takımı uzak makinede koşsun; ana makinenin işlemcisi ajanlara kalsın [id:: mot-kos-119] ^mot-kos-119
+- [x] **119** Sürücünün tam test takımı uzak makinede koşsun; ana makinenin işlemcisi ajanlara kalsın [id:: mot-kos-119] ^mot-kos-119
   - kabul:: 1) [kos] tam_takim_makine = "<ad>" açıksa sürücünün tam takımı (5 işte bir, commit'li HEAD) yh uzak yoluyla o makinede koşar; sonuç, düşen testler ve süre kos_tam_takim olayına aynı biçimde yazılır. 2) Makinenin Python komutu ayarla verilir (makineler.toml , varsayılan 'py -3'): laptopta 3.12 yok, 3.14 var. 3) Makine kapalı / ulaşılamaz / yük eşiği aşılmışsa yerelde koşar (bugünkü yol), neden olaya yazılır. 4) TDD: önce kırmızı test (sahte uzak çalıştırıcı). 5) Ölçüm: aynı HEAD'de yerel tam takım süresi ↔ laptop süresi yazılır (bugün yerel 243–1778 sn); uzak daha yavaşsa ayar kapalı bırakılır. Push yok.
   - boyut:: M
   - efor:: sonnet-medium
@@ -59,3 +59,4 @@ kod: MOT-KOS
   - bulunan:: 0/1
   - sorun:: S-0088
   - karar:: K-0312
+  - kanit:: alt maddeler 119a-119e [x]; kod main'de (kos.tam_takim_makinesi, uzak_tam_takim_komutu, uzak_tam_takim_ciktisi; makine python ayarı; yerele dönüş nedeni olaya), tests/test_tam_takim_uzak.py 25/25 · gerçek makine: laptop uzak tam takım görev yoluyla 3769 test 596 sn (HEAD 56e92ece, 2026-12-09, kos_tam_takim olayı makine laptop); aynı HEAD yerel havuz 412 sn; uzak daha yavaş, [kos] tam_takim_makine kapalı kalır (MOT-KOS-122); push yok

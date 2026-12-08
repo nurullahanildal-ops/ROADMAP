@@ -3,10 +3,11 @@ tur: sorun
 id: S-0088
 madde: mot-kos-122
 sorun_turu: engel
-durum: acik
+durum: kapali
 tarih: 2026-12-05
 sinif: bagimlilik
 cozum: mot-kos-119
+kapanis: 2026-12-09
 ---
 # S-0088 yh kos teşhis (bağımlılık): MOT-KOS-119 kodu kendi dalında commit'li ama ana dala birleşmedi; madde kişinin cevabını bek
 
