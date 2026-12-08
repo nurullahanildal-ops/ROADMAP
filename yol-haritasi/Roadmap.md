@@ -3,7 +3,7 @@
 Kod üretir; asıl kaynak alan notları. Kişinin notu bloğun dışına.
 
 <!-- yh:roadmap -->
-**%98 bitti** (1074 / 1091) · FAZ %97 · bitiş ~2 hafta
+**%98 bitti** (1074 / 1091) · FAZ %97 · bitiş ~1 hafta
 
 **Kilometre taşları:** ~~FAZ 0 Keşif ve ana plan~~ · FAZ 1 Ortak Git altyapısı %97 · FAZ 2 Laptop katılım kapısı %60 · FAZ 3 Ortak sözleşmeler ve çekirdek %0 · FAZ 4 Ortak beyin ve beceriler %0 · FAZ 5 Bilgi indeksi ve token %0 · FAZ 6 C diski ve fiziksel düzen %0 · ~~FAZ 7 Profesyonel kokpit~~ · FAZ 8 VAREZ tam entegrasyon %0 · FAZ 9 Ortak doğrulama ve teslim %0 · v0.1 Özel yetenek reposu %85 · v1.0 Açık sürüm %75
 
@@ -11,7 +11,7 @@ Kod üretir; asıl kaynak alan notları. Kişinin notu bloğun dışına.
 **Sıradaki:** 2. [[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-3b|EKO-KTL-3b]] · 3. [[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-3c|EKO-KTL-3c]] · 4. [[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-4a|EKO-KTL-4a]]
 **Bekleyen sorular (1):** [[Plan yürütücü 25 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-119e|MOT-KOS-119e]]
 **Açık sorunlar (1):** [[S-0088 yh kos teşhis (bağımlılık) MOT-KOS-119 kodu kendi|S-0088]]
-**Bitiş:** en iyi ~1 hafta · olası ~2 hafta · kötü ~3 hafta · güven orta (7 bitti kaydı, 14 gün)
+**Bitiş:** en iyi ~1 hafta · olası ~1 hafta · kötü ~2 hafta · güven orta (8 bitti kaydı, 14 gün)
 
 ```mermaid
 flowchart TD
@@ -307,14 +307,7 @@ flowchart TD
   - ~~[[Plan yürütücü 23 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-127|127 Ssh isteyen madde ana sohbet yerine ağsız işçiye veriliyor]]~~
 - ~~[[Plan yürütücü 24 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma|Plan yürütücü (24. parça)]]~~
 - ~~[[Plan yürütücü 25 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma|Plan yürütücü (25. parça)]]~~
-- -- **[[Plan yürütücü 26 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma|Plan yürütücü (26. parça)]]**
-  - -- [[Plan yürütücü 26 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-131|131 Koşu iki makinede kişi durdurana dek sürer (2026-12-08 duruş analizi)]] · sıra —
-    - ~~[[Plan yürütücü 26 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-131a|131a Panel, Ajan başlat ve fikir yürütücü sürücüyü gece kipinde açar]]~~
-    - ~~[[Plan yürütücü 26 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-131b|131b ekip dinle turu bekçilik yapar: ölü ya da limitte duran gece koşusu dirilir]]~~
-    - ~~[[Plan yürütücü 26 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-131c|131c Başka oturumun işçi dosyasına dokunmayan ileri commit'i git ihlali sayılmaz]]~~
-    - ~~[[Plan yürütücü 26 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-131d|131d Kapı sorusunu ekipte yalnız ana yazar; aynı soru iki numarayla birleşmeyi kırmaz]]~~
-    - ~~[[Plan yürütücü 27 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-131e|131e Üye ileri sararken üretilen görünüm farkı engel olmaz]]~~
-    - ~~[[Plan yürütücü 27 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-131f|131f Tam takım: öldürülen koşu kesildi sayılır; kur testi dalsız klonda düşmez; hazır iş sayımı havuzu saymaz]]~~
+- ~~[[Plan yürütücü 26 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma|Plan yürütücü (26. parça)]]~~
 - **[[Plan yürütücü 27 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma|Plan yürütücü (27. parça)]]**
 - ~~[[Sinir ağı — Bir iş bitince bütün notlar ve durum dosyaları senkron; madde|Sinir ağı]]~~
 - ~~[[Sorgu — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor|Sorgu]]~~

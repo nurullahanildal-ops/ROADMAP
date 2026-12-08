@@ -40,7 +40,8 @@ kod: MOT-BEY
 - [ ] **13** Bekleyen soruları vekil cevaplar [id:: mot-bey-13] [dependsOn:: mot-bey-12] ^mot-bey-13
   - kaynak:: [[F-0084 Vekil sorular kişi yerine cevaplanır]]
   - efor:: sonnet-medium
-  - [ ] **13a** `yh vekil` geçişi [id:: mot-bey-13a] [dependsOn:: eko-ktl-3c] ^mot-bey-13a
+  - [x] **13a** `yh vekil` geçişi [id:: mot-bey-13a] ^mot-bey-13a
+    - bag_kaldirildi:: eko-ktl-3c (2026-12-08 elle: K-0471 yer düzeltmesi yalnız ortak cli.py yüzünden eklemişti; iş 086e8353'te bitmişti)
     - kaynak:: [[F-0084 Vekil sorular kişi yerine cevaplanır]]
     - dosyalar:: motor/yolharitasi/vekil.py, motor/yolharitasi/cli.py, tests/test_vekil.py
     - efor:: sonnet-medium
@@ -50,6 +51,7 @@ kod: MOT-BEY
     - oneri:: Bulgudaki taşıma / sıra düzeltmesi yapılsın
     - karar:: K-0471
     - oncelik:: P3
+    - kanit:: commit 086e8353 (laptop, yh/laptop/mot-bey-13a, ana dala birleşik) · dosya: motor/yolharitasi/vekil.py · yh vekil [ac] komutu cli.py, sürücü her seçimde vekil.surucu_gecisi çağırır (kos.py) · test tests.test_vekil OK
   - [ ] **13b** Her madde geçişinde en az tokenle vekil [id:: mot-bey-13b] [dependsOn:: mot-bey-13a] ^mot-bey-13b
     - kaynak:: [[F-0084 Vekil sorular kişi yerine cevaplanır]]
     - dosyalar:: motor/yolharitasi/vekil.py, motor/yolharitasi/surucu.py, motor/yolharitasi/kos.py, tests/test_vekil.py
