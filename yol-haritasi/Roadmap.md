@@ -3,18 +3,18 @@
 Kod üretir; asıl kaynak alan notları. Kişinin notu bloğun dışına.
 
 <!-- yh:roadmap -->
-**%98 bitti** (1091 / 1103) · FAZ %89 · bitiş ~1 gün
+**%99 bitti** (1092 / 1103) · FAZ %91 · bitiş ~1 gün
 
-**Kilometre taşları:** FAZ 0 Keşif ve ana plan %89 · FAZ 1 Ortak Git altyapısı %97 · FAZ 2 Laptop katılım kapısı %91 · FAZ 3 Ortak sözleşmeler ve çekirdek %0 · FAZ 4 Ortak beyin ve beceriler %0 · FAZ 5 Bilgi indeksi ve token %0 · FAZ 6 C diski ve fiziksel düzen %0 · ~~FAZ 7 Profesyonel kokpit~~ · FAZ 8 VAREZ tam entegrasyon %0 · FAZ 9 Ortak doğrulama ve teslim %0 · v0.1 Özel yetenek reposu %90 · v1.0 Açık sürüm %75
+**Kilometre taşları:** FAZ 0 Keşif ve ana plan %91 · FAZ 1 Ortak Git altyapısı %97 · FAZ 2 Laptop katılım kapısı %91 · FAZ 3 Ortak sözleşmeler ve çekirdek %0 · FAZ 4 Ortak beyin ve beceriler %0 · FAZ 5 Bilgi indeksi ve token %0 · FAZ 6 C diski ve fiziksel düzen %0 · ~~FAZ 7 Profesyonel kokpit~~ · FAZ 8 VAREZ tam entegrasyon %0 · FAZ 9 Ortak doğrulama ve teslim %0 · v0.1 Özel yetenek reposu %90 · v1.0 Açık sürüm %75
 
 ▶ **Şimdi:** [[FAZ 1 Ortak Git altyapısı 2 — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-10|EKO-GIT-10 Gitea Actions runner: CI yerelde koşsun]] · Ekosistem › FAZ 1 Ortak Git altyapısı (2. parça) › 10
-**Sıradaki:** 2. [[FAZ 0 Keşif ve ana plan 4 — C diski ve projeler yalnız metadata ile envanterlenir#^eko-ksf-31|EKO-KSF-31]] · 3. [[FAZ 0 Keşif ve ana plan 4 — C diski ve projeler yalnız metadata ile envanterlenir#^eko-ksf-32|EKO-KSF-32]] · 4. [[FAZ 0 Keşif ve ana plan 4 — C diski ve projeler yalnız metadata ile envanterlenir#^eko-ksf-33|EKO-KSF-33]]
-**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~2 gün · güven orta (1044 bitti kaydı, 14 gün)
+**Sıradaki:** 2. [[FAZ 0 Keşif ve ana plan 4 — C diski ve projeler yalnız metadata ile envanterlenir#^eko-ksf-32|EKO-KSF-32]] · 3. [[FAZ 0 Keşif ve ana plan 4 — C diski ve projeler yalnız metadata ile envanterlenir#^eko-ksf-33|EKO-KSF-33]] · 4. [[FAZ 0 Keşif ve ana plan 4 — C diski ve projeler yalnız metadata ile envanterlenir#^eko-ksf-34|EKO-KSF-34]]
+**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~2 gün · güven orta (1046 bitti kaydı, 14 gün)
 
 ```mermaid
 flowchart TD
   P["yol-haritasi"]
-  P --> K0["Ekosistem %94"]
+  P --> K0["Ekosistem %95"]
   P --> K1["Motor %99"]
   P --> K2["Eklenti %100"]
   P --> K3["Yayın · son evre %89"]
@@ -64,11 +64,11 @@ flowchart TD
 - ~~[[FAZ 0 Keşif ve ana plan — C diski ve projeler yalnız metadata ile envanterlenir|FAZ 0 Keşif ve ana plan]]~~
 - ~~[[FAZ 0 Keşif ve ana plan 2 — C diski ve projeler yalnız metadata ile envanterlenir|FAZ 0 Keşif ve ana plan (2. parça)]]~~
 - ~~[[FAZ 0 Keşif ve ana plan 3 — C diski ve projeler yalnız metadata ile envanterlenir|FAZ 0 Keşif ve ana plan (3. parça)]]~~
-- **[[FAZ 0 Keşif ve ana plan 4 — C diski ve projeler yalnız metadata ile envanterlenir|FAZ 0 Keşif ve ana plan (4. parça)]]**
-  - ★ [[FAZ 0 Keşif ve ana plan 4 — C diski ve projeler yalnız metadata ile envanterlenir#^eko-ksf-31|31 Önlem: Eklenti testinde kendiliğinden komut gerçek yh komutunu koşar]] · sıra 2
-  - ★ [[FAZ 0 Keşif ve ana plan 4 — C diski ve projeler yalnız metadata ile envanterlenir#^eko-ksf-32|32 Önlem: Sahte uzak makine gerçek süzgeçten gevşek olunca hata testte görünmez]] · sıra 3
-  - ★ [[FAZ 0 Keşif ve ana plan 4 — C diski ve projeler yalnız metadata ile envanterlenir#^eko-ksf-33|33 Önlem: Test klonunda git kimliği yok: CI'da birleştirme commit'i düşer]] · sıra 4
-  - ★ [[FAZ 0 Keşif ve ana plan 4 — C diski ve projeler yalnız metadata ile envanterlenir#^eko-ksf-34|34 Önlem: Dal birleşmedi engeli: yama ana dalda eşdeğerse sahte]] · sıra 5
+- -- **[[FAZ 0 Keşif ve ana plan 4 — C diski ve projeler yalnız metadata ile envanterlenir|FAZ 0 Keşif ve ana plan (4. parça)]]**
+  - ~~[[FAZ 0 Keşif ve ana plan 4 — C diski ve projeler yalnız metadata ile envanterlenir#^eko-ksf-31|31 Önlem: Eklenti testinde kendiliğinden komut gerçek yh komutunu koşar]]~~
+  - ★ [[FAZ 0 Keşif ve ana plan 4 — C diski ve projeler yalnız metadata ile envanterlenir#^eko-ksf-32|32 Önlem: Sahte uzak makine gerçek süzgeçten gevşek olunca hata testte görünmez]] · sıra 2
+  - ★ [[FAZ 0 Keşif ve ana plan 4 — C diski ve projeler yalnız metadata ile envanterlenir#^eko-ksf-33|33 Önlem: Test klonunda git kimliği yok: CI'da birleştirme commit'i düşer]] · sıra 3
+  - ★ [[FAZ 0 Keşif ve ana plan 4 — C diski ve projeler yalnız metadata ile envanterlenir#^eko-ksf-34|34 Önlem: Dal birleşmedi engeli: yama ana dalda eşdeğerse sahte]] · sıra 4
 - ~~[[FAZ 1 Ortak Git altyapısı — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü|FAZ 1 Ortak Git altyapısı]]~~
 - -- **[[FAZ 1 Ortak Git altyapısı 2 — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü|FAZ 1 Ortak Git altyapısı (2. parça)]]**
   - ▶ **[[FAZ 1 Ortak Git altyapısı 2 — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-10|10 Gitea Actions runner: CI yerelde koşsun]]** · sıra 1
@@ -83,7 +83,7 @@ flowchart TD
 - ~~[[FAZ 1 Ortak Git altyapısı 4 — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü|FAZ 1 Ortak Git altyapısı (4. parça)]]~~
 - ~~[[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır|FAZ 2 Laptop katılım kapısı]]~~
 - **[[FAZ 2 Laptop katılım kapısı 2 — Laptop ortak depo ve görev ağacına bağlanır|FAZ 2 Laptop katılım kapısı (2. parça)]]**
-  - ★ [[FAZ 2 Laptop katılım kapısı 2 — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-8|8 Kilometre sınaması kaldı: FAZ 2 Laptop katılım kapısı — sınama komutu geçmedi: kanıt dosyası: yol-haritasi/rapor/eko-kapi-laptop.md]] · sıra 8
+  - ★ [[FAZ 2 Laptop katılım kapısı 2 — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-8|8 Kilometre sınaması kaldı: FAZ 2 Laptop katılım kapısı — sınama komutu geçmedi: kanıt dosyası: yol-haritasi/rapor/eko-kapi-laptop.md]] · sıra 7
 - **[[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör|FAZ 3 Ortak sözleşmeler ve çekirdek]]**
   - ★ [[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-1|1 Katalog çekirdeği]] · sıra —
     - ★ [[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-1a|1a Sürümlü şema]] · sıra —
@@ -268,9 +268,9 @@ flowchart TD
 - ~~[[Plan yürütücü 26 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma|Plan yürütücü (26. parça)]]~~
 - -- **[[Plan yürütücü 27 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma|Plan yürütücü (27. parça)]]**
   - ~~[[Plan yürütücü 27 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-132|132 Boştaki makine kendi kapsamı dışından uygun işi ödünç alır]]~~
-  - ★ [[Plan yürütücü 27 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-134|134 ekip al KIRIK: düşen testin hata satırları saklansın; test_iki_yuva_ayni_anda_cakisan_beklemede havuzlu takımda kararsız]] · sıra 6
+  - ★ [[Plan yürütücü 27 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-134|134 ekip al KIRIK: düşen testin hata satırları saklansın; test_iki_yuva_ayni_anda_cakisan_beklemede havuzlu takımda kararsız]] · sıra 5
 - **[[Plan yürütücü 28 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma|Plan yürütücü (28. parça)]]**
-  - ★ [[Plan yürütücü 28 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-135|135 Ekip dalı sınanırken sürücü canlı aşama yazar; panel takılma sanmaz]] · sıra 7
+  - ★ [[Plan yürütücü 28 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-135|135 Ekip dalı sınanırken sürücü canlı aşama yazar; panel takılma sanmaz]] · sıra 6
 - ~~[[Sinir ağı — Bir iş bitince bütün notlar ve durum dosyaları senkron; madde|Sinir ağı]]~~
 - ~~[[Sorgu — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor|Sorgu]]~~
 - ~~[[Sorgu 2 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor|Sorgu (2. parça)]]~~
@@ -281,16 +281,7 @@ flowchart TD
 - ~~[[Verim ve güvence 3 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test|Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı (3. parça)]]~~
 - ~~[[Verim ve güvence 4 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test|Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı (4. parça)]]~~
 - **[[Verim ve güvence 5 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test|Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı (5. parça)]]**
-- -- **[[Verim ve güvence 6 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test|Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı (6. parça)]]**
-  - ~~[[Verim ve güvence 6 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-20|20 Kişiyi bekleme süresi]]~~
-  - -- [[Verim ve güvence 6 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-21|21 CI yeşil: takım GitHub koşucularında geçsin]] · sıra —
-    - ~~[[Verim ve güvence 6 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-21a|21a Windows: TEMP kısa yol (RUNNER~1) ↔ uzun yol karşılaştırması]]~~
-    - ~~[[Verim ve güvence 6 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-21b|21b Araç testleri koşucudaki kurulu araçlardan yalıtılsın]]~~
-    - ~~[[Verim ve güvence 6 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-21c|21c Linux: tam takım alt süreci ve Windows'a bağlı kod]]~~ (iptal)
-    - ~~[[Verim ve güvence 6 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-21d|21d Linux: kur_kullanici hesap 'eski' sayımı]]~~ (iptal)
-    - ~~[[Verim ve güvence 6 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-21e|21e GitHub Actions Windows koşusu yeşil: run linki kanıt]]~~
-  - ~~[[Verim ve güvence 6 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-22|22 Tam takım sonucu geç okununca sahte zaman aşımı]]~~
-  - ~~[[Verim ve güvence 6 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-23|23 İstek I-0019: hata MOT-VRM-21c için çözüm üret]]~~ (iptal)
+- ~~[[Verim ve güvence 6 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test|Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı (6. parça)]]~~
 - ~~[[Verim ve güvence 7 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test|Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı (7. parça)]]~~
 - ~~[[Çekirdek — motorun çekirdeği|Çekirdek]]~~
 - ~~[[Çekirdek 2 — motorun çekirdeği|Çekirdek (2. parça)]]~~

@@ -6,12 +6,13 @@ kilometre: "[[FAZ 0 Keşif ve ana plan]]"
 ---
 # FAZ 0 Keşif ve ana plan (4. parça)
 
-- [/] **31** Önlem: Eklenti testinde kendiliğinden komut gerçek yh komutunu koşar [id:: eko-ksf-31] ^eko-ksf-31
+- [x] **31** Önlem: Eklenti testinde kendiliğinden komut gerçek yh komutunu koşar [id:: eko-ksf-31] ^eko-ksf-31
   - oncelik:: P1
   - ders:: Eklenti testinde kendiliğinden komut gerçek yh komutunu koşa
   - kaynak:: ders Eklenti testinde kendiliğinden komut gerçek yh komutunu koşa
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
+  - kanit:: dosya: tests/test_eklenti_oto_komut.py; test 2/2 (bant_islem ile birlikte geçti); Production kapısı kaldırılmış kopyada 3 alt test 'guncelle' ile düştü
 - [ ] **32** Önlem: Sahte uzak makine gerçek süzgeçten gevşek olunca hata testte görünmez [id:: eko-ksf-32] ^eko-ksf-32
   - oncelik:: P1
   - ders:: Sahte uzak makine gerçek süzgeçten gevşek olunca hata testte
