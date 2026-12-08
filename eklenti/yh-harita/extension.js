@@ -1039,13 +1039,27 @@ function motorBolumu(ozet) {
 const MOTOR_DINLE = "<script>window.addEventListener('message',function(e){var d=e.data||{},m=document.getElementById('motorlar');" +
   "if(m&&typeof d.motorbolum==='string'&&m.innerHTML!==d.motorbolum)m.innerHTML=d.motorbolum;});</script>";
 
+// Senden beklenen (kenar): sayı değil, beklenen şeyin kendisi yazılır; tık haritada o işi açar. Sığmayan sayıyla anılır.
+const BEKLENEN_EN_COK = 5;
+function kenarBeklenen(kisiden) {
+  const k = kisiden || {};
+  const hepsi = (k.sorular || []).map((m) => ({ kod: m.kod, metin: m.soru || m.sade || m.baslik }))
+    .concat((k.kapilar || []).map((m) => ({ kod: m.kod, metin: "Onayın gerekiyor: " + (m.sade || m.baslik) })));
+  const sayi = Math.max(Number(k.sayi) || 0, hepsi.length);
+  if (!sayi) return "<div>Seni bekleyen yok</div>";
+  if (!hepsi.length) return "<div>" + sayi + " iş seni bekliyor</div>"; // eski veri: liste yok, yalnız sayı
+  const gorunen = hepsi.slice(0, BEKLENEN_EN_COK);
+  const kalan = sayi - gorunen.length;
+  return '<ul class="beklenen">' + gorunen.map((m) => '<li><a href="#" class="git" data-kod="' + kacis(m.kod) + '" title="Haritada aç: ' + kacis(m.kod) + '">' +
+    kacis(m.metin) + "</a></li>").join("") + "</ul>" + (kalan > 0 ? '<div class="sade">+' + kalan + " tane daha (haritada)</div>" : "");
+}
+
 // Kenar gövdesi: ilk açılışta sayfayla, sonra {govde} iletisiyle gider (sayfa yeniden yüklenmez: tık kaybolmaz, kaydırma kalır).
 function kenarGovde(veri, canli, projeler, surum) {
   const p = (veri && veri.pano) || {};
   const y = Number(p.bitis && p.bitis.yuzde != null ? p.bitis.yuzde : 0) || 0;
   const simdi = p.simdi || {};
   const sade = simdi.sade || simdi.baslik || "";
-  const bekle = (p.kisiden && p.kisiden.sayi) || 0;
   const sira = (p.siradaki || []).slice(0, 3);
   // Tık: harita açılır, o işin tanımı Ayrıntı panelinde gösterilir
   const bag = (kod, ic) => '<a href="#" class="git" data-kod="' + kacis(kod) + '" title="Haritada aç: ' + kacis(kod) + '">' + ic + "</a>";
@@ -1053,7 +1067,7 @@ function kenarGovde(veri, canli, projeler, surum) {
   return kenarSurum(surum) + "<div><b>%" + y + '</b> tamam</div><div class="iz"><div class="cubuk" style="width:' + y + '%"></div></div>' +
     "<h4>Çalışan ajan</h4>" + kenarCanli(canli, p.surucu, Date.now() / 1000) +
     "<h4>Şu anki iş</h4><div>" + (sade ? bag("burada", kacis(sade)) : "Şu an iş yok") + "</div>" +
-    "<h4>Senden beklenen</h4><div>" + (bekle ? bekle + " iş seni bekliyor" : "Seni bekleyen yok") + "</div>" +
+    "<h4>Senden beklenen</h4>" + kenarBeklenen(p.kisiden) +
     "<h4>Sıradaki 3 iş</h4><ul>" + li + "</ul>" + kenarProjeler(projeler);
 }
 
@@ -1065,7 +1079,7 @@ function kenarSayfa(veri, ayar, canli, projeler, surum) {
     "body{font-family:var(--vscode-font-family);color:var(--vscode-foreground);background:var(--vscode-sideBar-background);padding:8px;font-size:var(--vscode-font-size)}" +
     ".cubuk{height:8px;background:var(--vscode-progressBar-background);border-radius:4px;opacity:.9}" +
     ".iz{height:8px;background:var(--vscode-input-background);border-radius:4px;margin-top:4px}" +
-    "h4{margin:12px 0 4px;color:var(--vscode-descriptionForeground);font-weight:600}ul{padding-left:16px;margin:0}li{margin:2px 0}" +
+    "h4{margin:12px 0 4px;color:var(--vscode-descriptionForeground);font-weight:600}ul{padding-left:16px;margin:0}li{margin:2px 0}.beklenen li{margin:0 0 6px;overflow-wrap:anywhere}" +
     ".dugmeler{display:flex;gap:6px;margin-top:14px}button{flex:1;padding:6px;border:0;border-radius:4px;cursor:pointer;color:var(--vscode-button-foreground);background:var(--vscode-button-background);transition:filter .15s}" +
     "button:hover{background:var(--vscode-button-hoverBackground)}button.ikincil{flex:none;color:var(--vscode-button-secondaryForeground);background:var(--vscode-button-secondaryBackground)}" +
     "button.ikincil:hover{background:var(--vscode-button-secondaryHoverBackground)}button:disabled{opacity:.6}.cubuk{transition:width .6s ease}" +
@@ -1602,4 +1616,4 @@ function activate(context, vscode, calistir) {
 
 function deactivate() {}
 
-module.exports = { motorBolumu, projeIslemi, uzakKomutu, kosOzeti, projeKomutu, motorVar, projeOzet, kenarProjeler, dosyaYolu, uretSirasi, UZUN_SURE, otoYenileci,geriBaglar, geriOnbellekYeni, bagAdlari, bagCoz, kenarCanli, canliDurum, pidYasiyor, beyinIndeks, notAra, okuyucuYolu, notYolu, notSadelestir, notOku, KAYNAK, MOTOR, ozet, eskiMi, yenileKomutu, kenarSayfa, kacis, anlik, sonBakisFark, bildirimMetni, activate, deactivate, sayfa, csp, nonceUret, canliKod, bul, durumMetni, cevapKomutu, durKomutu, yenileUretKomutu, KOS_ISLEM, kosIslemKomutu, kosIslemOnay, duraklatKomutu, duraklatilanlar, isteKomutu, eylemKomutu, ikinciKomutu, ikinciKarar, planKomutu, planYolu, kosBaslatKomutu, kenarGovde, bugunTarih, pyBaslat, hesapEtiketi, hesapListe, hesapKomutu, surumKomutu, guncelleKomutu, surumOzet, kenarSurum };
+module.exports = { kenarBeklenen, motorBolumu, projeIslemi, uzakKomutu, kosOzeti, projeKomutu, motorVar, projeOzet, kenarProjeler, dosyaYolu, uretSirasi, UZUN_SURE, otoYenileci,geriBaglar, geriOnbellekYeni, bagAdlari, bagCoz, kenarCanli, canliDurum, pidYasiyor, beyinIndeks, notAra, okuyucuYolu, notYolu, notSadelestir, notOku, KAYNAK, MOTOR, ozet, eskiMi, yenileKomutu, kenarSayfa, kacis, anlik, sonBakisFark, bildirimMetni, activate, deactivate, sayfa, csp, nonceUret, canliKod, bul, durumMetni, cevapKomutu, durKomutu, yenileUretKomutu, KOS_ISLEM, kosIslemKomutu, kosIslemOnay, duraklatKomutu, duraklatilanlar, isteKomutu, eylemKomutu, ikinciKomutu, ikinciKarar, planKomutu, planYolu, kosBaslatKomutu, kenarGovde, bugunTarih, pyBaslat, hesapEtiketi, hesapListe, hesapKomutu, surumKomutu, guncelleKomutu, surumOzet, kenarSurum };

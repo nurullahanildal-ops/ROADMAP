@@ -70,6 +70,26 @@ class Kenar(unittest.TestCase):
         self.assertIn("Çalışan ajan", h)
         self.assertIn("Koşu çalışmıyor", h)
 
+    @unittest.skipUnless(NODE, "node yok")
+    def test_kenar_beklenen_metni(self):
+        """Senden beklenen: sayı yerine sorunun ve onay bekleyen işin kendisi; 5'ten fazlası sayıyla anılır."""
+        soru = [{"kod": "A-1", "baslik": "kod adı", "soru": "Laptop <açık> mı?"}]
+        kapi = [{"kod": "B-2", "baslik": "b", "sade": "Yedeği silmek", "neden": "kapı: kişi (elle oturum)"}]
+        cok = [{"kod": f"C-{i}", "baslik": "c", "soru": f"soru {i}"} for i in range(7)]
+        girdi = [{"sayi": 2, "sorular": soru, "kapilar": kapi}, {"sayi": 7, "sorular": cok, "kapilar": []}, {"sayi": 0}, None]
+        kod = "const e=require(process.argv[1]);process.stdout.write(JSON.stringify(JSON.parse(process.argv[2]).map(e.kenarBeklenen)))"
+        r = subprocess.run([NODE, "-e", kod, str(EKL / "extension.js"), json.dumps(girdi)], capture_output=True, text=True, encoding="utf-8", timeout=60)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        iki, yedi, sifir, yok = json.loads(r.stdout)
+        self.assertIn('data-kod="A-1"', iki)
+        self.assertIn("Laptop &lt;açık&gt; mı?", iki)
+        self.assertIn("Onayın gerekiyor: Yedeği silmek", iki)
+        self.assertNotIn("seni bekliyor", iki)
+        self.assertIn("soru 4", yedi)
+        self.assertNotIn("soru 5", yedi)
+        self.assertIn("+2 tane daha", yedi)
+        self.assertEqual([sifir, yok], ["<div>Seni bekleyen yok</div>"] * 2)
+
     def test_kenar_canli_ajan(self):
         """MOT-HRT-28e: kenar kokpitte çalışan ajanın işi, süresi, adımları; durunca son çıkış."""
         kod = ("const e=require(process.argv[1]);const c={canli:true,kod:'A-1',baslik:'İş <x>',model:'opus',baslangic:100,adim:4,"
