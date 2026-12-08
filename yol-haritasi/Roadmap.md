@@ -89,7 +89,7 @@ flowchart TD
     - [[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-4a|4a Paralel devir kartı]] · sıra —
   - ~~[[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-5|5 Ortak depoyu Gitea'da aç ve aktar (varez/yol-haritasi)]]~~
   - ~~[[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-6|6 Çözüm: yh kos teşhis (hata): K-0543'te kişi "ana oturum SSH ile laptopta yürütsün" dedi ama sürücü bu kararı görmüyor, maddeyi]]~~
-  - ❓ [[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-7|7 Çözüm: Skill önerisi: «eko-ktl» iş türü tekrarlıyor]]
+  - ~~[[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-7|7 Çözüm: Skill önerisi: «eko-ktl» iş türü tekrarlıyor]]~~
 - **[[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör|FAZ 3 Ortak sözleşmeler ve çekirdek]]**
   - [[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-1|1 Katalog çekirdeği]] · sıra —
     - [[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-1a|1a Sürümlü şema]] · sıra —

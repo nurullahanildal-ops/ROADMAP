@@ -21,7 +21,7 @@ gantt
   section FAZ 2 Laptop katılım kapısı
   FAZ 2 Laptop katılım kapısı :a1, 2026-12-08, 1d
   section FAZ 3 Ortak sözleşmeler ve çekirdek
-  FAZ 3 Ortak sözleşmeler ve çekirdek :a2, after a0 a1, 1d
+  FAZ 3 Ortak sözleşmeler ve çekirdek :a2, after a0 a1, 2d
   FAZ 3 Ortak sözleşmeler ve çekirdek (2. parça) :a3, after a0 a1 a2, 1d
   section FAZ 4 Ortak beyin ve beceriler
   FAZ 4 Ortak beyin ve beceriler :a4, after a0 a1 a2 a3, 1d
