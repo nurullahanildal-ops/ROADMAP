@@ -262,7 +262,7 @@ class UygulaTesti(KasaTesti):
     def _kayit(self, no: str) -> dict[str, str]:
         return next(b for b in sorgu.oku(self.ayar)["bulgular"] if sorgu_uygula.no_esit(b, no))
 
-    def test_tasi_aday_alana_tasir_ve_kisi_karari_yazar(self) -> None:
+    def test_tasi_aday_alana_tasir_ve_sorgu_karari_yazar(self) -> None:
         self._ekle(f"- [ ] **6** {YABANCI} [id:: be-ses-6] ^be-ses-6")
         no = self._bulgu("L")
         cikti = self._cevap(no, "tasi")
@@ -272,7 +272,7 @@ class UygulaTesti(KasaTesti):
         self.assertEqual(yeni.alan.kod, "UI-AJN")
         self.assertIn(f"BE-SES-6 taşındı: {yeni.kod}", cikti)
         k = bilgi.kararlar_bul(self.ayar, self._kayit(no)["karar"])
-        self.assertEqual((k.kaynak, k.dugum.lower()), ("kisi", yeni.id))
+        self.assertEqual((k.kaynak, k.dugum.lower()), ("sorgu", yeni.id))
         self.assertNotIn("madde", self._kayit(no))
 
     def test_tasi_verilen_alana(self) -> None:
@@ -346,6 +346,43 @@ class UygulaTesti(KasaTesti):
         with self.assertRaisesRegex(YhHata, "uygulanmaz"):
             self._cevap(no, "havuz")
         self.assertIsNone(self._kayit(no).get("durum"))
+
+    def test_duzen_uygula_kaynak_sorgu_yazar(self) -> None:
+        self._ekle(SiraTesti._madde("6", kutu="-"), SiraTesti._madde("7", "[dependsOn:: be-ses-6, be-ses-2]"))
+        no = self._bulgu("M", "iptal edilmiş")
+        self._cevap(no, "sırala")
+        k = bilgi.kararlar_bul(self.ayar, self._kayit(no)["karar"])
+        self.assertEqual(k.kaynak, "sorgu")
+        self.assertNotEqual(k.kaynak, "kisi")
+
+
+class SablonSoruTesti(KasaTesti):
+    def test_sablon_soru_farkli_madde_kimligi_celis_sayilmaz(self) -> None:
+        bilgi.karar_yaz(
+            self.ayar,
+            "BE-SES-1 maddesi iptal edilmiş BE-SES-2 maddesine bağlı?",
+            "sirala: BE-SES-1: iptal edilmiş BE-SES-2 bağı silindi",
+            konu="sorgu",
+            dugum="be-ses-1",
+            kaynak="sorgu",
+        )
+        bilgi.karar_yaz(
+            self.ayar,
+            "BE-SES-1 maddesi iptal edilmiş BE-SES-3 maddesine bağlı?",
+            "sirala: BE-SES-1: iptal edilmiş BE-SES-3 bağı silindi",
+            konu="sorgu",
+            dugum="be-ses-1",
+            kaynak="sorgu",
+        )
+        s = sorgu_tara.tara(self.ayar, self.harita())
+        a_bulgular = [b for b in s["bulgular"] if b["gecis"] == "A"]
+        self.assertEqual(a_bulgular, [], a_bulgular)
+
+    def test_gercek_celis_hala_bulgu_uretir(self) -> None:
+        bilgi.karar_yaz(self.ayar, "Ses nereden?", "mikrofon", kapsam="proje", konu="ses")
+        bilgi.karar_yaz(self.ayar, "Ses nereden gelir?", "dosya", kapsam="proje", konu="ses")
+        s = sorgu_tara.tara(self.ayar, self.harita())
+        self.assertTrue(any(b["gecis"] == "A" for b in s["bulgular"]))
 
 
 class DuzenTuruTesti(KasaTesti):

@@ -137,6 +137,9 @@ def gecis_a(ayar: Ayar, h: Harita, kararlar: list[bilgi.Karar]) -> list[dict[str
                     continue
                 if x.id in y.cevap + y.soru or y.id in x.cevap + x.soru:  # biri ötekine atıf yapıyorsa yerine geçmiştir
                     continue
+                # Şablon soru: her iki kayıtta andığı madde kimlikleri farklıysa ayrı iş örneği, çelişki değil
+                if set(_MADDE_KOD.findall(x.soru + " " + x.cevap)) != set(_MADDE_KOD.findall(y.soru + " " + y.cevap)):
+                    continue
                 sonuc.append(_b("A", "YÜKSEK", f"{x.id} ile {y.id} aynı konuda ('{konu}') farklı cevap", _karar_kanit(ayar, y)))
     return sonuc
 

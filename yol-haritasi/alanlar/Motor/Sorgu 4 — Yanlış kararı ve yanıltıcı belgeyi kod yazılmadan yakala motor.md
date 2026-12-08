@@ -42,7 +42,7 @@ kod: MOT-SRG
   - sade:: Teşhis talimatındaki iki komut olduğu gibi koşulunca hata veriyor ya da bulguyu düşürüyor.
   - oncelik:: P3
   - kanit:: test 549/549 tests/ (paket listesi + suzgec, yh_soru; satır kısaltma sonrası 31/31) · dosya: motor/yolharitasi/suzgec.py, commands/yh-soru.md, tests/test_suzgec.py · ruff temiz · mypy koşulamadı: Uygulama Denetimi engeli (os error 4551)
-- [ ] **23** Sorgu taraması şablon sorularında kimliği farklı kararları çelişki saymasın; düzen kaydı kaynağı kisi olmasın [id:: mot-srg-23] ^mot-srg-23
+- [x] **23** Sorgu taraması şablon sorularında kimliği farklı kararları çelişki saymasın; düzen kaydı kaynağı kisi olmasın [id:: mot-srg-23] ^mot-srg-23
   - kabul:: K-0409/K-0411 gibi yalnız madde kimliği farklı iki kayıt A bulgusu üretmez; düzen uygula kaydı kaynak:: kisi yazmaz; test geçer
   - boyut:: S
   - efor:: sonnet-medium
@@ -51,3 +51,4 @@ kod: MOT-SRG
   - sade:: Karar tarayıcı, yalnız madde adı farklı iki otomatik kaydı yanlışlıkla çelişki sanmasın.
   - bulundu:: mot-srg-21
   - oncelik:: P3
+  - kanit:: 156 test geçti; şablon soruda madde kimliği farklı iki kayıt A bulgusu üretmiyor; düzen kaydı kaynak::sorgu yazıyor

@@ -1,7 +1,7 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %97 (1044 / 1074 yaprak) · güncellendi 2026-12-08T04:36:31+03:00
+yol-haritasi · %97 (1046 / 1074 yaprak) · güncellendi 2026-12-08T04:37:02+03:00
 
 ▶ **[[Beyin ve devir 3 — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı#^mot-bey-14a|MOT-BEY-14a]]** Skill, ajan ve küresel kural · yapılıyor
   Motor › Beyin ve devir (3. parça) › 14 › 14a
@@ -17,11 +17,6 @@ yol-haritasi · %97 (1044 / 1074 yaprak) · güncellendi 2026-12-08T04:36:31+03:
 7. [[Beyin ve devir 3 — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı#^mot-bey-15|MOT-BEY-15]] Vekil kararını çağıranlar doğru anlatsın ve uygulasın
 8. [[FAZ 7 Profesyonel kokpit 2 — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-13|EKO-KPT-13]] Dosya Merkezi: uzak dosya makine etiketiyle
 9. [[FAZ 7 Profesyonel kokpit 2 — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-14|EKO-KPT-14]] Yeni altı sekme panel yerleşiminde sekme olarak gruplansın, yükseklik yetsin
-10. [[Sorgu 4 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-23|MOT-SRG-23]] Sorgu taraması şablon sorularında kimliği farklı kararları çelişki saymasın; düzen kaydı kaynağı kisi olmasın
-
-## Kişi kararı bekliyor
-
-- [[Beyin ve devir — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı#^mot-bey-16|MOT-BEY-16]] «mot-bey» iş türünde 5 iş skill'siz bitti. Bu tür için skill üretilsin mi?
 
 ## Engelli
 
@@ -32,6 +27,5 @@ yol-haritasi · %97 (1044 / 1074 yaprak) · güncellendi 2026-12-08T04:36:31+03:
 
 - [[S-0088 yh kos teşhis (bağımlılık) MOT-KOS-119 kodu kendi]] (engel)
 - [[S-0111 yh kos teşhis (dış) Düzeltme (CI süre sınırı 30'da]] (dis)
-- [[S-0125 Skill önerisi «mot-bey» iş türü tekrarlıyor]] (skill)
 
-Biten / iptal yaprak: 1067
+Biten / iptal yaprak: 1069

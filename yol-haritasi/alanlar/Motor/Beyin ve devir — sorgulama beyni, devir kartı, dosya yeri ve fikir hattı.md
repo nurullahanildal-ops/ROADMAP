@@ -92,7 +92,7 @@ Amaç: sorgulama beyni, devir kartı, dosya yeri ve fikir hattı (§8–§10, §
   - bulundu:: [[Herkese açık sürüm 3 — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-3|YAY-HER-3]]
   - kanit:: test: tests.test_devir 8 test OK, tam takım 382 test OK; test_kendi_haritasi artık yeşil (kod değişikliği bu oturumda yok, önceki çalışma düzeltmiş)
   - sade:: Devir testinin hatalı kapanış kanıtı yüzünden kırılması giderilir.
-- [?] **16** Çözüm: Skill önerisi: «mot-bey» iş türü tekrarlıyor [id:: mot-bey-16] ^mot-bey-16
+- [x] **16** Çözüm: Skill önerisi: «mot-bey» iş türü tekrarlıyor [id:: mot-bey-16] ^mot-bey-16
   - oncelik:: P2
   - sorun:: S-0125
   - soru:: «mot-bey» iş türünde 5 iş skill'siz bitti. Bu tür için skill üretilsin mi?
@@ -100,3 +100,5 @@ Amaç: sorgulama beyni, devir kartı, dosya yeri ve fikir hattı (§8–§10, §
   - secenek:: Gerek yok, skill'siz sürsün
   - secenek:: Sonra sor
   - oneri:: Üret: skill-creator ile bu iş türü için proje skill'i kur
+  - karar:: K-0510
+  - kanit:: dosya: .claude/skills/mot-bey/SKILL.md

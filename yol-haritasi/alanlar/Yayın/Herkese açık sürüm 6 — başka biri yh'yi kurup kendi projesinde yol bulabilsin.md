@@ -24,3 +24,4 @@ kaynak: "[[00 Proje Tanıtımı]]"
   - oneri:: Evet, yap: Sorgu düzeltmesi: Paketteki tek YÜKSEK motor bulgusu yanlış…
   - karar:: K-0527
   - onay:: kişi 2026-12-08: Evet, yap: Sorgu düzeltmesi: Paketteki tek YÜKSEK motor bulgusu yanlış alarm (K-0527)
+  - oncelik:: P3
