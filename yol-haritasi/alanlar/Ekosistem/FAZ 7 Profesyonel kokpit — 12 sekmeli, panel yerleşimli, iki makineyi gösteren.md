@@ -183,3 +183,6 @@ Amaç: 12 sekmeli, panel yerleşimli, iki makineyi gösteren, dosya ve çıktıl
   - oneri:: Üret: skill-creator ile bu iş türü için proje skill'i kur
   - karar:: K-0463
   - kanit:: dosya: .claude/skills/eko-kpt/SKILL.md · test 30/30 (skill'de anılan 7 kokpit test dosyası) · ölçüm: anılan yolların tümü depoda var, CR 0; skill-creator eval koşulmadı
+- [ ] **16** Çözüm: Tam takım TEMP'te artık bıraktı: 1 öğe (21e615b3) [id:: eko-kpt-16] ^eko-kpt-16
+  - oncelik:: P0
+  - sorun:: S-0141

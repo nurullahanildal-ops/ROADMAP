@@ -44,7 +44,7 @@ kilometre: "[[FAZ 7 Profesyonel kokpit]]"
   - bulundu:: eko-kpt-7a
   - oncelik:: P3
   - kanit:: test 10/10 tests/test_dock_panel.py + test_eklenti_panel + test_altsurec_kodlama; ruff ve mypy temiz; dosya: tests/test_dock_panel.py; istek MOT-HRT-55 (b87f8fe8) ile karşılanmış: altı panel Projeler / İşler ve kararlar / Skills sekmelerinde, akış yerleşiminde içerik yüksekliğiyle, dockview yalnız Pano'da; dock.js değişmedi, test bunu sabitler; VS Code'da canlı denenmedi
-- [?] **15** Çıktı kartında katalog yolunu proje ayarına yaz [id:: eko-kpt-15] ^eko-kpt-15
+- [ ] **15** Çıktı kartında katalog yolunu proje ayarına yaz [id:: eko-kpt-15] ^eko-kpt-15
   - efor:: sonnet-medium
   - dosyalar:: .yolharitasi.toml
   - sade:: Ajan çıktıları kartlarda görünsün diye katalog dosyasının yeri proje ayarına eklenir
@@ -55,3 +55,4 @@ kilometre: "[[FAZ 7 Profesyonel kokpit]]"
   - secenek:: Maddeler böyle kalsın
   - oneri:: Bulgudaki taşıma / sıra düzeltmesi yapılsın
   - soru_makine:: ana
+  - karar:: K-0541

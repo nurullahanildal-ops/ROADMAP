@@ -7,7 +7,7 @@ Güven: orta (1023 bitti kaydı, 14 gün). Varsayım: boyut S / M / L = 1 / 2 / 
 - ~~FAZ 0 Keşif ve ana plan~~: 26 / 26 madde · bitti (sıra 1, sıralı)
 - FAZ 1 Ortak Git altyapısı: 38 / 39 madde · kalan ~1 gün (sıra 2, sıralı)
 - FAZ 2 Laptop katılım kapısı: 3 / 9 madde · kalan ~1 gün (sıra 3)
-- FAZ 7 Profesyonel kokpit: 19 / 20 madde · kalan ~1 gün (sıra 5)
+- FAZ 7 Profesyonel kokpit: 19 / 21 madde · kalan ~1 gün (sıra 5)
 - v0.1 Özel yetenek reposu: 30 / 35 madde · kalan ~1 gün (sıra 7)
 - v1.0 Açık sürüm: 3 / 4 madde · kalan ~1 gün (sıra 8)
 
@@ -30,18 +30,19 @@ gantt
   section FAZ 6 C diski ve fiziksel düzen
   FAZ 6 C diski ve fiziksel düzen :a6, after a0 a1 a2 a3, 1d
   section FAZ 7 Profesyonel kokpit
-  FAZ 7 Profesyonel kokpit (2. parça) :a7, 2026-12-08, 1d
+  FAZ 7 Profesyonel kokpit :a7, 2026-12-08, 1d
+  FAZ 7 Profesyonel kokpit (2. parça) :a8, 2026-12-08, 1d
   section FAZ 8 VAREZ tam entegrasyon
-  FAZ 8 VAREZ tam entegrasyon :a8, after a0 a1 a2 a3, 1d
+  FAZ 8 VAREZ tam entegrasyon :a9, after a0 a1 a2 a3, 1d
   section FAZ 9 Ortak doğrulama ve teslim
-  FAZ 9 Ortak doğrulama ve teslim :a9, after a0 a1 a2 a3 a4 a5 a6 a7 a8, 1d
+  FAZ 9 Ortak doğrulama ve teslim :a10, after a0 a1 a2 a3 a4 a5 a6 a7 a8 a9, 1d
   section v0.1 Özel yetenek reposu
-  Herkese açık sürüm (5. parça) :a10, 2026-12-08, 1d
-  Herkese açık sürüm (6. parça) :a11, 2026-12-08, 1d
+  Herkese açık sürüm (5. parça) :a11, 2026-12-08, 1d
+  Herkese açık sürüm (6. parça) :a12, 2026-12-08, 1d
   section v1.0 Açık sürüm
-  Herkese açık sürüm :a12, 2026-12-08, 1d
+  Herkese açık sürüm :a13, 2026-12-08, 1d
   section Kilometre taşı yok
-  Beyin ve devir (3. parça) :a13, after a1, 1d
-  Ekip kipi — her makine GitHub klonundan bağımsız geliştirici :a14, after a1, 1d
-  Plan yürütücü (23. parça) :a15, 2026-12-08, 1d
+  Beyin ve devir (3. parça) :a14, after a1, 1d
+  Ekip kipi — her makine GitHub klonundan bağımsız geliştirici :a15, after a1, 1d
+  Plan yürütücü (23. parça) :a16, 2026-12-08, 1d
 ```
