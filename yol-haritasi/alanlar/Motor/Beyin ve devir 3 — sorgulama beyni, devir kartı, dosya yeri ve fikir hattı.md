@@ -58,12 +58,13 @@ kod: MOT-BEY
 - [ ] **14** Claude tarafı ve görünürlük [id:: mot-bey-14] [dependsOn:: mot-bey-12] ^mot-bey-14
   - kaynak:: [[F-0084 Vekil sorular kişi yerine cevaplanır]]
   - efor:: sonnet-medium
-  - [/] **14a** Skill, ajan ve küresel kural [id:: mot-bey-14a] ^mot-bey-14a
+  - [x] **14a** Skill, ajan ve küresel kural [id:: mot-bey-14a] ^mot-bey-14a
     - kaynak:: [[F-0084 Vekil sorular kişi yerine cevaplanır]]
     - dosyalar:: skills/, commands/, agents/
     - efor:: sonnet-medium
     - oncelik:: P3
     - bulunan:: 0/2
+    - kanit:: test 426/426 · dosya: tests/test_vekil_skill.py · ruff temiz
   - [ ] **14b** Senin yerine verdiğim kararlar [id:: mot-bey-14b] [dependsOn:: mot-bey-14a] ^mot-bey-14b
     - kaynak:: [[F-0084 Vekil sorular kişi yerine cevaplanır]]
     - dosyalar:: motor/yolharitasi/devir.py, motor/yolharitasi/yapilanlar.py, tests/test_devir.py
@@ -87,9 +88,11 @@ kod: MOT-BEY
   - secenek:: Maddeler böyle kalsın
   - oneri:: Bulgudaki taşıma / sıra düzeltmesi yapılsın
   - karar:: K-0525
+  - oncelik:: P3
 - [ ] **18** Vekil kuralı küresel CLAUDE.md ve yh-isci ajanına da yazılsın [id:: mot-bey-18] ^mot-bey-18
   - efor:: sonnet-medium
   - dosyalar:: .claude/agents/yh-isci.md,~/.claude/CLAUDE.md
   - sade:: Gereksiz soru sormama kuralı yol haritası kullanmayan projelerde de geçerli olsun.
   - kuyruk:: sonra
   - bulundu:: mot-bey-14a
+  - oncelik:: P3
