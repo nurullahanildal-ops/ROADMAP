@@ -96,6 +96,17 @@ class GuncelleTesti(unittest.TestCase):
         self.assertFalse((self.depo / "yeni.txt").exists())
         self.assertEqual((self.depo / "kur_kullanici.py").read_text(encoding="utf-8"), "# yerel\n")
 
+    def test_not_klasoru_degisikligi_durdurmaz(self) -> None:
+        """MOT-HRT-55: yh'nin ürettiği görünüm (SIMDI.md) ya da koşunun not düzenlemesi çekmeyi durdurmaz; yerel hâl kalır."""
+        _commit(self.uzak, "yol-haritasi/SIMDI.md", "uzak\n")
+        subprocess.run(["git", "-C", str(self.depo), "pull", "-q"], check=True, capture_output=True)
+        _commit(self.uzak, "yeni.txt", "a")
+        (self.depo / "yol-haritasi" / "SIMDI.md").write_text("yerel\n", encoding="utf-8")
+        adimlar = self._guncelle()
+        self.assertEqual(adimlar[0]["durum"], "tamam", adimlar)
+        self.assertTrue((self.depo / "yeni.txt").is_file())
+        self.assertEqual((self.depo / "yol-haritasi" / "SIMDI.md").read_text(encoding="utf-8"), "yerel\n")
+
     def test_ayrik_dal_durur(self) -> None:
         _commit(self.uzak, "uzak.txt", "a")
         _commit(self.depo, "yerel.txt", "b")

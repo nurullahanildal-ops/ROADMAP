@@ -353,7 +353,14 @@ body.ilk .pano>.panel:nth-child(2){animation-delay:.03s}body.ilk .pano>.panel:nt
   // saklar (pencere kapanınca da kalır); tarayıcıda localStorage. Dar ekranda (<900px) paneller tam genişlik.
   var duzenGeldi = false;
   if (!vs) { try { var yd = JSON.parse(localStorage.getItem("yh.duzen") || "null"); if (yd) ds.duzen = yd; } catch (x) { /* depolama yok */ } }
-  function duzen() { var d = ds.duzen || (ds.duzen = {}); d.sira = d.sira || []; d.boyut = d.boyut || {}; d.gizli = d.gizli || {}; return d; }
+  // MOT-HRT-55: sekmeler öncesi düzen kaydı (bütün paneller tek sayfada) bir kez sıfırlanır: Pano ve sekmeler
+  // yeni varsayılan sıra / genişlikle açılır; sonra kişinin sürükleme, boyut ve gizlemesi yine saklanır.
+  var DUZEN_SURUM = 2;
+  function duzen() {
+    var d = ds.duzen || (ds.duzen = {});
+    if (d.surum !== DUZEN_SURUM) { d.sira = []; d.boyut = {}; d.gizli = {}; delete d.dock; d.surum = DUZEN_SURUM; }
+    d.sira = d.sira || []; d.boyut = d.boyut || {}; d.gizli = d.gizli || {}; return d;
+  }
   function duzenKaydet() {
     sakla();
     if (vs) vs.postMessage({ duzen: ds.duzen });

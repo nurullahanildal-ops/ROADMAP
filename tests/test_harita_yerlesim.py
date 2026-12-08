@@ -116,6 +116,13 @@ class Yerlesim(unittest.TestCase):
         if 'data-sekme="araclar"' not in r["araclar"]:  # Araçlar paneli verisi yoksa sekme de yok, Pano açılır
             self.assertIn('data-sekme-govde="pano" id="panoSekme">', r["araclar"])
 
+    def test_eski_duzen_kaydi_bir_kez_sifirlanir(self) -> None:
+        """MOT-HRT-55: sekmeler öncesi kayıt (surum yok) sıra / boyut / gizli / dock taşımaz; yeni kayıt surum 2 ile kalır."""
+        s = (KOK / "harita" / "harita.html").read_text(encoding="utf-8")
+        self.assertIn("var DUZEN_SURUM = 2;", s)
+        sifir = "if (d.surum !== DUZEN_SURUM) { d.sira = []; d.boyut = {}; d.gizli = {}; delete d.dock; d.surum = DUZEN_SURUM; }"
+        self.assertIn(sifir, s)
+
     def test_16a_tek_sayfa_bolgeleri(self) -> None:
         """Bölgelerin sırası korunur; MOT-HRT-55'dan beri İlerleme / Gece "Genel bakış" sekmesinde, Pano'dan sonra."""
         h = self.html()

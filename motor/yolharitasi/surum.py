@@ -275,16 +275,31 @@ def _adim(ad: str, durum: str, ayrinti: str) -> dict[str, str]:
     return {"ad": ad, "durum": durum, "ayrinti": ayrinti}
 
 
+# yh'nin kendi not klasörü: üretilmiş görünümler (Roadmap.md, SIMDI.md, Bitiş.md) ve koşunun not düzenlemeleri.
+# Buradaki değişiklik çekmeyi durdurmaz; gelen commit aynı dosyaya dokunursa `git pull` kendisi reddeder (MOT-HRT-55).
+NOT_DIZINI = "yol-haritasi/"
+
+
+def _kod_kirli(porcelain: str) -> list[str]:
+    """`git status --porcelain` satırlarından not klasörü dışındakiler (kod, ayar, test)."""
+    kirli = []
+    for s in porcelain.splitlines():
+        yol = (s.split(None, 1) + [""])[1].strip('"')  # " M yol" ya da baştaki boşluğu kırpılmış "M yol"
+        if s.strip() and not yol.startswith(NOT_DIZINI):
+            kirli.append(s)
+    return kirli
+
+
 def _cek(depo: Path) -> dict[str, str]:
-    """`git pull --ff-only`; izlenen dosyada yerel değişiklik ya da ayrık dal varsa durur."""
+    """`git pull --ff-only`; izlenen kod dosyasında yerel değişiklik ya da ayrık dal varsa durur."""
     git = shutil.which("git")
     if git is None or not (_git(depo, "rev-parse", "--git-dir") or "").strip():
         return _adim("depo", "durdu", "git deposu değil")
     kirli = _git(depo, "status", "--porcelain", "--untracked-files=no")
     if kirli is None:
         return _adim("depo", "durdu", "git status okunamadı")
-    if kirli.strip():
-        n = len(kirli.strip().splitlines())
+    if _kod_kirli(kirli):
+        n = len(_kod_kirli(kirli))
         return _adim("depo", "durdu", f"yerel değişiklik var ({n} dosya): önce commit et ya da geri al")
     once = (_git(depo, "rev-parse", "--short", "HEAD") or "").strip()
     kod, cikti = _kos([git, "-C", str(depo), "pull", "--ff-only"], depo)
