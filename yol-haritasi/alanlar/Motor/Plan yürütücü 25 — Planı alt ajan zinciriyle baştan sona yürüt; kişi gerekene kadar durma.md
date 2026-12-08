@@ -67,9 +67,10 @@ kod: MOT-KOS
   - soru_makine:: ana
   - karar:: K-0561
   - bulunan:: 0/1
-- [ ] **133** İstek I-0022: soru MOT-KOS-119e için öneri seçeneklerini zenginleştir (cevabı kişi verir) [id:: mot-kos-133] ^mot-kos-133
+- [x] **133** İstek I-0022: soru MOT-KOS-119e için öneri seçeneklerini zenginleştir (cevabı kişi verir) [id:: mot-kos-133] ^mot-kos-133
   - oncelik:: P0
   - kaynak:: istek I-0022
   - sade:: Soru için Claude öneri hazırlar, karar kişide kalır.
   - efor:: sonnet-medium
   - bulundu:: mot-kos-119e
+  - kanit:: kişi: K-0561 · 5ff9318c · soru MOT-KOS-119e kişi tarafından cevaplandı (panelden, 2026-12-08), sıra düzeltmesi uygulandı; zenginleştirilecek açık soru kalmadı
