@@ -82,14 +82,15 @@ Amaç: Laptop ortak depo ve görev ağacına bağlanır; kapı geçmeden paralel
     - karar:: K-0559
     - oturum:: elle
     - kanit:: gerçek iki makine: yh eko kapi laptop GEÇTİ 9/9 (2026-12-08 23:25; 5. madde: origin/main ve görev ağacı iki makinede aynı) · dosya: yol-haritasi/rapor/eko-kapi-laptop.md · sınama ref'leri silindi
-- [ ] **4** Paralel başlangıç [id:: eko-ktl-4] [dependsOn:: eko-ktl-3] ^eko-ktl-4
+- [x] **4** Paralel başlangıç [id:: eko-ktl-4] [dependsOn:: eko-ktl-3] ^eko-ktl-4
   - kaynak:: [[F-0074 FAZ 2 Laptop katılım kapısı ikinci bilgisayar aynı depoya ve aynı]]
   - efor:: sonnet-medium
-  - [ ] **4a** Paralel devir kartı [id:: eko-ktl-4a] ^eko-ktl-4a
+  - [x] **4a** Paralel devir kartı [id:: eko-ktl-4a] ^eko-ktl-4a
     - kaynak:: [[F-0074 FAZ 2 Laptop katılım kapısı ikinci bilgisayar aynı depoya ve aynı]]
     - dosyalar:: yol-haritasi/rapor/
     - efor:: sonnet-medium
     - oncelik:: P1
+    - kanit:: dosya: yol-haritasi/rapor/paralel-devir-karti.md · kapı GEÇTİ 9/9 (rapor/eko-kapi-laptop.md) üstüne iki makine çalışma düzeni; LF, CR 0; kod değişmedi, test gerekmez; kart laptopta/masaüstünde elle uygulanmadı
 - [x] **5** Ortak depoyu Gitea'da aç ve aktar (varez/yol-haritasi) [id:: eko-ktl-5] ^eko-ktl-5
   - kabul:: git ls-remote git@gitea:varez/yol-haritasi.git main laptoptan ve masaüstünden satır döndürür
   - efor:: sonnet-medium
