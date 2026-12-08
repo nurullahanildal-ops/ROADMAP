@@ -3,9 +3,10 @@ tur: sorun
 id: S-0111
 madde: mot-vrm-21e
 sorun_turu: dis
-durum: acik
+durum: kapali
 tarih: 2026-12-07
 sinif: dis
+kapanis: 2026-12-08
 ---
 # S-0111 yh kos teşhis (dış): Düzeltme (CI süre sınırı 30'dan 60 dakikaya çıktı, 3 test onarıldı) yalnız bu bilgisayarda duruyor;
 

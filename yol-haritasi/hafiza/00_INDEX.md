@@ -117,3 +117,4 @@
 - [[Üye sürücü kendi yarım işini kirli ağaç sayıp duruyor]] — İşçi zaman aşımı sonrası 'motor kodu değişti' yeniden başlatması, ardından 'DUR 
 - [[Tam takım süreç sayısı çekirdeğe göre]] — Tam takım 400-520 sn, koşu her turda bekliyor
 - [[Tekrar eden ret kanıttaki dosya oto commit'e girmiyor ; madd]] — 3 kez: kanıttaki dosya oto commit'e girmiyor: ; maddeye ekle (yh ayarla dosyalar
+- [[Dış sorun düzeltmesi bir makinede kalınca kanıt CI koşusu hi]] — Teşhis 'dış' sorunu açık kalır: düzeltme hazır ama yeni CI koşusu ve run linki y
