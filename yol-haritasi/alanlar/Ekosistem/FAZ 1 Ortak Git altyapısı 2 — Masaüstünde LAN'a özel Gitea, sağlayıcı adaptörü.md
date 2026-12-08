@@ -6,7 +6,7 @@ kilometre: "[[FAZ 1 Ortak Git altyapısı]]"
 ---
 # FAZ 1 Ortak Git altyapısı (2. parça)
 
-- [ ] **10** Gitea Actions runner: CI yerelde koşsun [id:: eko-git-10] [dependsOn:: eko-git-4d] ^eko-git-10
+- [x] **10** Gitea Actions runner: CI yerelde koşsun [id:: eko-git-10] [dependsOn:: eko-git-4d] ^eko-git-10
   - kabul:: Masaüstünde act_runner kurulu (kişi onayıyla); ROADMAP Gitea deposunda .gitea/workflows CI unittest+ruff+mypy koşar, yeşil run kanıtı; GitHub Actions dakika kotasına bağlılık kalmaz (depo yeniden özel olursa da CI sürer). Neden: 2026-12-06 GitHub Actions 2000 dk kotası doldu, depo açık yapıldı (K kaydı)
   - efor:: sonnet-medium
   - oncelik:: P2
@@ -22,6 +22,7 @@ kilometre: "[[FAZ 1 Ortak Git altyapısı]]"
   - onay:: kişi 2026-12-07: Evet, yap: Masaüstünde act_runner kurulu (kişi onayıyla) (panelden, 2026-12-07) (K-0347)
   - bulunan:: 1/1
   - makine:: ana
+  - kanit:: Gitea Actions yeşil run: commit 7cba352b, 'CI / windows · Python 3.12' success, Successful in 21m50s (2026-12-09 02:48, unittest + çalışma ağacı + ruff + mypy). act_runner 0.2.11 kişi onayıyla (K-0347; 2026-12-09 'sen dene') yöneticisiz kuruldu: %LOCALAPPDATA%\act_runner, SHA256 resmi .sha256 ile doğrulandı, 'masaustu' adıyla windows:host etiketli. Düzeltmeler: checkout@v4 (node24 yok, bd0dd020), push yerine 2 saatte bir zamanlanmış koşu (Gitea 1.22 push'ta süren koşuyu iptal ediyor, 0a89b40f), başlatıcı araclar/gitea/runner.ps1 (67ba0f86); test_gitea_ci 5/5. Kalıcı başlatma (oturum açılışı) kişinin elinde
 - [x] **12** Gitea PR işlemleri sağlayıcı adaptörüne taşınır [id:: eko-git-12] ^eko-git-12
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/saglayici.py,motor/yolharitasi/ekip_kos.py,tests/test_saglayici.py
