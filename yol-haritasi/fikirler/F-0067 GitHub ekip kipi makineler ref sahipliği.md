@@ -8,7 +8,8 @@ merdiven: 2
 boyut: L
 dogrulandi: evet
 maddeler: mot-ekp-1, mot-ekp-1a, mot-ekp-1b, mot-ekp-2, mot-ekp-2a, mot-ekp-2b, mot-ekp-3, mot-ekp-3a, mot-ekp-3b, mot-ekp-4, mot-ekp-4a, mot-ekp-5, mot-ekp-5a, mot-ekp-5b, mot-ekp-6, mot-ekp-6a, mot-ekp-6b
-ilerleme: 15/17
+ilerleme: 17/17
+uygulandi: 2026-12-08
 ---
 # F-0067 GitHub ekip kipi: makineler ref sahipliği, iş dalı ve PR ile çakışmasız çalışır; ssh uzak yuva silinir
 
