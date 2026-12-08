@@ -505,7 +505,7 @@ def kos_adimi(ayar: Ayar, kayit: dict[str, Any]) -> dict[str, Any]:
         and not kos.dur_isareti(ayar).exists()
         and not kos.limit_doldu(ayar, time.time())
     ):
-        devir = kos.devret(ayar, kip="kos", canli=kos.yasiyor)
+        devir = kos.devret(ayar, kip="gece", canli=kos.yasiyor)  # kişi yazınca durmasın
         kayit["devir_izi"] = iz
         yaz(ayar, kayit)
         olay.yaz(ayar.durum_dizini, "fikir_surucu", kimlik=kayit["kimlik"], adim="kos", devir=devir.splitlines()[0][:120])

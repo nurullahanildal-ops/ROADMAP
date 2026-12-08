@@ -671,9 +671,11 @@ function uzakKomutu(kok, c) {
   return ["-3.12", "-m", "yolharitasi", "--kok", kok, "kos", "uzak", ...(mk ? ["--makine", mk] : []), "--json"];
 }
 
-// Canlı bantta Koşuyu başlat: `/yh-kos` ile aynı (`yh kos devret --kip kos`); sürücü varsa "ZATEN SÜRÜYOR" döner.
+// Canlı bantta Koşuyu başlat: `/yh-kos` ile aynı (`yh kos devret --kip gece`); sürücü varsa "ZATEN SÜRÜYOR" döner.
+// Gece kipi: kişi bir sohbete yazınca koşu durmaz; yalnız Durdur (`kos dur --kisi`) durdurur (2026-12-08: kos kipi
+// açılan sürücüler her istemde duruyordu, 29 duruşun 22'si buydu).
 function kosBaslatKomutu(kok) {
-  return ["-3.12", "-m", "yolharitasi", "--kok", kok, "kos", "devret", "--kip", "kos"];
+  return ["-3.12", "-m", "yolharitasi", "--kok", kok, "kos", "devret", "--kip", "gece"];
 }
 
 // Kokpit düğmeleri (MOT-HRT-13h): Sürdür ve İncele terminalde açılır. Sürdür komutu yazılır ama kişi Enter'a basar;

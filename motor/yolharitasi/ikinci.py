@@ -104,7 +104,8 @@ def kosa_ver(
     """Kokpit "Ajan başlat" (`yh ikinci KOD --kos`): madde `/yh-kos` gibi canlı koşuda yürür, terminal yok.
 
     Denetim `denetle` ile aynı (red: 1, onaysız UYARI: 2). Sonra madde sıranın en önüne girer (`ajan_baslat` olayı;
-    `sira.one_alinanlar`), kişinin bu tıkı eski dur isteğini kaldırır ve sürücü yoksa `kos devret --kip kos` başlar;
+    `sira.one_alinanlar`), kişinin bu tıkı eski dur isteğini kaldırır ve sürücü yoksa `kos devret --kip gece` başlar
+    (kişi sohbete yazınca durmaz);
     sürücü zaten sürüyorsa madde ilk boş yuvada / eldeki madde bitince alınır."""
     import contextlib
 
@@ -124,7 +125,7 @@ def kosa_ver(
     olay.yaz(ayar.durum_dizini, "ajan_baslat", madde=m.id, kaynak="panel")
     with contextlib.suppress(OSError):
         kos.dur_isareti(ayar).unlink()  # kişi panelden başlattı: sohbetten kalan dur isteği bu koşuyu durdurmasın
-    sonuc = (devret or kos.devret)(ayar, kip="kos")
+    sonuc = (devret or kos.devret)(ayar, kip="gece")
     suruyordu = sonuc.startswith("ZATEN SÜRÜYOR")
     ilk = hazir[0].kod
     yarim = [x.kod for x in sahiplik.yapilanlar(Harita.yukle(ayar)) if x.id not in {y.id for y in hazir}]

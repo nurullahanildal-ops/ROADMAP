@@ -161,7 +161,7 @@ class EklentiProje(unittest.TestCase):
 
     def test_kos_onayli(self) -> None:
         r = self.tikla({"komut": "projekos", "ad": "M"})
-        self.assertEqual(r["kosu"], [[r["m"], ["-3.12", "-m", "yolharitasi", "--kok", r["m"], "kos", "devret", "--kip", "kos"]]])
+        self.assertEqual(r["kosu"], [[r["m"], ["-3.12", "-m", "yolharitasi", "--kok", r["m"], "kos", "devret", "--kip", "gece"]]])
         self.assertEqual(len(r["soru"]), 1)
 
     def test_kos_onaysiz_baslamaz(self) -> None:

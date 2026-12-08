@@ -214,7 +214,7 @@ console.log(JSON.stringify({term,cagri,uzun:ext.UZUN_SURE,post:post.filter(p=>p.
         self.assertEqual(o[2], {"yol": "C:/x/planlar/MOT-PRJ-7-a.md", "yeni": False})
         self.assertEqual(o[3]["yeni"], True)
         self.assertIsNone(o[4])
-        self.assertEqual(o[5][-4:], ["kos", "devret", "--kip", "kos"])
+        self.assertEqual(o[5][-4:], ["kos", "devret", "--kip", "gece"])
 
     def test_sayfa_dugme_ve_sonuc_baglantisi(self) -> None:
         h = (KOK / "harita" / "harita.html").read_text(encoding="utf-8")
@@ -243,7 +243,7 @@ class KosaVerTesti(KasaTesti):
         cagri: list[str] = []
         cikis, yazi, r = ikinci.kosa_ver(self.ayar, "UI-AJN-2b", devret=self._devret(cagri))
         self.assertEqual(cikis, 0, yazi)
-        self.assertEqual(cagri, ["kos"])
+        self.assertEqual(cagri, ["gece"])
         self.assertEqual(r["surucu"], "basladi")
         self.assertIn("Koşu başladı", yazi)
         self.assertEqual(sirala(self.harita(), True)[0].id, "ui-ajn-2b", "panelden başlatılan en önde")
@@ -272,7 +272,7 @@ class KosaVerTesti(KasaTesti):
         self.assertEqual(ikinci.kosa_ver(self.ayar, yeni, devret=self._devret(cagri))[0], 2)
         self.assertEqual(cagri, [])
         self.assertEqual(ikinci.kosa_ver(self.ayar, yeni, onay=True, devret=self._devret(cagri))[0], 0)
-        self.assertEqual(cagri, ["kos"])
+        self.assertEqual(cagri, ["gece"])
 
     def test_kisi_kapisindaki_is_red(self) -> None:
         cikis, yazi, _ = ikinci.kosa_ver(self.ayar, "guv-ony-1", devret=self._devret([]))

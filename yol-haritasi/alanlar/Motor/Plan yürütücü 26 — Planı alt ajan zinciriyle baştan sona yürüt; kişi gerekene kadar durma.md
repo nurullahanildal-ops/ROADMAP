@@ -27,7 +27,7 @@ kod: MOT-KOS
   - oncelik:: P0
   - kaynak:: 2026-12-08 kişi isteği: iki bilgisayarda koşu basit şeyler için durmadan sonuna kadar gitsin
   - sade:: Koşu basit sebeplerle durmasın, iki bilgisayar da boş kalmasın
-  - [?] **131a** Panel, Ajan başlat ve fikir yürütücü sürücüyü gece kipinde açar [id:: mot-kos-131a] ^mot-kos-131a
+  - [x] **131a** Panel, Ajan başlat ve fikir yürütücü sürücüyü gece kipinde açar [id:: mot-kos-131a] ^mot-kos-131a
     - kabul:: 29 'dur isteği (kişi döndü)' duruşunun 22'si kos kipinde açılan sürücülerdendi; kosBaslatKomutu, ikinci.kosa_ver, surucu.kos_adimi --kip gece verir
     - efor:: opus-high
     - oncelik:: P0
@@ -39,6 +39,8 @@ kod: MOT-KOS
     - secenek:: Maddeler böyle kalsın
     - oneri:: Bulgudaki taşıma / sıra düzeltmesi yapılsın
     - soru_makine:: ana
+    - karar:: K-0547
+    - kanit:: test 63/63 tests.test_ikinci_dugme tests.test_eklenti_proje tests.test_surucu_3b tests.test_surucu_canli_146 tests.test_surucu_1a tests.test_kanca · tam takım 3703 OK (18 atlanan) · ruff/mypy temiz
   - [x] **131b** ekip dinle turu bekçilik yapar: ölü ya da limitte duran gece koşusu dirilir [id:: mot-kos-131b] ^mot-kos-131b
     - kabul:: Ayrı yh-kos-bekci görevi 2026-11-28'den beri ölü, laptopta hiç yoktu; dinle sürücü yoksa kos.bekci çağırır ([kos] bekci = false kapatır), kişinin durdurduğu koşuyu başlatmaz
     - efor:: opus-high
@@ -47,7 +49,7 @@ kod: MOT-KOS
     - kaynak:: 2026-12-08 duruş analizi (olaylar.jsonl, iki makine)
     - sade:: Koşu çökerse ya da limitte durursa iki bilgisayarda da kendiliğinden yeniden başlasın
     - kanit:: test 22/22 tests.test_ekip_uzak (bekçi çağrılır / canlıyken çağrılmaz / ayar kapalı / dur isteğinde başlatmaz) · tam takım 3703 OK · ruff/mypy temiz
-  - [?] **131c** Başka oturumun işçi dosyasına dokunmayan ileri commit'i git ihlali sayılmaz [id:: mot-kos-131c] ^mot-kos-131c
+  - [ ] **131c** Başka oturumun işçi dosyasına dokunmayan ileri commit'i git ihlali sayılmaz [id:: mot-kos-131c] ^mot-kos-131c
     - kabul:: 3 günde 3 'DUR git ihlali' (ders, skill commit'i); yalnız commit/birleşim, eski HEAD ata, değişen yol işçi yazı kaydında ya da dosyalar:: içinde değilse ihlal değil; reset/stash/işçi commit'i yine durdurur
     - efor:: opus-high
     - oncelik:: P0
@@ -59,7 +61,8 @@ kod: MOT-KOS
     - secenek:: Maddeler böyle kalsın
     - oneri:: Bulgudaki taşıma / sıra düzeltmesi yapılsın
     - soru_makine:: ana
-  - [?] **131d** Kapı sorusunu ekipte yalnız ana yazar; aynı soru iki numarayla birleşmeyi kırmaz [id:: mot-kos-131d] ^mot-kos-131d
+    - karar:: K-0549
+  - [ ] **131d** Kapı sorusunu ekipte yalnız ana yazar; aynı soru iki numarayla birleşmeyi kırmaz [id:: mot-kos-131d] ^mot-kos-131d
     - kabul:: MOT-BEY-17/18 laptop dalları: iki makine aynı maddeye S-0130/S-0131 ile aynı soruyu yazdı, yh-not sürücüsü çakıştı; askiya_al üyede boş döner, birim_birlestir numarasız eşit birimde bizimkini alır
     - efor:: opus-high
     - oncelik:: P0
@@ -71,3 +74,4 @@ kod: MOT-KOS
     - secenek:: Maddeler böyle kalsın
     - oneri:: Bulgudaki taşıma / sıra düzeltmesi yapılsın
     - soru_makine:: ana
+    - karar:: K-0551

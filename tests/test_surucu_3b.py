@@ -50,7 +50,7 @@ class KosuDevriTesti(KasaTesti):
         self.assertIn("DEVREDİLDİ", c["kos"]["devir"])
         self.assertEqual([m["kod"] for m in c["kos"]["maddeler"]], self.kodlar)
         self.assertEqual((c["kos"]["biten"], c["kos"]["toplam"]), (0, 2))
-        self.assertEqual(self.komutlar[0][self.komutlar[0].index("--kip") + 1], "kos")
+        self.assertEqual(self.komutlar[0][self.komutlar[0].index("--kip") + 1], "gece")
         c = self.surdur()
         self.assertEqual((c["bekliyor"], c["kos"]["devir"]), ("kos", ""))
         self.assertEqual(len(self.komutlar), 1)
