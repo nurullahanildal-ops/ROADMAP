@@ -1,7 +1,7 @@
 # Bitiş
 
-Bugünden son kilometre taşına kalan alanlar. Olası ~4 hafta (en iyi ~3 hafta, kötü ~6 hafta).
-Güven: orta (3 bitti kaydı, 14 gün). Varsayım: boyut S / M / L = 1 / 2 / 4 oturum.
+Bugünden son kilometre taşına kalan alanlar. Olası ~3 hafta (en iyi ~2 hafta, kötü ~5 hafta).
+Güven: orta (4 bitti kaydı, 14 gün). Varsayım: boyut S / M / L = 1 / 2 / 4 oturum.
 
 **Kilometre taşları:**
 - ~~FAZ 0 Keşif ve ana plan~~: 30 / 30 madde · bitti (sıra 1, sıralı)
@@ -21,20 +21,20 @@ gantt
   section FAZ 2 Laptop katılım kapısı
   FAZ 2 Laptop katılım kapısı :a1, 2026-12-08, 2d
   section FAZ 3 Ortak sözleşmeler ve çekirdek
-  FAZ 3 Ortak sözleşmeler ve çekirdek :a2, after a0 a1, 6d
-  FAZ 3 Ortak sözleşmeler ve çekirdek (2. parça) :a3, after a0 a1 a2, 2d
+  FAZ 3 Ortak sözleşmeler ve çekirdek :a2, after a0 a1, 4d
+  FAZ 3 Ortak sözleşmeler ve çekirdek (2. parça) :a3, after a0 a1 a2, 1d
   section FAZ 4 Ortak beyin ve beceriler
-  FAZ 4 Ortak beyin ve beceriler :a4, after a0 a1 a2 a3, 3d
+  FAZ 4 Ortak beyin ve beceriler :a4, after a0 a1 a2 a3, 2d
   section FAZ 5 Bilgi indeksi ve token
-  FAZ 5 Bilgi indeksi ve token :a5, after a0 a1 a2 a3, 4d
+  FAZ 5 Bilgi indeksi ve token :a5, after a0 a1 a2 a3, 3d
   section FAZ 6 C diski ve fiziksel düzen
-  FAZ 6 C diski ve fiziksel düzen :a6, after a0 a1 a2 a3, 4d
+  FAZ 6 C diski ve fiziksel düzen :a6, after a0 a1 a2 a3, 3d
   section FAZ 8 VAREZ tam entegrasyon
-  FAZ 8 VAREZ tam entegrasyon :a7, after a0 a1 a2 a3, 3d
+  FAZ 8 VAREZ tam entegrasyon :a7, after a0 a1 a2 a3, 2d
   section FAZ 9 Ortak doğrulama ve teslim
-  FAZ 9 Ortak doğrulama ve teslim :a8, after a0 a1 a2 a3 a4 a5 a6 a7, 3d
+  FAZ 9 Ortak doğrulama ve teslim :a8, after a0 a1 a2 a3 a4 a5 a6 a7, 2d
   section v0.1 Özel yetenek reposu
-  Herkese açık sürüm (5. parça) :a9, 2026-12-08, 2d
+  Herkese açık sürüm (5. parça) :a9, 2026-12-08, 1d
   Herkese açık sürüm (6. parça) :a10, 2026-12-08, 1d
   section v1.0 Açık sürüm
   Herkese açık sürüm :a11, 2026-12-08, 1d

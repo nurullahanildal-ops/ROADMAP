@@ -63,7 +63,7 @@ kod: MOT-KOS
     - soru_makine:: ana
     - karar:: K-0549
     - kanit:: test 40/40 tests.test_koruma tests.test_is_birlestir_71a (yan commit geçer, işçi commit'i ve geri reset ihlal) · tam takım 3703 OK · ruff/mypy temiz
-  - [ ] **131d** Kapı sorusunu ekipte yalnız ana yazar; aynı soru iki numarayla birleşmeyi kırmaz [id:: mot-kos-131d] ^mot-kos-131d
+  - [x] **131d** Kapı sorusunu ekipte yalnız ana yazar; aynı soru iki numarayla birleşmeyi kırmaz [id:: mot-kos-131d] ^mot-kos-131d
     - kabul:: MOT-BEY-17/18 laptop dalları: iki makine aynı maddeye S-0130/S-0131 ile aynı soruyu yazdı, yh-not sürücüsü çakıştı; askiya_al üyede boş döner, birim_birlestir numarasız eşit birimde bizimkini alır
     - efor:: opus-high
     - oncelik:: P0
@@ -76,3 +76,4 @@ kod: MOT-KOS
     - oneri:: Bulgudaki taşıma / sıra düzeltmesi yapılsın
     - soru_makine:: ana
     - karar:: K-0551
+    - kanit:: test 260/260 tests.test_suzgec tests.test_ekip_durum tests.test_kos tests.test_dis_eylem_1a tests.test_harita_cevap_akisi · tam takım 3703 OK · ruff/mypy temiz

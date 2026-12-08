@@ -150,6 +150,17 @@ class SuzgecTesti(KasaTesti):
         self.assertIsNone(kapi(self.harita(), m, otomatik=True))
         self.assertEqual(kos.askiya_al(self.ayar), [], "yeniden sorulmaz")
 
+    def test_ekip_uyesi_kapi_sorusu_yazmaz(self) -> None:
+        """2026-12-08: iki makine aynı soruyu ayrı numarayla yazıyordu; soruyu yalnız ana makine yazar."""
+        from yolharitasi import ekip_kos, kos
+
+        yeniden.ayarla(self.ayar, "be-ses-2", "kisi", "el", "test")
+        with mock.patch.object(ekip_kos, "rol", return_value="uye"):
+            self.assertEqual(kos.askiya_al(self.ayar), [])
+        self.assertEqual(self.harita().madde("be-ses-2").kutu, " ")
+        with mock.patch.object(ekip_kos, "rol", return_value="ana"):
+            self.assertIn("BE-SES-2", kos.askiya_al(self.ayar))
+
     def test_kapi_sorusu_ret_kapiyi_acmaz(self) -> None:
         from yolharitasi import kos
 

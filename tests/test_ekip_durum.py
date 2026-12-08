@@ -190,6 +190,16 @@ class SurucuBirimTesti(unittest.TestCase):
             True,
         ))
 
+    def test_ayni_soru_iki_numarayla_tek_soru(self) -> None:
+        """2026-12-08 (MOT-BEY-18): iki makine aynı kapı sorusunu S-0130 / S-0131 diye yazdı, laptop dalı birleşmedi."""
+        ata = "# A\n- [ ] **1** bir ^a-1\n  - efor:: s\n"
+        ek = "  - soru:: onay?\n  - secenek:: evet\n  - sorun:: S-{s}\n  - karar:: K-{k}\n"
+        biz = ata + ek.format(s="0131", k="0531")
+        onlar = ata + ek.format(s="0130", k="0530")
+        self.assertEqual(birlesim_surucu.birlestir(ata, biz, onlar, "not"), (biz, True))
+        onlar_farkli = ata + ek.format(s="0130", k="0530").replace("onay?", "başka soru?")
+        self.assertFalse(birlesim_surucu.birlestir(ata, biz, onlar_farkli, "not")[1], "içerik farklıysa çakışma kalır")
+
     def test_onlarda_yeni_madde_oncul_arkasina(self) -> None:
         ata = "# A\n- [ ] **1** bir ^a-1\n- [ ] **3** uc ^a-3\n"
         biz = "# A\n- [x] **1** bir ^a-1\n- [ ] **3** uc ^a-3\n"

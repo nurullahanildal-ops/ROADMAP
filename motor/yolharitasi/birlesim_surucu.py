@@ -32,6 +32,8 @@ KUTU_PARCA = re.compile(r"^(\s*- \[)(.)(\].*)$", re.S)
 SAYAC = re.compile(r"^\s*- bulunan:: ")
 KIMLIK = re.compile(r"\^([\w-]+)\s*$|\[id:: *([\w-]+)\]")
 URETILEN_ANAHTAR = ("ilerleme",)
+# İki makine aynı maddeye aynı soruyu kendi numarasıyla yazabilir (S-0130 / S-0131): numarasız hâlleri aynıysa tek soru.
+NUMARA = re.compile(r"\b([SKF])-\d{3,6}\b")
 KIPLER = ("uretilen", "not")
 
 
@@ -156,8 +158,8 @@ def birim_birlestir(ata: str, biz: str, onlar: str) -> str:
             if bv is None:
                 sonuc.append(a)
             continue
-        if ov == tv or tv == bv:
-            sonuc.append(a)
+        if ov == tv or tv == bv or NUMARA.sub(r"\1-#", ov) == NUMARA.sub(r"\1-#", tv):
+            sonuc.append(a)  # numarası ayrı, içeriği aynı birim: bizimki kalır
         elif ov == bv:
             sonuc.append(a)
             od[a] = tv
