@@ -15,7 +15,7 @@ from typing import Any
 from unittest import mock
 
 from tests.ornek import KasaTesti
-from yolharitasi import ekip, ekip_kos, ekip_uzak, islem, kos, suzgec
+from yolharitasi import bilgi, ekip, ekip_cevap, ekip_kos, ekip_uzak, haritaveri, islem, kos, suzgec
 from yolharitasi.ayar import Ayar, yukle
 from yolharitasi.harita import Harita
 from yolharitasi.hata import YhHata
@@ -416,7 +416,7 @@ class RefYarisTesti(EkipKurulum):
 
 
 class EkipCevapTesti(EkipKurulum):
-    """MOT-EKP-16: panel cevabı yalnız sorunun sahibi makinede karara dönüşür."""
+    """MOT-EKP-16: cevap yalnız sorunun sahibi makinede karara dönüşür; öteki makineden verilen cevap ona iletilir."""
 
     def _soru_sor(self) -> None:
         """Ana makinede ui-ajn-2b maddesini [?] yap, soru_makine:: ana yaz."""
@@ -437,11 +437,74 @@ class EkipCevapTesti(EkipKurulum):
         self.assertEqual(m.kutu, "?")
         self.assertEqual(str(m.deger("soru_makine")), "ana")
 
-    def test_laptop_cevap_veremez(self) -> None:
+    def _cevap_refi(self) -> bool:
+        return "refs/yh/cevap/ana/ui-ajn-2b" in git(self.uzak, "for-each-ref", "--format=%(refname)")
+
+    def _kisiden(self) -> tuple[list[str], list[str]]:
+        v = haritaveri._kisiden(Harita.yukle(self.lap), True, self.lap)
+        return [q["id"] for q in v["sorular"]], [q["cevap"] for q in v["cevaplanan"]]
+
+    def test_laptop_cevabi_sahibine_iletilir(self) -> None:
+        self._soru_sor()
+        self._laptop_a_sync()
+        karar_once = len(bilgi.kararlar(self.lap))
+        self.assertIn("ui-ajn-2b", self._kisiden()[0])
+        rc = suzgec.cevap(self.lap, "ui-ajn-2b", "evet, çünkü öyle")
+        self.assertEqual((rc["iletildi"], rc["acildi"]), ("ana", False))
+        self.assertTrue(self._cevap_refi())
+        self.assertEqual(len(bilgi.kararlar(self.lap)), karar_once, "laptop karar yazmaz")
+        sorular, cevaplar = self._kisiden()
+        self.assertNotIn("ui-ajn-2b", sorular)
+        self.assertEqual(cevaplar, ["evet, çünkü öyle · ana bilgisayara iletildi"])
+        with self.assertRaisesRegex(YhHata, "işlenmesi bekleniyor"):
+            suzgec.cevap(self.lap, "ui-ajn-2b", "hayır")
+        satir = ekip_uzak.dinle(self.ayar, canli=lambda p: False, bekci=lambda a: "")
+        self.assertIn("cevap ui-ajn-2b (laptop): K-", satir)
+        self.assertFalse(self._cevap_refi())
+        m = Harita.yukle(self.ayar).madde("ui-ajn-2b")
+        self.assertEqual(m.kutu, " ")
+        self.assertEqual(next(k.cevap for k in bilgi.kararlar(self.ayar) if k.id == m.deger("karar")), "evet, çünkü öyle")
+        self._laptop_a_sync()  # karar eşitlemeyle geldi: gönderilen kaydı düşer
+        self.assertEqual(ekip_cevap.al(self.lap), [])
+        self.assertEqual(ekip_cevap.giden(self.lap), {})
+
+    def test_iletilen_ret_bir_kez_uygulanir(self) -> None:
+        self._soru_sor()
+        self._laptop_a_sync()
+        suzgec.cevap(self.lap, "ui-ajn-2b", "hayır")
+        gercek = ekip._git
+        silinmez = lambda kok, *a: (1, "", "ağ") if a[0] == "push" else gercek(kok, *a)  # noqa: E731
+        once = len(bilgi.kararlar(self.ayar))
+        with mock.patch("yolharitasi.ekip._git", side_effect=silinmez):
+            self.assertEqual(len(ekip_cevap.al(self.ayar)), 1)
+        self.assertTrue(self._cevap_refi())
+        self.assertEqual(ekip_cevap.al(self.ayar), [])  # ref duruyordu: yalnız silinir
+        self.assertFalse(self._cevap_refi())
+        self.assertEqual(len(bilgi.kararlar(self.ayar)), once + 1)
+
+    def test_soru_degistiyse_iletilen_cevap_uygulanmaz(self) -> None:
+        self._soru_sor()
+        self._laptop_a_sync()
+        suzgec.cevap(self.lap, "ui-ajn-2b", "evet")
+        suzgec.soru_alanlari_yaz(self.ayar, "ui-ajn-2b", "Bambaşka bir soru?", ["a", "b"], "a")
+        self.assertIn("soru değişmiş", ekip_cevap.al(self.ayar)[0])
+        self.assertEqual(Harita.yukle(self.ayar).madde("ui-ajn-2b").kutu, "?")
+        self.assertFalse(self._cevap_refi())
+
+    def test_iletilemeyen_cevap_hata_verir(self) -> None:
+        self._soru_sor()
+        self._laptop_a_sync()
+        git(self.laptop, "remote", "set-url", "--push", "origin", str(self._gecici / "yok.git"))
+        with self.assertRaisesRegex(YhHata, "iletilemedi"):
+            suzgec.cevap(self.lap, "ui-ajn-2b", "evet")
+        self.assertEqual(ekip_cevap.giden(self.lap), {})
+
+    def test_vekil_baska_makinenin_sorusunu_cevaplamaz(self) -> None:
         self._soru_sor()
         self._laptop_a_sync()
         with self.assertRaisesRegex(YhHata, "sorusunun sahibi ana"):
-            suzgec.cevap(self.lap, "ui-ajn-2b", "evet")
+            suzgec.cevap(self.lap, "ui-ajn-2b", "evet", kaynak=suzgec.VEKIL)
+        self.assertFalse(self._cevap_refi())
 
     def test_ana_makine_cevap_verir(self) -> None:
         self._soru_sor()

@@ -6,6 +6,7 @@
   çalışıyor mu, kip, zaman, CPU / GPU / RAM ölçümü) durum değişince ya da 10 dakikada bir iter,
   öteki makinelerin nabzını yerel önbelleğe
   (`_durum/ekip_esler.json`) yazar; `[ekip] oto_esitle` açıksa iki makineyi eşitler (`ekip_esit`).
+  Öteki makineden iletilen kişi cevaplarını uygular (`ekip_cevap`).
   Panel düğmesi ("Laptopta başlat" / "Ana bilgisayarda başlat") bu önbellekten çizilir.
 - `gorev_kur(ayar, onay)`: Windows görevi `yh-ekip-dinle` (dakikada bir, pencere açmadan:
   `conhost --headless python yh.py ekip dinle`).
@@ -260,7 +261,7 @@ def dinle(
 ) -> str:
     """Görevin tek turu. Çıktı tek satır (görev günlüğü). `esitle`: eşitleme turu (varsayılan ayrı süreç). `bekci`:
     sürücü yoksa çağrılır (varsayılan `kos.bekci`; `[kos] bekci = false` kapatır)."""
-    from . import ekip_esit, ekip_kos, kos, olay
+    from . import ekip_cevap, ekip_esit, ekip_kos, kos, olay
 
     if not ekip_kos.rol(ayar.kok):
         return "ekip kipi kapalı"
@@ -279,6 +280,11 @@ def dinle(
                     cikti = (baslat or (lambda a, k: kos.devret(a, kip=k)))(ayar, str(kip))
                     parca.append(f"istek ({o.get('isteyen', '?')}): {cikti.splitlines()[0][:160] if cikti else 'başlatıldı'}")
                 olay.yaz(ayar.durum_dizini, "ekip_uzak_istek", isteyen=o.get("isteyen"), kip=kip, sonuc=parca[-1][:200])
+        try:
+            cevaplar = ekip_cevap.al(ayar)  # öteki makineden iletilen kişi cevapları (bekçiden önce: yeni iş açabilir)
+        except Exception as e:  # noqa: BLE001  cevap hatası nabzı ve isteği bozmaz
+            cevaplar = [f"cevap hatası: {type(e).__name__}: {e}"[:200]]
+        parca += cevaplar
         kosu, kip_s = _kosu(ayar, canli)
         if not kosu and bekci_acik(ayar):  # 2026-12-08: ayrı bekçi görevi yoktu; ölü / limitte duran gece koşusu dirilir
             b = (bekci or (lambda a: kos.bekci(a, azami=BEKCI_AZAMI)))(ayar)
@@ -289,7 +295,7 @@ def dinle(
             parca.append(n)
         es_once = esler(ayar.kok, ayar.harita, saat)
         es = _esleri_yaz(ayar, saat)
-        degisti = _getir(ayar) | (_es_ozu(es) != _es_ozu(es_once))
+        degisti = _getir(ayar) | (_es_ozu(es) != _es_ozu(es_once)) | bool(cevaplar)
         if not kosu and ekip_esit.acik(ayar):
             try:
                 esit = (esitle or ekip_esit.arka_baslat)(ayar)

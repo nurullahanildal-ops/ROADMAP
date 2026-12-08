@@ -12,6 +12,7 @@ Amaç: Bütün kabul koşulları gerçek iki makinede kanıtlanır; teslim ve ek
 - [ ] **1** Git ve ekip [id:: eko-dog-1] ^eko-dog-1
   - kaynak:: [[F-0081 FAZ 9 Ortak doğrulama ve teslim iki makinede kabul kanıtları]]
   - efor:: sonnet-medium
+  - makine:: ana
   - [ ] **1a** Gerçek iki makine [id:: eko-dog-1a] ^eko-dog-1a
     - kaynak:: [[F-0081 FAZ 9 Ortak doğrulama ve teslim iki makinede kabul kanıtları]]
     - dosyalar:: yol-haritasi/rapor/
@@ -46,6 +47,7 @@ Amaç: Bütün kabul koşulları gerçek iki makinede kanıtlanır; teslim ve ek
 - [ ] **5** Dosya sistemi ve yedek [id:: eko-dog-5] [dependsOn:: eko-dog-1] ^eko-dog-5
   - kaynak:: [[F-0081 FAZ 9 Ortak doğrulama ve teslim iki makinede kabul kanıtları]]
   - efor:: sonnet-medium
+  - makine:: ana
   - [ ] **5a** C diski denetimi [id:: eko-dog-5a] ^eko-dog-5a
     - kaynak:: [[F-0081 FAZ 9 Ortak doğrulama ve teslim iki makinede kabul kanıtları]]
     - sade:: kanonik yerler, git fsck + log eşit, geri alma denemesi, orijinaller korunmuş

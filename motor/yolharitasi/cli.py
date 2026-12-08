@@ -791,6 +791,9 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
         print(f"{rk['kimlik']} kapandı · cevap: {rk['cevap']}" + (" · madde açıldı" if rk.get("acildi") else ""))
     elif a.komut == "cevap":
         rc = suzgec.cevap(ayar, a.id, a.cevap, a.kapsam, a.konu)
+        if rc.get("iletildi"):
+            print(f"{rc['madde']} cevabı {rc['iletildi']} makinesine iletildi; makine açıksa ~1 dakikada işler")
+            return 0
         print(
             f"{rc['karar']} · {rc['madde']} " + ("açıldı" if rc.get("acildi", True) else "karar yazıldı, madde [?] kaldı")
             + (f" · sorun kapandı: {', '.join(rc['kapanan_sorun'])}" if rc["kapanan_sorun"] else "")

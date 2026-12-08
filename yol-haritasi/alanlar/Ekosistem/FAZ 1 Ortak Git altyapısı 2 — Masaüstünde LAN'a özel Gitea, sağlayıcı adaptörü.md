@@ -21,6 +21,7 @@ kilometre: "[[FAZ 1 Ortak Git altyapısı]]"
   - oturum:: elle
   - onay:: kişi 2026-12-07: Evet, yap: Masaüstünde act_runner kurulu (kişi onayıyla) (panelden, 2026-12-07) (K-0347)
   - bulunan:: 1/1
+  - makine:: ana
 - [x] **12** Gitea PR işlemleri sağlayıcı adaptörüne taşınır [id:: eko-git-12] ^eko-git-12
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/saglayici.py,motor/yolharitasi/ekip_kos.py,tests/test_saglayici.py

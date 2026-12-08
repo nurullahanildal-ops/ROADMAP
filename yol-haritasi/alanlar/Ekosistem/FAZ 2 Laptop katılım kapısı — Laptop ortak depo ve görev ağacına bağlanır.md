@@ -78,6 +78,7 @@ Amaç: Laptop ortak depo ve görev ağacına bağlanır; kapı geçmeden paralel
     - secenek:: Komutu ben koşarım
     - oneri:: Ana oturum 'yh eko kapi laptop' koşsun (laptop açık)
     - soru_makine:: ana
+    - makine:: ana
     - karar:: K-0559
     - oturum:: elle
     - kanit:: gerçek iki makine: yh eko kapi laptop GEÇTİ 9/9 (2026-12-08 23:25; 5. madde: origin/main ve görev ağacı iki makinede aynı) · dosya: yol-haritasi/rapor/eko-kapi-laptop.md · sınama ref'leri silindi

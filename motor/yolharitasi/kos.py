@@ -1483,6 +1483,7 @@ def canli_madde(ayar: Ayar, m: Madde, model: str, efor: str, yer: str, saat: Cal
         "oturum": os.environ.get("CLAUDE_CODE_SESSION_ID", ""),
         "baslangic": onceki.get("baslangic", simdi) if ayni and isinstance(onceki, dict) else simdi,
         "adim": int(onceki.get("adim") or 0) if ayni and isinstance(onceki, dict) else 0,
+        **({"odunc": True} if _odunc_mu(ayar, m.id) else {}),
     }
     _canli_kaydet(ayar, v, simdi)
 
@@ -1721,6 +1722,8 @@ def durum_satiri(ayar: Ayar, saat: Callable[[], float] = time.time, canli: Calla
                 parcalar = [f"kos ▶ {m.get('kod') or m.get('id')}", f"{m.get('yer') or '?'} {m.get('model') or ''}".strip(), sure]
                 if s.get("arac"):
                     parcalar.append(str(s["arac"]))
+                if m.get("odunc"):  # MOT-KOS-132
+                    parcalar.append(f"ödünç iş: {m.get('kod') or m.get('id')}")
                 return " · ".join(parcalar)
             y = _yuva_satirlari(ayar, saat)  # MOT-KOS-71b: paralel koşu, yuva başına parça
             oz = _yuva_ozeti(ayar)  # MOT-KOS-77a: kaç ajan, neden
@@ -1876,6 +1879,27 @@ def _engel_eki(neden: str) -> str:
     return " · sahibi kapandıysa: yh kos sonraki --zorla"
 
 
+def _odunc_sec(ayar: Ayar, h: Harita, uzak: list[Any] | None, isaretle: bool) -> tuple[Harita, Madde | None]:
+    """Kapsam dışından ödünç iş (MOT-KOS-132). `isaretle`: ağsız sürücünün ssh denetimi kapsam dışı maddelere de uygulanır."""
+    from . import sahiplik
+    from .sira import genis_kapsam, odunc_acik
+
+    if not odunc_acik(h):
+        return h, None
+    if isaretle:
+        with genis_kapsam():
+            _ssh_elle_isaretle(ayar)
+        h = Harita.yukle(ayar)
+    return h, sahiplik.odunc_sec(ayar, h, uzak)
+
+
+def _odunc_mu(ayar: Ayar, kimlik: str) -> bool:
+    """Madde bu makinede ödünç seçildi mi (`kos_odunc`, yerel günlük); canlı kayda ve durum satırına yazılır."""
+    from . import olay
+
+    return any(k.get("olay") == "kos_odunc" and k.get("id") == kimlik for k in olay.oku(ayar.durum_dizini))
+
+
 def _sonraki(
     ayar: Ayar,
     baslat: bool,
@@ -1888,8 +1912,9 @@ def _sonraki(
     ekip_deneme: int = 0,
 ) -> str:
     from . import islem
-    from .sira import bekleme_nedeni, kapi
+    from .sira import bekleme_nedeni, genis_kapsam, kapi
 
+    odunc = False
     if not zorla and (baska := baska_zincir(ayar, saat)):
         return _dur(baska + " · sahibi kapandıysa: yh kos sonraki --zorla")
     if baslat and ekip_deneme == 0:  # MOT-EKP-3a: `uye` dal açacak; önceki iş commit'lenmiş olmalı
@@ -1935,6 +1960,10 @@ def _sonraki(
     if oturum_engeli and not zorla and sahiplik.kilitli_birak(ayar, h, saat=saat):  # koşu durmaz, kilitli iş soruya gider
         h = Harita.yukle(ayar)
         m, oturum_engeli = sahiplik.sec(ayar, h, otomatik=True, devral=zorla, uzak=uzak_s)
+    if m is None:  # MOT-KOS-132: kapsamda alınabilir iş yok, başka alandan ödünç
+        h, m = _odunc_sec(ayar, h, uzak_s, isaretle=baslat and gozetimsiz and not oturum)
+        odunc = m is not None
+        oturum_engeli = None if odunc else oturum_engeli
     if oturum_engeli:
         return _dur(oturum_engeli + _engel_eki(oturum_engeli))
     if m is None:
@@ -1950,7 +1979,8 @@ def _sonraki(
         if soru:
             return _dur(f"kişi: {soru} soru bekliyor · {atlanan} madde atlandı (yh sor bekleyen_sorular)")
         return _dur("plan bitti" if not acik else f"sırada hazır madde yok ({acik} açık yaprak kapı / bekleme arkasında)")
-    neden = kapi(h, m, otomatik=True) or bekleme_nedeni(h, m, otomatik=True)
+    with genis_kapsam(odunc):
+        neden = kapi(h, m, otomatik=True) or bekleme_nedeni(h, m, otomatik=True)
     if neden and baslat and m.kutu == "/" and neden.startswith("bekliyor:"):
         # Bağımlılığı açıkken [/] kalmış madde sırayı kilitler (aynı alan tek [/]); geri bırak, yeniden seç.
         from . import olay
@@ -1959,11 +1989,17 @@ def _sonraki(
         olay.yaz(ayar.durum_dizini, "kos_geri_birakildi", id=m.id, neden=neden)
         h = Harita.yukle(ayar)
         m, oturum_engeli = sahiplik.sec(ayar, h, otomatik=True, devral=zorla, uzak=uzak_s)
+        odunc = False
+        if m is None:
+            h, m = _odunc_sec(ayar, h, uzak_s, isaretle=gozetimsiz and not oturum)
+            odunc = m is not None
+            oturum_engeli = None if odunc else oturum_engeli
         if oturum_engeli:
             return _dur(oturum_engeli + _engel_eki(oturum_engeli))
         if m is None:
             return _dur("sırada hazır madde yok")
-        neden = kapi(h, m, otomatik=True) or bekleme_nedeni(h, m, otomatik=True)
+        with genis_kapsam(odunc):
+            neden = kapi(h, m, otomatik=True) or bekleme_nedeni(h, m, otomatik=True)
     if ekip_rol == "uye" and ekip_kos.kapali_mi(ayar, m.id):
         # Ana dalda kapanmış ama yerel haritada açık: harita eski (2026-12-07). Eşitle, yeniden seç.
         if ekip_deneme + 1 >= ekip_kos.SECIM_DENEME:
@@ -2009,6 +2045,10 @@ def _sonraki(
                 return _dur(str(hata_d)[:240])
             h = Harita.yukle(ayar)  # dal değişti: harita o dalın notlarından
             m = h.madde(m.id)
+    if odunc and baslat:
+        from . import olay
+
+        olay.yaz(ayar.durum_dizini, "kos_odunc", id=m.id, kod=m.kod)
     if denemeler(ayar, m.id) >= DENEME_SINIRI:
         tdurum, _ = teshis_durumu(ayar, m.id)
         if tdurum == "yapildi":
@@ -2032,7 +2072,8 @@ def _sonraki(
             canli_madde(ayar, m, model, efor, "bu sohbet" if oturum and oturum.lower() == model else "alt ajan", saat)
         return bol_paketi(ayar, h, m, nedeni, oturum)
     if baslat and (m.kutu == " " or sahiplik.devralinacak(ayar, h, m) is not None):
-        m = islem.basla(ayar, m.id, otomatik=True, devral=zorla)
+        with genis_kapsam(odunc):
+            m = islem.basla(ayar, m.id, otomatik=True, devral=zorla and not odunc)
         h = Harita.yukle(ayar)
         m = h.madde(m.id)
     taban_al(ayar, m.id)
@@ -2603,7 +2644,8 @@ def canli_metni(ayar: Ayar, saat: Callable[[], float] = time.time, canli: Callab
         sure = _sure(saat() - float(m.get("baslangic") or saat()))
     except (TypeError, ValueError):
         sure = "?"
-    return f"{durum} · madde {m.get('kod') or m.get('id')} · {sure}{asamalar}"
+    odunc = f" · ödünç iş: {m.get('kod') or m.get('id')}" if m.get("odunc") else ""  # MOT-KOS-132
+    return f"{durum} · madde {m.get('kod') or m.get('id')} · {sure}{odunc}{asamalar}"
 
 
 ACIKLAMA_BASI = re.compile(r"^\s*durum:\s*bitti\s*[·:;,—–-]*\s*", re.I)

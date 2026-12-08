@@ -1648,6 +1648,10 @@ aşarsa `yh kos kaydet` sonuna UYARI satırı yazar ve olaya `tavan` alanını k
   (`refs/yh/nabiz/<makine>`: koşu, kip, zaman) durum değişince ya da 10 dakikada bir iter, eşlerin nabzını
   `_durum/ekip_esler.json`'a yazar (panel buradan çizer; 3 dakikadan eski nabız "kapalı"). Kanal GitHub olduğundan makineler
   aynı ağda olmak zorunda değil. İstek yalnız kip taşır, komut taşımaz.
+- **Başka makinenin sorusu (kişi isteği 2026-12-08, `ekip_cevap.py`):** kişi soruyu hangi makinedeyse orada cevaplar (panel,
+  sohbet, telefon). Kararı yine yalnız sorunun sahibi (`soru_makine::`) yazar. Öteki makine cevabı `refs/yh/cevap/<sahip>/<madde>`
+  ref'iyle iletir; sahip `yh ekip dinle` turunda uygular, sonra ref'i siler. Soru bu arada değiştiyse cevap uygulanmaz. Gönderen
+  panelde soru "iletildi" diye cevaplananlara geçer. Vekil başka makinenin sorusunu cevaplamaz. Ref komut taşımaz.
 - **Paylaşılan durum:** `_durum/`, `.yolharitasi/`, `.yh-is/` makineye özel, git izlemez. Harita notları `.gitattributes` ile
   iki sürücüye bağlıdır: `yh-uretilen` (Roadmap, SIMDI, Bitiş, Tanıtım: `yh:` bloğu bizimki, blok dışı kişi metni üç yollu)
   ve `yh-not` (alan, fikir, karar notları: madde birimleri üç yollu; yalnız bir yanda değişen o yandan alınır, iki yanda

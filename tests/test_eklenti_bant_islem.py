@@ -72,6 +72,19 @@ class BantSonucTest(unittest.TestCase):
         o = panel({"kosbaslat": True}, {"kos": ["x", "", "ZATEN SÜRÜYOR"]})
         self.assertEqual(sonuc(o), [{"ad": "kosbaslat", "ok": False, "metin": "Koşu başlatılamadı: ZATEN SÜRÜYOR"}])
 
+    def test_kos_baslat_zaten_acik(self) -> None:
+        """Bilgisayar uyuyup uyandı: kayıt bir saatten eski, sürücü yaşıyor. Başlat nedeni düz yazar, bant canlıya döner."""
+        kod = ("const e=require(process.argv[1]),k=process.argv[2],d=()=>e.canliDurum(k,1e6,()=>true).canli;const o=d();"
+               "process.stdout.write(JSON.stringify([o,e.baslatMetni(k,'ZATEN SÜRÜYOR pid 77 · günlük x'),d(),e.baslatMetni(k,'DEVREDİLDİ pid 78 · x')]))")
+        for bekliyor, metin in (("kişi: 3 soru bekliyor · 3 madde atlandı", "Koşu zaten açık; 3 soruya cevap bekliyor"),
+                                ("iş yok", "Koşu zaten açık; hazır iş yok, yeni iş gelince kendisi alır")):
+            with tempfile.TemporaryDirectory() as t:
+                dur = Path(t) / "yol-haritasi" / "_durum"
+                dur.mkdir(parents=True)
+                (dur / "kos_canli.json").write_text(json.dumps({"surucu": {"pid": 77}, "guncelleme": 1e6 - 4000, "bekliyor": bekliyor,
+                                                                "asama": {"ad": "bosta", "metin": "bekliyor", "baslangic": 1}}), encoding="utf-8")
+                self.assertEqual(json.loads(node(kod, str(EXT), t)), [False, metin, True, "Koşu başladı"])
+
     def test_vekil_ac(self) -> None:
         o = panel({"vekil": True}, {"vekil": [None, "vekil açıldı (C:/x/kisi.toml); kritik olmayan soruları yh cevaplar\n", ""]})
         self.assertIn(["vekil", "ac"], o["cagri"])

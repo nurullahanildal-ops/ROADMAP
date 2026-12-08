@@ -31,6 +31,7 @@ Amaç: Manifestli, hash doğrulamalı, geri alınabilir, onaylı taşıma ile C:
 - [ ] **2** Çalışma merkezi iskeleti [id:: eko-dsk-2] ^eko-dsk-2
   - kaynak:: [[F-0078 FAZ 6 C diski ve fiziksel düzen manifest]]
   - efor:: sonnet-medium
+  - makine:: ana
   - [ ] **2a** C:\VAREZ-SIRKET\ [id:: eko-dsk-2a] ^eko-dsk-2a
     - kaynak:: [[F-0078 FAZ 6 C diski ve fiziksel düzen manifest]]
     - dosyalar:: docs/TASARIM.md
@@ -39,6 +40,7 @@ Amaç: Manifestli, hash doğrulamalı, geri alınabilir, onaylı taşıma ile C:
 - [ ] **3** Onaylı taşıma dalgaları [id:: eko-dsk-3] [dependsOn:: eko-dsk-1, eko-dsk-2] ^eko-dsk-3
   - kaynak:: [[F-0078 FAZ 6 C diski ve fiziksel düzen manifest]]
   - efor:: sonnet-medium
+  - makine:: ana
   - [ ] **3a** Mutlak yol etkisi [id:: eko-dsk-3a] ^eko-dsk-3a
     - kaynak:: [[F-0078 FAZ 6 C diski ve fiziksel düzen manifest]]
     - dosyalar:: yol-haritasi/rapor/
@@ -70,6 +72,7 @@ Amaç: Manifestli, hash doğrulamalı, geri alınabilir, onaylı taşıma ile C:
 - [ ] **4** Eski kaynak [id:: eko-dsk-4] [dependsOn:: eko-dsk-3] ^eko-dsk-4
   - kaynak:: [[F-0078 FAZ 6 C diski ve fiziksel düzen manifest]]
   - efor:: sonnet-medium
+  - makine:: ana
   - [ ] **4a** Onaylı temizlik listesi [id:: eko-dsk-4a] ^eko-dsk-4a
     - kaynak:: [[F-0078 FAZ 6 C diski ve fiziksel düzen manifest]]
     - sade:: doğrulanmış her kaynak için tek tek kişi onayı; otomatik silme yok
@@ -89,3 +92,4 @@ Amaç: Manifestli, hash doğrulamalı, geri alınabilir, onaylı taşıma ile C:
     - dosyalar:: motor/yolharitasi/proje.py, tests/test_proje_gecis.py
     - efor:: sonnet-medium
     - oncelik:: P3
+    - makine:: ana

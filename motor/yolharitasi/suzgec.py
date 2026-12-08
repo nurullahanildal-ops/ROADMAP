@@ -503,6 +503,20 @@ def _kutuyu_kapat(ayar: Ayar, kod: str, metin: str, atla: str = "") -> None:
         olay.yaz(ayar.durum_dizini, "kutu_hata", id=kod, hata=str(e)[:120])
 
 
+def _sahibine_ilet(ayar: Ayar, kimlik: str, metin: str, kapsam: str, konu: str, kutu_kimlik: str) -> dict[str, Any] | None:
+    """Ekip kipinde soru başka makineninse kişinin cevabı ona iletilir (`ekip_cevap`); kararı sahibi yazar. Soru bu
+    makineninse None. Ağ işi olduğu için durum kilidi dışında çalışır."""
+    from . import ekip, ekip_cevap
+
+    m = Harita.yukle(ayar).madde(kimlik)
+    sahip = str(m.deger("soru_makine") or "")
+    if m.kutu != "?" or not sahip or not ekip.makine_rolu(ayar.kok) or sahip == ekip.makine_adi(ayar.kok):
+        return None
+    ekip_cevap.gonder(ayar, m.id, m.kod, m.deger("soru") or m.baslik, metin, sahip, kapsam, konu)
+    _kutuyu_kapat(ayar, m.kod, metin, kutu_kimlik)
+    return {"karar": "", "madde": m.kod, "kapanan_sorun": [], "ayni_soru": [], "acildi": False, "iletildi": sahip}
+
+
 def cevap(
     ayar: Ayar,
     kimlik: str,
@@ -518,12 +532,14 @@ def cevap(
     from .islem import _sorun_kapat
     from .sira import elle_oturum_mu
 
+    if kaynak == "kisi" and (uzak := _sahibine_ilet(ayar, kimlik, cevap_metni, kapsam, konu, kutu_kimlik)):
+        return uzak
     with olay.Kilit(ayar.durum_dizini):
         h = Harita.yukle(ayar)
         m = h.madde(kimlik)
         if m.kutu != "?":
             raise YhHata(f"{m.kod} kişi kararı beklemiyor [{m.kutu}]")
-        # EKP-16: ekip kipinde sorunun sahibi makine değilse karar açılmaz
+        # EKP-16: ekip kipinde sorunun sahibi makine değilse karar açılmaz (kişinin cevabı yukarıda sahibine iletildi)
         soru_mak = str(m.deger("soru_makine") or "")
         if soru_mak:
             from . import ekip as _ekip

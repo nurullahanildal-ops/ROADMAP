@@ -159,6 +159,7 @@ def _kisiden(h: Harita, otomatik: bool, ayar: Ayar | None = None) -> dict[str, A
     """Senden beklenen (MOT-HRT-28a): kişinin cevabını bekleyen kapı ve sorular. Aynı soruya kişi zaten cevap verdiyse
     ("Bekle", "Hayır" gibi maddeyi açmayan cevap; madde `[?]` kalır) soru `cevaplanan` listesine geçer, sayıya girmez:
     panelde tıklanan soru listeden düşer. Kişi cevabı değiştirmek isterse aynı soru orada açılır."""
+    from . import ekip_cevap
     from .metin import sade
 
     ters = h.ters_bagimli()
@@ -167,6 +168,7 @@ def _kisiden(h: Harita, otomatik: bool, ayar: Ayar | None = None) -> dict[str, A
         if m.yaprak and m.kutu in " /" and (n := bekleme_nedeni(h, m, otomatik)) and n.startswith("kapı"):
             kapilar.append({**_madde(h, m), "neden": n})
     son = _son_cevaplar(ayar) if ayar is not None else {}
+    giden = ekip_cevap.giden(ayar) if ayar is not None else {}
     sorular, cevaplanan = [], []
     for m in sorted((x for x in h.maddeler.values() if x.kutu == "?"), key=lambda x: -acar(h, x, ters)):
         soru = m.deger("soru") or m.baslik
@@ -181,6 +183,9 @@ def _kisiden(h: Harita, otomatik: bool, ayar: Ayar | None = None) -> dict[str, A
         k = son.get(m.id)
         if k is not None and sade(k.soru) == sade(soru):
             cevaplanan.append({**q, "cevap": k.cevap, "karar": k.id, "tarih": k.tarih})
+        elif (g := giden.get(m.id)) and sade(str(g.get("soru"))) == sade(soru):  # sahibi makineye iletildi, kararı bekleniyor
+            ad = "ana bilgisayara" if g.get("makine") == "ana" else f"{g.get('makine')} bilgisayarına"
+            cevaplanan.append({**q, "cevap": f"{g.get('cevap')} · {ad} iletildi", "karar": "", "tarih": str(g.get("zaman"))[:10]})
         else:
             sorular.append(q)
     return {
